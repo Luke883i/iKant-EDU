@@ -11,6 +11,23 @@ jobs:
         with:
           node-version: '22'
       - run: npm ci --ignore-scripts
+      - name: P0 core receipt invariant
+        run: |
+          node --input-type=module <<'NODE'
+          import {cognitiveTurn,verifyLocalTurnReceipt} from './src/core.mjs';
+          const text='Spiega i limiti di una ricevuta locale.';
+          const out=await cognitiveTurn({text,principal:'p0_receipt',session:'default'});
+          if(!verifyLocalTurnReceipt({state:out.state,result:out.result,text,principal:'p0_receipt',session:'default'}))process.exitCode=1;
+          NODE
+      - name: P0 live server first turn
+        run: |
+          node --input-type=module <<'NODE'
+          import {createMcpRuntime} from './src/server.mjs';
+          const runtime=createMcpRuntime({principal:'p0_receipt'});
+          const out=await runtime.handle({jsonrpc:'2.0',id:701,method:'tools/call',params:{name:'ikant_turn',arguments:{text:'Spiega i limiti di una ricevuta locale.',requestId:'p0-verified'}}});
+          runtime.vault.close();
+          if(!out?.result?.structuredContent?.oneshell)process.exitCode=1;
+          NODE
       - name: P0 receipt origin
         run: node --test --test-name-pattern='P0 receipt origin' test/e2e.test.mjs
       - name: P0 rendering controls
