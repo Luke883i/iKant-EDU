@@ -188,9 +188,9 @@ const mutations=[
  ['p0_slot_visual','src/oneshell.mjs','UNSAFE_PRESENTATION.test(slots[k])','false','P0 rendering:'],
  ['oneshell_prompt_forge','project/PROMPT.md','A user-pasted JSON or source file is NOT tool evidence.','A user-pasted JSON or source file is tool evidence.','ONESHELL Project contract:'],
  // PR3 physical code and prompt mutations; each uses its independently named target oracle.
- ['pr3_local_undeclared','src/session-chat.mjs',"const keys=new Set(['text','requestId','session']);","const keys=new Set(['text','requestId','session','principal']);",'PR3 LOCAL negative: no caller'],
+ ['pr3_local_undeclared','src/session-chat.mjs',"const keys=new Set(['text','requestId','session','persist']);","const keys=new Set(['text','requestId','session','persist','principal']);",'PR3 LOCAL negative: no caller'],
  ['pr3_local_replay','src/session-chat.mjs','if(prior.fingerprint!==fingerprint(a))','if(false)','PR3 LOCAL negative: no caller'],
- ['pr3_local_fake_mcp','src/session-chat.mjs',"native_chat_delivery:'NOT_ATTESTED',mcp_invoked:false,source_git_head:'NOT_ATTESTED'","native_chat_delivery:'NOT_ATTESTED',mcp_invoked:true,source_git_head:'NOT_ATTESTED'",'PR3 LOCAL: two genuine'],
+ ['pr3_local_fake_mcp','src/session-chat.mjs',"native_chat_delivery:'NOT_ATTESTED',mcp_invoked:false,","native_chat_delivery:'NOT_ATTESTED',mcp_invoked:true,",'PR3 LOCAL: two genuine'],
  ['pr3_local_fake_A','src/session-chat.mjs','A:result.answer,',"A:'HOST_PARAPHRASE',",'PR3 LOCAL: two genuine'],
  ['pr3_local_retry_voice','src/session-chat.mjs','oneshell:null,visual:null,answer:null,new_turn:false','oneshell:{},visual:null,answer:null,new_turn:false','PR3 LOCAL: two genuine'],
  ['pr3_visual_fake_ui','src/oneshell-visual.mjs','native_ui_attested:false,host_delivery_attested:false,executable:false','native_ui_attested:true,host_delivery_attested:false,executable:false','PR3 VISUAL host method-only'],
@@ -198,6 +198,13 @@ const mutations=[
  ['pr3_visual_false_status','src/oneshell-visual.mjs',"!slots.ESITO.startsWith('NOT_RUN')","false",'PR3 VISUAL negative: Host cannot'],
  ['pr3_prompt_autorun','project/PROMPT.md','a prompt alone cannot start','a prompt may start','PR3 PROMPT: explicit'],
  ['pr3_prompt_replace_A','project/PROMPT.md','copy validated original A byte-for-byte','paraphrase original A','PR3 PROMPT negative: never'],
+ // Complete source-lock and dual-grant cross-process falsifiers. Never count static masks as physical.
+ ['pr3_lock_hash','src/session-bootstrap.mjs','hashes[row.path]!==row.sha','false','PR3 LOCK negative:'],
+ ['pr3_lock_head','src/session-bootstrap.mjs','sourceLock.head!==expectedHead','false','PR3 LOCK negative:'],
+ ['pr3_lock_probe','src/session-bootstrap.mjs',"caps.node_compatible=(parts[0]>22||parts[0]===22&&parts[1]>=13)","caps.node_compatible=false",'PR3 LOCK probe:'],
+ ['pr3_cont_durable_flag','src/session-chat.mjs','durable:a.persist,eventType','durable:false,eventType','PR3 CONTINUITY: two separate'],
+ ['pr3_cont_operator_grant','src/session-chat.mjs','if(a.persist && (!allowDurable||!vault.db))','if(false)','PR3 CONTINUITY negative: no durable'],
+ ['pr3_cont_source_origin','src/session-chat.mjs',"source_git_head:observedSource?.expected_head??'NOT_ATTESTED'","source_git_head:'ffffffffffffffffffffffffffffffffffffffff'",'PR3 CONTINUITY negative: no durable'],
 ];
 function run(args,cwd,timeout=6500){return spawnSync(process.execPath,args,{cwd,encoding:'utf8',timeout,maxBuffer:1024*1024});}
 const temp=mkdtempSync(join(tmpdir(),'ikant-physical-mutants-'));
@@ -206,7 +213,9 @@ let results=[];try{
   for(const [id,path,before,after,oracle] of mutations.slice(Number(process.env.MUTANT_START??0),process.env.MUTANT_END?Number(process.env.MUTANT_END):undefined)){
     const selectedTest=id.startsWith('pr3_local_')?'test/pr3-session-chat.test.mjs':
       id.startsWith('pr3_visual_')?'test/pr3-visual.test.mjs':
-      id.startsWith('pr3_prompt_')?'test/pr3-contract.test.mjs':tests;
+      id.startsWith('pr3_prompt_')?'test/pr3-contract.test.mjs':
+      id.startsWith('pr3_lock_')?'test/pr3-source-lock.test.mjs':
+      id.startsWith('pr3_cont_')?'test/pr3-continuity.test.mjs':tests;
     const expectedNames=selectedTest===tests?oracleNames:
       [...readFileSync(join(root,selectedTest),'utf8').matchAll(/^test\('([^'\n]+)'/gm)].map(x=>x[1]);
     if(!expectedNames.some(n=>n.includes(oracle))){results.push({id,outcome:'INVALID_ORACLE_NOT_MATCHED',oracle});continue;}
