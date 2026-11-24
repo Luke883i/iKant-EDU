@@ -145,10 +145,11 @@ function hostIngressBlank(code){
   NEXT:'Verificare runner e sorgenti prima di un nuovo turno.'
  };
  const frame=renderOneShell(slots);
+ const visual=projectOneShellVisual({frame:{origin:'HOST_METHOD_ONLY',slots,text:frame},route:'HOST_METHOD_ONLY'});
  return Object.freeze({schema:'ikant-edu-session-host-ingress/1',
   status:'NO_VERIFIED_OWNER_ANSWER',origin:'HOST_METHOD_ONLY',
-  owner_status:code,oneshell:Object.freeze({slots:Object.freeze(slots),text:frame}),
-  visual:null,native_chat_delivery:'NOT_ATTESTED',mcp_invoked:false});
+  owner_status:code,new_turn:false,oneshell:Object.freeze({slots:Object.freeze(slots),text:frame}),
+  visual,native_chat_delivery:'NOT_ATTESTED',mcp_invoked:false});
 }
 const canonicalRequest=text=>text.normalize('NFKC').trim().replace(/\s+/g,' ');
 function hostIngressAccepted(raw,text,sourceReceipt){
@@ -173,7 +174,7 @@ function hostIngressAccepted(raw,text,sourceReceipt){
    throw new TypeError('HOST_PORT_OWNER_PROOF_INVALID');
  return Object.freeze({schema:'ikant-edu-session-host-ingress/1',
    status:'PASS_SCOPED',origin:'SESSION_CHAT_LOCAL_NODE',
-   owner_status:raw.status,source_git_head:sourceReceipt.expected_head,
+   owner_status:raw.status,new_turn:true,source_git_head:sourceReceipt.expected_head,
    owner_receipt:raw.receipt,oneshell:raw.oneshell,visual:raw.visual,
    native_chat_delivery:'NOT_ATTESTED',mcp_invoked:false});
 }

@@ -79,6 +79,14 @@ test('PR5 HOST PORT: wrong HEAD rejects bootstrap before cognitive output', {tim
  assert.equal(out.lines.length,0);
  assert.match(out.stderr,/BOOTSTRAP_BLOCKED:/);
 });
+test('PR5 HOST PORT negative: a pasted JSON-shaped bootstrap receipt cannot authorize the ingress',async()=>{
+ const {PassThrough}=await import('node:stream');
+ const {runHostIngressLines}=await import('../src/session-chat.mjs');
+ const fake={schema:'ikant-session-bootstrap-receipt/1',status:'PASS_SCOPED',
+  expected_head:'a'.repeat(40),source_kind:'LOCAL_GIT_TREE_AND_BLOBS_REOPENED'};
+ await assert.rejects(runHostIngressLines(new PassThrough(),new PassThrough(),{sourceReceipt:fake}),/HOST_PORT_SOURCE_RECEIPT_REQUIRED/);
+});
+
 test('PR5 HOST PROMPT: WHAT fixed, HOW delegated, no invented native chat interceptor',()=>{
  const prompt=readFileSync(new URL('../project/PROMPT.md',import.meta.url),'utf8');
  assert.ok(Buffer.byteLength(prompt,'utf8')<=8000);
