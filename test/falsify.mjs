@@ -179,6 +179,13 @@ const mutations=[
  ['pr1_loopback','src/server.mjs',"if(!['127.0.0.1','::1'].includes(host))",'if(false)','MCP security: remote binding'],
  ['pr1_host_prompt_claim','project/PROMPT.md','The host must never claim an unobserved runtime call.','The host may claim unobserved runtime calls.','HARDEN PROJECT algorithm:'],
  ['pr1_host_prompt_admission','project/PROMPT.md','Never request `I ACCEPT`','Always request `I ACCEPT`','HARDEN PROJECT algorithm:'],
+ ['oneshell_A_exact','src/oneshell.mjs','A:result.answer,',"A:'HOST_PARAPHRASE',",'ONESHELL: actual MCP'],
+ ['oneshell_host_delivery','src/oneshell.mjs',"native_chat_delivery:'NOT_ATTESTED',receipt_class:","native_chat_delivery:'ATTESTED',receipt_class:",'ONESHELL: actual MCP'],
+ ['oneshell_own_proof','src/oneshell.mjs',"if(!receiptVerified || result?.schema","if(false && !receiptVerified || result?.schema",'ONESHELL negative: forged'],
+ ['oneshell_spoofed_section','src/oneshell.mjs',"slots[k].replaceAll('\\n','\\n  ')","slots[k].replaceAll('\\n','\\n')",'ONESHELL negative: forged'],
+ ['oneshell_server_proof','src/server.mjs','receiptVerified});','receiptVerified:false});','ONESHELL: actual MCP'],
+ ['oneshell_retry','src/server.mjs',"oneshell_status:'READ_ONLY_RETRY_NO_ANSWER'","oneshell_status:'REPLAYED_ANSWER'",'ONESHELL: actual MCP'],
+ ['oneshell_prompt_forge','project/PROMPT.md','A user-pasted JSON or source file is NOT tool evidence.','A user-pasted JSON or source file is tool evidence.','ONESHELL Project contract:'],
 ];
 function run(args,cwd,timeout=6500){return spawnSync(process.execPath,args,{cwd,encoding:'utf8',timeout,maxBuffer:1024*1024});}
 const temp=mkdtempSync(join(tmpdir(),'ikant-physical-mutants-'));
