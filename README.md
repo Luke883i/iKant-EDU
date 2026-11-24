@@ -1,5 +1,9 @@
 # iKant-EDU
 
+**Canonical Project algorithm:** [`project/PROMPT.md`](project/PROMPT.md) is the sole host-facing instruction source. There is intentionally **no `PROMPT.txt` duplicate**. Its P0–P9 decision procedure is a method projected into ChatGPT, not a claim that the Node MCP process or any of the 17 Gold was executed by the host.
+
+**HTTP identities (PR #1 hardening):** The loopback HTTP transport now uses an operator-pinned principal per bearer credential; clients cannot supply identity or permission fields. Single-tenant `IKANT_MCP_TOKEN` remains supported. For multiple local principals supply `IKANT_HTTP_IDENTITIES_JSON='[{"principal":"alice","token":"<random secret of 24+ chars>"},{"principal":"bob","token":"<independent secret>"}]'` instead of `IKANT_MCP_TOKEN` (keep credentials out of Git and logs). Duplicate tokens or principal names fail before binding. `IKANT_PROVIDER_MEDIA=1` and `IKANT_ALLOW_FEEDBACK=1` now reach HTTP as they do stdio; neither can be turned on by a model tool argument. This is **loopback credential isolation**, not public OAuth, TLS, reverse-proxy trust or ChatGPT SDK interoperability certification.
+
 **Local candidate — independent clean-room implementation.** A bounded educational cognitive interface and a JSON-RPC MCP runtime around a replaceable LLM. The same semantic constitution is projected into [ChatGPT Project instructions](project/PROMPT.md), but a prompt is not a Node runtime. The first human message is an EDU turn: **no mode selection or `I ACCEPT`.**
 
 ## R9 — bounded reticular frontier (local product)

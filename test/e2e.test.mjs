@@ -1391,3 +1391,17 @@ test('HARDEN HTTP operator positive: media/feedback capabilities propagate witho
   }finally{await new Promise(resolve=>server.close(resolve));}
 });
 
+test('HARDEN PROJECT algorithm: one canonical prompt, backward DoD and no fabricated native calls',()=>{
+  const prompt=readFileSync(new URL('../project/PROMPT.md',import.meta.url),'utf8');
+  const readme=readFileSync(new URL('../README.md',import.meta.url),'utf8');
+  assert.match(prompt,/Entry invariant \(P0\)/);
+  for(let i=1;i<=9;i++)assert.match(prompt,new RegExp(`\\*\\*P${i}.*?\\*\\*`));
+  for(const leaf of ['SOURCE','TARGET_RUNTIME','EXTERNAL'])assert.match(prompt,new RegExp(leaf));
+  assert.match(prompt,/The host must never claim an unobserved runtime call/);
+  assert.match(prompt,/The user.s \*\*first message is already a substantive EDU turn\*\*/);
+  assert.match(prompt,/Never request `I ACCEPT`/);
+  assert.match(prompt,/conceptual.*not a claim|natural-language algorithm/i);
+  assert.match(readme,/\[ChatGPT Project instructions\]\(project\/PROMPT.md\)/);
+  assert.match(readme,/no `PROMPT.txt` duplicate/);
+});
+
