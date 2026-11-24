@@ -105,3 +105,16 @@ test('F3 physical post-commit metadata corruption exposes committed-undelivered 
   assert.equal(out.rows[3].reported_owner_turn,2);
  }finally{rmSync(dir,{force:true,recursive:true});}
 });
+
+test('BRAND physical: absent optional image in synthetic Node fixture never creates fake logo', {timeout:30000},()=>{
+ const dir=specimen();
+ try{
+  const r=run(dir);
+  accepted(r);
+  assert.equal(r.rows[1].visual.header.title,'iKant OneShell');
+  assert.equal(r.rows[1].visual.header.logo_status,'UNVERIFIED');
+  assert.match(r.rows[1].visual.markdown_fallback_utf8,
+    /^\*\*iKant OneShell\*\* \(logo non verificato\)/);
+  assert.doesNotMatch(r.rows[1].visual.markdown_fallback_utf8,/!\[Logo iKant\]/);
+ }finally{rmSync(dir,{force:true,recursive:true});}
+});

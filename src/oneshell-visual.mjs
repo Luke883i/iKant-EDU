@@ -33,7 +33,7 @@ export function validateOneShellLogoBytes(bytes){
 }
 function localLogoStatus(){
  try{
-  const file=readFileSync(new URL('../'+ONESHELL_BRAND.logo_path,import.meta.url));
+  const file=readFileSync(new URL('../assets/branding/ikant-oneshell.png',import.meta.url));
   return validateOneShellLogoBytes(file);
  }catch{
   return Object.freeze({status:'UNVERIFIED',reason:'LOGO_BYTES_UNAVAILABLE'});

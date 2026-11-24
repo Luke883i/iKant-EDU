@@ -15,8 +15,14 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Original HANDOFF graph, ZIP and Node regression
-        run: node --test --test-name-pattern='HANDOFF' test/session-handoff.test.mjs
+      - name: HANDOFF graph, dynamic loaders and future-owner negatives
+        run: node --test --test-name-pattern='HANDOFF graph|HANDOFF negative|HANDOFF future' test/session-handoff.test.mjs
+      - name: HANDOFF ZIP staging and original Node bootstrap
+        run: node --test --test-name-pattern='HANDOFF stage|HANDOFF one-layer|HANDOFF provenance' test/session-handoff.test.mjs
+      - name: HANDOFF unique writer, source identity and artifact link
+        run: node --test --test-name-pattern='HANDOFF ownership|HANDOFF link' test/session-handoff.test.mjs
+      - name: BRAND image, single ZIP and hostile readback controls
+        run: node --test --test-name-pattern='BRAND handoff' test/session-handoff.test.mjs
       - name: H4.1 physical future-module mutation
         run: node --test --test-name-pattern='H4.1 physical mutant' test/session-handoff.test.mjs
       - name: H4.1 lexical comment and template mutations

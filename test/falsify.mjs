@@ -193,6 +193,8 @@ const mutations=[
  ['pr3_local_fake_mcp','src/session-chat.mjs',"native_chat_delivery:'NOT_ATTESTED',mcp_invoked:false,","native_chat_delivery:'NOT_ATTESTED',mcp_invoked:true,",'PR3 LOCAL: two genuine'],
  ['pr3_local_fake_A','src/session-chat.mjs','A:result.answer,',"A:'HOST_PARAPHRASE',",'PR3 LOCAL: two genuine'],
  ['pr3_local_retry_voice','src/session-chat.mjs','oneshell:null,visual:null,answer:null,new_turn:false','oneshell:{},visual:null,answer:null,new_turn:false','PR3 LOCAL: two genuine'],
+ ['pr3_visual_brand_hash_bypass','src/oneshell-visual.mjs','sha(bytes)!==ONESHELL_BRAND.logo_sha256','false','BRAND negative: wrong or missing PNG'],
+ ['pr3_visual_brand_header_suppression','src/oneshell-visual.mjs',"const identity=header.logo_status==='VERIFIED'",'const identity=false','BRAND positive: canonical user logo'],
  ['pr3_visual_fake_ui','src/oneshell-visual.mjs',"logo:'TEXT_ONLY_UNLESS_SOURCE_ASSET_VERIFIED',status:'NON_INTERACTIVE',\n native_ui_attested:false,host_delivery_attested:false,executable:false","logo:'TEXT_ONLY_UNLESS_SOURCE_ASSET_VERIFIED',status:'NON_INTERACTIVE',\n native_ui_attested:true,host_delivery_attested:false,executable:false",'PR3 VISUAL host method-only'],
  ['pr3_visual_fake_A','src/oneshell-visual.mjs','slots.A!==originalAnswer','false','PR3 VISUAL negative: runtime origin'],
  ['pr3_visual_false_status','src/oneshell-visual.mjs',"originalAnswer!==null","false",'PR3 VISUAL negative: Host cannot'],
@@ -221,7 +223,7 @@ let results=[];try{
       [...readFileSync(join(root,selectedTest),'utf8').matchAll(/^test\('([^'\n]+)'/gm)].map(x=>x[1]);
     if(!expectedNames.some(n=>n.includes(oracle))){results.push({id,outcome:'INVALID_ORACLE_NOT_MATCHED',oracle});continue;}
     const folder=join(temp,id);
-    for(const dir of ['src','test','project','contracts','.github','scripts'])cpSync(join(root,dir),join(folder,dir),{recursive:true});
+    for(const dir of ['src','test','project','contracts','.github','scripts','assets'])cpSync(join(root,dir),join(folder,dir),{recursive:true});
     for(const file of ['ontology.json','README.md','package.json'])cpSync(join(root,file),join(folder,file));
     // A failing baseline must not be misreported as a killed mutant.
     // Read the actual target-owned oracle before changing any source bytes.

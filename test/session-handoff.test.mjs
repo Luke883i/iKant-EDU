@@ -37,7 +37,8 @@ test('HANDOFF graph: actual transitive runtime closure and ontology asset, no MC
  const read=p=>readFileSync(join(ROOT,p));
  const graph=dependencyClosure(read);
  assert.equal(SOURCE_FILES.length,9);
- assert.deepEqual(graph,SOURCE_FILES.filter(x=>x!=='package.json').sort());
+ assert.deepEqual(graph,[...SOURCE_FILES.filter(x=>x!=='package.json'),BRAND_PATH].sort());
+ assert.ok(graph.includes(BRAND_PATH));
  assert.ok(graph.includes('ontology.json'));
  assert.ok(graph.includes('src/faculties.mjs'));
  assert.ok(!graph.includes('src/server.mjs'));
@@ -124,6 +125,10 @@ test('HANDOFF one-layer offline ZIP: bounded verify -> original source-lock Node
   assert.equal(lines[1].source_git_head,a.head);
   assert.equal(lines[1].oneshell.slots.A,lines[1].answer);
   assert.equal(lines[1].visual.slots.A,lines[1].answer);
+  assert.equal(lines[1].visual.header.logo_status,'VERIFIED');
+  assert.equal(lines[1].visual.header.title,'iKant OneShell');
+  assert.match(lines[1].visual.markdown_fallback_utf8,
+    /^!\[Logo iKant\]\(assets\/branding\/ikant-oneshell\.png\) - \*\*iKant OneShell\*\*/);
   assert.equal(lines[1].mcp_invoked,false);
   assert.equal(lines[1].native_chat_delivery,'NOT_ATTESTED');
   assert.equal(lines[2].status,'ALREADY_APPLIED');
@@ -324,5 +329,28 @@ test('BRAND handoff negative: logo in Git tracked working tree must not be silen
   raw[raw.length-16]^=1;
   writeFileSync(asset,raw);
   assert.throws(()=>buildFromGit({directory:dir}),/SOURCE_TRACKED_DIRTY/);
+ }finally{rmSync(dir,{recursive:true,force:true})}
+});
+
+test('BRAND negative: unreviewed second logo enters actual source graph and blocks packaging',()=>{
+ const dir=fixture();
+ try{
+  const file=join(dir,'src/oneshell-visual.mjs');
+  commit(dir,'src/oneshell-visual.mjs',readFileSync(file,'utf8')+
+   "\nconst unreviewed=new URL('../assets/branding/second-logo.png',import.meta.url);\n");
+  assert.throws(()=>buildFromGit({directory:dir}),/SOURCE_NOT_REGULAR_GIT_BLOB/);
+ }finally{rmSync(dir,{recursive:true,force:true})}
+});
+
+test('BRAND handoff negative: missing logo inside a recomputed-hash ZIP is rejected before extraction',()=>{
+ const dir=mkdtempSync(join(tmpdir(),'ikant-brand-missing-'));
+ try{
+  const a=buildFromGit({directory:ROOT}),stage=join(dir,'stage');
+  stagePayload(a.payload,stage);
+  rmSync(join(stage,BRAND_PATH));
+  const zip=join(dir,'no-image.zip');zipStage(stage,zip);
+  assert.throws(()=>verifyZip(zip,a.head,join(dir,'reject'),sha256(readFileSync(zip))),
+    /BRAND_ASSET_MISMATCH/);
+  assert.equal(existsSync(join(dir,'reject')),false);
  }finally{rmSync(dir,{recursive:true,force:true})}
 });

@@ -137,7 +137,7 @@ function checkOwnerBoundary(read,paths){
 function verifyGraph(read){
  const listed=filesList();
  const actual=dependencyClosure(read);
- if(JSON.stringify(actual)!==JSON.stringify(listed.filter(p=>p!=='package.json')))
+ if(JSON.stringify(actual)!==JSON.stringify([...listed.filter(p=>p!=='package.json'),BRAND_PATH].sort()))
   die('SOURCE_GRAPH_DRIFT');
  const packageInfo=JSON.parse(read('package.json').toString('utf8'));
  if(['dependencies','optionalDependencies','peerDependencies'].some(x=>
