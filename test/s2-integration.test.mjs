@@ -7,7 +7,7 @@ import {
  verifyLocalTurnReceipt, evaluateCentralCoherence, validateCentralCoherence,
  addEvidence
 } from '../src/core.mjs';
-import {createMcpRuntime} from '../src/server.mjs';
+import {createMcpRuntime,TOOLS} from '../src/server.mjs';
 
 const specimen=JSON.parse(readFileSync(new URL('../contracts/s2-cognitive-integration-dod.json',import.meta.url),'utf8'));
 const checks={
@@ -149,13 +149,22 @@ test('S2 receipt tampering: subject/feedback/coherence are not independent proof
 });
 
 test('S2 MCP actual consumer: original server routes bound Node answers, no new host owner',async()=>{
- const m=createMcpRuntime({principal:'s2_demo'});
+ const m=createMcpRuntime({principal:'s2_demo',allowFeedback:true});
  try{
   const a=await m.callTool('ikant_turn',{text:'Sono un uomo, descrivi la mia natura ontologica',requestId:'s2-mcp1'});
   assert.equal(a.intent.subject_scope,'HUMAN');
   assert.match(a.answer,/La domanda riguarda la natura umana/);
   assert.equal(a.native_chat_actor,'NOT_ATTESTED');
   assert.equal(a.permissions.material_action,false);
+  const feedbackSchema=TOOLS.find(x=>x.name==='ikant_turn').inputSchema.properties.feedback;
+  assert.deepEqual(feedbackSchema.required,['correct','turn']);
+  assert.ok(feedbackSchema.properties.requestId);
+  await assert.rejects(()=>m.callTool('ikant_turn',{text:'Proseguo',requestId:'s2-mcp2',feedback:{correct:false,turn:1,requestId:'wrong'}}),/request ID mismatch/);
+  const b=await m.callTool('ikant_turn',{text:'Proseguo',requestId:'s2-mcp2',feedback:{correct:false,turn:1,requestId:'s2-mcp1'}});
+  assert.equal(b.feedback_binding.target_turn,1);
+  assert.equal(b.feedback_binding.target_request_id,'s2-mcp1');
+  assert.equal(b.feedback_binding.world_observation_attested,false);
+  assert.equal(b.evidence.verified_external,0);
  }finally{m.vault.close()}
 });
 

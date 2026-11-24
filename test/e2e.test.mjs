@@ -1025,7 +1025,7 @@ test('R8 MCP privacy: operator consent for feedback and provider sensor sharing 
   const call=(id,args)=>m.handle({jsonrpc:'2.0',id,method:'tools/call',params:{name:'ikant_turn',arguments:args}});
   const b=await call(1,{text:'Testo',media:pngR8(0),shareMedia:true});
   assert.match(b.error.message,/PROVIDER_MEDIA_SHARING_NOT_AUTHORIZED/);
-  const c=await call(2,{text:'Testo',feedback:{correct:true}});
+  const c=await call(2,{text:'Testo',feedback:{correct:true,turn:1}});
   assert.match(c.error.message,/CALLER_FEEDBACK_REQUIRES_TRUSTED_OPERATOR_CHANNEL/);
 });
 test('R8 INTEGRATION negative: malformed new faculty priority or consumed link rejected',async()=>{
@@ -1338,7 +1338,7 @@ test('HARDEN HTTP operator gates: stdio and HTTP reject client-derived privilege
       [{text:'Ricorda',remember:true},'OPERATOR_PERSISTENCE_CONSENT_REQUIRED'],
       [{text:'Ricorda',shareMemory:true},'PROVIDER_MEMORY_SHARING_NOT_AUTHORIZED'],
       [{text:'Test',shareMedia:true},'PROVIDER_MEDIA_SHARING_NOT_AUTHORIZED'],
-      [{text:'Test',feedback:{correct:true}},'CALLER_FEEDBACK_REQUIRES_TRUSTED_OPERATOR_CHANNEL'],
+      [{text:'Test',feedback:{correct:true,turn:1}},'CALLER_FEEDBACK_REQUIRES_TRUSTED_OPERATOR_CHANNEL'],
       [{text:'Test',principal:'other'},'UNDECLARED_TOOL_ARGUMENT'],
       [{text:'Test',allowFeedback:true},'UNDECLARED_TOOL_ARGUMENT'],
       [{text:'Test',approved:true},'UNDECLARED_TOOL_ARGUMENT']
