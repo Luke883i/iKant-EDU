@@ -3,15 +3,19 @@
  * cognitive owner. Semantic port from iKant_EDU six-slot OneShell and CORA's
  * scoped evidence pattern. Never interpret a text shell as a tool receipt.
  */
+import { verifyLocalTurnReceipt } from './core.mjs';
+
 export const ONE_SHELL_KEYS = Object.freeze(['ESITO','A','B','PROVA','EDGE','NEXT']);
 const STATUS = new Set(['PASS_SCOPED','NOT_RUN','UNKNOWN','BLOCKED_EXTERNAL','REFUTED']);
 const SECTION = /^(ESITO|A|B|PROVA|EDGE|NEXT) \| /;
+// Rendered control characters and bidi overrides can visually counterfeit a slot.
+const UNSAFE_PRESENTATION = /[\u0000-\u0008\u000b-\u001f\u007f\u2028-\u202e\u2066-\u2069]/u;
 
 export function renderOneShell(slots) {
   if (!slots || typeof slots !== 'object' || Array.isArray(slots) ||
       Object.keys(slots).length !== ONE_SHELL_KEYS.length ||
       ONE_SHELL_KEYS.some(k => !Object.hasOwn(slots,k) ||
-        typeof slots[k] !== 'string' || !slots[k].trim() || slots[k].includes('\0')))
+        typeof slots[k] !== 'string' || !slots[k].trim() || UNSAFE_PRESENTATION.test(slots[k])))
     throw new TypeError('ONESHELL_SLOTS_INVALID');
   if (!STATUS.has(slots.ESITO.split(/\s|:/)[0]) || slots.ESITO.includes('\n'))
     throw new TypeError('ONESHELL_STATUS_INVALID');
@@ -21,7 +25,7 @@ export function renderOneShell(slots) {
 }
 
 export function parseOneShell(text) {
-  if (typeof text !== 'string' || !text || text.includes('\0'))throw new TypeError('ONESHELL_TEXT_INVALID');
+  if (typeof text !== 'string' || !text || UNSAFE_PRESENTATION.test(text))throw new TypeError('ONESHELL_TEXT_INVALID');
   const lines=text.split('\n'),slots={}; let key=null;
   for(const line of lines){
     const m=SECTION.exec(line);
@@ -39,10 +43,14 @@ export function parseOneShell(text) {
   return slots;
 }
 
-export function runtimeOneShell({result,persistence,receiptVerified=false}) {
-  if(!receiptVerified || result?.schema!=='ikant-edu-turn/1' ||
+export function runtimeOneShell({result,persistence,state,text,media=null,principal,session}={}) {
+  // A caller-supplied true flag is never evidence: recompute the exact core oracle.
+  if(!state || typeof text!=='string' || typeof principal!=='string' ||
+    typeof session!=='string' || result?.schema!=='ikant-edu-turn/1' ||
     result.identity!=='iKant' || typeof result.answer!=='string' || !result.answer.trim() ||
     result.receipt?.evidence_class!=='LOCAL_SOFTWARE_SELF_RECEIPT')
+    throw new TypeError('ONESHELL_RUNTIME_PROOF_REQUIRED');
+  if(!verifyLocalTurnReceipt({state,result,text,media,principal,session}))
     throw new TypeError('ONESHELL_RUNTIME_PROOF_REQUIRED');
   const r=result.receipt;
   const slots={

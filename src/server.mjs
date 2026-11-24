@@ -76,7 +76,7 @@ export function createMcpRuntime({vault=new StateVault({dbPath:process.env.IKANT
       if(a.shareMemory===true&&!allowProviderMemory)throw rpcError(-32021,'PROVIDER_MEMORY_SHARING_NOT_AUTHORIZED');
       if(a.shareMedia===true&&!allowProviderMedia)throw rpcError(-32021,'PROVIDER_MEDIA_SHARING_NOT_AUTHORIZED');
       if(a.feedback!=null&&!allowFeedback)throw rpcError(-32021,'CALLER_FEEDBACK_REQUIRES_TRUSTED_OPERATOR_CHANNEL');
-      const r=await vault.transact(principal,session,state=>{
+      const r=await vault.transact(principal,session,async state=>{
         if(a.requestId!=null){
           if(typeof a.requestId!=='string'||!/^[\w-]{1,90}$/.test(a.requestId)) throw rpcError(-32602,'invalid request id');
           const known=(state.requestKeys??[]).find(x=>x.id===a.requestId);
@@ -85,7 +85,12 @@ export function createMcpRuntime({vault=new StateVault({dbPath:process.env.IKANT
             return {state,result:{status:'ALREADY_APPLIED',turn:known.turn,request_id:a.requestId,answer_replay:'UNAVAILABLE_USE_READBACK'},noWrite:true};
           }
         }
-        return cognitiveTurn({text:a.text,state,principal,session,remember:a.remember===true,provider,shareMemoryWithProvider:a.shareMemory===true&&allowProviderMemory,media:a.media??null,shareMediaWithProvider:a.shareMedia===true&&allowProviderMedia,feedback:a.feedback??null,requestId:a.requestId??null,requestFingerprint:a.requestId!=null?fingerprint(a):null});
+        const candidate=await cognitiveTurn({text:a.text,state,principal,session,remember:a.remember===true,provider,shareMemoryWithProvider:a.shareMemory===true&&allowProviderMemory,media:a.media??null,shareMediaWithProvider:a.shareMedia===true&&allowProviderMedia,feedback:a.feedback??null,requestId:a.requestId??null,requestFingerprint:a.requestId!=null?fingerprint(a):null});
+        const evidence={state:candidate.state,result:candidate.result,text:a.text,media:a.media??null,principal,session};
+        if(!verifyLocalTurnReceipt(evidence))throw new Error('MCP_PRECOMMIT_TURN_RECEIPT_MISMATCH');
+        // Preflight before any state write: malformed provider text cannot commit an unrenderable turn.
+        runtimeOneShell({...evidence,persistence:{status:'NOT_COMMITTED_PREFLIGHT'}});
+        return candidate;
       },{durable:a.remember===true,eventType:'TURN'});
       // Verify the exact core state/answer/constitution before presenting a
       // runtime-owned shell. A retry never manufactures a second iKant answer.
@@ -96,7 +101,7 @@ export function createMcpRuntime({vault=new StateVault({dbPath:process.env.IKANT
       const receiptVerified=verifyLocalTurnReceipt({state:r.state,result:r.result,
         text:a.text,media:a.media??null,principal,session});
       if(!receiptVerified)throw new Error('MCP_TURN_RECEIPT_MISMATCH');
-      const oneshell=runtimeOneShell({result:r.result,persistence:r.persistence,receiptVerified});
+      const oneshell=runtimeOneShell({result:r.result,persistence:r.persistence,state:r.state,text:a.text,media:a.media??null,principal,session});
       locallyObserved++;
       return {...r.result,persistence:r.persistence,oneshell};
     }

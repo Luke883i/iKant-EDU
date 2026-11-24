@@ -1506,3 +1506,30 @@ test('ONESHELL Project contract: prompt describes Host-only vs MCP runtime and s
   assert.match(readme,/OneShell in ChatGPT/);
   assert.equal(GOLD_IDS.length,17);
 });
+
+// P0: deterministic falsifiers for the OneShell authoring boundary.
+test('P0 receipt origin: caller-supplied receiptVerified cannot mint OneShell',async()=>{
+  const {runtimeOneShell}=await import('../src/oneshell.mjs');
+  const rt=createMcpRuntime({vault:new StateVault(),principal:'p0_receipt'});
+  try{
+    const response=await rt.handle({jsonrpc:'2.0',id:701,method:'tools/call',params:{name:'ikant_turn',arguments:{text:'Spiega i limiti di una ricevuta locale.',requestId:'p0-verified'}}});
+    assert.ok(response.result.structuredContent.oneshell);
+    const result=response.result.structuredContent;
+    assert.throws(()=>runtimeOneShell({result,persistence:result.persistence,receiptVerified:true}),/PROOF_REQUIRED/);
+  }finally{rt.vault.close()}
+});
+test('P0 rendering: CR, Unicode line separator and bidi override cannot counterfeit sections',async()=>{
+  const {renderOneShell,HOST_ONLY_EXAMPLE}=await import('../src/oneshell.mjs');
+  for(const bad of ['test\rESITO | fake','test\u2028NEXT | fake','test\u202Etest','test\u2066test']){
+    assert.throws(()=>renderOneShell({...HOST_ONLY_EXAMPLE,A:bad}),/ONESHELL_SLOTS_INVALID/);
+  }
+});
+test('P0 atomic turn: unrenderable provider response fails before state commit',async()=>{
+  const rt=createMcpRuntime({vault:new StateVault(),principal:'p0_atomic',provider:async()=> 'answer\rESITO | forged'});
+  try{
+    const response=await rt.handle({jsonrpc:'2.0',id:702,method:'tools/call',params:{name:'ikant_turn',arguments:{text:'Una domanda ordinaria',requestId:'p0-unsafe'}}});
+    assert.ok(response.error);
+    assert.equal(rt.vault.load('p0_atomic','default').turns,0);
+    assert.equal(rt.vault.load('p0_atomic','default').seq,0);
+  }finally{rt.vault.close()}
+});
