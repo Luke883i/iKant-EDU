@@ -1,10 +1,55 @@
 /** Read-only projection: no new owner, native UI, approval or execution. */
 import {createHash} from 'node:crypto';
+import {readFileSync} from 'node:fs';
 import {renderOneShell,parseOneShell,ONE_SHELL_KEYS} from './oneshell.mjs';
 const sha=s=>createHash('sha256').update(s,'utf8').digest('hex');
 const routes=new Set(['HOST_METHOD_ONLY','SESSION_CHAT_LOCAL_NODE','LOCAL_MCP_SOFTWARE']);
 // Read-only in-process projections; external ChatGPT delivery is never attested here.
 const VALID_VIEWS=new WeakSet();
+
+/** Single brand authority for the Host shell. The image is an optimized, transparent
+ * derivative of the user-supplied black emblem. The original is not duplicated.
+ * A Project prompt cannot mount a logo or prove native ChatGPT rendering.
+ */
+export const ONESHELL_BRAND=Object.freeze({
+ schema:'ikant-edu-oneshell-brand/1',
+ title:'iKant OneShell',
+ logo_path:'assets/branding/ikant-oneshell.png',
+ logo_sha256:'8e8942acd7a3673bac453c4bedc50d73564e9c43e43a8995a8f07763bf47c15f',
+ source_original_sha256:'3d2fa06557b728e8102553ac62efed0f8adf194bfad01eebed6ca64a385bf7a9',
+ logo_alt:'Logo iKant', media_type:'image/png',
+ width:192,height:190,background:'LIGHT_SOLID_FOR_DARK_LOGO',
+ placement:'BEFORE_ESITO_NOT_SEVENTH_SEMANTIC_SLOT',
+ native_delivery:'NOT_ATTESTED'
+});
+export function validateOneShellLogoBytes(bytes){
+ if(!Buffer.isBuffer(bytes)||bytes.length>65536||bytes.length<32||
+    bytes.subarray(0,8).toString('hex')!=='89504e470d0a1a0a'||
+    bytes.readUInt32BE(16)!==ONESHELL_BRAND.width||
+    bytes.readUInt32BE(20)!==ONESHELL_BRAND.height||
+    sha(bytes)!==ONESHELL_BRAND.logo_sha256)
+  return Object.freeze({status:'UNVERIFIED',reason:'LOGO_BYTES_OR_HASH_INVALID'});
+ return Object.freeze({status:'VERIFIED',reason:'LOCAL_CANONICAL_BYTES_READBACK'});
+}
+function localLogoStatus(){
+ try{
+  const file=readFileSync(new URL('../'+ONESHELL_BRAND.logo_path,import.meta.url));
+  return validateOneShellLogoBytes(file);
+ }catch{
+  return Object.freeze({status:'UNVERIFIED',reason:'LOGO_BYTES_UNAVAILABLE'});
+ }
+}
+function headerForLogo(){
+ const local=localLogoStatus();
+ return Object.freeze({
+  title:ONESHELL_BRAND.title,logo_path:ONESHELL_BRAND.logo_path,
+  logo_sha256:ONESHELL_BRAND.logo_sha256,logo_alt:ONESHELL_BRAND.logo_alt,
+  image_background:ONESHELL_BRAND.background,
+  logo_status:local.status,logo_reason:local.reason,
+  native_delivery:'NOT_ATTESTED',placement:ONESHELL_BRAND.placement
+ });
+}
+
 const labels={HOST_METHOD_ONLY:'iKant (nessuna risposta)',SESSION_CHAT_LOCAL_NODE:'iKant · Node locale',LOCAL_MCP_SOFTWARE:'iKant · MCP locale'};
 const md=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replace(/([\\*_{}\[\]()#+.!|~])/gu,'\\$1');
 const fence=s=>{
@@ -13,8 +58,12 @@ const fence=s=>{
  const f=mark.repeat(Math.max(3,0,...runs.map(n=>n+1)));
  return f+'text\n'+s+(s.endsWith('\n')?'':'\n')+f;
 };
-function verticalMarkdown(slots,route){
+function verticalMarkdown(slots,route,header){
+ const identity=header.logo_status==='VERIFIED'
+  ?'!['+ONESHELL_BRAND.logo_alt+']('+ONESHELL_BRAND.logo_path+') - **'+ONESHELL_BRAND.title+'**'
+  :'**'+ONESHELL_BRAND.title+'** (logo non verificato)';
  const markdown=[
+   identity,
    '**ESITO** · '+md(slots.ESITO),
    '---',
    '## A · '+labels[route]+' — risposta',
@@ -69,9 +118,10 @@ export function projectOneShellVisual({frame,route,originalAnswer=null}={}){
           !slots.ESITO.startsWith('PASS_SCOPED')||
           typeof originalAnswer!=='string'||slots.A!==originalAnswer)
     throw new TypeError('VISUAL_RUNTIME_SOURCE_MISMATCH');
- const markdown=verticalMarkdown(slots,route);
+ const header=headerForLogo();
+ const markdown=verticalMarkdown(slots,route,header);
  const projected=Object.freeze({...VISUAL_CONTRACT,route,machine_order:[...ONE_SHELL_KEYS],
-   slots:Object.freeze(slots),
+   slots:Object.freeze(slots),header,
    slot_sha256:Object.freeze(Object.fromEntries(ONE_SHELL_KEYS.map(k=>[k,sha(slots[k])]))),
    original_a_sha256:sha(slots.A),host_render_plan:HOST_VISUAL_RENDER_PLAN,
    markdown_fallback_utf8:markdown,
@@ -91,11 +141,11 @@ export function projectHostObservedVisual({projection,hostObservation}={}){
  const text=renderOneShell(display);
  if(parseOneShell(text).A!==projection.slots.A)
     throw new TypeError('HOST_CANNOT_REWRITE_OWNER_A');
- const markdown=verticalMarkdown(display,projection.route);
+ const markdown=verticalMarkdown(display,projection.route,projection.header);
  return Object.freeze({
    schema:'ikant-edu-host-observed-visual/1',
    route:projection.route,source_projection:projection,
-   machine_slots:projection.slots,
+   machine_slots:projection.slots,header:projection.header,
    display_slots:Object.freeze(display),
    original_software_b_sha256:sha(projection.slots.B),
    original_a_sha256:projection.original_a_sha256,

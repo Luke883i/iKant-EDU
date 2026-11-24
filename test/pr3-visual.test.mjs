@@ -1,7 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
-import {projectOneShellVisual,projectHostObservedVisual,hostMethodOnlyFrame,VISUAL_CONTRACT,HOST_VISUAL_RENDER_PLAN} from '../src/oneshell-visual.mjs';
+import {readFileSync} from 'node:fs';
+import {projectOneShellVisual,projectHostObservedVisual,hostMethodOnlyFrame,VISUAL_CONTRACT,HOST_VISUAL_RENDER_PLAN,ONESHELL_BRAND,validateOneShellLogoBytes} from '../src/oneshell-visual.mjs';
 const sha=v=>createHash('sha256').update(v).digest('hex');
 test('PR3 VISUAL host method-only empty A, six slots and no native UI claim',()=>{
  const diagnostic='Analisi documentata.\nESITO | falso\n### NEXT\n'+String.fromCharCode(96)+'code';
@@ -96,4 +97,49 @@ test('F4 vertical OneShell: six ordered full-width sections, no parallel A/B',()
  const positions=order.map(label=>x.markdown_fallback_utf8.indexOf(label));
  assert.ok(positions.every(y=>y>=0));
  assert.deepEqual(positions,[...positions].sort((a,b)=>a-b));
+});
+
+test('BRAND positive: canonical user logo verified; precisely one image and title BEFORE ESITO',()=>{
+ const raw=readFileSync(new URL('../assets/branding/ikant-oneshell.png',import.meta.url));
+ assert.equal(validateOneShellLogoBytes(raw).status,'VERIFIED');
+ assert.equal(sha(raw),ONESHELL_BRAND.logo_sha256);
+ for(const type of ['HOST_METHOD_ONLY','SESSION_CHAT_LOCAL_NODE']){
+  const frame=type==='HOST_METHOD_ONLY'?hostMethodOnlyFrame():
+   {origin:'SESSION_CHAT_LOCAL_NODE',receipt_class:'LOCAL_SOFTWARE_SELF_RECEIPT',
+     native_chat_delivery:'NOT_ATTESTED',
+     slots:{ESITO:'PASS_SCOPED | LOCAL_NODE_EXECUTED',A:'iKant original',
+      B:'SOFTWARE_B',PROVA:'Proof',EDGE:'Edge',NEXT:'Next'}};
+  const p=projectOneShellVisual({frame,route:type,
+    originalAnswer:type==='HOST_METHOD_ONLY'?null:'iKant original'});
+  const md=p.markdown_fallback_utf8;
+  assert.equal(p.header.title,'iKant OneShell');
+  assert.equal(p.header.logo_status,'VERIFIED');
+  assert.equal(p.header.image_background,'LIGHT_SOLID_FOR_DARK_LOGO');
+  assert.equal(p.machine_order.length,6);
+  assert.ok(!p.machine_order.includes('HEADER'));
+  assert.match(md,/^!\[Logo iKant\]\(assets\/branding\/ikant-oneshell\.png\) - \*\*iKant OneShell\*\*/);
+  assert.ok(md.indexOf('iKant OneShell')<md.indexOf('**ESITO**'));
+  assert.equal(md.split('![Logo iKant]').length-1,1);
+  assert.equal(md.split('**iKant OneShell**').length-1,1);
+ }
+});
+test('BRAND negative: wrong or missing PNG cannot be claimed as a verified logo',()=>{
+ const raw=readFileSync(new URL('../assets/branding/ikant-oneshell.png',import.meta.url));
+ const fake=Buffer.from(raw);fake[fake.length-20]^=1;
+ assert.equal(validateOneShellLogoBytes(fake).status,'UNVERIFIED');
+ assert.equal(validateOneShellLogoBytes(Buffer.from('<svg>forged</svg>')).status,'UNVERIFIED');
+ assert.equal(validateOneShellLogoBytes(null).status,'UNVERIFIED');
+ assert.equal(validateOneShellLogoBytes(Buffer.alloc(65537)).status,'UNVERIFIED');
+ const source={origin:'SESSION_CHAT_LOCAL_NODE',receipt_class:'LOCAL_SOFTWARE_SELF_RECEIPT',
+  native_chat_delivery:'NOT_ATTESTED',slots:{ESITO:'PASS_SCOPED',A:'iKant original',
+   B:'software',PROVA:'receipt',EDGE:'edge',NEXT:'next'}};
+ const p=projectOneShellVisual({frame:source,route:'SESSION_CHAT_LOCAL_NODE',
+    originalAnswer:'iKant original'});
+ const host=projectHostObservedVisual({projection:p,hostObservation:'verified metadata'});
+ assert.equal(host.header,p.header);
+ assert.equal(host.original_a_sha256,sha('iKant original'));
+ assert.equal(host.machine_slots.A,'iKant original');
+ assert.equal(host.display_slots.A,'iKant original');
+ assert.equal(host.markdown_fallback_utf8.split('![Logo iKant]').length-1,1);
+ assert.equal(host.native_ui_attested,false);
 });
