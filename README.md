@@ -4,6 +4,68 @@
 
 **Central cognitive unity principle:** Un solo iKant-EDU, un solo core, una sola autorita di scrittura; molte facolta cognitive coordinate, misurate e falsificabili. The principle is enforced by the [S2 AND-DoD contract](contracts/s2-cognitive-integration-dod.json), not a new runtime owner.
 
+## Engineering self-model and source-bound impact forecasts
+
+**One core, one writer.** This capability is a new *read-only view of the existing
+`ikant_status` tool*, not a separate cognitive engine, permission service, memory
+writer or agent. No new files, tools, owners or writers are introduced by its
+implementation. Existing no-argument `ikant_status` continues to return the same
+17-Gold list. The original `ikant_turn`, session-chat A, StateVault and OneShell
+contract are unchanged.
+
+To interrogate the model in an approved Git checkout, call `ikant_status` with
+`{"view":"engineering","expectedHead":"<40-character checkout HEAD>","question":"core"}`.
+The Node runner verifies the expected HEAD, Git tree and nine original source
+blobs *in its own repository*; a copied receipt, different checkout, source drift
+or ZIP without Git fails closed. There are 13 bounded question keys in the
+exported `ENGINEERING_QUESTIONS` list; free-form guesses return `UNKNOWN_QUESTION`.
+The method **cannot attest GitHub origin**, independently verified world truth,
+subjective experience or native ChatGPT event delivery. The current source
+witness is a real local Git readback, not a cryptographic endorsement by a human.
+
+For a controlled forecast, use `{"view":"engineering","expectedHead":"<HEAD>",
+"text":"Scegli una strategia per 12 mesi per il team e i clienti",
+"facet":"PLANNING"}`. The result compares the original decision with a pure
+existing-faculty ablation. Optional `observedMode` is explicitly **caller-reported**,
+never promoted to an independent physical observation. The product changes no
+persisted beliefs during this preview. A separate test runner physically mutates
+source copies to test three preregistered forecasts; if the model is wrong, the
+pure reconciliation returns `REVISE_HYPOTHESIS_AND_RETEST`, not a new authority.
+
+### S3 abstract DoD and backward AND dependencies
+
+**S3 ROOT = AND:** iKant-EDU accurately identifies its source-scoped engineering
+owners, capabilities and limits, predicts the impact of reversible changes before
+they occur, confronts predictions with independent runtime mutation witnesses,
+and produces an auditable bounded correction without adding a second engine,
+owner, writer, side-effect or external attestation.
+
+| Leaf | Layer | Positive oracle | Negative falsifier |
+|---|---|---|---|
+| ENG-SRC-01 | SOURCE | Actual checked-out Git HEAD/tree plus nine source blobs reopened | Stale HEAD, forged receipt, alternate checkout |
+| ENG-SRC-02 | SOURCE | 17 real ontology Gold with actual consumer and named oracle | Fake Gold or unsupported question yields UNKNOWN |
+| ENG-SRC-03 | SOURCE | Original core, StateVault, Gold and public tool preserved | New write path, fake owner or replacement tool rejected |
+| ENG-RUN-01 | TARGET_RUNTIME | 13 preregistered bounded engineering QA keys | Unknown question cannot produce an invented technical fact |
+| ENG-RUN-02 | TARGET_RUNTIME | Reread source on every engineering request | Fabricated self-hash or valid receipt from another checkout rejected |
+| ENG-RUN-03 | TARGET_RUNTIME | Predict three decision changes before physical mutation | Lesion failing to change actual consumer mode refutes the forecast |
+| ENG-RUN-04 | TARGET_RUNTIME | Reconcile physical observations with actual prediction | Forged forecast and rehashed wrong mode refused; contradictory witness requests retest |
+| ENG-RUN-05 | TARGET_RUNTIME | Engineering status leaves StateVault and A untouched | Status call creating durable write or synthetic iKant answer fails |
+| ENG-RUN-06 | TARGET_RUNTIME | Existing tests, permissions, identity and receipt oracles all green | Existing negative cases, Gold mutations or host claims survive |
+| ENG-EXT-01 | EXTERNAL | GitHub CI green on *exact published PR SHA* | Incomplete, failing or mismatched SHA blocks acceptance |
+
+AND dependency graph: ENG-SRC-01 -> ENG-RUN-02 -> ENG-RUN-01 -> ENG-RUN-03
+-> ENG-RUN-04; ENG-SRC-02 and ENG-SRC-03 constrain all runtime leaves;
+ENG-RUN-05 and ENG-RUN-06 preserve the original product; ENG-EXT-01 requires
+every SOURCE and TARGET_RUNTIME leaf. The external reviewer and merge are human
+decisions, not automated by these checks. A real ChatGPT-native ingress witness
+is a **separate global DoD** and not included in local S3 acceptance.
+
+**Falsification and rollback:** `npm test` includes actual physical source
+lesions, independent QA, forged Git receipts, neutral source control and
+prediction mutations. `npm run falsify` retains target-owned physical Gold
+mutants. Revert the engineering status/core commits in reverse order; no schema
+migration or state recovery is required. A receipt digest is not a signature.
+
 **Canonical OneShell identity:** [logo](assets/branding/ikant-oneshell.png) · **iKant OneShell**. One verified emblem, embedded in the existing one-ZIP handoff. The Host renders the logo and exact title ABOVE ESITO, then six vertically stacked regions; if image bytes are inaccessible or invalid, use title-only and disclose the gap. The original iKant A, machine B and native UI attestation are unchanged.
 
 **Current session-chat A ownership:** [design/DoDs](docs/SESSION_CHAT_A_OWNER.md). A is original iKant Node output or exactly blank; the Host never authors A. MCP is a separate surface.
