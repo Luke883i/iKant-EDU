@@ -1,5 +1,7 @@
 # iKant-EDU
 
+**Current session-chat A ownership:** [design/DoDs](docs/SESSION_CHAT_A_OWNER.md). A is original iKant Node output or exactly blank; the Host never authors A. MCP is a separate surface.
+
 **New Project installation/first-turn bootstrap:** [project/INSTALL_SESSION_CHAT.md](project/INSTALL_SESSION_CHAT.md).
 
 **TEST1 remedy:** successful `session-chat-offline-handoff` GitHub Actions builds one short-lived ZIP from nine Git HEAD runtime blobs plus a Git-locked read-only verifier and source-lock. The Host links the real artifact and requests one human download/upload; no container DNS, no text-copy file relay and no nested ZIP.
@@ -7,9 +9,7 @@
 ## PR3: EDU within ChatGPT session-chat is not MCP
 
 ChatGPT Project instructions are **method-only by default**; they do **not**
-start Node, confer a runtime identity or mount an MCP application. The Host may
-give a useful EDU answer labelled HOST_ONLY / NOT_RUN, using the six-slot
-OneShell presentation without pretending to be the original software.
+start Node, confer a runtime identity or mount an MCP application. The Host may report diagnostics labelled HOST_ONLY / NOT_RUN in B, PROVA, EDGE and NEXT, but A must remain exactly blank when no verified local Node answer exists.
 
 For a real, separately authorized local Node turn, run
 `npm run session-chat` from the checked-out repository **in an approved
@@ -41,7 +41,7 @@ ChatGPT Project, then test the answer. This is a manual setup; the repository
 cannot attest that the installed text matches the Git source.
 
 The six ordered OneShell regions are **ESITO | A | B | PROVA | EDGE | NEXT**.
-The answer belongs in A; the Host/runtime distinction and proof must remain
+Only a verified runtime answer belongs in A; absent verified iKant output it stays blank. The Host/runtime distinction and proof must remain
 visible in the other regions. Present them in a readable native layout when
 available, otherwise as plain text. This is a **presentation contract**,
 not a ChatGPT widget, second agent, digital signature or native UI extension.
@@ -50,11 +50,11 @@ not a ChatGPT widget, second agent, digital signature or native UI extension.
 
 ```text
 ESITO | NOT_RUN | HOST_ONLY
-A | HOST ChatGPT (non runtime iKant): questa risposta deriva solo dalla chat.
+A | 
 B | HOST: ikant_turn NON ESEGUITO.
 PROVA | NESSUNA RICEVUTA RUNTIME.
 EDGE | Nessuna connessione/esecuzione MCP iKant osservata.
-NEXT | Collegare e invocare il server MCP, se disponibile.
+NEXT | Invocare il runner Node session-chat autorizzato, se disponibile.
 ```
 
 **Path 2 -- actual connected `ikant_turn`:** the tool now returns an extra

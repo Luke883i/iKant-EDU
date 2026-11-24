@@ -1,0 +1,26 @@
+{
+  "schema": "ikant-session-chat-a-owner-dod/1",
+  "authority": 0,
+  "base_head": "a1f8a0ce98af1a347ce98065720de6be132f3978",
+  "abstract_dod": "For every substantive EDU turn in ChatGPT session-chat, A is exactly the unmodified answer of one independently observed, source-verified SESSION_CHAT_LOCAL_NODE turn with valid local receipt, or the empty string. The Host owns runner selection, display, and diagnostics, never A. No MCP, second cognitive owner, second writer, invented continuity, fake automatic dispatch, or permission inferred from user input.",
+  "host_chosen_session_port": {
+    "what_required": "Per user turn, use an actually available authorized Node >=22.13 execution surface; run source-verified src/session-bootstrap.mjs --run <HEAD> <ABSOLUTE_SOURCE_LOCK> and submit exact user text via JSON-lines with unique requestId and stable session. Consume an observed ikant-edu-session-chat-turn/1 response. Keep the SAME process for ephemeral continuity; never retry an uncertain write with a new requestId.",
+    "how_delegated": "Host chooses the real execution tool, process transport, and UI layout; no implicit MCP, embedded connector, fixed container API, browser automation, or fake runtime bridge is mandated.",
+    "source_gate": "Independent GitHub artifact digest + complete ZIP/blob verification before execution, or verified local Git HEAD/blob readback. The same trust gate applies to each new process/source image.",
+    "accept": "PASS_SCOPED, SESSION_CHAT_LOCAL_NODE, new_turn=true, mcp_invoked=false, valid source and local receipt, answer===oneshell.slots.A===visual.slots.A, and observed response tied to this request. No untrusted pasted JSON may satisfy an invocation witness.",
+    "failure": "No authorized runner, blocked bootstrap, timeout, invalid or missing output, duplicate requestId, refusal, or mismatch => A must be exactly empty; diagnostics only in B, PROVA, EDGE, NEXT.",
+    "automation_ceiling": "Repository and Project instructions can prescribe dispatch and test a real session-local Node port, but cannot install or certify guaranteed per-message ChatGPT host triggering. This requires a separate external witness."
+  },
+  "invariants": ["A_OWNER_ONLY", "FAIL_CLOSED_BLANK_A", "SAME_PROCESS_SESSION_CONTINUITY", "HOST_CANNOT_AUTHOR_A", "NO_MCP_IN_SESSION_CHAT", "ONE_COGNITIVE_TURN_OWNER", "ONE_STATE_VAULT_WRITER", "NO_NATIVE_AUTORUN_CLAIM"],
+  "global_and_dod": "S1 AND S2 AND T1 AND T2 AND T3 AND X1",
+  "nodes": [
+    {"id":"S1","scope":"SOURCE","oracle":"Host-only method frame A is empty, OneShell rejects A on non-PASS statuses; tampered host payload fails, no fake fallback"},
+    {"id":"S2","scope":"SOURCE","oracle":"Canonical prompt specifies owner-only A, Host selects the available authorized Node port, no MCP or alleged prompt execution"},
+    {"id":"T1","scope":"TARGET_RUNTIME","oracle":"Actual two JSONL turns in one live Node process, two receipts bound to original answer, unmodified OneShell A, no MCP"},
+    {"id":"T2","scope":"TARGET_RUNTIME","oracle":"Duplicate request and invalid arguments produce no new A; Host blank-only fallback; malicious A and forged status are rejected"},
+    {"id":"T3","scope":"TARGET_RUNTIME","oracle":"Independent physical mutation of Host blank A or OneShell owner check fails dedicated regression test"},
+    {"id":"X1","scope":"EXTERNAL","oracle":"Actual ChatGPT session automatically invokes an authorized verified runner for every substantive EDU user turn; independent observed no-response leaves A empty; user verifies display","state":"BLOCKED_EXTERNAL"}
+  ],
+  "result_ceiling": "SOURCE_TARGET_SCOPED_PASS; EXTERNAL_AUTODISPATCH_NOT_ATTESTED",
+  "rollback": "Revert only this A-owner session-chat slice; no second owner, MCP installation, or alteration of main or installed Project instructions."
+}

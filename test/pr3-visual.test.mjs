@@ -3,21 +3,22 @@ import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import {projectOneShellVisual,hostMethodOnlyFrame,VISUAL_CONTRACT,HOST_VISUAL_RENDER_PLAN} from '../src/oneshell-visual.mjs';
 const sha=v=>createHash('sha256').update(v).digest('hex');
-test('PR3 VISUAL host method-only useful A, six slots and no native UI claim',()=>{
- const a='Analisi documentata.\nESITO | falso\n### NEXT\n'+String.fromCharCode(96)+'code';
- const f=hostMethodOnlyFrame(a);
+test('PR3 VISUAL host method-only empty A, six slots and no native UI claim',()=>{
+ const diagnostic='Analisi documentata.\nESITO | falso\n### NEXT\n'+String.fromCharCode(96)+'code';
+ const f=hostMethodOnlyFrame({edge:diagnostic});
  const p=projectOneShellVisual({frame:f,route:'HOST_METHOD_ONLY'});
- assert.equal(p.slots.A,a);
- assert.equal(p.original_a_sha256,sha(a));
+ assert.equal(p.slots.A,'');
+ assert.equal(p.slots.EDGE,diagnostic);
+ assert.equal(p.original_a_sha256,sha(''));
  assert.deepEqual(p.machine_order,['ESITO','A','B','PROVA','EDGE','NEXT']);
  assert.equal(p.native_ui_attested,false);
  assert.equal(p.host_delivery_attested,false);
- assert.equal(p.markdown_fallback_utf8.includes('\nESITO | falso\n'),true);
+ assert.equal(p.markdown_fallback_utf8.includes('\nESITO | falso\n'),false);
  assert.match(p.markdown_fallback_utf8,/### PROVA/);
  assert.equal(VISUAL_CONTRACT.authority,0);
 });
 test('PR3 VISUAL negative: Host cannot masquerade as local runner or MCP',()=>{
- const f=hostMethodOnlyFrame('Risposta circoscritta.');
+ const f=hostMethodOnlyFrame();
  assert.throws(()=>projectOneShellVisual({frame:f,route:'SESSION_CHAT_LOCAL_NODE',originalAnswer:f.slots.A}),/SOURCE_MISMATCH/);
  assert.throws(()=>projectOneShellVisual({frame:{...f,text:undefined,slots:{...f.slots,ESITO:'PASS_SCOPED'}},route:'HOST_METHOD_ONLY'}));
  assert.throws(()=>projectOneShellVisual({frame:{...f,receipt_class:'LOCAL_SOFTWARE_SELF_RECEIPT'},route:'HOST_METHOD_ONLY'}));
@@ -39,7 +40,7 @@ test('PR3 VISUAL negative: hostile control characters rejected',()=>{
 
 test('H4.3 graphical Host shell is one read-only frame with a dominant original A',()=>{
  const answer='Owner answer exactly.\nNo second Host answer.';
- const frame=hostMethodOnlyFrame(answer);
+ const frame=hostMethodOnlyFrame();
  const projection=projectOneShellVisual({frame,route:'HOST_METHOD_ONLY'});
  const layout=projection.host_render_plan;
  assert.equal(layout.enclosure,'SINGLE_CONTIGUOUS_SIX_SLOT_FRAME');
@@ -51,8 +52,8 @@ test('H4.3 graphical Host shell is one read-only frame with a dominant original 
  assert.equal(layout.B,'HOST_OBSERVATIONS_ONLY_SOFTWARE_B_REMAINS_IN_CANONICAL_FRAME');
  assert.equal(layout.native_ui_attested,false);
  assert.equal(layout.host_delivery_attested,false);
- assert.equal(projection.slots.A,answer);
- assert.equal(projection.original_a_sha256,sha(answer));
+ assert.equal(projection.slots.A,'');
+ assert.equal(projection.original_a_sha256,sha(''));
  assert.equal(projection.slots.B,frame.slots.B);
  assert.equal(HOST_VISUAL_RENDER_PLAN.authority,0);
 });

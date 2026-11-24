@@ -3,7 +3,7 @@
   "authority": 0,
   "repository": "Luke883i/iKant-EDU",
   "base_main": "90babbdfaa54ddd10297443aa28d270b8ba2d2de",
-  "abstract_dod": "A ChatGPT session-chat user receives useful EDU help with truthful execution provenance and an A-dominant six-slot OneShell. Host-only responses never masquerade as iKant software; actual local Node turns reuse the existing core and writer without MCP or new owners. Native ChatGPT delivery remains independently testable. Bootstrapping is source-bound and requires actual host runner/file transfer; durable continuity requires separate operator/user grants.",
+  "abstract_dod": "A ChatGPT session-chat user receives useful EDU help with truthful execution provenance and an A-dominant six-slot OneShell. Host-only A is always blank; diagnostic Host text is confined to B/PROVA/EDGE/NEXT and never masquerades as iKant software; actual local Node turns reuse the existing core and writer without MCP or new owners. Native ChatGPT delivery remains independently testable. Bootstrapping is source-bound and requires actual host runner/file transfer; durable continuity requires separate operator/user grants.",
   "inherited_semantics": {
     "from_edu": {
       "pin": "80a33325a17570fd89a6b2ac23f6a4ec70671ccf",
@@ -35,7 +35,7 @@
     "HOST_METHOD_ONLY": {
       "execution": "NOT_RUN",
       "owner": "HOST_CHATGPT",
-      "voice": "HOST_AUTHORED",
+      "voice": "HOST_DIAGNOSTICS_ONLY_BLANK_A",
       "native_delivery": "NOT_ATTESTED"
     },
     "SESSION_CHAT_LOCAL_NODE": {

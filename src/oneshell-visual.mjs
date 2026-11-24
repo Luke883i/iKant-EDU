@@ -3,7 +3,7 @@ import {createHash} from 'node:crypto';
 import {renderOneShell,parseOneShell,ONE_SHELL_KEYS} from './oneshell.mjs';
 const sha=s=>createHash('sha256').update(s,'utf8').digest('hex');
 const routes=new Set(['HOST_METHOD_ONLY','SESSION_CHAT_LOCAL_NODE','LOCAL_MCP_SOFTWARE']);
-const labels={HOST_METHOD_ONLY:'Host ChatGPT',SESSION_CHAT_LOCAL_NODE:'iKant · Node locale',LOCAL_MCP_SOFTWARE:'iKant · MCP locale'};
+const labels={HOST_METHOD_ONLY:'iKant (nessuna risposta)',SESSION_CHAT_LOCAL_NODE:'iKant · Node locale',LOCAL_MCP_SOFTWARE:'iKant · MCP locale'};
 const md=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replace(/([\\*_{}\[\]()#+.!|~])/gu,'\\$1');
 const fence=s=>{
  const mark=String.fromCharCode(96);
@@ -18,7 +18,7 @@ export const HOST_VISUAL_RENDER_PLAN=Object.freeze({
  desktop:Object.freeze({A:'PRIMARY_TWO_THIRDS',B:'SMALL_HOST_ONE_THIRD'}),
  mobile:'SIX_STACKED_WITH_A_FULL_WIDTH',
  order:Object.freeze(['ESITO','A','B','PROVA','EDGE','NEXT']),
- A:'ORIGINAL_OWNER_ANSWER_EXACT_OR_HOST_ONLY_DISCLOSURE',
+ A:'VERIFIED_OWNER_ANSWER_EXACT_OR_EMPTY_NO_HOST_AUTHORSHIP',
  B:'HOST_OBSERVATIONS_ONLY_SOFTWARE_B_REMAINS_IN_CANONICAL_FRAME',
  original_software_B:'IMMUTABLE_MACHINE_RECEIPT_FIELD',
  PROVA:'FULL_NO_CLAIM_OF_EXTERNAL_SIGNATURE',
@@ -39,7 +39,7 @@ export function projectOneShellVisual({frame,route,originalAnswer=null}={}){
  const slots=parseOneShell(canonical);
  if(route==='HOST_METHOD_ONLY'){
    if(frame.origin!==route||frame.receipt_class!==undefined||
-      !slots.ESITO.startsWith('NOT_RUN')||!slots.B.includes('HOST')||
+      originalAnswer!==null||slots.A!==''||!slots.ESITO.startsWith('NOT_RUN')||!slots.B.includes('HOST')||
       !slots.PROVA.includes('NESSUNA RICEVUTA'))
      throw new TypeError('VISUAL_HOST_CANNOT_CLAIM_RUNTIME');
  }else if(frame.origin!==route||frame.native_chat_delivery!=='NOT_ATTESTED'||
@@ -51,7 +51,7 @@ export function projectOneShellVisual({frame,route,originalAnswer=null}={}){
    '**ESITO** · '+md(slots.ESITO),
    '---',
    '## A · '+labels[route]+' — risposta',
-   fence(slots.A),
+   ...(slots.A===''?[]:[fence(slots.A)]),
    '### B · Origine ed esecuzione',
    md(slots.B),
    '### PROVA · Evidenze',
@@ -69,10 +69,10 @@ export function projectOneShellVisual({frame,route,originalAnswer=null}={}){
    markdown_fallback_utf8:markdown,
    markdown_sha256:sha(markdown)});
 }
-export function hostMethodOnlyFrame(answer,{edge='Il runtime locale non e stato eseguito in questa chat.',next='Proseguire con una risposta Host EDU onesta e utile.'}={}){
- if(typeof answer!=='string'||!answer.trim())throw new TypeError('HOST_ANSWER_REQUIRED');
+export function hostMethodOnlyFrame({edge='Il runtime locale non e stato eseguito in questa chat.',next='Invocare il runner Node autorizzato per un nuovo turno EDU.'}={}){
+ if(arguments.length>1||typeof arguments[0]==='string')throw new TypeError('HOST_A_PROHIBITED');
  const slots={
-   ESITO:'NOT_RUN | HOST_ONLY | METHOD_ONLY', A:answer,
+   ESITO:'NOT_RUN | HOST_ONLY | METHOD_ONLY', A:'',
    B:'HOST ChatGPT: metodologia EDU; nessun processo Node, MCP o owner iKant eseguito.',
    PROVA:'NESSUNA RICEVUTA RUNTIME; nessuna persistenza o consegna nativa attestata.',
    EDGE:edge,NEXT:next

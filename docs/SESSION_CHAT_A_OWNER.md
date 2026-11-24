@@ -1,0 +1,11 @@
+# Session-chat A owner-only contract
+
+**Abstract DoD.** On every substantive EDU turn, OneShell A contains exactly the answer returned by an actually invoked and source-verified SESSION_CHAT_LOCAL_NODE process with a valid local receipt, or A is the empty string. The Host is forbidden to author, rewrite, summarize or place placeholders in A. B, PROVA, EDGE and NEXT may show Host observations and missing-proof diagnostics; no seventh region.
+
+**Integration port, not MCP.** The Host chooses HOW to reach a real authorized Node >=22.13 execution surface available in the session. It does not choose WHAT constitutes success: verify Git HEAD/source-lock or independent GitHub artifact digest, start the existing session-bootstrap.mjs --run entrypoint with a locked source, send the original user text through the existing session-chat.mjs JSON-lines protocol with a unique requestId, and actually read a PASS_SCOPED response. Keep the same running process for ephemeral continuity; retries use the same requestId. A restart is not continuity. Source verification and ChatGPT native UI delivery are separate from local self-receipts.
+
+**Fail closed.** Absent runner, refusal, failure, timeout, wrong source, missing or mismatched local receipt, spoofed route, duplicate requestId or user-pasted JSON never authorizes A. Host reports NOT_RUN and renders A empty. A real PASS_SCOPED must bind answer, request, local receipt and exact oneshell.slots.A and visual.slots.A; MCP must not be invoked.
+
+**Backward AND-DoD.** S1: blank A in host mode plus non-PASS software guard. S2: canonical Project instructions and Host-chosen local Node port. T1: two actual JSONL turns in one Node process. T2: negative status/duplicate/forgery tests. T3: real physical mutations killed by regression tests. X1: independent actual ChatGPT field witness that every substantive message triggers a qualified runner and displays an empty A on failure. Local source/runtime claims can PASS_SCOPED. X1 remains BLOCKED_EXTERNAL until genuinely observed, since a Project prompt cannot install a native message interceptor.
+
+Full acceptance graph: contracts/session-chat-a-owner-dod.json. Rollback is limited to this semantic slice; no MCP, second writer or cognitive owner is added.
