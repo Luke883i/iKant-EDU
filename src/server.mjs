@@ -4,8 +4,9 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { timingSafeEqual, createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { StateVault } from './store.mjs';
+import {verifyLocalSource} from './session-bootstrap.mjs';
 import { runtimeOneShell } from './oneshell.mjs';
-import { ONTOLOGY, cognitiveTurn, addEvidence, forgetMemory, addSchedule, dueTasks, goldReality, atlasText, atlasInReadme,perceiveMedia,proposeLongHorizon,reviseLongHorizon,verifyLocalTurnReceipt } from './core.mjs';
+import { ONTOLOGY, cognitiveTurn, addEvidence, forgetMemory, addSchedule, dueTasks, goldReality, atlasText, atlasInReadme,perceiveMedia,proposeLongHorizon,reviseLongHorizon,verifyLocalTurnReceipt,engineeringSelfModel,engineeringForecast,engineeringReconcile,ENGINEERING_QUESTIONS } from './core.mjs';
 
 export const MCP_PROTOCOL_VERSION='2025-06-18';
 const repoReadme=fileURLToPath(new URL('../README.md',import.meta.url));
@@ -27,7 +28,15 @@ export const TOOLS=Object.freeze([
   {name:'ikant_perceive',description:'Read-only local PNG pixel brightness or WAV audio loudness; bytes are never saved and content semantics are not inferred.',inputSchema:schema({media:{type:'object',properties:{type:str('image/png|audio/wav'),base64:str('Bounded base64 private media')},required:['type','base64'],additionalProperties:false}},['media'])},
   {name:'ikant_long_plan',description:'Propose a bounded three-checkpoint long-horizon plan, no scheduler and no material execution.',inputSchema:schema({text:str('Goal and horizon')},['text'])},
   {name:'ikant_replan_preview',description:'Preview a caller-reported checkpoint transition; never writes state or executes background work.',inputSchema:schema({text:str('Human goal and time horizon'),checkpoint:str('scope|pilot|review'),outcome:str('PASS|FAIL|UNKNOWN as reported by caller')},['text','checkpoint','outcome'])},
-  {name:'ikant_status',description:'Show the 17 Gold with bounded implementation versus native-host proof statuses.',inputSchema:SCHEMA}
+  {name:'ikant_status',description:'Existing read-only Gold view; optional Git-bound engineering self-model, technical question and pure defect forecast. No write, model introspection authority or native-host proof.',inputSchema:schema({
+    view:{type:'string',enum:['engineering']},
+    expectedHead:str('40-character expected local Git HEAD; verified against running local repo, never blindly trusted'),
+    question:{type:'string',enum:ENGINEERING_QUESTIONS},
+    goldId:str('Gold identifier for gold_consumer or gold_oracle'),
+    text:str('Bounded controlled question for a pure engineering counterfactual'),
+    facet:{type:'string',enum:['SOCIAL','PLANNING','SEMANTIC']},
+    observedMode:str('Caller-reported physical mutant mode; never independently attested by this tool')
+  })}
 ]);
 function rpcError(code,message){const e=new Error(message);e.rpcCode=code;return e;}
 function result(id,value){return {jsonrpc:'2.0',id,result:value};}
@@ -61,7 +70,22 @@ export function createMcpRuntime({vault=new StateVault({dbPath:process.env.IKANT
     // principal/permission/approval fields cannot silently masquerade as authority.
     const spec=TOOLS.find(t=>t.name===name).inputSchema;
     for(const key of Object.keys(a))if(!Object.hasOwn(spec.properties,key))throw rpcError(-32602,'UNDECLARED_TOOL_ARGUMENT');
-    if(name==='ikant_status')return goldReality({mcpExecuted:locallyObserved>0});
+    if(name==='ikant_status'){
+      if(Object.keys(a).length===0)return goldReality({mcpExecuted:locallyObserved>0});
+      if(a.view!=='engineering')throw rpcError(-32602,'ENGINEERING_VIEW_REQUIRED');
+      let sourceReceipt=null;
+      if(typeof a.expectedHead==='string'){
+        try{sourceReceipt=verifyLocalSource({expectedHead:a.expectedHead});}catch{}
+      }
+      if(a.text!==undefined || a.facet!==undefined || a.observedMode!==undefined){
+        if(typeof a.text!=='string'||typeof a.facet!=='string')
+          throw rpcError(-32602,'ENGINEERING_FORECAST_REQUIRES_TEXT_AND_FACET');
+        const forecast=engineeringForecast({sourceReceipt,text:a.text,facet:a.facet});
+        return a.observedMode===undefined?forecast:
+          {forecast,reconciliation:engineeringReconcile({forecast,observedMode:a.observedMode,sourceReceipt})};
+      }
+      return engineeringSelfModel({sourceReceipt,question:a.question??null,goldId:a.goldId??null});
+    }
     if(name==='ikant_perceive')return perceiveMedia(a.media);
     if(name==='ikant_long_plan')return proposeLongHorizon(a.text);
     if(name==='ikant_replan_preview'){
