@@ -101,16 +101,19 @@ const safeError=err=>{
   'SESSION_CHAT_OWNER_RECEIPT_INVALID','SESSION_CHAT_FRAME_READBACK_FAILED']);
  return allow.has(code)?code:'LOCAL_SESSION_FAILURE';
 };
-export async function runLocalSessionLines(input=process.stdin,output=process.stdout,{sourceReceipt=null}={}){
+function configuredLocalRuntime(sourceReceipt){
  const operatorAllowed=process.env.IKANT_SESSION_ALLOW_DURABLE==='1';
  const dbPath=process.env.IKANT_SESSION_DB_PATH??null;
  if((operatorAllowed&&!dbPath)||(!operatorAllowed&&dbPath)||
    (dbPath && (!isAbsolute(dbPath)||dbPath===':memory:')))
    throw new Error('LOCAL_DURABILITY_OPERATOR_CONFIGURATION_INVALID');
- const runner=createSessionChatRuntime({
-   vault:new StateVault({dbPath:operatorAllowed?dbPath:null}),
-   allowDurable:operatorAllowed,sourceReceipt
+ return createSessionChatRuntime({
+  vault:new StateVault({dbPath:operatorAllowed?dbPath:null}),
+  allowDurable:operatorAllowed,sourceReceipt
  });
+}
+export async function runLocalSessionLines(input=process.stdin,output=process.stdout,{sourceReceipt=null}={}){
+ const runner=configuredLocalRuntime(sourceReceipt);
  const lines=createInterface({input,crlfDelay:Infinity});
  try{
   for await(const line of lines){
@@ -127,5 +130,76 @@ export async function runLocalSessionLines(input=process.stdin,output=process.st
   }
  }finally{runner.close();}
 }
+
+/** Session-local, host-selected EDU event ingress. This is NOT a ChatGPT
+ * message hook: it dispatches each JSON-line event actually delivered by a
+ * separately authorized Host. It neither invokes MCP nor writes a second state.
+ * Only an in-process source verifier receipt can enable the owner route.
+ */
+function hostIngressBlank(code){
+ const slots={
+  ESITO:'NOT_RUN | HOST_ONLY | NO_VERIFIED_IKANT_ANSWER',A:'',
+  B:'HOST_PORT: evento elaborato, nessuna risposta originale iKant accettata.',
+  PROVA:'NESSUNA RICEVUTA RUNTIME VALIDA; nessuna consegna nativa attestata.',
+  EDGE:'Turno non verificato: '+code+'. Nessun testo Host puo riempire A.',
+  NEXT:'Verificare runner e sorgenti prima di un nuovo turno.'
+ };
+ const frame=renderOneShell(slots);
+ return Object.freeze({schema:'ikant-edu-session-host-ingress/1',
+  status:'NO_VERIFIED_OWNER_ANSWER',origin:'HOST_METHOD_ONLY',
+  owner_status:code,oneshell:Object.freeze({slots:Object.freeze(slots),text:frame}),
+  visual:null,native_chat_delivery:'NOT_ATTESTED',mcp_invoked:false});
+}
+const canonicalRequest=text=>text.normalize('NFKC').trim().replace(/\s+/g,' ');
+function hostIngressAccepted(raw,text,sourceReceipt){
+ if(!isLocalSourceReceipt(sourceReceipt) ||
+    raw?.schema!=='ikant-edu-session-chat-turn/1' ||
+    raw.status!=='PASS_SCOPED'||raw.origin!=='SESSION_CHAT_LOCAL_NODE'||
+    raw.new_turn!==true||raw.mcp_invoked!==false||
+    raw.native_chat_delivery!=='NOT_ATTESTED'||
+    raw.source_git_head!==sourceReceipt.expected_head||
+    raw.source_image_kind!==sourceReceipt.source_kind||
+    raw.receipt?.evidence_class!=='LOCAL_SOFTWARE_SELF_RECEIPT'||
+    raw.receipt.request_sha256!==sha(canonicalRequest(text))||
+    typeof raw.answer!=='string'||!raw.answer.trim()||
+    raw.receipt.answer_sha256!==sha(raw.answer)||
+    raw.oneshell?.origin!=='SESSION_CHAT_LOCAL_NODE'||
+    raw.oneshell.receipt_class!=='LOCAL_SOFTWARE_SELF_RECEIPT'||
+    raw.oneshell.slots?.A!==raw.answer||
+    raw.visual?.slots?.A!==raw.answer||
+    raw.visual.original_a_sha256!==sha(raw.answer)||
+    raw.oneshell.text!==renderOneShell(raw.oneshell.slots)||
+    raw.visual.machine_order?.join('|')!=='ESITO|A|B|PROVA|EDGE|NEXT')
+   throw new TypeError('HOST_PORT_OWNER_PROOF_INVALID');
+ return Object.freeze({schema:'ikant-edu-session-host-ingress/1',
+   status:'PASS_SCOPED',origin:'SESSION_CHAT_LOCAL_NODE',
+   owner_status:raw.status,source_git_head:sourceReceipt.expected_head,
+   owner_receipt:raw.receipt,oneshell:raw.oneshell,visual:raw.visual,
+   native_chat_delivery:'NOT_ATTESTED',mcp_invoked:false});
+}
+/** Ingress owns no cognition. Every accepted line maps to exactly one attempt;
+ * timeout/interruption is NOT replay authority, and any failure yields blank A.
+ */
+export async function runHostIngressLines(input=process.stdin,output=process.stdout,{sourceReceipt=null}={}){
+ if(!isLocalSourceReceipt(sourceReceipt))throw new TypeError('HOST_PORT_SOURCE_RECEIPT_REQUIRED');
+ const runtime=configuredLocalRuntime(sourceReceipt);
+ const lines=createInterface({input,crlfDelay:Infinity});
+ try{
+  for await(const line of lines){
+   if(!line.trim())continue;
+   let result;
+   try{
+    if(line.length>16384)throw new TypeError('LOCAL_REQUEST_INVALID');
+    const request=JSON.parse(line);
+    const raw=await runtime.turn(request);
+    result=raw.status==='PASS_SCOPED'
+       ?hostIngressAccepted(raw,request.text,sourceReceipt)
+       :hostIngressBlank(raw.status==='ALREADY_APPLIED'?'ALREADY_APPLIED':'HOST_PORT_OWNER_PROOF_INVALID');
+   }catch(err){result=hostIngressBlank(safeError(err));}
+   output.write(JSON.stringify(result)+'\n');
+  }
+ }finally{runtime.close();}
+}
+
 if(process.argv[1]&&fileURLToPath(import.meta.url)===fileURLToPath(new URL('file://'+process.argv[1])))
  runLocalSessionLines().catch(()=>{process.exitCode=1;});
