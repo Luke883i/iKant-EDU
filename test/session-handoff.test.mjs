@@ -221,3 +221,22 @@ test('HANDOFF future owner negative: alternate const-based owner definitions are
   }
  }finally{rmSync(dir,{recursive:true,force:true})}
 });
+
+test('H4.1 physical mutant: comment-separated ESM import enters graph',()=>{
+ const dir=fixture();
+ try{
+  const core=join(dir,'src/core.mjs');
+  commit(dir,'src/new-leaf.mjs','export const leaf=1;\n');
+  commit(dir,'src/core.mjs',readFileSync(core,'utf8')+
+   "\nasync function newLeaf(){return import /* previously invisible */ ('./new-leaf.mjs')}\n");
+  assert.throws(()=>buildFromGit({directory:dir}),/SOURCE_GRAPH_DRIFT/);
+ }finally{rmSync(dir,{recursive:true,force:true})}
+});
+test('H4.1 conservative scanning: no forged comments; templates do not bypass dependency oracle',()=>{
+ assert.deepEqual(scanRefs("/* import('./fake.mjs'); */\nconst text = 'ok';",'src/core.mjs'),[]);
+ assert.deepEqual(scanRefs("import /* gap */ ('./new-leaf.mjs');",'src/core.mjs'),['src/new-leaf.mjs']);
+ const q=String.fromCharCode(96);
+ assert.deepEqual(scanRefs('const x = '+q+"import('./fake.mjs')"+q+';','src/core.mjs'),[]);
+ const dynamic='const x = '+q+"value [object Promise]"+q+';';
+ assert.throws(()=>scanRefs(dynamic,'src/core.mjs'),/UNSUPPORTED_TEMPLATE_DEPENDENCY/);
+});

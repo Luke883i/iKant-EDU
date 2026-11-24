@@ -19,7 +19,47 @@ const die=s=>{throw new Error(s)};
 const hash=(alg,b)=>createHash(alg).update(b).digest('hex');
 const blobSha=b=>createHash('sha1').update('blob '+b.length+'\0').update(b).digest('hex');
 const git=(cwd,args)=>execFileSync('git',args,{cwd,timeout:8000,maxBuffer:1048576,stdio:['ignore','pipe','pipe']});
+/** Conservative lexer: strip comments without erasing executable imports.
+ * Invalid or unsupported template dependencies fail closed; not an ECMAScript parser.
+ */
+function maskComments(source,path){
+ let out='',i=0;
+ while(i<source.length){
+  const c=source[i],n=source[i+1];
+  if(c==="'"||c==='"'){
+   const q=c,begin=i++;
+   while(i<source.length){
+    if(source[i]==='\\'){i+=2;continue}
+    if(source[i++]===q)break;
+   }
+   out+=source.slice(begin,i);continue;
+  }
+  if(c===String.fromCharCode(96)){
+   const begin=i++;
+   while(i<source.length){
+    if(source[i]==='\\'){i+=2;continue}
+    if(source[i++]===String.fromCharCode(96))break;
+   }
+   const literal=source.slice(begin,i);
+   if(/\$\{/.test(literal)&&/\b(?:import|require|URL)\b/.test(literal))
+     die('UNSUPPORTED_TEMPLATE_DEPENDENCY:'+path);
+   out+=literal.replace(/[^\n]/g,' ');continue;
+  }
+  if(c==='/'&&n==='*'){
+   const end=source.indexOf('*/',i+2);
+   if(end<0)die('UNTERMINATED_COMMENT:'+path);
+   out+=source.slice(i,end+2).replace(/[^\n]/g,' ');i=end+2;continue;
+  }
+  if(c==='/'&&n==='/'){
+   const end=source.indexOf('\n',i),stop=end<0?source.length:end;
+   out+=' '.repeat(stop-i);i=stop;continue;
+  }
+  out+=c;i++;
+ }
+ return out;
+}
 export function scanRefs(source,path){
+ source=maskComments(source,path);
  if(/\b(?:require|eval|createRequire)\s*\(|\bimport\.meta\.resolve\s*\(/.test(source))
    die('UNSUPPORTED_DYNAMIC_LOADER:'+path);
  const refs=[];
