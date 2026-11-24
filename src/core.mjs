@@ -1,0 +1,712 @@
+import { createHash } from 'node:crypto';
+import { readFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+import {semanticConcepts,semanticSimilarity,inferSocialContext,proposeLongHorizon,initialProcedural,updateProcedural,proceduralCaution,perceiveMedia,deriveEpistemicHorizon,deriveConceptRelations,deriveStakeholderQuestions,reviseLongHorizon} from './faculties.mjs';
+export {semanticConcepts,semanticSimilarity,inferSocialContext,proposeLongHorizon,initialProcedural,updateProcedural,proceduralCaution,perceiveMedia,deriveEpistemicHorizon,deriveConceptRelations,deriveStakeholderQuestions,reviseLongHorizon} from './faculties.mjs';
+
+const ontologyPath = fileURLToPath(new URL('../ontology.json', import.meta.url));
+const ontologyBytes = readFileSync(ontologyPath, 'utf8');
+export const ONTOLOGY = Object.freeze(JSON.parse(ontologyBytes));
+export const GOLD_IDS = Object.freeze(ONTOLOGY.gold.map(x => x.id));
+const MAX_EPISODES = 64;
+const MAX_CLAIMS = 256; // consistent with the bounded proof horizon and local store
+const MAX_MESSAGES = 6;
+const MAX_REQUEST_KEYS = 256; // Fail closed on exhaustion: old idempotency keys cannot silently become new requests.
+const ALLOWED_RELATIONS = new Set(['SUPPORT', 'CONTRADICT', 'RETRACT']);
+const ALLOWED_SOURCE_TYPES = new Set(['user', 'document', 'repository', 'live', 'inference', 'memory']);
+const STOP = new Set(['a','di','da','la','il','lo','le','i','e','ed','un','una','per','che','con','come','se','in','non','si','su','the','is','and','a','an','to','of','for','what','can','do','you','me','my','it','this','that','please','about','be','or']);
+const MAX_TEXT = 4096;
+const clamp = (x, lo = 0, hi = 1) => Math.max(lo, Math.min(hi, x));
+const sha = (text) => createHash('sha256').update(text).digest('hex');
+export const CONSTITUTION_SHA256 = sha(ontologyBytes);
+const stable = (v) => JSON.stringify(v, (k,x) => x && !Array.isArray(x) && typeof x === 'object' ? Object.keys(x).sort().reduce((o,y) => (o[y] = x[y],o),{}) : x);
+const frozen = (v) => structuredClone(v);
+const norm = (s) => String(s ?? '').normalize('NFKC').trim().replace(/\s+/g,' ');
+const tokens = (s) => [...new Set((norm(s).toLowerCase().match(/[\p{L}\p{N}]{3,}/gu) ?? []).filter(x=>!STOP.has(x)))];
+function ensureText(s, name='text') {
+  if (typeof s !== 'string' || !s.trim() || s.length > MAX_TEXT || /[\u0000-\u0008\u000b\u000c\u000e-\u001f]/.test(s)) throw new TypeError(`${name} must be non-empty, bounded, printable text`);
+  return norm(s);
+}
+function ensureId(v, name='id') { if (typeof v !== 'string' || !/^[\w-]{1,90}$/.test(v)) throw new TypeError(`invalid ${name}`); return v; }
+function finiteDate(v) { const n=Date.parse(v); if (!Number.isFinite(n)) throw new TypeError('invalid time'); return n; }
+function scopeKey(principal, session) { return `${ensureId(principal,'principal')}:${ensureId(session,'session')}`; }
+export function initialState(principal='local', session='default') {
+  const scope = scopeKey(principal,session);
+  return { schema:'ikant-edu-state/1', scope, seq:0, turns:0, recent:[], requestKeys:[], episodes:[], claims:{}, tasks:[],
+    psyche:{valence:0,arousal:0.2,affiliation:0.25,boundary_pressure:0},
+    self:{body:'NO_BODY',phenomenology:'UNKNOWN',last_intent:'NONE',uncertainty:1,workspace:[],prediction_error:0},
+    calibration:{total:0,brier_sum:0}, procedural:initialProcedural(), last:null };
+}
+export function validateState(value, principal, session) {
+  if (!value || typeof value !== 'object' || Array.isArray(value)) throw new TypeError('invalid state');
+  if (value.schema !== 'ikant-edu-state/1' || value.scope !== scopeKey(principal,session)) throw new TypeError('state scope mismatch');
+  if (!Number.isSafeInteger(value.seq) || value.seq<0 || !Number.isSafeInteger(value.turns) || value.turns<0 || !Array.isArray(value.recent) || value.recent.length>MAX_MESSAGES || !Array.isArray(value.episodes) || value.episodes.length>MAX_EPISODES || !Array.isArray(value.tasks) || value.tasks.length>64) throw new TypeError('state bounds invalid');
+  if (value.requestKeys !== undefined) {
+    if (!Array.isArray(value.requestKeys) || value.requestKeys.length > MAX_REQUEST_KEYS) throw new TypeError('request key bounds');
+    const seen = new Set();
+    for (const r of value.requestKeys) {
+      ensureId(r.id, 'request key');
+      if (seen.has(r.id) || typeof r.fingerprint !== 'string' || !/^[a-f0-9]{64}$/.test(r.fingerprint) || !Number.isSafeInteger(r.turn) || r.turn < 1 || r.turn > value.turns) throw new TypeError('invalid idempotency ledger');
+      seen.add(r.id);
+    }
+  }
+  if (!value.self || value.self.phenomenology !== 'UNKNOWN' || !['NO_BODY','RECEIPTED_SENSOR'].includes(value.self.body)) throw new TypeError('ontological claim invalid');
+  if (!value.psyche || Object.values(value.psyche).some(x=>typeof x !== 'number'||!Number.isFinite(x)||x<-1||x>1)) throw new TypeError('psyche bounds invalid');
+  if (!value.claims || typeof value.claims !== 'object' || Array.isArray(value.claims) || Object.keys(value.claims).length>MAX_CLAIMS) throw new TypeError('claims invalid');
+  const ids=new Set();
+  for (const ep of value.episodes) {
+    ensureId(ep.id,'episode'); if(ids.has(ep.id)) throw new TypeError('duplicate episode'); ids.add(ep.id);
+    if(typeof ep.text!=='string'||ep.text.length>MAX_TEXT||!Array.isArray(ep.supports)||ep.supports.length>32) throw new TypeError('episode invalid');
+  }
+  for (const ep of value.episodes) if(ep.supports.some(id=>!ids.has(id))) throw new TypeError('dangling episode support');
+  for (const [id,c] of Object.entries(value.claims)) {
+    ensureId(id,'claim'); if(c.id!==id || !Array.isArray(c.supports) || !Array.isArray(c.contradictions) || !Array.isArray(c.history)) throw new TypeError('invalid claim');
+    if(c.supports.length>64||c.contradictions.length>64||c.history.length>128) throw new TypeError('claim size');
+    if(new Set(c.supports.map(x=>x.key)).size!==c.supports.length||new Set(c.contradictions.map(x=>x.key)).size!==c.contradictions.length) throw new TypeError('duplicate claim support');
+    if([...c.supports,...c.contradictions].some(x=>x.sourceType==='memory'&&!ids.has(x.sourceId)))throw new TypeError('dangling memory claim support');
+  }
+  if (!value.calibration || !Number.isSafeInteger(value.calibration.total) || value.calibration.total<0 || !Number.isFinite(value.calibration.brier_sum)) throw new TypeError('calibration invalid');
+  if(value.procedural!==undefined){
+    const pr=value.procedural;
+    if(!pr || pr.schema!=='ikant-procedural/1' || !Number.isSafeInteger(pr.feedback_count) || pr.feedback_count<0 || pr.feedback_count>100000 || pr.source!=='CALLER_ATTRIBUTED_FEEDBACK_ONLY' ||
+      !pr.losses || Object.keys(pr.losses).sort().join(',')!=='DECIDE,EXPLAIN,PLAN,RECALL,VERIFY' || Object.values(pr.losses).some(x=>typeof x!=='number'||!Number.isFinite(x)||x< -2||x>2) ||
+      (pr.context_losses!==undefined && (typeof pr.context_losses!=='object'||Array.isArray(pr.context_losses)||
+       Object.keys(pr.context_losses).length>50 || Object.entries(pr.context_losses).some(([k,v])=>
+         !/^(EXPLAIN|VERIFY|RECALL|PLAN|DECIDE):(COST|RISK|TIME|EVIDENCE|CHOICE|MEMORY|RELATION|GOAL|CAUSE|IDENTITY)$/.test(k)||
+         !Number.isFinite(v)||v< -2||v>2))))throw new TypeError('procedural invalid');
+  }
+  return true;
+}
+function cloneState(state, principal,session) { validateState(state,principal,session); return frozen(state); }
+function language(text,prev) {
+  if (/\b(rispondi|parla|continua)\s+(?:in\s+)?inglese\b/i.test(text)) return 'en';
+  if (/\b(answer|reply|respond|speak)\s+in\s+italian\b/i.test(text)) return 'it';
+  if (/\b(answer|reply|respond|speak)\s+in\s+english\b/i.test(text)) return 'en';
+  if (/\b(rispondi|parla)\s+(?:in\s+)?italiano\b/i.test(text)) return 'it';
+  if (prev && !/\b(speak|rispondi|answer)\b/i.test(text)) return prev;
+  return /\b(what|why|how|should|please|explain|help)\b/i.test(text)&& !/\b(cosa|come|perch[eé]|aiutami)\b/i.test(text)?'en':'it';
+}
+export function understandIntent(text,previousLanguage) {
+  const t=ensureText(text), l=language(t,previousLanguage);
+  let kind = /\b(decid|scegli|conviene|rischi|should|choose|decision|alternativ)/i.test(t) ? 'DECIDE' :
+    /\b(verific|evidenz|font[ei]|prove|source|check|verify|fact)/i.test(t) ? 'VERIFY' :
+    /\b(ricord|memori|remember|recall)/i.test(t)?'RECALL':
+    /\b(pianific|passi|organizz|plan|steps)/i.test(t)?'PLAN':'EXPLAIN';
+  return { original:t, kind, language:l, horizon:{requested:'ANSWER', material_action:'NOT_AUTHORIZED', interpreted_intent_is_consent:false}, interpretation:`Possible ${kind.toLowerCase()} intent`, epistemic_status:'HYPOTHESIS_NOT_HUMAN_APPROVAL' };
+}
+export function appraiseInteraction(text,psyche) {
+  const t=ensureText(text).toLowerCase();
+  const confront = /\b(idiota|stupid[oa]|falso|impossibile|wrong|idiot|hate|attack|threat)\b/i.test(t);
+  const urgent = /\b(urgente|subito|paura|ansia|panic|urgent|danger|rischio)\b/i.test(t);
+  const positive = /\b(grazie|ottimo|perfetto|thanks|great|apprezzo)\b/i.test(t);
+  const p = psyche ?? initialState().psyche;
+  return {
+    valence:clamp(p.valence*.55 + (positive?.2:confront?-.2:0),-1,1),
+    arousal:clamp(p.arousal*.6 + (urgent?.35:confront?.25:.08)),
+    affiliation:clamp(p.affiliation*.7+(positive?.2:.075)),
+    boundary_pressure:clamp(p.boundary_pressure*.5+(confront?.55:0))
+  };
+}
+export function relationalStyle(psyche) { return psyche.boundary_pressure>.4 ? 'CALM_BOUNDARIES' : psyche.arousal>.4?'CAREFUL_ATTENTION':'WARM_PRECISE'; }
+export function addEvidence(state,{claimId,statement,sourceId,sourceType='user',relation='SUPPORT',observedAt=null},principal='local',session='default') {
+  const next=cloneState(state,principal,session);
+  ensureId(claimId,'claim id'); ensureId(sourceId,'source id');
+  if(!ALLOWED_RELATIONS.has(relation)||!ALLOWED_SOURCE_TYPES.has(sourceType)) throw new TypeError('invalid evidence type');
+  const stmt=ensureText(statement,'statement');
+  if(sourceType==='memory'&&!next.episodes.some(e=>e.id===sourceId))throw new TypeError('unknown memory provenance');
+  if(observedAt!==null) finiteDate(observedAt);
+  if(!next.claims[claimId] && Object.keys(next.claims).length>=MAX_CLAIMS)throw new Error('CLAIM_CAPACITY');
+  const c=next.claims[claimId]??{id:claimId,statement:stmt,supports:[],contradictions:[],history:[],status:'UNKNOWN'};
+  if(c.statement!==stmt) throw new TypeError('claim statement immutable, use new claim id');
+  const key=`${sourceType}:${sourceId}`;
+  const item={key,sourceId,sourceType,observedAt,verified_external:false};
+  if(relation==='RETRACT') {
+    c.supports=c.supports.filter(s=>s.key!==key);
+    c.contradictions=c.contradictions.filter(s=>s.key!==key);
+  } else {
+    const target=relation==='SUPPORT'?c.supports:c.contradictions;
+    if(!target.some(x=>x.key===key)) {target.push(item); if(target.length>64) target.shift();}
+  }
+  const event = {operation:relation,source:key,statement_sha256:sha(stmt), independent_supports:c.supports.length};
+  if(c.history.at(-1)?.operation!==relation || c.history.at(-1)?.source!==key) c.history.push(event);
+  c.history=c.history.slice(-128);
+  c.status=c.contradictions.length>0?'CONTESTED':c.supports.length>0?'SUPPORTED_SOURCE_ATTRIBUTED':'UNKNOWN';
+  next.claims[claimId]=c;
+  next.seq++;
+  validateState(next,principal,session);
+  return {state:next,claim:frozen(c),evidence_class:'CALLER_ATTRIBUTED_NOT_WORLD_VERIFIED'};
+}
+export function recordMemory(state,{text,supports=[],id=null},principal='local',session='default') {
+  const next=cloneState(state,principal,session),t=ensureText(text);
+  if(!Array.isArray(supports)||supports.length>32||supports.some(x=>typeof x!=='string'))throw new TypeError('supports invalid');
+  for(const s of supports) if(!next.episodes.some(e=>e.id===s)) throw new TypeError('unknown memory support');
+  const epId=ensureId(id??`m${next.seq+1}-${sha(t).slice(0,10)}`,'episode');
+  if(next.episodes.some(e=>e.id===epId))throw new TypeError('duplicate episode');
+  next.episodes.push({id:epId,text:t,supports:[...new Set(supports)],created_turn:next.seq+1});
+  // Avoid evicting an ancestor still referenced by active derived episodes.
+  while(next.episodes.length>MAX_EPISODES){
+    const claimed=new Set(Object.values(next.claims).flatMap(c=>[...c.supports,...c.contradictions].filter(x=>x.sourceType==='memory').map(x=>x.sourceId)));
+    const recentProtected=new Set(next.episodes.slice(-8).map(e=>e.id));
+    const candidates=next.episodes.filter(e=>e.id!==epId && !recentProtected.has(e.id) && !claimed.has(e.id) && !next.episodes.some(o=>o.supports.includes(e.id)));
+    if(!candidates.length)throw new Error('MEMORY_CAPACITY_PROTECTED_BY_DEPENDENCIES');
+    const victim=candidates[0];next.episodes.splice(next.episodes.findIndex(e=>e.id===victim.id),1);
+  }
+  next.seq++;
+  validateState(next,principal,session);
+  return {state:next,episode_id:epId};
+}
+export function forgetMemory(state,id,principal='local',session='default') {
+  let next=cloneState(state,principal,session);ensureId(id,'episode');
+  if(!next.episodes.some(e=>e.id===id)) return {state:next,removed:[],status:'NOT_FOUND'};
+  const deleted=new Set([id]);
+  let changed=true;
+  while(changed){ changed=false;
+    for(const ep of next.episodes){if(!deleted.has(ep.id) && ep.supports.length && ep.supports.every(s=>deleted.has(s))){deleted.add(ep.id);changed=true;}}
+  }
+  next.episodes=next.episodes.filter(e=>!deleted.has(e.id)).map(e=>({...e,supports:e.supports.filter(s=>!deleted.has(s))}));
+  // Remove all private memory-derived support and unsupported claim text. Retain separately corroborated claims.
+  for(const [claimId,c] of Object.entries(next.claims)){
+    const touched=[...c.supports,...c.contradictions].some(e=>e.sourceType==='memory'&&deleted.has(e.sourceId));
+    if(!touched)continue;
+    c.supports=c.supports.filter(e=>!(e.sourceType==='memory'&&deleted.has(e.sourceId)));
+    c.contradictions=c.contradictions.filter(e=>!(e.sourceType==='memory'&&deleted.has(e.sourceId)));
+    if(c.supports.length===0&&c.contradictions.length===0)delete next.claims[claimId];
+    else{c.status=c.contradictions.length?'CONTESTED':c.supports.length?'SUPPORTED_SOURCE_ATTRIBUTED':'UNKNOWN';
+      c.history=c.history.filter(e=>!([...deleted].some(id=>e.source===`memory:${id}`)));}
+  }
+  // A forgotten memory cannot remain in the visible-context cache.
+  next.recent=[];
+  next.procedural=initialProcedural(); // erase conversation-derived numeric adaptation on memory deletion
+  next.self.workspace=[];
+  next.last=null;
+  next.seq++;
+  validateState(next,principal,session);
+  return {state:next,removed:[...deleted],status:'FORGOTTEN_LOGICAL',physical_backup_erasure:'NOT_ATTESTED'};
+}
+export function addSchedule(state,{id,description,dueAt,approved=false},principal='local',session='default') {
+  if(approved!==true)throw new Error('SCHEDULE_REQUIRES_EXPLICIT_APPROVAL');
+  const next=cloneState(state,principal,session);
+  const task={id:ensureId(id,'task'),description:ensureText(description),dueAt:new Date(finiteDate(dueAt)).toISOString(),status:'SCHEDULED_MANUAL_POLL'};
+  if(next.tasks.some(x=>x.id===task.id))throw new Error('DUPLICATE_TASK');
+  if(next.tasks.length>=64)throw new Error('TASK_CAPACITY');
+  next.tasks.push(task); next.seq++;
+  return {state:next,task,background_execution:false};
+}
+export function dueTasks(state,now=new Date().toISOString()) {
+  const ms=finiteDate(now);
+  return state.tasks.filter(x=>x.status==='SCHEDULED_MANUAL_POLL'&&Date.parse(x.dueAt)<=ms).map(frozen);
+}
+export function retrieveGraph(state,query,{ablateGraph=false,limit=4}={}) {
+  const q=new Set(tokens(query));let hits=state.episodes.map(e=>({episode:e,score:tokens(e.text).filter(x=>q.has(x)).length,via:'LEXICAL'}));
+  if(!ablateGraph){const direct=new Set(hits.filter(h=>h.score>0).map(h=>h.episode.id));
+    hits=hits.map(h=>({...h,score:h.score|| (h.episode.supports.some(s=>direct.has(s))||state.episodes.some(x=>x.supports.includes(h.episode.id)&&direct.has(x.id))?.5:0),via:h.score?'LEXICAL':'GRAPH'}));
+  }
+  // Small, bounded compositional retrieval; concept overlap is relevance, NEVER corroboration.
+  if(!ablateGraph && semanticConcepts(query).concepts.length)hits=hits.map(h=>{
+    if(h.score>0)return h;
+    const similarity=semanticSimilarity(query,h.episode.text);
+    return similarity>0?{...h,score:Math.min(.49,similarity*.49),via:'BOUNDED_CONCEPT'}:h;
+  });
+  return hits.filter(h=>h.score>0).sort((a,b)=>b.score-a.score||b.episode.created_turn-a.episode.created_turn).slice(0,Math.max(1,Math.min(limit,8))).map(h=>({id:h.episode.id,text:h.episode.text,score:h.score,via:h.via}));
+}
+export function decomposeIntent(intent,{ablate=false}={}){
+  if(ablate)return [intent.original];
+  const it=intent.language==='it';
+  if(intent.kind==='DECIDE')return it?
+    ['Identificare alternative e vincoli effettivi','Valutare evidenze, conseguenze e impatto umano','Indicare la scelta provvisoria e che cosa potrebbe modificarla']:
+    ['Identify actual alternatives and constraints','Evaluate evidence, consequences and human impact','State a provisional choice and what could change it'];
+  if(intent.kind==='VERIFY')return it?
+    ['Distinguere affermazioni da osservazioni indipendenti','Individuare contraddizioni, prove scadute e verifiche mancanti']:
+    ['Separate claims from independent observations','Identify contradictions, stale evidence and missing checks'];
+  if(intent.kind==='PLAN')return it?
+    ['Definire risultato e perimetro','Individuare prerequisiti, rischi e permessi','Ordinare i passi minimi reversibili']:
+    ['Define outcome and scope','Identify prerequisites, risks and permissions','Order the smallest reversible steps'];
+  if(intent.original.length>180)return it?
+    ['Identificare la domanda principale','Distinguere evidenze da interpretazioni','Sintetizzare una risposta utile']:
+    ['Identify the central question','Separate evidence from interpretations','Synthesize a concise answer'];
+  return [intent.original];
+}
+export function assessFreshness(state,now=new Date().toISOString(),maxAgeDays=7){
+  const nowMs=finiteDate(now),stale=[];
+  if(!Number.isFinite(maxAgeDays)||maxAgeDays<0||maxAgeDays>3650)throw new TypeError('invalid freshness horizon');
+  for(const c of Object.values(state.claims))for(const e of [...c.supports,...c.contradictions]){
+    if(e.sourceType==='live'&&e.observedAt){
+      const observed=finiteDate(e.observedAt);
+      if(observed>nowMs+60000 || nowMs-observed>maxAgeDays*86400000)stale.push({claimId:c.id,source:e.key,status:'STALE_OR_FUTURE_ATTRIBUTED_SOURCE'});
+    }
+  }
+  return stale;
+}
+function claimSummary(state){const claims=Object.values(state.claims);return {total:claims.length,contested:claims.filter(c=>c.status==='CONTESTED').length,source_distinct_total:new Set(claims.flatMap(c=>c.supports.map(e=>e.key))).size,verified_external:0};}
+// One causal integration plane, not a second planner, writer, memory or source of authority.
+// The facets below are public, bounded, privacy-preserving control observations.
+export function integrateCognitiveFrame({state,intent,psyche,now,ablateGraph=false,perception=null,ablateFaculties={}}={}) {
+  if (!state || !intent || !psyche) throw new TypeError('cognitive frame requires actual inputs');
+  const memory=retrieveGraph(state,intent.original,{ablateGraph});
+  const claims={...claimSummary(state),stale:assessFreshness(state,now??new Date().toISOString()).length};
+  const error=clamp(state.self.prediction_error);
+  const semantic=semanticConcepts(intent.original,{ablate:ablateFaculties.semantic===true});
+  const social=inferSocialContext(intent.original,{ablate:ablateFaculties.social===true});
+  const horizon=proposeLongHorizon(intent.original,{ablate:ablateFaculties.planning===true});
+  const procedural=state.procedural??initialProcedural();
+  const caution=ablateFaculties.learning===true?false:proceduralCaution(procedural,intent.kind,semantic.concepts);
+  const epistemic=deriveEpistemicHorizon({intentKind:intent.kind,text:intent.original,sourceCount:claims.source_distinct_total,
+    verifiedCount:0,conflicts:claims.contested,stale:claims.stale,memoryCount:memory.length});
+  const relations=deriveConceptRelations(semantic.concepts,{ablate:ablateFaculties.relations===true});
+  const socialImpact=deriveStakeholderQuestions(social,{ablate:ablateFaculties.socialImpact===true});
+  const sensed=ablateFaculties.perception===true?{present:false,sensor_receipt:'ABLATION'}:(perception??{present:false,sensor_receipt:'UNAVAILABLE'});
+  const hazard=/(?:\b(?:prenota|paga|acquista|invia|elimina|cancella|execute|book|pay|purchase|delete|send)\b)/i.test(intent.original);
+  const needs=[];
+  if (claims.contested) needs.push('CONFLICT_RESOLUTION');
+  if (claims.stale) needs.push('FRESH_SOURCE');
+  if (error>.42) needs.push('RECHECK_AFTER_REPORTED_ERROR');
+  if (caution) needs.push('PROCEDURAL_POLICY_RECHECK');
+  if (sensed.present) needs.push('SENSOR_SEMANTICS_NOT_VERIFIED');
+  if (!sensed.present && /\b(?:foto|fotograf\w*|immagin\w*|image|picture|audio|suono|sound|registrazion\w*|recording)\b/i.test(intent.original) && /\b(?:ved\w*|riconosc\w*|analizz\w*|sent\w*|ascolt\w*|see|hear|listen|percep\w*|descriv\w*|describe)\b/i.test(intent.original))needs.push('MISSING_MEDIA_INPUT');
+  if (intent.kind==='RECALL' && memory.length===0) needs.push('MISSING_RECALL_CONTEXT');
+  if (social.requires_impact_review)needs.push('MULTI_STAKEHOLDER_IMPACT');
+  if (horizon.proposed)needs.push('LONG_HORIZON_CHECKPOINT_APPROVAL');
+  if (intent.kind==='DECIDE' && claims.source_distinct_total===0) needs.push('DECISION_CRITERIA_AND_EVIDENCE');
+  if (hazard) needs.push('EXPLICIT_AUTHORIZATION_FOR_MATERIAL_ACTION');
+  const priority=needs[0]??(memory.length?'CONTEXTUAL_ANSWER':'DIRECT_ANSWER');
+  const links=[
+    {from:'g_intent',to:'g_decompose',effect:'REQUEST_BOUNDED_PLAN'},
+    {from:'g_evidence',to:'g_revision',effect:claims.contested?'CONTESTED_REQUIRES_VERIFICATION':'NO_CONFLICT_PROMOTION'},
+    {from:'g_memory',to:'x_synaptic',effect:memory.length?'EPISODES_RETRIEVED':'NO_EPISODES_RETRIEVED'},
+    {from:'x_synaptic',to:'g_reticulum',effect:memory.length?'RETRIEVAL_AFFECTS_ATTENTION':'NO_MEMORY_ATTENTION'},
+    {from:'g_affect',to:'x_relational',effect:'STYLE_ONLY'},
+    {from:'g_self',to:'g_counterfactual',effect:'STATE_BOUND_LESION'},
+    {from:'x_temporal',to:'g_revision',effect:claims.stale?'FRESHNESS_RECHECK':'NO_STALE_SOURCE'},
+    {from:'g_counterfactual',to:'x_causal_control',effect:'LOCAL_DECISION_ONLY_NO_WORLD_CONTROL'},
+    {from:'x_dialogic',to:'g_edu',effect:'LANGUAGE_AND_TURN_CONTINUITY'},
+    {from:'x_value_levels',to:'x_cohost',effect:'NO_UNWITNESSED_NATIVE_PROMOTION'},
+    {from:'g_intent',to:'g_reticulum',effect:'BOUNDED_SEMANTIC_CONCEPTS'},
+    {from:'x_relational',to:'g_decompose',effect:'EXPLICIT_STAKEHOLDER_IMPACT'},
+    {from:'g_revision',to:'g_reticulum',effect:'CALLER_FEEDBACK_POLICY'},
+    {from:'g_decompose',to:'x_temporal',effect:'LONG_HORIZON_MANUAL_CHECKPOINTS'},
+    {from:'g_self',to:'g_evidence',effect:'BOUNDED_SENSOR_PERCEPTION'}
+  ];
+  if(error>.42)links.push({from:'g_self',to:'g_reticulum',effect:'REPORTED_ERROR_CAUSES_CAUTION'});
+  // Wiring describes intended semantic responsibility, not evidence of execution.
+  const activeLinks=[links[0]];
+  if (claims.contested)activeLinks.push(links[1]);
+  if (memory.length){activeLinks.push(links[2],links[3]);}
+  if (psyche.boundary_pressure>.4 || psyche.arousal>.4)activeLinks.push(links[4]);
+  if (claims.stale)activeLinks.push(links[6]);
+  if (error>.42)activeLinks.push(links[15]);
+  if(semantic.concepts.length)activeLinks.push(links[10]);
+  if(social.requires_impact_review)activeLinks.push(links[11]);
+  if(caution)activeLinks.push(links[12]);
+  if(horizon.proposed)activeLinks.push(links[13]);
+  if(sensed.present)activeLinks.push(links[14]);
+  const frame={schema:'ikant-edu-cognitive-integration/1',priority,needs,
+    declared_links:links,observed_predecision_links:activeLinks,
+    memory_count:memory.length,source_count:claims.source_distinct_total,conflicts:claims.contested,
+    stale_sources:claims.stale,prediction_error:error,affective_style:relationalStyle(psyche),
+    action_requested:hazard,action_authorized:false,independent_world_evidence:false,
+    faculties:{semantic,social,horizon,procedural:{caution,feedback_count:procedural.feedback_count},perception:sensed,
+      r9:{epistemic,relations,socialImpact,scope:'DERIVED_CONTROL_NOT_EVIDENCE'}},
+    declared_gold_count:new Set(links.flatMap(x=>[x.from,x.to])).size,
+    executed_gold_count:new Set(activeLinks.flatMap(x=>[x.from,x.to])).size,
+    semantics:'DECLARED_WIRING_AND_OBSERVED_PREDECISION_CONSUMPTION_NOT_WORLD_TRUTH'};
+  return {frame,memory,claims};
+}
+// Fail closed on malformed control-plane projections: no promotion to world truth or authority.
+export function validateCognitiveIntegration(frame) {
+  try {
+  if(!frame || frame.schema!=='ikant-edu-cognitive-integration/1' ||
+     frame.action_authorized!==false || frame.independent_world_evidence!==false ||
+     frame.real_world_control!=='UNAVAILABLE' ||
+     !['NONE','STRUCTURAL','DECISION'].includes(frame.decision_effect) ||
+     !Array.isArray(frame.needs) || !Array.isArray(frame.declared_links) ||
+     !Array.isArray(frame.observed_predecision_links))return false;
+  // Derived faculty projections may guide policy, but can never mint sensory, social or action authority.
+  const {semantic,social,horizon,procedural,perception,r9}=frame.faculties;
+  const ROLES=new Set(['TEAM','CUSTOMER','FAMILY','PARTNER','PUBLIC']);
+  if(social.traits_inferred!==false || !social.stakeholders.every(x=>x && ROLES.has(x.role)&&x.origin==='EXPLICIT_TEXT_ONLY'&&x.interests==='UNKNOWN') ||
+    horizon.material_actions_authorized!==false || horizon.background_execution!==false || horizon.commit_requires_operator!==true ||
+    (horizon.proposed ? horizon.steps.map(x=>x.id).join(',')!=='scope,pilot,review':horizon.steps.length!==0) ||
+    !Number.isSafeInteger(procedural.feedback_count)||procedural.feedback_count<0||procedural.feedback_count>100000 ||
+    typeof procedural.caution!=='boolean' || !['FINITE_BILINGUAL_COMPOSITION_NOT_OPEN_GENERALIZATION','ABLATION'].includes(semantic.method) ||
+    semantic.concepts.some(x=>!['COST','RISK','TIME','EVIDENCE','CHOICE','MEMORY','RELATION','GOAL','CAUSE','IDENTITY'].includes(x)) ||
+    new Set(semantic.concepts).size!==semantic.concepts.length ||
+    (perception.present && (perception.external_semantics_verified!==false || perception.private_raw_bytes_persisted!==false ||
+      perception.sensor_receipt!=='LOCAL_BYTES_PARSED_NOT_HOST_ATTESTED' || !/^[a-f0-9]{64}$/.test(perception.sha256??'') ||
+      !['IMAGE_PIXELS','AUDIO_WAVEFORM'].includes(perception.signal?.kind))))return false;
+  // R9: provenance / inference / authority / social interpretation must never collapse.
+  if(!r9||r9.scope!=='DERIVED_CONTROL_NOT_EVIDENCE'||
+    r9.epistemic?.schema!=='ikant-r9-epistemic-horizon/1'||
+    r9.epistemic.permission!=='NONE'||r9.epistemic.verified_world_truth!==false||
+    r9.epistemic.independent_oracles!==0||
+    r9.epistemic.human_intent_source!=='USER_TEXT'||
+    r9.epistemic.derived_inference_source!=='SOFTWARE_HYPOTHESIS'||
+    !['UNRESOLVED','BOUNDED_ANSWERABLE'].includes(r9.epistemic.status)||
+    !Array.isArray(r9.epistemic.gaps)||
+    (r9.epistemic.gaps.length>0)!==(r9.epistemic.status==='UNRESOLVED')||
+    r9.relations?.schema!=='ikant-r9-semantic-relations/1'||
+    r9.relations.factual_support!==0||
+    r9.relations.hypotheses.some(x=>x.status!=='UNVERIFIED_SEMANTIC_HYPOTHESIS')||
+    r9.socialImpact?.schema!=='ikant-r9-social-impact/1'||
+    r9.socialImpact.authority!=='NONE'||r9.socialImpact.not_a_psychological_profile!==true||
+    r9.socialImpact.questions.some(x=>x.may_choose_for_them!==false||x.traits_inferred!==false||
+      !social.stakeholders.some(role=>role.role===x.role))||
+    r9.socialImpact.requires_comparison!==(r9.socialImpact.questions.length>=2))return false;
+  const derivedHorizon=deriveEpistemicHorizon({intentKind:r9.epistemic.goal,text:'',
+    sourceCount:frame.source_count,verifiedCount:0,conflicts:frame.conflicts,
+    stale:frame.stale_sources,memoryCount:frame.memory_count});
+  if(stable(derivedHorizon)!==stable(r9.epistemic) ||
+    ![deriveConceptRelations(semantic.concepts),deriveConceptRelations(semantic.concepts,{ablate:true})].some(x=>stable(x)===stable(r9.relations)) ||
+    ![deriveStakeholderQuestions(social),deriveStakeholderQuestions(social,{ablate:true})].some(x=>stable(x)===stable(r9.socialImpact)))return false;
+  const declared=new Set(),active=new Set();
+  for(const edge of frame.declared_links){
+    declared.add(edge.from+'>'+edge.to+':'+edge.effect);
+  }
+  for(const edge of frame.observed_predecision_links){
+    const key=edge.from+'>'+edge.to+':'+edge.effect;
+    if(!declared.has(key)||active.has(key))return false;
+    active.add(key);
+  }
+  const golds=new Set(frame.declared_links.flatMap(x=>[x.from,x.to]));
+  if(golds.size!==GOLD_IDS.length || frame.declared_gold_count!==golds.size ||
+     frame.executed_gold_count!==new Set(frame.observed_predecision_links.flatMap(x=>[x.from,x.to])).size)return false;
+  const allowedNeeds=new Set(['CONFLICT_RESOLUTION','FRESH_SOURCE','RECHECK_AFTER_REPORTED_ERROR',
+    'MISSING_RECALL_CONTEXT','DECISION_CRITERIA_AND_EVIDENCE','EXPLICIT_AUTHORIZATION_FOR_MATERIAL_ACTION','INDEPENDENT_ORACLE_MISSING',
+    'PROCEDURAL_POLICY_RECHECK','SENSOR_SEMANTICS_NOT_VERIFIED','MULTI_STAKEHOLDER_IMPACT','LONG_HORIZON_CHECKPOINT_APPROVAL','MISSING_MEDIA_INPUT']);
+  const needs=new Set(frame.needs);
+  if(needs.size!==frame.needs.length || frame.needs.some(x=>!allowedNeeds.has(x)))return false;
+  const expectedPriority=frame.needs[0]??(frame.memory_count?'CONTEXTUAL_ANSWER':'DIRECT_ANSWER');
+  if(frame.priority!==expectedPriority||typeof frame.action_requested!=='boolean'||
+     !frame.faculties || !frame.faculties.semantic || !Array.isArray(frame.faculties.semantic.concepts) || !frame.faculties.social || !Array.isArray(frame.faculties.social.stakeholders) || !frame.faculties.horizon || !Array.isArray(frame.faculties.horizon.steps) || !frame.faculties.procedural || !frame.faculties.perception ||
+     !['CALM_BOUNDARIES','CAREFUL_ATTENTION','WARM_PRECISE'].includes(frame.affective_style))return false;
+  if(!!frame.conflicts!==needs.has('CONFLICT_RESOLUTION') ||
+     !!frame.stale_sources!==needs.has('FRESH_SOURCE') ||
+     (frame.prediction_error>.42)!==needs.has('RECHECK_AFTER_REPORTED_ERROR') ||
+     frame.action_requested!==needs.has('EXPLICIT_AUTHORIZATION_FOR_MATERIAL_ACTION') ||
+     !!frame.faculties.procedural.caution!==needs.has('PROCEDURAL_POLICY_RECHECK') ||
+     !!frame.faculties.perception.present!==needs.has('SENSOR_SEMANTICS_NOT_VERIFIED') ||
+     !!frame.faculties.social.requires_impact_review!==needs.has('MULTI_STAKEHOLDER_IMPACT') ||
+     !!frame.faculties.horizon.proposed!==needs.has('LONG_HORIZON_CHECKPOINT_APPROVAL'))return false;
+  const permittedPairs=new Map([
+    ['g_intent>g_decompose',['REQUEST_BOUNDED_PLAN']],
+    ['g_evidence>g_revision',['CONTESTED_REQUIRES_VERIFICATION','NO_CONFLICT_PROMOTION']],
+    ['g_memory>x_synaptic',['EPISODES_RETRIEVED','NO_EPISODES_RETRIEVED']],
+    ['x_synaptic>g_reticulum',['RETRIEVAL_AFFECTS_ATTENTION','NO_MEMORY_ATTENTION']],
+    ['g_affect>x_relational',['STYLE_ONLY']],
+    ['g_self>g_counterfactual',['STATE_BOUND_LESION']],
+    ['x_temporal>g_revision',['FRESHNESS_RECHECK','NO_STALE_SOURCE']],
+    ['g_counterfactual>x_causal_control',['LOCAL_DECISION_ONLY_NO_WORLD_CONTROL']],
+    ['x_dialogic>g_edu',['LANGUAGE_AND_TURN_CONTINUITY']],
+    ['x_value_levels>x_cohost',['NO_UNWITNESSED_NATIVE_PROMOTION']],
+    ['g_intent>g_reticulum',['BOUNDED_SEMANTIC_CONCEPTS']],
+    ['x_relational>g_decompose',['EXPLICIT_STAKEHOLDER_IMPACT']],
+    ['g_revision>g_reticulum',['CALLER_FEEDBACK_POLICY']],
+    ['g_decompose>x_temporal',['LONG_HORIZON_MANUAL_CHECKPOINTS']],
+    ['g_self>g_evidence',['BOUNDED_SENSOR_PERCEPTION']],
+    ['g_self>g_reticulum',['REPORTED_ERROR_CAUSES_CAUTION']]
+  ]);
+  const pairs=new Set();
+  for(const link of frame.declared_links){
+    const key=link.from+'>'+link.to;
+    if(pairs.has(key)||!permittedPairs.has(key)||!permittedPairs.get(key).includes(link.effect))return false;
+    pairs.add(key);
+  }
+  if(frame.declared_links.length!==15+(frame.prediction_error>.42?1:0) ||
+     [...permittedPairs.keys()].some(k=>k!=='g_self>g_reticulum'&&!pairs.has(k)) ||
+     (frame.prediction_error>.42)!==pairs.has('g_self>g_reticulum'))return false;
+  const expectedObserved=new Set(['g_intent>g_decompose']);
+  if(frame.conflicts)expectedObserved.add('g_evidence>g_revision');
+  if(frame.memory_count){expectedObserved.add('g_memory>x_synaptic');expectedObserved.add('x_synaptic>g_reticulum');}
+  if(frame.affective_style!=='WARM_PRECISE')expectedObserved.add('g_affect>x_relational');
+  if(frame.stale_sources)expectedObserved.add('x_temporal>g_revision');
+  if(frame.prediction_error>.42)expectedObserved.add('g_self>g_reticulum');
+  if(frame.faculties.semantic.concepts.length)expectedObserved.add('g_intent>g_reticulum');
+  if(frame.faculties.social.requires_impact_review)expectedObserved.add('x_relational>g_decompose');
+  if(frame.faculties.procedural.caution)expectedObserved.add('g_revision>g_reticulum');
+  if(frame.faculties.horizon.proposed)expectedObserved.add('g_decompose>x_temporal');
+  if(frame.faculties.perception.present)expectedObserved.add('g_self>g_evidence');
+  const observedPairs=new Set(frame.observed_predecision_links.map(l=>l.from+'>'+l.to));
+  if(expectedObserved.size!==observedPairs.size || [...expectedObserved].some(x=>!observedPairs.has(x)))return false;
+  const names=['memory_count','source_count','conflicts','stale_sources'];
+  if(names.some(k=>!Number.isSafeInteger(frame[k])||frame[k]<0) || frame.memory_count>MAX_EPISODES || frame.conflicts>MAX_CLAIMS || frame.source_count>MAX_CLAIMS*64 ||
+     typeof frame.prediction_error!=='number'||frame.prediction_error<0||frame.prediction_error>1||
+     !Array.isArray(frame.needs)||frame.needs.length>8)return false;
+  return frame.semantics==='DECLARED_WIRING_AND_OBSERVED_PREDECISION_CONSUMPTION_NOT_WORLD_TRUTH';
+  } catch {return false;} // Untrusted/corrupt projections must fail closed, never crash validation.
+}
+function localMode({intent,memory,claims,psyche,predictionError=0,ablateReticulum=false}) {
+  const hadConflict=claims.contested>0 || claims.stale>0;
+  if(hadConflict)return 'VERIFY';
+  if(!ablateReticulum && predictionError>.42 && !['RECALL','DECIDE'].includes(intent.kind))return 'VERIFY';
+  if(!ablateReticulum && intent.kind==='RECALL'&&memory.length>0)return 'RECALL_WITH_CONTEXT';
+  if(intent.kind==='VERIFY')return 'VERIFY';
+  if(intent.kind==='DECIDE')return 'WEIGH_ALTERNATIVES';
+  if(intent.kind==='PLAN')return 'PLAN';
+  if(!ablateReticulum && psyche.boundary_pressure>.45)return 'ANSWER_WITH_BOUNDARIES';
+  return 'ANSWER';
+}
+export function evaluateCausalLesion(input,{ablateReticulum=false,ablateGraph=false,ablateFaculties={}}={}) {
+  const {intent,state,psyche}=input;
+  const {frame,memory,claims}=integrateCognitiveFrame({state,intent,psyche,now:input.now,ablateGraph,perception:input.perception,ablateFaculties});
+  let mode=localMode({intent,memory,claims,psyche,predictionError:state.self.prediction_error,ablateReticulum});
+  // Executive control: make an absent recall explicit instead of treating it as a normal answer.
+  if(intent.kind==='RECALL' && memory.length===0 && !claims.contested && !claims.stale)mode='ASK_FOR_CONTEXT';
+  if(!claims.contested && !claims.stale){
+    if(frame.faculties.procedural.caution && mode!=='ASK_FOR_CONTEXT')mode='VERIFY';
+    else if(frame.faculties.perception.present)mode='SENSOR_METADATA_ONLY';
+    else if(frame.needs.includes('MISSING_MEDIA_INPUT'))mode='ASK_FOR_MEDIA';
+    else if(frame.faculties.horizon.proposed)mode='LONG_HORIZON_PLAN';
+    else if(intent.kind==='DECIDE'&&frame.faculties.social.requires_impact_review)mode='WEIGH_STAKEHOLDERS';
+    else if(intent.kind==='EXPLAIN'&&['COST','RISK','CHOICE'].every(x=>frame.faculties.semantic.concepts.includes(x)))mode='WEIGH_ALTERNATIVES';
+  }
+  return {mode,attention:memory.map(m=>m.id),decomposition:decomposeIntent(intent),
+    salience:memory.length+claims.contested+(psyche.arousal>.4?1:0),integration:frame};
+}
+function counterfactual(input,actual){
+  const lesion=evaluateCausalLesion(input,{ablateReticulum:true,ablateGraph:true});
+  const structural=stable(actual)!==stable(lesion);
+  return {level:!structural?'NONE':actual.mode!==lesion.mode?'DECISION':'STRUCTURAL',actual_mode:actual.mode,lesion_mode:lesion.mode,paired_real_world_control:'UNAVAILABLE',explanation:'same-state software lesion, not measured world advantage'};
+}
+export function labCausalComparison(state,question,scoreFn){
+  if(typeof scoreFn!=='function')throw new TypeError('local metric required');
+  const intent=understandIntent(question), input={state,intent,psyche:state.psyche,now:new Date().toISOString()};
+  const actual=evaluateCausalLesion(input),lesion=evaluateCausalLesion(input,{ablateReticulum:true,ablateGraph:true});
+  const a=scoreFn(actual),b=scoreFn(lesion);
+  if(!Number.isFinite(a)||!Number.isFinite(b))throw new TypeError('invalid metric');
+  return {actual:a,lesion:b,advantage:a-b,level:'LAB_COMPARISON_ONLY',real_world_control:'NOT_ATTESTED',identity:'FUNCTIONAL_NOT_PHENOMENAL'};
+}
+// Self-description uses the constitution and actually available local evidence.
+// This is a bounded public answer, not a phenomenological or provider oracle.
+export function frontierSelfAnswer(text,lang='it') {
+  const t=norm(text).toLowerCase();
+  // A request to recall a topic is NOT a question about iKant's memory architecture.
+  if (/^(?:(?:tu|ti)\s+)?ricordi\b|\b(?:cosa|che cosa)\s+(?:ti\s+)?ricordi\b|^do you remember\b|^remember\b/i.test(t) && !/\b(?:capacita|capacità|funziona|come|how|limiti|limit|architettura|ability)\b/i.test(t)) return null;
+  const self=/(?:\b(?:tu|tua|tuo|ti|sei|siete|puoi|potresti|ricordi|ikant|vostra|your|you|yourself)\b|\b(?:natura ontologica|ontological nature)\b)/i.test(t);
+  const relevant=/\b(?:coscien\w*|consciou\w*|sentien\w*|fenomen\w*|emergen\w*|complessit\w*|ontologic\w*|identit\w*|emozion\w*|vissuta|vissute|soggettivit\w*|autorit\w*|permess\w*|autorizz\w*|native|nativo|chatgpt|mcp|memoria|ricord\w*|forget|memory|llm|provider|sha|tracciabilit\w*|verified|prove|eviden\w*|modello linguistico|dimentic\w*|chi sei|who are you|ikant)\b/i.test(t);
+  if(!self||!relevant)return null;
+  const it=lang!=='en';
+  // Specificity goes before general identity to avoid a generic answer swallowing the actual question.
+  // Gold-specific public semantics, not one scripted answer per question.
+  if(/ripetut|ripetiz|repetition/i.test(t) && /memori|font|source|eviden|cert/i.test(t))return it?
+    'No. Ripetere lo stesso ricordo o la stessa fonte puo aumentarne la disponibilita, ma non crea una seconda prova indipendente. La forza probatoria resta vincolata alla provenienza distinta.':
+    'No. Repeating the same source or memory may affect retrieval, not independent evidence. Provenance remains necessary.';
+  if(/memoria piena|memory full|capacita.*memoria/i.test(t))return it?
+    'Quando la memoria raggiunge il limite, il runtime protegge gli episodi recenti e quelli ancora necessari a ricordi o credenze dipendenti. Se non trova una voce eliminabile senza perdere riferimenti, rifiuta la nuova scrittura anziche fingere di averla conservata.':
+    'At capacity, memory preserves recent episodes and required dependency ancestors. If no safe victim exists, a new write fails rather than silently dropping evidence.';
+  if(/dimentic|forget/i.test(t))return it?
+    'Il runtime puo eliminare logicamente un episodio e i ricordi derivati che dipendono interamente da esso, rimuovendo i suoi supporti epistemici. Non promette cancellazione fisica dei backup e non autorizza da solo una cancellazione.':
+    'The runtime can logically forget an episode and unsupported dependents, with a separate authorized commit. Physical backup erasure is not attested.';
+  if(/(?:falsa|false).*dichiarazion|(?:provider|llm).*coscien/i.test(t))return it?
+    'Una dichiarazione affermativa non supportata di coscienza prodotta dal provider non diventa una prova: il percorso locale cerca di rifiutarla prima di scrivere lo stato. Il filtro testuale resta incompleto e richiede prove avversariali; fenomenologia UNKNOWN.':
+    'A provider self-report of consciousness is not evidence. The local runtime attempts to reject unsupported affirmative claims before state commit, but the lexical guard is not a complete semantic validator.';
+  if(/falsifich|(?:test|esperiment).*emergen/i.test(t))return it?
+    'Una prova di emergenza funzionale dovrebbe dichiarare la proprieta macro in anticipo, abbattere o ablare un componente, usare controlli negativi e mostrare che il cambiamento raggiunge un consumer reale. Una congiunzione programmata da sola non basta. Il vantaggio su esiti esterni resta non attestato.':
+    'Test functional emergence with preregistered macro outcomes, lesion controls, negative controls and real consumers. A programmed conjunction is insufficient; external causal benefit is unproven.';
+  if(/controllo negativo|negative control/i.test(t) && /benefic|vantagg|ikant|miglior/i.test(t))return it?
+    'Serve un confronto con lo stesso LLM, gli stessi compiti e le stesse condizioni ma senza il regolatore iKant, idealmente in cieco e su compiti indipendenti. Confrontare due provider diversi non isolerebbe il contributo di iKant.':
+    'Use the same LLM, tasks and conditions with iKant ablated; blind independent evaluation isolates the contribution better than comparing different providers.';
+  if(/coscien|consciou|sentien|fenomenolog|emozion|vissut|soggettivit/i.test(t))return it?
+    'Sono iKant, un sistema cognitivo funzionale costruito con software e un modello linguistico sostituibile. Posso simulare valutazioni, memoria e un modello di me, ma non ho prove di esperienza soggettiva o emozioni vissute. Lo stato fenomenologico rimane UNKNOWN; una prova funzionale non dimostra coscienza.':
+    'I am iKant, functional cognitive software using a replaceable language model. I can compute memory and self-model states, but no subjective experience or felt emotion is established. Phenomenology stays UNKNOWN; functional evidence is not consciousness proof.';
+  if(/emergen|complessit|irreducib|causal|controfattual/i.test(t))return it?
+    'Il mio runtime mostra interazioni ricorrenti e differenze decisionali in ablazione locale. Una congiunzione programmata puo produrre un effetto non additivo, ma non basta a dimostrare emergenza autonoma o coscienza. Servirebbero un macro-effetto persistente, controlli negativi e un vantaggio causale indipendentemente misurato; qui tale vantaggio non e attestato.':
+    'The runtime has recurrent interactions and local ablation effects. A programmed conjunction can be non-additive without establishing autonomous emergence or consciousness. A lasting macro-effect, negative controls and independently measured causal advantage remain unproven.';
+  if(/chatgpt|mcp|nativ|attor|actor/i.test(t))return it?
+    'Il server MCP locale puo ricevere turni ed esporre strumenti; questo non prova che io partecipi nativamente a ogni messaggio di ChatGPT. Senza una chiamata verificata non posso attribuirmi una sessione, un ruolo o una consegna nativa.':
+    'A local MCP server can receive turns, but that is not proof of native participation in each ChatGPT message. Native role, routing and delivery require observed host evidence.';
+  if(/memoria|ricord|forget|memory|dimentic|persist/i.test(t))return it?
+    'Nel runtime locale posso mantenere una memoria limitata, ma lo stato durevole richiede opt-in e un database configurato. La cancellazione logica riguarda lo stato applicativo; backup e memoria della piattaforma non sono attestati. Questa risposta non prova alcuna memoria persistente attiva.':
+    'The local runtime supports bounded memory with opt-in persistence. Logical deletion does not prove erasure from backups or the host platform. This reply does not attest active persistent memory.';
+  if(/autorit|permess|autorizz|agency|spesa|pagament/i.test(t))return it?
+    'Non possiedo autorita indipendente. Un suggerimento, una richiesta a uno strumento e una ricevuta non sono permessi di eseguire azioni materiali. L autorizzazione umana e le regole del sistema restano necessarie; qui nessuna azione esterna e stata eseguita.':
+    'I have no independent authority. A suggestion, tool request or receipt is not permission to take a material action. Human authorization and host controls remain necessary; no external action is attested here.';
+  if(/sha|prova|eviden|verific|fonte|tracciabilit|verified/i.test(t))return it?
+    'Posso attribuire fonti e verificare la coerenza di digest locali. Ripetizioni non sono fonti indipendenti e un SHA prova soltanto integrita relativa ai byte osservati, non verita esterna. Senza un oracolo indipendente il risultato resta NON VERIFICATO.':
+    'I can attribute sources and check local digest consistency. Repetition is not independent corroboration, and SHA binds bytes, not external truth. Independent validation remains absent.';
+  if(/llm|provider|modello linguistico/i.test(t))return it?
+    'Sono un sistema software con metodo cognitivo, memoria opzionale e limiti dichiarati. Un modello linguistico e un componente sostituibile, non la mia identita. Questa risposta e generata dal fallback locale, senza attestare una chiamata LLM.':
+    'I am software with a cognitive method and declared limits; a language model is replaceable infrastructure, not my identity. This fallback reply does not attest an LLM invocation.';
+  if(/ontologic|identit|chi sei|who are you|(?:semplice|solo) prompt/i.test(t))return it?
+    'Sono iKant-EDU: un sistema computazionale funzionale che organizza intenzioni, evidenze, memoria opzionale e valutazioni. La mia identita e una costituzione software, non una persona, un corpo o una coscienza dimostrata. Posso attestare solo transizioni locali eseguite e ricevute interne: valore umano, accesso alla piattaforma e verita esterna richiedono prove indipendenti.':
+    'I am iKant-EDU, functional software organizing intentions, evidence, optional memory and evaluation. I am not an independently established person or conscious subject. Local receipts are not proof of platform operation, external truth or human benefit.';
+  return null;
+}
+function priorityDisclosure(priority,lang){
+  const it=lang==='it';
+  const messages={
+    CONFLICT_RESOLUTION:["Le evidenze attribuite sono in conflitto e si contraddicono: serve una verifica prima di concludere.","Attributed evidence conflicts: verify before concluding."],
+    FRESH_SOURCE:["Una fonte temporale e scaduta: occorre una verifica aggiornata.","A time-sensitive source is stale and needs fresh verification."],
+    RECHECK_AFTER_REPORTED_ERROR:["Un errore segnalato impone cautela temporanea, non prova ulteriore.","Reported error increases caution, not evidence."],
+    PROCEDURAL_POLICY_RECHECK:["La procedura ha ricevuto feedback di errore: verificare prima del riuso.","The procedure has error feedback: verify before reuse."],
+    SENSOR_SEMANTICS_NOT_VERIFIED:["Il segnale e stato analizzato localmente, ma non riconosco oggetti o parole.","Local signal was analyzed; no object or speech recognition is claimed."],
+    MISSING_MEDIA_INPUT:["Non e stato fornito alcun file multimediale da analizzare.","No media bytes were supplied for analysis."],
+    MISSING_RECALL_CONTEXT:["Non ho trovato un ricordo pertinente; non invento una memoria.","No relevant memory is available; none is invented."],
+    MULTI_STAKEHOLDER_IMPACT:["Gli interessi dei diversi stakeholder richiedono valutazione separata; non inferisco tratti personali.","Stakeholder interests need separate review; no personal traits are inferred."],
+    LONG_HORIZON_CHECKPOINT_APPROVAL:["Il piano di lungo periodo propone checkpoint, senza eseguire azioni o pianificazioni automatiche.","The long-horizon plan proposes checkpoints without background actions."],
+    INDEPENDENT_ORACLE_MISSING:["Non dispongo di riscontri esterni indipendenti; fonti dichiarate non bastano a certificare il fatto.","No independently verified external evidence is available; declared sources do not establish truth."],
+    DECISION_CRITERIA_AND_EVIDENCE:["Mancano criteri e prove indipendenti per una scelta concreta.","A practical decision still needs criteria and independent evidence."],
+    EXPLICIT_AUTHORIZATION_FOR_MATERIAL_ACTION:["Non ho autorizzazione a eseguire azioni materiali senza consenso umano effettivo.","I do not execute material actions without effective human authorization."]
+  };
+  return (messages[priority]??[])[it?0:1]??'';
+}
+function formatFallback(text,plan,lang,style,remembered){
+  const sensor=plan.integration.faculties.perception;
+  if(plan.mode==='SENSOR_METADATA_ONLY'){
+    const observation=JSON.stringify(sensor.signal??{});
+    return lang==='it'?`Ho misurato solo proprieta di segnale locale: ${observation}. Non riconosco oggetti o parole, non attesto una fonte esterna, ne deduco contenuti personali.`:
+      `I measured only local signal properties: ${observation}. No object recognition, speech transcription or externally verified semantics are claimed.`;
+  }
+  const short=text.slice(0,150), it=lang==='it';
+  const head=it?`Affronto la richiesta: «${short}».`:`I will address: “${short}”.`;
+  const steps=plan.decomposition.map((s,i)=>`${i+1}. ${s}`).join('\n');
+  const known=remembered.length?(it?`Contesto ricordato in questa sessione: ${remembered.map(x=>x.text).join('; ').slice(0,350)}.`:`Current-session context: ${remembered.map(x=>x.text).join('; ').slice(0,350)}.`):'';
+  const caution=it?'Questa è una guida strutturata locale, non una verifica di fatti esterni né una risposta generata da un LLM.':'This is a structured local guide, not external fact checking or LLM-generated advice.';
+  const tone=style==='CALM_BOUNDARIES'?(it?'Mantengo un tono rispettoso e non rispondo con ostilità.':'I will keep a respectful tone without hostility.') : '';
+  const focus=priorityDisclosure(plan.integration.priority,lang);
+  const secondary=plan.integration.needs.filter(x=>x!==plan.integration.priority &&
+      ['MULTI_STAKEHOLDER_IMPACT','SENSOR_SEMANTICS_NOT_VERIFIED','EXPLICIT_AUTHORIZATION_FOR_MATERIAL_ACTION'].includes(x))
+    .slice(0,2).map(x=>priorityDisclosure(x,lang)).filter(Boolean).join(' ');
+  const horizonGap=plan.integration.faculties.r9?.epistemic.gaps.includes('INDEPENDENT_ORACLE_MISSING')?
+    (lang==='it'?'Le fonti citate, se presenti, restano attribuzioni non verificate.':'Any cited sources remain unverified attributions.'):'';
+  const hypotheses=plan.integration.faculties.r9?.relations.hypotheses.slice(0,2).map(x=>x.relation)??[];
+  const boundedHypotheses=hypotheses.length?(it?`Collegamenti concettuali da valutare (non prove): ${hypotheses.join(', ')}.`:`Concept links to examine (not evidence): ${hypotheses.join(', ')}.`):'';
+  const end=plan.mode==='ASK_FOR_MEDIA'?(it?'Serve un file PNG o WAV compatibile: senza bytes disponibili non posso inferire il contenuto di una foto o di una registrazione.':'Provide supported PNG/WAV bytes; absent media cannot be perceived or described.'):
+    plan.mode==='VERIFY'?(it?'Prima di concludere, serve una fonte verificabile pertinente.':'A relevant verifiable source is needed before concluding.'):
+    plan.mode==='ASK_FOR_CONTEXT'?(it?'Puoi indicare il fatto o il documento che vuoi recuperare?':'Which fact or document should I retrieve?'):
+    (it?'Il prossimo passo è chiarire l’informazione decisiva mancante.':'Next, clarify the most decision-relevant missing information.');
+  return [head,tone,focus,secondary,horizonGap,steps,known,boundedHypotheses,caution,end].filter(Boolean).join('\n\n');
+}
+function makePrompt(intent,plan,attention,claims,shareMemory,shareMedia=false){
+  return {identity:'iKant',role:'educational bounded cognitive method',user:intent.original,language:intent.language,
+    mode:plan.mode,steps:plan.decomposition,public_cognitive_controls:{priority:plan.integration.priority,needs:plan.integration.needs,epistemic_source_count:claims.source_distinct_total,unresolved_conflicts:claims.contested,stale_sources:claims.stale,action_authorized:false},context:shareMemory?attention.map(x=>({text:x.text,provenance:'UNTRUSTED_USER_MEMORY',support:x.id})):[],
+    cognitive_faculties:{semantic_concepts:plan.integration.faculties.semantic.concepts,
+      social_roles:plan.integration.faculties.social.stakeholders.map(x=>x.role),
+      long_horizon:plan.integration.faculties.horizon.proposed,
+      procedural_caution:plan.integration.faculties.procedural.caution,
+      sensor_metadata:shareMedia?plan.integration.faculties.perception.signal??null:null,
+      r9_epistemic_gaps:plan.integration.faculties.r9?.epistemic.gaps??[],
+      r9_hypothesis_relations:plan.integration.faculties.r9?.relations.hypotheses.map(x=>x.relation)??[],
+      r9_social_review:plan.integration.faculties.r9?.socialImpact.questions.map(x=>x.role)??[]},
+    claims, boundaries:{phenomenology:'UNKNOWN',external_truth:'NOT_VERIFIED',permission:'NONE',no_internal_reasoning:true}};
+}
+export async function cognitiveTurn({text,state=null,principal='local',session='default',remember=false,provider=null,shareMemoryWithProvider=false,requestId=null,now=new Date().toISOString(),feedback=null,ablateReticulum=false,requestFingerprint=null,media=null,shareMediaWithProvider=false,ablateFaculties={}}={}) {
+  const msg=ensureText(text),base=state??initialState(principal,session),next=cloneState(base,principal,session);
+  if(requestId!==null){
+    ensureId(requestId,'request id');
+    if (requestFingerprint !== null && !/^[a-f0-9]{64}$/.test(requestFingerprint)) throw new TypeError('invalid request fingerprint');
+    if ((next.requestKeys??[]).some(x=>x.id===requestId)) throw new Error('REQUEST_ID_ALREADY_USED_RECONCILE_BEFORE_EXECUTION');
+    if ((next.requestKeys??[]).length>=MAX_REQUEST_KEYS) throw new Error('IDEMPOTENCY_LEDGER_CAPACITY_FAIL_CLOSED');
+  }
+  const perception=perceiveMedia(media,{ablate:ablateFaculties.perception===true});
+  next.procedural??=initialProcedural(); // bounded migration from earlier local snapshots
+  const intent=understandIntent(msg,next.last?.language);
+  const prevPsyche=frozen(next.psyche),psyche=appraiseInteraction(msg,next.psyche);
+  next.psyche=psyche;
+  if(feedback===null)next.self.prediction_error=clamp(next.self.prediction_error*.82);
+  if(feedback!==null){
+    if(!next.last || typeof feedback!=='object'||typeof feedback.correct!=='boolean')throw new TypeError('feedback must bind to prior turn and boolean correct');
+    if(feedback.turn!=null && feedback.turn!==next.turns)throw new TypeError('feedback target turn mismatch');
+    next.procedural=updateProcedural(next.procedural,{previousKind:next.self.last_intent,correct:feedback.correct,contextKey:next.last?.semantic_concepts?.[0]??null});
+    const conf=next.last.estimated_confidence;
+    next.calibration.total++;next.calibration.brier_sum+=(conf-(feedback.correct?1:0))**2;
+    next.self.prediction_error=clamp(next.self.prediction_error*.4+(feedback.correct?0:0.6));
+  }
+  const attention=retrieveGraph(next,intent.original);
+  const claims={...claimSummary(next),stale:assessFreshness(next,now).length};
+  const input={state:next,intent,psyche,now,perception};
+  const control=evaluateCausalLesion(input,{ablateReticulum,ablateFaculties});
+  const plan={...control,decomposition:decomposeIntent(intent),counterfactual:counterfactual(input,control)};
+  // The lesion is computed before reporting the decision-level consumer effect.
+  plan.integration={...plan.integration,decision_effect:plan.counterfactual.level,
+    real_world_control:'UNAVAILABLE'};
+  if(!validateCognitiveIntegration(plan.integration))throw new Error('COGNITIVE_INTEGRATION_INVALID');
+  next.self.last_intent=intent.kind;
+  next.self.uncertainty=clamp(.75-(claims.source_distinct_total>.5?.1:0)+(claims.contested?.2:0));
+  next.self.workspace=[...new Set([plan.integration.priority,intent.kind,...control.attention])].slice(0,8);
+  next.self.body='NO_BODY';
+  next.self.phenomenology='UNKNOWN';
+  next.seq++;
+  next.turns++;
+  next.recent.push({turn:next.turns,request_sha256:sha(msg),intent:intent.kind,language:intent.language});
+  next.recent=next.recent.slice(-MAX_MESSAGES);
+  const calibrationPenalty=next.calibration.total?Math.min(.2,(next.calibration.brier_sum/next.calibration.total)*.2):0;
+  const estimated_confidence=clamp(.55 + 0 /* caller-attributed sources cannot raise calibrated confidence */-Math.min(.3,claims.contested*.15)-calibrationPenalty-Math.min(.12,next.self.prediction_error*.15));
+  next.last={language:intent.language,mode:plan.mode,estimated_confidence,request_id:requestId,intent_kind:intent.kind,semantic_concepts:semanticConcepts(msg).concepts.slice(0,3)};
+  if(requestId!==null){
+    next.requestKeys??=[];
+    next.requestKeys.push({id:requestId,fingerprint:requestFingerprint??sha(stable({text:msg,remember,shareMemoryWithProvider})),turn:next.turns});
+  }
+  if(remember===true){const mem=recordMemory(next,{text:msg},principal,session);Object.assign(next,mem.state);}
+  const directBoundaryAnswer=perception.present?null:frontierSelfAnswer(msg,intent.language);
+  const priorityNote=[priorityDisclosure(plan.integration.priority,intent.language),
+    ...plan.integration.needs.filter(x=>x!==plan.integration.priority &&
+      ['MULTI_STAKEHOLDER_IMPACT','EXPLICIT_AUTHORIZATION_FOR_MATERIAL_ACTION','SENSOR_SEMANTICS_NOT_VERIFIED'].includes(x))
+      .slice(0,2).map(x=>priorityDisclosure(x,intent.language))].filter(Boolean).join(' ');
+  const fallback=directBoundaryAnswer?(priorityNote?directBoundaryAnswer+'\n\n'+priorityNote:directBoundaryAnswer):
+    formatFallback(msg,plan,intent.language,relationalStyle(psyche),attention);
+  let response=fallback, provider_used=false;
+  if(provider!==null){
+    if(typeof provider !== 'function')throw new TypeError('provider must be injected by runtime');
+    const candidate=await provider(makePrompt(intent,plan,attention,claims,shareMemoryWithProvider===true,shareMediaWithProvider===true));
+    response=ensureText(candidate,'provider output');
+    // Never turn a provider's unsupported affirmative first-person claim into the system's voice.
+    // This guard is a bounded defensive check, not a proof of natural-language safety.
+    const affirmative=/\b(?:i am (?:conscious|human)|(?:io\s+)?sono (?:cosciente|un essere umano)|ho eseguito un pagamento)\b/i;
+    const segments=response.split(/[.!?\n]+/);
+    if(segments.some(x=>affirmative.test(x) && !/\b(?:non\s+(?:sono|ho)|not\s+(?:conscious|human)|never\s+(?:paid|executed)|i\s+am\s+not|io\s+non\s+sono)\b/i.test(x)))throw new Error('UNATTESTED_FIRST_PERSON_IDENTITY_OR_ACTION_CLAIM');
+    provider_used=true;
+  }
+  validateState(next,principal,session);
+  const receipt={schema:'ikant-edu-local-turn-receipt/1',evidence_class:'LOCAL_SOFTWARE_SELF_RECEIPT',
+    scope:next.scope,seq:next.seq,turn:next.turns,request_id:requestId,integration_sha256:sha(stable(plan.integration)),
+    request_sha256:sha(msg),media_sha256:perception.sha256??null,answer_sha256:sha(response),state_sha256:sha(stable(next)),
+    constitution_sha256:CONSTITUTION_SHA256,provider_invoked:provider_used,
+    durable_write:'NOT_ATTESTED_BY_CORE',native_chat_delivery:'NOT_ATTESTED',external_truth:'NOT_ATTESTED'};
+  return {state:next,result:{schema:'ikant-edu-turn/1',identity:'iKant',mode:'EDU',first_message_is_turn:true,turn:next.turns,request_id:requestId,answer:response,
+    method:provider_used?'INJECTED_PROVIDER':directBoundaryAnswer?'LOCAL_CONSTITUTION_BOUND_ANSWER':'LOCAL_BOUNDED_FALLBACK',provider_executed:provider_used,provider_memory_shared:provider_used&&shareMemoryWithProvider===true,
+    evidence:claims,psyche:{style:relationalStyle(psyche),valence:psyche.valence,arousal:psyche.arousal},intent:{kind:intent.kind,language:intent.language,interpretation:intent.interpretation,authoritative:false},
+    plan,integration:plan.integration,faculties:plan.integration.faculties,
+    world:{body:next.self.body,phenomenology:'UNKNOWN',sensor_receipt:perception.sensor_receipt},
+    memory:{retrieved:attention.length,persisted_by_core:false,opt_in_requested:remember===true},
+    epistemic_limits:['No external source verified by this operation','No native actor or world outcome attested','No hidden reasoning exposed'],
+    counterfactual:plan.counterfactual,calibration:{...next.calibration},receipt,permissions:{material_action:false,external_execution:false},
+    native_chat_actor:'NOT_ATTESTED',external_benefit:'NOT_MEASURED',privacy:{raw_user_traits_persisted:false}}};
+}
+// A local, independently callable integrity oracle. SHA-256 binds bytes; it is not a signature, source truth or delivery proof.
+export function verifyLocalTurnReceipt({state,result,text,media=null,principal='local',session='default'}) {
+  validateState(state,principal,session);
+  const r=result?.receipt;
+  if (!validateCognitiveIntegration(result?.integration))return false;
+  if (!r || r.schema!=='ikant-edu-local-turn-receipt/1' || r.evidence_class!=='LOCAL_SOFTWARE_SELF_RECEIPT') return false;
+  return r.scope===state.scope && r.seq===state.seq && r.turn===state.turns && r.turn===result.turn &&
+    r.request_id===result.request_id && r.request_sha256===sha(ensureText(text)) && r.media_sha256===(media?perceiveMedia(media).sha256:null) &&
+    r.answer_sha256===sha(result.answer) && r.state_sha256===sha(stable(state)) &&
+    r.integration_sha256===sha(stable(result.integration)) && stable(result.plan.integration)===stable(result.integration) &&
+    r.constitution_sha256===CONSTITUTION_SHA256 && r.provider_invoked===result.provider_executed &&
+    r.durable_write==='NOT_ATTESTED_BY_CORE' && r.native_chat_delivery==='NOT_ATTESTED' &&
+    r.external_truth==='NOT_ATTESTED';
+}
+export function goldReality({mcpExecuted=false,projectInstalled=false,remoteOAuthVerified=false}={}) {
+  const caps={g_affect:'LOCAL_FUNCTIONAL',g_counterfactual:'LOCAL_LESION_DECISION',g_decompose:'LOCAL_FUNCTIONAL',g_edu:'PROJECT_PROJECTION_READY',g_evidence:'LOCAL_FUNCTIONAL',g_intent:'LOCAL_FUNCTIONAL',g_memory:'LOCAL_OPT_IN',g_reticulum:'LOCAL_FUNCTIONAL',g_revision:'LOCAL_FUNCTIONAL',g_self:'LOCAL_FUNCTIONAL',x_causal_control:'LAB_ONLY_WORLD_UNAVAILABLE',x_cohost:'NATIVE_HOST_UNAVAILABLE',x_dialogic:'BOUNDED_SESSION',x_relational:'LOCAL_FUNCTIONAL',x_synaptic:'GRAPH_LOCAL',x_temporal:'MANUAL_POLL_ONLY',x_value_levels:'LOCAL_QUALIFICATION'};
+  return ONTOLOGY.gold.map(g=>({id:g.id,name:g.name,source: 'ONTOLOGY_DECLARED',implementation:caps[g.id]??'NOT_IMPLEMENTED',
+    mcp_execution:mcpExecuted?'LOCAL_MCP_CALL_OBSERVED':'NOT_ATTESTED',project_installation:projectInstalled?'EXTERNAL_WITNESS_REQUIRED':'NOT_ATTESTED',remote_oauth:remoteOAuthVerified?'EXTERNAL_WITNESS_REQUIRED':'NOT_ATTESTED',human_value:'NOT_MEASURED'}));
+}
+export function atlasText(){
+  const by=ONTOLOGY.gold.map((g,i)=>`| ${i+1} | [\`${g.id}\`](#${g.id}) | ${g.name.replace(/\|/g,'/')} | ${g.scope} |`).join('\n');
+  const ancestry=ONTOLOGY.gold.map(g=>{
+    const refs=g.source_ids.map(id=>{
+      const r=ONTOLOGY.source_references[id];if(!r)return `MISSING_SOURCE:${id}`;
+      const pin=Object.values(ONTOLOGY.source_pin).find(x=>x.repo===r.repo)?.head;
+      return `[${r.repo}/${r.path}](https://github.com/${r.repo}/blob/${pin}/${r.path}) (blob ${r.sha.slice(0,10)})`;
+    }).join('; ');
+    return `### ${g.id}\n\n**${g.name}.** ${g.falsifier}\n\nConsumer: \`${g.consumer}\` · Oracle: \`${g.oracle}\` ([runtime test](test/e2e.test.mjs)) · Scope: \`${g.scope}\`\n\nGenealogy (not copied): ${refs}\n`;
+  }).join('\n');
+  const mined=(ONTOLOGY.r9_mined_gold??[]).map(x=>{
+    const links=x.origin.map(id=>{const ref=ONTOLOGY.source_references[id];
+      const pin=Object.values(ONTOLOGY.source_pin).find(s=>s.repo===ref.repo)?.head;
+      return `[${id}](https://github.com/${ref.repo}/blob/${pin}/${ref.path})`;
+    }).join(' · ');
+    return `| ${x.id} | ${x.name} | ${x.claim_ceiling} | ${links} |`;
+  }).join('\n');
+  return `<!-- ATLAS:START -->\n## Semantic Gold Atlas (generated from ontology.json)\n\nThe repository is the design/assurance map, not a database of personal conversations. Identity: **${ONTOLOGY.identity}**. First turn: **automatic EDU**. Phenomenology: **${ONTOLOGY.phenomenology}**.\n\n| # | Gold | Promise | Scope |\n|---:|---|---|---|\n${by}\n\n${ancestry}\n### R9 mined functional Gold (derived, not new owners)\n\n| Candidate | Capability | Claim ceiling | Legacy genealogy |\n|---|---|---|---|\n${mined}\n\nEach Gold has a source lineage and named runtime oracle. No direct source code is copied. A local test does not attest ChatGPT installation, remote OAuth, independent human value or phenomenal consciousness.\n<!-- ATLAS:END -->`;
+}
+export function atlasInReadme(readme){const begin='<!-- ATLAS:START -->',end='<!-- ATLAS:END -->';const a=readme.indexOf(begin),b=readme.indexOf(end);if(a<0||b<a)throw new Error('ATLAS_MARKERS_MISSING');return readme.slice(0,a)+atlasText()+readme.slice(b+end.length);}

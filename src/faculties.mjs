@@ -1,0 +1,212 @@
+// R8: pure, bounded faculties. This module owns no writer, provider, clock, tool or authority.
+import { createHash } from 'node:crypto';
+import { inflateSync } from 'node:zlib';
+const hash = x => createHash('sha256').update(x).digest('hex');
+const norm = text => String(text??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+const words = text => new Set((norm(text).match(/[a-z0-9]{3,}/g)??[]));
+const VOCAB = Object.freeze({
+  COST:['cost','spes','prezz','budget','expens','price','money','sold','denar','econom','economic'],
+  RISK:['risc','pericol','incert','risk','danger','hazard','probabil'],
+  TIME:['temp','scadenz','mesi','mese','settim','anno','year','month','deadline','period'],
+  EVIDENCE:['prov','evidenz','font','verific','fact','source','proof','eviden'],
+  CHOICE:['decid','scelt','scegli','alternativ','choose','decision','option'],
+  MEMORY:['ricord','memori','remember','recall','forget','dimentic'],
+  RELATION:['colleg','rapport','team','colleg','cliente','family','famil','customer','stakehold','partner'],
+  GOAL:['obiett','scopo','traguard','goal','target','mileston','piano','plan'],
+  CAUSE:['caus','effett','conseguenz','impatt','cause','effect','impact'],
+  IDENTITY:['identit','coscien','ontolog','identity','conscious','self']
+});
+export function semanticConcepts(text,{ablate=false}={}) {
+  if(ablate)return {schema:'ikant-semantic-concepts/1',concepts:[],method:'ABLATION'};
+  if(typeof text!=='string'||text.length>4096)throw new TypeError('invalid semantic input');
+  const ws=words(text),concepts=[];
+  for(const [concept,stems] of Object.entries(VOCAB))if([...ws].some(w=>stems.some(st=>w.startsWith(st))))concepts.push(concept);
+  return {schema:'ikant-semantic-concepts/1',concepts,method:'FINITE_BILINGUAL_COMPOSITION_NOT_OPEN_GENERALIZATION'};
+}
+// R9: context-dependent, source-typed epistemic horizon. This is a derived
+// decision aid, never evidence, approval, identity or an external observation.
+const CHECKS=Object.freeze({
+  DECIDE:['ALTERNATIVES','CRITERIA','INDEPENDENT_EVIDENCE','CONSEQUENCES'],
+  VERIFY:['CLAIM','INDEPENDENT_SOURCE','TEMPORAL_VALIDITY'],
+  RECALL:['MEMORY_PROVENANCE','CONTEXT_MATCH'],
+  PLAN:['GOAL','DEPENDENCIES','CHECKPOINTS','HUMAN_REVIEW'],
+  EXPLAIN:['QUESTION','BOUNDARIES']
+});
+export function deriveEpistemicHorizon({intentKind,text,sourceCount=0,verifiedCount=0,conflicts=0,stale=0,memoryCount=0}={}){
+  if(!Object.hasOwn(CHECKS,intentKind)||typeof text!=='string'||text.length>4096 ||
+    [sourceCount,verifiedCount,conflicts,stale,memoryCount].some(x=>!Number.isSafeInteger(x)||x<0)||verifiedCount>sourceCount)
+    throw new TypeError('invalid horizon input');
+  const prerequisites=[...CHECKS[intentKind]], gaps=[];
+  if(['VERIFY','DECIDE'].includes(intentKind)&&verifiedCount===0)gaps.push('INDEPENDENT_ORACLE_MISSING');
+  if(conflicts>0)gaps.push('UNRESOLVED_CONTRADICTION');
+  if(stale>0)gaps.push('FRESH_OBSERVATION_MISSING');
+  if(intentKind==='RECALL'&&memoryCount===0)gaps.push('NO_ATTRIBUTABLE_MEMORY');
+  const sourceClasses=sourceCount>0?['CALLER_ATTRIBUTED']:[];
+  return {schema:'ikant-r9-epistemic-horizon/1',goal:intentKind,prerequisites,gaps,
+    source_classes:sourceClasses,independent_oracles:verifiedCount,verified_world_truth:false,
+    human_intent_source:'USER_TEXT',derived_inference_source:'SOFTWARE_HYPOTHESIS',
+    permission:'NONE',status:gaps.length?'UNRESOLVED':'BOUNDED_ANSWERABLE',
+    claim:'HORIZON_IS_NOT_PROOF_OF_CORRECTNESS'};
+}
+// R9: abductive relation hypotheses; composition alters the check to perform,
+// not the factual support count or an unseen stakeholder's private interests.
+export function deriveConceptRelations(concepts,{ablate=false}={}){
+  if(!Array.isArray(concepts)||concepts.length>10||concepts.some(x=>!Object.hasOwn(VOCAB,x)))throw new TypeError('invalid concepts');
+  if(ablate)return {schema:'ikant-r9-semantic-relations/1',hypotheses:[],source:'ABLATION',factual_support:0};
+  const pairs=[['COST','CHOICE','TRADEOFF'],['RISK','CHOICE','UNCERTAINTY'],['TIME','GOAL','MILESTONE'],
+    ['EVIDENCE','CAUSE','CAUSAL_VALIDATION'],['MEMORY','EVIDENCE','RECALL_PROVENANCE'],['RELATION','CHOICE','STAKEHOLDER_IMPACT']];
+  const have=new Set(concepts);
+  return {schema:'ikant-r9-semantic-relations/1',hypotheses:pairs.filter(([a,b])=>have.has(a)&&have.has(b)).map(([a,b,relation])=>
+    ({a,b,relation,status:'UNVERIFIED_SEMANTIC_HYPOTHESIS'})),source:'FINITE_TYPED_GRAPH',factual_support:0};
+}
+export function deriveStakeholderQuestions(social,{ablate=false}={}){
+  const roles=social?.stakeholders;
+  if(!Array.isArray(roles)||roles.length>5 || roles.some(x=>x.origin!=='EXPLICIT_TEXT_ONLY'||x.interests!=='UNKNOWN'))throw new TypeError('untrusted social representation');
+  const r=ablate?[]:roles.map(({role})=>({role,missing:'OBSERVED_IMPACT_AND_PREFERENCE',
+    may_choose_for_them:false,traits_inferred:false}));
+  return {schema:'ikant-r9-social-impact/1',questions:r,requires_comparison:r.length>=2,
+    authority:'NONE',not_a_psychological_profile:true};
+}
+export function reviseLongHorizon(plan,{checkpoint='scope',outcome='UNKNOWN',approved=false}={}){
+  if(plan?.schema!=='ikant-long-horizon/1'||!Array.isArray(plan.steps)||
+    !['scope','pilot','review'].includes(checkpoint)||!['PASS','FAIL','UNKNOWN'].includes(outcome)||approved!==true)
+    throw new TypeError('invalid or unauthorized manual replan');
+  if(!plan.proposed||!plan.steps.some(x=>x.id===checkpoint))throw new TypeError('missing planned checkpoint');
+  const order=['scope','pilot','review'];const idx=order.indexOf(checkpoint);
+  return {schema:'ikant-r9-replanning-preview/1',checkpoint,outcome,
+    next:outcome==='FAIL'?'REVISIT_CURRENT':outcome==='PASS'?(order[idx+1]??'HUMAN_CLOSE'):'SEEK_EVIDENCE',
+    consumes:'CALLER_ATTESTED_CHECKPOINT_NOT_WORLD_VERIFIED',background_execution:false,
+    state_written:false,execution_authorized:false,source:'EXPLICIT_HUMAN_REVIEW'};
+}
+export function semanticSimilarity(a,b) {
+  const x=new Set(semanticConcepts(a).concepts),y=new Set(semanticConcepts(b).concepts);
+  if(!x.size||!y.size)return 0;
+  return [...x].filter(k=>y.has(k)).length/Math.max(x.size,y.size);
+}
+export function inferSocialContext(text,{ablate=false}={}){
+  if(typeof text!=='string'||text.length>4096)throw new TypeError('invalid social input');
+  if(ablate)return {schema:'ikant-social-context/1',stakeholders:[],requires_impact_review:false,traits_inferred:false,scope:'ABLATION'};
+  const t=norm(text),roles=[['TEAM',/\b(team|collegh\w*|colleghi|collaborator\w*|coworker\w*|employees?)\b/],
+    ['CUSTOMER',/\b(client\w*|customer\w*|utente|utenti)\b/],
+    ['FAMILY',/\b(famigl\w*|family|parent\w*|figli\w*)\b/],
+    ['PARTNER',/\b(partner\w*|fornitor\w*|supplier\w*)\b/],
+    ['PUBLIC',/\b(cittadin\w*|pubblic\w*|community)\b/]];
+  const stakeholders=roles.filter(([,p])=>p.test(t)).map(([role])=>({role,origin:'EXPLICIT_TEXT_ONLY',interests:'UNKNOWN'}));
+  return {schema:'ikant-social-context/1',stakeholders,requires_impact_review:stakeholders.length>=2,
+    traits_inferred:false,scope:'EPHEMERAL_HYPOTHESIS_NOT_THEORY_OF_MIND_PROOF'};
+}
+export function proposeLongHorizon(text,{ablate=false}={}){
+  if(typeof text!=='string'||text.length>4096)throw new TypeError('invalid horizon input');
+  const t=norm(text), long=/\b(?:[2-9]|1[0-9]|[2-9][0-9])\s*(?:mesi|mese|months?|settimane|weeks?)\b|\b(?:ann\w*|years?|annual\w*|long.term|lungo.periodo)\b/i.test(t);
+  const proposed=long && /pian|plan|organizz|roadmap|progett|strategy|strategia|obiett|goal|prepar/i.test(t) && !ablate;
+  return {schema:'ikant-long-horizon/1',proposed,steps:proposed?[
+    {id:'scope',depends_on:[],gate:'HUMAN_GOAL_AND_LIMITS'},
+    {id:'pilot',depends_on:['scope'],gate:'EVIDENCE_AND_HUMAN_REVIEW'},
+    {id:'review',depends_on:['pilot'],gate:'REPLAN_FROM_OBSERVED_OUTCOME'}]:[],
+    background_execution:false,material_actions_authorized:false,commit_requires_operator:true,
+    time_claim:'USER_TEXT_HORIZON_ONLY_NO_CLOCK_OR_SCHEDULER'};
+}
+export function initialProcedural(){return {schema:'ikant-procedural/1',feedback_count:0,losses:{EXPLAIN:0,VERIFY:0,RECALL:0,PLAN:0,DECIDE:0},context_losses:{},source:'CALLER_ATTRIBUTED_FEEDBACK_ONLY'};}
+export function updateProcedural(procedure,{previousKind,correct,contextKey=null,ablate=false}={}) {
+  if(!procedure||procedure.schema!=='ikant-procedural/1'||!Object.hasOwn(procedure.losses,previousKind)||typeof correct!=='boolean')throw new TypeError('invalid procedural feedback');
+  if(contextKey!==null && !Object.hasOwn(VOCAB,contextKey))throw new TypeError('invalid procedural context');
+  const result=structuredClone(procedure); result.context_losses??={};
+  if(ablate)return result;
+  result.feedback_count=Math.min(100000,result.feedback_count+1);
+  result.losses[previousKind]=Math.max(-2,Math.min(2,result.losses[previousKind]+(correct?-.5:1)));
+  if(contextKey!==null){const key=previousKind+':'+contextKey;
+    result.context_losses[key]=Math.max(-2,Math.min(2,(result.context_losses[key]??0)+(correct?-.5:1)));}
+  return result;
+}
+export function proceduralCaution(procedure,kind,concepts=[]){
+  const contexts=procedure?.context_losses??{};
+  if(concepts.length>0 && Object.keys(contexts).length>0)
+    return concepts.some(c=>(contexts[kind+':'+c]??0)>=1.5);
+  return (procedure?.losses?.[kind]??0)>=1.5;
+}
+function decodeMedia(media) {
+  if(!media||typeof media!=='object'||Array.isArray(media)||!['image/png','audio/wav'].includes(media.type)||typeof media.base64!=='string'||media.base64.length>90000 || !/^[a-zA-Z0-9+/]+={0,2}$/.test(media.base64))throw new TypeError('unsupported or invalid media');
+  const buf=Buffer.from(media.base64,'base64');
+  if(buf.length>65536||buf.length<24||buf.toString('base64')!==media.base64)throw new TypeError('invalid media payload');
+  return buf;
+}
+function crc32(buf){
+  let crc=0xffffffff;
+  for(const byte of buf){crc^=byte;for(let i=0;i<8;i++)crc=(crc>>>1)^((crc&1)?0xedb88320:0);}
+  return (crc^0xffffffff)>>>0;
+}
+function pngPerception(buf) {
+  if(!buf.subarray(0,8).equals(Buffer.from('89504e470d0a1a0a','hex')))throw new TypeError('PNG_SIGNATURE_INVALID');
+  let off=8, w=0,h=0,channels=0, idat=[],iend=false;
+  while(off+12<=buf.length){
+    const len=buf.readUInt32BE(off),name=buf.toString('ascii',off+4,off+8);off+=8;
+    if(len>65536||off+len+4>buf.length)throw new TypeError('PNG_CHUNK_INVALID');
+    const chunk=buf.subarray(off,off+len),declaredCrc=buf.readUInt32BE(off+len);
+    if(crc32(buf.subarray(off-4,off+len))!==declaredCrc)throw new TypeError('PNG_CRC_INVALID');
+    off+=len+4;
+    if(name==='IHDR'){
+      if(len!==13||w)throw new TypeError('PNG_IHDR_INVALID');
+      w=chunk.readUInt32BE(0);h=chunk.readUInt32BE(4);
+      if(!w||!h||w*h>16384||chunk[8]!==8||![0,2,6].includes(chunk[9])||chunk[10]!==0||chunk[11]!==0||chunk[12]!==0)throw new TypeError('PNG_FORMAT_UNSUPPORTED');
+      channels=chunk[9]===0?1:chunk[9]===2?3:4;
+    } else if(name==='IDAT')idat.push(chunk);
+    else if(name==='IEND'){if(len!==0||off!==buf.length)throw new TypeError('PNG_IEND_INVALID');iend=true;break;}
+    else if(/^[A-Z]/.test(name))throw new TypeError('PNG_CRITICAL_CHUNK_UNSUPPORTED');
+  }
+  if(!iend||!w||!idat.length)throw new TypeError('PNG_INCOMPLETE');
+  const stride=w*channels, expected=(stride+1)*h;
+  if(expected>100000)throw new TypeError('PNG_PIXEL_LIMIT');
+  const data=inflateSync(Buffer.concat(idat),{maxOutputLength:expected+1});
+  if(data.length!==expected)throw new TypeError('PNG_PIXEL_DATA_LENGTH');
+  let prev=Buffer.alloc(stride),pos=0,sum=0,sumSq=0,gradient=0,prevLuma=null,previousPixels=null;
+  for(let y=0;y<h;y++){
+    const filter=data[pos++],row=Buffer.alloc(stride);
+    if(filter>4)throw new TypeError('PNG_FILTER_INVALID');
+    for(let x=0;x<stride;x++){
+      const raw=data[pos++],a=x>=channels?row[x-channels]:0,b=prev[x],c=x>=channels?prev[x-channels]:0;
+      const p=a+b-c,pa=Math.abs(p-a),pb=Math.abs(p-b),pc=Math.abs(p-c);
+      const predict=pa<=pb&&pa<=pc?a:pb<=pc?b:c;
+      row[x]=(raw+(filter===0?0:filter===1?a:filter===2?b:filter===3?Math.floor((a+b)/2):predict))&255;
+    }
+    const rowLuma=[];
+    for(let x=0;x<stride;x+=channels){
+      const v=channels===1?row[x]:(row[x]*.2126+row[x+1]*.7152+row[x+2]*.0722);
+      sum+=v;sumSq+=v*v;rowLuma.push(v);
+      if(x>=channels)gradient+=Math.abs(v-rowLuma[rowLuma.length-2]);
+      if(previousPixels)gradient+=Math.abs(v-previousPixels[rowLuma.length-1]);
+    }
+    previousPixels=rowLuma;
+    prev=row;
+  }
+  const brightness=sum/(w*h*255);
+  const variance=Math.max(0,sumSq/(w*h)-(sum/(w*h))**2);
+  const contrast=Math.sqrt(variance)/255;
+  const edges=gradient/(255*(Math.max(0,w-1)*h+Math.max(0,h-1)*w||1));
+  return {kind:'IMAGE_PIXELS',width:w,height:h,brightness:brightness<.33?'DARK':brightness>.66?'LIGHT':'MID',
+    contrast:contrast<.12?'LOW':'HIGH',edge_strength:edges<.12?'LOW':'HIGH',
+    claim_scope:'PIXEL_BRIGHTNESS_ONLY_NO_OBJECT_RECOGNITION'};
+}
+function wavePerception(buf) {
+  if(buf.toString('ascii',0,4)!=='RIFF'||buf.toString('ascii',8,12)!=='WAVE'||buf.readUInt32LE(4)+8!==buf.length)throw new TypeError('WAVE_HEADER_INVALID');
+  let off=12,rate=null,format=null,channels=null,bits=null,data=null;
+  while(off+8<=buf.length){const kind=buf.toString('ascii',off,off+4),len=buf.readUInt32LE(off+4);off+=8;
+    if(off+len>buf.length)throw new TypeError('WAVE_CHUNK_INVALID');
+    if(kind==='fmt '){if(len<16)throw new TypeError('WAVE_FORMAT_INVALID');format=buf.readUInt16LE(off);channels=buf.readUInt16LE(off+2);rate=buf.readUInt32LE(off+4);bits=buf.readUInt16LE(off+14);}
+    if(kind==='data')data=buf.subarray(off,off+len);
+    off+=len+(len&1);
+  }
+  if(off!==buf.length||format!==1||channels!==1||bits!==16||!Number.isInteger(rate)||rate<8000||rate>48000||!data||data.length<16||data.length%2||data.length/2>rate*4)throw new TypeError('WAVE_PCM16_MONO_REQUIRED');
+  let power=0,crossings=0,previous=0;for(let i=0;i<data.length;i+=2){const v=data.readInt16LE(i)/32768;power+=v*v;if(i && (v>=0)!==(previous>=0))crossings++;previous=v;}
+  const rms=Math.sqrt(power/(data.length/2));
+  return {kind:'AUDIO_WAVEFORM',duration_ms:Math.round(data.length/2/rate*1000),loudness:rms<.03?'QUIET':rms>.3?'LOUD':'MODERATE',
+    zero_crossing:crossings/(data.length/2)<.025?'LOW':'HIGH',
+    claim_scope:'WAVEFORM_LOUDNESS_ONLY_NO_SPEECH_RECOGNITION'};
+}
+export function perceiveMedia(media,{ablate=false}={}){
+  if(media==null)return {schema:'ikant-bounded-perception/1',present:false,sensor_receipt:'UNAVAILABLE'};
+  const buf=decodeMedia(media);const sha256=hash(buf);
+  if(ablate)return {schema:'ikant-bounded-perception/1',present:true,sensor_receipt:'ABLATION',sha256};
+  const signal=media.type==='image/png'?pngPerception(buf):wavePerception(buf);
+  return {schema:'ikant-bounded-perception/1',present:true,sensor_receipt:'LOCAL_BYTES_PARSED_NOT_HOST_ATTESTED',sha256,
+    media_type:media.type,signal,private_raw_bytes_persisted:false,external_semantics_verified:false};
+}

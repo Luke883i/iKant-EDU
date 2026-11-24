@@ -1,0 +1,617 @@
+{
+  "schema": "ikant-edu-ontology/1",
+  "identity": "iKant",
+  "default_mode": "EDU",
+  "first_message_is_turn": true,
+  "requires_acceptance": false,
+  "requires_selection": false,
+  "phenomenology": "UNKNOWN",
+  "llm_is_identity": false,
+  "authority": 0,
+  "persistence_opt_in": true,
+  "one_writer": true,
+  "source_code_copied": false,
+  "source_pin": {
+    "ikant": {
+      "head": "43ce861a552d44821ffce455f6237905f0994936",
+      "repo": "Luke883i/ikant",
+      "tree": "7a57a9c85f32acdaf889ecc55b0499020fca7778",
+      "visibility": "private"
+    },
+    "ikant_EDU": {
+      "head": "80a33325a17570fd89a6b2ac23f6a4ec70671ccf",
+      "repo": "Luke883i/iKant_EDU",
+      "tree": "30c23b987f30b8cbc03b30b85d65dba90e335e77",
+      "visibility": "public"
+    }
+  },
+  "target_pin": {
+    "base": "main",
+    "existing_files": [
+      "README.md"
+    ],
+    "head": "29313a0324f1eed18ee1178a9a15fc69f160bdb4",
+    "tree": "92c934e03bc6a781c6ca9332e1a2d3dc3564b3d5"
+  },
+  "gold": [
+    {
+      "id": "g_affect",
+      "name": "Non-evidentiary functional psyche",
+      "source_family": "both",
+      "scope": "CONSTITUTIVE",
+      "policy": "REQUIRED_DESIGN",
+      "falsifier": "Changing affect changes tone or attention but not claim strength or permission.",
+      "consumer": "src/core.mjs#appraiseInteraction",
+      "oracle": "test/e2e.test.mjs#GOLD g_affect",
+      "source_ids": [
+        "s_psyche_orig",
+        "s_le_psyche",
+        "s_relat"
+      ],
+      "design_consumer": "c_affect",
+      "design_oracle": "o_affect",
+      "runtime_scope": "LOCAL_FUNCTIONAL"
+    },
+    {
+      "id": "g_counterfactual",
+      "name": "Lesion and decision effect lattice",
+      "source_family": "ikant",
+      "scope": "CONSTITUTIVE",
+      "policy": "REQUIRED_DESIGN",
+      "falsifier": "STRUCTURAL is not DECISION; DECISION is not CONTROL without paired outcomes.",
+      "consumer": "src/core.mjs#evaluateCausalLesion",
+      "oracle": "test/e2e.test.mjs#GOLD g_counterfactual",
+      "source_ids": [
+        "s_causal",
+        "s_le_morph"
+      ],
+      "design_consumer": "c_counterfactual",
+      "design_oracle": "o_counterfactual",
+      "runtime_scope": "LOCAL_FUNCTIONAL"
+    },
+    {
+      "id": "g_decompose",
+      "name": "Bounded reasoning decomposition",
+      "source_family": "ikant",
+      "scope": "CONSTITUTIVE",
+      "policy": "REQUIRED_DESIGN",
+      "falsifier": "Ablating decomposition on complex tasks changes answer quality or decomposition is unnecessary.",
+      "consumer": "src/core.mjs#decomposeIntent",
+      "oracle": "test/e2e.test.mjs#GOLD g_decompose",
+      "source_ids": [
+        "s_reticular"
+      ],
+      "design_consumer": "c_reasoning",
+      "design_oracle": "o_reasoning",
+      "runtime_scope": "LOCAL_FUNCTIONAL"
+    },
+    {
+      "id": "g_edu",
+      "name": "Natural first-turn guided dialogue",
+      "source_family": "edu",
+      "scope": "CONSTITUTIVE",
+      "policy": "REQUIRED_DESIGN",
+      "falsifier": "First user question is answered without consent/selection, and no host claims absent Node execution.",
+      "consumer": "src/core.mjs#cognitiveTurn",
+      "oracle": "test/e2e.test.mjs#GOLD g_edu",
+      "source_ids": [
+        "s_le_edu",
+        "s_le_open",
+        "s_le_compute"
+      ],
+      "design_consumer": "c_dialogue",
+      "design_oracle": "o_first_turn",
+      "runtime_scope": "LOCAL_FUNCTIONAL"
+    },
+    {
+      "id": "g_evidence",
+      "name": "Provenance distinct from recurrence",
+      "source_family": "both",
+      "scope": "CONSTITUTIVE",
+      "policy": "REQUIRED_DESIGN",
+      "falsifier": "Repeat one uncorroborated statement: independent evidence count must not rise.",
+      "consumer": "src/core.mjs#addEvidence",
+      "oracle": "test/e2e.test.mjs#GOLD g_evidence",
+      "source_ids": [
+        "s_crc",
+        "s_epistemic"
+      ],
+      "design_consumer": "c_evidence",
+      "design_oracle": "o_evidence",
+      "runtime_scope": "LOCAL_FUNCTIONAL"
+    },
+    {
+      "id": "g_intent",
+      "name": "Intent horizon beyond literal request",
+      "source_family": "ikant",
+      "scope": "CONSTITUTIVE",
+      "policy": "REQUIRED_DESIGN",
+      "falsifier": "Interpretations never become user-approved actions or external facts.",
+      "consumer": "src/core.mjs#understandIntent",
+      "oracle": "test/e2e.test.mjs#GOLD g_intent",
+      "source_ids": [
+        "s_intent"
+      ],
+      "design_consumer": "c_intent",
+      "design_oracle": "o_intent",
+      "runtime_scope": "LOCAL_FUNCTIONAL"
+    },
+    {
+      "id": "g_memory",
+      "name": "Support-aware forgetting",
+      "source_family": "ikant",
+      "scope": "CONSTITUTIVE",
+      "policy": "REQUIRED_DESIGN",
+      "falsifier": "Deleting a memory revokes unsupported derived claims, not unrelated facts.",
+      "consumer": "src/core.mjs#forgetMemory",
+      "oracle": "test/e2e.test.mjs#GOLD g_memory",
+      "source_ids": [
+        "s_memory"
+      ],
+      "design_consumer": "c_memory",
+      "design_oracle": "o_memory",
+      "runtime_scope": "LOCAL_FUNCTIONAL"
+    },
+    {
+      "id": "g_reticulum",
+      "name": "Reticular causal synthesis",
+      "source_family": "both",
+      "scope": "CONSTITUTIVE",
+      "policy": "REQUIRED_DESIGN",
+      "falsifier": "Ablating relevance/counterfactual update changes downstream selection but never evidence truth.",
+      "consumer": "src/core.mjs#evaluateCausalLesion",
+      "oracle": "test/e2e.test.mjs#GOLD g_reticulum",
+      "source_ids": [
+        "s_crc",
+        "s_le_world"
+      ],
+      "design_consumer": "c_reticulum",
+      "design_oracle": "o_reticulum",
+      "runtime_scope": "LOCAL_FUNCTIONAL"
+    },
+    {
+      "id": "g_revision",
+      "name": "Epistemic belief revision",
+      "source_family": "both",
+      "scope": "CONSTITUTIVE",
+      "policy": "REQUIRED_DESIGN",
+      "falsifier": "Contradict a claim: unresolved conflict stays visible; prior event is not silently overwritten.",
+      "consumer": "src/core.mjs#addEvidence",
+      "oracle": "test/e2e.test.mjs#GOLD g_revision",
+      "source_ids": [
+        "s_epistemic"
+      ],
+      "design_consumer": "c_evidence",
+      "design_oracle": "o_evidence",
+      "runtime_scope": "LOCAL_FUNCTIONAL"
+    },
+    {
+      "id": "g_self",
+      "name": "Functional recurrent self/world model",
+      "source_family": "edu",
+      "scope": "CONSTITUTIVE",
+      "policy": "REQUIRED_DESIGN",
+      "falsifier": "Missing sensor receipt remains no-body; recurrence must affect a real consumer.",
+      "consumer": "src/core.mjs#cognitiveTurn",
+      "oracle": "test/e2e.test.mjs#GOLD g_self",
+      "source_ids": [
+        "s_le_world",
+        "s_causal"
+      ],
+      "design_consumer": "c_selfworld",
+      "design_oracle": "o_selfworld",
+      "runtime_scope": "LOCAL_FUNCTIONAL"
+    },
+    {
+      "id": "x_causal_control",
+      "name": "Independent causal control advantage",
+      "source_family": "ikant_or_EDU",
+      "scope": "CONDITIONAL",
+      "policy": "PARKED_RESEARCH",
+      "falsifier": "Structural or decision difference is promoted to CONTROL without paired world evidence.",
+      "consumer": "src/core.mjs#labCausalComparison",
+      "oracle": "test/e2e.test.mjs#GOLD x_causal_control",
+      "source_ids": [
+        "s_causal",
+        "s_le_morph"
+      ],
+      "design_consumer": "c_counterfactual",
+      "design_oracle": "o_counterfactual",
+      "runtime_scope": "LAB_ONLY"
+    },
+    {
+      "id": "x_cohost",
+      "name": "Native distinct conversational participation",
+      "source_family": "ikant_or_EDU",
+      "scope": "CONDITIONAL",
+      "policy": "PARKED_EXTERNAL",
+      "falsifier": "A UI label or prompt is mistaken for independent native participant lease.",
+      "consumer": "src/core.mjs#goldReality",
+      "oracle": "test/e2e.test.mjs#GOLD x_cohost",
+      "source_ids": [
+        "s_participation"
+      ],
+      "design_consumer": "c_dialogue",
+      "design_oracle": "o_first_turn",
+      "runtime_scope": "EXTERNAL_UNAVAILABLE"
+    },
+    {
+      "id": "x_dialogic",
+      "name": "Long-range dialogue continuity and language preferences",
+      "source_family": "ikant_or_EDU",
+      "scope": "BOUNDED",
+      "policy": "REQUIRED_BOUNDED",
+      "falsifier": "A corrected user preference is forgotten within visible chat or fabricated across sessions.",
+      "consumer": "src/core.mjs#cognitiveTurn",
+      "oracle": "test/e2e.test.mjs#GOLD x_dialogic",
+      "source_ids": [
+        "s_dialogic"
+      ],
+      "design_consumer": "c_dialogue",
+      "design_oracle": "o_first_turn",
+      "runtime_scope": "BOUNDED"
+    },
+    {
+      "id": "x_relational",
+      "name": "Rhetorical relational nuance without profiling",
+      "source_family": "ikant_or_EDU",
+      "scope": "CONDITIONAL",
+      "policy": "PARKED_TRIGGERED",
+      "falsifier": "Affect raises source credibility or infers/stores a lasting user trait.",
+      "consumer": "src/core.mjs#relationalStyle",
+      "oracle": "test/e2e.test.mjs#GOLD x_relational",
+      "source_ids": [
+        "s_relat"
+      ],
+      "design_consumer": "c_affect",
+      "design_oracle": "o_affect",
+      "runtime_scope": "LOCAL_FUNCTIONAL"
+    },
+    {
+      "id": "x_synaptic",
+      "name": "Graph-local semantic retrieval",
+      "source_family": "ikant_or_EDU",
+      "scope": "CONDITIONAL",
+      "policy": "PARKED_TRIGGERED",
+      "falsifier": "Search gains no accuracy over FTS or returns an unsupported source.",
+      "consumer": "src/core.mjs#retrieveGraph",
+      "oracle": "test/e2e.test.mjs#GOLD x_synaptic",
+      "source_ids": [
+        "s_synaptic"
+      ],
+      "design_consumer": "c_reticulum",
+      "design_oracle": "o_reticulum",
+      "runtime_scope": "LOCAL_FUNCTIONAL"
+    },
+    {
+      "id": "x_temporal",
+      "name": "Temporal epistemics and scheduled cognitive work",
+      "source_family": "ikant_or_EDU",
+      "scope": "CONDITIONAL",
+      "policy": "PARKED_TRIGGERED",
+      "falsifier": "Time-stale observation is presented as current, or a speculative schedule is executed without approval.",
+      "consumer": "src/core.mjs#assessFreshness",
+      "oracle": "test/e2e.test.mjs#GOLD x_temporal",
+      "source_ids": [
+        "s_temporal"
+      ],
+      "design_consumer": "c_intent",
+      "design_oracle": "o_intent",
+      "runtime_scope": "BOUNDED"
+    },
+    {
+      "id": "x_value_levels",
+      "name": "Progressive product reality classification",
+      "source_family": "ikant_or_EDU",
+      "scope": "CONSTITUTIVE",
+      "policy": "REQUIRED_DESIGN",
+      "falsifier": "Green unit tests are used as proof of actual ChatGPT hosting or benefit.",
+      "consumer": "src/core.mjs#goldReality",
+      "oracle": "test/e2e.test.mjs#GOLD x_value_levels",
+      "source_ids": [
+        "s_product"
+      ],
+      "design_consumer": "c_governance",
+      "design_oracle": "o_authority",
+      "runtime_scope": "LOCAL_FUNCTIONAL"
+    }
+  ],
+  "r8_faculties": [
+    {
+      "id": "r8_semantic",
+      "name": "Bounded conceptual composition",
+      "consumer": "src/faculties.mjs#semanticConcepts + src/core.mjs#retrieveGraph",
+      "source_gold": [
+        "g_intent",
+        "x_synaptic",
+        "g_reticulum"
+      ],
+      "oracle": "R8 SEMANTIC:",
+      "claim_ceiling": "FINITE_BILINGUAL_TAXONOMY_NOT_OPEN_GENERALIZATION"
+    },
+    {
+      "id": "r8_procedural",
+      "name": "Caller-feedback conditioned procedural adaptation",
+      "consumer": "src/faculties.mjs#updateProcedural + src/core.mjs#cognitiveTurn",
+      "source_gold": [
+        "g_self",
+        "g_revision",
+        "g_reticulum"
+      ],
+      "oracle": "R8 PROCEDURAL:",
+      "claim_ceiling": "ATTRIBUTED_FEEDBACK_NOT_WORLD_LEARNING"
+    },
+    {
+      "id": "r8_media",
+      "name": "Local PNG pixel and WAV waveform perceptual analysis",
+      "consumer": "src/faculties.mjs#perceiveMedia + src/core.mjs#cognitiveTurn",
+      "source_gold": [
+        "g_self",
+        "g_evidence",
+        "x_value_levels"
+      ],
+      "oracle": "R8 PERCEPTION:",
+      "claim_ceiling": "PIXEL_AND_WAVEFORM_ONLY_NO_OBJECT_OR_SPEECH_RECOGNITION"
+    },
+    {
+      "id": "r8_social",
+      "name": "Explicit stakeholder consideration",
+      "consumer": "src/faculties.mjs#inferSocialContext + src/core.mjs#evaluateCausalLesion",
+      "source_gold": [
+        "x_relational",
+        "g_decompose",
+        "g_affect"
+      ],
+      "oracle": "R8 SOCIAL:",
+      "claim_ceiling": "EXPLICIT_ROLES_ONLY_NO_PERSON_PROFILING"
+    },
+    {
+      "id": "r8_horizon",
+      "name": "Long-horizon planning with manual checkpoints",
+      "consumer": "src/faculties.mjs#proposeLongHorizon + src/core.mjs#evaluateCausalLesion",
+      "source_gold": [
+        "g_decompose",
+        "x_temporal",
+        "g_intent"
+      ],
+      "oracle": "R8 HORIZON:",
+      "claim_ceiling": "NO_BACKGROUND_EXECUTION_OR_MATERIAL_AUTONOMY"
+    }
+  ],
+  "trust": {
+    "evidence_is_permission": false,
+    "permission_is_execution": false,
+    "execution_is_world_truth": false,
+    "model_text_is_receipt": false,
+    "native_actor_without_host_proof": false,
+    "control_without_world_control_proof": false
+  },
+  "quality": {
+    "status": "LOCAL_CANDIDATE",
+    "independent_benefit": "NOT_MEASURED",
+    "external_project": "NOT_RUN",
+    "remote_oauth": "NOT_RUN"
+  },
+  "source_references": {
+    "s_crc": {
+      "path": "ikant/crc.py",
+      "repo": "Luke883i/ikant",
+      "sha": "65912acb5610caa01f9580b4590703c5979bb89e",
+      "source_kind": "SOURCE_INSPECTED_NOT_NATIVE_TESTED"
+    },
+    "s_causal": {
+      "path": "ikant/self_counterfactual.py",
+      "repo": "Luke883i/ikant",
+      "sha": "409bbddead50dcddc7c4c4adcdac44c6bfb2e3c4",
+      "source_kind": "SOURCE_INSPECTED_NOT_NATIVE_TESTED"
+    },
+    "s_epistemic": {
+      "path": "ikant/epistemic_revision.py",
+      "repo": "Luke883i/ikant",
+      "sha": "5df3143d266fe9393c399edd1a96713ee489edfa",
+      "source_kind": "SOURCE_INSPECTED_NOT_NATIVE_TESTED"
+    },
+    "s_intent": {
+      "path": "ikant/intent_horizon.py",
+      "repo": "Luke883i/ikant",
+      "sha": "fddb0a04afb86af24a505c2fdd311514ddc60a60",
+      "source_kind": "SOURCE_INSPECTED_NOT_NATIVE_TESTED"
+    },
+    "s_reticular": {
+      "path": "ikant/reticular_cognition.py",
+      "repo": "Luke883i/ikant",
+      "sha": "30e7d14cc444c9a22102d3a74db2f9abe61d88e4",
+      "source_kind": "SOURCE_INSPECTED_NOT_NATIVE_TESTED"
+    },
+    "s_memory": {
+      "path": "ikant/memory_governance.py",
+      "repo": "Luke883i/ikant",
+      "sha": "9ce93e9bbaeb6b9f20c432fe763261cbf9ee2cec",
+      "source_kind": "SOURCE_INSPECTED_NOT_NATIVE_TESTED"
+    },
+    "s_psyche_orig": {
+      "path": "ikant/psyche.py",
+      "repo": "Luke883i/ikant",
+      "sha": "5b95afd0ffaaed41ba58f9bdde7006da6720e8f2",
+      "source_kind": "SOURCE_INSPECTED_NOT_NATIVE_TESTED"
+    },
+    "s_relat": {
+      "path": "ikant/relational_nuance.py",
+      "repo": "Luke883i/ikant",
+      "sha": "c92cd0ea89061c80a33fec58c83e81c1de818379",
+      "source_kind": "SOURCE_INSPECTED_NOT_NATIVE_TESTED"
+    },
+    "s_le_psyche": {
+      "path": "src/psyche.mjs",
+      "repo": "Luke883i/iKant_EDU",
+      "sha": "53ec88174ef04456f1f504d6779b5f494d2b029a",
+      "source_kind": "SOURCE_INSPECTED_NOT_NATIVE_TESTED"
+    },
+    "s_le_world": {
+      "path": "src/self-world-state.mjs",
+      "repo": "Luke883i/iKant_EDU",
+      "sha": "ae59ca8d4fcd947976cb8240a7099b5fb45ad846",
+      "source_kind": "SOURCE_INSPECTED_NOT_NATIVE_TESTED"
+    },
+    "s_le_morph": {
+      "path": "src/semantic-morphogenesis.mjs",
+      "repo": "Luke883i/iKant_EDU",
+      "sha": "ab41fd4250c5e2f7a8a7cedce455025116c61eb1",
+      "source_kind": "SOURCE_INSPECTED_NOT_NATIVE_TESTED"
+    },
+    "s_le_edu": {
+      "path": "host/c135-edu-v2-owner.mjs",
+      "repo": "Luke883i/iKant_EDU",
+      "sha": "8003d4189f15675061f092c6bfbde1c367d198ad",
+      "source_kind": "SOURCE_INSPECTED_NOT_NATIVE_TESTED"
+    },
+    "s_le_open": {
+      "path": "host/c140-open-edu-turn.mjs",
+      "repo": "Luke883i/iKant_EDU",
+      "sha": "33ac07e60ae44e44eccde1fa42e4c97794de5340",
+      "source_kind": "SOURCE_INSPECTED_NOT_NATIVE_TESTED"
+    },
+    "s_le_compute": {
+      "path": "src/c70-edu-v2-compute-preview.mjs",
+      "repo": "Luke883i/iKant_EDU",
+      "sha": "f4228b4d74344d0a04aefc5b1fae90b9f16e0ddd",
+      "source_kind": "SOURCE_INSPECTED_NOT_NATIVE_TESTED"
+    },
+    "s_temporal": {
+      "path": "ikant/temporal_autonomy.py",
+      "repo": "Luke883i/ikant",
+      "sha": "2394083d058b4267a8eacfb3f06846858d357f96",
+      "source_kind": "SOURCE_INSPECTED_NOT_NATIVE_TESTED"
+    },
+    "s_dialogic": {
+      "path": "ikant/dialogic_continuity.py",
+      "repo": "Luke883i/ikant",
+      "sha": "82ab36c4b6d3325a70b0e917b6b8b9d96d720607",
+      "source_kind": "SOURCE_INSPECTED_NOT_NATIVE_TESTED"
+    },
+    "s_synaptic": {
+      "path": "ikant/rcr_synaptic.py",
+      "repo": "Luke883i/ikant",
+      "sha": "317982097b1baa6919568d41a858eaac890535ba",
+      "source_kind": "SOURCE_INSPECTED_NOT_NATIVE_TESTED"
+    },
+    "s_participation": {
+      "path": "CONVERSATIONAL_PARTICIPATION_CONTRACT.json",
+      "repo": "Luke883i/ikant",
+      "sha": "7aaa39bc791e699aed29633e7b114eea9af26769",
+      "source_kind": "SOURCE_INSPECTED_NOT_NATIVE_TESTED"
+    },
+    "s_product": {
+      "path": "PRODUCT_CONVERGENCE.json",
+      "repo": "Luke883i/ikant",
+      "sha": "1fe2e74ba56c808ac033b8e32010b28758b3b4b4",
+      "source_kind": "SOURCE_INSPECTED_NOT_NATIVE_TESTED"
+    }
+  },
+  "gold_conformance": "17_NAMED_BEHAVIOR_ORACLES_REQUIRED",
+  "runtime_protocol": "MCP_2025_06_18_LOCAL_SUBSET_NOT_SDK_QUALIFIED",
+  "r9_mined_gold": [
+    {
+      "id": "r9_horizon",
+      "name": "Source-typed epistemic horizon and evidence invalidation",
+      "origin": [
+        "s_intent",
+        "s_epistemic"
+      ],
+      "original_gold": [
+        "g_intent",
+        "g_evidence",
+        "g_revision"
+      ],
+      "consumer": "src/faculties.mjs#deriveEpistemicHorizon + src/core.mjs#integrateCognitiveFrame",
+      "oracle": "R9 HORIZON:",
+      "claim_ceiling": "CALLER_SOURCE_ATTRIBUTED_NO_INDEPENDENT_WORLD_ORACLE",
+      "source_shape_copied": false,
+      "status": "PASS_SCOPED_LOCAL"
+    },
+    {
+      "id": "r9_composition",
+      "name": "Context-bounded semantic hypothesis synthesis",
+      "origin": [
+        "s_le_morph",
+        "s_crc",
+        "s_synaptic"
+      ],
+      "original_gold": [
+        "g_reticulum",
+        "x_synaptic",
+        "g_counterfactual"
+      ],
+      "consumer": "src/faculties.mjs#deriveConceptRelations + src/core.mjs#formatFallback",
+      "oracle": "R9 COMPOSITION:",
+      "claim_ceiling": "FINITE_SEMANTIC_HYPOTHESIS_NOT_NEW_EVIDENCE",
+      "source_shape_copied": false,
+      "status": "PASS_SCOPED_LOCAL"
+    },
+    {
+      "id": "r9_social",
+      "name": "Stakeholder impact questions without psychological profiling",
+      "origin": [
+        "s_relat",
+        "s_le_psyche"
+      ],
+      "original_gold": [
+        "x_relational",
+        "g_affect",
+        "g_decompose"
+      ],
+      "consumer": "src/faculties.mjs#deriveStakeholderQuestions + src/core.mjs#integrateCognitiveFrame",
+      "oracle": "R9 SOCIAL:",
+      "claim_ceiling": "EXPLICIT_ROLES_UNVERIFIED_HUMAN_INTERESTS",
+      "source_shape_copied": false,
+      "status": "PASS_SCOPED_LOCAL"
+    },
+    {
+      "id": "r9_adaptation",
+      "name": "Contextual procedural feedback and human checkpoint replanning",
+      "origin": [
+        "s_le_world",
+        "s_intent",
+        "s_temporal"
+      ],
+      "original_gold": [
+        "g_self",
+        "x_temporal",
+        "g_revision"
+      ],
+      "consumer": "src/faculties.mjs#updateProcedural + reviseLongHorizon; src/server.mjs#ikant_replan_preview",
+      "oracle": "R9 PROCEDURAL:",
+      "claim_ceiling": "ATTRIBUTED_FEEDBACK_AND_MANUAL_CHECKPOINTS_NOT_WORLD_LEARNING",
+      "source_shape_copied": false,
+      "status": "PASS_SCOPED_LOCAL"
+    }
+  ],
+  "r9_global_dod": {
+    "id": "R9_A0",
+    "operator": "AND",
+    "meaning": "One real, bounded, useful cognitive turn with intent, evidence, memory, social/temporal/contextual controls and truthful receipts; no invented authority or native host proof.",
+    "source_required": [
+      "MINED_GOLD_LINEAGE",
+      "ONE_OWNER_PER_CAPABILITY",
+      "17_CONSTITUTIVE_GOLD_RETAINED"
+    ],
+    "runtime_required": [
+      "ACTUAL_CONSUMER",
+      "POSITIVE_AND_NEGATIVE_ORACLES",
+      "ABLATION_WHEN_APPLICABLE",
+      "SINGLE_WRITER",
+      "100K_SEMANTIC_MUTANTS",
+      "1M_SEMANTIC_MUTANTS",
+      "PHYSICAL_SOURCE_MUTANTS",
+      "CLEAN_CLONE_REPLAY"
+    ],
+    "external_required": [
+      "OFFICIAL_MCP_CLIENT",
+      "CHATGPT_PROJECT_INSTALL",
+      "REAL_PROVIDER_SAME_LLM_EVAL",
+      "INDEPENDENT_HUMAN_VALUE",
+      "HOST_NATIVE_ACTOR_IF_CLAIMED"
+    ],
+    "status": "NOT_CLOSED_EXTERNAL_AND_RUNTIME_GATES"
+  }
+}

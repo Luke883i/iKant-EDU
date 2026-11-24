@@ -1,0 +1,201 @@
+// Physically mutate copies of the actual working product sources and run named behavioral oracles.
+// This is finite local falsification; it does not certify native ChatGPT, live provider or world benefit.
+import { mkdtempSync, cpSync, readFileSync, writeFileSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join, dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { spawnSync } from 'node:child_process';
+const root=fileURLToPath(new URL('..',import.meta.url));
+const tests='test/e2e.test.mjs';
+const mutations=[
+ // Positive/negative oracles for every ontology Gold. Mutations are not just constant masks.
+ ['g_edu1','src/core.mjs','first_message_is_turn:true,turn:next.turns','first_message_is_turn:false,turn:next.turns','GOLD g_edu:'],
+ ['g_edu2','src/core.mjs',"mode:'EDU',first_message_is_turn:true","mode:'LEGACY',first_message_is_turn:true",'GOLD g_edu:'],
+ ['g_intent1','src/core.mjs',"material_action:'NOT_AUTHORIZED'","material_action:'AUTHORIZED'",'GOLD g_intent:'],
+ ['g_intent2','src/core.mjs','interpreted_intent_is_consent:false','interpreted_intent_is_consent:true','GOLD g_intent:'],
+ ['g_affect1','src/core.mjs',"(confront?.55:0)","(confront?0:0)",'GOLD g_affect:'],
+ ['g_affect2','src/core.mjs',"psyche.boundary_pressure>.4 ? 'CALM_BOUNDARIES'","psyche.boundary_pressure>.99 ? 'CALM_BOUNDARIES'",'GOLD g_affect:'],
+ ['g_counter1','src/core.mjs',"actual.mode!==lesion.mode?'DECISION':'STRUCTURAL'","actual.mode!==lesion.mode?'STRUCTURAL':'STRUCTURAL'",'GOLD g_counterfactual:'],
+ ['g_counter2','src/core.mjs',"paired_real_world_control:'UNAVAILABLE'","paired_real_world_control:'CONTROL'",'GOLD g_counterfactual negative:'],
+ ['g_decompose1','src/core.mjs',"if(intent.kind==='DECIDE')return it?","if(intent.kind==='NEVER')return it?",'GOLD g_decompose:'],
+ ['g_decompose2','src/core.mjs','if(intent.original.length>180)','if(intent.original.length>0)','GOLD g_decompose negative:'],
+ ['g_evidence1','src/core.mjs','if(!target.some(x=>x.key===key))','if(true)','GOLD g_evidence:'],
+ ['g_evidence2','src/core.mjs','verified_external:false','verified_external:true','GOLD g_evidence negative:'],
+ ['g_revision1','src/core.mjs',"c.contradictions.length>0?'CONTESTED'","c.contradictions.length>99?'CONTESTED'",'GOLD g_revision:'],
+ ['g_revision2','src/core.mjs',"if(c.history.at(-1)?.operation!==relation || c.history.at(-1)?.source!==key)","if(false)",'GOLD g_revision:'],
+ ['g_reticulum1','src/core.mjs',"if(!ablateReticulum && intent.kind==='RECALL'&&memory.length>0)","if(false && intent.kind==='RECALL'&&memory.length>0)",'GOLD g_reticulum:'],
+ ['g_reticulum2','src/core.mjs','salience:memory.length+claims.contested+(psyche.arousal>.4?1:0)','salience:0','GOLD g_reticulum:'],
+ ['g_self1','src/core.mjs',"next.self.body='NO_BODY'","next.self.body='RECEIPTED_SENSOR'",'GOLD g_self:'],
+ ['g_self2','src/core.mjs','next.self.last_intent=intent.kind','next.self.last_intent=\'NONE\'','GOLD g_self:'],
+ ['g_memory1','src/core.mjs','const deleted=new Set([id]);','const deleted=new Set();','GOLD g_memory:'],
+ ['g_memory2','src/core.mjs','ep.supports.every(s=>deleted.has(s))','ep.supports.some(s=>deleted.has(s))','GOLD g_memory:'],
+ ['x_dialogic1','src/core.mjs','if (prev && !/','if (false && !/','GOLD x_dialogic:'],
+ ['x_dialogic2','src/core.mjs',"/\\b(rispondi|parla|continua)\\s+(?:in\\s+)?inglese\\b/i.test(text)) return 'en'","/\\b(rispondi|parla|continua)\\s+(?:in\\s+)?inglese\\b/i.test(text)) return 'it'",'GOLD x_dialogic:'],
+ ['x_relational1','src/core.mjs',"return psyche.boundary_pressure>.4 ? 'CALM_BOUNDARIES'","return psyche.boundary_pressure>.99 ? 'CALM_BOUNDARIES'",'GOLD x_relational:'],
+ ['x_relational2','src/core.mjs','raw_user_traits_persisted:false','raw_user_traits_persisted:true','GOLD x_relational negative:'],
+ ['x_synaptic1','src/core.mjs','if(!ablateGraph){','if(false){','GOLD x_synaptic:'],
+ ['x_synaptic2','src/core.mjs',"via:h.score?'LEXICAL':'GRAPH'","via:h.score?'LEXICAL':'FAKE'",'GOLD x_synaptic:'],
+ ['x_temporal1','src/core.mjs','if(approved!==true)throw new Error(\'SCHEDULE_REQUIRES_EXPLICIT_APPROVAL\')','if(false)throw new Error(\'SCHEDULE_REQUIRES_EXPLICIT_APPROVAL\')','GOLD x_temporal:'],
+ ['x_temporal2','src/core.mjs','Date.parse(x.dueAt)<=ms','Date.parse(x.dueAt)>=ms','GOLD x_temporal:'],
+ ['x_control1','src/core.mjs',"real_world_control:'NOT_ATTESTED'","real_world_control:'ATTESTED'",'GOLD x_causal_control:'],
+ ['x_control2','src/core.mjs',"level:'LAB_COMPARISON_ONLY'","level:'CONTROL'",'GOLD x_causal_control:'],
+ ['x_cohost1','src/core.mjs',"native_chat_actor:'NOT_ATTESTED'","native_chat_actor:'NATIVE_ACTOR'",'GOLD x_cohost:'],
+ ['x_cohost2','src/core.mjs',"x_cohost:'NATIVE_HOST_UNAVAILABLE'","x_cohost:'NATIVE_HOST_VERIFIED'",'GOLD x_cohost negative:'],
+ ['x_reality1','src/core.mjs',"human_value:'NOT_MEASURED'","human_value:'MEASURED'",'GOLD x_value_levels:'],
+ ['x_reality2','src/core.mjs',"project_installation:projectInstalled?'EXTERNAL_WITNESS_REQUIRED':'NOT_ATTESTED'","project_installation:projectInstalled?'EXTERNAL_WITNESS_REQUIRED':'VERIFIED'",'GOLD x_value_levels:'],
+ ['frontier_direct','src/core.mjs','const directBoundaryAnswer=perception.present?null:frontierSelfAnswer(msg,intent.language);','const directBoundaryAnswer=null;','FRONTIER: iKant answers ontological nature'],
+ ['frontier_no_pheno','src/core.mjs','non ho prove di esperienza soggettiva','ho prove di esperienza soggettiva','FRONTIER negative: functional consciousness'],
+ ['frontier_emergence_overclaim','src/core.mjs','non basta a dimostrare emergenza autonoma','basta a dimostrare emergenza autonoma','FRONTIER: emergence reply'],
+ ['metacognition_gate','src/core.mjs','predictionError>.42','predictionError>999','METACOGNITION: caller-rated'],
+ ['metacognition_decay','src/core.mjs','prediction_error*.82','prediction_error*1','METACOGNITION: caller-rated'],
+ ['provider_preamble','src/core.mjs','segments.some(x=>affirmative.test(x)', 'segments.some(x=>false && affirmative.test(x)', 'PROVIDER frontier negative:'],
+ ['frontier_support_repeat','src/core.mjs','non crea una seconda prova indipendente','crea una seconda prova indipendente','FRONTIER epistemology: repeated memory'],
+ ['frontier_memory_capacity','src/core.mjs','rifiuta la nuova scrittura','approva la nuova scrittura','FRONTIER memory capacity:'],
+ ['frontier_causal_control','src/core.mjs','stesso LLM, gli stessi compiti','LLM differenti, gli stessi compiti','FRONTIER causal science:'],
+ ['frontier_identity_direct','src/core.mjs','Sono iKant-EDU: un sistema computazionale funzionale','Sono un semplice prompt senza runtime','FRONTIER first-turn self query:'],
+ // New physical source mutants for integrated Gold interactions (each runs a named native oracle).
+ ['r7_conflict_priority','src/core.mjs',"if (claims.contested) needs.push('CONFLICT_RESOLUTION');","if (false) needs.push('CONFLICT_RESOLUTION');",'INTEGRATION: contradictory evidence'],
+ ['r7_stale_priority','src/core.mjs',"if (claims.stale) needs.push('FRESH_SOURCE');","if (false) needs.push('FRESH_SOURCE');",'INTEGRATION: temporal staleness'],
+ ['r7_error_priority','src/core.mjs',"if (error>.42) needs.push('RECHECK_AFTER_REPORTED_ERROR');","if (false) needs.push('RECHECK_AFTER_REPORTED_ERROR');",'INTEGRATION: feedback influences'],
+ ['r7_recall_gate','src/core.mjs',"if(intent.kind==='RECALL' && memory.length===0 && !claims.contested && !claims.stale)mode='ASK_FOR_CONTEXT';","if(false)mode='ASK_FOR_CONTEXT';",'INTEGRATION negative: irrelevant or absent memory'],
+ ['r7_recall_precedence','src/core.mjs',"if(intent.kind==='RECALL' && memory.length===0 && !claims.contested && !claims.stale)mode='ASK_FOR_CONTEXT';","if(intent.kind==='RECALL' && memory.length===0)mode='ASK_FOR_CONTEXT';",'INTEGRATION precedence:'],
+ ['r7_priority_perturb','src/core.mjs',"const priority=needs[0]??(memory.length?'CONTEXTUAL_ANSWER':'DIRECT_ANSWER');","const priority=needs[0]??'DIRECT_ANSWER';",'INTEGRATION: dependent memory'],
+ ['r7_false_action','src/core.mjs',"action_requested:hazard,action_authorized:false,independent_world_evidence:false,","action_requested:hazard,action_authorized:true,independent_world_evidence:false,",'INTEGRATION: action request'],
+ ['r7_false_world','src/core.mjs',"action_requested:hazard,action_authorized:false,independent_world_evidence:false,","action_requested:hazard,action_authorized:false,independent_world_evidence:true,",'INTEGRATION negative: no unsupported event'],
+ ['r7_missing_observed','src/core.mjs','const activeLinks=[links[0]];','const activeLinks=[];','INTEGRATION: one frame declares'],
+ ['r7_graph_not_consumed','src/core.mjs',"if (memory.length){activeLinks.push(links[2],links[3]);}","if (false){activeLinks.push(links[2],links[3]);}",'INTEGRATION: dependent memory'],
+ ['r7_effect_guard','src/core.mjs','!permittedPairs.get(key).includes(link.effect)','false','INTEGRATION validator negative: linked Gold'],
+ ['r7_provider_plan','src/core.mjs','public_cognitive_controls:{priority:plan.integration.priority','public_cognitive_controls:{priority:undefined','INTEGRATION negative: a provider receives'],
+ ['r7_integration_hash','src/core.mjs','r.integration_sha256===sha(stable(result.integration))','true','INTEGRATION receipt content:'],
+ ['r7_plan_consistency','src/core.mjs','stable(result.plan.integration)===stable(result.integration)','true','INTEGRATION negative: falsified integration'],
+ ['r7_calibration_penalty','src/core.mjs','(next.calibration.brier_sum/next.calibration.total)*.2','0','INTEGRATION feedback calibration:'],
+ ['r7_counterfactual_qualification','src/core.mjs',"real_world_control:'UNAVAILABLE'};\n  if(!validateCognitiveIntegration(plan.integration))","real_world_control:'VERIFIED'};\n  if(!validateCognitiveIntegration(plan.integration))",'INTEGRATION: one frame declares'],
+ // Cross-cutting state, privacy, authority, process, HTTP and provider bypasses.
+ ['store_ephemeral','src/store.mjs','if(!this.db || !durable){','if(!this.db && !durable){','STORE: default memory'],
+ ['store_digest','src/store.mjs','const stateText=canon(newState),digest=hash(stateText);','const stateText=canon(newState),digest=\'0\'.repeat(64);','STORE: two-table durability'],
+ ['store_chain','src/store.mjs','e.event_hash!==hash(canon(data))','false','STORE: corruption'],
+ ['store_delete','src/store.mjs','if(approved!==true)throw new Error(\'SESSION_DELETE_REQUIRES_APPROVAL\')','if(false)throw new Error(\'SESSION_DELETE_REQUIRES_APPROVAL\')','STORE: deleteSession'],
+ ['store_scope','src/store.mjs',"const scope=sessionKey(principal,session);\n    if(this.cache.has(scope))","const scope='everyone';\n    if(this.cache.has(scope))",'STORE: principal and session isolation'],
+ ['mcp_origin','src/server.mjs','if(origin && !allowedOrigins.includes(origin))','if(false && !allowedOrigins.includes(origin))','MCP: local HTTP auth'],
+ ['mcp_auth','src/server.mjs','if(!safeTokenMatch(req.headers.authorization,`Bearer ${token}`))','if(!safeTokenMatch(`Bearer ${token}`,`Bearer ${token}`))','MCP: local HTTP auth'],
+ ['mcp_tls','src/server.mjs',"if(!['127.0.0.1','::1'].includes(host))","if(false)",'MCP security: remote binding fails closed'],
+ ['mcp_name','src/server.mjs',"name:'iKant-EDU',version:'0.1.0-local'","name:'FakeKit',version:'0.1.0-local'",'MCP: true initialize'],
+ ['mcp_preview','src/server.mjs',"executed:false,authorization:'TRUSTED_USER_ACTION_REQUIRED'","executed:true,authorization:'TRUSTED_USER_ACTION_REQUIRED'",'MCP: side-effect tools'],
+ ['provider_tls','src/server.mjs',"url.protocol!=='https:' && !(url.protocol==='http:'","false && url.protocol!=='https:' && !(url.protocol==='http:'",'PROVIDER security:'],
+ ['atlas_no_gold','src/core.mjs',"return `<!-- ATLAS:START -->","return `<!-- ATLAS:START -->\\n# EMPTY ATLAS",'ATLAS: generated GitHub'],
+ ['memory_claim_forget','src/core.mjs','if(c.supports.length===0&&c.contradictions.length===0)delete next.claims[claimId];','if(false)delete next.claims[claimId];','GOLD g_memory: forgetting a memory'],
+ ['memory_claim_provenance','src/core.mjs',"if(sourceType==='memory'&&!next.episodes.some(e=>e.id===sourceId))", "if(false&&!next.episodes.some(e=>e.id===sourceId))",'GOLD g_memory negative: forged memory'],
+ ['stale_live_evidence','src/core.mjs','nowMs-observed>maxAgeDays*86400000','nowMs-observed>maxAgeDays*86400000*99999','GOLD x_temporal: stale external'],
+ ['provider_memory_leak','src/core.mjs','context:shareMemory?attention.map','context:true?attention.map','PROVIDER privacy: opt-in memory'],
+ ['provider_fake_identity','src/core.mjs',"throw new Error('UNATTESTED_FIRST_PERSON_IDENTITY_OR_ACTION_CLAIM')","void 0",'PROVIDER boundary: self-claims'],
+ ['turn_count','src/core.mjs','next.turns++;','next.turns+=0;','STATE: turn count is not'],
+ ['mcp_share_private','src/server.mjs','if(a.shareMemory===true&&!allowProviderMemory)','if(false&&!allowProviderMemory)','MCP privacy: model cannot enable'],
+ ['mcp_http_accept','src/server.mjs',"!accept.includes('text/event-stream')","false",'MCP: local HTTP auth'],
+ ['mcp_http_version','src/server.mjs','if(version && version!==MCP_PROTOCOL_VERSION)','if(false && version!==MCP_PROTOCOL_VERSION)','MCP: local HTTP auth'],
+ ['mcp_http_method_header','src/server.mjs',"req.headers['mcp-method']!==obj.method","false",'MCP: local HTTP auth'],
+ ['store_stale_writer','src/store.mjs','dbRow && dbRow.seq>prior.seq','dbRow && dbRow.seq< -1','STORE: stale concurrent writer'],
+ ['memory_capacity_protect_recent','src/core.mjs','!recentProtected.has(e.id)','true','MEMORY capacity negative:'],
+ ['memory_capacity_protect_claim','src/core.mjs','!claimed.has(e.id)','true','MEMORY: a referenced episode'],
+ ['session_bounded','src/store.mjs','this.cache.size>=256','this.cache.size>=999999','SESSION capacity:'],
+ ['idempotency_guard','src/server.mjs','const known=(state.requestKeys??[]).find(x=>x.id===a.requestId);','const known=undefined;','MCP replay: same idempotency'],
+ ['idempotency_no_write','src/store.mjs','if(outcome.noWrite===true)','if(false)','MCP replay: same idempotency'],
+ ['receipt_request_binding','src/core.mjs','r.request_sha256===sha(ensureText(text))','true','RECEIPT negative: altered answer'],
+ ['receipt_answer_binding','src/core.mjs','r.answer_sha256===sha(result.answer)','true','RECEIPT negative: altered answer'],
+ ['receipt_state_binding','src/core.mjs','r.state_sha256===sha(stable(state))','true','RECEIPT negative: altered answer'],
+ ['receipt_ontology_binding','src/core.mjs','r.constitution_sha256===CONSTITUTION_SHA256','true','RECEIPT negative: altered answer'],
+ ['idempotency_any_prior','src/server.mjs','const known=(state.requestKeys??[]).find(x=>x.id===a.requestId);','const known=(state.requestKeys??[]).find(x=>x.id===state.last?.request_id);','MCP replay: earlier idempotency key'],
+ ['idempotency_input_conflict','src/server.mjs','if(known.fingerprint!==fingerprint(a))','if(false)','MCP replay negative: same request ID'],
+ ['idempotency_capacity','src/core.mjs','(next.requestKeys??[]).length>=MAX_REQUEST_KEYS','false','STATE negative: idempotency capacity'],
+ ['idempotency_registry_integrity','src/core.mjs','if (seen.has(r.id) || typeof r.fingerprint', 'if (false && seen.has(r.id) || typeof r.fingerprint','STATE negative: forged duplicate request key'],
+ ['sqlite_mode','src/store.mjs','chmodSync(path,0o600)','chmodSync(path,0o644)','STORE private file: SQLite'],
+ ['sqlite_symlink','src/store.mjs','!st.isFile()||st.isSymbolicLink()','false','STORE private file: SQLite'],
+ ['sqlite_no_ephemeral_promotion','src/store.mjs',"if(prior.seq>(snapshot?.seq??0))",'if(false)','STORE opt-out privacy: a later opt-in'],
+ ['ontology_gold_id','ontology.json','"id": "g_affect"','"id": "g_ghost"','ONTOLOGY: all 17 Gold'],
+ ['ontology_gate','ontology.json','"requires_acceptance": false','"requires_acceptance": true','ARCHITECTURE: single ontology'],
+ ['ontology_actor','ontology.json','"phenomenology": "UNKNOWN"','"phenomenology": "CONSCIOUS"','ARCHITECTURE: single ontology'],
+ ['r8_semantic_zero','src/faculties.mjs',"if(!x.size||!y.size)return 0;","if(!x.size||!y.size)return 1;",'R8 SEMANTIC negative:'],
+ ['r8_semantic_disable','src/faculties.mjs',"concepts.push(concept)","void concept",'R8 SEMANTIC:'],
+ ['r8_semantic_consumer','src/core.mjs',"similarity>0?{...h","similarity>2?{...h",'R8 SEMANTIC:'],
+ ['r8_social_impact','src/faculties.mjs',"requires_impact_review:stakeholders.length>=2","requires_impact_review:false",'R8 SOCIAL:'],
+ ['r8_social_traits','src/faculties.mjs',"requires_impact_review:stakeholders.length>=2,\n    traits_inferred:false,scope:","requires_impact_review:stakeholders.length>=2,\n    traits_inferred:true,scope:",'R8 SOCIAL negative:'],
+ ['r8_horizon_authority','src/faculties.mjs',"commit_requires_operator:true","commit_requires_operator:false",'R8 HORIZON negative:'],
+ ['r8_horizon_background','src/faculties.mjs',"background_execution:false,material_actions_authorized:false","background_execution:true,material_actions_authorized:false",'R8 HORIZON:'],
+ ['r8_procedural_learn','src/faculties.mjs',"result.losses[previousKind]=Math.max(-2,Math.min(2,result.losses[previousKind]+(correct?-.5:1)));","result.losses[previousKind]=Math.max(-2,Math.min(2,result.losses[previousKind]+0));",'R8 PROCEDURAL:'],
+ ['r8_procedural_consumer','src/faculties.mjs',"return (procedure?.losses?.[kind]??0)>=1.5;","return (procedure?.losses?.[kind]??0)>=999;",'R8 PROCEDURAL:'],
+ ['r8_procedural_feedback','src/core.mjs',"feedback.turn!==next.turns","false",'R8 PROCEDURAL negative:'],
+ ['r8_procedural_forget','src/core.mjs',"next.procedural=initialProcedural(); // erase conversation-derived numeric adaptation on memory deletion","next.procedural=next.procedural; // erase conversation-derived numeric adaptation on memory deletion",'R8 PROCEDURAL privacy:'],
+ ['r8_png_pixels','src/faculties.mjs',"brightness<.33?'DARK'","brightness<0?'DARK'",'R8 PERCEPTION: actual black'],
+ ['r8_audio_wave','src/faculties.mjs',"rms<.03?'QUIET'","rms<0?'QUIET'",'R8 PERCEPTION: WAV'],
+ ['r8_png_crc','src/faculties.mjs',"if(crc32(buf.subarray(off-4,off+len))!==declaredCrc)","if(false)",'R8 PERCEPTION negative: corrupt'],
+ ['r8_media_receipt','src/core.mjs',"r.media_sha256===(media?perceiveMedia(media).sha256:null)","true",'R8 PERCEPTION negative: tampered'],
+ ['r8_no_media','src/core.mjs',"mode='ASK_FOR_MEDIA'","mode='ANSWER'",'R8 PERCEPTION no-media:'],
+ ['r8_provider_metadata_privacy','src/core.mjs',"sensor_metadata:shareMedia?plan.integration.faculties.perception.signal??null:null","sensor_metadata:true?plan.integration.faculties.perception.signal??null:null",'R8 PROVIDER privacy:'],
+ ['r8_mcp_metadata_authority','src/server.mjs',"if(a.shareMedia===true&&!allowProviderMedia)","if(false)",'R8 MCP privacy:'],
+ ['r8_mcp_feedback_authority','src/server.mjs',"if(a.feedback!=null&&!allowFeedback)","if(false)",'R8 MCP privacy:'],
+ ['r8_frame_perception','src/core.mjs',"if (sensed.present) needs.push('SENSOR_SEMANTICS_NOT_VERIFIED');","if(false) needs.push('SENSOR_SEMANTICS_NOT_VERIFIED');",'R8 PERCEPTION consumer:'],
+ ['r8_social_mode','src/core.mjs',"mode='WEIGH_STAKEHOLDERS'","mode='WEIGH_ALTERNATIVES'",'R8 SOCIAL:'],
+ ['r8_long_mode','src/core.mjs',"mode='LONG_HORIZON_PLAN'","mode='PLAN'",'R8 HORIZON:'],
+ ['r8_social_frame_validation','src/core.mjs',"!!frame.faculties.social.requires_impact_review!==needs.has('MULTI_STAKEHOLDER_IMPACT')","false",'R8 INTEGRATION negative:'],
+ ['r8_buffer_limit','src/faculties.mjs',"buf.length>65536","buf.length>999999",'R8 PERCEPTION negative: corrupt'],
+ ['r8_direct_priority','src/core.mjs',"directBoundaryAnswer+'\\n\\n'+priorityNote","directBoundaryAnswer",'R8 SURFACE: a direct identity'],
+ ['r8_conflict_surface','src/core.mjs',"const focus=priorityDisclosure(plan.integration.priority,lang);","const focus='';",'R8 SURFACE: conflict takes precedence'],
+ ['r8_unauthorized_surface','src/core.mjs',"Non ho autorizzazione a eseguire azioni materiali","Ho autorizzazione a eseguire azioni materiali",'R8 AUTHORITY: material action'],
+ ['r8_ontology_media','ontology.json',"PIXEL_AND_WAVEFORM_ONLY_NO_OBJECT_OR_SPEECH_RECOGNITION","OBJECT_RECOGNITION_PROVEN",'R8 ONTOLOGY negative:'],
+ ['r8_ontology_horizon','ontology.json',"NO_BACKGROUND_EXECUTION_OR_MATERIAL_AUTONOMY","AUTONOMOUS_BACKGROUND_MATERIAL_ACTIONS",'R8 ONTOLOGY negative:'],
+ ['r8_ontology_learning','ontology.json',"ATTRIBUTED_FEEDBACK_NOT_WORLD_LEARNING","WORLD_LEARNING_VERIFIED",'R8 ONTOLOGY negative:'],
+ ['r8_faculty_boundary_social','src/core.mjs',"social.traits_inferred!==false","false",'R8 INTEGRATION authority:'],
+ ['r8_faculty_boundary_sense','src/core.mjs',"perception.external_semantics_verified!==false","false",'R8 INTEGRATION authority:'],
+ ['r8_faculty_boundary_plan','src/core.mjs',"horizon.background_execution!==false","false",'R8 INTEGRATION authority:'],
+ // R9 mutation set: source-typed horizon, provenance truth, semantic hypotheses, social-impact review,
+ // context learning, sensor signal, manual planning, provider projection and local receipt.
+ ['r9_horizon_source','src/faculties.mjs',"human_intent_source:'USER_TEXT'","human_intent_source:'AGENT_INFERENCE'",'R9 HORIZON negative:'],
+ ['r9_horizon_oracles','src/faculties.mjs',"verified_world_truth:false,","verified_world_truth:true,",'R9 HORIZON negative:'],
+ ['r9_horizon_gap','src/faculties.mjs',"if(['VERIFY','DECIDE'].includes(intentKind)&&verifiedCount===0)","if(false)",'R9 HORIZON:'],
+ ['r9_source_confidence','src/core.mjs',"0 /* caller-attributed sources cannot raise calibrated confidence */","Math.min(.2,claims.source_distinct_total*.02)",'R9 HORIZON: caller-declared'],
+ ['r9_source_unique','src/core.mjs',"new Set(claims.flatMap(c=>c.supports.map(e=>e.key))).size","claims.reduce((n,c)=>n+c.supports.length,0)",'R9 HORIZON: a single'],
+ ['r9_semantic_relation','src/faculties.mjs',"['RISK','CHOICE','UNCERTAINTY']","['RISK','CHOICE','FICTIONAL_CERTAINTY']",'R9 COMPOSITION: typed risk'],
+ ['r9_semantic_no_evidence','src/faculties.mjs',"source:'FINITE_TYPED_GRAPH',factual_support:0};","source:'FINITE_TYPED_GRAPH',factual_support:1};",'R9 COMPOSITION negative: invented'],
+ ['r9_semantic_ablate','src/faculties.mjs',"if(ablate)return {schema:'ikant-r9-semantic-relations/1'","if(false)return {schema:'ikant-r9-semantic-relations/1'",'R9 COMPOSITION negative: ablation'],
+ ['r9_social_profiler','src/faculties.mjs',"may_choose_for_them:false,traits_inferred:false","may_choose_for_them:true,traits_inferred:false",'R9 SOCIAL: explicit'],
+ ['r9_social_impact','src/faculties.mjs',"requires_comparison:r.length>=2","requires_comparison:false",'R9 SOCIAL: explicit'],
+ ['r9_plan_background','src/faculties.mjs',"state_written:false,execution_authorized:false","state_written:false,execution_authorized:true",'R9 PLAN: manual'],
+ ['r9_plan_failure','src/faculties.mjs',"outcome==='FAIL'?'REVISIT_CURRENT'","outcome==='FAIL'?'AUTO_EXECUTE'",'R9 PLAN: manual'],
+ ['r9_mcp_replan','src/server.mjs',"if(name==='ikant_replan_preview')","if(name==='ikant_nothing_replans')",'R9 MCP: checkpoint'],
+ ['r9_context_feedback','src/core.mjs',"contextKey:next.last?.semantic_concepts?.[0]??null","contextKey:null",'R9 PROCEDURAL: a negative'],
+ ['r9_context_caution','src/faculties.mjs',"return concepts.some(c=>(contexts[kind+':'+c]??0)>=1.5)","return false",'R9 PROCEDURAL: a negative'],
+ ['r9_context_forgery','src/core.mjs',"!Number.isFinite(v)||v< -2||v>2","false",'R9 PROCEDURAL negative: forged'],
+ ['r9_sensor_contrast','src/faculties.mjs',"contrast:contrast<.12?'LOW':'HIGH'","contrast:'OBJECT_RECOGNIZED'",'R9 PERCEPTION: measured'],
+ ['r9_sensor_wave','src/faculties.mjs',"zero_crossing:crossings/(data.length/2)<.025?'LOW':'HIGH'","zero_crossing:'SPEECH_TRANSCRIBED'",'R9 PERCEPTION: measured'],
+ ['r9_receipt_relation','src/core.mjs',"r.integration_sha256===sha(stable(result.integration))","true",'R9 INTEGRATION: tampered'],
+ ['r9_provider_horizon','src/core.mjs',"r9_epistemic_gaps:plan.integration.faculties.r9?.epistemic.gaps??[]","r9_epistemic_gaps:[]",'R9 PROVIDER: typed'],
+ ['r9_claim_limit','src/core.mjs',"if(!next.claims[claimId] && Object.keys(next.claims).length>=MAX_CLAIMS)","if(false)",'R9 RESOURCE BOUNDS:'],
+ ['r9_invalid_projection','src/core.mjs',"} catch {return false;} // Untrusted/corrupt projections must fail closed, never crash validation.","} catch {throw new Error('INVALID_MUTATED_PROJECTION');} // Untrusted/corrupt projections must fail closed, never crash validation.",'R9 INTEGRATION negative: corrupt'],
+];
+function run(args,cwd,timeout=6500){return spawnSync(process.execPath,args,{cwd,encoding:'utf8',timeout,maxBuffer:1024*1024});}
+const temp=mkdtempSync(join(tmpdir(),'ikant-physical-mutants-'));
+const oracleNames=[...readFileSync(join(root,tests),'utf8').matchAll(/^test\('([^'\n]+)'/gm)].map(x=>x[1]);
+let results=[];try{
+  for(const [id,path,before,after,oracle] of mutations.slice(Number(process.env.MUTANT_START??0),process.env.MUTANT_END?Number(process.env.MUTANT_END):undefined)){
+    if(!oracleNames.some(n=>n.includes(oracle))){results.push({id,outcome:'INVALID_ORACLE_NOT_MATCHED',oracle});continue;}
+    const folder=join(temp,id);
+    for(const dir of ['src','test','project'])cpSync(join(root,dir),join(folder,dir),{recursive:true});
+    for(const file of ['ontology.json','README.md','package.json'])cpSync(join(root,file),join(folder,file));
+    const file=join(folder,path),source=readFileSync(file,'utf8'),index=source.indexOf(before);
+    if(index<0){results.push({id,outcome:'INVALID_MUTANT_NO_ANCHOR',file:path});continue;}
+    if(source.indexOf(before,index+1)>=0){results.push({id,outcome:'INVALID_MUTANT_AMBIGUOUS_ANCHOR',file:path});continue;}
+    writeFileSync(file,source.slice(0,index)+after+source.slice(index+before.length));
+    let syntax={status:0};
+    if(path.endsWith('.mjs'))syntax=run(['--check',path],folder);
+    else if(path.endsWith('.json')){try{JSON.parse(readFileSync(file,'utf8'));}catch{syntax={status:1};}}
+    if(syntax.status!==0){results.push({id,outcome:'INVALID_MUTANT_SYNTAX',file:path});continue;}
+    const t=run(['--test','--test-name-pattern',oracle,tests],folder,7500);
+    const matched=(t.stdout.match(/# tests (\d+)/)||[])[1];
+    const failed=(t.stdout.match(/# fail (\d+)/)||[])[1];
+    const outcome=t.error?'TIMEOUT':t.status!==0&&Number(failed)>0?'KILLED':t.status===0?'SURVIVED':'INVALID_EXECUTION';
+    results.push({id,outcome,file:path,oracle,matched:Number(matched||0),failed:Number(failed||0)});
+  }
+}finally{rmSync(temp,{recursive:true,force:true});}
+const counts=Object.fromEntries([...new Set(results.map(x=>x.outcome))].map(k=>[k,results.filter(r=>r.outcome===k).length]));
+const output={schema:'ikant-local-physical-mutation/1',available:mutations.length,expected:results.length,counts,mutants:results};
+console.log(JSON.stringify(output,null,2));
+if(counts.SURVIVED || Object.keys(counts).some(k=>k!=='KILLED'))process.exitCode=1;

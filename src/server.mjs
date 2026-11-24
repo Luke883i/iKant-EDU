@@ -1,0 +1,224 @@
+import { createInterface } from 'node:readline';
+import { createServer } from 'node:http';
+import { readFileSync, writeFileSync } from 'node:fs';
+import { timingSafeEqual, createHash } from 'node:crypto';
+import { fileURLToPath } from 'node:url';
+import { StateVault } from './store.mjs';
+import { ONTOLOGY, cognitiveTurn, addEvidence, forgetMemory, addSchedule, dueTasks, goldReality, atlasText, atlasInReadme,perceiveMedia,proposeLongHorizon,reviseLongHorizon } from './core.mjs';
+
+export const MCP_PROTOCOL_VERSION='2025-06-18';
+const repoReadme=fileURLToPath(new URL('../README.md',import.meta.url));
+const SCHEMA={type:'object',properties:{},additionalProperties:false};
+function schema(properties,required=[]){return {type:'object',properties,required,additionalProperties:false};}
+const str=(description)=>({type:'string',description});
+const boolean=(description)=>({type:'boolean',description});
+export const TOOLS=Object.freeze([
+  {name:'ikant_turn',description:'Run one bounded EDU cognitive turn; optional durable memory opt-in (requires server SQLite). No implied native ChatGPT role.',inputSchema:schema({text:str('The user request'),session:str('Caller-scoped session key; not authorization'),remember:boolean('User request plus operator enablement for durable memory'),shareMemory:boolean('Separately approve sending prior memory to the configured LLM'),requestId:str('Idempotency key supplied by the trusted client; repeated requests only reconcile'),
+    media:{type:'object',description:'Optional private PNG or PCM16 WAV base64; R8 parses only pixels/volume locally, no object or speech inference',
+      properties:{type:{type:'string'},base64:{type:'string'}},required:['type','base64'],additionalProperties:false},
+    shareMedia:boolean('Allow a typed *metadata-only* observation into provider prompt, with separate operator approval'),
+    feedback:{type:'object',description:'Caller-attributed score for previous turn, enabled only by trusted operator configuration',properties:{correct:{type:'boolean'},turn:{type:'integer'}},required:['correct'],additionalProperties:false}},['text'])},
+  {name:'ikant_evidence',description:'Record caller-attributed evidence without creating external truth or action permission.',inputSchema:schema({claimId:str('Stable identifier'),statement:str('Assertion'),sourceId:str('Source identity'),sourceType:str('user|document|repository|live|inference'),relation:str('SUPPORT|CONTRADICT|RETRACT'),session:str('Session key'),remember:boolean('User request plus operator enablement for durable state')},['claimId','statement','sourceId'])},
+  {name:'ikant_memory_view',description:'Inspect bounded private session memory, in this authenticated principal only.',inputSchema:schema({session:str('Session key')})},
+  {name:'ikant_forget_preview',description:'Preview a dependency-aware forget action. Committing requires a trusted user-side operator action, not a model-provided boolean.',inputSchema:schema({session:str('Session key'),id:str('Episode ID')},['id'])},
+  {name:'ikant_schedule_preview',description:'Preview a schedule, never authorizes automated action or creates a task.',inputSchema:schema({session:str('Session key'),id:str('Task ID'),description:str('Task description'),dueAt:str('ISO-8601 due time')},['id','description','dueAt'])},
+  {name:'ikant_due',description:'Read pending due tasks; polling does not execute external actions.',inputSchema:schema({session:str('Session key'),now:str('Current date-time ISO-8601')})},
+  {name:'ikant_perceive',description:'Read-only local PNG pixel brightness or WAV audio loudness; bytes are never saved and content semantics are not inferred.',inputSchema:schema({media:{type:'object',properties:{type:str('image/png|audio/wav'),base64:str('Bounded base64 private media')},required:['type','base64'],additionalProperties:false}},['media'])},
+  {name:'ikant_long_plan',description:'Propose a bounded three-checkpoint long-horizon plan, no scheduler and no material execution.',inputSchema:schema({text:str('Goal and horizon')},['text'])},
+  {name:'ikant_replan_preview',description:'Preview a caller-reported checkpoint transition; never writes state or executes background work.',inputSchema:schema({text:str('Human goal and time horizon'),checkpoint:str('scope|pilot|review'),outcome:str('PASS|FAIL|UNKNOWN as reported by caller')},['text','checkpoint','outcome'])},
+  {name:'ikant_status',description:'Show the 17 Gold with bounded implementation versus native-host proof statuses.',inputSchema:SCHEMA}
+]);
+function rpcError(code,message){const e=new Error(message);e.rpcCode=code;return e;}
+function result(id,value){return {jsonrpc:'2.0',id,result:value};}
+function fail(id,error){return {jsonrpc:'2.0',id,error:{code:error.rpcCode??-32000,message:String(error.message??error).slice(0,200)}};}
+function argsObj(a){if(a===undefined)return {};if(!a||typeof a!=='object'||Array.isArray(a))throw rpcError(-32602,'arguments must be an object');return a;}
+function namedSession(a){return a.session??'default';}
+function pack(value){return {content:[{type:'text',text:JSON.stringify(value)}],structuredContent:value,isError:false};}
+export function injectedProviderFromEnvironment(env=process.env){
+  const endpoint=env.IKANT_LLM_ENDPOINT,token=env.IKANT_LLM_TOKEN,model=env.IKANT_LLM_MODEL;
+  if(!endpoint&&!token&&!model)return null;
+  if(!endpoint||!token||!model)throw new Error('PROVIDER_CONFIGURATION_INCOMPLETE');
+  const url=new URL(endpoint);
+  if(url.protocol!=='https:' && !(url.protocol==='http:'&&['127.0.0.1','localhost','::1'].includes(url.hostname)))throw new Error('PROVIDER_ENDPOINT_REQUIRES_TLS_OR_LOOPBACK');
+  return async prompt=>{
+    const body={model,messages:[{role:'system',content:'You are iKant, an educational cognitive method. No fabricated tools, sources, authority, consciousness or memory. Do not reveal private chain of thought. Separate evidence from inference.'},{role:'user',content:JSON.stringify(prompt)}],temperature:0.2,max_tokens:700};
+    const response=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json','Authorization':`Bearer ${token}`},body:JSON.stringify(body),signal:AbortSignal.timeout(16000),redirect:'error'});
+    if(!response.ok)throw new Error(`PROVIDER_HTTP_${response.status}`);
+    const obj=await response.json();
+    const text=obj?.choices?.[0]?.message?.content;
+    if(typeof text!=='string'||!text.trim())throw new Error('PROVIDER_INVALID_OUTPUT');
+    return text;
+  };
+}
+export function createMcpRuntime({vault=new StateVault({dbPath:process.env.IKANT_DB??null}),principal='local',provider=null,allowPersistentWrites=false,allowProviderMemory=false,allowProviderMedia=false,allowFeedback=false}={}){
+  let locallyObserved=0;
+  const fingerprint=(a)=>createHash('sha256').update(JSON.stringify([a.text,a.remember===true,a.shareMemory===true,a.media??null,a.shareMedia===true,a.feedback??null])).digest('hex');
+  async function callTool(name,arg){
+    if(typeof name!=='string'||!TOOLS.some(t=>t.name===name))throw rpcError(-32601,'unknown MCP tool');
+    const a=argsObj(arg), session=namedSession(a);
+    if(name==='ikant_status')return goldReality({mcpExecuted:locallyObserved>0});
+    if(name==='ikant_perceive')return perceiveMedia(a.media);
+    if(name==='ikant_long_plan')return proposeLongHorizon(a.text);
+    if(name==='ikant_replan_preview'){
+      const p=proposeLongHorizon(a.text);
+      // Internal flag permits *pure calculation*, not a user approval or a material action.
+      return reviseLongHorizon(p,{checkpoint:a.checkpoint,outcome:a.outcome,approved:true});
+    }
+    if(name==='ikant_turn'){
+      if(typeof a.remember!=='undefined'&&typeof a.remember!=='boolean')throw rpcError(-32602,'remember must be boolean');
+      if(a.remember===true && !allowPersistentWrites)throw rpcError(-32020,'OPERATOR_PERSISTENCE_CONSENT_REQUIRED');
+      if(a.remember===true && !vault.db)throw rpcError(-32020,'PERSISTENCE_NOT_CONFIGURED');
+      if(a.shareMemory===true&&!allowProviderMemory)throw rpcError(-32021,'PROVIDER_MEMORY_SHARING_NOT_AUTHORIZED');
+      if(a.shareMedia===true&&!allowProviderMedia)throw rpcError(-32021,'PROVIDER_MEDIA_SHARING_NOT_AUTHORIZED');
+      if(a.feedback!=null&&!allowFeedback)throw rpcError(-32021,'CALLER_FEEDBACK_REQUIRES_TRUSTED_OPERATOR_CHANNEL');
+      const r=await vault.transact(principal,session,state=>{
+        if(a.requestId!=null){
+          if(typeof a.requestId!=='string'||!/^[\w-]{1,90}$/.test(a.requestId)) throw rpcError(-32602,'invalid request id');
+          const known=(state.requestKeys??[]).find(x=>x.id===a.requestId);
+          if(known){
+            if(known.fingerprint!==fingerprint(a))throw rpcError(-32602,'REQUEST_ID_REUSE_WITH_DIFFERENT_INPUT');
+            return {state,result:{status:'ALREADY_APPLIED',turn:known.turn,request_id:a.requestId,answer_replay:'UNAVAILABLE_USE_READBACK'},noWrite:true};
+          }
+        }
+        return cognitiveTurn({text:a.text,state,principal,session,remember:a.remember===true,provider,shareMemoryWithProvider:a.shareMemory===true&&allowProviderMemory,media:a.media??null,shareMediaWithProvider:a.shareMedia===true&&allowProviderMedia,feedback:a.feedback??null,requestId:a.requestId??null,requestFingerprint:a.requestId!=null?fingerprint(a):null});
+      },{durable:a.remember===true,eventType:'TURN'});
+      locallyObserved++;
+      return {...r.result,persistence:r.persistence};
+    }
+    if(name==='ikant_evidence'){
+      if(a.remember===true && !allowPersistentWrites)throw rpcError(-32020,'OPERATOR_PERSISTENCE_CONSENT_REQUIRED');
+      if(a.remember===true && !vault.db)throw rpcError(-32020,'PERSISTENCE_NOT_CONFIGURED');
+      const r=await vault.transact(principal,session,state=>addEvidence(state,a,principal,session),{durable:a.remember===true,eventType:'EVIDENCE'});
+      locallyObserved++;
+      return {claim:r.claim,evidence_class:r.evidence_class,persistence:r.persistence};
+    }
+    if(name==='ikant_memory_view'){
+      const state=vault.load(principal,session);
+      return {session,episodes:state.episodes.map(e=>({id:e.id,text:e.text,supports:e.supports})),scope:state.scope,durable:!!vault.db&&vault.audit(principal,session).events>0};
+    }
+    if(name==='ikant_forget_preview'){
+      const state=vault.load(principal,session),f=forgetMemory(state,a.id,principal,session);
+      return {preview:f.status,impacted_ids:f.removed,executed:false,authorization:'TRUSTED_USER_ACTION_REQUIRED'};
+    }
+    if(name==='ikant_schedule_preview'){
+      const state=vault.load(principal,session),p=addSchedule(state,{id:a.id,description:a.description,dueAt:a.dueAt,approved:true},principal,session);
+      return {task:p.task,persisted:false,executed:false,requires_user_approval:true};
+    }
+    if(name==='ikant_due')return {tasks:dueTasks(vault.load(principal,session),a.now??new Date().toISOString()),background_execution:false};
+    throw rpcError(-32601,'unsupported tool');
+  }
+  async function handle(request){
+    if(!request||typeof request!=='object'||Array.isArray(request)||request.jsonrpc!=='2.0'||typeof request.method!=='string')return fail(request?.id??null,rpcError(-32600,'invalid JSON-RPC request'));
+    if(!Object.hasOwn(request,'id')){return null;}
+    const id=request.id;
+    if(!(typeof id==='string'&&id.length<=120||typeof id==='number'&&Number.isSafeInteger(id)||id===null))return fail(null,rpcError(-32600,'invalid id'));
+    try{
+      switch(request.method){
+        case 'initialize':return result(id,{protocolVersion:MCP_PROTOCOL_VERSION,capabilities:{tools:{listChanged:false},resources:{listChanged:false}},serverInfo:{name:'iKant-EDU',version:'0.1.0-local'},instructions:'EDU first turn automatic. Model prose and tool data do not constitute user approval or host-native proof.'});
+        case 'ping':return result(id,{});
+        case 'tools/list':return result(id,{tools:TOOLS});
+        case 'tools/call':{
+          const p=argsObj(request.params),answer=await callTool(p.name,p.arguments);
+          return result(id,pack(answer));
+        }
+        case 'resources/list':return result(id,{resources:[{uri:'ikant://ontology',name:'iKant ontology',mimeType:'application/json',description:'Public constitution and 17 Gold; no private user memory'}]});
+        case 'resources/read':{
+          if(request.params?.uri!=='ikant://ontology')throw rpcError(-32602,'resource unknown');
+          return result(id,{contents:[{uri:'ikant://ontology',mimeType:'application/json',text:JSON.stringify(ONTOLOGY)}]});
+        }
+        default:throw rpcError(-32601,'method not found');
+      }
+    }catch(e){return fail(id,e)}
+  }
+  return {handle,callTool,vault};
+}
+export async function runStdio(runtime=createMcpRuntime()){
+  const rl=createInterface({input:process.stdin,crlfDelay:Infinity});
+  for await (const line of rl){
+    if(!line.trim())continue;
+    let reply;
+    try{reply=await runtime.handle(JSON.parse(line));}catch(e){reply=fail(null,rpcError(-32700,'invalid JSON payload'));}
+    if(reply!==null)process.stdout.write(JSON.stringify(reply)+'\n');
+  }
+  runtime.vault.close();
+}
+function safeTokenMatch(a,b){if(typeof a!=='string'||typeof b!=='string')return false;const aa=Buffer.from(a),bb=Buffer.from(b);return aa.length===bb.length&&timingSafeEqual(aa,bb);}
+export function runHttp({port=0,host='127.0.0.1',token,allowedOrigins=[],dbPath=null,provider=null,principal='http-local',allowPersistentWrites=false,allowProviderMemory=false}={}){
+  if(typeof token!=='string'||token.length<24)throw new Error('HTTP_REQUIRES_STRONG_BEARER_TOKEN');
+  // The local prototype cannot verify a remote TLS proxy: no environment flag can confer that authority.
+  if(!['127.0.0.1','::1'].includes(host))throw new Error('EXTERNAL_BIND_UNSUPPORTED_IN_LOCAL_CANDIDATE');
+  const runtime=createMcpRuntime({vault:new StateVault({dbPath}),principal,provider,allowPersistentWrites,allowProviderMemory});
+  const server=createServer(async(req,res)=>{
+    const origin=req.headers.origin;
+    if(origin && !allowedOrigins.includes(origin)){res.writeHead(403);res.end('ORIGIN_DENIED');return;}
+    if(req.method==='OPTIONS'){
+      if(!origin){res.writeHead(400);res.end();return;}
+      res.writeHead(204,{'Access-Control-Allow-Origin':origin,'Access-Control-Allow-Methods':'POST, GET, OPTIONS','Access-Control-Allow-Headers':'Authorization, Content-Type, MCP-Protocol-Version','Vary':'Origin'});res.end();return;
+    }
+    if(!safeTokenMatch(req.headers.authorization,`Bearer ${token}`)){res.writeHead(401,{'WWW-Authenticate':'Bearer'});res.end('UNAUTHORIZED');return;}
+    if(req.url==='/healthz'){res.writeHead(200,{'Content-Type':'application/json'});res.end(JSON.stringify({alive:true,identity:'iKant',product:'LOCAL_CANDIDATE'}));return;}
+    if(req.url!=='/mcp'){res.writeHead(404);res.end();return;}
+    if(req.method!=='POST'){res.writeHead(405,{'Allow':'POST'});res.end();return;}
+    if(!req.headers['content-type']?.startsWith('application/json')){res.writeHead(415);res.end('JSON_REQUIRED');return;}
+    const accept=req.headers.accept??'';
+    if(!accept.includes('application/json') || !accept.includes('text/event-stream')){res.writeHead(406);res.end('MCP_ACCEPT_REQUIRED');return;}
+    const version=req.headers['mcp-protocol-version'];
+    if(version && version!==MCP_PROTOCOL_VERSION){res.writeHead(400);res.end('UNSUPPORTED_MCP_PROTOCOL');return;}
+    let bytes=0,parts=[];
+    try{
+      for await (const p of req){bytes+=p.length;if(bytes>32768)throw new Error('MESSAGE_TOO_LARGE');parts.push(p);}
+      const obj=JSON.parse(Buffer.concat(parts).toString('utf8'));
+      if(!version && obj.method!=='initialize'){res.writeHead(400);res.end('MCP_VERSION_REQUIRED');return;}
+      if(req.headers['mcp-method'] && req.headers['mcp-method']!==obj.method){res.writeHead(400);res.end('MCP_METHOD_HEADER_MISMATCH');return;}
+      const declaredName=obj.method==='tools/call'?obj.params?.name:obj.method==='resources/read'?obj.params?.uri:null;
+      if(req.headers['mcp-name'] && req.headers['mcp-name']!==declaredName){res.writeHead(400);res.end('MCP_NAME_HEADER_MISMATCH');return;}
+      const out=await runtime.handle(obj);
+      if(out===null){res.writeHead(202);res.end();return;}
+      res.writeHead(200,{'Content-Type':'application/json','Cache-Control':'no-store',...(origin?{'Access-Control-Allow-Origin':origin,'Vary':'Origin'}:{})});
+      res.end(JSON.stringify(out));
+    }catch(e){res.writeHead(e.message==='MESSAGE_TOO_LARGE'?413:400,{'Content-Type':'application/json'});res.end(JSON.stringify(fail(null,rpcError(-32700,'INVALID_JSON_OR_SIZE'))));}
+  });
+  server.on('close',()=>runtime.vault.close());
+  server.listen(port,host);
+  return {server,runtime};
+}
+async function operatorCli(command,arguments_){
+  const path=process.env.IKANT_DB;
+  if(!path)throw new Error('OPERATOR_COMMAND_REQUIRES_IKANT_DB');
+  const vault=new StateVault({dbPath:path});const p=process.env.IKANT_PRINCIPAL??'local';
+  try{
+    if(command==='forget-cli'){
+      const [session,id]=arguments_;
+      const outcome=await vault.transact(p,session,s=>forgetMemory(s,id,p,session),{durable:true,eventType:'FORGET'});
+      process.stdout.write(JSON.stringify({...outcome, state:undefined})+'\n');return;
+    }
+    if(command==='schedule-cli'){
+      const [session,id,dueAt,...desc]=arguments_;
+      const outcome=await vault.transact(p,session,s=>addSchedule(s,{id,dueAt,description:desc.join(' '),approved:true},p,session),{durable:true,eventType:'SCHEDULE'});
+      process.stdout.write(JSON.stringify({...outcome, state:undefined})+'\n');return;
+    }
+    if(command==='delete-cli'){
+      const [session]=arguments_;
+      process.stdout.write(JSON.stringify(vault.deleteSession(p,session,{approved:true}))+'\n');return;
+    }
+    throw new Error('UNKNOWN_OPERATOR_COMMAND');
+  }finally{vault.close()}
+}
+async function main(){
+  const [mode,...args]=process.argv.slice(2);
+  if(mode==='atlas-check'||mode==='atlas-write'){
+    const s=readFileSync(repoReadme,'utf8'),rendered=atlasInReadme(s);
+    if(mode==='atlas-check'){if(rendered!==s)throw new Error('ATLAS_DRIFT');process.stdout.write('ATLAS_VERIFIED\n');}
+    else {writeFileSync(repoReadme,rendered);process.stdout.write('ATLAS_UPDATED\n');}
+  }else if(mode==='stdio'||!mode){await runStdio(createMcpRuntime({principal:process.env.IKANT_PRINCIPAL??'local',provider:injectedProviderFromEnvironment(),allowPersistentWrites:process.env.IKANT_ALLOW_PERSIST==='1',allowProviderMemory:process.env.IKANT_PROVIDER_MEMORY==='1',allowProviderMedia:process.env.IKANT_PROVIDER_MEDIA==='1',allowFeedback:process.env.IKANT_ALLOW_FEEDBACK==='1'}));}
+  else if(mode==='http'){
+    const token=process.env.IKANT_MCP_TOKEN;
+    const {server}=runHttp({port:Number(process.env.IKANT_PORT??3000),host:process.env.IKANT_HOST??'127.0.0.1',token,allowedOrigins:(process.env.IKANT_ALLOWED_ORIGINS??'').split(',').filter(Boolean),dbPath:process.env.IKANT_DB??null,provider:injectedProviderFromEnvironment(),allowPersistentWrites:process.env.IKANT_ALLOW_PERSIST==='1',allowProviderMemory:process.env.IKANT_PROVIDER_MEMORY==='1',allowProviderMedia:process.env.IKANT_PROVIDER_MEDIA==='1',allowFeedback:process.env.IKANT_ALLOW_FEEDBACK==='1'});
+    await new Promise(resolve=>server.once('listening',resolve));process.stderr.write(`iKant HTTP MCP ready on ${server.address().address}:${server.address().port} (local candidate)\n`);
+  }else if(mode==='demo'){
+    const r=await cognitiveTurn({text:args.join(' ')||'Aiutami a valutare una scelta'});
+    process.stdout.write(JSON.stringify(r.result,null,2)+'\n');
+  }else if(['forget-cli','schedule-cli','delete-cli'].includes(mode))await operatorCli(mode,args);
+  else throw new Error(`UNKNOWN_MODE: ${mode}`);
+}
+if(process.argv[1] && fileURLToPath(import.meta.url)===fileURLToPath(new URL(`file://${process.argv[1]}`)))main().catch(e=>{process.stderr.write(e.message+'\n');process.exitCode=1;});
