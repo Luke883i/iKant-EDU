@@ -46,8 +46,10 @@ jobs:
         run: node --test test/pr3-bootstrap.test.mjs test/pr3-continuity.test.mjs
       - name: F1 first-turn contract and Host ingress runtime
         run: node --test test/session-host-ingress.test.mjs
-      - name: F3 postcommit physical mutations and state-effect readback
-        run: node --test test/session-host-physical.test.mjs
+      - name: PR5 physical baseline and original owner mutation oracles
+        run: node --test --test-name-pattern='PR5 PHYSICAL' test/session-host-physical.test.mjs
+      - name: F3 physical post-commit state effect falsifier
+        run: node --test --test-name-pattern='F3 physical' test/session-host-physical.test.mjs
       - name: F2/F4 Host visual provenance and vertical stack tests
         run: node --test test/pr3-visual.test.mjs
       - name: Full target-native test suite
