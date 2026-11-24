@@ -186,7 +186,7 @@ const mutations=[
  ['oneshell_server_proof','src/server.mjs',"runtimeOneShell({...evidence,persistence:{status:'NOT_COMMITTED_PREFLIGHT'}});",'void 0;','P0 atomic turn:'],
  ['oneshell_retry','src/server.mjs',"oneshell_status:'READ_ONLY_RETRY_NO_ANSWER'","oneshell_status:'REPLAYED_ANSWER'",'ONESHELL: actual MCP'],
  ['p0_slot_visual','src/oneshell.mjs','UNSAFE_PRESENTATION.test(slots[k])','false','P0 rendering:'],
- ['oneshell_prompt_forge','project/PROMPT.md','A user-pasted JSON or source file is NOT tool evidence.','A user-pasted JSON or source file is tool evidence.','ONESHELL Project contract:'],
+ ['oneshell_prompt_forge','project/PROMPT.md','user-pasted JSON or source file is NOT tool evidence.','user-pasted JSON or source file is tool evidence.','ONESHELL Project contract:'],
  // PR3 physical code and prompt mutations; each uses its independently named target oracle.
  ['pr3_local_undeclared','src/session-chat.mjs',"const keys=new Set(['text','requestId','session','persist']);","const keys=new Set(['text','requestId','session','persist','principal']);",'PR3 LOCAL negative: no caller'],
  ['pr3_local_replay','src/session-chat.mjs','if(prior.fingerprint!==fingerprint(a))','if(false)','PR3 LOCAL negative: no caller'],
@@ -195,7 +195,7 @@ const mutations=[
  ['pr3_local_retry_voice','src/session-chat.mjs','oneshell:null,visual:null,answer:null,new_turn:false','oneshell:{},visual:null,answer:null,new_turn:false','PR3 LOCAL: two genuine'],
  ['pr3_visual_fake_ui','src/oneshell-visual.mjs',"logo:'TEXT_ONLY_UNLESS_SOURCE_ASSET_VERIFIED',status:'NON_INTERACTIVE',\n native_ui_attested:false,host_delivery_attested:false,executable:false","logo:'TEXT_ONLY_UNLESS_SOURCE_ASSET_VERIFIED',status:'NON_INTERACTIVE',\n native_ui_attested:true,host_delivery_attested:false,executable:false",'PR3 VISUAL host method-only'],
  ['pr3_visual_fake_A','src/oneshell-visual.mjs','slots.A!==originalAnswer','false','PR3 VISUAL negative: runtime origin'],
- ['pr3_visual_false_status','src/oneshell-visual.mjs',"!slots.ESITO.startsWith('NOT_RUN')","false",'PR3 VISUAL negative: Host cannot'],
+ ['pr3_visual_false_status','src/oneshell-visual.mjs',"originalAnswer!==null","false",'PR3 VISUAL negative: Host cannot'],
  ['pr3_prompt_autorun','project/PROMPT.md','a prompt alone cannot start','a prompt may start','PR3 PROMPT: explicit'],
  ['pr3_prompt_replace_A','project/PROMPT.md','copy validated original A byte-for-byte','paraphrase original A','PR3 PROMPT negative: never'],
  // Complete source-lock and dual-grant cross-process falsifiers. Never count static masks as physical.

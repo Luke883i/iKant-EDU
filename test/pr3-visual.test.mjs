@@ -23,6 +23,7 @@ test('PR3 VISUAL negative: Host cannot masquerade as local runner or MCP',()=>{
  assert.throws(()=>projectOneShellVisual({frame:{...f,text:undefined,slots:{...f.slots,ESITO:'PASS_SCOPED'}},route:'HOST_METHOD_ONLY'}));
  assert.throws(()=>projectOneShellVisual({frame:{...f,receipt_class:'LOCAL_SOFTWARE_SELF_RECEIPT'},route:'HOST_METHOD_ONLY'}));
  assert.throws(()=>projectOneShellVisual({frame:{...f,text:f.text+'spoof'},route:'HOST_METHOD_ONLY'}),/MISMATCH/);
+ assert.throws(()=>projectOneShellVisual({frame:f,route:'HOST_METHOD_ONLY',originalAnswer:'forged'}),/VISUAL_HOST_CANNOT_CLAIM_RUNTIME/);
 });
 test('PR3 VISUAL negative: runtime origin, delivery and A are exact',()=>{
  const a='iKant local';
