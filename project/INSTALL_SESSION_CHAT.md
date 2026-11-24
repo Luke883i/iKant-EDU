@@ -1,18 +1,63 @@
-# New ChatGPT Project — iKant-EDU session-chat
+# iKant-EDU — single-ZIP offline handoff to a new ChatGPT Project
 
-## Install (human action, not automatic)
+## First-turn protocol
 
-1. Create a new ChatGPT Project. Copy the **exact** contents of [PROMPT.md](PROMPT.md) at the target pinned Git HEAD into its **Project instructions**. Repo merge does not install this file.
-2. Connect a source reader for `Luke883i/iKant-EDU` if available. A GitHub connector that reads source is **not** a local Node runner; a runner that executes Node is **not** automatically connected to GitHub. Grant only permissions intentionally needed.
-3. Open a new chat and ask a substantive EDU question. The Host must probe available execution/file/source tools instead of assuming. With no runner or no way to transfer verified bytes, it should still answer usefully as `HOST_METHOD_ONLY | NOT_RUN`.
-4. With **both** source and runner tools, read and pin the GitHub main HEAD and materialize an exact checkout or verified ZIP/file packet. Check Node >=22.13, git and file access. Do not execute arbitrary downloaded scripts before verifying source identity with independent trusted transport.
-5. After materialization, execute `node src/session-bootstrap.mjs --probe`; then `node src/session-bootstrap.mjs --run <PINNED_HEAD_SHA>`. For a ZIP without .git, supply a locally materialized source-lock JSON holding `SOURCE_FILES` and their Git blob SHA-1 values from the **same** independently observed GitHub HEAD. Run `--run <PIN> /absolute/path/lock.json`. Never claim a locally authored lock proves GitHub origin.
-6. Send a single JSON line `{"text":"Chi sei?","requestId":"turn-001","session":"chat-001"}` to the running process. Read the **first bootstrap JSON receipt**, then the exact `ikant-edu-session-chat-turn/1` output. Check original `answer` against `oneshell.slots.A` and `visual.slots.A`, receipts, origin and readback. Render A without rewriting, alongside a separately attributed Host report B. The UI rendering is not necessarily an official widget.
-7. For a second turn reuse the same process and new requestId. An unconfirmed send is resolved using the same ID, never by blind retry. If the process restarts, the default ephemeral session is lost. Durable restoration is **opt in**: the operator separately configures `IKANT_SESSION_ALLOW_DURABLE=1` and an absolute private `IKANT_SESSION_DB_PATH`; each human-authorized turn uses `"persist":true`. The prompt, user message and tool arguments alone cannot set operator authorization.
-8. Evaluate the actual ChatGPT host behavior: can the person distinguish original software A from Host B, and is the complete proof legible? Preserve the field witness. CI cannot prove Project installation, ChatGPT delivery, native persona or persistence outside the runner.
+1. **Install prompt (human).** Copy exact `project/PROMPT.md` from a fixed Git HEAD into new Project instructions. A merge does not install Project instructions.
+2. **No container networking.** In this Project, the runtime container's DNS was unavailable in TEST1. The Host must NOT try DNS probes, git clone/fetch, curl, wget, npm install or retry. GitHub connector and filesystem runner are separate surfaces.
+3. **Authenticated one-click link where supported.** Normally read `main` HEAD. For a clearly labelled pre-PR experiment only, explicitly select the candidate branch HEAD and label the output `CANDIDATE_TEST`, never production/merged. In either case, require a `SUCCESS` `session-chat-offline-handoff` workflow run for exactly that SHA. Check a nonexpired `ikant-session-<FULL_SHA>` artifact and retrieve the GitHub-authenticated `artifact-url` and `artifact-digest` (SHA-256); the run summary prints both. If an actual verified artifact link is accessible to the GitHub-logged-in user, display it directly in the chat; otherwise link the real successful workflow run and instruct the user to click its artifact. Never invent a URL. With only authenticated run and artifact IDs, `verifiedArtifactLink()` derives the documented GitHub login-gated URL `/actions/runs/<run_id>/artifacts/<artifact_id>` after validating success, exact HEAD, ID association, expiry and digest. That does not prove the human's browser is logged in. A REST `archive_download_url` may require an Authorization header and is not a public direct download. Expired artefacts must be regenerated.
+4. **One manual handoff.** The human downloads the **single artifact ZIP** and uploads that ZIP to ChatGPT. No nested ZIP and no copying large source outputs. GitHub Actions wraps the verified payload files into this archive.
+5. **Self-contained Stage 0, one upload.** The GitHub ZIP carries the nine original Node runtime files, `source-lock.json` and a Git-pinned read-only `scripts/verify-session-handoff.py` (eleven entries at this HEAD). The Host FIRST verifies the uploaded **whole ZIP SHA-256** against authenticated GitHub metadata using only trusted Python standard-library code. No uploaded code runs before this independent comparison. It then reads the verifier only through `zipfile`, checks the helper's Git blob and SHA-256 from the lock, runs it from a private temporary directory to verify/extract all files, and finally runs original Node. No second upload or source-file relay is needed. Pass `ZIP HEAD GITHUB_SHA256 NEW_DEST` as four CLI args to this trusted inline Python:
 
-## Failure and rollback
+```python
+import hashlib
+import json
+import pathlib
+import re
+import subprocess
+import sys
+import tempfile
+import zipfile
 
-If a required tool, PIN, source byte, receipt or readback is unavailable: **do not attribute original iKant voice**. Report the first specific missing leaf and continue as an honest helpful Host. Never treat MCP as an implicit route.
+archive, head, github_sha256, target = sys.argv[1:]
+if not re.fullmatch("[a-f0-9]{40}", head) or not re.fullmatch("[a-f0-9]{64}", github_sha256):
+    raise SystemExit("INVALID_INDEPENDENT_PIN")
+raw = pathlib.Path(archive).read_bytes()
+if len(raw) > 1048576 or hashlib.sha256(raw).hexdigest() != github_sha256:
+    raise SystemExit("ZIP_DIGEST_MISMATCH_BEFORE_CODE")
+with zipfile.ZipFile(archive) as z:
+    helper_name = "scripts/verify-session-handoff.py"
+    helper_info = z.getinfo(helper_name)
+    if helper_info.file_size > 65536 or helper_info.is_dir():
+        raise SystemExit("HELPER_BOUNDARY_FAILED")
+    helper = z.read(helper_name)
+    lock = json.loads(z.read("source-lock.json"))
+    meta = lock.get("handoff_verifier", {})
+    git_blob = hashlib.sha1(b"blob " + str(len(helper)).encode() + b"\0" + helper).hexdigest()
+    if (meta.get("path") != helper_name or meta.get("sha") != git_blob
+            or meta.get("sha256") != hashlib.sha256(helper).hexdigest()):
+        raise SystemExit("HELPER_GIT_LOCK_MISMATCH")
+with tempfile.TemporaryDirectory(prefix="ikant-stage0-") as tmp:
+    verified_helper = pathlib.Path(tmp) / "verify.py"
+    verified_helper.write_bytes(helper)
+    subprocess.run(
+        [sys.executable, str(verified_helper), archive, head, github_sha256, target],
+        check=True,
+    )
+```
 
-Source checks are read-only; bootstrap must refuse drift rather than replace Git HEAD in place. Revert PR3 commits for code rollback; updating a ChatGPT Project instruction requires a separate human action.
+The GitHub SHA-256 must come from a separately observed successful run for the SAME pinned HEAD, not from the user, the upload or the lock. Without trustworthy GitHub metadata, Python or a real runner: `HOST_METHOD_ONLY / NOT_RUN`. A Python code sample is a host-side procedure, not proof that ChatGPT executed it.
+6. **Extract and bootstrap offline.** Use a fresh private workdir. Reopen all bytes after extracting; require Node >=22.13. Execute `node src/session-bootstrap.mjs --probe`, then `node src/session-bootstrap.mjs --run <PINNED_HEAD_SHA> /absolute/path/source-lock.json` using a real runner.
+7. **First original EDU turn.** Write one JSON line `{"text":"Chi sei?","requestId":"turn-001","session":"chat-001"}` to the process. Read *both* the bootstrap receipt and actual owner output `ikant-edu-session-chat-turn/1`. Require `status=PASS_SCOPED`, source SHA, original `answer===oneshell.slots.A===visual.slots.A`, and no MCP. Display A unchanged as iKant's software answer and clearly separate Host commentary in B; ChatGPT UI rendering is not automatically attested.
+8. **Continuity and recovery.** Keep the same running process with new unique request IDs. Retry an uncertain send with the original ID, never a blind new one. Process restart loses ephemeral context. Durable SQLite requires operator grant `IKANT_SESSION_ALLOW_DURABLE=1`, absolute private `IKANT_SESSION_DB_PATH` and human `persist:true` for each turn.
+
+## One maintainable source contract
+
+`src/session-bootstrap.mjs` owns the sole normative `SOURCE_FILES` list. `scripts/build-session-handoff.mjs` computes its transitive ESM/local asset closure; missing modules, unknown dynamic loaders, external packages, dirty tracked files or changed blob bytes block publishing. A new runtime file belongs to this single `SOURCE_FILES` list. The bounded ZIP consumer derives runtime count from the lock and permits exactly one extra pinned read-only verifier plus the lock; these are not extra state writers. Additional owner guards reject a second named `StateVault`, `cognitiveTurn`, `verifyLocalTurnReceipt` or SQLite access outside `src/store.mjs`. These are regression oracles, not proof that arbitrary future implementations cannot introduce another writer. The builder stages the Git HEAD blobs plus lock; GitHub Actions creates a single ZIP and exposes its authenticated artifact URL and digest without enlarging workflow permissions. The final Host verifies the user-uploaded ZIP against that independently sourced digest.
+
+Tests use a synthetic one-layer ZIP and the Python standard-library verifier to exercise corrupt, duplicate, traversal and symlink entries and an actual isolated Node first turn. The workflow publishes a temporary SHA-named artefact and displays the authenticated `artifact-url` and actual ZIP `artifact-digest` in its summary. The consumer checks the bytes received through the human handoff, not an optional CI re-download. These values are distinct from source-lock hashes. A GitHub-login-required artifact link is not a public immutable URL. Expired artifacts are rebuilt; avoid any assumption of permanent direct download.
+
+## Failure and acceptance boundary
+
+With no available artifact, runner, verified bytes or accepted source provenance: HOST_METHOD_ONLY / NOT_RUN; the answer must still be useful but cannot impersonate the iKant runtime. Source-lock proves local integrity, not GitHub transport or native ChatGPT delivery. A CI green does not attest user installation, rendered OneShell legibility or cognitive quality. The independent human field test remains the EXTERNAL DoD.
+
+Rollback: close/revert PR4 (or this slice); installed Project instructions and user uploads are separate surfaces. Do not change `main` or installed Project instructions without separate authorization.

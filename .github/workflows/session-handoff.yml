@@ -1,0 +1,45 @@
+name: session-chat-offline-handoff
+on:
+  push:
+    branches: [main, 'prepr/**', 'feat/**']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Original HANDOFF graph, ZIP and Node regression
+        run: node --test --test-name-pattern='HANDOFF' test/session-handoff.test.mjs
+      - name: H4.1 physical future-module mutation
+        run: node --test --test-name-pattern='H4.1 physical mutant' test/session-handoff.test.mjs
+      - name: H4.1 lexical comment and template mutations
+        run: node --test --test-name-pattern='H4.1 conservative scanning' test/session-handoff.test.mjs
+      - name: H4.2 self-contained Stage0 and verified helper negatives
+        run: node --test --test-name-pattern='H4.2' test/session-handoff.test.mjs
+      - name: Stage verified source blobs from exact Git HEAD
+        run: node scripts/build-session-handoff.mjs --stage dist/payload
+      - name: Record artifact fingerprint
+        run: |
+          echo '### iKant-EDU offline handoff' >> "$GITHUB_STEP_SUMMARY"
+          echo 'Pinned HEAD: ${{ github.sha }}' >> "$GITHUB_STEP_SUMMARY"
+          sha256sum dist/payload/source-lock.json >> "$GITHUB_STEP_SUMMARY"
+      - id: upload_handoff
+        uses: actions/upload-artifact@v4
+        with:
+          name: ikant-session-${{ github.sha }}
+          path: dist/payload/**
+          if-no-files-found: error
+          retention-days: 14
+      - name: Publish authenticated link and archive digest
+        run: |
+          echo '### Handoff ZIP (requires GitHub login)' >> "$GITHUB_STEP_SUMMARY"
+          echo '[Download ZIP](${{ steps.upload_handoff.outputs.artifact-url }})' >> "$GITHUB_STEP_SUMMARY"
+          echo 'Artifact SHA-256: `${{ steps.upload_handoff.outputs.artifact-digest }}`' >> "$GITHUB_STEP_SUMMARY"
+          echo 'Source HEAD: `${{ github.sha }}`' >> "$GITHUB_STEP_SUMMARY"

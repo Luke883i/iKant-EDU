@@ -1,0 +1,290 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {execFileSync,spawn} from 'node:child_process';
+import {mkdtempSync,mkdirSync,rmSync,cpSync,readFileSync,writeFileSync,readdirSync,existsSync} from 'node:fs';
+import {join,dirname,resolve} from 'node:path';
+import {createHash} from 'node:crypto';
+import {tmpdir} from 'node:os';
+import {SOURCE_FILES} from '../src/session-bootstrap.mjs';
+import {buildFromGit,stagePayload,dependencyClosure,scanRefs,verifiedArtifactLink} from '../scripts/build-session-handoff.mjs';
+
+const ROOT=resolve(new URL('../',import.meta.url).pathname);
+const git=(cwd,...args)=>execFileSync('git',args,{cwd,encoding:'utf8',timeout:10000}).trim();
+function fixture(){
+ const dir=mkdtempSync(join(tmpdir(),'ikant-handoff-graph-'));
+ git(dir,'init','-q');git(dir,'config','user.email','fixture@example.invalid');
+ git(dir,'config','user.name','Handoff Fixture');
+ for(const file of [...SOURCE_FILES,'scripts/verify-session-handoff.py']){
+  mkdirSync(dirname(join(dir,file)),{recursive:true});
+  cpSync(join(ROOT,file),join(dir,file));
+ }
+ git(dir,'add','.');git(dir,'commit','-qm','source graph');
+ return dir;
+}
+function commit(dir,file,content){
+ mkdirSync(dirname(join(dir,file)),{recursive:true});writeFileSync(join(dir,file),content);
+ git(dir,'add','.');git(dir,'commit','-qm','semantic mutation');
+}
+function zipStage(stage,archive,mode='valid'){
+ execFileSync('python3',['scripts/test-handoff-zip.py',stage,archive,mode],{cwd:ROOT,timeout:10000});
+}
+const sha256=x=>createHash('sha256').update(x).digest('hex');
+function verifyZip(archive,head,destination,expectedDigest=sha256(readFileSync(archive))){
+ return execFileSync('python3',['scripts/verify-session-handoff.py',archive,head,expectedDigest,destination],
+   {cwd:ROOT,encoding:'utf8',timeout:10000});
+}
+test('HANDOFF graph: actual transitive runtime closure and ontology asset, no MCP',()=>{
+ const read=p=>readFileSync(join(ROOT,p));
+ const graph=dependencyClosure(read);
+ assert.equal(SOURCE_FILES.length,9);
+ assert.deepEqual(graph,SOURCE_FILES.filter(x=>x!=='package.json').sort());
+ assert.ok(graph.includes('ontology.json'));
+ assert.ok(graph.includes('src/faculties.mjs'));
+ assert.ok(!graph.includes('src/server.mjs'));
+ assert.ok(scanRefs("export {thing} from './dependency.mjs';\nimport('./future.mjs');",'src/core.mjs')
+   .includes('src/dependency.mjs'));
+});
+test('HANDOFF stage: deterministic Git object payload, 9 runtime files + one lock',()=>{
+ const a=buildFromGit({directory:ROOT}),b=buildFromGit({directory:ROOT});
+ assert.equal(a.head,git(ROOT,'rev-parse','HEAD'));
+ assert.equal(a.tree,git(ROOT,'rev-parse','HEAD^{tree}'));
+ assert.deepEqual(a.lock,b.lock);
+ assert.deepEqual([...a.payload.keys()].sort(),[...b.payload.keys()].sort());
+ for(const [path,bytes] of a.payload)assert.deepEqual(bytes,b.payload.get(path));
+ const dir=mkdtempSync(join(tmpdir(),'ikant-handoff-stage-'));
+ try{
+  const out=join(dir,'runtime');assert.equal(stagePayload(a.payload,out).files,SOURCE_FILES.length+2);
+  assert.deepEqual(readdirSync(out).sort(),['ontology.json','package.json','scripts','source-lock.json','src']);
+  for(const [path,bytes] of a.payload)assert.deepEqual(readFileSync(join(out,path)),bytes);
+  assert.throws(()=>stagePayload(a.payload,out),/ALREADY_EXISTS/);
+ }finally{rmSync(dir,{recursive:true,force:true})}
+});
+test('HANDOFF negative: dirty source and future transitive import fail closed',()=>{
+ const dir=fixture();
+ try{
+  assert.equal(buildFromGit({directory:dir}).files.length,9);
+  const p=join(dir,'src/core.mjs');
+  writeFileSync(p,readFileSync(p,'utf8')+'\n// changed working tree\n');
+  assert.throws(()=>buildFromGit({directory:dir}),/SOURCE_TRACKED_DIRTY/);
+  git(dir,'checkout','--','src/core.mjs');
+  commit(dir,'src/future.mjs','export const future=1;\n');
+  commit(dir,'src/core.mjs',readFileSync(p,'utf8')+"\nimport './future.mjs';\n");
+  assert.throws(()=>buildFromGit({directory:dir}),/SOURCE_GRAPH_DRIFT/);
+ }finally{rmSync(dir,{recursive:true,force:true})}
+});
+test('HANDOFF negative: dynamic import and external packages cannot silently ship',()=>{
+ const dir=fixture();
+ try{
+  const p=join(dir,'src/faculties.mjs');
+  commit(dir,'src/faculties.mjs',readFileSync(p,'utf8')+'\nimport(runtimePath);\n');
+  assert.throws(()=>buildFromGit({directory:dir}),/UNRECOGNIZED_DYNAMIC_IMPORT/);
+  git(dir,'reset','--hard','HEAD~1');
+  commit(dir,'src/faculties.mjs',readFileSync(p,'utf8')+"\nimport 'left-pad';\n");
+  assert.throws(()=>buildFromGit({directory:dir}),/EXTERNAL_IMPORT_REQUIRES_REVIEW/);
+  git(dir,'reset','--hard','HEAD~1');
+  const pkg=JSON.parse(readFileSync(join(dir,'package.json'),'utf8'));
+  pkg.dependencies={'left-pad':'^1.3.0'};
+  commit(dir,'package.json',JSON.stringify(pkg));
+  assert.throws(()=>buildFromGit({directory:dir}),/EXTERNAL_PACKAGES_REQUIRE_REVIEW/);
+ }finally{rmSync(dir,{recursive:true,force:true})}
+});
+test('HANDOFF negative: ZIP traversal, symlink, duplicate, corrupt bytes and drifted HEAD rejected',()=>{
+ const dir=mkdtempSync(join(tmpdir(),'ikant-handoff-attacks-'));
+ const a=buildFromGit({directory:ROOT}),stage=join(dir,'stage');
+ stagePayload(a.payload,stage);
+ try{
+  for(const mode of ['traversal','symlink','duplicate','tamper']){
+   const zip=join(dir,mode+'.zip');zipStage(stage,zip,mode);
+   assert.throws(()=>verifyZip(zip,a.head,join(dir,'extract-'+mode)),mode);
+  }
+  const zip=join(dir,'valid.zip');zipStage(stage,zip);
+  assert.throws(()=>verifyZip(zip,'f'.repeat(40),join(dir,'wrong-head')),/HANDOFF_ZIP_REJECTED/);
+ }finally{rmSync(dir,{recursive:true,force:true})}
+});
+test('HANDOFF one-layer offline ZIP: bounded verify -> original source-lock Node bootstrap + replay',{timeout:30000},async()=>{
+ const dir=mkdtempSync(join(tmpdir(),'ikant-handoff-e2e-'));
+ const a=buildFromGit({directory:ROOT}),stage=join(dir,'stage'),zip=join(dir,'handoff.zip'),dest=join(dir,'verified');
+ try{
+  stagePayload(a.payload,stage);zipStage(stage,zip);
+  const verified=JSON.parse(verifyZip(zip,a.head,dest));
+  assert.equal(verified.files,SOURCE_FILES.length+2);
+  assert.equal(verified.origin,'ARCHIVE_DIGEST_CHECKED_SUPPLIER_NOT_ATTESTED');
+  assert.equal(verified.archive_sha256,sha256(readFileSync(zip)));
+  const child=spawn(process.execPath,['src/session-bootstrap.mjs','--run',a.head,join(dest,'source-lock.json')],
+   {cwd:dest,stdio:['pipe','pipe','pipe'],env:{...process.env,IKANT_LLM_ENDPOINT:'',IKANT_LLM_TOKEN:''}});
+  let out='',err='';child.stdout.on('data',x=>out+=x);child.stderr.on('data',x=>err+=x);
+  const q={text:'Chi sei? Descrivi i limiti del tuo metodo.',requestId:'handoff1',session:'chat1'};
+  child.stdin.end(JSON.stringify(q)+'\n'+JSON.stringify(q)+'\n');
+  const code=await new Promise((yes,no)=>{child.once('error',no);child.once('close',yes)});
+  assert.equal(code,0,err);
+  const lines=out.trim().split('\n').map(JSON.parse);
+  assert.equal(lines.length,3);
+  assert.equal(lines[0].source_kind,'EXTERNAL_LOCK_BYTES_VERIFIED_GITHUB_ORIGIN_NOT_ATTESTED');
+  assert.equal(lines[1].status,'PASS_SCOPED');
+  assert.equal(lines[1].source_git_head,a.head);
+  assert.equal(lines[1].oneshell.slots.A,lines[1].answer);
+  assert.equal(lines[1].visual.slots.A,lines[1].answer);
+  assert.equal(lines[1].mcp_invoked,false);
+  assert.equal(lines[1].native_chat_delivery,'NOT_ATTESTED');
+  assert.equal(lines[2].status,'ALREADY_APPLIED');
+  assert.equal(lines[2].answer,null);
+ }finally{rmSync(dir,{recursive:true,force:true})}
+});
+
+test('HANDOFF future asset: dynamic file URLs and CommonJS/eval loaders fail before packaging',()=>{
+ const dir=fixture();
+ try{
+  const p=join(dir,'src/core.mjs');
+  commit(dir,'src/core.mjs',readFileSync(p,'utf8')+
+   "\nconst extra=new URL('../future-policy.json',import.meta.url);\n");
+  assert.throws(()=>buildFromGit({directory:dir}),/SOURCE_NOT_REGULAR_GIT_BLOB/);
+  git(dir,'reset','--hard','HEAD~1');
+  commit(dir,'src/core.mjs',readFileSync(p,'utf8')+
+   "\nconst extra=new URL(variablePath,import.meta.url);\n");
+  assert.throws(()=>buildFromGit({directory:dir}),/UNRECOGNIZED_SOURCE_ASSET/);
+  git(dir,'reset','--hard','HEAD~1');
+  commit(dir,'src/core.mjs',readFileSync(p,'utf8')+
+   "\nconst loader=require('./unknown.mjs');\n");
+  assert.throws(()=>buildFromGit({directory:dir}),/UNSUPPORTED_DYNAMIC_LOADER/);
+ }finally{rmSync(dir,{recursive:true,force:true})}
+});
+
+test('HANDOFF provenance: verified GitHub digest anchor blocks a self-consistent repacked archive',()=>{
+ const dir=mkdtempSync(join(tmpdir(),'ikant-handoff-digest-'));
+ try{
+  const a=buildFromGit({directory:ROOT}),stage=join(dir,'stage');
+  stagePayload(a.payload,stage);
+  const original=join(dir,'original.zip');zipStage(stage,original);
+  const approvedDigest=sha256(readFileSync(original));
+  assert.equal(JSON.parse(verifyZip(original,a.head,join(dir,'original-ok'),approvedDigest)).files,SOURCE_FILES.length+2);
+  const tamperedStage=join(dir,'altered');
+  cpSync(stage,tamperedStage,{recursive:true});
+  const target=join(tamperedStage,'ontology.json');
+  writeFileSync(target,readFileSync(target,'utf8')+'\nnew unreviewed lines');
+  const repack=join(dir,'new.zip');zipStage(tamperedStage,repack);
+  assert.throws(()=>verifyZip(repack,a.head,join(dir,'bad-repack'),approvedDigest),/ARCHIVE_DIGEST_MISMATCH/);
+  assert.throws(()=>verifyZip(original,a.head,join(dir,'missing-anchor'),'UNVERIFIED'),/INDEPENDENT_ARCHIVE_DIGEST_REQUIRED/);
+ }finally{rmSync(dir,{recursive:true,force:true})}
+});
+test('HANDOFF ownership: no added writer or cognitive owner can be shipped silently',()=>{
+ const dir=fixture();
+ try{
+  const faculties=join(dir,'src/faculties.mjs');
+  commit(dir,'src/faculties.mjs',readFileSync(faculties,'utf8')+'\nexport class StateVault {}\n');
+  assert.throws(()=>buildFromGit({directory:dir}),/OWNER_WRITER_COLLISION/);
+  git(dir,'reset','--hard','HEAD~1');
+  commit(dir,'src/faculties.mjs',readFileSync(faculties,'utf8')+
+    '\nexport async function cognitiveTurn() {}\n');
+  assert.throws(()=>buildFromGit({directory:dir}),/OWNER_COGNITIVE_COLLISION/);
+  git(dir,'reset','--hard','HEAD~1');
+  commit(dir,'src/faculties.mjs',readFileSync(faculties,'utf8')+
+    "\nimport {DatabaseSync} from 'node:sqlite';\n");
+  assert.throws(()=>buildFromGit({directory:dir}),/OWNER_WRITER_COLLISION/);
+ }finally{rmSync(dir,{recursive:true,force:true})}
+});
+
+test('HANDOFF link: authenticated run/artifact IDs derive only a login-required URL',()=>{
+ const head='b'.repeat(40);
+ const run={id:40012,repository:{full_name:'Luke883i/iKant-EDU'},
+  head_sha:head,status:'completed',conclusion:'success'};
+ const artifact={id:90014,name:'ikant-session-'+head,expired:false,
+  digest:'sha256:'+'a'.repeat(64),expires_at:'2099-01-02T00:00:00Z',
+  workflow_run:{id:run.id,head_sha:head}};
+ const args={run,artifact,pinnedHead:head,asOf:'2026-11-24T00:00:00Z'};
+ const ok=verifiedArtifactLink(args);
+ assert.equal(ok.artifact_url,'https://github.com/Luke883i/iKant-EDU/actions/runs/40012/artifacts/90014');
+ assert.equal(ok.sha256,'a'.repeat(64));
+ assert.equal(ok.direct_file_access,'NOT_ATTESTED');
+ for(const broken of [
+  {run:{...run,conclusion:'failure'}},
+  {run:{...run,head_sha:'c'.repeat(40)}},
+  {artifact:{...artifact,expired:true}},
+  {artifact:{...artifact,digest:null}},
+  {artifact:{...artifact,workflow_run:{id:run.id+1,head_sha:head}}},
+  {artifact:{...artifact,expires_at:'2026-01-01T00:00:00Z'}}
+ ])assert.throws(()=>verifiedArtifactLink({...args,...broken}),/ARTIFACT_METADATA_NOT_VERIFIED/);
+});
+
+test('HANDOFF future owner negative: alternate const-based owner definitions are also rejected',()=>{
+ const dir=fixture();
+ try{
+  const p=join(dir,'src/faculties.mjs');
+  for(const [name,expected] of [
+   ['StateVault','OWNER_WRITER_COLLISION'],
+   ['cognitiveTurn','OWNER_COGNITIVE_COLLISION'],
+   ['verifyLocalTurnReceipt','OWNER_RECEIPT_COLLISION']
+  ]){
+   commit(dir,'src/faculties.mjs',readFileSync(p,'utf8')+
+    '\nexport const '+name+'=()=>({});\n');
+   assert.throws(()=>buildFromGit({directory:dir}),new RegExp(expected));
+   git(dir,'reset','--hard','HEAD~1');
+  }
+ }finally{rmSync(dir,{recursive:true,force:true})}
+});
+
+test('H4.1 physical mutant: comment-separated ESM import enters graph',()=>{
+ const dir=fixture();
+ try{
+  const core=join(dir,'src/core.mjs');
+  commit(dir,'src/new-leaf.mjs','export const leaf=1;\n');
+  commit(dir,'src/core.mjs',readFileSync(core,'utf8')+
+   "\nasync function newLeaf(){return import /* previously invisible */ ('./new-leaf.mjs')}\n");
+  assert.throws(()=>buildFromGit({directory:dir}),/SOURCE_GRAPH_DRIFT/);
+ }finally{rmSync(dir,{recursive:true,force:true})}
+});
+test('H4.1 conservative scanning: no forged comments; templates do not bypass dependency oracle',()=>{
+ assert.deepEqual(scanRefs("/* import('./fake.mjs'); */\nconst text = 'ok';",'src/core.mjs'),[]);
+ assert.deepEqual(scanRefs("import /* gap */ ('./new-leaf.mjs');",'src/core.mjs'),['src/new-leaf.mjs']);
+ const q=String.fromCharCode(96);
+ assert.deepEqual(scanRefs('const x = '+q+"import('./fake.mjs')"+q+';','src/core.mjs'),[]);
+ const dynamic='const x = '+q+'value '+String.fromCharCode(36,123)+"import('./leaf.mjs')}"+q+';';
+ assert.throws(()=>scanRefs(dynamic,'src/core.mjs'),/UNSUPPORTED_TEMPLATE_DEPENDENCY/);
+});
+
+test('H4.2 self-contained one ZIP includes a pinned verifier with no second download',()=>{
+ const a=buildFromGit({directory:ROOT});
+ const v=a.lock.handoff_verifier;
+ assert.equal(v.path,'scripts/verify-session-handoff.py');
+ assert.deepEqual(a.payload.get(v.path),readFileSync(join(ROOT,v.path)));
+ assert.equal(v.sha256,sha256(a.payload.get(v.path)));
+ assert.equal(a.payload.size,SOURCE_FILES.length+2);
+ assert.equal(a.lock.blobs.length,SOURCE_FILES.length);
+});
+test('H4.2 negative: helper tampering is detected by independent archive digest',()=>{
+ const dir=mkdtempSync(join(tmpdir(),'ikant-handoff-helper-'));
+ try{
+  const a=buildFromGit({directory:ROOT}),stage=join(dir,'stage');
+  stagePayload(a.payload,stage);
+  const approved=join(dir,'approved.zip');zipStage(stage,approved);
+  const expected=sha256(readFileSync(approved));
+  const attack=join(dir,'altered');cpSync(stage,attack,{recursive:true});
+  const helper=join(attack,'scripts/verify-session-handoff.py');
+  writeFileSync(helper,readFileSync(helper,'utf8')+'\n# unapproved change\n');
+  const zip=join(dir,'attack.zip');zipStage(attack,zip);
+  assert.throws(()=>verifyZip(zip,a.head,join(dir,'reject'),expected),/ARCHIVE_DIGEST_MISMATCH/);
+ }finally{rmSync(dir,{recursive:true,force:true})}
+});
+
+test('H4.2 canonical trusted Stage0 executes pinned helper only AFTER independent ZIP digest equality',()=>{
+ const doc=readFileSync(new URL('../project/INSTALL_SESSION_CHAT.md',import.meta.url),'utf8');
+ const tick=String.fromCharCode(96).repeat(3);
+ const pattern=new RegExp(tick+'python\\n([\\s\\S]*?)\\n'+tick);
+ const match=doc.match(pattern);
+ assert.ok(match,'trusted Stage0 code is mandatory in canonical guide');
+ const dir=mkdtempSync(join(tmpdir(),'ikant-handoff-stage0-'));
+ try{
+  const a=buildFromGit({directory:ROOT});
+  const stage=join(dir,'stage'),zip=join(dir,'handoff.zip');
+  stagePayload(a.payload,stage);zipStage(stage,zip);
+  const digest=sha256(readFileSync(zip));
+  const run=(receivedDigest,dest)=>execFileSync('python3',['-c',match[1],
+   zip,a.head,receivedDigest,dest],{cwd:ROOT,timeout:15000,encoding:'utf8'});
+  assert.throws(()=>run('f'.repeat(64),join(dir,'rejected')),/ZIP_DIGEST_MISMATCH_BEFORE_CODE/);
+  assert.equal(existsSync(join(dir,'rejected')),false);
+  const output=JSON.parse(run(digest,join(dir,'verified')));
+  assert.equal(output.files,SOURCE_FILES.length+2);
+  assert.equal(output.archive_sha256,digest);
+  assert.equal(existsSync(join(dir,'verified','src','session-chat.mjs')),true);
+  assert.equal(existsSync(join(dir,'verified','scripts','verify-session-handoff.py')),true);
+ }finally{rmSync(dir,{recursive:true,force:true})}
+});

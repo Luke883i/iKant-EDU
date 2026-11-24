@@ -180,5 +180,96 @@
       "oracle": "independent actual ChatGPT human field run",
       "state": "BLOCKED_EXTERNAL"
     }
-  ]
+  ],
+  "handoff_candidate": {
+    "schema": "ikant-edu-handoff-acceptance/1",
+    "base": "2c7037af431203a6aa061b03571e2753b9c92c15",
+    "authority": 0,
+    "objective": "Single verified SHA-pinned GitHub ZIP, one manual upload, trusted Host digest preflight, bundled verified read-only helper, original Node runtime and responsive Host graphical OneShell if layout is available; external ChatGPT delivery is a separate oracle.",
+    "invariants": [
+      "ONE_RUNTIME_INVENTORY_SOURCE_FILES",
+      "ONE_COGNITIVE_TURN_OWNER",
+      "ONE_STATE_VAULT_WRITER",
+      "MCP_SEPARATE",
+      "PROMPT_NOT_RUNNER",
+      "NO_CONTAINER_DNS",
+      "NO_FAKE_DIRECT_LINK",
+      "ARCHIVE_DIGEST_FROM_GITHUB_NOT_ZIP",
+      "NO_SECOND_OWNER",
+      "NO_PERSISTENCE_WITHOUT_GRANTS"
+    ],
+    "dod": [
+      {
+        "id": "H1",
+        "scope": "SOURCE",
+        "oracle": "transitive closure+future asset mutations, one SOURCE_FILES list"
+      },
+      {
+        "id": "H2",
+        "scope": "SOURCE",
+        "oracle": "Git HEAD staged regular blobs, one lock, owner collision denial"
+      },
+      {
+        "id": "H3",
+        "scope": "TARGET_RUNTIME",
+        "oracle": "upload-artifact SUCCESS and published service artifact-url/digest; actual delivered ZIP byte integrity is enforced by H4 (no extra Actions permissions)"
+      },
+      {
+        "id": "H4",
+        "scope": "TARGET_RUNTIME",
+        "oracle": "trusted offline ZIP verifier requiring independent SHA-256; malformed and forged archive negatives"
+      },
+      {
+        "id": "H5",
+        "scope": "TARGET_RUNTIME",
+        "oracle": "cold Node source-lock bootstrap, original answer receipt, no second A after retry"
+      },
+      {
+        "id": "H6",
+        "scope": "SOURCE",
+        "oracle": "canonical Project prompt negative DNS/forge-URL and single-upload checks"
+      },
+      {
+        "id": "H7",
+        "scope": "EXTERNAL",
+        "oracle": "real ChatGPT Project authentic artifact link, human one upload, actual rendering",
+        "state": "BLOCKED_EXTERNAL"
+      },
+      {
+        "id": "H8",
+        "scope": "EXTERNAL",
+        "oracle": "independent owner/reviewer verification of future writer additions",
+        "state": "BLOCKED_EXTERNAL"
+      },
+      {
+        "id": "H4.1",
+        "scope": "SOURCE",
+        "oracle": "Physical comment-separated dynamic import mutant rejected; unsupported templated dynamic dependency fails closed"
+      },
+      {
+        "id": "H4.2",
+        "scope": "TARGET_RUNTIME",
+        "oracle": "One artifact stages SOURCE_FILES + Git-pinned verifier + lock; trusted Python Stage0 verifies independent GitHub SHA-256 BEFORE any bundled code is executed"
+      },
+      {
+        "id": "H4.3",
+        "scope": "SOURCE",
+        "oracle": "Read-only six-slot one-enclosure host visual plan; original A exact, B host observation, mobile fallback; native ChatGPT delivery EXTERNAL"
+      },
+      {
+        "id": "H4.4",
+        "scope": "SOURCE",
+        "oracle": "One SOURCE_FILES runtime inventory, no competing REQUIRED list, no second owner/writer, updated PR4 guide and negative oracles"
+      }
+    ],
+    "global": "H1 AND H2 AND H3 AND H4 AND H5 AND H6 AND H4.1 AND H4.2 AND H4.3 AND H4.4 AND H7 AND H8",
+    "rollback": "Revert PR4; do not alter main, Project instructions or user uploads.",
+    "runtime_inventory_owner": "src/session-bootstrap.mjs#SOURCE_FILES",
+    "delivery_extra_paths": [
+      "scripts/verify-session-handoff.py",
+      "source-lock.json"
+    ],
+    "graphical_shell": "src/oneshell-visual.mjs#HOST_VISUAL_RENDER_PLAN; software-only read-only model; actual Host UI EXTERNAL",
+    "result_ceiling": "PASS_SCOPED_SOURCE_TARGET_RUNTIME; EXTERNAL_H7_H8_UNATTESTED"
+  }
 }

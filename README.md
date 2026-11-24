@@ -2,6 +2,8 @@
 
 **New Project installation/first-turn bootstrap:** [project/INSTALL_SESSION_CHAT.md](project/INSTALL_SESSION_CHAT.md).
 
+**TEST1 remedy:** successful `session-chat-offline-handoff` GitHub Actions builds one short-lived ZIP from nine Git HEAD runtime blobs plus a Git-locked read-only verifier and source-lock. The Host links the real artifact and requests one human download/upload; no container DNS, no text-copy file relay and no nested ZIP.
+
 ## PR3: EDU within ChatGPT session-chat is not MCP
 
 ChatGPT Project instructions are **method-only by default**; they do **not**
