@@ -11,6 +11,11 @@ jobs:
         with:
           node-version: '22'
       - run: npm ci --ignore-scripts
-      - run: npm test
+      - name: P0 owner/receipt preflight
+        run: node --test --test-name-pattern='P0 ' test/e2e.test.mjs
+      - name: P0 existing OneShell regression
+        run: node --test --test-name-pattern='ONESHELL' test/e2e.test.mjs
+      - name: Full target-native test suite
+        run: npm test
       - run: npm run falsify
       - run: npm run atlas:check
