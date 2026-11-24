@@ -32,3 +32,36 @@ test('PR3 BOOT PROMPT: first-turn startup protocol is bounded and never invented
  assert.equal(doc.bootstrap_dod.length,8);
  assert.equal(doc.bootstrap_dod.at(-1).state,'BLOCKED_EXTERNAL');
 });
+
+test('HANDOFF prompt negative: offline-only transfer, no DNS/network retries',()=>{
+ const p=prompt.toLowerCase();
+ for(const token of ['negative offline gate','dns','git clone','git fetch','curl','wget','npm install','retry di rete','non ricostruire grandi file','un solo upload zip','source-lock.json','session-chat-offline-handoff','mai inventare url'])
+  assert.ok(p.includes(token),token);
+ assert.ok(Buffer.byteLength(prompt,'utf8')<=8000);
+});
+
+test('HANDOFF contract: independently sourced GitHub ZIP hash, auth link and evolving inventory',()=>{
+ const p=prompt.toLowerCase();
+ for(const token of ['artifact-url','digest sha-256','verifiedartifactlink','/actions/runs/<run_id>/artifacts/<artifact_id>',
+ 'login github','prima di estrarre','senza digest autentico','source_files'])
+   assert.ok(p.includes(token),token);
+ assert.equal(Buffer.byteLength(prompt,'utf8')<=8000,true);
+});
+
+test('HANDOFF release policy: authenticate URL and digest without optional download action',()=>{
+ const workflow=readFileSync(new URL('../.github/workflows/session-handoff.yml',import.meta.url),'utf8');
+ assert.match(workflow,/id: upload_handoff/);
+ assert.match(workflow,/outputs\.artifact-url/);
+ assert.match(workflow,/outputs\.artifact-digest/);
+ assert.doesNotMatch(workflow,/download-artifact/);
+ assert.match(prompt,/NO[N]? tentare DNS/);
+});
+
+test('HANDOFF preview: candidate branch experiments must be explicitly labelled, never mistaken for main',()=>{
+ const p=prompt.toLowerCase();
+ assert.ok(p.includes('pre-pr solo come test dichiarato'));
+ assert.ok(p.includes('main'));
+ const guide=readFileSync(new URL('../project/INSTALL_SESSION_CHAT.md',import.meta.url),'utf8');
+ assert.ok(guide.includes('CANDIDATE_TEST'));
+ assert.ok(guide.includes('never production/merged'));
+});

@@ -180,5 +180,69 @@
       "oracle": "independent actual ChatGPT human field run",
       "state": "BLOCKED_EXTERNAL"
     }
-  ]
+  ],
+  "handoff_candidate": {
+    "schema": "ikant-edu-handoff-acceptance/1",
+    "base": "2c7037af431203a6aa061b03571e2753b9c92c15",
+    "authority": 0,
+    "objective": "Install one canonical Project prompt, expose an actual authenticated GitHub artifact link, perform one manual ZIP upload, verify independent digest and original Node receipts, render original iKant A distinct from Host B.",
+    "invariants": [
+      "ONE_RUNTIME_INVENTORY_SOURCE_FILES",
+      "ONE_COGNITIVE_TURN_OWNER",
+      "ONE_STATE_VAULT_WRITER",
+      "MCP_SEPARATE",
+      "PROMPT_NOT_RUNNER",
+      "NO_CONTAINER_DNS",
+      "NO_FAKE_DIRECT_LINK",
+      "ARCHIVE_DIGEST_FROM_GITHUB_NOT_ZIP",
+      "NO_SECOND_OWNER",
+      "NO_PERSISTENCE_WITHOUT_GRANTS"
+    ],
+    "dod": [
+      {
+        "id": "H1",
+        "scope": "SOURCE",
+        "oracle": "transitive closure+future asset mutations, one SOURCE_FILES list"
+      },
+      {
+        "id": "H2",
+        "scope": "SOURCE",
+        "oracle": "Git HEAD staged regular blobs, one lock, owner collision denial"
+      },
+      {
+        "id": "H3",
+        "scope": "TARGET_RUNTIME",
+        "oracle": "upload-artifact SUCCESS and published service artifact-url/digest; actual delivered ZIP byte integrity is enforced by H4 (no extra Actions permissions)"
+      },
+      {
+        "id": "H4",
+        "scope": "TARGET_RUNTIME",
+        "oracle": "trusted offline ZIP verifier requiring independent SHA-256; malformed and forged archive negatives"
+      },
+      {
+        "id": "H5",
+        "scope": "TARGET_RUNTIME",
+        "oracle": "cold Node source-lock bootstrap, original answer receipt, no second A after retry"
+      },
+      {
+        "id": "H6",
+        "scope": "SOURCE",
+        "oracle": "canonical Project prompt negative DNS/forge-URL and single-upload checks"
+      },
+      {
+        "id": "H7",
+        "scope": "EXTERNAL",
+        "oracle": "real ChatGPT Project authentic artifact link, human one upload, actual rendering",
+        "state": "BLOCKED_EXTERNAL"
+      },
+      {
+        "id": "H8",
+        "scope": "EXTERNAL",
+        "oracle": "independent owner/reviewer verification of future writer additions",
+        "state": "BLOCKED_EXTERNAL"
+      }
+    ],
+    "global": "H1 AND H2 AND H3 AND H4 AND H5 AND H6 AND H7 AND H8",
+    "rollback": "Abandon prepr/session-handoff-candidate without changing main, live Project prompt or uploaded archives."
+  }
 }
