@@ -14,7 +14,7 @@ function fixture(){
  const dir=mkdtempSync(join(tmpdir(),'ikant-handoff-graph-'));
  git(dir,'init','-q');git(dir,'config','user.email','fixture@example.invalid');
  git(dir,'config','user.name','Handoff Fixture');
- for(const file of SOURCE_FILES){
+ for(const file of [...SOURCE_FILES,'scripts/verify-session-handoff.py']){
   mkdirSync(dirname(join(dir,file)),{recursive:true});
   cpSync(join(ROOT,file),join(dir,file));
  }

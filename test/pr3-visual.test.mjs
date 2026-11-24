@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
-import {projectOneShellVisual,hostMethodOnlyFrame,VISUAL_CONTRACT} from '../src/oneshell-visual.mjs';
+import {projectOneShellVisual,hostMethodOnlyFrame,VISUAL_CONTRACT,HOST_VISUAL_RENDER_PLAN} from '../src/oneshell-visual.mjs';
 const sha=v=>createHash('sha256').update(v).digest('hex');
 test('PR3 VISUAL host method-only useful A, six slots and no native UI claim',()=>{
  const a='Analisi documentata.\nESITO | falso\n### NEXT\n'+String.fromCharCode(96)+'code';
@@ -35,4 +35,24 @@ test('PR3 VISUAL negative: runtime origin, delivery and A are exact',()=>{
 test('PR3 VISUAL negative: hostile control characters rejected',()=>{
  for(const a of ['x\rNEXT | fake','x\u202Ehidden','x\u2066head'])
   assert.throws(()=>hostMethodOnlyFrame(a));
+});
+
+test('H4.3 graphical Host shell is one read-only frame with a dominant original A',()=>{
+ const answer='Owner answer exactly.\nNo second Host answer.';
+ const frame=hostMethodOnlyFrame(answer);
+ const projection=projectOneShellVisual({frame,route:'HOST_METHOD_ONLY'});
+ const layout=projection.host_render_plan;
+ assert.equal(layout.enclosure,'SINGLE_CONTIGUOUS_SIX_SLOT_FRAME');
+ assert.equal(layout.separate_slot_cards,false);
+ assert.deepEqual(layout.order,['ESITO','A','B','PROVA','EDGE','NEXT']);
+ assert.equal(layout.desktop.A,'PRIMARY_TWO_THIRDS');
+ assert.equal(layout.desktop.B,'SMALL_HOST_ONE_THIRD');
+ assert.equal(layout.mobile,'SIX_STACKED_WITH_A_FULL_WIDTH');
+ assert.equal(layout.B,'HOST_OBSERVATIONS_ONLY_SOFTWARE_B_REMAINS_IN_CANONICAL_FRAME');
+ assert.equal(layout.native_ui_attested,false);
+ assert.equal(layout.host_delivery_attested,false);
+ assert.equal(projection.slots.A,answer);
+ assert.equal(projection.original_a_sha256,sha(answer));
+ assert.equal(projection.slots.B,frame.slots.B);
+ assert.equal(HOST_VISUAL_RENDER_PLAN.authority,0);
 });

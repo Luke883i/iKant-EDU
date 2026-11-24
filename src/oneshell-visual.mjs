@@ -11,6 +11,21 @@ const fence=s=>{
  const f=mark.repeat(Math.max(3,0,...runs.map(n=>n+1)));
  return f+'text\n'+s+(s.endsWith('\n')?'':'\n')+f;
 };
+export const HOST_VISUAL_RENDER_PLAN=Object.freeze({
+ schema:'ikant-edu-host-layout-plan/1',authority:0,
+ renderer:'REAL_HOST_LAYOUT_IF_AVAILABLE_ELSE_MARKDOWN',
+ enclosure:'SINGLE_CONTIGUOUS_SIX_SLOT_FRAME',separate_slot_cards:false,
+ desktop:Object.freeze({A:'PRIMARY_TWO_THIRDS',B:'SMALL_HOST_ONE_THIRD'}),
+ mobile:'SIX_STACKED_WITH_A_FULL_WIDTH',
+ order:Object.freeze(['ESITO','A','B','PROVA','EDGE','NEXT']),
+ A:'ORIGINAL_OWNER_ANSWER_EXACT_OR_HOST_ONLY_DISCLOSURE',
+ B:'HOST_OBSERVATIONS_ONLY_SOFTWARE_B_REMAINS_IN_CANONICAL_FRAME',
+ original_software_B:'IMMUTABLE_MACHINE_RECEIPT_FIELD',
+ PROVA:'FULL_NO_CLAIM_OF_EXTERNAL_SIGNATURE',
+ EDGE:'FIRST_OPEN_AND_LEAF',NEXT:'ONE_SAFE_STEP',
+ appearance:'NEUTRAL_ACCESSIBLE_NO_FAKE_LOGO_OR_STATUS_BADGE',
+ native_ui_attested:false,host_delivery_attested:false,executable:false
+});
 export const VISUAL_CONTRACT=Object.freeze({
  schema:'ikant-edu-host-visual/1',authority:0,layout:'SINGLE_CONTIGUOUS_SIX_SLOT',
  focus:'A',a_weight:3,support_weight:1,mobile:'SIX_SLOTS_STACKED',
@@ -50,7 +65,8 @@ export function projectOneShellVisual({frame,route,originalAnswer=null}={}){
  return Object.freeze({...VISUAL_CONTRACT,route,machine_order:[...ONE_SHELL_KEYS],
    slots:Object.freeze(slots),
    slot_sha256:Object.freeze(Object.fromEntries(ONE_SHELL_KEYS.map(k=>[k,sha(slots[k])]))),
-   original_a_sha256:sha(slots.A),markdown_fallback_utf8:markdown,
+   original_a_sha256:sha(slots.A),host_render_plan:HOST_VISUAL_RENDER_PLAN,
+   markdown_fallback_utf8:markdown,
    markdown_sha256:sha(markdown)});
 }
 export function hostMethodOnlyFrame(answer,{edge='Il runtime locale non e stato eseguito in questa chat.',next='Proseguire con una risposta Host EDU onesta e utile.'}={}){
