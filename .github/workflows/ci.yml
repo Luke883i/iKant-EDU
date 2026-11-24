@@ -40,6 +40,10 @@ jobs:
         run: node --test --test-name-pattern='P0 independent stdio wire' test/p0-independent-wire.test.mjs
       - name: P0 independent real HTTP client
         run: node --test --test-name-pattern='P0 independent HTTP wire' test/p0-independent-wire.test.mjs
+      - name: PR3 local EDU and visual hostile controls
+        run: node --test test/pr3-visual.test.mjs test/pr3-session-chat.test.mjs test/pr3-contract.test.mjs
+      - name: PR3 bootstrap/readback and cross-process continuity
+        run: node --test test/pr3-bootstrap.test.mjs test/pr3-continuity.test.mjs
       - name: Full target-native test suite
         run: npm test
       - run: npm run falsify
