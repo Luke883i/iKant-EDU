@@ -74,8 +74,8 @@ function killed(mutator,name){
  }finally{rmSync(dir,{force:true,recursive:true});}
 }
 test('PR5 PHYSICAL forged Host A mutation is killed', {timeout:30000},()=>{
- killed(["ESITO:'NOT_RUN | HOST_ONLY | NO_VERIFIED_IKANT_ANSWER',A:''",
-   "ESITO:'NOT_RUN | HOST_ONLY | NO_VERIFIED_IKANT_ANSWER',A:'HOST_FORGED'"],'blank-A forged');
+ killed(["ESITO:(uncertain?'UNKNOWN | HOST_ONLY | NO_VERIFIED_IKANT_ANSWER':'NOT_RUN | HOST_ONLY | NO_VERIFIED_IKANT_ANSWER'),A:''",
+   "ESITO:(uncertain?'UNKNOWN | HOST_ONLY | NO_VERIFIED_IKANT_ANSWER':'NOT_RUN | HOST_ONLY | NO_VERIFIED_IKANT_ANSWER'),A:'HOST_FORGED'"],'blank-A forged');
 });
 test('PR5 PHYSICAL inverted owner dispatch mutation is killed', {timeout:30000},()=>{
  killed(["result=raw.status==='PASS_SCOPED'",
