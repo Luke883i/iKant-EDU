@@ -11,8 +11,12 @@ jobs:
         with:
           node-version: '22'
       - run: npm ci --ignore-scripts
-      - name: P0 owner/receipt preflight
-        run: node --test --test-name-pattern='P0 ' test/e2e.test.mjs
+      - name: P0 receipt origin
+        run: node --test --test-name-pattern='P0 receipt origin' test/e2e.test.mjs
+      - name: P0 rendering controls
+        run: node --test --test-name-pattern='P0 rendering' test/e2e.test.mjs
+      - name: P0 atomicity
+        run: node --test --test-name-pattern='P0 atomic turn' test/e2e.test.mjs
       - name: P0 existing OneShell regression
         run: node --test --test-name-pattern='ONESHELL' test/e2e.test.mjs
       - name: Full target-native test suite
