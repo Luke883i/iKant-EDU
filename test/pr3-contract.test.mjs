@@ -13,7 +13,7 @@ test('PR3 PROMPT: explicit session-chat local runner is not auto-activated by pr
  assert.ok(prompt.toLowerCase().includes(s.toLowerCase()),s);
  assert.match(prompt,/first message is already a substantive EDU turn/i);
  assert.match(prompt,/Never request `I ACCEPT`/);
- for(let i=1;i<=9;i++)assert.match(prompt,new RegExp('\*\*P'+i+'[^\n]*\*\*'));
+ for(let i=1;i<=9;i++)assert.ok(prompt.includes('**P'+i+' ·'), 'P'+i);
  assert.equal(doc.surface_contract.SESSION_CHAT_LOCAL_NODE.mcp,false);
  assert.equal(doc.surface_contract.LOCAL_MCP_SOFTWARE.implicit_chat_tool,false);
  assert.equal(doc.result_ceiling,'PASS_SCOPED_SOURCE_TARGET_NATIVE_UNTIL_EXTERNAL_WITNESSES');

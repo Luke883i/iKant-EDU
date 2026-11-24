@@ -19,7 +19,7 @@ test('PR3 VISUAL host method-only useful A, six slots and no native UI claim',()
 test('PR3 VISUAL negative: Host cannot masquerade as local runner or MCP',()=>{
  const f=hostMethodOnlyFrame('Risposta circoscritta.');
  assert.throws(()=>projectOneShellVisual({frame:f,route:'SESSION_CHAT_LOCAL_NODE',originalAnswer:f.slots.A}),/SOURCE_MISMATCH/);
- assert.throws(()=>projectOneShellVisual({frame:{...f,slots:{...f.slots,ESITO:'PASS_SCOPED'}},route:'HOST_METHOD_ONLY'}));
+ assert.throws(()=>projectOneShellVisual({frame:{...f,text:undefined,slots:{...f.slots,ESITO:'PASS_SCOPED'}},route:'HOST_METHOD_ONLY'}));
  assert.throws(()=>projectOneShellVisual({frame:{...f,receipt_class:'LOCAL_SOFTWARE_SELF_RECEIPT'},route:'HOST_METHOD_ONLY'}));
  assert.throws(()=>projectOneShellVisual({frame:{...f,text:f.text+'spoof'},route:'HOST_METHOD_ONLY'}),/MISMATCH/);
 });

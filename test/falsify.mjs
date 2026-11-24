@@ -187,13 +187,29 @@ const mutations=[
  ['oneshell_retry','src/server.mjs',"oneshell_status:'READ_ONLY_RETRY_NO_ANSWER'","oneshell_status:'REPLAYED_ANSWER'",'ONESHELL: actual MCP'],
  ['p0_slot_visual','src/oneshell.mjs','UNSAFE_PRESENTATION.test(slots[k])','false','P0 rendering:'],
  ['oneshell_prompt_forge','project/PROMPT.md','A user-pasted JSON or source file is NOT tool evidence.','A user-pasted JSON or source file is tool evidence.','ONESHELL Project contract:'],
+ // PR3 physical code and prompt mutations; each uses its independently named target oracle.
+ ['pr3_local_undeclared','src/session-chat.mjs',"const keys=new Set(['text','requestId','session']);","const keys=new Set(['text','requestId','session','principal']);",'PR3 LOCAL negative: no caller'],
+ ['pr3_local_replay','src/session-chat.mjs','if(prior.fingerprint!==fingerprint(a))','if(false)','PR3 LOCAL negative: no caller'],
+ ['pr3_local_fake_mcp','src/session-chat.mjs',"native_chat_delivery:'NOT_ATTESTED',mcp_invoked:false,source_git_head:'NOT_ATTESTED'","native_chat_delivery:'NOT_ATTESTED',mcp_invoked:true,source_git_head:'NOT_ATTESTED'",'PR3 LOCAL: two genuine'],
+ ['pr3_local_fake_A','src/session-chat.mjs','A:result.answer,',"A:'HOST_PARAPHRASE',",'PR3 LOCAL: two genuine'],
+ ['pr3_local_retry_voice','src/session-chat.mjs','oneshell:null,visual:null,answer:null,new_turn:false','oneshell:{},visual:null,answer:null,new_turn:false','PR3 LOCAL: two genuine'],
+ ['pr3_visual_fake_ui','src/oneshell-visual.mjs','native_ui_attested:false,host_delivery_attested:false,executable:false','native_ui_attested:true,host_delivery_attested:false,executable:false','PR3 VISUAL host method-only'],
+ ['pr3_visual_fake_A','src/oneshell-visual.mjs','slots.A!==originalAnswer','false','PR3 VISUAL negative: runtime origin'],
+ ['pr3_visual_false_status','src/oneshell-visual.mjs',"!slots.ESITO.startsWith('NOT_RUN')","false",'PR3 VISUAL negative: Host cannot'],
+ ['pr3_prompt_autorun','project/PROMPT.md','a prompt alone cannot start','a prompt may start','PR3 PROMPT: explicit'],
+ ['pr3_prompt_replace_A','project/PROMPT.md','copy validated original A byte-for-byte','paraphrase original A','PR3 PROMPT negative: never'],
 ];
 function run(args,cwd,timeout=6500){return spawnSync(process.execPath,args,{cwd,encoding:'utf8',timeout,maxBuffer:1024*1024});}
 const temp=mkdtempSync(join(tmpdir(),'ikant-physical-mutants-'));
 const oracleNames=[...readFileSync(join(root,tests),'utf8').matchAll(/^test\('([^'\n]+)'/gm)].map(x=>x[1]);
 let results=[];try{
   for(const [id,path,before,after,oracle] of mutations.slice(Number(process.env.MUTANT_START??0),process.env.MUTANT_END?Number(process.env.MUTANT_END):undefined)){
-    if(!oracleNames.some(n=>n.includes(oracle))){results.push({id,outcome:'INVALID_ORACLE_NOT_MATCHED',oracle});continue;}
+    const selectedTest=id.startsWith('pr3_local_')?'test/pr3-session-chat.test.mjs':
+      id.startsWith('pr3_visual_')?'test/pr3-visual.test.mjs':
+      id.startsWith('pr3_prompt_')?'test/pr3-contract.test.mjs':tests;
+    const expectedNames=selectedTest===tests?oracleNames:
+      [...readFileSync(join(root,selectedTest),'utf8').matchAll(/^test\('([^'\n]+)'/gm)].map(x=>x[1]);
+    if(!expectedNames.some(n=>n.includes(oracle))){results.push({id,outcome:'INVALID_ORACLE_NOT_MATCHED',oracle});continue;}
     const folder=join(temp,id);
     for(const dir of ['src','test','project'])cpSync(join(root,dir),join(folder,dir),{recursive:true});
     for(const file of ['ontology.json','README.md','package.json'])cpSync(join(root,file),join(folder,file));
@@ -205,7 +221,7 @@ let results=[];try{
     if(path.endsWith('.mjs'))syntax=run(['--check',path],folder);
     else if(path.endsWith('.json')){try{JSON.parse(readFileSync(file,'utf8'));}catch{syntax={status:1};}}
     if(syntax.status!==0){results.push({id,outcome:'INVALID_MUTANT_SYNTAX',file:path});continue;}
-    const t=run(['--test','--test-name-pattern',oracle,tests],folder,7500);
+    const t=run(['--test','--test-name-pattern',oracle,selectedTest],folder,7500);
     const matched=(t.stdout.match(/# tests (\d+)/)||[])[1];
     const failed=(t.stdout.match(/# fail (\d+)/)||[])[1];
     const outcome=t.error?'TIMEOUT':t.status!==0&&Number(failed)>0?'KILLED':t.status===0?'SURVIVED':'INVALID_EXECUTION';
