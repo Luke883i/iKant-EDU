@@ -203,7 +203,7 @@ test('STATE: provider explicitly injected by runtime and not inferred from text'
 });
 test('STATE: feedback is bound to prior turn, calibration is caller-attested',async()=>{
   await assert.rejects(turn('nuovo',fresh(),{feedback:{correct:true}}),/prior turn/);
-  let a=await turn('Primo turno');let b=await turn('Secondo turno',a.state,{feedback:{correct:false}});
+  let a=await turn('Primo turno');let b=await turn('Secondo turno',a.state,{feedback:{correct:false,turn:a.result.turn}});
   assert.equal(b.state.calibration.total,1);assert.ok(b.state.self.prediction_error>0);
 });
 test('STATE: invalid text, source and scope fail without side effects',async()=>{
@@ -657,11 +657,11 @@ test('FRONTIER: emergence reply distinguishes local interaction and independent 
 });
 test('METACOGNITION: caller-rated error causes a bounded temporary VERIFY transition',async()=>{
   const first=await turn('Spiega un concetto semplice');
-  const revised=await cognitiveTurn({text:'Spiega una seconda nozione',state:first.state,feedback:{correct:false}});
+  const revised=await cognitiveTurn({text:'Spiega una seconda nozione',state:first.state,feedback:{correct:false,turn:first.result.turn}});
   assert.equal(revised.state.calibration.total,1);
   assert.ok(revised.state.self.prediction_error>.42);
   assert.equal(revised.result.plan.mode,'VERIFY');
-  const lesion=await cognitiveTurn({text:'Spiega una seconda nozione',state:first.state,feedback:{correct:false},ablateReticulum:true});
+  const lesion=await cognitiveTurn({text:'Spiega una seconda nozione',state:first.state,feedback:{correct:false,turn:first.result.turn},ablateReticulum:true});
   assert.equal(lesion.result.plan.mode,'ANSWER');
   const next=await cognitiveTurn({text:'Spiega una terza nozione',state:revised.state});
   assert.ok(next.state.self.prediction_error<revised.state.self.prediction_error);
@@ -671,7 +671,7 @@ test('METACOGNITION: caller-rated error causes a bounded temporary VERIFY transi
 });
 test('METACOGNITION negative: correct feedback does not create false evidence or forced verification',async()=>{
   const first=await turn('Spiega un concetto semplice');
-  const revised=await cognitiveTurn({text:'Spiega una seconda nozione',state:first.state,feedback:{correct:true}});
+  const revised=await cognitiveTurn({text:'Spiega una seconda nozione',state:first.state,feedback:{correct:true,turn:first.result.turn}});
   assert.equal(revised.result.plan.mode,'ANSWER');
   assert.equal(revised.result.evidence.source_distinct_total,0);
 });
@@ -766,7 +766,7 @@ test('INTEGRATION: temporal staleness is consumed by the same executive gate',as
 });
 test('INTEGRATION: feedback influences both selection and caller-calibration, never creates evidence',async()=>{
   let s=(await turn('Quale approccio educativo?')).state;
-  const r=await turn('Spiegami una nuova opzione',s,{feedback:{correct:false}});
+  const r=await turn('Spiegami una nuova opzione',s,{feedback:{correct:false,turn:s.turns}});
   assert.equal(r.result.integration.priority,'RECHECK_AFTER_REPORTED_ERROR');
   assert.equal(r.result.plan.mode,'VERIFY');
   assert.ok(r.state.last.estimated_confidence < .55);
@@ -858,8 +858,8 @@ test('INTEGRATION receipt content: schema-valid drift cannot match original dige
 });
 test('INTEGRATION feedback calibration: caller-rated error lowers next uncertainty estimate beyond attention gate alone',async()=>{
   const start=await turn('Quale opzione di studio?');
-  const a=await turn('Spiegami la scelta',start.state,{feedback:{correct:false}});
-  const b=await turn('Spiegami la scelta',start.state,{feedback:{correct:true}});
+  const a=await turn('Spiegami la scelta',start.state,{feedback:{correct:false,turn:start.result.turn}});
+  const b=await turn('Spiegami la scelta',start.state,{feedback:{correct:true,turn:start.result.turn}});
   assert.ok(a.state.last.estimated_confidence<.43);
   assert.ok(a.state.last.estimated_confidence<b.state.last.estimated_confidence);
   assert.equal(a.result.evidence.verified_external,0);
@@ -958,7 +958,7 @@ test('R8 PROCEDURAL negative: misbound feedback and forged procedural state reje
 test('R8 PROCEDURAL privacy: forgetting resets numerical adaptation derived from the conversation',async()=>{
   let a=recordMemory(fresh(),{id:'episode1',text:'contesto privato'}).state;
   const x=await turn('Spiegami il mio piano',a);
-  const y=await turn('Spiegami il mio piano',x.state,{feedback:{correct:false}});
+  const y=await turn('Spiegami il mio piano',x.state,{feedback:{correct:false,turn:x.result.turn}});
   assert.equal(y.state.procedural.feedback_count,1);
   const z=forgetMemory(y.state,'episode1');
   assert.equal(z.state.procedural.feedback_count,0);
@@ -1208,8 +1208,8 @@ test('R9 MCP: checkpoint replan preview is available without a schedule or write
 });
 test('R9 PROCEDURAL: a negative feedback adapts the relevant concept, not every domain',async()=>{
   let s=fresh();let r=await turn('Devo scegliere il prezzo e il budget?',s);s=r.state;
-  r=await turn('Devo scegliere il prezzo e il budget?',s,{feedback:{correct:false}});s=r.state;
-  r=await turn('Devo scegliere il prezzo e il budget?',s,{feedback:{correct:false}});s=r.state;
+  r=await turn('Devo scegliere il prezzo e il budget?',s,{feedback:{correct:false,turn:s.turns}});s=r.state;
+  r=await turn('Devo scegliere il prezzo e il budget?',s,{feedback:{correct:false,turn:s.turns}});s=r.state;
   assert.equal(r.result.faculties.procedural.caution,true);
   assert.ok(s.procedural.context_losses['DECIDE:COST']>=1.5);
   const other=await turn('Devo scegliere il percorso?',s);
@@ -1393,7 +1393,7 @@ test('HARDEN HTTP operator positive: media/feedback capabilities propagate witho
     if(!server.listening)await new Promise(resolve=>server.once('listening',resolve));const port=server.address().port;
     const first=await wirePost(port,token,tool(1,'ikant_turn',{text:'Osserva il segnale',media:pngR8(0),shareMedia:true}));
     assert.equal(first.status,200);assert.equal(first.body.result.structuredContent.provider_executed,true);
-    const second=await wirePost(port,token,tool(2,'ikant_turn',{text:'Verifica un errore',feedback:{correct:false}}));
+    const second=await wirePost(port,token,tool(2,'ikant_turn',{text:'Verifica un errore',feedback:{correct:false,turn:1}}));
     assert.equal(second.status,200);assert.equal(second.body.result.structuredContent.mode,'EDU');
     assert.equal(second.body.result.structuredContent.permissions.material_action,false);
     assert.equal(invoked,2);

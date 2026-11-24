@@ -1,0 +1,182 @@
+{
+  "schema": "ikant-edu-s2-cognitive-integration-dod/1",
+  "revision": 1,
+  "status": "CANDIDATE_NOT_RELEASED",
+  "root": "AND",
+  "base_repo": "Luke883i/iKant-EDU",
+  "base_branch": "main",
+  "base_head": "5fdb3aa7517235d5c970a9e387a71c13abe3c7d1",
+  "base_tree": "2bccb7c74e4d913b08540c9dc2d1177e64092d4d",
+  "abstract_dod": "One existing iKant-EDU Node core correctly binds human/software/mixed/general subjects, attributes error feedback to one prior turn without certifying its truth, and measures actual same-state cognitive cooperation, retaining one writer, previous product guarantees, falsifiable provenance and no independent agent or external authority.",
+  "principle": "Un solo iKant-EDU, un solo core, una sola autorita di scrittura; molte facolta cognitive coordinate, misurate e falsificabili.",
+  "writers": 1,
+  "new_owners": 0,
+  "new_gold": 0,
+  "a0": {
+    "actors": [
+      "HUMAN",
+      "IKANT_NODE_CORE",
+      "EXISTING_STORE",
+      "HOST_TRANSPORT",
+      "EXTERNAL_REVIEWER"
+    ],
+    "behavior": "A bounded real turn with correct subject answer, explicit prior-turn feedback, same-state causal profile.",
+    "state": "No additional persistent owner; existing principal/session and ledger only.",
+    "ux": "A is exact runtime answer; diagnostics remain read only and separate from Host claims.",
+    "exclusions": [
+      "NEW_OWNER",
+      "SECOND_WRITER",
+      "SECOND_CORE",
+      "FAKE_CHATGPT_HOOK",
+      "SELF_CERTIFIED_CONTROL",
+      "CONSCIOUSNESS_CLAIM",
+      "JUNG_TRUTH_OR_AUTHORITY"
+    ],
+    "effects": "Improved subject answer and explicit provenance bound to the same state; bounded local counterfactuals. No world effect attested.",
+    "acceptance": "AND of SOURCE, TARGET_RUNTIME, EXTERNAL leaves on one authentic candidate SHA."
+  },
+  "leaves": [
+    {
+      "id": "S2_SRC_01",
+      "kind": "SOURCE",
+      "oracle": "S2 root contract",
+      "falsifier": "Expect rejection if drop a necessary AND leaf.",
+      "rollback": "revert contract commit"
+    },
+    {
+      "id": "S2_SRC_02",
+      "kind": "SOURCE",
+      "oracle": "S2 single owner",
+      "falsifier": "Expect rejection if introduce second cognitive owner or writer.",
+      "rollback": "revert conflicting owner change"
+    },
+    {
+      "id": "S2_SRC_03",
+      "kind": "SOURCE",
+      "oracle": "S2 legacy compatibility",
+      "falsifier": "Expect rejection if remove existing iKant-only A, 17 Gold or permission guard.",
+      "rollback": "revert incompatible behavior change"
+    },
+    {
+      "id": "S2_RUN_01",
+      "kind": "TARGET_RUNTIME",
+      "oracle": "S2 subject bounded routing",
+      "falsifier": "Expect rejection if misroute HUMAN/MIXED or accept quote as software query.",
+      "rollback": "revert subject classifier update"
+    },
+    {
+      "id": "S2_RUN_02",
+      "kind": "TARGET_RUNTIME",
+      "oracle": "S2 subject real answer",
+      "falsifier": "Expect rejection if generate iKant self identity for human ontology question.",
+      "rollback": "revert subject response routing"
+    },
+    {
+      "id": "S2_RUN_03",
+      "kind": "TARGET_RUNTIME",
+      "oracle": "S2 feedback prior turn",
+      "falsifier": "Expect rejection if accept omitted/stale/replayed target turn.",
+      "rollback": "revert binding enforcement"
+    },
+    {
+      "id": "S2_RUN_04",
+      "kind": "TARGET_RUNTIME",
+      "oracle": "S2 feedback request identity",
+      "falsifier": "Expect rejection if accept wrong request ID for a prior ID-bound turn.",
+      "rollback": "revert request binding"
+    },
+    {
+      "id": "S2_RUN_05",
+      "kind": "TARGET_RUNTIME",
+      "oracle": "S2 feedback changes later policy",
+      "falsifier": "Expect rejection if error feedback no longer affects later policy or creates evidence.",
+      "rollback": "revert procedural coupling"
+    },
+    {
+      "id": "S2_RUN_06",
+      "kind": "TARGET_RUNTIME",
+      "oracle": "S2 causal integration",
+      "falsifier": "Expect rejection if masked interaction disappears or false CONTROL reported.",
+      "rollback": "revert central-coherence projection"
+    },
+    {
+      "id": "S2_RUN_07",
+      "kind": "TARGET_RUNTIME",
+      "oracle": "S2 receipt tampering",
+      "falsifier": "Expect rejection if accept altered subject feedback or central digest.",
+      "rollback": "revert receipt extensions"
+    },
+    {
+      "id": "S2_RUN_08",
+      "kind": "TARGET_RUNTIME",
+      "oracle": "S2 MCP actual consumer",
+      "falsifier": "Expect rejection if MCP result bypasses original core or reports native Host.",
+      "rollback": "revert MCP-facing changes"
+    },
+    {
+      "id": "S2_RUN_09",
+      "kind": "TARGET_RUNTIME",
+      "oracle": "S2 source evidence and authority",
+      "falsifier": "Expect rejection if repetition or feedback increases independent world evidence.",
+      "rollback": "revert evidence-modifying change"
+    },
+    {
+      "id": "S2_EXT_01",
+      "kind": "EXTERNAL",
+      "oracle": "S2 GitHub CI candidate",
+      "falsifier": "Expect rejection if candidate SHA is not checked by target CI.",
+      "rollback": "stop PR acceptance; fix CI on same SHA"
+    }
+  ],
+  "dependencies": {
+    "S2_RUN_02": [
+      "S2_RUN_01"
+    ],
+    "S2_RUN_05": [
+      "S2_RUN_03",
+      "S2_RUN_04"
+    ],
+    "S2_RUN_07": [
+      "S2_RUN_06",
+      "S2_RUN_04"
+    ],
+    "S2_RUN_08": [
+      "S2_RUN_02",
+      "S2_RUN_07"
+    ],
+    "S2_EXT_01": [
+      "S2_SRC_01",
+      "S2_SRC_02",
+      "S2_SRC_03",
+      "S2_RUN_01",
+      "S2_RUN_02",
+      "S2_RUN_03",
+      "S2_RUN_04",
+      "S2_RUN_05",
+      "S2_RUN_06",
+      "S2_RUN_07",
+      "S2_RUN_08",
+      "S2_RUN_09"
+    ]
+  },
+  "ci_gate": "PENDING_GITHUB_ACTIONS_ON_PR_SHA",
+  "verification": "GitHub CI is external. Self-receipts, developer tests and simulated Host traces do not attest native ChatGPT dispatch.",
+  "legacy_sources": {
+    "iKant_EDU": [
+      "C130",
+      "C132",
+      "C134",
+      "C135",
+      "C139",
+      "C124"
+    ],
+    "ikant": [
+      "crc.py",
+      "self_counterfactual.py",
+      "epistemic_revision_reduce.py",
+      "calibration.py"
+    ]
+  },
+  "roadmap_after": "S3 predictive engineering self-model only after S2 SOURCE/TARGET_RUNTIME pass; any EXTERNAL failure is a blocker, not an extra cognition owner.",
+  "minimization": "Reuse existing src/core.mjs cognitiveTurn, integrateCognitiveFrame, evaluateCausalLesion, and src/store.mjs StateVault, with no new Gold/agent/writer."
+}
