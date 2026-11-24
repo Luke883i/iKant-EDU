@@ -58,27 +58,28 @@ function accepted(r){
  assert.equal(r.rows[3].status,'NO_VERIFIED_OWNER_ANSWER');
  assert.equal(r.rows[3].oneshell.slots.A,'');
 }
-test('PR5 PHYSICAL: baseline genuine Node passes and two independently materialized code mutants are killed', {timeout:55000},()=>{
- const mutations=[
-  ['blank-A forged', "ESITO:'NOT_RUN | HOST_ONLY | NO_VERIFIED_IKANT_ANSWER',A:''",
-   "ESITO:'NOT_RUN | HOST_ONLY | NO_VERIFIED_IKANT_ANSWER',A:'HOST_FORGED'"],
-  ['owner dispatch inverted', "result=raw.status==='PASS_SCOPED'",
-   "result=raw.status==='ALREADY_APPLIED'"]
- ];
- const dirs=[];
+test('PR5 PHYSICAL baseline genuine Node passes owner protocol', {timeout:30000},()=>{
+ const dir=specimen();
+ try{accepted(run(dir));}finally{rmSync(dir,{force:true,recursive:true});}
+});
+function killed(mutator,name){
+ const dir=specimen(mutator);
  try{
-  const base=specimen();dirs.push(base);
-  accepted(run(base));
-  for(const [name,before,after] of mutations){
-   const dir=specimen([before,after]);dirs.push(dir);
-   const result=run(dir);
-   const rejected=result.status!==0 || result.rows.length!==4 ||
-      result.rows[1]?.status!=='PASS_SCOPED'||
-      result.rows[2]?.owner_status!=='ALREADY_APPLIED'||
-      result.rows[2]?.oneshell?.slots?.A!=='';
-   assert.ok(rejected,'SURVIVING_MUTANT: '+name);
-  }
- }finally{for(const dir of dirs)rmSync(dir,{force:true,recursive:true});}
+  const result=run(dir);
+  const rejected=result.status!==0 || result.rows.length!==4 ||
+    result.rows[1]?.status!=='PASS_SCOPED'||
+    result.rows[2]?.owner_status!=='ALREADY_APPLIED'||
+    result.rows[2]?.oneshell?.slots?.A!=='';
+  assert.ok(rejected,'SURVIVING_MUTANT: '+name);
+ }finally{rmSync(dir,{force:true,recursive:true});}
+}
+test('PR5 PHYSICAL forged Host A mutation is killed', {timeout:30000},()=>{
+ killed(["ESITO:'NOT_RUN | HOST_ONLY | NO_VERIFIED_IKANT_ANSWER',A:''",
+   "ESITO:'NOT_RUN | HOST_ONLY | NO_VERIFIED_IKANT_ANSWER',A:'HOST_FORGED'"],'blank-A forged');
+});
+test('PR5 PHYSICAL inverted owner dispatch mutation is killed', {timeout:30000},()=>{
+ killed(["result=raw.status==='PASS_SCOPED'",
+   "result=raw.status==='ALREADY_APPLIED'"],'owner dispatch inverted');
 });
 
 test('F3 physical post-commit metadata corruption exposes committed-undelivered state, not no-write', {timeout:45000},()=>{
