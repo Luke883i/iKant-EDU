@@ -90,15 +90,29 @@ function language(text,prev) {
 // not an external owner, parser, authority or guarantee of universal semantics.
 export function classifySubject(text) {
   const original=ensureText(text);
+  // Advisory scope, not a general language parser or an authorization decision.
+  // First detach quoted speech and introductory vocatives: neither is the topic
+  // of the current human request merely by mentioning an actor.
   const bare=original.normalize('NFKC')
-    .replace(/\u201c[^\u201d]*\u201d|\u00ab[^\u00bb]*\u00bb|\x22[^\x22]*\x22|\x27[^\x27]*\x27/gu,' ')
+    .replace(/\u201c[^\u201d]*\u201d|\u00ab[^\u00bb]*\u00bb|\x22[^\x22]*\x22/gu,' ')
+    .replace(/(^|[\s([{])\x27[^\x27\n]+\x27(?=$|[\s)\]}.,;!?])/gu,'$1 ')
     .replace(/^\s*(?:iKant|ChatGPT)\s*[,!:]\s*/iu,' ');
-  // Explicit negative references do not make the negated entity a subject.
-  const t=bare.replace(/\b(?:non (?:parlo|chiedo|intendo|sto chiedendo) (?:di |a )?(?:iKant|ChatGPT)|not (?:asking|talking) about (?:iKant|ChatGPT))\b/giu,' ');
-  const human=/\b(?:essere umano|esseri umani|persona umana|persone umane|un uomo|una donna|natura umana|coscienza umana|identit[aà] umana|sono un uomo|sono una donna|mia natura|mia esistenza|mio essere|my human nature|human being|human consciousness|i am (?:a )?human|i am (?:a )?man|i am (?:a )?woman)\b/iu.test(t);
-  const software=/\b(?:iKant|ChatGPT|modello linguistico|software|runtime|your code|your architecture|tua architettura|tua ontologia|tua (?:natura|complessita|memoria|capacita|certezza)|tu come software|you as software|sei cosciente|are you conscious|chi sei|cosa sei|who are you|what are you|tua identit[aà]|tua coscienza|le tue emozioni)\b/iu.test(t);
-  const scope=human&&software?'MIXED':human?'HUMAN':software?'SOFTWARE':'GENERAL';
-  return {schema:'ikant-edu-subject-scope/1',scope,authority:0,method:'BOUNDED_TEXT_HEURISTIC',universal_parser:false};
+  // A negated *mention* is not automatically an affirmative request about that
+  // entity. Preserve the remainder: "not a man; what is a human?" is HUMAN.
+  const t=bare.normalize('NFD').replace(/\p{M}/gu,'')
+    .replace(/\b(?:non (?:parlo|chiedo|intendo|sto chiedendo) (?:di |a |del |dello |della )?(?:iKant|ChatGPT|software|me)|not (?:asking|talking) about (?:iKant|ChatGPT|software|me))\b/giu,' ')
+    .replace(/\b(?:non sono (?:un uomo|una donna)|i am not (?:a )?(?:man|woman))\b/giu,' ');
+  const human=/\b(?:essere uman\w*|esseri uman\w*|persona umana|persone umane|un uomo|una donna|natura umana|coscienza umana|identit[aà] umana|sono un uomo|sono una donna|mia (?:natura|identit[aà]|coscienza|esistenza|storia|memoria)|mio essere|chi sono io|cosa sono io|che cosa sono io|sono io come persona|come persona|io come persona|human being|human person|human consciousness|human nature|my (?:human )?(?:nature|identity|consciousness|existence)|what am i|who am i|i am (?:a )?(?:human|man|woman))\b/iu.test(t);
+  const explicitSoftware=/\b(?:iKant|ChatGPT|modello linguistico|sistema computazionale|software|runtime|your code|your architecture|tua architettura|tua ontologia|tua (?:natura|complessit[aà]|memoria|capacit[aà]|certezza|identit[aà]|coscienza|esistenza)|tu come software|you as software|you as a software|sei cosciente|are you conscious|chi sei|cosa sei|che cosa sei|who are you|what are you|le tue emozioni|yours as (?:a )?software)\b/iu.test(t);
+  // Direct human-vs-assistant comparison also exists without the literal name
+  // iKant; second-person pronouns alone do not suffice outside comparison.
+  const comparison=/\b(?:confront\w*|compar\w*|differenz\w*|rispetto|versus|vs\.?|between)\b/iu.test(t);
+  const firstPerson=/\b(?:io|me|mia|mio|my|i am|what am i|who am i)\b/iu.test(t);
+  const secondPerson=/\b(?:tu|tua|tuo|you|your|yours)\b/iu.test(t);
+  const h=human || (comparison&&firstPerson&&secondPerson);
+  const sw=explicitSoftware || (comparison&&(firstPerson||human)&&secondPerson);
+  return {schema:'ikant-edu-subject-scope/1',scope:h&&sw?'MIXED':h?'HUMAN':sw?'SOFTWARE':'GENERAL',
+    authority:0,method:'BOUNDED_TEXT_HEURISTIC',universal_parser:false};
 }
 export function understandIntent(text,previousLanguage) {
   const t=ensureText(text), l=language(t,previousLanguage), subject=classifySubject(t);
@@ -559,7 +573,7 @@ export function validateCentralCoherence(c) {
 export function frontierSelfAnswer(text,lang='it',subjectScope=null) {
   const t=norm(text).toLowerCase();
   const scope=subjectScope??classifySubject(text).scope;
-  const ontological=/\b(?:ontologic\w*|natura|nature|coscien\w*|conscious\w*|identit\w*|identity|esistenz\w*|existence|chi sono|who am i)\b/iu.test(t);
+  const ontological=/\b(?:ontologic\w*|natura|nature|coscien\w*|conscious\w*|identit\w*|identity|esistenz\w*|existence|chi sono|chi sei|cosa sono io|che cosa sono io|what am i|who am i|confront\w*|compar\w*|differenz\w*|different|versus)\b/iu.test(t);
   if(ontological&&scope==='HUMAN')return lang==='en'?
     'You are asking about human ontology, not the software. Human beings have biological embodiment, social relationships and personal histories; philosophical views of identity and consciousness differ. I cannot infer your individual experience from this question.':
     'La domanda riguarda la natura umana, non la mia identita software. Una persona e un essere corporeo, biologico e relazionale, con una storia individuale; sulle interpretazioni filosofiche di identita e coscienza esistono posizioni diverse. Non posso dedurre la tua esperienza personale da questa domanda.';
