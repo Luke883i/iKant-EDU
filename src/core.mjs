@@ -474,6 +474,72 @@ export function labCausalComparison(state,question,scoreFn){
   if(!Number.isFinite(a)||!Number.isFinite(b))throw new TypeError('invalid metric');
   return {actual:a,lesion:b,advantage:a-b,level:'LAB_COMPARISON_ONLY',real_world_control:'NOT_ATTESTED',identity:'FUNCTIONAL_NOT_PHENOMENAL'};
 }
+// Read-only same-state causal observability of the ONE existing integration/decision core.
+// Never a second planner, writer, agent, metaphysical self, evidence source or execution authority.
+export function evaluateCentralCoherence(input,actual,opts={}) {
+  if(!input?.state || !input?.intent || !input?.psyche || !actual || typeof actual.mode!=='string')
+    throw new TypeError('central coherence needs a real same-state core plan');
+  const flags=opts.ablateFaculties??{};
+  const axes=[
+    ['SOCIAL','social'],['PLANNING','planning'],['SEMANTIC','semantic'],
+    ['LEARNING','learning'],['RELATIONS','relations'],['GRAPH','graph'],['RETICULUM','reticulum']
+  ];
+  const contrasts=axes.map(([id,flag])=>{
+    const preablated=flag==='reticulum'?opts.ablateReticulum===true:
+      flag==='graph'?opts.ablateGraph===true:flags[flag]===true;
+    const ablateFaculties=flag==='graph'||flag==='reticulum'?flags:{...flags,[flag]:true};
+    const lesion=preablated?actual:evaluateCausalLesion(input,{
+      ablateReticulum:opts.ablateReticulum===true||flag==='reticulum',
+      ablateGraph:opts.ablateGraph===true||flag==='graph',ablateFaculties});
+    return {facet:id,baseline_mode:actual.mode,lesion_mode:lesion.mode,
+      decision_changed:!preablated&&actual.mode!==lesion.mode,already_ablated:preablated};
+  });
+  // 2x2 reveals effects masked by decision precedence. A programmed priority
+  // interaction is NOT automatically emergent intelligence or beneficial control.
+  const pairAvailable=flags.social!==true&&flags.planning!==true;
+  const planningOnly=contrasts.find(x=>x.facet==='PLANNING');
+  const joint=pairAvailable?evaluateCausalLesion(input,{
+    ablateReticulum:opts.ablateReticulum===true,
+    ablateGraph:opts.ablateGraph===true,
+    ablateFaculties:{...flags,social:true,planning:true}}):null;
+  const conditionalSocial=pairAvailable&&planningOnly.lesion_mode!==joint.mode;
+  return {
+    schema:'ikant-edu-central-coherence/1',authority:0,
+    core:'src/core.mjs#evaluateCausalLesion',single_state:true,
+    baseline_mode:actual.mode,contrasts,
+    two_by_two_social_planning:{status:pairAvailable?'OBSERVED_LOCAL_MODES':'NOT_TESTED_PREABLATED',
+      planning_only_mode:pairAvailable?planningOnly.lesion_mode:null,
+      both_ablated_mode:pairAvailable?joint.mode:null,
+      conditional_social_effect:pairAvailable?conditionalSocial:null},
+    source:'SAME_STATE_PURE_SOFTWARE_ABLATION', independent_world_evidence:false,
+    control_effect:'UNAVAILABLE',consciousness_claim:false,
+    full_gold_coverage:false,source_or_host_attestation:'NOT_ATTESTED',
+    interpretation:'DECISION_MODE_CONTRASTS_NOT_EMERGENT_OR_PHENOMENAL_EFFICACY'
+  };
+}
+export function validateCentralCoherence(c) {
+  try {
+    if(!c || c.schema!=='ikant-edu-central-coherence/1'||c.authority!==0||
+      c.core!=='src/core.mjs#evaluateCausalLesion'||c.single_state!==true||
+      c.source!=='SAME_STATE_PURE_SOFTWARE_ABLATION'||c.independent_world_evidence!==false||
+      c.control_effect!=='UNAVAILABLE'||c.consciousness_claim!==false||
+      c.full_gold_coverage!==false||c.source_or_host_attestation!=='NOT_ATTESTED'||
+      c.interpretation!=='DECISION_MODE_CONTRASTS_NOT_EMERGENT_OR_PHENOMENAL_EFFICACY'||
+      typeof c.baseline_mode!=='string'||!Array.isArray(c.contrasts)||c.contrasts.length!==7)return false;
+    const names=['SOCIAL','PLANNING','SEMANTIC','LEARNING','RELATIONS','GRAPH','RETICULUM'];
+    if(c.contrasts.some((x,i)=>x.facet!==names[i]||x.baseline_mode!==c.baseline_mode||
+      typeof x.lesion_mode!=='string'||typeof x.decision_changed!=='boolean'||
+      typeof x.already_ablated!=='boolean'||
+      x.decision_changed!==(x.lesion_mode!==c.baseline_mode&&!x.already_ablated)))return false;
+    const x=c.two_by_two_social_planning;
+    if(!x||!['OBSERVED_LOCAL_MODES','NOT_TESTED_PREABLATED'].includes(x.status))return false;
+    if(x.status==='OBSERVED_LOCAL_MODES')return typeof x.both_ablated_mode==='string'&&
+      typeof x.planning_only_mode==='string'&&
+      x.planning_only_mode===c.contrasts[1].lesion_mode&&
+      x.conditional_social_effect===(x.planning_only_mode!==x.both_ablated_mode);
+    return x.planning_only_mode===null&&x.both_ablated_mode===null&&x.conditional_social_effect===null;
+  } catch{return false;}
+}
 // Self-description uses the constitution and actually available local evidence.
 // This is a bounded public answer, not a phenomenological or provider oracle.
 export function frontierSelfAnswer(text,lang='it') {
@@ -614,6 +680,8 @@ export async function cognitiveTurn({text,state=null,principal='local',session='
   const claims={...claimSummary(next),stale:assessFreshness(next,now).length};
   const input={state:next,intent,psyche,now,perception};
   const control=evaluateCausalLesion(input,{ablateReticulum,ablateFaculties});
+  const centralCoherence=evaluateCentralCoherence(input,control,{ablateReticulum,ablateFaculties});
+  if(!validateCentralCoherence(centralCoherence))throw new Error('CENTRAL_COHERENCE_INVALID');
   const plan={...control,decomposition:decomposeIntent(intent),counterfactual:counterfactual(input,control)};
   // The lesion is computed before reporting the decision-level consumer effect.
   plan.integration={...plan.integration,decision_effect:plan.counterfactual.level,
@@ -657,14 +725,14 @@ export async function cognitiveTurn({text,state=null,principal='local',session='
   }
   validateState(next,principal,session);
   const receipt={schema:'ikant-edu-local-turn-receipt/1',evidence_class:'LOCAL_SOFTWARE_SELF_RECEIPT',
-    scope:next.scope,seq:next.seq,turn:next.turns,request_id:requestId,integration_sha256:sha(stable(plan.integration)),
+    scope:next.scope,seq:next.seq,turn:next.turns,request_id:requestId,integration_sha256:sha(stable(plan.integration)),central_coherence_sha256:sha(stable(centralCoherence)),
     request_sha256:sha(msg),media_sha256:perception.sha256??null,answer_sha256:sha(response),state_sha256:sha(stable(next)),
     constitution_sha256:CONSTITUTION_SHA256,provider_invoked:provider_used,
     durable_write:'NOT_ATTESTED_BY_CORE',native_chat_delivery:'NOT_ATTESTED',external_truth:'NOT_ATTESTED'};
   return {state:next,result:{schema:'ikant-edu-turn/1',identity:'iKant',mode:'EDU',first_message_is_turn:true,turn:next.turns,request_id:requestId,answer:response,
     method:provider_used?'INJECTED_PROVIDER':directBoundaryAnswer?'LOCAL_CONSTITUTION_BOUND_ANSWER':'LOCAL_BOUNDED_FALLBACK',provider_executed:provider_used,provider_memory_shared:provider_used&&shareMemoryWithProvider===true,
     evidence:claims,psyche:{style:relationalStyle(psyche),valence:psyche.valence,arousal:psyche.arousal},intent:{kind:intent.kind,language:intent.language,interpretation:intent.interpretation,authoritative:false},
-    plan,integration:plan.integration,faculties:plan.integration.faculties,
+    plan,integration:plan.integration,faculties:plan.integration.faculties,central_coherence:centralCoherence,
     world:{body:next.self.body,phenomenology:'UNKNOWN',sensor_receipt:perception.sensor_receipt},
     memory:{retrieved:attention.length,persisted_by_core:false,opt_in_requested:remember===true},
     epistemic_limits:['No external source verified by this operation','No native actor or world outcome attested','No hidden reasoning exposed'],
@@ -675,12 +743,13 @@ export async function cognitiveTurn({text,state=null,principal='local',session='
 export function verifyLocalTurnReceipt({state,result,text,media=null,principal='local',session='default'}) {
   validateState(state,principal,session);
   const r=result?.receipt;
-  if (!validateCognitiveIntegration(result?.integration))return false;
+  if (!validateCognitiveIntegration(result?.integration) || !validateCentralCoherence(result?.central_coherence))return false;
   if (!r || r.schema!=='ikant-edu-local-turn-receipt/1' || r.evidence_class!=='LOCAL_SOFTWARE_SELF_RECEIPT') return false;
   return r.scope===state.scope && r.seq===state.seq && r.turn===state.turns && r.turn===result.turn &&
     r.request_id===result.request_id && r.request_sha256===sha(ensureText(text)) && r.media_sha256===(media?perceiveMedia(media).sha256:null) &&
     r.answer_sha256===sha(result.answer) && r.state_sha256===sha(stable(state)) &&
-    r.integration_sha256===sha(stable(result.integration)) && stable(result.plan.integration)===stable(result.integration) &&
+    r.integration_sha256===sha(stable(result.integration)) && r.central_coherence_sha256===sha(stable(result.central_coherence)) &&
+    stable(result.plan.integration)===stable(result.integration) &&
     r.constitution_sha256===CONSTITUTION_SHA256 && r.provider_invoked===result.provider_executed &&
     r.durable_write==='NOT_ATTESTED_BY_CORE' && r.native_chat_delivery==='NOT_ATTESTED' &&
     r.external_truth==='NOT_ATTESTED';
