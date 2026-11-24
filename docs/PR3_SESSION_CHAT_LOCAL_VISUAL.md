@@ -9,7 +9,7 @@ or transplanted legacy authority.
 ## Cherry-pick (semantics only)
 
 - Legacy EDU visual: one continuous six-slot hierarchy, dominant A, supporting
-  B/PROVA, mobile stacking, original value intact, text-only fallback and
+  B/PROVA, one vertical stack on desktop and mobile (never A/B parallel), original value intact, text-only fallback and
   no provider-avatar, logo or delivery claims without verified implementation.
 - Full iKant: local service tier is not protected ACTIVE; a sealed payload
   is not platform delivery or a provider invocation; source image and

@@ -98,3 +98,11 @@ test('F1-F4 reticular contract has non-compensatory SOURCE, TARGET_RUNTIME and E
  assert.match(prompt,/six VERTICAL stacked full-width sections/);
  assert.match(prompt,/A THEN B, NEVER parallel/);
 });
+
+test('F4 documentation: README and historical visual guide agree on vertical desktop/mobile',()=>{
+ const root=new URL('../',import.meta.url);
+ const readme=readFileSync(new URL('README.md',root),'utf8');
+ const legacy=readFileSync(new URL('docs/PR3_SESSION_CHAT_LOCAL_VISUAL.md',root),'utf8');
+ assert.match(readme,/single vertical full-width stack on desktop and mobile/);
+ assert.match(legacy,/never A\/B parallel/);
+});

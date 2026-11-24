@@ -27,7 +27,7 @@ writer and validation primitives, but not the same transport/authority.
 The Host must reopen actual tool output before claiming any execution.
 
 Presentation contract: one contiguous six-slot frame, A dominant, neutral
-status, responsive stacked mobile layout, deterministic Markdown fallback,
+status, single vertical full-width stack on desktop and mobile, deterministic Markdown fallback,
 never a fake logo, clickable exit or native UI. Real ChatGPT visual delivery
 and installed prompt equivalence require independently observed field tests.
 See [PR3 session-chat contract](contracts/pr3-session-chat-oneshell-dod.json).
