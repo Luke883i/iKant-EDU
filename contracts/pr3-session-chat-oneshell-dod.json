@@ -260,16 +260,25 @@
         "id": "H4.4",
         "scope": "SOURCE",
         "oracle": "One SOURCE_FILES runtime inventory, no competing REQUIRED list, no second owner/writer, updated PR4 guide and negative oracles"
+      },
+      {
+        "id": "H4.5",
+        "scope": "TARGET_RUNTIME",
+        "oracle": "One ZIP contains exactly one canonical SHA-256 checked iKant logo; verified visual header and independent pre-extraction rejection of modified logo"
       }
     ],
-    "global": "H1 AND H2 AND H3 AND H4 AND H5 AND H6 AND H4.1 AND H4.2 AND H4.3 AND H4.4 AND H7 AND H8",
+    "global": "H1 AND H2 AND H3 AND H4 AND H5 AND H6 AND H4.1 AND H4.2 AND H4.3 AND H4.4 AND H7 AND H8 AND H4.5",
     "rollback": "Revert PR4; do not alter main, Project instructions or user uploads.",
     "runtime_inventory_owner": "src/session-bootstrap.mjs#SOURCE_FILES",
     "delivery_extra_paths": [
       "scripts/verify-session-handoff.py",
+      "assets/branding/ikant-oneshell.png",
       "source-lock.json"
     ],
     "graphical_shell": "src/oneshell-visual.mjs#HOST_VISUAL_RENDER_PLAN; software-only read-only model; actual Host UI EXTERNAL",
-    "result_ceiling": "PASS_SCOPED_SOURCE_TARGET_RUNTIME; EXTERNAL_H7_H8_UNATTESTED"
+    "result_ceiling": "PASS_SCOPED_SOURCE_TARGET_RUNTIME; EXTERNAL_H7_H8_UNATTESTED",
+    "brand_owner": "src/oneshell-visual.mjs#ONESHELL_BRAND",
+    "brand_image_unchanged_role": "READ_ONLY_ASSET_WITH_GIT_AND_SHA256_LOCK",
+    "no_seventh_semantic_slot": true
   }
 }

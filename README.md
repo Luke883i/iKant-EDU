@@ -1,12 +1,14 @@
 # iKant-EDU
 
+**Canonical OneShell identity:** [logo](assets/branding/ikant-oneshell.png) · **iKant OneShell**. One verified emblem, embedded in the existing one-ZIP handoff. The Host renders the logo and exact title ABOVE ESITO, then six vertically stacked regions; if image bytes are inaccessible or invalid, use title-only and disclose the gap. The original iKant A, machine B and native UI attestation are unchanged.
+
 **Current session-chat A ownership:** [design/DoDs](docs/SESSION_CHAT_A_OWNER.md). A is original iKant Node output or exactly blank; the Host never authors A. MCP is a separate surface.
 
 **Host-selected EDU ingress (PR #5 candidate):** once a verified local Node image is available, `node src/session-bootstrap.mjs --host-ingress <HEAD> <ABSOLUTE_SOURCE_LOCK>` dispatches every JSONL event actually received. The Host chooses how to materialize and keep this local port alive; this does **not** install a ChatGPT native per-message event hook. See [source/target/external DoDs](contracts/session-chat-a-owner-dod.json).
 
 **New Project installation/first-turn bootstrap:** [project/INSTALL_SESSION_CHAT.md](project/INSTALL_SESSION_CHAT.md).
 
-**TEST1 remedy:** successful `session-chat-offline-handoff` GitHub Actions builds one short-lived ZIP from nine Git HEAD runtime blobs plus a Git-locked read-only verifier and source-lock. The Host links the real artifact and requests one human download/upload; no container DNS, no text-copy file relay and no nested ZIP.
+**TEST1 remedy:** successful `session-chat-offline-handoff` GitHub Actions builds one short-lived ZIP from nine Git HEAD runtime blobs, one Git-locked verifier, one iKant logo and source-lock. The Host links the real artifact and requests one human download/upload; no container DNS, no text-copy file relay and no nested ZIP.
 
 ## PR3: EDU within ChatGPT session-chat is not MCP
 

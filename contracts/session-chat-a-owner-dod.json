@@ -23,9 +23,10 @@
     "FIRST_TURN_DIAGNOSTIC_ONLY_WHEN_BLOCKED",
     "MACHINE_B_IMMUTABLE_HOST_B_SELF_REPORTED",
     "POSTCOMMIT_EFFECT_NOT_HIDDEN",
-    "SIX_VERTICAL_SECTIONS_NO_PARALLEL_A_B"
+    "SIX_VERTICAL_SECTIONS_NO_PARALLEL_A_B",
+    "CANONICAL_VERIFIED_ONESHELL_BRAND"
   ],
-  "global_and_dod": "S1 AND S2 AND T1 AND T2 AND T3 AND T4 AND T5 AND F1 AND F2 AND F3 AND F4 AND X1 AND X2",
+  "global_and_dod": "S1 AND S2 AND T1 AND T2 AND T3 AND T4 AND T5 AND F1 AND F2 AND F3 AND F4 AND X1 AND X2 AND F5 AND T6 AND X3",
   "nodes": [
     {
       "id": "S1",
@@ -93,8 +94,35 @@
       "scope": "EXTERNAL",
       "oracle": "Real ChatGPT client renders six vertical sections and genuine Host B while preserving exact original A.",
       "state": "BLOCKED_EXTERNAL"
+    },
+    {
+      "id": "F5",
+      "scope": "SOURCE",
+      "oracle": "Exact user-emblem derivative canonized once as SHA-256-pinned PNG; logo-and-title header before ESITO for Host-only/verified runtime projections; missing/tampered image cannot be claimed as rendered."
+    },
+    {
+      "id": "T6",
+      "scope": "TARGET_RUNTIME",
+      "oracle": "One Git HEAD and one ZIP include verified logo, original runtime, read-only verifier and lock; logo tamper, missing entry and dirty source rejected before extraction."
+    },
+    {
+      "id": "X3",
+      "scope": "EXTERNAL",
+      "oracle": "Actual ChatGPT Host displays the accessible verified logo on a contrasting backing with exact iKant OneShell title above all six vertical regions.",
+      "state": "BLOCKED_EXTERNAL"
     }
   ],
-  "result_ceiling": "PASS_SCOPED_SOURCE_AND_TARGET_LOCAL_RUNTIME; X1/X2_BLOCKED_EXTERNAL",
-  "rollback": "Revert only this A-owner session-chat slice; no second owner, MCP installation, or alteration of main or installed Project instructions."
+  "result_ceiling": "PASS_SCOPED_SOURCE_AND_LOCAL_RUNTIME; X1/X2/X3_BLOCKED_EXTERNAL",
+  "rollback": "Revert only this A-owner session-chat slice; no second owner, MCP installation, or alteration of main or installed Project instructions.",
+  "brand_identity": {
+    "owner": "src/oneshell-visual.mjs#ONESHELL_BRAND",
+    "asset": "assets/branding/ikant-oneshell.png",
+    "heading": "iKant OneShell",
+    "position": "BEFORE_ESITO_NOT_SEVENTH_SLOT",
+    "image_requirement": "SOURCE_VERIFIED_ONLY",
+    "no_image_fallback": "TEXT_TITLE_AND_DIAGNOSTIC",
+    "accessibility": "ALT_LOGO_IKANT_AND_LIGHT_BACKING",
+    "delivery": "SINGLE_EXISTING_ZIP",
+    "external_ui": "BLOCKED_EXTERNAL"
+  }
 }

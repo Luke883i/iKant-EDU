@@ -82,7 +82,7 @@ test('H4.3/H4.4 Project Host layout is a conditional real UI action; source inve
  assert.ok(Buffer.byteLength(prompt,'utf8')<=8000);
  assert.equal(doc.handoff_candidate.runtime_inventory_owner,'src/session-bootstrap.mjs#SOURCE_FILES');
  assert.deepEqual(doc.handoff_candidate.delivery_extra_paths,
-  ['scripts/verify-session-handoff.py','source-lock.json']);
+  ['scripts/verify-session-handoff.py','assets/branding/ikant-oneshell.png','source-lock.json']);
  assert.ok(doc.handoff_candidate.global.includes('H4.4'));
 });
 
@@ -105,4 +105,22 @@ test('F4 documentation: README and historical visual guide agree on vertical des
  const legacy=readFileSync(new URL('docs/PR3_SESSION_CHAT_LOCAL_VISUAL.md',root),'utf8');
  assert.match(readme,/single vertical full-width stack on desktop and mobile/);
  assert.match(legacy,/never A\/B parallel/);
+});
+
+test('BRAND prompt+DoD: exact canonical OneShell header, no seventh slot or unverified logo',()=>{
+ const p=prompt;
+ const primary=JSON.parse(readFileSync(new URL('../contracts/session-chat-a-owner-dod.json',import.meta.url),'utf8'));
+ const legacy=JSON.parse(readFileSync(new URL('../contracts/pr3-session-chat-oneshell-dod.json',import.meta.url),'utf8'));
+ for(const phrase of ['Header BEFORE ESITO','logo - iKant OneShell',
+    'assets/branding/ikant-oneshell.png','SHA-256 readback','LIGHT backing',
+    'Missing logo: title-only + diagnostic','no seventh semantic slot'])
+  assert.ok(p.includes(phrase),phrase);
+ assert.equal(Buffer.byteLength(p,'utf8')<=8000,true);
+ assert.equal(primary.brand_identity.heading,'iKant OneShell');
+ assert.equal(primary.brand_identity.external_ui,'BLOCKED_EXTERNAL');
+ assert.equal(primary.nodes.find(x=>x.id==='X3').state,'BLOCKED_EXTERNAL');
+ assert.ok(primary.global_and_dod.includes('F5 AND T6 AND X3'));
+ assert.equal(legacy.handoff_candidate.brand_owner,'src/oneshell-visual.mjs#ONESHELL_BRAND');
+ assert.deepEqual(legacy.handoff_candidate.delivery_extra_paths,
+  ['scripts/verify-session-handoff.py','assets/branding/ikant-oneshell.png','source-lock.json']);
 });
