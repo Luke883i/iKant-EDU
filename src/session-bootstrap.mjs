@@ -17,6 +17,8 @@ export const SOURCE_FILES=Object.freeze([
  'src/session-bootstrap.mjs','src/store.mjs'
 ]);
 const HEX=/^[a-f0-9]{40}$/;
+const LOCAL_RECEIPTS=new WeakSet();
+export const isLocalSourceReceipt=value=>value!==null&&typeof value==='object'&&LOCAL_RECEIPTS.has(value);
 const root=resolve(fileURLToPath(new URL('..',import.meta.url)));
 const sha256=b=>createHash('sha256').update(b).digest('hex');
 const blobSha=b=>createHash('sha1').update('blob '+b.length+'\0').update(b).digest('hex');
@@ -81,11 +83,13 @@ export function verifyLocalSource({directory=root,expectedHead,sourceLock=null}=
   kind='LOCAL_GIT_TREE_AND_BLOBS_REOPENED';
  }
  const stable=JSON.stringify(SOURCE_FILES.map(path=>({path,sha:hashes[path]})));
- return Object.freeze({schema:'ikant-session-bootstrap-receipt/1',status:'PASS_SCOPED',
+ const receipt=Object.freeze({schema:'ikant-session-bootstrap-receipt/1',status:'PASS_SCOPED',
   expected_head:expectedHead,observed_git_tree:gitTree,source_kind:kind,
   files_checked:SOURCE_FILES.length,files_sha256:sha256(stable),
   host_git_origin:'NOT_ATTESTED',native_chat_delivery:'NOT_ATTESTED',
   runtime_executed:false,operator_grant:'EXTERNAL_REQUIRED'});
+ LOCAL_RECEIPTS.add(receipt);
+ return receipt;
 }
 export async function runBootstrap(argv=process.argv.slice(2),{output=process.stdout,input=process.stdin,directory=root}={}){
  const [action,head,manifestPath]=argv;

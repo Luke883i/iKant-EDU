@@ -57,3 +57,15 @@ test('PR3 CONTINUITY negative: invalid operator environment never silently grant
  assert.notEqual(result.exit,0);
  assert.equal(result.rows.length,0);
 });
+
+test('PR3 CONTINUITY negative: JSON-shaped source receipts cannot mint source execution claims',async()=>{
+ const forged={schema:'ikant-session-bootstrap-receipt/1',status:'PASS_SCOPED',
+   expected_head:'f'.repeat(40),source_kind:'LOCAL_GIT_TREE_AND_BLOBS_REOPENED'};
+ const rt=createSessionChatRuntime({sourceReceipt:forged});
+ try{
+  const r=await rt.turn({text:'Chi sei?',requestId:'forged-source-1'});
+  assert.equal(r.source_git_head,'NOT_ATTESTED');
+  assert.equal(r.source_image_kind,'NOT_ATTESTED');
+  assert.match(r.oneshell.slots.PROVA,/source_head_local=NOT_ATTESTED/);
+ }finally{rt.close()}
+});

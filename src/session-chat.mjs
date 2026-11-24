@@ -8,6 +8,7 @@ import {createHash} from 'node:crypto';
 import {createInterface} from 'node:readline';
 import {fileURLToPath} from 'node:url';
 import {isAbsolute} from 'node:path';
+import {isLocalSourceReceipt} from './session-bootstrap.mjs';
 import {StateVault} from './store.mjs';
 import {cognitiveTurn,verifyLocalTurnReceipt} from './core.mjs';
 import {renderOneShell,parseOneShell} from './oneshell.mjs';
@@ -52,7 +53,7 @@ export function sessionChatOneShell({result,state,text,principal,session,persist
 export function createSessionChatRuntime({vault=new StateVault(),principal='session-chat-local',provider=null,allowDurable=false,sourceReceipt=null}={}){
  if(typeof principal!=='string'||!SESSION.test(principal))throw new TypeError('LOCAL_PRINCIPAL_INVALID');
  const fingerprint=a=>sha(JSON.stringify([a.text,a.session,a.persist]));
- const observedSource=sourceReceipt?.schema==='ikant-session-bootstrap-receipt/1' && sourceReceipt.status==='PASS_SCOPED' ? sourceReceipt:null;
+ const observedSource=sourceReceipt&&isLocalSourceReceipt(sourceReceipt)?sourceReceipt:null;
  async function turn(input){
   const a=argumentsFor(input);
   if(a.persist && (!allowDurable||!vault.db))throw new TypeError('LOCAL_PERSIST_REQUIRES_OPERATOR_AND_USER');

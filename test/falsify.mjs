@@ -205,6 +205,7 @@ const mutations=[
  ['pr3_cont_durable_flag','src/session-chat.mjs','durable:a.persist,eventType','durable:false,eventType','PR3 CONTINUITY: two separate'],
  ['pr3_cont_operator_grant','src/session-chat.mjs','if(a.persist && (!allowDurable||!vault.db))','if(false)','PR3 CONTINUITY negative: no durable'],
  ['pr3_cont_source_origin','src/session-chat.mjs',"source_git_head:observedSource?.expected_head??'NOT_ATTESTED'","source_git_head:'ffffffffffffffffffffffffffffffffffffffff'",'PR3 CONTINUITY negative: no durable'],
+ ['pr3_cont_forged_receipt','src/session-chat.mjs',"sourceReceipt&&isLocalSourceReceipt(sourceReceipt)?sourceReceipt:null","sourceReceipt",'PR3 CONTINUITY negative: JSON-shaped'],
 ];
 function run(args,cwd,timeout=6500){return spawnSync(process.execPath,args,{cwd,encoding:'utf8',timeout,maxBuffer:1024*1024});}
 const temp=mkdtempSync(join(tmpdir(),'ikant-physical-mutants-'));
