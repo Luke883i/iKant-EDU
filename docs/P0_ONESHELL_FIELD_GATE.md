@@ -17,7 +17,7 @@ the single state commit; re-verifies after commit; retries with the same
 
 TARGET_RUNTIME: an **independent wire client** in
 `test/p0-independent-wire.test.mjs` spawns real Node stdio and local HTTP
-processes, sends genuine JSON-RPC requests, independently calculates SHA-256,
+processes, sends genuine JSON-RPC requests, independently calculates SHA-256 of the canonical NFKC/whitespace-normalized request and exact returned answer,
 checks spoofed embedded headings, negative bearer/origin/pseudo-principal and
 same-key replay. It imports no iKant implementation. This is *not* the official
 MCP SDK, and loopback HTTP is *not* a remote ChatGPT connector.

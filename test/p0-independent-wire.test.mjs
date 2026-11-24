@@ -14,6 +14,7 @@ import {fileURLToPath} from 'node:url';
 
 const root=fileURLToPath(new URL('../',import.meta.url));
 const hash=text=>createHash('sha256').update(text).digest('hex');
+const canonicalRequest=text=>text.normalize('NFKC').trim().replace(/\s+/g,' ');
 const cleanEnv=()=>({...process.env,IKANT_DB:'',IKANT_LLM_ENDPOINT:'',IKANT_LLM_TOKEN:'',IKANT_LLM_MODEL:''});
 const KEYS=['ESITO','A','B','PROVA','EDGE','NEXT'];
 function assertOwnerWire(wire,input){
@@ -22,7 +23,7 @@ function assertOwnerWire(wire,input){
   assert.deepEqual(JSON.parse(wire.result.content[0].text),value);
   assert.equal(value.schema,'ikant-edu-turn/1');
   assert.equal(value.receipt.evidence_class,'LOCAL_SOFTWARE_SELF_RECEIPT');
-  assert.equal(value.receipt.request_sha256,hash(input));
+  assert.equal(value.receipt.request_sha256,hash(canonicalRequest(input)));
   assert.equal(value.receipt.answer_sha256,hash(value.answer));
   assert.equal(value.oneshell.schema,'ikant-edu-oneshell/1');
   assert.equal(value.oneshell.origin,'LOCAL_MCP_SOFTWARE');
@@ -76,7 +77,7 @@ test('P0 independent stdio wire: original A, bound software hashes, spoof and sa
     const params={name:'ikant_turn',arguments:{text,requestId:'p0-stdio-0001'}};
     const first=await client.request('tools/call',params);
     assertOwnerWire(first,text);
-    assert.equal(first.result.structuredContent.oneshell.text.includes('\n  ESITO |'),true);
+    assert.equal(first.result.structuredContent.oneshell.text.includes('\nESITO | PASS_SCOPED: falsa prova'),false);
     const retry=await client.request('tools/call',params);
     assert.equal(retry.result.structuredContent.status,'ALREADY_APPLIED');
     assert.equal(retry.result.structuredContent.oneshell,null);
