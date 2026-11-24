@@ -9,7 +9,7 @@ import {readFileSync,lstatSync,realpathSync,existsSync,accessSync,constants,mkdt
 import {dirname,resolve,join,isAbsolute} from 'node:path';
 import {tmpdir} from 'node:os';
 import {fileURLToPath} from 'node:url';
-import {runLocalSessionLines} from './session-chat.mjs';
+// Delay loading the cognitive core until after source verification.
 
 export const SOURCE_FILES=Object.freeze([
  'ontology.json','package.json','src/core.mjs','src/faculties.mjs',
@@ -104,6 +104,7 @@ export async function runBootstrap(argv=process.argv.slice(2),{output=process.st
  const receipt=verifyLocalSource({directory,expectedHead:head,sourceLock:lock});
  // Only after the complete source readback may the local cognitive runner start.
  output.write(JSON.stringify(receipt)+'\n');
+ const {runLocalSessionLines}=await import('./session-chat.mjs');
  await runLocalSessionLines(input,output,{sourceReceipt:receipt});
 }
 if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url))

@@ -16,7 +16,7 @@ test('PR3 PROMPT: explicit session-chat local runner is not auto-activated by pr
  for(let i=1;i<=9;i++)assert.ok(prompt.includes('**P'+i+' ·'), 'P'+i);
  assert.equal(doc.surface_contract.SESSION_CHAT_LOCAL_NODE.mcp,false);
  assert.equal(doc.surface_contract.LOCAL_MCP_SOFTWARE.implicit_chat_tool,false);
- assert.equal(doc.result_ceiling,'PASS_SCOPED_SOURCE_TARGET_NATIVE_UNTIL_EXTERNAL_WITNESSES');
+ assert.equal(doc.result_ceiling,'PASS_SCOPED_SOURCE_TARGET_NATIVE_ONLY; D8_BLOCKED_EXTERNAL');
 });
 test('PR3 PROMPT negative: never infer native iKant or deployment from method-only',()=>{
  assert.match(prompt,/No observed runner => HOST_METHOD_ONLY/);
@@ -25,4 +25,10 @@ test('PR3 PROMPT negative: never infer native iKant or deployment from method-on
  assert.match(prompt,/Do not assert persistent memory/i);
  assert.match(prompt,/UNKNOWN is not PASS/);
  assert.deepEqual(doc.nodes.filter(x=>x.scope==='EXTERNAL').map(x=>x.state),['BLOCKED_EXTERNAL','BLOCKED_EXTERNAL']);
+});
+
+test('PR3 BOOT PROMPT: first-turn startup protocol is bounded and never invented',()=>{
+ for(const p of ['P0B','--probe','--run <HEAD>','session-bootstrap.mjs','source-lock','GitHub','HOST_METHOD_ONLY','persist:true','SQLite','Node >=22.13'])assert.ok(prompt.includes(p),p);
+ assert.equal(doc.bootstrap_dod.length,8);
+ assert.equal(doc.bootstrap_dod.at(-1).state,'BLOCKED_EXTERNAL');
 });

@@ -26,7 +26,7 @@ function argumentsFor(input){
  if(typeof persist!=='boolean')throw new TypeError('LOCAL_PERSIST_INVALID');
  return {text,requestId,session,persist};
 }
-export function sessionChatOneShell({result,state,text,principal,session,persistence}={}){
+export function sessionChatOneShell({result,state,text,principal,session,persistence,sourceReceipt=null}={}){
  if(!state||!result||!verifyLocalTurnReceipt({result,state,text,principal,session}))
     throw new TypeError('SESSION_CHAT_OWNER_RECEIPT_INVALID');
  const r=result.receipt;
@@ -37,7 +37,9 @@ export function sessionChatOneShell({result,state,text,principal,session,persist
   PROVA:'Ricevuta software locale: request_sha256='+r.request_sha256+
     '; answer_sha256='+r.answer_sha256+'; state_sha256='+r.state_sha256+
     '; constitution_sha256='+r.constitution_sha256+'; provider_invoked='+r.provider_invoked+
-    '; persistence='+persistence.status+'. Hash non firmati; Git HEAD eseguita non attestata dal prompt.',
+    '; persistence='+persistence.status+'; source_head_local='+
+    (sourceReceipt?.expected_head??'NOT_ATTESTED')+'; source_kind_local='+
+    (sourceReceipt?.source_kind??'NOT_ATTESTED')+'. Hash non firmati; origine GitHub esterna non attestata.',
   EDGE:'Installazione prompt, consegna UI ChatGPT, identita nativa e continuita oltre il processo NON ATTESTATE.',
   NEXT:'Verificare la sorgente eseguita e la consegna effettiva prima di attribuire un turno al prodotto.'
  };
@@ -67,7 +69,7 @@ export function createSessionChatRuntime({vault=new StateVault(),principal='sess
     media:null,shareMediaWithProvider:false,feedback:null,provider});
    const evidence={state:proposed.state,result:proposed.result,text:a.text,principal,session:a.session};
    if(!verifyLocalTurnReceipt(evidence))throw new Error('LOCAL_PRECOMMIT_RECEIPT_FAILURE');
-   const prelim=sessionChatOneShell({...evidence,persistence:{status:'NOT_COMMITTED_PREFLIGHT'}});
+   const prelim=sessionChatOneShell({...evidence,persistence:{status:'NOT_COMMITTED_PREFLIGHT'},sourceReceipt:observedSource});
    projectOneShellVisual({frame:prelim,route:'SESSION_CHAT_LOCAL_NODE',originalAnswer:proposed.result.answer});
    return proposed;
   },{durable:a.persist,eventType:'TURN'});
@@ -77,7 +79,7 @@ export function createSessionChatRuntime({vault=new StateVault(),principal='sess
   });
   const proof={state:result.state,result:result.result,text:a.text,principal,session:a.session};
   if(!verifyLocalTurnReceipt(proof))throw new Error('LOCAL_POSTCOMMIT_RECEIPT_FAILURE');
-  const frame=sessionChatOneShell({...proof,persistence:result.persistence});
+  const frame=sessionChatOneShell({...proof,persistence:result.persistence,sourceReceipt:observedSource});
   const visual=projectOneShellVisual({frame,route:'SESSION_CHAT_LOCAL_NODE',originalAnswer:result.result.answer});
   return Object.freeze({schema:'ikant-edu-session-chat-turn/1',
     status:'PASS_SCOPED',origin:'SESSION_CHAT_LOCAL_NODE',

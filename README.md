@@ -1,5 +1,7 @@
 # iKant-EDU
 
+**New Project installation/first-turn bootstrap:** [project/INSTALL_SESSION_CHAT.md](project/INSTALL_SESSION_CHAT.md).
+
 ## PR3: EDU within ChatGPT session-chat is not MCP
 
 ChatGPT Project instructions are **method-only by default**; they do **not**

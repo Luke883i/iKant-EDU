@@ -3,7 +3,7 @@
   "authority": 0,
   "repository": "Luke883i/iKant-EDU",
   "base_main": "90babbdfaa54ddd10297443aa28d270b8ba2d2de",
-  "abstract_dod": "A ChatGPT session-chat user receives useful EDU help with truthful execution provenance and an A-dominant six-slot OneShell. Host-only responses never masquerade as iKant software; actual local Node turns reuse the existing core and writer without MCP or new owners. Native ChatGPT delivery remains independently testable.",
+  "abstract_dod": "A ChatGPT session-chat user receives useful EDU help with truthful execution provenance and an A-dominant six-slot OneShell. Host-only responses never masquerade as iKant software; actual local Node turns reuse the existing core and writer without MCP or new owners. Native ChatGPT delivery remains independently testable. Bootstrapping is source-bound and requires actual host runner/file transfer; durable continuity requires separate operator/user grants.",
   "inherited_semantics": {
     "from_edu": {
       "pin": "80a33325a17570fd89a6b2ac23f6a4ec70671ccf",
@@ -52,7 +52,7 @@
       "native_delivery": "NOT_ATTESTED"
     }
   },
-  "global": "S1 AND S2 AND T1 AND T2 AND N1 AND N2 AND X1 AND X2",
+  "global": "S1 AND S2 AND T1 AND T2 AND N1 AND N2 AND X1 AND X2 AND D1 AND D2 AND D3 AND D4 AND D5 AND D6 AND D7 AND D8",
   "nodes": [
     {
       "id": "S1",
@@ -128,6 +128,57 @@
     "EXTERNAL_TRUTH",
     "CONSCIOUSNESS"
   ],
-  "result_ceiling": "PASS_SCOPED_SOURCE_TARGET_NATIVE_UNTIL_EXTERNAL_WITNESSES",
-  "rollback": "Revert PR3 branch; main, PR2 and installed Project are untouched."
+  "result_ceiling": "PASS_SCOPED_SOURCE_TARGET_NATIVE_ONLY; D8_BLOCKED_EXTERNAL",
+  "rollback": "Revert PR3 branch; main, PR2 and installed Project are untouched.",
+  "bootstrap_dod": [
+    {
+      "id": "D1",
+      "scope": "SOURCE",
+      "claim": "Probe runtime/Node/Git/FS capabilities physically",
+      "oracle": "test/pr3-bootstrap.test.mjs capability probe"
+    },
+    {
+      "id": "D2",
+      "scope": "SOURCE",
+      "claim": "Pin HEAD and source tree, reject byte drift and symlinks",
+      "oracle": "src/session-bootstrap.mjs + negative source lock tests"
+    },
+    {
+      "id": "D3",
+      "scope": "TARGET_RUNTIME",
+      "claim": "Materialize exact source bytes and read them back before cognitive import",
+      "oracle": "bootstrap test real process and byte corruption"
+    },
+    {
+      "id": "D4",
+      "scope": "TARGET_RUNTIME",
+      "claim": "Run original iKant core, no MCP or second writer",
+      "oracle": "test/pr3-bootstrap.test.mjs and pr3-session-chat.test.mjs"
+    },
+    {
+      "id": "D5",
+      "scope": "TARGET_RUNTIME",
+      "claim": "Correlate local source receipt with answer and OneShell",
+      "oracle": "sessionChatOneShell local source_head and A SHA"
+    },
+    {
+      "id": "D6",
+      "scope": "TARGET_RUNTIME",
+      "claim": "Cross-process continuity only with two explicit durable grants; default ephemeral",
+      "oracle": "test/pr3-continuity.test.mjs"
+    },
+    {
+      "id": "D7",
+      "scope": "TARGET_RUNTIME",
+      "claim": "Original A, separately attributed Host presentation, six sections",
+      "oracle": "test/pr3-visual.test.mjs and pr3-contract.test.mjs"
+    },
+    {
+      "id": "D8",
+      "scope": "EXTERNAL",
+      "claim": "Real new ChatGPT Project installs prompt, physically bootstraps and shows separated voices",
+      "oracle": "independent actual ChatGPT human field run",
+      "state": "BLOCKED_EXTERNAL"
+    }
+  ]
 }
