@@ -1,0 +1,16 @@
+{
+  "name": "ikant-edu",
+  "private": true,
+  "version": "0.1.0-local",
+  "type": "module",
+  "engines": {"node": ">=22.13"},
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "falsify": "node test/falsify.mjs",
+    "mcp": "node src/server.mjs stdio",
+    "http": "node src/server.mjs http",
+    "demo": "node src/server.mjs demo",
+    "atlas:check": "node src/server.mjs atlas-check",
+    "atlas:write": "node src/server.mjs atlas-write"
+  }
+}
