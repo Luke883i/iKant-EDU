@@ -3,7 +3,7 @@
   "authority": 0,
   "repository": "Luke883i/iKant-EDU",
   "base_main": "90babbdfaa54ddd10297443aa28d270b8ba2d2de",
-  "abstract_dod": "A ChatGPT session-chat user receives useful EDU help with truthful execution provenance and an A-dominant six-slot OneShell. Host-only responses never masquerade as iKant software; actual local Node turns reuse the existing core and writer without MCP or new owners. Native ChatGPT delivery remains independently testable. Bootstrapping is source-bound and requires actual host runner/file transfer; durable continuity requires separate operator/user grants.",
+  "abstract_dod": "A ChatGPT session-chat user receives useful EDU help with truthful execution provenance and an A-dominant six-slot OneShell. Host-only A is always blank; diagnostic Host text is confined to B/PROVA/EDGE/NEXT and never masquerades as iKant software; actual local Node turns reuse the existing core and writer without MCP or new owners. Native ChatGPT delivery remains independently testable. Bootstrapping is source-bound and requires actual host runner/file transfer; durable continuity requires separate operator/user grants.",
   "inherited_semantics": {
     "from_edu": {
       "pin": "80a33325a17570fd89a6b2ac23f6a4ec70671ccf",
@@ -35,7 +35,7 @@
     "HOST_METHOD_ONLY": {
       "execution": "NOT_RUN",
       "owner": "HOST_CHATGPT",
-      "voice": "HOST_AUTHORED",
+      "voice": "HOST_DIAGNOSTICS_ONLY_BLANK_A",
       "native_delivery": "NOT_ATTESTED"
     },
     "SESSION_CHAT_LOCAL_NODE": {
@@ -260,16 +260,25 @@
         "id": "H4.4",
         "scope": "SOURCE",
         "oracle": "One SOURCE_FILES runtime inventory, no competing REQUIRED list, no second owner/writer, updated PR4 guide and negative oracles"
+      },
+      {
+        "id": "H4.5",
+        "scope": "TARGET_RUNTIME",
+        "oracle": "One ZIP contains exactly one canonical SHA-256 checked iKant logo; verified visual header and independent pre-extraction rejection of modified logo"
       }
     ],
-    "global": "H1 AND H2 AND H3 AND H4 AND H5 AND H6 AND H4.1 AND H4.2 AND H4.3 AND H4.4 AND H7 AND H8",
+    "global": "H1 AND H2 AND H3 AND H4 AND H5 AND H6 AND H4.1 AND H4.2 AND H4.3 AND H4.4 AND H7 AND H8 AND H4.5",
     "rollback": "Revert PR4; do not alter main, Project instructions or user uploads.",
     "runtime_inventory_owner": "src/session-bootstrap.mjs#SOURCE_FILES",
     "delivery_extra_paths": [
       "scripts/verify-session-handoff.py",
+      "assets/branding/ikant-oneshell.png",
       "source-lock.json"
     ],
     "graphical_shell": "src/oneshell-visual.mjs#HOST_VISUAL_RENDER_PLAN; software-only read-only model; actual Host UI EXTERNAL",
-    "result_ceiling": "PASS_SCOPED_SOURCE_TARGET_RUNTIME; EXTERNAL_H7_H8_UNATTESTED"
+    "result_ceiling": "PASS_SCOPED_SOURCE_TARGET_RUNTIME; EXTERNAL_H7_H8_UNATTESTED",
+    "brand_owner": "src/oneshell-visual.mjs#ONESHELL_BRAND",
+    "brand_image_unchanged_role": "READ_ONLY_ASSET_WITH_GIT_AND_SHA256_LOCK",
+    "no_seventh_semantic_slot": true
   }
 }

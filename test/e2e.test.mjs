@@ -1436,7 +1436,9 @@ test('ONESHELL: host-only template is readable and cannot claim runtime executio
   const s=renderOneShell(HOST_ONLY_EXAMPLE);
   assert.deepEqual(parseOneShell(s),HOST_ONLY_EXAMPLE);
   assert.match(s,/^ESITO \| NOT_RUN \| HOST_ONLY; MCP_NOT_INVOKED/m);
-  assert.match(s,/^A \| HOST ChatGPT \(non iKant runtime\)/m);
+  assert.match(s,/^A \| $/m);
+  assert.equal(parseOneShell(s).A,'');
+  assert.throws(()=>renderOneShell({...HOST_ONLY_EXAMPLE,A:'Host-generated answer'}),/ONESHELL_A_OWNER_ONLY/);
   assert.doesNotMatch(s,/RUNTIME_LOCALE_VERIFICATO/);
 });
 

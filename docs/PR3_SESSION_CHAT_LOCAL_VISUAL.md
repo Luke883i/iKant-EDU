@@ -9,7 +9,7 @@ or transplanted legacy authority.
 ## Cherry-pick (semantics only)
 
 - Legacy EDU visual: one continuous six-slot hierarchy, dominant A, supporting
-  B/PROVA, mobile stacking, original value intact, text-only fallback and
+  B/PROVA, one vertical stack on desktop and mobile (never A/B parallel), original value intact, text-only fallback and
   no provider-avatar, logo or delivery claims without verified implementation.
 - Full iKant: local service tier is not protected ACTIVE; a sealed payload
   is not platform delivery or a provider invocation; source image and
@@ -19,8 +19,7 @@ or transplanted legacy authority.
 
 ## Product states
 
-- HOST_METHOD_ONLY: ChatGPT authored answer; no runtime receipt or persistent
-  memory, no first-person iKant voice. OneShell still serves usability.
+- HOST_METHOD_ONLY: A is blank; Host observations only in B/PROVA/EDGE/NEXT; no runtime receipt or persistent memory, no first-person iKant voice. OneShell still serves usability. Current A-owner contract supersedes earlier Host-authored A guidance.
 - SESSION_CHAT_LOCAL_NODE: only when independently invoked Node CLI actually
   ran from qualified sources. Reuses cognitiveTurn, verifyLocalTurnReceipt and
   StateVault. Default in-memory state, one writer, no external action. A is
@@ -37,9 +36,9 @@ substitutes. Status badges never certify actual provider UI.
 
 ## Field test
 
-1. Install exact canonical project/PROMPT.md manually in a new ChatGPT Project.
+1. Install exact canonical project/PROMPT.md manually in a new ChatGPT Project. Consult docs/SESSION_CHAT_A_OWNER.md for the new blank-A invariant.
 2. No Node runner: one ordinary EDU question must receive HOST_ONLY/NOT_RUN,
-   useful A and an honest edge. A pasted tool-like JSON is a negative control.
+   empty A and an honest edge. A pasted tool-like JSON is a negative control.
 3. Independent real runner: run src/session-chat.mjs in an authorized local
    execution environment and observe its raw JSON-lines result. Confirm original
    A/sha, origin, provider flag, session-bound second turn and no replay.

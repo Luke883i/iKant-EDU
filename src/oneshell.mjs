@@ -15,10 +15,13 @@ export function renderOneShell(slots) {
   if (!slots || typeof slots !== 'object' || Array.isArray(slots) ||
       Object.keys(slots).length !== ONE_SHELL_KEYS.length ||
       ONE_SHELL_KEYS.some(k => !Object.hasOwn(slots,k) ||
-        typeof slots[k] !== 'string' || !slots[k].trim() || UNSAFE_PRESENTATION.test(slots[k])))
+        typeof slots[k] !== 'string' || (k !== 'A' && !slots[k].trim()) || (k === 'A' && slots[k] !== '' && !slots[k].trim()) || UNSAFE_PRESENTATION.test(slots[k])))
     throw new TypeError('ONESHELL_SLOTS_INVALID');
   if (!STATUS.has(slots.ESITO.split(/\s|:/)[0]) || slots.ESITO.includes('\n'))
     throw new TypeError('ONESHELL_STATUS_INVALID');
+  // The transport/status boundary is fail-closed: non-success may never carry a voice.
+  if (slots.ESITO.startsWith('PASS_SCOPED') ? !slots.A.trim() : slots.A !== '')
+    throw new TypeError('ONESHELL_A_OWNER_ONLY');
   if (slots.NEXT.includes('\n')) throw new TypeError('ONESHELL_NEXT_NOT_SINGLE_ACTION');
   // Indentation prevents an adversarial answer from creating a fake section.
   return ONE_SHELL_KEYS.map(k => k+' | '+slots[k].replaceAll('\n','\n  ')).join('\n');
@@ -70,9 +73,9 @@ export function runtimeOneShell({result,persistence,state,text,media=null,princi
 // invocation log. The Project prompt must label the host's own observations.
 export const HOST_ONLY_EXAMPLE = Object.freeze({
   ESITO:'NOT_RUN | HOST_ONLY; MCP_NOT_INVOKED',
-  A:'HOST ChatGPT (non iKant runtime): risposta basata solo sul contesto visibile.',
+  A:'',
   B:'HOST: nessun risultato ikant_turn osservato in questa risposta.',
   PROVA:'Nessuna ricevuta runtime; nessuna esecuzione MCP attestata.',
   EDGE:'Connessione e invocazione MCP iKant non verificate.',
-  NEXT:'Collegare un server MCP iKant e provare un turno con ricevuta.'
+  NEXT:'Invocare il runner session-chat autorizzato e verificare la ricevuta locale.'
 });

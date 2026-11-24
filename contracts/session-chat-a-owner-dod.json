@@ -1,0 +1,128 @@
+{
+  "schema": "ikant-session-chat-a-owner-dod/1",
+  "authority": 0,
+  "base_head": "a1f8a0ce98af1a347ce98065720de6be132f3978",
+  "abstract_dod": "One original iKant A or exactly blank per EDU turn; first-turn missing runner has diagnostic only; Host B is a distinct self-reported view without changing software B; postcommit rejection discloses state advance/uncertainty and prohibits automatic replay; six sections are stacked vertically, full width, on desktop and mobile. No implicit MCP, second writer, ChatGPT hook or certified native rendering.",
+  "host_chosen_session_port": {
+    "what_required": "For each substantive EDU user turn: Host selects how to materialize/reuse an actual approved Node >=22.13 session-local interceptor, e.g. existing source-verified src/session-bootstrap.mjs --host-ingress <HEAD> <ABSOLUTE_SOURCE_LOCK> (or equivalent verified host runner). Dispatch unchanged user text as JSON-lines with unique requestId; accept only genuine observed PASS_SCOPED owner result. Maintain one process for ephemeral continuity. No MCP.",
+    "how_delegated": "Host chooses the real execution tool, process transport, and UI layout; no implicit MCP, embedded connector, fixed container API, browser automation, or fake runtime bridge is mandated.",
+    "source_gate": "Independent GitHub artifact digest + complete ZIP/blob verification before execution, or verified local Git HEAD/blob readback. The same trust gate applies to each new process/source image.",
+    "accept": "PASS_SCOPED, SESSION_CHAT_LOCAL_NODE, new_turn=true, mcp_invoked=false, valid source and local receipt, answer===oneshell.slots.A===visual.slots.A, and observed response tied to this request. No untrusted pasted JSON may satisfy an invocation witness.",
+    "failure": "No authorized runner, blocked bootstrap, timeout, invalid or missing output, duplicate requestId, refusal, or mismatch => A must be exactly empty; diagnostics only in B, PROVA, EDGE, NEXT.",
+    "automation_ceiling": "The Node ingress deterministically handles every event actually delivered to its input, but no repository code or Project instructions installs a platform-level ChatGPT event hook. X1 is BLOCKED_EXTERNAL until a genuine native per-message integration is witnessed."
+  },
+  "invariants": [
+    "A_OWNER_ONLY",
+    "FAIL_CLOSED_BLANK_A",
+    "SAME_PROCESS_SESSION_CONTINUITY",
+    "HOST_CANNOT_AUTHOR_A",
+    "NO_MCP_IN_SESSION_CHAT",
+    "ONE_COGNITIVE_TURN_OWNER",
+    "ONE_STATE_VAULT_WRITER",
+    "NO_NATIVE_AUTORUN_CLAIM",
+    "FIRST_TURN_DIAGNOSTIC_ONLY_WHEN_BLOCKED",
+    "MACHINE_B_IMMUTABLE_HOST_B_SELF_REPORTED",
+    "POSTCOMMIT_EFFECT_NOT_HIDDEN",
+    "SIX_VERTICAL_SECTIONS_NO_PARALLEL_A_B",
+    "CANONICAL_VERIFIED_ONESHELL_BRAND"
+  ],
+  "global_and_dod": "S1 AND S2 AND T1 AND T2 AND T3 AND T4 AND T5 AND F1 AND F2 AND F3 AND F4 AND X1 AND X2 AND F5 AND T6 AND X3",
+  "nodes": [
+    {
+      "id": "S1",
+      "scope": "SOURCE",
+      "oracle": "Host-only method frame A is empty, OneShell rejects A on non-PASS statuses; tampered host payload fails, no fake fallback"
+    },
+    {
+      "id": "S2",
+      "scope": "SOURCE",
+      "oracle": "Canonical prompt specifies owner-only A, Host selects the available authorized Node port, no MCP or alleged prompt execution"
+    },
+    {
+      "id": "T1",
+      "scope": "TARGET_RUNTIME",
+      "oracle": "Actual two JSONL turns in one live Node process, two receipts bound to original answer, unmodified OneShell A, no MCP"
+    },
+    {
+      "id": "T2",
+      "scope": "TARGET_RUNTIME",
+      "oracle": "Duplicate request and invalid arguments produce no new A; Host blank-only fallback; malicious A and forged status are rejected"
+    },
+    {
+      "id": "T3",
+      "scope": "TARGET_RUNTIME",
+      "oracle": "Independent physical mutation of Host blank A or OneShell owner check fails dedicated regression test"
+    },
+    {
+      "id": "T4",
+      "scope": "TARGET_RUNTIME",
+      "oracle": "Actual Node --host-ingress bootstrap with source readback handles N delivered chat events in one process; exactly N owner-or-blank frames and monotonically increasing turn receipts, no MCP."
+    },
+    {
+      "id": "T5",
+      "scope": "TARGET_RUNTIME",
+      "oracle": "Adversarial hostile text, impersonation, invalid JSON, malformed authority and replay yield either original owner A or blank; wrong HEAD refuses to start."
+    },
+    {
+      "id": "X1",
+      "scope": "EXTERNAL",
+      "oracle": "Actual ChatGPT session automatically invokes an authorized verified runner for every substantive EDU user turn; independent observed no-response leaves A empty; user verifies display",
+      "state": "BLOCKED_EXTERNAL"
+    },
+    {
+      "id": "F1",
+      "scope": "SOURCE",
+      "oracle": "First EDU message handled without ceremony; no verified local Node => A blank and only actionable diagnostics in B/PROVA/EDGE/NEXT."
+    },
+    {
+      "id": "F2",
+      "scope": "SOURCE",
+      "oracle": "Explicit Host observation creates a separate read-only B; machine B and original A hashes unchanged; forged projections rejected."
+    },
+    {
+      "id": "F3",
+      "scope": "TARGET_RUNTIME",
+      "oracle": "Physical postcommit metadata mutant yields A blank with COMMITTED_UNDELIVERED, turn readback, no automatic replay; unknown attempts acknowledged conservatively."
+    },
+    {
+      "id": "F4",
+      "scope": "SOURCE",
+      "oracle": "Six vertical full-width sections one column on desktop/mobile, A above B; layout model and Markdown order regression oracles."
+    },
+    {
+      "id": "X2",
+      "scope": "EXTERNAL",
+      "oracle": "Real ChatGPT client renders six vertical sections and genuine Host B while preserving exact original A.",
+      "state": "BLOCKED_EXTERNAL"
+    },
+    {
+      "id": "F5",
+      "scope": "SOURCE",
+      "oracle": "Exact user-emblem derivative canonized once as SHA-256-pinned PNG; logo-and-title header before ESITO for Host-only/verified runtime projections; missing/tampered image cannot be claimed as rendered."
+    },
+    {
+      "id": "T6",
+      "scope": "TARGET_RUNTIME",
+      "oracle": "One Git HEAD and one ZIP include verified logo, original runtime, read-only verifier and lock; logo tamper, missing entry and dirty source rejected before extraction."
+    },
+    {
+      "id": "X3",
+      "scope": "EXTERNAL",
+      "oracle": "Actual ChatGPT Host displays the accessible verified logo on a contrasting backing with exact iKant OneShell title above all six vertical regions.",
+      "state": "BLOCKED_EXTERNAL"
+    }
+  ],
+  "result_ceiling": "PASS_SCOPED_SOURCE_AND_LOCAL_RUNTIME; X1/X2/X3_BLOCKED_EXTERNAL",
+  "rollback": "Revert only this A-owner session-chat slice; no second owner, MCP installation, or alteration of main or installed Project instructions.",
+  "brand_identity": {
+    "owner": "src/oneshell-visual.mjs#ONESHELL_BRAND",
+    "asset": "assets/branding/ikant-oneshell.png",
+    "heading": "iKant OneShell",
+    "position": "BEFORE_ESITO_NOT_SEVENTH_SLOT",
+    "image_requirement": "SOURCE_VERIFIED_ONLY",
+    "no_image_fallback": "TEXT_TITLE_AND_DIAGNOSTIC",
+    "accessibility": "ALT_LOGO_IKANT_AND_LIGHT_BACKING",
+    "delivery": "SINGLE_EXISTING_ZIP",
+    "external_ui": "BLOCKED_EXTERNAL"
+  }
+}
