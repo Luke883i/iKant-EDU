@@ -24,6 +24,7 @@ async function ingress(events,args=['--host-ingress',head()]){
 function owner(result,event){
  assert.equal(result.schema,'ikant-edu-session-host-ingress/1');
  assert.equal(result.status,'PASS_SCOPED');assert.equal(result.origin,'SESSION_CHAT_LOCAL_NODE');
+ assert.equal(result.new_turn,true);
  assert.equal(result.mcp_invoked,false);assert.equal(result.native_chat_delivery,'NOT_ATTESTED');
  assert.equal(result.oneshell.receipt_class,'LOCAL_SOFTWARE_SELF_RECEIPT');
  assert.equal(result.oneshell.origin,'SESSION_CHAT_LOCAL_NODE');
@@ -41,7 +42,10 @@ function blank(result,status){
  assert.equal(result.oneshell.slots.A,'');assert.equal(result.mcp_invoked,false);
  assert.equal(result.oneshell.text.includes('A | \n'),true);
  assert.equal(result.native_chat_delivery,'NOT_ATTESTED');
- assert.equal(result.visual,null);
+ assert.equal(result.new_turn,false);
+ assert.equal(result.visual.route,'HOST_METHOD_ONLY');
+ assert.equal(result.visual.slots.A,'');
+ assert.equal(result.visual.original_a_sha256,sha(''));
 }
 test('PR5 HOST PORT: every delivered EDU event in one verified Node process has one owner response; duplicates and errors blank', {timeout:30000},async()=>{
  const first={text:'Chi sei? Descrivi la tua natura funzionale.',requestId:'host-ingress-1',session:'host-s'};
