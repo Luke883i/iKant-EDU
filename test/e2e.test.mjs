@@ -1288,3 +1288,106 @@ test('R9 INTEGRATION negative: corrupt projections return false instead of crash
   assert.doesNotThrow(()=>validateCognitiveIntegration(broken));
   assert.equal(validateCognitiveIntegration(broken),false);
 });
+
+// PR1 closure: wire-level transport parity, per-token identity binding, and
+// zero-escalation operator gates. These are independent serialized clients;
+// importing the server is only used to start the loopback fixture.
+const wireHeaders=(token)=>({'Content-Type':'application/json',Accept:'application/json, text/event-stream','MCP-Protocol-Version':MCP_PROTOCOL_VERSION,Authorization:`Bearer ${token}`});
+async function wirePost(port,token,message,headers={}){
+  const response=await fetch(`http://127.0.0.1:${port}/mcp`,{method:'POST',headers:{...wireHeaders(token),...headers},body:JSON.stringify(message)});
+  const body=await response.text();return {status:response.status,body:body?JSON.parse(body):null};
+}
+const rpc=(id,method,params)=>({jsonrpc:'2.0',id,method,...(params?{params}:{})});
+const tool=(id,name,args)=>rpc(id,'tools/call',{name,arguments:args});
+
+test('HARDEN HTTP parity: independent wire clients agree on MCP tools and integrated 17 Gold',async()=>{
+  const key='w'.repeat(42);const {server}=runHttp({token:key,port:0});
+  const child=spawn(process.execPath,['src/server.mjs','stdio'],{cwd:new URL('..',import.meta.url).pathname,stdio:['pipe','pipe','pipe']});
+  const lines=[];const stdout=createInterface({input:child.stdout});stdout.on('line',line=>lines.push(JSON.parse(line)));
+  try{
+    if(!server.listening)await new Promise(resolve=>server.once('listening',resolve));const port=server.address().port;
+    const frames=[rpc(1,'initialize',{protocolVersion:MCP_PROTOCOL_VERSION}),rpc(2,'tools/list'),tool(3,'ikant_turn',{text:'Decido con colleghi e clienti, quali rischi?'}),rpc(4,'resources/read',{uri:'ikant://ontology'})];
+    for(const m of frames)child.stdin.write(JSON.stringify(m)+'\n');child.stdin.end();
+    const web=[];for(const m of frames){const r=await wirePost(port,key,m);assert.equal(r.status,200);web.push(r.body);}
+    await new Promise((resolve,reject)=>{child.once('close',code=>code===0?resolve():reject(new Error(`stdio exit ${code}`)));child.once('error',reject)});
+    assert.equal(lines.length,frames.length);
+    assert.deepEqual(lines[0].result.serverInfo,web[0].result.serverInfo);
+    assert.deepEqual(lines[1].result.tools,web[1].result.tools);
+    assert.equal(web[2].result.structuredContent.integration.declared_gold_count,17);
+    assert.deepEqual(lines[2].result.structuredContent.integration.observed_predecision_links,web[2].result.structuredContent.integration.observed_predecision_links);
+    assert.equal(lines[2].result.structuredContent.plan.mode,web[2].result.structuredContent.plan.mode);
+    assert.equal(JSON.parse(lines[3].result.contents[0].text).gold.length,17);
+    assert.deepEqual(lines[3].result.contents,web[3].result.contents);
+  }finally{child.kill();await new Promise(resolve=>server.close(resolve));}
+});
+
+test('HARDEN HTTP operator gates: stdio and HTTP reject client-derived privileges',async()=>{
+  const token='o'.repeat(42);const {server}=runHttp({token,port:0});
+  try{
+    if(!server.listening)await new Promise(resolve=>server.once('listening',resolve));const port=server.address().port;
+    for(const [args,expected] of [
+      [{text:'Ricorda',remember:true},'OPERATOR_PERSISTENCE_CONSENT_REQUIRED'],
+      [{text:'Ricorda',shareMemory:true},'PROVIDER_MEMORY_SHARING_NOT_AUTHORIZED'],
+      [{text:'Test',shareMedia:true},'PROVIDER_MEDIA_SHARING_NOT_AUTHORIZED'],
+      [{text:'Test',feedback:{correct:true}},'CALLER_FEEDBACK_REQUIRES_TRUSTED_OPERATOR_CHANNEL'],
+      [{text:'Test',principal:'other'},'UNDECLARED_TOOL_ARGUMENT'],
+      [{text:'Test',allowFeedback:true},'UNDECLARED_TOOL_ARGUMENT'],
+      [{text:'Test',approved:true},'UNDECLARED_TOOL_ARGUMENT']
+    ]){
+      const r=await wirePost(port,token,tool(20,'ikant_turn',args));assert.equal(r.status,200);
+      assert.match(r.body.error.message,new RegExp(expected));
+    }
+    const view=await wirePost(port,token,tool(21,'ikant_memory_view',{session:'default',principal:'victim'}));
+    assert.match(view.body.error.message,/UNDECLARED_TOOL_ARGUMENT/);
+  }finally{await new Promise(resolve=>server.close(resolve));}
+});
+
+test('HARDEN HTTP principal: two operator-bound tokens never share private state',async()=>{
+  const a='a'.repeat(40),b='b'.repeat(40);
+  const {server}=runHttp({identities:[{token:a,principal:'alice'},{token:b,principal:'bob'}],port:0,dbPath:':memory:',allowPersistentWrites:true});
+  try{
+    if(!server.listening)await new Promise(resolve=>server.once('listening',resolve));const port=server.address().port;
+    const note=await wirePost(port,a,tool(1,'ikant_turn',{text:'Ricorda che studio botanica',session:'same',remember:true,requestId:'a1'}));
+    assert.equal(note.status,200);assert.equal(note.body.result.structuredContent.persistence?.durable,true);
+    const alice=await wirePost(port,a,tool(2,'ikant_memory_view',{session:'same'}));
+    const bob=await wirePost(port,b,tool(3,'ikant_memory_view',{session:'same'}));
+    assert.match(JSON.stringify(alice.body),/botanica/);
+    assert.equal(bob.body.result.structuredContent.episodes.length,0);
+    assert.equal(alice.body.result.structuredContent.scope,'alice:same');
+    assert.equal(bob.body.result.structuredContent.scope,'bob:same');
+    const fake=await wirePost(port,b,tool(4,'ikant_memory_view',{session:'same',principal:'alice'}));
+    assert.match(fake.body.error.message,/UNDECLARED_TOOL_ARGUMENT/);
+    const anonymous=await fetch(`http://127.0.0.1:${port}/mcp`,{method:'POST',headers:wireHeaders('wrong'.repeat(8)),body:JSON.stringify(tool(5,'ikant_memory_view',{session:'same'}))});
+    assert.equal(anonymous.status,401);
+  }finally{await new Promise(resolve=>server.close(resolve));}
+});
+
+test('HARDEN HTTP principal negative: reject token or principal collisions before binding',()=>{
+  const a='a'.repeat(40),b='b'.repeat(40);
+  function rejectsBeforeBinding(options,pattern){
+    let running=null;
+    try{running=runHttp(options);assert.fail('HTTP_IDENTITY_MUST_FAIL_BEFORE_BIND');}
+    catch(err){assert.match(String(err.message),pattern);}
+    finally{running?.server.close();}
+  }
+  rejectsBeforeBinding({token:a,identities:[{token:a,principal:'alice'}]},/CONFIGURATION_CONFLICT/);
+  rejectsBeforeBinding({identities:[{token:a,principal:'alice'},{token:b,principal:'alice'}]},/IDENTITY_COLLISION/);
+  rejectsBeforeBinding({identities:[{token:a,principal:'alice'},{token:a,principal:'bob'}]},/IDENTITY_COLLISION/);
+  rejectsBeforeBinding({identities:[{token:a,principal:'alice'},{token:b,principal:'bad:principal'}]},/PRINCIPAL_INVALID/);
+  rejectsBeforeBinding({identities:[]},/IDENTITIES_REQUIRED/);
+});
+
+test('HARDEN HTTP operator positive: media/feedback capabilities propagate without granting material authority',async()=>{
+  const token='f'.repeat(40);let invoked=0;
+  const {server}=runHttp({token,port:0,allowProviderMedia:true,allowFeedback:true,provider:async()=>{invoked++;return 'Risposta guidata';}});
+  try{
+    if(!server.listening)await new Promise(resolve=>server.once('listening',resolve));const port=server.address().port;
+    const first=await wirePost(port,token,tool(1,'ikant_turn',{text:'Osserva il segnale',media:pngR8(0),shareMedia:true}));
+    assert.equal(first.status,200);assert.equal(first.body.result.structuredContent.provider_executed,true);
+    const second=await wirePost(port,token,tool(2,'ikant_turn',{text:'Verifica un errore',feedback:{correct:false}}));
+    assert.equal(second.status,200);assert.equal(second.body.result.structuredContent.mode,'EDU');
+    assert.equal(second.body.result.structuredContent.permissions.material_action,false);
+    assert.equal(invoked,2);
+  }finally{await new Promise(resolve=>server.close(resolve));}
+});
+

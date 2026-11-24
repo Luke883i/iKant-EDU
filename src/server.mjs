@@ -56,6 +56,10 @@ export function createMcpRuntime({vault=new StateVault({dbPath:process.env.IKANT
   async function callTool(name,arg){
     if(typeof name!=='string'||!TOOLS.some(t=>t.name===name))throw rpcError(-32601,'unknown MCP tool');
     const a=argsObj(arg), session=namedSession(a);
+    // The advertised MCP schema is also enforced by the runtime; caller-provided
+    // principal/permission/approval fields cannot silently masquerade as authority.
+    const spec=TOOLS.find(t=>t.name===name).inputSchema;
+    for(const key of Object.keys(a))if(!Object.hasOwn(spec.properties,key))throw rpcError(-32602,'UNDECLARED_TOOL_ARGUMENT');
     if(name==='ikant_status')return goldReality({mcpExecuted:locallyObserved>0});
     if(name==='ikant_perceive')return perceiveMedia(a.media);
     if(name==='ikant_long_plan')return proposeLongHorizon(a.text);
@@ -143,11 +147,24 @@ export async function runStdio(runtime=createMcpRuntime()){
   runtime.vault.close();
 }
 function safeTokenMatch(a,b){if(typeof a!=='string'||typeof b!=='string')return false;const aa=Buffer.from(a),bb=Buffer.from(b);return aa.length===bb.length&&timingSafeEqual(aa,bb);}
-export function runHttp({port=0,host='127.0.0.1',token,allowedOrigins=[],dbPath=null,provider=null,principal='http-local',allowPersistentWrites=false,allowProviderMemory=false}={}){
-  if(typeof token!=='string'||token.length<24)throw new Error('HTTP_REQUIRES_STRONG_BEARER_TOKEN');
+export function runHttp({port=0,host='127.0.0.1',token,allowedOrigins=[],dbPath=null,provider=null,principal='http-local',identities=null,allowPersistentWrites=false,allowProviderMemory=false,allowProviderMedia=false,allowFeedback=false}={}){
   // The local prototype cannot verify a remote TLS proxy: no environment flag can confer that authority.
   if(!['127.0.0.1','::1'].includes(host))throw new Error('EXTERNAL_BIND_UNSUPPORTED_IN_LOCAL_CANDIDATE');
-  const runtime=createMcpRuntime({vault:new StateVault({dbPath}),principal,provider,allowPersistentWrites,allowProviderMemory});
+  if(identities!==null && token!==undefined)throw new Error('HTTP_IDENTITY_CONFIGURATION_CONFLICT');
+  const entries=identities===null?[{principal,token}]:identities;
+  if(!Array.isArray(entries)||entries.length<1||entries.length>64)throw new Error('HTTP_IDENTITIES_REQUIRED');
+  const principals=new Set(),tokens=new Set();
+  for(const entry of entries){
+    if(!entry||typeof entry!=='object'||!/^\w[\w-]{0,89}$/.test(entry.principal??''))throw new Error('HTTP_PRINCIPAL_INVALID');
+    if(typeof entry.token!=='string'||entry.token.length<24)throw new Error('HTTP_REQUIRES_STRONG_BEARER_TOKEN');
+    if(principals.has(entry.principal)||tokens.has(entry.token))throw new Error('HTTP_IDENTITY_COLLISION');
+    principals.add(entry.principal);tokens.add(entry.token);
+  }
+  // One shared vault and one runtime per authenticated identity. There is no
+  // request field that may choose a principal. Tokens never enter session state.
+  const vault=new StateVault({dbPath});
+  const clients=entries.map(entry=>({token:entry.token,runtime:createMcpRuntime({vault,principal:entry.principal,provider,allowPersistentWrites,allowProviderMemory,allowProviderMedia,allowFeedback})}));
+  const runtime=clients.length===1?clients[0].runtime:null;
   const server=createServer(async(req,res)=>{
     const origin=req.headers.origin;
     if(origin && !allowedOrigins.includes(origin)){res.writeHead(403);res.end('ORIGIN_DENIED');return;}
@@ -155,7 +172,10 @@ export function runHttp({port=0,host='127.0.0.1',token,allowedOrigins=[],dbPath=
       if(!origin){res.writeHead(400);res.end();return;}
       res.writeHead(204,{'Access-Control-Allow-Origin':origin,'Access-Control-Allow-Methods':'POST, GET, OPTIONS','Access-Control-Allow-Headers':'Authorization, Content-Type, MCP-Protocol-Version','Vary':'Origin'});res.end();return;
     }
-    if(!safeTokenMatch(req.headers.authorization,`Bearer ${token}`)){res.writeHead(401,{'WWW-Authenticate':'Bearer'});res.end('UNAUTHORIZED');return;}
+    // Identity comes from an operator-pinned bearer token, NEVER request JSON.
+    let client=null;
+    for(const candidate of clients)if(safeTokenMatch(req.headers.authorization,`Bearer ${candidate.token}`))client=candidate;
+    if(!client){res.writeHead(401,{'WWW-Authenticate':'Bearer'});res.end('UNAUTHORIZED');return;}
     if(req.url==='/healthz'){res.writeHead(200,{'Content-Type':'application/json'});res.end(JSON.stringify({alive:true,identity:'iKant',product:'LOCAL_CANDIDATE'}));return;}
     if(req.url!=='/mcp'){res.writeHead(404);res.end();return;}
     if(req.method!=='POST'){res.writeHead(405,{'Allow':'POST'});res.end();return;}
@@ -172,13 +192,13 @@ export function runHttp({port=0,host='127.0.0.1',token,allowedOrigins=[],dbPath=
       if(req.headers['mcp-method'] && req.headers['mcp-method']!==obj.method){res.writeHead(400);res.end('MCP_METHOD_HEADER_MISMATCH');return;}
       const declaredName=obj.method==='tools/call'?obj.params?.name:obj.method==='resources/read'?obj.params?.uri:null;
       if(req.headers['mcp-name'] && req.headers['mcp-name']!==declaredName){res.writeHead(400);res.end('MCP_NAME_HEADER_MISMATCH');return;}
-      const out=await runtime.handle(obj);
+      const out=await client.runtime.handle(obj);
       if(out===null){res.writeHead(202);res.end();return;}
       res.writeHead(200,{'Content-Type':'application/json','Cache-Control':'no-store',...(origin?{'Access-Control-Allow-Origin':origin,'Vary':'Origin'}:{})});
       res.end(JSON.stringify(out));
     }catch(e){res.writeHead(e.message==='MESSAGE_TOO_LARGE'?413:400,{'Content-Type':'application/json'});res.end(JSON.stringify(fail(null,rpcError(-32700,'INVALID_JSON_OR_SIZE'))));}
   });
-  server.on('close',()=>runtime.vault.close());
+  server.on('close',()=>vault.close());
   server.listen(port,host);
   return {server,runtime};
 }
@@ -213,7 +233,8 @@ async function main(){
   }else if(mode==='stdio'||!mode){await runStdio(createMcpRuntime({principal:process.env.IKANT_PRINCIPAL??'local',provider:injectedProviderFromEnvironment(),allowPersistentWrites:process.env.IKANT_ALLOW_PERSIST==='1',allowProviderMemory:process.env.IKANT_PROVIDER_MEMORY==='1',allowProviderMedia:process.env.IKANT_PROVIDER_MEDIA==='1',allowFeedback:process.env.IKANT_ALLOW_FEEDBACK==='1'}));}
   else if(mode==='http'){
     const token=process.env.IKANT_MCP_TOKEN;
-    const {server}=runHttp({port:Number(process.env.IKANT_PORT??3000),host:process.env.IKANT_HOST??'127.0.0.1',token,allowedOrigins:(process.env.IKANT_ALLOWED_ORIGINS??'').split(',').filter(Boolean),dbPath:process.env.IKANT_DB??null,provider:injectedProviderFromEnvironment(),allowPersistentWrites:process.env.IKANT_ALLOW_PERSIST==='1',allowProviderMemory:process.env.IKANT_PROVIDER_MEMORY==='1',allowProviderMedia:process.env.IKANT_PROVIDER_MEDIA==='1',allowFeedback:process.env.IKANT_ALLOW_FEEDBACK==='1'});
+    const identities=process.env.IKANT_HTTP_IDENTITIES_JSON?JSON.parse(process.env.IKANT_HTTP_IDENTITIES_JSON):null;
+    const {server}=runHttp({port:Number(process.env.IKANT_PORT??3000),host:process.env.IKANT_HOST??'127.0.0.1',token:identities?undefined:token,identities,allowedOrigins:(process.env.IKANT_ALLOWED_ORIGINS??'').split(',').filter(Boolean),dbPath:process.env.IKANT_DB??null,provider:injectedProviderFromEnvironment(),allowPersistentWrites:process.env.IKANT_ALLOW_PERSIST==='1',allowProviderMemory:process.env.IKANT_PROVIDER_MEMORY==='1',allowProviderMedia:process.env.IKANT_PROVIDER_MEDIA==='1',allowFeedback:process.env.IKANT_ALLOW_FEEDBACK==='1'});
     await new Promise(resolve=>server.once('listening',resolve));process.stderr.write(`iKant HTTP MCP ready on ${server.address().address}:${server.address().port} (local candidate)\n`);
   }else if(mode==='demo'){
     const r=await cognitiveTurn({text:args.join(' ')||'Aiutami a valutare una scelta'});
