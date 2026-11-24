@@ -98,7 +98,7 @@ const safeError=err=>{
  const allow=new Set(['LOCAL_REQUEST_INVALID','LOCAL_UNDECLARED_ARGUMENT','LOCAL_TEXT_INVALID',
   'LOCAL_REQUEST_ID_REQUIRED','LOCAL_SESSION_INVALID','LOCAL_REQUEST_ID_REUSED_WITH_DIFFERENT_INPUT',
   'LOCAL_PERSIST_INVALID','LOCAL_PERSIST_REQUIRES_OPERATOR_AND_USER','LOCAL_DURABLE_SESSION_REQUIRES_EXPLICIT_OPT_IN',
-  'SESSION_CHAT_OWNER_RECEIPT_INVALID','SESSION_CHAT_FRAME_READBACK_FAILED']);
+  'SESSION_CHAT_OWNER_RECEIPT_INVALID','SESSION_CHAT_FRAME_READBACK_FAILED','HOST_PORT_OWNER_PROOF_INVALID']);
  return allow.has(code)?code:'LOCAL_SESSION_FAILURE';
 };
 function configuredLocalRuntime(sourceReceipt){
@@ -136,19 +136,24 @@ export async function runLocalSessionLines(input=process.stdin,output=process.st
  * separately authorized Host. It neither invokes MCP nor writes a second state.
  * Only an in-process source verifier receipt can enable the owner route.
  */
-function hostIngressBlank(code){
+function hostIngressBlank(code,{stateEffect='NO_NEW_WRITE_ATTESTED',reportedTurn=null}={}){
+ const uncertain=stateEffect==='UNKNOWN_AFTER_RUNTIME_ATTEMPT'||stateEffect==='COMMITTED_UNDELIVERED';
  const slots={
-  ESITO:'NOT_RUN | HOST_ONLY | NO_VERIFIED_IKANT_ANSWER',A:'',
+  ESITO:(uncertain?'UNKNOWN | HOST_ONLY | NO_VERIFIED_IKANT_ANSWER':'NOT_RUN | HOST_ONLY | NO_VERIFIED_IKANT_ANSWER'),A:'',
   B:'HOST_PORT: evento elaborato, nessuna risposta originale iKant accettata.',
-  PROVA:'NESSUNA RICEVUTA RUNTIME VALIDA; nessuna consegna nativa attestata.',
-  EDGE:'Turno non verificato: '+code+'. Nessun testo Host puo riempire A.',
+  PROVA:'NESSUNA RICEVUTA RUNTIME ACCETTATA; state_effect='+stateEffect+'; consegna nativa NOT_ATTESTED.',
+  EDGE:'Turno non verificato: '+code+'. '+(uncertain?'Lo stato potrebbe essere avanzato; vietato ripetere con un nuovo requestId.':'Nessun testo Host puo riempire A.'),
   NEXT:'Verificare runner e sorgenti prima di un nuovo turno.'
  };
  const frame=renderOneShell(slots);
  const visual=projectOneShellVisual({frame:{origin:'HOST_METHOD_ONLY',slots,text:frame},route:'HOST_METHOD_ONLY'});
  return Object.freeze({schema:'ikant-edu-session-host-ingress/1',
   status:'NO_VERIFIED_OWNER_ANSWER',origin:'HOST_METHOD_ONLY',
-  owner_status:code,new_turn:false,oneshell:Object.freeze({slots:Object.freeze(slots),text:frame}),
+  owner_status:code,new_turn:false,state_effect:stateEffect,
+  state_may_have_advanced:uncertain,
+  reported_owner_turn:stateEffect==='COMMITTED_UNDELIVERED'&&Number.isInteger(reportedTurn)?reportedTurn:null,
+  retry_policy:uncertain?'NO_AUTOMATIC_RETRY_KEEP_REQUEST_ID':'NO_AUTOMATIC_RETRY',
+  oneshell:Object.freeze({slots:Object.freeze(slots),text:frame}),
   visual,native_chat_delivery:'NOT_ATTESTED',mcp_invoked:false});
 }
 const canonicalRequest=text=>text.normalize('NFKC').trim().replace(/\s+/g,' ');
@@ -188,15 +193,23 @@ export async function runHostIngressLines(input=process.stdin,output=process.std
  try{
   for await(const line of lines){
    if(!line.trim())continue;
-   let result;
+   let result,attempted=false,raw=null;
    try{
     if(line.length>16384)throw new TypeError('LOCAL_REQUEST_INVALID');
     const request=JSON.parse(line);
-    const raw=await runtime.turn(request);
+    attempted=true;
+    raw=await runtime.turn(request);
     result=raw.status==='PASS_SCOPED'
        ?hostIngressAccepted(raw,request.text,sourceReceipt)
        :hostIngressBlank(raw.status==='ALREADY_APPLIED'?'ALREADY_APPLIED':'HOST_PORT_OWNER_PROOF_INVALID');
-   }catch(err){result=hostIngressBlank(safeError(err));}
+   }catch(err){
+     // A turn may already be committed when projection/transport fails.
+     // Never claim rollback, never silently replay with a fresh requestId.
+     const stateEffect=raw?.status==='PASS_SCOPED'?'COMMITTED_UNDELIVERED':
+       attempted?'UNKNOWN_AFTER_RUNTIME_ATTEMPT':'NO_NEW_WRITE_ATTESTED';
+     result=hostIngressBlank(safeError(err),{
+       stateEffect,reportedTurn:raw?.receipt?.turn??null});
+   }
    output.write(JSON.stringify(result)+'\n');
   }
  }finally{runtime.close();}

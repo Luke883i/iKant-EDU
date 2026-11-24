@@ -38,9 +38,9 @@ function specimen(mutator=null){
  }));
  return dir;
 }
-function run(dir){
+function run(dir,events=messages){
  const r=spawnSync(process.execPath,['src/session-bootstrap.mjs','--host-ingress',head,join(dir,'source-lock.json')],{
-  cwd:dir,input:messages.map(m=>JSON.stringify(m)).join('\n')+'\n',
+  cwd:dir,input:events.map(m=>JSON.stringify(m)).join('\n')+'\n',
   encoding:'utf8',timeout:12000,maxBuffer:1048576,
   env:{...process.env,IKANT_LLM_ENDPOINT:'',IKANT_LLM_TOKEN:'',IKANT_SESSION_ALLOW_DURABLE:'',IKANT_SESSION_DB_PATH:''}
  });
@@ -79,4 +79,28 @@ test('PR5 PHYSICAL: baseline genuine Node passes and two independently materiali
    assert.ok(rejected,'SURVIVING_MUTANT: '+name);
   }
  }finally{for(const dir of dirs)rmSync(dir,{force:true,recursive:true});}
+});
+
+test('F3 physical post-commit metadata corruption exposes committed-undelivered state, not no-write', {timeout:45000},()=>{
+ const target="raw.visual.machine_order?.join('|')!=='ESITO|A|B|PROVA|EDGE|NEXT'";
+ const dir=specimen([target,"true"]);
+ try{
+  const first={text:'First actual owner turn',requestId:'f3-first',session:'f3'};
+  const repeat={...first};
+  const second={text:'Second original turn',requestId:'f3-second',session:'f3'};
+  const out=run(dir,[first,repeat,second]);
+  assert.equal(out.status,0,out.stderr);
+  assert.equal(out.rows.length,4);
+  for(const i of [1,3]){
+   assert.equal(out.rows[i].status,'NO_VERIFIED_OWNER_ANSWER');
+   assert.equal(out.rows[i].oneshell.slots.A,'');
+   assert.equal(out.rows[i].state_effect,'COMMITTED_UNDELIVERED');
+   assert.equal(out.rows[i].state_may_have_advanced,true);
+   assert.equal(out.rows[i].retry_policy,'NO_AUTOMATIC_RETRY_KEEP_REQUEST_ID');
+  }
+  assert.equal(out.rows[1].reported_owner_turn,1);
+  assert.equal(out.rows[2].owner_status,'ALREADY_APPLIED');
+  assert.equal(out.rows[2].state_may_have_advanced,false);
+  assert.equal(out.rows[3].reported_owner_turn,2);
+ }finally{rmSync(dir,{force:true,recursive:true});}
 });

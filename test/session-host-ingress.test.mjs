@@ -108,3 +108,16 @@ test('F1 first-message fail-closed diagnostic without contradictory cognitive fa
  assert.match(doc,/F1 first-turn rule/);
  assert.match(doc,/B\/PROVA\/EDGE\/NEXT/);
 });
+
+test('F3 unknown post-attempt state is distinct from a provably unattempted event',async()=>{
+ const first={text:'Prima',requestId:'f3-a',session:'f3'};
+ const bad='{broken';
+ const out=await ingress([bad,first,first]);
+ assert.equal(out.exit,0,out.stderr);
+ assert.equal(out.lines[1].state_effect,'NO_NEW_WRITE_ATTESTED');
+ assert.equal(out.lines[1].state_may_have_advanced,false);
+ assert.equal(out.lines[2].status,'PASS_SCOPED');
+ assert.equal(out.lines[3].owner_status,'ALREADY_APPLIED');
+ assert.equal(out.lines[3].oneshell.slots.A,'');
+ assert.equal(out.lines[3].state_may_have_advanced,false);
+});

@@ -59,7 +59,7 @@ export function projectOneShellVisual({frame,route,originalAnswer=null}={}){
  const slots=parseOneShell(canonical);
  if(route==='HOST_METHOD_ONLY'){
    if(frame.origin!==route||frame.receipt_class!==undefined||
-      originalAnswer!==null||slots.A!==''||!slots.ESITO.startsWith('NOT_RUN')||!slots.B.includes('HOST')||
+      originalAnswer!==null||slots.A!==''||!/^(NOT_RUN|UNKNOWN)\b/.test(slots.ESITO)||!slots.B.includes('HOST')||
       !slots.PROVA.includes('NESSUNA RICEVUTA'))
      throw new TypeError('VISUAL_HOST_CANNOT_CLAIM_RUNTIME');
  }else if(frame.origin!==route||frame.native_chat_delivery!=='NOT_ATTESTED'||
