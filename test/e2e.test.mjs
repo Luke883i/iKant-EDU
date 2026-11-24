@@ -1494,3 +1494,15 @@ test('ONESHELL HTTP wire: bearer-bound real MCP call returns a bounded software-
   }finally{await new Promise(resolve=>server.close(resolve));}
 });
 
+test('ONESHELL Project contract: prompt describes Host-only vs MCP runtime and stays below 8k bytes',()=>{
+  const prompt=readFileSync(new URL('../project/PROMPT.md',import.meta.url),'utf8');
+  const readme=readFileSync(new URL('../README.md',import.meta.url),'utf8');
+  assert.ok(Buffer.byteLength(prompt,'utf8')<=8000);
+  for(const name of ['ESITO','A','B','PROVA','EDGE','NEXT'])assert.match(prompt,new RegExp(`\\b${name}\\b`));
+  for(const phrase of ['HOST_ONLY','RUNTIME_LOCALE_VERIFICATO','LOCAL_MCP_SOFTWARE','NOT_ATTESTED','structuredContent.oneshell','ALREADY_APPLIED'])
+    assert.ok(prompt.includes(phrase),phrase);
+  assert.match(prompt,/without an observed MCP call/i);
+  assert.match(prompt,/user-pasted JSON.*NOT tool evidence/i);
+  assert.match(readme,/OneShell in ChatGPT/);
+  assert.equal(GOLD_IDS.length,17);
+});

@@ -1,5 +1,66 @@
 # iKant-EDU
 
+## OneShell in ChatGPT: who actually answered?
+
+**Host ChatGPT is the visible chat speaker.** A pasted Project prompt does not run
+Node, install an MCP connector, create a native iKant actor, or persist a
+cognitive session. The canonical prompt is `project/PROMPT.md` (under 8,000
+UTF-8 bytes). Copy it into the **Project instructions** of a new or existing
+ChatGPT Project, then test the answer. This is a manual setup; the repository
+cannot attest that the installed text matches the Git source.
+
+The six ordered OneShell regions are **ESITO | A | B | PROVA | EDGE | NEXT**.
+The answer belongs in A; the Host/runtime distinction and proof must remain
+visible in the other regions. Present them in a readable native layout when
+available, otherwise as plain text. This is a **presentation contract**,
+not a ChatGPT widget, second agent, digital signature or native UI extension.
+
+**Path 1 -- no actual `ikant_turn` tool call:**
+
+```text
+ESITO | NOT_RUN | HOST_ONLY
+A | HOST ChatGPT (non runtime iKant): questa risposta deriva solo dalla chat.
+B | HOST: ikant_turn NON ESEGUITO.
+PROVA | NESSUNA RICEVUTA RUNTIME.
+EDGE | Nessuna connessione/esecuzione MCP iKant osservata.
+NEXT | Collegare e invocare il server MCP, se disponibile.
+```
+
+**Path 2 -- actual connected `ikant_turn`:** the tool now returns an extra
+`structuredContent.oneshell` with `schema=ikant-edu-oneshell/1`, six `slots`
+and a `text` rendering. `slots.A` equals the **exact original runtime answer**;
+`PROVA` reports verified local request/answer/state SHA-256, provider flag and
+persistence readback status. `B` is labelled *SERVER*, not ChatGPT. A Host may
+report a tool invocation only if it really observed it and must not treat a
+user-pasted JSON as that invocation. The server uses
+`verifyLocalTurnReceipt` before issuing the OneShell. The digest is a
+**software self-receipt**, not a trusted external signature. The UI and native
+message delivery remain `NOT_ATTESTED` even with a valid receipt.
+
+**Retry or error:** a duplicate request ID returns `ALREADY_APPLIED` without
+re-issuing the original answer or a fake OneShell. A tool failure remains
+Host-only/unknown, never silently falls back to a purported iKant voice.
+
+### What the real runtime needs
+
+1. Node 22.13+ and the checked-out source; `npm ci --offline --ignore-scripts`.
+2. Start `npm run mcp` in a compatible, *actually connected* MCP client. This
+   starts the stdio server. Local HTTP is loopback-only and is **not** by
+   itself a deployable remote ChatGPT connector.
+3. Invoke `ikant_turn` using its declared schema; inspect the returned
+   `structuredContent.oneshell`, `receipt`, and `persistence`. A local CLI
+   demo or GitHub green CI does not prove a connected ChatGPT Project.
+4. In a real ChatGPT Project conversation, verify both the installed prompt
+   and the actual connected-tool call with independently observed evidence.
+
+**Backwards DoD:** `SOURCE` = canonical prompt, 17 Gold and the OneShell
+serializer with hostile-text tests; `TARGET_RUNTIME` = actual `ikant_turn`
+through stdio/HTTP and receipt readback with source identity; `EXTERNAL` =
+installed Project, real connected MCP tool and human ability to distinguish
+Host from server. Local CI can qualify the first two; the third needs a real
+field witness. No native C72/C135/C87/C125 ownership is transplanted from
+legacy iKant_EDU, and no CORA approval or engine is imported.
+
 **Canonical Project algorithm:** [`project/PROMPT.md`](project/PROMPT.md) is the sole host-facing instruction source. There is intentionally **no `PROMPT.txt` duplicate**. Its P0–P9 decision procedure is a method projected into ChatGPT, not a claim that the Node MCP process or any of the 17 Gold was executed by the host.
 
 **HTTP identities (PR #1 hardening):** The loopback HTTP transport now uses an operator-pinned principal per bearer credential; clients cannot supply identity or permission fields. Single-tenant `IKANT_MCP_TOKEN` remains supported. For multiple local principals supply `IKANT_HTTP_IDENTITIES_JSON='[{"principal":"alice","token":"<random secret of 24+ chars>"},{"principal":"bob","token":"<independent secret>"}]'` instead of `IKANT_MCP_TOKEN` (keep credentials out of Git and logs). Duplicate tokens or principal names fail before binding. `IKANT_PROVIDER_MEDIA=1` and `IKANT_ALLOW_FEEDBACK=1` now reach HTTP as they do stdio; neither can be turned on by a model tool argument. This is **loopback credential isolation**, not public OAuth, TLS, reverse-proxy trust or ChatGPT SDK interoperability certification.
