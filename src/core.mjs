@@ -531,8 +531,14 @@ export function evaluateCentralCoherence(input,actual,opts={}) {
     ablateGraph:opts.ablateGraph===true,
     ablateFaculties:{...flags,social:true,planning:true}}):null;
   const conditionalSocial=pairAvailable&&planningOnly.lesion_mode!==joint.mode;
+  // Metacognitive *source accounting*, not confidence in world truth. Related
+  // to uncertainty monitoring in cognitive neuroscience only by functional analogy.
+  const evaluations=contrasts.filter(x=>!x.already_ablated).length+Number(pairAvailable);
   return {
     schema:'ikant-edu-central-coherence/1',authority:0,
+    bounded_computation:{observed_lesion_evaluations:evaluations,max_lesion_evaluations:8},
+    metacognitive_monitor:{caller_feedback_count:input.state.calibration?.total??0,
+      feedback_evidence_class:'CALLER_ATTRIBUTED_ONLY',world_accuracy_attested:false},
     core:'src/core.mjs#evaluateCausalLesion',single_state:true,
     baseline_mode:actual.mode,contrasts,
     two_by_two_social_planning:{status:pairAvailable?'OBSERVED_LOCAL_MODES':'NOT_TESTED_PREABLATED',
@@ -553,6 +559,13 @@ export function validateCentralCoherence(c) {
       c.control_effect!=='UNAVAILABLE'||c.consciousness_claim!==false||
       c.full_gold_coverage!==false||c.source_or_host_attestation!=='NOT_ATTESTED'||
       c.interpretation!=='DECISION_MODE_CONTRASTS_NOT_EMERGENT_OR_PHENOMENAL_EFFICACY'||
+      c.bounded_computation?.max_lesion_evaluations!==8 ||
+      !Number.isSafeInteger(c.bounded_computation?.observed_lesion_evaluations) ||
+      c.bounded_computation.observed_lesion_evaluations<0 || c.bounded_computation.observed_lesion_evaluations>8 ||
+      c.metacognitive_monitor?.feedback_evidence_class!=='CALLER_ATTRIBUTED_ONLY' ||
+      c.metacognitive_monitor?.world_accuracy_attested!==false ||
+      !Number.isSafeInteger(c.metacognitive_monitor?.caller_feedback_count) ||
+      c.metacognitive_monitor.caller_feedback_count<0 ||
       typeof c.baseline_mode!=='string'||!Array.isArray(c.contrasts)||c.contrasts.length!==7)return false;
     const names=['SOCIAL','PLANNING','SEMANTIC','LEARNING','RELATIONS','GRAPH','RETICULUM'];
     if(c.contrasts.some((x,i)=>x.facet!==names[i]||x.baseline_mode!==c.baseline_mode||
@@ -560,6 +573,7 @@ export function validateCentralCoherence(c) {
       typeof x.already_ablated!=='boolean'||
       x.decision_changed!==(x.lesion_mode!==c.baseline_mode&&!x.already_ablated)))return false;
     const x=c.two_by_two_social_planning;
+    if(c.bounded_computation.observed_lesion_evaluations!==c.contrasts.filter(y=>!y.already_ablated).length+Number(x?.status==='OBSERVED_LOCAL_MODES'))return false;
     if(!x||!['OBSERVED_LOCAL_MODES','NOT_TESTED_PREABLATED'].includes(x.status))return false;
     if(x.status==='OBSERVED_LOCAL_MODES')return typeof x.both_ablated_mode==='string'&&
       typeof x.planning_only_mode==='string'&&
