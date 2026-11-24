@@ -1,7 +1,7 @@
 name: session-chat-offline-handoff
 on:
   push:
-    branches: [main, 'prepr/**']
+    branches: [main, 'prepr/**', 'feat/**']
   workflow_dispatch:
 permissions:
   contents: read
