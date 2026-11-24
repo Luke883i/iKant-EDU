@@ -1,5 +1,9 @@
 # iKant-EDU
 
+**S2 bounded cognitive integration:** [DoD, owners and falsification](docs/S2_COGNITIVE_INTEGRATION.md). The core distinguishes subject scope, requires explicit prior-turn feedback binding, and keeps measured same-state central coherence non-authoritative. These local properties do not attest native ChatGPT ingress.
+
+**Central cognitive unity principle:** Un solo iKant-EDU, un solo core, una sola autorita di scrittura; molte facolta cognitive coordinate, misurate e falsificabili. The principle is enforced by the [S2 AND-DoD contract](contracts/s2-cognitive-integration-dod.json), not a new runtime owner.
+
 **Canonical OneShell identity:** [logo](assets/branding/ikant-oneshell.png) · **iKant OneShell**. One verified emblem, embedded in the existing one-ZIP handoff. The Host renders the logo and exact title ABOVE ESITO, then six vertically stacked regions; if image bytes are inaccessible or invalid, use title-only and disclose the gap. The original iKant A, machine B and native UI attestation are unchanged.
 
 **Current session-chat A ownership:** [design/DoDs](docs/SESSION_CHAT_A_OWNER.md). A is original iKant Node output or exactly blank; the Host never authors A. MCP is a separate surface.
