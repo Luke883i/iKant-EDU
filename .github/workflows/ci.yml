@@ -44,8 +44,10 @@ jobs:
         run: node --test test/pr3-visual.test.mjs test/pr3-session-chat.test.mjs test/pr3-contract.test.mjs
       - name: PR3 bootstrap/readback and cross-process continuity
         run: node --test test/pr3-bootstrap.test.mjs test/pr3-continuity.test.mjs
-      - name: F1/F3 Host ingress and physical postcommit tests
-        run: node --test test/session-host-ingress.test.mjs test/session-host-physical.test.mjs
+      - name: F1 first-turn contract and Host ingress runtime
+        run: node --test test/session-host-ingress.test.mjs
+      - name: F3 postcommit physical mutations and state-effect readback
+        run: node --test test/session-host-physical.test.mjs
       - name: F2/F4 Host visual provenance and vertical stack tests
         run: node --test test/pr3-visual.test.mjs
       - name: Full target-native test suite
