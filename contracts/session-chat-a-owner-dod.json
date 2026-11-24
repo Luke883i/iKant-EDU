@@ -2,7 +2,7 @@
   "schema": "ikant-session-chat-a-owner-dod/1",
   "authority": 0,
   "base_head": "a1f8a0ce98af1a347ce98065720de6be132f3978",
-  "abstract_dod": "For every substantive EDU turn in ChatGPT session-chat, A is exactly the unmodified answer of one independently observed, source-verified SESSION_CHAT_LOCAL_NODE turn with valid local receipt, or the empty string. The Host owns runner selection, display, and diagnostics, never A. No MCP, second cognitive owner, second writer, invented continuity, fake automatic dispatch, or permission inferred from user input.",
+  "abstract_dod": "One original iKant A or exactly blank per EDU turn; first-turn missing runner has diagnostic only; Host B is a distinct self-reported view without changing software B; postcommit rejection discloses state advance/uncertainty and prohibits automatic replay; six sections are stacked vertically, full width, on desktop and mobile. No implicit MCP, second writer, ChatGPT hook or certified native rendering.",
   "host_chosen_session_port": {
     "what_required": "For each substantive EDU user turn: Host selects how to materialize/reuse an actual approved Node >=22.13 session-local interceptor, e.g. existing source-verified src/session-bootstrap.mjs --host-ingress <HEAD> <ABSOLUTE_SOURCE_LOCK> (or equivalent verified host runner). Dispatch unchanged user text as JSON-lines with unique requestId; accept only genuine observed PASS_SCOPED owner result. Maintain one process for ephemeral continuity. No MCP.",
     "how_delegated": "Host chooses the real execution tool, process transport, and UI layout; no implicit MCP, embedded connector, fixed container API, browser automation, or fake runtime bridge is mandated.",
@@ -19,9 +19,13 @@
     "NO_MCP_IN_SESSION_CHAT",
     "ONE_COGNITIVE_TURN_OWNER",
     "ONE_STATE_VAULT_WRITER",
-    "NO_NATIVE_AUTORUN_CLAIM"
+    "NO_NATIVE_AUTORUN_CLAIM",
+    "FIRST_TURN_DIAGNOSTIC_ONLY_WHEN_BLOCKED",
+    "MACHINE_B_IMMUTABLE_HOST_B_SELF_REPORTED",
+    "POSTCOMMIT_EFFECT_NOT_HIDDEN",
+    "SIX_VERTICAL_SECTIONS_NO_PARALLEL_A_B"
   ],
-  "global_and_dod": "S1 AND S2 AND T1 AND T2 AND T3 AND T4 AND T5 AND X1",
+  "global_and_dod": "S1 AND S2 AND T1 AND T2 AND T3 AND T4 AND T5 AND F1 AND F2 AND F3 AND F4 AND X1 AND X2",
   "nodes": [
     {
       "id": "S1",
@@ -63,8 +67,34 @@
       "scope": "EXTERNAL",
       "oracle": "Actual ChatGPT session automatically invokes an authorized verified runner for every substantive EDU user turn; independent observed no-response leaves A empty; user verifies display",
       "state": "BLOCKED_EXTERNAL"
+    },
+    {
+      "id": "F1",
+      "scope": "SOURCE",
+      "oracle": "First EDU message handled without ceremony; no verified local Node => A blank and only actionable diagnostics in B/PROVA/EDGE/NEXT."
+    },
+    {
+      "id": "F2",
+      "scope": "SOURCE",
+      "oracle": "Explicit Host observation creates a separate read-only B; machine B and original A hashes unchanged; forged projections rejected."
+    },
+    {
+      "id": "F3",
+      "scope": "TARGET_RUNTIME",
+      "oracle": "Physical postcommit metadata mutant yields A blank with COMMITTED_UNDELIVERED, turn readback, no automatic replay; unknown attempts acknowledged conservatively."
+    },
+    {
+      "id": "F4",
+      "scope": "SOURCE",
+      "oracle": "Six vertical full-width sections one column on desktop/mobile, A above B; layout model and Markdown order regression oracles."
+    },
+    {
+      "id": "X2",
+      "scope": "EXTERNAL",
+      "oracle": "Real ChatGPT client renders six vertical sections and genuine Host B while preserving exact original A.",
+      "state": "BLOCKED_EXTERNAL"
     }
   ],
-  "result_ceiling": "PASS_SCOPED_SOURCE_AND_LOCAL_HOST_INGRESS; EXTERNAL_CHATGPT_AUTODISPATCH_NOT_ATTESTED",
+  "result_ceiling": "PASS_SCOPED_SOURCE_AND_TARGET_LOCAL_RUNTIME; X1/X2_BLOCKED_EXTERNAL",
   "rollback": "Revert only this A-owner session-chat slice; no second owner, MCP installation, or alteration of main or installed Project instructions."
 }

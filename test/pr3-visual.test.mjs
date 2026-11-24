@@ -47,9 +47,10 @@ test('H4.3 graphical Host shell is one read-only frame with a dominant original 
  assert.equal(layout.enclosure,'SINGLE_CONTIGUOUS_SIX_SLOT_FRAME');
  assert.equal(layout.separate_slot_cards,false);
  assert.deepEqual(layout.order,['ESITO','A','B','PROVA','EDGE','NEXT']);
- assert.equal(layout.desktop.A,'PRIMARY_TWO_THIRDS');
- assert.equal(layout.desktop.B,'SMALL_HOST_ONE_THIRD');
- assert.equal(layout.mobile,'SIX_STACKED_WITH_A_FULL_WIDTH');
+ assert.equal(layout.desktop.A,'FULL_WIDTH_DOMINANT');
+ assert.equal(layout.desktop.columns,1);
+ assert.equal(layout.desktop.B,'FULL_WIDTH_BELOW_A');
+ assert.equal(layout.mobile,'SIX_VERTICAL_SECTIONS_FULL_WIDTH');
  assert.equal(layout.B,'HOST_OBSERVATIONS_ONLY_SOFTWARE_B_REMAINS_IN_CANONICAL_FRAME');
  assert.equal(layout.native_ui_attested,false);
  assert.equal(layout.host_delivery_attested,false);
@@ -77,4 +78,22 @@ test('F2 Host B is a separate self-reported projection without mutating original
  assert.doesNotMatch(host.markdown_fallback_utf8,/SOFTWARE_LOCAL_NODE_SUMMARY/);
  assert.throws(()=>projectHostObservedVisual({projection:{...machine},hostObservation:'forged'}),/PROJECTION_INVALID/);
  assert.throws(()=>projectHostObservedVisual({projection:machine,hostObservation:''}),/PROJECTION_INVALID/);
+});
+
+test('F4 vertical OneShell: six ordered full-width sections, no parallel A/B',()=>{
+ const frame=hostMethodOnlyFrame();
+ const x=projectOneShellVisual({frame,route:'HOST_METHOD_ONLY'});
+ for(const spec of [VISUAL_CONTRACT,HOST_VISUAL_RENDER_PLAN]){
+  assert.equal(spec.stack_axis,'VERTICAL');
+  assert.equal(spec.columns,1);
+  assert.equal(spec.side_by_side,false);
+ }
+ assert.equal(x.host_render_plan.desktop.columns,1);
+ assert.equal(x.host_render_plan.desktop.A,'FULL_WIDTH_DOMINANT');
+ assert.equal(x.host_render_plan.desktop.B,'FULL_WIDTH_BELOW_A');
+ assert.equal(x.host_render_plan.mobile,'SIX_VERTICAL_SECTIONS_FULL_WIDTH');
+ const order=['**ESITO**','## A ·','### B ·','### PROVA ·','### EDGE ·','### NEXT ·'];
+ const positions=order.map(label=>x.markdown_fallback_utf8.indexOf(label));
+ assert.ok(positions.every(y=>y>=0));
+ assert.deepEqual(positions,[...positions].sort((a,b)=>a-b));
 });

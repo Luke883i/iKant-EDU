@@ -35,8 +35,9 @@ export const HOST_VISUAL_RENDER_PLAN=Object.freeze({
  schema:'ikant-edu-host-layout-plan/1',authority:0,
  renderer:'REAL_HOST_LAYOUT_IF_AVAILABLE_ELSE_MARKDOWN',
  enclosure:'SINGLE_CONTIGUOUS_SIX_SLOT_FRAME',separate_slot_cards:false,
- desktop:Object.freeze({A:'PRIMARY_TWO_THIRDS',B:'SMALL_HOST_ONE_THIRD'}),
- mobile:'SIX_STACKED_WITH_A_FULL_WIDTH',
+ stack_axis:'VERTICAL',columns:1,side_by_side:false,
+ desktop:Object.freeze({columns:1,A:'FULL_WIDTH_DOMINANT',B:'FULL_WIDTH_BELOW_A'}),
+ mobile:'SIX_VERTICAL_SECTIONS_FULL_WIDTH',
  order:Object.freeze(['ESITO','A','B','PROVA','EDGE','NEXT']),
  A:'VERIFIED_OWNER_ANSWER_EXACT_OR_EMPTY_NO_HOST_AUTHORSHIP',
  B:'HOST_OBSERVATIONS_ONLY_SOFTWARE_B_REMAINS_IN_CANONICAL_FRAME',
@@ -47,8 +48,9 @@ export const HOST_VISUAL_RENDER_PLAN=Object.freeze({
  native_ui_attested:false,host_delivery_attested:false,executable:false
 });
 export const VISUAL_CONTRACT=Object.freeze({
- schema:'ikant-edu-host-visual/1',authority:0,layout:'SINGLE_CONTIGUOUS_SIX_SLOT',
- focus:'A',a_weight:3,support_weight:1,mobile:'SIX_SLOTS_STACKED',
+ schema:'ikant-edu-host-visual/1',authority:0,layout:'SINGLE_CONTIGUOUS_SIX_SLOT_VERTICAL',
+ stack_axis:'VERTICAL',columns:1,side_by_side:false,
+ focus:'A',a_weight:3,support_weight:1,mobile:'SIX_VERTICAL_SECTIONS_FULL_WIDTH',
  logo:'TEXT_ONLY_UNLESS_SOURCE_ASSET_VERIFIED',status:'NON_INTERACTIVE',
  native_ui_attested:false,host_delivery_attested:false,executable:false
 });

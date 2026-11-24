@@ -85,3 +85,16 @@ test('H4.3/H4.4 Project Host layout is a conditional real UI action; source inve
   ['scripts/verify-session-handoff.py','source-lock.json']);
  assert.ok(doc.handoff_candidate.global.includes('H4.4'));
 });
+
+test('F1-F4 reticular contract has non-compensatory SOURCE, TARGET_RUNTIME and EXTERNAL leaves',()=>{
+ const contract=JSON.parse(readFileSync(new URL('../contracts/session-chat-a-owner-dod.json',import.meta.url),'utf8'));
+ for(const id of ['F1','F2','F3','F4','X1','X2']){
+  assert.ok(contract.nodes.some(n=>n.id===id),id);
+  assert.ok(contract.global_and_dod.includes(id),id);
+ }
+ assert.equal(contract.nodes.find(n=>n.id==='X2').state,'BLOCKED_EXTERNAL');
+ const prompt=readFileSync(new URL('../project/PROMPT.md',import.meta.url),'utf8');
+ assert.ok(Buffer.byteLength(prompt,'utf8')<=8000);
+ assert.match(prompt,/six VERTICAL stacked full-width sections/);
+ assert.match(prompt,/A THEN B, NEVER parallel/);
+});
