@@ -1,5 +1,7 @@
 # Session-chat A owner-only contract
 
+**F1 first-turn rule.** The first user message is an EDU event, not an admission ceremony. Without a real approved Node receipt, A remains empty; B/PROVA/EDGE/NEXT contain only diagnostics and one next safe action, not an invented cognitive answer.
+
 **Abstract DoD.** On every substantive EDU turn, OneShell A contains exactly the answer returned by an actually invoked and source-verified SESSION_CHAT_LOCAL_NODE process with a valid local receipt, or A is the empty string. The Host is forbidden to author, rewrite, summarize or place placeholders in A. B, PROVA, EDGE and NEXT may show Host observations and missing-proof diagnostics; no seventh region.
 
 **Integration port, not MCP.** The Host chooses HOW to reach a real authorized Node >=22.13 execution surface available in the session. It does not choose WHAT constitutes success: verify Git HEAD/source-lock or independent GitHub artifact digest, start the existing session-bootstrap.mjs --run entrypoint with a locked source, send the original user text through the existing session-chat.mjs JSON-lines protocol with a unique requestId, and actually read a PASS_SCOPED response. Keep the same running process for ephemeral continuity; retries use the same requestId. A restart is not continuity. Source verification and ChatGPT native UI delivery are separate from local self-receipts.

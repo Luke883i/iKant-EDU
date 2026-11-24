@@ -97,3 +97,14 @@ test('PR5 HOST PROMPT: WHAT fixed, HOW delegated, no invented native chat interc
  for(const token of ['--host-ingress','Host chooses HOW','A=""','NO NATIVE CHATGPT HOOK','NO MCP','BLOCKED_EXTERNAL'])
   assert.ok(prompt.includes(token),token);
 });
+
+test('F1 first-message fail-closed diagnostic without contradictory cognitive fallback',()=>{
+ const p=readFileSync(new URL('../project/PROMPT.md',import.meta.url),'utf8');
+ assert.match(p,/first message is already a substantive EDU turn/);
+ assert.match(p,/Treat the question immediately as an EDU event/);
+ assert.match(p,/Without verified Node output A is exactly empty/);
+ assert.doesNotMatch(p,/Answer the real question without waiting for activation/);
+ const doc=readFileSync(new URL('../docs/SESSION_CHAT_A_OWNER.md',import.meta.url),'utf8');
+ assert.match(doc,/F1 first-turn rule/);
+ assert.match(doc,/B\/PROVA\/EDGE\/NEXT/);
+});
