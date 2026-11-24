@@ -11,6 +11,7 @@ import {SOURCE_FILES} from '../src/session-bootstrap.mjs';
 
 const ROOT=resolve(fileURLToPath(new URL('..',import.meta.url)));
 export const REPOSITORY='Luke883i/iKant-EDU';
+export const VERIFIER_PATH='scripts/verify-session-handoff.py';
 const REG_SHA=/^[a-f0-9]{40}$/;
 const MAX_FILE=262144;
 const pathOK=p=>typeof p==='string'&&/^[A-Za-z0-9_./-]+$/.test(p)&&
@@ -187,18 +188,21 @@ export function buildFromGit({directory=ROOT}={}){
   const bytes=read(path);
   return {path,sha:blobSha(bytes),sha256:hash('sha256',bytes)};
  });
+ const verifierBytes=read(VERIFIER_PATH);
+ const handoff_verifier={path:VERIFIER_PATH,sha:blobSha(verifierBytes),sha256:hash('sha256',verifierBytes)};
  const lock={schema:'ikant-session-source-lock/1',repository:REPOSITORY,head,tree,
-   blobs,git_origin:'LOCAL_GIT_OBJECT_READBACK_NOT_SIGNATURE'};
+   blobs,handoff_verifier,git_origin:'LOCAL_GIT_OBJECT_READBACK_NOT_SIGNATURE'};
  const payload=new Map(files.map(path=>[path,read(path)]));
+ payload.set(VERIFIER_PATH,verifierBytes);
  payload.set('source-lock.json',Buffer.from(JSON.stringify(lock,null,2)+'\n','utf8'));
  return {head,tree,files,payload,lock};
 }
 export function stagePayload(payload,out){
  const dest=resolve(out);
  if(existsSync(dest))die('STAGING_DESTINATION_ALREADY_EXISTS');
- if(!(payload instanceof Map)||payload.size!==SOURCE_FILES.length+1)die('STAGING_PAYLOAD_INVALID');
+ if(!(payload instanceof Map)||payload.size!==SOURCE_FILES.length+2)die('STAGING_PAYLOAD_INVALID');
  for(const [path,bytes] of payload){
-  if(!pathOK(path)||(!SOURCE_FILES.includes(path)&&path!=='source-lock.json')||
+  if(!pathOK(path)||(!SOURCE_FILES.includes(path)&&path!=='source-lock.json'&&path!==VERIFIER_PATH)||
      !Buffer.isBuffer(bytes)||bytes.length>MAX_FILE)die('STAGING_PATH_OR_BYTES_INVALID');
  }
  for(const [path,bytes] of payload){

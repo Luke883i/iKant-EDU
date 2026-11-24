@@ -16,9 +16,7 @@ REPO = "Luke883i/iKant-EDU"
 MAX_ARCHIVE = 1048576
 MAX_FILE = 262144
 MAX_ENTRIES = 64
-REQUIRED = {"package.json", "ontology.json", "src/core.mjs", "src/store.mjs",
-            "src/session-bootstrap.mjs", "src/session-chat.mjs", "src/oneshell.mjs",
-            "src/oneshell-visual.mjs"}
+VERIFIER_PATH = "scripts/verify-session-handoff.py"
 
 
 def permitted_runtime_file(name):
@@ -57,14 +55,14 @@ def verify_and_extract(archive_path, expected_head, expected_archive_sha256, des
     try:
         with zipfile.ZipFile(file) as archive:
             infos = archive.infolist()
-            if not 2 <= len(infos) <= MAX_ENTRIES + 1:
+            if not 3 <= len(infos) <= MAX_ENTRIES + 2:
                 fail("ENTRY_COUNT_BOUNDS")
             for item in infos:
                 mode = item.external_attr >> 16
                 if (
                     not valid_name(item.filename)
                     or item.filename in entries
-                    or (item.filename != "source-lock.json" and not permitted_runtime_file(item.filename))
+                    or (item.filename not in ("source-lock.json", VERIFIER_PATH) and not permitted_runtime_file(item.filename))
                     or item.is_dir()
                     or item.flag_bits & 1
                     or item.file_size > MAX_FILE
@@ -98,11 +96,15 @@ def verify_and_extract(archive_path, expected_head, expected_archive_sha256, des
     ):
         fail("LOCK_METADATA")
     paths = [x.get("path") for x in blobs if isinstance(x, dict)]
+    verifier = lock.get("handoff_verifier")
     if (len(paths) != len(blobs) or len(set(paths)) != len(blobs)
-            or len(entries) != len(blobs) + 1
-            or not REQUIRED.issubset(set(paths))
-            or set(entries) != set(paths + ["source-lock.json"])):
-        fail("FILE_SET")
+            or len(entries) != len(blobs) + 2
+            or not isinstance(verifier, dict)
+            or verifier.get("path") != VERIFIER_PATH
+            or set(entries) != set(paths + ["source-lock.json", VERIFIER_PATH])
+            or git_sha(entries[VERIFIER_PATH]) != verifier.get("sha")
+            or hashlib.sha256(entries[VERIFIER_PATH]).hexdigest() != verifier.get("sha256")):
+        fail("FILE_SET_OR_VERIFIER_DRIFT")
     for row in blobs:
         path = row["path"]
         data = entries[path]

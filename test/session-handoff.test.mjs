@@ -53,8 +53,8 @@ test('HANDOFF stage: deterministic Git object payload, 9 runtime files + one loc
  for(const [path,bytes] of a.payload)assert.deepEqual(bytes,b.payload.get(path));
  const dir=mkdtempSync(join(tmpdir(),'ikant-handoff-stage-'));
  try{
-  const out=join(dir,'runtime');assert.equal(stagePayload(a.payload,out).files,10);
-  assert.deepEqual(readdirSync(out).sort(),['ontology.json','package.json','source-lock.json','src']);
+  const out=join(dir,'runtime');assert.equal(stagePayload(a.payload,out).files,SOURCE_FILES.length+2);
+  assert.deepEqual(readdirSync(out).sort(),['ontology.json','package.json','scripts','source-lock.json','src']);
   for(const [path,bytes] of a.payload)assert.deepEqual(readFileSync(join(out,path)),bytes);
   assert.throws(()=>stagePayload(a.payload,out),/ALREADY_EXISTS/);
  }finally{rmSync(dir,{recursive:true,force:true})}
@@ -107,7 +107,7 @@ test('HANDOFF one-layer offline ZIP: bounded verify -> original source-lock Node
  try{
   stagePayload(a.payload,stage);zipStage(stage,zip);
   const verified=JSON.parse(verifyZip(zip,a.head,dest));
-  assert.equal(verified.files,10);
+  assert.equal(verified.files,SOURCE_FILES.length+2);
   assert.equal(verified.origin,'ARCHIVE_DIGEST_CHECKED_SUPPLIER_NOT_ATTESTED');
   assert.equal(verified.archive_sha256,sha256(readFileSync(zip)));
   const child=spawn(process.execPath,['src/session-bootstrap.mjs','--run',a.head,join(dest,'source-lock.json')],
@@ -156,7 +156,7 @@ test('HANDOFF provenance: verified GitHub digest anchor blocks a self-consistent
   stagePayload(a.payload,stage);
   const original=join(dir,'original.zip');zipStage(stage,original);
   const approvedDigest=sha256(readFileSync(original));
-  assert.equal(JSON.parse(verifyZip(original,a.head,join(dir,'original-ok'),approvedDigest)).files,10);
+  assert.equal(JSON.parse(verifyZip(original,a.head,join(dir,'original-ok'),approvedDigest)).files,SOURCE_FILES.length+2);
   const tamperedStage=join(dir,'altered');
   cpSync(stage,tamperedStage,{recursive:true});
   const target=join(tamperedStage,'ontology.json');
@@ -239,4 +239,28 @@ test('H4.1 conservative scanning: no forged comments; templates do not bypass de
  assert.deepEqual(scanRefs('const x = '+q+"import('./fake.mjs')"+q+';','src/core.mjs'),[]);
  const dynamic='const x = '+q+"value [object Promise]"+q+';';
  assert.throws(()=>scanRefs(dynamic,'src/core.mjs'),/UNSUPPORTED_TEMPLATE_DEPENDENCY/);
+});
+
+test('H4.2 self-contained one ZIP includes a pinned verifier with no second download',()=>{
+ const a=buildFromGit({directory:ROOT});
+ const v=a.lock.handoff_verifier;
+ assert.equal(v.path,'scripts/verify-session-handoff.py');
+ assert.deepEqual(a.payload.get(v.path),readFileSync(join(ROOT,v.path)));
+ assert.equal(v.sha256,sha256(a.payload.get(v.path)));
+ assert.equal(a.payload.size,SOURCE_FILES.length+2);
+ assert.equal(a.lock.blobs.length,SOURCE_FILES.length);
+});
+test('H4.2 negative: helper tampering is detected by independent archive digest',()=>{
+ const dir=mkdtempSync(join(tmpdir(),'ikant-handoff-helper-'));
+ try{
+  const a=buildFromGit({directory:ROOT}),stage=join(dir,'stage');
+  stagePayload(a.payload,stage);
+  const approved=join(dir,'approved.zip');zipStage(stage,approved);
+  const expected=sha256(readFileSync(approved));
+  const attack=join(dir,'altered');cpSync(stage,attack,{recursive:true});
+  const helper=join(attack,'scripts/verify-session-handoff.py');
+  writeFileSync(helper,readFileSync(helper,'utf8')+'\n# unapproved change\n');
+  const zip=join(dir,'attack.zip');zipStage(attack,zip);
+  assert.throws(()=>verifyZip(zip,a.head,join(dir,'reject'),expected),/ARCHIVE_DIGEST_MISMATCH/);
+ }finally{rmSync(dir,{recursive:true,force:true})}
 });
