@@ -9,3 +9,17 @@
 **Backward AND-DoD.** S1: blank A in host mode plus non-PASS software guard. S2: canonical Project instructions and Host-chosen local Node port. T1: two actual JSONL turns in one Node process. T2: negative status/duplicate/forgery tests. T3: real physical mutations killed by regression tests. X1: independent actual ChatGPT field witness that every substantive message triggers a qualified runner and displays an empty A on failure. Local source/runtime claims can PASS_SCOPED. X1 remains BLOCKED_EXTERNAL until genuinely observed, since a Project prompt cannot install a native message interceptor.
 
 Full acceptance graph: contracts/session-chat-a-owner-dod.json. Rollback is limited to this semantic slice; no MCP, second writer or cognitive owner is added.
+
+## PR5 host-selected materialized local ingress (candidate)
+
+**HOW remains Host-owned.** When this conversation actually has an approved code runner and a checked-out Git SHA or a verified GitHub single-ZIP source image, the Host may choose its own process-management strategy. The repository now also supplies a *reference transport* using the existing bootstrap process:
+
+```sh
+node src/session-bootstrap.mjs --host-ingress <PINNED_HEAD> <ABSOLUTE_PATH_TO_SOURCE_LOCK>
+```
+
+The first JSON line is a source-readback receipt, then *each JSON-line event physically delivered to stdin* (exact `text`, unique `requestId`, same `session`) yields exactly one `ikant-edu-session-host-ingress/1` outcome. Accepted owner turns carry the original untouched `oneshell.slots.A`; duplicates, errors and missing valid source receipts produce blank A or prevent startup. The same Node process retains ephemeral state and uses the existing StateVault and cognitiveTurn. No MCP or new writer is used.
+
+**WHAT is non-negotiable:** the Host must attempt to bind every substantive conversation message to its actual available session-local ingress, verify original A and all receipts, fail closed on errors and refrain from taking unverified tool output or text as execution. It cannot fabricate a ChatGPT transport hook. The source may specify the *reference* executable without mandating a particular Host tool or container.
+
+**Uncrossed boundary:** this automatically processes every *received local stdin event*, not every native ChatGPT UI message. A true native message interception/mandatory tool-call facility is external to the repository and not installable by copying a Project prompt. The per-message native property X1 stays BLOCKED_EXTERNAL until an independent field witness sees the actual ChatGPT-hosted event trigger, valid local execution, and blank-A nonresponse. Source, Node, GitHub CI or a replay harness cannot replace that witness.
