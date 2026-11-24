@@ -8,10 +8,12 @@ import {readFileSync,writeFileSync,mkdirSync,existsSync} from 'node:fs';
 import {resolve,join,dirname,posix} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {SOURCE_FILES} from '../src/session-bootstrap.mjs';
+import {ONESHELL_BRAND} from '../src/oneshell-visual.mjs';
 
 const ROOT=resolve(fileURLToPath(new URL('..',import.meta.url)));
 export const REPOSITORY='Luke883i/iKant-EDU';
 export const VERIFIER_PATH='scripts/verify-session-handoff.py';
+export const BRAND_PATH=ONESHELL_BRAND.logo_path;
 const REG_SHA=/^[a-f0-9]{40}$/;
 const MAX_FILE=262144;
 const pathOK=p=>typeof p==='string'&&/^[A-Za-z0-9_./-]+$/.test(p)&&
@@ -182,27 +184,39 @@ export function buildFromGit({directory=ROOT}={}){
   return bytes;
  };
  const files=verifyGraph(read);
- const dirty=git(cwd,['status','--porcelain','--untracked-files=no','--',...files]).toString('utf8').trim();
+ const dirty=git(cwd,['status','--porcelain','--untracked-files=no','--',...files,VERIFIER_PATH,BRAND_PATH]).toString('utf8').trim();
  if(dirty)die('SOURCE_TRACKED_DIRTY');
  const blobs=files.map(path=>{
   const bytes=read(path);
   return {path,sha:blobSha(bytes),sha256:hash('sha256',bytes)};
  });
+ const brandBytes=read(BRAND_PATH);
+ if(brandBytes.length>65536||hash('sha256',brandBytes)!==ONESHELL_BRAND.logo_sha256||
+    brandBytes.subarray(0,8).toString('hex')!=='89504e470d0a1a0a'||
+    brandBytes.readUInt32BE(16)!==ONESHELL_BRAND.width||
+    brandBytes.readUInt32BE(20)!==ONESHELL_BRAND.height)
+   die('BRAND_LOGO_SOURCE_INVALID');
+ const handoff_brand={
+  path:BRAND_PATH,sha:blobSha(brandBytes),sha256:hash('sha256',brandBytes),
+  title:ONESHELL_BRAND.title,alt:ONESHELL_BRAND.logo_alt,
+  media_type:ONESHELL_BRAND.media_type,width:ONESHELL_BRAND.width,height:ONESHELL_BRAND.height
+ };
  const verifierBytes=read(VERIFIER_PATH);
  const handoff_verifier={path:VERIFIER_PATH,sha:blobSha(verifierBytes),sha256:hash('sha256',verifierBytes)};
  const lock={schema:'ikant-session-source-lock/1',repository:REPOSITORY,head,tree,
-   blobs,handoff_verifier,git_origin:'LOCAL_GIT_OBJECT_READBACK_NOT_SIGNATURE'};
+   blobs,handoff_verifier,handoff_brand,git_origin:'LOCAL_GIT_OBJECT_READBACK_NOT_SIGNATURE'};
  const payload=new Map(files.map(path=>[path,read(path)]));
  payload.set(VERIFIER_PATH,verifierBytes);
+ payload.set(BRAND_PATH,brandBytes);
  payload.set('source-lock.json',Buffer.from(JSON.stringify(lock,null,2)+'\n','utf8'));
  return {head,tree,files,payload,lock};
 }
 export function stagePayload(payload,out){
  const dest=resolve(out);
  if(existsSync(dest))die('STAGING_DESTINATION_ALREADY_EXISTS');
- if(!(payload instanceof Map)||payload.size!==SOURCE_FILES.length+2)die('STAGING_PAYLOAD_INVALID');
+ if(!(payload instanceof Map)||payload.size!==SOURCE_FILES.length+3)die('STAGING_PAYLOAD_INVALID');
  for(const [path,bytes] of payload){
-  if(!pathOK(path)||(!SOURCE_FILES.includes(path)&&path!=='source-lock.json'&&path!==VERIFIER_PATH)||
+  if(!pathOK(path)||(!SOURCE_FILES.includes(path)&&path!=='source-lock.json'&&path!==VERIFIER_PATH&&path!==BRAND_PATH)||
      !Buffer.isBuffer(bytes)||bytes.length>MAX_FILE)die('STAGING_PATH_OR_BYTES_INVALID');
  }
  for(const [path,bytes] of payload){

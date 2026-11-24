@@ -17,6 +17,8 @@ MAX_ARCHIVE = 1048576
 MAX_FILE = 262144
 MAX_ENTRIES = 64
 VERIFIER_PATH = "scripts/verify-session-handoff.py"
+BRAND_PATH = "assets/branding/ikant-oneshell.png"
+BRAND_TITLE = "iKant OneShell"
 
 
 def permitted_runtime_file(name):
@@ -55,14 +57,14 @@ def verify_and_extract(archive_path, expected_head, expected_archive_sha256, des
     try:
         with zipfile.ZipFile(file) as archive:
             infos = archive.infolist()
-            if not 3 <= len(infos) <= MAX_ENTRIES + 2:
+            if not 4 <= len(infos) <= MAX_ENTRIES + 3:
                 fail("ENTRY_COUNT_BOUNDS")
             for item in infos:
                 mode = item.external_attr >> 16
                 if (
                     not valid_name(item.filename)
                     or item.filename in entries
-                    or (item.filename not in ("source-lock.json", VERIFIER_PATH) and not permitted_runtime_file(item.filename))
+                    or (item.filename not in ("source-lock.json", VERIFIER_PATH, BRAND_PATH) and not permitted_runtime_file(item.filename))
                     or item.is_dir()
                     or item.flag_bits & 1
                     or item.file_size > MAX_FILE
@@ -97,11 +99,28 @@ def verify_and_extract(archive_path, expected_head, expected_archive_sha256, des
         fail("LOCK_METADATA")
     paths = [x.get("path") for x in blobs if isinstance(x, dict)]
     verifier = lock.get("handoff_verifier")
+    brand = lock.get("handoff_brand")
+    image = entries.get(BRAND_PATH, b"")
+    valid_png = (
+        len(image) >= 24
+        and image[:8] == b"\x89PNG\r\n\x1a\n"
+        and int.from_bytes(image[16:20], "big") == 192
+        and int.from_bytes(image[20:24], "big") == 190
+    )
+    if (not isinstance(brand, dict) or brand.get("path") != BRAND_PATH
+            or brand.get("title") != BRAND_TITLE
+            or brand.get("media_type") != "image/png"
+            or brand.get("alt") != "Logo iKant"
+            or brand.get("width") != 192 or brand.get("height") != 190
+            or len(image) > 65536 or not valid_png
+            or git_sha(image) != brand.get("sha")
+            or hashlib.sha256(image).hexdigest() != brand.get("sha256")):
+        fail("BRAND_ASSET_MISMATCH")
     if (len(paths) != len(blobs) or len(set(paths)) != len(blobs)
-            or len(entries) != len(blobs) + 2
+            or len(entries) != len(blobs) + 3
             or not isinstance(verifier, dict)
             or verifier.get("path") != VERIFIER_PATH
-            or set(entries) != set(paths + ["source-lock.json", VERIFIER_PATH])
+            or set(entries) != set(paths + ["source-lock.json", VERIFIER_PATH, BRAND_PATH])
             or git_sha(entries[VERIFIER_PATH]) != verifier.get("sha")
             or hashlib.sha256(entries[VERIFIER_PATH]).hexdigest() != verifier.get("sha256")):
         fail("FILE_SET_OR_VERIFIER_DRIFT")
