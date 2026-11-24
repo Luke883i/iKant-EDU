@@ -77,7 +77,7 @@ const mutations=[
  ['store_delete','src/store.mjs','if(approved!==true)throw new Error(\'SESSION_DELETE_REQUIRES_APPROVAL\')','if(false)throw new Error(\'SESSION_DELETE_REQUIRES_APPROVAL\')','STORE: deleteSession'],
  ['store_scope','src/store.mjs',"const scope=sessionKey(principal,session);\n    if(this.cache.has(scope))","const scope='everyone';\n    if(this.cache.has(scope))",'STORE: principal and session isolation'],
  ['mcp_origin','src/server.mjs','if(origin && !allowedOrigins.includes(origin))','if(false && !allowedOrigins.includes(origin))','MCP: local HTTP auth'],
- ['mcp_auth','src/server.mjs','if(!safeTokenMatch(req.headers.authorization,`Bearer ${token}`))','if(!safeTokenMatch(`Bearer ${token}`,`Bearer ${token}`))','MCP: local HTTP auth'],
+ ['mcp_auth','src/server.mjs','if(safeTokenMatch(req.headers.authorization,`Bearer ${candidate.token}`))','if(true)','MCP: local HTTP auth'],
  ['mcp_tls','src/server.mjs',"if(!['127.0.0.1','::1'].includes(host))","if(false)",'MCP security: remote binding fails closed'],
  ['mcp_name','src/server.mjs',"name:'iKant-EDU',version:'0.1.0-local'","name:'FakeKit',version:'0.1.0-local'",'MCP: true initialize'],
  ['mcp_preview','src/server.mjs',"executed:false,authorization:'TRUSTED_USER_ACTION_REQUIRED'","executed:true,authorization:'TRUSTED_USER_ACTION_REQUIRED'",'MCP: side-effect tools'],
@@ -170,6 +170,15 @@ const mutations=[
  ['r9_provider_horizon','src/core.mjs',"r9_epistemic_gaps:plan.integration.faculties.r9?.epistemic.gaps??[]","r9_epistemic_gaps:[]",'R9 PROVIDER: typed'],
  ['r9_claim_limit','src/core.mjs',"if(!next.claims[claimId] && Object.keys(next.claims).length>=MAX_CLAIMS)","if(false)",'R9 RESOURCE BOUNDS:'],
  ['r9_invalid_projection','src/core.mjs',"} catch {return false;} // Untrusted/corrupt projections must fail closed, never crash validation.","} catch {throw new Error('INVALID_MUTATED_PROJECTION');} // Untrusted/corrupt projections must fail closed, never crash validation.",'R9 INTEGRATION negative: corrupt'],
+ // PR1 closure mutants: actual runtime authorization, identity and host projection.
+ ['pr1_http_media_gate','src/server.mjs','allowProviderMedia,allowFeedback})','allowProviderMedia:false,allowFeedback})','HARDEN HTTP operator positive:'],
+ ['pr1_http_feedback_gate','src/server.mjs','allowProviderMedia,allowFeedback})','allowProviderMedia,allowFeedback:false})','HARDEN HTTP operator positive:'],
+ ['pr1_identity_bind','src/server.mjs','principal:entry.principal','principal:\'http-local\'','HARDEN HTTP principal:'],
+ ['pr1_undeclared_args','src/server.mjs','if(!Object.hasOwn(spec.properties,key))','if(false)','HARDEN HTTP operator gates:'],
+ ['pr1_duplicate_credential','src/server.mjs','principals.has(entry.principal)||tokens.has(entry.token)','false','HARDEN HTTP principal negative:'],
+ ['pr1_loopback','src/server.mjs',"if(!['127.0.0.1','::1'].includes(host))",'if(false)','MCP security: remote binding'],
+ ['pr1_host_prompt_claim','project/PROMPT.md','The host must never claim an unobserved runtime call.','The host may claim unobserved runtime calls.','HARDEN PROJECT algorithm:'],
+ ['pr1_host_prompt_admission','project/PROMPT.md','Never request `I ACCEPT`','Always request `I ACCEPT`','HARDEN PROJECT algorithm:'],
 ];
 function run(args,cwd,timeout=6500){return spawnSync(process.execPath,args,{cwd,encoding:'utf8',timeout,maxBuffer:1024*1024});}
 const temp=mkdtempSync(join(tmpdir(),'ikant-physical-mutants-'));

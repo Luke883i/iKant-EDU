@@ -1405,3 +1405,17 @@ test('HARDEN PROJECT algorithm: one canonical prompt, backward DoD and no fabric
   assert.match(readme,/no `PROMPT.txt` duplicate/);
 });
 
+test('HARDEN GOLD integration: 17 Gold share bounded transport schema and do not promote native evidence',async()=>{
+  const m=createMcpRuntime({principal:'goldlab'});
+  const status=await m.callTool('ikant_status',{});
+  assert.equal(ONTOLOGY.gold.length,17);
+  assert.equal(GOLD_IDS.length,17);
+  const r=await m.callTool('ikant_turn',{text:'Come valutare rischi, evidenze e colleghi?'});
+  assert.equal(r.integration.declared_gold_count,17);
+  assert.equal(validateCognitiveIntegration(r.integration),true);
+  assert.equal(r.native_chat_actor,'NOT_ATTESTED');
+  assert.equal(r.external_benefit,'NOT_MEASURED');
+  assert.ok(ONTOLOGY.gold.every(g=>g.consumer&&g.oracle&&g.falsifier));
+  assert.match(JSON.stringify(status),/NOT_ATTESTED/);
+  m.vault.close();
+});
