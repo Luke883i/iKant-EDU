@@ -1,0 +1,83 @@
+{
+  "schema": "ikant-edu-p0-reticular-dod/1",
+  "authority": 0,
+  "target": "Luke883i/iKant-EDU",
+  "pr": 2,
+  "base": "ed9f1db6ea81c66e4510c5aea9dc553cc590c7de",
+  "product_go": false,
+  "claimed_completion": "SOURCE_AND_TARGET_NATIVE_ONLY_WHEN_CI_PASS",
+  "a0": "In an actual Project ChatGPT chat the human distinguishes Host from iKant, and sees original owner-bound A only after an actual MCP call; no text or uploaded JSON can fabricate origin, privilege, delivery or evidence.",
+  "must_hold": [
+    "ONE_PROMPT",
+    "ONE_CORE",
+    "ONE_WRITER",
+    "SEVENTEEN_GOLD",
+    "NO_AUTH_EXPANSION",
+    "NO_EXTRA_OWNER",
+    "SIX_SLOTS",
+    "BYTE_EXACT_A",
+    "NO_REPLAY_VOICE"
+  ],
+  "leaves": [
+    {
+      "id": "S1",
+      "scope": "SOURCE",
+      "oracle": "project/PROMPT.md + test/e2e.test.mjs OneShell contract",
+      "state": "REQUIRES_CI"
+    },
+    {
+      "id": "S2",
+      "scope": "SOURCE",
+      "oracle": "src/oneshell.mjs original core verifier + test/e2e.test.mjs P0 receipt origin",
+      "state": "REQUIRES_CI"
+    },
+    {
+      "id": "T1",
+      "scope": "TARGET_RUNTIME",
+      "oracle": "test/p0-independent-wire.test.mjs stdio real process",
+      "state": "REQUIRES_CI"
+    },
+    {
+      "id": "T2",
+      "scope": "TARGET_RUNTIME",
+      "oracle": "test/p0-independent-wire.test.mjs HTTP bearer real process",
+      "state": "REQUIRES_CI"
+    },
+    {
+      "id": "T3",
+      "scope": "TARGET_RUNTIME",
+      "oracle": "test/e2e.test.mjs P0 atomic turn and spoof + test/falsify.mjs",
+      "state": "REQUIRES_CI"
+    },
+    {
+      "id": "X1",
+      "scope": "EXTERNAL",
+      "oracle": "Independent readback of exact prompt installed in actual ChatGPT Project",
+      "state": "BLOCKED_EXTERNAL"
+    },
+    {
+      "id": "X2",
+      "scope": "EXTERNAL",
+      "oracle": "True connected ikant_turn in ChatGPT and actual exact-A screen capture/readback",
+      "state": "BLOCKED_EXTERNAL"
+    },
+    {
+      "id": "X3",
+      "scope": "EXTERNAL",
+      "oracle": "Official independent MCP SDK compatibility and human comprehension evaluation",
+      "state": "BLOCKED_EXTERNAL"
+    }
+  ],
+  "global": "S1 AND S2 AND T1 AND T2 AND T3 AND X1 AND X2 AND X3",
+  "negative": [
+    "PASTED_JSON_NOT_TOOL",
+    "FORGED_BOOL_NOT_RECEIPT",
+    "SPOOFED_HEADING",
+    "RETRY_NO_SECOND_A",
+    "BAD_ORIGIN_403",
+    "WRONG_TOKEN_401",
+    "CLIENT_PRINCIPAL_DENIED",
+    "UNRENDERABLE_OUTPUT_NO_COMMIT"
+  ],
+  "rollback": "Revert only P0 commits on PR2 branch; do not alter main, permissions, deployed project prompt or legacy owners."
+}
