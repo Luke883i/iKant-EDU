@@ -16,7 +16,10 @@ const checks={
  S2_RUN_03:'S2 feedback prior turn',S2_RUN_04:'S2 feedback request identity',
  S2_RUN_05:'S2 feedback changes later policy',S2_RUN_06:'S2 causal integration',
  S2_RUN_07:'S2 receipt tampering',S2_RUN_08:'S2 MCP actual consumer',
- S2_RUN_09:'S2 source evidence and authority', S2_EXT_01:'S2 GitHub CI candidate'
+ S2_RUN_09:'S2 source evidence and authority', S2_SRC_04:'S2 neuroscience translation and exclusions',
+ S2_RUN_10:'S2 robust referent adversarial corpus',
+ S2_RUN_11:'S2 metacognitive monitor: caller score never becomes independently verified accuracy',
+ S2_RUN_12:'S2 runtime single-writer', S2_EXT_01:'S2 GitHub CI candidate'
 };
 const run=(text,opts={})=>cognitiveTurn({text,...opts});
 const local=(x,extra={})=>verifyLocalTurnReceipt({state:x.state,result:x.result,text:x.result.intent.original??x.text??'',...extra});
@@ -183,4 +186,14 @@ test('S2 source evidence and authority: repetition and feedback never certify ex
 test('S2 GitHub CI candidate: local tests cannot self-certify external PR CI',()=>{
  assert.ok(specimen.leaves.find(x=>x.id==='S2_EXT_01'&&x.kind==='EXTERNAL'));
  assert.equal(specimen.ci_gate,'PENDING_GITHUB_ACTIONS_ON_PR_SHA');
+});
+
+
+test('S2 neuroscience translation and exclusions: external claims cannot be promoted by a local file',()=>{
+ const paper=readFileSync(new URL('../docs/S2_NEUROSCIENCE_TRANSLATION.md',import.meta.url),'utf8');
+ assert.match(paper,/one original core, one writer, no new cognitive owner/i);
+ assert.match(paper,/doi:10\.1038\/s41583-026-01081-x/);
+ assert.match(paper,/not a measurement of neural mechanisms/i);
+ assert.match(paper,/No additional Gold in S2/i);
+ assert.equal(specimen.s2_selected_lesion_max,8);
 });

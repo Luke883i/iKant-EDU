@@ -6,7 +6,7 @@ import {execFileSync} from 'node:child_process';
 const ROOT=resolve(new URL('..',import.meta.url).pathname);
 const mutants=[
  ['subject-human-missing','const human=/','const human=false;const ignoredHuman=/','S2 subject bounded routing'],
- ['subject-mixed-erased',"human&&software?'MIXED'","human&&software?'SOFTWARE'",'S2 subject bounded routing'],
+ ['subject-mixed-erased',"h&&sw?'MIXED'","h&&sw?'SOFTWARE'",'S2 subject bounded routing'],
  ['subject-human-answer-replaced',"if(ontological&&scope==='HUMAN')","if(false&&scope==='HUMAN')",'S2 subject real answer'],
  ['feedback-implicit-accepted',"if(!Number.isSafeInteger(feedback.turn)||feedback.turn<1)","if((feedback.turn??=next.turns)<0)",'S2 feedback prior turn'],
  ['feedback-request-id-ignored',"feedback.requestId!==next.last.request_id","false",'S2 feedback request identity'],
@@ -23,11 +23,11 @@ const result=[];
 for(const [id,from,to,oracle] of [...mutants,['neutral-comment','// A local, independently callable integrity oracle.','// A local, independently callable integrity oracle.\n// Editorial note only.','']]){
  const dir=mkdtempSync(join(tmpdir(),'s2-physical-'));
  try {
-  for(const path of ['src','assets','contracts','test','package.json','ontology.json'])cpSync(join(ROOT,path),join(dir,path),{recursive:true});
+  for(const path of ['src','assets','contracts','docs','test','package.json','ontology.json'])cpSync(join(ROOT,path),join(dir,path),{recursive:true});
   const file=join(dir,'src/core.mjs');let content=readFileSync(file,'utf8');
   if(content.split(from).length!==2)throw Error('NON_UNIQUE_MUTANT_TARGET:'+id);
   writeFileSync(file,content.replace(from,to));
-  const x=testDir(dir),killed=!x.pass&&x.log.includes(oracle);
+  const x=testDir(dir),killed=!x.pass&&x.log.split('\n').some(line=>line.startsWith('not ok ')&&line.includes(' - '+oracle));
   const expected=id==='neutral-comment'?'SURVIVE':'KILL';
   const accepted=expected==='SURVIVE'?x.pass:killed;
   result.push({id,expected,observed:x.pass?'SURVIVE':'KILLED',oracle,accepted});

@@ -1,6 +1,6 @@
 {
   "schema": "ikant-edu-s2-cognitive-integration-dod/1",
-  "revision": 1,
+  "revision": 2,
   "status": "CANDIDATE_NOT_RELEASED",
   "root": "AND",
   "base_repo": "Luke883i/iKant-EDU",
@@ -126,6 +126,34 @@
       "oracle": "S2 GitHub CI candidate",
       "falsifier": "Expect rejection if candidate SHA is not checked by target CI.",
       "rollback": "stop PR acceptance; fix CI on same SHA"
+    },
+    {
+      "id": "S2_SRC_04",
+      "kind": "SOURCE",
+      "oracle": "S2 neuroscience translation and exclusions",
+      "falsifier": "Expect rejection if replace evidence-limited neuroscience interpretation with consciousness or authority grant.",
+      "rollback": "revert neuroscience documentation/contract commit"
+    },
+    {
+      "id": "S2_RUN_10",
+      "kind": "TARGET_RUNTIME",
+      "oracle": "S2 robust referent adversarial corpus",
+      "falsifier": "Expect rejection if drop negation, quotation, first-person, comparison or English controls.",
+      "rollback": "revert bounded subject hardening"
+    },
+    {
+      "id": "S2_RUN_11",
+      "kind": "TARGET_RUNTIME",
+      "oracle": "S2 metacognitive monitor: caller score never becomes independently verified accuracy",
+      "falsifier": "Expect rejection if convert caller feedback count into independent-world accuracy or unbounded lesion budget.",
+      "rollback": "revert read-only metacognitive trace"
+    },
+    {
+      "id": "S2_RUN_12",
+      "kind": "TARGET_RUNTIME",
+      "oracle": "S2 runtime single-writer",
+      "falsifier": "Expect rejection if allow concurrent duplicate state writes or commit state after a precommit failure.",
+      "rollback": "revert single-writer regression tests"
     }
   ],
   "dependencies": {
@@ -156,7 +184,19 @@
       "S2_RUN_06",
       "S2_RUN_07",
       "S2_RUN_08",
-      "S2_RUN_09"
+      "S2_RUN_09",
+      "S2_SRC_04",
+      "S2_RUN_10",
+      "S2_RUN_11",
+      "S2_RUN_12"
+    ],
+    "S2_RUN_11": [
+      "S2_RUN_05",
+      "S2_RUN_06"
+    ],
+    "S2_RUN_12": [
+      "S2_SRC_02",
+      "S2_RUN_08"
     ]
   },
   "ci_gate": "PENDING_GITHUB_ACTIONS_ON_PR_SHA",
@@ -178,5 +218,7 @@
     ]
   },
   "roadmap_after": "S3 predictive engineering self-model only after S2 SOURCE/TARGET_RUNTIME pass; any EXTERNAL failure is a blocker, not an extra cognition owner.",
-  "minimization": "Reuse existing src/core.mjs cognitiveTurn, integrateCognitiveFrame, evaluateCausalLesion, and src/store.mjs StateVault, with no new Gold/agent/writer."
+  "minimization": "Reuse existing src/core.mjs cognitiveTurn, integrateCognitiveFrame, evaluateCausalLesion, and src/store.mjs StateVault, with no new Gold/agent/writer.",
+  "neuroscience_basis": "docs/S2_NEUROSCIENCE_TRANSLATION.md",
+  "s2_selected_lesion_max": 8
 }
