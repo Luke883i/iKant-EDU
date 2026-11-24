@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {execFileSync,spawn} from 'node:child_process';
-import {mkdtempSync,mkdirSync,rmSync,cpSync,readFileSync,writeFileSync,readdirSync} from 'node:fs';
+import {mkdtempSync,mkdirSync,rmSync,cpSync,readFileSync,writeFileSync,readdirSync,existsSync} from 'node:fs';
 import {join,dirname,resolve} from 'node:path';
 import {createHash} from 'node:crypto';
 import {tmpdir} from 'node:os';
@@ -237,7 +237,7 @@ test('H4.1 conservative scanning: no forged comments; templates do not bypass de
  assert.deepEqual(scanRefs("import /* gap */ ('./new-leaf.mjs');",'src/core.mjs'),['src/new-leaf.mjs']);
  const q=String.fromCharCode(96);
  assert.deepEqual(scanRefs('const x = '+q+"import('./fake.mjs')"+q+';','src/core.mjs'),[]);
- const dynamic='const x = '+q+"value [object Promise]"+q+';';
+ const dynamic='const x = '+q+'value '+String.fromCharCode(36,123)+"import('./leaf.mjs')}"+q+';';
  assert.throws(()=>scanRefs(dynamic,'src/core.mjs'),/UNSUPPORTED_TEMPLATE_DEPENDENCY/);
 });
 
@@ -262,5 +262,29 @@ test('H4.2 negative: helper tampering is detected by independent archive digest'
   writeFileSync(helper,readFileSync(helper,'utf8')+'\n# unapproved change\n');
   const zip=join(dir,'attack.zip');zipStage(attack,zip);
   assert.throws(()=>verifyZip(zip,a.head,join(dir,'reject'),expected),/ARCHIVE_DIGEST_MISMATCH/);
+ }finally{rmSync(dir,{recursive:true,force:true})}
+});
+
+test('H4.2 canonical trusted Stage0 executes pinned helper only AFTER independent ZIP digest equality',()=>{
+ const doc=readFileSync(new URL('../project/INSTALL_SESSION_CHAT.md',import.meta.url),'utf8');
+ const tick=String.fromCharCode(96).repeat(3);
+ const pattern=new RegExp(tick+'python\\n([\\s\\S]*?)\\n'+tick);
+ const match=doc.match(pattern);
+ assert.ok(match,'trusted Stage0 code is mandatory in canonical guide');
+ const dir=mkdtempSync(join(tmpdir(),'ikant-handoff-stage0-'));
+ try{
+  const a=buildFromGit({directory:ROOT});
+  const stage=join(dir,'stage'),zip=join(dir,'handoff.zip');
+  stagePayload(a.payload,stage);zipStage(stage,zip);
+  const digest=sha256(readFileSync(zip));
+  const run=(receivedDigest,dest)=>execFileSync('python3',['-c',match[1],
+   zip,a.head,receivedDigest,dest],{cwd:ROOT,timeout:15000,encoding:'utf8'});
+  assert.throws(()=>run('f'.repeat(64),join(dir,'rejected')),/ZIP_DIGEST_MISMATCH_BEFORE_CODE/);
+  assert.equal(existsSync(join(dir,'rejected')),false);
+  const output=JSON.parse(run(digest,join(dir,'verified')));
+  assert.equal(output.files,SOURCE_FILES.length+2);
+  assert.equal(output.archive_sha256,digest);
+  assert.equal(existsSync(join(dir,'verified','src','session-chat.mjs')),true);
+  assert.equal(existsSync(join(dir,'verified','scripts','verify-session-handoff.py')),true);
  }finally{rmSync(dir,{recursive:true,force:true})}
 });

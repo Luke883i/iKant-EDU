@@ -72,3 +72,16 @@ test('HANDOFF feature PR: ZIP workflow triggers on real feature branch push',()=
  assert.match(workflow,/outputs\.artifact-url/);
  assert.match(workflow,/outputs\.artifact-digest/);
 });
+
+test('H4.3/H4.4 Project Host layout is a conditional real UI action; source inventory has one owner',()=>{
+ const p=prompt.toLowerCase();
+ for(const tok of ['actively render one contiguous graphical frame',
+   'no seventh semantic slot','markdown fallback','host-observed operations',
+   'not_attested','source_files','verificatore e lock distinti'])
+  assert.ok(p.includes(tok),tok);
+ assert.ok(Buffer.byteLength(prompt,'utf8')<=8000);
+ assert.equal(doc.handoff_candidate.runtime_inventory_owner,'src/session-bootstrap.mjs#SOURCE_FILES');
+ assert.deepEqual(doc.handoff_candidate.delivery_extra_paths,
+  ['scripts/verify-session-handoff.py','source-lock.json']);
+ assert.ok(doc.handoff_candidate.global.includes('H4.4'));
+});

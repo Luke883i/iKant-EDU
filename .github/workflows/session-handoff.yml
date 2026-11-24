@@ -15,8 +15,14 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Native offline archive, graph and bootstrap tests
-        run: node --test test/session-handoff.test.mjs
+      - name: Original HANDOFF graph, ZIP and Node regression
+        run: node --test --test-name-pattern='HANDOFF' test/session-handoff.test.mjs
+      - name: H4.1 physical future-module mutation
+        run: node --test --test-name-pattern='H4.1 physical mutant' test/session-handoff.test.mjs
+      - name: H4.1 lexical comment and template mutations
+        run: node --test --test-name-pattern='H4.1 conservative scanning' test/session-handoff.test.mjs
+      - name: H4.2 self-contained Stage0 and verified helper negatives
+        run: node --test --test-name-pattern='H4.2' test/session-handoff.test.mjs
       - name: Stage verified source blobs from exact Git HEAD
         run: node scripts/build-session-handoff.mjs --stage dist/payload
       - name: Record artifact fingerprint

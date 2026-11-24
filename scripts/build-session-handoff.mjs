@@ -72,7 +72,7 @@ export function scanRefs(source,path){
  while((m=dynamicRe.exec(source))){refs.push(m[2]);dyn++}
  while((m=urlRe.exec(source))){urls++;if(m[2].startsWith('.')&&m[2]!=='..'&&
    m[2]!=='.'&&!m[2].endsWith('/'))refs.push(m[2])}
- const imports=(source.match(/(?:^|\n)\s*import\s+(?!\()/g)||[]).length;
+ const imports=(source.match(/(?:^|\n)\s*import(?!\s*\()\s+/g)||[]).length;
  const exports=(source.match(/(?:^|\n)\s*export\s+[^;\n]*?\s+from\s*['"]/g)||[]).length;
  if(stat!==imports+exports)die('UNRECOGNIZED_STATIC_IMPORT:'+path);
  if(dyn!==(source.match(/\bimport\s*\(/g)||[]).length)

@@ -193,7 +193,7 @@ const mutations=[
  ['pr3_local_fake_mcp','src/session-chat.mjs',"native_chat_delivery:'NOT_ATTESTED',mcp_invoked:false,","native_chat_delivery:'NOT_ATTESTED',mcp_invoked:true,",'PR3 LOCAL: two genuine'],
  ['pr3_local_fake_A','src/session-chat.mjs','A:result.answer,',"A:'HOST_PARAPHRASE',",'PR3 LOCAL: two genuine'],
  ['pr3_local_retry_voice','src/session-chat.mjs','oneshell:null,visual:null,answer:null,new_turn:false','oneshell:{},visual:null,answer:null,new_turn:false','PR3 LOCAL: two genuine'],
- ['pr3_visual_fake_ui','src/oneshell-visual.mjs','native_ui_attested:false,host_delivery_attested:false,executable:false','native_ui_attested:true,host_delivery_attested:false,executable:false','PR3 VISUAL host method-only'],
+ ['pr3_visual_fake_ui','src/oneshell-visual.mjs',"logo:'TEXT_ONLY_UNLESS_SOURCE_ASSET_VERIFIED',status:'NON_INTERACTIVE',\n native_ui_attested:false,host_delivery_attested:false,executable:false","logo:'TEXT_ONLY_UNLESS_SOURCE_ASSET_VERIFIED',status:'NON_INTERACTIVE',\n native_ui_attested:true,host_delivery_attested:false,executable:false",'PR3 VISUAL host method-only'],
  ['pr3_visual_fake_A','src/oneshell-visual.mjs','slots.A!==originalAnswer','false','PR3 VISUAL negative: runtime origin'],
  ['pr3_visual_false_status','src/oneshell-visual.mjs',"!slots.ESITO.startsWith('NOT_RUN')","false",'PR3 VISUAL negative: Host cannot'],
  ['pr3_prompt_autorun','project/PROMPT.md','a prompt alone cannot start','a prompt may start','PR3 PROMPT: explicit'],
@@ -221,8 +221,18 @@ let results=[];try{
       [...readFileSync(join(root,selectedTest),'utf8').matchAll(/^test\('([^'\n]+)'/gm)].map(x=>x[1]);
     if(!expectedNames.some(n=>n.includes(oracle))){results.push({id,outcome:'INVALID_ORACLE_NOT_MATCHED',oracle});continue;}
     const folder=join(temp,id);
-    for(const dir of ['src','test','project'])cpSync(join(root,dir),join(folder,dir),{recursive:true});
+    for(const dir of ['src','test','project','contracts','.github','scripts'])cpSync(join(root,dir),join(folder,dir),{recursive:true});
     for(const file of ['ontology.json','README.md','package.json'])cpSync(join(root,file),join(folder,file));
+    // A failing baseline must not be misreported as a killed mutant.
+    // Read the actual target-owned oracle before changing any source bytes.
+    const baseline=run(['--test','--test-name-pattern',oracle,selectedTest],folder,7500);
+    const baselinePass=Number((baseline.stdout.match(/# pass (\d+)/)||[])[1]||0);
+    const baselineFail=Number((baseline.stdout.match(/# fail (\d+)/)||[])[1]||0);
+    if(baseline.error||baseline.status!==0||baselinePass===0||baselineFail!==0){
+      results.push({id,outcome:'INVALID_BASELINE_ORACLE',oracle,
+        baseline_status:baseline.status,baseline_pass:baselinePass,baseline_fail:baselineFail});
+      continue;
+    }
     const file=join(folder,path),source=readFileSync(file,'utf8'),index=source.indexOf(before);
     if(index<0){results.push({id,outcome:'INVALID_MUTANT_NO_ANCHOR',file:path});continue;}
     if(source.indexOf(before,index+1)>=0){results.push({id,outcome:'INVALID_MUTANT_AMBIGUOUS_ANCHOR',file:path});continue;}

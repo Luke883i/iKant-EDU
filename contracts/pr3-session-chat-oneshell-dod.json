@@ -185,7 +185,7 @@
     "schema": "ikant-edu-handoff-acceptance/1",
     "base": "2c7037af431203a6aa061b03571e2753b9c92c15",
     "authority": 0,
-    "objective": "Install one canonical Project prompt, expose an actual authenticated GitHub artifact link, perform one manual ZIP upload, verify independent digest and original Node receipts, render original iKant A distinct from Host B.",
+    "objective": "Single verified SHA-pinned GitHub ZIP, one manual upload, trusted Host digest preflight, bundled verified read-only helper, original Node runtime and responsive Host graphical OneShell if layout is available; external ChatGPT delivery is a separate oracle.",
     "invariants": [
       "ONE_RUNTIME_INVENTORY_SOURCE_FILES",
       "ONE_COGNITIVE_TURN_OWNER",
@@ -240,9 +240,36 @@
         "scope": "EXTERNAL",
         "oracle": "independent owner/reviewer verification of future writer additions",
         "state": "BLOCKED_EXTERNAL"
+      },
+      {
+        "id": "H4.1",
+        "scope": "SOURCE",
+        "oracle": "Physical comment-separated dynamic import mutant rejected; unsupported templated dynamic dependency fails closed"
+      },
+      {
+        "id": "H4.2",
+        "scope": "TARGET_RUNTIME",
+        "oracle": "One artifact stages SOURCE_FILES + Git-pinned verifier + lock; trusted Python Stage0 verifies independent GitHub SHA-256 BEFORE any bundled code is executed"
+      },
+      {
+        "id": "H4.3",
+        "scope": "SOURCE",
+        "oracle": "Read-only six-slot one-enclosure host visual plan; original A exact, B host observation, mobile fallback; native ChatGPT delivery EXTERNAL"
+      },
+      {
+        "id": "H4.4",
+        "scope": "SOURCE",
+        "oracle": "One SOURCE_FILES runtime inventory, no competing REQUIRED list, no second owner/writer, updated PR4 guide and negative oracles"
       }
     ],
-    "global": "H1 AND H2 AND H3 AND H4 AND H5 AND H6 AND H7 AND H8",
-    "rollback": "Abandon prepr/session-handoff-candidate without changing main, live Project prompt or uploaded archives."
+    "global": "H1 AND H2 AND H3 AND H4 AND H5 AND H6 AND H4.1 AND H4.2 AND H4.3 AND H4.4 AND H7 AND H8",
+    "rollback": "Revert PR4; do not alter main, Project instructions or user uploads.",
+    "runtime_inventory_owner": "src/session-bootstrap.mjs#SOURCE_FILES",
+    "delivery_extra_paths": [
+      "scripts/verify-session-handoff.py",
+      "source-lock.json"
+    ],
+    "graphical_shell": "src/oneshell-visual.mjs#HOST_VISUAL_RENDER_PLAN; software-only read-only model; actual Host UI EXTERNAL",
+    "result_ceiling": "PASS_SCOPED_SOURCE_TARGET_RUNTIME; EXTERNAL_H7_H8_UNATTESTED"
   }
 }
