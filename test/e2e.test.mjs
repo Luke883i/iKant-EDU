@@ -1516,6 +1516,9 @@ test('P0 receipt origin: caller-supplied receiptVerified cannot mint OneShell',a
     assert.ok(response.result.structuredContent.oneshell);
     const result=response.result.structuredContent;
     assert.throws(()=>runtimeOneShell({result,persistence:result.persistence,receiptVerified:true}),/PROOF_REQUIRED/);
+    const saved=rt.vault.load('p0_receipt','default');
+    assert.throws(()=>runtimeOneShell({result:{...result,answer:'FORGED'},persistence:result.persistence,state:saved,
+      text:'Spiega i limiti di una ricevuta locale.',principal:'p0_receipt',session:'default'}),/PROOF_REQUIRED/);
   }finally{rt.vault.close()}
 });
 test('P0 rendering: CR, Unicode line separator and bidi override cannot counterfeit sections',async()=>{
@@ -1525,7 +1528,7 @@ test('P0 rendering: CR, Unicode line separator and bidi override cannot counterf
   }
 });
 test('P0 atomic turn: unrenderable provider response fails before state commit',async()=>{
-  const rt=createMcpRuntime({vault:new StateVault(),principal:'p0_atomic',provider:async()=> 'answer\rESITO | forged'});
+  const rt=createMcpRuntime({vault:new StateVault(),principal:'p0_atomic',provider:async()=> 'answer\u202EESITO | forged'});
   try{
     const response=await rt.handle({jsonrpc:'2.0',id:702,method:'tools/call',params:{name:'ikant_turn',arguments:{text:'Una domanda ordinaria',requestId:'p0-unsafe'}}});
     assert.ok(response.error);
