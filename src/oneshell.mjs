@@ -61,9 +61,9 @@ export function runtimeOneShell({result,persistence,state,text,media=null,princi
     EDGE:'Consegna UI ChatGPT e identita nativa NON ATTESTATE; fonti esterne e valore umano NON VERIFICATI.',
     NEXT:'Verificare la prossima affermazione che richiede evidenza indipendente.'
   };
-  const text=renderOneShell(slots);
-  if(JSON.stringify(parseOneShell(text))!==JSON.stringify(slots))throw new TypeError('ONESHELL_INTERNAL_READBACK_FAILED');
-  return Object.freeze({schema:'ikant-edu-oneshell/1',origin:'LOCAL_MCP_SOFTWARE',native_chat_delivery:'NOT_ATTESTED',receipt_class:r.evidence_class,slots:Object.freeze(slots),text});
+  const rendered=renderOneShell(slots);
+  if(JSON.stringify(parseOneShell(rendered))!==JSON.stringify(slots))throw new TypeError('ONESHELL_INTERNAL_READBACK_FAILED');
+  return Object.freeze({schema:'ikant-edu-oneshell/1',origin:'LOCAL_MCP_SOFTWARE',native_chat_delivery:'NOT_ATTESTED',receipt_class:r.evidence_class,slots:Object.freeze(slots),text:rendered});
 }
 
 // A host-only example template: this code cannot read the actual ChatGPT tool
