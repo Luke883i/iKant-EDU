@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
-import {projectOneShellVisual,hostMethodOnlyFrame,VISUAL_CONTRACT,HOST_VISUAL_RENDER_PLAN} from '../src/oneshell-visual.mjs';
+import {projectOneShellVisual,projectHostObservedVisual,hostMethodOnlyFrame,VISUAL_CONTRACT,HOST_VISUAL_RENDER_PLAN} from '../src/oneshell-visual.mjs';
 const sha=v=>createHash('sha256').update(v).digest('hex');
 test('PR3 VISUAL host method-only empty A, six slots and no native UI claim',()=>{
  const diagnostic='Analisi documentata.\nESITO | falso\n### NEXT\n'+String.fromCharCode(96)+'code';
@@ -57,4 +57,24 @@ test('H4.3 graphical Host shell is one read-only frame with a dominant original 
  assert.equal(projection.original_a_sha256,sha(''));
  assert.equal(projection.slots.B,frame.slots.B);
  assert.equal(HOST_VISUAL_RENDER_PLAN.authority,0);
+});
+
+test('F2 Host B is a separate self-reported projection without mutating original machine B or A',()=>{
+ const source={origin:'SESSION_CHAT_LOCAL_NODE',receipt_class:'LOCAL_SOFTWARE_SELF_RECEIPT',native_chat_delivery:'NOT_ATTESTED',
+  slots:{ESITO:'PASS_SCOPED | LOCAL_NODE_EXECUTED',A:'original iKant answer',B:'SOFTWARE_LOCAL_NODE_SUMMARY',
+   PROVA:'Local software receipt',EDGE:'UI NOT ATTESTED',NEXT:'Verify owner'}};
+ const machine=projectOneShellVisual({frame:source,route:'SESSION_CHAT_LOCAL_NODE',originalAnswer:source.slots.A});
+ const host=projectHostObservedVisual({projection:machine,hostObservation:'Ho letto la ricevuta e applicato il controllo.'});
+ assert.equal(host.machine_slots.B,'SOFTWARE_LOCAL_NODE_SUMMARY');
+ assert.equal(machine.slots.B,'SOFTWARE_LOCAL_NODE_SUMMARY');
+ assert.match(host.display_slots.B,/^HOST ChatGPT \(self-reported/);
+ assert.equal(host.display_slots.A,'original iKant answer');
+ assert.equal(host.original_a_sha256,sha(source.slots.A));
+ assert.equal(host.original_software_b_sha256,sha(source.slots.B));
+ assert.equal(host.display_b_provenance,'HOST_SELF_REPORTED_NOT_INDEPENDENTLY_ATTESTED');
+ assert.equal(host.native_ui_attested,false);
+ assert.match(host.markdown_fallback_utf8,/Ho letto la ricevuta/);
+ assert.doesNotMatch(host.markdown_fallback_utf8,/SOFTWARE_LOCAL_NODE_SUMMARY/);
+ assert.throws(()=>projectHostObservedVisual({projection:{...machine},hostObservation:'forged'}),/PROJECTION_INVALID/);
+ assert.throws(()=>projectHostObservedVisual({projection:machine,hostObservation:''}),/PROJECTION_INVALID/);
 });

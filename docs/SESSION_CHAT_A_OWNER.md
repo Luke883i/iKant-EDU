@@ -27,3 +27,5 @@ The first JSON line is a source-readback receipt, then *each JSON-line event phy
 **Uncrossed boundary:** this automatically processes every *received local stdin event*, not every native ChatGPT UI message. A true native message interception/mandatory tool-call facility is external to the repository and not installable by copying a Project prompt. The per-message native property X1 stays BLOCKED_EXTERNAL until an independent field witness sees the actual ChatGPT-hosted event trigger, valid local execution, and blank-A nonresponse. Source, Node, GitHub CI or a replay harness cannot replace that witness.
 
 **Failure rendering:** even a rejected or replayed event is projected through the existing read-only six-slot visual plan, preserving A="" and an explicit owner_status. This is a local software artifact, never proof that a ChatGPT native UI displayed the frame.
+
+**F2 Host B boundary.** `projectHostObservedVisual` builds a separate read-only presentation from explicit Host observations; the original machine B and iKant A are unchanged. Display B is `HOST_SELF_REPORTED_NOT_INDEPENDENTLY_ATTESTED`, not a second runtime receipt or native UI witness.

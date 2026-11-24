@@ -3,6 +3,8 @@ import {createHash} from 'node:crypto';
 import {renderOneShell,parseOneShell,ONE_SHELL_KEYS} from './oneshell.mjs';
 const sha=s=>createHash('sha256').update(s,'utf8').digest('hex');
 const routes=new Set(['HOST_METHOD_ONLY','SESSION_CHAT_LOCAL_NODE','LOCAL_MCP_SOFTWARE']);
+// Read-only in-process projections; external ChatGPT delivery is never attested here.
+const VALID_VIEWS=new WeakSet();
 const labels={HOST_METHOD_ONLY:'iKant (nessuna risposta)',SESSION_CHAT_LOCAL_NODE:'iKant · Node locale',LOCAL_MCP_SOFTWARE:'iKant · MCP locale'};
 const md=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replace(/([\\*_{}\[\]()#+.!|~])/gu,'\\$1');
 const fence=s=>{
@@ -11,6 +13,24 @@ const fence=s=>{
  const f=mark.repeat(Math.max(3,0,...runs.map(n=>n+1)));
  return f+'text\n'+s+(s.endsWith('\n')?'':'\n')+f;
 };
+function verticalMarkdown(slots,route){
+ const markdown=[
+   '**ESITO** · '+md(slots.ESITO),
+   '---',
+   '## A · '+labels[route]+' — risposta',
+   ...(slots.A===''?[]:[fence(slots.A)]),
+   '### B · Origine ed esecuzione',
+   md(slots.B),
+   '### PROVA · Evidenze',
+   md(slots.PROVA),
+   '---',
+   '### EDGE · Primo limite',
+   md(slots.EDGE),
+   '### NEXT · Prossima azione',
+   md(slots.NEXT)
+ ].join('\n\n')+'\n';
+ return markdown;
+}
 export const HOST_VISUAL_RENDER_PLAN=Object.freeze({
  schema:'ikant-edu-host-layout-plan/1',authority:0,
  renderer:'REAL_HOST_LAYOUT_IF_AVAILABLE_ELSE_MARKDOWN',
@@ -47,27 +67,41 @@ export function projectOneShellVisual({frame,route,originalAnswer=null}={}){
           !slots.ESITO.startsWith('PASS_SCOPED')||
           typeof originalAnswer!=='string'||slots.A!==originalAnswer)
     throw new TypeError('VISUAL_RUNTIME_SOURCE_MISMATCH');
- const markdown=[
-   '**ESITO** · '+md(slots.ESITO),
-   '---',
-   '## A · '+labels[route]+' — risposta',
-   ...(slots.A===''?[]:[fence(slots.A)]),
-   '### B · Origine ed esecuzione',
-   md(slots.B),
-   '### PROVA · Evidenze',
-   md(slots.PROVA),
-   '---',
-   '### EDGE · Primo limite',
-   md(slots.EDGE),
-   '### NEXT · Prossima azione',
-   md(slots.NEXT)
- ].join('\n\n')+'\n';
- return Object.freeze({...VISUAL_CONTRACT,route,machine_order:[...ONE_SHELL_KEYS],
+ const markdown=verticalMarkdown(slots,route);
+ const projected=Object.freeze({...VISUAL_CONTRACT,route,machine_order:[...ONE_SHELL_KEYS],
    slots:Object.freeze(slots),
    slot_sha256:Object.freeze(Object.fromEntries(ONE_SHELL_KEYS.map(k=>[k,sha(slots[k])]))),
    original_a_sha256:sha(slots.A),host_render_plan:HOST_VISUAL_RENDER_PLAN,
    markdown_fallback_utf8:markdown,
    markdown_sha256:sha(markdown)});
+ VALID_VIEWS.add(projected);
+ return projected;
+}
+/** Host display is explicitly self-reported and cannot rewrite software ownership.
+ * Software frame B remains immutable; no native UI claim or extra cognitive owner.
+ */
+export function projectHostObservedVisual({projection,hostObservation}={}){
+ if(!VALID_VIEWS.has(projection)||typeof hostObservation!=='string'||
+    !hostObservation.trim()||hostObservation.length>4096)
+    throw new TypeError('HOST_OBSERVATION_OR_PROJECTION_INVALID');
+ const display={...projection.slots,
+   B:'HOST ChatGPT (self-reported; no native attestation): '+hostObservation};
+ const text=renderOneShell(display);
+ if(parseOneShell(text).A!==projection.slots.A)
+    throw new TypeError('HOST_CANNOT_REWRITE_OWNER_A');
+ const markdown=verticalMarkdown(display,projection.route);
+ return Object.freeze({
+   schema:'ikant-edu-host-observed-visual/1',
+   route:projection.route,source_projection:projection,
+   machine_slots:projection.slots,
+   display_slots:Object.freeze(display),
+   original_software_b_sha256:sha(projection.slots.B),
+   original_a_sha256:projection.original_a_sha256,
+   display_b_provenance:'HOST_SELF_REPORTED_NOT_INDEPENDENTLY_ATTESTED',
+   host_render_plan:HOST_VISUAL_RENDER_PLAN,
+   markdown_fallback_utf8:markdown,markdown_sha256:sha(markdown),
+   native_ui_attested:false,host_delivery_attested:false,executable:false
+ });
 }
 export function hostMethodOnlyFrame({edge='Il runtime locale non e stato eseguito in questa chat.',next='Invocare il runner Node autorizzato per un nuovo turno EDU.'}={}){
  if(arguments.length>1||typeof arguments[0]==='string')throw new TypeError('HOST_A_PROHIBITED');
