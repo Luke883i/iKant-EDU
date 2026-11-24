@@ -86,13 +86,41 @@ function language(text,prev) {
   if (prev && !/\b(speak|rispondi|answer)\b/i.test(text)) return prev;
   return /\b(what|why|how|should|please|explain|help)\b/i.test(text)&& !/\b(cosa|come|perch[eé]|aiutami)\b/i.test(text)?'en':'it';
 }
+// Bounded subject routing recovered from legacy C130/C132/C134 as a method,
+// not an external owner, parser, authority or guarantee of universal semantics.
+export function classifySubject(text) {
+  const original=ensureText(text);
+  // Advisory scope, not a general language parser or an authorization decision.
+  // First detach quoted speech and introductory vocatives: neither is the topic
+  // of the current human request merely by mentioning an actor.
+  const bare=original.normalize('NFKC')
+    .replace(/\u201c[^\u201d]*\u201d|\u00ab[^\u00bb]*\u00bb|\x22[^\x22]*\x22/gu,' ')
+    .replace(/(^|[\s([{])\x27[^\x27\n]+\x27(?=$|[\s)\]}.,;!?])/gu,'$1 ')
+    .replace(/^\s*(?:iKant|ChatGPT)\s*[,!:]\s*/iu,' ');
+  // A negated *mention* is not automatically an affirmative request about that
+  // entity. Preserve the remainder: "not a man; what is a human?" is HUMAN.
+  const t=bare.normalize('NFD').replace(/\p{M}/gu,'')
+    .replace(/\b(?:non (?:parlo|chiedo|intendo|sto chiedendo) (?:di |a |del |dello |della )?(?:iKant|ChatGPT|software|me)|not (?:asking|talking) about (?:iKant|ChatGPT|software|me))\b/giu,' ')
+    .replace(/\b(?:non sono (?:un uomo|una donna)|i am not (?:a )?(?:man|woman))\b/giu,' ');
+  const human=/\b(?:essere uman\w*|esseri uman\w*|persona umana|persone umane|un uomo|una donna|natura umana|coscienza umana|identit[aà] umana|sono un uomo|sono una donna|mia (?:natura|identit[aà]|coscienza|esistenza|storia|memoria)|mio essere|chi sono io|cosa sono io|che cosa sono io|sono io come persona|come persona|io come persona|human being|human person|human consciousness|human nature|my (?:human )?(?:nature|identity|consciousness|existence)|what am i|who am i|i am (?:a )?(?:human|man|woman))\b/iu.test(t);
+  const explicitSoftware=/\b(?:iKant|ChatGPT|modello linguistico|sistema computazionale|software|runtime|your code|your architecture|tua architettura|tua ontologia|tua (?:natura|complessit[aà]|memoria|capacit[aà]|certezza|identit[aà]|coscienza|esistenza)|tu come software|you as software|you as a software|sei cosciente|are you conscious|chi sei|cosa sei|che cosa sei|who are you|what are you|le tue emozioni|yours as (?:a )?software)\b/iu.test(t);
+  // Direct human-vs-assistant comparison also exists without the literal name
+  // iKant; second-person pronouns alone do not suffice outside comparison.
+  const comparison=/\b(?:confront\w*|compar\w*|differenz\w*|rispetto|versus|vs\.?|between)\b/iu.test(t);
+  const firstPerson=/\b(?:io|me|mia|mio|my|i am|what am i|who am i)\b/iu.test(t);
+  const secondPerson=/\b(?:tu|tua|tuo|you|your|yours)\b/iu.test(t);
+  const h=human || (comparison&&firstPerson&&secondPerson);
+  const sw=explicitSoftware || (comparison&&(firstPerson||human)&&secondPerson);
+  return {schema:'ikant-edu-subject-scope/1',scope:h&&sw?'MIXED':h?'HUMAN':sw?'SOFTWARE':'GENERAL',
+    authority:0,method:'BOUNDED_TEXT_HEURISTIC',universal_parser:false};
+}
 export function understandIntent(text,previousLanguage) {
-  const t=ensureText(text), l=language(t,previousLanguage);
+  const t=ensureText(text), l=language(t,previousLanguage), subject=classifySubject(t);
   let kind = /\b(decid|scegli|conviene|rischi|should|choose|decision|alternativ)/i.test(t) ? 'DECIDE' :
     /\b(verific|evidenz|font[ei]|prove|source|check|verify|fact)/i.test(t) ? 'VERIFY' :
     /\b(ricord|memori|remember|recall)/i.test(t)?'RECALL':
     /\b(pianific|passi|organizz|plan|steps)/i.test(t)?'PLAN':'EXPLAIN';
-  return { original:t, kind, language:l, horizon:{requested:'ANSWER', material_action:'NOT_AUTHORIZED', interpreted_intent_is_consent:false}, interpretation:`Possible ${kind.toLowerCase()} intent`, epistemic_status:'HYPOTHESIS_NOT_HUMAN_APPROVAL' };
+  return { original:t, kind, language:l, subject_scope:subject.scope, subject_method:subject.method, horizon:{requested:'ANSWER', material_action:'NOT_AUTHORIZED', interpreted_intent_is_consent:false}, interpretation:`Possible ${kind.toLowerCase()} intent`, epistemic_status:'HYPOTHESIS_NOT_HUMAN_APPROVAL' };
 }
 export function appraiseInteraction(text,psyche) {
   const t=ensureText(text).toLowerCase();
@@ -474,10 +502,100 @@ export function labCausalComparison(state,question,scoreFn){
   if(!Number.isFinite(a)||!Number.isFinite(b))throw new TypeError('invalid metric');
   return {actual:a,lesion:b,advantage:a-b,level:'LAB_COMPARISON_ONLY',real_world_control:'NOT_ATTESTED',identity:'FUNCTIONAL_NOT_PHENOMENAL'};
 }
+// Read-only same-state causal observability of the ONE existing integration/decision core.
+// Never a second planner, writer, agent, metaphysical self, evidence source or execution authority.
+export function evaluateCentralCoherence(input,actual,opts={}) {
+  if(!input?.state || !input?.intent || !input?.psyche || !actual || typeof actual.mode!=='string')
+    throw new TypeError('central coherence needs a real same-state core plan');
+  const flags=opts.ablateFaculties??{};
+  const axes=[
+    ['SOCIAL','social'],['PLANNING','planning'],['SEMANTIC','semantic'],
+    ['LEARNING','learning'],['RELATIONS','relations'],['GRAPH','graph'],['RETICULUM','reticulum']
+  ];
+  const contrasts=axes.map(([id,flag])=>{
+    const preablated=flag==='reticulum'?opts.ablateReticulum===true:
+      flag==='graph'?opts.ablateGraph===true:flags[flag]===true;
+    const ablateFaculties=flag==='graph'||flag==='reticulum'?flags:{...flags,[flag]:true};
+    const lesion=preablated?actual:evaluateCausalLesion(input,{
+      ablateReticulum:opts.ablateReticulum===true||flag==='reticulum',
+      ablateGraph:opts.ablateGraph===true||flag==='graph',ablateFaculties});
+    return {facet:id,baseline_mode:actual.mode,lesion_mode:lesion.mode,
+      decision_changed:!preablated&&actual.mode!==lesion.mode,already_ablated:preablated};
+  });
+  // 2x2 reveals effects masked by decision precedence. A programmed priority
+  // interaction is NOT automatically emergent intelligence or beneficial control.
+  const pairAvailable=flags.social!==true&&flags.planning!==true;
+  const planningOnly=contrasts.find(x=>x.facet==='PLANNING');
+  const joint=pairAvailable?evaluateCausalLesion(input,{
+    ablateReticulum:opts.ablateReticulum===true,
+    ablateGraph:opts.ablateGraph===true,
+    ablateFaculties:{...flags,social:true,planning:true}}):null;
+  const conditionalSocial=pairAvailable&&planningOnly.lesion_mode!==joint.mode;
+  // Metacognitive *source accounting*, not confidence in world truth. Related
+  // to uncertainty monitoring in cognitive neuroscience only by functional analogy.
+  const evaluations=contrasts.filter(x=>!x.already_ablated).length+Number(pairAvailable);
+  return {
+    schema:'ikant-edu-central-coherence/1',authority:0,
+    bounded_computation:{observed_lesion_evaluations:evaluations,max_lesion_evaluations:8},
+    metacognitive_monitor:{caller_feedback_count:input.state.calibration?.total??0,
+      feedback_evidence_class:'CALLER_ATTRIBUTED_ONLY',world_accuracy_attested:false},
+    core:'src/core.mjs#evaluateCausalLesion',single_state:true,
+    baseline_mode:actual.mode,contrasts,
+    two_by_two_social_planning:{status:pairAvailable?'OBSERVED_LOCAL_MODES':'NOT_TESTED_PREABLATED',
+      planning_only_mode:pairAvailable?planningOnly.lesion_mode:null,
+      both_ablated_mode:pairAvailable?joint.mode:null,
+      conditional_social_effect:pairAvailable?conditionalSocial:null},
+    source:'SAME_STATE_PURE_SOFTWARE_ABLATION', independent_world_evidence:false,
+    control_effect:'UNAVAILABLE',consciousness_claim:false,
+    full_gold_coverage:false,source_or_host_attestation:'NOT_ATTESTED',
+    interpretation:'DECISION_MODE_CONTRASTS_NOT_EMERGENT_OR_PHENOMENAL_EFFICACY'
+  };
+}
+export function validateCentralCoherence(c) {
+  try {
+    if(!c || c.schema!=='ikant-edu-central-coherence/1'||c.authority!==0||
+      c.core!=='src/core.mjs#evaluateCausalLesion'||c.single_state!==true||
+      c.source!=='SAME_STATE_PURE_SOFTWARE_ABLATION'||c.independent_world_evidence!==false||
+      c.control_effect!=='UNAVAILABLE'||c.consciousness_claim!==false||
+      c.full_gold_coverage!==false||c.source_or_host_attestation!=='NOT_ATTESTED'||
+      c.interpretation!=='DECISION_MODE_CONTRASTS_NOT_EMERGENT_OR_PHENOMENAL_EFFICACY'||
+      c.bounded_computation?.max_lesion_evaluations!==8 ||
+      !Number.isSafeInteger(c.bounded_computation?.observed_lesion_evaluations) ||
+      c.bounded_computation.observed_lesion_evaluations<0 || c.bounded_computation.observed_lesion_evaluations>8 ||
+      c.metacognitive_monitor?.feedback_evidence_class!=='CALLER_ATTRIBUTED_ONLY' ||
+      c.metacognitive_monitor?.world_accuracy_attested!==false ||
+      !Number.isSafeInteger(c.metacognitive_monitor?.caller_feedback_count) ||
+      c.metacognitive_monitor.caller_feedback_count<0 ||
+      typeof c.baseline_mode!=='string'||!Array.isArray(c.contrasts)||c.contrasts.length!==7)return false;
+    const names=['SOCIAL','PLANNING','SEMANTIC','LEARNING','RELATIONS','GRAPH','RETICULUM'];
+    if(c.contrasts.some((x,i)=>x.facet!==names[i]||x.baseline_mode!==c.baseline_mode||
+      typeof x.lesion_mode!=='string'||typeof x.decision_changed!=='boolean'||
+      typeof x.already_ablated!=='boolean'||
+      x.decision_changed!==(x.lesion_mode!==c.baseline_mode&&!x.already_ablated)))return false;
+    const x=c.two_by_two_social_planning;
+    if(c.bounded_computation.observed_lesion_evaluations!==c.contrasts.filter(y=>!y.already_ablated).length+Number(x?.status==='OBSERVED_LOCAL_MODES'))return false;
+    if(!x||!['OBSERVED_LOCAL_MODES','NOT_TESTED_PREABLATED'].includes(x.status))return false;
+    if(x.status==='OBSERVED_LOCAL_MODES')return typeof x.both_ablated_mode==='string'&&
+      typeof x.planning_only_mode==='string'&&
+      x.planning_only_mode===c.contrasts[1].lesion_mode&&
+      x.conditional_social_effect===(x.planning_only_mode!==x.both_ablated_mode);
+    return x.planning_only_mode===null&&x.both_ablated_mode===null&&x.conditional_social_effect===null;
+  } catch{return false;}
+}
 // Self-description uses the constitution and actually available local evidence.
 // This is a bounded public answer, not a phenomenological or provider oracle.
-export function frontierSelfAnswer(text,lang='it') {
+export function frontierSelfAnswer(text,lang='it',subjectScope=null) {
   const t=norm(text).toLowerCase();
+  const scope=subjectScope??classifySubject(text).scope;
+  const ontological=/\b(?:ontologic\w*|natura|nature|coscien\w*|conscious\w*|identit\w*|identity|esistenz\w*|existence|chi sono|chi sei|cosa sono io|che cosa sono io|what am i|who am i|confront\w*|compar\w*|differenz\w*|different|versus)\b/iu.test(t);
+  if(ontological&&scope==='HUMAN')return lang==='en'?
+    'You are asking about human ontology, not the software. Human beings have biological embodiment, social relationships and personal histories; philosophical views of identity and consciousness differ. I cannot infer your individual experience from this question.':
+    'La domanda riguarda la natura umana, non la mia identita software. Una persona e un essere corporeo, biologico e relazionale, con una storia individuale; sulle interpretazioni filosofiche di identita e coscienza esistono posizioni diverse. Non posso dedurre la tua esperienza personale da questa domanda.';
+  if(ontological&&scope==='MIXED')return lang==='en'?
+    'The question compares a human and iKant. A human is a biological, embodied person with a life history; iKant is computational software with bounded state and a replaceable language model. Software traces are not evidence of subjective experience or native ChatGPT access.':
+    'La domanda confronta essere umano e iKant: una persona e un organismo corporeo con una storia e relazioni; iKant e software computazionale con stato limitato e un modello linguistico sostituibile. Le tracce funzionali non dimostrano esperienza soggettiva ne accesso nativo a ChatGPT.';
+  if(scope!=='SOFTWARE')return null;
+
   // A request to recall a topic is NOT a question about iKant's memory architecture.
   if (/^(?:(?:tu|ti)\s+)?ricordi\b|\b(?:cosa|che cosa)\s+(?:ti\s+)?ricordi\b|^do you remember\b|^remember\b/i.test(t) && !/\b(?:capacita|capacità|funziona|come|how|limiti|limit|architettura|ability)\b/i.test(t)) return null;
   const self=/(?:\b(?:tu|tua|tuo|ti|sei|siete|puoi|potresti|ricordi|ikant|vostra|your|you|yourself)\b|\b(?:natura ontologica|ontological nature)\b)/i.test(t);
@@ -525,7 +643,7 @@ export function frontierSelfAnswer(text,lang='it') {
   if(/llm|provider|modello linguistico/i.test(t))return it?
     'Sono un sistema software con metodo cognitivo, memoria opzionale e limiti dichiarati. Un modello linguistico e un componente sostituibile, non la mia identita. Questa risposta e generata dal fallback locale, senza attestare una chiamata LLM.':
     'I am software with a cognitive method and declared limits; a language model is replaceable infrastructure, not my identity. This fallback reply does not attest an LLM invocation.';
-  if(/ontologic|identit|chi sei|who are you|(?:semplice|solo) prompt/i.test(t))return it?
+  if(/ontologic|identit|chi sei|cosa sei|who are you|what are you|(?:semplice|solo) prompt/i.test(t))return it?
     'Sono iKant-EDU: un sistema computazionale funzionale che organizza intenzioni, evidenze, memoria opzionale e valutazioni. La mia identita e una costituzione software, non una persona, un corpo o una coscienza dimostrata. Posso attestare solo transizioni locali eseguite e ricevute interne: valore umano, accesso alla piattaforma e verita esterna richiedono prove indipendenti.':
     'I am iKant-EDU, functional software organizing intentions, evidence, optional memory and evaluation. I am not an independently established person or conscious subject. Local receipts are not proof of platform operation, external truth or human benefit.';
   return null;
@@ -586,7 +704,7 @@ function makePrompt(intent,plan,attention,claims,shareMemory,shareMedia=false){
       r9_epistemic_gaps:plan.integration.faculties.r9?.epistemic.gaps??[],
       r9_hypothesis_relations:plan.integration.faculties.r9?.relations.hypotheses.map(x=>x.relation)??[],
       r9_social_review:plan.integration.faculties.r9?.socialImpact.questions.map(x=>x.role)??[]},
-    claims, boundaries:{phenomenology:'UNKNOWN',external_truth:'NOT_VERIFIED',permission:'NONE',no_internal_reasoning:true}};
+    claims, subject_scope:intent.subject_scope, boundaries:{phenomenology:'UNKNOWN',external_truth:'NOT_VERIFIED',permission:'NONE',no_internal_reasoning:true}};
 }
 export async function cognitiveTurn({text,state=null,principal='local',session='default',remember=false,provider=null,shareMemoryWithProvider=false,requestId=null,now=new Date().toISOString(),feedback=null,ablateReticulum=false,requestFingerprint=null,media=null,shareMediaWithProvider=false,ablateFaculties={}}={}) {
   const msg=ensureText(text),base=state??initialState(principal,session),next=cloneState(base,principal,session);
@@ -602,9 +720,20 @@ export async function cognitiveTurn({text,state=null,principal='local',session='
   const prevPsyche=frozen(next.psyche),psyche=appraiseInteraction(msg,next.psyche);
   next.psyche=psyche;
   if(feedback===null)next.self.prediction_error=clamp(next.self.prediction_error*.82);
+  let feedbackBinding=null;
   if(feedback!==null){
-    if(!next.last || typeof feedback!=='object'||typeof feedback.correct!=='boolean')throw new TypeError('feedback must bind to prior turn and boolean correct');
-    if(feedback.turn!=null && feedback.turn!==next.turns)throw new TypeError('feedback target turn mismatch');
+    if(!next.last || typeof feedback!=='object'||Array.isArray(feedback)||typeof feedback.correct!=='boolean')throw new TypeError('feedback must bind to prior turn and boolean correct');
+    // An implicit last-turn guess is not an attributable observation. This
+    // contract changes caller input, not the authority of any writer/provider.
+    if(!Number.isSafeInteger(feedback.turn)||feedback.turn<1)throw new TypeError('feedback requires explicit target turn');
+    if(feedback.turn!==next.turns)throw new TypeError('feedback target turn mismatch');
+    if(next.last.request_id!==null && next.last.request_id!==undefined && feedback.requestId!==next.last.request_id)
+      throw new TypeError('feedback prior request ID mismatch');
+    if((next.last.request_id===null||next.last.request_id===undefined) && feedback.requestId!=null)
+      throw new TypeError('feedback prior request ID mismatch');
+    feedbackBinding={schema:'ikant-edu-feedback-binding/1',target_turn:feedback.turn,
+      target_request_id:next.last.request_id??null,source:'CALLER_ATTRIBUTED_NOT_WORLD_VERIFIED',
+      accepted_by:'EXISTING_CORE',world_observation_attested:false};
     next.procedural=updateProcedural(next.procedural,{previousKind:next.self.last_intent,correct:feedback.correct,contextKey:next.last?.semantic_concepts?.[0]??null});
     const conf=next.last.estimated_confidence;
     next.calibration.total++;next.calibration.brier_sum+=(conf-(feedback.correct?1:0))**2;
@@ -614,6 +743,8 @@ export async function cognitiveTurn({text,state=null,principal='local',session='
   const claims={...claimSummary(next),stale:assessFreshness(next,now).length};
   const input={state:next,intent,psyche,now,perception};
   const control=evaluateCausalLesion(input,{ablateReticulum,ablateFaculties});
+  const centralCoherence=evaluateCentralCoherence(input,control,{ablateReticulum,ablateFaculties});
+  if(!validateCentralCoherence(centralCoherence))throw new Error('CENTRAL_COHERENCE_INVALID');
   const plan={...control,decomposition:decomposeIntent(intent),counterfactual:counterfactual(input,control)};
   // The lesion is computed before reporting the decision-level consumer effect.
   plan.integration={...plan.integration,decision_effect:plan.counterfactual.level,
@@ -636,7 +767,7 @@ export async function cognitiveTurn({text,state=null,principal='local',session='
     next.requestKeys.push({id:requestId,fingerprint:requestFingerprint??sha(stable({text:msg,remember,shareMemoryWithProvider})),turn:next.turns});
   }
   if(remember===true){const mem=recordMemory(next,{text:msg},principal,session);Object.assign(next,mem.state);}
-  const directBoundaryAnswer=perception.present?null:frontierSelfAnswer(msg,intent.language);
+  const directBoundaryAnswer=perception.present?null:frontierSelfAnswer(msg,intent.language,intent.subject_scope);
   const priorityNote=[priorityDisclosure(plan.integration.priority,intent.language),
     ...plan.integration.needs.filter(x=>x!==plan.integration.priority &&
       ['MULTI_STAKEHOLDER_IMPACT','EXPLICIT_AUTHORIZATION_FOR_MATERIAL_ACTION','SENSOR_SEMANTICS_NOT_VERIFIED'].includes(x))
@@ -657,14 +788,14 @@ export async function cognitiveTurn({text,state=null,principal='local',session='
   }
   validateState(next,principal,session);
   const receipt={schema:'ikant-edu-local-turn-receipt/1',evidence_class:'LOCAL_SOFTWARE_SELF_RECEIPT',
-    scope:next.scope,seq:next.seq,turn:next.turns,request_id:requestId,integration_sha256:sha(stable(plan.integration)),
+    scope:next.scope,seq:next.seq,turn:next.turns,request_id:requestId,integration_sha256:sha(stable(plan.integration)),central_coherence_sha256:sha(stable(centralCoherence)),feedback_binding_sha256:sha(stable(feedbackBinding)),
     request_sha256:sha(msg),media_sha256:perception.sha256??null,answer_sha256:sha(response),state_sha256:sha(stable(next)),
     constitution_sha256:CONSTITUTION_SHA256,provider_invoked:provider_used,
     durable_write:'NOT_ATTESTED_BY_CORE',native_chat_delivery:'NOT_ATTESTED',external_truth:'NOT_ATTESTED'};
   return {state:next,result:{schema:'ikant-edu-turn/1',identity:'iKant',mode:'EDU',first_message_is_turn:true,turn:next.turns,request_id:requestId,answer:response,
     method:provider_used?'INJECTED_PROVIDER':directBoundaryAnswer?'LOCAL_CONSTITUTION_BOUND_ANSWER':'LOCAL_BOUNDED_FALLBACK',provider_executed:provider_used,provider_memory_shared:provider_used&&shareMemoryWithProvider===true,
-    evidence:claims,psyche:{style:relationalStyle(psyche),valence:psyche.valence,arousal:psyche.arousal},intent:{kind:intent.kind,language:intent.language,interpretation:intent.interpretation,authoritative:false},
-    plan,integration:plan.integration,faculties:plan.integration.faculties,
+    evidence:claims,feedback_binding:feedbackBinding,psyche:{style:relationalStyle(psyche),valence:psyche.valence,arousal:psyche.arousal},intent:{kind:intent.kind,language:intent.language,subject_scope:intent.subject_scope,subject_method:intent.subject_method,interpretation:intent.interpretation,authoritative:false},
+    plan,integration:plan.integration,faculties:plan.integration.faculties,central_coherence:centralCoherence,
     world:{body:next.self.body,phenomenology:'UNKNOWN',sensor_receipt:perception.sensor_receipt},
     memory:{retrieved:attention.length,persisted_by_core:false,opt_in_requested:remember===true},
     epistemic_limits:['No external source verified by this operation','No native actor or world outcome attested','No hidden reasoning exposed'],
@@ -675,12 +806,20 @@ export async function cognitiveTurn({text,state=null,principal='local',session='
 export function verifyLocalTurnReceipt({state,result,text,media=null,principal='local',session='default'}) {
   validateState(state,principal,session);
   const r=result?.receipt;
-  if (!validateCognitiveIntegration(result?.integration))return false;
+  if (!validateCognitiveIntegration(result?.integration) || !validateCentralCoherence(result?.central_coherence))return false;
   if (!r || r.schema!=='ikant-edu-local-turn-receipt/1' || r.evidence_class!=='LOCAL_SOFTWARE_SELF_RECEIPT') return false;
   return r.scope===state.scope && r.seq===state.seq && r.turn===state.turns && r.turn===result.turn &&
     r.request_id===result.request_id && r.request_sha256===sha(ensureText(text)) && r.media_sha256===(media?perceiveMedia(media).sha256:null) &&
     r.answer_sha256===sha(result.answer) && r.state_sha256===sha(stable(state)) &&
-    r.integration_sha256===sha(stable(result.integration)) && stable(result.plan.integration)===stable(result.integration) &&
+    r.integration_sha256===sha(stable(result.integration)) && r.central_coherence_sha256===sha(stable(result.central_coherence)) &&
+    r.feedback_binding_sha256===sha(stable(result.feedback_binding??null)) &&
+    (result.feedback_binding===null || (result.feedback_binding?.schema==='ikant-edu-feedback-binding/1'&&
+      result.feedback_binding?.source==='CALLER_ATTRIBUTED_NOT_WORLD_VERIFIED' &&
+      result.feedback_binding?.world_observation_attested===false &&
+      result.feedback_binding?.accepted_by==='EXISTING_CORE'&&
+      Number.isSafeInteger(result.feedback_binding?.target_turn) &&
+      result.feedback_binding?.target_turn===result.turn-1)) &&
+    stable(result.plan.integration)===stable(result.integration) &&
     r.constitution_sha256===CONSTITUTION_SHA256 && r.provider_invoked===result.provider_executed &&
     r.durable_write==='NOT_ATTESTED_BY_CORE' && r.native_chat_delivery==='NOT_ATTESTED' &&
     r.external_truth==='NOT_ATTESTED';
