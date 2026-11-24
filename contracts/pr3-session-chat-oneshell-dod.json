@@ -1,0 +1,133 @@
+{
+  "schema": "ikant-edu-pr3-session-chat-visual-dod/1",
+  "authority": 0,
+  "repository": "Luke883i/iKant-EDU",
+  "base_main": "90babbdfaa54ddd10297443aa28d270b8ba2d2de",
+  "abstract_dod": "A ChatGPT session-chat user receives useful EDU help with truthful execution provenance and an A-dominant six-slot OneShell. Host-only responses never masquerade as iKant software; actual local Node turns reuse the existing core and writer without MCP or new owners. Native ChatGPT delivery remains independently testable.",
+  "inherited_semantics": {
+    "from_edu": {
+      "pin": "80a33325a17570fd89a6b2ac23f6a4ec70671ccf",
+      "concepts": [
+        "read-only six-slot visual",
+        "A dominant no rewriting",
+        "Markdown fallback",
+        "native UI not attested"
+      ]
+    },
+    "from_ikant": {
+      "pin": "43ce861a552d44821ffce455f6237905f0994936",
+      "concepts": [
+        "local service tier not ACTIVE",
+        "single canonical turn owner",
+        "pre-display is not platform ACK"
+      ]
+    },
+    "from_cora": {
+      "pin": "aeb18e72e77f9977a1f7ba9c28d289532aa551d9",
+      "concepts": [
+        "source/runtime/external noncompensatory AND",
+        "physical counterexamples",
+        "rollback and readback"
+      ]
+    }
+  },
+  "surface_contract": {
+    "HOST_METHOD_ONLY": {
+      "execution": "NOT_RUN",
+      "owner": "HOST_CHATGPT",
+      "voice": "HOST_AUTHORED",
+      "native_delivery": "NOT_ATTESTED"
+    },
+    "SESSION_CHAT_LOCAL_NODE": {
+      "execution": "ONLY_WHEN_NODE_RUNNER_CALLED",
+      "owner": "EXISTING_CORE",
+      "writer": "EXISTING_STATE_VAULT",
+      "mcp": false,
+      "native_delivery": "NOT_ATTESTED"
+    },
+    "LOCAL_MCP_SOFTWARE": {
+      "execution": "SEPARATE_CLIENT_ONLY",
+      "owner": "EXISTING_MCP",
+      "implicit_chat_tool": false,
+      "native_delivery": "NOT_ATTESTED"
+    }
+  },
+  "global": "S1 AND S2 AND T1 AND T2 AND N1 AND N2 AND X1 AND X2",
+  "nodes": [
+    {
+      "id": "S1",
+      "scope": "SOURCE",
+      "requires": [],
+      "oracle": "project/PROMPT.md canonical and prompt test"
+    },
+    {
+      "id": "S2",
+      "scope": "SOURCE",
+      "requires": [
+        "S1"
+      ],
+      "oracle": "src/oneshell-visual.mjs and test/pr3-visual.test.mjs"
+    },
+    {
+      "id": "T1",
+      "scope": "TARGET_RUNTIME",
+      "requires": [
+        "S2"
+      ],
+      "oracle": "src/session-chat.mjs / real CLI two turns / test/pr3-session-chat.test.mjs"
+    },
+    {
+      "id": "T2",
+      "scope": "TARGET_RUNTIME",
+      "requires": [
+        "T1"
+      ],
+      "oracle": "receipt and A exact, injected provider failure no write"
+    },
+    {
+      "id": "N1",
+      "scope": "TARGET_RUNTIME",
+      "requires": [
+        "T2"
+      ],
+      "oracle": "physical source mutations in test/falsify.mjs"
+    },
+    {
+      "id": "N2",
+      "scope": "TARGET_RUNTIME",
+      "requires": [
+        "S2"
+      ],
+      "oracle": "host origin forgery and unsafe markdown denial"
+    },
+    {
+      "id": "X1",
+      "scope": "EXTERNAL",
+      "requires": [
+        "S1"
+      ],
+      "oracle": "installed ChatGPT Project prompt exact readback",
+      "state": "BLOCKED_EXTERNAL"
+    },
+    {
+      "id": "X2",
+      "scope": "EXTERNAL",
+      "requires": [
+        "T1"
+      ],
+      "oracle": "actual ChatGPT UI, runner invocation and human legibility witnesses",
+      "state": "BLOCKED_EXTERNAL"
+    }
+  ],
+  "nonclaims": [
+    "PROMPT_AUTORUN",
+    "IMPLICIT_MCP",
+    "NATIVE_CHATGPT_UI",
+    "PERSISTENT_MEMORY",
+    "OFFICIAL_IKANT_ACTOR",
+    "EXTERNAL_TRUTH",
+    "CONSCIOUSNESS"
+  ],
+  "result_ceiling": "PASS_SCOPED_SOURCE_TARGET_NATIVE_UNTIL_EXTERNAL_WITNESSES",
+  "rollback": "Revert PR3 branch; main, PR2 and installed Project are untouched."
+}

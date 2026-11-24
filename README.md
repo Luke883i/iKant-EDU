@@ -1,5 +1,32 @@
 # iKant-EDU
 
+## PR3: EDU within ChatGPT session-chat is not MCP
+
+ChatGPT Project instructions are **method-only by default**; they do **not**
+start Node, confer a runtime identity or mount an MCP application. The Host may
+give a useful EDU answer labelled HOST_ONLY / NOT_RUN, using the six-slot
+OneShell presentation without pretending to be the original software.
+
+For a real, separately authorized local Node turn, run
+`npm run session-chat` from the checked-out repository **in an approved
+runner**, passing one JSON object per input line with `text` and a unique
+`requestId` (optional `session`). The process returns a receipt-bound
+`SESSION_CHAT_LOCAL_NODE` result and a deterministic visual projection.
+Its state exists only inside the same running process by default, and neither
+a project prompt nor a saved chat starts or persists that process.
+
+MCP (`npm run mcp` or `npm run http`) remains a separate integration and is
+never silently invoked by session-chat. Both use the existing core, state
+writer and validation primitives, but not the same transport/authority.
+The Host must reopen actual tool output before claiming any execution.
+
+Presentation contract: one contiguous six-slot frame, A dominant, neutral
+status, responsive stacked mobile layout, deterministic Markdown fallback,
+never a fake logo, clickable exit or native UI. Real ChatGPT visual delivery
+and installed prompt equivalence require independently observed field tests.
+See [PR3 session-chat contract](contracts/pr3-session-chat-oneshell-dod.json).
+
+
 ## OneShell in ChatGPT: who actually answered?
 
 **Host ChatGPT is the visible chat speaker.** A pasted Project prompt does not run
