@@ -19,6 +19,39 @@ jobs:
           const out=await cognitiveTurn({text,principal:'p0_receipt',session:'default'});
           if(!verifyLocalTurnReceipt({state:out.state,result:out.result,text,principal:'p0_receipt',session:'default'}))process.exitCode=1;
           NODE
+      - name: P0 classify first MCP edge
+        id: p0edge
+        run: |
+          node --input-type=module <<'NODE'
+          import {appendFileSync} from 'node:fs';
+          import {createMcpRuntime} from './src/server.mjs';
+          const runtime=createMcpRuntime({principal:'p0_receipt'});
+          const out=await runtime.handle({jsonrpc:'2.0',id:701,method:'tools/call',params:{name:'ikant_turn',arguments:{text:'Spiega i limiti di una ricevuta locale.',requestId:'p0-verified'}}});
+          runtime.vault.close();
+          const edge=out?.error?.message??(out?.result?.structuredContent?.oneshell?'SUCCESS':'NO_ONESHELL');
+          appendFileSync(process.env.GITHUB_OUTPUT,'edge='+edge+'\n');
+          NODE
+      - name: P0 edge precommit-receipt
+        if: steps.p0edge.outputs.edge == 'MCP_PRECOMMIT_TURN_RECEIPT_MISMATCH'
+        run: echo 'class=PRECOMMIT_RECEIPT'
+      - name: P0 edge oneshell-proof
+        if: steps.p0edge.outputs.edge == 'ONESHELL_RUNTIME_PROOF_REQUIRED'
+        run: echo 'class=ONESHELL_PROOF'
+      - name: P0 edge presentation
+        if: steps.p0edge.outputs.edge == 'ONESHELL_SLOTS_INVALID'
+        run: echo 'class=PRESENTATION'
+      - name: P0 edge text-readback
+        if: steps.p0edge.outputs.edge == 'ONESHELL_TEXT_NOT_REVERSIBLE'
+        run: echo 'class=TEXT_READBACK'
+      - name: P0 edge postcommit
+        if: steps.p0edge.outputs.edge == 'MCP_TURN_RECEIPT_MISMATCH'
+        run: echo 'class=POSTCOMMIT'
+      - name: P0 edge no-oneshell
+        if: steps.p0edge.outputs.edge == 'NO_ONESHELL'
+        run: echo 'class=NO_ONESHELL'
+      - name: P0 edge success
+        if: steps.p0edge.outputs.edge == 'SUCCESS'
+        run: echo 'class=SUCCESS'
       - name: P0 live server first turn
         run: |
           node --input-type=module <<'NODE'
