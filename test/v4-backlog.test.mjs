@@ -61,3 +61,17 @@ test('V4 archive: MCP export is denied without a distinct trusted authorization 
  await assert.rejects(()=>approved.callTool('ikant_export',{session:'other'}),/EXPORT_TRUSTED_USER_APPROVAL_REQUIRED/);
  vault.close();
 }));
+test('V4 source rollback: legacy two-table database upgrades without rewriting old event hashes',async()=>withDB(async path=>{
+ const {DatabaseSync}=await import('node:sqlite');
+ const {createHash}=await import('node:crypto');
+ const old=new DatabaseSync(path);
+ old.exec('CREATE TABLE sessions(scope TEXT PRIMARY KEY, seq INTEGER NOT NULL, digest TEXT NOT NULL, state TEXT NOT NULL); CREATE TABLE events(scope TEXT NOT NULL, seq INTEGER NOT NULL, event_type TEXT NOT NULL, state_digest TEXT NOT NULL, prev_hash TEXT NOT NULL, event_hash TEXT NOT NULL, PRIMARY KEY(scope,seq));');
+ old.close();
+ const rt=createSessionChatRuntime({vault:new StateVault({dbPath:path}),principal:'alpha',allowDurable:true});
+ await rt.turn({text:'Il diario deve poter essere esportato.',session:'v4',requestId:'r1',persist:true});
+ const row=rt.vault.db.prepare('SELECT * FROM events WHERE scope=?').get('alpha:v4');
+ const preimage=JSON.stringify({digest:row.state_digest,prev:'0'.repeat(64),scope:'alpha:v4',seq:row.seq,type:row.event_type});
+ assert.equal(row.event_hash,createHash('sha256').update(preimage).digest('hex'));
+ assert.equal(rt.exportSession({session:'v4',approved:true}).complete,true);
+ rt.close();
+}));

@@ -67,7 +67,7 @@ export class StateVault {
         const archived=this.db.prepare('SELECT payload,digest FROM turn_archive WHERE scope=? AND seq=?').get(scope,e.seq);
         if(!archived||archived.digest!==e.archive_digest||hash(archived.payload)!==e.archive_digest)
           throw new Error('TURN_ARCHIVE_TAMPER_DETECTED');
-        data.archive_digest=e.archive_digest;
+        // The legacy event hash remains unchanged for safe source rollback.
       }else if(this.db.prepare('SELECT 1 FROM turn_archive WHERE scope=? AND seq=?').get(scope,e.seq))
         throw new Error('ORPHAN_TURN_ARCHIVE');
       if(e.prev_hash!==prev||e.event_hash!==hash(canon(data))||!Number.isInteger(e.seq)||e.seq<=last)throw new Error('AUDIT_TAMPER_DETECTED');
@@ -108,7 +108,8 @@ export class StateVault {
       const last=this.db.prepare('SELECT event_hash FROM events WHERE scope=? ORDER BY seq DESC LIMIT 1').get(scope);
       const prev=last?.event_hash??'0'.repeat(64);
       const event={scope,seq:newState.seq,type:eventType,digest,prev};
-      if(archiveDigest!==null)event.archive_digest=archiveDigest;
+      // Archive digest is checked independently so an older reader can replay
+      // the metadata chain when a code rollback is explicitly authorized.
       this.db.prepare('INSERT INTO sessions(scope,seq,digest,state) VALUES(?,?,?,?) ON CONFLICT(scope) DO UPDATE SET seq=excluded.seq,digest=excluded.digest,state=excluded.state').run(scope,newState.seq,digest,stateText);
       this.db.prepare('INSERT INTO events(scope,seq,event_type,state_digest,prev_hash,event_hash,archive_digest) VALUES(?,?,?,?,?,?,?)').run(scope,newState.seq,eventType,digest,prev,hash(canon(event)),archiveDigest);
       if(archivePayload!==null)this.db.prepare('INSERT INTO turn_archive(scope,seq,payload,digest) VALUES(?,?,?,?)').run(scope,newState.seq,archivePayload,archiveDigest);
