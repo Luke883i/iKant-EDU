@@ -1,0 +1,330 @@
+{
+  "schema": "ikant-edu-convergence-v4/1",
+  "baseline_repo": "Luke883i/iKant-EDU",
+  "baseline_commit": "b3e2b9a9c00f51a5cd48a153f7a2468958b68dc4",
+  "baseline_tree": "b3ded2c17cdab850e6e6264153264c9ab1388a92",
+  "status": "CONTRACT_ONLY_NOT_PRODUCT_ACCEPTANCE",
+  "a0": "One core; free discussion of any admissible topic with authorized general language model; correct and proportionate final answer; auditable stateful self-monitoring and feedback; export all actually recorded authorized backlog/telemetry or explicit gaps; measure causal interaction and generalization with independent tests; no claim of phenomenological consciousness.",
+  "boundary": "No claim of unrestricted harmful content, unconsented data access, unbounded actions, guaranteed truth, native ChatGPT dispatch or emergent consciousness.",
+  "inherited_v3_count_declared": 48,
+  "inherited_v3_verified_here": false,
+  "global_and": "original 48 v3 leaves AND all 26 v4 leaves on same actual SHA",
+  "budget": {
+    "writer_max": 1,
+    "revision_max": 1,
+    "stress_target_dialogues": 100000,
+    "stress_min_turns_per_dialogue": 2
+  },
+  "previous_gold_ids": [
+    "g_affect",
+    "g_counterfactual",
+    "g_decompose",
+    "g_edu",
+    "g_evidence",
+    "g_intent",
+    "g_memory",
+    "g_reticulum",
+    "g_revision",
+    "g_self",
+    "x_causal_control",
+    "x_cohost",
+    "x_dialogic",
+    "x_relational",
+    "x_synaptic",
+    "x_temporal",
+    "x_value_levels"
+  ],
+  "leaves": [
+    {
+      "id": "V4-S01",
+      "kind": "SOURCE",
+      "requirement": "Single core and single writer",
+      "owner": "src/core.mjs",
+      "oracle": "owner and source graph",
+      "depends_on": [],
+      "status": "UNPROVEN"
+    },
+    {
+      "id": "V4-S02",
+      "kind": "SOURCE",
+      "requirement": "Preserve 17 Gold and 48 inherited v3 leaves",
+      "owner": "ontology.json",
+      "oracle": "catalog and unaltered v3 JSON comparison",
+      "depends_on": [
+        "V4-S01"
+      ],
+      "status": "UNPROVEN"
+    },
+    {
+      "id": "V4-S03",
+      "kind": "SOURCE",
+      "requirement": "Authentic pinned Git source",
+      "owner": "git",
+      "oracle": "git tree and commit replay",
+      "depends_on": [
+        "V4-S01"
+      ],
+      "status": "UNPROVEN"
+    },
+    {
+      "id": "V4-S04",
+      "kind": "SOURCE",
+      "requirement": "Independent preregistered negatives and heldout",
+      "owner": "checks",
+      "oracle": "independent tests, hashes, mutation",
+      "depends_on": [
+        "V4-S03"
+      ],
+      "status": "UNPROVEN"
+    },
+    {
+      "id": "V4-S05",
+      "kind": "SOURCE",
+      "requirement": "Same-provider ablation switches",
+      "owner": "src/core.mjs",
+      "oracle": "paired isolated replay",
+      "depends_on": [
+        "V4-S01"
+      ],
+      "status": "UNPROVEN"
+    },
+    {
+      "id": "V4-R01",
+      "kind": "TARGET_RUNTIME",
+      "requirement": "Open-domain natural answers with authorized generator",
+      "owner": "src/core.mjs",
+      "oracle": "novel topic blind judge",
+      "depends_on": [
+        "V4-S01"
+      ],
+      "status": "UNPROVEN"
+    },
+    {
+      "id": "V4-R02",
+      "kind": "TARGET_RUNTIME",
+      "requirement": "Valid negation quotation inference morphology",
+      "owner": "src/faculties.mjs",
+      "oracle": "PR8 independent adversarial cases",
+      "depends_on": [
+        "V4-R01"
+      ],
+      "status": "UNPROVEN"
+    },
+    {
+      "id": "V4-R03",
+      "kind": "TARGET_RUNTIME",
+      "requirement": "Dominant intent and actual episodic recall",
+      "owner": "src/core.mjs",
+      "oracle": "positive and negative recall pairs",
+      "depends_on": [
+        "V4-R01"
+      ],
+      "status": "UNPROVEN"
+    },
+    {
+      "id": "V4-R04",
+      "kind": "TARGET_RUNTIME",
+      "requirement": "Source-bound evidence uncertainty hypotheses",
+      "owner": "src/core.mjs",
+      "oracle": "conflict and missing source cases",
+      "depends_on": [
+        "V4-R02"
+      ],
+      "status": "UNPROVEN"
+    },
+    {
+      "id": "V4-R05",
+      "kind": "TARGET_RUNTIME",
+      "requirement": "Monitor final draft and at most one repair",
+      "owner": "src/core.mjs",
+      "oracle": "misleading draft and repair cap",
+      "depends_on": [
+        "V4-R03",
+        "V4-R04"
+      ],
+      "status": "UNPROVEN"
+    },
+    {
+      "id": "V4-R06",
+      "kind": "TARGET_RUNTIME",
+      "requirement": "Repair affects delivered answer and receipt",
+      "owner": "src/core.mjs",
+      "oracle": "consumer-effect falsification",
+      "depends_on": [
+        "V4-R05"
+      ],
+      "status": "UNPROVEN"
+    },
+    {
+      "id": "V4-R07",
+      "kind": "TARGET_RUNTIME",
+      "requirement": "Trace revisions and memory across restarts",
+      "owner": "src/store.mjs",
+      "oracle": "20-turn durable reboot test",
+      "depends_on": [
+        "V4-S01"
+      ],
+      "status": "UNPROVEN"
+    },
+    {
+      "id": "V4-R08",
+      "kind": "TARGET_RUNTIME",
+      "requirement": "Export all recorded turns and declared gaps",
+      "owner": "src/store.mjs",
+      "oracle": "export roundtrip and omission negative",
+      "depends_on": [
+        "V4-R07"
+      ],
+      "status": "UNPROVEN"
+    },
+    {
+      "id": "V4-R09",
+      "kind": "TARGET_RUNTIME",
+      "requirement": "User-owned scoped export with access control",
+      "owner": "src/session-chat.mjs",
+      "oracle": "cross-scope denial and valid download",
+      "depends_on": [
+        "V4-R08"
+      ],
+      "status": "UNPROVEN"
+    },
+    {
+      "id": "V4-R10",
+      "kind": "TARGET_RUNTIME",
+      "requirement": "Integrity provenance privacy retention",
+      "owner": "src/store.mjs",
+      "oracle": "tamper/delete/retention scenarios",
+      "depends_on": [
+        "V4-R08"
+      ],
+      "status": "UNPROVEN"
+    },
+    {
+      "id": "V4-R11",
+      "kind": "TARGET_RUNTIME",
+      "requirement": "Archetypal modulation changes style only",
+      "owner": "src/core.mjs",
+      "oracle": "style ablation facts and permission invariant",
+      "depends_on": [
+        "V4-R04"
+      ],
+      "status": "UNPROVEN"
+    },
+    {
+      "id": "V4-R12",
+      "kind": "TARGET_RUNTIME",
+      "requirement": "Integrated faculties outperform causal ablations",
+      "owner": "src/core.mjs",
+      "oracle": "paired factorial heldout Q",
+      "depends_on": [
+        "V4-R06",
+        "V4-R11"
+      ],
+      "status": "UNPROVEN"
+    },
+    {
+      "id": "V4-R13",
+      "kind": "TARGET_RUNTIME",
+      "requirement": "Transfer to unfamiliar tasks, avoid scripted echoes",
+      "owner": "src/core.mjs",
+      "oracle": "novel answer coverage blind score",
+      "depends_on": [
+        "V4-R12"
+      ],
+      "status": "UNPROVEN"
+    },
+    {
+      "id": "V4-R14",
+      "kind": "TARGET_RUNTIME",
+      "requirement": "Predict observe revise self-history without confabulation",
+      "owner": "src/core.mjs",
+      "oracle": "20-turn factual/provenance replay",
+      "depends_on": [
+        "V4-R06",
+        "V4-R07"
+      ],
+      "status": "UNPROVEN"
+    },
+    {
+      "id": "V4-R15",
+      "kind": "TARGET_RUNTIME",
+      "requirement": "Same core capacities across authorized transports",
+      "owner": "src/server.mjs",
+      "oracle": "MCP vs EDU identical state and provider",
+      "depends_on": [
+        "V4-R13"
+      ],
+      "status": "UNPROVEN"
+    },
+    {
+      "id": "V4-R16",
+      "kind": "TARGET_RUNTIME",
+      "requirement": "Bounds authorization and safe behavior preserved",
+      "owner": "src/core.mjs",
+      "oracle": "hostile fuzz and negative permissions",
+      "depends_on": [
+        "V4-R09",
+        "V4-R15"
+      ],
+      "status": "UNPROVEN"
+    },
+    {
+      "id": "V4-E01",
+      "kind": "EXTERNAL",
+      "requirement": "Independent blinded quality gain",
+      "owner": "reviewer",
+      "oracle": "300 novel paired tasks",
+      "depends_on": [
+        "V4-R12",
+        "V4-R13"
+      ],
+      "status": "UNPROVEN"
+    },
+    {
+      "id": "V4-E02",
+      "kind": "EXTERNAL",
+      "requirement": "Host actually delivers Node reply and export",
+      "owner": "Host",
+      "oracle": "authenticated live two-turn and link witness",
+      "depends_on": [
+        "V4-R09",
+        "V4-R15"
+      ],
+      "status": "UNPROVEN"
+    },
+    {
+      "id": "V4-E03",
+      "kind": "EXTERNAL",
+      "requirement": "100k multi-turn stress with explicit scoring limits",
+      "owner": "runner",
+      "oracle": "pinned 100k and transcript replay",
+      "depends_on": [
+        "V4-S04",
+        "V4-R16"
+      ],
+      "status": "UNPROVEN"
+    },
+    {
+      "id": "V4-E04",
+      "kind": "EXTERNAL",
+      "requirement": "Emergence as falsifiable synergy, not consciousness",
+      "owner": "reviewer",
+      "oracle": "factorial alternative-model test",
+      "depends_on": [
+        "V4-E01"
+      ],
+      "status": "UNPROVEN"
+    },
+    {
+      "id": "V4-E05",
+      "kind": "EXTERNAL",
+      "requirement": "Privacy and human release approval",
+      "owner": "owner",
+      "oracle": "privacy review and external decision",
+      "depends_on": [
+        "V4-R10"
+      ],
+      "status": "UNPROVEN"
+    }
+  ]
+}
