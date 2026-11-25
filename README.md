@@ -4,6 +4,35 @@
 
 **Central cognitive unity principle:** Un solo iKant-EDU, un solo core, una sola autorita di scrittura; molte facolta cognitive coordinate, misurate e falsificabili. The principle is enforced by the [S2 AND-DoD contract](contracts/s2-cognitive-integration-dod.json), not a new runtime owner.
 
+## Product convergence: reflective answers, one cognitive authority
+
+**Global abstract DoD (not yet achieved):** every admissible human request receives a useful, correctly scoped, naturally phrased and proportionate reply from the **one existing iKant-EDU core**, based on actually available language generation and evidence; the response is observed against a request-derived goal without self-certifying semantic truth, and the resulting state can be reproduced across real same-process turns. GitHub-pinned handoff and MCP expose common core behavior while retaining distinct transport and permissions. An independent human test must verify utility and external host ingress before product acceptance.
+
+**What the current code proves:** deterministic bounded reflective guidance; a narrow premise-grounded syllogism; the two-turn functional-identity explanation; local echo-risk observation; and response parity through the existing MCP and session-chat adapters. General-language expertise, semantic truth, useful analogies on arbitrary novel topics, external ChatGPT auto-dispatch, and independent human evaluation remain **NOT_ATTESTED**. The optional already-injectable language provider is required for open-domain generation but is neither automatically installed nor proven available by this PR. No new cognitive owner, writer, Gold or state store is introduced.
+
+### Backward contingent AND-DoD (same tested tree)
+
+| Leaf | Layer | Positive oracle | Predeclared counterexample / rollback |
+|---|---|---|---|
+| REF-SRC-01 | SOURCE | Same base tree, original `cognitiveTurn`, `StateVault`, ontology and session-chat | Reject any second writer/owner; revert reflective core commit |
+| REF-SRC-02 | SOURCE | The original 17 Gold and source-bound claims remain unchanged | Neither an inferred principle nor a receipt grants truth or authorization |
+| REF-RUN-01 | TARGET_RUNTIME | Actual second turn explains functional identity, state, memory and revision in plain language | Old `RECALL` route and generic echo are refuted by the same user question |
+| REF-RUN-02 | TARGET_RUNTIME | Authentic requests for previous memories remain `RECALL` and fail closed when absent | Mutating the memory-routing decision must kill a native Gold/negative test |
+| REF-RUN-03 | TARGET_RUNTIME | Bounded syllogism concludes only what follows from stated premises | Affirming the consequent must never yield a fabricated deduction |
+| REF-RUN-04 | TARGET_RUNTIME | Selective goal and at most three reasoning operations, short/simple/deep cues | All-operations-always and fabricated independent evidence rejected |
+| REF-RUN-05 | TARGET_RUNTIME | Original optional provider receives private answer goal and plain-language style | Remove the goal; the provider prompt test must fail |
+| REF-RUN-06 | TARGET_RUNTIME | Observed actual answer cannot be promoted to independently verified truth | Forge receipt observation or claim independent accuracy; validator must reject |
+| REF-RUN-07 | TARGET_RUNTIME | Exact two-turn cognitive response matches across MCP/EDU | A rewrite in the Host or an independent MCP cognition must fail parity |
+| REF-RUN-08 | TARGET_RUNTIME | Existing test and physical mutant oracles remain green | Non-targeted regressions block acceptance; keep one-shot rollback |
+| REF-EXT-01 | EXTERNAL | GitHub Actions all green on the **published PR HEAD** | Pending/failed/wrong-SHA checks block scoped acceptance |
+| REF-EXT-02 | EXTERNAL | Independent blind user study on novel topics and actual Host ingress | Cannot be self-attested by a model, local ZIP or CI |
+
+**Dependencies:** REF-SRC-01 and REF-SRC-02 constrain every runtime leaf; REF-RUN-01 depends on REF-RUN-02; REF-RUN-05 and REF-RUN-06 depend on REF-RUN-04; REF-RUN-07 requires the actual REF-RUN-01 response; REF-RUN-08 requires the other local runtime leaves; external gates are last and never averaged with local success.
+
+**History and open work:** S2/PR #6 corrected HUMAN/SOFTWARE/MIXED routing and feedback attribution; S3/PR #7 added source-bound engineering introspection. The 100k two-turn dialogue campaign found reliable execution but weak semantic relevance, and v2/v3 research defined a universal natural-language answer goal and reflective inference. This slice implements only the smallest reversible cross-cut from v3 (reflection connected to *the real answer*). Next distinct slices must improve general answer quality with the same authorized language provider and independent grading, then prove GitHub-artifact-first handoff freshness, session continuity and real host-to-Node delivery. The first known global AND gap remains **independent usefulness of answers on unseen open-domain requests**; Host ingress is separately `BLOCKED_EXTERNAL`.
+
+**Falsification/replay:** `npm test`, `npm run falsify` (target-owned physical mutants), `npm run atlas:check`; the PR evidence bundle contains additional isolated physical source mutations and their expected negative oracles. The new reflective observation is a lexical warning, *never* a truth, consciousness, approval, execution or semantic-completeness certificate. User-facing `answer` has no internal codes except on explicitly technical requests; diagnostics remain separate from A. Revert the focused core/faculty changes to restore previous behavior. Merge and deployment are human decisions.
+
 ## Engineering self-model and source-bound impact forecasts
 
 **One core, one writer.** This capability is a new *read-only view of the existing

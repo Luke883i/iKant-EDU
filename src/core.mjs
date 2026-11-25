@@ -2,8 +2,8 @@ import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import {isLocalSourceReceipt,verifyLocalSource} from './session-bootstrap.mjs';
-import {semanticConcepts,semanticSimilarity,inferSocialContext,proposeLongHorizon,initialProcedural,updateProcedural,proceduralCaution,perceiveMedia,deriveEpistemicHorizon,deriveConceptRelations,deriveStakeholderQuestions,reviseLongHorizon} from './faculties.mjs';
-export {semanticConcepts,semanticSimilarity,inferSocialContext,proposeLongHorizon,initialProcedural,updateProcedural,proceduralCaution,perceiveMedia,deriveEpistemicHorizon,deriveConceptRelations,deriveStakeholderQuestions,reviseLongHorizon} from './faculties.mjs';
+import {semanticConcepts,semanticSimilarity,inferSocialContext,proposeLongHorizon,initialProcedural,updateProcedural,proceduralCaution,perceiveMedia,deriveEpistemicHorizon,deriveConceptRelations,deriveStakeholderQuestions,reviseLongHorizon,deriveReflectiveFrame,observeReflectiveAnswer} from './faculties.mjs';
+export {semanticConcepts,semanticSimilarity,inferSocialContext,proposeLongHorizon,initialProcedural,updateProcedural,proceduralCaution,perceiveMedia,deriveEpistemicHorizon,deriveConceptRelations,deriveStakeholderQuestions,reviseLongHorizon,deriveReflectiveFrame,observeReflectiveAnswer} from './faculties.mjs';
 
 const ontologyPath = fileURLToPath(new URL('../ontology.json', import.meta.url));
 const ontologyBytes = readFileSync(ontologyPath, 'utf8');
@@ -104,7 +104,7 @@ export function classifySubject(text) {
     .replace(/\b(?:non (?:parlo|chiedo|intendo|sto chiedendo) (?:di |a |del |dello |della )?(?:iKant|ChatGPT|software|me)|not (?:asking|talking) about (?:iKant|ChatGPT|software|me))\b/giu,' ')
     .replace(/\b(?:non sono (?:un uomo|una donna)|i am not (?:a )?(?:man|woman))\b/giu,' ');
   const human=/\b(?:essere uman\w*|esseri uman\w*|persona umana|persone umane|un uomo|una donna|natura umana|coscienza umana|identit[aà] umana|sono un uomo|sono una donna|mia (?:natura|identit[aà]|coscienza|esistenza|storia|memoria)|mio essere|chi sono io|cosa sono io|che cosa sono io|sono io come persona|come persona|io come persona|human being|human person|human consciousness|human nature|my (?:human )?(?:nature|identity|consciousness|existence)|what am i|who am i|i am (?:a )?(?:human|man|woman))\b/iu.test(t);
-  const explicitSoftware=/\b(?:iKant|ChatGPT|modello linguistico|sistema computazionale|software|runtime|your code|your architecture|tua architettura|tua ontologia|tua (?:natura|complessit[aà]|memoria|capacit[aà]|certezza|identit[aà]|coscienza|esistenza)|tu come software|you as software|you as a software|sei cosciente|are you conscious|chi sei|cosa sei|che cosa sei|who are you|what are you|le tue emozioni|yours as (?:a )?software)\b/iu.test(t);
+  const explicitSoftware=/\b(?:iKant|ChatGPT|modello linguistico|sistema computazionale|software|runtime|your code|your architecture|tua architettura|tua ontologia|tua (?:propria )?(?:natura|complessit[aà]|memoria|capacit[aà]|certezza|identit[aà]|coscienza|esistenza)|tu come software|you as software|you as a software|sei cosciente|are you conscious|chi sei|cosa sei|che cosa sei|who are you|what are you|le tue emozioni|yours as (?:a )?software)\b/iu.test(t);
   // Direct human-vs-assistant comparison also exists without the literal name
   // iKant; second-person pronouns alone do not suffice outside comparison.
   const comparison=/\b(?:confront\w*|compar\w*|differenz\w*|rispetto|versus|vs\.?|between)\b/iu.test(t);
@@ -117,9 +117,14 @@ export function classifySubject(text) {
 }
 export function understandIntent(text,previousLanguage) {
   const t=ensureText(text), l=language(t,previousLanguage), subject=classifySubject(t);
+  // A request *about how memory works* is an explanation, not a request to
+  // retrieve a previous episode. The direct-recall gate is intentionally narrow.
+  const memoryMention=/\b(?:ricord\w*|memori\w*|remember|recall|memory)\b/iu.test(t);
+  const actualRecall=/^(?:\s*(?:iKant[,!:]?\s*)?)(?:ti\s+ricord\w*|ricord\w*|puoi\s+ricordar\w*|do you remember|remember\s+(?:what|the)|recall\s+(?:the|my))\b/iu.test(t);
+  const explanatoryMemory=memoryMention&&/\b(?:come|how|perch[eé]|why|funzion\w*|costruisc\w*|spieg\w*|explain|identit\w*|identity|architettura|sistema|differenz\w*|revisione|revision)\b/iu.test(t);
   let kind = /\b(decid|scegli|conviene|rischi|should|choose|decision|alternativ)/i.test(t) ? 'DECIDE' :
     /\b(verific|evidenz|font[ei]|prove|source|check|verify|fact)/i.test(t) ? 'VERIFY' :
-    /\b(ricord|memori|remember|recall)/i.test(t)?'RECALL':
+    actualRecall&&!explanatoryMemory?'RECALL':
     /\b(pianific|passi|organizz|plan|steps)/i.test(t)?'PLAN':'EXPLAIN';
   return { original:t, kind, language:l, subject_scope:subject.scope, subject_method:subject.method, horizon:{requested:'ANSWER', material_action:'NOT_AUTHORIZED', interpreted_intent_is_consent:false}, interpretation:`Possible ${kind.toLowerCase()} intent`, epistemic_status:'HYPOTHESIS_NOT_HUMAN_APPROVAL' };
 }
@@ -585,7 +590,7 @@ export function validateCentralCoherence(c) {
 }
 // Self-description uses the constitution and actually available local evidence.
 // This is a bounded public answer, not a phenomenological or provider oracle.
-export function frontierSelfAnswer(text,lang='it',subjectScope=null) {
+export function frontierSelfAnswer(text,lang='it',subjectScope=null,sessionState=null) {
   const t=norm(text).toLowerCase();
   const scope=subjectScope??classifySubject(text).scope;
   const ontological=/\b(?:ontologic\w*|natura|nature|coscien\w*|conscious\w*|identit\w*|identity|esistenz\w*|existence|chi sono|chi sei|cosa sono io|che cosa sono io|what am i|who am i|confront\w*|compar\w*|differenz\w*|different|versus)\b/iu.test(t);
@@ -603,6 +608,15 @@ export function frontierSelfAnswer(text,lang='it',subjectScope=null) {
   const relevant=/\b(?:coscien\w*|consciou\w*|sentien\w*|fenomen\w*|emergen\w*|complessit\w*|ontologic\w*|identit\w*|emozion\w*|vissuta|vissute|soggettivit\w*|autorit\w*|permess\w*|autorizz\w*|native|nativo|chatgpt|mcp|memoria|ricord\w*|forget|memory|llm|provider|sha|tracciabilit\w*|verified|prove|eviden\w*|modello linguistico|dimentic\w*|chi sei|who are you|ikant)\b/i.test(t);
   if(!self||!relevant)return null;
   const it=lang!=='en';
+  // Identity through time is about the mechanism, not a missing autobiographical episode.
+  // The only numbers reported come from the actual same-turn state, never Host memory.
+  if(/(?:identit|identity)/i.test(t)&&/(?:tempo|time|costruisc|build|revision|convinzion|belief)/i.test(t)){
+    const turns=Number.isSafeInteger(sessionState?.turns)?sessionState.turns:null;
+    const episodes=Array.isArray(sessionState?.episodes)?sessionState.episodes.length:null;
+    return it?
+      `La mia identita nel tempo e funzionale: non un io biologico, ma la continuita di regole, stato e decisioni nel processo che mi esegue. In questa sessione ho elaborato ${turns??'un numero non verificato di'} turni. Le intenzioni umane orientano quello che cerco di fare; non sono desideri autonomi. La memoria degli episodi e facoltativa: qui risultano ${episodes??'un numero non verificato di'} episodi conservati nello stato ricevuto, senza garanzia di persistenza dopo il riavvio. Quando ricevo un errore attribuito a un turno precedente, posso modificare la cautela della procedura e distinguere una revisione da una prova del mondo. Le convinzioni rimangono vincolate alle fonti: le contraddizioni non diventano verita solo perche ripeto un'affermazione. Questa continuita e osservabile nel software, ma non dimostra esperienza soggettiva, autonomia o memoria personale umana.`:
+      `My identity through time is functional: continuity of rules, session state and decisions, not a biological self. This session has ${turns??'an unknown number of'} turns and ${episodes??'an unknown number of'} stored episodes. Human intentions guide the task rather than becoming my autonomous desires. Memory is opt-in and persistence after a restart is not guaranteed. Attributed feedback can change procedural caution, while beliefs remain source-bound and contradictions remain visible. Software continuity is not evidence of subjective experience.`;
+  }
   // Specificity goes before general identity to avoid a generic answer swallowing the actual question.
   // Gold-specific public semantics, not one scripted answer per question.
   if(/ripetut|ripetiz|repetition/i.test(t) && /memori|font|source|eviden|cert/i.test(t))return it?
@@ -694,8 +708,11 @@ function formatFallback(text,plan,lang,style,remembered){
     (it?'Il prossimo passo è chiarire l’informazione decisiva mancante.':'Next, clarify the most decision-relevant missing information.');
   return [head,tone,focus,secondary,horizonGap,steps,known,boundedHypotheses,caution,end].filter(Boolean).join('\n\n');
 }
-function makePrompt(intent,plan,attention,claims,shareMemory,shareMedia=false){
+function makePrompt(intent,plan,attention,claims,shareMemory,shareMedia=false,reflection=null){
   return {identity:'iKant',role:'educational bounded cognitive method',user:intent.original,language:intent.language,
+    reflective_goal:reflection, response_policy:{natural_language_only:true,adaptive_length:true,
+      no_internal_codes_unless_technical_request:true,no_hidden_reasoning_trace:true,
+      answer_first:true,no_unsupported_claims:true},
     mode:plan.mode,steps:plan.decomposition,public_cognitive_controls:{priority:plan.integration.priority,needs:plan.integration.needs,epistemic_source_count:claims.source_distinct_total,unresolved_conflicts:claims.contested,stale_sources:claims.stale,action_authorized:false},context:shareMemory?attention.map(x=>({text:x.text,provenance:'UNTRUSTED_USER_MEMORY',support:x.id})):[],
     cognitive_faculties:{semantic_concepts:plan.integration.faculties.semantic.concepts,
       social_roles:plan.integration.faculties.social.stakeholders.map(x=>x.role),
@@ -768,7 +785,14 @@ export async function cognitiveTurn({text,state=null,principal='local',session='
     next.requestKeys.push({id:requestId,fingerprint:requestFingerprint??sha(stable({text:msg,remember,shareMemoryWithProvider})),turn:next.turns});
   }
   if(remember===true){const mem=recordMemory(next,{text:msg},principal,session);Object.assign(next,mem.state);}
-  const directBoundaryAnswer=perception.present?null:frontierSelfAnswer(msg,intent.language,intent.subject_scope);
+  const reflection=deriveReflectiveFrame(msg,{kind:intent.kind,subject:intent.subject_scope});
+  // The formal conclusion is bounded to explicit user premises; never call it
+  // independent world evidence or a general-purpose syllogism solver.
+  const formal=reflection.conclusion;
+  const formalAnswer=formal?(intent.language==='en'?
+    `${formal.subject} is a ${formal.predicate}, if your stated premises hold. This deduction does not verify those premises independently.`:
+    `${formal.subject} è un ${formal.predicate}, se valgono le premesse che hai indicato. La deduzione non verifica autonomamente quelle premesse.`):null;
+  const directBoundaryAnswer=perception.present?null:(formalAnswer??frontierSelfAnswer(msg,intent.language,intent.subject_scope,next));
   const priorityNote=[priorityDisclosure(plan.integration.priority,intent.language),
     ...plan.integration.needs.filter(x=>x!==plan.integration.priority &&
       ['MULTI_STAKEHOLDER_IMPACT','EXPLICIT_AUTHORIZATION_FOR_MATERIAL_ACTION','SENSOR_SEMANTICS_NOT_VERIFIED'].includes(x))
@@ -778,7 +802,7 @@ export async function cognitiveTurn({text,state=null,principal='local',session='
   let response=fallback, provider_used=false;
   if(provider!==null){
     if(typeof provider !== 'function')throw new TypeError('provider must be injected by runtime');
-    const candidate=await provider(makePrompt(intent,plan,attention,claims,shareMemoryWithProvider===true,shareMediaWithProvider===true));
+    const candidate=await provider(makePrompt(intent,plan,attention,claims,shareMemoryWithProvider===true,shareMediaWithProvider===true,reflection));
     response=ensureText(candidate,'provider output');
     // Never turn a provider's unsupported affirmative first-person claim into the system's voice.
     // This guard is a bounded defensive check, not a proof of natural-language safety.
@@ -787,9 +811,10 @@ export async function cognitiveTurn({text,state=null,principal='local',session='
     if(segments.some(x=>affirmative.test(x) && !/\b(?:non\s+(?:sono|ho)|not\s+(?:conscious|human)|never\s+(?:paid|executed)|i\s+am\s+not|io\s+non\s+sono)\b/i.test(x)))throw new Error('UNATTESTED_FIRST_PERSON_IDENTITY_OR_ACTION_CLAIM');
     provider_used=true;
   }
+  const responseObservation=observeReflectiveAnswer(msg,response,reflection);
   validateState(next,principal,session);
   const receipt={schema:'ikant-edu-local-turn-receipt/1',evidence_class:'LOCAL_SOFTWARE_SELF_RECEIPT',
-    scope:next.scope,seq:next.seq,turn:next.turns,request_id:requestId,integration_sha256:sha(stable(plan.integration)),central_coherence_sha256:sha(stable(centralCoherence)),feedback_binding_sha256:sha(stable(feedbackBinding)),
+    scope:next.scope,seq:next.seq,turn:next.turns,request_id:requestId,integration_sha256:sha(stable(plan.integration)),central_coherence_sha256:sha(stable(centralCoherence)),feedback_binding_sha256:sha(stable(feedbackBinding)),reflection_sha256:sha(stable(reflection)),response_observation_sha256:sha(stable(responseObservation)),
     request_sha256:sha(msg),media_sha256:perception.sha256??null,answer_sha256:sha(response),state_sha256:sha(stable(next)),
     constitution_sha256:CONSTITUTION_SHA256,provider_invoked:provider_used,
     durable_write:'NOT_ATTESTED_BY_CORE',native_chat_delivery:'NOT_ATTESTED',external_truth:'NOT_ATTESTED'};
@@ -797,6 +822,7 @@ export async function cognitiveTurn({text,state=null,principal='local',session='
     method:provider_used?'INJECTED_PROVIDER':directBoundaryAnswer?'LOCAL_CONSTITUTION_BOUND_ANSWER':'LOCAL_BOUNDED_FALLBACK',provider_executed:provider_used,provider_memory_shared:provider_used&&shareMemoryWithProvider===true,
     evidence:claims,feedback_binding:feedbackBinding,psyche:{style:relationalStyle(psyche),valence:psyche.valence,arousal:psyche.arousal},intent:{kind:intent.kind,language:intent.language,subject_scope:intent.subject_scope,subject_method:intent.subject_method,interpretation:intent.interpretation,authoritative:false},
     plan,integration:plan.integration,faculties:plan.integration.faculties,central_coherence:centralCoherence,
+    reflection,response_observation:responseObservation,
     world:{body:next.self.body,phenomenology:'UNKNOWN',sensor_receipt:perception.sensor_receipt},
     memory:{retrieved:attention.length,persisted_by_core:false,opt_in_requested:remember===true},
     epistemic_limits:['No external source verified by this operation','No native actor or world outcome attested','No hidden reasoning exposed'],
@@ -814,6 +840,14 @@ export function verifyLocalTurnReceipt({state,result,text,media=null,principal='
     r.answer_sha256===sha(result.answer) && r.state_sha256===sha(stable(state)) &&
     r.integration_sha256===sha(stable(result.integration)) && r.central_coherence_sha256===sha(stable(result.central_coherence)) &&
     r.feedback_binding_sha256===sha(stable(result.feedback_binding??null)) &&
+    r.reflection_sha256===sha(stable(result.reflection)) &&
+    r.response_observation_sha256===sha(stable(result.response_observation)) &&
+    result.reflection?.schema==='ikant-edu-reflective-method/1'&&
+    result.reflection?.authority===0&&result.reflection?.world_truth_attested===false&&
+    Array.isArray(result.reflection?.operations)&&result.reflection.operations.length<=3&&
+    result.response_observation?.schema==='ikant-edu-reflective-observation/1'&&
+    result.response_observation?.truth_verified===false&&
+    result.response_observation?.semantic_correctness_attested===false&&
     (result.feedback_binding===null || (result.feedback_binding?.schema==='ikant-edu-feedback-binding/1'&&
       result.feedback_binding?.source==='CALLER_ATTRIBUTED_NOT_WORLD_VERIFIED' &&
       result.feedback_binding?.world_observation_attested===false &&
