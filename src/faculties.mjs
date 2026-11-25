@@ -21,12 +21,31 @@ const VOCAB = Object.freeze({
 // A complete natural-language generator remains an optional authorized provider.
 const reflectiveWord = text=>String(text??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 const nounStem = x => reflectiveWord(x).replace(/(?:i|e|o|a)$/u,'');
+// Only derive a singular form when the bounded grammar can justify it.
+// An unfamiliar plural must not become a fabricated Italian word.
+function singularPredicate(word){
+  const w=reflectiveWord(word);
+  const known={persone:['persona','una'],animali:['animale','un'],mammiferi:['mammifero','un'],umani:['umano','un'],donne:['donna','una'],uomini:['uomo','un'],cittadini:['cittadino','un'],cittadine:['cittadina','una'],studenti:['studente','uno'],studentesse:['studentessa','una']};
+  if(known[w])return {word:known[w][0],article:known[w][1]};
+  return null;
+}
+function stripQuotedPremises(text){
+  return text.replace(/\u00ab[^\u00bb]*\u00bb|\u201c[^\u201d]*\u201d|"[^"\n]*"|'[^'\n]*'/gu,' ');
+}
 function boundedDeduction(text){
-  const universe=/\b(?:tutti|tutte)\s+(?:i|le|gli)?\s*([\p{L}]+)\s+sono\s+([\p{L}]+)/iu.exec(text);
-  const individual=/\b([\p{Lu}][\p{L}]+)\s+(?:è|e')\s+un[ao]?\s+([\p{L}]+)/u.exec(text);
+  const current=stripQuotedPremises(text);
+  const universe=/\b(?:tutti|tutte)\s+(?:i|le|gli)?\s*([\p{L}]+)\s+sono\s+([\p{L}]+)/iu.exec(current);
+  const individual=/\b([\p{Lu}][\p{L}]+)\s+(?:\u00e8|e')\s+un[ao]?\s+([\p{L}]+)/u.exec(current);
   if(!universe||!individual||nounStem(universe[1])!==nounStem(individual[2]))return null;
-  const thing=universe[2].replace(/(?:i|e)$/u,'o');
-  return {kind:'DEDUCTION_FROM_USER_PREMISES',subject:individual[1],predicate:thing,
+  const clause=current.slice(0,universe.index).split(/[.!?;\n]/u).at(-1);
+  if(/\b(?:non|not|nessun[oa]?|mai)\b/iu.test(clause))return null;
+  // A subsequent explicit topic switch invalidates the assumption that the
+  // syllogism is the main task: never hijack the final user question.
+  const tail=current.slice(individual.index+individual[0].length);
+  if(/\b(?:ora|adesso|invece|piuttosto|now|instead)\b[^.!?\n]{0,60}\b(?:dimmi|spieg\w*|descriv\w*|tell|explain|describe)\b/iu.test(tail))return null;
+  const predicate=singularPredicate(universe[2]);
+  if(!predicate)return null;
+  return {kind:'DEDUCTION_FROM_USER_PREMISES',subject:individual[1],predicate:predicate.word,article:predicate.article,
     user_premises_only:true,world_truth_attested:false,authority:0};
 }
 export function deriveReflectiveFrame(text,{kind='EXPLAIN',subject='GENERAL'}={}){
@@ -47,14 +66,19 @@ export function deriveReflectiveFrame(text,{kind='EXPLAIN',subject='GENERAL'}={}
     if(!operations.includes('ABSTRACT'))operations.push('ABSTRACT');
     operations.push('COUNTEREXAMPLE');
   }
-  const selected=[...new Set(operations)].slice(0,3);
+  const ranked=[...new Set(operations)];
+  // Explicit falsification beats optional elaboration when budgets conflict.
+  if(ranked.length>3&&/\b(?:confut\w*|controesemp\w*|counterexample|refut\w*)/u.test(t)){
+    ranked.splice(ranked.indexOf('COUNTEREXAMPLE'),1);ranked.unshift('COUNTEREXAMPLE');
+  }
+  const selected=ranked.slice(0,3),deferred=ranked.filter(x=>!selected.includes(x));
   const goal=kind==='RECALL'?'Recall attributable material when available':
     kind==='VERIFY'?'Examine the claim and available verification':
     kind==='PLAN'?'Propose ordered reversible steps':
     kind==='DECIDE'?'Compare actual options and tradeoffs':
     'Answer the main human question directly';
   return {schema:'ikant-edu-reflective-method/1',goal,source_request:clean.slice(0,180),
-    intent_kind:kind,subject_scope:subject,style,operations:selected,
+    intent_kind:kind,subject_scope:subject,style,operations:selected,deferred_operations:deferred,
     obligations:['DIRECT_RELEVANT_ANSWER','BOUND_CLAIMS_TO_SOURCES',
       ...(selected.includes('ABDUCE')?['HYPOTHESES_ARE_NOT_FACTS']:[]),
       ...(selected.includes('ABSTRACT')?['STATE_ABSTRACTION_LIMITS']:[]),
@@ -68,7 +92,12 @@ export function observeReflectiveAnswer(question,answer,frame){
   const a=reflectiveWord(answer).replace(/\s+/g,' ').trim();
   const echo=a.includes('affronto la richiesta:') || a.startsWith('i will address:') || a===q;
   const nearEmpty=answer.trim().length<20;
-  const risks=[...(echo?['PROMPT_ECHO']:[]),...(nearEmpty?['TOO_SHORT_TO_BE_USEFUL']:[])];
+  // Token overlap can flag a possible omission, never attest world truth.
+  // Restrict to substantive terms and never claim this is a semantic judge.
+  const contentWords=s=>new Set((s.match(/[a-z\p{L}]{5,}/gu)??[]).filter(x=>!['spiega','dimmi','risposta','questa','quello','descrivi','explain','please','about','which','could','would','answer'].includes(x)));
+  const qWords=contentWords(q),aWords=contentWords(a);
+  const offTopic=qWords.size>0&&aWords.size>0&&![...qWords].some(x=>aWords.has(x));
+  const risks=[...(echo?['PROMPT_ECHO']:[]),...(nearEmpty?['TOO_SHORT_TO_BE_USEFUL']:[]),...(offTopic?['OFF_TOPIC']:[])];
   return {schema:'ikant-edu-reflective-observation/1',status:risks.length?'POTENTIAL_ANSWER_GAP':'NO_LEXICAL_GAP_DETECTED',
     risks,authority:0,truth_verified:false,semantic_correctness_attested:false,
     completeness_attested:false,repair_performed:false,world_outcome:'NOT_ATTESTED'};

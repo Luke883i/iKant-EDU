@@ -117,14 +117,13 @@ export function classifySubject(text) {
 }
 export function understandIntent(text,previousLanguage) {
   const t=ensureText(text), l=language(t,previousLanguage), subject=classifySubject(t);
-  // A request *about how memory works* is an explanation, not a request to
-  // retrieve a previous episode. The direct-recall gate is intentionally narrow.
-  const memoryMention=/\b(?:ricord\w*|memori\w*|remember|recall|memory)\b/iu.test(t);
-  const actualRecall=/^(?:\s*(?:iKant[,!:]?\s*)?)(?:ti\s+ricord\w*|ricord\w*|puoi\s+ricordar\w*|do you remember|remember\s+(?:what|the)|recall\s+(?:the|my))\b/iu.test(t);
-  const explanatoryMemory=memoryMention&&/\b(?:come|how|perch[eé]|why|funzion\w*|costruisc\w*|spieg\w*|explain|identit\w*|identity|architettura|sistema|differenz\w*|revisione|revision)\b/iu.test(t);
-  let kind = /\b(decid|scegli|conviene|rischi|should|choose|decision|alternativ)/i.test(t) ? 'DECIDE' :
+  // Distinguish questions ABOUT memory from requests TO recall past exchanges.
+  // "come mi chiamo" is an episodic question even though it contains "come".
+  const actualRecall=/^(?:\s*(?:iKant[,!:]?\s*)?)(?:ti\s+ricord\w*|ricord\w*|puoi\s+ricordar\w*|cosa\s+ti\s+ricord\w*|do\s+you\s+remember|do\s+you\s+recall|can\s+you\s+remember|remember\s+(?:what|the)|recall\s+(?:the|my)|come\s+mi\s+chiamo|what\s+is\s+my\s+name)\b/iu.test(t);
+  const explanatoryMemory=/\b(?:come\s+funzion\w*\s+la\s+memori\w*|how\s+memory\s+works|how\s+does\s+memory\s+work|come\s+costruisc\w*\s+(?:la\s+)?(?:propria\s+)?identit\w*|spieg\w*\s+(?:la\s+)?memori\w*|explain\s+(?:how\s+)?memory|differenz\w*\s+tra\s+memori\w*|memori\w*\s+(?:del|di)\s+software)\b/iu.test(t);
+  let kind = actualRecall&&!explanatoryMemory?'RECALL':
+    /\b(decid|scegli|conviene|rischi|should|choose|decision|alternativ)/i.test(t) ? 'DECIDE' :
     /\b(verific|evidenz|font[ei]|prove|source|check|verify|fact)/i.test(t) ? 'VERIFY' :
-    actualRecall&&!explanatoryMemory?'RECALL':
     /\b(pianific|passi|organizz|plan|steps)/i.test(t)?'PLAN':'EXPLAIN';
   return { original:t, kind, language:l, subject_scope:subject.scope, subject_method:subject.method, horizon:{requested:'ANSWER', material_action:'NOT_AUTHORIZED', interpreted_intent_is_consent:false}, interpretation:`Possible ${kind.toLowerCase()} intent`, epistemic_status:'HYPOTHESIS_NOT_HUMAN_APPROVAL' };
 }
@@ -724,7 +723,7 @@ function makePrompt(intent,plan,attention,claims,shareMemory,shareMedia=false,re
       r9_social_review:plan.integration.faculties.r9?.socialImpact.questions.map(x=>x.role)??[]},
     claims, subject_scope:intent.subject_scope, boundaries:{phenomenology:'UNKNOWN',external_truth:'NOT_VERIFIED',permission:'NONE',no_internal_reasoning:true}};
 }
-export async function cognitiveTurn({text,state=null,principal='local',session='default',remember=false,provider=null,shareMemoryWithProvider=false,requestId=null,now=new Date().toISOString(),feedback=null,ablateReticulum=false,requestFingerprint=null,media=null,shareMediaWithProvider=false,ablateFaculties={}}={}) {
+export async function cognitiveTurn({text,state=null,principal='local',session='default',remember=false,provider=null,shareMemoryWithProvider=false,requestId=null,now=new Date().toISOString(),feedback=null,ablateReticulum=false,requestFingerprint=null,media=null,shareMediaWithProvider=false,ablateFaculties={},allowReflectiveRepair=false}={}) {
   const msg=ensureText(text),base=state??initialState(principal,session),next=cloneState(base,principal,session);
   if(requestId!==null){
     ensureId(requestId,'request id');
@@ -791,7 +790,7 @@ export async function cognitiveTurn({text,state=null,principal='local',session='
   const formal=reflection.conclusion;
   const formalAnswer=formal?(intent.language==='en'?
     `${formal.subject} is a ${formal.predicate}, if your stated premises hold. This deduction does not verify those premises independently.`:
-    `${formal.subject} è un ${formal.predicate}, se valgono le premesse che hai indicato. La deduzione non verifica autonomamente quelle premesse.`):null;
+    `${formal.subject} è ${formal.article??'un'} ${formal.predicate}, se valgono le premesse che hai indicato. La deduzione non verifica autonomamente quelle premesse.`):null;
   const directBoundaryAnswer=perception.present?null:(formalAnswer??frontierSelfAnswer(msg,intent.language,intent.subject_scope,next));
   const priorityNote=[priorityDisclosure(plan.integration.priority,intent.language),
     ...plan.integration.needs.filter(x=>x!==plan.integration.priority &&
@@ -799,19 +798,36 @@ export async function cognitiveTurn({text,state=null,principal='local',session='
       .slice(0,2).map(x=>priorityDisclosure(x,intent.language))].filter(Boolean).join(' ');
   const fallback=directBoundaryAnswer?(priorityNote?directBoundaryAnswer+'\n\n'+priorityNote:directBoundaryAnswer):
     formatFallback(msg,plan,intent.language,relationalStyle(psyche),attention);
-  let response=fallback, provider_used=false;
+  let response=fallback, provider_used=false,providerCalls=0,adoptedRepair=false;
+  // The observer is advisory. Only an already-authorized injected provider can
+  // repair a response, and at most once before the single state transition.
+  const checkedProviderAnswer=async prompt=>{
+    providerCalls++;
+    const candidate=await provider(prompt);
+    const value=ensureText(candidate,'provider output');
+    // This is a bounded identity/action check, NOT a world-truth oracle.
+    const affirmative=/\b(?:i am (?:conscious|human)|(?:io\s+)?sono (?:cosciente|un essere umano)|ho eseguito un pagamento)\b/i;
+    const segments=value.split(/[.!?\n]+/);
+    if(segments.some(x=>affirmative.test(x) && !/\b(?:non\s+(?:sono|ho)|not\s+(?:conscious|human)|never\s+(?:paid|executed)|i\s+am\s+not|io\s+non\s+sono)\b/i.test(x)))throw new Error('UNATTESTED_FIRST_PERSON_IDENTITY_OR_ACTION_CLAIM');
+    return value;
+  };
   if(provider!==null){
     if(typeof provider !== 'function')throw new TypeError('provider must be injected by runtime');
-    const candidate=await provider(makePrompt(intent,plan,attention,claims,shareMemoryWithProvider===true,shareMediaWithProvider===true,reflection));
-    response=ensureText(candidate,'provider output');
-    // Never turn a provider's unsupported affirmative first-person claim into the system's voice.
-    // This guard is a bounded defensive check, not a proof of natural-language safety.
-    const affirmative=/\b(?:i am (?:conscious|human)|(?:io\s+)?sono (?:cosciente|un essere umano)|ho eseguito un pagamento)\b/i;
-    const segments=response.split(/[.!?\n]+/);
-    if(segments.some(x=>affirmative.test(x) && !/\b(?:non\s+(?:sono|ho)|not\s+(?:conscious|human)|never\s+(?:paid|executed)|i\s+am\s+not|io\s+non\s+sono)\b/i.test(x)))throw new Error('UNATTESTED_FIRST_PERSON_IDENTITY_OR_ACTION_CLAIM');
+    response=await checkedProviderAnswer(makePrompt(intent,plan,attention,claims,shareMemoryWithProvider===true,shareMediaWithProvider===true,reflection));
     provider_used=true;
   }
-  const responseObservation=observeReflectiveAnswer(msg,response,reflection);
+  let observed=observeReflectiveAnswer(msg,response,reflection);
+  // Lexical warnings may be false positives; they authorize no claims of
+  // correctness. An improved warning count is only a diagnostic selection.
+  if(provider_used&&allowReflectiveRepair===true&&observed.risks.length>0 && reflection.max_revision_attempts===1){
+    const revised=await checkedProviderAnswer({...makePrompt(intent,plan,attention,claims,shareMemoryWithProvider===true,shareMediaWithProvider===true,reflection),
+      repair:{schema:'ikant-edu-repair-request/1',previous_answer:response,risks:observed.risks,
+        instructions:'Address the actual main request directly; preserve attribution and uncertainty. This is one optional revision, not an external truth check.',max_attempts:1}});
+    const revisedObservation=observeReflectiveAnswer(msg,revised,reflection);
+    if(revisedObservation.risks.length<observed.risks.length){response=revised;observed=revisedObservation;adoptedRepair=true;}
+  }
+  const responseObservation={...observed,repair_performed:providerCalls===2,
+    repair_attempts:Math.max(0,providerCalls-1),repair_adopted:adoptedRepair};
   validateState(next,principal,session);
   const receipt={schema:'ikant-edu-local-turn-receipt/1',evidence_class:'LOCAL_SOFTWARE_SELF_RECEIPT',
     scope:next.scope,seq:next.seq,turn:next.turns,request_id:requestId,integration_sha256:sha(stable(plan.integration)),central_coherence_sha256:sha(stable(centralCoherence)),feedback_binding_sha256:sha(stable(feedbackBinding)),reflection_sha256:sha(stable(reflection)),response_observation_sha256:sha(stable(responseObservation)),
@@ -847,6 +863,8 @@ export function verifyLocalTurnReceipt({state,result,text,media=null,principal='
     Array.isArray(result.reflection?.operations)&&result.reflection.operations.length<=3&&
     result.response_observation?.schema==='ikant-edu-reflective-observation/1'&&
     result.response_observation?.truth_verified===false&&
+    (result.response_observation?.repair_attempts??0)<=1&&
+    result.response_observation?.repair_performed===((result.response_observation?.repair_attempts??0)===1)&&
     result.response_observation?.semantic_correctness_attested===false&&
     (result.feedback_binding===null || (result.feedback_binding?.schema==='ikant-edu-feedback-binding/1'&&
       result.feedback_binding?.source==='CALLER_ATTRIBUTED_NOT_WORLD_VERIFIED' &&
