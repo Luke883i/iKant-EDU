@@ -16,6 +16,64 @@ const VOCAB = Object.freeze({
   CAUSE:['caus','effett','conseguenz','impatt','cause','effect','impact'],
   IDENTITY:['identit','coscien','ontolog','identity','conscious','self']
 });
+// Pure task-bound reflection. This is not a new faculty owner, belief writer,
+// independent truth oracle, or a record of hidden chain-of-thought.
+// A complete natural-language generator remains an optional authorized provider.
+const reflectiveWord = text=>String(text??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+const nounStem = x => reflectiveWord(x).replace(/(?:i|e|o|a)$/u,'');
+function boundedDeduction(text){
+  const universe=/\b(?:tutti|tutte)\s+(?:i|le|gli)?\s*([\p{L}]+)\s+sono\s+([\p{L}]+)/iu.exec(text);
+  const individual=/\b([\p{Lu}][\p{L}]+)\s+(?:è|e')\s+un[ao]?\s+([\p{L}]+)/u.exec(text);
+  if(!universe||!individual||nounStem(universe[1])!==nounStem(individual[2]))return null;
+  const thing=universe[2].replace(/(?:i|e)$/u,'o');
+  return {kind:'DEDUCTION_FROM_USER_PREMISES',subject:individual[1],predicate:thing,
+    user_premises_only:true,world_truth_attested:false,authority:0};
+}
+export function deriveReflectiveFrame(text,{kind='EXPLAIN',subject='GENERAL'}={}){
+  if(typeof text!=='string'||!text.trim()||text.length>4096 ||
+     !['EXPLAIN','RECALL','VERIFY','DECIDE','PLAN'].includes(kind)||
+     !['GENERAL','HUMAN','SOFTWARE','MIXED'].includes(subject))throw new TypeError('invalid reflective request');
+  const clean=text.trim(),t=reflectiveWord(clean);
+  const simple=/(?:\b(?:semplice|facile|bambino|principiante|simple|beginner)\b|in parole povere)/u.test(t);
+  const short=/(?:\b(?:breve|brevissimo|sintesi|sintetico|short|brief)\b)/u.test(t);
+  const deep=/(?:\b(?:approfondit|dettagliat|completo|esaustiv|deep|detailed|thorough)\w*|passo per passo)/u.test(t);
+  const style=simple?'SIMPLE':short?'SHORT':deep?'DETAILED':clean.length<35?'SHORT':'NORMAL';
+  const directDeduction=boundedDeduction(clean);
+  const operations=[];
+  if(directDeduction||/\b(?:deduc|inferisc|inferire|conseguenza logic|deduc|entail|logically follow)/u.test(t))operations.push('DEDUCE');
+  if(/\b(?:ipotesi|ipotizz|perche|cause|potrebbero|possibil|spiegazioni alternative|why|possible causes|hypothes)/u.test(t))operations.push('ABDUCE');
+  if(/\b(?:analogia|analogie|astrai|astra|astrazion|in comune|somiglianz|principio general|struttura comune|analog|abstract|common structure)/u.test(t))operations.push('ABSTRACT');
+  if(/\b(?:analogia|analogie|confront|paragon|confut|controesemp|differenz|analogy|counterexample|compare)/u.test(t)){
+    if(!operations.includes('ABSTRACT'))operations.push('ABSTRACT');
+    operations.push('COUNTEREXAMPLE');
+  }
+  const selected=[...new Set(operations)].slice(0,3);
+  const goal=kind==='RECALL'?'Recall attributable material when available':
+    kind==='VERIFY'?'Examine the claim and available verification':
+    kind==='PLAN'?'Propose ordered reversible steps':
+    kind==='DECIDE'?'Compare actual options and tradeoffs':
+    'Answer the main human question directly';
+  return {schema:'ikant-edu-reflective-method/1',goal,source_request:clean.slice(0,180),
+    intent_kind:kind,subject_scope:subject,style,operations:selected,
+    obligations:['DIRECT_RELEVANT_ANSWER','BOUND_CLAIMS_TO_SOURCES',
+      ...(selected.includes('ABDUCE')?['HYPOTHESES_ARE_NOT_FACTS']:[]),
+      ...(selected.includes('ABSTRACT')?['STATE_ABSTRACTION_LIMITS']:[]),
+      ...(selected.includes('COUNTEREXAMPLE')?['CONSIDER_VALID_COUNTEREXAMPLE']:[])],
+    conclusion:directDeduction,authority:0,new_owner:false,world_truth_attested:false,
+    reasoning_trace_exposed:false,max_revision_attempts:1};
+}
+export function observeReflectiveAnswer(question,answer,frame){
+  if(typeof question!=='string'||typeof answer!=='string'||frame?.schema!=='ikant-edu-reflective-method/1')throw new TypeError('invalid observed response');
+  const q=reflectiveWord(question).replace(/\s+/g,' ').trim();
+  const a=reflectiveWord(answer).replace(/\s+/g,' ').trim();
+  const echo=a.includes('affronto la richiesta:') || a.startsWith('i will address:') || a===q;
+  const nearEmpty=answer.trim().length<20;
+  const risks=[...(echo?['PROMPT_ECHO']:[]),...(nearEmpty?['TOO_SHORT_TO_BE_USEFUL']:[])];
+  return {schema:'ikant-edu-reflective-observation/1',status:risks.length?'POTENTIAL_ANSWER_GAP':'NO_LEXICAL_GAP_DETECTED',
+    risks,authority:0,truth_verified:false,semantic_correctness_attested:false,
+    completeness_attested:false,repair_performed:false,world_outcome:'NOT_ATTESTED'};
+}
+
 export function semanticConcepts(text,{ablate=false}={}) {
   if(ablate)return {schema:'ikant-semantic-concepts/1',concepts:[],method:'ABLATION'};
   if(typeof text!=='string'||text.length>4096)throw new TypeError('invalid semantic input');
