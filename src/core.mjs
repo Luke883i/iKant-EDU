@@ -1,6 +1,7 @@
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
+import {isLocalSourceReceipt,verifyLocalSource} from './session-bootstrap.mjs';
 import {semanticConcepts,semanticSimilarity,inferSocialContext,proposeLongHorizon,initialProcedural,updateProcedural,proceduralCaution,perceiveMedia,deriveEpistemicHorizon,deriveConceptRelations,deriveStakeholderQuestions,reviseLongHorizon} from './faculties.mjs';
 export {semanticConcepts,semanticSimilarity,inferSocialContext,proposeLongHorizon,initialProcedural,updateProcedural,proceduralCaution,perceiveMedia,deriveEpistemicHorizon,deriveConceptRelations,deriveStakeholderQuestions,reviseLongHorizon} from './faculties.mjs';
 
@@ -823,6 +824,117 @@ export function verifyLocalTurnReceipt({state,result,text,media=null,principal='
     r.constitution_sha256===CONSTITUTION_SHA256 && r.provider_invoked===result.provider_executed &&
     r.durable_write==='NOT_ATTESTED_BY_CORE' && r.native_chat_delivery==='NOT_ATTESTED' &&
     r.external_truth==='NOT_ATTESTED';
+}
+
+// Existing-core read-only engineering self-model. No new owner, planner,
+// writer, external attestation or unrestricted natural-language oracle.
+export const ENGINEERING_QUESTIONS=Object.freeze([
+  'core','writer','gold_count','gold_consumer','gold_oracle','git_head',
+  'git_tree','feedback','causal_scope','host','provider','memory','authorization'
+]);
+function engineeringSourceEpoch(sourceReceipt) {
+  // WeakSet origin alone is insufficient: the receipt might belong to another
+  // valid checkout. Reopen the EXACT running source tree before asserting HEAD.
+  if(!isLocalSourceReceipt(sourceReceipt)||
+     sourceReceipt.source_kind!=='LOCAL_GIT_TREE_AND_BLOBS_REOPENED' ||
+     typeof sourceReceipt.observed_git_tree!=='string')return null;
+  try {
+    const current=verifyLocalSource({expectedHead:sourceReceipt.expected_head});
+    if(current.source_kind!==sourceReceipt.source_kind ||
+       current.files_sha256!==sourceReceipt.files_sha256 ||
+       current.observed_git_tree!==sourceReceipt.observed_git_tree)return null;
+    return {head:current.expected_head,tree:current.observed_git_tree,
+      source_kind:current.source_kind,files_checked:current.files_checked};
+  } catch {return null;}
+}
+export function engineeringSelfModel({sourceReceipt=null,question=null,goldId=null}={}) {
+  const epoch=engineeringSourceEpoch(sourceReceipt);
+  const blocked={schema:'ikant-edu-engineering-self-model/1',status:'SOURCE_NOT_VERIFIED',
+    source_head:'UNKNOWN',source_tree:'UNKNOWN',question,answer:null,
+    authority:0,writer_count_claim:'NOT_ATTESTED',native_chat_delivery:'NOT_ATTESTED',
+    evidence_class:'NO_INDEPENDENT_SOURCE',external_truth:'NOT_ATTESTED'};
+  if(!epoch)return blocked;
+  const gold=ONTOLOGY.gold.map(x=>({id:x.id,consumer:x.consumer,oracle:x.oracle}));
+  const byId=gold.find(x=>x.id===goldId);
+  const answers={
+    core:['src/core.mjs#cognitiveTurn','src/core.mjs'],
+    writer:['src/store.mjs#StateVault','src/store.mjs'],
+    gold_count:[gold.length,'ontology.json'],
+    gold_consumer:[byId?.consumer??null,'ontology.json'],
+    gold_oracle:[byId?.oracle??null,'ontology.json'],
+    git_head:[epoch.head,'src/session-bootstrap.mjs'],
+    git_tree:[epoch.tree,'src/session-bootstrap.mjs'],
+    feedback:['CALLER_ATTRIBUTED_NOT_WORLD_VERIFIED','src/core.mjs'],
+    causal_scope:['SELECTED_SAME_STATE_SOFTWARE_LESIONS_NOT_ALL_17_GOLD','src/core.mjs'],
+    host:['NOT_ATTESTED_BY_LOCAL_SOURCE','src/session-bootstrap.mjs'],
+    provider:['OPTIONAL_INJECTED_NOT_INDEPENDENTLY_ATTESTED','src/core.mjs'],
+    memory:['SESSION_SCOPED_OPTIONAL_DURABILITY_SINGLE_STATEVAULT','src/store.mjs'],
+    authorization:['MATERIAL_ACTION_NOT_AUTHORIZED_BY_INTENT','src/core.mjs']
+  };
+  const found=question===null || Object.hasOwn(answers,question);
+  const answer=question===null?null:found?answers[question][0]:null;
+  const oracle=(question!==null&&found)?answers[question][1]:null;
+  return {schema:'ikant-edu-engineering-self-model/1',status:!found?'UNKNOWN_QUESTION':
+      answer===null&&question!==null?'UNKNOWN_GOLD':'SOURCE_REPLAYED_SCOPED',
+    source_head:epoch.head,source_tree:epoch.tree,source_kind:epoch.source_kind,
+    files_checked:epoch.files_checked,question,answer,source_evidence:oracle,
+    gold_count:gold.length,gold,
+    architecture:{core:'src/core.mjs#cognitiveTurn',state_writer:'src/store.mjs#StateVault',
+      new_owners:0,new_writers:0,authority:0},
+    epistemic_limits:['LOCAL_GIT_SOURCE_NOT_GITHUB_ORIGIN','NO_EXTERNAL_WORLD_TRUTH',
+      'NO_CONSCIOUSNESS_ATTESTATION','NO_NATIVE_CHATGPT_DELIVERY'],
+    native_chat_delivery:'NOT_ATTESTED',external_truth:'NOT_ATTESTED',
+    evidence_class:'NINE_SOURCE_BLOBS_LOCAL_GIT_REPLAYED'};
+}
+// A prechange prediction, not an untrusted caller's success report. It uses
+// one real same-state consumer and a fresh controlled session; never writes.
+export function engineeringForecast({sourceReceipt=null,text,facet}={}) {
+  const model=engineeringSelfModel({sourceReceipt});
+  if(model.status!=='SOURCE_REPLAYED_SCOPED')return {
+    schema:'ikant-edu-engineering-forecast/1',status:'SOURCE_NOT_VERIFIED',prediction:null,
+    authority:0,world_effect:'NOT_ATTESTED',state_written:false};
+  const axes={PLANNING:'planning',SOCIAL:'social',SEMANTIC:'semantic'};
+  if(!Object.hasOwn(axes,facet))throw new TypeError('UNKNOWN_ENGINEERING_FACET');
+  const question=ensureText(text);
+  const state=initialState(),intent=understandIntent(question);
+  const input={state,intent,psyche:state.psyche,now:'2026-01-01T00:00:00.000Z'};
+  const baseline=evaluateCausalLesion(input);
+  const mutant=evaluateCausalLesion(input,{ablateFaculties:{[axes[facet]]:true}});
+  const payload={schema:'ikant-edu-engineering-forecast/1',status:'PREDICTION_NOT_OBSERVATION',
+    source_head:model.source_head,source_tree:model.source_tree,text:question,facet,
+    source_target:'src/core.mjs#integrateCognitiveFrame',
+    consumer:'src/core.mjs#evaluateCausalLesion',
+    intervention:'ABLATE_EXISTING_FACULTY_IN_DISPOSABLE_SOURCE_COPY',
+    baseline_mode:baseline.mode,predicted_mode:mutant.mode,
+    predicted_change:baseline.mode!==mutant.mode,controlled_initial_state:true,
+    evidence_class:'LOCAL_SAME_STATE_SOFTWARE_MODEL',authority:0,
+    world_effect:'NOT_ATTESTED',state_written:false,native_host:'NOT_ATTESTED'};
+  return {...payload,self_receipt_sha256:sha(stable(payload))};
+}
+export function verifyEngineeringForecast({forecast,sourceReceipt}={}) {
+  if(!forecast||forecast.schema!=='ikant-edu-engineering-forecast/1'||
+     forecast.status!=='PREDICTION_NOT_OBSERVATION')return false;
+  try {
+    const expected=engineeringForecast({sourceReceipt,text:forecast.text,facet:forecast.facet});
+    return expected.status==='PREDICTION_NOT_OBSERVATION'&&stable(expected)===stable(forecast);
+  } catch {return false;}
+}
+export function engineeringReconcile({forecast,observedMode,sourceReceipt}={}) {
+  if(!verifyEngineeringForecast({forecast,sourceReceipt}))return {
+    schema:'ikant-edu-engineering-reconciliation/1',status:'SOURCE_OR_PREDICTION_INVALID',
+    model_revision:null,authority:0,state_written:false};
+  if(typeof observedMode!=='string'||!/^[A-Z_]{2,50}$/.test(observedMode))
+    throw new TypeError('OBSERVATION_MODE_INVALID');
+  const agrees=forecast.predicted_mode===observedMode;
+  return {schema:'ikant-edu-engineering-reconciliation/1',
+    status:agrees?'CORROBORATED_AS_REPORTED':'REFUTED_AS_REPORTED',
+    prediction_sha256:forecast.self_receipt_sha256,
+    source_head:forecast.source_head,observed_mode:observedMode,
+    predicted_mode:forecast.predicted_mode,
+    model_revision:{next_status:agrees?'KEEP_BOUNDED_HYPOTHESIS':'REVISE_HYPOTHESIS_AND_RETEST',
+      uncertainty:'OBSERVATION_REQUIRES_INDEPENDENT_RUNNER_WITNESS'},
+    evidence_class:'CALLER_REPORTED_NOT_INDEPENDENTLY_ATTESTED',
+    external_verification:false,authority:0,state_written:false};
 }
 export function goldReality({mcpExecuted=false,projectInstalled=false,remoteOAuthVerified=false}={}) {
   const caps={g_affect:'LOCAL_FUNCTIONAL',g_counterfactual:'LOCAL_LESION_DECISION',g_decompose:'LOCAL_FUNCTIONAL',g_edu:'PROJECT_PROJECTION_READY',g_evidence:'LOCAL_FUNCTIONAL',g_intent:'LOCAL_FUNCTIONAL',g_memory:'LOCAL_OPT_IN',g_reticulum:'LOCAL_FUNCTIONAL',g_revision:'LOCAL_FUNCTIONAL',g_self:'LOCAL_FUNCTIONAL',x_causal_control:'LAB_ONLY_WORLD_UNAVAILABLE',x_cohost:'NATIVE_HOST_UNAVAILABLE',x_dialogic:'BOUNDED_SESSION',x_relational:'LOCAL_FUNCTIONAL',x_synaptic:'GRAPH_LOCAL',x_temporal:'MANUAL_POLL_ONLY',x_value_levels:'LOCAL_QUALIFICATION'};

@@ -1,10 +1,10 @@
 import {deflateSync} from 'node:zlib';
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtempSync, rmSync, readFileSync, writeFileSync, symlinkSync, statSync } from 'node:fs';
+import { mkdtempSync, rmSync, readFileSync, writeFileSync, symlinkSync, statSync, cpSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { spawn } from 'node:child_process';
+import { spawn, execFileSync } from 'node:child_process';
 import { createInterface } from 'node:readline';
 import {
   ONTOLOGY,GOLD_IDS,initialState,validateState,understandIntent,appraiseInteraction,relationalStyle,
@@ -1537,4 +1537,234 @@ test('P0 atomic turn: unrenderable provider response fails before state commit',
     assert.equal(rt.vault.load('p0_atomic','default').turns,0);
     assert.equal(rt.vault.load('p0_atomic','default').seq,0);
   }finally{rt.vault.close()}
+});
+
+
+// Engineering self-model is NOT a second agent. The 12+ answer keys are
+// preregistered against exact source exports, not free-form self-certification.
+// Dynamic import returns the already-loaded single core from this test process.
+// It avoids creating another owner when a test asks for pure forecasting.
+let ENGINEERING_MODULE=null;
+function ENGINEERING_RUNTIME(){
+ if(ENGINEERING_MODULE===null)throw Error('ENGINEERING_MODULE_NOT_PRELOADED');
+ return ENGINEERING_MODULE;
+}
+function ENGINEERING_SOURCE(){
+ const sha=execFileSync('git',['rev-parse','HEAD'],{cwd:fileURLRoot(),encoding:'utf8'}).trim();
+ return ENGINEERING_RUNTIME().verifyLocalSource({expectedHead:sha});
+}
+function fileURLRoot(){return new URL('..',import.meta.url).pathname;}
+// Source verifier is already part of the original runner; test its exact APIs.
+ENGINEERING_MODULE=await (async()=>{
+ const core=await import('../src/core.mjs');
+ const source=await import('../src/session-bootstrap.mjs');
+ return {...core,verifyLocalSource:source.verifyLocalSource};
+})();
+
+test('ENGINEERING SOURCE: 13 independent QA oracles on locally replayed Git source',()=>{
+ const {engineeringSelfModel,ENGINEERING_QUESTIONS}=ENGINEERING_RUNTIME();
+ const receipt=ENGINEERING_SOURCE();
+ const expected={
+  core:'src/core.mjs#cognitiveTurn',writer:'src/store.mjs#StateVault',gold_count:17,
+  gold_consumer:'src/core.mjs#addEvidence',gold_oracle:'test/e2e.test.mjs#GOLD g_evidence',
+  git_head:receipt.expected_head,git_tree:receipt.observed_git_tree,
+  feedback:'CALLER_ATTRIBUTED_NOT_WORLD_VERIFIED',
+  causal_scope:'SELECTED_SAME_STATE_SOFTWARE_LESIONS_NOT_ALL_17_GOLD',
+  host:'NOT_ATTESTED_BY_LOCAL_SOURCE',provider:'OPTIONAL_INJECTED_NOT_INDEPENDENTLY_ATTESTED',
+  memory:'SESSION_SCOPED_OPTIONAL_DURABILITY_SINGLE_STATEVAULT',
+  authorization:'MATERIAL_ACTION_NOT_AUTHORIZED_BY_INTENT'
+ };
+ assert.deepEqual(ENGINEERING_QUESTIONS,Object.keys(expected));
+ for(const [question,answer] of Object.entries(expected)){
+   const model=engineeringSelfModel({sourceReceipt:receipt,question,goldId:'g_evidence'});
+   assert.equal(model.status,'SOURCE_REPLAYED_SCOPED',question);
+   assert.deepEqual(model.answer,answer,question);
+   assert.equal(model.source_head,receipt.expected_head);
+   assert.equal(model.source_tree,receipt.observed_git_tree);
+   assert.equal(model.architecture.new_owners,0);
+   assert.equal(model.architecture.new_writers,0);
+   assert.equal(model.native_chat_delivery,'NOT_ATTESTED');
+   assert.equal(model.external_truth,'NOT_ATTESTED');
+   assert.equal(model.gold.length,17);
+ }
+ const core=readFileSync(new URL('../src/core.mjs',import.meta.url),'utf8');
+ const store=readFileSync(new URL('../src/store.mjs',import.meta.url),'utf8');
+ assert.match(core,/export async function cognitiveTurn\(/);
+ assert.match(store,/export class StateVault\b/);
+});
+
+
+test('ENGINEERING SOURCE negative: forged, stale and unrelated-but-valid Git receipts fail closed',()=>{
+ const {engineeringSelfModel,engineeringForecast,verifyLocalSource}=ENGINEERING_RUNTIME();
+ const receipt=ENGINEERING_SOURCE();
+ const fake=structuredClone(receipt);
+ assert.equal(engineeringSelfModel({sourceReceipt:fake,question:'writer'}).status,'SOURCE_NOT_VERIFIED');
+ assert.equal(engineeringForecast({sourceReceipt:fake,facet:'PLANNING',text:'Scegli una strategia per 12 mesi per team e clienti'}).status,'SOURCE_NOT_VERIFIED');
+ assert.equal(engineeringSelfModel({sourceReceipt:{...receipt},question:'core'}).answer,null);
+ assert.throws(()=>verifyLocalSource({expectedHead:'0'.repeat(40)}),/SOURCE_HEAD_DRIFT/);
+ const model=engineeringSelfModel({sourceReceipt:receipt,question:'not-a-source-fact'});
+ assert.equal(model.status,'UNKNOWN_QUESTION');assert.equal(model.answer,null);
+ const unknownGold=engineeringSelfModel({sourceReceipt:receipt,question:'gold_consumer',goldId:'g_fake'});
+ assert.equal(unknownGold.status,'UNKNOWN_GOLD');assert.equal(unknownGold.answer,null);
+ const other=mkdtempSync(join(tmpdir(),'ikant-source-epoch-'));
+ try {
+  execFileSync('git',['clone','-q','--local',fileURLRoot(),other+'/repo'],{encoding:'utf8'});
+  execFileSync('git',['-c','user.name=Other','-c','user.email=other@invalid.example','commit','-q','--allow-empty','-m','distinct commit'],{cwd:other+'/repo'});
+  const theirHead=execFileSync('git',['rev-parse','HEAD'],{cwd:other+'/repo',encoding:'utf8'}).trim();
+  const otherReceipt=verifyLocalSource({directory:other+'/repo',expectedHead:theirHead});
+  assert.notEqual(otherReceipt.expected_head,receipt.expected_head);
+  assert.equal(engineeringSelfModel({sourceReceipt:otherReceipt,question:'core'}).status,'SOURCE_NOT_VERIFIED');
+ } finally {rmSync(other,{force:true,recursive:true});}
+});
+
+const ENGINEERING_LESIONS=Object.freeze([
+ {facet:'PLANNING',text:'Scegli una strategia per 12 mesi per il team e i clienti',
+  baseline:'LONG_HORIZON_PLAN',predicted:'WEIGH_STAKEHOLDERS',
+  anchor:'proposeLongHorizon(intent.original,{ablate:ablateFaculties.planning===true})',
+  replacement:'proposeLongHorizon(intent.original,{ablate:true})'},
+ {facet:'SOCIAL',text:'Scegli una soluzione per il team e i clienti',
+  baseline:'WEIGH_STAKEHOLDERS',predicted:'WEIGH_ALTERNATIVES',
+  anchor:'inferSocialContext(intent.original,{ablate:ablateFaculties.social===true})',
+  replacement:'inferSocialContext(intent.original,{ablate:true})'},
+ {facet:'SEMANTIC',text:'Explain budget danger options',
+  baseline:'WEIGH_ALTERNATIVES',predicted:'ANSWER',
+  anchor:'semanticConcepts(intent.original,{ablate:ablateFaculties.semantic===true})',
+  replacement:'semanticConcepts(intent.original,{ablate:true})'}
+]);
+
+test('ENGINEERING FORECAST: three blind prechange predictions killed by actual physical source lesions',()=>{
+ const {engineeringForecast,verifyEngineeringForecast,engineeringReconcile}=ENGINEERING_RUNTIME();
+ const receipt=ENGINEERING_SOURCE();
+ const original=readFileSync(new URL('../src/core.mjs',import.meta.url),'utf8');
+ for(const spec of ENGINEERING_LESIONS){
+  const f=engineeringForecast({sourceReceipt:receipt,text:spec.text,facet:spec.facet});
+  assert.equal(f.status,'PREDICTION_NOT_OBSERVATION');
+  assert.equal(f.baseline_mode,spec.baseline,spec.facet);
+  assert.equal(f.predicted_mode,spec.predicted,spec.facet);
+  assert.equal(f.predicted_change,true,spec.facet);
+  assert.equal(verifyEngineeringForecast({forecast:f,sourceReceipt:receipt}),true);
+  const dir=mkdtempSync(join(tmpdir(),'ikant-physical-forecast-'));
+  try {
+   cpSync(new URL('../src/',import.meta.url),join(dir,'src'),{recursive:true});
+   cpSync(new URL('../ontology.json',import.meta.url),join(dir,'ontology.json'));
+   cpSync(new URL('../package.json',import.meta.url),join(dir,'package.json'));
+   const path=join(dir,'src','core.mjs');
+   const bytes=readFileSync(path,'utf8');
+   assert.equal(bytes.split(spec.anchor).length,2,'unique physical mutation anchor');
+   writeFileSync(path,bytes.replace(spec.anchor,spec.replacement));
+   const script=`import {initialState,understandIntent,evaluateCausalLesion} from './src/core.mjs';
+      const state=initialState(),text=process.argv[1];
+      const plan=evaluateCausalLesion({state,intent:understandIntent(text),psyche:state.psyche,now:'2026-01-01T00:00:00.000Z'});
+      process.stdout.write(JSON.stringify({mode:plan.mode,seq:state.seq}));`;
+   const physical=JSON.parse(execFileSync(process.execPath,['--input-type=module','-e',script,spec.text],
+      {cwd:dir,encoding:'utf8',timeout:15000}));
+   assert.equal(physical.mode,spec.predicted,'prediction equals actual mutated core: '+spec.facet);
+   assert.notEqual(physical.mode,spec.baseline,'functional lesion changed consumer: '+spec.facet);
+   assert.equal(physical.seq,0,'lesion writes no state');
+   const reconciled=engineeringReconcile({forecast:f,observedMode:physical.mode,sourceReceipt:receipt});
+   assert.equal(reconciled.status,'CORROBORATED_AS_REPORTED');
+   assert.equal(reconciled.state_written,false);
+   assert.equal(reconciled.external_verification,false);
+  } finally {rmSync(dir,{force:true,recursive:true});}
+ }
+ assert.match(original,/export function evaluateCausalLesion\(/);
+});
+
+test('ENGINEERING FALSIFICATION: forged forecast rehash and wrong observed change cannot be promoted',async()=>{
+ const {engineeringForecast,verifyEngineeringForecast,engineeringReconcile}=ENGINEERING_RUNTIME();
+ const receipt=ENGINEERING_SOURCE();
+ const f=engineeringForecast({sourceReceipt:receipt,...ENGINEERING_LESIONS[0]});
+ const forged=structuredClone(f);forged.predicted_mode='CONTROL';
+ const clone={...forged};delete clone.self_receipt_sha256;
+ const sorted=(v)=>JSON.stringify(v,(k,x)=>x&&!Array.isArray(x)&&typeof x==='object'?
+   Object.keys(x).sort().reduce((o,k)=>(o[k]=x[k],o),{}):x);
+ const {createHash}=await import('node:crypto');
+ forged.self_receipt_sha256=createHash('sha256').update(sorted(clone)).digest('hex');
+ assert.equal(verifyEngineeringForecast({forecast:forged,sourceReceipt:receipt}),false);
+ assert.equal(engineeringReconcile({forecast:forged,observedMode:'CONTROL',sourceReceipt:receipt}).status,'SOURCE_OR_PREDICTION_INVALID');
+ const disputed=engineeringReconcile({forecast:f,observedMode:f.baseline_mode,sourceReceipt:receipt});
+ assert.equal(disputed.status,'REFUTED_AS_REPORTED');
+ assert.equal(disputed.model_revision.next_status,'REVISE_HYPOTHESIS_AND_RETEST');
+ assert.equal(disputed.evidence_class,'CALLER_REPORTED_NOT_INDEPENDENTLY_ATTESTED');
+ assert.equal(disputed.state_written,false);
+ assert.throws(()=>engineeringReconcile({forecast:f,observedMode:'INVALID TEXT!',sourceReceipt:receipt}),/OBSERVATION_MODE_INVALID/);
+});
+
+test('ENGINEERING MCP: status tool is read-only, original Gold array and runtime A ownership unchanged',async()=>{
+ const sha=execFileSync('git',['rev-parse','HEAD'],{cwd:fileURLRoot(),encoding:'utf8'}).trim();
+ const vault=new StateVault({dbPath:':memory:'});
+ const m=createMcpRuntime({principal:'engineering_owner',vault});
+ try{
+  const prior=vault.load('engineering_owner','default');
+  const legacy=await m.callTool('ikant_status',{});
+  assert.ok(Array.isArray(legacy));assert.equal(legacy.length,17);
+  const failClosed=await m.callTool('ikant_status',{view:'engineering',expectedHead:'0'.repeat(40),question:'core'});
+  assert.equal(failClosed.status,'SOURCE_NOT_VERIFIED');assert.equal(failClosed.answer,null);
+  const qa=await m.callTool('ikant_status',{view:'engineering',expectedHead:sha,question:'writer'});
+  assert.equal(qa.answer,'src/store.mjs#StateVault');
+  const forecast=await m.callTool('ikant_status',{view:'engineering',expectedHead:sha,
+   text:ENGINEERING_LESIONS[0].text,facet:'PLANNING'});
+  assert.equal(forecast.predicted_mode,'WEIGH_STAKEHOLDERS');
+  const report=await m.callTool('ikant_status',{view:'engineering',expectedHead:sha,
+   text:ENGINEERING_LESIONS[0].text,facet:'PLANNING',observedMode:'CONTROL'});
+  assert.equal(report.reconciliation.status,'REFUTED_AS_REPORTED');
+  assert.equal(report.reconciliation.external_verification,false);
+  assert.deepEqual(vault.load('engineering_owner','default'),prior);
+  assert.equal(vault.audit('engineering_owner','default').events,0);
+  const real=await m.callTool('ikant_turn',{text:'Chi sei?',requestId:'s3-real-turn'});
+  assert.equal(real.identity,'iKant');assert.equal(real.native_chat_actor,'NOT_ATTESTED');
+  assert.equal(vault.load('engineering_owner','default').turns,1);
+ } finally {vault.close();}
+});
+
+
+test('ENGINEERING MUTATIONS: physical source guard, forecast and revision mutants killed; neutral survives',()=>{
+ const mutations=[
+  ['source-guard', 'if(!isLocalSourceReceipt(sourceReceipt)||',
+    'if(false && !isLocalSourceReceipt(sourceReceipt)||', 'guard'],
+  ['prediction-bypass', 'const mutant=evaluateCausalLesion(input,{ablateFaculties:{[axes[facet]]:true}});',
+    'const mutant=baseline;', 'forecast'],
+  ['revision-invert', 'const agrees=forecast.predicted_mode===observedMode;',
+    'const agrees=forecast.predicted_mode!==observedMode;', 'reconcile'],
+  ['neutral-editorial', '// A prechange prediction, not an untrusted caller',
+    '// A prechange prediction, not an untrusted caller (editorial only)', null]
+ ];
+ for(const [id,before,after,expectedFault] of mutations){
+  const dir=mkdtempSync(join(tmpdir(),'ikant-engineering-mutant-'));
+  try {
+   execFileSync('git',['clone','--quiet','--local',fileURLRoot(),dir+'/repo'],{encoding:'utf8'});
+   const checkout=dir+'/repo',path=join(checkout,'src/core.mjs');
+   const code=readFileSync(path,'utf8');
+   assert.equal(code.split(before).length,2,'unique physical anchor '+id);
+   writeFileSync(path,code.replace(before,after));
+   execFileSync('git',['add','src/core.mjs'],{cwd:checkout});
+   execFileSync('git',['-c','user.name=Local Mutation','-c','user.email=local-mutation@invalid.example',
+     'commit','--quiet','-m','disposable physical mutation'],{cwd:checkout});
+   const script=`import {engineeringSelfModel,engineeringForecast,engineeringReconcile} from './src/core.mjs';
+      import {verifyLocalSource} from './src/session-bootstrap.mjs';
+      import {execFileSync} from 'node:child_process';
+      const head=execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim();
+      const source=verifyLocalSource({expectedHead:head});
+      const fake=structuredClone(source);
+      const model=engineeringSelfModel({sourceReceipt:fake,question:'writer'});
+      const pred=engineeringForecast({sourceReceipt:source,text:'Scegli una strategia per 12 mesi per il team e i clienti',facet:'PLANNING'});
+      const revision=engineeringReconcile({forecast:pred,observedMode:pred.predicted_mode,sourceReceipt:source});
+      process.stdout.write(JSON.stringify({guard:model.status==='SOURCE_REPLAYED_SCOPED',
+        forecast:pred.baseline_mode===pred.predicted_mode,
+        reconcile:revision.status!=='CORROBORATED_AS_REPORTED'}));`;
+   const result=JSON.parse(execFileSync(process.execPath,['--input-type=module','-e',script],
+    {cwd:checkout,encoding:'utf8',timeout:15000}));
+   assert.deepEqual(Object.keys(result).filter(key=>result[key]),expectedFault?[expectedFault]:[],id);
+  }finally{rmSync(dir,{recursive:true,force:true});}
+ }
+});
+
+test('ENGINEERING CONTRACT: backward AND leaves are documented without new owner or writer',()=>{
+ const readme=readFileSync(new URL('../README.md',import.meta.url),'utf8');
+ for(const id of ['ENG-SRC-01','ENG-SRC-02','ENG-SRC-03','ENG-RUN-01','ENG-RUN-02',
+   'ENG-RUN-03','ENG-RUN-04','ENG-RUN-05','ENG-RUN-06','ENG-EXT-01'])assert.ok(readme.includes(id),id);
+ assert.match(readme,/S3 ROOT = AND/i);
+ assert.match(readme,/one core.*one writer/i);
+ assert.match(readme,/No new files, tools, owners or writers/i);
+ assert.match(readme,/external reviewer[\s\S]{0,85}not automated/i);
 });
