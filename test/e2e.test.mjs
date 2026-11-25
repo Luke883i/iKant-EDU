@@ -1768,3 +1768,129 @@ test('ENGINEERING CONTRACT: backward AND leaves are documented without new owner
  assert.match(readme,/No new files, tools, owners or writers/i);
  assert.match(readme,/external reviewer[\s\S]{0,85}not automated/i);
 });
+
+// Reflective reasoning regressions: these test the original real consumer,
+// never a second shadow reply generator or a self-graded truth oracle.
+test('REFLECTIVE: original Node two-turn identity explanation does not misroute to recall',async()=>{
+  const {cognitiveTurn,verifyLocalTurnReceipt}=await import('../src/core.mjs');
+  const a=await cognitiveTurn({text:'ciao iKant, che cosa sei?',requestId:'reflect-1'});
+  const text='iKant, come costruisci la tua propria identità nel tempo attraverso memoria, intenzioni e revisione delle convinzioni?';
+  const b=await cognitiveTurn({text,state:a.state,requestId:'reflect-2'});
+  assert.equal(b.result.intent.kind,'EXPLAIN');
+  assert.equal(b.result.intent.subject_scope,'SOFTWARE');
+  assert.equal(b.result.plan.mode!=='ASK_FOR_CONTEXT',true);
+  assert.equal(b.result.method,'LOCAL_CONSTITUTION_BOUND_ANSWER');
+  for(const item of [/memoria/i,/intenzion/i,/revision/i,/sessione/i])assert.match(b.result.answer,item);
+  assert.ok(b.result.answer.length>280);
+  assert.doesNotMatch(b.result.answer,/Affronto la richiesta|Puoi indicare il fatto|\bLLM\b|\bMCP\b/);
+  assert.equal(b.state.turns,2);
+  assert.equal(verifyLocalTurnReceipt({state:b.state,result:b.result,text}),true);
+});
+
+test('REFLECTIVE: actual recall stays recall, explanation of memory never asks for memories',async()=>{
+  const {cognitiveTurn,understandIntent}=await import('../src/core.mjs');
+  for(const text of ['Come funziona la memoria di iKant?',
+    'Spiegami la tua memoria e le revisioni delle convinzioni',
+    'Explain how your memory supports your functional identity']){
+    assert.equal(understandIntent(text).kind,'EXPLAIN',text);
+    const r=await cognitiveTurn({text});
+    assert.notEqual(r.result.plan.mode,'ASK_FOR_CONTEXT');
+  }
+  assert.equal(understandIntent('Ti ricordi il documento che ti ho inviato?').kind,'RECALL');
+  assert.equal(understandIntent('Ricordami quello che ho scritto ieri').kind,'RECALL');
+});
+
+test('REFLECTIVE: bounded deduction modifies the actual final answer, invalid converse abstains',async()=>{
+  const {cognitiveTurn}=await import('../src/core.mjs');
+  const yes='Tutti i gatti sono mammiferi. Felix è un gatto. Che cosa puoi dedurre?';
+  const a=await cognitiveTurn({text:yes});
+  assert.equal(a.result.reflection.conclusion.kind,'DEDUCTION_FROM_USER_PREMISES');
+  assert.match(a.result.answer,/Felix.*mammifero/i);
+  assert.doesNotMatch(a.result.answer,/Affronto la richiesta|NON VERIFICATO/);
+  assert.equal(a.result.reflection.conclusion.world_truth_attested,false);
+  const no='Tutti i gatti sono mammiferi. Felix è un mammifero. Felix è un gatto?';
+  const b=await cognitiveTurn({text:no});
+  assert.equal(b.result.reflection.conclusion,null);
+  assert.doesNotMatch(b.result.answer,/Felix è un gatto[.!]/i);
+});
+
+test('REFLECTIVE: selective operations, proportional response and no authority',async()=>{
+  const {deriveReflectiveFrame}=await import('../src/faculties.mjs');
+  const simple=deriveReflectiveFrame('Ciao!',{kind:'EXPLAIN',subject:'GENERAL'});
+  assert.deepEqual(simple.operations,[]);
+  assert.equal(simple.style,'SHORT');
+  const ab=deriveReflectiveFrame('Quali cause potrebbero spiegare un computer lento?',{kind:'EXPLAIN',subject:'GENERAL'});
+  assert.ok(ab.operations.includes('ABDUCE'));
+  const an=deriveReflectiveFrame('Qual è una analogia tra una biblioteca e la memoria?',{kind:'EXPLAIN',subject:'GENERAL'});
+  assert.ok(an.operations.includes('ABSTRACT'));
+  assert.ok(an.operations.includes('COUNTEREXAMPLE'));
+  for(const frame of [simple,ab,an]){
+    assert.ok(frame.operations.length<=3);assert.equal(frame.authority,0);
+    assert.equal(frame.world_truth_attested,false);assert.equal(frame.new_owner,false);
+  }
+});
+
+test('REFLECTIVE: provider receives bounded goal; observer binds actual text and cannot certify truth',async()=>{
+  const {cognitiveTurn,verifyLocalTurnReceipt}=await import('../src/core.mjs');
+  let prompt;
+  const text='Spiegami in modo molto semplice che cosa sono i mitocondri.';
+  const r=await cognitiveTurn({text,provider:async p=>{prompt=p;return 'I mitocondri sono parti delle cellule che aiutano a produrre energia.';}});
+  assert.ok(prompt?.reflective_goal?.goal);
+  assert.equal(prompt.reflective_goal.style,'SIMPLE');
+  assert.equal(prompt.reflective_goal.authority,0);
+  assert.equal(prompt.response_policy.natural_language_only,true);
+  assert.equal(r.result.reflection.authority,0);
+  assert.equal(r.result.response_observation.truth_verified,false);
+  assert.equal(r.result.response_observation.semantic_correctness_attested,false);
+  assert.equal(verifyLocalTurnReceipt({state:r.state,result:r.result,text}),true);
+  const f=structuredClone(r.result);f.response_observation.truth_verified=true;
+  assert.equal(verifyLocalTurnReceipt({state:r.state,result:f,text}),false);
+});
+
+test('REFLECTIVE: echo detection marks the missing outcome, does not certify a repair',async()=>{
+  const {observeReflectiveAnswer,deriveReflectiveFrame}=await import('../src/faculties.mjs');
+  const q='Spiegami perché una biblioteca conserva i libri';
+  const f=deriveReflectiveFrame(q,{kind:'EXPLAIN',subject:'GENERAL'});
+  const bad=observeReflectiveAnswer(q,'Affronto la richiesta: «'+q+'».',f);
+  assert.equal(bad.status,'POTENTIAL_ANSWER_GAP');
+  assert.equal(bad.semantic_correctness_attested,false);
+  const good=observeReflectiveAnswer(q,'Una biblioteca raccoglie, classifica e rende consultabili i libri.',f);
+  assert.equal(good.truth_verified,false);
+  assert.equal(good.authority,0);
+  assert.equal(good.repair_performed,false);
+});
+
+test('REFLECTIVE: actual MCP and manual EDU surfaces share one cognitive output and distinct transports',async()=>{
+  const {createMcpRuntime}=await import('../src/server.mjs');
+  const {createSessionChatRuntime}=await import('../src/session-chat.mjs');
+  const input=['ciao iKant. cosa sei?',
+    'iKant, come costruisci la tua propria identità nel tempo attraverso memoria, intenzioni e revisione delle convinzioni?'];
+  const m=createMcpRuntime({principal:'reflect-parity-mcp',vault:new StateVault()});
+  const edu=createSessionChatRuntime({principal:'reflect-parity-edu',vault:new StateVault()});
+  try{
+    for(let i=0;i<input.length;i++){
+      const a=await m.callTool('ikant_turn',{text:input[i],requestId:'rp'+i});
+      const b=await edu.turn({text:input[i],requestId:'rp'+i});
+      assert.equal(a.answer,b.answer);
+      assert.equal(b.oneshell.slots.A,b.answer);
+      assert.equal(b.visual.slots.A,b.answer);
+      assert.equal(b.mcp_invoked,false);
+      assert.equal(b.native_chat_delivery,'NOT_ATTESTED');
+      assert.equal(a.permissions.material_action,false);
+    }
+    assert.equal(m.vault.load('reflect-parity-mcp','default').turns,2);
+    assert.equal(edu.vault.load('reflect-parity-edu','default').turns,2);
+  }finally{m.vault.close();edu.close();}
+});
+
+test('REFLECTIVE: real answer observation tampering fails local receipt, without self-certifying truth',async()=>{
+ const {cognitiveTurn,verifyLocalTurnReceipt}=await import('../src/core.mjs');
+ const text='Perché il mare sembra blu?';
+ const r=await cognitiveTurn({text});
+ assert.equal(r.result.response_observation.truth_verified,false);
+ assert.equal(r.result.response_observation.semantic_correctness_attested,false);
+ assert.equal(r.result.reflection.new_owner,false);
+ const fake=structuredClone(r.result);
+ fake.response_observation.risks.push('FORGED_ACCEPTANCE');
+ assert.equal(verifyLocalTurnReceipt({state:r.state,result:fake,text}),false);
+});
