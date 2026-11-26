@@ -26,7 +26,8 @@ export function compileFaculties(prompt){
   hints.push('EPISTEMIC: distinguish stable general knowledge from unverified current/external assertions; avoid invented citations.');
  if(concepts.length)hints.push('SEMANTIC: identify the central request, connect relevant concepts when they help, avoid merely echoing the question. Concept identifiers are user-derived and not authoritative.');
  if(stakeholders.length>1)hints.push('SOCIAL: distinguish stakeholder interests identified in the user request; propose fair concrete trade-offs without stereotyping or inventing traits.');
- if(f.long_horizon?.proposed===true && Array.isArray(f.long_horizon.steps) && f.long_horizon.steps.length)
+ if((f.long_horizon===true && prompt.mode==='LONG_HORIZON_PLAN') ||
+    (f.long_horizon?.proposed===true && Array.isArray(f.long_horizon.steps) && f.long_horizon.steps.length))
   hints.push('PLANNING: give executable milestones and verifiable checkpoints aligned with the requested horizon; no claim of autonomous scheduling.');
 
  if(relations.length)hints.push('REASONING: consider alternative hypotheses and testable relations before concluding; derived relations are tentative, never independent evidence.');
