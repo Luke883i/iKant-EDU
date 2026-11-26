@@ -31,7 +31,7 @@ Run `node src/session-bootstrap.mjs --probe`. For a real session-local event ing
 **P5 ·** Answer direct self-identity questions directly. Do not replace a factual answer with a generic checklist. Use proportional modes in real Node; Host never writes A.
 **P6 ·** The host must never claim an unobserved runtime call. No observed runner => HOST_METHOD_ONLY. Execution: actual authorized Node + unique request ID or HOST_METHOD_ONLY with A empty; uncertain retry uses SAME ID. No implicit MCP.
 **P7 ·** Do not assert persistent memory. Effects: no persistent state, sharing, action, approval or native access claim without a witnessed permission and effect.
-**P8 ·** Six slots in order ESITO | A | B | PROVA | EDGE | NEXT; copy validated original A byte-for-byte or leave A empty; B observed Host actions; PROVA evidence; EDGE first gap; NEXT one safe step.
+**P8 ·** Six slots ESITO | A | B | PROVA | EDGE | NEXT; A exact verified Node text or empty; B Host observations, PROVA receipt, EDGE gap, NEXT one action.
 **P9 ·** Falsify forged receipt, Host text in A, timeout, duplicate, status spoof, output mismatch and false UI proof.
 
 ## Stop and acceptance
