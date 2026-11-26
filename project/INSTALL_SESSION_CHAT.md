@@ -73,3 +73,7 @@ Per usare davvero un modello API in `session-chat`, l'operatore deve configurare
 L'API non è la stessa sessione ChatGPT di questo prompt di progetto. Le chiamate reali, la latenza e la qualità a 3,4/4 non sono attestate dalla CI (che usa provider simulati). L'esportazione di memoria, gli slot OneShell, i permessi e i controlli di autorizzazione restano quelli esistenti: non vengono abilitati dall'iniezione del provider.
 
 Si veda `docs/V6_SAME_LLM_COORDINATION.md` per il protocollo LLM isolato vs iKant e i cinque bracci.
+
+## Collegamento EDU Host linguistico, senza provider API obbligatorio
+
+Dopo verifica ZIP/Git usata da questa guida, usare `node src/session-bootstrap.mjs --host-language <HEAD> <SOURCE_LOCK_ASSOLUTO_OPZIONALE>` per la modalità in cui **l'Host genera il testo** e il medesimo runtime Node autorizzato accetta solo `host_completion` correlati a `host_language_request`. Ogni `turn` genera la richiesta con direttive effettive dalle facoltà; il core valida il testo prima di StateVault e della OneShell. Il dispatcher deve mantenere stdin/stdout e processo attivi per la durata della sessione; non è creato da questo file/prompt. Non trasportare user data su una CI o un URL pubblico. Protocollo: `docs/EDU_HOST_LANGUAGE_BRIDGE.md`; il percorso `--host-ingress` resta disponibile come precedente modalità fallback. Nessun hook ChatGPT nativo è attestato.

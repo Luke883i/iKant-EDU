@@ -1,5 +1,7 @@
 # iKant-EDU
 
+**EDU · Host linguistico:** [protocollo a due fasi, schema facoltà reale, continuità e limiti](docs/EDU_HOST_LANGUAGE_BRIDGE.md) · [DoD reticolari](contracts/edu-host-language-dod.json). `--host-language` usa l’Host come generatore tramite un dispatcher autorizzato; `cognitiveTurn` resta l’owner della risposta e StateVault l’unico writer. Nessun hook nativo è installato dal prompt.
+
 **V6 · Same LLM vs iKant coordination:** [contract, honest limits, OpenAI Responses opt-in and paired 5-arm protocol](docs/V6_SAME_LLM_COORDINATION.md). Goal: utility >=3.4/4 **AND** positive same-model causal uplift on new, blinded tasks. Mock CI only; no live API or ChatGPT Host connection is implied. [Machine contract](contracts/v6-same-model-dod.json).
 
 **CORA V5 · Single entry point:** [DoD, V3/V4 provenance, VSC-RE30 baseline, factorial controls and rollback](docs/V5_CORA_SCIENTIFIC_HARDENING.md). All 30 real answers, 120 cited reasoned scores and counterexamples remain in [the review ledger](checks/v5-reviewed-30.json); the original contracts remain machine-readable. Without a general provider the quality gate is `REFUTED_PROVIDER_NULL`; useful emergence, external review and original 48-leaf V3 source are NOT_ATTESTED/BLOCKED_SOURCE. [Canonical project prompt](project/PROMPT.md) does not activate an external Host.
