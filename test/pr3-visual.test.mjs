@@ -117,7 +117,10 @@ test('BRAND positive: canonical user logo verified; precisely one image and titl
   assert.equal(p.header.image_background,'LIGHT_SOLID_FOR_DARK_LOGO');
   assert.equal(p.machine_order.length,6);
   assert.ok(!p.machine_order.includes('HEADER'));
-  assert.match(md,/^!\[Logo iKant\]\(assets\/branding\/ikant-oneshell\.png\) - \*\*iKant OneShell\*\*/);
+  assert.match(md,/^!\[Logo iKant\]\(data:image\/png;base64,[A-Za-z0-9+/=]+\) - \*\*iKant OneShell\*\*/);
+  assert.equal(sha(Buffer.from(p.header.logo_data_uri.split(',')[1],'base64')),ONESHELL_BRAND.logo_sha256);
+  assert.doesNotMatch(md,/\(assets\/branding\/ikant-oneshell\.png\)/);
+  assert.equal(p.header.native_delivery,'NOT_ATTESTED');
   assert.ok(md.indexOf('iKant OneShell')<md.indexOf('**ESITO**'));
   assert.equal(md.split('![Logo iKant]').length-1,1);
   assert.equal(md.split('**iKant OneShell**').length-1,1);

@@ -34,7 +34,11 @@ export function validateOneShellLogoBytes(bytes){
 function localLogoStatus(){
  try{
   const file=readFileSync(new URL('../assets/branding/ikant-oneshell.png',import.meta.url));
-  return validateOneShellLogoBytes(file);
+  const check=validateOneShellLogoBytes(file);
+  if(check.status!=='VERIFIED')return check;
+  // A relative repository path is not a usable image URL in a ChatGPT message.
+  // Carry only validated canonical PNG bytes in a self-contained local projection.
+  return Object.freeze({...check,data_uri:'data:image/png;base64,'+file.toString('base64')});
  }catch{
   return Object.freeze({status:'UNVERIFIED',reason:'LOGO_BYTES_UNAVAILABLE'});
  }
@@ -46,6 +50,7 @@ function headerForLogo(){
   logo_sha256:ONESHELL_BRAND.logo_sha256,logo_alt:ONESHELL_BRAND.logo_alt,
   image_background:ONESHELL_BRAND.background,
   logo_status:local.status,logo_reason:local.reason,
+  logo_data_uri:local.status==='VERIFIED'?local.data_uri:null,
   native_delivery:'NOT_ATTESTED',placement:ONESHELL_BRAND.placement
  });
 }
@@ -59,8 +64,8 @@ const fence=s=>{
  return f+'text\n'+s+(s.endsWith('\n')?'':'\n')+f;
 };
 function verticalMarkdown(slots,route,header){
- const identity=header.logo_status==='VERIFIED'
-  ?'!['+ONESHELL_BRAND.logo_alt+']('+ONESHELL_BRAND.logo_path+') - **'+ONESHELL_BRAND.title+'**'
+ const identity=header.logo_status==='VERIFIED'&&header.logo_data_uri
+  ?'!['+ONESHELL_BRAND.logo_alt+']('+header.logo_data_uri+') - **'+ONESHELL_BRAND.title+'**'
   :'**'+ONESHELL_BRAND.title+'** (logo non verificato)';
  const markdown=[
    identity,
