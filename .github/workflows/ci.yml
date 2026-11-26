@@ -62,6 +62,14 @@ jobs:
         run: node --test test/v5-review-ledger.test.mjs
       - name: V5H causal qualification and placebo negatives
         run: node --test test/v5-causal-qualification.test.mjs
+      - name: V5H native e2e batch
+        run: node --test test/e2e.test.mjs
+      - name: V5H native PR3 and session batch
+        run: node --test test/pr3*.test.mjs test/session*.test.mjs
+      - name: V5H native S2 and V4 batch
+        run: node --test test/s2*.test.mjs test/v4*.test.mjs
+      - name: V5H native V5 batch
+        run: node --test test/v5*.test.mjs
       - name: Full target-native test suite
         run: npm test
       - name: V4 independent cognitive acceptance gate
