@@ -37,7 +37,7 @@ test('HANDOFF graph: actual transitive runtime closure and ontology asset, no MC
  const read=p=>readFileSync(join(ROOT,p));
  const graph=dependencyClosure(read);
  assert.equal(SOURCE_FILES.length,10);
- assert.ok(graph.includes('src/openai-responses.mjs'));;
+ assert.ok(graph.includes('src/openai-responses.mjs'));
  assert.deepEqual(graph,[...SOURCE_FILES.filter(x=>x!=='package.json'),BRAND_PATH].sort());
  assert.ok(graph.includes(BRAND_PATH));
  assert.ok(graph.includes('ontology.json'));
@@ -64,7 +64,7 @@ test('HANDOFF stage: deterministic Git object payload, 10 runtime files + logo, 
 test('HANDOFF negative: dirty source and future transitive import fail closed',()=>{
  const dir=fixture();
  try{
-  assert.equal(buildFromGit({directory:dir}).files.length,9);
+  assert.equal(buildFromGit({directory:dir}).files.length,SOURCE_FILES.length);
   const p=join(dir,'src/core.mjs');
   writeFileSync(p,readFileSync(p,'utf8')+'\n// changed working tree\n');
   assert.throws(()=>buildFromGit({directory:dir}),/SOURCE_TRACKED_DIRTY/);
