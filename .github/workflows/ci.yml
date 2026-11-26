@@ -4,6 +4,8 @@ permissions:
   contents: read
 jobs:
   test:
+    outputs:
+      first_failure: ${{ steps.native_diag.outputs.first_failure }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -40,6 +42,7 @@ jobs:
       # Keep the failing test result intact. Expose bounded, actionable TAP details
       # in the GitHub Actions job summary when API log downloads are unavailable.
       - name: Native-suite failure diagnostics (non-voting)
+        id: native_diag
         if: failure()
         shell: bash
         run: |
@@ -59,6 +62,10 @@ jobs:
             fi
             echo '```'
           } >> "$GITHUB_STEP_SUMMARY"
+          if test -f "$RUNNER_TEMP/ikant-native-test.log"; then
+            first="$(sed -n 's/^not ok [0-9][0-9]* - //p' "$RUNNER_TEMP/ikant-native-test.log" | head -1 | tr -cd '[:print:]' | cut -c 1-100)"
+            printf 'first_failure=%s\n' "$first" >> "$GITHUB_OUTPUT"
+          fi
       - name: V4 independent cognitive acceptance gate
         run: node --test checks/v4-independent-cognitive.test.mjs
       - name: V5 provenance, semantic proxy and factorial 2x2 diagnostics
@@ -90,3 +97,10 @@ jobs:
         run: node --check test/falsify.mjs
       - run: npm run falsify
       - run: npm run atlas:check
+  native-failure-witness:
+    needs: test
+    if: ${{ always() && needs.test.outputs.first_failure != '' }}
+    name: "Native failing oracle: ${{ needs.test.outputs.first_failure }}"
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "The native test job remains FAILED; this job only exposes its first failing test."
