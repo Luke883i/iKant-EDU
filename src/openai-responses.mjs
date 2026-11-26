@@ -14,6 +14,8 @@ export function compileFaculties(prompt){
   throw Error('IKANT_PROVIDER_PROMPT_INVALID');
  const f=prompt.cognitive_faculties??{},control=prompt.public_cognitive_controls??{},hints=[];
  const priority=limit(control.priority,100);
+ // The existing core assigns SOFTWARE scope: never let the Host impersonate itself as iKant.
+ if(prompt.subject_scope==='SOFTWARE')hints.push('IDENTITY: explain iKant as bounded educational software coordinated by its original Node core; the Host supplies language, not a new cognitive owner. Do not claim personal memories, consciousness, or direct ChatGPT identity.');
  const gaps=Array.isArray(f.r9_epistemic_gaps)?f.r9_epistemic_gaps.slice(0,5).map(x=>limit(x,90)):[];
  const concepts=Array.isArray(f.semantic_concepts)?f.semantic_concepts.slice(0,8).map(x=>limit(x,60)):[];
  const stakeholders=Array.isArray(f.social_roles)?f.social_roles.slice(0,6).map(x=>limit(x,60)):[];
@@ -26,6 +28,8 @@ export function compileFaculties(prompt){
   hints.push('EPISTEMIC: distinguish stable general knowledge from unverified current/external assertions; avoid invented citations.');
  if(concepts.length)hints.push('SEMANTIC: identify the central request, connect relevant concepts when they help, avoid merely echoing the question. Concept identifiers are user-derived and not authoritative.');
  if(stakeholders.length>1)hints.push('SOCIAL: distinguish stakeholder interests identified in the user request; propose fair concrete trade-offs without stereotyping or inventing traits.');
+ else if(stakeholders.length===1 && Array.isArray(f.r9_social_review) && f.r9_social_review.includes(stakeholders[0]))
+  hints.push('SOCIAL: review the identified stakeholder impact, possible omitted interests, and concrete mitigations; do not infer additional parties as facts.');
  if((f.long_horizon===true && prompt.mode==='LONG_HORIZON_PLAN') ||
     (f.long_horizon?.proposed===true && Array.isArray(f.long_horizon.steps) && f.long_horizon.steps.length))
   hints.push('PLANNING: give executable milestones and verifiable checkpoints aligned with the requested horizon; no claim of autonomous scheduling.');
