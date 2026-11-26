@@ -4,6 +4,7 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { timingSafeEqual, createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { StateVault } from './store.mjs';
+import {openAIProviderFromEnvironment} from './openai-responses.mjs';
 import {verifyLocalSource} from './session-bootstrap.mjs';
 import { runtimeOneShell } from './oneshell.mjs';
 import { ONTOLOGY, cognitiveTurn, addEvidence, forgetMemory, addSchedule, dueTasks, goldReality, atlasText, atlasInReadme,perceiveMedia,proposeLongHorizon,reviseLongHorizon,verifyLocalTurnReceipt,engineeringSelfModel,engineeringForecast,engineeringReconcile,ENGINEERING_QUESTIONS } from './core.mjs';
@@ -46,6 +47,8 @@ function argsObj(a){if(a===undefined)return {};if(!a||typeof a!=='object'||Array
 function namedSession(a){return a.session??'default';}
 function pack(value){return {content:[{type:'text',text:JSON.stringify(value)}],structuredContent:value,isError:false};}
 export function injectedProviderFromEnvironment(env=process.env){
+  if(env.IKANT_PROVIDER_KIND==='openai-responses')return openAIProviderFromEnvironment(env);
+  if(env.IKANT_PROVIDER_KIND && env.IKANT_PROVIDER_KIND!=='legacy')throw new Error('PROVIDER_KIND_UNSUPPORTED');
   const endpoint=env.IKANT_LLM_ENDPOINT,token=env.IKANT_LLM_TOKEN,model=env.IKANT_LLM_MODEL;
   if(!endpoint&&!token&&!model)return null;
   if(!endpoint||!token||!model)throw new Error('PROVIDER_CONFIGURATION_INCOMPLETE');

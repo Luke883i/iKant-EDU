@@ -210,13 +210,20 @@ const mutations=[
  ['pr3_cont_forged_receipt','src/session-chat.mjs',"sourceReceipt&&isLocalSourceReceipt(sourceReceipt)?sourceReceipt:null","sourceReceipt",'PR3 CONTINUITY negative: JSON-shaped'],
  ['vsc30_fake_judge','checks/v5-reviewed-30.json','"independent": false','"independent": true','VSC30: every response generated'],
  ['vsc30_answer_hash','checks/v5-reviewed-30.json','d6e0ee0f8a5f143acdf207b9fbc7e17a2774a914771b863efd510c70edd513a2','0000000000000000000000000000000000000000000000000000000000000000','VSC30: every response generated'],
+ ['v6_faculty_social','src/openai-responses.mjs','if(stakeholders.length>1)hints.push(','if(false)hints.push(','V6 compiler makes joint faculties actionable'],
+ ['v6_provider_storage','src/openai-responses.mjs','store:false,max_output_tokens:1100','store:true,max_output_tokens:1100','V6 provider uses the official fixed'],
+ ['v6_provider_identity','src/openai-responses.mjs',"const provider=async prompt=>call(prompt,'IKANT');","const provider=async prompt=>call(prompt,'LLM_ONLY');",'V6 provider uses the official fixed'],
+ ['v6_provider_output_guard','src/openai-responses.mjs','if(!text.trim()||text.length>20000)','if(false)','V6 explicit operator opt-in and fail closed'],
+ ['v6_causal_overclaim','src/paired-llm.mjs',"causal_benefit:'NOT_ATTESTED'","causal_benefit:'PROVEN'",'V6 paired protocol reaches real consumer'],
+
 ];
 function run(args,cwd,timeout=6500){return spawnSync(process.execPath,args,{cwd,encoding:'utf8',timeout,maxBuffer:1024*1024});}
 const temp=mkdtempSync(join(tmpdir(),'ikant-physical-mutants-'));
 const oracleNames=[...readFileSync(join(root,tests),'utf8').matchAll(/^test\('([^'\n]+)'/gm)].map(x=>x[1]);
 let results=[];try{
   for(const [id,path,before,after,oracle] of mutations.slice(Number(process.env.MUTANT_START??0),process.env.MUTANT_END?Number(process.env.MUTANT_END):undefined)){
-    const selectedTest=id.startsWith('vsc30_')?'test/v5-review-30.test.mjs':
+    const selectedTest=id.startsWith('v6_')?'test/v6-provider.test.mjs':
+      id.startsWith('vsc30_')?'test/v5-review-30.test.mjs':
       id.startsWith('pr3_local_')?'test/pr3-session-chat.test.mjs':
       id.startsWith('pr3_visual_')?'test/pr3-visual.test.mjs':
       id.startsWith('pr3_prompt_')?'test/pr3-contract.test.mjs':

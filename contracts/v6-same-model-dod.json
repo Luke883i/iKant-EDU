@@ -1,0 +1,193 @@
+{
+  "schema": "ikant-cora-v6-same-model-dod/1",
+  "target": "Luke883i/iKant-EDU",
+  "base_ref": "feat/v5-cora-semantic-causal-qualification",
+  "base_sha_at_bootstrap": "593f3c9422223c94373159015156797604bfd442",
+  "a0": {
+    "actors": [
+      "human operator",
+      "existing Node core",
+      "injected OpenAI Responses provider",
+      "separate reviewer",
+      "existing Host"
+    ],
+    "behavior": "The same API model answers baseline requests and iKant-coordinated requests; existing faculties must change useful response decisions, not only telemetry.",
+    "state": "Only existing StateVault owner may write. Provider has no write authority.",
+    "ux": "Natural direct response in A only from Node; no claims of native ChatGPT actor.",
+    "effects": "Provider calls require explicit operator configuration; memory stays off by default.",
+    "exclusions": [
+      "no local fallback enhancement",
+      "no second writer",
+      "no second core",
+      "no invented ChatGPT API key",
+      "no merge or production activation",
+      "no inference of consciousness"
+    ],
+    "oracle": "AND of source, runtime and external gates"
+  },
+  "modes": {
+    "chatgpt_session": "NOT_DIRECTLY_ADDRESSABLE_FROM_NODE",
+    "api_model": "OPENAI_API_SEPARATE_AUTHORIZATION",
+    "reality": "NOT_RUN_WITH_REAL_CREDENTIALS",
+    "runner": "GitHub CI mocks only; external live API requires authorized runner"
+  },
+  "provider": {
+    "kind": "OPENAI_RESPONSES",
+    "url": "https://api.openai.com/v1/responses",
+    "operator_opt_in": [
+      "IKANT_PROVIDER_KIND=openai-responses",
+      "OPENAI_API_KEY",
+      "IKANT_OPENAI_MODEL"
+    ],
+    "session_chat_extra_opt_in": "IKANT_SESSION_PROVIDER_ENABLED=1",
+    "remote_eval_extra_opt_in": "IKANT_EVAL_REMOTE_APPROVED=1",
+    "memory_sharing_default": false,
+    "storage_flag": false,
+    "model_alias_same_for_all_arms": true,
+    "model_snapshot_resolution": "NOT_ATTESTED"
+  },
+  "experiment": {
+    "arms": [
+      "LLM_ONLY",
+      "IKANT_ALL",
+      "IKANT_NO_SOCIAL",
+      "IKANT_NO_PLANNING",
+      "IKANT_NO_BOTH"
+    ],
+    "same_provider_object": true,
+    "same_base_instructions": true,
+    "fresh_state_per_scenario": true,
+    "case_order_balanced": true,
+    "unit": "SCENARIO",
+    "minimum_hidden_scenarios": 100,
+    "blind_review": true,
+    "axes": [
+      "relevance",
+      "correctness",
+      "utility",
+      "calibration"
+    ],
+    "scale": [
+      0,
+      4
+    ],
+    "accepted_quality_mean_at_least": 3.4,
+    "quality_lower_95_at_least": 3.2,
+    "improvement_mean_at_least": 0.25,
+    "improvement_lower_95_above": 0.1,
+    "prohibit_critical_regressions": true,
+    "report_cost_latency": true,
+    "cost_cap_ratio_proposed": 1.35,
+    "claim": "NOT_ATTESTED"
+  },
+  "leaves": [
+    {
+      "id": "V6-S01",
+      "kind": "SOURCE",
+      "requirement": "Pin BASE HEAD and existing core/StateVault/17 Gold; no new cognitive engine",
+      "oracle": "Git source readback and unchanged owners",
+      "status": "UNPROVEN"
+    },
+    {
+      "id": "V6-S02",
+      "kind": "SOURCE",
+      "requirement": "Expose one opt-in API provider integration with strict configuration",
+      "oracle": "Server + EDU route tests; deny missing API config",
+      "status": "UNPROVEN"
+    },
+    {
+      "id": "V6-S03",
+      "kind": "SOURCE",
+      "requirement": "Immutable identity of same model and experimental protocol",
+      "oracle": "Single provider object, same model alias, same base directives, 5 arms",
+      "status": "UNPROVEN"
+    },
+    {
+      "id": "V6-R01",
+      "kind": "TARGET_RUNTIME",
+      "requirement": "Real Responses API payload generated with privacy opt-out",
+      "oracle": "Mock HTTP proves endpoint/auth/store:false/output validation",
+      "status": "UNPROVEN"
+    },
+    {
+      "id": "V6-R02",
+      "kind": "TARGET_RUNTIME",
+      "requirement": "All current faculties produce actionable, bounded response directives",
+      "oracle": "Compiler uses observed priority, epistemic, social, planning, semantics, relations and observer",
+      "status": "UNPROVEN"
+    },
+    {
+      "id": "V6-R03",
+      "kind": "TARGET_RUNTIME",
+      "requirement": "Ablating a faculty materially changes the LLM instructions",
+      "oracle": "Negatives for social and planning, no new writer",
+      "status": "UNPROVEN"
+    },
+    {
+      "id": "V6-R04",
+      "kind": "TARGET_RUNTIME",
+      "requirement": "Same LLM baseline without iKant has identical neutral base prompt",
+      "oracle": "Direct/IKANT uses same object and output limit, no hidden separate model",
+      "status": "UNPROVEN"
+    },
+    {
+      "id": "V6-R05",
+      "kind": "TARGET_RUNTIME",
+      "requirement": "Same-state provider delivers receipts through existing iKant consumer",
+      "oracle": "5-arm real cognitiveTurn and verifyLocalTurnReceipt",
+      "status": "UNPROVEN"
+    },
+    {
+      "id": "V6-R06",
+      "kind": "TARGET_RUNTIME",
+      "requirement": "Failures fail closed without inventing provider response or success",
+      "oracle": "Timeout/HTTP/empty/invalid model tests",
+      "status": "UNPROVEN"
+    },
+    {
+      "id": "V6-R07",
+      "kind": "TARGET_RUNTIME",
+      "requirement": "Pilot reports full answers and hashes but do not self-score",
+      "oracle": "Blind scoring requires external reviewer; no automatic 3.4",
+      "status": "UNPROVEN"
+    },
+    {
+      "id": "V6-R08",
+      "kind": "TARGET_RUNTIME",
+      "requirement": "Explicit opt-in controls live cost, memory and transport",
+      "oracle": "Gated env, 1..10 public questions, max 5 requests each; no automatic remote CI",
+      "status": "UNPROVEN"
+    },
+    {
+      "id": "V6-E01",
+      "kind": "EXTERNAL",
+      "requirement": "Actual API credentials and permitted network runner available",
+      "oracle": "REAL_PROVIDER_CALL_RECEIPT absent until authorized runner",
+      "status": "UNPROVEN"
+    },
+    {
+      "id": "V6-E02",
+      "kind": "EXTERNAL",
+      "requirement": "At least 100 genuinely unseen questions independently annotated",
+      "oracle": "Blind AB/BA judges 4 axes; per-domain metrics",
+      "status": "UNPROVEN"
+    },
+    {
+      "id": "V6-E03",
+      "kind": "EXTERNAL",
+      "requirement": "Absolute quality target 3.4/4 without critical regressions",
+      "oracle": "Heldout mean>=3.4, CI95 lower>=3.2, non-zero safety pass",
+      "status": "UNPROVEN"
+    },
+    {
+      "id": "V6-E04",
+      "kind": "EXTERNAL",
+      "requirement": "Added benefit over same standalone LLM on paired unseen queries",
+      "oracle": "Delta utility mean>=0.25 and CI95 lower>0.10 with cost/latency/quality tradeoffs",
+      "status": "UNPROVEN"
+    }
+  ],
+  "root": "AND(S01..S03,R01..R08,E01..E04)",
+  "acceptance": "NOT_SATISFIED",
+  "rollback": "Revert V6 stacked commits in reverse order; restore prior legacy provider path. No storage migration."
+}
