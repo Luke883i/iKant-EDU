@@ -1,7 +1,7 @@
 import {readFileSync,writeFileSync} from 'node:fs';
 import {fileURLToPath} from 'node:url';
 import {cognitiveTurn,initialState,verifyLocalTurnReceipt} from '../src/core.mjs';
-import {checkRubric,verifyCorpus} from './v5-behavioral-eval.mjs';
+import {checkRubric,verifyCorpus,sha} from './v5-behavioral-eval.mjs';
 export const FACTOR_NAMES=Object.freeze(['social','planning','semantic','relations','learning']);
 const profiles=Object.freeze([
   {id:'ALL_ON',a:false,b:false},
@@ -21,14 +21,18 @@ export async function runFactorial({cases,axes=['social','planning'],provider=nu
   const state=initialState('v5-factor','case'+i),conditions={};
   for(const profile of profiles){
    const ablateFaculties={[axes[0]]:profile.a,[axes[1]]:profile.b};
-   const out=await cognitiveTurn({text:item.prompt,state,principal:'v5-factor',session:'case'+i,provider,
+   let providerCalls=0;
+   const wrappedProvider=provider===null?null:async prompt=>{providerCalls++;return provider(prompt)};
+   const out=await cognitiveTurn({text:item.prompt,state,principal:'v5-factor',session:'case'+i,provider:wrappedProvider,
      now:'2026-11-26T12:00:00.000Z',ablateFaculties});
    const valid=verifyLocalTurnReceipt({state:out.state,result:out.result,text:item.prompt,principal:'v5-factor',session:'case'+i});
    const proxy=checkRubric(item,out.result.answer);
    conditions[profile.id]={valid,answer_sha256:out.result.receipt.answer_sha256,
      mode:out.result.plan.mode,priority:out.result.integration.priority,
      proxy:proxy.proxy_score,answer:out.result.answer,
-     observed_links:out.result.integration.observed_predecision_links.length};
+     observed_links:out.result.integration.observed_predecision_links.length,
+     provider_calls:providerCalls,answer_chars:out.result.answer.length,
+     input_state_sha256:sha(JSON.stringify(state))};
   }
   const score=Object.fromEntries(profiles.map(p=>[p.id,conditions[p.id].proxy]));
   const diff=interactionOf(score);
@@ -46,7 +50,10 @@ export async function runFactorial({cases,axes=['social','planning'],provider=nu
    all_receipts_valid:rows.every(x=>x.receipt_valid),
    output_changes:rows.filter(x=>x.answers_changed).length,decision_changes:rows.filter(x=>x.decisions_changed).length,
    preregistered_test:'DIAGNOSTIC_TEMPLATES_NOT_RANDOMIZED_HUMAN_HELDOUT',
-   assistant_authored_proxy:true,independent_semantic_benefit:'NOT_ATTESTED',
+   assistant_authored_proxy:true,provider_comparability:'CALLER_ASSUMED_NOT_EXTERNALLY_PINNED',
+   experimental_unit:'CASE_NOT_REPHRASING',
+   model_cost_status:'PROVIDER_CALLS_AND_OUTPUT_LENGTH_ONLY',
+   independent_semantic_benefit:'NOT_ATTESTED',
    emergent_function:'NOT_ATTESTED',phenomenology:'UNKNOWN',
    why:'Programmed precedence, proxy gaming and correlated questions can create interaction without useful emergence.',
    rows};
@@ -54,8 +61,7 @@ export async function runFactorial({cases,axes=['social','planning'],provider=nu
 if(process.argv[1]===fileURLToPath(import.meta.url)){
  const d=JSON.parse(readFileSync(new URL('../checks/v5-behavioral-corpus.json',import.meta.url)));
  verifyCorpus(d);
- const ids=['stakeholders','plan','ethical','social','emergence','logic-positive','memory-unknown','pragmatic'];
- const cases=d.cases.filter(x=>ids.includes(x.id));
+ const cases=d.cases; // all 30 predefined cases; no false holdout claim
  const out=await runFactorial({cases});
  const dest=process.argv.find(x=>x.startsWith('--out='));
  if(dest)writeFileSync(dest.slice(6),JSON.stringify(out,null,2)+'\n');
