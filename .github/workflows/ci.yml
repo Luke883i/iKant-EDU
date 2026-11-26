@@ -65,6 +65,9 @@ jobs:
           node scripts/v5-v3-recovery.mjs > v5-source-status.json
           node scripts/v5-behavioral-eval.mjs --out=v5-behavioral-report.json
           node scripts/v5-causal-factorial.mjs --out=v5-factorial-report.json
+          node scripts/v5-crosswalk-audit.mjs > v5-crosswalk-status.json
+          node scripts/v5-review-ledger.mjs --behavior=v5-behavioral-report.json --template=v5-review-template.json > v5-review-status.json
+          node scripts/v5-causal-qualification.mjs --factorial=v5-factorial-report.json > v5-causal-qualification-status.json
       - name: Upload reproducible V5 reports (not independent approvals)
         uses: actions/upload-artifact@v4
         with:
@@ -73,6 +76,10 @@ jobs:
             v5-source-status.json
             v5-behavioral-report.json
             v5-factorial-report.json
+            v5-crosswalk-status.json
+            v5-review-status.json
+            v5-review-template.json
+            v5-causal-qualification-status.json
           if-no-files-found: error
       - run: npm run falsify
       - run: npm run atlas:check

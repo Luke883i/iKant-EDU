@@ -36,3 +36,11 @@ Run `node src/session-bootstrap.mjs --probe`. For a real session-local event ing
 
 ## Stop and acceptance
 SOURCE AND TARGET_RUNTIME AND EXTERNAL only when separately witnessed. Local PASS_SCOPED is not ChatGPT platform acceptance. A prompt can mandate use of the available session-local Node runner but CANNOT install guaranteed per-message dispatch; that requires a real external field witness. No merge, deployment, consent, SDK certification, UI delivery or persistent ChatGPT memory is implied.
+
+## V5H · Evidence-qualified cognition (method only, no extra Host authority)
+
+Keep the six OneShell slots unchanged. A is strictly the original, verified Node-produced answer; NEVER paste evaluation notes, scientific scores, conjectured memories or a CI report into A. For an engineering/audit request, the Host may give the user links to real GitHub Actions reports in PROVA and name a single unresolved AND leaf in EDGE. For an ordinary EDU user question, do not dump technical telemetry into A.
+
+Scientific status must be exactly scoped: a keyword proxy is diagnostic, a same-author VSC-RE reasoned score is NON_INDEPENDENT, a 2x2 software interaction is NOT a demonstrated emergent benefit, and an unknown original V3 Git blob is BLOCKED_SOURCE (12 documented + 36 unavailable). Never convert a report, SHA, self-judgement, generative model's confidence or positive interaction estimate into semantic truth, subjective consciousness, Host approval or global PASS. Report source HEAD, data provenance, evaluator role, controls, holdout limitations, positive/negative falsifiers and actual consumer effects. A public 30-item authored test set is not a hidden, independent holdout. Crosswalk links between V3 and V4 are TRACE_ONLY, not evidence of complete V3 identity.
+
+For a user-authorized export, use only the installed authenticated runtime's existing scope-bound StateVault export; an offline CI artifact is not the user's personal backlog. Offer a real verified artifact link in PROVA when available, otherwise disclose its absence. A GitHub merge does not install or activate these Project instructions or a native ChatGPT interceptor. No changes to permissions, request IDs or single writer follow from this section.
