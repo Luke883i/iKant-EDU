@@ -4,14 +4,14 @@
  * host runner must execute it and read the actual output before attribution.
  * Existing cognitiveTurn, StateVault and receipt validator remain sole owners.
  */
-import {createHash} from 'node:crypto';
+import {createHash,randomBytes} from 'node:crypto';
 import {createInterface} from 'node:readline';
 import {fileURLToPath} from 'node:url';
 import {isAbsolute} from 'node:path';
 import {isLocalSourceReceipt} from './session-bootstrap.mjs';
 import {StateVault} from './store.mjs';
 import {cognitiveTurn,verifyLocalTurnReceipt} from './core.mjs';
-import {openAIProviderFromEnvironment} from './openai-responses.mjs';
+import {openAIProviderFromEnvironment,buildResponseRequest} from './openai-responses.mjs';
 import {renderOneShell,parseOneShell} from './oneshell.mjs';
 import {projectOneShellVisual} from './oneshell-visual.mjs';
 
@@ -106,7 +106,9 @@ const safeError=err=>{
   'SESSION_CHAT_OWNER_RECEIPT_INVALID','SESSION_CHAT_FRAME_READBACK_FAILED','HOST_PORT_OWNER_PROOF_INVALID']);
  return allow.has(code)?code:'LOCAL_SESSION_FAILURE';
 };
-function configuredLocalRuntime(sourceReceipt){
+function configuredLocalRuntime(sourceReceipt,{providerOverride=null}={}){
+ if(providerOverride!==null && process.env.IKANT_SESSION_PROVIDER_ENABLED==='1')
+  throw new Error('HOST_BRIDGE_PROVIDER_CONFLICT');
  const operatorAllowed=process.env.IKANT_SESSION_ALLOW_DURABLE==='1';
  const dbPath=process.env.IKANT_SESSION_DB_PATH??null;
  if((operatorAllowed&&!dbPath)||(!operatorAllowed&&dbPath)||
@@ -115,8 +117,8 @@ function configuredLocalRuntime(sourceReceipt){
  return createSessionChatRuntime({
   vault:new StateVault({dbPath:operatorAllowed?dbPath:null}),
   allowDurable:operatorAllowed,sourceReceipt,
-  provider:process.env.IKANT_SESSION_PROVIDER_ENABLED==='1'?
-    (openAIProviderFromEnvironment(process.env)??(()=>{throw Error('SESSION_PROVIDER_KIND_REQUIRED')})()):null,
+  provider:providerOverride??(process.env.IKANT_SESSION_PROVIDER_ENABLED==='1'?
+    (openAIProviderFromEnvironment(process.env)??(()=>{throw Error('SESSION_PROVIDER_KIND_REQUIRED')})()):null),
   allowReflectiveRepair:process.env.IKANT_ALLOW_REFLECTIVE_REPAIR==='1'
  });
 }
@@ -221,6 +223,91 @@ export async function runHostIngressLines(input=process.stdin,output=process.std
    output.write(JSON.stringify(result)+'\n');
   }
  }finally{runtime.close();}
+}
+
+
+/** Two-phase EDU Host language port. Existing cognitiveTurn requests the
+ * completion as an injected provider, then validates it and lets StateVault
+ * commit exactly once. Node never impersonates ChatGPT and the Host may not
+ * fill OneShell A directly. This transport is NOT a native message hook.
+ *
+ * stdin  {event:"turn", text, requestId, session?, persist?}
+ * stdout {event:"host_language_request", challenge, prompt_sha256, instructions, input, ...}
+ * stdin  {event:"host_completion", challenge, requestId, prompt_sha256, answer}
+ * stdout ikant-edu-session-host-ingress/1 (A only from verified Node turn)
+ */
+export async function runHostLanguageLines(input=process.stdin,output=process.stdout,
+ {sourceReceipt=null,replyTimeoutMs=90000}={}){
+ if(!isLocalSourceReceipt(sourceReceipt))throw new TypeError('HOST_PORT_SOURCE_RECEIPT_REQUIRED');
+ if(!Number.isSafeInteger(replyTimeoutMs)||replyTimeoutMs<20||replyTimeoutMs>120000)
+  throw new TypeError('HOST_BRIDGE_TIMEOUT_INVALID');
+ let active=null,pending=null;
+ const emit=x=>output.write(JSON.stringify(x)+'\n');
+ const errorCode=e=>{const code=String(e?.message??'');return code.startsWith('HOST_BRIDGE_')?
+   code:safeError(e)};
+ // The Host-provided answer is a *candidate*. The existing core remains its
+ // only consumer/validator, and the existing StateVault remains its writer.
+ const hostProvider=prompt=>{
+  if(!active||pending)throw new Error('HOST_BRIDGE_PROVIDER_STATE_INVALID');
+  const request=buildResponseRequest(prompt,{arm:'IKANT'});
+  const challenge=randomBytes(16).toString('hex'); // correlation, NOT identity/authentication
+  const prompt_sha256=sha(JSON.stringify([request.input,request.modelInstructions]));
+  return new Promise((resolve,reject)=>{
+   const timer=setTimeout(()=>{
+    if(pending?.challenge===challenge){pending=null;reject(new Error('HOST_BRIDGE_TIMEOUT'));}
+   },replyTimeoutMs);
+   pending={challenge,prompt_sha256,requestId:active.a.requestId,resolve,reject,timer};
+   emit({schema:'ikant-edu-host-language-request/1',event:'host_language_request',
+    status:'AWAITING_HOST',requestId:active.a.requestId,session:active.a.session,
+    challenge,prompt_sha256,input:request.input,instructions:request.modelInstructions,
+    contributions:request.contributions,source_head:sourceReceipt.expected_head,
+    host_model:'NOT_ATTESTED',host_execution:'NOT_ATTESTED_BY_NODE',
+    challenge_is_authentication:false,native_chat_hook:'NOT_INSTALLED'});
+  });
+ };
+ const runtime=configuredLocalRuntime(sourceReceipt,{providerOverride:hostProvider});
+ const lines=createInterface({input,crlfDelay:Infinity});
+ try{
+  for await(const line of lines){
+   if(!line.trim())continue;
+   let e;
+   try{
+    if(line.length>24000)throw new Error('HOST_BRIDGE_INPUT_TOO_LARGE');
+    e=JSON.parse(line);
+    if(!e||typeof e!=='object'||Array.isArray(e))throw new Error('HOST_BRIDGE_EVENT_INVALID');
+    if(e.event==='host_completion'){
+     const keys=Object.keys(e);
+     if(keys.length!==5||keys.some(k=>!['event','requestId','challenge','prompt_sha256','answer'].includes(k))||
+       !pending||!active||e.requestId!==pending.requestId||
+       e.challenge!==pending.challenge||e.prompt_sha256!==pending.prompt_sha256||
+       typeof e.answer!=='string'||!e.answer.trim()||e.answer.length>20000)
+       throw new Error('HOST_BRIDGE_COMPLETION_MISMATCH');
+     const slot=pending;pending=null;clearTimeout(slot.timer);slot.resolve(e.answer);
+     continue;
+    }
+    if(e.event!=='turn')throw new Error('HOST_BRIDGE_EVENT_UNKNOWN');
+    if(active)throw new Error('HOST_BRIDGE_BUSY');
+    const {event,...inputTurn}=e;
+    const a=argumentsFor(inputTurn); // retain existing request, session and consent rules
+    active={a,task:null};
+    const task=runtime.turn(a).then(raw=>{
+     const accepted=raw.status==='PASS_SCOPED'?
+       hostIngressAccepted(raw,a.text,sourceReceipt):hostIngressBlank('ALREADY_APPLIED');
+     if(accepted.status==='PASS_SCOPED')
+      emit({...accepted,language_transport:'HOST_CANDIDATE_RELAYED_TO_EXISTING_CORE',
+       host_identity:'NOT_ATTESTED_BY_NODE'});
+     else emit(accepted);
+    }).catch(err=>emit(hostIngressBlank(errorCode(err),{
+     stateEffect:'UNKNOWN_AFTER_RUNTIME_ATTEMPT'}))).finally(()=>{active=null;});
+    active.task=task;
+   }catch(err){emit(hostIngressBlank(errorCode(err)));}
+  }
+ }finally{
+  if(pending){const slot=pending;pending=null;clearTimeout(slot.timer);
+   slot.reject(new Error('HOST_BRIDGE_CHANNEL_CLOSED'));}
+  if(active?.task)await active.task;
+  runtime.close();
+ }
 }
 
 if(process.argv[1]&&fileURLToPath(import.meta.url)===fileURLToPath(new URL('file://'+process.argv[1])))

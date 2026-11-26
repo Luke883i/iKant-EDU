@@ -1,0 +1,170 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {spawn,execFileSync} from 'node:child_process';
+import {createHash} from 'node:crypto';
+import {readFileSync,writeFileSync,mkdtempSync,rmSync} from 'node:fs';
+import {join} from 'node:path';
+import {tmpdir} from 'node:os';
+import {fileURLToPath} from 'node:url';
+import {SOURCE_FILES} from '../src/session-bootstrap.mjs';
+import {runHostLanguageLines} from '../src/session-chat.mjs';
+import {PassThrough} from 'node:stream';
+import {createInterface} from 'node:readline';
+import {once} from 'node:events';
+import {cognitiveTurn} from '../src/core.mjs';
+import {buildResponseRequest} from '../src/openai-responses.mjs';
+
+const gitHead=()=>{try{return execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8',stdio:['ignore','pipe','ignore']}).trim()}catch{return 'a'.repeat(40)}};
+const ROOT=fileURLToPath(new URL('../',import.meta.url));
+const realGit=()=>{try{return !!execFileSync('git',['rev-parse','--git-dir'],{stdio:['ignore','pipe','ignore']})}catch{return false}};
+const blobSha=bytes=>createHash('sha1').update('blob '+bytes.length+'\0').update(bytes).digest('hex');
+const sha=t=>createHash('sha256').update(t).digest('hex');
+function openBridge(args=null){
+ let temporary=null;
+ if(args===null){
+  args=['--host-language',gitHead()];
+  if(!realGit()){
+   temporary=mkdtempSync(join(tmpdir(),'ikant-edu-host-source-lock-'));
+   const lock={schema:'ikant-session-source-lock/1',repository:'Luke883i/iKant-EDU',head:gitHead(),
+    blobs:SOURCE_FILES.map(path=>({path,sha:blobSha(readFileSync(join(ROOT,path)))}))};
+   const name=join(temporary,'source-lock.json');writeFileSync(name,JSON.stringify(lock));args.push(name);
+  }
+ }
+ const child=spawn(process.execPath,['src/session-bootstrap.mjs',...args],{
+  cwd:new URL('../',import.meta.url),stdio:['pipe','pipe','pipe'],
+  env:{...process.env,IKANT_SESSION_PROVIDER_ENABLED:'',IKANT_PROVIDER_KIND:'',OPENAI_API_KEY:'',IKANT_SESSION_ALLOW_DURABLE:'',IKANT_SESSION_DB_PATH:''}
+ });
+ const queue=[],readers=[],errors=[];
+ createInterface({input:child.stdout}).on('line',line=>{
+  try{const row=JSON.parse(line); if(readers.length)readers.shift()(row);else queue.push(row);}
+  catch(e){errors.push(e.message);}
+ });
+ let stderr='';child.stderr.on('data',b=>stderr+=b.toString());
+ const receive=async()=>{
+  if(queue.length)return queue.shift();
+  return await new Promise((resolve,reject)=>{
+   const timer=setTimeout(()=>reject(new Error('HOST_BRIDGE_TEST_TIMEOUT '+stderr)),8000);
+   readers.push(row=>{clearTimeout(timer);resolve(row)});
+  });
+ };
+ const send=x=>child.stdin.write(JSON.stringify(x)+'\n');
+ const close=async()=>{child.stdin.end();if(child.exitCode===null)await once(child,'close');
+  if(temporary)rmSync(temporary,{recursive:true,force:true});return {exit:child.exitCode,stderr,errors};};
+ return {receive,send,close,child};
+}
+function assertBlank(row,reason){
+ assert.equal(row.schema,'ikant-edu-session-host-ingress/1');
+ assert.equal(row.status,'NO_VERIFIED_OWNER_ANSWER');
+ assert.equal(row.oneshell.slots.A,'');
+ assert.equal(row.visual.slots.A,'');
+ if(reason)assert.equal(row.owner_status,reason);
+}
+function assertOwner(row,answer,turn){
+ assert.equal(row.status,'PASS_SCOPED');
+ assert.equal(row.origin,'SESSION_CHAT_LOCAL_NODE');
+ assert.equal(row.oneshell.slots.A,answer);
+ assert.equal(row.visual.slots.A,answer);
+ assert.equal(row.owner_receipt.answer_sha256,sha(answer));
+ assert.equal(row.owner_receipt.turn,turn);
+ assert.equal(row.owner_receipt.provider_invoked,true);
+ assert.equal(row.native_chat_delivery,'NOT_ATTESTED');
+ assert.equal(row.host_identity,'NOT_ATTESTED_BY_NODE');
+}
+test('EDU P0: source-verified Host linguistic relay, first answer and two-turn continuity in ONE Node process',{timeout:25000},async()=>{
+ const port=openBridge();
+ try{
+  const source=await port.receive();
+  assert.equal(source.schema,'ikant-session-bootstrap-receipt/1');
+  assert.equal(source.expected_head,gitHead());
+  const request={event:'turn',text:'ciao iKant. descrivi te stesso',requestId:'edu-bridge-1',session:'edu-a'};
+  port.send(request);
+  const prepared=await port.receive();
+  assert.equal(prepared.event,'host_language_request');
+  assert.equal(prepared.schema,'ikant-edu-host-language-request/1');
+  assert.equal(prepared.input,request.text);
+  assert.match(prepared.instructions,/Answer the user request directly/);
+  assert.equal(prepared.host_model,'NOT_ATTESTED');
+  assert.equal(prepared.native_chat_hook,'NOT_INSTALLED');
+  const answer='Sono iKant, un sistema software educativo che coordina facoltà cognitive tramite un core Node. Non posso attestare coscienza o memoria esterna.';
+  port.send({event:'host_completion',requestId:request.requestId,challenge:prepared.challenge,prompt_sha256:prepared.prompt_sha256,answer});
+  assertOwner(await port.receive(),answer,1);
+  const next={event:'turn',text:'Pianifica un percorso di ricerca in 12 mesi con checkpoint.',requestId:'edu-bridge-2',session:'edu-a'};
+  port.send(next);
+  const second=await port.receive();
+  assert.equal(second.event,'host_language_request');
+  assert.equal(second.session,next.session);
+  assert.ok(second.contributions.includes('PLANNING'),'Actual core planning did not reach Host');
+  assert.match(second.instructions,/PLANNING: give executable milestones/);
+  assert.ok(second.challenge!==prepared.challenge);
+  const answer2='Organizza il percorso in tre tappe: definizione del perimetro, pilota con evidenze, revisione finale; chiedi approvazione ai checkpoint.';
+  port.send({event:'host_completion',requestId:next.requestId,challenge:second.challenge,prompt_sha256:second.prompt_sha256,answer:answer2});
+  assertOwner(await port.receive(),answer2,2);
+ }finally{const close=await port.close();assert.equal(close.exit,0,close.stderr);}
+});
+
+test('EDU P0 negative: forged completion and concurrent turn do not alter A or steal the pending request',{timeout:25000},async()=>{
+ const port=openBridge();
+ try{
+  await port.receive();
+  const event={event:'turn',text:'Descrivi i tuoi limiti.',requestId:'edu-neg-1',session:'edu-neg'};
+  port.send(event);
+  const need=await port.receive();
+  assert.equal(need.event,'host_language_request');
+  port.send({event:'host_completion',requestId:event.requestId,challenge:'f'.repeat(32),prompt_sha256:need.prompt_sha256,answer:'FORGED'});
+  assertBlank(await port.receive(),'HOST_BRIDGE_COMPLETION_MISMATCH');
+  port.send({...event,requestId:'edu-neg-2'});
+  assertBlank(await port.receive(),'HOST_BRIDGE_BUSY');
+  port.send({event:'host_completion',requestId:event.requestId,challenge:need.challenge,prompt_sha256:need.prompt_sha256,
+    answer:'HOST_INJECT',oneshell:{slots:{A:'HOST_INJECT'}}});
+  assertBlank(await port.receive(),'HOST_BRIDGE_COMPLETION_MISMATCH');
+  const good='Non sono un umano: la mia risposta è generata attraverso un provider mediato da un runtime Node.';
+  port.send({event:'host_completion',requestId:event.requestId,challenge:need.challenge,prompt_sha256:need.prompt_sha256,answer:good});
+  assertOwner(await port.receive(),good,1);
+  port.send(event);
+  assertBlank(await port.receive(),'ALREADY_APPLIED');
+ }finally{const close=await port.close();assert.equal(close.exit,0,close.stderr);}
+});
+
+test('EDU P0 negative: missing Host answer closes with blank A and no fabricated owner success',{timeout:25000},async()=>{
+ const port=openBridge();
+ await port.receive();
+ port.send({event:'turn',text:'Descrivi te stesso.',requestId:'host-eof-1',session:'eof'});
+ const pending=await port.receive();
+ assert.equal(pending.event,'host_language_request');
+ const closePromise=port.close();
+ const blank=await port.receive();
+ assertBlank(blank,'HOST_BRIDGE_CHANNEL_CLOSED');
+ const closed=await closePromise;assert.equal(closed.exit,0,closed.stderr);
+});
+
+test('EDU P0 negative: unverified HEAD never starts Host language model ingress',{timeout:25000},async()=>{
+ const port=openBridge(['--host-language','f'.repeat(40)]);
+ const closed=await port.close();
+ assert.notEqual(closed.exit,0);
+ assert.match(closed.stderr,/BOOTSTRAP_BLOCKED:/);
+});
+
+test('EDU P0: actual core schema propagates planning; ablation suppresses planning instructions',async()=>{
+ const prompts=[];
+ const provider=async x=>{prompts.push(x);return 'Piano di verifica: perimetro, pilota, revisione. Nessuna azione automatica.';};
+ const text='Pianifica un percorso in 12 mesi con checkpoint di verifica.';
+ await cognitiveTurn({text,principal:'bridge-schema',session:'full',provider});
+ await cognitiveTurn({text,principal:'bridge-schema',session:'ablated',provider,ablateFaculties:{planning:true}});
+ assert.equal(prompts.length,2);
+ assert.equal(prompts[0].cognitive_faculties.long_horizon,true);
+ assert.equal(prompts[0].mode,'LONG_HORIZON_PLAN');
+ assert.equal(prompts[1].cognitive_faculties.long_horizon,false);
+ assert.notEqual(prompts[1].mode,'LONG_HORIZON_PLAN');
+ const full=buildResponseRequest(prompts[0]);
+ const ablated=buildResponseRequest(prompts[1]);
+ assert.ok(full.contributions.includes('PLANNING'));
+ assert.ok(!ablated.contributions.includes('PLANNING'));
+ assert.match(full.modelInstructions,/PLANNING: give executable milestones/);
+ assert.doesNotMatch(ablated.modelInstructions,/PLANNING: give executable milestones/);
+ assert.equal(full.input,ablated.input);
+});
+
+test('EDU P0 negative: caller-pasted bootstrap receipt cannot authorize Host linguistic route',async()=>{
+ const forged={schema:'ikant-session-bootstrap-receipt/1',status:'PASS_SCOPED',expected_head:'a'.repeat(40),source_kind:'LOCAL_GIT_TREE_AND_BLOBS_REOPENED'};
+ await assert.rejects(runHostLanguageLines(new PassThrough(),new PassThrough(),{sourceReceipt:forged}),/HOST_PORT_SOURCE_RECEIPT_REQUIRED/);
+});

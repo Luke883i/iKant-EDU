@@ -96,7 +96,7 @@ export async function runBootstrap(argv=process.argv.slice(2),{output=process.st
  if(action==='--probe'){
   output.write(JSON.stringify(probeHostCapabilities({directory}))+'\n');return;
  }
- if(!['--run','--host-ingress'].includes(action)||!HEX.test(head)||argv.length>3)fail('BOOTSTRAP_USAGE');
+ if(!['--run','--host-ingress','--host-language'].includes(action)||!HEX.test(head)||argv.length>3)fail('BOOTSTRAP_USAGE');
  if(!probeHostCapabilities({directory}).node_compatible)fail('BOOTSTRAP_NODE_TOO_OLD');
  let lock=null;
  if(manifestPath){
@@ -108,8 +108,9 @@ export async function runBootstrap(argv=process.argv.slice(2),{output=process.st
  const receipt=verifyLocalSource({directory,expectedHead:head,sourceLock:lock});
  // Only after the complete source readback may the local cognitive runner start.
  output.write(JSON.stringify(receipt)+'\n');
- const {runLocalSessionLines,runHostIngressLines}=await import('./session-chat.mjs');
- if(action==='--host-ingress')await runHostIngressLines(input,output,{sourceReceipt:receipt});
+ const {runLocalSessionLines,runHostIngressLines,runHostLanguageLines}=await import('./session-chat.mjs');
+ if(action==='--host-language')await runHostLanguageLines(input,output,{sourceReceipt:receipt});
+ else if(action==='--host-ingress')await runHostIngressLines(input,output,{sourceReceipt:receipt});
  else await runLocalSessionLines(input,output,{sourceReceipt:receipt});
 }
 if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url))
