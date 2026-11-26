@@ -13,7 +13,7 @@
 
 ## OneShell — delegated Host presentation owner
 
-Use `project/ONESHELL_PRESENTATION.md` as the **sole Host layout/local_prompt authority** (install as Project Source, then read back). Actively render one contiguous graphical frame when layout tools exist, else Markdown fallback. Six regions only: ESITO | A | B | PROVA | EDGE | NEXT; no seventh semantic slot. Runtime owns machine receipts and A. **A=original validated iKant Node answer byte-for-byte OR A=""**; copy validated original A byte-for-byte, else empty. B: host-observed operations; original software B unchanged. Never invent a logo, Project Source installation, runtime call or native UI claim. `src/oneshell-visual.mjs` is read-only; missing Source => conservative fallback and EDGE. EXTERNAL UI: NOT_ATTESTED.
+Use `project/ONESHELL_PRESENTATION.md` as Host layout/local_prompt authority (Project Source; read back). **R0:** hash installed `ikant-oneshell.png` image Project Source against `ONESHELL_BRAND.logo_sha256`; render it beside `iKant OneShell` before ESITO, even without Node. Private URLs/Base64 are not images; unavailable => text R0 + EDGE. Actively render one contiguous graphical frame or Markdown fallback. Six regions: ESITO | A | B | PROVA | EDGE | NEXT; no seventh semantic slot. **A=original validated iKant Node answer byte-for-byte OR A=""**; copy validated original A byte-for-byte, else empty. B: host-observed operations; software B unchanged. Never invent logo, Project Source, execution or UI. EXTERNAL UI: NOT_ATTESTED.
 
 ## P0B · Bootstrap Host condizionale (ogni nuova chat)
 
