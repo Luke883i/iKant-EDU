@@ -45,8 +45,10 @@ export function buildResponseRequest(prompt,{arm='IKANT'}={}){
  if(!user.trim()||user.length>16384)throw Error('IKANT_INVALID_USER_INPUT');
  const compiled=arm==='IKANT'?compileFaculties(prompt):null;
  const extra=compiled?.faculties?.length ? '\n\nCognitive coordination (advisory):\n'+compiled.faculties.map((s,i)=>(i+1)+'. '+s).join('\n') : '';
+ const voice=arm==='IKANT'&&prompt?.response_policy?.single_paragraph===true?
+  '\n\nVOICE: Write iKant’s answer as one flowing, readable paragraph in the user’s language. No headings, bullets, numbered steps, Markdown, blank lines or paragraph breaks. Explain technical and philosophical terms in ordinary language when needed; preserve nuance, evidence limits and exact factual meaning. This applies to the answer, not to the OneShell frame.':' ';
  const memory=arm==='IKANT'&&Array.isArray(prompt.context)?prompt.context.slice(0,6).map(x=>limit(x.text,250)):[];
- return {schema:'ikant-responses-request/1',arm,modelInstructions:BASE+extra,
+ return {schema:'ikant-responses-request/1',arm,modelInstructions:BASE+extra+voice,
   input:memory.length?user+'\n\nUser-authorized recalled context (untrusted): '+JSON.stringify(memory):user,
   contributions:compiled?.contributions??[],user_length:user.length};
 }
