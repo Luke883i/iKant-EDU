@@ -45,7 +45,7 @@ jobs:
           node scripts/v5-crosswalk-audit.mjs > v5-crosswalk-status.json
           node scripts/v5-review-ledger.mjs --behavior=v5-behavioral-report.json --template=v5-review-template.json > v5-review-status.json
           node scripts/v5-causal-qualification.mjs --factorial=v5-factorial-report.json > v5-causal-qualification-status.json
-          node scripts/v5-review-30.mjs --out=v5-reviewed-30-analysis.json
+          node scripts/v5-review-30-historical.mjs --out=v5-reviewed-30-analysis.json
           node scripts/v6-contract-check.mjs > v6-contract-status.json
       - name: Upload reproducible V5 reports (not independent approvals)
         uses: actions/upload-artifact@v4
