@@ -82,6 +82,7 @@ function verticalMarkdown(slots,route,header){
 }
 export const HOST_VISUAL_RENDER_PLAN=Object.freeze({
  schema:'ikant-edu-host-layout-plan/1',authority:0,
+ presentation_owner_path:'project/ONESHELL_PRESENTATION.md',
  renderer:'REAL_HOST_LAYOUT_IF_AVAILABLE_ELSE_MARKDOWN',
  enclosure:'SINGLE_CONTIGUOUS_SIX_SLOT_FRAME',separate_slot_cards:false,
  stack_axis:'VERTICAL',columns:1,side_by_side:false,

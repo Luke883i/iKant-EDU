@@ -136,6 +136,8 @@ and installed prompt equivalence require independently observed field tests.
 See [PR3 session-chat contract](contracts/pr3-session-chat-oneshell-dod.json).
 
 
+**OneShell presentation owner:** [`project/ONESHELL_PRESENTATION.md`](project/ONESHELL_PRESENTATION.md) is the single Host-facing graphical storyboard (typography, six-slot labels, ≤20-word Host summaries, local prompts, fallback). Install it **separately once** in ChatGPT **Project Sources**, while [`project/PROMPT.md`](project/PROMPT.md) remains the only **Project instructions**. The repository alone cannot install either in ChatGPT. `src/oneshell.mjs` continues to own A and receipts; `src/oneshell-visual.mjs` remains the read-only runtime projection. Missing Project Source: conservative Markdown, and UX field verification remains BLOCKED_EXTERNAL. Selection evidence: [`checks/oneshell-alternatives-100.json`](checks/oneshell-alternatives-100.json) (100 static policies, not user studies).
+
 ## OneShell in ChatGPT: who actually answered?
 
 **Host ChatGPT is the visible chat speaker.** A pasted Project prompt does not run

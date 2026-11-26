@@ -62,6 +62,10 @@ With no available artifact, runner, verified bytes or accepted source provenance
 
 Rollback: close/revert PR4 (or this slice); installed Project instructions and user uploads are separate surfaces. Do not change `main` or installed Project instructions without separate authorization.
 
+## OneShell Host presentation owner — once per Project setup
+
+Install [`project/ONESHELL_PRESENTATION.md`](ONESHELL_PRESENTATION.md) as a **ChatGPT Project Source** and the distinct [`project/PROMPT.md`](PROMPT.md) as the **Project instructions**; verify the installed bytes and test a no-run/valid-run display. This is a **one-time Project setup**, not a second file per EDU turn. The actual session ZIP still contains only the verified runtime and branding files; it does **not** make this Markdown automatically available as a Project Source. If the source is unavailable, use the six-region Markdown fallback with A empty absent Node proof. Layout and local_prompt rules belong only to this file; the Node core and OneShell receipt owner are unchanged.
+
 ## Verified OneShell header (no additional upload)
 
 The one ZIP includes the user-provided iKant emblem, optimized for a small header without changing its drawing. `src/oneshell-visual.mjs#ONESHELL_BRAND` owns the title `iKant OneShell`, image path, SHA-256, dimensions and accessible alt text. The Host should render `[verified logo] - iKant OneShell` ABOVE ESITO, inside the same OneShell enclosure, **not** as a seventh semantic slot. Since the source emblem is nearly black, display it on a light solid patch for reliable contrast on dark-mode screens. The Host may render an actual image only after the ZIP/source lock and asset bytes have been verified and those bytes are available to its renderer; otherwise the header remains `iKant OneShell` in text and PROVA/EDGE disclose the unavailable logo. Never replace the logo with an invented image, embed arbitrary user-supplied HTML, or claim native ChatGPT graphic delivery from the repository alone. The `handoff_brand` entry is read-only and verified by the same one-ZIP pre-extraction gate; no second writer, owner, or upload.
