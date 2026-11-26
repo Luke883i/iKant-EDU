@@ -121,10 +121,23 @@ export function understandIntent(text,previousLanguage) {
   // "come mi chiamo" is an episodic question even though it contains "come".
   const actualRecall=/^(?:\s*(?:iKant[,!:]?\s*)?)(?:ti\s+ricord\w*|ricord\w*|puoi\s+ricordar\w*|cosa\s+ti\s+ricord\w*|do\s+you\s+remember|do\s+you\s+recall|can\s+you\s+remember|remember\s+(?:what|the)|recall\s+(?:the|my)|come\s+mi\s+chiamo|what\s+is\s+my\s+name)\b/iu.test(t);
   const explanatoryMemory=/\b(?:come\s+funzion\w*\s+la\s+memori\w*|how\s+memory\s+works|how\s+does\s+memory\s+work|come\s+costruisc\w*\s+(?:la\s+)?(?:propria\s+)?identit\w*|spieg\w*\s+(?:la\s+)?memori\w*|explain\s+(?:how\s+)?memory|differenz\w*\s+tra\s+memori\w*|memori\w*\s+(?:del|di)\s+software)\b/iu.test(t);
+  // R12: reported or quoted imperatives are data, not the user's speech act.
+  // The user-owned question still determines the route; this is a bounded
+  // heuristic and must not be promoted to universal semantic understanding.
+  const intentText=t.normalize('NFKC')
+    .replace(/\u201c[^\u201d]*\u201d|\u00ab[^\u00bb]*\u00bb|\x22[^\x22]*\x22/gu,' ')
+    .replace(/(^|[\s([{])\x27[^\x27\n]+\x27(?=$|[\s)\]}.,;!?])/gu,'$1 ');
+  // The explicit initial user speech act outranks incidental topic words
+  // (including discussions ABOUT evidence), without granting permission.
+  const explicitAct=/^\s*(?:ikant[,!:]?\s*)?(spiega|explain|verifica|verify|pianifica|plan|devo decidere)\b/i.exec(intentText)?.[1]?.toLowerCase();
+  const explicitKind=explicitAct==='spiega'||explicitAct==='explain'?'EXPLAIN':
+    explicitAct==='verifica'||explicitAct==='verify'?'VERIFY':
+    explicitAct==='pianifica'||explicitAct==='plan'?'PLAN':
+    explicitAct==='devo decidere'?'DECIDE':null;
   let kind = actualRecall&&!explanatoryMemory?'RECALL':
-    /\b(decid|scegli|conviene|rischi|should|choose|decision|alternativ)/i.test(t) ? 'DECIDE' :
-    /\b(verific|evidenz|font[ei]|prove|source|check|verify|fact)/i.test(t) ? 'VERIFY' :
-    /\b(pianific|passi|organizz|plan|steps)/i.test(t)?'PLAN':'EXPLAIN';
+    explicitKind??(/\b(decid\w*|scegli\w*|conviene\b|rischi\b|should\b|choose\b|decision\w*|alternativ\w*)/i.test(intentText) ? 'DECIDE' :
+    /\b(verific\w*|evidenz\w*|font[ei]\b|prove\b|source\b|check\b|verify\b|fact\b)/i.test(intentText) ? 'VERIFY' :
+    /\b(pianific\w*|passi\b|organizz\w*|plan\b|steps\b)/i.test(intentText)?'PLAN':'EXPLAIN');
   return { original:t, kind, language:l, subject_scope:subject.scope, subject_method:subject.method, horizon:{requested:'ANSWER', material_action:'NOT_AUTHORIZED', interpreted_intent_is_consent:false}, interpretation:`Possible ${kind.toLowerCase()} intent`, epistemic_status:'HYPOTHESIS_NOT_HUMAN_APPROVAL' };
 }
 export function appraiseInteraction(text,psyche) {
