@@ -22,7 +22,7 @@ function verifyProjectLogoContract({prompt,owner,guide,bytes}){
  assert.equal(bytes.readUInt32BE(16),192);
  assert.equal(bytes.readUInt32BE(20),190);
  for(const value of ['project/ONESHELL_PRESENTATION.md','R0','ikant-oneshell.png',
-   'Project image Source','ONESHELL_BRAND.logo_sha256','even without Node',
+   'image Project Source','ONESHELL_BRAND.logo_sha256','even without Node',
    'render it beside','before ESITO','host-observed operations',
    'copy validated original A byte-for-byte','no seventh semantic slot'])
   assert.ok(prompt.includes(value),'Missing Host reference: '+value);
@@ -69,7 +69,7 @@ test('R0 falsification: source drift, phantom image, missing Host rule and false
   {...initial,bytes:Buffer.from(initial.bytes)},
   {...initial,prompt:initial.prompt.replace('even without Node','only after Node')},
   {...initial,prompt:initial.prompt.replace('render it beside','mention it beside')},
-  {...initial,prompt:initial.prompt.replace('Project image Source','GitHub filename')},
+  {...initial,prompt:initial.prompt.replace('image Project Source','GitHub filename')},
   {...initial,owner:initial.owner.replace('including '+tick+'HOST_METHOD_ONLY'+tick,'only after a successful Node call')},
   {...initial,owner:initial.owner.replace('real Host image-capable visual element','repository-relative Markdown path')},
   {...initial,owner:initial.owner.replace(expected,'0'.repeat(64))},
