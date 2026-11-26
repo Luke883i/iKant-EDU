@@ -103,6 +103,8 @@ migration or state recovery is required. A receipt digest is not a signature.
 
 **Canonical OneShell identity:** [logo](assets/branding/ikant-oneshell.png) · **iKant OneShell**. One verified emblem, embedded in the existing one-ZIP handoff. The Host renders the logo and exact title ABOVE ESITO, then six vertically stacked regions; if image bytes are inaccessible or invalid, use title-only and disclose the gap. The original iKant A, machine B and native UI attestation are unchanged.
 
+The [OneShell voice and interdisciplinary presentation contract](docs/PR15_ONESHELL_VOICE_V2.md) keeps the original response in one continuous paragraph and supplies only verified canonical image bytes; visual delivery in ChatGPT remains external. 
+
 **Current session-chat A ownership:** [design/DoDs](docs/SESSION_CHAT_A_OWNER.md). A is original iKant Node output or exactly blank; the Host never authors A. MCP is a separate surface.
 
 **Host-selected EDU ingress (PR #5 candidate):** once a verified local Node image is available, `node src/session-bootstrap.mjs --host-ingress <HEAD> <ABSOLUTE_SOURCE_LOCK>` dispatches every JSONL event actually received. The Host chooses how to materialize and keep this local port alive; this does **not** install a ChatGPT native per-message event hook. See [source/target/external DoDs](contracts/session-chat-a-owner-dod.json).
