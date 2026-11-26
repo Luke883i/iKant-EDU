@@ -1,3 +1,4 @@
+export {buildCognitiveBacklog,renderCognitiveBacklog,createCognitiveBacklogFile} from './cognitive-backlog.mjs';
 /**
  * Session-chat local runner (JSON lines). Distinct from MCP.
  * A Project prompt NEVER starts this process. A separately authorized

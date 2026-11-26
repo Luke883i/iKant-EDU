@@ -1,0 +1,192 @@
+/** Read-only cognitive backlog projection, rendered only after authorized telemetry.
+ * The caller, not iKant, owns publication; the only write is the explicitly
+ * requested private HTML artifact, never StateVault or the OneShell voice.
+ */
+import {createHash} from 'node:crypto';
+import {readFileSync,writeFileSync} from 'node:fs';
+import {resolve,dirname,join} from 'node:path';
+import {fileURLToPath} from 'node:url';
+const sha=b=>createHash('sha256').update(b).digest('hex');
+const gitBlob=b=>createHash('sha1').update('blob '+b.length+'\0').update(b).digest('hex');
+const HEX=/^[0-9a-f]{64}$/;
+const HEAD=/^[0-9a-f]{40}$/;
+const TRACE=['integration_sha256','reflection_sha256','central_coherence_sha256','self_regulation_sha256','feedback_binding_sha256','response_observation_sha256','state_sha256'];
+// These precise source coordinates were checked against the user's authentic
+// b267 source ZIP. Fail closed if any owner changes, rather than retaining
+// a plausible-looking but obsolete code link or inventing an execution trace.
+const CODE_PINS=Object.freeze({
+ 'src/core.mjs':'f9335338ec9acf1223f7709b6e252771e4cd7302',
+ 'src/faculties.mjs':'053ae91ff40a344292fa84f72ff174b7ccf40da6',
+ 'src/openai-responses.mjs':'8b6b580f760c5fbb39cb13cb71802a6b48416c12',
+ 'src/store.mjs':'2618db5f33bdbb2b53dd01144b07470a437e7bde',
+ 'src/oneshell.mjs':'af29827bf926b00a22f10e97d42f346b30ad60d7'
+});
+const codeLocation={
+ concetti:'src/faculties.mjs:106 semanticConcepts → src/core.mjs:289 integrateCognitiveFrame',
+ riesame:'src/faculties.mjs:51 deriveReflectiveFrame → src/faculties.mjs:89 observeReflectiveAnswer',
+ criteri:'src/core.mjs:525 evaluateCentralCoherence → src/core.mjs:1130 deriveSelfRegulation',
+ riscontri:'src/core.mjs:750 cognitiveTurn → src/faculties.mjs:89 observeReflectiveAnswer',
+ stato:'src/store.mjs:24 StateVault → src/store.mjs:81 commit',
+ voce:'src/core.mjs:750 cognitiveTurn → src/core.mjs:886 verifyLocalTurnReceipt'
+};
+const fail=x=>{throw new Error('COGNITIVE_BACKLOG_'+x)};
+function qualifySources(root){
+ for(const [name,pin] of Object.entries(CODE_PINS)){
+  const bytes=readFileSync(join(dirname(fileURLToPath(import.meta.url)),'..',name));
+  if(gitBlob(bytes)!==pin)fail('SOURCE_COORDINATE_DRIFT:'+name);
+ }
+ return Object.freeze({kind:'LOCAL_SOURCE_BLOBS_PINNED_NOT_GITHUB_SIGNATURE',paths:Object.keys(CODE_PINS).length});
+}
+function validateOne(document,head){
+ const x=document?.owner_output,h=document?.host_language_request,r=x?.owner_receipt,v=x?.visual,o=x?.oneshell;
+ if(!x||!h||!r||!o||!v||x.schema!=='ikant-edu-session-host-ingress/1'||
+  x.status!=='PASS_SCOPED'||x.owner_status!=='PASS_SCOPED'||x.new_turn!==true||
+  x.origin!=='SESSION_CHAT_LOCAL_NODE'||x.source_git_head!==head||
+  h.source_head!==head||h.status!=='AWAITING_HOST'||h.event!=='host_language_request'||
+  r.evidence_class!=='LOCAL_SOFTWARE_SELF_RECEIPT'||
+  o.origin!=='SESSION_CHAT_LOCAL_NODE'||o.receipt_class!=='LOCAL_SOFTWARE_SELF_RECEIPT'||
+  v.route!=='SESSION_CHAT_LOCAL_NODE'||!['VERIFIED','UNVERIFIED'].includes(v.header?.logo_status)||
+  x.native_chat_delivery!=='NOT_ATTESTED'||r.native_chat_delivery!=='NOT_ATTESTED'||
+  r.external_truth!=='NOT_ATTESTED'||x.language_transport!=='HOST_CANDIDATE_RELAYED_TO_EXISTING_CORE')
+  fail('UNVERIFIED_TURN_SOURCE');
+ const answer=o.slots?.A;
+ if(typeof answer!=='string'||!answer.trim()||v.slots?.A!==answer||
+  v.original_a_sha256!==sha(answer)||r.answer_sha256!==sha(answer)||
+  o.slots?.ESITO!==v.slots?.ESITO||
+  !o.slots.ESITO.startsWith('PASS_SCOPED')||
+  x.owner_receipt?.request_id!==h.requestId||x.owner_receipt?.scope!==r.scope||
+  !Number.isSafeInteger(r.turn)||r.turn<1||r.seq!==r.turn||
+  typeof h.input!=='string'||!h.input.trim()||
+  sha(h.input.normalize('NFKC').trim().replace(/\s+/g,' '))!==r.request_sha256||
+  !Array.isArray(h.contributions)||h.contributions.some(c=>!['IDENTITY','EPISTEMIC','SEMANTIC','SOCIAL','PLANNING','REASONING','OBSERVER'].includes(c))||
+  new Set(h.contributions).size!==h.contributions.length||
+  typeof h.instructions!=='string'||
+  h.contributions.some(c=>!h.instructions.includes(c+':'))||
+  !TRACE.every(k=>HEX.test(r[k]))||r.provider_invoked!==true||
+  !['NOT_ATTESTED_BY_CORE','false'].includes(String(r.durable_write))||
+  x.mcp_invoked!==false)fail('RECEIPT_OR_ROUTE_MISMATCH');
+ return {turn:r.turn,seq:r.seq,scope:r.scope,text:h.input,request_id:r.request_id,
+   session:h.session,source_head:head,status:x.owner_status,
+   instructions_sha256:sha(h.instructions),contributions:[...h.contributions],
+   trace_hashes:Object.fromEntries(TRACE.map(k=>[k,r[k]])),request_hash:r.request_sha256,
+   answer,answer_sha256:r.answer_sha256,provider_invoked:r.provider_invoked,
+   native_chat_delivery:r.native_chat_delivery,external_truth:r.external_truth,
+   durable_write:r.durable_write,evidence_class:r.evidence_class,
+   provenance:'SELF_RECEIPT_VALIDATED_LOCALLY_NOT_INDEPENDENT_EVIDENCE',
+   raw_evidence_sha256:sha(Buffer.from(JSON.stringify(document)))};
+}
+const difference=(t,p,fields)=>!p?'Nessun turno precedente':fields.filter(k=>t.trace_hashes[k]!==p.trace_hashes[k]).length+' / '+fields.length+' impronte diverse rispetto al turno precedente';
+function asIs(t,p){
+ const d=t.contributions,has=c=>d.includes(c),prefix=x=>x.slice(0,12)+'…';
+ const changed=k=>p?t.trace_hashes[k]!==p.trace_hashes[k]:null;
+ const delta=k=>!p?'senza confronto precedente':changed(k)?'diversa dal turno precedente':'uguale al turno precedente';
+ return {
+  concetti:{observed:(has('SEMANTIC')?'Direttiva SEMANTIC presente. ':'Direttiva SEMANTIC assente. ')+
+    'La ricevuta registra integrazione '+prefix(t.trace_hashes.integration_sha256)+', '+delta('integration_sha256')+'.',
+    source_path:codeLocation.concetti,code_explanation:'Il core richiama semanticConcepts e crea un quadro integrato. La presenza della direttiva appartiene alla richiesta linguistica, non certifica comprensione.',
+    limit:'Mancano il contenuto dello stato integrato, l’effetto individuale della direttiva e una valutazione indipendente.',fields:'host_language_request.contributions; receipt.integration_sha256'},
+  riesame:{observed:(has('OBSERVER')?'Direttiva OBSERVER presente in questo turno. ':'Direttiva OBSERVER assente. ')+
+    'Impronta reflection '+prefix(t.trace_hashes.reflection_sha256)+', '+delta('reflection_sha256')+'.',
+    source_path:codeLocation.riesame,code_explanation:'Il core prepara il quadro di riesame e osserva formalmente l’output; la direttiva richiede cautela al generatore.',
+    limit:'Non esiste un registro delle singole riflessioni interne né una prova di correzione semantica.',fields:'host_language_request.instructions; receipt.reflection_sha256'},
+  criteri:{observed:'Impronte coerenza '+prefix(t.trace_hashes.central_coherence_sha256)+' e autoregolazione '+prefix(t.trace_hashes.self_regulation_sha256)+
+    '; '+difference(t,p,['central_coherence_sha256','self_regulation_sha256'])+'.',
+    source_path:codeLocation.criteri,code_explanation:'Il codice confronta alternative sullo stesso stato e deriva controlli minimi. I digest attestano i risultati dichiarati, non le variabili non archiviate.',
+    limit:'Non si può inferire se questi controlli abbiano migliorato la risposta o quale alternativa sia stata preferita.',fields:'receipt.central_coherence_sha256; receipt.self_regulation_sha256'},
+  riscontri:{observed:'Legame feedback '+prefix(t.trace_hashes.feedback_binding_sha256)+' e osservazione '+prefix(t.trace_hashes.response_observation_sha256)+
+    '; '+difference(t,p,['feedback_binding_sha256','response_observation_sha256'])+'. Nessuna correzione esterna verificata nell’evidenza.',
+    source_path:codeLocation.riscontri,code_explanation:'Il core lega un eventuale riscontro riferito al turno e osserva caratteristiche formali della risposta.',
+    limit:'La presenza o invariabilità di un digest non dimostra feedback ricevuto, apprendimento o errore corretto.',fields:'receipt.feedback_binding_sha256; receipt.response_observation_sha256'},
+  stato:{observed:'Sequenza locale '+t.seq+'; stato '+prefix(t.trace_hashes.state_sha256)+', '+delta('state_sha256')+
+    '. Persistenza dichiarata: '+t.durable_write+'.',
+    source_path:codeLocation.stato,code_explanation:'StateVault è il solo writer. Lo stato passa dal core al vault; il nuovo valore di hash è registrato nella ricevuta.',
+    limit:'La continuità fra i turni in un processo non prova persistenza dopo il riavvio o archivio storico completo.',fields:'receipt.seq; receipt.state_sha256; receipt.durable_write'},
+  voce:{observed:'Provider invocato: '+(t.provider_invoked?'sì':'no')+'. Risposta legata alla ricevuta: SHA-256 '+prefix(t.answer_sha256)+
+    '. Consegna nativa '+t.native_chat_delivery+'; verità esterna '+t.external_truth+'.',
+    source_path:codeLocation.voce,code_explanation:'Il provider produce il candidato, il core ne controlla forma e corrispondenza e registra la ricevuta prima della proiezione OneShell.',
+    limit:'La concordanza dei byte non prova comprensione, accuratezza sul mondo o collegamento automatico a ChatGPT.',fields:'receipt.answer_sha256; visual.slots.A; oneshell.slots.A; receipt.provider_invoked'}
+ };
+}
+function makeIssues(t,p){
+ if(!p)return [];
+ const items=[];
+ if(t.contributions.includes('SEMANTIC')&&!p.contributions.includes('SEMANTIC'))items.push({
+  id:'DIRECTIVE_EFFECT',question:'La direttiva SEMANTIC ha aiutato davvero?',
+  context:'Nel turno precedente compariva solo OBSERVER; qui si aggiunge SEMANTIC.',
+  observed:'SEMANTIC aggiunta; integrazione '+difference(t,p,['integration_sha256'])+'.',
+  evidence_class:'DERIVED_COMPARISON + HOST_PROPOSED',basis:'Contributi Host: '+p.contributions.join(', ')+' → '+t.contributions.join(', ')+'.',
+  next_check:'Stesso LLM e stesso budget, con e senza direttiva, su prove cieche.',falsifier:'Nessun miglioramento robusto attribuibile alla direttiva.'});
+ if(['feedback_binding_sha256','response_observation_sha256'].every(k=>t.trace_hashes[k]===p.trace_hashes[k]))items.push({
+  id:'REPAIR_EFFECT',question:'iKant corregge un errore verificato?',context:'Nei due turni non risulta un riscontro esterno con esito controllato.',
+  observed:'Due impronte di riscontro identiche; nessuna correzione attestata.',evidence_class:'DERIVED_COMPARISON + HOST_PROPOSED',
+  basis:'feedback_binding_sha256 e response_observation_sha256 invariati.',
+  next_check:'Errore noto, feedback attribuito al turno e valutazione indipendente della nuova risposta.',
+  falsifier:'L’errore resta o viene dichiarata una correzione inesistente.'});
+ if(t.external_truth==='NOT_ATTESTED')items.push({
+  id:'ANSWER_GROUNDING',question:'Quanto è verificabile ciò che iKant ha affermato?',
+  context:'La risposta è associata alla ricevuta ma nessun giudice esterno ne ha confermato la correttezza.',
+  observed:'SHA-256 risposta '+t.answer_sha256.slice(0,12)+'…; external_truth=NOT_ATTESTED.',
+  evidence_class:'OBSERVED_RECEIPT + HOST_PROPOSED',basis:'received answer_sha256 e external_truth nella stessa ricevuta.',
+  next_check:'Controllare affermazioni concrete contro fonti indipendenti e la HEAD sorgente.',
+  falsifier:'Un’affermazione fattuale centrale è smentita da prova indipendente.'});
+ return items.slice(0,3);
+}
+export function buildCognitiveBacklog({evidence,expectedHead,includeAnswers=false}={}){
+ if(!Array.isArray(evidence)||evidence.length<1||evidence.length>2||!HEAD.test(expectedHead??'')||
+  typeof includeAnswers!=='boolean')fail('INPUT_BOUNDS');
+ const source=qualifySources();
+ const turns=evidence.map(doc=>validateOne(doc,expectedHead));
+ if(new Set(turns.map(t=>t.request_id)).size!==turns.length||
+  turns.some((t,i)=>i>0&&(t.scope!==turns[0].scope||t.seq!==turns[i-1].seq+1)))
+  fail('MIXED_SCOPE_OR_NONCONSECUTIVE_SEQUENCE');
+ const sample=evidence[0].github_source||evidence[0].verified_source||{};
+ const github={repository:'Luke883i/iKant-EDU',head:expectedHead,
+  run_id:Number.isSafeInteger(sample.run_id)?sample.run_id:null,
+  artifact_id:Number.isSafeInteger(sample.artifact_id)?sample.artifact_id:null,
+  archive_sha256:sample.zip_sha256??'NOT_ATTESTED'};
+ const view=turns.map((t,i)=>{
+  const prev=turns[i-1]??null;
+  const result={...t,as_is:asIs(t,prev),issues:makeIssues(t,prev)};
+  if(!includeAnswers)delete result.answer;
+  return result;
+ });
+ return Object.freeze({schema:'ikant-cognitive-ledger-readonly/3',kind:'HOST_DERIVED_AFTER_LOCAL_TELEMETRY',
+   source_identity:source,github,turns:view,limitations:[
+    'Source bytes checked against a pinned local map, not an independently signed GitHub claim.',
+    'Software self-receipts attest internal consistency, not independent knowledge or a consciousness metric.',
+    'The documented control path is reconstructed from source; intermediate operations are not individually instrumented.',
+    'No native ChatGPT delivery or durable memory beyond authorized writes is established.'
+   ]});
+}
+export function renderCognitiveBacklog(model){
+ if(model?.schema!=='ikant-cognitive-ledger-readonly/3'||model.kind!=='HOST_DERIVED_AFTER_LOCAL_TELEMETRY'||!Array.isArray(model.turns))
+  fail('MODEL_INVALID');
+ const template=readFileSync(new URL('../assets/cognitive-backlog-template.html',import.meta.url),'utf8');
+ const marker='__IKANT_BACKLOG_MODEL_JSON__';
+ if(template.split(marker).length!==2||template.includes('project-chat-20261126'))fail('TEMPLATE_UNSAFE');
+ const json=JSON.stringify(model).replace(/</g,'\\u003c').replace(/>/g,'\\u003e').replace(/&/g,'\\u0026')
+  .replace(/\u2028/g,'\\u2028').replace(/\u2029/g,'\\u2029');
+ return template.replace(marker,json);
+}
+export function createCognitiveBacklogFile({evidence,expectedHead,output,includeAnswers=false}={}){
+ if(typeof output!=='string'||output.length>1024||!output.endsWith('.html'))fail('OUTPUT_PATH_INVALID');
+ const model=buildCognitiveBacklog({evidence,expectedHead,includeAnswers});
+ const html=renderCognitiveBacklog(model);
+ writeFileSync(resolve(output),html,{flag:'wx',mode:0o600});
+ if(sha(readFileSync(resolve(output)))!==sha(Buffer.from(html)))fail('ARTIFACT_READBACK_FAILED');
+ return Object.freeze({schema:'ikant-cognitive-backlog-report/3',status:'CREATED_SCOPED',
+   output:resolve(output),sha256:sha(Buffer.from(html)),turns:model.turns.length,source_head:expectedHead,
+   native_chat_delivery:'NOT_ATTESTED',external_truth:'NOT_ATTESTED',
+   content_scope:includeAnswers?'FULL_ANSWERS_EXPLICITLY_INCLUDED':'ANSWERS_REDACTED'});
+}
+if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url)){
+ try{
+  const args=process.argv.slice(2);
+  if(args.length!==6&&args.length!==7)fail('USAGE_INPUT_OUTPUT_HEAD');
+  if(args[0]!=='--input'||args[2]!=='--output'||args[4]!=='--head'||
+     (args.length===7&&args[6]!=='--include-answers'))fail('CLI_ARGUMENTS');
+  const docs=JSON.parse(readFileSync(args[1],'utf8'));
+  const result=createCognitiveBacklogFile({evidence:docs,output:args[3],expectedHead:args[5],includeAnswers:args.length===7});
+  process.stdout.write(JSON.stringify(result)+'\n');
+ }catch(e){process.stderr.write(String(e.message)+'\n');process.exitCode=1;}
+}

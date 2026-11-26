@@ -22,7 +22,7 @@ BRAND_TITLE = "iKant OneShell"
 
 
 def permitted_runtime_file(name):
-    return name in {"package.json", "ontology.json"} or (
+    return name in {"package.json", "ontology.json", "assets/cognitive-backlog-template.html"} or (
         name.startswith("src/") and name.endswith((".mjs", ".js", ".json"))
     )
 
