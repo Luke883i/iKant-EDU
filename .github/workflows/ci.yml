@@ -60,5 +60,19 @@ jobs:
         run: npm test
       - name: V4 independent cognitive acceptance gate
         run: node --test checks/v4-independent-cognitive.test.mjs
+      - name: V5 provenance, semantic proxy and factorial 2x2 diagnostics
+        run: |
+          node scripts/v5-v3-recovery.mjs > v5-source-status.json
+          node scripts/v5-behavioral-eval.mjs --out=v5-behavioral-report.json
+          node scripts/v5-causal-factorial.mjs --out=v5-factorial-report.json
+      - name: Upload reproducible V5 reports (not independent approvals)
+        uses: actions/upload-artifact@v4
+        with:
+          name: cora-v5-semantic-causal-diagnostics
+          path: |
+            v5-source-status.json
+            v5-behavioral-report.json
+            v5-factorial-report.json
+          if-no-files-found: error
       - run: npm run falsify
       - run: npm run atlas:check
