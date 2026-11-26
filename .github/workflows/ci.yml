@@ -59,24 +59,7 @@ jobs:
             v5-reviewed-30-analysis.json
             v6-contract-status.json
           if-no-files-found: error
-      # Temporary physical mutant localization; remove on convergence.
-      - name: Probe v6_faculty_social actual physical outcome
-        run: MUTANT_START=194 MUTANT_END=195 node test/falsify.mjs > v6-mutant-probe.json || true
-      - name: V6 physical invalid baseline check
-        run: node -e "const c=require('./v6-mutant-probe.json').counts;if(c.INVALID_BASELINE_ORACLE)process.exit(1)"
-      - name: V6 physical invalid source check
-        run: node -e "const c=require('./v6-mutant-probe.json').counts;if(Object.keys(c).some(k=>k.startsWith('INVALID_')&&!k.includes('BASELINE')))process.exit(1)"
-      - name: V6 physical survivor check
-        run: node -e "const c=require('./v6-mutant-probe.json').counts;if(c.SURVIVED)process.exit(1)"
-      - name: V6 physical single killed required
-        run: node -e "const c=require('./v6-mutant-probe.json').counts;if(c.KILLED!==1)process.exit(1)"
-      - name: Target physical mutant v6_provider_storage
-        run: MUTANT_START=195 MUTANT_END=196 node test/falsify.mjs
-      - name: Target physical mutant v6_provider_identity
-        run: MUTANT_START=196 MUTANT_END=197 node test/falsify.mjs
-      - name: Target physical mutant v6_provider_output_guard
-        run: MUTANT_START=197 MUTANT_END=198 node test/falsify.mjs
-      - name: Target physical mutant v6_causal_overclaim
-        run: MUTANT_START=198 MUTANT_END=199 node test/falsify.mjs
+      - name: V6 physical mutator syntax guard
+        run: node --check test/falsify.mjs
       - run: npm run falsify
       - run: npm run atlas:check

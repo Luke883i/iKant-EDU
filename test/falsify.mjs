@@ -223,7 +223,7 @@ const oracleNames=[...readFileSync(join(root,tests),'utf8').matchAll(/^test\('([
 let results=[];try{
   for(const [id,path,before,after,oracle] of mutations.slice(Number(process.env.MUTANT_START??0),process.env.MUTANT_END?Number(process.env.MUTANT_END):undefined)){
     const selectedTest=id.startsWith('v6_')?'test/v6-provider.test.mjs':
-    const selectedTest=id.startsWith('vsc30_')?'test/v5-review-30.test.mjs':
+      id.startsWith('vsc30_')?'test/v5-review-30.test.mjs':
       id.startsWith('pr3_local_')?'test/pr3-session-chat.test.mjs':
       id.startsWith('pr3_visual_')?'test/pr3-visual.test.mjs':
       id.startsWith('pr3_prompt_')?'test/pr3-contract.test.mjs':
