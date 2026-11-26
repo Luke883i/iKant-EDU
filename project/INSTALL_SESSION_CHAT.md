@@ -65,3 +65,11 @@ Rollback: close/revert PR4 (or this slice); installed Project instructions and u
 ## Verified OneShell header (no additional upload)
 
 The one ZIP includes the user-provided iKant emblem, optimized for a small header without changing its drawing. `src/oneshell-visual.mjs#ONESHELL_BRAND` owns the title `iKant OneShell`, image path, SHA-256, dimensions and accessible alt text. The Host should render `[verified logo] - iKant OneShell` ABOVE ESITO, inside the same OneShell enclosure, **not** as a seventh semantic slot. Since the source emblem is nearly black, display it on a light solid patch for reliable contrast on dark-mode screens. The Host may render an actual image only after the ZIP/source lock and asset bytes have been verified and those bytes are available to its renderer; otherwise the header remains `iKant OneShell` in text and PROVA/EDGE disclose the unavailable logo. Never replace the logo with an invented image, embed arbitrary user-supplied HTML, or claim native ChatGPT graphic delivery from the repository alone. The `handoff_brand` entry is read-only and verified by the same one-ZIP pre-extraction gate; no second writer, owner, or upload.
+
+## V6 · Provider OpenAI Responses opt-in (non installato dall'Host)
+
+Per usare davvero un modello API in `session-chat`, l'operatore deve configurare `IKANT_PROVIDER_KIND=openai-responses`, `OPENAI_API_KEY` in un secret store locale, `IKANT_OPENAI_MODEL` con un ID API autorizzato e `IKANT_SESSION_PROVIDER_ENABLED=1`; poi deve avviare il runner Node già ammesso. Nessuna credenziale nel repository, in un file ZIP pubblico o nella chat. Senza questa configurazione il comportamento rimane quello precedente.
+
+L'API non è la stessa sessione ChatGPT di questo prompt di progetto. Le chiamate reali, la latenza e la qualità a 3,4/4 non sono attestate dalla CI (che usa provider simulati). L'esportazione di memoria, gli slot OneShell, i permessi e i controlli di autorizzazione restano quelli esistenti: non vengono abilitati dall'iniezione del provider.
+
+Si veda `docs/V6_SAME_LLM_COORDINATION.md` per il protocollo LLM isolato vs iKant e i cinque bracci.
