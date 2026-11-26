@@ -56,6 +56,12 @@ jobs:
         run: node --test --test-name-pattern='F3 physical' test/session-host-physical.test.mjs
       - name: F2/F4 Host visual provenance and vertical stack tests
         run: node --test test/pr3-visual.test.mjs
+      - name: V5H independent v3-v4 provenance negatives
+        run: node --test test/v5-crosswalk-audit.test.mjs
+      - name: V5H answer-bound reasoned review negatives
+        run: node --test test/v5-review-ledger.test.mjs
+      - name: V5H causal qualification and placebo negatives
+        run: node --test test/v5-causal-qualification.test.mjs
       - name: Full target-native test suite
         run: npm test
       - name: V4 independent cognitive acceptance gate
