@@ -6,7 +6,7 @@ const ARMS=['ALL_ON','A_OFF','B_OFF','BOTH_OFF'];
 function finite(n){return typeof n==='number'&&Number.isFinite(n);}
 export function verifyExperiment(report){
  if(report?.schema!=='ikant-v5-factorial-evidence/1'||report.evaluation!=='SAME_STATE_SAME_PROVIDER_2X2'||
-   !Array.isArray(report.rows)||report.rows.length!==report.case_count||
+   !Array.isArray(report.rows)||report.case_count<1||report.rows.length!==report.case_count||
    !Array.isArray(report.axes)||report.axes.length!==2||report.axes[0]===report.axes[1]||
    report.emergent_function!=='NOT_ATTESTED'||report.independent_semantic_benefit!=='NOT_ATTESTED')
    throw Error('V5H_EXPERIMENT_SCHEMA_OR_AUTHORITY');
@@ -24,7 +24,8 @@ export function verifyExperiment(report){
    const c=cond[arm];
    if(c?.valid!==true||typeof c.answer!=='string'||c.answer_sha256!==sha(c.answer)||
      !finite(c.proxy)||c.proxy<0||c.proxy>1||typeof c.mode!=='string'||
-     !Number.isSafeInteger(c.provider_calls??0)||c.provider_calls<0)
+     !Number.isSafeInteger(c.provider_calls)||c.provider_calls<0||
+     !/^[a-f0-9]{64}$/.test(c.input_state_sha256??''))
      throw Error('V5H_BAD_RECEIPT_OR_UNBOUNDED_ARM');
    if(c.input_state_sha256!==undefined)input.add(c.input_state_sha256);
   }

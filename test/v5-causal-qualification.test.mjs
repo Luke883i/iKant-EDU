@@ -32,6 +32,8 @@ test('V5 causal: tampering a receipt, intervention, score or state is detected',
  assert.throws(()=>verifyExperiment(mutate(x=>x.rows[0].conditions.B_OFF.input_state_sha256='b'.repeat(64))),/DIFFERENT_INITIAL_STATES/);
  assert.throws(()=>verifyExperiment(mutate(x=>delete x.rows[0].conditions.BOTH_OFF)),/MISSING_ARM/);
  assert.throws(()=>verifyExperiment(mutate(x=>x.rows[1].id=x.rows[0].id)),/DUPLICATE/);
+ assert.throws(()=>verifyExperiment(mutate(x=>delete x.rows[0].conditions.ALL_ON.input_state_sha256)),/BAD_RECEIPT/);
+ assert.throws(()=>verifyExperiment(mutate(x=>delete x.rows[0].conditions.ALL_ON.provider_calls)),/BAD_RECEIPT/);
  assert.throws(()=>verifyExperiment(mutate(x=>x.emergent_function='PROVED')),/SCHEMA_OR_AUTHORITY/);
 });
 test('V5 causal: case-cluster bootstrap rather than repeated question strings',()=>{
