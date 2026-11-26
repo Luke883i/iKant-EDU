@@ -4,9 +4,14 @@ permissions:
   contents: read
 jobs:
   test:
+    outputs:
+      first_failure: ${{ steps.native_diag.outputs.first_failure }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          # VSC30 is frozen to an ancestor; immutable replay needs authentic history.
+          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
@@ -31,7 +36,36 @@ jobs:
       # The target-owned npm test script executes every test/*.test.mjs once.
       # Keep the source-only independent V4 gate and the physical mutation suite.
       - name: Full target-native test suite
-        run: npm test
+        run: |
+          set -o pipefail
+          npm test 2>&1 | tee "$RUNNER_TEMP/ikant-native-test.log"
+      # Keep the failing test result intact. Expose bounded, actionable TAP details
+      # in the GitHub Actions job summary when API log downloads are unavailable.
+      - name: Native-suite failure diagnostics (non-voting)
+        id: native_diag
+        if: failure()
+        shell: bash
+        run: |
+          {
+            echo '### Full target-native test diagnostics'
+            echo 'This diagnostic does not modify test outcomes or source identity.'
+            echo '```text'
+            if test -f "$RUNNER_TEMP/ikant-native-test.log"; then
+              awk '
+                /^not ok / {show=1; n=0}
+                show && n++ < 24 {print}
+                show && /^  \.\.\./ {show=0}
+                /^# (tests|pass|fail|duration_ms) / {print}
+              ' "$RUNNER_TEMP/ikant-native-test.log" | head -180
+            else
+              echo 'Native test log unavailable: a preceding step may have failed.'
+            fi
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+          if test -f "$RUNNER_TEMP/ikant-native-test.log"; then
+            first="$(sed -n 's/^not ok [0-9][0-9]* - //p' "$RUNNER_TEMP/ikant-native-test.log" | head -1 | tr -cd '[:print:]' | cut -c 1-100)"
+            printf 'first_failure=%s\n' "$first" >> "$GITHUB_OUTPUT"
+          fi
       - name: V4 independent cognitive acceptance gate
         run: node --test checks/v4-independent-cognitive.test.mjs
       - name: V5 provenance, semantic proxy and factorial 2x2 diagnostics
@@ -42,7 +76,7 @@ jobs:
           node scripts/v5-crosswalk-audit.mjs > v5-crosswalk-status.json
           node scripts/v5-review-ledger.mjs --behavior=v5-behavioral-report.json --template=v5-review-template.json > v5-review-status.json
           node scripts/v5-causal-qualification.mjs --factorial=v5-factorial-report.json > v5-causal-qualification-status.json
-          node scripts/v5-review-30.mjs --out=v5-reviewed-30-analysis.json
+          node scripts/v5-review-30-historical.mjs --out=v5-reviewed-30-analysis.json
           node scripts/v6-contract-check.mjs > v6-contract-status.json
       - name: Upload reproducible V5 reports (not independent approvals)
         uses: actions/upload-artifact@v4
@@ -63,3 +97,10 @@ jobs:
         run: node --check test/falsify.mjs
       - run: npm run falsify
       - run: npm run atlas:check
+  native-failure-witness:
+    needs: test
+    if: ${{ always() && needs.test.outputs.first_failure != '' }}
+    name: "Native failing oracle: ${{ needs.test.outputs.first_failure }}"
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "The native test job remains FAILED; this job only exposes its first failing test."

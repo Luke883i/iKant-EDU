@@ -1,0 +1,71 @@
+{
+  "schema": "ikant-r12-local-evidence-ledger/1",
+  "source": {
+    "repo": "Luke883i/iKant-EDU",
+    "base": "d55a92def44a12a3023e18b6d2349a1cc847a96a",
+    "candidate_core_git_blob": "9d0981f078c87bac859b1133b45aa9d6e53929e7",
+    "environment": "NODE_22_LOCAL_ZIP_WITHOUT_GIT"
+  },
+  "measurements": {
+    "scenario_classifier": {
+      "unique_combinatorial_scenarios": 3000000,
+      "input_characterization": "distinct natural-language combinations, 20 themes x 10 stakeholders x 10 conditions x 10 constraints x 50 settings per domain",
+      "domains": {
+        "technological": {
+          "count": 1000000,
+          "mismatches": 0,
+          "hash": "55beaeb5436f8b246f553243deafe26348e4f6d337ae9102a35d056f42a9291e"
+        },
+        "humanistic": {
+          "count": 1000000,
+          "mismatches": 0,
+          "hash": "be764316b6d105a780e26184604c93db160b78ae28eb3315e04df7ba973fc1c6"
+        },
+        "operational": {
+          "count": 1000000,
+          "mismatches": 0,
+          "hash": "cea0beb24401475fcf3246131779f7bdb22c8d25081706c60c61f1912848d4d6"
+        }
+      },
+      "procedure": "node scripts/r12-frontier-corpus.mjs --domain=$DOMAIN --per-domain=1000000 --full-turns-per-domain=50",
+      "oracle": "explicit speech act outside quoted data plus no authorization promotion",
+      "statistically_independent": false,
+      "external_semantic_accuracy_oracle": false
+    },
+    "full_core_turns_separate": {
+      "count": 3000,
+      "valid_receipts": 3000,
+      "procedure": "rerun each domain with --per-domain=1000 --full-turns-per-domain=1000",
+      "provider": "NULL_LOCAL"
+    },
+    "local_suite": {
+      "passed": 429,
+      "failed": 28,
+      "total": 457,
+      "fail_reason": "23 git runtime required plus 5 historical VSC30 source locks not re-labeled"
+    },
+    "physical_mutations": {
+      "killed": 8,
+      "total": 8,
+      "survivors": 0,
+      "scope": "finite targeted R12 physical source mutants"
+    },
+    "r11_policy": {
+      "cases": 8192,
+      "independent_reference_subsets": 1048576,
+      "status": "PASS_SCOPED"
+    }
+  },
+  "qualification": {
+    "source": "PARTIAL_NEW_COMMITS_NEED_CI",
+    "target_runtime": "LOCAL_PASS_SCOPED_FULL_SUITE_FAIL",
+    "external": "BLOCKED_EXTERNAL",
+    "emergent_cognition": "NOT_ATTESTED",
+    "phenomenology": "UNKNOWN"
+  },
+  "limitations": [
+    "Not 3M independent expert-rated semantic answers",
+    "No proof of truth, live LLM quality or human cognitive equivalence",
+    "SHA and local receipts attest byte integrity only"
+  ]
+}

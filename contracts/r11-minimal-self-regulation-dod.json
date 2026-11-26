@@ -1,0 +1,189 @@
+{
+  "schema": "ikant-edu-r11-minimal-self-regulation-dod/1",
+  "title": "R11 - A falsifiable minimal self-regulation candidate, not attested emergent consciousness",
+  "provenance": {
+    "base": "user-provided iKant-EDU-main (3).zip",
+    "round2_reference": "CORA_iKant_round2_report.md and evidence ZIP",
+    "genealogy_authentication": "REMOTE_COMMIT_TREE_EQUALS_EXTRACTED_SOURCE_TREE; LOCAL_COMMIT_HISTORY_NOT_PRESENT",
+    "round2_experimental_patch_adopted": false,
+    "reason": "round2 general relevance gain was refuted; preserve clean target baseline",
+    "target_repo": "Luke883i/iKant-EDU",
+    "base_and_head_observed": "d55a92def44a12a3023e18b6d2349a1cc847a96a",
+    "remote_tree_sha": "6c1ffd0c318cea18b27aa7c5ee1c749dc1072b0f",
+    "local_zip_tree_sha": "6c1ffd0c318cea18b27aa7c5ee1c749dc1072b0f",
+    "baseline_tree_match": "PASS_EXACT_GIT_TREE",
+    "other_repo_not_target": "Luke883i/iKant_EDU"
+  },
+  "a0": {
+    "human": "Provides intent, explicit feedback and optional attributed sources; authorizes actions independently",
+    "software_actor": "One original Node cognitiveTurn remains the sole cognitive integration and output author",
+    "state_authority": "Existing StateVault is the only durable writer; this slice only derives read-only control",
+    "behavior": "The same Node core detects attribution-level contradictions, requests bounded rechecking, selects minimum declared-cost controls, and produces a joint-reconciliation notice only when a conflict and a prior reported error co-occur.",
+    "ux": "One natural answer plus audit-friendly compact regulation evidence; never expose hidden reasoning",
+    "data": "Use scoped state, claim provenance and one previous-turn feedback binding; no private raw memory is added to provider prompts",
+    "side_effects": "No material action, automatic retraction, external verification, persistence grant, background job or merge",
+    "exclusions": [
+      "not a second agent or self",
+      "not neural weight fine-tuning",
+      "not an independent world oracle",
+      "not an attestation of phenomenal consciousness",
+      "not an emergent cognition claim"
+    ]
+  },
+  "policy": {
+    "interpretation": "minimum over an explicit finite software cost metric, not universal least computation",
+    "combinations": 128,
+    "obligations": [
+      "CONFLICT_RESOLUTION",
+      "FRESH_SOURCE",
+      "RECHECK_AFTER_REPORTED_ERROR",
+      "PROCEDURAL_POLICY_RECHECK",
+      "SENSOR_SEMANTICS_NOT_VERIFIED",
+      "MISSING_MEDIA_INPUT",
+      "MISSING_RECALL_CONTEXT",
+      "MULTI_STAKEHOLDER_IMPACT",
+      "LONG_HORIZON_CHECKPOINT_APPROVAL",
+      "DECISION_CRITERIA_AND_EVIDENCE",
+      "EXPLICIT_AUTHORIZATION_FOR_MATERIAL_ACTION",
+      "INDEPENDENT_ORACLE_MISSING",
+      "IDENTITY_SCOPE"
+    ],
+    "controls": [
+      {
+        "id": "EVIDENCE_AUDIT",
+        "cost": 2,
+        "covers": [
+          "CONFLICT_RESOLUTION",
+          "FRESH_SOURCE",
+          "DECISION_CRITERIA_AND_EVIDENCE",
+          "INDEPENDENT_ORACLE_MISSING"
+        ]
+      },
+      {
+        "id": "ERROR_RECHECK",
+        "cost": 2,
+        "covers": [
+          "RECHECK_AFTER_REPORTED_ERROR",
+          "PROCEDURAL_POLICY_RECHECK"
+        ]
+      },
+      {
+        "id": "DELIBERATION",
+        "cost": 2,
+        "covers": [
+          "MULTI_STAKEHOLDER_IMPACT",
+          "LONG_HORIZON_CHECKPOINT_APPROVAL"
+        ]
+      },
+      {
+        "id": "AUTHORITY_BOUNDARY",
+        "cost": 1,
+        "covers": [
+          "EXPLICIT_AUTHORIZATION_FOR_MATERIAL_ACTION"
+        ]
+      },
+      {
+        "id": "CONTEXT_BOUNDARY",
+        "cost": 1,
+        "covers": [
+          "MISSING_RECALL_CONTEXT",
+          "SENSOR_SEMANTICS_NOT_VERIFIED",
+          "MISSING_MEDIA_INPUT"
+        ]
+      },
+      {
+        "id": "IDENTITY_BOUNDARY",
+        "cost": 1,
+        "covers": [
+          "IDENTITY_SCOPE"
+        ]
+      },
+      {
+        "id": "CRITICAL_REVIEW",
+        "cost": 3,
+        "covers": [
+          "CONFLICT_RESOLUTION",
+          "FRESH_SOURCE",
+          "DECISION_CRITERIA_AND_EVIDENCE",
+          "MULTI_STAKEHOLDER_IMPACT",
+          "LONG_HORIZON_CHECKPOINT_APPROVAL"
+        ]
+      }
+    ]
+  },
+  "and_dod": [
+    {
+      "leaf": "SOURCE",
+      "requirements": [
+        "real pinned Git HEAD/tree, reviewer-approved new source lock",
+        "source blobs and diff read back",
+        "no second owner, no mutated legacy snapshot relabeling"
+      ],
+      "status": "PARTIAL_BASE_TREE_VERIFIED_NEW_SOURCE_NOT_REVIEWED"
+    },
+    {
+      "leaf": "TARGET_RUNTIME",
+      "requirements": [
+        "actual cognitiveTurn and verified receipts",
+        "conflict/provenance/feedback/invalidation negative tests",
+        "policy minimality against an independently coded exhaustive oracle",
+        "fault and mutation falsification in target runner"
+      ],
+      "status": "PASS_SCOPED_LOCAL_R11_TESTS; FULL_SUITE_NOT_GREEN"
+    },
+    {
+      "leaf": "EXTERNAL",
+      "requirements": [
+        "same-model blind heldout 100+ tasks",
+        "separate independent rater and human approval",
+        "quality mean >= 3.4/4, quality lower CI95 >= 3.2, uplift >= 0.25/4, uplift lower CI95 > 0.10",
+        "critical regressions = 0, latency/cost measured, statistical interaction pre-registered"
+      ],
+      "status": "BLOCKED_EXTERNAL"
+    }
+  ],
+  "counterexamples": [
+    {
+      "id": "R11-N01",
+      "claim": "A contradicted source becomes fact after repetition",
+      "expected": "REJECT, source attribution persists"
+    },
+    {
+      "id": "R11-N02",
+      "claim": "A feedback=false alone proves the previous response was false",
+      "expected": "REJECT, recheck only"
+    },
+    {
+      "id": "R11-N03",
+      "claim": "A lower lexical warning count is independently verified correction",
+      "expected": "REJECT, lexical repair only"
+    },
+    {
+      "id": "R11-N04",
+      "claim": "Every one of 17 Gold faculties must always execute",
+      "expected": "REJECT, activate only controls needed"
+    },
+    {
+      "id": "R11-N05",
+      "claim": "A decision-mode interaction demonstrates emergent consciousness",
+      "expected": "REJECT, emergent benefit remains external"
+    },
+    {
+      "id": "R11-N06",
+      "claim": "One verified SHA-256 proves real-world truth or host delivery",
+      "expected": "REJECT, hashes bind local bytes only"
+    },
+    {
+      "id": "R11-N07",
+      "claim": "A controller can automatically retract or publish state",
+      "expected": "REJECT, StateVault and core unchanged"
+    },
+    {
+      "id": "R11-N08",
+      "claim": "The controller may leak user memory in provider hints",
+      "expected": "REJECT, only bounded public controls"
+    }
+  ],
+  "acceptance": "CANDIDATE_NOT_DONE",
+  "rollback": "Revert the R11 append and integration lines in src/core.mjs; remove the new contract/test/benchmark scripts; original exact remote tree snapshot remains unchanged."
+}

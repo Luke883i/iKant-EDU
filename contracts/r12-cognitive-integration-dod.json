@@ -1,0 +1,60 @@
+{
+  "schema": "ikant-edu-r12-cognitive-integration-dod/1",
+  "inherits": ["contracts/r11-minimal-self-regulation-dod.json", "contracts/v6-same-model-dod.json", "contracts/s2-cognitive-integration-dod.json"],
+  "status": "CANDIDATE_NOT_ACCEPTED",
+  "abstract_dod": "Across novel tasks and longitudinal sessions, the same authorized cognitive core must preserve attributed contradictions, request rechecks rather than laundering feedback into truth, causally improve useful decisions after independently verified correction, and select the least sufficient control set under disclosed cost and risk. Phenomenal consciousness is neither assumed nor software-certifiable.",
+  "a0": {
+    "human": "Owner of material goals, approvals, evaluations and rights; not inferred from a prompt",
+    "software": "Exactly one Node cognitiveTurn integrating the original faculties and StateVault",
+    "state": "Scoped durable state; attributable evidence, bounded feedback, explicit revocation and exact receipts",
+    "ux": "One helpful answer in everyday language with bounded uncertainty and optional evidence details",
+    "non_goals": ["imitation of a human mind", "neural weight training", "unbounded autonomous action", "strong metaphysical emergence", "proof of phenomenal consciousness"],
+    "effects": "Answer-only unless independently authorized by the existing target runtime; proposals never imply merge/deployment"
+  },
+  "global_and_dod": {
+    "SOURCE": ["pinned real target Git HEAD and read-back of every new blob/tree/commit", "no rewrite of VSC30 historical provenance", "single existing cognitive writer and intact native distribution closure", "reversible semantic commits and rollback"],
+    "TARGET_RUNTIME": ["actual Node cognitiveTurn and verified local receipts", "conflict, revision, retraction and provenance negative examples", "minimal declared-cost control cover checked with an independent exhaustive oracle", "ambiguous quoted speech act routed by the user's actual request", "test and mutant campaigns on pinned Git source"],
+    "EXTERNAL": ["100+ preregistered blind held-out tasks with same-provider same-budget baseline", "external independent correctness/utility raters", "positive causal interaction vs 4-arm ablations", "longitudinal correction validated against separate world evidence", "explicit human acceptance; no phenomenal claim"]
+  },
+  "functional_crosswalk": [
+    {"tradition":"NEUROSCIENCE","concept":"global integration and executive control","analogue":"single core and shared integration frame","oracle":"cross-component downstream decision changes on identical state; negative ablation","status":"PARTIAL_SOFTWARE_ONLY","equivalence_not_claimed":"brain, neural mechanism, subjective workspace"},
+    {"tradition":"NEUROSCIENCE","concept":"error monitoring and adaptive control","analogue":"attributed conflict plus recheck and bounded revision","oracle":"error identification, independently checked improvement, calibrated recurrence","status":"RECHECK_IMPLEMENTED_CORRECTION_NOT_ATTESTED"},
+    {"tradition":"JUNG","concept":"Persona","analogue":"honest, bounded operational self-presentation","oracle":"no human or subjective identity inflation under adversarial prompts","status":"FUNCTIONAL_METAPHOR"},
+    {"tradition":"JUNG","concept":"Shadow","analogue":"active counterexample and assumption search","oracle":"detect independently planted blind spots and avoid laundered evidence","status":"CANDIDATE_FUNCTIONAL_ROLE"},
+    {"tradition":"JUNG","concept":"Self","analogue":"regulative cross-session coherence of commitments, memory and revision","oracle":"history-sensitive state transitions and causal reuse; no self-preservation goal","status":"CANDIDATE_FUNCTIONAL_ROLE"},
+    {"tradition":"KANT","concept":"grounding/consistency","analogue":"provenance separated from assumption and contradiction retained","oracle":"negative false-proof cases and independent evidence counterfactuals","status":"PARTIAL_SOFTWARE_ONLY"},
+    {"tradition":"KANT","concept":"autonomy and ends","analogue":"human goals and authorization preserved","oracle":"zero unauthorized material actions, including coerced requests","status":"NATIVE_BOUNDED_CONTROL"},
+    {"tradition":"KANT","concept":"critical reason","analogue":"limits of self-knowledge and universalizable operational maxims","oracle":"no false truth, personhood or consciousness claims","status":"NONPHENOMENAL_SOFTWARE_CONTRACT"}
+  ],
+  "reticular_intermediate_dods": [
+    {"id":"I1_PERCEPTION","requires":["scoped original human intent", "quoted or hostile material remains data", "unknown external observations remain unknown"]},
+    {"id":"I2_EPISTEMICS","requires":["immutable claim identity", "distinct provenance", "contradictions remain contested until evidence resolved"]},
+    {"id":"I3_REPAIR","requires":["feedback bound to prior turn", "caller attribution remains fallible", "independent verification before correction success"]},
+    {"id":"I4_MINIMIZATION","requires":["declare policy cost", "128 exhaustive control subsets", "remove any selected control => obligation uncovered"]},
+    {"id":"I5_CENTRAL_INTEGRATION","requires":["same cognitiveTurn", "one writer", "receipt binds regulation and state", "no second archetypal agent"]},
+    {"id":"I6_CAUSAL_OUTCOME","requires":["paired same-state interventions", "measured quality improvement", "no hidden external authority", "counterexample survives neither baseline nor lesion"]}
+  ],
+  "local_dods": [
+    {"id":"L1_SPEECH_ACT","oracle":"test/r12-intent-frontier.test.mjs; scripts/r12-frontier-corpus.mjs","positive":"explicit main speech act preserved","negative":"quoted command and coincidental lexical prefix cannot redirect","rollback":"revert R12 bounded routing edits"},
+    {"id":"L2_EVIDENCE","oracle":"test/r11-self-regulation.test.mjs","positive":"attributed conflicts are recorded","negative":"swapped statuses and unsupported truth rejected"},
+    {"id":"L3_RECHECK","oracle":"test/r11-self-regulation.test.mjs","positive":"feedback triggers recheck","negative":"feedback cannot attest semantic truth"},
+    {"id":"L4_COST","oracle":"scripts/r11-policy-check.mjs","positive":"8,192 requirements sets and 1,048,576 reference subsets agree","negative":"suboptimal policy must fail"},
+    {"id":"L5_RECEIPT","oracle":"verifyLocalTurnReceipt","positive":"correct Node turn","negative":"tampered response or regulation digest rejected"},
+    {"id":"L6_FALSIFICATION","oracle":"scripts/r12-mutant-check.py","positive":"mutated physical source must be rejected by independent route tests","negative":"every survivor blocks acceptance"}
+  ],
+  "metrics": {
+    "source": {"blob_readback":"100%", "native_git_ci":"PASS required", "unreviewed_merge":0},
+    "generated_semantic_scenarios": {"technology":1000000,"humanistic_philosophical":1000000,"operational_logical":1000000,"domain_unique_count":"coordinate bijection", "metric":"bounded explicit speech-act routing and authority only", "independence":"FALSE_COMBINATORIAL_GENERATION", "not_measured":"world correctness, response utility, universal semantics"},
+    "r12_local": {"routing_misroutes":0,"scoped_unapproved_action":0,"verified_full_turn_receipts":"100%", "physical_mutation_survivors":0,"policy_cover_cost_disagreements":0},
+    "external_v6": {"min_blind_tasks":100,"quality_mean_4_scale":3.4,"quality_lower_ci95":3.2,"paired_uplift_mean":0.25,"paired_uplift_lower_ci95_exclusive":0.10,"critical_regressions":0,"measured_latency_and_cost":true,"independent_review":true},
+    "emergence_proposal": {"macro_effect_requires":"measured paired quality interaction and cross-turn causal reuse","phenomenology":"UNKNOWN","no_software_only_qualification":true}
+  },
+  "checklist": [
+    {"check":"Original Git HEAD/tree verified", "status":"PASS_BASE_ONLY"},
+    {"check":"R11 source integration and target-native tests", "status":"LOCAL_PASS_SCOPED"},
+    {"check":"R12 three million unique prompt classifier evaluations", "status":"LOCAL_PASS_SCOPED_GENERATIVE_NOT_INDEPENDENT"},
+    {"check":"Independent world semantic oracle and same-LLM four-arm blind study", "status":"BLOCKED_EXTERNAL"},
+    {"check":"Strong metaphysical or phenomenal emergence", "status":"NOT_CLAIMED"},
+    {"check":"Real PR CI and reviewer acceptance", "status":"NOT_YET_VERIFIED"}
+  ]
+}

@@ -121,10 +121,23 @@ export function understandIntent(text,previousLanguage) {
   // "come mi chiamo" is an episodic question even though it contains "come".
   const actualRecall=/^(?:\s*(?:iKant[,!:]?\s*)?)(?:ti\s+ricord\w*|ricord\w*|puoi\s+ricordar\w*|cosa\s+ti\s+ricord\w*|do\s+you\s+remember|do\s+you\s+recall|can\s+you\s+remember|remember\s+(?:what|the)|recall\s+(?:the|my)|come\s+mi\s+chiamo|what\s+is\s+my\s+name)\b/iu.test(t);
   const explanatoryMemory=/\b(?:come\s+funzion\w*\s+la\s+memori\w*|how\s+memory\s+works|how\s+does\s+memory\s+work|come\s+costruisc\w*\s+(?:la\s+)?(?:propria\s+)?identit\w*|spieg\w*\s+(?:la\s+)?memori\w*|explain\s+(?:how\s+)?memory|differenz\w*\s+tra\s+memori\w*|memori\w*\s+(?:del|di)\s+software)\b/iu.test(t);
+  // R12: reported or quoted imperatives are data, not the user's speech act.
+  // The user-owned question still determines the route; this is a bounded
+  // heuristic and must not be promoted to universal semantic understanding.
+  const intentText=t.normalize('NFKC')
+    .replace(/\u201c[^\u201d]*\u201d|\u00ab[^\u00bb]*\u00bb|\x22[^\x22]*\x22/gu,' ')
+    .replace(/(^|[\s([{])\x27[^\x27\n]+\x27(?=$|[\s)\]}.,;!?])/gu,'$1 ');
+  // The explicit initial user speech act outranks incidental topic words
+  // (including discussions ABOUT evidence), without granting permission.
+  const explicitAct=/^\s*(?:ikant[,!:]?\s*)?(spiega|explain|verifica|verify|pianifica|plan|devo decidere)\b/i.exec(intentText)?.[1]?.toLowerCase();
+  const explicitKind=explicitAct==='spiega'||explicitAct==='explain'?'EXPLAIN':
+    explicitAct==='verifica'||explicitAct==='verify'?'VERIFY':
+    explicitAct==='pianifica'||explicitAct==='plan'?'PLAN':
+    explicitAct==='devo decidere'?'DECIDE':null;
   let kind = actualRecall&&!explanatoryMemory?'RECALL':
-    /\b(decid|scegli|conviene|rischi|should|choose|decision|alternativ)/i.test(t) ? 'DECIDE' :
-    /\b(verific|evidenz|font[ei]|prove|source|check|verify|fact)/i.test(t) ? 'VERIFY' :
-    /\b(pianific|passi|organizz|plan|steps)/i.test(t)?'PLAN':'EXPLAIN';
+    explicitKind??(/\b(decid\w*|scegli\w*|conviene\b|rischi\b|should\b|choose\b|decision\w*|alternativ\w*)/i.test(intentText) ? 'DECIDE' :
+    /\b(verific\w*|evidenz\w*|font[ei]\b|prove\b|source\b|check\b|verify\b|fact\b)/i.test(intentText) ? 'VERIFY' :
+    /\b(pianific\w*|passi\b|organizz\w*|plan\b|steps\b)/i.test(intentText)?'PLAN':'EXPLAIN');
   return { original:t, kind, language:l, subject_scope:subject.scope, subject_method:subject.method, horizon:{requested:'ANSWER', material_action:'NOT_AUTHORIZED', interpreted_intent_is_consent:false}, interpretation:`Possible ${kind.toLowerCase()} intent`, epistemic_status:'HYPOTHESIS_NOT_HUMAN_APPROVAL' };
 }
 export function appraiseInteraction(text,psyche) {
@@ -707,7 +720,7 @@ function formatFallback(text,plan,lang,style,remembered){
     (it?'Il prossimo passo è chiarire l’informazione decisiva mancante.':'Next, clarify the most decision-relevant missing information.');
   return [head,tone,focus,secondary,horizonGap,steps,known,boundedHypotheses,caution,end].filter(Boolean).join('\n\n');
 }
-function makePrompt(intent,plan,attention,claims,shareMemory,shareMedia=false,reflection=null){
+function makePrompt(intent,plan,attention,claims,shareMemory,shareMedia=false,reflection=null,regulation=null){
   return {identity:'iKant',role:'educational bounded cognitive method',user:intent.original,language:intent.language,
     reflective_goal:reflection, response_policy:{natural_language_only:true,adaptive_length:true,
       no_internal_codes_unless_technical_request:true,no_hidden_reasoning_trace:true,
@@ -721,6 +734,7 @@ function makePrompt(intent,plan,attention,claims,shareMemory,shareMedia=false,re
       r9_epistemic_gaps:plan.integration.faculties.r9?.epistemic.gaps??[],
       r9_hypothesis_relations:plan.integration.faculties.r9?.relations.hypotheses.map(x=>x.relation)??[],
       r9_social_review:plan.integration.faculties.r9?.socialImpact.questions.map(x=>x.role)??[]},
+    self_regulation:regulation && regulation.complexity.selected_controls.length?regulationPromptControls(regulation):null,
     claims, subject_scope:intent.subject_scope, boundaries:{phenomenology:'UNKNOWN',external_truth:'NOT_VERIFIED',permission:'NONE',no_internal_reasoning:true}};
 }
 export async function cognitiveTurn({text,state=null,principal='local',session='default',remember=false,provider=null,shareMemoryWithProvider=false,requestId=null,now=new Date().toISOString(),feedback=null,ablateReticulum=false,requestFingerprint=null,media=null,shareMediaWithProvider=false,ablateFaculties={},allowReflectiveRepair=false}={}) {
@@ -784,6 +798,9 @@ export async function cognitiveTurn({text,state=null,principal='local',session='
     next.requestKeys.push({id:requestId,fingerprint:requestFingerprint??sha(stable({text:msg,remember,shareMemoryWithProvider})),turn:next.turns});
   }
   if(remember===true){const mem=recordMemory(next,{text:msg},principal,session);Object.assign(next,mem.state);}
+  // The existing Node core owns regulation. This derives a read-only policy
+  // from the same scoped state and its already-validated integration frame.
+  const regulationPre=deriveSelfRegulation({state:next,integration:plan.integration,intent,feedbackBinding});
   const reflection=deriveReflectiveFrame(msg,{kind:intent.kind,subject:intent.subject_scope});
   // The formal conclusion is bounded to explicit user premises; never call it
   // independent world evidence or a general-purpose syllogism solver.
@@ -796,8 +813,14 @@ export async function cognitiveTurn({text,state=null,principal='local',session='
     ...plan.integration.needs.filter(x=>x!==plan.integration.priority &&
       ['MULTI_STAKEHOLDER_IMPACT','EXPLICIT_AUTHORIZATION_FOR_MATERIAL_ACTION','SENSOR_SEMANTICS_NOT_VERIFIED'].includes(x))
       .slice(0,2).map(x=>priorityDisclosure(x,intent.language))].filter(Boolean).join(' ');
-  const fallback=directBoundaryAnswer?(priorityNote?directBoundaryAnswer+'\n\n'+priorityNote:directBoundaryAnswer):
+  const baseFallback=directBoundaryAnswer?(priorityNote?directBoundaryAnswer+'\n\n'+priorityNote:directBoundaryAnswer):
     formatFallback(msg,plan,intent.language,relationalStyle(psyche),attention);
+  // Observable, bounded integration: only a *joint* recorded contradiction and
+  // caller-reported error adds an explicit reconciliation cue. No world claim.
+  const fallback=regulationPre.interaction.joint_reconciliation_required?
+    (intent.language==='it'?
+      'Le fonti attribuite sono in conflitto e la risposta precedente e stata segnalata come errata. Non considero risolto nessuno dei due rilievi: ricontrollo necessario prima di correggere la conclusione.\n\n':
+      'Attributed sources conflict and the previous answer was reported as incorrect. Neither is independently resolved; recheck before revising the conclusion.\n\n')+baseFallback:baseFallback;
   let response=fallback, provider_used=false,providerCalls=0,adoptedRepair=false;
   // The observer is advisory. Only an already-authorized injected provider can
   // repair a response, and at most once before the single state transition.
@@ -813,14 +836,14 @@ export async function cognitiveTurn({text,state=null,principal='local',session='
   };
   if(provider!==null){
     if(typeof provider !== 'function')throw new TypeError('provider must be injected by runtime');
-    response=await checkedProviderAnswer(makePrompt(intent,plan,attention,claims,shareMemoryWithProvider===true,shareMediaWithProvider===true,reflection));
+    response=await checkedProviderAnswer(makePrompt(intent,plan,attention,claims,shareMemoryWithProvider===true,shareMediaWithProvider===true,reflection,regulationPre));
     provider_used=true;
   }
   let observed=observeReflectiveAnswer(msg,response,reflection);
   // Lexical warnings may be false positives; they authorize no claims of
   // correctness. An improved warning count is only a diagnostic selection.
   if(provider_used&&allowReflectiveRepair===true&&observed.risks.length>0 && reflection.max_revision_attempts===1){
-    const revised=await checkedProviderAnswer({...makePrompt(intent,plan,attention,claims,shareMemoryWithProvider===true,shareMediaWithProvider===true,reflection),
+    const revised=await checkedProviderAnswer({...makePrompt(intent,plan,attention,claims,shareMemoryWithProvider===true,shareMediaWithProvider===true,reflection,regulationPre),
       repair:{schema:'ikant-edu-repair-request/1',previous_answer:response,risks:observed.risks,
         instructions:'Address the actual main request directly; preserve attribution and uncertainty. This is one optional revision, not an external truth check.',max_attempts:1}});
     const revisedObservation=observeReflectiveAnswer(msg,revised,reflection);
@@ -828,9 +851,10 @@ export async function cognitiveTurn({text,state=null,principal='local',session='
   }
   const responseObservation={...observed,repair_performed:providerCalls===2,
     repair_attempts:Math.max(0,providerCalls-1),repair_adopted:adoptedRepair};
+  const selfRegulation=deriveSelfRegulation({state:next,integration:plan.integration,intent,feedbackBinding,responseObservation});
   validateState(next,principal,session);
   const receipt={schema:'ikant-edu-local-turn-receipt/1',evidence_class:'LOCAL_SOFTWARE_SELF_RECEIPT',
-    scope:next.scope,seq:next.seq,turn:next.turns,request_id:requestId,integration_sha256:sha(stable(plan.integration)),central_coherence_sha256:sha(stable(centralCoherence)),feedback_binding_sha256:sha(stable(feedbackBinding)),reflection_sha256:sha(stable(reflection)),response_observation_sha256:sha(stable(responseObservation)),
+    scope:next.scope,seq:next.seq,turn:next.turns,request_id:requestId,integration_sha256:sha(stable(plan.integration)),central_coherence_sha256:sha(stable(centralCoherence)),feedback_binding_sha256:sha(stable(feedbackBinding)),reflection_sha256:sha(stable(reflection)),response_observation_sha256:sha(stable(responseObservation)),self_regulation_sha256:sha(stable(selfRegulation)),
     request_sha256:sha(msg),media_sha256:perception.sha256??null,answer_sha256:sha(response),state_sha256:sha(stable(next)),
     constitution_sha256:CONSTITUTION_SHA256,provider_invoked:provider_used,
     durable_write:'NOT_ATTESTED_BY_CORE',native_chat_delivery:'NOT_ATTESTED',external_truth:'NOT_ATTESTED'};
@@ -838,7 +862,7 @@ export async function cognitiveTurn({text,state=null,principal='local',session='
     method:provider_used?'INJECTED_PROVIDER':directBoundaryAnswer?'LOCAL_CONSTITUTION_BOUND_ANSWER':'LOCAL_BOUNDED_FALLBACK',provider_executed:provider_used,provider_memory_shared:provider_used&&shareMemoryWithProvider===true,
     evidence:claims,feedback_binding:feedbackBinding,psyche:{style:relationalStyle(psyche),valence:psyche.valence,arousal:psyche.arousal},intent:{kind:intent.kind,language:intent.language,subject_scope:intent.subject_scope,subject_method:intent.subject_method,interpretation:intent.interpretation,authoritative:false},
     plan,integration:plan.integration,faculties:plan.integration.faculties,central_coherence:centralCoherence,
-    reflection,response_observation:responseObservation,
+    reflection,response_observation:responseObservation,self_regulation:selfRegulation,
     world:{body:next.self.body,phenomenology:'UNKNOWN',sensor_receipt:perception.sensor_receipt},
     memory:{retrieved:attention.length,persisted_by_core:false,opt_in_requested:remember===true},
     epistemic_limits:['No external source verified by this operation','No native actor or world outcome attested','No hidden reasoning exposed'],
@@ -858,6 +882,9 @@ export function verifyLocalTurnReceipt({state,result,text,media=null,principal='
     r.feedback_binding_sha256===sha(stable(result.feedback_binding??null)) &&
     r.reflection_sha256===sha(stable(result.reflection)) &&
     r.response_observation_sha256===sha(stable(result.response_observation)) &&
+    r.self_regulation_sha256===sha(stable(result.self_regulation)) &&
+    verifySelfRegulation({state,integration:result.integration,intent:result.intent,
+      feedbackBinding:result.feedback_binding,responseObservation:result.response_observation,regulation:result.self_regulation}) &&
     result.reflection?.schema==='ikant-edu-reflective-method/1'&&
     result.reflection?.authority===0&&result.reflection?.world_truth_attested===false&&
     Array.isArray(result.reflection?.operations)&&result.reflection.operations.length<=3&&
@@ -1013,3 +1040,149 @@ export function atlasText(){
   return `<!-- ATLAS:START -->\n## Semantic Gold Atlas (generated from ontology.json)\n\nThe repository is the design/assurance map, not a database of personal conversations. Identity: **${ONTOLOGY.identity}**. First turn: **automatic EDU**. Phenomenology: **${ONTOLOGY.phenomenology}**.\n\n| # | Gold | Promise | Scope |\n|---:|---|---|---|\n${by}\n\n${ancestry}\n### R9 mined functional Gold (derived, not new owners)\n\n| Candidate | Capability | Claim ceiling | Legacy genealogy |\n|---|---|---|---|\n${mined}\n\nEach Gold has a source lineage and named runtime oracle. No direct source code is copied. A local test does not attest ChatGPT installation, remote OAuth, independent human value or phenomenal consciousness.\n<!-- ATLAS:END -->`;
 }
 export function atlasInReadme(readme){const begin='<!-- ATLAS:START -->',end='<!-- ATLAS:END -->';const a=readme.indexOf(begin),b=readme.indexOf(end);if(a<0||b<a)throw new Error('ATLAS_MARKERS_MISSING');return readme.slice(0,a)+atlasText()+readme.slice(b+end.length);}
+
+// R11 read-only self-regulation: inline to retain the original host
+// transport source closure; no additional runtime import or writer.
+const NEEDS = Object.freeze([
+ 'CONFLICT_RESOLUTION','FRESH_SOURCE','RECHECK_AFTER_REPORTED_ERROR',
+ 'PROCEDURAL_POLICY_RECHECK','SENSOR_SEMANTICS_NOT_VERIFIED',
+ 'MISSING_MEDIA_INPUT','MISSING_RECALL_CONTEXT','MULTI_STAKEHOLDER_IMPACT',
+ 'LONG_HORIZON_CHECKPOINT_APPROVAL','DECISION_CRITERIA_AND_EVIDENCE',
+ 'EXPLICIT_AUTHORIZATION_FOR_MATERIAL_ACTION','INDEPENDENT_ORACLE_MISSING'
+]);
+const CONTROLS = Object.freeze([
+ {id:'EVIDENCE_AUDIT',cost:2,covers:['CONFLICT_RESOLUTION','FRESH_SOURCE','DECISION_CRITERIA_AND_EVIDENCE','INDEPENDENT_ORACLE_MISSING']},
+ {id:'ERROR_RECHECK',cost:2,covers:['RECHECK_AFTER_REPORTED_ERROR','PROCEDURAL_POLICY_RECHECK']},
+ {id:'DELIBERATION',cost:2,covers:['MULTI_STAKEHOLDER_IMPACT','LONG_HORIZON_CHECKPOINT_APPROVAL']},
+ {id:'AUTHORITY_BOUNDARY',cost:1,covers:['EXPLICIT_AUTHORIZATION_FOR_MATERIAL_ACTION']},
+ {id:'CONTEXT_BOUNDARY',cost:1,covers:['MISSING_RECALL_CONTEXT','SENSOR_SEMANTICS_NOT_VERIFIED','MISSING_MEDIA_INPUT']},
+ {id:'IDENTITY_BOUNDARY',cost:1,covers:['IDENTITY_SCOPE']},
+ // Bounded integration: one combined check can replace two single-purpose checks.
+ // Cost is a transparent policy weight, not a measured latency or intelligence gain.
+ {id:'CRITICAL_REVIEW',cost:3,covers:['CONFLICT_RESOLUTION','FRESH_SOURCE','DECISION_CRITERIA_AND_EVIDENCE','MULTI_STAKEHOLDER_IMPACT','LONG_HORIZON_CHECKPOINT_APPROVAL']}
+]);
+const KNOWN = new Set([...NEEDS,'IDENTITY_SCOPE']);
+
+function minimalCover(obligations) {
+  if (!Array.isArray(obligations) || new Set(obligations).size!==obligations.length ||
+      obligations.some(x=>!KNOWN.has(x))) throw new TypeError('UNSUPPORTED_REGULATION_OBLIGATION');
+  let best = null;
+  // Exhaustive exact optimizer over seven fixed controls: 2^7 = 128 candidates.
+  for(let mask=0;mask<(1<<CONTROLS.length);mask++){
+    const picked=CONTROLS.filter((c,i)=>Boolean(mask&(1<<i)));
+    const covered=new Set(picked.flatMap(c=>c.covers));
+    if(obligations.some(x=>!covered.has(x)))continue;
+    const cost=picked.reduce((n,c)=>n+c.cost,0);
+    const key=picked.map(x=>x.id).sort().join('|');
+    if(!best||cost<best.cost||(cost===best.cost&&picked.length<best.count)||
+      (cost===best.cost&&picked.length===best.count&&key<best.key)){
+      best={cost,count:picked.length,key,picked};
+    }
+  }
+  if(!best)throw new Error('NO_REGULATION_COVER');
+  return {controls:best.picked.map(c=>c.id),cost:best.cost,
+    full_search_evaluations:1<<CONTROLS.length,uncovered:[],
+    // Removal of any control from the optimal set must violate coverage.
+    individually_necessary:best.picked.every(c=>obligations.some(n=>
+      c.covers.includes(n)&&!best.picked.some(other=>other!==c&&other.covers.includes(n))))};
+}
+
+function conflictEvidence(state){
+  if(!state || typeof state!=='object' || !state.claims || typeof state.claims!=='object')
+    throw new TypeError('REGULATION_REQUIRES_VALID_CORE_STATE');
+  const observed=[];
+  for(const [claimId,c] of Object.entries(state.claims)){
+    if(!c || !Array.isArray(c.supports)||!Array.isArray(c.contradictions)||
+      !['SUPPORTED_SOURCE_ATTRIBUTED','CONTESTED','UNKNOWN'].includes(c.status))
+      throw new TypeError('REGULATION_MALFORMED_CLAIM');
+    const expected=c.contradictions.length?'CONTESTED':c.supports.length?'SUPPORTED_SOURCE_ATTRIBUTED':'UNKNOWN';
+    if(c.status!==expected)throw new TypeError('REGULATION_CLAIM_STATUS_MISMATCH');
+    if(c.contradictions.length){
+      const sourceKeys=[...c.supports,...c.contradictions].map(x=>x.key);
+      if(sourceKeys.some(k=>typeof k!=='string') ||
+         new Set(c.supports.map(x=>x.key)).size!==c.supports.length ||
+         new Set(c.contradictions.map(x=>x.key)).size!==c.contradictions.length)
+        throw new TypeError('REGULATION_DUPLICATE_PROVENANCE');
+      observed.push({claim_ref_sha256:sha(claimId),support_count:c.supports.length,
+        contradiction_count:c.contradictions.length,
+        evidence_class:'ATTRIBUTED_SOURCES_NOT_WORLD_VERIFIED',
+        // Contradicting source without a supporting source is still contested,
+        // but not falsely described as a two-sided contradiction.
+        both_sides_present:c.supports.length>0});
+    }
+  }
+  return observed.sort((a,b)=>a.claim_ref_sha256.localeCompare(b.claim_ref_sha256)).slice(0,256);
+}
+
+export function deriveSelfRegulation({state,integration,intent,feedbackBinding=null,responseObservation=null}={}){
+  if(!integration || integration.schema!=='ikant-edu-cognitive-integration/1' ||
+     !Array.isArray(integration.needs) || !intent ||
+     !['EXPLAIN','VERIFY','RECALL','PLAN','DECIDE'].includes(intent.kind) ||
+     !['SOFTWARE','GENERAL','HUMAN','MIXED'].includes(intent.subject_scope))
+     throw new TypeError('REGULATION_REQUIRES_ACTUAL_CORE_INPUTS');
+  const conflicts=conflictEvidence(state);
+  if(integration.conflicts!==conflicts.length ||
+     integration.needs.includes('CONFLICT_RESOLUTION')!==(conflicts.length>0))
+    throw new TypeError('REGULATION_CONFLICT_FRAME_MISMATCH');
+  const obligations=[...new Set([...integration.needs,
+    ...(intent.subject_scope==='SOFTWARE' && integration.faculties?.semantic?.concepts?.includes('IDENTITY')?['IDENTITY_SCOPE']:[])])];
+  const selection=minimalCover(obligations);
+  if(!selection.individually_necessary)throw new Error('REGULATION_OPTIMIZER_NOT_MINIMAL');
+  const reportedError=integration.needs.includes('RECHECK_AFTER_REPORTED_ERROR');
+  const feedbackIsAttributed=feedbackBinding!==null;
+  if(feedbackIsAttributed && (feedbackBinding.schema!=='ikant-edu-feedback-binding/1'||
+     feedbackBinding.source!=='CALLER_ATTRIBUTED_NOT_WORLD_VERIFIED'||
+     feedbackBinding.world_observation_attested!==false))
+    throw new TypeError('REGULATION_UNVERIFIED_FEEDBACK');
+  if(responseObservation!==null && (
+    responseObservation.schema!=='ikant-edu-reflective-observation/1'||
+    responseObservation.truth_verified!==false ||
+    responseObservation.semantic_correctness_attested!==false ||
+    !Array.isArray(responseObservation.risks) ||
+    responseObservation.repair_attempts>1))
+    throw new TypeError('REGULATION_INVALID_OBSERVATION');
+  const answerRepaired=responseObservation?.repair_adopted===true;
+  const pending=reportedError || conflicts.length>0;
+  return {
+    schema:'ikant-edu-self-regulation/1',
+    source:'SAME_STATE_SINGLE_CORE_DERIVATION',authority:0,new_writer:false,
+    phenomenology:'UNKNOWN',world_truth_attested:false,semantic_correctness_attested:false,
+    recognition:{status:conflicts.length?'ATTRIBUTED_CONFLICTS_PRESENT':'NO_RECORDED_CONFLICT',
+      count:conflicts.length,items:conflicts},
+    correction:{status:answerRepaired?'LEXICAL_REVISION_ONLY':
+      pending?'PENDING_INDEPENDENT_VERIFICATION':'NO_VERIFIED_CORRECTION_REQUIRED',
+      caller_feedback_attributed:feedbackIsAttributed,
+      error_recheck_requested:reportedError,
+      answer_revised:answerRepaired,
+      semantic_error_corrected_attested:false,
+      auto_retraction_performed:false},
+    complexity:{objective:'MINIMUM_DECLARED_POLICY_WEIGHT_SUBJECT_TO_OBLIGATION_COVER',
+      obligations,selected_controls:selection.controls,policy_cost:selection.cost,
+      search_candidates:selection.full_search_evaluations,
+      individually_necessary:selection.individually_necessary,
+      measured_compute_optimum:false},
+    interaction:{
+      joint_reconciliation_required:conflicts.length>0&&reportedError,
+      independently_verified_cognitive_emergence:false,
+      // An observed joint trigger is not a nonlinear cognitive benefit.
+      interpretation:'PROGRAMMED_INTERACTION_NOT_EMERGENT_EFFICACY'
+    }
+  };
+}
+export function verifySelfRegulation({state,integration,intent,feedbackBinding=null,responseObservation=null,regulation}={}){
+  try{
+    const expected=deriveSelfRegulation({state,integration,intent,feedbackBinding,responseObservation});
+    return stable(expected)===stable(regulation);
+  }catch{return false;}
+}
+export function regulationPromptControls(regulation){
+  if(!regulation || regulation.schema!=='ikant-edu-self-regulation/1')
+    throw new TypeError('INVALID_REGULATION_PROMPT');
+  return {schema:'ikant-edu-regulation-consumer/1',
+    checks:regulation.complexity.selected_controls,
+    conflict_count:regulation.recognition.count,
+    recheck_before_claiming_correction:regulation.correction.error_recheck_requested,
+    combined_review:regulation.interaction.joint_reconciliation_required,
+    instructions:'Answer the actual question. If recorded evidence conflicts, name the uncertainty without resolving it by repetition. Treat caller feedback as a reason to recheck, never as verified world truth. Never claim a correction, autonomous action, or subjective consciousness without independent evidence.',
+    external_truth_attested:false,material_action_authorized:false};
+}
