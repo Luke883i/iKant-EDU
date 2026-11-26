@@ -11,6 +11,7 @@ import {isAbsolute} from 'node:path';
 import {isLocalSourceReceipt} from './session-bootstrap.mjs';
 import {StateVault} from './store.mjs';
 import {cognitiveTurn,verifyLocalTurnReceipt} from './core.mjs';
+import {openAIProviderFromEnvironment} from './openai-responses.mjs';
 import {renderOneShell,parseOneShell} from './oneshell.mjs';
 import {projectOneShellVisual} from './oneshell-visual.mjs';
 
@@ -113,7 +114,10 @@ function configuredLocalRuntime(sourceReceipt){
    throw new Error('LOCAL_DURABILITY_OPERATOR_CONFIGURATION_INVALID');
  return createSessionChatRuntime({
   vault:new StateVault({dbPath:operatorAllowed?dbPath:null}),
-  allowDurable:operatorAllowed,sourceReceipt,allowReflectiveRepair:process.env.IKANT_ALLOW_REFLECTIVE_REPAIR==='1'
+  allowDurable:operatorAllowed,sourceReceipt,
+  provider:process.env.IKANT_SESSION_PROVIDER_ENABLED==='1'?
+    (openAIProviderFromEnvironment(process.env)??(()=>{throw Error('SESSION_PROVIDER_KIND_REQUIRED')})()):null,
+  allowReflectiveRepair:process.env.IKANT_ALLOW_REFLECTIVE_REPAIR==='1'
  });
 }
 export async function runLocalSessionLines(input=process.stdin,output=process.stdout,{sourceReceipt=null}={}){
