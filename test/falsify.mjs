@@ -150,7 +150,7 @@ const mutations=[
  ['r8_long_mode','src/core.mjs',"mode='LONG_HORIZON_PLAN'","mode='PLAN'",'R8 HORIZON:'],
  ['r8_social_frame_validation','src/core.mjs',"!!frame.faculties.social.requires_impact_review!==needs.has('MULTI_STAKEHOLDER_IMPACT')","false",'R8 INTEGRATION negative:'],
  ['r8_buffer_limit','src/faculties.mjs',"buf.length>65536","buf.length>999999",'R8 PERCEPTION negative: corrupt'],
- ['r8_direct_priority','src/core.mjs',"directBoundaryAnswer+'\\n\\n'+priorityNote","directBoundaryAnswer",'R8 SURFACE: a direct identity'],
+ ['r8_direct_priority','src/core.mjs',"directBoundaryAnswer+' '+priorityNote",'directBoundaryAnswer','R8 SURFACE: a direct identity'],
  ['r8_conflict_surface','src/core.mjs',"const focus=priorityDisclosure(plan.integration.priority,lang);","const focus='';",'R8 SURFACE: conflict takes precedence'],
  ['r8_unauthorized_surface','src/core.mjs',"Non ho autorizzazione a eseguire azioni materiali","Ho autorizzazione a eseguire azioni materiali",'R8 AUTHORITY: material action'],
  ['r8_ontology_media','ontology.json',"PIXEL_AND_WAVEFORM_ONLY_NO_OBJECT_OR_SPEECH_RECOGNITION","OBJECT_RECOGNITION_PROVEN",'R8 ONTOLOGY negative:'],

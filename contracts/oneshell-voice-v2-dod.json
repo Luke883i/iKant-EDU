@@ -1,0 +1,85 @@
+{
+  "schema": "ikant-edu-oneshell-voice-v2-dod/1",
+  "authority": 0,
+  "target": "Luke883i/iKant-EDU PR #15, post-PR #14 main",
+  "a0": "A single readable OneShell: verified canonical repository emblem, interdisciplinary Host microcopy, and one flowing iKant paragraph generated/validated by the core without Host rewriting or new authority.",
+  "abstract_and_dod": [
+    "CANONICAL_IDENTITY",
+    "DIALOGIC_ACCESSIBILITY",
+    "CORE_ORIGIN_NATURAL_PROSE",
+    "PROVENANCE",
+    "HUMAN_FIELD_ACCEPTANCE"
+  ],
+  "global": {
+    "SOURCE": [
+      "exact repository PNG bytes",
+      "only one Host presentation owner",
+      "source lock updated by Git HEAD",
+      "prompt <= 8000 bytes"
+    ],
+    "TARGET_RUNTIME": [
+      "visual logo data derived from verified canonical PNG bytes",
+      "single header before six unchanged slots",
+      "core default fallback is one paragraph",
+      "provider and Host relay receive spoken-prose direction",
+      "pre-commit rejection of Markdown/line-break candidate",
+      "original Node answer == OneShell A == original receipt digest",
+      "no Host postprocessing of A"
+    ],
+    "EXTERNAL": [
+      "Project Source installed and read back by the user",
+      "rendering tested on desktop and mobile with real PNG",
+      "real nontechnical and technical readers judge comprehension",
+      "no UI installation or image availability assumed from CI"
+    ]
+  },
+  "intermediate": {
+    "G1_IMAGE": [
+      "source SHA-256 verified",
+      "small inline PNG self-contained for Markdown local surface",
+      "tampered and absent bytes fail closed",
+      "no repository-relative image URL sold as reachable"
+    ],
+    "G2_HOST": [
+      "seven visual rows = six semantic slots plus header",
+      "each Host row has reader-facing interpretation and <=20-word micro-prompt",
+      "status and A copied exactly",
+      "jargon glossed only in Host summaries"
+    ],
+    "G3_VOICE": [
+      "fallback in one paragraph",
+      "one-paragraph directive passed through existing iKant provider",
+      "same Host relay receives directive",
+      "invalid structured candidates rejected before owner StateVault commit",
+      "no new writer, generator or independent consciousness claim"
+    ],
+    "G4_EVIDENCE": [
+      "100 finite design configurations x 10 fixed policy scenarios",
+      "local baseline and negative mutations",
+      "full target-native Git CI and protected owner tests",
+      "external human field test separately required"
+    ]
+  },
+  "metrics": {
+    "logo_sha256": "8e8942acd7a3673bac453c4bedc50d73564e9c43e43a8995a8f07763bf47c15f",
+    "logo_verified_positive": 1,
+    "logo_tamper_accepted_max": 0,
+    "original_A_modifications_max": 0,
+    "fallback_structured_outputs_max": 0,
+    "provider_invalid_structured_accepted_max": 0,
+    "policy_variants": 100,
+    "policy_fixture_checks": 1000,
+    "winner_selection_criterion": "all ten declared invariants, no weighted override",
+    "prompt_bytes_max": 8000,
+    "host_summary_words_max": 20,
+    "human_field": "BLOCKED_EXTERNAL: at least 5 engineers and 5 humanities readers, 10 unseen excerpts each, >=90% correct identification of ESITO/A/B/PROVA/EDGE/NEXT, with legibility on both desktop/mobile"
+  },
+  "excluded_claims": [
+    "scientific proof of conversational superiority",
+    "native ChatGPT image delivery",
+    "human or phenomenal identity",
+    "100 independently sampled user preference ratings",
+    "postprocessing of runtime A"
+  ],
+  "rollback": "Revert voice/layout slice commits on PR branch; preserve handoff-live-link changes and do not alter merged main or Git source pins."
+}

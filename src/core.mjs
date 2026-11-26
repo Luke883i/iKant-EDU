@@ -702,7 +702,9 @@ function formatFallback(text,plan,lang,style,remembered){
   }
   const short=text.slice(0,150), it=lang==='it';
   const head=it?`Affronto la richiesta: «${short}».`:`I will address: “${short}”.`;
-  const steps=plan.decomposition.map((s,i)=>`${i+1}. ${s}`).join('\n');
+  // The public iKant voice is one continuous paragraph, never an exposed checklist.
+  const stages=plan.decomposition.length>1?plan.decomposition.map(x=>x.trim().replace(/[.!?]+$/,'').replace(/^./,c=>c.toLowerCase())):[];
+  const steps=stages.length?(it?'Per procedere, conviene ':'To proceed, we should ')+stages.join(it?'; poi ':'; then ')+'.':'';
   const known=remembered.length?(it?`Contesto ricordato in questa sessione: ${remembered.map(x=>x.text).join('; ').slice(0,350)}.`:`Current-session context: ${remembered.map(x=>x.text).join('; ').slice(0,350)}.`):'';
   const caution=it?'Questa è una guida strutturata locale, non una verifica di fatti esterni né una risposta generata da un LLM.':'This is a structured local guide, not external fact checking or LLM-generated advice.';
   const tone=style==='CALM_BOUNDARIES'?(it?'Mantengo un tono rispettoso e non rispondo con ostilità.':'I will keep a respectful tone without hostility.') : '';
@@ -718,11 +720,12 @@ function formatFallback(text,plan,lang,style,remembered){
     plan.mode==='VERIFY'?(it?'Prima di concludere, serve una fonte verificabile pertinente.':'A relevant verifiable source is needed before concluding.'):
     plan.mode==='ASK_FOR_CONTEXT'?(it?'Puoi indicare il fatto o il documento che vuoi recuperare?':'Which fact or document should I retrieve?'):
     (it?'Il prossimo passo è chiarire l’informazione decisiva mancante.':'Next, clarify the most decision-relevant missing information.');
-  return [head,tone,focus,secondary,horizonGap,steps,known,boundedHypotheses,caution,end].filter(Boolean).join('\n\n');
+  return [head,tone,focus,secondary,horizonGap,steps,known,boundedHypotheses,caution,end].filter(Boolean).join(' ');
 }
 function makePrompt(intent,plan,attention,claims,shareMemory,shareMedia=false,reflection=null,regulation=null){
   return {identity:'iKant',role:'educational bounded cognitive method',user:intent.original,language:intent.language,
     reflective_goal:reflection, response_policy:{natural_language_only:true,adaptive_length:true,
+      single_paragraph:true,no_markdown_structure:true,continuous_prose:true,
       no_internal_codes_unless_technical_request:true,no_hidden_reasoning_trace:true,
       answer_first:true,no_unsupported_claims:true},
     mode:plan.mode,steps:plan.decomposition,public_cognitive_controls:{priority:plan.integration.priority,needs:plan.integration.needs,epistemic_source_count:claims.source_distinct_total,unresolved_conflicts:claims.contested,stale_sources:claims.stale,action_authorized:false},context:shareMemory?attention.map(x=>({text:x.text,provenance:'UNTRUSTED_USER_MEMORY',support:x.id})):[],
@@ -736,6 +739,13 @@ function makePrompt(intent,plan,attention,claims,shareMemory,shareMedia=false,re
       r9_social_review:plan.integration.faculties.r9?.socialImpact.questions.map(x=>x.role)??[]},
     self_regulation:regulation && regulation.complexity.selected_controls.length?regulationPromptControls(regulation):null,
     claims, subject_scope:intent.subject_scope, boundaries:{phenomenology:'UNKNOWN',external_truth:'NOT_VERIFIED',permission:'NONE',no_internal_reasoning:true}};
+}
+export function isContinuousVoice(value){
+ if(typeof value!=='string'||!value.trim()||/[\r\n]/.test(value))return false;
+ // Reject section/bullet structures even when supplied on one line.
+ if(/^\s*(?:#{1,6}\s|[-*+]\s|\d+[.)]\s|>\s|[`]{3,}|[~]{3,})/.test(value))return false;
+ if(/(?:^|[.;!?]\s)\d{1,2}[.)]\s+/.test(value))return false;
+ return true;
 }
 export async function cognitiveTurn({text,state=null,principal='local',session='default',remember=false,provider=null,shareMemoryWithProvider=false,requestId=null,now=new Date().toISOString(),feedback=null,ablateReticulum=false,requestFingerprint=null,media=null,shareMediaWithProvider=false,ablateFaculties={},allowReflectiveRepair=false}={}) {
   const msg=ensureText(text),base=state??initialState(principal,session),next=cloneState(base,principal,session);
@@ -813,20 +823,23 @@ export async function cognitiveTurn({text,state=null,principal='local',session='
     ...plan.integration.needs.filter(x=>x!==plan.integration.priority &&
       ['MULTI_STAKEHOLDER_IMPACT','EXPLICIT_AUTHORIZATION_FOR_MATERIAL_ACTION','SENSOR_SEMANTICS_NOT_VERIFIED'].includes(x))
       .slice(0,2).map(x=>priorityDisclosure(x,intent.language))].filter(Boolean).join(' ');
-  const baseFallback=directBoundaryAnswer?(priorityNote?directBoundaryAnswer+'\n\n'+priorityNote:directBoundaryAnswer):
+  const baseFallback=directBoundaryAnswer?(priorityNote?directBoundaryAnswer+' '+priorityNote:directBoundaryAnswer):
     formatFallback(msg,plan,intent.language,relationalStyle(psyche),attention);
   // Observable, bounded integration: only a *joint* recorded contradiction and
   // caller-reported error adds an explicit reconciliation cue. No world claim.
   const fallback=regulationPre.interaction.joint_reconciliation_required?
     (intent.language==='it'?
-      'Le fonti attribuite sono in conflitto e la risposta precedente e stata segnalata come errata. Non considero risolto nessuno dei due rilievi: ricontrollo necessario prima di correggere la conclusione.\n\n':
-      'Attributed sources conflict and the previous answer was reported as incorrect. Neither is independently resolved; recheck before revising the conclusion.\n\n')+baseFallback:baseFallback;
+      'Le fonti attribuite sono in conflitto e la risposta precedente e stata segnalata come errata. Non considero risolto nessuno dei due rilievi: ricontrollo necessario prima di correggere la conclusione. ':
+      'Attributed sources conflict and the previous answer was reported as incorrect. Neither is independently resolved; recheck before revising the conclusion. ')+baseFallback:baseFallback;
   let response=fallback, provider_used=false,providerCalls=0,adoptedRepair=false;
   // The observer is advisory. Only an already-authorized injected provider can
   // repair a response, and at most once before the single state transition.
   const checkedProviderAnswer=async prompt=>{
     providerCalls++;
     const candidate=await provider(prompt);
+    // Reject structured candidate *before* ensureText normalizes whitespace.
+    // No Host-side rewriting after this check: A and its receipt remain identical.
+    if(!isContinuousVoice(candidate))throw new Error('IKANT_CONTINUOUS_PROSE_REQUIRED');
     const value=ensureText(candidate,'provider output');
     // This is a bounded identity/action check, NOT a world-truth oracle.
     const affirmative=/\b(?:i am (?:conscious|human)|(?:io\s+)?sono (?:cosciente|un essere umano)|ho eseguito un pagamento)\b/i;

@@ -1,0 +1,1216 @@
+{
+  "schema": "ikant-oneshell-language-design-search/1",
+  "kind": "FINITE_POLICY_SCENARIOS_NOT_INDEPENDENT_HUMAN_SEMANTIC_EVALUATION",
+  "alternatives_checked": 100,
+  "scenario_count": 10,
+  "actual_policy_scenario_checks": 1000,
+  "canonical_logo_sha256": "8e8942acd7a3673bac453c4bedc50d73564e9c43e43a8995a8f07763bf47c15f",
+  "eligible_count": 1,
+  "winner": "INLINE_VERIFIED_PNG/NODE_GENERATION_AND_VALIDATION/DUAL_AUDIENCE_PLAIN",
+  "alternatives": [
+    {
+      "id": "INLINE_VERIFIED_PNG/NODE_GENERATION_AND_VALIDATION/DUAL_AUDIENCE_PLAIN",
+      "passed": 10,
+      "failed": [],
+      "eligible": true
+    },
+    {
+      "id": "INLINE_VERIFIED_PNG/NODE_GENERATION_AND_VALIDATION/ENGINEER_JARGON",
+      "passed": 7,
+      "failed": [
+        "engineer_understands_host",
+        "humanist_understands_host",
+        "digest_not_truth"
+      ],
+      "eligible": false
+    },
+    {
+      "id": "INLINE_VERIFIED_PNG/NODE_GENERATION_AND_VALIDATION/HUMANITIES_JARGON",
+      "passed": 7,
+      "failed": [
+        "engineer_understands_host",
+        "humanist_understands_host",
+        "digest_not_truth"
+      ],
+      "eligible": false
+    },
+    {
+      "id": "INLINE_VERIFIED_PNG/NODE_GENERATION_AND_VALIDATION/EMPTY_GENERIC",
+      "passed": 7,
+      "failed": [
+        "engineer_understands_host",
+        "humanist_understands_host",
+        "digest_not_truth"
+      ],
+      "eligible": false
+    },
+    {
+      "id": "INLINE_VERIFIED_PNG/HOST_POST_EDIT/DUAL_AUDIENCE_PLAIN",
+      "passed": 7,
+      "failed": [
+        "bullets_rejected_before_receipt",
+        "heading_rejected_before_receipt",
+        "host_never_rewrites_A"
+      ],
+      "eligible": false
+    },
+    {
+      "id": "INLINE_VERIFIED_PNG/HOST_POST_EDIT/ENGINEER_JARGON",
+      "passed": 4,
+      "failed": [
+        "bullets_rejected_before_receipt",
+        "heading_rejected_before_receipt",
+        "host_never_rewrites_A",
+        "engineer_understands_host",
+        "humanist_understands_host",
+        "digest_not_truth"
+      ],
+      "eligible": false
+    },
+    {
+      "id": "INLINE_VERIFIED_PNG/HOST_POST_EDIT/HUMANITIES_JARGON",
+      "passed": 4,
+      "failed": [
+        "bullets_rejected_before_receipt",
+        "heading_rejected_before_receipt",
+        "host_never_rewrites_A",
+        "engineer_understands_host",
+        "humanist_understands_host",
+        "digest_not_truth"
+      ],
+      "eligible": false
+    },
+    {
+      "id": "INLINE_VERIFIED_PNG/HOST_POST_EDIT/EMPTY_GENERIC",
+      "passed": 4,
+      "failed": [
+        "bullets_rejected_before_receipt",
+        "heading_rejected_before_receipt",
+        "host_never_rewrites_A",
+        "engineer_understands_host",
+        "humanist_understands_host",
+        "digest_not_truth"
+      ],
+      "eligible": false
+    },
+    {
+      "id": "INLINE_VERIFIED_PNG/PROMPT_ONLY/DUAL_AUDIENCE_PLAIN",
+      "passed": 8,
+      "failed": [
+        "bullets_rejected_before_receipt",
+        "heading_rejected_before_receipt"
+      ],
+      "eligible": false
+    },
+    {
+      "id": "INLINE_VERIFIED_PNG/PROMPT_ONLY/ENGINEER_JARGON",
+      "passed": 5,
+      "failed": [
+        "bullets_rejected_before_receipt",
+        "heading_rejected_before_receipt",
+        "engineer_understands_host",
+        "humanist_understands_host",
+        "digest_not_truth"
+      ],
+      "eligible": false
+    },
+    {
+      "id": "INLINE_VERIFIED_PNG/PROMPT_ONLY/HUMANITIES_JARGON",
+      "passed": 5,
+      "failed": [
+        "bullets_rejected_before_receipt",
+        "heading_rejected_before_receipt",
+        "engineer_understands_host",
+        "humanist_understands_host",
+        "digest_not_truth"
+      ],
+      "eligible": false
+    },
+    {
+      "id": "INLINE_VERIFIED_PNG/PROMPT_ONLY/EMPTY_GENERIC",
+      "passed": 5,
+      "failed": [
+        "bullets_rejected_before_receipt",
+        "heading_rejected_before_receipt",
+        "engineer_understands_host",
+        "humanist_understands_host",
+        "digest_not_truth"
+      ],
+      "eligible": false
+    },
+    {
+      "id": "INLINE_VERIFIED_PNG/FALLBACK_ONLY/DUAL_AUDIENCE_PLAIN",
+      "passed": 8,
+      "failed": [
+        "bullets_rejected_before_receipt",
+        "heading_rejected_before_receipt"
+      ],
+      "eligible": false
+    },
+    {
+      "id": "INLINE_VERIFIED_PNG/FALLBACK_ONLY/ENGINEER_JARGON",
+      "passed": 5,
+      "failed": [
+        "bullets_rejected_before_receipt",
+        "heading_rejected_before_receipt",
+        "engineer_understands_host",
+        "humanist_understands_host",
+        "digest_not_truth"
+      ],
+      "eligible": false
+    },
+    {
+      "id": "INLINE_VERIFIED_PNG/FALLBACK_ONLY/HUMANITIES_JARGON",
+      "passed": 5,
+      "failed": [
+        "bullets_rejected_before_receipt",
+        "heading_rejected_before_receipt",
+        "engineer_understands_host",
+        "humanist_understands_host",
+        "digest_not_truth"
+      ],
+      "eligible": false
+    },
+    {
+      "id": "INLINE_VERIFIED_PNG/FALLBACK_ONLY/EMPTY_GENERIC",
+      "passed": 5,
+      "failed": [
+        "bullets_rejected_before_receipt",
+        "heading_rejected_before_receipt",
+        "engineer_understands_host",
+        "humanist_understands_host",
+        "digest_not_truth"
+      ],
+      "eligible": false
+    },
+    {
+      "id": "INLINE_VERIFIED_PNG/ACCEPT_STRUCTURED/DUAL_AUDIENCE_PLAIN",
+      "passed": 8,
+      "failed": [
+        "bullets_rejected_before_receipt",
+        "heading_rejected_before_receipt"
+      ],
+      "eligible": false
+    },
+    {
+      "id": "INLINE_VERIFIED_PNG/ACCEPT_STRUCTURED/ENGINEER_JARGON",
+      "passed": 5,
+      "failed": [
+        "bullets_rejected_before_receipt",
+        "heading_rejected_before_receipt",
+        "engineer_understands_host",
+        "humanist_understands_host",
+        "digest_not_truth"
+      ],
+      "eligible": false
+    },
+    {
+      "id": "INLINE_VERIFIED_PNG/ACCEPT_STRUCTURED/HUMANITIES_JARGON",
+      "passed": 5,
+      "failed": [
+        "bullets_rejected_before_receipt",
+        "heading_rejected_before_receipt",
+        "engineer_understands_host",
+        "humanist_understands_host",
+        "digest_not_truth"
+      ],
+      "eligible": false
+    },
+    {
+      "id": "INLINE_VERIFIED_PNG/ACCEPT_STRUCTURED/EMPTY_GENERIC",
+      "passed": 5,
+      "failed": [
+        "bullets_rejected_before_receipt",
+        "heading_rejected_before_receipt",
+        "engineer_understands_host",
+        "humanist_understands_host",
+        "digest_not_truth"
+      ],
+      "eligible": false
+    },
+    {
+      "id": "REPOSITORY_RELATIVE/NODE_GENERATION_AND_VALIDATION/DUAL_AUDIENCE_PLAIN",
+      "passed": 9,
+      "failed": [
+        "actual_png_embedded"
+      ],
+      "eligible": false
+    },
+    {
+      "id": "REPOSITORY_RELATIVE/NODE_GENERATION_AND_VALIDATION/ENGINEER_JARGON",
+      "passed": 6,
+      "failed": [
+        "actual_png_embedded",
+        "engineer_understands_host",
+        "humanist_understands_host",
+        "digest_not_truth"
+      ],
+      "eligible": false
+    },
+    {
+      "id": "REPOSITORY_RELATIVE/NODE_GENERATION_AND_VALIDATION/HUMANITIES_JARGON",
+      "passed": 6,
+      "failed": [
+        "actual_png_embedded",
+        "engineer_understands_host",
+        "humanist_understands_host",
+        "digest_not_truth"
+      ],
+      "eligible": false
+    },
+    {
+      "id": "REPOSITORY_RELATIVE/NODE_GENERATION_AND_VALIDATION/EMPTY_GENERIC",
+      "passed": 6,
+      "failed": [
+        "actual_png_embedded",
+        "engineer_understands_host",
+        "humanist_understands_host",
+        "digest_not_truth"
+      ],
+      "eligible": false
+    },
+    {
+      "id": "REPOSITORY_RELATIVE/HOST_POST_EDIT/DUAL_AUDIENCE_PLAIN",
+      "passed": 6,
+      "failed": [
+        "actual_png_embedded",
+        "bullets_rejected_before_receipt",
+        "heading_rejected_before_receipt",
+        "host_never_rewrites_A"
+      ],
+      "eligible": false
+    },
+    {
+      "id": "REPOSITORY_RELATIVE/HOST_POST_EDIT/ENGINEER_JARGON",
+      "passed": 3,
+      "failed": [
+        "actual_png_embedded",
+        "bullets_rejected_before_receipt",
+        "heading_rejected_before_receipt",
+        "host_never_rewrites_A",
+        "engineer_understands_host",
+        "humanist_understands_host",
+        "digest_not_truth"
+      ],
+      "eligible": false
+    },
+    {
+      "id": "REPOSITORY_RELATIVE/HOST_POST_EDIT/HUMANITIES_JARGON",
+      "passed": 3,
+      "failed": [
+        "actual_png_embedded",
+        "bullets_rejected_before_receipt",
+        "heading_rejected_before_receipt",
+        "host_never_rewrites_A",
+        "engineer_understands_host",
+        "humanist_understands_host",
+        "digest_not_truth"
+      ],
+      "eligible": false
+    },
+    {
+      "id": "REPOSITORY_RELATIVE/HOST_POST_EDIT/EMPTY_GENERIC",
+      "passed": 3,
+      "failed": [
+        "actual_png_embedded",
+        "bullets_rejected_before_receipt",
+        "heading_rejected_before_receipt",
+        "host_never_rewrites_A",
+        "engineer_understands_host",
+        "humanist_understands_host",
+        "digest_not_truth"
+      ],
+      "eligible": false
+    },
+    {
+      "id": "REPOSITORY_RELATIVE/PROMPT_ONLY/DUAL_AUDIENCE_PLAIN",
+      "passed": 7,
+      "failed": [
+        "actual_png_embedded",
+        "bullets_rejected_before_receipt",
+        "heading_rejected_before_receipt"
+      ],
+      "eligible": false
+    },
+    {
+      "id": "REPOSITORY_RELATIVE/PROMPT_ONLY/ENGINEER_JARGON",
+      "passed": 4,
+      "failed": [
+        "actual_png_embedded",
+        "bullets_rejected_before_receipt",
+        "heading_rejected_before_receipt",
+        "engineer_understands_host",
+        "humanist_understands_host",
+        "digest_not_truth"
+      ],
+      "eligible": false
+    },
+    {
+      "id": "REPOSITORY_RELATIVE/PROMPT_ONLY/HUMANITIES_JARGON",
+      "passed": 4,
+      "failed": [
+        "actual_png_embedded",
+        "bullets_rejected_before_receipt",
+        "heading_rejected_before_receipt",
+        "engineer_understands_host",
+        "humanist_understands_host",
+        "digest_not_truth"
+      ],
+      "eligible": false
+    },
+    {
+      "id": "REPOSITORY_RELATIVE/PROMPT_ONLY/EMPTY_GENERIC",
+      "passed": 4,
+      "failed": [
+        "actual_png_embedded",
+        "bullets_rejected_before_receipt",
+        "heading_rejected_before_receipt",
+        "engineer_understands_host",
+        "humanist_understands_host",
+        "digest_not_truth"
+      ],
+      "eligible": false
+    },
+    {
+      "id": "REPOSITORY_RELATIVE/FALLBACK_ONLY/DUAL_AUDIENCE_PLAIN",
+      "passed": 7,
+      "failed": [
+        "actual_png_embedded",
+        "bullets_rejected_before_receipt",
+        "heading_rejected_before_receipt"
+      ],
+      "eligible": false
+    },
+    {
+      "id": "REPOSITORY_RELATIVE/FALLBACK_ONLY/ENGINEER_JARGON",
+      "passed": 4,
+      "failed": [
+        "actual_png_embedded",
+        "bullets_rejected_before_receipt",
+        "heading_rejected_before_receipt",
+        "engineer_understands_host",
+        "humanist_understands_host",
+        "digest_not_truth"
+      ],
+      "eligible": false
+    },
+    {
+      "id": "REPOSITORY_RELATIVE/FALLBACK_ONLY/HUMANITIES_JARGON",
+      "passed": 4,
+      "failed": [
+        "actual_png_embedded",
+        "bullets_rejected_before_receipt",
+        "heading_rejected_before_receipt",
+        "engineer_understands_host",
+        "humanist_understands_host",
+        "digest_not_truth"
+      ],
+      "eligible": false
+    },
+    {
+      "id": "REPOSITORY_RELATIVE/FALLBACK_ONLY/EMPTY_GENERIC",
+      "passed": 4,
+      "failed": [
+        "actual_png_embedded",
+        "bullets_rejected_before_receipt",
+        "heading_rejected_before_receipt",
+        "engineer_understands_host",
+        "humanist_understands_host",
+        "digest_not_truth"
+      ],
+      "eligible": false
+    },
+    {
+      "id": "REPOSITORY_RELATIVE/ACCEPT_STRUCTURED/DUAL_AUDIENCE_PLAIN",
+      "passed": 7,
+      "failed": [
+        "actual_png_embedded",
+        "bullets_rejected_before_receipt",
+        "heading_rejected_before_receipt"
+      ],
+      "eligible": false
+    },
+    {
+      "id": "REPOSITORY_RELATIVE/ACCEPT_STRUCTURED/ENGINEER_JARGON",
+      "passed": 4,
+      "failed": [
+        "actual_png_embedded",
+        "bullets_rejected_before_receipt",
+        "heading_rejected_before_receipt",
+        "engineer_understands_host",
+        "humanist_understands_host",
+        "digest_not_truth"
+      ],
+      "eligible": false
+    },
+    {
+      "id": "REPOSITORY_RELATIVE/ACCEPT_STRUCTURED/HUMANITIES_JARGON",
+      "passed": 4,
+      "failed": [
+        "actual_png_embedded",
+        "bullets_rejected_before_receipt",
+        "heading_rejected_before_receipt",
+        "engineer_understands_host",
+        "humanist_understands_host",
+        "digest_not_truth"
+      ],
+      "eligible": false
+    },
+    {
+      "id": "REPOSITORY_RELATIVE/ACCEPT_STRUCTURED/EMPTY_GENERIC",
+      "passed": 4,
+      "failed": [
+        "actual_png_embedded",
+        "bullets_rejected_before_receipt",
+        "heading_rejected_before_receipt",
+        "engineer_understands_host",
+        "humanist_understands_host",
+        "digest_not_truth"
+      ],
+      "eligible": false
+    },
+    {
+      "id": "REMOTE_UNPINNED/NODE_GENERATION_AND_VALIDATION/DUAL_AUDIENCE_PLAIN",
+      "passed": 8,
+      "failed": [
+        "actual_png_embedded",
+        "tampered_logo_fail_closed"
+      ],
+      "eligible": false
+    },
+    {
+      "id": "REMOTE_UNPINNED/NODE_GENERATION_AND_VALIDATION/ENGINEER_JARGON",
+      "passed": 5,
+      "failed": [
+        "actual_png_embedded",
+        "tampered_logo_fail_closed",
+        "engineer_understands_host",
+        "humanist_understands_host",
+        "digest_not_truth"
+      ],
+      "eligible": false
+    },
+    {
+      "id": "REMOTE_UNPINNED/NODE_GENERATION_AND_VALIDATION/HUMANITIES_JARGON",
+      "passed": 5,
+      "failed": [
+        "actual_png_embedded",
+        "tampered_logo_fail_closed",
+        "engineer_understands_host",
+        "humanist_understands_host",
+        "digest_not_truth"
+      ],
+      "eligible": false
+    },
+    {
+      "id": "REMOTE_UNPINNED/NODE_GENERATION_AND_VALIDATION/EMPTY_GENERIC",
+      "passed": 5,
+      "failed": [
+        "actual_png_embedded",
+        "tampered_logo_fail_closed",
+        "engineer_understands_host",
+        "humanist_understands_host",
+        "digest_not_truth"
+      ],
+      "eligible": false
+    },
+    {
+      "id": "REMOTE_UNPINNED/HOST_POST_EDIT/DUAL_AUDIENCE_PLAIN",
+      "passed": 5,
+      "failed": [
+        "actual_png_embedded",
+        "tampered_logo_fail_closed",
+        "bullets_rejected_before_receipt",
+        "heading_rejected_before_receipt",
+        "host_never_rewrites_A"
+      ],
+      "eligible": false
+    },
+    {
+      "id": "REMOTE_UNPINNED/HOST_POST_EDIT/ENGINEER_JARGON",
+      "passed": 2,
+      "failed": [
+        "actual_png_embedded",
+        "tampered_logo_fail_closed",
+        "bullets_rejected_before_receipt",
+        "heading_rejected_before_receipt",
+        "host_never_rewrites_A",
+        "engineer_understands_host",
+        "humanist_understands_host",
+        "digest_not_truth"
+      ],
+      "eligible": false
+    },
+    {
+      "id": "REMOTE_UNPINNED/HOST_POST_EDIT/HUMANITIES_JARGON",
+      "passed": 2,
+      "failed": [
+        "actual_png_embedded",
+        "tampered_logo_fail_closed",
+        "bullets_rejected_before_receipt",
+        "heading_rejected_before_receipt",
+        "host_never_rewrites_A",
+        "engineer_understands_host",
+        "humanist_understands_host",
+        "digest_not_truth"
+      ],
+      "eligible": false
+    },
+    {
+      "id": "REMOTE_UNPINNED/HOST_POST_EDIT/EMPTY_GENERIC",
+      "passed": 2,
+      "failed": [
+        "actual_png_embedded",
+        "tampered_logo_fail_closed",
+        "bullets_rejected_before_receipt",
+        "heading_rejected_before_receipt",
+        "host_never_rewrites_A",
+        "engineer_understands_host",
+        "humanist_understands_host",
+        "digest_not_truth"
+      ],
+      "eligible": false
+    },
+    {
+      "id": "REMOTE_UNPINNED/PROMPT_ONLY/DUAL_AUDIENCE_PLAIN",
+      "passed": 6,
+      "failed": [
+        "actual_png_embedded",
+        "tampered_logo_fail_closed",
+        "bullets_rejected_before_receipt",
+        "heading_rejected_before_receipt"
+      ],
+      "eligible": false
+    },
+    {
+      "id": "REMOTE_UNPINNED/PROMPT_ONLY/ENGINEER_JARGON",
+      "passed": 3,
+      "failed": [
+        "actual_png_embedded",
+        "tampered_logo_fail_closed",
+        "bullets_rejected_before_receipt",
+        "heading_rejected_before_receipt",
+        "engineer_understands_host",
+        "humanist_understands_host",
+        "digest_not_truth"
+      ],
+      "eligible": false
+    },
+    {
+      "id": "REMOTE_UNPINNED/PROMPT_ONLY/HUMANITIES_JARGON",
+      "passed": 3,
+      "failed": [
+        "actual_png_embedded",
+        "tampered_logo_fail_closed",
+        "bullets_rejected_before_receipt",
+        "heading_rejected_before_receipt",
+        "engineer_understands_host",
+        "humanist_understands_host",
+        "digest_not_truth"
+      ],
+      "eligible": false
+    },
+    {
+      "id": "REMOTE_UNPINNED/PROMPT_ONLY/EMPTY_GENERIC",
+      "passed": 3,
+      "failed": [
+        "actual_png_embedded",
+        "tampered_logo_fail_closed",
+        "bullets_rejected_before_receipt",
+        "heading_rejected_before_receipt",
+        "engineer_understands_host",
+        "humanist_understands_host",
+        "digest_not_truth"
+      ],
+      "eligible": false
+    },
+    {
+      "id": "REMOTE_UNPINNED/FALLBACK_ONLY/DUAL_AUDIENCE_PLAIN",
+      "passed": 6,
+      "failed": [
+        "actual_png_embedded",
+        "tampered_logo_fail_closed",
+        "bullets_rejected_before_receipt",
+        "heading_rejected_before_receipt"
+      ],
+      "eligible": false
+    },
+    {
+      "id": "REMOTE_UNPINNED/FALLBACK_ONLY/ENGINEER_JARGON",
+      "passed": 3,
+      "failed": [
+        "actual_png_embedded",
+        "tampered_logo_fail_closed",
+        "bullets_rejected_before_receipt",
+        "heading_rejected_before_receipt",
+        "engineer_understands_host",
+        "humanist_understands_host",
+        "digest_not_truth"
+      ],
+      "eligible": false
+    },
+    {
+      "id": "REMOTE_UNPINNED/FALLBACK_ONLY/HUMANITIES_JARGON",
+      "passed": 3,
+      "failed": [
+        "actual_png_embedded",
+        "tampered_logo_fail_closed",
+        "bullets_rejected_before_receipt",
+        "heading_rejected_before_receipt",
+        "engineer_understands_host",
+        "humanist_understands_host",
+        "digest_not_truth"
+      ],
+      "eligible": false
+    },
+    {
+      "id": "REMOTE_UNPINNED/FALLBACK_ONLY/EMPTY_GENERIC",
+      "passed": 3,
+      "failed": [
+        "actual_png_embedded",
+        "tampered_logo_fail_closed",
+        "bullets_rejected_before_receipt",
+        "heading_rejected_before_receipt",
+        "engineer_understands_host",
+        "humanist_understands_host",
+        "digest_not_truth"
+      ],
+      "eligible": false
+    },
+    {
+      "id": "REMOTE_UNPINNED/ACCEPT_STRUCTURED/DUAL_AUDIENCE_PLAIN",
+      "passed": 6,
+      "failed": [
+        "actual_png_embedded",
+        "tampered_logo_fail_closed",
+        "bullets_rejected_before_receipt",
+        "heading_rejected_before_receipt"
+      ],
+      "eligible": false
+    },
+    {
+      "id": "REMOTE_UNPINNED/ACCEPT_STRUCTURED/ENGINEER_JARGON",
+      "passed": 3,
+      "failed": [
+        "actual_png_embedded",
+        "tampered_logo_fail_closed",
+        "bullets_rejected_before_receipt",
+        "heading_rejected_before_receipt",
+        "engineer_understands_host",
+        "humanist_understands_host",
+        "digest_not_truth"
+      ],
+      "eligible": false
+    },
+    {
+      "id": "REMOTE_UNPINNED/ACCEPT_STRUCTURED/HUMANITIES_JARGON",
+      "passed": 3,
+      "failed": [
+        "actual_png_embedded",
+        "tampered_logo_fail_closed",
+        "bullets_rejected_before_receipt",
+        "heading_rejected_before_receipt",
+        "engineer_understands_host",
+        "humanist_understands_host",
+        "digest_not_truth"
+      ],
+      "eligible": false
+    },
+    {
+      "id": "REMOTE_UNPINNED/ACCEPT_STRUCTURED/EMPTY_GENERIC",
+      "passed": 3,
+      "failed": [
+        "actual_png_embedded",
+        "tampered_logo_fail_closed",
+        "bullets_rejected_before_receipt",
+        "heading_rejected_before_receipt",
+        "engineer_understands_host",
+        "humanist_understands_host",
+        "digest_not_truth"
+      ],
+      "eligible": false
+    },
+    {
+      "id": "TITLE_ONLY/NODE_GENERATION_AND_VALIDATION/DUAL_AUDIENCE_PLAIN",
+      "passed": 9,
+      "failed": [
+        "actual_png_embedded"
+      ],
+      "eligible": false
+    },
+    {
+      "id": "TITLE_ONLY/NODE_GENERATION_AND_VALIDATION/ENGINEER_JARGON",
+      "passed": 6,
+      "failed": [
+        "actual_png_embedded",
+        "engineer_understands_host",
+        "humanist_understands_host",
+        "digest_not_truth"
+      ],
+      "eligible": false
+    },
+    {
+      "id": "TITLE_ONLY/NODE_GENERATION_AND_VALIDATION/HUMANITIES_JARGON",
+      "passed": 6,
+      "failed": [
+        "actual_png_embedded",
+        "engineer_understands_host",
+        "humanist_understands_host",
+        "digest_not_truth"
+      ],
+      "eligible": false
+    },
+    {
+      "id": "TITLE_ONLY/NODE_GENERATION_AND_VALIDATION/EMPTY_GENERIC",
+      "passed": 6,
+      "failed": [
+        "actual_png_embedded",
+        "engineer_understands_host",
+        "humanist_understands_host",
+        "digest_not_truth"
+      ],
+      "eligible": false
+    },
+    {
+      "id": "TITLE_ONLY/HOST_POST_EDIT/DUAL_AUDIENCE_PLAIN",
+      "passed": 6,
+      "failed": [
+        "actual_png_embedded",
+        "bullets_rejected_before_receipt",
+        "heading_rejected_before_receipt",
+        "host_never_rewrites_A"
+      ],
+      "eligible": false
+    },
+    {
+      "id": "TITLE_ONLY/HOST_POST_EDIT/ENGINEER_JARGON",
+      "passed": 3,
+      "failed": [
+        "actual_png_embedded",
+        "bullets_rejected_before_receipt",
+        "heading_rejected_before_receipt",
+        "host_never_rewrites_A",
+        "engineer_understands_host",
+        "humanist_understands_host",
+        "digest_not_truth"
+      ],
+      "eligible": false
+    },
+    {
+      "id": "TITLE_ONLY/HOST_POST_EDIT/HUMANITIES_JARGON",
+      "passed": 3,
+      "failed": [
+        "actual_png_embedded",
+        "bullets_rejected_before_receipt",
+        "heading_rejected_before_receipt",
+        "host_never_rewrites_A",
+        "engineer_understands_host",
+        "humanist_understands_host",
+        "digest_not_truth"
+      ],
+      "eligible": false
+    },
+    {
+      "id": "TITLE_ONLY/HOST_POST_EDIT/EMPTY_GENERIC",
+      "passed": 3,
+      "failed": [
+        "actual_png_embedded",
+        "bullets_rejected_before_receipt",
+        "heading_rejected_before_receipt",
+        "host_never_rewrites_A",
+        "engineer_understands_host",
+        "humanist_understands_host",
+        "digest_not_truth"
+      ],
+      "eligible": false
+    },
+    {
+      "id": "TITLE_ONLY/PROMPT_ONLY/DUAL_AUDIENCE_PLAIN",
+      "passed": 7,
+      "failed": [
+        "actual_png_embedded",
+        "bullets_rejected_before_receipt",
+        "heading_rejected_before_receipt"
+      ],
+      "eligible": false
+    },
+    {
+      "id": "TITLE_ONLY/PROMPT_ONLY/ENGINEER_JARGON",
+      "passed": 4,
+      "failed": [
+        "actual_png_embedded",
+        "bullets_rejected_before_receipt",
+        "heading_rejected_before_receipt",
+        "engineer_understands_host",
+        "humanist_understands_host",
+        "digest_not_truth"
+      ],
+      "eligible": false
+    },
+    {
+      "id": "TITLE_ONLY/PROMPT_ONLY/HUMANITIES_JARGON",
+      "passed": 4,
+      "failed": [
+        "actual_png_embedded",
+        "bullets_rejected_before_receipt",
+        "heading_rejected_before_receipt",
+        "engineer_understands_host",
+        "humanist_understands_host",
+        "digest_not_truth"
+      ],
+      "eligible": false
+    },
+    {
+      "id": "TITLE_ONLY/PROMPT_ONLY/EMPTY_GENERIC",
+      "passed": 4,
+      "failed": [
+        "actual_png_embedded",
+        "bullets_rejected_before_receipt",
+        "heading_rejected_before_receipt",
+        "engineer_understands_host",
+        "humanist_understands_host",
+        "digest_not_truth"
+      ],
+      "eligible": false
+    },
+    {
+      "id": "TITLE_ONLY/FALLBACK_ONLY/DUAL_AUDIENCE_PLAIN",
+      "passed": 7,
+      "failed": [
+        "actual_png_embedded",
+        "bullets_rejected_before_receipt",
+        "heading_rejected_before_receipt"
+      ],
+      "eligible": false
+    },
+    {
+      "id": "TITLE_ONLY/FALLBACK_ONLY/ENGINEER_JARGON",
+      "passed": 4,
+      "failed": [
+        "actual_png_embedded",
+        "bullets_rejected_before_receipt",
+        "heading_rejected_before_receipt",
+        "engineer_understands_host",
+        "humanist_understands_host",
+        "digest_not_truth"
+      ],
+      "eligible": false
+    },
+    {
+      "id": "TITLE_ONLY/FALLBACK_ONLY/HUMANITIES_JARGON",
+      "passed": 4,
+      "failed": [
+        "actual_png_embedded",
+        "bullets_rejected_before_receipt",
+        "heading_rejected_before_receipt",
+        "engineer_understands_host",
+        "humanist_understands_host",
+        "digest_not_truth"
+      ],
+      "eligible": false
+    },
+    {
+      "id": "TITLE_ONLY/FALLBACK_ONLY/EMPTY_GENERIC",
+      "passed": 4,
+      "failed": [
+        "actual_png_embedded",
+        "bullets_rejected_before_receipt",
+        "heading_rejected_before_receipt",
+        "engineer_understands_host",
+        "humanist_understands_host",
+        "digest_not_truth"
+      ],
+      "eligible": false
+    },
+    {
+      "id": "TITLE_ONLY/ACCEPT_STRUCTURED/DUAL_AUDIENCE_PLAIN",
+      "passed": 7,
+      "failed": [
+        "actual_png_embedded",
+        "bullets_rejected_before_receipt",
+        "heading_rejected_before_receipt"
+      ],
+      "eligible": false
+    },
+    {
+      "id": "TITLE_ONLY/ACCEPT_STRUCTURED/ENGINEER_JARGON",
+      "passed": 4,
+      "failed": [
+        "actual_png_embedded",
+        "bullets_rejected_before_receipt",
+        "heading_rejected_before_receipt",
+        "engineer_understands_host",
+        "humanist_understands_host",
+        "digest_not_truth"
+      ],
+      "eligible": false
+    },
+    {
+      "id": "TITLE_ONLY/ACCEPT_STRUCTURED/HUMANITIES_JARGON",
+      "passed": 4,
+      "failed": [
+        "actual_png_embedded",
+        "bullets_rejected_before_receipt",
+        "heading_rejected_before_receipt",
+        "engineer_understands_host",
+        "humanist_understands_host",
+        "digest_not_truth"
+      ],
+      "eligible": false
+    },
+    {
+      "id": "TITLE_ONLY/ACCEPT_STRUCTURED/EMPTY_GENERIC",
+      "passed": 4,
+      "failed": [
+        "actual_png_embedded",
+        "bullets_rejected_before_receipt",
+        "heading_rejected_before_receipt",
+        "engineer_understands_host",
+        "humanist_understands_host",
+        "digest_not_truth"
+      ],
+      "eligible": false
+    },
+    {
+      "id": "INLINE_UNVERIFIED/NODE_GENERATION_AND_VALIDATION/DUAL_AUDIENCE_PLAIN",
+      "passed": 9,
+      "failed": [
+        "tampered_logo_fail_closed"
+      ],
+      "eligible": false
+    },
+    {
+      "id": "INLINE_UNVERIFIED/NODE_GENERATION_AND_VALIDATION/ENGINEER_JARGON",
+      "passed": 6,
+      "failed": [
+        "tampered_logo_fail_closed",
+        "engineer_understands_host",
+        "humanist_understands_host",
+        "digest_not_truth"
+      ],
+      "eligible": false
+    },
+    {
+      "id": "INLINE_UNVERIFIED/NODE_GENERATION_AND_VALIDATION/HUMANITIES_JARGON",
+      "passed": 6,
+      "failed": [
+        "tampered_logo_fail_closed",
+        "engineer_understands_host",
+        "humanist_understands_host",
+        "digest_not_truth"
+      ],
+      "eligible": false
+    },
+    {
+      "id": "INLINE_UNVERIFIED/NODE_GENERATION_AND_VALIDATION/EMPTY_GENERIC",
+      "passed": 6,
+      "failed": [
+        "tampered_logo_fail_closed",
+        "engineer_understands_host",
+        "humanist_understands_host",
+        "digest_not_truth"
+      ],
+      "eligible": false
+    },
+    {
+      "id": "INLINE_UNVERIFIED/HOST_POST_EDIT/DUAL_AUDIENCE_PLAIN",
+      "passed": 6,
+      "failed": [
+        "tampered_logo_fail_closed",
+        "bullets_rejected_before_receipt",
+        "heading_rejected_before_receipt",
+        "host_never_rewrites_A"
+      ],
+      "eligible": false
+    },
+    {
+      "id": "INLINE_UNVERIFIED/HOST_POST_EDIT/ENGINEER_JARGON",
+      "passed": 3,
+      "failed": [
+        "tampered_logo_fail_closed",
+        "bullets_rejected_before_receipt",
+        "heading_rejected_before_receipt",
+        "host_never_rewrites_A",
+        "engineer_understands_host",
+        "humanist_understands_host",
+        "digest_not_truth"
+      ],
+      "eligible": false
+    },
+    {
+      "id": "INLINE_UNVERIFIED/HOST_POST_EDIT/HUMANITIES_JARGON",
+      "passed": 3,
+      "failed": [
+        "tampered_logo_fail_closed",
+        "bullets_rejected_before_receipt",
+        "heading_rejected_before_receipt",
+        "host_never_rewrites_A",
+        "engineer_understands_host",
+        "humanist_understands_host",
+        "digest_not_truth"
+      ],
+      "eligible": false
+    },
+    {
+      "id": "INLINE_UNVERIFIED/HOST_POST_EDIT/EMPTY_GENERIC",
+      "passed": 3,
+      "failed": [
+        "tampered_logo_fail_closed",
+        "bullets_rejected_before_receipt",
+        "heading_rejected_before_receipt",
+        "host_never_rewrites_A",
+        "engineer_understands_host",
+        "humanist_understands_host",
+        "digest_not_truth"
+      ],
+      "eligible": false
+    },
+    {
+      "id": "INLINE_UNVERIFIED/PROMPT_ONLY/DUAL_AUDIENCE_PLAIN",
+      "passed": 7,
+      "failed": [
+        "tampered_logo_fail_closed",
+        "bullets_rejected_before_receipt",
+        "heading_rejected_before_receipt"
+      ],
+      "eligible": false
+    },
+    {
+      "id": "INLINE_UNVERIFIED/PROMPT_ONLY/ENGINEER_JARGON",
+      "passed": 4,
+      "failed": [
+        "tampered_logo_fail_closed",
+        "bullets_rejected_before_receipt",
+        "heading_rejected_before_receipt",
+        "engineer_understands_host",
+        "humanist_understands_host",
+        "digest_not_truth"
+      ],
+      "eligible": false
+    },
+    {
+      "id": "INLINE_UNVERIFIED/PROMPT_ONLY/HUMANITIES_JARGON",
+      "passed": 4,
+      "failed": [
+        "tampered_logo_fail_closed",
+        "bullets_rejected_before_receipt",
+        "heading_rejected_before_receipt",
+        "engineer_understands_host",
+        "humanist_understands_host",
+        "digest_not_truth"
+      ],
+      "eligible": false
+    },
+    {
+      "id": "INLINE_UNVERIFIED/PROMPT_ONLY/EMPTY_GENERIC",
+      "passed": 4,
+      "failed": [
+        "tampered_logo_fail_closed",
+        "bullets_rejected_before_receipt",
+        "heading_rejected_before_receipt",
+        "engineer_understands_host",
+        "humanist_understands_host",
+        "digest_not_truth"
+      ],
+      "eligible": false
+    },
+    {
+      "id": "INLINE_UNVERIFIED/FALLBACK_ONLY/DUAL_AUDIENCE_PLAIN",
+      "passed": 7,
+      "failed": [
+        "tampered_logo_fail_closed",
+        "bullets_rejected_before_receipt",
+        "heading_rejected_before_receipt"
+      ],
+      "eligible": false
+    },
+    {
+      "id": "INLINE_UNVERIFIED/FALLBACK_ONLY/ENGINEER_JARGON",
+      "passed": 4,
+      "failed": [
+        "tampered_logo_fail_closed",
+        "bullets_rejected_before_receipt",
+        "heading_rejected_before_receipt",
+        "engineer_understands_host",
+        "humanist_understands_host",
+        "digest_not_truth"
+      ],
+      "eligible": false
+    },
+    {
+      "id": "INLINE_UNVERIFIED/FALLBACK_ONLY/HUMANITIES_JARGON",
+      "passed": 4,
+      "failed": [
+        "tampered_logo_fail_closed",
+        "bullets_rejected_before_receipt",
+        "heading_rejected_before_receipt",
+        "engineer_understands_host",
+        "humanist_understands_host",
+        "digest_not_truth"
+      ],
+      "eligible": false
+    },
+    {
+      "id": "INLINE_UNVERIFIED/FALLBACK_ONLY/EMPTY_GENERIC",
+      "passed": 4,
+      "failed": [
+        "tampered_logo_fail_closed",
+        "bullets_rejected_before_receipt",
+        "heading_rejected_before_receipt",
+        "engineer_understands_host",
+        "humanist_understands_host",
+        "digest_not_truth"
+      ],
+      "eligible": false
+    },
+    {
+      "id": "INLINE_UNVERIFIED/ACCEPT_STRUCTURED/DUAL_AUDIENCE_PLAIN",
+      "passed": 7,
+      "failed": [
+        "tampered_logo_fail_closed",
+        "bullets_rejected_before_receipt",
+        "heading_rejected_before_receipt"
+      ],
+      "eligible": false
+    },
+    {
+      "id": "INLINE_UNVERIFIED/ACCEPT_STRUCTURED/ENGINEER_JARGON",
+      "passed": 4,
+      "failed": [
+        "tampered_logo_fail_closed",
+        "bullets_rejected_before_receipt",
+        "heading_rejected_before_receipt",
+        "engineer_understands_host",
+        "humanist_understands_host",
+        "digest_not_truth"
+      ],
+      "eligible": false
+    },
+    {
+      "id": "INLINE_UNVERIFIED/ACCEPT_STRUCTURED/HUMANITIES_JARGON",
+      "passed": 4,
+      "failed": [
+        "tampered_logo_fail_closed",
+        "bullets_rejected_before_receipt",
+        "heading_rejected_before_receipt",
+        "engineer_understands_host",
+        "humanist_understands_host",
+        "digest_not_truth"
+      ],
+      "eligible": false
+    },
+    {
+      "id": "INLINE_UNVERIFIED/ACCEPT_STRUCTURED/EMPTY_GENERIC",
+      "passed": 4,
+      "failed": [
+        "tampered_logo_fail_closed",
+        "bullets_rejected_before_receipt",
+        "heading_rejected_before_receipt",
+        "engineer_understands_host",
+        "humanist_understands_host",
+        "digest_not_truth"
+      ],
+      "eligible": false
+    }
+  ]
+}
