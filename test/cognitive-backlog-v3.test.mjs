@@ -74,7 +74,7 @@ test('V3 privacy, output readback and strict no-overwrite',()=>{
 test('V3 fail-closed: tampered A, receipt, source, authority, cross scope and false semantic routing',()=>{
  const cases=[];
  const apply=fn=>{const c=structuredClone(clean());fn(c);cases.push(c);};
- apply(c=>c[1].owner_output.visual.slots.A='forged');
+ apply(c=>c[1].owner_output.visual.slots={...c[1].owner_output.visual.slots,A:'forged'});
  apply(c=>c[1].owner_output.owner_receipt.answer_sha256='0'.repeat(64));
  apply(c=>c[1].owner_output.owner_receipt.integration_sha256='X');
  apply(c=>c[1].host_language_request.input='forged');
@@ -97,4 +97,17 @@ test('V3 fail-closed: tampered A, receipt, source, authority, cross scope and fa
  assert.throws(()=>run(clean(),{expectedHead:'0'.repeat(40)}),/COGNITIVE_BACKLOG_/);
  assert.throws(()=>run([]),/COGNITIVE_BACKLOG_/);
  assert.throws(()=>run([turn(1),turn(2),turn(3)]),/COGNITIVE_BACKLOG_/);
+});
+
+test('V3 Host owner: original prototype and human authority cannot be replaced by a report',()=>{
+ const owner=readFileSync(new URL('../project/COGNITIVE_BACKLOG_PRESENTATION.md',import.meta.url),'utf8');
+ const contract=JSON.parse(readFileSync(new URL('../contracts/cognitive-backlog-v3-dod.json',import.meta.url),'utf8'));
+ for(const token of ['No seventh OneShell region','six original functions','StateVault writer',
+   'SOURCE','TARGET_RUNTIME','EXTERNAL','HOST_PROPOSED','DOCUMENT_NOT_CREATED',
+   'original accepted','--include-answers','text-pasted receipt','CI alone closes only scoped software leaves'])
+  assert.ok(owner.includes(token),'missing Host owner claim: '+token);
+ assert.deepEqual(contract.global_and,['SOURCE','TARGET_RUNTIME','EXTERNAL']);
+ assert.equal(contract.source_fidelity.original_six_rows,6);
+ assert.equal(contract.metrics.new_cognitive_writers,0);
+ assert.equal(contract.metrics.sha_or_scope_mismatch_accepted,0);
 });
