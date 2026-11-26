@@ -96,8 +96,8 @@ test('V6 paired protocol reaches real consumer with 5 same-provider arms and rec
 });
 test('V6 paired protocol prevents forged comparison and unbounded request',async()=>{
  const fake=async()=> 'x';
- await assert.rejects(()=>runPairedComparison({cases:[{id:'a',prompt:'Hi'}],provider:fake}),/PAIRED_SAME_PROVIDER_REQUIRED/);
- await assert.rejects(()=>runPairedComparison({cases:[{id:'a',prompt:'Hi'},{id:'a',prompt:'Bye'}],
+ await assert.rejects(()=>runPairedComparison({cases:[{id:'aa',prompt:'Hi'}],provider:fake}),/PAIRED_SAME_PROVIDER_REQUIRED/);
+ await assert.rejects(()=>runPairedComparison({cases:[{id:'aa',prompt:'Hi'},{id:'aa',prompt:'Bye'}],
   provider:{meta:{model:'x'},direct:async()=> 'Hi'}}),/PAIRED_CASES_INVALID/);
  assert.deepEqual(pairedProtocol().arms,['LLM_ONLY','IKANT_ALL','IKANT_NO_SOCIAL','IKANT_NO_PLANNING','IKANT_NO_BOTH']);
 });
