@@ -28,37 +28,34 @@ jobs:
           runtime.vault.close();
           if(!out?.result?.structuredContent?.oneshell)process.exitCode=1;
           NODE
-      - name: P0 receipt origin
-        run: node --test --test-name-pattern='P0 receipt origin' test/e2e.test.mjs
-      - name: P0 rendering controls
-        run: node --test --test-name-pattern='P0 rendering' test/e2e.test.mjs
-      - name: P0 atomicity
-        run: node --test --test-name-pattern='P0 atomic turn' test/e2e.test.mjs
-      - name: P0 existing OneShell regression
-        run: node --test --test-name-pattern='ONESHELL' test/e2e.test.mjs
-      - name: P0 independent real stdio client
-        run: node --test --test-name-pattern='P0 independent stdio wire' test/p0-independent-wire.test.mjs
-      - name: P0 independent real HTTP client
-        run: node --test --test-name-pattern='P0 independent HTTP wire' test/p0-independent-wire.test.mjs
-      - name: PR3 local EDU and visual hostile controls
-        run: node --test test/pr3-visual.test.mjs test/pr3-session-chat.test.mjs test/pr3-contract.test.mjs
-      - name: PR3 bootstrap/readback and cross-process continuity
-        run: node --test test/pr3-bootstrap.test.mjs test/pr3-continuity.test.mjs
-      - name: F1 first-turn contract and Host ingress runtime
-        run: node --test test/session-host-ingress.test.mjs
-      - name: PR5 physical baseline genuine Node
-        run: node --test --test-name-pattern='PR5 PHYSICAL baseline' test/session-host-physical.test.mjs
-      - name: PR5 physical forged Host A mutation
-        run: node --test --test-name-pattern='PR5 PHYSICAL forged' test/session-host-physical.test.mjs
-      - name: PR5 physical owner dispatch mutation
-        run: node --test --test-name-pattern='PR5 PHYSICAL inverted' test/session-host-physical.test.mjs
-      - name: F3 physical post-commit state effect falsifier
-        run: node --test --test-name-pattern='F3 physical' test/session-host-physical.test.mjs
-      - name: F2/F4 Host visual provenance and vertical stack tests
-        run: node --test test/pr3-visual.test.mjs
+      # The target-owned npm test script executes every test/*.test.mjs once.
+      # Keep the source-only independent V4 gate and the physical mutation suite.
       - name: Full target-native test suite
         run: npm test
       - name: V4 independent cognitive acceptance gate
         run: node --test checks/v4-independent-cognitive.test.mjs
+      - name: V5 provenance, semantic proxy and factorial 2x2 diagnostics
+        run: |
+          node scripts/v5-v3-recovery.mjs > v5-source-status.json
+          node scripts/v5-behavioral-eval.mjs --out=v5-behavioral-report.json
+          node scripts/v5-causal-factorial.mjs --out=v5-factorial-report.json
+          node scripts/v5-crosswalk-audit.mjs > v5-crosswalk-status.json
+          node scripts/v5-review-ledger.mjs --behavior=v5-behavioral-report.json --template=v5-review-template.json > v5-review-status.json
+          node scripts/v5-causal-qualification.mjs --factorial=v5-factorial-report.json > v5-causal-qualification-status.json
+          node scripts/v5-review-30.mjs --out=v5-reviewed-30-analysis.json
+      - name: Upload reproducible V5 reports (not independent approvals)
+        uses: actions/upload-artifact@v4
+        with:
+          name: cora-v5-semantic-causal-diagnostics
+          path: |
+            v5-source-status.json
+            v5-behavioral-report.json
+            v5-factorial-report.json
+            v5-crosswalk-status.json
+            v5-review-status.json
+            v5-review-template.json
+            v5-causal-qualification-status.json
+            v5-reviewed-30-analysis.json
+          if-no-files-found: error
       - run: npm run falsify
       - run: npm run atlas:check

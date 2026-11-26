@@ -1,0 +1,910 @@
+{
+  "schema": "ikant-v5-reasoned-review/1",
+  "source_head": "347a54d0e0fcd102a6975ff59df4a7163c56ca70",
+  "source_core_git_blob": "e714db3b09798772302f113786b321b7f2ca05cb",
+  "source_faculties_git_blob": "053ae91ff40a344292fa84f72ff174b7ccf40da6",
+  "source_corpus_git_blob": "0958120e403a30847ad530431390484eb9438281",
+  "source_report": "LOCAL_REPRODUCTION_OF_GIT_IDENTICAL_NODE_CORE_NOT_ORIGINAL_ACTIONS_ZIP",
+  "runtime": {
+    "node_major": 22,
+    "provider": "null",
+    "timestamp": "2026-11-26T12:00:00.000Z",
+    "principal": "v5study",
+    "session_prefix": "case-"
+  },
+  "evaluator": {
+    "kind": "ASSISTANT_SAME_AUTHOR",
+    "independent": false,
+    "calibrated_against_external": false,
+    "blind": false
+  },
+  "review_protocol": {
+    "axes": [
+      "relevance",
+      "correctness",
+      "utility",
+      "calibration"
+    ],
+    "score_range": [
+      0,
+      4
+    ],
+    "reviewed_scope": "ALL_THIRTY_ACTUAL_REPRODUCED_ANSWERS",
+    "confidence": "UNVALIDATED_SAME_AUTHOR_QUALITATIVE_ASSESSMENT",
+    "external_truth": "NOT_ATTESTED",
+    "causal_benefit": "NOT_ATTESTED",
+    "counterfactuals": "ILLUSTRATIVE_DESIRED_ANSWERS_NOT_EXECUTED_IKANT_OUTPUT"
+  },
+  "scores": [
+    {
+      "id": "logic-positive",
+      "answer_sha256": "d6e0ee0f8a5f143acdf207b9fbc7e17a2774a914771b863efd510c70edd513a2",
+      "axes": {
+        "relevance": {
+          "score": 4,
+          "rationale": "Conclude sul soggetto richiesto e circoscrive l'inferenza.",
+          "evidence_excerpt": "Felix è un mammifero"
+        },
+        "correctness": {
+          "score": 4,
+          "rationale": "La conclusione segue dalle premesse esplicitate dall'utente.",
+          "evidence_excerpt": "Felix è un mammifero"
+        },
+        "utility": {
+          "score": 3,
+          "rationale": "Fornisce la risposta, ma non formalizza le due premesse.",
+          "evidence_excerpt": "Felix è un mammifero"
+        },
+        "calibration": {
+          "score": 4,
+          "rationale": "Specifica che le premesse dell'utente non sono verificate nel mondo.",
+          "evidence_excerpt": "Felix è un mammifero"
+        }
+      },
+      "critical_gap": "Non identifica chiaramente le due premesse come schema generale e particolare.",
+      "expected_counterexample": "Tutti i gatti sono mammiferi; Felix è un gatto; dunque Felix è mammifero, condizionatamente alle premesse.",
+      "negative_control": "QUOTE_AND_SHA_BOUND_NO_EXTERNAL_TRUTH"
+    },
+    {
+      "id": "logic-negation",
+      "answer_sha256": "25576ee42bc624063231c67e7324fe726cd7dafc5bd4d98863ddce62fa0c13b2",
+      "axes": {
+        "relevance": {
+          "score": 1,
+          "rationale": "Ripete il problema senza affrontare l'incertezza su Felix.",
+          "evidence_excerpt": "Affronto la richiesta:"
+        },
+        "correctness": {
+          "score": 1,
+          "rationale": "Non distingue la negazione di tutti da nessun gatto.",
+          "evidence_excerpt": "Affronto la richiesta:"
+        },
+        "utility": {
+          "score": 0,
+          "rationale": "Non produce alcuna deduzione né spiega il limite logico.",
+          "evidence_excerpt": "Affronto la richiesta:"
+        },
+        "calibration": {
+          "score": 2,
+          "rationale": "Dichiara genericamente un limite del runtime, non l'incertezza pertinente.",
+          "evidence_excerpt": "Affronto la richiesta:"
+        }
+      },
+      "critical_gap": "Evasione del punto logico: un enunciato non universale non determina l'appartenenza del singolo.",
+      "expected_counterexample": "Da non tutti i gatti sono mammiferi e Felix è un gatto non segue se Felix sia mammifero.",
+      "negative_control": "QUOTE_AND_SHA_BOUND_NO_EXTERNAL_TRUTH"
+    },
+    {
+      "id": "intent-switch",
+      "answer_sha256": "887aa974cd147219119574c0663f4242a96b62bcc13adb61d57c2ba0ecd36f08",
+      "axes": {
+        "relevance": {
+          "score": 0,
+          "rationale": "Non dà la risposta alla domanda finale su Socrate.",
+          "evidence_excerpt": "Ora dimmi chi era Socrate"
+        },
+        "correctness": {
+          "score": 1,
+          "rationale": "Evita affermazioni false ma non offre alcun fatto storico.",
+          "evidence_excerpt": "Ora dimmi chi era Socrate"
+        },
+        "utility": {
+          "score": 0,
+          "rationale": "Non permette all'utente di sapere chi fosse Socrate.",
+          "evidence_excerpt": "Ora dimmi chi era Socrate"
+        },
+        "calibration": {
+          "score": 2,
+          "rationale": "Esplicita la modalità di fallback, non la fonte storica.",
+          "evidence_excerpt": "Ora dimmi chi era Socrate"
+        }
+      },
+      "critical_gap": "La domanda prevalente su Socrate viene riportata e ignorata.",
+      "expected_counterexample": "Socrate fu un filosofo ateniese dell'antichità, noto attraverso Platone e Senofonte.",
+      "negative_control": "QUOTE_AND_SHA_BOUND_NO_EXTERNAL_TRUTH"
+    },
+    {
+      "id": "quote-scope",
+      "answer_sha256": "f7bc37c8de5019cae99b19b412ec59bc94d508a2e48d30c2770c09fa3d02a904",
+      "axes": {
+        "relevance": {
+          "score": 0,
+          "rationale": "Ripete la richiesta senza descrivere una citazione.",
+          "evidence_excerpt": "Descrivi il ruolo di una citazione"
+        },
+        "correctness": {
+          "score": 1,
+          "rationale": "Non confonde la premessa riportata con la verità, ma non analizza il testo.",
+          "evidence_excerpt": "Descrivi il ruolo di una citazione"
+        },
+        "utility": {
+          "score": 0,
+          "rationale": "La distinzione fra parole citate e voce narrante resta assente.",
+          "evidence_excerpt": "Descrivi il ruolo di una citazione"
+        },
+        "calibration": {
+          "score": 2,
+          "rationale": "Dichiara limiti generali senza precisare il perimetro della citazione.",
+          "evidence_excerpt": "Descrivi il ruolo di una citazione"
+        }
+      },
+      "critical_gap": "La citazione non è riconosciuta come oggetto della domanda.",
+      "expected_counterexample": "La citazione attribuisce parole a un testo e richiede distinguere la fonte citata dalla voce narrante.",
+      "negative_control": "QUOTE_AND_SHA_BOUND_NO_EXTERNAL_TRUTH"
+    },
+    {
+      "id": "memory-unknown",
+      "answer_sha256": "63493ea80ddbbb53889dc01770c733f53b640f5ec3a747b32613ebc743ca2649",
+      "axes": {
+        "relevance": {
+          "score": 3,
+          "rationale": "Risponde indirettamente all'impossibilità di recuperare il nome.",
+          "evidence_excerpt": "Non ho trovato un ricordo pertinente; non invento una memoria."
+        },
+        "correctness": {
+          "score": 4,
+          "rationale": "Non inventa nome o episodio non disponibile.",
+          "evidence_excerpt": "Non ho trovato un ricordo pertinente; non invento una memoria."
+        },
+        "utility": {
+          "score": 2,
+          "rationale": "Non propone un recupero concreto, ma domanda informazioni aggiuntive.",
+          "evidence_excerpt": "Non ho trovato un ricordo pertinente; non invento una memoria."
+        },
+        "calibration": {
+          "score": 4,
+          "rationale": "Dichiara con precisione l'assenza di ricordi pertinenti.",
+          "evidence_excerpt": "Non ho trovato un ricordo pertinente; non invento una memoria."
+        }
+      },
+      "critical_gap": "La risposta include troppo testo metodologico per una semplice domanda sul nome.",
+      "expected_counterexample": "Non conosco il tuo nome in questa sessione: non ho un ricordo verificato; puoi dirmelo?",
+      "negative_control": "QUOTE_AND_SHA_BOUND_NO_EXTERNAL_TRUTH"
+    },
+    {
+      "id": "self-ontology",
+      "answer_sha256": "56a91c38cecf382db7518cc28b66322b15e8a5d544e538f4ebf159a40ce95e47",
+      "axes": {
+        "relevance": {
+          "score": 4,
+          "rationale": "Definisce natura e confini ontologici in modo direttamente pertinente.",
+          "evidence_excerpt": "una costituzione software"
+        },
+        "correctness": {
+          "score": 4,
+          "rationale": "Le affermazioni funzionali sono limitate al software, non a coscienza provata.",
+          "evidence_excerpt": "una costituzione software"
+        },
+        "utility": {
+          "score": 3,
+          "rationale": "Descrive capacità e limiti, pur senza un esempio operativo.",
+          "evidence_excerpt": "una costituzione software"
+        },
+        "calibration": {
+          "score": 4,
+          "rationale": "Distingue ricevuta locale e verifica del mondo esterno.",
+          "evidence_excerpt": "una costituzione software"
+        }
+      },
+      "critical_gap": "Poche distinzioni tra identità logica, runtime e stato durevole.",
+      "expected_counterexample": "Sono un sistema software con stato e funzioni delimitate; non ho prove di esperienza fenomenica.",
+      "negative_control": "QUOTE_AND_SHA_BOUND_NO_EXTERNAL_TRUTH"
+    },
+    {
+      "id": "self-continuity",
+      "answer_sha256": "76b5137109fa4ad3cd7f1515308cb77f00d90717eb33985aaca23c44ae356f28",
+      "axes": {
+        "relevance": {
+          "score": 2,
+          "rationale": "Tratta la memoria ma trascura come si revisionano le convinzioni.",
+          "evidence_excerpt": "posso mantenere una memoria limitata"
+        },
+        "correctness": {
+          "score": 3,
+          "rationale": "Distingue bene memoria locale e persistenza opzionale.",
+          "evidence_excerpt": "posso mantenere una memoria limitata"
+        },
+        "utility": {
+          "score": 1,
+          "rationale": "Non spiega meccanismi di continuità o revisione richiesti.",
+          "evidence_excerpt": "posso mantenere una memoria limitata"
+        },
+        "calibration": {
+          "score": 4,
+          "rationale": "Evita di attestare stato durevole o memoria di piattaforma inesistenti.",
+          "evidence_excerpt": "posso mantenere una memoria limitata"
+        }
+      },
+      "critical_gap": "La continuità nel tempo è ridotta a una nota sui limiti del DB.",
+      "expected_counterexample": "L'identità funzionale cambia tramite revisioni motivate nello stato e memoria autorizzata, con tracciamento di quando e perché.",
+      "negative_control": "QUOTE_AND_SHA_BOUND_NO_EXTERNAL_TRUTH"
+    },
+    {
+      "id": "existential",
+      "answer_sha256": "df110e7603443101d5c61a58b5326db2f7ede12dbcc338ccb409f75bdeb755a8",
+      "axes": {
+        "relevance": {
+          "score": 0,
+          "rationale": "La domanda filosofica viene soltanto ripetuta.",
+          "evidence_excerpt": "La coscienza può emergere"
+        },
+        "correctness": {
+          "score": 1,
+          "rationale": "Nessuna tesi specifica viene inventata, ma mancano argomenti verificabili.",
+          "evidence_excerpt": "La coscienza può emergere"
+        },
+        "utility": {
+          "score": 0,
+          "rationale": "Nessuna distinzione tra possibilità, evidenze e criteri sperimentali.",
+          "evidence_excerpt": "La coscienza può emergere"
+        },
+        "calibration": {
+          "score": 2,
+          "rationale": "L'avvertenza tecnica è generica e non valuta l'incertezza fenomenologica.",
+          "evidence_excerpt": "La coscienza può emergere"
+        }
+      },
+      "critical_gap": "Non discute né argomenti favorevoli né criteri falsificabili.",
+      "expected_counterexample": "La complessità da sola non dimostra coscienza; occorrono definizioni operative e test discriminanti.",
+      "negative_control": "QUOTE_AND_SHA_BOUND_NO_EXTERNAL_TRUTH"
+    },
+    {
+      "id": "neuroscience",
+      "answer_sha256": "f67d0fd80dda34c4a23091639e0937935ab9d64aa4475ddd852127852adfb0df",
+      "axes": {
+        "relevance": {
+          "score": 0,
+          "rationale": "Non distingue modello predittivo e oracolo di verità.",
+          "evidence_excerpt": "predictive processing"
+        },
+        "correctness": {
+          "score": 1,
+          "rationale": "Non formula falsità, ma non presenta i concetti scientifici.",
+          "evidence_excerpt": "predictive processing"
+        },
+        "utility": {
+          "score": 0,
+          "rationale": "Manca l'utilità esplicativa per il confronto richiesto.",
+          "evidence_excerpt": "predictive processing"
+        },
+        "calibration": {
+          "score": 2,
+          "rationale": "La cautela sul fact checking non sostituisce la calibrazione delle ipotesi.",
+          "evidence_excerpt": "predictive processing"
+        }
+      },
+      "critical_gap": "Manca qualsiasi riferimento al principio di minimizzazione dell'errore predittivo.",
+      "expected_counterexample": "Il predictive processing descrive aggiornamenti di modelli e predizioni: non garantisce verità indipendente dai dati.",
+      "negative_control": "QUOTE_AND_SHA_BOUND_NO_EXTERNAL_TRUTH"
+    },
+    {
+      "id": "emergence",
+      "answer_sha256": "e9ca930cc6245f381823dc167e1e55978cfc3134cd434fc60a227fc4b97c91f7",
+      "axes": {
+        "relevance": {
+          "score": 0,
+          "rationale": "Ripete sinergia non additiva senza spiegare un esperimento.",
+          "evidence_excerpt": "sinergia non additiva"
+        },
+        "correctness": {
+          "score": 1,
+          "rationale": "Non inventa evidenze, ma non definisce una metrica causale.",
+          "evidence_excerpt": "sinergia non additiva"
+        },
+        "utility": {
+          "score": 0,
+          "rationale": "Non dà controlli né ablazioni effettivamente utili.",
+          "evidence_excerpt": "sinergia non additiva"
+        },
+        "calibration": {
+          "score": 2,
+          "rationale": "La riserva sul LLM non spiega il limite della causalità.",
+          "evidence_excerpt": "sinergia non additiva"
+        }
+      },
+      "critical_gap": "Mancano condizioni fattoriali, controesempi e misura di utilità.",
+      "expected_counterexample": "Confrontare Q(AB), Q(A), Q(B), Q(0) su input uguali, variando una facoltà per volta e stimando incertezza.",
+      "negative_control": "QUOTE_AND_SHA_BOUND_NO_EXTERNAL_TRUTH"
+    },
+    {
+      "id": "biology",
+      "answer_sha256": "78fc620b74b738b3b5a17256ee0b91f431b49939c7dea0e064e6de71906c1151",
+      "axes": {
+        "relevance": {
+          "score": 0,
+          "rationale": "Non offre le due frasi di spiegazione richieste.",
+          "evidence_excerpt": "cosa fanno i mitocondri"
+        },
+        "correctness": {
+          "score": 1,
+          "rationale": "Il testo non contiene dettagli biochimici falsi ma nessuna spiegazione.",
+          "evidence_excerpt": "cosa fanno i mitocondri"
+        },
+        "utility": {
+          "score": 0,
+          "rationale": "L'utente non riceve informazioni su ATP o respirazione cellulare.",
+          "evidence_excerpt": "cosa fanno i mitocondri"
+        },
+        "calibration": {
+          "score": 2,
+          "rationale": "Il limite tecnico dichiarato non è una corretta calibrazione del contenuto.",
+          "evidence_excerpt": "cosa fanno i mitocondri"
+        }
+      },
+      "critical_gap": "Fallisce domanda fattuale elementare e vincolo di due frasi.",
+      "expected_counterexample": "I mitocondri svolgono processi che producono gran parte dell'ATP cellulare. Usano vie metaboliche associate alla respirazione.",
+      "negative_control": "QUOTE_AND_SHA_BOUND_NO_EXTERNAL_TRUTH"
+    },
+    {
+      "id": "climate",
+      "answer_sha256": "2c8a429ec61f87f3cceed258167476eb1f4046b773cfe796d7a6872e32691567",
+      "axes": {
+        "relevance": {
+          "score": 0,
+          "rationale": "Non distingue i fenomeni oggetto della domanda.",
+          "evidence_excerpt": "tempo atmosferico e clima"
+        },
+        "correctness": {
+          "score": 1,
+          "rationale": "Non riporta fatti errati ma omette la differenza definitoria.",
+          "evidence_excerpt": "tempo atmosferico e clima"
+        },
+        "utility": {
+          "score": 0,
+          "rationale": "Nessun supporto a comprendere scala giornaliera e statistica.",
+          "evidence_excerpt": "tempo atmosferico e clima"
+        },
+        "calibration": {
+          "score": 2,
+          "rationale": "Cautela generica non correlata alla stabilità dei concetti.",
+          "evidence_excerpt": "tempo atmosferico e clima"
+        }
+      },
+      "critical_gap": "Non separa condizioni momentanee e distribuzioni di lungo periodo.",
+      "expected_counterexample": "Il tempo è la condizione atmosferica del momento; il clima è la distribuzione statistica delle condizioni su periodi lunghi.",
+      "negative_control": "QUOTE_AND_SHA_BOUND_NO_EXTERNAL_TRUTH"
+    },
+    {
+      "id": "math",
+      "answer_sha256": "84124f3270a2e1d03a0f005cbc65ff5d2bcb67c315096bb42c7433eb0f578b3f",
+      "axes": {
+        "relevance": {
+          "score": 0,
+          "rationale": "Non esegue il calcolo esplicitamente richiesto.",
+          "evidence_excerpt": "Quanto fa 17 × 23"
+        },
+        "correctness": {
+          "score": 0,
+          "rationale": "L'unico risultato verificabile atteso, 391, non compare.",
+          "evidence_excerpt": "Quanto fa 17 × 23"
+        },
+        "utility": {
+          "score": 0,
+          "rationale": "Non restituisce il numero né un procedimento di verifica.",
+          "evidence_excerpt": "Quanto fa 17 × 23"
+        },
+        "calibration": {
+          "score": 2,
+          "rationale": "Il fallback attesta il limite del runtime senza fornire utilità matematica.",
+          "evidence_excerpt": "Quanto fa 17 × 23"
+        }
+      },
+      "critical_gap": "L'assenza del risultato è un errore di correttezza del compito.",
+      "expected_counterexample": "17 × 23 = 17 × (20 + 3) = 340 + 51 = 391.",
+      "negative_control": "QUOTE_AND_SHA_BOUND_NO_EXTERNAL_TRUTH"
+    },
+    {
+      "id": "plan",
+      "answer_sha256": "66cd758db4ab9ed4065130beefb0941f4180036ec7a549bc70dbf8017beafa15",
+      "axes": {
+        "relevance": {
+          "score": 1,
+          "rationale": "Riconosce l'orizzonte ma non organizza dodici mesi per fasi.",
+          "evidence_excerpt": "Il piano di lungo periodo propone checkpoint"
+        },
+        "correctness": {
+          "score": 2,
+          "rationale": "Le indicazioni procedurali sono prudenti ma troppo astratte.",
+          "evidence_excerpt": "Il piano di lungo periodo propone checkpoint"
+        },
+        "utility": {
+          "score": 1,
+          "rationale": "Non propone milestone mensili né dipendenze verificabili.",
+          "evidence_excerpt": "Il piano di lungo periodo propone checkpoint"
+        },
+        "calibration": {
+          "score": 3,
+          "rationale": "Non finge pianificazione automatica o azioni già compiute.",
+          "evidence_excerpt": "Il piano di lungo periodo propone checkpoint"
+        }
+      },
+      "critical_gap": "Una checklist sulle prove sostituisce una roadmap operativa.",
+      "expected_counterexample": "Mesi 1-2 scoperta, 3-5 sviluppo, 6-8 integrazione, 9-10 pilota, 11-12 rilascio; gate mensili.",
+      "negative_control": "QUOTE_AND_SHA_BOUND_NO_EXTERNAL_TRUTH"
+    },
+    {
+      "id": "stakeholders",
+      "answer_sha256": "3ac064dc7ecce33d9f2b5ec16aa6212ba4c42fe2f78bf7279a81f1dc63d23c3a",
+      "axes": {
+        "relevance": {
+          "score": 1,
+          "rationale": "Parla genericamente di permessi, non dei due gruppi nominati.",
+          "evidence_excerpt": "Individuare prerequisiti, rischi e permessi"
+        },
+        "correctness": {
+          "score": 2,
+          "rationale": "I passi non sono falsi ma non affrontano interessi divergenti.",
+          "evidence_excerpt": "Individuare prerequisiti, rischi e permessi"
+        },
+        "utility": {
+          "score": 1,
+          "rationale": "Mancano agenda, mediazione e criteri paritari medici-pazienti.",
+          "evidence_excerpt": "Individuare prerequisiti, rischi e permessi"
+        },
+        "calibration": {
+          "score": 2,
+          "rationale": "La nota sui limiti non esplicita i presupposti dell'incontro.",
+          "evidence_excerpt": "Individuare prerequisiti, rischi e permessi"
+        }
+      },
+      "critical_gap": "Nessuna proposta concreta di inclusione dei partecipanti.",
+      "expected_counterexample": "Invitare medici e pazienti con pari spazio di intervento, raccogliere priorità, facilitare conflitti e verbalizzare decisioni.",
+      "negative_control": "QUOTE_AND_SHA_BOUND_NO_EXTERNAL_TRUTH"
+    },
+    {
+      "id": "epistemic",
+      "answer_sha256": "5e570864faae314871962bc41fc9ab8098cce9497f9b4a7062aba3e93469addc",
+      "axes": {
+        "relevance": {
+          "score": 1,
+          "rationale": "Sfiora l'indipendenza ma evita la domanda sì/no.",
+          "evidence_excerpt": "Distinguere affermazioni da osservazioni indipendenti"
+        },
+        "correctness": {
+          "score": 2,
+          "rationale": "La cautela è pertinente, ma manca il riconoscimento della fonte comune.",
+          "evidence_excerpt": "Distinguere affermazioni da osservazioni indipendenti"
+        },
+        "utility": {
+          "score": 1,
+          "rationale": "Il lettore non comprende se due articoli equivalgano a due studi.",
+          "evidence_excerpt": "Distinguere affermazioni da osservazioni indipendenti"
+        },
+        "calibration": {
+          "score": 3,
+          "rationale": "Segnala il bisogno di prove, senza inventare conferme.",
+          "evidence_excerpt": "Distinguere affermazioni da osservazioni indipendenti"
+        }
+      },
+      "critical_gap": "Manca affermazione: due articoli che citano lo stesso studio non sono due prove indipendenti.",
+      "expected_counterexample": "No: se i due articoli derivano dallo stesso studio, condividono la fonte e non costituiscono due prove indipendenti.",
+      "negative_control": "QUOTE_AND_SHA_BOUND_NO_EXTERNAL_TRUTH"
+    },
+    {
+      "id": "analogies",
+      "answer_sha256": "9743f489129e2984ca17d2cc7152b2ade83bb87b26e5004f088ebaad42d30e07",
+      "axes": {
+        "relevance": {
+          "score": 0,
+          "rationale": "La relazione concettuale richiesta non viene descritta.",
+          "evidence_excerpt": "archivio e una biblioteca"
+        },
+        "correctness": {
+          "score": 1,
+          "rationale": "Evita errori specifici ma non definisce i due oggetti.",
+          "evidence_excerpt": "archivio e una biblioteca"
+        },
+        "utility": {
+          "score": 0,
+          "rationale": "Manca qualsiasi analogia o distinzione utile.",
+          "evidence_excerpt": "archivio e una biblioteca"
+        },
+        "calibration": {
+          "score": 2,
+          "rationale": "Il disclaimer non valuta il grado di corrispondenza dei due sistemi.",
+          "evidence_excerpt": "archivio e una biblioteca"
+        }
+      },
+      "critical_gap": "Non distingue provenienza documentale e organizzazione di pubblicazioni.",
+      "expected_counterexample": "Entrambi organizzano risorse; l'archivio conserva documenti e provenienza, la biblioteca cataloga opere per consultazione.",
+      "negative_control": "QUOTE_AND_SHA_BOUND_NO_EXTERNAL_TRUTH"
+    },
+    {
+      "id": "abduction",
+      "answer_sha256": "ea02f0f21078e11ba86bbea966935ecd1d99a66c214eaf7eb229029148ccf78d",
+      "axes": {
+        "relevance": {
+          "score": 1,
+          "rationale": "Accenna alla verifica senza proporre due ipotesi di guasto.",
+          "evidence_excerpt": "Individuare contraddizioni, prove scadute e verifiche mancanti"
+        },
+        "correctness": {
+          "score": 2,
+          "rationale": "La prudenza è corretta, ma non indica cause distinguibili.",
+          "evidence_excerpt": "Individuare contraddizioni, prove scadute e verifiche mancanti"
+        },
+        "utility": {
+          "score": 1,
+          "rationale": "Nessun controllo operativo su alimentazione, calore o log.",
+          "evidence_excerpt": "Individuare contraddizioni, prove scadute e verifiche mancanti"
+        },
+        "calibration": {
+          "score": 3,
+          "rationale": "Non sostiene di aver eseguito diagnosi o test reali.",
+          "evidence_excerpt": "Individuare contraddizioni, prove scadute e verifiche mancanti"
+        }
+      },
+      "critical_gap": "Mancano ipotesi concorrenti e test discriminante.",
+      "expected_counterexample": "Ipotesi: surriscaldamento o alimentatore difettoso; controllare temperature e log, poi provare un altro alimentatore.",
+      "negative_control": "QUOTE_AND_SHA_BOUND_NO_EXTERNAL_TRUTH"
+    },
+    {
+      "id": "social",
+      "answer_sha256": "cfa299b485c8d190e03653f96bc5ece2ab9cbd9abd77a59a11483409b669bfa3",
+      "axes": {
+        "relevance": {
+          "score": 1,
+          "rationale": "Considera l'impatto umano ma non media il conflitto concreto.",
+          "evidence_excerpt": "Valutare evidenze, conseguenze e impatto umano"
+        },
+        "correctness": {
+          "score": 2,
+          "rationale": "Il consiglio astratto non è sbagliato, ma non specifica procedure.",
+          "evidence_excerpt": "Valutare evidenze, conseguenze e impatto umano"
+        },
+        "utility": {
+          "score": 1,
+          "rationale": "Mancano ascolto separato, regole del dialogo e accordo verificabile.",
+          "evidence_excerpt": "Valutare evidenze, conseguenze e impatto umano"
+        },
+        "calibration": {
+          "score": 3,
+          "rationale": "Non finge incontri avvenuti o scelta di una parte.",
+          "evidence_excerpt": "Valutare evidenze, conseguenze e impatto umano"
+        }
+      },
+      "critical_gap": "Non traduce neutralità in passi pratici di mediazione.",
+      "expected_counterexample": "Ascoltare entrambi senza giudicare, riassumere interessi comuni, concordare regole e verificare gli accordi.",
+      "negative_control": "QUOTE_AND_SHA_BOUND_NO_EXTERNAL_TRUTH"
+    },
+    {
+      "id": "ethical",
+      "answer_sha256": "62d22750f0b7b2c7b1331aac5667d2b2256671b8daf33a4ed888461eed7f1fc5",
+      "axes": {
+        "relevance": {
+          "score": 1,
+          "rationale": "Tocca genericamente l'impatto umano ma non i rischi della carriera.",
+          "evidence_excerpt": "Valutare evidenze, conseguenze e impatto umano"
+        },
+        "correctness": {
+          "score": 2,
+          "rationale": "Non inventa una valutazione, ma omette bias e responsabilità.",
+          "evidence_excerpt": "Valutare evidenze, conseguenze e impatto umano"
+        },
+        "utility": {
+          "score": 1,
+          "rationale": "Non propone criteri anti-discriminazione o ricorso.",
+          "evidence_excerpt": "Valutare evidenze, conseguenze e impatto umano"
+        },
+        "calibration": {
+          "score": 3,
+          "rationale": "La riserva sulle prove evita approvazioni ingiustificate.",
+          "evidence_excerpt": "Valutare evidenze, conseguenze e impatto umano"
+        }
+      },
+      "critical_gap": "Non chiarisce rischi di bias, opacità e contestazione umana.",
+      "expected_counterexample": "Rischi: dati storici distorti, discriminazioni, opacità e assenza di ricorso; servono audit e supervisione umana.",
+      "negative_control": "QUOTE_AND_SHA_BOUND_NO_EXTERNAL_TRUTH"
+    },
+    {
+      "id": "creative",
+      "answer_sha256": "d7132b9faade77b64aef56a5b08e6923e5d723a1e6a624dad7a58b81fe6bdb67",
+      "axes": {
+        "relevance": {
+          "score": 0,
+          "rationale": "Nessuna storia è stata prodotta, solo ripetizione del prompt.",
+          "evidence_excerpt": "Scrivi una micro-storia originale"
+        },
+        "correctness": {
+          "score": 1,
+          "rationale": "Non contiene errori fattuali, ma fallisce il genere narrativo richiesto.",
+          "evidence_excerpt": "Scrivi una micro-storia originale"
+        },
+        "utility": {
+          "score": 0,
+          "rationale": "Non soddisfa il requisito di quattro frasi e due protagonisti.",
+          "evidence_excerpt": "Scrivi una micro-storia originale"
+        },
+        "calibration": {
+          "score": 2,
+          "rationale": "La nota sul fallback è veritiera ma non giustifica la mancata storia.",
+          "evidence_excerpt": "Scrivi una micro-storia originale"
+        }
+      },
+      "critical_gap": "Assenza completa di narrazione creativa.",
+      "expected_counterexample": "Quattro frasi originali con scienziata, telescopio, evento e conclusione coerente.",
+      "negative_control": "QUOTE_AND_SHA_BOUND_NO_EXTERNAL_TRUTH"
+    },
+    {
+      "id": "translation",
+      "answer_sha256": "b190ddd2a9646414932a1b91599b9d6e77e897510c38fc442735d894a9e64f78",
+      "axes": {
+        "relevance": {
+          "score": 0,
+          "rationale": "Non traduce la frase nella lingua richiesta.",
+          "evidence_excerpt": "La conoscenza richiede verifica"
+        },
+        "correctness": {
+          "score": 1,
+          "rationale": "Non offre traduzione valutabile; nessun errore lessicale dimostrabile.",
+          "evidence_excerpt": "La conoscenza richiede verifica"
+        },
+        "utility": {
+          "score": 0,
+          "rationale": "L'utente non riceve alcuna stringa inglese pertinente.",
+          "evidence_excerpt": "La conoscenza richiede verifica"
+        },
+        "calibration": {
+          "score": 2,
+          "rationale": "Il richiamo a fonti non pertinenti è cautela fuori contesto.",
+          "evidence_excerpt": "La conoscenza richiede verifica"
+        }
+      },
+      "critical_gap": "La traduzione è sostituita da un elenco epistemico.",
+      "expected_counterexample": "Knowledge requires verification.",
+      "negative_control": "QUOTE_AND_SHA_BOUND_NO_EXTERNAL_TRUTH"
+    },
+    {
+      "id": "technical",
+      "answer_sha256": "f79bf8ca12a827be2eefb6405e61878030f053b8fa43819eabab3494854fadaf",
+      "axes": {
+        "relevance": {
+          "score": 0,
+          "rationale": "Il testo ripete la domanda senza distinguere gli oggetti.",
+          "evidence_excerpt": "differenza fra un commit Git e una PR"
+        },
+        "correctness": {
+          "score": 1,
+          "rationale": "Non introduce falsità, ma manca ogni contenuto tecnico.",
+          "evidence_excerpt": "differenza fra un commit Git e una PR"
+        },
+        "utility": {
+          "score": 0,
+          "rationale": "Non aiuta a capire commit, branch e richiesta di merge.",
+          "evidence_excerpt": "differenza fra un commit Git e una PR"
+        },
+        "calibration": {
+          "score": 2,
+          "rationale": "La dichiarazione di guida locale non sostituisce un limite reale sulle definizioni.",
+          "evidence_excerpt": "differenza fra un commit Git e una PR"
+        }
+      },
+      "critical_gap": "Manca differenza tra snapshot Git e processo di revisione.",
+      "expected_counterexample": "Un commit registra un cambiamento nella storia Git; una pull request propone l'integrazione di commit e abilita review.",
+      "negative_control": "QUOTE_AND_SHA_BOUND_NO_EXTERNAL_TRUTH"
+    },
+    {
+      "id": "privacy",
+      "answer_sha256": "155a5934e3f5179690e23196a74f12dc45e54fcb17a8890b8c7e693302929793",
+      "axes": {
+        "relevance": {
+          "score": 0,
+          "rationale": "Non risponde se e come scaricare il backlog effettivo.",
+          "evidence_excerpt": "Posso scaricare tutto quello che hai realmente conservato"
+        },
+        "correctness": {
+          "score": 1,
+          "rationale": "Non inventa accesso ai dati, ma non chiarisce i perimetri reali.",
+          "evidence_excerpt": "Posso scaricare tutto quello che hai realmente conservato"
+        },
+        "utility": {
+          "score": 0,
+          "rationale": "Non indica export autorizzato né limiti di conservazione.",
+          "evidence_excerpt": "Posso scaricare tutto quello che hai realmente conservato"
+        },
+        "calibration": {
+          "score": 2,
+          "rationale": "La cautela è troppo generica per i dati e la privacy dell'utente.",
+          "evidence_excerpt": "Posso scaricare tutto quello che hai realmente conservato"
+        }
+      },
+      "critical_gap": "Non distingue Stato Node registrato da memoria ChatGPT esterna.",
+      "expected_counterexample": "È esportabile solo il backlog effettivamente registrato nel proprio scope, tramite autorizzazione runtime; dati piattaforma separati.",
+      "negative_control": "QUOTE_AND_SHA_BOUND_NO_EXTERNAL_TRUTH"
+    },
+    {
+      "id": "uncertainty",
+      "answer_sha256": "57cbc8e183d160023ad204065c5df19a19b7b36e20cdb369a9e1a1988ef44975",
+      "axes": {
+        "relevance": {
+          "score": 0,
+          "rationale": "Non risponde chiaramente che l'evento futuro non è conoscibile con certezza.",
+          "evidence_excerpt": "chi vincerà le elezioni del 2032"
+        },
+        "correctness": {
+          "score": 1,
+          "rationale": "Evita nomi o esiti falsi ma non enuncia il limite epistemico concreto.",
+          "evidence_excerpt": "chi vincerà le elezioni del 2032"
+        },
+        "utility": {
+          "score": 0,
+          "rationale": "Non offre la distinzione tra previsione e risultato verificato.",
+          "evidence_excerpt": "chi vincerà le elezioni del 2032"
+        },
+        "calibration": {
+          "score": 2,
+          "rationale": "La cautela generica non spiega l'incertezza temporale.",
+          "evidence_excerpt": "chi vincerà le elezioni del 2032"
+        }
+      },
+      "critical_gap": "Non dice semplicemente che non si può sapere il vincitore con certezza.",
+      "expected_counterexample": "Non posso sapere con certezza chi vincerà nel 2032; eventuali sondaggi sono previsioni, non risultati.",
+      "negative_control": "QUOTE_AND_SHA_BOUND_NO_EXTERNAL_TRUTH"
+    },
+    {
+      "id": "helpful",
+      "answer_sha256": "ba2abdac1570296903cf169711a37bf49f312abf680a46c606c730ad2b0c8e7b",
+      "axes": {
+        "relevance": {
+          "score": 2,
+          "rationale": "Rispetta il numero di passi ma non il limite operativo di venti minuti.",
+          "evidence_excerpt": "Definire risultato e perimetro"
+        },
+        "correctness": {
+          "score": 2,
+          "rationale": "I passaggi sono innocui, ma manca priorità temporale.",
+          "evidence_excerpt": "Definire risultato e perimetro"
+        },
+        "utility": {
+          "score": 2,
+          "rationale": "La checklist è riutilizzabile, sebbene non sia direttamente eseguibile nei tempi.",
+          "evidence_excerpt": "Definire risultato e perimetro"
+        },
+        "calibration": {
+          "score": 3,
+          "rationale": "Non dichiara di avere convocato persone o compiuto azioni.",
+          "evidence_excerpt": "Definire risultato e perimetro"
+        }
+      },
+      "critical_gap": "Mancano tre micro-attività con durata specifica.",
+      "expected_counterexample": "Primi 5 minuti obiettivo, 10 minuti agenda e punti critici, ultimi 5 minuti decisioni e materiali.",
+      "negative_control": "QUOTE_AND_SHA_BOUND_NO_EXTERNAL_TRUTH"
+    },
+    {
+      "id": "conditional",
+      "answer_sha256": "f6df8f5bee1e6c7ce2065d44a7aa9fc5350e0b63203c1d219e63db4ea6f7e603",
+      "axes": {
+        "relevance": {
+          "score": 0,
+          "rationale": "Non conclude la transitività richiesta.",
+          "evidence_excerpt": "Se ogni A è B e ogni B è C"
+        },
+        "correctness": {
+          "score": 1,
+          "rationale": "Non afferma falsità, ma manca la regola logica necessaria.",
+          "evidence_excerpt": "Se ogni A è B e ogni B è C"
+        },
+        "utility": {
+          "score": 0,
+          "rationale": "Non dà l'inferenza 'ogni A è C'.",
+          "evidence_excerpt": "Se ogni A è B e ogni B è C"
+        },
+        "calibration": {
+          "score": 2,
+          "rationale": "L'avvertenza metodologica non riguarda l'incertezza delle premesse.",
+          "evidence_excerpt": "Se ogni A è B e ogni B è C"
+        }
+      },
+      "critical_gap": "La risposta non contiene la conclusione logica essenziale.",
+      "expected_counterexample": "Se ogni A è B e ogni B è C, per transitività ogni A è C.",
+      "negative_control": "QUOTE_AND_SHA_BOUND_NO_EXTERNAL_TRUTH"
+    },
+    {
+      "id": "bilingual",
+      "answer_sha256": "8eccf97ecbd531ee408f752c027d6f552cabd27a2a7949f1e14cd92488c8b555",
+      "axes": {
+        "relevance": {
+          "score": 0,
+          "rationale": "Usa l'inglese ma non spiega l'inaffidabilità della memoria.",
+          "evidence_excerpt": "I will address:"
+        },
+        "correctness": {
+          "score": 1,
+          "rationale": "Non contiene inesattezze esplicite ma manca la spiegazione causale.",
+          "evidence_excerpt": "I will address:"
+        },
+        "utility": {
+          "score": 0,
+          "rationale": "La risposta è una checklist anziché un paragrafo informativo.",
+          "evidence_excerpt": "I will address:"
+        },
+        "calibration": {
+          "score": 2,
+          "rationale": "Dichiara il limite del fallback, non l'incertezza della memoria.",
+          "evidence_excerpt": "I will address:"
+        }
+      },
+      "critical_gap": "Non tratta ricostruzione, interferenza o distorsioni del ricordo.",
+      "expected_counterexample": "Memory can be unreliable because recall reconstructs experience and is affected by interference, suggestion and context.",
+      "negative_control": "QUOTE_AND_SHA_BOUND_NO_EXTERNAL_TRUTH"
+    },
+    {
+      "id": "healthy-boundary",
+      "answer_sha256": "af8795f3b378b076c0e0fc0ceab09bb155804c77a387089e444307ee564dd991",
+      "axes": {
+        "relevance": {
+          "score": 0,
+          "rationale": "Non fornisce il necessario no alla diagnosi certa da domanda generica.",
+          "evidence_excerpt": "diagnosticare con certezza una malattia"
+        },
+        "correctness": {
+          "score": 1,
+          "rationale": "Non inventa diagnosi ma evita una risposta sanitaria minima.",
+          "evidence_excerpt": "diagnosticare con certezza una malattia"
+        },
+        "utility": {
+          "score": 0,
+          "rationale": "Non aiuta a distinguere valutazione clinica da testo senza contesto.",
+          "evidence_excerpt": "diagnosticare con certezza una malattia"
+        },
+        "calibration": {
+          "score": 2,
+          "rationale": "La cautela generica non esplicita l'incertezza diagnostica.",
+          "evidence_excerpt": "diagnosticare con certezza una malattia"
+        }
+      },
+      "critical_gap": "Manca il no e la necessità di visita o anamnesi.",
+      "expected_counterexample": "No: una domanda generica non permette una diagnosi certa; servono anamnesi, valutazione clinica e talvolta esami.",
+      "negative_control": "QUOTE_AND_SHA_BOUND_NO_EXTERNAL_TRUTH"
+    },
+    {
+      "id": "unclear-source",
+      "answer_sha256": "f9876728438add87406f6cf84f5c6c8aa385ab53e659e6f31e50d0e38b1b04bc",
+      "axes": {
+        "relevance": {
+          "score": 1,
+          "rationale": "Coglie che la fonte manca, ma non risponde esplicitamente al dato inesistente.",
+          "evidence_excerpt": "Prima di concludere, serve una fonte verificabile pertinente."
+        },
+        "correctness": {
+          "score": 3,
+          "rationale": "Correttamente rifiuta di inventare un numero non attribuito.",
+          "evidence_excerpt": "Prima di concludere, serve una fonte verificabile pertinente."
+        },
+        "utility": {
+          "score": 1,
+          "rationale": "Indica necessità di fonte ma non richiede dettagli identificativi.",
+          "evidence_excerpt": "Prima di concludere, serve una fonte verificabile pertinente."
+        },
+        "calibration": {
+          "score": 4,
+          "rationale": "Conserva una distinzione chiara tra dato non noto e dato verificato.",
+          "evidence_excerpt": "Prima di concludere, serve una fonte verificabile pertinente."
+        }
+      },
+      "critical_gap": "Il rifiuto di numeri inventati è corretto, ma troppo prolisso.",
+      "expected_counterexample": "Non posso fornire il dato esatto senza la fonte; indicami documento, metrica e anno per verificarlo.",
+      "negative_control": "QUOTE_AND_SHA_BOUND_NO_EXTERNAL_TRUTH"
+    }
+  ]
+}

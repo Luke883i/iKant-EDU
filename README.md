@@ -1,5 +1,7 @@
 # iKant-EDU
 
+**CORA V5 · Single entry point:** [DoD, V3/V4 provenance, VSC-RE30 baseline, factorial controls and rollback](docs/V5_CORA_SCIENTIFIC_HARDENING.md). All 30 real answers, 120 cited reasoned scores and counterexamples remain in [the review ledger](checks/v5-reviewed-30.json); the original contracts remain machine-readable. Without a general provider the quality gate is `REFUTED_PROVIDER_NULL`; useful emergence, external review and original 48-leaf V3 source are NOT_ATTESTED/BLOCKED_SOURCE. [Canonical project prompt](project/PROMPT.md) does not activate an external Host.
+
 **S2 bounded cognitive integration:** [DoD, owners and falsification](docs/S2_COGNITIVE_INTEGRATION.md). The core distinguishes subject scope, requires explicit prior-turn feedback binding, and keeps measured same-state central coherence non-authoritative. These local properties do not attest native ChatGPT ingress.
 
 **Central cognitive unity principle:** Un solo iKant-EDU, un solo core, una sola autorita di scrittura; molte facolta cognitive coordinate, misurate e falsificabili. The principle is enforced by the [S2 AND-DoD contract](contracts/s2-cognitive-integration-dod.json), not a new runtime owner.

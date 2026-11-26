@@ -1,0 +1,110 @@
+{
+  "schema": "ikant-v3-recovery-evidence/1",
+  "truth_status": "PARTIAL_SOURCE_ONLY",
+  "target_repo": "Luke883i/iKant-EDU",
+  "target_main_at_intake": "08637606e3f5db18950f407f3ca21c91b9d97b63",
+  "source_type": "RESEARCH_MEMO_NOT_ORIGINAL_JSON",
+  "source_title": "CONTRATTO_V3(1).md",
+  "source_sha256": "289febadf3df076a4cf629a4b2983319b313c73c783634a212ee2e65bb433da3",
+  "research_snapshot_commit": "c28fc33110267a2ff82142866b55710a56d6919d",
+  "research_snapshot_tree": "8587717b65feffc388ca4ff87be812faf2536928",
+  "declared": {
+    "v2_inherited": 36,
+    "v3_added": 12,
+    "v3_total": 48,
+    "categories": {
+      "SOURCE": 6,
+      "TARGET_RUNTIME": 34,
+      "EXTERNAL": 8
+    }
+  },
+  "recovered_added_12": [
+    {
+      "id": "ABS-SRC-01",
+      "kind": "SOURCE",
+      "title": "Unico metodo negli owner esistenti",
+      "provenance": "USER_SUPPLIED_RESEARCH_MEMO"
+    },
+    {
+      "id": "ABS-RUN-01",
+      "kind": "TARGET_RUNTIME",
+      "title": "Obiettivo astratto e obblighi per ogni input",
+      "provenance": "USER_SUPPLIED_RESEARCH_MEMO"
+    },
+    {
+      "id": "ABS-RUN-02",
+      "kind": "TARGET_RUNTIME",
+      "title": "Deduzione sotto premesse",
+      "provenance": "USER_SUPPLIED_RESEARCH_MEMO"
+    },
+    {
+      "id": "ABS-RUN-03",
+      "kind": "TARGET_RUNTIME",
+      "title": "Abduzione dichiarata e disambiguata",
+      "provenance": "USER_SUPPLIED_RESEARCH_MEMO"
+    },
+    {
+      "id": "ABS-RUN-04",
+      "kind": "TARGET_RUNTIME",
+      "title": "Astrazione con supporto e confini",
+      "provenance": "USER_SUPPLIED_RESEARCH_MEMO"
+    },
+    {
+      "id": "ABS-RUN-05",
+      "kind": "TARGET_RUNTIME",
+      "title": "Analogia senza falsa identità",
+      "provenance": "USER_SUPPLIED_RESEARCH_MEMO"
+    },
+    {
+      "id": "ABS-RUN-06",
+      "kind": "TARGET_RUNTIME",
+      "title": "Confutazione con effetto reale",
+      "provenance": "USER_SUPPLIED_RESEARCH_MEMO"
+    },
+    {
+      "id": "ABS-RUN-07",
+      "kind": "TARGET_RUNTIME",
+      "title": "Budget adattivo e prompt naturale",
+      "provenance": "USER_SUPPLIED_RESEARCH_MEMO"
+    },
+    {
+      "id": "ABS-RUN-08",
+      "kind": "TARGET_RUNTIME",
+      "title": "Osservatore verifica risposta vera nel consumer",
+      "provenance": "USER_SUPPLIED_RESEARCH_MEMO"
+    },
+    {
+      "id": "ABS-RUN-09",
+      "kind": "TARGET_RUNTIME",
+      "title": "Voce naturale per qualunque tema ammissibile",
+      "provenance": "USER_SUPPLIED_RESEARCH_MEMO"
+    },
+    {
+      "id": "ABS-EXT-01",
+      "kind": "EXTERNAL",
+      "title": "Valutazione semantica cieca su casi nuovi",
+      "provenance": "USER_SUPPLIED_RESEARCH_MEMO"
+    },
+    {
+      "id": "ABS-EXT-02",
+      "kind": "EXTERNAL",
+      "title": "Parità reale fra chat EDU e MCP",
+      "provenance": "USER_SUPPLIED_RESEARCH_MEMO"
+    }
+  ],
+  "missing_v2_original_json": {
+    "count": 36,
+    "ids": [],
+    "sha": null,
+    "git_commit": null,
+    "status": "UNAVAILABLE_DO_NOT_INVENT"
+  },
+  "missing_v3_original_json": {
+    "sha": null,
+    "git_commit": null,
+    "status": "UNAVAILABLE_DO_NOT_INVENT"
+  },
+  "acceptance": "BLOCKED_SOURCE",
+  "exact_preservation_claim": false,
+  "note": "An uploaded research narrative states 36 inherited and 12 added. It does not contain the source JSON object or source Git blob. Do not infer 48/48 semantic identity from counts."
+}

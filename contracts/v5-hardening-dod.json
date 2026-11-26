@@ -1,0 +1,221 @@
+{
+  "schema": "ikant-cora-v5-hardening/1",
+  "base_main": "08637606e3f5db18950f407f3ca21c91b9d97b63",
+  "pr10_intake_head": "fc63e2746cbf2999576cfed3838a5d2a54e9813e",
+  "a0": "Evidence-gated general-purpose iKant evaluation without hidden source substitutions, unsafe self-certification or unobserved emergence.",
+  "root": "AND(S1..S3,R1..R7,E1..E4,48v3,26v4)",
+  "status": "QUALIFICATION_NOT_PRODUCT_PASS",
+  "source": {
+    "v3_declared": 48,
+    "v3_memo_recovered": 12,
+    "v3_unverified": 36,
+    "v4_declarations": 26,
+    "v3_original": "BLOCKED_SOURCE",
+    "crosswalk_kind": "TRACE_LINKS_NOT_IDENTITY",
+    "mapping": {
+      "ABS-SRC-01": [
+        "V4-S01",
+        "V4-S03"
+      ],
+      "ABS-RUN-01": [
+        "V4-R03"
+      ],
+      "ABS-RUN-02": [
+        "V4-R02"
+      ],
+      "ABS-RUN-03": [
+        "V4-R04"
+      ],
+      "ABS-RUN-04": [
+        "V4-R13"
+      ],
+      "ABS-RUN-05": [
+        "V4-R13"
+      ],
+      "ABS-RUN-06": [
+        "V4-R05",
+        "V4-R06"
+      ],
+      "ABS-RUN-07": [
+        "V4-R01"
+      ],
+      "ABS-RUN-08": [
+        "V4-R05",
+        "V4-R06"
+      ],
+      "ABS-RUN-09": [
+        "V4-R01",
+        "V4-R13"
+      ],
+      "ABS-EXT-01": [
+        "V4-E01"
+      ],
+      "ABS-EXT-02": [
+        "V4-E02",
+        "V4-R15"
+      ]
+    }
+  },
+  "evaluation": {
+    "name": "VSC-RE",
+    "reviewer_class": "ASSISTANT_SAME_AUTHOR_NOT_INDEPENDENT",
+    "axes": [
+      "relevance",
+      "correctness",
+      "utility",
+      "calibration"
+    ],
+    "axis_scale": [
+      0,
+      4
+    ],
+    "per_axis_reason": true,
+    "answer_sha_required": true,
+    "reference_required": true,
+    "minimum_manual_examples": 30,
+    "independent_validation": "BLOCKED_EXTERNAL"
+  },
+  "causal": {
+    "arms": [
+      "ALL_ON",
+      "A_OFF",
+      "B_OFF",
+      "BOTH_OFF"
+    ],
+    "experimental_unit": "SCENARIO_NOT_REPHRASING",
+    "require_all_receipts": true,
+    "require_same_provider": true,
+    "require_same_state": true,
+    "minimum_independent_holdout_cases": 100,
+    "minimum_pairwise_reviewed_cases": 30,
+    "bootstrap_replicates": 1000,
+    "confidence": 0.95,
+    "required_interaction_lower_bound": 0,
+    "required_gain_lower_bound": 0.05,
+    "required_negative_control": true,
+    "reported_cost": true,
+    "positive_status": "NOT_ATTESTED"
+  },
+  "leaves": [
+    {
+      "id": "V5H-S1",
+      "kind": "SOURCE",
+      "requirement": "Git HEAD, tree, original v3 byte provenance",
+      "owner": "PR10 + source evidence",
+      "oracle": "Git readback, fail-closed missing 36",
+      "acceptance": "UNPROVEN"
+    },
+    {
+      "id": "V5H-S2",
+      "kind": "SOURCE",
+      "requirement": "Complete 12-to-26 crosswalk without inventing 36",
+      "owner": "v3/v4 contracts",
+      "oracle": "all 12 mapped, all 26 statuses explicit",
+      "acceptance": "UNPROVEN"
+    },
+    {
+      "id": "V5H-S3",
+      "kind": "SOURCE",
+      "requirement": "Preserve core, 17 Gold, StateVault and permissions",
+      "owner": "src owners",
+      "oracle": "no production API or schema edits",
+      "acceptance": "UNPROVEN"
+    },
+    {
+      "id": "V5H-R1",
+      "kind": "TARGET_RUNTIME",
+      "requirement": "Reasoned VSC-RE judging of actual transcript",
+      "owner": "review audit module",
+      "oracle": "4 axes, answer digest, textual justification",
+      "acceptance": "UNPROVEN"
+    },
+    {
+      "id": "V5H-R2",
+      "kind": "TARGET_RUNTIME",
+      "requirement": "Judge bias and validity controls",
+      "owner": "review audit module",
+      "oracle": "swap/repeat/length negative controls",
+      "acceptance": "UNPROVEN"
+    },
+    {
+      "id": "V5H-R3",
+      "kind": "TARGET_RUNTIME",
+      "requirement": "Transparent missing assessment",
+      "owner": "review audit module",
+      "oracle": "no automatic proxy promotion to semantic pass",
+      "acceptance": "UNPROVEN"
+    },
+    {
+      "id": "V5H-R4",
+      "kind": "TARGET_RUNTIME",
+      "requirement": "Four-arm causal factorial actual consumer",
+      "owner": "causal script",
+      "oracle": "matched state/provider, receipt, output, mode",
+      "acceptance": "UNPROVEN"
+    },
+    {
+      "id": "V5H-R5",
+      "kind": "TARGET_RUNTIME",
+      "requirement": "Paired uncertainty with cluster unit = scenario",
+      "owner": "causal qualification",
+      "oracle": "bootstrap CI and placebo, reject pseudo-replication",
+      "acceptance": "UNPROVEN"
+    },
+    {
+      "id": "V5H-R6",
+      "kind": "TARGET_RUNTIME",
+      "requirement": "Useful synergy across genuinely held-out scenarios",
+      "owner": "causal qualification",
+      "oracle": "reviewed Q, CI lower>0, negatives, budget",
+      "acceptance": "UNPROVEN"
+    },
+    {
+      "id": "V5H-R7",
+      "kind": "TARGET_RUNTIME",
+      "requirement": "Report remains downloadable and never fabricated",
+      "owner": "Actions CI",
+      "oracle": "artifact with manifests and statuses",
+      "acceptance": "UNPROVEN"
+    },
+    {
+      "id": "V5H-E1",
+      "kind": "EXTERNAL",
+      "requirement": "Independent source for all 48 v3 leaves",
+      "owner": "original human/Git",
+      "oracle": "BLOCKED_SOURCE while 36 absent",
+      "acceptance": "UNPROVEN"
+    },
+    {
+      "id": "V5H-E2",
+      "kind": "EXTERNAL",
+      "requirement": "Semantic review calibrated by another reviewer",
+      "owner": "reviewer",
+      "oracle": "BLOCKED_EXTERNAL: assistant self-review is not independent",
+      "acceptance": "UNPROVEN"
+    },
+    {
+      "id": "V5H-E3",
+      "kind": "EXTERNAL",
+      "requirement": "Generalization outside authored corpus",
+      "owner": "evaluator",
+      "oracle": "NOT_ATTESTED without unexposed holdout",
+      "acceptance": "UNPROVEN"
+    },
+    {
+      "id": "V5H-E4",
+      "kind": "EXTERNAL",
+      "requirement": "Host export, privacy and release human approval",
+      "owner": "Host/owner",
+      "oracle": "BLOCKED_EXTERNAL",
+      "acceptance": "UNPROVEN"
+    }
+  ],
+  "exclusions": [
+    "NO_SECOND_CORE",
+    "NO_SECOND_WRITER",
+    "NO_NEW_GOLD",
+    "NO_FAKE_HOLDOUT",
+    "NO_CLAIM_OF_CONSCIOUSNESS",
+    "NO_PROMPT_IMPLIES_NODE_EXECUTION"
+  ]
+}
