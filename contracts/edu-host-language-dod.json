@@ -1,0 +1,40 @@
+{
+  "schema": "ikant-edu-host-language-dod/1",
+  "target": "Luke883i/iKant-EDU",
+  "mode": "EDU_HOST_LANGUAGE_RELAY",
+  "a0": {
+    "actors": ["human user", "ChatGPT Host (external language author)", "verified Node session-chat", "existing cognitiveTurn", "existing StateVault"],
+    "behavior": "For every actually delivered EDU event Node compiles real cognitive faculties into a bounded host-language request, waits for a correlated answer candidate, validates it in cognitiveTurn and only then publishes the original Node OneShell A and commits the existing state owner.",
+    "state": "Exactly one existing StateVault; no second writer; same Node process for continuity; durable state only with prior explicit operator and user grants.",
+    "ux": "A is unmodified verified Node answer; B/PROVA carry small evidence and a linkable JSONL event stream; six existing slots remain vertically stacked.",
+    "effects": "Host completion text is untrusted candidate data, not native runtime attestation. No automatic ChatGPT hook or authorization from a prompt.",
+    "exclusions": ["no API credential dependency in EDU host-language mode", "no local fallback quality expansion", "no new cognitive owner", "no autonomous host invocation", "no uncontrolled retry", "no native UI proof by CI"],
+    "acceptance": "AND(SOURCE,TARGET_RUNTIME,EXTERNAL); no averaging and no false host claim"
+  },
+  "priority_decision": [
+    {"rank": "P0", "issue": "No actual Host language request/response port", "resolution": "New two-phase JSONL ingress within session-chat and existing source-verified bootstrap", "reason": "Without transport, every subsequent cognitive improvement is unused"},
+    {"rank": "P0", "issue": "Faculty schema mismatch", "resolution": "Compiler consumes actual boolean long_horizon plus core mode; ablation removes guidance", "reason": "E2E consumer data, not a synthetic fixture, is the oracle"},
+    {"rank": "P0", "issue": "Forged A and non-atomic state", "resolution": "Only existing core validates Host candidate, then StateVault commits; wrong correlation and timeout produce blank A", "reason": "A result from Host alone is never a runtime receipt"},
+    {"rank": "P0", "issue": "Lost continuity", "resolution": "One source verification and long-lived Node process; turn counter and request IDs linked", "reason": "Process restart cannot be represented as continuity"},
+    {"rank": "P1", "issue": "Poor factual/ontological answer in no-provider mode", "resolution": "Use an actual authorized Host model candidate instead of enhancing formatFallback", "reason": "Quality depends on live host behavior and needs separate semantic review"},
+    {"rank": "P1", "issue": "Slow per-turn download / handoff", "resolution": "No new ZIP between turns of one verified active process", "reason": "Download once, source lock once, subsequent requests through same stdin/stdout"},
+    {"rank": "P1", "issue": "Dense OneShell and inaccessible telemetry", "resolution": "Preserve six-slot minimal UI; retain raw JSONL request, completion and owner receipt for authorized export", "reason": "UI content and full diagnostics are separate and link existence is external"},
+    {"rank": "P2", "issue": "Fallback keyword identity fragility", "resolution": "No fallback enlargement; tested Host natural language path; keep degraded mode clearly identified", "reason": "Not a blocker once verified Host-language path is active"}
+  ],
+  "leaves": [
+    {"id": "S1", "kind": "SOURCE", "oracle": "Same source-lock/Git HEAD verification and original Source Files graph; no new writer or core", "negative": "Wrong HEAD or pasted receipt rejects startup"},
+    {"id": "S2", "kind": "SOURCE", "oracle": "One minimal compiler change in existing openai-responses module consumes actual planning shape", "negative": "Physical planning mutant removes instruction and fails exact E2E oracle"},
+    {"id": "S3", "kind": "SOURCE", "oracle": "Prompt, bootstrap and Host language port disclose no ChatGPT native hook", "negative": "Test rejects claims of automatic delivery or Host writing A"},
+    {"id": "R1", "kind": "TARGET_RUNTIME", "oracle": "One verified Node emits bounded faculty instructions, raw input, prompt hash and challenge", "negative": "Malformed turn or unverified source yields no language request"},
+    {"id": "R2", "kind": "TARGET_RUNTIME", "oracle": "Completion is correlated, checked as provider data and accepted by original core owner", "negative": "Mismatched, extra-field or replayed completion never authors A"},
+    {"id": "R3", "kind": "TARGET_RUNTIME", "oracle": "Two actual requests in one process yield turn 1 then turn 2 and original SHA receipts", "negative": "Duplicate ID or concurrent turn yields blank A"},
+    {"id": "R4", "kind": "TARGET_RUNTIME", "oracle": "Host channel closed or timeout fails closed without a fabricated success", "negative": "No completion produces no verified OneShell answer"},
+    {"id": "R5", "kind": "TARGET_RUNTIME", "oracle": "Real planning faculty has direct/ablation distinction in instructions", "negative": "Physical mutation of planning compiler killed by native test"},
+    {"id": "R6", "kind": "TARGET_RUNTIME", "oracle": "Native npm test, existing V5 source-lock baseline, real mutants, Host ingress and source closure all remain green", "negative": "Do not weaken historical V5 pins or repeat live API claims"},
+    {"id": "E1", "kind": "EXTERNAL", "oracle": "Host runtime actually receives EVERY EDU ChatGPT message and relays completion to the verified Node process", "status": "BLOCKED_EXTERNAL"},
+    {"id": "E2", "kind": "EXTERNAL", "oracle": "Independent Host identity, actual model generation and native ChatGPT rendering witness", "status": "NOT_ATTESTED"},
+    {"id": "E3", "kind": "EXTERNAL", "oracle": "Quality >=3.4/4 and same-model causal improvement on unseen, blind-reviewed tasks", "status": "NOT_ATTESTED"}
+  ],
+  "current_global": "NOT_SATISFIED_UNTIL_EXTERNAL_WITNESS",
+  "rollback": "Revert only Host language coordination commits in reverse order. Source-lock, StateVault ownership, ontology and original v5 reviewed baseline remain valid."
+}
