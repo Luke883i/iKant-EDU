@@ -62,6 +62,8 @@ jobs:
         run: node --test test/v5-review-ledger.test.mjs
       - name: V5H causal qualification and placebo negatives
         run: node --test test/v5-causal-qualification.test.mjs
+      - name: VSC30 transcript-bound independent source and same-author negative gates
+        run: node --test test/v5-review-30.test.mjs
       - name: V5H native e2e batch
         run: node --test test/e2e.test.mjs
       - name: V5H native PR3 and session batch
@@ -82,6 +84,7 @@ jobs:
           node scripts/v5-crosswalk-audit.mjs > v5-crosswalk-status.json
           node scripts/v5-review-ledger.mjs --behavior=v5-behavioral-report.json --template=v5-review-template.json > v5-review-status.json
           node scripts/v5-causal-qualification.mjs --factorial=v5-factorial-report.json > v5-causal-qualification-status.json
+          node scripts/v5-review-30.mjs --out=v5-reviewed-30-analysis.json
       - name: Upload reproducible V5 reports (not independent approvals)
         uses: actions/upload-artifact@v4
         with:
@@ -94,6 +97,7 @@ jobs:
             v5-review-status.json
             v5-review-template.json
             v5-causal-qualification-status.json
+            v5-reviewed-30-analysis.json
           if-no-files-found: error
       - run: npm run falsify
       - run: npm run atlas:check

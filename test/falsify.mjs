@@ -208,13 +208,16 @@ const mutations=[
  ['pr3_cont_operator_grant','src/session-chat.mjs','if(a.persist && (!allowDurable||!vault.db))','if(false)','PR3 CONTINUITY negative: no durable'],
  ['pr3_cont_source_origin','src/session-chat.mjs',"source_git_head:observedSource?.expected_head??'NOT_ATTESTED'","source_git_head:'ffffffffffffffffffffffffffffffffffffffff'",'PR3 CONTINUITY negative: no durable'],
  ['pr3_cont_forged_receipt','src/session-chat.mjs',"sourceReceipt&&isLocalSourceReceipt(sourceReceipt)?sourceReceipt:null","sourceReceipt",'PR3 CONTINUITY negative: JSON-shaped'],
+ ['vsc30_fake_judge','checks/v5-reviewed-30.json','"independent": false','"independent": true','VSC30: every response generated'],
+ ['vsc30_answer_hash','checks/v5-reviewed-30.json','d6e0ee0f8a5f143acdf207b9fbc7e17a2774a914771b863efd510c70edd513a2','0000000000000000000000000000000000000000000000000000000000000000','VSC30: every response generated'],
 ];
 function run(args,cwd,timeout=6500){return spawnSync(process.execPath,args,{cwd,encoding:'utf8',timeout,maxBuffer:1024*1024});}
 const temp=mkdtempSync(join(tmpdir(),'ikant-physical-mutants-'));
 const oracleNames=[...readFileSync(join(root,tests),'utf8').matchAll(/^test\('([^'\n]+)'/gm)].map(x=>x[1]);
 let results=[];try{
   for(const [id,path,before,after,oracle] of mutations.slice(Number(process.env.MUTANT_START??0),process.env.MUTANT_END?Number(process.env.MUTANT_END):undefined)){
-    const selectedTest=id.startsWith('pr3_local_')?'test/pr3-session-chat.test.mjs':
+    const selectedTest=id.startsWith('vsc30_')?'test/v5-review-30.test.mjs':
+      id.startsWith('pr3_local_')?'test/pr3-session-chat.test.mjs':
       id.startsWith('pr3_visual_')?'test/pr3-visual.test.mjs':
       id.startsWith('pr3_prompt_')?'test/pr3-contract.test.mjs':
       id.startsWith('pr3_lock_')?'test/pr3-source-lock.test.mjs':
@@ -223,7 +226,7 @@ let results=[];try{
       [...readFileSync(join(root,selectedTest),'utf8').matchAll(/^test\('([^'\n]+)'/gm)].map(x=>x[1]);
     if(!expectedNames.some(n=>n.includes(oracle))){results.push({id,outcome:'INVALID_ORACLE_NOT_MATCHED',oracle});continue;}
     const folder=join(temp,id);
-    for(const dir of ['src','test','project','contracts','.github','scripts','assets'])cpSync(join(root,dir),join(folder,dir),{recursive:true});
+    for(const dir of ['src','test','project','contracts','.github','scripts','assets','checks'])cpSync(join(root,dir),join(folder,dir),{recursive:true});
     for(const file of ['ontology.json','README.md','package.json'])cpSync(join(root,file),join(folder,file));
     // A failing baseline must not be misreported as a killed mutant.
     // Read the actual target-owned oracle before changing any source bytes.
