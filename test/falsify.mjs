@@ -219,6 +219,9 @@ const mutations=[
  ['edu_host_false_model','src/session-chat.mjs',"host_model:'NOT_ATTESTED'","host_model:'HOST_PROVEN'",'EDU P0: source-verified Host linguistic relay'],
  ['edu_host_challenge','src/session-chat.mjs','e.challenge!==pending.challenge','false','EDU P0 negative: forged completion'],
  ['edu_host_owner','src/session-chat.mjs',"hostIngressAccepted(raw,a.text,sourceReceipt):hostIngressBlank('ALREADY_APPLIED')","hostIngressBlank('HOST_OWNER_BYPASS'):hostIngressBlank('ALREADY_APPLIED')",'EDU P0: source-verified Host linguistic relay'],
+ ['edu_host_identity','src/openai-responses.mjs',"if(prompt.subject_scope==='SOFTWARE')hints.push(","if(false)hints.push(",'EDU P0: real core identity'],
+ ['edu_host_social_single','src/openai-responses.mjs',"else if(stakeholders.length===1 && Array.isArray(f.r9_social_review) && f.r9_social_review.includes(stakeholders[0]))","else if(false)",'EDU P0: real core single-stakeholder'],
+ ['edu_host_compact','src/session-chat.mjs',"providerOverride:hostProvider,compactHostFrame:true","providerOverride:hostProvider,compactHostFrame:false",'EDU P0: source-verified Host linguistic relay'],
 
 
 ];
