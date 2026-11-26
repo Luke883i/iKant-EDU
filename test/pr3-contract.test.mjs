@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 const prompt=readFileSync(new URL('../project/PROMPT.md',import.meta.url),'utf8');
+const owner=readFileSync(new URL('../project/ONESHELL_PRESENTATION.md',import.meta.url),'utf8');
 const doc=JSON.parse(readFileSync(new URL('../contracts/pr3-session-chat-oneshell-dod.json',import.meta.url),'utf8'));
 test('PR3 PROMPT: explicit session-chat local runner is not auto-activated by prompt',()=>{
  assert.ok(Buffer.byteLength(prompt,'utf8')<=8000);
@@ -95,8 +96,10 @@ test('F1-F4 reticular contract has non-compensatory SOURCE, TARGET_RUNTIME and E
  assert.equal(contract.nodes.find(n=>n.id==='X2').state,'BLOCKED_EXTERNAL');
  const prompt=readFileSync(new URL('../project/PROMPT.md',import.meta.url),'utf8');
  assert.ok(Buffer.byteLength(prompt,'utf8')<=8000);
- assert.match(prompt,/six VERTICAL stacked full-width sections/);
- assert.match(prompt,/A THEN B, NEVER parallel/);
+ assert.match(owner,/vertical, full-width stack/i);
+ assert.match(owner,/never parallel/i);
+ assert.match(prompt,/project\/ONESHELL_PRESENTATION\.md/);
+ assert.doesNotMatch(prompt,/19 \/ 18 px|logo 24[–-]30 px/);
 });
 
 test('F4 documentation: README and historical visual guide agree on vertical desktop/mobile',()=>{
@@ -111,10 +114,12 @@ test('BRAND prompt+DoD: exact canonical OneShell header, no seventh slot or unve
  const p=prompt;
  const primary=JSON.parse(readFileSync(new URL('../contracts/session-chat-a-owner-dod.json',import.meta.url),'utf8'));
  const legacy=JSON.parse(readFileSync(new URL('../contracts/pr3-session-chat-oneshell-dod.json',import.meta.url),'utf8'));
- for(const phrase of ['Header BEFORE ESITO','logo - iKant OneShell',
-    'assets/branding/ikant-oneshell.png','SHA-256 readback','LIGHT backing',
-    'Missing logo: title-only + diagnostic','no seventh semantic slot'])
-  assert.ok(p.includes(phrase),phrase);
+ for(const phrase of ['assets/branding/ikant-oneshell.png','SHA-256 readback',
+    'light patch','R0','R1','R2','R3','R4','R5','R6','six semantic slots'])
+  assert.ok(owner.toLowerCase().includes(phrase.toLowerCase()),phrase);
+ assert.match(p,/no seventh semantic slot/);
+ assert.match(owner,/\*\*A · Voce iKant\*\*/);
+ assert.match(owner,/\*\*B · Voce Host\*\*/);
  assert.equal(Buffer.byteLength(p,'utf8')<=8000,true);
  assert.equal(primary.brand_identity.heading,'iKant OneShell');
  assert.equal(primary.brand_identity.external_ui,'BLOCKED_EXTERNAL');
