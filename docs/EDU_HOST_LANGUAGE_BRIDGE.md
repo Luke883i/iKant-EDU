@@ -52,3 +52,20 @@ Tutto il protocollo è oggetto di `test/session-host-language.test.mjs`. Il cont
 **Accettazione:** test di repository e prove locali possono raggiungere `PASS_SCOPED`. Il requisito che ChatGPT intercetti automaticamente tutti i messaggi, consegni sempre il candidato al Node e renda la UI rimane `BLOCKED_EXTERNAL`, finché non esiste una verifica reale della piattaforma; non è risolto dal solo commit. L'obiettivo cognitivo 3,4/4 e il vantaggio contro lo stesso LLM isolato richiedono una valutazione futura su casi inediti.
 
 **Rollback:** revert della slice Host-language; gli altri ingressi e le API non vengono soppressi. Nessun nuovo owner o migrazione dati.
+
+## Copertura priorità dopo la review della PR #12
+
+| Priorità | Evidenza nella stessa HEAD | Verdetto onesto |
+|---|---|---|
+| P0 · Porta Host | Node emette challenge e richiesta, attende candidato, prova negativa forgery/timeout | `PASS_SCOPED` Node, `BLOCKED_EXTERNAL` Host nativo |
+| P0 · Facoltà | Input REALI del core: identità software, impatto sociale con **un solo** stakeholder, pianificazione 12 mesi; test positivi e ablazioni | `PASS_SCOPED` sui casi coperti, non 17/17 Gold né beneficio generalizzato |
+| P0 · A/receipt | Core verifica il candidato e soltanto Node pubblica A; late completion rifiutato | `PASS_SCOPED` locale, identità Host non attestata |
+| P0 · Continuità | 2 turni, requestId distinti, una sola verifica sorgente e un solo processo | `PASS_SCOPED` Node, ChatGPT dispatcher `BLOCKED_EXTERNAL` |
+| P1 · Risposta utile | Direttive `IDENTITY`, `SOCIAL`, `PLANNING` concrete, fallback lasciato invariato | qualità 3,4/4 `NOT_ATTESTED` |
+| P1 · Latenza | riuso dello stesso processo Node, nessun nuovo ZIP *fra* turni | riduzione latenza end-to-end `NOT_ATTESTED` |
+| P1 · OneShell e telemetria | solo Host relay con B/PROVA compatti; full receipt resta nei record JSONL e un dispatcher può salvarlo | consegna UI e link scaricabile `BLOCKED_EXTERNAL` |
+| P2 · Fallback | originale immutato; un provider realmente autorizzato evita il percorso degradato | `DEFERRED_BY_DESIGN`, ancora debole senza Host |
+
+La matrice machine-readable `contracts/edu-host-language-dod.json#priority_coverage` riferisce ciascuna priorità alle foglie SOURCE/TARGET_RUNTIME/EXTERNAL, con controprova e primo gap. I test non promuovono automaticamente un sottosistema da `PASS_SCOPED` a PASS prodotto.
+
+**Precisazione ontologica:** «la tua voce, il suo cervello» è una metafora funzionale, non una prova di intelligenza o autonomia mentale distinta. Il modello linguistico dell'Host continua a svolgere ampia parte del ragionamento e della conoscenza generale; **iKant aggiunge proprie regole di attenzione, controllo, memoria autorizzata, priorità e verifica**. Solo una valutazione cieca dello stesso modello con/senza quelle regole può dimostrare che il contributo sia utile. In assenza di dispatcher autorizzato in questa ChatGPT, non si deve attribuire al prodotto una risposta generata direttamente dalla chat.
