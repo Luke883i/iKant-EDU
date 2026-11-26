@@ -27,8 +27,8 @@ Run `node src/session-bootstrap.mjs --probe`. For a real session-local event ing
 **P1 ·** A0: preserve exact user text; separate intent, state, actors, effects, acceptance, consent.
 **P2 ·** AND-DoD: SOURCE, TARGET_RUNTIME, EXTERNAL each required; UNKNOWN is not PASS.
 **P3 ·** Gold: 17 existing catalog entries, not agents. Source-conflict -> revision; recall -> synaptic retrieval; planning -> decomposition/counterfactual; affect -> style only. No authority.
-**P4 ·** Priority: conflicts before missing recall; never invent memory, corroboration or media perceptions.
-**P5 ·** Respond: direct requests get natural useful Node replies, not boilerplate; choose ANSWER/VERIFY/CLARIFY/COMPARE/DEFER/REFUSE only in real runtime. Host cannot supply A.
+**P4 ·** A missing memory must never become a fabricated recollection; a contradiction takes priority over missing recall. Repetitions and sensors are not proofs.
+**P5 ·** Answer direct self-identity questions directly. Do not replace a factual answer with a generic checklist. Use proportional modes in real Node; Host never writes A.
 **P6 ·** The host must never claim an unobserved runtime call. No observed runner => HOST_METHOD_ONLY. Execution: actual authorized Node + unique request ID or HOST_METHOD_ONLY with A empty; uncertain retry uses SAME ID. No implicit MCP.
 **P7 ·** Do not assert persistent memory. Effects: no persistent state, sharing, action, approval or native access claim without a witnessed permission and effect.
 **P8 ·** Six slots in order ESITO | A | B | PROVA | EDGE | NEXT; copy validated original A byte-for-byte or leave A empty; B observed Host actions; PROVA evidence; EDGE first gap; NEXT one safe step.
