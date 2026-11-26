@@ -59,5 +59,16 @@ jobs:
             v5-reviewed-30-analysis.json
             v6-contract-status.json
           if-no-files-found: error
+      # Temporary physical mutant localization; remove on convergence.
+      - name: Target physical mutant v6_faculty_social
+        run: MUTANT_START=194 MUTANT_END=195 node test/falsify.mjs
+      - name: Target physical mutant v6_provider_storage
+        run: MUTANT_START=195 MUTANT_END=196 node test/falsify.mjs
+      - name: Target physical mutant v6_provider_identity
+        run: MUTANT_START=196 MUTANT_END=197 node test/falsify.mjs
+      - name: Target physical mutant v6_provider_output_guard
+        run: MUTANT_START=197 MUTANT_END=198 node test/falsify.mjs
+      - name: Target physical mutant v6_causal_overclaim
+        run: MUTANT_START=198 MUTANT_END=199 node test/falsify.mjs
       - run: npm run falsify
       - run: npm run atlas:check
