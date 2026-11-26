@@ -50,7 +50,7 @@ export function sessionChatOneShell({result,state,text,principal,session,persist
   receipt_class:'LOCAL_SOFTWARE_SELF_RECEIPT',native_chat_delivery:'NOT_ATTESTED',
   slots:Object.freeze(slots),text:rendered});
 }
-export function createSessionChatRuntime({vault=new StateVault(),principal='session-chat-local',provider=null,allowDurable=false,sourceReceipt=null}={}){
+export function createSessionChatRuntime({vault=new StateVault(),principal='session-chat-local',provider=null,allowDurable=false,sourceReceipt=null,allowReflectiveRepair=false}={}){
  if(typeof principal!=='string'||!SESSION.test(principal))throw new TypeError('LOCAL_PRINCIPAL_INVALID');
  const fingerprint=a=>sha(JSON.stringify([a.text,a.session,a.persist]));
  const observedSource=sourceReceipt&&isLocalSourceReceipt(sourceReceipt)?sourceReceipt:null;
@@ -67,12 +67,12 @@ export function createSessionChatRuntime({vault=new StateVault(),principal='sess
    }
    const proposed=await cognitiveTurn({text:a.text,state,principal,session:a.session,requestId:a.requestId,
     requestFingerprint:fingerprint(a),remember:false,shareMemoryWithProvider:false,
-    media:null,shareMediaWithProvider:false,feedback:null,provider});
+    media:null,shareMediaWithProvider:false,feedback:null,provider,allowReflectiveRepair});
    const evidence={state:proposed.state,result:proposed.result,text:a.text,principal,session:a.session};
    if(!verifyLocalTurnReceipt(evidence))throw new Error('LOCAL_PRECOMMIT_RECEIPT_FAILURE');
    const prelim=sessionChatOneShell({...evidence,persistence:{status:'NOT_COMMITTED_PREFLIGHT'},sourceReceipt:observedSource});
    projectOneShellVisual({frame:prelim,route:'SESSION_CHAT_LOCAL_NODE',originalAnswer:proposed.result.answer});
-   return proposed;
+   return {...proposed,archive:a.persist?{text:a.text,answer:proposed.result.answer,receipt:proposed.result.receipt}:null};
   },{durable:a.persist,eventType:'TURN'});
   if(result.noWrite===true)return Object.freeze({
     schema:'ikant-edu-session-chat-turn/1',status:'ALREADY_APPLIED',request_id:a.requestId,
@@ -91,7 +91,11 @@ export function createSessionChatRuntime({vault=new StateVault(),principal='sess
     answer:result.result.answer,receipt:result.result.receipt,persistence:result.persistence,
     permissions:result.result.permissions,oneshell:frame,visual,new_turn:true});
  }
- return Object.freeze({turn,vault,close(){vault.close();}});
+ function exportSession({session='default',approved=false}={}){
+  if(!allowDurable||!vault.db)throw new Error('LOCAL_EXPORT_OPERATOR_DISABLED');
+  return vault.exportBacklog(principal,session,{approved});
+ }
+ return Object.freeze({turn,exportSession,vault,close(){vault.close();}});
 }
 const safeError=err=>{
  const code=String(err?.message??'');
@@ -109,7 +113,7 @@ function configuredLocalRuntime(sourceReceipt){
    throw new Error('LOCAL_DURABILITY_OPERATOR_CONFIGURATION_INVALID');
  return createSessionChatRuntime({
   vault:new StateVault({dbPath:operatorAllowed?dbPath:null}),
-  allowDurable:operatorAllowed,sourceReceipt
+  allowDurable:operatorAllowed,sourceReceipt,allowReflectiveRepair:process.env.IKANT_ALLOW_REFLECTIVE_REPAIR==='1'
  });
 }
 export async function runLocalSessionLines(input=process.stdin,output=process.stdout,{sourceReceipt=null}={}){

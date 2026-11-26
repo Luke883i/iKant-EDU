@@ -628,10 +628,10 @@ test('STRESS: 1200 state transitions preserve scope, non-evidentiary psyche and 
   }
   assert.equal(s.turns,1200);
 });
-test('STORE minimality: two SQLite tables realize canonical snapshot and integrity metadata without third store',()=>{
+test('STORE minimality: one writer owns snapshot, metadata and explicit opt-in transcript archive',()=>{
   const v=new StateVault({dbPath:':memory:'});
   const names=v.db.prepare("SELECT name FROM sqlite_master WHERE type='table' ORDER BY name").all().map(x=>x.name);
-  assert.deepEqual(names,['events','sessions']);v.close();
+  assert.deepEqual(names,['events','sessions','turn_archive']);v.close();
 });
 
 

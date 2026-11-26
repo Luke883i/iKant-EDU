@@ -21,6 +21,7 @@ export const TOOLS=Object.freeze([
     shareMedia:boolean('Allow a typed *metadata-only* observation into provider prompt, with separate operator approval'),
     feedback:{type:'object',description:'Caller-attributed score for explicitly identified previous turn, enabled only by trusted operator configuration; requestId refers to prior request when ID-bound',properties:{correct:{type:'boolean'},turn:{type:'integer'},requestId:{type:'string'}},required:['correct','turn'],additionalProperties:false}},['text'])},
   {name:'ikant_evidence',description:'Record caller-attributed evidence without creating external truth or action permission.',inputSchema:schema({claimId:str('Stable identifier'),statement:str('Assertion'),sourceId:str('Source identity'),sourceType:str('user|document|repository|live|inference'),relation:str('SUPPORT|CONTRADICT|RETRACT'),session:str('Session key'),remember:boolean('User request plus operator enablement for durable state')},['claimId','statement','sourceId'])},
+  {name:'ikant_export',description:'Export recorded consented backlog only when a separate trusted Host authorizer approves this exact scope. Model arguments never authorize access. No native ChatGPT link is asserted.',inputSchema:schema({session:str('Authenticated-principal session key')})},
   {name:'ikant_memory_view',description:'Inspect bounded private session memory, in this authenticated principal only.',inputSchema:schema({session:str('Session key')})},
   {name:'ikant_forget_preview',description:'Preview a dependency-aware forget action. Committing requires a trusted user-side operator action, not a model-provided boolean.',inputSchema:schema({session:str('Session key'),id:str('Episode ID')},['id'])},
   {name:'ikant_schedule_preview',description:'Preview a schedule, never authorizes automated action or creates a task.',inputSchema:schema({session:str('Session key'),id:str('Task ID'),description:str('Task description'),dueAt:str('ISO-8601 due time')},['id','description','dueAt'])},
@@ -60,7 +61,7 @@ export function injectedProviderFromEnvironment(env=process.env){
     return text;
   };
 }
-export function createMcpRuntime({vault=new StateVault({dbPath:process.env.IKANT_DB??null}),principal='local',provider=null,allowPersistentWrites=false,allowProviderMemory=false,allowProviderMedia=false,allowFeedback=false}={}){
+export function createMcpRuntime({vault=new StateVault({dbPath:process.env.IKANT_DB??null}),principal='local',provider=null,allowPersistentWrites=false,allowProviderMemory=false,allowProviderMedia=false,allowFeedback=false,allowExport=false,exportAuthorizer=null,allowReflectiveRepair=false}={}){
   let locallyObserved=0;
   const fingerprint=(a)=>createHash('sha256').update(JSON.stringify([a.text,a.remember===true,a.shareMemory===true,a.media??null,a.shareMedia===true,a.feedback??null])).digest('hex');
   async function callTool(name,arg){
@@ -86,6 +87,12 @@ export function createMcpRuntime({vault=new StateVault({dbPath:process.env.IKANT
       }
       return engineeringSelfModel({sourceReceipt,question:a.question??null,goldId:a.goldId??null});
     }
+    if(name==='ikant_export'){
+      if(!allowExport||!vault.db)throw rpcError(-32020,'EXPORT_NOT_AUTHORIZED_OR_NOT_RECORDED');
+      if(typeof exportAuthorizer!=='function'||await exportAuthorizer({principal,session,purpose:'EXPORT_OWN_RECORDED_BACKLOG'})!==true)
+        throw rpcError(-32021,'EXPORT_TRUSTED_USER_APPROVAL_REQUIRED');
+      return vault.exportBacklog(principal,session,{approved:true});
+    }
     if(name==='ikant_perceive')return perceiveMedia(a.media);
     if(name==='ikant_long_plan')return proposeLongHorizon(a.text);
     if(name==='ikant_replan_preview'){
@@ -109,12 +116,12 @@ export function createMcpRuntime({vault=new StateVault({dbPath:process.env.IKANT
             return {state,result:{status:'ALREADY_APPLIED',turn:known.turn,request_id:a.requestId,answer_replay:'UNAVAILABLE_USE_READBACK'},noWrite:true};
           }
         }
-        const candidate=await cognitiveTurn({text:a.text,state,principal,session,remember:a.remember===true,provider,shareMemoryWithProvider:a.shareMemory===true&&allowProviderMemory,media:a.media??null,shareMediaWithProvider:a.shareMedia===true&&allowProviderMedia,feedback:a.feedback??null,requestId:a.requestId??null,requestFingerprint:a.requestId!=null?fingerprint(a):null});
+        const candidate=await cognitiveTurn({text:a.text,state,principal,session,remember:a.remember===true,provider,shareMemoryWithProvider:a.shareMemory===true&&allowProviderMemory,media:a.media??null,shareMediaWithProvider:a.shareMedia===true&&allowProviderMedia,feedback:a.feedback??null,allowReflectiveRepair,requestId:a.requestId??null,requestFingerprint:a.requestId!=null?fingerprint(a):null});
         const evidence={state:candidate.state,result:candidate.result,text:a.text,media:a.media??null,principal,session};
         if(!verifyLocalTurnReceipt(evidence))throw new Error('MCP_PRECOMMIT_TURN_RECEIPT_MISMATCH');
         // Preflight before any state write: malformed provider text cannot commit an unrenderable turn.
         runtimeOneShell({...evidence,persistence:{status:'NOT_COMMITTED_PREFLIGHT'}});
-        return candidate;
+        return {...candidate,archive:a.remember===true?{text:a.text,answer:candidate.result.answer,receipt:candidate.result.receipt}:null};
       },{durable:a.remember===true,eventType:'TURN'});
       // Verify the exact core state/answer/constitution before presenting a
       // runtime-owned shell. A retry never manufactures a second iKant answer.
@@ -187,7 +194,7 @@ export async function runStdio(runtime=createMcpRuntime()){
   runtime.vault.close();
 }
 function safeTokenMatch(a,b){if(typeof a!=='string'||typeof b!=='string')return false;const aa=Buffer.from(a),bb=Buffer.from(b);return aa.length===bb.length&&timingSafeEqual(aa,bb);}
-export function runHttp({port=0,host='127.0.0.1',token,allowedOrigins=[],dbPath=null,provider=null,principal='http-local',identities=null,allowPersistentWrites=false,allowProviderMemory=false,allowProviderMedia=false,allowFeedback=false}={}){
+export function runHttp({port=0,host='127.0.0.1',token,allowedOrigins=[],dbPath=null,provider=null,principal='http-local',identities=null,allowPersistentWrites=false,allowProviderMemory=false,allowProviderMedia=false,allowFeedback=false,allowExport=false,allowReflectiveRepair=false}={}){
   // The local prototype cannot verify a remote TLS proxy: no environment flag can confer that authority.
   if(!['127.0.0.1','::1'].includes(host))throw new Error('EXTERNAL_BIND_UNSUPPORTED_IN_LOCAL_CANDIDATE');
   if(identities!==null && token!==undefined)throw new Error('HTTP_IDENTITY_CONFIGURATION_CONFLICT');
@@ -203,7 +210,7 @@ export function runHttp({port=0,host='127.0.0.1',token,allowedOrigins=[],dbPath=
   // One shared vault and one runtime per authenticated identity. There is no
   // request field that may choose a principal. Tokens never enter session state.
   const vault=new StateVault({dbPath});
-  const clients=entries.map(entry=>({token:entry.token,runtime:createMcpRuntime({vault,principal:entry.principal,provider,allowPersistentWrites,allowProviderMemory,allowProviderMedia,allowFeedback})}));
+  const clients=entries.map(entry=>({token:entry.token,runtime:createMcpRuntime({vault,principal:entry.principal,provider,allowPersistentWrites,allowProviderMemory,allowProviderMedia,allowFeedback,allowExport,allowReflectiveRepair})}));
   const runtime=clients.length===1?clients[0].runtime:null;
   const server=createServer(async(req,res)=>{
     const origin=req.headers.origin;
@@ -257,6 +264,10 @@ async function operatorCli(command,arguments_){
       const outcome=await vault.transact(p,session,s=>addSchedule(s,{id,dueAt,description:desc.join(' '),approved:true},p,session),{durable:true,eventType:'SCHEDULE'});
       process.stdout.write(JSON.stringify({...outcome, state:undefined})+'\n');return;
     }
+    if(command==='export-cli'){
+      const [session]=arguments_;
+      process.stdout.write(JSON.stringify(vault.exportBacklog(p,session,{approved:true}))+'\n');return;
+    }
     if(command==='delete-cli'){
       const [session]=arguments_;
       process.stdout.write(JSON.stringify(vault.deleteSession(p,session,{approved:true}))+'\n');return;
@@ -270,16 +281,16 @@ async function main(){
     const s=readFileSync(repoReadme,'utf8'),rendered=atlasInReadme(s);
     if(mode==='atlas-check'){if(rendered!==s)throw new Error('ATLAS_DRIFT');process.stdout.write('ATLAS_VERIFIED\n');}
     else {writeFileSync(repoReadme,rendered);process.stdout.write('ATLAS_UPDATED\n');}
-  }else if(mode==='stdio'||!mode){await runStdio(createMcpRuntime({principal:process.env.IKANT_PRINCIPAL??'local',provider:injectedProviderFromEnvironment(),allowPersistentWrites:process.env.IKANT_ALLOW_PERSIST==='1',allowProviderMemory:process.env.IKANT_PROVIDER_MEMORY==='1',allowProviderMedia:process.env.IKANT_PROVIDER_MEDIA==='1',allowFeedback:process.env.IKANT_ALLOW_FEEDBACK==='1'}));}
+  }else if(mode==='stdio'||!mode){await runStdio(createMcpRuntime({principal:process.env.IKANT_PRINCIPAL??'local',provider:injectedProviderFromEnvironment(),allowPersistentWrites:process.env.IKANT_ALLOW_PERSIST==='1',allowProviderMemory:process.env.IKANT_PROVIDER_MEMORY==='1',allowProviderMedia:process.env.IKANT_PROVIDER_MEDIA==='1',allowFeedback:process.env.IKANT_ALLOW_FEEDBACK==='1',allowExport:process.env.IKANT_ALLOW_EXPORT==='1',allowReflectiveRepair:process.env.IKANT_ALLOW_REFLECTIVE_REPAIR==='1'}));}
   else if(mode==='http'){
     const token=process.env.IKANT_MCP_TOKEN;
     const identities=process.env.IKANT_HTTP_IDENTITIES_JSON?JSON.parse(process.env.IKANT_HTTP_IDENTITIES_JSON):null;
-    const {server}=runHttp({port:Number(process.env.IKANT_PORT??3000),host:process.env.IKANT_HOST??'127.0.0.1',token:identities?undefined:token,identities,allowedOrigins:(process.env.IKANT_ALLOWED_ORIGINS??'').split(',').filter(Boolean),dbPath:process.env.IKANT_DB??null,provider:injectedProviderFromEnvironment(),allowPersistentWrites:process.env.IKANT_ALLOW_PERSIST==='1',allowProviderMemory:process.env.IKANT_PROVIDER_MEMORY==='1',allowProviderMedia:process.env.IKANT_PROVIDER_MEDIA==='1',allowFeedback:process.env.IKANT_ALLOW_FEEDBACK==='1'});
+    const {server}=runHttp({port:Number(process.env.IKANT_PORT??3000),host:process.env.IKANT_HOST??'127.0.0.1',token:identities?undefined:token,identities,allowedOrigins:(process.env.IKANT_ALLOWED_ORIGINS??'').split(',').filter(Boolean),dbPath:process.env.IKANT_DB??null,provider:injectedProviderFromEnvironment(),allowPersistentWrites:process.env.IKANT_ALLOW_PERSIST==='1',allowProviderMemory:process.env.IKANT_PROVIDER_MEMORY==='1',allowProviderMedia:process.env.IKANT_PROVIDER_MEDIA==='1',allowFeedback:process.env.IKANT_ALLOW_FEEDBACK==='1',allowExport:process.env.IKANT_ALLOW_EXPORT==='1',allowReflectiveRepair:process.env.IKANT_ALLOW_REFLECTIVE_REPAIR==='1'});
     await new Promise(resolve=>server.once('listening',resolve));process.stderr.write(`iKant HTTP MCP ready on ${server.address().address}:${server.address().port} (local candidate)\n`);
   }else if(mode==='demo'){
     const r=await cognitiveTurn({text:args.join(' ')||'Aiutami a valutare una scelta'});
     process.stdout.write(JSON.stringify(r.result,null,2)+'\n');
-  }else if(['forget-cli','schedule-cli','delete-cli'].includes(mode))await operatorCli(mode,args);
+  }else if(['forget-cli','schedule-cli','delete-cli','export-cli'].includes(mode))await operatorCli(mode,args);
   else throw new Error(`UNKNOWN_MODE: ${mode}`);
 }
 if(process.argv[1] && fileURLToPath(import.meta.url)===fileURLToPath(new URL(`file://${process.argv[1]}`)))main().catch(e=>{process.stderr.write(e.message+'\n');process.exitCode=1;});

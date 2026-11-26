@@ -58,5 +58,7 @@ jobs:
         run: node --test test/pr3-visual.test.mjs
       - name: Full target-native test suite
         run: npm test
+      - name: V4 independent cognitive acceptance gate
+        run: node --test checks/v4-independent-cognitive.test.mjs
       - run: npm run falsify
       - run: npm run atlas:check

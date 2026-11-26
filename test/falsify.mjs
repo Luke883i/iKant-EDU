@@ -171,8 +171,8 @@ const mutations=[
  ['r9_claim_limit','src/core.mjs',"if(!next.claims[claimId] && Object.keys(next.claims).length>=MAX_CLAIMS)","if(false)",'R9 RESOURCE BOUNDS:'],
  ['r9_invalid_projection','src/core.mjs',"} catch {return false;} // Untrusted/corrupt projections must fail closed, never crash validation.","} catch {throw new Error('INVALID_MUTATED_PROJECTION');} // Untrusted/corrupt projections must fail closed, never crash validation.",'R9 INTEGRATION negative: corrupt'],
  // PR1 closure mutants: actual runtime authorization, identity and host projection.
- ['pr1_http_media_gate','src/server.mjs','allowProviderMedia,allowFeedback})','allowProviderMedia:false,allowFeedback})','HARDEN HTTP operator positive:'],
- ['pr1_http_feedback_gate','src/server.mjs','allowProviderMedia,allowFeedback})','allowProviderMedia,allowFeedback:false})','HARDEN HTTP operator positive:'],
+ ['pr1_http_media_gate','src/server.mjs','allowProviderMedia,allowFeedback,allowExport,allowReflectiveRepair})','allowProviderMedia:false,allowFeedback,allowExport,allowReflectiveRepair})','HARDEN HTTP operator positive:'],
+ ['pr1_http_feedback_gate','src/server.mjs','allowProviderMedia,allowFeedback,allowExport,allowReflectiveRepair})','allowProviderMedia,allowFeedback:false,allowExport,allowReflectiveRepair})','HARDEN HTTP operator positive:'],
  ['pr1_identity_bind','src/server.mjs','principal:entry.principal','principal:\'http-local\'','HARDEN HTTP principal:'],
  ['pr1_undeclared_args','src/server.mjs','if(!Object.hasOwn(spec.properties,key))','if(false)','HARDEN HTTP operator gates:'],
  ['pr1_duplicate_credential','src/server.mjs','principals.has(entry.principal)||tokens.has(entry.token)','false','HARDEN HTTP principal negative:'],

@@ -32,7 +32,12 @@ export class StateVault {
       this.db=new DatabaseSync(dbPath);
       this.db.exec(`PRAGMA foreign_keys=ON; PRAGMA secure_delete=ON; PRAGMA busy_timeout=1000;
         CREATE TABLE IF NOT EXISTS sessions(scope TEXT PRIMARY KEY, seq INTEGER NOT NULL, digest TEXT NOT NULL, state TEXT NOT NULL);
-        CREATE TABLE IF NOT EXISTS events(scope TEXT NOT NULL, seq INTEGER NOT NULL, event_type TEXT NOT NULL, state_digest TEXT NOT NULL, prev_hash TEXT NOT NULL, event_hash TEXT NOT NULL, PRIMARY KEY(scope,seq));`);
+        CREATE TABLE IF NOT EXISTS events(scope TEXT NOT NULL, seq INTEGER NOT NULL, event_type TEXT NOT NULL, state_digest TEXT NOT NULL, prev_hash TEXT NOT NULL, event_hash TEXT NOT NULL, archive_digest TEXT, PRIMARY KEY(scope,seq));
+        CREATE TABLE IF NOT EXISTS turn_archive(scope TEXT NOT NULL, seq INTEGER NOT NULL, payload TEXT NOT NULL, digest TEXT NOT NULL, PRIMARY KEY(scope,seq), FOREIGN KEY(scope) REFERENCES sessions(scope) ON DELETE CASCADE);`);
+      // Add an optional metadata digest to older two-table databases without
+      // rewriting historical event hashes or treating absent text as recovered.
+      if(!this.db.prepare('PRAGMA table_info(events)').all().some(c=>c.name==='archive_digest'))
+        this.db.exec('ALTER TABLE events ADD COLUMN archive_digest TEXT');
     }
   }
   load(principal='local',session='default'){
@@ -54,10 +59,17 @@ export class StateVault {
   audit(principal='local',session='default'){
     if(!this.db)return {kind:'EPHEMERAL',events:0};
     const scope=sessionKey(principal,session);
-    const rows=this.db.prepare('SELECT seq,event_type,state_digest,prev_hash,event_hash FROM events WHERE scope=? ORDER BY seq').all(scope);
+    const rows=this.db.prepare('SELECT seq,event_type,state_digest,prev_hash,event_hash,archive_digest FROM events WHERE scope=? ORDER BY seq').all(scope);
     let prev='0'.repeat(64),last=-1;
     for(const e of rows){
       const data={scope,seq:e.seq,type:e.event_type,digest:e.state_digest,prev};
+      if(e.archive_digest!==null){
+        const archived=this.db.prepare('SELECT payload,digest FROM turn_archive WHERE scope=? AND seq=?').get(scope,e.seq);
+        if(!archived||archived.digest!==e.archive_digest||hash(archived.payload)!==e.archive_digest)
+          throw new Error('TURN_ARCHIVE_TAMPER_DETECTED');
+        // The legacy event hash remains unchanged for safe source rollback.
+      }else if(this.db.prepare('SELECT 1 FROM turn_archive WHERE scope=? AND seq=?').get(scope,e.seq))
+        throw new Error('ORPHAN_TURN_ARCHIVE');
       if(e.prev_hash!==prev||e.event_hash!==hash(canon(data))||!Number.isInteger(e.seq)||e.seq<=last)throw new Error('AUDIT_TAMPER_DETECTED');
       prev=e.event_hash;last=e.seq;
     }
@@ -66,13 +78,25 @@ export class StateVault {
     if(!current && rows.length)throw new Error('ORPHAN_AUDIT_EVENTS');
     return {kind:'INTEGRITY_CHECKED_METADATA',events:rows.length,head:prev,source_text_in_events:false};
   }
-  commit(principal,session,newState,{durable=false,eventType='TURN'}={}) {
+  commit(principal,session,newState,{durable=false,eventType='TURN',archiveRecord=null}={}) {
     assertName(principal,'principal');assertName(session,'session');
     validateState(newState,principal,session);
     const scope=sessionKey(principal,session),prior=this.load(principal,session);
     if(newState.seq<=prior.seq)throw new Error('NON_MONOTONIC_STATE');
     if(!this.db || !durable){this.cache.set(scope,copy(newState));return {durable:false,status:'EPHEMERAL_ONLY',seq:newState.seq};}
     const stateText=canon(newState),digest=hash(stateText);
+    let archivePayload=null,archiveDigest=null;
+    if(archiveRecord!==null){
+      if(eventType!=='TURN'||!archiveRecord||typeof archiveRecord.text!=='string'||typeof archiveRecord.answer!=='string'||
+        archiveRecord.receipt?.scope!==scope||archiveRecord.receipt.seq!==newState.seq||
+        hash(archiveRecord.text.normalize('NFKC').trim().replace(/\s+/g,' '))!==archiveRecord.receipt.request_sha256||
+        hash(archiveRecord.answer)!==archiveRecord.receipt.answer_sha256)
+        throw new Error('TURN_ARCHIVE_RECEIPT_MISMATCH');
+      archivePayload=canon({schema:'ikant-edu-turn-archive/1',scope,seq:newState.seq,text:archiveRecord.text,
+        answer:archiveRecord.answer,receipt:archiveRecord.receipt});
+      archiveDigest=hash(archivePayload);
+      if(archivePayload.length>30000)throw new Error('TURN_ARCHIVE_TOO_LARGE');
+    }
     const snapshot=this.db.prepare('SELECT seq FROM sessions WHERE scope=?').get(scope);
     // Refuse to persist a prior opt-out/ephemeral turn or claim by a later opt-in turn.
     if(prior.seq>(snapshot?.seq??0))throw new Error('EPHEMERAL_STATE_CANNOT_BECOME_DURABLE_START_NEW_SESSION');
@@ -84,8 +108,11 @@ export class StateVault {
       const last=this.db.prepare('SELECT event_hash FROM events WHERE scope=? ORDER BY seq DESC LIMIT 1').get(scope);
       const prev=last?.event_hash??'0'.repeat(64);
       const event={scope,seq:newState.seq,type:eventType,digest,prev};
-      this.db.prepare('INSERT INTO events(scope,seq,event_type,state_digest,prev_hash,event_hash) VALUES(?,?,?,?,?,?)').run(scope,newState.seq,eventType,digest,prev,hash(canon(event)));
+      // Archive digest is checked independently so an older reader can replay
+      // the metadata chain when a code rollback is explicitly authorized.
       this.db.prepare('INSERT INTO sessions(scope,seq,digest,state) VALUES(?,?,?,?) ON CONFLICT(scope) DO UPDATE SET seq=excluded.seq,digest=excluded.digest,state=excluded.state').run(scope,newState.seq,digest,stateText);
+      this.db.prepare('INSERT INTO events(scope,seq,event_type,state_digest,prev_hash,event_hash,archive_digest) VALUES(?,?,?,?,?,?,?)').run(scope,newState.seq,eventType,digest,prev,hash(canon(event)),archiveDigest);
+      if(archivePayload!==null)this.db.prepare('INSERT INTO turn_archive(scope,seq,payload,digest) VALUES(?,?,?,?)').run(scope,newState.seq,archivePayload,archiveDigest);
       this.db.exec('COMMIT');
     }catch(err){try{this.db.exec('ROLLBACK');}catch{}throw err;}
     const roundtrip=this.db.prepare('SELECT seq,digest,state FROM sessions WHERE scope=?').get(scope);
@@ -105,9 +132,32 @@ export class StateVault {
       const outcome=await operation(state);
       if(!outcome || !outcome.state)throw new Error('OPERATION_MISSING_STATE');
       if(outcome.noWrite===true){validateState(outcome.state,principal,session);return {...outcome,persistence:{durable:false,status:'READ_ONLY_RECONCILIATION_NO_WRITE',seq:state.seq}};}
-      const persisted=this.commit(principal,session,outcome.state,{durable,eventType});
+      const persisted=this.commit(principal,session,outcome.state,{durable,eventType,archiveRecord:durable?outcome.archive??null:null});
       return {...outcome,persistence:persisted};
     }finally{release();if(this.pending.get(key)===tail)this.pending.delete(key);}
+  }
+  // Read only, explicitly approved by the authenticated transport/operator.
+  // Do not invent past messages from a bounded state snapshot.
+  exportBacklog(principal,session,{approved=false}={}){
+    if(approved!==true)throw new Error('EXPORT_EXPLICIT_APPROVAL_REQUIRED');
+    assertName(principal,'principal');assertName(session,'session');
+    const scope=sessionKey(principal,session);
+    if(!this.db)return {schema:'ikant-edu-backlog-export/1',scope,complete:false,recorded:false,
+      gaps:[{reason:'EPHEMERAL_HISTORY_NOT_RECORDED'}],events:[],state:null,receipt:'NOT_DURABLE'};
+    const proof=this.audit(principal,session);
+    const rows=this.db.prepare('SELECT seq,event_type,state_digest,event_hash,archive_digest FROM events WHERE scope=? ORDER BY seq').all(scope);
+    const events=[],gaps=[];
+    for(const e of rows){
+      const a=e.archive_digest===null?null:this.db.prepare('SELECT payload FROM turn_archive WHERE scope=? AND seq=?').get(scope,e.seq);
+      const record=a?JSON.parse(a.payload):null;
+      if(e.event_type==='TURN'&&!record)gaps.push({seq:e.seq,reason:'HISTORICAL_OR_NON_ARCHIVED_TURN_CONTENT_UNAVAILABLE'});
+      events.push({seq:e.seq,type:e.event_type,state_digest:e.state_digest,event_hash:e.event_hash,
+        archive_digest:e.archive_digest,record});
+    }
+    const state=this.load(principal,session);
+    return {schema:'ikant-edu-backlog-export/1',scope,complete:gaps.length===0,recorded:true,
+      events,state,gaps,proof,retention:'ALL_RECORDED_DURABLE_EVENTS_ONLY',
+      secure_backup_erasure:'NOT_ATTESTED',native_chat_delivery:'NOT_ATTESTED'};
   }
   deleteSession(principal,session,{approved=false}={}){
     if(approved!==true)throw new Error('SESSION_DELETE_REQUIRES_APPROVAL');
