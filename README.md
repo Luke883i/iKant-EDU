@@ -1,8 +1,6 @@
 # iKant-EDU
 
-**VSC-RE30 reasoned same-author baseline:** [30 real answers, 120 justified scores, bound quotes, negative oracles and causal no-benefit result](docs/V5_CORA_VSC_RE30.md). The no-provider pilot refutes the candidate utility threshold; it is not independent validation or useful emergence. Full answer+review evidence is regenerated and uploaded in CI without changing the Node cognitive core.
-
-**CORA V5H semantic/causal qualification:** [measurable DoD, negative oracles and source gaps](docs/V5_CORA_SCIENTIFIC_HARDENING.md), [V3-to-V4 source-preserving crosswalk](contracts/v5-hardening-dod.json), and the canonical [ChatGPT Project prompt](project/PROMPT.md). Baseline PR #10 reports are *diagnostic*, not an independent assessment or proof of useful emergence; 36 original V3 leaves remain source-blocked. No extra runtime owner, writer or Gold.
+**CORA V5 · Single entry point:** [DoD, V3/V4 provenance, VSC-RE30 baseline, factorial controls and rollback](docs/V5_CORA_SCIENTIFIC_HARDENING.md). All 30 real answers, 120 cited reasoned scores and counterexamples remain in [the review ledger](checks/v5-reviewed-30.json); the original contracts remain machine-readable. Without a general provider the quality gate is `REFUTED_PROVIDER_NULL`; useful emergence, external review and original 48-leaf V3 source are NOT_ATTESTED/BLOCKED_SOURCE. [Canonical project prompt](project/PROMPT.md) does not activate an external Host.
 
 **S2 bounded cognitive integration:** [DoD, owners and falsification](docs/S2_COGNITIVE_INTEGRATION.md). The core distinguishes subject scope, requires explicit prior-turn feedback binding, and keeps measured same-state central coherence non-authoritative. These local properties do not attest native ChatGPT ingress.
 

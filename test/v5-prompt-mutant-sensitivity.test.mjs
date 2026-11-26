@@ -43,3 +43,20 @@ test('V5H CI keeps the complete target suite, independent gate and physical fals
  }
  assert.doesNotMatch(workflow,/name: V5H native (?:e2e|PR3|S2|V5) batch/);
 });
+
+test('V5 docs: one canonical dossier, short legacy redirects, full machine evidence intact',()=>{
+ const source=readFileSync(new URL('../docs/V5_CORA_SCIENTIFIC_HARDENING.md',import.meta.url),'utf8');
+ const oldV5=readFileSync(new URL('../docs/V5_CORA_SEMANTIC_CAUSAL_DOD.md',import.meta.url),'utf8');
+ const oldReview=readFileSync(new URL('../docs/V5_CORA_VSC_RE30.md',import.meta.url),'utf8');
+ const readme=readFileSync(new URL('../README.md',import.meta.url),'utf8');
+ for(const key of ['9 foglie','14 foglie','11 foglie','30/30','120 voti','26/30','29/30',
+   'REFUTED_PROVIDER_NULL','BLOCKED_SOURCE','NOT_ATTESTED','TRACE_ONLY']){
+  assert.ok(source.includes(key),'Missing DoD/evidence in canonical dossier: '+key);
+ }
+ for(const redirect of [oldV5,oldReview]){
+  assert.ok(redirect.includes('V5_CORA_SCIENTIFIC_HARDENING.md'));
+  assert.ok(redirect.length<1000,'Old documents must stay redirects');
+ }
+ assert.ok(readme.includes('docs/V5_CORA_SCIENTIFIC_HARDENING.md'));
+ assert.ok(readme.includes('checks/v5-reviewed-30.json'));
+});

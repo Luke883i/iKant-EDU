@@ -62,6 +62,39 @@ Le cinque selezioni precedenti si ricompongono in S1-S2 (fonte v3), R1-R3 (valut
 
 Queste fonti ispirano gli oracoli, NON forniscono evidenza diretta su iKant. L'interazione I e' una differenza fattoriale, non una stima PID o un test fenomenologico.
 
+
+## Indice semantico consolidato: V5, V5H, VSC-RE30
+
+Questa è la fonte di orientamento per i tre livelli di ricerca. I due precedenti documenti V5 sono mantenuti soltanto come rimandi compatibili; i contratti e le prove originali non sono soppressi.
+
+| Livello | DoD e artefatti canonici | Esito |
+|---|---|---|
+| V5 (9 foglie) | S1 Git autentico; S2 48 v3 originali; R1 risposte reali, R2 giudizio motivato, R3 ablazioni, R4 sinergia utile, R5 holdout; E1 verità esterna, E2 Host/owner. \`scripts/v5-v3-recovery.mjs\` e \`scripts/v5-causal-factorial.mjs\`. | Prove strutturali PASS_SCOPED; fonte v3 BLOCKED_SOURCE; sinergia NOT_ATTESTED |
+| V5H (14 foglie) | S1–S3: provenienza e writer unico; R1–R7: review, bias, negazioni, stesso core, incertezza, beneficio, report; E1–E4: fonte originale, reviewer, generalizzazione, Host/owner. \`contracts/v5-hardening-dod.json\`. | PASS_SCOPED per meccanismi, EXTERNAL aperto |
+| VSC-RE30 (11 foglie) | S1–S2: pin Git; R1–R7: 30 ricevute, 120 voti e citazioni, 30 lacune/controesempi, provenienza del giudice, medie/IC, 2×2 e download; E1–E2: reviewer esterno e provider/campione nuovo. \`contracts/v5-reviewed-30-dod.json\`. | 30/30 prove tecniche, qualità REFUTED_PROVIDER_NULL |
+
+I contratti JSON, il corpus pubblico di 30 domande e il ledger originale delle valutazioni rimangono integri e leggibili. Il memo v3 identifica 12 foglie aggiunte e dichiara 36 ereditate: NON costituisce il JSON originale 48/48; ogni collegamento V3→V4 è \`TRACE_ONLY\`.
+
+### Baseline semantica osservata (Node provider=null)
+
+Sorgenti pin: \`src/core.mjs@e714db3b09798772302f113786b321b7f2ca05cb\`, \`src/faculties.mjs@053ae91ff40a344292fa84f72ff174b7ccf40da6\`, corpus \`0958120e403a30847ad530431390484eb9438281\`. Riferimento della replica \`347a54d0e0fcd102a6975ff59df4a7163c56ca70\`; report rigenerato da sorgenti byte-identici (non dal download del vecchio ZIP CI). Le 30 risposte Node hanno 30 ricevute valide.
+
+| Pertinenza | Correttezza del compito | Utilità | Calibrazione |
+|---:|---:|---:|---:|
+| 0,77/4 | 1,63/4 | 0,60/4 | 2,53/4 |
+
+**26/30** risposte ottengono utilità inferiore a 2/4. L'assistente autore del corpus ha motivato **120 voti** con estratti letterali, segnalando **30 lacune e 30 controesempi illustrativi** in \`checks/v5-reviewed-30.json\`. Non è review indipendente, cieca o una certificazione di verità. Il gate di utilità predefinito è \`REFUTED_PROVIDER_NULL\`: esempi critici sono il mancato risultato di 17×23 e la mancata traduzione; la risposta sull'ontologia funzionale è relativamente utile.
+
+Nell'ablazione **social × planning**, con 30 stessi input e provider \`null\`, **29/30** risposte risultano identiche fra i quattro bracci; il caso \`plan\` differisce. Solo il braccio ALL_ON possiede 30 review semantiche motivate; gli altri 90 testi non sono stati qualificati allo stesso modo. **Nessun vantaggio causale utile o fenomeno emergente viene attestato**.
+
+### Oracle, report e rollback
+
+\`npm test\` esegue una sola volta **tutti i \`test/*.test.mjs\`**, inclusi gli owner V5 e i loro falsificatori; \`node --test checks/v4-independent-cognitive.test.mjs\` rimane separato perché esterno al glob. \`npm run falsify\` prova mutazioni fisiche, \`npm run atlas:check\` controlla Atlas. La CI riproduce V5 provenance, VSC-RE30 e fattoriale, pubblicando file JSON interi; non interpreta un successo del workflow come PASS cognitivo o autorizzazione dell'Host.
+
+Comandi manuali: \`node scripts/v5-v3-recovery.mjs\`; \`node scripts/v5-crosswalk-audit.mjs\`; \`node scripts/v5-review-30.mjs --out=reviewed.json\`; \`node scripts/v5-causal-factorial.mjs --out=factorial.json\`. Tutti i dati del pilot sono sintetici e non equivalgono al backlog personale dell'utente. Rischi ancora aperti: fonte originale v3, reviewer indipendente, provider generale autorizzato, campione realmente nascosto, 90 giudizi mancanti sui bracci ablati, privacy/Host/owner.
+
+**Rollback:** revert dei commit di semplificazione nell'ordine inverso, preservando gli hash dei ledger; nessun secondo core, writer, Gold o migrazione del DB. Merge, release e approvazione rimangono decisioni esterne.
+
 ## Checklist
 
 - [ ] HEAD/tree, blob e runner GitHub verificati sulla stessa versione
