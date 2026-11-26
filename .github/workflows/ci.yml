@@ -30,6 +30,19 @@ jobs:
           NODE
       # The target-owned npm test script executes every test/*.test.mjs once.
       # Keep the source-only independent V4 gate and the physical mutation suite.
+      # Temporary fault localization. These tests remain part of npm test.
+      - name: V6 contract target
+        run: node --test test/v6-contract.test.mjs
+      - name: V6 compiler source target
+        run: node --test --test-name-pattern='V6 compiler makes joint faculties' test/v6-provider.test.mjs
+      - name: V6 HTTP adapter target
+        run: node --test --test-name-pattern='V6 provider uses the official fixed' test/v6-provider.test.mjs
+      - name: V6 provider negative target
+        run: node --test --test-name-pattern='V6 explicit operator opt-in' test/v6-provider.test.mjs
+      - name: V6 paired five-arm target
+        run: node --test --test-name-pattern='V6 paired protocol reaches real consumer' test/v6-provider.test.mjs
+      - name: V6 paired fail-closed target
+        run: node --test --test-name-pattern='V6 paired protocol prevents forged' test/v6-provider.test.mjs
       - name: Full target-native test suite
         run: npm test
       - name: V4 independent cognitive acceptance gate
