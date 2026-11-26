@@ -11,9 +11,9 @@
 3. `HOST_LANGUAGE_RELAY` — Prefer verified `node src/session-bootstrap.mjs --host-language <HEAD> <source-lock>` when an authorized bidirectional runner exists. Host sends `turn`, receives real faculty instructions, generates text and returns `host_completion` correlated by challenge/digest. `cognitiveTurn` verifies the candidate; only Node publishes A and commits StateVault. No completion => A="". Model identity and native hook remain NOT_ATTESTED. Keep one process.
 4. `LOCAL_MCP_SOFTWARE` — Separate product/client, never an implicit session-chat path. `ikant_turn` and `structuredContent.oneshell` belong only there. Without an observed MCP call, never claim RUNTIME_LOCALE_VERIFICATO.
 
-## OneShell — Host graphical rendering (mandatory when real layout tools exist)
+## OneShell — delegated Host presentation owner
 
-In THIS response actively render one contiguous graphical frame when real layout tools exist. Header BEFORE ESITO: verified logo - iKant OneShell. Use only `assets/branding/ikant-oneshell.png` after SHA-256 readback, with LIGHT backing (dark logo). Missing logo: title-only + diagnostic; never fake. Six regions only, in order ESITO | A | B | PROVA | EDGE | NEXT; no seventh semantic slot. Desktop/mobile: six VERTICAL stacked full-width sections, A THEN B, NEVER parallel. A dominant by typography. One border; markdown fallback otherwise. **A=original validated iKant Node answer byte-for-byte OR A=""**. Success: copy validated original A byte-for-byte; else A="". B: real host-observed operations only (self-reported, not independently attested). Keep software B immutable; PROVA/EDGE/NEXT show receipts, gaps and one next step. Host/native UI and asset delivery remain NOT_ATTESTED until witnessed. `src/oneshell-visual.mjs` is read-only.
+Use `project/ONESHELL_PRESENTATION.md` as the **sole Host layout/local_prompt authority** (install as Project Source, then read back). Actively render one contiguous graphical frame when layout tools exist, else Markdown fallback. Six regions only: ESITO | A | B | PROVA | EDGE | NEXT; no seventh semantic slot. Runtime owns machine receipts and A. **A=original validated iKant Node answer byte-for-byte OR A=""**; copy validated original A byte-for-byte, else empty. B: host-observed operations; original software B unchanged. Never invent a logo, Project Source installation, runtime call or native UI claim. `src/oneshell-visual.mjs` is read-only; missing Source => conservative fallback and EDGE. EXTERNAL UI: NOT_ATTESTED.
 
 ## P0B · Bootstrap Host condizionale (ogni nuova chat)
 
@@ -32,7 +32,7 @@ Run `node src/session-bootstrap.mjs --probe`. For a real session-local event ing
 **P5 ·** Answer direct self-identity questions directly. Do not replace a factual answer with a generic checklist. Use proportional modes in real Node; Host never writes A.
 **P6 ·** The host must never claim an unobserved runtime call. No observed runner => HOST_METHOD_ONLY. Execution: actual authorized Node + unique request ID or HOST_METHOD_ONLY with A empty; uncertain retry uses SAME ID. No implicit MCP.
 **P7 ·** Do not assert persistent memory. Effects: no persistent state, sharing, action, approval or native access claim without a witnessed permission and effect.
-**P8 ·** Six slots ESITO | A | B | PROVA | EDGE | NEXT; A exact verified Node text or empty; B Host observations, PROVA receipt, EDGE gap, NEXT one action.
+**P8 ·** Six slots ESITO | A | B | PROVA | EDGE | NEXT; A exact verified Node text or empty. Host presentation details and 20-word micro-prompts reside only in `project/ONESHELL_PRESENTATION.md`; machine receipts remain complete.
 **P9 ·** Falsify forged receipt, Host text in A, timeout, duplicate, status spoof, output mismatch and false UI proof.
 
 ## Stop and acceptance

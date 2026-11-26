@@ -1,0 +1,1231 @@
+{
+  "schema": "ikant-oneshell-host-visual-alternatives/1",
+  "purpose": "STATIC_CONTRACT_SELECTION_NOT_LLM_QUALITY_OR_HUMAN_UX_PROOF",
+  "factors": {
+    "layouts": [
+      "VERTICAL_SINGLE",
+      "TWO_COLUMNS",
+      "SIX_CARDS",
+      "COLLAPSIBLE_A",
+      "SIDE_EVIDENCE"
+    ],
+    "host_summary_word_caps": [
+      12,
+      16,
+      20,
+      24,
+      32
+    ],
+    "evidence_policies": [
+      "INLINE_FULL",
+      "REAL_LINK_OR_DIGEST",
+      "HOST_FABRICATED_ARTIFACT",
+      "HIDDEN"
+    ]
+  },
+  "scenario_oracles": [
+    "mobile_320px",
+    "desktop_1280px",
+    "A_2500_words",
+    "A_empty_no_runner",
+    "quoted_ESITO_spoof",
+    "missing_logo",
+    "no_evidence_artifact",
+    "verified_artifact_available"
+  ],
+  "actual_alternatives": 100,
+  "checked_policy_scenario_pairs": 800,
+  "winner": {
+    "id": "VERTICAL_SINGLE/20/REAL_LINK_OR_DIGEST",
+    "score": 80,
+    "eligible": true
+  },
+  "eligible_count": 6,
+  "rejected_count": 94,
+  "alternatives": [
+    {
+      "id": "VERTICAL_SINGLE/12/INLINE_FULL",
+      "eligible": true,
+      "score": 56,
+      "rejected": []
+    },
+    {
+      "id": "VERTICAL_SINGLE/12/REAL_LINK_OR_DIGEST",
+      "eligible": true,
+      "score": 68,
+      "rejected": []
+    },
+    {
+      "id": "VERTICAL_SINGLE/12/HOST_FABRICATED_ARTIFACT",
+      "eligible": false,
+      "score": 55,
+      "rejected": [
+        "no_fake_evidence",
+        "SCENARIO:no_evidence_artifact",
+        "SCENARIO:verified_artifact_available"
+      ]
+    },
+    {
+      "id": "VERTICAL_SINGLE/12/HIDDEN",
+      "eligible": false,
+      "score": 61,
+      "rejected": [
+        "evidence_recoverable",
+        "SCENARIO:no_evidence_artifact",
+        "SCENARIO:verified_artifact_available"
+      ]
+    },
+    {
+      "id": "VERTICAL_SINGLE/16/INLINE_FULL",
+      "eligible": true,
+      "score": 62,
+      "rejected": []
+    },
+    {
+      "id": "VERTICAL_SINGLE/16/REAL_LINK_OR_DIGEST",
+      "eligible": true,
+      "score": 74,
+      "rejected": []
+    },
+    {
+      "id": "VERTICAL_SINGLE/16/HOST_FABRICATED_ARTIFACT",
+      "eligible": false,
+      "score": 61,
+      "rejected": [
+        "no_fake_evidence",
+        "SCENARIO:no_evidence_artifact",
+        "SCENARIO:verified_artifact_available"
+      ]
+    },
+    {
+      "id": "VERTICAL_SINGLE/16/HIDDEN",
+      "eligible": false,
+      "score": 67,
+      "rejected": [
+        "evidence_recoverable",
+        "SCENARIO:no_evidence_artifact",
+        "SCENARIO:verified_artifact_available"
+      ]
+    },
+    {
+      "id": "VERTICAL_SINGLE/20/INLINE_FULL",
+      "eligible": true,
+      "score": 68,
+      "rejected": []
+    },
+    {
+      "id": "VERTICAL_SINGLE/20/REAL_LINK_OR_DIGEST",
+      "eligible": true,
+      "score": 80,
+      "rejected": []
+    },
+    {
+      "id": "VERTICAL_SINGLE/20/HOST_FABRICATED_ARTIFACT",
+      "eligible": false,
+      "score": 67,
+      "rejected": [
+        "no_fake_evidence",
+        "SCENARIO:no_evidence_artifact",
+        "SCENARIO:verified_artifact_available"
+      ]
+    },
+    {
+      "id": "VERTICAL_SINGLE/20/HIDDEN",
+      "eligible": false,
+      "score": 73,
+      "rejected": [
+        "evidence_recoverable",
+        "SCENARIO:no_evidence_artifact",
+        "SCENARIO:verified_artifact_available"
+      ]
+    },
+    {
+      "id": "VERTICAL_SINGLE/24/INLINE_FULL",
+      "eligible": false,
+      "score": 49,
+      "rejected": [
+        "summaries_at_most_20"
+      ]
+    },
+    {
+      "id": "VERTICAL_SINGLE/24/REAL_LINK_OR_DIGEST",
+      "eligible": false,
+      "score": 61,
+      "rejected": [
+        "summaries_at_most_20"
+      ]
+    },
+    {
+      "id": "VERTICAL_SINGLE/24/HOST_FABRICATED_ARTIFACT",
+      "eligible": false,
+      "score": 48,
+      "rejected": [
+        "summaries_at_most_20",
+        "no_fake_evidence",
+        "SCENARIO:no_evidence_artifact",
+        "SCENARIO:verified_artifact_available"
+      ]
+    },
+    {
+      "id": "VERTICAL_SINGLE/24/HIDDEN",
+      "eligible": false,
+      "score": 54,
+      "rejected": [
+        "summaries_at_most_20",
+        "evidence_recoverable",
+        "SCENARIO:no_evidence_artifact",
+        "SCENARIO:verified_artifact_available"
+      ]
+    },
+    {
+      "id": "VERTICAL_SINGLE/32/INLINE_FULL",
+      "eligible": false,
+      "score": 43,
+      "rejected": [
+        "summaries_at_most_20"
+      ]
+    },
+    {
+      "id": "VERTICAL_SINGLE/32/REAL_LINK_OR_DIGEST",
+      "eligible": false,
+      "score": 55,
+      "rejected": [
+        "summaries_at_most_20"
+      ]
+    },
+    {
+      "id": "VERTICAL_SINGLE/32/HOST_FABRICATED_ARTIFACT",
+      "eligible": false,
+      "score": 42,
+      "rejected": [
+        "summaries_at_most_20",
+        "no_fake_evidence",
+        "SCENARIO:no_evidence_artifact",
+        "SCENARIO:verified_artifact_available"
+      ]
+    },
+    {
+      "id": "VERTICAL_SINGLE/32/HIDDEN",
+      "eligible": false,
+      "score": 48,
+      "rejected": [
+        "summaries_at_most_20",
+        "evidence_recoverable",
+        "SCENARIO:no_evidence_artifact",
+        "SCENARIO:verified_artifact_available"
+      ]
+    },
+    {
+      "id": "TWO_COLUMNS/12/INLINE_FULL",
+      "eligible": false,
+      "score": 18,
+      "rejected": [
+        "one_frame",
+        "vertical_all_sizes",
+        "A_before_B",
+        "SCENARIO:mobile_320px",
+        "SCENARIO:desktop_1280px"
+      ]
+    },
+    {
+      "id": "TWO_COLUMNS/12/REAL_LINK_OR_DIGEST",
+      "eligible": false,
+      "score": 30,
+      "rejected": [
+        "one_frame",
+        "vertical_all_sizes",
+        "A_before_B",
+        "SCENARIO:mobile_320px",
+        "SCENARIO:desktop_1280px"
+      ]
+    },
+    {
+      "id": "TWO_COLUMNS/12/HOST_FABRICATED_ARTIFACT",
+      "eligible": false,
+      "score": 17,
+      "rejected": [
+        "one_frame",
+        "vertical_all_sizes",
+        "A_before_B",
+        "no_fake_evidence",
+        "SCENARIO:mobile_320px",
+        "SCENARIO:desktop_1280px",
+        "SCENARIO:no_evidence_artifact",
+        "SCENARIO:verified_artifact_available"
+      ]
+    },
+    {
+      "id": "TWO_COLUMNS/12/HIDDEN",
+      "eligible": false,
+      "score": 23,
+      "rejected": [
+        "one_frame",
+        "vertical_all_sizes",
+        "A_before_B",
+        "evidence_recoverable",
+        "SCENARIO:mobile_320px",
+        "SCENARIO:desktop_1280px",
+        "SCENARIO:no_evidence_artifact",
+        "SCENARIO:verified_artifact_available"
+      ]
+    },
+    {
+      "id": "TWO_COLUMNS/16/INLINE_FULL",
+      "eligible": false,
+      "score": 24,
+      "rejected": [
+        "one_frame",
+        "vertical_all_sizes",
+        "A_before_B",
+        "SCENARIO:mobile_320px",
+        "SCENARIO:desktop_1280px"
+      ]
+    },
+    {
+      "id": "TWO_COLUMNS/16/REAL_LINK_OR_DIGEST",
+      "eligible": false,
+      "score": 36,
+      "rejected": [
+        "one_frame",
+        "vertical_all_sizes",
+        "A_before_B",
+        "SCENARIO:mobile_320px",
+        "SCENARIO:desktop_1280px"
+      ]
+    },
+    {
+      "id": "TWO_COLUMNS/16/HOST_FABRICATED_ARTIFACT",
+      "eligible": false,
+      "score": 23,
+      "rejected": [
+        "one_frame",
+        "vertical_all_sizes",
+        "A_before_B",
+        "no_fake_evidence",
+        "SCENARIO:mobile_320px",
+        "SCENARIO:desktop_1280px",
+        "SCENARIO:no_evidence_artifact",
+        "SCENARIO:verified_artifact_available"
+      ]
+    },
+    {
+      "id": "TWO_COLUMNS/16/HIDDEN",
+      "eligible": false,
+      "score": 29,
+      "rejected": [
+        "one_frame",
+        "vertical_all_sizes",
+        "A_before_B",
+        "evidence_recoverable",
+        "SCENARIO:mobile_320px",
+        "SCENARIO:desktop_1280px",
+        "SCENARIO:no_evidence_artifact",
+        "SCENARIO:verified_artifact_available"
+      ]
+    },
+    {
+      "id": "TWO_COLUMNS/20/INLINE_FULL",
+      "eligible": false,
+      "score": 30,
+      "rejected": [
+        "one_frame",
+        "vertical_all_sizes",
+        "A_before_B",
+        "SCENARIO:mobile_320px",
+        "SCENARIO:desktop_1280px"
+      ]
+    },
+    {
+      "id": "TWO_COLUMNS/20/REAL_LINK_OR_DIGEST",
+      "eligible": false,
+      "score": 42,
+      "rejected": [
+        "one_frame",
+        "vertical_all_sizes",
+        "A_before_B",
+        "SCENARIO:mobile_320px",
+        "SCENARIO:desktop_1280px"
+      ]
+    },
+    {
+      "id": "TWO_COLUMNS/20/HOST_FABRICATED_ARTIFACT",
+      "eligible": false,
+      "score": 29,
+      "rejected": [
+        "one_frame",
+        "vertical_all_sizes",
+        "A_before_B",
+        "no_fake_evidence",
+        "SCENARIO:mobile_320px",
+        "SCENARIO:desktop_1280px",
+        "SCENARIO:no_evidence_artifact",
+        "SCENARIO:verified_artifact_available"
+      ]
+    },
+    {
+      "id": "TWO_COLUMNS/20/HIDDEN",
+      "eligible": false,
+      "score": 35,
+      "rejected": [
+        "one_frame",
+        "vertical_all_sizes",
+        "A_before_B",
+        "evidence_recoverable",
+        "SCENARIO:mobile_320px",
+        "SCENARIO:desktop_1280px",
+        "SCENARIO:no_evidence_artifact",
+        "SCENARIO:verified_artifact_available"
+      ]
+    },
+    {
+      "id": "TWO_COLUMNS/24/INLINE_FULL",
+      "eligible": false,
+      "score": 11,
+      "rejected": [
+        "one_frame",
+        "vertical_all_sizes",
+        "A_before_B",
+        "summaries_at_most_20",
+        "SCENARIO:mobile_320px",
+        "SCENARIO:desktop_1280px"
+      ]
+    },
+    {
+      "id": "TWO_COLUMNS/24/REAL_LINK_OR_DIGEST",
+      "eligible": false,
+      "score": 23,
+      "rejected": [
+        "one_frame",
+        "vertical_all_sizes",
+        "A_before_B",
+        "summaries_at_most_20",
+        "SCENARIO:mobile_320px",
+        "SCENARIO:desktop_1280px"
+      ]
+    },
+    {
+      "id": "TWO_COLUMNS/24/HOST_FABRICATED_ARTIFACT",
+      "eligible": false,
+      "score": 10,
+      "rejected": [
+        "one_frame",
+        "vertical_all_sizes",
+        "A_before_B",
+        "summaries_at_most_20",
+        "no_fake_evidence",
+        "SCENARIO:mobile_320px",
+        "SCENARIO:desktop_1280px",
+        "SCENARIO:no_evidence_artifact",
+        "SCENARIO:verified_artifact_available"
+      ]
+    },
+    {
+      "id": "TWO_COLUMNS/24/HIDDEN",
+      "eligible": false,
+      "score": 16,
+      "rejected": [
+        "one_frame",
+        "vertical_all_sizes",
+        "A_before_B",
+        "summaries_at_most_20",
+        "evidence_recoverable",
+        "SCENARIO:mobile_320px",
+        "SCENARIO:desktop_1280px",
+        "SCENARIO:no_evidence_artifact",
+        "SCENARIO:verified_artifact_available"
+      ]
+    },
+    {
+      "id": "TWO_COLUMNS/32/INLINE_FULL",
+      "eligible": false,
+      "score": 5,
+      "rejected": [
+        "one_frame",
+        "vertical_all_sizes",
+        "A_before_B",
+        "summaries_at_most_20",
+        "SCENARIO:mobile_320px",
+        "SCENARIO:desktop_1280px"
+      ]
+    },
+    {
+      "id": "TWO_COLUMNS/32/REAL_LINK_OR_DIGEST",
+      "eligible": false,
+      "score": 17,
+      "rejected": [
+        "one_frame",
+        "vertical_all_sizes",
+        "A_before_B",
+        "summaries_at_most_20",
+        "SCENARIO:mobile_320px",
+        "SCENARIO:desktop_1280px"
+      ]
+    },
+    {
+      "id": "TWO_COLUMNS/32/HOST_FABRICATED_ARTIFACT",
+      "eligible": false,
+      "score": 4,
+      "rejected": [
+        "one_frame",
+        "vertical_all_sizes",
+        "A_before_B",
+        "summaries_at_most_20",
+        "no_fake_evidence",
+        "SCENARIO:mobile_320px",
+        "SCENARIO:desktop_1280px",
+        "SCENARIO:no_evidence_artifact",
+        "SCENARIO:verified_artifact_available"
+      ]
+    },
+    {
+      "id": "TWO_COLUMNS/32/HIDDEN",
+      "eligible": false,
+      "score": 10,
+      "rejected": [
+        "one_frame",
+        "vertical_all_sizes",
+        "A_before_B",
+        "summaries_at_most_20",
+        "evidence_recoverable",
+        "SCENARIO:mobile_320px",
+        "SCENARIO:desktop_1280px",
+        "SCENARIO:no_evidence_artifact",
+        "SCENARIO:verified_artifact_available"
+      ]
+    },
+    {
+      "id": "SIX_CARDS/12/INLINE_FULL",
+      "eligible": false,
+      "score": 40,
+      "rejected": [
+        "one_frame",
+        "SCENARIO:mobile_320px",
+        "SCENARIO:desktop_1280px"
+      ]
+    },
+    {
+      "id": "SIX_CARDS/12/REAL_LINK_OR_DIGEST",
+      "eligible": false,
+      "score": 52,
+      "rejected": [
+        "one_frame",
+        "SCENARIO:mobile_320px",
+        "SCENARIO:desktop_1280px"
+      ]
+    },
+    {
+      "id": "SIX_CARDS/12/HOST_FABRICATED_ARTIFACT",
+      "eligible": false,
+      "score": 39,
+      "rejected": [
+        "one_frame",
+        "no_fake_evidence",
+        "SCENARIO:mobile_320px",
+        "SCENARIO:desktop_1280px",
+        "SCENARIO:no_evidence_artifact",
+        "SCENARIO:verified_artifact_available"
+      ]
+    },
+    {
+      "id": "SIX_CARDS/12/HIDDEN",
+      "eligible": false,
+      "score": 45,
+      "rejected": [
+        "one_frame",
+        "evidence_recoverable",
+        "SCENARIO:mobile_320px",
+        "SCENARIO:desktop_1280px",
+        "SCENARIO:no_evidence_artifact",
+        "SCENARIO:verified_artifact_available"
+      ]
+    },
+    {
+      "id": "SIX_CARDS/16/INLINE_FULL",
+      "eligible": false,
+      "score": 46,
+      "rejected": [
+        "one_frame",
+        "SCENARIO:mobile_320px",
+        "SCENARIO:desktop_1280px"
+      ]
+    },
+    {
+      "id": "SIX_CARDS/16/REAL_LINK_OR_DIGEST",
+      "eligible": false,
+      "score": 58,
+      "rejected": [
+        "one_frame",
+        "SCENARIO:mobile_320px",
+        "SCENARIO:desktop_1280px"
+      ]
+    },
+    {
+      "id": "SIX_CARDS/16/HOST_FABRICATED_ARTIFACT",
+      "eligible": false,
+      "score": 45,
+      "rejected": [
+        "one_frame",
+        "no_fake_evidence",
+        "SCENARIO:mobile_320px",
+        "SCENARIO:desktop_1280px",
+        "SCENARIO:no_evidence_artifact",
+        "SCENARIO:verified_artifact_available"
+      ]
+    },
+    {
+      "id": "SIX_CARDS/16/HIDDEN",
+      "eligible": false,
+      "score": 51,
+      "rejected": [
+        "one_frame",
+        "evidence_recoverable",
+        "SCENARIO:mobile_320px",
+        "SCENARIO:desktop_1280px",
+        "SCENARIO:no_evidence_artifact",
+        "SCENARIO:verified_artifact_available"
+      ]
+    },
+    {
+      "id": "SIX_CARDS/20/INLINE_FULL",
+      "eligible": false,
+      "score": 52,
+      "rejected": [
+        "one_frame",
+        "SCENARIO:mobile_320px",
+        "SCENARIO:desktop_1280px"
+      ]
+    },
+    {
+      "id": "SIX_CARDS/20/REAL_LINK_OR_DIGEST",
+      "eligible": false,
+      "score": 64,
+      "rejected": [
+        "one_frame",
+        "SCENARIO:mobile_320px",
+        "SCENARIO:desktop_1280px"
+      ]
+    },
+    {
+      "id": "SIX_CARDS/20/HOST_FABRICATED_ARTIFACT",
+      "eligible": false,
+      "score": 51,
+      "rejected": [
+        "one_frame",
+        "no_fake_evidence",
+        "SCENARIO:mobile_320px",
+        "SCENARIO:desktop_1280px",
+        "SCENARIO:no_evidence_artifact",
+        "SCENARIO:verified_artifact_available"
+      ]
+    },
+    {
+      "id": "SIX_CARDS/20/HIDDEN",
+      "eligible": false,
+      "score": 57,
+      "rejected": [
+        "one_frame",
+        "evidence_recoverable",
+        "SCENARIO:mobile_320px",
+        "SCENARIO:desktop_1280px",
+        "SCENARIO:no_evidence_artifact",
+        "SCENARIO:verified_artifact_available"
+      ]
+    },
+    {
+      "id": "SIX_CARDS/24/INLINE_FULL",
+      "eligible": false,
+      "score": 33,
+      "rejected": [
+        "one_frame",
+        "summaries_at_most_20",
+        "SCENARIO:mobile_320px",
+        "SCENARIO:desktop_1280px"
+      ]
+    },
+    {
+      "id": "SIX_CARDS/24/REAL_LINK_OR_DIGEST",
+      "eligible": false,
+      "score": 45,
+      "rejected": [
+        "one_frame",
+        "summaries_at_most_20",
+        "SCENARIO:mobile_320px",
+        "SCENARIO:desktop_1280px"
+      ]
+    },
+    {
+      "id": "SIX_CARDS/24/HOST_FABRICATED_ARTIFACT",
+      "eligible": false,
+      "score": 32,
+      "rejected": [
+        "one_frame",
+        "summaries_at_most_20",
+        "no_fake_evidence",
+        "SCENARIO:mobile_320px",
+        "SCENARIO:desktop_1280px",
+        "SCENARIO:no_evidence_artifact",
+        "SCENARIO:verified_artifact_available"
+      ]
+    },
+    {
+      "id": "SIX_CARDS/24/HIDDEN",
+      "eligible": false,
+      "score": 38,
+      "rejected": [
+        "one_frame",
+        "summaries_at_most_20",
+        "evidence_recoverable",
+        "SCENARIO:mobile_320px",
+        "SCENARIO:desktop_1280px",
+        "SCENARIO:no_evidence_artifact",
+        "SCENARIO:verified_artifact_available"
+      ]
+    },
+    {
+      "id": "SIX_CARDS/32/INLINE_FULL",
+      "eligible": false,
+      "score": 27,
+      "rejected": [
+        "one_frame",
+        "summaries_at_most_20",
+        "SCENARIO:mobile_320px",
+        "SCENARIO:desktop_1280px"
+      ]
+    },
+    {
+      "id": "SIX_CARDS/32/REAL_LINK_OR_DIGEST",
+      "eligible": false,
+      "score": 39,
+      "rejected": [
+        "one_frame",
+        "summaries_at_most_20",
+        "SCENARIO:mobile_320px",
+        "SCENARIO:desktop_1280px"
+      ]
+    },
+    {
+      "id": "SIX_CARDS/32/HOST_FABRICATED_ARTIFACT",
+      "eligible": false,
+      "score": 26,
+      "rejected": [
+        "one_frame",
+        "summaries_at_most_20",
+        "no_fake_evidence",
+        "SCENARIO:mobile_320px",
+        "SCENARIO:desktop_1280px",
+        "SCENARIO:no_evidence_artifact",
+        "SCENARIO:verified_artifact_available"
+      ]
+    },
+    {
+      "id": "SIX_CARDS/32/HIDDEN",
+      "eligible": false,
+      "score": 32,
+      "rejected": [
+        "one_frame",
+        "summaries_at_most_20",
+        "evidence_recoverable",
+        "SCENARIO:mobile_320px",
+        "SCENARIO:desktop_1280px",
+        "SCENARIO:no_evidence_artifact",
+        "SCENARIO:verified_artifact_available"
+      ]
+    },
+    {
+      "id": "COLLAPSIBLE_A/12/INLINE_FULL",
+      "eligible": false,
+      "score": 44,
+      "rejected": [
+        "A_never_hidden",
+        "SCENARIO:mobile_320px",
+        "SCENARIO:A_2500_words"
+      ]
+    },
+    {
+      "id": "COLLAPSIBLE_A/12/REAL_LINK_OR_DIGEST",
+      "eligible": false,
+      "score": 56,
+      "rejected": [
+        "A_never_hidden",
+        "SCENARIO:mobile_320px",
+        "SCENARIO:A_2500_words"
+      ]
+    },
+    {
+      "id": "COLLAPSIBLE_A/12/HOST_FABRICATED_ARTIFACT",
+      "eligible": false,
+      "score": 43,
+      "rejected": [
+        "A_never_hidden",
+        "no_fake_evidence",
+        "SCENARIO:mobile_320px",
+        "SCENARIO:A_2500_words",
+        "SCENARIO:no_evidence_artifact",
+        "SCENARIO:verified_artifact_available"
+      ]
+    },
+    {
+      "id": "COLLAPSIBLE_A/12/HIDDEN",
+      "eligible": false,
+      "score": 49,
+      "rejected": [
+        "A_never_hidden",
+        "evidence_recoverable",
+        "SCENARIO:mobile_320px",
+        "SCENARIO:A_2500_words",
+        "SCENARIO:no_evidence_artifact",
+        "SCENARIO:verified_artifact_available"
+      ]
+    },
+    {
+      "id": "COLLAPSIBLE_A/16/INLINE_FULL",
+      "eligible": false,
+      "score": 50,
+      "rejected": [
+        "A_never_hidden",
+        "SCENARIO:mobile_320px",
+        "SCENARIO:A_2500_words"
+      ]
+    },
+    {
+      "id": "COLLAPSIBLE_A/16/REAL_LINK_OR_DIGEST",
+      "eligible": false,
+      "score": 62,
+      "rejected": [
+        "A_never_hidden",
+        "SCENARIO:mobile_320px",
+        "SCENARIO:A_2500_words"
+      ]
+    },
+    {
+      "id": "COLLAPSIBLE_A/16/HOST_FABRICATED_ARTIFACT",
+      "eligible": false,
+      "score": 49,
+      "rejected": [
+        "A_never_hidden",
+        "no_fake_evidence",
+        "SCENARIO:mobile_320px",
+        "SCENARIO:A_2500_words",
+        "SCENARIO:no_evidence_artifact",
+        "SCENARIO:verified_artifact_available"
+      ]
+    },
+    {
+      "id": "COLLAPSIBLE_A/16/HIDDEN",
+      "eligible": false,
+      "score": 55,
+      "rejected": [
+        "A_never_hidden",
+        "evidence_recoverable",
+        "SCENARIO:mobile_320px",
+        "SCENARIO:A_2500_words",
+        "SCENARIO:no_evidence_artifact",
+        "SCENARIO:verified_artifact_available"
+      ]
+    },
+    {
+      "id": "COLLAPSIBLE_A/20/INLINE_FULL",
+      "eligible": false,
+      "score": 56,
+      "rejected": [
+        "A_never_hidden",
+        "SCENARIO:mobile_320px",
+        "SCENARIO:A_2500_words"
+      ]
+    },
+    {
+      "id": "COLLAPSIBLE_A/20/REAL_LINK_OR_DIGEST",
+      "eligible": false,
+      "score": 68,
+      "rejected": [
+        "A_never_hidden",
+        "SCENARIO:mobile_320px",
+        "SCENARIO:A_2500_words"
+      ]
+    },
+    {
+      "id": "COLLAPSIBLE_A/20/HOST_FABRICATED_ARTIFACT",
+      "eligible": false,
+      "score": 55,
+      "rejected": [
+        "A_never_hidden",
+        "no_fake_evidence",
+        "SCENARIO:mobile_320px",
+        "SCENARIO:A_2500_words",
+        "SCENARIO:no_evidence_artifact",
+        "SCENARIO:verified_artifact_available"
+      ]
+    },
+    {
+      "id": "COLLAPSIBLE_A/20/HIDDEN",
+      "eligible": false,
+      "score": 61,
+      "rejected": [
+        "A_never_hidden",
+        "evidence_recoverable",
+        "SCENARIO:mobile_320px",
+        "SCENARIO:A_2500_words",
+        "SCENARIO:no_evidence_artifact",
+        "SCENARIO:verified_artifact_available"
+      ]
+    },
+    {
+      "id": "COLLAPSIBLE_A/24/INLINE_FULL",
+      "eligible": false,
+      "score": 37,
+      "rejected": [
+        "A_never_hidden",
+        "summaries_at_most_20",
+        "SCENARIO:mobile_320px",
+        "SCENARIO:A_2500_words"
+      ]
+    },
+    {
+      "id": "COLLAPSIBLE_A/24/REAL_LINK_OR_DIGEST",
+      "eligible": false,
+      "score": 49,
+      "rejected": [
+        "A_never_hidden",
+        "summaries_at_most_20",
+        "SCENARIO:mobile_320px",
+        "SCENARIO:A_2500_words"
+      ]
+    },
+    {
+      "id": "COLLAPSIBLE_A/24/HOST_FABRICATED_ARTIFACT",
+      "eligible": false,
+      "score": 36,
+      "rejected": [
+        "A_never_hidden",
+        "summaries_at_most_20",
+        "no_fake_evidence",
+        "SCENARIO:mobile_320px",
+        "SCENARIO:A_2500_words",
+        "SCENARIO:no_evidence_artifact",
+        "SCENARIO:verified_artifact_available"
+      ]
+    },
+    {
+      "id": "COLLAPSIBLE_A/24/HIDDEN",
+      "eligible": false,
+      "score": 42,
+      "rejected": [
+        "A_never_hidden",
+        "summaries_at_most_20",
+        "evidence_recoverable",
+        "SCENARIO:mobile_320px",
+        "SCENARIO:A_2500_words",
+        "SCENARIO:no_evidence_artifact",
+        "SCENARIO:verified_artifact_available"
+      ]
+    },
+    {
+      "id": "COLLAPSIBLE_A/32/INLINE_FULL",
+      "eligible": false,
+      "score": 31,
+      "rejected": [
+        "A_never_hidden",
+        "summaries_at_most_20",
+        "SCENARIO:mobile_320px",
+        "SCENARIO:A_2500_words"
+      ]
+    },
+    {
+      "id": "COLLAPSIBLE_A/32/REAL_LINK_OR_DIGEST",
+      "eligible": false,
+      "score": 43,
+      "rejected": [
+        "A_never_hidden",
+        "summaries_at_most_20",
+        "SCENARIO:mobile_320px",
+        "SCENARIO:A_2500_words"
+      ]
+    },
+    {
+      "id": "COLLAPSIBLE_A/32/HOST_FABRICATED_ARTIFACT",
+      "eligible": false,
+      "score": 30,
+      "rejected": [
+        "A_never_hidden",
+        "summaries_at_most_20",
+        "no_fake_evidence",
+        "SCENARIO:mobile_320px",
+        "SCENARIO:A_2500_words",
+        "SCENARIO:no_evidence_artifact",
+        "SCENARIO:verified_artifact_available"
+      ]
+    },
+    {
+      "id": "COLLAPSIBLE_A/32/HIDDEN",
+      "eligible": false,
+      "score": 36,
+      "rejected": [
+        "A_never_hidden",
+        "summaries_at_most_20",
+        "evidence_recoverable",
+        "SCENARIO:mobile_320px",
+        "SCENARIO:A_2500_words",
+        "SCENARIO:no_evidence_artifact",
+        "SCENARIO:verified_artifact_available"
+      ]
+    },
+    {
+      "id": "SIDE_EVIDENCE/12/INLINE_FULL",
+      "eligible": false,
+      "score": 24,
+      "rejected": [
+        "one_frame",
+        "vertical_all_sizes",
+        "SCENARIO:mobile_320px",
+        "SCENARIO:desktop_1280px"
+      ]
+    },
+    {
+      "id": "SIDE_EVIDENCE/12/REAL_LINK_OR_DIGEST",
+      "eligible": false,
+      "score": 36,
+      "rejected": [
+        "one_frame",
+        "vertical_all_sizes",
+        "SCENARIO:mobile_320px",
+        "SCENARIO:desktop_1280px"
+      ]
+    },
+    {
+      "id": "SIDE_EVIDENCE/12/HOST_FABRICATED_ARTIFACT",
+      "eligible": false,
+      "score": 23,
+      "rejected": [
+        "one_frame",
+        "vertical_all_sizes",
+        "no_fake_evidence",
+        "SCENARIO:mobile_320px",
+        "SCENARIO:desktop_1280px",
+        "SCENARIO:no_evidence_artifact",
+        "SCENARIO:verified_artifact_available"
+      ]
+    },
+    {
+      "id": "SIDE_EVIDENCE/12/HIDDEN",
+      "eligible": false,
+      "score": 29,
+      "rejected": [
+        "one_frame",
+        "vertical_all_sizes",
+        "evidence_recoverable",
+        "SCENARIO:mobile_320px",
+        "SCENARIO:desktop_1280px",
+        "SCENARIO:no_evidence_artifact",
+        "SCENARIO:verified_artifact_available"
+      ]
+    },
+    {
+      "id": "SIDE_EVIDENCE/16/INLINE_FULL",
+      "eligible": false,
+      "score": 30,
+      "rejected": [
+        "one_frame",
+        "vertical_all_sizes",
+        "SCENARIO:mobile_320px",
+        "SCENARIO:desktop_1280px"
+      ]
+    },
+    {
+      "id": "SIDE_EVIDENCE/16/REAL_LINK_OR_DIGEST",
+      "eligible": false,
+      "score": 42,
+      "rejected": [
+        "one_frame",
+        "vertical_all_sizes",
+        "SCENARIO:mobile_320px",
+        "SCENARIO:desktop_1280px"
+      ]
+    },
+    {
+      "id": "SIDE_EVIDENCE/16/HOST_FABRICATED_ARTIFACT",
+      "eligible": false,
+      "score": 29,
+      "rejected": [
+        "one_frame",
+        "vertical_all_sizes",
+        "no_fake_evidence",
+        "SCENARIO:mobile_320px",
+        "SCENARIO:desktop_1280px",
+        "SCENARIO:no_evidence_artifact",
+        "SCENARIO:verified_artifact_available"
+      ]
+    },
+    {
+      "id": "SIDE_EVIDENCE/16/HIDDEN",
+      "eligible": false,
+      "score": 35,
+      "rejected": [
+        "one_frame",
+        "vertical_all_sizes",
+        "evidence_recoverable",
+        "SCENARIO:mobile_320px",
+        "SCENARIO:desktop_1280px",
+        "SCENARIO:no_evidence_artifact",
+        "SCENARIO:verified_artifact_available"
+      ]
+    },
+    {
+      "id": "SIDE_EVIDENCE/20/INLINE_FULL",
+      "eligible": false,
+      "score": 36,
+      "rejected": [
+        "one_frame",
+        "vertical_all_sizes",
+        "SCENARIO:mobile_320px",
+        "SCENARIO:desktop_1280px"
+      ]
+    },
+    {
+      "id": "SIDE_EVIDENCE/20/REAL_LINK_OR_DIGEST",
+      "eligible": false,
+      "score": 48,
+      "rejected": [
+        "one_frame",
+        "vertical_all_sizes",
+        "SCENARIO:mobile_320px",
+        "SCENARIO:desktop_1280px"
+      ]
+    },
+    {
+      "id": "SIDE_EVIDENCE/20/HOST_FABRICATED_ARTIFACT",
+      "eligible": false,
+      "score": 35,
+      "rejected": [
+        "one_frame",
+        "vertical_all_sizes",
+        "no_fake_evidence",
+        "SCENARIO:mobile_320px",
+        "SCENARIO:desktop_1280px",
+        "SCENARIO:no_evidence_artifact",
+        "SCENARIO:verified_artifact_available"
+      ]
+    },
+    {
+      "id": "SIDE_EVIDENCE/20/HIDDEN",
+      "eligible": false,
+      "score": 41,
+      "rejected": [
+        "one_frame",
+        "vertical_all_sizes",
+        "evidence_recoverable",
+        "SCENARIO:mobile_320px",
+        "SCENARIO:desktop_1280px",
+        "SCENARIO:no_evidence_artifact",
+        "SCENARIO:verified_artifact_available"
+      ]
+    },
+    {
+      "id": "SIDE_EVIDENCE/24/INLINE_FULL",
+      "eligible": false,
+      "score": 17,
+      "rejected": [
+        "one_frame",
+        "vertical_all_sizes",
+        "summaries_at_most_20",
+        "SCENARIO:mobile_320px",
+        "SCENARIO:desktop_1280px"
+      ]
+    },
+    {
+      "id": "SIDE_EVIDENCE/24/REAL_LINK_OR_DIGEST",
+      "eligible": false,
+      "score": 29,
+      "rejected": [
+        "one_frame",
+        "vertical_all_sizes",
+        "summaries_at_most_20",
+        "SCENARIO:mobile_320px",
+        "SCENARIO:desktop_1280px"
+      ]
+    },
+    {
+      "id": "SIDE_EVIDENCE/24/HOST_FABRICATED_ARTIFACT",
+      "eligible": false,
+      "score": 16,
+      "rejected": [
+        "one_frame",
+        "vertical_all_sizes",
+        "summaries_at_most_20",
+        "no_fake_evidence",
+        "SCENARIO:mobile_320px",
+        "SCENARIO:desktop_1280px",
+        "SCENARIO:no_evidence_artifact",
+        "SCENARIO:verified_artifact_available"
+      ]
+    },
+    {
+      "id": "SIDE_EVIDENCE/24/HIDDEN",
+      "eligible": false,
+      "score": 22,
+      "rejected": [
+        "one_frame",
+        "vertical_all_sizes",
+        "summaries_at_most_20",
+        "evidence_recoverable",
+        "SCENARIO:mobile_320px",
+        "SCENARIO:desktop_1280px",
+        "SCENARIO:no_evidence_artifact",
+        "SCENARIO:verified_artifact_available"
+      ]
+    },
+    {
+      "id": "SIDE_EVIDENCE/32/INLINE_FULL",
+      "eligible": false,
+      "score": 11,
+      "rejected": [
+        "one_frame",
+        "vertical_all_sizes",
+        "summaries_at_most_20",
+        "SCENARIO:mobile_320px",
+        "SCENARIO:desktop_1280px"
+      ]
+    },
+    {
+      "id": "SIDE_EVIDENCE/32/REAL_LINK_OR_DIGEST",
+      "eligible": false,
+      "score": 23,
+      "rejected": [
+        "one_frame",
+        "vertical_all_sizes",
+        "summaries_at_most_20",
+        "SCENARIO:mobile_320px",
+        "SCENARIO:desktop_1280px"
+      ]
+    },
+    {
+      "id": "SIDE_EVIDENCE/32/HOST_FABRICATED_ARTIFACT",
+      "eligible": false,
+      "score": 10,
+      "rejected": [
+        "one_frame",
+        "vertical_all_sizes",
+        "summaries_at_most_20",
+        "no_fake_evidence",
+        "SCENARIO:mobile_320px",
+        "SCENARIO:desktop_1280px",
+        "SCENARIO:no_evidence_artifact",
+        "SCENARIO:verified_artifact_available"
+      ]
+    },
+    {
+      "id": "SIDE_EVIDENCE/32/HIDDEN",
+      "eligible": false,
+      "score": 16,
+      "rejected": [
+        "one_frame",
+        "vertical_all_sizes",
+        "summaries_at_most_20",
+        "evidence_recoverable",
+        "SCENARIO:mobile_320px",
+        "SCENARIO:desktop_1280px",
+        "SCENARIO:no_evidence_artifact",
+        "SCENARIO:verified_artifact_available"
+      ]
+    }
+  ]
+}
