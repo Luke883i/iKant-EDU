@@ -1,4 +1,4 @@
-/** Offline handoff: Git objects -> 9 verified runtime files + source-lock.json.
+/** Offline handoff: Git objects -> 10 verified runtime files + source-lock.json.
  * GitHub Actions itself creates the *single download ZIP*. No ZIP codec here.
  * No network, npm package, owner or MCP entrypoint is introduced.
  */

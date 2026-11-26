@@ -36,7 +36,8 @@ function verifyZip(archive,head,destination,expectedDigest=sha256(readFileSync(a
 test('HANDOFF graph: actual transitive runtime closure and ontology asset, no MCP',()=>{
  const read=p=>readFileSync(join(ROOT,p));
  const graph=dependencyClosure(read);
- assert.equal(SOURCE_FILES.length,9);
+ assert.equal(SOURCE_FILES.length,10);
+ assert.ok(graph.includes('src/openai-responses.mjs'));;
  assert.deepEqual(graph,[...SOURCE_FILES.filter(x=>x!=='package.json'),BRAND_PATH].sort());
  assert.ok(graph.includes(BRAND_PATH));
  assert.ok(graph.includes('ontology.json'));
@@ -45,7 +46,7 @@ test('HANDOFF graph: actual transitive runtime closure and ontology asset, no MC
  assert.ok(scanRefs("export {thing} from './dependency.mjs';\nimport('./future.mjs');",'src/core.mjs')
    .includes('src/dependency.mjs'));
 });
-test('HANDOFF stage: deterministic Git object payload, 9 runtime files + logo, verifier and one lock',()=>{
+test('HANDOFF stage: deterministic Git object payload, 10 runtime files + logo, verifier and one lock',()=>{
  const a=buildFromGit({directory:ROOT}),b=buildFromGit({directory:ROOT});
  assert.equal(a.head,git(ROOT,'rev-parse','HEAD'));
  assert.equal(a.tree,git(ROOT,'rev-parse','HEAD^{tree}'));
