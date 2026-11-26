@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {readFileSync} from 'node:fs';
+import {readFileSync,existsSync} from 'node:fs';
 const prompt=readFileSync(new URL('../project/PROMPT.md',import.meta.url),'utf8');
 const backtick=String.fromCharCode(96);
 const anchors=[
@@ -22,4 +22,24 @@ test('V5H prompt: identity and negative controls survive meaningful compression'
  assert.match(prompt,/NON_INDEPENDENT/);
  assert.match(prompt,/BLOCKED_SOURCE/);
  assert.match(prompt,/six regions/i);
+});
+
+test('V5H CI keeps the complete target suite, independent gate and physical falsifiers',()=>{
+ const workflow=readFileSync(new URL('../.github/workflows/ci.yml',import.meta.url),'utf8');
+ const pkg=JSON.parse(readFileSync(new URL('../package.json',import.meta.url),'utf8'));
+ assert.equal(pkg.scripts.test,'node --test test/*.test.mjs');
+ assert.equal((workflow.match(/run: npm test/g)??[]).length,1);
+ assert.match(workflow,/Full target-native test suite\n\s+run: npm test/);
+ assert.match(workflow,/node --test checks\/v4-independent-cognitive\.test\.mjs/);
+ assert.match(workflow,/run: npm run falsify/);
+ assert.match(workflow,/run: npm run atlas:check/);
+ assert.match(workflow,/node scripts\/v5-review-30\.mjs --out=v5-reviewed-30-analysis\.json/);
+ assert.match(workflow,/v5-reviewed-30-analysis\.json/);
+ assert.match(workflow,/actions\/upload-artifact@v4/);
+ for(const owner of ['e2e.test.mjs','pr3-contract.test.mjs','v5-v3-recovery.test.mjs',
+  'v5-review-30.test.mjs','v5-causal-factorial.test.mjs','v5-crosswalk-audit.test.mjs']){
+  assert.ok(owner.endsWith('.test.mjs')&&existsSync(new URL('../test/'+owner,import.meta.url)),
+    'The native glob must include existing '+owner);
+ }
+ assert.doesNotMatch(workflow,/name: V5H native (?:e2e|PR3|S2|V5) batch/);
 });

@@ -28,50 +28,8 @@ jobs:
           runtime.vault.close();
           if(!out?.result?.structuredContent?.oneshell)process.exitCode=1;
           NODE
-      - name: P0 receipt origin
-        run: node --test --test-name-pattern='P0 receipt origin' test/e2e.test.mjs
-      - name: P0 rendering controls
-        run: node --test --test-name-pattern='P0 rendering' test/e2e.test.mjs
-      - name: P0 atomicity
-        run: node --test --test-name-pattern='P0 atomic turn' test/e2e.test.mjs
-      - name: P0 existing OneShell regression
-        run: node --test --test-name-pattern='ONESHELL' test/e2e.test.mjs
-      - name: P0 independent real stdio client
-        run: node --test --test-name-pattern='P0 independent stdio wire' test/p0-independent-wire.test.mjs
-      - name: P0 independent real HTTP client
-        run: node --test --test-name-pattern='P0 independent HTTP wire' test/p0-independent-wire.test.mjs
-      - name: PR3 local EDU and visual hostile controls
-        run: node --test test/pr3-visual.test.mjs test/pr3-session-chat.test.mjs test/pr3-contract.test.mjs
-      - name: PR3 bootstrap/readback and cross-process continuity
-        run: node --test test/pr3-bootstrap.test.mjs test/pr3-continuity.test.mjs
-      - name: F1 first-turn contract and Host ingress runtime
-        run: node --test test/session-host-ingress.test.mjs
-      - name: PR5 physical baseline genuine Node
-        run: node --test --test-name-pattern='PR5 PHYSICAL baseline' test/session-host-physical.test.mjs
-      - name: PR5 physical forged Host A mutation
-        run: node --test --test-name-pattern='PR5 PHYSICAL forged' test/session-host-physical.test.mjs
-      - name: PR5 physical owner dispatch mutation
-        run: node --test --test-name-pattern='PR5 PHYSICAL inverted' test/session-host-physical.test.mjs
-      - name: F3 physical post-commit state effect falsifier
-        run: node --test --test-name-pattern='F3 physical' test/session-host-physical.test.mjs
-      - name: F2/F4 Host visual provenance and vertical stack tests
-        run: node --test test/pr3-visual.test.mjs
-      - name: V5H independent v3-v4 provenance negatives
-        run: node --test test/v5-crosswalk-audit.test.mjs
-      - name: V5H answer-bound reasoned review negatives
-        run: node --test test/v5-review-ledger.test.mjs
-      - name: V5H causal qualification and placebo negatives
-        run: node --test test/v5-causal-qualification.test.mjs
-      - name: VSC30 transcript-bound independent source and same-author negative gates
-        run: node --test test/v5-review-30.test.mjs
-      - name: V5H native e2e batch
-        run: node --test test/e2e.test.mjs
-      - name: V5H native PR3 and session batch
-        run: node --test test/pr3*.test.mjs test/session*.test.mjs
-      - name: V5H native S2 and V4 batch
-        run: node --test test/s2*.test.mjs test/v4*.test.mjs
-      - name: V5H native V5 batch
-        run: node --test test/v5*.test.mjs
+      # The target-owned npm test script executes every test/*.test.mjs once.
+      # Keep the source-only independent V4 gate and the physical mutation suite.
       - name: Full target-native test suite
         run: npm test
       - name: V4 independent cognitive acceptance gate
