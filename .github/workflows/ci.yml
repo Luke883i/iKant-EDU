@@ -34,7 +34,31 @@ jobs:
       # The target-owned npm test script executes every test/*.test.mjs once.
       # Keep the source-only independent V4 gate and the physical mutation suite.
       - name: Full target-native test suite
-        run: npm test
+        run: |
+          set -o pipefail
+          npm test 2>&1 | tee "$RUNNER_TEMP/ikant-native-test.log"
+      # Keep the failing test result intact. Expose bounded, actionable TAP details
+      # in the GitHub Actions job summary when API log downloads are unavailable.
+      - name: Native-suite failure diagnostics (non-voting)
+        if: failure()
+        shell: bash
+        run: |
+          {
+            echo '### Full target-native test diagnostics'
+            echo 'This diagnostic does not modify test outcomes or source identity.'
+            echo '```text'
+            if test -f "$RUNNER_TEMP/ikant-native-test.log"; then
+              awk '
+                /^not ok / {show=1; n=0}
+                show && n++ < 24 {print}
+                show && /^  \.\.\./ {show=0}
+                /^# (tests|pass|fail|duration_ms) / {print}
+              ' "$RUNNER_TEMP/ikant-native-test.log" | head -180
+            else
+              echo 'Native test log unavailable: a preceding step may have failed.'
+            fi
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
       - name: V4 independent cognitive acceptance gate
         run: node --test checks/v4-independent-cognitive.test.mjs
       - name: V5 provenance, semantic proxy and factorial 2x2 diagnostics
