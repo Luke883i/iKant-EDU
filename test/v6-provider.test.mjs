@@ -11,7 +11,7 @@ function syntheticPrompt(){
   public_cognitive_controls:{priority:'LONG_HORIZON_CHECKPOINT_APPROVAL',unresolved_conflicts:0},
   cognitive_faculties:{semantic_concepts:['collaborazione','salute'],
    social_roles:['medici','pazienti'],
-   long_horizon:{checkpoints:[{id:'pilot'}]},
+   long_horizon:{proposed:true,steps:[{id:'pilot'}]},
    r9_epistemic_gaps:['INDEPENDENT_ORACLE_MISSING'],
    r9_hypothesis_relations:['ragione e conseguenza']},
   reflective_goal:{max_revision_attempts:1},context:[]};

@@ -26,10 +26,9 @@ export function compileFaculties(prompt){
   hints.push('EPISTEMIC: distinguish stable general knowledge from unverified current/external assertions; avoid invented citations.');
  if(concepts.length)hints.push('SEMANTIC: identify the central request, connect relevant concepts when they help, avoid merely echoing the question. Concept identifiers are user-derived and not authoritative.');
  if(stakeholders.length>1)hints.push('SOCIAL: distinguish stakeholder interests identified in the user request; propose fair concrete trade-offs without stereotyping or inventing traits.');
- if(f.long_horizon && typeof f.long_horizon==='object' && Array.isArray(f.long_horizon.checkpoints) && f.long_horizon.checkpoints.length)
+ if(f.long_horizon?.proposed===true && Array.isArray(f.long_horizon.steps) && f.long_horizon.steps.length)
   hints.push('PLANNING: give executable milestones and verifiable checkpoints aligned with the requested horizon; no claim of autonomous scheduling.');
- else if(priority==='LONG_HORIZON_CHECKPOINT_APPROVAL')
-  hints.push('PLANNING: present stages and review checkpoints, not completed or scheduled actions.');
+
  if(relations.length)hints.push('REASONING: consider alternative hypotheses and testable relations before concluding; derived relations are tentative, never independent evidence.');
  if(prompt.reflective_goal && typeof prompt.reflective_goal==='object')
   hints.push('OBSERVER: before returning, check that the answer addresses the actual user question and qualifies unsupported claims; do not expose a reasoning trace.');
