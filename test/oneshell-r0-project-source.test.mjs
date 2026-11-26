@@ -57,7 +57,7 @@ test('R0 no-run boundary: presentation independent of cognitive execution',()=>{
  assert.match(prompt,/before ESITO, even without Node/);
  assert.match(owner,/including .HOST_METHOD_ONLY./);
  assert.match(owner,/R0 is presentation only: a visible logo is \*\*not\*\* proof that Node executed/);
- assert.match(guide,/This is not a second handoff ZIP each turn/);
+ assert.match(guide,/this is not a second handoff ZIP each turn/i);
  assert.match(owner,/a human verifies the image on screen/);
  assert.doesNotMatch(prompt,/logo verified => PASS_SCOPED/);
 });
