@@ -5,6 +5,8 @@ import {fileURLToPath} from 'node:url';
 const sha = x=>createHash('sha256').update(x).digest('hex');
 const EXPECTED_12=['ABS-SRC-01','ABS-RUN-01','ABS-RUN-02','ABS-RUN-03','ABS-RUN-04','ABS-RUN-05','ABS-RUN-06','ABS-RUN-07','ABS-RUN-08','ABS-RUN-09','ABS-EXT-01','ABS-EXT-02'];
 const COUNTS={SOURCE:6,TARGET_RUNTIME:34,EXTERNAL:8};
+const EXPECTED_TITLES=["Unico metodo negli owner esistenti","Obiettivo astratto e obblighi per ogni input","Deduzione sotto premesse","Abduzione dichiarata e disambiguata","Astrazione con supporto e confini","Analogia senza falsa identità","Confutazione con effetto reale","Budget adattivo e prompt naturale","Osservatore verifica risposta vera nel consumer","Voce naturale per qualunque tema ammissibile","Valutazione semantica cieca su casi nuovi","Parità reale fra chat EDU e MCP"];
+const EXPECTED_KINDS=["SOURCE","TARGET_RUNTIME","TARGET_RUNTIME","TARGET_RUNTIME","TARGET_RUNTIME","TARGET_RUNTIME","TARGET_RUNTIME","TARGET_RUNTIME","TARGET_RUNTIME","TARGET_RUNTIME","EXTERNAL","EXTERNAL"];
 export function auditV3Recovery(m,{candidate=null,gitEvidence=null}={}){
  if(m?.schema!=='ikant-v3-recovery-evidence/1'||m.truth_status!=='PARTIAL_SOURCE_ONLY'||
     m.source_type!=='RESEARCH_MEMO_NOT_ORIGINAL_JSON'||m.source_sha256!=='289febadf3df076a4cf629a4b2983319b313c73c783634a212ee2e65bb433da3'||
@@ -12,10 +14,12 @@ export function auditV3Recovery(m,{candidate=null,gitEvidence=null}={}){
     m.declared?.categories?.SOURCE!==6||m.declared.categories.TARGET_RUNTIME!==34||m.declared.categories.EXTERNAL!==8||
     m.acceptance!=='BLOCKED_SOURCE'||m.exact_preservation_claim!==false)throw Error('V3_PROVENANCE_MUTATION');
  const known=m.recovered_added_12??[];
- if(known.length!==12||known.some((x,i)=>x.id!==EXPECTED_12[i]||x.provenance!=='USER_SUPPLIED_RESEARCH_MEMO'))throw Error('V3_KNOWN_LEAVES_MUTATED');
+ if(known.length!==12||known.some((x,i)=>x.id!==EXPECTED_12[i]||x.kind!==EXPECTED_KINDS[i]||x.title!==EXPECTED_TITLES[i]||x.provenance!=='USER_SUPPLIED_RESEARCH_MEMO'))throw Error('V3_KNOWN_LEAVES_MUTATED');
  if(m.missing_v2_original_json?.count!==36||m.missing_v2_original_json?.ids?.length!==0||
     m.missing_v2_original_json?.status!=='UNAVAILABLE_DO_NOT_INVENT'||
-    m.missing_v3_original_json?.status!=='UNAVAILABLE_DO_NOT_INVENT')throw Error('V3_FAKE_ORIGINAL');
+    m.missing_v3_original_json?.status!=='UNAVAILABLE_DO_NOT_INVENT'||
+    m.missing_v3_original_json?.sha!==null||m.missing_v3_original_json?.git_commit!==null||
+    m.missing_v2_original_json?.sha!==null||m.missing_v2_original_json?.git_commit!==null)throw Error('V3_FAKE_ORIGINAL');
  if(candidate===null)return {status:'BLOCKED_SOURCE',known_ids:EXPECTED_12,known:12,missing:36,total_claimed:48,
    source:'RESEARCH_MEMO_ONLY',source_sha256:m.source_sha256,authentic_identity:'NOT_ATTESTED'};
  const leaves=candidate?.leaves;

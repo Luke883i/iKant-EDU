@@ -14,6 +14,10 @@ test('v3: forged 48/48 PASS, fake prior IDs or source status fail closed',()=>{
  const b=copy();b.missing_v2_original_json.ids=['invented'];assert.throws(()=>auditV3Recovery(b),/V3_/);
  const c=copy();c.recovered_added_12.pop();assert.throws(()=>auditV3Recovery(c),/V3_/);
  const d=copy();d.source_sha256='0'.repeat(64);assert.throws(()=>auditV3Recovery(d),/V3_/);
+ const e=copy();e.recovered_added_12[3].title='Abduzione autorizza tutto';assert.throws(()=>auditV3Recovery(e),/V3_KNOWN/);
+ const f=copy();f.recovered_added_12[3].kind='EXTERNAL';assert.throws(()=>auditV3Recovery(f),/V3_KNOWN/);
+ const g=copy();g.missing_v3_original_json.sha='0'.repeat(64);assert.throws(()=>auditV3Recovery(g),/V3_FAKE/);
+
 });
 test('v3: invented candidate with 48 shaped leaves still cannot claim authentic identity',()=>{
  const leaves=m.recovered_added_12.map(x=>({...x,requirement:x.title,owner:'unspecified',oracle:'unspecified'}));
