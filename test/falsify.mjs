@@ -4,9 +4,22 @@ import { mkdtempSync, cpSync, readFileSync, writeFileSync, rmSync } from 'node:f
 import { tmpdir } from 'node:os';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { spawnSync } from 'node:child_process';
+import { spawnSync,execFileSync } from 'node:child_process';
 const root=fileURLToPath(new URL('..',import.meta.url));
 const tests='test/e2e.test.mjs';
+// VSC30 is a frozen historical assessment. Mutants of its reviewed evidence
+// must run against its exact historical Node core, never the current R12 core.
+// A missing or unrelated Git history is a BLOCK, not a mutation kill.
+const VSC_REF='347a54d0e0fcd102a6975ff59df4a7163c56ca70';
+const VSC_CORE='e714db3b09798772302f113786b321b7f2ca05cb';
+function verifiedHistoricalVscCore(){
+ try{
+  const rev=(...args)=>execFileSync('git',['rev-parse',...args],{cwd:root,encoding:'utf8',timeout:15000}).trim();
+  if(rev(VSC_REF+'^{commit}')!==VSC_REF||rev(VSC_REF+':src/core.mjs')!==VSC_CORE)
+    return null;
+  return execFileSync('git',['cat-file','blob',VSC_CORE],{cwd:root,timeout:15000});
+ }catch{return null;}
+}
 const mutations=[
  // Positive/negative oracles for every ontology Gold. Mutations are not just constant masks.
  ['g_edu1','src/core.mjs','first_message_is_turn:true,turn:next.turns','first_message_is_turn:false,turn:next.turns','GOLD g_edu:'],
@@ -232,7 +245,7 @@ let results=[];try{
   for(const [id,path,before,after,oracle] of mutations.slice(Number(process.env.MUTANT_START??0),process.env.MUTANT_END?Number(process.env.MUTANT_END):undefined)){
     const selectedTest=id.startsWith('edu_host_')?'test/session-host-language.test.mjs':
       id.startsWith('v6_')?'test/v6-provider.test.mjs':
-      id.startsWith('vsc30_')?'test/v5-review-30.test.mjs':
+      id.startsWith('vsc30_')?'checks/v5-review-30-frozen.test.mjs':
       id.startsWith('pr3_local_')?'test/pr3-session-chat.test.mjs':
       id.startsWith('pr3_visual_')?'test/pr3-visual.test.mjs':
       id.startsWith('pr3_prompt_')?'test/pr3-contract.test.mjs':
@@ -244,6 +257,11 @@ let results=[];try{
     const folder=join(temp,id);
     for(const dir of ['src','test','project','contracts','.github','scripts','assets','checks'])cpSync(join(root,dir),join(folder,dir),{recursive:true});
     for(const file of ['ontology.json','README.md','package.json'])cpSync(join(root,file),join(folder,file));
+    if(id.startsWith('vsc30_')){
+      const oldCore=verifiedHistoricalVscCore();
+      if(oldCore===null){results.push({id,outcome:'BLOCKED_HISTORICAL_GIT_SOURCE'});continue;}
+      writeFileSync(join(folder,'src/core.mjs'),oldCore);
+    }
     // A failing baseline must not be misreported as a killed mutant.
     // Read the actual target-owned oracle before changing any source bytes.
     const baseline=run(['--test','--test-name-pattern',oracle,selectedTest],folder,7500);
