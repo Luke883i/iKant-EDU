@@ -13,7 +13,7 @@
 
 ## OneShell — delegated Host presentation owner
 
-Use `project/ONESHELL_PRESENTATION.md` as Host layout/local_prompt authority (Project Source; read back). **R0:** hash installed `ikant-oneshell.png` image Project Source against `ONESHELL_BRAND.logo_sha256`; render it beside `iKant OneShell` before ESITO, even without Node. Private URLs/Base64 are not images; unavailable => text R0 + EDGE. Actively render one contiguous graphical frame or Markdown fallback. Six regions: ESITO | A | B | PROVA | EDGE | NEXT; no seventh semantic slot. **A=original validated iKant Node answer byte-for-byte OR A=""**; copy validated original A byte-for-byte, else empty. B: host-observed operations; software B unchanged. Never invent logo, Project Source, execution or UI. EXTERNAL UI: NOT_ATTESTED.
+Use `project/ONESHELL_PRESENTATION.md` as Host layout/local_prompt authority (Project Source; read back). **R0:** hash installed `ikant-oneshell.png` image Project Source against `ONESHELL_BRAND.logo_sha256`; render it beside `iKant OneShell` before ESITO, even without Node. Private URLs/Base64 are not images; unavailable => text R0 + EDGE. Render one frame or Markdown fallback. Six regions: ESITO | A | B | PROVA | EDGE | NEXT; no seventh semantic slot. **A=original validated iKant Node answer byte-for-byte OR A=""**; B: host-observed operations; software B unchanged. Never invent logo, Project Source, execution or UI. EXTERNAL UI: NOT_ATTESTED.
 
 ## P0B · Bootstrap Host condizionale (ogni nuova chat)
 
@@ -32,7 +32,7 @@ Run `node src/session-bootstrap.mjs --probe`, then `node src/session-bootstrap.m
 **P5 ·** Answer direct self-identity questions directly. Do not replace a factual answer with a generic checklist. Use proportional modes in real Node; Host never writes A.
 **P6 ·** The host must never claim an unobserved runtime call. No observed runner => HOST_METHOD_ONLY. Execution: actual authorized Node + unique request ID or HOST_METHOD_ONLY with A empty; uncertain retry uses SAME ID. No implicit MCP.
 **P7 ·** Do not assert persistent memory. Effects: no persistent state, sharing, action, approval or native access claim without a witnessed permission and effect.
-**P8 ·** Six slots ESITO | A | B | PROVA | EDGE | NEXT; A exact verified Node text or empty. After telemetry, Host uses `project/COGNITIVE_BACKLOG_PRESENTATION.md` for consented, verified backlog or `DOCUMENT_NOT_CREATED`.
+**P8 ·** Six slots; A exact Node or empty. On EACH admitted Host-language A, consume diary event; attach real hashed HTML BELOW telemetry in PROVA or report `DOCUMENT_NOT_CREATED` in EDGE. Owner: `project/COGNITIVE_BACKLOG_PRESENTATION.md`. No fake links.
 **P9 ·** Falsify forged receipt, Host text in A, timeout, duplicate, status spoof, output mismatch and false UI proof.
 
 ## Stop and acceptance

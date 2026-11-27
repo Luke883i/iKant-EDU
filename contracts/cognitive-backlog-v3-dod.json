@@ -136,5 +136,58 @@
     "EXTERNAL": "BLOCKED_EXTERNAL until observed in ChatGPT Project",
     "GLOBAL": "NOT_DONE until every AND leaf passes"
   },
-  "rollback": "Revert 3 semantic commits: new module, template, tests, contract and owner; restore SOURCE_FILES, Python verified ZIP allowance, prompt reference and guide. No StateVault schema migration."
+  "rollback": "Revert 3 semantic commits: new module, template, tests, contract and owner; restore SOURCE_FILES, Python verified ZIP allowance, prompt reference and guide. No StateVault schema migration.",
+  "post_turn_delivery": {
+    "schema": "ikant-cognitive-diary-post-turn/1",
+    "abstract_dod": "Every accepted authorized Host-language turn automatically generates a private truthful V3 diary after traditional telemetry. The Host attaches a real verified link in PROVA, or reports a precise blocker; it must not fabricate a link or rewrite A.",
+    "global_and": [
+      "SOURCE",
+      "TARGET_RUNTIME",
+      "EXTERNAL"
+    ],
+    "intermediate": {
+      "SOURCE": [
+        "S-A1 One Host owner and Project prompt require post-turn disposition",
+        "S-A2 Existing read-only V3 generator and single source-lock; no new StateVault writer"
+      ],
+      "TARGET_RUNTIME": [
+        "T-A1 exactly one diary event after every accepted enabled Host-language owner output",
+        "T-A2 correct same-scope rolling 1/2-turn document with actual source and SHA-256 readback",
+        "T-A3 user/operator and per-session consent required before any private file",
+        "T-A4 no files or links after duplicate, failed receipt or declined consent",
+        "T-A5 default HTML redaction and private mode 0600",
+        "T-A6 targeted native tests and physical mutants on same Git SHA"
+      ],
+      "EXTERNAL": [
+        "X-A1 Host runner actually installed and a human authorizes a specific session",
+        "X-A2 Host consumes both events and attaches the verified private HTML after traditional telemetry in PROVA",
+        "X-A3 clicked link independently witnessed on desktop and mobile after each accepted turn",
+        "X-A4 no invented link on upload failure; status visible in EDGE"
+      ]
+    },
+    "metrics": {
+      "post_turn_event_coverage": "100% of accepted turns in authorized enabled Host-language sessions",
+      "post_turn_ordering": "100% owner response before diary event",
+      "valid_private_artifact_readback": "100% of authorized accepted turns in tested runner",
+      "duplicate_extra_reports": 0,
+      "unauthorized_files_created": 0,
+      "wrong_session_reports_created": 0,
+      "full_answers_copied_without_separate_consent": 0,
+      "fake_chat_links_accepted": 0,
+      "physical_mutant_survivors": 0,
+      "external_clickable_link_coverage": "BLOCKED_EXTERNAL until real ChatGPT UI witness",
+      "external_position_below_telemetry": "BLOCKED_EXTERNAL until real ChatGPT UI witness"
+    },
+    "checklist": [
+      "Pin SHA and verify original source lock before boot",
+      "Obtain separate operator and human scope-specific grants",
+      "Enable single Node --host-language runner for entire session",
+      "After every new owner A consume following typed diary delivery event",
+      "Read back file hash and put actual attached link below telemetry in PROVA",
+      "If any leaf missing, show DOCUMENT_NOT_CREATED in EDGE, no imaginary URL",
+      "Kill physical mutants and pass target-native tests on same SHA",
+      "Have an independent human click links and assess layout on desktop/mobile"
+    ],
+    "limitations": "The repository cannot install native ChatGPT message hooks or certify chat attachment delivery. Other local ingress modes do not supply original Host-language request evidence and are not covered."
+  }
 }
