@@ -91,3 +91,12 @@ test('W2 memory sharing is opt-in for both initial and repair prompts',async()=>
   assert.ok(allowed[0].context.length>0,'fixture must prove memory was actually retrievable');
   for(const p of allowed)assert.ok(p.context.length>0);
 });
+
+test('W2 no-provider turn keeps the original synchronous completion ordering',async()=>{
+  const order=[];
+  const done=cognitiveTurn({...options,provider:null}).then(()=>order.push('turn-settled'));
+  queueMicrotask(()=>order.push('next-microtask'));
+  await done;
+  await Promise.resolve();
+  assert.deepEqual(order,['turn-settled','next-microtask']);
+});

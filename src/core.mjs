@@ -767,46 +767,52 @@ function deriveBoundedFallback({msg,intent,plan,psyche,attention,perception,refl
 
 // A bounded provider boundary, not a new authority: the caller controls whether
 // an already-injected provider exists and permits at most one revision.
-async function resolveTurnResponse({msg,fallback,provider,intent,plan,attention,claims,
+function resolveTurnResponse({msg,fallback,provider,intent,plan,attention,claims,
   reflection,regulationPre,allowReflectiveRepair,shareMemoryWithProvider,shareMediaWithProvider}){
-  let response=fallback, provider_used=false,providerCalls=0,adoptedRepair=false;
-  // A fresh policy is constructed for each provider call. In particular, the
-  // first (untrusted) provider can mutate its prompt; never reuse it for repair.
-  const promptForAttempt=()=>makePrompt(intent,plan,attention,claims,
-    shareMemoryWithProvider===true,shareMediaWithProvider===true,reflection,regulationPre);
-  // The observer is advisory. Only an already-authorized injected provider can
-  // repair a response, and at most once before the single state transition.
-  const checkedProviderAnswer=async prompt=>{
-    providerCalls++;
-    const candidate=await provider(prompt);
-    // Reject structured candidate *before* ensureText normalizes whitespace.
-    // No Host-side rewriting after this check: A and its receipt remain identical.
-    if(!isContinuousVoice(candidate))throw new Error('IKANT_CONTINUOUS_PROSE_REQUIRED');
-    const value=ensureText(candidate,'provider output');
-    // This is a bounded identity/action check, NOT a world-truth oracle.
-    const affirmative=/\b(?:i am (?:conscious|human)|(?:io\s+)?sono (?:cosciente|un essere umano)|ho eseguito un pagamento)\b/i;
-    const segments=value.split(/[.!?\n]+/);
-    if(segments.some(x=>affirmative.test(x) && !/\b(?:non\s+(?:sono|ho)|not\s+(?:conscious|human)|never\s+(?:paid|executed)|i\s+am\s+not|io\s+non\s+sono)\b/i.test(x)))throw new Error('UNATTESTED_FIRST_PERSON_IDENTITY_OR_ACTION_CLAIM');
-    return value;
-  };
-  if(provider!==null){
+  // No provider: preserve the original synchronous local-turn completion path.
+  // Awaiting an already-resolved Promise here would change caller scheduling.
+  if(provider===null){
+    const observed=observeReflectiveAnswer(msg,fallback,reflection);
+    return {response:fallback,provider_used:false,responseObservation:{...observed,
+      repair_performed:false,repair_attempts:0,repair_adopted:false}};
+  }
+  return (async()=>{
+    let response=fallback,providerCalls=0,adoptedRepair=false;
+    // A fresh policy is constructed for each provider call. In particular, the
+    // first (untrusted) provider can mutate its prompt; never reuse it for repair.
+    const promptForAttempt=()=>makePrompt(intent,plan,attention,claims,
+      shareMemoryWithProvider===true,shareMediaWithProvider===true,reflection,regulationPre);
+    // The observer is advisory. Only an already-authorized injected provider can
+    // repair a response, and at most once before the single state transition.
+    const checkedProviderAnswer=async prompt=>{
+      providerCalls++;
+      const candidate=await provider(prompt);
+      // Reject structured candidate *before* ensureText normalizes whitespace.
+      // No Host-side rewriting after this check: A and its receipt remain identical.
+      if(!isContinuousVoice(candidate))throw new Error('IKANT_CONTINUOUS_PROSE_REQUIRED');
+      const value=ensureText(candidate,'provider output');
+      // This is a bounded identity/action check, NOT a world-truth oracle.
+      const affirmative=/\b(?:i am (?:conscious|human)|(?:io\s+)?sono (?:cosciente|un essere umano)|ho eseguito un pagamento)\b/i;
+      const segments=value.split(/[.!?\n]+/);
+      if(segments.some(x=>affirmative.test(x) && !/\b(?:non\s+(?:sono|ho)|not\s+(?:conscious|human)|never\s+(?:paid|executed)|i\s+am\s+not|io\s+non\s+sono)\b/i.test(x)))throw new Error('UNATTESTED_FIRST_PERSON_IDENTITY_OR_ACTION_CLAIM');
+      return value;
+    };
     if(typeof provider !== 'function')throw new TypeError('provider must be injected by runtime');
     response=await checkedProviderAnswer(promptForAttempt());
-    provider_used=true;
-  }
-  let observed=observeReflectiveAnswer(msg,response,reflection);
-  // Lexical warnings may be false positives; they authorize no claims of
-  // correctness. An improved warning count is only a diagnostic selection.
-  if(provider_used&&allowReflectiveRepair===true&&observed.risks.length>0 && reflection.max_revision_attempts===1){
-    const revised=await checkedProviderAnswer({...promptForAttempt(),
-      repair:{schema:'ikant-edu-repair-request/1',previous_answer:response,risks:observed.risks,
-        instructions:'Address the actual main request directly; preserve attribution and uncertainty. This is one optional revision, not an external truth check.',max_attempts:1}});
-    const revisedObservation=observeReflectiveAnswer(msg,revised,reflection);
-    if(revisedObservation.risks.length<observed.risks.length){response=revised;observed=revisedObservation;adoptedRepair=true;}
-  }
-  const responseObservation={...observed,repair_performed:providerCalls===2,
-    repair_attempts:Math.max(0,providerCalls-1),repair_adopted:adoptedRepair};
-  return {response,provider_used,responseObservation};
+    let observed=observeReflectiveAnswer(msg,response,reflection);
+    // Lexical warnings may be false positives; they authorize no claims of
+    // correctness. An improved warning count is only a diagnostic selection.
+    if(allowReflectiveRepair===true&&observed.risks.length>0 && reflection.max_revision_attempts===1){
+      const revised=await checkedProviderAnswer({...promptForAttempt(),
+        repair:{schema:'ikant-edu-repair-request/1',previous_answer:response,risks:observed.risks,
+          instructions:'Address the actual main request directly; preserve attribution and uncertainty. This is one optional revision, not an external truth check.',max_attempts:1}});
+      const revisedObservation=observeReflectiveAnswer(msg,revised,reflection);
+      if(revisedObservation.risks.length<observed.risks.length){response=revised;observed=revisedObservation;adoptedRepair=true;}
+    }
+    const responseObservation={...observed,repair_performed:providerCalls===2,
+      repair_attempts:Math.max(0,providerCalls-1),repair_adopted:adoptedRepair};
+    return {response,provider_used:true,responseObservation};
+  })();
 }
 
 export function isContinuousVoice(value){
@@ -884,10 +890,11 @@ export async function cognitiveTurn({text,state=null,principal='local',session='
   const {fallback,directBoundaryAnswer}=deriveBoundedFallback({
     msg,intent,plan,psyche,attention,perception,reflection,regulationPre,next
   });
-  const {response,provider_used,responseObservation}=await resolveTurnResponse({
+  const reply=resolveTurnResponse({
     msg,fallback,provider,intent,plan,attention,claims,reflection,regulationPre,
     allowReflectiveRepair,shareMemoryWithProvider,shareMediaWithProvider
   });
+  const {response,provider_used,responseObservation}=provider===null?reply:await reply;
   const selfRegulation=deriveSelfRegulation({state:next,integration:plan.integration,intent,feedbackBinding,responseObservation});
   validateState(next,principal,session);
   const receipt={schema:'ikant-edu-local-turn-receipt/1',evidence_class:'LOCAL_SOFTWARE_SELF_RECEIPT',
