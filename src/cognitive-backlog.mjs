@@ -11,9 +11,8 @@ const gitBlob=b=>createHash('sha1').update('blob '+b.length+'\0').update(b).dige
 const HEX=/^[0-9a-f]{64}$/;
 const HEAD=/^[0-9a-f]{40}$/;
 const TRACE=['integration_sha256','reflection_sha256','central_coherence_sha256','self_regulation_sha256','feedback_binding_sha256','response_observation_sha256','state_sha256'];
-// These precise source coordinates were checked against the user's authentic
-// b267 source ZIP. Fail closed if any owner changes, rather than retaining
-// a plausible-looking but obsolete code link or inventing an execution trace.
+// Stable semantic pointers: line insertions never change these links.
+// Pinned source blobs are checked separately; an internal pin is not approval.
 const CODE_PINS=Object.freeze({
  'src/core.mjs':'f9335338ec9acf1223f7709b6e252771e4cd7302',
  'src/faculties.mjs':'053ae91ff40a344292fa84f72ff174b7ccf40da6',
@@ -21,19 +20,34 @@ const CODE_PINS=Object.freeze({
  'src/store.mjs':'2618db5f33bdbb2b53dd01144b07470a437e7bde',
  'src/oneshell.mjs':'af29827bf926b00a22f10e97d42f346b30ad60d7'
 });
-const codeLocation={
- concetti:'src/faculties.mjs:106 semanticConcepts → src/core.mjs:289 integrateCognitiveFrame',
- riesame:'src/faculties.mjs:51 deriveReflectiveFrame → src/faculties.mjs:89 observeReflectiveAnswer',
- criteri:'src/core.mjs:525 evaluateCentralCoherence → src/core.mjs:1130 deriveSelfRegulation',
- riscontri:'src/core.mjs:750 cognitiveTurn → src/faculties.mjs:89 observeReflectiveAnswer',
- stato:'src/store.mjs:24 StateVault → src/store.mjs:81 commit',
- voce:'src/core.mjs:750 cognitiveTurn → src/core.mjs:886 verifyLocalTurnReceipt'
-};
+const CODE_LINKS=Object.freeze({
+ concetti:'src/faculties.mjs#semanticConcepts → src/core.mjs#integrateCognitiveFrame',
+ riesame:'src/faculties.mjs#deriveReflectiveFrame → src/faculties.mjs#observeReflectiveAnswer',
+ criteri:'src/core.mjs#evaluateCentralCoherence → src/core.mjs#deriveSelfRegulation',
+ riscontri:'src/core.mjs#cognitiveTurn → src/faculties.mjs#observeReflectiveAnswer',
+ stato:'src/store.mjs#StateVault → src/store.mjs#commit',
+ voce:'src/core.mjs#cognitiveTurn → src/core.mjs#verifyLocalTurnReceipt'
+});
 const fail=x=>{throw new Error('COGNITIVE_BACKLOG_'+x)};
-function qualifySources(root){
- for(const [name,pin] of Object.entries(CODE_PINS)){
-  const bytes=readFileSync(join(dirname(fileURLToPath(import.meta.url)),'..',name));
-  if(gitBlob(bytes)!==pin)fail('SOURCE_COORDINATE_DRIFT:'+name);
+// Pinned bytes are checked on every call; symbol ownership only needs one
+// check per module instance because an updated pin also reloads this module.
+let anchorsChecked=false;
+function qualifySources(){
+ const declarations=new Map();
+ for(const [path,pin] of Object.entries(CODE_PINS)){
+  const bytes=readFileSync(join(dirname(fileURLToPath(import.meta.url)),'..',path));
+  if(gitBlob(bytes)!==pin)fail('SOURCE_COORDINATE_DRIFT:'+path);
+  if(!anchorsChecked)declarations.set(path,[...bytes.toString('utf8').matchAll(
+   /^(?:export\s+(?:async\s+)?(?:function|class)\s+([A-Za-z_]\w*)\b|  (commit)\s*\()/gm
+  )].map(m=>m[1]??m[2]));
+ }
+ if(!anchorsChecked){
+  for(const ref of Object.values(CODE_LINKS).flatMap(s=>s.split(' → '))){
+   const [path,symbol]=ref.split('#');
+   if(!CODE_PINS[path])fail('SOURCE_UNPINNED_REFERENCE:'+path);
+   if(declarations.get(path).filter(name=>name===symbol).length!==1)fail('SOURCE_ANCHOR_AMBIGUOUS:'+ref);
+  }
+  anchorsChecked=true;
  }
  return Object.freeze({kind:'LOCAL_SOURCE_BLOBS_PINNED_NOT_GITHUB_SIGNATURE',paths:Object.keys(CODE_PINS).length});
 }
@@ -83,27 +97,27 @@ function asIs(t,p){
  return {
   concetti:{observed:(has('SEMANTIC')?'Direttiva SEMANTIC presente. ':'Direttiva SEMANTIC assente. ')+
     'La ricevuta registra integrazione '+prefix(t.trace_hashes.integration_sha256)+', '+delta('integration_sha256')+'.',
-    source_path:codeLocation.concetti,code_explanation:'Il core richiama semanticConcepts e crea un quadro integrato. La presenza della direttiva appartiene alla richiesta linguistica, non certifica comprensione.',
+    source_path:CODE_LINKS.concetti,code_explanation:'Il core richiama semanticConcepts e crea un quadro integrato. La presenza della direttiva appartiene alla richiesta linguistica, non certifica comprensione.',
     limit:'Mancano il contenuto dello stato integrato, l’effetto individuale della direttiva e una valutazione indipendente.',fields:'host_language_request.contributions; receipt.integration_sha256'},
   riesame:{observed:(has('OBSERVER')?'Direttiva OBSERVER presente in questo turno. ':'Direttiva OBSERVER assente. ')+
     'Impronta reflection '+prefix(t.trace_hashes.reflection_sha256)+', '+delta('reflection_sha256')+'.',
-    source_path:codeLocation.riesame,code_explanation:'Il core prepara il quadro di riesame e osserva formalmente l’output; la direttiva richiede cautela al generatore.',
+    source_path:CODE_LINKS.riesame,code_explanation:'Il core prepara il quadro di riesame e osserva formalmente l’output; la direttiva richiede cautela al generatore.',
     limit:'Non esiste un registro delle singole riflessioni interne né una prova di correzione semantica.',fields:'host_language_request.instructions; receipt.reflection_sha256'},
   criteri:{observed:'Impronte coerenza '+prefix(t.trace_hashes.central_coherence_sha256)+' e autoregolazione '+prefix(t.trace_hashes.self_regulation_sha256)+
     '; '+difference(t,p,['central_coherence_sha256','self_regulation_sha256'])+'.',
-    source_path:codeLocation.criteri,code_explanation:'Il codice confronta alternative sullo stesso stato e deriva controlli minimi. I digest attestano i risultati dichiarati, non le variabili non archiviate.',
+    source_path:CODE_LINKS.criteri,code_explanation:'Il codice confronta alternative sullo stesso stato e deriva controlli minimi. I digest attestano i risultati dichiarati, non le variabili non archiviate.',
     limit:'Non si può inferire se questi controlli abbiano migliorato la risposta o quale alternativa sia stata preferita.',fields:'receipt.central_coherence_sha256; receipt.self_regulation_sha256'},
   riscontri:{observed:'Legame feedback '+prefix(t.trace_hashes.feedback_binding_sha256)+' e osservazione '+prefix(t.trace_hashes.response_observation_sha256)+
     '; '+difference(t,p,['feedback_binding_sha256','response_observation_sha256'])+'. Nessuna correzione esterna verificata nell’evidenza.',
-    source_path:codeLocation.riscontri,code_explanation:'Il core lega un eventuale riscontro riferito al turno e osserva caratteristiche formali della risposta.',
+    source_path:CODE_LINKS.riscontri,code_explanation:'Il core lega un eventuale riscontro riferito al turno e osserva caratteristiche formali della risposta.',
     limit:'La presenza o invariabilità di un digest non dimostra feedback ricevuto, apprendimento o errore corretto.',fields:'receipt.feedback_binding_sha256; receipt.response_observation_sha256'},
   stato:{observed:'Sequenza locale '+t.seq+'; stato '+prefix(t.trace_hashes.state_sha256)+', '+delta('state_sha256')+
     '. Persistenza dichiarata: '+t.durable_write+'.',
-    source_path:codeLocation.stato,code_explanation:'StateVault è il solo writer. Lo stato passa dal core al vault; il nuovo valore di hash è registrato nella ricevuta.',
+    source_path:CODE_LINKS.stato,code_explanation:'StateVault è il solo writer. Lo stato passa dal core al vault; il nuovo valore di hash è registrato nella ricevuta.',
     limit:'La continuità fra i turni in un processo non prova persistenza dopo il riavvio o archivio storico completo.',fields:'receipt.seq; receipt.state_sha256; receipt.durable_write'},
   voce:{observed:'Provider invocato: '+(t.provider_invoked?'sì':'no')+'. Risposta legata alla ricevuta: SHA-256 '+prefix(t.answer_sha256)+
     '. Consegna nativa '+t.native_chat_delivery+'; verità esterna '+t.external_truth+'.',
-    source_path:codeLocation.voce,code_explanation:'Il provider produce il candidato, il core ne controlla forma e corrispondenza e registra la ricevuta prima della proiezione OneShell.',
+    source_path:CODE_LINKS.voce,code_explanation:'Il provider produce il candidato, il core ne controlla forma e corrispondenza e registra la ricevuta prima della proiezione OneShell.',
     limit:'La concordanza dei byte non prova comprensione, accuratezza sul mondo o collegamento automatico a ChatGPT.',fields:'receipt.answer_sha256; visual.slots.A; oneshell.slots.A; receipt.provider_invoked'}
  };
 }
