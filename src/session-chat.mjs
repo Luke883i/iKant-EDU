@@ -1,4 +1,5 @@
 export {buildCognitiveBacklog,renderCognitiveBacklog,createCognitiveBacklogFile} from './cognitive-backlog.mjs';
+import {createCognitiveDiaryDelivery} from './cognitive-backlog.mjs';
 /**
  * Session-chat local runner (JSON lines). Distinct from MCP.
  * A Project prompt NEVER starts this process. A separately authorized
@@ -244,10 +245,12 @@ export async function runHostIngressLines(input=process.stdin,output=process.std
  * stdout ikant-edu-session-host-ingress/1 (A only from verified Node turn)
  */
 export async function runHostLanguageLines(input=process.stdin,output=process.stdout,
- {sourceReceipt=null,replyTimeoutMs=90000}={}){
+ {sourceReceipt=null,replyTimeoutMs=90000,diary=null}={}){
  if(!isLocalSourceReceipt(sourceReceipt))throw new TypeError('HOST_PORT_SOURCE_RECEIPT_REQUIRED');
  if(!Number.isSafeInteger(replyTimeoutMs)||replyTimeoutMs<20||replyTimeoutMs>120000)
   throw new TypeError('HOST_BRIDGE_TIMEOUT_INVALID');
+ const diaryAfterAccepted=diary===null?null:createCognitiveDiaryDelivery({
+  ...diary,expectedHead:sourceReceipt.expected_head});
  let active=null,pending=null;
  const emit=x=>output.write(JSON.stringify(x)+'\n');
  const errorCode=e=>{const code=String(e?.message??'');return code.startsWith('HOST_BRIDGE_')?
@@ -264,12 +267,14 @@ export async function runHostLanguageLines(input=process.stdin,output=process.st
     if(pending?.challenge===challenge){pending=null;reject(new Error('HOST_BRIDGE_TIMEOUT'));}
    },replyTimeoutMs);
    pending={challenge,prompt_sha256,requestId:active.a.requestId,resolve,reject,timer};
-   emit({schema:'ikant-edu-host-language-request/1',event:'host_language_request',
+   const envelope={schema:'ikant-edu-host-language-request/1',event:'host_language_request',
     status:'AWAITING_HOST',requestId:active.a.requestId,session:active.a.session,
     challenge,prompt_sha256,input:request.input,instructions:request.modelInstructions,
     contributions:request.contributions,source_head:sourceReceipt.expected_head,
     host_model:'NOT_ATTESTED',host_execution:'NOT_ATTESTED_BY_NODE',
-    challenge_is_authentication:false,native_chat_hook:'NOT_INSTALLED'});
+    challenge_is_authentication:false,native_chat_hook:'NOT_INSTALLED'};
+   active.hostRequest=envelope;
+   emit(envelope);
   });
  };
  const runtime=configuredLocalRuntime(sourceReceipt,{providerOverride:hostProvider,compactHostFrame:true});
@@ -296,14 +301,28 @@ export async function runHostLanguageLines(input=process.stdin,output=process.st
     if(active)throw new Error('HOST_BRIDGE_BUSY');
     const {event,...inputTurn}=e;
     const a=argumentsFor(inputTurn); // retain existing request, session and consent rules
-    active={a,task:null};
+    active={a,task:null,hostRequest:null};
     const task=runtime.turn(a).then(raw=>{
      const accepted=raw.status==='PASS_SCOPED'?
        hostIngressAccepted(raw,a.text,sourceReceipt):hostIngressBlank('ALREADY_APPLIED');
-     if(accepted.status==='PASS_SCOPED')
-      emit({...accepted,language_transport:'HOST_CANDIDATE_RELAYED_TO_EXISTING_CORE',
-       host_identity:'NOT_ATTESTED_BY_NODE'});
-     else emit(accepted);
+     if(accepted.status==='PASS_SCOPED'){
+       const original={...accepted,language_transport:'HOST_CANDIDATE_RELAYED_TO_EXISTING_CORE',
+       host_identity:'NOT_ATTESTED_BY_NODE'};
+       // Original iKant answer and traditional telemetry are emitted first.
+       emit(original);
+       if(diaryAfterAccepted){
+        // A is already published; diary errors cannot revoke or impersonate it.
+        let item;
+        try{item=diaryAfterAccepted({hostLanguageRequest:active.hostRequest,ownerOutput:original});}
+        catch{item={schema:'ikant-cognitive-diary-delivery/1',kind:'HOST_POST_TELEMETRY',
+         status:'DOCUMENT_NOT_CREATED',reason:'POST_TURN_DIARY_FAILURE',
+         source_head:sourceReceipt.expected_head,request_id:a.requestId,
+         turn:original.owner_receipt?.turn??null,artifact:null,download_url:null,
+         chat_attachment:'NOT_ATTESTED',automatic_chat_hook:false,
+         ui_position:'AFTER_TRADITIONAL_TELEMETRY_IN_PROVA'};}
+        emit(item);
+       }
+      }else emit(accepted);
     }).catch(err=>emit(hostIngressBlank(errorCode(err),{
      stateEffect:'UNKNOWN_AFTER_RUNTIME_ATTEMPT'}))).finally(()=>{active=null;});
     active.task=task;

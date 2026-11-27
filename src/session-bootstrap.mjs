@@ -110,7 +110,14 @@ export async function runBootstrap(argv=process.argv.slice(2),{output=process.st
  // Only after the complete source readback may the local cognitive runner start.
  output.write(JSON.stringify(receipt)+'\n');
  const {runLocalSessionLines,runHostIngressLines,runHostLanguageLines}=await import('./session-chat.mjs');
- if(action==='--host-language')await runHostLanguageLines(input,output,{sourceReceipt:receipt});
+ if(action==='--host-language'){
+  const diary=process.env.IKANT_DIARY_AUTO_ENABLED==='1'?{
+   operatorApproved:process.env.IKANT_DIARY_OPERATOR_APPROVED==='1',
+   userApproved:process.env.IKANT_DIARY_USER_APPROVED==='1',
+   approvedSession:process.env.IKANT_DIARY_APPROVED_SESSION??null,
+   outputDirectory:process.env.IKANT_DIARY_OUTPUT_DIR??null}:null;
+  await runHostLanguageLines(input,output,{sourceReceipt:receipt,diary});
+ }
  else if(action==='--host-ingress')await runHostIngressLines(input,output,{sourceReceipt:receipt});
  else await runLocalSessionLines(input,output,{sourceReceipt:receipt});
 }

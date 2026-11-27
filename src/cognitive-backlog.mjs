@@ -3,8 +3,8 @@
  * requested private HTML artifact, never StateVault or the OneShell voice.
  */
 import {createHash} from 'node:crypto';
-import {readFileSync,writeFileSync} from 'node:fs';
-import {resolve,dirname,join} from 'node:path';
+import {readFileSync,writeFileSync,lstatSync,realpathSync} from 'node:fs';
+import {resolve,dirname,join,isAbsolute} from 'node:path';
 import {fileURLToPath} from 'node:url';
 const sha=b=>createHash('sha256').update(b).digest('hex');
 const gitBlob=b=>createHash('sha1').update('blob '+b.length+'\0').update(b).digest('hex');
@@ -179,6 +179,68 @@ export function createCognitiveBacklogFile({evidence,expectedHead,output,include
    native_chat_delivery:'NOT_ATTESTED',external_truth:'NOT_ATTESTED',
    content_scope:includeAnswers?'FULL_ANSWERS_EXPLICITLY_INCLUDED':'ANSWERS_REDACTED'});
 }
+/**
+ * Automatically prepare one private, source-checked diary after each accepted
+ * Host-language owner turn, when a separately authorized dispatcher is enabled.
+ * This is a local Node post-turn hook, NOT a native ChatGPT message hook.
+ * Delivery in the ChatGPT UI remains the Host's separately witnessed action.
+ */
+export function createCognitiveDiaryDelivery({expectedHead,outputDirectory=null,
+  operatorApproved=false,userApproved=false,approvedSession=null}={}){
+ if(!HEAD.test(expectedHead??''))fail('AUTO_EXPECTED_HEAD_INVALID');
+ const previousByScope=new Map();
+ const base={schema:'ikant-cognitive-diary-delivery/1',kind:'HOST_POST_TELEMETRY',
+  source_head:expectedHead,chat_attachment:'NOT_ATTESTED',
+  ui_position:'AFTER_TRADITIONAL_TELEMETRY_IN_PROVA',automatic_chat_hook:false};
+ return ({hostLanguageRequest,ownerOutput}={})=>{
+  const request_id=ownerOutput?.owner_receipt?.request_id??'NOT_ATTESTED';
+  const turn=ownerOutput?.owner_receipt?.turn??null;
+  const failDelivery=reason=>Object.freeze({...base,status:'DOCUMENT_NOT_CREATED',
+    reason,request_id,turn,artifact:null,download_url:null});
+  if(!operatorApproved)return failDelivery('OPERATOR_PERMISSION_REQUIRED');
+  if(!userApproved)return failDelivery('EXPLICIT_USER_APPROVAL_REQUIRED');
+  if(typeof approvedSession!=='string'||!/^[a-zA-Z0-9_-]{1,90}$/.test(approvedSession))
+    return failDelivery('SESSION_SCOPED_APPROVAL_REQUIRED');
+  if(hostLanguageRequest?.session!==approvedSession)
+    return failDelivery('CONSENT_SESSION_SCOPE_MISMATCH');
+  if(typeof outputDirectory!=='string'||!isAbsolute(outputDirectory))
+    return failDelivery('PRIVATE_OUTPUT_DIRECTORY_REQUIRED');
+  let directory;
+  try{
+   if(!lstatSync(outputDirectory).isDirectory()||lstatSync(outputDirectory).isSymbolicLink())
+    return failDelivery('PRIVATE_OUTPUT_DIRECTORY_UNTRUSTED');
+   directory=realpathSync(outputDirectory);
+   if(directory!==resolve(outputDirectory))return failDelivery('PRIVATE_OUTPUT_DIRECTORY_ALIAS');
+  }catch{return failDelivery('PRIVATE_OUTPUT_DIRECTORY_UNAVAILABLE');}
+  try{
+   const scope=ownerOutput?.owner_receipt?.scope;
+   if(typeof scope!=='string'||!scope.length||!Number.isSafeInteger(turn)||turn<1)
+    return failDelivery('OWNER_RECEIPT_INVALID');
+   const document={host_language_request:hostLanguageRequest,owner_output:ownerOutput};
+   const prior=previousByScope.get(scope);
+   const evidence=prior&&prior.turn===turn-1&&prior.sourceHead===expectedHead?
+    [prior.document,document]:[document];
+   const basename='ikant-diario-'+sha(JSON.stringify([scope,request_id,turn])).slice(0,32)+'.html';
+   const output=join(directory,basename);
+   const result=createCognitiveBacklogFile({evidence,expectedHead,output});
+   // Keep at most one previous turn per scope; never infer missing earlier data.
+   if(previousByScope.size>=64&&!previousByScope.has(scope))
+    previousByScope.delete(previousByScope.keys().next().value);
+   previousByScope.set(scope,{turn,sourceHead:expectedHead,document});
+   return Object.freeze({...base,status:'CREATED_SCOPED',reason:null,
+    request_id,turn,artifact:Object.freeze({path:result.output,sha256:result.sha256,
+     source_head:result.source_head,turns:result.turns,
+     privacy:result.content_scope,readback_verified:true}),download_url:null,
+    authorization:'HOST_OPERATOR_AND_USER_APPROVAL_CLAIM_NOT_INDEPENDENTLY_ATTESTED'});
+  }catch(e){
+   // No file/link may be claimed on a source mismatch, replay or file-system error.
+   const msg=String(e?.message??'');
+   return failDelivery(msg.startsWith('COGNITIVE_BACKLOG_')?
+     msg:msg.startsWith('EEXIST')?'ARTIFACT_ALREADY_EXISTS':'ARTIFACT_CREATE_OR_READBACK_FAILED');
+  }
+ };
+}
+
 if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url)){
  try{
   const args=process.argv.slice(2);
