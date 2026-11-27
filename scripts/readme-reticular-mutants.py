@@ -4,7 +4,7 @@ An expected oracle must pass on the baseline AND fail on the seeded mutation.
 A red baseline is a BROKEN_ORACLE, never a killed mutant.
 """
 from pathlib import Path
-import hashlib,json,shutil,subprocess,tempfile,sys
+import hashlib,json,shutil,subprocess,tempfile,sys,os
 ROOT=Path(__file__).resolve().parents[1]
 CASES=[
  ('atlas_start_deleted','docs/REFERENCE_GOLD_ATLAS.md','<!-- ATLAS:START -->','','S1 Gold atlas'),
@@ -84,4 +84,9 @@ with tempfile.TemporaryDirectory(prefix='ikant-mutants-') as tmp:
  print(json.dumps({k:v for k,v in report.items() if k!='results'},ensure_ascii=False,indent=2))
  for row in outcomes:
   if row['outcome']!='KILLED':print(row, file=sys.stderr)
- if report['killed']!=len(CASES):sys.exit(1)
+ if report['killed']!=len(CASES):
+ if os.environ.get('GITHUB_OUTPUT'):
+  with open(os.environ['GITHUB_OUTPUT'],'a',encoding='utf-8') as f:
+   first=next(x for x in outcomes if x['outcome']!='KILLED')
+   f.write('first_mutant='+first['mutant']+'_'+first['outcome']+'\n')
+ sys.exit(1)
