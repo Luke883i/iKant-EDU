@@ -24,7 +24,7 @@ CASES=[
  ('v5_ledger_link_removed','docs/INDEX.md','[V5 reviewed-30 evidence ledger](../checks/v5-reviewed-30.json)','[V5 reviewed-30 evidence ledger](../checks/MISSING_LEDGER.json)','S3 navigable'),
  ('contract_s3_leaf_removed','docs/SELF_MODEL_ASSURANCE.md','ENG-EXT-01','ENG-EXT-DELETED','S3 reference semantics'),
  ('contract_external_weakened','docs/SELF_MODEL_ASSURANCE.md','external reviewer, deployment and release are not automated','external reviewer, deployment and release are automated','S3 reference semantics'),
- ('reticular_dod_closure_spoof','contracts/readme-reticular-dod.json','NOT_CLOSED_BECAUSE_FULL_REPO_AND_EXTERNAL_WITNESS_MISSING','PASS_GLOBAL','DOD reticular'),
+ ('reticular_dod_closure_spoof','contracts/readme-reticular-dod.json','NOT_CLOSED_EXTERNAL_REVIEW_AND_NEW_CANDIDATE_CI_PENDING','PASS_GLOBAL','DOD reticular'),
  ('core_atlas_marker_guard_disabled','src/core.mjs',"||document.indexOf(begin,a+begin.length)>=0",'','S1 atlas marker mutation'),
 
  ('gate_real_cycle','contracts/readme-reticular-dod.json','"DOD-SOURCE": [','"DOD-SOURCE": ["DOD-GLOBAL",','DOD reticular'),
@@ -85,8 +85,8 @@ with tempfile.TemporaryDirectory(prefix='ikant-mutants-') as tmp:
  for row in outcomes:
   if row['outcome']!='KILLED':print(row, file=sys.stderr)
  if report['killed']!=len(CASES):
- if os.environ.get('GITHUB_OUTPUT'):
-  with open(os.environ['GITHUB_OUTPUT'],'a',encoding='utf-8') as f:
-   first=next(x for x in outcomes if x['outcome']!='KILLED')
-   f.write('first_mutant='+first['mutant']+'_'+first['outcome']+'\n')
- sys.exit(1)
+  if os.environ.get('GITHUB_OUTPUT'):
+   with open(os.environ['GITHUB_OUTPUT'],'a',encoding='utf-8') as f:
+    first=next(x for x in outcomes if x['outcome']!='KILLED')
+    f.write('first_mutant='+first['mutant']+'_'+first['outcome']+'\n')
+  sys.exit(1)
