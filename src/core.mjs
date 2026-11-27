@@ -740,6 +740,31 @@ function makePrompt(intent,plan,attention,claims,shareMemory,shareMedia=false,re
     self_regulation:regulation && regulation.complexity.selected_controls.length?regulationPromptControls(regulation):null,
     claims, subject_scope:intent.subject_scope, boundaries:{phenomenology:'UNKNOWN',external_truth:'NOT_VERIFIED',permission:'NONE',no_internal_reasoning:true}};
 }
+// Pure, read-only construction of the bounded local answer. No provider, state
+// writer or authority is introduced; receipt and decision remain in cognitiveTurn.
+function deriveBoundedFallback({msg,intent,plan,psyche,attention,perception,reflection,regulationPre,next}) {
+   // The formal conclusion is bounded to explicit user premises; never call it
+   // independent world evidence or a general-purpose syllogism solver.
+   const formal=reflection.conclusion;
+   const formalAnswer=formal?(intent.language==='en'?
+     `${formal.subject} is a ${formal.predicate}, if your stated premises hold. This deduction does not verify those premises independently.`:
+     `${formal.subject} è ${formal.article??'un'} ${formal.predicate}, se valgono le premesse che hai indicato. La deduzione non verifica autonomamente quelle premesse.`):null;
+   const directBoundaryAnswer=perception.present?null:(formalAnswer??frontierSelfAnswer(msg,intent.language,intent.subject_scope,next));
+   const priorityNote=[priorityDisclosure(plan.integration.priority,intent.language),
+     ...plan.integration.needs.filter(x=>x!==plan.integration.priority &&
+       ['MULTI_STAKEHOLDER_IMPACT','EXPLICIT_AUTHORIZATION_FOR_MATERIAL_ACTION','SENSOR_SEMANTICS_NOT_VERIFIED'].includes(x))
+       .slice(0,2).map(x=>priorityDisclosure(x,intent.language))].filter(Boolean).join(' ');
+   const baseFallback=directBoundaryAnswer?(priorityNote?directBoundaryAnswer+' '+priorityNote:directBoundaryAnswer):
+     formatFallback(msg,plan,intent.language,relationalStyle(psyche),attention);
+   // Observable, bounded integration: only a *joint* recorded contradiction and
+   // caller-reported error adds an explicit reconciliation cue. No world claim.
+   const fallback=regulationPre.interaction.joint_reconciliation_required?
+     (intent.language==='it'?
+       'Le fonti attribuite sono in conflitto e la risposta precedente e stata segnalata come errata. Non considero risolto nessuno dei due rilievi: ricontrollo necessario prima di correggere la conclusione. ':
+       'Attributed sources conflict and the previous answer was reported as incorrect. Neither is independently resolved; recheck before revising the conclusion. ')+baseFallback:baseFallback;
+  return {fallback,directBoundaryAnswer};
+}
+
 export function isContinuousVoice(value){
  if(typeof value!=='string'||!value.trim()||/[\r\n]/.test(value))return false;
  // Reject section/bullet structures even when supplied on one line.
@@ -812,25 +837,9 @@ export async function cognitiveTurn({text,state=null,principal='local',session='
   // from the same scoped state and its already-validated integration frame.
   const regulationPre=deriveSelfRegulation({state:next,integration:plan.integration,intent,feedbackBinding});
   const reflection=deriveReflectiveFrame(msg,{kind:intent.kind,subject:intent.subject_scope});
-  // The formal conclusion is bounded to explicit user premises; never call it
-  // independent world evidence or a general-purpose syllogism solver.
-  const formal=reflection.conclusion;
-  const formalAnswer=formal?(intent.language==='en'?
-    `${formal.subject} is a ${formal.predicate}, if your stated premises hold. This deduction does not verify those premises independently.`:
-    `${formal.subject} è ${formal.article??'un'} ${formal.predicate}, se valgono le premesse che hai indicato. La deduzione non verifica autonomamente quelle premesse.`):null;
-  const directBoundaryAnswer=perception.present?null:(formalAnswer??frontierSelfAnswer(msg,intent.language,intent.subject_scope,next));
-  const priorityNote=[priorityDisclosure(plan.integration.priority,intent.language),
-    ...plan.integration.needs.filter(x=>x!==plan.integration.priority &&
-      ['MULTI_STAKEHOLDER_IMPACT','EXPLICIT_AUTHORIZATION_FOR_MATERIAL_ACTION','SENSOR_SEMANTICS_NOT_VERIFIED'].includes(x))
-      .slice(0,2).map(x=>priorityDisclosure(x,intent.language))].filter(Boolean).join(' ');
-  const baseFallback=directBoundaryAnswer?(priorityNote?directBoundaryAnswer+' '+priorityNote:directBoundaryAnswer):
-    formatFallback(msg,plan,intent.language,relationalStyle(psyche),attention);
-  // Observable, bounded integration: only a *joint* recorded contradiction and
-  // caller-reported error adds an explicit reconciliation cue. No world claim.
-  const fallback=regulationPre.interaction.joint_reconciliation_required?
-    (intent.language==='it'?
-      'Le fonti attribuite sono in conflitto e la risposta precedente e stata segnalata come errata. Non considero risolto nessuno dei due rilievi: ricontrollo necessario prima di correggere la conclusione. ':
-      'Attributed sources conflict and the previous answer was reported as incorrect. Neither is independently resolved; recheck before revising the conclusion. ')+baseFallback:baseFallback;
+  const {fallback,directBoundaryAnswer}=deriveBoundedFallback({
+    msg,intent,plan,psyche,attention,perception,reflection,regulationPre,next
+  });
   let response=fallback, provider_used=false,providerCalls=0,adoptedRepair=false;
   // The observer is advisory. Only an already-authorized injected provider can
   // repair a response, and at most once before the single state transition.
