@@ -2,6 +2,7 @@
 import {createHash} from 'node:crypto';
 import {readFileSync} from 'node:fs';
 import {renderOneShell,parseOneShell,ONE_SHELL_KEYS} from './oneshell.mjs';
+import {verifyLocalTurnReceipt} from './core.mjs';
 const sha=s=>createHash('sha256').update(s,'utf8').digest('hex');
 const routes=new Set(['HOST_METHOD_ONLY','SESSION_CHAT_LOCAL_NODE','LOCAL_MCP_SOFTWARE']);
 // Read-only in-process projections; external ChatGPT delivery is never attested here.
@@ -167,9 +168,21 @@ export function projectHostObservedVisual({projection,hostObservation}={}){
  * This is presentation only: never an execution oracle, Host authority, or new slot.
  * Full B and PROVA remain available through native keyboard-accessible details.
  */
-export function renderOneShellReaderHtml({projection,locale='it'}={}){
+export function renderOneShellReaderHtml({projection,locale='it',ownerEvidence=null}={}){
  if(!VALID_VIEWS.has(projection)||!['it','en'].includes(locale))
    throw new TypeError('READER_VERIFIED_PROJECTION_REQUIRED');
+ // A validated visual frame is NOT evidence that a core turn was executed.
+ // Only an explicitly supplied original state/result can revalidate the local
+ // self-receipt, and even that is not independent origin or ChatGPT delivery.
+ let receiptRevalidated=false;
+ if(ownerEvidence!==null){
+   try{
+     const sourceSlots=projection.machine_slots??projection.slots;
+     receiptRevalidated=sourceSlots.A===ownerEvidence?.result?.answer&&
+       verifyLocalTurnReceipt(ownerEvidence)===true;
+   }catch{receiptRevalidated=false;}
+   if(!receiptRevalidated)throw new TypeError('READER_OWNER_RECEIPT_INVALID');
+ }
  const slots=projection.display_slots??projection.slots;
  const esc=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;')
    .replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#39;');
@@ -177,14 +190,18 @@ export function renderOneShellReaderHtml({projection,locale='it'}={}){
   status:'ESITO · Stato',answer:'A · Risposta',origin:'B · Origine',
   proof:'PROVA · Evidenze',edge:'EDGE · Limite',next:'NEXT · Prossimo passo',
   originOpen:'Leggi chi ha eseguito il turno',proofOpen:'Consulta le prove complete',
-  note:slots.A?'La ricevuta è verificata localmente. Non prova che la risposta sia vera.':
+  note:slots.A?(receiptRevalidated?
+    'Ricevuta software locale rivalidata sui dati forniti; non è firmata e non prova esecuzione ChatGPT o verità.':
+    'Cornice coerente; ricevuta del core non rivalidata da questa vista. Esecuzione e verità non attestate.'):
     'Nessuna risposta del software verificata in questa sessione.',
   title:'iKant · lettura essenziale'
  }:{
   status:'ESITO · Status',answer:'A · Answer',origin:'B · Origin',
   proof:'PROVA · Evidence',edge:'EDGE · Limitation',next:'NEXT · Next step',
   originOpen:'Read execution details',proofOpen:'Read complete evidence',
-  note:slots.A?'The receipt is locally verified. It does not establish factual truth.':
+  note:slots.A?(receiptRevalidated?
+    'Local self-receipt revalidated against supplied turn data; not signed, not proof of ChatGPT execution or truth.':
+    'Frame is consistent; this reader has not revalidated the original core receipt. Execution and truth are not attested.'):
     'No verified software answer is available in this session.',
   title:'iKant · focused reading'
  };

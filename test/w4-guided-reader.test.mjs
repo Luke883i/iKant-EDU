@@ -14,7 +14,7 @@ const testFrame=async(text='Spiega la provenienza delle risposte.')=>{
  const principal='w4_reader',session='authentic';
  const {state,result}=await cognitiveTurn({text,principal,session,requestId:'r1',now:'2026-01-02T12:00:00.000Z'});
  const frame=sessionChatOneShell({result,state,text,principal,session,persistence:{status:'EPHEMERAL_ONLY'}});
- return {result,frame,projection:projectOneShellVisual({frame,route:'SESSION_CHAT_LOCAL_NODE',originalAnswer:result.answer})};
+ return {result,frame,ownerEvidence:{state,result,text,principal,session},projection:projectOneShellVisual({frame,route:'SESSION_CHAT_LOCAL_NODE',originalAnswer:result.answer})};
 };
 test('W4 full Node answer and complete B/PROVA remain unchanged, no seventh slot',async()=>{
  const {result,frame,projection}=await testFrame();
@@ -89,5 +89,5 @@ test('W4 locales change only interface labels, never the software voice',async()
  assert.ok(italian.includes(esc(result.answer))&&english.includes(esc(result.answer)));
  assert.match(english,/>Read complete evidence</);
  assert.match(italian,/>Consulta le prove complete</);
- assert.match(english,/No verified software answer|locally verified/);
+ assert.match(english,/No verified software answer|not revalidated/);
 });

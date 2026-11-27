@@ -13,9 +13,10 @@ const text='Spiega cosa può e non può dimostrare una ricevuta locale.';
 const principal='w4_demo',session='reader';
 const result=await cognitiveTurn({text,principal,session,requestId:'w4_demo',now:'2026-01-02T12:00:00.000Z'});
 const frame=sessionChatOneShell({...result,text,principal,session,persistence:{status:'EPHEMERAL_ONLY'}});
+const ownerEvidence={state:result.state,result:result.result,text,principal,session};
 const proof=projectOneShellVisual({frame,route:'SESSION_CHAT_LOCAL_NODE',originalAnswer:result.result.answer});
 for(const [name,projection] of [['NO-RUN.html',host],['LOCAL-NODE.html',proof]]){
- const bytes=renderOneShellReaderHtml({projection});
+ const bytes=renderOneShellReaderHtml({projection,ownerEvidence:name==='LOCAL-NODE.html'?ownerEvidence:null});
  writeFileSync(join(target,name),bytes);
  readme.push({file:name,sha256:createHash('sha256').update(bytes).digest('hex'),
   route:projection.route,original_a_sha256:projection.original_a_sha256,native_ui_attested:false});

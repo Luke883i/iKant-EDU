@@ -47,7 +47,13 @@ R0 is **header, not a software slot**. `local_prompt` applies to **Host-authored
 
 `src/oneshell-visual.mjs#renderOneShellReaderHtml` may render a **verified**
 `projectOneShellVisual` projection as a self-contained, keyboard-accessible
-HTML companion. It never edits the six canonical software slots, the original
+HTML companion. An apparently valid projection **does not prove** that its core
+self-receipt was revalidated. By default the reader explicitly says that no
+source receipt was rechecked; only passing the original `ownerEvidence`
+(`state`, `result`, `text`, `principal`, `session`) and passing
+`verifyLocalTurnReceipt` permits the bounded "local software self-receipt
+revalidated" wording. Even that cannot prove actual ChatGPT execution or
+external truth. It never edits the six canonical software slots, the original
 `A`, the source route or receipts. `A`, EDGE and NEXT remain visible in full;
 B and PROVA remain **complete and discoverable** under native `<details>`
 controls (never shortened, signed, or hidden from the underlying evidence).
@@ -56,6 +62,17 @@ A remains empty. No telemetry, external URL, extra slot, writer or native
 ChatGPT integration is created by this view. The existing Markdown fallback
 remains the compatibility default. The HTML is optional and generated only
 when a caller explicitly requests it; a URL/attachment must not be invented.
+
+**Executable local route**: the operator may run
+`IKANT_SESSION_READER_HTML=1 node src/session-chat.mjs` with the existing,
+authorized JSONL input. Only a successfully accepted new turn then includes an
+additional `reader_html` string from the original in-process owner evidence.
+The default output is unchanged, a client-provided `readerHtml` field is
+rejected, retries/failures never yield HTML, and this switch does not install
+or enable a ChatGPT UI hook. The diagnostic command
+`node scripts/w4-reader-demo.mjs <local-output-directory>` writes standalone
+HTML and a local digest manifest for **demo data only**. The field-study owner
+must use the same pinned local turn and both interfaces for paired testing.
 
 Human comprehension is an **EXTERNAL** W4 gate: preregister a randomized
 reader study of the baseline Markdown versus this HTML on the same verified
