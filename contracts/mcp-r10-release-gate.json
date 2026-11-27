@@ -1,0 +1,108 @@
+{
+  "schema": "ikant-mcp-r10-release-and-dod/1",
+  "repo": "Luke883i/iKant-EDU",
+  "base": "26b3a86c35ab4bff5354811a6203de6290fadfab",
+  "base_tree": "87098d37f04a2ea26bfba88499cb3c42ecc55b15",
+  "goal": "Authenticated, source-and-artifact-attributable, privacy-isolated real MCP connection using the same accepted cognitive core semantics as local session-chat; verified runtime and client, not prompt-suggested deployment",
+  "root": "D0",
+  "operator_authority": false,
+  "requirements": {
+    "SOURCE": "PASS_SCOPED",
+    "TARGET_NATIVE": "PASS_SCOPED_LOCAL_PRIOR_EVIDENCE",
+    "ADAPTER_PARITY": "PARTIAL",
+    "PROTOCOL_INTEROP": "NOT_RUN",
+    "AUTHZ_ISOLATION": "BLOCKED",
+    "TRANSPORT": "LOCAL_ONLY",
+    "BUILD_PROVENANCE": "BLOCKED",
+    "STAGING_RUNTIME": "NOT_DEPLOYED",
+    "CHATGPT_CONNECTION": "NOT_CONNECTED",
+    "OPERATOR_ACCEPTANCE": "PENDING"
+  },
+  "stages": [
+    {
+      "id": "M0",
+      "label": "Source and source-tracked documentation",
+      "depends": [],
+      "status": "ACTIVE",
+      "owner": "repository",
+      "oracle": "Readback Git refs, native test and prePR rebase"
+    },
+    {
+      "id": "M1",
+      "label": "Minimal adapter parity and idempotency",
+      "depends": [
+        "M0"
+      ],
+      "status": "NOT_STARTED",
+      "owner": "core+adapters",
+      "oracle": "Exact answer/receipt/state and mandatory id, negative retry"
+    },
+    {
+      "id": "M2",
+      "label": "Official MCP interoperability and auth",
+      "depends": [
+        "M1"
+      ],
+      "status": "NOT_STARTED",
+      "owner": "MCP/transport",
+      "oracle": "SDK negotiation plus no public/tenant bypass"
+    },
+    {
+      "id": "M3",
+      "label": "Supply chain and Render staging",
+      "depends": [
+        "M2"
+      ],
+      "status": "NOT_STARTED",
+      "owner": "CI+Render operator",
+      "oracle": "Signed build subject; SBOM; live deployed digest; rollback"
+    },
+    {
+      "id": "M4",
+      "label": "ChatGPT workspace connection and acceptance",
+      "depends": [
+        "M3"
+      ],
+      "status": "NOT_STARTED",
+      "owner": "workspace owner",
+      "oracle": "Two real accepted turns, retry and client/server receipts"
+    },
+    {
+      "id": "W5",
+      "label": "Blinded same-model cognitive comparison",
+      "depends": [
+        "M3"
+      ],
+      "status": "NOT_STARTED",
+      "owner": "independent evaluator",
+      "oracle": "Preregistered V6 same LLM blinded paired corpus"
+    }
+  ],
+  "preserved": {
+    "owner_core": "src/core.mjs#cognitiveTurn",
+    "owner_state": "src/store.mjs#StateVault",
+    "oneshell": [
+      "ESITO",
+      "A",
+      "B",
+      "PROVA",
+      "EDGE",
+      "NEXT"
+    ],
+    "w4_external_study": "NOT_ATTESTED",
+    "gold_not_mcp_tools": true,
+    "mcp_tools_declared": 11,
+    "mcp_resources_declared": 1,
+    "mcp_protocol_declared": "2025-06-18",
+    "initial_public_tools": []
+  },
+  "release": {
+    "render_status": "NOT_DEPLOYED",
+    "chatgpt_status": "NOT_CONNECTED",
+    "sbom_status": "LOCAL_INVENTORY_ONLY",
+    "attestation_status": "NOT_ATTESTED",
+    "workspace_owner": "EXTERNAL",
+    "merging": "HUMAN_DECISION"
+  },
+  "first_open_and_leaf": "M0 approved repo and independent source readback"
+}

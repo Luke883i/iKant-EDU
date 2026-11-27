@@ -1,5 +1,7 @@
 # iKant-EDU
 
+**MCP release status (R10):** [multi-layer audit, source-backed roadmap, SBOM/deployment gates](docs/MCP_R10_RELEASE_GATE.md). MCP is presently local-only; Render deployment and ChatGPT connection are **not attested**. This is a release contract, not a deployed service. The W4 human UX gate remains external.
+
 **EDU · Host linguistico:** [protocollo a due fasi, schema facoltà reale, continuità e limiti](docs/EDU_HOST_LANGUAGE_BRIDGE.md) · [DoD reticolari](contracts/edu-host-language-dod.json). `--host-language` usa l’Host come generatore tramite un dispatcher autorizzato; `cognitiveTurn` resta l’owner della risposta e StateVault l’unico writer. Nessun hook nativo è installato dal prompt.
 
 **V6 · Same LLM vs iKant coordination:** [contract, honest limits, OpenAI Responses opt-in and paired 5-arm protocol](docs/V6_SAME_LLM_COORDINATION.md). Goal: utility >=3.4/4 **AND** positive same-model causal uplift on new, blinded tasks. Mock CI only; no live API or ChatGPT Host connection is implied. [Machine contract](contracts/v6-same-model-dod.json).
