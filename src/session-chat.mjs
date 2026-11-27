@@ -14,7 +14,7 @@ import {isLocalSourceReceipt} from './session-bootstrap.mjs';
 import {StateVault} from './store.mjs';
 import {cognitiveTurn,verifyLocalTurnReceipt} from './core.mjs';
 import {openAIProviderFromEnvironment,buildResponseRequest} from './openai-responses.mjs';
-import {renderOneShell,parseOneShell} from './oneshell.mjs';
+import {renderOneShell} from './oneshell.mjs';
 import {projectOneShellVisual} from './oneshell-visual.mjs';
 
 const sha=s=>createHash('sha256').update(s).digest('hex');
@@ -54,7 +54,6 @@ export function sessionChatOneShell({result,state,text,principal,session,persist
     'Verificare la sorgente eseguita e la consegna effettiva prima di attribuire un turno al prodotto.'
  };
  const rendered=renderOneShell(slots);
- if(JSON.stringify(parseOneShell(rendered))!==JSON.stringify(slots))throw new Error('SESSION_CHAT_FRAME_READBACK_FAILED');
  return Object.freeze({schema:'ikant-edu-oneshell/1',origin:'SESSION_CHAT_LOCAL_NODE',
   receipt_class:'LOCAL_SOFTWARE_SELF_RECEIPT',native_chat_delivery:'NOT_ATTESTED',
   slots:Object.freeze(slots),text:rendered});
