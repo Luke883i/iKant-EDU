@@ -43,6 +43,44 @@ R0 is **header, not a software slot**. `local_prompt` applies to **Host-authored
 
 **On every OneShell, including `HOST_METHOD_ONLY`:** find the installed PNG or image bytes verified from a runtime ZIP; compute/validate SHA-256 on the actual image bytes and then use a real Host image-capable visual element to display the original logo beside **iKant OneShell**, before ESITO, on a light contrast patch. Never substitute unverified images, raw private URLs or Markdown `data:` strings for an actual rendered image. R0 is presentation only: a visible logo is **not** proof that Node executed or A exists. If the source cannot be accessed or hashed, or no image renderer is available, use the text-only header and report the specific limitation in EDGE. CI and instructions cannot certify browser rendering: `EXTERNAL = BLOCKED_EXTERNAL` until a human verifies the image on screen.
 
+### W4 optional accessible HTML reader (source-only; not a ChatGPT UI hook)
+
+`src/oneshell-visual.mjs#renderOneShellReaderHtml` may render a **verified**
+`projectOneShellVisual` projection as a self-contained, keyboard-accessible
+HTML companion. An apparently valid projection **does not prove** that its core
+self-receipt was revalidated. By default the reader explicitly says that no
+source receipt was rechecked; only passing the original `ownerEvidence`
+(`state`, `result`, `text`, `principal`, `session`) and passing
+`verifyLocalTurnReceipt` permits the bounded "local software self-receipt
+revalidated" wording. Even that cannot prove actual ChatGPT execution or
+external truth. It never edits the six canonical software slots, the original
+`A`, the source route or receipts. `A`, EDGE and NEXT remain visible in full;
+B and PROVA remain **complete and discoverable** under native `<details>`
+controls (never shortened, signed, or hidden from the underlying evidence).
+The logo is rendered only from verified pinned PNG bytes. When no Node ran,
+A remains empty. No telemetry, external URL, extra slot, writer or native
+ChatGPT integration is created by this view. The existing Markdown fallback
+remains the compatibility default. The HTML is optional and generated only
+when a caller explicitly requests it; a URL/attachment must not be invented.
+
+**Executable local route**: the operator may run
+`IKANT_SESSION_READER_HTML=1 node src/session-chat.mjs` with the existing,
+authorized JSONL input. Only a successfully accepted new turn then includes an
+additional `reader_html` string from the original in-process owner evidence.
+The default output is unchanged, a client-provided `readerHtml` field is
+rejected, retries/failures never yield HTML, and this switch does not install
+or enable a ChatGPT UI hook. The diagnostic command
+`node scripts/w4-reader-demo.mjs <local-output-directory>` writes standalone
+HTML and a local digest manifest for **demo data only**. The field-study owner
+must use the same pinned local turn and both interfaces for paired testing.
+
+Human comprehension is an **EXTERNAL** W4 gate: preregister a randomized
+reader study of the baseline Markdown versus this HTML on the same verified
+turns, including a non-technical audience and mobile devices. Do not assert
+that the display is faster, more accessible in real ChatGPT, or deployed solely
+on source or synthetic benchmarks. The protocol lives in
+`docs/W4_READER_UX_FIELD_PROTOCOL.md`.
+
 ### Evidence without visual overload
 
 Summaries are short; **proofs are not shortened or altered**. Preserve full digests and machine B in the actual frame/receipt. If a **real, accessible and already created** DOCX/JSON/ZIP evidence file exists, add **one plain text link in PROVA**; otherwise no download link and disclose the gap. A support artifact is **optional**, not a gate to answer. Do not hide, compress or collapse A, even if long.

@@ -2,6 +2,7 @@
 import {createHash} from 'node:crypto';
 import {readFileSync} from 'node:fs';
 import {renderOneShell,parseOneShell,ONE_SHELL_KEYS} from './oneshell.mjs';
+import {verifyLocalTurnReceipt} from './core.mjs';
 const sha=s=>createHash('sha256').update(s,'utf8').digest('hex');
 const routes=new Set(['HOST_METHOD_ONLY','SESSION_CHAT_LOCAL_NODE','LOCAL_MCP_SOFTWARE']);
 // Read-only in-process projections; external ChatGPT delivery is never attested here.
@@ -148,7 +149,7 @@ export function projectHostObservedVisual({projection,hostObservation}={}){
  if(parseOneShell(text).A!==projection.slots.A)
     throw new TypeError('HOST_CANNOT_REWRITE_OWNER_A');
  const markdown=verticalMarkdown(display,projection.route,projection.header);
- return Object.freeze({
+ const observed=Object.freeze({
    schema:'ikant-edu-host-observed-visual/1',
    route:projection.route,source_projection:projection,
    machine_slots:projection.slots,header:projection.header,
@@ -160,7 +161,86 @@ export function projectHostObservedVisual({projection,hostObservation}={}){
    markdown_fallback_utf8:markdown,markdown_sha256:sha(markdown),
    native_ui_attested:false,host_delivery_attested:false,executable:false
  });
+ VALID_VIEWS.add(observed);
+ return observed;
 }
+/** An optional, self-contained, accessible reader of an already-verified projection.
+ * This is presentation only: never an execution oracle, Host authority, or new slot.
+ * Full B and PROVA remain available through native keyboard-accessible details.
+ */
+export function renderOneShellReaderHtml({projection,locale='it',ownerEvidence=null}={}){
+ if(!VALID_VIEWS.has(projection)||!['it','en'].includes(locale))
+   throw new TypeError('READER_VERIFIED_PROJECTION_REQUIRED');
+ // A validated visual frame is NOT evidence that a core turn was executed.
+ // Only an explicitly supplied original state/result can revalidate the local
+ // self-receipt, and even that is not independent origin or ChatGPT delivery.
+ let receiptRevalidated=false;
+ if(ownerEvidence!==null){
+   try{
+     const sourceSlots=projection.machine_slots??projection.slots;
+     receiptRevalidated=sourceSlots.A===ownerEvidence?.result?.answer&&
+       verifyLocalTurnReceipt(ownerEvidence)===true;
+   }catch{receiptRevalidated=false;}
+   if(!receiptRevalidated)throw new TypeError('READER_OWNER_RECEIPT_INVALID');
+ }
+ const slots=projection.display_slots??projection.slots;
+ const esc=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;')
+   .replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#39;');
+ const labels=locale==='it'?{
+  status:'ESITO · Stato',answer:'A · Risposta',origin:'B · Origine',
+  proof:'PROVA · Evidenze',edge:'EDGE · Limite',next:'NEXT · Prossimo passo',
+  originOpen:'Leggi chi ha eseguito il turno',proofOpen:'Consulta le prove complete',
+  note:slots.A?(receiptRevalidated?
+    'Ricevuta software locale rivalidata sui dati forniti; non è firmata e non prova esecuzione ChatGPT o verità.':
+    'Cornice coerente; ricevuta del core non rivalidata da questa vista. Esecuzione e verità non attestate.'):
+    'Nessuna risposta del software verificata in questa sessione.',
+  title:'iKant · lettura essenziale'
+ }:{
+  status:'ESITO · Status',answer:'A · Answer',origin:'B · Origin',
+  proof:'PROVA · Evidence',edge:'EDGE · Limitation',next:'NEXT · Next step',
+  originOpen:'Read execution details',proofOpen:'Read complete evidence',
+  note:slots.A?(receiptRevalidated?
+    'Local self-receipt revalidated against supplied turn data; not signed, not proof of ChatGPT execution or truth.':
+    'Frame is consistent; this reader has not revalidated the original core receipt. Execution and truth are not attested.'):
+    'No verified software answer is available in this session.',
+  title:'iKant · focused reading'
+ };
+ const logo=projection.header.logo_status==='VERIFIED'&&
+   projection.header.logo_data_uri?.startsWith('data:image/png;base64,')
+  ?`<img width="36" height="36" alt="${esc(projection.header.logo_alt)}" src="${projection.header.logo_data_uri}">`:'';
+ const section=(id,title,content,cls='')=>
+   `<section class="slot ${cls}" aria-labelledby="${id}"><h2 id="${id}">${title}</h2>${content}</section>`;
+ const detail=(id,title,open,value)=>section(id,title,
+   `<details><summary>${open}</summary><p class="raw">${esc(value)}</p></details>`,'technical');
+ const body=[
+  section('status',labels.status,`<p class="status">${esc(slots.ESITO)}</p><p class="hint">${labels.note}</p>`),
+  section('answer',labels.answer,slots.A?`<p class="answer">${esc(slots.A)}</p>`:'','primary'),
+  detail('origin',labels.origin,labels.originOpen,slots.B),
+  detail('proof',labels.proof,labels.proofOpen,slots.PROVA),
+  section('edge',labels.edge,`<p class="raw">${esc(slots.EDGE)}</p>`),
+  section('next',labels.next,`<p class="raw">${esc(slots.NEXT)}</p>`,'next')
+ ].join('\n');
+ return `<!doctype html>\n<html lang="${locale}"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>${labels.title}</title><style>
+:root{color-scheme:light; font-family:system-ui,-apple-system,sans-serif;line-height:1.55;color:#202936;background:#f7f8fa}
+*{box-sizing:border-box}body{margin:0}main{max-width:760px;margin:0 auto;padding:18px 16px 48px}
+header{display:flex;align-items:center;gap:12px;margin-bottom:12px}header strong{font-size:1.12rem}
+.frame{background:white;border:1px solid #d9dde3;border-radius:14px;overflow:hidden}
+.slot{padding:16px 20px;border-top:1px solid #e3e6ea}.slot:first-child{border-top:0}
+h2{font-size:.84rem;letter-spacing:.015em;margin:0 0 7px;color:#39485d}
+p{margin:0}.status{font-weight:650;overflow-wrap:anywhere}.hint{font-size:.88rem;color:#425267;margin-top:6px}
+.primary{background:#fff}.answer{font-size:1.19rem;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere}
+.raw{white-space:pre-wrap;overflow-wrap:anywhere}details summary{cursor:pointer;color:#124876;font-weight:600;padding:4px 0}
+details .raw{font-size:.88rem;margin-top:10px;border-left:3px solid #d4dae2;padding-left:12px}
+.next{background:#f1f5f8}
+:focus-visible{outline:3px solid #145b91;outline-offset:4px}@media(max-width:360px){main{padding:8px}.slot{padding:14px}.answer{font-size:1.06rem}}
+@media print{body{background:white}.frame{border:1px solid #999}}
+</style></head><body><main><header>${logo}<strong>iKant OneShell</strong></header>
+<div class="frame" role="group" aria-label="OneShell">${body}</div></main></body></html>\n`;
+}
+
 export function hostMethodOnlyFrame({edge='Il runtime locale non e stato eseguito in questa chat.',next='Invocare il runner Node autorizzato per un nuovo turno EDU.'}={}){
  if(arguments.length>1||typeof arguments[0]==='string')throw new TypeError('HOST_A_PROHIBITED');
  const slots={

@@ -15,7 +15,7 @@ import {StateVault} from './store.mjs';
 import {cognitiveTurn,verifyLocalTurnReceipt} from './core.mjs';
 import {openAIProviderFromEnvironment,buildResponseRequest} from './openai-responses.mjs';
 import {renderOneShell} from './oneshell.mjs';
-import {projectOneShellVisual} from './oneshell-visual.mjs';
+import {projectOneShellVisual,renderOneShellReaderHtml} from './oneshell-visual.mjs';
 
 const sha=s=>createHash('sha256').update(s).digest('hex');
 const SESSION=/^[a-zA-Z0-9_-]{1,90}$/;
@@ -58,8 +58,9 @@ export function sessionChatOneShell({result,state,text,principal,session,persist
   receipt_class:'LOCAL_SOFTWARE_SELF_RECEIPT',native_chat_delivery:'NOT_ATTESTED',
   slots:Object.freeze(slots),text:rendered});
 }
-export function createSessionChatRuntime({vault=new StateVault(),principal='session-chat-local',provider=null,allowDurable=false,sourceReceipt=null,allowReflectiveRepair=false,compactHostFrame=false}={}){
+export function createSessionChatRuntime({vault=new StateVault(),principal='session-chat-local',provider=null,allowDurable=false,sourceReceipt=null,allowReflectiveRepair=false,compactHostFrame=false,readerHtml=false}={}){
  if(typeof principal!=='string'||!SESSION.test(principal))throw new TypeError('LOCAL_PRINCIPAL_INVALID');
+ if(typeof readerHtml!=='boolean')throw new TypeError('LOCAL_READER_OPT_IN_INVALID');
  const fingerprint=a=>sha(JSON.stringify([a.text,a.session,a.persist]));
  const observedSource=sourceReceipt&&isLocalSourceReceipt(sourceReceipt)?sourceReceipt:null;
  async function turn(input){
@@ -79,7 +80,8 @@ export function createSessionChatRuntime({vault=new StateVault(),principal='sess
    const evidence={state:proposed.state,result:proposed.result,text:a.text,principal,session:a.session};
    if(!verifyLocalTurnReceipt(evidence))throw new Error('LOCAL_PRECOMMIT_RECEIPT_FAILURE');
    const prelim=sessionChatOneShell({...evidence,persistence:{status:'NOT_COMMITTED_PREFLIGHT'},sourceReceipt:observedSource,compactHostFrame});
-   projectOneShellVisual({frame:prelim,route:'SESSION_CHAT_LOCAL_NODE',originalAnswer:proposed.result.answer});
+   const preview=projectOneShellVisual({frame:prelim,route:'SESSION_CHAT_LOCAL_NODE',originalAnswer:proposed.result.answer});
+   if(readerHtml)renderOneShellReaderHtml({projection:preview,ownerEvidence:evidence});
    return {...proposed,archive:a.persist?{text:a.text,answer:proposed.result.answer,receipt:proposed.result.receipt}:null};
   },{durable:a.persist,eventType:'TURN'});
   if(result.noWrite===true)return Object.freeze({
@@ -90,6 +92,8 @@ export function createSessionChatRuntime({vault=new StateVault(),principal='sess
   if(!verifyLocalTurnReceipt(proof))throw new Error('LOCAL_POSTCOMMIT_RECEIPT_FAILURE');
   const frame=sessionChatOneShell({...proof,persistence:result.persistence,sourceReceipt:observedSource,compactHostFrame});
   const visual=projectOneShellVisual({frame,route:'SESSION_CHAT_LOCAL_NODE',originalAnswer:result.result.answer});
+  // Operator opt-in only; the ordinary JSONL turn and schema are unchanged.
+  const reader=readerHtml?renderOneShellReaderHtml({projection:visual,ownerEvidence:proof}):null;
   return Object.freeze({schema:'ikant-edu-session-chat-turn/1',
     status:'PASS_SCOPED',origin:'SESSION_CHAT_LOCAL_NODE',
     native_chat_delivery:'NOT_ATTESTED',mcp_invoked:false,
@@ -97,7 +101,8 @@ export function createSessionChatRuntime({vault=new StateVault(),principal='sess
     source_image_kind:observedSource?.source_kind??'NOT_ATTESTED',
     source_origin:'LOCAL_READBACK_NOT_GITHUB_ATTESTATION',
     answer:result.result.answer,receipt:result.result.receipt,persistence:result.persistence,
-    permissions:result.result.permissions,oneshell:frame,visual,new_turn:true});
+    permissions:result.result.permissions,oneshell:frame,visual,new_turn:true,
+    ...(readerHtml?{reader_html:reader}:{})});
  }
  function exportSession({session='default',approved=false}={}){
   if(!allowDurable||!vault.db)throw new Error('LOCAL_EXPORT_OPERATOR_DISABLED');
@@ -113,7 +118,7 @@ const safeError=err=>{
   'SESSION_CHAT_OWNER_RECEIPT_INVALID','SESSION_CHAT_FRAME_READBACK_FAILED','HOST_PORT_OWNER_PROOF_INVALID']);
  return allow.has(code)?code:'LOCAL_SESSION_FAILURE';
 };
-function configuredLocalRuntime(sourceReceipt,{providerOverride=null,compactHostFrame=false}={}){
+function configuredLocalRuntime(sourceReceipt,{providerOverride=null,compactHostFrame=false,readerHtml=false}={}){
  if(providerOverride!==null && process.env.IKANT_SESSION_PROVIDER_ENABLED==='1')
   throw new Error('HOST_BRIDGE_PROVIDER_CONFLICT');
  const operatorAllowed=process.env.IKANT_SESSION_ALLOW_DURABLE==='1';
@@ -123,14 +128,14 @@ function configuredLocalRuntime(sourceReceipt,{providerOverride=null,compactHost
    throw new Error('LOCAL_DURABILITY_OPERATOR_CONFIGURATION_INVALID');
  return createSessionChatRuntime({
   vault:new StateVault({dbPath:operatorAllowed?dbPath:null}),
-  allowDurable:operatorAllowed,sourceReceipt,compactHostFrame,
+  allowDurable:operatorAllowed,sourceReceipt,compactHostFrame,readerHtml,
   provider:providerOverride??(process.env.IKANT_SESSION_PROVIDER_ENABLED==='1'?
     (openAIProviderFromEnvironment(process.env)??(()=>{throw Error('SESSION_PROVIDER_KIND_REQUIRED')})()):null),
   allowReflectiveRepair:process.env.IKANT_ALLOW_REFLECTIVE_REPAIR==='1'
  });
 }
-export async function runLocalSessionLines(input=process.stdin,output=process.stdout,{sourceReceipt=null}={}){
- const runner=configuredLocalRuntime(sourceReceipt);
+export async function runLocalSessionLines(input=process.stdin,output=process.stdout,{sourceReceipt=null,readerHtml=false}={}){
+ const runner=configuredLocalRuntime(sourceReceipt,{readerHtml});
  const lines=createInterface({input,crlfDelay:Infinity});
  try{
   for await(const line of lines){
@@ -336,4 +341,4 @@ export async function runHostLanguageLines(input=process.stdin,output=process.st
 }
 
 if(process.argv[1]&&fileURLToPath(import.meta.url)===fileURLToPath(new URL('file://'+process.argv[1])))
- runLocalSessionLines().catch(()=>{process.exitCode=1;});
+ runLocalSessionLines(process.stdin,process.stdout,{readerHtml:process.env.IKANT_SESSION_READER_HTML==='1'}).catch(()=>{process.exitCode=1;});
