@@ -7,8 +7,17 @@
   "provenance": {
     "readme_source": "uploaded ikant-edu-readme-cora-prepr.zip",
     "readme_upstream": "ab463b81066a5f3c348b3ca684b92e20630f5828",
-    "readme_status": "REBASED_TO_W4_LOCAL_CANDIDATE_NOT_MERGED",
-    "mcp_status": "LOCAL_STDIO_AND_LOOPBACK_HTTP_ONLY"
+    "readme_status": "MERGED_PR22_SOURCE_SCOPED",
+    "mcp_status": "LOCAL_STDIO_AND_LOOPBACK_HTTP_ONLY",
+    "readme_previous_status": "REBASED_TO_W4_LOCAL_CANDIDATE_NOT_MERGED",
+    "merged_main_head": "5f76be0e2bc9dd1767facd3b664fb280df7afcc9",
+    "merged_pr_number": 22,
+    "merged_ci_run_ids": [
+      46078792200,
+      46078792267
+    ],
+    "source_scope_note": "These are observed PR22/merge predecessor metadata; they are not evidence of this PR or of EXTERNAL acceptance.",
+    "new_candidate_status": "NOT_ATTESTED_UNTIL_NEW_HEAD_CHECKS"
   },
   "abstract_dod": "Authorized users can invoke a deployed MCP endpoint for the same privacy-scoped accepted cognitive turns as session-chat with independently inspectable source, build, runtime and connection proof, failures fail closed, and distinct human benefit proof.",
   "root": "GLOBAL_MCP_CONNECTED",

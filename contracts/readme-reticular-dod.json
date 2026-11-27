@@ -13,7 +13,13 @@
     "single_writer": "src/store.mjs#StateVault",
     "language_provider": "optional, injected, replaceable; no automatic ChatGPT hook",
     "runtime": "Node >=22.13",
-    "non_goals": ["new state writer", "new cognitive agent", "native ChatGPT integration", "durable user data", "consciousness claim"]
+    "non_goals": [
+      "new state writer",
+      "new cognitive agent",
+      "native ChatGPT integration",
+      "durable user data",
+      "consciousness claim"
+    ]
   },
   "repository": {
     "atlas_canonical_source": "ontology.json",
@@ -24,28 +30,202 @@
   },
   "root": "DOD-GLOBAL",
   "gates": {
-    "DOD-GLOBAL": ["DOD-SOURCE", "DOD-RUNTIME", "DOD-EXTERNAL"],
-    "DOD-SOURCE": ["S00", "S01", "S02", "S03"],
-    "DOD-RUNTIME": ["R00", "R01", "R02", "R03", "R04", "R05"],
-    "DOD-EXTERNAL": ["E00", "E01"]
+    "DOD-GLOBAL": [
+      "DOD-SOURCE",
+      "DOD-RUNTIME",
+      "DOD-EXTERNAL"
+    ],
+    "DOD-SOURCE": [
+      "S00",
+      "S01",
+      "S02",
+      "S03"
+    ],
+    "DOD-RUNTIME": [
+      "R00",
+      "R01",
+      "R02",
+      "R03",
+      "R04",
+      "R05"
+    ],
+    "DOD-EXTERNAL": [
+      "E00",
+      "E01"
+    ]
   },
   "leaves": [
-    {"id":"S00","description":"Exact HEAD/tree and preimage blob pins observed before any source write","owner":"tools/apply_to_full_checkout.py","positive":"all original Git blobs checked transactionally","negative":"wrong HEAD, missing file, changed preimage and dirty Git checkout refuse; never partial write","local_status":"PARTIAL_PASS_SPARSE"},
-    {"id":"S01","description":"One generated Gold owner, exactly 17 ontology IDs, unique markers and true relative test links","depends_on":["S00"],"owner":"src/core.mjs#atlasInReference","positive":"generated file equals deterministic atlasText and links into ../test","negative":"missing, duplicated, stale, or 16th Gold rejected","local_status":"PASS_SCOPED"},
-    {"id":"S02","description":"No new cognitive answer owner/writer, original 17 Gold and Source/Target/External authority preserved","depends_on":["S00"],"owner":"src/core.mjs, src/store.mjs, ontology.json","positive":"only existing code owner modified for documentation generation, no state transitions added","negative":"second StateVault, invented Host-to-Node path, source SHA mismatch rejected","local_status":"PASS_SCOPED_SOURCE_ONLY"},
-    {"id":"S03","description":"Unique document owners and accurate tracked links, not PR chronology","depends_on":["S01"],"owner":"README.md + docs/INDEX.md","positive":"relative links refer to existing upstream or proposed paths","negative":"broken links, duplicate Atlas in root and invented native ChatGPT integration rejected","local_status":"PASS_SCOPED_STATIC"},
-    {"id":"R00","description":"Autonomous local patch application is fail-closed at the exact full checkout before any write","depends_on":["S00"],"owner":"tools/apply_to_full_checkout.py","positive":"full checkout passes pinned git blob and unique-anchor preflight","negative":"partial checkout, stale blob, dirty HEAD, duplicate anchors fail","local_status":"NOT_RUN_FULL_CHECKOUT_ABSENT"},
-    {"id":"R01","description":"atlas:check and atlas:write operate on reference owner rather than README","depends_on":["S01", "R00"],"owner":"src/server.mjs","positive":"atlas check pass then seeded drift fail","negative":"old path regression and missing docs in mutant checkout fail","local_status":"NOT_RUN_FULL_CHECKOUT_ABSENT"},
-    {"id":"R02","description":"Golden 17 Gold + source-bound engineering and OneShell assertions retained by relocated owners","depends_on":["S01", "S03", "R00"],"owner":"test/e2e.test.mjs + test/pr3-contract.test.mjs","positive":"real e2e assertions preserved and retargeted to owners","negative":"drop S3 node or Host disclaimer fails test","local_status":"NOT_RUN_FULL_CHECKOUT_ABSENT"},
-    {"id":"R03","description":"Target-native tests and physical mutants run at same candidate tree","depends_on":["R01", "R02"],"owner":"npm test + npm run falsify","positive":"complete full-suite pass, oracle-specific kills","negative":"copy missing docs, baseline red, surviving mutant or silent tests block","local_status":"NOT_RUN_FULL_CHECKOUT_ABSENT"},
-    {"id":"R04","description":"Local isolated generation and docs-contract hostile text controls work","depends_on":["S01", "S03"],"owner":"tests/readme-reticular.test.mjs","positive":"Node dynamic checks and python mutants","negative":"predeclared test-specific mutants must be killed","local_status":"PASS_SCOPED_19_OF_19_LOCAL_MUTANTS"},
-    {"id":"R05","description":"Portability, chain of semantic local commits and verified artifact hashes","depends_on":["R00", "R04"],"owner":"evidence/manifest + local git commits","positive":"reproducible bundle and exact hashes","negative":"tamper after manifest or replace pinned blob blocks","local_status":"PARTIAL_PASS_SPARSE"},
-    {"id":"E00","description":"Independent reader understands product, software, repository, limitation and next safe step","depends_on":["R03"],"owner":"human study","positive":"new users complete five tasks correctly without help","negative":"confusing product and Git evidence falsifies product benefit","local_status":"BLOCKED_EXTERNAL"},
-    {"id":"E01","description":"Actual GitHub PR/CI field checks and reviewers confirm exact new candidate HEAD","depends_on":["R03", "E00"],"owner":"external GitHub reviewer","positive":"matching CI PASS, human review, no native ChatGPT claims","negative":"local commit or forged receipt never closes external gate","local_status":"BLOCKED_EXTERNAL"}
+    {
+      "id": "S00",
+      "description": "Exact HEAD/tree and preimage blob pins observed before any source write",
+      "owner": "tools/apply_to_full_checkout.py",
+      "positive": "all original Git blobs checked transactionally",
+      "negative": "wrong HEAD, missing file, changed preimage and dirty Git checkout refuse; never partial write",
+      "local_status": "PARTIAL_PASS_SPARSE"
+    },
+    {
+      "id": "S01",
+      "description": "One generated Gold owner, exactly 17 ontology IDs, unique markers and true relative test links",
+      "depends_on": [
+        "S00"
+      ],
+      "owner": "src/core.mjs#atlasInReference",
+      "positive": "generated file equals deterministic atlasText and links into ../test",
+      "negative": "missing, duplicated, stale, or 16th Gold rejected",
+      "local_status": "PASS_SCOPED"
+    },
+    {
+      "id": "S02",
+      "description": "No new cognitive answer owner/writer, original 17 Gold and Source/Target/External authority preserved",
+      "depends_on": [
+        "S00"
+      ],
+      "owner": "src/core.mjs, src/store.mjs, ontology.json",
+      "positive": "only existing code owner modified for documentation generation, no state transitions added",
+      "negative": "second StateVault, invented Host-to-Node path, source SHA mismatch rejected",
+      "local_status": "PASS_SCOPED_SOURCE_ONLY"
+    },
+    {
+      "id": "S03",
+      "description": "Unique document owners and accurate tracked links, not PR chronology",
+      "depends_on": [
+        "S01"
+      ],
+      "owner": "README.md + docs/INDEX.md",
+      "positive": "relative links refer to existing upstream or proposed paths",
+      "negative": "broken links, duplicate Atlas in root and invented native ChatGPT integration rejected",
+      "local_status": "PASS_SCOPED_STATIC"
+    },
+    {
+      "id": "R00",
+      "description": "Autonomous local patch application is fail-closed at the exact full checkout before any write",
+      "depends_on": [
+        "S00"
+      ],
+      "owner": "tools/apply_to_full_checkout.py",
+      "positive": "full checkout passes pinned git blob and unique-anchor preflight",
+      "negative": "partial checkout, stale blob, dirty HEAD, duplicate anchors fail",
+      "local_status": "NOT_RUN_FULL_CHECKOUT_ABSENT"
+    },
+    {
+      "id": "R01",
+      "description": "atlas:check and atlas:write operate on reference owner rather than README",
+      "depends_on": [
+        "S01",
+        "R00"
+      ],
+      "owner": "src/server.mjs",
+      "positive": "atlas check pass then seeded drift fail",
+      "negative": "old path regression and missing docs in mutant checkout fail",
+      "local_status": "NOT_RUN_FULL_CHECKOUT_ABSENT"
+    },
+    {
+      "id": "R02",
+      "description": "Golden 17 Gold + source-bound engineering and OneShell assertions retained by relocated owners",
+      "depends_on": [
+        "S01",
+        "S03",
+        "R00"
+      ],
+      "owner": "test/e2e.test.mjs + test/pr3-contract.test.mjs",
+      "positive": "real e2e assertions preserved and retargeted to owners",
+      "negative": "drop S3 node or Host disclaimer fails test",
+      "local_status": "NOT_RUN_FULL_CHECKOUT_ABSENT"
+    },
+    {
+      "id": "R03",
+      "description": "Target-native tests and physical mutants run at same candidate tree",
+      "depends_on": [
+        "R01",
+        "R02"
+      ],
+      "owner": "npm test + npm run falsify",
+      "positive": "complete full-suite pass, oracle-specific kills",
+      "negative": "copy missing docs, baseline red, surviving mutant or silent tests block",
+      "local_status": "NOT_RUN_FULL_CHECKOUT_ABSENT"
+    },
+    {
+      "id": "R04",
+      "description": "Local isolated generation and docs-contract hostile text controls work",
+      "depends_on": [
+        "S01",
+        "S03"
+      ],
+      "owner": "tests/readme-reticular.test.mjs",
+      "positive": "Node dynamic checks and python mutants",
+      "negative": "predeclared test-specific mutants must be killed",
+      "local_status": "PASS_SCOPED_19_OF_19_LOCAL_MUTANTS"
+    },
+    {
+      "id": "R05",
+      "description": "Portability, chain of semantic local commits and verified artifact hashes",
+      "depends_on": [
+        "R00",
+        "R04"
+      ],
+      "owner": "evidence/manifest + local git commits",
+      "positive": "reproducible bundle and exact hashes",
+      "negative": "tamper after manifest or replace pinned blob blocks",
+      "local_status": "PARTIAL_PASS_SPARSE"
+    },
+    {
+      "id": "E00",
+      "description": "Independent reader understands product, software, repository, limitation and next safe step",
+      "depends_on": [
+        "R03"
+      ],
+      "owner": "human study",
+      "positive": "new users complete five tasks correctly without help",
+      "negative": "confusing product and Git evidence falsifies product benefit",
+      "local_status": "BLOCKED_EXTERNAL"
+    },
+    {
+      "id": "E01",
+      "description": "Actual GitHub PR/CI field checks and reviewers confirm exact new candidate HEAD",
+      "depends_on": [
+        "R03",
+        "E00"
+      ],
+      "owner": "external GitHub reviewer",
+      "positive": "matching CI PASS, human review, no native ChatGPT claims",
+      "negative": "local commit or forged receipt never closes external gate",
+      "local_status": "BLOCKED_EXTERNAL"
+    }
   ],
   "decision_logic": {
     "AND": "all child leaves must be observed PASS in their own scope; UNKNOWN is NOT PASS",
     "no_weighted_scores": true,
-    "result": "NOT_CLOSED_BECAUSE_FULL_REPO_AND_EXTERNAL_WITNESS_MISSING"
+    "result": "NOT_CLOSED_EXTERNAL_REVIEW_AND_NEW_CANDIDATE_CI_PENDING"
+  },
+  "evidence_reconciliation": {
+    "historical_snapshot": "The original local_status fields record the earlier sparse pre-PR evaluation; retain them unchanged as history, not live results.",
+    "merged_predecessor": {
+      "head": "5f76be0e2bc9dd1767facd3b664fb280df7afcc9",
+      "pr": 22,
+      "pr_head": "8a2a9162dc3ff435a8c87311819049a0fd84ac49",
+      "merge_commit": "5f76be0e2bc9dd1767facd3b664fb280df7afcc9",
+      "ci_scope": "PR22_MERGED_BASELINE_ONLY",
+      "observed_workflows": [
+        {
+          "name": "local-runtime",
+          "run_id": 46078792200,
+          "conclusion": "SUCCESS_ON_PREDECESSOR"
+        },
+        {
+          "name": "session-chat-offline-handoff",
+          "run_id": 46078792267,
+          "conclusion": "SUCCESS_ON_PREDECESSOR"
+        }
+      ],
+      "external_acceptance": "NOT_ATTESTED",
+      "interpretation": "GitHub workflow metadata, not an independent reader or product acceptance."
+    },
+    "new_candidate": {
+      "ci": "NOT_ATTESTED_UNTIL_ACTUAL_SHA_RUN",
+      "independent_review": "NOT_ATTESTED",
+      "source_evaluation": "REQUIRES_NEW_HEAD_WITNESS",
+      "external_user_study": "BLOCKED_EXTERNAL"
+    },
+    "acceptance_rule": "Historical green runs and self-receipts never close SOURCE/TARGET/EXTERNAL on a new commit."
   }
 }

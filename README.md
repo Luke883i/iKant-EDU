@@ -8,6 +8,13 @@ Language models can propose convincing statements. What is less visible is **why
 
 The project does not promise a more intelligent LLM. Its research proposition is different: **epistemic-semantic governance** — distinguish attributed evidence from verified facts; preserve conflicts; control revisions and state transitions; and bind an accepted answer to an observable local receipt. This can reduce the *system's admission opacity* while leaving the LLM's internal representations opaque. Whether this outweighs added cost, latency and false refusals must be measured.
 
+
+## A defensible advantage, with a cost
+
+The comparator is the **same unwrapped LLM** on the same tasks, not a different model or a biological mind. The proposed epistemic-semantic advantage is control over *local admission*: sources remain attributed, contradictions remain contestable, revisions need a recognized basis, and accepted bytes are bound to a scoped receipt. This is stronger than an unverified narrative or a log alone, but is **not** neural interpretability, verified truth, or an exclusive capability.
+
+Control has costs: latency, compute, audit storage, maintenance and false refusals. A defensible net benefit requires an **independent evaluation** of paired tasks with identical model, initial state and inputs: compare unsupported admissions, obscured contradictions, incorrect provenance, false refusals and operational cost; then ablate the controls. A successful source test establishes a mechanism, not comparative value. No net advantage has yet been measured.
+
 ## Product, software, repository
 
 | Object | Universal meaning | iKant-EDU | Boundary |
