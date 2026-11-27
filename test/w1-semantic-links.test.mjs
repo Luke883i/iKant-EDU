@@ -39,25 +39,25 @@ const invoke=async f=>{
 };
 function scoped(name,fn){test(name,async()=>{const f=fixture();try{await fn(f);}finally{rmSync(f.top,{recursive:true,force:true});}});}
 
-scoped('W1 original 12 code coordinates reconstructed identically',async f=>{
+scoped('W1 uses 12 stable symbolic refs, all pinned and no numeric source drift',async f=>{
  const b=await invoke(f);const rows=Object.fromEntries(Object.entries(b.turns[0].as_is).map(([k,v])=>[k,v.source_path]));
- assert.match(rows.voce,/src\/core\.mjs:750 cognitiveTurn → src\/core\.mjs:886 verifyLocalTurnReceipt/);
- assert.match(rows.criteri,/src\/core\.mjs:525 evaluateCentralCoherence → src\/core\.mjs:1130 deriveSelfRegulation/);
- assert.match(rows.stato,/src\/store\.mjs:24 StateVault → src\/store\.mjs:81 commit/);
+ assert.equal(rows.voce,'src/core.mjs#cognitiveTurn → src/core.mjs#verifyLocalTurnReceipt');
+ assert.equal(rows.criteri,'src/core.mjs#evaluateCentralCoherence → src/core.mjs#deriveSelfRegulation');
+ assert.equal(rows.stato,'src/store.mjs#StateVault → src/store.mjs#commit');
  assert.equal(Object.keys(rows).length,6);
+ assert.ok(Object.values(rows).every(x=>!/:\d+/.test(x)&&x.split(' → ').length===2));
 });
-scoped('W1 benign line insertion: only one Git pin edit; all 12 coordinates follow symbols',async f=>{
- const src=readFileSync(f.core,'utf8');const orig=readFileSync(f.backlog,'utf8');
+scoped('W1 benign line insertion needs only one pin edit and leaves all links identical',async f=>{
+ const before=await invoke(f);
+ const src=readFileSync(f.core,'utf8'),original=readFileSync(f.backlog,'utf8');
  const revised=src.replace('export async function cognitiveTurn(', '// W1 BENIGN CHANGE ONLY\nexport async function cognitiveTurn(');
  assert.notEqual(src,revised);
  writeFileSync(f.core,revised);
  const old=blob(Buffer.from(src)),neu=blob(Buffer.from(revised));
- assert.ok(orig.includes(old));
- writeFileSync(f.backlog,orig.replace(old,neu));
- const b=await invoke(f);
- assert.match(b.turns[0].as_is.voce.source_path,/src\/core\.mjs:751 cognitiveTurn → src\/core\.mjs:887 verifyLocalTurnReceipt/);
- assert.match(b.turns[0].as_is.criteri.source_path,/src\/core\.mjs:525 evaluateCentralCoherence → src\/core\.mjs:1131 deriveSelfRegulation/);
- assert.equal(b.source_identity.paths,5);
+ assert.ok(original.includes(old));writeFileSync(f.backlog,original.replace(old,neu));
+ const after=await invoke(f);
+ assert.deepEqual(after.turns[0].as_is,before.turns[0].as_is);
+ assert.equal(after.source_identity.paths,5);
 });
 scoped('W1 unpinned source drift is rejected',async f=>{
  const src=readFileSync(f.core,'utf8');
