@@ -26,9 +26,20 @@ CASES=[
  ('contract_external_weakened','docs/SELF_MODEL_ASSURANCE.md','external reviewer, deployment and release are not automated','external reviewer, deployment and release are automated','S3 reference semantics'),
  ('reticular_dod_closure_spoof','contracts/readme-reticular-dod.json','NOT_CLOSED_BECAUSE_FULL_REPO_AND_EXTERNAL_WITNESS_MISSING','PASS_GLOBAL','DOD reticular'),
  ('core_atlas_marker_guard_disabled','src/core.mjs',"||document.indexOf(begin,a+begin.length)>=0",'','S1 atlas marker mutation'),
+
+ ('gate_real_cycle','contracts/readme-reticular-dod.json','"DOD-SOURCE": [','"DOD-SOURCE": ["DOD-GLOBAL",','DOD reticular'),
+ ('leaf_self_cycle','contracts/readme-reticular-dod.json','"id": "S00",\n      "description":','"id": "S00",\n      "depends_on": ["S00"],\n      "description":','DOD reticular'),
+ ('whitelisted_existing_file_deleted','docs/V5_CORA_SCIENTIFIC_HARDENING.md','__DELETE_FILE__','','S3 navigable'),
+ ('valid_file_invalid_heading','README.md','[Gold Atlas](docs/REFERENCE_GOLD_ATLAS.md)','[Gold Atlas](docs/REFERENCE_GOLD_ATLAS.md#heading-does-not-exist)','S3 navigable'),
+ ('predecessor_pr_spoof','contracts/mcp-release-roadmap-r10.json','"readme_status": "MERGED_PR22_SOURCE_SCOPED"','"readme_status": "PREPR_NEVER_MERGED"','DOD provenance'),
+ ('external_review_spoof','contracts/readme-reticular-dod.json','"independent_review": "NOT_ATTESTED"','"independent_review": "PASS_GLOBAL"','DOD provenance'),
+ ('unfair_baseline','README.md','same unwrapped LLM','different stronger LLM','S2 epistemic-semantic'),
 ]
 
 def mutate(path,needle,replacement):
+ if needle=='__DELETE_FILE__':
+  if not path.is_file():raise ValueError('DELETE_TARGET_MISSING '+str(path))
+  path.unlink();return
  original=path.read_text()
  if original.count(needle)!=1:
   raise ValueError(f'MUTATION_ANCHOR_NOT_UNIQUE {path} {needle!r}={original.count(needle)}')
