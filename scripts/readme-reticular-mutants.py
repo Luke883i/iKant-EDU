@@ -62,7 +62,7 @@ with tempfile.TemporaryDirectory(prefix='ikant-mutants-') as tmp:
    spot=Path(run_dir)
    for name in ['README.md','ontology.json','package.json']:
     shutil.copy2(ROOT/name,spot/name)
-   for d in ['src','docs','contracts','test']:
+   for d in ['src','docs','contracts','test','project','checks','assets']:
     shutil.copytree(ROOT/d,spot/d)
    base=run(spot,oracle)
    if base['code']!=0 or not base['appeared']:
