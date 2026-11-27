@@ -6,7 +6,32 @@
   "product": {
     "subject": "an experimental locally governed epistemic-semantic interaction",
     "value_claim_ceiling": "local admission and receipt contestability, not neural interpretability or external truth",
-    "acceptance_requires": "independent comprehension study and the real use environment"
+    "acceptance_requires": "independent comprehension study and the real use environment",
+    "local_advantage": {
+      "class": "SOURCE_SCOPED_STRUCTURAL_ADVANTAGE_NOT_GENERAL_COGNITIVE_SUPERIORITY",
+      "baseline": "SAME_UNWRAPPED_LLM_NO_EQUIVALENT_CONTROLS",
+      "opacity_reduced": "LOCAL_ADMISSION_AND_STATE_GOVERNANCE_PARTIAL",
+      "opacity_not_reduced": "NEURAL_WEIGHTS_REPRESENTATIONS_MICRO_CAUSALITY",
+      "mechanism": [
+        "explicit_bounded_intent_and_constraints",
+        "source_attribution_and_contested_conflicts",
+        "scoped_memory_and_revision_conditions",
+        "receipt_binding_request_answer_state"
+      ],
+      "comparator_limits": "SYSTEMS_WITH_EQUIVALENT_ENFORCEMENT_MAY_MATCH",
+      "receipts": "LOCAL_SOFTWARE_SELF_RECEIPTS_NOT_INDEPENDENT_TRUTH_OR_CAUSAL_EXPLANATIONS",
+      "costs": [
+        "latency",
+        "compute",
+        "audit_storage",
+        "maintenance",
+        "false_refusals",
+        "reduced_flexibility"
+      ],
+      "independently_measured_net_benefit": "NOT_ATTESTED",
+      "independent_oracle": "Paired same-model unseen requests with equivalent inputs, blinded assessors, false-admission/contradiction/provenance/refusal/cost outcomes, and causal ablation; reject unsupported superiority claims.",
+      "external_scope": "HUMAN_COMPREHENSION_DEPLOYMENT_AND_CHATGPT_DELIVERY_NOT_ATTESTED"
+    }
   },
   "software": {
     "core_owner": "src/core.mjs#cognitiveTurn",

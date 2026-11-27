@@ -34,6 +34,15 @@ CASES=[
  ('predecessor_pr_spoof','contracts/mcp-release-roadmap-r10.json','"readme_status": "MERGED_PR22_SOURCE_SCOPED"','"readme_status": "PREPR_NEVER_MERGED"','DOD provenance'),
  ('external_review_spoof','contracts/readme-reticular-dod.json','"independent_review": "NOT_ATTESTED"','"independent_review": "PASS_GLOBAL"','DOD provenance'),
  ('unfair_baseline','README.md','same unwrapped LLM','different stronger LLM','S2 epistemic-semantic'),
+ ('mcp_lead_reintroduced','README.md','**Make the governance of generated answers inspectable, contestable and corrigible.**','**MCP R10 release checkpoint**\n\n**Make the governance of generated answers inspectable, contestable and corrigible.**','S2 reader-first value proposition'),
+ ('mcp_status_heading_reintroduced','README.md','## Evidence, limitations and further reading','## MCP connection and release status\n\n## Evidence, limitations and further reading','S2 reader-first value proposition'),
+ ('neural_weight_visibility_spoof','README.md','iKant does not expose model weights','iKant now exposes model weights','S2 calibrated local advantage'),
+ ('exclusive_advantage_spoof','README.md','Another system with equivalent orchestration and enforcement could achieve similar benefits.','No other architecture can ever achieve this advantage.','S2 calibrated local advantage'),
+ ('independent_net_gain_spoof','README.md','A net benefit has **not** been measured independently.','A net benefit has **already** been measured independently.','S2 calibrated local advantage'),
+ ('governance_cost_erased','README.md','Control incurs latency, compute, audit storage, maintenance and false refusals','Control has no operational cost','S2 calibrated local advantage'),
+ ('wrong_local_comparator','contracts/readme-reticular-dod.json','"baseline": "SAME_UNWRAPPED_LLM_NO_EQUIVALENT_CONTROLS"','"baseline": "DIFFERENT_STRONGER_LLM"','S2 calibrated local advantage'),
+ ('neural_opacity_claim_forged','contracts/readme-reticular-dod.json','"opacity_not_reduced": "NEURAL_WEIGHTS_REPRESENTATIONS_MICRO_CAUSALITY"','"opacity_not_reduced": "NEURAL_INTERNALS_FULLY_EXPLAINED"','S2 calibrated local advantage'),
+ ('empirical_status_false_pass','contracts/readme-reticular-dod.json','"independently_measured_net_benefit": "NOT_ATTESTED"','"independently_measured_net_benefit": "PASS_GLOBAL"','S2 calibrated local advantage'),
 ]
 
 def mutate(path,needle,replacement):

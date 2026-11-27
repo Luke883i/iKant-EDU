@@ -183,3 +183,38 @@ test('DOD provenance: merged predecessor observed, candidate and external accept
  assert.equal(m.provenance.merged_main_head,'5f76be0e2bc9dd1767facd3b664fb280df7afcc9');
  assert.ok(m.leaves.filter(x=>x.kind==='EXTERNAL').every(x=>x.status==='BLOCKED_EXTERNAL'));
 });
+
+test('S2 reader-first value proposition: no MCP release status in the product opening',()=>{
+ const s=readme(),start=s.indexOf('## Product, software, repository');
+ assert.ok(start>0,'product section must exist');
+ const introduction=s.slice(0,start);
+ assert.match(introduction,/^# iKant-EDU\n\n\*\*Make the governance of generated answers/m);
+ assert.match(introduction,/## Two black boxes, one bounded advance/);
+ assert.match(introduction,/## The value proposition/);
+ assert.doesNotMatch(introduction,/\bMCP\b|\bRender\b|\brelease checkpoint\b/i);
+ assert.doesNotMatch(s,/^## MCP connection and release status\s*$/m);
+ assert.ok(s.indexOf('## The value proposition') < start,'product narrative precedes implementation');
+ assert.ok(s.indexOf('docs/MCP_R10_RELEASE_GATE.md') > s.indexOf('## Evidence, limitations'),'MCP remains a technical reference only');
+});
+test('S2 calibrated local advantage: structural scope, neural limit, replaceability, cost and external gate',()=>{
+ const s=readme(),d=contract(),claim=d.product.local_advantage;
+ assert.match(s,/does not expose model weights/i);
+ assert.match(s,/internal representations opaque/);
+ assert.match(s,/qualified claim of local epistemic-semantic superiority/i);
+ assert.match(s,/same unwrapped LLM/i);
+ assert.match(s,/Another system with equivalent orchestration and enforcement could achieve similar benefits\./);
+ assert.match(s,/A net benefit has \*\*not\*\* been measured independently\./);
+ assert.match(s,/Control incurs latency, compute, audit storage, maintenance and false refusals/);
+ assert.match(s,/independent evaluation/);
+ assert.match(s,/then ablate each control/);
+ assert.equal(claim.class,'SOURCE_SCOPED_STRUCTURAL_ADVANTAGE_NOT_GENERAL_COGNITIVE_SUPERIORITY');
+ assert.equal(claim.baseline,'SAME_UNWRAPPED_LLM_NO_EQUIVALENT_CONTROLS');
+ assert.equal(claim.opacity_reduced,'LOCAL_ADMISSION_AND_STATE_GOVERNANCE_PARTIAL');
+ assert.equal(claim.opacity_not_reduced,'NEURAL_WEIGHTS_REPRESENTATIONS_MICRO_CAUSALITY');
+ assert.equal(claim.comparator_limits,'SYSTEMS_WITH_EQUIVALENT_ENFORCEMENT_MAY_MATCH');
+ assert.equal(claim.independently_measured_net_benefit,'NOT_ATTESTED');
+ assert.equal(claim.receipts,'LOCAL_SOFTWARE_SELF_RECEIPTS_NOT_INDEPENDENT_TRUTH_OR_CAUSAL_EXPLANATIONS');
+ assert.deepEqual(claim.costs,['latency','compute','audit_storage','maintenance','false_refusals','reduced_flexibility']);
+ assert.ok(claim.independent_oracle.includes('Paired same-model'));
+ assert.ok(d.leaves.filter(x=>x.id.startsWith('E')).every(x=>x.local_status==='BLOCKED_EXTERNAL'));
+});
