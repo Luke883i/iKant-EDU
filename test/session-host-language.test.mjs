@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {spawn,execFileSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
-import {readFileSync,writeFileSync,mkdtempSync,rmSync} from 'node:fs';
+import {readFileSync,writeFileSync,mkdtempSync,rmSync,statSync,readdirSync} from 'node:fs';
 import {join} from 'node:path';
 import {tmpdir} from 'node:os';
 import {fileURLToPath} from 'node:url';
@@ -19,7 +19,7 @@ const ROOT=fileURLToPath(new URL('../',import.meta.url));
 const realGit=()=>{try{return !!execFileSync('git',['rev-parse','--git-dir'],{stdio:['ignore','pipe','ignore']})}catch{return false}};
 const blobSha=bytes=>createHash('sha1').update('blob '+bytes.length+'\0').update(bytes).digest('hex');
 const sha=t=>createHash('sha256').update(t).digest('hex');
-function openBridge(args=null){
+function openBridge(args=null,{diaryEnv={}}={}){
  let temporary=null;
  if(args===null){
   args=['--host-language',gitHead()];
@@ -32,7 +32,7 @@ function openBridge(args=null){
  }
  const child=spawn(process.execPath,['src/session-bootstrap.mjs',...args],{
   cwd:new URL('../',import.meta.url),stdio:['pipe','pipe','pipe'],
-  env:{...process.env,IKANT_SESSION_PROVIDER_ENABLED:'',IKANT_PROVIDER_KIND:'',OPENAI_API_KEY:'',IKANT_SESSION_ALLOW_DURABLE:'',IKANT_SESSION_DB_PATH:''}
+  env:{...process.env,IKANT_SESSION_PROVIDER_ENABLED:'',IKANT_PROVIDER_KIND:'',OPENAI_API_KEY:'',IKANT_SESSION_ALLOW_DURABLE:'',IKANT_SESSION_DB_PATH:'',IKANT_DIARY_AUTO_ENABLED:'',...diaryEnv}
  });
  const queue=[],readers=[],errors=[],events=[];
  createInterface({input:child.stdout}).on('line',line=>{
@@ -43,7 +43,7 @@ function openBridge(args=null){
  const receive=async()=>{
   if(queue.length)return queue.shift();
   return await new Promise((resolve,reject)=>{
-   const timer=setTimeout(()=>reject(new Error('HOST_BRIDGE_TEST_TIMEOUT '+stderr)),8000);
+   const timer=setTimeout(()=>reject(new Error('HOST_BRIDGE_TEST_TIMEOUT '+stderr)),Number(process.env.IKANT_DIARY_TEST_TIMEOUT_MS??8000));
    readers.push(row=>{clearTimeout(timer);resolve(row)});
   });
  };
@@ -236,4 +236,79 @@ test('EDU P0 negative: Host timeout and late completion yield blank A, no fabric
    prompt_sha256:pending.prompt_sha256,answer:'TARDIVE_FORGED_COMPLETION'})+'\n');
  const late=await next();assertBlank(late,'HOST_BRIDGE_COMPLETION_MISMATCH');
  input.end();await task;
+});
+
+
+test('AUTO V4 two original Host-language answers automatically create private, SHA-checked diary events after telemetry',{timeout:30000},async()=>{
+ const folder=mkdtempSync(join(tmpdir(),'ikant-auto-diary-'));
+ const env={IKANT_DIARY_AUTO_ENABLED:'1',IKANT_DIARY_OPERATOR_APPROVED:'1',
+  IKANT_DIARY_USER_APPROVED:'1',IKANT_DIARY_APPROVED_SESSION:'diary',IKANT_DIARY_OUTPUT_DIR:folder};
+ const port=openBridge(null,{diaryEnv:env});
+ try{
+  await port.receive();
+  for(const i of [1,2]){
+   const request={event:'turn',text:i===1?'Descrivi il controllo delle idee.':'Come valuti un limite epistemico?',
+    requestId:'auto-v4-'+i,session:'diary'};
+   port.send(request);const prepared=await port.receive();assert.equal(prepared.event,'host_language_request');
+   const answer='Sono iKant, sistema software educativo con un nucleo Node; le mie ricevute non provano coscienza.';
+   port.send({event:'host_completion',requestId:request.requestId,
+    challenge:prepared.challenge,prompt_sha256:prepared.prompt_sha256,answer});
+   const owner=await port.receive();assertOwner(owner,answer,i);
+   const report=await port.receive();
+   assert.equal(report.schema,'ikant-cognitive-diary-delivery/1');
+   assert.equal(report.status,'CREATED_SCOPED');
+   assert.equal(report.request_id,request.requestId);
+   assert.equal(report.artifact.turns,i);
+   assert.equal(report.artifact.source_head,gitHead());
+   assert.equal(report.artifact.privacy,'ANSWERS_REDACTED');
+   assert.equal(report.chat_attachment,'NOT_ATTESTED');
+   assert.equal(report.download_url,null,'Node must not manufacture a chat URL');
+   assert.equal(report.ui_position,'AFTER_TRADITIONAL_TELEMETRY_IN_PROVA');
+   assert.equal(sha(readFileSync(report.artifact.path)),report.artifact.sha256);
+   assert.equal(statSync(report.artifact.path).mode&0o777,0o600);
+   assert.doesNotMatch(readFileSync(report.artifact.path,'utf8'),/Sono iKant, sistema software educativo con un nucleo Node/);
+  }
+  port.send({event:'turn',text:'Come valuti un limite epistemico?',requestId:'auto-v4-2',session:'diary'});
+  assertBlank(await port.receive(),'ALREADY_APPLIED');
+  assert.equal(readdirSync(folder).length,2,'Duplicate turn cannot create another report');
+  assert.equal(port.events.filter(x=>x.schema==='ikant-cognitive-diary-delivery/1').length,2);
+ }finally{const closed=await port.close();assert.equal(closed.exit,0,closed.stderr);rmSync(folder,{recursive:true,force:true});}
+});
+
+test('AUTO V4 missing scoped consent or private output must never fabricate an attachment',{timeout:35000},async()=>{
+ const folder=mkdtempSync(join(tmpdir(),'ikant-diary-denied-'));
+ const scenarios=[
+  [{IKANT_DIARY_OPERATOR_APPROVED:'',IKANT_DIARY_USER_APPROVED:'1',IKANT_DIARY_APPROVED_SESSION:'diary',IKANT_DIARY_OUTPUT_DIR:folder},'OPERATOR_PERMISSION_REQUIRED'],
+  [{IKANT_DIARY_OPERATOR_APPROVED:'1',IKANT_DIARY_USER_APPROVED:'',IKANT_DIARY_APPROVED_SESSION:'diary',IKANT_DIARY_OUTPUT_DIR:folder},'EXPLICIT_USER_APPROVAL_REQUIRED'],
+  [{IKANT_DIARY_OPERATOR_APPROVED:'1',IKANT_DIARY_USER_APPROVED:'1',IKANT_DIARY_APPROVED_SESSION:'someone-else',IKANT_DIARY_OUTPUT_DIR:folder},'CONSENT_SESSION_SCOPE_MISMATCH'],
+  [{IKANT_DIARY_OPERATOR_APPROVED:'1',IKANT_DIARY_USER_APPROVED:'1',IKANT_DIARY_APPROVED_SESSION:'diary',IKANT_DIARY_OUTPUT_DIR:join(folder,'missing')},'PRIVATE_OUTPUT_DIRECTORY_UNAVAILABLE']
+ ];
+ try{
+  for(let i=0;i<scenarios.length;i++){
+   const [scenario,reason]=scenarios[i];
+   const port=openBridge(null,{diaryEnv:{IKANT_DIARY_AUTO_ENABLED:'1',...scenario}});
+   try{
+    await port.receive();const id='diary-denied-'+i;
+    port.send({event:'turn',text:'Descrivi una tua funzione.',session:'diary',requestId:id});
+    const request=await port.receive();assert.equal(request.event,'host_language_request');
+    port.send({event:'host_completion',requestId:id,challenge:request.challenge,
+     prompt_sha256:request.prompt_sha256,answer:'Sono iKant, un sistema software educativo che controlla il proprio output.'});
+    assert.equal((await port.receive()).status,'PASS_SCOPED');
+    const report=await port.receive();assert.equal(report.status,'DOCUMENT_NOT_CREATED');
+    assert.equal(report.reason,reason);assert.equal(report.artifact,null);assert.equal(report.download_url,null);
+   }finally{const closed=await port.close();assert.equal(closed.exit,0,closed.stderr);}
+  }
+  assert.deepEqual(readdirSync(folder),[]);
+ }finally{rmSync(folder,{recursive:true,force:true});}
+});
+
+test('AUTO V4 owner and DoD contract preserve true external delivery boundary',()=>{
+ const owner=readFileSync(new URL('../project/COGNITIVE_BACKLOG_PRESENTATION.md',import.meta.url),'utf8');
+ const contract=JSON.parse(readFileSync(new URL('../contracts/cognitive-backlog-v3-dod.json',import.meta.url),'utf8'));
+ for(const token of ['ikant-cognitive-diary-delivery/1','AFTER_TRADITIONAL_TELEMETRY_IN_PROVA',
+  'DOCUMENT_NOT_CREATED','EXPLICIT_USER_APPROVAL_REQUIRED','NOT_ATTESTED','EXTERNAL'])
+  assert.ok(owner.includes(token),'Host owner must retain '+token);
+ assert.deepEqual(contract.post_turn_delivery.global_and,['SOURCE','TARGET_RUNTIME','EXTERNAL']);
+ assert.equal(contract.post_turn_delivery.metrics.fake_chat_links_accepted,0);
+ assert.equal(contract.post_turn_delivery.metrics.unauthorized_files_created,0);
 });

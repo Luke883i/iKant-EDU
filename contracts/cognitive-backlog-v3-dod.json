@@ -1,0 +1,193 @@
+{
+  "schema": "ikant-edu-cognitive-backlog-contract/3",
+  "version": "3.0",
+  "status": "CANDIDATE_SOURCE_RUNTIME_SCOPED_EXTERNAL_PENDING",
+  "target": {
+    "repository": "Luke883i/iKant-EDU",
+    "base": "b267a2821ed525f6ae589abaddf3890f5c021255",
+    "branch": "feat/cognitive-backlog-v3-as-is",
+    "root_owner": "project/COGNITIVE_BACKLOG_PRESENTATION.md"
+  },
+  "a0": {
+    "actors": [
+      "human authorizer",
+      "existing iKant Node cognitive turn and StateVault",
+      "ChatGPT Host post-telemetry document generator",
+      "independent evaluator if/when available"
+    ],
+    "behavior": "After original telemetry, authorized Host renders a private HTML report of up to two consecutive scoped original turns with six granular as-is roles and up to three falsifiable Host follow-up questions; no new iKant turn is claimed.",
+    "state_data": "Original accepted owner_output, host_language_request, source metadata; no new cognitive state and no writer to StateVault.",
+    "ux": "Keep the user provided v2.1 structure and six original rows, same central flow, palette, turn navigation, three small indicators, collapsible details and evidence; append Host backlog in the same three-column style.",
+    "exclusions": [
+      "No seventh OneShell slot or rewritten A",
+      "no inference of a thought, phenomenal property, cognitive improvement, learning, correction or independent truth from SHA",
+      "no forced upload of session content in CI",
+      "no bypass of export consent or new persistent memory",
+      "no structural substitution of the prototype"
+    ],
+    "effects": "Only explicit authorized local artifact create with private permissions, no overwrites, SHA-256 readback; direct link only after real file creation."
+  },
+  "abstract_dod": "Readable, faithful, granular reconstruction of what an existing authenticated iKant turn actually recorded and what the pinned code would do, contrasted with only compatible previous turns, plus open questions whose evidence, missing tests and falsifiers remain distinct. After telemetry, an authorized Host can reliably materialize and verify the report without modifying iKant cognition, state, or history.",
+  "global_and": [
+    "SOURCE",
+    "TARGET_RUNTIME",
+    "EXTERNAL"
+  ],
+  "intermediate": {
+    "SOURCE": [
+      "S1 user prototype is respected, six functions remain",
+      "S2 exact source blob & coordinate map pinned, stale mapping blocks output",
+      "S3 one Host owner, one runtime script and one source template, all Git tracked",
+      "S4 single ZIP handoff inventory includes the view script and template with Stage0 SHA verification",
+      "S5 no original user answers or transcript embedded into repo template"
+    ],
+    "TARGET_RUNTIME": [
+      "T1 original accepted receipt, oneShell and visual A and hashes validated fail-closed",
+      "T2 source scope and consecutive sequence proven for comparisons; no inferred history",
+      "T3 each function shows observed fields, source-derived execution path, explicit inferential limits",
+      "T4 local CLI produces private readback-hashed HTML without overwrites and with answers redacted by default",
+      "T5 runtime/host never writes StateVault, nor renames an issue as an iKant intention",
+      "T6 native tests + negative mutations and handoff Stage0 pass on same Git SHA",
+      "T7 desktop/mobile two-turn and one-turn UI with six original rows, no page error or horizontal overflow"
+    ],
+    "EXTERNAL": [
+      "X1 Host has installed read-back Project Source and authorized local runner",
+      "X2 Human explicitly authorizes publishing a session-specific report and optional answer inclusion",
+      "X3 Real ChatGPT Project one-session E2E test generates a link to a real checked file",
+      "X4 independent humanistic/engineering comprehension review of source-vs-receipt distinction"
+    ]
+  },
+  "provenance_ladder": {
+    "OBSERVED_RECEIPT": "Typed software record checked for internal consistency, not independently signed evidence",
+    "SOURCE_DERIVED": "Source path reconstructed from exact Git blob pins; no claimed step-by-step instrumentation",
+    "DERIVED_COMPARISON": "Deterministic comparison between same-scope consecutive turns, not cognitive gain",
+    "HOST_PROPOSED": "A hypothesis and falsifier authored by Host, not iKant agency",
+    "INDEPENDENTLY_VERIFIED": "Unavailable until independent evaluation is observed"
+  },
+  "source_fidelity": {
+    "user_html_sha256": "969988861c7bedd822c490814320661586bf6e012850842f521c104d345a1a60",
+    "sanitized_repo_template_sha256": "4a4781d489ca21167adb3726f7db70e2720cbafe7de9d94bc7e24b26d5337a0e",
+    "original_six_rows": 6,
+    "one_central_flow": 1,
+    "max_open_checks": 3,
+    "max_turns": 2,
+    "same_css_preserved": true,
+    "original_answers_in_repo": false
+  },
+  "source_scope": {
+    "source_files_added": [
+      "src/cognitive-backlog.mjs",
+      "assets/cognitive-backlog-template.html"
+    ],
+    "runtime_built_in_cli": "node src/cognitive-backlog.mjs --input /private/turns.json --output /private/report.html --head <PINNED_HEAD> [--include-answers]",
+    "rendering_owner": "project/COGNITIVE_BACKLOG_PRESENTATION.md",
+    "single_writer": "src/store.mjs#StateVault unchanged"
+  },
+  "test_oracles": {
+    "negative_cases": [
+      "tampered A",
+      "tampered answer SHA",
+      "incomplete receipt",
+      "invalid request SHA",
+      "wrong source HEAD",
+      "different scope",
+      "nonconsecutive sequence",
+      "duplicate request ID",
+      "false native ChatGPT hook",
+      "false independently verified truth",
+      "fake durable memory",
+      "fake provider call",
+      "bad source map",
+      "stale code hash",
+      "script injection in user text",
+      "implicit full answer leak",
+      "unapproved history export",
+      "overwrite existing HTML",
+      "missing local runner",
+      "invented file link"
+    ],
+    "minimum_positive": [
+      "real original pair renders",
+      "one-turn report renders",
+      "redacted answer default",
+      "explicit answer opt in",
+      "source files included in handoff ZIP",
+      "V4 history export remains separately gated",
+      "CI native tests and full mutator pass"
+    ]
+  },
+  "metrics": {
+    "fidelity_rows": 6,
+    "concrete_as_is_rows_per_turn": 6,
+    "original_prototype_elements_preserved": true,
+    "new_cognitive_writers": 0,
+    "duplicate_full_answers_without_optin": 0,
+    "sha_or_scope_mismatch_accepted": 0,
+    "host_issues_reported_as_ikant_own": 0,
+    "external_truth_promoted_without_independent_evaluation": 0,
+    "created_file_hash_readback": "100%",
+    "run_same_sha_native_ci_required": true,
+    "visual_mobile_overflow": 0,
+    "retained_signed_source_claim_without_signature": 0
+  },
+  "result_ceiling": {
+    "SOURCE": "PASS_SCOPED after Git readback",
+    "TARGET_RUNTIME": "PASS_SCOPED after native CI",
+    "EXTERNAL": "BLOCKED_EXTERNAL until observed in ChatGPT Project",
+    "GLOBAL": "NOT_DONE until every AND leaf passes"
+  },
+  "rollback": "Revert 3 semantic commits: new module, template, tests, contract and owner; restore SOURCE_FILES, Python verified ZIP allowance, prompt reference and guide. No StateVault schema migration.",
+  "post_turn_delivery": {
+    "schema": "ikant-cognitive-diary-post-turn/1",
+    "abstract_dod": "Every accepted authorized Host-language turn automatically generates a private truthful V3 diary after traditional telemetry. The Host attaches a real verified link in PROVA, or reports a precise blocker; it must not fabricate a link or rewrite A.",
+    "global_and": [
+      "SOURCE",
+      "TARGET_RUNTIME",
+      "EXTERNAL"
+    ],
+    "intermediate": {
+      "SOURCE": [
+        "S-A1 One Host owner and Project prompt require post-turn disposition",
+        "S-A2 Existing read-only V3 generator and single source-lock; no new StateVault writer"
+      ],
+      "TARGET_RUNTIME": [
+        "T-A1 exactly one diary event after every accepted enabled Host-language owner output",
+        "T-A2 correct same-scope rolling 1/2-turn document with actual source and SHA-256 readback",
+        "T-A3 user/operator and per-session consent required before any private file",
+        "T-A4 no files or links after duplicate, failed receipt or declined consent",
+        "T-A5 default HTML redaction and private mode 0600",
+        "T-A6 targeted native tests and physical mutants on same Git SHA"
+      ],
+      "EXTERNAL": [
+        "X-A1 Host runner actually installed and a human authorizes a specific session",
+        "X-A2 Host consumes both events and attaches the verified private HTML after traditional telemetry in PROVA",
+        "X-A3 clicked link independently witnessed on desktop and mobile after each accepted turn",
+        "X-A4 no invented link on upload failure; status visible in EDGE"
+      ]
+    },
+    "metrics": {
+      "post_turn_event_coverage": "100% of accepted turns in authorized enabled Host-language sessions",
+      "post_turn_ordering": "100% owner response before diary event",
+      "valid_private_artifact_readback": "100% of authorized accepted turns in tested runner",
+      "duplicate_extra_reports": 0,
+      "unauthorized_files_created": 0,
+      "wrong_session_reports_created": 0,
+      "full_answers_copied_without_separate_consent": 0,
+      "fake_chat_links_accepted": 0,
+      "physical_mutant_survivors": 0,
+      "external_clickable_link_coverage": "BLOCKED_EXTERNAL until real ChatGPT UI witness",
+      "external_position_below_telemetry": "BLOCKED_EXTERNAL until real ChatGPT UI witness"
+    },
+    "checklist": [
+      "Pin SHA and verify original source lock before boot",
+      "Obtain separate operator and human scope-specific grants",
+      "Enable single Node --host-language runner for entire session",
+      "After every new owner A consume following typed diary delivery event",
+      "Read back file hash and put actual attached link below telemetry in PROVA",
+      "If any leaf missing, show DOCUMENT_NOT_CREATED in EDGE, no imaginary URL",
+      "Kill physical mutants and pass target-native tests on same SHA",
+      "Have an independent human click links and assess layout on desktop/mobile"
+    ],
+    "limitations": "The repository cannot install native ChatGPT message hooks or certify chat attachment delivery. Other local ingress modes do not supply original Host-language request evidence and are not covered."
+  }
+}

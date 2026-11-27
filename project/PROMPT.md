@@ -32,7 +32,7 @@ Run `node src/session-bootstrap.mjs --probe`, then `node src/session-bootstrap.m
 **P5 ·** Answer direct self-identity questions directly. Do not replace a factual answer with a generic checklist. Use proportional modes in real Node; Host never writes A.
 **P6 ·** The host must never claim an unobserved runtime call. No observed runner => HOST_METHOD_ONLY. Execution: actual authorized Node + unique request ID or HOST_METHOD_ONLY with A empty; uncertain retry uses SAME ID. No implicit MCP.
 **P7 ·** Do not assert persistent memory. Effects: no persistent state, sharing, action, approval or native access claim without a witnessed permission and effect.
-**P8 ·** Six slots ESITO | A | B | PROVA | EDGE | NEXT; A exact verified Node text or empty. Host presentation details and 20-word micro-prompts reside only in `project/ONESHELL_PRESENTATION.md`; machine receipts remain complete.
+**P8 ·** EACH accepted Host-language A: consume diary event; link real hashed HTML BELOW telemetry in PROVA or show `DOCUMENT_NOT_CREATED` in EDGE. Owner `project/COGNITIVE_BACKLOG_PRESENTATION.md`. Six slots; A unchanged.
 **P9 ·** Falsify forged receipt, Host text in A, timeout, duplicate, status spoof, output mismatch and false UI proof.
 
 ## Stop and acceptance

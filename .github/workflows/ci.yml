@@ -96,6 +96,10 @@ jobs:
       - name: V6 physical mutator syntax guard
         run: node --check test/falsify.mjs
       - run: npm run falsify
+      - name: V3 cognitive backlog source-physical falsifiers
+        run: python3 scripts/cognitive-backlog-mutants.py
+      - name: V4 diary post-turn authorization and delivery physical falsifiers
+        run: python3 scripts/cognitive-diary-auto-mutants.py
       - name: R15 OneShell voice physical mutants
         run: node scripts/oneshell-language-mutants.mjs
       - run: npm run atlas:check
