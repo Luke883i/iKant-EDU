@@ -4,10 +4,16 @@ import {readFileSync} from 'node:fs';
 import {fileURLToPath} from 'node:url';
 import {TOOLS,MCP_PROTOCOL_VERSION,runHttp} from '../src/server.mjs';
 const contract=JSON.parse(readFileSync(new URL('../contracts/mcp-r10-release-gate.json',import.meta.url),'utf8'));
+const FROZEN_MCP_TOOLS=Object.freeze(["ikant_turn","ikant_evidence","ikant_export","ikant_memory_view","ikant_forget_preview","ikant_schedule_preview","ikant_due","ikant_perceive","ikant_long_plan","ikant_replan_preview","ikant_status"]);
 const doc=readFileSync(new URL('../docs/MCP_R10_RELEASE_GATE.md',import.meta.url),'utf8');
 test('R10 only true current tool inventory is declared, not 17 Gold',()=>{
- assert.equal(TOOLS.length,11); assert.equal(new Set(TOOLS.map(t=>t.name)).size,11);
- assert.equal(contract.preserved.mcp_tools_declared,11);
+ const exposed=TOOLS.map(tool=>tool.name);
+ assert.equal(TOOLS.length,FROZEN_MCP_TOOLS.length);
+ assert.equal(new Set(exposed).size,FROZEN_MCP_TOOLS.length);
+ // Count equality alone misses a rename or substitution preserving cardinality.
+ assert.deepEqual([...exposed].sort(),[...FROZEN_MCP_TOOLS].sort());
+ assert.deepEqual([...contract.preserved.mcp_tool_names].sort(),[...FROZEN_MCP_TOOLS].sort());
+ assert.equal(contract.preserved.mcp_tools_declared,FROZEN_MCP_TOOLS.length);
  assert.equal(MCP_PROTOCOL_VERSION,contract.preserved.mcp_protocol_declared);
  assert.match(doc,/11 transport tools|11 tools/);
 });
@@ -33,4 +39,17 @@ test('R10 README entry exists, and declared owners are in-source',()=>{
  assert.match(doc,/`src\/core\.mjs#cognitiveTurn`/);
  assert.match(doc,/`src\/store\.mjs#StateVault`/);
  assert.match(doc,/W4 external UX/);
+});
+
+test('R10 live tools/list mirrors the frozen 11-tool inventory, not only its cardinality',async()=>{
+ const {createMcpRuntime}=await import('../src/server.mjs');
+ const r=createMcpRuntime({principal:'r10_inventory'});
+ try{
+   const reply=await r.handle({jsonrpc:'2.0',id:1,method:'tools/list'});
+   assert.deepEqual([...reply.result.tools.map(tool=>tool.name)].sort(),[...FROZEN_MCP_TOOLS].sort());
+   const forged=reply.result.tools.map(tool=>({...tool}));
+   forged[0].name='ikant_replaced_but_still_eleven';
+   assert.equal(forged.length,FROZEN_MCP_TOOLS.length);
+   assert.notDeepEqual([...forged.map(tool=>tool.name)].sort(),[...FROZEN_MCP_TOOLS].sort());
+ }finally{r.vault.close();}
 });

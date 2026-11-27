@@ -92,6 +92,7 @@
     "w4_external_study": "NOT_ATTESTED",
     "gold_not_mcp_tools": true,
     "mcp_tools_declared": 11,
+    "mcp_tool_names": ["ikant_turn","ikant_evidence","ikant_export","ikant_memory_view","ikant_forget_preview","ikant_schedule_preview","ikant_due","ikant_perceive","ikant_long_plan","ikant_replan_preview","ikant_status"],
     "mcp_resources_declared": 1,
     "mcp_protocol_declared": "2025-06-18",
     "initial_public_tools": []
