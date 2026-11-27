@@ -1072,7 +1072,7 @@ export function atlasText(){
       const pin=Object.values(ONTOLOGY.source_pin).find(x=>x.repo===r.repo)?.head;
       return `[${r.repo}/${r.path}](https://github.com/${r.repo}/blob/${pin}/${r.path}) (blob ${r.sha.slice(0,10)})`;
     }).join('; ');
-    return `### ${g.id}\n\n**${g.name}.** ${g.falsifier}\n\nConsumer: \`${g.consumer}\` · Oracle: \`${g.oracle}\` ([runtime test](test/e2e.test.mjs)) · Scope: \`${g.scope}\`\n\nGenealogy (not copied): ${refs}\n`;
+    return `### ${g.id}\n\n**${g.name}.** ${g.falsifier}\n\nConsumer: \`${g.consumer}\` · Oracle: \`${g.oracle}\` ([runtime test](../test/e2e.test.mjs)) · Scope: \`${g.scope}\`\n\nGenealogy (not copied): ${refs}\n`;
   }).join('\n');
   const mined=(ONTOLOGY.r9_mined_gold??[]).map(x=>{
     const links=x.origin.map(id=>{const ref=ONTOLOGY.source_references[id];
@@ -1083,7 +1083,15 @@ export function atlasText(){
   }).join('\n');
   return `<!-- ATLAS:START -->\n## Semantic Gold Atlas (generated from ontology.json)\n\nThe repository is the design/assurance map, not a database of personal conversations. Identity: **${ONTOLOGY.identity}**. First turn: **automatic EDU**. Phenomenology: **${ONTOLOGY.phenomenology}**.\n\n| # | Gold | Promise | Scope |\n|---:|---|---|---|\n${by}\n\n${ancestry}\n### R9 mined functional Gold (derived, not new owners)\n\n| Candidate | Capability | Claim ceiling | Legacy genealogy |\n|---|---|---|---|\n${mined}\n\nEach Gold has a source lineage and named runtime oracle. No direct source code is copied. A local test does not attest ChatGPT installation, remote OAuth, independent human value or phenomenal consciousness.\n<!-- ATLAS:END -->`;
 }
-export function atlasInReadme(readme){const begin='<!-- ATLAS:START -->',end='<!-- ATLAS:END -->';const a=readme.indexOf(begin),b=readme.indexOf(end);if(a<0||b<a)throw new Error('ATLAS_MARKERS_MISSING');return readme.slice(0,a)+atlasText()+readme.slice(b+end.length);}
+export function atlasInReference(document){
+  const begin='<!-- ATLAS:START -->',end='<!-- ATLAS:END -->';
+  const a=document.indexOf(begin),b=document.indexOf(end);
+  if(a<0||b<a||document.indexOf(begin,a+begin.length)>=0||document.indexOf(end,b+end.length)>=0)
+    throw new Error('ATLAS_MARKERS_MISSING_OR_DUPLICATED');
+  return document.slice(0,a)+atlasText()+document.slice(b+end.length);
+}
+// Compatibility name remains an alias, never an alternate location or generator.
+export const atlasInReadme=atlasInReference;
 
 // R11 read-only self-regulation: inline to retain the original host
 // transport source closure; no additional runtime import or writer.

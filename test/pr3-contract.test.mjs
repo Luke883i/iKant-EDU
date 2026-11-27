@@ -102,11 +102,13 @@ test('F1-F4 reticular contract has non-compensatory SOURCE, TARGET_RUNTIME and E
  assert.doesNotMatch(prompt,/19 \/ 18 px|logo 24[–-]30 px/);
 });
 
-test('F4 documentation: README and historical visual guide agree on vertical desktop/mobile',()=>{
+test('F4 documentation: visual owner and historical guide agree on vertical desktop/mobile',()=>{
  const root=new URL('../',import.meta.url);
  const readme=readFileSync(new URL('README.md',root),'utf8');
+ const visualOwner=readFileSync(new URL('project/ONESHELL_PRESENTATION.md',root),'utf8');
  const legacy=readFileSync(new URL('docs/PR3_SESSION_CHAT_LOCAL_VISUAL.md',root),'utf8');
- assert.match(readme,/single vertical full-width stack on desktop and mobile/);
+ assert.match(readme,/\[OneShell presentation\]\(project\/ONESHELL_PRESENTATION.md\)/);
+ assert.match(visualOwner,/one vertical, full-width stack/i);
  assert.match(legacy,/never A\/B parallel/);
 });
 

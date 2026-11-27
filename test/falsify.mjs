@@ -255,7 +255,7 @@ let results=[];try{
       [...readFileSync(join(root,selectedTest),'utf8').matchAll(/^test\('([^'\n]+)'/gm)].map(x=>x[1]);
     if(!expectedNames.some(n=>n.includes(oracle))){results.push({id,outcome:'INVALID_ORACLE_NOT_MATCHED',oracle});continue;}
     const folder=join(temp,id);
-    for(const dir of ['src','test','project','contracts','.github','scripts','assets','checks'])cpSync(join(root,dir),join(folder,dir),{recursive:true});
+    for(const dir of ['src','test','project','contracts','.github','scripts','assets','checks','docs'])cpSync(join(root,dir),join(folder,dir),{recursive:true});
     for(const file of ['ontology.json','README.md','package.json'])cpSync(join(root,file),join(folder,file));
     if(id.startsWith('vsc30_')){
       const oldCore=verifiedHistoricalVscCore();

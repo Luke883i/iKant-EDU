@@ -1,0 +1,574 @@
+{
+  "schema": "cora-ikant-mcp-release-roadmap-r10/1",
+  "target": "Luke883i/iKant-EDU",
+  "baseline_branch": "main",
+  "baseline_head": "26b3a86c35ab4bff5354811a6203de6290fadfab",
+  "baseline_tree": "87098d37f04a2ea26bfba88499cb3c42ecc55b15",
+  "provenance": {
+    "readme_source": "uploaded ikant-edu-readme-cora-prepr.zip",
+    "readme_upstream": "ab463b81066a5f3c348b3ca684b92e20630f5828",
+    "readme_status": "REBASED_TO_W4_LOCAL_CANDIDATE_NOT_MERGED",
+    "mcp_status": "LOCAL_STDIO_AND_LOOPBACK_HTTP_ONLY"
+  },
+  "abstract_dod": "Authorized users can invoke a deployed MCP endpoint for the same privacy-scoped accepted cognitive turns as session-chat with independently inspectable source, build, runtime and connection proof, failures fail closed, and distinct human benefit proof.",
+  "root": "GLOBAL_MCP_CONNECTED",
+  "gates": {
+    "GLOBAL_MCP_CONNECTED": [
+      "SOURCE",
+      "TARGET_RUNTIME",
+      "EXTERNAL_CONNECTION"
+    ],
+    "SOURCE": [
+      "S00",
+      "S01",
+      "S02",
+      "S03"
+    ],
+    "TARGET_RUNTIME": [
+      "R00",
+      "R01",
+      "R02",
+      "R03",
+      "R04",
+      "R05",
+      "R06",
+      "R07"
+    ],
+    "EXTERNAL_CONNECTION": [
+      "E00",
+      "E01"
+    ],
+    "W4_UX_COMPLETE": [
+      "E02"
+    ],
+    "W5_COGNITIVE_VALUE": [
+      "E03"
+    ]
+  },
+  "leaves": [
+    {
+      "id": "S00",
+      "kind": "SOURCE",
+      "owner": "GitHub reviewer",
+      "positive": "main/tree W4 merge authenticated and clean",
+      "negative": "wrong HEAD or tree rejected",
+      "depends_on": [],
+      "status": "NOT_RUN",
+      "evidence": null
+    },
+    {
+      "id": "S01",
+      "kind": "SOURCE",
+      "owner": "README owner",
+      "positive": "pre-PR absorbed, all owner anchors and links intact",
+      "negative": "stale pre-PR pin or missing Atlas marker fails",
+      "depends_on": [
+        "S00"
+      ],
+      "status": "NOT_RUN",
+      "evidence": null
+    },
+    {
+      "id": "S02",
+      "kind": "SOURCE",
+      "owner": "MCP owner",
+      "positive": "all 11 tools, resource, transports, capabilities and effects inventoried",
+      "negative": "missing tool or elevated permission fails",
+      "depends_on": [
+        "S00"
+      ],
+      "status": "NOT_RUN",
+      "evidence": null
+    },
+    {
+      "id": "S03",
+      "kind": "SOURCE",
+      "owner": "release owner",
+      "positive": "source-to-runtime-to-deploy gates and rollback documented",
+      "negative": "URL or SBOM promoted to app approval rejected",
+      "depends_on": [
+        "S01",
+        "S02"
+      ],
+      "status": "NOT_RUN",
+      "evidence": null
+    },
+    {
+      "id": "R00",
+      "kind": "TARGET_RUNTIME",
+      "owner": "target CI",
+      "positive": "README Atlas + native tests on exact candidate tree",
+      "negative": "readme relocation weakens historical oracles",
+      "depends_on": [
+        "S01"
+      ],
+      "status": "NOT_RUN",
+      "evidence": null
+    },
+    {
+      "id": "R01",
+      "kind": "TARGET_RUNTIME",
+      "owner": "MCP owner",
+      "positive": "session-chat/MCP shared behavioral oracle with identity and requestId",
+      "negative": "missing id, double commit, memory leak or fake A rejected",
+      "depends_on": [
+        "R00"
+      ],
+      "status": "NOT_RUN",
+      "evidence": null
+    },
+    {
+      "id": "R02",
+      "kind": "TARGET_RUNTIME",
+      "owner": "protocol owner",
+      "positive": "official SDK tests for supported 2025 and selected 2026 protocol",
+      "negative": "advertise unsupported version, forged handshake or wrong headers rejected",
+      "depends_on": [
+        "R01"
+      ],
+      "status": "NOT_RUN",
+      "evidence": null
+    },
+    {
+      "id": "R03",
+      "kind": "TARGET_RUNTIME",
+      "owner": "security owner",
+      "positive": "auth/OAuth per-user tenancy, transport Origin/Host and bounded payload",
+      "negative": "foreign principal token or unauthorized private tool denied",
+      "depends_on": [
+        "R02"
+      ],
+      "status": "NOT_RUN",
+      "evidence": null
+    },
+    {
+      "id": "R04",
+      "kind": "TARGET_RUNTIME",
+      "owner": "devex owner",
+      "positive": "new developer cold-start benchmark and recorded errors",
+      "negative": "missing env or unclear source routes cannot silently succeed",
+      "depends_on": [
+        "R00"
+      ],
+      "status": "NOT_RUN",
+      "evidence": null
+    },
+    {
+      "id": "R05",
+      "kind": "TARGET_RUNTIME",
+      "owner": "supply chain owner",
+      "positive": "SBOM pinned lockfile + image digest + CI attestation valid",
+      "negative": "self-generated hash treated as signer or deployed artifact rejected",
+      "depends_on": [
+        "R03"
+      ],
+      "status": "NOT_RUN",
+      "evidence": null
+    },
+    {
+      "id": "R06",
+      "kind": "TARGET_RUNTIME",
+      "owner": "release engineer",
+      "positive": "staging Render readiness, bounded health, secrets and single-instance state policy",
+      "negative": "0.0.0.0 without perimeter, ephemeral SQLite sold as durable rejected",
+      "depends_on": [
+        "R03",
+        "R05"
+      ],
+      "status": "NOT_RUN",
+      "evidence": null
+    },
+    {
+      "id": "R07",
+      "kind": "TARGET_RUNTIME",
+      "owner": "end-to-end test",
+      "positive": "live authenticated MCP calls, retry, tenant crossover and source/receipt readback",
+      "negative": "wrong service digest, missing consent or untrusted answer denied",
+      "depends_on": [
+        "R06"
+      ],
+      "status": "NOT_RUN",
+      "evidence": null
+    },
+    {
+      "id": "E00",
+      "kind": "EXTERNAL",
+      "owner": "workspace admin",
+      "positive": "real ChatGPT plugin connected with tool discovery and two-turn evidence",
+      "negative": "ChatGPT instruction alone or URL alone falsely claims connected",
+      "depends_on": [
+        "R07"
+      ],
+      "status": "BLOCKED_EXTERNAL",
+      "evidence": null
+    },
+    {
+      "id": "E01",
+      "kind": "EXTERNAL",
+      "owner": "operator + independent reviewer",
+      "positive": "human review, privacy/security signoff and rollback drill",
+      "negative": "unsigned SBOM or unapproved publish fails",
+      "depends_on": [
+        "E00"
+      ],
+      "status": "BLOCKED_EXTERNAL",
+      "evidence": null
+    },
+    {
+      "id": "E02",
+      "kind": "EXTERNAL",
+      "owner": "human UX owner",
+      "positive": "W4 screen reader + 24-person preregistered comprehension gate",
+      "negative": "browser screenshot alone falsely closes W4",
+      "depends_on": [],
+      "status": "BLOCKED_EXTERNAL",
+      "evidence": null
+    },
+    {
+      "id": "E03",
+      "kind": "EXTERNAL",
+      "owner": "cognitive evaluation owner",
+      "positive": "V6 same real LLM blinded holdout after stable contract",
+      "negative": "synthetic test promoted to cognitive superiority",
+      "depends_on": [
+        "R07"
+      ],
+      "status": "BLOCKED_EXTERNAL",
+      "evidence": null
+    }
+  ],
+  "ontology_nodes": [
+    {
+      "id": "U",
+      "name": "human",
+      "layer": "external"
+    },
+    {
+      "id": "H",
+      "name": "ChatGPT Host and workspace",
+      "layer": "external"
+    },
+    {
+      "id": "P",
+      "name": "project/PROMPT.md",
+      "layer": "source"
+    },
+    {
+      "id": "X",
+      "name": "Remote MCP plugin",
+      "layer": "external"
+    },
+    {
+      "id": "N",
+      "name": "Render / ingress",
+      "layer": "external"
+    },
+    {
+      "id": "T",
+      "name": "src/server.mjs HTTP/stdio",
+      "layer": "target"
+    },
+    {
+      "id": "L",
+      "name": "tools/list and tools/call",
+      "layer": "target"
+    },
+    {
+      "id": "A",
+      "name": "authentication/principal policy",
+      "layer": "target"
+    },
+    {
+      "id": "S",
+      "name": "src/session-chat.mjs",
+      "layer": "target"
+    },
+    {
+      "id": "C",
+      "name": "src/core.mjs#cognitiveTurn",
+      "layer": "target"
+    },
+    {
+      "id": "F",
+      "name": "src/faculties.mjs",
+      "layer": "target"
+    },
+    {
+      "id": "V",
+      "name": "src/store.mjs#StateVault",
+      "layer": "target"
+    },
+    {
+      "id": "R",
+      "name": "src/core.mjs#verifyLocalTurnReceipt",
+      "layer": "target"
+    },
+    {
+      "id": "M",
+      "name": "src/oneshell.mjs",
+      "layer": "target"
+    },
+    {
+      "id": "W",
+      "name": "src/oneshell-visual.mjs",
+      "layer": "target"
+    },
+    {
+      "id": "G",
+      "name": "src/openai-responses.mjs",
+      "layer": "target"
+    },
+    {
+      "id": "D",
+      "name": "README/docs/ontology",
+      "layer": "source"
+    },
+    {
+      "id": "CI",
+      "name": "native tests / GitHub CI",
+      "layer": "target"
+    },
+    {
+      "id": "SB",
+      "name": "SBOM and attestation",
+      "layer": "source"
+    },
+    {
+      "id": "Q",
+      "name": "workspace plugin test / review",
+      "layer": "external"
+    },
+    {
+      "id": "B",
+      "name": "Render live endpoint / health",
+      "layer": "external"
+    },
+    {
+      "id": "E",
+      "name": "independent external UX/V6 evaluation",
+      "layer": "external"
+    },
+    {
+      "id": "K",
+      "name": "Git HEAD/tree/blob",
+      "layer": "source"
+    }
+  ],
+  "ontology_edges": [
+    {
+      "source": "U",
+      "target": "H",
+      "type": "requests"
+    },
+    {
+      "source": "P",
+      "target": "H",
+      "type": "guides_no_authority"
+    },
+    {
+      "source": "H",
+      "target": "X",
+      "type": "invokes_if_installed"
+    },
+    {
+      "source": "X",
+      "target": "N",
+      "type": "HTTPS_or_tunnel"
+    },
+    {
+      "source": "N",
+      "target": "T",
+      "type": "forwards_authenticated"
+    },
+    {
+      "source": "T",
+      "target": "A",
+      "type": "authenticates"
+    },
+    {
+      "source": "A",
+      "target": "L",
+      "type": "authorizes"
+    },
+    {
+      "source": "L",
+      "target": "C",
+      "type": "invokes"
+    },
+    {
+      "source": "S",
+      "target": "C",
+      "type": "invokes"
+    },
+    {
+      "source": "C",
+      "target": "F",
+      "type": "computes"
+    },
+    {
+      "source": "C",
+      "target": "V",
+      "type": "updates_one_writer"
+    },
+    {
+      "source": "C",
+      "target": "G",
+      "type": "drafts_with_opt_in"
+    },
+    {
+      "source": "C",
+      "target": "R",
+      "type": "emits_self_receipt"
+    },
+    {
+      "source": "R",
+      "target": "M",
+      "type": "guards_A"
+    },
+    {
+      "source": "M",
+      "target": "W",
+      "type": "projects"
+    },
+    {
+      "source": "T",
+      "target": "M",
+      "type": "prepost_commit"
+    },
+    {
+      "source": "S",
+      "target": "M",
+      "type": "prepost_commit"
+    },
+    {
+      "source": "D",
+      "target": "P",
+      "type": "explains"
+    },
+    {
+      "source": "K",
+      "target": "CI",
+      "type": "pins"
+    },
+    {
+      "source": "CI",
+      "target": "SB",
+      "type": "provides_test_inputs"
+    },
+    {
+      "source": "K",
+      "target": "SB",
+      "type": "material_subject"
+    },
+    {
+      "source": "SB",
+      "target": "B",
+      "type": "subject_must_match"
+    },
+    {
+      "source": "B",
+      "target": "Q",
+      "type": "exposed_if_authorized"
+    },
+    {
+      "source": "Q",
+      "target": "X",
+      "type": "discovers"
+    },
+    {
+      "source": "Q",
+      "target": "E",
+      "type": "enables_observation"
+    },
+    {
+      "source": "U",
+      "target": "E",
+      "type": "judges"
+    },
+    {
+      "source": "K",
+      "target": "D",
+      "type": "versions"
+    }
+  ],
+  "minimal_roadmap": [
+    {
+      "wave": "M0",
+      "name": "Source/README and release graph",
+      "owner": "repository",
+      "slice": "PR22",
+      "accept": [
+        "S00",
+        "S01",
+        "S02",
+        "S03",
+        "R00",
+        "R04"
+      ],
+      "status": "IN_PROGRESS"
+    },
+    {
+      "wave": "M1",
+      "name": "Session/MCP semantic parity + idempotency",
+      "owner": "core+transport",
+      "slice": "one reversible PR",
+      "accept": [
+        "R01"
+      ],
+      "status": "NOT_STARTED"
+    },
+    {
+      "wave": "M2",
+      "name": "Conformant secure remote MCP",
+      "owner": "transport+security",
+      "slice": "one narrow PR or split on security blocker",
+      "accept": [
+        "R02",
+        "R03"
+      ],
+      "status": "NOT_STARTED"
+    },
+    {
+      "wave": "M3",
+      "name": "SBOM, signed build, Render staging adapter",
+      "owner": "release",
+      "slice": "one gated PR",
+      "accept": [
+        "R05",
+        "R06"
+      ],
+      "status": "NOT_STARTED"
+    },
+    {
+      "wave": "M4",
+      "name": "Live remote and ChatGPT workspace validation",
+      "owner": "operator+admin",
+      "slice": "external deployment gate not PR authority",
+      "accept": [
+        "R07",
+        "E00",
+        "E01"
+      ],
+      "status": "BLOCKED_EXTERNAL"
+    }
+  ],
+  "alternative_first_connection": "Secure MCP Tunnel in a private development workspace MAY remove public Render as an early pilot dependency, but does not remove real client, authorization, protocol, and owner proofs.",
+  "w5_optimal_time": "Freeze a same-provider cognitive smoke corpus after M1, run cheap sentinel tests at M2/M3, perform blinded real-LLM V6 comparison after stable secure M4 staging. Report W4 UX gap separately.",
+  "release_benchmarks": {
+    "developer_cold_start": "independent 2 developers; time-to-first verified local A; target <=15 min median, 0 unauthorised claims; external benchmark NOT_RUN",
+    "maintenance_change": "3 isolated changes (tool metadata, server auth refusal, README anchor): count modified owners/LOC/test blast radius; target <=2 owner files per change, 0 unpinned source; needs real measurement",
+    "protocol_interop": "official SDK against stdio + remote, negotiation and malformed/failure matrices; target all required cases and zero survivors",
+    "sbom_provenance": "100 percent runtime dependencies in pinned CycloneDX inventory; attested build subject SHA equals live artifact; external evidence required",
+    "availability": "after staging measure 50 short requests and 5 controlled restarts, no misattributed answer/tenant and no duplicate commit; threshold 0 critical; NOT_RUN",
+    "complexity_budget": "no new cognitive writer or canonical turn schema; measured LOC/branches/dependencies + test cost, prefer NO_CHANGE when not reduced"
+  },
+  "explicit_nonclaims": [
+    "not remote deployed",
+    "not connected to ChatGPT",
+    "not OAuth-certified",
+    "not portable SBOM signature",
+    "not human UX proven",
+    "not V6 cognitive advantage"
+  ],
+  "rollback": "stop PR at any failed AND leaf; preserve W4 main; for deployed candidate pin previous image digest and invalidate tokens, then verify old endpoint/tenant state under operator approval"
+}
