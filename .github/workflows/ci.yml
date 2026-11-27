@@ -103,6 +103,14 @@ jobs:
       - name: R15 OneShell voice physical mutants
         run: node scripts/oneshell-language-mutants.mjs
       - run: npm run atlas:check
+      # R10 target-native source gates must accompany documentation migration.
+      # Finite physical mutations run in isolated temp trees; no CI write-back.
+      - name: R10 MCP release source audit
+        run: node scripts/mcp-release-audit.mjs --check
+      - name: R10 README and Atlas physical falsifiers
+        run: python3 scripts/readme-reticular-mutants.py
+      - name: R10 MCP release physical falsifiers
+        run: python3 scripts/mcp-release-mutants.py
   native-failure-witness:
     needs: test
     if: ${{ always() && needs.test.outputs.first_failure != '' }}

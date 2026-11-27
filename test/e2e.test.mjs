@@ -10,7 +10,7 @@ import {
   ONTOLOGY,GOLD_IDS,initialState,validateState,understandIntent,appraiseInteraction,relationalStyle,
   cognitiveTurn,addEvidence,recordMemory,forgetMemory,addSchedule,dueTasks,retrieveGraph,decomposeIntent,
   semanticConcepts,semanticSimilarity,inferSocialContext,proposeLongHorizon,initialProcedural,updateProcedural,proceduralCaution,perceiveMedia,
-  evaluateCausalLesion,integrateCognitiveFrame,validateCognitiveIntegration,labCausalComparison,goldReality,atlasText,atlasInReadme,assessFreshness,verifyLocalTurnReceipt,CONSTITUTION_SHA256
+  evaluateCausalLesion,integrateCognitiveFrame,validateCognitiveIntegration,labCausalComparison,goldReality,atlasText,atlasInReference,assessFreshness,verifyLocalTurnReceipt,CONSTITUTION_SHA256
 } from '../src/core.mjs';
 import { StateVault } from '../src/store.mjs';
 import { MCP_PROTOCOL_VERSION,TOOLS,createMcpRuntime,runHttp,injectedProviderFromEnvironment } from '../src/server.mjs';
@@ -340,11 +340,13 @@ test('PROVIDER security: no model fallback attested, insecure endpoint rejected'
   assert.throws(()=>injectedProviderFromEnvironment({IKANT_LLM_ENDPOINT:'http://danger.com/v1',IKANT_LLM_TOKEN:'x',IKANT_LLM_MODEL:'model'}),/TLS/);
   assert.throws(()=>injectedProviderFromEnvironment({IKANT_LLM_ENDPOINT:'https://example.org'}),/INCOMPLETE/);
 });
-test('ATLAS: generated GitHub semantic graph matches 17 Gold and repository README',()=>{
-  const readme=readFileSync(new URL('../README.md',import.meta.url),'utf8');
-  assert.equal(atlasInReadme(readme),readme);
+test('ATLAS: generated GitHub semantic graph matches 17 Gold and reference owner',()=>{
+  const atlas=readFileSync(new URL('../docs/REFERENCE_GOLD_ATLAS.md',import.meta.url),'utf8');
+  assert.equal(atlasInReference(atlas),atlas);
   assert.equal((atlasText().match(/\| \[\`(?:g_|x_)/g)??[]).length,17);
   assert.equal(new Set(ONTOLOGY.gold.map(g=>g.id)).size,17);
+  const readme=readFileSync(new URL('../README.md',import.meta.url),'utf8');
+  assert.doesNotMatch(readme,/ATLAS:START|Semantic Gold Atlas \(generated/);
 });
 test('ARCHITECTURE: single ontology, one transactional writer, no independent graph backend',()=>{
   assert.equal(ONTOLOGY.identity,'iKant');assert.equal(ONTOLOGY.source_code_copied,false);
@@ -1411,7 +1413,8 @@ test('HARDEN PROJECT algorithm: one canonical prompt, backward DoD and no fabric
   assert.match(prompt,/Never request `I ACCEPT`/);
   assert.match(prompt,/conceptual.*not a claim|natural-language algorithm/i);
   assert.match(readme,/\[ChatGPT Project instructions\]\(project\/PROMPT.md\)/);
-  assert.match(readme,/no `PROMPT.txt` duplicate/);
+  const docIndex=readFileSync(new URL('../docs/INDEX.md',import.meta.url),'utf8');
+  assert.match(docIndex,/no `PROMPT.txt` duplicate/);
 });
 
 test('HARDEN GOLD integration: 17 Gold share bounded transport schema and do not promote native evidence',async()=>{
@@ -1505,7 +1508,7 @@ test('ONESHELL Project contract: prompt describes Host-only vs MCP runtime and s
     assert.ok(prompt.includes(phrase),phrase);
   assert.match(prompt,/without an observed MCP call/i);
   assert.match(prompt,/user-pasted JSON.*NOT tool evidence/i);
-  assert.match(readme,/OneShell in ChatGPT/);
+  assert.match(readme,/\[OneShell presentation\]\(project\/ONESHELL_PRESENTATION.md\)/);
   assert.equal(GOLD_IDS.length,17);
 });
 
@@ -1760,13 +1763,13 @@ test('ENGINEERING MUTATIONS: physical source guard, forecast and revision mutant
 });
 
 test('ENGINEERING CONTRACT: backward AND leaves are documented without new owner or writer',()=>{
- const readme=readFileSync(new URL('../README.md',import.meta.url),'utf8');
+ const selfDoc=readFileSync(new URL('../docs/SELF_MODEL_ASSURANCE.md',import.meta.url),'utf8');
  for(const id of ['ENG-SRC-01','ENG-SRC-02','ENG-SRC-03','ENG-RUN-01','ENG-RUN-02',
-   'ENG-RUN-03','ENG-RUN-04','ENG-RUN-05','ENG-RUN-06','ENG-EXT-01'])assert.ok(readme.includes(id),id);
- assert.match(readme,/S3 ROOT = AND/i);
- assert.match(readme,/one core.*one writer/i);
- assert.match(readme,/No new files, tools, owners or writers/i);
- assert.match(readme,/external reviewer[\s\S]{0,85}not automated/i);
+   'ENG-RUN-03','ENG-RUN-04','ENG-RUN-05','ENG-RUN-06','ENG-EXT-01'])assert.ok(selfDoc.includes(id),id);
+ assert.match(selfDoc,/S3 ROOT = AND/i);
+ assert.match(selfDoc,/one core.*one writer/i);
+ assert.match(selfDoc,/No new files, tools, owners or writers/i);
+ assert.match(selfDoc,/external reviewer[\s\S]{0,85}not automated/i);
 });
 
 // Reflective reasoning regressions: these test the original real consumer,

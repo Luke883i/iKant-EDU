@@ -1,0 +1,76 @@
+#!/usr/bin/env python3
+"""Isolated physical mutants of the new README/Atlas/reference contracts.
+An expected oracle must pass on the baseline AND fail on the seeded mutation.
+A red baseline is a BROKEN_ORACLE, never a killed mutant.
+"""
+from pathlib import Path
+import hashlib,json,shutil,subprocess,tempfile,sys
+ROOT=Path(__file__).resolve().parents[1]
+CASES=[
+ ('atlas_start_deleted','docs/REFERENCE_GOLD_ATLAS.md','<!-- ATLAS:START -->','','S1 Gold atlas'),
+ ('atlas_end_deleted','docs/REFERENCE_GOLD_ATLAS.md','<!-- ATLAS:END -->','','S1 Gold atlas'),
+ ('atlas_start_duplicated','docs/REFERENCE_GOLD_ATLAS.md','<!-- ATLAS:START -->','<!-- ATLAS:START --><!-- ATLAS:START -->','S1 Gold atlas'),
+ ('atlas_stale_17th','docs/REFERENCE_GOLD_ATLAS.md','| 17 | [`x_value_levels`]','| 17 | [`x_other_gold`]','S1 Gold atlas'),
+ ('gold_ontology_removed','ontology.json','"id": "x_value_levels"','"id": "x_missing_gold"','S1 Gold atlas'),
+ ('root_atlas_reintroduced','README.md','# iKant-EDU','# iKant-EDU\n<!-- ATLAS:START -->','S2 root owns'),
+ ('root_pr_topheading','README.md','## How a turn is governed','## PR999 — latest candidate\n\n## How a turn is governed','S2 root owns'),
+ ('root_product_missing','README.md','**Product**','**Artifact**','S2 root owns'),
+ ('root_says_neural_clear','README.md','internal representations opaque','internal representations transparent','S2 trust boundary'),
+ ('native_hook_promoted','README.md','**not** automatically connected to ChatGPT','**is** automatically connected to ChatGPT','S2 trust boundary'),
+ ('node_requirement_erased','README.md','Node.js 22.13+','Node.js required','S2 trust boundary'),
+ ('project_source_erased','README.md','Project Source','Project Reference','S2 trust boundary'),
+ ('broken_readme_link','README.md','[bidirectional Host-language bridge](docs/EDU_HOST_LANGUAGE_BRIDGE.md)','[bidirectional Host-language bridge](docs/NOT_A_REAL_FILE.md)','S3 navigable'),
+ ('broken_index_link','docs/INDEX.md','../project/PROMPT.md','../project/NO_PROMPT.md','S3 navigable'),
+ ('v5_ledger_link_removed','docs/INDEX.md','[V5 reviewed-30 evidence ledger](../checks/v5-reviewed-30.json)','[V5 reviewed-30 evidence ledger](../checks/MISSING_LEDGER.json)','S3 navigable'),
+ ('contract_s3_leaf_removed','docs/SELF_MODEL_ASSURANCE.md','ENG-EXT-01','ENG-EXT-DELETED','S3 reference semantics'),
+ ('contract_external_weakened','docs/SELF_MODEL_ASSURANCE.md','external reviewer, deployment and release are not automated','external reviewer, deployment and release are automated','S3 reference semantics'),
+ ('reticular_dod_closure_spoof','contracts/readme-reticular-dod.json','NOT_CLOSED_BECAUSE_FULL_REPO_AND_EXTERNAL_WITNESS_MISSING','PASS_GLOBAL','DOD reticular'),
+ ('core_atlas_marker_guard_disabled','src/core.mjs',"||document.indexOf(begin,a+begin.length)>=0",'','S1 atlas marker mutation'),
+]
+
+def mutate(path,needle,replacement):
+ original=path.read_text()
+ if original.count(needle)!=1:
+  raise ValueError(f'MUTATION_ANCHOR_NOT_UNIQUE {path} {needle!r}={original.count(needle)}')
+ path.write_text(original.replace(needle,replacement))
+
+def run(folder,pattern):
+ p=subprocess.run(['node','--test','--test-name-pattern',pattern,'test/readme-reticular.test.mjs'],cwd=folder,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True,timeout=20)
+ # For the named test only: unmatched test is a SKIP; do not count false green.
+ appeared=any(line.startswith('ok ') and pattern.lower() in line.lower() or line.startswith('not ok ') and pattern.lower() in line.lower() for line in p.stdout.splitlines())
+ failed=any(line.startswith('not ok ') and pattern.lower() in line.lower() for line in p.stdout.splitlines())
+ return {'code':p.returncode,'appeared':appeared,'failed':failed,'tail':p.stdout[-900:]}
+
+with tempfile.TemporaryDirectory(prefix='ikant-mutants-') as tmp:
+ baseline=run(ROOT,'S1 Gold atlas')
+ if baseline['code']!=0 or not baseline['appeared']:
+  raise SystemExit('BROKEN_BASELINE:'+json.dumps(baseline))
+ outcomes=[]
+ for mutant,target,needle,replacement,oracle in CASES:
+  with tempfile.TemporaryDirectory(prefix='ikant-mut-') as run_dir:
+   spot=Path(run_dir)
+   for name in ['README.md','ontology.json','package.json']:
+    shutil.copy2(ROOT/name,spot/name)
+   for d in ['src','docs','contracts','test']:
+    shutil.copytree(ROOT/d,spot/d)
+   base=run(spot,oracle)
+   if base['code']!=0 or not base['appeared']:
+    outcomes.append({'mutant':mutant,'oracle':oracle,'outcome':'BROKEN_BASELINE','baseline':base});continue
+   try:mutate(spot/target,needle,replacement)
+   except Exception as ex:
+    outcomes.append({'mutant':mutant,'oracle':oracle,'outcome':'INVALID_MUTATION','reason':str(ex)});continue
+   after=run(spot,oracle)
+   status='KILLED' if after['code']!=0 and after['failed'] else 'SURVIVED'
+   outcomes.append({'mutant':mutant,'oracle':oracle,'outcome':status,'baseline_exit':base['code'],
+                    'mutated_exit':after['code'],'target':target,
+                    'failure_excerpt':after['tail'][-350:] if status!='KILLED' else None})
+ report={'schema':'ikant-readme-physical-mutants/1','source_head':'SOURCE_TREE_PINNED_BY_CANDIDATE_CI',
+  'mode':'TARGET_NATIVE_PHYSICAL_SOURCE_MUTATIONS','baseline_test':'PASS','total':len(outcomes),
+  'killed':sum(z['outcome']=='KILLED' for z in outcomes),'survived':sum(z['outcome']=='SURVIVED' for z in outcomes),
+  'invalid':sum(z['outcome']!='KILLED' and z['outcome']!='SURVIVED' for z in outcomes),
+  'results':outcomes}
+ print('RESULTS_JSON='+json.dumps(report,ensure_ascii=False))
+ print(json.dumps({k:v for k,v in report.items() if k!='results'},ensure_ascii=False,indent=2))
+ for row in outcomes:
+  if row['outcome']!='KILLED':print(row, file=sys.stderr)
+ if report['killed']!=len(CASES):sys.exit(1)
