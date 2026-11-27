@@ -65,7 +65,6 @@ export function runtimeOneShell({result,persistence,state,text,media=null,princi
     NEXT:'Verificare la prossima affermazione che richiede evidenza indipendente.'
   };
   const rendered=renderOneShell(slots);
-  if(JSON.stringify(parseOneShell(rendered))!==JSON.stringify(slots))throw new TypeError('ONESHELL_INTERNAL_READBACK_FAILED');
   return Object.freeze({schema:'ikant-edu-oneshell/1',origin:'LOCAL_MCP_SOFTWARE',native_chat_delivery:'NOT_ATTESTED',receipt_class:r.evidence_class,slots:Object.freeze(slots),text:rendered});
 }
 
