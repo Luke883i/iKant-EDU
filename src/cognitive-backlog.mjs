@@ -11,9 +11,9 @@ const gitBlob=b=>createHash('sha1').update('blob '+b.length+'\0').update(b).dige
 const HEX=/^[0-9a-f]{64}$/;
 const HEAD=/^[0-9a-f]{40}$/;
 const TRACE=['integration_sha256','reflection_sha256','central_coherence_sha256','self_regulation_sha256','feedback_binding_sha256','response_observation_sha256','state_sha256'];
-// These precise source coordinates were checked against the user's authentic
-// b267 source ZIP. Fail closed if any owner changes, rather than retaining
-// a plausible-looking but obsolete code link or inventing an execution trace.
+// Source blobs are pinned; descriptive line numbers are resolved from the exact
+// verified bytes, never independently read from a mutable checkout afterward.
+// This is a local source consistency guard, not external code approval.
 const CODE_PINS=Object.freeze({
  'src/core.mjs':'f9335338ec9acf1223f7709b6e252771e4cd7302',
  'src/faculties.mjs':'053ae91ff40a344292fa84f72ff174b7ccf40da6',
@@ -21,22 +21,48 @@ const CODE_PINS=Object.freeze({
  'src/store.mjs':'2618db5f33bdbb2b53dd01144b07470a437e7bde',
  'src/oneshell.mjs':'af29827bf926b00a22f10e97d42f346b30ad60d7'
 });
-const codeLocation={
- concetti:'src/faculties.mjs:106 semanticConcepts → src/core.mjs:289 integrateCognitiveFrame',
- riesame:'src/faculties.mjs:51 deriveReflectiveFrame → src/faculties.mjs:89 observeReflectiveAnswer',
- criteri:'src/core.mjs:525 evaluateCentralCoherence → src/core.mjs:1130 deriveSelfRegulation',
- riscontri:'src/core.mjs:750 cognitiveTurn → src/faculties.mjs:89 observeReflectiveAnswer',
- stato:'src/store.mjs:24 StateVault → src/store.mjs:81 commit',
- voce:'src/core.mjs:750 cognitiveTurn → src/core.mjs:886 verifyLocalTurnReceipt'
-};
+const SOURCE_LINKS=Object.freeze({
+ concetti:[['src/faculties.mjs','semanticConcepts'],['src/core.mjs','integrateCognitiveFrame']],
+ riesame:[['src/faculties.mjs','deriveReflectiveFrame'],['src/faculties.mjs','observeReflectiveAnswer']],
+ criteri:[['src/core.mjs','evaluateCentralCoherence'],['src/core.mjs','deriveSelfRegulation']],
+ riscontri:[['src/core.mjs','cognitiveTurn'],['src/faculties.mjs','observeReflectiveAnswer']],
+ stato:[['src/store.mjs','StateVault'],['src/store.mjs','commit']],
+ voce:[['src/core.mjs','cognitiveTurn'],['src/core.mjs','verifyLocalTurnReceipt']]
+});
+
 const fail=x=>{throw new Error('COGNITIVE_BACKLOG_'+x)};
-function qualifySources(root){
+function qualifySources(){
+ const bytesByPath=new Map();
  for(const [name,pin] of Object.entries(CODE_PINS)){
   const bytes=readFileSync(join(dirname(fileURLToPath(import.meta.url)),'..',name));
   if(gitBlob(bytes)!==pin)fail('SOURCE_COORDINATE_DRIFT:'+name);
+  bytesByPath.set(name,bytes);
  }
- return Object.freeze({kind:'LOCAL_SOURCE_BLOBS_PINNED_NOT_GITHUB_SIGNATURE',paths:Object.keys(CODE_PINS).length});
+ return {identity:Object.freeze({kind:'LOCAL_SOURCE_BLOBS_PINNED_NOT_GITHUB_SIGNATURE',paths:Object.keys(CODE_PINS).length}),bytesByPath};
 }
+let cachedCodeLocations=null; // only reused after fresh pin verification on each call
+function resolveCodeLocations(bytesByPath){
+ if(cachedCodeLocations!==null)return cachedCodeLocations;
+ const byPath=new Map(),anchor=(path,symbol)=>{
+  if(!bytesByPath.has(path))fail('SOURCE_UNPINNED_REFERENCE:'+path);
+  if(!byPath.has(path)){
+   const declarations=new Map();
+   const lines=bytesByPath.get(path).toString('utf8').split('\n');
+   lines.forEach((line,i)=>{
+    const m=/^export\s+(?:async\s+)?(?:function|class)\s+([A-Za-z_]\w*)\b/.exec(line) ||
+      (path==='src/store.mjs'?/^  (commit)\s*\(/.exec(line):null);
+    if(m)declarations.set(m[1],[...(declarations.get(m[1])??[]),i+1]);
+   });
+   byPath.set(path,declarations);
+  }
+  const matches=byPath.get(path).get(symbol)??[];
+  if(matches.length!==1)fail('SOURCE_ANCHOR_AMBIGUOUS:'+path+':'+symbol);
+  return path+':'+matches[0]+' '+symbol;
+ };
+ return cachedCodeLocations=Object.freeze(Object.fromEntries(Object.entries(SOURCE_LINKS).map(([name,links])=>
+   [name,links.map(([path,symbol])=>anchor(path,symbol)).join(' → ')])));
+}
+
 function validateOne(document,head){
  const x=document?.owner_output,h=document?.host_language_request,r=x?.owner_receipt,v=x?.visual,o=x?.oneshell;
  if(!x||!h||!r||!o||!v||x.schema!=='ikant-edu-session-host-ingress/1'||
@@ -76,7 +102,7 @@ function validateOne(document,head){
    raw_evidence_sha256:sha(Buffer.from(JSON.stringify(document)))};
 }
 const difference=(t,p,fields)=>!p?'Nessun turno precedente':fields.filter(k=>t.trace_hashes[k]!==p.trace_hashes[k]).length+' / '+fields.length+' impronte diverse rispetto al turno precedente';
-function asIs(t,p){
+function asIs(t,p,codeLocation){
  const d=t.contributions,has=c=>d.includes(c),prefix=x=>x.slice(0,12)+'…';
  const changed=k=>p?t.trace_hashes[k]!==p.trace_hashes[k]:null;
  const delta=k=>!p?'senza confronto precedente':changed(k)?'diversa dal turno precedente':'uguale al turno precedente';
@@ -134,7 +160,8 @@ function makeIssues(t,p){
 export function buildCognitiveBacklog({evidence,expectedHead,includeAnswers=false}={}){
  if(!Array.isArray(evidence)||evidence.length<1||evidence.length>2||!HEAD.test(expectedHead??'')||
   typeof includeAnswers!=='boolean')fail('INPUT_BOUNDS');
- const source=qualifySources();
+ const verified=qualifySources(),source=verified.identity;
+ const codeLocation=resolveCodeLocations(verified.bytesByPath);
  const turns=evidence.map(doc=>validateOne(doc,expectedHead));
  if(new Set(turns.map(t=>t.request_id)).size!==turns.length||
   turns.some((t,i)=>i>0&&(t.scope!==turns[0].scope||t.seq!==turns[i-1].seq+1)))
@@ -146,7 +173,7 @@ export function buildCognitiveBacklog({evidence,expectedHead,includeAnswers=fals
   archive_sha256:sample.zip_sha256??'NOT_ATTESTED'};
  const view=turns.map((t,i)=>{
   const prev=turns[i-1]??null;
-  const result={...t,as_is:asIs(t,prev),issues:makeIssues(t,prev)};
+  const result={...t,as_is:asIs(t,prev,codeLocation),issues:makeIssues(t,prev)};
   if(!includeAnswers)delete result.answer;
   return result;
  });
