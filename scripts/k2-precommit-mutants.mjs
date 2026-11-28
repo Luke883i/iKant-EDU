@@ -18,7 +18,8 @@ const mutations=[
  ['circular_outcome',"if(f.basisFamilies.includes('sha256:'+observedFingerprint)||\n   f.basisFamilies.includes(sourceType+':'+sourceId))","if(false)",'K22 07'],
  ['false_external_truth',"recordSeq:next.seq+1,evidence_class:'CALLER_FIXTURE_NOT_WORLD_VERIFIED',external_truth:false};","recordSeq:next.seq+1,evidence_class:'CALLER_FIXTURE_NOT_WORLD_VERIFIED',external_truth:true};",'K22 03'],
  ['outcome_hash_mismatch_ignored',"if(sourceFingerprint!==null&&assertSourceFingerprint(sourceFingerprint)!==observedFingerprint)","if(false)",'K22 13'],
- ['disagreement_suppressed',"f.predicted===observed?'AGREES_AS_REPORTED':'DISAGREES_AS_REPORTED'","f.predicted===observed?'AGREES_AS_REPORTED':'AGREES_AS_REPORTED'",'K22 03']
+ ['disagreement_suppressed',"f.predicted===observed?'AGREES_AS_REPORTED':'DISAGREES_AS_REPORTED'","f.predicted===observed?'AGREES_AS_REPORTED':'AGREES_AS_REPORTED'",'K22 03'],
+ ['partial_memory_basis_withdrawal',"f.basisFamilies.some(key=>![...oldClaim.supports,...oldClaim.contradictions].some(e=>familyKey(e)===key))","false&&f.basisFamilies.some(key=>![...oldClaim.supports,...oldClaim.contradictions].some(e=>familyKey(e)===key))",'K22 17']
 ];
 const run=(dir,name)=>spawnSync(process.execPath,['--test','--test-name-pattern',name,'test/k2-precommit.test.mjs'],
  {cwd:dir,encoding:'utf8',timeout:25000,maxBuffer:2000000});

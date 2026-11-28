@@ -136,7 +136,7 @@
       "id": "K22.L8",
       "owner": "contracts/canonical-roadmap.json and AUDIT4 owner crosswalk",
       "oracle": "K22 12",
-      "counterexample": "Post-revocation outcome accepted, or external X08 replaced by local fixture"
+      "counterexample": "Post-revocation outcome accepted, or external X08 replaced by local fixture; partial memory-source withdrawal must invalidate an old two-source seal"
     }
   ],
   "inherited_audit4": {

@@ -46,3 +46,7 @@ Le date sono esplicitamente fornite dall'operatore locale: l'ordinamento testato
 ## Test, falsificazioni, rollback
 
 `npm test`, `npm run falsify`, `node scripts/k2-precommit-check.mjs` e `node scripts/k2-precommit-mutants.mjs` devono passare sulla stessa HEAD nei runner target-native. Le mutazioni devono essere applicate a veri byte sorgente, con preimmagine GREEN e controesempio RED. Sull'assenza di runner si dichiara NOT_RUN. Il rollback è il revert della PR, senza migrazione SQLite, nuovo Gold o chiamate esterne.
+
+### Ulteriore falsificatore di dipendenza
+
+Se una previsione è stata sigillata sulla base di due famiglie di evidenza, la successiva eliminazione di una memoria che ne sosteneva una deve **bloccare la riconciliazione della previsione originale**, anche quando un'altra fonte rimane presente. Un mutante fisico che sostituisce la verifica di tutte le famiglie con un semplice controllo della famiglia superstite è respinto dal test K22 17. Questo non cancella arbitrariamente la seconda fonte e non crea un nuovo writer.

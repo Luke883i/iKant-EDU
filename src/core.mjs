@@ -368,7 +368,7 @@ export function reconcileClaimOutcome(state,{forecastId,claimId,observed,observe
  if(!oldClaim||sha(oldClaim.statement)!==f.claimSha256 ||
     f.basisFamilies.some(key=>key.startsWith('sha256:')&&
       (next.revokedSourceFingerprints??[]).includes(key.slice(7)))||
-    ![...oldClaim.supports,...oldClaim.contradictions].some(e=>f.basisFamilies.includes(familyKey(e))))
+    f.basisFamilies.some(key=>![...oldClaim.supports,...oldClaim.contradictions].some(e=>familyKey(e)===key)))
   throw new Error('FORECAST_BASIS_WITHDRAWN');
  const basis={schema:'ikant-edu-forecast-outcome/1',forecastSha256:f.commitSha256,
   observed,observedAt,receivedAt,sourceId,sourceType,sourceFingerprint:observedFingerprint,
