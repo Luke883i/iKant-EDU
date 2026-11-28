@@ -80,3 +80,49 @@ Other legacy transports remain unprotected until separately integrated.
 
 **Scope ceiling:** a locally reproducible reviewer-owned checkpoint and
 mandatory independent precommit permit on one opt-in path. EXTERNAL is NOT_ATTESTED.
+
+## W2 — Durable writer fence, bound to the existing StateVault
+
+The earlier `createWitnessedSessionRuntime` verified a reviewer permit in its adapter,
+but unguarded `StateVault.commit` and alternate `transact` calls could still write.
+This slice repairs that exact source-level bypass for an **explicitly enrolled scope**.
+
+An operator first seeds a private on-disk SQLite session with an authorized durable
+source state. The reviewer independently signs a genesis containing the exact state
+digest, policy ID, revision, scope and reviewer-key fingerprint. The operator
+then enrolls that genesis with `StateVault.enrollWitnessFence(...)`. Enrollment
+is refused if the signature is false, the genesis does not match the durable
+state, or that scope is already enrolled.
+
+Only the opt-in `createFencedWitnessedSessionRuntime` enables durable witnessed
+turns, and only with **both** `operatorPersistApproved: true` and
+`userPersistApproved: true`. These flags in tests are synthetic and do not
+assert real user approval. The ordinary governed and witnessed routes remain
+available for unprotected scopes, but cannot write to an enrolled one.
+
+The existing `StateVault.commit` now validates the signed reviewer permit,
+policy revision, decision digest, prior/proposed state hashes, checkpoint index
+and predecessor checkpoint hash **inside the writer boundary**. It persists
+the protected state and the checkpoint high-water mark together in a single
+SQLite transaction. A new StateVault instance reopening the same DB must
+enforce the same fence. Direct `transact`, `commit` and protected `deleteSession`
+cannot circumvent this guard without a valid reviewer-signed permit.
+
+**Falsifiers:** `GOV F1` proves direct legacy bypass fails after reopening;
+`F2` requires two persistence approvals; `F3` rejects unavailable and forged
+witnesses; `F4` enforces an upgraded minimum revision at both witness and writer;
+`F5` rejects repeated enrollment and foreign signatures; `F6` rejects a
+newly and validly signed but false genesis for a previously unprotected scope;
+`F7` preserves unrelated scopes; `F8` prevents a signature for one proposed
+state from approving different state bytes. The `GOV FR` graph gate and
+source-level mutations are mandatory CI oracles.
+
+**Exact sovereignty ceiling:** stronger *source-level authority separation
+within an enrolled durable StateVault scope*, including after restart and across
+the ordinary StateVault entrypoints. An actor with direct raw SQLite write access
+or the ability to replace the database, the reviewer ledger and private keys
+can defeat local storage assumptions. The reviewer genesis must still be
+acquired and trusted independently, and no third-party service, client-controlled
+OS identity, hardware-backed key, all-transport enrollment or live product
+acceptance has been witnessed. This is not externally certified customer
+sovereignty, factual truth or full black-box interpretability.

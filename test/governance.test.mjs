@@ -6,8 +6,9 @@ import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {spawnSync} from 'node:child_process';
 import {StateVault} from '../src/store.mjs';
+import {verifyFenceCommit} from '../src/witness-fence.mjs';
 import {addEvidence} from '../src/core.mjs';
-import {createGovernedSessionRuntime,createWitnessedSessionRuntime} from '../src/governed-session.mjs';
+import {createGovernedSessionRuntime,createWitnessedSessionRuntime,createFencedWitnessedSessionRuntime} from '../src/governed-session.mjs';
 import {reviewGovernance} from '../scripts/verify-governance.mjs';
 
 const sha=x=>createHash('sha256').update(x).digest('hex');
@@ -225,7 +226,7 @@ test('GOV R1: reticular AND gates close only in source/native scope, external re
  }
  visit(d.and_root);
  assert.equal(black.size,all.length,'unreachable obligations');
- assert.equal(d.leaves.length,17);
+ assert.equal(d.leaves.length,21);
  for(const leaf of d.leaves){
   assert.ok(leaf.owner&&leaf.positive&&leaf.negative&&leaf.surface);
   if(leaf.id.startsWith('X'))assert.equal(leaf.status,'BLOCKED_EXTERNAL');
@@ -420,4 +421,203 @@ test('GOV W7: an authentically signed older operator policy cannot roll back wit
   assert.deepEqual(readdirSync(w.ledger).sort(),
    ['00000001.json','00000002.json','genesis.json']);
  }finally{w.close();f.runtime.close();}
+});
+
+async function fencedFixture(){
+ const f=await fixture();
+ const root=mkdtempSync(join(tmpdir(),'ikant-sqlite-witness-'));
+ const dbPath=join(root,'protected.db');
+ const vault=new StateVault({dbPath});
+ await vault.transact('governance-local','edu',state=>addEvidence(state,{
+   claimId:'source_claim',statement:'Operator attributed evidence',
+   sourceId:'sourceA',sourceType:'document',relation:'SUPPORT'
+ },'governance-local','edu'),{durable:true,eventType:'SEED_EVIDENCE'});
+ const initial=vault.load('governance-local','edu');
+ const w=witnessFixture(f,initial);
+ const genesis=JSON.parse(readFileSync(join(w.ledger,'genesis.json'),'utf8'));
+ const enrollment=vault.enrollWitnessFence('governance-local','edu',
+   {trustedWitnessPublicKeyPem:w.publicPem,genesis});
+ const config={vault,principal:'governance-local',provider:async()=> 'Attributed by reviewer, not external truth.',
+   policyEnvelope:f.signed,trustedPublicKeyPem:f.pub,
+   expectedPolicyId:'operator_policy',minimumRevision:2,
+   trustedWitnessPublicKeyPem:w.publicPem,witnessApprove:w.approve,
+   persist:true,operatorPersistApproved:true,userPersistApproved:true};
+ return {f,vault,dbPath,root,w,enrollment,config,
+   close(){try{vault.close();}catch{}w.close();f.runtime.close();
+     rmSync(root,{recursive:true,force:true});}};
+}
+test('GOV F1: SQLite writer itself rejects legacy and direct writes for a fenced scope after restart',async()=>{
+ const x=await fencedFixture();
+ try{
+  assert.equal(x.enrollment.status,'ENROLLED_IN_DURABLE_SCOPE');
+  const start=x.vault.load('governance-local','edu');
+  const rt=createFencedWitnessedSessionRuntime(x.config);
+  const admitted=await rt.turn(request('fenced_accepted_1'));
+  assert.equal(admitted.status,'PASS_SCOPED');
+  assert.equal(admitted.persistence.status,'SQLITE_READBACK');
+  assert.equal(x.vault.witnessFenceInfo('governance-local','edu').last_index,1);
+  const after=x.vault.load('governance-local','edu');
+  assert.equal(after.seq,start.seq+1);
+  // Direct legacy StateVault ingress lacks the reviewer permit.
+  await assert.rejects(()=>x.vault.transact('governance-local','edu',
+     s=>addEvidence(s,{claimId:'source_claim',statement:'Bypass without witness',
+       sourceId:'rogue',sourceType:'document',relation:'SUPPORT'},
+       'governance-local','edu'),{durable:true,eventType:'SEED_EVIDENCE'}),
+    /WRITER_FENCE_PERMIT_REQUIRED/);
+  assert.throws(()=>x.vault.deleteSession('governance-local','edu',{approved:true}),
+    /WRITER_FENCE_DELETION_FORBIDDEN/);
+  x.vault.close();
+  const reopened=new StateVault({dbPath:x.dbPath});
+  try{
+   assert.equal(reopened.witnessFenceInfo('governance-local','edu').last_index,1);
+   const exact=reopened.load('governance-local','edu');
+   assert.deepEqual(exact,after);
+   await assert.rejects(()=>reopened.transact('governance-local','edu',
+      s=>addEvidence(s,{claimId:'source_claim',statement:'Restarted bypass',
+      sourceId:'rogue2',sourceType:'document',relation:'SUPPORT'},
+      'governance-local','edu'),{durable:true}),/WRITER_FENCE_PERMIT_REQUIRED/);
+   assert.deepEqual(reopened.load('governance-local','edu'),after);
+  }finally{reopened.close();}
+ }finally{x.close();}
+});
+test('GOV F2: two persistence grants and enrolled witness fence are mandatory',async()=>{
+ const x=await fencedFixture();
+ try{
+  for(const candidate of [
+    {...x.config,userPersistApproved:false},
+    {...x.config,operatorPersistApproved:false},
+    {...x.config,persist:false}
+  ])assert.throws(()=>createFencedWitnessedSessionRuntime(candidate),
+    /FENCED_RUNTIME_REQUIRES_EXPLICIT_DURABLE_WITNESS_CONFIGURATION/);
+  assert.throws(()=>createGovernedSessionRuntime({...x.config,userPersistApproved:false}),
+    /GOVERNANCE_DURABILITY_REQUIRES_TWO_GRANTS_AND_PRIVATE_SQLITE/);
+  const start=x.vault.load('governance-local','edu');
+  const legacy=createGovernedSessionRuntime({...x.config,persist:false});
+  await assert.rejects(()=>legacy.turn(request('legacy_scoped_denial')),
+    /WRITER_FENCE_PERMIT_REQUIRED/);
+  assert.deepEqual(x.vault.load('governance-local','edu'),start);
+  assert.equal(x.vault.witnessFenceInfo('governance-local','edu').last_index,0);
+ }finally{x.close();}
+});
+test('GOV F3: forged signer and unavailable reviewer cannot advance protected SQLite state',async()=>{
+ const x=await fencedFixture();
+ try{
+  const initial=x.vault.load('governance-local','edu');
+  const noReviewer=createFencedWitnessedSessionRuntime({
+    ...x.config,witnessApprove:async()=>{throw Error('REVIEWER_OFFLINE');}});
+  await assert.rejects(()=>noReviewer.turn(request('fence_offline')),
+    /REVIEWER_OFFLINE/);
+  const tampered=createFencedWitnessedSessionRuntime({...x.config,
+    witnessApprove:async packet=>{
+      const permit=await x.w.approve(packet);
+      return {...permit,event:{...permit.event,request_id:'wrong_after_signing'}};
+    }});
+  await assert.rejects(()=>tampered.turn(request('fence_tampered')),
+    /WITNESS_PERMIT_INVALID/);
+  assert.deepEqual(x.vault.load('governance-local','edu'),initial);
+  assert.equal(x.vault.witnessFenceInfo('governance-local','edu').last_index,0);
+ }finally{x.close();}
+});
+test('GOV F4: another signed operator revision is pinned in both reviewer and durable writer',async()=>{
+ const x=await fencedFixture();
+ try{
+  const first=createFencedWitnessedSessionRuntime(x.config);
+  await first.turn(request('fence_rev2'));
+  const signed3=envelope(policy({revision:3}),x.f.keys.privateKey);
+  const upgraded=createFencedWitnessedSessionRuntime({...x.config,policyEnvelope:signed3});
+  await upgraded.turn(request('fence_rev3'));
+  const latest=x.vault.load('governance-local','edu');
+  assert.equal(x.vault.witnessFenceInfo('governance-local','edu').minimum_revision,3);
+  assert.throws(()=>createFencedWitnessedSessionRuntime(x.config),
+    /FENCED_RUNTIME_SCOPE_OR_REVISION_NOT_ENROLLED/);
+  assert.deepEqual(x.vault.load('governance-local','edu'),latest);
+ }finally{x.close();}
+});
+test('GOV F5: initial state trust and enrollment must be explicit and non-repeatable',async()=>{
+ const x=await fencedFixture();
+ try{
+  const genesis=JSON.parse(readFileSync(join(x.w.ledger,'genesis.json'),'utf8'));
+  assert.throws(()=>x.vault.enrollWitnessFence('governance-local','edu',
+     {trustedWitnessPublicKeyPem:x.w.publicPem,genesis}),/WRITER_FENCE_ALREADY_ENROLLED/);
+  const rival=trust();
+  assert.throws(()=>x.vault.enrollWitnessFence('governance-local','edu',
+     {trustedWitnessPublicKeyPem:keyPem(rival.publicKey),genesis}),
+     /WRITER_FENCE_SIGNATURE_INVALID/);
+  const info=x.vault.witnessFenceInfo('governance-local','edu');
+  assert.equal(info.last_index,0);
+  assert.equal(info.minimum_revision,2);
+ }finally{x.close();}
+});
+
+test('GOV F6: independently re-signed false genesis state cannot enroll an unprotected durable scope',async()=>{
+ const x=await fencedFixture();
+ try{
+  const genesis=JSON.parse(readFileSync(join(x.w.ledger,'genesis.json'),'utf8'));
+  await x.vault.transact('other-principal','edu',
+   state=>addEvidence(state,{claimId:'another_claim',statement:'A seeded second scope',
+     sourceId:'sourceB',sourceType:'document',relation:'SUPPORT'},
+    'other-principal','edu'),{durable:true,eventType:'SEED_EVIDENCE'});
+  const badEvent={...genesis.event,scope:'other-principal:edu',
+    genesis_state_sha256:'0'.repeat(64)};
+  const signedBad={event:badEvent,
+   signature_base64:sign(null,Buffer.from('IKANT_WITNESS_V1\0'+canon(badEvent)),
+     x.w.keys.privateKey).toString('base64')};
+  assert.throws(()=>x.vault.enrollWitnessFence('other-principal','edu',
+    {trustedWitnessPublicKeyPem:x.w.publicPem,genesis:signedBad}),
+    /WRITER_FENCE_GENESIS_MISMATCH/);
+  assert.equal(x.vault.witnessFenceInfo('other-principal','edu'),null);
+ }finally{x.close();}
+});
+test('GOV F7: writer fence is scope-local; unrelated durable sessions retain legacy behavior',async()=>{
+ const x=await fencedFixture();
+ try{
+  const prior=x.vault.load('other-principal','free');
+  const accepted=await x.vault.transact('other-principal','free',
+    s=>addEvidence(s,{claimId:'other_claim',statement:'An unrelated source',
+      sourceId:'unrelated',sourceType:'document',relation:'SUPPORT'},
+      'other-principal','free'),{durable:true,eventType:'SEED_EVIDENCE'});
+  assert.equal(accepted.persistence.status,'SQLITE_READBACK');
+  assert.equal(x.vault.witnessFenceInfo('other-principal','free'),null);
+  assert.equal(x.vault.load('other-principal','free').seq,prior.seq+1);
+  assert.equal(x.vault.witnessFenceInfo('governance-local','edu').last_index,0);
+ }finally{x.close();}
+});
+
+test('GOV F8: a signed permit cannot authorize a different proposed state at the writer boundary',async()=>{
+ const x=await fencedFixture();
+ try{
+  const prior=x.vault.load('governance-local','edu');
+  let captured=null;
+  const rt=createFencedWitnessedSessionRuntime({...x.config,witnessApprove:async packet=>{
+    const permit=await x.w.approve(packet);
+    captured={packet,permit};
+    throw Error('HALTED_BETWEEN_WITNESS_AND_WRITER');
+  }});
+  await assert.rejects(()=>rt.turn(request('writer_state_binding')),
+    /HALTED_BETWEEN_WITNESS_AND_WRITER/);
+  assert.ok(captured);
+  const fence={...x.vault.witnessFenceInfo('governance-local','edu'),
+    witness_public_key:x.w.publicPem};
+  const {packet,permit}=captured;
+  assert.equal(verifyFenceCommit({fence,permit,proof:packet.proof,
+    prior:packet.before,next:packet.after}).event.index,1);
+  const alternate={...packet.after,seq:packet.after.seq+1};
+  assert.throws(()=>verifyFenceCommit({fence,permit,proof:packet.proof,
+    prior:packet.before,next:alternate}),/WRITER_FENCE_TRANSITION_INVALID/);
+  assert.deepEqual(x.vault.load('governance-local','edu'),prior);
+  assert.equal(x.vault.witnessFenceInfo('governance-local','edu').last_index,0);
+ }finally{x.close();}
+});
+
+test('GOV FR: writer-fence AND gate is source-scoped and external customer sovereignty stays open',()=>{
+ const d=JSON.parse(readFileSync(new URL('../contracts/governance-reticular-dod.json',import.meta.url),'utf8'));
+ assert.ok(d.gates.STATE.includes('WRITER_FENCE'));
+ assert.deepEqual(d.gates.WRITER_FENCE,['F01','F02','F03','F04']);
+ assert.equal(d.leaves.length,21);
+ assert.ok(d.leaves.filter(x=>x.id.startsWith('F')).every(x=>x.status==='TARGET_NATIVE_TEST'));
+ assert.ok(d.leaves.filter(x=>x.id.startsWith('X')).every(x=>x.status==='BLOCKED_EXTERNAL'));
+ assert.equal(d.source_owner_rules.no_second_writer,true);
+ assert.match(d.source_owner_rules.writer_fence,/existing one writer/);
+ assert.match(d.claim_scope,/NOT_RAW_SQL_OR_ALL_TRANSPORTS/);
+ assert.match(d.overall_acceptance,/EXTERNAL_NOT_ATTESTED/);
 });

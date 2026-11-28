@@ -1,8 +1,8 @@
 {
   "schema": "ikant-edu-customer-governance-reticulum/1",
   "base_head": "ba31d7114772545a0cbef4a60834edafbbf5e477",
-  "abstract_dod": "A distinct operator signs an immutable, scoped rule; provider output cannot modify it; the existing single StateVault writer admits or denies a turn before commit; a separate read-only process reproduces the rule decision from a reviewer-supplied trusted key and state snapshots; a challenge is cryptographically bound to the decision without self-authorizing reversal. An optional stronger witnessed subpath must additionally require a reviewer-held signed, monotonically chained checkpoint before the existing StateVault writer commits, rejecting attempted rollback, replay, fork and witness unavailability.",
-  "claim_scope": "OPT_IN_LOCAL_GOVERNED_AND_WITNESSED_SUBPATHS_ONLY_NOT_ALL_TRANSPORTS",
+  "abstract_dod": "A distinct operator signs an immutable, scoped rule; provider output cannot modify it; the existing single StateVault writer admits or denies a turn before commit; a separate read-only process reproduces the rule decision from a reviewer-supplied trusted key and state snapshots; a challenge is cryptographically bound to the decision without self-authorizing reversal. An optional stronger witnessed subpath must additionally require a reviewer-held signed, monotonically chained checkpoint before the existing StateVault writer commits, rejecting attempted rollback, replay, fork and witness unavailability. A stronger, explicit durable scope must enroll the reviewer genesis and require a signed transition permit at the existing StateVault writer boundary; SQLite commits fence index, policy revision and state in one transaction and retains the gate after process restart.",
+  "claim_scope": "OPT_IN_DURABLE_FENCED_WITNESSED_SCOPE_ONLY_NOT_RAW_SQL_OR_ALL_TRANSPORTS",
   "and_root": "LOCAL_GOVERNANCE_SCOPED",
   "gates": {
     "LOCAL_GOVERNANCE_SCOPED": [
@@ -23,7 +23,8 @@
     ],
     "STATE": [
       "S01",
-      "S02"
+      "S02",
+      "WRITER_FENCE"
     ],
     "CONTESTABILITY": [
       "C01",
@@ -44,6 +45,12 @@
       "W02",
       "W03",
       "W04"
+    ],
+    "WRITER_FENCE": [
+      "F01",
+      "F02",
+      "F03",
+      "F04"
     ]
   },
   "leaves": [
@@ -182,6 +189,38 @@
       "negative": "A witness checkpoint ahead of an uncommitted transaction requires operator reconciliation; no silent rollback or continued write",
       "surface": "test/governance.test.mjs",
       "status": "TARGET_NATIVE_TEST"
+    },
+    {
+      "id": "F01",
+      "owner": "separately provisioned reviewer genesis and operator durability consents",
+      "positive": "Explicit Ed25519-signed genesis matches a seeded, durable source state and is pinned in protected SQLite metadata",
+      "negative": "Re-signed false state genesis, foreign key, repeated enrollment or missing private DB fail closed",
+      "surface": "src/store.mjs;src/witness-fence.mjs",
+      "status": "TARGET_NATIVE_TEST"
+    },
+    {
+      "id": "F02",
+      "owner": "existing StateVault commit owner",
+      "positive": "Protected scope requires signed witness permit and bound decision regardless of entrypoint",
+      "negative": "Legacy direct transact, direct commit and un-witnessed adapter cannot mutate protected scope",
+      "surface": "src/store.mjs;test/governance.test.mjs",
+      "status": "TARGET_NATIVE_TEST"
+    },
+    {
+      "id": "F03",
+      "owner": "existing single SQLite transaction writer",
+      "positive": "State and witness high-water checkpoint update atomically; writer gate survives new StateVault instance",
+      "negative": "Missing permit, modified state digest or old policy revision rejected without partial write",
+      "surface": "src/store.mjs;src/witness-fence.mjs",
+      "status": "TARGET_NATIVE_TEST"
+    },
+    {
+      "id": "F04",
+      "owner": "authenticated operator and user test-only persistence grant",
+      "positive": "Both explicit grants and private SQLite file required; protected deletion and downgrade blocked; other scopes unaffected",
+      "negative": "No grant, ephemeral-only persistence, rollback, delete, or fabricated global coverage refused",
+      "surface": "src/governed-session.mjs;src/store.mjs",
+      "status": "TARGET_NATIVE_TEST"
     }
   ],
   "source_owner_rules": {
@@ -191,7 +230,8 @@
     "verifier": "scripts/verify-governance.mjs (read-only and no core import)",
     "no_second_core": true,
     "no_second_writer": true,
-    "witness": "scripts/governance-witness.mjs: separate reviewer-controlled append-only checkpoint journal; not a second cognitive state writer"
+    "witness": "scripts/governance-witness.mjs: separate reviewer-controlled append-only checkpoint journal; not a second cognitive state writer",
+    "writer_fence": "src/store.mjs: the existing one writer enforces witness permit for a deliberately enrolled SQLite scope, including reopened instances; raw SQLite access is outside its authority."
   },
   "limitations": [
     "Only source-attributed status is checked; individual propositions in free-form answer are NOT independently fact checked.",
@@ -204,7 +244,10 @@
     "Witness signer is separately executable but this source tree and CI are not an independently audited client or deployment.",
     "Witness ledger needs a reviewer-controlled private filesystem and trusted genesis digest; state provenance before onboarding is not autonomously established.",
     "A witness permit may be signed before a failed StateVault commit, leaving an orphaned checkpoint that fails closed until human reconciliation.",
-    "A local reviewer can roll back its entire store if its storage and external anchors are compromised; no network HSM or cross-host third-party witness is provided."
+    "A local reviewer can roll back its entire store if its storage and external anchors are compromised; no network HSM or cross-host third-party witness is provided.",
+    "An actor with direct ownership of the SQLite database can execute raw SQL or replace both protected metadata and stored state; this code is not an independent customer-owned data service.",
+    "A private reviewer-controlled ledger and protected DB can be jointly rolled back by an operator controlling both authorities; external anchor/HSM or separately administered custodian remains unproven.",
+    "Durable fenced mode requires explicit operator AND user persistence grants in configuration; test-only grants are not real user consent."
   ],
-  "overall_acceptance": "SOURCE_AND_TARGET_NATIVE_WITNESSED_PATH_PASS_SCOPED_ONLY; EXTERNAL_NOT_ATTESTED; PRODUCT_NOT_CLOSED"
+  "overall_acceptance": "SOURCE_AND_TARGET_NATIVE_DURABLE_FENCED_PATH_PASS_SCOPED_ONLY; EXTERNAL_NOT_ATTESTED; PRODUCT_NOT_CLOSED"
 }
