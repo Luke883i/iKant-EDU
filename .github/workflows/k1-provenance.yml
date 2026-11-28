@@ -7,6 +7,9 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: read
+    outputs:
+      first_k1_failure: ${{ steps.k1_diag.outputs.first_k1_failure }}
+      first_k1_detail: ${{ steps.k1_diag.outputs.first_k1_detail }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -18,7 +21,20 @@ jobs:
       - name: K1 abstract AND and signer identity contract
         run: node scripts/k1-contract-check.mjs
       - name: K1 native receipt, build and negative tests
-        run: node --test test/k1*.test.mjs
+        run: |
+          set -o pipefail
+          node --test test/k1*.test.mjs 2>&1 | tee "$RUNNER_TEMP/k1-native-tests.log"
+      - name: K1 failure details (non-voting)
+        id: k1_diag
+        if: failure()
+        shell: bash
+        run: |
+          if test -f "$RUNNER_TEMP/k1-native-tests.log"; then
+            first="$(awk '/^not ok [0-9]+ - / {sub(/^not ok [0-9]+ - /,"");print;exit}' "$RUNNER_TEMP/k1-native-tests.log" | tr -cd '[:print:]' | cut -c 1-110)"
+            detail="$(awk '/^  error:/ {sub(/^  error: /,"");print;exit}' "$RUNNER_TEMP/k1-native-tests.log" | tr -cd '[:print:]' | cut -c 1-140)"
+            printf 'first_k1_failure=%s\n' "$first" >> "$GITHUB_OUTPUT"
+            printf 'first_k1_detail=%s\n' "$detail" >> "$GITHUB_OUTPUT"
+          fi
       - name: K1 receipt physical mutants
         run: node scripts/k1-receipt-mutants.mjs
       - name: K1 build verifier physical mutants
@@ -93,3 +109,19 @@ jobs:
             dist/ikant-edu-release-manifest.json
             dist/ikant-edu-build-evidence.json
           if-no-files-found: error
+
+  k1-failure-witness:
+    needs: k1-reproducibility-and-denials
+    if: ${{ always() && needs['k1-reproducibility-and-denials'].outputs.first_k1_failure != '' }}
+    name: "K1 failing oracle: ${{ needs['k1-reproducibility-and-denials'].outputs.first_k1_failure }}"
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "Diagnostic only: failed K1 job remains red."
+
+  k1-failure-detail:
+    needs: k1-reproducibility-and-denials
+    if: ${{ always() && needs['k1-reproducibility-and-denials'].outputs.first_k1_detail != '' }}
+    name: "K1 failure detail: ${{ needs['k1-reproducibility-and-denials'].outputs.first_k1_detail }}"
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "Diagnostic only."
