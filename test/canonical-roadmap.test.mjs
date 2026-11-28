@@ -22,3 +22,13 @@ test('R29 false external PASS, cycle, missing leaf, duplicated owner mapping and
  const forged=structuredClone(old);forged['contracts/m1-linear-roadmap.json'].roadmap_authority='LIVE';
  assert.match(verifyCanonicalRoadmap(c,{legacySources:forged}).join(','),/COMPETING_ACTIVE_ROADMAP/);
 });
+
+test('R29 CI makes canonical-source and physical mutation gates mandatory',()=>{
+ const ci=readFileSync(new URL('../.github/workflows/ci.yml',import.meta.url),'utf8');
+ assert.ok(ci.includes('node scripts/canonical-roadmap-check.mjs --check'));
+ assert.ok(ci.includes('node scripts/canonical-roadmap-mutants.mjs'));
+ assert.ok(ci.includes('npm test'));
+ assert.ok(ci.includes('node scripts/m1-parity-mutants.mjs'));
+ assert.ok(ci.includes('node scripts/m2-mutants.mjs'));
+ assert.doesNotMatch(ci,/continue-on-error:\\s*true/);
+});

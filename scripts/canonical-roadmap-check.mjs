@@ -63,7 +63,8 @@ export function verifyCanonicalFiles(dir=root){
  if(actual!==expected)problems.push('GENERATED_DOC_DRIFT');
  for(const path of ['README.md','docs/INDEX.md']){
   const s=readFileSync(resolve(dir,path),'utf8');
-  if(!s.includes('docs/ROADMAP.md')||!s.includes('contracts/canonical-roadmap.json'))problems.push('CANONICAL_LINK_MISSING:'+path);
+  const roadmapAnchor=path==='docs/INDEX.md'?'(ROADMAP.md)':'docs/ROADMAP.md';
+  if(!s.includes(roadmapAnchor)||!s.includes('contracts/canonical-roadmap.json'))problems.push('CANONICAL_LINK_MISSING:'+path);
  }
  return problems;
 }

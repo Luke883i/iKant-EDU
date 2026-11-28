@@ -124,6 +124,10 @@ jobs:
         run: node scripts/m2-contract-check.mjs --check
       - name: M2 physical adversarial falsifiers
         run: node scripts/m2-mutants.mjs
+      - name: R29 one canonical roadmap contract and rendered docs
+        run: node scripts/canonical-roadmap-check.mjs --check
+      - name: R29 physically mutated roadmap source falsifiers
+        run: node scripts/canonical-roadmap-mutants.mjs
       - name: Operator governance independent physical falsifiers
         run: node scripts/governance-mutants.mjs
       - name: Sovereignty four-gate physical falsifiers
