@@ -151,6 +151,10 @@ jobs:
         run: node scripts/k2-lineage-check.mjs --check
       - name: K2.1 lineage physical source falsifiers
         run: node scripts/k2-lineage-mutants.mjs
+      - name: K2.2 precommit backward-AND source contract
+        run: node scripts/k2-precommit-check.mjs
+      - name: K2.2 precommit physical source falsifiers
+        run: node scripts/k2-precommit-mutants.mjs
       - name: AUDIT4 complete semantic absorption AND graph
         run: node scripts/audit4-absorption-check.mjs --check
       - name: AUDIT4 physical counterexamples to lossless absorption
