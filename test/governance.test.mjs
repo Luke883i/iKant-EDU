@@ -460,7 +460,7 @@ test('GOV F1: SQLite writer itself rejects legacy and direct writes for a fenced
   assert.equal(after.seq,start.seq+1);
   // Direct legacy StateVault ingress lacks the reviewer permit.
   await assert.rejects(()=>x.vault.transact('governance-local','edu',
-     s=>addEvidence(s,{claimId:'source_claim',statement:'Bypass without witness',
+     s=>addEvidence(s,{claimId:'source_claim',statement:'Operator attributed evidence',
        sourceId:'rogue',sourceType:'document',relation:'SUPPORT'},
        'governance-local','edu'),{durable:true,eventType:'SEED_EVIDENCE'}),
     /WRITER_FENCE_PERMIT_REQUIRED/);
@@ -473,7 +473,7 @@ test('GOV F1: SQLite writer itself rejects legacy and direct writes for a fenced
    const exact=reopened.load('governance-local','edu');
    assert.deepEqual(exact,after);
    await assert.rejects(()=>reopened.transact('governance-local','edu',
-      s=>addEvidence(s,{claimId:'source_claim',statement:'Restarted bypass',
+      s=>addEvidence(s,{claimId:'source_claim',statement:'Operator attributed evidence',
       sourceId:'rogue2',sourceType:'document',relation:'SUPPORT'},
       'governance-local','edu'),{durable:true}),/WRITER_FENCE_PERMIT_REQUIRED/);
    assert.deepEqual(reopened.load('governance-local','edu'),after);
