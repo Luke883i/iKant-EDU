@@ -74,6 +74,7 @@ Local tests can show particular admission, refusal, attribution, state and recei
 | Cognitive responsibilities and generated reference | [Ontology](ontology.json), [Gold Atlas](docs/REFERENCE_GOLD_ATLAS.md) |
 | Runtime and source-scoped assurance | [Core](src/core.mjs), [engineering assurance](docs/SELF_MODEL_ASSURANCE.md) |
 | Operator-signed local admission, independent review and its limits | [Scoped governance experiment](docs/LOCAL_GOVERNANCE_TRUST_BOUNDARY.md) |
+| Local independence engineering: keys, source, recovery, ingress | [Four-gate sovereignty protocol](docs/SOVEREIGNTY_ENGINEERING_PROTOCOL.md) |
 | Answer presentation and source qualification | [OneShell presentation](project/ONESHELL_PRESENTATION.md), [offline handoff](project/INSTALL_SESSION_CHAT.md) |
 | Studies, falsifiers and limits | [V5 scientific dossier](docs/V5_CORA_SCIENTIFIC_HARDENING.md), [V6 same-model protocol](docs/V6_SAME_LLM_COORDINATION.md), [tests](test/) |
 | Integration-specific design and constraints | [Documentation index](docs/INDEX.md), [MCP technical release contract](docs/MCP_R10_RELEASE_GATE.md) |

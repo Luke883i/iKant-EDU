@@ -1,0 +1,209 @@
+{
+  "schema": "ikant-sovereignty-engineering-reticulum/1",
+  "base_main": "7c3b7896f4acdfa74c8aac71deef36953aa8ca53",
+  "abstract_dod": "Il titolare delle regole puo' autorizzare, osservare, contestare e bloccare le transizioni di uno scope protetto senza conferire al generatore accesso alle chiavi, alla definizione delle regole o al writer; un verificatore separato dimostra che le decisioni e la continuita' dello stato rispettano contratti falsificabili.",
+  "global_engineering_dod": "E-GLOBAL = E1_PROCESS_CUSTODY AND E2_INDEPENDENT_READBACK AND E3_IDEMPOTENT_RECOVERY AND E4_ENROLLED_SCOPE_BYPASS_CLOSURE; each required on the SAME CI candidate SHA with successful positive oracle and physically failing negative mutation.",
+  "global_product_dod": "PRODUCT_SOVEREIGNTY = E-GLOBAL AND X1_REAL_CUSTOMER_KEYS AND X2_EXTERNALLY_ACQUIRED_STATE AND X3_REAL_CROSS_HOST_BARRIER AND X4_REAL_HUMAN_FIELD_REVIEW; until all external witnesses are independently observed, only ENGINEERING_PASS_SCOPED is possible.",
+  "gates": {
+    "E-GLOBAL": [
+      "E1_PROCESS_CUSTODY",
+      "E2_INDEPENDENT_READBACK",
+      "E3_IDEMPOTENT_RECOVERY",
+      "E4_ENROLLED_SCOPE_BYPASS_CLOSURE"
+    ],
+    "E1_PROCESS_CUSTODY": [
+      "K1",
+      "K2",
+      "K3"
+    ],
+    "E2_INDEPENDENT_READBACK": [
+      "O1",
+      "O2",
+      "O3"
+    ],
+    "E3_IDEMPOTENT_RECOVERY": [
+      "R1",
+      "R2",
+      "R3",
+      "R4"
+    ],
+    "E4_ENROLLED_SCOPE_BYPASS_CLOSURE": [
+      "B1",
+      "B2",
+      "B3",
+      "B4"
+    ],
+    "PRODUCT_SOVEREIGNTY": [
+      "E-GLOBAL",
+      "EXTERNAL"
+    ],
+    "EXTERNAL": [
+      "X1",
+      "X2",
+      "X3",
+      "X4"
+    ]
+  },
+  "leaves": [
+    {
+      "id": "K1",
+      "owner": "Test-only private Ed25519 WebCrypto CryptoKey nonextractable generated inside a separate reviewer process",
+      "positive": "exportKey(pkcs8) rejects; no private key in protocol",
+      "negative": "expose raw PEM/export operation must be rejected",
+      "status": "REQUIRES_CI_EVIDENCE"
+    },
+    {
+      "id": "K2",
+      "owner": "Reviewer signs only normalized DB readback with explicit scope and domain separation",
+      "positive": "arbitrary signing and unrecognized commands rejected",
+      "negative": "generic sign endpoint or caller-controlled state digest rejected",
+      "status": "REQUIRES_CI_EVIDENCE"
+    },
+    {
+      "id": "K3",
+      "owner": "Reviewer public trust root is pinned by caller, no claims of hardware or client ownership",
+      "positive": "attested bytes verified against independently pinned key",
+      "negative": "swapped reviewer pubkey or changed signature rejected",
+      "status": "REQUIRES_CI_EVIDENCE"
+    },
+    {
+      "id": "O1",
+      "owner": "Read-only SQLite acquisition, not a caller-provided state snapshot",
+      "positive": "session row SHA and metadata audit chain recomputed locally",
+      "negative": "invalid session digest or event chain rejected",
+      "status": "REQUIRES_CI_EVIDENCE"
+    },
+    {
+      "id": "O2",
+      "owner": "Origin evidence cryptographically binds actual source, scope, sequence and genesis with a reviewer key",
+      "positive": "readback signature and scope/seq/hash match actual SQLite",
+      "negative": "fabricated genesis, stale sequence or wrong scope rejected",
+      "status": "REQUIRES_CI_EVIDENCE"
+    },
+    {
+      "id": "O3",
+      "owner": "Reviewer does not import cognitive core, StateVault or provider",
+      "positive": "independent process and read-only database connection observable",
+      "negative": "client attempts to mutate DB via reviewer rejected",
+      "status": "REQUIRES_CI_EVIDENCE"
+    },
+    {
+      "id": "R1",
+      "owner": "Recovery inputs are signed checkpoint, original exact packet and authenticated source readback",
+      "positive": "unsigned or different packet refused",
+      "negative": "altered state/proof/permit rejected",
+      "status": "REQUIRES_CI_EVIDENCE"
+    },
+    {
+      "id": "R2",
+      "owner": "Post-approval pre-commit failure admits only replay of the same previously signed transition",
+      "positive": "REPLAY_EXACT permitted only when current DB equals previous checkpoint",
+      "negative": "different request, wrong prior, fork denied",
+      "status": "REQUIRES_CI_EVIDENCE"
+    },
+    {
+      "id": "R3",
+      "owner": "Post-commit pre-finalize failure yields ALREADY_COMMITTED without second write",
+      "positive": "idempotent retry returns no-op and seq unchanged",
+      "negative": "double increment or second action rejected",
+      "status": "REQUIRES_CI_EVIDENCE"
+    },
+    {
+      "id": "R4",
+      "owner": "Divergent state, missing protected fence, missing signer or absent packet fail closed",
+      "positive": "failure injections before/after approval and writer commit",
+      "negative": "partial/fork reconciliation cannot silently auto-approve",
+      "status": "REQUIRES_CI_EVIDENCE"
+    },
+    {
+      "id": "B1",
+      "owner": "Census of server, session-chat, governed, direct StateVault and CLI entrypoints",
+      "positive": "registry of actual writer ownership and negative tests on protected scope",
+      "negative": "new unclassified writer/import or alternate adapter bypass fails",
+      "status": "REQUIRES_CI_EVIDENCE"
+    },
+    {
+      "id": "B2",
+      "owner": "Enrolled scope requires permit for ordinary StateVault transact/commit and cannot be deleted",
+      "positive": "cross-instance protected state resists unsigned writes",
+      "negative": "direct data mutation via API rejected",
+      "status": "REQUIRES_CI_EVIDENCE"
+    },
+    {
+      "id": "B3",
+      "owner": "State and fence checkpoint update atomically in one SQLite transaction",
+      "positive": "writer readback after forced failure unchanged, after approval increments once",
+      "negative": "drop fence update or omit signature guard detected",
+      "status": "REQUIRES_CI_EVIDENCE"
+    },
+    {
+      "id": "B4",
+      "owner": "No claim that raw SQL or physical DB ownership is blocked in same local UID",
+      "positive": "trust model and exact threat boundary checked",
+      "negative": "claim ALL_TRANSPORTS or hardware enforcement rejected",
+      "status": "REQUIRES_CI_EVIDENCE"
+    },
+    {
+      "id": "X1",
+      "owner": "Customer-held hardware/nonexportable durable key and real principal segregation",
+      "positive": "independent operator-held secrets",
+      "negative": "NOT_ATTESTED",
+      "status": "BLOCKED_EXTERNAL"
+    },
+    {
+      "id": "X2",
+      "owner": "Independent state acquisition beyond a producer-editable file",
+      "positive": "source not alterable by producer",
+      "negative": "NOT_ATTESTED",
+      "status": "BLOCKED_EXTERNAL"
+    },
+    {
+      "id": "X3",
+      "owner": "Two independently administered deployment domains and unavoidable gateway",
+      "positive": "provider cannot bypass by raw DB or other transport",
+      "negative": "NOT_ATTESTED",
+      "status": "BLOCKED_EXTERNAL"
+    },
+    {
+      "id": "X4",
+      "owner": "External reviewer and measurable operational benefit",
+      "positive": "blinded value, latency, cost and recovery evidence",
+      "negative": "NOT_ATTESTED",
+      "status": "BLOCKED_EXTERNAL"
+    }
+  ],
+  "metrics": {
+    "engineering_positive_pass_rate": "100% of E1-E4 named positive tests on exact candidate SHA",
+    "mandatory_mutation_kill_rate": "100% of source-physical mutants, green preimage mandatory",
+    "allowed_private_key_exports": 0,
+    "unauthorized_signature_operations": 0,
+    "unverified_or_stale_origin_admissions": 0,
+    "recovery_double_writes": 0,
+    "unauthorized_protected_scope_writes": 0,
+    "writer_owners": 1,
+    "external_readiness": "BLOCKED_EXTERNAL until distinct real-world attestation"
+  },
+  "checklist": {
+    "SOURCE": [
+      "No new cognitive core",
+      "One StateVault cognitive writer",
+      "Four explicit gate owners",
+      "Policy and scope deny by default",
+      "Source closure / handoff inventory reconciled"
+    ],
+    "TARGET_RUNTIME": [
+      "Independent process signer and public-key pin",
+      "Actual read-only SQLite acquisition",
+      "Before/after crash replay/no-op/fork tests",
+      "Legacy ingress refusal on enrolled scope",
+      "Physical mutation campaign voting in CI on exact SHA"
+    ],
+    "EXTERNAL": [
+      "Real key administrator different from generator",
+      "Authenticated independent storage provenance",
+      "No raw DB rights for producer at deployment",
+      "Third-party field report and ROI measured"
+    ]
+  },
+  "acceptance": "NOT_RUN; no evidence is promoted automatically; source and native tests close only if actual CI is successful on the same SHA."
+}
