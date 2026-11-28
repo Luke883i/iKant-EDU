@@ -149,3 +149,106 @@ export function renderContinuationPolicy(p){
  if(p?.schema!=='ikant-cora-post-slice-replan/1')return '';
  return "\n### Vincolo CORA · Revalidazione dopo ogni slice\n\n**DoD AND invariabile:** dopo ogni slice o cambio HEAD rivalutare l'intera superficie: 24 foglie tipizzate SOURCE/TARGET_RUNTIME/EXTERNAL, 42 DoD e 39 finding AUDIT4. Nessuna prova SOURCE/TARGET di una HEAD precedente viene promossa automaticamente; una dichiarazione `PASS_REPORTED` senza verifica autorizzata resta `NOT_ATTESTED`.\n\n**Selezione:** la prima dipendenza ancora irrisolta prevale sul numero previsto di PR. Il motore puro `scripts/roadmap-continuation.mjs` produce `survivors`, `next_step`, `no_progress_tail` e `rollback`. Fallimento senza progresso → `BLOCK_AND_REPLAN`; nessun numero massimo di iterazioni prestabilito. L'esecuzione e l'autenticazione delle prove esterne restano responsabilità del runner e dei reviewer, non del prompt o della simulazione.\n\n**Stato iniziale:** nessuna slice della proposta dichiarata completata; lo storico è vuoto. Test e mutazioni fisiche attestano il contratto del processo, non il beneficio cognitivo o la connessione MCP.\n";
 }
+
+export function verifyLocalWorkPolicy(c,a){
+ const p=c?.refactor_hypothesis?.local_work_policy,errors=[];
+ if(p?.schema!=='ikant-cora-local-first-deferred/1'||p.authority!=='SUBORDINATE_TO_SINGLE_CANONICAL_ROADMAP')return ['LOCAL_FIRST_POLICY_MISSING'];
+ const r=c.refactor_hypothesis,steps=r.sequence,expected=steps.slice(1).map(s=>s.id);
+ const gates=steps.flatMap(s=>s.gates.filter(g=>g.layer==='EXTERNAL').map(g=>g.id));
+ const external=a.dod.filter(d=>d.layer==='EXTERNAL'||d.id==='S04').map(d=>d.id);
+ if(p.status!=='PROPOSED_NOT_RUN'||p.global_gate!=='ALL_EXTERNAL_STILL_REQUIRED'||p.reviewer_defer!=='DEFERRED_NOT_WAIVED_NOT_APPROVED'||p.global_next_selection!=='K1.REVIEW_UNCHANGED')errors.push('LOCAL_FIRST_GLOBAL_AUTHORITY_FORGED');
+ if(p.first_local_slice!=='K2.LINEAGE'||!same(p.local_order,expected)||p.local_next_selection!=='FIRST_UNVERIFIED_LOCAL_SLICE')errors.push('LOCAL_FIRST_NEXT_SELECTION_DRIFT');
+ if(!same(p.external_gate_ids,gates)||gates.length!==8||!same(p.deferred_audit_ids,external)||!p.deferred_operator_source_ids?.includes('S04'))errors.push('LOCAL_FIRST_DEFERRED_COVERAGE_LOSS');
+ if(p.no_fixed_pr_count!==true||p.replan_after_each_slice!==true||p.stalled!=='BLOCK_AND_REPLAN_LOCAL_ONLY')errors.push('LOCAL_FIRST_REPLAN_DISABLED');
+ if(p.local_attestation!=='SOURCE_AND_TARGET_RUNTIME_AT_EXACT_HEAD_WITH_NATIVE_POSITIVE_NEGATIVE_AND_ROLLBACK'||p.local_result!=='LOCAL_PROTOTYPE_ONLY_NOT_RELEASE_OR_TRUTH')errors.push('LOCAL_FIRST_FALSE_EVIDENCE');
+ if(p.allowed_mode!=='FIXTURE_OR_LOOPBACK_ONLY_WITHOUT_REMOTE_CREDENTIALS_OR_SIDE_EFFECTS'||p.no_second_writer!==true||p.no_implicit_deployment!==true||p.no_fabricated_external_review!==true||p.stopped_by!=='UNSAFE_EFFECT_OR_MISSING_OWNER_OR_ORACLE')errors.push('LOCAL_FIRST_UNSAFE_SIDE_EFFECT');
+ if(!Array.isArray(p.local_slices)||!same(p.local_slices?.map(s=>s.id),expected)||p.local_slices.some(s=>['local_deliverable','external_deferred','negative_oracle'].some(k=>typeof s[k]!=='string'||s[k].length<35)))errors.push('LOCAL_FIRST_OWNERS_OR_ORACLES_MISSING');
+ if(!Array.isArray(p.rounds)||p.rounds.length!==0)errors.push('LOCAL_FIRST_UNATTESTED_HISTORY');
+ if(c?.stages?.[1]?.status!=='OPEN'||c?.stages?.[2]?.status!=='BLOCKED_EXTERNAL'||c?.stages?.[3]?.status!=='NOT_DEPLOYED'||c?.stages?.[4]?.status!=='NOT_CONNECTED'||c?.stages?.[5]?.status!=='BLOCKED_EXTERNAL')errors.push('LOCAL_FIRST_PREMATURE_STAGE_PASS');
+ if(c.refactor_hypothesis.continuation?.closure!=='SOURCE_AND_TARGET_RUNTIME_AND_EXTERNAL_AND_INHERITED')errors.push('LOCAL_FIRST_GLOBAL_AND_REMOVED');
+ return [...new Set(errors)];
+}
+// Separate local engineering lane, NOT a second roadmap. A runner-provided verifier
+// is necessary to advance ANY local step, and cannot replace external authority.
+// The existing replayContinuation continues to report K1.REVIEW as globally unresolved.
+export function replayLocalWork(c,a,rounds=[],verifyEvidence=null){
+ const errs=[...verifyContinuationContract(c,a),...verifyLocalWorkPolicy(c,a)];
+ if(errs.length)fail(errs.join(','));
+ if(!Array.isArray(rounds))fail('LOCAL_BAD_ROUNDS');
+ const p=c.refactor_hypothesis.local_work_policy;
+ const stageMap=new Map(c.refactor_hypothesis.sequence.map(s=>[s.id,s]));
+ const dodMap=new Map(a.dod.map(d=>[d.id,d]));
+ const typedMap=new Map(c.refactor_hypothesis.sequence.flatMap(s=>s.gates.map(g=>[g.id,g])));
+ const deferred=new Set(p.deferred_audit_ids);
+ let prior=null;
+ const reports=[];
+ for(let i=0;i<rounds.length;i++){
+  const round=rounds[i],expected=prior?.next_step?.slice??p.first_local_slice;
+  if(!expected||round?.index!==i+1||round?.selected_slice!==expected||!sha.test(round?.head_sha??'')||!Array.isArray(round?.observations)||typeof round.rollback!=='string'||round.rollback.length<8)fail('LOCAL_SKIP_OR_BAD_ROUND');
+  const verified=new Set(),invalid=[],seen=new Set();
+  for(const o of round.observations){
+   if(seen.has(o.id))fail('LOCAL_DUPLICATE');seen.add(o.id);
+   const d=dodMap.get(o.id),g=typedMap.get(o.id);
+   if(!d&&!g)fail('LOCAL_UNKNOWN_LEAF');
+   const layer=d?classify(d.layer):g.layer;
+   if(deferred.has(o.id)||layer==='EXTERNAL'){invalid.push(o.id+':EXTERNAL_NOT_LOCAL');continue;}
+   const shape=o.source_sha===round.head_sha&&o.layer===layer&&o.verdict==='PASS_REPORTED'&&
+    typeof o.positive_oracle==='string'&&o.positive_oracle.length>8&&
+    typeof o.negative_oracle==='string'&&o.negative_oracle.length>8&&
+    typeof o.receipt_ref==='string'&&o.receipt_ref.length>8;
+   if(!shape){invalid.push(o.id+':STALE_OR_MISSING_WITNESS');continue;}
+   if(typeof verifyEvidence==='function'&&verifyEvidence(o,{head_sha:round.head_sha,leaf:d??g,c,a,mode:'LOCAL_FIXTURE_ONLY'})===true)verified.add(o.id);
+   else invalid.push(o.id+':NOT_ATTESTED');
+  }
+  const memo=new Map();
+  function localDodPass(id,stack=new Set()){
+   if(memo.has(id))return memo.get(id);
+   if(stack.has(id))fail('LOCAL_CYCLE');
+   const d=dodMap.get(id);
+   if(!d||deferred.has(id))return false;
+   if(!verified.has(id))return false;
+   stack.add(id);
+   const okay=(d.dependencies??[]).every(dep=>{
+    // Skip external witness only for OFFLINE readiness; report it as deferred.
+    if(deferred.has(dep))return true;
+    return localDodPass(dep,stack);
+   });
+   stack.delete(id);memo.set(id,okay);return okay;
+  }
+  const ready=[];
+  for(const id of p.local_order){
+   const s=stageMap.get(id);
+   const required=s.audit4_owner_ids.filter(x=>!deferred.has(x));
+   const localGates=s.gates.filter(g=>g.layer!=='EXTERNAL');
+   const prevReady=ready.length===p.local_order.indexOf(id);
+   if(prevReady&&required.every(x=>localDodPass(x))&&localGates.every(g=>verified.has(g.id)))ready.push(id);
+   else break;
+  }
+  const nextId=p.local_order.find(id=>!ready.includes(id))??null;
+  const current=nextId?stageMap.get(nextId):null;
+  const wanted=current?[...current.audit4_owner_ids.filter(id=>!deferred.has(id)).filter(id=>!localDodPass(id)),...current.gates.filter(g=>g.layer!=='EXTERNAL'&&!verified.has(g.id)).map(g=>g.id)]:[];
+  const next=nextId?{slice:nextId,leaf:wanted[0]??null,mode:'LOCAL_SAFE_ONLY'}:null;
+  const gained=ready.filter(id=>!(prior?.ready_slices??[]).includes(id));
+  const noProgressTail=gained.length===0?(prior?.no_progress_tail??0)+1:0;
+  const status=noProgressTail>0?'BLOCK_AND_REPLAN_LOCAL_ONLY':next?'LOCAL_WORK_CONTINUES':'LOCAL_PROTOTYPES_READY_EXTERNAL_DEFERRED';
+  const report={iteration:i+1,head_sha:round.head_sha,selected_slice:round.selected_slice,
+   ready_slices:ready,next_step:next,status,no_progress_tail,
+   deferred_external:[...p.external_gate_ids,...p.deferred_audit_ids],
+   refused_claims:invalid,rollback:round.rollback,
+   global_next:'K1.REVIEW',global_acceptance:'BLOCKED_EXTERNAL_NOT_WAIVED'};
+  if(round.reported_global_pass===true||round.reported_external_closed===true)fail('LOCAL_FORGED_GLOBAL_PASS');
+  if(round.reported_next!==undefined&&!same(round.reported_next,next))fail('LOCAL_FORGED_NEXT');
+  reports.push(report);prior=report;
+  if(noProgressTail>0&&i<rounds.length-1)fail('LOCAL_STALL_REQUIRES_REPLAN');
+ }
+ return {schema:'ikant-cora-local-progress/1',status:'PASS_SCOPED_POLICY_ONLY',
+  final:prior??{status:'NOT_RUN',next_step:{slice:p.first_local_slice,leaf:null,mode:'LOCAL_SAFE_ONLY'},
+   deferred_external:[...p.external_gate_ids,...p.deferred_audit_ids],
+   ready_slices:[],global_next:'K1.REVIEW',global_acceptance:'BLOCKED_EXTERNAL_NOT_WAIVED',
+   no_progress_tail:0},reports};
+}
+
+export function renderLocalWorkPolicy(p){
+ if(p?.schema!=='ikant-cora-local-first-deferred/1')return '';
+ return "\n### CORA · Sviluppo locale prima delle approvazioni esterne\n\n**Regola:** le approvazioni esterne sono `DEFERRED_NOT_WAIVED_NOT_APPROVED`, non eliminate. La chiusura globale rimane K1.REVIEW → ... → K5.VALUE, con tutti gli AND necessari. Sulla stessa roadmap si può invece avanzare in modalità `LOCAL_SAFE_ONLY` senza credenziali reali, deployment o auto-certificazioni.\n\n**Prossimo sviluppo realizzabile:** `K2.LINEAGE` con fixture, deduplicazione delle fonti, ritrattazione selettiva, test positivi e negativi sulla HEAD Git. La revisione K1, l'issuer OAuth, la verifica privacy, Render live, ChatGPT workspace, valutatori e trial ciechi restano esterni, registrati come mancanti.\n\n| Slice | Noi due possiamo sviluppare e testare | Richiede soggetto o prova esterna prima di chiudere globalmente |\n| --- | --- | --- |\n| K2.LINEAGE | Dedupe source families, local revocation and expiry against fixtures; no real issuer claim | Trusted issuer/OAuth, external privacy/security reviewer, actual consent |\n| K2.PRECOMMIT | Deterministic signed-structure forecast before synthetic outcomes, claim-specific revisions | Independent externally authenticated truth/outcome issuer |\n| K2.DELTA | Build a pure versioned delta with StateVault's existing single writer | Independent reality check on observations and any final outcome validity |\n| K2.CONSUMER | Make actual next-turn choice depend on bounded delta with same-model local ablation | Independent end-user quality evaluation, true outcome labels |\n| K3.STAGING | Prepare signed release packet, TLS/auth/rollback checks in isolated target-native or loopback fixtures | Actual Render tenant/project ownership, live signed deployment, reviewer admission |\n| K4.CHATGPT | Implement MCP descriptor/identity/retry and local SDK and restart/100-turn simulation | Authorized actual ChatGPT workspace owner and native client observation |\n| K5.VALUE | Preregister six-arm experiment, same LLM held-out protocol, ablations, cost and risk metrics | Independent blinded participants and evaluators, authorized model/provider accounts |\n\n**Confine di sicurezza:** un test con fixture o SDK loopback non diventa una firma OAuth, un rilascio Render, un client ChatGPT nativo o una prova di efficacia sugli utenti. Dopo ogni slice si rivalutano le 24 foglie, i 42 DoD e i 39 finding. `LOCAL_PROTOTYPE_ONLY_NOT_RELEASE_OR_TRUTH` non può promuovere K1/K2/K3/K4/K5 a PASS. Nessun numero fisso di PR future.\n";
+}

@@ -200,3 +200,21 @@
 **Selezione:** la prima dipendenza ancora irrisolta prevale sul numero previsto di PR. Il motore puro `scripts/roadmap-continuation.mjs` produce `survivors`, `next_step`, `no_progress_tail` e `rollback`. Fallimento senza progresso → `BLOCK_AND_REPLAN`; nessun numero massimo di iterazioni prestabilito. L'esecuzione e l'autenticazione delle prove esterne restano responsabilità del runner e dei reviewer, non del prompt o della simulazione.
 
 **Stato iniziale:** nessuna slice della proposta dichiarata completata; lo storico è vuoto. Test e mutazioni fisiche attestano il contratto del processo, non il beneficio cognitivo o la connessione MCP.
+
+### CORA · Sviluppo locale prima delle approvazioni esterne
+
+**Regola:** le approvazioni esterne sono `DEFERRED_NOT_WAIVED_NOT_APPROVED`, non eliminate. La chiusura globale rimane K1.REVIEW → ... → K5.VALUE, con tutti gli AND necessari. Sulla stessa roadmap si può invece avanzare in modalità `LOCAL_SAFE_ONLY` senza credenziali reali, deployment o auto-certificazioni.
+
+**Prossimo sviluppo realizzabile:** `K2.LINEAGE` con fixture, deduplicazione delle fonti, ritrattazione selettiva, test positivi e negativi sulla HEAD Git. La revisione K1, l'issuer OAuth, la verifica privacy, Render live, ChatGPT workspace, valutatori e trial ciechi restano esterni, registrati come mancanti.
+
+| Slice | Noi due possiamo sviluppare e testare | Richiede soggetto o prova esterna prima di chiudere globalmente |
+| --- | --- | --- |
+| K2.LINEAGE | Dedupe source families, local revocation and expiry against fixtures; no real issuer claim | Trusted issuer/OAuth, external privacy/security reviewer, actual consent |
+| K2.PRECOMMIT | Deterministic signed-structure forecast before synthetic outcomes, claim-specific revisions | Independent externally authenticated truth/outcome issuer |
+| K2.DELTA | Build a pure versioned delta with StateVault's existing single writer | Independent reality check on observations and any final outcome validity |
+| K2.CONSUMER | Make actual next-turn choice depend on bounded delta with same-model local ablation | Independent end-user quality evaluation, true outcome labels |
+| K3.STAGING | Prepare signed release packet, TLS/auth/rollback checks in isolated target-native or loopback fixtures | Actual Render tenant/project ownership, live signed deployment, reviewer admission |
+| K4.CHATGPT | Implement MCP descriptor/identity/retry and local SDK and restart/100-turn simulation | Authorized actual ChatGPT workspace owner and native client observation |
+| K5.VALUE | Preregister six-arm experiment, same LLM held-out protocol, ablations, cost and risk metrics | Independent blinded participants and evaluators, authorized model/provider accounts |
+
+**Confine di sicurezza:** un test con fixture o SDK loopback non diventa una firma OAuth, un rilascio Render, un client ChatGPT nativo o una prova di efficacia sugli utenti. Dopo ogni slice si rivalutano le 24 foglie, i 42 DoD e i 39 finding. `LOCAL_PROTOTYPE_ONLY_NOT_RELEASE_OR_TRUTH` non può promuovere K1/K2/K3/K4/K5 a PASS. Nessun numero fisso di PR future.
