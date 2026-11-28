@@ -234,7 +234,7 @@ export function replayLocalWork(c,a,rounds=[],verifyEvidence=null){
   const noProgressTail=gained.length===0?(prior?.no_progress_tail??0)+1:0;
   const status=noProgressTail>0?'BLOCK_AND_REPLAN_LOCAL_ONLY':next?'LOCAL_WORK_CONTINUES':'LOCAL_PROTOTYPES_READY_EXTERNAL_DEFERRED';
   const report={iteration:i+1,head_sha:round.head_sha,selected_slice:round.selected_slice,
-   ready_slices:ready,accepted_ids,gained,next_step:next,status,no_progress_tail,
+   ready_slices:ready,accepted_ids,gained,next_step:next,status,no_progress_tail:noProgressTail,
    deferred_external:[...p.external_gate_ids,...p.deferred_audit_ids],
    refused_claims:invalid,rollback:round.rollback,
    global_next:'K1.REVIEW',global_acceptance:'BLOCKED_EXTERNAL_NOT_WAIVED'};
