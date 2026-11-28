@@ -1,0 +1,196 @@
+{
+  "schema": "ikant-k2-cognitive-consumer-dod/1",
+  "authority": "SUBORDINATE_TO_CANONICAL_K0_K5",
+  "target": "Luke883i/iKant-EDU",
+  "base": "b41d9be50c592b087ee20799f8743a0e4e01a2c4",
+  "stage": "K2.CONSUMER",
+  "status": "NOT_ATTESTED_UNTIL_EXACT_HEAD_TARGET_NATIVE",
+  "abstract_dod": "When a valid K2.3 CognitiveDelta has been applied to a particular claim, iKant must use it to change the next genuinely consumed decision (answer, verify, abstain, or propose cautious revision) only for that claim and only within the existing safe authority boundary. Holding the same state, request, provider, input time and predecision inputs constant, selectively removing just the delta consumer must remove that change; revocation, rollback, unrelated questions and forged local evidence cannot create an effect. This local decision contrast is not proof of cognitive benefit in the world.",
+  "global_engineering_dod": "An exact SOURCE owned by existing src/core.mjs and canonical roadmap, a TARGET_RUNTIME native positive-and-negative oracle on the same pinned Git commit demonstrating actually consumed decision and response/prompt differences, scope, precedence, rollback, byte-bound receipt, same-state delta-only ablation and independently specified physical source mutations, AND EXTERNAL independently authenticated issuer and privacy/security review plus pre-registered blinded same-model improvement assessment are necessary for global product acceptance. An omitted EXTERNAL branch cannot be averaged away by green CI or a self-hashed local simulation.",
+  "global_and": [
+    {
+      "id": "K24.G.S",
+      "layer": "SOURCE",
+      "requires": [
+        "K24.I1",
+        "K24.I5"
+      ],
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "K24.G.T",
+      "layer": "TARGET_RUNTIME",
+      "requires": [
+        "K24.I2",
+        "K24.I3",
+        "K24.I4"
+      ],
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "K24.G.E",
+      "layer": "EXTERNAL",
+      "requires": [
+        "K2.CONSUMER:E",
+        "X08",
+        "K5:BLINDED_BENEFIT"
+      ],
+      "status": "BLOCKED_EXTERNAL"
+    }
+  ],
+  "intermediate": [
+    {
+      "id": "K24.I1",
+      "owner": "Existing evaluateCausalLesion and cognitiveTurn decision path",
+      "requires": [
+        "K24.L1",
+        "K24.L3"
+      ],
+      "positive": "A real postrevision next-turn mode and response differ from identical baseline, not only telemetry",
+      "negative": "Mode unchanged or new second cognitive planner invented"
+    },
+    {
+      "id": "K24.I2",
+      "owner": "Existing K2.3 scoped delta validity, trust and safety precedence",
+      "requires": [
+        "K24.L2",
+        "K24.L6"
+      ],
+      "positive": "Exact claim match, valid APPLIED lineage and action/authority barriers without unrelated contamination",
+      "negative": "Forged, revoked, unrelated or material-action source assertion controls another choice"
+    },
+    {
+      "id": "K24.I3",
+      "owner": "Exact same-state selective lesion and existing bounded response/provider",
+      "requires": [
+        "K24.L4",
+        "K24.L5"
+      ],
+      "positive": "Ablating delta only removes effect; same provider with identical input gets a distinct mode; local receipt binds answer",
+      "negative": "Different initial states or hidden provider make a spurious mode-only contrast"
+    },
+    {
+      "id": "K24.I4",
+      "owner": "Target-native independently expected physical mutations",
+      "requires": [
+        "K24.L7",
+        "K24.L4"
+      ],
+      "positive": "All lesions have green targeted baseline and separately red physical negative oracle",
+      "negative": "A false positive test, invalid anchor or surviving mutant passes as proof"
+    },
+    {
+      "id": "K24.I5",
+      "owner": "Canonical roadmap and AUDIT4 R12-R13 owner, K5 research boundary",
+      "requires": [
+        "K24.L8",
+        "K24.L6"
+      ],
+      "positive": "R12 and R13 gain a local functional prototype while external truth, safety review and real beneficial effect remain open",
+      "negative": "Receipt, source check or caller fixture is advertised as independently verified world truth or scientific benefit"
+    }
+  ],
+  "local": [
+    {
+      "id": "K24.L1",
+      "owner": "src/core.mjs#evaluateCausalLesion same existing decision owner",
+      "oracle": "K24 RED 01",
+      "counterexample": "Missing selective in-core delta lesion or only display label changes"
+    },
+    {
+      "id": "K24.L2",
+      "owner": "src/core.mjs#applicableCognitiveDelta strict claim scope",
+      "oracle": "K24 06",
+      "counterexample": "Lexical overlap or an unrelated question inherits an active revision"
+    },
+    {
+      "id": "K24.L3",
+      "owner": "src/core.mjs#localMode and conditional bounded deltaDecisionMode",
+      "oracle": "K24 03",
+      "counterexample": "A reported uncertainty is converted into unqualified factual certainty"
+    },
+    {
+      "id": "K24.L4",
+      "owner": "src/core.mjs#evaluateCognitiveDeltaAblation read-only same-state oracle",
+      "oracle": "K24 07",
+      "counterexample": "The control and treatment start from different states or the lesion removes other faculties"
+    },
+    {
+      "id": "K24.L5",
+      "owner": "src/core.mjs#cognitiveTurn actual mode fallback provider receipt",
+      "oracle": "K24 02",
+      "counterexample": "A policy label changes but the actual next-turn output or receipt does not"
+    },
+    {
+      "id": "K24.L6",
+      "owner": "src/core.mjs#validateState, rollback and material-action boundary",
+      "oracle": "K24 10",
+      "counterexample": "A reported delta authorizes a payment, external truth or survives a revoked source"
+    },
+    {
+      "id": "K24.L7",
+      "owner": "scripts/k2-cognitive-consumer-mutants.mjs physical lesions",
+      "oracle": "K24 12",
+      "counterexample": "A forged delta is consumed or mutation survives target-native negative oracle"
+    },
+    {
+      "id": "K24.L8",
+      "owner": "contracts/canonical-roadmap.json AUDIT4 R12-R13 mapped owners",
+      "oracle": "K24 15",
+      "counterexample": "Cognitive efficacy, external issuer or a new GOLD/second writer is falsely declared"
+    }
+  ],
+  "inherited_audit4": {
+    "local_prototype": [
+      "R12",
+      "R13"
+    ],
+    "source_prerequisites": [
+      "R07",
+      "R08",
+      "R09",
+      "R11"
+    ],
+    "external_truth_pending": [
+      "R10",
+      "R16",
+      "R23",
+      "X08"
+    ],
+    "scientific_pending": [
+      "R14",
+      "X01",
+      "X02",
+      "X03",
+      "X04",
+      "X05",
+      "X06",
+      "X09"
+    ]
+  },
+  "confines": {
+    "same_state": "EXACT_INPUT_STATE_AND_TIME_ONE_FLAG_DELTA_ONLY",
+    "provider": "SAME_OPTIONAL_INJECTED_FUNCTION_NOT_INDEPENDENT_LLM_TRIAL",
+    "factual_claim_status": "UNCHANGED",
+    "calibration": "UNCHANGED",
+    "working_state": "K2.3_APPLIED_UNMODIFIED",
+    "world_truth": "NOT_ATTESTED",
+    "independent_world_evidence": false,
+    "external_benefit": "NOT_MEASURED",
+    "new_gold": false,
+    "second_writer": false,
+    "material_action": false,
+    "real_issuer": "DEFERRED",
+    "independent_reviewer": "DEFERRED",
+    "blinded_benefit": "K5_DEFERRED",
+    "mutation_surface": "REAL_PHYSICAL_CORE_SOURCE",
+    "roadmap_recheck": "AFTER_EVERY_SLICE_ALL_UNRESOLVED_AND_LEAVES_AND_NEW_MINIMAL_PATH"
+  },
+  "acceptance": {
+    "local": "SOURCE_AND_TARGET_RUNTIME_AND_PHYSICAL_NEGATIVE_AT_EXACT_HEAD",
+    "global": "BLOCKED_EXTERNAL",
+    "merge": "HUMAN_ONLY",
+    "release": "NOT_AUTHORIZED",
+    "rollback": "Revert this PR; pre-K2.4 mode can be re-enabled by ablateCognitiveDelta=true; no remote state or database migration."
+  }
+}

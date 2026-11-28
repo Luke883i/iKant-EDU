@@ -184,7 +184,7 @@ test('K23 18: active cognitive revision is observable and logical undo restores 
  const active=core.cognitiveRevisionView(a.state,{claimId:'weather'},P,S);
  assert.equal(active.working_status,'RECHECK_REPORTED_DISAGREEMENT');
  assert.equal(active.deltaSha256,d.deltaSha256);
- assert.equal(active.decision_effect,'NOT_CONNECTED_K2_4');
+ assert.equal(active.decision_effect,'CONDITIONAL_K2_4_CORE_CONSUMER');
  const reverted=undo(a.state,d.id);
  const after=core.cognitiveRevisionView(reverted.state,{claimId:'weather'},P,S);
  assert.equal(after.working_status,'UNREVIEWED');

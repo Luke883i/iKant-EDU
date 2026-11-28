@@ -159,6 +159,10 @@ jobs:
         run: node scripts/k2-cognitive-delta-check.mjs
       - name: K2.3 CognitiveDelta physical source falsifiers
         run: node scripts/k2-cognitive-delta-mutants.mjs
+      - name: K2.4 cognitive consumer SOURCE backward-AND contract
+        run: node scripts/k2-cognitive-consumer-check.mjs
+      - name: K2.4 physical causal-decision source falsifiers
+        run: node scripts/k2-cognitive-consumer-mutants.mjs
       - name: AUDIT4 complete semantic absorption AND graph
         run: node scripts/audit4-absorption-check.mjs --check
       - name: AUDIT4 physical counterexamples to lossless absorption
