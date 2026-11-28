@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
-import {initialState,addEvidence,validateState,precommitClaimForecast,reconcileClaimOutcome,retractSourceFamily as __retractSourceFamily} from '../src/core.mjs';
+import {initialState,addEvidence,validateState,precommitClaimForecast,reconcileClaimOutcome,retractSourceFamily as __retractSourceFamily,recordMemory,forgetMemory} from '../src/core.mjs';
 import {StateVault} from '../src/store.mjs';
 const P='student',S='lesson';
 const T0='2026-11-28T10:00:00.000Z',T1='2026-11-29T10:00:00.000Z',T2='2026-11-29T11:00:00.000Z';
@@ -148,4 +148,17 @@ test('K22 16: contested claim predicts UNDETERMINED and stays unresolved by repo
  assert.equal(z.status,'UNRESOLVED_AS_REPORTED');
  assert.equal(z.state.claims.weather.status,'CONTESTED');
  assert.equal(z.state.calibration.total,0);
+});
+
+test('K22 17: withdrawal of any memory-dependent family invalidates a two-source seal',()=>{
+ let s=initialState(P,S);
+ s=recordMemory(s,{id:'private',text:'Valutazione temporanea proveniente dalla memoria'},P,S).state;
+ s=addEvidence(s,{claimId:'weather',statement:'Domani piovera',sourceId:'private',sourceType:'memory',observedAt:T0},P,S).state;
+ s=addEvidence(s,{claimId:'weather',statement:'Domani piovera',sourceId:'retained',sourceType:'document',sourceBody:'Una seconda fonte distinta',observedAt:T0},P,S).state;
+ const before=seal(s).state;
+ assert.equal(before.forecasts[0].basisFamilies.length,2);
+ const forgotten=forgetMemory(before,'private',P,S).state;
+ assert.equal(forgotten.claims.weather.supports.length,1);
+ assert.throws(()=>observe(forgotten),/FORECAST_BASIS_WITHDRAWN/);
+ assert.equal(before.forecasts[0].outcome,null);
 });
