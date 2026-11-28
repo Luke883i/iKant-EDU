@@ -1,0 +1,166 @@
+{
+  "schema": "ikant-edu-customer-governance-reticulum/1",
+  "base_head": "ba31d7114772545a0cbef4a60834edafbbf5e477",
+  "abstract_dod": "A distinct operator signs an immutable, scoped rule; provider output cannot modify it; the existing single StateVault writer admits or denies a turn before commit; a separate read-only process reproduces the rule decision from a reviewer-supplied trusted key and state snapshots; a challenge is cryptographically bound to the decision without self-authorizing reversal.",
+  "claim_scope": "OPT_IN_LOCAL_GOVERNED_SESSION_ONLY_NOT_ALL_TRANSPORTS",
+  "and_root": "LOCAL_GOVERNANCE_SCOPED",
+  "gates": {
+    "LOCAL_GOVERNANCE_SCOPED": [
+      "AUTHORITY",
+      "ENFORCEMENT",
+      "STATE",
+      "CONTESTABILITY",
+      "REVIEWER",
+      "EXTERNAL"
+    ],
+    "AUTHORITY": [
+      "A01",
+      "A02"
+    ],
+    "ENFORCEMENT": [
+      "E01",
+      "E02"
+    ],
+    "STATE": [
+      "S01",
+      "S02"
+    ],
+    "CONTESTABILITY": [
+      "C01",
+      "C02"
+    ],
+    "REVIEWER": [
+      "V01",
+      "V02"
+    ],
+    "EXTERNAL": [
+      "X01",
+      "X02",
+      "X03"
+    ]
+  },
+  "leaves": [
+    {
+      "id": "A01",
+      "owner": "operator-held Ed25519 private key, trusted public key pinned outside producer",
+      "positive": "Signature and policy revision pinned before turn",
+      "negative": "Forgery, self-key, wrong key, old revision rejected",
+      "surface": "src/governed-session.mjs",
+      "status": "TARGET_NATIVE_TEST"
+    },
+    {
+      "id": "A02",
+      "owner": "operator",
+      "positive": "Policy and claim scope chosen outside LLM and text",
+      "negative": "Input attempts to set claim, policy or scope denied",
+      "surface": "test/governance.test.mjs",
+      "status": "TARGET_NATIVE_TEST"
+    },
+    {
+      "id": "E01",
+      "owner": "existing cognitive core",
+      "positive": "Only state with allowed attributed support and no contradiction proceeds",
+      "negative": "Contradiction/missing source disallows even if LLM generates persuasion",
+      "surface": "src/governed-session.mjs",
+      "status": "TARGET_NATIVE_TEST"
+    },
+    {
+      "id": "E02",
+      "owner": "governed adapter",
+      "positive": "Length cap and local receipt validated before commit",
+      "negative": "Overlong candidate denied, independent reviewer requires separately supplied candidate",
+      "surface": "scripts/verify-governance.mjs",
+      "status": "TARGET_NATIVE_TEST"
+    },
+    {
+      "id": "S01",
+      "owner": "existing StateVault",
+      "positive": "Single transactional writer; admitted turn increments seq once",
+      "negative": "Denied turn and repeated request id leave state unchanged",
+      "surface": "src/store.mjs",
+      "status": "TARGET_NATIVE_TEST"
+    },
+    {
+      "id": "S02",
+      "owner": "governed adapter",
+      "positive": "Prior/post state SHA-256 plus request/answer/core receipt bounded",
+      "negative": "Altered snapshot or answer cannot pass independent replay",
+      "surface": "src/governed-session.mjs",
+      "status": "TARGET_NATIVE_TEST"
+    },
+    {
+      "id": "C01",
+      "owner": "independent human challenger",
+      "positive": "Challenge references exact decision SHA and reason",
+      "negative": "Altered reference rejected",
+      "surface": "scripts/verify-governance.mjs",
+      "status": "TARGET_NATIVE_TEST"
+    },
+    {
+      "id": "C02",
+      "owner": "human operator",
+      "positive": "Challenge status human-review-only and no automatic reversal",
+      "negative": "Self-authorized revision rejected",
+      "surface": "test/governance.test.mjs",
+      "status": "TARGET_NATIVE_TEST"
+    },
+    {
+      "id": "V01",
+      "owner": "separate reviewer CLI",
+      "positive": "No imports from provider, core or vault; separate process validates policy/evidence",
+      "negative": "Mutated signature, state, answer, receipt or decision rejected",
+      "surface": "scripts/verify-governance.mjs",
+      "status": "TARGET_NATIVE_TEST"
+    },
+    {
+      "id": "V02",
+      "owner": "reviewer trust root",
+      "positive": "Key, before/after state, request, answer and core receipt supplied independently of proof",
+      "negative": "Proof alone insufficient; missing inputs cause fail closed",
+      "surface": "scripts/verify-governance.mjs",
+      "status": "TARGET_NATIVE_TEST"
+    },
+    {
+      "id": "X01",
+      "owner": "customer/deployment",
+      "positive": "Actual customer-owned key, policy lifecycle and signed state lineage",
+      "negative": "Operator secretly controls purported customer keys",
+      "surface": "NOT_ATTESTED",
+      "status": "BLOCKED_EXTERNAL"
+    },
+    {
+      "id": "X02",
+      "owner": "product research",
+      "positive": "Independent third-party reviewer, usability and policy-change contest study",
+      "negative": "Reviewer merely runs author-provided tests",
+      "surface": "NOT_ATTESTED",
+      "status": "BLOCKED_EXTERNAL"
+    },
+    {
+      "id": "X03",
+      "owner": "integration",
+      "positive": "All actual action-taking transports enforce same operator policy, proven fail-closed bypass tests",
+      "negative": "MCP/legacy path bypasses policy or unsigned rollout",
+      "surface": "NOT_ATTESTED",
+      "status": "BLOCKED_EXTERNAL"
+    }
+  ],
+  "source_owner_rules": {
+    "core": "src/core.mjs (unchanged)",
+    "writer": "src/store.mjs (unchanged)",
+    "policy": "src/governed-session.mjs (new scoped entry only)",
+    "verifier": "scripts/verify-governance.mjs (read-only and no core import)",
+    "no_second_core": true,
+    "no_second_writer": true
+  },
+  "limitations": [
+    "Only source-attributed status is checked; individual propositions in free-form answer are NOT independently fact checked.",
+    "Local SHA-256 self receipts do not prove third-party authenticity.",
+    "Public key and state snapshots must be trusted through channels independent of producer.",
+    "Policy rollback across process restarts is NOT prevented without external trusted monotonic counter.",
+    "No action-taking tools or other transports are protected by this opt-in path.",
+    "Mock provider substitution does not prove live vendor portability.",
+    "Customer sovereignty, human benefit and external operational acceptance NOT_ATTESTED."
+  ],
+  "overall_acceptance": "SOURCE_AND_TARGET_NATIVE_PASS_SCOPED_ONLY; EXTERNAL_NOT_ATTESTED; PRODUCT_NOT_CLOSED"
+}
