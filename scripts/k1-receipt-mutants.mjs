@@ -12,7 +12,8 @@ const lesions=[
  ['material_permission',"result.permissions?.material_action!==false",'false','MATERIAL'],
  ['independent_benefit',"result.external_benefit!=='NOT_MEASURED'",'false','BENEFIT'],
  ['extra_receipt_claim',"Object.keys(r).sort().join('|')!==LOCAL_RECEIPT_FIELDS",'false','EXTRA'],
- ['privacy_honesty',"result.privacy?.raw_user_traits_persisted!==false",'false','PRIVACY']
+ ['privacy_honesty',"result.privacy?.raw_user_traits_persisted!==false",'false','PRIVACY'],
+ ['fake_external_source_witness',"result.evidence?.verified_external!==0",'false','EVIDENCE']
 ];
 function run(modulePath,mode){
  const code=[
@@ -28,6 +29,7 @@ function run(modulePath,mode){
   "if(mode==='MATERIAL')x.permissions.material_action=true;",
   "if(mode==='BENEFIT')x.external_benefit='PROVEN';",
   "if(mode==='PRIVACY')x.privacy.raw_user_traits_persisted=true;",
+  "if(mode==='EVIDENCE')x.evidence.verified_external=1;",
   "if(mode==='EXTRA')x.receipt.native_approval='APPROVED';",
   "if(mode!=='PSYCHE'&&mode!=='EXTRA'){",
   " const {receipt,...pub}=x;",

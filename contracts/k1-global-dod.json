@@ -45,8 +45,8 @@
       "id": "A_SCOPE",
       "layer": "TARGET_RUNTIME",
       "owner": "src/core.mjs",
-      "positive": "Local self-receipt never claims actor/consent/external truth or independent signature",
-      "negative": "Rehash public fields plus forged actor, material permission, benefit or privacy still rejected",
+      "positive": "Local self-receipt never claims actor/consent/external truth or independent signature In particular, evidence.verified_external MUST remain 0 on a local-only core receipt.",
+      "negative": "Rehash public fields plus forged actor, material permission, benefit or privacy still rejected A locally rehashed false external source verification count is refused.",
       "test": "K1a R01",
       "status": "NOT_ATTESTED"
     },

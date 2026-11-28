@@ -955,6 +955,7 @@ export function verifyLocalTurnReceipt({state,result,text,media=null,principal='
       result.permissions?.external_execution!==false ||
       result.native_chat_actor!=='NOT_ATTESTED' ||
       result.external_benefit!=='NOT_MEASURED' ||
+      result.evidence?.verified_external!==0 ||
       result.privacy?.raw_user_traits_persisted!==false ||
       result.intent?.authoritative!==false ||
       result.world?.body!=='NO_BODY' ||

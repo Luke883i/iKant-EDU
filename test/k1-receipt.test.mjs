@@ -33,6 +33,7 @@ test('K1a R01: recomputing the UNSIGNED self-hash is not external permission or 
  for(const mutate of [
   x=>x.native_chat_actor='AUTHENTIC_CHATGPT_USER',
   x=>x.external_benefit='MEASURED',
+  x=>x.evidence.verified_external=100,
   x=>x.permissions.material_action=true,
   x=>x.permissions.external_execution=true,
   x=>x.privacy.raw_user_traits_persisted=true,
