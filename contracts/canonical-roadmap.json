@@ -519,7 +519,7 @@
         "requires": [
           "K2.CONSUMER"
         ],
-        "owner": "Release and security owners",
+        "owner": "Release, Render deployment and independent security reviewers",
         "audit4_owner_ids": [
           "R24"
         ],

@@ -167,7 +167,7 @@
 
 **Rollback:** Turn off experimental consumer; replay bounded original choice and compare.
 
-**K3.STAGING — dipende da:** K2.CONSUMER; **owner:** Release and security owners; **DoD AUDIT4 owner:** R24; **prototipi K5 non promossi:** —.
+**K3.STAGING — dipende da:** K2.CONSUMER; **owner:** Release, Render deployment and independent security reviewers; **DoD AUDIT4 owner:** R24; **prototipi K5 non promossi:** —.
 
 - SOURCE / K3.STAGING:S: K1 signed bundle and tree tie exact staging release to approved source **Negativo:** Mutate or omit prerequisite Git/source/owner contract: reject; never infer approval from a manifest. [NOT_RUN]
 - TARGET_RUNTIME / K3.STAGING:T: Negative ingress and identity tests validate TLS, one-tool contract, no memory default and real rollback drill **Negativo:** Physically mutate the owned behavior and compare with a green positive and separately expected red negative oracle. [NOT_RUN]
