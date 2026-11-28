@@ -11,7 +11,7 @@ test('K21 RED 01: exact core surface exists without a second writer/Gold',()=>{
  assert.equal(typeof core.retractSourceFamily,'function','K21_RETRACTION_CONSUMER_MISSING');
  assert.equal(typeof core.sourceFamilySummary,'function','K21_FAMILY_SUMMARY_CONSUMER_MISSING');
 });
-test('K21 02 SOURCE FAMILY: copied aliases count as one family without rewriting source IDs',()=>{
+test('K21 02 SOURCE FAMILY: copied aliases count as one family without rewriting source IDs',async()=>{
  let s=add(norm(),'aliasA',f1);
  s=add(s,'aliasB',f1);
  assert.equal(s.claims.claimA.supports.length,2);
@@ -22,6 +22,8 @@ test('K21 02 SOURCE FAMILY: copied aliases count as one family without rewriting
  assert.equal(total.source_alias_count,2);
  assert.equal(total.source_family_count,1);
  assert.equal(total.verified_external,0);
+ const turn=await core.cognitiveTurn({text:'Valuta la documentazione',state:s,principal:'student',session:'lesson',now:'2026-11-28T00:00:00.000Z'});
+ assert.equal(turn.result.evidence.source_distinct_total,1);
 });
 test('K21 03 FAMILY IDENTITY: rebinding same alias to different family is rejected across claims',()=>{
  let s=add(norm(),'same_id',f1);
@@ -76,4 +78,19 @@ test('K21 08 no forged external identity: same hash is not independent source ve
  assert.equal(t.verified_external,0);
  assert.equal(t.evidence_class,'CALLER_ATTRIBUTED_NOT_WORLD_VERIFIED');
  assert.equal(s.claims.claimA.supports[0].verified_external,false);
+});
+
+test('K21 09 StateVault single-writer transaction and failed mutation roll back atomically',async()=>{
+ const {StateVault}=await import('../src/store.mjs');
+ const vault=new StateVault();
+ await vault.transact('student','lesson',s=>core.addEvidence(s,
+ {claimId:'claimA',statement:'La fonte dice A',sourceId:'a',sourceType:'document',sourceFingerprint:f1},'student','lesson'),{eventType:'EVIDENCE'});
+ const seq=vault.load('student','lesson').seq;
+ await assert.rejects(()=>vault.transact('student','lesson',s=>core.addEvidence(s,
+ {claimId:'claimB',statement:'La fonte dice B',sourceId:'a',sourceType:'document',sourceFingerprint:f2},'student','lesson'),{eventType:'EVIDENCE'}),/SOURCE_FAMILY_REBIND_FORBIDDEN/);
+ assert.equal(vault.load('student','lesson').seq,seq);
+ const out=await vault.transact('student','lesson',s=>core.retractSourceFamily(s,{sourceFingerprint:f1},'student','lesson'),{eventType:'REVOKE_SOURCE_FAMILY'});
+ assert.equal(out.status,'SOURCE_FAMILY_REVOKED');
+ assert.ok(vault.load('student','lesson').revokedSourceFingerprints.includes(f1));
+ assert.equal(vault.load('other','lesson').revokedSourceFingerprints.length,0);
 });
