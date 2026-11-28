@@ -17,7 +17,7 @@ A user-appointed operator can govern rules, block unauthorized state updates, in
 
 ## Reticular completion and falsification
 
-All 14 engineering leaves K1–K3, O1–O3, R1–R4, B1–B4 must have owner, acceptance check, adversarial mutation and CI evidence on the SAME pinned source. An independent DAG/reachability oracle rejects cycles, nonexistent dependencies, duplicate obligations and premature external readiness. The mutation harness requires every named preimage test to be green before a killed lesion counts as evidence. Historic governance, session-chat and MCP oracles remain voting.
+All 16 engineering leaves K1–K4, O1–O3, R1–R4, B1–B5 must have owner, acceptance check, adversarial mutation and CI evidence on the SAME pinned source. An independent DAG/reachability oracle rejects cycles, nonexistent dependencies, duplicate obligations and premature external readiness. The mutation harness requires every named preimage test to be green before a killed lesion counts as evidence. Historic governance, session-chat and MCP oracles remain voting.
 
 Run from the full source-qualified checkout:
 
@@ -34,3 +34,20 @@ The new non-extractable key is ephemeral and protected **at the WebCrypto API bo
 **External gates X1–X4 stay BLOCKED_EXTERNAL:** actual customer-held durable non-exportable key; authenticated provenance from storage not editable by producer; unavoidable cross-host gateway/OS access separation; third-party review and measured security, latency, availability, and commercial value. These do NOT become PASS because of GitHub tests. The new service is test-only and not automatically wired into ChatGPT, Render, MCP, or all existing production deployments.
 
 **Decision ceiling:** independently reproducible engineering of a local protocol, not independent customer sovereignty in production.
+
+## S4 kernel-level negative proof (Ubuntu CI only)
+
+The Linux kernel test creates **three separate ephemeral UIDs**: the cognitive-state
+writer owns a 0640 SQLite file, the reviewer belongs to a read-only state group,
+and the generator has no state/group credentials. The reviewer owns its own
+0700 signing-key directory and 0600 test-only key file. The test witnesses that
+the reviewer can read the SQLite source but not write it, while the generator
+cannot open the database through raw SQLite or read any reviewer secret.
+The writer cannot read the reviewer secret. This is exercised as a voting CI
+step by scripts/sovereignty-posix-isolation.sh and tested with **two physical
+permission lesions** in scripts/sovereignty-posix-mutants.mjs.
+
+This is a **real POSIX permission boundary within a disposable GitHub CI runner**,
+not evidence that a customer's production identities, HSM, backup permissions,
+containers, cloud control plane or raw SQL privileges have been configured.
+The test secret is an inert placeholder, not a real signing key.

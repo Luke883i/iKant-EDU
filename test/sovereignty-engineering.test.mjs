@@ -200,7 +200,10 @@ test('S4 B1-B4: protected scope denies direct, MCP, session-chat and delete afte
 test('E-GLOBAL: machine-check reticulum acyclic, reachable, exhaustive, external not promoted',()=>{
  const d=JSON.parse(readFileSync(new URL('../contracts/sovereignty-engineering-reticulum.json',import.meta.url),'utf8'));
  assert.equal(d.schema,'ikant-sovereignty-engineering-reticulum/1');
- assert.equal(d.leaves.length,18);
+ assert.equal(d.leaves.length,20);
+ assert.ok(d.gates.E1_PROCESS_CUSTODY.includes('K4'));
+ assert.ok(d.gates.E4_ENROLLED_SCOPE_BYPASS_CLOSURE.includes('B5'));
+ assert.ok(d.checklist.TARGET_RUNTIME.some(x=>x.includes('3 distinct ephemeral UIDs')));
  assert.deepEqual(d.gates['E-GLOBAL'],
   ['E1_PROCESS_CUSTODY','E2_INDEPENDENT_READBACK','E3_IDEMPOTENT_RECOVERY','E4_ENROLLED_SCOPE_BYPASS_CLOSURE']);
  const graph=new Map(Object.entries(d.gates)),leaves=new Map(d.leaves.map(x=>[x.id,x]));

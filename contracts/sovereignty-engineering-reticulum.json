@@ -2,7 +2,7 @@
   "schema": "ikant-sovereignty-engineering-reticulum/1",
   "base_main": "7c3b7896f4acdfa74c8aac71deef36953aa8ca53",
   "abstract_dod": "Il titolare delle regole puo' autorizzare, osservare, contestare e bloccare le transizioni di uno scope protetto senza conferire al generatore accesso alle chiavi, alla definizione delle regole o al writer; un verificatore separato dimostra che le decisioni e la continuita' dello stato rispettano contratti falsificabili.",
-  "global_engineering_dod": "E-GLOBAL = E1_PROCESS_CUSTODY AND E2_INDEPENDENT_READBACK AND E3_IDEMPOTENT_RECOVERY AND E4_ENROLLED_SCOPE_BYPASS_CLOSURE; each required on the SAME CI candidate SHA with successful positive oracle and physically failing negative mutation.",
+  "global_engineering_dod": "E-GLOBAL = E1_PROCESS_CUSTODY AND E2_INDEPENDENT_READBACK AND E3_IDEMPOTENT_RECOVERY AND E4_ENROLLED_SCOPE_BYPASS_CLOSURE; each required on the SAME CI candidate SHA with successful positive oracle and physically failing negative mutation. POSIX K4/B5 are required on the same native Linux CI runner, with explicit counterfactual permission lesions.",
   "global_product_dod": "PRODUCT_SOVEREIGNTY = E-GLOBAL AND X1_REAL_CUSTOMER_KEYS AND X2_EXTERNALLY_ACQUIRED_STATE AND X3_REAL_CROSS_HOST_BARRIER AND X4_REAL_HUMAN_FIELD_REVIEW; until all external witnesses are independently observed, only ENGINEERING_PASS_SCOPED is possible.",
   "gates": {
     "E-GLOBAL": [
@@ -14,7 +14,8 @@
     "E1_PROCESS_CUSTODY": [
       "K1",
       "K2",
-      "K3"
+      "K3",
+      "K4"
     ],
     "E2_INDEPENDENT_READBACK": [
       "O1",
@@ -31,7 +32,8 @@
       "B1",
       "B2",
       "B3",
-      "B4"
+      "B4",
+      "B5"
     ],
     "PRODUCT_SOVEREIGNTY": [
       "E-GLOBAL",
@@ -170,6 +172,22 @@
       "positive": "blinded value, latency, cost and recovery evidence",
       "negative": "NOT_ATTESTED",
       "status": "BLOCKED_EXTERNAL"
+    },
+    {
+      "id": "K4",
+      "owner": "distinct POSIX reviewer and producer UIDs in Ubuntu source/native CI",
+      "positive": "Kernel denies generator/StateVault-writer reads of reviewer-only private key file",
+      "negative": "Mutant broadens reviewer key directory/file access and must be killed",
+      "status": "REQUIRES_CI_EVIDENCE",
+      "surface": "scripts/sovereignty-posix-isolation.sh"
+    },
+    {
+      "id": "B5",
+      "owner": "distinct POSIX writer, reviewer and producer UIDs; reviewer read-only group",
+      "positive": "Kernel permits writer DB writes and reviewer read-only SQLite read while refusing generator raw SQL access",
+      "negative": "Mutant opens DB file and directory permissions and must be killed",
+      "status": "REQUIRES_CI_EVIDENCE",
+      "surface": "scripts/sovereignty-posix-isolation.sh"
     }
   ],
   "metrics": {
@@ -181,7 +199,9 @@
     "recovery_double_writes": 0,
     "unauthorized_protected_scope_writes": 0,
     "writer_owners": 1,
-    "external_readiness": "BLOCKED_EXTERNAL until distinct real-world attestation"
+    "external_readiness": "BLOCKED_EXTERNAL until distinct real-world attestation",
+    "kernel_producer_db_reads": 0,
+    "kernel_producer_reviewer_key_reads": 0
   },
   "checklist": {
     "SOURCE": [
@@ -196,7 +216,8 @@
       "Actual read-only SQLite acquisition",
       "Before/after crash replay/no-op/fork tests",
       "Legacy ingress refusal on enrolled scope",
-      "Physical mutation campaign voting in CI on exact SHA"
+      "Physical mutation campaign voting in CI on exact SHA",
+      "Actual Ubuntu kernel enforces 3 distinct ephemeral UIDs: writer DB write, reviewer DB read-only, producer DB/key deny"
     ],
     "EXTERNAL": [
       "Real key administrator different from generator",
