@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
-import {initialState,addEvidence,validateState,precommitClaimForecast,reconcileClaimOutcome} from '../src/core.mjs';
+import {initialState,addEvidence,validateState,precommitClaimForecast,reconcileClaimOutcome,retractSourceFamily as __retractSourceFamily} from '../src/core.mjs';
 import {StateVault} from '../src/store.mjs';
 const P='student',S='lesson';
 const T0='2026-11-28T10:00:00.000Z',T1='2026-11-29T10:00:00.000Z',T2='2026-11-29T11:00:00.000Z';
@@ -117,4 +117,36 @@ test('K22 12: rollback and source withdrawal block future reconciliation, no fak
  assert.throws(()=>observe(revoked),/FORECAST_BASIS_WITHDRAWN/);
  assert.equal(f.state.forecasts[0].outcome,null);
  assert.equal(f.state.forecasts[0].status,'PENDING');
+});
+
+test('K22 13: fixture body hash mismatch or external-issuer spoof is rejected',()=>{
+ const s=seal(seeded()).state;
+ assert.throws(()=>observe(s,'f1',{sourceFingerprint:sha('another source body')}),/FORECAST_OUTCOME_SOURCE_DIGEST_MISMATCH/);
+ assert.throws(()=>observe(s,'f1',{sourceType:'external-issuer'}),/FORECAST_SOURCE_TYPE_INVALID/);
+ assert.equal(s.forecasts[0].outcome,null);
+});
+test('K22 14: revoked prior basis cannot be substituted by a surviving unrelated sibling',()=>{
+ let s=seeded();
+ s=addEvidence(s,{claimId:'weather',statement:'Domani piovera',sourceId:'independent_doc',sourceType:'document',sourceBody:'Un altro dato attribuito distinto',observedAt:T0},P,S).state;
+ const forecast=seal(s).state;
+ const {retractSourceFamily}=awaitedCore();
+ const revoked=retractSourceFamily(forecast,{sourceFingerprint:sha('Bolletino attribuito che prevede pioggia')},P,S).state;
+ assert.equal(revoked.claims.weather.supports.length,1);
+ assert.throws(()=>observe(revoked),/FORECAST_BASIS_WITHDRAWN/);
+});
+function awaitedCore(){return {retractSourceFamily:__retractSourceFamily};}
+test('K22 15: no fixture may self-promote world truth even with a rehashed digest',()=>{
+ const s=observe(seal(seeded()).state).state;
+ const bad=structuredClone(s);bad.forecasts[0].outcome.external_truth=true;
+ assert.throws(()=>validateState(bad,P,S),/forecast outcome receipt invalid/);
+});
+test('K22 16: contested claim predicts UNDETERMINED and stays unresolved by reported outcome',()=>{
+ let s=seeded();
+ s=addEvidence(s,{claimId:'weather',statement:'Domani piovera',sourceId:'opponent',sourceType:'document',sourceBody:'Bolletino attribuito senza pioggia',relation:'CONTRADICT',observedAt:T0},P,S).state;
+ const f=seal(s);
+ assert.equal(f.forecast.predicted,'UNDETERMINED');
+ const z=observe(f.state);
+ assert.equal(z.status,'UNRESOLVED_AS_REPORTED');
+ assert.equal(z.state.claims.weather.status,'CONTESTED');
+ assert.equal(z.state.calibration.total,0);
 });
