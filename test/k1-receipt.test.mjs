@@ -47,3 +47,12 @@ test('K1a R01: recomputing the UNSIGNED self-hash is not external permission or 
  }
  assert.equal(verify(result),true);
 });
+
+test('K1a R01: adapter-owned persistence metadata is separately scoped, not in the core self-receipt',async()=>{
+ const text='Distingui database e risposta';
+ const {state,result}=await cognitiveTurn({text,principal:'k1a',session:'scope'});
+ const ok=verifyLocalTurnReceipt({state,result:{...result,persistence:{status:'SQLITE_READBACK',durable:true}},text,principal:'k1a',session:'scope'});
+ assert.equal(ok,true,'core receipt may be rechecked after a known transport extension');
+ const forged=structuredClone(result);forged.novel_transport_claim='NATIVE_APPROVED';
+ assert.equal(verifyLocalTurnReceipt({state,result:forged,text,principal:'k1a',session:'scope'}),false);
+});

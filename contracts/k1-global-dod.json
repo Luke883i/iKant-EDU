@@ -7,7 +7,7 @@
     "tree": "cc3cba91f5bf8e907591f32969cdbf831e9f5418",
     "prior_pr": 29
   },
-  "abstract_dod": "A locally produced claim of execution is either bound to the entire emitted public projection with explicit scope limits, or clearly NOT_ATTESTED; a distributable runtime archive is tied to an immutable Git tree, accurate CycloneDX inventory and independently verified identity-backed builder attestation. Failure of ANY necessary leaf blocks K1 acceptance.",
+  "abstract_dod": "Each core-owned public assertion is bound to a self-issued local receipt, with known post-core adapter extensions disclosed as not core-attested; plus a reproducible archive and cryptographically verifiable signed build provenance with independent human decision. No child gate may be omitted.",
   "engineering_dod": "One existing core owner and verifier, strict public receipt schema/claims, no external authorization minted; reproducible clean-head release archive, exact source file digests, checked CycloneDX lockfile inventory, valid separately signed CI subject, independent cryptographic verifier with tampered-subject denials, preserved M1/M2/native oracles and rollback.",
   "root": [
     "K1a",
@@ -36,8 +36,8 @@
       "id": "A_PUBLIC",
       "layer": "TARGET_RUNTIME",
       "owner": "src/core.mjs",
-      "positive": "Full public projection digest matches original generated receipt",
-      "negative": "Tamper nested or top-level public claim without original receipt invalidates",
+      "positive": "All core-owned public fields are required, covered by unchanged local receipt and strict key schema; adapter-added persistence/OneShell fields are explicitly not attested by the core.",
+      "negative": "Alter any core-owned field, remove core field or add an unrecognized public claim; reject. Adapter-owned extension cannot be promoted to core evidence.",
       "test": "K1a R01",
       "status": "NOT_ATTESTED"
     },

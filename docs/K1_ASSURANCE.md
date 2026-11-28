@@ -8,7 +8,7 @@ A local software receipt either binds its full emitted public projection and ref
 
 ### K1a · No new authority
 
-The existing cognitiveTurn and verifyLocalTurnReceipt remain the sole core owners. public_projection_sha256 binds every public field except the receipt itself. Unknown receipt fields and impossible claims of material permission, ChatGPT identity, independent benefit, privacy, embodiment or external truth are refused. M1, OneShell, MCP and session-chat still call the same verifier.
+The existing cognitiveTurn and verifyLocalTurnReceipt remain the sole core owners. public_projection_sha256 binds every **core-owned** public field except the receipt itself. Only the known adapter-added persistence/oneshell/oneshell_status extensions are allowed but are NOT core-attested; StateVault and adapter-owned oracles remain necessary. Unknown receipt fields and impossible claims of material permission, ChatGPT identity, independent benefit, privacy, embodiment or external truth are refused. M1, OneShell, MCP and session-chat still call the same verifier.
 
 **Limit:** local SHA-256 is NOT an unforgeable signature, external truth, human approval or native platform witness. A malicious actor may recompute self-issued hashes; strong issuer identity and external user consent remain K2. Legacy receipts without the new field are not promoted to the new claim; their readback eligibility needs distinct migration review.
 

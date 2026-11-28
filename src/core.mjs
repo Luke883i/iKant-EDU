@@ -24,11 +24,21 @@ const stable = (v) => JSON.stringify(v, (k,x) => x && !Array.isArray(x) && typeo
 const frozen = (v) => structuredClone(v);
 // K1a: bind all public JSON fields to the local receipt, excluding the receipt
 // itself to avoid circular hashing. This is NOT a signature or external truth.
-const publicReceiptProjection = (result) => {
-  if(!result||typeof result!=='object'||Array.isArray(result))return null;
-  const {receipt,...publicClaims}=result;
-  return publicClaims;
-};
+const CORE_PUBLIC_FIELDS = Object.freeze([
+ 'schema','identity','mode','first_message_is_turn','turn','request_id','answer',
+ 'method','provider_executed','provider_memory_shared','evidence','feedback_binding',
+ 'psyche','intent','plan','integration','faculties','central_coherence','reflection',
+ 'response_observation','self_regulation','world','memory','epistemic_limits',
+ 'counterfactual','calibration','permissions','native_chat_actor','external_benefit','privacy'
+]);
+const CORE_RESULT_KEYSET = new Set(CORE_PUBLIC_FIELDS);
+const KNOWN_TRANSPORT_EXTRAS = new Set(['persistence','oneshell','oneshell_status']);
+const publicReceiptProjection = result =>
+ Object.fromEntries(CORE_PUBLIC_FIELDS.map(key=>[key,result[key]]));
+const publicKeysPermitted = result =>
+ result&&typeof result==='object'&&!Array.isArray(result)&&
+ CORE_PUBLIC_FIELDS.every(key=>Object.hasOwn(result,key))&&
+ Object.keys(result).every(key=>key==='receipt'||CORE_RESULT_KEYSET.has(key)||KNOWN_TRANSPORT_EXTRAS.has(key));
 const LOCAL_RECEIPT_FIELDS = Object.freeze([
   'schema','evidence_class','scope','seq','turn','request_id','integration_sha256',
   'central_coherence_sha256','feedback_binding_sha256','reflection_sha256',
@@ -936,7 +946,7 @@ export function verifyLocalTurnReceipt({state,result,text,media=null,principal='
   const r=result?.receipt;
   if (!validateCognitiveIntegration(result?.integration) || !validateCentralCoherence(result?.central_coherence))return false;
   if (!r || r.schema!=='ikant-edu-local-turn-receipt/1' || r.evidence_class!=='LOCAL_SOFTWARE_SELF_RECEIPT') return false;
-  if (Object.keys(r).sort().join('|')!==LOCAL_RECEIPT_FIELDS)return false;
+  if (Object.keys(r).sort().join('|')!==LOCAL_RECEIPT_FIELDS || !publicKeysPermitted(result))return false;
   if (!/^[a-f0-9]{64}$/.test(r.public_projection_sha256??'') ||
       r.public_projection_sha256!==sha(stable(publicReceiptProjection(result))))return false;
   // A self-hash is not a trusted signature; fail closed on impossible
