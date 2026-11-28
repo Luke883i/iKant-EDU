@@ -5,8 +5,10 @@ import {verifyCanonicalRoadmap,verifyCanonicalFiles,renderCanonicalRoadmap} from
 const load=()=>JSON.parse(readFileSync(new URL('../contracts/canonical-roadmap.json',import.meta.url),'utf8'));
 const files=()=>Object.fromEntries(load().archived_roadmaps.map(p=>[p,JSON.parse(readFileSync(new URL('../'+p,import.meta.url),'utf8'))]));
 test('R29 canonical one-source six-stage roadmap and archived predecessors are valid',()=>{
- const c=load();assert.deepEqual(verifyCanonicalRoadmap(c,{legacySources:files()}),[]);
- assert.deepEqual(verifyCanonicalFiles(),[]);
+ const c=load();const graphErrors=verifyCanonicalRoadmap(c,{legacySources:files()});
+ if(graphErrors.length)throw new Error('R29_GRAPH_FAILURES:'+graphErrors.join(','));
+ const fileErrors=verifyCanonicalFiles();
+ if(fileErrors.length)throw new Error('R29_FILE_FAILURES:'+fileErrors.join(','));
  assert.equal(renderCanonicalRoadmap(c),readFileSync(new URL('../docs/ROADMAP.md',import.meta.url),'utf8'));
 });
 test('R29 false external PASS, cycle, missing leaf, duplicated owner mapping and fake baseline are rejected',()=>{
