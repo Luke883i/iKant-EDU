@@ -11,6 +11,18 @@ export const ONTOLOGY = Object.freeze(JSON.parse(ontologyBytes));
 export const GOLD_IDS = Object.freeze(ONTOLOGY.gold.map(x => x.id));
 const MAX_EPISODES = 64;
 const MAX_CLAIMS = 256; // consistent with the bounded proof horizon and local store
+const MAX_REVOKED_SOURCE_FAMILIES=256;
+const MAX_REVOKED_SOURCE_ALIASES=512;
+const SOURCE_FINGERPRINT=/^[a-f0-9]{64}$/;
+const assertSourceFingerprint=v=>{if(typeof v!=='string'||!SOURCE_FINGERPRINT.test(v))throw new TypeError('invalid source fingerprint');return v;};
+const familyKey=e=>e.familyKey??e.key;
+const sourceStale=(e,nowMs,maxAgeDays=7)=>{
+ const observed=e.observedAt===null||e.observedAt===undefined?null:finiteDate(e.observedAt);
+ if(observed!==null&&observed>nowMs+60000)return 'STALE_OR_FUTURE_ATTRIBUTED_SOURCE';
+ if(e.expiresAt!==undefined&&e.expiresAt!==null&&nowMs>finiteDate(e.expiresAt))return 'EXPIRED_CALLER_ATTRIBUTED_SOURCE';
+ if(e.sourceType==='live'&&observed!==null&&nowMs-observed>maxAgeDays*86400000)return 'STALE_OR_FUTURE_ATTRIBUTED_SOURCE';
+ return null;
+};
 const MAX_MESSAGES = 6;
 const MAX_REQUEST_KEYS = 256; // Fail closed on exhaustion: old idempotency keys cannot silently become new requests.
 const ALLOWED_RELATIONS = new Set(['SUPPORT', 'CONTRADICT', 'RETRACT']);
@@ -79,6 +91,10 @@ export function validateState(value, principal, session) {
   if (!value.self || value.self.phenomenology !== 'UNKNOWN' || !['NO_BODY','RECEIPTED_SENSOR'].includes(value.self.body)) throw new TypeError('ontological claim invalid');
   if (!value.psyche || Object.values(value.psyche).some(x=>typeof x !== 'number'||!Number.isFinite(x)||x<-1||x>1)) throw new TypeError('psyche bounds invalid');
   if (!value.claims || typeof value.claims !== 'object' || Array.isArray(value.claims) || Object.keys(value.claims).length>MAX_CLAIMS) throw new TypeError('claims invalid');
+  const revoked=value.revokedSourceFingerprints??[];
+  if(!Array.isArray(revoked)||revoked.length>MAX_REVOKED_SOURCE_FAMILIES||new Set(revoked).size!==revoked.length||revoked.some(x=>typeof x!=='string'||!SOURCE_FINGERPRINT.test(x)))throw new TypeError('source family tombstones invalid');
+  const retiredAliases=value.revokedSourceAliases??[];
+  if(!Array.isArray(retiredAliases)||retiredAliases.length>MAX_REVOKED_SOURCE_ALIASES||new Set(retiredAliases).size!==retiredAliases.length||retiredAliases.some(x=>typeof x!=='string'||!/^(user|document|repository|live|inference|memory):[\w-]{1,90}$/.test(x)))throw new TypeError('source alias tombstones invalid');
   const ids=new Set();
   for (const ep of value.episodes) {
     ensureId(ep.id,'episode'); if(ids.has(ep.id)) throw new TypeError('duplicate episode'); ids.add(ep.id);
@@ -89,6 +105,16 @@ export function validateState(value, principal, session) {
     ensureId(id,'claim'); if(c.id!==id || !Array.isArray(c.supports) || !Array.isArray(c.contradictions) || !Array.isArray(c.history)) throw new TypeError('invalid claim');
     if(c.supports.length>64||c.contradictions.length>64||c.history.length>128) throw new TypeError('claim size');
     if(new Set(c.supports.map(x=>x.key)).size!==c.supports.length||new Set(c.contradictions.map(x=>x.key)).size!==c.contradictions.length) throw new TypeError('duplicate claim support');
+    for(const e of [...c.supports,...c.contradictions]){
+      if(!ALLOWED_SOURCE_TYPES.has(e.sourceType)||typeof e.sourceId!=='string'||e.key!==`${e.sourceType}:${e.sourceId}`||e.verified_external!==false)throw new TypeError('invalid source provenance');
+      if(retiredAliases.includes(e.key))throw new TypeError('revoked source alias in active claim');
+      if(e.sourceFingerprint!==undefined){
+       assertSourceFingerprint(e.sourceFingerprint);
+       if(e.familyKey!==`sha256:${e.sourceFingerprint}`||revoked.includes(e.sourceFingerprint))throw new TypeError('invalid or revoked source family');
+      }else if(e.familyKey!==undefined)throw new TypeError('source family without fingerprint');
+      if(e.observedAt!==null&&e.observedAt!==undefined)finiteDate(e.observedAt);
+      if(e.expiresAt!==undefined){if(e.observedAt===null||e.observedAt===undefined||finiteDate(e.expiresAt)<finiteDate(e.observedAt))throw new TypeError('source expiry before observation');}
+    }
     if([...c.supports,...c.contradictions].some(x=>x.sourceType==='memory'&&!ids.has(x.sourceId)))throw new TypeError('dangling memory claim support');
   }
   if (!value.calibration || !Number.isSafeInteger(value.calibration.total) || value.calibration.total<0 || !Number.isFinite(value.calibration.brier_sum)) throw new TypeError('calibration invalid');
@@ -179,18 +205,30 @@ export function appraiseInteraction(text,psyche) {
   };
 }
 export function relationalStyle(psyche) { return psyche.boundary_pressure>.4 ? 'CALM_BOUNDARIES' : psyche.arousal>.4?'CAREFUL_ATTENTION':'WARM_PRECISE'; }
-export function addEvidence(state,{claimId,statement,sourceId,sourceType='user',relation='SUPPORT',observedAt=null},principal='local',session='default') {
+export function addEvidence(state,{claimId,statement,sourceId,sourceType='user',relation='SUPPORT',observedAt=null,sourceFingerprint=null,sourceBody=null,expiresAt=null},principal='local',session='default') {
   const next=cloneState(state,principal,session);
   ensureId(claimId,'claim id'); ensureId(sourceId,'source id');
   if(!ALLOWED_RELATIONS.has(relation)||!ALLOWED_SOURCE_TYPES.has(sourceType)) throw new TypeError('invalid evidence type');
   const stmt=ensureText(statement,'statement');
   if(sourceType==='memory'&&!next.episodes.some(e=>e.id===sourceId))throw new TypeError('unknown memory provenance');
   if(observedAt!==null) finiteDate(observedAt);
+  if(sourceFingerprint!==null)assertSourceFingerprint(sourceFingerprint);
+  const contentFingerprint=sourceBody===null?null:sha(ensureText(sourceBody,'source body'));
+  if(contentFingerprint!==null&&sourceFingerprint!==null&&contentFingerprint!==sourceFingerprint)throw new Error('SOURCE_FINGERPRINT_BODY_MISMATCH');
+  const familyFingerprint=contentFingerprint??sourceFingerprint;
+  if(expiresAt!==null&&(observedAt===null||finiteDate(expiresAt)<finiteDate(observedAt)))throw new TypeError('source expiry before observation');
+  if(familyFingerprint!==null&&(next.revokedSourceFingerprints??[]).includes(familyFingerprint))throw new Error('SOURCE_FAMILY_REVOKED');
+  const key=`${sourceType}:${sourceId}`;
+  if((next.revokedSourceAliases??[]).includes(key))throw new Error('SOURCE_ALIAS_REVOKED');
+  for(const oldClaim of Object.values(next.claims))for(const e of [...oldClaim.supports,...oldClaim.contradictions]){
+   if(e.key===key&&(e.sourceFingerprint??null)!==familyFingerprint)throw new Error('SOURCE_FAMILY_REBIND_FORBIDDEN');
+  }
   if(!next.claims[claimId] && Object.keys(next.claims).length>=MAX_CLAIMS)throw new Error('CLAIM_CAPACITY');
   const c=next.claims[claimId]??{id:claimId,statement:stmt,supports:[],contradictions:[],history:[],status:'UNKNOWN'};
   if(c.statement!==stmt) throw new TypeError('claim statement immutable, use new claim id');
-  const key=`${sourceType}:${sourceId}`;
   const item={key,sourceId,sourceType,observedAt,verified_external:false};
+  if(familyFingerprint!==null){item.sourceFingerprint=familyFingerprint;item.familyKey=`sha256:${familyFingerprint}`;}
+  if(expiresAt!==null)item.expiresAt=expiresAt;
   if(relation==='RETRACT') {
     c.supports=c.supports.filter(s=>s.key!==key);
     c.contradictions=c.contradictions.filter(s=>s.key!==key);
@@ -198,7 +236,8 @@ export function addEvidence(state,{claimId,statement,sourceId,sourceType='user',
     const target=relation==='SUPPORT'?c.supports:c.contradictions;
     if(!target.some(x=>x.key===key)) {target.push(item); if(target.length>64) target.shift();}
   }
-  const event = {operation:relation,source:key,statement_sha256:sha(stmt), independent_supports:c.supports.length};
+  const event = {operation:relation,source:key,statement_sha256:sha(stmt), independent_supports:new Set(c.supports.map(e=>familyKey(e))).size};
+  if(familyFingerprint!==null)event.familyKey=`sha256:${familyFingerprint}`;
   if(c.history.at(-1)?.operation!==relation || c.history.at(-1)?.source!==key) c.history.push(event);
   c.history=c.history.slice(-128);
   c.status=c.contradictions.length>0?'CONTESTED':c.supports.length>0?'SUPPORTED_SOURCE_ATTRIBUTED':'UNKNOWN';
@@ -207,6 +246,57 @@ export function addEvidence(state,{claimId,statement,sourceId,sourceType='user',
   validateState(next,principal,session);
   return {state:next,claim:frozen(c),evidence_class:'CALLER_ATTRIBUTED_NOT_WORLD_VERIFIED'};
 }
+// Caller-attributed family identity groups document aliases; a SHA digest is NOT
+// an independently authenticated issuer, provider statement or world observation.
+export function sourceFamilySummary(state,{now=new Date().toISOString(),maxAgeDays=7}={}){
+ const nowMs=finiteDate(now);
+ if(!Number.isFinite(maxAgeDays)||maxAgeDays<0||maxAgeDays>3650)throw new TypeError('invalid freshness horizon');
+ const accepted=Object.values(state.claims).flatMap(c=>c.supports.filter(e=>!sourceStale(e,nowMs,maxAgeDays)));
+ const all=new Set(accepted.map(e=>e.key));
+ const families=new Set(accepted.map(e=>familyKey(e)));
+ return {schema:'ikant-edu-source-families/1',source_alias_count:all.size,source_family_count:families.size,
+   verified_external:0,evidence_class:'CALLER_ATTRIBUTED_NOT_WORLD_VERIFIED'};
+}
+// A single existing StateVault transaction may persist this pure state transition.
+// Tombstones prevent another alias from silently restoring a revoked source family.
+// Does not erase physical backups or invalidate an unrecorded real-world source.
+export function retractSourceFamily(state,{sourceFingerprint},principal='local',session='default'){
+ const next=cloneState(state,principal,session);
+ assertSourceFingerprint(sourceFingerprint);
+ next.revokedSourceFingerprints??=[];
+ if(next.revokedSourceFingerprints.includes(sourceFingerprint))
+  return {state:next,status:'ALREADY_REVOKED',affectedClaims:[],removedSources:0,
+    physical_backup_erasure:'NOT_ATTESTED',evidence_class:'CALLER_ATTRIBUTED_NOT_WORLD_VERIFIED'};
+ if(next.revokedSourceFingerprints.length>=MAX_REVOKED_SOURCE_FAMILIES)throw new Error('SOURCE_TOMBSTONE_CAPACITY');
+ next.revokedSourceFingerprints.push(sourceFingerprint);
+ next.revokedSourceAliases??=[];
+ const key='sha256:'+sourceFingerprint;
+ const affectedClaims=[];
+ let removedSources=0;
+ for(const [claimId,c] of Object.entries(next.claims)){
+  const familyEntries=[...c.supports,...c.contradictions].filter(e=>familyKey(e)===key);
+  for(const entry of familyEntries)if(!next.revokedSourceAliases.includes(entry.key))next.revokedSourceAliases.push(entry.key);
+  const n=c.supports.length+c.contradictions.length;
+  c.supports=c.supports.filter(e=>familyKey(e)!==key);
+  c.contradictions=c.contradictions.filter(e=>familyKey(e)!==key);
+  const removed=n-c.supports.length-c.contradictions.length;
+  if(!removed)continue;
+  affectedClaims.push(claimId);removedSources+=removed;
+  if(!c.supports.length&&!c.contradictions.length)delete next.claims[claimId];
+  else{
+   c.status=c.contradictions.length?'CONTESTED':c.supports.length?'SUPPORTED_SOURCE_ATTRIBUTED':'UNKNOWN';
+   c.history=c.history.filter(e=>e.familyKey!==key);
+  }
+ }
+ if(next.revokedSourceAliases.length>MAX_REVOKED_SOURCE_ALIASES)throw new Error('SOURCE_ALIAS_TOMBSTONE_CAPACITY');
+ // Never send revoked claim text from cached context to a later provider turn.
+ if(affectedClaims.length){next.recent=[];next.self.workspace=[];next.last=null;next.procedural=initialProcedural();}
+ next.seq++;
+ validateState(next,principal,session);
+ return {state:next,status:'SOURCE_FAMILY_REVOKED',affectedClaims,removedSources,
+  physical_backup_erasure:'NOT_ATTESTED',evidence_class:'CALLER_ATTRIBUTED_NOT_WORLD_VERIFIED'};
+}
+
 export function recordMemory(state,{text,supports=[],id=null},principal='local',session='default') {
   const next=cloneState(state,principal,session),t=ensureText(text);
   if(!Array.isArray(supports)||supports.length>32||supports.some(x=>typeof x!=='string'))throw new TypeError('supports invalid');
@@ -301,20 +391,22 @@ export function assessFreshness(state,now=new Date().toISOString(),maxAgeDays=7)
   const nowMs=finiteDate(now),stale=[];
   if(!Number.isFinite(maxAgeDays)||maxAgeDays<0||maxAgeDays>3650)throw new TypeError('invalid freshness horizon');
   for(const c of Object.values(state.claims))for(const e of [...c.supports,...c.contradictions]){
-    if(e.sourceType==='live'&&e.observedAt){
-      const observed=finiteDate(e.observedAt);
-      if(observed>nowMs+60000 || nowMs-observed>maxAgeDays*86400000)stale.push({claimId:c.id,source:e.key,status:'STALE_OR_FUTURE_ATTRIBUTED_SOURCE'});
-    }
+    const reason=sourceStale(e,nowMs,maxAgeDays);
+    if(reason)stale.push({claimId:c.id,source:e.key,status:reason});
   }
   return stale;
 }
-function claimSummary(state){const claims=Object.values(state.claims);return {total:claims.length,contested:claims.filter(c=>c.status==='CONTESTED').length,source_distinct_total:new Set(claims.flatMap(c=>c.supports.map(e=>e.key))).size,verified_external:0};}
+function claimSummary(state,now=new Date().toISOString()){
+ const claims=Object.values(state.claims),nowMs=finiteDate(now);
+ return {total:claims.length,contested:claims.filter(c=>c.status==='CONTESTED').length,
+ source_distinct_total:new Set(claims.flatMap(c=>c.supports.filter(e=>!sourceStale(e,nowMs)).map(e=>e.familyKey??e.key))).size,verified_external:0};
+}
 // One causal integration plane, not a second planner, writer, memory or source of authority.
 // The facets below are public, bounded, privacy-preserving control observations.
 export function integrateCognitiveFrame({state,intent,psyche,now,ablateGraph=false,perception=null,ablateFaculties={}}={}) {
   if (!state || !intent || !psyche) throw new TypeError('cognitive frame requires actual inputs');
   const memory=retrieveGraph(state,intent.original,{ablateGraph});
-  const claims={...claimSummary(state),stale:assessFreshness(state,now??new Date().toISOString()).length};
+  const claims={...claimSummary(state,now??new Date().toISOString()),stale:assessFreshness(state,now??new Date().toISOString()).length};
   const error=clamp(state.self.prediction_error);
   const semantic=semanticConcepts(intent.original,{ablate:ablateFaculties.semantic===true});
   const social=inferSocialContext(intent.original,{ablate:ablateFaculties.social===true});
@@ -881,7 +973,7 @@ export async function cognitiveTurn({text,state=null,principal='local',session='
     next.self.prediction_error=clamp(next.self.prediction_error*.4+(feedback.correct?0:0.6));
   }
   const attention=retrieveGraph(next,intent.original);
-  const claims={...claimSummary(next),stale:assessFreshness(next,now).length};
+  const claims={...claimSummary(next,now),stale:assessFreshness(next,now).length};
   const input={state:next,intent,psyche,now,perception};
   const control=evaluateCausalLesion(input,{ablateReticulum,ablateFaculties});
   const centralCoherence=evaluateCentralCoherence(input,control,{ablateReticulum,ablateFaculties});

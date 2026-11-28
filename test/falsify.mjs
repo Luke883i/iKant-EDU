@@ -167,7 +167,7 @@ const mutations=[
  ['r9_horizon_oracles','src/faculties.mjs',"verified_world_truth:false,","verified_world_truth:true,",'R9 HORIZON negative:'],
  ['r9_horizon_gap','src/faculties.mjs',"if(['VERIFY','DECIDE'].includes(intentKind)&&verifiedCount===0)","if(false)",'R9 HORIZON:'],
  ['r9_source_confidence','src/core.mjs',"0 /* caller-attributed sources cannot raise calibrated confidence */","Math.min(.2,claims.source_distinct_total*.02)",'R9 HORIZON: caller-declared'],
- ['r9_source_unique','src/core.mjs',"new Set(claims.flatMap(c=>c.supports.map(e=>e.key))).size","claims.reduce((n,c)=>n+c.supports.length,0)",'R9 HORIZON: a single'],
+ ['r9_source_unique','src/core.mjs',"new Set(claims.flatMap(c=>c.supports.filter(e=>!sourceStale(e,nowMs)).map(e=>e.familyKey??e.key))).size","claims.reduce((n,c)=>n+c.supports.length,0)",'R9 HORIZON: a single'],
  ['r9_semantic_relation','src/faculties.mjs',"['RISK','CHOICE','UNCERTAINTY']","['RISK','CHOICE','FICTIONAL_CERTAINTY']",'R9 COMPOSITION: typed risk'],
  ['r9_semantic_no_evidence','src/faculties.mjs',"source:'FINITE_TYPED_GRAPH',factual_support:0};","source:'FINITE_TYPED_GRAPH',factual_support:1};",'R9 COMPOSITION negative: invented'],
  ['r9_semantic_ablate','src/faculties.mjs',"if(ablate)return {schema:'ikant-r9-semantic-relations/1'","if(false)return {schema:'ikant-r9-semantic-relations/1'",'R9 COMPOSITION negative: ablation'],

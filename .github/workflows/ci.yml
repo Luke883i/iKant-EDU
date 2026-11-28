@@ -147,6 +147,10 @@ jobs:
         run: node scripts/roadmap-continuation.mjs --check
       - name: R29 physically mutated roadmap source falsifiers
         run: node scripts/canonical-roadmap-mutants.mjs
+      - name: K2.1 lineage SOURCE backward-AND contract
+        run: node scripts/k2-lineage-check.mjs --check
+      - name: K2.1 lineage physical source falsifiers
+        run: node scripts/k2-lineage-mutants.mjs
       - name: AUDIT4 complete semantic absorption AND graph
         run: node scripts/audit4-absorption-check.mjs --check
       - name: AUDIT4 physical counterexamples to lossless absorption
