@@ -113,6 +113,8 @@ jobs:
         id: readme_mutant_diag
       - name: R10 MCP release physical falsifiers
         run: python3 scripts/mcp-release-mutants.py
+      - name: Operator governance independent physical falsifiers
+        run: node scripts/governance-mutants.mjs
   native-failure-witness:
     needs: test
     if: ${{ always() && needs.test.outputs.first_failure != '' }}

@@ -1,0 +1,205 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {generateKeyPairSync,sign,createHash} from 'node:crypto';
+import {mkdtempSync,writeFileSync,rmSync} from 'node:fs';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
+import {spawnSync} from 'node:child_process';
+import {StateVault} from '../src/store.mjs';
+import {addEvidence} from '../src/core.mjs';
+import {createGovernedSessionRuntime} from '../src/governed-session.mjs';
+import {reviewGovernance} from '../scripts/verify-governance.mjs';
+
+const sha=x=>createHash('sha256').update(x).digest('hex');
+const canon=x=>JSON.stringify(x,(k,v)=>v&&typeof v==='object'&&!Array.isArray(v)
+ ? Object.fromEntries(Object.entries(v).sort(([a],[b])=>a.localeCompare(b))):v);
+const trust=()=>generateKeyPairSync('ed25519');
+const policy=(extra={})=>({
+ schema:'ikant-local-admission-policy/1',policy_id:'operator_policy',
+ revision:2,scope:'governance-local:edu',claim_id:'source_claim',
+ allowed_source_types:['document'],max_answer_chars:1000,...extra
+});
+const envelope=(p,privateKey)=>({policy:p,signature_base64:sign(null,
+ Buffer.from('IKANT_LOCAL_POLICY_V1\0'+canon(p)),privateKey).toString('base64')});
+const keyPem=key=>key.export({format:'pem',type:'spki'});
+async function fixture({relation='SUPPORT',sourceType='document',p=policy(),provider=async()=> 'The source is attributed, not independently verified.'}={}){
+ const keys=trust(),pub=keyPem(keys.publicKey),signed=envelope(p,keys.privateKey);
+ const vault=new StateVault();
+ if(relation){
+  await vault.transact('governance-local','edu',s=>addEvidence(s,{
+    claimId:'source_claim',statement:'Observed reference',sourceId:'sourceA',
+    sourceType,relation
+  },'governance-local','edu'));
+ }
+ const runtime=createGovernedSessionRuntime({vault,principal:'governance-local',
+  provider,policyEnvelope:signed,trustedPublicKeyPem:pub,
+  expectedPolicyId:'operator_policy',minimumRevision:2});
+ return {keys,pub,signed,vault,runtime,p};
+}
+function independentlyReview(f,before,after,input,result,{challenge=null,rejectedCandidate=null}={}){
+ return reviewGovernance({trustedKeyPem:f.pub,policyEnvelope:f.signed,before,after,
+   request:input.text,answer:result.answer??null,
+   receipt:result.core_receipt??null,proof:result.proof,
+   expectedPolicyId:'operator_policy',minRevision:2,challenge,rejectedCandidate});
+}
+const request=(requestId='req_new')=>({text:'State what the attributed evidence supports.',requestId,session:'edu'});
+
+test('GOV S1: signed operator policy gates a real core turn before the only StateVault commit',async()=>{
+ let calls=0;const f=await fixture({provider:async()=>{calls++;return 'Bounded attributed answer.';}});
+ const before=f.vault.load('governance-local','edu'),input=request();
+ const got=await f.runtime.turn(input),after=f.vault.load('governance-local','edu');
+ assert.equal(calls,1);assert.equal(got.status,'PASS_SCOPED');
+ assert.equal(got.proof.decision,'ADMIT_ATTRIBUTED');
+ assert.equal(got.proof.policy_revision,2);
+ assert.equal(after.seq,before.seq+1);
+ assert.equal(after.turns,before.turns+1);
+ assert.equal(got.persistence.status,'EPHEMERAL_ONLY');
+ const reviewed=independentlyReview(f,before,after,input,got);
+ assert.equal(reviewed.status,'VERIFIED_SCOPED');
+ assert.equal(reviewed.writer_invoked_by_verifier,false);
+ assert.equal(reviewed.world_truth,'NOT_ATTESTED');
+ f.runtime.close();
+});
+test('GOV S2: contested or unsupported claim denies before provider, with no state write',async()=>{
+ for(const mode of ['contested','missing','wrong_type']){
+  let called=0;
+  const f=await fixture({relation:mode==='missing'?null:'SUPPORT',
+   sourceType:mode==='wrong_type'?'user':'document',
+   provider:async()=>{called++;return 'Will not run for preflight denial.';}});
+  if(mode==='contested')await f.vault.transact('governance-local','edu',s=>
+    addEvidence(s,{claimId:'source_claim',statement:'Observed reference',
+      sourceId:'sourceB',sourceType:'repository',relation:'CONTRADICT'},
+    'governance-local','edu'));
+  const before=f.vault.load('governance-local','edu'),input=request('denied_'+mode);
+  const got=await f.runtime.turn(input),after=f.vault.load('governance-local','edu');
+  assert.equal(got.status,'GOVERNANCE_DENIED');
+  assert.equal(got.new_turn,false);assert.equal(got.answer,null);
+  assert.equal(called,0);
+  assert.deepEqual(after,before);
+  assert.equal(independentlyReview(f,before,after,input,got).decision,'DENY');
+  f.runtime.close();
+ }
+});
+test('GOV S3: overlong provider output is rejected before state commit',async()=>{
+ const f=await fixture({p:policy({max_answer_chars:15}),
+  provider:async()=> 'A completely overlong provider statement.'});
+ const before=f.vault.load('governance-local','edu'),input=request('oversize');
+ const got=await f.runtime.turn(input),after=f.vault.load('governance-local','edu');
+ assert.equal(got.proof.reason,'ANSWER_LENGTH_EXCEEDED');
+ assert.equal(got.answer,null);
+ assert.deepEqual(after,before);
+ // Independent reviewer can verify the original denial and unchanged state, not a hidden rejected candidate.
+ assert.equal(independentlyReview(f,before,after,input,got,
+   {rejectedCandidate:'A completely overlong provider statement.'}).decision,'DENY');
+ assert.throws(()=>independentlyReview(f,before,after,input,got),
+   /ADMISSION_POLICY_MISMATCH/);
+ f.runtime.close();
+});
+test('GOV S4: unsigned, spoofed, wrong-key or downgraded policy cannot confer authority',async()=>{
+ const f=await fixture();const args={vault:new StateVault(),principal:'governance-local',
+  provider:async()=> 'safe',expectedPolicyId:'operator_policy',minimumRevision:2,
+  trustedPublicKeyPem:f.pub};
+ const forged={...f.signed,policy:{...f.p,claim_id:'other_claim'}};
+ assert.throws(()=>createGovernedSessionRuntime({...args,policyEnvelope:forged}),/SIGNATURE/);
+ assert.throws(()=>createGovernedSessionRuntime({...args,policyEnvelope:
+  {policy:f.p,signature_base64:''}}),/SIGNATURE/);
+ const foreign=trust();
+ assert.throws(()=>createGovernedSessionRuntime({...args,policyEnvelope:f.signed,
+  trustedPublicKeyPem:keyPem(foreign.publicKey)}),/SIGNATURE/);
+ assert.throws(()=>createGovernedSessionRuntime({...args,policyEnvelope:f.signed,
+  minimumRevision:3}),/PIN_MISMATCH/);
+ assert.throws(()=>createGovernedSessionRuntime({...args,policyEnvelope:f.signed,
+  expectedPolicyId:'another_operator'}),/PIN_MISMATCH/);
+ f.runtime.close();
+});
+test('GOV S5: provider substitution does not change the independently pinned admission rule',async()=>{
+ const a=await fixture({provider:async()=> 'Provider A.'});
+ const b=await fixture({provider:async()=> 'Provider B, different wording.'});
+ for(const f of [a,b]){
+  const before=f.vault.load('governance-local','edu'),input=request('swap');
+  const got=await f.runtime.turn(input),after=f.vault.load('governance-local','edu');
+  assert.equal(got.proof.decision,'ADMIT_ATTRIBUTED');
+  assert.equal(independentlyReview(f,before,after,input,got).status,'VERIFIED_SCOPED');
+  f.runtime.close();
+ }
+ // This checks two injected mocks only, not vendor or model parity in real deployment.
+});
+test('GOV S6: independent verifier rejects mutated proof, answer and evidence snapshot',async()=>{
+ const f=await fixture(),input=request('tamper');
+ const before=f.vault.load('governance-local','edu'),got=await f.runtime.turn(input);
+ const after=f.vault.load('governance-local','edu');
+ const args={trustedKeyPem:f.pub,policyEnvelope:f.signed,before,after,
+  request:input.text,answer:got.answer,receipt:got.core_receipt,
+  proof:got.proof,expectedPolicyId:'operator_policy',minRevision:2};
+ assert.equal(reviewGovernance(args).status,'VERIFIED_SCOPED');
+ assert.throws(()=>reviewGovernance({...args,answer:'Altered output.'}),/MISMATCH/);
+ assert.throws(()=>reviewGovernance({...args,proof:{...got.proof,decision:'DENY'}}),/MISMATCH/);
+ const altered=structuredClone(before);
+ altered.claims.source_claim.supports=[];
+ assert.throws(()=>reviewGovernance({...args,before:altered}),/MISMATCH/);
+ const changed=structuredClone(got.core_receipt);changed.answer_sha256=sha('wrong');
+ assert.throws(()=>reviewGovernance({...args,receipt:changed}),/MISMATCH/);
+ const fakeSigned={policy:{...f.p,revision:3},signature_base64:f.signed.signature_base64};
+ assert.throws(()=>reviewGovernance({...args,policyEnvelope:fakeSigned}),/OPERATOR_SIGNATURE_INVALID/);
+ f.runtime.close();
+});
+test('GOV S7: independent review accepts a linked contest without self-authorizing reversal',async()=>{
+ const f=await fixture(),input=request('contest');
+ const before=f.vault.load('governance-local','edu'),got=await f.runtime.turn(input);
+ const after=f.vault.load('governance-local','edu');
+ const challenge={schema:'ikant-governance-challenge/1',
+  decision_sha256:sha(canon(got.proof)),
+  reason:'Reviewer challenges the source attribution and requests a separate human decision.',
+  requested_action:'HUMAN_REVIEW_ONLY',disposition:'NOT_AUTOMATICALLY_APPROVED'};
+ assert.equal(independentlyReview(f,before,after,input,got,{challenge}).contest,
+  'MATCHED_FOR_REVIEW_NOT_AUTOMATIC_REVERSAL');
+ assert.throws(()=>independentlyReview(f,before,after,input,got,
+  {challenge:{...challenge,decision_sha256:'0'.repeat(64)}}),/CONTEST_REFERENCE_INVALID/);
+ assert.equal(after.seq,before.seq+1);
+ f.runtime.close();
+});
+test('GOV S8: second OS process independently reviews operator public key, state and response',async()=>{
+ const f=await fixture(),input=request('separate_process');
+ const before=f.vault.load('governance-local','edu'),got=await f.runtime.turn(input);
+ const after=f.vault.load('governance-local','edu');
+ const dir=mkdtempSync(join(tmpdir(),'ikant-gov-'));
+ try{
+  const files={};
+  for(const [key,value] of Object.entries({policy:f.signed,before,after,
+   proof:got.proof,receipt:got.core_receipt})){
+   files[key]=join(dir,key+'.json');writeFileSync(files[key],JSON.stringify(value));
+  }
+  files.key=join(dir,'trusted-pub.pem');writeFileSync(files.key,f.pub);
+  files.request=join(dir,'request.txt');writeFileSync(files.request,input.text);
+  files.answer=join(dir,'answer.txt');writeFileSync(files.answer,got.answer);
+  const cmd=['scripts/verify-governance.mjs','--trusted-key',files.key,
+    '--policy',files.policy,'--before',files.before,'--after',files.after,
+    '--request',files.request,'--answer',files.answer,'--receipt',files.receipt,
+    '--proof',files.proof,'--policy-id','operator_policy','--min-revision','2'];
+  const ok=spawnSync(process.execPath,cmd,{cwd:new URL('..',import.meta.url),
+   encoding:'utf8',timeout:12000});
+  assert.equal(ok.status,0,ok.stderr);assert.match(ok.stdout,/VERIFIED_SCOPED/);
+  writeFileSync(files.answer,'A substituted answer');
+  const wrong=spawnSync(process.execPath,cmd,{cwd:new URL('..',import.meta.url),
+   encoding:'utf8',timeout:12000});
+  assert.notEqual(wrong.status,0);assert.match(wrong.stderr,/INDEPENDENT_REVIEW_REJECTED/);
+ }finally{rmSync(dir,{recursive:true,force:true});f.runtime.close();}
+});
+test('GOV S9: caller input cannot change operator claim, scope, policy or state',async()=>{
+ const f=await fixture();
+ const before=f.vault.load('governance-local','edu');
+ await assert.rejects(()=>f.runtime.turn({...request('caller'),claim_id:'other'}),
+   /GOVERNANCE_INPUT_OR_SCOPE_INVALID/);
+ await assert.rejects(()=>f.runtime.turn({...request('caller_scope'),session:'other'}),
+   /GOVERNANCE_INPUT_OR_SCOPE_INVALID/);
+ assert.deepEqual(f.vault.load('governance-local','edu'),before);
+ f.runtime.close();
+});
+test('GOV S10: repeated request identifier cannot create a second local turn',async()=>{
+ const f=await fixture(),input=request('once');
+ await f.runtime.turn(input);
+ const before=f.vault.load('governance-local','edu');
+ await assert.rejects(()=>f.runtime.turn(input),/REQUEST_ID_ALREADY_USED/);
+ assert.deepEqual(f.vault.load('governance-local','edu'),before);
+ f.runtime.close();
+});
