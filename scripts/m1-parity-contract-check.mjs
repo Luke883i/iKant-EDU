@@ -31,7 +31,7 @@ export function verifyM1Graph(c){
  for(const k of all.keys())if(!state.has(k))failures.push('UNREACHABLE:'+k);
  if(JSON.stringify(g.M1_PRODUCT)!==JSON.stringify(['M1_ENGINEERING','EXTERNAL']))failures.push('AND_ROOT_DRIFT');
  if(JSON.stringify(g.M1_ENGINEERING)!==JSON.stringify(['SOURCE','PARITY_RUNTIME','NEGATIVE_ORACLES']))failures.push('AND_ENGINEERING_DRIFT');
- if((c.leaves??[]).length!==15)failures.push('LEAF_COUNT_DRIFT');
+ if((c.leaves??[]).length!==16)failures.push('LEAF_COUNT_DRIFT');
  if(!c.acceptance?.product?.includes('BLOCKED_EXTERNAL'))failures.push('PRODUCT_CLAIM_PROMOTED');
  return failures;
 }

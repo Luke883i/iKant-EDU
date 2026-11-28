@@ -45,3 +45,20 @@ npm run atlas:check
 - [ ] Inspect CI on the exact candidate Git SHA; request human review. Do not merge/deploy from a chat receipt.
 
 **Rollback:** revert the semantic M1 chain. No schema migration or public network exposure is required. Before any operational rollback, the operator must validate state/backups independently.
+
+## Post-merge hardening: two adapters, one durable SQLite file
+
+PR26 was green for shared text parity *within one StateVault instance*, but did not cover two long-lived adapters with distinct caches reading the same SQLite source. On `main@72a493a8`, the new `M1 R7` test failed in authentic GitHub CI on `18895672` with `CONCURRENT_WRITER`: the second adapter had cached a pre-commit state and could not classify the sequential retry as `ALREADY_APPLIED`.
+
+The second negative test (`M1 R8`) covers a separate, more serious boundary: a privately evolved ephemeral in-memory branch may reach the same sequence number as a newer durable history written by another instance. Equal sequence is not evidence of identical state. Such a branch **must never be promoted into the durable history**. The check is owned by the existing StateVault, not by a new state writer or provider.
+
+Engineering behavior after hardening:
+
+- An explicitly durable transaction first validates SQLite row digest and event audit history, refreshes an *older unmodified* cache snapshot, and only then applies requestId replay checks.
+- Any scope modified ephemerally in a DB-backed instance is marked unpromotable for that instance; both `transact` and direct `StateVault.commit` refuse a later durable promotion even if an independent writer has advanced SQLite to the same sequence.
+- Competing **simultaneous** writers still fail closed through the existing optimistic concurrency fence. This update proves sequential reconciliation, **not distributed linearizability, exactly-once delivery over unreliable networks, or universal cross-process state correctness**.
+- No new database table, second writer, tool, elevated permission, OAuth, external interface or deployment. The original consent flags are still only locally observed; independent real-human consent is an EXTERNAL gate.
+
+**Native falsifiers:** `node --test --test-name-pattern='M1 R7|M1 R8' test/m1-parity.test.mjs`, `node scripts/m1-parity-mutants.mjs`, plus the entire unchanged voting CI pipeline. Three additional physical lesions target durable snapshot refresh, ephemeral-branch tracking and direct-writer refusal. The negative baseline must be red on the authentic pre-fix Git tree; only a green final candidate and all expected killed mutations qualify this leaf.
+
+**Rollback:** revert the hardening commits in reverse order after an operator verifies there are no in-flight durable writers. Do not roll back the database or trust local hashes as external signatures.
