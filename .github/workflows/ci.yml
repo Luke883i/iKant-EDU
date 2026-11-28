@@ -6,6 +6,7 @@ jobs:
   test:
     outputs:
       first_failure: ${{ steps.native_diag.outputs.first_failure }}
+      first_detail: ${{ steps.native_diag.outputs.first_detail }}
       first_readme_mutant: ${{ steps.readme_mutant_diag.outputs.first_mutant }}
     runs-on: ubuntu-latest
     steps:
@@ -66,6 +67,8 @@ jobs:
           if test -f "$RUNNER_TEMP/ikant-native-test.log"; then
             first="$(awk '/^not ok [0-9]+ - / {sub(/^not ok [0-9]+ - /,"");print;exit}' "$RUNNER_TEMP/ikant-native-test.log" | tr -cd '[:print:]' | cut -c 1-100)"
             printf 'first_failure=%s\n' "$first" >> "$GITHUB_OUTPUT"
+            detail="$(awk '/^not ok [0-9]+ - / {seen=1} seen && /^  error:/ {sub(/^  error: /,"");print;exit}' "$RUNNER_TEMP/ikant-native-test.log" | tr -cd '[:print:]' | cut -c 1-120)"
+            printf 'first_detail=%s\n' "$detail" >> "$GITHUB_OUTPUT"
           fi
       - name: V4 independent cognitive acceptance gate
         run: node --test checks/v4-independent-cognitive.test.mjs
@@ -130,3 +133,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - run: echo "The source mutation job remains FAILED; this witness only identifies its first failing case."
+
+  native-detail-witness:
+    needs: test
+    if: ${{ always() && needs.test.outputs.first_detail != '' }}
+    name: "Native failure detail: ${{ needs.test.outputs.first_detail }}"
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "Diagnostic only; full native test remains voting."
