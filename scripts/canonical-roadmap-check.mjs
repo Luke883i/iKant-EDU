@@ -153,7 +153,7 @@ if(process.argv[1]===fileURLToPath(import.meta.url)){
  try{
   const errors=verifyCanonicalFiles(root);
   if(errors.length){console.error('ROADMAP_REFUTED '+errors.join(','));process.exitCode=1;}
-  else {const a=read('contracts/audit4-reflection2-source.json');const local=replayLocalWork(c,a);
+  else {const c=read('contracts/canonical-roadmap.json'),a=read('contracts/audit4-reflection2-source.json');const local=replayLocalWork(c,a);
    console.log(JSON.stringify({schema:'ikant-edu-roadmap-check/1',canonical:'contracts/canonical-roadmap.json',six_stages:6,first_open:'K1',local_next:local.final.next_step.slice,status:'PASS_SCOPED_SOURCE_ONLY',external:'BLOCKED_EXTERNAL'}));}
  }catch(e){console.error('ROADMAP_REFUTED '+String(e?.message??e));process.exitCode=1;}
 }
