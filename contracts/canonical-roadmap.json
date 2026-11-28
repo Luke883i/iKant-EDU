@@ -240,5 +240,446 @@
     "unresolved_external": "NOT_ATTESTED",
     "exec_status": "NOT_RUN",
     "merging_or_release": "HUMAN_DECISION"
+  },
+  "refactor_hypothesis": {
+    "schema": "ikant-cora-cognitive-roadmap/1",
+    "authority": "SUBORDINATE_TO_CANONICAL_K0_K5",
+    "status": "PROPOSED_NOT_RUN",
+    "source_basis": "AUDIT4_CUMULATIVO_1-2-3-4_SHA256:eac548bfd132ed5efe256a1140542453c8800a6c50a5ca8a52c1271a4bd6303d",
+    "abstract_dod": "A single accessible, consent-bound iKant service makes independently attributable and reversible cognitive revisions that change later decisions for the better against the very same LLM, exposes an actually authorized ChatGPT MCP interface, and proves benefit without asserting external truth, consciousness or autonomy from local receipts alone.",
+    "global_engineering_dod": "SOURCE authentic exact-SHA and tree build with one writer AND TARGET_RUNTIME lineage, revocation, precommit forecast, authenticated outcome, bounded versioned CognitiveDelta and next-choice consumer verified by physical positive/negative/ablation oracles AND EXTERNAL identity and consent, signed staging release, real ChatGPT client, independent six-arm same-LLM benefit study and human acceptances; no open necessary leaf can be averaged away.",
+    "global_acceptance": "AND_NOT_WEIGHTED",
+    "minimality": {
+      "claim": "CONDITIONAL_FINITE_MINIMUM_NOT_UNIVERSAL_OPTIMUM",
+      "enumerated_subsets": 16384,
+      "feasible_subsets": 8,
+      "subjective_cost_units": 21,
+      "avoid": [
+        "SECOND_WRITER",
+        "MULTI_AGENT_MONITOR",
+        "WHOLE_LEGACY_IMPORT"
+      ],
+      "reuse": [
+        "CURRENT_CORE",
+        "R0_RECEIPT",
+        "R1_LINEAGE",
+        "R2_PRECOMMIT",
+        "R3_OUTCOME",
+        "R4_DELTA",
+        "R5_CONSUMER",
+        "R6_ABLATIONS",
+        "E0_EXTERNAL_STUDY"
+      ]
+    },
+    "invariants": {
+      "single_writer": true,
+      "new_gold": false,
+      "new_provider": false,
+      "deploy_without_human": false,
+      "consciousness_claim": false,
+      "local_hash_is_external_truth": false,
+      "cognitive_benefit_requires_independent_same_llm": true,
+      "source_and_runtime_executed_not_from_documents": true
+    },
+    "scope": "ROADMAP_REFACTOR_ONLY_NO_RUNTIME_CHANGE",
+    "current_first_open": "K1.REVIEW",
+    "next_engineering_slice": "K2.LINEAGE",
+    "early_study_rule": "K2 pure experimental cognitive fixtures and ablations MAY be developed early; primary AUDIT4 R11/R12/R13 ownership and independent benefit acceptance remain K5, not promoted by local tests.",
+    "sequencing_rule": "One prioritized path; external issuer/reviewer missing blocks acceptance, not safe and isolated mock-only prototyping. K5 trials may be designed early without falsely depending technically on Render.",
+    "sequence": [
+      {
+        "id": "K1.REVIEW",
+        "stage": "K1",
+        "title": "Reconcile signed receipts and independent human acceptance",
+        "requires": [],
+        "owner": "Core + build owner + independent reviewer",
+        "audit4_owner_ids": [
+          "S04",
+          "S05",
+          "S06",
+          "R01",
+          "R06",
+          "R22"
+        ],
+        "early_prototype_for": [],
+        "positive": "Reviewer checks PR30 exact SHA, signed bundle, scope and inherited native consumer receipts; keeps K1 OPEN until external acceptance.",
+        "negative": "Self-issued digest, merge button or passing CI must not impersonate independent human acceptance.",
+        "rollback": "Revert only K1 additions; retain historical signed material as audit records.",
+        "status": "BLOCKED_EXTERNAL",
+        "gates": [
+          {
+            "id": "K1.REVIEW:S",
+            "layer": "SOURCE",
+            "owner": "Repository/source contract",
+            "positive_oracle": "Git source provenance on exact merged commit and 24 selected runtime paths",
+            "negative_oracle": "Mutate or omit prerequisite Git/source/owner contract: reject; never infer approval from a manifest.",
+            "status": "NOT_RUN"
+          },
+          {
+            "id": "K1.REVIEW:T",
+            "layer": "TARGET_RUNTIME",
+            "owner": "Target-native runtime and falsifier",
+            "positive_oracle": "Read-only verifier checks genuine receipt/manifest, local and signed gates on the same SHA",
+            "negative_oracle": "Physically mutate the owned behavior and compare with a green positive and separately expected red negative oracle.",
+            "status": "NOT_RUN"
+          },
+          {
+            "id": "K1.REVIEW:E",
+            "layer": "EXTERNAL",
+            "owner": "Independent third party or explicitly absent authority",
+            "positive_oracle": "Independent reviewer evaluates and decides acceptance without relying on author self-approval",
+            "negative_oracle": "Self-issued assertion, local fixture or assistant-authored approval cannot stand in for independent external witness.",
+            "status": "BLOCKED_EXTERNAL"
+          }
+        ]
+      },
+      {
+        "id": "K2.LINEAGE",
+        "stage": "K2",
+        "title": "Trusted identity, independent source family and selective revocation",
+        "requires": [
+          "K1.REVIEW"
+        ],
+        "owner": "Existing core/StateVault owner + independent issuer",
+        "audit4_owner_ids": [
+          "R07",
+          "R08",
+          "R21",
+          "X08"
+        ],
+        "early_prototype_for": [],
+        "positive": "Real issuer/OAuth audience and scoped consent; aliases collapse to one evidence family, expiry and retraction invalidate only affected descendants.",
+        "negative": "Two sourceIds for one document, stale evidence, tenant crossover, missing consent or revoked token must never count as independent truth.",
+        "rollback": "Revoke credential and source lineage; restore only known untainted state.",
+        "status": "NOT_RUN",
+        "gates": [
+          {
+            "id": "K2.LINEAGE:S",
+            "layer": "SOURCE",
+            "owner": "Repository/source contract",
+            "positive_oracle": "Canonical source-family, consent and revocation contract retains original R07/R08/R21 owner",
+            "negative_oracle": "Mutate or omit prerequisite Git/source/owner contract: reject; never infer approval from a manifest.",
+            "status": "NOT_RUN"
+          },
+          {
+            "id": "K2.LINEAGE:T",
+            "layer": "TARGET_RUNTIME",
+            "owner": "Target-native runtime and falsifier",
+            "positive_oracle": "StateVault/core reject duplicate lineage, stale claims, unauthorized identity and cross-tenant leakage",
+            "negative_oracle": "Physically mutate the owned behavior and compare with a green positive and separately expected red negative oracle.",
+            "status": "NOT_RUN"
+          },
+          {
+            "id": "K2.LINEAGE:E",
+            "layer": "EXTERNAL",
+            "owner": "Independent third party or explicitly absent authority",
+            "positive_oracle": "Real independent issuer and OAuth service provide attributable revocable identity and truth boundary",
+            "negative_oracle": "Self-issued assertion, local fixture or assistant-authored approval cannot stand in for independent external witness.",
+            "status": "BLOCKED_EXTERNAL"
+          }
+        ]
+      },
+      {
+        "id": "K2.PRECOMMIT",
+        "stage": "K2",
+        "title": "Precommitted forecast before authenticated external outcome",
+        "requires": [
+          "K2.LINEAGE"
+        ],
+        "owner": "Existing core/StateVault owner + independent issuer",
+        "audit4_owner_ids": [
+          "R09",
+          "R10",
+          "R16",
+          "R23"
+        ],
+        "early_prototype_for": [],
+        "positive": "Forecast is sealed before external outcome; trusted receipt binds source and time; reflection separates uncertainty, factual truth and locally verified structure.",
+        "negative": "Post-hoc forecast, fabricated outcome, lexical truth, foreign signer or caller assertion must be refused.",
+        "rollback": "Quarantine untrusted outcome; preserve immutable forecast with disputed status.",
+        "status": "NOT_RUN",
+        "gates": [
+          {
+            "id": "K2.PRECOMMIT:S",
+            "layer": "SOURCE",
+            "owner": "Repository/source contract",
+            "positive_oracle": "Versioned outcome schema and forecast precedence R09 before R10 with independent origin",
+            "negative_oracle": "Mutate or omit prerequisite Git/source/owner contract: reject; never infer approval from a manifest.",
+            "status": "NOT_RUN"
+          },
+          {
+            "id": "K2.PRECOMMIT:T",
+            "layer": "TARGET_RUNTIME",
+            "owner": "Target-native runtime and falsifier",
+            "positive_oracle": "Target checks order, mismatch, attribution, multilingual false positives and trusted-only truth labels",
+            "negative_oracle": "Physically mutate the owned behavior and compare with a green positive and separately expected red negative oracle.",
+            "status": "NOT_RUN"
+          },
+          {
+            "id": "K2.PRECOMMIT:E",
+            "layer": "EXTERNAL",
+            "owner": "Independent third party or explicitly absent authority",
+            "positive_oracle": "Source/outcome issuer independently proves actual event and authentic signature",
+            "negative_oracle": "Self-issued assertion, local fixture or assistant-authored approval cannot stand in for independent external witness.",
+            "status": "BLOCKED_EXTERNAL"
+          }
+        ]
+      },
+      {
+        "id": "K2.DELTA",
+        "stage": "K2",
+        "title": "Pure versioned CognitiveDelta from attributable evidence",
+        "requires": [
+          "K2.PRECOMMIT"
+        ],
+        "owner": "Existing core/StateVault owner + independent issuer",
+        "audit4_owner_ids": [],
+        "early_prototype_for": [
+          "R11"
+        ],
+        "positive": "Experimentally compute a reversible CognitiveDelta from previous state, sealed forecast and verified outcome under existing StateVault writer; no new Gold.",
+        "negative": "A label-only change, source-less delta, second writer or automatic external action fails closed.",
+        "rollback": "Disable experiment flag and replay prior verified state; no schema migration without review.",
+        "status": "NOT_RUN",
+        "gates": [
+          {
+            "id": "K2.DELTA:S",
+            "layer": "SOURCE",
+            "owner": "Repository/source contract",
+            "positive_oracle": "Schema-versioned delta owned by existing core and StateVault, not an imported legacy component",
+            "negative_oracle": "Mutate or omit prerequisite Git/source/owner contract: reject; never infer approval from a manifest.",
+            "status": "NOT_RUN"
+          },
+          {
+            "id": "K2.DELTA:T",
+            "layer": "TARGET_RUNTIME",
+            "owner": "Target-native runtime and falsifier",
+            "positive_oracle": "Pure reducer preserves scope, source and confidence; negative placebo cannot create independent evidence",
+            "negative_oracle": "Physically mutate the owned behavior and compare with a green positive and separately expected red negative oracle.",
+            "status": "NOT_RUN"
+          },
+          {
+            "id": "K2.DELTA:E",
+            "layer": "EXTERNAL",
+            "owner": "Independent third party or explicitly absent authority",
+            "positive_oracle": "External truth remains a K2 trusted-input requirement; local fixtures may not promote claims to real-world verified",
+            "negative_oracle": "Self-issued assertion, local fixture or assistant-authored approval cannot stand in for independent external witness.",
+            "status": "BLOCKED_EXTERNAL"
+          }
+        ]
+      },
+      {
+        "id": "K2.CONSUMER",
+        "stage": "K2",
+        "title": "Causal next-turn decision consumer and falsifiable ablation",
+        "requires": [
+          "K2.DELTA"
+        ],
+        "owner": "Existing core/StateVault owner + independent issuer",
+        "audit4_owner_ids": [],
+        "early_prototype_for": [
+          "R12",
+          "R13"
+        ],
+        "positive": "A genuine bounded delta changes a subsequent ANSWER/VERIFY/ABSTAIN/REVISE decision under same state and same model; ablation removes only the delta.",
+        "negative": "Zero decision effect, text-only telemetry change, changed model, untracked replay or hidden action fails the test.",
+        "rollback": "Turn off experimental consumer; replay bounded original choice and compare.",
+        "status": "NOT_RUN",
+        "gates": [
+          {
+            "id": "K2.CONSUMER:S",
+            "layer": "SOURCE",
+            "owner": "Repository/source contract",
+            "positive_oracle": "Existing single decision owner consumes delta behind feature flag and preserves old behavior",
+            "negative_oracle": "Mutate or omit prerequisite Git/source/owner contract: reject; never infer approval from a manifest.",
+            "status": "NOT_RUN"
+          },
+          {
+            "id": "K2.CONSUMER:T",
+            "layer": "TARGET_RUNTIME",
+            "owner": "Target-native runtime and falsifier",
+            "positive_oracle": "Same-state next-turn positive, negative and lesion show actual behavioral consequence, not a new display label",
+            "negative_oracle": "Physically mutate the owned behavior and compare with a green positive and separately expected red negative oracle.",
+            "status": "NOT_RUN"
+          },
+          {
+            "id": "K2.CONSUMER:E",
+            "layer": "EXTERNAL",
+            "owner": "Independent third party or explicitly absent authority",
+            "positive_oracle": "No independent cognitive-benefit claim from local ablation; K5 has separate blinded evaluators",
+            "negative_oracle": "Self-issued assertion, local fixture or assistant-authored approval cannot stand in for independent external witness.",
+            "status": "BLOCKED_EXTERNAL"
+          }
+        ]
+      },
+      {
+        "id": "K3.STAGING",
+        "stage": "K3",
+        "title": "Protected MCP staging with immutable live release and rollback",
+        "requires": [
+          "K2.CONSUMER"
+        ],
+        "owner": "Release and security owners",
+        "audit4_owner_ids": [
+          "R24"
+        ],
+        "early_prototype_for": [],
+        "positive": "Deploy source-attributable immutable artifact to restricted Render staging with HTTPS, least-privilege one-tool surface, bounded logs and executed rollback.",
+        "negative": "A healthy URL without per-user identity, leaked memory, unpinned digest or failed rollback is not release acceptance.",
+        "rollback": "Restore previously signed artifact and revoke exposed credentials on failed staging.",
+        "status": "NOT_RUN",
+        "gates": [
+          {
+            "id": "K3.STAGING:S",
+            "layer": "SOURCE",
+            "owner": "Repository/source contract",
+            "positive_oracle": "K1 signed bundle and tree tie exact staging release to approved source",
+            "negative_oracle": "Mutate or omit prerequisite Git/source/owner contract: reject; never infer approval from a manifest.",
+            "status": "NOT_RUN"
+          },
+          {
+            "id": "K3.STAGING:T",
+            "layer": "TARGET_RUNTIME",
+            "owner": "Target-native runtime and falsifier",
+            "positive_oracle": "Negative ingress and identity tests validate TLS, one-tool contract, no memory default and real rollback drill",
+            "negative_oracle": "Physically mutate the owned behavior and compare with a green positive and separately expected red negative oracle.",
+            "status": "NOT_RUN"
+          },
+          {
+            "id": "K3.STAGING:E",
+            "layer": "EXTERNAL",
+            "owner": "Independent third party or explicitly absent authority",
+            "positive_oracle": "Independent staging client and Render owner verify live digest, admission and rollback",
+            "negative_oracle": "Self-issued assertion, local fixture or assistant-authored approval cannot stand in for independent external witness.",
+            "status": "BLOCKED_EXTERNAL"
+          }
+        ]
+      },
+      {
+        "id": "K4.CHATGPT",
+        "stage": "K4",
+        "title": "Native ChatGPT MCP connection and bounded real-client reliability",
+        "requires": [
+          "K3.STAGING"
+        ],
+        "owner": "Authorized workspace and client owner",
+        "audit4_owner_ids": [
+          "X07"
+        ],
+        "early_prototype_for": [],
+        "positive": "Authorized workspace discovers one MCP tool and completes two separate native ChatGPT turns and exact retry; separately witnesses 100 consecutive real-client turns.",
+        "negative": "SDK-only traffic, host-written answers, two-turn-only smoke, replay duplicates or guessed integration cannot close K4.",
+        "rollback": "Disconnect workspace, revoke authorization and re-verify staging remains restricted.",
+        "status": "NOT_RUN",
+        "gates": [
+          {
+            "id": "K4.CHATGPT:S",
+            "layer": "SOURCE",
+            "owner": "Repository/source contract",
+            "positive_oracle": "MCP descriptor and operation surface stay single-tool, versioned and consent-scoped",
+            "negative_oracle": "Mutate or omit prerequisite Git/source/owner contract: reject; never infer approval from a manifest.",
+            "status": "NOT_RUN"
+          },
+          {
+            "id": "K4.CHATGPT:T",
+            "layer": "TARGET_RUNTIME",
+            "owner": "Target-native runtime and falsifier",
+            "positive_oracle": "Receipt correlation across two native turns, retry and 100-turn recovery reveals duplicate writes or state mismatch",
+            "negative_oracle": "Physically mutate the owned behavior and compare with a green positive and separately expected red negative oracle.",
+            "status": "NOT_RUN"
+          },
+          {
+            "id": "K4.CHATGPT:E",
+            "layer": "EXTERNAL",
+            "owner": "Independent third party or explicitly absent authority",
+            "positive_oracle": "Authorized ChatGPT workspace owner produces independently inspectable native client trace",
+            "negative_oracle": "Self-issued assertion, local fixture or assistant-authored approval cannot stand in for independent external witness.",
+            "status": "BLOCKED_EXTERNAL"
+          }
+        ]
+      },
+      {
+        "id": "K5.VALUE",
+        "stage": "K5",
+        "title": "Independent cognition uplift, usability and cost-harm acceptance",
+        "requires": [
+          "K4.CHATGPT"
+        ],
+        "owner": "Independent research/product owners",
+        "audit4_owner_ids": [
+          "R11",
+          "R12",
+          "R13",
+          "R14",
+          "R15",
+          "R19",
+          "X01",
+          "X02",
+          "X03",
+          "X04",
+          "X05",
+          "X06",
+          "X09"
+        ],
+        "early_prototype_for": [],
+        "positive": "Blind preregistered six-arm same-LLM study proves paired causal uplift, independent outcomes, no critical regressions and bounded cost; onboarding and UX pass.",
+        "negative": "Self-scored labels, synthetic million masks, model mismatch, post-hoc metrics, quality gained by refusing everything or missing consent fail.",
+        "rollback": "Withdraw unsupported benefit claims and disable experimental delta/consumer while keeping audit evidence.",
+        "status": "NOT_RUN",
+        "gates": [
+          {
+            "id": "K5.VALUE:S",
+            "layer": "SOURCE",
+            "owner": "Repository/source contract",
+            "positive_oracle": "Preregister model identity, held-out tasks, six-arm ablations, cost latency and declared thresholds before scoring",
+            "negative_oracle": "Mutate or omit prerequisite Git/source/owner contract: reject; never infer approval from a manifest.",
+            "status": "NOT_RUN"
+          },
+          {
+            "id": "K5.VALUE:T",
+            "layer": "TARGET_RUNTIME",
+            "owner": "Target-native runtime and falsifier",
+            "positive_oracle": "Same model and state ablation proves consumed choice and prospective utility, harms and correctness across cases",
+            "negative_oracle": "Physically mutate the owned behavior and compare with a green positive and separately expected red negative oracle.",
+            "status": "NOT_RUN"
+          },
+          {
+            "id": "K5.VALUE:E",
+            "layer": "EXTERNAL",
+            "owner": "Independent third party or explicitly absent authority",
+            "positive_oracle": "Independent evaluators and at least 24 users plus two new developers assess outcomes; no author-only approval",
+            "negative_oracle": "Self-issued assertion, local fixture or assistant-authored approval cannot stand in for independent external witness.",
+            "status": "BLOCKED_EXTERNAL"
+          }
+        ]
+      }
+    ],
+    "global_leaf_ids": [
+      "K1.REVIEW:S",
+      "K1.REVIEW:T",
+      "K1.REVIEW:E",
+      "K2.LINEAGE:S",
+      "K2.LINEAGE:T",
+      "K2.LINEAGE:E",
+      "K2.PRECOMMIT:S",
+      "K2.PRECOMMIT:T",
+      "K2.PRECOMMIT:E",
+      "K2.DELTA:S",
+      "K2.DELTA:T",
+      "K2.DELTA:E",
+      "K2.CONSUMER:S",
+      "K2.CONSUMER:T",
+      "K2.CONSUMER:E",
+      "K3.STAGING:S",
+      "K3.STAGING:T",
+      "K3.STAGING:E",
+      "K4.CHATGPT:S",
+      "K4.CHATGPT:T",
+      "K4.CHATGPT:E",
+      "K5.VALUE:S",
+      "K5.VALUE:T",
+      "K5.VALUE:E"
+    ],
+    "final_node": "K5.VALUE"
   }
 }

@@ -101,3 +101,94 @@
 - `contracts/m2-linear-roadmap.json` — prova genealogica interna, non fonte attuale degli stati.
 
 **Controlli:** `node scripts/canonical-roadmap-check.mjs --check` e `node scripts/canonical-roadmap-mutants.mjs` dopo checkout autorizzato. `PASS_SCOPED` del checkpoint K0 non significa M1_PRODUCT, M2_GLOBAL, M3, M4, W4, W5 o rilascio.
+
+## CORA · DoD finale e reticolo cognitivo retrogrado (ipotesi)
+
+> **PROPOSTA SUBORDINATA.** Non è una seconda roadmap né una modifica agli stati K0–K5. Questo blocco è generato dal solo contratto canonico, non approvazione o software eseguito.
+
+**DoD astratto finale:** A single accessible, consent-bound iKant service makes independently attributable and reversible cognitive revisions that change later decisions for the better against the very same LLM, exposes an actually authorized ChatGPT MCP interface, and proves benefit without asserting external truth, consciousness or autonomy from local receipts alone.
+
+**DoD ingegneristico globale (AND):** SOURCE authentic exact-SHA and tree build with one writer AND TARGET_RUNTIME lineage, revocation, precommit forecast, authenticated outcome, bounded versioned CognitiveDelta and next-choice consumer verified by physical positive/negative/ablation oracles AND EXTERNAL identity and consent, signed staging release, real ChatGPT client, independent six-arm same-LLM benefit study and human acceptances; no open necessary leaf can be averaged away.
+
+**Minimalità:** CONDITIONAL_FINITE_MINIMUM_NOT_UNIVERSAL_OPTIMUM; 16384 alternative finite, 8 ammissibili; costo soggettivo 21. Nessuna ottimalità universale certificata.
+
+**Sequenza operativa minima:** K1.REVIEW → K2.LINEAGE → K2.PRECOMMIT → K2.DELTA → K2.CONSUMER → K3.STAGING → K4.CHATGPT → K5.VALUE. **Prima foglia aperta:** K1.REVIEW (review esterna); **prossima slice ingegneristica proposta:** K2.LINEAGE.
+
+| Slice | Checkpoint | Stato del DoD proposto | Evidenza positiva necessaria | Falsificatore |
+| --- | --- | --- | --- | --- |
+| K1.REVIEW · Reconcile signed receipts and independent human acceptance | K1 | BLOCKED_EXTERNAL | Reviewer checks PR30 exact SHA, signed bundle, scope and inherited native consumer receipts; keeps K1 OPEN until external acceptance. | Self-issued digest, merge button or passing CI must not impersonate independent human acceptance. |
+| K2.LINEAGE · Trusted identity, independent source family and selective revocation | K2 | NOT_RUN | Real issuer/OAuth audience and scoped consent; aliases collapse to one evidence family, expiry and retraction invalidate only affected descendants. | Two sourceIds for one document, stale evidence, tenant crossover, missing consent or revoked token must never count as independent truth. |
+| K2.PRECOMMIT · Precommitted forecast before authenticated external outcome | K2 | NOT_RUN | Forecast is sealed before external outcome; trusted receipt binds source and time; reflection separates uncertainty, factual truth and locally verified structure. | Post-hoc forecast, fabricated outcome, lexical truth, foreign signer or caller assertion must be refused. |
+| K2.DELTA · Pure versioned CognitiveDelta from attributable evidence | K2 | NOT_RUN | Experimentally compute a reversible CognitiveDelta from previous state, sealed forecast and verified outcome under existing StateVault writer; no new Gold. | A label-only change, source-less delta, second writer or automatic external action fails closed. |
+| K2.CONSUMER · Causal next-turn decision consumer and falsifiable ablation | K2 | NOT_RUN | A genuine bounded delta changes a subsequent ANSWER/VERIFY/ABSTAIN/REVISE decision under same state and same model; ablation removes only the delta. | Zero decision effect, text-only telemetry change, changed model, untracked replay or hidden action fails the test. |
+| K3.STAGING · Protected MCP staging with immutable live release and rollback | K3 | NOT_RUN | Deploy source-attributable immutable artifact to restricted Render staging with HTTPS, least-privilege one-tool surface, bounded logs and executed rollback. | A healthy URL without per-user identity, leaked memory, unpinned digest or failed rollback is not release acceptance. |
+| K4.CHATGPT · Native ChatGPT MCP connection and bounded real-client reliability | K4 | NOT_RUN | Authorized workspace discovers one MCP tool and completes two separate native ChatGPT turns and exact retry; separately witnesses 100 consecutive real-client turns. | SDK-only traffic, host-written answers, two-turn-only smoke, replay duplicates or guessed integration cannot close K4. |
+| K5.VALUE · Independent cognition uplift, usability and cost-harm acceptance | K5 | NOT_RUN | Blind preregistered six-arm same-LLM study proves paired causal uplift, independent outcomes, no critical regressions and bounded cost; onboarding and UX pass. | Self-scored labels, synthetic million masks, model mismatch, post-hoc metrics, quality gained by refusing everything or missing consent fail. |
+
+### Contratti locali AND, retroderivati dall'uscita finale
+
+**K1.REVIEW — dipende da:** baseline K0; **owner:** Core + build owner + independent reviewer; **DoD AUDIT4 owner:** S04, S05, S06, R01, R06, R22; **prototipi K5 non promossi:** —.
+
+- SOURCE / K1.REVIEW:S: Git source provenance on exact merged commit and 24 selected runtime paths **Negativo:** Mutate or omit prerequisite Git/source/owner contract: reject; never infer approval from a manifest. [NOT_RUN]
+- TARGET_RUNTIME / K1.REVIEW:T: Read-only verifier checks genuine receipt/manifest, local and signed gates on the same SHA **Negativo:** Physically mutate the owned behavior and compare with a green positive and separately expected red negative oracle. [NOT_RUN]
+- EXTERNAL / K1.REVIEW:E: Independent reviewer evaluates and decides acceptance without relying on author self-approval **Negativo:** Self-issued assertion, local fixture or assistant-authored approval cannot stand in for independent external witness. [BLOCKED_EXTERNAL]
+
+**Rollback:** Revert only K1 additions; retain historical signed material as audit records.
+
+**K2.LINEAGE — dipende da:** K1.REVIEW; **owner:** Existing core/StateVault owner + independent issuer; **DoD AUDIT4 owner:** R07, R08, R21, X08; **prototipi K5 non promossi:** —.
+
+- SOURCE / K2.LINEAGE:S: Canonical source-family, consent and revocation contract retains original R07/R08/R21 owner **Negativo:** Mutate or omit prerequisite Git/source/owner contract: reject; never infer approval from a manifest. [NOT_RUN]
+- TARGET_RUNTIME / K2.LINEAGE:T: StateVault/core reject duplicate lineage, stale claims, unauthorized identity and cross-tenant leakage **Negativo:** Physically mutate the owned behavior and compare with a green positive and separately expected red negative oracle. [NOT_RUN]
+- EXTERNAL / K2.LINEAGE:E: Real independent issuer and OAuth service provide attributable revocable identity and truth boundary **Negativo:** Self-issued assertion, local fixture or assistant-authored approval cannot stand in for independent external witness. [BLOCKED_EXTERNAL]
+
+**Rollback:** Revoke credential and source lineage; restore only known untainted state.
+
+**K2.PRECOMMIT — dipende da:** K2.LINEAGE; **owner:** Existing core/StateVault owner + independent issuer; **DoD AUDIT4 owner:** R09, R10, R16, R23; **prototipi K5 non promossi:** —.
+
+- SOURCE / K2.PRECOMMIT:S: Versioned outcome schema and forecast precedence R09 before R10 with independent origin **Negativo:** Mutate or omit prerequisite Git/source/owner contract: reject; never infer approval from a manifest. [NOT_RUN]
+- TARGET_RUNTIME / K2.PRECOMMIT:T: Target checks order, mismatch, attribution, multilingual false positives and trusted-only truth labels **Negativo:** Physically mutate the owned behavior and compare with a green positive and separately expected red negative oracle. [NOT_RUN]
+- EXTERNAL / K2.PRECOMMIT:E: Source/outcome issuer independently proves actual event and authentic signature **Negativo:** Self-issued assertion, local fixture or assistant-authored approval cannot stand in for independent external witness. [BLOCKED_EXTERNAL]
+
+**Rollback:** Quarantine untrusted outcome; preserve immutable forecast with disputed status.
+
+**K2.DELTA — dipende da:** K2.PRECOMMIT; **owner:** Existing core/StateVault owner + independent issuer; **DoD AUDIT4 owner:** nessuno (prototipo anticipato); **prototipi K5 non promossi:** R11.
+
+- SOURCE / K2.DELTA:S: Schema-versioned delta owned by existing core and StateVault, not an imported legacy component **Negativo:** Mutate or omit prerequisite Git/source/owner contract: reject; never infer approval from a manifest. [NOT_RUN]
+- TARGET_RUNTIME / K2.DELTA:T: Pure reducer preserves scope, source and confidence; negative placebo cannot create independent evidence **Negativo:** Physically mutate the owned behavior and compare with a green positive and separately expected red negative oracle. [NOT_RUN]
+- EXTERNAL / K2.DELTA:E: External truth remains a K2 trusted-input requirement; local fixtures may not promote claims to real-world verified **Negativo:** Self-issued assertion, local fixture or assistant-authored approval cannot stand in for independent external witness. [BLOCKED_EXTERNAL]
+
+**Rollback:** Disable experiment flag and replay prior verified state; no schema migration without review.
+
+**K2.CONSUMER — dipende da:** K2.DELTA; **owner:** Existing core/StateVault owner + independent issuer; **DoD AUDIT4 owner:** nessuno (prototipo anticipato); **prototipi K5 non promossi:** R12, R13.
+
+- SOURCE / K2.CONSUMER:S: Existing single decision owner consumes delta behind feature flag and preserves old behavior **Negativo:** Mutate or omit prerequisite Git/source/owner contract: reject; never infer approval from a manifest. [NOT_RUN]
+- TARGET_RUNTIME / K2.CONSUMER:T: Same-state next-turn positive, negative and lesion show actual behavioral consequence, not a new display label **Negativo:** Physically mutate the owned behavior and compare with a green positive and separately expected red negative oracle. [NOT_RUN]
+- EXTERNAL / K2.CONSUMER:E: No independent cognitive-benefit claim from local ablation; K5 has separate blinded evaluators **Negativo:** Self-issued assertion, local fixture or assistant-authored approval cannot stand in for independent external witness. [BLOCKED_EXTERNAL]
+
+**Rollback:** Turn off experimental consumer; replay bounded original choice and compare.
+
+**K3.STAGING — dipende da:** K2.CONSUMER; **owner:** Release and security owners; **DoD AUDIT4 owner:** R24; **prototipi K5 non promossi:** —.
+
+- SOURCE / K3.STAGING:S: K1 signed bundle and tree tie exact staging release to approved source **Negativo:** Mutate or omit prerequisite Git/source/owner contract: reject; never infer approval from a manifest. [NOT_RUN]
+- TARGET_RUNTIME / K3.STAGING:T: Negative ingress and identity tests validate TLS, one-tool contract, no memory default and real rollback drill **Negativo:** Physically mutate the owned behavior and compare with a green positive and separately expected red negative oracle. [NOT_RUN]
+- EXTERNAL / K3.STAGING:E: Independent staging client and Render owner verify live digest, admission and rollback **Negativo:** Self-issued assertion, local fixture or assistant-authored approval cannot stand in for independent external witness. [BLOCKED_EXTERNAL]
+
+**Rollback:** Restore previously signed artifact and revoke exposed credentials on failed staging.
+
+**K4.CHATGPT — dipende da:** K3.STAGING; **owner:** Authorized workspace and client owner; **DoD AUDIT4 owner:** X07; **prototipi K5 non promossi:** —.
+
+- SOURCE / K4.CHATGPT:S: MCP descriptor and operation surface stay single-tool, versioned and consent-scoped **Negativo:** Mutate or omit prerequisite Git/source/owner contract: reject; never infer approval from a manifest. [NOT_RUN]
+- TARGET_RUNTIME / K4.CHATGPT:T: Receipt correlation across two native turns, retry and 100-turn recovery reveals duplicate writes or state mismatch **Negativo:** Physically mutate the owned behavior and compare with a green positive and separately expected red negative oracle. [NOT_RUN]
+- EXTERNAL / K4.CHATGPT:E: Authorized ChatGPT workspace owner produces independently inspectable native client trace **Negativo:** Self-issued assertion, local fixture or assistant-authored approval cannot stand in for independent external witness. [BLOCKED_EXTERNAL]
+
+**Rollback:** Disconnect workspace, revoke authorization and re-verify staging remains restricted.
+
+**K5.VALUE — dipende da:** K4.CHATGPT; **owner:** Independent research/product owners; **DoD AUDIT4 owner:** R11, R12, R13, R14, R15, R19, X01, X02, X03, X04, X05, X06, X09; **prototipi K5 non promossi:** —.
+
+- SOURCE / K5.VALUE:S: Preregister model identity, held-out tasks, six-arm ablations, cost latency and declared thresholds before scoring **Negativo:** Mutate or omit prerequisite Git/source/owner contract: reject; never infer approval from a manifest. [NOT_RUN]
+- TARGET_RUNTIME / K5.VALUE:T: Same model and state ablation proves consumed choice and prospective utility, harms and correctness across cases **Negativo:** Physically mutate the owned behavior and compare with a green positive and separately expected red negative oracle. [NOT_RUN]
+- EXTERNAL / K5.VALUE:E: Independent evaluators and at least 24 users plus two new developers assess outcomes; no author-only approval **Negativo:** Self-issued assertion, local fixture or assistant-authored approval cannot stand in for independent external witness. [BLOCKED_EXTERNAL]
+
+**Rollback:** Withdraw unsupported benefit claims and disable experimental delta/consumer while keeping audit evidence.
+
+**Stop:** K2 pure experimental cognitive fixtures and ablations MAY be developed early; primary AUDIT4 R11/R12/R13 ownership and independent benefit acceptance remain K5, not promoted by local tests. One prioritized path; external issuer/reviewer missing blocks acceptance, not safe and isolated mock-only prototyping. K5 trials may be designed early without falsely depending technically on Render. Nessun lavoro remoto, firma umana, OAuth, merge, deployment o connessione ChatGPT è autorizzato da questo piano.
