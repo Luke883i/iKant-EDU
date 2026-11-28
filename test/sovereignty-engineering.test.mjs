@@ -207,7 +207,7 @@ test('E-GLOBAL: machine-check reticulum acyclic, reachable, exhaustive, external
  assert.deepEqual(d.gates['E-GLOBAL'],
   ['E1_PROCESS_CUSTODY','E2_INDEPENDENT_READBACK','E3_IDEMPOTENT_RECOVERY','E4_ENROLLED_SCOPE_BYPASS_CLOSURE']);
  const graph=new Map(Object.entries(d.gates)),leaves=new Map(d.leaves.map(x=>[x.id,x]));
- assert.equal(leaves.size,18);
+ assert.equal(leaves.size,20);
  for(const id of leaves.keys()){assert.equal(graph.has(id),false);graph.set(id,[]);}
  const active=new Set(),visited=new Set();
  function walk(id){
