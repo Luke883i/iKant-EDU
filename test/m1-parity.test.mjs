@@ -147,3 +147,23 @@ test('M1 R7: sequential durable cross-adapter SQLite retry reconciles stale inde
   assert.equal(mv.audit(principal,a.session).events,2);
  }finally{s.close();mv.close();rmSync(dir,{recursive:true,force:true});}
 });
+
+test('M1 R8: an ephemeral cache branch cannot be promoted into a different durable writer history',async()=>{
+ const dir=mkdtempSync(join(tmpdir(),'ikant-m1-ephemeral-drift-'));
+ const dbPath=join(dir,'shared.sqlite');
+ const mv=new StateVault({dbPath}),sv=new StateVault({dbPath});
+ const principal='m1_privacy_isolation';
+ const m=createMcpRuntime({vault:mv,principal,allowPersistentWrites:true});
+ const s=createSessionChatRuntime({vault:sv,principal,allowDurable:true});
+ try{
+  const ephemeral=await m.callTool('ikant_turn',{...a,requestId:'M1-ephemeral',persist:false});
+  assert.equal(ephemeral.persistence.status,'EPHEMERAL_ONLY');
+  const durable=await s.turn({...a,requestId:'M1-durable',persist:true});
+  assert.equal(durable.persistence.status,'SQLITE_READBACK');
+  assert.equal(mv.load(principal,a.session).seq,1);
+  assert.equal(sv.load(principal,a.session).seq,1);
+  await assert.rejects(m.callTool('ikant_turn',{...a,requestId:'M1-illegal-promote',persist:true}),
+    /EPHEMERAL_STATE_CANNOT_BECOME_DURABLE|DURABLE_SESSION_FORK_REFUSED/);
+  assert.equal(sv.audit(principal,a.session).events,1);
+ }finally{s.close();mv.close();rmSync(dir,{recursive:true,force:true});}
+});
