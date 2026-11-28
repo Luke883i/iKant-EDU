@@ -106,3 +106,13 @@ test('K21 10 document bytes fingerprint: two aliases of the same normalized cont
   sourceBody:body,sourceFingerprint:fingerprint('different content')},'student','lesson'),/SOURCE_FINGERPRINT_BODY_MISMATCH/);
  assert.ok(!JSON.stringify(s).includes(body)); // the raw supplied source bytes are not persisted
 });
+
+test('K21 11 contradictory family removal: selective withdrawal clears contest but not independent sibling',()=>{
+ let s=add(norm(),'only_support',f2);
+ s=add(s,'old_contradiction',f1,'claimA','La fonte dice A',{relation:'CONTRADICT'});
+ assert.equal(s.claims.claimA.status,'CONTESTED');
+ const z=core.retractSourceFamily(s,{sourceFingerprint:f1},'student','lesson');
+ assert.equal(z.state.claims.claimA.status,'SUPPORTED_SOURCE_ATTRIBUTED');
+ assert.equal(z.state.claims.claimA.contradictions.length,0);
+ assert.deepEqual(z.state.claims.claimA.supports.map(x=>x.sourceId),['only_support']);
+});

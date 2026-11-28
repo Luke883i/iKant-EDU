@@ -14,6 +14,7 @@ const mutants=[
  ['family_withdrawal_dropped','c.supports=c.supports.filter(e=>familyKey(e)!==key);','c.supports=c.supports.filter(e=>true);','K21 04 selective retract'],
  ['revoke_tombstone_disabled','if(sourceFingerprint!==null&&(next.revokedSourceFingerprints??[]).includes(sourceFingerprint))','if(false&&sourceFingerprint!==null&&(next.revokedSourceFingerprints??[]).includes(sourceFingerprint))','K21 04 selective retract'],
  ['source_expiry_disabled','if(e.expiresAt!==undefined&&e.expiresAt!==null&&nowMs>finiteDate(e.expiresAt))','if(false&&e.expiresAt!==undefined&&e.expiresAt!==null&&nowMs>finiteDate(e.expiresAt))','K21 05 freshness'],
+ ['contradiction_retraction_guard_off','c.contradictions=c.contradictions.filter(e=>familyKey(e)!==key);','c.contradictions=c.contradictions.filter(e=>true);','K21 11 contradictory family removal'],
  ['fake_external_attestation','const item={key,sourceId,sourceType,observedAt,verified_external:false};','const item={key,sourceId,sourceType,observedAt,verified_external:true};','K21 08 no forged external identity'],
  ['source_body_hash_mismatch_guard_off',"if(contentFingerprint!==null&&sourceFingerprint!==null&&contentFingerprint!==sourceFingerprint)throw new Error('SOURCE_FINGERPRINT_BODY_MISMATCH');","if(false)throw new Error('SOURCE_FINGERPRINT_BODY_MISMATCH');",'K21 10 document bytes fingerprint']
 ];
