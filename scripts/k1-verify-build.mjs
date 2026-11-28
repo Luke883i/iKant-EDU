@@ -27,10 +27,10 @@ function untar(buf){
   if(!Number.isSafeInteger(len)||len>30_000_000)err('TAR_FILE_SIZE');
   let path=name.startsWith('./')?name.slice(2):name;
   if(path===''||path==='.')path='.';
+  if(type===53 && path.endsWith('/'))path=path.slice(0,-1);
   if(path!=='.'&&(path.startsWith('/')||path.split('/').some(x=>x===''||x==='.'||x==='..')||!/^[A-Za-z0-9_./-]+$/.test(path)))err('TAR_PATH');
   if(type!==48&&type!==0&&type!==53)err('TAR_NONREGULAR');
   if((type===53)&&len!==0)err('TAR_DIRECTORY_DATA');
-  if(type===53&&path!=='='&&path.endsWith('/'))path=path.slice(0,-1);
   if(out.has(path))err('TAR_DUPLICATE');
   offset+=512;if(offset+len>buf.length)err('TRUNCATED_TAR');
   if(type!==53)out.set(path,buf.subarray(offset,offset+len));
