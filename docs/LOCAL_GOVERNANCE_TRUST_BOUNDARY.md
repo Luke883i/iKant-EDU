@@ -40,3 +40,43 @@ The reviewer executable scripts/verify-governance.mjs requires explicit file arg
 The system does **not** certify external truth, full per-proposition reasoning, universal action-policy enforcement, protected key custody, policy rollback across process restarts, authenticated third-party source acquisition, real third-party review, provider portability in deployed conditions or production compliance. A SHA-256 self-receipt can be rewritten by an actor controlling both implementation and state. The next software gates are authenticated independent state witnesses, trusted monotonic policy revisions and cross-transport bypass refusals. Customer sovereignty remains an external product claim until those gates pass.
 
 **DoD ceiling:** a reproducible local separation of operator-signed rules, model candidate, existing one-writer state, admission/refusal and an independently callable verifier on one explicitly governed route.
+
+## W1 — Reviewer-held monotonic checkpoint, signed before commit
+
+The existing `createGovernedSessionRuntime` remains supported. The stronger opt-in
+`createWitnessedSessionRuntime` requires a `witnessApprove(packet)` callback and
+an independently pinned witness public key. Missing, offline or forged witness
+approval aborts the existing StateVault transaction **before commit**.
+
+The separate reviewer-controlled `scripts/governance-witness.mjs` imports only the
+independent verifier, not the core, provider or StateVault. A reviewer initializes
+a private directory with its trusted genesis state digest, Ed25519 signer,
+scope, policy identity and minimum revision. Each proposed accepted turn
+is independently checked and signed into a reviewer-held monotonic journal
+binding before state, proposed after state, request ID, policy version and
+the exact decision proof. The producer checks that permit using the independently
+pinned public key before the *existing one-writer StateVault* commits.
+
+The witness rejects duplicate request IDs, forks from the last accepted state,
+lower policy revisions, altered history, missing ledger entries and wrong signatures.
+The separate process supplies its own trust anchor and keeps its own history;
+it is not a second cognitive state writer or a world-truth validator.
+
+**Test evidence:** the native suite covers two consecutive witnessed turns,
+precommit refusal on missing signer, forged permit, replay, downgrade,
+altered reviewer ledger and the intentionally fail-closed case where a
+witness checkpoint exists but a subsequent StateVault write was not committed.
+The physical mutation campaign makes signature, lineage and precommit controls voting.
+
+**Hard limits:** the verifier still receives input snapshots and must trust its
+genesis digest and reviewer-controlled directory. An adversary controlling the
+reviewer signing key and its entire historical store can reset the local history;
+this is not an external transparency log or independently witnessed customer
+deployment. The witness receives sensitive request, output and state material.
+The extra process/signature/ledger increases latency, storage and availability
+cost. A crash between checkpoint signature and StateVault commit leaves an
+unreconciled witness checkpoint; continued writes fail closed pending human review.
+Other legacy transports remain unprotected until separately integrated.
+
+**Scope ceiling:** a locally reproducible reviewer-owned checkpoint and
+mandatory independent precommit permit on one opt-in path. EXTERNAL is NOT_ATTESTED.

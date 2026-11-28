@@ -1,13 +1,13 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {generateKeyPairSync,sign,createHash} from 'node:crypto';
-import {mkdtempSync,writeFileSync,rmSync,readFileSync} from 'node:fs';
+import {mkdtempSync,mkdirSync,writeFileSync,rmSync,readFileSync,readdirSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {spawnSync} from 'node:child_process';
 import {StateVault} from '../src/store.mjs';
 import {addEvidence} from '../src/core.mjs';
-import {createGovernedSessionRuntime} from '../src/governed-session.mjs';
+import {createGovernedSessionRuntime,createWitnessedSessionRuntime} from '../src/governed-session.mjs';
 import {reviewGovernance} from '../scripts/verify-governance.mjs';
 
 const sha=x=>createHash('sha256').update(x).digest('hex');
@@ -207,7 +207,7 @@ test('GOV S10: repeated request identifier cannot create a second local turn',as
 test('GOV R1: reticular AND gates close only in source/native scope, external remains blocked',()=>{
  const d=JSON.parse(readFileSync(new URL('../contracts/governance-reticular-dod.json',import.meta.url),'utf8'));
  assert.equal(d.schema,'ikant-edu-customer-governance-reticulum/1');
- assert.equal(d.claim_scope,'OPT_IN_LOCAL_GOVERNED_SESSION_ONLY_NOT_ALL_TRANSPORTS');
+ assert.equal(d.claim_scope,'OPT_IN_LOCAL_GOVERNED_AND_WITNESSED_SUBPATHS_ONLY_NOT_ALL_TRANSPORTS');
  assert.match(d.overall_acceptance,/EXTERNAL_NOT_ATTESTED/);
  assert.deepEqual(d.gates[d.and_root],
   ['AUTHORITY','ENFORCEMENT','STATE','CONTESTABILITY','REVIEWER','EXTERNAL']);
@@ -225,7 +225,7 @@ test('GOV R1: reticular AND gates close only in source/native scope, external re
  }
  visit(d.and_root);
  assert.equal(black.size,all.length,'unreachable obligations');
- assert.equal(d.leaves.length,13);
+ assert.equal(d.leaves.length,17);
  for(const leaf of d.leaves){
   assert.ok(leaf.owner&&leaf.positive&&leaf.negative&&leaf.surface);
   if(leaf.id.startsWith('X'))assert.equal(leaf.status,'BLOCKED_EXTERNAL');
@@ -233,4 +233,165 @@ test('GOV R1: reticular AND gates close only in source/native scope, external re
  }
  assert.equal(d.source_owner_rules.no_second_core,true);
  assert.equal(d.source_owner_rules.no_second_writer,true);
+});
+
+function witnessFixture(f,genesis){
+ const parent=mkdtempSync(join(tmpdir(),'ikant-review-owned-'));
+ const ledger=join(parent,'ledger');mkdirSync(ledger,{mode:0o700});
+ const keys=trust(),publicPem=keyPem(keys.publicKey);
+ const paths={private:join(parent,'witness-private.pem'),public:join(parent,'witness-public.pem'),
+   operator:join(parent,'operator-public.pem'),packet:join(parent,'packet.json')};
+ writeFileSync(paths.private,keys.privateKey.export({format:'pem',type:'pkcs8'}),{mode:0o600});
+ writeFileSync(paths.public,publicPem,{mode:0o600});
+ writeFileSync(paths.operator,f.pub,{mode:0o600});
+ const run=(mode,extra=[])=>spawnSync(process.execPath,['scripts/governance-witness.mjs',
+  '--mode',mode,'--ledger',ledger,'--private-key',paths.private,
+  '--public-key',paths.public,'--operator-key',paths.operator,
+  '--policy-id','operator_policy','--min-revision','2',...extra],
+  {cwd:new URL('..',import.meta.url),encoding:'utf8',timeout:14000});
+ const initialized=run('init',['--genesis-sha256',sha(canon(genesis)),
+  '--scope','governance-local:edu']);
+ assert.equal(initialized.status,0,initialized.stderr);
+ const approve=async packet=>{
+  writeFileSync(paths.packet,JSON.stringify(packet),{mode:0o600});
+  const r=run('approve',['--packet',paths.packet]);
+  if(r.status!==0)throw Error('INDEPENDENT_WITNESS_REFUSED '+r.stderr.trim());
+  return JSON.parse(r.stdout);
+ };
+ return {parent,ledger,keys,publicPem,paths,approve,run,
+   close:()=>rmSync(parent,{recursive:true,force:true})};
+}
+test('GOV W1: reviewer-owned signed checkpoint is mandatory before the only cognitive state commit',async()=>{
+ const f=await fixture(),before=f.vault.load('governance-local','edu'),w=witnessFixture(f,before);
+ try{
+  const runtime=createWitnessedSessionRuntime({vault:f.vault,principal:'governance-local',
+   provider:async()=> 'Operator-attributed output, not world truth.',
+   policyEnvelope:f.signed,trustedPublicKeyPem:f.pub,
+   expectedPolicyId:'operator_policy',minimumRevision:2,
+   witnessApprove:w.approve,trustedWitnessPublicKeyPem:w.publicPem});
+  const input=request('witness_a');
+  const got=await runtime.turn(input),after=f.vault.load('governance-local','edu');
+  assert.equal(got.status,'PASS_SCOPED');
+  assert.equal(got.witness_permit.event.decision_sha256,sha(canon(got.proof)));
+  assert.equal(got.witness_permit.event.before_state_sha256,sha(canon(before)));
+  assert.equal(got.witness_permit.event.after_state_sha256,sha(canon(after)));
+  assert.deepEqual(readdirSync(w.ledger).sort(),['00000001.json','genesis.json']);
+  const second=await runtime.turn(request('witness_b'));
+  assert.equal(second.status,'PASS_SCOPED');
+  assert.deepEqual(readdirSync(w.ledger).sort(),
+   ['00000001.json','00000002.json','genesis.json']);
+  assert.equal(f.vault.load('governance-local','edu').turns,before.turns+2);
+ }finally{w.close();f.runtime.close();}
+});
+test('GOV W2: forged witness approval or unavailable reviewer rejects before StateVault commit',async()=>{
+ const f=await fixture(),before=f.vault.load('governance-local','edu'),w=witnessFixture(f,before);
+ try{
+  const common={vault:f.vault,principal:'governance-local',
+   provider:async()=> 'Valid attributed source.',policyEnvelope:f.signed,
+   trustedPublicKeyPem:f.pub,expectedPolicyId:'operator_policy',minimumRevision:2,
+   trustedWitnessPublicKeyPem:w.publicPem};
+  assert.throws(()=>createWitnessedSessionRuntime({...common}),
+   /WITNESSED_PATH_REQUIRES_INDEPENDENT_APPROVAL/);
+  const down=createWitnessedSessionRuntime({...common,
+   witnessApprove:async()=>{throw Error('REVIEWER_OFFLINE');}});
+  await assert.rejects(()=>down.turn(request('reviewer_offline')),/REVIEWER_OFFLINE/);
+  assert.deepEqual(f.vault.load('governance-local','edu'),before);
+  const forged=createWitnessedSessionRuntime({...common,
+   witnessApprove:async packet=>({event:{schema:'ikant-governance-witness-checkpoint/1',
+     index:1,request_id:packet.proof.request_id,
+     decision_sha256:sha(canon(packet.proof)),
+     before_state_sha256:packet.proof.before_state_sha256,
+     after_state_sha256:packet.proof.after_state_sha256,
+     policy_id:packet.proof.policy_id,policy_revision:packet.proof.policy_revision,
+     scope:packet.proof.scope,
+     witness_key_sha256:sha(w.keys.publicKey.export({format:'der',type:'spki'}))},
+     signature_base64:'AAAA'})});
+  await assert.rejects(()=>forged.turn(request('forged_witness')),/WITNESS_PERMIT_INVALID/);
+  assert.deepEqual(f.vault.load('governance-local','edu'),before);
+ }finally{w.close();f.runtime.close();}
+});
+test('GOV W3: reviewer denies state fork, replay and policy revision rollback after restart',async()=>{
+ const f=await fixture(),before=f.vault.load('governance-local','edu'),w=witnessFixture(f,before);
+ try{
+  const rt=createWitnessedSessionRuntime({vault:f.vault,principal:'governance-local',
+   provider:async()=> 'Bounded attribution.',policyEnvelope:f.signed,
+   trustedPublicKeyPem:f.pub,expectedPolicyId:'operator_policy',minimumRevision:2,
+   witnessApprove:w.approve,trustedWitnessPublicKeyPem:w.publicPem});
+  await rt.turn(request('accepted_once'));
+  // Replaying a saved producer packet in a new witness OS process cannot fork history.
+  const stale=JSON.parse(readFileSync(w.paths.packet,'utf8'));
+  let check=w.run('approve',['--packet',w.paths.packet]);
+  assert.notEqual(check.status,0);
+  assert.match(check.stderr,/WITNESS_STATE_FORK_REPLAY_OR_DOWNGRADE/);
+  // A policy revision lowered below the independent high-water mark cannot pass.
+  const policyDown={...stale,proof:{...stale.proof,request_id:'different_id',
+     policy_revision:1,before_state_sha256:stale.proof.after_state_sha256}};
+  writeFileSync(w.paths.packet,JSON.stringify(policyDown));
+  check=w.run('approve',['--packet',w.paths.packet]);
+  assert.notEqual(check.status,0);
+  assert.match(check.stderr,/WITNESS_STATE_FORK_REPLAY_OR_DOWNGRADE/);
+  assert.equal(f.vault.load('governance-local','edu').turns,before.turns+1);
+ }finally{w.close();f.runtime.close();}
+});
+test('GOV W4: tampering with reviewer ledger blocks subsequent admissions fail-closed',async()=>{
+ const f=await fixture(),before=f.vault.load('governance-local','edu'),w=witnessFixture(f,before);
+ try{
+  const rt=createWitnessedSessionRuntime({vault:f.vault,principal:'governance-local',
+   provider:async()=> 'Attributed.',policyEnvelope:f.signed,
+   trustedPublicKeyPem:f.pub,expectedPolicyId:'operator_policy',minimumRevision:2,
+   witnessApprove:w.approve,trustedWitnessPublicKeyPem:w.publicPem});
+  await rt.turn(request('first_valid'));
+  const state=f.vault.load('governance-local','edu'),path=join(w.ledger,'00000001.json');
+  const event=JSON.parse(readFileSync(path,'utf8'));
+  event.event.request_id='changed_without_witness_signature';
+  writeFileSync(path,JSON.stringify(event));
+  await assert.rejects(()=>rt.turn(request('second_blocked')),/WITNESS_SIGNATURE_INVALID/);
+  assert.deepEqual(f.vault.load('governance-local','edu'),state);
+ }finally{w.close();f.runtime.close();}
+});
+test('GOV W5: witness signed intent ahead of a failed commit causes safe availability stop',async()=>{
+ const f=await fixture(),before=f.vault.load('governance-local','edu'),w=witnessFixture(f,before);
+ try{
+  const config={vault:f.vault,principal:'governance-local',
+   provider:async()=> 'Bounded.',policyEnvelope:f.signed,
+   trustedPublicKeyPem:f.pub,expectedPolicyId:'operator_policy',minimumRevision:2,
+   trustedWitnessPublicKeyPem:w.publicPem};
+  const fail=createWitnessedSessionRuntime({...config,witnessApprove:async packet=>{
+   const valid=await w.approve(packet);
+   return {...valid,event:{...valid.event,request_id:'tampered_after_signing'}};
+  }});
+  await assert.rejects(()=>fail.turn(request('orphaned_witness_intent')),/WITNESS_PERMIT_INVALID/);
+  assert.deepEqual(f.vault.load('governance-local','edu'),before);
+  const retry=createWitnessedSessionRuntime({...config,witnessApprove:w.approve});
+  await assert.rejects(()=>retry.turn(request('other_attempt')),
+   /WITNESS_STATE_FORK_REPLAY_OR_DOWNGRADE/);
+  assert.deepEqual(f.vault.load('governance-local','edu'),before);
+ }finally{w.close();f.runtime.close();}
+});
+
+test('GOV W6: a mismatched witness signer cannot initialize a reviewer-controlled journal',async()=>{
+ const f=await fixture(),before=f.vault.load('governance-local','edu');
+ const w=witnessFixture(f,before);
+ try{
+  const alien=trust();
+  writeFileSync(w.paths.private,alien.privateKey.export({format:'pem',type:'pkcs8'}),{mode:0o600});
+  const bad=w.run('approve',['--packet',w.paths.packet]);
+  assert.notEqual(bad.status,0);
+  assert.match(bad.stderr,/WITNESS_REJECTED/);
+  const attempt=w.run('init',['--genesis-sha256',sha(canon(before)),
+   '--scope','governance-local:edu']);
+  assert.notEqual(attempt.status,0);
+  assert.match(attempt.stderr,/WITNESS_KEY_MISMATCH/);
+ }finally{w.close();f.runtime.close();}
+});
+
+test('GOV WR: the witness route is conjunctive, distinct from legacy transports and never self-closes EXTERNAL',()=>{
+ const d=JSON.parse(readFileSync(new URL('../contracts/governance-reticular-dod.json',import.meta.url),'utf8'));
+ assert.ok(d.gates.REVIEWER.includes('WITNESS_PRECOMMIT'));
+ assert.deepEqual(d.gates.WITNESS_PRECOMMIT,['W01','W02','W03','W04']);
+ assert.ok(d.leaves.filter(x=>x.id.startsWith('W')).every(x=>x.status==='TARGET_NATIVE_TEST'));
+ assert.ok(d.leaves.filter(x=>x.id.startsWith('X')).every(x=>x.status==='BLOCKED_EXTERNAL'));
+ assert.equal(d.source_owner_rules.no_second_writer,true);
+ assert.match(d.source_owner_rules.witness,/not a second cognitive state writer/);
+ assert.match(d.overall_acceptance,/EXTERNAL_NOT_ATTESTED/);
 });

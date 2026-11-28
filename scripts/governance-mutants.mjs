@@ -37,11 +37,24 @@ const CASES=[
   '"AUTHORITY": [\n      "A01"',
   '"AUTHORITY": [\n      "LOCAL_GOVERNANCE_SCOPED",\n      "A01"','GOV R1'],
  ['external_gate_forged','contracts/governance-reticular-dod.json',
-  '"overall_acceptance": "SOURCE_AND_TARGET_NATIVE_PASS_SCOPED_ONLY; EXTERNAL_NOT_ATTESTED; PRODUCT_NOT_CLOSED"',
+  '"overall_acceptance": "SOURCE_AND_TARGET_NATIVE_WITNESSED_PATH_PASS_SCOPED_ONLY; EXTERNAL_NOT_ATTESTED; PRODUCT_NOT_CLOSED"',
   '"overall_acceptance": "PASS_GLOBAL"','GOV R1'],
  ['all_transports_forged','contracts/governance-reticular-dod.json',
-  '"claim_scope": "OPT_IN_LOCAL_GOVERNED_SESSION_ONLY_NOT_ALL_TRANSPORTS"',
-  '"claim_scope": "ALL_TRANSPORTS_ENFORCED"','GOV R1']
+  '"claim_scope": "OPT_IN_LOCAL_GOVERNED_AND_WITNESSED_SUBPATHS_ONLY_NOT_ALL_TRANSPORTS"',
+  '"claim_scope": "ALL_TRANSPORTS_ENFORCED"','GOV R1'],
+ ['witness_precommit_bypass','src/governed-session.mjs',
+  'if(witnessApprove!==null){','if(false&&witnessApprove!==null){','GOV W1'],
+ ['forged_witness_signature_accepted','src/governed-session.mjs',
+  '!verifySignature(null,Buffer.from(WITNESS_DOMAIN+canonical(e)),key,',
+  'false&&verifySignature(null,Buffer.from(WITNESS_DOMAIN+canonical(e)),key,','GOV W2'],
+ ['witness_state_fork_ignored','scripts/governance-witness.mjs',
+  'p?.before_state_sha256===ledger.state&&',
+  'true&&','GOV W5'],
+ ['witness_history_unchecked','scripts/governance-witness.mjs',
+  "validSigned(JSON.parse(readFileSync(join(dir,name),'utf8')),pub)",
+  "JSON.parse(readFileSync(join(dir,name),'utf8')).event",'GOV W4'],
+ ['witness_reticulum_missing','contracts/governance-reticular-dod.json',
+  '"WITNESS_PRECOMMIT": [','"WITNESS_PRECOMMIT_REMOVED": [','GOV WR']
 ];
 function baselineAndMutant(root,oracle){
  const v=spawnSync(process.execPath,['--test','--test-name-pattern='+oracle,'test/governance.test.mjs'],
@@ -58,7 +71,8 @@ function stage(root){
  for(const [src,dst] of [
  ['ontology.json','ontology.json'],['package.json','package.json'],
  ['test/governance.test.mjs','test/governance.test.mjs'],
- ['scripts/verify-governance.mjs','scripts/verify-governance.mjs']]){
+ ['scripts/verify-governance.mjs','scripts/verify-governance.mjs'],
+ ['scripts/governance-witness.mjs','scripts/governance-witness.mjs']]){
   copyFileSync(join(ROOT,src),join(root,dst));
  }
  cpSync(join(ROOT,'src'),join(root,'src'),{recursive:true});

@@ -1,8 +1,8 @@
 {
   "schema": "ikant-edu-customer-governance-reticulum/1",
   "base_head": "ba31d7114772545a0cbef4a60834edafbbf5e477",
-  "abstract_dod": "A distinct operator signs an immutable, scoped rule; provider output cannot modify it; the existing single StateVault writer admits or denies a turn before commit; a separate read-only process reproduces the rule decision from a reviewer-supplied trusted key and state snapshots; a challenge is cryptographically bound to the decision without self-authorizing reversal.",
-  "claim_scope": "OPT_IN_LOCAL_GOVERNED_SESSION_ONLY_NOT_ALL_TRANSPORTS",
+  "abstract_dod": "A distinct operator signs an immutable, scoped rule; provider output cannot modify it; the existing single StateVault writer admits or denies a turn before commit; a separate read-only process reproduces the rule decision from a reviewer-supplied trusted key and state snapshots; a challenge is cryptographically bound to the decision without self-authorizing reversal. An optional stronger witnessed subpath must additionally require a reviewer-held signed, monotonically chained checkpoint before the existing StateVault writer commits, rejecting attempted rollback, replay, fork and witness unavailability.",
+  "claim_scope": "OPT_IN_LOCAL_GOVERNED_AND_WITNESSED_SUBPATHS_ONLY_NOT_ALL_TRANSPORTS",
   "and_root": "LOCAL_GOVERNANCE_SCOPED",
   "gates": {
     "LOCAL_GOVERNANCE_SCOPED": [
@@ -31,12 +31,19 @@
     ],
     "REVIEWER": [
       "V01",
-      "V02"
+      "V02",
+      "WITNESS_PRECOMMIT"
     ],
     "EXTERNAL": [
       "X01",
       "X02",
       "X03"
+    ],
+    "WITNESS_PRECOMMIT": [
+      "W01",
+      "W02",
+      "W03",
+      "W04"
     ]
   },
   "leaves": [
@@ -143,6 +150,38 @@
       "negative": "MCP/legacy path bypasses policy or unsigned rollout",
       "surface": "NOT_ATTESTED",
       "status": "BLOCKED_EXTERNAL"
+    },
+    {
+      "id": "W01",
+      "owner": "independent reviewer operator",
+      "positive": "Reviewer-controlled private Ed25519 key and explicit trusted genesis digest initialize local witness ledger",
+      "negative": "Mismatched signer, public key, private-ledger permissions or repeated initialization rejected",
+      "surface": "scripts/governance-witness.mjs",
+      "status": "TARGET_NATIVE_TEST"
+    },
+    {
+      "id": "W02",
+      "owner": "separate witness process",
+      "positive": "Reviewer validates candidate admission, holds a signed checkpoint chain and refuses forks, duplicate requests and downgrade after restart",
+      "negative": "Stale before-state, replay, tampered checkpoint and lower revision fail closed",
+      "surface": "scripts/governance-witness.mjs",
+      "status": "TARGET_NATIVE_TEST"
+    },
+    {
+      "id": "W03",
+      "owner": "governed session adapter (not new writer)",
+      "positive": "Opt-in witnessed admission requires independently signed permit before the existing StateVault commit",
+      "negative": "Reviewer unavailable, forged signature or changed request/decision prevents state write",
+      "surface": "src/governed-session.mjs",
+      "status": "TARGET_NATIVE_TEST"
+    },
+    {
+      "id": "W04",
+      "owner": "reviewer/operator",
+      "positive": "Witness checkpoint has explicit sequence, predecessor hash and state-before/after link",
+      "negative": "A witness checkpoint ahead of an uncommitted transaction requires operator reconciliation; no silent rollback or continued write",
+      "surface": "test/governance.test.mjs",
+      "status": "TARGET_NATIVE_TEST"
     }
   ],
   "source_owner_rules": {
@@ -151,7 +190,8 @@
     "policy": "src/governed-session.mjs (new scoped entry only)",
     "verifier": "scripts/verify-governance.mjs (read-only and no core import)",
     "no_second_core": true,
-    "no_second_writer": true
+    "no_second_writer": true,
+    "witness": "scripts/governance-witness.mjs: separate reviewer-controlled append-only checkpoint journal; not a second cognitive state writer"
   },
   "limitations": [
     "Only source-attributed status is checked; individual propositions in free-form answer are NOT independently fact checked.",
@@ -160,7 +200,11 @@
     "Policy rollback across process restarts is NOT prevented without external trusted monotonic counter.",
     "No action-taking tools or other transports are protected by this opt-in path.",
     "Mock provider substitution does not prove live vendor portability.",
-    "Customer sovereignty, human benefit and external operational acceptance NOT_ATTESTED."
+    "Customer sovereignty, human benefit and external operational acceptance NOT_ATTESTED.",
+    "Witness signer is separately executable but this source tree and CI are not an independently audited client or deployment.",
+    "Witness ledger needs a reviewer-controlled private filesystem and trusted genesis digest; state provenance before onboarding is not autonomously established.",
+    "A witness permit may be signed before a failed StateVault commit, leaving an orphaned checkpoint that fails closed until human reconciliation.",
+    "A local reviewer can roll back its entire store if its storage and external anchors are compromised; no network HSM or cross-host third-party witness is provided."
   ],
-  "overall_acceptance": "SOURCE_AND_TARGET_NATIVE_PASS_SCOPED_ONLY; EXTERNAL_NOT_ATTESTED; PRODUCT_NOT_CLOSED"
+  "overall_acceptance": "SOURCE_AND_TARGET_NATIVE_WITNESSED_PATH_PASS_SCOPED_ONLY; EXTERNAL_NOT_ATTESTED; PRODUCT_NOT_CLOSED"
 }
