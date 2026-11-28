@@ -29,7 +29,8 @@ test('M2 SDK01: official v2 SDK negotiates modern era, discovers one tool and re
   assert.deepEqual(tools.tools.map(x=>x.name),['ikant_turn']);
   phase='callTool';
   const turn=await cli.callTool({name:'ikant_turn',arguments:{text:'Quali sono i limiti delle prove?',requestId:'m2_sdk_001',session:'edu'}});
-  assert.equal(turn.resultType,'complete');
+  // The official SDK unwraps wire resultType; the separate raw-HTTP oracle checks it.
+  assert.ok(Array.isArray(turn.content)&&turn.content.length>0);
   assert.equal(turn.structuredContent?.status,'PASS_SCOPED');
   assert.equal(typeof turn.structuredContent?.answer,'string');
   phase='retry';
