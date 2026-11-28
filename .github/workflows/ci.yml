@@ -8,7 +8,6 @@ jobs:
       first_failure: ${{ steps.native_diag.outputs.first_failure }}
       first_detail: ${{ steps.native_diag.outputs.first_detail }}
       first_readme_mutant: ${{ steps.readme_mutant_diag.outputs.first_mutant }}
-      first_sdk_error: ${{ steps.m2_sdk.outputs.first_sdk_error }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -125,21 +124,6 @@ jobs:
         run: node scripts/m2-contract-check.mjs --check
       - name: M2 physical adversarial falsifiers
         run: node scripts/m2-mutants.mjs
-      - name: M2 official SDK v2 client interoperability (synthetic token, loopback only)
-        id: m2_sdk
-        shell: bash
-        run: |
-          set -o pipefail
-          if ! npm install --no-save --no-package-lock --ignore-scripts --no-audit --no-fund @modelcontextprotocol/client@2.4.0 2>&1 | tee "$RUNNER_TEMP/m2-sdk-test.log"; then
-            detail=$(grep -m1 -E 'npm error|ERR_|Error:' "$RUNNER_TEMP/m2-sdk-test.log" | tr -cd '[:print:]' | cut -c 1-150 || true)
-            printf 'first_sdk_error=%s\n' "${detail:-SDK_PACKAGE_INSTALL_FAILED}" >> "$GITHUB_OUTPUT"
-            exit 1
-          fi
-          if ! node --test checks/m2-sdk-client.test.mjs 2>&1 | tee "$RUNNER_TEMP/m2-sdk-test.log"; then
-            detail=$(grep -m1 -E '^not ok |^  error:|^    code:|Error:|ERR_' "$RUNNER_TEMP/m2-sdk-test.log" | tr -cd '[:print:]' | cut -c 1-150 || true)
-            printf 'first_sdk_error=%s\n' "${detail:-SDK_PROTOCOL_ORACLE_FAILED}" >> "$GITHUB_OUTPUT"
-            exit 1
-          fi
       - name: Operator governance independent physical falsifiers
         run: node scripts/governance-mutants.mjs
       - name: Sovereignty four-gate physical falsifiers
@@ -173,9 +157,36 @@ jobs:
       - run: echo "Diagnostic only; full native test remains voting."
 
   m2-sdk-failure-witness:
-    needs: test
-    if: ${{ always() && needs.test.outputs.first_sdk_error != '' }}
+    needs: m2-sdk-client
+    if: ${{ always() && needs.m2-sdk-client.outputs.first_sdk_error != '' }}
     name: "M2 SDK first issue: ${{ needs.test.outputs.first_sdk_error }}"
     runs-on: ubuntu-latest
     steps:
       - run: echo "SDK remains FAILED; this is a non-voting diagnostic witness."
+
+  m2-sdk-client:
+    name: "M2 official SDK v2 interoperability"
+    runs-on: ubuntu-latest
+    outputs:
+      first_sdk_error: ${{ steps.m2_sdk.outputs.first_sdk_error }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci --ignore-scripts
+      - name: M2 official SDK v2 client interoperability (synthetic token, loopback only)
+        id: m2_sdk
+        shell: bash
+        run: |
+          set -o pipefail
+          if ! npm install --no-save --no-package-lock --ignore-scripts --no-audit --no-fund @modelcontextprotocol/client@2.4.0 2>&1 | tee "$RUNNER_TEMP/m2-sdk-test.log"; then
+            detail=$(grep -m1 -E 'npm error|ERR_|Error:' "$RUNNER_TEMP/m2-sdk-test.log" | tr -cd '[:print:]' | cut -c 1-150 || true)
+            printf 'first_sdk_error=%s\n' "${detail:-SDK_PACKAGE_INSTALL_FAILED}" >> "$GITHUB_OUTPUT"
+            exit 1
+          fi
+          if ! node --test checks/m2-sdk-client.test.mjs 2>&1 | tee "$RUNNER_TEMP/m2-sdk-test.log"; then
+            detail=$(grep -m1 -E '^not ok |^  error:|^    code:|Error:|ERR_' "$RUNNER_TEMP/m2-sdk-test.log" | tr -cd '[:print:]' | cut -c 1-150 || true)
+            printf 'first_sdk_error=%s\n' "${detail:-SDK_PROTOCOL_ORACLE_FAILED}" >> "$GITHUB_OUTPUT"
+            exit 1
+          fi
