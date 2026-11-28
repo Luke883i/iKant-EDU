@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {generateKeyPairSync,sign,createHash} from 'node:crypto';
-import {mkdtempSync,writeFileSync,rmSync} from 'node:fs';
+import {mkdtempSync,writeFileSync,rmSync,readFileSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {spawnSync} from 'node:child_process';
@@ -202,4 +202,35 @@ test('GOV S10: repeated request identifier cannot create a second local turn',as
  await assert.rejects(()=>f.runtime.turn(input),/REQUEST_ID_ALREADY_USED/);
  assert.deepEqual(f.vault.load('governance-local','edu'),before);
  f.runtime.close();
+});
+
+test('GOV R1: reticular AND gates close only in source/native scope, external remains blocked',()=>{
+ const d=JSON.parse(readFileSync(new URL('../contracts/governance-reticular-dod.json',import.meta.url),'utf8'));
+ assert.equal(d.schema,'ikant-edu-customer-governance-reticulum/1');
+ assert.equal(d.claim_scope,'OPT_IN_LOCAL_GOVERNED_SESSION_ONLY_NOT_ALL_TRANSPORTS');
+ assert.match(d.overall_acceptance,/EXTERNAL_NOT_ATTESTED/);
+ assert.deepEqual(d.gates[d.and_root],
+  ['AUTHORITY','ENFORCEMENT','STATE','CONTESTABILITY','REVIEWER','EXTERNAL']);
+ const graph=new Map(),all=[...Object.keys(d.gates),...d.leaves.map(x=>x.id)];
+ assert.equal(new Set(all).size,all.length);
+ for(const [k,v] of Object.entries(d.gates))graph.set(k,v);
+ for(const x of d.leaves)graph.set(x.id,[]);
+ const gray=new Set(),black=new Set();
+ function visit(k){
+  assert.ok(graph.has(k),'unknown obligation: '+k);
+  assert.ok(!gray.has(k),'reticular cycle: '+k);
+  if(black.has(k))return;
+  gray.add(k);for(const next of graph.get(k))visit(next);
+  gray.delete(k);black.add(k);
+ }
+ visit(d.and_root);
+ assert.equal(black.size,all.length,'unreachable obligations');
+ assert.equal(d.leaves.length,13);
+ for(const leaf of d.leaves){
+  assert.ok(leaf.owner&&leaf.positive&&leaf.negative&&leaf.surface);
+  if(leaf.id.startsWith('X'))assert.equal(leaf.status,'BLOCKED_EXTERNAL');
+  else assert.equal(leaf.status,'TARGET_NATIVE_TEST');
+ }
+ assert.equal(d.source_owner_rules.no_second_core,true);
+ assert.equal(d.source_owner_rules.no_second_writer,true);
 });

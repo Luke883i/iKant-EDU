@@ -32,7 +32,16 @@ const CASES=[
   "need(true||verifySignature(null,Buffer.from('IKANT_LOCAL_POLICY_V1\\0'+canon(p)),key,",'GOV S6'],
  ['independent_contest_wrong_digest','scripts/verify-governance.mjs',
   'challenge.decision_sha256===sha(canon(proof))&&',
-  'true&&','GOV S7']
+  'true&&','GOV S7'],
+ ['reticulum_cycle','contracts/governance-reticular-dod.json',
+  '"AUTHORITY": [\n      "A01"',
+  '"AUTHORITY": [\n      "LOCAL_GOVERNANCE_SCOPED",\n      "A01"','GOV R1'],
+ ['external_gate_forged','contracts/governance-reticular-dod.json',
+  '"overall_acceptance": "SOURCE_AND_TARGET_NATIVE_PASS_SCOPED_ONLY; EXTERNAL_NOT_ATTESTED; PRODUCT_NOT_CLOSED"',
+  '"overall_acceptance": "PASS_GLOBAL"','GOV R1'],
+ ['all_transports_forged','contracts/governance-reticular-dod.json',
+  '"claim_scope": "OPT_IN_LOCAL_GOVERNED_SESSION_ONLY_NOT_ALL_TRANSPORTS"',
+  '"claim_scope": "ALL_TRANSPORTS_ENFORCED"','GOV R1']
 ];
 function baselineAndMutant(root,oracle){
  const v=spawnSync(process.execPath,['--test','--test-name-pattern='+oracle,'test/governance.test.mjs'],
@@ -53,6 +62,7 @@ function stage(root){
   copyFileSync(join(ROOT,src),join(root,dst));
  }
  cpSync(join(ROOT,'src'),join(root,'src'),{recursive:true});
+ cpSync(join(ROOT,'contracts'),join(root,'contracts'),{recursive:true});
 }
 let killed=0;const outcomes=[];
 for(const [name,path,needle,replacement,oracle] of CASES){
