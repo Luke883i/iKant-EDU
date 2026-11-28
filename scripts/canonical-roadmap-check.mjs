@@ -25,7 +25,9 @@ export function verifyCanonicalRoadmap(c,{legacySources=null}={}){
   if(JSON.stringify(s.needs)!==JSON.stringify(i?[ids[i-1]]:[]))errors.push('NOT_LINEAR:'+s.id);
   if(!validStatuses.includes(s.status))errors.push('UNKNOWN_STATUS:'+s.id);
   for(const k of ['actor','scope','positive','negative','oracle','rollback']){
-   if(typeof s[k]!=='string'||s[k].length<16)errors.push('MISSING_GATE:'+s.id+':'+k);
+   if(k==='scope'){
+    if(!['SOURCE + TARGET_RUNTIME','EXTERNAL + TARGET_RUNTIME','TARGET_RUNTIME + EXTERNAL','EXTERNAL'].includes(s[k]))errors.push('INVALID_SCOPE:'+s.id);
+   }else if(typeof s[k]!=='string'||s[k].length<16)errors.push('MISSING_GATE:'+s.id+':'+k);
   }
   if(!Array.isArray(s.covers)||s.covers.length===0)errors.push('EMPTY_CROSSWALK:'+s.id);
   for(const ref of s.covers??[]){if(covers.has(ref))errors.push('DUPLICATE_CROSSWALK:'+ref);covers.set(ref,s.id);}
