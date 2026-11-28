@@ -117,3 +117,33 @@ test('M1 P1: shared fingerprint is scope-aware and replay-sensitive, advanced MC
  assert.equal(mcpIsSharedTextTurn({media:{type:'image/png',base64:'fake'}}),false);
  assert.equal(mcpIsSharedTextTurn({feedback:{correct:true,turn:1}}),false);
 });
+
+
+test('M1 R7: sequential durable cross-adapter SQLite retry reconciles stale independent cache exactly once',async()=>{
+ const dir=mkdtempSync(join(tmpdir(),'ikant-m1-cross-process-'));
+ const dbPath=join(dir,'shared.sqlite');
+ const mv=new StateVault({dbPath}),sv=new StateVault({dbPath});
+ const principal='m1_cross_process';
+ const m=createMcpRuntime({vault:mv,principal,allowPersistentWrites:true});
+ const s=createSessionChatRuntime({vault:sv,principal,allowDurable:true});
+ try{
+  // Separate long-lived instances hold the same initial snapshot before either writes.
+  assert.equal(mv.load(principal,a.session).seq,0);
+  assert.equal(sv.load(principal,a.session).seq,0);
+  const first=await m.callTool('ikant_turn',{...a,persist:true});
+  assert.equal(first.persistence.status,'SQLITE_READBACK');
+  const retry=await s.turn({...a,persist:true});
+  assert.equal(retry.status,'ALREADY_APPLIED');
+  assert.equal(retry.answer,null);
+  assert.equal(retry.new_turn,false);
+  assert.equal(sv.audit(principal,a.session).events,1);
+  const second=await s.turn({...a,persist:true,requestId:'M1-cross-002'});
+  assert.equal(second.receipt.turn,2);
+  const back=await m.callTool('ikant_turn',{...a,persist:true,requestId:'M1-cross-002'});
+  assert.equal(back.status,'ALREADY_APPLIED');
+  assert.equal(back.oneshell,null);
+  assert.equal(mv.audit(principal,a.session).events,2);
+  await assert.rejects(m.callTool('ikant_turn',{...a,persist:true,requestId:'M1-cross-002',text:'changed'}),/REQUEST_ID_REUSE_WITH_DIFFERENT_INPUT/);
+  assert.equal(mv.audit(principal,a.session).events,2);
+ }finally{s.close();mv.close();rmSync(dir,{recursive:true,force:true});}
+});
