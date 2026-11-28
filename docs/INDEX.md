@@ -26,6 +26,7 @@ This index separates **how to use**, **how to operate**, **how it works**, and *
 ## MCP remote delivery (not yet deployed)
 
 - [MCP release reticular audit, interfaces and blocked gates](MCP_RELEASE_READINESS.md)
+- [M2 protocol/security opt-in candidate, 15-DoD, verification and external STOP](M2_SECURITY_PROTOCOL.md)
 - [New developer reproducible first turn and maintenance guide](MCP_FIRST_DEVELOPER.md)
 - [Conditional Render staging, SBOM and external connection gate](MCP_RENDER_GATES.md)
 - [Machine-readable release AND-DoD](../contracts/mcp-release-roadmap-r10.json)
