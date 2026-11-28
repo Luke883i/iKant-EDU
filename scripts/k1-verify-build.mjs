@@ -56,6 +56,13 @@ export function verifyRelease({directory=opt('out','dist'),expectedHead=opt('exp
  if(bom.bomFormat!=='CycloneDX'||bom.specVersion!=='1.6'||bom.version!==1||bom.components.length!==0||bom.dependencies?.length!==1||bom.dependencies[0].dependsOn.length!==0)err('SBOM_INVENTORY');
  const files=manifest.files;
  if(!Array.isArray(files)||files.length<15||new Set(files.map(f=>f.path)).size!==files.length)err('MANIFEST_FILES');
+ // The manifest must enumerate the COMPLETE runtime payload from the committed Git tree.
+ // Checking only each declared path lets an attacker drop one source and rehash unsigned metadata.
+ // Resolve source inventory independently of both the manifest and the mutable Git index.
+ const sourcePaths=execFileSync('git',['ls-tree','-r','--name-only','-z',expectedHead,'--',
+  'src','assets','project','ontology.json','package.json','package-lock.json'],
+  {cwd:root,maxBuffer:25_000_000}).toString('utf8').split('\\0').filter(Boolean).sort();
+ if(sourcePaths.length!==files.length||sourcePaths.some((path,index)=>path!==files[index].path))err('SOURCE_INVENTORY_MISMATCH');
  const allowed=new Set([...files.map(f=>f.path),'release/sbom.cdx.json','release/manifest.json']);
  if(entries.size!==allowed.size||[...entries.keys()].some(x=>!allowed.has(x)))err('ARCHIVE_SURFACE');
  for(const f of files){

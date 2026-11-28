@@ -21,7 +21,7 @@ export function buildRelease({outputDir=arg('out','dist'),expectedHead=arg('expe
  if(expectedHead&&head!==expectedHead)fail('HEAD_DRIFT');
  if(expectedTree&&tree!==expectedTree)fail('TREE_DRIFT');
  if(!/^[0-9a-f]{40}$/.test(head)||!/^[0-9a-f]{40}$/.test(tree))fail('NOT_A_GIT_TREE');
- const files=git(['ls-files','-z','--','src','assets','project','ontology.json','package.json','package-lock.json'])
+ const files=git(['ls-tree','-r','--name-only','-z',head,'--','src','assets','project','ontology.json','package.json','package-lock.json'])
   .toString('utf8').split('\0').filter(Boolean).sort();
  if(files.length<15||!files.includes('ontology.json')||!files.includes('package-lock.json')||!files.includes('src/core.mjs'))fail('FILE_INVENTORY_INCOMPLETE');
  const stage=mkdtempSync(join(tmpdir(),'ikant-k1-build-'));
