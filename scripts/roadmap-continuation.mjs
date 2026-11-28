@@ -89,15 +89,16 @@ export function replayContinuation(c,a,rounds=c.refactor_hypothesis.continuation
   const acceptedDod=a.dod.filter(x=>auditPass(x.id)).map(x=>x.id);
   let prevClosed=true;
   const closed=[];
+  const k0Prerequisites=a.dod.filter(x=>x.canonical_primary_stage==='K0').map(x=>x.id);
   for(const s of steps){
-   const okay=prevClosed&&s.audit4_owner_ids.every(auditPass)&&s.gates.every(g=>verified.has(g.id));
+   const okay=prevClosed&&(s.id!=='K1.REVIEW'||k0Prerequisites.every(auditPass))&&s.audit4_owner_ids.every(auditPass)&&s.gates.every(g=>verified.has(g.id));
    if(okay)closed.push(s.id);else prevClosed=false;
   }
   const missingDod=a.dod.map(x=>x.id).filter(id=>!auditPass(id));
   const missingTyped=steps.flatMap(s=>s.gates.map(g=>g.id)).filter(id=>!verified.has(id));
   const missingFindings=findings.filter(f=>!auditPass(f.primary_dod)).map(f=>f.id);
   const first=steps.find(s=>!closed.includes(s.id));
-  const nextLeaf=first?.audit4_owner_ids.find(id=>!auditPass(id))??first?.gates.find(g=>!verified.has(g.id))?.id??null;
+  const nextLeaf=(first?.id==='K1.REVIEW'?k0Prerequisites.find(id=>!auditPass(id)):null)??first?.audit4_owner_ids.find(id=>!auditPass(id))??first?.gates.find(g=>!verified.has(g.id))?.id??null;
   const next=first?{slice:first.id,leaf:nextLeaf}:null;
   if(round.reported_next!==undefined&&!same(round.reported_next,next))fail('NEXT_UNRESOLVED_MISMATCH');
   const acceptedNow=new Set([...acceptedDod,...verified]);
@@ -140,4 +141,9 @@ if(process.argv[1]===fileURLToPath(import.meta.url)){
    leaves:report.final.typed_total,dod:report.final.audit_dod_total,findings:report.final.audit_findings_total,
    rounds:report.reports.length,next:report.final.next_step,unattested:'NO_VERIFIER_IN_CLI'}));
  }catch(e){console.error(String(e.message));process.exitCode=1;}
+}
+
+export function renderContinuationPolicy(p){
+ if(p?.schema!=='ikant-cora-post-slice-replan/1')return '';
+ return "\n### Vincolo CORA · Revalidazione dopo ogni slice\n\n**DoD AND invariabile:** dopo ogni slice o cambio HEAD rivalutare l'intera superficie: 24 foglie tipizzate SOURCE/TARGET_RUNTIME/EXTERNAL, 42 DoD e 39 finding AUDIT4. Nessuna prova SOURCE/TARGET di una HEAD precedente viene promossa automaticamente; una dichiarazione `PASS_REPORTED` senza verifica autorizzata resta `NOT_ATTESTED`.\n\n**Selezione:** la prima dipendenza ancora irrisolta prevale sul numero previsto di PR. Il motore puro `scripts/roadmap-continuation.mjs` produce `survivors`, `next_step`, `no_progress_tail` e `rollback`. Fallimento senza progresso → `BLOCK_AND_REPLAN`; nessun numero massimo di iterazioni prestabilito. L'esecuzione e l'autenticazione delle prove esterne restano responsabilità del runner e dei reviewer, non del prompt o della simulazione.\n\n**Stato iniziale:** nessuna slice della proposta dichiarata completata; lo storico è vuoto. Test e mutazioni fisiche attestano il contratto del processo, non il beneficio cognitivo o la connessione MCP.\n";
 }
