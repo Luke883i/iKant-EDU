@@ -10,9 +10,9 @@ const root=fileURLToPath(new URL('..',import.meta.url));
 const mutants=[
  ['alias_double_count','accepted.map(e=>familyKey(e))','accepted.map(e=>e.key)','K21 02 SOURCE FAMILY'],
  ['turn_consumer_ignores_family','map(e=>e.familyKey??e.key)','map(e=>e.key)','K21 02 SOURCE FAMILY'],
- ['source_id_family_rebind','if(e.key===key&&(e.sourceFingerprint??null)!==sourceFingerprint)','if(false&&e.key===key&&(e.sourceFingerprint??null)!==sourceFingerprint)','K21 03 FAMILY IDENTITY'],
+ ['source_id_family_rebind','if(e.key===key&&(e.sourceFingerprint??null)!==familyFingerprint)','if(false&&e.key===key&&(e.sourceFingerprint??null)!==familyFingerprint)','K21 03 FAMILY IDENTITY'],
  ['family_withdrawal_dropped','c.supports=c.supports.filter(e=>familyKey(e)!==key);','c.supports=c.supports.filter(e=>true);','K21 04 selective retract'],
- ['revoke_tombstone_disabled','if(sourceFingerprint!==null&&(next.revokedSourceFingerprints??[]).includes(sourceFingerprint))','if(false&&sourceFingerprint!==null&&(next.revokedSourceFingerprints??[]).includes(sourceFingerprint))','K21 04 selective retract'],
+ ['revoke_tombstone_disabled','if(familyFingerprint!==null&&(next.revokedSourceFingerprints??[]).includes(familyFingerprint))','if(false&&familyFingerprint!==null&&(next.revokedSourceFingerprints??[]).includes(familyFingerprint))','K21 04 selective retract'],
  ['source_expiry_disabled','if(e.expiresAt!==undefined&&e.expiresAt!==null&&nowMs>finiteDate(e.expiresAt))','if(false&&e.expiresAt!==undefined&&e.expiresAt!==null&&nowMs>finiteDate(e.expiresAt))','K21 05 freshness'],
  ['contradiction_retraction_guard_off','c.contradictions=c.contradictions.filter(e=>familyKey(e)!==key);','c.contradictions=c.contradictions.filter(e=>true);','K21 11 contradictory family removal'],
  ['fake_external_attestation','const item={key,sourceId,sourceType,observedAt,verified_external:false};','const item={key,sourceId,sourceType,observedAt,verified_external:true};','K21 08 no forged external identity'],
