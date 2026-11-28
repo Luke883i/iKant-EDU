@@ -20,6 +20,61 @@ const output=(id,result)=>({jsonrpc:'2.0',id,result:{...result,_meta:metainfo}})
 const error=(id,code,message,data)=>({jsonrpc:'2.0',id,error:{code,message,...(data?{data}:{})}});
 const rpc=(code,message,httpStatus=400,data=null)=>Object.assign(new Error(message),{rpcCode:code,httpStatus,data});
 const SAFE_NAME=/^[A-Za-z0-9_-]{1,90}$/;
+
+// Explicit finite media negotiation. Never use substring matches for HTTP authority.
+export function m2JsonContentType(value){
+ return typeof value==='string'&&
+  /^application\/json(?:\s*;\s*charset\s*=\s*(?:"utf-8"|utf-8))?$/i.test(value.trim());
+}
+export function m2AcceptsJsonAndEvents(value){
+ if(typeof value!=='string'||value.length>512)return false;
+ const accepted=new Set();
+ for(const part of value.split(',')){
+  const pieces=part.trim().split(';').map(x=>x.trim());
+  if(pieces.length<1||pieces.length>2)return false;
+  const mime=pieces[0].toLowerCase();
+  if(!['application/json','text/event-stream'].includes(mime)||accepted.has(mime))return false;
+  let quality=1;
+  if(pieces.length===2){
+   const match=/^q=(0(?:\.\d{0,3})?|1(?:\.0{0,3})?)$/i.exec(pieces[1]);
+   if(!match)return false;
+   quality=Number(match[1]);
+  }
+  if(quality<=0)return false;
+  accepted.add(mime);
+ }
+ return accepted.size===2;
+}
+function readBoundedM2Body(req,bodyReadDeadlineMs){
+ return new Promise((resolve,reject)=>{
+  let complete=false,size=0;
+  const chunks=[];
+  const clear=()=>{
+   clearTimeout(timer);
+   req.off('data',onData);req.off('end',onEnd);
+   req.off('aborted',onAbort);req.off('error',onError);
+  };
+  const fail=e=>{
+   if(complete)return;
+   complete=true;clear();req.pause();reject(e);
+  };
+  const onData=chunk=>{
+   size+=chunk.length;
+   if(size>16384){fail(rpc(-32600,'Request too large',413));return;}
+   chunks.push(chunk);
+  };
+  const onEnd=()=>{
+   if(complete)return;
+   complete=true;clear();resolve(Buffer.concat(chunks));
+  };
+  const onAbort=()=>fail(rpc(-32009,'Request body aborted',400));
+  const onError=()=>fail(rpc(-32009,'Request body aborted',400));
+  const timer=setTimeout(()=>fail(rpc(-32008,'Request body deadline exceeded',408)),bodyReadDeadlineMs);
+  req.on('data',onData);req.once('end',onEnd);
+  req.once('aborted',onAbort);req.once('error',onError);
+ });
+}
+
 function validateMetadata(req,body){
  if(!isObj(body)||body.jsonrpc!=='2.0'||typeof body.method!=='string'||!Object.hasOwn(body,'id'))
   throw rpc(-32600,'Invalid Request');
@@ -38,12 +93,14 @@ function validateMetadata(req,body){
  }else if(req.headers['mcp-name'])throw rpc(-32020,'HeaderMismatch');
  return body;
 }
-export function runM2Loopback({port=0,host='127.0.0.1',allowedOrigins=[],verifyAccessToken,vault=new StateVault(),maxClients=128}={}){
+export function runM2Loopback({port=0,host='127.0.0.1',allowedOrigins=[],verifyAccessToken,vault=new StateVault(),maxClients=128,maxInFlight=8,bodyReadDeadlineMs=5000}={}){
  if(host!=='127.0.0.1')throw new TypeError('M2_PUBLIC_BIND_FORBIDDEN');
  if(typeof verifyAccessToken!=='function')throw new TypeError('M2_TRUSTED_VERIFIER_REQUIRED');
  if(!Array.isArray(allowedOrigins)||allowedOrigins.some(x=>typeof x!=='string'||!/^https:\/\/[A-Za-z0-9.-]+(?::[0-9]+)?$/.test(x)))
   throw new TypeError('M2_ALLOWED_ORIGINS_INVALID');
  if(!Number.isSafeInteger(maxClients)||maxClients<1||maxClients>256)throw new TypeError('M2_CLIENT_LIMIT_INVALID');
+ if(!Number.isSafeInteger(maxInFlight)||maxInFlight<1||maxInFlight>8)throw new TypeError('M2_INFLIGHT_LIMIT_INVALID');
+ if(!Number.isSafeInteger(bodyReadDeadlineMs)||bodyReadDeadlineMs<100||bodyReadDeadlineMs>15000)throw new TypeError('M2_READ_DEADLINE_INVALID');
  const runtimes=new Map();
  let active=0;
  const server=createServer(async(req,res)=>{
@@ -65,10 +122,9 @@ export function runM2Loopback({port=0,host='127.0.0.1',allowedOrigins=[],verifyA
    send(204,null,{'Access-Control-Allow-Methods':'POST, OPTIONS','Access-Control-Allow-Headers':'Authorization, Content-Type, Accept, Mcp-Method, Mcp-Name, MCP-Protocol-Version'});return;
   }
   if(req.method!=='POST'){send(405,null,{Allow:'POST'});return;}
-  if(!req.headers['content-type']?.startsWith('application/json')){send(415);return;}
-  const accept=req.headers.accept??'';
-  if(!accept.includes('application/json')||!accept.includes('text/event-stream')){send(406);return;}
-  if(active>=8){send(429);return;}
+  if(!m2JsonContentType(req.headers['content-type'])){send(415);return;}
+  if(!m2AcceptsJsonAndEvents(req.headers.accept)){send(406);return;}
+  if(active>=maxInFlight){send(429);return;}
   const auth=req.headers.authorization;
   if(typeof auth!=='string'||!auth.startsWith('Bearer ')||auth.length>8220){send(401,null,{'WWW-Authenticate':'Bearer'});return;}
   let claims;
@@ -78,10 +134,9 @@ export function runM2Loopback({port=0,host='127.0.0.1',allowedOrigins=[],verifyA
   active++;
   let id=null;
   try{
-   let chunks=[],size=0;
-   for await(const chunk of req){size+=chunk.length;if(size>16384)throw rpc(-32600,'Request too large',413);chunks.push(chunk);}
+   const bytes=await readBoundedM2Body(req,bodyReadDeadlineMs);
    let body;
-   try{body=JSON.parse(Buffer.concat(chunks).toString('utf8'));}catch{throw rpc(-32700,'Parse error');}
+   try{body=JSON.parse(bytes.toString('utf8'));}catch{throw rpc(-32700,'Parse error');}
    if(isObj(body)&&Object.hasOwn(body,'id'))id=body.id;
    validateMetadata(req,body);
    if(!runtimes.has(claims.principal)){
@@ -116,7 +171,10 @@ export function runM2Loopback({port=0,host='127.0.0.1',allowedOrigins=[],verifyA
       structuredContent,isError:false};
    }else throw rpc(-32601,'Method not found',404);
    send(200,output(body.id,result));
-  }catch(e){send(e.httpStatus??400,error(id,e.rpcCode??-32000,e.rpcCode?e.message:'Request rejected',e.data));}
+  }catch(e){
+   if(e.httpStatus===408)res.shouldKeepAlive=false;
+   send(e.httpStatus??400,error(id,e.rpcCode??-32000,e.rpcCode?e.message:'Request rejected',e.data),e.httpStatus===408?{'Connection':'close'}:{});
+  }
   finally{active--;}
  });
  server.on('close',()=>vault.close());

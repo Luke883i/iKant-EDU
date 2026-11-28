@@ -193,7 +193,7 @@ test('M2 P04: media types and Accept quality are parsed, not accepted as substri
  }finally{await f.close();}
 });
 test('M2 P05: incomplete authenticated body times out, releases its only slot and preserves later legitimate turn', {timeout:5000},async()=>{
- const f=await fixture({bodyReadDeadlineMs:160,maxInFlight:1});
+ const f=await fixture({bodyReadDeadlineMs:500,maxInFlight:1});
  let unfinished;
  try{
   unfinished=new Promise((resolve,reject)=>{
