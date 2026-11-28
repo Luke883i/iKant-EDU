@@ -18,6 +18,8 @@ scripts/k1-build.mjs bundles only regular Git tracked runtime/project source fil
 
 scripts/k1-verify-build.mjs reads each archived file, locks SBOM/manifest bytes, rejects unsafe tar entries and reconciles exact source SHA, HEAD and TREE. Builder SHA and manifest are **unsigned local integrity witnesses**, not release provenance.
 
+**Complete-inventory invariant (K1b):** Both parties independently enumerate the pinned commit tree via `git ls-tree`, not Git's mutable index or the release manifest. The builder packages the complete selected runtime subtree; the verifier requires exact path-set equality between that HEAD, the manifest and the tar. A named RED preimage removes `src/faculties.mjs` from an otherwise valid tar and manifest, recomputes all unsigned digests, and shows why checking only declared files was insufficient. The fixed verifier must refuse it with `K1_VERIFY_SOURCE_INVENTORY_MISMATCH`; physical lesion `source_inventory_guard_off` must make the same adversarial archive pass, killing the guard-removal mutant. These are source completeness tests, **not** Sigstore attestations.
+
 The dedicated GitHub Actions job signs the archive with OIDC + Sigstore using actions/attest@v4 on trusted push events only. The pull_request job is read-only. A separate gh attestation verify gate validates the signed subject, signer workflow and source digest, and refuses tampered subjects and wrong source digests. No approval, production Render deployment, ChatGPT installation or external OAuth is derived from these actions.
 
 ### Test oracles and rollback
