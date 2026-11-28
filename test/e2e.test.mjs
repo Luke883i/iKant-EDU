@@ -633,7 +633,11 @@ test('STRESS: 1200 state transitions preserve scope, non-evidentiary psyche and 
 test('STORE minimality: one writer owns snapshot, metadata and explicit opt-in transcript archive',()=>{
   const v=new StateVault({dbPath:':memory:'});
   const names=v.db.prepare("SELECT name FROM sqlite_master WHERE type='table' ORDER BY name").all().map(x=>x.name);
-  assert.deepEqual(names,['events','sessions','turn_archive']);v.close();
+  assert.deepEqual(names,['events','sessions','turn_archive','witness_fences']);
+  // The fourth table is a *fence*, not another state writer, and stays inert by default.
+  assert.equal(v.db.prepare('SELECT COUNT(*) AS n FROM witness_fences').get().n,0);
+  assert.equal(v.witnessFenceInfo('local','default'),null);
+  v.close();
 });
 
 

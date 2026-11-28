@@ -17,7 +17,7 @@ const CODE_PINS=Object.freeze({
  'src/core.mjs':'29ead20f49a3c81c97f934ce536f612ea4492610',
  'src/faculties.mjs':'053ae91ff40a344292fa84f72ff174b7ccf40da6',
  'src/openai-responses.mjs':'8b6b580f760c5fbb39cb13cb71802a6b48416c12',
- 'src/store.mjs':'2618db5f33bdbb2b53dd01144b07470a437e7bde',
+ 'src/store.mjs':'e725e74d313b75a2bc6390f08fe6b1644f4282e5',
  'src/oneshell.mjs':'77fd1d1c629cd8cd6a750603b594d0349f5bff8c'
 });
 const CODE_LINKS=Object.freeze({
