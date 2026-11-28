@@ -1,3 +1,5 @@
+> **DOSSIER R10 STORICO:** baseline, stati e milestone seguenti sono prove della progettazione precedente, non checkpoint attuali. Usare esclusivamente [Roadmap unica](ROADMAP.md) e [contratto canonico](../contracts/canonical-roadmap.json) per stato, primo blocco e prossima slice.
+
 # MCP R10 — Minimal auditable route from W4 to a real connection
 
 **BASE:** `Luke883i/iKant-EDU/main@26b3a86c35ab4bff5354811a6203de6290fadfab` (tree `87098d37f04a2ea26bfba88499cb3c42ecc55b15`). **Status:** release architecture and native negative oracles only. NOT_DEPLOYED, NOT_CONNECTED. W1–W4 source merges do not prove their external UX gates.

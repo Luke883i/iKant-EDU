@@ -1,3 +1,5 @@
+> **RUNBOOK CONDIZIONALE, NON ROADMAP:** tunnel e Render sono scenari storici; la sequenza canonica seleziona Render staging in [Roadmap unica](ROADMAP.md) ([fonte](../contracts/canonical-roadmap.json)). Un URL o un gateway locale non autorizzano OAuth, deploy o connessione.
+
 # Render staging design for MCP: conditional runbook, not deployable as-is
 
 Current state: `src/server.mjs#runHttp` is **loopback-only**, `MCP_PROTOCOL_VERSION='2025-06-18'`, bearer-protected health, and private state can be read with some tools. Therefore **there is intentionally no working `render.yaml` or production start command**. This document is the acceptance contract for a future minimal release PR, not deployment authorization.

@@ -579,5 +579,8 @@
     "not human UX proven",
     "not V6 cognitive advantage"
   ],
-  "rollback": "stop PR at any failed AND leaf; preserve W4 main; for deployed candidate pin previous image digest and invalidate tokens, then verify old endpoint/tenant state under operator approval"
+  "rollback": "stop PR at any failed AND leaf; preserve W4 main; for deployed candidate pin previous image digest and invalidate tokens, then verify old endpoint/tenant state under operator approval",
+  "roadmap_authority": "HISTORICAL_SNAPSHOT",
+  "superseded_by": "contracts/canonical-roadmap.json",
+  "historical_status_note": "Original statuses and dependencies are frozen source history, not current progress. Consult the single canonical roadmap and exact-HEAD native/external evidence."
 }
