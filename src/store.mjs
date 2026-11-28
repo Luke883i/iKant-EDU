@@ -3,6 +3,7 @@ import { mkdirSync, openSync, closeSync, chmodSync, lstatSync, constants } from 
 import { dirname } from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
 import { initialState, validateState } from './core.mjs';
+import {verifyFenceGenesis,verifyFenceCommit} from './witness-fence.mjs';
 
 const hash=(x)=>createHash('sha256').update(x).digest('hex');
 const canon=(v)=>JSON.stringify(v, (k,x) => x && !Array.isArray(x) && typeof x==='object' ? Object.keys(x).sort().reduce((o,y)=>(o[y]=x[y],o),{}) : x);
@@ -33,7 +34,8 @@ export class StateVault {
       this.db.exec(`PRAGMA foreign_keys=ON; PRAGMA secure_delete=ON; PRAGMA busy_timeout=1000;
         CREATE TABLE IF NOT EXISTS sessions(scope TEXT PRIMARY KEY, seq INTEGER NOT NULL, digest TEXT NOT NULL, state TEXT NOT NULL);
         CREATE TABLE IF NOT EXISTS events(scope TEXT NOT NULL, seq INTEGER NOT NULL, event_type TEXT NOT NULL, state_digest TEXT NOT NULL, prev_hash TEXT NOT NULL, event_hash TEXT NOT NULL, archive_digest TEXT, PRIMARY KEY(scope,seq));
-        CREATE TABLE IF NOT EXISTS turn_archive(scope TEXT NOT NULL, seq INTEGER NOT NULL, payload TEXT NOT NULL, digest TEXT NOT NULL, PRIMARY KEY(scope,seq), FOREIGN KEY(scope) REFERENCES sessions(scope) ON DELETE CASCADE);`);
+        CREATE TABLE IF NOT EXISTS turn_archive(scope TEXT NOT NULL, seq INTEGER NOT NULL, payload TEXT NOT NULL, digest TEXT NOT NULL, PRIMARY KEY(scope,seq), FOREIGN KEY(scope) REFERENCES sessions(scope) ON DELETE CASCADE);
+        CREATE TABLE IF NOT EXISTS witness_fences(scope TEXT PRIMARY KEY, witness_public_key TEXT NOT NULL, policy_id TEXT NOT NULL, minimum_revision INTEGER NOT NULL, last_index INTEGER NOT NULL, last_checkpoint_sha256 TEXT NOT NULL, last_state_sha256 TEXT NOT NULL);`);
       // Add an optional metadata digest to older two-table databases without
       // rewriting historical event hashes or treating absent text as recovered.
       if(!this.db.prepare('PRAGMA table_info(events)').all().some(c=>c.name==='archive_digest'))
@@ -78,11 +80,52 @@ export class StateVault {
     if(!current && rows.length)throw new Error('ORPHAN_AUDIT_EVENTS');
     return {kind:'INTEGRITY_CHECKED_METADATA',events:rows.length,head:prev,source_text_in_events:false};
   }
-  commit(principal,session,newState,{durable=false,eventType='TURN',archiveRecord=null}={}) {
+  // Explicit enrollment of a reviewer-signed genesis after durable source-state seeding.
+  // Stored in the SAME SQLite file and enforced even by a freshly reopened StateVault.
+  enrollWitnessFence(principal,session,{trustedWitnessPublicKeyPem,genesis}={}){
+    assertName(principal,'principal');assertName(session,'session');
+    if(!this.db||!this.dbPath||this.dbPath===':memory:')
+      throw new Error('WRITER_FENCE_REQUIRES_DURABLE_PRIVATE_DB');
+    const scope=sessionKey(principal,session);
+    if(this.pending.has(scope))throw new Error('WRITER_FENCE_BUSY');
+    const prior=this.load(principal,session);
+    const checked=verifyFenceGenesis({trustedPublicKeyPem:trustedWitnessPublicKeyPem,
+      genesis,scope,initialState:prior});
+    this.db.exec('BEGIN IMMEDIATE');
+    try{
+      if(this.db.prepare('SELECT 1 FROM witness_fences WHERE scope=?').get(scope))
+        throw new Error('WRITER_FENCE_ALREADY_ENROLLED');
+      const row=this.db.prepare('SELECT seq FROM sessions WHERE scope=?').get(scope);
+      if(!row||row.seq!==prior.seq)throw new Error('WRITER_FENCE_SOURCE_NOT_DURABLE');
+      this.db.prepare('INSERT INTO witness_fences(scope,witness_public_key,policy_id,minimum_revision,last_index,last_checkpoint_sha256,last_state_sha256) VALUES(?,?,?,?,?,?,?)')
+        .run(scope,trustedWitnessPublicKeyPem,checked.policyId,checked.minimumRevision,
+          0,checked.checkpointSha256,checked.stateSha256);
+      this.db.exec('COMMIT');
+    }catch(e){this.db.exec('ROLLBACK');throw e;}
+    return {schema:'ikant-writer-fence/1',status:'ENROLLED_IN_DURABLE_SCOPE',
+      scope,policy_id:checked.policyId,witness_key_sha256:checked.witnessKeySha256,
+      last_index:0,external_owner:'NOT_ATTESTED'};
+  }
+  witnessFenceInfo(principal,session){
+    assertName(principal,'principal');assertName(session,'session');
+    if(!this.db)return null;
+    const row=this.db.prepare('SELECT scope,policy_id,minimum_revision,last_index,last_checkpoint_sha256,last_state_sha256 FROM witness_fences WHERE scope=?')
+      .get(sessionKey(principal,session));
+    return row?Object.freeze({...row}):null;
+  }
+  commit(principal,session,newState,{durable=false,eventType='TURN',archiveRecord=null,witnessPermit=null,governanceProof=null}={}) {
     assertName(principal,'principal');assertName(session,'session');
     validateState(newState,principal,session);
     const scope=sessionKey(principal,session),prior=this.load(principal,session);
     if(newState.seq<=prior.seq)throw new Error('NON_MONOTONIC_STATE');
+    const fence=this.db?this.db.prepare('SELECT * FROM witness_fences WHERE scope=?').get(scope):null;
+    let witnessCheck=null;
+    if(fence){
+      if(!durable||eventType!=='GOVERNED_TURN'||!witnessPermit||!governanceProof)
+        throw new Error('WRITER_FENCE_PERMIT_REQUIRED');
+      witnessCheck=verifyFenceCommit({fence,permit:witnessPermit,proof:governanceProof,
+        prior,next:newState});
+    }
     if(!this.db || !durable){this.cache.set(scope,copy(newState));return {durable:false,status:'EPHEMERAL_ONLY',seq:newState.seq};}
     const stateText=canon(newState),digest=hash(stateText);
     let archivePayload=null,archiveDigest=null;
@@ -112,6 +155,14 @@ export class StateVault {
       // the metadata chain when a code rollback is explicitly authorized.
       this.db.prepare('INSERT INTO sessions(scope,seq,digest,state) VALUES(?,?,?,?) ON CONFLICT(scope) DO UPDATE SET seq=excluded.seq,digest=excluded.digest,state=excluded.state').run(scope,newState.seq,digest,stateText);
       this.db.prepare('INSERT INTO events(scope,seq,event_type,state_digest,prev_hash,event_hash,archive_digest) VALUES(?,?,?,?,?,?,?)').run(scope,newState.seq,eventType,digest,prev,hash(canon(event)),archiveDigest);
+      if(fence){
+        const update=this.db.prepare('UPDATE witness_fences SET last_index=?,last_checkpoint_sha256=?,last_state_sha256=?,minimum_revision=? WHERE scope=? AND last_index=?')
+          .run(witnessCheck.event.index,witnessCheck.newCheckpointSha256,
+            witnessCheck.event.after_state_sha256,
+            Math.max(fence.minimum_revision,witnessCheck.event.policy_revision),
+            scope,fence.last_index);
+        if(update.changes!==1)throw new Error('WRITER_FENCE_CONCURRENT_OR_ROLLBACK');
+      }
       if(archivePayload!==null)this.db.prepare('INSERT INTO turn_archive(scope,seq,payload,digest) VALUES(?,?,?,?)').run(scope,newState.seq,archivePayload,archiveDigest);
       this.db.exec('COMMIT');
     }catch(err){try{this.db.exec('ROLLBACK');}catch{}throw err;}
@@ -132,7 +183,7 @@ export class StateVault {
       const outcome=await operation(state);
       if(!outcome || !outcome.state)throw new Error('OPERATION_MISSING_STATE');
       if(outcome.noWrite===true){validateState(outcome.state,principal,session);return {...outcome,persistence:{durable:false,status:'READ_ONLY_RECONCILIATION_NO_WRITE',seq:state.seq}};}
-      const persisted=this.commit(principal,session,outcome.state,{durable,eventType,archiveRecord:durable?outcome.archive??null:null});
+      const persisted=this.commit(principal,session,outcome.state,{durable,eventType,archiveRecord:durable?outcome.archive??null:null,witnessPermit:outcome.witnessPermit??null,governanceProof:outcome.governanceProof??null});
       return {...outcome,persistence:persisted};
     }finally{release();if(this.pending.get(key)===tail)this.pending.delete(key);}
   }
@@ -162,6 +213,7 @@ export class StateVault {
   deleteSession(principal,session,{approved=false}={}){
     if(approved!==true)throw new Error('SESSION_DELETE_REQUIRES_APPROVAL');
     const scope=sessionKey(principal,session);
+    if(this.witnessFenceInfo(principal,session))throw new Error('WRITER_FENCE_DELETION_FORBIDDEN');
     this.cache.delete(scope);
     if(this.db){this.db.exec('BEGIN IMMEDIATE');try{this.db.prepare('DELETE FROM sessions WHERE scope=?').run(scope);this.db.prepare('DELETE FROM events WHERE scope=?').run(scope);this.db.exec('COMMIT');}catch(e){this.db.exec('ROLLBACK');throw e;}
       try{this.db.exec('PRAGMA wal_checkpoint(TRUNCATE)');}catch{} }

@@ -80,13 +80,18 @@ function verifyWitnessPermit(permit,witnessPem,proof){
 export function createGovernedSessionRuntime({
  vault=new StateVault(),principal='governance-local',provider=null,
  policyEnvelope,trustedPublicKeyPem,expectedPolicyId,minimumRevision,
- witnessApprove=null,trustedWitnessPublicKeyPem=null
+ witnessApprove=null,trustedWitnessPublicKeyPem=null,
+ persist=false,operatorPersistApproved=false,userPersistApproved=false
 }={}){
  if(!ID.test(principal))throw Error('GOVERNANCE_PRINCIPAL_INVALID');
  if(provider!==null&&typeof provider!=='function')throw Error('GOVERNANCE_PROVIDER_INVALID');
  if((witnessApprove!==null||trustedWitnessPublicKeyPem!==null)&&
    (typeof witnessApprove!=='function'||typeof trustedWitnessPublicKeyPem!=='string'))
   throw Error('WITNESS_REQUIRED_CONFIG_INCOMPLETE');
+ if(persist!==false&&persist!==true)throw Error('GOVERNANCE_PERSIST_INVALID');
+ if(persist&&!(operatorPersistApproved===true&&userPersistApproved===true&&
+   vault instanceof StateVault&&vault.dbPath&&vault.dbPath!==':memory:'))
+  throw Error('GOVERNANCE_DURABILITY_REQUIRES_TWO_GRANTS_AND_PRIVATE_SQLITE');
  const authority=verifyPolicy(policyEnvelope,trustedPublicKeyPem,{expectedPolicyId,minimumRevision});
  const policy=authority.policy;
  const [policyPrincipal,policySession]=policy.scope.split(':');
@@ -137,7 +142,7 @@ export function createGovernedSessionRuntime({
    // A required witness signs the proposal BEFORE StateVault commits. A crash after
    // witness approval can leave a witness checkpoint ahead: fail closed until reconciled.
    return {...proposed,governanceProof,witnessPermit};
-  },{durable:false,eventType:'GOVERNED_TURN'});
+  },{durable:persist,eventType:'GOVERNED_TURN'});
   if(output.noWrite===true)return Object.freeze({
     schema:'ikant-governed-turn/1',status:'GOVERNANCE_DENIED',
     new_turn:false,answer:null,proof:output.result.proof,
@@ -159,4 +164,21 @@ export function createWitnessedSessionRuntime(options={}){
     typeof options.trustedWitnessPublicKeyPem!=='string')
    throw Error('WITNESSED_PATH_REQUIRES_INDEPENDENT_APPROVAL');
  return createGovernedSessionRuntime(options);
+}
+
+export function createFencedWitnessedSessionRuntime(options={}){
+ if(!options||!(options.vault instanceof StateVault)||
+    options.persist!==true||
+    options.operatorPersistApproved!==true||
+    options.userPersistApproved!==true||
+    typeof options.witnessApprove!=='function'||
+    typeof options.trustedWitnessPublicKeyPem!=='string')
+   throw Error('FENCED_RUNTIME_REQUIRES_EXPLICIT_DURABLE_WITNESS_CONFIGURATION');
+ const policy=options.policyEnvelope?.policy;
+ const fence=options.vault.witnessFenceInfo(options.principal,policy?.scope?.split(':')[1]);
+ if(!fence||fence.scope!==policy?.scope||
+   fence.policy_id!==options.expectedPolicyId||
+   fence.minimum_revision>policy.revision)
+   throw Error('FENCED_RUNTIME_SCOPE_OR_REVISION_NOT_ENROLLED');
+ return createWitnessedSessionRuntime(options);
 }
