@@ -100,16 +100,13 @@ jobs:
           if-no-files-found: error
       - name: V6 physical mutator syntax guard
         run: node --check test/falsify.mjs
-      - name: Canonical full physical falsification (mandatory)
-        shell: bash
-        run: |
-          set -o pipefail
-          npm run falsify 2>&1 | tee "$RUNNER_TEMP/ikant-falsify.log"
+      - run: npm run falsify
       - name: Physical mutant failure diagnostics (non-voting)
         id: falsify_diag
         if: failure()
         shell: bash
         run: |
+          node test/falsify.mjs > "$RUNNER_TEMP/ikant-falsify.log" 2>&1 || true
           if test -f "$RUNNER_TEMP/ikant-falsify.log"; then
             issue="$(node --input-type=commonjs -e '
               const fs=require("fs"),s=fs.readFileSync(process.argv[1],"utf8");
