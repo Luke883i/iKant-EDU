@@ -1,0 +1,175 @@
+{
+  "schema": "ikant-k2-source-lineage-and-dod/1",
+  "authority": "SUBORDINATE_TO_CANONICAL_K0_K5",
+  "target": "Luke883i/iKant-EDU",
+  "scope": "K2.LINEAGE_LOCAL_FIXTURE_AND_NATIVE_ONLY",
+  "status": "NOT_ATTESTED_UNTIL_TARGET_NATIVE",
+  "abstract_dod": "For a consent-scoped iKant state, aliases of the same attributable document cannot create fictitious independent supports; revoking a source family invalidates just its dependent claims, retains unrelated support and blocks resurrection; expired evidence triggers a real request for fresh evidence, without asserting externally authenticated world truth.",
+  "global_engineering_dod": "SOURCE exact Git lineage and one retained canonical DoD mapping AND TARGET_RUNTIME independently run native positive and negative oracles for identity, grouping, revocation, expiration, predecision consumer, single StateVault writer and physical source mutations AND EXTERNAL independent OAuth issuer/original source authenticity/security privacy human review. A source receipt or local test cannot replace missing EXTERNAL evidence; global K2 remains BLOCKED_EXTERNAL.",
+  "global_and": {
+    "source": {
+      "id": "K21.G.S",
+      "requires": [
+        "K21.I1",
+        "K21.I5"
+      ],
+      "status": "NOT_RUN"
+    },
+    "target": {
+      "id": "K21.G.T",
+      "requires": [
+        "K21.I2",
+        "K21.I3",
+        "K21.I4"
+      ],
+      "status": "NOT_RUN"
+    },
+    "external": {
+      "id": "K21.G.E",
+      "requires": [
+        "X08",
+        "K2.LINEAGE:E"
+      ],
+      "status": "BLOCKED_EXTERNAL"
+    }
+  },
+  "inherited_audit4": {
+    "target": [
+      "R07",
+      "R08",
+      "R21"
+    ],
+    "external": [
+      "X08"
+    ],
+    "not_promoted": [
+      "R09",
+      "R10",
+      "R11",
+      "R12",
+      "R13",
+      "R16",
+      "R23"
+    ]
+  },
+  "intermediate": [
+    {
+      "id": "K21.I1",
+      "owner": "g_evidence and addEvidence identity",
+      "requires": [
+        "K21.L1",
+        "K21.L2",
+        "K21.L3"
+      ],
+      "positive": "Aliased documents bind one caller-attributed family key; source ID reuse is immutable",
+      "negative": "Two aliases gain two family votes, source ID rebind, or a missing family consumer"
+    },
+    {
+      "id": "K21.I2",
+      "owner": "g_revision and existing StateVault",
+      "requires": [
+        "K21.L4",
+        "K21.L7"
+      ],
+      "positive": "Selective revocation, tombstone and other-family survival within exact principal/session",
+      "negative": "A revoked alias returns, an unrelated sibling vanishes or a failed write persists"
+    },
+    {
+      "id": "K21.I3",
+      "owner": "x_temporal freshness and existing core choice",
+      "requires": [
+        "K21.L5",
+        "K21.L6"
+      ],
+      "positive": "Expired attributed source loses current credit and changes the next predecision priority",
+      "negative": "Expired source gains votes, invalid dates pass or the fresh-source need is disabled"
+    },
+    {
+      "id": "K21.I4",
+      "owner": "Native target runner, physical source falsifier",
+      "requires": [
+        "K21.L8"
+      ],
+      "positive": "Named negative tests reject physical behavior lesions after a passing positive preimage",
+      "negative": "Surviving or malformed mutant, non-running target oracle or unpinned source"
+    },
+    {
+      "id": "K21.I5",
+      "owner": "Canonical K0–K5 and AUDIT4 source authority",
+      "requires": [
+        "K21.L6",
+        "K21.L8"
+      ],
+      "positive": "All scope, verification and signature boundaries remain explicit and reviewable",
+      "negative": "Caller attributed digest silently promoted to issuer authentication or approval"
+    }
+  ],
+  "local": [
+    {
+      "id": "K21.L1",
+      "owner": "src/core.mjs#retractSourceFamily and sourceFamilySummary",
+      "positive": "K21 RED 01",
+      "negative": "No dedicated existing-core consumer or second writer introduced"
+    },
+    {
+      "id": "K21.L2",
+      "owner": "src/core.mjs#sourceFamilySummary and cognitiveTurn",
+      "positive": "K21 02 SOURCE FAMILY",
+      "negative": "Aliases sharing a fingerprint produce two independent family credits"
+    },
+    {
+      "id": "K21.L3",
+      "owner": "src/core.mjs#addEvidence and validateState",
+      "positive": "K21 03 FAMILY IDENTITY",
+      "negative": "Same source ID changes immutable family or malformed fingerprint accepted"
+    },
+    {
+      "id": "K21.L4",
+      "owner": "src/core.mjs#retractSourceFamily scoped",
+      "positive": "K21 04 selective retract",
+      "negative": "Revocation deletes unrelated support or later alias bypasses tombstone"
+    },
+    {
+      "id": "K21.L5",
+      "owner": "src/core.mjs#assessFreshness and integration",
+      "positive": "K21 05 freshness",
+      "negative": "Expired content remains current or recheck is not consumed"
+    },
+    {
+      "id": "K21.L6",
+      "owner": "src/core.mjs#validateState and sourceFamilySummary",
+      "positive": "K21 06 fail closed",
+      "negative": "Forged family key or expiry accepted and external authority overclaimed"
+    },
+    {
+      "id": "K21.L7",
+      "owner": "src/store.mjs#StateVault single writer",
+      "positive": "K21 09 StateVault",
+      "negative": "Revocation leaks scopes or an invalid mutation persists"
+    },
+    {
+      "id": "K21.L8",
+      "owner": "scripts/k2-lineage-mutants.mjs physical mutation",
+      "positive": "K21 08 no forged external identity",
+      "negative": "Any physical source mutant survives a target-native named oracle"
+    }
+  ],
+  "provenance_limits": {
+    "digest_origin": "CALLER_ATTRIBUTED_NOT_WORLD_VERIFIED",
+    "real_issuer": "DEFERRED",
+    "external_privacy_review": "DEFERRED",
+    "physical_backup_erasure": "NOT_ATTESTED",
+    "relation_to_global": "K1 independent review OPEN and K2 stage BLOCKED_EXTERNAL",
+    "legacy_no_fingerprint": "CALLER_ATTRIBUTED_LEGACY_DISTINCT_IDS_NOT_PROOF_OF_INDEPENDENCE",
+    "episode_links": "Family revocation cannot infer undocumented links to independent memory episodes; explicit episode graph forgetting remains a separate existing owner.",
+    "authorization": "Existing principal/session StateVault commits only. No remote issuer or actions."
+  },
+  "acceptance": {
+    "local": "SOURCE_AND_TARGET_RUNTIME_AND_PHYSICAL_NEGATIVE_AT_EXACT_HEAD",
+    "global": "LOCAL_AND_EXTERNAL_ISSUER_AND_INDEPENDENT_SECURITY_REVIEW",
+    "overall": "BLOCKED_EXTERNAL",
+    "human_merge": "NOT_AUTHORIZED",
+    "release": "NOT_AUTHORIZED"
+  },
+  "rollback": "Revert PR before deployment; no database migration, additional Gold, remote OAuth or public MCP effect."
+}
