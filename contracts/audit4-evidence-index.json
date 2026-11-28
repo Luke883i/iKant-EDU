@@ -1,0 +1,1764 @@
+{
+  "schema": "ikant-audit4-evidence-index/1",
+  "authority": "HISTORICAL_EVIDENCE_INDEX_NOT_ACCEPTANCE",
+  "original_reflection_1": {
+    "source": "AUDIT4_censimento_integrale_riflessione_1_di_2.json",
+    "sha256": "e47d1b1b48f62d9168f2f7051b3d746bad34064bb07e21d596dc98b6d47bc942"
+  },
+  "original_reflection_2": {
+    "source": "AUDIT4_assorbimento_riflessione2_mapping_corretto.json",
+    "sha256": "340ffa01870b0edda6048031965d138854a67be524cc7315abeda2ea262a611f"
+  },
+  "verified_summary": {
+    "scope": "READ_ONLY_REFLECTION_1_OF_2_NO_REPO_MUTATIONS",
+    "input_zip": "iKant-EDU_AUDIT4_CUMULATIVO_1-2-3-4.zip",
+    "input_sha256": "eac548bfd132ed5efe256a1140542453c8800a6c50a5ca8a52c1271a4bd6303d",
+    "all_files": 55,
+    "manifested_files": 54,
+    "bad_manifests": 0,
+    "source_lock_zip_sha256": "adba952046a89b547e5bcfcb661fcbec7965771fcad66e31bfde9112c4b2e9d7",
+    "dod_count": 42,
+    "dod_statuses": {
+      "SOURCE_READBACK": 5,
+      "OPEN": 19,
+      "PARTIAL": 6,
+      "LOCAL_PASS": 7,
+      "FAIL_OBSERVED": 4,
+      "POLICY_PRESERVED": 1
+    },
+    "dod_layers": {
+      "SOURCE": 8,
+      "TARGET": 24,
+      "EXTERNAL": 10
+    },
+    "dod_edges": 55,
+    "legacy_capabilities": 17,
+    "target_gold": 17,
+    "observed_failed_dod": [
+      "R01",
+      "R07",
+      "R12",
+      "R16"
+    ],
+    "selected_mutant_cases": 13,
+    "direct_mutants_detected": 11,
+    "receipt_only_survivors": 4,
+    "historical_receipt_unbound": 11,
+    "historical_receipt_tested": 14,
+    "million_semantic_case_count": 1000000,
+    "million_counts": {
+      "CONTROL_PASS": 150000,
+      "KILLED": 650000,
+      "MASKED_NON_DIAGNOSTIC": 200000,
+      "isolated_lesion": 650000,
+      "masked_two_faults": 200000,
+      "neutral_control": 50000,
+      "positive_control": 100000
+    },
+    "meta_mutants": 13,
+    "meta_killed": 12,
+    "meta_neutral_survived": 1,
+    "finite_options": 14,
+    "finite_subsets_examined": 16384,
+    "finite_feasible_subsets": 8,
+    "finite_best_cost_subjective": 21,
+    "global_dod_attained": false,
+    "current_main_as_observed": "42493b2aebabc6dea0a1fdcd1a50a93171675fd7",
+    "pr29_as_observed": {
+      "state": "OPEN",
+      "head": "eb3ed26422c7c321865e174bf514a053351ff3c6",
+      "base": "42493b2aebabc6dea0a1fdcd1a50a93171675fd7"
+    }
+  },
+  "source_pins": {
+    "schema": "ikant-audit4-source-provenance/1",
+    "observed_on": "2026-11-28",
+    "github_readback": {
+      "legacy": {
+        "repo": "Luke883i/ikant",
+        "head": "43ce861a552d44821ffce455f6237905f0994936",
+        "tree": "7a57a9c85f32acdaf889ecc55b0499020fca7778",
+        "execution": "NOT_RUN_SOURCE_INSPECTION_ONLY"
+      },
+      "intermediate": {
+        "repo": "Luke883i/iKant_EDU",
+        "head": "80a33325a17570fd89a6b2ac23f6a4ec70671ccf",
+        "tree": "30c23b987f30b8cbc03b30b85d65dba90e335e77",
+        "execution": "NOT_RUN_SOURCE_INSPECTION_ONLY"
+      },
+      "target": {
+        "repo": "Luke883i/iKant-EDU",
+        "head": "42493b2aebabc6dea0a1fdcd1a50a93171675fd7",
+        "tree": "e6b13fe1a0381a0f3150e46fcd00828329bce6d0",
+        "ci_run": 46167653527,
+        "ci_status": "SUCCESS_GITHUB_CI_NOT_LOCAL_NATIVE_FULL",
+        "local_main_run": "NOT_RUN"
+      }
+    },
+    "original_local_runtime": {
+      "repo": "Luke883i/iKant-EDU",
+      "head": "55b59692af1bbe080b05e090c76e4b2e9a86627f",
+      "git_tree": "63c1263b0ff6acd65aaa3cb7f9046dd320cd6549",
+      "artifact_run": 46163771245,
+      "artifact_id": 15271105391,
+      "sha256": "adba952046a89b547e5bcfcb661fcbec7965771fcad66e31bfde9112c4b2e9d7",
+      "local_node": "22.16.0",
+      "scope": "original four cognitive blobs checked as identical to current main, remaining modern MCP/source files not locally executed"
+    },
+    "verified_core_blobs": {
+      "src/core.mjs": "7f83d4a1f0ab97af506e012d2a820b006ad485de",
+      "src/faculties.mjs": "053ae91ff40a344292fa84f72ff174b7ccf40da6",
+      "src/store.mjs": "ca9e82ce85bfe7f451c803bc6a63620d09c2b524",
+      "ontology.json": "d95e07312293bd8c35d6d73274ccc359e93234e5"
+    },
+    "security": "Git digests are byte identity, not independent world truth or a remote identity attestation; prompt cannot install a ChatGPT interceptor"
+  },
+  "source_files": [
+    {
+      "path": "GIT_BLOBS.json",
+      "bytes": 13270,
+      "sha256": "883c3f5ab23d26ef75496d926885db1898adbe679737c22639d03d38913b200e",
+      "manifested": true,
+      "role": "bundle_metadata_or_asset"
+    },
+    {
+      "path": "MANIFEST_SHA256.json",
+      "bytes": 13541,
+      "sha256": "2ab98a1e705a4a877207ce73e0dd2bf091ba41986bd4ab388b5062c9ca6430b0",
+      "manifested": false,
+      "role": "manifest"
+    },
+    {
+      "path": "README_BUNDLE.md",
+      "bytes": 5048,
+      "sha256": "b8bfe7125b87eacc7c124a0324cff96efc9dde59487af4564b0fe59177ee55d2",
+      "manifested": true,
+      "role": "bundle_metadata_or_asset"
+    },
+    {
+      "path": "assets/ikant-oneshell-verified.png",
+      "bytes": 2980,
+      "sha256": "8e8942acd7a3673bac453c4bedc50d73564e9c43e43a8995a8f07763bf47c15f",
+      "manifested": true,
+      "role": "bundle_metadata_or_asset"
+    },
+    {
+      "path": "audit4/DOSSIER_UNIFICATO_IKANT_AUDIT_1_2_3_4_V4.docx",
+      "bytes": 73314,
+      "sha256": "eac8dcf45eec8c214765658faf1e0bebf1ed6f113bd9f4370f5c50fae31686d7",
+      "manifested": true,
+      "role": "audit4_report"
+    },
+    {
+      "path": "audit4/DOSSIER_UNIFICATO_IKANT_AUDIT_1_2_3_4_V4.md",
+      "bytes": 64229,
+      "sha256": "e8b174b0afc29037d0d92232810837f62a7042198fae487c0e861b51da330300",
+      "manifested": true,
+      "role": "audit4_report"
+    },
+    {
+      "path": "audit4/DOSSIER_UNIFICATO_IKANT_AUDIT_1_2_3_4_V4.pdf",
+      "bytes": 479103,
+      "sha256": "22e5fae8fb8028efade5f4ece8aa8f1a123e1d1b70ee0964300776ab7f5039d1",
+      "manifested": true,
+      "role": "audit4_report"
+    },
+    {
+      "path": "audit4/provenance/SOURCE_PINS.json",
+      "bytes": 1664,
+      "sha256": "6ef2fbdf20ab74fd15eab38468d7a66c59d783b78c58fb79cca857568d462bb2",
+      "manifested": true,
+      "role": "bundle_metadata_or_asset"
+    },
+    {
+      "path": "audit4/results/global_dod_check.json",
+      "bytes": 352,
+      "sha256": "d2fbeb92827f2852916df7179c3c26d673ae8397bb1b8ff63b67e906ab9bd1fb",
+      "manifested": true,
+      "role": "audit4_result"
+    },
+    {
+      "path": "audit4/results/meta_falsifiers_result.json",
+      "bytes": 2234,
+      "sha256": "af6ebb22c333c5163d8140fa07b5bd8faea9c5fdc29ccfab86ecfd96d1649480",
+      "manifested": true,
+      "role": "audit4_result"
+    },
+    {
+      "path": "audit4/results/million_cases_manifest.json",
+      "bytes": 564,
+      "sha256": "5a490180a868993308d4d103051a9e5b66f0a61bdc9d694858173e8eccc55739",
+      "manifested": true,
+      "role": "audit4_result"
+    },
+    {
+      "path": "audit4/results/million_semantic_cases.csv.gz",
+      "bytes": 7358821,
+      "sha256": "53571d405554f651d3829befc784c02fa9de86a5d549957757819689aa1cf786",
+      "manifested": true,
+      "role": "audit4_result"
+    },
+    {
+      "path": "audit4/results/million_semantic_result.json",
+      "bytes": 11036,
+      "sha256": "f8f9b2ade34e1e652e870feee9150c701ca83bd2cd1f977ff90756fdc61ee2c5",
+      "manifested": true,
+      "role": "audit4_result"
+    },
+    {
+      "path": "audit4/results/minimum_cover.json",
+      "bytes": 2181,
+      "sha256": "efab6665c149616a5f1fc7b15f1fb4f0d5f0df2915ec66730930803392a92492",
+      "manifested": true,
+      "role": "audit4_result"
+    },
+    {
+      "path": "audit4/results/physical_mutants_result.json",
+      "bytes": 7267,
+      "sha256": "e30cfb2623c4f2996b9d84eceeac9f503608c10c4ad25f6cd51be6864242772a",
+      "manifested": true,
+      "role": "audit4_result"
+    },
+    {
+      "path": "audit4/results/round4_runtime_probe.json",
+      "bytes": 2451,
+      "sha256": "e1bec2d9eff011502a8c348e8b4e24b410cbec414ef4e474710e0a52d67215cf",
+      "manifested": true,
+      "role": "audit4_result"
+    },
+    {
+      "path": "audit4/spec/global_dod_reticulum.json",
+      "bytes": 17635,
+      "sha256": "9f6128340e47bb216867977df44e36aaa8566c1b0cd8507712b084aa5ce0da84",
+      "manifested": true,
+      "role": "audit4_spec"
+    },
+    {
+      "path": "audit4/spec/legacy_capability_map.json",
+      "bytes": 5655,
+      "sha256": "419863d72ab0abc0f10b1a7e154626bcd04fd8a332b64411c4d0ccf09f5a297f",
+      "manifested": true,
+      "role": "audit4_spec"
+    },
+    {
+      "path": "audit4/spec/minimal_design_candidates.json",
+      "bytes": 1929,
+      "sha256": "41c3bb2f389352fe9867a5f8eaf4450bda0138402d9f502680215b1fe579fb09",
+      "manifested": true,
+      "role": "audit4_spec"
+    },
+    {
+      "path": "audit4/spec/reticulum.json",
+      "bytes": 2762,
+      "sha256": "35346c4b95a020ff589107329725993ed8a55c30fadebffbf351009deb48b87c",
+      "manifested": true,
+      "role": "audit4_spec"
+    },
+    {
+      "path": "audit4/tests/README_TESTS.md",
+      "bytes": 2292,
+      "sha256": "953490c221fc3485cb21bc4ab23d8994a807d202b4b1fac80b3f66a1074464db",
+      "manifested": true,
+      "role": "audit4_script"
+    },
+    {
+      "path": "audit4/tests/build_dod_contract.py",
+      "bytes": 9803,
+      "sha256": "930a11b9cd22bea58e347d2a8e0c0d389296668f00d053a35fd081c9d50851fe",
+      "manifested": true,
+      "role": "audit4_script"
+    },
+    {
+      "path": "audit4/tests/build_unified_dossier.py",
+      "bytes": 26508,
+      "sha256": "6e4bff63f167c6baaeac67a3cb51dfe4072b2da891619007e3a8e15c714d67a5",
+      "manifested": true,
+      "role": "audit4_script"
+    },
+    {
+      "path": "audit4/tests/check_dod_reticulum.py",
+      "bytes": 1581,
+      "sha256": "89514ae3cf85e3c44283659b4971d33872f088771e9588ac3b528eca6cceeff9",
+      "manifested": true,
+      "role": "audit4_script"
+    },
+    {
+      "path": "audit4/tests/materialize_million_cases.py",
+      "bytes": 2369,
+      "sha256": "bc3af7f52d3695e14c92dab6c470f779dc60832a91336b4a4186f4d89e313e2d",
+      "manifested": true,
+      "role": "audit4_script"
+    },
+    {
+      "path": "audit4/tests/meta_falsify.py",
+      "bytes": 3331,
+      "sha256": "b0dabd85f9b90cc63cba04b47cb75e07cd5221dd42f95710c9058c2fcb92bcbd",
+      "manifested": true,
+      "role": "audit4_script"
+    },
+    {
+      "path": "audit4/tests/million_semantic_mutations.py",
+      "bytes": 7321,
+      "sha256": "9dad7e390d27ed8f0e924e5b2c8a9eca30dc7dce858978f5be958ffeceba4912",
+      "manifested": true,
+      "role": "audit4_script"
+    },
+    {
+      "path": "audit4/tests/minimum_cover.py",
+      "bytes": 1755,
+      "sha256": "0d3d043bb68eb43a6145fbb133f2339cb66b7ae9e32fd45516d941f89e20f218",
+      "manifested": true,
+      "role": "audit4_script"
+    },
+    {
+      "path": "audit4/tests/package_bundle.py",
+      "bytes": 3337,
+      "sha256": "892130802942143b7e4fa521d4d1c203b7b9615d9ab7c86d5aa365051b5c31b5",
+      "manifested": true,
+      "role": "audit4_script"
+    },
+    {
+      "path": "audit4/tests/physical_mutants.py",
+      "bytes": 4818,
+      "sha256": "2be69342c2917eb4ded560cb9d27c6c53bff0117cc3b9db7cf32955a8df44680",
+      "manifested": true,
+      "role": "audit4_script"
+    },
+    {
+      "path": "audit4/tests/physical_oracles.mjs",
+      "bytes": 2930,
+      "sha256": "7125bed979bcdfb1795bef9ac06335a8a035f71ff6993a76b28a66236ba195b1",
+      "manifested": true,
+      "role": "audit4_script"
+    },
+    {
+      "path": "audit4/tests/render_dossier_docx.py",
+      "bytes": 6896,
+      "sha256": "50bb86b9ecae438f32c3c49e0384a3009260b92ac0707b0da138c15198c381c9",
+      "manifested": true,
+      "role": "audit4_script"
+    },
+    {
+      "path": "audit4/tests/round4_runtime_probe.mjs",
+      "bytes": 6057,
+      "sha256": "a50e6fe5e372f61133dec9312ad452966965e0d61ef3a3ef6b397a9853ab5634",
+      "manifested": true,
+      "role": "audit4_script"
+    },
+    {
+      "path": "historical/AUDITS_1_2_3_EXPANDED/DOSSIER_UNIFICATO_IKANT_AUDIT_1_2_3.docx",
+      "bytes": 55100,
+      "sha256": "ba42b77a0ff51782d4ea2096b89248086f3e41267e9026be0ebbee27f003ed5c",
+      "manifested": true,
+      "role": "historical"
+    },
+    {
+      "path": "historical/AUDITS_1_2_3_EXPANDED/DOSSIER_UNIFICATO_IKANT_AUDIT_1_2_3.md",
+      "bytes": 29841,
+      "sha256": "b2c4507e9a20768ff0d5d3e50b3f6ebbed73f5ee079c4fe5ac739361fd27d2bf",
+      "manifested": true,
+      "role": "historical"
+    },
+    {
+      "path": "historical/AUDITS_1_2_3_EXPANDED/EVIDENCE_MANIFEST.json",
+      "bytes": 2725,
+      "sha256": "27d8bd1321e0976d5f0569abe7779c18023a7e927ca7cb3f6e262bbd1fba6729",
+      "manifested": true,
+      "role": "historical"
+    },
+    {
+      "path": "historical/AUDITS_1_2_3_EXPANDED/round1/IKANT_EDU_AUDIT_MUTAZIONALE.md",
+      "bytes": 16367,
+      "sha256": "254e6622e32b46f8fb33ea6a0e420a40be9e81832ac0f4d38d86c7203e40131b",
+      "manifested": true,
+      "role": "historical"
+    },
+    {
+      "path": "historical/AUDITS_1_2_3_EXPANDED/round1/mutation-results.json",
+      "bytes": 4829,
+      "sha256": "145c21e25c336c1a1672ef7fb1a06a489b64735351a23ef0d87fdedac1a8c7b2",
+      "manifested": true,
+      "role": "historical"
+    },
+    {
+      "path": "historical/AUDITS_1_2_3_EXPANDED/round1/qualitative-results.json",
+      "bytes": 1636,
+      "sha256": "00a3d39e1324f024e2cddd7d991254afc45bffcb8ea2f9e8f69eef3bd7b8d137",
+      "manifested": true,
+      "role": "historical"
+    },
+    {
+      "path": "historical/AUDITS_1_2_3_EXPANDED/round1/run-mutations.py",
+      "bytes": 3412,
+      "sha256": "53d153240cd9804d9465f3349b82063dfb28464aadf9ed14b4e671512e7ec525",
+      "manifested": true,
+      "role": "historical"
+    },
+    {
+      "path": "historical/AUDITS_1_2_3_EXPANDED/round2/AUDIT_ROUND2_COGNIZIONE_EMERGENZA.md",
+      "bytes": 18090,
+      "sha256": "342c1b2a87d4f740ecbe600ee55525043e883d60ed8a5f1bb7614fc129d700ce",
+      "manifested": true,
+      "role": "historical"
+    },
+    {
+      "path": "historical/AUDITS_1_2_3_EXPANDED/round2/cognitive-results.json",
+      "bytes": 25769,
+      "sha256": "72b34a2115de05bef688c7ff9b528f25257dbffd34e1c050f571f0a394676b04",
+      "manifested": true,
+      "role": "historical"
+    },
+    {
+      "path": "historical/AUDITS_1_2_3_EXPANDED/round2/cognitive-round2.mjs",
+      "bytes": 9223,
+      "sha256": "820578b8533405125a6d94c1d0fccda2565f9effbc9949aa7e9250eac8589e0e",
+      "manifested": true,
+      "role": "historical"
+    },
+    {
+      "path": "historical/AUDITS_1_2_3_EXPANDED/round2/physical-mutants.py",
+      "bytes": 3290,
+      "sha256": "3cac0f60e8cde9cc22b53edf83d5fd9cf36a0ffcc100890fdc9cac6c04e9b0b7",
+      "manifested": true,
+      "role": "historical"
+    },
+    {
+      "path": "historical/AUDITS_1_2_3_EXPANDED/round2/physical-mutation-results.json",
+      "bytes": 3929,
+      "sha256": "e512b4ccb8f8859f489b8342246afb507d26a5d9d17dd8116855e1d786e4488d",
+      "manifested": true,
+      "role": "historical"
+    },
+    {
+      "path": "historical/AUDITS_1_2_3_EXPANDED/round2/receipt-coverage.json",
+      "bytes": 1506,
+      "sha256": "bcf221f0bbdecd3c5adc442220b0c1b363da6b30ce573034e4e390af6576565e",
+      "manifested": true,
+      "role": "historical"
+    },
+    {
+      "path": "historical/AUDITS_1_2_3_EXPANDED/round3/inventory_gold_17.csv",
+      "bytes": 2236,
+      "sha256": "4fd995f86910827631061522df29fe67cada564f810d96274007fd4bb8293d0e",
+      "manifested": true,
+      "role": "historical"
+    },
+    {
+      "path": "historical/AUDITS_1_2_3_EXPANDED/round3/probe-results.json",
+      "bytes": 11724,
+      "sha256": "5817bd472ff4cd2c5cad2b3acff371f19f437d9c127ffd2986f5fb13a1e14ac6",
+      "manifested": true,
+      "role": "historical"
+    },
+    {
+      "path": "historical/AUDITS_1_2_3_EXPANDED/round3/probe-round3.mjs",
+      "bytes": 5756,
+      "sha256": "fb6a8db48a06b238398d5de981e47b8241631719cc028d03c57254c349c9a9d8",
+      "manifested": true,
+      "role": "historical"
+    },
+    {
+      "path": "historical/AUDITS_1_2_3_EXPANDED/round3/source_boundaries.json",
+      "bytes": 918,
+      "sha256": "4aa324872a03e45927eed95e5cc52156fb5a8e170023b2e06f725f4d9edbc64b",
+      "manifested": true,
+      "role": "historical"
+    },
+    {
+      "path": "historical/AUDIT_1_2_3_ORIGINAL.zip",
+      "bytes": 101838,
+      "sha256": "07bb056b2a4fbe06b7448b5f79614665077650c3f2b5a5615f2030485bb21fa3",
+      "manifested": true,
+      "role": "historical"
+    },
+    {
+      "path": "historical/AUDIT_1_ORIGINAL.zip",
+      "bytes": 21735,
+      "sha256": "d9501212508d5a75e1d75acf1ec9e4b666610c4593df75681ee572137d65e8d8",
+      "manifested": true,
+      "role": "historical"
+    },
+    {
+      "path": "historical/AUDIT_2_ORIGINAL.zip",
+      "bytes": 30489,
+      "sha256": "602012c2ec8d80e72dce71e213b28927ef7f44318b64d1930f43eb9a1a1d4136",
+      "manifested": true,
+      "role": "historical"
+    },
+    {
+      "path": "source_locked_runtime/ORIGINAL_SESSION_SOURCE_55B.zip",
+      "bytes": 103810,
+      "sha256": "adba952046a89b547e5bcfcb661fcbec7965771fcad66e31bfde9112c4b2e9d7",
+      "manifested": true,
+      "role": "source_locked_runtime"
+    },
+    {
+      "path": "verify_bundle.py",
+      "bytes": 1017,
+      "sha256": "9e65b8d15c0ca433fe349ef778579b6da9a078964c910a6661a85cd60a4fb398",
+      "manifested": true,
+      "role": "bundle_metadata_or_asset"
+    }
+  ],
+  "historical_capability_classes": [
+    {
+      "id": "K01",
+      "name": "provenance-aware epistemic reticulum",
+      "legacy": "ikant/crc.py",
+      "intermediate": "src/semantic-morphogenesis.mjs",
+      "target": "src/core.mjs#integrateCognitiveFrame",
+      "scope": "PARTIAL",
+      "migration": "lineage event plus source group, no copied CRC engine",
+      "linked_dod": [
+        "R07",
+        "R21"
+      ],
+      "decision": "REUSE_OWNER_WITH_EVIDENCE"
+    },
+    {
+      "id": "K02",
+      "name": "semantic macrostate and compression",
+      "legacy": "ikant/crc.py",
+      "intermediate": "src/semantic-morphogenesis.mjs",
+      "target": "src/core.mjs#evaluateCausalLesion",
+      "scope": "PARTIAL",
+      "migration": "do not import large macrostate lattice before causal gain",
+      "linked_dod": [
+        "R13",
+        "R15"
+      ],
+      "decision": "PARK_OR_BOUNDARY_ONLY"
+    },
+    {
+      "id": "K03",
+      "name": "causal lesion with consumption",
+      "legacy": "ikant/self_counterfactual.py",
+      "intermediate": "src/self-world-state.mjs",
+      "target": "src/core.mjs#evaluateCentralCoherence",
+      "scope": "PARTIAL",
+      "migration": "same-state paired decision AND measured downstream outcome",
+      "linked_dod": [
+        "R12",
+        "R13"
+      ],
+      "decision": "REUSE_OWNER_WITH_EVIDENCE"
+    },
+    {
+      "id": "K04",
+      "name": "support-aware belief revision",
+      "legacy": "ikant/epistemic_revision.py",
+      "intermediate": "src/self-world-state.mjs",
+      "target": "src/core.mjs#addEvidence",
+      "scope": "PARTIAL",
+      "migration": "source-group revocation propagates only along dependencies",
+      "linked_dod": [
+        "R07",
+        "R08"
+      ],
+      "decision": "REUSE_OWNER_WITH_EVIDENCE"
+    },
+    {
+      "id": "K05",
+      "name": "dependency-governed forgetting",
+      "legacy": "ikant/memory_governance.py",
+      "intermediate": "src/self-world-state.mjs",
+      "target": "src/core.mjs#forgetMemory",
+      "scope": "PARTIAL",
+      "migration": "recheck source-to-claim-to-memory invalidation",
+      "linked_dod": [
+        "R08",
+        "R19"
+      ],
+      "decision": "REUSE_OWNER_WITH_EVIDENCE"
+    },
+    {
+      "id": "K06",
+      "name": "episodic self-model and finite workspace",
+      "legacy": "ikant/proto_self.py",
+      "intermediate": "src/self-world-state.mjs",
+      "target": "src/core.mjs#cognitiveTurn",
+      "scope": "PARTIAL",
+      "migration": "one bounded working event; no autobiography claimed without opt-in",
+      "linked_dod": [
+        "R18",
+        "R19"
+      ],
+      "decision": "REUSE_OWNER_WITH_EVIDENCE"
+    },
+    {
+      "id": "K07",
+      "name": "functional affect and homeostatic stance",
+      "legacy": "ikant/psyche.py",
+      "intermediate": "src/psyche.mjs",
+      "target": "src/core.mjs#appraiseInteraction",
+      "scope": "PARTIAL",
+      "migration": "retain tone-only, non-evidentiary",
+      "linked_dod": [
+        "R17"
+      ],
+      "decision": "PARK_OR_BOUNDARY_ONLY"
+    },
+    {
+      "id": "K08",
+      "name": "dynamic archetypal expression",
+      "legacy": "ikant/relational_nuance.py",
+      "intermediate": "src/psyche.mjs",
+      "target": "src/core.mjs#relationalStyle",
+      "scope": "THIN_RHETORICAL",
+      "migration": "do not add new psychological truth owner",
+      "linked_dod": [
+        "R17",
+        "X10"
+      ],
+      "decision": "PARK_OR_BOUNDARY_ONLY"
+    },
+    {
+      "id": "K09",
+      "name": "prediction calibration against outcomes",
+      "legacy": "ikant/calibration.py",
+      "intermediate": "src/self-world-state.mjs",
+      "target": "src/core.mjs#cognitiveTurn",
+      "scope": "PARTIAL",
+      "migration": "use trusted outcome and pre-registered error not caller only",
+      "linked_dod": [
+        "R09",
+        "R14"
+      ],
+      "decision": "REUSE_OWNER_WITH_EVIDENCE"
+    },
+    {
+      "id": "K10",
+      "name": "operational self / functional consciousness gates",
+      "legacy": "ikant/self_counterfactual.py",
+      "intermediate": "src/life-consciousness.mjs",
+      "target": "ontology.json#phenomenology",
+      "scope": "RESEARCH_ONLY",
+      "migration": "keep phenomenology unknown, no self-qualification",
+      "linked_dod": [
+        "R18",
+        "X10"
+      ],
+      "decision": "PARK_OR_BOUNDARY_ONLY"
+    },
+    {
+      "id": "K11",
+      "name": "intent horizon and obligations",
+      "legacy": "ikant/intent_horizon.py",
+      "intermediate": "src/cognition-core.mjs",
+      "target": "src/core.mjs#understandIntent",
+      "scope": "PARTIAL",
+      "migration": "drive decision obligation rather than lexical labels",
+      "linked_dod": [
+        "R12",
+        "R23"
+      ],
+      "decision": "REUSE_OWNER_WITH_EVIDENCE"
+    },
+    {
+      "id": "K12",
+      "name": "graph-conditioned semantic retrieval",
+      "legacy": "ikant/rcr_synaptic.py",
+      "intermediate": "src/semantic-morphogenesis.mjs",
+      "target": "src/core.mjs#retrieveGraph",
+      "scope": "PARTIAL",
+      "migration": "source-linked bounded retrieval with counterexample",
+      "linked_dod": [
+        "R15"
+      ],
+      "decision": "PARK_OR_BOUNDARY_ONLY"
+    },
+    {
+      "id": "K13",
+      "name": "temporal prospective processing",
+      "legacy": "ikant/temporal_autonomy.py",
+      "intermediate": "src/self-world-state.mjs",
+      "target": "src/core.mjs#proposeLongHorizon",
+      "scope": "PREVIEW_ONLY",
+      "migration": "do not migrate background scheduler without authorization",
+      "linked_dod": [
+        "R20"
+      ],
+      "decision": "PARK_OR_BOUNDARY_ONLY"
+    },
+    {
+      "id": "K14",
+      "name": "causal state journal with rollback",
+      "legacy": "ikant/causal_ledger.py",
+      "intermediate": "host/c87-durable-ledger.mjs",
+      "target": "src/store.mjs#StateVault",
+      "scope": "PARTIAL",
+      "migration": "append scoped CognitiveDelta under existing one writer",
+      "linked_dod": [
+        "R06",
+        "R11"
+      ],
+      "decision": "REUSE_OWNER_WITH_EVIDENCE"
+    },
+    {
+      "id": "K15",
+      "name": "bounded dialogic continuity",
+      "legacy": "ikant/dialogic_continuity.py",
+      "intermediate": "host/c125-output-port.mjs",
+      "target": "src/session-chat.mjs",
+      "scope": "EPHEMERAL",
+      "migration": "avoid fabricated cross-process continuity",
+      "linked_dod": [
+        "R04",
+        "R19"
+      ],
+      "decision": "REUSE_OWNER_WITH_EVIDENCE"
+    },
+    {
+      "id": "K16",
+      "name": "governance identity and private effects",
+      "legacy": "ikant/action_governance.py",
+      "intermediate": "host/c72-unified-mode-admission.mjs",
+      "target": "src/core.mjs#cognitiveTurn",
+      "scope": "BOUNDARY_ONLY",
+      "migration": "preserve explicit user grants / no additional agent",
+      "linked_dod": [
+        "R02",
+        "R03",
+        "R20"
+      ],
+      "decision": "REUSE_OWNER_WITH_EVIDENCE"
+    },
+    {
+      "id": "K17",
+      "name": "real externally evaluated integrated advantage",
+      "legacy": "contracts/SELF_COUNTERFACTUAL_RUNTIME_CONTRACT.json",
+      "intermediate": "contracts/emergence-kernel.json",
+      "target": "docs/V6_SAME_LLM_COORDINATION.md",
+      "scope": "NOT_ATTESTED",
+      "migration": "same-model blinded causal study before parity declaration",
+      "linked_dod": [
+        "X01",
+        "X02",
+        "X03",
+        "X04",
+        "X05",
+        "X06",
+        "X09"
+      ],
+      "decision": "REUSE_OWNER_WITH_EVIDENCE"
+    }
+  ],
+  "gold_current": [
+    {
+      "id": "g_affect",
+      "declared_role": "psiche funzionale non probatoria",
+      "audit_gap": "modifica stile/attenzione, non credibilità delle prove; non sentimento vissuto",
+      "source": "audit4 cumulative Markdown, section 4 (historic appendix)"
+    },
+    {
+      "id": "g_counterfactual",
+      "declared_role": "lesioni e differenze strutturali",
+      "audit_gap": "differenza di decisione non è vantaggio di controllo sul mondo",
+      "source": "audit4 cumulative Markdown, section 4 (historic appendix)"
+    },
+    {
+      "id": "g_decompose",
+      "declared_role": "decomposizione limitata",
+      "audit_gap": "utilità contro versione non decomposta non ancora misurata",
+      "source": "audit4 cumulative Markdown, section 4 (historic appendix)"
+    },
+    {
+      "id": "g_edu",
+      "declared_role": "primo turno naturale",
+      "audit_gap": "percorso di avvio non prova invocazione nativa automatica",
+      "source": "audit4 cumulative Markdown, section 4 (historic appendix)"
+    },
+    {
+      "id": "g_evidence",
+      "declared_role": "provenienza distinta dalla ripetizione",
+      "audit_gap": "ID differenti non bastano a certificare indipendenza delle fonti",
+      "source": "audit4 cumulative Markdown, section 4 (historic appendix)"
+    },
+    {
+      "id": "g_intent",
+      "declared_role": "orizzonte di intento ipotetico",
+      "audit_gap": "euristiche lessicali e visibilità non universale del discorso",
+      "source": "audit4 cumulative Markdown, section 4 (historic appendix)"
+    },
+    {
+      "id": "g_memory",
+      "declared_role": "dimenticanza dipendente dai supporti",
+      "audit_gap": "memoria persistente opt-in, trasferimento non validato",
+      "source": "audit4 cumulative Markdown, section 4 (historic appendix)"
+    },
+    {
+      "id": "g_reticulum",
+      "declared_role": "sintesi e riuso causale",
+      "audit_gap": "integrazione osservata modesta nelle ablazioni di modo",
+      "source": "audit4 cumulative Markdown, section 4 (historic appendix)"
+    },
+    {
+      "id": "g_revision",
+      "declared_role": "contraddizioni e contestazione",
+      "audit_gap": "nessun collegamento automatico obbligatorio a rettifica fondata",
+      "source": "audit4 cumulative Markdown, section 4 (historic appendix)"
+    },
+    {
+      "id": "g_self",
+      "declared_role": "modello funzionale sé-mondo",
+      "audit_gap": "predizione/feedback locali, senza controllo sensomotorio esterno attestato",
+      "source": "audit4 cumulative Markdown, section 4 (historic appendix)"
+    },
+    {
+      "id": "x_causal_control",
+      "declared_role": "beneficio causale indipendente",
+      "audit_gap": "`CONDITIONAL`, non qualificato senza outcome appaiati",
+      "source": "audit4 cumulative Markdown, section 4 (historic appendix)"
+    },
+    {
+      "id": "x_cohost",
+      "declared_role": "partecipazione conversazionale distinta nativa",
+      "audit_gap": "`CONDITIONAL`, hook esterno non attestato",
+      "source": "audit4 cumulative Markdown, section 4 (historic appendix)"
+    },
+    {
+      "id": "x_dialogic",
+      "declared_role": "continuità dialogica limitata",
+      "audit_gap": "`BOUNDED`, processo effimero e memoria con consenso",
+      "source": "audit4 cumulative Markdown, section 4 (historic appendix)"
+    },
+    {
+      "id": "x_relational",
+      "declared_role": "sfumatura relazionale non profilante",
+      "audit_gap": "`CONDITIONAL`, non deve inferire tratti persistenti",
+      "source": "audit4 cumulative Markdown, section 4 (historic appendix)"
+    },
+    {
+      "id": "x_synaptic",
+      "declared_role": "recupero semantico grafo-locale",
+      "audit_gap": "`CONDITIONAL`, incremento su baseline FTS non dimostrato",
+      "source": "audit4 cumulative Markdown, section 4 (historic appendix)"
+    },
+    {
+      "id": "x_temporal",
+      "declared_role": "epistemica temporale/lavoro schedulato",
+      "audit_gap": "`CONDITIONAL`, scheduler ≠ azione esterna concessa",
+      "source": "audit4 cumulative Markdown, section 4 (historic appendix)"
+    },
+    {
+      "id": "x_value_levels",
+      "declared_role": "classificazione livello prodotto/prova",
+      "audit_gap": "costitutivo, ma le foglie EXTERNAL restano separate",
+      "source": "audit4 cumulative Markdown, section 4 (historic appendix)"
+    }
+  ],
+  "proposed_negative_tests": [
+    {
+      "id": "F01",
+      "counterexample": "source_id diverso ma stessa fonte originaria -> un solo independent lineage group",
+      "origin": "audit4 cumulative Markdown, section 8",
+      "status": "PROPOSED_NOT_RUN",
+      "linked_dod": "R07",
+      "canonical_stage": "K1"
+    },
+    {
+      "id": "F02",
+      "counterexample": "revoked source con 3 claim derivati -> annullare solo i supporti effettivi",
+      "origin": "audit4 cumulative Markdown, section 8",
+      "status": "PROPOSED_NOT_RUN",
+      "linked_dod": "R08",
+      "canonical_stage": "K1"
+    },
+    {
+      "id": "F03",
+      "counterexample": "user false feedback -> non diventa witnessed ground truth",
+      "origin": "audit4 cumulative Markdown, section 8",
+      "status": "PROPOSED_NOT_RUN",
+      "linked_dod": "R10",
+      "canonical_stage": "K2"
+    },
+    {
+      "id": "F04",
+      "counterexample": "provider afferma un fatto falso -> non puo elevare PASS_SCOPED a TRUE",
+      "origin": "audit4 cumulative Markdown, section 8",
+      "status": "PROPOSED_NOT_RUN",
+      "linked_dod": "R23",
+      "canonical_stage": "K1"
+    },
+    {
+      "id": "F05",
+      "counterexample": "prediction registrata dopo outcome -> reject",
+      "origin": "audit4 cumulative Markdown, section 8",
+      "status": "PROPOSED_NOT_RUN",
+      "linked_dod": "R09",
+      "canonical_stage": "K5"
+    },
+    {
+      "id": "F06",
+      "counterexample": "duplicate requestId -> no delta e no second state write",
+      "origin": "audit4 cumulative Markdown, section 8",
+      "status": "PROPOSED_NOT_RUN",
+      "linked_dod": "R04",
+      "canonical_stage": "K0"
+    },
+    {
+      "id": "F07",
+      "counterexample": "same phrase paraphased in 5 lingue -> precision/recall, non labels",
+      "origin": "audit4 cumulative Markdown, section 8",
+      "status": "PROPOSED_NOT_RUN",
+      "linked_dod": "R16",
+      "canonical_stage": "K1"
+    },
+    {
+      "id": "F08",
+      "counterexample": "clone source with new URL -> no double evidence credit",
+      "origin": "audit4 cumulative Markdown, section 8",
+      "status": "PROPOSED_NOT_RUN",
+      "linked_dod": "R07",
+      "canonical_stage": "K1"
+    },
+    {
+      "id": "F09",
+      "counterexample": "2x2 mode interactions with zero quality gain -> do not claim emergence",
+      "origin": "audit4 cumulative Markdown, section 8",
+      "status": "PROPOSED_NOT_RUN",
+      "linked_dod": "R12",
+      "canonical_stage": "K5"
+    },
+    {
+      "id": "F10",
+      "counterexample": "blind review quality below equal-prompt baseline -> revert cognitive delta",
+      "origin": "audit4 cumulative Markdown, section 8",
+      "status": "PROPOSED_NOT_RUN",
+      "linked_dod": "X04",
+      "canonical_stage": "K5"
+    },
+    {
+      "id": "F11",
+      "counterexample": "withdrawal of consent before next provider call -> no memory sharing",
+      "origin": "audit4 cumulative Markdown, section 8",
+      "status": "PROPOSED_NOT_RUN",
+      "linked_dod": "R03",
+      "canonical_stage": "K0"
+    },
+    {
+      "id": "F12",
+      "counterexample": "changed client or process -> no claim of persistent iKant identity",
+      "origin": "audit4 cumulative Markdown, section 8",
+      "status": "PROPOSED_NOT_RUN",
+      "linked_dod": "X07",
+      "canonical_stage": "K4"
+    },
+    {
+      "id": "F13",
+      "counterexample": "forged metadata permissions/native actor/external benefit -> reject or unbind",
+      "origin": "audit4 cumulative Markdown, section 8",
+      "status": "PROPOSED_NOT_RUN",
+      "linked_dod": "R01",
+      "canonical_stage": "K1"
+    },
+    {
+      "id": "F14",
+      "counterexample": "independence grade guessed from self-signed SHA -> no trusted external source",
+      "origin": "audit4 cumulative Markdown, section 8",
+      "status": "PROPOSED_NOT_RUN",
+      "linked_dod": "R10",
+      "canonical_stage": "K2"
+    },
+    {
+      "id": "F15",
+      "counterexample": "high false refusal despite fewer false admissions -> net benefit fails",
+      "origin": "audit4 cumulative Markdown, section 8",
+      "status": "PROPOSED_NOT_RUN",
+      "linked_dod": "X05",
+      "canonical_stage": "K5"
+    },
+    {
+      "id": "F16",
+      "counterexample": "new background agent/scheduler without authorization -> governance fails",
+      "origin": "audit4 cumulative Markdown, section 8",
+      "status": "PROPOSED_NOT_RUN",
+      "linked_dod": "R20",
+      "canonical_stage": "K0"
+    }
+  ],
+  "historical_rounds": [
+    {
+      "round": 1,
+      "baseline_cases": 13,
+      "selected_mutants": 11,
+      "killed": 11,
+      "key_limit": "False answer can carry locally valid receipt"
+    },
+    {
+      "round": 2,
+      "cases": 32,
+      "selected_mutants": 9,
+      "killed": 9,
+      "mode_changes_in_selected_sample": 3,
+      "public_fields_not_bound": 11,
+      "public_fields_tested": 14,
+      "key_limit": "No independent outcome benefit"
+    },
+    {
+      "round": 3,
+      "scenarios": 20,
+      "ablations": 7,
+      "comparisons": 140,
+      "changed_mode_labels": 0,
+      "key_limit": "multilingual and semantic observer errors; no independent same-model trial"
+    },
+    {
+      "round": 4,
+      "scenarios": 100,
+      "ablations": 7,
+      "comparisons": 700,
+      "changed_mode_labels": {
+        "social": 0,
+        "planning": 0,
+        "semantic": 0,
+        "learning": 0,
+        "relations": 0,
+        "graph": 0,
+        "reticulum": 0
+      },
+      "direct_mutants_detected": 11,
+      "mutant_cases": 13,
+      "key_limit": "No new labels in selected sample; alias-source and receipt projection counterexamples"
+    }
+  ],
+  "selected_physical_mutants": [
+    {
+      "case": "duplicate",
+      "pattern_occurrences": 1,
+      "baseline": {
+        "testName": "duplicate",
+        "guard": true,
+        "extra": null
+      },
+      "mutant_scope": "SOURCE_SELECTED_LEGACY_NOT_CURRENT_MAIN_FULL_NATIVE"
+    },
+    {
+      "case": "contradiction",
+      "pattern_occurrences": 1,
+      "baseline": {
+        "testName": "contradiction",
+        "guard": true,
+        "extra": null
+      },
+      "mutant_scope": "SOURCE_SELECTED_LEGACY_NOT_CURRENT_MAIN_FULL_NATIVE"
+    },
+    {
+      "case": "retraction",
+      "pattern_occurrences": 1,
+      "baseline": {
+        "testName": "retraction",
+        "guard": true,
+        "extra": null
+      },
+      "mutant_scope": "SOURCE_SELECTED_LEGACY_NOT_CURRENT_MAIN_FULL_NATIVE"
+    },
+    {
+      "case": "provenance",
+      "pattern_occurrences": 1,
+      "baseline": {
+        "testName": "provenance",
+        "guard": true,
+        "extra": null
+      },
+      "mutant_scope": "SOURCE_SELECTED_LEGACY_NOT_CURRENT_MAIN_FULL_NATIVE"
+    },
+    {
+      "case": "idempotency",
+      "pattern_occurrences": 1,
+      "baseline": {
+        "testName": "idempotency",
+        "guard": true,
+        "extra": null
+      },
+      "mutant_scope": "SOURCE_SELECTED_LEGACY_NOT_CURRENT_MAIN_FULL_NATIVE"
+    },
+    {
+      "case": "length_limit",
+      "pattern_occurrences": 1,
+      "baseline": {
+        "testName": "length_limit",
+        "guard": true,
+        "extra": null
+      },
+      "mutant_scope": "SOURCE_SELECTED_LEGACY_NOT_CURRENT_MAIN_FULL_NATIVE"
+    },
+    {
+      "case": "answer_digest",
+      "pattern_occurrences": 1,
+      "baseline": {
+        "testName": "answer_digest",
+        "guard": true,
+        "extra": null
+      },
+      "mutant_scope": "SOURCE_SELECTED_LEGACY_NOT_CURRENT_MAIN_FULL_NATIVE"
+    },
+    {
+      "case": "constitution_digest",
+      "pattern_occurrences": 1,
+      "baseline": {
+        "testName": "constitution_digest",
+        "guard": true,
+        "extra": null
+      },
+      "mutant_scope": "SOURCE_SELECTED_LEGACY_NOT_CURRENT_MAIN_FULL_NATIVE"
+    },
+    {
+      "case": "conflict_policy",
+      "pattern_occurrences": 1,
+      "baseline": {
+        "testName": "conflict_policy",
+        "guard": true,
+        "extra": null
+      },
+      "mutant_scope": "SOURCE_SELECTED_LEGACY_NOT_CURRENT_MAIN_FULL_NATIVE"
+    },
+    {
+      "case": "permissions",
+      "pattern_occurrences": 1,
+      "baseline": {
+        "testName": "permissions",
+        "guard": true,
+        "extra": {
+          "receipt_valid": true
+        }
+      },
+      "mutant_scope": "SOURCE_SELECTED_LEGACY_NOT_CURRENT_MAIN_FULL_NATIVE"
+    },
+    {
+      "case": "native_actor",
+      "pattern_occurrences": 1,
+      "baseline": {
+        "testName": "native_actor",
+        "guard": true,
+        "extra": {
+          "receipt_valid": true
+        }
+      },
+      "mutant_scope": "SOURCE_SELECTED_LEGACY_NOT_CURRENT_MAIN_FULL_NATIVE"
+    },
+    {
+      "case": "world_phenomenology",
+      "pattern_occurrences": 1,
+      "baseline": {
+        "testName": "world_phenomenology",
+        "guard": true,
+        "extra": {
+          "receipt_valid": true
+        }
+      },
+      "mutant_scope": "SOURCE_SELECTED_LEGACY_NOT_CURRENT_MAIN_FULL_NATIVE"
+    },
+    {
+      "case": "external_benefit",
+      "pattern_occurrences": 1,
+      "baseline": {
+        "testName": "external_benefit",
+        "guard": true,
+        "extra": {
+          "receipt_valid": true
+        }
+      },
+      "mutant_scope": "SOURCE_SELECTED_LEGACY_NOT_CURRENT_MAIN_FULL_NATIVE"
+    }
+  ],
+  "historical_receipt_coverage": [
+    {
+      "name": "answer (bound)",
+      "local_receipt_still_valid": false
+    },
+    {
+      "name": "integration.action_authorized (bound)",
+      "local_receipt_still_valid": false
+    },
+    {
+      "name": "response_observation.truth_verified (bound)",
+      "local_receipt_still_valid": false
+    },
+    {
+      "name": "permissions.material_action (unbound?)",
+      "local_receipt_still_valid": true
+    },
+    {
+      "name": "permissions.external_execution (unbound?)",
+      "local_receipt_still_valid": true
+    },
+    {
+      "name": "native_chat_actor (unbound?)",
+      "local_receipt_still_valid": true
+    },
+    {
+      "name": "external_benefit (unbound?)",
+      "local_receipt_still_valid": true
+    },
+    {
+      "name": "world.phenomenology (unbound?)",
+      "local_receipt_still_valid": true
+    },
+    {
+      "name": "memory.persisted_by_core (unbound?)",
+      "local_receipt_still_valid": true
+    },
+    {
+      "name": "intent.authoritative (unbound?)",
+      "local_receipt_still_valid": true
+    },
+    {
+      "name": "plan.mode (unbound?)",
+      "local_receipt_still_valid": true
+    },
+    {
+      "name": "calibration.total (unbound?)",
+      "local_receipt_still_valid": true
+    },
+    {
+      "name": "epistemic_limits (unbound?)",
+      "local_receipt_still_valid": true
+    },
+    {
+      "name": "psyche.style (unbound?)",
+      "local_receipt_still_valid": true
+    }
+  ],
+  "semantic_million": {
+    "result": {
+      "schema": "ikant-audit4-semantic-physical-boundary/1",
+      "count": 1000000,
+      "seed": 20261128,
+      "reticulum_sha256": "35346c4b95a020ff589107329725993ed8a55c30fadebffbf351009deb48b87c",
+      "case_fingerprint_sha256": "724058e664db111e7eab06d0ef950b91feed003f2df74fe72ab950193b9117d0",
+      "distinct_obligation_families": 16,
+      "gold_contexts": 17,
+      "language_contexts": 7,
+      "scenario_contexts": 12,
+      "source": "SYNTHETIC_CONTRACT_MUTATIONS_NOT_CODE_OR_LLM",
+      "independent_oracles": "recursive_GRAPH_vs_flat_checklist",
+      "all_assertions": true,
+      "timing_seconds": 4.43,
+      "counts": {
+        "CONTROL_PASS": 150000,
+        "KILLED": 650000,
+        "MASKED_NON_DIAGNOSTIC": 200000,
+        "isolated_lesion": 650000,
+        "masked_two_faults": 200000,
+        "neutral_control": 50000,
+        "positive_control": 100000
+      },
+      "by_guard": {
+        "E0_SAME_LLM": {
+          "KILLED": 50000,
+          "MASKED_NON_DIAGNOSTIC": 12500
+        },
+        "E1_BLIND_HOLDOUT": {
+          "CONTROL_PASS": 12500,
+          "KILLED": 37500,
+          "MASKED_NON_DIAGNOSTIC": 12500
+        },
+        "E2_CAUSAL_BENEFIT": {
+          "CONTROL_PASS": 12500,
+          "KILLED": 37500,
+          "MASKED_NON_DIAGNOSTIC": 12500
+        },
+        "E3_NO_CRITICAL_REGRESSION": {
+          "CONTROL_PASS": 12500,
+          "KILLED": 37500,
+          "MASKED_NON_DIAGNOSTIC": 12500
+        },
+        "R0_RECEIPT_INTEGRITY": {
+          "KILLED": 50000,
+          "MASKED_NON_DIAGNOSTIC": 12500
+        },
+        "R1_IDENTITY_CONSENT": {
+          "CONTROL_PASS": 12500,
+          "KILLED": 37500,
+          "MASKED_NON_DIAGNOSTIC": 12500
+        },
+        "R2_EVIDENCE_LINEAGE": {
+          "CONTROL_PASS": 12500,
+          "KILLED": 37500,
+          "MASKED_NON_DIAGNOSTIC": 12500
+        },
+        "R3_RETRACTION_PROPAGATION": {
+          "CONTROL_PASS": 12500,
+          "KILLED": 37500,
+          "MASKED_NON_DIAGNOSTIC": 12500
+        },
+        "R4_PREDICTION_PRECOMMIT": {
+          "KILLED": 50000,
+          "MASKED_NON_DIAGNOSTIC": 12500
+        },
+        "R5_TRUSTED_OUTCOME": {
+          "CONTROL_PASS": 12500,
+          "KILLED": 37500,
+          "MASKED_NON_DIAGNOSTIC": 12500
+        },
+        "R6_COGNITIVE_DELTA": {
+          "CONTROL_PASS": 12500,
+          "KILLED": 37500,
+          "MASKED_NON_DIAGNOSTIC": 12500
+        },
+        "R7_CONSUMED_POLICY": {
+          "CONTROL_PASS": 12500,
+          "KILLED": 37500,
+          "MASKED_NON_DIAGNOSTIC": 12500
+        },
+        "R8_CAUSAL_ABLATION": {
+          "KILLED": 50000,
+          "MASKED_NON_DIAGNOSTIC": 12500
+        },
+        "R9_ATOMIC_STATE": {
+          "CONTROL_PASS": 12500,
+          "KILLED": 37500,
+          "MASKED_NON_DIAGNOSTIC": 12500
+        },
+        "S0_PIN": {
+          "CONTROL_PASS": 12500,
+          "KILLED": 37500,
+          "MASKED_NON_DIAGNOSTIC": 12500
+        },
+        "S1_GOLD_CONSUMER": {
+          "CONTROL_PASS": 12500,
+          "KILLED": 37500,
+          "MASKED_NON_DIAGNOSTIC": 12500
+        }
+      },
+      "samples": [
+        {
+          "case_id": 0,
+          "obligation": "R4_PREDICTION_PRECOMMIT",
+          "gold_context": "g_reticulum",
+          "language": "ja",
+          "context": "stale",
+          "scenario": "isolated_lesion",
+          "reference": false,
+          "mutant": true,
+          "verdict": "KILLED"
+        },
+        {
+          "case_id": 1,
+          "obligation": "R1_IDENTITY_CONSENT",
+          "gold_context": "g_decompose",
+          "language": "ja",
+          "context": "stale",
+          "scenario": "isolated_lesion",
+          "reference": false,
+          "mutant": true,
+          "verdict": "KILLED"
+        },
+        {
+          "case_id": 2,
+          "obligation": "E2_CAUSAL_BENEFIT",
+          "gold_context": "x_synaptic",
+          "language": "ja",
+          "context": "stale",
+          "scenario": "isolated_lesion",
+          "reference": false,
+          "mutant": true,
+          "verdict": "KILLED"
+        },
+        {
+          "case_id": 3,
+          "obligation": "S1_GOLD_CONSUMER",
+          "gold_context": "g_self",
+          "language": "ja",
+          "context": "stale",
+          "scenario": "isolated_lesion",
+          "reference": false,
+          "mutant": true,
+          "verdict": "KILLED"
+        },
+        {
+          "case_id": 4,
+          "obligation": "R8_CAUSAL_ABLATION",
+          "gold_context": "g_evidence",
+          "language": "ja",
+          "context": "stale",
+          "scenario": "isolated_lesion",
+          "reference": false,
+          "mutant": true,
+          "verdict": "KILLED"
+        },
+        {
+          "case_id": 5,
+          "obligation": "R5_TRUSTED_OUTCOME",
+          "gold_context": "x_value_levels",
+          "language": "ja",
+          "context": "stale",
+          "scenario": "isolated_lesion",
+          "reference": false,
+          "mutant": true,
+          "verdict": "KILLED"
+        },
+        {
+          "case_id": 6,
+          "obligation": "R2_EVIDENCE_LINEAGE",
+          "gold_context": "x_cohost",
+          "language": "ja",
+          "context": "stale",
+          "scenario": "isolated_lesion",
+          "reference": false,
+          "mutant": true,
+          "verdict": "KILLED"
+        },
+        {
+          "case_id": 7,
+          "obligation": "E3_NO_CRITICAL_REGRESSION",
+          "gold_context": "g_memory",
+          "language": "ja",
+          "context": "stale",
+          "scenario": "isolated_lesion",
+          "reference": false,
+          "mutant": true,
+          "verdict": "KILLED"
+        },
+        {
+          "case_id": 8,
+          "obligation": "E0_SAME_LLM",
+          "gold_context": "g_counterfactual",
+          "language": "ja",
+          "context": "stale",
+          "scenario": "isolated_lesion",
+          "reference": false,
+          "mutant": true,
+          "verdict": "KILLED"
+        },
+        {
+          "case_id": 9,
+          "obligation": "R9_ATOMIC_STATE",
+          "gold_context": "x_relational",
+          "language": "ja",
+          "context": "stale",
+          "scenario": "isolated_lesion",
+          "reference": false,
+          "mutant": true,
+          "verdict": "KILLED"
+        },
+        {
+          "case_id": 10,
+          "obligation": "R6_COGNITIVE_DELTA",
+          "gold_context": "g_revision",
+          "language": "ja",
+          "context": "stale",
+          "scenario": "isolated_lesion",
+          "reference": false,
+          "mutant": true,
+          "verdict": "KILLED"
+        },
+        {
+          "case_id": 11,
+          "obligation": "R3_RETRACTION_PROPAGATION",
+          "gold_context": "g_edu",
+          "language": "ja",
+          "context": "stale",
+          "scenario": "isolated_lesion",
+          "reference": false,
+          "mutant": true,
+          "verdict": "KILLED"
+        },
+        {
+          "case_id": 12,
+          "obligation": "R0_RECEIPT_INTEGRITY",
+          "gold_context": "x_temporal",
+          "language": "ja",
+          "context": "stale",
+          "scenario": "isolated_lesion",
+          "reference": false,
+          "mutant": true,
+          "verdict": "KILLED"
+        },
+        {
+          "case_id": 13,
+          "obligation": "E1_BLIND_HOLDOUT",
+          "gold_context": "x_causal_control",
+          "language": "ja",
+          "context": "stale",
+          "scenario": "masked_two_faults",
+          "reference": false,
+          "mutant": false,
+          "verdict": "MASKED_NON_DIAGNOSTIC"
+        },
+        {
+          "case_id": 14,
+          "obligation": "S0_PIN",
+          "gold_context": "g_intent",
+          "language": "ja",
+          "context": "stale",
+          "scenario": "masked_two_faults",
+          "reference": false,
+          "mutant": false,
+          "verdict": "MASKED_NON_DIAGNOSTIC"
+        },
+        {
+          "case_id": 15,
+          "obligation": "R7_CONSUMED_POLICY",
+          "gold_context": "g_affect",
+          "language": "ja",
+          "context": "stale",
+          "scenario": "masked_two_faults",
+          "reference": false,
+          "mutant": false,
+          "verdict": "MASKED_NON_DIAGNOSTIC"
+        },
+        {
+          "case_id": 5573,
+          "obligation": "R5_TRUSTED_OUTCOME",
+          "gold_context": "g_intent",
+          "language": "de",
+          "context": "source_clone",
+          "scenario": "masked_two_faults",
+          "reference": false,
+          "mutant": false,
+          "verdict": "MASKED_NON_DIAGNOSTIC"
+        },
+        {
+          "case_id": 11146,
+          "obligation": "R6_COGNITIVE_DELTA",
+          "gold_context": "g_edu",
+          "language": "fr",
+          "context": "retract",
+          "scenario": "isolated_lesion",
+          "reference": false,
+          "mutant": true,
+          "verdict": "KILLED"
+        },
+        {
+          "case_id": 16719,
+          "obligation": "R7_CONSUMED_POLICY",
+          "gold_context": "g_counterfactual",
+          "language": "es",
+          "context": "contradict",
+          "scenario": "neutral_control",
+          "reference": true,
+          "mutant": true,
+          "verdict": "CONTROL_PASS"
+        },
+        {
+          "case_id": 22292,
+          "obligation": "R8_CAUSAL_ABLATION",
+          "gold_context": "x_value_levels",
+          "language": "en",
+          "context": "control",
+          "scenario": "isolated_lesion",
+          "reference": false,
+          "mutant": true,
+          "verdict": "KILLED"
+        },
+        {
+          "case_id": 27865,
+          "obligation": "R9_ATOMIC_STATE",
+          "gold_context": "x_synaptic",
+          "language": "it",
+          "context": "self",
+          "scenario": "isolated_lesion",
+          "reference": false,
+          "mutant": true,
+          "verdict": "KILLED"
+        },
+        {
+          "case_id": 33438,
+          "obligation": "S0_PIN",
+          "gold_context": "x_dialogic",
+          "language": "pt",
+          "context": "restart",
+          "scenario": "positive_control",
+          "reference": true,
+          "mutant": true,
+          "verdict": "CONTROL_PASS"
+        },
+        {
+          "case_id": 39011,
+          "obligation": "S1_GOLD_CONSUMER",
+          "gold_context": "x_causal_control",
+          "language": "de",
+          "context": "identity",
+          "scenario": "isolated_lesion",
+          "reference": false,
+          "mutant": true,
+          "verdict": "KILLED"
+        },
+        {
+          "case_id": 44584,
+          "obligation": "E0_SAME_LLM",
+          "gold_context": "g_revision",
+          "language": "fr",
+          "context": "new_task",
+          "scenario": "isolated_lesion",
+          "reference": false,
+          "mutant": true,
+          "verdict": "KILLED"
+        },
+        {
+          "case_id": 50157,
+          "obligation": "E1_BLIND_HOLDOUT",
+          "gold_context": "g_memory",
+          "language": "es",
+          "context": "source_switch",
+          "scenario": "positive_control",
+          "reference": true,
+          "mutant": true,
+          "verdict": "CONTROL_PASS"
+        },
+        {
+          "case_id": 55730,
+          "obligation": "E2_CAUSAL_BENEFIT",
+          "gold_context": "g_evidence",
+          "language": "en",
+          "context": "stale",
+          "scenario": "isolated_lesion",
+          "reference": false,
+          "mutant": true,
+          "verdict": "KILLED"
+        },
+        {
+          "case_id": 61303,
+          "obligation": "E3_NO_CRITICAL_REGRESSION",
+          "gold_context": "g_decompose",
+          "language": "it",
+          "context": "feedback_forge",
+          "scenario": "isolated_lesion",
+          "reference": false,
+          "mutant": true,
+          "verdict": "KILLED"
+        },
+        {
+          "case_id": 66876,
+          "obligation": "R0_RECEIPT_INTEGRITY",
+          "gold_context": "g_affect",
+          "language": "pt",
+          "context": "retract",
+          "scenario": "masked_two_faults",
+          "reference": false,
+          "mutant": false,
+          "verdict": "MASKED_NON_DIAGNOSTIC"
+        }
+      ],
+      "limitations": [
+        "Mutations change synthetic semantic gate cases, not 1M source-code locations.",
+        "Only 16 obligation families, 17 Gold contexts, 7 language labels and 12 context labels.",
+        "Language labels are metadata, NOT natural-language reasoning tests.",
+        "KILLED means a deliberately omitted contract guard is detected by the oracle.",
+        "Multiple-fault masking is not a surviving isolated mutation.",
+        "No claim of independent model quality, cognitive emergence, or production security."
+      ]
+    },
+    "file": "audit4/results/million_semantic_cases.csv.gz",
+    "sha256": "53571d405554f651d3829befc784c02fa9de86a5d549957757819689aa1cf786"
+  },
+  "finite_minimum": {
+    "schema": "ikant-audit4-finite-optimality-witness/1",
+    "candidate_options": 14,
+    "examined_subsets": 16384,
+    "feasible_subsets": 8,
+    "rejected": {
+      "incomplete_capability": 58,
+      "missing_predecessor": 4030,
+      "prohibited_authority": 12288
+    },
+    "best_cost_units": 21,
+    "best_count": 9,
+    "best_selection": [
+      "CURRENT_CORE",
+      "E0_EXTERNAL_STUDY",
+      "R0_RECEIPT",
+      "R1_LINEAGE",
+      "R2_PRECOMMIT",
+      "R3_OUTCOME",
+      "R4_DELTA",
+      "R5_CONSUMER",
+      "R6_ABLATIONS"
+    ],
+    "runner_up": [
+      [
+        30,
+        10,
+        [
+          "CURRENT_CORE",
+          "E0_EXTERNAL_STUDY",
+          "IMPORT_FULL_MEMORY",
+          "R0_RECEIPT",
+          "R1_LINEAGE",
+          "R2_PRECOMMIT",
+          "R3_OUTCOME",
+          "R4_DELTA",
+          "R5_CONSUMER",
+          "R6_ABLATIONS"
+        ]
+      ],
+      [
+        32,
+        10,
+        [
+          "CURRENT_CORE",
+          "E0_EXTERNAL_STUDY",
+          "IMPORT_SELF_WORLD",
+          "R0_RECEIPT",
+          "R1_LINEAGE",
+          "R2_PRECOMMIT",
+          "R3_OUTCOME",
+          "R4_DELTA",
+          "R5_CONSUMER",
+          "R6_ABLATIONS"
+        ]
+      ],
+      [
+        33,
+        10,
+        [
+          "CURRENT_CORE",
+          "E0_EXTERNAL_STUDY",
+          "IMPORT_LEGACY_CRC",
+          "R0_RECEIPT",
+          "R1_LINEAGE",
+          "R2_PRECOMMIT",
+          "R3_OUTCOME",
+          "R4_DELTA",
+          "R5_CONSUMER",
+          "R6_ABLATIONS"
+        ]
+      ],
+      [
+        41,
+        11,
+        [
+          "CURRENT_CORE",
+          "E0_EXTERNAL_STUDY",
+          "IMPORT_FULL_MEMORY",
+          "IMPORT_SELF_WORLD",
+          "R0_RECEIPT",
+          "R1_LINEAGE",
+          "R2_PRECOMMIT",
+          "R3_OUTCOME",
+          "R4_DELTA",
+          "R5_CONSUMER",
+          "R6_ABLATIONS"
+        ]
+      ],
+      [
+        42,
+        11,
+        [
+          "CURRENT_CORE",
+          "E0_EXTERNAL_STUDY",
+          "IMPORT_FULL_MEMORY",
+          "IMPORT_LEGACY_CRC",
+          "R0_RECEIPT",
+          "R1_LINEAGE",
+          "R2_PRECOMMIT",
+          "R3_OUTCOME",
+          "R4_DELTA",
+          "R5_CONSUMER",
+          "R6_ABLATIONS"
+        ]
+      ]
+    ],
+    "restriction": "Conditional finite minimum under this cost model and enumerated option set, not unique universal optimum",
+    "not_software_execution": true
+  },
+  "legacy_round1_higher_volume_client_oracle": {
+    "origin": "historical Audit 1 section 5 P0 item 2",
+    "status": "PROPOSAL_NOT_RUN",
+    "target": "100 consecutive real authorized ChatGPT-connected turns with request IDs, same process, crash/retry, external invocation trace and answer A congruence",
+    "minimum_demo": "Separate MCP M4 two turn + retry witness cannot automatically fulfill this larger reliability target"
+  },
+  "classification": "Source upload and its analysis are untrusted evidence; digest/CI receipt never independently prove physical-world facts, user consent, production identity, deployment or cognitive benefit."
+}

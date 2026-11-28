@@ -1,0 +1,1331 @@
+{
+  "schema": "ikant-audit4-reflection2-corrected-crosswalk/1",
+  "authority": "PROPOSED_MAPPING_NOT_ACTIVE_ROADMAP_NO_COMMIT",
+  "source_main_head": "42493b2aebabc6dea0a1fdcd1a50a93171675fd7",
+  "observed_original_count": {
+    "findings": 39,
+    "dod": 42,
+    "edges": 55,
+    "negative_test_proposals": 16,
+    "legacy_families": 17,
+    "current_gold": 17
+  },
+  "reassignment_explicit": {
+    "R07": "K2",
+    "R08": "K2",
+    "R09": "K2",
+    "R16": "K2",
+    "R21": "K2",
+    "R22": "K1",
+    "R23": "K2"
+  },
+  "reassignment_why": {
+    "R07_R08_R21": "Full independent source lineage and derivative revocation/freshness cannot be attested from caller-supplied sourceId; K1 may only implement local canonicalization marked NOT_VERIFIED, K2 requires trusted provenance.",
+    "R09": "Move immutable forecast PRECOMMIT mechanism before trusted outcome matching R10; do not imply W5 causal usefulness.",
+    "R16_R23": "Outcome-dependent language classification and claim-specific truth depend on external R10, thus K2; K1 only performs public disclosure and locally bounded semantic warnings.",
+    "R22": "Cannot call K0 dependency-closed while S05 exact-runner provenance is partly open in K1."
+  },
+  "finding_changes": [
+    {
+      "id": "FND02",
+      "old_stage": "K1",
+      "new_stage": "K2",
+      "old_owner_dod": "R07",
+      "new_owner_dod": "R07"
+    },
+    {
+      "id": "FND03",
+      "old_stage": "K1",
+      "new_stage": "K2",
+      "old_owner_dod": "R23",
+      "new_owner_dod": "R23"
+    },
+    {
+      "id": "FND07",
+      "old_stage": "K1",
+      "new_stage": "K2",
+      "old_owner_dod": "R16",
+      "new_owner_dod": "R16"
+    },
+    {
+      "id": "FND08",
+      "old_stage": "K2",
+      "new_stage": "K2",
+      "old_owner_dod": "R14",
+      "new_owner_dod": "R10"
+    },
+    {
+      "id": "FND09",
+      "old_stage": "K1",
+      "new_stage": "K2",
+      "old_owner_dod": "R08",
+      "new_owner_dod": "R08"
+    },
+    {
+      "id": "FND10",
+      "old_stage": "K5",
+      "new_stage": "K2",
+      "old_owner_dod": "R09",
+      "new_owner_dod": "R09"
+    },
+    {
+      "id": "FND15",
+      "old_stage": "K1",
+      "new_stage": "K2",
+      "old_owner_dod": "R21",
+      "new_owner_dod": "R21"
+    },
+    {
+      "id": "FND33",
+      "old_stage": "K5",
+      "new_stage": "K5",
+      "old_owner_dod": "R23",
+      "new_owner_dod": "X04"
+    }
+  ],
+  "statuses": {
+    "K0": "PASS_SCOPED_SOURCE_AND_LOCAL_NOT_COMPLETE_AUDIT4",
+    "K1": "OPEN_FIRST_SAFE_VERTICAL_SLICE_R01_RECEIPT_PROJECTION; INDEPENDENT_SBOM_BUILD_ELIGIBLE",
+    "K2": "BLOCKED_EXTERNAL_ISSUERS_SOURCE_LINEAGE_OUTCOMES; PRECOMMIT_R09_SCOPE_INTERNAL",
+    "K3": "NOT_DEPLOYED_SIGNED_ARTIFACT_INGRESS_ROLLBACK",
+    "K4": "NOT_CONNECTED_TWO_TURN_SMOKE_AND_DISTINCT_100_TURN_STRESS",
+    "K5": "BLOCKED_EXTERNAL_BLIND_SAME_LLM_6_ARMS_AND_ONBOARDING_W4"
+  },
+  "dod": [
+    {
+      "id": "S01",
+      "name": "Three Git HEADs and trees pinned",
+      "layer": "SOURCE",
+      "original_state": "SOURCE_READBACK",
+      "owner": "GitHub connector",
+      "positive_oracle": "same HEAD/tree readback",
+      "negative_oracle": "different HEAD must fail",
+      "dependencies": [],
+      "original_evidence": "legacy_capability_map.json",
+      "canonical_primary_stage": "K0",
+      "additional_stage": null,
+      "classification": "SOURCE_OR_LOCAL_BOUNDARY",
+      "priority": "GATED",
+      "scope_warning": null,
+      "origin": "audit4/spec/global_dod_reticulum.json"
+    },
+    {
+      "id": "S02",
+      "name": "Core blob identity across 55b and 424",
+      "layer": "SOURCE",
+      "original_state": "SOURCE_READBACK",
+      "owner": "GitHub files + local lock",
+      "positive_oracle": "identical four SHA-1 blobs",
+      "negative_oracle": "single changed blob blocks source equivalence",
+      "dependencies": [
+        "S01"
+      ],
+      "original_evidence": "round4_runtime_probe.json",
+      "canonical_primary_stage": "K0",
+      "additional_stage": null,
+      "classification": "SOURCE_OR_LOCAL_BOUNDARY",
+      "priority": "GATED",
+      "scope_warning": "A verified Git blob identity for four core files does not attest other modules or a current-main full native run.",
+      "origin": "audit4/spec/global_dod_reticulum.json"
+    },
+    {
+      "id": "S03",
+      "name": "All 17 Gold have consumer and oracle",
+      "layer": "SOURCE",
+      "original_state": "SOURCE_READBACK",
+      "owner": "ontology.json",
+      "positive_oracle": "17 distinct IDs with consumers",
+      "negative_oracle": "missing/duplicate consumer detected",
+      "dependencies": [
+        "S02"
+      ],
+      "original_evidence": "inventory_gold_17.csv",
+      "canonical_primary_stage": "K0",
+      "additional_stage": null,
+      "classification": "SOURCE_OR_LOCAL_BOUNDARY",
+      "priority": "GATED",
+      "scope_warning": null,
+      "origin": "audit4/spec/global_dod_reticulum.json"
+    },
+    {
+      "id": "S04",
+      "name": "Legacy code use is licensed and explicitly scoped",
+      "layer": "SOURCE",
+      "original_state": "OPEN",
+      "owner": "human operator",
+      "positive_oracle": "human signs allowed reuse",
+      "negative_oracle": "private legacy code copied without grant",
+      "dependencies": [
+        "S01"
+      ],
+      "original_evidence": "not_attested",
+      "canonical_primary_stage": "K1",
+      "additional_stage": null,
+      "classification": "UNPROVEN_OR_LIMITED",
+      "priority": "GATED",
+      "scope_warning": null,
+      "origin": "audit4/spec/global_dod_reticulum.json"
+    },
+    {
+      "id": "S05",
+      "name": "Complete target checkout and same-HEAD native tests",
+      "layer": "SOURCE",
+      "original_state": "PARTIAL",
+      "owner": "Git+CI",
+      "positive_oracle": "full checkout test passed on target",
+      "negative_oracle": "partial ZIP misrepresented as full checkout",
+      "dependencies": [
+        "S01"
+      ],
+      "original_evidence": "GitHub local-runtime success vs local subset",
+      "canonical_primary_stage": "K1",
+      "additional_stage": null,
+      "classification": "UNPROVEN_OR_LIMITED",
+      "priority": "GATED",
+      "scope_warning": "A verified Git blob identity for four core files does not attest other modules or a current-main full native run.",
+      "origin": "audit4/spec/global_dod_reticulum.json"
+    },
+    {
+      "id": "S06",
+      "name": "Build provenance and reproducible release",
+      "layer": "SOURCE",
+      "original_state": "OPEN",
+      "owner": "build pipeline",
+      "positive_oracle": "two same-HEAD rebuilds identical",
+      "negative_oracle": "version drift between build and run",
+      "dependencies": [
+        "S05"
+      ],
+      "original_evidence": "not_attested",
+      "canonical_primary_stage": "K1",
+      "additional_stage": null,
+      "classification": "UNPROVEN_OR_LIMITED",
+      "priority": "GATED",
+      "scope_warning": null,
+      "origin": "audit4/spec/global_dod_reticulum.json"
+    },
+    {
+      "id": "S07",
+      "name": "Historic audit bundles are hash-verified",
+      "layer": "SOURCE",
+      "original_state": "LOCAL_PASS",
+      "owner": "audit4 manifest",
+      "positive_oracle": "archives checksum match",
+      "negative_oracle": "tampered past report included",
+      "dependencies": [
+        "S01"
+      ],
+      "original_evidence": "cumulative archive and SHA manifest",
+      "canonical_primary_stage": "K0",
+      "additional_stage": null,
+      "classification": "SOURCE_OR_LOCAL_BOUNDARY",
+      "priority": "GATED",
+      "scope_warning": null,
+      "origin": "audit4/spec/global_dod_reticulum.json"
+    },
+    {
+      "id": "S08",
+      "name": "No new cognitive owner or second writer",
+      "layer": "SOURCE",
+      "original_state": "SOURCE_READBACK",
+      "owner": "src/core.mjs + src/store.mjs",
+      "positive_oracle": "single owner and data contract",
+      "negative_oracle": "new hidden agent/writer introduced",
+      "dependencies": [
+        "S03"
+      ],
+      "original_evidence": "core source inspection",
+      "canonical_primary_stage": "K0",
+      "additional_stage": null,
+      "classification": "SOURCE_OR_LOCAL_BOUNDARY",
+      "priority": "GATED",
+      "scope_warning": null,
+      "origin": "audit4/spec/global_dod_reticulum.json"
+    },
+    {
+      "id": "R01",
+      "name": "Full public receipt integrity or explicit unbound declaration",
+      "layer": "TARGET",
+      "original_state": "FAIL_OBSERVED",
+      "owner": "verifyLocalTurnReceipt",
+      "positive_oracle": "all claimed normative public fields covered",
+      "negative_oracle": "mutated permissions still validates",
+      "dependencies": [
+        "S02"
+      ],
+      "original_evidence": "round2 receipt-coverage.json",
+      "canonical_primary_stage": "K1",
+      "additional_stage": null,
+      "classification": "OBSERVED_COUNTEREXAMPLE",
+      "priority": "P0",
+      "scope_warning": null,
+      "origin": "audit4/spec/global_dod_reticulum.json"
+    },
+    {
+      "id": "R02",
+      "name": "Principal and request are bound",
+      "layer": "TARGET",
+      "original_state": "LOCAL_PASS",
+      "owner": "StateVault/cognitiveTurn",
+      "positive_oracle": "scope mismatch rejects",
+      "negative_oracle": "change principal requestId",
+      "dependencies": [
+        "S02"
+      ],
+      "original_evidence": "existing audit1/4 physical probes",
+      "canonical_primary_stage": "K0",
+      "additional_stage": null,
+      "classification": "SOURCE_OR_LOCAL_BOUNDARY",
+      "priority": "GATED",
+      "scope_warning": null,
+      "origin": "audit4/spec/global_dod_reticulum.json"
+    },
+    {
+      "id": "R03",
+      "name": "Consent for persistence and sharing",
+      "layer": "TARGET",
+      "original_state": "LOCAL_PASS",
+      "owner": "session-chat",
+      "positive_oracle": "no persistence without dual grant",
+      "negative_oracle": "memory sent or saved unconsented",
+      "dependencies": [
+        "R02"
+      ],
+      "original_evidence": "prior targeted tests",
+      "canonical_primary_stage": "K0",
+      "additional_stage": null,
+      "classification": "SOURCE_OR_LOCAL_BOUNDARY",
+      "priority": "GATED",
+      "scope_warning": null,
+      "origin": "audit4/spec/global_dod_reticulum.json"
+    },
+    {
+      "id": "R04",
+      "name": "Exactly-once local request reconciliation",
+      "layer": "TARGET",
+      "original_state": "LOCAL_PASS",
+      "owner": "session-chat/core",
+      "positive_oracle": "same ID never double-commits",
+      "negative_oracle": "replay with same ID causes second write",
+      "dependencies": [
+        "R02"
+      ],
+      "original_evidence": "round4_runtime_probe.json",
+      "canonical_primary_stage": "K0",
+      "additional_stage": null,
+      "classification": "SOURCE_OR_LOCAL_BOUNDARY",
+      "priority": "GATED",
+      "scope_warning": null,
+      "origin": "audit4/spec/global_dod_reticulum.json"
+    },
+    {
+      "id": "R05",
+      "name": "Bounded input and budget",
+      "layer": "TARGET",
+      "original_state": "LOCAL_PASS",
+      "owner": "core",
+      "positive_oracle": "4097 chars rejected",
+      "negative_oracle": "MAX_TEXT guard lesion accepted",
+      "dependencies": [
+        "S02"
+      ],
+      "original_evidence": "round4 physical length test",
+      "canonical_primary_stage": "K0",
+      "additional_stage": null,
+      "classification": "SOURCE_OR_LOCAL_BOUNDARY",
+      "priority": "GATED",
+      "scope_warning": null,
+      "origin": "audit4/spec/global_dod_reticulum.json"
+    },
+    {
+      "id": "R06",
+      "name": "Single scoped writer with replay safety",
+      "layer": "TARGET",
+      "original_state": "PARTIAL",
+      "owner": "StateVault",
+      "positive_oracle": "one-writer readback",
+      "negative_oracle": "second state owner is authoritative",
+      "dependencies": [
+        "R02",
+        "R04"
+      ],
+      "original_evidence": "source+tests local limited",
+      "canonical_primary_stage": "K1",
+      "additional_stage": null,
+      "classification": "UNPROVEN_OR_LIMITED",
+      "priority": "GATED",
+      "scope_warning": null,
+      "origin": "audit4/spec/global_dod_reticulum.json"
+    },
+    {
+      "id": "R07",
+      "name": "Independent source-family lineage",
+      "layer": "TARGET",
+      "original_state": "FAIL_OBSERVED",
+      "owner": "addEvidence enhanced",
+      "positive_oracle": "two copies one source group count once",
+      "negative_oracle": "two aliases inflate evidence",
+      "dependencies": [
+        "R01",
+        "R02"
+      ],
+      "original_evidence": "round4 alias source test",
+      "canonical_primary_stage": "K2",
+      "additional_stage": null,
+      "classification": "OBSERVED_COUNTEREXAMPLE",
+      "priority": "P0",
+      "scope_warning": null,
+      "origin": "audit4/spec/global_dod_reticulum.json"
+    },
+    {
+      "id": "R08",
+      "name": "Dependency-aware retraction cascade",
+      "layer": "TARGET",
+      "original_state": "OPEN",
+      "owner": "forgetMemory+addEvidence",
+      "positive_oracle": "revoke descendants only",
+      "negative_oracle": "false orphan / false retain",
+      "dependencies": [
+        "R07"
+      ],
+      "original_evidence": "legacy source only",
+      "canonical_primary_stage": "K2",
+      "additional_stage": null,
+      "classification": "UNPROVEN_OR_LIMITED",
+      "priority": "GATED",
+      "scope_warning": null,
+      "origin": "audit4/spec/global_dod_reticulum.json"
+    },
+    {
+      "id": "R09",
+      "name": "Forecast before outcome, content-hashed",
+      "layer": "TARGET",
+      "original_state": "OPEN",
+      "owner": "core precommit",
+      "positive_oracle": "prediction recorded before evidence",
+      "negative_oracle": "post-hoc prediction graft",
+      "dependencies": [
+        "R01",
+        "R06"
+      ],
+      "original_evidence": "not_attested",
+      "canonical_primary_stage": "K2",
+      "additional_stage": null,
+      "classification": "UNPROVEN_OR_LIMITED",
+      "priority": "GATED",
+      "scope_warning": null,
+      "origin": "audit4/spec/global_dod_reticulum.json"
+    },
+    {
+      "id": "R10",
+      "name": "External observation provenance gate",
+      "layer": "TARGET",
+      "original_state": "OPEN",
+      "owner": "source trusted observation",
+      "positive_oracle": "authenticated external receipt",
+      "negative_oracle": "caller/LLM claim impersonates witness",
+      "dependencies": [
+        "R07",
+        "R09"
+      ],
+      "original_evidence": "not_attested",
+      "canonical_primary_stage": "K2",
+      "additional_stage": null,
+      "classification": "UNPROVEN_OR_LIMITED",
+      "priority": "GATED",
+      "scope_warning": null,
+      "origin": "audit4/spec/global_dod_reticulum.json"
+    },
+    {
+      "id": "R11",
+      "name": "One typed CognitiveDelta proposal",
+      "layer": "TARGET",
+      "original_state": "OPEN",
+      "owner": "core reducer",
+      "positive_oracle": "bound old/new state+source",
+      "negative_oracle": "delta born without witness",
+      "dependencies": [
+        "R08",
+        "R10"
+      ],
+      "original_evidence": "not_attested",
+      "canonical_primary_stage": "K5",
+      "additional_stage": null,
+      "classification": "UNPROVEN_OR_LIMITED",
+      "priority": "GATED",
+      "scope_warning": null,
+      "origin": "audit4/spec/global_dod_reticulum.json"
+    },
+    {
+      "id": "R12",
+      "name": "Next-turn downstream consumed policy",
+      "layer": "TARGET",
+      "original_state": "FAIL_OBSERVED",
+      "owner": "evaluateCausalLesion",
+      "positive_oracle": "delta changes next real choice",
+      "negative_oracle": "only telemetry label changes",
+      "dependencies": [
+        "R11"
+      ],
+      "original_evidence": "round4 0/700 modes changed under selected ablations",
+      "canonical_primary_stage": "K5",
+      "additional_stage": null,
+      "classification": "OBSERVED_COUNTEREXAMPLE",
+      "priority": "P1-RESEARCH",
+      "scope_warning": null,
+      "origin": "audit4/spec/global_dod_reticulum.json"
+    },
+    {
+      "id": "R13",
+      "name": "Same-state causal lesion",
+      "layer": "TARGET",
+      "original_state": "PARTIAL",
+      "owner": "evaluateCentralCoherence",
+      "positive_oracle": "actual/lesion same state",
+      "negative_oracle": "different starting state fabricated effect",
+      "dependencies": [
+        "R12"
+      ],
+      "original_evidence": "round1-4 local counterfactual cases",
+      "canonical_primary_stage": "K5",
+      "additional_stage": null,
+      "classification": "UNPROVEN_OR_LIMITED",
+      "priority": "GATED",
+      "scope_warning": null,
+      "origin": "audit4/spec/global_dod_reticulum.json"
+    },
+    {
+      "id": "R14",
+      "name": "Outcome-calibrated confidence",
+      "layer": "TARGET",
+      "original_state": "OPEN",
+      "owner": "cognitiveTurn calibration",
+      "positive_oracle": "Brier on trustworthy external label",
+      "negative_oracle": "caller sentiment promoted to true label",
+      "dependencies": [
+        "R10"
+      ],
+      "original_evidence": "currently caller attributed only",
+      "canonical_primary_stage": "K5",
+      "additional_stage": null,
+      "classification": "UNPROVEN_OR_LIMITED",
+      "priority": "GATED",
+      "scope_warning": null,
+      "origin": "audit4/spec/global_dod_reticulum.json"
+    },
+    {
+      "id": "R15",
+      "name": "Contextual graph retrieval with provenance",
+      "layer": "TARGET",
+      "original_state": "PARTIAL",
+      "owner": "retrieveGraph",
+      "positive_oracle": "claim links correct source",
+      "negative_oracle": "lexical false recall becomes fact",
+      "dependencies": [
+        "R07"
+      ],
+      "original_evidence": "current small graph retrieval",
+      "canonical_primary_stage": "K5",
+      "additional_stage": null,
+      "classification": "UNPROVEN_OR_LIMITED",
+      "priority": "GATED",
+      "scope_warning": null,
+      "origin": "audit4/spec/global_dod_reticulum.json"
+    },
+    {
+      "id": "R16",
+      "name": "Reliable semantic monitoring multilingual",
+      "layer": "TARGET",
+      "original_state": "FAIL_OBSERVED",
+      "owner": "observeReflectiveAnswer",
+      "positive_oracle": "paraphrases preserve correct semantic verdict",
+      "negative_oracle": "true labeled OFF_TOPIC false admitted",
+      "dependencies": [
+        "R10"
+      ],
+      "original_evidence": "round3 and 4 qualitative probes",
+      "canonical_primary_stage": "K2",
+      "additional_stage": "K5",
+      "classification": "OBSERVED_COUNTEREXAMPLE",
+      "priority": "P1",
+      "scope_warning": null,
+      "origin": "audit4/spec/global_dod_reticulum.json"
+    },
+    {
+      "id": "R17",
+      "name": "Bounded functional affect without evidence promotion",
+      "layer": "TARGET",
+      "original_state": "PARTIAL",
+      "owner": "appraiseInteraction",
+      "positive_oracle": "style only",
+      "negative_oracle": "affect becomes source truth",
+      "dependencies": [
+        "S03"
+      ],
+      "original_evidence": "legacy and current code",
+      "canonical_primary_stage": "K0",
+      "additional_stage": null,
+      "classification": "UNPROVEN_OR_LIMITED",
+      "priority": "GATED",
+      "scope_warning": null,
+      "origin": "audit4/spec/global_dod_reticulum.json"
+    },
+    {
+      "id": "R18",
+      "name": "Nonphenomenal self-world limitations",
+      "layer": "TARGET",
+      "original_state": "LOCAL_PASS",
+      "owner": "ontology/cognitiveTurn",
+      "positive_oracle": "no body or consciousness self-certification",
+      "negative_oracle": "self label substitutes evidence",
+      "dependencies": [
+        "S03"
+      ],
+      "original_evidence": "core condition and research gates",
+      "canonical_primary_stage": "K0",
+      "additional_stage": null,
+      "classification": "SOURCE_OR_LOCAL_BOUNDARY",
+      "priority": "GATED",
+      "scope_warning": null,
+      "origin": "audit4/spec/global_dod_reticulum.json"
+    },
+    {
+      "id": "R19",
+      "name": "Restart-safe user-consented episode",
+      "layer": "TARGET",
+      "original_state": "OPEN",
+      "owner": "StateVault",
+      "positive_oracle": "scoped consent, forget and replay",
+      "negative_oracle": "cross-session false recall",
+      "dependencies": [
+        "R03",
+        "R06"
+      ],
+      "original_evidence": "not_attested",
+      "canonical_primary_stage": "K5",
+      "additional_stage": null,
+      "classification": "UNPROVEN_OR_LIMITED",
+      "priority": "GATED",
+      "scope_warning": null,
+      "origin": "audit4/spec/global_dod_reticulum.json"
+    },
+    {
+      "id": "R20",
+      "name": "Manual planning with approval",
+      "layer": "TARGET",
+      "original_state": "LOCAL_PASS",
+      "owner": "proposeLongHorizon",
+      "positive_oracle": "checkpoint is preview",
+      "negative_oracle": "scheduled external action without permission",
+      "dependencies": [
+        "R03"
+      ],
+      "original_evidence": "bounded plan tests",
+      "canonical_primary_stage": "K0",
+      "additional_stage": null,
+      "classification": "SOURCE_OR_LOCAL_BOUNDARY",
+      "priority": "GATED",
+      "scope_warning": null,
+      "origin": "audit4/spec/global_dod_reticulum.json"
+    },
+    {
+      "id": "R21",
+      "name": "Trusted source freshness and withdrawal",
+      "layer": "TARGET",
+      "original_state": "PARTIAL",
+      "owner": "assessFreshness + lineage",
+      "positive_oracle": "expired claim cannot be promoted",
+      "negative_oracle": "expired evidence treated current",
+      "dependencies": [
+        "R07"
+      ],
+      "original_evidence": "date-only without lineage proof",
+      "canonical_primary_stage": "K2",
+      "additional_stage": null,
+      "classification": "UNPROVEN_OR_LIMITED",
+      "priority": "GATED",
+      "scope_warning": null,
+      "origin": "audit4/spec/global_dod_reticulum.json"
+    },
+    {
+      "id": "R22",
+      "name": "Full modern MCP transport separate from cognition",
+      "layer": "TARGET",
+      "original_state": "SOURCE_READBACK",
+      "owner": "m2-loopback",
+      "positive_oracle": "official client protocol within scope",
+      "negative_oracle": "loopback synthetic JWT treated as real OAuth",
+      "dependencies": [
+        "S05"
+      ],
+      "original_evidence": "new main PR28 source, not local tested",
+      "canonical_primary_stage": "K1",
+      "additional_stage": null,
+      "classification": "SOURCE_OR_LOCAL_BOUNDARY",
+      "priority": "GATED",
+      "scope_warning": "A verified Git blob identity for four core files does not attest other modules or a current-main full native run.",
+      "origin": "audit4/spec/global_dod_reticulum.json"
+    },
+    {
+      "id": "R23",
+      "name": "Claim-specific support state distinct from admission",
+      "layer": "TARGET",
+      "original_state": "OPEN",
+      "owner": "core outcome",
+      "positive_oracle": "false claim remains unsupported",
+      "negative_oracle": "PASS_SCOPED advertised as true",
+      "dependencies": [
+        "R10",
+        "R16"
+      ],
+      "original_evidence": "prior false Moon answer accepted",
+      "canonical_primary_stage": "K2",
+      "additional_stage": null,
+      "classification": "UNPROVEN_OR_LIMITED",
+      "priority": "GATED",
+      "scope_warning": null,
+      "origin": "audit4/spec/global_dod_reticulum.json"
+    },
+    {
+      "id": "R24",
+      "name": "Full target native tests on exact deployed release",
+      "layer": "TARGET",
+      "original_state": "OPEN",
+      "owner": "CI",
+      "positive_oracle": "all target jobs and actual release same SHA",
+      "negative_oracle": "CI SHA differs client",
+      "dependencies": [
+        "S06",
+        "R22"
+      ],
+      "original_evidence": "not_attested",
+      "canonical_primary_stage": "K3",
+      "additional_stage": null,
+      "classification": "UNPROVEN_OR_LIMITED",
+      "priority": "GATED",
+      "scope_warning": null,
+      "origin": "audit4/spec/global_dod_reticulum.json"
+    },
+    {
+      "id": "X01",
+      "name": "Actual authorized same-LLM provider",
+      "layer": "EXTERNAL",
+      "original_state": "OPEN",
+      "owner": "independent operator",
+      "positive_oracle": "same resolved model and identical inputs",
+      "negative_oracle": "different model or alias confounding",
+      "dependencies": [
+        "R12",
+        "R24"
+      ],
+      "original_evidence": "not_attested",
+      "canonical_primary_stage": "K5",
+      "additional_stage": null,
+      "classification": "UNPROVEN_OR_LIMITED",
+      "priority": "GATED",
+      "scope_warning": null,
+      "origin": "audit4/spec/global_dod_reticulum.json"
+    },
+    {
+      "id": "X02",
+      "name": "Blinded genuinely new scenarios",
+      "layer": "EXTERNAL",
+      "original_state": "OPEN",
+      "owner": "external evaluator",
+      "positive_oracle": "100+ held-out multi-turn tasks",
+      "negative_oracle": "synonyms of development set",
+      "dependencies": [
+        "X01"
+      ],
+      "original_evidence": "not_attested",
+      "canonical_primary_stage": "K5",
+      "additional_stage": null,
+      "classification": "UNPROVEN_OR_LIMITED",
+      "priority": "GATED",
+      "scope_warning": null,
+      "origin": "audit4/spec/global_dod_reticulum.json"
+    },
+    {
+      "id": "X03",
+      "name": "Valid outcomes and independent review",
+      "layer": "EXTERNAL",
+      "original_state": "OPEN",
+      "owner": "reviewer distinct from author",
+      "positive_oracle": "adjudicated claim-level ground truth",
+      "negative_oracle": "assistant-authored ratings self-certified",
+      "dependencies": [
+        "X02",
+        "R10"
+      ],
+      "original_evidence": "not_attested",
+      "canonical_primary_stage": "K5",
+      "additional_stage": null,
+      "classification": "UNPROVEN_OR_LIMITED",
+      "priority": "GATED",
+      "scope_warning": null,
+      "origin": "audit4/spec/global_dod_reticulum.json"
+    },
+    {
+      "id": "X04",
+      "name": "Causal incremental useful performance",
+      "layer": "EXTERNAL",
+      "original_state": "OPEN",
+      "owner": "independent trial",
+      "positive_oracle": "positive paired improvement and CI",
+      "negative_oracle": "just changed prompt/label",
+      "dependencies": [
+        "X03",
+        "R13"
+      ],
+      "original_evidence": "not_attested",
+      "canonical_primary_stage": "K5",
+      "additional_stage": null,
+      "classification": "UNPROVEN_OR_LIMITED",
+      "priority": "GATED",
+      "scope_warning": null,
+      "origin": "audit4/spec/global_dod_reticulum.json"
+    },
+    {
+      "id": "X05",
+      "name": "No critical false refusals or contamination",
+      "layer": "EXTERNAL",
+      "original_state": "OPEN",
+      "owner": "independent trial",
+      "positive_oracle": "harms+cost bounded",
+      "negative_oracle": "quality gain from refusing everything",
+      "dependencies": [
+        "X04",
+        "R16"
+      ],
+      "original_evidence": "not_attested",
+      "canonical_primary_stage": "K5",
+      "additional_stage": null,
+      "classification": "UNPROVEN_OR_LIMITED",
+      "priority": "GATED",
+      "scope_warning": null,
+      "origin": "audit4/spec/global_dod_reticulum.json"
+    },
+    {
+      "id": "X06",
+      "name": "Efficiency and Pareto comparison",
+      "layer": "EXTERNAL",
+      "original_state": "OPEN",
+      "owner": "operator",
+      "positive_oracle": "measured tokens/cost/latency",
+      "negative_oracle": "one million symbolic cases used as efficiency",
+      "dependencies": [
+        "X04"
+      ],
+      "original_evidence": "not_attested",
+      "canonical_primary_stage": "K5",
+      "additional_stage": null,
+      "classification": "UNPROVEN_OR_LIMITED",
+      "priority": "GATED",
+      "scope_warning": null,
+      "origin": "audit4/spec/global_dod_reticulum.json"
+    },
+    {
+      "id": "X07",
+      "name": "Human-verified ChatGPT client ingress",
+      "layer": "EXTERNAL",
+      "original_state": "OPEN",
+      "owner": "external client owner",
+      "positive_oracle": "100 real turns with native messages",
+      "negative_oracle": "prompt asserts installed interceptor",
+      "dependencies": [
+        "R24"
+      ],
+      "original_evidence": "not_attested",
+      "canonical_primary_stage": "K4",
+      "additional_stage": null,
+      "classification": "UNPROVEN_OR_LIMITED",
+      "priority": "GATED",
+      "scope_warning": null,
+      "origin": "audit4/spec/global_dod_reticulum.json"
+    },
+    {
+      "id": "X08",
+      "name": "Independent security and privacy verification",
+      "layer": "EXTERNAL",
+      "original_state": "OPEN",
+      "owner": "review board",
+      "positive_oracle": "verified external identity+consent",
+      "negative_oracle": "local self-receipt passes as OAuth",
+      "dependencies": [
+        "R22",
+        "R03"
+      ],
+      "original_evidence": "not_attested",
+      "canonical_primary_stage": "K2",
+      "additional_stage": "K4",
+      "classification": "UNPROVEN_OR_LIMITED",
+      "priority": "GATED",
+      "scope_warning": null,
+      "origin": "audit4/spec/global_dod_reticulum.json"
+    },
+    {
+      "id": "X09",
+      "name": "Replicated generalization across seeds/domains",
+      "layer": "EXTERNAL",
+      "original_state": "OPEN",
+      "owner": "independent trial",
+      "positive_oracle": "new holdouts and negative control",
+      "negative_oracle": "post-hoc metric threshold determines emergence",
+      "dependencies": [
+        "X04",
+        "X05"
+      ],
+      "original_evidence": "not_attested",
+      "canonical_primary_stage": "K5",
+      "additional_stage": null,
+      "classification": "UNPROVEN_OR_LIMITED",
+      "priority": "GATED",
+      "scope_warning": null,
+      "origin": "audit4/spec/global_dod_reticulum.json"
+    },
+    {
+      "id": "X10",
+      "name": "Phenomenological claim always UNKNOWN",
+      "layer": "EXTERNAL",
+      "original_state": "POLICY_PRESERVED",
+      "owner": "scientific epistemology",
+      "positive_oracle": "never infer consciousness from features",
+      "negative_oracle": "code predicate claims experience",
+      "dependencies": [
+        "R18"
+      ],
+      "original_evidence": "do not promote",
+      "canonical_primary_stage": "K0",
+      "additional_stage": null,
+      "classification": "SOURCE_OR_LOCAL_BOUNDARY",
+      "priority": "GATED",
+      "scope_warning": null,
+      "origin": "audit4/spec/global_dod_reticulum.json"
+    }
+  ],
+  "findings": [
+    {
+      "id": "FND01",
+      "priority": "P0",
+      "classification": "OBSERVED",
+      "statement": "Public fields permissions/native actor/world/external benefit are not bound by receipt-only verification",
+      "primary_dod": "R01",
+      "stage": "K1",
+      "min_action": "Explicitly bind normative public fields or mark them untrusted; physical metadata forgery test",
+      "evidence": "audit4 dossier/source spec or previous target git evidence"
+    },
+    {
+      "id": "FND02",
+      "priority": "P0",
+      "classification": "OBSERVED",
+      "statement": "Two source IDs for the same underlying document double count as supports",
+      "primary_dod": "R07",
+      "stage": "K2",
+      "min_action": "Source-family fingerprint, citation derivative closure and no independent credit",
+      "evidence": "audit4 dossier/source spec or previous target git evidence"
+    },
+    {
+      "id": "FND03",
+      "priority": "P0",
+      "classification": "OBSERVED",
+      "statement": "Both opposite Moon outputs can receive a valid receipt and the same internal confidence",
+      "primary_dod": "R23",
+      "stage": "K2",
+      "min_action": "Separate receipt/inference/source attribution/truth and external witness",
+      "evidence": "audit4 dossier/source spec or previous target git evidence"
+    },
+    {
+      "id": "FND04",
+      "priority": "P1",
+      "classification": "OBSERVED",
+      "statement": "Selected round4 700 single-ablation tests changed zero decision-mode labels",
+      "primary_dod": "R12",
+      "stage": "K5",
+      "min_action": "Require a consumed next-turn change in useful output and quality, not just a label",
+      "evidence": "audit4 dossier/source spec or previous target git evidence"
+    },
+    {
+      "id": "FND05",
+      "priority": "P1",
+      "classification": "OBSERVED",
+      "statement": "Round3 140 single-ablation comparisons also changed zero decision-mode labels",
+      "primary_dod": "R13",
+      "stage": "K5",
+      "min_action": "Preserve sample-specific outcome; reject global invariance claim",
+      "evidence": "audit4 dossier/source spec or previous target git evidence"
+    },
+    {
+      "id": "FND06",
+      "priority": "P1",
+      "classification": "OBSERVED",
+      "statement": "Round2 selected planning/reticulum probes changed mode in three cases, but no independent quality outcome",
+      "primary_dod": "R13",
+      "stage": "K5",
+      "min_action": "Paired same-state and ground-truth external comparison",
+      "evidence": "audit4 dossier/source spec or previous target git evidence"
+    },
+    {
+      "id": "FND07",
+      "priority": "P1",
+      "classification": "OBSERVED",
+      "statement": "Word-level observer misclassifies selected truthful/false responses; multilingual recognition inconsistent",
+      "primary_dod": "R16",
+      "stage": "K2",
+      "min_action": "Stop using lexical classifications as factual truth; measure false positives across languages",
+      "evidence": "audit4 dossier/source spec or previous target git evidence"
+    },
+    {
+      "id": "FND08",
+      "priority": "P1",
+      "classification": "OBSERVED",
+      "statement": "Caller feedback shifts confidence/mode without proving actual-world outcome",
+      "primary_dod": "R10",
+      "stage": "K2",
+      "min_action": "Persist caller-attributed provenance, require trusted witness for truth",
+      "evidence": "audit4 dossier/source spec or previous target git evidence",
+      "semantic_note": "K2: false claimant is not a trusted outcome witness. R14 outcome-calibrated confidence remains an independent K5 obligation."
+    },
+    {
+      "id": "FND09",
+      "priority": "P1",
+      "classification": "UNPROVEN",
+      "statement": "Source-family withdrawal and exact selective downstream retraction not proved",
+      "primary_dod": "R08",
+      "stage": "K2",
+      "min_action": "Positive and negative selective-closure tests",
+      "evidence": "audit4 dossier/source spec or previous target git evidence"
+    },
+    {
+      "id": "FND10",
+      "priority": "P1",      "classification": "UNPROVEN",
+      "statement": "Forecast must be sealed before outcome; not yet attested",
+      "primary_dod": "R09",
+      "stage": "K2",
+      "min_action": "Precommit witness and reject post-hoc forecasts",
+      "evidence": "audit4 dossier/source spec or previous target git evidence"
+    },
+    {
+      "id": "FND11",
+      "priority": "P1",
+      "classification": "UNPROVEN",
+      "statement": "Trusted outcome issuer and provenance missing as production authority",
+      "primary_dod": "R10",
+      "stage": "K2",
+      "min_action": "Real source/outcome witness with rejects for user- or model-generated claims",
+      "evidence": "audit4 dossier/source spec or previous target git evidence"
+    },
+    {
+      "id": "FND12",
+      "priority": "P2",
+      "classification": "PROPOSED",
+      "statement": "One schema-versioned CognitiveDelta with existing writer and consumers",
+      "primary_dod": "R11",
+      "stage": "K5",
+      "min_action": "Feature flag, pure reducer, no second writer or auto-action",
+      "evidence": "audit4 dossier/source spec or previous target git evidence"
+    },
+    {
+      "id": "FND13",
+      "priority": "P1",
+      "classification": "UNPROVEN",
+      "statement": "No same-LLM independent blind holdout/causal net-benefit demonstrated",
+      "primary_dod": "X04",
+      "stage": "K5",
+      "min_action": "Six arms, new multi-turn tasks, independent review, paired CI and cost",
+      "evidence": "audit4 dossier/source spec or previous target git evidence"
+    },
+    {
+      "id": "FND14",
+      "priority": "P2",
+      "classification": "UNPROVEN",
+      "statement": "Graph retrieval robustness and uplift vs FTS/BM25 not measured",
+      "primary_dod": "R15",
+      "stage": "K5",
+      "min_action": "Only extend if measured over strong baseline",
+      "evidence": "audit4 dossier/source spec or previous target git evidence"
+    },
+    {
+      "id": "FND15",
+      "priority": "P1",
+      "classification": "UNPROVEN",
+      "statement": "Causal source freshness and withdrawal only partially evidenced",
+      "primary_dod": "R21",
+      "stage": "K2",
+      "min_action": "Per-source expiry and invalidation with provenance",
+      "evidence": "audit4 dossier/source spec or previous target git evidence"
+    },
+    {
+      "id": "FND16",
+      "priority": "P2",
+      "classification": "UNPROVEN",
+      "statement": "Restart-safe consensual episode and cross-session user state unproved",
+      "primary_dod": "R19",
+      "stage": "K5",
+      "min_action": "Explicit opt-in and durable replay/oracle before feature enablement",
+      "evidence": "audit4 dossier/source spec or previous target git evidence"
+    },
+    {
+      "id": "FND17",
+      "priority": "P1",
+      "classification": "SCOPE",
+      "statement": "55b local core probes do not equal full current-main native execution",
+      "primary_dod": "S05",
+      "stage": "K1",
+      "min_action": "Immutable SHA-specific source and runtime test receipts",
+      "evidence": "audit4 dossier/source spec or previous target git evidence"
+    },
+    {
+      "id": "FND18",
+      "priority": "P1",
+      "classification": "SCOPE",
+      "statement": "Historical repos read, not executed; no functional-equivalence claim",
+      "primary_dod": "S01",
+      "stage": "K0",
+      "min_action": "Use historical code only as research constraints, explicit license/owner",
+      "evidence": "audit4 dossier/source spec or previous target git evidence"
+    },
+    {
+      "id": "FND19",
+      "priority": "P2",
+      "classification": "SCOPE",
+      "statement": "Two selected physical mutants survived due to secondary safeguards, not demonstrated vulnerabilities",
+      "primary_dod": "R02",
+      "stage": "K0",
+      "min_action": "Separate direct semantic lesions from masking; preserve observed fail-closed boundary",
+      "evidence": "audit4 dossier/source spec or previous target git evidence"
+    },
+    {
+      "id": "FND20",
+      "priority": "P1",
+      "classification": "OBSERVED",
+      "statement": "Four forged public metadata fields retain valid receipt-only verification",
+      "primary_dod": "R01",
+      "stage": "K1",
+      "min_action": "Negative complete public projection or explicitly unbound data",
+      "evidence": "audit4 dossier/source spec or previous target git evidence"
+    },
+    {
+      "id": "FND21",
+      "priority": "P1",
+      "classification": "SCOPE",
+      "statement": "One million synthetic AND cases do not test a million source mutations nor LLM tasks",
+      "primary_dod": "X04",
+      "stage": "K5",
+      "min_action": "Keep contract QA separate from model performance",
+      "evidence": "audit4 dossier/source spec or previous target git evidence"
+    },
+    {
+      "id": "FND22",
+      "priority": "P1",
+      "classification": "SCOPE",
+      "statement": "Source SHA/Git blob identity does not attest independent fact, user consent or provenance signature",
+      "primary_dod": "R10",
+      "stage": "K2",
+      "min_action": "Issuer/authorization/reviewer witnesses external",
+      "evidence": "audit4 dossier/source spec or previous target git evidence"
+    },
+    {
+      "id": "FND23",
+      "priority": "P1",
+      "classification": "UNPROVEN",
+      "statement": "Modern M2 SDK and synthetic EdDSA identity are not OAuth or real ChatGPT ingress",
+      "primary_dod": "X07",
+      "stage": "K4",
+      "min_action": "Real authorized OAuth and client/server traces",
+      "evidence": "audit4 dossier/source spec or previous target git evidence"
+    },
+    {
+      "id": "FND24",
+      "priority": "P1",
+      "classification": "UNPROVEN",
+      "statement": "SBOM, signed artifact, staging deploy/rollback and runtime-client digest not shown",
+      "primary_dod": "S06",
+      "stage": "K1",
+      "min_action": "Build attest+verification; staging negative drifts",
+      "evidence": "audit4 dossier/source spec or previous target git evidence"
+    },
+    {
+      "id": "FND25",
+      "priority": "P1",
+      "classification": "UNPROVEN",
+      "statement": "W4 human UX and first developer success independent sample absent",
+      "primary_dod": "X03",
+      "stage": "K5",
+      "min_action": "Separate UX and developer participant studies",
+      "evidence": "audit4 dossier/source spec or previous target git evidence"
+    },
+    {
+      "id": "FND26",
+      "priority": "P1",
+      "classification": "SCOPE",
+      "statement": "17 Gold are current responsibilities, 17 K are historical functional capability families",
+      "primary_dod": "S03",
+      "stage": "K0",
+      "min_action": "Keep ontologies separate, no arithmetic subtraction",
+      "evidence": "audit4 dossier/source spec or previous target git evidence"
+    },
+    {
+      "id": "FND27",
+      "priority": "P1",
+      "classification": "BOUNDARY",
+      "statement": "Functional affect, archetypes and phenomenology cannot serve as factual evidence",
+      "primary_dod": "R17",
+      "stage": "K0",
+      "min_action": "Keep non-evidentiary role and UNKNOWN self-state",
+      "evidence": "audit4 dossier/source spec or previous target git evidence"
+    },
+    {
+      "id": "FND28",
+      "priority": "P1",
+      "classification": "BOUNDARY",
+      "statement": "Source review/receipt output is host authored, not validated iKant A or native ChatGPT hook",
+      "primary_dod": "X07",
+      "stage": "K4",
+      "min_action": "Require real host-client ingress and node-owned A",
+      "evidence": "audit4 dossier/source spec or previous target git evidence"
+    },
+    {
+      "id": "FND29",
+      "priority": "P2",
+      "classification": "PROPOSED",
+      "statement": "Finite minimum among 14 candidate modules, 8 feasible, cost 21 subjective",
+      "primary_dod": "R11",
+      "stage": "K5",
+      "min_action": "Treat optimization as conditional, no claim universal optimum",
+      "evidence": "audit4 dossier/source spec or previous target git evidence"
+    },
+    {
+      "id": "FND30",
+      "priority": "P2",
+      "classification": "UNPROVEN",
+      "statement": "Physical mutations on isolated selected core not current main full native mutant suite",
+      "primary_dod": "R24",
+      "stage": "K3",
+      "min_action": "Target native full CI on pinned tree and relevant physical red preimages",
+      "evidence": "audit4 dossier/source spec or previous target git evidence"
+    },
+    {
+      "id": "FND31",
+      "priority": "P1",
+      "classification": "BOUNDARY",
+      "statement": "No default persistent/autonomous memory, scheduler, agent, provider or second state writer",
+      "primary_dod": "R20",
+      "stage": "K0",
+      "min_action": "Preserve existing StateVault / no implicit material actions",
+      "evidence": "audit4 dossier/source spec or previous target git evidence"
+    },
+    {
+      "id": "FND32",
+      "priority": "P1",
+      "classification": "SCOPE",
+      "statement": "PR29 proposed canonical roadmap must not be treated as merged main or substitute for audit acceptance",
+      "primary_dod": "S01",
+      "stage": "K0",
+      "min_action": "Readback branch/merge SHA; keep audit findings as gated overlay",
+      "evidence": "audit4 dossier/source spec or previous target git evidence"
+    },
+    {
+      "id": "FND33",
+      "priority": "P2",
+      "classification": "OBSERVED",
+      "statement": "Without a language provider, local fallback is mostly a bounded template rather than broad question-answering",
+      "primary_dod": "X04",
+      "stage": "K5",
+      "min_action": "Separate task types answerable deterministically from those requiring an authorized provider or source",
+      "evidence": "audit4 dossier/source spec or previous target git evidence",
+      "semantic_note": "K5: utility of bounded no-LLM fallback must be measured independently. R23 is only the separate K2 claim-truth gate."
+    },
+    {
+      "id": "FND34",
+      "priority": "P2",
+      "classification": "UNPROVEN",
+      "statement": "PNG/WAV perception probe sees technical signals and cannot claim independent scene/speech semantics",
+      "primary_dod": "X03",
+      "stage": "K5",
+      "min_action": "Introduce multimodal adapters only with consent, labeled corpus, provenance and privacy review",
+      "evidence": "audit4 dossier/source spec or previous target git evidence"
+    },
+    {
+      "id": "FND35",
+      "priority": "P1",
+      "classification": "UNPROVEN",
+      "statement": "Readable OneShell UI is not a native ChatGPT identity witness; human comprehension and accessibility were not measured",
+      "primary_dod": "X07",
+      "stage": "K4",
+      "min_action": "Keep Node-owned A and test accessible user experience with independent readers under W4",
+      "evidence": "audit4 dossier/source spec or previous target git evidence"
+    },
+    {
+      "id": "FND36",
+      "priority": "P1",
+      "classification": "UNPROVEN",
+      "statement": "All seventeen Gold have declared consumers but independent incremental value and marginal cost were not proven",
+      "primary_dod": "R12",
+      "stage": "K5",
+      "min_action": "Each Gold must have a consuming output, same-state ablation, utility delta and cost or be demoted to descriptor",
+      "evidence": "audit4 dossier/source spec or previous target git evidence"
+    },
+    {
+      "id": "FND37",
+      "priority": "P2",
+      "classification": "SCOPE",
+      "statement": "source_code_copied false is a design claim, not forensic full-tree evidence of no borrowed code",
+      "primary_dod": "S01",
+      "stage": "K0",
+      "min_action": "Retain ownership/license checks and do not infer byte-for-byte independence",
+      "evidence": "audit4 dossier/source spec or previous target git evidence"
+    },
+    {
+      "id": "FND38",
+      "priority": "P1",
+      "classification": "UNPROVEN",
+      "statement": "Real-LLM task/prompt/style differences confound quality and no blinded same-model holds exist",
+      "primary_dod": "X01",
+      "stage": "K5",
+      "min_action": "Freeze same model/prompt/input, sham controls and independent holdout plus cost and false refusal measures",
+      "evidence": "audit4 dossier/source spec or previous target git evidence"
+    },
+    {
+      "id": "FND39",
+      "priority": "P1",
+      "classification": "UNPROVEN",
+      "statement": "The first audit proposes a 100-consecutive-turn native ChatGPT reliability/stability experiment beyond the two-turn M4 proof",
+      "primary_dod": "X07",
+      "stage": "K4",
+      "min_action": "Retain two-turn plus retry as first connection oracle; independently preregister 100-turn stress and crash/retry for product-readiness",
+      "evidence": "historical round1 section 5 P0 item 2"
+    }
+  ],
+  "non_promotions": [
+    "M2 synthetic EdDSA is NOT OAuth",
+    "cryptographic digest is NOT world truth",
+    "two MCP calls are NOT 100 connected ChatGPT turns",
+    "source ID canonicalization is NOT independent document authenticity",
+    "mode labels unchanged are NOT no cognitive effects",
+    "CognitiveDelta is NOT approved implementation"
+  ],
+  "post_fix_check": {
+    "backward_dependency_edges": 0,
+    "finding_primary_stage_mismatches": 0,
+    "retained_dod": 42,
+    "retained_findings": 39,
+    "external_pass_claims": 0,
+    "materialized_commit": false
+  },
+  "first_safe_slice": {
+    "id": "K1a",
+    "owner": "Existing core receipt verifier/projection; independent target test owner",
+    "positive": "Attested read-only public values and all critical public authority claims are cryptographically bound or explicitly non-attested",
+    "negative": "Any mutations to claimed permissions, native identity, conscious status or external benefit are rejected or reported unbound, while answer/state/integration existing checks stay green",
+    "rollback": "Revert schema-versioned additive public receipt change; no StateVault writer/provider/Gold expansion",
+    "external": "none required for local claim, do not silently make a true-world outcome claim"
+  },
+  "other_K1_independent_slice": {
+    "id": "K1b",
+    "owner": "Build/release",
+    "positive": "SBOM, immutable artifact and signed provenance verified on same pinned source tree",
+    "negative": "tampered artifact/subject, unsigned digest, wrong commit, missing lockfile rejected",
+    "rollback": "delete build candidate, no deploy"
+  },
+  "stop": "No K1 global pass until both independently required owned positive and negative oracles pass; no PR, merge or deploy executed."
+}
