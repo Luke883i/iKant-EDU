@@ -92,5 +92,5 @@ test('K21 09 StateVault single-writer transaction and failed mutation roll back 
  const out=await vault.transact('student','lesson',s=>core.retractSourceFamily(s,{sourceFingerprint:f1},'student','lesson'),{eventType:'REVOKE_SOURCE_FAMILY'});
  assert.equal(out.status,'SOURCE_FAMILY_REVOKED');
  assert.ok(vault.load('student','lesson').revokedSourceFingerprints.includes(f1));
- assert.equal(vault.load('other','lesson').revokedSourceFingerprints.length,0);
+ assert.equal((vault.load('other','lesson').revokedSourceFingerprints??[]).length,0);
 });

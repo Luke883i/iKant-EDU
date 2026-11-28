@@ -69,7 +69,7 @@ function finiteDate(v) { const n=Date.parse(v); if (!Number.isFinite(n)) throw n
 function scopeKey(principal, session) { return `${ensureId(principal,'principal')}:${ensureId(session,'session')}`; }
 export function initialState(principal='local', session='default') {
   const scope = scopeKey(principal,session);
-  return { schema:'ikant-edu-state/1', scope, seq:0, turns:0, recent:[], requestKeys:[], episodes:[], claims:{}, tasks:[], revokedSourceFingerprints:[],
+  return { schema:'ikant-edu-state/1', scope, seq:0, turns:0, recent:[], requestKeys:[], episodes:[], claims:{}, tasks:[],
     psyche:{valence:0,arousal:0.2,affiliation:0.25,boundary_pressure:0},
     self:{body:'NO_BODY',phenomenology:'UNKNOWN',last_intent:'NONE',uncertainty:1,workspace:[],prediction_error:0},
     calibration:{total:0,brier_sum:0}, procedural:initialProcedural(), last:null };
