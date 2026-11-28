@@ -37,6 +37,7 @@ test('K22 03: later contradictory local fixture records discrepancy but cannot r
  const a=seal(seeded()),sealed=structuredClone(a.forecast);
  const r=observe(a.state);
  assert.equal(r.status,'DISAGREES_AS_REPORTED');
+ assert.equal(r.outcome.schema,'ikant-edu-forecast-outcome/1');
  assert.equal(r.outcome.evidence_class,'CALLER_FIXTURE_NOT_WORLD_VERIFIED');
  assert.equal(r.outcome.external_truth,false);
  assert.equal(r.forecast.commitSha256,sealed.commitSha256);

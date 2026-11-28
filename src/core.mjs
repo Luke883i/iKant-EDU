@@ -84,7 +84,7 @@ function forecastBase(f){
   resolveAfter:f.resolveAfter,commitSeq:f.commitSeq};
 }
 function forecastOutcomeBase(f,o){
- return {forecastSha256:f.commitSha256,observed:o.observed,observedAt:o.observedAt,
+ return {schema:'ikant-edu-forecast-outcome/1',forecastSha256:f.commitSha256,observed:o.observed,observedAt:o.observedAt,
   receivedAt:o.receivedAt,sourceId:o.sourceId,sourceFingerprint:o.sourceFingerprint,
   sourceType:o.sourceType,recordSeq:o.recordSeq,
   evidence_class:'CALLER_FIXTURE_NOT_WORLD_VERIFIED',external_truth:false};
@@ -112,9 +112,9 @@ function validateForecastLedger(state){
   if(f.outcome===null){if(f.status!=='PENDING')throw new TypeError('forecast state invalid');continue;}
   const o=f.outcome;
   if(!o||typeof o!=='object'||Array.isArray(o)||
-   Object.keys(o).sort().join('|')!=='evidence_class|external_truth|forecastSha256|observed|observedAt|receiptSha256|receivedAt|recordSeq|sourceFingerprint|sourceId|sourceType')
+   Object.keys(o).sort().join('|')!=='evidence_class|external_truth|forecastSha256|observed|observedAt|receiptSha256|receivedAt|recordSeq|schema|sourceFingerprint|sourceId|sourceType')
    throw new TypeError('forecast outcome malformed');
-  if(f.status!=='RECONCILED'||!['YES','NO'].includes(o.observed)||
+  if(f.status!=='RECONCILED'||o.schema!=='ikant-edu-forecast-outcome/1'||!['YES','NO'].includes(o.observed)||
    o.evidence_class!=='CALLER_FIXTURE_NOT_WORLD_VERIFIED'||o.external_truth!==false||
    o.forecastSha256!==f.commitSha256||!SOURCE_FINGERPRINT.test(o.sourceFingerprint)||
    ensureId(o.sourceId,'outcome source')!==o.sourceId||
@@ -375,7 +375,7 @@ export function reconcileClaimOutcome(state,{forecastId,claimId,observed,observe
   recordSeq:next.seq+1,evidence_class:'CALLER_FIXTURE_NOT_WORLD_VERIFIED',external_truth:false};
  // Outcome digest covers the complete canonical admitted outcome projection, not
  // the caller's claim of external success. It is a local self-receipt, not a signature.
- const o={...basis};delete o.schema;
+ const o={...basis};
  o.receiptSha256=sha(stable(forecastOutcomeBase(f,o)));
  f.outcome=o;f.status='RECONCILED';next.seq++;
  validateState(next,principal,session);

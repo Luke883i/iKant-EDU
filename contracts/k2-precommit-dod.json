@@ -72,7 +72,8 @@
       "id": "K22.I4",
       "owner": "Native target runner and independently specified physical lesions",
       "requires": [
-        "K22.L7"
+        "K22.L7",
+        "K22.L3"
       ],
       "positive": "Every named source lesion is killed by a separately green test oracle at identical HEAD",
       "negative": "An anchor, baseline or mutant is invalid, timed out, or survives"
