@@ -45,7 +45,7 @@
         "K23.L1",
         "K23.L2"
       ],
-      "positive": "Same old state and sealed forecast yield same versioned content-and-source-bound proposed delta",
+      "positive": "Same old state and sealed forecast yield same versioned content-and-source-bound proposed delta; active revision visible via the read-only working view",
       "negative": "A text label or an unsourced idea masquerades as a semantic state revision"
     },
     {
@@ -98,7 +98,7 @@
     },
     {
       "id": "K23.L2",
-      "owner": "src/core.mjs#deriveCognitiveDelta and original forecast receipt",
+      "owner": "src/core.mjs#deriveCognitiveDelta and cognitiveRevisionView existing read-only projection",
       "oracle": "K23 02",
       "negative": "Unsealed, rewritten or source-free proposed state fabricated from text"
     },

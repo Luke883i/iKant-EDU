@@ -54,3 +54,7 @@ Una firma hash locale non attesta un ente terzo o un risultato reale. Le date re
 ### Controesempio aggiunto: revoca della fonte del risultato
 
 L'esito K2.2 non è necessariamente registrato come arco di supporto nella claim: revocarne la sola fonte non deve cancellare le conferme originarie, ma deve comunque ritirare la revisione che dipendeva da quell'esito. Il test RED K23 17 materializza questo scenario, il core lo corregge e il quattordicesimo mutante fisico disabilita la correzione per dimostrare che il test la intercetta.
+
+### Vista consultabile della revisione
+
+Il core rende disponibile `cognitiveRevisionView` in sola lettura: restituisce UNREVIEWED prima di K2.3, la rappresentazione prudente dopo l'applicazione, e nuovamente UNREVIEWED dopo la compensazione. Il test K23 18 verifica queste tre condizioni e confronta claim e calibrazione invariati; un quindicesimo mutante fisico forza la vista a UNREVIEWED e deve essere eliminato. Questo **non** collega ancora la rappresentazione alla politica di scelta, riservata a K2.4.

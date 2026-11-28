@@ -494,6 +494,17 @@ export function applyCognitiveDelta(state,{delta},principal='local',session='def
   world_truth:'NOT_ATTESTED',next_turn_policy:'UNCHANGED_K2_4',
   writer:'EXISTING_STATEVAULT_ONLY'};
 }
+// Inspect the effective working hypothesis independently of the audit ledger.
+// K2.4 has not connected this view to actual next-turn choice.
+export function cognitiveRevisionView(state,{claimId},principal='local',session='default'){
+ validateState(state,principal,session);
+ ensureId(claimId,'cognitive view claim');
+ const current=(state.cognitiveDeltas??[]).find(d=>d.claimId===claimId&&d.status==='APPLIED');
+ return {schema:'ikant-edu-cognitive-revision-view/1',scope:state.scope,claimId,
+  working_status:current?.next??'UNREVIEWED',deltaSha256:current?.deltaSha256??null,
+  external_truth:'NOT_ATTESTED',decision_effect:'NOT_CONNECTED_K2_4'};
+}
+
 // A compensating state event restores the prior active view without deleting
 // history, decreasing the audit sequence, or erasing physical backups.
 export function revertCognitiveDelta(state,{deltaId},principal='local',session='default'){
