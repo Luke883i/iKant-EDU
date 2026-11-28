@@ -1,0 +1,86 @@
+{
+  "schema": "ikant-m2-minimal-linear/1",
+  "base_head": "55b59692af1bbe080b05e090c76e4b2e9a86627f",
+  "contract": "contracts/m2-security-protocol.json",
+  "slices": [
+    {
+      "id": "L0",
+      "depends_on": [],
+      "name": "Pin genuine M1-merged base and standard version",
+      "leaf_ids": [
+        "S01",
+        "S02"
+      ],
+      "owner": "GitHub/CORA",
+      "positive": "Read Git tree and no legacy regression",
+      "negative": "Reject wrong SHA",
+      "rollback": "No changes"
+    },
+    {
+      "id": "L1",
+      "depends_on": [
+        "L0"
+      ],
+      "name": "Pinned individual identity",
+      "leaf_ids": [
+        "I01",
+        "I02",
+        "I03"
+      ],
+      "owner": "Security adapter",
+      "positive": "Signature and per-subject binding",
+      "negative": "Wrong issuer/audience/expiry denied",
+      "rollback": "Revert identity file"
+    },
+    {
+      "id": "L2",
+      "depends_on": [
+        "L1"
+      ],
+      "name": "Stateless protocol and minimal capability",
+      "leaf_ids": [
+        "P01",
+        "P02",
+        "P03",
+        "T01",
+        "T02"
+      ],
+      "owner": "MCP adapter",
+      "positive": "One text-only tool over loopback with discovery",
+      "negative": "Header spoof, origin mismatch, elevated tool refused",
+      "rollback": "Revert opt-in adapter; legacy unchanged"
+    },
+    {
+      "id": "L3",
+      "depends_on": [
+        "L2"
+      ],
+      "name": "Behavioral and physical falsification",
+      "leaf_ids": [
+        "N01",
+        "N02"
+      ],
+      "owner": "Target native CI",
+      "positive": "Green tests, red physical lesions",
+      "negative": "Survivor blocks",
+      "rollback": "Revert tests and CI"
+    },
+    {
+      "id": "L4",
+      "depends_on": [
+        "L3"
+      ],
+      "name": "Independent interoperability and human ownership",
+      "leaf_ids": [
+        "X01",
+        "X02",
+        "X03"
+      ],
+      "owner": "External protocol/security/client reviewers",
+      "positive": "Official SDK + real issuer + deployed user witness",
+      "negative": "No local proxy substitutes for external acceptance",
+      "rollback": "No deployment authority"
+    }
+  ],
+  "stop_rule": "M2_LOCAL can pass with pinned CI; M2_GLOBAL remains blocked until all X leaves externally proven."
+}

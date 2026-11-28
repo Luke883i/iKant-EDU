@@ -1,0 +1,265 @@
+{
+  "schema": "ikant-m2-security-protocol-reticulum/1",
+  "target": "Luke883i/iKant-EDU",
+  "base_head": "55b59692af1bbe080b05e090c76e4b2e9a86627f",
+  "base_tree": "63c1263b0ff6acd65aaa3cb7f9046dd320cd6549",
+  "abstract_dod": "A separately authorized individual can discover and use only the minimum required MCP capability through a spec-accurate protocol boundary; invalid origins, headers, versions, credentials, principals, capabilities and unsafe turns are rejected before any effect, without upgrading source or local demonstrations into external authorization.",
+  "engineering_dod": "M2_LOCAL = PROVENANCE AND PROTOCOL AND IDENTITY AND MINIMALITY AND ADVERSARIAL_ORACLES. All AND leaves vote in target-native CI on one immutable Git commit. No new writer, network bind, or client privilege is implied.",
+  "global_dod": "M2_GLOBAL = M2_LOCAL AND OFFICIAL_CLIENT AND AUTHORITY_EXTERNAL. Local generated key fixtures do not attest a real authorization server, token issuer, ChatGPT client or production tenant.",
+  "scope": {
+    "implemented": "Opt-in 2026-07-28 stateless JSON-RPC Streamable HTTP loopback candidate; only an ephemeral text ikant_turn; independent per-subject identity binding via pinned EdDSA access token verifier for local proof. Legacy 2025-06-18 transport unchanged.",
+    "intentionally_not_claimed": [
+      "Full official SDK interoperability",
+      "OAuth 2.1 authorization code and consent flow",
+      "RFC9728 live PRM and public issuer binding",
+      "JWK key rotation/revocation",
+      "Internet bind/TLS proxy",
+      "ChatGPT workspace installation",
+      "SSE subscriptions",
+      "Remote persistent memory",
+      "All 11 tools remotely available",
+      "M3 SBOM/build",
+      "M4 connection"
+    ],
+    "original_tools": 11,
+    "exposed_tools": 1,
+    "exposed_tool": "ikant_turn",
+    "mcp_protocol_version": "2026-07-28",
+    "max_body_bytes": 16384,
+    "ephemeral_only": true
+  },
+  "metrics": {
+    "minimal_tools": 1,
+    "legacy_local_tools": 11,
+    "correct_version_discovery": "100% of test cases",
+    "header_body_mismatch_admission": 0,
+    "unauthenticated_tool_calls": 0,
+    "cross_subject_replay_writes": 0,
+    "forged_signature_acceptance": 0,
+    "expired_token_acceptance": 0,
+    "foreign_audience_acceptance": 0,
+    "origin_bypass": 0,
+    "public_bind_attempt_successes": 0,
+    "physical_mutant_survivors": 0,
+    "ci_exit": 0
+  },
+  "root": "M2_GLOBAL",
+  "gates": {
+    "M2_GLOBAL": [
+      "M2_LOCAL",
+      "EXTERNAL"
+    ],
+    "M2_LOCAL": [
+      "PROVENANCE",
+      "PROTOCOL",
+      "IDENTITY",
+      "MINIMALITY",
+      "ADVERSARIAL_ORACLES"
+    ],
+    "PROVENANCE": [
+      "S01",
+      "S02"
+    ],
+    "PROTOCOL": [
+      "P01",
+      "P02",
+      "P03"
+    ],
+    "IDENTITY": [
+      "I01",
+      "I02",
+      "I03"
+    ],
+    "MINIMALITY": [
+      "T01",
+      "T02"
+    ],
+    "ADVERSARIAL_ORACLES": [
+      "N01",
+      "N02"
+    ],
+    "EXTERNAL": [
+      "X01",
+      "X02",
+      "X03"
+    ]
+  },
+  "leaves": [
+    {
+      "id": "S01",
+      "kind": "SOURCE",
+      "owner": "GitHub commit/tree",
+      "positive": "Pinned real checkout, one SHA, inherited M1 test suite",
+      "negative": "Changed BASE or ZIP-only claim",
+      "depends_on": [],
+      "status": "REQUIRES_NEW_HEAD_CI"
+    },
+    {
+      "id": "S02",
+      "kind": "SOURCE",
+      "owner": "src/server.mjs / src/store.mjs",
+      "positive": "No mutation to existing 2025 protocol, eleven catalog tools or StateVault writer",
+      "negative": "Legacy route regression",
+      "depends_on": [
+        "S01"
+      ],
+      "status": "REQUIRES_NEW_HEAD_CI"
+    },
+    {
+      "id": "P01",
+      "kind": "TARGET_RUNTIME",
+      "owner": "src/m2-loopback.mjs",
+      "positive": "server/discover and tools/list on 2026-07-28 with resultType and serverInfo",
+      "negative": "Legacy initialize advertised as supported, false version or missing client _meta",
+      "depends_on": [
+        "S01"
+      ],
+      "status": "REQUIRES_NEW_HEAD_CI"
+    },
+    {
+      "id": "P02",
+      "kind": "TARGET_RUNTIME",
+      "owner": "src/m2-loopback.mjs",
+      "positive": "POST header/body version/method/name matching and JSON-only response",
+      "negative": "Header/body mismatch or missing mirrored headers accepted",
+      "depends_on": [
+        "P01"
+      ],
+      "status": "REQUIRES_NEW_HEAD_CI"
+    },
+    {
+      "id": "P03",
+      "kind": "TARGET_RUNTIME",
+      "owner": "src/m2-loopback.mjs",
+      "positive": "Origin/Host deny, bounded request body, no GET/SSE subscriptions",
+      "negative": "Foreign Origin, host header spoof or oversized payload accepted",
+      "depends_on": [
+        "P01"
+      ],
+      "status": "REQUIRES_NEW_HEAD_CI"
+    },
+    {
+      "id": "I01",
+      "kind": "TARGET_RUNTIME",
+      "owner": "src/m2-identity.mjs",
+      "positive": "Pinned EdDSA signature, issuer, audience, exp, nbf and scope validation",
+      "negative": "Unsigned/forged/expired/audience-confused token accepted",
+      "depends_on": [
+        "S01"
+      ],
+      "status": "REQUIRES_NEW_HEAD_CI"
+    },
+    {
+      "id": "I02",
+      "kind": "TARGET_RUNTIME",
+      "owner": "src/m2-loopback.mjs",
+      "positive": "Verified issuer/sub -> deterministic private principal, never from JSON arguments",
+      "negative": "Two principals share state or raw principal argument accepted",
+      "depends_on": [
+        "I01"
+      ],
+      "status": "REQUIRES_NEW_HEAD_CI"
+    },
+    {
+      "id": "I03",
+      "kind": "TARGET_RUNTIME",
+      "owner": "src/m2-loopback.mjs",
+      "positive": "Missing bearer denies, token never logged or returned; no auth bypass on discovery",
+      "negative": "Anonymous discovery or tool call receives private capability",
+      "depends_on": [
+        "I01"
+      ],
+      "status": "REQUIRES_NEW_HEAD_CI"
+    },
+    {
+      "id": "T01",
+      "kind": "TARGET_RUNTIME",
+      "owner": "src/m2-loopback.mjs",
+      "positive": "Exactly one exposed minimal text tool; three allowed caller fields; no private resource",
+      "negative": "Non-allow-listed tool or memory/media/feedback flag admitted",
+      "depends_on": [
+        "P01",
+        "I02"
+      ],
+      "status": "REQUIRES_NEW_HEAD_CI"
+    },
+    {
+      "id": "T02",
+      "kind": "TARGET_RUNTIME",
+      "owner": "src/m2-loopback.mjs",
+      "positive": "Same M1 core answer, replay with zero second answer/writes",
+      "negative": "Duplicate key or hostile answer unexpectedly commits",
+      "depends_on": [
+        "T01"
+      ],
+      "status": "REQUIRES_NEW_HEAD_CI"
+    },
+    {
+      "id": "N01",
+      "kind": "TARGET_RUNTIME",
+      "owner": "test/m2-loopback.test.mjs",
+      "positive": "Positive and negative real loopback requests on target native Node",
+      "negative": "Test fixture alone mistaken for actual external authorization",
+      "depends_on": [
+        "P02",
+        "P03",
+        "I03",
+        "T02"
+      ],
+      "status": "REQUIRES_NEW_HEAD_CI"
+    },
+    {
+      "id": "N02",
+      "kind": "TARGET_RUNTIME",
+      "owner": "scripts/m2-mutants.mjs + CI",
+      "positive": "Physical lesions have green preimages and red named tests; retained old CI votes",
+      "negative": "Skipped, survived or syntactically invalid mutation counted as killed",
+      "depends_on": [
+        "N01"
+      ],
+      "status": "REQUIRES_NEW_HEAD_CI"
+    },
+    {
+      "id": "X01",
+      "kind": "EXTERNAL",
+      "owner": "independent protocol client owner",
+      "positive": "Official SDK client certifies modern JSON-RPC and capability subset",
+      "negative": "Self-written fetch harness called official interop",
+      "depends_on": [
+        "N02"
+      ],
+      "status": "BLOCKED_EXTERNAL"
+    },
+    {
+      "id": "X02",
+      "kind": "EXTERNAL",
+      "owner": "security and identity owner",
+      "positive": "Real AS OAuth 2.1, PRM issuer/audience, revocation and user consent independently proved",
+      "negative": "Generated fixture token mistaken for real user consent",
+      "depends_on": [
+        "N02"
+      ],
+      "status": "BLOCKED_EXTERNAL"
+    },
+    {
+      "id": "X03",
+      "kind": "EXTERNAL",
+      "owner": "deployment and client owner",
+      "positive": "Authorized TLS/staging, live multi-user denial and client witness",
+      "negative": "Loopback HTTP called public MCP release",
+      "depends_on": [
+        "X01",
+        "X02"
+      ],
+      "status": "BLOCKED_EXTERNAL"
+    }
+  ],
+  "acceptance": {
+    "source": "CANDIDATE_NEEDS_CI",
+    "target": "CANDIDATE_NEEDS_CI",
+    "external": "BLOCKED_EXTERNAL",
+    "m2_global": "BLOCKED_EXTERNAL",
+    "merge": "HUMAN_REVIEW",
+    "release": "NOT_AUTHORIZED"
+  }
+}
