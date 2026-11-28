@@ -15,7 +15,13 @@ const cases=[
  ['method_header_guard','src/m2-loopback.mjs',"if(!req.headers['mcp-method']||req.headers['mcp-method']!==body.method)","if(false)",'M2 P02'],
  ['tool_filter','src/m2-loopback.mjs',"if(body.params.name!=='ikant_turn')","if(false)",'M2 T01'],
  ['undeclared_flags','src/m2-loopback.mjs',"Object.keys(a).some(k=>!Object.hasOwn(M2_TOOL.inputSchema.properties,k))","false",'M2 T01'],
- ['retry_answer_spoof','src/m2-loopback.mjs',"status:'ALREADY_APPLIED',answer:null,new_turn:false","status:'ALREADY_APPLIED',answer:'replayed',new_turn:false",'M2 T02']
+ ['retry_answer_spoof','src/m2-loopback.mjs',"status:'ALREADY_APPLIED',answer:null,new_turn:false","status:'ALREADY_APPLIED',answer:'replayed',new_turn:false",'M2 T02'],
+ ['mime_validation_disabled','src/m2-loopback.mjs',"if(!m2JsonContentType(req.headers['content-type']))","if(false)",'M2 P04'],
+ ['accept_negotiation_disabled','src/m2-loopback.mjs',"if(!m2AcceptsJsonAndEvents(req.headers.accept))","if(false)",'M2 P04'],
+ ['q_zero_admitted','src/m2-loopback.mjs',"if(quality<=0)return false;","if(quality<0)return false;",'M2 P04'],
+ ['absolute_deadline_extended','src/m2-loopback.mjs',"const bytes=await readBoundedM2Body(req,bodyReadDeadlineMs);","const bytes=await readBoundedM2Body(req,15000);",'M2 P05'],
+ ['concurrency_limit_disabled','src/m2-loopback.mjs',"if(active>=maxInFlight){send(429);return;}","if(false){send(429);return;}",'M2 P05'],
+ ['occupied_slot_never_released','src/m2-loopback.mjs',"finally{active--;}","finally{active=active;}",'M2 P05']
 ];
 function run(where,name){
  const r=spawnSync(process.execPath,['--test','--test-name-pattern='+name,'test/m2-loopback.test.mjs'],{cwd:where,encoding:'utf8',timeout:22000,maxBuffer:3000000});
