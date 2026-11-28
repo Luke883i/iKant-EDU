@@ -146,3 +146,22 @@ test('K23 13: no cognitiveTurn policy change or new Gold is implied by a stored 
  assert.equal(turn.result.native_chat_actor,'NOT_ATTESTED');
  assert.equal(turn.result.external_benefit,'NOT_MEASURED');
 });
+
+test('K23 14: withdrawn source before first proposal cannot become a new cognitive revision',()=>{
+ const s=ready();
+ const withdrawn=core.retractSourceFamily(s,{sourceFingerprint:fingerprint(ftext)},P,S).state;
+ assert.throws(()=>proposal(withdrawn),/DELTA_BASIS_WITHDRAWN/);
+ assert.equal(withdrawn.cognitiveDeltas,undefined);
+});
+test('K23 15: tampering only with delta self-seal is detected independently of semantic status',()=>{
+ const s=ready(),d=proposal(s),a=apply(s,d),forged=structuredClone(a.state);
+ forged.cognitiveDeltas[0].deltaSha256='0'.repeat(64);
+ assert.throws(()=>core.validateState(forged,P,S),/cognitive delta provenance or seal invalid/);
+});
+test('K23 16: repeated forecast for same claim cannot supersede an active pending revision',()=>{
+ const s=ready(),d=proposal(s),a=apply(s,d);
+ let second=core.precommitClaimForecast(a.state,{forecastId:'f2',claimId:'weather',committedAt:T2,resolveAfter:'2026-11-30T10:00:00.000Z'},P,S).state;
+ second=core.reconcileClaimOutcome(second,{forecastId:'f2',claimId:'weather',observed:'NO',observedAt:'2026-11-30T11:00:00.000Z',receivedAt:'2026-11-30T11:00:00.000Z',sourceId:'new_outcome',sourceBody:'second local fixture'},P,S).state;
+ assert.throws(()=>core.deriveCognitiveDelta(second,{forecastId:'f2'},P,S),/DELTA_ACTIVE_CLAIM_EXISTS/);
+ assert.equal(second.cognitiveDeltas[0].status,'APPLIED');
+});
