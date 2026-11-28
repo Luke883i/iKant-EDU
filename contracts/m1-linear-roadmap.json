@@ -96,5 +96,8 @@
       "simultaneous independent writer race",
       "remote client parity"
     ]
-  }
+  },
+  "roadmap_authority": "HISTORICAL_SNAPSHOT",
+  "superseded_by": "contracts/canonical-roadmap.json",
+  "historical_status_note": "Original statuses and dependencies are frozen source history, not current progress. Consult the single canonical roadmap and exact-HEAD native/external evidence."
 }

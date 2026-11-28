@@ -92,7 +92,19 @@
     "w4_external_study": "NOT_ATTESTED",
     "gold_not_mcp_tools": true,
     "mcp_tools_declared": 11,
-    "mcp_tool_names": ["ikant_turn","ikant_evidence","ikant_export","ikant_memory_view","ikant_forget_preview","ikant_schedule_preview","ikant_due","ikant_perceive","ikant_long_plan","ikant_replan_preview","ikant_status"],
+    "mcp_tool_names": [
+      "ikant_turn",
+      "ikant_evidence",
+      "ikant_export",
+      "ikant_memory_view",
+      "ikant_forget_preview",
+      "ikant_schedule_preview",
+      "ikant_due",
+      "ikant_perceive",
+      "ikant_long_plan",
+      "ikant_replan_preview",
+      "ikant_status"
+    ],
     "mcp_resources_declared": 1,
     "mcp_protocol_declared": "2025-06-18",
     "initial_public_tools": []
@@ -105,5 +117,8 @@
     "workspace_owner": "EXTERNAL",
     "merging": "HUMAN_DECISION"
   },
-  "first_open_and_leaf": "M0 approved repo and independent source readback"
+  "first_open_and_leaf": "M0 approved repo and independent source readback",
+  "roadmap_authority": "HISTORICAL_SNAPSHOT",
+  "superseded_by": "contracts/canonical-roadmap.json",
+  "historical_status_note": "Original statuses and dependencies are frozen source history, not current progress. Consult the single canonical roadmap and exact-HEAD native/external evidence."
 }
