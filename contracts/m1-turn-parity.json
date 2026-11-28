@@ -1,0 +1,289 @@
+{
+  "schema": "ikant-m1-turn-parity/1",
+  "target": "Luke883i/iKant-EDU",
+  "baseline_head": "01996795eec0e8a5761a067a85b8a54a57c3493b",
+  "baseline_tree": "87fa2b43c2f65ac05cbad16cc88991517f7e019d",
+  "abstract_dod": "For the same authorized principal, session, initial state, text, requestId, provider and explicit archive-only persistence choice, session-chat and MCP must deliver the identical core answer, cognitive state and core receipt; replay, forged authority, unauthorized persistence and unsafe candidates must fail closed with no second answer or writer commit.",
+  "engineering_dod": "M1_ENGINEERING = SOURCE AND PARITY_RUNTIME AND NEGATIVE_ORACLES. Green preimages plus deliberate red physical mutants on one authentic Git HEAD are mandatory. Route envelopes and presentation labels may differ; core A, state and receipt must not.",
+  "product_dod": "M1_PRODUCT = M1_ENGINEERING AND EXTERNAL. Client authorization and real deployment cannot be promoted by local CI.",
+  "scope": {
+    "included": [
+      "same_principal",
+      "same_session",
+      "same_initial_state",
+      "same_provider",
+      "text_only",
+      "mandatory_request_id",
+      "ephemeral_turn",
+      "archive_only_persist_opt_in",
+      "cross_route_replay",
+      "precommit_receipt",
+      "no_writer_bypass"
+    ],
+    "outside_common_parity": [
+      "legacy_MCP_remember",
+      "MCP_media",
+      "MCP_feedback",
+      "MCP_shareMemory",
+      "MCP_shareMedia",
+      "MCP_other_tools",
+      "ChatGPT_UI",
+      "remote_OAuth",
+      "independent_world_truth"
+    ],
+    "owner_core": "src/core.mjs#cognitiveTurn",
+    "owner_state": "src/store.mjs#StateVault",
+    "owner_routes": [
+      "src/session-chat.mjs#createSessionChatRuntime",
+      "src/server.mjs#createMcpRuntime"
+    ],
+    "identical": [
+      "answer bytes",
+      "StateVault scoped state",
+      "core local receipt"
+    ],
+    "different": [
+      "JSONL or JSON-RPC envelope",
+      "route OneShell labels"
+    ]
+  },
+  "metrics": {
+    "same_common_answer_state_receipt": "100%",
+    "missing_id_admissions": 0,
+    "replayed_answers": 0,
+    "duplicate_writes": 0,
+    "unauthorized_durable_writes": 0,
+    "forged_principal_permissions": 0,
+    "invalid_provider_commits": 0,
+    "physical_mutant_survivors": 0,
+    "declared_mcp_tools": 11,
+    "gold_count": 17,
+    "full_ci_exit": 0
+  },
+  "root": "M1_PRODUCT",
+  "gates": {
+    "M1_PRODUCT": [
+      "M1_ENGINEERING",
+      "EXTERNAL"
+    ],
+    "M1_ENGINEERING": [
+      "SOURCE",
+      "PARITY_RUNTIME",
+      "NEGATIVE_ORACLES"
+    ],
+    "SOURCE": [
+      "S01",
+      "S02",
+      "S03"
+    ],
+    "PARITY_RUNTIME": [
+      "R01",
+      "R02",
+      "R03",
+      "R04",
+      "R05"
+    ],
+    "NEGATIVE_ORACLES": [
+      "N01",
+      "N02",
+      "N03",
+      "N04"
+    ],
+    "EXTERNAL": [
+      "X01",
+      "X02",
+      "X03"
+    ]
+  },
+  "leaves": [
+    {
+      "id": "S01",
+      "kind": "SOURCE",
+      "owner": "GitHub CI checkout",
+      "positive": "Pinned HEAD/tree and same candidate CI",
+      "negative": "Dirty source or different HEAD is not acceptance",
+      "metric": "one immutable candidate",
+      "depends_on": [],
+      "status": "REQUIRES_NEW_CANDIDATE_CI"
+    },
+    {
+      "id": "S02",
+      "kind": "SOURCE",
+      "owner": "src/core.mjs#commonTextFingerprint",
+      "positive": "Both adapters share exact text/session/persist fingerprint",
+      "negative": "Route-specific fingerprint changes state SHA",
+      "metric": "identical requestKeys",
+      "depends_on": [
+        "S01"
+      ],
+      "status": "REQUIRES_NEW_CANDIDATE_CI"
+    },
+    {
+      "id": "S03",
+      "kind": "SOURCE",
+      "owner": "src/server.mjs#ikant_turn",
+      "positive": "Exactly 11 tools, requestId required, common subset explicit",
+      "negative": "Missing ID and unqualified advanced-mode parity rejected",
+      "metric": "11 tools; 17 Gold",
+      "depends_on": [
+        "S01"
+      ],
+      "status": "REQUIRES_NEW_CANDIDATE_CI"
+    },
+    {
+      "id": "R01",
+      "kind": "TARGET_RUNTIME",
+      "owner": "test/m1-parity.test.mjs#R1-R2",
+      "positive": "Exact A, answer, state, and core receipt on fresh paired turns",
+      "negative": "Fingerprint lesion is detected",
+      "metric": "100% paired common cases",
+      "depends_on": [
+        "S02"
+      ],
+      "status": "REQUIRES_NEW_CANDIDATE_CI"
+    },
+    {
+      "id": "R02",
+      "kind": "TARGET_RUNTIME",
+      "owner": "test/m1-parity.test.mjs#R3",
+      "positive": "Cross-route replay produces no new A or write",
+      "negative": "Reused ID with different input rejects",
+      "metric": "0 duplicate commits",
+      "depends_on": [
+        "R01"
+      ],
+      "status": "REQUIRES_NEW_CANDIDATE_CI"
+    },
+    {
+      "id": "R03",
+      "kind": "TARGET_RUNTIME",
+      "owner": "test/m1-parity.test.mjs#R4",
+      "positive": "Archive-only SQLite persistence equal under two explicit opt-ins",
+      "negative": "Missing consent, downgrade, or archive omission rejected",
+      "metric": "0 unauthorized durable writes",
+      "depends_on": [
+        "R01"
+      ],
+      "status": "REQUIRES_NEW_CANDIDATE_CI"
+    },
+    {
+      "id": "R04",
+      "kind": "TARGET_RUNTIME",
+      "owner": "test/m1-parity.test.mjs#R5",
+      "positive": "Request validation and permissions refuse unauthorized args",
+      "negative": "Missing ID, forged principal and provider flags are denied",
+      "metric": "0 accepted untrusted privileges",
+      "depends_on": [
+        "S03"
+      ],
+      "status": "REQUIRES_NEW_CANDIDATE_CI"
+    },
+    {
+      "id": "R05",
+      "kind": "TARGET_RUNTIME",
+      "owner": "test/m1-parity.test.mjs#R6 + governance tests",
+      "positive": "Unsafe text cannot commit, protected StateVault needs permit",
+      "negative": "Forged/unsafe answer or protected writer bypass rejected",
+      "metric": "0 unsafe commits",
+      "depends_on": [
+        "R01"
+      ],
+      "status": "REQUIRES_NEW_CANDIDATE_CI"
+    },
+    {
+      "id": "N01",
+      "kind": "TARGET_RUNTIME",
+      "owner": "scripts/m1-parity-mutants.mjs",
+      "positive": "Every physical M1 mutant killed on green preimage",
+      "negative": "Survivor, invalid anchor or red baseline blocks",
+      "metric": "100% physical mutant kill",
+      "depends_on": [
+        "R01",
+        "R02"
+      ],
+      "status": "REQUIRES_NEW_CANDIDATE_CI"
+    },
+    {
+      "id": "N02",
+      "kind": "TARGET_RUNTIME",
+      "owner": "scripts/m1-parity-contract-check.mjs",
+      "positive": "Complete acyclic AND graph and strict linear roadmap",
+      "negative": "Cycle, missing dependency, false EXTERNAL PASS rejected",
+      "metric": "0 semantic graph survivors",
+      "depends_on": [
+        "S01"
+      ],
+      "status": "REQUIRES_NEW_CANDIDATE_CI"
+    },
+    {
+      "id": "N03",
+      "kind": "TARGET_RUNTIME",
+      "owner": "scripts/mcp-release-mutants.py",
+      "positive": "Existing R10 tool/transport/safety oracles remain voting",
+      "negative": "Public bind or missing tool silently accepted",
+      "metric": "19 R10 mutants killed",
+      "depends_on": [
+        "S03"
+      ],
+      "status": "REQUIRES_NEW_CANDIDATE_CI"
+    },
+    {
+      "id": "N04",
+      "kind": "TARGET_RUNTIME",
+      "owner": ".github/workflows/ci.yml",
+      "positive": "Full native suite and all physical tests vote on same PR SHA",
+      "negative": "Omitted/optional CI command blocks scoped claim",
+      "metric": "CI exit 0",
+      "depends_on": [
+        "N01",
+        "N02",
+        "N03"
+      ],
+      "status": "REQUIRES_NEW_CANDIDATE_CI"
+    },
+    {
+      "id": "X01",
+      "kind": "EXTERNAL",
+      "owner": "Actual authorized client/Host",
+      "positive": "Real client two-turn authorized parity with server witness",
+      "negative": "Chat prompt, localhost mock or source check misclaimed as connection",
+      "metric": "Client transcript",
+      "depends_on": [
+        "N04"
+      ],
+      "status": "BLOCKED_EXTERNAL"
+    },
+    {
+      "id": "X02",
+      "kind": "EXTERNAL",
+      "owner": "Customer authorization owner",
+      "positive": "Independently witnessed user principal and consent",
+      "negative": "Test flags misreported as customer permission",
+      "metric": "Real independent grant",
+      "depends_on": [
+        "N04"
+      ],
+      "status": "BLOCKED_EXTERNAL"
+    },
+    {
+      "id": "X03",
+      "kind": "EXTERNAL",
+      "owner": "M2/M3/M4 protocol+deploy owners",
+      "positive": "Official protocol, OAuth, supply chain and connection acceptance",
+      "negative": "Green CI misreported as deployment",
+      "metric": "Separate release receipt",
+      "depends_on": [
+        "X01",
+        "X02"
+      ],
+      "status": "BLOCKED_EXTERNAL"
+    }
+  ],
+  "acceptance": {
+    "decision_logic": "AND_ONLY_NO_AVERAGING",
+    "current_claim_ceiling": "SOURCE_AND_TARGET_CANDIDATE_ONLY_UNTIL_NEW_SHA_CI",
+    "product": "BLOCKED_EXTERNAL",
+    "merge": "HUMAN_REVIEW_REQUIRED",
+    "deployment": "NOT_AUTHORIZED"
+  }
+}

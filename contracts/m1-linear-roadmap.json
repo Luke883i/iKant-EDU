@@ -1,0 +1,89 @@
+{
+  "schema": "ikant-m1-minimal-linear-roadmap/1",
+  "parent": "contracts/m1-turn-parity.json",
+  "baseline_head": "01996795eec0e8a5761a067a85b8a54a57c3493b",
+  "rule": "Each slice requires green positive/negative oracles; later steps cannot backfill missing evidence. No deployment.",
+  "slices": [
+    {
+      "id": "L0",
+      "title": "Pin genuine Git baseline and original counterexample",
+      "depends_on": [],
+      "owner": "GitHub source owner",
+      "dod": [
+        "S01"
+      ],
+      "positive": "Git HEAD/tree, original fingerprint discrepancy reproduced",
+      "negative": "Stale SHA or incomplete ZIP rejected",
+      "rollback": "No modifications"
+    },
+    {
+      "id": "L1",
+      "title": "Shared route-neutral fingerprint",
+      "depends_on": [
+        "L0"
+      ],
+      "owner": "Core + adapters",
+      "dod": [
+        "S02",
+        "S03",
+        "R01"
+      ],
+      "positive": "Exact A, state and receipt paired",
+      "negative": "Route fingerprint lesion fails",
+      "rollback": "Revert shared-contract commit"
+    },
+    {
+      "id": "L2",
+      "title": "Replay and archive-only consent",
+      "depends_on": [
+        "L1"
+      ],
+      "owner": "StateVault consumers",
+      "dod": [
+        "R02",
+        "R03",
+        "R04",
+        "R05"
+      ],
+      "positive": "Cross route idempotency, private SQLite and denial",
+      "negative": "Missing ID, ambiguous memory, consent bypass fail",
+      "rollback": "Revert adapter changes; no schema migration"
+    },
+    {
+      "id": "L3",
+      "title": "Physical falsification and historic oracles",
+      "depends_on": [
+        "L2"
+      ],
+      "owner": "Target native tests",
+      "dod": [
+        "N01",
+        "N02",
+        "N03"
+      ],
+      "positive": "All mutants killed with green preimages",
+      "negative": "Survivor and red baseline block",
+      "rollback": "Revert tests/oracles"
+    },
+    {
+      "id": "L4",
+      "title": "One pinned CI and human PR review",
+      "depends_on": [
+        "L3"
+      ],
+      "owner": "GitHub CI and human reviewer",
+      "dod": [
+        "N04"
+      ],
+      "positive": "Read back true PR HEAD and full green CI",
+      "negative": "Source PASS is not external acceptance",
+      "rollback": "Revert semantic chain, do not deploy"
+    }
+  ],
+  "external_after_L4": [
+    "X01",
+    "X02",
+    "X03"
+  ],
+  "status": "LINEAR_PLAN_NOT_EXECUTION"
+}

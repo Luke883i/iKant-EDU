@@ -17,6 +17,7 @@ This index separates **how to use**, **how to operate**, **how it works**, and *
 
 - [Epistemic-semantic claim boundaries in the root introduction](../README.md)
 - [Cognitive integration and revisions](S2_COGNITIVE_INTEGRATION.md)
+- [M1 shared turn parity, metrics and negative oracles](M1_TURN_PARITY.md)
 - [Engineering self-model and bounded source assurance](SELF_MODEL_ASSURANCE.md)
 - [V5 scientific limits and independent evaluation](V5_CORA_SCIENTIFIC_HARDENING.md)
 - [V5 reviewed-30 evidence ledger](../checks/v5-reviewed-30.json) — assistant-authored assessments, not independent truth.
