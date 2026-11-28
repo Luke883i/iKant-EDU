@@ -696,6 +696,108 @@
       "rounds": [],
       "stop": "ONLY_AFTER_ALL_AND_LEAVES_INDEPENDENTLY_VERIFIED",
       "rollback": "Revert roadmap policy only; no cognitive engine, database, OAuth, MCP or deployment effects"
+    },
+    "local_work_policy": {
+      "schema": "ikant-cora-local-first-deferred/1",
+      "authority": "SUBORDINATE_TO_SINGLE_CANONICAL_ROADMAP",
+      "status": "PROPOSED_NOT_RUN",
+      "first_local_slice": "K2.LINEAGE",
+      "local_order": [
+        "K2.LINEAGE",
+        "K2.PRECOMMIT",
+        "K2.DELTA",
+        "K2.CONSUMER",
+        "K3.STAGING",
+        "K4.CHATGPT",
+        "K5.VALUE"
+      ],
+      "external_gate_ids": [
+        "K1.REVIEW:E",
+        "K2.LINEAGE:E",
+        "K2.PRECOMMIT:E",
+        "K2.DELTA:E",
+        "K2.CONSUMER:E",
+        "K3.STAGING:E",
+        "K4.CHATGPT:E",
+        "K5.VALUE:E"
+      ],
+      "deferred_audit_ids": [
+        "S04",
+        "X01",
+        "X02",
+        "X03",
+        "X04",
+        "X05",
+        "X06",
+        "X07",
+        "X08",
+        "X09",
+        "X10"
+      ],
+      "deferred_operator_source_ids": [
+        "S04"
+      ],
+      "global_gate": "ALL_EXTERNAL_STILL_REQUIRED",
+      "no_fixed_pr_count": true,
+      "local_attestation": "SOURCE_AND_TARGET_RUNTIME_AT_EXACT_HEAD_WITH_NATIVE_POSITIVE_NEGATIVE_AND_ROLLBACK",
+      "local_result": "LOCAL_PROTOTYPE_ONLY_NOT_RELEASE_OR_TRUTH",
+      "allowed_mode": "FIXTURE_OR_LOOPBACK_ONLY_WITHOUT_REMOTE_CREDENTIALS_OR_SIDE_EFFECTS",
+      "local_next_selection": "FIRST_UNVERIFIED_LOCAL_SLICE",
+      "stalled": "BLOCK_AND_REPLAN_LOCAL_ONLY",
+      "stopped_by": "UNSAFE_EFFECT_OR_MISSING_OWNER_OR_ORACLE",
+      "reviewer_defer": "DEFERRED_NOT_WAIVED_NOT_APPROVED",
+      "global_next_selection": "K1.REVIEW_UNCHANGED",
+      "no_second_writer": true,
+      "no_implicit_deployment": true,
+      "no_fabricated_external_review": true,
+      "first_step_why": "K1 human review remains required for global AND acceptance; safe local R07/R08/R21 source-lineage experiments do not require that reviewer or a real OAuth issuer.",
+      "local_slices": [
+        {
+          "id": "K2.LINEAGE",
+          "local_deliverable": "Dedupe source families, local revocation and expiry against fixtures; no real issuer claim",
+          "external_deferred": "Trusted issuer/OAuth, external privacy/security reviewer, actual consent",
+          "negative_oracle": "Reject alias double count, expired or revoked sources and cross-tenant access in local target tests"
+        },
+        {
+          "id": "K2.PRECOMMIT",
+          "local_deliverable": "Deterministic signed-structure forecast before synthetic outcomes, claim-specific revisions",
+          "external_deferred": "Independent externally authenticated truth/outcome issuer",
+          "negative_oracle": "Reject post-hoc forecasts, swapped outcomes and fabricated observation receipts"
+        },
+        {
+          "id": "K2.DELTA",
+          "local_deliverable": "Build a pure versioned delta with StateVault's existing single writer",
+          "external_deferred": "Independent reality check on observations and any final outcome validity",
+          "negative_oracle": "Mutated state and no-evidence delta cannot alter the next choice"
+        },
+        {
+          "id": "K2.CONSUMER",
+          "local_deliverable": "Make actual next-turn choice depend on bounded delta with same-model local ablation",
+          "external_deferred": "Independent end-user quality evaluation, true outcome labels",
+          "negative_oracle": "Placebo and no-delta must reproduce original decision; no new writer"
+        },
+        {
+          "id": "K3.STAGING",
+          "local_deliverable": "Prepare signed release packet, TLS/auth/rollback checks in isolated target-native or loopback fixtures",
+          "external_deferred": "Actual Render tenant/project ownership, live signed deployment, reviewer admission",
+          "negative_oracle": "No unsigned artifact, public memory or unauthorized live ingress; dry-run not deployment"
+        },
+        {
+          "id": "K4.CHATGPT",
+          "local_deliverable": "Implement MCP descriptor/identity/retry and local SDK and restart/100-turn simulation",
+          "external_deferred": "Authorized actual ChatGPT workspace owner and native client observation",
+          "negative_oracle": "No SDK-only trace may claim native ChatGPT connection"
+        },
+        {
+          "id": "K5.VALUE",
+          "local_deliverable": "Preregister six-arm experiment, same LLM held-out protocol, ablations, cost and risk metrics",
+          "external_deferred": "Independent blinded participants and evaluators, authorized model/provider accounts",
+          "negative_oracle": "Synthetic scores or author-only judgments cannot claim global cognitive benefit"
+        }
+      ],
+      "replan_after_each_slice": true,
+      "rounds": [],
+      "rollback": "Revert only the roadmap-policy PR; no runtime state, OAuth credentials, provider grants or deployment."
     }
   }
 }

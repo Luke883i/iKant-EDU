@@ -107,3 +107,15 @@ test('POST_SLICE G07: wrong source oracle, orphan evidence, false global complet
  const missing=structuredClone(a);missing.findings.pop();
  assert.ok(verifyContinuationContract(c,missing).includes('CONTINUATION_AUDIT_INVENTORY_LOSS'));
 });
+
+test('LOCAL_FIRST RED: defer unowned external gates without granting global PASS or blocking K2 prototyping',()=>{
+ const c=canonical(),r=c.refactor_hypothesis;
+ assert.equal(r?.local_work_policy?.schema,'ikant-cora-local-first-deferred/1','MISSING_LOCAL_FIRST_DEFERRED_CONTRACT');
+ assert.equal(r.local_work_policy?.first_local_slice,'K2.LINEAGE');
+ assert.equal(r.local_work_policy?.global_gate,'ALL_EXTERNAL_STILL_REQUIRED');
+ assert.equal(r.local_work_policy?.no_fixed_pr_count,true);
+ assert.equal(r.local_work_policy?.external_gate_ids.length,8);
+ assert.ok(r.local_work_policy?.deferred_audit_ids.includes('S04'));
+ assert.ok(r.local_work_policy?.deferred_audit_ids.includes('X08'));
+ assert.ok(r.local_work_policy?.local_order.includes('K2.CONSUMER'));
+});

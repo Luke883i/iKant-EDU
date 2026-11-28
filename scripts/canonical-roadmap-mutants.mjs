@@ -46,7 +46,16 @@ const changes=[
  ['skip_first_unresolved',contract,c=>{c.refactor_hypothesis.continuation.next_selection='FIRST_GREEN';return c;},'FIRST_UNRESOLVED_SELECTION_DISABLED'],
  ['disable_stall_replan',contract,c=>{c.refactor_hypothesis.continuation.no_progress='KEEP_GOING';return c;},'NO_PROGRESS_STOP_REMOVED'],
  ['self_reported_pass_proof',contract,c=>{c.refactor_hypothesis.continuation.evidence_authority='PASS_REPORTED';return c;},'UNVERIFIED_COMPLETION'],
- ['stale_sha_proof',contract,c=>{c.refactor_hypothesis.continuation.invalidation='NONE';return c;},'STALE_PROOF_ALLOWED']
+ ['stale_sha_proof',contract,c=>{c.refactor_hypothesis.continuation.invalidation='NONE';return c;},'STALE_PROOF_ALLOWED'],
+ ['external_gate_silently_removed',contract,c=>{c.refactor_hypothesis.local_work_policy.external_gate_ids.pop();return c;},'LOCAL_FIRST_DEFERRED_COVERAGE_LOSS'],
+ ['operator_source_authority_waived',contract,c=>{c.refactor_hypothesis.local_work_policy.deferred_audit_ids=c.refactor_hypothesis.local_work_policy.deferred_audit_ids.filter(x=>x!=='S04');return c;},'LOCAL_FIRST_DEFERRED_COVERAGE_LOSS'],
+ ['local_slice_skips_cognition',contract,c=>{c.refactor_hypothesis.local_work_policy.first_local_slice='K3.STAGING';return c;},'LOCAL_FIRST_NEXT_SELECTION_DRIFT'],
+ ['external_global_pass_forged',contract,c=>{c.refactor_hypothesis.local_work_policy.global_gate='OPTIONAL';return c;},'LOCAL_FIRST_GLOBAL_AUTHORITY_FORGED'],
+ ['remote_effects_implicitly_authorized',contract,c=>{c.refactor_hypothesis.local_work_policy.no_implicit_deployment=false;return c;},'LOCAL_FIRST_UNSAFE_SIDE_EFFECT'],
+ ['eight_prs_reintroduced',contract,c=>{c.refactor_hypothesis.local_work_policy.no_fixed_pr_count=false;return c;},'LOCAL_FIRST_REPLAN_DISABLED'],
+ ['local_negative_oracle_dropped',contract,c=>{c.refactor_hypothesis.local_work_policy.local_slices[0].negative_oracle='';return c;},'LOCAL_FIRST_OWNERS_OR_ORACLES_MISSING'],
+ ['external_handoff_drift_undocumented',contract,c=>{c.refactor_hypothesis.local_work_policy.local_slices[2].external_deferred+=' UNSUPPORTED CHANGE';return c;},'GENERATED_DOC_DRIFT'],
+ ['forged_local_history_global_pass',contract,c=>{c.refactor_hypothesis.local_work_policy.rounds=[{index:1,head_sha:'a'.repeat(40),selected_slice:'K2.LINEAGE',observations:[],rollback:'REVERT_LOCAL_ONLY',reported_global_pass:true}];return c;},'LOCAL_FIRST_HISTORY_FALSE_PASS']
 ];
 function run(directory){
  const p=spawnSync(process.execPath,[script,'--check','--root='+directory],{cwd:root,timeout:10000,encoding:'utf8',maxBuffer:600000});
