@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {generateKeyPairSync,sign} from 'node:crypto';
+import {request as httpRequest} from 'node:http';
 import {createPinnedEdDsaVerifier} from '../src/m2-identity.mjs';
 import {runM2Loopback,M2_PROTOCOL_VERSION,M2_TOOL} from '../src/m2-loopback.mjs';
 import {StateVault} from '../src/store.mjs';
@@ -58,7 +59,7 @@ test('M2 I01: forged EdDSA, expired, wrong audience, issuer and scope all denied
  try{
   const valid=await f.post();assert.equal(valid.status,200);
   const cases=[
-   token('student-one',{exp:issuedAt-10}),
+   token('student-one',{iat:issuedAt-300,nbf:issuedAt-300,exp:issuedAt-10}),
    token('student-one',{aud:'https://foreign.example.test/mcp'}),
    token('student-one',{iss:'https://foreign-issuer.example.test'}),
    token('student-one',{scope:'ikant:admin'}),
@@ -118,6 +119,16 @@ test('M2 P03: hostile origin, host and oversized body never reach tool writer',a
  try{
   const origin=await f.post('server/discover',{}, {origin:'https://untrusted.example.test'});
   assert.equal(origin.status,403);
+  const hostileHost=await new Promise((resolve,reject)=>{
+   const u=new URL(f.url);
+   const req=httpRequest({hostname:'127.0.0.1',port:Number(u.port),path:'/mcp',method:'POST',
+    headers:{Host:'untrusted.example.test','Content-Type':'application/json',
+      Accept:'application/json, text/event-stream'}},res=>{
+    res.resume();res.once('end',()=>resolve(res.statusCode));
+   });
+   req.once('error',reject);req.end('{}');
+  });
+  assert.equal(hostileHost,403);
   const good=await f.post('server/discover',{}, {origin:'https://approved.example.test'});
   assert.equal(good.status,200);
   const tooBig=await f.post('tools/call',{name:'ikant_turn',arguments:{...baseArgs,text:'x'.repeat(16600)}});
