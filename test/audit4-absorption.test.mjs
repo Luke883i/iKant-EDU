@@ -15,8 +15,10 @@ test('AUDIT4 G01: all 42 DoD, 39 findings, 55 edges, 55 sources and owner-stage 
  assert.equal(s.dod.reduce((a,x)=>a+x.dependencies.length,0),55);
  assert.equal(i.source_files.length,55);assert.equal(i.gold_current.length,17);
  assert.equal(i.historical_capability_classes.length,17);assert.equal(i.proposed_negative_tests.length,16);
- assert.deepEqual(verifyAudit4Absorption(c,s,i),[]);
- assert.deepEqual(verifyAudit4Files(),[]);
+ const semantic=verifyAudit4Absorption(c,s,i);
+ if(semantic.length)throw new Error('AUDIT4_SEMANTIC_FAILURES:'+semantic.join(','));
+ const sourceFiles=verifyAudit4Files();
+ if(sourceFiles.length)throw new Error('AUDIT4_SOURCE_FAILURES:'+sourceFiles.join(','));
  assert.equal(renderAudit4Annex(c,s,i),readFileSync(new URL('../docs/AUDIT4_ABSORPTION.md',import.meta.url),'utf8'));
 });
 test('AUDIT4 G02: nine prior semantic survivor classes are now refuted by a separate expected oracle',()=>{

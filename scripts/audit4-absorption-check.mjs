@@ -107,7 +107,7 @@ export function verifyAudit4Absorption(c,s,index){
  if(index?.gold_current?.length!==17||index?.historical_capability_classes?.length!==17||index?.proposed_negative_tests?.length!==16||index?.selected_physical_mutants?.length!==13)errors.push('HISTORICAL_CATALOG_COVERAGE_DRIFT');
  if(index?.proposed_negative_tests?.some(x=>!dod.has(x.linked_dod)))errors.push('NEGATIVE_TEST_ORPHANED');
  if(index?.semantic_million?.result?.count!==1000000||index?.verified_summary?.selected_mutant_cases!==13||index?.verified_summary?.direct_mutants_detected!==11||index?.verified_summary?.million_semantic_case_count!==1000000)errors.push('SYNTHETIC_VS_PHYSICAL_BOUNDARY_DRIFT');
- if(!index?.classification?.includes('not independently prove physical-world facts'))errors.push('EVIDENCE_SCOPE_OVERCLAIM');
+ if(!/(?:not|never) independently prove physical-world facts/.test(index?.classification??''))errors.push('EVIDENCE_SCOPE_OVERCLAIM');
  if(c?.stages?.[0]?.status==='PASS_SCOPED'&&a.status==='PASS_SCOPED')errors.push('K0_FALSE_AUDIT4_PASS');
  return errors;
 }
