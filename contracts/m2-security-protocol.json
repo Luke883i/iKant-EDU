@@ -26,7 +26,19 @@
     "exposed_tool": "ikant_turn",
     "mcp_protocol_version": "2026-07-28",
     "max_body_bytes": 16384,
-    "ephemeral_only": true
+    "ephemeral_only": true,
+    "http_hardening": {
+      "content_type": "Strict application/json, optional charset=utf-8 only",
+      "accept": "Both application/json and text/event-stream advertised at positive finite quality, no wildcard or invalid token acceptance",
+      "bounded_body": "Authorized partial body absolute wall-clock deadline before parsing; default 5000ms; 16384 bytes; limit 8 active requests",
+      "not_proven": [
+        "Header-byte-level slowloris before Node HTTP request callback",
+        "General asynchronous provider/cognitive execution timeout",
+        "Distributed denial-of-service immunity",
+        "Public internet availability",
+        "Remote OAuth and authorization revocation"
+      ]
+    }
   },
   "metrics": {
     "minimal_tools": 1,
@@ -42,7 +54,14 @@
     "public_bind_attempt_successes": 0,
     "physical_mutant_survivors": 0,
     "ci_exit": 0,
-    "official_sdk_v2_client_green": "1 mandatory native CI integration test"
+    "official_sdk_v2_client_green": "1 mandatory native CI integration test",
+    "malformed_media_type_admissions": 0,
+    "accept_q_zero_admissions": 0,
+    "read_deadline_max_ms": 15000,
+    "read_deadline_default_ms": 5000,
+    "inflight_limit_default": 8,
+    "active_slot_leaks_after_deadline": 0,
+    "physical_mutants_target": 15
   },
   "root": "M2_GLOBAL",
   "gates": {
@@ -64,7 +83,9 @@
     "PROTOCOL": [
       "P01",
       "P02",
-      "P03"
+      "P03",
+      "P04",
+      "P05"
     ],
     "IDENTITY": [
       "I01",
@@ -78,7 +99,8 @@
     "ADVERSARIAL_ORACLES": [
       "N01",
       "N02",
-      "N03"
+      "N03",
+      "N04"
     ],
     "EXTERNAL": [
       "X01",
@@ -268,6 +290,46 @@
         "N01"
       ],
       "status": "REQUIRES_NEW_HEAD_CI"
+    },
+    {
+      "id": "P04",
+      "kind": "TARGET_RUNTIME",
+      "owner": "src/m2-loopback.mjs#m2JsonContentType/m2AcceptsJsonAndEvents + test/m2-loopback.test.mjs#P04",
+      "positive": "Strict application/json (+ optional UTF-8 charset) and both explicitly acceptable media types with positive q-values; compliant official SDK still connects",
+      "negative": "application/json-extended, application/jsonx, charset mismatch, missing advertised media, q=0 or invalid quality must never reach the core",
+      "metric": "zero malformed request content-type admissions; zero q=0 acceptances; 415/406 deterministic",
+      "depends_on": [
+        "P02",
+        "T01"
+      ],
+      "status": "REQUIRES_NEW_HEAD_CI"
+    },
+    {
+      "id": "P05",
+      "kind": "TARGET_RUNTIME",
+      "owner": "src/m2-loopback.mjs#readBoundedM2Body + test/m2-loopback.test.mjs#P05",
+      "positive": "Authenticated incomplete body hits absolute read deadline, releases bounded in-flight slot; later legitimate turn succeeds; incomplete source never commits",
+      "negative": "Unbounded drip/partial body holds the only configured slot, no response deadline, or retained slot denies next authorized request",
+      "metric": "finite 100–15000ms body-read deadline; default 5000ms; max 8 in-flight; 0 slot leaks in test",
+      "depends_on": [
+        "P03",
+        "T02"
+      ],
+      "status": "REQUIRES_NEW_HEAD_CI"
+    },
+    {
+      "id": "N04",
+      "kind": "TARGET_RUNTIME",
+      "owner": "scripts/m2-mutants.mjs + test/m2-loopback.test.mjs#P04/P05",
+      "positive": "Six distinct syntactically valid physical source lesions kill their own green-preimage media and body-liveness oracles, with all original nine mutants still voting",
+      "negative": "String-prefix accept, q=0 tolerated, deadline disabled, capacity guard disabled, active slot not decremented, or mutation survivor reported as PASS",
+      "metric": "15/15 total physical source mutants killed; 0 invalid-anchor, broken-preimage or syntax-invalid mutants",
+      "depends_on": [
+        "P04",
+        "P05",
+        "N02"
+      ],
+      "status": "REQUIRES_NEW_HEAD_CI"
     }
   ],
   "acceptance": {
@@ -276,6 +338,7 @@
     "external": "BLOCKED_EXTERNAL",
     "m2_global": "BLOCKED_EXTERNAL",
     "merge": "HUMAN_REVIEW",
-    "release": "NOT_AUTHORIZED"
+    "release": "NOT_AUTHORIZED",
+    "http_hardening": "CANDIDATE_NEEDS_GREEN_SAME_SHA_CI"
   }
 }

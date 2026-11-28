@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {verifyM2Graph,verifyM2Roadmap} from '../scripts/m2-contract-check.mjs';
 const read=p=>JSON.parse(readFileSync(new URL('../'+p,import.meta.url),'utf8'));
-test('M2 G01: 16-leaf AND graph and linear roadmap are reachable and refuse external promotion',()=>{
+test('M2 G01: 19-leaf AND graph and linear roadmap are reachable and refuse external promotion',()=>{
  const c=read('contracts/m2-security-protocol.json'),r=read('contracts/m2-linear-roadmap.json');
  assert.deepEqual(verifyM2Graph(c),[]);
  assert.deepEqual(verifyM2Roadmap(r,c),[]);

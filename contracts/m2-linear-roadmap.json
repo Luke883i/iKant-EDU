@@ -43,11 +43,13 @@
         "P02",
         "P03",
         "T01",
-        "T02"
+        "T02",
+        "P04",
+        "P05"
       ],
       "owner": "MCP adapter",
-      "positive": "One text-only tool over loopback with discovery",
-      "negative": "Header spoof, origin mismatch, elevated tool refused",
+      "positive": "Discover and call single ephemeral tool; strict HTTP representation and bounded authenticated body read",
+      "negative": "Spoofed Origin, header, invalid MIME/q=0, slow authenticated bodies and permission escalation are refused",
       "rollback": "Revert opt-in adapter; legacy unchanged"
     },
     {
@@ -59,10 +61,11 @@
       "leaf_ids": [
         "N01",
         "N02",
-        "N03"
+        "N03",
+        "N04"
       ],
       "owner": "Target native CI",
-      "positive": "Green tests, red physical lesions",
+      "positive": "Full native suite, SDK v2 and 15 physical M2 mutations vote green on one commit",
       "negative": "Survivor blocks",
       "rollback": "Revert tests and CI"
     },
@@ -83,5 +86,16 @@
       "rollback": "No deployment authority"
     }
   ],
-  "stop_rule": "M2_LOCAL can pass with pinned CI; M2_GLOBAL remains blocked until all X leaves externally proven."
+  "stop_rule": "M2_LOCAL can pass with pinned CI; M2_GLOBAL remains blocked until all X leaves externally proven.",
+  "hardening": {
+    "first_red_commit": "7b6dd2a66a0410eba0540c719868bbacf1eacc80",
+    "red_oracle": "M2 P04: invalid application/json-extended returned 200 instead of expected 415 in GitHub native CI",
+    "scope": [
+      "media representation negotiation",
+      "absolute authenticated body-read deadline",
+      "in-flight slot recovery",
+      "physical mutation adequacy"
+    ],
+    "status": "NEW_HEAD_CI_REQUIRED"
+  }
 }
