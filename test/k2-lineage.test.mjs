@@ -1,0 +1,79 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
+import * as core from '../src/core.mjs';
+const fingerprint=s=>createHash('sha256').update(s).digest('hex');
+const norm=()=>core.initialState('student','lesson');
+const add=(state,sourceId,sourceFingerprint,claimId='claimA',statement='La fonte dice A',extra={})=>
+ core.addEvidence(state,{claimId,statement,sourceType:'document',sourceId,sourceFingerprint,...extra},'student','lesson').state;
+const f1=fingerprint('same original document bytes'),f2=fingerprint('different independently supplied document');
+test('K21 RED 01: exact core surface exists without a second writer/Gold',()=>{
+ assert.equal(typeof core.retractSourceFamily,'function','K21_RETRACTION_CONSUMER_MISSING');
+ assert.equal(typeof core.sourceFamilySummary,'function','K21_FAMILY_SUMMARY_CONSUMER_MISSING');
+});
+test('K21 02 SOURCE FAMILY: copied aliases count as one family without rewriting source IDs',()=>{
+ let s=add(norm(),'aliasA',f1);
+ s=add(s,'aliasB',f1);
+ assert.equal(s.claims.claimA.supports.length,2);
+ assert.equal(s.claims.claimA.supports[0].sourceId,'aliasA');
+ assert.equal(s.claims.claimA.supports[1].sourceId,'aliasB');
+ assert.equal(new Set(s.claims.claimA.supports.map(x=>x.familyKey)).size,1);
+ const total=core.sourceFamilySummary(s,{now:'2026-11-28T00:00:00.000Z'});
+ assert.equal(total.source_alias_count,2);
+ assert.equal(total.source_family_count,1);
+ assert.equal(total.verified_external,0);
+});
+test('K21 03 FAMILY IDENTITY: rebinding same alias to different family is rejected across claims',()=>{
+ let s=add(norm(),'same_id',f1);
+ assert.throws(()=>add(s,'same_id',f2,'claimB','Altra affermazione'),/SOURCE_FAMILY_REBIND_FORBIDDEN/);
+ assert.throws(()=>add(s,'bad', 'not-a-sha'),/invalid source fingerprint/i);
+});
+test('K21 04 selective retract: aliases gone from all dependent claims, unrelated sibling remains',()=>{
+ let s=add(norm(),'a',f1);
+ s=add(s,'b',f1);
+ s=add(s,'c',f2,'claimA','La fonte dice A');
+ s=add(s,'d',f1,'claimB','La fonte dice B');
+ s=add(s,'e',f2,'claimC','La fonte dice C');
+ const out=core.retractSourceFamily(s,{sourceFingerprint:f1},'student','lesson');
+ assert.deepEqual(out.affectedClaims.sort(),['claimA','claimB']);
+ assert.equal(out.state.claims.claimA.supports.length,1);
+ assert.equal(out.state.claims.claimA.supports[0].sourceId,'c');
+ assert.equal(out.state.claims.claimB,undefined);
+ assert.equal(out.state.claims.claimC.supports.length,1);
+ assert.ok(out.state.revokedSourceFingerprints.includes(f1));
+ assert.equal(out.physical_backup_erasure,'NOT_ATTESTED');
+ assert.throws(()=>add(out.state,'newAlias',f1),/SOURCE_FAMILY_REVOKED/);
+ assert.equal(core.retractSourceFamily(out.state,{sourceFingerprint:f1},'student','lesson').status,'ALREADY_REVOKED');
+});
+test('K21 05 freshness: expired evidence cannot count; source-dependent decision needs recheck',async()=>{
+ let s=add(norm(),'liveA',f1,'claimA','La fonte dice A',{sourceType:'live',observedAt:'2026-11-27T00:00:00.000Z',expiresAt:'2026-11-27T01:00:00.000Z'});
+ const stale=core.assessFreshness(s,'2026-11-28T00:00:00.000Z');
+ assert.equal(stale.length,1);
+ assert.equal(stale[0].status,'EXPIRED_CALLER_ATTRIBUTED_SOURCE');
+ assert.equal(core.sourceFamilySummary(s,{now:'2026-11-28T00:00:00.000Z'}).source_family_count,0);
+ const turn=await core.cognitiveTurn({text:'Controlla questa affermazione',state:s,principal:'student',session:'lesson',now:'2026-11-28T00:00:00.000Z'});
+ assert.ok(turn.result.integration.needs.includes('FRESH_SOURCE'));
+ assert.equal(turn.result.evidence.source_distinct_total,0);
+ assert.equal(turn.result.world.phenomenology,'UNKNOWN');
+});
+test('K21 06 fail closed: invalid clocks and forged families never promote a state',()=>{
+ let s=add(norm(),'a',f1,'claimA','La fonte dice A',{observedAt:'2026-11-27T00:00:00Z'});
+ assert.throws(()=>add(s,'b',f2,'claimB','La fonte dice B',{observedAt:'2026-11-28T00:00:00Z',expiresAt:'2026-11-27T00:00:00Z'}),/expiry before observation/i);
+ const broken=structuredClone(s);broken.claims.claimA.supports[0].familyKey='sha256:'+f2;
+ assert.throws(()=>core.validateState(broken,'student','lesson'),/family/i);
+});
+test('K21 07 scope and replay: revocation is scoped, has no provider, no signed truth and preserves backups disclaimer',()=>{
+ let alice=add(norm(),'a',f1),bob=core.initialState('other','lesson');
+ bob=core.addEvidence(bob,{claimId:'claimA',statement:'La fonte dice A',sourceId:'a',sourceType:'document',sourceFingerprint:f1},'other','lesson').state;
+ const result=core.retractSourceFamily(alice,{sourceFingerprint:f1},'student','lesson');
+ assert.equal(result.evidence_class,'CALLER_ATTRIBUTED_NOT_WORLD_VERIFIED');
+ assert.equal(result.state.scope,'student:lesson');
+ assert.equal(bob.claims.claimA.supports.length,1);
+ assert.throws(()=>core.retractSourceFamily(bob,{sourceFingerprint:f1},'student','lesson'),/scope mismatch/);
+});
+test('K21 08 no forged external identity: same hash is not independent source verification',()=>{
+ let s=add(norm(),'one',f1),t=core.sourceFamilySummary(s,{now:'2026-11-28T00:00:00.000Z'});
+ assert.equal(t.verified_external,0);
+ assert.equal(t.evidence_class,'CALLER_ATTRIBUTED_NOT_WORLD_VERIFIED');
+ assert.equal(s.claims.claimA.supports[0].verified_external,false);
+});
