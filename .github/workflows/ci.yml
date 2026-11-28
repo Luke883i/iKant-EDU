@@ -118,6 +118,12 @@ jobs:
         run: python3 scripts/mcp-release-mutants.py
       - name: Operator governance independent physical falsifiers
         run: node scripts/governance-mutants.mjs
+      - name: Sovereignty four-gate physical falsifiers
+        run: node scripts/sovereignty-mutants.mjs
+      - name: Sovereignty kernel identity barrier and raw SQLite denial
+        run: bash scripts/sovereignty-posix-isolation.sh
+      - name: Sovereignty kernel permission physical falsifiers
+        run: node scripts/sovereignty-posix-mutants.mjs
   native-failure-witness:
     needs: test
     if: ${{ always() && needs.test.outputs.first_failure != '' }}
