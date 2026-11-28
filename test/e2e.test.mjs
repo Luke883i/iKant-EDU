@@ -506,7 +506,9 @@ test('RECEIPT negative: altered answer, state, input or constitution is not a va
   const x=await turn(input);
   const q={state:x.state,result:x.result,text:input};
   assert.equal(verifyLocalTurnReceipt({...q,text:'Domanda diversa'}),false);
-  assert.equal(verifyLocalTurnReceipt({...q,result:{...x.result,answer:'Falsa prova'}}),false);
+  const wrongAnswer=structuredClone(x.result);wrongAnswer.answer='Falsa prova';
+  rehashK1PublicProjection(wrongAnswer); // preserve the independent historical answer-to-receipt guard
+  assert.equal(verifyLocalTurnReceipt({...q,result:wrongAnswer}),false);
   assert.equal(verifyLocalTurnReceipt({...q,state:{...x.state,seq:x.state.seq+1}}),false);
   const modified=structuredClone(x.state);modified.psyche.valence=0.7;
   assert.equal(verifyLocalTurnReceipt({...q,state:modified}),false);
@@ -1262,6 +1264,7 @@ test('R9 INTEGRATION: tampered hypothesis in plan with preserved receipt is stil
   const dr=structuredClone(r.result);
   dr.integration.faculties.horizon.time_claim='MODIFIED_NO_EXTERNAL_WORLD_CLAIM';
   dr.plan.integration.faculties.horizon.time_claim='MODIFIED_NO_EXTERNAL_WORLD_CLAIM';
+  rehashK1PublicProjection(dr); // the independent R9 receipt-integrity guard must still vote
   assert.equal(validateCognitiveIntegration(dr.integration),true);
   assert.equal(verifyLocalTurnReceipt({state:r.state,result:dr,text:'Valuta il costo e il rischio della scelta'}),false);
 });
