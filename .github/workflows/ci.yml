@@ -113,8 +113,8 @@ jobs:
           if test -f "$RUNNER_TEMP/ikant-falsify.log"; then
             issue="$(node --input-type=commonjs -e '
               const fs=require("fs"),s=fs.readFileSync(process.argv[1],"utf8");
-              const marker="{\\n  \\"schema\\": \\"ikant-local-physical-mutation/1\\"";
-              const p=s.lastIndexOf(marker);
+              const at=s.lastIndexOf("ikant-local-physical-mutation/1");
+              const p=at<0?-1:s.lastIndexOf("{",at);
               try{const j=JSON.parse(s.slice(p));const a=j.mutants.find(x=>x.outcome!=="KILLED");console.log(a?a.id+":"+a.outcome:"UNKNOWN_PHYSICAL_FAILURE");}
               catch{console.log("UNREADABLE_PHYSICAL_FALSIFY_REPORT");}
             ' "$RUNNER_TEMP/ikant-falsify.log" | tr -cd '[:print:]' | cut -c 1-145)"
