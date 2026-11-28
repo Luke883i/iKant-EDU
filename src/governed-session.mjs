@@ -54,12 +54,39 @@ function verdict(policy,evidence,answer=null){
  if(answer!==null&&answer.length>policy.max_answer_chars)return ['DENY','ANSWER_LENGTH_EXCEEDED'];
  return ['ADMIT_ATTRIBUTED','SOURCE_ATTRIBUTED_ONLY'];
 }
+
+const WITNESS_DOMAIN='IKANT_WITNESS_V1\0';
+function verifyWitnessPermit(permit,witnessPem,proof){
+ if(!permit||typeof permit!=='object'||!permit.event||
+    typeof permit.signature_base64!=='string')throw Error('WITNESS_PERMIT_REQUIRED');
+ let key;
+ try{key=createPublicKey(witnessPem);}catch{throw Error('WITNESS_TRUST_ROOT_INVALID');}
+ const e=permit.event;
+ if(key.asymmetricKeyType!=='ed25519'||e.schema!=='ikant-governance-witness-checkpoint/1'||
+    !Number.isSafeInteger(e.index)||e.index<1||
+    !/^[a-f0-9]{64}$/.test(e.decision_sha256??'')||
+    e.decision_sha256!==sha(canonical(proof))||
+    e.before_state_sha256!==proof.before_state_sha256||
+    e.after_state_sha256!==proof.after_state_sha256||
+    e.policy_id!==proof.policy_id||e.policy_revision!==proof.policy_revision||
+    e.scope!==proof.scope||e.request_id!==proof.request_id||
+    e.witness_key_sha256!==sha(key.export({type:'spki',format:'der'}))||
+    !verifySignature(null,Buffer.from(WITNESS_DOMAIN+canonical(e)),key,
+      Buffer.from(permit.signature_base64,'base64')))
+   throw Error('WITNESS_PERMIT_INVALID');
+ return Object.freeze(structuredClone(permit));
+}
+
 export function createGovernedSessionRuntime({
  vault=new StateVault(),principal='governance-local',provider=null,
- policyEnvelope,trustedPublicKeyPem,expectedPolicyId,minimumRevision
+ policyEnvelope,trustedPublicKeyPem,expectedPolicyId,minimumRevision,
+ witnessApprove=null,trustedWitnessPublicKeyPem=null
 }={}){
  if(!ID.test(principal))throw Error('GOVERNANCE_PRINCIPAL_INVALID');
  if(provider!==null&&typeof provider!=='function')throw Error('GOVERNANCE_PROVIDER_INVALID');
+ if((witnessApprove!==null||trustedWitnessPublicKeyPem!==null)&&
+   (typeof witnessApprove!=='function'||typeof trustedWitnessPublicKeyPem!=='string'))
+  throw Error('WITNESS_REQUIRED_CONFIG_INCOMPLETE');
  const authority=verifyPolicy(policyEnvelope,trustedPublicKeyPem,{expectedPolicyId,minimumRevision});
  const policy=authority.policy;
  const [policyPrincipal,policySession]=policy.scope.split(':');
@@ -97,8 +124,19 @@ export function createGovernedSessionRuntime({
    if(final==='DENY')return {state,noWrite:true,result:{
      status:'GOVERNANCE_DENIED',proof:record(a,state,evidence,final,why,
       null,null,proposed.result.answer)}};
-   return {...proposed,governanceProof:record(a,state,evidence,final,why,
-      proposed.result.answer,proposed)};
+   const governanceProof=record(a,state,evidence,final,why,proposed.result.answer,proposed);
+   let witnessPermit=null;
+   if(witnessApprove!==null){
+    const packet={policyEnvelope:structuredClone(policyEnvelope),before:structuredClone(state),
+      after:structuredClone(proposed.state),request:a.text,
+      answer:proposed.result.answer,receipt:structuredClone(proposed.result.receipt),
+      proof:structuredClone(governanceProof)};
+    witnessPermit=verifyWitnessPermit(await witnessApprove(packet),
+      trustedWitnessPublicKeyPem,governanceProof);
+   }
+   // A required witness signs the proposal BEFORE StateVault commits. A crash after
+   // witness approval can leave a witness checkpoint ahead: fail closed until reconciled.
+   return {...proposed,governanceProof,witnessPermit};
   },{durable:false,eventType:'GOVERNED_TURN'});
   if(output.noWrite===true)return Object.freeze({
     schema:'ikant-governed-turn/1',status:'GOVERNANCE_DENIED',
@@ -108,9 +146,17 @@ export function createGovernedSessionRuntime({
     text:a.text,principal,session:a.session}))throw Error('GOVERNANCE_POSTCOMMIT_INVALID');
   return Object.freeze({schema:'ikant-governed-turn/1',status:'PASS_SCOPED',
    new_turn:true,answer:output.result.answer,core_receipt:output.result.receipt,
-   proof:output.governanceProof,persistence:output.persistence,
+   proof:output.governanceProof,witness_permit:output.witnessPermit,
+   persistence:output.persistence,
    external_customer_authority:'NOT_ATTESTED'});
  }
  return Object.freeze({turn,vault,policy_id:policy.policy_id,policy_revision:policy.revision,
   close(){vault.close();}});
+}
+
+export function createWitnessedSessionRuntime(options={}){
+ if(!options||typeof options.witnessApprove!=='function'||
+    typeof options.trustedWitnessPublicKeyPem!=='string')
+   throw Error('WITNESSED_PATH_REQUIRES_INDEPENDENT_APPROVAL');
+ return createGovernedSessionRuntime(options);
 }
