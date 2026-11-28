@@ -63,7 +63,8 @@ test('LOCAL_FIRST G04: a partial but verified leaf is progress; no evidence stal
  const stalled=replayLocalWork(canon,audit,[good]).final;
  assert.equal(stalled.status,'BLOCK_AND_REPLAN_LOCAL_ONLY');
  assert.equal(stalled.no_progress_tail,1);
- assert.throws(()=>replayLocalWork(canon,audit,[good,round(2,A,'K2.LINEAGE',[])],trusted),/CONTINUATION_LOCAL_STALL_REQUIRES_REPLAN/);
+ assert.equal(replayLocalWork(canon,audit,[good,round(2,A,'K2.LINEAGE',[])],trusted).final.status,'BLOCK_AND_REPLAN_LOCAL_ONLY');
+ assert.throws(()=>replayLocalWork(canon,audit,[good,round(2,A,'K2.LINEAGE',[]),round(3,A,'K2.LINEAGE',[])],trusted),/CONTINUATION_LOCAL_STALL_REQUIRES_REPLAN/);
 });
 test('LOCAL_FIRST G05: stale HEAD cannot inherit local readiness, fake NEXT/global PASS cannot be asserted',()=>{
  const canon=c(),audit=a(),ids=firstIds(canon,audit);
