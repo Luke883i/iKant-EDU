@@ -6,6 +6,7 @@ import {join} from 'node:path';
 import {execFileSync} from 'node:child_process';
 import {buildRelease} from '../scripts/k1-build.mjs';
 import {verifyRelease} from '../scripts/k1-verify-build.mjs';
+import {forgeOmittedTrackedSource} from '../scripts/k1-omission-falsifier.mjs';
 const sha=()=>execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim();
 const tree=()=>execFileSync('git',['rev-parse','HEAD^{tree}'],{encoding:'utf8'}).trim();
 test('K1b: two clean same-Git-tree builds and exact source/SBOM archive readback', {timeout:45000},()=>{
@@ -45,6 +46,21 @@ test('K1b negative: altered archive/SBOM/manifest/evidence/HEAD/tree fail indepe
   assert.throws(()=>buildRelease({outputDir:dir,expectedHead:'0'.repeat(40),expectedTree:gitTree}),/K1_BUILD_HEAD_DRIFT/);
  }finally{rmSync(dir,{recursive:true,force:true});}
 });
+
+test('K1b RED: omitted tracked source must fail even after recomputing all self-hashes',{timeout:45000},()=>{
+ const dir=mkdtempSync(join(tmpdir(),'ikant-k1-omission-red-'));
+ try{
+  const head=sha(),gitTree=tree();
+  buildRelease({outputDir:dir,expectedHead:head,expectedTree:gitTree});
+  assert.equal(verifyRelease({directory:dir,expectedHead:head,expectedTree:gitTree}).status,'PASS_SCOPED_LOCAL_DIGEST_NOT_SIGNATURE');
+  const forged=forgeOmittedTrackedSource(dir);
+  assert.equal(forged.removed,'src/faculties.mjs');
+  assert.throws(()=>verifyRelease({directory:dir,expectedHead:head,expectedTree:gitTree}),
+   /K1_VERIFY_SOURCE_INVENTORY_MISMATCH/,
+   'manifest and archive cannot omit a HEAD-owned source despite matching unsigned hashes');
+ }finally{rmSync(dir,{recursive:true,force:true});}
+});
+
 test('K1b signing authority is distinct from local builder and impossible to self-attest',()=>{
  const c=JSON.parse(readFileSync(new URL('../contracts/k1-global-dod.json',import.meta.url),'utf8'));
  const b=c.leaves.find(x=>x.id==='B_INDEPENDENT');assert.equal(b.layer,'EXTERNAL');assert.equal(b.status,'BLOCKED_EXTERNAL');
