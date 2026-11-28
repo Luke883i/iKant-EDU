@@ -19,18 +19,23 @@ test('M2 SDK01: official v2 SDK negotiates modern era, discovers one tool and re
  const url=new URL('http://127.0.0.1:'+fixture.server.address().port+'/mcp');
  const cli=new Client({name:'ikant-m2-official-check',version:'1.0.0'},
   {versionNegotiation:{mode:{pin:'2026-07-28'}}});
+ let phase='connect';
  try{
   const transport=new StreamableHTTPClientTransport(url,{requestInit:{headers:{Authorization:'Bearer '+testToken()}}});
   await cli.connect(transport);
   assert.equal(cli.getProtocolEra(),'modern');
+  phase='listTools';
   const tools=await cli.listTools();
   assert.deepEqual(tools.tools.map(x=>x.name),['ikant_turn']);
+  phase='callTool';
   const turn=await cli.callTool({name:'ikant_turn',arguments:{text:'Quali sono i limiti delle prove?',requestId:'m2_sdk_001',session:'edu'}});
   assert.equal(turn.resultType,'complete');
   assert.equal(turn.structuredContent?.status,'PASS_SCOPED');
   assert.equal(typeof turn.structuredContent?.answer,'string');
+  phase='retry';
   const retry=await cli.callTool({name:'ikant_turn',arguments:{text:'Quali sono i limiti delle prove?',requestId:'m2_sdk_001',session:'edu'}});
   assert.equal(retry.structuredContent?.status,'ALREADY_APPLIED');
   assert.equal(retry.structuredContent?.answer,null);
- }finally{await cli.close().catch(()=>{});await new Promise(resolve=>fixture.server.close(resolve));}
+ }catch(e){process.stderr.write('M2_SDK_DIAGNOSTIC='+phase+':'+String(e?.message??e).replace(/[^A-Za-z0-9:_ -]/g,' ').slice(0,130)+'\n');throw e;}
+ finally{await cli.close().catch(()=>{});await new Promise(resolve=>fixture.server.close(resolve));}
 });

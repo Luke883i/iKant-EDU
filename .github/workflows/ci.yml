@@ -186,7 +186,7 @@ jobs:
             exit 1
           fi
           if ! node --test checks/m2-sdk-client.test.mjs 2>&1 | tee "$RUNNER_TEMP/m2-sdk-test.log"; then
-            detail=$(grep -m1 -E '^  error:|^    code:|ERR_|Error:|Cannot find|not ok ' "$RUNNER_TEMP/m2-sdk-test.log" | tr -cd '[:print:]' | cut -c 1-150 || true)
+            detail=$(grep -m1 -E 'M2_SDK_DIAGNOSTIC=|^  error:|^    code:|ERR_|Error:|Cannot find|not ok ' "$RUNNER_TEMP/m2-sdk-test.log" | tr -cd '[:print:]' | cut -c 1-150 || true)
             printf 'first_sdk_error=%s\n' "${detail:-SDK_PROTOCOL_ORACLE_FAILED}" >> "$GITHUB_OUTPUT"
             exit 1
           fi
