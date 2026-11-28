@@ -1,9 +1,24 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-
-test('R29 RED: exactly one canonical executable roadmap with six ordered milestones',()=>{
- const c=JSON.parse(readFileSync(new URL('../contracts/canonical-roadmap.json',import.meta.url),'utf8'));
- assert.equal(c.schema,'ikant-edu-canonical-roadmap/1');
- assert.deepEqual(c.stages.map(x=>x.id),['K0','K1','K2','K3','K4','K5']);
+import {verifyCanonicalRoadmap,verifyCanonicalFiles,renderCanonicalRoadmap} from '../scripts/canonical-roadmap-check.mjs';
+const load=()=>JSON.parse(readFileSync(new URL('../contracts/canonical-roadmap.json',import.meta.url),'utf8'));
+const files=()=>Object.fromEntries(load().archived_roadmaps.map(p=>[p,JSON.parse(readFileSync(new URL('../'+p,import.meta.url),'utf8'))]));
+test('R29 canonical one-source six-stage roadmap and archived predecessors are valid',()=>{
+ const c=load();assert.deepEqual(verifyCanonicalRoadmap(c,{legacySources:files()}),[]);
+ assert.deepEqual(verifyCanonicalFiles(),[]);
+ assert.equal(renderCanonicalRoadmap(c),readFileSync(new URL('../docs/ROADMAP.md',import.meta.url),'utf8'));
+});
+test('R29 false external PASS, cycle, missing leaf, duplicated owner mapping and fake baseline are rejected',()=>{
+ const c=load(),old=files();const mutate=(fn)=>{const v=structuredClone(c);fn(v);return verifyCanonicalRoadmap(v,{legacySources:old}).join(',');};
+ assert.match(mutate(v=>v.stages[2].status='PASS_SCOPED'),/UNATTESTED_PASS|PREMATURE_STATUS_PROMOTION/);
+ assert.match(mutate(v=>v.stages[3].needs=['K3']),/NOT_LINEAR/);
+ assert.match(mutate(v=>v.stages.pop()),/STAGE_COUNT_DRIFT/);
+ assert.match(mutate(v=>v.stages[4].covers=v.stages[4].covers.filter(x=>x!=='M2_GLOBAL')),/MISSING_CROSSWALK|M2_GLOBAL_BEFORE_STAGING/);
+ assert.match(mutate(v=>v.stages[3].covers.push('M2_GLOBAL')),/DUPLICATE_CROSSWALK|M2_GLOBAL_BEFORE_STAGING/);
+ assert.match(mutate(v=>v.stages[5].scientific_note='W5 requires Render'),/W5_FALSE_RENDER_DEPENDENCY/);
+ assert.match(mutate(v=>v.baseline.main_head='0'.repeat(40)),/UNPINNED_SOURCE|SOURCE_CI_EVIDENCE_DRIFT/);
+ assert.match(mutate(v=>v.stop.release='AUTHORIZED'),/FALSE_EXTERNAL_AUTHORITY/);
+ const forged=structuredClone(old);forged['contracts/m1-linear-roadmap.json'].roadmap_authority='LIVE';
+ assert.match(verifyCanonicalRoadmap(c,{legacySources:forged}).join(','),/COMPETING_ACTIVE_ROADMAP/);
 });
