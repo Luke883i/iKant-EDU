@@ -27,7 +27,7 @@ for key,rel,needle,replacement in mutations:
    results.append({'id':key,'status':'INVALID_BASELINE_ORACLE','exit':pre.returncode})
    continue
   if key=='change_source_blob_pin':
-   pins=re.findall(r"'src/core\\.mjs':'([0-9a-f]{40})'",s)
+   pins=re.findall(r"'src/core\.mjs':'([0-9a-f]{40})'",s)
    if len(pins)!=1:raise ValueError('Owner core pin absent or ambiguous')
    needle=pins[0]
   if not needle or s.count(needle)!=1:raise ValueError('Mutant anchor absent or ambiguous '+key)
