@@ -74,6 +74,9 @@ try{
   }
  }finally{try{unlinkSync(omissionTmp);}catch{}}
 }finally{rmSync(dir,{recursive:true,force:true});}
+const expected=[...lesions.map(x=>x[0]),'source_inventory_guard_off'];
 const killed=results.filter(x=>x.status==='KILLED').length;
-console.log('K1B_PHYSICAL_RESULTS='+JSON.stringify({total:lesions.length,killed,results}));
-if(killed!==lesions.length)process.exitCode=1;
+const allKilled=results.length===expected.length &&
+ results.every((x,i)=>x.name===expected[i]&&x.status==='KILLED');
+console.log('K1B_PHYSICAL_RESULTS='+JSON.stringify({total:expected.length,killed,allKilled,results}));
+if(!allKilled)process.exitCode=1;
