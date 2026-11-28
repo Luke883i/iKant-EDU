@@ -35,6 +35,7 @@ export function verifyK23(dod,audit,roadmap,test,core){
   if(!test.includes("test('"+leaf.oracle))errors.push('K23_MISSING_NATIVE_ORACLE:'+leaf.id);
   if(typeof leaf.negative!=='string'||leaf.negative.length<24||typeof leaf.owner!=='string'||leaf.owner.length<19)errors.push('K23_UNDEFINED_COUNTEREXAMPLE:'+leaf.id);
  }
+ if(!test.includes("test('K23 19: same-state cognitive integration"))errors.push('K23_PREMATURE_POLICY_ORACLE_MISSING');
  for(const name of ['deriveCognitiveDelta','applyCognitiveDelta','revertCognitiveDelta','cognitiveRevisionView'])
   if(!core.includes('export function '+name+'('))errors.push('K23_MISSING_EXISTING_CORE_CONSUMER:'+name);
  if(dod.abstract_dod?.length<200||dod.global_engineering_dod?.length<260||

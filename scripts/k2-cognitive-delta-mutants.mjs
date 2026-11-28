@@ -21,7 +21,8 @@ const mutants=[
  ['unvalidated_active_delta',"if(value.cognitiveDeltas!==undefined)validateCognitiveDeltaLedger(value);","if(false)validateCognitiveDeltaLedger(value);",'K23 11'],
  ['repeated_rollback_accepted',"if(d.status==='REVERTED')return {state:next,status:'ALREADY_REVERTED',noWrite:true};","if(false)return {state:next,status:'ALREADY_REVERTED',noWrite:true};",'K23 04'],
  ['outcome_only_retraction_not_invalidated',"retireCognitiveDeltas(next,outcomeDependent);","if(false)retireCognitiveDeltas(next,outcomeDependent);",'K23 17'],
- ['working_revision_view_masked',"working_status:current?.next??'UNREVIEWED'","working_status:'UNREVIEWED'",'K23 18']
+ ['working_revision_view_masked',"working_status:current?.next??'UNREVIEWED'","working_status:'UNREVIEWED'",'K23 18'],
+ ['premature_next_turn_policy_mutation',"const priority=needs[0]??(memory.length?'CONTEXTUAL_ANSWER':'DIRECT_ANSWER');","const priority=(state.cognitiveDeltas?.some(x=>x.status==='APPLIED')?'RECHECK_REPORTED_DISAGREEMENT':needs[0])??(memory.length?'CONTEXTUAL_ANSWER':'DIRECT_ANSWER');",'K23 19']
 ];
 const run=(dir,oracle)=>spawnSync(process.execPath,['--test','--test-name-pattern',oracle,'test/k2-cognitive-delta.test.mjs'],
  {cwd:dir,encoding:'utf8',timeout:25000,maxBuffer:2000000});

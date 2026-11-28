@@ -58,3 +58,7 @@ L'esito K2.2 non è necessariamente registrato come arco di supporto nella claim
 ### Vista consultabile della revisione
 
 Il core rende disponibile `cognitiveRevisionView` in sola lettura: restituisce UNREVIEWED prima di K2.3, la rappresentazione prudente dopo l'applicazione, e nuovamente UNREVIEWED dopo la compensazione. Il test K23 18 verifica queste tre condizioni e confronta claim e calibrazione invariati; un quindicesimo mutante fisico forza la vista a UNREVIEWED e deve essere eliminato. Questo **non** collega ancora la rappresentazione alla politica di scelta, riservata a K2.4.
+
+### K2.4 non anticipata: prova same-state
+
+Il test K23 19 confronta `integrateCognitiveFrame` sul medesimo input cognitivo, con e senza delta attivo: la rappresentazione di lavoro differisce, ma la scelta non deve essere stata modificata da K2.3. Un sedicesimo mutante fisico introduce un collegamento prematuro alla priorità del turno e il test deve eliminarlo. In K2.4 il vincolo verrà volutamente aggiornato con un test di ablation causale indipendente.

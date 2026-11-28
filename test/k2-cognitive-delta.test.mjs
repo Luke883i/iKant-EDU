@@ -192,3 +192,14 @@ test('K23 18: active cognitive revision is observable and logical undo restores 
  assert.deepEqual(reverted.state.claims,s.claims);
  assert.deepEqual(reverted.state.calibration,s.calibration);
 });
+
+test('K23 19: same-state cognitive integration is unchanged before K2.4 consumer connects delta',()=>{
+ const s=ready(),d=proposal(s),a=apply(s,d);
+ const intent=core.understandIntent('Verifica la previsione con le fonti');
+ const options={intent,psyche:s.psyche,now:T2};
+ const control=core.integrateCognitiveFrame({...options,state:s});
+ const treated=core.integrateCognitiveFrame({...options,state:a.state});
+ assert.deepEqual(treated,control);
+ assert.equal(core.cognitiveRevisionView(a.state,{claimId:'weather'},P,S).working_status,
+  'RECHECK_REPORTED_DISAGREEMENT');
+});
