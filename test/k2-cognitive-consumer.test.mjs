@@ -147,3 +147,11 @@ test('K24 15: K2.4 does not mutate the old state, the claim status or calibrated
  assert.equal(o.result.calibration.total,0);
  assert.equal(o.result.external_benefit,'NOT_MEASURED');
 });
+
+test('K24 16: conditional local policy cannot forge an independent issuer or material-action authority',()=>{
+ const {with:treated}=fixture(),actual=plan(treated);
+ assert.equal(actual.cognitive_delta_consumer.external_truth,false);
+ assert.equal(actual.cognitive_delta_consumer.material_action_authorized,false);
+ assert.equal(actual.cognitive_delta_consumer.source,'CALLER_FIXTURE_NOT_WORLD_VERIFIED');
+ assert.equal(actual.integration.action_authorized,false);
+});
