@@ -91,7 +91,7 @@ export function replayContinuation(c,a,rounds=c.refactor_hypothesis.continuation
   const closed=[];
   const k0Prerequisites=a.dod.filter(x=>x.canonical_primary_stage==='K0').map(x=>x.id);
   for(const s of steps){
-   const okay=prevClosed&&(s.id!=='K1.REVIEW'||k0Prerequisites.every(auditPass))&&s.audit4_owner_ids.every(auditPass)&&s.gates.every(g=>verified.has(g.id));
+   const okay=prevClosed&&(s.id!=='K1.REVIEW'||k0Prerequisites.every(id=>auditPass(id)))&&s.audit4_owner_ids.every(id=>auditPass(id))&&s.gates.every(g=>verified.has(g.id));
    if(okay)closed.push(s.id);else prevClosed=false;
   }
   const missingDod=a.dod.map(x=>x.id).filter(id=>!auditPass(id));
