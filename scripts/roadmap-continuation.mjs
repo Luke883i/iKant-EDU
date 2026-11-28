@@ -134,14 +134,14 @@ if(process.argv[1]===fileURLToPath(import.meta.url)){
  try{
   const c=JSON.parse(readFileSync(resolve(root,'contracts/canonical-roadmap.json'),'utf8'));
   const a=JSON.parse(readFileSync(resolve(root,'contracts/audit4-reflection2-source.json'),'utf8'));
-  const errors=verifyContinuationContract(c,a);
+  const errors=[...verifyContinuationContract(c,a),...verifyLocalWorkPolicy(c,a)];
   if(errors.length)fail(errors.join(','));
   const report=replayContinuation(c,a);
   // Fail closed whenever an asserted historical round claims progression without independent replay.
   if(report.final.status==='BLOCK_AND_REPLAN')fail('NO_PROGRESS_STOP');
   console.log(JSON.stringify({schema:report.schema,status:report.final.status,policy:report.policy,
    leaves:report.final.typed_total,dod:report.final.audit_dod_total,findings:report.final.audit_findings_total,
-   rounds:report.reports.length,next:report.final.next_step,unattested:'NO_VERIFIER_IN_CLI'}));
+   rounds:report.reports.length,next:report.final.next_step,local_next:replayLocalWork(c,a).final.next_step.slice,unattested:'NO_VERIFIER_IN_CLI'}));
  }catch(e){console.error(String(e.message));process.exitCode=1;}
 }
 
@@ -228,11 +228,13 @@ export function replayLocalWork(c,a,rounds=[],verifyEvidence=null){
   const current=nextId?stageMap.get(nextId):null;
   const wanted=current?[...current.audit4_owner_ids.filter(id=>!deferred.has(id)).filter(id=>!localDodPass(id)),...current.gates.filter(g=>g.layer!=='EXTERNAL'&&!verified.has(g.id)).map(g=>g.id)]:[];
   const next=nextId?{slice:nextId,leaf:wanted[0]??null,mode:'LOCAL_SAFE_ONLY'}:null;
-  const gained=ready.filter(id=>!(prior?.ready_slices??[]).includes(id));
+  const accepted_ids=[...verified].sort();
+  const before=prior?.head_sha===round.head_sha?new Set(prior?.accepted_ids??[]):new Set();
+  const gained=accepted_ids.filter(id=>!before.has(id));
   const noProgressTail=gained.length===0?(prior?.no_progress_tail??0)+1:0;
   const status=noProgressTail>0?'BLOCK_AND_REPLAN_LOCAL_ONLY':next?'LOCAL_WORK_CONTINUES':'LOCAL_PROTOTYPES_READY_EXTERNAL_DEFERRED';
   const report={iteration:i+1,head_sha:round.head_sha,selected_slice:round.selected_slice,
-   ready_slices:ready,next_step:next,status,no_progress_tail,
+   ready_slices:ready,accepted_ids,gained,next_step:next,status,no_progress_tail,
    deferred_external:[...p.external_gate_ids,...p.deferred_audit_ids],
    refused_claims:invalid,rollback:round.rollback,
    global_next:'K1.REVIEW',global_acceptance:'BLOCKED_EXTERNAL_NOT_WAIVED'};
@@ -250,5 +252,5 @@ export function replayLocalWork(c,a,rounds=[],verifyEvidence=null){
 
 export function renderLocalWorkPolicy(p){
  if(p?.schema!=='ikant-cora-local-first-deferred/1')return '';
- return "\n### CORA · Sviluppo locale prima delle approvazioni esterne\n\n**Regola:** le approvazioni esterne sono `DEFERRED_NOT_WAIVED_NOT_APPROVED`, non eliminate. La chiusura globale rimane K1.REVIEW → ... → K5.VALUE, con tutti gli AND necessari. Sulla stessa roadmap si può invece avanzare in modalità `LOCAL_SAFE_ONLY` senza credenziali reali, deployment o auto-certificazioni.\n\n**Prossimo sviluppo realizzabile:** `K2.LINEAGE` con fixture, deduplicazione delle fonti, ritrattazione selettiva, test positivi e negativi sulla HEAD Git. La revisione K1, l'issuer OAuth, la verifica privacy, Render live, ChatGPT workspace, valutatori e trial ciechi restano esterni, registrati come mancanti.\n\n| Slice | Noi due possiamo sviluppare e testare | Richiede soggetto o prova esterna prima di chiudere globalmente |\n| --- | --- | --- |\n| K2.LINEAGE | Dedupe source families, local revocation and expiry against fixtures; no real issuer claim | Trusted issuer/OAuth, external privacy/security reviewer, actual consent |\n| K2.PRECOMMIT | Deterministic signed-structure forecast before synthetic outcomes, claim-specific revisions | Independent externally authenticated truth/outcome issuer |\n| K2.DELTA | Build a pure versioned delta with StateVault's existing single writer | Independent reality check on observations and any final outcome validity |\n| K2.CONSUMER | Make actual next-turn choice depend on bounded delta with same-model local ablation | Independent end-user quality evaluation, true outcome labels |\n| K3.STAGING | Prepare signed release packet, TLS/auth/rollback checks in isolated target-native or loopback fixtures | Actual Render tenant/project ownership, live signed deployment, reviewer admission |\n| K4.CHATGPT | Implement MCP descriptor/identity/retry and local SDK and restart/100-turn simulation | Authorized actual ChatGPT workspace owner and native client observation |\n| K5.VALUE | Preregister six-arm experiment, same LLM held-out protocol, ablations, cost and risk metrics | Independent blinded participants and evaluators, authorized model/provider accounts |\n\n**Confine di sicurezza:** un test con fixture o SDK loopback non diventa una firma OAuth, un rilascio Render, un client ChatGPT nativo o una prova di efficacia sugli utenti. Dopo ogni slice si rivalutano le 24 foglie, i 42 DoD e i 39 finding. `LOCAL_PROTOTYPE_ONLY_NOT_RELEASE_OR_TRUTH` non può promuovere K1/K2/K3/K4/K5 a PASS. Nessun numero fisso di PR future.\n";
+ return "\n### CORA · Sviluppo locale prima delle approvazioni esterne\n\n**Regola:** le approvazioni esterne sono `DEFERRED_NOT_WAIVED_NOT_APPROVED`, non eliminate. La chiusura globale rimane K1.REVIEW → ... → K5.VALUE, con tutti gli AND necessari. Sulla stessa roadmap si può invece avanzare in modalità `LOCAL_SAFE_ONLY` senza credenziali reali, deployment o auto-certificazioni.\n\n**Prossimo sviluppo realizzabile:** `K2.LINEAGE` con fixture, deduplicazione delle fonti, ritrattazione selettiva, test positivi e negativi sulla HEAD Git. La revisione K1, l'issuer OAuth, la verifica privacy, Render live, ChatGPT workspace, valutatori e trial ciechi restano esterni, registrati come mancanti.\n\n| Slice | Noi due possiamo sviluppare e testare | Richiede soggetto o prova esterna prima di chiudere globalmente |\n| --- | --- | --- |\n"+p.local_slices.map(s=>'| '+s.id+' | '+s.local_deliverable.replace(/\\|/g,'\\\\|')+' | '+s.external_deferred.replace(/\\|/g,'\\\\|')+' |').join('\n')+"\n\n**Confine di sicurezza:** un test con fixture o SDK loopback non diventa una firma OAuth, un rilascio Render, un client ChatGPT nativo o una prova di efficacia sugli utenti. Dopo ogni slice si rivalutano le 24 foglie, i 42 DoD e i 39 finding. `LOCAL_PROTOTYPE_ONLY_NOT_RELEASE_OR_TRUTH` non può promuovere K1/K2/K3/K4/K5 a PASS. Nessun numero fisso di PR future.\n";
 }
