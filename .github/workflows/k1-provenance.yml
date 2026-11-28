@@ -116,7 +116,8 @@ jobs:
     name: "K1 failing oracle: ${{ needs['k1-reproducibility-and-denials'].outputs.first_k1_failure }}"
     runs-on: ubuntu-latest
     steps:
-      - run: echo "Diagnostic only: failed K1 job remains red."
+      - run: |
+          echo "Diagnostic only: failed K1 job remains red."
 
   k1-failure-detail:
     needs: k1-reproducibility-and-denials
@@ -124,4 +125,5 @@ jobs:
     name: "K1 failure detail: ${{ needs['k1-reproducibility-and-denials'].outputs.first_k1_detail }}"
     runs-on: ubuntu-latest
     steps:
-      - run: echo "Diagnostic only."
+      - run: |
+          echo "Diagnostic only."
