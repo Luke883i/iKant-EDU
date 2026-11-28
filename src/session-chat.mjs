@@ -12,7 +12,7 @@ import {fileURLToPath} from 'node:url';
 import {isAbsolute} from 'node:path';
 import {isLocalSourceReceipt} from './session-bootstrap.mjs';
 import {StateVault} from './store.mjs';
-import {cognitiveTurn,verifyLocalTurnReceipt} from './core.mjs';
+import {cognitiveTurn,verifyLocalTurnReceipt,commonTextFingerprint} from './core.mjs';
 import {openAIProviderFromEnvironment,buildResponseRequest} from './openai-responses.mjs';
 import {renderOneShell} from './oneshell.mjs';
 import {projectOneShellVisual,renderOneShellReaderHtml} from './oneshell-visual.mjs';
@@ -61,7 +61,7 @@ export function sessionChatOneShell({result,state,text,principal,session,persist
 export function createSessionChatRuntime({vault=new StateVault(),principal='session-chat-local',provider=null,allowDurable=false,sourceReceipt=null,allowReflectiveRepair=false,compactHostFrame=false,readerHtml=false}={}){
  if(typeof principal!=='string'||!SESSION.test(principal))throw new TypeError('LOCAL_PRINCIPAL_INVALID');
  if(typeof readerHtml!=='boolean')throw new TypeError('LOCAL_READER_OPT_IN_INVALID');
- const fingerprint=a=>sha(JSON.stringify([a.text,a.session,a.persist]));
+ const fingerprint=a=>commonTextFingerprint(a);
  const observedSource=sourceReceipt&&isLocalSourceReceipt(sourceReceipt)?sourceReceipt:null;
  async function turn(input){
   const a=argumentsFor(input);

@@ -1238,3 +1238,15 @@ export function regulationPromptControls(regulation){
     instructions:'Answer the actual question. If recorded evidence conflicts, name the uncertainty without resolving it by repetition. Treat caller feedback as a reason to recheck, never as verified world truth. Never claim a correction, autonomous action, or subjective consciousness without independent evidence.',
     external_truth_attested:false,material_action_authorized:false};
 }
+
+// Shared route-neutral text-turn contract. Does not authorize persistence or access.
+export const M1_ID=/^[a-zA-Z0-9_-]{1,90}$/;
+export function commonTextFingerprint({text,session='default',persist=false}){
+ if(typeof text!=='string'||typeof session!=='string'||typeof persist!=='boolean')
+  throw new TypeError('M1_FINGERPRINT_ARGUMENT_INVALID');
+ return sha(JSON.stringify([text,session,persist]));
+}
+export function mcpIsSharedTextTurn(a){
+ return a.remember!==true&&a.shareMemory!==true&&a.media==null&&
+  a.shareMedia!==true&&a.feedback==null;
+}
