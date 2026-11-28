@@ -1,4 +1,5 @@
 import {deflateSync} from 'node:zlib';
+import {createHash} from 'node:crypto';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { mkdtempSync, rmSync, readFileSync, writeFileSync, symlinkSync, statSync, cpSync } from 'node:fs';
@@ -17,6 +18,16 @@ import { MCP_PROTOCOL_VERSION,TOOLS,createMcpRuntime,runHttp,injectedProviderFro
 const fresh=(p='local',s='default')=>initialState(p,s);
 const turn=(text,state=fresh(),extra={})=>cognitiveTurn({text,state,...extra});
 const text=(s)=>JSON.stringify(s);
+// K1a is an additional self-receipt projection guard. To falsify the
+// independent historical R7 digest and plan-consistency guards, recompute
+// *only* the new outer checksum before asserting the old negative oracle.
+const rehashK1PublicProjection=(result)=>{
+  const {receipt,...coreOwned}=result;
+  const stable=x=>JSON.stringify(x,(k,v)=>v&&!Array.isArray(v)&&typeof v==='object'
+    ? Object.keys(v).sort().reduce((out,key)=>(out[key]=v[key],out),{}):v);
+  result.receipt.public_projection_sha256=createHash('sha256').update(stable(coreOwned)).digest('hex');
+  return result;
+};
 const temp=()=>mkdtempSync(join(tmpdir(),'ikant-edu-e2e-'));
 
 // One named positive, negative and (where meaningful) ablation witness for every Gold.
@@ -803,6 +814,7 @@ test('INTEGRATION negative: falsified integration is detected by public receipt 
   const bad=structuredClone(r.result);bad.integration.priority='FORGED_PROOF';
   assert.equal(verifyLocalTurnReceipt({state:r.state,result:bad,text:'Spiegami il sistema'}),false);
   const bad2=structuredClone(r.result);bad2.plan.integration={...bad2.plan.integration,priority:'FORGED_PROOF'};
+  rehashK1PublicProjection(bad2);
   assert.equal(validateCognitiveIntegration(bad2.integration),true);
   assert.equal(verifyLocalTurnReceipt({state:r.state,result:bad2,text:'Spiegami il sistema'}),false);
 });
@@ -859,6 +871,7 @@ test('INTEGRATION receipt content: schema-valid drift cannot match original dige
   // Schema-valid drift exercises the SHA verifier independently of the stricter R9 semantic checks.
   changed.integration.faculties.horizon.time_claim='REWRITTEN_UNVERIFIED_PROJECTION';
   changed.plan.integration.faculties.horizon.time_claim='REWRITTEN_UNVERIFIED_PROJECTION';
+  rehashK1PublicProjection(changed); // independently exercise the original R7 SHA guard
   assert.equal(validateCognitiveIntegration(changed.integration),true);
   assert.equal(verifyLocalTurnReceipt({state:r.state,result:changed,text:'Spiegami l epistemica'}),false);
 });
