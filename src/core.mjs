@@ -502,7 +502,7 @@ export function cognitiveRevisionView(state,{claimId},principal='local',session=
  const current=(state.cognitiveDeltas??[]).find(d=>d.claimId===claimId&&d.status==='APPLIED');
  return {schema:'ikant-edu-cognitive-revision-view/1',scope:state.scope,claimId,
   working_status:current?.next??'UNREVIEWED',deltaSha256:current?.deltaSha256??null,
-  external_truth:'NOT_ATTESTED',decision_effect:'NOT_CONNECTED_K2_4'};
+  external_truth:'NOT_ATTESTED',decision_effect:current?'CONDITIONAL_K2_4_CORE_CONSUMER':'NONE'};
 }
 
 // A compensating state event restores the prior active view without deleting
@@ -879,6 +879,43 @@ export function validateCognitiveIntegration(frame) {
   return frame.semantics==='DECLARED_WIRING_AND_OBSERVED_PREDECISION_CONSUMPTION_NOT_WORLD_TRUTH';
   } catch {return false;} // Untrusted/corrupt projections must fail closed, never crash validation.
 }
+// K2.4: no second planner, writer or evidence source. This is a conservative
+// claim-local gate for K2.3 already APPLIED and source-bound working deltas.
+// Only an explicit complete claim mention is eligible: lexical overlap by itself
+// cannot let a caller fixture alter a decision on a different subject.
+function applicableCognitiveDelta(state,intent,frame,ablateCognitiveDelta=false){
+ if(ablateCognitiveDelta||!Array.isArray(state.cognitiveDeltas)||
+    !state.cognitiveDeltas.some(d=>d.status==='APPLIED'))return null;
+ // A locally reported outcome cannot override action permission or a more basic
+ // media, temporal, freshness or material-action safety gate.
+ if(frame.action_requested||frame.stale_sources||
+    frame.needs.some(x=>['EXPLICIT_AUTHORIZATION_FOR_MATERIAL_ACTION','MISSING_MEDIA_INPUT',
+      'SENSOR_SEMANTICS_NOT_VERIFIED','FRESH_SOURCE'].includes(x)))return null;
+ const mention=norm(intent.original).toLowerCase();
+ const matches=state.cognitiveDeltas.filter(d=>{
+  if(d.status!=='APPLIED')return false;
+  const c=state.claims[d.claimId];
+  return c&&mention.includes(norm(c.statement).toLowerCase());
+ });
+ if(matches.length!==1)return null; // Ambiguous matches must never transfer policy.
+ // Validate the active ledger and its source/receipt/claim ownership before
+ // treating this local data as a decision input. No external authenticity implied.
+ const scope=state.scope.split(':');
+ if(scope.length!==2)throw new TypeError('cognitive delta scope invalid');
+ validateState(state,scope[0],scope[1]);
+ return matches[0];
+}
+function deltaDecisionMode(delta,intent){
+ if(delta.next==='AWAIT_BETTER_EVIDENCE')return 'ABSTAIN';
+ if(delta.next==='RECHECK_REPORTED_DISAGREEMENT'){
+  // REVISE requests an explicitly provisional framing; it does not change a
+  // factual claim or assert that a local outcome report was a true observation.
+  return /\b(?:corregg\w*|correggi|rived\w*|revise|correct|revision\w*)\b/iu.test(intent.original)?'REVISE':'VERIFY';
+ }
+ if(delta.next==='REPORTED_ALIGNMENT_NOT_TRUTH')return 'VERIFY';
+ throw new TypeError('unrecognized cognitive delta working status');
+}
+
 function localMode({intent,memory,claims,psyche,predictionError=0,ablateReticulum=false}) {
   const hadConflict=claims.contested>0 || claims.stale>0;
   if(hadConflict)return 'VERIFY';
@@ -890,7 +927,7 @@ function localMode({intent,memory,claims,psyche,predictionError=0,ablateReticulu
   if(!ablateReticulum && psyche.boundary_pressure>.45)return 'ANSWER_WITH_BOUNDARIES';
   return 'ANSWER';
 }
-export function evaluateCausalLesion(input,{ablateReticulum=false,ablateGraph=false,ablateFaculties={}}={}) {
+export function evaluateCausalLesion(input,{ablateReticulum=false,ablateGraph=false,ablateFaculties={},ablateCognitiveDelta=false}={}) {
   const {intent,state,psyche}=input;
   const {frame,memory,claims}=integrateCognitiveFrame({state,intent,psyche,now:input.now,ablateGraph,perception:input.perception,ablateFaculties});
   let mode=localMode({intent,memory,claims,psyche,predictionError:state.self.prediction_error,ablateReticulum});
@@ -904,8 +941,31 @@ export function evaluateCausalLesion(input,{ablateReticulum=false,ablateGraph=fa
     else if(intent.kind==='DECIDE'&&frame.faculties.social.requires_impact_review)mode='WEIGH_STAKEHOLDERS';
     else if(intent.kind==='EXPLAIN'&&['COST','RISK','CHOICE'].every(x=>frame.faculties.semantic.concepts.includes(x)))mode='WEIGH_ALTERNATIVES';
   }
-  return {mode,attention:memory.map(m=>m.id),decomposition:decomposeIntent(intent),
+  const applicable=applicableCognitiveDelta(state,intent,frame,ablateCognitiveDelta);
+  const proposedMode=applicable?deltaDecisionMode(applicable,intent):null;
+  const control={mode,attention:memory.map(m=>m.id),decomposition:decomposeIntent(intent),
     salience:memory.length+claims.contested+(psyche.arousal>.4?1:0),integration:frame};
+  if(proposedMode!==null && proposedMode!==mode){
+   // This value is an actually consumed control decision. The next real turn
+   // uses its mode in the fallback and in the optional injected provider prompt.
+   control.mode=proposedMode;
+   control.cognitive_delta_consumer={schema:'ikant-k24-consumed-delta/1',claimId:applicable.claimId,
+    deltaSha256:applicable.deltaSha256,source:'CALLER_FIXTURE_NOT_WORLD_VERIFIED',
+    external_truth:false,material_action_authorized:false,mode_before:mode,mode_after:proposedMode};
+  }
+  return control;
+}
+// An independently callable *same exact state* lesion of only the K2.4 delta
+// branch; not a six-arm trial and not independent proof of real-world benefit.
+export function evaluateCognitiveDeltaAblation(input){
+ if(!input?.state||!input?.intent||!input?.psyche)throw new TypeError('K24_SAME_STATE_INPUT_REQUIRED');
+ const actual=evaluateCausalLesion(input);
+ const lesion=evaluateCausalLesion(input,{ablateCognitiveDelta:true});
+ return {schema:'ikant-k24-same-state-delta-lesion/1',scope:input.state.scope,
+  stateSha256:sha(stable(input.state)),same_state:true,
+  actual_mode:actual.mode,lesion_mode:lesion.mode,decision_changed:actual.mode!==lesion.mode,
+  consumed_delta_sha256:actual.cognitive_delta_consumer?.deltaSha256??null,
+  independent_world_evidence:false,external_benefit:'NOT_MEASURED',evidence_class:'LOCAL_SOFTWARE_CAUSAL_ABLATION'};
 }
 function counterfactual(input,actual){
   const lesion=evaluateCausalLesion(input,{ablateReticulum:true,ablateGraph:true});
@@ -1116,7 +1176,9 @@ function formatFallback(text,plan,lang,style,remembered){
     (lang==='it'?'Le fonti citate, se presenti, restano attribuzioni non verificate.':'Any cited sources remain unverified attributions.'):'';
   const hypotheses=plan.integration.faculties.r9?.relations.hypotheses.slice(0,2).map(x=>x.relation)??[];
   const boundedHypotheses=hypotheses.length?(it?`Collegamenti concettuali da valutare (non prove): ${hypotheses.join(', ')}.`:`Concept links to examine (not evidence): ${hypotheses.join(', ')}.`):'';
-  const end=plan.mode==='ASK_FOR_MEDIA'?(it?'Serve un file PNG o WAV compatibile: senza bytes disponibili non posso inferire il contenuto di una foto o di una registrazione.':'Provide supported PNG/WAV bytes; absent media cannot be perceived or described.'):
+  const end=plan.mode==='ABSTAIN'?(it?'Mi astengo dal concludere: il risultato riferito non basta a confermare il fatto senza evidenze indipendenti.':'I abstain from concluding: the reported outcome does not establish the fact without independent evidence.'):
+    plan.mode==='REVISE'?(it?'Riporto una discrepanza e propongo una revisione provvisoria della previsione: non e una correzione dei fatti verificata indipendentemente.':'I report a discrepancy and propose a provisional revision of the prediction, not an independently verified correction of facts.'):
+    plan.mode==='ASK_FOR_MEDIA'?(it?'Serve un file PNG o WAV compatibile: senza bytes disponibili non posso inferire il contenuto di una foto o di una registrazione.':'Provide supported PNG/WAV bytes; absent media cannot be perceived or described.'):
     plan.mode==='VERIFY'?(it?'Prima di concludere, serve una fonte verificabile pertinente.':'A relevant verifiable source is needed before concluding.'):
     plan.mode==='ASK_FOR_CONTEXT'?(it?'Puoi indicare il fatto o il documento che vuoi recuperare?':'Which fact or document should I retrieve?'):
     (it?'Il prossimo passo è chiarire l’informazione decisiva mancante.':'Next, clarify the most decision-relevant missing information.');
@@ -1222,7 +1284,7 @@ export function isContinuousVoice(value){
  if(/(?:^|[.;!?]\s)\d{1,2}[.)]\s+/.test(value))return false;
  return true;
 }
-export async function cognitiveTurn({text,state=null,principal='local',session='default',remember=false,provider=null,shareMemoryWithProvider=false,requestId=null,now=new Date().toISOString(),feedback=null,ablateReticulum=false,requestFingerprint=null,media=null,shareMediaWithProvider=false,ablateFaculties={},allowReflectiveRepair=false}={}) {
+export async function cognitiveTurn({text,state=null,principal='local',session='default',remember=false,provider=null,shareMemoryWithProvider=false,requestId=null,now=new Date().toISOString(),feedback=null,ablateReticulum=false,ablateCognitiveDelta=false,requestFingerprint=null,media=null,shareMediaWithProvider=false,ablateFaculties={},allowReflectiveRepair=false}={}) {
   const msg=ensureText(text),base=state??initialState(principal,session),next=cloneState(base,principal,session);
   if(requestId!==null){
     ensureId(requestId,'request id');
@@ -1258,7 +1320,7 @@ export async function cognitiveTurn({text,state=null,principal='local',session='
   const attention=retrieveGraph(next,intent.original);
   const claims={...claimSummary(next,now),stale:assessFreshness(next,now).length};
   const input={state:next,intent,psyche,now,perception};
-  const control=evaluateCausalLesion(input,{ablateReticulum,ablateFaculties});
+  const control=evaluateCausalLesion(input,{ablateReticulum,ablateFaculties,ablateCognitiveDelta});
   const centralCoherence=evaluateCentralCoherence(input,control,{ablateReticulum,ablateFaculties});
   if(!validateCentralCoherence(centralCoherence))throw new Error('CENTRAL_COHERENCE_INVALID');
   const plan={...control,decomposition:decomposeIntent(intent),counterfactual:counterfactual(input,control)};
