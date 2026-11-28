@@ -170,3 +170,56 @@ test('M2 T02: same signed principal/requestId replays read-only with no second a
   assert.equal(diff.status,400);assert.equal(f.vault.load(principal,'edu').seq,1);
  }finally{await f.close();}
 });
+
+test('M2 P04: media types and Accept quality are parsed, not accepted as substrings',async()=>{
+ const f=await fixture();
+ try{
+  const args={name:'ikant_turn',arguments:{...baseArgs,requestId:'m2_media_safe'}};
+  for(const invalid of ['application/json-extended','application/jsonx','text/plain','application/json; charset=iso-8859-1']){
+   const result=await f.post('tools/call',args,{headers:{'Content-Type':invalid}});
+   assert.equal(result.status,415,'invalid request media type '+invalid);
+  }
+  for(const invalid of ['application/json;q=0, text/event-stream','application/json, text/event-stream;q=0',
+    'application/json;q=0.000,text/event-stream;q=1','application/json, text/event-stream;q=bogus']){
+   const result=await f.post('tools/call',args,{headers:{Accept:invalid}});
+   assert.equal(result.status,406,'unacceptable quality '+invalid);
+  }
+  const valid=await f.post('server/discover',{}, {headers:{
+   'Content-Type':'application/json; charset=utf-8',
+   Accept:'application/json; q=1, text/event-stream; q=0.5'
+  }});
+  assert.equal(valid.status,200);
+  assert.equal(f.vault.cache.size,0);
+ }finally{await f.close();}
+});
+test('M2 P05: incomplete authenticated body times out, releases its only slot and preserves later legitimate turn', {timeout:5000},async()=>{
+ const f=await fixture({bodyReadDeadlineMs:160,maxInFlight:1});
+ let unfinished;
+ try{
+  unfinished=new Promise((resolve,reject)=>{
+   const endpoint=new URL(f.url);
+   const req=httpRequest({
+    hostname:endpoint.hostname,port:Number(endpoint.port),path:endpoint.pathname,method:'POST',
+    headers:{
+     'Content-Type':'application/json',Accept:'application/json, text/event-stream',
+     'MCP-Protocol-Version':M2_PROTOCOL_VERSION,'Mcp-Method':'server/discover',
+     Authorization:'Bearer '+token('slow-client'),'Content-Length':'512'
+    }
+   },res=>{res.resume();res.once('end',()=>resolve(res.statusCode));});
+   const timer=setTimeout(()=>{req.destroy();resolve(0);},1400);
+   req.once('error',e=>{clearTimeout(timer);reject(e);});
+   req.once('close',()=>clearTimeout(timer));
+   req.write('{');req.flushHeaders();
+  });
+  await new Promise(resolve=>setTimeout(resolve,60));
+  const busy=await f.post('server/discover');
+  assert.equal(busy.status,429,'an authenticated partial request holds exactly one slot');
+  const expired=await unfinished;
+  assert.equal(expired,408,'the incomplete body receives an absolute read deadline');
+  const after=await f.post('tools/call',{name:'ikant_turn',arguments:{...baseArgs,requestId:'after_read_deadline'}});
+  assert.equal(after.status,200,'deadline must free the slot for a normal caller');
+  assert.equal(after.body.result.structuredContent.new_turn,true);
+  const slowPrincipal=verifier(token('slow-client')).principal;
+  assert.equal(f.vault.load(slowPrincipal,'edu').seq,0,'incomplete body cannot commit');
+ }finally{await f.close();}
+});
