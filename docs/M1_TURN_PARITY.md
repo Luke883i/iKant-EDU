@@ -18,7 +18,7 @@ The 17 Gold, single existing `cognitiveTurn` and `StateVault`, 11 MCP tools, sou
 
 ## Metrics and canonical proof
 
-The machine contract lists 15 leaf obligations with owners, positive and negative oracles, metrics and external STOP gates. Target: **100% eligible exact paired equality**, **zero** missing-ID admissions, replayed second answers, unauthorized writes or forged permissions, and **zero surviving physical mutants**. All normal tests and legacy R10 falsifiers must continue to vote.
+The machine contract lists 16 leaf obligations with owners, positive and negative oracles, metrics and external STOP gates. Target: **100% eligible exact paired equality**, **zero** missing-ID admissions, replayed second answers, unauthorized writes or forged permissions, and **zero surviving physical mutants**. All normal tests and legacy R10 falsifiers must continue to vote.
 
 Run only on a real pinned full checkout:
 

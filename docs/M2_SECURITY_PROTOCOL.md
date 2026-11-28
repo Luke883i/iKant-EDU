@@ -1,3 +1,5 @@
+> **Sequenza attiva:** [Roadmap unica](ROADMAP.md) / [contratto canonico](../contracts/canonical-roadmap.json). Le cinque slice M2 qui descritte sono genealogia di verifica locale, non un piano concorrente di deployment.
+
 # M2 — Protocol and security, bounded source/runtime candidate
 
 **Status:** local-engineering candidate pending same-HEAD GitHub CI. **M2_GLOBAL: BLOCKED_EXTERNAL.** This is a defensive opt-in experiment, not a public endpoint, production identity layer, or ChatGPT plugin.

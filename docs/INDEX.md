@@ -2,6 +2,10 @@
 
 This index separates **how to use**, **how to operate**, **how it works**, and **what can be reproduced**. The repository records proposed implementations; only actual execution and independent observation can establish external behavior.
 
+## Roadmap unica — sola sequenza operativa
+
+- [Roadmap unica generata, sei checkpoint](ROADMAP.md) — [fonte normativa](../contracts/canonical-roadmap.json); R10/M1/M2 sono dossier storici, non roadmap attive concorrenti.
+
 ## Tutorials — first successful local turn
 
 - [Bootstrap and one verified offline handoff](../project/INSTALL_SESSION_CHAT.md)
@@ -26,10 +30,10 @@ This index separates **how to use**, **how to operate**, **how it works**, and *
 ## MCP remote delivery (not yet deployed)
 
 - [MCP release reticular audit, interfaces and blocked gates](MCP_RELEASE_READINESS.md)
-- [M2 protocol/security opt-in candidate, 15-DoD, verification and external STOP](M2_SECURITY_PROTOCOL.md)
+- [M2 protocol/security opt-in candidate, 19-DoD, verification and external STOP](M2_SECURITY_PROTOCOL.md)
 - [New developer reproducible first turn and maintenance guide](MCP_FIRST_DEVELOPER.md)
 - [Conditional Render staging, SBOM and external connection gate](MCP_RENDER_GATES.md)
-- [Machine-readable release AND-DoD](../contracts/mcp-release-roadmap-r10.json)
+- [R10 historical release AND-DoD, not current execution roadmap](../contracts/mcp-release-roadmap-r10.json)
 
 ## Reference — inspect the exact contract
 
