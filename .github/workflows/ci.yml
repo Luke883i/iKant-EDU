@@ -155,6 +155,10 @@ jobs:
         run: node scripts/k2-precommit-check.mjs
       - name: K2.2 precommit physical source falsifiers
         run: node scripts/k2-precommit-mutants.mjs
+      - name: K2.3 CognitiveDelta SOURCE backward-AND contract
+        run: node scripts/k2-cognitive-delta-check.mjs
+      - name: K2.3 CognitiveDelta physical source falsifiers
+        run: node scripts/k2-cognitive-delta-mutants.mjs
       - name: AUDIT4 complete semantic absorption AND graph
         run: node scripts/audit4-absorption-check.mjs --check
       - name: AUDIT4 physical counterexamples to lossless absorption

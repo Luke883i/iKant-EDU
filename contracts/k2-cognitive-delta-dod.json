@@ -1,0 +1,185 @@
+{
+  "schema": "ikant-k2-cognitive-delta-dod/1",
+  "authority": "SUBORDINATE_TO_CANONICAL_ROADMAP_K0_K5",
+  "target": "Luke883i/iKant-EDU",
+  "base": "4f89da7777c547584bbe9f385df35d548e60c79f",
+  "stage": "K2.DELTA",
+  "status": "NOT_ATTESTED_UNTIL_EXACT_HEAD_TARGET_NATIVE",
+  "abstract_dod": "Given a valid, source-bound precommitted forecast and later separately attributed but locally reported outcome, iKant produces an explicit, bounded and deterministic revision of its own working representation. It must preserve original claims, their factual support, calibration, scope and future decision policy, record a verifiable rationale linking previous and proposed representations, and allow a compensating reversal, including after support withdrawal, without fabricating independent world truth.",
+  "global_engineering_dod": "An exact Git SOURCE and single canonical existing core/StateVault owner AND exact-SHA TARGET_RUNTIME native positive, negative, replay, scope, transactional StateVault, history, consent and physical mutations for derived source-bound delta, real bounded working-state application and reversibility AND EXTERNAL authentic independent outcome provenance, correct consent/security/privacy and independent cognitive-benefit review are all necessary for GLOBAL acceptance. In this PR external tests cannot be executed with fixtures and remain BLOCKED_EXTERNAL. Do not promote R11 to world-verified, R12/R13 to causal result or gold ownership to newly invented components.",
+  "global_and": [
+    {
+      "id": "K23.G.S",
+      "layer": "SOURCE",
+      "requires": [
+        "K23.I1",
+        "K23.I5"
+      ],
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "K23.G.T",
+      "layer": "TARGET_RUNTIME",
+      "requires": [
+        "K23.I2",
+        "K23.I3",
+        "K23.I4"
+      ],
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "K23.G.E",
+      "layer": "EXTERNAL",
+      "requires": [
+        "K2.DELTA:E",
+        "X08"
+      ],
+      "status": "BLOCKED_EXTERNAL"
+    }
+  ],
+  "intermediate": [
+    {
+      "id": "K23.I1",
+      "owner": "Existing source-factored forecast and exact SHA core, no new Gold",
+      "requires": [
+        "K23.L1",
+        "K23.L2"
+      ],
+      "positive": "Same old state and sealed forecast yield same versioned content-and-source-bound proposed delta; active revision visible via the read-only working view",
+      "negative": "A text label or an unsourced idea masquerades as a semantic state revision"
+    },
+    {
+      "id": "K23.I2",
+      "owner": "Existing StateVault writer and reversible scoped ledger",
+      "requires": [
+        "K23.L3",
+        "K23.L4"
+      ],
+      "positive": "Transactional application and compensating event retain old claim and source evidence",
+      "negative": "Second writer, fabricated world confidence, lost history or failed transaction changes state"
+    },
+    {
+      "id": "K23.I3",
+      "owner": "Existing K2.1 source withdrawal and K2.2 outcome validators",
+      "requires": [
+        "K23.L5",
+        "K23.L6"
+      ],
+      "positive": "Retraction, forgetting and new conflicting evidence invalidate only affected active deltas",
+      "negative": "Stale source basis, foreign scope or duplicate forecast remains an active revision"
+    },
+    {
+      "id": "K23.I4",
+      "owner": "Target-owned physical source lesion runner",
+      "requires": [
+        "K23.L7",
+        "K23.L3"
+      ],
+      "positive": "Physical source modifications have green named native preimage and independently failing expected counterexamples",
+      "negative": "Surviving mutant or source-only oracle treated as native execution"
+    },
+    {
+      "id": "K23.I5",
+      "owner": "Canonical K0-K5 and AUDIT4 R11/R12/R13/X08 owner graph",
+      "requires": [
+        "K23.L8",
+        "K23.L6"
+      ],
+      "positive": "The next-turn policy is unchanged and external truth/issuer, causal benefit and independent reviewer remain open",
+      "negative": "R11 local proposal claims world truth, R12 causal choice change or independently approved production"
+    }
+  ],
+  "local": [
+    {
+      "id": "K23.L1",
+      "owner": "src/core.mjs#deriveCognitiveDelta existing owner",
+      "oracle": "K23 RED 01",
+      "negative": "Missing core consumer or newly invented second cognitive engine"
+    },
+    {
+      "id": "K23.L2",
+      "owner": "src/core.mjs#deriveCognitiveDelta and cognitiveRevisionView existing read-only projection",
+      "oracle": "K23 02",
+      "negative": "Unsealed, rewritten or source-free proposed state fabricated from text"
+    },
+    {
+      "id": "K23.L3",
+      "owner": "src/core.mjs#validateCognitiveDeltaLedger and state seals",
+      "oracle": "K23 11",
+      "negative": "Forged source or tampered working-revision digest accepted"
+    },
+    {
+      "id": "K23.L4",
+      "owner": "src/store.mjs#StateVault and core applyCognitiveDelta",
+      "oracle": "K23 03",
+      "negative": "Writer mutates unrelated claims or bypasses transaction/audit readback"
+    },
+    {
+      "id": "K23.L5",
+      "owner": "src/core.mjs#revertCognitiveDelta and logical source removal",
+      "oracle": "K23 04",
+      "negative": "Rollback destroys evidence history or loses active/reverted status"
+    },
+    {
+      "id": "K23.L6",
+      "owner": "src/core.mjs#retractSourceFamily and forgetMemory lineage owners",
+      "oracle": "K23 05",
+      "negative": "One withdrawn dependent family leaves a stale delta active; withdrawal of an outcome-only source must retire associated delta without deleting the claim"
+    },
+    {
+      "id": "K23.L7",
+      "owner": "scripts/k2-cognitive-delta-mutants.mjs physical lesions",
+      "oracle": "K23 07",
+      "negative": "A forged or stale delta is applied, or a physical mutant has no red oracle"
+    },
+    {
+      "id": "K23.L8",
+      "owner": "test/k2-cognitive-delta.test.mjs next-turn boundary and AUDIT4",
+      "oracle": "K23 13",
+      "negative": "A local fixture silently changes next decision, factual truth or GOLD count"
+    }
+  ],
+  "inherited_audit4": {
+    "local_prototype": [
+      "R11"
+    ],
+    "external_truth_prerequisites": [
+      "R10",
+      "X08"
+    ],
+    "not_promoted": [
+      "R12",
+      "R13",
+      "R16",
+      "R23"
+    ],
+    "lineage_and_precommit": [
+      "R07",
+      "R08",
+      "R09",
+      "R21"
+    ]
+  },
+  "confines": {
+    "cognitive_working_state": "OPTIONAL_BOUNDED_DELTA_LEDGER",
+    "factual_claim_status": "UNCHANGED",
+    "calibration": "UNCHANGED",
+    "decision_consumer": "K2.CONSUMER_NOT_IMPLEMENTED_IN_THIS_SLICE",
+    "real_world_truth": "NOT_ATTESTED",
+    "outcome_origin": "CALLER_FIXTURE_NOT_WORLD_VERIFIED",
+    "hash": "LOCAL_SHA256_SELF_SEAL_NOT_SIGNATURE",
+    "real_issuer": "DEFERRED",
+    "independent_reviewer": "DEFERRED_NOT_WAIVED",
+    "second_writer": false,
+    "new_gold": false,
+    "physical_backup_erasure": "NOT_ATTESTED",
+    "reconciliation": "CANONICAL_REPLAN_AFTER_EVERY_SLICE"
+  },
+  "acceptance": {
+    "source_target": "SOURCE_AND_TARGET_RUNTIME_AND_INDEPENDENT_NEGATIVE_PHYSICAL_AT_EXACT_HEAD",
+    "global": "BLOCKED_EXTERNAL",
+    "release": "NOT_AUTHORIZED",
+    "merge": "HUMAN_ONLY",
+    "rollback": "Revert PR before deployment; logical compensating state event restores earlier active view but not a physical backup erase."
+  }
+}
