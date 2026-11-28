@@ -124,7 +124,7 @@
       "id": "K23.L6",
       "owner": "src/core.mjs#retractSourceFamily and forgetMemory lineage owners",
       "oracle": "K23 05",
-      "negative": "One withdrawn dependent family leaves a stale delta active"
+      "negative": "One withdrawn dependent family leaves a stale delta active; withdrawal of an outcome-only source must retire associated delta without deleting the claim"
     },
     {
       "id": "K23.L7",

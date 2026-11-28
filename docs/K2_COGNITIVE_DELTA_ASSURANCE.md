@@ -50,3 +50,7 @@ Non basta che SOURCE e TARGET_RUNTIME siano verdi: anche la foglia EXTERNAL è n
 Una firma hash locale non attesta un ente terzo o un risultato reale. Le date restano attribuite all'operatore. K2.3 non dimostra qualità previsionale o migliorie causalmente misurate: R11 è un prototipo locale; R10/X08 sono blocchi esterni; R12/R13 appartengono a K2.4 e K5. Nessun Gold, secondo writer, plugin remoto, rilascio Render, collegamento ChatGPT o cancellazione fisica dei backup viene rivendicato.
 
 **Rollback:** revert della PR prima del rilascio; per uno stato già applicato in locale usare `revertCognitiveDelta` come compensazione append-only. La valutazione della nuova HEAD dovrà rileggere la roadmap, ricalcolare tutte le foglie AND, i DoD sopravvissuti e il prossimo slice minimo, senza saltare requisiti esterni.
+
+### Controesempio aggiunto: revoca della fonte del risultato
+
+L'esito K2.2 non è necessariamente registrato come arco di supporto nella claim: revocarne la sola fonte non deve cancellare le conferme originarie, ma deve comunque ritirare la revisione che dipendeva da quell'esito. Il test RED K23 17 materializza questo scenario, il core lo corregge e il quattordicesimo mutante fisico disabilita la correzione per dimostrare che il test la intercetta.

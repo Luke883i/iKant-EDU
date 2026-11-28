@@ -552,8 +552,14 @@ export function retractSourceFamily(state,{sourceFingerprint},principal='local',
  }
  if(next.revokedSourceAliases.length>MAX_REVOKED_SOURCE_ALIASES)throw new Error('SOURCE_ALIAS_TOMBSTONE_CAPACITY');
  retireCognitiveDeltas(next,affectedClaims);
+ // A K2.2 outcome can be attributed to a source that is not itself a claim edge.
+ // Revoking that source must still retire the dependent cognitive review.
+ const outcomeDependent=(next.cognitiveDeltas??[]).filter(d=>d.status==='APPLIED'&&
+  next.forecasts?.some(f=>f.id===d.forecastId&&f.outcome?.sourceFingerprint===sourceFingerprint))
+  .map(d=>d.claimId);
+ retireCognitiveDeltas(next,outcomeDependent);
  // Never send revoked claim text from cached context to a later provider turn.
- if(affectedClaims.length){next.recent=[];next.self.workspace=[];next.last=null;next.procedural=initialProcedural();}
+ if(affectedClaims.length||outcomeDependent.length){next.recent=[];next.self.workspace=[];next.last=null;next.procedural=initialProcedural();}
  next.seq++;
  validateState(next,principal,session);
  return {state:next,status:'SOURCE_FAMILY_REVOKED',affectedClaims,removedSources,
