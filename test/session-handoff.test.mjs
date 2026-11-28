@@ -379,3 +379,45 @@ test('K2H SETUP: the same authenticated ZIP carries three Project owners and its
   assert.equal(JSON.parse(verifyZip(zip,a.head,join(dir,'verified'))).files,SOURCE_FILES.length+SETUP_FILES.length+3);
  }finally{rmSync(dir,{recursive:true,force:true})}
 });
+
+test('K2H ZIP: actual verified handoff runs K2.1->K2.4 in same Node ingress without any Host-authored A',{timeout:40000},async()=>{
+ const dir=mkdtempSync(join(tmpdir(),'ikant-handoff-k2-'));
+ const a=buildFromGit({directory:ROOT}),stage=join(dir,'stage'),zip=join(dir,'handoff.zip'),dest=join(dir,'verified');
+ try{
+  stagePayload(a.payload,stage);zipStage(stage,zip);
+  const pinned=sha256(readFileSync(zip));
+  const verified=JSON.parse(verifyZip(zip,a.head,dest,pinned));
+  assert.equal(verified.archive_sha256,pinned);
+  const child=spawn(process.execPath,['src/session-bootstrap.mjs','--host-ingress',a.head,join(dest,'source-lock.json')],
+   {cwd:dest,stdio:['pipe','pipe','pipe'],env:{...process.env,IKANT_SESSION_PROVIDER_ENABLED:'0'}});
+  let output='',errors='';child.stdout.on('data',x=>output+=x);child.stderr.on('data',x=>errors+=x);
+  const ack='CALLER_REQUESTED_LOCAL_HYPOTHESIS_ONLY',times=['2026-11-28T10:00:00.000Z','2026-11-29T10:00:00.000Z','2026-11-29T11:00:00.000Z'];
+  const event=(action,data,requestId)=>({event:'k2_command',action,data,requestId,session:'lesson',ack});
+  const commands=[
+   event('ADD_EVIDENCE',{claimId:'weather',statement:'Domani piovera',sourceId:'prior',sourceType:'document',sourceBody:'Bolletino attribuito che prevede pioggia',observedAt:times[0]},'e01'),
+   event('PRECOMMIT',{forecastId:'f01',claimId:'weather',committedAt:times[0],resolveAfter:times[1]},'f01'),
+   event('RECONCILE',{forecastId:'f01',claimId:'weather',observed:'NO',observedAt:times[2],receivedAt:times[2],sourceId:'outcome',sourceBody:'Fixture locale: nessuna pioggia riportata'},'o01'),
+   event('APPLY_DELTA',{forecastId:'f01'},'d01'),
+   {text:'Domani piovera',requestId:'next01',session:'lesson'},
+   {text:'Domani piovera',requestId:'next01',session:'lesson'}
+  ];
+  child.stdin.end(commands.map(x=>JSON.stringify(x)).join('\n')+'\n');
+  const code=await new Promise((resolve,reject)=>{child.once('error',reject);child.once('close',resolve)});
+  assert.equal(code,0,errors);
+  const lines=output.trim().split('\n').map(JSON.parse);
+  assert.equal(lines.length,commands.length+1);
+  assert.equal(lines[0].expected_head,a.head);
+  for(const row of lines.slice(1,5)){
+   assert.equal(row.status,'PASS_SCOPED');assert.equal(row.answer,null);
+   assert.equal(row.new_turn,false);assert.equal(row.native_chat_delivery,'NOT_ATTESTED');
+   assert.equal(row.source_git_head,a.head);
+  }
+  assert.equal(lines[4].projection.status,'LOCAL_WORKING_REVISION_APPLIED');
+  assert.equal(lines[5].status,'PASS_SCOPED');
+  assert.equal(lines[5].oneshell.slots.A,lines[5].visual.slots.A);
+  assert.ok(lines[5].oneshell.slots.A.trim());
+  assert.equal(lines[5].mcp_invoked,false);
+  assert.equal(lines[6].status,'NO_VERIFIED_OWNER_ANSWER');
+  assert.equal(lines[6].oneshell.slots.A,'');
+ }finally{rmSync(dir,{recursive:true,force:true})}
+});
