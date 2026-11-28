@@ -29,6 +29,10 @@ jobs:
         run: node --test --test-name-pattern='H4.1 conservative scanning' test/session-handoff.test.mjs
       - name: H4.2 self-contained Stage0 and verified helper negatives
         run: node --test --test-name-pattern='H4.2' test/session-handoff.test.mjs
+      - name: K2H source contract and full local cognitive cycle
+        run: node --test test/k2-handoff-contract.test.mjs test/k2-session-handoff.test.mjs test/k2-handoff-upload.test.mjs
+      - name: K2H complete ZIP, Project setup and causally consumed decision
+        run: node --test --test-name-pattern='K2H ZIP|K2H SETUP' test/session-handoff.test.mjs
       - name: Stage verified source blobs from exact Git HEAD
         run: node scripts/build-session-handoff.mjs --stage dist/payload
       - name: Record artifact fingerprint
@@ -43,6 +47,12 @@ jobs:
           path: dist/payload/**
           if-no-files-found: error
           retention-days: 14
+      - name: Fail closed on mismatched Actions artifact outputs (not a browser reachability test)
+        env:
+          IKANT_ARTIFACT_ID: ${{ steps.upload_handoff.outputs.artifact-id }}
+          IKANT_ARTIFACT_DIGEST: ${{ steps.upload_handoff.outputs.artifact-digest }}
+          IKANT_ARTIFACT_URL: ${{ steps.upload_handoff.outputs.artifact-url }}
+        run: node scripts/verify-handoff-upload.mjs
       - name: Publish authenticated link and archive digest
         run: |
           echo '### Handoff ZIP (requires GitHub login)' >> "$GITHUB_STEP_SUMMARY"
