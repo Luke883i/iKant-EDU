@@ -395,3 +395,29 @@ test('GOV WR: the witness route is conjunctive, distinct from legacy transports 
  assert.match(d.source_owner_rules.witness,/not a second cognitive state writer/);
  assert.match(d.overall_acceptance,/EXTERNAL_NOT_ATTESTED/);
 });
+
+test('GOV W7: an authentically signed older operator policy cannot roll back witness high-water mark',async()=>{
+ const f=await fixture(),before=f.vault.load('governance-local','edu'),w=witnessFixture(f,before);
+ try{
+  const common={vault:f.vault,principal:'governance-local',
+   provider:async()=> 'Attributed and bounded.',trustedPublicKeyPem:f.pub,
+   expectedPolicyId:'operator_policy',minimumRevision:2,
+   witnessApprove:w.approve,trustedWitnessPublicKeyPem:w.publicPem};
+  const rev2=createWitnessedSessionRuntime({...common,policyEnvelope:f.signed});
+  await rev2.turn(request('before_policy_upgrade'));
+  const valid3=envelope(policy({revision:3}),f.keys.privateKey);
+  const rev3=createWitnessedSessionRuntime({...common,policyEnvelope:valid3});
+  const upgraded=await rev3.turn(request('after_policy_upgrade'));
+  assert.equal(upgraded.proof.policy_revision,3);
+  assert.equal(upgraded.witness_permit.event.policy_revision,3);
+  const afterUpgrade=f.vault.load('governance-local','edu');
+  // The old operator signature is still cryptographically valid; the witness
+  // must nevertheless refuse a downgrade from the independent high-water mark.
+  const rollback=createWitnessedSessionRuntime({...common,policyEnvelope:f.signed});
+  await assert.rejects(()=>rollback.turn(request('old_signed_policy_replayed')),
+   /WITNESS_STATE_FORK_REPLAY_OR_DOWNGRADE/);
+  assert.deepEqual(f.vault.load('governance-local','edu'),afterUpgrade);
+  assert.deepEqual(readdirSync(w.ledger).sort(),
+   ['00000001.json','00000002.json','genesis.json']);
+ }finally{w.close();f.runtime.close();}
+});

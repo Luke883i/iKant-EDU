@@ -54,7 +54,9 @@ const CASES=[
   "validSigned(JSON.parse(readFileSync(join(dir,name),'utf8')),pub)",
   "JSON.parse(readFileSync(join(dir,name),'utf8')).event",'GOV W4'],
  ['witness_reticulum_missing','contracts/governance-reticular-dod.json',
-  '"WITNESS_PRECOMMIT": [','"WITNESS_PRECOMMIT_REMOVED": [','GOV WR']
+  '"WITNESS_PRECOMMIT": [','"WITNESS_PRECOMMIT_REMOVED": [','GOV WR'],
+ ['witness_valid_old_revision_early_guard','scripts/governance-witness.mjs',
+  'p.policy_revision>=ledger.floor,', 'true,','GOV W7']
 ];
 function baselineAndMutant(root,oracle){
  const v=spawnSync(process.execPath,['--test','--test-name-pattern='+oracle,'test/governance.test.mjs'],
