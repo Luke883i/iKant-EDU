@@ -68,6 +68,67 @@ function ensureText(s, name='text') {
 function ensureId(v, name='id') { if (typeof v !== 'string' || !/^[\w-]{1,90}$/.test(v)) throw new TypeError(`invalid ${name}`); return v; }
 function finiteDate(v) { const n=Date.parse(v); if (!Number.isFinite(n)) throw new TypeError('invalid time'); return n; }
 function scopeKey(principal, session) { return `${ensureId(principal,'principal')}:${ensureId(session,'session')}`; }
+// K2.2: precommitted local forecasts are not independent observations or world truth.
+// A seal binds the claim's attributed evidence and the StateVault sequence; SHA-256
+// protects accidental mutation, not a malicious writer capable of rewriting history.
+const MAX_FORECASTS=32;
+const FORECAST_OPTIONS=new Set(['YES','NO','UNDETERMINED']);
+function forecastTime(v){
+ if(typeof v!=='string'||!/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d\.\d{3}Z$/.test(v)||
+  !Number.isFinite(Date.parse(v))||new Date(v).toISOString()!==v)throw new TypeError('FORECAST_TIME_INVALID');
+ return Date.parse(v);
+}
+function forecastBase(f){
+ return {id:f.id,scope:f.scope,claimId:f.claimId,claimSha256:f.claimSha256,
+  predicted:f.predicted,basisFamilies:f.basisFamilies,committedAt:f.committedAt,
+  resolveAfter:f.resolveAfter,commitSeq:f.commitSeq};
+}
+function forecastOutcomeBase(f,o){
+ return {forecastSha256:f.commitSha256,observed:o.observed,observedAt:o.observedAt,
+  receivedAt:o.receivedAt,sourceId:o.sourceId,sourceFingerprint:o.sourceFingerprint,
+  sourceType:o.sourceType,recordSeq:o.recordSeq,
+  evidence_class:'CALLER_FIXTURE_NOT_WORLD_VERIFIED',external_truth:false};
+}
+function validateForecastLedger(state){
+ const ledger=state.forecasts;
+ if(!Array.isArray(ledger)||ledger.length>MAX_FORECASTS)throw new TypeError('forecast ledger invalid');
+ const ids=new Set(),seqs=new Set();let lastSeq=0;
+ for(const f of ledger){
+  if(!f||typeof f!=='object'||Array.isArray(f)||
+   Object.keys(f).sort().join('|')!=='basisFamilies|claimId|claimSha256|commitSeq|commitSha256|committedAt|id|outcome|predicted|resolveAfter|schema|scope|status')
+   throw new TypeError('forecast entry malformed');
+  if(f.schema!=='ikant-edu-forecast-entry/1'||f.scope!==state.scope||
+   ensureId(f.id,'forecast')!==f.id||ensureId(f.claimId,'forecast claim')!==f.claimId||
+   !/^[a-f0-9]{64}$/.test(f.claimSha256)||!FORECAST_OPTIONS.has(f.predicted)||
+   !Array.isArray(f.basisFamilies)||f.basisFamilies.length<1||f.basisFamilies.length>64||
+   f.basisFamilies.some(k=>typeof k!=='string'||k.length>170)||
+   new Set(f.basisFamilies).size!==f.basisFamilies.length||
+   f.basisFamilies.join('|')!==[...f.basisFamilies].sort().join('|')||
+   !Number.isSafeInteger(f.commitSeq)||f.commitSeq<=lastSeq||f.commitSeq>state.seq||
+   forecastTime(f.resolveAfter)<=forecastTime(f.committedAt)||
+   f.commitSha256!==sha(stable(forecastBase(f)))||ids.has(f.id)||seqs.has(f.commitSeq))
+   throw new TypeError('forecast commit seal invalid');
+  lastSeq=f.commitSeq;ids.add(f.id);seqs.add(f.commitSeq);
+  if(f.outcome===null){if(f.status!=='PENDING')throw new TypeError('forecast state invalid');continue;}
+  const o=f.outcome;
+  if(!o||typeof o!=='object'||Array.isArray(o)||
+   Object.keys(o).sort().join('|')!=='evidence_class|external_truth|forecastSha256|observed|observedAt|receiptSha256|receivedAt|recordSeq|sourceFingerprint|sourceId|sourceType')
+   throw new TypeError('forecast outcome malformed');
+  if(f.status!=='RECONCILED'||!['YES','NO'].includes(o.observed)||
+   o.evidence_class!=='CALLER_FIXTURE_NOT_WORLD_VERIFIED'||o.external_truth!==false||
+   o.forecastSha256!==f.commitSha256||!SOURCE_FINGERPRINT.test(o.sourceFingerprint)||
+   ensureId(o.sourceId,'outcome source')!==o.sourceId||
+   !['document','live','user'].includes(o.sourceType)||
+   !Number.isSafeInteger(o.recordSeq)||o.recordSeq<=f.commitSeq||o.recordSeq>state.seq||
+   forecastTime(o.observedAt)<forecastTime(f.resolveAfter)||
+   forecastTime(o.receivedAt)<forecastTime(o.observedAt)||
+   f.basisFamilies.includes('sha256:'+o.sourceFingerprint)||
+   f.basisFamilies.includes(o.sourceType+':'+o.sourceId)||
+   o.receiptSha256!==sha(stable(forecastOutcomeBase(f,o))))
+   throw new TypeError('forecast outcome receipt invalid');
+ }
+}
+
 export function initialState(principal='local', session='default') {
   const scope = scopeKey(principal,session);
   return { schema:'ikant-edu-state/1', scope, seq:0, turns:0, recent:[], requestKeys:[], episodes:[], claims:{}, tasks:[],
@@ -117,6 +178,7 @@ export function validateState(value, principal, session) {
     }
     if([...c.supports,...c.contradictions].some(x=>x.sourceType==='memory'&&!ids.has(x.sourceId)))throw new TypeError('dangling memory claim support');
   }
+  if(value.forecasts!==undefined)validateForecastLedger(value);
   if (!value.calibration || !Number.isSafeInteger(value.calibration.total) || value.calibration.total<0 || !Number.isFinite(value.calibration.brier_sum)) throw new TypeError('calibration invalid');
   if(value.procedural!==undefined){
     const pr=value.procedural;
@@ -246,6 +308,83 @@ export function addEvidence(state,{claimId,statement,sourceId,sourceType='user',
   validateState(next,principal,session);
   return {state:next,claim:frozen(c),evidence_class:'CALLER_ATTRIBUTED_NOT_WORLD_VERIFIED'};
 }
+// A bounded forecast is derived from existing source-attributed support, never a
+// caller-selected YES/NO verdict, and is committed through StateVault's sole writer.
+export function precommitClaimForecast(state,{forecastId,claimId,committedAt,resolveAfter},principal='local',session='default'){
+ const next=cloneState(state,principal,session);
+ ensureId(forecastId,'forecast');ensureId(claimId,'forecast claim');
+ const t=forecastTime(committedAt),due=forecastTime(resolveAfter);
+ if(due<=t)throw new Error('FORECAST_RESOLVE_NOT_FUTURE');
+ next.forecasts??=[];
+ if(next.forecasts.length>=MAX_FORECASTS)throw new Error('FORECAST_LEDGER_CAPACITY');
+ if(next.forecasts.some(f=>f.id===forecastId))throw new Error('FORECAST_ID_REUSED');
+ if(next.forecasts.some(f=>f.claimId===claimId&&forecastTime(f.committedAt)>=t))throw new Error('FORECAST_NON_MONOTONIC_COMMIT_CLOCK');
+ const claim=next.claims[claimId];
+ if(!claim)throw new Error('FORECAST_CLAIM_NOT_FOUND');
+ const active=arr=>arr.filter(e=>!sourceStale(e,t)&&
+   !(e.sourceFingerprint&&(next.revokedSourceFingerprints??[]).includes(e.sourceFingerprint)));
+ const supports=active(claim.supports),contradictions=active(claim.contradictions);
+ const basisFamilies=[...new Set([...supports,...contradictions].map(e=>familyKey(e)))].sort();
+ if(!basisFamilies.length)throw new Error('FORECAST_NO_CURRENT_ATTRIBUTED_BASIS');
+ const predicted=supports.length&&!contradictions.length?'YES':
+  contradictions.length&&!supports.length?'NO':'UNDETERMINED';
+ const data={schema:'ikant-edu-forecast-entry/1',id:forecastId,scope:next.scope,
+  claimId,claimSha256:sha(claim.statement),predicted,basisFamilies,
+  committedAt,resolveAfter,commitSeq:next.seq+1,status:'PENDING',outcome:null};
+ data.commitSha256=sha(stable(forecastBase(data)));
+ next.forecasts.push(data);next.seq++;
+ validateState(next,principal,session);
+ return {state:next,forecast:frozen(data),status:'PREDICTION_PRECOMMITTED',
+  world_truth:'NOT_ATTESTED',evidence_class:'LOCAL_ATTRIBUTED_EVIDENCE_HYPOTHESIS',
+  writer:'EXISTING_STATEVAULT_ONLY'};
+}
+// Local-only reported outcomes must happen after a sealed forecast, use distinct
+// attributable source bytes, and cannot mutate the original prediction or claim.
+// Real issuer validation is a separate EXTERNAL AND leaf and is absent here.
+export function reconcileClaimOutcome(state,{forecastId,claimId,observed,observedAt,receivedAt,sourceId,
+ sourceBody,sourceFingerprint=null,sourceType='document'},principal='local',session='default'){
+ const next=cloneState(state,principal,session);
+ ensureId(forecastId,'forecast');ensureId(claimId,'forecast claim');ensureId(sourceId,'outcome source');
+ const f=next.forecasts?.find(x=>x.id===forecastId);
+ if(!f)throw new Error('FORECAST_NOT_FOUND');
+ if(f.claimId!==claimId)throw new Error('FORECAST_CLAIM_MISMATCH');
+ if(f.outcome!==null)throw new Error('FORECAST_ALREADY_RECONCILED');
+ if(!['YES','NO'].includes(observed))throw new Error('FORECAST_OUTCOME_LABEL_INVALID');
+ if(forecastTime(observedAt)<forecastTime(f.resolveAfter)||forecastTime(observedAt)<=forecastTime(f.committedAt))
+  throw new Error('FORECAST_OUTCOME_BEFORE_RESOLVE');
+ if(forecastTime(receivedAt)<forecastTime(observedAt))
+  throw new Error('FORECAST_RECEIVED_BEFORE_OBSERVED');
+ if(!['document','live','user'].includes(sourceType))throw new Error('FORECAST_SOURCE_TYPE_INVALID');
+ const observedFingerprint=sha(ensureText(sourceBody,'outcome source body'));
+ if(sourceFingerprint!==null&&assertSourceFingerprint(sourceFingerprint)!==observedFingerprint)
+  throw new Error('FORECAST_OUTCOME_SOURCE_DIGEST_MISMATCH');
+ if(f.basisFamilies.includes('sha256:'+observedFingerprint)||
+   f.basisFamilies.includes(sourceType+':'+sourceId))
+  throw new Error('FORECAST_CIRCULAR_OUTCOME_SOURCE');
+ if((next.revokedSourceFingerprints??[]).includes(observedFingerprint)||
+    (next.revokedSourceAliases??[]).includes(sourceType+':'+sourceId))
+  throw new Error('FORECAST_OUTCOME_SOURCE_REVOKED');
+ const oldClaim=next.claims[f.claimId];
+ if(!oldClaim||sha(oldClaim.statement)!==f.claimSha256 ||
+    f.basisFamilies.some(key=>key.startsWith('sha256:')&&
+      (next.revokedSourceFingerprints??[]).includes(key.slice(7)))||
+    ![...oldClaim.supports,...oldClaim.contradictions].some(e=>f.basisFamilies.includes(familyKey(e))))
+  throw new Error('FORECAST_BASIS_WITHDRAWN');
+ const basis={schema:'ikant-edu-forecast-outcome/1',forecastSha256:f.commitSha256,
+  observed,observedAt,receivedAt,sourceId,sourceType,sourceFingerprint:observedFingerprint,
+  recordSeq:next.seq+1,evidence_class:'CALLER_FIXTURE_NOT_WORLD_VERIFIED',external_truth:false};
+ // Outcome digest covers the complete canonical admitted outcome projection, not
+ // the caller's claim of external success. It is a local self-receipt, not a signature.
+ const o={...basis};delete o.schema;
+ o.receiptSha256=sha(stable(forecastOutcomeBase(f,o)));
+ f.outcome=o;f.status='RECONCILED';next.seq++;
+ validateState(next,principal,session);
+ const status=f.predicted==='UNDETERMINED'?'UNRESOLVED_AS_REPORTED':
+  f.predicted===observed?'AGREES_AS_REPORTED':'DISAGREES_AS_REPORTED';
+ return {state:next,forecast:frozen(f),outcome:frozen(o),status,
+  world_truth:'NOT_ATTESTED',writer:'EXISTING_STATEVAULT_ONLY'};
+}
+
 // Caller-attributed family identity groups document aliases; a SHA digest is NOT
 // an independently authenticated issuer, provider statement or world observation.
 export function sourceFamilySummary(state,{now=new Date().toISOString(),maxAgeDays=7}={}){
