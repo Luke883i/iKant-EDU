@@ -1,6 +1,7 @@
 import {readFileSync} from 'node:fs';
 import {resolve,dirname} from 'node:path';
 import {fileURLToPath} from 'node:url';
+import {verifyContinuationContract,replayContinuation} from './roadmap-continuation.mjs';
 const defaultRoot=resolve(dirname(fileURLToPath(import.meta.url)),'..');
 const rootFlag=process.argv.find(x=>x.startsWith('--root='));
 const root=rootFlag?resolve(rootFlag.slice(7)):defaultRoot;
@@ -125,6 +126,9 @@ export function verifyCanonicalRoadmap(c,{legacySources=null}={}){
   }
  }
  errors.push(...verifyCognitiveRefactor(c.refactor_hypothesis,c));
+ const auditSource=read('contracts/audit4-reflection2-source.json');
+ errors.push(...verifyContinuationContract(c,auditSource));
+ if(!errors.length){const progress=replayContinuation(c,auditSource);if(progress.final.status==='BLOCK_AND_REPLAN')errors.push('NO_PROGRESS_STOP');}
  return errors;
 }
 

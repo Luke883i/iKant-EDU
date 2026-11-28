@@ -680,6 +680,22 @@
       "K5.VALUE:T",
       "K5.VALUE:E"
     ],
-    "final_node": "K5.VALUE"
+    "final_node": "K5.VALUE",
+    "continuation": {
+      "schema": "ikant-cora-post-slice-replan/1",
+      "authority": "SUBORDINATE_TO_CANONICAL_ROADMAP_NOT_A_SECOND_PLAN",
+      "gate": "AFTER_EVERY_SLICE_AND_HEAD_CHANGE",
+      "coverage": "ALL_24_TYPED_AND_42_AUDIT4_AND_39_FINDINGS",
+      "next_selection": "FIRST_LIVE_UNRESOLVED_DEPENDENCY",
+      "fixed_pr_count": false,
+      "no_progress": "BLOCK_AND_REPLAN",
+      "closure": "SOURCE_AND_TARGET_RUNTIME_AND_EXTERNAL_AND_INHERITED",
+      "scope": "POST_SLICE_POLICY_ONLY_NO_RUNTIME_OR_EXTERNAL_ATTESTATION",
+      "evidence_authority": "ONLY_VERIFIER_READBACK_NOT_PASS_REPORTED",
+      "invalidation": "EACH_NEW_HEAD_REQUIRES_FRESH_SOURCE_AND_TARGET_EVIDENCE",
+      "rounds": [],
+      "stop": "ONLY_AFTER_ALL_AND_LEAVES_INDEPENDENTLY_VERIFIED",
+      "rollback": "Revert roadmap policy only; no cognitive engine, database, OAuth, MCP or deployment effects"
+    }
   }
 }

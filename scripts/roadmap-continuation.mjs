@@ -1,0 +1,143 @@
+#!/usr/bin/env node
+// Single-roadmap, post-slice AND reconciler. No signer, no auto-runner or human authority.
+// verifyEvidence is a trust boundary supplied by an independently approved runner;
+// the CLI intentionally never accepts a user-supplied verifier or reported PASS.
+import {readFileSync} from 'node:fs';
+import {resolve,dirname} from 'node:path';
+import {fileURLToPath} from 'node:url';
+const root=resolve(dirname(fileURLToPath(import.meta.url)),'..');
+const sha=/^[0-9a-f]{40}$/;
+const same=(x,y)=>JSON.stringify(x)===JSON.stringify(y);
+const classify=layer=>layer==='TARGET'?'TARGET_RUNTIME':layer;
+const fail=(label)=>{throw new Error('CONTINUATION_'+label);};
+export function verifyContinuationContract(c,a){
+ const r=c?.refactor_hypothesis,p=r?.continuation,errors=[];
+ if(!p||p.schema!=='ikant-cora-post-slice-replan/1'||p.authority!=='SUBORDINATE_TO_CANONICAL_ROADMAP_NOT_A_SECOND_PLAN'||p.gate!=='AFTER_EVERY_SLICE_AND_HEAD_CHANGE')errors.push('CONTINUATION_GATE_MISSING');
+ if(p?.coverage!=='ALL_24_TYPED_AND_42_AUDIT4_AND_39_FINDINGS')errors.push('CONTINUATION_AUDIT_COVERAGE_DRIFT');
+ if(p?.next_selection!=='FIRST_LIVE_UNRESOLVED_DEPENDENCY')errors.push('FIRST_UNRESOLVED_SELECTION_DISABLED');
+ if(p?.fixed_pr_count!==false)errors.push('FIXED_PR_COUNT_FORBIDDEN');
+ if(p?.no_progress!=='BLOCK_AND_REPLAN')errors.push('NO_PROGRESS_STOP_REMOVED');
+ if(p?.closure!=='SOURCE_AND_TARGET_RUNTIME_AND_EXTERNAL_AND_INHERITED'||p?.evidence_authority!=='ONLY_VERIFIER_READBACK_NOT_PASS_REPORTED'||p?.stop!=='ONLY_AFTER_ALL_AND_LEAVES_INDEPENDENTLY_VERIFIED')errors.push('UNVERIFIED_COMPLETION');
+ if(p?.invalidation!=='EACH_NEW_HEAD_REQUIRES_FRESH_SOURCE_AND_TARGET_EVIDENCE')errors.push('STALE_PROOF_ALLOWED');
+ if(!Array.isArray(p?.rounds))errors.push('CONTINUATION_HISTORY_MISSING');
+ const steps=r?.sequence??[],typed=steps.flatMap(s=>s.gates??[]);
+ if(steps.length!==8||typed.length!==24||new Set(typed.map(x=>x.id)).size!==24||!same(typed.map(x=>x.id),r.global_leaf_ids))errors.push('CONTINUATION_TYPED_LEAF_LOSS');
+ const dod=a?.dod??[],findings=a?.findings??[];
+ if(dod.length!==42||findings.length!==39||new Set(dod.map(x=>x.id)).size!==42||new Set(findings.map(x=>x.id)).size!==39)errors.push('CONTINUATION_AUDIT_INVENTORY_LOSS');
+ const assigned=steps.flatMap(s=>s.audit4_owner_ids??[]);
+ const k0=dod.filter(x=>x.canonical_primary_stage==='K0').map(x=>x.id);
+ if(assigned.length!==29||new Set(assigned).size!==29||k0.length!==13||new Set([...k0,...assigned]).size!==42||dod.some(x=>![...k0,...assigned].includes(x.id)))errors.push('CONTINUATION_OWNER_COVERAGE_LOSS');
+ const owner=new Map(dod.map(x=>[x.id,x]));
+ if(findings.some(x=>!owner.has(x.primary_dod)||owner.get(x.primary_dod).canonical_primary_stage!==x.stage))errors.push('CONTINUATION_FINDING_ORPHAN');
+ const allowed=new Set([...typed.map(x=>x.id),...dod.map(x=>x.id)]);
+ if(Array.isArray(p?.rounds))for(const [i,round] of p.rounds.entries()){
+  if(round?.index!==i+1||!sha.test(round?.head_sha??'')||!steps.some(s=>s.id===round?.selected_slice)||!Array.isArray(round?.observations)||typeof round?.rollback!=='string'||round.rollback.length<8)errors.push('CONTINUATION_ROUND_MALFORMED');
+  if(round?.claimed_done===true)errors.push('UNVERIFIED_COMPLETION');
+  const seen=new Set();
+  for(const obs of round?.observations??[]){
+   if(!allowed.has(obs?.id)||seen.has(obs?.id))errors.push('CONTINUATION_OBSERVATION_ORPHAN_OR_DUPLICATE');
+   seen.add(obs.id);
+  }
+ }
+ return [...new Set(errors)];
+}
+function leafInventory(c,a){
+ const typed=c.refactor_hypothesis.sequence.flatMap(s=>s.gates);
+ const all=[...a.dod.map(x=>({id:x.id,layer:classify(x.layer),dependency:x.dependencies??[]})),...typed.map(x=>({id:x.id,layer:x.layer,dependency:[]}))];
+ return all;
+}
+// Pure replay only. A signed-trust verifier is injected in approved native runner.
+// No default verifier: an arbitrary observation is NOT an accepted witness.
+export function replayContinuation(c,a,rounds=c.refactor_hypothesis.continuation.rounds,verifyEvidence=null){
+ const errors=verifyContinuationContract(c,a);
+ if(errors.length)fail(errors.join(','));
+ if(!Array.isArray(rounds))fail('INVALID_ROUNDS');
+ const steps=c.refactor_hypothesis.sequence,all=leafInventory(c,a);
+ const allMap=new Map(all.map(x=>[x.id,x]));
+ const findings=a.findings;
+ let previous=null;const reports=[];
+ for(let i=0;i<rounds.length;i++){
+  const round=rounds[i],nextExpected=previous?.next_step?.slice??steps[0].id;
+  if(round.index!==i+1||!sha.test(round.head_sha??'')||!Array.isArray(round.observations)||!steps.some(s=>s.id===round.selected_slice))fail('BAD_ROUND');
+  if(round.selected_slice!==nextExpected)fail('SKIP_UNRESOLVED');
+  const seen=new Set(),verified=new Set(),refuted=new Set(),rejected=[];
+  for(const o of round.observations){
+   if(!allMap.has(o.id)||seen.has(o.id))fail('ORPHAN_OR_DUPLICATE');
+   seen.add(o.id);
+   const leaf=allMap.get(o.id);
+   const shape=o.source_sha===round.head_sha&&o.layer===leaf.layer&&
+    typeof o.positive_oracle==='string'&&o.positive_oracle.length>8&&
+    typeof o.negative_oracle==='string'&&o.negative_oracle.length>8&&
+    typeof o.receipt_ref==='string'&&o.receipt_ref.length>8&&
+    ['PASS_REPORTED','REFUTED'].includes(o.verdict);
+   if(!shape){rejected.push(o.id+':STALE_OR_MISSING_WITNESS');continue;}
+   if(o.verdict==='REFUTED'){refuted.add(o.id);continue;}
+   // This predicate can only be trusted when supplied by the independently authorized runner.
+   if(typeof verifyEvidence==='function'&&verifyEvidence(o,{head_sha:round.head_sha,leaf,c,a})===true)verified.add(o.id);
+   else rejected.push(o.id+':NOT_ATTESTED');
+  }
+  const memo=new Map();
+  function auditPass(id,stack=new Set()){
+   if(memo.has(id))return memo.get(id);
+   if(stack.has(id))fail('AUDIT_CYCLE');
+   const item=allMap.get(id);
+   if(!item||!verified.has(id))return false;
+   stack.add(id);
+   const ok=item.dependency.every(dep=>auditPass(dep,stack));
+   stack.delete(id);memo.set(id,ok);return ok;
+  }
+  const acceptedDod=a.dod.filter(x=>auditPass(x.id)).map(x=>x.id);
+  let prevClosed=true;
+  const closed=[];
+  for(const s of steps){
+   const okay=prevClosed&&s.audit4_owner_ids.every(auditPass)&&s.gates.every(g=>verified.has(g.id));
+   if(okay)closed.push(s.id);else prevClosed=false;
+  }
+  const missingDod=a.dod.map(x=>x.id).filter(id=>!auditPass(id));
+  const missingTyped=steps.flatMap(s=>s.gates.map(g=>g.id)).filter(id=>!verified.has(id));
+  const missingFindings=findings.filter(f=>!auditPass(f.primary_dod)).map(f=>f.id);
+  const first=steps.find(s=>!closed.includes(s.id));
+  const nextLeaf=first?.audit4_owner_ids.find(id=>!auditPass(id))??first?.gates.find(g=>!verified.has(g.id))?.id??null;
+  const next=first?{slice:first.id,leaf:nextLeaf}:null;
+  if(round.reported_next!==undefined&&!same(round.reported_next,next))fail('NEXT_UNRESOLVED_MISMATCH');
+  const acceptedNow=new Set([...acceptedDod,...verified]);
+  const prevSet=new Set(previous?.accepted_ids??[]);
+  const gained=[...acceptedNow].filter(id=>!prevSet.has(id));
+  const noProgressTail=gained.length===0?(previous?.no_progress_tail??0)+1:0;
+  const stalled=noProgressTail>0;
+  // Policy cannot certify external truth: even a trusted test harness's positive model replay is NOT global acceptance.
+  const status=stalled?'BLOCK_AND_REPLAN':next?'UNRESOLVED_AND':'MODEL_CLOSED_NOT_HUMAN_ATTESTED';
+  if(round.claimed_done===true||round.claimed_global==='PASS_GLOBAL')fail('UNVERIFIED_COMPLETION');
+  const report={
+   iteration:i+1,observed_sha:round.head_sha,selected_slice:round.selected_slice,
+   audit_dod_total:a.dod.length,audit_findings_total:findings.length,typed_total:24,
+   accepted_ids:[...acceptedNow].sort(),
+   survivors:{audit_dod:missingDod,findings:missingFindings,typed:missingTyped,refuted:[...refuted],unattested:rejected},
+   closed_slices:closed,next_step:next,gained,no_progress_tail:noProgressTail,status,
+   rollback:round.rollback
+  };
+  reports.push(report);previous=report;
+  if(stalled&&i<rounds.length-1)fail('STALL_REQUIRES_REPLAN');
+ }
+ return {schema:'ikant-cora-replan-result/1',policy:'PASS_SCOPED_POLICY_ONLY',
+  final:previous??{
+   status:'NOT_RUN',next_step:{slice:steps[0].id,leaf:steps[0].audit4_owner_ids[0]},
+   survivors:{audit_dod:a.dod.map(x=>x.id),findings:findings.map(x=>x.id),typed:steps.flatMap(s=>s.gates.map(g=>g.id))},
+   audit_dod_total:a.dod.length,audit_findings_total:findings.length,typed_total:24,
+   no_progress_tail:0
+  },reports};
+}
+if(process.argv[1]===fileURLToPath(import.meta.url)){
+ try{
+  const c=JSON.parse(readFileSync(resolve(root,'contracts/canonical-roadmap.json'),'utf8'));
+  const a=JSON.parse(readFileSync(resolve(root,'contracts/audit4-reflection2-source.json'),'utf8'));
+  const errors=verifyContinuationContract(c,a);
+  if(errors.length)fail(errors.join(','));
+  const report=replayContinuation(c,a);
+  // Fail closed whenever an asserted historical round claims progression without independent replay.
+  if(report.final.status==='BLOCK_AND_REPLAN')fail('NO_PROGRESS_STOP');
+  console.log(JSON.stringify({schema:report.schema,status:report.final.status,policy:report.policy,
+   leaves:report.final.typed_total,dod:report.final.audit_dod_total,findings:report.final.audit_findings_total,
+   rounds:report.reports.length,next:report.final.next_step,unattested:'NO_VERIFIER_IN_CLI'}));
+ }catch(e){console.error(String(e.message));process.exitCode=1;}
+}

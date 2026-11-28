@@ -192,3 +192,11 @@
 **Rollback:** Withdraw unsupported benefit claims and disable experimental delta/consumer while keeping audit evidence.
 
 **Stop:** K2 pure experimental cognitive fixtures and ablations MAY be developed early; primary AUDIT4 R11/R12/R13 ownership and independent benefit acceptance remain K5, not promoted by local tests. One prioritized path; external issuer/reviewer missing blocks acceptance, not safe and isolated mock-only prototyping. K5 trials may be designed early without falsely depending technically on Render. Nessun lavoro remoto, firma umana, OAuth, merge, deployment o connessione ChatGPT è autorizzato da questo piano.
+
+### Vincolo CORA · Revalidazione dopo ogni slice
+
+**DoD AND invariabile:** dopo ogni slice o cambio HEAD rivalutare l'intera superficie: 24 foglie tipizzate SOURCE/TARGET_RUNTIME/EXTERNAL, 42 DoD e 39 finding AUDIT4. Nessuna prova SOURCE/TARGET di una HEAD precedente viene promossa automaticamente; una dichiarazione `PASS_REPORTED` senza verifica autorizzata resta `NOT_ATTESTED`.
+
+**Selezione:** la prima dipendenza ancora irrisolta prevale sul numero previsto di PR. Il motore puro `scripts/roadmap-continuation.mjs` produce `survivors`, `next_step`, `no_progress_tail` e `rollback`. Fallimento senza progresso → `BLOCK_AND_REPLAN`; nessun numero massimo di iterazioni prestabilito. L'esecuzione e l'autenticazione delle prove esterne restano responsabilità del runner e dei reviewer, non del prompt o della simulazione.
+
+**Stato iniziale:** nessuna slice della proposta dichiarata completata; lo storico è vuoto. Test e mutazioni fisiche attestano il contratto del processo, non il beneficio cognitivo o la connessione MCP.
