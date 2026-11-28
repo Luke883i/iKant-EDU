@@ -58,7 +58,8 @@
       "name": "Behavioral and physical falsification",
       "leaf_ids": [
         "N01",
-        "N02"
+        "N02",
+        "N03"
       ],
       "owner": "Target native CI",
       "positive": "Green tests, red physical lesions",

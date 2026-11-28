@@ -26,7 +26,7 @@ export function verifyM2Graph(c){
  }
  walk(c.root);
  for(const id of nodes.keys())if(!state.has(id))failures.push('UNREACHABLE:'+id);
- if((c.leaves??[]).length!==15)failures.push('LEAF_COUNT_DRIFT');
+ if((c.leaves??[]).length!==16)failures.push('LEAF_COUNT_DRIFT');
  if(JSON.stringify(c.gates?.M2_GLOBAL)!==JSON.stringify(['M2_LOCAL','EXTERNAL']))failures.push('GLOBAL_AND_DRIFT');
  if(JSON.stringify(c.gates?.M2_LOCAL)!==JSON.stringify(['PROVENANCE','PROTOCOL','IDENTITY','MINIMALITY','ADVERSARIAL_ORACLES']))failures.push('LOCAL_AND_DRIFT');
  if(c.acceptance?.m2_global!=='BLOCKED_EXTERNAL')failures.push('GLOBAL_CLAIM_FORGED');

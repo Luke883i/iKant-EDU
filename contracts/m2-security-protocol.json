@@ -41,7 +41,8 @@
     "origin_bypass": 0,
     "public_bind_attempt_successes": 0,
     "physical_mutant_survivors": 0,
-    "ci_exit": 0
+    "ci_exit": 0,
+    "official_sdk_v2_client_green": "1 mandatory native CI integration test"
   },
   "root": "M2_GLOBAL",
   "gates": {
@@ -76,7 +77,8 @@
     ],
     "ADVERSARIAL_ORACLES": [
       "N01",
-      "N02"
+      "N02",
+      "N03"
     ],
     "EXTERNAL": [
       "X01",
@@ -252,6 +254,20 @@
         "X02"
       ],
       "status": "BLOCKED_EXTERNAL"
+    },
+    {
+      "id": "N03",
+      "kind": "TARGET_RUNTIME",
+      "owner": "checks/m2-sdk-client.test.mjs + pinned official @modelcontextprotocol/client@2.4.0 CI",
+      "positive": "Independent official SDK v2 code negotiates 2026-07-28, lists one tool, invokes a scoped turn and reconciles replay on real localhost",
+      "negative": "Hand-written fetch harness or source README substituted for an official SDK client; failed SDK probe ignored",
+      "depends_on": [
+        "P01",
+        "P02",
+        "T02",
+        "N01"
+      ],
+      "status": "REQUIRES_NEW_HEAD_CI"
     }
   ],
   "acceptance": {

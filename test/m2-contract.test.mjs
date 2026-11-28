@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {verifyM2Graph,verifyM2Roadmap} from '../scripts/m2-contract-check.mjs';
 const read=p=>JSON.parse(readFileSync(new URL('../'+p,import.meta.url),'utf8'));
-test('M2 G01: 15-leaf AND graph and linear roadmap are reachable and refuse external promotion',()=>{
+test('M2 G01: 16-leaf AND graph and linear roadmap are reachable and refuse external promotion',()=>{
  const c=read('contracts/m2-security-protocol.json'),r=read('contracts/m2-linear-roadmap.json');
  assert.deepEqual(verifyM2Graph(c),[]);
  assert.deepEqual(verifyM2Roadmap(r,c),[]);
@@ -17,7 +17,7 @@ test('M2 G02: source lesions cycle, missing leaf, false external acceptance and 
 });
 test('M2 G03: native CI keeps M2 negative votes mandatory, without skipping historic M1',()=>{
  const ci=readFileSync(new URL('../.github/workflows/ci.yml',import.meta.url),'utf8');
- for(const s of ['npm test','node scripts/m1-parity-mutants.mjs','node scripts/m2-contract-check.mjs --check','node scripts/m2-mutants.mjs'])
+ for(const s of ['npm test','node scripts/m1-parity-mutants.mjs','node scripts/m2-contract-check.mjs --check','node scripts/m2-mutants.mjs','node --test checks/m2-sdk-client.test.mjs'])
   assert.ok(ci.includes(s),'MISSING_MANDATORY_CI_'+s);
  assert.doesNotMatch(ci,/continue-on-error:\s*true/);
 });

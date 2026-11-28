@@ -10,7 +10,7 @@ A known individual can send a protocol-correct, short, ephemeral text turn and r
 
 `M2_GLOBAL = M2_LOCAL ∧ OFFICIAL_CLIENT ∧ AUTHORITY_EXTERNAL`
 
-[15 leaf machine contract](../contracts/m2-security-protocol.json) · [5-step linear roadmap](../contracts/m2-linear-roadmap.json). Every SOURCE/TARGET leaf requires positive/negative runtime oracles. None can average away a missing EXTERNAL leaf.
+[16 leaf machine contract](../contracts/m2-security-protocol.json) · [5-step linear roadmap](../contracts/m2-linear-roadmap.json). Every SOURCE/TARGET leaf requires positive/negative runtime oracles. None can average away a missing EXTERNAL leaf.
 
 ## Legacy preserved / modern candidate
 
@@ -30,6 +30,7 @@ The only known safe operator use is an isolated local harness with a separately 
 - [ ] `node scripts/m2-mutants.mjs`: nine physical mutants killed after green named preimages, no syntax-invalid substitutes.
 - [ ] Verify modern discovery; exactly **1/11 tool** visible; replay no second A or state increment.
 - [ ] Reject forged/expired/foreign-audience tokens, origin/host/header/version mismatch, private tools/flags and oversized requests.
+- [ ] Pinned official SDK v2 client test negotiates the modern era and verifies one turn/retry (third-party SDK software in target CI, not a real external user).
 - [ ] All mandatory target-native CI jobs green on **one** verified SHA, then independent human review.
 - [ ] Never label the CI source receipt as real issuer/OAuth, official SDK interoperability, M3 release or M4 ChatGPT connection.
 
