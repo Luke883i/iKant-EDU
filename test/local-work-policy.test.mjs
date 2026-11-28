@@ -56,7 +56,7 @@ test('LOCAL_FIRST G03: local trusted *test harness* proves source and runtime bu
 });
 test('LOCAL_FIRST G04: a partial but verified leaf is progress; no evidence stalls and blocks the next round',()=>{
  const canon=c(),audit=a();
- const good=round(1,A,'K2.LINEAGE',[obs(canon,audit,'R07')]);
+ const good=round(1,A,'K2.LINEAGE',[obs(canon,audit,'S01')]);
  const partial=replayLocalWork(canon,audit,[good],trusted).final;
  assert.equal(partial.status,'LOCAL_WORK_CONTINUES');
  assert.equal(partial.next_step.slice,'K2.LINEAGE');
