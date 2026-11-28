@@ -1,0 +1,75 @@
+#!/usr/bin/env node
+// Independent archive/inventory check. Do NOT interpret local hashes as signatures.
+// Authenticated GitHub/Sigstore attestation MUST be verified separately.
+import {createHash} from 'node:crypto';
+import {readFileSync} from 'node:fs';
+import {dirname,resolve,join} from 'node:path';
+import {fileURLToPath} from 'node:url';
+import {execFileSync} from 'node:child_process';
+import {gunzipSync} from 'node:zlib';
+const root=resolve(dirname(fileURLToPath(import.meta.url)),'..');
+const sha=b=>createHash('sha256').update(b).digest('hex');
+const err=s=>{throw new Error('K1_VERIFY_'+s)};
+const opt=(k,defaultValue)=>process.argv.find(x=>x.startsWith('--'+k+'='))?.slice(k.length+3)??defaultValue;
+const git=arg=>execFileSync('git',arg,{cwd:root,maxBuffer:25_000_000,encoding:'utf8'}).trim();
+function untar(buf){
+ if(buf.length>50_000_000)err('BOMB_SIZE');
+ const out=new Map();let offset=0;
+ while(offset+512<=buf.length){
+  const h=buf.subarray(offset,offset+512);
+  if(h.every(x=>x===0)){if(!buf.subarray(offset).every(x=>x===0))err('TRAILING_DATA');return out;}
+  const field=(a,b)=>h.subarray(a,b).toString('utf8').replace(/\0.*$/s,'');
+  const name=(field(345,500)?field(345,500)+'/':'')+field(0,100);
+  const type=h[156];
+  const oct=field(124,136).trim();
+  if(!/^[0-7]+$/.test(oct))err('TAR_SIZE');
+  const len=parseInt(oct,8);
+  if(!Number.isSafeInteger(len)||len>30_000_000)err('TAR_FILE_SIZE');
+  let path=name.startsWith('./')?name.slice(2):name;
+  if(path===''||path==='.')path='.';
+  if(path!=='.'&&(path.startsWith('/')||path.split('/').some(x=>x===''||x==='.'||x==='..')||!/^[A-Za-z0-9_./-]+$/.test(path)))err('TAR_PATH');
+  if(type!==48&&type!==0&&type!==53)err('TAR_NONREGULAR');
+  if((type===53)&&len!==0)err('TAR_DIRECTORY_DATA');
+  if(type===53&&path!=='='&&path.endsWith('/'))path=path.slice(0,-1);
+  if(out.has(path))err('TAR_DUPLICATE');
+  offset+=512;if(offset+len>buf.length)err('TRUNCATED_TAR');
+  if(type!==53)out.set(path,buf.subarray(offset,offset+len));
+  offset+=Math.ceil(len/512)*512;
+ }
+ err('TRUNCATED_TAR');
+}
+export function verifyRelease({directory=opt('out','dist'),expectedHead=opt('expected-head'),expectedTree=opt('expected-tree')}={}){
+ if(!expectedHead||!expectedTree||!/^[a-f0-9]{40}$/.test(expectedHead)||!/^[a-f0-9]{40}$/.test(expectedTree))err('PIN_REQUIRED');
+ if(git(['rev-parse','HEAD'])!==expectedHead||git(['rev-parse','HEAD^{tree}'])!==expectedTree)err('GIT_PIN_DRIFT');
+ const dir=resolve(root,directory);
+ const evidence=JSON.parse(readFileSync(join(dir,'ikant-edu-build-evidence.json'),'utf8'));
+ if(evidence.schema!=='ikant-k1-build-output/1'||evidence.source?.head!==expectedHead||evidence.source?.tree!==expectedTree||evidence.signed_attestation!=='MUST_BE_VERIFIED_SEPARATELY')err('EVIDENCE_DRIFT');
+ const bytes=readFileSync(join(dir,'ikant-edu-runtime.tar.gz'));
+ if(sha(bytes)!==evidence.sha256)err('ARTIFACT_DIGEST');
+ let entries;try{entries=untar(gunzipSync(bytes,{maxOutputLength:50_000_000}));}catch(e){if(e.message.startsWith('K1_VERIFY_'))throw e;err('INVALID_ARCHIVE');}
+ const manifestBytes=entries.get('release/manifest.json'),sbomBytes=entries.get('release/sbom.cdx.json');
+ if(!manifestBytes||!sbomBytes)err('RELEASE_METADATA_MISSING');
+ if(sha(manifestBytes)!==evidence.manifest_sha256||!manifestBytes.equals(readFileSync(join(dir,'ikant-edu-release-manifest.json'))))err('MANIFEST_TAMPER');
+ if(sha(sbomBytes)!==evidence.sbom_sha256||!sbomBytes.equals(readFileSync(join(dir,'ikant-edu-sbom.cdx.json'))))err('SBOM_TAMPER');
+ const manifest=JSON.parse(manifestBytes),bom=JSON.parse(sbomBytes);
+ if(manifest.schema!=='ikant-k1-runtime-source-manifest/1'||manifest.source?.head!==expectedHead||manifest.source?.tree!==expectedTree||manifest.signature!=='NOT_ATTESTED_BY_BUILDER'||manifest.npm_third_party_components!==0)err('MANIFEST_CLAIM');
+ if(bom.bomFormat!=='CycloneDX'||bom.specVersion!=='1.6'||bom.version!==1||bom.components.length!==0||bom.dependencies?.length!==1||bom.dependencies[0].dependsOn.length!==0)err('SBOM_INVENTORY');
+ const files=manifest.files;
+ if(!Array.isArray(files)||files.length<15||new Set(files.map(f=>f.path)).size!==files.length)err('MANIFEST_FILES');
+ const allowed=new Set([...files.map(f=>f.path),'release/sbom.cdx.json','release/manifest.json']);
+ if(entries.size!==allowed.size||[...entries.keys()].some(x=>!allowed.has(x)))err('ARCHIVE_SURFACE');
+ for(const f of files){
+  const data=entries.get(f.path);
+  if(!data||sha(data)!==f.sha256||data.length!==f.size)err('SOURCE_FILE_TAMPER');
+  const source=execFileSync('git',['show',expectedHead+':'+f.path],{cwd:root,maxBuffer:25_000_000});
+  if(!source.equals(data))err('SOURCE_GIT_MISMATCH');
+ }
+ const lock=JSON.parse(entries.get('package-lock.json').toString('utf8')),pkg=JSON.parse(entries.get('package.json').toString('utf8'));
+ const purl='pkg:npm/'+pkg.name+'@'+pkg.version;
+ if(lock.lockfileVersion!==3||lock.name!==pkg.name||lock.version!==pkg.version||Object.keys(lock.packages??{}).some(k=>k!=='')||
+    bom.metadata?.component?.purl!==purl||bom.metadata?.component?.['bom-ref']!==purl||bom.dependencies[0].ref!==purl)err('SBOM_LOCK_MISMATCH');
+ return {status:'PASS_SCOPED_LOCAL_DIGEST_NOT_SIGNATURE',head:expectedHead,tree:expectedTree,sha256:evidence.sha256,files:files.length,third_party_npm_components:0};
+}
+if(process.argv[1]===fileURLToPath(import.meta.url)){
+ try{console.log(JSON.stringify(verifyRelease()));}catch(e){console.error(String(e.message));process.exitCode=1;}
+}
