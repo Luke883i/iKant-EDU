@@ -84,3 +84,13 @@ test('COGNITIVE_ROADMAP G02: adversarial source-contract cases fail their indepe
  assert.match(falsify(r=>{r.global_leaf_ids.pop()}),/REFACTOR_GLOBAL_LEAF_DRIFT/);
  assert.match(falsify(r=>{r.early_study_rule='K2 already proves cognition'}),/REFACTOR_EARLY_RESEARCH_PROMOTION/);
 });
+
+test('CORA ITERATION RED: every slice re-falsifies all AND leaves and follows next unresolved',()=>{
+ const c=load(),r=c.refactor_hypothesis;
+ assert.equal(r?.continuation?.schema,'ikant-cora-post-slice-replan/1','MISSING_POST_SLICE_REVALIDATION_CONTRACT');
+ assert.equal(r.continuation?.gate,'AFTER_EVERY_SLICE_AND_HEAD_CHANGE');
+ assert.equal(r.continuation?.coverage,'ALL_24_TYPED_AND_42_AUDIT4_AND_39_FINDINGS');
+ assert.equal(r.continuation?.next_selection,'FIRST_LIVE_UNRESOLVED_DEPENDENCY');
+ assert.equal(r.continuation?.fixed_pr_count,false);
+ assert.equal(r.continuation?.no_progress,'BLOCK_AND_REPLAN');
+});
