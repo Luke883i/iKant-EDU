@@ -15,7 +15,7 @@
 | **K4 · Connessione ChatGPT reale e chiusura M2_GLOBAL** | NOT_CONNECTED | Authorized ChatGPT workspace administrator + independent client reviewer | Authorized ChatGPT client discovers the one tool, executes two separate turns and exact-id retry with matched client/server receipt; a distinct preregistered 100-turn real-client stress tests restart, retry and identity stability before reliability acceptance. |
 | **K5 · Valore prodotto e onboarding indipendenti** | BLOCKED_EXTERNAL | Independent UX/research evaluators + two new developers + product owner | Independent first-value and two-developer onboarding; >=24 W4 users; >=100 blinded paired same-model cases across six preregistered arms with ablation, marginal Gold contribution, quality/cost constraints and no critical regression. |
 
-**Primo blocco:** `K1:M3_BUILD_PROVENANCE`. **M2_GLOBAL** si chiude soltanto in K4, dopo la prova di identità reale e staging, evitando il ciclo M3 ↔ M2_GLOBAL. Nessun merge, deployment o grant umano è autorizzato da questa roadmap.
+**Primo blocco:** `K1:R01_PUBLIC_RECEIPT`. **M2_GLOBAL** si chiude soltanto in K4, dopo la prova di identità reale e staging, evitando il ciclo M3 ↔ M2_GLOBAL. Nessun merge, deployment o grant umano è autorizzato da questa roadmap.
 
 ## Falsificatori, oracoli e rollback
 
