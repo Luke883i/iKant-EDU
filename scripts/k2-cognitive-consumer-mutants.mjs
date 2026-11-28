@@ -12,7 +12,7 @@ const mutations=[
  ['action_authority_gate_disabled',"if(frame.action_requested||frame.stale_sources||\n    frame.needs.some(x=>['EXPLICIT_AUTHORIZATION_FOR_MATERIAL_ACTION','MISSING_MEDIA_INPUT',\n      'SENSOR_SEMANTICS_NOT_VERIFIED','FRESH_SOURCE'].includes(x)))return null;","if(false)return null;",'K24 10'],
  ['tampered_source_admitted',"validateState(state,scope[0],scope[1]);","if(false)validateState(state,scope[0],scope[1]);",'K24 12'],
  ['abstention_dropped',"if(delta.next==='AWAIT_BETTER_EVIDENCE')return 'ABSTAIN';","if(delta.next==='AWAIT_BETTER_EVIDENCE')return 'VERIFY';",'K24 03'],
- ['explicit_revision_dropped',"? 'REVISE' : 'VERIFY';","? 'VERIFY' : 'VERIFY';",'K24 04'],
+ ['explicit_revision_dropped',"?'REVISE':'VERIFY';","?'VERIFY':'VERIFY';",'K24 04'],
  ['alignment_truth_promoted',"if(delta.next==='REPORTED_ALIGNMENT_NOT_TRUTH')return 'VERIFY';","if(delta.next==='REPORTED_ALIGNMENT_NOT_TRUTH')return 'ANSWER';",'K24 05'],
  ['policy_effect_masked',"if(proposedMode!==null && proposedMode!==mode){","if(false){",'K24 02'],
  ['policy_writer_ignored',"control.mode=proposedMode;","control.mode=mode;",'K24 02'],
