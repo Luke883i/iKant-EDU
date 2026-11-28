@@ -121,13 +121,13 @@
       "id": "K21.L3",
       "owner": "src/core.mjs#addEvidence and validateState",
       "positive": "K21 03 FAMILY IDENTITY",
-      "negative": "Same source ID changes immutable family or malformed fingerprint accepted; a caller-provided hash contradicts supplied canonical source bytes"
+      "negative": "Same source ID changes immutable family or malformed fingerprint accepted; a caller-provided hash contradicts supplied canonical source bytes; a revoked alias cannot be reused under a different fingerprint"
     },
     {
       "id": "K21.L4",
       "owner": "src/core.mjs#retractSourceFamily scoped",
       "positive": "K21 04 selective retract",
-      "negative": "Revocation deletes unrelated support or later alias bypasses tombstone"
+      "negative": "Revocation deletes unrelated support or later alias bypasses tombstone; retired source IDs cannot be rebound"
     },
     {
       "id": "K21.L5",

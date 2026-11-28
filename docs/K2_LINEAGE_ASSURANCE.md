@@ -50,3 +50,7 @@ Dipende da: K21.L6 ∧ K21.L8. Positivo: All scope, verification and signature b
 **SOURCE e TARGET_RUNTIME** possono essere dimostrati dai nostri test GitHub. **EXTERNAL resta BLOCKED_EXTERNAL** per OAuth, autenticità delle fonti e revisione privacy indipendente. La mancanza di questo ramo non impedisce lo sviluppo locale, ma impedisce di dichiarare K2 globalmente chiusa.
 
 Rollback: revert della PR non rilasciata. Nessun nuovo writer, Gold, database, deployment o grant.
+
+### Identificativi revocati
+
+La revoca conserva tombstone limitate anche per gli identificativi delle citazioni esplicitamente rimosse. Un alias revocato non può essere riutilizzato per attribuire un diverso documento alla stessa identità storica. Una nuova fonte richiede un nuovo alias. Il registro è creato soltanto dopo la prima revoca per non alterare i digest degli stati legacy.

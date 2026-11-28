@@ -16,7 +16,8 @@ const mutants=[
  ['source_expiry_disabled','if(e.expiresAt!==undefined&&e.expiresAt!==null&&nowMs>finiteDate(e.expiresAt))','if(false&&e.expiresAt!==undefined&&e.expiresAt!==null&&nowMs>finiteDate(e.expiresAt))','K21 05 freshness'],
  ['contradiction_retraction_guard_off','c.contradictions=c.contradictions.filter(e=>familyKey(e)!==key);','c.contradictions=c.contradictions.filter(e=>true);','K21 11 contradictory family removal'],
  ['fake_external_attestation','const item={key,sourceId,sourceType,observedAt,verified_external:false};','const item={key,sourceId,sourceType,observedAt,verified_external:true};','K21 08 no forged external identity'],
- ['source_body_hash_mismatch_guard_off',"if(contentFingerprint!==null&&sourceFingerprint!==null&&contentFingerprint!==sourceFingerprint)throw new Error('SOURCE_FINGERPRINT_BODY_MISMATCH');","if(false)throw new Error('SOURCE_FINGERPRINT_BODY_MISMATCH');",'K21 10 document bytes fingerprint']
+ ['source_body_hash_mismatch_guard_off',"if(contentFingerprint!==null&&sourceFingerprint!==null&&contentFingerprint!==sourceFingerprint)throw new Error('SOURCE_FINGERPRINT_BODY_MISMATCH');","if(false)throw new Error('SOURCE_FINGERPRINT_BODY_MISMATCH');",'K21 10 document bytes fingerprint'],
+ ['retired_alias_rebound',"if((next.revokedSourceAliases??[]).includes(key))throw new Error('SOURCE_ALIAS_REVOKED');","if(false)throw new Error('SOURCE_ALIAS_REVOKED');",'K21 12 revoked alias cannot be rebound']
 ];
 const run=(folder,name)=>spawnSync(process.execPath,['--test','--test-name-pattern',name,'test/k2-lineage.test.mjs'],{cwd:folder,encoding:'utf8',timeout:20000,maxBuffer:2000000});
 const syntax=folder=>spawnSync(process.execPath,['--check','src/core.mjs'],{cwd:folder,encoding:'utf8',timeout:8000});

@@ -12,6 +12,7 @@ export const GOLD_IDS = Object.freeze(ONTOLOGY.gold.map(x => x.id));
 const MAX_EPISODES = 64;
 const MAX_CLAIMS = 256; // consistent with the bounded proof horizon and local store
 const MAX_REVOKED_SOURCE_FAMILIES=256;
+const MAX_REVOKED_SOURCE_ALIASES=512;
 const SOURCE_FINGERPRINT=/^[a-f0-9]{64}$/;
 const assertSourceFingerprint=v=>{if(typeof v!=='string'||!SOURCE_FINGERPRINT.test(v))throw new TypeError('invalid source fingerprint');return v;};
 const familyKey=e=>e.familyKey??e.key;
@@ -92,6 +93,8 @@ export function validateState(value, principal, session) {
   if (!value.claims || typeof value.claims !== 'object' || Array.isArray(value.claims) || Object.keys(value.claims).length>MAX_CLAIMS) throw new TypeError('claims invalid');
   const revoked=value.revokedSourceFingerprints??[];
   if(!Array.isArray(revoked)||revoked.length>MAX_REVOKED_SOURCE_FAMILIES||new Set(revoked).size!==revoked.length||revoked.some(x=>typeof x!=='string'||!SOURCE_FINGERPRINT.test(x)))throw new TypeError('source family tombstones invalid');
+  const retiredAliases=value.revokedSourceAliases??[];
+  if(!Array.isArray(retiredAliases)||retiredAliases.length>MAX_REVOKED_SOURCE_ALIASES||new Set(retiredAliases).size!==retiredAliases.length||retiredAliases.some(x=>typeof x!=='string'||!/^(user|document|repository|live|inference|memory):[\w-]{1,90}$/.test(x)))throw new TypeError('source alias tombstones invalid');
   const ids=new Set();
   for (const ep of value.episodes) {
     ensureId(ep.id,'episode'); if(ids.has(ep.id)) throw new TypeError('duplicate episode'); ids.add(ep.id);
@@ -104,6 +107,7 @@ export function validateState(value, principal, session) {
     if(new Set(c.supports.map(x=>x.key)).size!==c.supports.length||new Set(c.contradictions.map(x=>x.key)).size!==c.contradictions.length) throw new TypeError('duplicate claim support');
     for(const e of [...c.supports,...c.contradictions]){
       if(!ALLOWED_SOURCE_TYPES.has(e.sourceType)||typeof e.sourceId!=='string'||e.key!==`${e.sourceType}:${e.sourceId}`||e.verified_external!==false)throw new TypeError('invalid source provenance');
+      if(retiredAliases.includes(e.key))throw new TypeError('revoked source alias in active claim');
       if(e.sourceFingerprint!==undefined){
        assertSourceFingerprint(e.sourceFingerprint);
        if(e.familyKey!==`sha256:${e.sourceFingerprint}`||revoked.includes(e.sourceFingerprint))throw new TypeError('invalid or revoked source family');
@@ -215,6 +219,7 @@ export function addEvidence(state,{claimId,statement,sourceId,sourceType='user',
   if(expiresAt!==null&&(observedAt===null||finiteDate(expiresAt)<finiteDate(observedAt)))throw new TypeError('source expiry before observation');
   if(familyFingerprint!==null&&(next.revokedSourceFingerprints??[]).includes(familyFingerprint))throw new Error('SOURCE_FAMILY_REVOKED');
   const key=`${sourceType}:${sourceId}`;
+  if((next.revokedSourceAliases??[]).includes(key))throw new Error('SOURCE_ALIAS_REVOKED');
   for(const oldClaim of Object.values(next.claims))for(const e of [...oldClaim.supports,...oldClaim.contradictions]){
    if(e.key===key&&(e.sourceFingerprint??null)!==familyFingerprint)throw new Error('SOURCE_FAMILY_REBIND_FORBIDDEN');
   }
@@ -264,10 +269,13 @@ export function retractSourceFamily(state,{sourceFingerprint},principal='local',
     physical_backup_erasure:'NOT_ATTESTED',evidence_class:'CALLER_ATTRIBUTED_NOT_WORLD_VERIFIED'};
  if(next.revokedSourceFingerprints.length>=MAX_REVOKED_SOURCE_FAMILIES)throw new Error('SOURCE_TOMBSTONE_CAPACITY');
  next.revokedSourceFingerprints.push(sourceFingerprint);
+ next.revokedSourceAliases??=[];
  const key='sha256:'+sourceFingerprint;
  const affectedClaims=[];
  let removedSources=0;
  for(const [claimId,c] of Object.entries(next.claims)){
+  const familyEntries=[...c.supports,...c.contradictions].filter(e=>familyKey(e)===key);
+  for(const entry of familyEntries)if(!next.revokedSourceAliases.includes(entry.key))next.revokedSourceAliases.push(entry.key);
   const n=c.supports.length+c.contradictions.length;
   c.supports=c.supports.filter(e=>familyKey(e)!==key);
   c.contradictions=c.contradictions.filter(e=>familyKey(e)!==key);
@@ -280,6 +288,7 @@ export function retractSourceFamily(state,{sourceFingerprint},principal='local',
    c.history=c.history.filter(e=>e.familyKey!==key);
   }
  }
+ if(next.revokedSourceAliases.length>MAX_REVOKED_SOURCE_ALIASES)throw new Error('SOURCE_ALIAS_TOMBSTONE_CAPACITY');
  // Never send revoked claim text from cached context to a later provider turn.
  if(affectedClaims.length){next.recent=[];next.self.workspace=[];next.last=null;next.procedural=initialProcedural();}
  next.seq++;
