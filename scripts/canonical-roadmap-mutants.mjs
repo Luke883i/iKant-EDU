@@ -26,7 +26,19 @@ const changes=[
  ['readme_link_removed','README.md',x=>x.replace('docs/ROADMAP.md','docs/DEPRECATED.md'),'CANONICAL_LINK_MISSING'],
  ['first_open_forged',contract,c=>{c.plan_semantics.first_open='K3';return c;},'FIRST_UNRESOLVED_DRIFT'],
  ['rollback_removed',contract,c=>{c.stages[1].rollback='';return c;},'MISSING_GATE'],
- ['w5_missing',contract,c=>{c.stages[5].covers=c.stages[5].covers.filter(x=>x!=='W5_SAME_LLM');return c;},'MISSING_CROSSWALK']
+ ['w5_missing',contract,c=>{c.stages[5].covers=c.stages[5].covers.filter(x=>x!=='W5_SAME_LLM');return c;},'MISSING_CROSSWALK'],
+ ['cognitive_consumer_removed',contract,c=>{c.refactor_hypothesis.sequence=c.refactor_hypothesis.sequence.filter(s=>s.id!=='K2.CONSUMER');return c;},'COGNITIVE_CONSUMER_MISSING'],
+ ['cognitive_false_global_pass',contract,c=>{c.refactor_hypothesis.status='PASS_SCOPED';return c;},'REFACTOR_PREMATURE_PASS'],
+ ['trusted_external_claim_forged',contract,c=>{c.refactor_hypothesis.sequence[1].gates[2].status='PASS_SCOPED';return c;},'REFACTOR_EXTERNAL_TRUST_FORGED'],
+ ['evidence_oracle_removed',contract,c=>{c.refactor_hypothesis.sequence[4].gates[1].negative_oracle='';return c;},'REFACTOR_ORACLE_MISSING'],
+ ['source_dependency_removed',contract,c=>{c.refactor_hypothesis.sequence[2].requires=[];return c;},'REFACTOR_CHAIN_BROKEN'],
+ ['new_writer_smuggled',contract,c=>{c.refactor_hypothesis.invariants.single_writer=false;return c;},'REFACTOR_OWNER_DRIFT'],
+ ['cognitive_owner_moved_before_evidence',contract,c=>{c.refactor_hypothesis.sequence[3].audit4_owner_ids=['R11'];return c;},'REFACTOR_AUDIT_OWNER_DRIFT'],
+ ['global_one_leaf_dropped',contract,c=>{c.refactor_hypothesis.global_leaf_ids.pop();return c;},'REFACTOR_GLOBAL_LEAF_DRIFT'],
+ ['fake_universal_minimum',contract,c=>{c.refactor_hypothesis.minimality.claim='UNIVERSAL_OPTIMUM_PROVEN';return c;},'REFACTOR_MINIMALITY_OVERCLAIM'],
+ ['unblinded_self_scoring_promoted',contract,c=>{c.refactor_hypothesis.invariants.cognitive_benefit_requires_independent_same_llm=false;return c;},'REFACTOR_SELF_REVIEW'],
+ ['real_chatgpt_stage_bypassed',contract,c=>{c.refactor_hypothesis.sequence[6].stage='K2';return c;},'REFACTOR_CHAIN_BROKEN'],
+ ['early_cognitive_prototype_called_final',contract,c=>{c.refactor_hypothesis.early_study_rule='K2 local evidence alone proves benefit';return c;},'REFACTOR_EARLY_RESEARCH_PROMOTION']
 ];
 function run(directory){
  const p=spawnSync(process.execPath,[script,'--check','--root='+directory],{cwd:root,timeout:10000,encoding:'utf8',maxBuffer:600000});
