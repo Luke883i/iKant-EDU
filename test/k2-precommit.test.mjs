@@ -113,7 +113,7 @@ test('K22 11: no future label can be smuggled into empty or stale source state',
 });
 test('K22 12: rollback and source withdrawal block future reconciliation, no fake world verdict',()=>{
  const src=seeded(),f=seal(src),fingerprint=sha('Bolletino attribuito che prevede pioggia');
- const revoked= (await import('../src/core.mjs')).retractSourceFamily(f.state,{sourceFingerprint:fingerprint},P,S).state;
+ const revoked= __retractSourceFamily(f.state,{sourceFingerprint:fingerprint},P,S).state;
  assert.throws(()=>observe(revoked),/FORECAST_BASIS_WITHDRAWN/);
  assert.equal(f.state.forecasts[0].outcome,null);
  assert.equal(f.state.forecasts[0].status,'PENDING');
@@ -129,12 +129,10 @@ test('K22 14: revoked prior basis cannot be substituted by a surviving unrelated
  let s=seeded();
  s=addEvidence(s,{claimId:'weather',statement:'Domani piovera',sourceId:'independent_doc',sourceType:'document',sourceBody:'Un altro dato attribuito distinto',observedAt:T0},P,S).state;
  const forecast=seal(s).state;
- const {retractSourceFamily}=awaitedCore();
- const revoked=retractSourceFamily(forecast,{sourceFingerprint:sha('Bolletino attribuito che prevede pioggia')},P,S).state;
+ const revoked=__retractSourceFamily(forecast,{sourceFingerprint:sha('Bolletino attribuito che prevede pioggia')},P,S).state;
  assert.equal(revoked.claims.weather.supports.length,1);
  assert.throws(()=>observe(revoked),/FORECAST_BASIS_WITHDRAWN/);
 });
-function awaitedCore(){return {retractSourceFamily:__retractSourceFamily};}
 test('K22 15: no fixture may self-promote world truth even with a rehashed digest',()=>{
  const s=observe(seal(seeded()).state).state;
  const bad=structuredClone(s);bad.forecasts[0].outcome.external_truth=true;
