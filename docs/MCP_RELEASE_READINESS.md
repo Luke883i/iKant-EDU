@@ -84,3 +84,8 @@ References checked 2026-11-27: https://render.com/docs/web-services ; https://re
 ## Release gates and rollback
 
 The machine-readable AND graph is `contracts/mcp-release-roadmap-r10.json`; `scripts/mcp-release-audit.mjs` reads actual exported tools and transport source, and `test/mcp-release-gate.test.mjs` challenges important negative boundaries. CI green, SBOM existence, URL reachability, user connection and human value are **separate leaves**. No PR can authorize deployment, workspace publishing, live secret provisioning or final acceptance by itself.
+
+
+## M2 experimental modern loopback boundary (source only)
+
+An opt-in isolated adapter (`src/m2-loopback.mjs`) now introduces a scoped stateless `2026-07-28` JSON-RPC candidate with one ephemeral text tool and cryptographically checked *local synthetic* identity tokens. The legacy `runHttp`, protocol `2025-06-18`, all eleven declared local tools and M1 safeguards remain unchanged. See [M2 scope, independent evidence and STOP gates](M2_SECURITY_PROTOCOL.md). Source/tests do not establish official SDK certification, external OAuth issuer, PRM, key rotation, staging or connected ChatGPT product. M2_GLOBAL remains BLOCKED_EXTERNAL.
