@@ -175,3 +175,20 @@ test('K23 17: withdrawing only the reported outcome source reverts its active de
  assert.equal(revoked.state.cognitiveDeltas[0].revertedSeq,applied.state.seq+1);
  assert.throws(()=>proposal(revoked.state),/DELTA_FORECAST_ALREADY_USED|DELTA_BASIS_WITHDRAWN/);
 });
+
+test('K23 18: active cognitive revision is observable and logical undo restores original view',()=>{
+ const s=ready(),before=core.cognitiveRevisionView(s,{claimId:'weather'},P,S);
+ assert.equal(before.working_status,'UNREVIEWED');
+ assert.equal(before.external_truth,'NOT_ATTESTED');
+ const d=proposal(s),a=apply(s,d);
+ const active=core.cognitiveRevisionView(a.state,{claimId:'weather'},P,S);
+ assert.equal(active.working_status,'RECHECK_REPORTED_DISAGREEMENT');
+ assert.equal(active.deltaSha256,d.deltaSha256);
+ assert.equal(active.decision_effect,'NOT_CONNECTED_K2_4');
+ const reverted=undo(a.state,d.id);
+ const after=core.cognitiveRevisionView(reverted.state,{claimId:'weather'},P,S);
+ assert.equal(after.working_status,'UNREVIEWED');
+ assert.equal(after.deltaSha256,null);
+ assert.deepEqual(reverted.state.claims,s.claims);
+ assert.deepEqual(reverted.state.calibration,s.calibration);
+});
