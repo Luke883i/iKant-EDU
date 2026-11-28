@@ -7,7 +7,7 @@ import {createHash} from 'node:crypto';
 import {createMcpRuntime,TOOLS,MCP_PROTOCOL_VERSION} from '../src/server.mjs';
 import {createSessionChatRuntime} from '../src/session-chat.mjs';
 import {StateVault} from '../src/store.mjs';
-import {commonTextFingerprint,mcpIsSharedTextTurn} from '../src/core.mjs';
+import {commonTextFingerprint,mcpIsSharedTextTurn,cognitiveTurn} from '../src/core.mjs';
 const sha=b=>createHash('sha256').update(b).digest('hex');
 const a={text:'Quali prove sono ancora contestate?',requestId:'M1-turn-001',session:'shared'};
 function runtimes({principal='m1_owner',durable=false,paths=null}={}){
@@ -164,6 +164,9 @@ test('M1 R8: an ephemeral cache branch cannot be promoted into a different durab
   assert.equal(sv.load(principal,a.session).seq,1);
   await assert.rejects(m.callTool('ikant_turn',{...a,requestId:'M1-illegal-promote',persist:true}),
     /EPHEMERAL_STATE_CANNOT_BECOME_DURABLE|DURABLE_SESSION_FORK_REFUSED/);
+  assert.equal(sv.audit(principal,a.session).events,1);
+  const speculative=await cognitiveTurn({text:'A direct API write must remain denied',state:mv.load(principal,a.session),principal,session:a.session,requestId:'M1-direct-branch'});
+  assert.throws(()=>mv.commit(principal,a.session,speculative.state,{durable:true,eventType:'TURN'}),/EPHEMERAL_STATE_CANNOT_BECOME_DURABLE/);
   assert.equal(sv.audit(principal,a.session).events,1);
  }finally{s.close();mv.close();rmSync(dir,{recursive:true,force:true});}
 });
