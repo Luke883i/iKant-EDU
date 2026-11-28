@@ -1,44 +1,54 @@
 # iKant-EDU
 
-**MCP R10 release checkpoint:** [source-backed release contract](docs/MCP_R10_RELEASE_GATE.md). The server is local-only, not deployed on Render and not connected to ChatGPT. This is a plan, not a released service.
+**Make the governance of generated answers inspectable, contestable and corrigible.**
 
-**Make generated answers accountable — without claiming to see inside the model.**
+A language model can produce a plausible sentence without revealing the internal process that produced it. iKant-EDU addresses a different, more tractable question: **under which observable rules did a software system admit that sentence, attach evidence, preserve a conflict, revise a claim or change its local state?** It is experimental software for **epistemic-semantic governance** of this local admission boundary.
 
-Language models can propose convincing statements. What is less visible is **why a larger system treats those statements as accepted claims**, what evidence they depend on, and how disagreement or correction affects the next turn. iKant-EDU is experimental software for making that *local admission boundary* inspectable, governable and falsifiable.
+## Two black boxes, one bounded advance
 
-The project does not promise a more intelligent LLM. Its research proposition is different: **epistemic-semantic governance** — distinguish attributed evidence from verified facts; preserve conflicts; control revisions and state transitions; and bind an accepted answer to an observable local receipt. This can reduce the *system's admission opacity* while leaving the LLM's internal representations opaque. Whether this outweighs added cost, latency and false refusals must be measured.
+**The neural black box remains.** iKant does not expose model weights, latent representations, microscopic causal pathways or faithful chains of internal reasoning. A verbal explanation is not automatically a causal explanation and leaves **internal representations opaque** to the surrounding software.
+
+**The admission black box can shrink.** Around a replaceable LLM, the existing Node core coordinates bounded intent, attributed sources, contradictions, permitted memory, constraints and revision conditions. Its code and tests expose some of the rules; scoped receipts connect the actual request, accepted answer and state of a turn. That changes part of the interaction from an outcome merely observed to a procedure that can be inspected, challenged and corrected.
+
+A contested source is not automatically an established fact; a contradictory claim can remain contested rather than being silently harmonized. A receipt lets an auditor check *which bytes and state were accepted under local rules*, not whether every assertion is true or why a neural network chose each word. **Local auditability is more than a log, but less than complete semantic explainability.**
+
+## The value proposition — and its price
+
+Compared with the **same unwrapped LLM** on the same requests, iKant makes a **qualified claim of local epistemic-semantic superiority** where executable admission rules, provenance, refusals and revision boundaries matter. This is a structural advantage over an otherwise ungoverned model call, **not** a claim that iKant is generally smarter, more truthful or uniquely capable. Another system with equivalent orchestration and enforcement could achieve similar benefits.
+
+The hypothesis to test is **fewer unjustified admissions and more reconstructible challenges at a known cost**. Control incurs latency, compute, audit storage, maintenance and false refusals; greater restriction can also reduce flexibility. A net benefit has **not** been measured independently. An **independent evaluation** should compare paired requests with the same model, inputs and evaluators; measure unsupported admissions, hidden conflicts, attribution errors, false refusals and operating cost; then ablate each control. Source-level tests establish bounded mechanisms, **not** independent world truth or improved answer quality.
 
 ## Product, software, repository
 
-| Object | Universal meaning | iKant-EDU | Boundary |
+| Object | Meaning | iKant-EDU | Limit |
 | --- | --- | --- | --- |
-| **Product** | A human-facing offering defined by outcomes, use context and acceptance. | An experimental interaction where claims and decisions can be contested. | User value and comparative benefit require external evidence. |
-| **Software** | Executable behavior, interfaces, configuration and state under actual runtime conditions. | A Node.js core with 17 declared functional responsibilities, one state writer, optional language generation, adapters and receipts. | Runtime checks do not establish semantic truth. |
-| **Repository** | Versioned source, tests, documentation, contracts and history. | This Git tree, ontology, tests and research records. | A green commit is not a deployed product or a live ChatGPT connection. |
+| **Product** | A human-facing outcome and its acceptance criteria. | A proposed interaction in which accepted claims can be inspected, contested and revised. | Human comprehension and value remain externally unverified. |
+| **Software** | Executable rules, interfaces and state in an actual runtime. | One Node.js cognitive core, 17 declared functional responsibilities, one StateVault writer, optional language provider and scoped receipts. | Rules inspect local transitions; they do not certify truth. |
+| **Repository** | Version-controlled source, contracts, tests and history. | This source tree, ontology, reproducible checks and research records. | A green test is not a deployed product or proof of user benefit. |
 
 ## How a turn is governed
 
 ```text
-User request
-    |
-    v
-Bounded intent, evidence, conflict and revision context
-    |
-    v
-Optional replaceable LLM -> proposed language
-    |
-    v
-Single cognitive core: admission / rejection, local receipt
-    |
-    v
-One StateVault writer + OneShell: ESITO | A | B | PROVA | EDGE | NEXT
+Human request + attributed evidence
+                 |
+                 v
+Intent / contradictions / allowed memory / constraints
+                 |
+                 v
+Replaceable language provider (optional) -> candidate text
+                 |
+                 v
+Existing cognitive core -> accept / refuse / revise within local rules
+                 |
+                 v
+StateVault (one writer) + receipt -> OneShell: ESITO | A | B | PROVA | EDGE | NEXT
 ```
 
-The **17 Gold** in [`ontology.json`](ontology.json) are declared functional responsibilities with consumers and tests, **not 17 autonomous minds**. The core owns the accepted answer; the language provider drafts a candidate; the Host presents results. Each has a different authority. Receipts connect bytes, requests and scoped state, but are not independent signatures or explanations of a neural model's internal choices.
+The 17 Gold in [`ontology.json`](ontology.json) are **functional responsibilities**, not autonomous minds. Host, language provider and Node core have distinct authority. The acceptance boundary does not reconstruct hidden model reasoning.
 
 ## Run the actual software
 
-Requires **Node.js 22.13+** in an authorized local environment.
+Requires **Node.js 22.13+** and an authorized local checkout.
 
 ```sh
 npm test
@@ -47,35 +57,24 @@ npm run demo
 npm run session-chat
 ```
 
-The `session-chat` process reads one JSON object per line:
+The local session reads one JSON object per line:
 
 ```json
 {"text":"Which evidence is contested?","requestId":"example-001","session":"local"}
 ```
 
-A language provider is optional and replaceable; without one, the fallback is deliberately narrow. The [bidirectional Host-language bridge](docs/EDU_HOST_LANGUAGE_BRIDGE.md) requires an actual authorized runner and connection. The separate `npm run mcp` transport is **not** automatically connected to ChatGPT. Copying [ChatGPT Project instructions](project/PROMPT.md) into a ChatGPT Project changes instructions, not execution permissions; see the [one-ZIP offline handoff](project/INSTALL_SESSION_CHAT.md). A Project Source must be installed separately; the GitHub repository cannot attest that installation.
+Without an injected language provider, the fallback is deliberately narrow. The [bidirectional Host-language bridge](docs/EDU_HOST_LANGUAGE_BRIDGE.md) needs a real authorized runner; the transport is **not** automatically connected to ChatGPT. Copying [ChatGPT Project instructions](project/PROMPT.md) changes instructions, not execution permissions. Install each required Project Source separately; consult [source-qualified offline setup](project/INSTALL_SESSION_CHAT.md).
 
-## MCP connection and release status
+## Evidence, limitations and further reading
 
-The local MCP runtime currently exposes **11 tools and one ontology resource**, but its HTTP endpoint binds **loopback only**; it is **not** a Render-ready public service or a connected ChatGPT plugin. The first remote deployment requires protocol/SDK interoperability, operator-scoped identity, idempotency, privacy and a verified supply-chain chain from Git commit to live build. A CycloneDX SBOM is an inventory, **not** a signature or proof of installation. Do not enable public binding by changing an environment variable. See [MCP release gates](docs/MCP_RELEASE_READINESS.md), [first developer guide](docs/MCP_FIRST_DEVELOPER.md), and [conditional Render plan](docs/MCP_RENDER_GATES.md).
+Local tests can show particular admission, refusal, attribution, state and receipt invariants. They cannot prove that a claim is independently verified, that an answer is faithful to internal neural reasoning, or that this architecture yields a positive net benefit. An accepted response is **not automatically *correct***. Consciousness, permanent autobiographical memory, native ChatGPT dispatch and externally validated product benefit are not established here.
 
-## What is evidenced — and what is not
-
-Local tests and source checks can demonstrate specific request, refusal, state and receipt invariants at a named version. They cannot by themselves prove accuracy in the world, faithful explanation of the LLM's reasoning, consciousness, durable cross-session continuity, native ChatGPT delivery or an independently measured benefit over alternative control systems. Independent semantic assessors and paired, same-model interventions are required for comparative claims.
-
-**Current status:** experimental, locally scoped, not a certified production service. Research goals are not released features.
-
-## Follow the evidence, not the chronology
-
-| Your question | Go to |
+| Question | Authoritative place |
 | --- | --- |
-| Which responsibilities are declared? | [Ontology](ontology.json) and [core](src/core.mjs) |
-| How is language delegated and validated? | [Host-language contract](docs/EDU_HOST_LANGUAGE_BRIDGE.md) |
-| How is a verified local session bootstrapped? | [Installation and source qualification](project/INSTALL_SESSION_CHAT.md) |
-| What is displayed, and who owns A? | [OneShell presentation](project/ONESHELL_PRESENTATION.md) |
-| How are hypotheses, limits and trials recorded? | [V5 scientific assessment](docs/V5_CORA_SCIENTIFIC_HARDENING.md), [V6 experiment design](docs/V6_SAME_LLM_COORDINATION.md) |
-| Where are executable claims? | [Tests](test/), [contracts](contracts/) |
-| Where is the full documentation map? | [Documentation index](docs/INDEX.md) |
-| Where is the generated 17-Gold reference? | [Gold Atlas](docs/REFERENCE_GOLD_ATLAS.md) |
+| Cognitive responsibilities and generated reference | [Ontology](ontology.json), [Gold Atlas](docs/REFERENCE_GOLD_ATLAS.md) |
+| Runtime and source-scoped assurance | [Core](src/core.mjs), [engineering assurance](docs/SELF_MODEL_ASSURANCE.md) |
+| Answer presentation and source qualification | [OneShell presentation](project/ONESHELL_PRESENTATION.md), [offline handoff](project/INSTALL_SESSION_CHAT.md) |
+| Studies, falsifiers and limits | [V5 scientific dossier](docs/V5_CORA_SCIENTIFIC_HARDENING.md), [V6 same-model protocol](docs/V6_SAME_LLM_COORDINATION.md), [tests](test/) |
+| Integration-specific design and constraints | [Documentation index](docs/INDEX.md), [MCP technical release contract](docs/MCP_R10_RELEASE_GATE.md) |
 
-**Key boundary:** a trace makes a local decision *auditable*, not automatically *correct*. The falsifiable target is fewer unacceptable admissions and more reconstructible challenges at a known operating cost.
+**The central distinction:** the language generator stays internally opaque; the local system that admits and governs its output becomes *partly auditable*. The useful margin, cost and limits must be falsified, not advertised as already measured.

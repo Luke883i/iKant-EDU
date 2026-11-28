@@ -4,7 +4,7 @@ An expected oracle must pass on the baseline AND fail on the seeded mutation.
 A red baseline is a BROKEN_ORACLE, never a killed mutant.
 """
 from pathlib import Path
-import hashlib,json,shutil,subprocess,tempfile,sys
+import hashlib,json,shutil,subprocess,tempfile,sys,os
 ROOT=Path(__file__).resolve().parents[1]
 CASES=[
  ('atlas_start_deleted','docs/REFERENCE_GOLD_ATLAS.md','<!-- ATLAS:START -->','','S1 Gold atlas'),
@@ -24,11 +24,31 @@ CASES=[
  ('v5_ledger_link_removed','docs/INDEX.md','[V5 reviewed-30 evidence ledger](../checks/v5-reviewed-30.json)','[V5 reviewed-30 evidence ledger](../checks/MISSING_LEDGER.json)','S3 navigable'),
  ('contract_s3_leaf_removed','docs/SELF_MODEL_ASSURANCE.md','ENG-EXT-01','ENG-EXT-DELETED','S3 reference semantics'),
  ('contract_external_weakened','docs/SELF_MODEL_ASSURANCE.md','external reviewer, deployment and release are not automated','external reviewer, deployment and release are automated','S3 reference semantics'),
- ('reticular_dod_closure_spoof','contracts/readme-reticular-dod.json','NOT_CLOSED_BECAUSE_FULL_REPO_AND_EXTERNAL_WITNESS_MISSING','PASS_GLOBAL','DOD reticular'),
+ ('reticular_dod_closure_spoof','contracts/readme-reticular-dod.json','NOT_CLOSED_EXTERNAL_REVIEW_AND_NEW_CANDIDATE_CI_PENDING','PASS_GLOBAL','DOD reticular'),
  ('core_atlas_marker_guard_disabled','src/core.mjs',"||document.indexOf(begin,a+begin.length)>=0",'','S1 atlas marker mutation'),
+
+ ('gate_real_cycle','contracts/readme-reticular-dod.json','"DOD-SOURCE": [','"DOD-SOURCE": ["DOD-GLOBAL",','DOD reticular'),
+ ('leaf_self_cycle','contracts/readme-reticular-dod.json','"id": "S00",\n      "description":','"id": "S00",\n      "depends_on": ["S00"],\n      "description":','DOD reticular'),
+ ('whitelisted_existing_file_deleted','docs/V5_CORA_SCIENTIFIC_HARDENING.md','__DELETE_FILE__','','S3 navigable'),
+ ('valid_file_invalid_heading','README.md','[Gold Atlas](docs/REFERENCE_GOLD_ATLAS.md)','[Gold Atlas](docs/REFERENCE_GOLD_ATLAS.md#heading-does-not-exist)','S3 navigable'),
+ ('predecessor_pr_spoof','contracts/mcp-release-roadmap-r10.json','"readme_status": "MERGED_PR22_SOURCE_SCOPED"','"readme_status": "PREPR_NEVER_MERGED"','DOD provenance'),
+ ('external_review_spoof','contracts/readme-reticular-dod.json','"independent_review": "NOT_ATTESTED"','"independent_review": "PASS_GLOBAL"','DOD provenance'),
+ ('unfair_baseline','README.md','same unwrapped LLM','different stronger LLM','S2 epistemic-semantic'),
+ ('mcp_lead_reintroduced','README.md','**Make the governance of generated answers inspectable, contestable and corrigible.**','**MCP R10 release checkpoint**\n\n**Make the governance of generated answers inspectable, contestable and corrigible.**','S2 reader-first value proposition'),
+ ('mcp_status_heading_reintroduced','README.md','## Evidence, limitations and further reading','## MCP connection and release status\n\n## Evidence, limitations and further reading','S2 reader-first value proposition'),
+ ('neural_weight_visibility_spoof','README.md','iKant does not expose model weights','iKant now exposes model weights','S2 calibrated local advantage'),
+ ('exclusive_advantage_spoof','README.md','Another system with equivalent orchestration and enforcement could achieve similar benefits.','No other architecture can ever achieve this advantage.','S2 calibrated local advantage'),
+ ('independent_net_gain_spoof','README.md','A net benefit has **not** been measured independently.','A net benefit has **already** been measured independently.','S2 calibrated local advantage'),
+ ('governance_cost_erased','README.md','Control incurs latency, compute, audit storage, maintenance and false refusals','Control has no operational cost','S2 calibrated local advantage'),
+ ('wrong_local_comparator','contracts/readme-reticular-dod.json','"baseline": "SAME_UNWRAPPED_LLM_NO_EQUIVALENT_CONTROLS"','"baseline": "DIFFERENT_STRONGER_LLM"','S2 calibrated local advantage'),
+ ('neural_opacity_claim_forged','contracts/readme-reticular-dod.json','"opacity_not_reduced": "NEURAL_WEIGHTS_REPRESENTATIONS_MICRO_CAUSALITY"','"opacity_not_reduced": "NEURAL_INTERNALS_FULLY_EXPLAINED"','S2 calibrated local advantage'),
+ ('empirical_status_false_pass','contracts/readme-reticular-dod.json','"independently_measured_net_benefit": "NOT_ATTESTED"','"independently_measured_net_benefit": "PASS_GLOBAL"','S2 calibrated local advantage'),
 ]
 
 def mutate(path,needle,replacement):
+ if needle=='__DELETE_FILE__':
+  if not path.is_file():raise ValueError('DELETE_TARGET_MISSING '+str(path))
+  path.unlink();return
  original=path.read_text()
  if original.count(needle)!=1:
   raise ValueError(f'MUTATION_ANCHOR_NOT_UNIQUE {path} {needle!r}={original.count(needle)}')
@@ -51,7 +71,7 @@ with tempfile.TemporaryDirectory(prefix='ikant-mutants-') as tmp:
    spot=Path(run_dir)
    for name in ['README.md','ontology.json','package.json']:
     shutil.copy2(ROOT/name,spot/name)
-   for d in ['src','docs','contracts','test']:
+   for d in ['src','docs','contracts','test','project','checks','assets']:
     shutil.copytree(ROOT/d,spot/d)
    base=run(spot,oracle)
    if base['code']!=0 or not base['appeared']:
@@ -73,4 +93,9 @@ with tempfile.TemporaryDirectory(prefix='ikant-mutants-') as tmp:
  print(json.dumps({k:v for k,v in report.items() if k!='results'},ensure_ascii=False,indent=2))
  for row in outcomes:
   if row['outcome']!='KILLED':print(row, file=sys.stderr)
- if report['killed']!=len(CASES):sys.exit(1)
+ if report['killed']!=len(CASES):
+  if os.environ.get('GITHUB_OUTPUT'):
+   with open(os.environ['GITHUB_OUTPUT'],'a',encoding='utf-8') as f:
+    first=next(x for x in outcomes if x['outcome']!='KILLED')
+    f.write('first_mutant='+first['mutant']+'_'+first['outcome']+'\n')
+  sys.exit(1)

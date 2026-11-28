@@ -1,8 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {readFileSync} from 'node:fs';
+import {readFileSync, existsSync, realpathSync, statSync} from 'node:fs';
 import {fileURLToPath} from 'node:url';
-import {dirname,resolve,normalize} from 'node:path';
+import {dirname,resolve,normalize,sep,extname} from 'node:path';
 import {atlasText,atlasInReference,ONTOLOGY} from '../src/core.mjs';
 
 const ROOT=resolve(dirname(fileURLToPath(import.meta.url)),'..');
@@ -12,31 +12,83 @@ const atlas=()=>read('docs/REFERENCE_GOLD_ATLAS.md');
 const index=()=>read('docs/INDEX.md');
 const eng=()=>read('docs/SELF_MODEL_ASSURANCE.md');
 const contract=()=>JSON.parse(read('contracts/readme-reticular-dod.json'));
-// Verified GitHub tree path inventory for the actively linked old files. This
-// list is not independent GitHub attestation, but a pinned static path oracle.
-const KNOWN_UPSTREAM=new Set([
- 'ontology.json','src/core.mjs','src/store.mjs','src/session-chat.mjs',
- 'src/server.mjs','test','contracts','src','docs/EDU_HOST_LANGUAGE_BRIDGE.md',
- 'docs/V5_CORA_SCIENTIFIC_HARDENING.md','docs/V6_SAME_LLM_COORDINATION.md',
- 'docs/MCP_R10_RELEASE_GATE.md',
- 'docs/S2_COGNITIVE_INTEGRATION.md','docs/PR3_SESSION_CHAT_LOCAL_VISUAL.md',
- 'project/INSTALL_SESSION_CHAT.md','project/PROMPT.md',
- 'project/ONESHELL_PRESENTATION.md','project/COGNITIVE_BACKLOG_PRESENTATION.md',
- 'test/e2e.test.mjs','checks/v5-reviewed-30.json'
-]);
-const NEW=new Set(['README.md','docs/REFERENCE_GOLD_ATLAS.md','docs/INDEX.md',
- 'docs/SELF_MODEL_ASSURANCE.md','contracts/readme-reticular-dod.json',
- 'docs/MCP_RELEASE_READINESS.md','docs/MCP_FIRST_DEVELOPER.md','docs/MCP_RENDER_GATES.md',
- 'contracts/mcp-release-roadmap-r10.json']);
-function links(markdown,origin){
- // Distinct checks of root and nested relative links, with correct docs parent.
- return [...markdown.matchAll(/\]\(([^)]+)\)/g)]
-  .map(x=>x[1]).filter(x=>!x.startsWith('https://')&&!x.startsWith('#'))
-  .map(x=>({raw:x,target:normalize(resolve(dirname(resolve(ROOT,origin)),decodeURI(x.split('#')[0]))).replace(ROOT+'/','')}));
+// Repository links are validated against the actual checkout, not a frozen allow-list.
+function slugSet(markdown){
+ const out=new Set(), seen=new Map();
+ for(const m of markdown.matchAll(/^#{1,6}\s+(.+?)(?:\s+#+)?\s*$/gm)){
+  const base=m[1].replace(/\[([^\]]+)\]\([^)]*\)/g,'$1')
+    .replace(/<[^>]*>/g,'').replace(/[*~\x60+"']/g,'').toLowerCase()
+    .replace(/[^\p{L}\p{N}\p{M}_\- ]/gu,'').trim().replace(/\s/g,'-');
+  if(!base)continue;
+  const index=seen.get(base)??0;seen.set(base,index+1);
+  out.add(index?base+'-'+index:base);
+ }
+ return out;
 }
-function allValidLinks(doc,path){
- const bad=links(doc,path).filter(x=>!KNOWN_UPSTREAM.has(x.target)&&!NEW.has(x.target));
- return bad.map(x=>x.raw+' -> '+x.target);
+function localLinks(markdown,origin){
+ const result=[];
+ for(const match of markdown.matchAll(/\]\(([^)]+)\)/g)){
+  const href=match[1].trim().replace(/\s+"[^"]*"$/,'');
+  if(/^(?:[a-z][a-z0-9+.-]*:|\/\/)/i.test(href))continue;
+  const hash=href.indexOf('#');
+  const part=hash<0?href:href.slice(0,hash);
+  const fragment=hash<0?'':decodeURIComponent(href.slice(hash+1));
+  const candidate=part?resolve(dirname(resolve(ROOT,origin)),decodeURIComponent(part)):resolve(ROOT,origin);
+  result.push({href,candidate,fragment});
+ }
+ return result;
+}
+function allValidLinks(markdown,origin){
+ const problems=[],root=realpathSync(ROOT);
+ for(const link of localLinks(markdown,origin)){
+  const {href,candidate,fragment}=link;
+  if(candidate!==ROOT&&!candidate.startsWith(ROOT+sep)){
+   problems.push('OUTSIDE_REPOSITORY '+origin+' '+href);continue;
+  }
+  if(!existsSync(candidate)){
+   problems.push('MISSING_TARGET '+origin+' '+href);continue;
+  }
+  const actual=realpathSync(candidate);
+  if(actual!==root&&!actual.startsWith(root+sep)){
+   problems.push('SYMLINK_OUTSIDE_REPOSITORY '+origin+' '+href);continue;
+  }
+  if(fragment){
+   if(statSync(actual).isDirectory()){
+    problems.push('FRAGMENT_ON_DIRECTORY '+origin+' '+href);continue;
+   }
+   if(extname(actual).toLowerCase()==='.md'&&!slugSet(readFileSync(actual,'utf8')).has(fragment)){
+    problems.push('UNKNOWN_HEADING '+origin+' '+href);
+   }
+  }
+ }
+ return problems;
+}
+// Independent graph oracle: both gate dependencies and leaf depends_on edges
+// participate in cycle detection. Existence checks alone cannot establish DAG.
+function verifyDag(d){
+ const gateIds=Object.keys(d.gates), leafIds=d.leaves.map(l=>l.id);
+ const all=[...gateIds,...leafIds];
+ assert.equal(new Set(all).size,all.length,'duplicate graph ID');
+ const adjacency=new Map();
+ for(const [id,deps] of Object.entries(d.gates))adjacency.set(id,deps);
+ for(const leaf of d.leaves)adjacency.set(leaf.id,leaf.depends_on??[]);
+ assert.ok(adjacency.has(d.root),'root missing');
+ for(const [id,deps] of adjacency){
+  assert.ok(Array.isArray(deps),'non-array dependencies '+id);
+  assert.equal(new Set(deps).size,deps.length,'duplicate dependencies '+id);
+  for(const dep of deps)assert.ok(adjacency.has(dep),'unknown dependency '+id+' -> '+dep);
+ }
+ const gray=new Set(),black=new Set();
+ function visit(id){
+  if(gray.has(id))throw new Error('RETICULAR_CYCLE '+id);
+  if(black.has(id))return;
+  gray.add(id);
+  for(const next of adjacency.get(id))visit(next);
+  gray.delete(id);black.add(id);
+ }
+ visit(d.root);
+ assert.equal(black.size,all.length,'unreachable DoD obligations');
+ return true;
 }
 
 test('S1 Gold atlas: exact 17 source-derived Gold and no drift',()=>{
@@ -88,6 +140,7 @@ test('S3 navigable owner map: all root/index/atlas/assurance local links resolve
 });
 test('DOD reticular: acyclic, all leaves assigned, unknown not promoted',()=>{
  const d=contract(), ids=new Set(d.leaves.map(x=>x.id));
+ assert.equal(verifyDag(d),true);
  assert.equal(ids.size,d.leaves.length);
  for(const [k,children] of Object.entries(d.gates)){
   assert.ok(children.length>0,k);
@@ -100,4 +153,68 @@ test('DOD reticular: acyclic, all leaves assigned, unknown not promoted',()=>{
  }
  assert.deepEqual(d.gates[d.root],['DOD-SOURCE','DOD-RUNTIME','DOD-EXTERNAL']);
  assert.match(d.decision_logic.result,/NOT_CLOSED/);
+});
+
+test('DOD reticular: deliberate gate and leaf cycles are refuted',()=>{
+ const g=structuredClone(contract());
+ g.gates['DOD-SOURCE'].push(g.root);
+ assert.throws(()=>verifyDag(g),/RETICULAR_CYCLE/);
+ const l=structuredClone(contract());
+ l.leaves.find(x=>x.id==='S00').depends_on=['S01'];
+ l.leaves.find(x=>x.id==='S01').depends_on=['S00'];
+ assert.throws(()=>verifyDag(l),/RETICULAR_CYCLE/);
+});
+test('S2 epistemic-semantic claim states the cost and comparative falsifier',()=>{
+ const s=readme();
+ assert.match(s,/admission opacity|admission boundary/i);
+ assert.match(s,/baseline|unwrapped LLM/i);
+ assert.match(s,/false refusals/i);
+ assert.match(s,/latency/i);
+ assert.match(s,/independent.*(evaluation|measurement|assessor)/i);
+});
+test('DOD provenance: merged predecessor observed, candidate and external acceptance never self-certified',()=>{
+ const r=contract(),m=JSON.parse(read('contracts/mcp-release-roadmap-r10.json'));
+ assert.equal(r.evidence_reconciliation?.merged_predecessor?.head,'5f76be0e2bc9dd1767facd3b664fb280df7afcc9');
+ assert.equal(r.evidence_reconciliation?.merged_predecessor?.ci_scope,'PR22_MERGED_BASELINE_ONLY');
+ assert.equal(r.evidence_reconciliation?.new_candidate?.ci,'NOT_ATTESTED_UNTIL_ACTUAL_SHA_RUN');
+ assert.equal(r.evidence_reconciliation?.new_candidate?.independent_review,'NOT_ATTESTED');
+ assert.equal(m.provenance.readme_status,'MERGED_PR22_SOURCE_SCOPED');
+ assert.equal(m.provenance.readme_previous_status,'REBASED_TO_W4_LOCAL_CANDIDATE_NOT_MERGED');
+ assert.equal(m.provenance.merged_main_head,'5f76be0e2bc9dd1767facd3b664fb280df7afcc9');
+ assert.ok(m.leaves.filter(x=>x.kind==='EXTERNAL').every(x=>x.status==='BLOCKED_EXTERNAL'));
+});
+
+test('S2 reader-first value proposition: no MCP release status in the product opening',()=>{
+ const s=readme(),start=s.indexOf('## Product, software, repository');
+ assert.ok(start>0,'product section must exist');
+ const introduction=s.slice(0,start);
+ assert.match(introduction,/^# iKant-EDU\n\n\*\*Make the governance of generated answers/m);
+ assert.match(introduction,/## Two black boxes, one bounded advance/);
+ assert.match(introduction,/## The value proposition/);
+ assert.doesNotMatch(introduction,/\bMCP\b|\bRender\b|\brelease checkpoint\b/i);
+ assert.doesNotMatch(s,/^## MCP connection and release status\s*$/m);
+ assert.ok(s.indexOf('## The value proposition') < start,'product narrative precedes implementation');
+ assert.ok(s.indexOf('docs/MCP_R10_RELEASE_GATE.md') > s.indexOf('## Evidence, limitations'),'MCP remains a technical reference only');
+});
+test('S2 calibrated local advantage: structural scope, neural limit, replaceability, cost and external gate',()=>{
+ const s=readme(),d=contract(),claim=d.product.local_advantage;
+ assert.match(s,/does not expose model weights/i);
+ assert.match(s,/internal representations opaque/);
+ assert.match(s,/qualified claim of local epistemic-semantic superiority/i);
+ assert.match(s,/same unwrapped LLM/i);
+ assert.match(s,/Another system with equivalent orchestration and enforcement could achieve similar benefits\./);
+ assert.match(s,/A net benefit has \*\*not\*\* been measured independently\./);
+ assert.match(s,/Control incurs latency, compute, audit storage, maintenance and false refusals/);
+ assert.match(s,/independent evaluation/);
+ assert.match(s,/then ablate each control/);
+ assert.equal(claim.class,'SOURCE_SCOPED_STRUCTURAL_ADVANTAGE_NOT_GENERAL_COGNITIVE_SUPERIORITY');
+ assert.equal(claim.baseline,'SAME_UNWRAPPED_LLM_NO_EQUIVALENT_CONTROLS');
+ assert.equal(claim.opacity_reduced,'LOCAL_ADMISSION_AND_STATE_GOVERNANCE_PARTIAL');
+ assert.equal(claim.opacity_not_reduced,'NEURAL_WEIGHTS_REPRESENTATIONS_MICRO_CAUSALITY');
+ assert.equal(claim.comparator_limits,'SYSTEMS_WITH_EQUIVALENT_ENFORCEMENT_MAY_MATCH');
+ assert.equal(claim.independently_measured_net_benefit,'NOT_ATTESTED');
+ assert.equal(claim.receipts,'LOCAL_SOFTWARE_SELF_RECEIPTS_NOT_INDEPENDENT_TRUTH_OR_CAUSAL_EXPLANATIONS');
+ assert.deepEqual(claim.costs,['latency','compute','audit_storage','maintenance','false_refusals','reduced_flexibility']);
+ assert.ok(claim.independent_oracle.includes('Paired same-model'));
+ assert.ok(d.leaves.filter(x=>x.id.startsWith('E')).every(x=>x.local_status==='BLOCKED_EXTERNAL'));
 });

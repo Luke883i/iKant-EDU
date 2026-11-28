@@ -6,6 +6,7 @@ jobs:
   test:
     outputs:
       first_failure: ${{ steps.native_diag.outputs.first_failure }}
+      first_readme_mutant: ${{ steps.readme_mutant_diag.outputs.first_mutant }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -109,6 +110,7 @@ jobs:
         run: node scripts/mcp-release-audit.mjs --check
       - name: R10 README and Atlas physical falsifiers
         run: python3 scripts/readme-reticular-mutants.py
+        id: readme_mutant_diag
       - name: R10 MCP release physical falsifiers
         run: python3 scripts/mcp-release-mutants.py
   native-failure-witness:
@@ -118,3 +120,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - run: echo "The native test job remains FAILED; this job only exposes its first failing test."
+
+  readme-mutant-failure-witness:
+    needs: test
+    if: ${{ always() && needs.test.outputs.first_readme_mutant != '' }}
+    name: "R10 first failing mutant: ${{ needs.test.outputs.first_readme_mutant }}"
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "The source mutation job remains FAILED; this witness only identifies its first failing case."
