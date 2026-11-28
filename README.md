@@ -72,6 +72,7 @@ Local tests can show particular admission, refusal, attribution, state and recei
 | Question | Authoritative place |
 | --- | --- |
 | **Unica roadmap attiva, primo AND aperto** | [Roadmap unica generata](docs/ROADMAP.md), [contratto canonico](contracts/canonical-roadmap.json) — R10/M1/M2 sono snapshot storici. |
+| **K1 — ricevute pubbliche e build attestata** | [Dossier con oracoli e limiti](docs/K1_ASSURANCE.md), [contratto AND](contracts/k1-global-dod.json). K1 ancora OPEN fino alla verifica firmata e alla revisione indipendente. |
 | **Reticolo cognitivo AUDIT4** | [Annex integrale](docs/AUDIT4_ABSORPTION.md), [42 DoD e 39 finding](contracts/audit4-reflection2-source.json) — subordinati alla roadmap unica; nessun esito esterno automaticamente acquisito. |
 | Cognitive responsibilities and generated reference | [Ontology](ontology.json), [Gold Atlas](docs/REFERENCE_GOLD_ATLAS.md) |
 | Runtime and source-scoped assurance | [Core](src/core.mjs), [engineering assurance](docs/SELF_MODEL_ASSURANCE.md) |
