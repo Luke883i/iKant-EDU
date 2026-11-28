@@ -1,0 +1,294 @@
+{
+  "schema": "ikant-k2-handoff-closure-dod/1",
+  "authority": "SUBORDINATE_TO_CANONICAL_ROADMAP_AND_OWNER_TESTS",
+  "target_repo": "Luke883i/iKant-EDU",
+  "base_head": "2f51de3b1915d6e1e6d3f42204162a91bd9cffa7",
+  "branch_head": "UNKNOWN_UNTIL_GIT_READBACK",
+  "abstract_dod": "An ordinary ChatGPT Project user can install a single authentic handoff, route explicitly requested K2.1-2.4 cognitive operations through the existing sole writer, and observe the actual next-turn decision with verifiable provenance, no forged A or external authority. Every claimed property must have its own negative oracle; any unavailable external hook or artifact remains visibly unresolved.",
+  "global_engineering_dod": "SOURCE: canonical roadmap, protocol, prompt, installation guidance, dependency and setup inventory are consistent with the pinned candidate Git tree; AND TARGET_RUNTIME: a real verified ZIP independently digested, extracted and executed on Node supports full K2 source->forecast->outcome->delta->next turn, replay, revocation, scope and no-Host-A; AND EXTERNAL: independently witnessed installation, native ChatGPT hook, real successful current artifact download, actual user permissions and review. No PASS-global without every leaf.",
+  "global_and": [
+    {
+      "id": "G.S",
+      "layer": "SOURCE",
+      "needs": [
+        "I1",
+        "I4",
+        "I5"
+      ],
+      "acceptance": "EXACT_SOURCE_AND_GREEN_OWNER_ORACLE",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "G.T",
+      "layer": "TARGET_RUNTIME",
+      "needs": [
+        "I1",
+        "I2",
+        "I3",
+        "I4"
+      ],
+      "acceptance": "EXACT_PINNED_NODE_PLUS_ZIP_AND_NEGATIVES",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "G.E",
+      "layer": "EXTERNAL",
+      "needs": [
+        "I3",
+        "I5"
+      ],
+      "acceptance": "INDEPENDENT_HUMAN_AND_CHATGPT_AND_GITHUB_ARTIFACT_WITNESS",
+      "status": "BLOCKED_EXTERNAL"
+    }
+  ],
+  "intermediate": [
+    {
+      "id": "I1",
+      "owner": "src/session-chat.mjs + src/store.mjs",
+      "requires": [
+        "L01",
+        "L02",
+        "L03",
+        "L11"
+      ],
+      "dod": "K2 typed lane uses the original StateVault and K2 core, no additional writer/Gold or A ownership"
+    },
+    {
+      "id": "I2",
+      "owner": "scripts/build-session-handoff.mjs + scripts/verify-session-handoff.py",
+      "requires": [
+        "L04",
+        "L06",
+        "L12"
+      ],
+      "dod": "Exact authenticated ZIP independently verified and Node-executed through a full end-to-end K2 causal cycle"
+    },
+    {
+      "id": "I3",
+      "owner": "project/PROMPT.md + project/INSTALL_SESSION_CHAT.md",
+      "requires": [
+        "L07",
+        "L09"
+      ],
+      "dod": "Explicit opt-in command mapping, honest native-hook and external-install limitations; not automatic ChatGPT dispatch"
+    },
+    {
+      "id": "I4",
+      "owner": "contracts/canonical-roadmap.json + docs/ROADMAP.md",
+      "requires": [
+        "L08",
+        "L05"
+      ],
+      "dod": "Single authoritative roadmap with historical global baseline and current subordinate K2 implementation ledger"
+    },
+    {
+      "id": "I5",
+      "owner": "GitHub Actions handoff workflow and independent platform operator",
+      "requires": [
+        "L05",
+        "L10"
+      ],
+      "dod": "The package has exact setup materials and a run digest; live availability/browser acceptance requires a distinct EXTERNAL witness"
+    }
+  ],
+  "locals": [
+    {
+      "id": "L01",
+      "owner": "COMMAND_API",
+      "oracle_file": "test/k2-session-handoff.test.mjs",
+      "positive_anchor": "K2H 01",
+      "negative_anchor": "K2H 03",
+      "status": "NOT_RUN_UNTIL_TARGET_NATIVE"
+    },
+    {
+      "id": "L02",
+      "owner": "REPLAY",
+      "oracle_file": "test/k2-session-handoff.test.mjs",
+      "positive_anchor": "K2H 02",
+      "negative_anchor": "K2H 02",
+      "status": "NOT_RUN_UNTIL_TARGET_NATIVE"
+    },
+    {
+      "id": "L03",
+      "owner": "REVOKE",
+      "oracle_file": "test/k2-session-handoff.test.mjs",
+      "positive_anchor": "K2H 04",
+      "negative_anchor": "K2H 04",
+      "status": "NOT_RUN_UNTIL_TARGET_NATIVE"
+    },
+    {
+      "id": "L04",
+      "owner": "ZIP_K2",
+      "oracle_file": "test/session-handoff.test.mjs",
+      "positive_anchor": "K2H ZIP",
+      "negative_anchor": "K2H ZIP",
+      "status": "NOT_RUN_UNTIL_TARGET_NATIVE"
+    },
+    {
+      "id": "L05",
+      "owner": "SETUP",
+      "oracle_file": "test/session-handoff.test.mjs",
+      "positive_anchor": "K2H SETUP",
+      "negative_anchor": "K2H SETUP",
+      "status": "NOT_RUN_UNTIL_TARGET_NATIVE"
+    },
+    {
+      "id": "L06",
+      "owner": "MANIFEST",
+      "oracle_file": "test/session-handoff.test.mjs",
+      "positive_anchor": "HANDOFF stage",
+      "negative_anchor": "HANDOFF negative",
+      "status": "NOT_RUN_UNTIL_TARGET_NATIVE"
+    },
+    {
+      "id": "L07",
+      "owner": "PROMPT",
+      "oracle_file": "test/k2-handoff-contract.test.mjs",
+      "positive_anchor": "K2H GUIDANCE",
+      "negative_anchor": "K2H GUIDANCE",
+      "status": "NOT_RUN_UNTIL_TARGET_NATIVE"
+    },
+    {
+      "id": "L08",
+      "owner": "ROADMAP",
+      "oracle_file": "test/k2-handoff-contract.test.mjs",
+      "positive_anchor": "K2H CONTRACT",
+      "negative_anchor": "K2H CONTRACT",
+      "status": "NOT_RUN_UNTIL_TARGET_NATIVE"
+    },
+    {
+      "id": "L09",
+      "owner": "EXTERNAL_DENIAL",
+      "oracle_file": "test/k2-handoff-contract.test.mjs",
+      "positive_anchor": "K2H EXTERNAL",
+      "negative_anchor": "K2H EXTERNAL",
+      "status": "NOT_RUN_UNTIL_TARGET_NATIVE"
+    },
+    {
+      "id": "L10",
+      "owner": "LINK_METADATA",
+      "oracle_file": "test/session-handoff.test.mjs",
+      "positive_anchor": "HANDOFF link",
+      "negative_anchor": "HANDOFF link",
+      "status": "NOT_RUN_UNTIL_TARGET_NATIVE"
+    },
+    {
+      "id": "L11",
+      "owner": "OWNER",
+      "oracle_file": "test/k2-session-handoff.test.mjs",
+      "positive_anchor": "K2H 01",
+      "negative_anchor": "K2H 03",
+      "status": "NOT_RUN_UNTIL_TARGET_NATIVE"
+    },
+    {
+      "id": "L12",
+      "owner": "REPRO",
+      "oracle_file": "test/session-handoff.test.mjs",
+      "positive_anchor": "HANDOFF one-layer",
+      "negative_anchor": "HANDOFF provenance",
+      "status": "NOT_RUN_UNTIL_TARGET_NATIVE"
+    }
+  ],
+  "findings": [
+    {
+      "id": "F1",
+      "priority": "P1",
+      "problem": "K2 command path not reachable from session-chat transport",
+      "owner": "SESSION_K2",
+      "oracle_file": "test/k2-session-handoff.test.mjs",
+      "positive_anchor": "K2H 01",
+      "negative_anchor": "K2H 03",
+      "closure_layer": "TARGET_RUNTIME",
+      "source_target_status": "CANDIDATE",
+      "external_status": "NOT_ATTESTED"
+    },
+    {
+      "id": "F2",
+      "priority": "P1",
+      "problem": "Native ChatGPT hook/Project installation not actually witnessed",
+      "owner": "CHATGPT_HOOK",
+      "oracle_file": "test/session-host-ingress.test.mjs",
+      "positive_anchor": "HOST",
+      "negative_anchor": "HOST",
+      "closure_layer": "EXTERNAL",
+      "source_target_status": "CANDIDATE",
+      "external_status": "BLOCKED_EXTERNAL"
+    },
+    {
+      "id": "F3",
+      "priority": "P1",
+      "problem": "No end-to-end K2 chain through distributed ZIP",
+      "owner": "ZIP_K2_E2E",
+      "oracle_file": "test/session-handoff.test.mjs",
+      "positive_anchor": "K2H ZIP",
+      "negative_anchor": "K2H ZIP",
+      "closure_layer": "TARGET_RUNTIME",
+      "source_target_status": "CANDIDATE",
+      "external_status": "NOT_ATTESTED"
+    },
+    {
+      "id": "F4",
+      "priority": "P2",
+      "problem": "Canonical roadmap still reflects historical PR28 without local K2 progress",
+      "owner": "CANONICAL_PROGRESS",
+      "oracle_file": "test/k2-handoff-contract.test.mjs",
+      "positive_anchor": "K2H CONTRACT",
+      "negative_anchor": "K2H CONTRACT",
+      "closure_layer": "SOURCE",
+      "source_target_status": "CANDIDATE",
+      "external_status": "NOT_ATTESTED"
+    },
+    {
+      "id": "F5",
+      "priority": "P2",
+      "problem": "Installation guide says twelve instead of current verified file count",
+      "owner": "FILE_COUNT",
+      "oracle_file": "test/k2-handoff-contract.test.mjs",
+      "positive_anchor": "K2H GUIDANCE",
+      "negative_anchor": "K2H GUIDANCE",
+      "closure_layer": "SOURCE",
+      "source_target_status": "CANDIDATE",
+      "external_status": "NOT_ATTESTED"
+    },
+    {
+      "id": "F6",
+      "priority": "P2",
+      "problem": "Required Project prompt and source documents absent from handoff ZIP",
+      "owner": "SETUP_BUNDLE",
+      "oracle_file": "test/session-handoff.test.mjs",
+      "positive_anchor": "K2H SETUP",
+      "negative_anchor": "K2H SETUP",
+      "closure_layer": "TARGET_RUNTIME",
+      "source_target_status": "CANDIDATE",
+      "external_status": "NOT_ATTESTED"
+    },
+    {
+      "id": "F7",
+      "priority": "P2",
+      "problem": "Current GitHub artifact available and actually downloadable not witnessed",
+      "owner": "GITHUB_ARTIFACT",
+      "oracle_file": "test/session-handoff.test.mjs",
+      "positive_anchor": "HANDOFF link",
+      "negative_anchor": "HANDOFF link",
+      "closure_layer": "EXTERNAL",
+      "source_target_status": "CANDIDATE",
+      "external_status": "BLOCKED_EXTERNAL"
+    }
+  ],
+  "source": {
+    "invariant": "ZIP_IS_NOT_GITHUB_COMMIT_AND_PROMPT_DOES_NOT_INSTALL_HOOK",
+    "rollback": "REVERT_PR_COMMITS_RESTORE_PREVIOUS_BUNDLE_AND_PROTOCOL",
+    "no_second_writer": true,
+    "no_second_gold": true,
+    "no_native_claim": true
+  },
+  "acceptance": {
+    "local": "SOURCE_AND_TARGET_RUNTIME_AND_NEGATIVE_ORACLES_ON_SAME_HEAD",
+    "global": "LOCAL_AND_INDEPENDENT_EXTERNAL",
+    "native_chatgpt": "BLOCKED_EXTERNAL",
+    "artifact_browser_delivery": "NOT_ATTESTED",
+    "merge": "HUMAN_ONLY",
+    "release": "NOT_AUTHORIZED"
+  },
+  "iteration_rule": "AFTER_EVERY_SLICE_RECHECK_ALL_AND_LEAVES_SURVIVORS_AND_MINIMAL_NEXT_PATH"
+}

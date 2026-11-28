@@ -81,6 +81,21 @@
 
 **Indipendenza scientifica:** W4/W5 and developer trials do NOT technically require Render or ChatGPT connection; placement last is work-priority sequencing only. They may collect independent evidence earlier under separate authorization.
 
+## Avanzamento locale K2 (subordinato, non seconda roadmap)
+
+Questa sezione aggiorna la realizzazione K2 del software senza cambiare la baseline storica PR28 o promuovere K2 globale, OAuth, Render o ChatGPT a PASS. Sorgente di confronto: `main@2f51de3b1915d6e1e6d3f42204162a91bd9cffa7`. Le prove locali devono essere rieseguite sul commit candidato e dopo merge.
+
+| Slice | Stato parent | Oracolo |
+| --- | --- | --- |
+| K2.1 | PARENT_PASS_SCOPED | `test/k2-lineage.test.mjs` |
+| K2.2 | PARENT_PASS_SCOPED | `test/k2-precommit.test.mjs` |
+| K2.3 | PARENT_PASS_SCOPED | `test/k2-cognitive-delta.test.mjs` |
+| K2.4 | PARENT_PASS_SCOPED | `test/k2-cognitive-consumer.test.mjs` |
+
+**Micro-slice corrente:** `K2.HANDOFF` — `CANDIDATE_NOT_POSTMERGE_ATTESTED` (sorgente `test/k2-session-handoff.test.mjs`, archivio `test/session-handoff.test.mjs`).
+
+**Dopo la qualificazione locale:** K3 → K4 → K5. **Gates esterni:** ChatGPT nativo BLOCKED_EXTERNAL, artefatto remoto NOT_ATTESTED, revisione terza BLOCKED_EXTERNAL. K2 identita globale: BLOCKED_EXTERNAL. Gli AND non si mediano.
+
 ## AUDIT4 — assorbimento semantico subordinato
 
 **Unica autorità di checkpoint:** questo contratto canonico K0–K5. [Registro integrale AUDIT4](AUDIT4_ABSORPTION.md) (derivato), [42 DoD e 39 finding originali](../contracts/audit4-reflection2-source.json), [indice di 55 evidenze](../contracts/audit4-evidence-index.json).

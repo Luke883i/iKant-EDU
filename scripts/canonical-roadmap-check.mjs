@@ -75,19 +75,53 @@ export function verifyCognitiveRefactor(r,c){
  return errors;
 }
 
+/** Historical K0-K5 global AND states remain immutable. Later local K2 work
+ * is a subordinate evidence overlay INSIDE the one canonical roadmap. */
+export function verifyLocalDeliveryOverlay(c){
+ const p=c?.local_delivery,problems=[];
+ const expected=['K2.1','K2.2','K2.3','K2.4'];
+ if(p?.schema!=='ikant-local-k2-delivery/1'||
+   p?.authority!=='SUBORDINATE_PROGRESS_IN_CANONICAL_ROADMAP_NOT_GLOBAL_ACCEPTANCE'||
+   p?.parent_main_head!=='2f51de3b1915d6e1e6d3f42204162a91bd9cffa7')
+  problems.push('K2_LOCAL_DELIVERY_SOURCE_DRIFT');
+ if(JSON.stringify(p?.completed_locally?.map(x=>x.id))!==JSON.stringify(expected)||
+   p?.completed_locally?.some(x=>x.status!=='PARENT_PASS_SCOPED'||
+    x.owner!=='src/core.mjs'||!x.oracle?.startsWith('test/k2-')))
+  problems.push('K2_LOCAL_IMPLEMENTATION_DRIFT');
+ if(p?.current_candidate?.id!=='K2.HANDOFF'||
+   p.current_candidate.status!=='CANDIDATE_NOT_POSTMERGE_ATTESTED'||
+   p.current_candidate.source_oracle!=='test/k2-session-handoff.test.mjs'||
+   p.current_candidate.zip_oracle!=='test/session-handoff.test.mjs'||
+   p.current_candidate.contract!=='contracts/k2-handoff-closure-dod.json')
+  problems.push('K2_LOCAL_HANDOFF_FALSE_COMPLETION');
+ if(JSON.stringify(p?.next_local_order)!==JSON.stringify(['K3','K4','K5'])||
+   p?.external_gates?.native_chatgpt_dispatch!=='BLOCKED_EXTERNAL'||
+   p?.external_gates?.actual_github_artifact!=='NOT_ATTESTED'||
+   p?.external_gates?.third_party_acceptance!=='BLOCKED_EXTERNAL'||
+   p?.global_k2_identity!=='BLOCKED_EXTERNAL'||
+   p?.global_and_not_averaged!==true||p?.no_second_roadmap!==true)
+  problems.push('K2_LOCAL_EXTERNAL_AUTHORITY_PROMOTION');
+ return problems;
+}
+function renderLocalDeliveryOverlay(p){
+ const rows=p.completed_locally.map(x=>`| ${x.id} | ${x.status} | \`${x.oracle}\` |`).join('\n');
+ return `\n## Avanzamento locale K2 (subordinato, non seconda roadmap)\n\nQuesta sezione aggiorna la realizzazione K2 del software senza cambiare la baseline storica PR28 o promuovere K2 globale, OAuth, Render o ChatGPT a PASS. Sorgente di confronto: \`main@${p.parent_main_head}\`. Le prove locali devono essere rieseguite sul commit candidato e dopo merge.\n\n| Slice | Stato parent | Oracolo |\n| --- | --- | --- |\n${rows}\n\n**Micro-slice corrente:** \`${p.current_candidate.id}\` — \`${p.current_candidate.status}\` (sorgente \`${p.current_candidate.source_oracle}\`, archivio \`${p.current_candidate.zip_oracle}\`).\n\n**Dopo la qualificazione locale:** ${p.next_local_order.join(' → ')}. **Gates esterni:** ChatGPT nativo ${p.external_gates.native_chatgpt_dispatch}, artefatto remoto ${p.external_gates.actual_github_artifact}, revisione terza ${p.external_gates.third_party_acceptance}. K2 identita globale: ${p.global_k2_identity}. Gli AND non si mediano.\n`;
+}
+
 export function renderCanonicalRoadmap(c){
  const f=x=>x.replace(/\|/g,"\\|").replace(/\n/g," ");
  const rows=c.stages.map(x=>"| **"+x.id+" · "+f(x.title)+"** | "+x.status+" | "+f(x.actor)+" | "+f(x.positive)+" |").join("\n");
  const details=c.stages.map(x=>"### "+x.id+" · "+x.title+"\n\n**Positivo:** "+x.positive+"\n\n**Falsificatore:** "+x.negative+"\n\n**Oracolo:** "+x.oracle+"\n\n**Rollback:** "+x.rollback+(x.scientific_note?"\n\n**Indipendenza scientifica:** "+x.scientific_note:"")+"\n").join("\n");
  const base = "# Roadmap unica iKant-EDU\n\n> **DERIVATA, NON AUTONOMA.** Unica fonte normativa: [`contracts/canonical-roadmap.json`](../contracts/canonical-roadmap.json). Questo file è generato da `scripts/canonical-roadmap-check.mjs`; non modificarlo direttamente. Baseline verificata `main@"+c.baseline.main_head+"` (tree `"+c.baseline.main_tree+"`). La PR che contiene il documento non è automaticamente accettata da questi workflow storici.\n\n**Obiettivo:** "+c.goal+"\n\n**Regola:** una sola sequenza di priorità K0 → K1 → K2 → K3 → K4 → K5. Il completamento è AND, mai una media degli stati. La sequenza di lavoro non crea falsi prerequisiti tecnici: W4, W5 e prove degli sviluppatori possono essere svolte indipendentemente da Render. Nessuna fase può diventare PASS per la sola esistenza di documenti, link o hash.\n\n| Checkpoint | Stato sulla baseline | Owner | Uscita positiva necessaria |\n| --- | --- | --- | --- |\n"+rows+"\n\n**Primo blocco:** `"+c.stop.first_open_and+"`. **M2_GLOBAL** si chiude soltanto in K4, dopo la prova di identità reale e staging, evitando il ciclo M3 ↔ M2_GLOBAL. Nessun merge, deployment o grant umano è autorizzato da questa roadmap.\n\n## Falsificatori, oracoli e rollback\n\n"+details+"\n## Fonti archiviate (non roadmap attive)\n\n"+c.archived_roadmaps.map(x=>"- `"+x+"` — prova genealogica interna, non fonte attuale degli stati.").join("\n")+"\n\n**Controlli:** `node scripts/canonical-roadmap-check.mjs --check` e `node scripts/canonical-roadmap-mutants.mjs` dopo checkout autorizzato. `PASS_SCOPED` del checkpoint K0 non significa M1_PRODUCT, M2_GLOBAL, M3, M4, W4, W5 o rilascio.\n";
- const prior=c.audit4 ? base.replace('\n## Fonti archiviate (non roadmap attive)\n',audit4Section(c.audit4)+'\n## Fonti archiviate (non roadmap attive)\n') : base;
+ const withLocal=base.replace('\n## Fonti archiviate (non roadmap attive)\n',renderLocalDeliveryOverlay(c.local_delivery)+'\n## Fonti archiviate (non roadmap attive)\n');
+ const prior=c.audit4 ? withLocal.replace('\n## Fonti archiviate (non roadmap attive)\n',audit4Section(c.audit4)+'\n## Fonti archiviate (non roadmap attive)\n') : withLocal;
  const body=c.refactor_hypothesis?prior+renderCognitiveRefactor(c.refactor_hypothesis):prior;
  const priorText=c.refactor_hypothesis?.continuation?body+renderContinuationPolicy(c.refactor_hypothesis.continuation):body;
  return c.refactor_hypothesis?.local_work_policy?priorText+renderLocalWorkPolicy(c.refactor_hypothesis.local_work_policy):priorText;
 }
 
 export function verifyCanonicalRoadmap(c,{legacySources=null}={}){
- const errors=[];
+ const errors=[...verifyLocalDeliveryOverlay(c)];
  const ids=['K0','K1','K2','K3','K4','K5'];
  if(c?.schema!=='ikant-edu-canonical-roadmap/1'||c?.authority!=='SINGLE_LIVE_EXECUTION_PLAN')errors.push('CANONICAL_AUTHORITY_MISSING');
  if(!Array.isArray(c?.stages)||c.stages.length!==6)return [...errors,'STAGE_COUNT_DRIFT'];
