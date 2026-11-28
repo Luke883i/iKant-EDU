@@ -113,3 +113,25 @@ test('LOCAL_FIRST G08: mutating the contract cannot waive external owners, safet
  assert.ok(ci.includes('node scripts/canonical-roadmap-mutants.mjs'));
  assert.doesNotMatch(ci,/continue-on-error:\\s*true/);
 });
+
+test('LOCAL_FIRST G09: local evidence history may be appended without self-certifying global outcomes',()=>{
+ const canon=c(),audit=a(),h=structuredClone(canon);
+ h.refactor_hypothesis.local_work_policy.rounds=[round(1,A,'K2.LINEAGE',[obs(canon,audit,'S01')])];
+ assert.deepEqual(verifyLocalWorkPolicy(h,audit),[]);
+ const noRunner=replayLocalWork(h,audit);
+ assert.equal(noRunner.final.status,'BLOCK_AND_REPLAN_LOCAL_ONLY');
+ assert.equal(noRunner.final.next_step.slice,'K2.LINEAGE');
+ assert.equal(noRunner.final.global_acceptance,'BLOCKED_EXTERNAL_NOT_WAIVED');
+ const withRunner=replayLocalWork(h,audit,undefined,trusted);
+ assert.equal(withRunner.final.status,'LOCAL_WORK_CONTINUES');
+ assert.deepEqual(withRunner.final.accepted_ids,['S01']);
+});
+test('LOCAL_FIRST G10: historical round cannot smuggle external proof or claimed global PASS',()=>{
+ const canon=c(),audit=a(),h=structuredClone(canon);
+ const r=round(1,A,'K2.LINEAGE',[obs(canon,audit,'K2.LINEAGE:E')]);
+ h.refactor_hypothesis.local_work_policy.rounds=[r];
+ assert.match(verifyLocalWorkPolicy(h,audit).join(','),/LOCAL_FIRST_HISTORY_EXTERNAL_FORBIDDEN/);
+ r.observations=[];
+ r.reported_global_pass=true;
+ assert.match(verifyLocalWorkPolicy(h,audit).join(','),/LOCAL_FIRST_HISTORY_FALSE_PASS/);
+});

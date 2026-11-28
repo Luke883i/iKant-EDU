@@ -54,7 +54,8 @@ const changes=[
  ['remote_effects_implicitly_authorized',contract,c=>{c.refactor_hypothesis.local_work_policy.no_implicit_deployment=false;return c;},'LOCAL_FIRST_UNSAFE_SIDE_EFFECT'],
  ['eight_prs_reintroduced',contract,c=>{c.refactor_hypothesis.local_work_policy.no_fixed_pr_count=false;return c;},'LOCAL_FIRST_REPLAN_DISABLED'],
  ['local_negative_oracle_dropped',contract,c=>{c.refactor_hypothesis.local_work_policy.local_slices[0].negative_oracle='';return c;},'LOCAL_FIRST_OWNERS_OR_ORACLES_MISSING'],
- ['external_handoff_drift_undocumented',contract,c=>{c.refactor_hypothesis.local_work_policy.local_slices[2].external_deferred+=' UNSUPPORTED CHANGE';return c;},'GENERATED_DOC_DRIFT']
+ ['external_handoff_drift_undocumented',contract,c=>{c.refactor_hypothesis.local_work_policy.local_slices[2].external_deferred+=' UNSUPPORTED CHANGE';return c;},'GENERATED_DOC_DRIFT'],
+ ['forged_local_history_global_pass',contract,c=>{c.refactor_hypothesis.local_work_policy.rounds=[{index:1,head_sha:'a'.repeat(40),selected_slice:'K2.LINEAGE',observations:[],rollback:'REVERT_LOCAL_ONLY',reported_global_pass:true}];return c;},'LOCAL_FIRST_HISTORY_FALSE_PASS']
 ];
 function run(directory){
  const p=spawnSync(process.execPath,[script,'--check','--root='+directory],{cwd:root,timeout:10000,encoding:'utf8',maxBuffer:600000});

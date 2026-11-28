@@ -163,7 +163,23 @@ export function verifyLocalWorkPolicy(c,a){
  if(p.local_attestation!=='SOURCE_AND_TARGET_RUNTIME_AT_EXACT_HEAD_WITH_NATIVE_POSITIVE_NEGATIVE_AND_ROLLBACK'||p.local_result!=='LOCAL_PROTOTYPE_ONLY_NOT_RELEASE_OR_TRUTH')errors.push('LOCAL_FIRST_FALSE_EVIDENCE');
  if(p.allowed_mode!=='FIXTURE_OR_LOOPBACK_ONLY_WITHOUT_REMOTE_CREDENTIALS_OR_SIDE_EFFECTS'||p.no_second_writer!==true||p.no_implicit_deployment!==true||p.no_fabricated_external_review!==true||p.stopped_by!=='UNSAFE_EFFECT_OR_MISSING_OWNER_OR_ORACLE')errors.push('LOCAL_FIRST_UNSAFE_SIDE_EFFECT');
  if(!Array.isArray(p.local_slices)||!same(p.local_slices?.map(s=>s.id),expected)||p.local_slices.some(s=>['local_deliverable','external_deferred','negative_oracle'].some(k=>typeof s[k]!=='string'||s[k].length<35)))errors.push('LOCAL_FIRST_OWNERS_OR_ORACLES_MISSING');
- if(!Array.isArray(p.rounds)||p.rounds.length!==0)errors.push('LOCAL_FIRST_UNATTESTED_HISTORY');
+ if(!Array.isArray(p.rounds))errors.push('LOCAL_FIRST_HISTORY_MALFORMED');
+ else{
+  const known=new Map([...a.dod.map(d=>[d.id,classify(d.layer)]),
+    ...steps.flatMap(s=>s.gates.map(g=>[g.id,g.layer]))]);
+  for(const [i,round] of p.rounds.entries()){
+   if(round?.index!==i+1||!sha.test(round?.head_sha??'')||!expected.includes(round.selected_slice)||
+    !Array.isArray(round.observations)||typeof round.rollback!=='string'||round.rollback.length<8)errors.push('LOCAL_FIRST_HISTORY_MALFORMED');
+   if(round?.reported_global_pass===true||round?.reported_external_closed===true||round?.claimed_done===true)errors.push('LOCAL_FIRST_HISTORY_FALSE_PASS');
+   const seen=new Set();
+   for(const o of round?.observations??[]){
+    if(!known.has(o.id)||seen.has(o.id))errors.push('LOCAL_FIRST_HISTORY_ORPHAN');
+    if(known.get(o.id)==='EXTERNAL'||p.deferred_audit_ids.includes(o.id))errors.push('LOCAL_FIRST_HISTORY_EXTERNAL_FORBIDDEN');
+    if(o.source_sha!==round.head_sha||o.layer!==known.get(o.id)||o.verdict!=='PASS_REPORTED')errors.push('LOCAL_FIRST_HISTORY_MALFORMED');
+    seen.add(o.id);
+   }
+  }
+ }
  if(c?.stages?.[1]?.status!=='OPEN'||c?.stages?.[2]?.status!=='BLOCKED_EXTERNAL'||c?.stages?.[3]?.status!=='NOT_DEPLOYED'||c?.stages?.[4]?.status!=='NOT_CONNECTED'||c?.stages?.[5]?.status!=='BLOCKED_EXTERNAL')errors.push('LOCAL_FIRST_PREMATURE_STAGE_PASS');
  if(c.refactor_hypothesis.continuation?.closure!=='SOURCE_AND_TARGET_RUNTIME_AND_EXTERNAL_AND_INHERITED')errors.push('LOCAL_FIRST_GLOBAL_AND_REMOVED');
  return [...new Set(errors)];
@@ -171,7 +187,7 @@ export function verifyLocalWorkPolicy(c,a){
 // Separate local engineering lane, NOT a second roadmap. A runner-provided verifier
 // is necessary to advance ANY local step, and cannot replace external authority.
 // The existing replayContinuation continues to report K1.REVIEW as globally unresolved.
-export function replayLocalWork(c,a,rounds=[],verifyEvidence=null){
+export function replayLocalWork(c,a,rounds=c.refactor_hypothesis.local_work_policy.rounds,verifyEvidence=null){
  const errs=[...verifyContinuationContract(c,a),...verifyLocalWorkPolicy(c,a)];
  if(errs.length)fail(errs.join(','));
  if(!Array.isArray(rounds))fail('LOCAL_BAD_ROUNDS');
