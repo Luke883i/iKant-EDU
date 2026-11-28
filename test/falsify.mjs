@@ -122,7 +122,9 @@ const mutations=[
  ['idempotency_registry_integrity','src/core.mjs','if (seen.has(r.id) || typeof r.fingerprint', 'if (false && seen.has(r.id) || typeof r.fingerprint','STATE negative: forged duplicate request key'],
  ['sqlite_mode','src/store.mjs','chmodSync(path,0o600)','chmodSync(path,0o644)','STORE private file: SQLite'],
  ['sqlite_symlink','src/store.mjs','!st.isFile()||st.isSymbolicLink()','false','STORE private file: SQLite'],
- ['sqlite_no_ephemeral_promotion','src/store.mjs',"if(prior.seq>(snapshot?.seq??0))",'if(false)','STORE opt-out privacy: a later opt-in'],
+ // Historical seq-only lesion is superseded by the tracked-branch commit fence;
+ // target its current owner with a real M1 R8 negative test (not a no-op mutant).
+ ['sqlite_no_ephemeral_promotion','src/store.mjs',"if(durable && this.ephemeralBranches.has(scope))",'if(false&&durable && this.ephemeralBranches.has(scope))','M1 R8'],
  ['ontology_gold_id','ontology.json','"id": "g_affect"','"id": "g_ghost"','ONTOLOGY: all 17 Gold'],
  ['ontology_gate','ontology.json','"requires_acceptance": false','"requires_acceptance": true','ARCHITECTURE: single ontology'],
  ['ontology_actor','ontology.json','"phenomenology": "UNKNOWN"','"phenomenology": "CONSCIOUS"','ARCHITECTURE: single ontology'],
@@ -243,7 +245,8 @@ const temp=mkdtempSync(join(tmpdir(),'ikant-physical-mutants-'));
 const oracleNames=[...readFileSync(join(root,tests),'utf8').matchAll(/^test\('([^'\n]+)'/gm)].map(x=>x[1]);
 let results=[];try{
   for(const [id,path,before,after,oracle] of mutations.slice(Number(process.env.MUTANT_START??0),process.env.MUTANT_END?Number(process.env.MUTANT_END):undefined)){
-    const selectedTest=id.startsWith('edu_host_')?'test/session-host-language.test.mjs':
+    const selectedTest=id==='sqlite_no_ephemeral_promotion'?'test/m1-parity.test.mjs':
+      id.startsWith('edu_host_')?'test/session-host-language.test.mjs':
       id.startsWith('v6_')?'test/v6-provider.test.mjs':
       id.startsWith('vsc30_')?'checks/v5-review-30-frozen.test.mjs':
       id.startsWith('pr3_local_')?'test/pr3-session-chat.test.mjs':
