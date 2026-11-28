@@ -44,8 +44,8 @@ export function verifyK2H(c=json('contracts/k2-handoff-closure-dod.json'),roadma
  if(!guide.includes('20 regular file entries')||!guide.includes('project/PROMPT.md')||
     !guide.includes('k2_command')||!guide.includes('not a native chat interception'))
   failures.push('K2H_GUIDANCE_OBSOLETE');
- if(!prompt.includes('Explicit K2 command dispatch')||!prompt.includes('A empty')||
-   !prompt.includes('No runner or command-specific user instruction'))
+ if(!prompt.includes('K2 lane: use verified')||!prompt.includes('no OneShell A')||
+   !prompt.includes('only a human-requested command'))
   failures.push('K2H_PROMPT_DISPATCH_GAP');
  const build=read('scripts/build-session-handoff.mjs'),verify=read('scripts/verify-session-handoff.py');
  for(const p of ['project/PROMPT.md','project/ONESHELL_PRESENTATION.md','project/COGNITIVE_BACKLOG_PRESENTATION.md','project/INSTALL_SESSION_CHAT.md']){
