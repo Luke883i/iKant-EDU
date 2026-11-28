@@ -67,7 +67,7 @@ jobs:
           if test -f "$RUNNER_TEMP/ikant-native-test.log"; then
             first="$(awk '/^not ok [0-9]+ - / {sub(/^not ok [0-9]+ - /,"");print;exit}' "$RUNNER_TEMP/ikant-native-test.log" | tr -cd '[:print:]' | cut -c 1-100)"
             printf 'first_failure=%s\n' "$first" >> "$GITHUB_OUTPUT"
-            detail="$(awk '/^not ok [0-9]+ - / {seen=1} seen && /^  error:/ {sub(/^  error: /,"");print;exit}' "$RUNNER_TEMP/ikant-native-test.log" | tr -cd '[:print:]' | cut -c 1-120)"
+            detail="$(awk '/^not ok [0-9]+ - / {seen=1} seen && /^  error:/ {sub(/^  error: /,""); if($0=="|-"){msg="";for(i=0;i<4;i++){if(getline<=0)break;sub(/^    /,"");msg=msg" "$0;}print msg;exit}print;exit}' "$RUNNER_TEMP/ikant-native-test.log" | tr -cd '[:print:]' | cut -c 1-170)"
             printf 'first_detail=%s\n' "$detail" >> "$GITHUB_OUTPUT"
           fi
       - name: V4 independent cognitive acceptance gate
