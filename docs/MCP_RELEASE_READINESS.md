@@ -1,3 +1,5 @@
+> **SNAPSHOT R10, NON STATO ATTUALE:** i dati di questo documento precedono le PR26–28. Solo la [Roadmap unica](ROADMAP.md) e la [fonte canonica](../contracts/canonical-roadmap.json) governano le priorità. M1_ENGINEERING e M2_LOCAL sono provati in CI; i vecchi limiti 2025-06-18 riguardano il server legacy, non il gateway M2 2026-07-28. Nessuna OAuth reale o connessione ChatGPT attestata.
+
 # MCP release readiness and reticular boundary audit (R10)
 
 **Source baseline:** `Luke883i/iKant-EDU/main@26b3a86c35ab4bff5354811a6203de6290fadfab`, tree `87098d37f04a2ea26bfba88499cb3c42ecc55b15` (W4 merged). **State:** proposed release contract, not remote deployment or ChatGPT connection. This document inventories the current source; test receipts identify their actual candidate tree separately. The canonical user/Host owners remain `project/PROMPT.md` and `project/ONESHELL_PRESENTATION.md`.

@@ -1,3 +1,5 @@
+> **Orientamento:** [Roadmap unica](ROADMAP.md) / [contratto canonico](../contracts/canonical-roadmap.json). Il percorso `src/server.mjs` è legacy 2025-06-18, mentre `src/m2-loopback.mjs` è un gateway separato 2026-07-28, locale, già testato con SDK v2. Il tutorial non autorizza deployment o installazione ChatGPT.
+
 # First developer: iKant-EDU in 15 minutes (measurement target, not a proven result)
 
 This is a **local** software smoke test, not ChatGPT installation and not proof of cognitive benefit. Source changes are gated by GitHub commit/tree and native tests, not by the prompt. The canonical navigation is [`README.md`](../README.md) and [`docs/INDEX.md`](INDEX.md).
