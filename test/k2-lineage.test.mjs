@@ -94,3 +94,15 @@ test('K21 09 StateVault single-writer transaction and failed mutation roll back 
  assert.ok(vault.load('student','lesson').revokedSourceFingerprints.includes(f1));
  assert.equal((vault.load('other','lesson').revokedSourceFingerprints??[]).length,0);
 });
+
+test('K21 10 document bytes fingerprint: two aliases of the same normalized content share a family, mismatch rejected',()=>{
+ const body='Same attributable document bytes';
+ let s=core.addEvidence(norm(),{claimId:'claimA',statement:'La fonte dice A',sourceId:'mirrorA',sourceType:'document',sourceBody:body},'student','lesson').state;
+ s=core.addEvidence(s,{claimId:'claimA',statement:'La fonte dice A',sourceId:'mirrorB',sourceType:'document',sourceBody:body},'student','lesson').state;
+ const hashes=new Set(s.claims.claimA.supports.map(x=>x.sourceFingerprint));
+ assert.deepEqual([...hashes],[fingerprint(body)]);
+ assert.equal(core.sourceFamilySummary(s,{now:'2026-11-28T00:00:00.000Z'}).source_family_count,1);
+ assert.throws(()=>core.addEvidence(s,{claimId:'claimB',statement:'Altro',sourceId:'mirrorC',sourceType:'document',
+  sourceBody:body,sourceFingerprint:fingerprint('different content')},'student','lesson'),/SOURCE_FINGERPRINT_BODY_MISMATCH/);
+ assert.ok(!JSON.stringify(s).includes(body)); // the raw supplied source bytes are not persisted
+});
