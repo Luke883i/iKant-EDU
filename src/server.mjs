@@ -7,7 +7,7 @@ import { StateVault } from './store.mjs';
 import {openAIProviderFromEnvironment} from './openai-responses.mjs';
 import {verifyLocalSource} from './session-bootstrap.mjs';
 import { runtimeOneShell } from './oneshell.mjs';
-import { ONTOLOGY, cognitiveTurn, addEvidence, forgetMemory, addSchedule, dueTasks, goldReality, atlasText, atlasInReference,perceiveMedia,proposeLongHorizon,reviseLongHorizon,verifyLocalTurnReceipt,engineeringSelfModel,engineeringForecast,engineeringReconcile,ENGINEERING_QUESTIONS } from './core.mjs';
+import { ONTOLOGY, cognitiveTurn, addEvidence, forgetMemory, addSchedule, dueTasks, goldReality, atlasText, atlasInReference,perceiveMedia,proposeLongHorizon,reviseLongHorizon,verifyLocalTurnReceipt,engineeringSelfModel,engineeringForecast,engineeringReconcile,ENGINEERING_QUESTIONS, commonTextFingerprint,mcpIsSharedTextTurn,M1_ID } from './core.mjs';
 
 export const MCP_PROTOCOL_VERSION='2025-06-18';
 const repoAtlas=fileURLToPath(new URL('../docs/REFERENCE_GOLD_ATLAS.md',import.meta.url));
@@ -16,11 +16,11 @@ function schema(properties,required=[]){return {type:'object',properties,require
 const str=(description)=>({type:'string',description});
 const boolean=(description)=>({type:'boolean',description});
 export const TOOLS=Object.freeze([
-  {name:'ikant_turn',description:'Run a bounded EDU turn with verified structuredContent.oneshell (six regions; local software proof only). Durable memory needs opt-in; no native ChatGPT actor.',inputSchema:schema({text:str('The user request'),session:str('Caller-scoped session key; not authorization'),remember:boolean('User request plus operator enablement for durable memory'),shareMemory:boolean('Separately approve sending prior memory to the configured LLM'),requestId:str('Idempotency key supplied by the trusted client; repeated requests only reconcile'),
+  {name:'ikant_turn',description:'Run a bounded EDU turn with verified structuredContent.oneshell (six regions; local software proof only). Durable memory needs opt-in; no native ChatGPT actor.',inputSchema:schema({text:str('The user request'),session:str('Caller-scoped session key; not authorization'),remember:boolean('Legacy opt-in memory plus operator persistence; distinct from shared-text parity'),persist:boolean('M1 shared-text durable archive; separately enabled by operator and user flag'),shareMemory:boolean('Separately approve sending prior memory to the configured LLM'),requestId:str('Idempotency key supplied by the trusted client; repeated requests only reconcile'),
     media:{type:'object',description:'Optional private PNG or PCM16 WAV base64; R8 parses only pixels/volume locally, no object or speech inference',
       properties:{type:{type:'string'},base64:{type:'string'}},required:['type','base64'],additionalProperties:false},
     shareMedia:boolean('Allow a typed *metadata-only* observation into provider prompt, with separate operator approval'),
-    feedback:{type:'object',description:'Caller-attributed score for explicitly identified previous turn, enabled only by trusted operator configuration; requestId refers to prior request when ID-bound',properties:{correct:{type:'boolean'},turn:{type:'integer'},requestId:{type:'string'}},required:['correct','turn'],additionalProperties:false}},['text'])},
+    feedback:{type:'object',description:'Caller-attributed score for explicitly identified previous turn, enabled only by trusted operator configuration; requestId refers to prior request when ID-bound',properties:{correct:{type:'boolean'},turn:{type:'integer'},requestId:{type:'string'}},required:['correct','turn'],additionalProperties:false}},['text','requestId'])},
   {name:'ikant_evidence',description:'Record caller-attributed evidence without creating external truth or action permission.',inputSchema:schema({claimId:str('Stable identifier'),statement:str('Assertion'),sourceId:str('Source identity'),sourceType:str('user|document|repository|live|inference'),relation:str('SUPPORT|CONTRADICT|RETRACT'),session:str('Session key'),remember:boolean('User request plus operator enablement for durable state')},['claimId','statement','sourceId'])},
   {name:'ikant_export',description:'Export recorded consented backlog only when a separate trusted Host authorizer approves this exact scope. Model arguments never authorize access. No native ChatGPT link is asserted.',inputSchema:schema({session:str('Authenticated-principal session key')})},
   {name:'ikant_memory_view',description:'Inspect bounded private session memory, in this authenticated principal only.',inputSchema:schema({session:str('Session key')})},
@@ -66,7 +66,9 @@ export function injectedProviderFromEnvironment(env=process.env){
 }
 export function createMcpRuntime({vault=new StateVault({dbPath:process.env.IKANT_DB??null}),principal='local',provider=null,allowPersistentWrites=false,allowProviderMemory=false,allowProviderMedia=false,allowFeedback=false,allowExport=false,exportAuthorizer=null,allowReflectiveRepair=false}={}){
   let locallyObserved=0;
-  const fingerprint=(a)=>createHash('sha256').update(JSON.stringify([a.text,a.remember===true,a.shareMemory===true,a.media??null,a.shareMedia===true,a.feedback??null])).digest('hex');
+  const fingerprint=(a,session)=>mcpIsSharedTextTurn(a)
+    ? commonTextFingerprint({text:a.text,session,persist:a.persist===true})
+    : createHash('sha256').update(JSON.stringify([a.text,a.remember===true,a.shareMemory===true,a.media??null,a.shareMedia===true,a.feedback??null])).digest('hex');
   async function callTool(name,arg){
     if(typeof name!=='string'||!TOOLS.some(t=>t.name===name))throw rpcError(-32601,'unknown MCP tool');
     const a=argsObj(arg), session=namedSession(a);
@@ -104,28 +106,36 @@ export function createMcpRuntime({vault=new StateVault({dbPath:process.env.IKANT
       return reviseLongHorizon(p,{checkpoint:a.checkpoint,outcome:a.outcome,approved:true});
     }
     if(name==='ikant_turn'){
+      if(typeof a.requestId!=='string'||!M1_ID.test(a.requestId))throw rpcError(-32602,'M1_REQUEST_ID_REQUIRED');
+      if(typeof session!=='string'||!M1_ID.test(session))throw rpcError(-32602,'M1_SESSION_INVALID');
+      if(typeof a.persist!=='undefined'&&typeof a.persist!=='boolean')throw rpcError(-32602,'M1_PERSIST_INVALID');
+      if(a.persist===true&&a.remember===true)throw rpcError(-32602,'M1_LEGACY_MEMORY_MIX_FORBIDDEN');
       if(typeof a.remember!=='undefined'&&typeof a.remember!=='boolean')throw rpcError(-32602,'remember must be boolean');
+      if(a.persist===true && (!allowPersistentWrites||!vault.db))throw rpcError(-32020,'M1_PERSIST_REQUIRES_OPERATOR_AND_USER');
+      if(mcpIsSharedTextTurn(a)){
+        if(typeof a.text!=='string'||!a.text.trim()||a.text.length>4096)throw rpcError(-32602,'M1_TEXT_INVALID');
+        if(a.persist!==true&&vault.db&&vault.audit(principal,session).events>0)throw rpcError(-32020,'M1_DURABLE_SESSION_REQUIRES_EXPLICIT_OPT_IN');
+      }
       if(a.remember===true && !allowPersistentWrites)throw rpcError(-32020,'OPERATOR_PERSISTENCE_CONSENT_REQUIRED');
       if(a.remember===true && !vault.db)throw rpcError(-32020,'PERSISTENCE_NOT_CONFIGURED');
       if(a.shareMemory===true&&!allowProviderMemory)throw rpcError(-32021,'PROVIDER_MEMORY_SHARING_NOT_AUTHORIZED');
       if(a.shareMedia===true&&!allowProviderMedia)throw rpcError(-32021,'PROVIDER_MEDIA_SHARING_NOT_AUTHORIZED');
       if(a.feedback!=null&&!allowFeedback)throw rpcError(-32021,'CALLER_FEEDBACK_REQUIRES_TRUSTED_OPERATOR_CHANNEL');
       const r=await vault.transact(principal,session,async state=>{
-        if(a.requestId!=null){
-          if(typeof a.requestId!=='string'||!/^[\w-]{1,90}$/.test(a.requestId)) throw rpcError(-32602,'invalid request id');
+        {
           const known=(state.requestKeys??[]).find(x=>x.id===a.requestId);
           if(known){
-            if(known.fingerprint!==fingerprint(a))throw rpcError(-32602,'REQUEST_ID_REUSE_WITH_DIFFERENT_INPUT');
+            if(known.fingerprint!==fingerprint(a,session))throw rpcError(-32602,'REQUEST_ID_REUSE_WITH_DIFFERENT_INPUT');
             return {state,result:{status:'ALREADY_APPLIED',turn:known.turn,request_id:a.requestId,answer_replay:'UNAVAILABLE_USE_READBACK'},noWrite:true};
           }
         }
-        const candidate=await cognitiveTurn({text:a.text,state,principal,session,remember:a.remember===true,provider,shareMemoryWithProvider:a.shareMemory===true&&allowProviderMemory,media:a.media??null,shareMediaWithProvider:a.shareMedia===true&&allowProviderMedia,feedback:a.feedback??null,allowReflectiveRepair,requestId:a.requestId??null,requestFingerprint:a.requestId!=null?fingerprint(a):null});
+        const candidate=await cognitiveTurn({text:a.text,state,principal,session,remember:a.remember===true,provider,shareMemoryWithProvider:a.shareMemory===true&&allowProviderMemory,media:a.media??null,shareMediaWithProvider:a.shareMedia===true&&allowProviderMedia,feedback:a.feedback??null,allowReflectiveRepair,requestId:a.requestId,requestFingerprint:fingerprint(a,session)});
         const evidence={state:candidate.state,result:candidate.result,text:a.text,media:a.media??null,principal,session};
         if(!verifyLocalTurnReceipt(evidence))throw new Error('MCP_PRECOMMIT_TURN_RECEIPT_MISMATCH');
         // Preflight before any state write: malformed provider text cannot commit an unrenderable turn.
         runtimeOneShell({...evidence,persistence:{status:'NOT_COMMITTED_PREFLIGHT'}});
-        return {...candidate,archive:a.remember===true?{text:a.text,answer:candidate.result.answer,receipt:candidate.result.receipt}:null};
-      },{durable:a.remember===true,eventType:'TURN'});
+        return {...candidate,archive:a.remember===true||a.persist===true?{text:a.text,answer:candidate.result.answer,receipt:candidate.result.receipt}:null};
+      },{durable:a.remember===true||a.persist===true,eventType:'TURN'});
       // Verify the exact core state/answer/constitution before presenting a
       // runtime-owned shell. A retry never manufactures a second iKant answer.
       if(r.noWrite===true){

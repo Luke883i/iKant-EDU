@@ -8,7 +8,7 @@ mutations=[
  ('remove_native_claim_gate','src/cognitive-backlog.mjs',"x.native_chat_delivery!=='NOT_ATTESTED'||",'false||'),
  ('remove_external_truth_gate','src/cognitive-backlog.mjs',"r.external_truth!=='NOT_ATTESTED'||",'false||'),
  ('remove_privacy_redaction','src/cognitive-backlog.mjs','if(!includeAnswers)delete result.answer;',"if(false)delete result.answer;"),
- ('change_source_blob_pin','src/cognitive-backlog.mjs','29ead20f49a3c81c97f934ce536f612ea4492610','0'*40),
+ ('change_source_blob_pin','src/cognitive-backlog.mjs','7f83d4a1f0ab97af506e012d2a820b006ad485de','0'*40),
  ('remove_sixth_function','assets/cognitive-backlog-template.html','"name":"Dare una risposta"', '"name":"Dare una replica"'),
  ('remove_no_run_browser_gate','assets/cognitive-backlog-template.html',"render(MODEL.turns.length-1);", "render(1);"),
  ('tamper_host_owner','project/COGNITIVE_BACKLOG_PRESENTATION.md','No seventh OneShell region','Seventh OneShell slot'),

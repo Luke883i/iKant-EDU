@@ -117,7 +117,7 @@ const mutations=[
  ['receipt_state_binding','src/core.mjs','r.state_sha256===sha(stable(state))','true','RECEIPT negative: altered answer'],
  ['receipt_ontology_binding','src/core.mjs','r.constitution_sha256===CONSTITUTION_SHA256','true','RECEIPT negative: altered answer'],
  ['idempotency_any_prior','src/server.mjs','const known=(state.requestKeys??[]).find(x=>x.id===a.requestId);','const known=(state.requestKeys??[]).find(x=>x.id===state.last?.request_id);','MCP replay: earlier idempotency key'],
- ['idempotency_input_conflict','src/server.mjs','if(known.fingerprint!==fingerprint(a))','if(false)','MCP replay negative: same request ID'],
+ ['idempotency_input_conflict','src/server.mjs','if(known.fingerprint!==fingerprint(a,session))','if(false)','MCP replay negative: same request ID'],
  ['idempotency_capacity','src/core.mjs','(next.requestKeys??[]).length>=MAX_REQUEST_KEYS','false','STATE negative: idempotency capacity'],
  ['idempotency_registry_integrity','src/core.mjs','if (seen.has(r.id) || typeof r.fingerprint', 'if (false && seen.has(r.id) || typeof r.fingerprint','STATE negative: forged duplicate request key'],
  ['sqlite_mode','src/store.mjs','chmodSync(path,0o600)','chmodSync(path,0o644)','STORE private file: SQLite'],

@@ -47,7 +47,7 @@
 | Gate | Scoped checkpoint | Required proof | Exit condition |
 | --- | --- | --- | --- |
 | **M0 · Document/baseline** | audit P0→W4, absorb/rebase README pre-PR, dev onboarding | actual Git tree, target-native suite, source/failure inventory, maintained links | owner approves scoped roadmap |
-| **M1 · Core parity** | text-only turn: session-chat vs MCP | identical answer, core receipt/prompt semantics, mandatory `requestId`, negative replay/permission | no new writer, no false parity |
+| **M1 · Core parity** | text-only turn: session-chat vs MCP | identical answer, core receipt/prompt semantics, mandatory `requestId`, shared fingerprint, negative replay/permission | no new writer, no false parity |
 | **M2 · Protocol/security** | one minimal remote adapter under independent auth | official client conformance, authentic issuer/audience, cross-tenant/refusal checks | transport SAFE; no public auth bypass |
 | **M3 · Attested staging** | pinned build, SBOM, private Render staging | SBOM tied to lock SHA, signed build/image provenance, deployed digest, independent health and rollback | operator verifies live digest and negative requests |
 | **M4 · Real ChatGPT link** | private workspace custom MCP registration | actual URL or Secure MCP Tunnel, user-granted connection, tool discovery, two distinct accepted turns + retry witness | client, server and receipt evidence agree |

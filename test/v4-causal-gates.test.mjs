@@ -23,7 +23,7 @@ test('V4 MCP and EDU wrappers use same core and same deterministic provider beha
  const provider=async()=>'Una rete neurale e un modello statistico che apprende relazioni da esempi.';
  const m=createMcpRuntime({vault:new StateVault(),principal:'mcp',provider});
  const e=createSessionChatRuntime({vault:new StateVault(),principal:'edu',provider});
- const r=await m.callTool('ikant_turn',{text:question});
+ const r=await m.callTool('ikant_turn',{text:question,requestId:'m1-v4'});
  const s=await e.turn({text:question,requestId:'one'});
  assert.equal(r.answer,s.answer);
  assert.equal(r.receipt.native_chat_delivery,'NOT_ATTESTED');
