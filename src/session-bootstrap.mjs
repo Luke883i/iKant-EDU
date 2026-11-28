@@ -14,7 +14,7 @@ import {fileURLToPath} from 'node:url';
 export const SOURCE_FILES=Object.freeze([
  'ontology.json','package.json','src/core.mjs','src/faculties.mjs',
  'src/oneshell.mjs','src/oneshell-visual.mjs','src/openai-responses.mjs','src/session-chat.mjs',
- 'src/session-bootstrap.mjs','src/store.mjs','src/cognitive-backlog.mjs',
+ 'src/session-bootstrap.mjs','src/store.mjs','src/witness-fence.mjs','src/cognitive-backlog.mjs',
  'assets/cognitive-backlog-template.html'
 ]);
 const HEX=/^[a-f0-9]{40}$/;

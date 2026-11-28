@@ -36,12 +36,13 @@ function verifyZip(archive,head,destination,expectedDigest=sha256(readFileSync(a
 test('HANDOFF graph: actual transitive runtime closure and ontology asset, no MCP',()=>{
  const read=p=>readFileSync(join(ROOT,p));
  const graph=dependencyClosure(read);
- assert.equal(SOURCE_FILES.length,12);
+ assert.equal(SOURCE_FILES.length,13);
  assert.ok(graph.includes('src/openai-responses.mjs'));
  assert.deepEqual(graph,[...SOURCE_FILES.filter(x=>x!=='package.json'),BRAND_PATH].sort());
  assert.ok(graph.includes(BRAND_PATH));
  assert.ok(graph.includes('ontology.json'));
  assert.ok(graph.includes('src/faculties.mjs'));
+ assert.ok(graph.includes('src/witness-fence.mjs'));
  assert.ok(!graph.includes('src/server.mjs'));
  assert.ok(scanRefs("export {thing} from './dependency.mjs';\nimport('./future.mjs');",'src/core.mjs')
    .includes('src/dependency.mjs'));
