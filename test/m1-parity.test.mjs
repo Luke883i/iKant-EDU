@@ -7,7 +7,7 @@ import {createHash} from 'node:crypto';
 import {createMcpRuntime,TOOLS,MCP_PROTOCOL_VERSION} from '../src/server.mjs';
 import {createSessionChatRuntime} from '../src/session-chat.mjs';
 import {StateVault} from '../src/store.mjs';
-import {commonTextFingerprint,mcpIsSharedTextTurn} from '../src/core.mjs';
+import {commonTextFingerprint,mcpIsSharedTextTurn,cognitiveTurn} from '../src/core.mjs';
 const sha=b=>createHash('sha256').update(b).digest('hex');
 const a={text:'Quali prove sono ancora contestate?',requestId:'M1-turn-001',session:'shared'};
 function runtimes({principal='m1_owner',durable=false,paths=null}={}){
@@ -116,4 +116,57 @@ test('M1 P1: shared fingerprint is scope-aware and replay-sensitive, advanced MC
  assert.equal(mcpIsSharedTextTurn({remember:true}),false);
  assert.equal(mcpIsSharedTextTurn({media:{type:'image/png',base64:'fake'}}),false);
  assert.equal(mcpIsSharedTextTurn({feedback:{correct:true,turn:1}}),false);
+});
+
+
+test('M1 R7: sequential durable cross-adapter SQLite retry reconciles stale independent cache exactly once',async()=>{
+ const dir=mkdtempSync(join(tmpdir(),'ikant-m1-cross-process-'));
+ const dbPath=join(dir,'shared.sqlite');
+ const mv=new StateVault({dbPath}),sv=new StateVault({dbPath});
+ const principal='m1_cross_process';
+ const m=createMcpRuntime({vault:mv,principal,allowPersistentWrites:true});
+ const s=createSessionChatRuntime({vault:sv,principal,allowDurable:true});
+ try{
+  // Separate long-lived instances hold the same initial snapshot before either writes.
+  assert.equal(mv.load(principal,a.session).seq,0);
+  assert.equal(sv.load(principal,a.session).seq,0);
+  const first=await m.callTool('ikant_turn',{...a,persist:true});
+  assert.equal(first.persistence.status,'SQLITE_READBACK');
+  const retry=await s.turn({...a,persist:true});
+  assert.equal(retry.status,'ALREADY_APPLIED');
+  assert.equal(retry.answer,null);
+  assert.equal(retry.new_turn,false);
+  assert.equal(sv.audit(principal,a.session).events,1);
+  const second=await s.turn({...a,persist:true,requestId:'M1-cross-002'});
+  assert.equal(second.receipt.turn,2);
+  const back=await m.callTool('ikant_turn',{...a,persist:true,requestId:'M1-cross-002'});
+  assert.equal(back.status,'ALREADY_APPLIED');
+  assert.equal(back.oneshell,null);
+  assert.equal(mv.audit(principal,a.session).events,2);
+  await assert.rejects(m.callTool('ikant_turn',{...a,persist:true,requestId:'M1-cross-002',text:'changed'}),/REQUEST_ID_REUSE_WITH_DIFFERENT_INPUT/);
+  assert.equal(mv.audit(principal,a.session).events,2);
+ }finally{s.close();mv.close();rmSync(dir,{recursive:true,force:true});}
+});
+
+test('M1 R8: an ephemeral cache branch cannot be promoted into a different durable writer history',async()=>{
+ const dir=mkdtempSync(join(tmpdir(),'ikant-m1-ephemeral-drift-'));
+ const dbPath=join(dir,'shared.sqlite');
+ const mv=new StateVault({dbPath}),sv=new StateVault({dbPath});
+ const principal='m1_privacy_isolation';
+ const m=createMcpRuntime({vault:mv,principal,allowPersistentWrites:true});
+ const s=createSessionChatRuntime({vault:sv,principal,allowDurable:true});
+ try{
+  const ephemeral=await m.callTool('ikant_turn',{...a,requestId:'M1-ephemeral',persist:false});
+  assert.equal(ephemeral.persistence.status,'EPHEMERAL_ONLY');
+  const durable=await s.turn({...a,requestId:'M1-durable',persist:true});
+  assert.equal(durable.persistence.status,'SQLITE_READBACK');
+  assert.equal(mv.load(principal,a.session).seq,1);
+  assert.equal(sv.load(principal,a.session).seq,1);
+  await assert.rejects(m.callTool('ikant_turn',{...a,requestId:'M1-illegal-promote',persist:true}),
+    /EPHEMERAL_STATE_CANNOT_BECOME_DURABLE|DURABLE_SESSION_FORK_REFUSED/);
+  assert.equal(sv.audit(principal,a.session).events,1);
+  const speculative=await cognitiveTurn({text:'A direct API write must remain denied',state:mv.load(principal,a.session),principal,session:a.session,requestId:'M1-direct-branch'});
+  assert.throws(()=>mv.commit(principal,a.session,speculative.state,{durable:true,eventType:'TURN'}),/EPHEMERAL_STATE_CANNOT_BECOME_DURABLE/);
+  assert.equal(sv.audit(principal,a.session).events,1);
+ }finally{s.close();mv.close();rmSync(dir,{recursive:true,force:true});}
 });

@@ -26,6 +26,7 @@ export class StateVault {
   constructor({dbPath=null}={}) {
     this.dbPath=dbPath;
     this.cache=new Map();
+    this.ephemeralBranches=new Set(); // Never promote a privately evolved cache into durable state.
     this.pending=new Map();
     this.db=null;
     if(dbPath){
@@ -113,10 +114,43 @@ export class StateVault {
       .get(sessionKey(principal,session));
     return row?Object.freeze({...row}):null;
   }
+  // Durable requests always check the authoritative SQLite head, not an earlier
+  // snapshot held by another long-lived adapter process. Never import an
+  // unpersisted local branch into a different writer's persisted history.
+  refreshDurableSnapshot(principal,session){
+    if(!this.db)return;
+    const scope=sessionKey(principal,session);
+    if(this.ephemeralBranches.has(scope))
+      throw new Error('EPHEMERAL_STATE_CANNOT_BECOME_DURABLE_START_NEW_SESSION');
+    const cached=this.cache.get(scope);
+    if(!cached)return;
+    const row=this.db.prepare('SELECT seq,digest,state FROM sessions WHERE scope=?').get(scope);
+    if(!row){
+      if(cached.seq!==0)throw new Error('DURABLE_SOURCE_MISSING');
+      return;
+    }
+    if(cached.seq>row.seq)throw new Error('EPHEMERAL_STATE_CANNOT_BECOME_DURABLE_START_NEW_SESSION');
+    if(cached.seq===row.seq){
+      if(hash(canon(cached))!==row.digest)throw new Error('DURABLE_CACHE_HEAD_CONFLICT');
+      this.audit(principal,session);
+      return;
+    }
+    if(hash(row.state)!==row.digest)throw new Error('STATE_INTEGRITY_FAILURE');
+    const fresh=JSON.parse(row.state);
+    if(fresh.seq!==row.seq)throw new Error('STATE_SEQ_CONFLICT');
+    validateState(fresh,principal,session);
+    this.audit(principal,session);
+    const current=this.db.prepare('SELECT seq,digest FROM sessions WHERE scope=?').get(scope);
+    if(current?.seq!==row.seq||current?.digest!==row.digest)
+      throw new Error('DURABLE_REFRESH_RACE');
+    this.cache.set(scope,copy(fresh));
+  }
   commit(principal,session,newState,{durable=false,eventType='TURN',archiveRecord=null,witnessPermit=null,governanceProof=null}={}) {
     assertName(principal,'principal');assertName(session,'session');
     validateState(newState,principal,session);
     const scope=sessionKey(principal,session),prior=this.load(principal,session);
+    if(durable && this.ephemeralBranches.has(scope))
+      throw new Error('EPHEMERAL_STATE_CANNOT_BECOME_DURABLE_START_NEW_SESSION');
     if(newState.seq<=prior.seq)throw new Error('NON_MONOTONIC_STATE');
     const fence=this.db?this.db.prepare('SELECT * FROM witness_fences WHERE scope=?').get(scope):null;
     let witnessCheck=null;
@@ -126,7 +160,7 @@ export class StateVault {
       witnessCheck=verifyFenceCommit({fence,permit:witnessPermit,proof:governanceProof,
         prior,next:newState});
     }
-    if(!this.db || !durable){this.cache.set(scope,copy(newState));return {durable:false,status:'EPHEMERAL_ONLY',seq:newState.seq};}
+    if(!this.db || !durable){if(this.db && !durable)this.ephemeralBranches.add(scope);this.cache.set(scope,copy(newState));return {durable:false,status:'EPHEMERAL_ONLY',seq:newState.seq};}
     const stateText=canon(newState),digest=hash(stateText);
     let archivePayload=null,archiveDigest=null;
     if(archiveRecord!==null){
@@ -179,6 +213,7 @@ export class StateVault {
     this.pending.set(key,tail);
     await prior;
     try{
+      if(durable)this.refreshDurableSnapshot(principal,session);
       const state=this.load(principal,session);
       const outcome=await operation(state);
       if(!outcome || !outcome.state)throw new Error('OPERATION_MISSING_STATE');
@@ -217,6 +252,7 @@ export class StateVault {
     this.cache.delete(scope);
     if(this.db){this.db.exec('BEGIN IMMEDIATE');try{this.db.prepare('DELETE FROM sessions WHERE scope=?').run(scope);this.db.prepare('DELETE FROM events WHERE scope=?').run(scope);this.db.exec('COMMIT');}catch(e){this.db.exec('ROLLBACK');throw e;}
       try{this.db.exec('PRAGMA wal_checkpoint(TRUNCATE)');}catch{} }
+    this.ephemeralBranches.delete(scope);
     return {status:'LOGICAL_DELETE_CONFIRMED',secure_backup_erasure:'NOT_ATTESTED'};
   }
   close(){this.db?.close();}

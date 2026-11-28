@@ -43,10 +43,11 @@
         "R02",
         "R03",
         "R04",
-        "R05"
+        "R05",
+        "R06"
       ],
-      "positive": "Cross route idempotency, private SQLite and denial",
-      "negative": "Missing ID, ambiguous memory, consent bypass fail",
+      "positive": "Cross-route sequential replay over independent SQLite caches, private archival opt-in and durable source refresh",
+      "negative": "Missing ID, replay drift, speculative branch promotion and direct commit bypass are refused",
       "rollback": "Revert adapter changes; no schema migration"
     },
     {
@@ -85,5 +86,15 @@
     "X02",
     "X03"
   ],
-  "status": "LINEAR_PLAN_NOT_EXECUTION"
+  "status": "LINEAR_PLAN_NOT_EXECUTION",
+  "hardening": {
+    "first_open_leaf": "R06",
+    "red_preimage": "18895672f463e6a337d11b869add82a9cd5ff5e8",
+    "status": "NEW_HEAD_CI_REQUIRED",
+    "stop_conditions": [
+      "missing signed customer consent",
+      "simultaneous independent writer race",
+      "remote client parity"
+    ]
+  }
 }

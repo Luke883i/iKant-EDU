@@ -18,7 +18,9 @@
       "archive_only_persist_opt_in",
       "cross_route_replay",
       "precommit_receipt",
-      "no_writer_bypass"
+      "no_writer_bypass",
+      "sequential_cross_adapter_independent_cache_sqlite_replay",
+      "ephemeral_branch_promotion_fence"
     ],
     "outside_common_parity": [
       "legacy_MCP_remember",
@@ -29,7 +31,9 @@
       "MCP_other_tools",
       "ChatGPT_UI",
       "remote_OAuth",
-      "independent_world_truth"
+      "independent_world_truth",
+      "simultaneous_separate_writer_linearizability",
+      "independent_customer_consent_proof"
     ],
     "owner_core": "src/core.mjs#cognitiveTurn",
     "owner_state": "src/store.mjs#StateVault",
@@ -58,7 +62,11 @@
     "physical_mutant_survivors": 0,
     "declared_mcp_tools": 11,
     "gold_count": 17,
-    "full_ci_exit": 0
+    "full_ci_exit": 0,
+    "sequential_shared_sqlite_retry_reconciled": "100% of tested sequential cases",
+    "ephemeral_branch_durable_promotions": 0,
+    "direct_writer_branch_bypass": 0,
+    "physical_mutants_added_for_hardening": 3
   },
   "root": "M1_PRODUCT",
   "gates": {
@@ -81,7 +89,8 @@
       "R02",
       "R03",
       "R04",
-      "R05"
+      "R05",
+      "R06"
     ],
     "NEGATIVE_ORACLES": [
       "N01",
@@ -277,6 +286,19 @@
         "X02"
       ],
       "status": "BLOCKED_EXTERNAL"
+    },
+    {
+      "id": "R06",
+      "kind": "TARGET_RUNTIME",
+      "owner": "src/store.mjs#refreshDurableSnapshot + commit + test/m1-parity.test.mjs#R7/R8",
+      "positive": "Two independently cached adapters sharing SQLite reconcile sequential requestId replay without a second answer/write; ephemeral fork never becomes durable even via direct StateVault.commit",
+      "negative": "Stale cache returns CONCURRENT_WRITER for sequential replay; speculative ephemeral branch overwrites unrelated durable state",
+      "metric": "100% sequential scoped replay reconciliation; 0 duplicate writes; 0 ephemeral branch promotions",
+      "depends_on": [
+        "R02",
+        "R03"
+      ],
+      "status": "REQUIRES_NEW_CANDIDATE_CI"
     }
   ],
   "acceptance": {
@@ -285,5 +307,13 @@
     "product": "BLOCKED_EXTERNAL",
     "merge": "HUMAN_REVIEW_REQUIRED",
     "deployment": "NOT_AUTHORIZED"
+  },
+  "hardening": {
+    "base_head": "72a493a862f9c4ff076c2c03634a1fb25b1cd4af",
+    "red_candidate_head": "18895672f463e6a337d11b869add82a9cd5ff5e8",
+    "red_native_ci": "REFUTED_CONCURRENT_WRITER",
+    "positive_candidate_ci": "REQUIRES_NEW_HEAD_CHECKS",
+    "scope": "SEQUENTIAL_CROSS_ADAPTER_SHARED_SQLITE_ONLY",
+    "simultaneous_multiwriter": "FAIL_CLOSED_NOT_LINEARIZABILITY_ATTESTATION"
   }
 }
