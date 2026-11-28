@@ -146,7 +146,7 @@ test('S3 R1-R4: signed orphan exact replay, postcommit no-op, fork and forged pa
   const plan=planExactRecovery(options);
   assert.equal(plan.status,'REPLAY_EXACT');
   assert.throws(()=>planExactRecovery({...options,packet:{...captured.packet,
-   answer:'Different provider answer'}}),/RECOVERY/);
+   answer:'Different provider answer'}}),/ADMISSION_CONTENT_OR_RECEIPT_MISMATCH/);
   assert.throws(()=>replayExactAuthorizedTransition({vault:f.vault,principal:'gov',
    session:'edu',packet:captured.packet,permit:captured.permit,
    plan:{...plan,request_id:'other'}}),/RECOVERY_REPLAY_NOT_AUTHORIZED/);
