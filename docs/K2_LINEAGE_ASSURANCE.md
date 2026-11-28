@@ -45,7 +45,7 @@ Dipende da: K21.L6 ∧ K21.L8. Positivo: All scope, verification and signature b
 
 ## Confini di verità e consenso
 
-`sourceFingerprint` è un SHA-256 dichiarato dal chiamante: collega alias della stessa origine dichiarata, ma non prova autenticità documentale o indipendenza dell'issuer. Per i record legacy privi di fingerprint vale il solo conteggio attribuito al chiamante. La revoca cancella legami di claim espliciti, preserva altre fonti, blocca la ricomparsa della stessa impronta e non dichiara cancellati i backup. Non si inventano archi che collegano claim a episodi non documentati.
+`sourceFingerprint` è un SHA-256 dichiarato dal chiamante oppure calcolato dal core su `sourceBody` normalizzato, se fornito. Il contenuto grezzo non viene persistito. Un mismatch fra corpo e impronta viene respinto. In ogni caso l’impronta non è una firma esterna: collega alias della stessa origine dichiarata, ma non prova autenticità documentale o indipendenza dell'issuer. Per i record legacy privi di fingerprint vale il solo conteggio attribuito al chiamante. La revoca cancella legami di claim espliciti, preserva altre fonti, blocca la ricomparsa della stessa impronta e non dichiara cancellati i backup. Non si inventano archi che collegano claim a episodi non documentati.
 
 **SOURCE e TARGET_RUNTIME** possono essere dimostrati dai nostri test GitHub. **EXTERNAL resta BLOCKED_EXTERNAL** per OAuth, autenticità delle fonti e revisione privacy indipendente. La mancanza di questo ramo non impedisce lo sviluppo locale, ma impedisce di dichiarare K2 globalmente chiusa.
 

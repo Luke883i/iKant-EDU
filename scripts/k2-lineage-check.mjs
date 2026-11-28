@@ -24,6 +24,7 @@ export function checkK21(c,a,testText,core){
   if(!testText.includes("test('"+leaf.positive))errors.push('K21_MISSING_TARGET_ORACLE:'+leaf.id);
   if(typeof leaf.negative!=='string'||leaf.negative.length<23||typeof leaf.owner!=='string'||leaf.owner.length<15)errors.push('K21_FALSIFIER_UNDERDEFINED:'+leaf.id);
  }
+ if(!testText.includes("test('K21 10 document bytes fingerprint"))errors.push('K21_CONTENT_BACKED_ORACLE_MISSING');
  for(const name of ['addEvidence','retractSourceFamily','sourceFamilySummary','assessFreshness','cognitiveTurn']){
   if(!core.includes('export function '+name)&&!core.includes('export async function '+name))errors.push('K21_MISSING_EXISTING_CORE_CONSUMER:'+name);
  }

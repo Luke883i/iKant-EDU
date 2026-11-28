@@ -201,7 +201,7 @@ export function appraiseInteraction(text,psyche) {
   };
 }
 export function relationalStyle(psyche) { return psyche.boundary_pressure>.4 ? 'CALM_BOUNDARIES' : psyche.arousal>.4?'CAREFUL_ATTENTION':'WARM_PRECISE'; }
-export function addEvidence(state,{claimId,statement,sourceId,sourceType='user',relation='SUPPORT',observedAt=null,sourceFingerprint=null,expiresAt=null},principal='local',session='default') {
+export function addEvidence(state,{claimId,statement,sourceId,sourceType='user',relation='SUPPORT',observedAt=null,sourceFingerprint=null,sourceBody=null,expiresAt=null},principal='local',session='default') {
   const next=cloneState(state,principal,session);
   ensureId(claimId,'claim id'); ensureId(sourceId,'source id');
   if(!ALLOWED_RELATIONS.has(relation)||!ALLOWED_SOURCE_TYPES.has(sourceType)) throw new TypeError('invalid evidence type');
@@ -209,17 +209,20 @@ export function addEvidence(state,{claimId,statement,sourceId,sourceType='user',
   if(sourceType==='memory'&&!next.episodes.some(e=>e.id===sourceId))throw new TypeError('unknown memory provenance');
   if(observedAt!==null) finiteDate(observedAt);
   if(sourceFingerprint!==null)assertSourceFingerprint(sourceFingerprint);
+  const contentFingerprint=sourceBody===null?null:sha(ensureText(sourceBody,'source body'));
+  if(contentFingerprint!==null&&sourceFingerprint!==null&&contentFingerprint!==sourceFingerprint)throw new Error('SOURCE_FINGERPRINT_BODY_MISMATCH');
+  const familyFingerprint=contentFingerprint??sourceFingerprint;
   if(expiresAt!==null&&(observedAt===null||finiteDate(expiresAt)<finiteDate(observedAt)))throw new TypeError('source expiry before observation');
-  if(sourceFingerprint!==null&&(next.revokedSourceFingerprints??[]).includes(sourceFingerprint))throw new Error('SOURCE_FAMILY_REVOKED');
+  if(familyFingerprint!==null&&(next.revokedSourceFingerprints??[]).includes(familyFingerprint))throw new Error('SOURCE_FAMILY_REVOKED');
   const key=`${sourceType}:${sourceId}`;
   for(const oldClaim of Object.values(next.claims))for(const e of [...oldClaim.supports,...oldClaim.contradictions]){
-   if(e.key===key&&(e.sourceFingerprint??null)!==sourceFingerprint)throw new Error('SOURCE_FAMILY_REBIND_FORBIDDEN');
+   if(e.key===key&&(e.sourceFingerprint??null)!==familyFingerprint)throw new Error('SOURCE_FAMILY_REBIND_FORBIDDEN');
   }
   if(!next.claims[claimId] && Object.keys(next.claims).length>=MAX_CLAIMS)throw new Error('CLAIM_CAPACITY');
   const c=next.claims[claimId]??{id:claimId,statement:stmt,supports:[],contradictions:[],history:[],status:'UNKNOWN'};
   if(c.statement!==stmt) throw new TypeError('claim statement immutable, use new claim id');
   const item={key,sourceId,sourceType,observedAt,verified_external:false};
-  if(sourceFingerprint!==null){item.sourceFingerprint=sourceFingerprint;item.familyKey=`sha256:${sourceFingerprint}`;}
+  if(familyFingerprint!==null){item.sourceFingerprint=familyFingerprint;item.familyKey=`sha256:${familyFingerprint}`;}
   if(expiresAt!==null)item.expiresAt=expiresAt;
   if(relation==='RETRACT') {
     c.supports=c.supports.filter(s=>s.key!==key);
@@ -229,7 +232,7 @@ export function addEvidence(state,{claimId,statement,sourceId,sourceType='user',
     if(!target.some(x=>x.key===key)) {target.push(item); if(target.length>64) target.shift();}
   }
   const event = {operation:relation,source:key,statement_sha256:sha(stmt), independent_supports:new Set(c.supports.map(e=>familyKey(e))).size};
-  if(sourceFingerprint!==null)event.familyKey=`sha256:${sourceFingerprint}`;
+  if(familyFingerprint!==null)event.familyKey=`sha256:${familyFingerprint}`;
   if(c.history.at(-1)?.operation!==relation || c.history.at(-1)?.source!==key) c.history.push(event);
   c.history=c.history.slice(-128);
   c.status=c.contradictions.length>0?'CONTESTED':c.supports.length>0?'SUPPORTED_SOURCE_ATTRIBUTED':'UNKNOWN';

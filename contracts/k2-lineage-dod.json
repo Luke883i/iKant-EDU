@@ -121,7 +121,7 @@
       "id": "K21.L3",
       "owner": "src/core.mjs#addEvidence and validateState",
       "positive": "K21 03 FAMILY IDENTITY",
-      "negative": "Same source ID changes immutable family or malformed fingerprint accepted"
+      "negative": "Same source ID changes immutable family or malformed fingerprint accepted; a caller-provided hash contradicts supplied canonical source bytes"
     },
     {
       "id": "K21.L4",
@@ -155,7 +155,7 @@
     }
   ],
   "provenance_limits": {
-    "digest_origin": "CALLER_ATTRIBUTED_NOT_WORLD_VERIFIED",
+    "digest_origin": "CALLER_ATTRIBUTED_OR_LOCALLY_HASHED_NORMALIZED_SOURCE_BODY_NOT_WORLD_VERIFIED",
     "real_issuer": "DEFERRED",
     "external_privacy_review": "DEFERRED",
     "physical_backup_erasure": "NOT_ATTESTED",
