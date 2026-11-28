@@ -1,6 +1,7 @@
 import {readFileSync} from 'node:fs';
 import {resolve,dirname} from 'node:path';
 import {fileURLToPath} from 'node:url';
+import {verifyContinuationContract,replayContinuation,renderContinuationPolicy} from './roadmap-continuation.mjs';
 const defaultRoot=resolve(dirname(fileURLToPath(import.meta.url)),'..');
 const rootFlag=process.argv.find(x=>x.startsWith('--root='));
 const root=rootFlag?resolve(rootFlag.slice(7)):defaultRoot;
@@ -13,12 +14,75 @@ export function audit4Section(a){
  "**Falsi completamenti vietati:** firme/digest locali non provano verità indipendente, deduplicazione per sourceId non prova indipendenza delle fonti, due turni ChatGPT non equivalgono a stress di 100, 1.000.000 di maschere sintetiche non equivalgono a mutazioni del codice né task LLM, e i sei bracci W5 necessitano valutazione indipendente.\n\n"+
  "**Stato di questo assorbimento:** `"+a.status+"` · `"+a.exec_status+"` sul software cognitivo; M2 OAuth, staging, connessione e beneficio restano aperti.\n";
 }
+
+export function renderCognitiveRefactor(r){
+ const safe=x=>String(x??'').replace(/\|/g,'\\|').replace(/\r?\n/g,' ');
+ let out="\n## CORA · DoD finale e reticolo cognitivo retrogrado (ipotesi)\n\n";
+ out+="> **PROPOSTA SUBORDINATA.** Non è una seconda roadmap né una modifica agli stati K0–K5. Questo blocco è generato dal solo contratto canonico, non approvazione o software eseguito.\n\n";
+ out+="**DoD astratto finale:** "+r.abstract_dod+"\n\n**DoD ingegneristico globale (AND):** "+r.global_engineering_dod+"\n\n";
+ out+="**Minimalità:** "+r.minimality.claim+"; "+r.minimality.enumerated_subsets+" alternative finite, "+r.minimality.feasible_subsets+" ammissibili; costo soggettivo "+r.minimality.subjective_cost_units+". Nessuna ottimalità universale certificata.\n\n";
+ out+="**Sequenza operativa minima:** "+r.sequence.map(s=>s.id).join(" → ")+". **Prima foglia aperta:** "+r.current_first_open+" (review esterna); **prossima slice ingegneristica proposta:** "+r.next_engineering_slice+".\n\n";
+ out+="| Slice | Checkpoint | Stato del DoD proposto | Evidenza positiva necessaria | Falsificatore |\n| --- | --- | --- | --- | --- |\n";
+ out+=r.sequence.map(s=>"| "+s.id+" · "+safe(s.title)+" | "+s.stage+" | "+s.status+" | "+safe(s.positive)+" | "+safe(s.negative)+" |").join("\n")+"\n\n";
+ out+="### Contratti locali AND, retroderivati dall'uscita finale\n\n";
+ for(const s of r.sequence){
+  out+="**"+s.id+" — dipende da:** "+(s.requires.join(", ")||"baseline K0")+"; **owner:** "+s.owner+"; **DoD AUDIT4 owner:** "+(s.audit4_owner_ids.join(", ")||"nessuno (prototipo anticipato)")+"; **prototipi K5 non promossi:** "+(s.early_prototype_for.join(", ")||"—")+".\n\n";
+  for(const g of s.gates)out+="- "+g.layer+" / "+g.id+": "+g.positive_oracle+" **Negativo:** "+g.negative_oracle+" ["+g.status+"]\n";
+  out+="\n**Rollback:** "+s.rollback+"\n\n";
+ }
+ out+="**Stop:** "+r.early_study_rule+" "+r.sequencing_rule+" Nessun lavoro remoto, firma umana, OAuth, merge, deployment o connessione ChatGPT è autorizzato da questo piano.\n";
+ return out;
+}
+
+export function verifyCognitiveRefactor(r,c){
+ const errors=[];
+ if(!r||r.schema!=='ikant-cora-cognitive-roadmap/1'||r.authority!=='SUBORDINATE_TO_CANONICAL_K0_K5')return ['REFACTOR_ABSENT_OR_SECOND_ROADMAP'];
+ if(r.status!=='PROPOSED_NOT_RUN'||r.global_acceptance!=='AND_NOT_WEIGHTED')errors.push('REFACTOR_PREMATURE_PASS');
+ const ids=['K1.REVIEW','K2.LINEAGE','K2.PRECOMMIT','K2.DELTA','K2.CONSUMER','K3.STAGING','K4.CHATGPT','K5.VALUE'];
+ const stages=['K1','K2','K2','K2','K2','K3','K4','K5'];
+ if(!Array.isArray(r.sequence)){errors.push('REFACTOR_SEQUENCE_DRIFT');return errors;}
+ const got=r.sequence.map(s=>s.id);
+ if(!got.includes('K2.CONSUMER'))errors.push('COGNITIVE_CONSUMER_MISSING');
+ if(JSON.stringify(got)!==JSON.stringify(ids))errors.push('REFACTOR_ORDER_DRIFT');
+ if(JSON.stringify(r.global_leaf_ids)!==JSON.stringify(r.sequence.flatMap(s=>s.gates?.map(g=>g.id)??[])))errors.push('REFACTOR_GLOBAL_LEAF_DRIFT');
+ if(r.current_first_open!=='K1.REVIEW'||r.next_engineering_slice!=='K2.LINEAGE'||c?.stop?.next!=='K1')errors.push('REFACTOR_FIRST_OPEN_DRIFT');
+ if(r.final_node!=='K5.VALUE'||!r.abstract_dod?.includes('same LLM')&&!r.abstract_dod?.includes('same-LLM')&&!r.abstract_dod?.includes('very same LLM'))errors.push('REFACTOR_FINAL_DOD_DRIFT');
+ if(typeof r.abstract_dod!=='string'||r.abstract_dod.length<100||typeof r.global_engineering_dod!=='string'||r.global_engineering_dod.length<100)errors.push('REFACTOR_GLOBAL_DOD_MISSING');
+ if(r.minimality?.claim!=='CONDITIONAL_FINITE_MINIMUM_NOT_UNIVERSAL_OPTIMUM'||r.minimality?.enumerated_subsets!==16384||r.minimality?.feasible_subsets!==8||r.minimality?.subjective_cost_units!==21||r.minimality?.avoid?.includes('SECOND_WRITER')!==true||r.minimality?.reuse?.includes('R5_CONSUMER')!==true)errors.push('REFACTOR_MINIMALITY_OVERCLAIM');
+ if(!r.invariants?.single_writer||r.invariants?.new_gold!==false||r.invariants?.new_provider!==false||r.invariants?.deploy_without_human!==false||r.invariants?.consciousness_claim!==false||r.invariants?.local_hash_is_external_truth!==false)errors.push('REFACTOR_OWNER_DRIFT');
+ if(!r.invariants?.cognitive_benefit_requires_independent_same_llm||!r.invariants?.source_and_runtime_executed_not_from_documents)errors.push('REFACTOR_SELF_REVIEW');
+ const ownerIDs=[
+ ['S04','S05','S06','R01','R06','R22'],
+ ['R07','R08','R21','X08'],
+ ['R09','R10','R16','R23'],
+ [],[],['R24'],['X07'],
+ ['R11','R12','R13','R14','R15','R19','X01','X02','X03','X04','X05','X06','X09']
+ ];
+ for(let i=0;i<r.sequence.length;i++){
+  const s=r.sequence[i];
+  if(!s||s.stage!==stages[i]||JSON.stringify(s.requires)!==JSON.stringify(i?[ids[i-1]]:[]))errors.push('REFACTOR_CHAIN_BROKEN:'+String(s?.id));
+  if(s.status!==(i===0?'BLOCKED_EXTERNAL':'NOT_RUN'))errors.push('REFACTOR_PREMATURE_PASS:'+String(s.id));
+  if(JSON.stringify(s.audit4_owner_ids)!==JSON.stringify(ownerIDs[i])||JSON.stringify(s.early_prototype_for)!==JSON.stringify(i===3?['R11']:i===4?['R12','R13']:[]))errors.push('REFACTOR_AUDIT_OWNER_DRIFT:'+String(s.id));
+  for(const k of ['owner','positive','negative','rollback'])if(typeof s[k]!=='string'||s[k].length<35)errors.push('REFACTOR_ORACLE_MISSING:'+String(s.id)+':'+k);
+  if(JSON.stringify(s.gates?.map(g=>g.layer))!==JSON.stringify(['SOURCE','TARGET_RUNTIME','EXTERNAL']))errors.push('REFACTOR_GATE_LAYER_DRIFT:'+String(s.id));
+  for(const g of s.gates??[]){
+   if(!g.id||g.id!==s.id+':'+({SOURCE:'S',TARGET_RUNTIME:'T',EXTERNAL:'E'}[g.layer]??'?')||typeof g.owner!=='string'||g.owner.length<8||typeof g.positive_oracle!=='string'||g.positive_oracle.length<35||typeof g.negative_oracle!=='string'||g.negative_oracle.length<35)errors.push('REFACTOR_ORACLE_MISSING:'+String(s.id)+':'+String(g.id));
+   if(g.status!==(g.layer==='EXTERNAL'?'BLOCKED_EXTERNAL':'NOT_RUN'))errors.push('REFACTOR_EXTERNAL_TRUST_FORGED:'+String(g.id));
+  }
+ }
+ if(!r.early_study_rule?.includes('remain K5')||!r.sequencing_rule?.includes('mock-only')||!r.scope?.includes('NO_RUNTIME_CHANGE'))errors.push('REFACTOR_EARLY_RESEARCH_PROMOTION');
+ if(c.stages?.[1]?.status!=='OPEN'||c.stages?.[2]?.status!=='BLOCKED_EXTERNAL'||c.stages?.[3]?.status!=='NOT_DEPLOYED'||c.stages?.[4]?.status!=='NOT_CONNECTED'||c.stages?.[5]?.status!=='BLOCKED_EXTERNAL')errors.push('REFACTOR_FALSE_STAGE_PASS');
+ return errors;
+}
+
 export function renderCanonicalRoadmap(c){
  const f=x=>x.replace(/\|/g,"\\|").replace(/\n/g," ");
  const rows=c.stages.map(x=>"| **"+x.id+" · "+f(x.title)+"** | "+x.status+" | "+f(x.actor)+" | "+f(x.positive)+" |").join("\n");
  const details=c.stages.map(x=>"### "+x.id+" · "+x.title+"\n\n**Positivo:** "+x.positive+"\n\n**Falsificatore:** "+x.negative+"\n\n**Oracolo:** "+x.oracle+"\n\n**Rollback:** "+x.rollback+(x.scientific_note?"\n\n**Indipendenza scientifica:** "+x.scientific_note:"")+"\n").join("\n");
  const base = "# Roadmap unica iKant-EDU\n\n> **DERIVATA, NON AUTONOMA.** Unica fonte normativa: [`contracts/canonical-roadmap.json`](../contracts/canonical-roadmap.json). Questo file è generato da `scripts/canonical-roadmap-check.mjs`; non modificarlo direttamente. Baseline verificata `main@"+c.baseline.main_head+"` (tree `"+c.baseline.main_tree+"`). La PR che contiene il documento non è automaticamente accettata da questi workflow storici.\n\n**Obiettivo:** "+c.goal+"\n\n**Regola:** una sola sequenza di priorità K0 → K1 → K2 → K3 → K4 → K5. Il completamento è AND, mai una media degli stati. La sequenza di lavoro non crea falsi prerequisiti tecnici: W4, W5 e prove degli sviluppatori possono essere svolte indipendentemente da Render. Nessuna fase può diventare PASS per la sola esistenza di documenti, link o hash.\n\n| Checkpoint | Stato sulla baseline | Owner | Uscita positiva necessaria |\n| --- | --- | --- | --- |\n"+rows+"\n\n**Primo blocco:** `"+c.stop.first_open_and+"`. **M2_GLOBAL** si chiude soltanto in K4, dopo la prova di identità reale e staging, evitando il ciclo M3 ↔ M2_GLOBAL. Nessun merge, deployment o grant umano è autorizzato da questa roadmap.\n\n## Falsificatori, oracoli e rollback\n\n"+details+"\n## Fonti archiviate (non roadmap attive)\n\n"+c.archived_roadmaps.map(x=>"- `"+x+"` — prova genealogica interna, non fonte attuale degli stati.").join("\n")+"\n\n**Controlli:** `node scripts/canonical-roadmap-check.mjs --check` e `node scripts/canonical-roadmap-mutants.mjs` dopo checkout autorizzato. `PASS_SCOPED` del checkpoint K0 non significa M1_PRODUCT, M2_GLOBAL, M3, M4, W4, W5 o rilascio.\n";
- return c.audit4 ? base.replace('\n## Fonti archiviate (non roadmap attive)\n',audit4Section(c.audit4)+'\n## Fonti archiviate (non roadmap attive)\n') : base;
+ const prior=c.audit4 ? base.replace('\n## Fonti archiviate (non roadmap attive)\n',audit4Section(c.audit4)+'\n## Fonti archiviate (non roadmap attive)\n') : base;
+ const body=c.refactor_hypothesis?prior+renderCognitiveRefactor(c.refactor_hypothesis):prior;
+ return c.refactor_hypothesis?.continuation?body+renderContinuationPolicy(c.refactor_hypothesis.continuation):body;
 }
 
 export function verifyCanonicalRoadmap(c,{legacySources=null}={}){
@@ -62,6 +126,10 @@ export function verifyCanonicalRoadmap(c,{legacySources=null}={}){
    if(!item||item.roadmap_authority!=='HISTORICAL_SNAPSHOT'||item.superseded_by!=='contracts/canonical-roadmap.json')errors.push('COMPETING_ACTIVE_ROADMAP:'+p);
   }
  }
+ errors.push(...verifyCognitiveRefactor(c.refactor_hypothesis,c));
+ const auditSource=read('contracts/audit4-reflection2-source.json');
+ errors.push(...verifyContinuationContract(c,auditSource));
+ if(!errors.length){const progress=replayContinuation(c,auditSource);if(progress.final.status==='BLOCK_AND_REPLAN')errors.push('NO_PROGRESS_STOP');}
  return errors;
 }
 
