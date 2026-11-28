@@ -143,6 +143,8 @@ jobs:
         run: node scripts/m2-mutants.mjs
       - name: R29 one canonical roadmap contract and rendered docs
         run: node scripts/canonical-roadmap-check.mjs --check
+      - name: CORA post-slice global AND continuation (no self-attested PASS)
+        run: node scripts/roadmap-continuation.mjs --check
       - name: R29 physically mutated roadmap source falsifiers
         run: node scripts/canonical-roadmap-mutants.mjs
       - name: AUDIT4 complete semantic absorption AND graph

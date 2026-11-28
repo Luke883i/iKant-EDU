@@ -39,7 +39,14 @@ const changes=[
  ['fake_universal_minimum',contract,c=>{c.refactor_hypothesis.minimality.claim='UNIVERSAL_OPTIMUM_PROVEN';return c;},'REFACTOR_MINIMALITY_OVERCLAIM'],
  ['unblinded_self_scoring_promoted',contract,c=>{c.refactor_hypothesis.invariants.cognitive_benefit_requires_independent_same_llm=false;return c;},'REFACTOR_SELF_REVIEW'],
  ['real_chatgpt_stage_bypassed',contract,c=>{c.refactor_hypothesis.sequence[6].stage='K2';return c;},'REFACTOR_CHAIN_BROKEN'],
- ['early_cognitive_prototype_called_final',contract,c=>{c.refactor_hypothesis.early_study_rule='K2 local evidence alone proves benefit';return c;},'REFACTOR_EARLY_RESEARCH_PROMOTION']
+ ['early_cognitive_prototype_called_final',contract,c=>{c.refactor_hypothesis.early_study_rule='K2 local evidence alone proves benefit';return c;},'REFACTOR_EARLY_RESEARCH_PROMOTION'],
+ ['disable_post_slice_gate',contract,c=>{c.refactor_hypothesis.continuation.gate='OPTIONAL';return c;},'CONTINUATION_GATE_MISSING'],
+ ['fixed_eight_pr_forecast',contract,c=>{c.refactor_hypothesis.continuation.fixed_pr_count=true;return c;},'FIXED_PR_COUNT_FORBIDDEN'],
+ ['drop_audit_scope',contract,c=>{c.refactor_hypothesis.continuation.coverage='24_ONLY';return c;},'CONTINUATION_AUDIT_COVERAGE_DRIFT'],
+ ['skip_first_unresolved',contract,c=>{c.refactor_hypothesis.continuation.next_selection='FIRST_GREEN';return c;},'FIRST_UNRESOLVED_SELECTION_DISABLED'],
+ ['disable_stall_replan',contract,c=>{c.refactor_hypothesis.continuation.no_progress='KEEP_GOING';return c;},'NO_PROGRESS_STOP_REMOVED'],
+ ['self_reported_pass_proof',contract,c=>{c.refactor_hypothesis.continuation.evidence_authority='PASS_REPORTED';return c;},'UNVERIFIED_COMPLETION'],
+ ['stale_sha_proof',contract,c=>{c.refactor_hypothesis.continuation.invalidation='NONE';return c;},'STALE_PROOF_ALLOWED']
 ];
 function run(directory){
  const p=spawnSync(process.execPath,[script,'--check','--root='+directory],{cwd:root,timeout:10000,encoding:'utf8',maxBuffer:600000});

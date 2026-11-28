@@ -95,13 +95,15 @@ export function replayContinuation(c,a,rounds=c.refactor_hypothesis.continuation
    if(okay)closed.push(s.id);else prevClosed=false;
   }
   const missingDod=a.dod.map(x=>x.id).filter(id=>!auditPass(id));
-  const missingTyped=steps.flatMap(s=>s.gates.map(g=>g.id)).filter(id=>!verified.has(id));
+  const acceptedTyped=steps.flatMap(s=>s.requires.every(id=>closed.includes(id))
+   ?s.gates.filter(g=>verified.has(g.id)).map(g=>g.id):[]);
+  const missingTyped=steps.flatMap(s=>s.gates.map(g=>g.id)).filter(id=>!acceptedTyped.includes(id));
   const missingFindings=findings.filter(f=>!auditPass(f.primary_dod)).map(f=>f.id);
   const first=steps.find(s=>!closed.includes(s.id));
   const nextLeaf=(first?.id==='K1.REVIEW'?k0Prerequisites.find(id=>!auditPass(id)):null)??first?.audit4_owner_ids.find(id=>!auditPass(id))??first?.gates.find(g=>!verified.has(g.id))?.id??null;
   const next=first?{slice:first.id,leaf:nextLeaf}:null;
   if(round.reported_next!==undefined&&!same(round.reported_next,next))fail('NEXT_UNRESOLVED_MISMATCH');
-  const acceptedNow=new Set([...acceptedDod,...verified]);
+  const acceptedNow=new Set([...acceptedDod,...acceptedTyped]);
   const prevSet=new Set(previous?.accepted_ids??[]);
   const gained=[...acceptedNow].filter(id=>!prevSet.has(id));
   const noProgressTail=gained.length===0?(previous?.no_progress_tail??0)+1:0;
