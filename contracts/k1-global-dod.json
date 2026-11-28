@@ -27,7 +27,8 @@
       "B_INTEGRITY",
       "B_SIGNATURE",
       "B_INDEPENDENT",
-      "B_NEGATIVE"
+      "B_NEGATIVE",
+      "K1_DOCS"
     ]
   },
   "leaves": [
