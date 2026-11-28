@@ -1,0 +1,157 @@
+{
+  "schema": "ikant-k1-engineering-reticulum/1",
+  "target": "Luke883i/iKant-EDU",
+  "authority": "SUBORDINATE_TO_CANONICAL_K1_AND",
+  "baseline": {
+    "head": "95a49324e2b10304fccab6e02c7c79f587701748",
+    "tree": "cc3cba91f5bf8e907591f32969cdbf831e9f5418",
+    "prior_pr": 29
+  },
+  "abstract_dod": "A locally produced claim of execution is either bound to the entire emitted public projection with explicit scope limits, or clearly NOT_ATTESTED; a distributable runtime archive is tied to an immutable Git tree, accurate CycloneDX inventory and independently verified identity-backed builder attestation. Failure of ANY necessary leaf blocks K1 acceptance.",
+  "engineering_dod": "One existing core owner and verifier, strict public receipt schema/claims, no external authorization minted; reproducible clean-head release archive, exact source file digests, checked CycloneDX lockfile inventory, valid separately signed CI subject, independent cryptographic verifier with tampered-subject denials, preserved M1/M2/native oracles and rollback.",
+  "root": [
+    "K1a",
+    "K1b"
+  ],
+  "gates": {
+    "K1a": [
+      "A_PUBLIC",
+      "A_SCOPE",
+      "A_CONSUMERS",
+      "A_NEGATIVE"
+    ],
+    "K1b": [
+      "B_SOURCE",
+      "B_REPRO",
+      "B_SBOM",
+      "B_INTEGRITY",
+      "B_SIGNATURE",
+      "B_INDEPENDENT",
+      "B_NEGATIVE"
+    ]
+  },
+  "leaves": [
+    {
+      "id": "A_PUBLIC",
+      "layer": "TARGET_RUNTIME",
+      "owner": "src/core.mjs",
+      "positive": "Full public projection digest matches original generated receipt",
+      "negative": "Tamper nested or top-level public claim without original receipt invalidates",
+      "test": "K1a R01",
+      "status": "NOT_ATTESTED"
+    },
+    {
+      "id": "A_SCOPE",
+      "layer": "TARGET_RUNTIME",
+      "owner": "src/core.mjs",
+      "positive": "Local self-receipt never claims actor/consent/external truth or independent signature",
+      "negative": "Rehash public fields plus forged actor, material permission, benefit or privacy still rejected",
+      "test": "K1a R01",
+      "status": "NOT_ATTESTED"
+    },
+    {
+      "id": "A_CONSUMERS",
+      "layer": "TARGET_RUNTIME",
+      "owner": "Existing StateVault/SessionChat/MCP OneShell callers",
+      "positive": "Native and both adapters accept exact legitimate result without changing sole writer",
+      "negative": "No second writer/Gold, no legacy replay or consumer bypass",
+      "test": "npm test and M1/M2/handoff",
+      "status": "NOT_ATTESTED"
+    },
+    {
+      "id": "A_NEGATIVE",
+      "layer": "TARGET_RUNTIME",
+      "owner": "scripts/k1-receipt-mutants.mjs",
+      "positive": "Green owned preimage followed by physically changed core line rejected by R01",
+      "negative": "A physical bypass survivor, invalid anchor, malformed lesion or broken preimage blocks acceptance",
+      "test": "source mutants",
+      "status": "NOT_ATTESTED"
+    },
+    {
+      "id": "B_SOURCE",
+      "layer": "SOURCE",
+      "owner": "scripts/k1-build.mjs",
+      "positive": "Check out exact HEAD and tree; package only tracked, clean runtime payload",
+      "negative": "Dirty file, symlink, wrong HEAD/tree and untracked payload rejected",
+      "test": "K1b build source",
+      "status": "NOT_ATTESTED"
+    },
+    {
+      "id": "B_REPRO",
+      "layer": "TARGET_RUNTIME",
+      "owner": "scripts/k1-build.mjs",
+      "positive": "Two isolated same-HEAD builds yield byte-identical archive and manifest",
+      "negative": "Divergent tree/clock/path or extra source mutates digest and blocks",
+      "test": "K1b determinism",
+      "status": "NOT_ATTESTED"
+    },
+    {
+      "id": "B_SBOM",
+      "layer": "TARGET_RUNTIME",
+      "owner": "scripts/k1-build.mjs",
+      "positive": "CycloneDX 1.6 valid root component and exact npm lock inventory including zero external entries if no dependencies",
+      "negative": "Omit package, forge components or drift lock causes rejection",
+      "test": "K1b SBOM",
+      "status": "NOT_ATTESTED"
+    },
+    {
+      "id": "B_INTEGRITY",
+      "layer": "TARGET_RUNTIME",
+      "owner": "scripts/k1-verify-build.mjs",
+      "positive": "Independent archive content readback and digest matches release evidence, manifest, pinned HEAD and TREE",
+      "negative": "Alter package bytes, manifest, sbom, digest, expected head or extra archive entry denied",
+      "test": "K1b independent check",
+      "status": "NOT_ATTESTED"
+    },
+    {
+      "id": "B_SIGNATURE",
+      "layer": "TARGET_RUNTIME",
+      "owner": ".github/workflows/k1-provenance.yml",
+      "positive": "GitHub OIDC-backed Sigstore signed attestation subject equals artifact SHA on authenticated push",
+      "negative": "Unsigned JSON/digest or local self-signature cannot substitute for trusted attestation",
+      "test": "actions/attest@v4",
+      "status": "NOT_ATTESTED"
+    },
+    {
+      "id": "B_INDEPENDENT",
+      "layer": "EXTERNAL",
+      "owner": "GitHub CLI attestation verifier and independent human release reviewer",
+      "positive": "gh attestation verify checks repository identity and signed subject on exact commit; reviewer approves provenance scope",
+      "negative": "Wrong subject, wrong repository and missing Sigstore bundle reject, and CI does not forge human approval",
+      "test": "gh attestation verify + protected external approval",
+      "status": "BLOCKED_EXTERNAL"
+    },
+    {
+      "id": "B_NEGATIVE",
+      "layer": "TARGET_RUNTIME",
+      "owner": "scripts/k1-build-mutants.mjs",
+      "positive": "Physical tamper of build source or artifact is killed by expected oracles with green preimage",
+      "negative": "Synthetic in-memory-only mask or surviving source lesion is not success",
+      "test": "physical build mutants",
+      "status": "NOT_ATTESTED"
+    },
+    {
+      "id": "K1_DOCS",
+      "layer": "SOURCE",
+      "owner": "contracts/canonical-roadmap.json + docs/K1_ASSURANCE.md",
+      "positive": "One canonical K1 status and ledger; no new roadmap; exact version/claim ceiling",
+      "negative": "A signed artifact, SDK or successful test alone cannot promote OAuth/Render/ChatGPT or externally measured benefit",
+      "test": "node scripts/k1-contract-check.mjs",
+      "status": "NOT_ATTESTED"
+    }
+  ],
+  "acceptance": {
+    "engineering": "NOT_RUN",
+    "global": "BLOCKED_EXTERNAL_PENDING_SIGNED_RECEIPT_AND_HUMAN_REVIEW",
+    "first_open": "A_PUBLIC",
+    "allowed_final_status": "PASS_SCOPED_AFTER_TARGET_AND_SIGNED_PROVENANCE",
+    "human_merge": "EXTERNAL_ONLY",
+    "deployment": "NOT_AUTHORIZED"
+  },
+  "rollback": [
+    "Revert core receipt change to previous Git tree, preserving persistent StateVault schema",
+    "Discard build artifacts and attestations from release decisions; keep signed historical artifacts for audit",
+    "No production deployment, OAuth issuer, new durable writer, new Gold or secret ever created by this scope"
+  ],
+  "note": "One machine-readable AND reticulum subordinate to the existing K1 canonical stage; unchanged K1 OPEN until the signed CI proof is verified and a separate independent reviewer accepts. A self receipt hash is never a human signature."
+}
