@@ -23,7 +23,7 @@ const GOLDEN=Object.freeze({
   media_formal:'1ffd22c62f14315698aa0d1ea9b2bc358ada80c93131c6e80ca84728924ffeb2',
   joint_en:'3a78805850735fd2ce466731a616f2de2960aa7c41cd7bf6212792ba0e04bafb',
 });
-test('W2 bounded fallback: 16 original turns remain byte/digest/prompt identical',async()=>{
+test('W2 bounded fallback: 16 original semantic/state/prompt goldens remain intact under additive K1 receipt field',async()=>{
 const now='2026-01-01T00:00:00.000Z';
 const digest=x=>createHash('sha256').update(JSON.stringify(x)).digest('hex');
 const evidence={};
@@ -34,8 +34,14 @@ async function probe(id,text,{provider=null,remember=false,state=null,feedback=n
  const session='s_'+id.replace(/[^a-zA-Z0-9_]/g,'_');
  const input={text,state,principal,session,requestId:'req_'+id.replace(/[^a-zA-Z0-9_]/g,'_'),now,remember,provider:handler,feedback,allowReflectiveRepair,shareMemoryWithProvider,ablateReticulum,ablateFaculties,media};
  const out=await cognitiveTurn(input);
+ // Historic W2 golden binds the ORIGINAL public schema. K1a adds exactly one
+ // local receipt field; test old semantics with only that additive field
+ // stripped, and separately require its new 64-hex full public digest.
+ assert.match(out.result.receipt.public_projection_sha256,/^[a-f0-9]{64}$/);
+ const legacyShape=structuredClone(out.result);
+ delete legacyShape.receipt.public_projection_sha256;
  evidence[id]={text,answer:out.result.answer,receipt:out.result.receipt,method:out.result.method,
-  complete_digest:digest({state:out.state,result:out.result,prompts:calls}),prompt_digest:digest(calls),
+  complete_digest:digest({state:out.state,result:legacyShape,prompts:calls}),prompt_digest:digest(calls),
   state_digest:digest(out.state),result_digest:digest(out.result),provider_calls:calls.length};
  return {out,session};
 }
