@@ -35,3 +35,20 @@ test('R29 CI makes canonical-source and physical mutation gates mandatory',()=>{
  assert.ok(ci.includes('node scripts/m2-mutants.mjs'));
  assert.doesNotMatch(ci,/continue-on-error:\\s*true/);
 });
+
+
+test('COGNITIVE_ROADMAP RED: one canonical, backward-AND cognition/proof/MCP contract must exist',()=>{
+ const c=load(),r=c.refactor_hypothesis;
+ assert.equal(r?.schema,'ikant-cora-cognitive-roadmap/1','MISSING_BACKWARD_AND_GLOBAL_CONTRACT');
+ assert.equal(r?.authority,'SUBORDINATE_TO_CANONICAL_K0_K5');
+ assert.equal(r?.status,'PROPOSED_NOT_RUN');
+ assert.deepEqual(r.sequence.map(s=>s.id),[
+  'K1.REVIEW','K2.LINEAGE','K2.PRECOMMIT','K2.DELTA',
+  'K2.CONSUMER','K3.STAGING','K4.CHATGPT','K5.VALUE']);
+ assert.equal(r.global_acceptance,'AND_NOT_WEIGHTED');
+ assert.equal(r.current_first_open,'K1.REVIEW');
+ assert.equal(r.next_engineering_slice,'K2.LINEAGE');
+ assert.ok(r.abstract_dod.length>100);
+ assert.ok(r.global_engineering_dod.length>100);
+ assert.ok(r.sequence.every(s=>s.gates?.length>=2),'SOURCE_RUNTIME_EXTERNAL_LEAVES_MISSING');
+});
