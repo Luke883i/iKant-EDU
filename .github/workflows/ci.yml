@@ -158,8 +158,8 @@ jobs:
 
   m2-sdk-failure-witness:
     needs: m2-sdk-client
-    if: ${{ always() && needs.m2-sdk-client.outputs.first_sdk_error != '' }}
-    name: "M2 SDK first issue: ${{ needs.test.outputs.first_sdk_error }}"
+    if: ${{ always() && needs['m2-sdk-client'].outputs.first_sdk_error != '' }}
+    name: "M2 SDK first issue: ${{ needs['m2-sdk-client'].outputs.first_sdk_error }}"
     runs-on: ubuntu-latest
     steps:
       - run: echo "SDK remains FAILED; this is a non-voting diagnostic witness."
@@ -186,7 +186,7 @@ jobs:
             exit 1
           fi
           if ! node --test checks/m2-sdk-client.test.mjs 2>&1 | tee "$RUNNER_TEMP/m2-sdk-test.log"; then
-            detail=$(grep -m1 -E '^not ok |^  error:|^    code:|Error:|ERR_' "$RUNNER_TEMP/m2-sdk-test.log" | tr -cd '[:print:]' | cut -c 1-150 || true)
+            detail=$(grep -m1 -E '^  error:|^    code:|ERR_|Error:|Cannot find|not ok ' "$RUNNER_TEMP/m2-sdk-test.log" | tr -cd '[:print:]' | cut -c 1-150 || true)
             printf 'first_sdk_error=%s\n' "${detail:-SDK_PROTOCOL_ORACLE_FAILED}" >> "$GITHUB_OUTPUT"
             exit 1
           fi
