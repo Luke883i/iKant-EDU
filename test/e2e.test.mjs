@@ -1,4 +1,5 @@
 import {deflateSync} from 'node:zlib';
+import {createHash} from 'node:crypto';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { mkdtempSync, rmSync, readFileSync, writeFileSync, symlinkSync, statSync, cpSync } from 'node:fs';
@@ -17,6 +18,16 @@ import { MCP_PROTOCOL_VERSION,TOOLS,createMcpRuntime,runHttp,injectedProviderFro
 const fresh=(p='local',s='default')=>initialState(p,s);
 const turn=(text,state=fresh(),extra={})=>cognitiveTurn({text,state,...extra});
 const text=(s)=>JSON.stringify(s);
+// K1a is an additional self-receipt projection guard. To falsify the
+// independent historical R7 digest and plan-consistency guards, recompute
+// *only* the new outer checksum before asserting the old negative oracle.
+const rehashK1PublicProjection=(result)=>{
+  const {receipt,...coreOwned}=result;
+  const stable=x=>JSON.stringify(x,(k,v)=>v&&!Array.isArray(v)&&typeof v==='object'
+    ? Object.keys(v).sort().reduce((out,key)=>(out[key]=v[key],out),{}):v);
+  result.receipt.public_projection_sha256=createHash('sha256').update(stable(coreOwned)).digest('hex');
+  return result;
+};
 const temp=()=>mkdtempSync(join(tmpdir(),'ikant-edu-e2e-'));
 
 // One named positive, negative and (where meaningful) ablation witness for every Gold.
@@ -495,7 +506,9 @@ test('RECEIPT negative: altered answer, state, input or constitution is not a va
   const x=await turn(input);
   const q={state:x.state,result:x.result,text:input};
   assert.equal(verifyLocalTurnReceipt({...q,text:'Domanda diversa'}),false);
-  assert.equal(verifyLocalTurnReceipt({...q,result:{...x.result,answer:'Falsa prova'}}),false);
+  const wrongAnswer=structuredClone(x.result);wrongAnswer.answer='Falsa prova';
+  rehashK1PublicProjection(wrongAnswer); // preserve the independent historical answer-to-receipt guard
+  assert.equal(verifyLocalTurnReceipt({...q,result:wrongAnswer}),false);
   assert.equal(verifyLocalTurnReceipt({...q,state:{...x.state,seq:x.state.seq+1}}),false);
   const modified=structuredClone(x.state);modified.psyche.valence=0.7;
   assert.equal(verifyLocalTurnReceipt({...q,state:modified}),false);
@@ -803,6 +816,7 @@ test('INTEGRATION negative: falsified integration is detected by public receipt 
   const bad=structuredClone(r.result);bad.integration.priority='FORGED_PROOF';
   assert.equal(verifyLocalTurnReceipt({state:r.state,result:bad,text:'Spiegami il sistema'}),false);
   const bad2=structuredClone(r.result);bad2.plan.integration={...bad2.plan.integration,priority:'FORGED_PROOF'};
+  rehashK1PublicProjection(bad2);
   assert.equal(validateCognitiveIntegration(bad2.integration),true);
   assert.equal(verifyLocalTurnReceipt({state:r.state,result:bad2,text:'Spiegami il sistema'}),false);
 });
@@ -859,6 +873,7 @@ test('INTEGRATION receipt content: schema-valid drift cannot match original dige
   // Schema-valid drift exercises the SHA verifier independently of the stricter R9 semantic checks.
   changed.integration.faculties.horizon.time_claim='REWRITTEN_UNVERIFIED_PROJECTION';
   changed.plan.integration.faculties.horizon.time_claim='REWRITTEN_UNVERIFIED_PROJECTION';
+  rehashK1PublicProjection(changed); // independently exercise the original R7 SHA guard
   assert.equal(validateCognitiveIntegration(changed.integration),true);
   assert.equal(verifyLocalTurnReceipt({state:r.state,result:changed,text:'Spiegami l epistemica'}),false);
 });
@@ -1249,6 +1264,7 @@ test('R9 INTEGRATION: tampered hypothesis in plan with preserved receipt is stil
   const dr=structuredClone(r.result);
   dr.integration.faculties.horizon.time_claim='MODIFIED_NO_EXTERNAL_WORLD_CLAIM';
   dr.plan.integration.faculties.horizon.time_claim='MODIFIED_NO_EXTERNAL_WORLD_CLAIM';
+  rehashK1PublicProjection(dr); // the independent R9 receipt-integrity guard must still vote
   assert.equal(validateCognitiveIntegration(dr.integration),true);
   assert.equal(verifyLocalTurnReceipt({state:r.state,result:dr,text:'Valuta il costo e il rischio della scelta'}),false);
 });

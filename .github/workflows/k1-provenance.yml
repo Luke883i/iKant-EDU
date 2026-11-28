@@ -1,0 +1,129 @@
+name: k1-signed-source-release
+on: [push, pull_request]
+
+jobs:
+  k1-reproducibility-and-denials:
+    name: K1 exact-tree deterministic build and tamper oracles
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    outputs:
+      first_k1_failure: ${{ steps.k1_diag.outputs.first_k1_failure }}
+      first_k1_detail: ${{ steps.k1_diag.outputs.first_k1_detail }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci --ignore-scripts
+      - name: K1 abstract AND and signer identity contract
+        run: node scripts/k1-contract-check.mjs
+      - name: K1 native receipt, build and negative tests
+        run: |
+          set -o pipefail
+          node --test test/k1*.test.mjs 2>&1 | tee "$RUNNER_TEMP/k1-native-tests.log"
+      - name: K1 failure details (non-voting)
+        id: k1_diag
+        if: failure()
+        shell: bash
+        run: |
+          if test -f "$RUNNER_TEMP/k1-native-tests.log"; then
+            first="$(awk '/^not ok [0-9]+ - / {sub(/^not ok [0-9]+ - /,"");print;exit}' "$RUNNER_TEMP/k1-native-tests.log" | tr -cd '[:print:]' | cut -c 1-110)"
+            detail="$(awk '/^  error:/ {sub(/^  error: /,"");print;exit}' "$RUNNER_TEMP/k1-native-tests.log" | tr -cd '[:print:]' | cut -c 1-140)"
+            printf 'first_k1_failure=%s\n' "$first" >> "$GITHUB_OUTPUT"
+            printf 'first_k1_detail=%s\n' "$detail" >> "$GITHUB_OUTPUT"
+          fi
+      - name: K1 receipt physical mutants
+        run: node scripts/k1-receipt-mutants.mjs
+      - name: K1 build verifier physical mutants
+        run: node scripts/k1-build-mutants.mjs
+
+  k1-oidc-signed-provenance:
+    # An untrusted pull_request must never get the OIDC attestation authority.
+    if: github.event_name == 'push'
+    name: K1 GitHub OIDC signed artifact and independent Sigstore verifier
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+      attestations: write
+      artifact-metadata: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci --ignore-scripts
+      - name: Build from actual pinned Git checkout
+        shell: bash
+        run: |
+          set -euo pipefail
+          tree="$(git rev-parse 'HEAD^{tree}')"
+          node scripts/k1-build.mjs --out=dist --expected-head="$GITHUB_SHA" --expected-tree="$tree"
+          node scripts/k1-verify-build.mjs --out=dist --expected-head="$GITHUB_SHA" --expected-tree="$tree"
+          sha256sum dist/ikant-edu-runtime.tar.gz
+      - name: Generate trusted Sigstore-backed SLSA v1 provenance
+        uses: actions/attest@v4
+        with:
+          subject-path: dist/ikant-edu-runtime.tar.gz
+      - name: Verify actual signed artifact + signer workflow + source SHA
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          gh --version
+          gh attestation verify dist/ikant-edu-runtime.tar.gz \
+            --repo "$GITHUB_REPOSITORY" \
+            --source-digest "$GITHUB_SHA" \
+            --signer-workflow "$GITHUB_REPOSITORY/.github/workflows/k1-provenance.yml" \
+            --predicate-type 'https://slsa.dev/provenance/v1' \
+            --deny-self-hosted-runners --format json > "$RUNNER_TEMP/k1-attestation-verified.json"
+          node -e "const f=require('fs');const a=JSON.parse(f.readFileSync(process.env.RUNNER_TEMP+'/k1-attestation-verified.json','utf8'));if(!Array.isArray(a)||a.length===0)process.exit(1)"
+      - name: Tampered subject and foreign source digest MUST be refused
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          cp dist/ikant-edu-runtime.tar.gz "$RUNNER_TEMP/k1-tampered.tar.gz"
+          printf 'FORGED' >> "$RUNNER_TEMP/k1-tampered.tar.gz"
+          if gh attestation verify "$RUNNER_TEMP/k1-tampered.tar.gz" --repo "$GITHUB_REPOSITORY" --source-digest "$GITHUB_SHA" --signer-workflow "$GITHUB_REPOSITORY/.github/workflows/k1-provenance.yml" >/dev/null 2>&1; then
+            echo 'K1_SIGSTORE_TAMPER_ADMITTED'; exit 1
+          fi
+          if gh attestation verify dist/ikant-edu-runtime.tar.gz --repo "$GITHUB_REPOSITORY" --source-digest "$(printf '0%.0s' {1..40})" --signer-workflow "$GITHUB_REPOSITORY/.github/workflows/k1-provenance.yml" >/dev/null 2>&1; then
+            echo 'K1_FOREIGN_SOURCE_ADMITTED'; exit 1
+          fi
+          echo 'K1_SIGNED_NEGATIVES_KILLED'
+      - name: Publish independently verified candidate (not a release)
+        uses: actions/upload-artifact@v4
+        with:
+          name: k1-source-runtime-bundle
+          path: |
+            dist/ikant-edu-runtime.tar.gz
+            dist/ikant-edu-sbom.cdx.json
+            dist/ikant-edu-release-manifest.json
+            dist/ikant-edu-build-evidence.json
+          if-no-files-found: error
+
+  k1-failure-witness:
+    needs: k1-reproducibility-and-denials
+    if: ${{ always() && needs['k1-reproducibility-and-denials'].outputs.first_k1_failure != '' }}
+    name: "K1 failing oracle: ${{ needs['k1-reproducibility-and-denials'].outputs.first_k1_failure }}"
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          echo "Diagnostic only: failed K1 job remains red."
+
+  k1-failure-detail:
+    needs: k1-reproducibility-and-denials
+    if: ${{ always() && needs['k1-reproducibility-and-denials'].outputs.first_k1_detail != '' }}
+    name: "K1 failure detail: ${{ needs['k1-reproducibility-and-denials'].outputs.first_k1_detail }}"
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          echo "Diagnostic only."

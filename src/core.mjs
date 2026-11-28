@@ -22,6 +22,31 @@ const sha = (text) => createHash('sha256').update(text).digest('hex');
 export const CONSTITUTION_SHA256 = sha(ontologyBytes);
 const stable = (v) => JSON.stringify(v, (k,x) => x && !Array.isArray(x) && typeof x === 'object' ? Object.keys(x).sort().reduce((o,y) => (o[y] = x[y],o),{}) : x);
 const frozen = (v) => structuredClone(v);
+// K1a: bind all public JSON fields to the local receipt, excluding the receipt
+// itself to avoid circular hashing. This is NOT a signature or external truth.
+const CORE_PUBLIC_FIELDS = Object.freeze([
+ 'schema','identity','mode','first_message_is_turn','turn','request_id','answer',
+ 'method','provider_executed','provider_memory_shared','evidence','feedback_binding',
+ 'psyche','intent','plan','integration','faculties','central_coherence','reflection',
+ 'response_observation','self_regulation','world','memory','epistemic_limits',
+ 'counterfactual','calibration','permissions','native_chat_actor','external_benefit','privacy'
+]);
+const CORE_RESULT_KEYSET = new Set(CORE_PUBLIC_FIELDS);
+const KNOWN_TRANSPORT_EXTRAS = new Set(['persistence','oneshell','oneshell_status']);
+const publicReceiptProjection = result =>
+ Object.fromEntries(CORE_PUBLIC_FIELDS.map(key=>[key,result[key]]));
+const publicKeysPermitted = result =>
+ result&&typeof result==='object'&&!Array.isArray(result)&&
+ CORE_PUBLIC_FIELDS.every(key=>Object.hasOwn(result,key))&&
+ Object.keys(result).every(key=>key==='receipt'||CORE_RESULT_KEYSET.has(key)||KNOWN_TRANSPORT_EXTRAS.has(key));
+const LOCAL_RECEIPT_FIELDS = Object.freeze([
+  'schema','evidence_class','scope','seq','turn','request_id','integration_sha256',
+  'central_coherence_sha256','feedback_binding_sha256','reflection_sha256',
+  'response_observation_sha256','self_regulation_sha256','request_sha256',
+  'media_sha256','answer_sha256','state_sha256','constitution_sha256',
+  'provider_invoked','durable_write','native_chat_delivery','external_truth',
+  'public_projection_sha256'
+].sort().join('|'));
 const norm = (s) => String(s ?? '').normalize('NFKC').trim().replace(/\s+/g,' ');
 const tokens = (s) => [...new Set((norm(s).toLowerCase().match(/[\p{L}\p{N}]{3,}/gu) ?? []).filter(x=>!STOP.has(x)))];
 function ensureText(s, name='text') {
@@ -902,7 +927,7 @@ export async function cognitiveTurn({text,state=null,principal='local',session='
     request_sha256:sha(msg),media_sha256:perception.sha256??null,answer_sha256:sha(response),state_sha256:sha(stable(next)),
     constitution_sha256:CONSTITUTION_SHA256,provider_invoked:provider_used,
     durable_write:'NOT_ATTESTED_BY_CORE',native_chat_delivery:'NOT_ATTESTED',external_truth:'NOT_ATTESTED'};
-  return {state:next,result:{schema:'ikant-edu-turn/1',identity:'iKant',mode:'EDU',first_message_is_turn:true,turn:next.turns,request_id:requestId,answer:response,
+  const result={schema:'ikant-edu-turn/1',identity:'iKant',mode:'EDU',first_message_is_turn:true,turn:next.turns,request_id:requestId,answer:response,
     method:provider_used?'INJECTED_PROVIDER':directBoundaryAnswer?'LOCAL_CONSTITUTION_BOUND_ANSWER':'LOCAL_BOUNDED_FALLBACK',provider_executed:provider_used,provider_memory_shared:provider_used&&shareMemoryWithProvider===true,
     evidence:claims,feedback_binding:feedbackBinding,psyche:{style:relationalStyle(psyche),valence:psyche.valence,arousal:psyche.arousal},intent:{kind:intent.kind,language:intent.language,subject_scope:intent.subject_scope,subject_method:intent.subject_method,interpretation:intent.interpretation,authoritative:false},
     plan,integration:plan.integration,faculties:plan.integration.faculties,central_coherence:centralCoherence,
@@ -911,7 +936,9 @@ export async function cognitiveTurn({text,state=null,principal='local',session='
     memory:{retrieved:attention.length,persisted_by_core:false,opt_in_requested:remember===true},
     epistemic_limits:['No external source verified by this operation','No native actor or world outcome attested','No hidden reasoning exposed'],
     counterfactual:plan.counterfactual,calibration:{...next.calibration},receipt,permissions:{material_action:false,external_execution:false},
-    native_chat_actor:'NOT_ATTESTED',external_benefit:'NOT_MEASURED',privacy:{raw_user_traits_persisted:false}}};
+    native_chat_actor:'NOT_ATTESTED',external_benefit:'NOT_MEASURED',privacy:{raw_user_traits_persisted:false}};
+  receipt.public_projection_sha256=sha(stable(publicReceiptProjection(result)));
+  return {state:next,result};
 }
 // A local, independently callable integrity oracle. SHA-256 binds bytes; it is not a signature, source truth or delivery proof.
 export function verifyLocalTurnReceipt({state,result,text,media=null,principal='local',session='default'}) {
@@ -919,6 +946,27 @@ export function verifyLocalTurnReceipt({state,result,text,media=null,principal='
   const r=result?.receipt;
   if (!validateCognitiveIntegration(result?.integration) || !validateCentralCoherence(result?.central_coherence))return false;
   if (!r || r.schema!=='ikant-edu-local-turn-receipt/1' || r.evidence_class!=='LOCAL_SOFTWARE_SELF_RECEIPT') return false;
+  if (Object.keys(r).sort().join('|')!==LOCAL_RECEIPT_FIELDS || !publicKeysPermitted(result))return false;
+  if (!/^[a-f0-9]{64}$/.test(r.public_projection_sha256??'') ||
+      r.public_projection_sha256!==sha(stable(publicReceiptProjection(result))))return false;
+  // A self-hash is not a trusted signature; fail closed on impossible
+  // consent, platform actor, material action or external benefit claims.
+  if (result.permissions?.material_action!==false ||
+      result.permissions?.external_execution!==false ||
+      result.native_chat_actor!=='NOT_ATTESTED' ||
+      result.external_benefit!=='NOT_MEASURED' ||
+      result.evidence?.verified_external!==0 ||
+      result.privacy?.raw_user_traits_persisted!==false ||
+      result.intent?.authoritative!==false ||
+      result.world?.body!=='NO_BODY' ||
+      result.world?.phenomenology!=='UNKNOWN' ||
+      result.memory?.persisted_by_core!==false ||
+      !Array.isArray(result.epistemic_limits) ||
+      stable(result.epistemic_limits)!==stable([
+        'No external source verified by this operation',
+        'No native actor or world outcome attested',
+        'No hidden reasoning exposed'
+      ]))return false;
   return r.scope===state.scope && r.seq===state.seq && r.turn===state.turns && r.turn===result.turn &&
     r.request_id===result.request_id && r.request_sha256===sha(ensureText(text)) && r.media_sha256===(media?perceiveMedia(media).sha256:null) &&
     r.answer_sha256===sha(result.answer) && r.state_sha256===sha(stable(state)) &&

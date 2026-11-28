@@ -1,0 +1,159 @@
+{
+  "schema": "ikant-k1-engineering-reticulum/1",
+  "target": "Luke883i/iKant-EDU",
+  "authority": "SUBORDINATE_TO_CANONICAL_K1_AND",
+  "baseline": {
+    "head": "95a49324e2b10304fccab6e02c7c79f587701748",
+    "tree": "cc3cba91f5bf8e907591f32969cdbf831e9f5418",
+    "prior_pr": 29
+  },
+  "abstract_dod": "Each core-owned public assertion is bound to a self-issued local receipt, with known post-core adapter extensions disclosed as not core-attested; plus a reproducible archive and cryptographically verifiable signed build provenance with independent human decision. No child gate may be omitted.",
+  "engineering_dod": "One existing core owner and verifier, strict public receipt schema/claims, no external authorization minted; reproducible clean-head release archive, exact source file digests, checked CycloneDX lockfile inventory, valid separately signed CI subject, independent cryptographic verifier with tampered-subject denials, preserved M1/M2/native oracles and rollback.",
+  "root": [
+    "K1a",
+    "K1b"
+  ],
+  "gates": {
+    "K1a": [
+      "A_PUBLIC",
+      "A_SCOPE",
+      "A_CONSUMERS",
+      "A_NEGATIVE"
+    ],
+    "K1b": [
+      "B_SOURCE",
+      "B_REPRO",
+      "B_SBOM",
+      "B_INTEGRITY",
+      "B_SIGNATURE",
+      "B_INDEPENDENT",
+      "B_NEGATIVE",
+      "K1_DOCS"
+    ]
+  },
+  "leaves": [
+    {
+      "id": "A_PUBLIC",
+      "layer": "TARGET_RUNTIME",
+      "owner": "src/core.mjs",
+      "positive": "All core-owned public fields are required, covered by unchanged local receipt and strict key schema; adapter-added persistence/OneShell fields are explicitly not attested by the core.",
+      "negative": "Alter any core-owned field, remove core field or add an unrecognized public claim; reject. Adapter-owned extension cannot be promoted to core evidence.",
+      "test": "K1a R01",
+      "status": "NOT_ATTESTED"
+    },
+    {
+      "id": "A_SCOPE",
+      "layer": "TARGET_RUNTIME",
+      "owner": "src/core.mjs",
+      "positive": "Local self-receipt never claims actor/consent/external truth or independent signature In particular, evidence.verified_external MUST remain 0 on a local-only core receipt.",
+      "negative": "Rehash public fields plus forged actor, material permission, benefit or privacy still rejected A locally rehashed false external source verification count is refused.",
+      "test": "K1a R01",
+      "status": "NOT_ATTESTED"
+    },
+    {
+      "id": "A_CONSUMERS",
+      "layer": "TARGET_RUNTIME",
+      "owner": "Existing StateVault/SessionChat/MCP OneShell callers",
+      "positive": "Native and both adapters accept exact legitimate result without changing sole writer",
+      "negative": "No second writer/Gold, no legacy replay or consumer bypass",
+      "test": "npm test and M1/M2/handoff",
+      "status": "NOT_ATTESTED"
+    },
+    {
+      "id": "A_NEGATIVE",
+      "layer": "TARGET_RUNTIME",
+      "owner": "scripts/k1-receipt-mutants.mjs",
+      "positive": "Green owned preimage followed by physically changed core line rejected by R01",
+      "negative": "A physical bypass survivor, invalid anchor, malformed lesion or broken preimage blocks acceptance",
+      "test": "source mutants",
+      "status": "NOT_ATTESTED"
+    },
+    {
+      "id": "B_SOURCE",
+      "layer": "SOURCE",
+      "owner": "scripts/k1-build.mjs",
+      "positive": "Derive the complete tracked runtime source set from the pinned HEAD Git tree (not the mutable index); builder includes every selected regular file and matches each byte against HEAD:path.",
+      "negative": "A staged deletion, missing HEAD-owned source, symlink/special file, dirty byte, wrong HEAD/tree or untracked payload cannot silently shrink or alter the source contract.",
+      "test": "K1b build source",
+      "status": "NOT_ATTESTED"
+    },
+    {
+      "id": "B_REPRO",
+      "layer": "TARGET_RUNTIME",
+      "owner": "scripts/k1-build.mjs",
+      "positive": "Two isolated same-HEAD builds yield byte-identical archive and manifest",
+      "negative": "Divergent tree/clock/path or extra source mutates digest and blocks",
+      "test": "K1b determinism",
+      "status": "NOT_ATTESTED"
+    },
+    {
+      "id": "B_SBOM",
+      "layer": "TARGET_RUNTIME",
+      "owner": "scripts/k1-build.mjs",
+      "positive": "CycloneDX 1.6 valid root component and exact npm lock inventory including zero external entries if no dependencies",
+      "negative": "Omit package, forge components or drift lock causes rejection",
+      "test": "K1b SBOM",
+      "status": "NOT_ATTESTED"
+    },
+    {
+      "id": "B_INTEGRITY",
+      "layer": "TARGET_RUNTIME",
+      "owner": "scripts/k1-verify-build.mjs",
+      "positive": "Independent verifier enumerates every HEAD-owned runtime path via git ls-tree, requires exact ordered set equality with manifest paths and archive entries, then checks archive, sidecars, SBOM, digest, HEAD, TREE and each Git blob.",
+      "negative": "Omit src/faculties.mjs from tar and manifest and recompute every unsigned hash: K1_VERIFY_SOURCE_INVENTORY_MISMATCH. Also reject file tamper, extra entry, wrong commit, sidecar or SBOM.",
+      "test": "K1b independent check",
+      "status": "NOT_ATTESTED"
+    },
+    {
+      "id": "B_SIGNATURE",
+      "layer": "TARGET_RUNTIME",
+      "owner": ".github/workflows/k1-provenance.yml",
+      "positive": "GitHub OIDC-backed Sigstore signed attestation subject equals artifact SHA on authenticated push",
+      "negative": "Unsigned JSON/digest or local self-signature cannot substitute for trusted attestation",
+      "test": "actions/attest@v4",
+      "status": "NOT_ATTESTED"
+    },
+    {
+      "id": "B_INDEPENDENT",
+      "layer": "EXTERNAL",
+      "owner": "GitHub CLI attestation verifier and independent human release reviewer",
+      "positive": "gh attestation verify checks repository identity and signed subject on exact commit; reviewer approves provenance scope",
+      "negative": "Wrong subject, wrong repository and missing Sigstore bundle reject, and CI does not forge human approval",
+      "test": "gh attestation verify + protected external approval",
+      "status": "BLOCKED_EXTERNAL"
+    },
+    {
+      "id": "B_NEGATIVE",
+      "layer": "TARGET_RUNTIME",
+      "owner": "scripts/k1-build-mutants.mjs",
+      "positive": "Adversarial omission fixture proves old verifier admits a coherent-but-incomplete archive; new negative test and physical source_inventory_guard_off verifier lesion must both kill this bypass, alongside existing tamper mutants.",
+      "negative": "A missing red preimage, physical source mutant survivor, invalid anchor, unintended syntax failure or synthetic mask-only proof blocks acceptance.",
+      "test": "physical build mutants",
+      "status": "NOT_ATTESTED"
+    },
+    {
+      "id": "K1_DOCS",
+      "layer": "SOURCE",
+      "owner": "contracts/canonical-roadmap.json + docs/K1_ASSURANCE.md",
+      "positive": "One canonical K1 status and ledger; no new roadmap; exact version/claim ceiling",
+      "negative": "A signed artifact, SDK or successful test alone cannot promote OAuth/Render/ChatGPT or externally measured benefit",
+      "test": "node scripts/k1-contract-check.mjs",
+      "status": "NOT_ATTESTED"
+    }
+  ],
+  "acceptance": {
+    "engineering": "NOT_RUN",
+    "global": "BLOCKED_EXTERNAL_PENDING_SIGNED_RECEIPT_AND_HUMAN_REVIEW",
+    "first_open": "A_PUBLIC",
+    "allowed_final_status": "PASS_SCOPED_AFTER_TARGET_AND_SIGNED_PROVENANCE",
+    "human_merge": "EXTERNAL_ONLY",
+    "deployment": "NOT_AUTHORIZED"
+  },
+  "rollback": [
+    "Revert core receipt change to previous Git tree, preserving persistent StateVault schema",
+    "Discard build artifacts and attestations from release decisions; keep signed historical artifacts for audit",
+    "No production deployment, OAuth issuer, new durable writer, new Gold or secret ever created by this scope"
+  ],
+  "note": "One machine-readable AND reticulum subordinate to the existing K1 canonical stage; unchanged K1 OPEN until the signed CI proof is verified and a separate independent reviewer accepts. A self receipt hash is never a human signature.",
+  "status": "NOT_ATTESTED_UNTIL_RUNNER_AND_EXTERNAL_CHECK"
+}

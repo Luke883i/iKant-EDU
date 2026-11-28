@@ -8,6 +8,7 @@ jobs:
       first_failure: ${{ steps.native_diag.outputs.first_failure }}
       first_detail: ${{ steps.native_diag.outputs.first_detail }}
       first_readme_mutant: ${{ steps.readme_mutant_diag.outputs.first_mutant }}
+      first_falsify_issue: ${{ steps.falsify_diag.outputs.first_falsify_issue }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -100,6 +101,22 @@ jobs:
       - name: V6 physical mutator syntax guard
         run: node --check test/falsify.mjs
       - run: npm run falsify
+      - name: Physical mutant failure diagnostics (non-voting)
+        id: falsify_diag
+        if: failure()
+        shell: bash
+        run: |
+          node test/falsify.mjs > "$RUNNER_TEMP/ikant-falsify.log" 2>&1 || true
+          if test -f "$RUNNER_TEMP/ikant-falsify.log"; then
+            issue="$(node --input-type=commonjs -e '
+              const fs=require("fs"),s=fs.readFileSync(process.argv[1],"utf8");
+              const at=s.lastIndexOf("ikant-local-physical-mutation/1");
+              const p=at<0?-1:s.lastIndexOf("{",at);
+              try{const j=JSON.parse(s.slice(p));const a=j.mutants.find(x=>x.outcome!=="KILLED");console.log(a?a.id+":"+a.outcome:"UNKNOWN_PHYSICAL_FAILURE");}
+              catch{console.log("UNREADABLE_PHYSICAL_FALSIFY_REPORT");}
+            ' "$RUNNER_TEMP/ikant-falsify.log" | tr -cd '[:print:]' | cut -c 1-145)"
+            printf 'first_falsify_issue=%s\n' "$issue" >> "$GITHUB_OUTPUT"
+          fi
       - name: V3 cognitive backlog source-physical falsifiers
         run: python3 scripts/cognitive-backlog-mutants.py
       - name: V4 diary post-turn authorization and delivery physical falsifiers
@@ -132,6 +149,12 @@ jobs:
         run: node scripts/audit4-absorption-check.mjs --check
       - name: AUDIT4 physical counterexamples to lossless absorption
         run: node scripts/audit4-absorption-mutants.mjs
+      - name: K1 global backward-AND contract
+        run: node scripts/k1-contract-check.mjs
+      - name: K1a physical core receipt falsifiers
+        run: node scripts/k1-receipt-mutants.mjs
+      - name: K1b physical release verifier falsifiers
+        run: node scripts/k1-build-mutants.mjs
       - name: Operator governance independent physical falsifiers
         run: node scripts/governance-mutants.mjs
       - name: Sovereignty four-gate physical falsifiers
@@ -198,3 +221,12 @@ jobs:
             printf 'first_sdk_error=%s\n' "${detail:-SDK_PROTOCOL_ORACLE_FAILED}" >> "$GITHUB_OUTPUT"
             exit 1
           fi
+
+  falsify-failure-witness:
+    needs: test
+    if: ${{ always() && needs.test.outputs.first_falsify_issue != '' }}
+    name: "Physical falsifier first issue: ${{ needs.test.outputs.first_falsify_issue }}"
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          echo "Diagnostic only, full physical suite remains failed."

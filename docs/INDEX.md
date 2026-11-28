@@ -8,6 +8,8 @@ This index separates **how to use**, **how to operate**, **how it works**, and *
 
 - [Assorbimento semantico AUDIT4, 42 DoD / 39 finding, sette riallocazioni](AUDIT4_ABSORPTION.md) — inventario storico e gap subordinati al [contratto canonico](../contracts/canonical-roadmap.json).
 
+- [K1 public receipt / deterministic archive / cryptographically verified build provenance](K1_ASSURANCE.md) — subordinate [12-leaf K1 contract](../contracts/k1-global-dod.json); no release authority.
+
 ## Tutorials — first successful local turn
 
 - [Bootstrap and one verified offline handoff](../project/INSTALL_SESSION_CHAT.md)

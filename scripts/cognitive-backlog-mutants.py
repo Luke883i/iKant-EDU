@@ -1,5 +1,5 @@
 from pathlib import Path
-import tempfile,subprocess,shutil,json,time
+import tempfile,subprocess,shutil,json,time,re
 root=Path(__file__).resolve().parents[1]
 mutations=[
  ('remove_answer_hash_gate','src/cognitive-backlog.mjs','r.answer_sha256!==sha(answer)||','false||'),
@@ -8,7 +8,7 @@ mutations=[
  ('remove_native_claim_gate','src/cognitive-backlog.mjs',"x.native_chat_delivery!=='NOT_ATTESTED'||",'false||'),
  ('remove_external_truth_gate','src/cognitive-backlog.mjs',"r.external_truth!=='NOT_ATTESTED'||",'false||'),
  ('remove_privacy_redaction','src/cognitive-backlog.mjs','if(!includeAnswers)delete result.answer;',"if(false)delete result.answer;"),
- ('change_source_blob_pin','src/cognitive-backlog.mjs','7f83d4a1f0ab97af506e012d2a820b006ad485de','0'*40),
+ ('change_source_blob_pin','src/cognitive-backlog.mjs',None,'0'*40),
  ('remove_sixth_function','assets/cognitive-backlog-template.html','"name":"Dare una risposta"', '"name":"Dare una replica"'),
  ('remove_no_run_browser_gate','assets/cognitive-backlog-template.html',"render(MODEL.turns.length-1);", "render(1);"),
  ('tamper_host_owner','project/COGNITIVE_BACKLOG_PRESENTATION.md','No seventh OneShell region','Seventh OneShell slot'),
@@ -20,12 +20,23 @@ for key,rel,needle,replacement in mutations:
  with tempfile.TemporaryDirectory(prefix='cb-v3-mutant-') as tmp:
   dst=Path(tmp)/'repo';shutil.copytree(root,dst,ignore=shutil.ignore_patterns('.git','dist','node_modules'))
   file=dst/rel;s=file.read_text()
-  if needle not in s:raise ValueError('Mutant anchor missing '+key)
+  # First prove the original owned target test is green against physical source.
+  pre=subprocess.run(['node','--test','test/cognitive-backlog-v3.test.mjs'],
+                     cwd=dst,capture_output=True,text=True,timeout=25)
+  if pre.returncode!=0:
+   results.append({'id':key,'status':'INVALID_BASELINE_ORACLE','exit':pre.returncode})
+   continue
+  if key=='change_source_blob_pin':
+   pins=re.findall(r"'src/core\.mjs':'([0-9a-f]{40})'",s)
+   if len(pins)!=1:raise ValueError('Owner core pin absent or ambiguous')
+   needle=pins[0]
+  if not needle or s.count(needle)!=1:raise ValueError('Mutant anchor absent or ambiguous '+key)
   file.write_text(s.replace(needle,replacement,1))
-  p=subprocess.run(['node','--test','test/cognitive-backlog-v3.test.mjs'],cwd=dst,capture_output=True,text=True,timeout=25)
+  p=subprocess.run(['node','--test','test/cognitive-backlog-v3.test.mjs'],
+                   cwd=dst,capture_output=True,text=True,timeout=25)
   results.append({'id':key,'status':'KILLED' if p.returncode!=0 else 'SURVIVED','exit':p.returncode})
 report={'schema':'ikant-cognitive-backlog-v3-physical-mutants/1','count':len(results),'killed':sum(x['status']=='KILLED' for x in results),'survivors':[x['id'] for x in results if x['status']=='SURVIVED'],'results':results}
 # Do not write mutable evidence to the repository or upload user data to CI.
 # The JSON result is printed to stdout and can be captured by an authorized runner.
 print(json.dumps(report,sort_keys=True))
-if report['survivors']:raise SystemExit('COGNITIVE_BACKLOG_MUTANT_SURVIVED')
+if report['killed']!=report['count']:raise SystemExit('COGNITIVE_BACKLOG_PHYSICAL_FALSIFICATION_NOT_ALL_KILLED')
