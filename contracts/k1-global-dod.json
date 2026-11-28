@@ -154,5 +154,6 @@
     "Discard build artifacts and attestations from release decisions; keep signed historical artifacts for audit",
     "No production deployment, OAuth issuer, new durable writer, new Gold or secret ever created by this scope"
   ],
-  "note": "One machine-readable AND reticulum subordinate to the existing K1 canonical stage; unchanged K1 OPEN until the signed CI proof is verified and a separate independent reviewer accepts. A self receipt hash is never a human signature."
+  "note": "One machine-readable AND reticulum subordinate to the existing K1 canonical stage; unchanged K1 OPEN until the signed CI proof is verified and a separate independent reviewer accepts. A self receipt hash is never a human signature.",
+  "status": "NOT_ATTESTED_UNTIL_RUNNER_AND_EXTERNAL_CHECK"
 }
