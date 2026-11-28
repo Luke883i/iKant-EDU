@@ -165,3 +165,13 @@ test('K23 16: repeated forecast for same claim cannot supersede an active pendin
  assert.throws(()=>core.deriveCognitiveDelta(second,{forecastId:'f2'},P,S),/DELTA_ACTIVE_CLAIM_EXISTS/);
  assert.equal(second.cognitiveDeltas[0].status,'APPLIED');
 });
+
+test('K23 17: withdrawing only the reported outcome source reverts its active delta',()=>{
+ const s=ready(),d=proposal(s),applied=apply(s,d);
+ const revoked=core.retractSourceFamily(applied.state,{sourceFingerprint:fingerprint(otext)},P,S);
+ assert.equal(revoked.state.claims.weather.supports.length,1);
+ assert.equal(revoked.affectedClaims.length,0);
+ assert.equal(revoked.state.cognitiveDeltas[0].status,'REVERTED');
+ assert.equal(revoked.state.cognitiveDeltas[0].revertedSeq,applied.state.seq+1);
+ assert.throws(()=>proposal(revoked.state),/DELTA_FORECAST_ALREADY_USED|DELTA_BASIS_WITHDRAWN/);
+});
