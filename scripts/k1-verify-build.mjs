@@ -61,7 +61,7 @@ export function verifyRelease({directory=opt('out','dist'),expectedHead=opt('exp
  // Resolve source inventory independently of both the manifest and the mutable Git index.
  const sourcePaths=execFileSync('git',['ls-tree','-r','--name-only','-z',expectedHead,'--',
   'src','assets','project','ontology.json','package.json','package-lock.json'],
-  {cwd:root,maxBuffer:25_000_000}).toString('utf8').split('\\0').filter(Boolean).sort();
+  {cwd:root,maxBuffer:25_000_000}).toString('utf8').split('\0').filter(Boolean).sort();
  if(sourcePaths.length!==files.length||sourcePaths.some((path,index)=>path!==files[index].path))err('SOURCE_INVENTORY_MISMATCH');
  const allowed=new Set([...files.map(f=>f.path),'release/sbom.cdx.json','release/manifest.json']);
  if(entries.size!==allowed.size||[...entries.keys()].some(x=>!allowed.has(x)))err('ARCHIVE_SURFACE');
