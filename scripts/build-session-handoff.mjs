@@ -14,6 +14,11 @@ const ROOT=resolve(fileURLToPath(new URL('..',import.meta.url)));
 export const REPOSITORY='Luke883i/iKant-EDU';
 export const VERIFIER_PATH='scripts/verify-session-handoff.py';
 export const BRAND_PATH=ONESHELL_BRAND.logo_path;
+// Installation materials are verified as data, never executed as runtime owners.
+export const SETUP_FILES=Object.freeze([
+ 'project/PROMPT.md','project/ONESHELL_PRESENTATION.md',
+ 'project/COGNITIVE_BACKLOG_PRESENTATION.md','project/INSTALL_SESSION_CHAT.md'
+]);
 const REG_SHA=/^[a-f0-9]{40}$/;
 const MAX_FILE=262144;
 const pathOK=p=>typeof p==='string'&&/^[A-Za-z0-9_./-]+$/.test(p)&&
@@ -184,7 +189,7 @@ export function buildFromGit({directory=ROOT}={}){
   return bytes;
  };
  const files=verifyGraph(read);
- const dirty=git(cwd,['status','--porcelain','--untracked-files=no','--',...files,VERIFIER_PATH,BRAND_PATH]).toString('utf8').trim();
+ const dirty=git(cwd,['status','--porcelain','--untracked-files=no','--',...files,...SETUP_FILES,VERIFIER_PATH,BRAND_PATH]).toString('utf8').trim();
  if(dirty)die('SOURCE_TRACKED_DIRTY');
  const blobs=files.map(path=>{
   const bytes=read(path);
@@ -203,9 +208,11 @@ export function buildFromGit({directory=ROOT}={}){
  };
  const verifierBytes=read(VERIFIER_PATH);
  const handoff_verifier={path:VERIFIER_PATH,sha:blobSha(verifierBytes),sha256:hash('sha256',verifierBytes)};
+ const setup=SETUP_FILES.map(path=>({path,sha:blobSha(read(path)),sha256:hash('sha256',read(path))}));
  const lock={schema:'ikant-session-source-lock/1',repository:REPOSITORY,head,tree,
-   blobs,handoff_verifier,handoff_brand,git_origin:'LOCAL_GIT_OBJECT_READBACK_NOT_SIGNATURE'};
+   blobs,handoff_setup:setup,handoff_verifier,handoff_brand,git_origin:'LOCAL_GIT_OBJECT_READBACK_NOT_SIGNATURE'};
  const payload=new Map(files.map(path=>[path,read(path)]));
+ for(const path of SETUP_FILES)payload.set(path,read(path));
  payload.set(VERIFIER_PATH,verifierBytes);
  payload.set(BRAND_PATH,brandBytes);
  payload.set('source-lock.json',Buffer.from(JSON.stringify(lock,null,2)+'\n','utf8'));
@@ -214,9 +221,9 @@ export function buildFromGit({directory=ROOT}={}){
 export function stagePayload(payload,out){
  const dest=resolve(out);
  if(existsSync(dest))die('STAGING_DESTINATION_ALREADY_EXISTS');
- if(!(payload instanceof Map)||payload.size!==SOURCE_FILES.length+3)die('STAGING_PAYLOAD_INVALID');
+ if(!(payload instanceof Map)||payload.size!==SOURCE_FILES.length+SETUP_FILES.length+3)die('STAGING_PAYLOAD_INVALID');
  for(const [path,bytes] of payload){
-  if(!pathOK(path)||(!SOURCE_FILES.includes(path)&&path!=='source-lock.json'&&path!==VERIFIER_PATH&&path!==BRAND_PATH)||
+  if(!pathOK(path)||(!SOURCE_FILES.includes(path)&&!SETUP_FILES.includes(path)&&path!=='source-lock.json'&&path!==VERIFIER_PATH&&path!==BRAND_PATH)||
      !Buffer.isBuffer(bytes)||bytes.length>MAX_FILE)die('STAGING_PATH_OR_BYTES_INVALID');
  }
  for(const [path,bytes] of payload){

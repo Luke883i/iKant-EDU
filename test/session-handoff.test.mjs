@@ -6,7 +6,7 @@ import {join,dirname,resolve} from 'node:path';
 import {createHash} from 'node:crypto';
 import {tmpdir} from 'node:os';
 import {SOURCE_FILES} from '../src/session-bootstrap.mjs';
-import {buildFromGit,stagePayload,dependencyClosure,scanRefs,verifiedArtifactLink,BRAND_PATH} from '../scripts/build-session-handoff.mjs';
+import {buildFromGit,stagePayload,dependencyClosure,scanRefs,verifiedArtifactLink,BRAND_PATH,SETUP_FILES} from '../scripts/build-session-handoff.mjs';
 
 const ROOT=resolve(new URL('../',import.meta.url).pathname);
 const git=(cwd,...args)=>execFileSync('git',args,{cwd,encoding:'utf8',timeout:10000}).trim();
@@ -14,7 +14,7 @@ function fixture(){
  const dir=mkdtempSync(join(tmpdir(),'ikant-handoff-graph-'));
  git(dir,'init','-q');git(dir,'config','user.email','fixture@example.invalid');
  git(dir,'config','user.name','Handoff Fixture');
- for(const file of [...SOURCE_FILES,'scripts/verify-session-handoff.py',BRAND_PATH]){
+ for(const file of [...SOURCE_FILES,...SETUP_FILES,'scripts/verify-session-handoff.py',BRAND_PATH]){
   mkdirSync(dirname(join(dir,file)),{recursive:true});
   cpSync(join(ROOT,file),join(dir,file));
  }
@@ -47,7 +47,7 @@ test('HANDOFF graph: actual transitive runtime closure and ontology asset, no MC
  assert.ok(scanRefs("export {thing} from './dependency.mjs';\nimport('./future.mjs');",'src/core.mjs')
    .includes('src/dependency.mjs'));
 });
-test('HANDOFF stage: deterministic Git object payload, 10 runtime files + logo, verifier and one lock',()=>{
+test('HANDOFF stage: deterministic Git payload includes runtime and verified Project setup',()=>{
  const a=buildFromGit({directory:ROOT}),b=buildFromGit({directory:ROOT});
  assert.equal(a.head,git(ROOT,'rev-parse','HEAD'));
  assert.equal(a.tree,git(ROOT,'rev-parse','HEAD^{tree}'));
@@ -56,8 +56,8 @@ test('HANDOFF stage: deterministic Git object payload, 10 runtime files + logo, 
  for(const [path,bytes] of a.payload)assert.deepEqual(bytes,b.payload.get(path));
  const dir=mkdtempSync(join(tmpdir(),'ikant-handoff-stage-'));
  try{
-  const out=join(dir,'runtime');assert.equal(stagePayload(a.payload,out).files,SOURCE_FILES.length+3);
-  assert.deepEqual(readdirSync(out).sort(),['assets','ontology.json','package.json','scripts','source-lock.json','src']);
+  const out=join(dir,'runtime');assert.equal(stagePayload(a.payload,out).files,SOURCE_FILES.length+SETUP_FILES.length+3);
+  assert.deepEqual(readdirSync(out).sort(),['assets','ontology.json','package.json','project','scripts','source-lock.json','src']);
   for(const [path,bytes] of a.payload)assert.deepEqual(readFileSync(join(out,path)),bytes);
   assert.throws(()=>stagePayload(a.payload,out),/ALREADY_EXISTS/);
  }finally{rmSync(dir,{recursive:true,force:true})}
@@ -110,7 +110,7 @@ test('HANDOFF one-layer offline ZIP: bounded verify -> original source-lock Node
  try{
   stagePayload(a.payload,stage);zipStage(stage,zip);
   const verified=JSON.parse(verifyZip(zip,a.head,dest));
-  assert.equal(verified.files,SOURCE_FILES.length+3);
+  assert.equal(verified.files,SOURCE_FILES.length+SETUP_FILES.length+3);
   assert.equal(verified.origin,'ARCHIVE_DIGEST_CHECKED_SUPPLIER_NOT_ATTESTED');
   assert.equal(verified.archive_sha256,sha256(readFileSync(zip)));
   const child=spawn(process.execPath,['src/session-bootstrap.mjs','--run',a.head,join(dest,'source-lock.json')],
@@ -167,7 +167,7 @@ test('HANDOFF provenance: verified GitHub digest anchor blocks a self-consistent
   stagePayload(a.payload,stage);
   const original=join(dir,'original.zip');zipStage(stage,original);
   const approvedDigest=sha256(readFileSync(original));
-  assert.equal(JSON.parse(verifyZip(original,a.head,join(dir,'original-ok'),approvedDigest)).files,SOURCE_FILES.length+3);
+  assert.equal(JSON.parse(verifyZip(original,a.head,join(dir,'original-ok'),approvedDigest)).files,SOURCE_FILES.length+SETUP_FILES.length+3);
   const tamperedStage=join(dir,'altered');
   cpSync(stage,tamperedStage,{recursive:true});
   const target=join(tamperedStage,'ontology.json');
@@ -258,7 +258,7 @@ test('H4.2 self-contained one ZIP includes a pinned verifier with no second down
  assert.equal(v.path,'scripts/verify-session-handoff.py');
  assert.deepEqual(a.payload.get(v.path),readFileSync(join(ROOT,v.path)));
  assert.equal(v.sha256,sha256(a.payload.get(v.path)));
- assert.equal(a.payload.size,SOURCE_FILES.length+3);
+ assert.equal(a.payload.size,SOURCE_FILES.length+SETUP_FILES.length+3);
  assert.equal(a.lock.blobs.length,SOURCE_FILES.length);
 });
 test('H4.2 negative: helper tampering is detected by independent archive digest',()=>{
@@ -293,7 +293,7 @@ test('H4.2 canonical trusted Stage0 executes pinned helper only AFTER independen
   assert.throws(()=>run('f'.repeat(64),join(dir,'rejected')),/ZIP_DIGEST_MISMATCH_BEFORE_CODE/);
   assert.equal(existsSync(join(dir,'rejected')),false);
   const output=JSON.parse(run(digest,join(dir,'verified')));
-  assert.equal(output.files,SOURCE_FILES.length+3);
+  assert.equal(output.files,SOURCE_FILES.length+SETUP_FILES.length+3);
   assert.equal(output.archive_sha256,digest);
   assert.equal(existsSync(join(dir,'verified','src','session-chat.mjs')),true);
   assert.equal(existsSync(join(dir,'verified','scripts','verify-session-handoff.py')),true);
@@ -309,7 +309,7 @@ test('BRAND handoff positive: same one ZIP carries Git-pinned image, verifier an
  assert.equal(brand.title,'iKant OneShell');
  assert.equal(brand.sha256,sha256(buf));
  assert.deepEqual(buf,readFileSync(join(ROOT,BRAND_PATH)));
- assert.equal(a.payload.size,SOURCE_FILES.length+3);
+ assert.equal(a.payload.size,SOURCE_FILES.length+SETUP_FILES.length+3);
  assert.equal(buf.readUInt32BE(16),192);
  assert.equal(buf.readUInt32BE(20),190);
 });
@@ -358,5 +358,24 @@ test('BRAND handoff negative: missing logo inside a recomputed-hash ZIP is rejec
   assert.throws(()=>verifyZip(zip,a.head,join(dir,'reject'),sha256(readFileSync(zip))),
     /BRAND_ASSET_MISMATCH/);
   assert.equal(existsSync(join(dir,'reject')),false);
+ }finally{rmSync(dir,{recursive:true,force:true})}
+});
+
+test('K2H SETUP: the same authenticated ZIP carries three Project owners and its manual installation guide',()=>{
+ const a=buildFromGit({directory:ROOT});
+ assert.deepEqual(a.lock.handoff_setup.map(x=>x.path),SETUP_FILES);
+ for(const path of SETUP_FILES){
+  assert.ok(a.payload.has(path));
+  assert.deepEqual(a.payload.get(path),readFileSync(join(ROOT,path)));
+ }
+ const dir=mkdtempSync(join(tmpdir(),'ikant-handoff-project-'));
+ try{
+  const stage=join(dir,'stage'),zip=join(dir,'bundle.zip');
+  stagePayload(a.payload,stage);zipStage(stage,zip);
+  const bad=join(dir,'bad');cpSync(stage,bad,{recursive:true});
+  writeFileSync(join(bad,'project/PROMPT.md'),'unreviewed prompt');
+  const repacked=join(dir,'repacked.zip');zipStage(bad,repacked);
+  assert.throws(()=>verifyZip(repacked,a.head,join(dir,'reject'),sha256(readFileSync(repacked))),/SETUP_SOURCE_MISMATCH/);
+  assert.equal(JSON.parse(verifyZip(zip,a.head,join(dir,'verified'))).files,SOURCE_FILES.length+SETUP_FILES.length+3);
  }finally{rmSync(dir,{recursive:true,force:true})}
 });
