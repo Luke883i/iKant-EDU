@@ -208,7 +208,7 @@ test('GOV S10: repeated request identifier cannot create a second local turn',as
 test('GOV R1: reticular AND gates close only in source/native scope, external remains blocked',()=>{
  const d=JSON.parse(readFileSync(new URL('../contracts/governance-reticular-dod.json',import.meta.url),'utf8'));
  assert.equal(d.schema,'ikant-edu-customer-governance-reticulum/1');
- assert.equal(d.claim_scope,'OPT_IN_LOCAL_GOVERNED_AND_WITNESSED_SUBPATHS_ONLY_NOT_ALL_TRANSPORTS');
+ assert.equal(d.claim_scope,'OPT_IN_DURABLE_FENCED_WITNESSED_SCOPE_ONLY_NOT_RAW_SQL_OR_ALL_TRANSPORTS');
  assert.match(d.overall_acceptance,/EXTERNAL_NOT_ATTESTED/);
  assert.deepEqual(d.gates[d.and_root],
   ['AUTHORITY','ENFORCEMENT','STATE','CONTESTABILITY','REVIEWER','EXTERNAL']);
