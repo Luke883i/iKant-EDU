@@ -116,3 +116,11 @@ test('K21 11 contradictory family removal: selective withdrawal clears contest b
  assert.equal(z.state.claims.claimA.contradictions.length,0);
  assert.deepEqual(z.state.claims.claimA.supports.map(x=>x.sourceId),['only_support']);
 });
+
+test('K21 12 revoked alias cannot be rebound to a different source family',()=>{
+ let s=add(norm(),'historical_alias',f1);
+ const r=core.retractSourceFamily(s,{sourceFingerprint:f1},'student','lesson');
+ assert.ok(r.state.revokedSourceFingerprints.includes(f1));
+ assert.throws(()=>add(r.state,'historical_alias',f2),/SOURCE_ALIAS_REVOKED/);
+ assert.equal(r.state.claims.claimA,undefined);
+});
