@@ -6,6 +6,8 @@ This index separates **how to use**, **how to operate**, **how it works**, and *
 
 - [Roadmap unica generata, sei checkpoint](ROADMAP.md) — [fonte normativa](../contracts/canonical-roadmap.json); R10/M1/M2 sono dossier storici, non roadmap attive concorrenti.
 
+- [Assorbimento semantico AUDIT4, 42 DoD / 39 finding, sette riallocazioni](AUDIT4_ABSORPTION.md) — inventario storico e gap subordinati al [contratto canonico](../contracts/canonical-roadmap.json).
+
 ## Tutorials — first successful local turn
 
 - [Bootstrap and one verified offline handoff](../project/INSTALL_SESSION_CHAT.md)

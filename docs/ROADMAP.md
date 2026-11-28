@@ -9,11 +9,11 @@
 | Checkpoint | Stato sulla baseline | Owner | Uscita positiva necessaria |
 | --- | --- | --- | --- |
 | **K0 · Fondamenta locali verificate** | PASS_SCOPED | GitHub source owner + target-native CI | PR22–28 merged; exact main HEAD/tree and target-owned native+SDK+mutation/handoff checks green for local bounded scope. |
-| **K1 · Build riproducibile e provenienza attestata** | OPEN | Build/release engineer + independent verifier | Produce exact artifact digest, CycloneDX SBOM, lockfile/runtime inventory and signed provenance bound to verified commit; independent verifier matches attestation subject/materials. |
-| **K2 · Autorizzazione reale per individuo** | BLOCKED_EXTERNAL | Identity/security owner + customer authorization-server administrator | Authorized issuer publishes/serves protected-resource metadata, valid OAuth access tokens bind subject/resource/scope; revocation and consent are independently witnessed. |
+| **K1 · Integrità pubblica delle ricevute e build attestata** | OPEN | Existing core receipt verifier owner (K1a) AND build/release owner plus independent verifier (K1b) | K1a binds every normative public receipt claim or explicitly marks it NOT_ATTESTED; independently K1b produces immutable artifact digest, CycloneDX SBOM and independently verified signed provenance tied to source HEAD. |
+| **K2 · Identità OAuth reale, fonti indipendenti e riscontri** | BLOCKED_EXTERNAL | Security/identity owner AND independent provenance/outcome issuer and consent administrator | Real OAuth issuer, PRM, resource audience and revocation independently witnessed; canonical source-family independence, R09 precommitted forecast before R10 authentic outcome, selective withdrawal and audited claim-specific interpretation. |
 | **K3 · Staging Render protetto e rollback** | NOT_DEPLOYED | Render/project release owner + security reviewer | Reviewed public ingress, minimal readiness, HTTPS, per-user identity, bounded observability, no durable memory default, immutable artifact-to-live-release match and executed rollback drill. |
-| **K4 · Connessione ChatGPT reale e chiusura M2_GLOBAL** | NOT_CONNECTED | Authorized ChatGPT workspace administrator + independent client reviewer | Actual authorized ChatGPT client discovers one tool, performs two separate accepted turns and exact-id retry with matched client/server identity, scope, answer, state and receipts. |
-| **K5 · Valore prodotto e onboarding indipendenti** | BLOCKED_EXTERNAL | Independent UX/research evaluators + two new developers + product owner | First-value before/after experiment with receipts; two independent developers complete first verified turn; >=24 independent W4 users meet preregistered comprehension/accessibility thresholds; >=100 blinded, paired same-model V6 cases meet predeclared benefit/cost bounds. |
+| **K4 · Connessione ChatGPT reale e chiusura M2_GLOBAL** | NOT_CONNECTED | Authorized ChatGPT workspace administrator + independent client reviewer | Authorized ChatGPT client discovers the one tool, executes two separate turns and exact-id retry with matched client/server receipt; a distinct preregistered 100-turn real-client stress tests restart, retry and identity stability before reliability acceptance. |
+| **K5 · Valore prodotto e onboarding indipendenti** | BLOCKED_EXTERNAL | Independent UX/research evaluators + two new developers + product owner | Independent first-value and two-developer onboarding; >=24 W4 users; >=100 blinded paired same-model cases across six preregistered arms with ablation, marginal Gold contribution, quality/cost constraints and no critical regression. |
 
 **Primo blocco:** `K1:M3_BUILD_PROVENANCE`. **M2_GLOBAL** si chiude soltanto in K4, dopo la prova di identità reale e staging, evitando il ciclo M3 ↔ M2_GLOBAL. Nessun merge, deployment o grant umano è autorizzato da questa roadmap.
 
@@ -23,31 +23,31 @@
 
 **Positivo:** PR22–28 merged; exact main HEAD/tree and target-owned native+SDK+mutation/handoff checks green for local bounded scope.
 
-**Falsificatore:** PR merged, source self-hash or SDK test alone never implies OAuth, Render deployment, ChatGPT integration or independently measured user benefit.
+**Falsificatore:** PR merges and local CI prove only bounded M0/M1/M2; they cannot mark all AUDIT4 evidence, external truth, OAuth, Render, ChatGPT or cognitive value complete.
 
 **Oracolo:** GitHub merge readback and successful workflows on 42493b2a...; core StateVault, JSONL owner and 1-tool M2 scope remain unchanged.
 
 **Rollback:** Revert only later slices; no public service or database change.
 
-### K1 · Build riproducibile e provenienza attestata
+### K1 · Integrità pubblica delle ricevute e build attestata
 
-**Positivo:** Produce exact artifact digest, CycloneDX SBOM, lockfile/runtime inventory and signed provenance bound to verified commit; independent verifier matches attestation subject/materials.
+**Positivo:** K1a binds every normative public receipt claim or explicitly marks it NOT_ATTESTED; independently K1b produces immutable artifact digest, CycloneDX SBOM and independently verified signed provenance tied to source HEAD.
 
-**Falsificatore:** Reject mismatched commit, altered SBOM or artifact, missing signer, unsigned digest, unlocked dependencies, and false claims of deployed software.
+**Falsificatore:** Forged permissions, host actor or external benefit cannot retain an asserted verified status; reject altered SBOM, wrong commit, unsigned digest or false truth/production claims.
 
-**Oracolo:** Clean pinned build, full native suites and independent verify-attestation with a deliberately tampered subject rejected.
+**Oracolo:** Separate scoped acceptance for R01 public receipt projection plus clean pinned build, signed subject/materials verification and physical negative mutations; neither K1a nor K1b alone closes K1.
 
-**Rollback:** Discard build candidate/attestation; never change current local runtime or deploy.
+**Rollback:** Revert additive receipt-schema/projection separately from unshipped build candidate; do not introduce a second writer/provider/Gold or deploy.
 
-### K2 · Autorizzazione reale per individuo
+### K2 · Identità OAuth reale, fonti indipendenti e riscontri
 
-**Positivo:** Authorized issuer publishes/serves protected-resource metadata, valid OAuth access tokens bind subject/resource/scope; revocation and consent are independently witnessed.
+**Positivo:** Real OAuth issuer, PRM, resource audience and revocation independently witnessed; canonical source-family independence, R09 precommitted forecast before R10 authentic outcome, selective withdrawal and audited claim-specific interpretation.
 
-**Falsificatore:** Reject other audience/issuer, replay after revocation, absent user consent, wrong principal, shared tokens, private tool escalation, and tenant crossover.
+**Falsificatore:** Distinct caller-supplied sourceIds for the same document are not independent proof; fake outcome, swapped issuer, post-hoc forecast, absent consent, stale lineage and tenant crossover never qualify as verified.
 
-**Oracolo:** Real issuer and independently operated multi-principal test with wrong-tenant negatives; synthetic EdDSA test tokens do not count.
+**Oracolo:** Separately operated source and outcome issuers plus real authorization server; paired provenance/retraction and valid-issuer negative cases, not synthetic tokens or source-ID counting.
 
-**Rollback:** Disable credentials/service grant, revoke tokens, restore deny-all admission; no public bypass.
+**Rollback:** Revoke issued authorization, fence untrusted lineage and outcome ingestion, restore previous verified source claims; no autonomous persistence.
 
 ### K3 · Staging Render protetto e rollback
 
@@ -61,25 +61,37 @@
 
 ### K4 · Connessione ChatGPT reale e chiusura M2_GLOBAL
 
-**Positivo:** Actual authorized ChatGPT client discovers one tool, performs two separate accepted turns and exact-id retry with matched client/server identity, scope, answer, state and receipts.
+**Positivo:** Authorized ChatGPT client discovers the one tool, executes two separate turns and exact-id retry with matched client/server receipt; a distinct preregistered 100-turn real-client stress tests restart, retry and identity stability before reliability acceptance.
 
-**Falsificatore:** A source test, green SDK, URL, prompt or server self-receipt alone cannot claim plugin installation, human consent, isolated tenant or successful retry.
+**Falsificatore:** Two-turn smoke is not a 100-turn reliability proof; SDK/Node fixtures, host-authored answers and receipts cannot simulate native ChatGPT invocation or independent client authority.
 
-**Oracolo:** Timestamped independent ChatGPT workspace witness plus server ingress trace of two turns, retry with no second write and negative cross-user grant.
+**Oracolo:** Independent ChatGPT workspace trace for two turns plus retry, then a separate 100-consecutive-turn stability/recovery witness with per-request IDs and verified no duplicate writes.
 
 **Rollback:** Disconnect workspace app and revoke credentials; independently verify release remains restricted.
 
 ### K5 · Valore prodotto e onboarding indipendenti
 
-**Positivo:** First-value before/after experiment with receipts; two independent developers complete first verified turn; >=24 independent W4 users meet preregistered comprehension/accessibility thresholds; >=100 blinded, paired same-model V6 cases meet predeclared benefit/cost bounds.
+**Positivo:** Independent first-value and two-developer onboarding; >=24 W4 users; >=100 blinded paired same-model cases across six preregistered arms with ablation, marginal Gold contribution, quality/cost constraints and no critical regression.
 
-**Falsificatore:** Synthetic users, assistant-authored reviews, source-only UX snapshots, fabricated model parity, biased non-blind outcomes or infrastructure success must not count as product benefit.
+**Falsificatore:** Synthetic million contract mutations, unblinded quality, unchanged decision-mode labels, invented CognitiveDelta gains or a false assertion of phenomenology cannot substitute for measured same-LLM outcomes.
 
-**Oracolo:** Externally owned signed/corroborated dataset and rubric: developer median <=15m, W4 >=25% faster and >=95% correct with zero critical attribution errors; W5 utility >=3.4/4 (lower CI95 >=3.2), paired uplift >=0.25/4 (lower CI95 >0.10), zero critical regressions.
+**Oracolo:** Independent evaluators and reproducible signed dataset: developer median <=15m, W4 >=25% speedup and >=95% correct, W5 utility >=3.4/4 and CI95 lower >=3.2, paired uplift >=0.25/4 and lower CI95 >0.10; six-arm preregistration and no critical regression.
 
 **Rollback:** Withdraw unsupported product claims; preserve anonymized evidence and revert only presentation changes.
 
 **Indipendenza scientifica:** W4/W5 and developer trials do NOT technically require Render or ChatGPT connection; placement last is work-priority sequencing only. They may collect independent evidence earlier under separate authorization.
+
+## AUDIT4 — assorbimento semantico subordinato
+
+**Unica autorità di checkpoint:** questo contratto canonico K0–K5. [Registro integrale AUDIT4](AUDIT4_ABSORPTION.md) (derivato), [42 DoD e 39 finding originali](../contracts/audit4-reflection2-source.json), [indice di 55 evidenze](../contracts/audit4-evidence-index.json).
+
+**Copertura preservata:** 42 DoD (8 SOURCE / 24 TARGET / 10 EXTERNAL), 39 finding, 55 archi, 17 Gold attuali, 17 classi legacy e 16 test negativi proposti; non sono nuove esecuzioni runtime.
+
+**Primo lavoro reversibile in K1:** `K1a` = R01 integrità dei campi pubblici della ricevuta, **separato** da `K1b` = build/SBOM firmata. Entrambi devono superare DoD propri; nessun PASS K1 attribuito. La mappatura ha sette riallocazioni semantiche e otto riallineamenti dei finding.
+
+**Falsi completamenti vietati:** firme/digest locali non provano verità indipendente, deduplicazione per sourceId non prova indipendenza delle fonti, due turni ChatGPT non equivalgono a stress di 100, 1.000.000 di maschere sintetiche non equivalgono a mutazioni del codice né task LLM, e i sei bracci W5 necessitano valutazione indipendente.
+
+**Stato di questo assorbimento:** `SOURCE_MAPPED_NOT_SOFTWARE_ACCEPTED` · `NOT_RUN` sul software cognitivo; M2 OAuth, staging, connessione e beneficio restano aperti.
 
 ## Fonti archiviate (non roadmap attive)
 

@@ -62,7 +62,7 @@
         "D0"
       ],
       "positive": "PR22–28 merged; exact main HEAD/tree and target-owned native+SDK+mutation/handoff checks green for local bounded scope.",
-      "negative": "PR merged, source self-hash or SDK test alone never implies OAuth, Render deployment, ChatGPT integration or independently measured user benefit.",
+      "negative": "PR merges and local CI prove only bounded M0/M1/M2; they cannot mark all AUDIT4 evidence, external truth, OAuth, Render, ChatGPT or cognitive value complete.",
       "oracle": "GitHub merge readback and successful workflows on 42493b2a...; core StateVault, JSONL owner and 1-tool M2 scope remain unchanged.",
       "rollback": "Revert only later slices; no public service or database change.",
       "evidence": [
@@ -79,41 +79,41 @@
     },
     {
       "id": "K1",
-      "title": "Build riproducibile e provenienza attestata",
+      "title": "Integrità pubblica delle ricevute e build attestata",
       "needs": [
         "K0"
       ],
       "status": "OPEN",
-      "actor": "Build/release engineer + independent verifier",
+      "actor": "Existing core receipt verifier owner (K1a) AND build/release owner plus independent verifier (K1b)",
       "scope": "SOURCE + TARGET_RUNTIME",
       "covers": [
         "M3_SBOM",
         "M3_BUILD_PROVENANCE",
         "D1_DOC_SYNC"
       ],
-      "positive": "Produce exact artifact digest, CycloneDX SBOM, lockfile/runtime inventory and signed provenance bound to verified commit; independent verifier matches attestation subject/materials.",
-      "negative": "Reject mismatched commit, altered SBOM or artifact, missing signer, unsigned digest, unlocked dependencies, and false claims of deployed software.",
-      "oracle": "Clean pinned build, full native suites and independent verify-attestation with a deliberately tampered subject rejected.",
-      "rollback": "Discard build candidate/attestation; never change current local runtime or deploy."
+      "positive": "K1a binds every normative public receipt claim or explicitly marks it NOT_ATTESTED; independently K1b produces immutable artifact digest, CycloneDX SBOM and independently verified signed provenance tied to source HEAD.",
+      "negative": "Forged permissions, host actor or external benefit cannot retain an asserted verified status; reject altered SBOM, wrong commit, unsigned digest or false truth/production claims.",
+      "oracle": "Separate scoped acceptance for R01 public receipt projection plus clean pinned build, signed subject/materials verification and physical negative mutations; neither K1a nor K1b alone closes K1.",
+      "rollback": "Revert additive receipt-schema/projection separately from unshipped build candidate; do not introduce a second writer/provider/Gold or deploy."
     },
     {
       "id": "K2",
-      "title": "Autorizzazione reale per individuo",
+      "title": "Identità OAuth reale, fonti indipendenti e riscontri",
       "needs": [
         "K1"
       ],
       "status": "BLOCKED_EXTERNAL",
-      "actor": "Identity/security owner + customer authorization-server administrator",
+      "actor": "Security/identity owner AND independent provenance/outcome issuer and consent administrator",
       "scope": "EXTERNAL + TARGET_RUNTIME",
       "covers": [
         "M2_OAUTH_REAL",
         "M2_PRM",
         "M2_REVOCATION"
       ],
-      "positive": "Authorized issuer publishes/serves protected-resource metadata, valid OAuth access tokens bind subject/resource/scope; revocation and consent are independently witnessed.",
-      "negative": "Reject other audience/issuer, replay after revocation, absent user consent, wrong principal, shared tokens, private tool escalation, and tenant crossover.",
-      "oracle": "Real issuer and independently operated multi-principal test with wrong-tenant negatives; synthetic EdDSA test tokens do not count.",
-      "rollback": "Disable credentials/service grant, revoke tokens, restore deny-all admission; no public bypass."
+      "positive": "Real OAuth issuer, PRM, resource audience and revocation independently witnessed; canonical source-family independence, R09 precommitted forecast before R10 authentic outcome, selective withdrawal and audited claim-specific interpretation.",
+      "negative": "Distinct caller-supplied sourceIds for the same document are not independent proof; fake outcome, swapped issuer, post-hoc forecast, absent consent, stale lineage and tenant crossover never qualify as verified.",
+      "oracle": "Separately operated source and outcome issuers plus real authorization server; paired provenance/retraction and valid-issuer negative cases, not synthetic tokens or source-ID counting.",
+      "rollback": "Revoke issued authorization, fence untrusted lineage and outcome ingestion, restore previous verified source claims; no autonomous persistence."
     },
     {
       "id": "K3",
@@ -148,9 +148,9 @@
         "M4_REAL_CLIENT",
         "M4_TWO_TURNS_RETRY"
       ],
-      "positive": "Actual authorized ChatGPT client discovers one tool, performs two separate accepted turns and exact-id retry with matched client/server identity, scope, answer, state and receipts.",
-      "negative": "A source test, green SDK, URL, prompt or server self-receipt alone cannot claim plugin installation, human consent, isolated tenant or successful retry.",
-      "oracle": "Timestamped independent ChatGPT workspace witness plus server ingress trace of two turns, retry with no second write and negative cross-user grant.",
+      "positive": "Authorized ChatGPT client discovers the one tool, executes two separate turns and exact-id retry with matched client/server receipt; a distinct preregistered 100-turn real-client stress tests restart, retry and identity stability before reliability acceptance.",
+      "negative": "Two-turn smoke is not a 100-turn reliability proof; SDK/Node fixtures, host-authored answers and receipts cannot simulate native ChatGPT invocation or independent client authority.",
+      "oracle": "Independent ChatGPT workspace trace for two turns plus retry, then a separate 100-consecutive-turn stability/recovery witness with per-request IDs and verified no duplicate writes.",
       "rollback": "Disconnect workspace app and revoke credentials; independently verify release remains restricted."
     },
     {
@@ -169,9 +169,9 @@
         "W4_UX",
         "W5_SAME_LLM"
       ],
-      "positive": "First-value before/after experiment with receipts; two independent developers complete first verified turn; >=24 independent W4 users meet preregistered comprehension/accessibility thresholds; >=100 blinded, paired same-model V6 cases meet predeclared benefit/cost bounds.",
-      "negative": "Synthetic users, assistant-authored reviews, source-only UX snapshots, fabricated model parity, biased non-blind outcomes or infrastructure success must not count as product benefit.",
-      "oracle": "Externally owned signed/corroborated dataset and rubric: developer median <=15m, W4 >=25% faster and >=95% correct with zero critical attribution errors; W5 utility >=3.4/4 (lower CI95 >=3.2), paired uplift >=0.25/4 (lower CI95 >0.10), zero critical regressions.",
+      "positive": "Independent first-value and two-developer onboarding; >=24 W4 users; >=100 blinded paired same-model cases across six preregistered arms with ablation, marginal Gold contribution, quality/cost constraints and no critical regression.",
+      "negative": "Synthetic million contract mutations, unblinded quality, unchanged decision-mode labels, invented CognitiveDelta gains or a false assertion of phenomenology cannot substitute for measured same-LLM outcomes.",
+      "oracle": "Independent evaluators and reproducible signed dataset: developer median <=15m, W4 >=25% speedup and >=95% correct, W5 utility >=3.4/4 and CI95 lower >=3.2, paired uplift >=0.25/4 and lower CI95 >0.10; six-arm preregistration and no critical regression.",
       "scientific_note": "W4/W5 and developer trials do NOT technically require Render or ChatGPT connection; placement last is work-priority sequencing only. They may collect independent evidence earlier under separate authorization.",
       "rollback": "Withdraw unsupported product claims; preserve anonymized evidence and revert only presentation changes."
     }
@@ -181,6 +181,64 @@
     "global_result": "NOT_CONNECTED_NOT_RELEASED",
     "external_acceptance": "BLOCKED_EXTERNAL",
     "release": "NOT_AUTHORIZED",
-    "first_open_and": "K1:M3_BUILD_PROVENANCE"
+    "first_open_and": "K1:R01_PUBLIC_RECEIPT",
+    "independent_k1_and": "K1:M3_BUILD_PROVENANCE"
+  },
+  "audit4": {
+    "schema": "ikant-audit4-subordinate-reticulum/1",
+    "authority": "SUBORDINATE_EVIDENCE_NOT_SECOND_ROADMAP",
+    "status": "SOURCE_MAPPED_NOT_SOFTWARE_ACCEPTED",
+    "source_snapshot": "contracts/audit4-reflection2-source.json",
+    "source_snapshot_git_blob_sha": "88f22fcd86c69a5a001ef5494939594cb382208b",
+    "source_index": "contracts/audit4-evidence-index.json",
+    "source_index_git_blob_sha": "e08410ae9e01d34e3647b502aec72e5c2a2cf927",
+    "generated_annex": "docs/AUDIT4_ABSORPTION.md",
+    "origin_zip_sha256": "eac548bfd132ed5efe256a1140542453c8800a6c50a5ca8a52c1271a4bd6303d",
+    "dod_total": 42,
+    "findings_total": 39,
+    "dependency_edges": 55,
+    "original_source_files": 55,
+    "original_manifested_files": 54,
+    "original_gold": 17,
+    "legacy_capability_families": 17,
+    "proposed_negatives": 16,
+    "original_failed": [
+      "R01",
+      "R07",
+      "R12",
+      "R16"
+    ],
+    "relocated_dod": [
+      "R07",
+      "R08",
+      "R09",
+      "R16",
+      "R21",
+      "R22",
+      "R23"
+    ],
+    "reconciled_findings": [
+      "FND02",
+      "FND03",
+      "FND07",
+      "FND08",
+      "FND09",
+      "FND10",
+      "FND15",
+      "FND33"
+    ],
+    "first_safe_slice": "K1a",
+    "first_safe_owner": "Existing core receipt verifier/projection",
+    "independent_k1_slice": "K1b",
+    "independent_k1_owner": "Build/release",
+    "first_safe_dod": "R01",
+    "independent_k1_dod": "S06",
+    "local_source_claims_only": true,
+    "no_new_writer": true,
+    "no_new_gold": true,
+    "no_second_roadmap": true,
+    "unresolved_external": "NOT_ATTESTED",
+    "exec_status": "NOT_RUN",
+    "merging_or_release": "HUMAN_DECISION"
   }
 }
