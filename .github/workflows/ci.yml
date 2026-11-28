@@ -132,6 +132,12 @@ jobs:
         run: node scripts/audit4-absorption-check.mjs --check
       - name: AUDIT4 physical counterexamples to lossless absorption
         run: node scripts/audit4-absorption-mutants.mjs
+      - name: K1 global backward-AND contract
+        run: node scripts/k1-contract-check.mjs
+      - name: K1a physical core receipt falsifiers
+        run: node scripts/k1-receipt-mutants.mjs
+      - name: K1b physical release verifier falsifiers
+        run: node scripts/k1-build-mutants.mjs
       - name: Operator governance independent physical falsifiers
         run: node scripts/governance-mutants.mjs
       - name: Sovereignty four-gate physical falsifiers
