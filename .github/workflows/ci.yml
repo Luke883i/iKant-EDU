@@ -116,6 +116,10 @@ jobs:
         id: readme_mutant_diag
       - name: R10 MCP release physical falsifiers
         run: python3 scripts/mcp-release-mutants.py
+      - name: M1 shared text parity and semantic reticulum
+        run: node scripts/m1-parity-contract-check.mjs --check
+      - name: M1 physical replay and consent falsifiers
+        run: node scripts/m1-parity-mutants.mjs
       - name: Operator governance independent physical falsifiers
         run: node scripts/governance-mutants.mjs
       - name: Sovereignty four-gate physical falsifiers
