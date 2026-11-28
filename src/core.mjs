@@ -129,6 +129,73 @@ function validateForecastLedger(state){
  }
 }
 
+// K2.3: reversible, claim-specific working representation; not a factual truth update.
+// A delta is bound to an existing K2.2 sealed forecast and caller-attributed
+// outcome. K2.4 owns any causal subsequent-turn policy consumption.
+const MAX_COGNITIVE_DELTAS=32;
+const DELTA_STATUSES=new Set(['APPLIED','REVERTED']);
+function cognitiveDeltaNext(f){
+ if(f.predicted==='UNDETERMINED')return 'AWAIT_BETTER_EVIDENCE';
+ return f.predicted===f.outcome.observed?'REPORTED_ALIGNMENT_NOT_TRUTH':'RECHECK_REPORTED_DISAGREEMENT';
+}
+function cognitiveDeltaProjection(d){
+ return {schema:'ikant-edu-cognitive-delta/1',id:d.id,scope:d.scope,
+  forecastId:d.forecastId,claimId:d.claimId,claimSha256:d.claimSha256,
+  forecastSha256:d.forecastSha256,outcomeReceiptSha256:d.outcomeReceiptSha256,
+  basisFamilies:d.basisFamilies,basedOnSeq:d.basedOnSeq,previous:d.previous,
+  next:d.next,evidence_class:'CALLER_FIXTURE_NOT_WORLD_VERIFIED',external_truth:false};
+}
+function cognitiveDeltaBasis(state,f){
+ const c=state.claims[f.claimId];
+ if(!c||sha(c.statement)!==f.claimSha256 ||
+    f.basisFamilies.some(k=>k.startsWith('sha256:')&&(state.revokedSourceFingerprints??[]).includes(k.slice(7)))||
+    f.basisFamilies.some(k=>![...c.supports,...c.contradictions].some(e=>familyKey(e)===k))||
+    (state.revokedSourceFingerprints??[]).includes(f.outcome.sourceFingerprint)||
+    (state.revokedSourceAliases??[]).includes(f.outcome.sourceType+':'+f.outcome.sourceId))
+   throw new Error('DELTA_BASIS_WITHDRAWN');
+}
+function retireCognitiveDeltas(state,claimIds){
+ for(const d of state.cognitiveDeltas??[]){
+  if(d.status==='APPLIED'&&claimIds.includes(d.claimId)){
+   d.status='REVERTED';d.revertedSeq=state.seq+1;
+  }
+ }
+}
+function validateCognitiveDeltaLedger(state){
+ const rows=state.cognitiveDeltas;
+ if(!Array.isArray(rows)||rows.length>MAX_COGNITIVE_DELTAS)throw new TypeError('cognitive delta bounds invalid');
+ const ids=new Set(),usedForecasts=new Set(),activeClaims=new Set();
+ let prevSeq=0;
+ for(const d of rows){
+  if(!d||typeof d!=='object'||Array.isArray(d)||
+   Object.keys(d).sort().join('|')!=='appliedSeq|basedOnSeq|basisFamilies|claimId|claimSha256|deltaSha256|evidence_class|external_truth|forecastId|forecastSha256|id|next|outcomeReceiptSha256|previous|revertedSeq|schema|scope|status')
+   throw new TypeError('cognitive delta record malformed');
+  const f=state.forecasts?.find(x=>x.id===d.forecastId);
+  const expectedId=f?'d'+sha(state.scope+':'+f.id+':'+f.commitSha256+':'+f.outcome?.receiptSha256).slice(0,24):null;
+  if(d.schema!=='ikant-edu-cognitive-delta/1'||d.scope!==state.scope||d.id!==expectedId||
+    !f||f.status!=='RECONCILED'||!f.outcome||
+    d.claimId!==f.claimId||d.claimSha256!==f.claimSha256||
+    d.forecastSha256!==f.commitSha256||d.outcomeReceiptSha256!==f.outcome.receiptSha256||
+    JSON.stringify(d.basisFamilies)!==JSON.stringify(f.basisFamilies)||
+    d.previous!=='UNREVIEWED'||d.next!==cognitiveDeltaNext(f)||
+    d.evidence_class!=='CALLER_FIXTURE_NOT_WORLD_VERIFIED'||d.external_truth!==false||
+    d.deltaSha256!==sha(stable(cognitiveDeltaProjection(d)))||
+    !Number.isSafeInteger(d.basedOnSeq)||d.basedOnSeq<f.outcome.recordSeq||
+    !Number.isSafeInteger(d.appliedSeq)||d.appliedSeq<=d.basedOnSeq||d.appliedSeq<=prevSeq||d.appliedSeq>state.seq||
+    !DELTA_STATUSES.has(d.status)||ids.has(d.id)||usedForecasts.has(d.forecastId))
+   throw new TypeError('cognitive delta provenance or seal invalid');
+  ids.add(d.id);usedForecasts.add(d.forecastId);prevSeq=d.appliedSeq;
+  if(d.status==='REVERTED'){
+   if(!Number.isSafeInteger(d.revertedSeq)||d.revertedSeq<=d.appliedSeq||d.revertedSeq>state.seq)
+    throw new TypeError('cognitive delta rollback invalid');
+  }else{
+   if(d.revertedSeq!==null||activeClaims.has(d.claimId))throw new TypeError('cognitive delta active conflict');
+   activeClaims.add(d.claimId);
+   try{cognitiveDeltaBasis(state,f);}catch{throw new TypeError('cognitive delta source withdrawn');}
+  }
+ }
+}
+
 export function initialState(principal='local', session='default') {
   const scope = scopeKey(principal,session);
   return { schema:'ikant-edu-state/1', scope, seq:0, turns:0, recent:[], requestKeys:[], episodes:[], claims:{}, tasks:[],
@@ -179,6 +246,7 @@ export function validateState(value, principal, session) {
     if([...c.supports,...c.contradictions].some(x=>x.sourceType==='memory'&&!ids.has(x.sourceId)))throw new TypeError('dangling memory claim support');
   }
   if(value.forecasts!==undefined)validateForecastLedger(value);
+  if(value.cognitiveDeltas!==undefined)validateCognitiveDeltaLedger(value);
   if (!value.calibration || !Number.isSafeInteger(value.calibration.total) || value.calibration.total<0 || !Number.isFinite(value.calibration.brier_sum)) throw new TypeError('calibration invalid');
   if(value.procedural!==undefined){
     const pr=value.procedural;
@@ -304,6 +372,7 @@ export function addEvidence(state,{claimId,statement,sourceId,sourceType='user',
   c.history=c.history.slice(-128);
   c.status=c.contradictions.length>0?'CONTESTED':c.supports.length>0?'SUPPORTED_SOURCE_ATTRIBUTED':'UNKNOWN';
   next.claims[claimId]=c;
+  retireCognitiveDeltas(next,[claimId]);
   next.seq++;
   validateState(next,principal,session);
   return {state:next,claim:frozen(c),evidence_class:'CALLER_ATTRIBUTED_NOT_WORLD_VERIFIED'};
@@ -385,6 +454,60 @@ export function reconcileClaimOutcome(state,{forecastId,claimId,observed,observe
   world_truth:'NOT_ATTESTED',writer:'EXISTING_STATEVAULT_ONLY'};
 }
 
+// Pure, replayable proposal. It does not write, assign external truth, or alter
+// existing claim confidence, calibration or the next-turn decision owner.
+export function deriveCognitiveDelta(state,{forecastId},principal='local',session='default'){
+ validateState(state,principal,session);
+ ensureId(forecastId,'forecast');
+ const f=state.forecasts?.find(x=>x.id===forecastId);
+ if(!f||f.status!=='RECONCILED'||!f.outcome)throw new Error('DELTA_OUTCOME_NOT_RECONCILED');
+ if((state.cognitiveDeltas??[]).some(d=>d.forecastId===forecastId))
+  throw new Error('DELTA_FORECAST_ALREADY_USED');
+ if((state.cognitiveDeltas??[]).some(d=>d.claimId===f.claimId&&d.status==='APPLIED'))
+  throw new Error('DELTA_ACTIVE_CLAIM_EXISTS');
+ cognitiveDeltaBasis(state,f);
+ const draft={schema:'ikant-edu-cognitive-delta/1',
+  id:'d'+sha(state.scope+':'+f.id+':'+f.commitSha256+':'+f.outcome.receiptSha256).slice(0,24),
+  scope:state.scope,forecastId:f.id,claimId:f.claimId,claimSha256:f.claimSha256,
+  forecastSha256:f.commitSha256,outcomeReceiptSha256:f.outcome.receiptSha256,
+  basisFamilies:[...f.basisFamilies],basedOnSeq:state.seq,
+  previous:'UNREVIEWED',next:cognitiveDeltaNext(f),
+  evidence_class:'CALLER_FIXTURE_NOT_WORLD_VERIFIED',external_truth:false};
+ return {...draft,deltaSha256:sha(stable(cognitiveDeltaProjection(draft)))};
+}
+// StateVault (the existing writer) may commit this pure state transition.
+// A forged, replayed or stale proposal cannot become a new local revision.
+export function applyCognitiveDelta(state,{delta},principal='local',session='default'){
+ const next=cloneState(state,principal,session);
+ if(!delta||typeof delta!=='object'||Array.isArray(delta))throw new TypeError('DELTA_PROPOSAL_MISMATCH');
+ const f=next.forecasts?.find(x=>x.id===delta.forecastId);
+ if((next.cognitiveDeltas??[]).some(x=>x.forecastId===delta.forecastId))
+  throw new Error('DELTA_FORECAST_ALREADY_USED');
+ const expected=deriveCognitiveDelta(next,{forecastId:delta.forecastId},principal,session);
+ if(stable(delta)!==stable(expected))throw new Error('DELTA_PROPOSAL_MISMATCH');
+ next.cognitiveDeltas??=[];
+ if(next.cognitiveDeltas.length>=MAX_COGNITIVE_DELTAS)throw new Error('DELTA_CAPACITY');
+ const entry={...expected,status:'APPLIED',appliedSeq:next.seq+1,revertedSeq:null};
+ next.cognitiveDeltas.push(entry);next.seq++;
+ validateState(next,principal,session);
+ return {state:next,delta:frozen(entry),status:'LOCAL_WORKING_REVISION_APPLIED',
+  world_truth:'NOT_ATTESTED',next_turn_policy:'UNCHANGED_K2_4',
+  writer:'EXISTING_STATEVAULT_ONLY'};
+}
+// A compensating state event restores the prior active view without deleting
+// history, decreasing the audit sequence, or erasing physical backups.
+export function revertCognitiveDelta(state,{deltaId},principal='local',session='default'){
+ const next=cloneState(state,principal,session);
+ ensureId(deltaId,'cognitive delta');
+ const d=next.cognitiveDeltas?.find(x=>x.id===deltaId);
+ if(!d)throw new Error('DELTA_NOT_FOUND');
+ if(d.status==='REVERTED')return {state:next,status:'ALREADY_REVERTED',noWrite:true};
+ d.status='REVERTED';d.revertedSeq=next.seq+1;next.seq++;
+ validateState(next,principal,session);
+ return {state:next,delta:frozen(d),status:'LOCAL_WORKING_REVISION_REVERTED',
+  physical_backup_erasure:'NOT_ATTESTED',world_truth:'NOT_ATTESTED'};
+}
+
 // Caller-attributed family identity groups document aliases; a SHA digest is NOT
 // an independently authenticated issuer, provider statement or world observation.
 export function sourceFamilySummary(state,{now=new Date().toISOString(),maxAgeDays=7}={}){
@@ -428,6 +551,7 @@ export function retractSourceFamily(state,{sourceFingerprint},principal='local',
   }
  }
  if(next.revokedSourceAliases.length>MAX_REVOKED_SOURCE_ALIASES)throw new Error('SOURCE_ALIAS_TOMBSTONE_CAPACITY');
+ retireCognitiveDeltas(next,affectedClaims);
  // Never send revoked claim text from cached context to a later provider turn.
  if(affectedClaims.length){next.recent=[];next.self.workspace=[];next.last=null;next.procedural=initialProcedural();}
  next.seq++;
@@ -465,15 +589,18 @@ export function forgetMemory(state,id,principal='local',session='default') {
   }
   next.episodes=next.episodes.filter(e=>!deleted.has(e.id)).map(e=>({...e,supports:e.supports.filter(s=>!deleted.has(s))}));
   // Remove all private memory-derived support and unsupported claim text. Retain separately corroborated claims.
+  const touchedClaims=[];
   for(const [claimId,c] of Object.entries(next.claims)){
     const touched=[...c.supports,...c.contradictions].some(e=>e.sourceType==='memory'&&deleted.has(e.sourceId));
     if(!touched)continue;
+    touchedClaims.push(claimId);
     c.supports=c.supports.filter(e=>!(e.sourceType==='memory'&&deleted.has(e.sourceId)));
     c.contradictions=c.contradictions.filter(e=>!(e.sourceType==='memory'&&deleted.has(e.sourceId)));
     if(c.supports.length===0&&c.contradictions.length===0)delete next.claims[claimId];
     else{c.status=c.contradictions.length?'CONTESTED':c.supports.length?'SUPPORTED_SOURCE_ATTRIBUTED':'UNKNOWN';
       c.history=c.history.filter(e=>!([...deleted].some(id=>e.source===`memory:${id}`)));}
   }
+  retireCognitiveDeltas(next,touchedClaims);
   // A forgotten memory cannot remain in the visible-context cache.
   next.recent=[];
   next.procedural=initialProcedural(); // erase conversation-derived numeric adaptation on memory deletion
