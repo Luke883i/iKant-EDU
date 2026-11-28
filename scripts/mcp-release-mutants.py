@@ -17,7 +17,7 @@ CASES=[
  ('tool_name_missing','src/server.mjs',"name:'ikant_memory_view'","name:'ikant_zombie'",'MISSING_ikant_memory_view'),
  ('no_local_only_guard','src/server.mjs',"if(!['127.0.0.1','::1'].includes(host))throw","if(false)throw",'AUDIT_SOURCE_DRIFT_server_host_loopback_only'),
  ('health_auth_guard_removed','src/server.mjs',"if(!client){res.writeHead(401","if(false){res.writeHead(401",'AUDIT_SOURCE_DRIFT_health_behind_bearer'),
- ('mcp_optional_id_erased','src/server.mjs',"required:['correct','turn'],additionalProperties:false}},['text'])},","required:['correct','turn'],additionalProperties:false}},['text','requestId'])},",'AUDIT_SOURCE_DRIFT_mcp_id_optional'),
+ ('mcp_required_id_erased','src/server.mjs',"required:['correct','turn'],additionalProperties:false}},['text','requestId'])},","required:['correct','turn'],additionalProperties:false}},['text'])},",'AUDIT_SOURCE_DRIFT_mcp_id_required'),
  ('session_id_guard_erased','src/session-chat.mjs',"if(typeof requestId!=='string'||!SESSION.test(requestId))","if(false)",'AUDIT_SOURCE_DRIFT_session_id_required'),
  ('precommit_erased','src/server.mjs',"MCP_PRECOMMIT_TURN_RECEIPT_MISMATCH","MCP_PRECOMMIT_ERASED",'AUDIT_SOURCE_DRIFT_mcp_precommit'),
  ('postcommit_erased','src/server.mjs',"MCP_TURN_RECEIPT_MISMATCH","MCP_POSTCOMMIT_ERASED",'AUDIT_SOURCE_DRIFT_mcp_postcommit'),

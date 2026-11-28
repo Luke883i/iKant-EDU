@@ -26,7 +26,7 @@ test('MCP R10: 11 real tools, one resource, 2025 legacy protocol; no invented re
   assert.ok(!r.handleStatus);
  }finally{r.vault.close();}
 });
-test('MCP R10: local and session chat share answer core but replay/transport contracts differ',async()=>{
+test('MCP R10: local and session chat share answer core and idempotency while transport evidence remains distinct',async()=>{
  const principal='r10_user',session='same',text='Quali fonti posso verificare?';
  const m=createMcpRuntime({principal}),s=createSessionChatRuntime({principal});
  try{
@@ -36,7 +36,7 @@ test('MCP R10: local and session chat share answer core but replay/transport con
   assert.equal(mcp.oneshell.slots.A,chat.oneshell.slots.A);
   assert.equal(mcp.receipt.answer_sha256,chat.receipt.answer_sha256);
   assert.equal(chat.native_chat_delivery,'NOT_ATTESTED');
-  assert.equal(TOOLS.find(x=>x.name==='ikant_turn').inputSchema.required.includes('requestId'),false);
+  assert.equal(TOOLS.find(x=>x.name==='ikant_turn').inputSchema.required.includes('requestId'),true);
   await assert.rejects(s.turn({session,text}),/LOCAL_REQUEST_ID_REQUIRED/);
   const retry=await m.callTool('ikant_turn',{session,text,requestId:'same-id'});
   assert.equal(retry.oneshell,null);assert.equal(retry.oneshell_status,'READ_ONLY_RETRY_NO_ANSWER');
@@ -64,6 +64,6 @@ test('MCP R10 negative: undeclared model permission and external export cannot b
  try{
   await assert.rejects(r.callTool('ikant_turn',{text:'ciao',principal:'other'}),/UNDECLARED_TOOL_ARGUMENT/);
   await assert.rejects(r.callTool('ikant_export',{session:'default'}),/EXPORT_NOT_AUTHORIZED_OR_NOT_RECORDED/);
-  await assert.rejects(r.callTool('ikant_turn',{text:'ciao',remember:true}),/OPERATOR_PERSISTENCE_CONSENT_REQUIRED/);
+  await assert.rejects(r.callTool('ikant_turn',{text:'ciao',remember:true,requestId:'m1-privacy'}),/OPERATOR_PERSISTENCE_CONSENT_REQUIRED/);
  }finally{r.vault.close();}
 });

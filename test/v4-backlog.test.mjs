@@ -51,7 +51,7 @@ test('V4 archive: MCP export is denied without a distinct trusted authorization 
  const vault=new StateVault({dbPath:path});
  const alice=createMcpRuntime({vault,principal:'alice',allowPersistentWrites:true,allowExport:true});
  const bob=createMcpRuntime({vault,principal:'bob',allowExport:true,exportAuthorizer:async()=>true});
- await alice.callTool('ikant_turn',{text:'My secret lesson',session:'s1',remember:true});
+ await alice.callTool('ikant_turn',{text:'My secret lesson',session:'s1',remember:true,requestId:'m1-archive'});
  await assert.rejects(()=>alice.callTool('ikant_export',{session:'s1'}),/EXPORT_TRUSTED_USER_APPROVAL_REQUIRED/);
  const onlyBob=await bob.callTool('ikant_export',{session:'s1'});
  assert.equal(onlyBob.scope,'bob:s1');assert.equal(onlyBob.events.length,0);

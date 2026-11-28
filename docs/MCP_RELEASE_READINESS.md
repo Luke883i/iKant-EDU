@@ -19,7 +19,7 @@ A new developer should be able to understand what iKant-EDU **is**, obtain an at
 | Network / Render | `runHttp` localhost-only; `/healthz` behind auth | **cannot** bind public Render endpoint as-is | HTTPS reverse proxy trust, `PORT`, readiness |
 | Identity | HTTP operator-pinned bearer/principal; stdio operator principal | token isolation is not human OAuth authorization | OAuth user binding, token audience/expiry, tenancy |
 | Permissions | runtime flags, `TOOLS` input schemas | model arguments never authorize memory or material writes | least-privilege per principal; default deny |
-| Session + replay | requestId optional in MCP, mandatory in session-chat | different replay contracts | mandatory client-supplied idempotency across all writes |
+| Session + replay | requestId mandatory in both for ikant_turn; shared text fingerprint in M1 | advanced modes remain different | M1 common-turn parity and separate negative advanced-mode permissions |
 | State | `src/store.mjs#StateVault` (one writer) | SQLite/ephemeral locally, limited user scope | multi-instance, persistence, backups and TTL |
 | Cognition | `src/core.mjs#cognitiveTurn`, `src/faculties.mjs` | one accepted answer, no independently verified world truth | cross-adapter semantic parity oracle |
 | Provider | `src/openai-responses.mjs`, injected adapters | optional replaceable provider, privacy opt-in | secret handling, failure and outbound policy |
@@ -34,7 +34,7 @@ A new developer should be able to understand what iKant-EDU **is**, obtain an at
 
 | Tool | Effects | Relative session-chat capability | Public-default decision |
 | --- | --- | --- | --- |
-| `ikant_turn` | state-changing, optional durable archive | `turn`; **MCP requestId optional** and media/feedback options wider | **BLOCK until idempotency + identity + policy parity** |
+| `ikant_turn` | state-changing, optional durable archive | `turn`; **M1 requestId mandatory**, common ephemeral/archive-only text parity; legacy memory/media/feedback outside M1 | **BLOCK until idempotency + identity + policy parity** |
 | `ikant_evidence` | adds caller-attributed claim | no JSONL equivalent | **withhold** from first remote slice |
 | `ikant_export` | reads private durable backlog, operator-only authorizer | session export via separate operator approval | **withhold** |
 | `ikant_memory_view` | reads private user memory | no user JSONL read endpoint | **withhold** |
