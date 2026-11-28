@@ -15,7 +15,7 @@ export function audit4Section(a){
 }
 
 export function renderCognitiveRefactor(r){
- const safe=x=>String(x??'').replace(/\\|/g,'\\\\|').replace(/\\r?\\n/g,' ');
+ const safe=x=>String(x??'').replace(/\|/g,'\\|').replace(/\r?\n/g,' ');
  let out="\n## CORA · DoD finale e reticolo cognitivo retrogrado (ipotesi)\n\n";
  out+="> **PROPOSTA SUBORDINATA.** Non è una seconda roadmap né una modifica agli stati K0–K5. Questo blocco è generato dal solo contratto canonico, non approvazione o software eseguito.\n\n";
  out+="**DoD astratto finale:** "+r.abstract_dod+"\n\n**DoD ingegneristico globale (AND):** "+r.global_engineering_dod+"\n\n";
