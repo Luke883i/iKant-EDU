@@ -3,6 +3,11 @@ on:
   push:
     branches: [main, 'prepr/**', 'feat/**']
   workflow_dispatch:
+  # GitHub scheduled runs use the default branch; this is a best-effort refresh,
+  # not a guaranteed clock, public permanent URL or automatic ChatGPT install.
+  # Seven days is shorter than the 14-day Actions artifact retention window.
+  schedule:
+    - cron: '17 4 * * 1'
 permissions:
   contents: read
 jobs:
