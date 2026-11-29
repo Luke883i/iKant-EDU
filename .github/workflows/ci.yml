@@ -141,6 +141,12 @@ jobs:
         run: node scripts/m2-contract-check.mjs --check
       - name: M2 physical adversarial falsifiers
         run: node scripts/m2-mutants.mjs
+      - name: K3 local staging preflight AND-DoD (never public deploy)
+        run: node scripts/k3-contract-check.mjs
+      - name: K3 real loopback wire, identity and policy rollback drill
+        run: node scripts/k3-staging-preflight.mjs
+      - name: K3 physical source falsifiers
+        run: node scripts/k3-preflight-mutants.mjs
       - name: R29 one canonical roadmap contract and rendered docs
         run: node scripts/canonical-roadmap-check.mjs --check
       - name: CORA post-slice global AND continuation (no self-attested PASS)

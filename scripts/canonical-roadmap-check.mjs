@@ -108,20 +108,55 @@ function renderLocalDeliveryOverlay(p){
  return `\n## Avanzamento locale K2 (subordinato, non seconda roadmap)\n\nQuesta sezione aggiorna la realizzazione K2 del software senza cambiare la baseline storica PR28 o promuovere K2 globale, OAuth, Render o ChatGPT a PASS. Sorgente di confronto: \`main@${p.parent_main_head}\`. Le prove locali devono essere rieseguite sul commit candidato e dopo merge.\n\n| Slice | Stato parent | Oracolo |\n| --- | --- | --- |\n${rows}\n\n**Micro-slice corrente:** \`${p.current_candidate.id}\` — \`${p.current_candidate.status}\` (sorgente \`${p.current_candidate.source_oracle}\`, archivio \`${p.current_candidate.zip_oracle}\`).\n\n**Dopo la qualificazione locale:** ${p.next_local_order.join(' → ')}. **Gates esterni:** ChatGPT nativo ${p.external_gates.native_chatgpt_dispatch}, artefatto remoto ${p.external_gates.actual_github_artifact}, revisione terza ${p.external_gates.third_party_acceptance}. K2 identita globale: ${p.global_k2_identity}. Gli AND non si mediano.\n`;
 }
 
+export function verifyK3PreflightOverlay(c){
+ const p=c?.k3_preflight,errors=[];
+ if(p?.schema!=='ikant-k3-local-staging-preflight/1'||
+  p?.authority!=='SUBORDINATE_TO_SINGLE_CANONICAL_ROADMAP'||
+  p?.merge_parent_head!=='0ebdf8ab4a1e25faeb9e5907bfc28ac0c506b7f0'||
+  p?.merge_parent_tree!=='c03e5313177e35fc9566b5f57e1ba355fd7cb54f')
+  errors.push('K3_LOCAL_SOURCE_PIN_DRIFT');
+ if(p?.slice!=='K3.PREFLIGHT'||p?.status!=='CANDIDATE_NEEDS_TARGET_CI'||
+  p?.scope!=='SOURCE_AND_LOOPBACK_RUNTIME_ONLY'||
+  p?.contract!=='contracts/k3-staging-preflight-dod.json')
+  errors.push('K3_LOCAL_SCOPE_DRIFT');
+ if(p?.source_oracle!=='node scripts/k3-contract-check.mjs'||
+  p?.runtime_oracle!=='node scripts/k3-staging-preflight.mjs'||
+  p?.negative_oracle!=='node scripts/k3-preflight-mutants.mjs')
+  errors.push('K3_LOCAL_ORACLE_MISSING');
+ if(p?.next_after_scoped_preflight!=='K3_EXTERNAL_STAGING_OWNER'||
+  p?.global_k3!=='NOT_DEPLOYED'||p?.external_identity!=='BLOCKED_EXTERNAL'||
+  p?.native_chatgpt!=='NOT_CONNECTED'||p?.human_release_authority!=='NOT_GRANTED')
+  errors.push('K3_EXTERNAL_FALSE_PASS');
+ return errors;
+}
+function renderK3PreflightOverlay(p){
+ return `\n## K3.PREFLIGHT — staging locale, non deployment\n\n`+
+ `**BASE merged:** \`${p.merge_parent_head}\` (tree \`${p.merge_parent_tree}\`). `+
+ `**Slice:** \`${p.slice}\`, \`${p.status}\`; unico owner MCP M2 su loopback. `+
+ `Il DoD è [contratto K3](../${p.contract}) e resta subordinato a questa roadmap.\n\n`+
+ `**Prove native:** \`${p.source_oracle}\` · \`${p.runtime_oracle}\` · \`${p.negative_oracle}\`. `+
+ `Readiness minima opt-in, sola funzione ikant_turn, due identità sintetiche, replay e ripristino locale della configurazione; `+
+ `il test non verifica una reale immagine Render.\n\n`+
+ `**Fermate obbligatorie:** K3 globale \`${p.global_k3}\`, identità reale \`${p.external_identity}\`, `+
+ `ChatGPT \`${p.native_chatgpt}\`, autorizzazione rilascio \`${p.human_release_authority}\`. `+
+ `Prossimo attore: \`${p.next_after_scoped_preflight}\`. Nessun render.yaml o merge automatico.\n`;
+}
+
 export function renderCanonicalRoadmap(c){
  const f=x=>x.replace(/\|/g,"\\|").replace(/\n/g," ");
  const rows=c.stages.map(x=>"| **"+x.id+" · "+f(x.title)+"** | "+x.status+" | "+f(x.actor)+" | "+f(x.positive)+" |").join("\n");
  const details=c.stages.map(x=>"### "+x.id+" · "+x.title+"\n\n**Positivo:** "+x.positive+"\n\n**Falsificatore:** "+x.negative+"\n\n**Oracolo:** "+x.oracle+"\n\n**Rollback:** "+x.rollback+(x.scientific_note?"\n\n**Indipendenza scientifica:** "+x.scientific_note:"")+"\n").join("\n");
  const base = "# Roadmap unica iKant-EDU\n\n> **DERIVATA, NON AUTONOMA.** Unica fonte normativa: [`contracts/canonical-roadmap.json`](../contracts/canonical-roadmap.json). Questo file è generato da `scripts/canonical-roadmap-check.mjs`; non modificarlo direttamente. Baseline verificata `main@"+c.baseline.main_head+"` (tree `"+c.baseline.main_tree+"`). La PR che contiene il documento non è automaticamente accettata da questi workflow storici.\n\n**Obiettivo:** "+c.goal+"\n\n**Regola:** una sola sequenza di priorità K0 → K1 → K2 → K3 → K4 → K5. Il completamento è AND, mai una media degli stati. La sequenza di lavoro non crea falsi prerequisiti tecnici: W4, W5 e prove degli sviluppatori possono essere svolte indipendentemente da Render. Nessuna fase può diventare PASS per la sola esistenza di documenti, link o hash.\n\n| Checkpoint | Stato sulla baseline | Owner | Uscita positiva necessaria |\n| --- | --- | --- | --- |\n"+rows+"\n\n**Primo blocco:** `"+c.stop.first_open_and+"`. **M2_GLOBAL** si chiude soltanto in K4, dopo la prova di identità reale e staging, evitando il ciclo M3 ↔ M2_GLOBAL. Nessun merge, deployment o grant umano è autorizzato da questa roadmap.\n\n## Falsificatori, oracoli e rollback\n\n"+details+"\n## Fonti archiviate (non roadmap attive)\n\n"+c.archived_roadmaps.map(x=>"- `"+x+"` — prova genealogica interna, non fonte attuale degli stati.").join("\n")+"\n\n**Controlli:** `node scripts/canonical-roadmap-check.mjs --check` e `node scripts/canonical-roadmap-mutants.mjs` dopo checkout autorizzato. `PASS_SCOPED` del checkpoint K0 non significa M1_PRODUCT, M2_GLOBAL, M3, M4, W4, W5 o rilascio.\n";
  const withLocal=base.replace('\n## Fonti archiviate (non roadmap attive)\n',renderLocalDeliveryOverlay(c.local_delivery)+'\n## Fonti archiviate (non roadmap attive)\n');
- const prior=c.audit4 ? withLocal.replace('\n## Fonti archiviate (non roadmap attive)\n',audit4Section(c.audit4)+'\n## Fonti archiviate (non roadmap attive)\n') : withLocal;
+ const withK3=withLocal.replace('\n## Fonti archiviate (non roadmap attive)\n',renderK3PreflightOverlay(c.k3_preflight)+'\n## Fonti archiviate (non roadmap attive)\n');
+ const prior=c.audit4 ? withK3.replace('\n## Fonti archiviate (non roadmap attive)\n',audit4Section(c.audit4)+'\n## Fonti archiviate (non roadmap attive)\n') : withK3;
  const body=c.refactor_hypothesis?prior+renderCognitiveRefactor(c.refactor_hypothesis):prior;
  const priorText=c.refactor_hypothesis?.continuation?body+renderContinuationPolicy(c.refactor_hypothesis.continuation):body;
  return c.refactor_hypothesis?.local_work_policy?priorText+renderLocalWorkPolicy(c.refactor_hypothesis.local_work_policy):priorText;
 }
 
 export function verifyCanonicalRoadmap(c,{legacySources=null}={}){
- const errors=[...verifyLocalDeliveryOverlay(c)];
+ const errors=[...verifyLocalDeliveryOverlay(c),...verifyK3PreflightOverlay(c)];
  const ids=['K0','K1','K2','K3','K4','K5'];
  if(c?.schema!=='ikant-edu-canonical-roadmap/1'||c?.authority!=='SINGLE_LIVE_EXECUTION_PLAN')errors.push('CANONICAL_AUTHORITY_MISSING');
  if(!Array.isArray(c?.stages)||c.stages.length!==6)return [...errors,'STAGE_COUNT_DRIFT'];

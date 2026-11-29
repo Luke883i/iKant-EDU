@@ -50,3 +50,38 @@ SBOM output contains an install snapshot and package identities, **not deploymen
 6. Roll back to prior pinned image, invalidate compromised tokens and verify no duplicate writes or leaked state; no implicit restart/merge permissions from this document.
 
 **Hard stop:** no auth, no official SDK interoperability, no trusted build digest, no correct scope, or no operator => **BLOCKED_EXTERNAL**, not PASS.
+
+## K3.PREFLIGHT (local target-native engineering only)
+
+The current implementation **still refuses any public bind** and does not create
+`render.yaml`, OAuth credentials, public access, release approval or an image
+rollback. The canonical stage K3 remains `NOT_DEPLOYED`. The source contract is
+[`contracts/k3-staging-preflight-dod.json`](../contracts/k3-staging-preflight-dod.json)
+and is an overlay in the existing [canonical roadmap](ROADMAP.md), not another
+release plan.
+
+`src/m2-loopback.mjs` now supports **opt-in** loopback `GET /readyz` returning
+exactly `{ "ready": true }`, without a bearer, user text, token, tool list or
+release identity. Defaults remain unchanged; `POST /readyz`, a hostile Origin,
+and an external Host/bind are rejected. This is a **local preflight route**,
+not Render readiness or a check of the live release digest.
+
+Run in a pinned clean Git tree:
+
+```sh
+node scripts/k3-contract-check.mjs
+node --test test/k3-staging-preflight.test.mjs
+node scripts/k3-staging-preflight.mjs
+node scripts/k3-preflight-mutants.mjs
+```
+
+The preflight reuses M2's sole scoped `ikant_turn` capability and StateVault:
+temporary EdDSA fixture A, rotated fixture B, then restored A. Tests verify
+readiness, denial of a retired key, unauthorized access, refusal of private
+MCP tools, two-principal isolation and idempotent retries. **Policy rollback**
+means a real local server restart with the previous verifier configuration,
+not rolling back a deployed image or recovering durable memory. Temporary
+keys remain in memory; the machine-readable receipt contains only finite
+result labels and the local Git source tree. The external DoD still requires
+an independent issuer, Render staging owner, live signed build digest,
+actual deploy rollback, security reviewer and human release authorization.

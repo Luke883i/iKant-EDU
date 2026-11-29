@@ -96,6 +96,14 @@ Questa sezione aggiorna la realizzazione K2 del software senza cambiare la basel
 
 **Dopo la qualificazione locale:** K3 → K4 → K5. **Gates esterni:** ChatGPT nativo BLOCKED_EXTERNAL, artefatto remoto NOT_ATTESTED, revisione terza BLOCKED_EXTERNAL. K2 identita globale: BLOCKED_EXTERNAL. Gli AND non si mediano.
 
+## K3.PREFLIGHT — staging locale, non deployment
+
+**BASE merged:** `0ebdf8ab4a1e25faeb9e5907bfc28ac0c506b7f0` (tree `c03e5313177e35fc9566b5f57e1ba355fd7cb54f`). **Slice:** `K3.PREFLIGHT`, `CANDIDATE_NEEDS_TARGET_CI`; unico owner MCP M2 su loopback. Il DoD è [contratto K3](../contracts/k3-staging-preflight-dod.json) e resta subordinato a questa roadmap.
+
+**Prove native:** `node scripts/k3-contract-check.mjs` · `node scripts/k3-staging-preflight.mjs` · `node scripts/k3-preflight-mutants.mjs`. Readiness minima opt-in, sola funzione ikant_turn, due identità sintetiche, replay e ripristino locale della configurazione; il test non verifica una reale immagine Render.
+
+**Fermate obbligatorie:** K3 globale `NOT_DEPLOYED`, identità reale `BLOCKED_EXTERNAL`, ChatGPT `NOT_CONNECTED`, autorizzazione rilascio `NOT_GRANTED`. Prossimo attore: `K3_EXTERNAL_STAGING_OWNER`. Nessun render.yaml o merge automatico.
+
 ## AUDIT4 — assorbimento semantico subordinato
 
 **Unica autorità di checkpoint:** questo contratto canonico K0–K5. [Registro integrale AUDIT4](AUDIT4_ABSORPTION.md) (derivato), [42 DoD e 39 finding originali](../contracts/audit4-reflection2-source.json), [indice di 55 evidenze](../contracts/audit4-evidence-index.json).
