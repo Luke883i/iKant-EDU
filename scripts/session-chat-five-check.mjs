@@ -36,8 +36,20 @@ export function inspectSessionChatFive({root=ROOT}={}){
   if(c.priorities?.some(p=>!p.source||!p.runtime||!p.external||!p.negative||!p.rollback))
     errors.push('CONTRACT_MISSING_AND_LEAF');
  }
+ // Require complete identifiers or clauses, not a permissive prefix:
+ // renamed foo_REMOVED must not satisfy the original foo owner token.
+ function exactTerm(text,term){
+  const idChar=/[A-Za-z0-9_$]/;
+  let pos=text.indexOf(term);
+  while(pos>=0){
+   const before=pos>0?text[pos-1]:'',after=text[pos+term.length]??'';
+   if(!idChar.test(before)&&!idChar.test(after))return true;
+   pos=text.indexOf(term,pos+1);
+  }
+  return false;
+ }
  function requireTokens(file,tokens,code){
-  if(tokens.some(token=>!source[file].includes(token)))errors.push(code);
+  if(tokens.some(token=>!exactTerm(source[file],token)))errors.push(code);
  }
  const install='project/INSTALL_SESSION_CHAT.md';
  requireTokens(install,['## K4.E · Cinque bisogni P1/P2','P1 K2','P1 diario',
