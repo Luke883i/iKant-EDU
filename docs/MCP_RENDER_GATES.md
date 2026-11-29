@@ -104,56 +104,56 @@ availability, limits and billing need a separate operator decision.
    enable DCR only if independently needed. WorkOS advertises the
    authentication-code + PKCE S256 metadata after provisioning.
 3. Register this **exact Resource Indicator** and make it default:
-   \`https://ikant-edu-mcp-staging.onrender.com/mcp\`. The issuer must use the
+   `https://ikant-edu-mcp-staging.onrender.com/mcp`. The issuer must use the
    tenant's real HTTPS AuthKit domain; there is no self-hosted OAuth endpoint.
-4. Confirm an actual public \`/.well-known/oauth-authorization-server\`,
-   \`/oauth2/jwks\`, and CIMD flag. Copy **public metadata only** into a
+4. Confirm an actual public `/.well-known/oauth-authorization-server`,
+   `/oauth2/jwks`, and CIMD flag. Copy **public metadata only** into a
    protected local file and run:
-   \`\`\`sh
+   ```sh
    node scripts/k3-oauth-issuer-preflight.mjs \
      --file=/private/public-workos-as-metadata.json \
      --issuer=https://YOUR_ACTUAL_AUTHKIT_DOMAIN \
      --mode=cimd --provider=workos
-   \`\`\`
-   \`SOURCE_METADATA_ONLY\` is not a login, grant or token test.
+   ```
+   `SOURCE_METADATA_ONLY` is not a login, grant or token test.
 5. After PR48 is independently reviewed and merged, deploy its exact main
    commit and read it back in Render; update the expected SHA **only after**
-   source attestation. Keep \`IKANT_RENDER_MCP_MODE=sealed\` at this stage.
+   source attestation. Keep `IKANT_RENDER_MCP_MODE=sealed` at this stage.
 6. Following separate owner/security acceptance, configure the following
-   Render environment variables before changing \`sealed\` to \`gated\`:
+   Render environment variables before changing `sealed` to `gated`:
 
    | Variable | Operator-reviewed value |
    | --- | --- |
-   | \`IKANT_RENDER_AUTH_PROVIDER\` | \`workos\` |
-   | \`IKANT_RENDER_TOKEN_ISSUER\` | \`https://YOUR_ACTUAL_AUTHKIT_DOMAIN\` |
-   | \`IKANT_RENDER_TOKEN_AUDIENCE\` | \`https://ikant-edu-mcp-staging.onrender.com/mcp\` |
-   | \`IKANT_RENDER_WORKOS_CLIENT_ID\` | \`https://chatgpt.com/oauth/client.json\` |
-   | \`IKANT_RENDER_ALLOWED_ORIGIN\` | \`https://chatgpt.com\` |
-   | \`IKANT_RENDER_EXPECTED_HEAD\` | Exact verified current **deployed Git SHA** |
-   | \`IKANT_RENDER_OPERATOR_ACK\` | \`EXTERNAL_REVIEW_REQUIRED_AND_ACCEPTED_BY_OPERATOR\` |
-   | \`IKANT_RENDER_MCP_MODE\` | **\`sealed\`**, then \`gated\` only after authorization |
+   | `IKANT_RENDER_AUTH_PROVIDER` | `workos` |
+   | `IKANT_RENDER_TOKEN_ISSUER` | `https://YOUR_ACTUAL_AUTHKIT_DOMAIN` |
+   | `IKANT_RENDER_TOKEN_AUDIENCE` | `https://ikant-edu-mcp-staging.onrender.com/mcp` |
+   | `IKANT_RENDER_WORKOS_CLIENT_ID` | `https://chatgpt.com/oauth/client.json` |
+   | `IKANT_RENDER_ALLOWED_ORIGIN` | `https://chatgpt.com` |
+   | `IKANT_RENDER_EXPECTED_HEAD` | Exact verified current **deployed Git SHA** |
+   | `IKANT_RENDER_OPERATOR_ACK` | `EXTERNAL_REVIEW_REQUIRED_AND_ACCEPTED_BY_OPERATOR` |
+   | `IKANT_RENDER_MCP_MODE` | **`sealed`**, then `gated` only after authorization |
 
-   Remove legacy \`IKANT_RENDER_TOKEN_KEY_ID\` and
-   \`IKANT_RENDER_TOKEN_PUBLIC_KEY_B64\` before selecting WorkOS.
-   \`RENDER_GIT_COMMIT\` and \`RENDER_EXTERNAL_HOSTNAME\` are set by Render.
+   Remove legacy `IKANT_RENDER_TOKEN_KEY_ID` and
+   `IKANT_RENDER_TOKEN_PUBLIC_KEY_B64` before selecting WorkOS.
+   `RENDER_GIT_COMMIT` and `RENDER_EXTERNAL_HOSTNAME` are set by Render.
    Never send passwords, client secrets, bearer tokens or private keys in chat.
 
 **Authorization rule, not a scope shortcut:** WorkOS CIMD users typically
 receive standard OpenID scopes rather than an arbitrary custom
-\`ikant:turn\` permission. The WorkOS-specific verifier demands an RS256 JWT
+`ikant:turn` permission. The WorkOS-specific verifier demands an RS256 JWT
 from the exact pinned HTTPS issuer/JWKS, an exact MCP resource audience, the
-single pinned ChatGPT CIMD client, a \`user_\` subject, a separate
-\`app_consent_\` session, \`openid\` scope, a valid signature and at most 600
+single pinned ChatGPT CIMD client, a `user_` subject, a separate
+`app_consent_` session, `openid` scope, a valid signature and at most 600
 seconds of token lifetime. **Only then** does it authorize the **existing
-single ephemeral** M2 \`ikant:turn\`. It rejects M2M and agent tokens, token
+single ephemeral** M2 `ikant:turn`. It rejects M2M and agent tokens, token
 exchange/actor claims, unsigned/expired/foreign tokens and incorrect JWKS.
 The historical EdDSA path remains independent and unchanged.
 
-**Pilot proof sequence after an authorized \`gated\` deployment:** protected
-resource metadata must advertise the authentic WorkOS issuer and \`openid\`;
+**Pilot proof sequence after an authorized `gated` deployment:** protected
+resource metadata must advertise the authentic WorkOS issuer and `openid`;
 anonymous/untrusted tokens must be 401; a real user must complete PKCE
 and consent in ChatGPT; the real connected client must discover exactly
-\`ikant_turn\` and execute two independent turns + retry. Inspect token
+`ikant_turn` and execute two independent turns + retry. Inspect token
 revocation/consent withdrawal and actual Render rollback separately.
 **A short-lived JWT is not proof of instantaneous revocation.** Do not mark
 K3/K4 global PASS from synthetic RSA fixtures, build CI or the metadata

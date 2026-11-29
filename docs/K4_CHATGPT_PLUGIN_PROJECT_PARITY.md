@@ -87,21 +87,21 @@ Do not call the example hostname above a deployable endpoint.
 
 The private ChatGPT plugin candidate is generated only after a **real**
 WorkOS AuthKit environment, exact resource indicator, user consent, approved
-\`gated\` Render service and independently checked live \`ikant_turn\` tool
-discovery. WorkOS CIMD usually provides \`openid offline_access\`, not an
-automatically granted custom \`ikant:turn\` scope; the WorkOS verifier maps
+`gated` Render service and independently checked live `ikant_turn` tool
+discovery. WorkOS CIMD usually provides `openid offline_access`, not an
+automatically granted custom `ikant:turn` scope; the WorkOS verifier maps
 only an authentic, user-consented, exact-audience **ChatGPT client** token
 to the bounded internal capability.
 
 On an approved, pinned checkout after live source, OAuth and tool acceptance:
 
-\`\`\`sh
+```sh
 node scripts/prepare-ikant-plugin.mjs \
   --provider=workos \
   --endpoint=https://ikant-edu-mcp-staging.onrender.com/mcp \
   --oauth-mode=cimd \
   --out=/operator/new/private-ikant-plugin
-\`\`\`
+```
 
 The result remains **CANDIDATE_ONLY**. Hand the directory to
 Plugin Creator through the authenticated/private plugin save flow only
