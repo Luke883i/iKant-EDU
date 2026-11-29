@@ -11,18 +11,18 @@
 For the first Frankfurt/Free deployment, a human operator can check the real
 public **sealed** surface without Chrome developer tools or copy/paste:
 [GitHub Actions: K3 S0 sealed operator probe](../.github/workflows/k3-s0-operator-probe.yml)
-is deliberately **manual-only** (\`workflow_dispatch\`). After this workflow
+is deliberately **manual-only** (`workflow_dispatch`). After this workflow
 exists on the default branch, run it from GitHub Actions -> Run workflow.
 Or run the identical unauthenticated check from an approved Node 22 checkout:
 
-\`\`\`sh
+```sh
 node scripts/k3-s0-public-probe.mjs --url=https://ikant-edu-mcp-staging.onrender.com/
-\`\`\`
+```
 
-It checks \`GET /healthz = 200\`, \`GET /mcp = 503\`, \`POST /mcp = 503\`
-and \`GET /.well-known/oauth-protected-resource = 404\`, including expected
+It checks `GET /healthz = 200`, `GET /mcp = 503`, `POST /mcp = 503`
+and `GET /.well-known/oauth-protected-resource = 404`, including expected
 **SEALED/MCP_NOT_ADMITTED** response bodies. Incorrect status or disclosure
-is \`REFUTED\`; network failure or idle wake-up timeout is \`INCONCLUSIVE\`,
+is `REFUTED`; network failure or idle wake-up timeout is `INCONCLUSIVE`,
 never a false red deployment verdict nor a PASS. It sends **no bearer token**
 and performs no state-changing MCP call. This is **not** a periodic ping or a
 keep-awake mechanism for Render Free.
@@ -34,52 +34,52 @@ inspect signed build provenance and, when authorized, run a rollback drill.
 
 ### S1 provider compatibility before provisioning credentials
 
-The current \`src/m2-identity.mjs\` accepts a **very specific** access-token
-profile: Ed25519/EdDSA signature, JWT \`typ=at+jwt\`, an operator-pinned
-\`kid\` and public key, exact issuer, \`aud\` equal to
-\`https://ikant-edu-mcp-staging.onrender.com/mcp\`, exact \`ikant:turn\` scope
+The current `src/m2-identity.mjs` accepts a **very specific** access-token
+profile: Ed25519/EdDSA signature, JWT `typ=at+jwt`, an operator-pinned
+`kid` and public key, exact issuer, `aud` equal to
+`https://ikant-edu-mcp-staging.onrender.com/mcp`, exact `ikant:turn` scope
 and a maximum 600-second token lifespan. It is **not** a general RS256/OIDC
 verifier. An OAuth provider that works with ChatGPT does **not** therefore
 necessarily work with the current iKant verifier.
 
-Before any switch to \`gated\`, the authorization owner must obtain the real
+Before any switch to `gated`, the authorization owner must obtain the real
 issuer's public OAuth/OIDC metadata, create an actual consent-capable client,
-confirm authorization code + **PKCE S256**, exact \`resource\`/audience, scopes,
+confirm authorization code + **PKCE S256**, exact `resource`/audience, scopes,
 client identity mode (CIMD, DCR or an independently registered client), refresh
 and revocation. Use the new **offline metadata shape preflight**:
 
-\`\`\`sh
+```sh
 node scripts/k3-oauth-issuer-preflight.mjs \
   --file=/operator/public-issuer-metadata.json \
   --issuer=https://ACTUAL_REVIEWED_ISSUER \
   --mode=cimd
-\`\`\`
+```
 
 The input file is **public issuer metadata**, never tokens, client secrets,
 passwords, private keys or user records. For a DCR-capable issuer use
-\`--mode=dcr\`; for an operator-preregistered OAuth public client use
-\`--mode=provided\`. This preflight checks metadata syntax and required
-capabilities but returns only \`SOURCE_METADATA_ONLY\`, **never** a live
+`--mode=dcr`; for an operator-preregistered OAuth public client use
+`--mode=provided`. This preflight checks metadata syntax and required
+capabilities but returns only `SOURCE_METADATA_ONLY`, **never** a live
 OAuth pass. The operator must then independently test a real token's signature,
 issuer, audience, scope, expiry, access-token header format and revocation;
-otherwise \`BLOCKED_EXTERNAL\` remains.
+otherwise `BLOCKED_EXTERNAL` remains.
 
 Candidate identity options require different engineering:
 - Managed Auth0 has ChatGPT-facing CIMD/resource-parameter capabilities but
   commonly uses RS256; using it requires **separately reviewed verifier
   compatibility changes** rather than assuming the current EdDSA key works.
-- Keycloak offers configurable access-token \`at+jwt\`, EdDSA and experimental
+- Keycloak offers configurable access-token `at+jwt`, EdDSA and experimental
   MCP/CIMD/resource-indicator features, but it also requires **an independently
   hosted and secured identity service**. Configuration must be verified on the
   chosen instance and version.
 - Never create a local mock issuer or test signing key and label it a real
   consent/authorization service. Until identity provider, policy and live
   negative tests are independently accepted, **leave
-  \`IKANT_RENDER_MCP_MODE=sealed\`**.
+  `IKANT_RENDER_MCP_MODE=sealed`**.
 
 For ChatGPT installation, a private plugin becomes usable only after its
 connected HTTPS MCP endpoint passes authentication/discovery, exactly one
-\`ikant_turn\` is visible, a real user consents, two real turns plus a replay
+`ikant_turn` is visible, a real user consents, two real turns plus a replay
 are independently witnessed, and the workspace permits plugin creation.
 This is not the same as submitting a public listing. On Render Free a new
 request wakes a sleeping process, but a roughly minute-long cold start may
