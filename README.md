@@ -10,7 +10,7 @@ A language model can produce a plausible sentence without revealing the internal
 
 **The admission black box can shrink.** Around a replaceable LLM, the existing Node core coordinates bounded intent, attributed sources, contradictions, permitted memory, constraints and revision conditions. Its code and tests expose some of the rules; scoped receipts connect the actual request, accepted answer and state of a turn. That changes part of the interaction from an outcome merely observed to a procedure that can be inspected, challenged and corrected.
 
-A contested source is not automatically an established fact; a contradictory claim can remain contested rather than being silently harmonized. A receipt lets an auditor check *which bytes and state were accepted under local rules*, not whether every assertion is true or why a neural network chose each word. **Local auditability is more than a log, but less than complete semantic explainability.**
+Contested sources are not established facts; contradictions remain visible. Receipts audit *which bytes and state local rules accepted*, not whether assertions are true or why the neural network chose its words. **Local auditability is more than a log, but less than complete semantic explainability.**
 
 ## The value proposition — and its price
 
@@ -81,6 +81,7 @@ Local tests can show particular admission, refusal, attribution, state and recei
 | Answer presentation and source qualification | [OneShell presentation](project/ONESHELL_PRESENTATION.md), [offline handoff](project/INSTALL_SESSION_CHAT.md) |
 | Studies, falsifiers and limits | [V5 scientific dossier](docs/V5_CORA_SCIENTIFIC_HARDENING.md), [V6 same-model protocol](docs/V6_SAME_LLM_COORDINATION.md), [tests](test/) |
 | Integration-specific design and constraints | [Documentation index](docs/INDEX.md), [MCP technical release contract](docs/MCP_R10_RELEASE_GATE.md) |
+| Render (sealed, manual) | [Runbook](docs/MCP_RENDER_GATES.md) · [Blueprint](render.yaml) |
 
 [Diario cognitivo: contratto e limiti](docs/DIARIO_EPISTEMIC_SUPERIORITY.md).
 

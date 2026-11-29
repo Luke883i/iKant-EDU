@@ -22,7 +22,7 @@ const mutations=[
   anchor:'"merge_commit": "b4b87d4e87689ca02db13aa73c847cd2f89089bc"',
   change:'"merge_commit": "ffffffffffffffffffffffffffffffffffffffff"',expect:'K3H S02'},
  {id:'STALE_MCP_VERSION',path:'docs/MCP_RENDER_GATES.md',
-  anchor:"MCP_PROTOCOL_VERSION='2026-07-28'",change:"MCP_PROTOCOL_VERSION='2025-06-18'",expect:'K3H S02'},
+  anchor:"M2_PROTOCOL_VERSION='2026-07-28'",change:"MCP_PROTOCOL_VERSION='2025-06-18'",expect:'K3H S02'},
  {id:'FALSE_RESTART_IDEMPOTENCE',path:'contracts/k3-staging-hardening-dod.json',
   anchor:'"restart_idempotency": "NOT_ATTESTED"',change:'"restart_idempotency": "PASS_GLOBAL"',expect:'K3H S01'},
  {id:'ERASE_HARDEN_CI',path:'.github/workflows/ci.yml',

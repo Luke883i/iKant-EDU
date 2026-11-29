@@ -24,7 +24,7 @@ CASES=[
  ('readme_native_lie','README.md','**not** automatically connected to ChatGPT','**is** automatically connected to ChatGPT','AUTHORITY_BOUNDARY_DOC_DRIFT_README'),
  ('readiness_deployed_lie','docs/MCP_RELEASE_READINESS.md','NOT_DEPLOYED / NOT_ATTESTED','DEPLOYED / VERIFIED','AUTHORITY_BOUNDARY_DOC_DRIFT_docs/MCP_RELEASE_READINESS.md'),
  ('guide_hook_lie','docs/MCP_FIRST_DEVELOPER.md','not ChatGPT installation','is ChatGPT installation','AUTHORITY_BOUNDARY_DOC_DRIFT_docs/MCP_FIRST_DEVELOPER.md'),
- ('runbook_live_lie','docs/MCP_RENDER_GATES.md','intentionally no working','already working','AUTHORITY_BOUNDARY_DOC_DRIFT_docs/MCP_RENDER_GATES.md')]
+ ('runbook_live_lie','docs/MCP_RENDER_GATES.md','DEFAULT_SEALED_NOT_DEPLOYED','MCP_DEPLOYED_AND_ACCEPTED','AUTHORITY_BOUNDARY_DOC_DRIFT_docs/MCP_RENDER_GATES.md')]
 
 def audit(path):
  r=subprocess.run(['node','scripts/mcp-release-audit.mjs','--check'],cwd=path,stdout=subprocess.PIPE,stderr=subprocess.PIPE,text=True,timeout=8)

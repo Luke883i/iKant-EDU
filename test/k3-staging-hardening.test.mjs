@@ -131,7 +131,7 @@ test('K3H S02: merged source metadata and documentation are truthful and singula
  const forgedCi=structuredClone(canonical);forgedCi.k3_hardening.postmerge_ci.runtime_witness='NOT_ATTESTED_PENDING';
  assert.match(verifyK3HardeningOverlay(forgedCi).join(','),/K3_HARDEN_POSTMERGE_CI_DRIFT/);
  const guide=readFileSync(new URL('../docs/MCP_RENDER_GATES.md',import.meta.url),'utf8');
- assert.match(guide,/MCP_PROTOCOL_VERSION='2026-07-28'/);
+ assert.match(guide,/M2_PROTOCOL_VERSION='2026-07-28'/);
  const installation=readFileSync(new URL('../project/INSTALL_SESSION_CHAT.md',import.meta.url),'utf8');
  assert.match(installation,/Repository visibility is PUBLIC/);
  assert.doesNotMatch(installation,/Repository visibility is PRIVATE/);

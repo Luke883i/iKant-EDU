@@ -1,0 +1,152 @@
+/**
+ * Render-only HTTPS-edge adapter for the existing local M2 gateway.
+ * Render terminates TLS; this public process binds $PORT and forwards only an
+ * explicitly operator-gated /mcp request to the private M2 loopback listener.
+ * No OAuth issuer, deployment authority, persistent state or new tool is made.
+ */
+import {createServer,request as httpRequest} from 'node:http';
+import {createPinnedEdDsaVerifier} from './m2-identity.mjs';
+import {runM2Loopback} from './m2-loopback.mjs';
+import {fileURLToPath} from 'node:url';
+
+const SHA=/^[a-f0-9]{40}$/;
+const HOST=/^[a-z0-9](?:[a-z0-9.-]{0,251}[a-z0-9])?$/;
+const MAX_BODY=16384;
+const ERR=code=>new Error('RENDER_INGRESS_'+code);
+const noSecrets={'Cache-Control':'no-store','X-Content-Type-Options':'nosniff','Referrer-Policy':'no-referrer'};
+const isHTTPS=x=>typeof x==='string'&&/^https:\/\/[A-Za-z0-9.-]+(?::[0-9]+)?(?:\/[A-Za-z0-9._~/-]*)?$/.test(x);
+function pemFromBase64(value){
+ if(typeof value!=='string'||value.length>8192||!/^[A-Za-z0-9+/]+={0,2}$/.test(value))throw ERR('PUBLIC_KEY_REQUIRED');
+ const bytes=Buffer.from(value,'base64');
+ if(bytes.toString('base64')!==value||bytes.length>4096)throw ERR('PUBLIC_KEY_INVALID');
+ return bytes.toString('utf8');
+}
+export function validateRenderIngressConfig(env=process.env){
+ const mode=env.IKANT_RENDER_MCP_MODE??'sealed';
+ if(!['sealed','gated'].includes(mode))throw ERR('MODE_INVALID');
+ const port=Number(env.PORT??10000);
+ if(!Number.isInteger(port)||port<0||port>65535)throw ERR('PORT_INVALID');
+ if(mode==='sealed')return Object.freeze({mode,port,host:'0.0.0.0',source:'NOT_ATTESTED'});
+ if(env.IKANT_RENDER_OPERATOR_ACK!=='EXTERNAL_REVIEW_REQUIRED_AND_ACCEPTED_BY_OPERATOR')
+  throw ERR('OPERATOR_ACK_REQUIRED');
+ const expectedHead=env.IKANT_RENDER_EXPECTED_HEAD;
+ const sourceHead=env.RENDER_GIT_COMMIT;
+ if(!SHA.test(expectedHead??'')||!SHA.test(sourceHead??'')||expectedHead!==sourceHead)
+  throw ERR('SOURCE_PIN_REQUIRED');
+ const publicHostname=env.RENDER_EXTERNAL_HOSTNAME;
+ if(typeof publicHostname!=='string'||!HOST.test(publicHostname)||publicHostname.includes('..')||publicHostname!==publicHostname.toLowerCase())
+  throw ERR('PUBLIC_HOST_REQUIRED');
+ const allowedOrigin=env.IKANT_RENDER_ALLOWED_ORIGIN??'';
+ if(allowedOrigin&&!isHTTPS(allowedOrigin))throw ERR('ORIGIN_INVALID');
+ const issuer=env.IKANT_RENDER_TOKEN_ISSUER;
+ const audience=env.IKANT_RENDER_TOKEN_AUDIENCE;
+ const keyId=env.IKANT_RENDER_TOKEN_KEY_ID;
+ if(!isHTTPS(issuer)||!isHTTPS(audience))throw ERR('ISSUER_OR_AUDIENCE_INVALID');
+ let verifier;
+ try{verifier=createPinnedEdDsaVerifier({issuer,audience,keyId,
+  publicKeyPem:pemFromBase64(env.IKANT_RENDER_TOKEN_PUBLIC_KEY_B64)});}
+ catch{throw ERR('PINNED_VERIFIER_INVALID');}
+ return Object.freeze({mode,port,host:'0.0.0.0',expectedHead,publicHostname,
+  allowedOrigins:allowedOrigin?[allowedOrigin]:[],verifier,source:'PINNED_RENDER_COMMIT_NOT_SIGNED_ATTESTATION'});
+}
+
+function respond(res,status,body=null,headers={}){
+ if(res.headersSent||res.writableEnded||res.destroyed)return;
+ res.writeHead(status,{...noSecrets,...headers,...(body===null?{}:{'Content-Type':'application/json'})});
+ res.end(body===null?'':JSON.stringify(body));
+}
+async function readInput(req){
+ const len=req.headers['content-length'];
+ if(len!==undefined&&(!/^\d+$/.test(len)||Number(len)>MAX_BODY))throw ERR('BODY_LIMIT');
+ const chunks=[];let size=0;
+ for await(const chunk of req){size+=chunk.length;if(size>MAX_BODY)throw ERR('BODY_LIMIT');chunks.push(chunk);}
+ return Buffer.concat(chunks);
+}
+async function forwardToLocal(req,res,port,allowedOrigins){
+ const allowed=new Set(['authorization','content-type','accept','mcp-method','mcp-name','mcp-protocol-version']);
+ const headers={'Host':`127.0.0.1:${port}`};
+ for(const [key,value] of Object.entries(req.headers))if(allowed.has(key)&&typeof value==='string')headers[key]=value;
+ if(req.headers.origin&&allowedOrigins.includes(req.headers.origin))headers.Origin=req.headers.origin;
+ let body;
+ try{body=await readInput(req);}catch{respond(res,413);return;}
+ headers['Content-Length']=String(body.length);
+ await new Promise(resolve=>{
+  const proxy=httpRequest({hostname:'127.0.0.1',port,path:'/mcp',method:req.method,
+   headers,timeout:5500},upstream=>{
+   const chunks=[];let size=0,overflow=false;
+   upstream.on('data',c=>{size+=c.length;if(size>131072){overflow=true;upstream.destroy();return;}chunks.push(c);});
+   upstream.on('end',()=>{
+    if(overflow){respond(res,502);resolve();return;}
+    const result=Buffer.concat(chunks);
+    const passthrough={};
+    for(const key of ['content-type','www-authenticate','allow','access-control-allow-origin','access-control-allow-methods','access-control-allow-headers','vary']){
+     if(typeof upstream.headers[key]==='string')passthrough[key]=upstream.headers[key];
+    }
+    if(!res.headersSent&&!res.destroyed){res.writeHead(upstream.statusCode??502,{...noSecrets,...passthrough});res.end(result);}
+    resolve();
+   });
+   upstream.on('error',()=>{respond(res,502);resolve();});
+  });
+  proxy.on('timeout',()=>proxy.destroy());
+  proxy.on('error',()=>{respond(res,503);resolve();});
+  proxy.end(body);
+ });
+}
+
+/** Starts a sealed web service by default. Public MCP is not unlocked by the
+ * mere presence of a Render URL: explicit policy plus pinned issuer required. */
+export async function startRenderIngress({env=process.env}={}){
+ const policy=validateRenderIngressConfig(env);
+ let gateway=null;
+ if(policy.mode==='gated'){
+  gateway=runM2Loopback({host:'127.0.0.1',port:0,allowedOrigins:policy.allowedOrigins,
+   verifyAccessToken:policy.verifier,readinessProbe:true,maxClients:64,maxInFlight:4});
+  if(!gateway.server.listening)await new Promise((resolve,reject)=>{
+   gateway.server.once('listening',resolve);gateway.server.once('error',reject);
+  });
+ }
+ let draining=false;
+ const server=createServer(async(req,res)=>{
+  if(req.url==='/healthz'&&req.method==='GET'){
+   respond(res,draining?503:200,{ready:!draining,mode:policy.mode==='sealed'?'SEALED':'GATED',
+    mcp:policy.mode==='sealed'?'DENIED':'PINNED_TOKEN_REQUIRED'});
+   return;
+  }
+  if(req.url!=='/mcp'){respond(res,404);return;}
+  if(draining){respond(res,503);return;}
+  if(policy.mode==='sealed'){respond(res,503,{error:'MCP_NOT_ADMITTED'});return;}
+  if(req.headers.host?.toLowerCase()!==policy.publicHostname){respond(res,403);return;}
+  if(req.headers.origin&&!policy.allowedOrigins.includes(req.headers.origin)){respond(res,403);return;}
+  if(!['POST','OPTIONS'].includes(req.method)){respond(res,405);return;}
+  try{await forwardToLocal(req,res,gateway.server.address().port,policy.allowedOrigins);}
+  catch{respond(res,503);}
+ });
+ server.requestTimeout=7000;
+ server.headersTimeout=8000;
+ server.keepAliveTimeout=2000;
+ try{await new Promise((resolve,reject)=>{
+  server.once('error',reject);server.listen(policy.port,'0.0.0.0',()=>{server.off('error',reject);resolve();});
+ });}catch(e){if(gateway)gateway.server.close();throw e;}
+ let closed=false;
+ const close=async()=>{
+  if(closed)return;closed=true;draining=true;
+  await new Promise(resolve=>server.close(()=>resolve()));
+  if(gateway)await new Promise(resolve=>gateway.server.close(()=>resolve()));
+ };
+ return Object.freeze({server,mode:policy.mode,close,source:policy.source,
+  mcpTools:gateway?gateway.exposedTools:[]});
+}
+
+async function main(){
+ const runtime=await startRenderIngress();
+ process.stdout.write(JSON.stringify({schema:'ikant-render-deployment-entrypoint/1',
+  mode:runtime.mode,port:runtime.server.address().port,
+  mcp:'REQUIRES_EXTERNAL_OAUTH_AND_DEPLOYMENT_ACCEPTANCE',
+  source_attestation:'NOT_ATTESTED_BY_ENTRYPOINT'})+'\n');
+ let ending=false;
+ const shutdown=()=>{if(ending)return;ending=true;runtime.close().catch(()=>{process.exitCode=1;});};
+ process.on('SIGTERM',shutdown);process.on('SIGINT',shutdown);
+}
+if(process.argv[1]===fileURLToPath(import.meta.url))main().catch(()=>{
+ console.error('RENDER_INGRESS_STARTUP_DENIED');process.exitCode=1;
+});
