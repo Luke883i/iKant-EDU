@@ -93,9 +93,10 @@ function validateMetadata(req,body){
  }else if(req.headers['mcp-name'])throw rpc(-32020,'HeaderMismatch');
  return body;
 }
-export function runM2Loopback({port=0,host='127.0.0.1',allowedOrigins=[],verifyAccessToken,vault=new StateVault(),maxClients=128,maxInFlight=8,bodyReadDeadlineMs=5000}={}){
+export function runM2Loopback({port=0,host='127.0.0.1',allowedOrigins=[],verifyAccessToken,vault=new StateVault(),maxClients=128,maxInFlight=8,bodyReadDeadlineMs=5000,readinessProbe=false}={}){
  if(host!=='127.0.0.1')throw new TypeError('M2_PUBLIC_BIND_FORBIDDEN');
  if(typeof verifyAccessToken!=='function')throw new TypeError('M2_TRUSTED_VERIFIER_REQUIRED');
+ if(typeof readinessProbe!=='boolean')throw new TypeError('M2_READINESS_PROBE_INVALID');
  if(!Array.isArray(allowedOrigins)||allowedOrigins.some(x=>typeof x!=='string'||!/^https:\/\/[A-Za-z0-9.-]+(?::[0-9]+)?$/.test(x)))
   throw new TypeError('M2_ALLOWED_ORIGINS_INVALID');
  if(!Number.isSafeInteger(maxClients)||maxClients<1||maxClients>256)throw new TypeError('M2_CLIENT_LIMIT_INVALID');
@@ -116,6 +117,12 @@ export function runM2Loopback({port=0,host='127.0.0.1',allowedOrigins=[],verifyA
   let hostName;
   try{hostName=new URL('http://'+req.headers.host).hostname;}catch{send(400);return;}
   if(hostName!=='127.0.0.1'){send(403);return;}
+  // K3 opt-in local readiness: no principal, token, tool list or source identity.
+  // Public bind and external deployment remain forbidden by the parent guard.
+  if(req.url==='/readyz'){
+   if(!readinessProbe||req.method!=='GET'){send(404);return;}
+   send(200,{ready:true});return;
+  }
   if(req.url!=='/mcp'){send(404);return;}
   if(req.method==='OPTIONS'){
    if(!origin){send(400);return;}
