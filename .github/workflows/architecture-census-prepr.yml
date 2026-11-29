@@ -35,3 +35,39 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - run: test -n "${{ needs.derive-receipt.outputs.exact }}"
+  scoped-target-tests:
+    runs-on: ubuntu-latest
+    outputs:
+      first_result: ${{ steps.diagnostic.outputs.first_result }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Run all architecture target tests without suppressing failures
+        shell: bash
+        run: |
+          set -o pipefail
+          node --test test/architecture*.test.mjs 2>&1 | tee "$RUNNER_TEMP/architecture-target.tap"
+      - name: Native first-result readback (non-voting)
+        id: diagnostic
+        if: always()
+        shell: bash
+        run: |
+          p="$RUNNER_TEMP/architecture-target.tap"
+          if test -f "$p"; then
+            first="$(awk '/^not ok [0-9]+ - / {sub(/^not ok [0-9]+ - /,"");print;exit}' "$p" | tr -cd '[:alnum:] _-' | tr ' ' '_' | cut -c 1-75)"
+          else
+            first=LOG_MISSING
+          fi
+          if test -z "$first"; then first=ALL_TESTS_PASS; fi
+          printf 'first_result=%s\n' "$first" >> "$GITHUB_OUTPUT"
+  scoped-readback:
+    needs: scoped-target-tests
+    if: always()
+    runs-on: ubuntu-latest
+    name: ${{ needs.scoped-target-tests.outputs.first_result }}
+    steps:
+      - run: echo 'Scoped tests are not global DoD acceptance.'
