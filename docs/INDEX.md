@@ -37,7 +37,7 @@ This index separates **how to use**, **how to operate**, **how it works**, and *
 - [MCP release reticular audit, interfaces and blocked gates](MCP_RELEASE_READINESS.md)
 - [M2 protocol/security opt-in candidate, 19-DoD, verification and external STOP](M2_SECURITY_PROTOCOL.md)
 - [New developer reproducible first turn and maintenance guide](MCP_FIRST_DEVELOPER.md)
-- [Conditional Render staging, SBOM and external connection gate](MCP_RENDER_GATES.md)
+- [Render deployment-ready sealed Blueprint, operator checklist, SBOM and external connection gate](MCP_RENDER_GATES.md) — default /mcp denied; no automatic deployment.
 - [R10 historical release AND-DoD, not current execution roadmap](../contracts/mcp-release-roadmap-r10.json)
 
 ## Reference — inspect the exact contract

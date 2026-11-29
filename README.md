@@ -81,5 +81,6 @@ Local tests can show particular admission, refusal, attribution, state and recei
 | Answer presentation and source qualification | [OneShell presentation](project/ONESHELL_PRESENTATION.md), [offline handoff](project/INSTALL_SESSION_CHAT.md) |
 | Studies, falsifiers and limits | [V5 scientific dossier](docs/V5_CORA_SCIENTIFIC_HARDENING.md), [V6 same-model protocol](docs/V6_SAME_LLM_COORDINATION.md), [tests](test/) |
 | Integration-specific design and constraints | [Documentation index](docs/INDEX.md), [MCP technical release contract](docs/MCP_R10_RELEASE_GATE.md) |
+| Render deployment preparation (sealed by default, no automatic release) | [Render staging runbook and controls](docs/MCP_RENDER_GATES.md), [Blueprint](render.yaml), [ingress owner](src/render-ingress.mjs) — neither OAuth nor deployment nor ChatGPT is attested. |
 
 **The central distinction:** the language generator stays internally opaque; the local system that admits and governs its output becomes *partly auditable*. The useful margin, cost and limits must be falsified, not advertised as already measured.

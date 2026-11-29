@@ -1,8 +1,10 @@
 > **RUNBOOK CONDIZIONALE, NON ROADMAP:** tunnel e Render sono scenari storici; la sequenza canonica seleziona Render staging in [Roadmap unica](ROADMAP.md) ([fonte](../contracts/canonical-roadmap.json)). Un URL o un gateway locale non autorizzano OAuth, deploy o connessione.
 
-# Render staging design for MCP: conditional runbook, not deployable as-is
+# Render staging design for MCP: sealed deployable shell, not an accepted MCP release
 
-Current state: `src/server.mjs#runHttp` is **loopback-only**, `MCP_PROTOCOL_VERSION='2026-07-28'`, bearer-protected health, and private state can be read with some tools. Therefore **there is intentionally no working `render.yaml` or production start command**. This document is the acceptance contract for a future minimal release PR, not deployment authorization.
+**DEFAULT_SEALED_NOT_DEPLOYED.** A Render Blueprint (`render.yaml`) and a bounded public web entrypoint (`src/render-ingress.mjs`) now exist. The public entrypoint is SEALED by default: `/healthz` returns a minimal readiness response and `/mcp` returns HTTP 503 without starting the MCP core. This is deployment *preparation*, not an authorized Render deployment, independent OAuth, user consent, or native ChatGPT connection.
+
+`src/server.mjs#runHttp` remains deliberately loopback-only and still carries the historical 11-tool interface. `src/m2-loopback.mjs` stays strictly local with just `ikant_turn` and `M2_PROTOCOL_VERSION='2026-07-28'`. The Render entrypoint may forward to **that existing local M2** only with explicitly configured pinned access-token verification, matching source commit and operator-controlled gating. This is not an OAuth authorization server and cannot independently establish revocation or consent.
 
 ## Path A: fastest safe connection experiment
 
@@ -53,9 +55,9 @@ SBOM output contains an install snapshot and package identities, **not deploymen
 
 ## K3.PREFLIGHT (local target-native engineering only)
 
-The current implementation **still refuses any public bind** and does not create
+The K3.PREFLIGHT implementation **refuses every public bind**, and at that historical slice did not create
 `render.yaml`, OAuth credentials, public access, release approval or an image
-rollback. The canonical stage K3 remains `NOT_DEPLOYED`. The source contract is
+rollback. The later sealed Render adapter is a separate, subordinate candidate. The canonical stage K3 remains `NOT_DEPLOYED`. The source contract is
 [`contracts/k3-staging-preflight-dod.json`](../contracts/k3-staging-preflight-dod.json)
 and is an overlay in the existing [canonical roadmap](ROADMAP.md), not another
 release plan.
@@ -161,3 +163,73 @@ actual deployed-image rollback. Until separate owner decisions and witnesses,
 K1 global remains OPEN, K2 external BLOCKED_EXTERNAL and K3 NOT_DEPLOYED.
 Rollback of this slice is a code revert, not a cloud rollout. No deployment
 commands, `render.yaml`, long-lived secrets or external effects are authorized.
+
+
+## K3.RENDER_DEPLOYMENT_READINESS — operator-controlled preparation, no automatic release
+
+This is a **subordinate K3 engineering slice**, not a second roadmap. Two different concepts
+must never be conflated: a **deployable sealed Web Service** and a **usable authorized MCP
+service**. Only the former can be prepared without external accounts, identity and release
+permission. K3 global remains `NOT_DEPLOYED`; K4.M remains `NOT_CONNECTED`.
+
+### How to prepare Render safely (for the service owner)
+
+1. Review and merge this source-only PR after the repository CI qualifies it. On Render,
+   select **New > Blueprint** and connect `Luke883i/iKant-EDU` with root `render.yaml`.
+   The Blueprint describes a **Node 22.22.0 Web Service**, single instance,
+   `npm ci --ignore-scripts`, `node src/render-ingress.mjs`, `GET /healthz`, and
+   **`autoDeployTrigger: off`**. Creating the Blueprint may itself create a live,
+   publicly reachable *sealed* service; do not authorize it without an operator decision.
+2. For initial admission leave `IKANT_RENDER_MCP_MODE` **UNSET**. The code defaults to
+   `sealed` and does **not** start M2. After an explicitly authorized manual deploy,
+   `https://<actual-render-hostname>/healthz` should return
+   `{"ready":true,"mode":"SEALED","mcp":"DENIED"}`. A POST to `/mcp`
+   must return **503**. Unknown paths must be 404. **This proves only that the sealed
+   process started**; the 200 health status is NOT proof of MCP connectivity.
+3. Before contemplating `gated`, commission an external OAuth/identity owner to
+   provide a trusted Ed25519 token issuer, **real user consent, scoped JWT access
+   tokens, revocation policy and independent tenant tests**. These are **not provided
+   by the repository**; an operator acknowledgement flag is not independent review.
+4. Only after review, a service operator may add the following values in **Render
+   Dashboard > Environment** (not in Git, a Blueprint or chat):
+   `IKANT_RENDER_MCP_MODE=gated`, `IKANT_RENDER_OPERATOR_ACK=` followed by the exact
+   documented acknowledgement, `IKANT_RENDER_EXPECTED_HEAD=<full reviewed Git SHA>`,
+   `IKANT_RENDER_TOKEN_ISSUER=<https issuer>`,
+   `IKANT_RENDER_TOKEN_AUDIENCE=<https resource>`,
+   `IKANT_RENDER_TOKEN_KEY_ID=<reviewed kid>`,
+   `IKANT_RENDER_TOKEN_PUBLIC_KEY_B64=<base64 PEM public key>`, and optionally
+   `IKANT_RENDER_ALLOWED_ORIGIN=<approved HTTPS origin>`. Render supplies
+   `RENDER_EXTERNAL_HOSTNAME`, `RENDER_GIT_COMMIT` and `PORT`; the entrypoint
+   verifies an **exact** SHA match before enabling gated mode. Use only
+   **PUBLIC** verification keys here; never store a private signing key in this
+   service. The acknowledgement value is
+   `EXTERNAL_REVIEW_REQUIRED_AND_ACCEPTED_BY_OPERATOR`; it is an operator claim,
+   NOT a cryptographic receipt of external approval.
+5. The only exposed MCP path is `/mcp`; the adapter forwards bounded bodies and an
+   explicit header allowlist to the existing loopback M2 server, without trusting
+   caller-supplied forwarded headers or revealing private error messages. M2 then
+   verifies issuer, audience, Ed25519 signature, expiry, scope and identity.
+   Only `ikant_turn` is available; no persistence, media, export, extra tool or
+   self-issued OAuth server is added. A host URL alone is never a client integration.
+6. Obtain independent TLS, token revocation, genuine client, supply-chain HEAD to
+   live deploy digest and rollback witnesses. Render's manual rollback must restore
+   a previously recorded, approved release, not just revert a local config. The
+   repository alone cannot prove a Render image digest or OAuth/ChatGPT acceptance.
+
+### Owner-native gates (before any real Render action)
+
+```sh
+node --test test/render-ingress.test.mjs
+node scripts/k3-render-readiness-check.mjs
+node scripts/k3-render-readiness-mutants.mjs
+node scripts/k3-release-check.mjs
+node scripts/k4-dual-surface-check.mjs
+```
+
+**Boundaries:** Render TLS terminates at its edge; this application listens on
+`0.0.0.0:$PORT` to receive *proxy traffic*, while the sensitive MCP owner
+continues listening privately on `127.0.0.1`. One instance is intentional:
+in-memory request IDs do **not** survive restarts or scaling. No operator
+permission, signature, secret, real deployment or ChatGPT connection has been
+materialized here. In a revoked/uncertain state revert to `sealed`, revoke
+tokens at the actual issuer and use the Render rollback UI under human control.

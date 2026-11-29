@@ -19,7 +19,7 @@ const flags={
  mcp_postcommit:code.includes('MCP_TURN_RECEIPT_MISMATCH'),
  mcp_http_accept_sse:code.includes("accept.includes('text/event-stream')"),
  mcp_public_oauth_implemented:false,
- mcp_render_adapter_implemented:false,
+ mcp_render_adapter_implemented:existsSync(resolve(root,'src/render-ingress.mjs')),
  deployment_attested:false,
  chatgpt_plugin_connected_attested:false,
 };
@@ -60,7 +60,7 @@ if(process.argv.includes('--check')){
   ['README.md','not** automatically connected to ChatGPT'],
   ['docs/MCP_RELEASE_READINESS.md','NOT_DEPLOYED / NOT_ATTESTED'],
   ['docs/MCP_FIRST_DEVELOPER.md','not ChatGPT installation'],
-  ['docs/MCP_RENDER_GATES.md','intentionally no working']])
+  ['docs/MCP_RENDER_GATES.md','DEFAULT_SEALED_NOT_DEPLOYED']])
   if(!file(path).includes(needle))bad.push('AUTHORITY_BOUNDARY_DOC_DRIFT_'+path);
 
  if(bad.length){console.error('MCP_RELEASE_AUDIT_REFUTED '+bad.join(' '));process.exitCode=1;}
