@@ -51,6 +51,7 @@ This index uses the four [Diátaxis](https://diataxis.fr/start-here/) needs—**
 - [MCP release reticular audit, interfaces and blocked gates](MCP_RELEASE_READINESS.md)
 - [M2 protocol/security opt-in candidate, 19-DoD, verification and external STOP](M2_SECURITY_PROTOCOL.md)
 - [New developer reproducible first turn and maintenance guide](MCP_FIRST_DEVELOPER.md)
+- [WorkOS management MCP for Codex](WORKOS_MCP_AGENT_SETUP.md) — project-only endpoint, OAuth login on the user's host; distinct from the iKant MCP service.
 - [Render deployment-ready sealed Blueprint, operator checklist, SBOM and external connection gate](MCP_RENDER_GATES.md) — default /mcp denied; no automatic deployment.
 - [PR45 measurable Frankfurt/Free OAuth-resource pilot](K3_POST44_RENDER_PILOT.md) — resource metadata, not authorization-server consent.
 - [PR46 private plugin candidate, shared-core UX projection and external parity gate](K4_CHATGPT_PLUGIN_PROJECT_PARITY.md) — code merged, client unconnected.
