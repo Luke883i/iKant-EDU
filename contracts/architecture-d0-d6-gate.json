@@ -1,0 +1,84 @@
+{
+  "schema": "ikant-architecture-d0-d6-gate/1",
+  "target": "Luke883i/iKant-EDU",
+  "base": {
+    "branch": "main",
+    "sha": "27a0aa6d8655bbceb2774dc8565a1cb8a3473d02"
+  },
+  "authority": "CORA_METHOD_SCOPE_ONLY; NO_DEPLOY_MERGE_OR_EXTERNAL_APPROVAL",
+  "abstract": "For each tracked source object and declared public name, prove the observed namespace, type the consumer edges, falsify the minimal reversible change and evaluate a finite admissible architecture frontier; unknown dynamic/external consumers remain blockers.",
+  "acceptance": "D0 AND D1 AND D2 AND D3 AND D4 AND D5 AND D6; independent SOURCE, TARGET_RUNTIME and EXTERNAL evidence where necessary; no averaging.",
+  "dods": [
+    {
+      "id": "D0",
+      "what": "Exact Git source universe",
+      "source": "Tree+index+each tracked Git blob must match the pinned runtime SHA",
+      "runtime": "Run source-byte witness in original Git checkout",
+      "external": "GitHub source origin requires separate readback",
+      "negative": "Mutate one tracked source byte and demand a SHA mismatch",
+      "status": "OPEN_SOURCE_RUN"
+    },
+    {
+      "id": "D1",
+      "what": "Semantic names and observed ESM exports",
+      "source": "Re-export/alias/default/star namespaces via Node VM linker, plus non-ESM symbols independently inventoried",
+      "runtime": "Node observer and export regression tests on exact target commit",
+      "external": "Public ABI consumers outside Git unknown",
+      "negative": "Remove semanticSimilarity re-export and require failing visibility check",
+      "status": "OPEN_PRIVATE_NAMES"
+    },
+    {
+      "id": "D2",
+      "what": "Typed consumer and dependency closure",
+      "source": "Exact import edges separated from docs, workflow names and opaque/dynamic uses",
+      "runtime": "Runtime trace of registered consumers, import and command paths",
+      "external": "Explicit external consumer survey",
+      "negative": "Computed import cannot be counted as a resolved static edge",
+      "status": "UNKNOWN_DYNAMIC_EXTERNAL"
+    },
+    {
+      "id": "D3",
+      "what": "Independent falsification oracles",
+      "source": "Parser/linker independent from lexical census, physical source mutations, baseline frozen",
+      "runtime": "Native Node tests and mutation suite; log surviving mutants",
+      "external": "Independent reviewer of oracle adequacy",
+      "negative": "A lexical-only checker misses an actual re-export",
+      "status": "OPEN_REVIEW"
+    },
+    {
+      "id": "D4",
+      "what": "Behavior-preserving bounded change",
+      "source": "Exact single-file M2 patch and unchanged other productive source",
+      "runtime": "Paired authentic preimage/current HTTP scenarios, positive, negative, rollback",
+      "external": "Real client compatibility survey",
+      "negative": "Unapproved unrelated source edit fails exact-patch assertion",
+      "status": "OPEN_TARGET_RUN"
+    },
+    {
+      "id": "D5",
+      "what": "Minimality on explicitly finite feasible candidate set",
+      "source": "Only two choices tested for preauth capacity: original vs reservation; no universal optimum",
+      "runtime": "Both real implementations, same requests; baseline fails maxInFlight=1; candidate satisfies",
+      "external": "Architect decides admissible alternatives and cost vector; all external consumers checked",
+      "negative": "Do not accept cheaper candidate violating capacity/hard contract",
+      "status": "OPEN_GLOBAL_FRONTIER"
+    },
+    {
+      "id": "D6",
+      "what": "Security capacity and safety rollback",
+      "source": "Reserve and release resource before every asynchronous verifier",
+      "runtime": "Pending verification test proves second request gets HTTP429 and slot becomes free",
+      "external": "Independent security review and real ingress limits",
+      "negative": "Previous source permits two pending verifications with maxInFlight=1",
+      "status": "OPEN_EXTERNAL"
+    }
+  ],
+  "scope_limitations": [
+    "No entire-repository private symbol AST yet",
+    "No dynamic or external consumer completeness claim",
+    "Only two M2 variants considered; overall repository minimality unproven",
+    "No real Render or ChatGPT deployment, reviewer, merge or release authority"
+  ],
+  "recheck": "After each Git commit rerun architecture census, full npm test, npm run falsify, then target CI; obtain actual check-runs and current HEAD readback.",
+  "rollback": "Revert only the bounded branch commits; no user state/database migration; human controls merge."
+}
