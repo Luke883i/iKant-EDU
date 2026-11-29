@@ -1,0 +1,44 @@
+{
+  "schema": "ikant-architecture-finite-frontier/1",
+  "owner": "src/m2-loopback.mjs",
+  "baseline": "27a0aa6d8655bbceb2774dc8565a1cb8a3473d02",
+  "scope": "M2_PREAUTH_CAPACITY_ONLY_NOT_REPOSITORY_GLOBAL_MINIMUM",
+  "search_complete": "ONLY_THE_FOUR_ENUMERATED_CANDIDATES",
+  "hard_constraints": [
+    "NORMAL_VALID_DISCOVERY_HTTP_200",
+    "MAX_IN_FLIGHT_ONE_BOUNDS_PENDING_VERIFICATION",
+    "UNAUTHORIZED_REQUESTS_STILL_DENIED",
+    "SOURCE_COMPATIBILITY_FOR_NON_SATURATED_CASES"
+  ],
+  "candidates": [
+    {
+      "id": "BASELINE_AFTER_AWAIT",
+      "source": "PINNED_BASE_GIT_BLOB",
+      "meaning": "Original version reserves only after token verification",
+      "expected": "REFUTED_CAPACITY"
+    },
+    {
+      "id": "RESERVE_BEFORE_AWAIT",
+      "source": "CURRENT_PR52_GIT_BLOB",
+      "meaning": "Proposed production source reserves before token verification",
+      "expected": "FEASIBLE_SCOPED"
+    },
+    {
+      "id": "REMOVE_CAPACITY_GUARD",
+      "source": "PHYSICALLY_MUTATED_PRIVATE_COPY",
+      "meaning": "A negative control disabling the bounded entrance check",
+      "expected": "REFUTED_CAPACITY"
+    },
+    {
+      "id": "DENY_EVERY_REQUEST",
+      "source": "PHYSICALLY_MUTATED_PRIVATE_COPY",
+      "meaning": "A negative control that always denies work",
+      "expected": "REFUTED_AVAILABILITY"
+    }
+  ],
+  "required_oracle": "ACTUAL_NODE_HTTP_RUN_OF_EACH_VARIANT_WITH_SAME_PROTOCOL_INPUT",
+  "comparison": "A feasible candidate must satisfy ALL hard gates; choose among feasible only, not the fewest lines regardless of behavior.",
+  "external": "BLOCKED_EXTERNAL",
+  "global_minimality": "NOT_ATTESTED",
+  "rollback": "Revert only M2 preauth patch; do not touch StateVault database or any external service."
+}
