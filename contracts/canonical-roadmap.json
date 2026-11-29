@@ -22,7 +22,7 @@
       }
     ]
   },
-  "goal": "From scoped, verified local iKant-EDU to a secure, source-attributable, actually connected ChatGPT MCP service, with separately proven developer understanding and cognitive benefit.",
+  "goal": "Deliver two distinct ChatGPT product surfaces over the same bounded iKant-EDU core: an independently accepted EDU Project with a verified manual ZIP/Node route, and an independently accepted authorized MCP client; demonstrate scoped parity and cognitive benefit without inventing platform hooks, real-world truth, or release authority.",
   "plan_semantics": {
     "sequence": "ONE_LINEAR_PRIORITY_ORDER",
     "meaning": "Each next step is the next work item, not proof that every independent scientific gate technically requires the preceding infrastructure.",
@@ -136,22 +136,23 @@
     },
     {
       "id": "K4",
-      "title": "Connessione ChatGPT reale e chiusura M2_GLOBAL",
+      "title": "Consegna reale EDU Project e MCP ChatGPT (due superfici)",
       "needs": [
         "K3"
       ],
       "status": "NOT_CONNECTED",
-      "actor": "Authorized ChatGPT workspace administrator + independent client reviewer",
+      "actor": "Independent EDU Project operator and reviewer + authorized MCP workspace owner and reviewer",
       "scope": "EXTERNAL",
       "covers": [
         "M2_GLOBAL",
         "M4_REAL_CLIENT",
-        "M4_TWO_TURNS_RETRY"
+        "M4_TWO_TURNS_RETRY",
+        "EDU_PROJECT_REAL_DELIVERY"
       ],
-      "positive": "Authorized ChatGPT client discovers the one tool, executes two separate turns and exact-id retry with matched client/server receipt; a distinct preregistered 100-turn real-client stress tests restart, retry and identity stability before reliability acceptance.",
-      "negative": "Two-turn smoke is not a 100-turn reliability proof; SDK/Node fixtures, host-authored answers and receipts cannot simulate native ChatGPT invocation or independent client authority.",
-      "oracle": "Independent ChatGPT workspace trace for two turns plus retry, then a separate 100-consecutive-turn stability/recovery witness with per-request IDs and verified no duplicate writes.",
-      "rollback": "Disconnect workspace app and revoke credentials; independently verify release remains restricted."
+      "positive": "K4.E: independently observe ChatGPT Project instructions and verified ZIP, authorized per-message local Node dispatch, exact iKant A and functional K2 delta/OneShell; K4.M: separately observe authorized ChatGPT MCP client one-tool discovery, two actual turns and retry, then preregistered 100-turn reliability; K4.P: preserve only M1 common-turn parity. All three AND gates must pass independently.",
+      "negative": "Two-turn smoke is not a distinct preregistered 100-turn real-client reliability proof. MCP client success never proves EDU Project installation or dispatch; an EDU Project simulated Node transcript never proves MCP; no runner implies blank A; SDK fixtures do not attest native ChatGPT; cross-restart ephemeral replay is not durable; K2 commands do not silently become additional M2 tools.",
+      "oracle": "Independent native EDU Project prompt/source/artifact/runner/UI/cognitive witness AND independent native ChatGPT MCP client trace and 100-turn witness AND bounded target-native M1 positive/negative parity oracles; missing any witness blocks K4.",
+      "rollback": "EDU: stop runner, un-install Project instructions/sources and invalidate temporary handoff; MCP: disconnect app, revoke identities and restore prior approved service; each surface must be reversible separately."
     },
     {
       "id": "K5",
@@ -931,7 +932,7 @@
     "parent_main": "38374dc27a26c661721b70c5c2ea67f2b229cbcc",
     "parent_tree": "51834cde17d8a4bc48be9807f8bdf5dccff9cbd8",
     "slice": "K3.RELEASE_CANDIDATE",
-    "status": "CANDIDATE_REQUIRES_TARGET_CI",
+    "status": "MERGED_PASS_SCOPED",
     "contract": "contracts/k3-release-candidate-dod.json",
     "source_oracle": "node scripts/k3-release-check.mjs",
     "native_oracle": "node --test test/k3-release-candidate.test.mjs",
@@ -943,7 +944,33 @@
     "signed_live_release": "NOT_ATTESTED",
     "rollback_real_image": "NOT_RUN",
     "human_release": "NOT_GRANTED",
-    "next_local_slice": "K3.STAGING_EXTERNAL_GATE",
-    "no_second_roadmap": true
+    "next_local_slice": "K4.DUAL_SURFACE_CONTRACT",
+    "no_second_roadmap": true,
+    "merge_pr": 41,
+    "merge_commit": "d7630f615ab7a702cfb0b7bfb56b6098581ae8f3",
+    "merge_tree": "094c44368816907fd970eeeabed253068ef4a6d7"
+  },
+  "k4_dual_surface": {
+    "schema": "ikant-k4-dual-surface-roadmap/1",
+    "authority": "SUBORDINATE_TO_SINGLE_CANONICAL_ROADMAP",
+    "base_main": "d7630f615ab7a702cfb0b7bfb56b6098581ae8f3",
+    "base_tree": "094c44368816907fd970eeeabed253068ef4a6d7",
+    "slice": "K4.DUAL_SURFACE_CONTRACT",
+    "status": "CANDIDATE_SOURCE_AND_RUNTIME_PROOFS_ONLY",
+    "contract": "contracts/k4-dual-surface-dod.json",
+    "source_oracle": "node scripts/k4-dual-surface-check.mjs",
+    "native_oracle": "node --test test/k4-dual-surface.test.mjs",
+    "negative_oracle": "node scripts/k4-dual-surface-mutants.mjs",
+    "global_k4": "NOT_CONNECTED",
+    "edu_project": "BLOCKED_EXTERNAL",
+    "mcp_chatgpt": "BLOCKED_EXTERNAL",
+    "m1_parity": "PASS_SCOPED_COMMON_TEXT_ONLY",
+    "edu_requires_k3": false,
+    "mcp_requires_k3": true,
+    "first_next_slice": "K4.EDU_PROJECT_FIELD_ACCEPTANCE",
+    "next_mcp_slice": "K3.STAGING_EXTERNAL_GATE",
+    "first_global_blocker": "K1:R01_PUBLIC_RECEIPT",
+    "no_second_roadmap": true,
+    "release_authority": "NOT_GRANTED"
   }
 }

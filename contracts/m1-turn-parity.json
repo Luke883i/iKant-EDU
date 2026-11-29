@@ -29,6 +29,7 @@
       "MCP_shareMemory",
       "MCP_shareMedia",
       "MCP_other_tools",
+      "K2_explicit_command_lane",
       "ChatGPT_UI",
       "remote_OAuth",
       "independent_world_truth",
