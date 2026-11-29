@@ -88,3 +88,18 @@ test('ARCH DoD I4: forged snapshot and missing dynamic import cannot be promoted
  const m=JSON.stringify(strategy);
  assert.ok(m.includes('BLOCKED_EXTERNAL')||m.includes('EXTERNAL_APPROVAL'));
 });
+
+test('ARCH DoD I5: mutually linked documentation is not an executable import SCC',()=>{
+ const r=buildArchitectureCensus(fake({
+  'docs/A.md':'See docs/B.md',
+  'docs/B.md':'See docs/A.md',
+  'src/a.mjs':"import './b.mjs';",
+  'src/b.mjs':'export const b=1;'
+ }));
+ const s=buildMigrationStrategy(r);
+ assert.equal(r.edges.filter(x=>x.kind==='PATH').length,2);
+ assert.ok(!s.dependency_clusters.some(x=>x.members.includes('docs/A.md')&&x.members.includes('docs/B.md')));
+ const a=s.objects.find(x=>x.path==='docs/A.md');
+ assert.ok(a.static_consumers.includes('docs/B.md'));
+ assert.equal(a.component_size,1);
+});

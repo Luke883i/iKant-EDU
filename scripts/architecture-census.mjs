@@ -193,7 +193,9 @@ export function buildArchitectureCensus({root=ROOT,paths=trackedFiles(root),read
 }
 function graphComponents(census){
  const paths=census.objects.map(x=>x.path),adj=new Map(paths.map(x=>[x,[]]));
- for(const e of census.edges)if(e.kind==='IMPORT'||e.kind==='PATH')adj.get(e.from).push(e.to);
+ // Only runtime module imports define atomic SCC units. Documentation/path references
+ // remain required consumers but must not create fictional runtime cycles.
+ for(const e of census.edges)if(e.kind==='IMPORT')adj.get(e.from).push(e.to);
  let idx=0;const stack=[],on=new Set(),index=new Map(),low=new Map(),parts=[];
  function visit(v){index.set(v,idx);low.set(v,idx++);stack.push(v);on.add(v);
   for(const w of uniqueSorted(adj.get(v))){if(!index.has(w)){visit(w);low.set(v,Math.min(low.get(v),low.get(w)));}else if(on.has(w))low.set(v,Math.min(low.get(v),index.get(w)));}

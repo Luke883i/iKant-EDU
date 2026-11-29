@@ -29,7 +29,7 @@ Complete **strategy, not complete approval:** each candidate is assigned exactly
 1. **D0 — census:** every tracked object and reference class recorded; missing or forged entry fails.
 2. **D1 — semantics:** owner confirms each proposed responsibility name; versioned historical identity can be intentionally **kept**.
 3. **D2 — graph:** inspect all direct inbound import/path/CLI/test/workflow/docs consumers and enumerate unknown dynamic/external leaves.
-4. **D3 — minimal slice:** select the smallest reversible dependency **SCC** with proven owner, no uncovered required-check or signed-manifest consumer; migrate imports, package/CLI entrypoints, test imports, workflow invocations, docs and public aliases atomically. This is a constrained *greedy* selection, not a formal proof of globally minimal refactoring cost.
+4. **D3 — minimal slice:** select the smallest reversible **module-import SCC** with proven owner, no uncovered required-check or signed-manifest consumer; migrate imports, package/CLI entrypoints, test imports, workflow invocations, docs and public aliases atomically. Documentation and path references are still migration consumers but do **not** form runtime SCCs. This is a constrained *greedy* selection, not a formal proof of globally minimal refactoring cost.
 5. **D4 — falsification:** independent positive and negative tests, physical source mutation, rollback, target-native CI on pinned Git SHA; do not interpret a 36,840-tuple audit question space as 36,840 executions.
 6. **D5 — acceptance:** independent owner reviews external clients, protected host checks, signed artifacts and real deployment. Source-only CI cannot close these AND leaves.
 
