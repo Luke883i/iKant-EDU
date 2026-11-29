@@ -924,5 +924,26 @@
       "source_kind": "GITHUB_WORKFLOW_RUN_READBACK_NOT_EXTERNAL_ACCEPTANCE"
     },
     "next_local_slice": "K3.RELEASE_CANDIDATE"
+  },
+  "k3_release_candidate": {
+    "schema": "ikant-k3-local-release-candidate/1",
+    "authority": "SUBORDINATE_TO_SINGLE_CANONICAL_ROADMAP",
+    "parent_main": "38374dc27a26c661721b70c5c2ea67f2b229cbcc",
+    "parent_tree": "51834cde17d8a4bc48be9807f8bdf5dccff9cbd8",
+    "slice": "K3.RELEASE_CANDIDATE",
+    "status": "CANDIDATE_REQUIRES_TARGET_CI",
+    "contract": "contracts/k3-release-candidate-dod.json",
+    "source_oracle": "node scripts/k3-release-check.mjs",
+    "native_oracle": "node --test test/k3-release-candidate.test.mjs",
+    "negative_oracle": "node scripts/k3-release-mutants.mjs",
+    "source_scope": "PINNED_K1_ARCHIVE_AND_LOCAL_M2_STARTUP_ONLY",
+    "global_k3": "NOT_DEPLOYED",
+    "external_oauth": "BLOCKED_EXTERNAL",
+    "public_ingress": "NOT_DEPLOYED",
+    "signed_live_release": "NOT_ATTESTED",
+    "rollback_real_image": "NOT_RUN",
+    "human_release": "NOT_GRANTED",
+    "next_local_slice": "K3.STAGING_EXTERNAL_GATE",
+    "no_second_roadmap": true
   }
 }

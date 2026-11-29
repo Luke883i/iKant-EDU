@@ -105,3 +105,59 @@ Voting evidence: `node scripts/k3-hardening-check.mjs`,
 `node --test test/k3-staging-hardening.test.mjs`,
 `node scripts/k3-hardening-mutants.mjs`. All are subordinate to the single
 canonical roadmap. No deploy, public bind, OAuth authority or human acceptance.
+
+## K3.RELEASE_CANDIDATE — a pinned executable from K1, not a public Render service
+
+K3.RELEASE_CANDIDATE is a **local-only software candidate**, independently
+extractable from the existing K1 reproducible source artifact. It reuses
+`src/k3-release-candidate.mjs`, the exact M2 HTTP implementation, the existing
+pinned EdDSA *public-key* verifier and the sole StateVault. No second kernel,
+new MCP tool, OAuth issuer, deployment service, data migration or public bind
+exists in this slice. Its DoD graph is subordinate to
+[`contracts/k3-release-candidate-dod.json`](../contracts/k3-release-candidate-dod.json).
+
+On an approved, clean Git checkout, the K1 owner builds and verifies the bundle:
+
+```sh
+head=$(git rev-parse HEAD)
+tree=$(git rev-parse 'HEAD^{tree}')
+node scripts/k1-build.mjs --out=dist --expected-head="$head" --expected-tree="$tree"
+node scripts/k1-verify-build.mjs --out=dist --expected-head="$head" --expected-tree="$tree"
+```
+
+The signed GitHub Actions K1 provenance must **independently** be verified
+against the actual artifact, signer workflow, HEAD and subject digest. Local
+SHA-256 and the included `release/manifest.json` are not signatures. After
+separate verification, extract the existing tarball into a private directory.
+An authorized local operator then supplies a JSON configuration containing
+**only** `schema`, `host`, `port`, `issuer`, `audience`, `keyId` and
+`publicKeyPem`. Schema: `ikant-k3-local-release-config/1`; host MUST be
+`127.0.0.1`. No private keys, bearer tokens, provider credentials, approval,
+allowed-Origin overrides or public-host arguments are accepted. The public
+key and issuer must be assessed independently; a locally pinned key alone
+is **not** consent or real OAuth.
+
+```sh
+node src/k3-release-candidate.mjs \
+  --config=/operator/private/path/local-public-verifier.json \
+  --root=/private/verified-k1-extract \
+  --expected-head="$head" \
+  --expected-tree="$tree"
+```
+
+The process reports `RUNNING_LOCAL_ONLY` and an ephemeral loopback port.
+Anonymous MCP is denied, only `ikant_turn` is advertised, source tampering
+blocks startup, readiness is opt-in and minimal, and SIGTERM closes the service.
+An ephemeral restart does **not** preserve replay keys: the operator must not
+claim cross-process idempotency or durable recovery. A changed/unsigned
+manifest, forged source SHA, public bind, leaked config or missing verifier
+is fail-closed. Running the test bundle with a fixture EdDSA signer does not
+prove an external identity issuer. The local release candidate itself cannot
+be exposed via Render, a tunnel or a reverse proxy by these instructions.
+
+**External AND gate:** real OAuth + consent + revocation, human-authorized
+staging ingress with TLS, independently verified signed live artifact and
+actual deployed-image rollback. Until separate owner decisions and witnesses,
+K1 global remains OPEN, K2 external BLOCKED_EXTERNAL and K3 NOT_DEPLOYED.
+Rollback of this slice is a code revert, not a cloud rollout. No deployment
+commands, `render.yaml`, long-lived secrets or external effects are authorized.

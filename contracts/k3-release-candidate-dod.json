@@ -1,0 +1,327 @@
+{
+  "schema": "ikant-k3-release-candidate-dod/1",
+  "authority": "SUBORDINATE_TO_CANONICAL_K0_K5",
+  "target": "Luke883i/iKant-EDU",
+  "base_main": "38374dc27a26c661721b70c5c2ea67f2b229cbcc",
+  "base_tree": "51834cde17d8a4bc48be9807f8bdf5dccff9cbd8",
+  "stage": "K3.RELEASE_CANDIDATE",
+  "abstract_dod": "An authorized reviewer can reproduce one exact-source iKant-EDU MCP candidate, independently verify the complete packaged code before executing its only permitted tool, and observe bounded authenticated local behavior under hostile inputs, restart, failure and rollback, while the software itself makes it impossible to mistake an unsigned local manifest or synthetic identity for a deployed, consent-bound Render service.",
+  "global_engineering_dod": "SOURCE: exactly pin the PR40-merged K0-K5 canonical plan and reuse K1 reproducible source bundle, independent verifier and owner-bound test infrastructure AND TARGET_RUNTIME: start the extracted K1 artifact through the existing M2 gateway with per-file integrity, explicit public-key policy, no public bind, source-pinned startup denial, real HTTP positive/negative/retry/isolation and explicit ephemeral restart semantics AND EXTERNAL: independently verify signer and source digest, real OAuth issuer and consent, authorized TLS staging, identity of live release and an image rollback; missing any necessary leaf blocks global acceptance.",
+  "acceptance": "STRICT_AND",
+  "globals": [
+    {
+      "id": "G_SOURCE",
+      "layer": "SOURCE",
+      "intermediates": [
+        "I_PINNING",
+        "I_OWNERS"
+      ],
+      "status": "REQUIRES_NATIVE_ORACLES"
+    },
+    {
+      "id": "G_RUNTIME",
+      "layer": "TARGET_RUNTIME",
+      "intermediates": [
+        "I_BOOT",
+        "I_MCP",
+        "I_RECOVERY"
+      ],
+      "status": "REQUIRES_NATIVE_ORACLES"
+    },
+    {
+      "id": "G_EXTERNAL",
+      "layer": "EXTERNAL",
+      "intermediates": [
+        "I_EXTERNAL"
+      ],
+      "status": "BLOCKED_EXTERNAL"
+    }
+  ],
+  "intermediates": [
+    {
+      "id": "I_PINNING",
+      "layer": "SOURCE",
+      "leaves": [
+        "S01",
+        "S02",
+        "S03"
+      ]
+    },
+    {
+      "id": "I_OWNERS",
+      "layer": "SOURCE",
+      "leaves": [
+        "S04",
+        "S05"
+      ]
+    },
+    {
+      "id": "I_BOOT",
+      "layer": "TARGET_RUNTIME",
+      "leaves": [
+        "T01",
+        "T02",
+        "T03"
+      ]
+    },
+    {
+      "id": "I_MCP",
+      "layer": "TARGET_RUNTIME",
+      "leaves": [
+        "T04",
+        "T05",
+        "T06",
+        "T07"
+      ]
+    },
+    {
+      "id": "I_RECOVERY",
+      "layer": "TARGET_RUNTIME",
+      "leaves": [
+        "T08",
+        "T09"
+      ]
+    },
+    {
+      "id": "I_EXTERNAL",
+      "layer": "EXTERNAL",
+      "leaves": [
+        "E01",
+        "E02",
+        "E03",
+        "E04"
+      ]
+    }
+  ],
+  "leaves": [
+    {
+      "id": "S01",
+      "layer": "SOURCE",
+      "title": "Canonical baseline",
+      "owner": "contracts/canonical-roadmap.json",
+      "positive": "Pinned merge PR40 and exact tree are retained.",
+      "negative": "A forged main SHA is refused by the source oracle.",
+      "oracle": "node scripts/k3-release-check.mjs",
+      "rollback": "Revert this isolated K3 slice, retaining the previously verified K1/M2 source and no deployed service.",
+      "status": "REQUIRES_NATIVE_ORACLES"
+    },
+    {
+      "id": "S02",
+      "layer": "SOURCE",
+      "title": "Use existing K1 reproducible artifact",
+      "owner": "scripts/k1-build.mjs",
+      "positive": "K1 archive is reproducible and separately verified before execution.",
+      "negative": "A modified tracked source or unsigned source claim is rejected.",
+      "oracle": "node --test test/k3-release-candidate.test.mjs",
+      "rollback": "Revert this isolated K3 slice, retaining the previously verified K1/M2 source and no deployed service.",
+      "status": "REQUIRES_NATIVE_ORACLES"
+    },
+    {
+      "id": "S03",
+      "layer": "SOURCE",
+      "title": "Only one canonical K0-K5 roadmap",
+      "owner": "scripts/canonical-roadmap-check.mjs",
+      "positive": "Release candidate is a subordinate overlay with global K3 NOT_DEPLOYED.",
+      "negative": "Second roadmap or promoted global status fails.",
+      "oracle": "node scripts/canonical-roadmap-check.mjs --check",
+      "rollback": "Revert this isolated K3 slice, retaining the previously verified K1/M2 source and no deployed service.",
+      "status": "REQUIRES_NATIVE_ORACLES"
+    },
+    {
+      "id": "S04",
+      "layer": "SOURCE",
+      "title": "Voting native checks",
+      "owner": ".github/workflows/ci.yml",
+      "positive": "DoD and physical source mutations run as voting gates in CI.",
+      "negative": "Removing a voting step fails independent source checks.",
+      "oracle": "node scripts/k3-release-check.mjs",
+      "rollback": "Revert this isolated K3 slice, retaining the previously verified K1/M2 source and no deployed service.",
+      "status": "REQUIRES_NATIVE_ORACLES"
+    },
+    {
+      "id": "S05",
+      "layer": "SOURCE",
+      "title": "Reuse MCP and StateVault owners",
+      "owner": "src/k3-release-candidate.mjs",
+      "positive": "K3 wrapper delegates to M2, existing pinned verifier and StateVault.",
+      "negative": "A new tool provider, writer or public transport is not admitted.",
+      "oracle": "node scripts/k3-release-check.mjs",
+      "rollback": "Revert this isolated K3 slice, retaining the previously verified K1/M2 source and no deployed service.",
+      "status": "REQUIRES_NATIVE_ORACLES"
+    },
+    {
+      "id": "T01",
+      "layer": "TARGET_RUNTIME",
+      "title": "Verified bundle actually starts",
+      "owner": "src/k3-release-candidate.mjs",
+      "positive": "Extracted K1 artifact starts a Node M2 process with the independent source pin.",
+      "negative": "Missing manifest or failed source verification prevents listening.",
+      "oracle": "node --test test/k3-release-candidate.test.mjs",
+      "rollback": "Revert this isolated K3 slice, retaining the previously verified K1/M2 source and no deployed service.",
+      "status": "REQUIRES_NATIVE_ORACLES"
+    },
+    {
+      "id": "T02",
+      "layer": "TARGET_RUNTIME",
+      "title": "Exact HEAD and tree",
+      "owner": "src/k3-release-candidate.mjs",
+      "positive": "Operator-supplied HEAD and tree match the source archive manifest.",
+      "negative": "Foreign HEAD or wrong tree cannot boot.",
+      "oracle": "node --test test/k3-release-candidate.test.mjs",
+      "rollback": "Revert this isolated K3 slice, retaining the previously verified K1/M2 source and no deployed service.",
+      "status": "REQUIRES_NATIVE_ORACLES"
+    },
+    {
+      "id": "T03",
+      "layer": "TARGET_RUNTIME",
+      "title": "Complete byte evidence",
+      "owner": "src/k3-release-candidate.mjs",
+      "positive": "Every K1 manifest source file and SBOM digest is checked on startup.",
+      "negative": "Mutated or missing tracked source refuses boot.",
+      "oracle": "node --test test/k3-release-candidate.test.mjs",
+      "rollback": "Revert this isolated K3 slice, retaining the previously verified K1/M2 source and no deployed service.",
+      "status": "REQUIRES_NATIVE_ORACLES"
+    },
+    {
+      "id": "T04",
+      "layer": "TARGET_RUNTIME",
+      "title": "Local-only ingress",
+      "owner": "src/k3-release-candidate.mjs",
+      "positive": "Only 127.0.0.1 is accepted and readiness remains minimal.",
+      "negative": "0.0.0.0 and extra Origins never become a public adapter.",
+      "oracle": "node --test test/k3-release-candidate.test.mjs",
+      "rollback": "Revert this isolated K3 slice, retaining the previously verified K1/M2 source and no deployed service.",
+      "status": "REQUIRES_NATIVE_ORACLES"
+    },
+    {
+      "id": "T05",
+      "layer": "TARGET_RUNTIME",
+      "title": "Pinned local identity boundary",
+      "owner": "src/m2-identity.mjs",
+      "positive": "Gateway checks signature, issuer, audience, expiry, scope and principal.",
+      "negative": "Anonymous, wrong issuer and audience are denied.",
+      "oracle": "node --test test/k3-release-candidate.test.mjs",
+      "rollback": "Revert this isolated K3 slice, retaining the previously verified K1/M2 source and no deployed service.",
+      "status": "REQUIRES_NATIVE_ORACLES"
+    },
+    {
+      "id": "T06",
+      "layer": "TARGET_RUNTIME",
+      "title": "One exposed cognitive tool",
+      "owner": "src/m2-loopback.mjs",
+      "positive": "Only ikant_turn exists on the local MCP wire.",
+      "negative": "Private export and memory tools cannot be invoked.",
+      "oracle": "node --test test/k3-release-candidate.test.mjs",
+      "rollback": "Revert this isolated K3 slice, retaining the previously verified K1/M2 source and no deployed service.",
+      "status": "REQUIRES_NATIVE_ORACLES"
+    },
+    {
+      "id": "T07",
+      "layer": "TARGET_RUNTIME",
+      "title": "Scoped retry and tenancy",
+      "owner": "src/store.mjs",
+      "positive": "Same-user exact retry has no second turn; distinct users remain isolated.",
+      "negative": "Duplicate write or tenant crossover fails real MCP oracles.",
+      "oracle": "node --test test/k3-release-candidate.test.mjs",
+      "rollback": "Revert this isolated K3 slice, retaining the previously verified K1/M2 source and no deployed service.",
+      "status": "REQUIRES_NATIVE_ORACLES"
+    },
+    {
+      "id": "T08",
+      "layer": "TARGET_RUNTIME",
+      "title": "Truthful restart semantics",
+      "owner": "src/k3-release-candidate.mjs",
+      "positive": "After local restart the receipt admits ephemeral state, not recovery.",
+      "negative": "Restarted process may not falsely claim durable replay.",
+      "oracle": "node --test test/k3-release-candidate.test.mjs",
+      "rollback": "Revert this isolated K3 slice, retaining the previously verified K1/M2 source and no deployed service.",
+      "status": "REQUIRES_NATIVE_ORACLES"
+    },
+    {
+      "id": "T09",
+      "layer": "TARGET_RUNTIME",
+      "title": "Safe boot denial and shutdown",
+      "owner": "src/k3-release-candidate.mjs",
+      "positive": "Invalid configuration fails closed without leaking keys, with SIGTERM shutdown.",
+      "negative": "Secret echoed in stderr or unbounded failure is rejected.",
+      "oracle": "node --test test/k3-release-candidate.test.mjs",
+      "rollback": "Revert this isolated K3 slice, retaining the previously verified K1/M2 source and no deployed service.",
+      "status": "REQUIRES_NATIVE_ORACLES"
+    },
+    {
+      "id": "E01",
+      "layer": "EXTERNAL",
+      "title": "Independent OAuth and consent",
+      "owner": "external:security-identity-owner",
+      "positive": "Real issuer, PRM, consent, revocation and audience externally witnessed.",
+      "negative": "Self-issued fixture token cannot count as user authentication.",
+      "oracle": "EXTERNAL_INDEPENDENT_WITNESS_REQUIRED",
+      "rollback": "Owner revokes credentials and restores the last approved live image; no autonomous action.",
+      "status": "BLOCKED_EXTERNAL"
+    },
+    {
+      "id": "E02",
+      "layer": "EXTERNAL",
+      "title": "Signed release-source chain",
+      "owner": "external:K1-release-reviewer",
+      "positive": "Independent signer verifies attestation, actual subject and deploy digest.",
+      "negative": "Self-reported manifest hash or CI alone does not attest deployment.",
+      "oracle": "EXTERNAL_INDEPENDENT_WITNESS_REQUIRED",
+      "rollback": "Owner revokes credentials and restores the last approved live image; no autonomous action.",
+      "status": "BLOCKED_EXTERNAL"
+    },
+    {
+      "id": "E03",
+      "layer": "EXTERNAL",
+      "title": "Protected staging ingress",
+      "owner": "external:render-release-owner",
+      "positive": "Real protected Render ingress, TLS, authenticated tool list and no plaintext secrets.",
+      "negative": "No URL or local loopback substitute for staging.",
+      "oracle": "EXTERNAL_INDEPENDENT_WITNESS_REQUIRED",
+      "rollback": "Owner revokes credentials and restores the last approved live image; no autonomous action.",
+      "status": "BLOCKED_EXTERNAL"
+    },
+    {
+      "id": "E04",
+      "layer": "EXTERNAL",
+      "title": "Rollback and authority",
+      "owner": "external:human-reviewer",
+      "positive": "Human-approved staging release and witnessed real image rollback.",
+      "negative": "Local policy restart and a draft PR are not deployment evidence.",
+      "oracle": "EXTERNAL_INDEPENDENT_WITNESS_REQUIRED",
+      "rollback": "Owner revokes credentials and restores the last approved live image; no autonomous action.",
+      "status": "BLOCKED_EXTERNAL"
+    }
+  ],
+  "oracles": {
+    "source": "node scripts/k3-release-check.mjs",
+    "native": "node --test test/k3-release-candidate.test.mjs",
+    "falsification": "node scripts/k3-release-mutants.mjs"
+  },
+  "dependencies": {
+    "reuse": [
+      "scripts/k1-build.mjs",
+      "scripts/k1-verify-build.mjs",
+      "src/m2-loopback.mjs",
+      "src/m2-identity.mjs",
+      "src/store.mjs"
+    ],
+    "forbid": [
+      "SECOND_CORE",
+      "SECOND_WRITER",
+      "NEW_GOLD",
+      "NEW_TOOL",
+      "REAL_OAUTH_PRETENSE",
+      "PUBLIC_BIND",
+      "DEPLOYMENT_AUTOMATION"
+    ]
+  },
+  "source_scope": "PINNED_K1_ARCHIVE_AND_LOCAL_M2_STARTUP_ONLY",
+  "global_k3": "NOT_DEPLOYED",
+  "external_identity": "BLOCKED_EXTERNAL",
+  "real_release": "NOT_ATTESTED",
+  "release": "NOT_AUTHORIZED",
+  "chatgpt": "NOT_CONNECTED",
+  "restart_replay": "EPHEMERAL_NOT_DURABLE",
+  "rollback": "Revert K3 release candidate commits in reverse order; preserve prior K1 and K3.HARDEN. No Render deployment, migration, issuer or durable data is present."
+}
