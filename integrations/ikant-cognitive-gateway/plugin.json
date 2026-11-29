@@ -1,0 +1,25 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "ikant-cognitive-gateway",
+  "version": "0.1.0",
+  "description": "Optional ChatGPT MCP client for an independently authorized iKant-EDU runtime. Not a replacement for the manual Project handoff.",
+  "repository": "https://github.com/Luke883i/iKant-EDU",
+  "author": {
+    "name": "iKant-EDU contributors"
+  },
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "iKant Cognitive Gateway",
+        "shortDescription": "Verified iKant text turns",
+        "longDescription": "Send bounded turns through the existing iKant-EDU MCP gateway after separately approved authentication and deployment. No auto-dispatch, persistent memory, or native ChatGPT delivery is claimed by this package alone.",
+        "developerName": "iKant-EDU contributors",
+        "category": "Productivity",
+        "capabilities": [
+          "Interactive"
+        ],
+        "defaultPrompt": "Ask iKant one bounded question with an explicitly connected and authorized ikant_turn tool; distinguish the core answer from ChatGPT host commentary."
+      }
+    }
+  }
+}
