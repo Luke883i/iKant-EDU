@@ -57,6 +57,7 @@
 - [docs/M1_TURN_PARITY.md](M1_TURN_PARITY.md) — core answer/state/receipt parity for common text mode.
 - [docs/M2_SECURITY_PROTOCOL.md](M2_SECURITY_PROTOCOL.md) — modern minimal local MCP protocol and threat boundary.
 - [docs/MCP_FIRST_DEVELOPER.md](MCP_FIRST_DEVELOPER.md) — developer quick-start and target-owned test/owner map.
+- [docs/WORKOS_MCP_AGENT_SETUP.md](WORKOS_MCP_AGENT_SETUP.md) — project-only Codex connection to the official WorkOS management MCP, separate browser OAuth consent.
 - [docs/MCP_RELEASE_READINESS.md](MCP_RELEASE_READINESS.md) — HISTORICAL R10 inventory, not present deployment readiness.
 - [docs/MCP_R10_RELEASE_GATE.md](MCP_R10_RELEASE_GATE.md) — HISTORICAL reticular release audit and blockers.
 - [docs/MCP_RENDER_GATES.md](MCP_RENDER_GATES.md) — current sealed Render staging operator runbook.
