@@ -18,7 +18,9 @@ jobs:
         id: receipt
         shell: bash
         run: |
-          node scripts/architecture-census.mjs --write
+          mkdir -p "$RUNNER_TEMP/architecture-census"
+          ARCH_CENSUS_OUTPUT_DIR="$RUNNER_TEMP/architecture-census" node scripts/architecture-census.mjs --write
+          cp contracts/architecture-census-receipt.json "$RUNNER_TEMP/architecture-census/receipt.json"
           node --input-type=module <<'NODE'
           import {readFileSync,appendFileSync} from 'node:fs';
           const r=JSON.parse(readFileSync('contracts/architecture-census-receipt.json','utf8'));
@@ -29,6 +31,15 @@ jobs:
           appendFileSync(process.env.GITHUB_OUTPUT,'exact='+compact+'\n');
           NODE
           git restore -- contracts/architecture-census-receipt.json
+      - name: Upload automatically refreshed exact-SHA architecture census
+        uses: actions/upload-artifact@v4
+        with:
+          name: architecture-census-${{ github.sha }}
+          path: ${{ runner.temp }}/architecture-census/
+          retention-days: 14
+          if-no-files-found: error
+      - name: Verify versioned receipt is current, never auto-approve a drift
+        run: node scripts/architecture-census.mjs --check
   manifest-readback:
     needs: derive-receipt
     name: ${{ needs.derive-receipt.outputs.exact }}

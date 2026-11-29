@@ -14,6 +14,9 @@
     "demo": "node src/server.mjs demo",
     "atlas:check": "node src/server.mjs atlas-check",
     "atlas:write": "node src/server.mjs atlas-write",
-    "session-chat": "node src/session-chat.mjs"
+    "session-chat": "node src/session-chat.mjs",
+    "architecture:sync": "node scripts/architecture-census.mjs --write",
+    "architecture:check": "node scripts/architecture-census.mjs --check",
+    "architecture:observe": "node --experimental-vm-modules scripts/architecture-d0d2-observe.mjs"
   }
 }
