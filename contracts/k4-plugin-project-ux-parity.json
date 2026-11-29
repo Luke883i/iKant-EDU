@@ -1,0 +1,124 @@
+{
+  "schema": "ikant-k4-chatgpt-plugin-project-parity/1",
+  "authority": "SUBORDINATE_TO_CANONICAL_K0_K5_AND_K4_DUAL_SURFACE",
+  "baseline": {
+    "repo": "Luke883i/iKant-EDU",
+    "base_branch": "main",
+    "base_head": "8700d23f9e18069545c99a6a5d2eff80be986c1c",
+    "pr45_merge": "8700d23f9e18069545c99a6a5d2eff80be986c1c"
+  },
+  "abstract_dod": "One iKant-EDU cognitive core admits equivalent scoped text turns through the manual ChatGPT Project prompt plus authenticated ZIP and authorized local Node runner, and through a separately authorized ChatGPT MCP plugin with a single ikant_turn tool; each route presents the same answer, outcome, evidence identity and fail-closed retry semantics without inventing ChatGPT invocation, OAuth consent, live deployment or human UX equivalence.",
+  "engineering_dod": "PRODUCT_UX_PARITY = SOURCE_COMMON_CORE AND TARGET_NATIVE_SHARED_PROJECTION AND EXTERNAL_TWO_CHATGPT_SURFACES_AND_HUMAN_UX. Existing K4.E, K4.M and K4.P remain distinct AND gates; no subgraph may close the parent canonical roadmap. No second core, StateVault writer, Gold role, tool or deployment permission.",
+  "scope": "M1_COMMON_EPHEMERAL_TEXT_ONLY",
+  "global_status": "BLOCKED_EXTERNAL",
+  "gates": [
+    {
+      "id": "SOURCE_COMMON_CORE",
+      "owner": "repository",
+      "status": "REQUIRES_TARGET_NATIVE_ORACLE",
+      "leaves": [
+        "S01",
+        "S02",
+        "S03"
+      ]
+    },
+    {
+      "id": "TARGET_NATIVE_SHARED_PROJECTION",
+      "owner": "Node core/adapter",
+      "status": "REQUIRES_TARGET_NATIVE_ORACLE",
+      "leaves": [
+        "T01",
+        "T02",
+        "T03",
+        "T04"
+      ]
+    },
+    {
+      "id": "EXTERNAL_TWO_CHATGPT_SURFACES_AND_HUMAN_UX",
+      "owner": "ChatGPT and identity/deploy operators plus independent UX reviewer",
+      "status": "BLOCKED_EXTERNAL",
+      "leaves": [
+        "X01",
+        "X02",
+        "X03",
+        "X04"
+      ]
+    }
+  ],
+  "leaves": [
+    {
+      "id": "S01",
+      "layer": "SOURCE",
+      "positive": "Existing core and only StateVault writer remain sole admission and state owners.",
+      "status": "REQUIRES_TARGET_NATIVE_ORACLE"
+    },
+    {
+      "id": "S02",
+      "layer": "SOURCE",
+      "positive": "Portable plugin skeleton uses exactly the current one-tool MCP surface and no invented MCP URL.",
+      "status": "REQUIRES_TARGET_NATIVE_ORACLE"
+    },
+    {
+      "id": "S03",
+      "layer": "SOURCE",
+      "positive": "Manual Project prompt and signed/verified offline handoff remain separate; no automatic hook is claimed.",
+      "status": "REQUIRES_TARGET_NATIVE_ORACLE"
+    },
+    {
+      "id": "T01",
+      "layer": "TARGET_RUNTIME",
+      "positive": "Same principal, text, session and requestId yield byte-identical accepted A, receipt and state under fresh equivalent runtimes.",
+      "status": "REQUIRES_TARGET_NATIVE_ORACLE"
+    },
+    {
+      "id": "T02",
+      "layer": "TARGET_RUNTIME",
+      "positive": "A single canonical UX projection carries equivalent ESITO A PROVA EDGE NEXT without changing route-native receipts.",
+      "status": "REQUIRES_TARGET_NATIVE_ORACLE"
+    },
+    {
+      "id": "T03",
+      "layer": "TARGET_RUNTIME",
+      "positive": "Duplicate retries and wrong inputs never expose another A or second write, including across the tested live M2 HTTP boundary.",
+      "status": "REQUIRES_TARGET_NATIVE_ORACLE"
+    },
+    {
+      "id": "T04",
+      "layer": "TARGET_RUNTIME",
+      "positive": "Incorrect receipt, malformed answer, spoofed route, missing authorization, private tools or fabricated endpoint fail closed.",
+      "status": "REQUIRES_TARGET_NATIVE_ORACLE"
+    },
+    {
+      "id": "X01",
+      "layer": "EXTERNAL",
+      "positive": "Independent operator proves real OAuth issuer consent PKCE revocation and live Render source/digest.",
+      "status": "BLOCKED_EXTERNAL"
+    },
+    {
+      "id": "X02",
+      "layer": "EXTERNAL",
+      "positive": "Human installs Project prompt and handoff ZIP and observes a real authorized Node runner on two turns and retry.",
+      "status": "BLOCKED_EXTERNAL"
+    },
+    {
+      "id": "X03",
+      "layer": "EXTERNAL",
+      "positive": "Human installs the plugin with real OAuth; native ChatGPT discovers only ikant_turn and runs two turns and retry.",
+      "status": "BLOCKED_EXTERNAL"
+    },
+    {
+      "id": "X04",
+      "layer": "EXTERNAL",
+      "positive": "Independent paired UX study on both actual ChatGPT surfaces witnesses accessible six-region meaning and A/evidence parity, including negative cases.",
+      "status": "BLOCKED_EXTERNAL"
+    }
+  ],
+  "hard_stops": [
+    "NO_VERIFIED_MCP_URL_NO_INSTALLABLE_CONNECTION",
+    "NO_RUNNER_NO_PROJECT_A",
+    "NO_NATIVE_CLIENT_NO_UX_PARITY_PASS",
+    "NO_OAUTH_NO_REMOTE_ADMISSION",
+    "NO_MERGE_OR_DEPLOY_AUTHORITY"
+  ],
+  "rollback": "Close or revert only the plugin/UX slice. Project uninstall is separate from MCP disconnect and token revocation. Existing core StateVault and canonical roadmap remain unchanged."
+}
