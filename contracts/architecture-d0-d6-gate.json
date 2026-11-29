@@ -16,7 +16,33 @@
       "runtime": "Run source-byte witness in original Git checkout",
       "external": "GitHub source origin requires separate readback",
       "negative": "Mutate one tracked source byte and demand a SHA mismatch",
-      "status": "OPEN_SOURCE_RUN"
+      "status": "OPEN_SOURCE_RUN",
+      "leaves": [
+        {
+          "id": "D0.SOURCE",
+          "layer": "SOURCE",
+          "owner": "Target Git owner",
+          "oracle": "Tree+index+each tracked Git blob must match the pinned runtime SHA",
+          "expected_counterexample": "Mutate one tracked source byte and demand a SHA mismatch",
+          "scope_status": "NEEDS_PINNED_NATIVE_READBACK"
+        },
+        {
+          "id": "D0.TARGET_RUNTIME",
+          "layer": "TARGET_RUNTIME",
+          "owner": "Actual approved Node runner",
+          "oracle": "Run source-byte witness in original Git checkout",
+          "expected_counterexample": "Mutate one tracked source byte and demand a SHA mismatch",
+          "scope_status": "NEEDS_PINNED_NATIVE_READBACK"
+        },
+        {
+          "id": "D0.EXTERNAL",
+          "layer": "EXTERNAL",
+          "owner": "Independent service/client/architect reviewer",
+          "oracle": "GitHub source origin requires separate readback",
+          "expected_counterexample": "Source or local simulator presented as external acceptance",
+          "scope_status": "BLOCKED_EXTERNAL"
+        }
+      ]
     },
     {
       "id": "D1",
@@ -25,7 +51,33 @@
       "runtime": "Node observer and export regression tests on exact target commit",
       "external": "Public ABI consumers outside Git unknown",
       "negative": "Remove semanticSimilarity re-export and require failing visibility check",
-      "status": "OPEN_PRIVATE_NAMES"
+      "status": "OPEN_PRIVATE_NAMES",
+      "leaves": [
+        {
+          "id": "D1.SOURCE",
+          "layer": "SOURCE",
+          "owner": "Target Git owner",
+          "oracle": "Re-export/alias/default/star namespaces via Node VM linker, plus non-ESM symbols independently inventoried",
+          "expected_counterexample": "Remove semanticSimilarity re-export and require failing visibility check",
+          "scope_status": "NEEDS_PINNED_NATIVE_READBACK"
+        },
+        {
+          "id": "D1.TARGET_RUNTIME",
+          "layer": "TARGET_RUNTIME",
+          "owner": "Actual approved Node runner",
+          "oracle": "Node observer and export regression tests on exact target commit",
+          "expected_counterexample": "Remove semanticSimilarity re-export and require failing visibility check",
+          "scope_status": "NEEDS_PINNED_NATIVE_READBACK"
+        },
+        {
+          "id": "D1.EXTERNAL",
+          "layer": "EXTERNAL",
+          "owner": "Independent service/client/architect reviewer",
+          "oracle": "Public ABI consumers outside Git unknown",
+          "expected_counterexample": "Source or local simulator presented as external acceptance",
+          "scope_status": "BLOCKED_EXTERNAL"
+        }
+      ]
     },
     {
       "id": "D2",
@@ -34,7 +86,33 @@
       "runtime": "Runtime trace of registered consumers, import and command paths",
       "external": "Explicit external consumer survey",
       "negative": "Computed import cannot be counted as a resolved static edge",
-      "status": "UNKNOWN_DYNAMIC_EXTERNAL"
+      "status": "UNKNOWN_DYNAMIC_EXTERNAL",
+      "leaves": [
+        {
+          "id": "D2.SOURCE",
+          "layer": "SOURCE",
+          "owner": "Target Git owner",
+          "oracle": "Exact import edges separated from docs, workflow names and opaque/dynamic uses",
+          "expected_counterexample": "Computed import cannot be counted as a resolved static edge",
+          "scope_status": "NEEDS_PINNED_NATIVE_READBACK"
+        },
+        {
+          "id": "D2.TARGET_RUNTIME",
+          "layer": "TARGET_RUNTIME",
+          "owner": "Actual approved Node runner",
+          "oracle": "Runtime trace of registered consumers, import and command paths",
+          "expected_counterexample": "Computed import cannot be counted as a resolved static edge",
+          "scope_status": "NEEDS_PINNED_NATIVE_READBACK"
+        },
+        {
+          "id": "D2.EXTERNAL",
+          "layer": "EXTERNAL",
+          "owner": "Independent service/client/architect reviewer",
+          "oracle": "Explicit external consumer survey",
+          "expected_counterexample": "Source or local simulator presented as external acceptance",
+          "scope_status": "BLOCKED_EXTERNAL"
+        }
+      ]
     },
     {
       "id": "D3",
@@ -43,7 +121,33 @@
       "runtime": "Native Node tests and mutation suite; log surviving mutants",
       "external": "Independent reviewer of oracle adequacy",
       "negative": "A lexical-only checker misses an actual re-export",
-      "status": "OPEN_REVIEW"
+      "status": "OPEN_REVIEW",
+      "leaves": [
+        {
+          "id": "D3.SOURCE",
+          "layer": "SOURCE",
+          "owner": "Target Git owner",
+          "oracle": "Parser/linker independent from lexical census, physical source mutations, baseline frozen",
+          "expected_counterexample": "A lexical-only checker misses an actual re-export",
+          "scope_status": "NEEDS_PINNED_NATIVE_READBACK"
+        },
+        {
+          "id": "D3.TARGET_RUNTIME",
+          "layer": "TARGET_RUNTIME",
+          "owner": "Actual approved Node runner",
+          "oracle": "Native Node tests and mutation suite; log surviving mutants",
+          "expected_counterexample": "A lexical-only checker misses an actual re-export",
+          "scope_status": "NEEDS_PINNED_NATIVE_READBACK"
+        },
+        {
+          "id": "D3.EXTERNAL",
+          "layer": "EXTERNAL",
+          "owner": "Independent service/client/architect reviewer",
+          "oracle": "Independent reviewer of oracle adequacy",
+          "expected_counterexample": "Source or local simulator presented as external acceptance",
+          "scope_status": "BLOCKED_EXTERNAL"
+        }
+      ]
     },
     {
       "id": "D4",
@@ -52,7 +156,33 @@
       "runtime": "Paired authentic preimage/current HTTP scenarios, positive, negative, rollback",
       "external": "Real client compatibility survey",
       "negative": "Unapproved unrelated source edit fails exact-patch assertion",
-      "status": "OPEN_TARGET_RUN"
+      "status": "OPEN_TARGET_RUN",
+      "leaves": [
+        {
+          "id": "D4.SOURCE",
+          "layer": "SOURCE",
+          "owner": "Target Git owner",
+          "oracle": "Exact single-file M2 patch and unchanged other productive source",
+          "expected_counterexample": "Unapproved unrelated source edit fails exact-patch assertion",
+          "scope_status": "NEEDS_PINNED_NATIVE_READBACK"
+        },
+        {
+          "id": "D4.TARGET_RUNTIME",
+          "layer": "TARGET_RUNTIME",
+          "owner": "Actual approved Node runner",
+          "oracle": "Paired authentic preimage/current HTTP scenarios, positive, negative, rollback",
+          "expected_counterexample": "Unapproved unrelated source edit fails exact-patch assertion",
+          "scope_status": "NEEDS_PINNED_NATIVE_READBACK"
+        },
+        {
+          "id": "D4.EXTERNAL",
+          "layer": "EXTERNAL",
+          "owner": "Independent service/client/architect reviewer",
+          "oracle": "Real client compatibility survey",
+          "expected_counterexample": "Source or local simulator presented as external acceptance",
+          "scope_status": "BLOCKED_EXTERNAL"
+        }
+      ]
     },
     {
       "id": "D5",
@@ -61,7 +191,33 @@
       "runtime": "Both real implementations, same requests; baseline fails maxInFlight=1; candidate satisfies",
       "external": "Architect decides admissible alternatives and cost vector; all external consumers checked",
       "negative": "Do not accept cheaper candidate violating capacity/hard contract",
-      "status": "OPEN_GLOBAL_FRONTIER"
+      "status": "OPEN_GLOBAL_FRONTIER",
+      "leaves": [
+        {
+          "id": "D5.SOURCE",
+          "layer": "SOURCE",
+          "owner": "Target Git owner",
+          "oracle": "Only two choices tested for preauth capacity: original vs reservation; no universal optimum",
+          "expected_counterexample": "Do not accept cheaper candidate violating capacity/hard contract",
+          "scope_status": "NEEDS_PINNED_NATIVE_READBACK"
+        },
+        {
+          "id": "D5.TARGET_RUNTIME",
+          "layer": "TARGET_RUNTIME",
+          "owner": "Actual approved Node runner",
+          "oracle": "Both real implementations, same requests; baseline fails maxInFlight=1; candidate satisfies",
+          "expected_counterexample": "Do not accept cheaper candidate violating capacity/hard contract",
+          "scope_status": "NEEDS_PINNED_NATIVE_READBACK"
+        },
+        {
+          "id": "D5.EXTERNAL",
+          "layer": "EXTERNAL",
+          "owner": "Independent service/client/architect reviewer",
+          "oracle": "Architect decides admissible alternatives and cost vector; all external consumers checked",
+          "expected_counterexample": "Source or local simulator presented as external acceptance",
+          "scope_status": "BLOCKED_EXTERNAL"
+        }
+      ]
     },
     {
       "id": "D6",
@@ -70,7 +226,33 @@
       "runtime": "Pending verification test proves second request gets HTTP429 and slot becomes free",
       "external": "Independent security review and real ingress limits",
       "negative": "Previous source permits two pending verifications with maxInFlight=1",
-      "status": "OPEN_EXTERNAL"
+      "status": "OPEN_EXTERNAL",
+      "leaves": [
+        {
+          "id": "D6.SOURCE",
+          "layer": "SOURCE",
+          "owner": "Target Git owner",
+          "oracle": "Reserve and release resource before every asynchronous verifier",
+          "expected_counterexample": "Previous source permits two pending verifications with maxInFlight=1",
+          "scope_status": "NEEDS_PINNED_NATIVE_READBACK"
+        },
+        {
+          "id": "D6.TARGET_RUNTIME",
+          "layer": "TARGET_RUNTIME",
+          "owner": "Actual approved Node runner",
+          "oracle": "Pending verification test proves second request gets HTTP429 and slot becomes free",
+          "expected_counterexample": "Previous source permits two pending verifications with maxInFlight=1",
+          "scope_status": "NEEDS_PINNED_NATIVE_READBACK"
+        },
+        {
+          "id": "D6.EXTERNAL",
+          "layer": "EXTERNAL",
+          "owner": "Independent service/client/architect reviewer",
+          "oracle": "Independent security review and real ingress limits",
+          "expected_counterexample": "Source or local simulator presented as external acceptance",
+          "scope_status": "BLOCKED_EXTERNAL"
+        }
+      ]
     }
   ],
   "scope_limitations": [
@@ -80,5 +262,48 @@
     "No real Render or ChatGPT deployment, reviewer, merge or release authority"
   ],
   "recheck": "After each Git commit rerun architecture census, full npm test, npm run falsify, then target CI; obtain actual check-runs and current HEAD readback.",
-  "rollback": "Revert only the bounded branch commits; no user state/database migration; human controls merge."
+  "rollback": "Revert only the bounded branch commits; no user state/database migration; human controls merge.",
+  "abstract_dod": "Every object, declared interface and observed consumer in the pinned Git tree has an auditable identity and role; all static and exercised dynamic edges are classified and unexercised/external consumers remain explicit blockers. Any architecture change preserves target-owned positive/negative behavior and is smallest only relative to a declared, reproducible finite admissible frontier. Never declare a global minimum or complete outside-client census from local success.",
+  "logical_model": {
+    "root": "ALL_D0_D6_WITH_EXTERNAL_AUTHORITY",
+    "operator": "AND_NO_WEIGHTED_AVERAGE",
+    "children": [
+      "D0",
+      "D1",
+      "D2",
+      "D3",
+      "D4",
+      "D5",
+      "D6"
+    ],
+    "leaf_layers": [
+      "SOURCE",
+      "TARGET_RUNTIME",
+      "EXTERNAL"
+    ],
+    "first_unresolved": "D1_PRIVATE_SYMBOLS_AND_D2_UNATTESTED_DYNAMIC_EXTERNAL_CONSUMERS",
+    "source_qualification": "PASS_SCOPED_WHEN_EXACT_SHA_NATIVE_CI_AND_COUNTEREXAMPLES_GREEN",
+    "external_ceiling": "BLOCKED_EXTERNAL_UNTIL_REAL_OWNER_REVIEW_AND_CLIENT_EVIDENCE",
+    "final_result": "BLOCKED_EXTERNAL"
+  },
+  "automatic_refresh": {
+    "when": "EVERY_PUSH_AND_PULL_REQUEST",
+    "runner_owner": ".github/workflows/architecture-census-prepr.yml",
+    "source_generation": "ARCH_CENSUS_OUTPUT_DIR=CI_TEMP node scripts/architecture-census.mjs --write",
+    "outputs": [
+      "architecture-object-census.json",
+      "architecture-migration-strategy.json",
+      "receipt.json",
+      "consumer-evidence.json",
+      "trace.jsonl"
+    ],
+    "input_reproducibility": "PINNED_GIT_SHA_AND_RECOMPUTED_TRACKED_BYTES",
+    "persisted_receipt": "MANUAL_REVIEWED_COMMIT_REQUIRED; NO_AUTOMATIC_BOT_PUSH_OR_MERGE",
+    "drift_policy": "CI_FAIL_CLOSED_IF_COMMITTED_RECEIPT_DIFFERS_FROM_RECOMPUTED",
+    "on_unknown_consumer": "KEEP_STATUS_UNKNOWN_OR_BLOCKED_EXTERNAL; NEVER_AUTOMATIC_RENAME_DELETE"
+  },
+  "external_evidence": "contracts/architecture-consumer-boundaries.json",
+  "dynamic_probe": "test/architecture-runtime-trace.test.mjs",
+  "finite_alternatives": "contracts/architecture-finite-frontier.json",
+  "global_status": "BLOCKED_EXTERNAL_AND_OPEN_WORLD_CONSUMERS_UNVERIFIED"
 }
