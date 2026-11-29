@@ -26,7 +26,10 @@ async function fixture(){
    'Mcp-Method':method,'MCP-Protocol-Version':M2_PROTOCOL_VERSION,
    ...(method==='tools/call'?{'Mcp-Name':args.name}:{}),
    Authorization:'Bearer '+token},body:JSON.stringify(body)});
-  return {status:response.status,body:await response.json()};
+  // Valid denials are permitted to return an empty body (401/403/404).
+  // A nonempty malformed JSON body still fails instead of being hidden.
+  const payload=await response.text();
+  return {status:response.status,body:payload?JSON.parse(payload):null};
  }
  return {project,m2,projectVault,mcpVault,call,
   close:async()=>{project.close();await new Promise(resolve=>m2.server.close(resolve));}};
