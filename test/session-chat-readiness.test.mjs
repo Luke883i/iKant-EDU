@@ -175,6 +175,25 @@ test('SEMANTIC_REFACTOR Cartesian registry covers tracked files and complete dec
  const sizes=Object.values(axes).map(x=>{assert.ok(Array.isArray(x)&&x.length>0);return x.length});
  const modelCells=sizes.reduce((a,b)=>a*b,all.length);
  assert.equal(spec.finite_cartesian_model.baseline_logical_cells,307*4*5*3*2);
+ // Enumerate every finite question tuple, not merely multiply axis lengths.
+ // This is NOT execution of every program, a source mutation or a PASS oracle.
+ for(const values of Object.values(axes))
+  assert.equal(new Set(values).size,values.length,'repeated Cartesian axis label');
+ const [operations,consumers,evidence,counterexamples]=Object.values(axes);
+ const enumerated=new Set(),byEvidence=Object.fromEntries(evidence.map(x=>[x,0]));
+ for(const path of all)
+  for(const operation of operations)
+   for(const consumer of consumers)
+    for(const layer of evidence)
+     for(const counterexample of counterexamples){
+      const key=JSON.stringify([path,operation,consumer,layer,counterexample]);
+      assert.ok(!enumerated.has(key),'duplicate Cartesian question');
+      enumerated.add(key);
+      byEvidence[layer]++;
+     }
+ assert.equal(enumerated.size,modelCells,'finite Cartesian product must be fully traversed');
+ for(const layer of evidence)
+  assert.equal(byEvidence[layer],all.length*operations.length*consumers.length*counterexamples.length);
  assert.equal(modelCells,all.length*120,'finite model enumerated, not executed');
  for(const old of spec.slices[0].old_paths)assert.ok(!all.includes(old),'stale path: '+old);
  for(const fresh of spec.slices[0].new_paths)assert.ok(all.includes(fresh),'missing canonical path: '+fresh);
