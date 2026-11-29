@@ -10,3 +10,17 @@ test('K2H UPLOAD negative: missing or substituted link/digest/head/run cannot pa
  for(const mutation of [{url:p.url.replace('987','988')},{digest:'sha256:'+'f'.repeat(63)},{head:'a'.repeat(39)},{runId:'124'},{artifactId:'-1'}])
   assert.throws(()=>verifyHandoffUpload({...p,...mutation}),/HANDOFF_UPLOAD_METADATA_UNVERIFIED/);
 });
+
+test('K2H UPLOAD diagnostics are bounded, never echo hostile metadata into workflow names',()=>{
+ for(const [mutation,reason] of [
+  [{repository:'someone/else'},'REPOSITORY'],
+  [{head:'wrong'},'HEAD'],
+  [{runId:'-3'},'RUN_ID'],
+  [{artifactId:'not-numeric'},'ARTIFACT_ID'],
+  [{digest:'bad'},'DIGEST'],
+  [{url:'https://evil.invalid/?secret=123'},'URL']
+ ]){
+  assert.throws(()=>verifyHandoffUpload({...p,...mutation}),
+   new RegExp(`^Error: HANDOFF_UPLOAD_METADATA_UNVERIFIED:${reason}$`));
+ }
+});

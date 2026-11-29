@@ -8,6 +8,8 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
+    outputs:
+      first_upload_issue: ${{ steps.verify_upload.outputs.first_issue }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -48,6 +50,7 @@ jobs:
           if-no-files-found: error
           retention-days: 14
       - name: Fail closed on mismatched Actions artifact outputs (not a browser reachability test)
+        id: verify_upload
         env:
           IKANT_ARTIFACT_ID: ${{ steps.upload_handoff.outputs.artifact-id }}
           IKANT_ARTIFACT_DIGEST: ${{ steps.upload_handoff.outputs.artifact-digest }}
@@ -59,3 +62,10 @@ jobs:
           echo '[Download ZIP](${{ steps.upload_handoff.outputs.artifact-url }})' >> "$GITHUB_STEP_SUMMARY"
           echo 'Artifact SHA-256: `${{ steps.upload_handoff.outputs.artifact-digest }}`' >> "$GITHUB_STEP_SUMMARY"
           echo 'Source HEAD: `${{ github.sha }}`' >> "$GITHUB_STEP_SUMMARY"
+  upload-failure-witness:
+    needs: build
+    if: ${{ always() && needs.build.outputs.first_upload_issue != '' }}
+    name: "Handoff upload issue: ${{ needs.build.outputs.first_upload_issue }}"
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo 'Diagnostic only; the artifact verification remains voting.'
