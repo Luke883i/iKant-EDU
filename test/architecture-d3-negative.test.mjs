@@ -33,7 +33,7 @@ test('D1: a real core delegated export is now independently included in source i
  const current=new Set(census.symbols.filter(x=>x.owner==='src/core.mjs').map(x=>x.name));
  for(const name of delegated)assert.ok(current.has(name),'UNCENSUSED_DELEGATED_EXPORT:'+name);
  // A physical removal on a private source copy must change the catalog.
- const mutant=core.replace('semanticSimilarity,','');
+ const mutant=core.replace('export {semanticConcepts,semanticSimilarity,','export {semanticConcepts,');
  assert.notEqual(mutant,core,'EXPECTED_EXPORT_SOURCE_TOKEN_MISSING');
  const broken=buildArchitectureCensus({paths:['src/core.mjs','src/faculties.mjs'],
   read:p=>Buffer.from(p==='src/core.mjs'?mutant:readFileSync(join(ROOT,p)))});
