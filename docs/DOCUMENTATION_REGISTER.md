@@ -52,7 +52,8 @@
 - [docs/SESSION_CHAT_A_OWNER.md](SESSION_CHAT_A_OWNER.md) — owner-only A and fail-closed no-runner boundary.
 - [docs/P0_ONESHELL_FIELD_GATE.md](P0_ONESHELL_FIELD_GATE.md) — HISTORICAL source and field-gate OneShell dossier.
 - [docs/PR3_SESSION_CHAT_LOCAL_VISUAL.md](PR3_SESSION_CHAT_LOCAL_VISUAL.md) — HISTORICAL first session-chat visualization proof.
-- [docs/PR15_ONESHELL_VOICE_V2.md](PR15_ONESHELL_VOICE_V2.md) — HISTORICAL legibility / identity slice.
+- [docs/PR15_ONESHELL_VOICE_V2.md](PR15_ONESHELL_VOICE_V2.md) — HISTORICAL compatibility link; original dossier archived losslessly.
+- [archive/legacy/docs/PR15_ONESHELL_VOICE_V2.md](../archive/legacy/docs/PR15_ONESHELL_VOICE_V2.md) — ARCHIVED HISTORICAL unchanged PR15 OneShell identity and language dossier; read-only source evidence.
 - [docs/W4_READER_UX_FIELD_PROTOCOL.md](W4_READER_UX_FIELD_PROTOCOL.md) — independent accessible-reader study, not completed results.
 
 ## MCP, plugin, deployment and developer operations

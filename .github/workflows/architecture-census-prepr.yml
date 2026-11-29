@@ -70,7 +70,7 @@ jobs:
         shell: bash
         run: |
           set -o pipefail
-          node --test test/architecture*.test.mjs 2>&1 | tee "$RUNNER_TEMP/architecture-target.tap"
+          node --test test/architecture*.test.mjs test/semantic-refactoring*.test.mjs 2>&1 | tee "$RUNNER_TEMP/architecture-target.tap"
       - name: Native first-result readback (non-voting)
         id: diagnostic
         if: always()

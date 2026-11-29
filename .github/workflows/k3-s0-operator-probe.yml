@@ -1,6 +1,6 @@
 # Operator-initiated read-only smoke probe. Does not deploy, unlock MCP,
 # sign into an identity provider, supply tokens or keep the Free tier awake.
-name: K3 S0 sealed operator probe
+name: Check sealed service availability
 on:
   workflow_dispatch:
 permissions:

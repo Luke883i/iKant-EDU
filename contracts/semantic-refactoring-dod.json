@@ -18,14 +18,17 @@
       "new_name": "Check sealed service availability",
       "ownership": "Operator-only sealed HTTP check",
       "workflow_file_rename": "FORBIDDEN_WITHOUT_EXTERNAL_CLIENT_CHECK",
-      "job_rename": "FORBIDDEN_WITHOUT_REQUIRED_CHECK_READBACK"
+      "job_rename": "FORBIDDEN_WITHOUT_REQUIRED_CHECK_READBACK",
+      "original_blob": "7986db333c4ad71c1eeccb115496560509c07e71"
     },
     "archive": {
       "old_path": "docs/PR15_ONESHELL_VOICE_V2.md",
       "archived_path": "archive/legacy/docs/PR15_ONESHELL_VOICE_V2.md",
       "preservation": "EXACT_GIT_BYTES",
       "compatibility": "KEEP_OLD_PATH_AS_LINK",
-      "historical": "HISTORICAL_NOT_LIVE_OWNER"
+      "historical": "HISTORICAL_NOT_LIVE_OWNER",
+      "original_blob": "4676ae4a8a6d66b9a925561207854aafaca6e9b1",
+      "original_bytes": 2514
     },
     "external": [
       "PRIVATE_WORKFLOW_DISPATCH_CALLERS_UNKNOWN",
@@ -274,5 +277,12 @@
     "NO_GLOBAL_MINIMALITY_FROM_FINITE_SAMPLE",
     "NO_MISSING_ORACLE_IS_PASS",
     "NO_HISTORY_DELETION"
-  ]
+  ],
+  "slice": {
+    "workflow_title_changed": true,
+    "workflow_path_changed": false,
+    "archived_blob_preserved": true,
+    "legacy_compatibility_path_preserved": true,
+    "public_release_authorized": false
+  }
 }
