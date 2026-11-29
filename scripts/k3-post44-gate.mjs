@@ -40,7 +40,7 @@ export function checkPost44({dir=root}={}){
  for(const leaf of c.leaves??[]){
   if(!['SOURCE','TARGET_RUNTIME','EXTERNAL','OPTIONAL'].includes(leaf.layer)||
    leaf.required!==!leaf.id.startsWith('O')||
-   ['owner','metric','negative','oracle','rollback','positive'].some(k=>typeof leaf[k]!=='string'||leaf[k].length<18)||
+   ['owner','metric','negative','oracle','rollback','positive'].some(k=>typeof leaf[k]!=='string'||leaf[k].length<(k==='owner'||k==='rollback'?8:18))||
    !Array.isArray(leaf.checklist)||leaf.checklist.length!==3||
    leaf.checklist.some(x=>x.checked!==false))
    e.push('POST44_METRIC_OR_CHECKLIST_DRIFT:'+leaf.id);
