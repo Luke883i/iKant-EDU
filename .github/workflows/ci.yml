@@ -217,6 +217,17 @@ jobs:
         run: node scripts/session-chat-readiness.mjs
       - name: SESSION_CHAT physical source counterexamples
         run: node --test --test-name-pattern='SEMANTIC_REFACTOR' test/session-chat-readiness.test.mjs
+      - name: Architecture complete source census, named objects and dependency DAG
+        env:
+          ARCH_CENSUS_OUTPUT_DIR: ${{ runner.temp }}/architecture-census
+        run: node scripts/architecture-census.mjs --check
+      - name: Publish complete source census and migration decisions (not independent approval)
+        uses: actions/upload-artifact@v4
+        with:
+          name: architecture-census-${{ github.sha }}
+          path: ${{ runner.temp }}/architecture-census/*.json
+          if-no-files-found: error
+          retention-days: 14
   native-failure-witness:
     needs: test
     if: ${{ always() && needs.test.outputs.first_failure != '' }}
