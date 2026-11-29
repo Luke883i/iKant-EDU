@@ -93,10 +93,11 @@ function validateMetadata(req,body){
  }else if(req.headers['mcp-name'])throw rpc(-32020,'HeaderMismatch');
  return body;
 }
-export function runM2Loopback({port=0,host='127.0.0.1',allowedOrigins=[],verifyAccessToken,vault=new StateVault(),maxClients=128,maxInFlight=8,bodyReadDeadlineMs=5000,readinessProbe=false}={}){
+export function runM2Loopback({port=0,host='127.0.0.1',allowedOrigins=[],verifyAccessToken,vault=new StateVault(),maxClients=128,maxInFlight=8,bodyReadDeadlineMs=5000,readinessProbe=false,readinessCheck=null}={}){
  if(host!=='127.0.0.1')throw new TypeError('M2_PUBLIC_BIND_FORBIDDEN');
  if(typeof verifyAccessToken!=='function')throw new TypeError('M2_TRUSTED_VERIFIER_REQUIRED');
  if(typeof readinessProbe!=='boolean')throw new TypeError('M2_READINESS_PROBE_INVALID');
+ if(readinessCheck!==null&&typeof readinessCheck!=='function')throw new TypeError('M2_READINESS_CHECK_INVALID');
  if(!Array.isArray(allowedOrigins)||allowedOrigins.some(x=>typeof x!=='string'||!/^https:\/\/[A-Za-z0-9.-]+(?::[0-9]+)?$/.test(x)))
   throw new TypeError('M2_ALLOWED_ORIGINS_INVALID');
  if(!Number.isSafeInteger(maxClients)||maxClients<1||maxClients>256)throw new TypeError('M2_CLIENT_LIMIT_INVALID');
@@ -121,6 +122,16 @@ export function runM2Loopback({port=0,host='127.0.0.1',allowedOrigins=[],verifyA
   // Public bind and external deployment remain forbidden by the parent guard.
   if(req.url==='/readyz'){
    if(!readinessProbe||req.method!=='GET'){send(404);return;}
+   // Only local, read-only signals: audit a non-user scope without creating state,
+   // or use a trusted operator-injected dependency predicate. No secrets leave
+   // this route; rejection is deliberate, not an implicit release attestation.
+   let healthy=false;
+   try{
+    const audit=readinessCheck===null?vault.audit('k3_probe','readiness'):null;
+    healthy=readinessCheck===null?
+     ['EPHEMERAL','INTEGRITY_CHECKED_METADATA'].includes(audit?.kind):readinessCheck()===true;
+   }catch{healthy=false;}
+   if(!healthy||active>=maxInFlight){send(503,{ready:false});return;}
    send(200,{ready:true});return;
   }
   if(req.url!=='/mcp'){send(404);return;}
