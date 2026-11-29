@@ -1,0 +1,126 @@
+{
+  "schema": "ikant-architecture-refactor-reticulum/1",
+  "authority": "SUBORDINATE_TO_IKANT_ONTOLOGY_AND_TARGET_NATIVE_TESTS",
+  "method": "CORA-METHOD_BOUNDED_SOURCE_AUDIT; ORIGINAL_GIT_HISTORY_UNAVAILABLE_IN_ZIP",
+  "baseline": {
+    "repository": "Luke883i/iKant-EDU",
+    "original_head": "b9fa2da29eacb811ce72c8c4db6907af8cbf6d63",
+    "source_tree": "616d2dadd603fe112e961482708b3ea9c045cc7e",
+    "source_blob_count": 307,
+    "source_scripts": 84,
+    "source_tests": 95,
+    "source_contracts": 41,
+    "archive_sha256": "c0953dce39aca3562362307ab77cb0dc7cf8fddfe26a47d93fce7150fefcfce6"
+  },
+  "abstract_dod": "Reduce conceptual duplication and developmental names without altering a public ABI, cognitive owner, external permission, runtime behavior or independently established history; every selected migration requires a complete consumer map, green target-owned oracle, expected negative counterexample, reversible rollback and an explicitly open external-use gate.",
+  "engineering_dod": "SOURCE_NAMES_AND_CONSUMERS AND TARGET_RUNTIME_POSITIVE_AND_NEGATIVE AND EXTERNAL_REVIEW; unknown dynamic consumers block global acceptance.",
+  "finite_cartesian_model": {
+    "objects": "ALL_GIT_TRACKED_BLOBS_AT_INSPECTED_HEAD",
+    "axes": {
+      "transformations": [
+        "KEEP",
+        "SIMPLIFY",
+        "CONTRACT",
+        "RENAME"
+      ],
+      "consumer_classes": [
+        "MODULE_IMPORT",
+        "CLI_OR_PACKAGE",
+        "WORKFLOW",
+        "TEST_ORACLE",
+        "DOC_CONTRACT_OR_EXTERNAL"
+      ],
+      "evidence_layers": [
+        "SOURCE",
+        "TARGET_NATIVE",
+        "EXTERNAL"
+      ],
+      "counterexamples": [
+        "POSITIVE",
+        "NEGATIVE"
+      ]
+    },
+    "interpretation": "Exhaustive enumeration of a finite question space only, not all computations, runtime execution, program equivalence, probability or universal proof.",
+    "source_counted_before": 307,
+    "baseline_logical_cells": 36840,
+    "must_recompute_after_commit": true,
+    "unobserved_dynamic_consumers": "BLOCKED_EXTERNAL"
+  },
+  "observed_inventory": {
+    "tracked_files": 307,
+    "source_modules": 19,
+    "scripts": 84,
+    "tests": 95,
+    "contracts": 41,
+    "docs": 40,
+    "phase_like_named_paths": 186,
+    "exact_text_references_heuristic": 1656,
+    "false_negative_caveat": "Static search is not a deletion proof; opaque config, reflection, external clients and archived artifacts may consume filenames."
+  },
+  "slices": [
+    {
+      "id": "S1_READINESS",
+      "risk": "LOW_REVERSIBLE",
+      "status": "SOURCE_CANDIDATE",
+      "intent": "Universalize SESSION_CHAT readiness and fold isolated physical mutant launcher into target-owned tests.",
+      "old_paths": [
+        "scripts/session-chat-five-check.mjs",
+        "scripts/session-chat-five-mutants.mjs",
+        "test/session-chat-five-priorities.test.mjs",
+        "contracts/session-chat-five-priorities-dod.json"
+      ],
+      "new_paths": [
+        "scripts/session-chat-readiness.mjs",
+        "test/session-chat-readiness.test.mjs",
+        "contracts/session-chat-readiness-dod.json"
+      ],
+      "consumer_closure": [
+        ".github/workflows/ci.yml",
+        "project/INSTALL_SESSION_CHAT.md",
+        "docs/EDU_PROJECT_ACCEPTANCE.md",
+        "test/session-chat-readiness.test.mjs",
+        "contracts/session-chat-readiness-dod.json"
+      ],
+      "wire_schema_policy": "PRESERVE_VERSIONED_JSON_SCHEMAS_AND_RECEIPT_STATUSES_UNCHANGED",
+      "positive": "node scripts/session-chat-readiness.mjs; node --test test/session-chat-readiness.test.mjs; full npm test",
+      "negative": "SEMANTIC_REFACTOR physical mutants (8) and stale import/CI/doc path references rejected",
+      "metrics": "2 scripts -> 1; 4 historical paths -> 3 current paths; 8 mutants moved to native test; no new cognitive writer",
+      "rollback": "Restore all four original paths/consumers in one Git revert; no runtime database migration."
+    }
+  ],
+  "blocked_slices": [
+    {
+      "candidate": "src/k3-release-candidate.mjs",
+      "reason": "Local K1 signed-source manifest inventories literal filename; source inventory + release checker + mutant tests + operator CLI consume it; rename requires signed release manifest migration, not a path substitution.",
+      "first_leaf": "EXTERNAL_SIGNED_ARTIFACT_CONSUMER"
+    },
+    {
+      "candidate": "src/shared-ux-projection.mjs",
+      "reason": "M1 pair-normalization is distinct from six-slot visual renderer, and schema ikant-shared-m1-ux/1 is versioned; semantic duplicate NOT_PROVEN.",
+      "first_leaf": "RUNTIME_EQUIVALENCE_UNPROVEN"
+    },
+    {
+      "candidate": "src/m2-loopback.mjs and src/server.mjs",
+      "reason": "M2 and earlier MCP transport are independently contracted with different protocol version; collapsing without cross-client oracle unsafe.",
+      "first_leaf": "EXTERNAL_PROTOCOL_CONSUMER"
+    },
+    {
+      "candidate": "contracts/*phase*, docs/*historical*",
+      "reason": "Versioned historical provenance, hardcoded Git/DoD witnesses, and independent review contracts; static non-use is not archival deletion proof.",
+      "first_leaf": "HISTORY_AND_HUMAN_REVIEW"
+    },
+    {
+      "candidate": ".github/workflows/k1-provenance.yml",
+      "reason": "Workflow filename/check names may have branch protection, required status and reviewer consumer outside repository.",
+      "first_leaf": "PROTECTED_HOST_RULESET"
+    }
+  ],
+  "acceptance": {
+    "SOURCE": "CHECK_CURRENT_PR_HEAD",
+    "TARGET_NATIVE": "CHECK_CURRENT_PR_HEAD",
+    "EXTERNAL": "BLOCKED_EXTERNAL",
+    "MERGE": "HUMAN_ONLY",
+    "ROLLBACK": "REVERT_PR"
+  },
+  "next_unresolved": "Independent Git history and dynamic consumer census before any phase-wide renaming or deletion."
+}

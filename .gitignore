@@ -7,3 +7,8 @@ node_modules/
 coverage/
 *.log
 dist/
+
+# Full architecture snapshots are generated and pinned by the compact receipt.
+/contracts/architecture-object-census.json
+/contracts/architecture-migration-strategy.json
+/.census-report/

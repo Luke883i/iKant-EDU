@@ -1,15 +1,15 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {readFileSync,mkdtempSync,rmSync,statSync} from 'node:fs';
+import {readFileSync,mkdtempSync,rmSync,statSync,mkdirSync,writeFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 import {execFileSync,spawnSync} from 'node:child_process';
-import {join,resolve} from 'node:path';
+import {join,resolve,dirname} from 'node:path';
 import {tmpdir} from 'node:os';
 import {fileURLToPath} from 'node:url';
 import {createSessionChatRuntime} from '../src/session-chat.mjs';
 import {ONESHELL_BRAND} from '../src/oneshell-visual.mjs';
 import {verifiedArtifactLink} from '../scripts/build-session-handoff.mjs';
-import {inspectSessionChatFive} from '../scripts/session-chat-five-check.mjs';
+import {inspectSessionChatReadiness} from '../scripts/session-chat-readiness.mjs';
 
 const ROOT=resolve(fileURLToPath(new URL('..',import.meta.url)));
 const HEAD=()=>execFileSync('git',['rev-parse','HEAD'],{cwd:ROOT,encoding:'utf8'}).trim();
@@ -28,7 +28,7 @@ function runHostIngress(events,{dbPath=null,grant=false}={}){
  return lines.slice(1);
 }
 test('K4E FIVE 00: five authoritative AND-DoD leaves, no hidden native ChatGPT acceptance',()=>{
- const actual=inspectSessionChatFive();
+ const actual=inspectSessionChatReadiness();
  assert.equal(actual.status,'PASS_SCOPED',JSON.stringify(actual.errors));
  assert.equal(actual.scope,'SOURCE_ONLY_NOT_CHATGPT');
  assert.equal(actual.external,'BLOCKED_EXTERNAL');
@@ -129,4 +129,82 @@ test('K4E FIVE 04: separate real Node process restarts recover only explicit SQL
   assert.equal(retryAndSecond[1].owner_receipt.turn,2);
   assert.equal(statSync(dbPath).mode&0o777,0o600);
  }finally{rmSync(temp,{recursive:true,force:true});}
+});
+
+// Former stand-alone physical runner, now a target-native independent test.
+import {inspectSessionChatReadiness as inspectReadiness,FIELD_FILES} from '../scripts/session-chat-readiness.mjs';
+
+test('SEMANTIC_REFACTOR physical source mutants: eight real bytes changes must be killed',()=>{
+ const cases=[
+  {id:'M1_K2',path:'src/session-chat.mjs',from:'runHostLanguageLines',to:'runHostLanguageLines_REMOVED'},
+  {id:'M2_DIARY',path:'src/cognitive-backlog.mjs',from:'verifyCognitiveDiaryHostHandoff',to:'verifyCognitiveDiaryHostHandoff_REMOVED'},
+  {id:'M3_BRAND',path:'src/oneshell-visual.mjs',from:'logo_sha256',to:'logo_digest_removed'},
+  {id:'M4_SCHEDULE',path:'.github/workflows/session-handoff.yml',from:"cron: '17 4 * * 1'",to:"cron: '17 4 * * 2'"},
+  {id:'M4_AUTH',path:'scripts/build-session-handoff.mjs',from:'GITHUB_LOGIN_REQUIRED',to:'PUBLIC_WITHOUT_AUTH'},
+  {id:'M5_SQLITE',path:'src/store.mjs',from:'refreshDurableSnapshot',to:'refreshDurableSnapshot_REMOVED'},
+  {id:'M5_CONSENT',path:'project/INSTALL_SESSION_CHAT.md',from:'IKANT_SESSION_ALLOW_DURABLE=1',to:'IKANT_SESSION_ALLOW_DURABLE=0'},
+  {id:'M0_CONTRACT',path:'contracts/session-chat-readiness-dod.json',from:'P2.RESTART',to:'P2.FORGED'}
+ ];
+ const misses=[];
+ for(const item of cases){
+  const dir=mkdtempSync(join(tmpdir(),'ikant-five-mutant-'));
+  try{
+   for(const file of FIELD_FILES){
+    const dest=join(dir,file);mkdirSync(dirname(dest),{recursive:true});
+    writeFileSync(dest,readFileSync(join(ROOT,file)));
+   }
+   const target=join(dir,item.path),original=readFileSync(target,'utf8');
+   if(!original.includes(item.from)){misses.push(item.id+':PREIMAGE_MISSING');continue;}
+   writeFileSync(target,original.replaceAll(item.from,item.to));
+   const observed=inspectReadiness({root:dir});
+   if(observed.status!=='REFUTED'||observed.errors.length===0)
+    misses.push(item.id+':SURVIVED');
+  }finally{rmSync(dir,{recursive:true,force:true});}
+ }
+ assert.equal(misses.length,0,'survivors='+JSON.stringify(misses));
+ assert.equal(cases.length,8);
+});
+
+
+test('SEMANTIC_REFACTOR Cartesian registry covers tracked files and complete declared finite axes; stale consumers forbidden',()=>{
+ const spec=JSON.parse(readFileSync(join(ROOT,'contracts/architecture-refactor-dod.json'),'utf8'));
+ assert.equal(spec.schema,'ikant-architecture-refactor-reticulum/1');
+ assert.equal(spec.baseline.source_tree,'616d2dadd603fe112e961482708b3ea9c045cc7e');
+ const all=execFileSync('git',['ls-files','-z'],{cwd:ROOT}).toString('utf8').split('\0').filter(Boolean);
+ const axes=spec.finite_cartesian_model.axes;
+ const sizes=Object.values(axes).map(x=>{assert.ok(Array.isArray(x)&&x.length>0);return x.length});
+ const modelCells=sizes.reduce((a,b)=>a*b,all.length);
+ assert.equal(spec.finite_cartesian_model.baseline_logical_cells,307*4*5*3*2);
+ // Enumerate every finite question tuple, not merely multiply axis lengths.
+ // This is NOT execution of every program, a source mutation or a PASS oracle.
+ for(const values of Object.values(axes))
+  assert.equal(new Set(values).size,values.length,'repeated Cartesian axis label');
+ const [operations,consumers,evidence,counterexamples]=Object.values(axes);
+ const enumerated=new Set(),byEvidence=Object.fromEntries(evidence.map(x=>[x,0]));
+ for(const path of all)
+  for(const operation of operations)
+   for(const consumer of consumers)
+    for(const layer of evidence)
+     for(const counterexample of counterexamples){
+      const key=JSON.stringify([path,operation,consumer,layer,counterexample]);
+      assert.ok(!enumerated.has(key),'duplicate Cartesian question');
+      enumerated.add(key);
+      byEvidence[layer]++;
+     }
+ assert.equal(enumerated.size,modelCells,'finite Cartesian product must be fully traversed');
+ for(const layer of evidence)
+  assert.equal(byEvidence[layer],all.length*operations.length*consumers.length*counterexamples.length);
+ assert.equal(modelCells,all.length*120,'finite model enumerated, not executed');
+ for(const old of spec.slices[0].old_paths)assert.ok(!all.includes(old),'stale path: '+old);
+ for(const fresh of spec.slices[0].new_paths)assert.ok(all.includes(fresh),'missing canonical path: '+fresh);
+ // Physically scan every tracked textual consumer. A historical path may be cited
+ // only in this formal migration record, never in an active source/CI/docs/test.
+ for(const path of all){
+  if(path==='contracts/architecture-refactor-dod.json'||path.endsWith('.png'))continue;
+  const content=readFileSync(join(ROOT,path),'utf8');
+  for(const old of spec.slices[0].old_paths)
+   assert.ok(!content.includes(old),'unmigrated consumer: '+path+' => '+old);
+ }
+ assert.equal(spec.acceptance.EXTERNAL,'BLOCKED_EXTERNAL');
+ assert.ok(spec.blocked_slices.length>=5,'unknown external consumers cannot be silently deleted');
 });

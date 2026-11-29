@@ -1,0 +1,20 @@
+{
+  "schema": "ikant-architecture-audit-dod/1",
+  "authority": "CORA_METHOD_SOURCE_MODEL_ONLY_NO_TARGET_PRODUCT_APPROVAL",
+  "target": "Luke883i/iKant-EDU",
+  "baseline": "b9fa2da29eacb811ce72c8c4db6907af8cbf6d63",
+  "abstract_dod": "Every repository-owned named object is either deliberately retained or assigned a semantic rename proposal with independently justified consumer migration and rollback; simplify and contract only when behavioral and contractual equivalence have positive and negative evidence.",
+  "global_engineering_dod": "D0_INVENTORY AND D1_MEANING AND D2_GRAPH AND D3_STRATEGY AND D4_PROOF AND D5_ACCEPT",
+  "layers": ["SOURCE", "TARGET_RUNTIME", "EXTERNAL"],
+  "and_leaves": [
+    {"id": "D0_INVENTORY", "positive": "All tracked file paths and observable exported names, schema tags, CLI scripts, workflows and environment keys are enumerated", "negative": "Missing tracked object or duplicate/blank decision causes census check failure", "evidence": "architecture-object-census.json", "external": "Untracked binaries, live services and unknown dynamically constructed objects are outside the inventory"},
+    {"id": "D1_MEANING", "positive": "Each flagged name has original name, semantic proposed name, owner domain and explicit preserve/review/block decision", "negative": "Collision or unreviewed historical identity cannot be considered ready", "evidence": "architecture-migration-strategy.json objects", "external": "Independent semantic owner must confirm proposals"},
+    {"id": "D2_GRAPH", "positive": "Every detected static import and explicit file-path consumer has source, destination, kind and evidence; unresolved imports reported", "negative": "Dangling destination, removed import, fabricated consumer or stale graph must fail check", "evidence": "architecture-object-census.json edges", "external": "External host and runtime-generated consumers remain UNKNOWN, not empty"},
+    {"id": "D3_STRATEGY", "positive": "Every object belongs to a risk wave, graph SCC, reversible next-step sequence, DoD and rollback", "negative": "No wave, no migration protocol or target collision blocks acceptance", "evidence": "architecture-migration-strategy.json", "external": "Risk scores and choice of next change require owner review, not automatic mass rename"},
+    {"id": "D4_PROOF", "positive": "Repeatable snapshot --check, native target tests, independent negative source mutations and full original-Git CI on HEAD", "negative": "Any changed source without regenerated catalog, deleted owner or masked test is REFUTED", "evidence": "test/architecture-census.test.mjs and CI exact SHA", "external": "Signed release and external clients need their own oracles"},
+    {"id": "D5_ACCEPT", "positive": "Rollback possible, reviewer and protected checks approve, original behavior maintained and real consumers accept", "negative": "Git commit, green code-only test or digest may not impersonate human approval", "evidence": "Git readback, independent approval and target-owned oracle", "external": "BLOCKED_EXTERNAL until real host signoff"}
+  ],
+  "not_a_proof": ["all possible computations", "semantic equivalence of arbitrary programs", "unused-file deletion safety", "every external caller discovered", "human authorization"],
+  "one_slice_rule": "After every merged slice recompute inventory, SCCs, consumer closure, original HEAD checks and next unresolved AND leaf; never predetermine an N of deletions",
+  "rollback": "Revert only the bounded provenance-preserving source slice and do not mutate user data without independent human approval"
+}

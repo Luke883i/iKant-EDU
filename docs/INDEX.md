@@ -42,6 +42,7 @@ This index uses the four [Diátaxis](https://diataxis.fr/start-here/) needs—**
 - [Development trajectory and proof ladder](DEVELOPMENT_TRAJECTORY.md) — merged milestones PR1–46, with external gaps.
 - [K2.1–K2.4 cognitive evidence/forecast/delta/consumer chain](K2_LINEAGE_ASSURANCE.md), [precommit](K2_PRECOMMIT_ASSURANCE.md), [delta](K2_COGNITIVE_DELTA_ASSURANCE.md), [consumer](K2_COGNITIVE_CONSUMER_ASSURANCE.md) — source/runner scope.
 - [Engineering self-model and bounded source assurance](SELF_MODEL_ASSURANCE.md)
+- [Architecture and naming census, dependency graph and staged refactoring](ARCHITECTURE_CENSUS_STRATEGY.md) — source-only; external clients still unverified.
 - [V5 scientific limits and independent evaluation](V5_CORA_SCIENTIFIC_HARDENING.md)
 - [V5 reviewed-30 evidence ledger](../checks/v5-reviewed-30.json) — assistant-authored assessments, not independent truth.
 - [V6 same-model experiment, proposed not measured](V6_SAME_LLM_COORDINATION.md)
