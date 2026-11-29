@@ -19,6 +19,17 @@ jobs:
         with:
           node-version: '22'
       - run: npm ci --ignore-scripts
+      - name: Exact-tree census receipt diagnostic (non-voting)
+        shell: bash
+        run: |
+          node scripts/architecture-census.mjs --write
+          node --input-type=module <<'NODE'
+          import {readFileSync} from 'node:fs';
+          const path='contracts/architecture-census-receipt.json';
+          const data=JSON.parse(readFileSync(path,'utf8'));
+          console.log('::warning file='+path+',line=1,title=Expected exact-tree census receipt::'+JSON.stringify(data));
+          NODE
+          git restore -- contracts/architecture-census-receipt.json
       - name: P0 core receipt invariant
         run: |
           node --input-type=module <<'NODE'
