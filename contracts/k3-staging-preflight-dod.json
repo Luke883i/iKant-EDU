@@ -1,0 +1,257 @@
+{
+  "schema": "ikant-k3-staging-preflight-dod/1",
+  "authority": "SUBORDINATE_TO_CANONICAL_K0_K5",
+  "target": "Luke883i/iKant-EDU",
+  "base_main": "0ebdf8ab4a1e25faeb9e5907bfc28ac0c506b7f0",
+  "base_tree": "c03e5313177e35fc9566b5f57e1ba355fd7cb54f",
+  "stage": "K3",
+  "abstract_dod": "An authorized person can evaluate an exact-source iKant MCP release candidate before publication: one genuine, minimal, identity-scoped cognitive tool works through a protocol-correct local endpoint; failures, retries, hostile callers and reversible policy changes are falsifiable; no source hash, synthetic identity, loopback readiness or passing CI may masquerade as OAuth, Render, a signed live release, ChatGPT connection or a human release decision.",
+  "global_engineering_dod": "SOURCE: preserve canonical authority, pinned main and current M2 owners with executable CI source checks AND TARGET_RUNTIME: exercise actual loopback HTTP with opt-in no-secret readiness, minimal advertised tools, negative authentication, tenant separation, idempotency and configuration rollback AND EXTERNAL: separately witness real OAuth/consent, protected TLS staging, signed live release identity, real release rollback and independent review; global acceptance blocks on any unproven leaf.",
+  "global_gates": [
+    {
+      "id": "G_SOURCE",
+      "layer": "SOURCE",
+      "intermediates": [
+        "I_SOURCE"
+      ],
+      "status": "REQUIRES_NATIVE_CHECKS"
+    },
+    {
+      "id": "G_RUNTIME",
+      "layer": "TARGET_RUNTIME",
+      "intermediates": [
+        "I_PROTOCOL",
+        "I_TENANCY",
+        "I_ROLLBACK"
+      ],
+      "status": "REQUIRES_NATIVE_CHECKS"
+    },
+    {
+      "id": "G_EXTERNAL",
+      "layer": "EXTERNAL",
+      "intermediates": [
+        "I_EXTERNAL"
+      ],
+      "status": "BLOCKED_EXTERNAL"
+    }
+  ],
+  "intermediate_gates": [
+    {
+      "id": "I_SOURCE",
+      "layer": "SOURCE",
+      "leaves": [
+        "S01",
+        "S02",
+        "S03",
+        "S04"
+      ],
+      "title": "Source, owner and canonical authority"
+    },
+    {
+      "id": "I_PROTOCOL",
+      "layer": "TARGET_RUNTIME",
+      "leaves": [
+        "T01",
+        "T02",
+        "T03",
+        "T04"
+      ],
+      "title": "Minimal protected MCP ingress"
+    },
+    {
+      "id": "I_TENANCY",
+      "layer": "TARGET_RUNTIME",
+      "leaves": [
+        "T05",
+        "T06"
+      ],
+      "title": "Identity and replay isolation"
+    },
+    {
+      "id": "I_ROLLBACK",
+      "layer": "TARGET_RUNTIME",
+      "leaves": [
+        "T07",
+        "T08"
+      ],
+      "title": "Local config rollback and no public bind"
+    },
+    {
+      "id": "I_EXTERNAL",
+      "layer": "EXTERNAL",
+      "leaves": [
+        "E01",
+        "E02",
+        "E03",
+        "E04"
+      ],
+      "title": "Actual external staging and independent authority"
+    }
+  ],
+  "local_leaves": [
+    {
+      "id": "S01",
+      "layer": "SOURCE",
+      "title": "Canonical main identity",
+      "owner": "contracts/canonical-roadmap.json",
+      "positive": "Baseline main and K3 substage pinned to an authentic merge tree; no invented release SHA.",
+      "negative": "A changed or absent upstream SHA refuses a source qualification.",
+      "status": "NOT_RUN_UNTIL_NATIVE_CI"
+    },
+    {
+      "id": "S02",
+      "layer": "SOURCE",
+      "title": "Single roadmap authority",
+      "owner": "scripts/canonical-roadmap-check.mjs",
+      "positive": "K3 local preflight remains an overlay under the six canonical checkpoints.",
+      "negative": "Second roadmap, promoted global K3, or stale generated document is refused.",
+      "status": "NOT_RUN_UNTIL_NATIVE_CI"
+    },
+    {
+      "id": "S03",
+      "layer": "SOURCE",
+      "title": "Owner reuse and narrow diff",
+      "owner": "src/m2-loopback.mjs",
+      "positive": "M2 remains the protocol/identity owner; readiness is optional on loopback.",
+      "negative": "Unconditional readiness, public host or a second protocol writer is refused.",
+      "status": "NOT_RUN_UNTIL_NATIVE_CI"
+    },
+    {
+      "id": "S04",
+      "layer": "SOURCE",
+      "title": "Target native CI gates",
+      "owner": ".github/workflows/ci.yml",
+      "positive": "The target CI runs preflight runtime, DoD source and physical source lesions.",
+      "negative": "Removing any voting K3 gate from CI is detected.",
+      "status": "NOT_RUN_UNTIL_NATIVE_CI"
+    },
+    {
+      "id": "T01",
+      "layer": "TARGET_RUNTIME",
+      "title": "Minimal unprivileged readiness",
+      "owner": "src/m2-loopback.mjs",
+      "positive": "Explicit opt-in GET /readyz returns only ready=true with no principal, keys or source.",
+      "negative": "Absent opt-in, POST, forged Host and hostile Origin cannot read readiness.",
+      "status": "NOT_RUN_UNTIL_NATIVE_CI"
+    },
+    {
+      "id": "T02",
+      "layer": "TARGET_RUNTIME",
+      "title": "Private MCP behind authentication",
+      "owner": "src/m2-loopback.mjs",
+      "positive": "Anonymous /mcp cannot discover or execute cognitive tools.",
+      "negative": "Missing or rotated test credential remains denied without a write.",
+      "status": "NOT_RUN_UNTIL_NATIVE_CI"
+    },
+    {
+      "id": "T03",
+      "layer": "TARGET_RUNTIME",
+      "title": "Only intended MCP capability",
+      "owner": "src/m2-loopback.mjs",
+      "positive": "M2 discovery advertises only ikant_turn with text, requestId and session.",
+      "negative": "ikant_export, ikant_memory_view and other private tools remain unreachable.",
+      "status": "NOT_RUN_UNTIL_NATIVE_CI"
+    },
+    {
+      "id": "T04",
+      "layer": "TARGET_RUNTIME",
+      "title": "Bounded original turn and receipt",
+      "owner": "src/server.mjs",
+      "positive": "The exact existing core turn returns admitted answer and the original receipt.",
+      "negative": "A forged user privilege or arbitrary caller tool arguments are refused.",
+      "status": "NOT_RUN_UNTIL_NATIVE_CI"
+    },
+    {
+      "id": "T05",
+      "layer": "TARGET_RUNTIME",
+      "title": "Per-principal isolation",
+      "owner": "src/store.mjs",
+      "positive": "Two signed local identities with the same requestId each have an independent StateVault transition.",
+      "negative": "A principal crossover never replays or reads another principal state.",
+      "status": "NOT_RUN_UNTIL_NATIVE_CI"
+    },
+    {
+      "id": "T06",
+      "layer": "TARGET_RUNTIME",
+      "title": "Retry without duplicate writes",
+      "owner": "src/store.mjs",
+      "positive": "Reusing the exact requestId in the same identity returns ALREADY_APPLIED and no second answer.",
+      "negative": "A second write, changed input or forged replay acceptance is rejected.",
+      "status": "NOT_RUN_UNTIL_NATIVE_CI"
+    },
+    {
+      "id": "T07",
+      "layer": "TARGET_RUNTIME",
+      "title": "Reversible local policy experiment",
+      "owner": "scripts/k3-staging-preflight.mjs",
+      "positive": "An old fixture policy is followed by a rotated policy and restoration of the old policy.",
+      "negative": "The new token must be refused by restored policy; ephemeral restart cannot claim durable recovery.",
+      "status": "NOT_RUN_UNTIL_NATIVE_CI"
+    },
+    {
+      "id": "T08",
+      "layer": "TARGET_RUNTIME",
+      "title": "No external public binding",
+      "owner": "src/m2-loopback.mjs",
+      "positive": "Public bind fails before server listens even when readiness is requested.",
+      "negative": "0.0.0.0, proxy header and bypass cannot convert local preflight into deployment.",
+      "status": "NOT_RUN_UNTIL_NATIVE_CI"
+    },
+    {
+      "id": "E01",
+      "layer": "EXTERNAL",
+      "title": "Independent identity and consent",
+      "owner": "external:security-owner",
+      "positive": "Actual OAuth issuer, audience, key rotation, revocation and human consent witnessed independently.",
+      "negative": "A fixture EdDSA token does not satisfy identity acceptance.",
+      "status": "BLOCKED_EXTERNAL"
+    },
+    {
+      "id": "E02",
+      "layer": "EXTERNAL",
+      "title": "Protected Render staging",
+      "owner": "external:render-owner",
+      "positive": "Independently authorized Render service with TLS, secret handling and safe public ingress.",
+      "negative": "A loopback HTTP listener and README are not deployment evidence.",
+      "status": "BLOCKED_EXTERNAL"
+    },
+    {
+      "id": "E03",
+      "layer": "EXTERNAL",
+      "title": "Live release and rollback identity",
+      "owner": "external:release-owner",
+      "positive": "A reviewed signed release digest matches the live service and real rollback drill.",
+      "negative": "Local policy restart is not image rollback or attestation of a live endpoint.",
+      "status": "BLOCKED_EXTERNAL"
+    },
+    {
+      "id": "E04",
+      "layer": "EXTERNAL",
+      "title": "Independent product/client review",
+      "owner": "external:reviewer",
+      "positive": "Reviewer observes a real MCP client, denies cross-user cases and authorizes acceptance.",
+      "negative": "Passing native tests cannot stand in for operator review or native ChatGPT.",
+      "status": "BLOCKED_EXTERNAL"
+    }
+  ],
+  "acceptance": "STRICT_AND_NO_WEIGHTING",
+  "in_scope": "LOOPBACK_PREFLIGHT_ONLY_NO_DEPLOYMENT",
+  "exclusions": [
+    "NO_RENDER_YAML",
+    "NO_PUBLIC_BIND",
+    "NO_REAL_OAUTH",
+    "NO_SECOND_WRITER",
+    "NO_NEW_GOLD",
+    "NO_CHATGPT_CONNECTION",
+    "NO_SIGNER_IMPERSONATION"
+  ],
+  "oracles": {
+    "source": "node scripts/k3-contract-check.mjs",
+    "native": "node --test test/k3-staging-preflight.test.mjs",
+    "runtime": "node scripts/k3-staging-preflight.mjs",
+    "falsification": "node scripts/k3-preflight-mutants.mjs"
+  },
+  "rollback": "Revert K3 commits in reverse order and restore previous local policy; no deployment or database migration exists. A real Render image rollback belongs to an externally authorized release owner.",
+  "global_result": "BLOCKED_EXTERNAL_NOT_DEPLOYED",
+  "release": "NOT_AUTHORIZED"
+}
