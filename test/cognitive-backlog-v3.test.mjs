@@ -111,3 +111,30 @@ test('V3 Host owner: original prototype and human authority cannot be replaced b
  assert.equal(contract.metrics.new_cognitive_writers,0);
  assert.equal(contract.metrics.sha_or_scope_mismatch_accepted,0);
 });
+
+
+test('V3 narrative measures actual 0/1/3/7 changes, never infers improved cognition',()=>{
+ for(const n of [0,1,3,7]){
+  const docs=clean(),prev=docs[0].owner_output.owner_receipt,now=docs[1].owner_output.owner_receipt;
+  const keys=['integration_sha256','reflection_sha256','central_coherence_sha256',
+    'self_regulation_sha256','feedback_binding_sha256','response_observation_sha256','state_sha256'];
+  for(let i=0;i<keys.length;i++)now[keys[i]]=i<n?sha(keys[i]+'-different'):prev[keys[i]];
+  const model=run(docs),row=model.turns[1];
+  assert.equal(row.trace_comparison.changed_fields.length,n);
+  assert.match(row.trace_comparison.summary,new RegExp(n+' / 7'));
+  assert.equal(model.epistemic_superiority.paired_quality_gain,'NOT_MEASURED');
+  assert.equal(model.epistemic_superiority.paired_decision_gain,'NOT_MEASURED');
+  assert.doesNotMatch(renderCognitiveBacklog(model),/Le altre quattro impronte restano identiche/);
+ }
+});
+test('V3 previous directive question cannot invent OBSERVER',()=>{
+ const docs=[turn(1,'Turno uno',['PLANNING']),turn(2,'Turno due',['SEMANTIC'])];
+ const issue=run(docs).turns[1].issues.find(x=>x.id==='DIRECTIVE_EFFECT');
+ assert.ok(issue);assert.match(issue.context,/PLANNING/);assert.doesNotMatch(issue.context,/solo OBSERVER/);
+});
+test('V3 scientific contract fail-closed before independent paired qualification',()=>{
+ const c=JSON.parse(readFileSync(new URL('../contracts/cognitive-backlog-v3-dod.json',import.meta.url),'utf8'));
+ assert.equal(c.epistemic_superiority_qualification.acceptance,'NOT_SATISFIED');
+ assert.equal(c.epistemic_superiority_qualification.grades.comparative_answer_quality.status,'NOT_MEASURED');
+ assert.match(c.post_turn_delivery.metrics.disabled_auto_turn_disposition,/AUTO_DIARY_NOT_ENABLED/);
+});

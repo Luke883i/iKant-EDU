@@ -126,7 +126,7 @@ function makeIssues(t,p){
  const items=[];
  if(t.contributions.includes('SEMANTIC')&&!p.contributions.includes('SEMANTIC'))items.push({
   id:'DIRECTIVE_EFFECT',question:'La direttiva SEMANTIC ha aiutato davvero?',
-  context:'Nel turno precedente compariva solo OBSERVER; qui si aggiunge SEMANTIC.',
+  context:'Nel turno precedente le direttive registrate erano '+(p.contributions.length?p.contributions.join(', '):'nessuna')+'; qui compare SEMANTIC, prima assente.',
   observed:'SEMANTIC aggiunta; integrazione '+difference(t,p,['integration_sha256'])+'.',
   evidence_class:'DERIVED_COMPARISON + HOST_PROPOSED',basis:'Contributi Host: '+p.contributions.join(', ')+' → '+t.contributions.join(', ')+'.',
   next_check:'Stesso LLM e stesso budget, con e senza direttiva, su prove cieche.',falsifier:'Nessun miglioramento robusto attribuibile alla direttiva.'});
@@ -160,12 +160,23 @@ export function buildCognitiveBacklog({evidence,expectedHead,includeAnswers=fals
   archive_sha256:sample.zip_sha256??'NOT_ATTESTED'};
  const view=turns.map((t,i)=>{
   const prev=turns[i-1]??null;
-  const result={...t,as_is:asIs(t,prev),issues:makeIssues(t,prev)};
+  const changed=prev?TRACE.filter(k=>t.trace_hashes[k]!==prev.trace_hashes[k]):[];
+  const trace_comparison=Object.freeze({kind:prev?'DERIVED_COMPARISON':'NO_PREVIOUS_TURN',
+   changed_fields:changed,total_fields:TRACE.length,
+   summary:prev?'Fra i due turni '+changed.length+' / '+TRACE.length+
+    ' impronte sono diverse. Questo non dimostra un miglioramento cognitivo.':
+    'Il primo turno fornisce la base iniziale. Non esiste ancora un confronto precedente fra impronte.'});
+  const result={...t,as_is:asIs(t,prev),issues:makeIssues(t,prev),trace_comparison};
   if(!includeAnswers)delete result.answer;
   return result;
  });
  return Object.freeze({schema:'ikant-cognitive-ledger-readonly/3',kind:'HOST_DERIVED_AFTER_LOCAL_TELEMETRY',
-   source_identity:source,github,turns:view,limitations:[
+   source_identity:source,github,turns:view,epistemic_superiority:Object.freeze({
+    local_governance:'LOCALLY_INSPECTABLE_NOT_COMPARATIVE_PROOF',
+    paired_decision_gain:'NOT_MEASURED',paired_quality_gain:'NOT_MEASURED',
+    independent_world_truth:'NOT_ATTESTED',
+    rule:'Hash differences and software receipts cannot authorize a superiority claim.'
+   }),limitations:[
     'Source bytes checked against a pinned local map, not an independently signed GitHub claim.',
     'Software self-receipts attest internal consistency, not independent knowledge or a consciousness metric.',
     'The documented control path is reconstructed from source; intermediate operations are not individually instrumented.',
@@ -225,6 +236,12 @@ export function createCognitiveDiaryDelivery({expectedHead,outputDirectory=null,
     return failDelivery('PRIVATE_OUTPUT_DIRECTORY_UNTRUSTED');
    directory=realpathSync(outputDirectory);
    if(directory!==resolve(outputDirectory))return failDelivery('PRIVATE_OUTPUT_DIRECTORY_ALIAS');
+   // The document may contain user questions. Reject group/world-traversable
+   // directories even though each newly created HTML file is mode 0600.
+   const rootStat=lstatSync(directory);
+   if((rootStat.mode&0o077)!==0||
+      (typeof process.getuid==='function'&&rootStat.uid!==process.getuid()))
+    return failDelivery('PRIVATE_OUTPUT_DIRECTORY_PERMISSIONS_REQUIRED');
   }catch{return failDelivery('PRIVATE_OUTPUT_DIRECTORY_UNAVAILABLE');}
   try{
    const scope=ownerOutput?.owner_receipt?.scope;
@@ -253,6 +270,81 @@ export function createCognitiveDiaryDelivery({expectedHead,outputDirectory=null,
      msg:msg.startsWith('EEXIST')?'ARTIFACT_ALREADY_EXISTS':'ARTIFACT_CREATE_OR_READBACK_FAILED');
   }
  };
+}
+
+
+/**
+ * Read-only Host attachment handoff gate: no external API or ChatGPT hook.
+ * The Host must receive BOTH original events from the authorized Node runner
+ * and separately witness the scoped human and operator grants.
+ */
+export function verifyCognitiveDiaryHostHandoff({delivery,hostLanguageRequest,
+  ownerOutput,expectedHead,approvedSession,operatorGrantObserved=false,
+  userGrantObserved=false}={}){
+ if(!operatorGrantObserved||!userGrantObserved)fail('HANDOFF_CONSENT_NOT_OBSERVED');
+ if(!HEAD.test(expectedHead??'')||typeof approvedSession!=='string'||
+   hostLanguageRequest?.session!==approvedSession)fail('HANDOFF_SESSION_INVALID');
+ qualifySources();
+ const turn=validateOne({host_language_request:hostLanguageRequest,
+   owner_output:ownerOutput},expectedHead);
+ const artifact=delivery?.artifact;
+ if(delivery?.schema!=='ikant-cognitive-diary-delivery/1'||
+   delivery.kind!=='HOST_POST_TELEMETRY'||delivery.status!=='CREATED_SCOPED'||
+   delivery.reason!==null||delivery.source_head!==expectedHead||
+   delivery.request_id!==turn.request_id||delivery.turn!==turn.turn||
+   delivery.chat_attachment!=='NOT_ATTESTED'||delivery.download_url!==null||
+   delivery.automatic_chat_hook!==false||
+   delivery.ui_position!=='AFTER_TRADITIONAL_TELEMETRY_IN_PROVA'||
+   delivery.authorization!=='HOST_OPERATOR_AND_USER_APPROVAL_CLAIM_NOT_INDEPENDENTLY_ATTESTED'||
+   artifact?.source_head!==expectedHead||artifact?.privacy!=='ANSWERS_REDACTED'||
+   artifact?.readback_verified!==true||!HEX.test(artifact?.sha256??'')||
+   typeof artifact?.path!=='string'||artifact.path.length>1024||
+   !isAbsolute(artifact.path)||!artifact.path.endsWith('.html')||
+   !Number.isSafeInteger(artifact.turns)||artifact.turns<1||artifact.turns>2)
+   fail('HANDOFF_EVENT_MISMATCH');
+ try{
+  const file=resolve(artifact.path),st=lstatSync(file);
+  const folder=dirname(file),dstat=lstatSync(folder);
+  if(!st.isFile()||st.isSymbolicLink()||realpathSync(file)!==file||
+   (st.mode&0o077)!==0||st.size>262144||!dstat.isDirectory()||
+   dstat.isSymbolicLink()||realpathSync(folder)!==folder||
+   (dstat.mode&0o077)!==0||
+   (typeof process.getuid==='function'&&
+    (st.uid!==process.getuid()||dstat.uid!==process.getuid())))
+   fail('HANDOFF_PRIVATE_FILE_REQUIRED');
+  const bytes=readFileSync(file);
+  if(bytes.length!==st.size||sha(bytes)!==artifact.sha256)
+   fail('HANDOFF_ARTIFACT_SHA_MISMATCH');
+  // Check report CONTENT identity as well as SHA, so substituting an unrelated
+  // document and recomputing its digest cannot silently pass.
+  const text=bytes.toString('utf8'),marker='<script>const MODEL=';
+  const start=text.indexOf(marker),end=start<0?-1:text.indexOf(';\n',start+marker.length);
+  if(start<0||end<0)fail('HANDOFF_CONTENT_IDENTITY_MISMATCH');
+  let model;
+  try{model=JSON.parse(text.slice(start+marker.length,end));}
+  catch{fail('HANDOFF_CONTENT_IDENTITY_MISMATCH');}
+  const last=model?.turns?.at(-1);
+  if(model?.schema!=='ikant-cognitive-ledger-readonly/3'||
+     model?.github?.head!==expectedHead||
+     model?.turns?.length!==artifact.turns||
+     last?.request_id!==turn.request_id||last?.turn!==turn.turn||
+     last?.scope!==turn.scope||last?.session!==turn.session||
+     last?.request_hash!==turn.request_hash||
+     last?.answer_sha256!==turn.answer_sha256||
+     Object.hasOwn(last??{},'answer')||
+     model?.epistemic_superiority?.paired_quality_gain!=='NOT_MEASURED')
+   fail('HANDOFF_CONTENT_IDENTITY_MISMATCH');
+  return Object.freeze({schema:'ikant-cognitive-diary-host-handoff/1',
+   status:'PRIVATE_FILE_READY_FOR_HOST_ATTACHMENT',path:file,
+   sha256:artifact.sha256,source_head:expectedHead,
+   request_id:turn.request_id,turn:turn.turn,scope:turn.scope,
+   privacy:artifact.privacy,chat_attachment:'NOT_ATTESTED',
+   download_url:null,owner_receipt_class:'LOCAL_SOFTWARE_SELF_RECEIPT',
+   approval_class:'HOST_OBSERVED_GRANTS_NOT_CRYPTOGRAPHIC_IDENTITY'});
+ }catch(e){
+  if(String(e?.message??'').startsWith('COGNITIVE_BACKLOG_'))throw e;
+  fail('HANDOFF_FILE_UNAVAILABLE');
+ }
 }
 
 if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url)){
