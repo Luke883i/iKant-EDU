@@ -1,12 +1,12 @@
 # iKant-EDU — single-ZIP offline handoff to a new ChatGPT Project
 
-## K4.E · Cinque bisogni P1/P2, per un utente non tecnico (PR50)
+## SESSION_CHAT · Cinque percorsi utilizzabili (K4.E)
 
 Questa sezione **non** riapre i tre P0 esterni (installazione Project effettiva,
 dispatcher ChatGPT per ogni messaggio, continuita del processo Host). E una guida
 di prova per i cinque percorsi gia eseguibili in Node; nulla qui installa un
 intercettore nativo. Il contratto e
-[`contracts/session-chat-five-priorities-dod.json`](../contracts/session-chat-five-priorities-dod.json).
+[`contracts/session-chat-readiness-dod.json`](../contracts/session-chat-readiness-dod.json).
 
 | Priorita | Cosa chiedere all'Host nel Project verificato | Cosa puo davvero dimostrare |
 | --- | --- | --- |

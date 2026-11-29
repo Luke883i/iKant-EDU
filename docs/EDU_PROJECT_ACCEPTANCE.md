@@ -81,7 +81,7 @@ No public deployment, merge, OAuth identity or human signoff is granted here.
 
 ## K4.E · P1/P2 field readiness (subordinate, not new K0-K5 plan)
 
-The five [bounded priorities](../contracts/session-chat-five-priorities-dod.json) are
+The five [bounded priorities](../contracts/session-chat-readiness-dod.json) are
 K2 explicit commands, private post-turn diary, original A/OneShell/logo, exact-HEAD
 ZIP availability and opt-in SQLite restart recovery. Source/native CI can show
 local expected behavior and counterexamples; **every** real ChatGPT attachment,

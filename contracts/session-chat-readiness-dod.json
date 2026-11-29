@@ -83,9 +83,9 @@
     }
   ],
   "local_oracles": {
-    "source": "node scripts/session-chat-five-check.mjs",
-    "target_native": "node --test test/session-chat-five-priorities.test.mjs; npm test",
-    "negative": "node scripts/session-chat-five-mutants.mjs (physical contract/runner masks)",
+    "source": "node scripts/session-chat-readiness.mjs",
+    "target_native": "node --test test/session-chat-readiness.test.mjs; npm test",
+    "negative": "node --test --test-name-pattern='SEMANTIC_REFACTOR' test/session-chat-readiness.test.mjs (physical fixture mutations)",
     "workflow": "session-chat-offline-handoff on main push and safe weekly schedule"
   },
   "stop": {
