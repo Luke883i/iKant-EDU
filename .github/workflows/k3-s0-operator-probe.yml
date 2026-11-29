@@ -1,0 +1,22 @@
+# Operator-initiated read-only smoke probe. Does not deploy, unlock MCP,
+# sign into an identity provider, supply tokens or keep the Free tier awake.
+name: K3 S0 sealed operator probe
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  sealed-http:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .node-version
+      - name: Verify the only approved SEALED staging hostname
+        run: node scripts/k3-s0-public-probe.mjs --url=https://ikant-edu-mcp-staging.onrender.com/
+      - name: State evidence ceiling
+        if: always()
+        run: |
+          echo "S0 HTTP checks are not a Render deploy SHA readback, signed artifact receipt, OAuth consent, live ChatGPT connection or external release approval." >> "$GITHUB_STEP_SUMMARY"

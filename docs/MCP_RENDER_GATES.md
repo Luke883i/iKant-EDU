@@ -6,6 +6,165 @@
 
 `src/server.mjs#runHttp` remains deliberately loopback-only and still carries the historical 11-tool interface. `src/m2-loopback.mjs` stays strictly local with just `ikant_turn` and `M2_PROTOCOL_VERSION='2026-07-28'`. The Render entrypoint may forward to **that existing local M2** only with explicitly configured pinned access-token verification, matching source commit and operator-controlled gating. This is not an OAuth authorization server and cannot independently establish revocation or consent.
 
+## S0 -> S1 automation: safe operator workflow (not OAuth activation)
+
+For the first Frankfurt/Free deployment, a human operator can check the real
+public **sealed** surface without Chrome developer tools or copy/paste:
+[GitHub Actions: K3 S0 sealed operator probe](../.github/workflows/k3-s0-operator-probe.yml)
+is deliberately **manual-only** (`workflow_dispatch`). After this workflow
+exists on the default branch, run it from GitHub Actions -> Run workflow.
+Or run the identical unauthenticated check from an approved Node 22 checkout:
+
+```sh
+node scripts/k3-s0-public-probe.mjs --url=https://ikant-edu-mcp-staging.onrender.com/
+```
+
+It checks `GET /healthz = 200`, `GET /mcp = 503`, `POST /mcp = 503`
+and `GET /.well-known/oauth-protected-resource = 404`, including expected
+**SEALED/MCP_NOT_ADMITTED** response bodies. Incorrect status or disclosure
+is `REFUTED`; network failure or idle wake-up timeout is `INCONCLUSIVE`,
+never a false red deployment verdict nor a PASS. It sends **no bearer token**
+and performs no state-changing MCP call. This is **not** a periodic ping or a
+keep-awake mechanism for Render Free.
+
+**Proof boundary:** an HTTP probe cannot read an authentic Render deployment
+SHA, verify signed artifacts or simulate production OAuth/ChatGPT. The service
+owner must separately compare the Deploy view's exact commit with GitHub,
+inspect signed build provenance and, when authorized, run a rollback drill.
+
+### S1 provider compatibility before provisioning credentials
+
+The current `src/m2-identity.mjs` accepts a **very specific** access-token
+profile: Ed25519/EdDSA signature, JWT `typ=at+jwt`, an operator-pinned
+`kid` and public key, exact issuer, `aud` equal to
+`https://ikant-edu-mcp-staging.onrender.com/mcp`, exact `ikant:turn` scope
+and a maximum 600-second token lifespan. It is **not** a general RS256/OIDC
+verifier. An OAuth provider that works with ChatGPT does **not** therefore
+necessarily work with the current iKant verifier.
+
+Before any switch to `gated`, the authorization owner must obtain the real
+issuer's public OAuth/OIDC metadata, create an actual consent-capable client,
+confirm authorization code + **PKCE S256**, exact `resource`/audience, scopes,
+client identity mode (CIMD, DCR or an independently registered client), refresh
+and revocation. Use the new **offline metadata shape preflight**:
+
+```sh
+node scripts/k3-oauth-issuer-preflight.mjs \
+  --file=/operator/public-issuer-metadata.json \
+  --issuer=https://ACTUAL_REVIEWED_ISSUER \
+  --mode=cimd
+```
+
+The input file is **public issuer metadata**, never tokens, client secrets,
+passwords, private keys or user records. For a DCR-capable issuer use
+`--mode=dcr`; for an operator-preregistered OAuth public client use
+`--mode=provided`. This preflight checks metadata syntax and required
+capabilities but returns only `SOURCE_METADATA_ONLY`, **never** a live
+OAuth pass. The operator must then independently test a real token's signature,
+issuer, audience, scope, expiry, access-token header format and revocation;
+otherwise `BLOCKED_EXTERNAL` remains.
+
+Candidate identity options require different engineering:
+- Managed Auth0 has ChatGPT-facing CIMD/resource-parameter capabilities but
+  commonly uses RS256; using it requires **separately reviewed verifier
+  compatibility changes** rather than assuming the current EdDSA key works.
+- Keycloak offers configurable access-token `at+jwt`, EdDSA and experimental
+  MCP/CIMD/resource-indicator features, but it also requires **an independently
+  hosted and secured identity service**. Configuration must be verified on the
+  chosen instance and version.
+- Never create a local mock issuer or test signing key and label it a real
+  consent/authorization service. Until identity provider, policy and live
+  negative tests are independently accepted, **leave
+  `IKANT_RENDER_MCP_MODE=sealed`**.
+
+For ChatGPT installation, a private plugin becomes usable only after its
+connected HTTPS MCP endpoint passes authentication/discovery, exactly one
+`ikant_turn` is visible, a real user consents, two real turns plus a replay
+are independently witnessed, and the workspace permits plugin creation.
+This is not the same as submitting a public listing. On Render Free a new
+request wakes a sleeping process, but a roughly minute-long cold start may
+time out the ChatGPT request. Free also loses ephemeral local state after
+sleep, so no cross-restart memory or exactly-once guarantee is claimed.
+
+### Selected S1 provider: WorkOS AuthKit (private ChatGPT MCP pilot only)
+
+**Selection:** WorkOS AuthKit Connect with Client ID Metadata Document (CIMD).
+Official docs: https://workos.com/docs/authkit/mcp and
+https://workos.com/docs/authkit/connect/token-claims .
+This replaces neither the core nor the original EdDSA verifier.
+No WorkOS workspace, registered resource, user consent or deployed activation
+has been created by this source PR. WorkOS staging is free; production
+availability, limits and billing need a separate operator decision.
+
+**Identity owner setup (outside GitHub):**
+
+1. Create a **WorkOS staging** project/environment; use AuthKit's managed
+   login and explicitly invite one test user. Keep public signups disabled.
+2. In **Connect -> Configuration**, enable **Client ID Metadata Document**;
+   enable DCR only if independently needed. WorkOS advertises the
+   authentication-code + PKCE S256 metadata after provisioning.
+3. Register this **exact Resource Indicator** and make it default:
+   `https://ikant-edu-mcp-staging.onrender.com/mcp`. The issuer must use the
+   tenant's real HTTPS AuthKit domain; there is no self-hosted OAuth endpoint.
+4. Confirm an actual public `/.well-known/oauth-authorization-server`,
+   `/oauth2/jwks`, and CIMD flag. Copy **public metadata only** into a
+   protected local file and run:
+   ```sh
+   node scripts/k3-oauth-issuer-preflight.mjs \
+     --file=/private/public-workos-as-metadata.json \
+     --issuer=https://YOUR_ACTUAL_AUTHKIT_DOMAIN \
+     --mode=cimd --provider=workos
+   ```
+   `SOURCE_METADATA_ONLY` is not a login, grant or token test.
+5. After PR48 is independently reviewed and merged, deploy its exact main
+   commit and read it back in Render; update the expected SHA **only after**
+   source attestation. Keep `IKANT_RENDER_MCP_MODE=sealed` at this stage.
+6. Following separate owner/security acceptance, configure the following
+   Render environment variables before changing `sealed` to `gated`:
+
+   | Variable | Operator-reviewed value |
+   | --- | --- |
+   | `IKANT_RENDER_AUTH_PROVIDER` | `workos` |
+   | `IKANT_RENDER_TOKEN_ISSUER` | `https://YOUR_ACTUAL_AUTHKIT_DOMAIN` |
+   | `IKANT_RENDER_TOKEN_AUDIENCE` | `https://ikant-edu-mcp-staging.onrender.com/mcp` |
+   | `IKANT_RENDER_WORKOS_CLIENT_ID` | `https://chatgpt.com/oauth/client.json` |
+   | `IKANT_RENDER_ALLOWED_ORIGIN` | `https://chatgpt.com` |
+   | `IKANT_RENDER_EXPECTED_HEAD` | Exact verified current **deployed Git SHA** |
+   | `IKANT_RENDER_OPERATOR_ACK` | `EXTERNAL_REVIEW_REQUIRED_AND_ACCEPTED_BY_OPERATOR` |
+   | `IKANT_RENDER_MCP_MODE` | **`sealed`**, then `gated` only after authorization |
+
+   Remove legacy `IKANT_RENDER_TOKEN_KEY_ID` and
+   `IKANT_RENDER_TOKEN_PUBLIC_KEY_B64` before selecting WorkOS.
+   `RENDER_GIT_COMMIT` and `RENDER_EXTERNAL_HOSTNAME` are set by Render.
+   Never send passwords, client secrets, bearer tokens or private keys in chat.
+
+**Authorization rule, not a scope shortcut:** WorkOS CIMD users typically
+receive standard OpenID scopes rather than an arbitrary custom
+`ikant:turn` permission. The WorkOS-specific verifier demands an RS256 JWT
+from the exact pinned HTTPS issuer/JWKS, an exact MCP resource audience, the
+single pinned ChatGPT CIMD client, a `user_` subject, a separate
+`app_consent_` session, `openid` scope, a valid signature and at most 600
+seconds of token lifetime. **Only then** does it authorize the **existing
+single ephemeral** M2 `ikant:turn`. It rejects M2M and agent tokens, token
+exchange/actor claims, unsigned/expired/foreign tokens and incorrect JWKS.
+The historical EdDSA path remains independent and unchanged.
+
+**Pilot proof sequence after an authorized `gated` deployment:** protected
+resource metadata must advertise the authentic WorkOS issuer and `openid`;
+anonymous/untrusted tokens must be 401; a real user must complete PKCE
+and consent in ChatGPT; the real connected client must discover exactly
+`ikant_turn` and execute two independent turns + retry. Inspect token
+revocation/consent withdrawal and actual Render rollback separately.
+**A short-lived JWT is not proof of instantaneous revocation.** Do not mark
+K3/K4 global PASS from synthetic RSA fixtures, build CI or the metadata
+preflight. WorkOS uses an issuer JWKS (no secret copied to Render) and this
+pilot checks it on gated start and refresh; loss of trusted JWKS fails closed.
+
+**Free-tier consequence:** the initial idle request may wake Render in roughly
+one minute while ChatGPT times out; a new process loses ephemeral StateVault,
+so cross-restart replay is not exactly-once. Treat that case as a retry error,
+never as a reliable or persistent plugin. Do not run a hidden keep-awake job.
+
 ## Path A: fastest safe connection experiment
 
 First prove target-native session-chat/MCP parity locally, then use an authorized **Secure MCP Tunnel** or equivalent private endpoint through a real ChatGPT workspace plugin. That may remove the *public Render* requirement from the **first connection experiment**, not from a Render-hosted release or owner approval. Authenticate individual users, minimize tool allow-list, avoid private user memory in an anonymously reachable endpoint. Verify the actual tool list and two-turn retry in the ChatGPT client. A tunnel itself is not an installed app.
