@@ -143,13 +143,15 @@ export function runM2Loopback({port=0,host='127.0.0.1',allowedOrigins=[],verifyA
   if(!m2JsonContentType(req.headers['content-type'])){send(415);return;}
   if(!m2AcceptsJsonAndEvents(req.headers.accept)){send(406);return;}
   if(active>=maxInFlight){send(429);return;}
+  // Reserve capacity before the async verifier. All early exits release it.
+  active++;
+  try{
   const auth=req.headers.authorization;
   if(typeof auth!=='string'||!auth.startsWith('Bearer ')||auth.length>8220){send(401,null,{'WWW-Authenticate':'Bearer'});return;}
   let claims;
   try{claims=await verifyAccessToken(auth.slice(7));}catch{send(401,null,{'WWW-Authenticate':'Bearer'});return;}
   if(!isObj(claims)||typeof claims.principal!=='string'||!SAFE_NAME.test(claims.principal)||
      !Array.isArray(claims.scopes)||!claims.scopes.includes('ikant:turn')){send(401);return;}
-  active++;
   let id=null;
   try{
    const bytes=await readBoundedM2Body(req,bodyReadDeadlineMs);
@@ -193,7 +195,7 @@ export function runM2Loopback({port=0,host='127.0.0.1',allowedOrigins=[],verifyA
    if(e.httpStatus===408)res.shouldKeepAlive=false;
    send(e.httpStatus??400,error(id,e.rpcCode??-32000,e.rpcCode?e.message:'Request rejected',e.data),e.httpStatus===408?{'Connection':'close'}:{});
   }
-  finally{active--;}
+  }finally{active--;}
  });
  server.on('close',()=>vault.close());
  server.listen(port,host);
