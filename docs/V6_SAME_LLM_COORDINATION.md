@@ -77,3 +77,8 @@ Il comando comprende **15 chiamate** al provider (3 scenari ×5 bracci) su input
 - [ ] Review Host/privacy, merge/release umani.
 
 **Rollback:** revert semantici V6 in ordine inverso, lasciando PR #10 indipendente; la configurazione legacy resta disponibile. Questo contratto non sostituisce il JSON delle 48 foglie v3 (ancora `BLOCKED_SOURCE`) né chiude i DoD di review esterna.
+
+
+## Diario V3 evidence-first e limite della superiorità
+
+Il Diario V3 mostra sei funzioni su ricevute locali, non una misura di cognizione. Un turno `--host-language` accettato produce una disposizione post-telemetria: `CREATED_SCOPED` solo con consenso e directory privata, altrimenti `DOCUMENT_NOT_CREATED` con motivo. Consegna ChatGPT nativa e guadagno sul medesimo LLM rimangono `BLOCKED_EXTERNAL` e `NOT_MEASURED` fino a studio indipendente. Contratto: `contracts/cognitive-backlog-v3-dod.json#epistemic_superiority_qualification`. Dossier subordinato: `docs/DIARIO_EPISTEMIC_SUPERIORITY.md`. Le soglie quantitative V6 sono obiettivi, non esiti già raggiunti.

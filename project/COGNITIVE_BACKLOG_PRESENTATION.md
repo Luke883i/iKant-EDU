@@ -44,3 +44,12 @@ For **EACH** fresh accepted `PASS_SCOPED` owner output, read the immediately fol
 **Acceptance oracle:** 1 accepted owner turn → 1 following diary event; 100% private file SHA-256 readback for authorized cases; zero report files without consent, zero duplicates, zero fake links, zero Host edits to A. **EXTERNAL**: independent human clicks the attachment link under PROVA on desktop/mobile after a real ChatGPT Project turn. This leaf remains blocked until actually tested.
 
 **Machine-readable post-turn contract:** event `ikant-cognitive-diary-delivery/1`, placement `AFTER_TRADITIONAL_TELEMETRY_IN_PROVA`, `CREATED_SCOPED` only after verified private write; otherwise `DOCUMENT_NOT_CREATED` with `EXPLICIT_USER_APPROVAL_REQUIRED`, `OPERATOR_PERMISSION_REQUIRED`, source/scope or output reason. `NOT_ATTESTED` means no native ChatGPT attachment has been witnessed.
+
+
+## Evidence-first diary closure · every accepted Host-language iteration
+
+Every freshly accepted Host-language turn must yield **exactly one** `ikant-cognitive-diary-delivery/1` disposition after original A/telemetry. If the optional generator is disabled, emit `DOCUMENT_NOT_CREATED / AUTO_DIARY_NOT_ENABLED` without a file. Invalid consent, output directory or scope also fail closed. Only authorized private creation yields `CREATED_SCOPED`; this is not proof of native ChatGPT delivery. Do not generalize to `--run`, `--host-ingress`, K2 or MCP.
+
+Keep the original six functions. Derive comparisons from actual seven receipt fingerprints; hash changes never mean learning. Previous directive context comes from the real `contributions` array. The existing report evidence panel must label structural local control `LOCALLY_INSPECTABLE_NOT_COMPARATIVE_PROOF`, decision and quality gains `NOT_MEASURED`, world truth `NOT_ATTESTED`, until genuinely independent evidence is produced. No seventh OneShell slot, second writer or A rewrite.
+
+For empirical claims use `docs/DIARIO_EPISTEMIC_SUPERIORITY.md` and the existing V6 five-arm experiment. CI, synthetic consent flags, changing hashes and a longer response are not such evidence. The product gate remains external: real Host dispatch, human scoped consent, file attachment readback and real desktop/mobile click. This owner text cannot install a native ChatGPT hook.
