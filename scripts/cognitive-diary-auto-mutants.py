@@ -22,7 +22,7 @@ MUTANTS=[
  ('cross_session_leak','src/cognitive-backlog.mjs',"if(hostLanguageRequest?.session!==approvedSession)","if(false&&hostLanguageRequest?.session!==approvedSession)"),
  ('unredact_answer','src/cognitive-backlog.mjs','createCognitiveBacklogFile({evidence,expectedHead,output});','createCognitiveBacklogFile({evidence,expectedHead,output,includeAnswers:true});'),
  ('forget_prior_turn','src/cognitive-backlog.mjs','const evidence=prior&&prior.turn===turn-1','const evidence=false&&prior&&prior.turn===turn-1'),
- ('invent_chat_link','src/cognitive-backlog.mjs','download_url:null,','download_url:"https://example.invalid/forged",'),
+ ('invent_chat_link','src/cognitive-backlog.mjs','download_url:null,\\n    authorization:','download_url:"https://example.invalid/forged",\\n    authorization:'),
  ('skip_human_flag','src/session-bootstrap.mjs',"userApproved:process.env.IKANT_DIARY_USER_APPROVED==='1'","userApproved:true"),
  ('skip_operator_flag','src/session-bootstrap.mjs',"operatorApproved:process.env.IKANT_DIARY_OPERATOR_APPROVED==='1'","operatorApproved:true"),
  ('skip_session_grant','src/session-bootstrap.mjs',"approvedSession:process.env.IKANT_DIARY_APPROVED_SESSION??null","approvedSession:'trial'"),
