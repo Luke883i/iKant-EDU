@@ -103,7 +103,7 @@ export function verifyK4DualFiles(){
     !install.includes('independent digest')||!install.includes('K2 local command lane'))
   errors.push('K4_EDU_HANDOFF_OWNER_DRIFT');
  const session=read('src/session-chat.mjs'),mcp=read('src/m2-loopback.mjs');
- if(!session.includes("request?.event==='k2_command'")||
+ if(!session.includes("raw=await (request?.event==='k2_command'?runtime.command(request):runtime.turn(request));")||
   !session.includes("native_chat_delivery:'NOT_ATTESTED'")||
   !mcp.includes("name:'ikant_turn'")||!mcp.includes("if(body.params.name!=='ikant_turn')")||
   mcp.includes('k2_command'))errors.push('K4_ADAPTER_BOUNDARY_DRIFT');

@@ -20,7 +20,7 @@ const mutations=[
  {id:'M1_K2_BOUNDARY_DELETED',file:'contracts/m1-turn-parity.json',modify:x=>{x.scope.outside_common_parity=x.scope.outside_common_parity.filter(y=>y!=='K2_explicit_command_lane');return x;},oracle:'K4_M1_FULL_PARITY_FORGED'},
  {id:'PROJECT_PROMPT_MODE_OVERCLAIM',file:'project/PROMPT.md',replace:['Two product surfaces; four noninterchangeable Host/adapter routes','Four interchangeable products'],oracle:'K4_EDU_SURFACE_OR_HOOK_DRIFT'},
  {id:'PRIVATE_MCP_TOOL_EXPOSED',file:'src/m2-loopback.mjs',replace:["name:'ikant_turn'","name:'ikant_export'"],oracle:'K4_ADAPTER_BOUNDARY_DRIFT'},
- {id:'K2_INGRESS_REMOVED',file:'src/session-chat.mjs',replace:["request?.event==='k2_command'","request?.event==='not_k2_command'"],oracle:'K4_ADAPTER_BOUNDARY_DRIFT'},
+ {id:'K2_INGRESS_REMOVED',file:'src/session-chat.mjs',replace:["raw=await (request?.event==='k2_command'?runtime.command(request):runtime.turn(request));","raw=await (request?.event==='not_k2_command'?runtime.command(request):runtime.turn(request));"],oracle:'K4_ADAPTER_BOUNDARY_DRIFT'},
  {id:'K4_EDU_CROSSWALK_REMOVED',file:roadmap,modify:x=>{x.stages[4].covers=x.stages[4].covers.filter(y=>y!=='EDU_PROJECT_REAL_DELIVERY');return x;},oracle:'K4_CANONICAL_PRODUCT_ERASURE'},
  {id:'PR41_MERGE_FORGED',file:roadmap,modify:x=>{x.k3_release_candidate.merge_commit='f'.repeat(40);return x;},oracle:'K4_PR41_MERGE_OR_GLOBAL_DRIFT'},
  {id:'FIELD_WITNESS_DOC_ERASED',file:'docs/EDU_PROJECT_ACCEPTANCE.md',replace:['K4.EDU_PROJECT_FIELD_ACCEPTANCE','K4.UNKNOWN'],oracle:'K4_NEXT_SLICE_RUNBOOK_MISSING'},
