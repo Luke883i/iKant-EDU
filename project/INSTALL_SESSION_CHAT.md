@@ -1,5 +1,43 @@
 # iKant-EDU — single-ZIP offline handoff to a new ChatGPT Project
 
+## K4.E · Cinque bisogni P1/P2, per un utente non tecnico (PR50)
+
+Questa sezione **non** riapre i tre P0 esterni (installazione Project effettiva,
+dispatcher ChatGPT per ogni messaggio, continuita del processo Host). E una guida
+di prova per i cinque percorsi gia eseguibili in Node; nulla qui installa un
+intercettore nativo. Il contratto e
+[`contracts/session-chat-five-priorities-dod.json`](../contracts/session-chat-five-priorities-dod.json).
+
+| Priorita | Cosa chiedere all'Host nel Project verificato | Cosa puo davvero dimostrare |
+| --- | --- | --- |
+| **P1 K2** | "Registra questa fonte attribuita, preimpegna una previsione, poi confrontala con l'esito che ti fornisco, applica e revoca la revisione." | Solo un comando `k2_command` esplicitamente autorizzato da un utente e trasmesso all'**unico** runtime, seguito da un normale `turn` nella stessa sessione. Una fonte citata non diventa verificata. |
+| **P1 diario** | "Autorizzo un report privato per questa sessione." | Solo `--host-language` con consenso utente **e** grant operatore osservati: un evento di diario **dopo** il turno. Un file `CREATED_SCOPED` non equivale a un allegato ChatGPT. |
+| **P1 OneShell** | "Mostrami la risposta originale e le prove in modo leggibile." | Sei regioni in ordine, A invariata, R0 con logo PNG verificato o titolo testuale. Pixel, mobile e clic sul link richiedono l'osservazione reale del browser. |
+| **P2 ZIP** | "Dammi il link allo ZIP della HEAD attuale." | Ricontrollare HEAD, run SUCCESS, ID, digest e scadenza **ogni volta**. Da PR50 il workflow tenta un refresh **settimanale** (lunedì 04:17 UTC) oltre al push e al workflow manuale. Lo schedule non garantisce disponibilita, il link richiede login GitHub. |
+| **P2 recupero** | "Voglio mantenere lo stato dopo il riavvio" **solo se lo desideri**. | Default senza memoria durevole. Per SQLite occorrono grant operatore `IKANT_SESSION_ALLOW_DURABLE=1`, `IKANT_SESSION_DB_PATH` assoluto/privato e `persist:true` **in ogni evento** autorizzato. Un nuovo processo con stessa identita/sessione deve leggere lo stesso stato; nessuna replica automatica fra ChatGPT e Node. |
+
+**Cinque controprove pratiche:** K2 senza richiesta o con altro `session`; diario senza
+consenso o con SHA falso; logo alterato/A riscritta; artifact scaduto o di altra
+HEAD; riavvio effimero spacciato per recupero e `persist:true` senza entrambe
+le autorizzazioni. Ognuna deve fallire senza promuovere il prodotto a PASS.
+
+**Un unico riscontro di campo** (non sintetico): annota `HEAD`, ID del run ZIP,
+digest SHA-256, hash effettivo del logo, requestId/turn prima e dopo K2,
+SHA del file diario letto dall'Host, `allegato_chat=CONSEGNATO` **solo dopo**
+che l'allegato reale e accessibile, variante desktop/mobile e identita
+della sessione riavviata. Se manca un riscontro scrivi `NOT_ATTESTED`,
+non costruire URL o report "probabili". Conserva le prove private.
+
+**Recupero reversibile:** in una cartella privata dell'operatore, avvia
+`IKANT_SESSION_ALLOW_DURABLE=1 IKANT_SESSION_DB_PATH=/private/ikant.sqlite node src/session-bootstrap.mjs --host-language <HEAD> <LOCK>`.
+Il dispatcher deve usare `persist:true` per ciascun nuovo `turn` e
+`k2_command` di quella sessione: il prompt non imposta questi valori da se.
+Prima di riavviare termina il processo; verifica poi stessa sequenza,
+requestId duplicato negato e un nuovo requestId che continua. Se il test
+di recupero non e possibile, usa la modalita effimera e **non** affermare
+continuita fra processi. Non cancellare SQLite senza una decisione esplicita
+del proprietario sui dati.
+
 ## First-turn protocol
 
 1. **Install prompt (human).** Copy exact `project/PROMPT.md` from a fixed Git HEAD into new Project instructions. A merge does not install Project instructions.

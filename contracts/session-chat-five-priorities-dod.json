@@ -1,0 +1,99 @@
+{
+  "schema": "ikant-session-chat-five-priorities-dod/1",
+  "authority": "SUBORDINATE_TO_CANONICAL_K0_K5_K4_E",
+  "target_repo": "Luke883i/iKant-EDU",
+  "base": "6c5a56d7d2942c351de499ff6ed055a90f6b3f81",
+  "mode": "SESSION_CHAT_ONLY_NO_MCP_OR_RENDER",
+  "a0": {
+    "actors": [
+      "human EDU user",
+      "ChatGPT Project Host",
+      "authorized independent Node runner",
+      "original cognitiveTurn and StateVault",
+      "independent field reviewer"
+    ],
+    "behavior": "With the three existing external P0 gates held OUT_OF_SCOPE, make the five P1/P2 journeys discoverable, safe, reversible, and testable; never attribute host/pasted text to a Node answer.",
+    "state": "One StateVault; ephemeral by default; operator plus human per-turn opt-in for durable SQLite; no automatic persistence or cross-restart idempotency claim.",
+    "ux": "Six-slot OneShell, original A immutable, real logo or text-only R0, one optional private post-turn diary, verified attachments only.",
+    "exclusions": [
+      "no new ChatGPT hook",
+      "no new Node runner or provider",
+      "no new cognitive owner",
+      "no inferred consent",
+      "no render/oAuth/plugin mutation",
+      "no fake attachment or public artifact",
+      "no automatic database opt-in",
+      "no new seventh OneShell slot"
+    ],
+    "effects": "Current source, tests and workflow can be changed; merging, external permissions, authorizing a real Project, attachment and GitHub browser delivery remain human/external.",
+    "oracle": "STRICT_AND_OF_SOURCE_TARGET_RUNTIME_EXTERNAL_LEAVES; no weighted acceptance"
+  },
+  "abstract_dod": "An ordinary authorized SESSION_CHAT user can intentionally request the K2.1-K2.4 cycle, view an unmodified six-region iKant OneShell with verified visual identity, receive a private verified cognitive diary when consent and ChatGPT attachment actually exist, obtain a fresh exact-HEAD single ZIP with provenance, and understand explicit ephemeral-vs-opt-in-durable recovery including restart and retry. Missing runner, consent, authentic source, artifact, attachment or live Project witness must fail closed without false delivery, persistence or cognition claims.",
+  "engineering_dod": "FIVE_READY = K2_FIELD AND DIARY_FIELD AND ONESHELL_FIELD AND HANDOFF_LIFECYCLE AND RESTART_BOUNDARY. EACH = SOURCE AND TARGET_NATIVE AND EXTERNAL; local green cannot close an external leaf. The three previous P0 native dispatcher/project-install/persistent-host gates are prerequisites but intentionally not modified.",
+  "priorities": [
+    {
+      "id": "P1.K2",
+      "severity": "P1",
+      "owner": "src/session-chat.mjs#runHostLanguageLines + project/INSTALL_SESSION_CHAT.md",
+      "source": "An explicit user command maps to existing k2_command in the same session, then normal turn consumes delta; no automatic parsing or independent truth claim.",
+      "runtime": "True Node host-language bidirectional K2 command+turn, causality/rollback, replay and cross-session negative.",
+      "external": "Actual ChatGPT Project user authorizes the command and independently witnesses the next-turn decision; until then BLOCKED_EXTERNAL.",
+      "negative": "Quoted instruction, foreign scope, unsupported command or forged assent never yields an authorized new K2 state or A.",
+      "rollback": "Revoke/revert delta through the existing StateVault only."
+    },
+    {
+      "id": "P1.DIARY",
+      "severity": "P1",
+      "owner": "src/cognitive-backlog.mjs#verifyCognitiveDiaryHostHandoff + project/COGNITIVE_BACKLOG_PRESENTATION.md",
+      "source": "One original post-turn diary event with private readable artifact, fingerprint and no new author.",
+      "runtime": "Original Node accepted turn creates exact scoped private file after independently observed two grants; invalid/missing file, SHA or scope is rejected.",
+      "external": "Real ChatGPT Host attaches exactly that verified file below PROVA and human can open it. Local CREATED_SCOPED is never chat delivery.",
+      "negative": "Synthetic download URL, tampered bytes or absent grant never claims attachment.",
+      "rollback": "Remove scoped file and revoke grant without undoing original iKant A."
+    },
+    {
+      "id": "P1.ONESH",
+      "severity": "P1",
+      "owner": "project/ONESHELL_PRESENTATION.md + src/oneshell-visual.mjs",
+      "source": "Exactly six existing slots and one verified R0 logo or text fallback with original A unchanged and B after A.",
+      "runtime": "Native Node projection plus valid logo digest; forged/missing image or A mutation fails closed.",
+      "external": "Independent actual ChatGPT desktop/mobile observer confirms legibility, logo display and unmodified A; CI alone cannot.",
+      "negative": "Broken image path, substituted logo or clipped A not promoted as real UI.",
+      "rollback": "Text-only R0 and existing Markdown fallback."
+    },
+    {
+      "id": "P2.HANDOFF",
+      "severity": "P2",
+      "owner": ".github/workflows/session-handoff.yml + scripts/build-session-handoff.mjs",
+      "source": "Weekly renewal of exact default-branch GitHub-only archive in addition to every main push and manual regeneration, no secrets or additional runners.",
+      "runtime": "SHA, run, artifact, expiry, digest and repository must match; stale/missing metadata blocks use; no fallback to prior HEAD.",
+      "external": "GitHub schedule is not guaranteed; user login and actual download/upload still require human/browser witness.",
+      "negative": "Expired, wrong SHA, missing digest, fake URL or inaccessible ZIP is never accepted.",
+      "rollback": "Remove schedule; retain manual workflow dispatch and unchanged verification."
+    },
+    {
+      "id": "P2.RESTART",
+      "severity": "P2",
+      "owner": "src/session-bootstrap.mjs + src/store.mjs + project/INSTALL_SESSION_CHAT.md",
+      "source": "Opt-in durable SQLite path uses existing two-grant mechanism; explicitly separate process-local memory from restart recovery.",
+      "runtime": "Two independently spawned Node processes share one approved SQLite and repeat request ID without duplicate write; default ephemeral restart does not recover.",
+      "external": "Real operator/user permissions, local filesystem custody, actual ChatGPT process/state continuity and privacy remain separately witnessed.",
+      "negative": "Durable without operator grant/user persist is denied, cross-scope/corrupt state does not masquerade as recovery.",
+      "rollback": "Stop runner and remove authorized private database only under explicit owner data-retention decision."
+    }
+  ],
+  "local_oracles": {
+    "source": "node scripts/session-chat-five-check.mjs",
+    "target_native": "node --test test/session-chat-five-priorities.test.mjs; npm test",
+    "negative": "node scripts/session-chat-five-mutants.mjs (physical contract/runner masks)",
+    "workflow": "session-chat-offline-handoff on main push and safe weekly schedule"
+  },
+  "stop": {
+    "local": "PASS_SCOPED_SOURCE_TARGET_NATIVE_WHEN_GREEN",
+    "external": "BLOCKED_EXTERNAL_UNTIL_REAL_CHATGPT_WITNESS",
+    "p0": "UNCHANGED_BLOCKED_EXTERNAL",
+    "merge": "HUMAN_ONLY",
+    "deploy": "NOT_AUTHORIZED"
+  },
+  "next_unresolved": "One independent real ChatGPT Project journey for K2, attachment, visual, current-HEAD browser ZIP and restart recovery; never claim this from native CI."
+}
