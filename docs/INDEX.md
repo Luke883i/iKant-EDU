@@ -1,6 +1,6 @@
 # Documentation index — iKant-EDU
 
-This index separates **how to use**, **how to operate**, **how it works**, and **what can be reproduced**. The repository records proposed implementations; only actual execution and independent observation can establish external behavior.
+This index uses the four [Diátaxis](https://diataxis.fr/start-here/) needs—**tutorials, how-to, explanation, reference**—without making the index a second roadmap. The repository records source and runtime evidence; actual execution, native ChatGPT UX and human benefit require separate independent observation. The [reader/developer AND-DoD](../contracts/documentation-reader-dod.json) enforces discoverability and refuses to infer external acceptance from documentation.
 
 ## Fast route — choose by question
 
@@ -63,6 +63,7 @@ This index separates **how to use**, **how to operate**, **how it works**, and *
 - [CORA-style runtime and falsification contracts](../contracts/)
 - [Source and runtime tests](../test/)
 - [All Markdown documents by owner and authority class](DOCUMENTATION_REGISTER.md) — exhaustive registry, no second roadmap.
+- [Documentation engineering DoD](../contracts/documentation-reader-dod.json) and [falsifiers](../test/documentation-reticulum.test.mjs) — six SOURCE, four TARGET_RUNTIME and three still-external leaves.
 - [Runtime and adapters](../src/)
 
 `project/PROMPT.md` is the unique Project prompt; **no `PROMPT.txt` duplicate** exists by design. No file in this index changes ChatGPT permissions, grants effects or installs a native runner.
