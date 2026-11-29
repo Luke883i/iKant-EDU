@@ -68,8 +68,8 @@ test('K4 D07: exact PR41 merge SHA is recorded but global K3 remains undeployed'
 });
 test('K4 D08: prompt, handoff and UI are source rules, not a native ChatGPT hook',()=>{
  const prompt=readFileSync(new URL('../project/PROMPT.md',import.meta.url),'utf8');
- assert.ok(Buffer.byteLength(prompt)<=8192);
- assert.match(prompt,/Two product surfaces; four noninterchangeable Host\/adapter routes/);
+ assert.ok(Buffer.byteLength(prompt)<=8000);
+ assert.match(prompt,/Two products, four noninterchangeable routes/);
  assert.match(prompt,/NO NATIVE CHATGPT HOOK/);
  const guide=readFileSync(new URL('../docs/EDU_PROJECT_ACCEPTANCE.md',import.meta.url),'utf8');
  assert.match(guide,/K4\.EDU_PROJECT_FIELD_ACCEPTANCE/);

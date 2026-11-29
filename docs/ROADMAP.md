@@ -63,7 +63,7 @@
 
 **Positivo:** K4.E: independently observe ChatGPT Project instructions and verified ZIP, authorized per-message local Node dispatch, exact iKant A and functional K2 delta/OneShell; K4.M: separately observe authorized ChatGPT MCP client one-tool discovery, two actual turns and retry, then preregistered 100-turn reliability; K4.P: preserve only M1 common-turn parity. All three AND gates must pass independently.
 
-**Falsificatore:** MCP client success never proves EDU Project installation or dispatch; an EDU Project simulated Node transcript never proves MCP; no runner implies blank A; SDK fixtures do not attest native ChatGPT; cross-restart ephemeral replay is not durable; K2 commands do not silently become additional M2 tools.
+**Falsificatore:** Two-turn smoke is not a distinct preregistered 100-turn real-client reliability proof. MCP client success never proves EDU Project installation or dispatch; an EDU Project simulated Node transcript never proves MCP; no runner implies blank A; SDK fixtures do not attest native ChatGPT; cross-restart ephemeral replay is not durable; K2 commands do not silently become additional M2 tools.
 
 **Oracolo:** Independent native EDU Project prompt/source/artifact/runner/UI/cognitive witness AND independent native ChatGPT MCP client trace and 100-turn witness AND bounded target-native M1 positive/negative parity oracles; missing any witness blocks K4.
 
