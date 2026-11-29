@@ -9,6 +9,7 @@ import {buildRelease} from '../scripts/k1-build.mjs';
 import {verifyRelease} from '../scripts/k1-verify-build.mjs';
 import {verifyPinnedCandidate,validateLocalReleaseConfig} from '../src/k3-release-candidate.mjs';
 import {M2_PROTOCOL_VERSION} from '../src/m2-loopback.mjs';
+import {verifyK3ReleaseContract,verifyK3ReleaseFiles} from '../scripts/k3-release-check.mjs';
 
 const root=new URL('../',import.meta.url).pathname;
 const git=(...args)=>execFileSync('git',args,{cwd:root,encoding:'utf8'}).trim();
@@ -95,8 +96,12 @@ test('K3R T01: K1 bundle is repeatable and independently verified before launch'
 test('K3R T02: forged source pin and mutated tracked bytes are rejected',()=>{
  assert.throws(()=>verifyPinnedCandidate({root:extracted,expectedHead:'f'.repeat(40),expectedTree:tree}),/K3_RELEASE_MANIFEST_PIN_DRIFT/);
  const altered=join(dir,'altered');cpSync(extracted,altered,{recursive:true});
- const path=join(altered,'src/m2-loopback.mjs');writeFileSync(path,readFileSync(path,'utf8')+'\n// TAMPER');
+ const path=join(altered,'src/m2-loopback.mjs');const tampered=readFileSync(path,'utf8');writeFileSync(path,(tampered[0]==='/'?'X':'/')+tampered.slice(1));
  assert.throws(()=>verifyPinnedCandidate({root:altered,expectedHead:head,expectedTree:tree}),/K3_RELEASE_SOURCE_BYTES_DRIFT/);
+ const forgedManifest=join(dir,'forged-manifest');cpSync(extracted,forgedManifest,{recursive:true});
+ const mp=join(forgedManifest,'release/manifest.json'),manifest=JSON.parse(readFileSync(mp,'utf8'));
+ manifest.signature='ATTESTED_BY_SELF';writeFileSync(mp,JSON.stringify(manifest));
+ assert.throws(()=>verifyPinnedCandidate({root:forgedManifest,expectedHead:head,expectedTree:tree}),/K3_RELEASE_MANIFEST_PIN_DRIFT/);
 });
 test('K3R T03: no public bind, extra capability or credential field enters config',()=>{
  assert.equal(validateLocalReleaseConfig(config).host,'127.0.0.1');
@@ -149,4 +154,14 @@ test('K3R T06: process restart is not durable replay, no false staging claim',as
   assert.equal(again.data.result.structuredContent.status,'PASS_SCOPED');
   assert.equal(ready.recovery,'EPHEMERAL');assert.equal(ready.render,'NOT_DEPLOYED');
  });
+});
+
+test('K3R S01: strict AND graph and single canonical non-deployment authority',()=>{
+ const c=JSON.parse(readFileSync(new URL('../contracts/k3-release-candidate-dod.json',import.meta.url)));
+ assert.deepEqual(verifyK3ReleaseContract(c),[]);
+ assert.deepEqual(verifyK3ReleaseFiles(),[]);
+ const forged=structuredClone(c);forged.global_k3='DEPLOYED';
+ assert.match(verifyK3ReleaseContract(forged).join(','),/K3R_FALSE_EXTERNAL_PASS/);
+ const leaf=structuredClone(c);leaf.leaves.pop();
+ assert.match(verifyK3ReleaseContract(leaf).join(','),/K3R_LEAF_INVENTORY/);
 });

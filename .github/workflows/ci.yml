@@ -151,6 +151,12 @@ jobs:
         run: node scripts/k3-hardening-check.mjs
       - name: K3 physical dependency, restart and provenance falsifiers
         run: node scripts/k3-hardening-mutants.mjs
+      - name: K3 release candidate AND-DoD source gate
+        run: node scripts/k3-release-check.mjs
+      - name: K3 exact K1 artifact startup, isolation and denial oracles
+        run: node --test test/k3-release-candidate.test.mjs
+      - name: K3 release candidate physical source falsifiers
+        run: node scripts/k3-release-mutants.mjs
       - name: R29 one canonical roadmap contract and rendered docs
         run: node scripts/canonical-roadmap-check.mjs --check
       - name: CORA post-slice global AND continuation (no self-attested PASS)
