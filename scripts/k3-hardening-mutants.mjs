@@ -27,6 +27,12 @@ const mutations=[
   anchor:'"restart_idempotency": "NOT_ATTESTED"',change:'"restart_idempotency": "PASS_GLOBAL"',expect:'K3H S01'},
  {id:'ERASE_HARDEN_CI',path:'.github/workflows/ci.yml',
   anchor:'run: node scripts/k3-hardening-mutants.mjs',change:'run: echo NOT_EXECUTED',expect:'K3H S02'},
+ {id:'POSTMERGE_RUNTIME_FALSE_SUCCESS',path:'contracts/canonical-roadmap.json',
+  anchor:'"runtime_witness": "PASS_SCOPED_GITHUB_CI"',
+  change:'"runtime_witness": "NOT_ATTESTED_PENDING"',expect:'K3H S02'},
+ {id:'FORGED_PR39_MERGE_SHA',path:'contracts/canonical-roadmap.json',
+  anchor:'"merge_commit": "0a86f6ba4791450d3fc7c00f7e1d164cbd8671a8"',
+  change:'"merge_commit": "ffffffffffffffffffffffffffffffffffffffff"',expect:'K3H S02'},
  {id:'FALSE_PRIVATE_REPO',path:'project/INSTALL_SESSION_CHAT.md',
   anchor:'Repository visibility is PUBLIC',change:'Repository visibility is PRIVATE',expect:'K3H S02'}
 ];

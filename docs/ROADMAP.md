@@ -106,7 +106,11 @@ Questa sezione aggiorna la realizzazione K2 del software senza cambiare la basel
 
 ## K3.HARDEN — readiness verificabile e confini di riavvio
 
-**BASE post-merge:** `b4b87d4e87689ca02db13aa73c847cd2f89089bc` (tree `16b44d8a21fc55e560c6a1d6802d67ac9f2806b6`). **Slice:** `K3.HARDEN`, `CANDIDATE_REQUIRES_TARGET_CI` sotto la roadmap canonica. Contratto: [K3.HARDEN](../contracts/k3-staging-hardening-dod.json).
+**BASE post-merge:** `b4b87d4e87689ca02db13aa73c847cd2f89089bc` (tree `16b44d8a21fc55e560c6a1d6802d67ac9f2806b6`). **Slice:** `K3.HARDEN`, `MERGED_PASS_SCOPED` sotto la roadmap canonica. Contratto: [K3.HARDEN](../contracts/k3-staging-hardening-dod.json).
+
+**PR39 merged:** `0a86f6ba4791450d3fc7c00f7e1d164cbd8671a8` (tree `0c2633c38fc9acafd655f503c8fbb9c5142130f8`). **CI post-merge (snapshot):** k1-signed-source-release #46258057882 = SUCCESS; session-chat-offline-handoff #46258057909 = SUCCESS; local-runtime #46258057893 = SUCCESS. Runtime post-merge `PASS_SCOPED_GITHUB_CI`, nessuna accettazione globale implicita.
+
+**Prossima slice locale:** `K3.RELEASE_CANDIDATE` — preparazione release candidate senza pubblicazione.
 
 **Oracoli:** `node scripts/k3-hardening-check.mjs` · `node --test test/k3-staging-hardening.test.mjs` · `node scripts/k3-hardening-mutants.mjs`. Readiness 503 su dipendenza/capacità non disponibile; un riavvio con StateVault effimero non dimostra idempotenza durevole. Nessun nuovo writer o tool MCP.
 

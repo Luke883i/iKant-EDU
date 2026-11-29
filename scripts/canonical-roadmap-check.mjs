@@ -152,11 +152,25 @@ export function verifyK3HardeningOverlay(c){
  if(p?.schema!=='ikant-k3-local-hardening/1'||p?.authority!=='SUBORDINATE_TO_SINGLE_CANONICAL_ROADMAP'||
     p?.base_main!=='b4b87d4e87689ca02db13aa73c847cd2f89089bc'||
     p?.base_tree!=='16b44d8a21fc55e560c6a1d6802d67ac9f2806b6')errors.push('K3_HARDEN_PIN_DRIFT');
- if(p?.slice!=='K3.HARDEN'||p?.status!=='CANDIDATE_REQUIRES_TARGET_CI'||
+ if(p?.slice!=='K3.HARDEN'||p?.status!=='MERGED_PASS_SCOPED'||
+    p?.merge_pr!==39||p?.merge_commit!=='0a86f6ba4791450d3fc7c00f7e1d164cbd8671a8'||
+    p?.merge_tree!=='0c2633c38fc9acafd655f503c8fbb9c5142130f8'||
     p?.contract!=='contracts/k3-staging-hardening-dod.json'||
     p?.source_oracle!=='node scripts/k3-hardening-check.mjs'||
     p?.runtime_oracle!=='node --test test/k3-staging-hardening.test.mjs'||
     p?.negative_oracle!=='node scripts/k3-hardening-mutants.mjs')errors.push('K3_HARDEN_ORACLE_DRIFT');
+ const ci=p?.postmerge_ci,expected=[
+  ['k1-signed-source-release',46258057882,'SUCCESS'],
+  ['session-chat-offline-handoff',46258057909,'SUCCESS'],
+  ['local-runtime',46258057893,'SUCCESS']
+ ];
+ if(ci?.source_head!==p?.merge_commit||ci?.source_tree!==p?.merge_tree||
+    JSON.stringify(ci?.runs?.map(x=>[x.workflow,x.run_id,x.result]))!==JSON.stringify(expected)||
+    ci?.runs?.some(x=>x.head_sha!==ci.source_head)||
+    ci?.runtime_witness!=='PASS_SCOPED_GITHUB_CI'||ci?.all_green_postmerge!==true||
+    ci?.source_kind!=='GITHUB_WORKFLOW_RUN_READBACK_NOT_EXTERNAL_ACCEPTANCE')
+  errors.push('K3_HARDEN_POSTMERGE_CI_DRIFT');
+ if(p?.next_local_slice!=='K3.RELEASE_CANDIDATE')errors.push('K3_NEXT_SLICE_DRIFT');
  if(p?.k3_global!=='NOT_DEPLOYED'||p?.real_oauth!=='BLOCKED_EXTERNAL'||
     p?.render!=='NOT_DEPLOYED'||p?.restart_idempotency!=='NOT_ATTESTED'||
     p?.human_release!=='NOT_GRANTED'||p?.no_second_roadmap!==true)errors.push('K3_HARDEN_FALSE_EXTERNAL_PASS');
@@ -167,6 +181,10 @@ function renderK3HardeningOverlay(p){
  `**BASE post-merge:** \`${p.base_main}\` (tree \`${p.base_tree}\`). `+
  `**Slice:** \`${p.slice}\`, \`${p.status}\` sotto la roadmap canonica. `+
  `Contratto: [K3.HARDEN](../${p.contract}).\n\n`+
+ `**PR39 merged:** \`${p.merge_commit}\` (tree \`${p.merge_tree}\`). `+
+ `**CI post-merge (snapshot):** ${p.postmerge_ci.runs.map(r=>r.workflow+' #'+r.run_id+' = '+r.result).join('; ')}. `+
+ `Runtime post-merge \`${p.postmerge_ci.runtime_witness}\`, nessuna accettazione globale implicita.\n\n`+
+ `**Prossima slice locale:** \`${p.next_local_slice}\` — preparazione release candidate senza pubblicazione.\n\n`+
  `**Oracoli:** \`${p.source_oracle}\` · \`${p.runtime_oracle}\` · \`${p.negative_oracle}\`. `+
  `Readiness 503 su dipendenza/capacità non disponibile; un riavvio con StateVault effimero `+
  `non dimostra idempotenza durevole. Nessun nuovo writer o tool MCP.\n\n`+
@@ -256,6 +274,6 @@ if(process.argv[1]===fileURLToPath(import.meta.url)){
   const errors=verifyCanonicalFiles(root);
   if(errors.length){console.error('ROADMAP_REFUTED '+errors.join(','));process.exitCode=1;}
   else {const c=read('contracts/canonical-roadmap.json'),a=read('contracts/audit4-reflection2-source.json');const local=replayLocalWork(c,a);
-   console.log(JSON.stringify({schema:'ikant-edu-roadmap-check/1',canonical:'contracts/canonical-roadmap.json',six_stages:6,first_open:'K1',local_next:local.final.next_step.slice,status:'PASS_SCOPED_SOURCE_ONLY',external:'BLOCKED_EXTERNAL'}));}
+   console.log(JSON.stringify({schema:'ikant-edu-roadmap-check/1',canonical:'contracts/canonical-roadmap.json',six_stages:6,first_open:'K1',local_next:c.k3_hardening?.status==='MERGED_PASS_SCOPED'?c.k3_hardening.next_local_slice:local.final.next_step.slice,status:'PASS_SCOPED_SOURCE_ONLY',external:'BLOCKED_EXTERNAL'}));}
  }catch(e){console.error('ROADMAP_REFUTED '+String(e?.message??e));process.exitCode=1;}
 }

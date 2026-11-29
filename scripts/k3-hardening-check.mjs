@@ -47,7 +47,9 @@ export function verifyK3HardeningFiles(){
  errors.push(...verifyK3Hardening(c));
  const canonical=JSON.parse(source('contracts/canonical-roadmap.json'));
  if(canonical.authority!=='SINGLE_LIVE_EXECUTION_PLAN'||canonical.k3_hardening?.contract!=='contracts/k3-staging-hardening-dod.json'||
-    canonical.k3_hardening?.status!=='CANDIDATE_REQUIRES_TARGET_CI'||
+    canonical.k3_hardening?.status!=='MERGED_PASS_SCOPED'||
+    canonical.k3_hardening?.merge_commit!=='0a86f6ba4791450d3fc7c00f7e1d164cbd8671a8'||
+    canonical.k3_hardening?.postmerge_ci?.runtime_witness!=='PASS_SCOPED_GITHUB_CI'||
     canonical.stages.find(x=>x.id==='K3')?.status!=='NOT_DEPLOYED'||
     canonical.k3_preflight.status!=='MERGED_PASS_SCOPED'||
     canonical.local_delivery.current_candidate.status!=='MERGED_PASS_SCOPED')errors.push('CANONICAL_ROADMAP_DRIFT');

@@ -6,6 +6,7 @@ import {setTimeout as pause} from 'node:timers/promises';
 import {runM2Loopback,M2_PROTOCOL_VERSION} from '../src/m2-loopback.mjs';
 import {StateVault} from '../src/store.mjs';
 import {verifyK3Hardening} from '../scripts/k3-hardening-check.mjs';
+import {verifyK3HardeningOverlay} from '../scripts/canonical-roadmap-check.mjs';
 
 const contract=JSON.parse(readFileSync(new URL('../contracts/k3-staging-hardening-dod.json',import.meta.url),'utf8'));
 const credentials=()=>({principal:'same_user',scopes:['ikant:turn']});
@@ -116,6 +117,19 @@ test('K3H S02: merged source metadata and documentation are truthful and singula
  assert.equal(canonical.k3_preflight.merge_commit,'b4b87d4e87689ca02db13aa73c847cd2f89089bc');
  assert.equal(canonical.stages.find(x=>x.id==='K3').status,'NOT_DEPLOYED');
  assert.equal(canonical.k3_hardening.contract,'contracts/k3-staging-hardening-dod.json');
+ assert.equal(canonical.k3_hardening.status,'MERGED_PASS_SCOPED');
+ assert.equal(canonical.k3_hardening.merge_pr,39);
+ assert.equal(canonical.k3_hardening.merge_commit,'0a86f6ba4791450d3fc7c00f7e1d164cbd8671a8');
+ assert.equal(canonical.k3_hardening.merge_tree,'0c2633c38fc9acafd655f503c8fbb9c5142130f8');
+ assert.equal(canonical.k3_hardening.postmerge_ci.runtime_witness,'PASS_SCOPED_GITHUB_CI');
+ for(const run of canonical.k3_hardening.postmerge_ci.runs)assert.equal(run.head_sha,canonical.k3_hardening.merge_commit);
+ assert.equal(canonical.k3_hardening.postmerge_ci.all_green_postmerge,true);
+ assert.equal(canonical.k3_hardening.next_local_slice,'K3.RELEASE_CANDIDATE');
+ assert.deepEqual(verifyK3HardeningOverlay(canonical),[]);
+ const forged=structuredClone(canonical);forged.k3_hardening.merge_tree='f'.repeat(40);
+ assert.match(verifyK3HardeningOverlay(forged).join(','),/K3_HARDEN_ORACLE_DRIFT/);
+ const forgedCi=structuredClone(canonical);forgedCi.k3_hardening.postmerge_ci.runtime_witness='NOT_ATTESTED_PENDING';
+ assert.match(verifyK3HardeningOverlay(forgedCi).join(','),/K3_HARDEN_POSTMERGE_CI_DRIFT/);
  const guide=readFileSync(new URL('../docs/MCP_RENDER_GATES.md',import.meta.url),'utf8');
  assert.match(guide,/MCP_PROTOCOL_VERSION='2026-07-28'/);
  const installation=readFileSync(new URL('../project/INSTALL_SESSION_CHAT.md',import.meta.url),'utf8');

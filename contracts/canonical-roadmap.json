@@ -882,7 +882,7 @@
     "base_main": "b4b87d4e87689ca02db13aa73c847cd2f89089bc",
     "base_tree": "16b44d8a21fc55e560c6a1d6802d67ac9f2806b6",
     "slice": "K3.HARDEN",
-    "status": "CANDIDATE_REQUIRES_TARGET_CI",
+    "status": "MERGED_PASS_SCOPED",
     "contract": "contracts/k3-staging-hardening-dod.json",
     "source_oracle": "node scripts/k3-hardening-check.mjs",
     "runtime_oracle": "node --test test/k3-staging-hardening.test.mjs",
@@ -892,6 +892,37 @@
     "render": "NOT_DEPLOYED",
     "restart_idempotency": "NOT_ATTESTED",
     "human_release": "NOT_GRANTED",
-    "no_second_roadmap": true
+    "no_second_roadmap": true,
+    "merge_pr": 39,
+    "merge_commit": "0a86f6ba4791450d3fc7c00f7e1d164cbd8671a8",
+    "merge_tree": "0c2633c38fc9acafd655f503c8fbb9c5142130f8",
+    "postmerge_ci": {
+      "source_head": "0a86f6ba4791450d3fc7c00f7e1d164cbd8671a8",
+      "source_tree": "0c2633c38fc9acafd655f503c8fbb9c5142130f8",
+      "runs": [
+        {
+          "workflow": "k1-signed-source-release",
+          "run_id": 46258057882,
+          "result": "SUCCESS",
+          "head_sha": "0a86f6ba4791450d3fc7c00f7e1d164cbd8671a8"
+        },
+        {
+          "workflow": "session-chat-offline-handoff",
+          "run_id": 46258057909,
+          "result": "SUCCESS",
+          "head_sha": "0a86f6ba4791450d3fc7c00f7e1d164cbd8671a8"
+        },
+        {
+          "workflow": "local-runtime",
+          "run_id": 46258057893,
+          "result": "SUCCESS",
+          "head_sha": "0a86f6ba4791450d3fc7c00f7e1d164cbd8671a8"
+        }
+      ],
+      "runtime_witness": "PASS_SCOPED_GITHUB_CI",
+      "all_green_postmerge": true,
+      "source_kind": "GITHUB_WORKFLOW_RUN_READBACK_NOT_EXTERNAL_ACCEPTANCE"
+    },
+    "next_local_slice": "K3.RELEASE_CANDIDATE"
   }
 }
