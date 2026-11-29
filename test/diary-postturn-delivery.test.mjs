@@ -94,7 +94,15 @@ test('DoD FALSIFY: forged delivery links, mismatched scope/source, wrong hash an
   assert.throws(()=>handoff({...x,delivery:{...x.delivery,download_url:'https://fake.invalid/diary'}}),/HANDOFF_EVENT_MISMATCH/);
   assert.throws(()=>handoff({...x,delivery:{...x.delivery,chat_attachment:'ATTESTED'}}),/HANDOFF_EVENT_MISMATCH/);
   assert.throws(()=>handoff({...x,delivery:{...x.delivery,artifact:{...x.delivery.artifact,sha256:'0'.repeat(64)}}}),/HANDOFF_ARTIFACT_SHA_MISMATCH/);
-  writeFileSync(x.delivery.artifact.path,readFileSync(x.delivery.artifact.path,'utf8')+'X');
+  // A valid new SHA on substituted report content is NOT adequate evidence.
+  const original=readFileSync(x.delivery.artifact.path,'utf8');
+  const token='"request_id":"negative-1"';
+  assert.ok(original.includes(token));
+  const substituted=original.replace(token,'"request_id":"fabricated"');
+  writeFileSync(x.delivery.artifact.path,substituted);
+  assert.throws(()=>handoff({...x,delivery:{...x.delivery,
+   artifact:{...x.delivery.artifact,sha256:sha(substituted)}}}),/HANDOFF_CONTENT_IDENTITY_MISMATCH/);
+  writeFileSync(x.delivery.artifact.path,original+'X');
   assert.throws(()=>handoff(x),/HANDOFF_ARTIFACT_SHA_MISMATCH/);
  }finally{await port.close();rmSync(dir,{recursive:true,force:true});}
 });
