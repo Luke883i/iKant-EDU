@@ -81,6 +81,21 @@ function symbolInventory(path,text){
  if(/\.(mjs|js|py)$/.test(path)){
   const rx=/(?:\bexport\s+(?:(?:async\s+)?function|const|let|class)\s+|\bdef\s+)([A-Za-z_$][A-Za-z0-9_$]*)/g;
   for(const m of text.matchAll(rx))out.push({kind:'EXPORTED_OR_DEF',name:m[1],owner:path,line:text.slice(0,m.index).split('\n').length});
+
+  // An export list is observable public API even when its declaration lives
+  // in another module. The independent Node VM linker checks this inventory.
+  for(const m of text.matchAll(/\bexport\s*\{([^}]+)\}\s*(?:from\s*['"][^'"]+['"])?/g)){
+   for(const part of m[1].split(',')){
+    const item=part.trim().match(/^([A-Za-z_$][\w$]*|default)(?:\s+as\s+([A-Za-z_$][\w$]*|default))?$/);
+    if(item)out.push({kind:'EXPORTED_OR_DEF',name:item[2]??item[1],owner:path,
+      line:text.slice(0,m.index).split('\n').length});
+   }
+  }
+  for(const m of text.matchAll(/\bexport\s*\*\s*as\s+([A-Za-z_$][\w$]*)\s+from\b/g))
+   out.push({kind:'EXPORTED_OR_DEF',name:m[1],owner:path,line:text.slice(0,m.index).split('\n').length});
+  for(const m of text.matchAll(/\bexport\s+default\b/g))
+   out.push({kind:'EXPORTED_OR_DEF',name:'default',owner:path,line:text.slice(0,m.index).split('\n').length});
+
  }
  if(path==='package.json'){
   try{const p=JSON.parse(text);for(const k of Object.keys(p.scripts??{}))out.push({kind:'PACKAGE_SCRIPT',name:k,owner:path});}catch{}
