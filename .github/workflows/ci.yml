@@ -157,6 +157,12 @@ jobs:
         run: node --test test/k3-release-candidate.test.mjs
       - name: K3 release candidate physical source falsifiers
         run: node scripts/k3-release-mutants.mjs
+      - name: K3 Render sealed Blueprint and deploy readiness source DoD
+        run: node scripts/k3-render-readiness-check.mjs
+      - name: K3 Render public ingress sealed/gated HTTP native tests
+        run: node --test test/render-ingress.test.mjs
+      - name: K3 Render physical source and admission falsifiers
+        run: node scripts/k3-render-readiness-mutants.mjs
       - name: K4 EDU and MCP dual-surface source AND-DoD
         run: node scripts/k4-dual-surface-check.mjs
       - name: K4 dual-surface native source and counterexample checks
