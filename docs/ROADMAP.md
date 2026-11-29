@@ -92,17 +92,25 @@ Questa sezione aggiorna la realizzazione K2 del software senza cambiare la basel
 | K2.3 | PARENT_PASS_SCOPED | `test/k2-cognitive-delta.test.mjs` |
 | K2.4 | PARENT_PASS_SCOPED | `test/k2-cognitive-consumer.test.mjs` |
 
-**Micro-slice corrente:** `K2.HANDOFF` — `CANDIDATE_NOT_POSTMERGE_ATTESTED` (sorgente `test/k2-session-handoff.test.mjs`, archivio `test/session-handoff.test.mjs`).
+**Micro-slice corrente:** `K2.HANDOFF` — `MERGED_PASS_SCOPED` (sorgente `test/k2-session-handoff.test.mjs`, archivio `test/session-handoff.test.mjs`).
 
 **Dopo la qualificazione locale:** K3 → K4 → K5. **Gates esterni:** ChatGPT nativo BLOCKED_EXTERNAL, artefatto remoto NOT_ATTESTED, revisione terza BLOCKED_EXTERNAL. K2 identita globale: BLOCKED_EXTERNAL. Gli AND non si mediano.
 
 ## K3.PREFLIGHT — staging locale, non deployment
 
-**BASE merged:** `0ebdf8ab4a1e25faeb9e5907bfc28ac0c506b7f0` (tree `c03e5313177e35fc9566b5f57e1ba355fd7cb54f`). **Slice:** `K3.PREFLIGHT`, `CANDIDATE_NEEDS_TARGET_CI`; unico owner MCP M2 su loopback. Il DoD è [contratto K3](../contracts/k3-staging-preflight-dod.json) e resta subordinato a questa roadmap.
+**BASE merged:** `0ebdf8ab4a1e25faeb9e5907bfc28ac0c506b7f0` (tree `c03e5313177e35fc9566b5f57e1ba355fd7cb54f`). **Slice:** `K3.PREFLIGHT`, `MERGED_PASS_SCOPED`; unico owner MCP M2 su loopback. Il DoD è [contratto K3](../contracts/k3-staging-preflight-dod.json) e resta subordinato a questa roadmap.
 
 **Prove native:** `node scripts/k3-contract-check.mjs` · `node scripts/k3-staging-preflight.mjs` · `node scripts/k3-preflight-mutants.mjs`. Readiness minima opt-in, sola funzione ikant_turn, due identità sintetiche, replay e ripristino locale della configurazione; il test non verifica una reale immagine Render.
 
-**Fermate obbligatorie:** K3 globale `NOT_DEPLOYED`, identità reale `BLOCKED_EXTERNAL`, ChatGPT `NOT_CONNECTED`, autorizzazione rilascio `NOT_GRANTED`. Prossimo attore: `K3_EXTERNAL_STAGING_OWNER`. Nessun render.yaml o merge automatico.
+**Fermate obbligatorie:** K3 globale `NOT_DEPLOYED`, identità reale `BLOCKED_EXTERNAL`, ChatGPT `NOT_CONNECTED`, autorizzazione rilascio `NOT_GRANTED`. Prossimo attore: `K3_HARDEN_LOCAL_AND_EXTERNAL_STAGING_OWNER`. Nessun render.yaml o merge automatico.
+
+## K3.HARDEN — readiness verificabile e confini di riavvio
+
+**BASE post-merge:** `b4b87d4e87689ca02db13aa73c847cd2f89089bc` (tree `16b44d8a21fc55e560c6a1d6802d67ac9f2806b6`). **Slice:** `K3.HARDEN`, `CANDIDATE_REQUIRES_TARGET_CI` sotto la roadmap canonica. Contratto: [K3.HARDEN](../contracts/k3-staging-hardening-dod.json).
+
+**Oracoli:** `node scripts/k3-hardening-check.mjs` · `node --test test/k3-staging-hardening.test.mjs` · `node scripts/k3-hardening-mutants.mjs`. Readiness 503 su dipendenza/capacità non disponibile; un riavvio con StateVault effimero non dimostra idempotenza durevole. Nessun nuovo writer o tool MCP.
+
+**Confini:** K3 globale `NOT_DEPLOYED`; OAuth `BLOCKED_EXTERNAL`; Render `NOT_DEPLOYED`; replay dopo riavvio `NOT_ATTESTED`; release umana `NOT_GRANTED`.
 
 ## AUDIT4 — assorbimento semantico subordinato
 
