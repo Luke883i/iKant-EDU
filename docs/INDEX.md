@@ -13,6 +13,7 @@ This index separates **how to use**, **how to operate**, **how it works**, and *
 ## Tutorials — first successful local turn
 
 - [Bootstrap and one verified offline handoff](../project/INSTALL_SESSION_CHAT.md)
+- [K4 EDU Project actual installation and independent field acceptance](EDU_PROJECT_ACCEPTANCE.md) — not an MCP product claim.
 - [Canonical ChatGPT Project instructions](../project/PROMPT.md) — instructions are not execution.
 
 ## How-to — operate an authorized runtime
