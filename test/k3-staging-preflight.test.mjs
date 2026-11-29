@@ -4,6 +4,7 @@ import {readFileSync} from 'node:fs';
 import {runM2Loopback} from '../src/m2-loopback.mjs';
 import {runK3StagingPreflight} from '../scripts/k3-staging-preflight.mjs';
 import {verifyK3Contract} from '../scripts/k3-contract-check.mjs';
+import {verifyK3PreflightOverlay} from '../scripts/canonical-roadmap-check.mjs';
 
 const contract=JSON.parse(readFileSync(new URL('../contracts/k3-staging-preflight-dod.json',import.meta.url),'utf8'));
 async function loopback(ready,fn){
@@ -64,4 +65,14 @@ test('K3 S03: existing M2 owner and CI must retain voting preflight and physical
  const ci=readFileSync(new URL('../.github/workflows/ci.yml',import.meta.url),'utf8');
  for(const s of ['node scripts/k3-contract-check.mjs','node scripts/k3-staging-preflight.mjs','node scripts/k3-preflight-mutants.mjs'])assert.ok(ci.includes(s));
  assert.doesNotMatch(ci,/continue-on-error:\s*true/);
+});
+
+test('K3 S04: canonical single-plan overlay blocks forged staging or human authorization',()=>{
+ const canonical=JSON.parse(readFileSync(new URL('../contracts/canonical-roadmap.json',import.meta.url),'utf8'));
+ assert.deepEqual(verifyK3PreflightOverlay(canonical),[]);
+ assert.equal(canonical.stages.find(x=>x.id==='K3').status,'NOT_DEPLOYED');
+ const forged=structuredClone(canonical);forged.k3_preflight.global_k3='PASS_GLOBAL';
+ assert.match(verifyK3PreflightOverlay(forged).join(','),/K3_EXTERNAL_FALSE_PASS/);
+ const orphan=structuredClone(canonical);orphan.k3_preflight.contract='contracts/other-roadmap.json';
+ assert.match(verifyK3PreflightOverlay(orphan).join(','),/K3_LOCAL_SCOPE_DRIFT/);
 });

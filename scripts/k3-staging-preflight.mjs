@@ -68,8 +68,8 @@ export async function runK3StagingPreflight(){
   required(ready.status===200,'CANDIDATE_READY');
   const denied=await request(url,'server/discover',{},previous.token('alice'));
   required(denied.status===401,'REVOKED_KEY_ACCEPTED');
-  const unauth=await fetch(url+'/mcp',{method:'POST'});
-  required(unauth.status!==200,'ANONYMOUS_MCP_ACCEPTED');
+  const unauth=await request(url,'server/discover',{},'not-authorized');
+  required(unauth.status===401,'ANONYMOUS_MCP_ACCEPTED');
   const listed=await request(url,'tools/list',{},candidate.token('alice'));
   required(listed.status===200&&listed.body.result.tools.length===1&&listed.body.result.tools[0].name==='ikant_turn','TOOL_INVENTORY');
   const call={name:'ikant_turn',arguments:{text:'Distingui prove e ipotesi',requestId:'k3_turn_1',session:'lesson'}};
@@ -113,6 +113,9 @@ export async function runK3StagingPreflight(){
 function localGit(){
  const git=(...args)=>execFileSync('git',args,{encoding:'utf8'}).trim();
  const head=git('rev-parse','HEAD'),tree=git('rev-parse','HEAD^{tree}');
+ // An uncommitted source mutation cannot inherit the previous source SHA.
+ required(!git('status','--porcelain','--untracked-files=no','--','src','scripts','contracts','.github/workflows'),
+  'DIRTY_TRACKED_SOURCE');
  required(/^[a-f0-9]{40}$/.test(head)&&/^[a-f0-9]{40}$/.test(tree),'SOURCE_PIN');
  return {head,tree,kind:'LOCAL_GIT_READBACK_NOT_EXTERNAL_RELEASE'};
 }
