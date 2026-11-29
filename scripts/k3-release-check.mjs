@@ -58,7 +58,9 @@ export function verifyK3ReleaseFiles(){
     r?.schema!=='ikant-k3-local-release-candidate/1'||
     r?.authority!=='SUBORDINATE_TO_SINGLE_CANONICAL_ROADMAP'||
     r?.parent_main!==c.base_main||r?.parent_tree!==c.base_tree||
-    r?.slice!==c.stage||r?.status!=='CANDIDATE_REQUIRES_TARGET_CI'||
+    r?.slice!==c.stage||r?.status!=='MERGED_PASS_SCOPED'||
+    r?.merge_pr!==41||r?.merge_commit!=='d7630f615ab7a702cfb0b7bfb56b6098581ae8f3'||
+    r?.merge_tree!=='094c44368816907fd970eeeabed253068ef4a6d7'||
     r?.contract!=='contracts/k3-release-candidate-dod.json'||
     r?.source_oracle!=='node scripts/k3-release-check.mjs'||
     r?.native_oracle!=='node --test test/k3-release-candidate.test.mjs'||

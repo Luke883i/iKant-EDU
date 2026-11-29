@@ -2,7 +2,7 @@
 
 > **DERIVATA, NON AUTONOMA.** Unica fonte normativa: [`contracts/canonical-roadmap.json`](../contracts/canonical-roadmap.json). Questo file è generato da `scripts/canonical-roadmap-check.mjs`; non modificarlo direttamente. Baseline verificata `main@42493b2aebabc6dea0a1fdcd1a50a93171675fd7` (tree `e6b13fe1a0381a0f3150e46fcd00828329bce6d0`). La PR che contiene il documento non è automaticamente accettata da questi workflow storici.
 
-**Obiettivo:** From scoped, verified local iKant-EDU to a secure, source-attributable, actually connected ChatGPT MCP service, with separately proven developer understanding and cognitive benefit.
+**Obiettivo:** Deliver two distinct ChatGPT product surfaces over the same bounded iKant-EDU core: an independently accepted EDU Project with a verified manual ZIP/Node route, and an independently accepted authorized MCP client; demonstrate scoped parity and cognitive benefit without inventing platform hooks, real-world truth, or release authority.
 
 **Regola:** una sola sequenza di priorità K0 → K1 → K2 → K3 → K4 → K5. Il completamento è AND, mai una media degli stati. La sequenza di lavoro non crea falsi prerequisiti tecnici: W4, W5 e prove degli sviluppatori possono essere svolte indipendentemente da Render. Nessuna fase può diventare PASS per la sola esistenza di documenti, link o hash.
 
@@ -12,7 +12,7 @@
 | **K1 · Integrità pubblica delle ricevute e build attestata** | OPEN | Existing core receipt verifier owner (K1a) AND build/release owner plus independent verifier (K1b) | K1a binds every normative public receipt claim or explicitly marks it NOT_ATTESTED; independently K1b produces immutable artifact digest, CycloneDX SBOM and independently verified signed provenance tied to source HEAD. |
 | **K2 · Identità OAuth reale, fonti indipendenti e riscontri** | BLOCKED_EXTERNAL | Security/identity owner AND independent provenance/outcome issuer and consent administrator | Real OAuth issuer, PRM, resource audience and revocation independently witnessed; canonical source-family independence, R09 precommitted forecast before R10 authentic outcome, selective withdrawal and audited claim-specific interpretation. |
 | **K3 · Staging Render protetto e rollback** | NOT_DEPLOYED | Render/project release owner + security reviewer | Reviewed public ingress, minimal readiness, HTTPS, per-user identity, bounded observability, no durable memory default, immutable artifact-to-live-release match and executed rollback drill. |
-| **K4 · Connessione ChatGPT reale e chiusura M2_GLOBAL** | NOT_CONNECTED | Authorized ChatGPT workspace administrator + independent client reviewer | Authorized ChatGPT client discovers the one tool, executes two separate turns and exact-id retry with matched client/server receipt; a distinct preregistered 100-turn real-client stress tests restart, retry and identity stability before reliability acceptance. |
+| **K4 · Consegna reale EDU Project e MCP ChatGPT (due superfici)** | NOT_CONNECTED | Independent EDU Project operator and reviewer + authorized MCP workspace owner and reviewer | K4.E: independently observe ChatGPT Project instructions and verified ZIP, authorized per-message local Node dispatch, exact iKant A and functional K2 delta/OneShell; K4.M: separately observe authorized ChatGPT MCP client one-tool discovery, two actual turns and retry, then preregistered 100-turn reliability; K4.P: preserve only M1 common-turn parity. All three AND gates must pass independently. |
 | **K5 · Valore prodotto e onboarding indipendenti** | BLOCKED_EXTERNAL | Independent UX/research evaluators + two new developers + product owner | Independent first-value and two-developer onboarding; >=24 W4 users; >=100 blinded paired same-model cases across six preregistered arms with ablation, marginal Gold contribution, quality/cost constraints and no critical regression. |
 
 **Primo blocco:** `K1:R01_PUBLIC_RECEIPT`. **M2_GLOBAL** si chiude soltanto in K4, dopo la prova di identità reale e staging, evitando il ciclo M3 ↔ M2_GLOBAL. Nessun merge, deployment o grant umano è autorizzato da questa roadmap.
@@ -59,15 +59,15 @@
 
 **Rollback:** Restore previously attested image, rotate tokens/secrets as needed, verify denial and state continuity.
 
-### K4 · Connessione ChatGPT reale e chiusura M2_GLOBAL
+### K4 · Consegna reale EDU Project e MCP ChatGPT (due superfici)
 
-**Positivo:** Authorized ChatGPT client discovers the one tool, executes two separate turns and exact-id retry with matched client/server receipt; a distinct preregistered 100-turn real-client stress tests restart, retry and identity stability before reliability acceptance.
+**Positivo:** K4.E: independently observe ChatGPT Project instructions and verified ZIP, authorized per-message local Node dispatch, exact iKant A and functional K2 delta/OneShell; K4.M: separately observe authorized ChatGPT MCP client one-tool discovery, two actual turns and retry, then preregistered 100-turn reliability; K4.P: preserve only M1 common-turn parity. All three AND gates must pass independently.
 
-**Falsificatore:** Two-turn smoke is not a 100-turn reliability proof; SDK/Node fixtures, host-authored answers and receipts cannot simulate native ChatGPT invocation or independent client authority.
+**Falsificatore:** MCP client success never proves EDU Project installation or dispatch; an EDU Project simulated Node transcript never proves MCP; no runner implies blank A; SDK fixtures do not attest native ChatGPT; cross-restart ephemeral replay is not durable; K2 commands do not silently become additional M2 tools.
 
-**Oracolo:** Independent ChatGPT workspace trace for two turns plus retry, then a separate 100-consecutive-turn stability/recovery witness with per-request IDs and verified no duplicate writes.
+**Oracolo:** Independent native EDU Project prompt/source/artifact/runner/UI/cognitive witness AND independent native ChatGPT MCP client trace and 100-turn witness AND bounded target-native M1 positive/negative parity oracles; missing any witness blocks K4.
 
-**Rollback:** Disconnect workspace app and revoke credentials; independently verify release remains restricted.
+**Rollback:** EDU: stop runner, un-install Project instructions/sources and invalidate temporary handoff; MCP: disconnect app, revoke identities and restore prior approved service; each surface must be reversible separately.
 
 ### K5 · Valore prodotto e onboarding indipendenti
 
@@ -118,11 +118,23 @@ Questa sezione aggiorna la realizzazione K2 del software senza cambiare la basel
 
 ## K3.RELEASE_CANDIDATE — local executable, no deployment
 
-**Parent main:** `38374dc27a26c661721b70c5c2ea67f2b229cbcc` (tree `51834cde17d8a4bc48be9807f8bdf5dccff9cbd8`). **Slice:** `K3.RELEASE_CANDIDATE` — `CANDIDATE_REQUIRES_TARGET_CI`; contract: [K3 release AND DoD](../contracts/k3-release-candidate-dod.json).
+**Parent main:** `38374dc27a26c661721b70c5c2ea67f2b229cbcc` (tree `51834cde17d8a4bc48be9807f8bdf5dccff9cbd8`). **Slice:** `K3.RELEASE_CANDIDATE` — `MERGED_PASS_SCOPED`; contract: [K3 release AND DoD](../contracts/k3-release-candidate-dod.json).
 
 **Target-owned oracles:** `node scripts/k3-release-check.mjs` · `node --test test/k3-release-candidate.test.mjs` · `node scripts/k3-release-mutants.mjs`. The existing K1 source archive boots the existing M2 owner on loopback after source-byte checks. An ephemeral restart never attests durable replay.
 
-**External stop:** K3 `NOT_DEPLOYED`, OAuth `BLOCKED_EXTERNAL`, public ingress `NOT_DEPLOYED`, live signed release `NOT_ATTESTED`, real image rollback `NOT_RUN`, human release `NOT_GRANTED`. **Next:** `K3.STAGING_EXTERNAL_GATE` only after authorized external identity and release owners.
+**External stop:** K3 `NOT_DEPLOYED`, OAuth `BLOCKED_EXTERNAL`, public ingress `NOT_DEPLOYED`, live signed release `NOT_ATTESTED`, real image rollback `NOT_RUN`, human release `NOT_GRANTED`. **Next:** `K4.DUAL_SURFACE_CONTRACT` only after authorized external identity and release owners.
+
+## K4.DUAL_SURFACE_CONTRACT — two product surfaces, one bounded core
+
+**Source parent:** `d7630f615ab7a702cfb0b7bfb56b6098581ae8f3` (tree `094c44368816907fd970eeeabed253068ef4a6d7`). **Slice:** `K4.DUAL_SURFACE_CONTRACT`, `CANDIDATE_SOURCE_AND_RUNTIME_PROOFS_ONLY`; contract [K4 dual surface AND-DoD](../contracts/k4-dual-surface-dod.json).
+
+**K4.E (EDU Project):** independently installed ChatGPT Project prompt and Sources, authentic manual ZIP, real authorized Node per-message dispatch, causally consumed K2 and actual OneShell. Does NOT require Render/K3; without actual runner A stays blank. **Status:** `BLOCKED_EXTERNAL`.
+
+**K4.M (ChatGPT MCP):** distinct authorized client and OAuth, signed live staging, two native turns plus retry and separately witnessed 100-turn real-client reliability. Depends on K2/K3. **Status:** `BLOCKED_EXTERNAL`.
+
+**K4.P (common core):** only M1 shared text-mode answer, state and core receipt; never claim identical UI, K2 commands, private tools or OAuth. **Status:** `PASS_SCOPED_COMMON_TEXT_ONLY` locally.
+
+**Global K4 = K4.E AND K4.M AND K4.P:** `NOT_CONNECTED`. **Native oracles:** `node scripts/k4-dual-surface-check.mjs` · `node --test test/k4-dual-surface.test.mjs` · `node scripts/k4-dual-surface-mutants.mjs`. **First next local slice:** `K4.EDU_PROJECT_FIELD_ACCEPTANCE`; parallel external MCP step `K3.STAGING_EXTERNAL_GATE`. Global first blocker `K1:R01_PUBLIC_RECEIPT`; release owner `NOT_GRANTED`.
 
 ## AUDIT4 — assorbimento semantico subordinato
 

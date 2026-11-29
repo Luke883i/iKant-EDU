@@ -198,7 +198,9 @@ export function verifyK3ReleaseCandidateOverlay(c){
     p?.authority!=='SUBORDINATE_TO_SINGLE_CANONICAL_ROADMAP'||
     p?.parent_main!=='38374dc27a26c661721b70c5c2ea67f2b229cbcc'||
     p?.parent_tree!=='51834cde17d8a4bc48be9807f8bdf5dccff9cbd8'||
-    p?.slice!=='K3.RELEASE_CANDIDATE'||p?.status!=='CANDIDATE_REQUIRES_TARGET_CI'||
+    p?.slice!=='K3.RELEASE_CANDIDATE'||p?.status!=='MERGED_PASS_SCOPED'||
+    p?.merge_pr!==41||p?.merge_commit!=='d7630f615ab7a702cfb0b7bfb56b6098581ae8f3'||
+    p?.merge_tree!=='094c44368816907fd970eeeabed253068ef4a6d7'||
     p?.contract!=='contracts/k3-release-candidate-dod.json'||
     p?.source_oracle!=='node scripts/k3-release-check.mjs'||
     p?.native_oracle!=='node --test test/k3-release-candidate.test.mjs'||
@@ -207,7 +209,7 @@ export function verifyK3ReleaseCandidateOverlay(c){
     p?.global_k3!=='NOT_DEPLOYED'||p?.external_oauth!=='BLOCKED_EXTERNAL'||
     p?.public_ingress!=='NOT_DEPLOYED'||p?.signed_live_release!=='NOT_ATTESTED'||
     p?.rollback_real_image!=='NOT_RUN'||p?.human_release!=='NOT_GRANTED'||
-    p?.next_local_slice!=='K3.STAGING_EXTERNAL_GATE'||p?.no_second_roadmap!==true)
+    p?.next_local_slice!=='K4.DUAL_SURFACE_CONTRACT'||p?.no_second_roadmap!==true)
    errors.push('K3R_FALSE_DEPLOYMENT');
  return errors;
 }
@@ -225,6 +227,60 @@ function renderK3ReleaseCandidateOverlay(p){
  `**Next:** \`${p.next_local_slice}\` only after authorized external identity and release owners.\n`;
 }
 
+
+/** K4 has TWO independently accepted product surfaces and one bounded parity
+ * contract. The historic K0-K5 work order is not a technical prerequisite
+ * for a local EDU Project field trial. Its native external witness is not CI. */
+export function verifyK4DualSurfaceOverlay(c){
+ const p=c?.k4_dual_surface,k4=c?.stages?.find(x=>x.id==='K4');
+ const errors=[];
+ if(p?.schema!=='ikant-k4-dual-surface-roadmap/1'||
+    p?.authority!=='SUBORDINATE_TO_SINGLE_CANONICAL_ROADMAP'||
+    p?.base_main!=='d7630f615ab7a702cfb0b7bfb56b6098581ae8f3'||
+    p?.base_tree!=='094c44368816907fd970eeeabed253068ef4a6d7'||
+    p?.slice!=='K4.DUAL_SURFACE_CONTRACT'||
+    p?.status!=='CANDIDATE_SOURCE_AND_RUNTIME_PROOFS_ONLY'||
+    p?.contract!=='contracts/k4-dual-surface-dod.json'||
+    p?.source_oracle!=='node scripts/k4-dual-surface-check.mjs'||
+    p?.native_oracle!=='node --test test/k4-dual-surface.test.mjs'||
+    p?.negative_oracle!=='node scripts/k4-dual-surface-mutants.mjs')
+  errors.push('K4_DUAL_SOURCE_GRAPH_DRIFT');
+ if(p?.global_k4!=='NOT_CONNECTED'||p?.edu_project!=='BLOCKED_EXTERNAL'||
+    p?.mcp_chatgpt!=='BLOCKED_EXTERNAL'||p?.m1_parity!=='PASS_SCOPED_COMMON_TEXT_ONLY'||
+    p?.edu_requires_k3!==false||p?.mcp_requires_k3!==true||
+    p?.first_next_slice!=='K4.EDU_PROJECT_FIELD_ACCEPTANCE'||
+    p?.next_mcp_slice!=='K3.STAGING_EXTERNAL_GATE'||
+    p?.first_global_blocker!=='K1:R01_PUBLIC_RECEIPT'||
+    p?.no_second_roadmap!==true||p?.release_authority!=='NOT_GRANTED')
+  errors.push('K4_FALSE_SURFACE_OR_AUTHORITY');
+ if(k4?.title!=='Consegna reale EDU Project e MCP ChatGPT (due superfici)'||
+    k4?.status!=='NOT_CONNECTED'||JSON.stringify(k4?.needs)!==JSON.stringify(['K3'])||
+    !k4?.covers?.includes('EDU_PROJECT_REAL_DELIVERY')||
+    !k4?.covers?.includes('M2_GLOBAL')||
+    !['K4.E','K4.M','K4.P'].every(id=>k4?.positive?.includes(id))||
+    !k4?.oracle?.includes('EDU Project')||
+    !k4?.negative?.includes('MCP client success never proves EDU Project'))
+  errors.push('K4_MCP_ONLY_OR_FALSE_PARITY');
+ return errors;
+}
+function renderK4DualSurfaceOverlay(p){
+ return `\n## K4.DUAL_SURFACE_CONTRACT — two product surfaces, one bounded core\n\n`+
+ `**Source parent:** \`${p.base_main}\` (tree \`${p.base_tree}\`). `+
+ `**Slice:** \`${p.slice}\`, \`${p.status}\`; contract [K4 dual surface AND-DoD](../${p.contract}).\n\n`+
+ `**K4.E (EDU Project):** independently installed ChatGPT Project prompt and Sources, authentic manual ZIP, `+
+ `real authorized Node per-message dispatch, causally consumed K2 and actual OneShell. `+
+ `Does NOT require Render/K3; without actual runner A stays blank. **Status:** \`${p.edu_project}\`.\n\n`+
+ `**K4.M (ChatGPT MCP):** distinct authorized client and OAuth, signed live staging, two native turns `+
+ `plus retry and separately witnessed 100-turn real-client reliability. Depends on K2/K3. `+
+ `**Status:** \`${p.mcp_chatgpt}\`.\n\n`+
+ `**K4.P (common core):** only M1 shared text-mode answer, state and core receipt; `+
+ `never claim identical UI, K2 commands, private tools or OAuth. **Status:** \`${p.m1_parity}\` locally.\n\n`+
+ `**Global K4 = K4.E AND K4.M AND K4.P:** \`${p.global_k4}\`. `+
+ `**Native oracles:** \`${p.source_oracle}\` · \`${p.native_oracle}\` · \`${p.negative_oracle}\`. `+
+ `**First next local slice:** \`${p.first_next_slice}\`; parallel external MCP step \`${p.next_mcp_slice}\`. `+
+ `Global first blocker \`${p.first_global_blocker}\`; release owner \`${p.release_authority}\`.\n`;
+}
+
 export function renderCanonicalRoadmap(c){
  const f=x=>x.replace(/\|/g,"\\|").replace(/\n/g," ");
  const rows=c.stages.map(x=>"| **"+x.id+" · "+f(x.title)+"** | "+x.status+" | "+f(x.actor)+" | "+f(x.positive)+" |").join("\n");
@@ -234,14 +290,15 @@ export function renderCanonicalRoadmap(c){
  const withK3=withLocal.replace('\n## Fonti archiviate (non roadmap attive)\n',renderK3PreflightOverlay(c.k3_preflight)+'\n## Fonti archiviate (non roadmap attive)\n');
  const withK3H=withK3.replace('\n## Fonti archiviate (non roadmap attive)\n',renderK3HardeningOverlay(c.k3_hardening)+'\n## Fonti archiviate (non roadmap attive)\n');
  const withK3R=withK3H.replace('\n## Fonti archiviate (non roadmap attive)\n',renderK3ReleaseCandidateOverlay(c.k3_release_candidate)+'\n## Fonti archiviate (non roadmap attive)\n');
- const prior=c.audit4 ? withK3R.replace('\n## Fonti archiviate (non roadmap attive)\n',audit4Section(c.audit4)+'\n## Fonti archiviate (non roadmap attive)\n') : withK3R;
+ const withK4=withK3R.replace('\n## Fonti archiviate (non roadmap attive)\n',renderK4DualSurfaceOverlay(c.k4_dual_surface)+'\n## Fonti archiviate (non roadmap attive)\n');
+ const prior=c.audit4 ? withK4.replace('\n## Fonti archiviate (non roadmap attive)\n',audit4Section(c.audit4)+'\n## Fonti archiviate (non roadmap attive)\n') : withK3R;
  const body=c.refactor_hypothesis?prior+renderCognitiveRefactor(c.refactor_hypothesis):prior;
  const priorText=c.refactor_hypothesis?.continuation?body+renderContinuationPolicy(c.refactor_hypothesis.continuation):body;
  return c.refactor_hypothesis?.local_work_policy?priorText+renderLocalWorkPolicy(c.refactor_hypothesis.local_work_policy):priorText;
 }
 
 export function verifyCanonicalRoadmap(c,{legacySources=null}={}){
- const errors=[...verifyLocalDeliveryOverlay(c),...verifyK3PreflightOverlay(c),...verifyK3HardeningOverlay(c),...verifyK3ReleaseCandidateOverlay(c)];
+ const errors=[...verifyLocalDeliveryOverlay(c),...verifyK3PreflightOverlay(c),...verifyK3HardeningOverlay(c),...verifyK3ReleaseCandidateOverlay(c),...verifyK4DualSurfaceOverlay(c)];
  const ids=['K0','K1','K2','K3','K4','K5'];
  if(c?.schema!=='ikant-edu-canonical-roadmap/1'||c?.authority!=='SINGLE_LIVE_EXECUTION_PLAN')errors.push('CANONICAL_AUTHORITY_MISSING');
  if(!Array.isArray(c?.stages)||c.stages.length!==6)return [...errors,'STAGE_COUNT_DRIFT'];
@@ -261,10 +318,10 @@ export function verifyCanonicalRoadmap(c,{legacySources=null}={}){
   for(const ref of s.covers??[]){if(covers.has(ref))errors.push('DUPLICATE_CROSSWALK:'+ref);covers.set(ref,s.id);}
   if(i>0 && s.status==='PASS_SCOPED')errors.push('UNATTESTED_PASS:'+s.id);
  });
- const expectedCoverage=['M0','S-LOCAL','M1_ENGINEERING','M2_LOCAL','D0','M3_SBOM','M3_BUILD_PROVENANCE','D1_DOC_SYNC','M2_OAUTH_REAL','M2_PRM','M2_REVOCATION','M3_RENDER_STAGING','M3_RUNTIME_IDENTITY','M3_ROLLBACK','M2_GLOBAL','M4_REAL_CLIENT','M4_TWO_TURNS_RETRY','D2_FIRST_PRODUCT_VALUE','D3_DEV_GOVERNANCE','E00_COLD_START','W4_UX','W5_SAME_LLM'];
+ const expectedCoverage=['M0','S-LOCAL','M1_ENGINEERING','M2_LOCAL','D0','M3_SBOM','M3_BUILD_PROVENANCE','D1_DOC_SYNC','M2_OAUTH_REAL','M2_PRM','M2_REVOCATION','M3_RENDER_STAGING','M3_RUNTIME_IDENTITY','M3_ROLLBACK','M2_GLOBAL','M4_REAL_CLIENT','M4_TWO_TURNS_RETRY','EDU_PROJECT_REAL_DELIVERY','D2_FIRST_PRODUCT_VALUE','D3_DEV_GOVERNANCE','E00_COLD_START','W4_UX','W5_SAME_LLM'];
  for(const ref of expectedCoverage)if(!covers.has(ref))errors.push('MISSING_CROSSWALK:'+ref);
  if(covers.size!==expectedCoverage.length)errors.push('EXTRA_OR_DUPLICATE_CROSSWALK');
- if(covers.get('M2_GLOBAL')!=='K4'||covers.get('M3_RENDER_STAGING')!=='K3')errors.push('M2_GLOBAL_BEFORE_STAGING');
+ if(covers.get('M2_GLOBAL')!=='K4'||covers.get('EDU_PROJECT_REAL_DELIVERY')!=='K4'||covers.get('M3_RENDER_STAGING')!=='K3')errors.push('M2_GLOBAL_BEFORE_STAGING');
  if(covers.get('W5_SAME_LLM')!=='K5'||!c.stages[5].scientific_note?.includes('do NOT technically require Render'))errors.push('W5_FALSE_RENDER_DEPENDENCY');
  if(c.stages[0].status!=='PASS_SCOPED'||c.stages[1].status!=='OPEN'||c.stages[2].status!=='BLOCKED_EXTERNAL'||c.stages[3].status!=='NOT_DEPLOYED'||c.stages[4].status!=='NOT_CONNECTED'||c.stages[5].status!=='BLOCKED_EXTERNAL')errors.push('PREMATURE_STATUS_PROMOTION');
  const first=c.stages.find(s=>s.status!=='PASS_SCOPED');
@@ -308,6 +365,6 @@ if(process.argv[1]===fileURLToPath(import.meta.url)){
   const errors=verifyCanonicalFiles(root);
   if(errors.length){console.error('ROADMAP_REFUTED '+errors.join(','));process.exitCode=1;}
   else {const c=read('contracts/canonical-roadmap.json'),a=read('contracts/audit4-reflection2-source.json');const local=replayLocalWork(c,a);
-   console.log(JSON.stringify({schema:'ikant-edu-roadmap-check/1',canonical:'contracts/canonical-roadmap.json',six_stages:6,first_open:'K1',local_next:c.k3_hardening?.status==='MERGED_PASS_SCOPED'?c.k3_hardening.next_local_slice:local.final.next_step.slice,status:'PASS_SCOPED_SOURCE_ONLY',external:'BLOCKED_EXTERNAL'}));}
+   console.log(JSON.stringify({schema:'ikant-edu-roadmap-check/1',canonical:'contracts/canonical-roadmap.json',six_stages:6,first_open:'K1',local_next:c.k4_dual_surface?.first_next_slice??(c.k3_hardening?.status==='MERGED_PASS_SCOPED'?c.k3_hardening.next_local_slice:local.final.next_step.slice),status:'PASS_SCOPED_SOURCE_ONLY',external:'BLOCKED_EXTERNAL'}));}
  }catch(e){console.error('ROADMAP_REFUTED '+String(e?.message??e));process.exitCode=1;}
 }
