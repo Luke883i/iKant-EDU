@@ -207,6 +207,20 @@ export function validateState(value, principal, session) {
   if (!value || typeof value !== 'object' || Array.isArray(value)) throw new TypeError('invalid state');
   if (value.schema !== 'ikant-edu-state/1' || value.scope !== scopeKey(principal,session)) throw new TypeError('state scope mismatch');
   if (!Number.isSafeInteger(value.seq) || value.seq<0 || !Number.isSafeInteger(value.turns) || value.turns<0 || !Array.isArray(value.recent) || value.recent.length>MAX_MESSAGES || !Array.isArray(value.episodes) || value.episodes.length>MAX_EPISODES || !Array.isArray(value.tasks) || value.tasks.length>64) throw new TypeError('state bounds invalid');
+  // K2 operations never impersonate EDU turns. Their separate bounded ledger
+  // survives process restarts when persistence is explicitly authorized.
+  if (value.k2CommandKeys !== undefined) {
+    if(!Array.isArray(value.k2CommandKeys)||value.k2CommandKeys.length>256)
+      throw new TypeError('K2 command replay ledger invalid');
+    const ids=new Set();
+    for(const r of value.k2CommandKeys){
+      ensureId(r.id,'K2 request key');
+      if(ids.has(r.id)||typeof r.fingerprint!=='string'||!/^[a-f0-9]{64}$/.test(r.fingerprint)||
+        !Number.isSafeInteger(r.seq)||r.seq<1||r.seq>value.seq)
+        throw new TypeError('K2 command replay entry invalid');
+      ids.add(r.id);
+    }
+  }
   if (value.requestKeys !== undefined) {
     if (!Array.isArray(value.requestKeys) || value.requestKeys.length > MAX_REQUEST_KEYS) throw new TypeError('request key bounds');
     const seen = new Set();

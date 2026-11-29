@@ -19,6 +19,10 @@ MAX_ENTRIES = 64
 VERIFIER_PATH = "scripts/verify-session-handoff.py"
 BRAND_PATH = "assets/branding/ikant-oneshell.png"
 BRAND_TITLE = "iKant OneShell"
+SETUP_FILES = {
+    "project/PROMPT.md", "project/ONESHELL_PRESENTATION.md",
+    "project/COGNITIVE_BACKLOG_PRESENTATION.md", "project/INSTALL_SESSION_CHAT.md",
+}
 
 
 def permitted_runtime_file(name):
@@ -64,7 +68,7 @@ def verify_and_extract(archive_path, expected_head, expected_archive_sha256, des
                 if (
                     not valid_name(item.filename)
                     or item.filename in entries
-                    or (item.filename not in ("source-lock.json", VERIFIER_PATH, BRAND_PATH) and not permitted_runtime_file(item.filename))
+                    or (item.filename not in ("source-lock.json", VERIFIER_PATH, BRAND_PATH) and item.filename not in SETUP_FILES and not permitted_runtime_file(item.filename))
                     or item.is_dir()
                     or item.flag_bits & 1
                     or item.file_size > MAX_FILE
@@ -98,6 +102,17 @@ def verify_and_extract(archive_path, expected_head, expected_archive_sha256, des
     ):
         fail("LOCK_METADATA")
     paths = [x.get("path") for x in blobs if isinstance(x, dict)]
+    setup = lock.get("handoff_setup")
+    if (not isinstance(setup, list) or len(setup) != len(SETUP_FILES)
+            or {x.get("path") for x in setup if isinstance(x, dict)} != SETUP_FILES):
+        fail("SETUP_MANIFEST_MISMATCH")
+    for item in setup:
+        path = item["path"]
+        contents = entries.get(path)
+        if contents is None or git_sha(contents) != item.get("sha") or (
+            hashlib.sha256(contents).hexdigest() != item.get("sha256")
+        ):
+            fail("SETUP_SOURCE_MISMATCH")
     verifier = lock.get("handoff_verifier")
     brand = lock.get("handoff_brand")
     image = entries.get(BRAND_PATH, b"")
@@ -117,10 +132,10 @@ def verify_and_extract(archive_path, expected_head, expected_archive_sha256, des
             or hashlib.sha256(image).hexdigest() != brand.get("sha256")):
         fail("BRAND_ASSET_MISMATCH")
     if (len(paths) != len(blobs) or len(set(paths)) != len(blobs)
-            or len(entries) != len(blobs) + 3
+            or len(entries) != len(blobs) + len(SETUP_FILES) + 3
             or not isinstance(verifier, dict)
             or verifier.get("path") != VERIFIER_PATH
-            or set(entries) != set(paths + ["source-lock.json", VERIFIER_PATH, BRAND_PATH])
+            or set(entries) != set(paths + list(SETUP_FILES) + ["source-lock.json", VERIFIER_PATH, BRAND_PATH])
             or git_sha(entries[VERIFIER_PATH]) != verifier.get("sha")
             or hashlib.sha256(entries[VERIFIER_PATH]).hexdigest() != verifier.get("sha256")):
         fail("FILE_SET_OR_VERIFIER_DRIFT")

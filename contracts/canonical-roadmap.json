@@ -799,5 +799,57 @@
       "rounds": [],
       "rollback": "Revert only the roadmap-policy PR; no runtime state, OAuth credentials, provider grants or deployment."
     }
+  },
+  "local_delivery": {
+    "schema": "ikant-local-k2-delivery/1",
+    "authority": "SUBORDINATE_PROGRESS_IN_CANONICAL_ROADMAP_NOT_GLOBAL_ACCEPTANCE",
+    "parent_main_head": "2f51de3b1915d6e1e6d3f42204162a91bd9cffa7",
+    "source_kind": "MERGED_GITHUB_PARENT_AND_SUBJECT_TO_NEW_BRANCH_VERIFICATION",
+    "completed_locally": [
+      {
+        "id": "K2.1",
+        "owner": "src/core.mjs",
+        "oracle": "test/k2-lineage.test.mjs",
+        "status": "PARENT_PASS_SCOPED"
+      },
+      {
+        "id": "K2.2",
+        "owner": "src/core.mjs",
+        "oracle": "test/k2-precommit.test.mjs",
+        "status": "PARENT_PASS_SCOPED"
+      },
+      {
+        "id": "K2.3",
+        "owner": "src/core.mjs",
+        "oracle": "test/k2-cognitive-delta.test.mjs",
+        "status": "PARENT_PASS_SCOPED"
+      },
+      {
+        "id": "K2.4",
+        "owner": "src/core.mjs",
+        "oracle": "test/k2-cognitive-consumer.test.mjs",
+        "status": "PARENT_PASS_SCOPED"
+      }
+    ],
+    "current_candidate": {
+      "id": "K2.HANDOFF",
+      "status": "CANDIDATE_NOT_POSTMERGE_ATTESTED",
+      "source_oracle": "test/k2-session-handoff.test.mjs",
+      "zip_oracle": "test/session-handoff.test.mjs",
+      "contract": "contracts/k2-handoff-closure-dod.json"
+    },
+    "next_local_order": [
+      "K3",
+      "K4",
+      "K5"
+    ],
+    "external_gates": {
+      "native_chatgpt_dispatch": "BLOCKED_EXTERNAL",
+      "actual_github_artifact": "NOT_ATTESTED",
+      "third_party_acceptance": "BLOCKED_EXTERNAL"
+    },
+    "global_k2_identity": "BLOCKED_EXTERNAL",
+    "no_second_roadmap": true,
+    "global_and_not_averaged": true
   }
 }

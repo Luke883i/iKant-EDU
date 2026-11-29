@@ -12,7 +12,7 @@ import {fileURLToPath} from 'node:url';
 import {isAbsolute} from 'node:path';
 import {isLocalSourceReceipt} from './session-bootstrap.mjs';
 import {StateVault} from './store.mjs';
-import {cognitiveTurn,verifyLocalTurnReceipt,commonTextFingerprint} from './core.mjs';
+import {cognitiveTurn,verifyLocalTurnReceipt,commonTextFingerprint,addEvidence,retractSourceFamily,sourceFamilySummary,precommitClaimForecast,reconcileClaimOutcome,deriveCognitiveDelta,applyCognitiveDelta,revertCognitiveDelta} from './core.mjs';
 import {openAIProviderFromEnvironment,buildResponseRequest} from './openai-responses.mjs';
 import {renderOneShell} from './oneshell.mjs';
 import {projectOneShellVisual,renderOneShellReaderHtml} from './oneshell-visual.mjs';
@@ -30,6 +30,63 @@ function argumentsFor(input){
  if(typeof persist!=='boolean')throw new TypeError('LOCAL_PERSIST_INVALID');
  return {text,requestId,session,persist};
 }
+/** Explicit Host->Node local K2 operations. This is not natural-language parsing or
+ * ChatGPT dispatch. An independently authorized Host must translate an actual
+ * user instruction into this bounded request; the ack is a local declaration,
+ * NOT an authentication/consent receipt. No operation can fill OneShell A.
+ */
+const K2_ACTIONS=new Set(['ADD_EVIDENCE','REVOKE_FAMILY','FAMILY_SUMMARY',
+ 'PRECOMMIT','RECONCILE','APPLY_DELTA','REVERT_DELTA']);
+const K2_ACK='CALLER_REQUESTED_LOCAL_HYPOTHESIS_ONLY';
+function k2Arguments(input){
+ if(!input||typeof input!=='object'||Array.isArray(input)||
+  Object.keys(input).some(k=>!['event','action','data','requestId','session','persist','ack'].includes(k))||
+  input.event!=='k2_command'||!K2_ACTIONS.has(input.action)||
+  !input.data||typeof input.data!=='object'||Array.isArray(input.data)||
+  JSON.stringify(input.data).length>8192||
+  typeof input.requestId!=='string'||!SESSION.test(input.requestId)||
+  typeof (input.session??'default')!=='string'||!SESSION.test(input.session??'default')||
+  typeof (input.persist??false)!=='boolean')throw new TypeError('K2_COMMAND_INVALID');
+ if(input.action!=='FAMILY_SUMMARY'&&input.ack!==K2_ACK)
+  throw new TypeError('K2_COMMAND_ACK_REQUIRED');
+ return {...input,session:input.session??'default',persist:input.persist??false};
+}
+const K2_FIELDS=Object.freeze({
+ ADD_EVIDENCE:['claimId','statement','sourceId','sourceType','relation','observedAt','sourceFingerprint','sourceBody','expiresAt'],
+ REVOKE_FAMILY:['sourceFingerprint'],FAMILY_SUMMARY:['now','maxAgeDays'],
+ PRECOMMIT:['forecastId','claimId','committedAt','resolveAfter'],
+ RECONCILE:['forecastId','claimId','observed','observedAt','receivedAt','sourceId','sourceBody','sourceFingerprint','sourceType'],
+ APPLY_DELTA:['forecastId'],REVERT_DELTA:['deltaId']
+});
+function k2Transition(state,a,principal){
+ if(Object.keys(a.data).some(k=>!K2_FIELDS[a.action].includes(k)))
+  throw new TypeError('K2_COMMAND_INVALID');
+ const session=a.session,d=a.data;
+ if(a.action==='ADD_EVIDENCE')return addEvidence(state,d,principal,session);
+ if(a.action==='REVOKE_FAMILY')return retractSourceFamily(state,d,principal,session);
+ if(a.action==='PRECOMMIT')return precommitClaimForecast(state,d,principal,session);
+ if(a.action==='RECONCILE')return reconcileClaimOutcome(state,d,principal,session);
+ if(a.action==='APPLY_DELTA'){
+  const delta=deriveCognitiveDelta(state,{forecastId:d.forecastId},principal,session);
+  return applyCognitiveDelta(state,{delta},principal,session);
+ }
+ if(a.action==='REVERT_DELTA')return revertCognitiveDelta(state,d,principal,session);
+ throw new TypeError('K2_COMMAND_INVALID');
+}
+function k2Projection(action,outcome){
+ if(action==='ADD_EVIDENCE')return {claim_id:outcome.claim.id,claim_status:outcome.claim.status};
+ if(action==='REVOKE_FAMILY')return {status:outcome.status,removed_sources:outcome.removedSources??0,
+   affected_claims:outcome.affectedClaims??[]};
+ if(action==='PRECOMMIT')return {status:outcome.status,forecast_id:outcome.forecast.id,
+  predicted:outcome.forecast.predicted,forecast_sha256:outcome.forecast.commitSha256};
+ if(action==='RECONCILE')return {status:outcome.status,forecast_id:outcome.forecast.id,
+  outcome_sha256:outcome.outcome.receiptSha256};
+ if(action==='APPLY_DELTA')return {status:outcome.status,delta_id:outcome.delta.id,
+  delta_sha256:outcome.delta.deltaSha256};
+ if(action==='REVERT_DELTA')return {status:outcome.status,delta_id:outcome.delta?.id??null};
+ return {status:'NOT_ATTESTED'};
+}
+
 export function sessionChatOneShell({result,state,text,principal,session,persistence,sourceReceipt=null,compactHostFrame=false}={}){
  if(!state||!result||!verifyLocalTurnReceipt({result,state,text,principal,session}))
     throw new TypeError('SESSION_CHAT_OWNER_RECEIPT_INVALID');
@@ -63,6 +120,46 @@ export function createSessionChatRuntime({vault=new StateVault(),principal='sess
  if(typeof readerHtml!=='boolean')throw new TypeError('LOCAL_READER_OPT_IN_INVALID');
  const fingerprint=a=>commonTextFingerprint(a);
  const observedSource=sourceReceipt&&isLocalSourceReceipt(sourceReceipt)?sourceReceipt:null;
+ async function command(input){
+  const a=k2Arguments(input);
+  if(a.persist&&(!allowDurable||!vault.db))throw new TypeError('LOCAL_PERSIST_REQUIRES_OPERATOR_AND_USER');
+  if(!a.persist&&vault.db&&vault.audit(principal,a.session).events>0)
+   throw new TypeError('LOCAL_DURABLE_SESSION_REQUIRES_EXPLICIT_OPT_IN');
+  if(a.action==='FAMILY_SUMMARY'){
+   if(Object.keys(a.data).some(k=>!K2_FIELDS.FAMILY_SUMMARY.includes(k)))
+    throw new TypeError('K2_COMMAND_INVALID');
+   const summary=sourceFamilySummary(vault.load(principal,a.session),a.data);
+   return Object.freeze({schema:'ikant-edu-k2-command/1',status:'PASS_SCOPED',
+    action:a.action,projection:summary,new_turn:false,answer:null,oneshell:null,
+    origin:'SESSION_CHAT_LOCAL_NODE',native_chat_delivery:'NOT_ATTESTED',
+    external_truth:'NOT_ATTESTED',mcp_invoked:false,
+    source_git_head:observedSource?.expected_head??'NOT_ATTESTED'});
+  }
+  const fingerprintValue=sha(JSON.stringify([a.action,a.data,a.session,a.persist]));
+  const result=await vault.transact(principal,a.session,state=>{
+   const prior=(state.k2CommandKeys??[]).find(x=>x.id===a.requestId);
+   if(prior){
+    if(prior.fingerprint!==fingerprintValue)
+     throw new TypeError('K2_REQUEST_ID_REUSED_WITH_DIFFERENT_INPUT');
+    return {state,noWrite:true,status:'ALREADY_APPLIED',projection:null};
+   }
+   if((state.k2CommandKeys??[]).length>=256)throw new Error('K2_COMMAND_LEDGER_CAPACITY');
+   const outcome=k2Transition(state,a,principal);
+   if(outcome.noWrite===true)return {...outcome,projection:k2Projection(a.action,outcome),noWrite:true};
+   const next=outcome.state;
+   next.k2CommandKeys??=[];
+   next.k2CommandKeys.push({id:a.requestId,fingerprint:fingerprintValue,seq:next.seq});
+   return {...outcome,projection:k2Projection(a.action,outcome)};
+  },{durable:a.persist,eventType:'K2_COGNITIVE'});
+  return Object.freeze({schema:'ikant-edu-k2-command/1',
+   status:result.noWrite?'ALREADY_APPLIED':'PASS_SCOPED',
+   action:a.action,projection:result.projection,new_turn:false,answer:null,oneshell:null,
+   origin:'SESSION_CHAT_LOCAL_NODE',native_chat_delivery:'NOT_ATTESTED',
+   external_truth:'NOT_ATTESTED',consent_authority:'HOST_DECLARATION_NOT_INDEPENDENT_AUTH',
+   mcp_invoked:false,source_git_head:observedSource?.expected_head??'NOT_ATTESTED',
+   state_seq:result.state.seq,
+   projection_sha256:sha(JSON.stringify(result.projection))});
+ }
  async function turn(input){
   const a=argumentsFor(input);
   if(a.persist && (!allowDurable||!vault.db))throw new TypeError('LOCAL_PERSIST_REQUIRES_OPERATOR_AND_USER');
@@ -108,14 +205,15 @@ export function createSessionChatRuntime({vault=new StateVault(),principal='sess
   if(!allowDurable||!vault.db)throw new Error('LOCAL_EXPORT_OPERATOR_DISABLED');
   return vault.exportBacklog(principal,session,{approved});
  }
- return Object.freeze({turn,exportSession,vault,close(){vault.close();}});
+ return Object.freeze({turn,command,exportSession,vault,close(){vault.close();}});
 }
 const safeError=err=>{
  const code=String(err?.message??'');
  const allow=new Set(['LOCAL_REQUEST_INVALID','LOCAL_UNDECLARED_ARGUMENT','LOCAL_TEXT_INVALID',
   'LOCAL_REQUEST_ID_REQUIRED','LOCAL_SESSION_INVALID','LOCAL_REQUEST_ID_REUSED_WITH_DIFFERENT_INPUT',
   'LOCAL_PERSIST_INVALID','LOCAL_PERSIST_REQUIRES_OPERATOR_AND_USER','LOCAL_DURABLE_SESSION_REQUIRES_EXPLICIT_OPT_IN',
-  'SESSION_CHAT_OWNER_RECEIPT_INVALID','SESSION_CHAT_FRAME_READBACK_FAILED','HOST_PORT_OWNER_PROOF_INVALID']);
+  'SESSION_CHAT_OWNER_RECEIPT_INVALID','SESSION_CHAT_FRAME_READBACK_FAILED','HOST_PORT_OWNER_PROOF_INVALID',
+  'K2_COMMAND_INVALID','K2_COMMAND_ACK_REQUIRED','K2_REQUEST_ID_REUSED_WITH_DIFFERENT_INPUT']);
  return allow.has(code)?code:'LOCAL_SESSION_FAILURE';
 };
 function configuredLocalRuntime(sourceReceipt,{providerOverride=null,compactHostFrame=false,readerHtml=false}={}){
@@ -143,7 +241,7 @@ export async function runLocalSessionLines(input=process.stdin,output=process.st
    try{
     if(line.length>16384)throw new TypeError('LOCAL_REQUEST_INVALID');
     const request=JSON.parse(line);
-    output.write(JSON.stringify(await runner.turn(request))+'\n');
+    output.write(JSON.stringify(await (request?.event==='k2_command'?runner.command(request):runner.turn(request)))+'\n');
    }catch(e){
     output.write(JSON.stringify({schema:'ikant-edu-session-chat-turn/1',
       status:'REFUTED',origin:'SESSION_CHAT_LOCAL_NODE',new_turn:false,
@@ -220,7 +318,8 @@ export async function runHostIngressLines(input=process.stdin,output=process.std
     if(line.length>16384)throw new TypeError('LOCAL_REQUEST_INVALID');
     const request=JSON.parse(line);
     attempted=true;
-    raw=await runtime.turn(request);
+    raw=await (request?.event==='k2_command'?runtime.command(request):runtime.turn(request));
+    if(request?.event==='k2_command'){result=raw;output.write(JSON.stringify(result)+'\n');continue;}
     result=raw.status==='PASS_SCOPED'
        ?hostIngressAccepted(raw,request.text,sourceReceipt)
        :hostIngressBlank(raw.status==='ALREADY_APPLIED'?'ALREADY_APPLIED':'HOST_PORT_OWNER_PROOF_INVALID');
@@ -299,6 +398,11 @@ export async function runHostLanguageLines(input=process.stdin,output=process.st
        typeof e.answer!=='string'||!e.answer.trim()||e.answer.length>20000)
        throw new Error('HOST_BRIDGE_COMPLETION_MISMATCH');
      const slot=pending;pending=null;clearTimeout(slot.timer);slot.resolve(e.answer);
+     continue;
+    }
+    if(e.event==='k2_command'){
+     if(active)throw new Error('HOST_BRIDGE_BUSY');
+     emit(await runtime.command(e));
      continue;
     }
     if(e.event!=='turn')throw new Error('HOST_BRIDGE_EVENT_UNKNOWN');
