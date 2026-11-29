@@ -1,0 +1,370 @@
+{
+  "schema": "ikant-k4-dual-surface-dod/1",
+  "authority": "SUBORDINATE_TO_CANONICAL_K0_K5",
+  "target": "Luke883i/iKant-EDU",
+  "base_main": "d7630f615ab7a702cfb0b7bfb56b6098581ae8f3",
+  "base_tree": "094c44368816907fd970eeeabed253068ef4a6d7",
+  "abstract_dod": "A nontechnical person can use the actual EDU ChatGPT Project through one independently verified manual handoff, with every substantive message reaching an authorized local Node owner and a genuine six-region iKant answer, while an independently authorized ChatGPT MCP client can use its own remote service. Both distinct products share only the bounded core primitives proven by M1. Neither surface can impersonate the other, an absent runner cannot answer as iKant, and no source checks, mock keys, static UI or local SDK calls may be promoted into external platform acceptance.",
+  "global_engineering_dod": "K4_GLOBAL = K4.E AND K4.M AND K4.P with strict source, actual runtime and external witnesses. K4.E independently verifies Project prompt and Sources, one authentic ZIP handoff, exact runtime-dispatched user turns, causal K2 consumption and actual OneShell UI; it does not require Render. K4.M independently verifies restricted MCP, real OAuth and consent, actual authorized ChatGPT client, two-turn retry and separately preregistered 100-turn reliability, contingent on external K2/K3 staging. K4.P verifies only identical local M1 shared text-turn answer, state and receipt, explicitly excluding K2 command parity, UI, identity systems and all advanced tools. Preserve the single cognitiveTurn/StateVault owner; never substitute a passing local test, source digest or self-reported result for native user evidence.",
+  "acceptance": "STRICT_AND_NO_WEIGHTING",
+  "global_gates": [
+    {
+      "id": "K4.E",
+      "title": "Actual EDU Project delivery",
+      "intermediates": [
+        "I_E_INSTALL",
+        "I_E_EXEC",
+        "I_E_COG",
+        "I_E_UX"
+      ],
+      "requires": [
+        "AUTHENTIC_HANDOFF",
+        "AUTHORIZED_PROJECT",
+        "AUTHORIZED_NODE"
+      ],
+      "requires_k3": false,
+      "status": "BLOCKED_EXTERNAL"
+    },
+    {
+      "id": "K4.M",
+      "title": "Actual ChatGPT MCP client",
+      "intermediates": [
+        "I_M_CLIENT",
+        "I_M_RELIABILITY"
+      ],
+      "requires": [
+        "K2_OAUTH_REAL",
+        "K3_SIGNED_TLS_STAGING",
+        "AUTHORIZED_MCP_CLIENT"
+      ],
+      "requires_k3": true,
+      "status": "BLOCKED_EXTERNAL"
+    },
+    {
+      "id": "K4.P",
+      "title": "Common-core parity ceiling",
+      "intermediates": [
+        "I_P_PARITY"
+      ],
+      "requires": [
+        "M1_SHARED_TEXT_ONLY",
+        "INDEPENDENT_SCOPED_REVIEW"
+      ],
+      "requires_k3": false,
+      "status": "BLOCKED_EXTERNAL"
+    }
+  ],
+  "intermediates": [
+    {
+      "id": "I_E_INSTALL",
+      "gate": "K4.E",
+      "leaves": [
+        "E01",
+        "E02",
+        "E03"
+      ]
+    },
+    {
+      "id": "I_E_EXEC",
+      "gate": "K4.E",
+      "leaves": [
+        "E04",
+        "E05"
+      ]
+    },
+    {
+      "id": "I_E_COG",
+      "gate": "K4.E",
+      "leaves": [
+        "E06",
+        "E07"
+      ]
+    },
+    {
+      "id": "I_E_UX",
+      "gate": "K4.E",
+      "leaves": [
+        "E08",
+        "E09"
+      ]
+    },
+    {
+      "id": "I_M_CLIENT",
+      "gate": "K4.M",
+      "leaves": [
+        "M01",
+        "M02",
+        "M03"
+      ]
+    },
+    {
+      "id": "I_M_RELIABILITY",
+      "gate": "K4.M",
+      "leaves": [
+        "M04",
+        "M05"
+      ]
+    },
+    {
+      "id": "I_P_PARITY",
+      "gate": "K4.P",
+      "leaves": [
+        "P01",
+        "P02",
+        "P03"
+      ]
+    }
+  ],
+  "leaves": [
+    {
+      "id": "E01",
+      "layer": "SOURCE",
+      "gate": "I_E_INSTALL",
+      "owner": "project/PROMPT.md",
+      "positive": "One canonical prompt labels EDU Project and MCP as separate product surfaces; Host-only and Host-language are modes, not additional products.",
+      "negative": "Four route labels counted as four products, or prompt claims it installs Node.",
+      "oracle": "node scripts/k4-dual-surface-check.mjs",
+      "rollback": "Restore the canonical Project instructions; never auto-install.",
+      "status": "REQUIRES_TARGET_NATIVE_ORACLE"
+    },
+    {
+      "id": "E02",
+      "layer": "SOURCE",
+      "gate": "I_E_INSTALL",
+      "owner": "project/INSTALL_SESSION_CHAT.md",
+      "positive": "Exact-HEAD ZIP digest and source-lock must be independently checked before any uploaded code executes.",
+      "negative": "A self-consistent ZIP or stale link is accepted without GitHub digest and independent verifier.",
+      "oracle": "node --test test/session-handoff.test.mjs",
+      "rollback": "Discard unverified archive and halt bootstrap.",
+      "status": "REQUIRES_TARGET_NATIVE_ORACLE"
+    },
+    {
+      "id": "E03",
+      "layer": "EXTERNAL",
+      "gate": "I_E_INSTALL",
+      "owner": "external:chatgpt-project-owner",
+      "positive": "Human observes real Project instructions and Sources installed and one authentic manually uploaded ZIP verified on the installed HEAD.",
+      "negative": "Repository prompt/ZIP file or local CI is presented as an installed ChatGPT Project.",
+      "oracle": "independent live Project setup and artifact SHA-256 readback",
+      "rollback": "Uninstall Project materials and invalidate local archive as necessary.",
+      "status": "BLOCKED_EXTERNAL"
+    },
+    {
+      "id": "E04",
+      "layer": "TARGET_RUNTIME",
+      "gate": "I_E_EXEC",
+      "owner": "src/session-chat.mjs#runHostIngressLines",
+      "positive": "Authorized verified Node runs exact received text and scoped requestId; only accepted owner output may fill OneShell A.",
+      "negative": "Host text, forged receipt, duplicate ID or absent runner fills A.",
+      "oracle": "node --test test/session-host-ingress.test.mjs",
+      "rollback": "Stop local runner; retain uncertain state and same requestId on retry.",
+      "status": "REQUIRES_TARGET_NATIVE_ORACLE"
+    },
+    {
+      "id": "E05",
+      "layer": "EXTERNAL",
+      "gate": "I_E_EXEC",
+      "owner": "external:chatgpt-project-operator",
+      "positive": "Independent observer captures two real user-to-Host-to-Node-to-ChatGPT deliveries, preserving identical A and request IDs.",
+      "negative": "Test fixtures or a native hook claim without actual per-message dispatch substitutes for observation.",
+      "oracle": "independent actual ChatGPT Project two-turn Host and runner trace",
+      "rollback": "Fail closed with blank A; do not claim a native hook.",
+      "status": "BLOCKED_EXTERNAL"
+    },
+    {
+      "id": "E06",
+      "layer": "TARGET_RUNTIME",
+      "gate": "I_E_COG",
+      "owner": "src/core.mjs#cognitiveTurn",
+      "positive": "K2 lineage, forecast, delta and next-choice consumer run through the existing session-chat StateVault; reversal changes the next result.",
+      "negative": "A decorative delta or a revoked lineage still changes a later choice.",
+      "oracle": "node --test test/k2-session-handoff.test.mjs",
+      "rollback": "Revert local delta through existing writer without a second state owner.",
+      "status": "REQUIRES_TARGET_NATIVE_ORACLE"
+    },
+    {
+      "id": "E07",
+      "layer": "EXTERNAL",
+      "gate": "I_E_COG",
+      "owner": "external:edu-field-evaluator",
+      "positive": "Actual EDU Project user completes a bounded K2.1–K2.4 cycle and witnesses a causally different subsequent answer.",
+      "negative": "Local K2 command output is reported as field-level cognition without actual human-facing dispatch.",
+      "oracle": "independent ChatGPT Project K2 turn, command and following-turn trace",
+      "rollback": "Mark cognitive field demonstration not attested; stop assertion.",
+      "status": "BLOCKED_EXTERNAL"
+    },
+    {
+      "id": "E08",
+      "layer": "SOURCE",
+      "gate": "I_E_UX",
+      "owner": "project/ONESHELL_PRESENTATION.md",
+      "positive": "OneShell retains six regions with exact original A and distinct Host B; icon and telemetry have independent source receipts.",
+      "negative": "Host reformats A or invents UI, logo, telemetry or downloadable attachments.",
+      "oracle": "node --test test/session-a-owner.test.mjs",
+      "rollback": "Use approved plain-text fallback and preserve blank A when runtime absent.",
+      "status": "REQUIRES_TARGET_NATIVE_ORACLE"
+    },
+    {
+      "id": "E09",
+      "layer": "EXTERNAL",
+      "gate": "I_E_UX",
+      "owner": "external:edu-ux-reviewer",
+      "positive": "Actual ChatGPT Project renders accessible six-region OneShell with byte-identical A and observed evidence.",
+      "negative": "A local HTML preview or static renderer is represented as real ChatGPT UI delivery.",
+      "oracle": "independent desktop/mobile ChatGPT Project observation",
+      "rollback": "Revert presentation sources; do not alter the machine response.",
+      "status": "BLOCKED_EXTERNAL"
+    },
+    {
+      "id": "M01",
+      "layer": "SOURCE",
+      "gate": "I_M_CLIENT",
+      "owner": "src/m2-loopback.mjs#M2_TOOL",
+      "positive": "MCP only advertises the bounded ikant_turn tool; explicit K2 commands remain separate EDU session-chat lane.",
+      "negative": "K2 commands are silently added to MCP or private memory/export tools are exposed.",
+      "oracle": "node --test test/m2-loopback.test.mjs",
+      "rollback": "Restore strict one-tool allowlist and deny private tools.",
+      "status": "REQUIRES_TARGET_NATIVE_ORACLE"
+    },
+    {
+      "id": "M02",
+      "layer": "TARGET_RUNTIME",
+      "gate": "I_M_CLIENT",
+      "owner": "checks/m2-sdk-client.test.mjs",
+      "positive": "Official SDK client verifies protocol, header contract, signed fixture identity and a genuine local ikant_turn.",
+      "negative": "A local SDK test is represented as native ChatGPT installation or real OAuth identity.",
+      "oracle": "node --test checks/m2-sdk-client.test.mjs",
+      "rollback": "Disable local service and retain M2_GLOBAL blocked.",
+      "status": "REQUIRES_TARGET_NATIVE_ORACLE"
+    },
+    {
+      "id": "M03",
+      "layer": "EXTERNAL",
+      "gate": "I_M_CLIENT",
+      "owner": "external:workspace-identity-and-client-owner",
+      "positive": "Authorized real ChatGPT MCP client uses real OAuth and an approved service, discovering one tool and receiving its real receipt.",
+      "negative": "Client not installed, issuer fabricated or an anonymous server is treated as MCP connected.",
+      "oracle": "independent ChatGPT MCP workspace plus issuer and service logs",
+      "rollback": "Disconnect client and revoke its credentials.",
+      "status": "BLOCKED_EXTERNAL"
+    },
+    {
+      "id": "M04",
+      "layer": "EXTERNAL",
+      "gate": "I_M_RELIABILITY",
+      "owner": "external:mcp-client-reviewer",
+      "positive": "Two actual MCP ChatGPT turns and same-ID retry show one write, with server/client receipt matching.",
+      "negative": "Two SDK fixture turns or duplicate state writes are treated as completed live client testing.",
+      "oracle": "independent live ChatGPT MCP two-turn and retry witness",
+      "rollback": "Disconnect client, retain previous source and revoke keys.",
+      "status": "BLOCKED_EXTERNAL"
+    },
+    {
+      "id": "M05",
+      "layer": "EXTERNAL",
+      "gate": "I_M_RELIABILITY",
+      "owner": "external:reliability-owner",
+      "positive": "Distinct preregistered 100-turn client campaign demonstrates latency, identity, retry and declared restart recovery semantics.",
+      "negative": "Ephemeral restart clears replay cache but is reported as durable idempotency or no duplicates across restart.",
+      "oracle": "independent 100-turn consecutive real-client report and restart oracle",
+      "rollback": "Stop service and revoke client access on unsafe replay.",
+      "status": "BLOCKED_EXTERNAL"
+    },
+    {
+      "id": "P01",
+      "layer": "SOURCE",
+      "gate": "I_P_PARITY",
+      "owner": "contracts/m1-turn-parity.json",
+      "positive": "M1 parity covers identical text-only inputs, scoped state and local receipts, explicitly excluding UI, K2 commands, OAuth and advanced MCP tools.",
+      "negative": "Parity is claimed for all cognitive operations or full product feature equivalence.",
+      "oracle": "node scripts/k4-dual-surface-check.mjs",
+      "rollback": "Withdraw broad equivalence claims; keep shared owner.",
+      "status": "REQUIRES_TARGET_NATIVE_ORACLE"
+    },
+    {
+      "id": "P02",
+      "layer": "TARGET_RUNTIME",
+      "gate": "I_P_PARITY",
+      "owner": "src/store.mjs#StateVault",
+      "positive": "Both adapter routes yield identical accepted answer and scoped core receipt on the M1 shared mode with no duplicate write.",
+      "negative": "A route-specific shared-text drift or concurrent writer bypass is accepted as parity.",
+      "oracle": "node --test test/m1-parity.test.mjs",
+      "rollback": "Revert adapter-only drift and preserve single StateVault writer.",
+      "status": "REQUIRES_TARGET_NATIVE_ORACLE"
+    },
+    {
+      "id": "P03",
+      "layer": "EXTERNAL",
+      "gate": "I_P_PARITY",
+      "owner": "external:independent-surface-reviewer",
+      "positive": "Independent review acknowledges bounded M1 equivalence without requiring identical UX, K2 exposure or authorization systems.",
+      "negative": "Surface-specific behavior is silently promoted to full cross-surface equivalence.",
+      "oracle": "independent comparison of signed field receipts and scoped M1 local evidence",
+      "rollback": "Withdraw cross-surface claim without modifying core identity.",
+      "status": "BLOCKED_EXTERNAL"
+    }
+  ],
+  "finding_coverage": {
+    "F01": [
+      "K4.E",
+      "K4.M",
+      "K4.P"
+    ],
+    "F02": [
+      "E03",
+      "E05",
+      "E09"
+    ],
+    "F03": [
+      "K4.E",
+      "K4.M"
+    ],
+    "F04": [
+      "P01",
+      "P02",
+      "P03"
+    ],
+    "F05": [
+      "E03",
+      "E05"
+    ],
+    "F06": [
+      "E06",
+      "M01",
+      "P01"
+    ],
+    "F07": [
+      "E01"
+    ],
+    "F08": [
+      "M05"
+    ],
+    "F09": [
+      "E02",
+      "K4.E"
+    ]
+  },
+  "source_owners": [
+    "contracts/canonical-roadmap.json",
+    "project/PROMPT.md",
+    "project/INSTALL_SESSION_CHAT.md",
+    "contracts/m1-turn-parity.json",
+    "src/session-chat.mjs",
+    "src/m2-loopback.mjs"
+  ],
+  "explicit_nonclaims": [
+    "PROMPT_INSTALLS_RUNNER",
+    "MCP_IS_EDU",
+    "EDU_IS_MCP",
+    "K2_COMMANDS_EXPOSED_BY_M2",
+    "M1_FULL_FEATURE_PARITY",
+    "NATIVE_UI_ATTESTED",
+    "OAUTH_REAL_FROM_FIXTURE",
+    "DURABLE_REPLAY_AFTER_EPHEMERAL_RESTART"
+  ],
+  "next_safe_slice": "K4.EDU_PROJECT_FIELD_ACCEPTANCE",
+  "rollback": "Revert contract-only commits; no new core, writer, provider, OAuth, workspace installation or service is changed.",
+  "global_result": "NOT_CONNECTED",
+  "external": "BLOCKED_EXTERNAL",
+  "human_release": "NOT_GRANTED"
+}
