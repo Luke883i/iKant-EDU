@@ -52,3 +52,23 @@ test('Workflow language catches compound historical codes and proposes non-phase
  const actual=workflowLanguageReport();
  assert.ok(actual.workflows.every(w=>w.steps.every(s=>s.proposed_display&&s.decision==='PROPOSED_UNAPPLIED')));
 });
+
+test('Workflow language distinguishes development-stage codes from SDK and SLSA protocol versions',()=>{
+ const sample=[
+  'name: Stable standards','on: [push]','jobs:','  verify:','    steps:',
+  '      - name: Generate trusted Sigstore-backed SLSA v1 provenance',
+  '      - name: M2 official SDK v2 client interoperability',
+  '      - name: K3 exact K1 artifact startup',
+  '      - name: Upload reproducible V5 reports',
+  '      - name: H4.2 self-contained Stage0 and helper negatives'].join('\n');
+ const r=parseWorkflow('.github/workflows/synthetic.yml',sample);
+ assert.deepEqual(r.steps[0].phase_tokens,[]);
+ assert.deepEqual(r.steps[1].phase_tokens,['m2']);
+ assert.deepEqual(r.steps[2].phase_tokens,['k1','k3']);
+ assert.deepEqual(r.steps[3].phase_tokens,['v5']);
+ assert.deepEqual(r.steps[4].phase_tokens,['h4.2','stage0']);
+ assert.ok(r.steps[1].proposed_display.includes('SDK v2'));
+ assert.ok(r.steps[0].proposed_display.includes('SLSA v1'));
+ assert.doesNotMatch(r.steps[2].proposed_display,/\bK1\b|\bK3\b/);
+ assert.doesNotMatch(r.steps[4].proposed_display,/\bStage0\b|\bH4\.2\b/);
+});

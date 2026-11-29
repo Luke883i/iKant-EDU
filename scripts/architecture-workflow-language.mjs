@@ -9,7 +9,15 @@ const ROOT=resolve(dirname(fileURLToPath(import.meta.url)),'..');
 export const REGISTRY='contracts/architecture-workflow-language.json';
 const PHASE=/(?:^|[\s._/-])(?:pr\d+|k\d+(?:\.\d+)?[a-z]?|p\d+|m\d+[a-z]?|v\d+[a-z]?|w\d+|r\d+|h\d+(?:\.\d+)?[a-z]?|s\d+|stage\d+|audit\d+|prepr|postmerge)(?=[\s._/-]|$)/ig;
 const unique=a=>[...new Set(a)].sort();
-const phases=s=>unique([...String(s).matchAll(PHASE)].map(x=>x[0].replace(/^[\s._/-]/,'').toLowerCase()));
+const phases=s=>{
+ const original=String(s);
+ return unique([...original.matchAll(PHASE)].filter(m=>{
+  const token=m[0].replace(/^[\s._/-]/,'');
+  const prefix=original.slice(Math.max(0,m.index-18),m.index);
+  // Keep standard/SDK/API protocol versions; they are semantic compatibility contracts.
+  return !(/^v\d+(?:\.\d+)?$/.test(token)&&/(?:SDK|SLSA|HTTP|API|OAuth)\s*$/i.test(prefix));
+ }).map(x=>x[0].replace(/^[\s._/-]/,'').toLowerCase()));
+};
 const plain=s=>String(s).replace(/^['"]|['"]$/g,'');
 
 /** Proposal only. Preserve the original test title as the executable acceptance oracle. */
@@ -18,6 +26,9 @@ export function proposeHumanStepLabel(label){
  const withoutPhase=original.replace(/^(?:(?:PR\d+|K\d+(?:\.\d+)?[A-Za-z]?|P\d+|M\d+[A-Za-z]?|V\d+[A-Za-z]?|W\d+|R\d+|H\d+(?:\.\d+)?[A-Za-z]?|S\d+|Stage\d+|AUDIT\d+)[\s:._-]+)/i,'');
  const human=withoutPhase
   .replace(/\bpost-PR\d+\b/gi,'after integration')
+  .replace(/\bV5\b/g,'scientific evaluation')
+  .replace(/\bK1\b/g,'source integrity')
+  .replace(/\bStage0\b/gi,'initial setup')
   .replace(/\bAND[- ]DoD\b/gi,'acceptance requirements')
   .replace(/\bphysical (?:source )?falsifiers\b/gi,'source mutation checks')
   .replace(/\bphysical mutants\b/gi,'mutation checks')
