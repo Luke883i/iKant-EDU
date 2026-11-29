@@ -78,3 +78,31 @@ AND K4.M AND K4.P`, and global first unresolved K1 requirements remain open.
 Rollback by stopping the local runner, removing Project instructions and Sources
 and withdrawing claims; no MCP disconnection is a substitute for EDU rollback.
 No public deployment, merge, OAuth identity or human signoff is granted here.
+
+## K4.E · P1/P2 field readiness (subordinate, not new K0-K5 plan)
+
+The five [bounded priorities](../contracts/session-chat-five-priorities-dod.json) are
+K2 explicit commands, private post-turn diary, original A/OneShell/logo, exact-HEAD
+ZIP availability and opt-in SQLite restart recovery. Source/native CI can show
+local expected behavior and counterexamples; **every** real ChatGPT attachment,
+reader UX, actual user consent and end-to-end recovery remains
+`BLOCKED_EXTERNAL` until independently witnessed.
+
+Positive field oracle: after the three pre-existing P0 prerequisites have
+**separately** been witnessed, a human requests a K2 cycle and later rollback;
+receives one original Node-owned OneShell A; grants the diary once for that
+session; actually opens the attached digest-matching private report; sees a
+verified logo or an explicit text fallback on desktop/mobile; retrieves a
+nonexpired exact-HEAD ZIP; and, only if opting into durable SQLite, shows
+turn 1 then 2 across different Node PIDs with a duplicate ID denied.
+
+Counterexamples: quote-only K2 text becomes a write, missing diary grant still
+creates a file, report file SHA changes but link is claimed, Host edits A,
+invented browser screenshot/asset, stale artifact from a previous HEAD,
+ephemeral process restart reported as memory, `persist:true` without a
+real operator grant. Each invalidates the relevant local or field leaf.
+No independent authentication, UI, consent, browser or data retention proof can
+be produced by repository tests. Rollback: revert the additive field slice,
+remove the optional schedule, return to ephemeral operation and the original
+markdown/owner UI; preserve durable user data unless its owner separately
+authorizes deletion.
