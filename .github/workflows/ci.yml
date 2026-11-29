@@ -213,6 +213,10 @@ jobs:
         run: bash scripts/sovereignty-posix-isolation.sh
       - name: Sovereignty kernel permission physical falsifiers
         run: node scripts/sovereignty-posix-mutants.mjs
+      - name: K4.E five SESSION_CHAT P1/P2 backward-AND source gate
+        run: node scripts/session-chat-five-check.mjs
+      - name: K4.E physical source counterexamples for five-priority closure
+        run: node scripts/session-chat-five-mutants.mjs
   native-failure-witness:
     needs: test
     if: ${{ always() && needs.test.outputs.first_failure != '' }}
