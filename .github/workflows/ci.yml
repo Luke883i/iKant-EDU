@@ -157,6 +157,12 @@ jobs:
         run: node --test test/k3-release-candidate.test.mjs
       - name: K3 release candidate physical source falsifiers
         run: node scripts/k3-release-mutants.mjs
+      - name: K4 EDU and MCP dual-surface source AND-DoD
+        run: node scripts/k4-dual-surface-check.mjs
+      - name: K4 dual-surface native source and counterexample checks
+        run: node --test test/k4-dual-surface.test.mjs
+      - name: K4 dual-surface physical Git lesion falsification
+        run: node scripts/k4-dual-surface-mutants.mjs
       - name: R29 one canonical roadmap contract and rendered docs
         run: node scripts/canonical-roadmap-check.mjs --check
       - name: CORA post-slice global AND continuation (no self-attested PASS)

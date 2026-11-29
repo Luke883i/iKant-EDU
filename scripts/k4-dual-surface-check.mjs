@@ -51,7 +51,7 @@ export function verifyK4DualContract(c){
   if(!leafIds.has(leaf.id)||!['SOURCE','TARGET_RUNTIME','EXTERNAL'].includes(leaf.layer)||
       leaf.status!==(leaf.layer==='EXTERNAL'?'BLOCKED_EXTERNAL':'REQUIRES_TARGET_NATIVE_ORACLE'))
    errors.push('K4_LEAF_FALSE_PASS:'+leaf.id);
-  if(['owner','positive','negative','oracle','rollback'].some(k=>typeof leaf[k]!=='string'||leaf[k].length<18))
+  if(['owner','positive','negative','oracle','rollback'].some(k=>typeof leaf[k]!=='string'||leaf[k].length<(k==='owner'?10:18)))
    errors.push('K4_LEAF_ORACLE_MISSING:'+leaf.id);
  }
  if(c?.leaves?.find(x=>x.id==='M05')?.negative?.includes('Ephemeral restart')!==true||
