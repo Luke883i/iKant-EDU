@@ -223,10 +223,10 @@ function render(idx){
  addRow(cfg('riscontri'),'Due impronte registrate',diff(t,p,['feedback_binding_sha256','response_observation_sha256']),'Quaderno delle revisioni','La correzione, se presente, resta attribuita.');
  addRow(cfg('stato'),'Impronta finale registrata',diff(t,p,['state_sha256']),'Taccuino','Traccia una sessione, non una biografia permanente.');
  addRow(cfg('voce'),t.provider_invoked?'Generatore invocato':'Invocazione non attestata','SHA-256 confrontabile','Persona (Jung)','La voce pubblica non dimostra soggettività.');
- $('conclusion').textContent=idx===1?'Fra i due turni cambiano integrazione, riesame e stato. Le altre quattro impronte restano identiche. Questo non misura un miglioramento cognitivo.':'Il primo turno fornisce la base iniziale. Non esiste ancora un confronto precedente fra impronte.';
+ $('conclusion').textContent=t.trace_comparison.summary;
  renderBacklog(idx);
  let items=$('proof-items');items.replaceChildren();
- const facts=[['Revisione GitHub',MODEL.github.head],['Impronta SHA-256 ZIP da GitHub',MODEL.github.archive_sha256],['File originale turno',t.raw_evidence_sha256],['Identificativo della richiesta',t.request_id],['SHA-256 della risposta',t.answer_sha256],['Persistenza dopo il riavvio',t.durable_write],['Integrazione nativa ChatGPT',t.native_chat_delivery],['Accuratezza nel mondo',t.external_truth],...TRACE_NAMES.map(([k,n])=>[n+' ('+k+')',t.trace_hashes[k]])];
+ const facts=[['Revisione GitHub',MODEL.github.head],['Impronta SHA-256 ZIP da GitHub',MODEL.github.archive_sha256],['File originale turno',t.raw_evidence_sha256],['Identificativo della richiesta',t.request_id],['SHA-256 della risposta',t.answer_sha256],['Persistenza dopo il riavvio',t.durable_write],['Integrazione nativa ChatGPT',t.native_chat_delivery],['Accuratezza nel mondo',t.external_truth],['Superiorità epistemica locale',MODEL.epistemic_superiority.local_governance],['Guadagno decisionale appaiato',MODEL.epistemic_superiority.paired_decision_gain],['Guadagno qualità appaiato',MODEL.epistemic_superiority.paired_quality_gain],...TRACE_NAMES.map(([k,n])=>[n+' ('+k+')',t.trace_hashes[k]])];
  for(let [k,v]of facts){let f=el('div','proof-item');f.append(el('label','',k),el('code','',v));items.append(f)}
  $('browser-check').textContent='Calcolo dell’impronta della risposta disponibile aprendo i dettagli.';
  if($('evidence').open)verifyBrowser();

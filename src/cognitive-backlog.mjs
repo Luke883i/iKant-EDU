@@ -126,7 +126,7 @@ function makeIssues(t,p){
  const items=[];
  if(t.contributions.includes('SEMANTIC')&&!p.contributions.includes('SEMANTIC'))items.push({
   id:'DIRECTIVE_EFFECT',question:'La direttiva SEMANTIC ha aiutato davvero?',
-  context:'Nel turno precedente compariva solo OBSERVER; qui si aggiunge SEMANTIC.',
+  context:'Nel turno precedente le direttive registrate erano '+(p.contributions.length?p.contributions.join(', '):'nessuna')+'; qui compare SEMANTIC, prima assente.',
   observed:'SEMANTIC aggiunta; integrazione '+difference(t,p,['integration_sha256'])+'.',
   evidence_class:'DERIVED_COMPARISON + HOST_PROPOSED',basis:'Contributi Host: '+p.contributions.join(', ')+' → '+t.contributions.join(', ')+'.',
   next_check:'Stesso LLM e stesso budget, con e senza direttiva, su prove cieche.',falsifier:'Nessun miglioramento robusto attribuibile alla direttiva.'});
@@ -160,12 +160,23 @@ export function buildCognitiveBacklog({evidence,expectedHead,includeAnswers=fals
   archive_sha256:sample.zip_sha256??'NOT_ATTESTED'};
  const view=turns.map((t,i)=>{
   const prev=turns[i-1]??null;
-  const result={...t,as_is:asIs(t,prev),issues:makeIssues(t,prev)};
+  const changed=prev?TRACE.filter(k=>t.trace_hashes[k]!==prev.trace_hashes[k]):[];
+  const trace_comparison=Object.freeze({kind:prev?'DERIVED_COMPARISON':'NO_PREVIOUS_TURN',
+   changed_fields:changed,total_fields:TRACE.length,
+   summary:prev?'Fra i due turni '+changed.length+' / '+TRACE.length+
+    ' impronte sono diverse. Questo non dimostra un miglioramento cognitivo.':
+    'Il primo turno fornisce la base iniziale. Non esiste ancora un confronto precedente fra impronte.'});
+  const result={...t,as_is:asIs(t,prev),issues:makeIssues(t,prev),trace_comparison};
   if(!includeAnswers)delete result.answer;
   return result;
  });
  return Object.freeze({schema:'ikant-cognitive-ledger-readonly/3',kind:'HOST_DERIVED_AFTER_LOCAL_TELEMETRY',
-   source_identity:source,github,turns:view,limitations:[
+   source_identity:source,github,turns:view,epistemic_superiority:Object.freeze({
+    local_governance:'LOCALLY_INSPECTABLE_NOT_COMPARATIVE_PROOF',
+    paired_decision_gain:'NOT_MEASURED',paired_quality_gain:'NOT_MEASURED',
+    independent_world_truth:'NOT_ATTESTED',
+    rule:'Hash differences and software receipts cannot authorize a superiority claim.'
+   }),limitations:[
     'Source bytes checked against a pinned local map, not an independently signed GitHub claim.',
     'Software self-receipts attest internal consistency, not independent knowledge or a consciousness metric.',
     'The documented control path is reconstructed from source; intermediate operations are not individually instrumented.',
