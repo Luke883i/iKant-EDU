@@ -123,6 +123,9 @@ jobs:
 
   workflow-language-and-external-intake:
     runs-on: ubuntu-latest
+    outputs:
+      first_issue: ${{ steps.governance_diagnostics.outputs.first_issue }}
+      first_detail: ${{ steps.governance_diagnostics.outputs.first_detail }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -134,7 +137,24 @@ jobs:
         with:
           node-version: '22'
       - name: Falsify workflow mapping and external attestation claims
-        run: node --test test/architecture-workflow-language.test.mjs test/architecture-external-consumer-intake.test.mjs
+        shell: bash
+        run: |
+          set -o pipefail
+          node --test test/architecture-workflow-language.test.mjs test/architecture-external-consumer-intake.test.mjs 2>&1 | tee "$RUNNER_TEMP/workflow-governance.tap"
+      - name: Expose failing oracle and error, without changing voting status
+        id: governance_diagnostics
+        if: always()
+        shell: bash
+        run: |
+          p="$RUNNER_TEMP/workflow-governance.tap"
+          if test -f "$p"; then
+            first="$(grep -m1 -E '^not ok [0-9]+ - ' "$p" | sed -E 's/^not ok [0-9]+ - //' | tr -cd '[:alnum:] _-' | tr ' ' '_' | cut -c 1-75 || true)"
+            detail="$(grep -m1 -E 'error:|ERR_|expected:|actual:' "$p" | tr -cd '[:alnum:] _:-' | tr ' ' '_' | cut -c 1-85 || true)"
+          else
+            first=TEST_LOG_MISSING
+            detail=TEST_LOG_MISSING
+          fi
+          printf 'first_issue=%s\nfirst_detail=%s\n' "$first" "$detail" >> "$GITHUB_OUTPUT"
       - name: Generate source-derived workflow and owner requests on every update
         shell: bash
         run: |
@@ -148,3 +168,18 @@ jobs:
           path: ${{ runner.temp }}/architecture-governance/
           retention-days: 14
           if-no-files-found: error
+
+  workflow-language-failure-witness:
+    needs: workflow-language-and-external-intake
+    if: ${{ always() && needs['workflow-language-and-external-intake'].outputs.first_issue != '' }}
+    name: "Workflow mapping first issue: ${{ needs['workflow-language-and-external-intake'].outputs.first_issue }}"
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo 'Diagnostic only; original job failure remains authoritative.'
+  workflow-language-detail-witness:
+    needs: workflow-language-and-external-intake
+    if: ${{ always() && needs['workflow-language-and-external-intake'].outputs.first_detail != '' }}
+    name: "Workflow mapping error: ${{ needs['workflow-language-and-external-intake'].outputs.first_detail }}"
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo 'Diagnostic only; original job failure remains authoritative.'
