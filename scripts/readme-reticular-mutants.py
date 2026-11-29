@@ -20,6 +20,7 @@ CASES=[
  ('node_requirement_erased','README.md','Node.js 22.13+','Node.js required','S2 trust boundary'),
  ('project_source_erased','README.md','Project Source','Project Reference','S2 trust boundary'),
  ('broken_readme_link','README.md','[bidirectional Host-language bridge](docs/EDU_HOST_LANGUAGE_BRIDGE.md)','[bidirectional Host-language bridge](docs/NOT_A_REAL_FILE.md)','S3 navigable'),
+ ('render_blueprint_file_deleted','render.yaml','__DELETE_FILE__','','S3 navigable'),
  ('broken_index_link','docs/INDEX.md','../project/PROMPT.md','../project/NO_PROMPT.md','S3 navigable'),
  ('v5_ledger_link_removed','docs/INDEX.md','[V5 reviewed-30 evidence ledger](../checks/v5-reviewed-30.json)','[V5 reviewed-30 evidence ledger](../checks/MISSING_LEDGER.json)','S3 navigable'),
  ('contract_s3_leaf_removed','docs/SELF_MODEL_ASSURANCE.md','ENG-EXT-01','ENG-EXT-DELETED','S3 reference semantics'),
@@ -69,7 +70,7 @@ with tempfile.TemporaryDirectory(prefix='ikant-mutants-') as tmp:
  for mutant,target,needle,replacement,oracle in CASES:
   with tempfile.TemporaryDirectory(prefix='ikant-mut-') as run_dir:
    spot=Path(run_dir)
-   for name in ['README.md','ontology.json','package.json']:
+   for name in ['README.md','ontology.json','package.json','render.yaml']:
     shutil.copy2(ROOT/name,spot/name)
    for d in ['src','docs','contracts','test','project','checks','assets']:
     shutil.copytree(ROOT/d,spot/d)
