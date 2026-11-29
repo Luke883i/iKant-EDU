@@ -14,8 +14,8 @@ test('R0-R7 source: authentic Git workflow preimage and unchanged executable cod
 });
 test('R5: six physical source-copy mutants are independently killed by their own oracles',{timeout:60000},()=>{
  const r=physicallyFalsify();
- assert.equal(r.attempted,6);
- assert.equal(r.killed,6,JSON.stringify(r.survivors));
+ assert.equal(r.attempted,7);
+ assert.equal(r.killed,7,JSON.stringify(r.survivors));
  assert.deepEqual(r.survivors,[]);
 });
 test('R6: all eight AND-gates, numerical metrics and scoped acceptance are machine-checked',{timeout:60000},()=>{

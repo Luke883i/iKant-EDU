@@ -98,7 +98,8 @@
         "Preserve current workflow file path",
         "Preserve old document public path",
         "Verify referenced Markdown destinations",
-        "Keep external consumer acceptance open"
+        "Keep external consumer acceptance open",
+        "Search all tracked active Markdown for stale user-visible workflow names; distinguish historical archive from live navigation"
       ],
       "source": "TRACKED_FILES",
       "runtime": "CHECK_LINKS",
@@ -156,7 +157,7 @@
       ],
       "oracle": "Real target-native tests plus physically mutated source copies",
       "metric": "mutation_kill_rate",
-      "threshold": "6/6 specified relevant mutations detected; zero survivors in declared set",
+      "threshold": "7/7 specified relevant mutations detected; zero survivors in declared set",
       "negative": "Disable an oracle or forge external acceptance",
       "checklist": [
         "Test intact candidate",

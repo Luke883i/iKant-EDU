@@ -17,7 +17,7 @@ An object can receive a business/human-readable name or be archived as historica
 | R2 | Consumer path closure | Broken known tracked paths | 0 |
 | R3 | Behavioral equivalence | Other workflow lines altered | 0 |
 | R4 | Archive exactness | Original bytes preserved | 100% |
-| R5 | Falsification sensitivity | Declared mutants killed | 6/6 |
+| R5 | Falsification sensitivity | Declared mutants killed | 7/7 |
 | R6 | Measured AND checklist | DoDs with metrics/oracle/negative/owner | 8/8 |
 | R7 | Rollback and release boundary | Original artifacts reconstructable | 2/2 |
 
@@ -27,7 +27,7 @@ The full machine-readable checklist, owner, expected falsifier and dependencies 
 
 1. **Rename one human-facing object, not its protocol identity.** Display a manual sealed-service check as **Check sealed service availability**. Preserve the file `.github/workflows/k3-s0-operator-probe.yml`, every job identifier, dispatch trigger, permissions and command byte-for-byte.
 2. **Archive one demonstrably historical record.** Copy `docs/PR15_ONESHELL_VOICE_V2.md` unmodified into `archive/legacy/docs/`, leave a compatibility pointer at the old path, register both sources once.
-3. **Falsify physically.** Corrupt the archived bytes; remove the compatibility link; alter the workflow dispatch or executable command; restore a stage-coded display; double-register a file; forge external approval. Every lesion must fail for its own expected oracle.
+3. **Falsify physically.** Corrupt the archived bytes; remove the compatibility link; alter the workflow dispatch or executable command; restore a stage-coded display; double-register a file; leave an obsolete runbook label; forge external approval. Every lesion must fail for its own expected oracle.
 4. **Rollback.** Restore the exact two original blobs from pinned PR52 Git history and remove the additive archive/registry references; no state/database migration or deployment.
 
 This slice intentionally makes no claim that the application as a whole has a minimal number of files or that unknown private clients have been inventoried. The archive conserves evidence; it is **not** a net-repository-size reduction. Only a bounded user-facing naming/active-documentation improvement is asserted.

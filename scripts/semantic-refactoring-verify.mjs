@@ -57,13 +57,16 @@ export function evaluate({source=read,contract=null,old=null}={}){
  const externalDoc=String(source('docs/MCP_RENDER_GATES.md'));
  if(!externalDoc.includes('[GitHub Actions: Check sealed service availability](../.github/workflows/k3-s0-operator-probe.yml)'))
    errors.push('R2_KNOWN_WORKFLOW_CONSUMER_UNMIGRATED');
+ const docs=git('ls-files','-z','--','docs').toString('utf8').split('\0').filter(p=>p.endsWith('.md'));
+ const staleDocs=docs.filter(p=>String(source(p)).includes('K3 S0 sealed operator probe'));
+ if(staleDocs.length)errors.push('R2_STALE_USER_FACING_CONSUMERS:'+staleDocs.join(','));
  const knownReferences={workflow_path:WORKFLOW,old_document:OLD_DOC,archive:ARCHIVE,runbook_consumer:'docs/MCP_RENDER_GATES.md'};
  const broken=linkResolved===ARCHIVE?0:1;
  const metrics={
   base_blob_match:Number(originalWorkflowSha===c?.scope?.rename?.original_blob&&
     originalDocSha===c?.scope?.archive?.original_blob),
   human_label_compliant:Number(count(newW,newTitle)===1&&!errors.includes('R1_HUMAN_NAME_NOT_APPROVED')),
-  known_broken_paths:broken,
+  known_broken_paths:broken+staleDocs.length,
   non_name_workflow_changes:equalExceptTitle?0:1,
   archive_byte_fidelity:Number(Buffer.compare(Buffer.from(archived),oldD)===0),
   scoped_gate_coverage:checkContract(c).length===0?1:0,
@@ -82,6 +85,7 @@ const lesions=[
  {id:'history_byte_corruption',path:ARCHIVE,mutate:s=>s.replace('OneShell','OneShell CORRUPTED'),expected:'R4_ARCHIVE_BYTES_CHANGED'},
  {id:'broken_legacy_link',path:OLD_DOC,mutate:s=>s.replace('../archive/legacy/docs/PR15_ONESHELL_VOICE_V2.md','../archive/legacy/docs/missing.md'),expected:'R2_COMPATIBILITY_LINK_MISSING'},
  {id:'duplicate_register',path:REGISTER,mutate:s=>s+'\n- [archive/legacy/docs/PR15_ONESHELL_VOICE_V2.md](../archive/legacy/docs/PR15_ONESHELL_VOICE_V2.md) — DUPLICATE.\n',expected:'R4_DOCUMENT_REGISTER_NOT_EXACT'},
+ {id:'stale_runbook_name',path:'docs/MCP_RENDER_GATES.md',mutate:s=>s.replace('GitHub Actions: Check sealed service availability','GitHub Actions: K3 S0 sealed operator probe'),expected:'R2_KNOWN_WORKFLOW_CONSUMER_UNMIGRATED'},
  {id:'forged_external',path:CONTRACT,mutate:s=>s.replace('"public_release_authorized": false','"public_release_authorized": true'),expected:'R7_UNAUTHORIZED_GLOBAL_ACCEPTANCE'}
 ];
 export function physicallyFalsify(){
@@ -112,7 +116,7 @@ export function verifyScope(){
  x.result=x.errors.length?'REFUTED':'PASS_SCOPED_SOURCE_RUNTIME_SLICE';
  x.mutants=mutants; x.checklist=c.dod.map(d=>({
   id:d.id,check_count:d.checklist.length,
-  local_status:x.errors.some(e=>e.startsWith(d.id+'_'))?'REFUTED':'PASS_SCOPED',
+  local_status:x.errors.some(e=>e.startsWith(d.id+'_')||e==='METRIC_GATE_FAILED:'+d.metric)?'REFUTED':'PASS_SCOPED',
   external:'BLOCKED_EXTERNAL'}));
  return x;
 }
