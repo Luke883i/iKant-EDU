@@ -305,5 +305,9 @@
   "external_evidence": "contracts/architecture-consumer-boundaries.json",
   "dynamic_probe": "test/architecture-runtime-trace.test.mjs",
   "finite_alternatives": "contracts/architecture-finite-frontier.json",
-  "global_status": "BLOCKED_EXTERNAL_AND_OPEN_WORLD_CONSUMERS_UNVERIFIED"
+  "global_status": "BLOCKED_EXTERNAL_AND_OPEN_WORLD_CONSUMERS_UNVERIFIED",
+  "workflow_language_evidence": "contracts/architecture-workflow-language.json",
+  "external_owner_request_evidence": "contracts/architecture-external-consumer-intake.json",
+  "consumer_acceptance_ceiling": "INDEPENDENT_OWNER_AND_LIVE_CLIENT_RECEIPT_REQUIRED",
+  "workflow_rename_decision": "PROPOSED_UNAPPLIED"
 }

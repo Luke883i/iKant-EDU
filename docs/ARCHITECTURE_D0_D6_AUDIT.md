@@ -47,3 +47,38 @@ npm run falsify
 Le tre pipeline GitHub devono risultare verdi **sullo stesso SHA**. Firme, review, deploy, consumatori esterni, consenso ChatGPT e merge richiedono prove e decisioni separate.
 
 **Rollback:** Git revert dei commit della PR. Nessuna migrazione o cancellazione StateVault; nessuna autorità di rilascio conferita dai rapporti.
+
+## Consumer esterni: il NEXT è ora verificabile, non automaticamente accettato
+
+Il registro `contracts/architecture-external-consumer-intake.json` identifica **cinque responsabilità esterne**:
+Project con runner autorizzato, client MCP autenticato, servizio Render, client delle interfacce legacy e amministratore GitHub dei controlli CI.
+Per ciascuna è indicato un responsabile per ruolo, un test positivo, un test negativo, il tipo di ricevuta e la domanda da porre al proprietario effettivo.
+`scripts/architecture-external-consumer-intake.mjs` produce una richiesta ancorata allo SHA del checkout.
+I dati inseriti da terzi sono **affermazioni da verificare**, non firme né approvazioni del servizio: l'assenza di una prova indipendente mantiene `BLOCKED_EXTERNAL`.
+Mutazioni fisiche della copia del contratto tentano di promuovere un owner non verificato a `PASS`: i test devono respingerle.
+
+## Nomi umani per la CI/CD: cinque workflow, nessuna rinomina rischiosa
+
+Il registro `contracts/architecture-workflow-language.json` propone nomi di **business/capacità** al posto di identificativi legati alle fasi, senza modificare le identità attuali dei check. La scansione `scripts/architecture-workflow-language.mjs` si aggiorna su ogni push, enumera tutti i workflow Git, i job, i loro step, i codici di fase e le citazioni lessicali dei file. Una citazione non è automaticamente un consumer di runtime.
+
+| Percorso tecnico attuale | Nuovo nome proposto | Cosa verifica per una persona |
+| --- | --- | --- |
+| `.github/workflows/ci.yml` | `software-quality-and-security.yml` | Qualità e sicurezza del software |
+| `.github/workflows/k1-provenance.yml` | `source-integrity-and-release-evidence.yml` | Origine, integrità e tracciabilità del software |
+| `.github/workflows/k3-s0-operator-probe.yml` | `sealed-service-availability.yml` | Disponibilità di un servizio chiuso, su richiesta dell'operatore |
+| `.github/workflows/session-handoff.yml` | `verified-chat-session-package.yml` | Preparazione di un pacchetto verificato per la chat |
+| `.github/workflows/architecture-census-prepr.yml` | `architecture-inventory-and-consumers.yml` | Inventario delle componenti e di chi le usa |
+
+La proposta include anche un nuovo **titolo umano per ogni job** e una mappatura lessicale di tutte le etichette degli step contenenti sigle evolutive. Il registro è completo solo rispetto ai file workflow tracciati nella HEAD corrente. Il verificatore respinge workflow non registrati, job omessi, nomi ancora legati alle fasi, destinazioni duplicate e false approvazioni esterne.
+
+**Non rinominare oggi i file e gli ID dei job**: workflow dispatch, required checks, job `needs`, riferimenti in test/documentazione e client privati potrebbero dipenderne. Prima occorrono il readback delle regole GitHub, il censimento di ogni consumer e la decisione umana. Cambiare il solo nome visualizzato può modificare un check richiesto: anch'esso deve essere approvato.
+
+Esecuzione riproducibile:
+
+```bash
+node --test test/architecture-workflow-language.test.mjs test/architecture-external-consumer-intake.test.mjs
+node scripts/architecture-workflow-language.mjs
+node scripts/architecture-external-consumer-intake.mjs
+```
+
+Il workflow `architecture-census-prepr` pubblica automaticamente un artefatto `architecture-governance-<HEAD>` con la mappatura aggiornata e le richieste ai proprietari, **senza auto-merge né auto-approvazione**.

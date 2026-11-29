@@ -120,3 +120,31 @@ jobs:
           path: ${{ runner.temp }}/consumer-evidence/
           retention-days: 14
           if-no-files-found: error
+
+  workflow-language-and-external-intake:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          fetch-depth: 0
+      - name: Verify authentic PR source identity
+        run: test "$(git rev-parse HEAD)" = "${{ github.event.pull_request.head.sha || github.sha }}"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Falsify workflow mapping and external attestation claims
+        run: node --test test/architecture-workflow-language.test.mjs test/architecture-external-consumer-intake.test.mjs
+      - name: Generate source-derived workflow and owner requests on every update
+        shell: bash
+        run: |
+          mkdir -p "$RUNNER_TEMP/architecture-governance"
+          node scripts/architecture-workflow-language.mjs > "$RUNNER_TEMP/architecture-governance/workflow-language.json"
+          node scripts/architecture-external-consumer-intake.mjs > "$RUNNER_TEMP/architecture-governance/external-intake.json"
+      - name: Publish proposals, reference candidates and open external leaves
+        uses: actions/upload-artifact@v4
+        with:
+          name: architecture-governance-${{ github.event.pull_request.head.sha || github.sha }}
+          path: ${{ runner.temp }}/architecture-governance/
+          retention-days: 14
+          if-no-files-found: error

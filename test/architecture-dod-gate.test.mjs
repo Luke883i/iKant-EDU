@@ -31,3 +31,18 @@ test('D3 contract counterexamples: physical mutated files cannot self-award exte
   }
  }finally{rmSync(dir,{recursive:true,force:true});}
 });
+
+test('D2/D3 external workflow and client-owner closure cannot be falsely accepted',()=>{
+ const c=original();
+ assert.deepEqual(verifyArchitectureGate(c),[]);
+ const paths=[
+  ['workflow_rename_decision','APPLIED_WITHOUT_REVIEW'],
+  ['consumer_acceptance_ceiling','LOCAL_CI_EQUALS_EXTERNAL_APPROVAL'],
+  ['external_owner_request_evidence',''],
+  ['workflow_language_evidence','']
+ ];
+ for(const [key,val] of paths){
+  const x=structuredClone(c);x[key]=val;
+  assert.ok(verifyArchitectureGate(x).includes('EXTERNAL_WORKFLOW_AND_OWNER_REVIEW_BYPASSED'),key);
+ }
+});

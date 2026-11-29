@@ -39,6 +39,11 @@ export function verifyArchitectureGate(c){
  if(c?.global_status!=='BLOCKED_EXTERNAL_AND_OPEN_WORLD_CONSUMERS_UNVERIFIED'||
     c?.logical_model?.external_ceiling!=='BLOCKED_EXTERNAL_UNTIL_REAL_OWNER_REVIEW_AND_CLIENT_EVIDENCE')
   errors.push('OPEN_WORLD_BLOCKER_HIDDEN');
+ if(c?.workflow_language_evidence!=='contracts/architecture-workflow-language.json'||
+    c?.external_owner_request_evidence!=='contracts/architecture-external-consumer-intake.json'||
+    c?.consumer_acceptance_ceiling!=='INDEPENDENT_OWNER_AND_LIVE_CLIENT_RECEIPT_REQUIRED'||
+    c?.workflow_rename_decision!=='PROPOSED_UNAPPLIED')
+  errors.push('EXTERNAL_WORKFLOW_AND_OWNER_REVIEW_BYPASSED');
  if(c?.external_evidence!=='contracts/architecture-consumer-boundaries.json'||
     c?.finite_alternatives!=='contracts/architecture-finite-frontier.json')
   errors.push('EVIDENCE_OWNER_MISSING');
