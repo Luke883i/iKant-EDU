@@ -233,3 +233,7 @@ in-memory request IDs do **not** survive restarts or scaling. No operator
 permission, signature, secret, real deployment or ChatGPT connection has been
 materialized here. In a revoked/uncertain state revert to `sealed`, revoke
 tokens at the actual issuer and use the Render rollback UI under human control.
+
+## Post-PR44 deployment pilot · measurable continuation
+
+[post-PR44 minimal Render pilot DoDs](K3_POST44_RENDER_PILOT.md) refine the **same** canonical K3 checkpoint into 12 necessary and 2 post-pilot leaves, each with owner, metric, positive/negative oracle and operator checklist. Render Blueprint now explicitly selects Frankfurt/Free. In **gated** mode only, the ingress publishes OAuth protected-resource metadata and a resource-metadata 401 challenge; this is an OAuth **resource-server** capability, not an issuer or consent service. The existing sealed default, single M2 writer and external acceptance blockers remain unchanged. Runtime and source gates: `node --test test/render-oauth-resource.test.mjs`, `node scripts/k3-post44-gate.mjs`, `node scripts/k3-post44-mutants.mjs`.
