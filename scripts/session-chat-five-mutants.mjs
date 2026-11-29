@@ -23,7 +23,7 @@ for(const item of cases){
   }
   const target=join(dir,item.path),original=readFileSync(target,'utf8');
   if(!original.includes(item.from)){misses.push(item.id+':PREIMAGE_MISSING');continue;}
-  writeFileSync(target,original.replace(item.from,item.to));
+  writeFileSync(target,original.replaceAll(item.from,item.to));
   const observed=inspectSessionChatFive({root:dir});
   if(observed.status!=='REFUTED'||observed.errors.length===0)
    misses.push(item.id+':SURVIVED');
