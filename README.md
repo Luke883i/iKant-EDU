@@ -51,8 +51,8 @@ The 17 Gold in [`ontology.json`](ontology.json) are **functional responsibilitie
 Requires **Node.js 22.13+** and an authorized local checkout.
 
 ```sh
+npm ci
 npm test
-npm run falsify
 npm run demo
 npm run session-chat
 ```
@@ -86,4 +86,6 @@ Local receipts establish scoped admission, refusal and state, **not** independen
 
 [Diario cognitivo: contratto e limiti](docs/DIARIO_EPISTEMIC_SUPERIORITY.md).
 
-**The central distinction:** the language generator stays internally opaque; the local system that admits and governs its output becomes *partly auditable*. The useful margin, cost and limits must be falsified, not advertised as already measured.
+**Help and contributions:** [repository owner](https://github.com/Luke883i), [issues](https://github.com/Luke883i/iKant-EDU/issues), [developer/change guide](docs/MCP_FIRST_DEVELOPER.md). **License:** no `LICENSE` is committed; do not assume permission to redistribute. 
+
+**In short:** opaque language generation, partly auditable admission; user benefit remains unverified.
