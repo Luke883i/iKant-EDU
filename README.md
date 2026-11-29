@@ -82,4 +82,6 @@ Local tests can show particular admission, refusal, attribution, state and recei
 | Studies, falsifiers and limits | [V5 scientific dossier](docs/V5_CORA_SCIENTIFIC_HARDENING.md), [V6 same-model protocol](docs/V6_SAME_LLM_COORDINATION.md), [tests](test/) |
 | Integration-specific design and constraints | [Documentation index](docs/INDEX.md), [MCP technical release contract](docs/MCP_R10_RELEASE_GATE.md) |
 
+**Diario cognitivo V3:** gli eventi automatici locali riguardano soltanto sessioni Host-language autorizzate; la verifica del file per l'Host non equivale ad allegato ChatGPT. Si veda [Diario evidence-first](docs/DIARIO_EPISTEMIC_SUPERIORITY.md) e il [contratto](contracts/cognitive-backlog-v3-dod.json).
+
 **The central distinction:** the language generator stays internally opaque; the local system that admits and governs its output becomes *partly auditable*. The useful margin, cost and limits must be falsified, not advertised as already measured.

@@ -139,7 +139,7 @@
   "rollback": "Revert 3 semantic commits: new module, template, tests, contract and owner; restore SOURCE_FILES, Python verified ZIP allowance, prompt reference and guide. No StateVault schema migration.",
   "post_turn_delivery": {
     "schema": "ikant-cognitive-diary-post-turn/1",
-    "abstract_dod": "Every fresh PASS_SCOPED Host-language turn yields exactly one post-telemetry diary disposition. CREATED_SCOPED only with independent scoped operator and human authorization and private readback; otherwise DOCUMENT_NOT_CREATED with specific reason. Exact owner A and StateVault unchanged; no native ChatGPT delivery claim.",
+    "abstract_dod": "Each fresh accepted Host-language turn in a separately authorized session produces one private, SHA-readback verified diary event after owner A and telemetry. The Host must verify the original evidence and file before attaching it; if execution, consent, integrity, or Host delivery is missing, expose the precise blocker without manufacturing a link. ChatGPT-native per-message dispatch and human-click success are separate EXTERNAL acceptance gates.",
     "global_and": [
       "SOURCE",
       "TARGET_RUNTIME",
@@ -159,14 +159,20 @@
         "T-A6 targeted native tests and physical mutants on same Git SHA",
         "T-A7 accepted Host-language turn always emits exactly one post-telemetry CREATED_SCOPED or DOCUMENT_NOT_CREATED including AUTO_DIARY_NOT_ENABLED",
         "T-A8 all trace-change descriptions are derived from the seven real hashes and previous contributions, not boilerplate",
-        "T-A9 no empirical quality or decision superiority claims from a local self-receipt or synthetic assessor"
+        "T-A9 no empirical quality or decision superiority claims from a local self-receipt or synthetic assessor",
+        "T-A10 private directory is canonical, owned by runner and inaccessible to group/other; the output file remains 0600",
+        "T-A11 read-only Host handoff reopens real HTML, verifies SHA plus embedded model against the exact owner request/source/turn/scope/answer digest",
+        "T-A12 failed/unauthorized/corrupt deliveries never claim a ChatGPT attachment; exact retry generates zero duplicate file",
+        "T-A13 physically mutating SHA comparison, user/operator Host grant guard or directory permission guard causes targeted regression tests to fail"
       ],
       "EXTERNAL": [
         "X-A1 Host runner actually installed and a human authorizes a specific session",
         "X-A2 Host consumes both events and attaches the verified private HTML after traditional telemetry in PROVA",
         "X-A3 clicked link independently witnessed on desktop and mobile after each accepted turn",
         "X-A4 no invented link on upload failure; status visible in EDGE",
-        "X-A5 independent same-model V6 holdout and reviewer, evaluation of false refusal, cost and actual chat delivery"
+        "X-A5 independent same-model V6 holdout and reviewer, evaluation of false refusal, cost and actual chat delivery",
+        "X-A6 authorized ChatGPT Host receives exact original owner and diary events, calls verifyCognitiveDiaryHostHandoff, attaches the file and observes delivery in PROVA",
+        "X-A7 independently observed desktop/mobile click confirms actual artifact availability; native automatic dispatch must be witnessed separately"
       ]
     },
     "metrics": {
@@ -183,7 +189,15 @@
       "external_position_below_telemetry": "BLOCKED_EXTERNAL until real ChatGPT UI witness",
       "disabled_auto_turn_disposition": "100% of accepted Host-language turns; DOCUMENT_NOT_CREATED/AUTO_DIARY_NOT_ENABLED",
       "synthetic_narrative_contradictions": 0,
-      "claims_of_unmeasured_quality_gain": 0
+      "claims_of_unmeasured_quality_gain": 0,
+      "private_output_permissions": "0700 directory, 0600 file; reject group/world-traversable directory",
+      "handoff_model_owner_sha_match": "100% of accepted authorized local handoffs",
+      "mutation_kill_required": [
+        "SHA_BYPASS",
+        "CONSENT_BYPASS",
+        "PUBLIC_DIRECTORY_BYPASS"
+      ],
+      "auto_chat_attachment_coverage": "NOT_ATTESTED_EXTERNAL"
     },
     "checklist": [
       "Pin SHA and verify original source lock before boot",
@@ -195,7 +209,39 @@
       "Kill physical mutants and pass target-native tests on same SHA",
       "Have an independent human click links and assess layout on desktop/mobile"
     ],
-    "limitations": "The repository cannot install native ChatGPT message hooks or certify chat attachment delivery. Other local ingress modes do not supply original Host-language request evidence and are not covered."
+    "limitations": "The repository cannot install native ChatGPT message hooks or certify chat attachment delivery. Other local ingress modes do not supply original Host-language request evidence and are not covered.",
+    "host_handoff": {
+      "schema": "ikant-cognitive-diary-host-handoff/1",
+      "owner": "src/cognitive-backlog.mjs#verifyCognitiveDiaryHostHandoff",
+      "lifecycle": "Node accepted A -> post-turn diary event -> verified local Host attachment readiness -> EXTERNAL Host attachment action -> independently witnessed user click",
+      "permission": "one human grant and one operator grant scoped to the authorized session, reused for every accepted turn; two booleans alone are NOT an identity proof",
+      "required_original_evidence": [
+        "hostLanguageRequest",
+        "ownerOutput",
+        "delivery",
+        "expectedHead",
+        "approvedSession",
+        "operatorGrantObserved",
+        "userGrantObserved"
+      ],
+      "local_ready": "PRIVATE_FILE_READY_FOR_HOST_ATTACHMENT",
+      "native_chat_attachment": "NOT_ATTESTED",
+      "external_witness": "BLOCKED_EXTERNAL",
+      "exclusions": [
+        "no native message hook installed by the prompt",
+        "no automatic human consent",
+        "no fabrication of URLs",
+        "no data from failed/replayed turns",
+        "no unredacted answer by default",
+        "no claim that SOURCE or CI certifies cognitive superiority"
+      ]
+    },
+    "result_ceiling": {
+      "SOURCE": "CODE_AND_CONTRACT",
+      "TARGET_RUNTIME": "CI_REQUIRED_ON_PR_HEAD",
+      "EXTERNAL": "BLOCKED_EXTERNAL_UNTIL_HOST_AND_HUMAN_WITNESS",
+      "GLOBAL": "NOT_DONE"
+    }
   },
   "epistemic_superiority_qualification": {
     "schema": "ikant-edu-diary-epistemic-qualification/1",
