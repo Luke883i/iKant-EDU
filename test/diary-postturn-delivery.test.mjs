@@ -135,3 +135,23 @@ test('DoD CONSENT: missing human grant, wrong session, disabled feature and publ
   assert.deepEqual(readdirSync(dir),[]);
  }finally{chmodSync(dir,0o700);rmSync(dir,{recursive:true,force:true});}
 });
+
+
+test('DoD STRESS: one per-session grant automatically yields 100/100 private diaries in one Node process',{timeout:30000},async()=>{
+ const dir=mkdtempSync(join(tmpdir(),'ikant-diary-100-'));
+ const port=start({operatorApproved:true,userApproved:true,approvedSession:'unit',outputDirectory:dir});
+ try{
+  const names=new Set();
+  for(let i=1;i<=100;i++){
+   const x=await accepted(port,'sequence-'+i);
+   assert.equal(x.delivery.status,'CREATED_SCOPED');
+   const ready=handoff(x);
+   assert.equal(ready.turn,i);
+   assert.equal(ready.request_id,'sequence-'+i);
+   assert.ok(!names.has(ready.path));names.add(ready.path);
+   assert.equal(ready.chat_attachment,'NOT_ATTESTED');
+  }
+  assert.equal(names.size,100);
+  assert.equal(readdirSync(dir).length,100);
+ }finally{await port.close();rmSync(dir,{recursive:true,force:true});}
+});

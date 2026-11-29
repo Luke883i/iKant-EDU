@@ -163,7 +163,8 @@
         "T-A10 private directory is canonical, owned by runner and inaccessible to group/other; the output file remains 0600",
         "T-A11 read-only Host handoff reopens real HTML, verifies SHA plus embedded model against the exact owner request/source/turn/scope/answer digest",
         "T-A12 failed/unauthorized/corrupt deliveries never claim a ChatGPT attachment; exact retry generates zero duplicate file",
-        "T-A13 physically mutating SHA comparison, user/operator Host grant guard or directory permission guard causes targeted regression tests to fail"
+        "T-A13 physically mutating SHA comparison, user/operator Host grant guard or directory permission guard causes targeted regression tests to fail",
+        "T-A14 one authorized Host-language session produces 100/100 unique accepted-turn private diaries and Host-ready readback handoffs without re-authorizing every turn"
       ],
       "EXTERNAL": [
         "X-A1 Host runner actually installed and a human authorizes a specific session",
@@ -197,7 +198,14 @@
         "CONSENT_BYPASS",
         "PUBLIC_DIRECTORY_BYPASS"
       ],
-      "auto_chat_attachment_coverage": "NOT_ATTESTED_EXTERNAL"
+      "auto_chat_attachment_coverage": "NOT_ATTESTED_EXTERNAL",
+      "synthetic_one_session_stress": {
+        "accepted_turns": 100,
+        "expected_distinct_private_diaries": 100,
+        "grant_reuse": "ONE_AUTHORIZED_SESSION",
+        "duplicate_files": 0,
+        "claim_of_chatgpt_delivery": "NOT_ATTESTED"
+      }
     },
     "checklist": [
       "Pin SHA and verify original source lock before boot",
