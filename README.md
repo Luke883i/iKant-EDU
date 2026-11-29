@@ -51,8 +51,8 @@ The 17 Gold in [`ontology.json`](ontology.json) are **functional responsibilitie
 Requires **Node.js 22.13+** and an authorized local checkout.
 
 ```sh
+npm ci
 npm test
-npm run falsify
 npm run demo
 npm run session-chat
 ```
@@ -63,15 +63,16 @@ The local session reads one JSON object per line:
 {"text":"Which evidence is contested?","requestId":"example-001","session":"local"}
 ```
 
-Without an injected language provider, the fallback is deliberately narrow. The [bidirectional Host-language bridge](docs/EDU_HOST_LANGUAGE_BRIDGE.md) needs a real authorized runner; the transport is **not** automatically connected to ChatGPT. Copying [ChatGPT Project instructions](project/PROMPT.md) changes instructions, not execution permissions. Install each required Project Source separately; consult [source-qualified offline setup](project/INSTALL_SESSION_CHAT.md).
+Without a language provider, the fallback is narrow. **Two ChatGPT routes share the core, not their installation:** [Project](project/INSTALL_SESSION_CHAT.md) requires [ChatGPT Project instructions](project/PROMPT.md), a verified manual ZIP and an authorized Node runner; [MCP plugin](docs/K4_CHATGPT_PLUGIN_PROJECT_PARITY.md) requires a separately deployed, authenticated server. The [bidirectional Host-language bridge](docs/EDU_HOST_LANGUAGE_BRIDGE.md) is **not** automatically connected to ChatGPT. Install every Project Source separately. Local [M1 parity](docs/M1_TURN_PARITY.md) does not prove native ChatGPT UX.
 
 ## Evidence, limitations and further reading
 
-Local tests can show particular admission, refusal, attribution, state and receipt invariants. They cannot prove that a claim is independently verified, that an answer is faithful to internal neural reasoning, or that this architecture yields a positive net benefit. An accepted response is **not automatically *correct***. Consciousness, permanent autobiographical memory, native ChatGPT dispatch and externally validated product benefit are not established here.
+Local receipts establish scoped admission, refusal and state, **not** independent truth, neural causality or product benefit. An accepted response is **not automatically *correct***. Consciousness, durable autobiographical memory, native ChatGPT dispatch and independently measured value remain unestablished.
 
 | Question | Authoritative place |
 | --- | --- |
 | **Unica roadmap attiva, primo AND aperto** | [Roadmap unica generata](docs/ROADMAP.md), [contratto canonico](contracts/canonical-roadmap.json) — R10/M1/M2 sono snapshot storici. |
+| **Development history and document map** | [Trajectory of PR1–46](docs/DEVELOPMENT_TRAJECTORY.md), [complete Markdown register](docs/DOCUMENTATION_REGISTER.md), [first developer](docs/MCP_FIRST_DEVELOPER.md). |
 | **K1 — ricevute pubbliche e build attestata** | [Dossier con oracoli e limiti](docs/K1_ASSURANCE.md), [contratto AND](contracts/k1-global-dod.json). K1 ancora OPEN fino alla verifica firmata e alla revisione indipendente. |
 | **Reticolo cognitivo AUDIT4** | [Annex integrale](docs/AUDIT4_ABSORPTION.md), [42 DoD e 39 finding](contracts/audit4-reflection2-source.json) — subordinati alla roadmap unica; nessun esito esterno automaticamente acquisito. |
 | Cognitive responsibilities and generated reference | [Ontology](ontology.json), [Gold Atlas](docs/REFERENCE_GOLD_ATLAS.md) |
@@ -85,4 +86,6 @@ Local tests can show particular admission, refusal, attribution, state and recei
 
 [Diario cognitivo: contratto e limiti](docs/DIARIO_EPISTEMIC_SUPERIORITY.md).
 
-**The central distinction:** the language generator stays internally opaque; the local system that admits and governs its output becomes *partly auditable*. The useful margin, cost and limits must be falsified, not advertised as already measured.
+**Help and contributions:** [repository owner](https://github.com/Luke883i), [issues](https://github.com/Luke883i/iKant-EDU/issues), [developer/change guide](docs/MCP_FIRST_DEVELOPER.md). **License:** no `LICENSE` is committed; do not assume permission to redistribute. 
+
+**In short:** opaque language generation, partly auditable admission; user benefit remains unverified.

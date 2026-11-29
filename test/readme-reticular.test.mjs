@@ -119,7 +119,8 @@ test('S2 trust boundary: no model-internals claim, real runner and no native hoo
  const s=readme();
  assert.match(s,/internal representations opaque|internal representations.*opaque/i);
  assert.match(s,/Node\.js 22\.13\+/);
- assert.match(s,/not.*automatically connected to ChatGPT/i);
+ // Require the actual negated transport claim, not an unrelated earlier 'not'.
+ assert.match(s,/(?:\*\*not\*\*|\bnot) automatically connected to ChatGPT/i);
  assert.match(s,/not automatically \*\*correct\*\*|not automatically \*correct\*|not automatically \*\*correct/i);
  assert.match(s,/Project Source/);
 });

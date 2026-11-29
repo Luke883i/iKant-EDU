@@ -27,6 +27,8 @@ session, inputs and consent, the same core answer, StateVault state and core
 receipt. Different UI, envelopes, advanced tools, OAuth and explicit K2 command
 lanes are NOT asserted to have full parity.
 
+The separate [PR46 plugin/Project shared-UX contract](K4_CHATGPT_PLUGIN_PROJECT_PARITY.md) exercises two local Node/M2 turns and retry with the same six-slot **meaning**, not the actual ChatGPT Project display. The [development trajectory](DEVELOPMENT_TRAJECTORY.md) explains why separate field witnesses are required. Do not replace these K4.E or K4.M obligations with a matching local visual projection.
+
 ## Smallest independent EDU field witness
 
 1. **Install and read back** exact Project instructions, presentation Sources

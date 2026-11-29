@@ -1,6 +1,17 @@
 # Documentation index — iKant-EDU
 
-This index separates **how to use**, **how to operate**, **how it works**, and **what can be reproduced**. The repository records proposed implementations; only actual execution and independent observation can establish external behavior.
+This index uses the four [Diátaxis](https://diataxis.fr/start-here/) needs—**tutorials, how-to, explanation, reference**—without making the index a second roadmap. The repository records source and runtime evidence; actual execution, native ChatGPT UX and human benefit require separate independent observation. The [reader/developer AND-DoD](../contracts/documentation-reader-dod.json) enforces discoverability and refuses to infer external acceptance from documentation.
+
+## Fast route — choose by question
+
+| Reader's question | Minimum authoritative destination |
+| --- | --- |
+| What is the product, what is it **not**? | [Root README](../README.md) |
+| How did it evolve and why these boundaries? | [PR1–46 trajectory](DEVELOPMENT_TRAJECTORY.md) — history, not a second roadmap |
+| How do I run or change code? | [First developer](MCP_FIRST_DEVELOPER.md) |
+| How do I use the ChatGPT Project route? | [Project bootstrap and manual handoff](../project/INSTALL_SESSION_CHAT.md) |
+| What does the private MCP plugin implement today? | [Two-route/one-core contract](K4_CHATGPT_PLUGIN_PROJECT_PARITY.md) — not yet connected |
+| Where is **every** Markdown document? | [Complete classified register](DOCUMENTATION_REGISTER.md) |
 
 ## Roadmap unica — sola sequenza operativa
 
@@ -15,6 +26,7 @@ This index separates **how to use**, **how to operate**, **how it works**, and *
 - [Bootstrap and one verified offline handoff](../project/INSTALL_SESSION_CHAT.md)
 - [K4 EDU Project actual installation and independent field acceptance](EDU_PROJECT_ACCEPTANCE.md) — not an MCP product claim.
 - [Canonical ChatGPT Project instructions](../project/PROMPT.md) — instructions are not execution.
+- [New developer first-turn / code-owner checklist](MCP_FIRST_DEVELOPER.md) — target 15 minutes, not a measured onboarding result.
 
 ## How-to — operate an authorized runtime
 
@@ -27,6 +39,8 @@ This index separates **how to use**, **how to operate**, **how it works**, and *
 - [Epistemic-semantic claim boundaries in the root introduction](../README.md)
 - [Cognitive integration and revisions](S2_COGNITIVE_INTEGRATION.md)
 - [M1 shared turn parity, metrics and negative oracles](M1_TURN_PARITY.md)
+- [Development trajectory and proof ladder](DEVELOPMENT_TRAJECTORY.md) — merged milestones PR1–46, with external gaps.
+- [K2.1–K2.4 cognitive evidence/forecast/delta/consumer chain](K2_LINEAGE_ASSURANCE.md), [precommit](K2_PRECOMMIT_ASSURANCE.md), [delta](K2_COGNITIVE_DELTA_ASSURANCE.md), [consumer](K2_COGNITIVE_CONSUMER_ASSURANCE.md) — source/runner scope.
 - [Engineering self-model and bounded source assurance](SELF_MODEL_ASSURANCE.md)
 - [V5 scientific limits and independent evaluation](V5_CORA_SCIENTIFIC_HARDENING.md)
 - [V5 reviewed-30 evidence ledger](../checks/v5-reviewed-30.json) — assistant-authored assessments, not independent truth.
@@ -38,6 +52,8 @@ This index separates **how to use**, **how to operate**, **how it works**, and *
 - [M2 protocol/security opt-in candidate, 19-DoD, verification and external STOP](M2_SECURITY_PROTOCOL.md)
 - [New developer reproducible first turn and maintenance guide](MCP_FIRST_DEVELOPER.md)
 - [Render deployment-ready sealed Blueprint, operator checklist, SBOM and external connection gate](MCP_RENDER_GATES.md) — default /mcp denied; no automatic deployment.
+- [PR45 measurable Frankfurt/Free OAuth-resource pilot](K3_POST44_RENDER_PILOT.md) — resource metadata, not authorization-server consent.
+- [PR46 private plugin candidate, shared-core UX projection and external parity gate](K4_CHATGPT_PLUGIN_PROJECT_PARITY.md) — code merged, client unconnected.
 - [R10 historical release AND-DoD, not current execution roadmap](../contracts/mcp-release-roadmap-r10.json)
 
 ## Reference — inspect the exact contract
@@ -46,6 +62,8 @@ This index separates **how to use**, **how to operate**, **how it works**, and *
 - [Machine-readable ontology](../ontology.json) — semantic source of truth.
 - [CORA-style runtime and falsification contracts](../contracts/)
 - [Source and runtime tests](../test/)
+- [All Markdown documents by owner and authority class](DOCUMENTATION_REGISTER.md) — exhaustive registry, no second roadmap.
+- [Documentation engineering DoD](../contracts/documentation-reader-dod.json) and [falsifiers](../test/documentation-reticulum.test.mjs) — six SOURCE, four TARGET_RUNTIME and three still-external leaves.
 - [Runtime and adapters](../src/)
 
 `project/PROMPT.md` is the unique Project prompt; **no `PROMPT.txt` duplicate** exists by design. No file in this index changes ChatGPT permissions, grants effects or installs a native runner.

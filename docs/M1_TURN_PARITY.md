@@ -1,6 +1,6 @@
 # M1 — Same turn, same local admission
 
-This is a **bounded engineering contract**, not proof of a ChatGPT installation or public MCP deployment. Source: [M1 machine DoD](../contracts/m1-turn-parity.json). Execution order: [minimal linear roadmap](../contracts/m1-linear-roadmap.json).
+This is a **bounded engineering contract**, not proof of a ChatGPT installation or public MCP deployment. Source: [M1 machine DoD](../contracts/m1-turn-parity.json). The [minimal M1 linear roadmap](../contracts/m1-linear-roadmap.json) is a **historical snapshot**; only [canonical K0–K5](../contracts/canonical-roadmap.json) governs current priorities. The [PR46 shared six-slot local projection](K4_CHATGPT_PLUGIN_PROJECT_PARITY.md) adds a **presentation equivalence check**, not full ChatGPT UX parity.
 
 ## Abstract and global DoD
 
@@ -14,7 +14,7 @@ The interoperable subset is **text-only**, session defaults to `default`, reques
 
 The legacy MCP `remember:true` additionally records bounded cognitive memory. It is **not equivalent** to session-chat archive persistence and must not be silently equated; combining `remember:true` with `persist:true` is refused. Media, feedback, shareMemory, shareMedia and other MCP tools remain outside the common equivalence scope, retaining their own negative authorization tests. The two route envelopes and OneShell metadata legitimately differ; the **core answer, state and local receipt** must match in eligible paired cases.
 
-The 17 Gold, single existing `cognitiveTurn` and `StateVault`, 11 MCP tools, source-qualified offline handoff and local-only network guard remain in force. Self-issued hashes are not customer signatures, truth or neural introspection. No change to OAuth, Render or native ChatGPT integration is claimed.
+The 17 Gold, single existing `cognitiveTurn` and `StateVault`, 11-tool **legacy** MCP interface, modern **one-tool M2** surface, source-qualified offline handoff and local-only network guard remain in force. Self-issued hashes are not customer signatures, truth or neural introspection. No change to OAuth, Render or native ChatGPT integration is claimed.
 
 ## Metrics and canonical proof
 

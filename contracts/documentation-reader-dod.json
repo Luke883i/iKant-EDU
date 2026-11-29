@@ -1,0 +1,181 @@
+{
+  "schema": "ikant-doc-reader-reticulum-dod/1",
+  "repository": "Luke883i/iKant-EDU",
+  "baseline": {
+    "main_head": "245a2a5dc4665660505dbe4c81c085460bf34417",
+    "base_tree": "1f254f649910001ea401f52199dce0689f56b97a",
+    "historic_docs": 43
+  },
+  "authority": "SUBORDINATE_TO_CANONICAL_K0_K5_NOT_A_ROADMAP",
+  "abstract_dod": "A first-time reader can learn what iKant-EDU is and is not, why its bounded admission checks matter, what can actually be executed, how two ChatGPT paths differ, and what is or is not verified; an independent developer can install and run a scoped local turn, locate a single owner, tests and rollback for a change, without undocumented steps or a competing documentation authority.",
+  "engineering_dod": "DOCUMENTATION_ACCEPTED = SOURCE_COMPLETENESS_AND_MINIMALITY AND TARGET_NATIVE_FALSIFICATION AND EXTERNAL_READER_AND_OWNER_ACCEPTANCE",
+  "minimum_information_principle": "Minimize mandatory reading and competing authority, not the count of historical source records. A newcomer can reach each authoritative topic in <=2 Markdown links from root via index/register. Do not delete evidence merely because a document has no static imports.",
+  "logical_model": {
+    "root": "DOCUMENTATION_ACCEPTED",
+    "gates": {
+      "DOCUMENTATION_ACCEPTED": [
+        "SOURCE_COMPLETENESS_AND_MINIMALITY",
+        "TARGET_NATIVE_FALSIFICATION",
+        "EXTERNAL_READER_AND_OWNER_ACCEPTANCE"
+      ],
+      "SOURCE_COMPLETENESS_AND_MINIMALITY": [
+        "D-S01",
+        "D-S02",
+        "D-S03",
+        "D-S04",
+        "D-S05",
+        "D-S06"
+      ],
+      "TARGET_NATIVE_FALSIFICATION": [
+        "D-T01",
+        "D-T02",
+        "D-T03",
+        "D-T04"
+      ],
+      "EXTERNAL_READER_AND_OWNER_ACCEPTANCE": [
+        "D-E01",
+        "D-E02",
+        "D-E03"
+      ]
+    }
+  },
+  "limits": {
+    "max_readme_words_exclusive": 1000,
+    "max_markdown_hops": 2,
+    "one_canonical_roadmap": "contracts/canonical-roadmap.json",
+    "canonical_gold": "ontology.json",
+    "canonical_project_prompt": "project/PROMPT.md",
+    "private_plugin": "integrations/ikant-cognitive-gateway/plugin.json",
+    "external_readers_required": 2
+  },
+  "leaves": [
+    {
+      "id": "D-S01",
+      "layer": "SOURCE",
+      "owner": "README.md",
+      "positive": "What/why, distinct Product/Software/Repository, neural opacity, costs and bounded value claims",
+      "counterexample": "Fake general superiority or neural transparency survives the root test",
+      "oracle": "Root preserved product-first narrative and existing R10 oracles",
+      "status": "REQUIRES_SHA_PINNED_NATIVE_PROOF"
+    },
+    {
+      "id": "D-S02",
+      "layer": "SOURCE",
+      "owner": "README.md",
+      "positive": "First local Node turn has a real dependency install and commands; help/owner/contribution and absent license are stated truthfully",
+      "counterexample": "Missing npm ci or support or undisclosed missing LICENSE",
+      "oracle": "README <=999 words, installation+support+stewardship+license disclosure",
+      "status": "REQUIRES_SHA_PINNED_NATIVE_PROOF"
+    },
+    {
+      "id": "D-S03",
+      "layer": "SOURCE",
+      "owner": "docs/INDEX.md",
+      "positive": "Task-oriented Diataxis tutorial/how-to/explanation/reference routes with single canonical priority and no duplicate prompt owner",
+      "counterexample": "A second roadmap or generated document is presented as hand maintained",
+      "oracle": "One K0-K5 owner, generated Roadmap/Atlas remain source-derived",
+      "status": "REQUIRES_SHA_PINNED_NATIVE_PROOF"
+    },
+    {
+      "id": "D-S04",
+      "layer": "SOURCE",
+      "owner": "docs/DOCUMENTATION_REGISTER.md",
+      "positive": "Every extant Markdown file is classified exactly once, no invented path, two-hop max from root for all registered docs",
+      "counterexample": "Missing/duplicate/outside-target entry, dead link or unreachable specialist",
+      "oracle": "100% Markdown coverage; max2 edges from root via registry",
+      "status": "REQUIRES_SHA_PINNED_NATIVE_PROOF"
+    },
+    {
+      "id": "D-S05",
+      "layer": "SOURCE",
+      "owner": "docs/DEVELOPMENT_TRAJECTORY.md",
+      "positive": "Merged PR1–46 are grouped by causal inflection, not a competing executable roadmap",
+      "counterexample": "Historic SHA presented as live proof, forged deployment or false UX parity",
+      "oracle": "Eight traced phases, explicit SOURCE/TARGET_RUNTIME/EXTERNAL",
+      "status": "REQUIRES_SHA_PINNED_NATIVE_PROOF"
+    },
+    {
+      "id": "D-S06",
+      "layer": "SOURCE",
+      "owner": "docs/K4_CHATGPT_PLUGIN_PROJECT_PARITY.md",
+      "positive": "K4.E Project/ZIP/runner, K4.M OAuth+MCP and K4.P local text parity remain distinct",
+      "counterexample": "Local test wrongly marketed as installed ChatGPT or independently measured UX",
+      "oracle": "Existing K4 owner/contract is preserved",
+      "status": "REQUIRES_SHA_PINNED_NATIVE_PROOF"
+    },
+    {
+      "id": "D-T01",
+      "layer": "TARGET_RUNTIME",
+      "owner": "test/documentation-reticulum.test.mjs",
+      "positive": "Native test checks actual filesystem inventory, links, required reader routes and normative owners",
+      "counterexample": "Delete/duplicate/redirect docs, remove usage path or impersonate signed release",
+      "oracle": "Actual Node test, no skipped matched oracle",
+      "status": "REQUIRES_SHA_PINNED_NATIVE_PROOF"
+    },
+    {
+      "id": "D-T02",
+      "layer": "TARGET_RUNTIME",
+      "owner": "scripts/readme-reticular-mutants.py",
+      "positive": "All existing README and Atlas physical mutations are killed by their named positive baselines",
+      "counterexample": "native_hook_promoted survives an incidental earlier 'not' in README",
+      "oracle": "Exact native-hook denial mutation killed; no semantic test weakening",
+      "status": "REQUIRES_SHA_PINNED_NATIVE_PROOF"
+    },
+    {
+      "id": "D-T03",
+      "layer": "TARGET_RUNTIME",
+      "owner": "test/documentation-reticulum.test.mjs",
+      "positive": "Independent temporary Markdown lesions demonstrably produce red tests for omission, duplicate, invalid target, false external pass and missing onboarding",
+      "counterexample": "A negative mutation survives despite baseline green",
+      "oracle": "All source lesions refuted; no self-fulfilling CI claim",
+      "status": "REQUIRES_SHA_PINNED_NATIVE_PROOF"
+    },
+    {
+      "id": "D-T04",
+      "layer": "TARGET_RUNTIME",
+      "owner": ".github/workflows/ci.yml",
+      "positive": "Pinned PR HEAD test, falsify, MCP SDK and K1 controls all complete with zero required failures",
+      "counterexample": "Any failing check or stale previous-SHA success used as acceptance",
+      "oracle": "GitHub Actions SUCCESS on exact PR HEAD; outputs read back",
+      "status": "REQUIRES_SHA_PINNED_NATIVE_PROOF"
+    },
+    {
+      "id": "D-E01",
+      "layer": "EXTERNAL",
+      "owner": "docs/MCP_FIRST_DEVELOPER.md",
+      "positive": "Two independent new developers perform a qualified first local turn and identify owner, negative oracle and rollback unassisted",
+      "counterexample": "A test fixture or internal contributor counted as a human newcomer",
+      "oracle": "Two users; median first-success <=15min target, not a proven fact",
+      "status": "BLOCKED_EXTERNAL"
+    },
+    {
+      "id": "D-E02",
+      "layer": "EXTERNAL",
+      "owner": "docs/EDU_PROJECT_ACCEPTANCE.md",
+      "positive": "Independent reader distinguishes source/test evidence from actual ChatGPT UX/deployment and accurately navigates both routes",
+      "counterexample": "A local semantic projection accepted as human UX or browser installation",
+      "oracle": "Two actual independent reader audits with zero critical authority confusion",
+      "status": "BLOCKED_EXTERNAL"
+    },
+    {
+      "id": "D-E03",
+      "layer": "EXTERNAL",
+      "owner": "README.md",
+      "positive": "Repository owner clarifies redistribution license / contribution policy and independent reviewer accepts public statements",
+      "counterexample": "Absence of LICENSE silently treated as permissive open source",
+      "oracle": "Separate explicit owner/reviewer decision; no automatic promotion",
+      "status": "BLOCKED_EXTERNAL"
+    }
+  ],
+  "current_result": "BLOCKED_EXTERNAL",
+  "scope": "SOURCE_AND_TARGET_NATIVE_CHECKS_ONLY",
+  "exclusions": [
+    "NO_NEW_CORE_OR_WRITER",
+    "NO_SECOND_ACTIVE_ROADMAP",
+    "NO_FORGED_LICENSE",
+    "NO_CHATGPT_CONNECTION_CLAIM",
+    "NO_EXTERNAL_UX_PASS_FROM_SOURCE_CI",
+    "NO_HUMAN_REVIEW_FROM_HASH"
+  ],
+  "rollback": "Revert only additive documentation contract, root/index/hub edits and source tests. Original core, generated Roadmap/Atlas, release authority and external installations remain untouched."
+}
