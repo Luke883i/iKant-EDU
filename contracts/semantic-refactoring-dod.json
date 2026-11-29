@@ -1,0 +1,278 @@
+{
+  "schema": "ikant-semantic-rename-archive-dod/1",
+  "target_repo": "Luke883i/iKant-EDU",
+  "source_branch": "audit/semantic-d0-d6-falsification-20261129",
+  "source_sha": "2f99d5ac8806a7c5bd90590ecc57137d7edb9bfb",
+  "source_tree": "431a6807d0f31f030c82e0843543bc37a0d167f8",
+  "base_main_sha": "27a0aa6d8655bbceb2774dc8565a1cb8a3473d02",
+  "mode": "SOURCE_AND_TARGET_NATIVE_SCOPED_WITH_EXTERNAL_BLOCKERS",
+  "abstract_dod": "Every accepted human-facing name and legacy archival decision in a declared bounded slice must preserve target-owned executable and navigation contracts, original historical bytes, known internal consumers, and a reversible path, with independent negative tests, numerical acceptance metrics and exact Git provenance; it must not claim unknown external consumers or a global architecture minimum are proven absent.",
+  "root": "SCOPED_RENAME_ARCHIVE_READY",
+  "root_operator": "AND_NONCOMPENSATING",
+  "global_root": "GLOBAL_RENAME_ARCHIVE_ACCEPTED_REQUIRES_SCOPED_AND_EXTERNAL",
+  "global_result": "BLOCKED_EXTERNAL",
+  "scope": {
+    "rename": {
+      "path": ".github/workflows/k3-s0-operator-probe.yml",
+      "old_name": "K3 S0 sealed operator probe",
+      "new_name": "Check sealed service availability",
+      "ownership": "Operator-only sealed HTTP check",
+      "workflow_file_rename": "FORBIDDEN_WITHOUT_EXTERNAL_CLIENT_CHECK",
+      "job_rename": "FORBIDDEN_WITHOUT_REQUIRED_CHECK_READBACK"
+    },
+    "archive": {
+      "old_path": "docs/PR15_ONESHELL_VOICE_V2.md",
+      "archived_path": "archive/legacy/docs/PR15_ONESHELL_VOICE_V2.md",
+      "preservation": "EXACT_GIT_BYTES",
+      "compatibility": "KEEP_OLD_PATH_AS_LINK",
+      "historical": "HISTORICAL_NOT_LIVE_OWNER"
+    },
+    "external": [
+      "PRIVATE_WORKFLOW_DISPATCH_CALLERS_UNKNOWN",
+      "REQUIRED_CHECK_AND_HOST_CLIENT_REVIEW_OPEN",
+      "PUBLIC_WEB_LINK_READERS_MAY_REQUIRE_OLD_BYTES"
+    ]
+  },
+  "gate_ids": [
+    "R0",
+    "R1",
+    "R2",
+    "R3",
+    "R4",
+    "R5",
+    "R6",
+    "R7"
+  ],
+  "dod": [
+    {
+      "id": "R0",
+      "name": "Git origin and bounded change identity",
+      "deps": [],
+      "oracle": "Git ancestor and exact preimage blob/readback",
+      "metric": "base_blob_match",
+      "threshold": "1/1 scoped original object SHA matches",
+      "negative": "Mutate the pinned original SHA",
+      "checklist": [
+        "Pin source PR52 commit and tree",
+        "Read original workflow and dossier blobs",
+        "Reject a history-free checkout"
+      ],
+      "source": "GIT_BLOB",
+      "runtime": "NODE_CHECKOUT",
+      "external": "BLOCKED_EXTERNAL"
+    },
+    {
+      "id": "R1",
+      "name": "Human-readable, concept-stable workflow name",
+      "deps": [
+        "R0"
+      ],
+      "oracle": "Compare proposed title to phase-code-free expected string",
+      "metric": "human_label_compliant",
+      "threshold": "1/1 proposed display name uses no phase identifier",
+      "negative": "Put K3 S0 back in the displayed workflow title",
+      "checklist": [
+        "Distinguish phase codes from protocol versions",
+        "Use universal capability language",
+        "Do not rename file ID or job IDs"
+      ],
+      "source": "WORKFLOW_YAML",
+      "runtime": "CI_CONFIG",
+      "external": "BLOCKED_EXTERNAL"
+    },
+    {
+      "id": "R2",
+      "name": "Known consumers and path closure",
+      "deps": [
+        "R0",
+        "R1"
+      ],
+      "oracle": "Static exact-path consumer audit, all register links resolve",
+      "metric": "known_broken_paths",
+      "threshold": "0 broken tracked-source paths, unknown external kept UNKNOWN",
+      "negative": "Remove the original document compatibility link",
+      "checklist": [
+        "Preserve current workflow file path",
+        "Preserve old document public path",
+        "Verify referenced Markdown destinations",
+        "Keep external consumer acceptance open"
+      ],
+      "source": "TRACKED_FILES",
+      "runtime": "CHECK_LINKS",
+      "external": "BLOCKED_EXTERNAL"
+    },
+    {
+      "id": "R3",
+      "name": "Workflow semantic equivalence",
+      "deps": [
+        "R1",
+        "R2"
+      ],
+      "oracle": "Byte-identical workflow after replacing exactly the one top-level display name",
+      "metric": "non_name_workflow_changes",
+      "threshold": "0 changed non-name lines; same dispatch, permissions, job and commands",
+      "negative": "Mutate the script or dispatch while keeping the title",
+      "checklist": [
+        "Assert all non-title bytes unchanged",
+        "Preserve manual dispatch",
+        "Preserve sealed mode and absence of deployment"
+      ],
+      "source": "WORKFLOW_BASELINE",
+      "runtime": "NATIVE_WORKFLOW_TEST",
+      "external": "BLOCKED_EXTERNAL"
+    },
+    {
+      "id": "R4",
+      "name": "Historical evidence preservation and discoverable archive",
+      "deps": [
+        "R0",
+        "R2"
+      ],
+      "oracle": "Compare archive to original Git blob, resolve original-path shim and document register",
+      "metric": "archive_byte_fidelity",
+      "threshold": "100% original bytes, 1 archive, 1 shim, 1 registry entry each",
+      "negative": "Change one byte in archived history",
+      "checklist": [
+        "Archive without editing historical proof",
+        "Leave a working link at the old location",
+        "Register archived and compatibility documents once",
+        "Do not claim whole-repository size reduction"
+      ],
+      "source": "GIT_ARCHIVE_BLOB",
+      "runtime": "MARKDOWN_READBACK",
+      "external": "BLOCKED_EXTERNAL"
+    },
+    {
+      "id": "R5",
+      "name": "Independent positive, negative and mutation oracles",
+      "deps": [
+        "R1",
+        "R2",
+        "R3",
+        "R4"
+      ],
+      "oracle": "Real target-native tests plus physically mutated source copies",
+      "metric": "mutation_kill_rate",
+      "threshold": "6/6 specified relevant mutations detected; zero survivors in declared set",
+      "negative": "Disable an oracle or forge external acceptance",
+      "checklist": [
+        "Test intact candidate",
+        "Mutate name, executable workflow, archive and shim",
+        "Test duplicate registry and forged owner approval",
+        "Record survivor count"
+      ],
+      "source": "MUTANT_SPECS",
+      "runtime": "NODE_TEST_AND_CI",
+      "external": "BLOCKED_EXTERNAL"
+    },
+    {
+      "id": "R6",
+      "name": "Measured scope and acceptance checklist",
+      "deps": [
+        "R0",
+        "R1",
+        "R2",
+        "R3",
+        "R4",
+        "R5"
+      ],
+      "oracle": "Machine-derived metrics and checklist linked to each gate",
+      "metric": "scoped_gate_coverage",
+      "threshold": "8/8 gates with thresholds, oracle, counterexample and checklist; no averaged PASS",
+      "negative": "Delete a necessary DoD or lower a threshold",
+      "checklist": [
+        "Compute every metric on exact SHA",
+        "Keep every AND leaf distinct",
+        "Fail on missing or false metrics"
+      ],
+      "source": "CONTRACT",
+      "runtime": "METRIC_REPORT",
+      "external": "BLOCKED_EXTERNAL"
+    },
+    {
+      "id": "R7",
+      "name": "Rollback, owner and external acceptance boundary",
+      "deps": [
+        "R0",
+        "R2",
+        "R3",
+        "R4",
+        "R6"
+      ],
+      "oracle": "Reconstruct old workflow/docs from pinned original Git blobs and refuse external self-approval",
+      "metric": "rollback_reconstruction",
+      "threshold": "2/2 original artifacts reconstructable; 0 external self approvals",
+      "negative": "Claim green CI equals external owner acceptance",
+      "checklist": [
+        "Check Git-preserved originals",
+        "Keep PR draft without merge",
+        "Obtain real owner review for workflow display and legacy consumers",
+        "Do not erase historical Git chain"
+      ],
+      "source": "PINNED_HISTORY",
+      "runtime": "ROLLBACK_ORACLE",
+      "external": "BLOCKED_EXTERNAL"
+    }
+  ],
+  "checklist_policy": {
+    "required_fields": [
+      "id",
+      "name",
+      "deps",
+      "oracle",
+      "metric",
+      "threshold",
+      "negative",
+      "checklist",
+      "source",
+      "runtime",
+      "external"
+    ],
+    "every_gate_required": true,
+    "all_gate_dependencies_must_precede_dependents": true,
+    "acceptance_scope": "PASS_SCOPED_ONLY_IF_ALL_SOURCE_AND_RUNTIME_ORACLES_GREEN",
+    "external_acceptance": "INDEPENDENT_HUMAN_AND_LIVE_CLIENT_REQUIRED",
+    "claims_are_not_execution": true
+  },
+  "success_metrics": {
+    "base_blob_match": {
+      "target": 1,
+      "unit": "fraction"
+    },
+    "human_label_compliant": {
+      "target": 1,
+      "unit": "fraction"
+    },
+    "known_broken_paths": {
+      "target": 0,
+      "unit": "count"
+    },
+    "non_name_workflow_changes": {
+      "target": 0,
+      "unit": "changed_lines"
+    },
+    "archive_byte_fidelity": {
+      "target": 1,
+      "unit": "fraction"
+    },
+    "mutation_kill_rate": {
+      "target": 1,
+      "unit": "fraction"
+    },
+    "scoped_gate_coverage": {
+      "target": 1,
+      "unit": "fraction"
+    },
+    "rollback_reconstruction": {
+      "target": 1,
+      "unit": "fraction"
+    }
+  },
+  "prohibition": [
+    "NO_UNPROVEN_EXTERNAL_CONSUMER_CLOSURE",
+    "NO_UNAUTHORIZED_MERGE",
+    "NO_GLOBAL_MINIMALITY_FROM_FINITE_SAMPLE",
+    "NO_MISSING_ORACLE_IS_PASS",
+    "NO_HISTORY_DELETION"
+  ]
+}
