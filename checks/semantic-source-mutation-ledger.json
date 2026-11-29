@@ -1,0 +1,79 @@
+{
+  "schema": "ikant-semantic-source-physical-mutant-readback/1",
+  "repo": "Luke883i/iKant-EDU",
+  "source_head": "8b2f79b7a14dfaf0d175e7ab5cfdb6390bb7c6eb",
+  "mutant_store": "REAL_GITHUB_GIT_BLOBS_UNREFERENCED_DO_NOT_MERGE",
+  "scope": "SOURCE_LEVEL_INDEPENDENT_PREDICATES_ONLY",
+  "owner_approval": "NOT_ATTESTED",
+  "target_native": "NOT_ATTESTED_BY_THIS_LEDGER",
+  "external": "BLOCKED_EXTERNAL",
+  "attempted": 7,
+  "source_mutations_detected": 7,
+  "mutant_survivors": 0,
+  "measure": "7/7 scoped source predicates; this is not a target runtime mutation score",
+  "blobs": [
+    {
+      "id": "phase_label",
+      "path": ".github/workflows/k3-s0-operator-probe.yml",
+      "source_blob": "eaef50cb83626369399d372c7bc380c55011c746",
+      "mutant_blob": "490cbda92512904a15e28a245507637d304e018c",
+      "expected_oracle": "R1_HUMAN_NAME_NOT_APPROVED",
+      "exact_git_blob_readback": true,
+      "independent_source_predicate_detected": true
+    },
+    {
+      "id": "workflow_command",
+      "path": ".github/workflows/k3-s0-operator-probe.yml",
+      "source_blob": "eaef50cb83626369399d372c7bc380c55011c746",
+      "mutant_blob": "984e71e40eeb757e2316dabfed34ec15e2c53004",
+      "expected_oracle": "R3_WORKFLOW_EXECUTABLE_DRIFT",
+      "exact_git_blob_readback": true,
+      "independent_source_predicate_detected": true
+    },
+    {
+      "id": "archive_corruption",
+      "path": "archive/legacy/docs/PR15_ONESHELL_VOICE_V2.md",
+      "source_blob": "4676ae4a8a6d66b9a925561207854aafaca6e9b1",
+      "mutant_blob": "6b4beac25c1fdecc03843fa53ef4c24736759d39",
+      "expected_oracle": "R4_ARCHIVE_BYTES_CHANGED",
+      "exact_git_blob_readback": true,
+      "independent_source_predicate_detected": true
+    },
+    {
+      "id": "legacy_link_break",
+      "path": "docs/PR15_ONESHELL_VOICE_V2.md",
+      "source_blob": "1d92f1a0ce10c5d04990eb5aa86f33961717e763",
+      "mutant_blob": "5fc3929e5530e54a541fd9fac461cf1d9d1fbd57",
+      "expected_oracle": "R2_COMPATIBILITY_LINK_MISSING",
+      "exact_git_blob_readback": true,
+      "independent_source_predicate_detected": true
+    },
+    {
+      "id": "duplicate_register",
+      "path": "docs/DOCUMENTATION_REGISTER.md",
+      "source_blob": "9224df9069c782224c55bd4b6589a26a61306e08",
+      "mutant_blob": "6228b3caeb678e6fbd2c805268e6c5014a7a4e22",
+      "expected_oracle": "R4_DOCUMENT_REGISTER_NOT_EXACT",
+      "exact_git_blob_readback": true,
+      "independent_source_predicate_detected": true
+    },
+    {
+      "id": "stale_runbook",
+      "path": "docs/MCP_RENDER_GATES.md",
+      "source_blob": "146b4922aa0099628e8dab8566591de02109b1c3",
+      "mutant_blob": "24325a88fe1a51f3b64df001f399d4e034239320",
+      "expected_oracle": "R2_KNOWN_WORKFLOW_CONSUMER_UNMIGRATED",
+      "exact_git_blob_readback": true,
+      "independent_source_predicate_detected": true
+    },
+    {
+      "id": "forged_acceptance",
+      "path": "contracts/semantic-refactoring-dod.json",
+      "source_blob": "9b2504b3c8182d04e4ff8e65c2f2a72937f467e9",
+      "mutant_blob": "bfb082a732fc320d0608462b8f005cba02537d0f",
+      "expected_oracle": "R7_UNAUTHORIZED_GLOBAL_ACCEPTANCE",
+      "exact_git_blob_readback": true,
+      "independent_source_predicate_detected": true
+    }
+  ]
+}
