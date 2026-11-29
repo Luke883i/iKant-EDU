@@ -192,6 +192,39 @@ function renderK3HardeningOverlay(p){
  `replay dopo riavvio \`${p.restart_idempotency}\`; release umana \`${p.human_release}\`.\n`;
 }
 
+export function verifyK3ReleaseCandidateOverlay(c){
+ const p=c?.k3_release_candidate,errors=[];
+ if(p?.schema!=='ikant-k3-local-release-candidate/1'||
+    p?.authority!=='SUBORDINATE_TO_SINGLE_CANONICAL_ROADMAP'||
+    p?.parent_main!=='38374dc27a26c661721b70c5c2ea67f2b229cbcc'||
+    p?.parent_tree!=='51834cde17d8a4bc48be9807f8bdf5dccff9cbd8'||
+    p?.slice!=='K3.RELEASE_CANDIDATE'||p?.status!=='CANDIDATE_REQUIRES_TARGET_CI'||
+    p?.contract!=='contracts/k3-release-candidate-dod.json'||
+    p?.source_oracle!=='node scripts/k3-release-check.mjs'||
+    p?.native_oracle!=='node --test test/k3-release-candidate.test.mjs'||
+    p?.negative_oracle!=='node scripts/k3-release-mutants.mjs')errors.push('K3R_SOURCE_GRAPH_DRIFT');
+ if(p?.source_scope!=='PINNED_K1_ARCHIVE_AND_LOCAL_M2_STARTUP_ONLY'||
+    p?.global_k3!=='NOT_DEPLOYED'||p?.external_oauth!=='BLOCKED_EXTERNAL'||
+    p?.public_ingress!=='NOT_DEPLOYED'||p?.signed_live_release!=='NOT_ATTESTED'||
+    p?.rollback_real_image!=='NOT_RUN'||p?.human_release!=='NOT_GRANTED'||
+    p?.next_local_slice!=='K3.STAGING_EXTERNAL_GATE'||p?.no_second_roadmap!==true)
+   errors.push('K3R_FALSE_DEPLOYMENT');
+ return errors;
+}
+function renderK3ReleaseCandidateOverlay(p){
+ return `\n## K3.RELEASE_CANDIDATE — local executable, no deployment\n\n`+
+ `**Parent main:** \`${p.parent_main}\` (tree \`${p.parent_tree}\`). `+
+ `**Slice:** \`${p.slice}\` — \`${p.status}\`; `+
+ `contract: [K3 release AND DoD](../${p.contract}).\n\n`+
+ `**Target-owned oracles:** \`${p.source_oracle}\` · \`${p.native_oracle}\` · \`${p.negative_oracle}\`. `+
+ `The existing K1 source archive boots the existing M2 owner on loopback after source-byte checks. `+
+ `An ephemeral restart never attests durable replay.\n\n`+
+ `**External stop:** K3 \`${p.global_k3}\`, OAuth \`${p.external_oauth}\`, `+
+ `public ingress \`${p.public_ingress}\`, live signed release \`${p.signed_live_release}\`, `+
+ `real image rollback \`${p.rollback_real_image}\`, human release \`${p.human_release}\`. `+
+ `**Next:** \`${p.next_local_slice}\` only after authorized external identity and release owners.\n`;
+}
+
 export function renderCanonicalRoadmap(c){
  const f=x=>x.replace(/\|/g,"\\|").replace(/\n/g," ");
  const rows=c.stages.map(x=>"| **"+x.id+" · "+f(x.title)+"** | "+x.status+" | "+f(x.actor)+" | "+f(x.positive)+" |").join("\n");
@@ -200,14 +233,15 @@ export function renderCanonicalRoadmap(c){
  const withLocal=base.replace('\n## Fonti archiviate (non roadmap attive)\n',renderLocalDeliveryOverlay(c.local_delivery)+'\n## Fonti archiviate (non roadmap attive)\n');
  const withK3=withLocal.replace('\n## Fonti archiviate (non roadmap attive)\n',renderK3PreflightOverlay(c.k3_preflight)+'\n## Fonti archiviate (non roadmap attive)\n');
  const withK3H=withK3.replace('\n## Fonti archiviate (non roadmap attive)\n',renderK3HardeningOverlay(c.k3_hardening)+'\n## Fonti archiviate (non roadmap attive)\n');
- const prior=c.audit4 ? withK3H.replace('\n## Fonti archiviate (non roadmap attive)\n',audit4Section(c.audit4)+'\n## Fonti archiviate (non roadmap attive)\n') : withK3H;
+ const withK3R=withK3H.replace('\n## Fonti archiviate (non roadmap attive)\n',renderK3ReleaseCandidateOverlay(c.k3_release_candidate)+'\n## Fonti archiviate (non roadmap attive)\n');
+ const prior=c.audit4 ? withK3R.replace('\n## Fonti archiviate (non roadmap attive)\n',audit4Section(c.audit4)+'\n## Fonti archiviate (non roadmap attive)\n') : withK3R;
  const body=c.refactor_hypothesis?prior+renderCognitiveRefactor(c.refactor_hypothesis):prior;
  const priorText=c.refactor_hypothesis?.continuation?body+renderContinuationPolicy(c.refactor_hypothesis.continuation):body;
  return c.refactor_hypothesis?.local_work_policy?priorText+renderLocalWorkPolicy(c.refactor_hypothesis.local_work_policy):priorText;
 }
 
 export function verifyCanonicalRoadmap(c,{legacySources=null}={}){
- const errors=[...verifyLocalDeliveryOverlay(c),...verifyK3PreflightOverlay(c),...verifyK3HardeningOverlay(c)];
+ const errors=[...verifyLocalDeliveryOverlay(c),...verifyK3PreflightOverlay(c),...verifyK3HardeningOverlay(c),...verifyK3ReleaseCandidateOverlay(c)];
  const ids=['K0','K1','K2','K3','K4','K5'];
  if(c?.schema!=='ikant-edu-canonical-roadmap/1'||c?.authority!=='SINGLE_LIVE_EXECUTION_PLAN')errors.push('CANONICAL_AUTHORITY_MISSING');
  if(!Array.isArray(c?.stages)||c.stages.length!==6)return [...errors,'STAGE_COUNT_DRIFT'];

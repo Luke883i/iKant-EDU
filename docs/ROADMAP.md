@@ -116,6 +116,14 @@ Questa sezione aggiorna la realizzazione K2 del software senza cambiare la basel
 
 **Confini:** K3 globale `NOT_DEPLOYED`; OAuth `BLOCKED_EXTERNAL`; Render `NOT_DEPLOYED`; replay dopo riavvio `NOT_ATTESTED`; release umana `NOT_GRANTED`.
 
+## K3.RELEASE_CANDIDATE — local executable, no deployment
+
+**Parent main:** `38374dc27a26c661721b70c5c2ea67f2b229cbcc` (tree `51834cde17d8a4bc48be9807f8bdf5dccff9cbd8`). **Slice:** `K3.RELEASE_CANDIDATE` — `CANDIDATE_REQUIRES_TARGET_CI`; contract: [K3 release AND DoD](../contracts/k3-release-candidate-dod.json).
+
+**Target-owned oracles:** `node scripts/k3-release-check.mjs` · `node --test test/k3-release-candidate.test.mjs` · `node scripts/k3-release-mutants.mjs`. The existing K1 source archive boots the existing M2 owner on loopback after source-byte checks. An ephemeral restart never attests durable replay.
+
+**External stop:** K3 `NOT_DEPLOYED`, OAuth `BLOCKED_EXTERNAL`, public ingress `NOT_DEPLOYED`, live signed release `NOT_ATTESTED`, real image rollback `NOT_RUN`, human release `NOT_GRANTED`. **Next:** `K3.STAGING_EXTERNAL_GATE` only after authorized external identity and release owners.
+
 ## AUDIT4 — assorbimento semantico subordinato
 
 **Unica autorità di checkpoint:** questo contratto canonico K0–K5. [Registro integrale AUDIT4](AUDIT4_ABSORPTION.md) (derivato), [42 DoD e 39 finding originali](../contracts/audit4-reflection2-source.json), [indice di 55 evidenze](../contracts/audit4-evidence-index.json).
