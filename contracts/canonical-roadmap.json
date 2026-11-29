@@ -972,5 +972,26 @@
     "first_global_blocker": "K1:R01_PUBLIC_RECEIPT",
     "no_second_roadmap": true,
     "release_authority": "NOT_GRANTED"
+  },
+  "k3_render_readiness": {
+    "schema": "ikant-k3-render-readiness-overlay/1",
+    "authority": "SUBORDINATE_TO_SINGLE_CANONICAL_ROADMAP",
+    "base_head": "2192e4479e2bf737ffb634094e9d40d777d87f2f",
+    "base_tree": "5625f9db9afe8386804c756d65c5509eff81a62c",
+    "slice": "K3.RENDER_DEPLOYMENT_READINESS",
+    "status": "CANDIDATE_SOURCE_AND_RUNTIME_ONLY",
+    "contract": "contracts/k3-render-deployment-readiness-dod.json",
+    "source_oracle": "node scripts/k3-render-readiness-check.mjs",
+    "runtime_oracle": "node --test test/render-ingress.test.mjs",
+    "negative_oracle": "node scripts/k3-render-readiness-mutants.mjs",
+    "default_admission": "SEALED_MCP_503",
+    "deployment": "NOT_RUN",
+    "live_signed_release": "NOT_ATTESTED",
+    "external_oauth": "BLOCKED_EXTERNAL",
+    "k3_global": "NOT_DEPLOYED",
+    "k4_global": "NOT_CONNECTED",
+    "user_reported_edu": "DONE_REPORTED_NOT_INDEPENDENTLY_ATTESTED",
+    "next_external_step": "K3.STAGING_EXTERNAL_GATE",
+    "no_second_roadmap": true
   }
 }

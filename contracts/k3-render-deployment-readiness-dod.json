@@ -1,0 +1,269 @@
+{
+  "schema": "ikant-k3-render-deployment-readiness-dod/1",
+  "authority": "SUBORDINATE_TO_CANONICAL_K0_K5",
+  "target": "Luke883i/iKant-EDU",
+  "base_head": "2192e4479e2bf737ffb634094e9d40d777d87f2f",
+  "base_tree": "5625f9db9afe8386804c756d65c5509eff81a62c",
+  "slice": "K3.RENDER_DEPLOYMENT_READINESS",
+  "abstract_dod": "The iKant-EDU product, repository and software provide a reproducible and operator-readable Render staging deployment route that binds the Render port but exposes no MCP by default, and that can forward only individually scoped, signed, bounded ephemeral text turns through the existing loopback M2 gateway once explicitly configured and independently authorized; no local artifact, healthy URL, self-reported acknowledgement, CI result, mock issuer or manual deployment substitutes for real OAuth, consent, live release identity, rollback or ChatGPT acceptance.",
+  "global_engineering_dod": "K3_RENDER_READY = SOURCE AND TARGET_RUNTIME AND EXTERNAL. SOURCE pins a single canonical K0-K5 roadmap, manual-only Render Blueprint, Node runtime and existing single-core architecture with no secrets in source, plus source-/test-owned oracles. TARGET_RUNTIME boots a sealed public adapter with no tool exposed, denies invalid authorization/source/ingress configurations, forwards only a bounded request to the loopback M2 owner under a pinned EdDSA verifier, maintains isolated identities, same-process replay and documented ephemeral restart limitations. EXTERNAL requires separately operated real OAuth and consent/revocation, manual Render owner and security approval, independent TLS/live digest/client evidence and real image rollback; until witnessed, global K3 stays NOT_DEPLOYED and K4.M NOT_CONNECTED.",
+  "acceptance": "STRICT_SOURCE_AND_RUNTIME_AND_EXTERNAL",
+  "global_gates": [
+    {
+      "id": "SOURCE",
+      "leaves": [
+        "S01",
+        "S02",
+        "S03",
+        "S04"
+      ],
+      "status": "REQUIRES_TARGET_NATIVE_ORACLE"
+    },
+    {
+      "id": "TARGET_RUNTIME",
+      "leaves": [
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06"
+      ],
+      "status": "REQUIRES_TARGET_NATIVE_ORACLE"
+    },
+    {
+      "id": "EXTERNAL",
+      "leaves": [
+        "X01",
+        "X02",
+        "X03",
+        "X04"
+      ],
+      "status": "BLOCKED_EXTERNAL"
+    }
+  ],
+  "intermediates": [
+    {
+      "id": "I_BLUEPRINT",
+      "leaves": [
+        "S01",
+        "S04"
+      ]
+    },
+    {
+      "id": "I_PROVENANCE",
+      "leaves": [
+        "S02",
+        "S03"
+      ]
+    },
+    {
+      "id": "I_SEALED",
+      "leaves": [
+        "T01"
+      ]
+    },
+    {
+      "id": "I_ADMISSION",
+      "leaves": [
+        "T02",
+        "T03"
+      ]
+    },
+    {
+      "id": "I_BOUNDARY",
+      "leaves": [
+        "T04",
+        "T05",
+        "T06"
+      ]
+    },
+    {
+      "id": "I_EXTERNAL",
+      "leaves": [
+        "X01",
+        "X02",
+        "X03",
+        "X04"
+      ]
+    }
+  ],
+  "leaves": [
+    {
+      "id": "S01",
+      "layer": "SOURCE",
+      "intermediate": "I_BLUEPRINT",
+      "owner": "render.yaml",
+      "positive": "Manual-only one-instance Node 22 Blueprint, sealed by default, no secret value.",
+      "negative": "Autodeploy or extra instances allow unapproved release or replay fork.",
+      "oracle": "node scripts/k3-render-readiness-check.mjs",
+      "rollback": "Revert Blueprint or leave service disconnected.",
+      "status": "REQUIRES_TARGET_NATIVE_ORACLE"
+    },
+    {
+      "id": "S02",
+      "layer": "SOURCE",
+      "intermediate": "I_PROVENANCE",
+      "owner": ".node-version",
+      "positive": "Pinned Render Node matches supported source APIs and clean npm ci.",
+      "negative": "Node major version drifts or install scripts execute unexpectedly.",
+      "oracle": "node --test test/render-ingress.test.mjs",
+      "rollback": "Restore reviewed Node pin and lock.",
+      "status": "REQUIRES_TARGET_NATIVE_ORACLE"
+    },
+    {
+      "id": "S03",
+      "layer": "SOURCE",
+      "intermediate": "I_PROVENANCE",
+      "owner": "contracts/canonical-roadmap.json",
+      "positive": "K3 readiness remains subordinate and global K3 NOT_DEPLOYED; K4.E independent of Render.",
+      "negative": "A healthy sealed URL is declared a deployed connected MCP product.",
+      "oracle": "node scripts/canonical-roadmap-check.mjs --check",
+      "rollback": "Revert canonical overlay, not original roadmap.",
+      "status": "REQUIRES_TARGET_NATIVE_ORACLE"
+    },
+    {
+      "id": "S04",
+      "layer": "SOURCE",
+      "intermediate": "I_BLUEPRINT",
+      "owner": ".github/workflows/ci.yml",
+      "positive": "Native ingress and physical adversarial checks vote before merge.",
+      "negative": "CI omission hides unsafe public activation.",
+      "oracle": "node scripts/k3-render-readiness-check.mjs",
+      "rollback": "Reinstate target-owned CI gate.",
+      "status": "REQUIRES_TARGET_NATIVE_ORACLE"
+    },
+    {
+      "id": "T01",
+      "layer": "TARGET_RUNTIME",
+      "intermediate": "I_SEALED",
+      "owner": "src/render-ingress.mjs",
+      "positive": "Render public listener starts sealed; health is minimal and /mcp returns 503.",
+      "negative": "A default config exposes tool list or authenticates implicitly.",
+      "oracle": "node --test test/render-ingress.test.mjs",
+      "rollback": "Restore sealed default and stop service.",
+      "status": "REQUIRES_TARGET_NATIVE_ORACLE"
+    },
+    {
+      "id": "T02",
+      "layer": "TARGET_RUNTIME",
+      "intermediate": "I_ADMISSION",
+      "owner": "src/render-ingress.mjs",
+      "positive": "Explicit operator mode and exact expected Render commit are required before startup.",
+      "negative": "Wrong SHA or absent operator acknowledgement enables MCP.",
+      "oracle": "node --test test/render-ingress.test.mjs",
+      "rollback": "Set sealed and remove admission env.",
+      "status": "REQUIRES_TARGET_NATIVE_ORACLE"
+    },
+    {
+      "id": "T03",
+      "layer": "TARGET_RUNTIME",
+      "intermediate": "I_ADMISSION",
+      "owner": "src/m2-identity.mjs",
+      "positive": "Pinned Ed25519 JWT issuer, audience, expiry and scope are checked by existing M2.",
+      "negative": "Forged token, wrong issuer or broad scope discovers tools.",
+      "oracle": "node --test test/render-ingress.test.mjs",
+      "rollback": "Rotate issuer keys and revert to sealed.",
+      "status": "REQUIRES_TARGET_NATIVE_ORACLE"
+    },
+    {
+      "id": "T04",
+      "layer": "TARGET_RUNTIME",
+      "intermediate": "I_BOUNDARY",
+      "owner": "src/render-ingress.mjs",
+      "positive": "Ingress checks HTTPS-origin allowlist and public Host; strips caller forwarded header privileges.",
+      "negative": "Forged Host, evil Origin or private tool is admitted.",
+      "oracle": "node --test test/render-ingress.test.mjs",
+      "rollback": "Stop gated ingress and revert public adapter.",
+      "status": "REQUIRES_TARGET_NATIVE_ORACLE"
+    },
+    {
+      "id": "T05",
+      "layer": "TARGET_RUNTIME",
+      "intermediate": "I_BOUNDARY",
+      "owner": "src/m2-loopback.mjs",
+      "positive": "Only ikant_turn is exposed; body bounds, isolation and same-process idempotency hold.",
+      "negative": "Unlisted private tool, oversized body or repeated request writes twice.",
+      "oracle": "node --test test/render-ingress.test.mjs",
+      "rollback": "Return to sealed profile and revert ingress only.",
+      "status": "REQUIRES_TARGET_NATIVE_ORACLE"
+    },
+    {
+      "id": "T06",
+      "layer": "TARGET_RUNTIME",
+      "intermediate": "I_BOUNDARY",
+      "owner": "src/store.mjs",
+      "positive": "Single StateVault writer and explicitly ephemeral state across restarts.",
+      "negative": "Mock restarted turn is falsely promoted to durable replay.",
+      "oracle": "node --test test/render-ingress.test.mjs",
+      "rollback": "Keep single instance and disclose restart ceiling.",
+      "status": "REQUIRES_TARGET_NATIVE_ORACLE"
+    },
+    {
+      "id": "X01",
+      "layer": "EXTERNAL",
+      "intermediate": "I_EXTERNAL",
+      "owner": "external:identity-owner",
+      "positive": "Real OAuth issuer, resource/consent policies and independent revocation witnesses are supplied.",
+      "negative": "Test key or acknowledgement string is treated as independently signed consent.",
+      "oracle": "independent approved issuer and revocation exercise",
+      "rollback": "Disable gated mode, revoke credentials at issuer.",
+      "status": "BLOCKED_EXTERNAL"
+    },
+    {
+      "id": "X02",
+      "layer": "EXTERNAL",
+      "intermediate": "I_EXTERNAL",
+      "owner": "external:render-release-owner",
+      "positive": "Manual Render deployment from pinned commit plus TLS and actual live artifact digest are witnessed.",
+      "negative": "Blueprint in Git or healthy sealed URL is called a deployed MCP release.",
+      "oracle": "Render live service and signed source receipt verified by independent reviewer",
+      "rollback": "Rollback to approved Render release under operator control.",
+      "status": "BLOCKED_EXTERNAL"
+    },
+    {
+      "id": "X03",
+      "layer": "EXTERNAL",
+      "intermediate": "I_EXTERNAL",
+      "owner": "external:chatgpt-client-owner",
+      "positive": "Real ChatGPT MCP client is independently connected with two turns, retry and separate 100-turn stress.",
+      "negative": "SDK loopback is counted as real ChatGPT client acceptance.",
+      "oracle": "independent workspace client trace and stable recovery test",
+      "rollback": "Disconnect ChatGPT workspace and revoke authorization.",
+      "status": "BLOCKED_EXTERNAL"
+    },
+    {
+      "id": "X04",
+      "layer": "EXTERNAL",
+      "intermediate": "I_EXTERNAL",
+      "owner": "external:security-reviewer",
+      "positive": "Human reviewer validates secrets, access, data retention and actual image rollback drill.",
+      "negative": "Self-authorized fake approval or simulation closes K3 global.",
+      "oracle": "external signed review plus live rollback to previously attested release",
+      "rollback": "Revert authorization and stage deployment.",
+      "status": "BLOCKED_EXTERNAL"
+    }
+  ],
+  "invariants": {
+    "new_core": false,
+    "new_writer": false,
+    "new_mcp_tool": false,
+    "oauth_issuer_created": false,
+    "autodeploy": false,
+    "deployment_executed": false,
+    "eduproject_requires_render": false,
+    "no_second_roadmap": true,
+    "ephemeral_restart_not_durable": true
+  },
+  "runtime_default": "SEALED_MCP_503",
+  "target_runtime_mode": "MANUALLY_GATED_LOCAL_M2_ONLY",
+  "global_k3": "NOT_DEPLOYED",
+  "global_k4": "NOT_CONNECTED",
+  "external_identity": "BLOCKED_EXTERNAL",
+  "real_deployment": "NOT_RUN",
+  "signed_live_digest": "NOT_ATTESTED",
+  "live_image_rollback": "NOT_RUN",
+  "human_release": "NOT_GRANTED",
+  "next_safe_step": "K3.STAGING_EXTERNAL_GATE",
+  "rollback": "Set the Render ingress to sealed or revert this slice; restore the previously approved Render release under human authorization if a deployment has actually occurred."
+}

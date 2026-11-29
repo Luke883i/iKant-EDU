@@ -281,6 +281,46 @@ function renderK4DualSurfaceOverlay(p){
  `Global first blocker \`${p.first_global_blocker}\`; release owner \`${p.release_authority}\`.\n`;
 }
 
+/** K3 Render deployment readiness is SOURCE/TARGET preparation, not a live
+ * Render acceptance. EDU Project field report is not independent runtime proof. */
+export function verifyK3RenderOverlay(c){
+ const p=c?.k3_render_readiness,errors=[];
+ if(p?.schema!=='ikant-k3-render-readiness-overlay/1'||
+   p?.authority!=='SUBORDINATE_TO_SINGLE_CANONICAL_ROADMAP'||
+   p?.base_head!=='2192e4479e2bf737ffb634094e9d40d777d87f2f'||
+   p?.base_tree!=='5625f9db9afe8386804c756d65c5509eff81a62c'||
+   p?.slice!=='K3.RENDER_DEPLOYMENT_READINESS'||
+   p?.status!=='CANDIDATE_SOURCE_AND_RUNTIME_ONLY'||
+   p?.contract!=='contracts/k3-render-deployment-readiness-dod.json'||
+   p?.source_oracle!=='node scripts/k3-render-readiness-check.mjs'||
+   p?.runtime_oracle!=='node --test test/render-ingress.test.mjs'||
+   p?.negative_oracle!=='node scripts/k3-render-readiness-mutants.mjs')
+  errors.push('K3_RENDER_SOURCE_OVERLAY_DRIFT');
+ if(p?.default_admission!=='SEALED_MCP_503'||p?.deployment!=='NOT_RUN'||
+   p?.live_signed_release!=='NOT_ATTESTED'||p?.external_oauth!=='BLOCKED_EXTERNAL'||
+   p?.k3_global!=='NOT_DEPLOYED'||p?.k4_global!=='NOT_CONNECTED'||
+   p?.user_reported_edu!=='DONE_REPORTED_NOT_INDEPENDENTLY_ATTESTED'||
+   p?.next_external_step!=='K3.STAGING_EXTERNAL_GATE'||p?.no_second_roadmap!==true)
+  errors.push('K3_RENDER_EXTERNAL_FALSE_PASS');
+ return errors;
+}
+function renderK3RenderOverlay(p){
+ return `\n## K3.RENDER_DEPLOYMENT_READINESS — Blueprint sealed, no release\n\n`+
+ `**Source main:** \`${p.base_head}\` (tree \`${p.base_tree}\`). `+
+ `**Slice:** \`${p.slice}\` — \`${p.status}\`; `+
+ `contract [K3 Render readiness DoD](../${p.contract}).\n\n`+
+ `**Product/repository/software:** Render Blueprint \`render.yaml\`, pinned Node, `+
+ `sealed public adapter \`src/render-ingress.mjs\` around the unchanged M2 loopback. `+
+ `MCP remains denied (503) until an operator configures external issuer, audience, `+
+ `source commit and admission. No automatic deploy or credentials in Git.\n\n`+
+ `**Oracles:** \`${p.source_oracle}\` · \`${p.runtime_oracle}\` · `+
+ `\`${p.negative_oracle}\`. `+
+ `**EDU Project:** \`${p.user_reported_edu}\` (user observation, not independent platform witness).\n\n`+
+ `**Global K3:** \`${p.k3_global}\`; external OAuth \`${p.external_oauth}\`; `+
+ `actual Render deployment \`${p.deployment}\`; signed live release \`${p.live_signed_release}\`; `+
+ `K4 \`${p.k4_global}\`. **Next external step:** \`${p.next_external_step}\`.\n`;
+}
+
 export function renderCanonicalRoadmap(c){
  const f=x=>x.replace(/\|/g,"\\|").replace(/\n/g," ");
  const rows=c.stages.map(x=>"| **"+x.id+" · "+f(x.title)+"** | "+x.status+" | "+f(x.actor)+" | "+f(x.positive)+" |").join("\n");
@@ -291,14 +331,15 @@ export function renderCanonicalRoadmap(c){
  const withK3H=withK3.replace('\n## Fonti archiviate (non roadmap attive)\n',renderK3HardeningOverlay(c.k3_hardening)+'\n## Fonti archiviate (non roadmap attive)\n');
  const withK3R=withK3H.replace('\n## Fonti archiviate (non roadmap attive)\n',renderK3ReleaseCandidateOverlay(c.k3_release_candidate)+'\n## Fonti archiviate (non roadmap attive)\n');
  const withK4=withK3R.replace('\n## Fonti archiviate (non roadmap attive)\n',renderK4DualSurfaceOverlay(c.k4_dual_surface)+'\n## Fonti archiviate (non roadmap attive)\n');
- const prior=c.audit4 ? withK4.replace('\n## Fonti archiviate (non roadmap attive)\n',audit4Section(c.audit4)+'\n## Fonti archiviate (non roadmap attive)\n') : withK3R;
+ const withRender=withK4.replace('\n## Fonti archiviate (non roadmap attive)\n',renderK3RenderOverlay(c.k3_render_readiness)+'\n## Fonti archiviate (non roadmap attive)\n');
+ const prior=c.audit4 ? withRender.replace('\n## Fonti archiviate (non roadmap attive)\n',audit4Section(c.audit4)+'\n## Fonti archiviate (non roadmap attive)\n') : withK3R;
  const body=c.refactor_hypothesis?prior+renderCognitiveRefactor(c.refactor_hypothesis):prior;
  const priorText=c.refactor_hypothesis?.continuation?body+renderContinuationPolicy(c.refactor_hypothesis.continuation):body;
  return c.refactor_hypothesis?.local_work_policy?priorText+renderLocalWorkPolicy(c.refactor_hypothesis.local_work_policy):priorText;
 }
 
 export function verifyCanonicalRoadmap(c,{legacySources=null}={}){
- const errors=[...verifyLocalDeliveryOverlay(c),...verifyK3PreflightOverlay(c),...verifyK3HardeningOverlay(c),...verifyK3ReleaseCandidateOverlay(c),...verifyK4DualSurfaceOverlay(c)];
+ const errors=[...verifyLocalDeliveryOverlay(c),...verifyK3PreflightOverlay(c),...verifyK3HardeningOverlay(c),...verifyK3ReleaseCandidateOverlay(c),...verifyK4DualSurfaceOverlay(c),...verifyK3RenderOverlay(c)];
  const ids=['K0','K1','K2','K3','K4','K5'];
  if(c?.schema!=='ikant-edu-canonical-roadmap/1'||c?.authority!=='SINGLE_LIVE_EXECUTION_PLAN')errors.push('CANONICAL_AUTHORITY_MISSING');
  if(!Array.isArray(c?.stages)||c.stages.length!==6)return [...errors,'STAGE_COUNT_DRIFT'];
@@ -365,6 +406,6 @@ if(process.argv[1]===fileURLToPath(import.meta.url)){
   const errors=verifyCanonicalFiles(root);
   if(errors.length){console.error('ROADMAP_REFUTED '+errors.join(','));process.exitCode=1;}
   else {const c=read('contracts/canonical-roadmap.json'),a=read('contracts/audit4-reflection2-source.json');const local=replayLocalWork(c,a);
-   console.log(JSON.stringify({schema:'ikant-edu-roadmap-check/1',canonical:'contracts/canonical-roadmap.json',six_stages:6,first_open:'K1',local_next:c.k4_dual_surface?.first_next_slice??(c.k3_hardening?.status==='MERGED_PASS_SCOPED'?c.k3_hardening.next_local_slice:local.final.next_step.slice),status:'PASS_SCOPED_SOURCE_ONLY',external:'BLOCKED_EXTERNAL'}));}
+   console.log(JSON.stringify({schema:'ikant-edu-roadmap-check/1',canonical:'contracts/canonical-roadmap.json',six_stages:6,first_open:'K1',local_next:c.k3_render_readiness?.next_external_step??c.k4_dual_surface?.first_next_slice??(c.k3_hardening?.status==='MERGED_PASS_SCOPED'?c.k3_hardening.next_local_slice:local.final.next_step.slice),status:'PASS_SCOPED_SOURCE_ONLY',external:'BLOCKED_EXTERNAL'}));}
  }catch(e){console.error('ROADMAP_REFUTED '+String(e?.message??e));process.exitCode=1;}
 }

@@ -136,6 +136,16 @@ Questa sezione aggiorna la realizzazione K2 del software senza cambiare la basel
 
 **Global K4 = K4.E AND K4.M AND K4.P:** `NOT_CONNECTED`. **Native oracles:** `node scripts/k4-dual-surface-check.mjs` · `node --test test/k4-dual-surface.test.mjs` · `node scripts/k4-dual-surface-mutants.mjs`. **First next local slice:** `K4.EDU_PROJECT_FIELD_ACCEPTANCE`; parallel external MCP step `K3.STAGING_EXTERNAL_GATE`. Global first blocker `K1:R01_PUBLIC_RECEIPT`; release owner `NOT_GRANTED`.
 
+## K3.RENDER_DEPLOYMENT_READINESS — Blueprint sealed, no release
+
+**Source main:** `2192e4479e2bf737ffb634094e9d40d777d87f2f` (tree `5625f9db9afe8386804c756d65c5509eff81a62c`). **Slice:** `K3.RENDER_DEPLOYMENT_READINESS` — `CANDIDATE_SOURCE_AND_RUNTIME_ONLY`; contract [K3 Render readiness DoD](../contracts/k3-render-deployment-readiness-dod.json).
+
+**Product/repository/software:** Render Blueprint `render.yaml`, pinned Node, sealed public adapter `src/render-ingress.mjs` around the unchanged M2 loopback. MCP remains denied (503) until an operator configures external issuer, audience, source commit and admission. No automatic deploy or credentials in Git.
+
+**Oracles:** `node scripts/k3-render-readiness-check.mjs` · `node --test test/render-ingress.test.mjs` · `node scripts/k3-render-readiness-mutants.mjs`. **EDU Project:** `DONE_REPORTED_NOT_INDEPENDENTLY_ATTESTED` (user observation, not independent platform witness).
+
+**Global K3:** `NOT_DEPLOYED`; external OAuth `BLOCKED_EXTERNAL`; actual Render deployment `NOT_RUN`; signed live release `NOT_ATTESTED`; K4 `NOT_CONNECTED`. **Next external step:** `K3.STAGING_EXTERNAL_GATE`.
+
 ## AUDIT4 — assorbimento semantico subordinato
 
 **Unica autorità di checkpoint:** questo contratto canonico K0–K5. [Registro integrale AUDIT4](AUDIT4_ABSORPTION.md) (derivato), [42 DoD e 39 finding originali](../contracts/audit4-reflection2-source.json), [indice di 55 evidenze](../contracts/audit4-evidence-index.json).
