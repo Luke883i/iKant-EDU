@@ -851,5 +851,23 @@
     "global_k2_identity": "BLOCKED_EXTERNAL",
     "no_second_roadmap": true,
     "global_and_not_averaged": true
+  },
+  "k3_preflight": {
+    "schema": "ikant-k3-local-staging-preflight/1",
+    "authority": "SUBORDINATE_TO_SINGLE_CANONICAL_ROADMAP",
+    "merge_parent_head": "0ebdf8ab4a1e25faeb9e5907bfc28ac0c506b7f0",
+    "merge_parent_tree": "c03e5313177e35fc9566b5f57e1ba355fd7cb54f",
+    "slice": "K3.PREFLIGHT",
+    "status": "CANDIDATE_NEEDS_TARGET_CI",
+    "scope": "SOURCE_AND_LOOPBACK_RUNTIME_ONLY",
+    "contract": "contracts/k3-staging-preflight-dod.json",
+    "source_oracle": "node scripts/k3-contract-check.mjs",
+    "runtime_oracle": "node scripts/k3-staging-preflight.mjs",
+    "negative_oracle": "node scripts/k3-preflight-mutants.mjs",
+    "next_after_scoped_preflight": "K3_EXTERNAL_STAGING_OWNER",
+    "global_k3": "NOT_DEPLOYED",
+    "external_identity": "BLOCKED_EXTERNAL",
+    "native_chatgpt": "NOT_CONNECTED",
+    "human_release_authority": "NOT_GRANTED"
   }
 }
