@@ -219,7 +219,7 @@ const mutations=[
  ['pr3_lock_hash','src/session-bootstrap.mjs','hashes[row.path]!==row.sha','false','PR3 LOCK negative:'],
  ['pr3_lock_head','src/session-bootstrap.mjs','sourceLock.head!==expectedHead','false','PR3 LOCK negative:'],
  ['pr3_lock_probe','src/session-bootstrap.mjs',"caps.node_compatible=(parts[0]>22||parts[0]===22&&parts[1]>=13)","caps.node_compatible=false",'PR3 LOCK probe:'],
- ['pr3_cont_durable_flag','src/session-chat.mjs','durable:a.persist,eventType','durable:false,eventType','PR3 CONTINUITY: two separate'],
+ ['pr3_cont_durable_flag','src/session-chat.mjs',"durable:a.persist,eventType:'TURN'","durable:false,eventType:'TURN'",'PR3 CONTINUITY: two separate'],
  ['pr3_cont_operator_grant','src/session-chat.mjs','if(a.persist && (!allowDurable||!vault.db))','if(false)','PR3 CONTINUITY negative: no durable'],
  ['pr3_cont_source_origin','src/session-chat.mjs',"source_git_head:observedSource?.expected_head??'NOT_ATTESTED'","source_git_head:'ffffffffffffffffffffffffffffffffffffffff'",'PR3 CONTINUITY negative: no durable'],
  ['pr3_cont_forged_receipt','src/session-chat.mjs',"sourceReceipt&&isLocalSourceReceipt(sourceReceipt)?sourceReceipt:null","sourceReceipt",'PR3 CONTINUITY negative: JSON-shaped'],
