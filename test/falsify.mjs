@@ -221,7 +221,7 @@ const mutations=[
  ['pr3_lock_probe','src/session-bootstrap.mjs',"caps.node_compatible=(parts[0]>22||parts[0]===22&&parts[1]>=13)","caps.node_compatible=false",'PR3 LOCK probe:'],
  ['pr3_cont_durable_flag','src/session-chat.mjs',"durable:a.persist,eventType:'TURN'","durable:false,eventType:'TURN'",'PR3 CONTINUITY: two separate'],
  ['pr3_cont_operator_grant','src/session-chat.mjs','if(a.persist && (!allowDurable||!vault.db))','if(false)','PR3 CONTINUITY negative: no durable'],
- ['pr3_cont_source_origin','src/session-chat.mjs',"source_git_head:observedSource?.expected_head??'NOT_ATTESTED'","source_git_head:'ffffffffffffffffffffffffffffffffffffffff'",'PR3 CONTINUITY negative: no durable'],
+ ['pr3_cont_source_origin','src/session-chat.mjs',"source_git_head:observedSource?.expected_head??'NOT_ATTESTED',\n    source_image_kind:","source_git_head:'ffffffffffffffffffffffffffffffffffffffff',\n    source_image_kind:",'PR3 CONTINUITY negative: no durable'],
  ['pr3_cont_forged_receipt','src/session-chat.mjs',"sourceReceipt&&isLocalSourceReceipt(sourceReceipt)?sourceReceipt:null","sourceReceipt",'PR3 CONTINUITY negative: JSON-shaped'],
  ['vsc30_fake_judge','checks/v5-reviewed-30.json','"independent": false','"independent": true','VSC30: every response generated'],
  ['vsc30_answer_hash','checks/v5-reviewed-30.json','d6e0ee0f8a5f143acdf207b9fbc7e17a2774a914771b863efd510c70edd513a2','0000000000000000000000000000000000000000000000000000000000000000','VSC30: every response generated'],
