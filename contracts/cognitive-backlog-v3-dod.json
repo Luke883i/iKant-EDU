@@ -139,7 +139,7 @@
   "rollback": "Revert 3 semantic commits: new module, template, tests, contract and owner; restore SOURCE_FILES, Python verified ZIP allowance, prompt reference and guide. No StateVault schema migration.",
   "post_turn_delivery": {
     "schema": "ikant-cognitive-diary-post-turn/1",
-    "abstract_dod": "Every accepted authorized Host-language turn automatically generates a private truthful V3 diary after traditional telemetry. The Host attaches a real verified link in PROVA, or reports a precise blocker; it must not fabricate a link or rewrite A.",
+    "abstract_dod": "Each fresh accepted Host-language turn in a separately authorized session produces one private, SHA-readback verified diary event after owner A and telemetry. The Host must verify the original evidence and file before attaching it; if execution, consent, integrity, or Host delivery is missing, expose the precise blocker without manufacturing a link. ChatGPT-native per-message dispatch and human-click success are separate EXTERNAL acceptance gates.",
     "global_and": [
       "SOURCE",
       "TARGET_RUNTIME",
@@ -156,13 +156,24 @@
         "T-A3 user/operator and per-session consent required before any private file",
         "T-A4 no files or links after duplicate, failed receipt or declined consent",
         "T-A5 default HTML redaction and private mode 0600",
-        "T-A6 targeted native tests and physical mutants on same Git SHA"
+        "T-A6 targeted native tests and physical mutants on same Git SHA",
+        "T-A7 accepted Host-language turn always emits exactly one post-telemetry CREATED_SCOPED or DOCUMENT_NOT_CREATED including AUTO_DIARY_NOT_ENABLED",
+        "T-A8 all trace-change descriptions are derived from the seven real hashes and previous contributions, not boilerplate",
+        "T-A9 no empirical quality or decision superiority claims from a local self-receipt or synthetic assessor",
+        "T-A10 private directory is canonical, owned by runner and inaccessible to group/other; the output file remains 0600",
+        "T-A11 read-only Host handoff reopens real HTML, verifies SHA plus embedded model against the exact owner request/source/turn/scope/answer digest",
+        "T-A12 failed/unauthorized/corrupt deliveries never claim a ChatGPT attachment; exact retry generates zero duplicate file",
+        "T-A13 physically mutating SHA comparison, user/operator Host grant guard or directory permission guard causes targeted regression tests to fail",
+        "T-A14 one authorized Host-language session produces 100/100 unique accepted-turn private diaries and Host-ready readback handoffs without re-authorizing every turn"
       ],
       "EXTERNAL": [
         "X-A1 Host runner actually installed and a human authorizes a specific session",
         "X-A2 Host consumes both events and attaches the verified private HTML after traditional telemetry in PROVA",
         "X-A3 clicked link independently witnessed on desktop and mobile after each accepted turn",
-        "X-A4 no invented link on upload failure; status visible in EDGE"
+        "X-A4 no invented link on upload failure; status visible in EDGE",
+        "X-A5 independent same-model V6 holdout and reviewer, evaluation of false refusal, cost and actual chat delivery",
+        "X-A6 authorized ChatGPT Host receives exact original owner and diary events, calls verifyCognitiveDiaryHostHandoff, attaches the file and observes delivery in PROVA",
+        "X-A7 independently observed desktop/mobile click confirms actual artifact availability; native automatic dispatch must be witnessed separately"
       ]
     },
     "metrics": {
@@ -176,7 +187,25 @@
       "fake_chat_links_accepted": 0,
       "physical_mutant_survivors": 0,
       "external_clickable_link_coverage": "BLOCKED_EXTERNAL until real ChatGPT UI witness",
-      "external_position_below_telemetry": "BLOCKED_EXTERNAL until real ChatGPT UI witness"
+      "external_position_below_telemetry": "BLOCKED_EXTERNAL until real ChatGPT UI witness",
+      "disabled_auto_turn_disposition": "100% of accepted Host-language turns; DOCUMENT_NOT_CREATED/AUTO_DIARY_NOT_ENABLED",
+      "synthetic_narrative_contradictions": 0,
+      "claims_of_unmeasured_quality_gain": 0,
+      "private_output_permissions": "0700 directory, 0600 file; reject group/world-traversable directory",
+      "handoff_model_owner_sha_match": "100% of accepted authorized local handoffs",
+      "mutation_kill_required": [
+        "SHA_BYPASS",
+        "CONSENT_BYPASS",
+        "PUBLIC_DIRECTORY_BYPASS"
+      ],
+      "auto_chat_attachment_coverage": "NOT_ATTESTED_EXTERNAL",
+      "synthetic_one_session_stress": {
+        "accepted_turns": 100,
+        "expected_distinct_private_diaries": 100,
+        "grant_reuse": "ONE_AUTHORIZED_SESSION",
+        "duplicate_files": 0,
+        "claim_of_chatgpt_delivery": "NOT_ATTESTED"
+      }
     },
     "checklist": [
       "Pin SHA and verify original source lock before boot",
@@ -188,6 +217,81 @@
       "Kill physical mutants and pass target-native tests on same SHA",
       "Have an independent human click links and assess layout on desktop/mobile"
     ],
-    "limitations": "The repository cannot install native ChatGPT message hooks or certify chat attachment delivery. Other local ingress modes do not supply original Host-language request evidence and are not covered."
+    "limitations": "The repository cannot install native ChatGPT message hooks or certify chat attachment delivery. Other local ingress modes do not supply original Host-language request evidence and are not covered.",
+    "host_handoff": {
+      "schema": "ikant-cognitive-diary-host-handoff/1",
+      "owner": "src/cognitive-backlog.mjs#verifyCognitiveDiaryHostHandoff",
+      "lifecycle": "Node accepted A -> post-turn diary event -> verified local Host attachment readiness -> EXTERNAL Host attachment action -> independently witnessed user click",
+      "permission": "one human grant and one operator grant scoped to the authorized session, reused for every accepted turn; two booleans alone are NOT an identity proof",
+      "required_original_evidence": [
+        "hostLanguageRequest",
+        "ownerOutput",
+        "delivery",
+        "expectedHead",
+        "approvedSession",
+        "operatorGrantObserved",
+        "userGrantObserved"
+      ],
+      "local_ready": "PRIVATE_FILE_READY_FOR_HOST_ATTACHMENT",
+      "native_chat_attachment": "NOT_ATTESTED",
+      "external_witness": "BLOCKED_EXTERNAL",
+      "exclusions": [
+        "no native message hook installed by the prompt",
+        "no automatic human consent",
+        "no fabrication of URLs",
+        "no data from failed/replayed turns",
+        "no unredacted answer by default",
+        "no claim that SOURCE or CI certifies cognitive superiority"
+      ]
+    },
+    "result_ceiling": {
+      "SOURCE": "CODE_AND_CONTRACT",
+      "TARGET_RUNTIME": "CI_REQUIRED_ON_PR_HEAD",
+      "EXTERNAL": "BLOCKED_EXTERNAL_UNTIL_HOST_AND_HUMAN_WITNESS",
+      "GLOBAL": "NOT_DONE"
+    }
+  },
+  "epistemic_superiority_qualification": {
+    "schema": "ikant-edu-diary-epistemic-qualification/1",
+    "owner": "project/COGNITIVE_BACKLOG_PRESENTATION.md",
+    "dossier": "docs/DIARIO_EPISTEMIC_SUPERIORITY.md",
+    "prerequisite": "SOURCE_AND_TARGET_RUNTIME_AND_EXTERNAL",
+    "grades": {
+      "local_control_capability": {
+        "condition": "source-qualified admission policies and receipt invariants",
+        "permitted_claim": "LOCALLY_INSPECTABLE_NOT_COMPARATIVE_PROOF",
+        "disallowed": "necessarily more accurate or intelligent"
+      },
+      "comparative_epistemic_decision": {
+        "condition": "same-model paired scenario, preregistered decision, independently validated result and positive uncertainty-adjusted decision gain with no critical false refusals",
+        "status": "NOT_MEASURED",
+        "falsifiers": [
+          "duplicate-source-as-independent",
+          "retrospective-forecast",
+          "unsupported-admission",
+          "false-refusal",
+          "model-mismatch"
+        ]
+      },
+      "comparative_answer_quality": {
+        "condition": "V6 same provider, at least 100 unseen scenarios, blind independent evaluator, equivalent inputs/state, five-arm ablations, paired bootstrap CI95",
+        "status": "NOT_MEASURED",
+        "minimum_scenarios": 100,
+        "quality_mean_at_least": 3.4,
+        "quality_lower95_at_least": 3.2,
+        "paired_delta_at_least": 0.25,
+        "delta_lower95_strictly_above": 0.1,
+        "prohibit_critical_regressions": true,
+        "cost_ratio_cap_proposed": 1.35
+      }
+    },
+    "rule": "An SHA difference, software self-receipt, CI success, synthetic authorization or self-reported reviewer never licenses an empirical superiority claim.",
+    "external_gates": [
+      "actual attachment human click",
+      "independently acquired scenario outcomes",
+      "same-model hidden V6 trial",
+      "independent verified scores and confidence intervals"
+    ],
+    "acceptance": "NOT_SATISFIED"
   }
 }

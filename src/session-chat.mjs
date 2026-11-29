@@ -429,6 +429,14 @@ export async function runHostLanguageLines(input=process.stdin,output=process.st
          chat_attachment:'NOT_ATTESTED',automatic_chat_hook:false,
          ui_position:'AFTER_TRADITIONAL_TELEMETRY_IN_PROVA'};}
         emit(item);
+       }else{
+        // Report a non-creation disposition without implying consent or writes.
+        emit({schema:'ikant-cognitive-diary-delivery/1',kind:'HOST_POST_TELEMETRY',
+         status:'DOCUMENT_NOT_CREATED',reason:'AUTO_DIARY_NOT_ENABLED',
+         source_head:sourceReceipt.expected_head,request_id:a.requestId,
+         turn:original.owner_receipt?.turn??null,artifact:null,download_url:null,
+         chat_attachment:'NOT_ATTESTED',automatic_chat_hook:false,
+         ui_position:'AFTER_TRADITIONAL_TELEMETRY_IN_PROVA'});
        }
       }else emit(accepted);
     }).catch(err=>emit(hostIngressBlank(errorCode(err),{

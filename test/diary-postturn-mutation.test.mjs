@@ -1,0 +1,40 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {mkdtempSync,mkdirSync,cpSync,readFileSync,writeFileSync,rmSync} from 'node:fs';
+import {tmpdir} from 'node:os';
+import {join,dirname} from 'node:path';
+import {fileURLToPath} from 'node:url';
+import {spawnSync} from 'node:child_process';
+import {SOURCE_FILES} from '../src/session-bootstrap.mjs';
+const root=dirname(dirname(fileURLToPath(import.meta.url)));
+const lesions=[
+ {name:'digest mismatch must be rejected',needle:'sha(bytes)!==artifact.sha256',mutant:'false',expected:/Missing expected exception|HANDOFF_ARTIFACT_SHA_MISMATCH/},
+ {name:'Host grants cannot be skipped',needle:'!operatorGrantObserved||!userGrantObserved',mutant:'false',expected:/Missing expected exception|HANDOFF_CONSENT_NOT_OBSERVED/},
+ {name:'private directory is mandatory',needle:'(rootStat.mode&0o077)!==0',mutant:'false',expected:/PRIVATE_OUTPUT_DIRECTORY_PERMISSIONS_REQUIRED|Expected values to be strictly equal/}
+];
+test('physical source mutations kill attachment SHA, consent and directory guards with real Node turns',{timeout:25000},()=>{
+ for(const lesion of lesions){
+  const dir=mkdtempSync(join(tmpdir(),'ikant-diary-lesion-'));
+  try{
+   for(const name of SOURCE_FILES){
+    const target=join(dir,name);mkdirSync(dirname(target),{recursive:true});cpSync(join(root,name),target);
+   }
+   mkdirSync(join(dir,'test'),{recursive:true});
+   cpSync(join(root,'test','diary-postturn-delivery.test.mjs'),join(dir,'test','diary-postturn-delivery.test.mjs'));
+   const target=join(dir,'src','cognitive-backlog.mjs'),original=readFileSync(target,'utf8');
+   assert.equal(original.split(lesion.needle).length-1,1,'mutation must hit exactly once: '+lesion.name);
+   writeFileSync(target,original.replace(lesion.needle,lesion.mutant));
+   // Remove Node's nested test flag, otherwise the subprocess silently skips
+   // the tests and a live mutation appears to survive for the wrong reason.
+   const env={...process.env};delete env.NODE_TEST_CONTEXT;
+   const child=spawnSync(process.execPath,['--test','test/diary-postturn-delivery.test.mjs'],
+    {cwd:dir,encoding:'utf8',timeout:8000,env});
+   const report=child.stdout+'\n'+child.stderr;
+   assert.notEqual(child.status,0,'SURVIVING_MUTANT '+lesion.name);
+   assert.match(report,/not ok/,'mutant must be killed by a failing test');
+   assert.match(report,lesion.expected,'expected target oracle failed for '+lesion.name);
+   assert.doesNotMatch(report,/ERR_MODULE_NOT_FOUND|SOURCE_COORDINATE_DRIFT|DIARY_NO_EVENT|Cannot find module/,
+    'environmental failure is not an adequate mutation kill');
+  }finally{rmSync(dir,{recursive:true,force:true});}
+ }
+});

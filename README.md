@@ -83,4 +83,6 @@ Local tests can show particular admission, refusal, attribution, state and recei
 | Integration-specific design and constraints | [Documentation index](docs/INDEX.md), [MCP technical release contract](docs/MCP_R10_RELEASE_GATE.md) |
 | Render (sealed, manual) | [Runbook](docs/MCP_RENDER_GATES.md) · [Blueprint](render.yaml) |
 
+[Diario cognitivo: contratto e limiti](docs/DIARIO_EPISTEMIC_SUPERIORITY.md).
+
 **The central distinction:** the language generator stays internally opaque; the local system that admits and governs its output becomes *partly auditable*. The useful margin, cost and limits must be falsified, not advertised as already measured.
