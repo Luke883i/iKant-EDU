@@ -31,7 +31,7 @@ function checkJwks(body){
  if(!obj(body)||!Array.isArray(body.keys)||body.keys.length<1||body.keys.length>MAX_KEYS)deny('JWKS_INVALID');
  const keys=new Map();
  for(const jwk of body.keys){
-  if(!obj(jwk)||jwk.kty!=='RSA'||jwk.alg!=='RS256'||(jwk.use!==undefined&&jwk.use!=='sig')||
+  if(!obj(jwk)||jwk.kty!=='RSA'||(jwk.alg!==undefined&&jwk.alg!=='RS256')||(jwk.use!==undefined&&jwk.use!=='sig')||
     !safeString(jwk.kid,80)||!/^[A-Za-z0-9._-]+$/.test(jwk.kid)||
     !safeString(jwk.n,900)||!safeString(jwk.e,8)||jwk.e!=='AQAB'||
     !/^[A-Za-z0-9_-]+$/.test(jwk.n)||keys.has(jwk.kid))deny('JWKS_KEY_REJECTED');

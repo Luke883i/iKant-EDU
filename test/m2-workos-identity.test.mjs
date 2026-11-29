@@ -79,3 +79,13 @@ test('WorkOS P06: repeated unknown kid cannot cause a JWKS-fetch flood',async()=
   v(make(claims(),{alg:'RS256',typ:'JWT',kid:'random'+i})),/WORKOS_TOKEN_REJECTED/);
  assert.equal(calls,1,'unknown-key retries must not query WorkOS continuously');
 });
+
+
+test('WorkOS P07: issuer JWKS may omit optional alg while token still requires RS256',async()=>{
+ const bare={...pub};delete bare.alg;
+ const v=await createWorkosVerifier({issuer:ISSUER,audience:AUDIENCE,clientId:CLIENT,
+  fetcher:async()=>new Response(JSON.stringify({keys:[bare]}),{status:200}),
+  now:()=>now*1000});
+ const r=await v(make());
+ assert.deepEqual(r.scopes,['ikant:turn']);
+});
