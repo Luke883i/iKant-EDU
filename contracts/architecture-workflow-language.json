@@ -1,0 +1,99 @@
+{
+  "schema": "ikant-workflow-language-census/1",
+  "applies_to": ".github/workflows/*.yml",
+  "status": "PROPOSALS_NOT_RENAMES",
+  "governance": "OWNER_REVIEW_AND_ALL_CONSUMER_CLOSURE_REQUIRED",
+  "rename_policy": {
+    "files": "DO_NOT_RENAME_WITHOUT_EXTERNAL_REFERENCES_CHECK",
+    "display_names": "DO_NOT_CHANGE_REQUIRED_CHECK_IDENTITIES_WITHOUT_BRANCH_POLICY_REVIEW",
+    "job_ids": "DO_NOT_RENAME_WITHOUT_NEEDS_AND_EXTERNAL_CHECK_NAMES_READBACK",
+    "steps": "MAY_CHANGE_ONLY_WITH_TESTS_AND_HISTORICAL_ORACLE_REVIEW",
+    "workflows_only": "CHECKS_RUN_ON_GITHUB_NOT_A_DECLARATION_OF_DEPLOYMENT"
+  },
+  "entries": [
+    {
+      "path": ".github/workflows/architecture-census-prepr.yml",
+      "proposed_path": ".github/workflows/architecture-inventory-and-consumers.yml",
+      "proposed_display": "Architecture inventory and consumer mapping",
+      "domain": "Architecture assurance",
+      "purpose": "Inventory, exports, imports, dynamic trace, strict versioned receipt",
+      "proposed_job_labels": {
+        "derive-receipt": "Build the architecture inventory",
+        "manifest-readback": "Verify inventory fingerprints",
+        "scoped-target-tests": "Check architecture behavior",
+        "scoped-readback": "Report architecture check results",
+        "runtime-consumer-closure": "Trace actual software consumers"
+      },
+      "decision": "PROPOSED_UNAPPLIED",
+      "current_identity": "PRESERVE",
+      "external_consumer_closure": "BLOCKED_EXTERNAL",
+      "rollback": "No source rename materialized"
+    },
+    {
+      "path": ".github/workflows/ci.yml",
+      "proposed_path": ".github/workflows/software-quality-and-security.yml",
+      "proposed_display": "Software quality and security checks",
+      "domain": "Software assurance",
+      "purpose": "Native tests, mutations, interoperability, deployment readiness without deployment",
+      "proposed_job_labels": {
+        "test": "Run software quality and security tests",
+        "native-failure-witness": "Explain failed software test",
+        "readme-mutant-failure-witness": "Explain documentation regression",
+        "native-detail-witness": "Explain test failure details",
+        "m2-sdk-failure-witness": "Explain client compatibility failure",
+        "m2-sdk-client": "Check client interoperability",
+        "falsify-failure-witness": "Explain mutation test failure"
+      },
+      "decision": "PROPOSED_UNAPPLIED",
+      "current_identity": "PRESERVE",
+      "external_consumer_closure": "BLOCKED_EXTERNAL",
+      "rollback": "No source rename materialized"
+    },
+    {
+      "path": ".github/workflows/k1-provenance.yml",
+      "proposed_path": ".github/workflows/source-integrity-and-release-evidence.yml",
+      "proposed_display": "Source integrity and release evidence",
+      "domain": "Release assurance",
+      "purpose": "Reproducible source bundles, signatures, supply chain verification",
+      "proposed_job_labels": {
+        "k1-reproducibility-and-denials": "Verify reproducible source and tampering resistance",
+        "k1-oidc-signed-provenance": "Build and verify signed provenance",
+        "k1-failure-witness": "Explain source verification failure",
+        "k1-failure-detail": "Explain source verification details"
+      },
+      "decision": "PROPOSED_UNAPPLIED",
+      "current_identity": "PRESERVE",
+      "external_consumer_closure": "BLOCKED_EXTERNAL",
+      "rollback": "No source rename materialized"
+    },
+    {
+      "path": ".github/workflows/k3-s0-operator-probe.yml",
+      "proposed_path": ".github/workflows/sealed-service-availability.yml",
+      "proposed_display": "Check sealed service availability",
+      "domain": "Operations",
+      "purpose": "Operator-initiated public health probe, not deployment or unsealing",
+      "proposed_job_labels": {
+        "sealed-http": "Check sealed service response"
+      },
+      "decision": "PROPOSED_UNAPPLIED",
+      "current_identity": "PRESERVE",
+      "external_consumer_closure": "BLOCKED_EXTERNAL",
+      "rollback": "No source rename materialized"
+    },
+    {
+      "path": ".github/workflows/session-handoff.yml",
+      "proposed_path": ".github/workflows/verified-chat-session-package.yml",
+      "proposed_display": "Prepare a verified chat session package",
+      "domain": "Session delivery",
+      "purpose": "Source-locked offline chat handoff and download artifact",
+      "proposed_job_labels": {
+        "build": "Prepare and verify chat session package",
+        "upload-failure-witness": "Explain session package upload failure"
+      },
+      "decision": "PROPOSED_UNAPPLIED",
+      "current_identity": "PRESERVE",
+      "external_consumer_closure": "BLOCKED_EXTERNAL",
+      "rollback": "No source rename materialized"
+    }
+  ]
+}
