@@ -1,0 +1,129 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
+import {PassThrough} from 'node:stream';
+import {createInterface} from 'node:readline';
+import {dirname,join} from 'node:path';
+import {fileURLToPath} from 'node:url';
+import {readFileSync,writeFileSync,mkdtempSync,rmSync,chmodSync,statSync,readdirSync} from 'node:fs';
+import {tmpdir} from 'node:os';
+import {SOURCE_FILES,verifyLocalSource} from '../src/session-bootstrap.mjs';
+import {runHostLanguageLines} from '../src/session-chat.mjs';
+import {verifyCognitiveDiaryHostHandoff} from '../src/cognitive-backlog.mjs';
+
+// Synthetic turn content and per-process source lock are NOT authenticated
+// GitHub transport or a witnessed ChatGPT UI attachment.
+const ROOT=dirname(dirname(fileURLToPath(import.meta.url)));
+const HEAD='2192e4479e2bf737ffb634094e9d40d777d87f2f';
+const sha=b=>createHash('sha256').update(b).digest('hex');
+const blob=b=>createHash('sha1').update('blob '+b.length+'\0').update(b).digest('hex');
+function source(){
+ const lock={schema:'ikant-session-source-lock/1',repository:'Luke883i/iKant-EDU',head:HEAD,
+  blobs:SOURCE_FILES.map(path=>({path,sha:blob(readFileSync(join(ROOT,path)))}))};
+ return verifyLocalSource({directory:ROOT,expectedHead:HEAD,sourceLock:lock});
+}
+function start(diary){
+ const input=new PassThrough(),out=new PassThrough(),queue=[],waiters=[];
+ createInterface({input:out}).on('line',line=>{
+  const value=JSON.parse(line);if(waiters.length)waiters.shift()(value);else queue.push(value);
+ });
+ const next=()=>queue.length?Promise.resolve(queue.shift()):new Promise((resolve,reject)=>{
+  const id=setTimeout(()=>reject(new Error('DIARY_NO_EVENT')),4000);
+  waiters.push(x=>{clearTimeout(id);resolve(x)});
+ });
+ const task=runHostLanguageLines(input,out,{sourceReceipt:source(),diary});
+ return {send:x=>input.write(JSON.stringify(x)+'\n'),next,
+  close:async()=>{input.end();await task;}};
+}
+async function accepted(port,id,session='unit'){
+ port.send({event:'turn',text:'Verifica le tue fonti per '+id,requestId:id,session});
+ const hostRequest=await port.next();assert.equal(hostRequest.event,'host_language_request');
+ const answer='Risposta sintetica: le fonti locali non attestano la verita esterna.';
+ port.send({event:'host_completion',requestId:id,challenge:hostRequest.challenge,
+  prompt_sha256:hostRequest.prompt_sha256,answer});
+ const ownerOutput=await port.next();assert.equal(ownerOutput.status,'PASS_SCOPED');
+ assert.equal(ownerOutput.oneshell.slots.A,answer);
+ const delivery=await port.next();assert.equal(delivery.schema,'ikant-cognitive-diary-delivery/1');
+ assert.equal(delivery.request_id,id);
+ return {ownerOutput,hostRequest,delivery,answer};
+}
+const handoff=(x,overrides={})=>verifyCognitiveDiaryHostHandoff({
+ delivery:x.delivery,hostLanguageRequest:x.hostRequest,
+ ownerOutput:x.ownerOutput,expectedHead:HEAD,
+ approvedSession:'unit',operatorGrantObserved:true,userGrantObserved:true,...overrides});
+
+test('DoD LOCAL: two scoped accepted turns create two readback-verified reports and Host-ready handoffs',async()=>{
+ const dir=mkdtempSync(join(tmpdir(),'ikant-attachment-'));
+ const port=start({operatorApproved:true,userApproved:true,approvedSession:'unit',outputDirectory:dir});
+ try{
+  for(let i=1;i<=2;i++){
+   const x=await accepted(port,'deliver-'+i);
+   assert.equal(x.delivery.status,'CREATED_SCOPED');
+   const verified=handoff(x);
+   assert.equal(verified.status,'PRIVATE_FILE_READY_FOR_HOST_ATTACHMENT');
+   assert.equal(verified.request_id,'deliver-'+i);
+   assert.equal(verified.turn,i);
+   assert.equal(verified.sha256,sha(readFileSync(verified.path)));
+   assert.equal(statSync(verified.path).mode&0o777,0o600);
+   assert.ok(!readFileSync(verified.path,'utf8').includes(x.answer));
+   assert.equal(verified.chat_attachment,'NOT_ATTESTED');
+   assert.equal(verified.download_url,null);
+   assert.equal(x.delivery.download_url,null);
+   assert.equal(x.delivery.automatic_chat_hook,false);
+   assert.equal(x.delivery.artifact.turns,i);
+  }
+  assert.equal(readdirSync(dir).length,2);
+  // Exact retry is not a new turn or a second diary.
+  port.send({event:'turn',text:'Verifica le tue fonti per deliver-2',requestId:'deliver-2',session:'unit'});
+  const retry=await port.next();assert.equal(retry.owner_status,'ALREADY_APPLIED');
+  assert.equal(readdirSync(dir).length,2);
+ }finally{await port.close();rmSync(dir,{recursive:true,force:true});}
+});
+
+test('DoD FALSIFY: forged delivery links, mismatched scope/source, wrong hash and modified bytes fail closed',async()=>{
+ const dir=mkdtempSync(join(tmpdir(),'ikant-handoff-negative-'));
+ const port=start({operatorApproved:true,userApproved:true,approvedSession:'unit',outputDirectory:dir});
+ try{
+  const x=await accepted(port,'negative-1');
+  assert.equal(x.delivery.status,'CREATED_SCOPED');
+  assert.throws(()=>handoff(x,{userGrantObserved:false}),/HANDOFF_CONSENT_NOT_OBSERVED/);
+  assert.throws(()=>handoff(x,{operatorGrantObserved:false}),/HANDOFF_CONSENT_NOT_OBSERVED/);
+  assert.throws(()=>handoff(x,{approvedSession:'foreign'}),/HANDOFF_SESSION_INVALID/);
+  assert.throws(()=>handoff(x,{expectedHead:'f'.repeat(40)}),/HANDOFF_|UNVERIFIED_TURN_SOURCE/);
+  assert.throws(()=>handoff({...x,delivery:{...x.delivery,request_id:'other'}}),/HANDOFF_EVENT_MISMATCH/);
+  assert.throws(()=>handoff({...x,delivery:{...x.delivery,download_url:'https://fake.invalid/diary'}}),/HANDOFF_EVENT_MISMATCH/);
+  assert.throws(()=>handoff({...x,delivery:{...x.delivery,chat_attachment:'ATTESTED'}}),/HANDOFF_EVENT_MISMATCH/);
+  assert.throws(()=>handoff({...x,delivery:{...x.delivery,artifact:{...x.delivery.artifact,sha256:'0'.repeat(64)}}}),/HANDOFF_ARTIFACT_SHA_MISMATCH/);
+  writeFileSync(x.delivery.artifact.path,readFileSync(x.delivery.artifact.path,'utf8')+'X');
+  assert.throws(()=>handoff(x),/HANDOFF_ARTIFACT_SHA_MISMATCH/);
+ }finally{await port.close();rmSync(dir,{recursive:true,force:true});}
+});
+
+test('DoD CONSENT: missing human grant, wrong session, disabled feature and public folder yield reason, never document',async()=>{
+ const dir=mkdtempSync(join(tmpdir(),'ikant-permission-negative-'));
+ try{
+  const scenarios=[
+   [{operatorApproved:true,userApproved:false,approvedSession:'unit',outputDirectory:dir},'EXPLICIT_USER_APPROVAL_REQUIRED'],
+   [{operatorApproved:true,userApproved:true,approvedSession:'foreign',outputDirectory:dir},'CONSENT_SESSION_SCOPE_MISMATCH'],
+   [null,'AUTO_DIARY_NOT_ENABLED']
+  ];
+  for(let i=0;i<scenarios.length;i++){
+   const [diary,reason]=scenarios[i],port=start(diary);
+   try{
+    const x=await accepted(port,'blocked-'+i);
+    assert.equal(x.delivery.status,'DOCUMENT_NOT_CREATED');
+    assert.equal(x.delivery.reason,reason);
+    assert.equal(x.delivery.artifact,null);
+    assert.throws(()=>handoff(x),/HANDOFF_EVENT_MISMATCH/);
+   }finally{await port.close();}
+  }
+  chmodSync(dir,0o755);
+  const port=start({operatorApproved:true,userApproved:true,approvedSession:'unit',outputDirectory:dir});
+  try{
+   const x=await accepted(port,'unsafe-directory');
+   assert.equal(x.delivery.status,'DOCUMENT_NOT_CREATED');
+   assert.equal(x.delivery.reason,'PRIVATE_OUTPUT_DIRECTORY_PERMISSIONS_REQUIRED');
+  }finally{await port.close();}
+  assert.deepEqual(readdirSync(dir),[]);
+ }finally{chmodSync(dir,0o700);rmSync(dir,{recursive:true,force:true});}
+});
