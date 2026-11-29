@@ -11,11 +11,12 @@ export function verifyHandoffUpload({repository,head,runId,artifactId,digest,url
  if(!/^[a-f0-9]{40}$/.test(head??''))invalid('HEAD');
  if(!id(runId))invalid('RUN_ID');
  if(!id(artifactId))invalid('ARTIFACT_ID');
- if(!/^sha256:[a-f0-9]{64}$/.test(digest??''))invalid('DIGEST');
+ // upload-artifact@v4 emits bare hex; GitHub's REST artifact digest uses sha256:hex.
+ if(!/^(?:sha256:)?[a-f0-9]{64}$/.test(digest??''))invalid('DIGEST');
  if(url!==`https://github.com/${repository}/actions/runs/${runId}/artifacts/${artifactId}`)
   invalid('URL');
  return {schema:'ikant-handoff-upload-output/1',head,run_id:Number(runId),artifact_id:Number(artifactId),
-  artifact_digest:digest,artifact_url:url,status:'CI_UPLOAD_OUTPUTS_CHECKED',
+  artifact_digest:digest.startsWith('sha256:')?digest:`sha256:${digest}`,artifact_url:url,status:'CI_UPLOAD_OUTPUTS_CHECKED',
   human_download:'NOT_ATTESTED',native_chatgpt:'BLOCKED_EXTERNAL'};
 }
 if(process.argv[1]===fileURLToPath(import.meta.url)){

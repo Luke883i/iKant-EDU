@@ -5,6 +5,8 @@ const p={repository:'Luke883i/iKant-EDU',head:'a'.repeat(40),runId:'123',artifac
 test('K2H UPLOAD: CI outputs bind artifact id/url/run/digest while actual download remains unverified',()=>{
  const result=verifyHandoffUpload(p);assert.equal(result.status,'CI_UPLOAD_OUTPUTS_CHECKED');
  assert.equal(result.human_download,'NOT_ATTESTED');
+ assert.equal(result.artifact_digest,p.digest);
+ assert.equal(verifyHandoffUpload({...p,digest:'b'.repeat(64)}).artifact_digest,p.digest);
 });
 test('K2H UPLOAD negative: missing or substituted link/digest/head/run cannot pass',()=>{
  for(const mutation of [{url:p.url.replace('987','988')},{digest:'sha256:'+'f'.repeat(63)},{head:'a'.repeat(39)},{runId:'124'},{artifactId:'-1'}])
@@ -18,6 +20,8 @@ test('K2H UPLOAD diagnostics are bounded, never echo hostile metadata into workf
   [{runId:'-3'},'RUN_ID'],
   [{artifactId:'not-numeric'},'ARTIFACT_ID'],
   [{digest:'bad'},'DIGEST'],
+  [{digest:''},'DIGEST'],
+  [{digest:'B'.repeat(64)},'DIGEST'],
   [{url:'https://evil.invalid/?secret=123'},'URL']
  ]){
   assert.throws(()=>verifyHandoffUpload({...p,...mutation}),
