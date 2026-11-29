@@ -83,6 +83,35 @@ Package/upload only through a separately authorized Plugin Creator flow,
 verify the connected tool list, and keep the plugin private until reviewed.
 Do not call the example hostname above a deployable endpoint.
 
+## Selected OAuth path after PR48: WorkOS CIMD (separate external acceptance)
+
+The private ChatGPT plugin candidate is generated only after a **real**
+WorkOS AuthKit environment, exact resource indicator, user consent, approved
+\`gated\` Render service and independently checked live \`ikant_turn\` tool
+discovery. WorkOS CIMD usually provides \`openid offline_access\`, not an
+automatically granted custom \`ikant:turn\` scope; the WorkOS verifier maps
+only an authentic, user-consented, exact-audience **ChatGPT client** token
+to the bounded internal capability.
+
+On an approved, pinned checkout after live source, OAuth and tool acceptance:
+
+\`\`\`sh
+node scripts/prepare-ikant-plugin.mjs \
+  --provider=workos \
+  --endpoint=https://ikant-edu-mcp-staging.onrender.com/mcp \
+  --oauth-mode=cimd \
+  --out=/operator/new/private-ikant-plugin
+\`\`\`
+
+The result remains **CANDIDATE_ONLY**. Hand the directory to
+Plugin Creator through the authenticated/private plugin save flow only
+after verifying the exact endpoint; then install it in ChatGPT and observe
+two tool turns, one replay and the genuine client-visible OneShell.
+Generated manifests do **not** configure an OAuth tenant, publish a plugin,
+grant login/consent or prove native UX. See the
+[Render and WorkOS operator runbook](MCP_RENDER_GATES.md) for the source/real
+token boundaries and the required safe rollback.
+
 ## Semantic UX parity and what it does NOT prove
 
 `normalizeSharedUX` accepts these two data sources **only from observed
