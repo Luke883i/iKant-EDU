@@ -60,7 +60,7 @@ export function verifyK3HardeningFiles(){
  if(!loopback.includes("if(!healthy||active>=maxInFlight){send(503,{ready:false});return;}")||
     !loopback.includes('if(host!==\'127.0.0.1\')'))errors.push('READINESS_OWNER_DRIFT');
  const guide=source('docs/MCP_RENDER_GATES.md');
- if(!guide.includes("MCP_PROTOCOL_VERSION='2026-07-28'"))errors.push('PROTOCOL_DOC_DRIFT');
+ if(!guide.includes("M2_PROTOCOL_VERSION='2026-07-28'"))errors.push('PROTOCOL_DOC_DRIFT');
  const installation=source('project/INSTALL_SESSION_CHAT.md');
  if(!installation.includes('Repository visibility is PUBLIC')||installation.includes('Repository visibility is PRIVATE'))errors.push('VISIBILITY_DOC_DRIFT');
  return [...new Set(errors)];
