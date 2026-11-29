@@ -1,6 +1,6 @@
 # K4 plugin MCP + ChatGPT Project: one core, two real product surfaces
 
-> **SOURCE CANDIDATE ONLY.** This is a subordinate delivery slice of
+> **MERGED SOURCE + TARGET-NATIVE CI ONLY; EXTERNAL ACCEPTANCE OPEN.** [PR46](https://github.com/Luke883i/iKant-EDU/pull/46) merged into [main at `245a2a5`](https://github.com/Luke883i/iKant-EDU/commit/245a2a5dc4665660505dbe4c81c085460bf34417). Local parity is scoped; the plugin and Project UI have not been jointly accepted in native ChatGPT. This is a subordinate delivery slice of
 > [the single K0-K5 roadmap](../contracts/canonical-roadmap.json) and
 > [K4 dual-surface AND-DoD](../contracts/k4-dual-surface-dod.json), not a
 > new roadmap, release approval, native ChatGPT hook or substitute for PR45.
@@ -53,7 +53,7 @@ No auto-install, auto-connect, auto-merge or public release is authorized.
 - `test/prepare-ikant-plugin.test.mjs`: no endpoint, bogus or insecure
   endpoint, missing OAuth mode/client, accidental overwrite all rejected.
 
-Run only in a pinned, authorized checkout with Node >=22.13:
+Run only in a pinned, authorized checkout with Node >=22.13. These checks exercise the local M2 HTTP and Project Node adapters, not the actual ChatGPT client:
 
 ```sh
 node --test test/k4-plugin-project-shared-ux.test.mjs test/prepare-ikant-plugin.test.mjs
@@ -78,7 +78,7 @@ node scripts/prepare-ikant-plugin.mjs \
 `provided` is an example **only**. `dcr` or `cimd` may be selected only if
 the actual independent issuer and client support that mode. Do not supply
 private keys or client secrets in this CLI, Git history, packages or chat.
-The generated `mcp.json` is **configuration data**, not an attestation.
+The generated `mcp.json` is **configuration data**, not an attestation. The PR46 repository contains a **template and generator**, not a verified live `mcp.json` or a packaged, connected plugin.
 Package/upload only through a separately authorized Plugin Creator flow,
 verify the connected tool list, and keep the plugin private until reviewed.
 Do not call the example hostname above a deployable endpoint.
@@ -117,6 +117,10 @@ a local test, screenshot mock or self-reported Host text is insufficient.
 No claim of automatic every-message dispatch or session persistence across
 restarts is allowed. K4's separate 100-turn real-client reliability trial and
 K5's independent human value study remain mandatory at their own gates.
+
+## Adjacent owners and evidence provenance
+
+For the historical sequence and why the single-core boundary was retained, see the [PR1–46 trajectory](DEVELOPMENT_TRAJECTORY.md). The [Project field owner](EDU_PROJECT_ACCEPTANCE.md), [post-PR44 OAuth-resource pilot](K3_POST44_RENDER_PILOT.md) and [complete document register](DOCUMENTATION_REGISTER.md) are separate from this local presentation projection. The single active plan remains [K0–K5](../contracts/canonical-roadmap.json); no source link grants actual deployment, native UI access or independent UX outcomes.
 
 ## Falsification and rollback
 
