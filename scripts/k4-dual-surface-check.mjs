@@ -93,8 +93,8 @@ export function verifyK4DualFiles(){
   roadmap.stages?.find(s=>s.id==='K3')?.status!=='NOT_DEPLOYED')
   errors.push('K4_PR41_MERGE_OR_GLOBAL_DRIFT');
  const prompt=read('project/PROMPT.md');
- if(Buffer.byteLength(prompt)>8192||
-  !prompt.includes('## Two product surfaces; four noninterchangeable Host/adapter routes')||
+ if(Buffer.byteLength(prompt)>8000||
+  !prompt.includes('## Two products, four noninterchangeable routes')||
   !['HOST_METHOD_ONLY','SESSION_CHAT_LOCAL_NODE','HOST_LANGUAGE_RELAY','LOCAL_MCP_SOFTWARE',
     'NO NATIVE CHATGPT HOOK','No runner => HOST_METHOD_ONLY'].every(s=>prompt.includes(s)))
   errors.push('K4_EDU_SURFACE_OR_HOOK_DRIFT');
