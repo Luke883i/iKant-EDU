@@ -46,7 +46,8 @@ test('PLUGIN P02: authorized operator may generate valid candidate metadata with
    assert.deepEqual(mcp.mcpServers['ikant-edu'].extensions['com.openai'].auth.baseScopes,['ikant:turn']);
    assert.ok(skill.startsWith('---\nname: ikant-cognitive-gateway\n'));
    assert.match(skill,/A.*exact returned answer|exact returned answer/);
-   assert.throws(()=>prepareIkantPlugin({endpoint:sample,outputDirectory:out,oauthMode:mode}),/OUTPUT_MUST_BE_NEW/);
+   assert.throws(()=>prepareIkantPlugin({endpoint:sample,outputDirectory:out,
+    oauthMode:mode,...(mode==='provided'?{clientId:'public-client-1'}:{})}),/OUTPUT_MUST_BE_NEW/);
   }
  }finally{rmSync(root,{recursive:true,force:true});}
 });
