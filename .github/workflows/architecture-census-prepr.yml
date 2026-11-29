@@ -42,10 +42,13 @@ jobs:
         run: node scripts/architecture-census.mjs --check
   manifest-readback:
     needs: derive-receipt
+    if: always()
     name: ${{ needs.derive-receipt.outputs.exact }}
     runs-on: ubuntu-latest
     steps:
-      - run: test -n "${{ needs.derive-receipt.outputs.exact }}"
+      - run: |
+          test -n "${{ needs.derive-receipt.outputs.exact }}"
+          test "${{ needs.derive-receipt.result }}" = "success"
   scoped-target-tests:
     runs-on: ubuntu-latest
     outputs:
@@ -81,7 +84,9 @@ jobs:
     runs-on: ubuntu-latest
     name: ${{ needs.scoped-target-tests.outputs.first_result }}
     steps:
-      - run: echo 'Scoped tests are not global DoD acceptance.'
+      - run: |
+          echo 'Scoped tests are not global DoD acceptance.'
+          test "${{ needs.scoped-target-tests.result }}" = "success"
 
   runtime-consumer-closure:
     runs-on: ubuntu-latest
