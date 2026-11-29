@@ -12,6 +12,7 @@ import {fileURLToPath} from 'node:url';
 const SHA=/^[a-f0-9]{40}$/;
 const HOST=/^[a-z0-9](?:[a-z0-9.-]{0,251}[a-z0-9])?$/;
 const MAX_BODY=16384;
+const METADATA_PATH='/.well-known/oauth-protected-resource';
 const ERR=code=>new Error('RENDER_INGRESS_'+code);
 const noSecrets={'Cache-Control':'no-store','X-Content-Type-Options':'nosniff','Referrer-Policy':'no-referrer'};
 const isHTTPS=x=>typeof x==='string'&&/^https:\/\/[A-Za-z0-9.-]+(?::[0-9]+)?(?:\/[A-Za-z0-9._~/-]*)?$/.test(x);
@@ -41,13 +42,13 @@ export function validateRenderIngressConfig(env=process.env){
  const issuer=env.IKANT_RENDER_TOKEN_ISSUER;
  const audience=env.IKANT_RENDER_TOKEN_AUDIENCE;
  const keyId=env.IKANT_RENDER_TOKEN_KEY_ID;
- if(!isHTTPS(issuer)||!isHTTPS(audience))throw ERR('ISSUER_OR_AUDIENCE_INVALID');
+ if(!isHTTPS(issuer)||audience!==`https://${publicHostname}/mcp`)throw ERR('ISSUER_OR_AUDIENCE_INVALID');
  let verifier;
  try{verifier=createPinnedEdDsaVerifier({issuer,audience,keyId,
   publicKeyPem:pemFromBase64(env.IKANT_RENDER_TOKEN_PUBLIC_KEY_B64)});}
  catch{throw ERR('PINNED_VERIFIER_INVALID');}
  return Object.freeze({mode,port,host:'0.0.0.0',expectedHead,publicHostname,
-  allowedOrigins:allowedOrigin?[allowedOrigin]:[],verifier,source:'PINNED_RENDER_COMMIT_NOT_SIGNED_ATTESTATION'});
+  allowedOrigins:allowedOrigin?[allowedOrigin]:[],issuer,audience,verifier,source:'PINNED_RENDER_COMMIT_NOT_SIGNED_ATTESTATION'});
 }
 
 function respond(res,status,body=null,headers={}){
@@ -62,7 +63,7 @@ async function readInput(req){
  for await(const chunk of req){size+=chunk.length;if(size>MAX_BODY)throw ERR('BODY_LIMIT');chunks.push(chunk);}
  return Buffer.concat(chunks);
 }
-async function forwardToLocal(req,res,port,allowedOrigins){
+async function forwardToLocal(req,res,port,allowedOrigins,challenge){
  const allowed=new Set(['authorization','content-type','accept','mcp-method','mcp-name','mcp-protocol-version']);
  const headers={'Host':`127.0.0.1:${port}`};
  for(const [key,value] of Object.entries(req.headers))if(allowed.has(key)&&typeof value==='string')headers[key]=value;
@@ -82,6 +83,7 @@ async function forwardToLocal(req,res,port,allowedOrigins){
     for(const key of ['content-type','www-authenticate','allow','access-control-allow-origin','access-control-allow-methods','access-control-allow-headers','vary']){
      if(typeof upstream.headers[key]==='string')passthrough[key]=upstream.headers[key];
     }
+    if(upstream.statusCode===401)passthrough['www-authenticate']=challenge;
     if(!res.headersSent&&!res.destroyed){res.writeHead(upstream.statusCode??502,{...noSecrets,...passthrough});res.end(result);}
     resolve();
    });
@@ -112,13 +114,21 @@ export async function startRenderIngress({env=process.env}={}){
     mcp:policy.mode==='sealed'?'DENIED':'PINNED_TOKEN_REQUIRED'});
    return;
   }
-  if(req.url!=='/mcp'){respond(res,404);return;}
+  const resourceDiscovery=req.url===METADATA_PATH||req.url===METADATA_PATH+'/mcp';
+  if(req.url!=='/mcp'&&!resourceDiscovery){respond(res,404);return;}
   if(draining){respond(res,503);return;}
+  if(resourceDiscovery&&policy.mode==='sealed'){respond(res,404);return;}
   if(policy.mode==='sealed'){respond(res,503,{error:'MCP_NOT_ADMITTED'});return;}
   if(req.headers.host?.toLowerCase()!==policy.publicHostname){respond(res,403);return;}
   if(req.headers.origin&&!policy.allowedOrigins.includes(req.headers.origin)){respond(res,403);return;}
+  if(resourceDiscovery){
+   if(req.method!=='GET'){respond(res,405);return;}
+   respond(res,200,{resource:policy.audience,authorization_servers:[policy.issuer],
+    scopes_supported:['ikant:turn'],bearer_methods_supported:['header']});return;
+  }
   if(!['POST','OPTIONS'].includes(req.method)){respond(res,405);return;}
-  try{await forwardToLocal(req,res,gateway.server.address().port,policy.allowedOrigins);}
+  const challenge=`Bearer resource_metadata="https://${policy.publicHostname}${METADATA_PATH}", scope="ikant:turn"`;
+  try{await forwardToLocal(req,res,gateway.server.address().port,policy.allowedOrigins,challenge);}
   catch{respond(res,503);}
  });
  server.requestTimeout=7000;

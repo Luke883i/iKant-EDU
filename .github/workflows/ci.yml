@@ -163,6 +163,10 @@ jobs:
         run: node --test test/render-ingress.test.mjs
       - name: K3 Render physical source and admission falsifiers
         run: node scripts/k3-render-readiness-mutants.mjs
+      - name: K3 post-PR44 minimal AND-DoD and blueprint gate
+        run: node scripts/k3-post44-gate.mjs
+      - name: K3 post-PR44 physical source falsifiers
+        run: node scripts/k3-post44-mutants.mjs
       - name: K4 EDU and MCP dual-surface source AND-DoD
         run: node scripts/k4-dual-surface-check.mjs
       - name: K4 dual-surface native source and counterexample checks

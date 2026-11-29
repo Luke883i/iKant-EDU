@@ -1,0 +1,499 @@
+{
+  "schema": "ikant-k3-post44-minimal-deploy-dod/1",
+  "authority": "SUBORDINATE_TO_CANONICAL_K0_K5_NOT_SECOND_ROADMAP",
+  "target": "Luke883i/iKant-EDU",
+  "baseline": {
+    "branch": "main",
+    "head": "aad9b720359211f8231bf33d84ea519e0fffc1c4",
+    "tree": "3a624c3df6bb45c800c4cb3c1ed563f14887f39b",
+    "pr44_merge": "aad9b720359211f8231bf33d84ea519e0fffc1c4"
+  },
+  "abstract_dod": "An authorized person can bring up an exactly attributable, free Frankfurt Render iKant-EDU service that exposes no MCP or private state by default, and can later opt in to one consented, identity-scoped, reversible MCP cognitive-turn capability through a real client without falsely attributing provider authorization, source provenance, persistence or client execution to local tests.",
+  "engineering_dod": "CONNECTED_MCP_PILOT = SEALED_RENDER AND OAUTH_RESOURCE_SERVER AND LIVE_ACCEPTANCE, each with all required leaves AND SOURCE AND TARGET_RUNTIME AND EXTERNAL evidence. The source/runtime slice cannot close an external leaf. Reliable-product optional leaves are intentionally excluded from pilot acceptance but prohibit durable memory or always-on service claims.",
+  "semantics": {
+    "operator": "AND",
+    "no_weighted_score": true,
+    "no_external_inference": true,
+    "first_safe_slice": "SOURCE_TARGET_LOCAL",
+    "human_merge_deploy_release_authority": "EXTERNAL_ONLY",
+    "new_core": false,
+    "new_writer": false,
+    "new_mcp_tools": false
+  },
+  "goals": [
+    {
+      "id": "SEALED_RENDER",
+      "leaves": [
+        "P01",
+        "P02",
+        "P03",
+        "P04"
+      ],
+      "requires": []
+    },
+    {
+      "id": "OAUTH_RESOURCE_SERVER",
+      "leaves": [
+        "A01",
+        "A02",
+        "A03",
+        "A04"
+      ],
+      "requires": [
+        "SEALED_RENDER"
+      ]
+    },
+    {
+      "id": "LIVE_ACCEPTANCE",
+      "leaves": [
+        "E01",
+        "E02",
+        "E03",
+        "E04"
+      ],
+      "requires": [
+        "SEALED_RENDER",
+        "OAUTH_RESOURCE_SERVER"
+      ]
+    },
+    {
+      "id": "RELIABLE_PRODUCT",
+      "leaves": [
+        "O01",
+        "O02"
+      ],
+      "requires": [
+        "LIVE_ACCEPTANCE"
+      ],
+      "optional": true
+    }
+  ],
+  "intermediates": [
+    {
+      "id": "BUILD_AND_CONFIGURATION",
+      "leaves": [
+        "P01",
+        "P02"
+      ]
+    },
+    {
+      "id": "DEFAULT_DENIAL",
+      "leaves": [
+        "P03",
+        "P04"
+      ]
+    },
+    {
+      "id": "DISCOVERY_AND_IDENTITY",
+      "leaves": [
+        "A01",
+        "A02",
+        "A03"
+      ]
+    },
+    {
+      "id": "MCP_INTEROP",
+      "leaves": [
+        "A04"
+      ]
+    },
+    {
+      "id": "LIVE_SECURITY_AND_PROVENANCE",
+      "leaves": [
+        "E01",
+        "E02"
+      ]
+    },
+    {
+      "id": "REAL_CLIENT_AND_RECOVERY",
+      "leaves": [
+        "E03",
+        "E04"
+      ]
+    },
+    {
+      "id": "NON_PILOT_OPERATIONAL_SLOS",
+      "leaves": [
+        "O01",
+        "O02"
+      ]
+    }
+  ],
+  "leaves": [
+    {
+      "id": "P01",
+      "layer": "SOURCE",
+      "owner": "GitHub build owner",
+      "positive": "Exact Git SHA, Node 22.22.0, npm ci --ignore-scripts.",
+      "metric": "Node=22.22.0; clean install exit=0; source SHA matched.",
+      "negative": "Tampered lock or wrong SHA accepted.",
+      "oracle": "node --test test/render-oauth-resource.test.mjs; GitHub K1 CI",
+      "rollback": "Revert build-only delta",
+      "required": true,
+      "status": "REQUIRES_TARGET_NATIVE_ORACLE",
+      "checklist": [
+        {
+          "step": "positive",
+          "checked": false
+        },
+        {
+          "step": "negative",
+          "checked": false
+        },
+        {
+          "step": "independent_evidence",
+          "checked": false
+        }
+      ]
+    },
+    {
+      "id": "P02",
+      "layer": "SOURCE",
+      "owner": "Render source owner",
+      "positive": "One web instance, Frankfurt/Free, autodeploy disabled, no credentials in Blueprint.",
+      "metric": "region=frankfurt; plan=free; numInstances=1; autoDeployTrigger=off.",
+      "negative": "Implicit Oregon/paid or automatic activation.",
+      "oracle": "node scripts/k3-post44-gate.mjs",
+      "rollback": "Revert Blueprint; keep service sealed",
+      "required": true,
+      "status": "REQUIRES_TARGET_NATIVE_ORACLE",
+      "checklist": [
+        {
+          "step": "positive",
+          "checked": false
+        },
+        {
+          "step": "negative",
+          "checked": false
+        },
+        {
+          "step": "independent_evidence",
+          "checked": false
+        }
+      ]
+    },
+    {
+      "id": "P03",
+      "layer": "TARGET_RUNTIME",
+      "owner": "M2/render ingress owner",
+      "positive": "Public sealed service binds PORT without publishing MCP, PRM or private state.",
+      "metric": "GET /healthz=200; POST /mcp=503; PRM=404; tools exposed=0.",
+      "negative": "MCP or PRM accessible by default.",
+      "oracle": "node --test test/render-oauth-resource.test.mjs",
+      "rollback": "Unset IKANT_RENDER_MCP_MODE",
+      "required": true,
+      "status": "REQUIRES_TARGET_NATIVE_ORACLE",
+      "checklist": [
+        {
+          "step": "positive",
+          "checked": false
+        },
+        {
+          "step": "negative",
+          "checked": false
+        },
+        {
+          "step": "independent_evidence",
+          "checked": false
+        }
+      ]
+    },
+    {
+      "id": "P04",
+      "layer": "EXTERNAL",
+      "owner": "Render operator",
+      "positive": "Explicitly authorized live sealed Render service at reviewed SHA.",
+      "metric": "Live TLS health=200; MCP=503; SHA/region/plan verified by readback.",
+      "negative": "Source-only tests counted as live deployment.",
+      "oracle": "Operator live curl + Render deploy release inspection",
+      "rollback": "Stop service or rollback approved image",
+      "required": true,
+      "status": "BLOCKED_EXTERNAL",
+      "checklist": [
+        {
+          "step": "positive",
+          "checked": false
+        },
+        {
+          "step": "negative",
+          "checked": false
+        },
+        {
+          "step": "independent_evidence",
+          "checked": false
+        }
+      ]
+    },
+    {
+      "id": "A01",
+      "layer": "TARGET_RUNTIME",
+      "owner": "MCP ingress owner",
+      "positive": "Expose RFC9728 PRM and resource_metadata challenge exclusively in gated mode.",
+      "metric": "PRM GET=200; POST=405; bad Host/Origin=403; unauthenticated MCP=401 with resource_metadata.",
+      "negative": "Sealed mode leaks discovery or challenge points to forged host.",
+      "oracle": "node --test test/render-oauth-resource.test.mjs",
+      "rollback": "Return to sealed",
+      "required": true,
+      "status": "REQUIRES_TARGET_NATIVE_ORACLE",
+      "checklist": [
+        {
+          "step": "positive",
+          "checked": false
+        },
+        {
+          "step": "negative",
+          "checked": false
+        },
+        {
+          "step": "independent_evidence",
+          "checked": false
+        }
+      ]
+    },
+    {
+      "id": "A02",
+      "layer": "EXTERNAL",
+      "owner": "Identity/workspace administrator",
+      "positive": "Independently operated OAuth authorization-code + PKCE S256, consent and token revocation.",
+      "metric": "Authorized grant witnessed; revoked token success=0; issuer metadata independently fetched.",
+      "negative": "Fixture EdDSA token or operator string treated as consent.",
+      "oracle": "Independent issuer discovery, grant and revocation probe",
+      "rollback": "Revoke client grants, seal service",
+      "required": true,
+      "status": "BLOCKED_EXTERNAL",
+      "checklist": [
+        {
+          "step": "positive",
+          "checked": false
+        },
+        {
+          "step": "negative",
+          "checked": false
+        },
+        {
+          "step": "independent_evidence",
+          "checked": false
+        }
+      ]
+    },
+    {
+      "id": "A03",
+      "layer": "TARGET_RUNTIME",
+      "owner": "M2 identity + security owner",
+      "positive": "Resource-specific signed bearer, scope, issuer, expiration and principal isolation.",
+      "metric": "Wrong audience/issuer/scope/expiry/signature allowed=0; two tenants share=0.",
+      "negative": "Wrong resource bound to the active hostname accepted.",
+      "oracle": "node --test test/render-oauth-resource.test.mjs; test/render-ingress.test.mjs",
+      "rollback": "Rotate keys; seal service",
+      "required": true,
+      "status": "REQUIRES_TARGET_NATIVE_ORACLE",
+      "checklist": [
+        {
+          "step": "positive",
+          "checked": false
+        },
+        {
+          "step": "negative",
+          "checked": false
+        },
+        {
+          "step": "independent_evidence",
+          "checked": false
+        }
+      ]
+    },
+    {
+      "id": "A04",
+      "layer": "TARGET_RUNTIME",
+      "owner": "MCP protocol/client owner",
+      "positive": "Only ikant_turn via modern MCP 2026-07-28; client compatibility tested independently.",
+      "metric": "Listed tools=1; tool name ikant_turn; 2 turns + retry, second write=0.",
+      "negative": "Private tool or SDK-only evidence promoted as native ChatGPT.",
+      "oracle": "GitHub SDK CI; independent real MCP client trace",
+      "rollback": "Seal and revert ingress adapter",
+      "required": true,
+      "status": "REQUIRES_TARGET_NATIVE_ORACLE",
+      "checklist": [
+        {
+          "step": "positive",
+          "checked": false
+        },
+        {
+          "step": "negative",
+          "checked": false
+        },
+        {
+          "step": "independent_evidence",
+          "checked": false
+        }
+      ]
+    },
+    {
+      "id": "E01",
+      "layer": "EXTERNAL",
+      "owner": "Security reviewer",
+      "positive": "Live negative tests for Host, Origin, cross-tenant, replay, hostile token/body and log secrets.",
+      "metric": "Critical escape successes=0; private content in logs=0; two principals isolated.",
+      "negative": "A forged token or replay writes twice in same process.",
+      "oracle": "Independent HTTPS negative matrix",
+      "rollback": "Seal, revoke token, incident response",
+      "required": true,
+      "status": "BLOCKED_EXTERNAL",
+      "checklist": [
+        {
+          "step": "positive",
+          "checked": false
+        },
+        {
+          "step": "negative",
+          "checked": false
+        },
+        {
+          "step": "independent_evidence",
+          "checked": false
+        }
+      ]
+    },
+    {
+      "id": "E02",
+      "layer": "EXTERNAL",
+      "owner": "Build/provenance reviewer",
+      "positive": "Bind signed subject, exact Git HEAD and running Render release identity.",
+      "metric": "Signed subject SHA = deployed source SHA, independently witnessed.",
+      "negative": "Green CI or SHA-256 alone claimed as attested image.",
+      "oracle": "Independent signed artifact + Render deploy readback",
+      "rollback": "Rollback to known signed release",
+      "required": true,
+      "status": "BLOCKED_EXTERNAL",
+      "checklist": [
+        {
+          "step": "positive",
+          "checked": false
+        },
+        {
+          "step": "negative",
+          "checked": false
+        },
+        {
+          "step": "independent_evidence",
+          "checked": false
+        }
+      ]
+    },
+    {
+      "id": "E03",
+      "layer": "EXTERNAL",
+      "owner": "Render release owner",
+      "positive": "Execute rollback of live release plus credential revocation drill.",
+      "metric": "Previous approved release restored; unauthorized tools remain denied.",
+      "negative": "Local git revert counted as cloud rollback.",
+      "oracle": "Operator observed Render rollback + retest",
+      "rollback": "Stop MCP admission",
+      "required": true,
+      "status": "BLOCKED_EXTERNAL",
+      "checklist": [
+        {
+          "step": "positive",
+          "checked": false
+        },
+        {
+          "step": "negative",
+          "checked": false
+        },
+        {
+          "step": "independent_evidence",
+          "checked": false
+        }
+      ]
+    },
+    {
+      "id": "E04",
+      "layer": "EXTERNAL",
+      "owner": "ChatGPT workspace owner/reviewer",
+      "positive": "User-authorized native ChatGPT MCP connection and receipt-correlated turns.",
+      "metric": "Native discovery=1 tool; accepted new turns>=2; retry writes=0; 100-turn stress is separate.",
+      "negative": "SDK-only traffic described as ChatGPT installed.",
+      "oracle": "Client+server+receipt logs; owner approval",
+      "rollback": "Disconnect, revoke, seal",
+      "required": true,
+      "status": "BLOCKED_EXTERNAL",
+      "checklist": [
+        {
+          "step": "positive",
+          "checked": false
+        },
+        {
+          "step": "negative",
+          "checked": false
+        },
+        {
+          "step": "independent_evidence",
+          "checked": false
+        }
+      ]
+    },
+    {
+      "id": "O01",
+      "layer": "OPTIONAL",
+      "owner": "StateVault owner",
+      "positive": "Add consented restart-safe continuity without a second writer.",
+      "metric": "Duplicate writes across restart=0 after independently reviewed migration.",
+      "negative": "Ephemeral restart falsely claimed durable.",
+      "oracle": "Target-native restart and erase tests",
+      "rollback": "Disable persistence",
+      "required": false,
+      "status": "REQUIRES_TARGET_NATIVE_ORACLE",
+      "checklist": [
+        {
+          "step": "positive",
+          "checked": false
+        },
+        {
+          "step": "negative",
+          "checked": false
+        },
+        {
+          "step": "independent_evidence",
+          "checked": false
+        }
+      ]
+    },
+    {
+      "id": "O02",
+      "layer": "OPTIONAL",
+      "owner": "Product/Render owner",
+      "positive": "Choose an uptime/latency SLO and compute plan for interactive use.",
+      "metric": "Measured p95 latency and cold-start within agreed SLO, no invented free-tier guarantee.",
+      "negative": "15-minute sleep ignored in UX promises.",
+      "oracle": "Real load/cold-start trial",
+      "rollback": "Scale back or mark experimental",
+      "required": false,
+      "status": "REQUIRES_TARGET_NATIVE_ORACLE",
+      "checklist": [
+        {
+          "step": "positive",
+          "checked": false
+        },
+        {
+          "step": "negative",
+          "checked": false
+        },
+        {
+          "step": "independent_evidence",
+          "checked": false
+        }
+      ]
+    }
+  ],
+  "global_status": {
+    "source": "CANDIDATE",
+    "target_runtime": "CANDIDATE_NOT_RUN_ON_PR",
+    "external": "BLOCKED_EXTERNAL",
+    "render_live": "NOT_RUN",
+    "oauth_real": "NOT_ATTESTED",
+    "chatgpt_client": "NOT_CONNECTED",
+    "merge": "NOT_GRANTED",
+    "deploy": "NOT_GRANTED"
+  },
+  "rollback": "Unset IKANT_RENDER_MCP_MODE to seal. Only the Render operator may perform release rollback and revoke issuer grants."
+}
