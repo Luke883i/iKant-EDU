@@ -54,7 +54,10 @@ export function evaluate({source=read,contract=null,old=null}={}){
  if(c?.global_result!=='BLOCKED_EXTERNAL'||c?.slice?.public_release_authorized!==false||
     c?.scope?.rename?.workflow_file_rename!=='FORBIDDEN_WITHOUT_EXTERNAL_CLIENT_CHECK')
   errors.push('R7_UNAUTHORIZED_GLOBAL_ACCEPTANCE');
- const knownReferences={workflow_path:WORKFLOW,old_document:OLD_DOC,archive:ARCHIVE};
+ const externalDoc=String(source('docs/MCP_RENDER_GATES.md'));
+ if(!externalDoc.includes('[GitHub Actions: Check sealed service availability](../.github/workflows/k3-s0-operator-probe.yml)'))
+   errors.push('R2_KNOWN_WORKFLOW_CONSUMER_UNMIGRATED');
+ const knownReferences={workflow_path:WORKFLOW,old_document:OLD_DOC,archive:ARCHIVE,runbook_consumer:'docs/MCP_RENDER_GATES.md'};
  const broken=linkResolved===ARCHIVE?0:1;
  const metrics={
   base_blob_match:Number(originalWorkflowSha===c?.scope?.rename?.original_blob&&
