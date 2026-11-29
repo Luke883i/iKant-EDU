@@ -93,7 +93,9 @@ export async function createWorkosVerifier({
   const signatureBytes=Buffer.from(signature,'base64url');
   if(signatureBytes.toString('base64url')!==signature)throw bad();
   // A refresh failure denies admission. No hidden offline token grace period.
-  if(now()-last>=CACHE_MS||!keys.has(header.kid))await refresh();
+  const age=now()-last;
+  // Unknown untrusted kid values must not trigger unbounded issuer JWKS fetches.
+  if(age>=CACHE_MS||(!keys.has(header.kid)&&age>=30000))await refresh();
   const key=keys.get(header.kid);if(!key)throw bad();
   if(!verify('RSA-SHA256',Buffer.from(encodedHead+'.'+encodedPayload),key,signatureBytes))throw bad();
   const ts=Math.floor(now()/1000);

@@ -69,3 +69,13 @@ test('WorkOS P05: invalid or duplicated RSA key materials rejected',async()=>{
  const altered={keys:[{...pub,e:'Aw'}]};
  await assert.rejects(mk(async()=>new Response(JSON.stringify(altered),{status:200})),/WORKOS_VERIFIER_JWKS_KEY_REJECTED/);
 });
+
+
+test('WorkOS P06: repeated unknown kid cannot cause a JWKS-fetch flood',async()=>{
+ let calls=0;
+ const v=await createWorkosVerifier({issuer:ISSUER,audience:AUDIENCE,clientId:CLIENT,
+  fetcher:async()=>{calls++;return fake();},now:()=>now*1000});
+ for(let i=0;i<8;i++)await assert.rejects(
+  v(make(claims(),{alg:'RS256',typ:'JWT',kid:'random'+i})),/WORKOS_TOKEN_REJECTED/);
+ assert.equal(calls,1,'unknown-key retries must not query WorkOS continuously');
+});
