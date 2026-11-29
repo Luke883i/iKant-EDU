@@ -2,7 +2,7 @@
 
 # Render staging design for MCP: conditional runbook, not deployable as-is
 
-Current state: `src/server.mjs#runHttp` is **loopback-only**, `MCP_PROTOCOL_VERSION='2025-06-18'`, bearer-protected health, and private state can be read with some tools. Therefore **there is intentionally no working `render.yaml` or production start command**. This document is the acceptance contract for a future minimal release PR, not deployment authorization.
+Current state: `src/server.mjs#runHttp` is **loopback-only**, `MCP_PROTOCOL_VERSION='2026-07-28'`, bearer-protected health, and private state can be read with some tools. Therefore **there is intentionally no working `render.yaml` or production start command**. This document is the acceptance contract for a future minimal release PR, not deployment authorization.
 
 ## Path A: fastest safe connection experiment
 
@@ -85,3 +85,23 @@ keys remain in memory; the machine-readable receipt contains only finite
 result labels and the local Git source tree. The external DoD still requires
 an independent issuer, Render staging owner, live signed build digest,
 actual deploy rollback, security reviewer and human release authorization.
+
+## K3.HARDEN — local resilience evidence, not Render staging
+
+`GET /readyz` remains optional and loopback-only. A dependency check (read-only
+StateVault audit by default or an explicitly supplied synchronous predicate) can
+withdraw readiness as `503 {"ready":false}` on failure, exception or in-flight
+saturation. `/readyz` reveals no user scope or dependency diagnostics. The result
+is a **local process signal**, not proof of OAuth issuer reachability, TLS,
+live service digest, usable public ingress, or a restart-safe write ledger.
+
+The K3.HARDEN test deliberately restarts an ephemeral MCP service with the same
+caller and replay key. After restart the same request may count as a new turn:
+**cross-restart exactly-once is NOT_ATTESTED**. Before staging, the security
+and release owners must select and independently verify an authorized recovery
+strategy; no implicit SQLite persistence or second writer was enabled.
+
+Voting evidence: `node scripts/k3-hardening-check.mjs`,
+`node --test test/k3-staging-hardening.test.mjs`,
+`node scripts/k3-hardening-mutants.mjs`. All are subordinate to the single
+canonical roadmap. No deploy, public bind, OAuth authority or human acceptance.

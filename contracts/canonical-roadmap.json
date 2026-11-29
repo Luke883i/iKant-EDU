@@ -833,10 +833,13 @@
     ],
     "current_candidate": {
       "id": "K2.HANDOFF",
-      "status": "CANDIDATE_NOT_POSTMERGE_ATTESTED",
+      "status": "MERGED_PASS_SCOPED",
       "source_oracle": "test/k2-session-handoff.test.mjs",
       "zip_oracle": "test/session-handoff.test.mjs",
-      "contract": "contracts/k2-handoff-closure-dod.json"
+      "contract": "contracts/k2-handoff-closure-dod.json",
+      "merge_pr": 37,
+      "merge_commit": "0ebdf8ab4a1e25faeb9e5907bfc28ac0c506b7f0",
+      "merge_tree": "c03e5313177e35fc9566b5f57e1ba355fd7cb54f"
     },
     "next_local_order": [
       "K3",
@@ -858,16 +861,37 @@
     "merge_parent_head": "0ebdf8ab4a1e25faeb9e5907bfc28ac0c506b7f0",
     "merge_parent_tree": "c03e5313177e35fc9566b5f57e1ba355fd7cb54f",
     "slice": "K3.PREFLIGHT",
-    "status": "CANDIDATE_NEEDS_TARGET_CI",
+    "status": "MERGED_PASS_SCOPED",
     "scope": "SOURCE_AND_LOOPBACK_RUNTIME_ONLY",
     "contract": "contracts/k3-staging-preflight-dod.json",
     "source_oracle": "node scripts/k3-contract-check.mjs",
     "runtime_oracle": "node scripts/k3-staging-preflight.mjs",
     "negative_oracle": "node scripts/k3-preflight-mutants.mjs",
-    "next_after_scoped_preflight": "K3_EXTERNAL_STAGING_OWNER",
+    "next_after_scoped_preflight": "K3_HARDEN_LOCAL_AND_EXTERNAL_STAGING_OWNER",
     "global_k3": "NOT_DEPLOYED",
     "external_identity": "BLOCKED_EXTERNAL",
     "native_chatgpt": "NOT_CONNECTED",
-    "human_release_authority": "NOT_GRANTED"
+    "human_release_authority": "NOT_GRANTED",
+    "merge_pr": 38,
+    "merge_commit": "b4b87d4e87689ca02db13aa73c847cd2f89089bc",
+    "merge_tree": "16b44d8a21fc55e560c6a1d6802d67ac9f2806b6"
+  },
+  "k3_hardening": {
+    "schema": "ikant-k3-local-hardening/1",
+    "authority": "SUBORDINATE_TO_SINGLE_CANONICAL_ROADMAP",
+    "base_main": "b4b87d4e87689ca02db13aa73c847cd2f89089bc",
+    "base_tree": "16b44d8a21fc55e560c6a1d6802d67ac9f2806b6",
+    "slice": "K3.HARDEN",
+    "status": "CANDIDATE_REQUIRES_TARGET_CI",
+    "contract": "contracts/k3-staging-hardening-dod.json",
+    "source_oracle": "node scripts/k3-hardening-check.mjs",
+    "runtime_oracle": "node --test test/k3-staging-hardening.test.mjs",
+    "negative_oracle": "node scripts/k3-hardening-mutants.mjs",
+    "k3_global": "NOT_DEPLOYED",
+    "real_oauth": "BLOCKED_EXTERNAL",
+    "render": "NOT_DEPLOYED",
+    "restart_idempotency": "NOT_ATTESTED",
+    "human_release": "NOT_GRANTED",
+    "no_second_roadmap": true
   }
 }

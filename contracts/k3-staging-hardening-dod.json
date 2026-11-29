@@ -1,0 +1,256 @@
+{
+  "schema": "ikant-k3-staging-hardening-dod/1",
+  "authority": "SUBORDINATE_TO_CANONICAL_K0_K5",
+  "base_main": "b4b87d4e87689ca02db13aa73c847cd2f89089bc",
+  "base_tree": "16b44d8a21fc55e560c6a1d6802d67ac9f2806b6",
+  "stage": "K3.HARDEN",
+  "abstract_dod": "A future release engineer must be able to disprove a misleading local readiness signal, detect untrusted requests, survive bounded load and restart claims, and trace every readiness or recovery promise to the exact existing source owner, while preserving the sole StateVault writer and refusing to equate local fixtures with real OAuth, independently authorized Render staging, live image rollback or native ChatGPT access.",
+  "global_engineering_dod": "SOURCE authentic merged GitHub provenance and the only canonical roadmap with source-native checks AND TARGET_RUNTIME real loopback HTTP proving opt-in dependency-backed readiness, fail-closed negative paths, bounded capacity, per-principal replay in one process, disclosed restart limitation and existing local policy rollback AND EXTERNAL independent identity, consent, TLS staging, live release digest and rollback plus human acceptance; all required leaves are AND with no aggregation or self-issued authorization.",
+  "acceptance": "STRICT_AND",
+  "globals": [
+    {
+      "id": "G_SOURCE",
+      "layer": "SOURCE",
+      "intermediates": [
+        "I_SOURCE"
+      ],
+      "status": "REQUIRES_NATIVE_ORACLES"
+    },
+    {
+      "id": "G_RUNTIME",
+      "layer": "TARGET_RUNTIME",
+      "intermediates": [
+        "I_READY",
+        "I_REPLAY"
+      ],
+      "status": "REQUIRES_NATIVE_ORACLES"
+    },
+    {
+      "id": "G_EXTERNAL",
+      "layer": "EXTERNAL",
+      "intermediates": [
+        "I_EXTERNAL_ID",
+        "I_EXTERNAL_DEPLOY"
+      ],
+      "status": "BLOCKED_EXTERNAL"
+    }
+  ],
+  "intermediates": [
+    {
+      "id": "I_SOURCE",
+      "layer": "SOURCE",
+      "leaves": [
+        "S01",
+        "S02",
+        "S03",
+        "S04"
+      ]
+    },
+    {
+      "id": "I_READY",
+      "layer": "TARGET_RUNTIME",
+      "leaves": [
+        "T01",
+        "T02",
+        "T03"
+      ]
+    },
+    {
+      "id": "I_REPLAY",
+      "layer": "TARGET_RUNTIME",
+      "leaves": [
+        "T04",
+        "T05",
+        "T06"
+      ]
+    },
+    {
+      "id": "I_EXTERNAL_ID",
+      "layer": "EXTERNAL",
+      "leaves": [
+        "E01",
+        "E04"
+      ]
+    },
+    {
+      "id": "I_EXTERNAL_DEPLOY",
+      "layer": "EXTERNAL",
+      "leaves": [
+        "E02",
+        "E03"
+      ]
+    }
+  ],
+  "leaves": [
+    {
+      "id": "S01",
+      "layer": "SOURCE",
+      "title": "Authentic merge ancestry",
+      "owner": "contracts/canonical-roadmap.json",
+      "positive": "Pin PR37/38 merged SHA, tree and provenance in one source.",
+      "negative": "Deny synthetic merge and a changed main tree.",
+      "oracle": "GitHub readback plus canonical-roadmap-check",
+      "rollback": "Restore previous documented state, never rewrite history.",
+      "status": "REQUIRES_NATIVE_ORACLES"
+    },
+    {
+      "id": "S02",
+      "layer": "SOURCE",
+      "title": "One canonical roadmap",
+      "owner": "scripts/canonical-roadmap-check.mjs",
+      "positive": "Render exactly one authoritative K0-K5 plan with subordinate K3 proof.",
+      "negative": "Reject global K1/K2/K3 false promotion and generated document drift.",
+      "oracle": "canonical-roadmap-mutants and k3-hardening-check",
+      "rollback": "Revert only the overlay and regenerated text.",
+      "status": "REQUIRES_NATIVE_ORACLES"
+    },
+    {
+      "id": "S03",
+      "layer": "SOURCE",
+      "title": "Release documentation accuracy",
+      "owner": "docs/MCP_RENDER_GATES.md",
+      "positive": "Align protocol constant and repository visibility to observed source.",
+      "negative": "Reject stale protocol or false PRIVATE status in published docs.",
+      "oracle": "K3H S02 and source check",
+      "rollback": "Revert narrow text edit.",
+      "status": "REQUIRES_NATIVE_ORACLES"
+    },
+    {
+      "id": "S04",
+      "layer": "SOURCE",
+      "title": "Voting target-owned CI",
+      "owner": ".github/workflows/ci.yml",
+      "positive": "Execute native tests and independent physical hardening mutations in voting CI.",
+      "negative": "Reject removed or continue-on-error gates without release promotion.",
+      "oracle": "GitHub CI and k3-hardening-mutants",
+      "rollback": "Revert new CI steps if problematic, not prior gates.",
+      "status": "REQUIRES_NATIVE_ORACLES"
+    },
+    {
+      "id": "T01",
+      "layer": "TARGET_RUNTIME",
+      "title": "Readiness requires healthy local dependency",
+      "owner": "src/m2-loopback.mjs",
+      "positive": "Opt-in GET /readyz returns 200 only on healthy read-only source/health predicate.",
+      "negative": "Throw or return false: 503 without memory, token, or error disclosure.",
+      "oracle": "K3H T01 and physical dependency mutation",
+      "rollback": "Disable optional readiness route via readinessProbe:false.",
+      "status": "REQUIRES_NATIVE_ORACLES"
+    },
+    {
+      "id": "T02",
+      "layer": "TARGET_RUNTIME",
+      "title": "Readiness denies unsafe ingress",
+      "owner": "src/m2-loopback.mjs",
+      "positive": "Keep host loopback and origin validation before readiness.",
+      "negative": "POST, external Origin or public bind never produce readiness success.",
+      "oracle": "K3H T02 and K3 T01",
+      "rollback": "Restore preflight guard and close server.",
+      "status": "REQUIRES_NATIVE_ORACLES"
+    },
+    {
+      "id": "T03",
+      "layer": "TARGET_RUNTIME",
+      "title": "Backpressure withdraws readiness",
+      "owner": "src/m2-loopback.mjs",
+      "positive": "When in-flight capacity reaches limit, 503 even if base dependency is alive.",
+      "negative": "A pending request must not be followed by a deceptive 200 readiness.",
+      "oracle": "K3H T03 and physical saturation mutation",
+      "rollback": "Release held request; no durable state.",
+      "status": "REQUIRES_NATIVE_ORACLES"
+    },
+    {
+      "id": "T04",
+      "layer": "TARGET_RUNTIME",
+      "title": "Idempotency within a live process",
+      "owner": "src/store.mjs",
+      "positive": "Existing StateVault prevents double write for duplicate requestId per identity.",
+      "negative": "Second identical request in one process cannot produce a new turn.",
+      "oracle": "K3H T04 and K3 existing preflight",
+      "rollback": "Stop ephemeral process; preserve existing writer.",
+      "status": "REQUIRES_NATIVE_ORACLES"
+    },
+    {
+      "id": "T05",
+      "layer": "TARGET_RUNTIME",
+      "title": "Restart boundary is disclosed",
+      "owner": "test/k3-staging-hardening.test.mjs",
+      "positive": "Explicitly show that an ephemeral process restart loses its replay ledger.",
+      "negative": "Never claim cross-restart exactly once or durable recovery from a fresh vault.",
+      "oracle": "K3H T04 negative restart witness",
+      "rollback": "No persistence automatically enabled; require external recovery owner.",
+      "status": "REQUIRES_NATIVE_ORACLES"
+    },
+    {
+      "id": "T06",
+      "layer": "TARGET_RUNTIME",
+      "title": "Single current MCP tool and local rollback",
+      "owner": "scripts/k3-staging-preflight.mjs",
+      "positive": "Preserve existing ikant_turn allow-list, tenant isolation and policy rollback tests.",
+      "negative": "Reject private tool discovery, stale token and public binding after rollback.",
+      "oracle": "K3 existing 6/6 physical mutants",
+      "rollback": "Revert K3.HARDEN only; no deployed image exists.",
+      "status": "REQUIRES_NATIVE_ORACLES"
+    },
+    {
+      "id": "E01",
+      "layer": "EXTERNAL",
+      "title": "Independent identity and consent",
+      "owner": "external:security-identity-owner",
+      "positive": "Real issuer, audience, revocation and consent independently verified.",
+      "negative": "Synthetic EdDSA fixtures do not count as real OAuth.",
+      "oracle": "Independent OAuth/service owner witness",
+      "rollback": "Revoke credentials and withdraw readiness claim.",
+      "status": "BLOCKED_EXTERNAL"
+    },
+    {
+      "id": "E02",
+      "layer": "EXTERNAL",
+      "title": "Authorized HTTPS staging",
+      "owner": "external:render-service-owner",
+      "positive": "Release owner authorizes and proves protected TLS staging.",
+      "negative": "Loopback 200 cannot prove public HTTPS ingress.",
+      "oracle": "Live staging health and independent client check",
+      "rollback": "Terminate staging under operator authority.",
+      "status": "BLOCKED_EXTERNAL"
+    },
+    {
+      "id": "E03",
+      "layer": "EXTERNAL",
+      "title": "Signed live image and real rollback",
+      "owner": "external:release-provenance-owner",
+      "positive": "Prove signed image matches running service and execute real image rollback.",
+      "negative": "Local policy restore does not attest release rollback.",
+      "oracle": "Live digest readback, signed provenance and rollback receipt",
+      "rollback": "Restore previous approved image on Render.",
+      "status": "BLOCKED_EXTERNAL"
+    },
+    {
+      "id": "E04",
+      "layer": "EXTERNAL",
+      "title": "Independent ChatGPT/client acceptance",
+      "owner": "external:workspace-human-reviewer",
+      "positive": "Authorize real MCP client, retry and tenancy review after secure staging.",
+      "negative": "A host-written result, CI or simulator never proves native ChatGPT dispatch.",
+      "oracle": "Independent user and service log correlation",
+      "rollback": "Revoke workspace integration and attest isolation.",
+      "status": "BLOCKED_EXTERNAL"
+    }
+  ],
+  "exclusions": {
+    "restart_idempotency": "NOT_ATTESTED",
+    "public_release": "NOT_AUTHORIZED",
+    "native_chatgpt": "NOT_CONNECTED",
+    "render": "NOT_DEPLOYED",
+    "real_oauth": "BLOCKED_EXTERNAL"
+  },
+  "global_status": "BLOCKED_EXTERNAL_NOT_DEPLOYED",
+  "release": "NOT_AUTHORIZED",
+  "rollback": "Undo this strictly local hardening series without altering K3.PREFLIGHT, the sole M2 protocol owner or external state.",
+  "oracles": {
+    "source": "node scripts/k3-hardening-check.mjs",
+    "native": "node --test test/k3-staging-hardening.test.mjs",
+    "mutation": "node scripts/k3-hardening-mutants.mjs",
+    "existing": "node scripts/k3-preflight-mutants.mjs"
+  }
+}
