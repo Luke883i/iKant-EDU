@@ -1,0 +1,120 @@
+{
+  "schema": "ikant-architecture-consumer-boundaries/1",
+  "scope": "KNOWN_SOURCE_BOUNDARIES_PLUS_SAMPLED_PUBLIC_GITHUB_SEARCH_NOT_CLOSED_WORLD",
+  "authority": "REFERENCES_ARE_NOT_EXECUTED_CONSUMERS; NO_EXTERNAL_ACCEPTANCE",
+  "sources": [
+    {
+      "id": "project_host",
+      "kind": "DECLARED_IN_REPO_BOUNDARY",
+      "files": [
+        "project/PROMPT.md",
+        "project/INSTALL_SESSION_CHAT.md"
+      ],
+      "external_status": "BLOCKED_EXTERNAL",
+      "behavior": "Project handoff requires authorized independent runner; no automatic ChatGPT hook"
+    },
+    {
+      "id": "plugin_client",
+      "kind": "DECLARED_IN_REPO_BOUNDARY",
+      "files": [
+        "integrations/ikant-cognitive-gateway/plugin.json",
+        "integrations/ikant-cognitive-gateway/skills/ikant-cognitive-gateway/SKILL.md"
+      ],
+      "external_status": "BLOCKED_EXTERNAL",
+      "behavior": "MCP client plugin candidate; live install, token and requests unverified"
+    },
+    {
+      "id": "render_mcp",
+      "kind": "DECLARED_IN_REPO_BOUNDARY",
+      "files": [
+        "render.yaml",
+        "src/render-ingress.mjs",
+        "src/m2-loopback.mjs"
+      ],
+      "external_status": "BLOCKED_EXTERNAL",
+      "behavior": "Sealed/gated source adapter, not attested Render deployment"
+    },
+    {
+      "id": "legacy_server",
+      "kind": "DECLARED_IN_REPO_BOUNDARY",
+      "files": [
+        "src/server.mjs"
+      ],
+      "external_status": "BLOCKED_EXTERNAL",
+      "behavior": "Legacy MCP surface may have outside clients; ownership of every client unverified"
+    },
+    {
+      "id": "academics_reference",
+      "kind": "PUBLIC_REPOSITORY_REFERENCE_ONLY",
+      "files": [],
+      "external_status": "NOT_AN_EXECUTED_CONSUMER_WITNESS",
+      "repository": "Luke883i/academics",
+      "path": "README.md",
+      "blob_sha": "99340858ceab84a2409aab0a05e9c45432479759",
+      "evidence": "Descriptive research reference, not proof of code importing the current module"
+    },
+    {
+      "id": "legacy_edu_reference",
+      "kind": "PUBLIC_REPOSITORY_REFERENCE_ONLY",
+      "files": [],
+      "external_status": "NOT_AN_EXECUTED_CONSUMER_WITNESS",
+      "repository": "Luke883i/iKant_EDU",
+      "path": "host/edu-v8-release-policy.mjs",
+      "blob_sha": "bd03ec9000a01d71565863c3ecea7a9ccba5869b",
+      "evidence": "A distinct legacy code line with similar identifiers; not proven to consume current iKant-EDU"
+    },
+    {
+      "id": "ikant_name_collision",
+      "kind": "PUBLIC_REPOSITORY_REFERENCE_ONLY",
+      "files": [],
+      "external_status": "NOT_AN_EXECUTED_CONSUMER_WITNESS",
+      "repository": "Luke883i/ikant",
+      "path": "plugins/ikant-session-chat/README.md",
+      "blob_sha": "1936fc51f7bb527807cb56e7c60027907b12e5d6",
+      "evidence": "Same tool name is not a verified consumer of this target"
+    },
+    {
+      "id": "roa_name_collision",
+      "kind": "PUBLIC_REPOSITORY_REFERENCE_ONLY",
+      "files": [],
+      "external_status": "NOT_AN_EXECUTED_CONSUMER_WITNESS",
+      "repository": "Luke883i/ROA",
+      "path": "Operation/runner/mcp_server.js",
+      "blob_sha": "f3cef57655cfcd72f4e55a763815709300c19111",
+      "evidence": "Generic tool name in another system, not a proven import"
+    }
+  ],
+  "search_observations": [
+    {
+      "query": "\"iKant-EDU\" NOT repo:Luke883i/iKant-EDU",
+      "found": 91,
+      "as_of": "2026-11-29",
+      "interpretation": "PUBLIC_INDEX_REFERENCES_ONLY; includes legacy/other uses; search is not exhaustive"
+    },
+    {
+      "query": "\"ikant_turn\" NOT repo:Luke883i/iKant-EDU",
+      "found": 5,
+      "as_of": "2026-11-29",
+      "interpretation": "NAME_MATCHES_ONLY; must not be treated as API consumer proof"
+    },
+    {
+      "query": "\"ikant-edu-mcp-staging\" NOT repo:Luke883i/iKant-EDU",
+      "found": 0,
+      "as_of": "2026-11-29",
+      "interpretation": "ZERO_INDEXED_MATCHES_NOT_PROOF_OF_ABSENCE"
+    }
+  ],
+  "unresolved": [
+    {
+      "id": "public_private_offline_unknown",
+      "reason": "Public code search cannot see private repositories, deployed clients, offline copies or unindexed code",
+      "acceptance": "BLOCKED_EXTERNAL"
+    },
+    {
+      "id": "client_owner_acceptance",
+      "reason": "Only real owner/client witnesses can attest live use, compatibility and retirement",
+      "acceptance": "BLOCKED_EXTERNAL"
+    }
+  ],
+  "gate": "EXTERNAL_CONSUMER_CLOSURE_REQUIRES_DECLARED_SURFACES_AND_INDEPENDENT_CLIENT_OWNER_ATTESTATION; IF ABSENT FAIL_CLOSED"
+}
