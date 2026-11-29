@@ -6,6 +6,7 @@
  */
 import {createServer,request as httpRequest} from 'node:http';
 import {createPinnedEdDsaVerifier} from './m2-identity.mjs';
+import {createWorkosVerifier} from './m2-workos-identity.mjs';
 import {runM2Loopback} from './m2-loopback.mjs';
 import {fileURLToPath} from 'node:url';
 
@@ -41,14 +42,30 @@ export function validateRenderIngressConfig(env=process.env){
  if(allowedOrigin&&!isHTTPS(allowedOrigin))throw ERR('ORIGIN_INVALID');
  const issuer=env.IKANT_RENDER_TOKEN_ISSUER;
  const audience=env.IKANT_RENDER_TOKEN_AUDIENCE;
- const keyId=env.IKANT_RENDER_TOKEN_KEY_ID;
+ const authProvider=env.IKANT_RENDER_AUTH_PROVIDER??'pinned-eddsa';
+ if(!['pinned-eddsa','workos'].includes(authProvider))throw ERR('AUTH_PROVIDER_INVALID');
  if(!isHTTPS(issuer)||audience!==`https://${publicHostname}/mcp`)throw ERR('ISSUER_OR_AUDIENCE_INVALID');
- let verifier;
- try{verifier=createPinnedEdDsaVerifier({issuer,audience,keyId,
-  publicKeyPem:pemFromBase64(env.IKANT_RENDER_TOKEN_PUBLIC_KEY_B64)});}
- catch{throw ERR('PINNED_VERIFIER_INVALID');}
+ let verifier=null,workosClientId=null;
+ if(authProvider==='workos'){
+  try{
+   const url=new URL(issuer);
+   if(url.origin!==issuer||url.protocol!=='https:'||url.username||url.password||url.port)
+    throw new Error('bad issuer');
+  }catch{throw ERR('WORKOS_ISSUER_INVALID');}
+  workosClientId=env.IKANT_RENDER_WORKOS_CLIENT_ID;
+  if(workosClientId!=='https://chatgpt.com/oauth/client.json')
+   throw ERR('WORKOS_PINNED_CHATGPT_CLIENT_REQUIRED');
+  if(env.IKANT_RENDER_TOKEN_KEY_ID||env.IKANT_RENDER_TOKEN_PUBLIC_KEY_B64)
+   throw ERR('WORKOS_MIXED_VERIFIER_FORBIDDEN');
+ }else{
+  const keyId=env.IKANT_RENDER_TOKEN_KEY_ID;
+  try{verifier=createPinnedEdDsaVerifier({issuer,audience,keyId,
+   publicKeyPem:pemFromBase64(env.IKANT_RENDER_TOKEN_PUBLIC_KEY_B64)});}
+  catch{throw ERR('PINNED_VERIFIER_INVALID');}
+ }
  return Object.freeze({mode,port,host:'0.0.0.0',expectedHead,publicHostname,
-  allowedOrigins:allowedOrigin?[allowedOrigin]:[],issuer,audience,verifier,source:'PINNED_RENDER_COMMIT_NOT_SIGNED_ATTESTATION'});
+  allowedOrigins:allowedOrigin?[allowedOrigin]:[],issuer,audience,verifier,
+  authProvider,workosClientId,source:'PINNED_RENDER_COMMIT_NOT_SIGNED_ATTESTATION'});
 }
 
 function respond(res,status,body=null,headers={}){
@@ -97,12 +114,16 @@ async function forwardToLocal(req,res,port,allowedOrigins,challenge){
 
 /** Starts a sealed web service by default. Public MCP is not unlocked by the
  * mere presence of a Render URL: explicit policy plus pinned issuer required. */
-export async function startRenderIngress({env=process.env}={}){
+export async function startRenderIngress({env=process.env,workosFetcher=fetch}={}){
  const policy=validateRenderIngressConfig(env);
  let gateway=null;
  if(policy.mode==='gated'){
+  const verifier=policy.authProvider==='workos'
+   ?await createWorkosVerifier({issuer:policy.issuer,audience:policy.audience,
+     clientId:policy.workosClientId,fetcher:workosFetcher})
+   :policy.verifier;
   gateway=runM2Loopback({host:'127.0.0.1',port:0,allowedOrigins:policy.allowedOrigins,
-   verifyAccessToken:policy.verifier,readinessProbe:true,maxClients:64,maxInFlight:4});
+   verifyAccessToken:verifier,readinessProbe:true,maxClients:64,maxInFlight:4});
   if(!gateway.server.listening)await new Promise((resolve,reject)=>{
    gateway.server.once('listening',resolve);gateway.server.once('error',reject);
   });
@@ -124,10 +145,12 @@ export async function startRenderIngress({env=process.env}={}){
   if(resourceDiscovery){
    if(req.method!=='GET'){respond(res,405);return;}
    respond(res,200,{resource:policy.audience,authorization_servers:[policy.issuer],
-    scopes_supported:['ikant:turn'],bearer_methods_supported:['header']});return;
+    scopes_supported:[policy.authProvider==='workos'?'openid':'ikant:turn'],
+    bearer_methods_supported:['header']});return;
   }
   if(!['POST','OPTIONS'].includes(req.method)){respond(res,405);return;}
-  const challenge=`Bearer resource_metadata="https://${policy.publicHostname}${METADATA_PATH}", scope="ikant:turn"`;
+  const scope=policy.authProvider==='workos'?'openid':'ikant:turn';
+  const challenge=`Bearer resource_metadata="https://${policy.publicHostname}${METADATA_PATH}", scope="${scope}"`;
   try{await forwardToLocal(req,res,gateway.server.address().port,policy.allowedOrigins,challenge);}
   catch{respond(res,503);}
  });
