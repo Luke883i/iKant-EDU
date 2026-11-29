@@ -16,7 +16,7 @@ function originURL(value){
  try{
   const url=new URL(value);
   if(url.protocol!=='https:'||url.username||url.password||url.search||url.hash||
-     url.pathname!=='/'||url.port||url.origin+'/'!==value)return null;
+     url.pathname!=='/'||url.port||url.origin!==value)return null;
   return url;
  }catch{return null;}
 }
