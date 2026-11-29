@@ -1,11 +1,11 @@
-/** K4.E five-priority read-only SOURCE closure. Not an external ChatGPT witness. */
+/** SESSION_CHAT field-readiness read-only SOURCE closure. Not an external ChatGPT witness. */
 import {readFileSync} from 'node:fs';
 import {join,resolve,dirname} from 'node:path';
 import {fileURLToPath} from 'node:url';
 
 export const ROOT=resolve(dirname(fileURLToPath(import.meta.url)),'..');
 export const FIELD_FILES=Object.freeze([
- 'contracts/session-chat-five-priorities-dod.json',
+ 'contracts/session-chat-readiness-dod.json',
  'project/INSTALL_SESSION_CHAT.md','project/PROMPT.md',
  'project/COGNITIVE_BACKLOG_PRESENTATION.md',
  'project/ONESHELL_PRESENTATION.md',
@@ -16,14 +16,14 @@ export const FIELD_FILES=Object.freeze([
 ]);
 export const FIVE=Object.freeze(['P1.K2','P1.DIARY','P1.ONESH','P2.HANDOFF','P2.RESTART']);
 function read(root,path){return readFileSync(join(root,path),'utf8');}
-export function inspectSessionChatFive({root=ROOT}={}){
+export function inspectSessionChatReadiness({root=ROOT}={}){
  const errors=[],source={};
  for(const path of FIELD_FILES){
   try{source[path]=read(root,path);}catch{errors.push('FILE_MISSING:'+path);}
  }
  if(errors.length)return {schema:'ikant-session-five-source-check/1',status:'REFUTED',errors};
  let c;
- try{c=JSON.parse(source['contracts/session-chat-five-priorities-dod.json']);}
+ try{c=JSON.parse(source['contracts/session-chat-readiness-dod.json']);}
  catch{errors.push('INVALID_CONTRACT_JSON');}
  if(c){
   if(c.schema!=='ikant-session-chat-five-priorities-dod/1'||c.mode!=='SESSION_CHAT_ONLY_NO_MCP_OR_RENDER'||
@@ -52,7 +52,7 @@ export function inspectSessionChatFive({root=ROOT}={}){
   if(tokens.some(token=>!exactTerm(source[file],token)))errors.push(code);
  }
  const install='project/INSTALL_SESSION_CHAT.md';
- requireTokens(install,['## K4.E · Cinque bisogni P1/P2','P1 K2','P1 diario',
+ requireTokens(install,['## SESSION_CHAT · Cinque percorsi utilizzabili','P1 K2','P1 diario',
   'P1 OneShell','P2 ZIP','P2 recupero','persist:true','IKANT_SESSION_ALLOW_DURABLE=1',
   'NOT_ATTESTED','BLOCKED_EXTERNAL'], 'INSTALL_JOURNEY_INCOMPLETE');
  requireTokens('project/PROMPT.md',['--host-language','--host-ingress','HOST_METHOD_ONLY',
@@ -90,7 +90,7 @@ export function inspectSessionChatFive({root=ROOT}={}){
   errors};
 }
 if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url)){
- const result=inspectSessionChatFive();
+ const result=inspectSessionChatReadiness();
  process.stdout.write(JSON.stringify(result)+'\n');
  if(result.status!=='PASS_SCOPED')process.exitCode=1;
 }
