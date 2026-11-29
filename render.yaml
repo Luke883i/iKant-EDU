@@ -1,0 +1,13 @@
+# Render Web Service staging blueprint. Definition alone does NOT deploy.
+# Initial deployment is sealed: /healthz works; /mcp returns 503.
+services:
+  - type: web
+    name: ikant-edu-mcp-staging
+    runtime: node
+    branch: main
+    buildCommand: npm ci --ignore-scripts
+    startCommand: node src/render-ingress.mjs
+    healthCheckPath: /healthz
+    autoDeployTrigger: off
+    numInstances: 1
+    maxShutdownDelaySeconds: 30
