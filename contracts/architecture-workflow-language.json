@@ -22,7 +22,10 @@
         "manifest-readback": "Verify inventory fingerprints",
         "scoped-target-tests": "Check architecture behavior",
         "scoped-readback": "Report architecture check results",
-        "runtime-consumer-closure": "Trace actual software consumers"
+        "runtime-consumer-closure": "Trace actual software consumers",
+        "workflow-language-and-external-intake": "Verify workflow naming and external owner requests",
+        "workflow-language-failure-witness": "Explain a workflow mapping test failure",
+        "workflow-language-detail-witness": "Explain workflow mapping test details"
       },
       "decision": "PROPOSED_UNAPPLIED",
       "current_identity": "PRESERVE",

@@ -7,7 +7,7 @@ test('Workflow D1: all tracked GitHub workflows and job identifiers are included
  const report=workflowLanguageReport();
  assert.deepEqual(report.errors,[]);
  assert.equal(report.workflows.length,5);
- assert.equal(report.workflows.reduce((n,x)=>n+x.jobs.length,0),19);
+ assert.equal(report.workflows.reduce((n,x)=>n+x.jobs.length,0),22);
  assert.ok(report.workflows.reduce((n,x)=>n+x.coded_step_count,0)>=40);
  assert.equal(report.limits.workflow_identity_changes,'NOT_APPLIED');
  assert.ok(report.workflows.find(x=>x.path.endsWith('/ci.yml')).jobs.includes('test'));
