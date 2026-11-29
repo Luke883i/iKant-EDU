@@ -74,6 +74,16 @@ function assertOwner(row,answer,turn){
  assert.equal(row.oneshell.slots.PROVA.includes('request_sha256='),false);
  assert.equal(typeof row.owner_receipt.request_sha256,'string');
 }
+function assertDisabledDiary(record,requestId,turn){
+ assert.equal(record.schema,'ikant-cognitive-diary-delivery/1');
+ assert.equal(record.status,'DOCUMENT_NOT_CREATED');
+ assert.equal(record.reason,'AUTO_DIARY_NOT_ENABLED');
+ assert.equal(record.request_id,requestId);
+ assert.equal(record.turn,turn);
+ assert.equal(record.artifact,null);
+ assert.equal(record.chat_attachment,'NOT_ATTESTED');
+ assert.equal(record.download_url,null);
+}
 test('EDU P0: source-verified Host linguistic relay, first answer and two-turn continuity in ONE Node process',{timeout:25000},async()=>{
  const port=openBridge();
  try{
@@ -93,6 +103,7 @@ test('EDU P0: source-verified Host linguistic relay, first answer and two-turn c
   const answer='Sono iKant, un sistema software educativo che coordina facoltà cognitive tramite un core Node. Non posso attestare coscienza o memoria esterna.';
   port.send({event:'host_completion',requestId:request.requestId,challenge:prepared.challenge,prompt_sha256:prepared.prompt_sha256,answer});
   assertOwner(await port.receive(),answer,1);
+  assertDisabledDiary(await port.receive(),request.requestId,1);
   const next={event:'turn',text:'Pianifica un percorso di ricerca in 12 mesi con checkpoint.',requestId:'edu-bridge-2',session:'edu-a'};
   port.send(next);
   const second=await port.receive();
@@ -104,6 +115,7 @@ test('EDU P0: source-verified Host linguistic relay, first answer and two-turn c
   const answer2='Organizza il percorso in tre tappe: definizione del perimetro, pilota con evidenze, revisione finale; chiedi approvazione ai checkpoint.';
   port.send({event:'host_completion',requestId:next.requestId,challenge:second.challenge,prompt_sha256:second.prompt_sha256,answer:answer2});
   assertOwner(await port.receive(),answer2,2);
+  assertDisabledDiary(await port.receive(),next.requestId,2);
   assert.equal(port.events.filter(x=>x.schema==='ikant-session-bootstrap-receipt/1').length,1,'Source verification must not restart on the next turn');
   // The Host can persist exactly the observed JSONL; Node does not invent any download link.
   const folder=mkdtempSync(join(tmpdir(),'ikant-edu-host-telemetry-'));
@@ -133,6 +145,7 @@ test('EDU P0 negative: forged completion and concurrent turn do not alter A or s
   const good='Non sono un umano: la mia risposta è generata attraverso un provider mediato da un runtime Node.';
   port.send({event:'host_completion',requestId:event.requestId,challenge:need.challenge,prompt_sha256:need.prompt_sha256,answer:good});
   assertOwner(await port.receive(),good,1);
+  assertDisabledDiary(await port.receive(),event.requestId,1);
   port.send(event);
   assertBlank(await port.receive(),'ALREADY_APPLIED');
  }finally{const close=await port.close();assert.equal(close.exit,0,close.stderr);}
