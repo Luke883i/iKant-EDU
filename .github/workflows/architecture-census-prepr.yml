@@ -82,3 +82,27 @@ jobs:
     name: ${{ needs.scoped-target-tests.outputs.first_result }}
     steps:
       - run: echo 'Scoped tests are not global DoD acceptance.'
+
+  runtime-consumer-closure:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Observe real ephemeral Node dynamic import without modifying the core
+        run: |
+          mkdir -p "$RUNNER_TEMP/consumer-evidence"
+          IKANT_ARCH_TRACE_SAVE_DIR="$RUNNER_TEMP/consumer-evidence" node --test test/architecture-runtime-trace.test.mjs
+      - name: Build automatically updated D2 dynamic and external-boundary report
+        run: |
+          node scripts/architecture-consumer-evidence.mjs --trace="$RUNNER_TEMP/consumer-evidence/trace.jsonl" --out="$RUNNER_TEMP/consumer-evidence/consumer-evidence.json"
+      - name: Upload exact-sha bounded consumer report (not an external attestation)
+        uses: actions/upload-artifact@v4
+        with:
+          name: architecture-consumers-${{ github.sha }}
+          path: ${{ runner.temp }}/consumer-evidence/
+          retention-days: 14
+          if-no-files-found: error
