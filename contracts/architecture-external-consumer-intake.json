@@ -1,0 +1,69 @@
+{
+  "schema": "ikant-external-consumer-attestation-intake/1",
+  "authority": "STRUCTURED_REQUEST_ONLY_NOT_ATTESTATION",
+  "base_repo": "Luke883i/iKant-EDU",
+  "scope": "KNOWN_CLIENT_BOUNDARIES_AND_UNOBSERVABLE_CONSUMERS_ARE_EXPLICITLY_OPEN",
+  "refresh": "ON_EVERY_PR_HEAD_REQUIRE_NEW_PINNED_SOURCE_OBSERVATION",
+  "acceptance": "OWNER_DECISION_AND_INDEPENDENT_LIVE_CLIENT_OR_SERVICE_PROOF_AND_COMPATIBILITY_AND_REVOKE_OR_ROLLBACK",
+  "consumers": [
+    {
+      "id": "project_host",
+      "title": "ChatGPT Project with authorized local runner",
+      "owner_role": "Project administrator and runtime operator",
+      "source_path": "project/PROMPT.md",
+      "question": "Does a real Project environment import or run this SHA, with authorized execution and exact answer ownership?",
+      "scenario": "Verified original-turn run, negative test with runner unavailable and source SHA mismatch",
+      "needs": "Actual consent, runner receipt, installed Project revision, observed trace",
+      "status": "BLOCKED_EXTERNAL"
+    },
+    {
+      "id": "plugin_client",
+      "title": "Connected authenticated MCP client",
+      "owner_role": "Client plugin administrator and identity operator",
+      "source_path": "integrations/ikant-cognitive-gateway/plugin.json",
+      "question": "Is this exact endpoint connected and authorized by a real client, with correct tools, scopes, consent and revocation?",
+      "scenario": "Connected client true turn, invalid token denial, consent/revoke exercise, source receipt",
+      "needs": "Client installation ID, OAuth issuer, authorized token flow, actual client trace",
+      "status": "BLOCKED_EXTERNAL"
+    },
+    {
+      "id": "render_mcp",
+      "title": "Public Render service",
+      "owner_role": "Deployment administrator and security reviewer",
+      "source_path": "src/render-ingress.mjs",
+      "question": "Is the exact SHA deployed behind the real ingress with issuer, audience, isolation and rollback tested?",
+      "scenario": "Deployed SHA readback, sealed/gated HTTP, auth rejection, restart and rollback checks",
+      "needs": "Render deploy ID, live host witness, issuer consent and owner approval",
+      "status": "BLOCKED_EXTERNAL"
+    },
+    {
+      "id": "legacy_server",
+      "title": "Existing MCP and CLI consumers",
+      "owner_role": "API and CLI client owner",
+      "source_path": "src/server.mjs",
+      "question": "Which known external tools depend on commands, schemas or names, including private/offline clients?",
+      "scenario": "Inventory of registered clients, compatibility and deprecation smoke tests",
+      "needs": "Owner-signed client registry, client environment trace, compatibility decision",
+      "status": "BLOCKED_EXTERNAL"
+    },
+    {
+      "id": "workflow_policy",
+      "title": "GitHub required checks and downstream workflow references",
+      "owner_role": "GitHub repository administrator",
+      "source_path": ".github/workflows/ci.yml",
+      "question": "Are branch rules, required-check names, cross-repository callers and scheduled dispatches mapped before a workflow rename?",
+      "scenario": "Read back branch rulesets and required checks, simulate proposed rename on draft without weakening checks",
+      "needs": "GitHub ruleset readback, owner review, outside workflow reference survey and rollback",
+      "status": "BLOCKED_EXTERNAL"
+    }
+  ],
+  "claims": [],
+  "prohibited": [
+    "SELF_ATTESTED_PASS",
+    "MATCHED_NAME_IS_CONSUMER",
+    "NO_PUBLIC_SEARCH_HITS_PROVES_ABSENCE",
+    "PR_GREEN_IS_DEPLOYED",
+    "DIGEST_IS_HUMAN_SIGNATURE"
+  ],
+  "global_result": "BLOCKED_EXTERNAL"
+}
