@@ -7,10 +7,28 @@ import {fileURLToPath} from 'node:url';
 import {trackedFiles} from './architecture-census.mjs';
 const ROOT=resolve(dirname(fileURLToPath(import.meta.url)),'..');
 export const REGISTRY='contracts/architecture-workflow-language.json';
-const PHASE=/(?:^|[\s._/-])(?:pr\d+|k\d+(?:\.\d+)?|p\d+|m\d+|v\d+|w\d+|r\d+|h\d+(?:\.\d+)?|s\d+|stage\d+|audit\d+|prepr|postmerge)(?=[\s._/-]|$)/ig;
+const PHASE=/(?:^|[\s._/-])(?:pr\d+|k\d+(?:\.\d+)?[a-z]?|p\d+|m\d+[a-z]?|v\d+[a-z]?|w\d+|r\d+|h\d+(?:\.\d+)?[a-z]?|s\d+|stage\d+|audit\d+|prepr|postmerge)(?=[\s._/-]|$)/ig;
 const unique=a=>[...new Set(a)].sort();
 const phases=s=>unique([...String(s).matchAll(PHASE)].map(x=>x[0].replace(/^[\s._/-]/,'').toLowerCase()));
 const plain=s=>String(s).replace(/^['"]|['"]$/g,'');
+
+/** Proposal only. Preserve the original test title as the executable acceptance oracle. */
+export function proposeHumanStepLabel(label){
+ const original=String(label).trim();
+ const withoutPhase=original.replace(/^(?:(?:PR\d+|K\d+(?:\.\d+)?[A-Za-z]?|P\d+|M\d+[A-Za-z]?|V\d+[A-Za-z]?|W\d+|R\d+|H\d+(?:\.\d+)?[A-Za-z]?|S\d+|Stage\d+|AUDIT\d+)[\s:._-]+)/i,'');
+ const human=withoutPhase
+  .replace(/\bpost-PR\d+\b/gi,'after integration')
+  .replace(/\bAND[- ]DoD\b/gi,'acceptance requirements')
+  .replace(/\bphysical (?:source )?falsifiers\b/gi,'source mutation checks')
+  .replace(/\bphysical mutants\b/gi,'mutation checks')
+  .replace(/\bfalsifiers\b/gi,'negative checks')
+  .replace(/\bMCP\b/g,'client protocol')
+  .replace(/\bREADME\b/g,'project overview')
+  .replace(/\bpreflight\b/gi,'readiness')
+  .replace(/\s+/g,' ').trim();
+ return human||original;
+}
+
 export function parseWorkflow(path,text){
  const lines=String(text).split('\n'),name=plain((lines.find(x=>/^name:\s*/.test(x))??'').replace(/^name:\s*/,'')),events=[];
  const jobs=[],steps=[];
@@ -27,7 +45,7 @@ export function parseWorkflow(path,text){
    const j=/^  ([\w-]+):\s*(?:#.*)?$/.exec(line);
    if(j)jobs.push(j[1]);
    const s=/^      - name:\s*(.+)$/.exec(line);
-   if(s)steps.push({line:i+1,name:plain(s[1]),phase_tokens:phases(s[1])});
+   if(s)steps.push({line:i+1,name:plain(s[1]),phase_tokens:phases(s[1]),proposed_display:proposeHumanStepLabel(plain(s[1])),decision:'PROPOSED_UNAPPLIED'});
   }
  }
  return {path,workflow_name:name,events:unique(events),jobs:unique(jobs),steps,

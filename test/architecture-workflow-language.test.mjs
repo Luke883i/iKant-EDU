@@ -33,3 +33,22 @@ test('Workflow parser: events and jobs must not be confused',()=>{
  assert.deepEqual(p.events,['push','schedule']);
  assert.deepEqual(p.jobs,['build']);
 });
+
+test('Workflow language catches compound historical codes and proposes non-phase step titles',()=>{
+ const sample=[
+  'name: Source checks','on: [push]','jobs:','  assess:','    runs-on: ubuntu-latest',
+  '    steps:','      - name: K2H complete session source contract',
+  '      - name: V5H historical verification',
+  '      - name: H4.2 staging fixture mutation',
+  '      - name: M2 physical adversarial falsifiers'].join('\n');
+ const r=parseWorkflow('.github/workflows/synthetic.yml',sample);
+ assert.equal(r.steps.length,4);
+ for(const s of r.steps){
+  assert.ok(s.phase_tokens.length>0,'COMPOUND_PHASE_CODE_MISSED:'+s.name);
+  assert.equal(s.decision,'PROPOSED_UNAPPLIED');
+  assert.ok(s.proposed_display.length>5);
+  assert.doesNotMatch(s.proposed_display,/^(?:K\d|V\d|H\d|M\d)/i);
+ }
+ const actual=workflowLanguageReport();
+ assert.ok(actual.workflows.every(w=>w.steps.every(s=>s.proposed_display&&s.decision==='PROPOSED_UNAPPLIED')));
+});
