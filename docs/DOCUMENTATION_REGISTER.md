@@ -19,6 +19,7 @@
 - [docs/K1_ASSURANCE.md](K1_ASSURANCE.md) — public receipt and signed-build source/runtime evidence and blockers.
 - [docs/SELF_MODEL_ASSURANCE.md](SELF_MODEL_ASSURANCE.md) — engineering self-model and bounded source claims.
 - [docs/ARCHITECTURE_CENSUS_STRATEGY.md](ARCHITECTURE_CENSUS_STRATEGY.md) — live source-object census, consumer graph and backward DoD; dynamic/external consumers unverified.
+- [docs/ARCHITECTURE_D0_D6_AUDIT.md](ARCHITECTURE_D0_D6_AUDIT.md) — DRAFT D0-D6 mechanical audit, scoped counterexamples and external limits; not a competing roadmap.
 - [docs/LOCAL_GOVERNANCE_TRUST_BOUNDARY.md](LOCAL_GOVERNANCE_TRUST_BOUNDARY.md) — local operator signature versus independent review.
 - [docs/SOVEREIGNTY_ENGINEERING_PROTOCOL.md](SOVEREIGNTY_ENGINEERING_PROTOCOL.md) — source, process, recovery and ingress independence gates.
 
