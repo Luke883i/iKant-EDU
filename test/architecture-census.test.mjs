@@ -145,3 +145,32 @@ test('ARCH D2 negative: comments and JS strings cannot invent facade exports',()
  assert.ok(!names.includes('phantom'));
  assert.ok(!names.includes('ghost'));
 });
+
+test('ARCH G3 runtime: source-locked bootstrap resolves a real dynamic session-chat consumer',{timeout:25000},async()=>{
+ const {registerHooks}=await import('node:module');
+ const {Readable,Writable}=await import('node:stream');
+ const {execFileSync}=await import('node:child_process');
+ const observed=[];
+ registerHooks({resolve(specifier,context,nextResolve){
+  const result=nextResolve(specifier,context);
+  if(specifier==='./session-chat.mjs'&&context.parentURL?.endsWith('/src/session-bootstrap.mjs'))
+   observed.push({consumer:'src/session-bootstrap.mjs',provider:'src/session-chat.mjs',
+    resolved_url:result.url,certainty:'TARGET_RUNTIME_MODULE_RESOLUTION'});
+  return result;
+ }});
+ const {runBootstrap}=await import('../src/session-bootstrap.mjs');
+ const head=execFileSync('git',['rev-parse','HEAD'],{cwd:ROOT,encoding:'utf8'}).trim();
+ let outputText='';
+ const output=new Writable({write(chunk,_encoding,callback){outputText+=chunk.toString('utf8');callback();}});
+ await runBootstrap(['--host-ingress',head],{directory:ROOT,input:Readable.from([]),output});
+ assert.ok(observed.length>=1,'LIVE_DYNAMIC_BOOTSTRAP_CONSUMER_NOT_SEEN');
+ assert.ok(observed.every(x=>x.resolved_url.endsWith('/src/session-chat.mjs')));
+ const receipt=JSON.parse(outputText.trim().split('\n')[0]);
+ assert.equal(receipt.status,'PASS_SCOPED');
+ assert.equal(receipt.source_kind,'LOCAL_GIT_TREE_AND_BLOBS_REOPENED');
+ assert.equal(receipt.native_chat_delivery,'NOT_ATTESTED');
+ const graph=snapshot().census;
+ assert.ok(graph.edges.some(x=>x.from==='src/session-bootstrap.mjs'&&
+  x.to==='src/session-chat.mjs'&&x.kind==='IMPORT'));
+ assert.equal(graph.all_dynamic_and_external_consumers,'UNKNOWN');
+});
