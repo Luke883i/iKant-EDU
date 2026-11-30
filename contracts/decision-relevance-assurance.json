@@ -1,0 +1,70 @@
+{
+  "schema": "ikant-decision-relevance-assurance/1",
+  "target": "Luke883i/iKant-EDU",
+  "historical_base": "e8316316a8510891d97bb8a65aa26ee6c5d06d5a",
+  "purpose": "Falsify the safety and interpretability of claim-relevance decisions, including adversarial semantic variations, with no production promotion and no false expert assurance.",
+  "abstract_dod": "A claim-specific decision policy must outperform a competent cheaper comparator on independently adjudicated held-out evidence without losing safety, authority boundaries, or justified answers. Finite mutation volume alone cannot establish that.",
+  "logical_gate": "SOURCE AND TARGET_RUNTIME AND EXTERNAL",
+  "stage_agnostic_owners": {
+    "scripts/decision-relevance-perturbations.mjs": "structured semantic attack generation and independent synthetic policy constraints",
+    "scripts/decision-relevance-source-mutants.py": "physical program mutations with named native negative oracles",
+    "scripts/decision-relevance-gate.mjs": "read-only bridge to unchanged product-owned A/B+/C local gate",
+    "test/decision-relevance-perturbations.test.mjs": "structural inverse, mutation safety, disjoint alternative modes and honesty boundaries",
+    "test/decision-relevance-gate.test.mjs": "source-owned real core gate smoke, with no decision-change claim",
+    "docs/DECISION_RELEVANCE_ASSURANCE.md": "human-facing assurance and independent acceptance boundary"
+  },
+  "backward_and_dod": {
+    "SOURCE": [
+      "SR1 pinned Git base, historical compatibility consumer preserved; no core, StateVault, OAuth or deployment modification",
+      "SR2 stage-agnostic path and public function names; no new phase numbers in new object names",
+      "SR3 complete finite Cartesian vector domain and bijective index mapping with every axis semantically rendered",
+      "SR4 predeclared task semantics, negative controls and disjoint action-mode assessment; no generated result promotes itself to expert ground truth",
+      "SR5 source ownership graph, exact census receipt, history-aware aliases and rollback plan"
+    ],
+    "TARGET_RUNTIME": [
+      "TR1 exactly 10000000 observed and deterministic finite semantic attack variants on the pinned candidate SHA; no gaps and byte-digest reproducible",
+      "TR2 12 physically different source mutants, killed by named native assertions without syntax errors/timeouts, originals unchanged",
+      "TR3 native Node test suite, exact architecture census and CI green on final SHA",
+      "TR4 actual immutable A/B+/C real-core gate sampled separately from structural attacks, preserving disjoint mode ledger and no effects",
+      "TR5 no new writers, permissions, production decisions, external identities or unapproved canary"
+    ],
+    "EXTERNAL": [
+      "EX1 independent multi-action domain annotators and adjudicated natural-language cases never authored by comparator developer",
+      "EX2 preregistered uncertainty, cost, calibration, appropriate abstention and actual false-refusal metrics per family and dependence cluster",
+      "EX3 authenticated same-model baseline and strong independent RAG/memory comparator, reproducible model/provider and cost logs",
+      "EX4 trusted issuer, consent, revocation, action owner, dynamic consumers and rollback if and only if a decision-changing integration is proposed",
+      "EX5 non-inferiority of false refusals and unsupported admissions against B+ under thresholds fixed before independent evidence review"
+    ]
+  },
+  "attack_surface": {
+    "semantic_operators": 24,
+    "domains": 12,
+    "task_families": 20,
+    "actors": 8,
+    "temporal_and_pragmatic_contexts": 12,
+    "source_relationships": 20,
+    "total_structural_cartesian_vectors": 11059200,
+    "requested_executions": 10000000,
+    "physical_source_mutants": 12,
+    "case_origin": "ASSISTANT_CONSTRUCTED_STRUCTURAL_SYNTHETIC",
+    "truth_oracle": "NOT_ATTESTED",
+    "real_model_mutation_executions": "NOT_10000000",
+    "case_independence": "NOT_10000000_DISTINCT_SEMANTIC_FACTS"
+  },
+  "local_lab_readback": {
+    "status": "PASS_SCOPED_LOCAL_NOT_TARGET_NATIVE_GITHUB",
+    "count": 10000000,
+    "digest_sha256": "70d77516cc0a61f55e27de58ec8683309425b88548cb054ee94d6df44b3129dc",
+    "named_native_tests": "6/6",
+    "physical_mutants": "12/12",
+    "survivors": 0,
+    "source_mutant_original_sha256": "f076269fb39d11a1a7cbe0615feb30a716d15e94e18c017d51eafc5a72847d2a",
+    "runner": "Node 22.16.0, Python 3.13.5, isolated local harness; no Git-authenticated target checkout"
+  },
+  "cognitive_winner": "NOT_ATTESTED",
+  "real_production_permission": false,
+  "external_status": "BLOCKED_EXTERNAL",
+  "rollback": "Revert new experimental scripts/tests/contract/docs and restore previous census receipt; production core remains unchanged.",
+  "first_open_leaf": "EX1 independent natural task annotations and EX3 same-model evaluation",
+  "result": "SOURCE_AND_LOCAL_STRUCTURAL_EVIDENCE_ONLY_PENDING_TARGET_NATIVE_AND_EXTERNAL"
+}
