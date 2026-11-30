@@ -2332,10 +2332,11 @@
       {
         "path": "test/readme-reticular.test.mjs",
         "baseline_blob_sha": "f4dac66375fc57a757dc92792557038db53f758d",
-        "allowed_blob_sha": "110d7ae9d61d318a8a72a420ac39b5b8a2295534",
-        "reason": "Updated root reader-first bound without weakening source claim oracles"
+        "allowed_blob_sha": "5026e2f63a529b5f19f5522d45f0d5c316301251",
+        "reason": "README mutant oracle strengthened to reject unfair same-model baseline; exact old/new source Git blobs retained"
       }
     ],
-    "rollback": "Revert semantic PR58 commits in reverse order, restoring original historical baseline OIDs and original immutable classification; no product, ontology, workflow signer or independent acceptance approval."
+    "rollback": "Revert semantic PR58 commits in reverse order, restoring original historical baseline OIDs and original immutable classification; no product, ontology, workflow signer or independent acceptance approval.",
+    "note": "This is an exact SHA-pinned revision to the README test already explicitly changed in PR58. Historical source OID and every other exception remain fixed; arbitrary future mutation must fail."
   }
 }
