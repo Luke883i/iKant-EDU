@@ -67,6 +67,8 @@ A memory alone is not evidence of learning. iKant's bounded cognitive cycle conn
 
 **Slice 2A research:** a [signed focus-ticket shadow study](docs/FOCUS_SHADOW_ASSURANCE.md) compares 100,000 synthetic multi-layer scenarios and 20 physical mutants against the current core and a simple signed baseline. **No production focus authorization or cognitive benefit is asserted.**
 
+**S2A+ comparison:** [an annotated, reproducible competitive trial](docs/S2APLUS_COMPETITIVE_EVALUATION.md) challenges SelfLens against a cheaper deterministic filter over one million synthetic variations. **The experimental focus is not activated; external semantic and ChatGPT benefit remain unverified.**
+
 ## What is guaranteed — and what is not
 
 | Evidence level | Auditable claim | Boundary |
