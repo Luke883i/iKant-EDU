@@ -8,14 +8,51 @@ permissions:
 jobs:
   docs-target-native:
     runs-on: ubuntu-latest
+    outputs:
+      first: ${{ steps.diagnostics.outputs.first }}
+      second: ${{ steps.diagnostics.outputs.second }}
+      third: ${{ steps.diagnostics.outputs.third }}
+      count: ${{ steps.diagnostics.outputs.count }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
       - run: npm ci --ignore-scripts
-      - name: Readme, cognitive and historical immutable-blob contracts
-        run: node --test test/cognitive-documentation-contract.test.mjs test/readme-reticular.test.mjs test/documentation-reader-dod.test.mjs test/documentation-reticulum.test.mjs test/repository-simplification-contract.test.mjs
+      - name: Run actual tests and capture exact failures
+        shell: bash
+        run: |
+          node --test test/cognitive-documentation-contract.test.mjs test/readme-reticular.test.mjs test/documentation-reader-dod.test.mjs test/documentation-reticulum.test.mjs test/repository-simplification-contract.test.mjs > /tmp/ikant-doc-diag.log 2>&1 || true
+      - id: diagnostics
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import os,re
+          s=open('/tmp/ikant-doc-diag.log').read()
+          names=[re.sub(r'[^a-zA-Z0-9 _:.+-]','',m.strip())[:130] for m in re.findall(r'^not ok .+$',s,re.M)]
+          with open(os.environ['GITHUB_OUTPUT'],'a') as f:
+              f.write('count='+str(len(names))+'\n')
+              for i in range(3): f.write(['first','second','third'][i]+'='+(names[i] if i<len(names) else 'NONE')+'\n')
+          for n in names:print(n)
+          PY
+      - name: Fail if any named oracle red
+        shell: bash
+        run: |
+          if grep -q '^not ok ' /tmp/ikant-doc-diag.log; then exit 1; fi
+  diagnosis:
+    needs: docs-target-native
+    if: always()
+    runs-on: ubuntu-latest
+    name: "TESTS:${{ needs.docs-target-native.outputs.count }} / ${{ needs.docs-target-native.outputs.first }}"
+    steps:
+      - run: echo "Readback only."
+  diagnosis-2:
+    needs: docs-target-native
+    if: always()
+    runs-on: ubuntu-latest
+    name: "NEXT:${{ needs.docs-target-native.outputs.second }} / ${{ needs.docs-target-native.outputs.third }}"
+    steps:
+      - run: echo "Readback only."
   calculate:
     runs-on: ubuntu-latest
     outputs:
@@ -36,4 +73,4 @@ jobs:
     name: "EXPECTED-RECEIPT:${{ needs.calculate.outputs.receipt }}"
     runs-on: ubuntu-latest
     steps:
-      - run: echo "Readback only, no persistent workflow."
+      - run: echo "Readback only."
