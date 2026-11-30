@@ -2338,5 +2338,34 @@
     ],
     "rollback": "Revert semantic PR58 commits in reverse order, restoring original historical baseline OIDs and original immutable classification; no product, ontology, workflow signer or independent acceptance approval.",
     "note": "This is an exact SHA-pinned revision to the README test already explicitly changed in PR58. Historical source OID and every other exception remain fixed; arbitrary future mutation must fail."
+  },
+  "operator_reported_render_staging_amendments": {
+    "schema": "ikant-operator-staging-source-amendments/1",
+    "status": "SOURCE_OPERATOR_REPORTED_LIVE_NOT_ATTESTED",
+    "reported_on": "2026-11-30",
+    "endpoint": "https://ikant-edu-mcp-staging.onrender.com/",
+    "evidence_boundary": "Owner reports staging on Render Free; repository documents only a report, not a deployed image SHA, operating mode, OAuth consent or live MCP invocation.",
+    "files": [
+      {
+        "path": "docs/MCP_RENDER_GATES.md",
+        "baseline_blob_sha": "b716e6f119a851879b3ffa199bee5fbef7e51da0",
+        "allowed_blob_sha": "e080a66eed99bede6d9182a437b3a605dc97e0cc",
+        "reason": "Runbook distinguishes operator-report staging from earlier source-only PR44 and false MCP readiness."
+      },
+      {
+        "path": "docs/K3_POST44_RENDER_PILOT.md",
+        "baseline_blob_sha": "8c3a652328d92e20b75fe4a97845a3d89ea946eb",
+        "allowed_blob_sha": "1ed37c83046cb44dd17ecb09f4306c7b2ad787da",
+        "reason": "K3 post44 records reported deployment without promoting OAuth or live acceptance."
+      },
+      {
+        "path": "docs/K4_CHATGPT_PLUGIN_PROJECT_PARITY.md",
+        "baseline_blob_sha": "edc2498d7ee494b6f66cf1c1fd1fbcc3efa261e7",
+        "allowed_blob_sha": "20b792900b29988fd752ce91fa1a212e10e531a3",
+        "reason": "K4 distinguishes hosting from native ChatGPT connection and cold start from sealed policy."
+      }
+    ],
+    "external_gate": "BLOCKED_EXTERNAL",
+    "rollback": "Revert scoped documentation and manifest commits. Do not touch the live Render service or revoke external credentials without operator authorization."
   }
 }

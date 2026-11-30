@@ -32,6 +32,11 @@ const pr58AmendmentPaths=[
  'test/documentation-reticulum.test.mjs',
  'test/readme-reticular.test.mjs'
 ];
+const stagingDisclosurePaths=[
+ 'docs/MCP_RENDER_GATES.md',
+ 'docs/K3_POST44_RENDER_PILOT.md',
+ 'docs/K4_CHATGPT_PLUGIN_PROJECT_PARITY.md'
+];
 const allowedChanged=new Set([
  'README.md','docs/INDEX.md','docs/DOCUMENTATION_REGISTER.md',
  'contracts/architecture-census-receipt.json',
@@ -84,6 +89,32 @@ function validate(c){
  }
  for(const path of pr58AmendmentPaths)if(!declared.has(path))
   errors.push('PR58_MISSING_EXPLICIT_EXCEPTION:'+path);
+ // A later operator-reported deployment is evidence about the hosting claim,
+ // not consent to mutate historic PR44/45/46 Git blobs or to promote MCP.
+ const staging=c?.operator_reported_render_staging_amendments;
+ if(staging?.schema!=='ikant-operator-staging-source-amendments/1'||
+    staging?.status!=='SOURCE_OPERATOR_REPORTED_LIVE_NOT_ATTESTED'||
+    staging?.endpoint!=='https://ikant-edu-mcp-staging.onrender.com/'||
+    staging?.external_gate!=='BLOCKED_EXTERNAL'||
+    !Array.isArray(staging?.files)||staging.files.length!==stagingDisclosurePaths.length)
+   errors.push('STAGING_AMENDMENT_SCHEMA_OR_FALSE_APPROVAL');
+ const stageSeen=new Set();
+ for(const item of staging?.files??[]){
+  if(!item||stageSeen.has(item.path)||!stagingDisclosurePaths.includes(item.path))
+   errors.push('STAGING_UNAUTHORIZED_EXCEPTION');
+  stageSeen.add(item.path);
+  if(orig.get(item.path)!==item.baseline_blob_sha)
+   errors.push('STAGING_HISTORICAL_BASELINE_DRIFT:'+item.path);
+  if(!/^[a-f0-9]{40}$/.test(item.allowed_blob_sha??'')||
+     item.allowed_blob_sha===item.baseline_blob_sha||!item.reason)
+   errors.push('STAGING_UNJUSTIFIED_AMENDMENT:'+item.path);
+  if(!existsSync(join(ROOT,item.path))||
+     gitBlob(readFileSync(join(ROOT,item.path)))!==item.allowed_blob_sha)
+   errors.push('STAGING_CURRENT_BLOB_DRIFT:'+item.path);
+ }
+ for(const path of stagingDisclosurePaths)if(!stageSeen.has(path))
+  errors.push('STAGING_MISSING_EXPLICIT_EXCEPTION:'+path);
+
  return [...new Set(errors)];
 }
 const rows=()=>new Map(load().objects.map(r=>[r[0],r]));
@@ -95,7 +126,7 @@ test('SIMPLIFY 01 every 315 baseline file has a unique disposition, never global
 });
 test('SIMPLIFY 02 physical source check: every unmodified object retains its original Git blob',()=>{
  const exceptions=[];
- const declared=new Map(load().pr58_verified_document_amendments.files.map(r=>[r.path,r]));
+ const declared=new Map([...load().pr58_verified_document_amendments.files,...load().operator_reported_render_staging_amendments.files].map(r=>[r.path,r]));
  for(const [path,sha] of load().objects){
   if(allowedChanged.has(path))continue;
   if(declared.has(path)){
@@ -115,7 +146,7 @@ test('SIMPLIFY 02 physical source check: every unmodified object retains its ori
 test('SIMPLIFY 02B actual temporary file mutations refute unauthorized bytes, neutral restoration survives',()=>{
  const temp=mkdtempSync(join(tmpdir(),'ikant-pr58-doc-mutation-'));
  try{
-  for(const item of load().pr58_verified_document_amendments.files){
+  for(const item of [...load().pr58_verified_document_amendments.files,...load().operator_reported_render_staging_amendments.files]){
    const original=readFileSync(join(ROOT,item.path)),target=join(temp,'source.bin');
    writeFileSync(target,original);
    assert.equal(gitBlob(readFileSync(target)),item.allowed_blob_sha,'DOCUMENT_SOURCE_NOT_PINNED:'+item.path);
@@ -134,6 +165,23 @@ test('SIMPLIFY 02B actual temporary file mutations refute unauthorized bytes, ne
  const injected=structuredClone(load());
  injected.pr58_verified_document_amendments.files[0].path='src/core.mjs';
  assert.ok(validate(injected).includes('PR58_UNAUTHORIZED_EXCEPTION'),'UNAUTHORIZED_OWNER_SURVIVED');
+});
+
+test('SIMPLIFY 02C operator-reported staging owner files have exact immutable evidence and negative counterexamples',()=>{
+ const original=load();
+ assert.equal(original.operator_reported_render_staging_amendments.files.length,3);
+ const falsePass=structuredClone(original);
+ falsePass.operator_reported_render_staging_amendments.status='LIVE_MCP_CONNECTED';
+ assert.ok(validate(falsePass).includes('STAGING_AMENDMENT_SCHEMA_OR_FALSE_APPROVAL'),'FALSE_LIVE_ATTESTATION_SURVIVED');
+ const forged=structuredClone(original);
+ forged.operator_reported_render_staging_amendments.files[0].allowed_blob_sha='0'.repeat(40);
+ assert.ok(validate(forged).some(x=>x.startsWith('STAGING_CURRENT_BLOB_DRIFT')),'FORGED_STAGING_SHA_SURVIVED');
+ const unauthorized=structuredClone(original);
+ unauthorized.operator_reported_render_staging_amendments.files[0].path='src/core.mjs';
+ assert.ok(validate(unauthorized).includes('STAGING_UNAUTHORIZED_EXCEPTION'),'UNAUTHORIZED_SOURCE_PROMOTION_SURVIVED');
+ const removed=structuredClone(original);
+ removed.operator_reported_render_staging_amendments.files.pop();
+ assert.ok(validate(removed).includes('STAGING_AMENDMENT_SCHEMA_OR_FALSE_APPROVAL'),'MISSING_STAGING_OWNER_SURVIVED');
 });
 
 test('SIMPLIFY 03 five archival documents preserve original Git evidence and compatibility URLs',()=>{
