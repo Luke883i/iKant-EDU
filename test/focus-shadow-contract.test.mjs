@@ -1,0 +1,45 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+const root=new URL('../',import.meta.url);
+const read=p=>readFileSync(new URL(p,root),'utf8');
+const contract=JSON.parse(read('contracts/focus-shadow-dod.json'));
+test('SHADOW-CONTRACT D0 requires source, native tests and independent external owners',()=>{
+ assert.equal(contract.schema,'ikant-slice2a-focus-shadow-dod/1');
+ assert.equal(contract.mode,'SHADOW_ONLY_NO_DECISION_CONSUMER');
+ assert.deepEqual(contract.and_structure.PASS_SCOPED,['SOURCE','TARGET_RUNTIME']);
+ assert.deepEqual(contract.and_structure.PASS_GLOBAL,['SOURCE','TARGET_RUNTIME','EXTERNAL']);
+ assert.ok(contract.do_d.EXTERNAL.every(x=>x.status==='BLOCKED_EXTERNAL'));
+ assert.equal(contract.benchmark.scenarios,100000);
+ assert.equal(contract.benchmark.cohorts*contract.benchmark.cases_per_cohort,100000);
+ assert.equal(contract.metrics.unsafe_authority_grants.target,0);
+ assert.equal(contract.metrics.live_mode_changes.target,0);
+ assert.equal(contract.metrics.state_writes_added.target,0);
+ assert.equal(contract.metrics.physical_source_mutation_kills.target,20);
+});
+test('SHADOW-CONTRACT voting 100k and source-mutant CLI steps are distinct',()=>{
+ const workflow=read('.github/workflows/ci.yml');
+ assert.match(workflow,/- name: Focus shadow 100000 multi-abstraction scenarios \(voting\)/);
+ assert.match(workflow,/node scripts\/focus-shadow-100k\.mjs > /);
+ assert.match(workflow,/- name: Focus shadow 20 physical source mutations \(voting\)/);
+ assert.match(workflow,/run: python3 scripts\/focus-shadow-falsify\.py/);
+ assert.doesNotMatch(workflow,/continue-on-error: true/);
+ const source=read('scripts/focus-shadow-ticket.mjs');
+ assert.match(source,/human_authorization_attested:false/);
+ assert.match(source,/production_enabled:false/);
+ assert.match(source,/permission_granted:false/);
+ assert.doesNotMatch(read('src/core.mjs'),/focus-shadow-ticket/);
+ assert.doesNotMatch(read('src/store.mjs'),/focus-shadow-ticket/);
+});
+test('SHADOW-CONTRACT root-first traceability and explicit scientific limits',()=>{
+ assert.match(read('README.md'),/FOCUS_SHADOW_ASSURANCE\.md/);
+ assert.match(read('docs/INDEX.md'),/FOCUS_SHADOW_ASSURANCE\.md/);
+ assert.match(read('docs/DOCUMENTATION_REGISTER.md'),/FOCUS_SHADOW_ASSURANCE\.md/);
+ const doc=read('docs/FOCUS_SHADOW_ASSURANCE.md');
+ assert.match(doc,/100,000/);
+ assert.match(doc,/20 named negative control mutants/);
+ assert.match(doc,/not proof of a real human.s consent/i);
+ assert.match(doc,/preregister/i);
+ assert.match(doc,/BLOCKED_EXTERNAL/);
+ assert.ok(read('README.md').trim().split(/\s+/).length<1800,'ROOT_WORD_BUDGET');
+});
