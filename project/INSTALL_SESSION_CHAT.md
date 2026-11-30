@@ -165,3 +165,22 @@ After each freshly admitted turn, Node emits the unchanged `ikant-edu-session-ho
 The safe default is no file creation until a real operator and a human have separately authorized a specific private session. In the authorized session, there is **no per-turn consent interaction**: start `--host-language` once with `IKANT_DIARY_AUTO_ENABLED=1`, `IKANT_DIARY_OPERATOR_APPROVED=1`, `IKANT_DIARY_USER_APPROVED=1`, `IKANT_DIARY_APPROVED_SESSION=<session>` and a private existing canonical `IKANT_DIARY_OUTPUT_DIR` owned by the process, directory mode `0700`. Neither a prompt nor a boolean represents independently verified user consent. Files must be mode `0600`; user questions remain present in the HTML, original answers redacted by default. Do not enable the flags just because the user's question is about a diary.
 
 On every accepted new Host-language turn consume **both** original events in order. Require `CREATED_SCOPED`; then call `verifyCognitiveDiaryHostHandoff({delivery,hostLanguageRequest,ownerOutput,expectedHead,approvedSession,operatorGrantObserved,userGrantObserved})` from the pinned read-only owner. Only `PRIVATE_FILE_READY_FOR_HOST_ATTACHMENT` allows the Host to attempt the real file attachment via its authorized delivery tool. Recompute and compare the bytes in the Host-accessible filesystem before attaching; place only the real resulting link below the usual telemetry in PROVA, or show the precise blocker in EDGE. Do not fabricate sandbox URLs, derive arbitrary file paths from JSON, claim ChatGPT delivery based on Node stdout, or claim a guaranteed native message hook. The local Node API cannot prove the external Host actually attached the file or that the user clicked it; that external AND leaf needs a real witnessed field test. No new executable entry point, second writer, seventh OneShell slot or cloud transmission is introduced by these instructions.
+
+
+## Decision relevance runtime closure (new exact-HEAD installation required)
+
+The pinned runtime source addition `src/focus-trust-policy.mjs` plus
+`src/decision-control-admission.mjs` is **not** a new MCP tool, Project
+permission, StateVault writer, or a new chat auto-hook. Both files must appear
+in `src/session-bootstrap.mjs::SOURCE_FILES` and the transitive closure tested
+by `scripts/build-session-handoff.mjs`. Build a **new** HEAD-pinned ZIP; never
+reuse a prior revision's ZIP, source lock, or manual Project prompt.
+
+Before any real ChatGPT Project experiment, have an authorized Node runner
+verify the exact source SHA, source-lock, release configuration, and
+`cognitiveTurn` original-A parity. Local `SHADOW` must not rewrite OneShell A;
+`CANARY` requires a separately signed release, subject consent, signed trust
+configuration, fresh revocation witness, durable nonce reservation, and an
+independent field reviewer. Project text cannot set these properties, and a
+local synthetic fixture is not production authorization. No automatic
+installation, merge, deployment, or persistent memory is implied.
