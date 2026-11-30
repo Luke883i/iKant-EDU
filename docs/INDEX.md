@@ -13,6 +13,7 @@ This index uses the four [Diátaxis](https://diataxis.fr/start-here/) needs—**
 | How did it evolve and why these boundaries? | [PR1–46 trajectory](DEVELOPMENT_TRAJECTORY.md) — history, not a second roadmap |
 | How do I run or change code? | [First developer](MCP_FIRST_DEVELOPER.md) |
 | How do I use the ChatGPT Project route? | [Project bootstrap and manual handoff](../project/INSTALL_SESSION_CHAT.md) |
+| Has iKant MCP been deployed, and why might its first call fail? | [Operator-reported Render staging](../README.md#mcp-staging-on-render-free), [cold-start and security boundaries](MCP_RENDER_GATES.md) — **not a connected client** |
 | What does the private MCP plugin implement today? | [Two-route/one-core contract](K4_CHATGPT_PLUGIN_PROJECT_PARITY.md) — not yet connected |
 | Where is **every** Markdown document? | [Complete classified register](DOCUMENTATION_REGISTER.md) |
 
@@ -52,13 +53,13 @@ This index uses the four [Diátaxis](https://diataxis.fr/start-here/) needs—**
 - [V5 reviewed-30 evidence ledger](../checks/v5-reviewed-30.json) — assistant-authored assessments, not independent truth.
 - [V6 same-model experiment, proposed not measured](V6_SAME_LLM_COORDINATION.md)
 
-## MCP remote delivery (not yet deployed)
+## MCP remote delivery — operator-reported staging, live MCP acceptance open
 
 - [MCP release reticular audit, interfaces and blocked gates](MCP_RELEASE_READINESS.md)
 - [M2 protocol/security opt-in candidate, 19-DoD, verification and external STOP](M2_SECURITY_PROTOCOL.md)
 - [New developer reproducible first turn and maintenance guide](MCP_FIRST_DEVELOPER.md)
 - [WorkOS management MCP for Codex](WORKOS_MCP_AGENT_SETUP.md) — project-only endpoint, OAuth login on the user's host; distinct from the iKant MCP service.
-- [Render deployment-ready sealed Blueprint, operator checklist, SBOM and external connection gate](MCP_RENDER_GATES.md) — default /mcp denied; no automatic deployment.
+- [Render deployment-ready sealed Blueprint, operator checklist, SBOM and external connection gate](MCP_RENDER_GATES.md) — **operator-reported Render Free staging**, cold starts possible; default /mcp denied; no automatic deployment or verified OAuth connection.
 - [PR45 measurable Frankfurt/Free OAuth-resource pilot](K3_POST44_RENDER_PILOT.md) — resource metadata, not authorization-server consent.
 - [PR46 private plugin candidate, shared-core UX projection and external parity gate](K4_CHATGPT_PLUGIN_PROJECT_PARITY.md) — code merged, client unconnected.
 - [R10 historical release AND-DoD, not current execution roadmap](../contracts/mcp-release-roadmap-r10.json)
