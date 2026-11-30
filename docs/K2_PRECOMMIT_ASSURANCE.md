@@ -45,7 +45,7 @@ Le date sono esplicitamente fornite dall'operatore locale: l'ordinamento testato
 
 ## Test, falsificazioni, rollback
 
-`npm test`, `npm run falsify`, `node scripts/k2-precommit-check.mjs` e `node scripts/k2-precommit-mutants.mjs` devono passare sulla stessa HEAD nei runner target-native. Le mutazioni devono essere applicate a veri byte sorgente, con preimmagine GREEN e controesempio RED. Sull'assenza di runner si dichiara NOT_RUN. Il rollback è il revert della PR, senza migrazione SQLite, nuovo Gold o chiamate esterne.
+`npm test`, `npm run falsify`, `node scripts/forecast-commitment-check.mjs` e `node scripts/k2-precommit-mutants.mjs` devono passare sulla stessa HEAD nei runner target-native. Le mutazioni devono essere applicate a veri byte sorgente, con preimmagine GREEN e controesempio RED. Sull'assenza di runner si dichiara NOT_RUN. Il rollback è il revert della PR, senza migrazione SQLite, nuovo Gold o chiamate esterne.
 
 ### Ulteriore falsificatore di dipendenza
 

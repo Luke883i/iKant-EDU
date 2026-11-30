@@ -181,19 +181,19 @@ jobs:
       - name: R29 physically mutated roadmap source falsifiers
         run: node scripts/canonical-roadmap-mutants.mjs
       - name: K2.1 lineage SOURCE backward-AND contract
-        run: node scripts/k2-lineage-check.mjs --check
+        run: node scripts/source-provenance-check.mjs --check
       - name: K2.1 lineage physical source falsifiers
         run: node scripts/k2-lineage-mutants.mjs
       - name: K2.2 precommit backward-AND source contract
-        run: node scripts/k2-precommit-check.mjs
+        run: node scripts/forecast-commitment-check.mjs
       - name: K2.2 precommit physical source falsifiers
         run: node scripts/k2-precommit-mutants.mjs
       - name: K2.3 CognitiveDelta SOURCE backward-AND contract
-        run: node scripts/k2-cognitive-delta-check.mjs
+        run: node scripts/evidence-based-belief-revision-check.mjs
       - name: K2.3 CognitiveDelta physical source falsifiers
         run: node scripts/k2-cognitive-delta-mutants.mjs
       - name: K2.4 cognitive consumer SOURCE backward-AND contract
-        run: node scripts/k2-cognitive-consumer-check.mjs
+        run: node scripts/revision-impact-on-decisions-check.mjs
       - name: K2.4 physical causal-decision source falsifiers
         run: node scripts/k2-cognitive-consumer-mutants.mjs
       - name: AUDIT4 complete semantic absorption AND graph
