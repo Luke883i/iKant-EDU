@@ -1,13 +1,13 @@
 {
   "schema": "ikant-architecture-census-lock/1",
   "proof": "STATIC_CENSUS_DIGEST_NOT_EXTERNAL_AUTHORITY",
-  "files": 312,
-  "phase_names": 186,
-  "edges": 2067,
-  "named_symbols": 742,
+  "files": 315,
+  "phase_names": 184,
+  "edges": 2092,
+  "named_symbols": 745,
   "dynamic_unknowns": 16,
-  "census_sha256": "f3883381c405c1e40d1cc9e58b11c1825c56d3c20cfcf829990241269830e707",
-  "strategy_sha256": "41c24531807d23865b4968b36f45be9a534cf9e6568a26923ccbcc0ec4166fe4",
+  "census_sha256": "df1ef8b77b0842df6600a501f503f5a8c18ed79f041e16d77b72692cd92516f7",
+  "strategy_sha256": "8beaf4b6d3d782e0e3a3e4123d9acb14b778d257358db174317bab373ccc870b",
   "generation": "node scripts/architecture-census.mjs --check; ARCH_CENSUS_OUTPUT_DIR=/private/output node scripts/architecture-census.mjs --check",
   "external": "BLOCKED_EXTERNAL"
 }

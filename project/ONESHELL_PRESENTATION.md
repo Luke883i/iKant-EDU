@@ -70,7 +70,7 @@ additional `reader_html` string from the original in-process owner evidence.
 The default output is unchanged, a client-provided `readerHtml` field is
 rejected, retries/failures never yield HTML, and this switch does not install
 or enable a ChatGPT UI hook. The diagnostic command
-`node scripts/w4-reader-demo.mjs <local-output-directory>` writes standalone
+`node scripts/reader-experience-preview.mjs <local-output-directory>` (also available through the compatible `scripts/w4-reader-demo.mjs` entry point) writes standalone
 HTML and a local digest manifest for **demo data only**. The field-study owner
 must use the same pinned local turn and both interfaces for paired testing.
 

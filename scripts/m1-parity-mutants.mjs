@@ -1,10 +1,8 @@
 #!/usr/bin/env node
-// Target-native physical source mutants, green preimage + red named owner test.
-import {mkdtempSync,cpSync,readFileSync,writeFileSync,rmSync,mkdirSync,copyFileSync} from 'node:fs';
-import {tmpdir} from 'node:os';
-import {join,resolve,dirname} from 'node:path';
+// M1 mutations and named oracles remain owned by the M1 contract.
 import {fileURLToPath} from 'node:url';
-import {spawnSync} from 'node:child_process';
+import {resolve,dirname} from 'node:path';
+import {runNativePhysicalMutants} from './physical-counterexample-laboratory.mjs';
 const ROOT=resolve(dirname(fileURLToPath(import.meta.url)),'..');
 const CASES=[
  ['id_required_schema','src/server.mjs',"['text','requestId'])},","['text'])},",'M1 S1'],
@@ -19,34 +17,15 @@ const CASES=[
  ['ephemeral_fork_not_tracked','src/store.mjs','if(this.db && !durable)this.ephemeralBranches.add(scope);','if(false&&this.db && !durable)this.ephemeralBranches.add(scope);','M1 R8'],
  ['direct_writer_fork_guard_off','src/store.mjs','if(durable && this.ephemeralBranches.has(scope))','if(false&&durable && this.ephemeralBranches.has(scope))','M1 R8']
 ];
-function clone(where){
- for(const dir of ['src','test','contracts','docs','project','.github'])cpSync(join(ROOT,dir),join(where,dir),{recursive:true});
- for(const name of ['ontology.json','package.json'])copyFileSync(join(ROOT,name),join(where,name));
- for(const dir of ['scripts'])mkdirSync(join(where,dir));
- copyFileSync(join(ROOT,'scripts/m1-parity-contract-check.mjs'),join(where,'scripts/m1-parity-contract-check.mjs'));
-}
-function run(where,oracle){
- const p=spawnSync(process.execPath,['--test','--test-name-pattern='+oracle,'test/m1-parity.test.mjs'],{cwd:where,encoding:'utf8',timeout:25000,maxBuffer:2000000});
- const output=(p.stdout??'')+(p.stderr??'');
- const lines=output.split('\n');
- const found=lines.some(x=>(x.startsWith('ok ')||x.startsWith('not ok '))&&x.includes(oracle));
- const failed=lines.some(x=>x.startsWith('not ok ')&&x.includes(oracle));
- return {exit:p.status,found,failed,error:p.error?.message??null,tail:output.slice(-550)};
-}
-const results=[];
-for(const [name,path,needle,replace,oracle] of CASES){
- const dir=mkdtempSync(join(tmpdir(),'ikant-m1-mut-'));
- try{
-  clone(dir);const baseline=run(dir,oracle);
-  if(baseline.exit!==0||!baseline.found){results.push({name,status:'BROKEN_BASELINE',baseline});continue;}
-  const target=join(dir,path),input=readFileSync(target,'utf8');
-  if(input.split(needle).length!==2){results.push({name,status:'INVALID_ANCHOR',occurrences:input.split(needle).length-1});continue;}
-  writeFileSync(target,input.replace(needle,replace));
-  const lesion=run(dir,oracle);
-  results.push({name,status:lesion.exit!==0&&lesion.failed?'KILLED':'SURVIVED',...(lesion.exit!==0&&lesion.failed?{}:{lesion})});
- }finally{rmSync(dir,{recursive:true,force:true});}
-}
-const report={schema:'ikant-m1-physical-mutations/1',total:results.length,killed:results.filter(x=>x.status==='KILLED').length,
+
+const mutants=CASES.map(([id,path,anchor,change,expect])=>({id,path,anchor,change,expect}));
+const survivors=runNativePhysicalMutants({root:ROOT,mutations:mutants,
+ oracleTest:'test/m1-parity.test.mjs',folders:['src','test','contracts','docs','project','.github'],
+ files:['ontology.json','package.json','scripts/m1-parity-contract-check.mjs'],
+ tempPrefix:'ikant-m1-mut-',patterned:true,timeoutMs:25000,maxBuffer:2000000});
+const results=mutants.map(m=>({name:m.id,status:survivors.find(s=>s.id===m.id)?.status??'KILLED'}));
+const report={schema:'ikant-m1-physical-mutations/1',total:results.length,
+ killed:results.filter(x=>x.status==='KILLED').length,
  survivors:results.filter(x=>x.status!=='KILLED'),results};
 console.log('RESULTS_JSON='+JSON.stringify(report));
 if(report.survivors.length)process.exitCode=1;

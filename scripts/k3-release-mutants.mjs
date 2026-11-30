@@ -1,13 +1,9 @@
 #!/usr/bin/env node
-/** Physical source falsification: valid Git commit per mutant, real K1 build,
- * extracted Node runtime and independent named native oracle. No string masks. */
-import {mkdtempSync,cpSync,readFileSync,writeFileSync,rmSync} from 'node:fs';
-import {tmpdir} from 'node:os';
-import {join,resolve,dirname} from 'node:path';
+/** The K3 owner retains its independent physical mutation table. */
 import {fileURLToPath} from 'node:url';
-import {spawnSync} from 'node:child_process';
+import {resolve,dirname} from 'node:path';
+import {runNativePhysicalMutants} from './physical-counterexample-laboratory.mjs';
 const root=resolve(dirname(fileURLToPath(import.meta.url)),'..');
-const native=['--test','test/k3-release-candidate.test.mjs'];
 const mutants=[
  {id:'SOURCE_HEAD_PIN_REMOVED',path:'src/k3-release-candidate.mjs',
   anchor:'manifest.source?.head!==expectedHead',change:'false',expect:'K3R T02'},
@@ -32,42 +28,13 @@ const mutants=[
  {id:'VOTING_CI_REMOVED',path:'.github/workflows/ci.yml',
   anchor:'run: node scripts/k3-release-mutants.mjs',change:'run: echo NOT_EXECUTED',expect:'K3R S01'}
 ];
-const run=(cwd,command,args,timeout=40000)=>spawnSync(command,args,{cwd,encoding:'utf8',timeout,maxBuffer:3_000_000});
-function fixture(){
- const dir=mkdtempSync(join(tmpdir(),'ikant-k3-release-mutant-'));
- for(const path of ['src','scripts','test','contracts','docs','project','assets','.github','checks'])
-  cpSync(join(root,path),join(dir,path),{recursive:true});
- for(const path of ['README.md','ontology.json','package.json','package-lock.json'])cpSync(join(root,path),join(dir,path));
- const git=(...args)=>{const r=run(dir,'git',args,12000);if(r.status!==0)throw Error('GIT_FIXTURE:'+r.stderr);};
- git('init','-q');git('config','user.email','fixture@invalid.example');git('config','user.name','Physical Counterexample');
- git('add','-A');git('commit','-qm','clean baseline');
- return {dir,git};
-}
-const survivors=[];
-for(const mutant of mutants){
- const {dir,git}=fixture();
- try{
-  const positive=run(dir,process.execPath,native);
-  if(positive.status!==0||!positive.stdout.includes('# fail 0')||!positive.stdout.includes('# tests 7')){
-   survivors.push({id:mutant.id,status:'BASELINE_NOT_GREEN',detail:(positive.stdout+positive.stderr).slice(-700)});continue;
-  }
-  const p=join(dir,mutant.path),source=readFileSync(p,'utf8');
-  if(source.split(mutant.anchor).length!==2){survivors.push({id:mutant.id,status:'INVALID_MUTANT_AMBIGUOUS_ANCHOR'});continue;}
-  writeFileSync(p,source.replace(mutant.anchor,mutant.change));
-  if(mutant.path.endsWith('.mjs')&&run(dir,process.execPath,['--check',mutant.path]).status!==0){
-   survivors.push({id:mutant.id,status:'MUTANT_SYNTAX_INVALID'});continue;
-  }
-  // K1 build reads tracked tree; every mutation is committed physically, not
-  // an uncommitted dirty source that fails K1 before testing the wrong behavior.
-  git('add','-A');git('commit','-qm','mutant: '+mutant.id);
-  const negative=run(dir,process.execPath,native);
-  const out=negative.stdout+'\n'+negative.stderr;
-  if(negative.status===0||!out.includes('not ok ')||!out.includes(mutant.expect)||
-    !out.includes('# tests 7'))survivors.push({id:mutant.id,status:'SURVIVED_OR_WRONG_ORACLE',
-      detail:out.slice(-850)});
- }catch(e){survivors.push({id:mutant.id,status:'FIXTURE_ERROR',detail:String(e).slice(0,250)});}
- finally{rmSync(dir,{recursive:true,force:true});}
-}
+
+const survivors=runNativePhysicalMutants({root,mutations:mutants,
+ oracleTest:'test/k3-release-candidate.test.mjs',
+ folders:['src','scripts','test','contracts','docs','project','assets','.github','checks'],
+ files:['README.md','ontology.json','package.json','package-lock.json'],
+ tempPrefix:'ikant-k3-release-mutant-',expectedTests:7,gitFixture:true,
+ timeoutMs:40000,maxBuffer:3000000});
 const result={schema:'ikant-k3-release-physical-mutations/1',total:mutants.length,
  killed:mutants.length-survivors.length,survivors};
 console.log(JSON.stringify(result,null,2));
