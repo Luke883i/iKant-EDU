@@ -29,9 +29,13 @@ than creating another model, memory writer or source of admission authority.
 E and M are **not interchangeable installs**. The prompt does not execute
 Node or intercept every ChatGPT message. A ZIP upload is not a runner. A plugin
 manifest is not a live deployment, a registered client or OAuth consent.
-Render staging remains sealed until approved operators satisfy PR45's
+The repository defaults to a sealed gateway; the live staging mode is not independently verified. An authorized gated transition still requires PR45's
 protected-resource, issuer, provenance, isolation and rollback gates.
 No auto-install, auto-connect, auto-merge or public release is authorized.
+
+### Reported staging availability does not imply a connected ChatGPT plugin
+
+The service owner reports [public Render Free staging](https://ikant-edu-mcp-staging.onrender.com/), but its deployed Git SHA, actual `sealed`/`gated` mode, consent and native ChatGPT calls are **not independently attested**. Render Free can sleep after **15 minutes without inbound traffic**; the first request can time out during an approximately **one-minute** wake-up. Distinguish that temporary transport failure from deliberate **503 `MCP_NOT_ADMITTED`** in default `sealed` mode. Neither failure proves the other. See the [operator runbook](MCP_RENDER_GATES.md) and [K3 checklist](K3_POST44_RENDER_PILOT.md). No plugin, OAuth or deployment is configured by this disclosure.
 
 ## Implemented minimal infrastructure
 

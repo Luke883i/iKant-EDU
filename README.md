@@ -83,6 +83,14 @@ A local cryptographic hash can connect particular bytes and a receipt under its 
 
 These are **test scenarios, not validated installations**. [Sector risk, positive/negative oracles and external gates](docs/INDUSTRIAL_ASSURANCE.md) and [the same-model experimental protocol](docs/V6_SAME_LLM_COORDINATION.md) specify what must be checked before stronger claims are made.
 
+## MCP staging on Render Free
+
+**Operator-reported staging; live operation not independently attested:** [iKant-EDU MCP staging](https://ikant-edu-mcp-staging.onrender.com/) has been deployed by the service owner. The [Render Blueprint](render.yaml) specifies Frankfurt, a **Free** web service and manual deployment. This URL alone does **not** prove which Git SHA is running, OAuth consent, or a connected ChatGPT MCP tool.
+
+**First-request cold start:** Render Free spins down after about **15 minutes without inbound traffic**; the next request wakes it, usually taking about **one minute**. A first MCP call may **time out or fail while waking**. Check `/healthz` and retry a new request only after the service becomes ready; retry does not guarantee success. Render Free also loses ephemeral local filesystem changes on spin-down/restart, so cross-restart state and replay are **not guaranteed**. [Render Free limitations](https://render.com/docs/free).
+
+**Cold start is not a security gate:** the iKant ingress defaults to **`sealed`**; `/healthz` may return 200 while `/mcp` intentionally returns **503 `MCP_NOT_ADMITTED`**. Waiting will not unlock it. Actual `gated` use requires independently verified OAuth, consent, client tests and operator authorization. See the [Render runbook](docs/MCP_RENDER_GATES.md), [K3 acceptance](docs/K3_POST44_RENDER_PILOT.md) and [K4 plugin boundary](docs/K4_CHATGPT_PLUGIN_PROJECT_PARITY.md).
+
 ## Run the actual software
 
 Requires **Node.js 22.13+** and an authorized local checkout.
