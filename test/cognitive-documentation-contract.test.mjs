@@ -24,7 +24,7 @@ export function inspectCognitiveDocs(d){
  const {readme,model,sectors,index,register,v6,contract}=d;
  check(readme.split(/\s+/).length<1800,'EPI_ROOT_BUDGET');
  check(readme.indexOf('A fluent AI answer is not necessarily a justified one')>0&&readme.indexOf('A fluent AI answer')<400,'EPI_ROOT_FIRST_SCREEN');
- check((readme.match(/```mermaid\\n/g)||[]).length===1&&readme.includes('Read without the diagram:'),'EPI_ROOT_ACCESSIBLE_DIAGRAM');
+ check((readme.match(/```mermaid\n/g)||[]).length===1&&readme.includes('Read without the diagram:'),'EPI_ROOT_ACCESSIBLE_DIAGRAM');
  check(readme.includes('flowchart LR\n')&&!readme.includes('flowchart TD\n'),'EPI_ROOT_HORIZONTAL_DIAGRAM');
  check(readme.includes('## How iKant changes a later choice')&&['addEvidence','precommitClaimForecast','reconcileClaimOutcome','deriveCognitiveDelta','applyCognitiveDelta','evaluateCognitiveDeltaAblation'].every(x=>readme.includes('`'+x+'`')),'EPI_ROOT_CAUSAL_CHAIN');
  check(readme.includes('## What is guaranteed')&&['**SOURCE**','**TARGET_RUNTIME**','**EXTERNAL**','**NOT_ATTESTED**'].every(x=>readme.includes(x)),'EPI_ROOT_ASSURANCE');
