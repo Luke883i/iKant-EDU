@@ -7,8 +7,6 @@ import {fileURLToPath} from 'node:url';
 const base=resolve(dirname(fileURLToPath(import.meta.url)),'..');
 const rootArg=process.argv.find(x=>x.startsWith('--root='));
 const root=rootArg?resolve(rootArg.slice(7)):base;
-const read=p=>readFileSync(resolve(root,p),'utf8');
-const obj=p=>JSON.parse(read(p));
 const groups=[['I_BLUEPRINT',['S01','S04']],['I_PROVENANCE',['S02','S03']],
  ['I_SEALED',['T01']],['I_ADMISSION',['T02','T03']],
  ['I_BOUNDARY',['T04','T05','T06']],['I_EXTERNAL',['X01','X02','X03','X04']]];
