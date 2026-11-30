@@ -698,6 +698,39 @@ function claimSummary(state,now=new Date().toISOString()){
  return {total:claims.length,contested:claims.filter(c=>c.status==='CONTESTED').length,
  source_distinct_total:new Set(claims.flatMap(c=>c.supports.filter(e=>!sourceStale(e,nowMs)).map(e=>e.familyKey??e.key))).size,verified_external:0};
 }
+// Scientific instrument, not an execution or permission gate. A "self lens" is a
+// snapshot projection from the existing StateVault-owned state. It has no new
+// memory or writer, no free-text authority and cannot select a real turn mode.
+// Local digests bind bytes and state sequence, but do NOT authenticate a human.
+export function deriveSelfLens(state,{principal='local',session='default',now=new Date().toISOString(),focusClaimId=null,query=null}={}) {
+  validateState(state,principal,session);
+  const nowMs=finiteDate(now);
+  const entries=Object.values(state.claims).map(c=>{
+    const source=[...c.supports,...c.contradictions];
+    const stale=source.filter(e=>sourceStale(e,nowMs));
+    return {claim_id:c.id,statement_sha256:sha(c.statement),
+      independent_support_families:new Set(c.supports.filter(e=>!sourceStale(e,nowMs)).map(e=>familyKey(e))).size,
+      attributed_conflict_families:new Set(c.contradictions.filter(e=>!sourceStale(e,nowMs)).map(e=>familyKey(e))).size,
+      stale_attributed_sources:stale.length,
+      status:c.status};
+  }).sort((a,b)=>a.claim_id.localeCompare(b.claim_id));
+  const byId=focusClaimId===null?null:entries.find(e=>e.claim_id===ensureId(focusClaimId,'focus claim id'));
+  const hits=query===null?[]:Object.values(state.claims).filter(c=>norm(ensureText(query)).toLowerCase().includes(norm(c.statement).toLowerCase()));
+  const status=focusClaimId===null?'NO_FOCUS':!byId?'UNKNOWN_CLAIM':query===null?'MISSING_QUESTION':
+    hits.length!==1?'AMBIGUOUS_OR_NO_EXACT_STATEMENT':hits[0].id!==focusClaimId?'CLAIM_MISMATCH':'LOCAL_EXACT_MATCH_NOT_AUTHORIZED';
+  const stateDigest=sha(stable(state));
+  const focus={status,claim_id:byId?.claim_id??null,claim_statement_sha256:byId?.statement_sha256??null,
+    candidate:byId?.claim_id??null,local_binding:status==='LOCAL_EXACT_MATCH_NOT_AUTHORIZED'?
+       sha(stable({scope:state.scope,seq:state.seq,stateDigest,claim:byId.claim_id,statementSha256:byId.statement_sha256})):null,
+    authorized:false,external_truth_attested:false};
+  return frozen({schema:'ikant-edu-self-lens/1',scope:state.scope,seq:state.seq,state_sha256:stateDigest,
+    claims:entries,focus,global:{attributed_conflicts:entries.reduce((n,x)=>n+x.attributed_conflict_families,0),
+      stale_sources:entries.reduce((n,x)=>n+x.stale_attributed_sources,0)},
+    epistemic_boundary:'CALLER_ATTRIBUTED_NOT_WORLD_VERIFIED',
+    effect:'READ_ONLY_HYPOTHESIS_NO_DECISION_OVERRIDE',authority:0,writer_count_added:0,
+    phenomenology:'UNKNOWN'});
+}
+
 // One causal integration plane, not a second planner, writer, memory or source of authority.
 // The facets below are public, bounded, privacy-preserving control observations.
 export function integrateCognitiveFrame({state,intent,psyche,now,ablateGraph=false,perception=null,ablateFaculties={}}={}) {
@@ -969,6 +1002,37 @@ export function evaluateCausalLesion(input,{ablateReticulum=false,ablateGraph=fa
   }
   return control;
 }
+// Same-state gate-level experiment only. Does not alter cognitiveTurn, the
+// admission decision or StateVault, and cannot authorize focused behavior.
+// Counterfactual modes are useful for falsifying cross-case interference,
+// NEVER an oracle of better real-world decisions or an authenticated focus.
+export function evaluateFocusGateHypothesis(input,{focusClaimId=null,localBinding=null}={}) {
+  if(!input?.state||!input?.intent||!input?.psyche)throw new TypeError('focus study needs real state intent psyche');
+  const state=input.state;
+  const lens=deriveSelfLens(state,{principal:state.scope.split(':')[0],session:state.scope.split(':')[1],
+    now:input.now??new Date().toISOString(),focusClaimId,query:input.intent.original});
+  const {frame,memory,claims}=integrateCognitiveFrame(input);
+  const baseline=localMode({intent:input.intent,memory,claims,psyche:input.psyche,predictionError:state.self.prediction_error});
+  const matched=lens.focus.status==='LOCAL_EXACT_MATCH_NOT_AUTHORIZED'&&
+    localBinding!==null&&localBinding===lens.focus.local_binding;
+  const scoped=lens.claims.find(x=>x.claim_id===focusClaimId);
+  // Retain every safety gate. A selected record cannot authorize a material
+  // action or override media/freshness checks. A bare caseId is not trust.
+  const valid=matched&&scoped&&scoped.independent_support_families>0&&
+    !frame.action_requested&&!frame.needs.some(x=>['MISSING_MEDIA_INPUT','SENSOR_SEMANTICS_NOT_VERIFIED','FRESH_SOURCE','EXPLICIT_AUTHORIZATION_FOR_MATERIAL_ACTION'].includes(x));
+  const counterfactual=valid?localMode({intent:input.intent,memory,claims:{...claims,
+    contested:scoped.attributed_conflict_families,stale:scoped.stale_attributed_sources,
+    source_distinct_total:scoped.independent_support_families},
+    psyche:input.psyche,predictionError:state.self.prediction_error}):null;
+  return frozen({schema:'ikant-edu-focus-gate-hypothesis/1',scope:state.scope,state_sha256:lens.state_sha256,
+    baseline_gate_mode:baseline,counterfactual_gate_mode:counterfactual,
+    changed_at_gate:valid&&baseline!==counterfactual,
+    status:valid?'LOCAL_HYPOTHETICAL_ONLY':'NOT_ADMISSIBLE_TO_STUDY',
+    focus:lens.focus,real_turn_mode_changed:false,permission_granted:false,
+    causal_scope:'SAME_STATE_LOCAL_MODE_GATE_NOT_FULL_TURN',independent_benefit:'NOT_MEASURED',
+    external_truth_attested:false});
+}
+
 // An independently callable *same exact state* lesion of only the K2.4 delta
 // branch; not a six-arm trial and not independent proof of real-world benefit.
 export function evaluateCognitiveDeltaAblation(input){
