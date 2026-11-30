@@ -65,6 +65,8 @@ A memory alone is not evidence of learning. iKant's bounded cognitive cycle conn
 
 **Research candidate — not enabled:** a [read-only SelfLens and causal-focus experiment](docs/SELF_LENS_FOCUS_EXPERIMENT.md) measures whether contradictions from unrelated cases drive excessive verification. It does **not** change live decisions or grant authority; scientific benefit remains unmeasured.
 
+**Slice 2A research:** a [signed focus-ticket shadow study](docs/FOCUS_SHADOW_ASSURANCE.md) compares 100,000 synthetic multi-layer scenarios and 20 physical mutants against the current core and a simple signed baseline. **No production focus authorization or cognitive benefit is asserted.**
+
 ## What is guaranteed — and what is not
 
 | Evidence level | Auditable claim | Boundary |
