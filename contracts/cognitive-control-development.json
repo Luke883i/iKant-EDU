@@ -1,0 +1,73 @@
+{
+  "schema": "ikant-cognitive-control-development/1",
+  "repository": "Luke883i/iKant-EDU",
+  "authority": "SUBORDINATE_RESEARCH_AND_ENGINEERING_CONTRACT_NOT_RELEASE_AUTHORITY",
+  "status": "PROPOSED_NO_RUNTIME_EFFECT",
+  "goal": "Develop trusted claim focus, conditional real-turn decision control, and multi-turn synergy research through smallest reversible test-owned slices without claiming scientific or human approval.",
+  "logical_gate": "SOURCE AND TARGET_RUNTIME AND EXTERNAL",
+  "product_owners": {
+    "core_decision": "src/core.mjs::evaluateCausalLesion",
+    "turn_consumer": "src/core.mjs::cognitiveTurn",
+    "state_writer": "src/store.mjs::StateVault",
+    "identity_verifier": "src/m2-workos-identity.mjs",
+    "transport": "src/render-ingress.mjs",
+    "local_focus_hypothesis": "src/core.mjs::evaluateFocusGateHypothesis",
+    "lab_ticket_verifier": "scripts/focus-shadow-ticket.mjs",
+    "lab_replay_reservation": "scripts/s2aplus-transaction-ledger.mjs"
+  },
+  "workstreams": [
+    {
+      "name": "focus-trust-policy",
+      "historical_alias": "T",
+      "mode": "BUILD_OFFLINE_FIRST",
+      "depends_on": ["source-history-and-consumer-audit"],
+      "source_dod": ["ISSUER_TRUST_CONFIG_NOT_REQUEST_INPUT", "AUDIENCE_PRINCIPAL_SESSION_CLAIM_STATE_REQUEST_NONCE_BINDING", "EXPLICIT_CONSENT_AND_SCOPE_POLICY", "REVOCATION_AUTHORITY_AND_ATOMIC_REPLAY_STORE", "NO_SECOND_STATEVAULT_WRITER"],
+      "target_oracle": ["FORGED_ROOT_OR_SIGNATURE_DENIED", "CROSS_TENANT_CLAIM_AND_STATE_REPLACEMENT_DENIED", "REVOKED_EXPIRED_REPLAYED_TICKETS_DENIED", "RESTART_CONCURRENCY_AND_REVOCATION_OUTAGE_FAIL_CLOSED", "NO_PERMISSION_FROM_LLM_OR_DOCUMENT"],
+      "external_oracle": ["INDEPENDENT_ISSUER_AND_CONSENT_OWNER", "REAL_SERVICE_REVOCATION_AND_TRUST_ROOT_READBACK"],
+      "production_state": "DISABLED"
+    },
+    {
+      "name": "controlled-decision-admission",
+      "historical_alias": "S2B",
+      "mode": "SHADOW_BEFORE_CANARY",
+      "depends_on": ["focus-trust-policy", "independent-decision-utility"],
+      "source_dod": ["FEATURE_FLAG_OFF_BY_DEFAULT", "SINGLE_CORE_DECISION_AND_NO_SECOND_WRITER", "HISTORICAL_DECISION_SURFACES_COMPATIBLE", "EXPLICIT_ELIGIBILITY_POLICY_AND_SAFE_FALLBACK", "FULL_TURN_NOT_ONLY_LOCAL_GATE_RELEVANCE"],
+      "target_oracle": ["BASELINE_EQUAL_WHEN_OFF", "SHADOW_IDENTICAL_TO_BASELINE_EFFECTS", "CANARY_LOCAL_DENIAL_WITHOUT_HUMAN_RELEASE", "FULL_TURN_NEGATIVE_SAFETY_AND_ROLLBACK", "FAMILY_SPECIFIC_RISK_AND_FALSE_REFUSAL_INSTRUMENTATION"],
+      "external_oracle": ["INDEPENDENT_C_BEATS_COMPETENT_BPLUS_UNDER_PREREGISTERED_NONINFERIORITY", "HUMAN_CANARY_APPROVAL_AND_KILL_SWITCH_DRILL"],
+      "production_state": "DISABLED"
+    },
+    {
+      "name": "recurrent-coordination-evaluation",
+      "historical_alias": "S3",
+      "mode": "OFFLINE_RESEARCH_NOT_PRODUCTION",
+      "depends_on": ["independent-decision-utility"],
+      "source_dod": ["PREDECLARED_MULTI_TURN_CAUSAL_QUESTION", "FIXED_MODEL_PROMPTS_STATE_AND_EVIDENCE_PER_ARM", "FACTORIAL_FOCUS_MEMORY_REVISION_ABLATIONS", "NO_LLM_AS_INDEPENDENT_ANNOTATOR_OF_ITS_OWN_OUTPUTS", "TRIVIAL_RULE_INTERACTION_NEGATIVE_CONTROL"],
+      "target_oracle": ["PRECOMMIT_FORECAST_BEFORE_OUTCOME", "STATEFUL_REPLAY_WITHOUT_CROSS_SESSION_LEAK", "MULTI_TURN_OUTCOME_RECONCILIATION_AND_ROLLBACK", "NEGATIVE_INTERACTION_SURVIVORS_REPORTED", "UTILITY_COST_LATENCY_FALSE_REFUSAL_AND_SAFETY_PER_ARM"],
+      "external_oracle": ["INDEPENDENT_NATURAL_TASKS_AND_REVIEWER_ADJUDICATION", "UNCERTAINTY_BY_INDEPENDENT_CASE_CLUSTER", "BENEFIT_OVER_SEPARATE_COMPONENTS_AND_SIMPLE_RULES"],
+      "production_state": "NOT_PROPOSED"
+    }
+  ],
+  "prerequisites": [
+    {"name": "source-history-and-consumer-audit", "status": "SOURCE_OBSERVED_EXTERNAL_CONSUMERS_UNKNOWN", "requires": ["PR60_PR61_PR62_MERGE_READBACK", "PR63_MERGE_AND_FINAL_TREE_READBACK", "REPIN_SOURCE_AND_NATIVE_BASELINE"]},
+    {"name": "independent-decision-utility", "status": "BLOCKED_EXTERNAL", "requires": ["INDEPENDENT_MULTI_ACTION_LABELS", "A_VS_BPLUS_VS_C_AND_STRONG_RAG_BASELINE", "FALSE_REFUSAL_NONINFERIORITY_AND_UNSUPPORTED_ADMISSION_BUDGET", "PREDECLARED_OPERATIONAL_COST_AND_CONFIDENCE_INTERVALS"]}
+  ],
+  "execution_policy": {
+    "parallel_offline_trust_and_scientific_research": true,
+    "offline_factorial_research_before_canary": true,
+    "canary_before_independent_utility": false,
+    "production_synergy_before_decision_acceptance": false,
+    "release_authority_from_local_code_or_hash": false,
+    "merge_release_deployment_authority": "HUMAN_ONLY",
+    "rollback_after_each_slice": true,
+    "original_state_and_policy_observable": true,
+    "unknown_external_consumers_are_deletion_proof": false
+  },
+  "falsification": {
+    "counterexamples": ["CALLER_CHOSEN_PUBLIC_KEY", "FALSE_CONSENT", "REVOKED_TICKET", "REPLAY_ACROSS_RESTART", "CROSS_TENANT_SCOPE", "STALE_STATE_DIGEST", "PROMPT_INJECTION", "UNSUPPORTED_ANSWER", "UNNECESSARY_VERIFY", "NONBINARY_MODE_PENALIZED_WITHOUT_UTILITY_JUDGE", "DUPLICATE_SOURCES_AS_INDEPENDENT", "CAUSAL_SYNERGY_FROM_TRIVIAL_CONJUNCTION", "CANARY_WITHOUT_OWNER"],
+    "source_mutants": "PHYSICAL_SOURCE_EDITS_REQUIRE_NAMED_NATIVE_KILLS",
+    "synthetic_mass_variants": "FINITE_CORRELATED_SCENARIOS_NOT_INDEPENDENT_REAL_WORLD_TASKS",
+    "unresolved_survivors": "BLOCK_ACCEPTANCE_AND_REPORT"
+  },
+  "evidence": {"current_external_acceptance": "BLOCKED_EXTERNAL", "current_canary": "NOT_AUTHORIZED", "current_production_synergy": "NOT_AUTHORIZED", "research_pr63_merged": false},
+  "rollback": "Each source or evaluation slice is reversible; no server or core mutation is authorized by this planning contract."
+}
