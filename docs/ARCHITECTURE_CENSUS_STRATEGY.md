@@ -40,3 +40,9 @@ Complete **strategy, not complete approval:** each candidate is assigned exactly
 Do not blindly rename `src/k3-release-candidate.mjs`: the existing K1 signed source manifest contains this exact path. Similarly, the versions and scope of `src/m2-loopback.mjs`, `src/server.mjs`, `contracts/*` and `.github/workflows/*` involve distinct consumers or protected status checks. No static no-import finding proves safe deletion. Store dynamic-usage evidence as a new observer and rerun inventory before changing these owners.
 
 **Current stop status:** `PASS_SCOPED` possible for SOURCE inventory and deterministic graph; external semantic signoff, unseen dynamic imports and reviewer/merge remain `BLOCKED_EXTERNAL`. CORA-METHOD does not replace iKant's product vocabulary or give any approval authority.
+
+## Reflection 3 — executable ESM facade closure (scoped)
+
+The census now distinguishes named ESM facade exports (`export {x as publicX} from '...'`) and namespace aliases (`export * as ns from '...'`) from implementation exports. A star export (`export * from '...'`) is **not** expanded by regex: its members remain `STAR_REEXPORT_MEMBERS_UNKNOWN`. Each proposed source symbol remains a lexical candidate until independently tested; the native suite imports the real `src/core.mjs` and verifies selected live facade exports against the inventory.
+
+The additive [convergence progress ledger](../contracts/convergence-progress.json) tracks the ten non-compensating engineering gates, the current reflection and unanswered source/runtime/external leaves. It is a **status register**, not a competing canonical roadmap or approval. Materially subtractive changes remain blocked until consumer and mutation oracles justify them.

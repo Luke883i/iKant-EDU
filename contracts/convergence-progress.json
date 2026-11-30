@@ -1,0 +1,205 @@
+{
+  "schema": "ikant-convergence-progress/1",
+  "authority": "STATUS_ONLY_NOT_CANONICAL_ROADMAP_OR_RELEASE_APPROVAL",
+  "target": "Luke883i/iKant-EDU",
+  "main_base": "27a0aa6d8655bbceb2774dc8565a1cb8a3473d02",
+  "source_prs": [
+    52,
+    53
+  ],
+  "mode": "TARGET_NATIVE_PENDING",
+  "global_dod": "AND(G0,G1,G2,G3,G4,G5,G6,G7,G8,G9)",
+  "global_status": "BLOCKED_EXTERNAL",
+  "history": [
+    {
+      "reflection": 1,
+      "hypothesized_total": 4,
+      "scope": "Initial backward DoD; static target ontology",
+      "status": "PASS_SCOPED",
+      "native_target": "NOT_RUN"
+    },
+    {
+      "reflection": 2,
+      "hypothesized_total": 6,
+      "scope": "312/312 tracked path register, 12 categories, 10 global and 42 local leaves",
+      "status": "PASS_SCOPED",
+      "native_target": "NOT_RUN"
+    },
+    {
+      "reflection": 3,
+      "hypothesized_total": 6,
+      "scope": "Named ESM facade consumers and independent runtime export oracle; start critical path analysis",
+      "status": "NOT_RUN",
+      "native_target": "NOT_RUN"
+    }
+  ],
+  "saturation": {
+    "consecutive_rounds_without_new_necessary_evidence": 0,
+    "required": 2,
+    "current_hypothesis_total": 6,
+    "final_total_fixed": false,
+    "falsifier": "A new necessary consumer, export, owner or falsification edge resets saturation and changes N"
+  },
+  "gates": [
+    {
+      "id": "G0",
+      "source": "PASS_SCOPED",
+      "target_runtime": "NOT_RUN",
+      "external": "BLOCKED_EXTERNAL",
+      "first_open": "312/312 tracked paths on pinned main; new branch paths must be recounted"
+    },
+    {
+      "id": "G1",
+      "source": "UNKNOWN",
+      "target_runtime": "NOT_RUN",
+      "external": "BLOCKED_EXTERNAL",
+      "first_open": "Product onboarding and real Project/MCP parity unmeasured"
+    },
+    {
+      "id": "G2",
+      "source": "UNKNOWN",
+      "target_runtime": "NOT_RUN",
+      "external": "BLOCKED_EXTERNAL",
+      "first_open": "Named facade re-export coverage under new target-native test; private members unclosed"
+    },
+    {
+      "id": "G3",
+      "source": "UNKNOWN",
+      "target_runtime": "NOT_RUN",
+      "external": "BLOCKED_EXTERNAL",
+      "first_open": "Static reference graph remains lexical; unknown import modes and external clients"
+    },
+    {
+      "id": "G4",
+      "source": "NOT_RUN",
+      "target_runtime": "NOT_RUN",
+      "external": "BLOCKED_EXTERNAL",
+      "first_open": "At least KEEP/CONSOLIDATE/RETIRE alternatives not yet proved"
+    },
+    {
+      "id": "G5",
+      "source": "NOT_RUN",
+      "target_runtime": "NOT_RUN",
+      "external": "BLOCKED_EXTERNAL",
+      "first_open": "No net-negative product/software/repository transformation authorized"
+    },
+    {
+      "id": "G6",
+      "source": "NOT_RUN",
+      "target_runtime": "NOT_RUN",
+      "external": "BLOCKED_EXTERNAL",
+      "first_open": "Renaming must preserve runtime and external interface consumers"
+    },
+    {
+      "id": "G7",
+      "source": "NOT_RUN",
+      "target_runtime": "NOT_RUN",
+      "external": "BLOCKED_EXTERNAL",
+      "first_open": "Legacy archive/deletion requires typed consumers and rollback"
+    },
+    {
+      "id": "G8",
+      "source": "UNKNOWN",
+      "target_runtime": "NOT_RUN",
+      "external": "BLOCKED_EXTERNAL",
+      "first_open": "Native CI and negative oracle not yet read back for this branch"
+    },
+    {
+      "id": "G9",
+      "source": "BLOCKED_EXTERNAL",
+      "target_runtime": "BLOCKED_EXTERNAL",
+      "external": "BLOCKED_EXTERNAL",
+      "first_open": "Merge, review and deployed-client acceptance are human-owned"
+    }
+  ],
+  "metrics": {
+    "source_paths_on_base": {
+      "value": 312,
+      "unit": "tracked files",
+      "status": "PASS_SCOPED"
+    },
+    "object_decisions": {
+      "value": 312,
+      "owner_confirmed": 0,
+      "unit": "preliminary decisions",
+      "status": "UNKNOWN"
+    },
+    "dynamic_unknowns_baseline": {
+      "value": 16,
+      "status": "UNKNOWN"
+    },
+    "live_public_exports": {
+      "value": null,
+      "status": "NOT_RUN",
+      "oracle": "real Node ESM import vs source census"
+    },
+    "local_mutation_oracle": {
+      "attempted": 1,
+      "killed": null,
+      "status": "NOT_RUN"
+    },
+    "code_repetition_sample": {
+      "scripts": 12,
+      "shared_normalized_lines_top_pair": 9,
+      "status": "PASS_SCOPED_SAMPLE_ONLY"
+    },
+    "product_onboarding_baseline": {
+      "value": null,
+      "status": "NOT_RUN"
+    },
+    "target_repo_file_contraction": {
+      "value": 0,
+      "status": "NOT_RUN"
+    }
+  },
+  "candidate_decisions": [
+    {
+      "family": "src/core.mjs and src/faculties.mjs",
+      "kind": "G2/G3_EXPORT_CLOSURE",
+      "priority": 1,
+      "decision": "PROBE_ONLY",
+      "risk": "HIGH",
+      "reason": "Actual named re-exports omitted from facade lexical census"
+    },
+    {
+      "family": "scripts/k2-*-mutants.mjs",
+      "kind": "CONTRACTION",
+      "priority": 3,
+      "decision": "DEFER",
+      "risk": "MEDIUM",
+      "reason": "Eight mutation suites sampled with little identical substantive code; preserve independent oracles"
+    },
+    {
+      "family": "contracts/m1-linear-roadmap.json and contracts/m2-linear-roadmap.json",
+      "kind": "LEGACY",
+      "priority": 4,
+      "decision": "BLOCKED_EXTERNAL",
+      "risk": "HIGH",
+      "reason": "Found references in 8 and 7 GitHub-indexed files respectively; not deletion proof"
+    },
+    {
+      "family": ".github/workflows/*.yml",
+      "kind": "RENAME",
+      "priority": 2,
+      "decision": "DISPLAY_NAME_ONLY_CANDIDATE",
+      "risk": "MEDIUM",
+      "reason": "Required check/dispatch identities and external consumers unverified"
+    },
+    {
+      "family": "docs/V5_CORA_SEMANTIC_CAUSAL_DOD.md",
+      "kind": "CLEANUP",
+      "priority": 5,
+      "decision": "KEEP_PENDING_CONSUMER_CLOSE",
+      "risk": "MEDIUM",
+      "reason": "At least a documentation-register and native-test consumer"
+    }
+  ],
+  "next_unresolved": "Independent source/runtime export equality beyond selected facade and typed dynamic/external consumer closure",
+  "rollback": "Revert this branch's scoped source census/test/ledger changes; no product runtime or persistent data modifications",
+  "must_not_infer": [
+    "GREEN_LOCAL_TESTS_EQUAL_EXTERNAL_APPROVAL",
+    "NO_STATIC_REFERENCE_EQUAL_SAFE_DELETE",
+    "SOURCE_SYMBOL_LEXER_EQUALS_FULL_MODULE_ABI",
+    "NUMERIC_REMOVAL_QUOTA_EQUALS_OPTIMAL_ARCHITECTURE"
+  ]
+}

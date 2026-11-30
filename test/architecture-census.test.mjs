@@ -103,3 +103,33 @@ test('ARCH DoD I5: mutually linked documentation is not an executable import SCC
  assert.ok(a.static_consumers.includes('docs/B.md'));
  assert.equal(a.component_size,1);
 });
+
+test('ARCH D2 named and namespace ESM re-exports become facade-owned objects, not inferred star exports',()=>{
+ const r=buildArchitectureCensus(fake({
+  'src/facade.mjs':"export { alpha as publicAlpha, beta } from './implementation.mjs';\nexport * as namespace from './implementation.mjs';\nexport * from './implementation.mjs';",
+  'src/implementation.mjs':"export const alpha=1;export const beta=2;export const unlisted=3;"
+ }));
+ const names=new Set(r.symbols.filter(x=>x.owner==='src/facade.mjs').map(x=>x.name));
+ for(const name of ['publicAlpha','beta','namespace'])assert.ok(names.has(name),'FACADE_EXPORT_MISSING:'+name);
+ assert.ok(!names.has('alpha'),'ALIAS_SOURCE_NAME_EXPOSED_INSTEAD_OF_PUBLIC_NAME');
+ assert.ok(!names.has('unlisted'),'UNRESOLVED_STAR_EXPORT_FABRICATED');
+ assert.ok(r.dynamic_unknowns.some(x=>x.owner==='src/facade.mjs'&&x.kind==='STAR_REEXPORT_MEMBERS_UNKNOWN'));
+ assert.ok(r.edges.some(x=>x.from==='src/facade.mjs'&&x.to==='src/implementation.mjs'&&x.kind==='IMPORT'));
+ const mutated=buildArchitectureCensus(fake({
+  'src/facade.mjs':"export { alpha } from './implementation.mjs';",
+  'src/implementation.mjs':"export const alpha=1;"
+ }));
+ assert.ok(!mutated.symbols.some(x=>x.owner==='src/facade.mjs'&&x.name==='publicAlpha'),
+  'DELETED_FACADE_ALIAS_NOT_OBSERVED');
+});
+test('ARCH D2 runtime witness: core public facade actually exports its declared faculties',{timeout:25000},async()=>{
+ const sourceCensus=snapshot().census;
+ const coreSymbols=new Set(sourceCensus.symbols.filter(x=>x.owner==='src/core.mjs').map(x=>x.name));
+ const runtime=await import('../src/core.mjs');
+ for(const name of ['semanticConcepts','semanticSimilarity','inferSocialContext',
+   'perceiveMedia','deriveConceptRelations','reviseLongHorizon','observeReflectiveAnswer']){
+  assert.ok(Object.hasOwn(runtime,name),'ACTUAL_MODULE_MISSING:'+name);
+  assert.ok(coreSymbols.has(name),'SOURCE_CENSUS_OMITTED_REAL_RUNTIME_EXPORT:'+name);
+  assert.equal(typeof runtime[name],'function');
+ }
+});
