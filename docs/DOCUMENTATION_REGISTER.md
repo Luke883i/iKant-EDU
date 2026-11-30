@@ -20,6 +20,7 @@
 - [docs/SELF_LENS_FOCUS_EXPERIMENT.md](SELF_LENS_FOCUS_EXPERIMENT.md) — ACTIVE read-only functional self-view, same-state focus benchmark, seven physical mutations, scientific and external gates.
 - [docs/FOCUS_SHADOW_ASSURANCE.md](FOCUS_SHADOW_ASSURANCE.md) — experimental signed focus-ticket shadow evaluation, 100000 synthetic cases, 20 physical mutations, external authorization and semantic acceptance boundaries.
 - [docs/S2APLUS_COMPETITIVE_EVALUATION.md](S2APLUS_COMPETITIVE_EVALUATION.md) — subordinate competitive A/B+/C post-PR61 experiment, million synthetic trials, 22 physical mutations, lab-only durable replay and independent-evidence blockers.
+- [docs/DECISION_RELEVANCE_ASSURANCE.md](DECISION_RELEVANCE_ASSURANCE.md) — active bounded relevance assessment, semantic perturbations, physical mutation oracles and external decision-utility limits.
 - [docs/SELF_MODEL_ASSURANCE.md](SELF_MODEL_ASSURANCE.md) — engineering self-model and bounded source claims.
 - [docs/ARCHITECTURE_CENSUS_STRATEGY.md](ARCHITECTURE_CENSUS_STRATEGY.md) — live source-object census, consumer graph and backward DoD; dynamic/external consumers unverified.
 - [docs/LOCAL_GOVERNANCE_TRUST_BOUNDARY.md](LOCAL_GOVERNANCE_TRUST_BOUNDARY.md) — local operator signature versus independent review.
