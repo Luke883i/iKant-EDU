@@ -59,7 +59,7 @@ export function checkRepository(root=ROOT,{source=true}={}){
  const errors=inspectContracts(a,d);
  if(source){
    const core=readFileSync(join(root,'src/core.mjs'),'utf8'),store=readFileSync(join(root,'src/store.mjs'),'utf8');
-   if(!core.includes('const control=evaluateCausalLesion(input,')||!core.includes('export function evaluateFocusGateHypothesis(')||!core.includes('export async function cognitiveTurn('))errors.push('LIVE_CORE_BOUNDARY_NOT_FOUND');
+   if(!core.includes('const baselineControl=evaluateCausalLesion(input,')||!core.includes('export function evaluateFocusGateHypothesis(')||!core.includes('export async function cognitiveTurn('))errors.push('LIVE_CORE_BOUNDARY_NOT_FOUND');
    if(!store.includes('export class StateVault {'))errors.push('STATE_WRITER_NOT_FOUND');
    if(!core.includes('const baselineControl=evaluateCausalLesion(input,')||!core.includes('const control=selectCoreControl({baseline:baselineControl,')||!core.includes('readOperatorFocusContext()'))errors.push('REAL_ADMISSION_CONSUMER_MISSING');
    try{const actual=execFileSync('git',['hash-object','src/core.mjs'],{cwd:root,encoding:'utf8'}).trim();if(actual!==a.source_lock.integrated_core_blob)errors.push('INTEGRATED_CORE_DRIFT')}catch{errors.push('INTEGRATED_CORE_UNREADABLE')}
