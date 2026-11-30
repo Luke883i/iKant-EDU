@@ -1,0 +1,76 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {execFileSync} from 'node:child_process';
+import {inspectContracts,checkRepository} from '../scripts/decision-control-contract-check.mjs';
+import {initialState,addEvidence,deriveSelfLens,evaluateFocusGateHypothesis,understandIntent,cognitiveTurn,validateState} from '../src/core.mjs';
+const read=path=>JSON.parse(readFileSync(new URL('../'+path,import.meta.url),'utf8'));
+const snapshot=()=>[read('contracts/decision-control-admission.json'),read('contracts/cognitive-control-development.json')];
+const mut=(which,path,value)=>{const a=snapshot(),parts=path.split('.');let obj=a[which];for(const k of parts.slice(0,-1))obj=obj[k];obj[parts.at(-1)]=value;return a;};
+test('DECISION-CONTRACT source and governance invariants use real target owners',()=>{
+ assert.deepEqual(checkRepository(new URL('../',import.meta.url).pathname),[]);
+ const [a,d]=snapshot();assert.deepEqual(inspectContracts(a,d),[]);
+ assert.equal(a.operation_contract.default_mode,'BASELINE_ONLY');
+ assert.equal(d.workstreams[2].production_state,'NOT_PROPOSED');
+});
+test('DECISION-CONTRACT actual Git blob IDs pin the unchanged core and sole StateVault',()=>{
+ const [a]=snapshot();const root=new URL('../',import.meta.url);
+ for(const [path,sha] of [['src/core.mjs',a.source_lock.existing_core_blob],['src/store.mjs',a.source_lock.existing_state_vault_blob]]){
+  const actual=execFileSync('git',['hash-object',path],{cwd:root,encoding:'utf8'}).trim();
+  assert.equal(actual,sha,'CORE_OR_WRITER_BLOB_CHANGED:'+path);
+ }
+});
+test('DECISION-CONTRACT real focused counterfactual cannot change cognitiveTurn',async()=>{
+ const P='decision-contract',S='one',NOW='2026-11-30T12:00:00.000Z';
+ const claim='Case Beta has an ordinary independent attestation',question=`Explain ${claim}`;
+ let state=initialState(P,S);
+ const add=(id,statement,sourceId,relation='SUPPORT')=>{
+  state=addEvidence(state,{claimId:id,statement,sourceId,sourceType:'document',relation},P,S).state;
+ };
+ add('case-beta',claim,'beta-support');
+ add('case-alpha','Case Alpha shows a disputed operational record','alpha-conflict','CONTRADICT');
+ const before=structuredClone(state);
+ const lens=deriveSelfLens(state,{principal:P,session:S,now:NOW,focusClaimId:'case-beta',query:question});
+ const hypothetical=evaluateFocusGateHypothesis({state,intent:understandIntent(question),psyche:state.psyche,now:NOW},{focusClaimId:'case-beta',localBinding:lens.focus.local_binding});
+ assert.equal(hypothetical.baseline_gate_mode,'VERIFY');
+ assert.equal(hypothetical.counterfactual_gate_mode,'ANSWER');
+ assert.equal(hypothetical.real_turn_mode_changed,false);
+ assert.equal(hypothetical.permission_granted,false);
+ assert.deepEqual(state,before);
+ assert.equal(validateState(state,P,S),true);
+ const turn=await cognitiveTurn({text:question,state,principal:P,session:S,now:NOW});
+ assert.equal(turn.result.plan.mode,'VERIFY');
+});
+test('DECISION-CONTRACT negative semantics: 24 independent contract lesions are rejected',()=>{
+ const samples=[
+  [0,'status','PRODUCTION_ENABLED','NO_PRODUCTION_PROMOTION'],
+  [0,'source_lock.verified_main_after_research_merges','0'.repeat(40),'BASE_PIN'],
+  [0,'source_lock.existing_core_blob','0'.repeat(40),'CORE_BLOB_PIN'],
+  [0,'source_lock.proposed_research_dependency.observed_state','MERGED','NO_FICTITIOUS_MERGE'],
+  [0,'source_lock.dynamic_and_external_consumer_closure','KNOWN_ALL','UNKNOWN_CONSUMERS'],
+  [0,'runtime_owner.source_of_persisted_state','src/other.mjs::Writer','ACTUAL_CORE_OWNER'],
+  [0,'runtime_owner.no_second_planner_or_state_writer',false,'NO_SECOND_WRITER'],
+  [0,'operation_contract.default_mode','CANDIDATE','FLAG_BOUNDARY'],
+  [0,'operation_contract.shadow_mode','APPLY_CANDIDATE','FLAG_BOUNDARY'],
+  [0,'operation_contract.mode_fallback','ALLOW','FAIL_CLOSED'],
+  [0,'operation_contract.untrusted_request_can_supply_trust_root',true,'TRUST_BOUNDARY'],
+  [0,'operation_contract.llm_may_grant_permission',true,'TRUST_BOUNDARY'],
+  [0,'operation_contract.revocation_unavailable','ALLOW','REVOKE_REPLAY'],
+  [0,'operation_contract.nonce_reservation','BEST_EFFORT','REVOKE_REPLAY'],
+  [0,'operation_contract.observe_only_no_new_state_fields',false,'FULL_TURN_AND_STATE_BOUNDARY'],
+  [0,'evidence.current_scientific_winner','C','NO_FABRICATED_PROOF'],
+  [0,'evidence.real_canary_authorized',true,'NO_FABRICATED_PROOF'],
+  [1,'workstreams.1.production_state','ENABLED','WORKSTREAM_ACTIVATION'],
+  [1,'workstreams.2.production_state','ENABLED','WORKSTREAM_ACTIVATION'],
+  [1,'execution_policy.canary_before_independent_utility',true,'PROTECTED_HUMAN_AUTHORITY'],
+  [1,'execution_policy.release_authority_from_local_code_or_hash',true,'PROTECTED_HUMAN_AUTHORITY'],
+  [1,'execution_policy.unknown_external_consumers_are_deletion_proof',true,'PROTECTED_HUMAN_AUTHORITY'],
+  [1,'evidence.research_pr63_merged',true,'EXTERNAL_PROMOTION_FORBIDDEN'],
+  [1,'evidence.current_external_acceptance','PASS','EXTERNAL_PROMOTION_FORBIDDEN']
+ ];
+ for(const [which,path,value,code] of samples){
+  const pair=snapshot(),keys=path.split('.');let obj=pair[which];for(const k of keys.slice(0,-1))obj=obj[k];obj[keys.at(-1)]=value;
+  assert.ok(inspectContracts(...pair).includes(code),`SURVIVOR:${which}:${path}`);
+ }
+ assert.equal(samples.length,24);
+});
