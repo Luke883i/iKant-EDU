@@ -1,0 +1,316 @@
+{
+  "schema": "ikant-functional-central-self-admission/1",
+  "status": "REAL_SOURCE_INTEGRATION_CANDIDATE_PRE_RELEASE",
+  "target": "Luke883i/iKant-EDU",
+  "base": {
+    "pr64_head": "a431a4da763d77cbfa110aac23d21cfc4e8ae8ae",
+    "pr64_state_when_pinned": "MERGED_SOURCE_VERIFIED",
+    "pr63_merge": "8c4d86ec26e5938da3a91b02b77b6847d0869d49",
+    "core_git_blob": "8cb21c176d4e8d2c349b0b9b5ccf5a9196167faa",
+    "statevault_git_blob": "ca9e82ce85bfe7f451c803bc6a63620d09c2b524",
+    "require_repin_after_pr64_merge": false,
+    "actual_git_checkout_in_local_container": false,
+    "pr64_merge": "fb6a9b6b5d813976199f5d47d0cb8464fa337ccc"
+  },
+  "abstract_dod": "iKant must demonstrate a fully integrated, bounded FUNCTIONAL central self that coordinates its existing faculties, evidence attribution, memory, prediction, revision, coherent decision, authenticated claim focus, justified abstention and multi-turn use of new evidence through the single core and StateVault; the same verified execution must behave consistently across Node session-chat and MCP, with reversible control and provable authorization. Full functional cognition requires independent natural-task generalization, utility, and action-boundary evidence; this contract does not assert phenomenal consciousness, independent world truth, human trust or production acceptance.",
+  "a0": {
+    "actors": [
+      "actual_ikant_core",
+      "operator_authority",
+      "authenticated_principal",
+      "source_owner",
+      "independent_scientific_evaluator",
+      "EDU_Host",
+      "MCP_client",
+      "human_reviewer"
+    ],
+    "behavior": "Same-state relevant-claim control can influence a real turn only after all trust, utility, owner and deployment gates; default/shadow return unchanged baseline mode, answer, memory, receipts and effects.",
+    "state": "StateVault remains sole cognitive persisted-state writer. A separate operator-owned nonce reservation journal may record only at-most-once authorization attempts.",
+    "ux": "Preserve exactly six OneShell slots; Host never inserts its own A; no implicit ChatGPT hook.",
+    "exclusions": [
+      "no_second_planner",
+      "no_parallel_self_state",
+      "no_untrusted_prompt_authority",
+      "no_material_action_from_focus_ticket",
+      "no_new_mcp_tool",
+      "no_automatic_chatgpt_project_install",
+      "no_consciousness_proof_from_code"
+    ],
+    "effects": "No live canary, merge, actual user consent, external service configuration or deployment from this package.",
+    "oracle": "SOURCE AND TARGET_RUNTIME AND EXTERNAL, all nonoptional and witnessed on identical candidate SHA."
+  },
+  "logic": "SOURCE AND TARGET_RUNTIME AND EXTERNAL",
+  "and_graph": {
+    "CENTRAL_SELF": [
+      "IDENTITY_AND_PROVENANCE",
+      "EVIDENCE_AND_REVISION",
+      "COGNITIVE_FRAME",
+      "CLAIM_FOCUS",
+      "BOUNDARY_PROTECTION",
+      "DECISION_CONSUMER",
+      "MULTITURN_BEHAVIOR",
+      "INDEPENDENT_UTILITY"
+    ],
+    "PRODUCTION_ADMISSION": [
+      "CENTRAL_SELF",
+      "TRUST_ISSUER",
+      "CONSENT",
+      "REVOCATION",
+      "ATOMIC_REPLAY",
+      "CANARY_OWNER",
+      "RUNTIME_PARITY",
+      "ROLLBACK"
+    ],
+    "TRANSPORT_PARITY": [
+      "CHAT_NODE",
+      "MCP",
+      "SOURCE_LOCK",
+      "HANDOFF_BUNDLE",
+      "PROJECT_PROMPT",
+      "HOST_FIELD_WITNESS"
+    ],
+    "GLOBAL": [
+      "CENTRAL_SELF",
+      "PRODUCTION_ADMISSION",
+      "TRANSPORT_PARITY",
+      "EXTERNAL_REVIEW"
+    ]
+  },
+  "backward_dod": {
+    "SOURCE": [
+      {
+        "id": "SR01",
+        "owner": "src/core.mjs::cognitiveTurn",
+        "oracle": "One unchanged executive and actual evaluateCausalLesion control owner, no second planner"
+      },
+      {
+        "id": "SR02",
+        "owner": "src/core.mjs::deriveSelfLens",
+        "oracle": "Self model is pure and scoped; cannot create authority or infer consciousness"
+      },
+      {
+        "id": "SR03",
+        "owner": "src/decision-control-admission.mjs",
+        "oracle": "OFF and SHADOW preserve original baseline control identity and output; unknown future modes cannot break OFF"
+      },
+      {
+        "id": "SR04",
+        "owner": "src/focus-trust-policy.mjs",
+        "oracle": "Issuer, consent signer, release signer and revocation signature pinned only to operator environment; user request cannot supply roots"
+      },
+      {
+        "id": "SR05",
+        "owner": "src/focus-trust-policy.mjs",
+        "oracle": "Ticket binds exact subject/principal/session/audience/claim/request/state/seq/nonce/expiry and has no material-action scope"
+      },
+      {
+        "id": "SR06",
+        "owner": "src/focus-trust-policy.mjs",
+        "oracle": "Fresh operator-hash-pinned signed revocation snapshot plus durable atomic nonce reservation; outage fails closed"
+      },
+      {
+        "id": "SR07",
+        "owner": "src/store.mjs::StateVault",
+        "oracle": "Sole cognitive state writer unchanged; nonce journal is distinct operator-owned attempt ledger"
+      },
+      {
+        "id": "SR08",
+        "owner": "src/session-bootstrap.mjs::SOURCE_FILES",
+        "oracle": "Transitive local runtime closure includes focus trust and admission modules, with no dynamic import or new package"
+      },
+      {
+        "id": "SR08B",
+        "owner": "src/cognitive-backlog.mjs::CODE_PINS",
+        "oracle": "Update only the changed core Git blob coordinate in the already-pinned six-role backlog; preserve every other owner and verify Host diary/receipt consumers"
+      },
+      {
+        "id": "SR09",
+        "owner": "project/PROMPT.md",
+        "oracle": "Project text cannot grant canary, execute Node or change OneShell A; human must install the exact new prompt"
+      },
+      {
+        "id": "SR10",
+        "owner": "scripts/build-session-handoff.mjs",
+        "oracle": "Fresh exact-HEAD bundle includes runtime and Project setup, verified dependency closure and digest"
+      },
+      {
+        "id": "SR11",
+        "owner": "scripts/recurrent-coordination-evaluation.mjs",
+        "oracle": "Multi-turn factorial protocol must separate focus, memory, revision and trivial interaction negative control"
+      },
+      {
+        "id": "SR12",
+        "owner": "tests_and_history",
+        "oracle": "PR60–64 genealogy, current source blobs, compiler boundaries, consumer graph, rollback; no unsupported rename/deletion"
+      }
+    ],
+    "TARGET_RUNTIME": [
+      {
+        "id": "TR01",
+        "oracle": "Pinned PR64 real checkout before applying overlay; fail on HEAD/blob/drift and missing anchor"
+      },
+      {
+        "id": "TR02",
+        "oracle": "Node >=22.13 full native target npm test on final candidate SHA"
+      },
+      {
+        "id": "TR03",
+        "oracle": "Byte-for-byte old versus new same-turn output, state, provider prompt, receipt under OFF for Chat and MCP"
+      },
+      {
+        "id": "TR04",
+        "oracle": "Same parity for SHADOW; bounded observable candidate digest but no answer/state/StateVault change"
+      },
+      {
+        "id": "TR05",
+        "oracle": "At least 1000000 deterministic finite synthetic adversarial vectors, 20 operators, no unauthorized grant and reproducible digest"
+      },
+      {
+        "id": "TR06",
+        "oracle": "At least 24 physically changed source mutants killed by named assertions; no syntax/timeouts counted as kills"
+      },
+      {
+        "id": "TR07",
+        "oracle": "Trusted test-fixture Ed25519 issuer/consent/release, malicious signature, cross-tenant, state, request, revocation, expired, concurrent replay and restart tests"
+      },
+      {
+        "id": "TR08",
+        "oracle": "Handoff source-lock and manual ZIP regenerates with both added modules, tests of missing/extra/tampered file and changed HEAD"
+      },
+      {
+        "id": "TR09",
+        "oracle": "Node session-chat, host relay, genuine MCP same-turn parity; no acceptance from simulated ChatGPT"
+      },
+      {
+        "id": "TR10",
+        "oracle": "Actual core 17 declared capability-owner coverage, forecast precommit/outcome/delta consumed on next real turn, reversal and source-family revocation"
+      },
+      {
+        "id": "TR11",
+        "oracle": "Multi-turn 2x2x2 ablation, independently varied negative controls, leak and history integrity checks"
+      },
+      {
+        "id": "TR12",
+        "oracle": "CI, provenance, source-object census and rollback drill on final SHA"
+      }
+    ],
+    "EXTERNAL": [
+      {
+        "id": "EX01",
+        "oracle": "At least 400 independent natural root tasks in multiple domains, two independent multi-action human annotators plus adjudication; frozen test set"
+      },
+      {
+        "id": "EX02",
+        "oracle": "Same model/provider, competent B+ and strong independent RAG/memory controls, blinded comparisons and family-cluster confidence intervals"
+      },
+      {
+        "id": "EX03",
+        "oracle": "C incremental utility confidence lower bound > 0, acceptable admission-risk upper bound and false-refusal noninferiority; limits preregistered before testing"
+      },
+      {
+        "id": "EX04",
+        "oracle": "Owner-controlled authentic issuer, signed consent lifecycle, revocation responsibility, key rotation and distributed replay storage"
+      },
+      {
+        "id": "EX05",
+        "oracle": "Operator signed release for exact source, external source and model approval, stop/kill switch with real deployment rollback witnessed"
+      },
+      {
+        "id": "EX06",
+        "oracle": "Independently witnessed actual ChatGPT Project prompt/source installation and manual ZIP use, separately actual native MCP client"
+      },
+      {
+        "id": "EX07",
+        "oracle": "Field audit of consumer closure, privacy, latency, effect dispatch, accessibility and ops failure scenarios"
+      },
+      {
+        "id": "EX08",
+        "oracle": "Functional cognition sufficiency adjudicated independently; no claim that code can prove subjective awareness"
+      }
+    ]
+  },
+  "metrics": {
+    "synthetic_structural_cases": 1000000,
+    "mutational_attack_operators": 20,
+    "minimum_physical_mutants": 24,
+    "max_unauthorized_control_changes": 0,
+    "max_material_authority_from_focus": 0,
+    "off_shadow_baseline_parity_violations": 0,
+    "state_writer_additions": 0,
+    "manual_bundle_missing_runtime_sources": 0,
+    "feature_flag_default": "OFF",
+    "external_utility_delta_lower95": "GREATER_THAN_ZERO_PREREGISTERED",
+    "unsupported_admission_difference_upper95": "NO_WORSE_THAN_PREREGISTERED_HARM_BUDGET",
+    "false_refusal_difference_upper95": "NO_WORSE_THAN_PREREGISTERED_NONINFERIORITY_MARGIN",
+    "latency_p95_cost": "MEASURED_AND_APPROVED_EXTERNAL",
+    "functional_owner_coverage": "ALL_17_DECLARED_CAPABILITIES_WITH_TARGET_NATIVE_ORACLES",
+    "exact_host_source_lock": "REQUIRED_AFTER_MERGE",
+    "runtime_production_ready": false
+  },
+  "checklist": [
+    {
+      "item": "PR64 merged and exact final main SHA read back; regenerate blob pins",
+      "status": "PASS_SOURCE_GITHUB_READBACK"
+    },
+    {
+      "item": "Local source-only adapter and signed focus simulator test",
+      "status": "LOCAL_TESTED"
+    },
+    {
+      "item": "1M correlated synthetic vectors with digest and zero unsafe grants",
+      "status": "LOCAL_TESTED"
+    },
+    {
+      "item": "28 physical source mutants with named native kills",
+      "status": "LOCAL_TESTED"
+    },
+    {
+      "item": "Apply patch to real exact PR64 checkout and run full target-native tests",
+      "status": "PENDING_EXACT_TARGET_NATIVE_GITHUB_RUNNER"
+    },
+    {
+      "item": "No-drift verified bundle, Project prompt and manual Host installation",
+      "status": "NOT_RUN_AND_EXTERNAL"
+    },
+    {
+      "item": "Independent real task cognition and utility acceptance",
+      "status": "BLOCKED_EXTERNAL"
+    },
+    {
+      "item": "Recognized service issuer, consent owner and signed production authorization",
+      "status": "BLOCKED_EXTERNAL"
+    },
+    {
+      "item": "Real shadow/canary rollout, ops metrics and rollback review",
+      "status": "BLOCKED_EXTERNAL"
+    },
+    {
+      "item": "Re-pin src/cognitive-backlog.mjs core blob after core insertion; verify V3 backlog, diary and OneShell consumers",
+      "status": "SOURCE_IMPLEMENTED_PENDING_NATIVE_RECEIPT"
+    }
+  ],
+  "source_execution_status": "LOCAL_ADAPTER_AND_SYNTHETIC_PROOFS_ONLY",
+  "target_native_status": "PENDING_FINAL_SHA_TARGET_NATIVE_RUNNER",
+  "external_status": "BLOCKED_EXTERNAL",
+  "real_canary_authorized": false,
+  "rollout_active": false,
+  "rollback": "In proposed next PR, revert added runtime modules and structural core/bootstrap/prompt/handoff edits; restore exact pre-PR SHA; no schema migration, no StateVault rewrite, preserve security nonce journal for later operator review.",
+  "source_checks_observed_from_github": {
+    "pr64_head": "a431a4da763d77cbfa110aac23d21cfc4e8ae8ae",
+    "build_integrity": "SUCCESS_OBSERVED",
+    "product_integrity": "SUCCESS_OBSERVED",
+    "pr64_state": "MERGED",
+    "merge_authorization": "HUMAN_MERGED_OBSERVED"
+  },
+  "implementation_scope": {
+    "selflens": "REAL_CORE_CALL_OFF_SHADOW_CANARY_GUARDED",
+    "focus_trust_policy": "SIGNED_ISSUER_CONSENT_RELEASE_AND_REVOCATION_OPERATOR_SOURCE",
+    "operator_focus_context": "SIGNED_ARTIFACTS_READ_FROM_HASH_PINNED_FILE_ONLY",
+    "default": "OFF",
+    "shadow": "OBSERVE_WITHOUT_CHANGE",
+    "canary": "TEST_FIXTURE_SELECTABLE_NOT_PRODUCTION_APPROVAL",
+    "consciousness": "NOT_ATTESTED",
+    "bootstrap_handoff": "FRESH_HEAD_PIN_REQUIRED",
+    "external": "BLOCKED_EXTERNAL"
+  }
+}

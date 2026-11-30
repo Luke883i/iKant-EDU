@@ -2,10 +2,10 @@
   "schema": "ikant-decision-control-admission/1",
   "repository": "Luke883i/iKant-EDU",
   "authority": "SUBORDINATE_TO_CANONICAL_ROADMAP_NOT_A_SECOND_ROADMAP",
-  "status": "CONTRACT_ONLY_NO_PRODUCTION_ACTIVATION",
+  "status": "INTEGRATED_OFF_DEFAULT_NO_RELEASE_AUTHORITY",
   "abstract_dod": "A claim-specific alternate mode may affect a real turn only if independent benefit, genuine scoped authority, native consumer closure, observability and reversible deployment are jointly demonstrated; otherwise the existing core decision remains authoritative.",
   "source_lock": {
-    "verified_main_after_research_merges": "8c4d86ec26e5938da3a91b02b77b6847d0869d49",
+    "verified_main_after_research_merges": "fb6a9b6b5d813976199f5d47d0cb8464fa337ccc",
     "existing_core_blob": "8cb21c176d4e8d2c349b0b9b5ccf5a9196167faa",
     "existing_state_vault_blob": "ca9e82ce85bfe7f451c803bc6a63620d09c2b524",
     "research_history": [
@@ -31,7 +31,7 @@
       }
     ],
     "dynamic_and_external_consumer_closure": "UNKNOWN_REQUIRES_SURVEY",
-    "verified_main_tree": "44abafa53c4cd1cd8b5b61cc9418f56cd6ccc7bd",
+    "verified_main_tree": "ef4fdb41217774879b9eddf28eeaff1c6f34976b",
     "relevance_assurance_dependency": {
       "historical_pr": 63,
       "original_head": "2468a99303b0269da8822a60574b65e51070651f",
@@ -44,14 +44,17 @@
       "scientific_winner": "NOT_ATTESTED",
       "effect_authority": "NONE",
       "production_consumer": "NOT_IMPLEMENTED"
-    }
+    },
+    "original_pr64_core_blob": "8cb21c176d4e8d2c349b0b9b5ccf5a9196167faa",
+    "pr64_merge": "fb6a9b6b5d813976199f5d47d0cb8464fa337ccc",
+    "integrated_core_blob": "6a6f7c3d600fdcaa1250062333e494f2aa0abbdf"
   },
   "runtime_owner": {
     "turn": "src/core.mjs::cognitiveTurn",
     "existing_decision": "src/core.mjs::evaluateCausalLesion",
     "hypothesis": "src/core.mjs::evaluateFocusGateHypothesis",
     "source_of_persisted_state": "src/store.mjs::StateVault",
-    "injection_boundary": "BETWEEN_BASELINE_DECISION_AND_REAL_CONTROL_CONSUMPTION_NOT_IMPLEMENTED",
+    "injection_boundary": "BETWEEN_BASELINE_DECISION_AND_REAL_CONTROL_CONSUMPTION_IMPLEMENTED",
     "research_only_producers": [
       "scripts/focus-shadow-ticket.mjs",
       "scripts/s2aplus-compare.mjs",
@@ -60,7 +63,10 @@
       "scripts/decision-relevance-perturbations.mjs"
     ],
     "no_direct_import_of_research_scripts_into_core": true,
-    "no_second_planner_or_state_writer": true
+    "no_second_planner_or_state_writer": true,
+    "admission_adapter": "src/decision-control-admission.mjs::selectCoreControl",
+    "trust_verifier": "src/focus-trust-policy.mjs::inspectFocusAuthorization",
+    "state_write_owner_unchanged": true
   },
   "operation_contract": {
     "default_mode": "BASELINE_ONLY",
@@ -92,11 +98,11 @@
   "acceptance": {
     "logical_gate": "SOURCE AND TARGET_RUNTIME AND EXTERNAL",
     "SOURCE": [
-      "UNCHANGED_EXISTING_CORE_AND_STATE_VAULT",
+      "HISTORIC_CORE_PIN_PRESERVED_REAL_CORE_ADAPTER_ADDED",
       "FULL_IMPORT_AND_CONSUMER_GRAPH_WITH_UNKNOWN_BOUNDS",
       "SCOPED_IDENTITY_SEPARATE_FROM_DECISION_UTILITY",
       "NO_DIRECT_HISTORICAL_LAB_TO_CORE_PROMOTION",
-      "PR63_MERGED_EXACT_SOURCE_REPIN_AND_NATIVE_PARITY_REQUIRED",
+      "PR64_MERGED_AND_CORE_SOURCE_REPINNED",
       "STAGE_NEUTRAL_NAMES_AND_HISTORICAL_ABI_COMPATIBILITY"
     ],
     "TARGET_RUNTIME": [
@@ -124,12 +130,13 @@
     "synthetic_variants_are_independent_human_cases": false,
     "readiness": "BLOCKED_EXTERNAL",
     "engineering_handoff": "SOURCE_CONTRACT_READY_PENDING_FINAL_PR_SHA_NATIVE_CI",
-    "production_release_readiness": "BLOCKED_EXTERNAL"
+    "production_release_readiness": "BLOCKED_EXTERNAL",
+    "source_only_integration_implemented": true
   },
   "rollback": "Revert additive contracts/tests; any future runtime change separately requires an observed baseline-only rollback on exact deployed SHA.",
   "next_pull_request_contract": {
-    "status": "IMPLEMENTATION_SPECIFICATION_NOT_RELEASE_AUTHORITY",
-    "source_baseline": "8c4d86ec26e5938da3a91b02b77b6847d0869d49",
+    "status": "IMPLEMENTED_SOURCE_SCOPE_UNRELEASED",
+    "source_baseline": "fb6a9b6b5d813976199f5d47d0cb8464fa337ccc",
     "stage_neutral_owners": [
       "focus-trust-policy",
       "controlled-decision-admission",
@@ -201,6 +208,9 @@
       "REVOKE_AND_RESTART_FAIL_CLOSED",
       "MISSING_TRUST_EVIDENCE_DENIES_FOCUSED_PATH"
     ],
-    "external_witness_status": "BLOCKED_EXTERNAL"
+    "external_witness_status": "BLOCKED_EXTERNAL",
+    "runtime_consumer_installed": true,
+    "canary_attested_in_production": false,
+    "manual_handoff_requires_new_head": true
   }
 }
