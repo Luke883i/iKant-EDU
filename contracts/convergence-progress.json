@@ -7,7 +7,7 @@
     52,
     53
   ],
-  "mode": "TARGET_NATIVE_PENDING",
+  "mode": "SCOPED_SOURCE_READBACK_NATIVE_CI_PENDING",
   "global_dod": "AND(G0,G1,G2,G3,G4,G5,G6,G7,G8,G9)",
   "global_status": "BLOCKED_EXTERNAL",
   "history": [
@@ -29,8 +29,15 @@
       "reflection": 3,
       "hypothesized_total": 6,
       "scope": "Named ESM facade consumers and independent runtime export oracle; start critical path analysis",
-      "status": "NOT_RUN",
-      "native_target": "NOT_RUN"
+      "status": "PASS_SCOPED",
+      "native_target": "NOT_RUN",
+      "source_evidence": {
+        "sha": "c39a7a4552834779a9c2e69a74c220b33ed41f01",
+        "workflow": "local-runtime",
+        "job": "convergence-source-readback",
+        "result": "PASS_SCOPED_SOURCE_GENERATION_ONLY",
+        "target_native_suite": "NOT_RUN_ON_THIS_EXACT_LEDGER_TREE"
+      }
     }
   ],
   "saturation": {
@@ -46,7 +53,7 @@
       "source": "PASS_SCOPED",
       "target_runtime": "NOT_RUN",
       "external": "BLOCKED_EXTERNAL",
-      "first_open": "312/312 tracked paths on pinned main; new branch paths must be recounted"
+      "first_open": "313 tracked paths after progress ledger; source receipt generation passed on preceding head, final digest pending"
     },
     {
       "id": "G1",
@@ -60,14 +67,14 @@
       "source": "UNKNOWN",
       "target_runtime": "NOT_RUN",
       "external": "BLOCKED_EXTERNAL",
-      "first_open": "Named facade re-export coverage under new target-native test; private members unclosed"
+      "first_open": "Real ESM namespace full coverage in target-native suite: new test pending final SHA"
     },
     {
       "id": "G3",
       "source": "UNKNOWN",
       "target_runtime": "NOT_RUN",
       "external": "BLOCKED_EXTERNAL",
-      "first_open": "Static reference graph remains lexical; unknown import modes and external clients"
+      "first_open": "Typed dynamic/external consumer closure remains incomplete; 22 source observations not equal to 22 confirmed consumers"
     },
     {
       "id": "G4",
@@ -150,7 +157,19 @@
     "target_repo_file_contraction": {
       "value": 0,
       "status": "NOT_RUN"
-    }
+    },
+    "branch_source_observation": {
+      "files": 313,
+      "edges": 2076,
+      "named_symbols": 768,
+      "dynamic_unknowns": 22,
+      "observed_head": "c39a7a4552834779a9c2e69a74c220b33ed41f01",
+      "layer": "SOURCE",
+      "status": "PASS_SCOPED"
+    },
+    "dynamic_unknowns_new": 22,
+    "dynamic_unknowns_increase_from_main": 6,
+    "named_symbol_count_increase_from_main": 26
   },
   "candidate_decisions": [
     {
@@ -194,7 +213,7 @@
       "reason": "At least a documentation-register and native-test consumer"
     }
   ],
-  "next_unresolved": "Independent source/runtime export equality beyond selected facade and typed dynamic/external consumer closure",
+  "next_unresolved": "Recalculate source receipt after this ledger change, then same-SHA native suite, then G3 outside-client evidence",
   "rollback": "Revert this branch's scoped source census/test/ledger changes; no product runtime or persistent data modifications",
   "must_not_infer": [
     "GREEN_LOCAL_TESTS_EQUAL_EXTERNAL_APPROVAL",
