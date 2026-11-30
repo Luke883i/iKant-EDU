@@ -1,0 +1,585 @@
+SOURCE_FAILING_CONSUMERS_ON_PINNED_PR65_TREE
+NOT_A_SUCCESS_OR_EXTERNAL_CERTIFICATION
+
+not ok 3 - ARCH DoD I0: exhaustive tracked-file census, one decision for each object, stable generated snapshots
+  ---
+  duration_ms: 1772.003728
+  type: 'test'
+  location: '/home/runner/work/iKant-EDU/iKant-EDU/test/architecture-census.test.mjs:12:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    ["contracts/architecture-census-receipt.json"]
+    + actual - expected
+    
+    + 'REFUTED'
+    - 'PASS_SCOPED'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'PASS_SCOPED'
+  actual: 'REFUTED'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///home/runner/work/iKant-EDU/iKant-EDU/test/architecture-census.test.mjs:13:34)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+# Subtest: ARCH DoD I1: graph resolves imports and tagged source references, preserves uncertain callers
+
+not ok 246 - ONESHELL Project contract: prompt describes Host-only vs MCP runtime and stays below 8k bytes
+  ---
+  duration_ms: 5.544367
+  type: 'test'
+  location: '/home/runner/work/iKant-EDU/iKant-EDU/test/e2e.test.mjs:1522:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The expression evaluated to a falsy value:
+    
+      assert.ok(Buffer.byteLength(prompt,'utf8')<=8000)
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (file:///home/runner/work/iKant-EDU/iKant-EDU/test/e2e.test.mjs:1525:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: P0 receipt origin: caller-supplied receiptVerified cannot mint OneShell
+
+not ok 265 - EDU host reticulum: historical core and 12 AND leaves distinguish source/target from external
+  ---
+  duration_ms: 9.61792
+  type: 'test'
+  location: '/home/runner/work/iKant-EDU/iKant-EDU/test/edu-host-contract.test.mjs:29:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The expression evaluated to a falsy value:
+    
+      assert.ok(Buffer.byteLength(prompt)<=8000)
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (file:///home/runner/work/iKant-EDU/iKant-EDU/test/edu-host-contract.test.mjs:34:9)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+# Subtest: EDU host reticulum negative: cannot downgrade EXTERNAL or turn copied answer into platform proof
+
+not ok 318 - H0 host discovers fresh SHA-bound ZIP link first; no permanent URL or fabricated direct access
+  ---
+  duration_ms: 2.011932
+  type: 'test'
+  location: '/home/runner/work/iKant-EDU/iKant-EDU/test/handoff-link-live-contract.test.mjs:36:1'
+  failureType: 'testCodeFailure'
+  error: 'canonical prompt must fit Project limit'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    requiredContract (file:///home/runner/work/iKant-EDU/iKant-EDU/test/handoff-link-live-contract.test.mjs:17:9)
+    TestContext.<anonymous> (file:///home/runner/work/iKant-EDU/iKant-EDU/test/handoff-link-live-contract.test.mjs:37:2)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+# Subtest: H0 negative text mutants must break the host discovery contract
+
+not ok 436 - K4 D01: single canonical roadmap, 3 global AND gates, 7 intermediates, 17 typed leaves
+  ---
+  duration_ms: 7.865424
+  type: 'test'
+  location: '/home/runner/work/iKant-EDU/iKant-EDU/test/k4-dual-surface.test.mjs:11:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+    + [
+    +   'K4_EDU_SURFACE_OR_HOOK_DRIFT'
+    + ]
+    - []
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual:
+    0: 'K4_EDU_SURFACE_OR_HOOK_DRIFT'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///home/runner/work/iKant-EDU/iKant-EDU/test/k4-dual-surface.test.mjs:13:9)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+# Subtest: K4 D02: EDU does not require Render, but MCP independently requires real OAuth and K3
+
+not ok 443 - K4 D08: prompt, handoff and UI are source rules, not a native ChatGPT hook
+  ---
+  duration_ms: 4.881878
+  type: 'test'
+  location: '/home/runner/work/iKant-EDU/iKant-EDU/test/k4-dual-surface.test.mjs:69:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The expression evaluated to a falsy value:
+    
+      assert.ok(Buffer.byteLength(prompt)<=8000)
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (file:///home/runner/work/iKant-EDU/iKant-EDU/test/k4-dual-surface.test.mjs:71:9)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# (node:4541) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: K4 UX source: exactly one M2 tool, independent manual Project handoff stays required
+
+not ok 502 - Owner separation: sole presentation source, canonical runtime unchanged and no new writer
+  ---
+  duration_ms: 5.879884
+  type: 'test'
+  location: '/home/runner/work/iKant-EDU/iKant-EDU/test/oneshell-presentation-owner.test.mjs:26:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The expression evaluated to a falsy value:
+    
+      assert.ok(Buffer.byteLength(prompt,'utf8')<=8000)
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (file:///home/runner/work/iKant-EDU/iKant-EDU/test/oneshell-presentation-owner.test.mjs:28:9)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+# Subtest: 100 actual policy variants and 800 scenario-level static checks; unique optimal eligible winner
+
+not ok 508 - R0 project image contract: exact canonical PNG and actual Project Source reference
+  ---
+  duration_ms: 2.514103
+  type: 'test'
+  location: '/home/runner/work/iKant-EDU/iKant-EDU/test/oneshell-r0-project-source.test.mjs:46:1'
+  failureType: 'testCodeFailure'
+  error: 'Canonical Project instructions byte ceiling'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    verifyProjectLogoContract (file:///home/runner/work/iKant-EDU/iKant-EDU/test/oneshell-r0-project-source.test.mjs:19:9)
+    TestContext.<anonymous> (file:///home/runner/work/iKant-EDU/iKant-EDU/test/oneshell-r0-project-source.test.mjs:47:2)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+# Subtest: R0 no-run boundary: presentation independent of cognitive execution
+
+not ok 532 - PR3 PROMPT: explicit session-chat local runner is not auto-activated by prompt
+  ---
+  duration_ms: 8.034565
+  type: 'test'
+  location: '/home/runner/work/iKant-EDU/iKant-EDU/test/pr3-contract.test.mjs:7:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The expression evaluated to a falsy value:
+    
+      assert.ok(Buffer.byteLength(prompt,'utf8')<=8000)
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (file:///home/runner/work/iKant-EDU/iKant-EDU/test/pr3-contract.test.mjs:8:9)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+# Subtest: PR3 PROMPT negative: never infer native iKant or deployment from method-only
+
+not ok 535 - HANDOFF prompt negative: offline-only transfer, no DNS/network retries
+  ---
+  duration_ms: 0.530846
+  type: 'test'
+  location: '/home/runner/work/iKant-EDU/iKant-EDU/test/pr3-contract.test.mjs:37:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The expression evaluated to a falsy value:
+    
+      assert.ok(Buffer.byteLength(prompt,'utf8')<=8000)
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (file:///home/runner/work/iKant-EDU/iKant-EDU/test/pr3-contract.test.mjs:41:9)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: HANDOFF contract: independently sourced GitHub ZIP hash, auth link and evolving inventory
+
+not ok 536 - HANDOFF contract: independently sourced GitHub ZIP hash, auth link and evolving inventory
+  ---
+  duration_ms: 0.570394
+  type: 'test'
+  location: '/home/runner/work/iKant-EDU/iKant-EDU/test/pr3-contract.test.mjs:44:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    false !== true
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///home/runner/work/iKant-EDU/iKant-EDU/test/pr3-contract.test.mjs:49:9)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: HANDOFF release policy: authenticate URL and digest without optional download action
+
+not ok 540 - H4.3/H4.4 Project Host layout is a conditional real UI action; source inventory has one owner
+  ---
+  duration_ms: 0.604784
+  type: 'test'
+  location: '/home/runner/work/iKant-EDU/iKant-EDU/test/pr3-contract.test.mjs:77:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The expression evaluated to a falsy value:
+    
+      assert.ok(Buffer.byteLength(prompt,'utf8')<=8000)
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (file:///home/runner/work/iKant-EDU/iKant-EDU/test/pr3-contract.test.mjs:83:9)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: F1-F4 reticular contract has non-compensatory SOURCE, TARGET_RUNTIME and EXTERNAL leaves
+
+not ok 541 - F1-F4 reticular contract has non-compensatory SOURCE, TARGET_RUNTIME and EXTERNAL leaves
+  ---
+  duration_ms: 0.733593
+  type: 'test'
+  location: '/home/runner/work/iKant-EDU/iKant-EDU/test/pr3-contract.test.mjs:90:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The expression evaluated to a falsy value:
+    
+      assert.ok(Buffer.byteLength(prompt,'utf8')<=8000)
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (file:///home/runner/work/iKant-EDU/iKant-EDU/test/pr3-contract.test.mjs:98:9)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: F4 documentation: visual owner and historical guide agree on vertical desktop/mobile
+
+not ok 543 - BRAND prompt+DoD: exact canonical OneShell header, no seventh slot or unverified logo
+  ---
+  duration_ms: 0.662329
+  type: 'test'
+  location: '/home/runner/work/iKant-EDU/iKant-EDU/test/pr3-contract.test.mjs:115:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    false !== true
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///home/runner/work/iKant-EDU/iKant-EDU/test/pr3-contract.test.mjs:125:9)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# (node:5166) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: PR3 LOCAL: two genuine turns preserve owner answer and independent OneShell presentation
+
+not ok 632 - SIMPLIFY 01 every 315 baseline file has a unique disposition, never global approval
+  ---
+  duration_ms: 11.617861
+  type: 'test'
+  location: '/home/runner/work/iKant-EDU/iKant-EDU/test/repository-simplification-contract.test.mjs:154:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+    + [
+    +   'SELFLENS_CORE_BLOB_DRIFT',
+    +   'SELFLENS_V3_CONSUMER_BLOB_DRIFT'
+    + ]
+    - []
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual:
+    0: 'SELFLENS_CORE_BLOB_DRIFT'
+    1: 'SELFLENS_V3_CONSUMER_BLOB_DRIFT'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///home/runner/work/iKant-EDU/iKant-EDU/test/repository-simplification-contract.test.mjs:155:9)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+# Subtest: SIMPLIFY 02 physical source check: every unmodified object retains its original Git blob
+
+not ok 633 - SIMPLIFY 02 physical source check: every unmodified object retains its original Git blob
+  ---
+  duration_ms: 8.77267
+  type: 'test'
+  location: '/home/runner/work/iKant-EDU/iKant-EDU/test/repository-simplification-contract.test.mjs:158:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    PR58_DECLARED_BYTES_DRIFT:src/cognitive-backlog.mjs
+    + actual - expected
+    
+    + 'd5ce4d59978cdff8249f0834c0eef8f494ca35d4'
+    - '8b0e3d54159865bf8e1899c6f3a64305c625c083'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: '8b0e3d54159865bf8e1899c6f3a64305c625c083'
+  actual: 'd5ce4d59978cdff8249f0834c0eef8f494ca35d4'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///home/runner/work/iKant-EDU/iKant-EDU/test/repository-simplification-contract.test.mjs:167:11)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: SIMPLIFY 02B actual temporary file mutations refute unauthorized bytes, neutral restoration survives
+
+not ok 634 - SIMPLIFY 02B actual temporary file mutations refute unauthorized bytes, neutral restoration survives
+  ---
+  duration_ms: 7.394077
+  type: 'test'
+  location: '/home/runner/work/iKant-EDU/iKant-EDU/test/repository-simplification-contract.test.mjs:177:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    DOCUMENT_SOURCE_NOT_PINNED:src/core.mjs
+    + actual - expected
+    
+    + '6a6f7c3d600fdcaa1250062333e494f2aa0abbdf'
+    - '8cb21c176d4e8d2c349b0b9b5ccf5a9196167faa'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: '8cb21c176d4e8d2c349b0b9b5ccf5a9196167faa'
+  actual: '6a6f7c3d600fdcaa1250062333e494f2aa0abbdf'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///home/runner/work/iKant-EDU/iKant-EDU/test/repository-simplification-contract.test.mjs:183:11)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: SIMPLIFY 02C operator-reported staging owner files have exact immutable evidence and negative counterexamples
+
+not ok 636 - SIMPLIFY 02D pure core science amendment preserves immutable old/new SHA and falsifies fake authority
+  ---
+  duration_ms: 0.574353
+  type: 'test'
+  location: '/home/runner/work/iKant-EDU/iKant-EDU/test/repository-simplification-contract.test.mjs:218:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+    + 'd5ce4d59978cdff8249f0834c0eef8f494ca35d4'
+    - '8b0e3d54159865bf8e1899c6f3a64305c625c083'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: '8b0e3d54159865bf8e1899c6f3a64305c625c083'
+  actual: 'd5ce4d59978cdff8249f0834c0eef8f494ca35d4'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///home/runner/work/iKant-EDU/iKant-EDU/test/repository-simplification-contract.test.mjs:224:9)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: SIMPLIFY 03 five archival documents preserve original Git evidence and compatibility URLs
+
+not ok 640 - SIMPLIFY 06 workflow signer and cognitive product boundaries remain byte-identical except exact audited research core
+  ---
+  duration_ms: 1.976096
+  type: 'test'
+  location: '/home/runner/work/iKant-EDU/iKant-EDU/test/repository-simplification-contract.test.mjs:290:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    RESEARCH_SOURCE_UNAUTHORIZED_BYTES:src/cognitive-backlog.mjs
+    + actual - expected
+    
+    + 'd5ce4d59978cdff8249f0834c0eef8f494ca35d4'
+    - '8b0e3d54159865bf8e1899c6f3a64305c625c083'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: '8b0e3d54159865bf8e1899c6f3a64305c625c083'
+  actual: 'd5ce4d59978cdff8249f0834c0eef8f494ca35d4'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///home/runner/work/iKant-EDU/iKant-EDU/test/repository-simplification-contract.test.mjs:297:13)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: SIMPLIFY 07 current human entrypoints disclose Gold compatibility and hierarchy
+
+not ok 806 - PR5 HOST PROMPT: WHAT fixed, HOW delegated, no invented native chat interceptor
+  ---
+  duration_ms: 5.879155
+  type: 'test'
+  location: '/home/runner/work/iKant-EDU/iKant-EDU/test/session-host-ingress.test.mjs:94:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The expression evaluated to a falsy value:
+    
+      assert.ok(Buffer.byteLength(prompt,'utf8')<=8000)
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (file:///home/runner/work/iKant-EDU/iKant-EDU/test/session-host-ingress.test.mjs:96:9)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: F1 first-message fail-closed diagnostic without contradictory cognitive fallback
+
+not ok 879 - V5H prompt: original physical mutants have one effective unique target each
+  ---
+  duration_ms: 8.951985
+  type: 'test'
+  location: '/home/runner/work/iKant-EDU/iKant-EDU/test/v5-prompt-mutant-sensitivity.test.mjs:13:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The expression evaluated to a falsy value:
+    
+      assert.ok(Buffer.byteLength(prompt,'utf8')<=8000)
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (file:///home/runner/work/iKant-EDU/iKant-EDU/test/v5-prompt-mutant-sensitivity.test.mjs:14:9)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+# Subtest: V5H prompt: identity and negative controls survive meaningful compression
+
+SUITE_SUMMARY
+# Subtest: W4 operator-only HTML opt-in keeps default JSON turn shape and rejects request switch
+# Subtest: W4 real JSONL runner accepts explicit operator env only, with no implicit Host override
+# tests 931
+# suites 0
+# pass 910
+# fail 21
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 27996.958645
