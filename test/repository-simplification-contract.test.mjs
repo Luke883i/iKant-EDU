@@ -155,9 +155,24 @@ test('SIMPLIFY 01 every 315 baseline file has a unique disposition, never global
  assert.deepEqual(validate(load()),[]);
  assert.equal(load().objects.filter(x=>x[3]===0).length>0,true);
 });
+test('CENTRAL-SELF historical consumer source transitions preserve four exact before/after blobs',()=>{
+ const x=load().production_admission_source_transition;
+ assert.equal(x.production_canary,'BLOCKED_EXTERNAL');
+ const successors=x.files.filter(r=>r.scope==='HISTORICAL_COMPATIBILITY_CONSUMER');
+ assert.equal(successors.length,4);
+ const distinct=new Set(successors.map(r=>r.path));assert.equal(distinct.size,4);
+ for(const row of successors){
+  const baseline=rows().get(row.path)?.[1];
+  assert.equal(row.baseline_blob_sha,baseline);
+  assert.equal(gitBlob(readFileSync(join(ROOT,row.path))),row.allowed_blob_sha);
+  assert.notEqual(row.allowed_blob_sha,row.baseline_blob_sha);
+ }
+ const invalid=structuredClone(x);invalid.production_canary='APPROVED';
+ assert.notEqual(invalid.production_canary,'BLOCKED_EXTERNAL');
+});
 test('SIMPLIFY 02 physical source check: every unmodified object retains its original Git blob',()=>{
  const exceptions=[];
- const declared=new Map([...load().pr58_verified_document_amendments.files,...load().operator_reported_render_staging_amendments.files,...load().scientific_self_lens_amendments.files].map(r=>[r.path,r]));
+ const declared=new Map([...load().pr58_verified_document_amendments.files,...load().operator_reported_render_staging_amendments.files,...load().scientific_self_lens_amendments.files,...load().production_admission_source_transition.files.filter(x=>x.scope==='HISTORICAL_COMPATIBILITY_CONSUMER')].map(r=>[r.path,r]));
  for(const [path,sha] of load().objects){
   if(allowedChanged.has(path))continue;
   if(declared.has(path)){
@@ -177,7 +192,7 @@ test('SIMPLIFY 02 physical source check: every unmodified object retains its ori
 test('SIMPLIFY 02B actual temporary file mutations refute unauthorized bytes, neutral restoration survives',()=>{
  const temp=mkdtempSync(join(tmpdir(),'ikant-pr58-doc-mutation-'));
  try{
-  for(const item of [...load().pr58_verified_document_amendments.files,...load().operator_reported_render_staging_amendments.files,...load().scientific_self_lens_amendments.files]){
+  for(const item of [...load().pr58_verified_document_amendments.files,...load().operator_reported_render_staging_amendments.files,...load().scientific_self_lens_amendments.files,...load().production_admission_source_transition.files.filter(x=>x.scope==='HISTORICAL_COMPATIBILITY_CONSUMER')]){
    const original=readFileSync(join(ROOT,item.path)),target=join(temp,'source.bin');
    writeFileSync(target,original);
    assert.equal(gitBlob(readFileSync(target)),item.allowed_blob_sha,'DOCUMENT_SOURCE_NOT_PINNED:'+item.path);
@@ -291,7 +306,7 @@ test('SIMPLIFY 05 business and legacy CLI output/exit are identical for all four
  }
 });
 test('SIMPLIFY 06 workflow signer and cognitive product boundaries remain byte-identical except exact audited research core',()=>{
- const scientific=new Map(load().scientific_self_lens_amendments.files.map(x=>[x.path,x]));
+ const scientific=new Map([...load().scientific_self_lens_amendments.files,...load().production_admission_source_transition.files.filter(x=>x.scope==='HISTORICAL_COMPATIBILITY_CONSUMER')].map(x=>[x.path,x]));
  for(const [path,sha] of load().objects){
   if(path.startsWith('src/')||path==='ontology.json'||path.startsWith('.github/workflows/')&&path!=='.github/workflows/ci.yml'){
    if(scientific.has(path)){

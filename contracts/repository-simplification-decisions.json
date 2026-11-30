@@ -2415,6 +2415,34 @@
         "path": "src/cognitive-backlog.mjs",
         "before_blob_sha": "8b0e3d54159865bf8e1899c6f3a64305c625c083",
         "after_blob_sha": "d5ce4d59978cdff8249f0834c0eef8f494ca35d4"
+      },
+      {
+        "path": "project/INSTALL_SESSION_CHAT.md",
+        "scope": "HISTORICAL_COMPATIBILITY_CONSUMER",
+        "baseline_blob_sha": "f669f490c692591fb4af97da50513a2ba5af8cd3",
+        "allowed_blob_sha": "e4dc4c50154f7b96d4e3cf82d8ca0436a25718b2",
+        "reason": "Manual ChatGPT host setup documents disabled-by-default SelfLens, provenance and signed authorization without granting native UI authority."
+      },
+      {
+        "path": "project/PROMPT.md",
+        "scope": "HISTORICAL_COMPATIBILITY_CONSUMER",
+        "baseline_blob_sha": "31707ebf44ea52d27b8f5e1bcc044c7b08ea79bf",
+        "allowed_blob_sha": "4ad2f091f5c9ec3cc5024863f311e3b984dda468",
+        "reason": "Canonical prompt kept under the 8000-byte limit; now explicitly states operator-only SelfLens canary and passive shadow, with separate host witness."
+      },
+      {
+        "path": "src/session-bootstrap.mjs",
+        "scope": "HISTORICAL_COMPATIBILITY_CONSUMER",
+        "baseline_blob_sha": "cb374bf6059b90f5e2605fb732097f3f04bc1b03",
+        "allowed_blob_sha": "3994c555e910d3c62d600d799e111398ab49d297",
+        "reason": "Exact source-closure adds the trust and decision modules so manual handoff fails closed on omissions or tampered bytes."
+      },
+      {
+        "path": "test/session-handoff.test.mjs",
+        "scope": "HISTORICAL_COMPATIBILITY_CONSUMER",
+        "baseline_blob_sha": "7a9b68967206c26ccc4d9d1c714d1b5d30169df6",
+        "allowed_blob_sha": "68e3f16c512772025a13de187d60b13e816d96de",
+        "reason": "Retains the native handoff negative/positive oracles for the expanded immutable bootstrap dependency closure."
       }
     ],
     "default_mode": "OFF",
