@@ -45,6 +45,10 @@ jobs:
           npm test 2>&1 | tee "$RUNNER_TEMP/ikant-native-test.log"
       # Keep the failing test result intact. Expose bounded, actionable TAP details
       # in the GitHub Actions job summary when API log downloads are unavailable.
+      # CPU-heavy physical source mutations run sequentially after native tests.
+      # This is voting and refuses survivors; do not hide it in node:test workers.
+      - name: SelfLens physical source mutation suite
+        run: python3 scripts/self-lens-focus-falsify.py
       - name: Native-suite failure diagnostics (non-voting)
         id: native_diag
         if: failure()
