@@ -85,7 +85,7 @@ function symbolInventory(path,text){
  // Named ESM re-exports are public facade symbols, not just dependencies.
  // This is lexical candidate evidence; runtime namespace is an independent oracle.
  if(/\.(?:mjs|js)$/.test(path)){
-  const named=/\bexport\s*\{([^}]+)\}\s*(?:from\s*['"][^'"\n]+['"])?/g;
+  const named=/^\s*export\s*\{([^}]+)\}\s*(?:from\s*['"][^'"\n]+['"])?/gm;
   for(const m of text.matchAll(named)){
    for(const item of m[1].split(',')){
     const spec=item.trim();
@@ -95,7 +95,7 @@ function symbolInventory(path,text){
      line:text.slice(0,m.index).split('\n').length,syntax:'NAMED_ESM_REEXPORT_CANDIDATE'});
    }
   }
-  for(const m of text.matchAll(/\bexport\s*\*\s*as\s*([A-Za-z_$][\w$]*)\s*from\s*['"][^'"\n]+['"]/g))
+  for(const m of text.matchAll(/^\s*export\s*\*\s*as\s*([A-Za-z_$][\w$]*)\s*from\s*['"][^'"\n]+['"]/gm))
    out.push({kind:'EXPORTED_OR_DEF',name:m[1],owner:path,
     line:text.slice(0,m.index).split('\n').length,syntax:'NAMESPACE_ESM_REEXPORT_CANDIDATE'});
  }
@@ -155,7 +155,7 @@ export function buildArchitectureCensus({root=ROOT,paths=trackedFiles(root),read
   for(const imp of imports){if(imp.found)add(owner,imp.resolved,'IMPORT',imp.specifier,text);else dynamic.push({owner,kind:'UNRESOLVED_RELATIVE_IMPORT',specifier:imp.specifier});}
   if(/\b(?:import|require)\s*\(\s*(?!['"])/.test(text))dynamic.push({owner,kind:'COMPUTED_MODULE_IMPORT'});
   if(/\b(?:eval|Function)\s*\(/.test(text))dynamic.push({owner,kind:'DYNAMIC_CODE_EXECUTION_CANDIDATE'});
-  if(/\bexport\s*\*\s*from\s*['"][^'"\n]+['"]/.test(text))dynamic.push({owner,kind:'STAR_REEXPORT_MEMBERS_UNKNOWN'});
+  if(/^\s*export\s*\*\s*from\s*['"][^'"\n]+['"]/m.test(text))dynamic.push({owner,kind:'STAR_REEXPORT_MEMBERS_UNKNOWN'});
   for(const dest of names){
    if(dest===owner||GENERATED.has(dest))continue;
    if(text.includes(dest))add(owner,dest,'PATH',dest,text);

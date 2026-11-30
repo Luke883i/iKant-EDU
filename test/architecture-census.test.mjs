@@ -132,4 +132,16 @@ test('ARCH D2 runtime witness: core public facade actually exports its declared 
   assert.ok(coreSymbols.has(name),'SOURCE_CENSUS_OMITTED_REAL_RUNTIME_EXPORT:'+name);
   assert.equal(typeof runtime[name],'function');
  }
+ const missing=Object.keys(runtime).filter(name=>!coreSymbols.has(name)).sort();
+ assert.deepEqual(missing,[],'SOURCE_CENSUS_MISSED_LIVE_CORE_ABI:'+missing.join(','));
+});
+test('ARCH D2 negative: comments and JS strings cannot invent facade exports',()=>{
+ const r=buildArchitectureCensus(fake({
+  'src/nonfacade.mjs':"const example = \"export { phantom } from './provider.mjs';\";\n// export { ghost } from './provider.mjs';\nexport const actual=1;",
+  'src/provider.mjs':"export const ghost=1; export const phantom=1;"
+ }));
+ const names=r.symbols.filter(x=>x.owner==='src/nonfacade.mjs').map(x=>x.name);
+ assert.ok(names.includes('actual'));
+ assert.ok(!names.includes('phantom'));
+ assert.ok(!names.includes('ghost'));
 });

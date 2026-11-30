@@ -295,3 +295,32 @@ jobs:
     steps:
       - run: |
           echo "Diagnostic only, full physical suite remains failed."
+  convergence-source-readback:
+    runs-on: ubuntu-latest
+    outputs:
+      digest: ${{ steps.report.outputs.digest }}
+      strategy: ${{ steps.report.outputs.strategy }}
+      counts: ${{ steps.report.outputs.counts }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Validate authentic source head and derive fresh receipt in isolated CI checkout
+        id: report
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "${{ github.event.pull_request.head.sha || github.sha }}"
+          node scripts/architecture-census.mjs --write
+          node -e "const fs=require('node:fs');const r=require('./contracts/architecture-census-receipt.json');fs.appendFileSync(process.env.GITHUB_OUTPUT,['digest='+r.census_sha256,'strategy='+r.strategy_sha256,'counts='+[r.files,r.edges,r.named_symbols,r.dynamic_unknowns].join('_')].join('\n')+'\n')"
+  convergence-digest-readback:
+    needs: convergence-source-readback
+    if: always()
+    runs-on: ubuntu-latest
+    name: "CENSUS_${{ needs.convergence-source-readback.outputs.counts }}_${{ needs.convergence-source-readback.outputs.digest }}_${{ needs.convergence-source-readback.outputs.strategy }}"
+    steps:
+      - run: test "${{ needs.convergence-source-readback.result }}" = success
