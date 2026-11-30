@@ -63,6 +63,8 @@ A memory alone is not evidence of learning. iKant's bounded cognitive cycle conn
 
 **Audit example:** a report initially supports a bank's ICT control. Another file later challenges that source. The system can retain both records, flag the conflict and decide to verify rather than issue an unqualified conclusion. An auditor must still authenticate the original files and decide whether the control truly passes. **A reported outcome may be false**, and narrow claim matching does not imply general human-like understanding. This is state-based adaptation, not a neural-weight update. [See the owner-level cognitive explanation](docs/COGNITIVE_RESPONSIBILITIES.md).
 
+**Research candidate — not enabled:** a [read-only SelfLens and causal-focus experiment](docs/SELF_LENS_FOCUS_EXPERIMENT.md) measures whether contradictions from unrelated cases drive excessive verification. It does **not** change live decisions or grant authority; scientific benefit remains unmeasured.
+
 ## What is guaranteed — and what is not
 
 | Evidence level | Auditable claim | Boundary |

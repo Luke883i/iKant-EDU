@@ -44,6 +44,7 @@ This index uses the four [Diátaxis](https://diataxis.fr/start-here/) needs—**
 - [Cognition explained for humanists and engineers](COGNITIVE_RESPONSIBILITIES.md) — diagrams, functional source map, evidence limitations.
 - [Industrial assurance scenarios](INDUSTRIAL_ASSURANCE.md) — banking ICT audit, healthcare governance, public procurement; proposal, not sector approval.
 - [Cognitive integration and revisions](S2_COGNITIVE_INTEGRATION.md)
+- [Experimental read-only SelfLens and same-state focus gates](SELF_LENS_FOCUS_EXPERIMENT.md) — **no production decision change**, [AND-DoD](../contracts/self-lens-focus-dod.json), mutations, benchmark and external acceptance conditions.
 - [M1 shared turn parity, metrics and negative oracles](M1_TURN_PARITY.md)
 - [Development trajectory and proof ladder](DEVELOPMENT_TRAJECTORY.md) — merged milestones PR1–46, with external gaps.
 - [K2.1–K2.4 cognitive evidence/forecast/delta/consumer chain](K2_LINEAGE_ASSURANCE.md), [precommit](K2_PRECOMMIT_ASSURANCE.md), [delta](K2_COGNITIVE_DELTA_ASSURANCE.md), [consumer](K2_COGNITIVE_CONSUMER_ASSURANCE.md) — source/runner scope.

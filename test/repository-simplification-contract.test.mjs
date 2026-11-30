@@ -114,6 +114,27 @@ function validate(c){
  }
  for(const path of stagingDisclosurePaths)if(!stageSeen.has(path))
   errors.push('STAGING_MISSING_EXPLICIT_EXCEPTION:'+path);
+ // A research-only addition to the original core must be an exact old/new
+ // Git blob witness, never a generic exception for any core change.
+ const lens=c?.scientific_self_lens_amendments;
+ if(lens?.schema!=='ikant-scoped-cognitive-research-source-amendments/1'||
+    lens?.status!=='LAB_READ_ONLY_NO_DECISION_PROMOTION'||
+    lens?.base!=='981ce1197fdf14c1536d7c942ebb55f06b61f8aa'||
+    lens?.independent_benefit!=='BLOCKED_EXTERNAL'||
+    !Array.isArray(lens.files)||lens.files.length!==1)
+    errors.push('SELFLENS_AMENDMENT_SCHEMA');
+ const row=lens?.files?.[0];
+ if(row?.path!=='src/core.mjs'||!row.reason)
+    errors.push('SELFLENS_UNAUTHORIZED_OWNER');
+ if(row?.baseline_blob_sha!==orig.get('src/core.mjs'))
+    errors.push('SELFLENS_BASELINE_DRIFT');
+ if(!/^[a-f0-9]{40}$/.test(row?.allowed_blob_sha??'')||
+    row?.allowed_blob_sha===row?.baseline_blob_sha)
+    errors.push('SELFLENS_BAD_ALLOWED_BLOB');
+ if(!existsSync(join(ROOT,'src/core.mjs'))||
+    gitBlob(readFileSync(join(ROOT,'src/core.mjs')))!==row?.allowed_blob_sha)
+    errors.push('SELFLENS_CORE_BLOB_DRIFT');
+
 
  return [...new Set(errors)];
 }
@@ -126,7 +147,7 @@ test('SIMPLIFY 01 every 315 baseline file has a unique disposition, never global
 });
 test('SIMPLIFY 02 physical source check: every unmodified object retains its original Git blob',()=>{
  const exceptions=[];
- const declared=new Map([...load().pr58_verified_document_amendments.files,...load().operator_reported_render_staging_amendments.files].map(r=>[r.path,r]));
+ const declared=new Map([...load().pr58_verified_document_amendments.files,...load().operator_reported_render_staging_amendments.files,...load().scientific_self_lens_amendments.files].map(r=>[r.path,r]));
  for(const [path,sha] of load().objects){
   if(allowedChanged.has(path))continue;
   if(declared.has(path)){
@@ -146,7 +167,7 @@ test('SIMPLIFY 02 physical source check: every unmodified object retains its ori
 test('SIMPLIFY 02B actual temporary file mutations refute unauthorized bytes, neutral restoration survives',()=>{
  const temp=mkdtempSync(join(tmpdir(),'ikant-pr58-doc-mutation-'));
  try{
-  for(const item of [...load().pr58_verified_document_amendments.files,...load().operator_reported_render_staging_amendments.files]){
+  for(const item of [...load().pr58_verified_document_amendments.files,...load().operator_reported_render_staging_amendments.files,...load().scientific_self_lens_amendments.files]){
    const original=readFileSync(join(ROOT,item.path)),target=join(temp,'source.bin');
    writeFileSync(target,original);
    assert.equal(gitBlob(readFileSync(target)),item.allowed_blob_sha,'DOCUMENT_SOURCE_NOT_PINNED:'+item.path);
@@ -182,6 +203,26 @@ test('SIMPLIFY 02C operator-reported staging owner files have exact immutable ev
  const removed=structuredClone(original);
  removed.operator_reported_render_staging_amendments.files.pop();
  assert.ok(validate(removed).includes('STAGING_AMENDMENT_SCHEMA_OR_FALSE_APPROVAL'),'MISSING_STAGING_OWNER_SURVIVED');
+});
+
+test('SIMPLIFY 02D pure core science amendment preserves immutable old/new SHA and falsifies fake authority',()=>{
+ const original=load();
+ const row=original.scientific_self_lens_amendments.files[0];
+ assert.equal(row.path,'src/core.mjs');
+ assert.equal(row.baseline_blob_sha,'5d9c39fc64a8e68df87a972f8c1b698bc98043d3');
+ assert.equal(gitBlob(readFileSync(join(ROOT,row.path))),row.allowed_blob_sha);
+ const forged=structuredClone(original);
+ forged.scientific_self_lens_amendments.files[0].allowed_blob_sha='0'.repeat(40);
+ assert.ok(validate(forged).includes('SELFLENS_CORE_BLOB_DRIFT'),'FORGED_CORE_OID_SURVIVED');
+ const authority=structuredClone(original);
+ authority.scientific_self_lens_amendments.status='ACCEPTED_DECISION_GATE';
+ assert.ok(validate(authority).includes('SELFLENS_AMENDMENT_SCHEMA'),'PROMOTED_CORE_AUTHORITY_SURVIVED');
+ const owner=structuredClone(original);
+ owner.scientific_self_lens_amendments.files[0].path='src/store.mjs';
+ assert.ok(validate(owner).includes('SELFLENS_UNAUTHORIZED_OWNER'),'SECOND_WRITER_OWNER_SURVIVED');
+ const external=structuredClone(original);
+ external.scientific_self_lens_amendments.independent_benefit='PASS_GLOBAL';
+ assert.ok(validate(external).includes('SELFLENS_AMENDMENT_SCHEMA'),'FALSE_GLOBAL_BENEFIT_SURVIVED');
 });
 
 test('SIMPLIFY 03 five archival documents preserve original Git evidence and compatibility URLs',()=>{
@@ -228,10 +269,16 @@ test('SIMPLIFY 05 business and legacy CLI output/exit are identical for all four
   assert.equal(now.stderr,old.stderr,'CLI_ERRORS_MISMATCH:'+newName);
  }
 });
-test('SIMPLIFY 06 workflow signer and cognitive product boundaries remain byte-identical',()=>{
+test('SIMPLIFY 06 workflow signer and cognitive product boundaries remain byte-identical except exact audited research core',()=>{
+ const scientific=load().scientific_self_lens_amendments.files[0];
  for(const [path,sha] of load().objects){
   if(path.startsWith('src/')||path==='ontology.json'||path.startsWith('.github/workflows/')&&path!=='.github/workflows/ci.yml'){
-   assert.equal(gitBlob(readFileSync(join(ROOT,path))),sha,'CRITICAL_SOURCE_MODIFIED:'+path);
+   if(path==='src/core.mjs'){
+     assert.equal(sha,scientific.baseline_blob_sha,'RESEARCH_CORE_ORIGINAL_SHA_DRIFT');
+     assert.equal(gitBlob(readFileSync(join(ROOT,path))),scientific.allowed_blob_sha,'RESEARCH_CORE_UNAUTHORIZED_BYTES');
+   }else{
+     assert.equal(gitBlob(readFileSync(join(ROOT,path))),sha,'CRITICAL_SOURCE_MODIFIED:'+path);
+   }
   }
  }
  const workflow=read('.github/workflows/ci.yml');
