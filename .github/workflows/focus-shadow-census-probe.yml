@@ -1,0 +1,31 @@
+name: Temporary slice2a exact-tree census readback
+on:
+  push:
+    branches:
+      - research/focus-ticket-shadow-100k-20261130
+permissions:
+  contents: read
+jobs:
+  census:
+    runs-on: ubuntu-latest
+    outputs:
+      receipt: ${{ steps.calc.outputs.receipt }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - id: calc
+        shell: bash
+        run: |
+          git rm -f .github/workflows/focus-shadow-census-probe.yml
+          node scripts/architecture-census.mjs --write
+          echo "receipt=$(node -e "const c=require('./contracts/architecture-census-receipt.json'); console.log([c.files,c.phase_names,c.edges,c.named_symbols,c.dynamic_unknowns,c.census_sha256,c.strategy_sha256].join(':'))")" >> "$GITHUB_OUTPUT"
+  readback:
+    needs: census
+    name: "EXPECTED-RECEIPT:${{ needs.census.outputs.receipt }}"
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "Readback only, no repository writes"
