@@ -1,0 +1,48 @@
+name: Reconcile PR63 merged baseline for PR64
+on:
+  push:
+    branches:
+      - research/core-decision-admission-contract
+permissions:
+  contents: write
+jobs:
+  reconcile:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci --ignore-scripts
+      - name: Check actual PR63 ancestry and unchanged runtime source
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD^2)" = "8c4d86ec26e5938da3a91b02b77b6847d0869d49"
+          git merge-base --is-ancestor 8c4d86ec26e5938da3a91b02b77b6847d0869d49 HEAD
+          test "$(git hash-object src/core.mjs)" = "8cb21c176d4e8d2c349b0b9b5ccf5a9196167faa"
+          test "$(git hash-object src/store.mjs)" = "ca9e82ce85bfe7f451c803bc6a63620d09c2b524"
+          git diff --name-status 8c4d86ec26e5938da3a91b02b77b6847d0869d49 HEAD
+      - name: Validate core/PR63 consumers and physically falsify readiness contracts
+        run: |
+          set -euo pipefail
+          node scripts/decision-control-contract-check.mjs
+          node --test test/decision-control-contract.test.mjs test/decision-relevance-gate.test.mjs test/decision-relevance-perturbations.test.mjs
+          python3 scripts/decision-control-contract-falsify.py
+          node scripts/decision-relevance-gate.mjs --count=512
+      - name: Remove temporary runner and materialize final census receipt
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          rm .github/workflows/decision-control-pr63-reconcile.yml
+          git add -u .github/workflows/decision-control-pr63-reconcile.yml
+          node scripts/architecture-census.mjs --write
+          node scripts/architecture-census.mjs --check
+          git add contracts/architecture-census-receipt.json
+          git commit -m "chore: bind PR64 integration contracts to PR63 merged source census"
+          test -z "$(git status --porcelain)"
+          git push origin HEAD:refs/heads/research/core-decision-admission-contract
+          git log -3 --format='%H %s'

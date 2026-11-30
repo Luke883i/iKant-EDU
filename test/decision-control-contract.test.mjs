@@ -12,6 +12,9 @@ test('DECISION-CONTRACT source and governance invariants use real target owners'
  const [a,d]=snapshot();assert.deepEqual(inspectContracts(a,d),[]);
  assert.equal(a.operation_contract.default_mode,'BASELINE_ONLY');
  assert.equal(d.workstreams[2].production_state,'NOT_PROPOSED');
+ assert.equal(d.evidence.research_pr63_merged,true);
+ assert.equal(d.next_pull_request.ready_for_production,'NO_NOT_UNTIL_EXTERNAL_AND_TARGET_RUNTIME_GATES');
+ assert.equal(a.next_pull_request_contract.default_selection,'BASELINE_ONLY');
 });
 test('DECISION-CONTRACT actual Git blob IDs pin the unchanged core and sole StateVault',()=>{
  const [a]=snapshot();const root=new URL('../',import.meta.url);
@@ -46,7 +49,7 @@ test('DECISION-CONTRACT negative semantics: 24 independent contract lesions are 
   [0,'status','PRODUCTION_ENABLED','NO_PRODUCTION_PROMOTION'],
   [0,'source_lock.verified_main_after_research_merges','0'.repeat(40),'BASE_PIN'],
   [0,'source_lock.existing_core_blob','0'.repeat(40),'CORE_BLOB_PIN'],
-  [0,'source_lock.proposed_research_dependency.observed_state','MERGED','NO_FICTITIOUS_MERGE'],
+  [0,'source_lock.relevance_assurance_dependency.observed_state','OPEN_DRAFT_NOT_MERGED','NO_FICTITIOUS_MERGE'],
   [0,'source_lock.dynamic_and_external_consumer_closure','KNOWN_ALL','UNKNOWN_CONSUMERS'],
   [0,'runtime_owner.source_of_persisted_state','src/other.mjs::Writer','ACTUAL_CORE_OWNER'],
   [0,'runtime_owner.no_second_planner_or_state_writer',false,'NO_SECOND_WRITER'],
@@ -65,12 +68,16 @@ test('DECISION-CONTRACT negative semantics: 24 independent contract lesions are 
   [1,'execution_policy.canary_before_independent_utility',true,'PROTECTED_HUMAN_AUTHORITY'],
   [1,'execution_policy.release_authority_from_local_code_or_hash',true,'PROTECTED_HUMAN_AUTHORITY'],
   [1,'execution_policy.unknown_external_consumers_are_deletion_proof',true,'PROTECTED_HUMAN_AUTHORITY'],
-  [1,'evidence.research_pr63_merged',true,'EXTERNAL_PROMOTION_FORBIDDEN'],
-  [1,'evidence.current_external_acceptance','PASS','EXTERNAL_PROMOTION_FORBIDDEN']
+  [1,'evidence.research_pr63_merged',false,'EXTERNAL_PROMOTION_FORBIDDEN'],
+  [1,'evidence.current_external_acceptance','PASS','EXTERNAL_PROMOTION_FORBIDDEN'],
+  [0,'next_pull_request_contract.default_selection','CANDIDATE','NEXT_PR_INTERFACE'],
+  [0,'next_pull_request_contract.external_witness_status','PASS','NEXT_PR_INTERFACE'],
+  [0,'next_pull_request_contract.effect_boundary','TICKET_GRANTS_ACTION','NEXT_PR_TRUST_AND_CANARY'],
+  [1,'next_pull_request.ready_for_production','YES','NEXT_PR_HANDOFF']
  ];
  for(const [which,path,value,code] of samples){
   const pair=snapshot(),keys=path.split('.');let obj=pair[which];for(const k of keys.slice(0,-1))obj=obj[k];obj[keys.at(-1)]=value;
   assert.ok(inspectContracts(...pair).includes(code),`SURVIVOR:${which}:${path}`);
  }
- assert.equal(samples.length,24);
+ assert.equal(samples.length,28);
 });

@@ -13,7 +13,7 @@ cases=[
  ('replay_no_durability',0,('operation_contract','nonce_reservation'),'VOLATILE','REVOKE_REPLAY'),
  ('canary_preapproved',0,('operation_contract','canary_mode'),'CANARY_ENABLED','FLAG_BOUNDARY'),
  ('shadow_effect',0,('operation_contract','shadow_mode'),'APPLY_FOCUS','FLAG_BOUNDARY'),
- ('misstated_merge',0,('source_lock','proposed_research_dependency','observed_state'),'MERGED','NO_FICTITIOUS_MERGE'),
+ ('misstated_merge',0,('source_lock','relevance_assurance_dependency','observed_state'),'OPEN_DRAFT_NOT_MERGED','NO_FICTITIOUS_MERGE'),
  ('fake_scientific_winner',0,('evidence','current_scientific_winner'),'C','NO_FABRICATED_PROOF'),
  ('fake_canary_consent',0,('evidence','real_canary_authorized'),True,'NO_FABRICATED_PROOF'),
  ('parallel_writer',0,('runtime_owner','no_second_planner_or_state_writer'),False,'NO_SECOND_WRITER'),

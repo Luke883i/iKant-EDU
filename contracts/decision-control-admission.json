@@ -5,21 +5,46 @@
   "status": "CONTRACT_ONLY_NO_PRODUCTION_ACTIVATION",
   "abstract_dod": "A claim-specific alternate mode may affect a real turn only if independent benefit, genuine scoped authority, native consumer closure, observability and reversible deployment are jointly demonstrated; otherwise the existing core decision remains authoritative.",
   "source_lock": {
-    "verified_main_after_research_merges": "e8316316a8510891d97bb8a65aa26ee6c5d06d5a",
+    "verified_main_after_research_merges": "8c4d86ec26e5938da3a91b02b77b6847d0869d49",
     "existing_core_blob": "8cb21c176d4e8d2c349b0b9b5ccf5a9196167faa",
     "existing_state_vault_blob": "ca9e82ce85bfe7f451c803bc6a63620d09c2b524",
     "research_history": [
-      {"pull_request": 60, "merged_commit": "13e2e9ce51666ed53d877fbc3ba6c4035f50adec", "role": "pure_focused_hypothesis"},
-      {"pull_request": 61, "merged_commit": "cf5245a1c0eba265ca9e86401050bd730ebaef2f", "role": "signed_shadow_ticket_laboratory"},
-      {"pull_request": 62, "merged_commit": "e8316316a8510891d97bb8a65aa26ee6c5d06d5a", "role": "competitive_modes_and_lab_replay"}
+      {
+        "pull_request": 60,
+        "merged_commit": "13e2e9ce51666ed53d877fbc3ba6c4035f50adec",
+        "role": "pure_focused_hypothesis"
+      },
+      {
+        "pull_request": 61,
+        "merged_commit": "cf5245a1c0eba265ca9e86401050bd730ebaef2f",
+        "role": "signed_shadow_ticket_laboratory"
+      },
+      {
+        "pull_request": 62,
+        "merged_commit": "e8316316a8510891d97bb8a65aa26ee6c5d06d5a",
+        "role": "competitive_modes_and_lab_replay"
+      },
+      {
+        "pull_request": 63,
+        "merged_commit": "8c4d86ec26e5938da3a91b02b77b6847d0869d49",
+        "role": "stage_neutral_relevance_assurance_and_semantic_perturbation"
+      }
     ],
-    "proposed_research_dependency": {
-      "pull_request": 63,
-      "observed_head": "2468a99303b0269da8822a60574b65e51070651f",
-      "observed_state": "OPEN_DRAFT_NOT_MERGED",
-      "merge_and_final_tree_readback": "REQUIRED_BEFORE_ANY_PRODUCTION_CONSUMER"
-    },
-    "dynamic_and_external_consumer_closure": "UNKNOWN_REQUIRES_SURVEY"
+    "dynamic_and_external_consumer_closure": "UNKNOWN_REQUIRES_SURVEY",
+    "verified_main_tree": "44abafa53c4cd1cd8b5b61cc9418f56cd6ccc7bd",
+    "relevance_assurance_dependency": {
+      "historical_pr": 63,
+      "original_head": "2468a99303b0269da8822a60574b65e51070651f",
+      "merged_commit": "8c4d86ec26e5938da3a91b02b77b6847d0869d49",
+      "observed_state": "MERGED_SOURCE_READ_BACK",
+      "merged_decision_reader": "scripts/decision-relevance-gate.mjs",
+      "reader_blob_sha": "655e10134032e0cc53e8d11f3377bbf56e0e4e60",
+      "research_contract": "contracts/decision-relevance-assurance.json",
+      "contract_blob_sha": "489a9bb5cb6671d2548514e3f1810891f862cc81",
+      "scientific_winner": "NOT_ATTESTED",
+      "effect_authority": "NONE",
+      "production_consumer": "NOT_IMPLEMENTED"
+    }
   },
   "runtime_owner": {
     "turn": "src/core.mjs::cognitiveTurn",
@@ -30,7 +55,9 @@
     "research_only_producers": [
       "scripts/focus-shadow-ticket.mjs",
       "scripts/s2aplus-compare.mjs",
-      "scripts/s2aplus-transaction-ledger.mjs"
+      "scripts/s2aplus-transaction-ledger.mjs",
+      "scripts/decision-relevance-gate.mjs",
+      "scripts/decision-relevance-perturbations.mjs"
     ],
     "no_direct_import_of_research_scripts_into_core": true,
     "no_second_planner_or_state_writer": true
@@ -44,7 +71,19 @@
     "material_action_permission": "NEVER_FROM_FOCUS_TICKET",
     "untrusted_request_can_supply_trust_root": false,
     "llm_may_grant_permission": false,
-    "scope_fields": ["issuer", "subject", "principal", "session", "audience", "claim", "request_digest", "state_digest", "state_sequence", "nonce", "expiry"],
+    "scope_fields": [
+      "issuer",
+      "subject",
+      "principal",
+      "session",
+      "audience",
+      "claim",
+      "request_digest",
+      "state_digest",
+      "state_sequence",
+      "nonce",
+      "expiry"
+    ],
     "revocation_unavailable": "DENY_FOCUSED_PATH",
     "nonce_reservation": "ATOMIC_DURABLE_BUT_NOT_EXACTLY_ONCE_EFFECT",
     "observe_only_no_new_state_fields": true,
@@ -57,7 +96,7 @@
       "FULL_IMPORT_AND_CONSUMER_GRAPH_WITH_UNKNOWN_BOUNDS",
       "SCOPED_IDENTITY_SEPARATE_FROM_DECISION_UTILITY",
       "NO_DIRECT_HISTORICAL_LAB_TO_CORE_PROMOTION",
-      "PR63_MERGE_AND_NEW_MAIN_REPIN_BEFORE_INTEGRATION",
+      "PR63_MERGED_EXACT_SOURCE_REPIN_AND_NATIVE_PARITY_REQUIRED",
       "STAGE_NEUTRAL_NAMES_AND_HISTORICAL_ABI_COMPATIBILITY"
     ],
     "TARGET_RUNTIME": [
@@ -83,7 +122,85 @@
     "production_decision_changed": false,
     "default_enabled": false,
     "synthetic_variants_are_independent_human_cases": false,
-    "readiness": "BLOCKED_EXTERNAL"
+    "readiness": "BLOCKED_EXTERNAL",
+    "engineering_handoff": "SOURCE_CONTRACT_READY_PENDING_FINAL_PR_SHA_NATIVE_CI",
+    "production_release_readiness": "BLOCKED_EXTERNAL"
   },
-  "rollback": "Revert additive contracts/tests; any future runtime change separately requires an observed baseline-only rollback on exact deployed SHA."
+  "rollback": "Revert additive contracts/tests; any future runtime change separately requires an observed baseline-only rollback on exact deployed SHA.",
+  "next_pull_request_contract": {
+    "status": "IMPLEMENTATION_SPECIFICATION_NOT_RELEASE_AUTHORITY",
+    "source_baseline": "8c4d86ec26e5938da3a91b02b77b6847d0869d49",
+    "stage_neutral_owners": [
+      "focus-trust-policy",
+      "controlled-decision-admission",
+      "recurrent-coordination-evaluation"
+    ],
+    "required_artifacts": [
+      {
+        "name": "trusted-focus-verification",
+        "kind": "SOURCE_MODULE",
+        "location": "src/focus-trust-policy.mjs",
+        "effects": "FAIL_CLOSED_READ_ONLY"
+      },
+      {
+        "name": "decision-control-admission",
+        "kind": "SOURCE_MODULE",
+        "location": "src/decision-control-admission.mjs",
+        "effects": "DISABLED_BY_DEFAULT"
+      },
+      {
+        "name": "recurrent-coordination-evaluation",
+        "kind": "RESEARCH_RUNNER",
+        "location": "scripts/recurrent-coordination-evaluation.mjs",
+        "effects": "OFFLINE_ONLY"
+      }
+    ],
+    "input_boundary": [
+      "trusted_principal_from_authenticated_host",
+      "pinned_issuer_and_audience",
+      "explicit_scoped_consent",
+      "current_claim_and_request_state",
+      "state_sequence_and_digest",
+      "atomic_durable_nonce_reservation",
+      "revocation_status",
+      "baseline_control",
+      "candidate_control"
+    ],
+    "output_boundary": [
+      "baseline_mode",
+      "candidate_mode_or_null",
+      "selected_mode",
+      "status_code",
+      "source_digest",
+      "authorization_evidence_class",
+      "audit_without_private_text"
+    ],
+    "default_selection": "BASELINE_ONLY",
+    "allowed_pre_acceptance": [
+      "BASELINE_ONLY",
+      "SHADOW_OBSERVE_ONLY"
+    ],
+    "shadow_requirements": [
+      "IDENTICAL_REAL_TURN_STATE_OUTPUT_WHEN_OFF_OR_SHADOW",
+      "NO_NEW_STATEVAULT_WRITER",
+      "NO_PROVIDER_PROMPT_POLICY_DRIFT",
+      "NO_MCP_CHAT_CONSUMER_DRIFT"
+    ],
+    "canary_requirements": [
+      "INDEPENDENT_UTILITY_AND_NONINFERIORITY",
+      "TRUSTED_ISSUER_AND_USER_CONSENT",
+      "SAME_STATE_FULL_TURN_CAUSAL_ORACLE",
+      "OWNER_REVIEW_AND_AUTHORIZED_RELEASE",
+      "REVERSIBLE_DEPLOYMENT_AND_KILL_SWITCH"
+    ],
+    "effect_boundary": "NO_FOCUS_TICKET_CAN_AUTHORIZE_MATERIAL_ACTION",
+    "source_of_trust": "HOST_CONFIGURATION_AND_VERIFIED_ISSUER_NEVER_REQUEST_OR_LLM",
+    "denial_behavior": "FAIL_CLOSED_TO_EXISTING_BASELINE_WITHOUT_FOCUS_PRIVILEGE",
+    "reliability": [
+      "CONCURRENT_NONCE_CONSUMPTION_IS_AT_MOST_ONCE_ATTEMPT",
+      "REVOKE_AND_RESTART_FAIL_CLOSED",
+      "MISSING_TRUST_EVIDENCE_DENIES_FOCUSED_PATH"
+    ],
+    "external_witness_status": "BLOCKED_EXTERNAL"
+  }
 }
