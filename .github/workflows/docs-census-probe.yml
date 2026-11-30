@@ -1,0 +1,39 @@
+name: Temporary PR58 documentation proof and census
+on:
+  push:
+    branches:
+      - docs/cognitive-value-industrial-assurance
+permissions:
+  contents: read
+jobs:
+  docs-target-native:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci --ignore-scripts
+      - name: Readme, cognitive and historical immutable-blob contracts
+        run: node --test test/cognitive-documentation-contract.test.mjs test/readme-reticular.test.mjs test/documentation-reader-dod.test.mjs test/documentation-reticulum.test.mjs test/repository-simplification-contract.test.mjs
+  calculate:
+    runs-on: ubuntu-latest
+    outputs:
+      receipt: ${{ steps.calc.outputs.receipt }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - id: calc
+        shell: bash
+        run: |
+          git rm -f .github/workflows/docs-census-probe.yml
+          node scripts/architecture-census.mjs --write
+          echo "receipt=$(node -e "const c=require('./contracts/architecture-census-receipt.json'); console.log([c.files,c.phase_names,c.edges,c.named_symbols,c.dynamic_unknowns,c.census_sha256,c.strategy_sha256].join(':'))")" >> "$GITHUB_OUTPUT"
+  receipt-readout:
+    needs: calculate
+    name: "EXPECTED-RECEIPT:${{ needs.calculate.outputs.receipt }}"
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "Readback only, no persistent workflow."
