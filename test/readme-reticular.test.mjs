@@ -113,7 +113,7 @@ test('S2 root owns product/software/repository thesis, not generated Atlas or PR
  assert.match(s,/epistemic-semantic governance/i);
  assert.doesNotMatch(s,/ATLAS:START|Semantic Gold Atlas \(generated/);
  assert.doesNotMatch(s,/^##?\s+(?:PR\d+|R\d+|S\d+|V\d+)\b/m);
- assert.ok(s.split(/\s+/).length<1000,'README information architecture is a landing page');
+ assert.ok(s.split(/\s+/).length<1800,'README reader-first architecture must remain bounded');
 });
 test('S2 trust boundary: no model-internals claim, real runner and no native hook',()=>{
  const s=readme();

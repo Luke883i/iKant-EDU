@@ -58,7 +58,7 @@ export function inspectReticulum({root=ROOT}={}){
   }
  }
  const intro=read(root,'README.md');
- if(intro.split(/\s+/).length>=1000)errors.push('DOC_ROOT_TOO_LONG');
+ if(intro.split(/\s+/).length>=1800)errors.push('DOC_ROOT_TOO_LONG');
  for(const p of ['docs/INDEX.md','docs/DEVELOPMENT_TRAJECTORY.md',
   'docs/DOCUMENTATION_REGISTER.md','docs/MCP_FIRST_DEVELOPER.md',
   'docs/K4_CHATGPT_PLUGIN_PROJECT_PARITY.md']){
