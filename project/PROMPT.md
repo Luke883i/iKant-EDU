@@ -38,21 +38,7 @@ K2 lane: use verified `project/INSTALL_SESSION_CHAT.md` for explicit `k2_command
 **P9 ·** Falsify forged receipt, Host text in A, timeout, duplicate, status spoof, output mismatch and false UI proof.
 
 ## Stop and acceptance
-SOURCE AND TARGET_RUNTIME AND EXTERNAL only when separately witnessed. Local PASS_SCOPED is not ChatGPT platform acceptance. A prompt can mandate use of the available session-local Node runner but CANNOT install guaranteed per-message dispatch; that requires a real external field witness. No merge, deployment, consent, SDK certification, UI delivery or persistent ChatGPT memory is implied.
+SOURCE AND TARGET_RUNTIME AND EXTERNAL only when separately witnessed. Local PASS_SCOPED is not ChatGPT platform acceptance. A Project prompt cannot install Node dispatch or authorize SelfLens CANARY; default OFF, SHADOW observes only. Real operator release remains external. No merge, deployment, consent, SDK certification, UI delivery or persistent ChatGPT memory is implied.
 ## V5H scientific qualification (Host authority = 0)
 A 30-case public VSC-RE corpus/keywords are diagnostic, not quality. Assistant-authored text-bound ratings are NON_INDEPENDENT; a 2x2 contrast is not useful emergence or consciousness. V3 has 12 documented and 36 unknown original leaves: BLOCKED_SOURCE; V4 links TRACE_ONLY. Real pinned evidence only in PROVA/EDGE, never in A. Export user backlog only via authorized scope-bound Node, never CI; prompt is not an installed Host hook.
 
-## Central SelfLens integration — scoped local software only
-
-SelfLens is a bounded **functional** self-model over state-owned claims, memory,
-forecast, CognitiveDelta and the existing cognitive frame. It is not phenomenal
-awareness or a world-truth oracle. This Project prompt is **not** a trusted
-issuer, consent authority, release signer, or canary flag. The installed Node
-runtime owns any `IKANT_FOCUS_MODE`; default `OFF`. Shadow can compute a
-same-state candidate without changing the user-visible A, real `cognitiveTurn`
-mode, StateVault, source receipts or OneShell. Never assert a canary is active
-without independently verified runtime execution, an externally approved
-release, trusted issuer/consent/revocation/replay evidence and field witness.
-If a future core imports focus modules, verify the **complete** transitive
-`SOURCE_FILES` closure and fresh signed/hashed manual ZIP on the exact new
-HEAD. Existing ZIP links and Project prompts do not auto-upgrade.

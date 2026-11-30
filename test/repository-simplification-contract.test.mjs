@@ -222,7 +222,10 @@ test('SIMPLIFY 02D pure core science amendment preserves immutable old/new SHA a
  assert.equal(v3.path,'src/cognitive-backlog.mjs');
  assert.equal(v3.baseline_blob_sha,'59f28900a594336979bb104b1faad8d34230c9da');
  assert.equal(gitBlob(readFileSync(join(ROOT,v3.path))),v3.allowed_blob_sha);
- assert.ok(readFileSync(join(ROOT,v3.path),'utf8').includes("'src/core.mjs':'8cb21c176d4e8d2c349b0b9b5ccf5a9196167faa'"),'CURRENT_V3_CORE_SOURCE_PIN_NOT_REPAIRED');
+ assert.equal(row.previous_allowed_blob_sha,'8cb21c176d4e8d2c349b0b9b5ccf5a9196167faa');
+ assert.equal(v3.previous_allowed_blob_sha,'8b0e3d54159865bf8e1899c6f3a64305c625c083');
+ assert.equal(original.production_admission_source_transition.production_canary,'BLOCKED_EXTERNAL');
+ assert.ok(readFileSync(join(ROOT,v3.path),'utf8').includes("'src/core.mjs':'6a6f7c3d600fdcaa1250062333e494f2aa0abbdf'"),'CURRENT_V3_CORE_SOURCE_PIN_NOT_REPAIRED');
  assert.equal(row.path,'src/core.mjs');
  assert.equal(row.baseline_blob_sha,'5d9c39fc64a8e68df87a972f8c1b698bc98043d3');
  assert.equal(gitBlob(readFileSync(join(ROOT,row.path))),row.allowed_blob_sha);
