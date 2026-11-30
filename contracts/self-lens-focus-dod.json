@@ -42,6 +42,11 @@
       "id": "S4",
       "owner": "docs/SELF_LENS_FOCUS_EXPERIMENT.md",
       "oracle": "Clear scientific hypothesis and limitations; no subjectivity/emergence claim, same LLM and competent RAG comparator future-only."
+    },
+    {
+      "id": "S5",
+      "owner": "src/cognitive-backlog.mjs#CODE_PINS",
+      "oracle": "Update only the current core Git blob coordinate in the existing V3 read-only backlog source lock; all other pinned files stay byte-identical and simulated historical evidence stays historical."
     }
   ],
   "target_runtime": [
@@ -64,6 +69,11 @@
       "id": "T4",
       "oracle": "Existing target-native npm test, provenance checks, source census and CI green on exact final branch SHA.",
       "runner": "npm test"
+    },
+    {
+      "id": "T5",
+      "oracle": "V3 six-role backlog source integrity continues to run against exact new core source; forged and older coordinates fail closed.",
+      "runner": "node --test test/cognitive-backlog-v3.test.mjs"
     }
   ],
   "external": [

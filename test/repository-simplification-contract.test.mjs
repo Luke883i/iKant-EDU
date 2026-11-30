@@ -121,7 +121,7 @@ function validate(c){
     lens?.status!=='LAB_READ_ONLY_NO_DECISION_PROMOTION'||
     lens?.base!=='981ce1197fdf14c1536d7c942ebb55f06b61f8aa'||
     lens?.independent_benefit!=='BLOCKED_EXTERNAL'||
-    !Array.isArray(lens.files)||lens.files.length!==1)
+    !Array.isArray(lens.files)||lens.files.length!==2)
     errors.push('SELFLENS_AMENDMENT_SCHEMA');
  const row=lens?.files?.[0];
  if(row?.path!=='src/core.mjs'||!row.reason)
@@ -134,6 +134,16 @@ function validate(c){
  if(!existsSync(join(ROOT,'src/core.mjs'))||
     gitBlob(readFileSync(join(ROOT,'src/core.mjs')))!==row?.allowed_blob_sha)
     errors.push('SELFLENS_CORE_BLOB_DRIFT');
+ const backlog=lens?.files?.find(x=>x.path==='src/cognitive-backlog.mjs');
+ if(!backlog||backlog===row||!backlog.reason)errors.push('SELFLENS_V3_CONSUMER_MISSING');
+ if(backlog?.baseline_blob_sha!==orig.get('src/cognitive-backlog.mjs'))
+    errors.push('SELFLENS_V3_BASELINE_DRIFT');
+ if(!/^[a-f0-9]{40}$/.test(backlog?.allowed_blob_sha??'')||
+    backlog?.allowed_blob_sha===backlog?.baseline_blob_sha)
+    errors.push('SELFLENS_V3_BAD_ALLOWED_BLOB');
+ if(!existsSync(join(ROOT,'src/cognitive-backlog.mjs'))||
+    gitBlob(readFileSync(join(ROOT,'src/cognitive-backlog.mjs')))!==backlog?.allowed_blob_sha)
+    errors.push('SELFLENS_V3_CONSUMER_BLOB_DRIFT');
 
 
  return [...new Set(errors)];
@@ -208,12 +218,20 @@ test('SIMPLIFY 02C operator-reported staging owner files have exact immutable ev
 test('SIMPLIFY 02D pure core science amendment preserves immutable old/new SHA and falsifies fake authority',()=>{
  const original=load();
  const row=original.scientific_self_lens_amendments.files[0];
+ const v3=original.scientific_self_lens_amendments.files[1];
+ assert.equal(v3.path,'src/cognitive-backlog.mjs');
+ assert.equal(v3.baseline_blob_sha,'59f28900a594336979bb104b1faad8d34230c9da');
+ assert.equal(gitBlob(readFileSync(join(ROOT,v3.path))),v3.allowed_blob_sha);
+ assert.ok(readFileSync(join(ROOT,v3.path),'utf8').includes("'src/core.mjs':'8cb21c176d4e8d2c349b0b9b5ccf5a9196167faa'"),'CURRENT_V3_CORE_SOURCE_PIN_NOT_REPAIRED');
  assert.equal(row.path,'src/core.mjs');
  assert.equal(row.baseline_blob_sha,'5d9c39fc64a8e68df87a972f8c1b698bc98043d3');
  assert.equal(gitBlob(readFileSync(join(ROOT,row.path))),row.allowed_blob_sha);
  const forged=structuredClone(original);
  forged.scientific_self_lens_amendments.files[0].allowed_blob_sha='0'.repeat(40);
  assert.ok(validate(forged).includes('SELFLENS_CORE_BLOB_DRIFT'),'FORGED_CORE_OID_SURVIVED');
+ const wrongConsumer=structuredClone(original);
+ wrongConsumer.scientific_self_lens_amendments.files[1].allowed_blob_sha='0'.repeat(40);
+ assert.ok(validate(wrongConsumer).includes('SELFLENS_V3_CONSUMER_BLOB_DRIFT'),'FORGED_V3_CONSUMER_SURVIVED');
  const authority=structuredClone(original);
  authority.scientific_self_lens_amendments.status='ACCEPTED_DECISION_GATE';
  assert.ok(validate(authority).includes('SELFLENS_AMENDMENT_SCHEMA'),'PROMOTED_CORE_AUTHORITY_SURVIVED');
@@ -270,12 +288,13 @@ test('SIMPLIFY 05 business and legacy CLI output/exit are identical for all four
  }
 });
 test('SIMPLIFY 06 workflow signer and cognitive product boundaries remain byte-identical except exact audited research core',()=>{
- const scientific=load().scientific_self_lens_amendments.files[0];
+ const scientific=new Map(load().scientific_self_lens_amendments.files.map(x=>[x.path,x]));
  for(const [path,sha] of load().objects){
   if(path.startsWith('src/')||path==='ontology.json'||path.startsWith('.github/workflows/')&&path!=='.github/workflows/ci.yml'){
-   if(path==='src/core.mjs'){
-     assert.equal(sha,scientific.baseline_blob_sha,'RESEARCH_CORE_ORIGINAL_SHA_DRIFT');
-     assert.equal(gitBlob(readFileSync(join(ROOT,path))),scientific.allowed_blob_sha,'RESEARCH_CORE_UNAUTHORIZED_BYTES');
+   if(scientific.has(path)){
+     const x=scientific.get(path);
+     assert.equal(sha,x.baseline_blob_sha,'RESEARCH_SOURCE_ORIGINAL_SHA_DRIFT:'+path);
+     assert.equal(gitBlob(readFileSync(join(ROOT,path))),x.allowed_blob_sha,'RESEARCH_SOURCE_UNAUTHORIZED_BYTES:'+path);
    }else{
      assert.equal(gitBlob(readFileSync(join(ROOT,path))),sha,'CRITICAL_SOURCE_MODIFIED:'+path);
    }

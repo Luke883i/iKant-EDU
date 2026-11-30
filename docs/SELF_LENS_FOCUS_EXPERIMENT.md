@@ -25,6 +25,7 @@ flowchart LR
 - **Hypothesis-only:** `src/core.mjs#evaluateFocusGateHypothesis` evaluates an ordinary `localMode` gate and a hypothetical scoped `localMode` gate using the **same input state**. The report explicitly sets `real_turn_mode_changed:false` and `permission_granted:false`.
 - **Not trusted:** a `caseId`, exact text repetition, SHA-256, local binding or document content cannot authenticate an authorized human. A one-claim exact match is only a conservative *study eligibility rule*, not proof of semantic equivalence or source truth. Ambiguous/missing matches, forged or stale binding, global source freshness and material actions fail closed in the experiment.
 - **Never bypass:** `cognitiveTurn`, `evaluateCausalLesion`, `StateVault`, the 17 Gold, existing K2 claim revision, receipts, source revocation and host permissions are **not changed**. No schema migration or new writer.
+- **Dependent V3 source pin:** `src/cognitive-backlog.mjs#CODE_PINS` must recognize the exact new Git blob of `src/core.mjs`, or its preexisting six-role backlog projection intentionally refuses operation. Only that coordinate is updated; the other four source pins remain intact. Historical V3 source snapshots are not reinterpreted as current runtime evidence.
 - **Epistemic caveat:** the local `state` already contains caller-attributed evidence. Neither the core nor a synthetic benchmark establishes the real-world truth of that evidence. No native ChatGPT action or persisting process continuity follows.
 
 ## Hybrid methodological basis — theory is not evidence
