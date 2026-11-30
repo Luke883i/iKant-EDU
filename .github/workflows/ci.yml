@@ -49,6 +49,24 @@ jobs:
       # This is voting and refuses survivors; do not hide it in node:test workers.
       - name: SelfLens physical source mutation suite
         run: python3 scripts/self-lens-focus-falsify.py
+      # Slice 2A research: isolated, voting finite structural evaluation.
+      # Never substitute these synthetic checks for independent human judgment.
+      - name: Focus shadow 100000 multi-abstraction scenarios (voting)
+        shell: bash
+        run: |
+          set -o pipefail
+          node scripts/focus-shadow-100k.mjs > "$RUNNER_TEMP/focus-shadow-100k-report.json"
+          node -e "const r=require(process.argv[1]);const c=Object.values(r.cohorts);if(r.n!==100000||r.synthetic_oracle_matches!==100000||c.length!==25||c.some(x=>x.n!==4000)||r.failures.length||Object.values(r.protected_invariants).some(x=>x!==0))process.exit(1);" "$RUNNER_TEMP/focus-shadow-100k-report.json"
+      # Actual source modifications are a different experiment from 100k masks.
+      - name: Focus shadow 20 physical source mutations (voting)
+        run: python3 scripts/focus-shadow-falsify.py
+      - name: Upload bounded focus-shadow benchmark evidence
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: focus-shadow-100k-structural-report
+          path: ${{ runner.temp }}/focus-shadow-100k-report.json
+          retention-days: 7
       - name: Native-suite failure diagnostics (non-voting)
         id: native_diag
         if: failure()
