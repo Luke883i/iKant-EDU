@@ -7,6 +7,9 @@ This index uses the four [Diátaxis](https://diataxis.fr/start-here/) needs—**
 | Reader's question | Minimum authoritative destination |
 | --- | --- |
 | What is the product, what is it **not**? | [Root README](../README.md) |
+| Why can a correction change a later choice without retraining? | [Five-step cognitive cycle](../README.md#how-ikant-changes-a-later-choice), [source and falsifiers](COGNITIVE_RESPONSIBILITIES.md) |
+| What is actually guaranteed and independently unproven? | [README assurance table](../README.md#what-is-guaranteed--and-what-is-not), [V6 study](V6_SAME_LLM_COORDINATION.md) |
+| Could a bank auditor or another regulated practitioner use it? | [Proposed sector scenarios](INDUSTRIAL_ASSURANCE.md) — **not a certification or deployment** |
 | How did it evolve and why these boundaries? | [PR1–46 trajectory](DEVELOPMENT_TRAJECTORY.md) — history, not a second roadmap |
 | How do I run or change code? | [First developer](MCP_FIRST_DEVELOPER.md) |
 | How do I use the ChatGPT Project route? | [Project bootstrap and manual handoff](../project/INSTALL_SESSION_CHAT.md) |

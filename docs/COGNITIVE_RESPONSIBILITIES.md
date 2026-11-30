@@ -56,6 +56,20 @@ The contrast is **architectural, not an empirical accuracy result**. A competent
 
 A person asks whether **control A was verified**. The system can register an attributed source and a precommitted forecast. A later *caller-attributed*, possibly false outcome can be reconciled with the preserved forecast. A permitted `CognitiveDelta` can alter the local response policy for that claim; a subsequent request may lead to **VERIFY** or **ABSTAIN** instead of an unqualified answer. `evaluateCognitiveDeltaAblation` compares the choice with and without that delta on a matched state. The decision consumer uses bounded matching rules; paraphrases and unrelated claims do not automatically generalize. The source is not authenticated as real-world truth.
 
+### Reading the five-step cycle: observation is not omniscience
+
+The [root's five-step map](../README.md#how-ikant-changes-a-later-choice) is a simplified route through existing software, not five autonomous brains or a promise to alter the LLM's parameters.
+
+| Step and actor | What the software can record | Required counterexample |
+| --- | --- | --- |
+| **Source attribution — Host and core** | A claim associated with caller-provided source identity, family and potential contradiction. | Same-source duplicates must not count as two independent confirmations; forged source identity is not magically authenticated. |
+| **Forecast — core** | A commitment before the later outcome is supplied. | An outcome cannot secretly rewrite the original precommitment. |
+| **Reconciliation — caller and core** | A subsequent reported outcome and discrepancy, retaining its attribution. | A caller's unverified report must never be upgraded to verified world truth. |
+| **Revision — core and StateVault** | A permitted claim-bound CognitiveDelta, without rewriting the past. | Missing authorization, revoked evidence or invalid scope must block the change. |
+| **Decision consumer — core** | A subsequent local choice influenced by the revision, checked against a same-state ablation. | A change elsewhere in the state must not be credited to CognitiveDelta; lexical matching does not imply semantic generalization. |
+
+**For a nontechnical reader:** a good audit trail tells *what was said and what changed*; a cognitive control must additionally affect a later *choice*. An independent evaluation must still determine whether the choice is better, safer and worth its cost. A source receipt is about local bytes and rules, **not an external certificate of fact**. [Sector examples](INDUSTRIAL_ASSURANCE.md) and [the proposed comparative study](V6_SAME_LLM_COORDINATION.md) keep these boundaries separate.
+
 ### Engineering component and trust view
 
 **Figure 2 — functional data flow.** Text alternative and reading order: an authorized Host supplies a request and untrusted data; the existing Node core evaluates intent, evidence, contradictions, allowed memory and constraints; the optional language provider offers candidate language; the existing core makes the scoped admission decision; `StateVault` handles authorized writes and the turn emits a receipt. Diagram arrows do not authorize deployment, data export or an additional writer.

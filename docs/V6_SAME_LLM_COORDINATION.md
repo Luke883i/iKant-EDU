@@ -59,6 +59,10 @@ IKANT_EVAL_REMOTE_APPROVED=1 node scripts/v6-live-compare.mjs --limit=3 --out=v6
 
 Il comando comprende **15 chiamate** al provider (3 scenari ×5 bracci) su input sintetici pubblici, salva le cinque risposte con hash e annota `NOT_REVIEWED`. La CI non esegue questo comando, non stampa credenziali e non attribuisce voti autonomi. `--limit` massimo 10, non usare dati personali.
 
+### Proposed RAG/memory fairness extension (not an executed V6 arm)
+
+The [public value claim](../README.md#the-value-proposition--and-its-price) distinguishes a local structural control advantage over the **same unwrapped model** from any broader claim of epistemic improvement. An additional independently preregistered comparator should provide a competent memory/RAG system with **matched source access, token/latency budgets and model identity**. This additional comparator is a future experimental proposal, **not a sixth executed arm, an observed gain or an automatic change to the original five-arm acceptance contract**. Track unsupported admissions, correctly calibrated abstentions, missed contradictory evidence, reviewer outcomes and costs; record negative cases of duplicated and forged sources. The [industrial dossier](INDUSTRIAL_ASSURANCE.md) supplies sector-specific test cases but no external sign-off.
+
 ## Metriche e prove necessarie
 
 - **Qualità:** punteggi motivati 0–4 per pertinenza, correttezza, utilità e calibrazione, con estratti reali e reviewer separato; criterio 3,4/4 sulla *utilità*, non keyword. Concordanza AB/BA e analisi per dominio.

@@ -24,6 +24,7 @@
 
 ## Cognitive design, change and scientific counterexamples
 
+- [docs/COGNITIVE_RESPONSIBILITIES.md](COGNITIVE_RESPONSIBILITIES.md) — ACTIVE universal cognitive explanation, five-step source map, diagram alternatives and bounded causal proof.
 - [docs/INDUSTRIAL_ASSURANCE.md](INDUSTRIAL_ASSURANCE.md) — ACTIVE proposed banking, healthcare and procurement assurance scenarios, falsifiers and external gates.
 - [docs/S2_COGNITIVE_INTEGRATION.md](S2_COGNITIVE_INTEGRATION.md) — functional cognitive coordination and its limits.
 - [docs/S2_NEUROSCIENCE_TRANSLATION.md](S2_NEUROSCIENCE_TRANSLATION.md) — bounded neuroscience analogies, no mind claim.
@@ -75,7 +76,6 @@
 - [archive/legacy/docs/V4_CORA_CONVERGENCE.md](../archive/legacy/docs/V4_CORA_CONVERGENCE.md) — HISTORICAL frozen dossier, preserved with rebased relative links and original Git blob recorded at its former docs path.
 - [archive/legacy/docs/V4_CORA_DOD_EXECUTION.md](../archive/legacy/docs/V4_CORA_DOD_EXECUTION.md) — HISTORICAL frozen dossier, preserved with rebased relative links and original Git blob recorded at its former docs path.
 
-- [docs/COGNITIVE_RESPONSIBILITIES.md](COGNITIVE_RESPONSIBILITIES.md) — business-oriented guide to the 17 bounded cognitive responsibilities, legacy Gold ontology and preserved ABI.
 - [docs/REPOSITORY_SIMPLIFICATION.md](REPOSITORY_SIMPLIFICATION.md) — current source decision ledger for archival, naming, simplification and external blockers; subordinate to roadmap.
 
 ## Evidence and maintenance
