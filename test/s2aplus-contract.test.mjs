@@ -12,8 +12,11 @@ test('S2APLUS-CONTRACT DoD cannot self-assert external scientific acceptance',()
  assert.ok(contract.dod.EXTERNAL.every(x=>x.status==='BLOCKED_EXTERNAL'));
  assert.equal(contract.metrics.executed_semantic_variants.target,1000000);
  assert.equal(contract.metrics.curated_post_pr61_cases.target,240);
- assert.equal(contract.metrics.physical_source_mutants_killed.target,22);
+ assert.equal(contract.metrics.physical_source_mutants_killed.target,27);
  assert.equal(contract.metrics.new_live_decision_changes.target,0);
+ assert.equal(contract.metrics.mode_audit_disjoint_partition_count_target,1000000);
+ assert.equal(contract.metrics.cognitive_utility_winner,'NOT_ATTESTED');
+ assert.ok(contract.dod.EXTERNAL.some(x=>x.id==='E6'&&x.status==='BLOCKED_EXTERNAL'));
 });
 test('S2APLUS-CONTRACT pipeline remains outside cognitiveTurn and StateVault',()=>{
  for(const source of ['scripts/s2aplus-compare.mjs','scripts/s2aplus-transaction-ledger.mjs',
@@ -24,11 +27,11 @@ test('S2APLUS-CONTRACT pipeline remains outside cognitiveTurn and StateVault',()
  }
  assert.match(read('docs/S2APLUS_COMPETITIVE_EVALUATION.md'),/BLOCKED_EXTERNAL/);
 });
-test('S2APLUS-CONTRACT voting isolated million and 22 physical mutations in CI',()=>{
+test('S2APLUS-CONTRACT voting isolated million and 27 physical mutations in CI',()=>{
  const s=read('.github/workflows/ci.yml');
  assert.match(s,/- name: S2A\+ competitive one-million semantic trial matrix \(voting\)/);
  assert.match(s,/node scripts\/s2aplus-million\.mjs --count=1000000/);
- assert.match(s,/- name: S2A\+ 22 physical source mutants \(voting\)/);
+ assert.match(s,/- name: S2A\+ 27 physical source mutants \(voting\)/);
  assert.match(s,/python3 scripts\/s2aplus-falsify\.py/);
 });
 test('S2APLUS-CONTRACT generated blind LLM fixture has no judgment column',()=>{

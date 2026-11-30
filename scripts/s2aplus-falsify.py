@@ -6,7 +6,7 @@ Neither original bytes nor the real repository are changed.
 from pathlib import Path
 import hashlib,json,subprocess,tempfile,shutil,os
 ROOT=Path(__file__).resolve().parents[1]
-FILES=('scripts/s2aplus-compare.mjs','scripts/s2aplus-transaction-ledger.mjs')
+FILES=('scripts/s2aplus-compare.mjs','scripts/s2aplus-transaction-ledger.mjs','scripts/s2aplus-million.mjs')
 original={p:(ROOT/p).read_text() for p in FILES}
 sha={p:hashlib.sha256(original[p].encode()).hexdigest() for p in FILES}
 cases=[
@@ -31,7 +31,12 @@ cases=[
  ('ticket_specific_nonce_namespace',FILES[1],"const id=sha(canonical({issuer:p.issuer,nonce:p.nonce}));","const id=sha(canonical({issuer:p.issuer,nonce:p.nonce,signature:ticket.signature}));",'REPLAY-D2'),
  ('unsynced_directory',FILES[1],"  directorySync(dir);","  // directory sync omitted (bad)\n",'REPLAY-D9'),
  ('unsynced_file',FILES[1],"writeSync(fd,observation);fsyncSync(fd);","writeSync(fd,observation);",'REPLAY-D9'),
- ('false_production_enabling',FILES[1],"consumed:true,production_enabled:false","consumed:true,production_enabled:true",'REPLAY-D8')
+ ('false_production_enabling',FILES[1],"consumed:true,production_enabled:false","consumed:true,production_enabled:true",'REPLAY-D8'),
+ ('invent_human_adjudication',FILES[2],"actual_false_refusal_without_independent_adjudication:'NOT_ATTESTED'","actual_false_refusal_without_independent_adjudication:'PASS_GLOBAL'",'S2APLUS-MODE-2'),
+ ('hide_verify_on_answer',FILES[2],'expected_answer_returned_verify:answer.VERIFY??0','expected_answer_returned_verify:0','S2APLUS-MODE-2'),
+ ('hide_nonbinary_on_verify',FILES[2],'expected_verify_returned_nonbinary:otherVerify','expected_verify_returned_nonbinary:0','S2APLUS-MODE-2'),
+ ('invent_C_superiority',FILES[2],"winner_on_cognitive_utility:'NOT_ESTABLISHED'","winner_on_cognitive_utility:'C_VERIFIED_SUPERIOR'",'S2APLUS-MODE-3'),
+ ('mask_family_counts',FILES[2],'by_family_and_mode:sortedFamilies','by_family_and_mode:{}','S2APLUS-MODE-5')
 ]
 
 def run(code,path):
@@ -39,12 +44,12 @@ def run(code,path):
   d=Path(name)
   shutil.copytree(ROOT/'src',d/'src')
   (d/'scripts').mkdir();(d/'test').mkdir();(d/'checks').mkdir()
-  for p in ['scripts/focus-shadow-ticket.mjs',*FILES,'scripts/s2aplus-million.mjs',
+  for p in ['scripts/focus-shadow-ticket.mjs',*FILES,
             'test/s2aplus-compare.test.mjs','test/s2aplus-transaction-ledger.test.mjs',
-            'scripts/s2aplus-make-heldout.py','package.json','ontology.json']:
+            'test/s2aplus-mode-audit.test.mjs','scripts/s2aplus-make-heldout.py','package.json','ontology.json']:
    target=d/p;target.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(ROOT/p,target)
   (d/path).write_text(code)
-  return subprocess.run(['node','--test','test/s2aplus-compare.test.mjs','test/s2aplus-transaction-ledger.test.mjs'],
+  return subprocess.run(['node','--test','test/s2aplus-compare.test.mjs','test/s2aplus-transaction-ledger.test.mjs','test/s2aplus-mode-audit.test.mjs'],
         cwd=d,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True,timeout=30,
         env={**os.environ,'IKANT_SKIP_CROSSPROC_MUTATION':'1'})
 
