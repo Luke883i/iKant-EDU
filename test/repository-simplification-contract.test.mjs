@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {readFileSync,existsSync} from 'node:fs';
+import {readFileSync,writeFileSync,mkdtempSync,rmSync,existsSync} from 'node:fs';
+import {tmpdir} from 'node:os';
 import {resolve,dirname,join} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {createHash} from 'node:crypto';
@@ -24,6 +25,13 @@ const native={
  'test/k2-cognitive-delta-contract.test.mjs':'test/evidence-based-belief-revision-contract.test.mjs',
  'test/k2-cognitive-consumer-contract.test.mjs':'test/revision-impact-on-decisions-contract.test.mjs'
 };
+const pr58AmendmentPaths=[
+ 'contracts/documentation-reader-dod.json',
+ 'docs/V6_SAME_LLM_COORDINATION.md',
+ 'test/documentation-reader-dod.test.mjs',
+ 'test/documentation-reticulum.test.mjs',
+ 'test/readme-reticular.test.mjs'
+];
 const allowedChanged=new Set([
  'README.md','docs/INDEX.md','docs/DOCUMENTATION_REGISTER.md',
  'contracts/architecture-census-receipt.json',
@@ -52,6 +60,30 @@ function validate(c){
   if(!Object.hasOwn(c?.decision_codes??{},decision))errors.push('UNKNOWN_DECISION_CODE');
  }
  if(!c.objects?.some(row=>row[0]==='src/core.mjs')||!c.objects?.some(row=>row[0]==='ontology.json'))errors.push('PRODUCT_OWNERS_ABSENT');
+ // The follow-up PR may change historical baseline objects only when the exact
+ // BEFORE and AFTER Git blob IDs are independently named. A new arbitrary
+ // allowlist would silently weaken the 315-object source-provenance guarantee.
+ const amendment=c?.pr58_verified_document_amendments;
+ if(amendment?.schema!=='ikant-scoped-original-blob-amendments/1'||
+    amendment?.status!=='SOURCE_SCOPED_PENDING_FINAL_PR_SHA_NATIVE_PROOF'||
+    !Array.isArray(amendment?.files)||amendment.files.length!==pr58AmendmentPaths.length)
+   errors.push('PR58_AMENDMENT_SCHEMA');
+ const declared=new Map(),orig=new Map((c.objects??[]).map(r=>[r[0],r[1]]));
+ for(const item of amendment?.files??[]){
+  if(!item||declared.has(item.path)||!pr58AmendmentPaths.includes(item.path))
+   errors.push('PR58_UNAUTHORIZED_EXCEPTION');
+  declared.set(item.path,item);
+  if(orig.get(item.path)!==item.baseline_blob_sha)
+   errors.push('PR58_HISTORICAL_BASELINE_DRIFT:'+item.path);
+  if(!/^[a-f0-9]{40}$/.test(item.allowed_blob_sha??'')||
+     item.allowed_blob_sha===item.baseline_blob_sha||!item.reason)
+   errors.push('PR58_UNJUSTIFIED_AMENDMENT:'+item.path);
+  if(!existsSync(join(ROOT,item.path))||
+     gitBlob(readFileSync(join(ROOT,item.path)))!==item.allowed_blob_sha)
+   errors.push('PR58_CURRENT_BLOB_DRIFT:'+item.path);
+ }
+ for(const path of pr58AmendmentPaths)if(!declared.has(path))
+  errors.push('PR58_MISSING_EXPLICIT_EXCEPTION:'+path);
  return [...new Set(errors)];
 }
 const rows=()=>new Map(load().objects.map(r=>[r[0],r]));
@@ -63,8 +95,16 @@ test('SIMPLIFY 01 every 315 baseline file has a unique disposition, never global
 });
 test('SIMPLIFY 02 physical source check: every unmodified object retains its original Git blob',()=>{
  const exceptions=[];
+ const declared=new Map(load().pr58_verified_document_amendments.files.map(r=>[r.path,r]));
  for(const [path,sha] of load().objects){
   if(allowedChanged.has(path))continue;
+  if(declared.has(path)){
+   const row=declared.get(path),target=join(ROOT,path);
+   assert.equal(sha,row.baseline_blob_sha,'PR58_OLD_SOURCE_SHA_DRIFT:'+path);
+   assert.ok(existsSync(target),'PR58_CHANGED_DOCUMENT_MISSING:'+path);
+   assert.equal(gitBlob(readFileSync(target)),row.allowed_blob_sha,'PR58_DECLARED_BYTES_DRIFT:'+path);
+   continue;
+  }
   const target=join(ROOT,path);
   assert.ok(existsSync(target),'UNEXPECTED_DELETION:'+path);
   const actual=gitBlob(readFileSync(target));
@@ -72,6 +112,30 @@ test('SIMPLIFY 02 physical source check: every unmodified object retains its ori
  }
  assert.deepEqual(exceptions,[],'UNDECLARED_ORIGINAL_BLOB_DRIFT');
 });
+test('SIMPLIFY 02B actual temporary file mutations refute unauthorized bytes, neutral restoration survives',()=>{
+ const temp=mkdtempSync(join(tmpdir(),'ikant-pr58-doc-mutation-'));
+ try{
+  for(const item of load().pr58_verified_document_amendments.files){
+   const original=readFileSync(join(ROOT,item.path)),target=join(temp,'source.bin');
+   writeFileSync(target,original);
+   assert.equal(gitBlob(readFileSync(target)),item.allowed_blob_sha,'DOCUMENT_SOURCE_NOT_PINNED:'+item.path);
+   writeFileSync(target,Buffer.concat([original,Buffer.from('UNAUTHORIZED_CHANGE')]));
+   assert.notEqual(gitBlob(readFileSync(target)),item.allowed_blob_sha,'SURVIVING_PHYSICAL_MUTATION:'+item.path);
+   writeFileSync(target,original);
+   assert.equal(gitBlob(readFileSync(target)),item.allowed_blob_sha,'NEUTRAL_RESTORATION_FAILED:'+item.path);
+  }
+ }finally{rmSync(temp,{recursive:true,force:true});}
+ const forged=structuredClone(load());
+ forged.pr58_verified_document_amendments.files[0].allowed_blob_sha='0'.repeat(40);
+ assert.ok(validate(forged).some(x=>x.startsWith('PR58_CURRENT_BLOB_DRIFT')),'FORGED_SHA_SURVIVED');
+ const removed=structuredClone(load());
+ removed.pr58_verified_document_amendments.files.pop();
+ assert.ok(validate(removed).includes('PR58_AMENDMENT_SCHEMA'),'MISSING_AMENDMENT_SURVIVED');
+ const injected=structuredClone(load());
+ injected.pr58_verified_document_amendments.files[0].path='src/core.mjs';
+ assert.ok(validate(injected).includes('PR58_UNAUTHORIZED_EXCEPTION'),'UNAUTHORIZED_OWNER_SURVIVED');
+});
+
 test('SIMPLIFY 03 five archival documents preserve original Git evidence and compatibility URLs',()=>{
  const reg=read('docs/DOCUMENTATION_REGISTER.md');
  for(const name of archived){
