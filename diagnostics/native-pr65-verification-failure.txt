@@ -1,0 +1,412 @@
+ok 10 - real core rejects unpinned operator context and forged release without changing the state
+  ---
+  duration_ms: 10.377803
+  type: 'test'
+  ...
+# Subtest: DECISION-CONTRACT source and governance invariants use real target owners
+ok 11 - DECISION-CONTRACT source and governance invariants use real target owners
+  ---
+  duration_ms: 18.604683
+  type: 'test'
+  ...
+# Subtest: DECISION-CONTRACT actual Git blob IDs pin the unchanged core and sole StateVault
+ok 12 - DECISION-CONTRACT actual Git blob IDs pin the unchanged core and sole StateVault
+  ---
+  duration_ms: 12.964704
+  type: 'test'
+  ...
+# Subtest: DECISION-CONTRACT real focused counterfactual cannot change cognitiveTurn
+ok 13 - DECISION-CONTRACT real focused counterfactual cannot change cognitiveTurn
+  ---
+  duration_ms: 51.123638
+  type: 'test'
+  ...
+# Subtest: DECISION-CONTRACT negative semantics: 24 independent contract lesions are rejected
+ok 14 - DECISION-CONTRACT negative semantics: 24 independent contract lesions are rejected
+  ---
+  duration_ms: 8.748478
+  type: 'test'
+  ...
+# Subtest: PR3 PROMPT: explicit session-chat local runner is not auto-activated by prompt
+ok 15 - PR3 PROMPT: explicit session-chat local runner is not auto-activated by prompt
+  ---
+  duration_ms: 2.300973
+  type: 'test'
+  ...
+# Subtest: PR3 PROMPT negative: never infer native iKant or deployment from method-only
+ok 16 - PR3 PROMPT negative: never infer native iKant or deployment from method-only
+  ---
+  duration_ms: 1.089943
+  type: 'test'
+  ...
+# Subtest: PR3 BOOT PROMPT: first-turn startup protocol is bounded and never invented
+ok 17 - PR3 BOOT PROMPT: first-turn startup protocol is bounded and never invented
+  ---
+  duration_ms: 0.224551
+  type: 'test'
+  ...
+# Subtest: HANDOFF prompt negative: offline-only transfer, no DNS/network retries
+ok 18 - HANDOFF prompt negative: offline-only transfer, no DNS/network retries
+  ---
+  duration_ms: 0.285616
+  type: 'test'
+  ...
+# Subtest: HANDOFF contract: independently sourced GitHub ZIP hash, auth link and evolving inventory
+ok 19 - HANDOFF contract: independently sourced GitHub ZIP hash, auth link and evolving inventory
+  ---
+  duration_ms: 1.072361
+  type: 'test'
+  ...
+# Subtest: HANDOFF release policy: authenticate URL and digest without optional download action
+ok 20 - HANDOFF release policy: authenticate URL and digest without optional download action
+  ---
+  duration_ms: 0.311844
+  type: 'test'
+  ...
+# Subtest: HANDOFF preview: candidate branch experiments must be explicitly labelled, never mistaken for main
+ok 21 - HANDOFF preview: candidate branch experiments must be explicitly labelled, never mistaken for main
+  ---
+  duration_ms: 0.428102
+  type: 'test'
+  ...
+# Subtest: HANDOFF feature PR: ZIP workflow triggers on real feature branch push
+ok 22 - HANDOFF feature PR: ZIP workflow triggers on real feature branch push
+  ---
+  duration_ms: 0.304761
+  type: 'test'
+  ...
+# Subtest: H4.3/H4.4 Project Host layout is a conditional real UI action; source inventory has one owner
+ok 23 - H4.3/H4.4 Project Host layout is a conditional real UI action; source inventory has one owner
+  ---
+  duration_ms: 0.570008
+  type: 'test'
+  ...
+# Subtest: F1-F4 reticular contract has non-compensatory SOURCE, TARGET_RUNTIME and EXTERNAL leaves
+ok 24 - F1-F4 reticular contract has non-compensatory SOURCE, TARGET_RUNTIME and EXTERNAL leaves
+  ---
+  duration_ms: 0.924072
+  type: 'test'
+  ...
+# Subtest: F4 documentation: visual owner and historical guide agree on vertical desktop/mobile
+ok 25 - F4 documentation: visual owner and historical guide agree on vertical desktop/mobile
+  ---
+  duration_ms: 0.535614
+  type: 'test'
+  ...
+# Subtest: BRAND prompt+DoD: exact canonical OneShell header, no seventh slot or unverified logo
+ok 26 - BRAND prompt+DoD: exact canonical OneShell header, no seventh slot or unverified logo
+  ---
+  duration_ms: 0.796493
+  type: 'test'
+  ...
+# Subtest: SIMPLIFY 01 every 315 baseline file has a unique disposition, never global approval
+ok 27 - SIMPLIFY 01 every 315 baseline file has a unique disposition, never global approval
+  ---
+  duration_ms: 11.278842
+  type: 'test'
+  ...
+# Subtest: CENTRAL-SELF historical consumer source transitions preserve four exact before/after blobs
+ok 28 - CENTRAL-SELF historical consumer source transitions preserve four exact before/after blobs
+  ---
+  duration_ms: 7.734798
+  type: 'test'
+  ...
+# Subtest: SIMPLIFY 02 physical source check: every unmodified object retains its original Git blob
+ok 29 - SIMPLIFY 02 physical source check: every unmodified object retains its original Git blob
+  ---
+  duration_ms: 20.132728
+  type: 'test'
+  ...
+# Subtest: SIMPLIFY 02B actual temporary file mutations refute unauthorized bytes, neutral restoration survives
+ok 30 - SIMPLIFY 02B actual temporary file mutations refute unauthorized bytes, neutral restoration survives
+  ---
+  duration_ms: 29.400179
+  type: 'test'
+  ...
+# Subtest: SIMPLIFY 02C operator-reported staging owner files have exact immutable evidence and negative counterexamples
+ok 31 - SIMPLIFY 02C operator-reported staging owner files have exact immutable evidence and negative counterexamples
+  ---
+  duration_ms: 6.420635
+  type: 'test'
+  ...
+# Subtest: SIMPLIFY 02D pure core science amendment preserves immutable old/new SHA and falsifies fake authority
+ok 32 - SIMPLIFY 02D pure core science amendment preserves immutable old/new SHA and falsifies fake authority
+  ---
+  duration_ms: 8.839449
+  type: 'test'
+  ...
+# Subtest: SIMPLIFY 03 five archival documents preserve original Git evidence and compatibility URLs
+ok 33 - SIMPLIFY 03 five archival documents preserve original Git evidence and compatibility URLs
+  ---
+  duration_ms: 9.742271
+  type: 'test'
+  ...
+# Subtest: SIMPLIFY 04 source and test migrations use real business paths and preserve original test bytes
+ok 34 - SIMPLIFY 04 source and test migrations use real business paths and preserve original test bytes
+  ---
+  duration_ms: 7.318068
+  type: 'test'
+  ...
+# Subtest: SIMPLIFY 05 business and legacy CLI output/exit are identical for all four independent domains
+ok 35 - SIMPLIFY 05 business and legacy CLI output/exit are identical for all four independent domains
+  ---
+  duration_ms: 479.037249
+  type: 'test'
+  ...
+# Subtest: SIMPLIFY 06 workflow signer and cognitive product boundaries remain byte-identical except exact audited research core
+ok 36 - SIMPLIFY 06 workflow signer and cognitive product boundaries remain byte-identical except exact audited research core
+  ---
+  duration_ms: 2.318867
+  type: 'test'
+  ...
+# Subtest: SIMPLIFY 07 current human entrypoints disclose Gold compatibility and hierarchy
+ok 37 - SIMPLIFY 07 current human entrypoints disclose Gold compatibility and hierarchy
+  ---
+  duration_ms: 0.367539
+  type: 'test'
+  ...
+# Subtest: SIMPLIFY 08 negative: a missing, duplicated or unauthorized source row is rejected
+ok 38 - SIMPLIFY 08 negative: a missing, duplicated or unauthorized source row is rejected
+  ---
+  duration_ms: 6.126584
+  type: 'test'
+  ...
+# Subtest: SIMPLIFY 09 negative: the source cannot remove a required AND dependency
+ok 39 - SIMPLIFY 09 negative: the source cannot remove a required AND dependency
+  ---
+  duration_ms: 2.321892
+  type: 'test'
+  ...
+# Subtest: SIMPLIFY 10 counted reduction of active historical dossiers is real, not a Git-file reduction
+ok 40 - SIMPLIFY 10 counted reduction of active historical dossiers is real, not a Git-file reduction
+  ---
+  duration_ms: 0.337733
+  type: 'test'
+  ...
+# Subtest: SIMPLIFY 11 exact CI and specialist docs use business source checks
+ok 41 - SIMPLIFY 11 exact CI and specialist docs use business source checks
+  ---
+  duration_ms: 0.259386
+  type: 'test'
+  ...
+1..41
+# tests 41
+# suites 0
+# pass 41
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 6831.928663
+ok 902 - V6 paired protocol prevents forged comparison and unbounded request
+  ---
+  duration_ms: 0.505718
+  type: 'test'
+  ...
+# Subtest: W1 uses 12 stable symbolic refs, all pinned and no numeric source drift
+ok 903 - W1 uses 12 stable symbolic refs, all pinned and no numeric source drift
+  ---
+  duration_ms: 9.406652
+  type: 'test'
+  ...
+# Subtest: W1 benign line insertion needs only one pin edit and leaves all links identical
+ok 904 - W1 benign line insertion needs only one pin edit and leaves all links identical
+  ---
+  duration_ms: 14.169064
+  type: 'test'
+  ...
+# Subtest: W1 unpinned source drift is rejected
+ok 905 - W1 unpinned source drift is rejected
+  ---
+  duration_ms: 6.066525
+  type: 'test'
+  ...
+# Subtest: W1 rewritten anchor symbol with repin is rejected
+ok 906 - W1 rewritten anchor symbol with repin is rejected
+  ---
+  duration_ms: 8.541732
+  type: 'test'
+  ...
+# Subtest: W1 duplicate anchor declaration with repin is rejected
+ok 907 - W1 duplicate anchor declaration with repin is rejected
+  ---
+  duration_ms: 10.220978
+  type: 'test'
+  ...
+# Subtest: W1 warmed cache still verifies pinned bytes on every report
+ok 908 - W1 warmed cache still verifies pinned bytes on every report
+  ---
+  duration_ms: 8.921544
+  type: 'test'
+  ...
+# Subtest: W2 bounded fallback: 16 original semantic/state/prompt goldens remain intact under additive K1 receipt field
+ok 909 - W2 bounded fallback: 16 original semantic/state/prompt goldens remain intact under additive K1 receipt field
+  ---
+  duration_ms: 130.056425
+  type: 'test'
+  ...
+# Subtest: W2 rejects fake provider identity without mutating caller state
+ok 910 - W2 rejects fake provider identity without mutating caller state
+  ---
+  duration_ms: 3.108193
+  type: 'test'
+  ...
+# Subtest: W2 rejects invalid structured provider output without mutating caller state
+ok 911 - W2 rejects invalid structured provider output without mutating caller state
+  ---
+  duration_ms: 2.368978
+  type: 'test'
+  ...
+# Subtest: W2 repair reconstructs a fresh prompt even when the provider mutates its first input
+ok 912 - W2 repair reconstructs a fresh prompt even when the provider mutates its first input
+  ---
+  duration_ms: 35.898872
+  type: 'test'
+  ...
+# Subtest: W2 first invalid provider output fails closed without a repair or caller-state mutation
+ok 913 - W2 first invalid provider output fails closed without a repair or caller-state mutation
+  ---
+  duration_ms: 10.053694
+  type: 'test'
+  ...
+# Subtest: W2 injected provider is mandatory, and no external caller state is mutated
+ok 914 - W2 injected provider is mandatory, and no external caller state is mutated
+  ---
+  duration_ms: 3.26114
+  type: 'test'
+  ...
+# Subtest: W2 failure in the permitted second provider call fails closed and does not mutate caller state
+ok 915 - W2 failure in the permitted second provider call fails closed and does not mutate caller state
+  ---
+  duration_ms: 3.710431
+  type: 'test'
+  ...
+# Subtest: W2 already-clear response never triggers the optional repair
+ok 916 - W2 already-clear response never triggers the optional repair
+  ---
+  duration_ms: 4.100672
+  type: 'test'
+  ...
+# Subtest: W2 memory sharing is opt-in for both initial and repair prompts
+ok 917 - W2 memory sharing is opt-in for both initial and repair prompts
+  ---
+  duration_ms: 11.021327
+  type: 'test'
+  ...
+# Subtest: W2 no-provider turn keeps the original synchronous completion ordering
+ok 918 - W2 no-provider turn keeps the original synchronous completion ordering
+  ---
+  duration_ms: 2.993688
+  type: 'test'
+  ...
+# (node:7534) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: W3 deterministic render/parse reversibility is an independent consumer oracle
+ok 919 - W3 deterministic render/parse reversibility is an independent consumer oracle
+  ---
+  duration_ms: 17.828076
+  type: 'test'
+  ...
+# Subtest: W3 MCP and session-chat use their own authentic proof, no cross-route voice
+ok 920 - W3 MCP and session-chat use their own authentic proof, no cross-route voice
+  ---
+  duration_ms: 30.648318
+  type: 'test'
+  ...
+# Subtest: W3 untrusted source or presentation cannot gain a slot A by omitting internal roundtrip
+ok 921 - W3 untrusted source or presentation cannot gain a slot A by omitting internal roundtrip
+  ---
+  duration_ms: 7.634472
+  type: 'test'
+  ...
+# (node:7542) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: W4 full Node answer and complete B/PROVA remain unchanged, no seventh slot
+ok 922 - W4 full Node answer and complete B/PROVA remain unchanged, no seventh slot
+  ---
+  duration_ms: 39.173083
+  type: 'test'
+  ...
+# Subtest: W4 HOST_METHOD_ONLY is readable but cannot acquire a fake A or receipt
+ok 923 - W4 HOST_METHOD_ONLY is readable but cannot acquire a fake A or receipt
+  ---
+  duration_ms: 1.263687
+  type: 'test'
+  ...
+# Subtest: W4 hostile literal content never becomes HTML, script, extra slots or a link
+ok 924 - W4 hostile literal content never becomes HTML, script, extra slots or a link
+  ---
+  duration_ms: 0.905446
+  type: 'test'
+  ...
+# Subtest: W4 self-reported Host B may be displayed without rewriting original software B or A
+ok 925 - W4 self-reported Host B may be displayed without rewriting original software B or A
+  ---
+  duration_ms: 13.652345
+  type: 'test'
+  ...
+# Subtest: W4 locales change only interface labels, never the software voice
+ok 926 - W4 locales change only interface labels, never the software voice
+  ---
+  duration_ms: 9.044614
+  type: 'test'
+  ...
+# (node:7550) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: W4 bare visual consistency must not imply a revalidated core receipt
+ok 927 - W4 bare visual consistency must not imply a revalidated core receipt
+  ---
+  duration_ms: 26.452716
+  type: 'test'
+  ...
+# Subtest: W4 only exact real turn evidence activates scoped self-receipt revalidation
+ok 928 - W4 only exact real turn evidence activates scoped self-receipt revalidation
+  ---
+  duration_ms: 12.39494
+  type: 'test'
+  ...
+# Subtest: W4 a fabricated coherent frame cannot self-certify core receipt
+ok 929 - W4 a fabricated coherent frame cannot self-certify core receipt
+  ---
+  duration_ms: 6.134362
+  type: 'test'
+  ...
+# Subtest: W4 host-only and forged state fail closed instead of inventing an A
+ok 930 - W4 host-only and forged state fail closed instead of inventing an A
+  ---
+  duration_ms: 3.853599
+  type: 'test'
+  ...
+# Subtest: W4 operator-only HTML opt-in keeps default JSON turn shape and rejects request switch
+ok 931 - W4 operator-only HTML opt-in keeps default JSON turn shape and rejects request switch
+  ---
+  duration_ms: 19.52615
+  type: 'test'
+  ...
+# Subtest: W4 real JSONL runner accepts explicit operator env only, with no implicit Host override
+ok 932 - W4 real JSONL runner accepts explicit operator env only, with no implicit Host override
+  ---
+  duration_ms: 192.527596
+  type: 'test'
+  ...
+1..932
+# tests 932
+# suites 0
+# pass 932
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 29359.664381
+{
+  "schema": "ikant-prepr65-physical-source-mutations/1",
+  "total": 28,
+  "killed": 28,
+  "survivors": [],
+  "mutated_modules": [
+    "src/focus-trust-policy.mjs",
+    "src/decision-control-admission.mjs"
+  ],
+  "originals_unchanged": true,
+  "physical_source_mutations_not_structural_input_variants": true
+}
