@@ -24,6 +24,7 @@
 
 ## Cognitive design, change and scientific counterexamples
 
+- [docs/INDUSTRIAL_ASSURANCE.md](INDUSTRIAL_ASSURANCE.md) — ACTIVE proposed banking, healthcare and procurement assurance scenarios, falsifiers and external gates.
 - [docs/S2_COGNITIVE_INTEGRATION.md](S2_COGNITIVE_INTEGRATION.md) — functional cognitive coordination and its limits.
 - [docs/S2_NEUROSCIENCE_TRANSLATION.md](S2_NEUROSCIENCE_TRANSLATION.md) — bounded neuroscience analogies, no mind claim.
 - [docs/R12_CORA_COGNITIVE_CONTRACT.md](R12_CORA_COGNITIVE_CONTRACT.md) — HISTORICAL R12 causal self-regulation contract.

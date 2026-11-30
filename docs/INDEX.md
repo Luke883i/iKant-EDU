@@ -37,6 +37,8 @@ This index uses the four [Diátaxis](https://diataxis.fr/start-here/) needs—**
 ## Explanation — claims, ontology and boundaries
 
 - [Epistemic-semantic claim boundaries in the root introduction](../README.md)
+- [Cognition explained for humanists and engineers](COGNITIVE_RESPONSIBILITIES.md) — diagrams, functional source map, evidence limitations.
+- [Industrial assurance scenarios](INDUSTRIAL_ASSURANCE.md) — banking ICT audit, healthcare governance, public procurement; proposal, not sector approval.
 - [Cognitive integration and revisions](S2_COGNITIVE_INTEGRATION.md)
 - [M1 shared turn parity, metrics and negative oracles](M1_TURN_PARITY.md)
 - [Development trajectory and proof ladder](DEVELOPMENT_TRAJECTORY.md) — merged milestones PR1–46, with external gaps.
