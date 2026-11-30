@@ -66,6 +66,14 @@
 - [docs/K4_CHATGPT_PLUGIN_PROJECT_PARITY.md](K4_CHATGPT_PLUGIN_PROJECT_PARITY.md) — PR46 private plugin source and scoped UX parity; external open.
 - [integrations/ikant-cognitive-gateway/skills/ikant-cognitive-gateway/SKILL.md](../integrations/ikant-cognitive-gateway/skills/ikant-cognitive-gateway/SKILL.md) — private plugin client instructions; not ChatGPT installation.
 
+## Archived historical dossiers (full preserved source, current-path compatibility)
+
+- [archive/legacy/docs/P0_ONESHELL_FIELD_GATE.md](../archive/legacy/docs/P0_ONESHELL_FIELD_GATE.md) — HISTORICAL frozen dossier, preserved with rebased relative links and original Git blob recorded at its former docs path.
+- [archive/legacy/docs/PR15_ONESHELL_VOICE_V2.md](../archive/legacy/docs/PR15_ONESHELL_VOICE_V2.md) — HISTORICAL frozen dossier, preserved with rebased relative links and original Git blob recorded at its former docs path.
+- [archive/legacy/docs/R12_CORA_COGNITIVE_CONTRACT.md](../archive/legacy/docs/R12_CORA_COGNITIVE_CONTRACT.md) — HISTORICAL frozen dossier, preserved with rebased relative links and original Git blob recorded at its former docs path.
+- [archive/legacy/docs/V4_CORA_CONVERGENCE.md](../archive/legacy/docs/V4_CORA_CONVERGENCE.md) — HISTORICAL frozen dossier, preserved with rebased relative links and original Git blob recorded at its former docs path.
+- [archive/legacy/docs/V4_CORA_DOD_EXECUTION.md](../archive/legacy/docs/V4_CORA_DOD_EXECUTION.md) — HISTORICAL frozen dossier, preserved with rebased relative links and original Git blob recorded at its former docs path.
+
 ## Evidence and maintenance
 
 The registry checks **enumeration and local path resolution**, not the trustworthiness of the documents. Add a row whenever a new Markdown file appears, keep one canonical owner per concern, label historical/generated material and keep the reader path short. `npm test` includes the source-physical register omission, duplication and broken-target falsifiers. An external ChatGPT UX check, an OAuth grant or a signed Render deployment must be witnessed independently and can never be inferred from this inventory.
