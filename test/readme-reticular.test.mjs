@@ -113,7 +113,7 @@ test('S2 root owns product/software/repository thesis, not generated Atlas or PR
  assert.match(s,/epistemic-semantic governance/i);
  assert.doesNotMatch(s,/ATLAS:START|Semantic Gold Atlas \(generated/);
  assert.doesNotMatch(s,/^##?\s+(?:PR\d+|R\d+|S\d+|V\d+)\b/m);
- assert.ok(s.split(/\s+/).length<1000,'README information architecture is a landing page');
+ assert.ok(s.split(/\s+/).length<1800,'README reader-first architecture must remain bounded');
 });
 test('S2 trust boundary: no model-internals claim, real runner and no native hook',()=>{
  const s=readme();
@@ -168,7 +168,9 @@ test('DOD reticular: deliberate gate and leaf cycles are refuted',()=>{
 test('S2 epistemic-semantic claim states the cost and comparative falsifier',()=>{
  const s=readme();
  assert.match(s,/admission opacity|admission boundary/i);
- assert.match(s,/baseline|unwrapped LLM/i);
+ assert.match(s,/Compared with the \*\*same unwrapped LLM\*\* on the same requests/i,
+  'The comparator must be the same unwrapped LLM, not a stronger model or generic RAG baseline');
+ assert.doesNotMatch(s,/different stronger LLM/i,'unfair baseline must be rejected');
  assert.match(s,/false refusals/i);
  assert.match(s,/latency/i);
  assert.match(s,/independent.*(evaluation|measurement|assessor)/i);

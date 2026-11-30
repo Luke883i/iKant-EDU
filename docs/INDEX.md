@@ -7,6 +7,9 @@ This index uses the four [Diátaxis](https://diataxis.fr/start-here/) needs—**
 | Reader's question | Minimum authoritative destination |
 | --- | --- |
 | What is the product, what is it **not**? | [Root README](../README.md) |
+| Why can a correction change a later choice without retraining? | [Five-step cognitive cycle](../README.md#how-ikant-changes-a-later-choice), [source and falsifiers](COGNITIVE_RESPONSIBILITIES.md) |
+| What is actually guaranteed and independently unproven? | [README assurance table](../README.md#what-is-guaranteed--and-what-is-not), [V6 study](V6_SAME_LLM_COORDINATION.md) |
+| Could a bank auditor or another regulated practitioner use it? | [Proposed sector scenarios](INDUSTRIAL_ASSURANCE.md) — **not a certification or deployment** |
 | How did it evolve and why these boundaries? | [PR1–46 trajectory](DEVELOPMENT_TRAJECTORY.md) — history, not a second roadmap |
 | How do I run or change code? | [First developer](MCP_FIRST_DEVELOPER.md) |
 | How do I use the ChatGPT Project route? | [Project bootstrap and manual handoff](../project/INSTALL_SESSION_CHAT.md) |
@@ -37,6 +40,8 @@ This index uses the four [Diátaxis](https://diataxis.fr/start-here/) needs—**
 ## Explanation — claims, ontology and boundaries
 
 - [Epistemic-semantic claim boundaries in the root introduction](../README.md)
+- [Cognition explained for humanists and engineers](COGNITIVE_RESPONSIBILITIES.md) — diagrams, functional source map, evidence limitations.
+- [Industrial assurance scenarios](INDUSTRIAL_ASSURANCE.md) — banking ICT audit, healthcare governance, public procurement; proposal, not sector approval.
 - [Cognitive integration and revisions](S2_COGNITIVE_INTEGRATION.md)
 - [M1 shared turn parity, metrics and negative oracles](M1_TURN_PARITY.md)
 - [Development trajectory and proof ladder](DEVELOPMENT_TRAJECTORY.md) — merged milestones PR1–46, with external gaps.

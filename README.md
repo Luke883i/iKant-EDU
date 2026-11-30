@@ -2,49 +2,86 @@
 
 **Make the governance of generated answers inspectable, contestable and corrigible.**
 
-A language model can produce a plausible sentence without revealing the internal process that produced it. iKant-EDU addresses a different, more tractable question: **under which observable rules did a software system admit that sentence, attach evidence, preserve a conflict, revise a claim or change its local state?** It is experimental software for **epistemic-semantic governance** of this local admission boundary.
+**A fluent AI answer is not necessarily a justified one.** Imagine a bank auditor finding a document that contradicts an earlier conclusion. iKant gives the software a way to record attributed evidence, retain the conflict and decide whether to answer, verify or abstain on a later turn. This is **epistemic-semantic governance** of a local **admission boundary**: control over which answer the system permits, not visibility inside the language model.
 
 ## Two black boxes, one bounded advance
 
-**The neural black box remains.** iKant does not expose model weights, latent representations, microscopic causal pathways or faithful chains of internal reasoning. A verbal explanation is not automatically a causal explanation and leaves **internal representations opaque** to the surrounding software.
+**The neural black box remains.** iKant does not expose model weights, latent representations, microscopic causal pathways or faithful internal reasoning; it leaves **internal representations opaque**. A verbal explanation cannot prove neural causality.
 
-**The admission black box can shrink.** Around a replaceable LLM, the existing Node core coordinates bounded intent, attributed sources, contradictions, permitted memory, constraints and revision conditions. Its code and tests expose some of the rules; scoped receipts connect the actual request, accepted answer and state of a turn. That changes part of the interaction from an outcome merely observed to a procedure that can be inspected, challenged and corrected.
-
-Contested sources are not established facts; contradictions remain visible. Receipts audit *which bytes and state local rules accepted*, not whether assertions are true or why the neural network chose its words. **Local auditability is more than a log, but less than complete semantic explainability.**
+**The admission black box can shrink.** A replaceable LLM supplies language; a Node core checks attributed sources, contradictions, permitted memory and conditions for revision. Code, tests and scoped receipts make some admission and state-change rules inspectable. Contested sources are not facts. **Local auditability is more than a log, but less than complete semantic explainability.**
 
 ## The value proposition — and its price
 
 Compared with the **same unwrapped LLM** on the same requests, iKant makes a **qualified claim of local epistemic-semantic superiority** where executable admission rules, provenance, refusals and revision boundaries matter. This is a structural advantage over an otherwise ungoverned model call, **not** a claim that iKant is generally smarter, more truthful or uniquely capable. Another system with equivalent orchestration and enforcement could achieve similar benefits.
 
-The hypothesis to test is **fewer unjustified admissions and more reconstructible challenges at a known cost**. Control incurs latency, compute, audit storage, maintenance and false refusals; greater restriction can also reduce flexibility. A net benefit has **not** been measured independently. An **independent evaluation** should compare paired requests with the same model, inputs and evaluators; measure unsupported admissions, hidden conflicts, attribution errors, false refusals and operating cost; then ablate each control. Source-level tests establish bounded mechanisms, **not** independent world truth or improved answer quality.
+The testable hypothesis is **fewer unjustified admissions and more reconstructible challenges at a known cost**. Control incurs latency, compute, audit storage, maintenance and false refusals; it can reduce flexibility. A net benefit has **not** been measured independently. An **independent evaluation** must pair the same model and inputs, compare with a competent memory/RAG baseline, count unsupported claims, missed conflicts, false refusals and costs; then ablate each control. Local tests do **not** certify external truth or answer quality.
 
 ## Product, software, repository
 
 | Object | Meaning | iKant-EDU | Limit |
 | --- | --- | --- | --- |
-| **Product** | A human-facing outcome and its acceptance criteria. | A proposed interaction in which accepted claims can be inspected, contested and revised. | Human comprehension and value remain externally unverified. |
-| **Software** | Executable rules, interfaces and state in an actual runtime. | One Node.js cognitive core, 17 declared functional responsibilities, one StateVault writer, optional language provider and scoped receipts. | Rules inspect local transitions; they do not certify truth. |
-| **Repository** | Version-controlled source, contracts, tests and history. | This source tree, ontology, reproducible checks and research records. | A green test is not a deployed product or proof of user benefit. |
+| **Product** | A human-facing result. | Challenge and revise AI-assisted claims. | Human benefit unverified. |
+| **Software** | Executable rules and state. | One Node.js core, 17 functional responsibilities, one StateVault writer, optional LLM and receipts. | No truth guarantee. |
+| **Repository** | Source, contracts, history. | Ontology, tests and evidence records. | CI is not deployment. |
 
 ## How a turn is governed
 
-```text
-Human request + attributed evidence
-                 |
-                 v
-Intent / contradictions / allowed memory / constraints
-                 |
-                 v
-Replaceable language provider (optional) -> candidate text
-                 |
-                 v
-Existing cognitive core -> accept / refuse / revise within local rules
-                 |
-                 v
-StateVault (one writer) + receipt -> OneShell: ESITO | A | B | PROVA | EDGE | NEXT
+| Same language model, two architectures | What happens |
+| --- | --- |
+| **LLM without external epistemic controls** | Request → model → plausible answer; source checks and durable revisions need extra software. |
+| **LLM governed by iKant** | Request + attributed evidence → cognitive checks → optional model → local admission decision → scoped receipt and permitted state update. |
+
+**Figure 1 — same LLM, different governance (logical view):**
+
+```mermaid
+flowchart LR
+    Q["Question and attributed sources"] --> C["iKant: evidence, memory, constraints"]
+    C --> L["Optional LLM: candidate words"]
+    L --> D["Local decision: answer / verify / abstain"]
+    C --> D
+    D --> R["Receipt and permitted state change"]
+    R -. "later permitted turn" .-> C
 ```
 
-The 17 Gold in [`ontology.json`](ontology.json) are **functional responsibilities**, not autonomous minds. Host, language provider and Node core have distinct authority. The acceptance boundary does not reconstruct hidden model reasoning.
+**Read without the diagram:** attributed information enters bounded checks; an optional model generates words; iKant's local rules govern the decision and record a trace. **Example:** a bank control seems verified; a later source disputes it. iKant can preserve the discrepancy, apply a source-bound `CognitiveDelta`, and choose **VERIFY** next time. A same-state ablation can test whether the revision changed that choice; it cannot prove the source true.
+
+**Three levels of assurance:** **SOURCE** — rules and owners can be inspected; **TARGET_RUNTIME** — named tests and mutations pass on a pinned SHA; **EXTERNAL** — real-world benefit and regulated use require independent review. A correction can affect later choices **without retraining the LLM**: bounded adaptation, not neural learning. [Cognitive model and source map](docs/COGNITIVE_RESPONSIBILITIES.md); [regulated-sector scenarios](docs/INDUSTRIAL_ASSURANCE.md).
+
+The 17 Gold in [`ontology.json`](ontology.json) are **functional responsibilities**, not autonomous minds. Host, language provider and Node core have distinct authority.
+
+## How iKant changes a later choice
+
+A memory alone is not evidence of learning. iKant's bounded cognitive cycle connects **five different software operations**:
+
+| Step | Everyday meaning | Source-owned operation |
+| --- | --- | --- |
+| **1. Attribute** | Record *who says what* and whether sources conflict. | `addEvidence` |
+| **2. Commit** | Preserve a forecast before its outcome is reported. | `precommitClaimForecast` |
+| **3. Compare** | Match a later caller-attributed outcome to the original forecast, without silently rewriting it. | `reconcileClaimOutcome` |
+| **4. Revise** | Apply a permitted, claim-bound change to operational state. | `deriveCognitiveDelta`, `applyCognitiveDelta` |
+| **5. Test the effect** | Ask whether the next local decision differs *with vs. without* that revision. | `evaluateCognitiveDeltaAblation` |
+
+**Audit example:** a report initially supports a bank's ICT control. Another file later challenges that source. The system can retain both records, flag the conflict and decide to verify rather than issue an unqualified conclusion. An auditor must still authenticate the original files and decide whether the control truly passes. **A reported outcome may be false**, and narrow claim matching does not imply general human-like understanding. This is state-based adaptation, not a neural-weight update. [See the owner-level cognitive explanation](docs/COGNITIVE_RESPONSIBILITIES.md).
+
+## What is guaranteed — and what is not
+
+| Evidence level | Auditable claim | Boundary |
+| --- | --- | --- |
+| **SOURCE** | Code defines limited source attribution, admission rules, revision and one authorized state writer. | Reading source cannot establish truth, security or execution. |
+| **TARGET_RUNTIME** | Named tests, physical mutations and GitHub checks can demonstrate those local rules on an **exact commit SHA**. | A passing suite is neither a third-party audit nor a production guarantee. |
+| **EXTERNAL** | A future independent study can determine whether outcomes improve relative to the same LLM and a capable RAG/memory system, including latency and false refusals. | **NOT_ATTESTED** until independent results and appropriate sector approvals exist. |
+
+A local cryptographic hash can connect particular bytes and a receipt under its stated trust assumptions; it cannot authenticate a bank's assertion, prove that a neural explanation is faithful, or sign off a regulated workflow. **No automatic approval, bank audit opinion, medical decision, procurement award or deployed ChatGPT integration is implied.**
+
+## Where the mechanism might help
+
+| Proposed sector | Human question | What iKant could make contestable |
+| --- | --- | --- |
+| **Bank ICT audit** | Is a control really supported by independent evidence? | Duplicated attestations, withdrawn sources and unresolved findings. |
+| **Healthcare document governance** | Is this procedure based on current guidance? | Superseded documents, reported revisions and missing source authority. |
+| **Public procurement review** | Which submitted file supports this requirement? | Missing annexes and unsupported completeness conclusions. |
+
+These are **test scenarios, not validated installations**. [Sector risk, positive/negative oracles and external gates](docs/INDUSTRIAL_ASSURANCE.md) and [the same-model experimental protocol](docs/V6_SAME_LLM_COORDINATION.md) specify what must be checked before stronger claims are made.
 
 ## Run the actual software
 
@@ -57,7 +94,7 @@ npm run demo
 npm run session-chat
 ```
 
-The local session reads one JSON object per line:
+Local session input:
 
 ```json
 {"text":"Which evidence is contested?","requestId":"example-001","session":"local"}
@@ -71,18 +108,13 @@ Local receipts establish scoped admission, refusal and state, **not** independen
 
 | Question | Authoritative place |
 | --- | --- |
-| **Unica roadmap attiva, primo AND aperto** | [Roadmap unica generata](docs/ROADMAP.md), [contratto canonico](contracts/canonical-roadmap.json) — R10/M1/M2 sono snapshot storici. |
-| **Development history and document map** | [Trajectory of PR1–46](docs/DEVELOPMENT_TRAJECTORY.md), [complete Markdown register](docs/DOCUMENTATION_REGISTER.md), [first developer](docs/MCP_FIRST_DEVELOPER.md). |
-| **K1 — ricevute pubbliche e build attestata** | [Dossier con oracoli e limiti](docs/K1_ASSURANCE.md), [contratto AND](contracts/k1-global-dod.json). K1 ancora OPEN fino alla verifica firmata e alla revisione indipendente. |
-| **Reticolo cognitivo AUDIT4** | [Annex integrale](docs/AUDIT4_ABSORPTION.md), [42 DoD e 39 finding](contracts/audit4-reflection2-source.json) — subordinati alla roadmap unica; nessun esito esterno automaticamente acquisito. |
-| Cognitive responsibilities and generated reference | [Functional responsibilities](docs/COGNITIVE_RESPONSIBILITIES.md), [Ontology](ontology.json), [Gold Atlas](docs/REFERENCE_GOLD_ATLAS.md) |
-| Runtime and source-scoped assurance | [Core](src/core.mjs), [engineering assurance](docs/SELF_MODEL_ASSURANCE.md) |
-| Operator-signed local admission, independent review and its limits | [Scoped governance experiment](docs/LOCAL_GOVERNANCE_TRUST_BOUNDARY.md) |
-| Local independence engineering: keys, source, recovery, ingress | [Four-gate sovereignty protocol](docs/SOVEREIGNTY_ENGINEERING_PROTOCOL.md) |
-| Answer presentation and source qualification | [OneShell presentation](project/ONESHELL_PRESENTATION.md), [offline handoff](project/INSTALL_SESSION_CHAT.md) |
-| Studies, falsifiers and limits | [V5 scientific dossier](docs/V5_CORA_SCIENTIFIC_HARDENING.md), [V6 same-model protocol](docs/V6_SAME_LLM_COORDINATION.md), [tests](test/) |
-| Integration-specific design and constraints | [Documentation index](docs/INDEX.md), [MCP technical release contract](docs/MCP_R10_RELEASE_GATE.md) |
-| Render (sealed, manual) | [Runbook](docs/MCP_RENDER_GATES.md) · [Blueprint](render.yaml) |
+| **Cognitive mechanism, industrial uses and falsifiers** | [Functional responsibilities](docs/COGNITIVE_RESPONSIBILITIES.md), [industry assurance](docs/INDUSTRIAL_ASSURANCE.md), [V6 independent study](docs/V6_SAME_LLM_COORDINATION.md). |
+| **Canonical roadmap and scope** | [Generated roadmap](docs/ROADMAP.md), [source contract](contracts/canonical-roadmap.json), [K1 evidence](docs/K1_ASSURANCE.md), [AUDIT4](docs/AUDIT4_ABSORPTION.md). |
+| **History and documentation** | [Trajectory](docs/DEVELOPMENT_TRAJECTORY.md), [complete Markdown register](docs/DOCUMENTATION_REGISTER.md), [documentation index](docs/INDEX.md). |
+| **Inspect source and runtime** | [Core](src/core.mjs), [ontology](ontology.json), [Gold Atlas](docs/REFERENCE_GOLD_ATLAS.md), [engineering assurance](docs/SELF_MODEL_ASSURANCE.md). |
+| **Trust and sovereignty** | [Operator signature boundary](docs/LOCAL_GOVERNANCE_TRUST_BOUNDARY.md), [sovereignty](docs/SOVEREIGNTY_ENGINEERING_PROTOCOL.md). |
+| **Integration and development** | [First developer](docs/MCP_FIRST_DEVELOPER.md), [OneShell presentation](project/ONESHELL_PRESENTATION.md), [MCP release dossier](docs/MCP_R10_RELEASE_GATE.md), [Render runbook](docs/MCP_RENDER_GATES.md), [Blueprint](render.yaml). |
+| **Tests and limits** | [Tests](test/), [V5 review](docs/V5_CORA_SCIENTIFIC_HARDENING.md), [V6 protocol](docs/V6_SAME_LLM_COORDINATION.md). |
 
 [Diario cognitivo: contratto e limiti](docs/DIARIO_EPISTEMIC_SUPERIORITY.md).
 

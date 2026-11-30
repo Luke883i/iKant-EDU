@@ -40,7 +40,7 @@
     }
   },
   "limits": {
-    "max_readme_words_exclusive": 1000,
+    "max_readme_words_exclusive": 1800,
     "max_markdown_hops": 2,
     "one_canonical_roadmap": "contracts/canonical-roadmap.json",
     "canonical_gold": "ontology.json",
@@ -64,7 +64,7 @@
       "owner": "README.md",
       "positive": "First local Node turn has a real dependency install and commands; help/owner/contribution and absent license are stated truthfully",
       "counterexample": "Missing npm ci or support or undisclosed missing LICENSE",
-      "oracle": "README <=999 words, installation+support+stewardship+license disclosure",
+      "oracle": "README <=1799 words with concise first-screen claim, actual installation+support+stewardship+license disclosure",
       "status": "REQUIRES_SHA_PINNED_NATIVE_PROOF"
     },
     {
@@ -177,5 +177,165 @@
     "NO_EXTERNAL_UX_PASS_FROM_SOURCE_CI",
     "NO_HUMAN_REVIEW_FROM_HASH"
   ],
-  "rollback": "Revert only additive documentation contract, root/index/hub edits and source tests. Original core, generated Roadmap/Atlas, release authority and external installations remain untouched."
+  "rollback": "Revert only additive documentation contract, root/index/hub edits and source tests. Original core, generated Roadmap/Atlas, release authority and external installations remain untouched.",
+  "public_value_dod": {
+    "schema": "ikant-public-cognitive-value-dod/1",
+    "authority": "SUBORDINATE_TO_DOCUMENTATION_READER_DOD_AND_CANONICAL_K0_K5",
+    "abstract_dod": "From the root README a humanist can understand the human problem, the five-step bounded cognitive process, practical proposed uses and guaranteed vs unproven claims; an engineer can independently trace every material behavior to current code and tests; an auditor can falsify claims and locate independent acceptance obligations.",
+    "engineering_dod": "PUBLIC_VALUE_ACCEPTED = SOURCE_EXPLANATION_AND_OWNERS AND TARGET_RUNTIME_FALSIFICATION AND EXTERNAL_READER_AND_SECTOR_VALIDATION",
+    "gates": {
+      "PUBLIC_VALUE_ACCEPTED": [
+        "SOURCE_EXPLANATION_AND_OWNERS",
+        "TARGET_RUNTIME_FALSIFICATION",
+        "EXTERNAL_READER_AND_SECTOR_VALIDATION"
+      ],
+      "SOURCE_EXPLANATION_AND_OWNERS": [
+        "PV-S01",
+        "PV-S02",
+        "PV-S03",
+        "PV-S04",
+        "PV-S05",
+        "PV-S06",
+        "PV-S07"
+      ],
+      "TARGET_RUNTIME_FALSIFICATION": [
+        "PV-T01",
+        "PV-T02",
+        "PV-T03"
+      ],
+      "EXTERNAL_READER_AND_SECTOR_VALIDATION": [
+        "PV-E01",
+        "PV-E02",
+        "PV-E03"
+      ]
+    },
+    "leaves": [
+      {
+        "id": "PV-S01",
+        "layer": "SOURCE",
+        "owner": "README.md",
+        "positive": "A first-time reader immediately learns the human problem, iKant's bounded purpose and what is not claimed.",
+        "counterexample": "Delete the concrete opening or market iKant as general truth/brain transparency.",
+        "oracle": "Reader-first opening before technical acronyms; no false neural/internal claims.",
+        "status": "REQUIRES_SHA_PINNED_NATIVE_PROOF"
+      },
+      {
+        "id": "PV-S02",
+        "layer": "SOURCE",
+        "owner": "README.md",
+        "positive": "Same-model comparison and one logically accurate Mermaid diagram with equivalent text description.",
+        "counterexample": "Diagram replaced, hidden provider claim or unwrapped model given unequal inputs.",
+        "oracle": "Exact LLM control and text alternative, locally inspectable architecture.",
+        "status": "REQUIRES_SHA_PINNED_NATIVE_PROOF"
+      },
+      {
+        "id": "PV-S03",
+        "layer": "SOURCE",
+        "owner": "docs/COGNITIVE_RESPONSIBILITIES.md",
+        "positive": "Five-step evidence->forecast->attributed outcome->CognitiveDelta->decision consumer crosswalk and current source owners.",
+        "counterexample": "Remove or swap a causal step, promote caller-supplied data to world truth, imply unrestricted generalization.",
+        "oracle": "Five real source functions, matched source owners, ablation limits.",
+        "status": "REQUIRES_SHA_PINNED_NATIVE_PROOF"
+      },
+      {
+        "id": "PV-S04",
+        "layer": "SOURCE",
+        "owner": "README.md",
+        "positive": "Three proof levels SOURCE, TARGET_RUNTIME and EXTERNAL with an explicit guarantee/non-guarantee comparison.",
+        "counterexample": "Mislabel a receipt as verified truth, local CI as independent audit, or regulatory suitability as certified.",
+        "oracle": "Reader-visible bounded guarantees, negative claims, explicit NOT_ATTESTED.",
+        "status": "REQUIRES_SHA_PINNED_NATIVE_PROOF"
+      },
+      {
+        "id": "PV-S05",
+        "layer": "SOURCE",
+        "owner": "docs/INDUSTRIAL_ASSURANCE.md",
+        "positive": "Bank audit, health guideline governance and procurement use cases each state human owner, risk, positive and negative oracle.",
+        "counterexample": "One industry is omitted, bypasses human authority, or implies a live production deployment.",
+        "oracle": "Three complete falsifiable sector contracts, no certification assertion.",
+        "status": "REQUIRES_SHA_PINNED_NATIVE_PROOF"
+      },
+      {
+        "id": "PV-S06",
+        "layer": "SOURCE",
+        "owner": "docs/INDEX.md",
+        "positive": "Root -> index/register/owner in at most two Markdown hops, every specialist has one authoritative owner.",
+        "counterexample": "A historical or generated file becomes a competing authority; a path is broken or missing.",
+        "oracle": "Exhaustive Markdown register, one normative roadmap, owner-preserving links.",
+        "status": "REQUIRES_SHA_PINNED_NATIVE_PROOF"
+      },
+      {
+        "id": "PV-S07",
+        "layer": "SOURCE",
+        "owner": "README.md",
+        "positive": "Expanded but bounded README remains under 1800 words and preserves working quickstart, support and license truth.",
+        "counterexample": "Word cap exceeded, support omitted, API/run claims invented or first-screen value displaced.",
+        "oracle": "README <1800 words, product-first introduction and exact current reader-test requirements.",
+        "status": "REQUIRES_SHA_PINNED_NATIVE_PROOF"
+      },
+      {
+        "id": "PV-T01",
+        "layer": "TARGET_RUNTIME",
+        "owner": "test/cognitive-documentation-contract.test.mjs",
+        "positive": "Native assertions tie the root's decision sequence to source symbols, linked documentation and the explicit assurance lattice.",
+        "counterexample": "Remove one necessary claim or point to a missing owner while tests remain green.",
+        "oracle": "Named positive source-native test on exact PR HEAD, no skipped oracle.",
+        "status": "REQUIRES_SHA_PINNED_NATIVE_PROOF"
+      },
+      {
+        "id": "PV-T02",
+        "layer": "TARGET_RUNTIME",
+        "owner": "test/cognitive-documentation-contract.test.mjs",
+        "positive": "Independent physical changes to temporary source documents are rejected and neutral restoration passes.",
+        "counterexample": "An unsupported superiority claim, missing diagram or missing proof level survives mutation.",
+        "oracle": "Real mutated bytes, expected failure and zero unaccounted mutation survivors.",
+        "status": "REQUIRES_SHA_PINNED_NATIVE_PROOF"
+      },
+      {
+        "id": "PV-T03",
+        "layer": "TARGET_RUNTIME",
+        "owner": ".github/workflows/ci.yml",
+        "positive": "On final authenticated PR SHA, all required GitHub native tests, build integrity and falsification complete successfully.",
+        "counterexample": "An older green SHA or partial check is treated as final acceptance.",
+        "oracle": "Required GitHub status and native test receipts on exact final HEAD.",
+        "status": "REQUIRES_SHA_PINNED_NATIVE_PROOF"
+      },
+      {
+        "id": "PV-E01",
+        "layer": "EXTERNAL",
+        "owner": "README.md",
+        "positive": "Independent humanist and engineering readers explain the value, five-step cycle and guarantee limits without external coaching.",
+        "counterexample": "A reader interprets source hashes as truth or mistakes optional provider for an installed ChatGPT route.",
+        "oracle": "Two independent readers, zero critical authority errors; comprehension goal >=90% of predeclared questions.",
+        "status": "BLOCKED_EXTERNAL"
+      },
+      {
+        "id": "PV-E02",
+        "layer": "EXTERNAL",
+        "owner": "docs/V6_SAME_LLM_COORDINATION.md",
+        "positive": "Blinded independent study compares same unwrapped LLM, competent same-model memory/RAG control and iKant with matched evidence and resources.",
+        "counterexample": "Gains result solely from unequal retrieval, hidden prompt differences or excessive abstention.",
+        "oracle": "Pre-registered paired evaluation, uncertainty intervals, correct-abstention and cost accounting.",
+        "status": "BLOCKED_EXTERNAL"
+      },
+      {
+        "id": "PV-E03",
+        "layer": "EXTERNAL",
+        "owner": "docs/INDUSTRIAL_ASSURANCE.md",
+        "positive": "Domain specialists and owners accept intended purpose, evidence authenticity, privacy/security and human authority per sector.",
+        "counterexample": "Local positive tests marketed as DORA, clinical or procurement conformance.",
+        "oracle": "External bank/health/procurement owner decision; until then BLOCKED_EXTERNAL.",
+        "status": "BLOCKED_EXTERNAL"
+      }
+    ],
+    "limits": {
+      "readme_max_words_exclusive": 1800,
+      "first_screen_value_words": 120,
+      "main_diagrams_min": 1,
+      "industry_scenarios": 3,
+      "markdown_hops": 2
+    },
+    "current_result": "BLOCKED_EXTERNAL",
+    "note": "External accuracy, net improvement, industry conformance, deployments and human-reader acceptance have not been independently measured. The original 13 leaves remain unchanged."
+  }
 }

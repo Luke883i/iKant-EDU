@@ -19,7 +19,7 @@ export function verifyReaderDod(c){
     c?.current_result!=='BLOCKED_EXTERNAL')
   errors.push('DOC_FORGED_GLOBAL_PASS');
  const limits=c?.limits||{};
- if(limits.max_readme_words_exclusive!==1000||limits.max_markdown_hops!==2||
+ if(limits.max_readme_words_exclusive!==1800||limits.max_markdown_hops!==2||
     limits.one_canonical_roadmap!=='contracts/canonical-roadmap.json'||
     limits.canonical_gold!=='ontology.json'||
     limits.canonical_project_prompt!=='project/PROMPT.md')
@@ -80,7 +80,7 @@ export function verifyReaderDod(c){
 }
 export function verifyFirstReader(readme,index,hasLicense=false){
  const errors=[];
- if(readme.split(/\s+/).length>=1000)errors.push('DOC_README_TOO_LONG');
+ if(readme.split(/\s+/).length>=1800)errors.push('DOC_README_TOO_LONG');
  for(const p of ['## Two black boxes','## The value proposition',
   '## Product, software, repository','## Run the actual software'])
   if(!readme.includes(p))errors.push('DOC_README_MISSING_PRODUCT:'+p);
