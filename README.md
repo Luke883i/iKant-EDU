@@ -34,7 +34,7 @@ The testable hypothesis is **fewer unjustified admissions and more reconstructib
 **Figure 1 — same LLM, different governance (logical view):**
 
 ```mermaid
-flowchart TD
+flowchart LR
     Q["Question and attributed sources"] --> C["iKant: evidence, memory, constraints"]
     C --> L["Optional LLM: candidate words"]
     L --> D["Local decision: answer / verify / abstain"]

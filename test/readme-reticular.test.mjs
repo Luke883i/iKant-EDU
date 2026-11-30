@@ -168,7 +168,9 @@ test('DOD reticular: deliberate gate and leaf cycles are refuted',()=>{
 test('S2 epistemic-semantic claim states the cost and comparative falsifier',()=>{
  const s=readme();
  assert.match(s,/admission opacity|admission boundary/i);
- assert.match(s,/baseline|unwrapped LLM/i);
+ assert.match(s,/Compared with the \*\*same unwrapped LLM\*\* on the same requests/i,
+  'The comparator must be the same unwrapped LLM, not a stronger model or generic RAG baseline');
+ assert.doesNotMatch(s,/different stronger LLM/i,'unfair baseline must be rejected');
  assert.match(s,/false refusals/i);
  assert.match(s,/latency/i);
  assert.match(s,/independent.*(evaluation|measurement|assessor)/i);
