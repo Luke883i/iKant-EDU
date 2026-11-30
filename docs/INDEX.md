@@ -69,3 +69,8 @@ This index uses the four [Diátaxis](https://diataxis.fr/start-here/) needs—**
 - [Runtime and adapters](../src/)
 
 `project/PROMPT.md` is the unique Project prompt; **no `PROMPT.txt` duplicate** exists by design. No file in this index changes ChatGPT permissions, grants effects or installs a native runner.
+
+## Repository maintenance and cognitive terminology
+
+- [Functional responsibilities](COGNITIVE_RESPONSIBILITIES.md) — human-readable cognitive roles, legacy Gold compatibility.
+- [Repository simplification decisions](REPOSITORY_SIMPLIFICATION.md) — audited archive/rename/keep decisions and evidence boundaries.

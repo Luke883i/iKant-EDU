@@ -75,7 +75,7 @@ Local receipts establish scoped admission, refusal and state, **not** independen
 | **Development history and document map** | [Trajectory of PR1–46](docs/DEVELOPMENT_TRAJECTORY.md), [complete Markdown register](docs/DOCUMENTATION_REGISTER.md), [first developer](docs/MCP_FIRST_DEVELOPER.md). |
 | **K1 — ricevute pubbliche e build attestata** | [Dossier con oracoli e limiti](docs/K1_ASSURANCE.md), [contratto AND](contracts/k1-global-dod.json). K1 ancora OPEN fino alla verifica firmata e alla revisione indipendente. |
 | **Reticolo cognitivo AUDIT4** | [Annex integrale](docs/AUDIT4_ABSORPTION.md), [42 DoD e 39 finding](contracts/audit4-reflection2-source.json) — subordinati alla roadmap unica; nessun esito esterno automaticamente acquisito. |
-| Cognitive responsibilities and generated reference | [Ontology](ontology.json), [Gold Atlas](docs/REFERENCE_GOLD_ATLAS.md) |
+| Cognitive responsibilities and generated reference | [Functional responsibilities](docs/COGNITIVE_RESPONSIBILITIES.md), [Ontology](ontology.json), [Gold Atlas](docs/REFERENCE_GOLD_ATLAS.md) |
 | Runtime and source-scoped assurance | [Core](src/core.mjs), [engineering assurance](docs/SELF_MODEL_ASSURANCE.md) |
 | Operator-signed local admission, independent review and its limits | [Scoped governance experiment](docs/LOCAL_GOVERNANCE_TRUST_BOUNDARY.md) |
 | Local independence engineering: keys, source, recovery, ingress | [Four-gate sovereignty protocol](docs/SOVEREIGNTY_ENGINEERING_PROTOCOL.md) |

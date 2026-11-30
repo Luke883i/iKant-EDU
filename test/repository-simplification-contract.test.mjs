@@ -1,0 +1,169 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync,existsSync} from 'node:fs';
+import {resolve,dirname,join} from 'node:path';
+import {fileURLToPath} from 'node:url';
+import {createHash} from 'node:crypto';
+import {spawnSync} from 'node:child_process';
+
+const ROOT=resolve(dirname(fileURLToPath(import.meta.url)),'..');
+const MANIFEST='contracts/repository-simplification-decisions.json';
+const read=p=>readFileSync(join(ROOT,p),'utf8');
+const load=()=>JSON.parse(read(MANIFEST));
+const gitBlob=bytes=>{const b=Buffer.isBuffer(bytes)?bytes:Buffer.from(bytes);return createHash('sha1').update(`blob ${b.length}\0`).update(b).digest('hex');};
+const archived=['P0_ONESHELL_FIELD_GATE.md','PR15_ONESHELL_VOICE_V2.md','R12_CORA_COGNITIVE_CONTRACT.md','V4_CORA_CONVERGENCE.md','V4_CORA_DOD_EXECUTION.md'];
+const business={
+ 'k2-lineage-check.mjs':'source-provenance-check.mjs',
+ 'k2-precommit-check.mjs':'forecast-commitment-check.mjs',
+ 'k2-cognitive-delta-check.mjs':'evidence-based-belief-revision-check.mjs',
+ 'k2-cognitive-consumer-check.mjs':'revision-impact-on-decisions-check.mjs'
+};
+const native={
+ 'test/k2-lineage-contract.test.mjs':'test/source-provenance-contract.test.mjs',
+ 'test/k2-precommit-contract.test.mjs':'test/forecast-commitment-contract.test.mjs',
+ 'test/k2-cognitive-delta-contract.test.mjs':'test/evidence-based-belief-revision-contract.test.mjs',
+ 'test/k2-cognitive-consumer-contract.test.mjs':'test/revision-impact-on-decisions-contract.test.mjs'
+};
+const allowedChanged=new Set([
+ 'README.md','docs/INDEX.md','docs/DOCUMENTATION_REGISTER.md',
+ 'contracts/architecture-census-receipt.json',
+ 'docs/K2_PRECOMMIT_ASSURANCE.md','docs/K2_COGNITIVE_CONSUMER_ASSURANCE.md',
+ '.github/workflows/ci.yml',
+ ...archived.map(p=>'docs/'+p),...Object.keys(business).map(p=>'scripts/'+p),
+ ...Object.keys(native)
+]);
+function validate(c){
+ const errors=[];
+ if(c?.schema!=='ikant-repository-simplification-decisions/1'||c?.status!=='SOURCE_SCOPED_NOT_GLOBAL_ACCEPTANCE')errors.push('CENSUS_FALSE_SCHEMA_OR_APPROVAL');
+ if(c?.baseline?.commit!=='f87bae3d174cb5f6649f70ede563724bf819dcff'||
+    c?.baseline?.tree!=='2ec295ae7b5a9337c4933ad3f349908b35a8b033'||
+    c?.baseline?.tracked!==315)errors.push('BASELINE_DRIFT');
+ if(c?.global_and?.length!==10||new Set(c.global_and).size!==10||
+    c?.no_global_acceptance_without?.length!==3)errors.push('AND_DOD_LEAF_LOSS');
+ if(!Array.isArray(c.objects)||c.objects.length!==315)errors.push('MISSING_OBJECT');
+ const paths=new Set();
+ for(const row of c.objects??[]){
+  if(!Array.isArray(row)||row.length!==5){errors.push('BAD_ROW_SHAPE');continue;}
+  const [path,sha,decision,count]=row;
+  if(typeof path!=='string'||path.startsWith('/')||path.includes('..'))errors.push('UNSAFE_OBJECT_PATH');
+  if(paths.has(path))errors.push('DUPLICATE_OBJECT_PATH');
+  paths.add(path);
+  if(!/^[a-f0-9]{40}$/.test(sha)||!Number.isInteger(count)||count<0)errors.push('BAD_SOURCE_EVIDENCE');
+  if(!Object.hasOwn(c?.decision_codes??{},decision))errors.push('UNKNOWN_DECISION_CODE');
+ }
+ if(!c.objects?.some(row=>row[0]==='src/core.mjs')||!c.objects?.some(row=>row[0]==='ontology.json'))errors.push('PRODUCT_OWNERS_ABSENT');
+ return [...new Set(errors)];
+}
+const rows=()=>new Map(load().objects.map(r=>[r[0],r]));
+const code=(path)=>load().decision_codes[rows().get(path)?.[2]]?.decision;
+
+test('SIMPLIFY 01 every 315 baseline file has a unique disposition, never global approval',()=>{
+ assert.deepEqual(validate(load()),[]);
+ assert.equal(load().objects.filter(x=>x[3]===0).length>0,true);
+});
+test('SIMPLIFY 02 physical source check: every unmodified object retains its original Git blob',()=>{
+ const exceptions=[];
+ for(const [path,sha] of load().objects){
+  if(allowedChanged.has(path))continue;
+  const target=join(ROOT,path);
+  assert.ok(existsSync(target),'UNEXPECTED_DELETION:'+path);
+  const actual=gitBlob(readFileSync(target));
+  if(actual!==sha)exceptions.push(path);
+ }
+ assert.deepEqual(exceptions,[],'UNDECLARED_ORIGINAL_BLOB_DRIFT');
+});
+test('SIMPLIFY 03 five archival documents preserve original Git evidence and compatibility URLs',()=>{
+ const reg=read('docs/DOCUMENTATION_REGISTER.md');
+ for(const name of archived){
+  const source='docs/'+name,archive='archive/legacy/docs/'+name;
+  assert.equal(code(source),'ARCHIVED_WITH_COMPATIBILITY_URL');
+  let body=read(archive);
+  if(name==='V4_CORA_CONVERGENCE.md'){
+   assert.ok(body.includes('](../../../contracts/v4-convergence-dod.json)'));
+   body=body.replace('](../../../contracts/v4-convergence-dod.json)','](../contracts/v4-convergence-dod.json)');
+  }
+  assert.equal(gitBlob(body),rows().get(source)[1],'ARCHIVE_LOST_ORIGINAL_BYTES:'+source);
+  assert.ok(read(source).includes(`](../archive/legacy/docs/${name})`),'COMPATIBILITY_LINK_MISSING:'+source);
+  assert.ok(read(source).includes(rows().get(source)[1]),'ORIGINAL_GIT_SHA_MISSING:'+source);
+  assert.equal(reg.split(`[archive/legacy/docs/${name}]`).length,2,'ARCHIVE_REGISTER_DUPLICATED_OR_MISSING:'+name);
+ }
+ for(const path of ['docs/MCP_RELEASE_READINESS.md','docs/MCP_R10_RELEASE_GATE.md','docs/PR3_SESSION_CHAT_LOCAL_VISUAL.md']){
+  assert.equal(code(path),'DEFER_ARCHIVE_ACTIVE_SCRIPT_OR_TEST');
+  assert.equal(gitBlob(read(path)),rows().get(path)[1]);
+ }
+});
+test('SIMPLIFY 04 source and test migrations use real business paths and preserve original test bytes',()=>{
+ for(const [oldName,newName] of Object.entries(business)){
+  const old='scripts/'+oldName,newPath='scripts/'+newName;
+  assert.equal(code(old),'BUSINESS_CANONICAL_LEGACY_CLI');
+  assert.equal(gitBlob(read(newPath)),rows().get(old)[1],'BUSINESS_IMPLEMENTATION_CHANGED:'+old);
+  assert.ok(read(old).includes(`export * from './${newName}'`),'LEGACY_ESM_IMPORT_LOST:'+old);
+ }
+ for(const [old,newPath] of Object.entries(native)){
+  assert.equal(code(old),'BUSINESS_RENAME_BYTE_IDENTICAL');
+  assert.ok(!existsSync(join(ROOT,old)),'OLD_TEST_NOT_RENAMED:'+old);
+  assert.equal(gitBlob(read(newPath)),rows().get(old)[1],'NATIVE_TEST_ORACLE_CHANGED:'+old);
+ }
+});
+test('SIMPLIFY 05 business and legacy CLI output/exit are identical for all four independent domains',{timeout:30000},()=>{
+ for(const [oldName,newName] of Object.entries(business)){
+  const run=name=>spawnSync(process.execPath,[join(ROOT,'scripts',name)],{cwd:ROOT,encoding:'utf8',timeout:12000});
+  const old=run(oldName),now=run(newName);
+  assert.equal(old.error,undefined,'LEGACY_CLI_ERROR:'+oldName);
+  assert.equal(now.error,undefined,'BUSINESS_CLI_ERROR:'+newName);
+  assert.equal(now.status,old.status,'CLI_EXIT_MISMATCH:'+newName);
+  assert.equal(now.stdout,old.stdout,'CLI_OUTPUT_MISMATCH:'+newName);
+  assert.equal(now.stderr,old.stderr,'CLI_ERRORS_MISMATCH:'+newName);
+ }
+});
+test('SIMPLIFY 06 workflow signer and cognitive product boundaries remain byte-identical',()=>{
+ for(const [path,sha] of load().objects){
+  if(path.startsWith('src/')||path==='ontology.json'||path.startsWith('.github/workflows/')&&path!=='.github/workflows/ci.yml'){
+   assert.equal(gitBlob(readFileSync(join(ROOT,path))),sha,'CRITICAL_SOURCE_MODIFIED:'+path);
+  }
+ }
+ const workflow=read('.github/workflows/ci.yml');
+ const older=['k2-lineage-check','k2-precommit-check','k2-cognitive-delta-check','k2-cognitive-consumer-check'];
+ for(const x of older)assert.ok(!workflow.includes(`node scripts/${x}.mjs`),'STALE_CI_ENTRYPOINT:'+x);
+ for(const x of Object.values(business))assert.ok(workflow.includes('scripts/'+x),'MISSING_BUSINESS_CI_CHECK:'+x);
+ assert.ok(read('.github/workflows/k1-provenance.yml').includes('Build Integrity and Provenance'));
+});
+test('SIMPLIFY 07 current human entrypoints disclose Gold compatibility and hierarchy',()=>{
+ const docs=read('docs/COGNITIVE_RESPONSIBILITIES.md'),readme=read('README.md');
+ const register=read('docs/DOCUMENTATION_REGISTER.md');
+ assert.ok(docs.includes('17 functional responsibilities'));
+ for(const name of ['goldId','GOLD_IDS','ontology.json','not a recommended naming scheme'])assert.ok(docs.includes(name));
+ assert.ok(readme.includes('docs/COGNITIVE_RESPONSIBILITIES.md'));
+ for(const p of ['docs/COGNITIVE_RESPONSIBILITIES.md','docs/REPOSITORY_SIMPLIFICATION.md'])
+  assert.equal(register.split('['+p+']').length,2,'DOC_REGISTRY_ENTRY_MISSING:'+p);
+});
+test('SIMPLIFY 08 negative: a missing, duplicated or unauthorized source row is rejected',()=>{
+ const a=load();a.objects.pop();assert.ok(validate(a).includes('MISSING_OBJECT'));
+ const b=load();b.objects[0]=[...b.objects[1]];assert.ok(validate(b).includes('DUPLICATE_OBJECT_PATH'));
+ const c=load();c.objects[0][1]='a'.repeat(39);assert.ok(validate(c).includes('BAD_SOURCE_EVIDENCE'));
+ const d=load();d.objects[0][2]='UNAUTHORIZED';assert.ok(validate(d).includes('UNKNOWN_DECISION_CODE'));
+ const e=load();e.status='PASS_GLOBAL';assert.ok(validate(e).includes('CENSUS_FALSE_SCHEMA_OR_APPROVAL'));
+});
+test('SIMPLIFY 09 negative: the source cannot remove a required AND dependency',()=>{
+ const a=load();a.global_and.pop();assert.ok(validate(a).includes('AND_DOD_LEAF_LOSS'));
+ const b=load();b.no_global_acceptance_without=[];assert.ok(validate(b).includes('AND_DOD_LEAF_LOSS'));
+});
+
+
+test('SIMPLIFY 10 counted reduction of active historical dossiers is real, not a Git-file reduction',()=>{
+ const original=[2723,2517,5766,5092,6990].reduce((a,b)=>a+b,0);
+ const active=archived.reduce((n,name)=>n+Buffer.byteLength(read('docs/'+name)),0);
+ const archiveBytes=archived.reduce((n,name)=>n+Buffer.byteLength(read('archive/legacy/docs/'+name)),0);
+ assert.equal(original,23088);
+ assert.ok(active<=3000,'ACTIVE_COMPATIBILITY_SURFACE_NOT_REDUCED');
+ assert.ok(archiveBytes>=23000,'ARCHIVE_EVIDENCE_WAS_REMOVED');
+ assert.ok(original-active>=20000,'HISTORICAL_NAVIGATION_NOT_SIMPLIFIED');
+});
+
+test('SIMPLIFY 11 exact CI and specialist docs use business source checks',()=>{
+ const ci=read('.github/workflows/ci.yml');
+ for(const name of Object.values(business))
+  assert.ok(ci.includes('node scripts/'+name),'CI_BUSINESS_ENTRYPOINT_MISSING:'+name);
+ assert.ok(read('docs/K2_PRECOMMIT_ASSURANCE.md').includes('scripts/forecast-commitment-check.mjs'));
+ assert.ok(read('docs/K2_COGNITIVE_CONSUMER_ASSURANCE.md').includes('scripts/revision-impact-on-decisions-check.mjs'));
+});
