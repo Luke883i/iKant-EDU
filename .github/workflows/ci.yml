@@ -60,6 +60,22 @@ jobs:
       # Actual source modifications are a different experiment from 100k masks.
       - name: Focus shadow 20 physical source mutations (voting)
         run: python3 scripts/focus-shadow-falsify.py
+      # S2A+ is a separate, voting, post-PR61 finite study; never a model-quality claim.
+      - name: S2A+ competitive one-million semantic trial matrix (voting)
+        shell: bash
+        run: |
+          set -o pipefail
+          node scripts/s2aplus-million.mjs --count=1000000 --output="$RUNNER_TEMP/s2aplus-million-report.json" > "$RUNNER_TEMP/s2aplus-million-stdout.json"
+          node -e "const r=require(process.argv[1]); const c=Object.values(r.counts); if(r.count!==1000000||r.digest_sha256!=='8cadb2e4765ad2eafea6f359a77dc1a6062ee2a3cf73464ba6922f1206d50327'||r.invariants.violations!==0||c.some(x=>x.right+x.false_admission+x.false_refusal!==1000000)||r.conclusion!=='BENEFIT_NOT_ATTESTED_PROMOTION_BLOCKED'||r.real_host_chatgpt_llm_baseline!=='NOT_RUN_NO_API_OR_AUTHENTICATED_HOST_BATCH_RUNNER'||!r.falsifier.C_false_admission_counterexample||r.mode_audit?.schema!=='ikant-s2aplus-disjoint-mode-ledger/1'||r.mode_audit?.winner_on_cognitive_utility!=='NOT_ESTABLISHED'||r.mode_audit?.disjoint_partitions?.C?.expected_answer_returned_verify!==74914||r.mode_audit?.disjoint_partitions?.C?.expected_answer_returned_nonbinary!==0||r.mode_audit?.disjoint_partitions?.C?.expected_verify_returned_nonbinary!==24964||r.mode_audit?.by_label_and_mode?.C?.VERIFY?.WEIGH_ALTERNATIVES!==24964)process.exit(1);" "$RUNNER_TEMP/s2aplus-million-report.json"
+      - name: S2A+ 27 physical source mutants (voting)
+        run: python3 scripts/s2aplus-falsify.py
+      - name: Upload bounded S2A+ experiment evidence
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: s2aplus-competitive-million-${{ github.sha }}
+          path: ${{ runner.temp }}/s2aplus-million-report.json
+          retention-days: 7
       - name: Upload bounded focus-shadow benchmark evidence
         if: success()
         uses: actions/upload-artifact@v4
