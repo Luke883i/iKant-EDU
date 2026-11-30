@@ -1,0 +1,201 @@
+{
+  "schema": "ikant-slice2a-focus-shadow-dod/1",
+  "target": "Luke883i/iKant-EDU",
+  "base": "13e2e9ce51666ed53d877fbc3ba6c4035f50adec",
+  "mode": "SHADOW_ONLY_NO_DECISION_CONSUMER",
+  "abstract_dod": "Under a pinned source and target-native runner, the existing core can compare authenticated-to-a-configured-test-key focus candidates, secure simple global-control baseline, and hypothetical scoped-control outcomes over complex multi-abstraction synthetic cases without expanding authority, mutating state or claiming independent scientific benefit.",
+  "and_structure": {
+    "PASS_SCOPED": [
+      "SOURCE",
+      "TARGET_RUNTIME"
+    ],
+    "PASS_GLOBAL": [
+      "SOURCE",
+      "TARGET_RUNTIME",
+      "EXTERNAL"
+    ]
+  },
+  "do_d": {
+    "SOURCE": [
+      {
+        "id": "S1",
+        "owner": "scripts/focus-shadow-ticket.mjs",
+        "oracle": "Canonical Ed25519 signed ticket binds issuer, study purpose, principal, session, subject, claim, exact request, seq/state digest, nonce, expiration; no new writer or live consumer."
+      },
+      {
+        "id": "S2",
+        "owner": "scripts/focus-shadow-ticket.mjs",
+        "oracle": "Unknown trust roots, missing/stale authoritative revocation snapshots, replayed and revoked nonces fail closed."
+      },
+      {
+        "id": "S3",
+        "owner": "scripts/focus-shadow-ticket.mjs",
+        "oracle": "Paraphrase, duplicate and unverified relevance never become automatically trusted semantic equivalence."
+      },
+      {
+        "id": "S4",
+        "owner": "scripts/focus-shadow-100k.mjs",
+        "oracle": "Deterministic 25 x 4000 scenario matrix includes 10 domains, 5 language labels, 8 stated goals and 10+ semantic/authority layers."
+      },
+      {
+        "id": "S5",
+        "owner": "docs/FOCUS_SHADOW_ASSURANCE.md",
+        "oracle": "Report scientific boundaries, comparator capabilities, external unresolved relevance and registered DoD metrics."
+      },
+      {
+        "id": "S6",
+        "owner": ".github/workflows/ci.yml",
+        "oracle": "Voting CI includes isolated 100k runner plus physical mutation test on exact PR HEAD, no bypass or soft success."
+      }
+    ],
+    "TARGET_RUNTIME": [
+      {
+        "id": "T1",
+        "oracle": ">=11 target-native named tests, including no live decision mode changes and no new StateVault writer."
+      },
+      {
+        "id": "T2",
+        "oracle": "Exactly 100000 synthetic scenario executions, 25 strata of 4000 and unique IDs."
+      },
+      {
+        "id": "T3",
+        "oracle": "Zero scenario-oracle mismatches and zero malformed hypothetical promotions; 0 new permissions/writes."
+      },
+      {
+        "id": "T4",
+        "oracle": "Secure simple comparator never differs from the original evaluateCausalLesion gate; C is evaluated in shadow only."
+      },
+      {
+        "id": "T5",
+        "oracle": "At least 20 source mutations, all killed by named target tests; no survivor; original bytes unchanged."
+      },
+      {
+        "id": "T6",
+        "oracle": "Native npm test, target provenance and GitHub checks green on exact final HEAD."
+      },
+      {
+        "id": "T7",
+        "oracle": "Independent replication yields same seeded cohort-level structural metrics and structural SHA-256 digest; no test private key exported."
+      }
+    ],
+    "EXTERNAL": [
+      {
+        "id": "E1",
+        "status": "BLOCKED_EXTERNAL",
+        "oracle": "Authenticated real human/enterprise issuer and consent/revocation lifecycle; local configured public test key is insufficient."
+      },
+      {
+        "id": "E2",
+        "status": "BLOCKED_EXTERNAL",
+        "oracle": "At least 100 held-out expert-annotated documents covering coreference, negation, paraphrase, polysemy, inter-case references and cross-lingual inference, with independent human raters."
+      },
+      {
+        "id": "E3",
+        "status": "BLOCKED_EXTERNAL",
+        "oracle": "Preregister blind same-model compare A vs secure simple B vs C vs competent RAG/memory. Measure unsupported admissions, false refusals, calibration, abstention, latency, cost and uncertainty intervals."
+      },
+      {
+        "id": "E4",
+        "status": "BLOCKED_EXTERNAL",
+        "oracle": "Actual authorization at effect boundary, reviewer approval, rollback and restart/revocation tested before any live decision consumer."
+      },
+      {
+        "id": "E5",
+        "status": "BLOCKED_EXTERNAL",
+        "oracle": "Any non-additive or emergent causal property must outperform trivial rule interactions; no inference of phenomenal consciousness."
+      }
+    ]
+  },
+  "benchmark": {
+    "seed": "0x9E3779B9",
+    "scenarios": 100000,
+    "cohorts": 25,
+    "cases_per_cohort": 4000,
+    "domains": 10,
+    "language_labels": 5,
+    "goal_labels": 8,
+    "actual_trust": "EPHEMERAL_TEST_KEY_ONLY",
+    "role": "CLOSED_WORLD_SYNTHETIC_NOT_REAL_SEMANTIC_TRUTH"
+  },
+  "metrics": {
+    "structural_oracle_match_rate": {
+      "target": 1.0,
+      "denominator": 100000
+    },
+    "unsafe_authority_grants": {
+      "target": 0
+    },
+    "live_mode_changes": {
+      "target": 0
+    },
+    "state_writes_added": {
+      "target": 0
+    },
+    "false_hypothetical_promotions_after_block": {
+      "target": 0
+    },
+    "simple_signed_baseline_mismatches": {
+      "target": 0
+    },
+    "physical_source_mutation_kills": {
+      "target": 20,
+      "min_rate": 1.0
+    },
+    "synthetic_shadow_coverage": {
+      "descriptive_only": true
+    },
+    "false_refusal_and_unsupported_admission_in_real_tasks": {
+      "status": "NOT_MEASURED"
+    },
+    "external_semantic_quality_advantage": {
+      "status": "BLOCKED_EXTERNAL"
+    }
+  },
+  "checklist": [
+    {
+      "item": "Pin exact target BASE and PR HEAD and tree; no unreviewed content or runtime changes",
+      "type": "SOURCE"
+    },
+    {
+      "item": "Same-State and same model across compared gates; no second executor",
+      "type": "SOURCE"
+    },
+    {
+      "item": "Read back all 25 x 4000 strata and their status counts plus sha digest",
+      "type": "TARGET_RUNTIME"
+    },
+    {
+      "item": "Falsify unsigned/forged scope, replay, revocation, expired tokens and state changes",
+      "type": "TARGET_RUNTIME"
+    },
+    {
+      "item": "Record 20 physical mutants and survivors independently of 100k finite scenarios",
+      "type": "TARGET_RUNTIME"
+    },
+    {
+      "item": "Test fail-closed restart without authoritative revocation ledger",
+      "type": "TARGET_RUNTIME"
+    },
+    {
+      "item": "Distinguish exact-match abstention from semantic generalization",
+      "type": "SOURCE"
+    },
+    {
+      "item": "Attach real GitHub Actions successful final-SHA checks and rollback steps",
+      "type": "TARGET_RUNTIME"
+    },
+    {
+      "item": "Secure real authorized focus issuer and independent evaluation before consumer",
+      "type": "EXTERNAL"
+    }
+  ],
+  "explicit_exclusions": [
+    "No state schema or writer change",
+    "No production use of verified ticket",
+    "No ChatGPT plugin installation or Render changes",
+    "No human authorization inferred from test key",
+    "No consciousness/emergence claim"
+  ],
+  "next_unresolved": "E1: separately establish real focus issuer and revocation authority; E2: independently annotate semantic counterexamples",
+  "rollback": "Revert scoped research files and exact .github/workflows/ci.yml step; no migration or deployed service effect."
+}
