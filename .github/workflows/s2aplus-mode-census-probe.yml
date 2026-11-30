@@ -1,0 +1,33 @@
+name: Temporary S2A+ disjoint-mode census readback
+on:
+  push:
+    branches:
+      - research/s2aplus-competitive-million-20261130
+permissions:
+  contents: read
+jobs:
+  source-census:
+    runs-on: ubuntu-latest
+    outputs:
+      receipt: ${{ steps.calculate.outputs.receipt }}
+      modes: ${{ steps.calculate.outputs.modes }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - id: calculate
+        shell: bash
+        run: |
+          git rm -f .github/workflows/s2aplus-mode-census-probe.yml
+          node scripts/architecture-census.mjs --write
+          echo "receipt=$(node -e "const c=require('./contracts/architecture-census-receipt.json'); console.log([c.files,c.phase_names,c.edges,c.named_symbols,c.dynamic_unknowns,c.census_sha256,c.strategy_sha256].join(':'))")" >> "$GITHUB_OUTPUT"
+          echo "modes=DISJOINT_A_B_C" >> "$GITHUB_OUTPUT"
+  readback:
+    needs: source-census
+    name: "DESTINATION-CENSUS:${{ needs.source-census.outputs.receipt }}"
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "Readback only. No branch or runtime changes."
