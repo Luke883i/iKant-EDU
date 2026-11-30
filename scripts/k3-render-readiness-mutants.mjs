@@ -1,13 +1,9 @@
 #!/usr/bin/env node
-/** Real, isolated Git source mutations for Render ingress and release contracts.
- * Static source gates have bounded authority: not deployment or OAuth proof. */
-import {mkdtempSync,rmSync,readFileSync,writeFileSync} from 'node:fs';
-import {tmpdir} from 'node:os';
-import {resolve,join,dirname} from 'node:path';
+/** Preserve domain-owned source lesions; reuse only isolated execution. */
 import {fileURLToPath} from 'node:url';
-import {spawnSync} from 'node:child_process';
+import {resolve,dirname} from 'node:path';
+import {runGitPhysicalMutants} from './physical-counterexample-laboratory.mjs';
 const root=resolve(dirname(fileURLToPath(import.meta.url)),'..');
-const baseRunner=join(root,'scripts/k3-render-readiness-check.mjs');
 const mutations=[
  {id:'DEFAULT_SEAL_REMOVED',file:'src/render-ingress.mjs',from:"env.IKANT_RENDER_MCP_MODE??'sealed'",to:"env.IKANT_RENDER_MCP_MODE??'gated'",expected:'RENDER_SEAL_DEFAULT_MISSING'},
  {id:'SEALED_MCP_503_REMOVED',file:'src/render-ingress.mjs',from:"if(policy.mode==='sealed'){respond(res,503",to:"if(policy.mode==='gated'){respond(res,503",expected:'RENDER_SEALED_MCP_GUARD_REMOVED'},
@@ -26,41 +22,11 @@ const mutations=[
  {id:'RUNBOOK_FAKE_DEPLOY',file:'docs/MCP_RENDER_GATES.md',from:'DEFAULT_SEALED_NOT_DEPLOYED',to:'DEPLOYED_AND_ACCEPTED',expected:'RENDER_BOUNDARY_DOC_DRIFT'},
  {id:'CI_RENDER_ORACLE_REMOVED',file:'.github/workflows/ci.yml',from:'run: node scripts/k3-render-readiness-check.mjs',to:'run: echo NO_RENDER_CHECK',expected:'RENDER_CI_GATE_MISSING'}
 ];
-const call=(dir,cmd,args,timeout=30000)=>spawnSync(cmd,args,{cwd:dir,encoding:'utf8',timeout,maxBuffer:1024*1024});
-const survivors=[];const details=[];
-for(const m of mutations){
- const dir=mkdtempSync(join(tmpdir(),'ikant-render-git-mutation-'));
- try{
-  const copied=call(root,'git',['clone','--local','-q',root,dir]);
-  if(copied.status!==0){survivors.push({id:m.id,reason:'CLONE_FAILED'});continue;}
-  call(dir,'git',['config','user.email','render-falsifier@invalid.example']);
-  call(dir,'git',['config','user.name','Render Falsification']);
-  const beforeTree=call(dir,'git',['rev-parse','HEAD^{tree}']).stdout.trim();
-  const positive=call(dir,process.execPath,[baseRunner,'--root='+dir]);
-  if(positive.status!==0||!positive.stdout.includes('PASS_SCOPED_SOURCE_ONLY')){
-   survivors.push({id:m.id,reason:'POSITIVE_PREIMAGE_NOT_GREEN',details:(positive.stdout+positive.stderr).slice(-250)});continue;
-  }
-  const file=join(dir,m.file);const original=readFileSync(file,'utf8');let changed;
-  if(m.transform)changed=JSON.stringify(m.transform(JSON.parse(original)),null,2)+'\n';
-  else{
-   if(original.split(m.from).length!==2){survivors.push({id:m.id,reason:'AMBIGUOUS_SOURCE_ANCHOR'});continue;}
-   changed=original.replace(m.from,m.to);
-  }
-  writeFileSync(file,changed);
-  if(file.endsWith('.mjs')&&call(dir,process.execPath,['--check',file]).status!==0){
-   survivors.push({id:m.id,reason:'SYNTAX_INVALID'});continue;
-  }
-  call(dir,'git',['add','-A']);const commit=call(dir,'git',['commit','-qm','counterexample: '+m.id]);
-  const mutatedTree=call(dir,'git',['rev-parse','HEAD^{tree}']).stdout.trim();
-  if(commit.status!==0||mutatedTree===beforeTree){survivors.push({id:m.id,reason:'NO_PHYSICAL_GIT_CHANGE'});continue;}
-  const negative=call(dir,process.execPath,[baseRunner,'--root='+dir]);
-  const stderr=negative.stderr??'';
-  if(negative.status!==1||!stderr.includes(m.expected))
-   survivors.push({id:m.id,reason:'SURVIVED_OR_WRONG_ORACLE',observed:stderr.slice(-180)});
-  else details.push({id:m.id,expected:m.expected,outcome:'KILLED'});
- }finally{rmSync(dir,{recursive:true,force:true});}
-}
+
+const {survivors,killed}=runGitPhysicalMutants({root,mutations,
+ checker:'scripts/k3-render-readiness-check.mjs',tempPrefix:'ikant-render-git-mutation-'});
 const report={schema:'ikant-render-physical-git-mutations/1',total:mutations.length,
- killed:details.length,survivors,scope:'SOURCE_CONTRACT_NOT_LIVE_RENDER',results:details};
+ killed:killed.length,survivors,scope:'SOURCE_CONTRACT_NOT_LIVE_RENDER',
+ results:killed.map(({id,expected,outcome})=>({id,expected,outcome}))};
 console.log(JSON.stringify(report));
 if(survivors.length)process.exitCode=1;

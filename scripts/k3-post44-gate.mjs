@@ -6,8 +6,6 @@ import {resolve,dirname} from 'node:path';
 import {fileURLToPath} from 'node:url';
 const defaultRoot=resolve(dirname(fileURLToPath(import.meta.url)),'..');
 const root=process.argv.find(a=>a.startsWith('--root='))?.slice(7)??defaultRoot;
-const rd=p=>readFileSync(resolve(root,p),'utf8');
-const js=p=>JSON.parse(rd(p));
 export function checkPost44({dir=root}={}){
  const read=p=>readFileSync(resolve(dir,p),'utf8');
  const json=p=>JSON.parse(read(p));

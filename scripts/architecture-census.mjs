@@ -23,9 +23,7 @@ const isText=path=>/\.(?:mjs|js|json|md|yml|yaml|toml|py|sh|txt|html|css|svg)$/.
 const isHistorical=path=>path.startsWith('contracts/')||path.startsWith('docs/')||path.startsWith('checks/')||path.startsWith('test/');
 const isExternalBoundary=path=>path.startsWith('src/')||path.startsWith('project/')||path.startsWith('integrations/')||path.startsWith('.github/')||['render.yaml','package.json','package-lock.json'].includes(path);
 const family=path=>path.split('/')[0];
-const isPhase=path=>{PHASE.lastIndex=0;return PHASE.test(basename(path,extname(path)));};
 const capturedPhase=path=>{PHASE.lastIndex=0;return uniqueSorted([...basename(path,extname(path)).matchAll(PHASE)].map(x=>x[0].toLowerCase()));};
-const exactSub=(s,sub)=>s.includes(sub);
 
 export function trackedFiles(root=ROOT){
  const result=execFileSync('git',['ls-files','-z'],{cwd:root,encoding:'buffer'}).toString('utf8').split('\0').filter(Boolean);
@@ -124,7 +122,7 @@ export function buildArchitectureCensus({root=ROOT,paths=trackedFiles(root),read
  }
  const byPath=new Map(objects.map(x=>[x.path,x]));
  const edges=[];const edgeKeys=new Set();
- const ambiguous=[];const dynamic=[];
+ const dynamic=[];
  function add(from,to,kind,token,text){
   if(from===to||!pathSet.has(to))return;
   const key=JSON.stringify([from,to,kind]);if(edgeKeys.has(key))return;edgeKeys.add(key);

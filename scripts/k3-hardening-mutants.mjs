@@ -1,13 +1,9 @@
 #!/usr/bin/env node
-/** Finite physical source mutations; every mutant must be valid code, fail the
- * independently named native oracle, and start from a green fresh baseline. */
-import {mkdtempSync,cpSync,mkdirSync,readFileSync,writeFileSync,rmSync} from 'node:fs';
-import {tmpdir} from 'node:os';
-import {join,resolve,dirname} from 'node:path';
+/** The K3 owner retains its independent physical mutation table. */
 import {fileURLToPath} from 'node:url';
-import {spawnSync} from 'node:child_process';
+import {resolve,dirname} from 'node:path';
+import {runNativePhysicalMutants} from './physical-counterexample-laboratory.mjs';
 const root=resolve(dirname(fileURLToPath(import.meta.url)),'..');
-const native=['--test','test/k3-staging-hardening.test.mjs'];
 const mutations=[
  {id:'DEPENDENCY_FAILURE_BYPASS',path:'src/m2-loopback.mjs',
   anchor:'if(!healthy||active>=maxInFlight){send(503,{ready:false});return;}',
@@ -36,35 +32,11 @@ const mutations=[
  {id:'FALSE_PRIVATE_REPO',path:'project/INSTALL_SESSION_CHAT.md',
   anchor:'Repository visibility is PUBLIC',change:'Repository visibility is PRIVATE',expect:'K3H S02'}
 ];
-function run(cwd,args){return spawnSync(process.execPath,args,{cwd,encoding:'utf8',timeout:20000,maxBuffer:2_000_000});}
-function fixture(){
- const dir=mkdtempSync(join(tmpdir(),'ikant-k3h-physical-'));
- for(const folder of ['src','scripts','test','contracts','docs','assets','project'])
-  cpSync(join(root,folder),join(dir,folder),{recursive:true});
- mkdirSync(join(dir,'.github','workflows'),{recursive:true});
- cpSync(join(root,'.github/workflows/ci.yml'),join(dir,'.github/workflows/ci.yml'));
- for(const name of ['ontology.json','package.json'])cpSync(join(root,name),join(dir,name));
- return dir;
-}
-const survivors=[];
-for(const m of mutations){
- const dir=fixture();
- try{
-  const baseline=run(dir,native);
-  if(baseline.status!==0||!baseline.stdout.includes('# fail 0')){
-   survivors.push({id:m.id,status:'BASELINE_NOT_GREEN'});continue;
-  }
-  const path=join(dir,m.path),source=readFileSync(path,'utf8');
-  if(source.split(m.anchor).length!==2){survivors.push({id:m.id,status:'AMBIGUOUS_ANCHOR'});continue;}
-  writeFileSync(path,source.replace(m.anchor,m.change));
-  if(m.path.endsWith('.mjs')&&run(dir,['--check',m.path]).status!==0){
-   survivors.push({id:m.id,status:'SYNTAX_INVALID_MUTANT'});continue;
-  }
-  const negative=run(dir,native),out=negative.stdout+'\n'+negative.stderr;
-  if(!(negative.status!==0&&out.includes('not ok ')&&out.includes(m.expect)&&out.includes('# tests 6')))
-   survivors.push({id:m.id,status:negative.error?'RUN_ERROR':'SURVIVED_OR_WRONG_ORACLE'});
- }finally{rmSync(dir,{recursive:true,force:true});}
-}
+
+const survivors=runNativePhysicalMutants({root,mutations,oracleTest:'test/k3-staging-hardening.test.mjs',
+ folders:['src','scripts','test','contracts','docs','assets','project'],
+ files:['ontology.json','package.json'],copyCI:true,
+ tempPrefix:'ikant-k3h-physical-',expectedTests:6,timeoutMs:20000,maxBuffer:2000000});
 const result={schema:'ikant-k3-hardening-physical-falsification/1',mutants:mutations.length,
  killed:mutations.length-survivors.length,survivors};
 console.log(JSON.stringify(result));

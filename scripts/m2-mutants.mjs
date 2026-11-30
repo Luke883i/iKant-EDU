@@ -1,10 +1,8 @@
 #!/usr/bin/env node
-// Physical source lesions; green named preimage then red target-owned negative oracle.
-import {mkdtempSync,cpSync,copyFileSync,readFileSync,writeFileSync,rmSync} from 'node:fs';
-import {tmpdir} from 'node:os';
-import {join,resolve,dirname} from 'node:path';
+// M2 mutations and named oracles remain owned by the M2 contract.
 import {fileURLToPath} from 'node:url';
-import {spawnSync} from 'node:child_process';
+import {resolve,dirname} from 'node:path';
+import {runNativePhysicalMutants} from './physical-counterexample-laboratory.mjs';
 const root=resolve(dirname(fileURLToPath(import.meta.url)),'..');
 const cases=[
  ['wrong_alg','src/m2-identity.mjs',"header.alg!=='EdDSA'","false&&header.alg!=='EdDSA'",'M2 I01'],
@@ -23,30 +21,13 @@ const cases=[
  ['concurrency_limit_disabled','src/m2-loopback.mjs',"if(active>=maxInFlight){send(429);return;}","if(false){send(429);return;}",'M2 P05'],
  ['occupied_slot_never_released','src/m2-loopback.mjs',"finally{active--;}","finally{active=active;}",'M2 P05']
 ];
-function run(where,name){
- const r=spawnSync(process.execPath,['--test','--test-name-pattern='+name,'test/m2-loopback.test.mjs'],{cwd:where,encoding:'utf8',timeout:22000,maxBuffer:3000000});
- const output=(r.stdout??'')+(r.stderr??'');
- const appeared=output.split('\n').some(x=>(x.startsWith('ok ')||x.startsWith('not ok '))&&x.includes(name));
- const failed=output.split('\n').some(x=>x.startsWith('not ok ')&&x.includes(name));
- return {exit:r.status,appeared,failed,error:r.error?.message??null,tail:output.slice(-450)};
-}
-const results=[];
-for(const [name,path,needle,change,oracle] of cases){
- const dir=mkdtempSync(join(tmpdir(),'ikant-m2-lesion-'));
- try{
-  for(const name of ['src','assets','test'])cpSync(join(root,name),join(dir,name),{recursive:true});
-  for(const file of ['ontology.json','package.json'])copyFileSync(join(root,file),join(dir,file));
-  const before=run(dir,oracle);
-  if(before.exit!==0||!before.appeared){results.push({name,outcome:'BROKEN_PREIMAGE',before});continue;}
-  const source=readFileSync(join(dir,path),'utf8');
-  if(source.split(needle).length!==2){results.push({name,outcome:'INVALID_ANCHOR',occurrences:source.split(needle).length-1});continue;}
-  writeFileSync(join(dir,path),source.replace(needle,change));
-  const syntax=spawnSync(process.execPath,['--check',path],{cwd:dir,encoding:'utf8',timeout:8000});
-  if(syntax.status!==0){results.push({name,outcome:'INVALID_MUTANT_SYNTAX'});continue;}
-  const after=run(dir,oracle);
-  results.push({name,outcome:after.exit!==0&&after.failed?'KILLED':'SURVIVED',...(after.exit!==0&&after.failed?{}:{after})});
- }finally{rmSync(dir,{recursive:true,force:true});}
-}
+
+const mutants=cases.map(([id,path,anchor,change,expect])=>({id,path,anchor,change,expect}));
+const survivors=runNativePhysicalMutants({root,mutations:mutants,
+ oracleTest:'test/m2-loopback.test.mjs',folders:['src','assets','test'],
+ files:['ontology.json','package.json'],tempPrefix:'ikant-m2-lesion-',
+ patterned:true,timeoutMs:22000,maxBuffer:3000000});
+const results=mutants.map(m=>({name:m.id,outcome:survivors.find(s=>s.id===m.id)?.status??'KILLED'}));
 const killed=results.filter(x=>x.outcome==='KILLED').length;
 console.log('RESULTS_JSON='+JSON.stringify({schema:'ikant-m2-physical-mutants/1',total:cases.length,killed,results}));
 if(killed!==cases.length)process.exitCode=1;
