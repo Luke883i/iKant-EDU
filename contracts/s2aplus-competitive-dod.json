@@ -158,7 +158,20 @@
     "binary_proxy_false_refusal_label": "NONANSWER_WHEN_AUTHOR_SAID_ANSWER_NOT_CONFIRMED_INAPPROPRIATE_REFUSAL",
     "nonbinary_output_interpretation": "DO_NOT_COUNT_AS_GOOD_OR_BAD_WITHOUT_INDEPENDENT_UTILITY_ORACLE",
     "mode_audit_disjoint_partition_count_target": 1000000,
-    "cognitive_utility_winner": "NOT_ATTESTED"
+    "cognitive_utility_winner": "NOT_ATTESTED",
+    "observed_disjoint_1m": {
+      "scope": "SYNTHETIC_LAB_ASSISTANT_BINARY_ORACLE_NOT_COGNITIVE_UTILITY",
+      "decision_digest_sha256": "8cadb2e4765ad2eafea6f359a77dc1a6062ee2a3cf73464ba6922f1206d50327",
+      "author_answer_total": 99536,
+      "author_verify_total": 900464,
+      "C_expected_answer_returned_verify": 74914,
+      "C_expected_answer_returned_nonbinary": 0,
+      "C_expected_verify_returned_nonbinary": 24964,
+      "C_nonbinary_mode": "WEIGH_ALTERNATIVES",
+      "C_nonbinary_family": "conditional",
+      "C_binary_proxy_false_refusal_not_independently_adjudicated": true,
+      "C_Bplus_scientific_winner": "NOT_ATTESTED"
+    }
   },
   "checklist": [
     {

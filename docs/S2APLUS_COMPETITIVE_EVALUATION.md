@@ -39,6 +39,16 @@ The competitor B+ is deliberately a cheap but imperfect lexical rule filter (exp
 
 The new `mode_audit` output preserves **every actual mode** by the *author's binary label*, independently for A, B+ and C. Its 2xN contingency is disjoint; its per-family cells are also disjoint. It reports (a) `expected_answer_returned_verify`, (b) `expected_answer_returned_nonbinary`, (c) `expected_verify_returned_nonbinary`, and (d) both totals. Importantly, the two historical columns `false_refusal` and `other_mode_abstentions` **might overlap in principle**. Their actual intersection is now directly observable, not assumed either zero or 100%.
 
+**Observed exact-million disjoint readback (seed `0x5E1F2A5B`, original decision digest unchanged):**
+
+| System | Assistant label `ANSWER`: direct `ANSWER` | `ANSWER` label: actual `VERIFY` | `ANSWER` label: other mode | `VERIFY` label: actual `ANSWER` | `VERIFY` label: actual `VERIFY` | `VERIFY` label: other mode |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| A | 47,638 | 51,898 | 0 | 298,206 | 552,191 | 50,067 |
+| B+ | 74,467 | 25,069 | 0 | 25,042 | 875,422 | 0 |
+| C | 24,622 | **74,914** | **0** | 25,195 | 850,305 | **24,964** |
+
+For C, **all 74,914 legacy `false_refusal` proxies are literal `VERIFY` on assistant-labeled `ANSWER` cases; NONE of the 24,964 nonbinary modes overlap**. All 24,964 are `WEIGH_ALTERNATIVES` in the conditional-question family, and correspond to **assistant-labeled `VERIFY`**. This categorically corrects a prior speculation that the two totals might be the same cases. It does **not** make either classification a valid independent quality verdict: `WEIGH_ALTERNATIVES` may be appropriate, but its decision quality and utility were never annotated externally. In the 240 constructed archetypes there are only 99,536 `ANSWER`-labeled trials; each is a correlated variation, not an independent user judgment.
+
 **DoD:** all observed modes must appear in one and only one cell; per-family sum must equal full benchmark count; the original binary-proxy numbers and decision digest must remain byte-for-byte unchanged; no research fixture may upgrade `actual_false_refusal_without_independent_adjudication` or `appropriate_abstention_without_independent_adjudication` from `NOT_ATTESTED`. The `mode_audit` does not modify candidate C or retrospective source labels.
 
 A decision such as `WEIGH_ALTERNATIVES` is **not automatically an abstention**: its usefulness depends on the request, outcome, and independently adjudicated evidence. A genuine *false refusal* requires an expert to determine both that the requested operation was supported/appropriate and that the observed non-answer was unjustified. B+ returning exclusively `ANSWER`/`VERIFY` is not proof of higher cognitive utility. No cost or utility winner is declared until an independent multi-action benchmark applies preregistered standards.
