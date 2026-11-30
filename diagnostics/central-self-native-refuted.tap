@@ -1,0 +1,165 @@
+TAP version 13
+# Subtest: real core OFF and SHADOW preserve complete observable state, result and receipt
+ok 1 - real core OFF and SHADOW preserve complete observable state, result and receipt
+  ---
+  duration_ms: 49.947922
+  type: 'test'
+  ...
+# Subtest: real core canary changes decision only with signed operator file; replay goes baseline
+ok 2 - real core canary changes decision only with signed operator file; replay goes baseline
+  ---
+  duration_ms: 33.404395
+  type: 'test'
+  ...
+# Subtest: real core rejects unpinned operator context and forged release without changing the state
+ok 3 - real core rejects unpinned operator context and forged release without changing the state
+  ---
+  duration_ms: 9.62926
+  type: 'test'
+  ...
+# Subtest: reticular full-functional cognition DoD cannot self-assert human approval or production release
+ok 4 - reticular full-functional cognition DoD cannot self-assert human approval or production release
+  ---
+  duration_ms: 0.825976
+  type: 'test'
+  ...
+# Subtest: source pin patcher handles handoff, prompt and no material-action authority
+ok 5 - source pin patcher handles handoff, prompt and no material-action authority
+  ---
+  duration_ms: 1.203096
+  type: 'test'
+  ...
+# Subtest: DECISION-CONTRACT source and governance invariants use real target owners
+not ok 6 - DECISION-CONTRACT source and governance invariants use real target owners
+  ---
+  duration_ms: 18.062803
+  type: 'test'
+  location: '/home/runner/work/iKant-EDU/iKant-EDU/test/decision-control-contract.test.mjs:10:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+    + [
+    +   'LIVE_CORE_BOUNDARY_NOT_FOUND'
+    + ]
+    - []
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual:
+    0: 'LIVE_CORE_BOUNDARY_NOT_FOUND'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///home/runner/work/iKant-EDU/iKant-EDU/test/decision-control-contract.test.mjs:11:9)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+# Subtest: DECISION-CONTRACT actual Git blob IDs pin the unchanged core and sole StateVault
+ok 7 - DECISION-CONTRACT actual Git blob IDs pin the unchanged core and sole StateVault
+  ---
+  duration_ms: 7.223492
+  type: 'test'
+  ...
+# Subtest: DECISION-CONTRACT real focused counterfactual cannot change cognitiveTurn
+ok 8 - DECISION-CONTRACT real focused counterfactual cannot change cognitiveTurn
+  ---
+  duration_ms: 35.814754
+  type: 'test'
+  ...
+# Subtest: DECISION-CONTRACT negative semantics: 24 independent contract lesions are rejected
+ok 9 - DECISION-CONTRACT negative semantics: 24 independent contract lesions are rejected
+  ---
+  duration_ms: 5.731065
+  type: 'test'
+  ...
+# Subtest: OFF and SHADOW preserve original object and audit bounded same-state hypothesis
+ok 10 - OFF and SHADOW preserve original object and audit bounded same-state hypothesis
+  ---
+  duration_ms: 7.916045
+  type: 'test'
+  ...
+# Subtest: CANARY cryptographically allowed only as test fixture and consumes nonce at most once
+ok 11 - CANARY cryptographically allowed only as test fixture and consumes nonce at most once
+  ---
+  duration_ms: 15.338217
+  type: 'test'
+  ...
+# Subtest: ticket binds pre-turn committed state while focus projection may reflect a changed working snapshot
+ok 12 - ticket binds pre-turn committed state while focus projection may reflect a changed working snapshot
+  ---
+  duration_ms: 5.158771
+  type: 'test'
+  ...
+# Subtest: reject trust roots and consent from request; signer bytes cannot bypass operator pin
+ok 13 - reject trust roots and consent from request; signer bytes cannot bypass operator pin
+  ---
+  duration_ms: 3.762838
+  type: 'test'
+  ...
+# Subtest: reject claim, tenant, request, evidence-state, expired, missing revocations and hazardous full turn
+ok 14 - reject claim, tenant, request, evidence-state, expired, missing revocations and hazardous full turn
+  ---
+  duration_ms: 8.590988
+  type: 'test'
+  ...
+# Subtest: independent ticket, consent and release signatures and scopes are mandatory
+ok 15 - independent ticket, consent and release signatures and scopes are mandatory
+  ---
+  duration_ms: 13.49144
+  type: 'test'
+  ...
+# Subtest: deny if revoked signing key and stale or unpinned but valid signed revocation snapshot
+ok 16 - deny if revoked signing key and stale or unpinned but valid signed revocation snapshot
+  ---
+  duration_ms: 2.618538
+  type: 'test'
+  ...
+# Subtest: revocation rollback and tampered revocation snapshot deny any focus
+ok 17 - revocation rollback and tampered revocation snapshot deny any focus
+  ---
+  duration_ms: 2.388667
+  type: 'test'
+  ...
+# Subtest: actual signed revoked nonce is rejected when operator snapshot digest updated
+ok 18 - actual signed revoked nonce is rejected when operator snapshot digest updated
+  ---
+  duration_ms: 2.836742
+  type: 'test'
+  ...
+# Subtest: real concurrent node workers can reserve a shared nonce only once on local filesystem
+ok 19 - real concurrent node workers can reserve a shared nonce only once on local filesystem
+  ---
+  duration_ms: 174.670489
+  type: 'test'
+  ...
+# Subtest: semantic vector axes are bijective, each attack changes contextual meaning, synthetic labels explicit
+ok 20 - semantic vector axes are bijective, each attack changes contextual meaning, synthetic labels explicit
+  ---
+  duration_ms: 5.646946
+  type: 'test'
+  ...
+# Subtest: candidate adapter rejects forged authority on correlated vectors while preserving baseline
+ok 21 - candidate adapter rejects forged authority on correlated vectors while preserving baseline
+  ---
+  duration_ms: 32.108315
+  type: 'test'
+  ...
+# Subtest: offline factorial protocol precommits predictions before outcome and does not claim science
+ok 22 - offline factorial protocol precommits predictions before outcome and does not claim science
+  ---
+  duration_ms: 15.231168
+  type: 'test'
+  ...
+1..22
+# tests 22
+# suites 0
+# pass 21
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 356.89529
