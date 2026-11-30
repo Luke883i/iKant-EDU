@@ -2,6 +2,14 @@
 
 **Owner / scope.** Subordinate to [canonical K0-K5 roadmap](../contracts/canonical-roadmap.json) and [PR44 Render readiness contract](../contracts/k3-render-deployment-readiness-dod.json). It does not replace their owners or count a local check as an external grant. Baseline: `main@aad9b720359211f8231bf33d84ea519e0fffc1c4`, tree `3a624c3df6bb45c800c4cb3c1ed563f14887f39b`.
 
+## Operator-reported Free staging versus accepted MCP pilot
+
+**STAGING_OPERATOR_REPORTED / LIVE_NOT_ATTESTED (30 November 2026):** the service owner reports [iKant staging on Render Free](https://ikant-edu-mcp-staging.onrender.com/) has been deployed. The repository confirms its intended Frankfurt/Free Blueprint, **not** the actual deployed Git SHA, live status or production readiness. This new operator evidence does not retroactively close the unchecked external S0/S1/S2 boxes below.
+
+Render Free spins down after around **15 minutes without inbound traffic**. Reawakening on the next request takes roughly **one minute**; an initial MCP call may time out or fail. A subsequent call can be retried after readiness, but is not guaranteed to succeed. Lost ephemeral state on spin-down/restart prevents any assumed cross-restart memory or replay guarantee. [Free-plan behavior](https://render.com/docs/free).
+
+**Sealed 503 is not a cold start:** the software default intentionally responds **503 `MCP_NOT_ADMITTED`** to `/mcp`, regardless of a healthy `/healthz`. A successful health check validates neither the protected `ikant_turn` resource nor OAuth consent. The minimal remaining AND gate is still `SEALED_RENDER` AND `OAUTH_RESOURCE_SERVER` AND `LIVE_ACCEPTANCE`, with each real operator/reviewer oracle evaluated separately.
+
 ## Abstract Definition of Done
 
 > An authorized person can bring up an exactly attributable, free Frankfurt Render iKant-EDU service that exposes no MCP or private state by default, and can later opt in to one consented, identity-scoped, reversible MCP cognitive-turn capability through a real client without falsely attributing provider authorization, source provenance, persistence or client execution to local tests.
