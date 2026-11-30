@@ -1,4 +1,4 @@
-name: session-chat-offline-handoff
+name: Conversation Handoff Package
 on:
   push:
     branches: [main, 'prepr/**', 'feat/**']

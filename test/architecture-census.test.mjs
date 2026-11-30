@@ -103,3 +103,17 @@ test('ARCH DoD I5: mutually linked documentation is not an executable import SCC
  assert.ok(a.static_consumers.includes('docs/B.md'));
  assert.equal(a.component_size,1);
 });
+
+
+test('ARCH CI business workflow names: Actions names match stable functions',()=>{
+ const expected={
+  'ci.yml':'Product Integrity Verification',
+  'k1-provenance.yml':'Build Integrity and Provenance',
+  'session-handoff.yml':'Conversation Handoff Package',
+  'k3-s0-operator-probe.yml':'Service Access Boundary Check'
+ };
+ for(const [path,name] of Object.entries(expected)){
+  const yaml=readFileSync(join(ROOT,'.github/workflows',path),'utf8');
+  assert.equal(/^name: (.+)$/m.exec(yaml)?.[1],name,'WORKFLOW_NAME:'+path);
+ }
+});

@@ -1,5 +1,5 @@
-name: local-runtime
-run-name: "Product integrity verification (local-runtime)"
+name: Product Integrity Verification
+run-name: "Product Integrity Verification"
 on: [push, pull_request]
 permissions:
   contents: read

@@ -13,8 +13,9 @@ const artifact={id:400001,name:`ikant-session-${HEAD}`,expired:false,expires_at:
 const opts={run,artifact,pinnedHead:HEAD,asOf:'2026-11-26T20:20:00Z'};
 
 function requiredContract(p,g,w){
+ assert.ok(!p.includes('session-chat-offline-handoff')&&!g.includes('session-chat-offline-handoff'),'STALE_LIVE_WORKFLOW_NAME');
  assert.ok(Buffer.byteLength(p,'utf8')<=8000,'canonical prompt must fit Project limit');
- for(const anchor of ['HANDOFF LINK FIRST','on EACH request','main','SUCCESS','session-chat-offline-handoff',
+ for(const anchor of ['HANDOFF LINK FIRST','on EACH request','main','SUCCESS','Conversation Handoff Package',
   'ikant-session-<HEAD>','digest SHA-256','artifact-url','verifiedArtifactLink',
   '/actions/runs/<run_id>/artifacts/<artifact_id>','Expose clickable direct link immediately',
   'login GitHub','browser access NOT_ATTESTED','DIRECT_LINK_NOT_ATTESTED',

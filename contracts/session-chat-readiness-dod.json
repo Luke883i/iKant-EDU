@@ -86,7 +86,7 @@
     "source": "node scripts/session-chat-readiness.mjs",
     "target_native": "node --test test/session-chat-readiness.test.mjs; npm test",
     "negative": "node --test --test-name-pattern='SEMANTIC_REFACTOR' test/session-chat-readiness.test.mjs (physical fixture mutations)",
-    "workflow": "session-chat-offline-handoff on main push and safe weekly schedule"
+    "workflow": "Conversation Handoff Package on main push and safe weekly schedule"
   },
   "stop": {
     "local": "PASS_SCOPED_SOURCE_TARGET_NATIVE_WHEN_GREEN",

@@ -36,7 +36,7 @@ test('PR3 BOOT PROMPT: first-turn startup protocol is bounded and never invented
 
 test('HANDOFF prompt negative: offline-only transfer, no DNS/network retries',()=>{
  const p=prompt.toLowerCase();
- for(const token of ['negative offline gate','dns','git clone','git fetch','curl','wget','npm install','retry di rete','non ricostruire grandi file','un solo upload zip','source-lock.json','session-chat-offline-handoff','mai inventare url'])
+ for(const token of ['negative offline gate','dns','git clone','git fetch','curl','wget','npm install','retry di rete','non ricostruire grandi file','un solo upload zip','source-lock.json','conversation handoff package','mai inventare url'])
   assert.ok(p.includes(token),token);
  assert.ok(Buffer.byteLength(prompt,'utf8')<=8000);
 });

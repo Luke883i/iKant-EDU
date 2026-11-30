@@ -10,7 +10,7 @@
 
 For the first Frankfurt/Free deployment, a human operator can check the real
 public **sealed** surface without Chrome developer tools or copy/paste:
-[GitHub Actions: K3 S0 sealed operator probe](../.github/workflows/k3-s0-operator-probe.yml)
+[GitHub Actions: Service Access Boundary Check](../.github/workflows/k3-s0-operator-probe.yml)
 is deliberately **manual-only** (`workflow_dispatch`). After this workflow
 exists on the default branch, run it from GitHub Actions -> Run workflow.
 Or run the identical unauthenticated check from an approved Node 22 checkout:

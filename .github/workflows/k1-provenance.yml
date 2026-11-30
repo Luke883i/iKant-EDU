@@ -1,4 +1,4 @@
-name: k1-signed-source-release
+name: Build Integrity and Provenance
 on: [push, pull_request]
 
 jobs:
