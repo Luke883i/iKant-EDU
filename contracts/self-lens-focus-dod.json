@@ -1,0 +1,118 @@
+{
+  "schema": "ikant-self-lens-causal-focus-experiment/1",
+  "version": "EXPERIMENTAL_READ_ONLY",
+  "base_head": "981ce1197fdf14c1536d7c942ebb55f06b61f8aa",
+  "abstract_dod": "The existing single iKant core can expose a deterministic, scoped and provenance-bounded functional self-view, and quantify same-state focus interference without granting authorization, changing real decisions, claiming world truth, adding a writer, or reporting consciousness.",
+  "key_hypothesis": "When exactly one state-owned claim is structurally identified, a hypothesis-only local-mode gate distinguishes unrelated-source contradictions from relevant ones; actual production control remains conservative until separately accepted.",
+  "alternatives_refuted_as_excessive": [
+    "second planner or Gold",
+    "persisted parallel SelfState",
+    "LLM-generated permission to suppress conflicts",
+    "generic caseId text trusted as authorization",
+    "claim of emergence from non-additive 2x2 mode contrasts"
+  ],
+  "and_gates": {
+    "PASS_SCOPED": [
+      "SOURCE",
+      "TARGET_RUNTIME"
+    ],
+    "PASS_GLOBAL": [
+      "SOURCE",
+      "TARGET_RUNTIME",
+      "EXTERNAL"
+    ]
+  },
+  "source": [
+    {
+      "id": "S1",
+      "owner": "src/core.mjs",
+      "oracle": "deriveSelfLens pure read-only on the validated scoped state; no raw source text, no new writer or state schema."
+    },
+    {
+      "id": "S2",
+      "owner": "src/core.mjs",
+      "oracle": "Local focus binding includes scope, state sequence, state hash, claim and immutable statement hash; an unauthenticated hash is not permission."
+    },
+    {
+      "id": "S3",
+      "owner": "src/core.mjs",
+      "oracle": "evaluateFocusGateHypothesis never changes cognitiveTurn, localMode, StateVault or actual turn admission."
+    },
+    {
+      "id": "S4",
+      "owner": "docs/SELF_LENS_FOCUS_EXPERIMENT.md",
+      "oracle": "Clear scientific hypothesis and limitations; no subjectivity/emergence claim, same LLM and competent RAG comparator future-only."
+    }
+  ],
+  "target_runtime": [
+    {
+      "id": "T1",
+      "oracle": "6 named native tests on real core for state immutability, cross-case focus, control, ambiguity, forged/stale/revoked binding and hazards.",
+      "runner": "node --test test/self-lens-focus.test.mjs"
+    },
+    {
+      "id": "T2",
+      "oracle": "512 predeclared deterministic structural examples, eight balanced groups of 64, zero misleading authority and complete baseline-gate agreement.",
+      "runner": "node scripts/self-lens-focus-benchmark.mjs"
+    },
+    {
+      "id": "T3",
+      "oracle": "7 physically changed source mutants killed by the named native oracles and neutral original bytes retained.",
+      "runner": "python3 scripts/self-lens-focus-falsify.py"
+    },
+    {
+      "id": "T4",
+      "oracle": "Existing target-native npm test, provenance checks, source census and CI green on exact final branch SHA.",
+      "runner": "npm test"
+    }
+  ],
+  "external": [
+    {
+      "id": "E1",
+      "status": "BLOCKED_EXTERNAL",
+      "oracle": "Independent blinded paired same-model and competent RAG/memory controls on 100+ held-out, domain-validated tasks and cross-turn evaluation."
+    },
+    {
+      "id": "E2",
+      "status": "BLOCKED_EXTERNAL",
+      "oracle": "Authenticated user focus owner, privacy, consent, revocation, source integrity, prevention of malicious cross-case suppression, material action policy."
+    },
+    {
+      "id": "E3",
+      "status": "BLOCKED_EXTERNAL",
+      "oracle": "Independent preregistered utility and calibration, false refusal, unsupported acceptance, operational cost, latency, confidence intervals and inter-rater agreement."
+    },
+    {
+      "id": "E4",
+      "status": "BLOCKED_EXTERNAL",
+      "oracle": "Any emergent property must exceed a simple rule baseline and be separately falsifiable; no claim about subjective experience."
+    }
+  ],
+  "benchmark": {
+    "seed": 24095,
+    "groups": 8,
+    "samples_per_group": 64,
+    "total": 512,
+    "expected_structural_cross_case": 64,
+    "expected_relevant_conflict_preserved": 64,
+    "expected_denied_hypotheses": 320,
+    "physical_mutants": 7
+  },
+  "constraints": {
+    "new_writers": 0,
+    "new_persistent_fields": 0,
+    "changed_live_decision_paths": 0,
+    "new_Gold": 0,
+    "untrusted_binding_is_permission": false
+  },
+  "limitations": [
+    "Lab-only synthetic structure; no independent quality judge.",
+    "Exact string claim focus is not general semantics.",
+    "Hashed binding is not cryptographic authorization or trusted issuer.",
+    "Global contamination is measured, not fixed in production.",
+    "Receipt hashes cannot prove phenomenology."
+  ],
+  "current_result": "BLOCKED_EXTERNAL",
+  "next_unresolved": "E2: trusted human-authorized focus ownership and real safe consumer before decision-changing integration",
+  "rollback": "Revert this pure core export, tests, benchmark and documentation slice; no database schema migration or deployment impact."
+}
