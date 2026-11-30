@@ -5,61 +5,215 @@
   "mode": "SHADOW_ONLY_NO_DECISION_PROMOTION",
   "abstract_dod": "Falsify the merged focused hypothesis against a competent cheap comparator and post-PR61 annotated cases, run one million real-core local-gate trials, and prototype fail-closed durable at-most-once attempt reservation without granting effects or claiming independent human/LLM evidence.",
   "and": {
-    "PASS_SCOPED": ["SOURCE", "TARGET_RUNTIME"],
-    "PASS_GLOBAL": ["SOURCE", "TARGET_RUNTIME", "EXTERNAL"]
+    "PASS_SCOPED": [
+      "SOURCE",
+      "TARGET_RUNTIME"
+    ],
+    "PASS_GLOBAL": [
+      "SOURCE",
+      "TARGET_RUNTIME",
+      "EXTERNAL"
+    ]
   },
   "dod": {
     "SOURCE": [
-      {"id":"S1","owner":"scripts/s2aplus-make-heldout.py","oracle":"240 new fictional scenario formulations across 12 domains and 20 semantic families, authored labels independent of comparator output; no expert-reviewed claim."},
-      {"id":"S2","owner":"scripts/s2aplus-compare.mjs","oracle":"A existing local gate, B+ independently specified deterministic relevance policy, C exact merged PR60/61 candidate; compare on same state, input and trust scope, never full-turn efficacy."},
-      {"id":"S3","owner":"scripts/s2aplus-million.mjs","oracle":"One million distinct execution IDs and bound signed requests, 16 authorization variants and 240 post-PR61 semantic archetypes. Count executions, not a million independent semantic facts."},
-      {"id":"S4","owner":"scripts/s2aplus-transaction-ledger.mjs","oracle":"File-system atomic O_EXCL reservation, fsync both file and parent directory, same nonce globally unique per lab issuer, post-crash fail-closed. No StateVault changes."},
-      {"id":"S5","owner":"scripts/s2aplus-llm-protocol.mjs","oracle":"240 blind prompt exports and score import, with model and evidence metadata; no automatic ChatGPT host or provider invocation."},
-      {"id":"S6","owner":"docs/S2APLUS_COMPETITIVE_EVALUATION.md","oracle":"Predeclared policy and negative outcome, concise scientific limits, comparator fairness objections and follow-up human owner instructions."},
-      {"id":"S7","owner":".github/workflows/ci.yml","oracle":"Full native target suite; independent one-million voting evaluation and 22 voting physical source mutations; no false success on observer failure."}
+      {
+        "id": "S1",
+        "owner": "scripts/s2aplus-make-heldout.py",
+        "oracle": "240 new fictional scenario formulations across 12 domains and 20 semantic families, authored labels independent of comparator output; no expert-reviewed claim."
+      },
+      {
+        "id": "S2",
+        "owner": "scripts/s2aplus-compare.mjs",
+        "oracle": "A existing local gate, B+ independently specified deterministic relevance policy, C exact merged PR60/61 candidate; compare on same state, input and trust scope, never full-turn efficacy."
+      },
+      {
+        "id": "S3",
+        "owner": "scripts/s2aplus-million.mjs",
+        "oracle": "One million distinct execution IDs and bound signed requests, 16 authorization variants and 240 post-PR61 semantic archetypes. Count executions, not a million independent semantic facts."
+      },
+      {
+        "id": "S4",
+        "owner": "scripts/s2aplus-transaction-ledger.mjs",
+        "oracle": "File-system atomic O_EXCL reservation, fsync both file and parent directory, same nonce globally unique per lab issuer, post-crash fail-closed. No StateVault changes."
+      },
+      {
+        "id": "S5",
+        "owner": "scripts/s2aplus-llm-protocol.mjs",
+        "oracle": "240 blind prompt exports and score import, with model and evidence metadata; no automatic ChatGPT host or provider invocation."
+      },
+      {
+        "id": "S6",
+        "owner": "docs/S2APLUS_COMPETITIVE_EVALUATION.md",
+        "oracle": "Predeclared policy and negative outcome, concise scientific limits, comparator fairness objections and follow-up human owner instructions."
+      },
+      {
+        "id": "S7",
+        "owner": ".github/workflows/ci.yml",
+        "oracle": "Full native target suite; independent one-million voting evaluation and 22 voting physical source mutations; no false success on observer failure."
+      },
+      {
+        "id": "S8",
+        "owner": "scripts/s2aplus-million.mjs",
+        "oracle": "Preserve original 1M decisions/digest and binary surrogate counts; add complete exclusive contingency of every actual mode by author ANSWER/VERIFY label, plus family decomposition and semantic non-inference."
+      }
     ],
     "TARGET_RUNTIME": [
-      {"id":"T1","oracle":"24 named native compare and replay tests plus contract oracles all green on final Git SHA."},
-      {"id":"T2","oracle":"Exactly 1000000 deterministic local core-gate executions with repeatable digest and 16 authorization strata; no trust/permission leaks."},
-      {"id":"T3","oracle":"All 22 actual physical source mutations killed by named target tests and original blob bytes restored."},
-      {"id":"T4","oracle":"Replay crash/restart/concurrency/truncation tests prove at most one LAB reservation per nonce; never exactly-once effect."},
-      {"id":"T5","oracle":"A/B+/C admission/false-refusal rates and abstentions separately reported; unreviewed labels must not promote C."},
-      {"id":"T6","oracle":"Real full pipeline sampled and discrepancies disclosed; all A/B+/C comparative claims explicitly gate-only, not end-to-end."},
-      {"id":"T7","oracle":"Native tests, architecture census, producer provenance and exact final PR SHA all green."}
+      {
+        "id": "T1",
+        "oracle": "24 named native compare and replay tests plus contract oracles all green on final Git SHA."
+      },
+      {
+        "id": "T2",
+        "oracle": "Exactly 1000000 deterministic local core-gate executions with repeatable digest and 16 authorization strata; no trust/permission leaks."
+      },
+      {
+        "id": "T3",
+        "oracle": "All 22 actual physical source mutations killed by named target tests and original blob bytes restored."
+      },
+      {
+        "id": "T4",
+        "oracle": "Replay crash/restart/concurrency/truncation tests prove at most one LAB reservation per nonce; never exactly-once effect."
+      },
+      {
+        "id": "T5",
+        "oracle": "A/B+/C admission/false-refusal rates and abstentions separately reported; unreviewed labels must not promote C."
+      },
+      {
+        "id": "T6",
+        "oracle": "Real full pipeline sampled and discrepancies disclosed; all A/B+/C comparative claims explicitly gate-only, not end-to-end."
+      },
+      {
+        "id": "T7",
+        "oracle": "Native tests, architecture census, producer provenance and exact final PR SHA all green."
+      },
+      {
+        "id": "T8",
+        "oracle": "For each A/B+/C and semantic family: every observed mode belongs to exactly one authored-label cell; 1M samples accounted, nonanswer-on-author-ANSWER decomposes into VERIFY vs other, no mixing nonbinary with false refusals."
+      }
     ],
     "EXTERNAL": [
-      {"id":"E1","status":"BLOCKED_EXTERNAL","oracle":"Two independent competent human domain annotators and adjudicated held-out evidence not written by the algorithm designer; inter-rater agreement and preregistered uncertainty."},
-      {"id":"E2","status":"BLOCKED_EXTERNAL","oracle":"Authenticated ChatGPT/GPT-6 host or API runner, model version, identical prompts/evidence, logs, measured latency and cost, blinded grading. Developer-provided SDK alone is insufficient."},
-      {"id":"E3","status":"BLOCKED_EXTERNAL","oracle":"Independent trusted enterprise issuer, real user consent/scope, durable revocation and human authorization of effect consumers, rollback drills."},
-      {"id":"E4","status":"BLOCKED_EXTERNAL","oracle":"C improves unsupported-admission at non-inferior false-refusal rate against B+ on preregistered independent natural tasks, else choose simpler B+ or retain A."},
-      {"id":"E5","status":"BLOCKED_EXTERNAL","oracle":"A canary or production S2B must be separately authorized; no local structural test authorizes real decision changes."}
+      {
+        "id": "E1",
+        "status": "BLOCKED_EXTERNAL",
+        "oracle": "Two independent competent human domain annotators and adjudicated held-out evidence not written by the algorithm designer; inter-rater agreement and preregistered uncertainty."
+      },
+      {
+        "id": "E2",
+        "status": "BLOCKED_EXTERNAL",
+        "oracle": "Authenticated ChatGPT/GPT-6 host or API runner, model version, identical prompts/evidence, logs, measured latency and cost, blinded grading. Developer-provided SDK alone is insufficient."
+      },
+      {
+        "id": "E3",
+        "status": "BLOCKED_EXTERNAL",
+        "oracle": "Independent trusted enterprise issuer, real user consent/scope, durable revocation and human authorization of effect consumers, rollback drills."
+      },
+      {
+        "id": "E4",
+        "status": "BLOCKED_EXTERNAL",
+        "oracle": "C improves unsupported-admission at non-inferior false-refusal rate against B+ on preregistered independent natural tasks, else choose simpler B+ or retain A."
+      },
+      {
+        "id": "E5",
+        "status": "BLOCKED_EXTERNAL",
+        "oracle": "A canary or production S2B must be separately authorized; no local structural test authorizes real decision changes."
+      },
+      {
+        "id": "E6",
+        "status": "BLOCKED_EXTERNAL",
+        "oracle": "Independent multi-action annotation of VERIFY, REQUEST_CONTEXT, BOUNDED_ANSWER, PLAN, WEIGH_ALTERNATIVES and other modes, including appropriate abstention and actual false refusal; grade action utility, evidence and risk, not only ANSWER/VERIFY."
+      }
     ]
   },
   "metrics": {
-    "executed_semantic_variants": {"target": 1000000, "status":"TARGET_RUNTIME"},
-    "curated_post_pr61_cases": {"target":240,"annotation_status":"ASSISTANT_GENERATED_NOT_EXPERT_VALIDATED"},
-    "physical_source_mutants_killed": {"target":22},
-    "security_invariant_violations": {"target":0},
-    "new_production_state_writers": {"target":0},
-    "new_live_decision_changes": {"target":0},
-    "replay_successful_reservations_per_issuer_nonce": {"max":1,"scope":"LAB_FILESYSTEM_SINGLE_FILESYSTEM"},
-    "replay_delivery_guarantee":"AT_MOST_ONCE_ATTEMPT_NOT_EXACTLY_ONCE_EFFECT",
+    "executed_semantic_variants": {
+      "target": 1000000,
+      "status": "TARGET_RUNTIME"
+    },
+    "curated_post_pr61_cases": {
+      "target": 240,
+      "annotation_status": "ASSISTANT_GENERATED_NOT_EXPERT_VALIDATED"
+    },
+    "physical_source_mutants_killed": {
+      "target": 27
+    },
+    "security_invariant_violations": {
+      "target": 0
+    },
+    "new_production_state_writers": {
+      "target": 0
+    },
+    "new_live_decision_changes": {
+      "target": 0
+    },
+    "replay_successful_reservations_per_issuer_nonce": {
+      "max": 1,
+      "scope": "LAB_FILESYSTEM_SINGLE_FILESYSTEM"
+    },
+    "replay_delivery_guarantee": "AT_MOST_ONCE_ATTEMPT_NOT_EXACTLY_ONCE_EFFECT",
     "answer_benefit_of_C_vs_B_plus": "NOT_DEMONSTRATED_ON_INDEPENDENT_EXPERT_DATA",
-    "host_ChatGPT_model_comparison":"NOT_RUN_UNTIL_AUTHENTICATED_BATCH_HOST",
-    "safety_budgets_for_production":"NOT_PREREGISTERED_BY_INDEPENDENT_OWNER"
+    "host_ChatGPT_model_comparison": "NOT_RUN_UNTIL_AUTHENTICATED_BATCH_HOST",
+    "safety_budgets_for_production": "NOT_PREREGISTERED_BY_INDEPENDENT_OWNER",
+    "mode_taxonomy": "EXACT_ALL_MODES_WITH_BINARY_AUTHOR_LABELS",
+    "binary_proxy_false_refusal_label": "NONANSWER_WHEN_AUTHOR_SAID_ANSWER_NOT_CONFIRMED_INAPPROPRIATE_REFUSAL",
+    "nonbinary_output_interpretation": "DO_NOT_COUNT_AS_GOOD_OR_BAD_WITHOUT_INDEPENDENT_UTILITY_ORACLE",
+    "mode_audit_disjoint_partition_count_target": 1000000,
+    "cognitive_utility_winner": "NOT_ATTESTED"
   },
   "checklist": [
-    {"id":"C1","state":"SOURCE","action":"Pin target BASE HEAD and actual Git objects; no unreviewed consumer edits"},
-    {"id":"C2","state":"SOURCE","action":"Keep scenario-generation labels out of A/B+/C comparator source"},
-    {"id":"C3","state":"TARGET_RUNTIME","action":"Execute a million trials on target Node, preserve digest and all confusion/abstention cells"},
-    {"id":"C4","state":"TARGET_RUNTIME","action":"Falsify forged ticket, changed scope, revoked issuer, stale source, cross-case, negation, pronoun, goal switch"},
-    {"id":"C5","state":"TARGET_RUNTIME","action":"Test lab nonce O_EXCL/fsync cross-restart and genuine process-level contention"},
-    {"id":"C6","state":"TARGET_RUNTIME","action":"Kill 22 source mutants without masking syntax or timeouts; restore original core"},
-    {"id":"C7","state":"EXTERNAL","action":"Collect independent blind ChatGPT baseline and expert labels before scientific benefit claim"},
-    {"id":"C8","state":"EXTERNAL","action":"Admit no S2B consumer before issuer, consent, revocation and simpler-baseline challenge"}
+    {
+      "id": "C1",
+      "state": "SOURCE",
+      "action": "Pin target BASE HEAD and actual Git objects; no unreviewed consumer edits"
+    },
+    {
+      "id": "C2",
+      "state": "SOURCE",
+      "action": "Keep scenario-generation labels out of A/B+/C comparator source"
+    },
+    {
+      "id": "C3",
+      "state": "TARGET_RUNTIME",
+      "action": "Execute a million trials on target Node, preserve digest and all confusion/abstention cells"
+    },
+    {
+      "id": "C4",
+      "state": "TARGET_RUNTIME",
+      "action": "Falsify forged ticket, changed scope, revoked issuer, stale source, cross-case, negation, pronoun, goal switch"
+    },
+    {
+      "id": "C5",
+      "state": "TARGET_RUNTIME",
+      "action": "Test lab nonce O_EXCL/fsync cross-restart and genuine process-level contention"
+    },
+    {
+      "id": "C6",
+      "state": "TARGET_RUNTIME",
+      "action": "Kill 22 source mutants without masking syntax or timeouts; restore original core"
+    },
+    {
+      "id": "C7",
+      "state": "EXTERNAL",
+      "action": "Collect independent blind ChatGPT baseline and expert labels before scientific benefit claim"
+    },
+    {
+      "id": "C8",
+      "state": "EXTERNAL",
+      "action": "Admit no S2B consumer before issuer, consent, revocation and simpler-baseline challenge"
+    },
+    {
+      "id": "C9",
+      "state": "TARGET_RUNTIME",
+      "action": "Reread disjoint 2xmode confusion and per-family totals; distinguish expected ANSWER + VERIFY from nonbinary modalities; preserve old binary benchmark digest and classify all other modes without losing any cell."
+    },
+    {
+      "id": "C10",
+      "state": "EXTERNAL",
+      "action": "Obtain independent multi-action human quality judgments on abstention/clarification/planning/weighted decisions before promoting or penalizing C; preserve old labels as historical binary proxies."
+    }
   ],
-  "observed_research_hypothesis":"C superiority NOT ASSUMED; a detected C failure is a successful falsifier and a blocker of promotion, not a test failure.",
-  "result":"PASS_SCOPED_IF_FINAL_SHA_TESTS_PASS_AND_BLOCKED_EXTERNAL",
-  "next_unresolved":"E1 independent human case adjudication AND E2 actual ChatGPT host comparison AND E3 trusted focus issuer; independently necessary",
-  "rollback":"Revert new experimental scripts/tests/docs/CI steps; no database migration or production runtime effect. Journal is test-temp only."
+  "observed_research_hypothesis": "C superiority NOT ASSUMED; a detected C failure is a successful falsifier and a blocker of promotion, not a test failure.",
+  "result": "PASS_SCOPED_IF_FINAL_SHA_TESTS_PASS_AND_BLOCKED_EXTERNAL",
+  "next_unresolved": "E1 independent human case adjudication AND E2 actual ChatGPT host comparison AND E3 trusted focus issuer; independently necessary",
+  "rollback": "Revert new experimental scripts/tests/docs/CI steps; no database migration or production runtime effect. Journal is test-temp only."
 }
