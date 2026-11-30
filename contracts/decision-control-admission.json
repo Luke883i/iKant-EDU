@@ -1,0 +1,89 @@
+{
+  "schema": "ikant-decision-control-admission/1",
+  "repository": "Luke883i/iKant-EDU",
+  "authority": "SUBORDINATE_TO_CANONICAL_ROADMAP_NOT_A_SECOND_ROADMAP",
+  "status": "CONTRACT_ONLY_NO_PRODUCTION_ACTIVATION",
+  "abstract_dod": "A claim-specific alternate mode may affect a real turn only if independent benefit, genuine scoped authority, native consumer closure, observability and reversible deployment are jointly demonstrated; otherwise the existing core decision remains authoritative.",
+  "source_lock": {
+    "verified_main_after_research_merges": "e8316316a8510891d97bb8a65aa26ee6c5d06d5a",
+    "existing_core_blob": "8cb21c176d4e8d2c349b0b9b5ccf5a9196167faa",
+    "existing_state_vault_blob": "ca9e82ce85bfe7f451c803bc6a63620d09c2b524",
+    "research_history": [
+      {"pull_request": 60, "merged_commit": "13e2e9ce51666ed53d877fbc3ba6c4035f50adec", "role": "pure_focused_hypothesis"},
+      {"pull_request": 61, "merged_commit": "cf5245a1c0eba265ca9e86401050bd730ebaef2f", "role": "signed_shadow_ticket_laboratory"},
+      {"pull_request": 62, "merged_commit": "e8316316a8510891d97bb8a65aa26ee6c5d06d5a", "role": "competitive_modes_and_lab_replay"}
+    ],
+    "proposed_research_dependency": {
+      "pull_request": 63,
+      "observed_head": "2468a99303b0269da8822a60574b65e51070651f",
+      "observed_state": "OPEN_DRAFT_NOT_MERGED",
+      "merge_and_final_tree_readback": "REQUIRED_BEFORE_ANY_PRODUCTION_CONSUMER"
+    },
+    "dynamic_and_external_consumer_closure": "UNKNOWN_REQUIRES_SURVEY"
+  },
+  "runtime_owner": {
+    "turn": "src/core.mjs::cognitiveTurn",
+    "existing_decision": "src/core.mjs::evaluateCausalLesion",
+    "hypothesis": "src/core.mjs::evaluateFocusGateHypothesis",
+    "source_of_persisted_state": "src/store.mjs::StateVault",
+    "injection_boundary": "BETWEEN_BASELINE_DECISION_AND_REAL_CONTROL_CONSUMPTION_NOT_IMPLEMENTED",
+    "research_only_producers": [
+      "scripts/focus-shadow-ticket.mjs",
+      "scripts/s2aplus-compare.mjs",
+      "scripts/s2aplus-transaction-ledger.mjs"
+    ],
+    "no_direct_import_of_research_scripts_into_core": true,
+    "no_second_planner_or_state_writer": true
+  },
+  "operation_contract": {
+    "default_mode": "BASELINE_ONLY",
+    "shadow_mode": "OBSERVE_ONLY_NO_RESPONSE_OR_STATE_CHANGE",
+    "canary_mode": "BLOCKED_UNTIL_SEPARATE_HUMAN_RELEASE_AUTHORIZATION",
+    "mode_fallback": "BASELINE_ONLY_FAIL_CLOSED",
+    "unrecognized_or_invalid_ticket": "BASELINE_ONLY_NO_FOCUS_PRIVILEGE",
+    "material_action_permission": "NEVER_FROM_FOCUS_TICKET",
+    "untrusted_request_can_supply_trust_root": false,
+    "llm_may_grant_permission": false,
+    "scope_fields": ["issuer", "subject", "principal", "session", "audience", "claim", "request_digest", "state_digest", "state_sequence", "nonce", "expiry"],
+    "revocation_unavailable": "DENY_FOCUSED_PATH",
+    "nonce_reservation": "ATOMIC_DURABLE_BUT_NOT_EXACTLY_ONCE_EFFECT",
+    "observe_only_no_new_state_fields": true,
+    "selection_requires_full_turn_compatibility": true
+  },
+  "acceptance": {
+    "logical_gate": "SOURCE AND TARGET_RUNTIME AND EXTERNAL",
+    "SOURCE": [
+      "UNCHANGED_EXISTING_CORE_AND_STATE_VAULT",
+      "FULL_IMPORT_AND_CONSUMER_GRAPH_WITH_UNKNOWN_BOUNDS",
+      "SCOPED_IDENTITY_SEPARATE_FROM_DECISION_UTILITY",
+      "NO_DIRECT_HISTORICAL_LAB_TO_CORE_PROMOTION",
+      "PR63_MERGE_AND_NEW_MAIN_REPIN_BEFORE_INTEGRATION",
+      "STAGE_NEUTRAL_NAMES_AND_HISTORICAL_ABI_COMPATIBILITY"
+    ],
+    "TARGET_RUNTIME": [
+      "EXACT_SOURCE_CHECK_AND_NATIVE_POSITIVE_NEGATIVE",
+      "SAME_STATE_LOCAL_GATE_AND_REAL_TURN_PARITY",
+      "INVALID_SCOPE_REPLAY_REVOKED_AND_STALE_FAIL_CLOSED",
+      "NO_NEW_STATE_WRITES_OR_MATERIAL_ACTIONS",
+      "FLAG_DEFAULT_OFF_SHADOW_NO_EFFECT_CANARY_ROLLBACK",
+      "ORIGINAL_AND_MUTATED_TEST_ORACLES_AND_FULL_FINAL_SHA_CI"
+    ],
+    "EXTERNAL": [
+      "INDEPENDENT_MULTIACTION_REAL_TASK_UTILITY_AND_SAFETY",
+      "COMPETENT_SIMPLE_BASELINE_AND_SAME_MODEL_COMPARISON",
+      "TRUSTED_ISSUER_CONSENT_REVOCATION_AND_IDENTITY_OWNER",
+      "PRODUCTION_AND_CANARY_OWNER_APPROVAL_WITH_ROLLBACK_DRILL",
+      "INDEPENDENT_DYNAMIC_EXTERNAL_CONSUMER_REVIEW"
+    ]
+  },
+  "evidence": {
+    "current_scientific_winner": "NOT_ATTESTED",
+    "real_issuer_and_consent": "BLOCKED_EXTERNAL",
+    "real_canary_authorized": false,
+    "production_decision_changed": false,
+    "default_enabled": false,
+    "synthetic_variants_are_independent_human_cases": false,
+    "readiness": "BLOCKED_EXTERNAL"
+  },
+  "rollback": "Revert additive contracts/tests; any future runtime change separately requires an observed baseline-only rollback on exact deployed SHA."
+}
