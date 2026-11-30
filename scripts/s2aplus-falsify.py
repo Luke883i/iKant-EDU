@@ -4,7 +4,7 @@ native test, NOT syntax errors, timeouts, a missing dependency or exit alone.
 Neither original bytes nor the real repository are changed.
 """
 from pathlib import Path
-import hashlib,json,subprocess,tempfile,shutil
+import hashlib,json,subprocess,tempfile,shutil,os
 ROOT=Path(__file__).resolve().parents[1]
 FILES=('scripts/s2aplus-compare.mjs','scripts/s2aplus-transaction-ledger.mjs')
 original={p:(ROOT/p).read_text() for p in FILES}
@@ -45,7 +45,8 @@ def run(code,path):
    target=d/p;target.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(ROOT/p,target)
   (d/path).write_text(code)
   return subprocess.run(['node','--test','test/s2aplus-compare.test.mjs','test/s2aplus-transaction-ledger.test.mjs'],
-        cwd=d,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True,timeout=30)
+        cwd=d,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True,timeout=30,
+        env={**os.environ,'IKANT_SKIP_CROSSPROC_MUTATION':'1'})
 
 baseline=run(original[FILES[0]],FILES[0]);
 if baseline.returncode:raise SystemExit('BASELINE_TEST_RED: '+baseline.stdout[-1100:])
