@@ -56,7 +56,7 @@ jobs:
         run: |
           set -o pipefail
           node scripts/focus-shadow-100k.mjs > "$RUNNER_TEMP/focus-shadow-100k-report.json"
-          node -e "const r=require(process.argv[1]);const c=Object.values(r.cohorts);if(r.n!==100000||r.synthetic_oracle_matches!==100000||c.length!==25||c.some(x=>x.n!==4000)||r.failures.length||Object.values(r.protected_invariants).some(x=>x!==0))process.exit(1);" "$RUNNER_TEMP/focus-shadow-100k-report.json"
+          node -e "const r=require(process.argv[1]);const c=Object.values(r.cohorts);if(r.n!==100000||r.synthetic_oracle_matches!==100000||c.length!==25||c.some(x=>x.n!==4000)||r.failures.length||r.digest!=='cb41e8e712a56e70a63071feb473650cdfb96c2176d765080330b8fd9b1439e6'||Object.values(r.protected_invariants).some(x=>x!==0))process.exit(1);" "$RUNNER_TEMP/focus-shadow-100k-report.json"
       # Actual source modifications are a different experiment from 100k masks.
       - name: Focus shadow 20 physical source mutations (voting)
         run: python3 scripts/focus-shadow-falsify.py

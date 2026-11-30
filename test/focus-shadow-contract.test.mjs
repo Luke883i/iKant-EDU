@@ -21,6 +21,7 @@ test('SHADOW-CONTRACT voting 100k and source-mutant CLI steps are distinct',()=>
  const workflow=read('.github/workflows/ci.yml');
  assert.match(workflow,/- name: Focus shadow 100000 multi-abstraction scenarios \(voting\)/);
  assert.match(workflow,/node scripts\/focus-shadow-100k\.mjs > /);
+ assert.match(workflow,/cb41e8e712a56e70a63071feb473650cdfb96c2176d765080330b8fd9b1439e6/,'REPRODUCIBILITY_DIGEST_ORACLE_MISSING');
  assert.match(workflow,/- name: Focus shadow 20 physical source mutations \(voting\)/);
  assert.match(workflow,/run: python3 scripts\/focus-shadow-falsify\.py/);
  assert.doesNotMatch(workflow,/continue-on-error: true/);
