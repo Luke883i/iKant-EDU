@@ -17,6 +17,10 @@ assert.equal(git('rev-parse',c.base+'^{tree}'),c.base_tree);
 assert.equal(git('rev-parse',c.base+':src/faculties.mjs'),c.predecessor_faculties);
 execFileSync('tar',['-xf','-','-C',dir],{input:execFileSync('git',['archive',c.base,'src','ontology.json','package.json'],{maxBuffer:20*1024*1024})});
 const prior=await import(pathToFileURL(join(dir,'src/core.mjs')).href);
+const {evaluateCognitiveUtilityStudy:previousUtility}=await (async()=>{
+ execFileSync('tar',['-xf','-','-C',dir],{input:execFileSync('git',['archive',c.base,'scripts/cognitive-utility-study.mjs'],{maxBuffer:1024*1024})});
+ return import(pathToFileURL(join(dir,'scripts/cognitive-utility-study.mjs')).href);
+})();
 const cmp=core.compareBoundedPropositions,old=prior.compareBoundedPropositions;
 const NOW='2026-11-30T12:00:00.000Z',P='science',S='one';
 const input=(state,q)=>({state,intent:core.understandIntent(q),psyche:state.psyche,now:NOW});
@@ -102,7 +106,3 @@ test('Composition runtime: real memory, focus, revision and historical paired de
  assert.equal(out.result.plan.cognitive_delta_consumer?.claimId,'target');assert.equal(out.result.permissions.material_action,false);
  assert.equal(core.verifyLocalTurnReceipt({...out,text:q,principal:P,session:S}),true);
 });
-const {evaluateCognitiveUtilityStudy:previousUtility}=await (async()=>{
- execFileSync('tar',['-xf','-','-C',dir],{input:execFileSync('git',['archive',c.base,'scripts/cognitive-utility-study.mjs'],{maxBuffer:1024*1024})});
- return import(pathToFileURL(join(dir,'scripts/cognitive-utility-study.mjs')).href);
-})();
