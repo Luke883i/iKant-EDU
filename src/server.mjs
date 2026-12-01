@@ -4,6 +4,7 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { timingSafeEqual, createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { StateVault } from './store.mjs';
+import {createSessionChatRuntime} from './session-chat.mjs';
 import {openAIProviderFromEnvironment} from './openai-responses.mjs';
 import {verifyLocalSource} from './session-bootstrap.mjs';
 import { runtimeOneShell } from './oneshell.mjs';
@@ -40,6 +41,12 @@ export const TOOLS=Object.freeze([
     observedMode:str('Caller-reported physical mutant mode; never independently attested by this tool')
   })}
 ]);
+// Only an explicitly enabled local operator route can use this additional tool.
+// The historical TOOLS catalog and public HTTP ingress stay unchanged.
+const LOCAL_K2_TOOL=Object.freeze({name:'ikant_k2',description:'Local operator-enabled attributed cognitive command. Does not grant consent, external truth or an EDU answer.',inputSchema:schema({
+ event:{type:'string',enum:['k2_command']},action:{type:'string',enum:['ADD_EVIDENCE','REVOKE_FAMILY','FAMILY_SUMMARY','PRECOMMIT','RECONCILE','APPLY_DELTA','REVERT_DELTA']},
+ data:{type:'object'},requestId:str('Stable idempotency key'),session:str('Caller-scoped session'),persist:boolean('Separate user and operator persistence opt-in'),ack:{type:'string',enum:['CALLER_REQUESTED_LOCAL_HYPOTHESIS_ONLY']}
+},['event','action','data','requestId'])});
 function rpcError(code,message){const e=new Error(message);e.rpcCode=code;return e;}
 function result(id,value){return {jsonrpc:'2.0',id,result:value};}
 function fail(id,error){return {jsonrpc:'2.0',id,error:{code:error.rpcCode??-32000,message:String(error.message??error).slice(0,200)}};}
@@ -64,18 +71,26 @@ export function injectedProviderFromEnvironment(env=process.env){
     return text;
   };
 }
-export function createMcpRuntime({vault=new StateVault({dbPath:process.env.IKANT_DB??null}),principal='local',provider=null,allowPersistentWrites=false,allowProviderMemory=false,allowProviderMedia=false,allowFeedback=false,allowExport=false,exportAuthorizer=null,allowReflectiveRepair=false}={}){
+export function createMcpRuntime({vault=new StateVault({dbPath:process.env.IKANT_DB??null}),principal='local',provider=null,allowPersistentWrites=false,allowProviderMemory=false,allowProviderMedia=false,allowFeedback=false,allowExport=false,exportAuthorizer=null,allowReflectiveRepair=false,allowLocalK2=false}={}){
+  const localK2=allowLocalK2===true?createSessionChatRuntime({vault,principal,allowDurable:allowPersistentWrites}).command:null;
+  const availableTools=localK2?[...TOOLS,LOCAL_K2_TOOL]:TOOLS;
   let locallyObserved=0;
   const fingerprint=(a,session)=>mcpIsSharedTextTurn(a)
     ? commonTextFingerprint({text:a.text,session,persist:a.persist===true})
     : createHash('sha256').update(JSON.stringify([a.text,a.remember===true,a.shareMemory===true,a.media??null,a.shareMedia===true,a.feedback??null])).digest('hex');
   async function callTool(name,arg){
-    if(typeof name!=='string'||!TOOLS.some(t=>t.name===name))throw rpcError(-32601,'unknown MCP tool');
+    if(typeof name!=='string'||!availableTools.some(t=>t.name===name))throw rpcError(-32601,'unknown MCP tool');
     const a=argsObj(arg), session=namedSession(a);
     // The advertised MCP schema is also enforced by the runtime; caller-provided
     // principal/permission/approval fields cannot silently masquerade as authority.
-    const spec=TOOLS.find(t=>t.name===name).inputSchema;
+    const spec=availableTools.find(t=>t.name===name).inputSchema;
     for(const key of Object.keys(a))if(!Object.hasOwn(spec.properties,key))throw rpcError(-32602,'UNDECLARED_TOOL_ARGUMENT');
+    if(name==='ikant_k2'){
+      if(!localK2)throw rpcError(-32601,'unknown MCP tool');
+      const observed=await localK2(a);
+      // The command owner is reused, not a second transaction or state writer.
+      return Object.freeze({...observed,origin:'LOCAL_MCP_SOFTWARE',mcp_invoked:true});
+    }
     if(name==='ikant_status'){
       if(Object.keys(a).length===0)return goldReality({mcpExecuted:locallyObserved>0});
       if(a.view!=='engineering')throw rpcError(-32602,'ENGINEERING_VIEW_REQUIRED');
@@ -180,7 +195,7 @@ export function createMcpRuntime({vault=new StateVault({dbPath:process.env.IKANT
       switch(request.method){
         case 'initialize':return result(id,{protocolVersion:MCP_PROTOCOL_VERSION,capabilities:{tools:{listChanged:false},resources:{listChanged:false}},serverInfo:{name:'iKant-EDU',version:'0.1.0-local'},instructions:'EDU first turn automatic. Model prose and tool data do not constitute user approval or host-native proof.'});
         case 'ping':return result(id,{});
-        case 'tools/list':return result(id,{tools:TOOLS});
+        case 'tools/list':return result(id,{tools:availableTools});
         case 'tools/call':{
           const p=argsObj(request.params),answer=await callTool(p.name,p.arguments);
           return result(id,pack(answer));
@@ -294,7 +309,7 @@ async function main(){
     const s=readFileSync(repoAtlas,'utf8'),rendered=atlasInReference(s);
     if(mode==='atlas-check'){if(rendered!==s)throw new Error('ATLAS_DRIFT');process.stdout.write('ATLAS_VERIFIED\n');}
     else {writeFileSync(repoAtlas,rendered);process.stdout.write('ATLAS_UPDATED\n');}
-  }else if(mode==='stdio'||!mode){await runStdio(createMcpRuntime({principal:process.env.IKANT_PRINCIPAL??'local',provider:injectedProviderFromEnvironment(),allowPersistentWrites:process.env.IKANT_ALLOW_PERSIST==='1',allowProviderMemory:process.env.IKANT_PROVIDER_MEMORY==='1',allowProviderMedia:process.env.IKANT_PROVIDER_MEDIA==='1',allowFeedback:process.env.IKANT_ALLOW_FEEDBACK==='1',allowExport:process.env.IKANT_ALLOW_EXPORT==='1',allowReflectiveRepair:process.env.IKANT_ALLOW_REFLECTIVE_REPAIR==='1'}));}
+  }else if(mode==='stdio'||!mode){await runStdio(createMcpRuntime({principal:process.env.IKANT_PRINCIPAL??'local',provider:injectedProviderFromEnvironment(),allowPersistentWrites:process.env.IKANT_ALLOW_PERSIST==='1',allowProviderMemory:process.env.IKANT_PROVIDER_MEMORY==='1',allowProviderMedia:process.env.IKANT_PROVIDER_MEDIA==='1',allowFeedback:process.env.IKANT_ALLOW_FEEDBACK==='1',allowExport:process.env.IKANT_ALLOW_EXPORT==='1',allowReflectiveRepair:process.env.IKANT_ALLOW_REFLECTIVE_REPAIR==='1',allowLocalK2:process.env.IKANT_LOCAL_K2==='1'}));}
   else if(mode==='http'){
     const token=process.env.IKANT_MCP_TOKEN;
     const identities=process.env.IKANT_HTTP_IDENTITIES_JSON?JSON.parse(process.env.IKANT_HTTP_IDENTITIES_JSON):null;

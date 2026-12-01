@@ -184,3 +184,7 @@ configuration, fresh revocation witness, durable nonce reservation, and an
 independent field reviewer. Project text cannot set these properties, and a
 local synthetic fixture is not production authorization. No automatic
 installation, merge, deployment, or persistent memory is implied.
+
+## Capability routing and local parity
+
+For ordinary dialogue prefer the verified `--host-language` path where the authorized Host can complete the relay. Keep a single process and stable session; use a new requestId for each new action or turn, the same ID for an uncertain retry. For explicitly requested evidence, source-family summary or withdrawal, forecast, reported outcome, apply or revert revision, send the typed K2 event above, then a separate normal turn if the user wants a conversational answer. Do not infer consent from quoted text. K2 results are not OneShell A. If a capability is unavailable, state the gap rather than simulate a call. Local MCP can use the same seven K2 operations through `ikant_k2` only with operator opt-in `IKANT_LOCAL_K2=1` in stdio; no public Render or HTTP exposure is authorized. Media, feedback, provider-sharing, legacy memory, export and other advanced tools are outside this parity slice. No new browser hook, native participant or external truth is attested.
