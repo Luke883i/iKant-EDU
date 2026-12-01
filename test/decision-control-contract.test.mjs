@@ -22,7 +22,7 @@ test('DECISION-CONTRACT source and governance invariants use real target owners'
 });
 test('DECISION-CONTRACT actual Git blob IDs pin the unchanged core and sole StateVault',()=>{
  const [a]=snapshot();const root=new URL('../',import.meta.url);
- for(const [path,sha] of [['src/core.mjs',a.source_lock.active_qualified_core_blob],['src/store.mjs',a.source_lock.active_state_vault_blob]]){
+ for(const [path,sha] of [['src/core.mjs',a.source_lock.active_ranked_core_blob],['src/store.mjs',a.source_lock.active_state_vault_blob]]){
   const actual=execFileSync('git',['hash-object',path],{cwd:root,encoding:'utf8'}).trim();
   assert.equal(actual,sha,'CORE_OR_WRITER_BLOB_CHANGED:'+path);
  }
@@ -57,6 +57,8 @@ test('DECISION-CONTRACT negative semantics: 37 independent contract lesions are 
   [0,'source_lock.active_voice_core_blob','0'.repeat(40),'VOICE_CORE_SUCCESSOR_PIN'],
   [0,'source_lock.active_semantic_core_blob','0'.repeat(40),'SEMANTIC_CORE_SUCCESSOR_PIN'],
   [0,'source_lock.active_qualified_core_blob','0'.repeat(40),'QUALIFICATION_CORE_SUCCESSOR_PIN'],
+  [0,'source_lock.active_ranked_core_blob','0'.repeat(40),'RANKING_CORE_SUCCESSOR_PIN'],
+  [0,'source_lock.ranking_core_successor_base','0'.repeat(40),'RANKING_CORE_SUCCESSOR_PIN'],
   [0,'source_lock.qualification_core_successor_base','0'.repeat(40),'QUALIFICATION_CORE_SUCCESSOR_PIN'],
   [0,'source_lock.semantic_core_successor_base','0'.repeat(40),'SEMANTIC_CORE_SUCCESSOR_PIN'],
   [0,'source_lock.voice_core_successor_base','0'.repeat(40),'VOICE_CORE_SUCCESSOR_PIN'],

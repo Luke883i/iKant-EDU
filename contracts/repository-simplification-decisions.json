@@ -2778,5 +2778,27 @@
         "reason": "Independent distributed package verification or canonical delivery evidence projection; no production authority."
       }
     ]
+  },
+  "memory_ranking_source_transitions": {
+    "schema": "ikant-memory-ranking-source-transitions/1",
+    "status": "SOURCE_SCOPED_PENDING_FINAL_SHA_NATIVE",
+    "source_base_sha": "a74471585bfd1448d412c1b94845279ccdbe0300",
+    "external_release": "BLOCKED_EXTERNAL",
+    "files": [
+      {
+        "path": "src/core.mjs",
+        "baseline_blob_sha": "5d9c39fc64a8e68df87a972f8c1b698bc98043d3",
+        "previous_active_blob_sha": "2e7488fc2ed9305e9fdd530139961a09ed382423",
+        "allowed_blob_sha": "04d1fff12be80eee85cc309a26a3c37bc77fbf58",
+        "reason": "Reorder only known related episodes already selected by the original core, preserving all selected records, scores and unknown slots."
+      },
+      {
+        "path": "src/cognitive-backlog.mjs",
+        "baseline_blob_sha": "59f28900a594336979bb104b1faad8d34230c9da",
+        "previous_active_blob_sha": "8925e76ac63bbd654ce9790eacec2d7c6db65354",
+        "allowed_blob_sha": "5decae443dbcd280f50981db3e6c359c7b65f046",
+        "reason": "Repin the existing diary consumer without changing its behavior."
+      }
+    ]
   }
 }
