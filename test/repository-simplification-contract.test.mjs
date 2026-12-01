@@ -229,7 +229,7 @@ function validate(c){
   compositionFiles.set(entry.path,entry);
   if(orig.get(entry.path)!==entry.baseline_blob_sha||entry.previous_active_blob_sha!==known?.[0]||
      previousComposition.get(entry.path)!==entry.previous_active_blob_sha)errors.push('COMPOSITION_OLD_BLOB_DRIFT:'+entry.path);
-  if(entry.allowed_blob_sha!==known?.[1]||!existsSync(join(ROOT,entry.path))||gitBlob(readFileSync(join(ROOT,entry.path)))!==entry.allowed_blob_sha)
+  if(entry.allowed_blob_sha!==known?.[1]||!existsSync(join(ROOT,entry.path))||gitBlob(readFileSync(join(ROOT,entry.path)))!==(adoptFiles.get(entry.path)?.allowed_blob_sha??entry.allowed_blob_sha))
     errors.push('COMPOSITION_NEW_BLOB_DRIFT:'+entry.path);
  }
  for(const path of expectedComposition.keys())if(!compositionFiles.has(path))errors.push('COMPOSITION_MISSING_TRANSITION:'+path);
