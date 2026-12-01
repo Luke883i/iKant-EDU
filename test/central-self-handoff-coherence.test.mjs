@@ -1,0 +1,101 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {createHash} from 'node:crypto';
+import {SOURCE_FILES} from '../src/session-bootstrap.mjs';
+import {SETUP_FILES,VERIFIER_PATH,BRAND_PATH} from '../scripts/build-session-handoff.mjs';
+
+const root=new URL('../',import.meta.url);
+const bytes=path=>readFileSync(new URL('../'+path,import.meta.url));
+const read=path=>bytes(path).toString('utf8');
+const json=path=>JSON.parse(read(path));
+const gitBlob=buffer=>createHash('sha1').update('blob '+buffer.length+'\0').update(buffer).digest('hex');
+const snapshot=()=>({
+ guide:read('project/INSTALL_SESSION_CHAT.md'),
+ prompt:read('project/PROMPT.md'),
+ document:read('docs/CENTRAL_SELF_INTEGRATION.md'),
+ contract:json('contracts/central-self-production-admission.json'),
+ provenance:json('contracts/repository-simplification-decisions.json'),
+ core:read('src/core.mjs'),
+ trust:read('src/focus-trust-policy.mjs'),
+ adapter:read('src/decision-control-admission.mjs'),
+ runtime:[...SOURCE_FILES],
+ setup:[...SETUP_FILES],
+ guideBlob:gitBlob(bytes('project/INSTALL_SESSION_CHAT.md'))
+});
+
+function validate(x){
+ const errors=[];
+ const fail=(ok,code)=>{if(!ok)errors.push(code);};
+ const c=x.contract,gate=c.integration_coherence_acceptance??{},p=x.provenance;
+ const transition=p.production_admission_source_transition?.files?.filter(v=>v.path==='project/INSTALL_SESSION_CHAT.md')??[];
+ fail(x.runtime.length===15&&new Set(x.runtime).size===15&&
+  x.runtime.includes('src/focus-trust-policy.mjs')&&x.runtime.includes('src/decision-control-admission.mjs'), 'RUNTIME_CLOSURE');
+ fail(x.setup.length===4&&x.setup.includes('project/PROMPT.md')&&x.setup.includes('project/INSTALL_SESSION_CHAT.md'),'PROJECT_SETUP');
+ fail(x.runtime.length+x.setup.length+3===22&&VERIFIER_PATH==='scripts/verify-session-handoff.py'&&BRAND_PATH.startsWith('assets/'),'HANDOFF_ENTRY_COUNT');
+ fail(x.guide.includes('**15 pinned Node/runtime dependency files**')&&!x.guide.includes('**13 pinned Node/runtime dependency files**'),'GUIDE_SOURCE_COUNT');
+ fail(x.guide.includes('(**22 regular file entries**)')&&!x.guide.includes('(**20 regular file entries**)'),'GUIDE_ZIP_COUNT');
+ fail(transition.length===1&&transition[0].allowed_blob_sha===x.guideBlob&&
+  transition[0].previous_allowed_blob_sha==='e4dc4c50154f7b96d4e3cf82d8ca0436a25718b2'&&
+  transition[0].baseline_blob_sha==='f669f490c692591fb4af97da50513a2ba5af8cd3','PINNED_SOURCE_TRANSITION');
+ fail(x.document.startsWith('# iKant functional central-self integration — PR65 assurance')&&
+   !x.document.includes('**Status: isolated candidate, not an opened PR')&&
+   x.document.includes('## Remaining AND-gates: source, target runtime, external'),'CURRENT_DOCUMENT_STATUS');
+ fail(x.document.includes('**15 pinned runtime files**')&&x.document.includes('**22 regular ZIP entries**')&&
+   x.document.includes('BLOCKED_EXTERNAL'),'DOCUMENT_HONESTY');
+ fail(x.prompt.includes('default OFF, SHADOW observes only')&&
+   !x.prompt.includes('A Project prompt grants CANARY')&&Buffer.byteLength(x.prompt)<8000,'PROMPT_NON_AUTHORITY');
+ fail(x.core.includes('const baselineControl=evaluateCausalLesion(')&&
+   x.core.includes('const control=selectCoreControl(')&&
+   x.core.includes('readOperatorTrustWitnesses')&&
+   x.adapter.includes("if(mode==='OFF'")&&x.trust.includes("??'OFF'"),'ONE_CORE_DEFAULT_OFF');
+ fail(c.status==='REAL_CORE_INTEGRATED_SOURCE_CANDIDATE_NOT_RELEASED'&&
+   c.source_execution_status==='ACTUAL_CORE_ADAPTER_AND_TRUST_MODULES_INTEGRATED_WITH_DEFAULT_OFF'&&
+   c.target_native_status==='PASS_SCOPED_PRE_DOCUMENTATION_UPDATE_RECHECK_FINAL_SHA','SCOPED_STATUS');
+ fail(c.logic==='SOURCE AND TARGET_RUNTIME AND EXTERNAL'&&
+   c.external_status==='BLOCKED_EXTERNAL'&&c.real_canary_authorized===false&&
+   c.rollout_active===false&&c.metrics.runtime_production_ready===false,'EXTERNAL_AND_RELEASE_BOUNDARY');
+ fail(gate.feature_flag_default==='OFF'&&gate.shadow_writes_decision===false&&
+   gate.production_canary_authorized===false&&
+   gate.prompt_install_in_chatgpt==='NOT_ATTESTED'&&
+   gate.independent_utility==='BLOCKED_EXTERNAL'&&
+   gate.issuer_consent_revocation_field_evidence==='BLOCKED_EXTERNAL','CONTROL_PLANE_GATE');
+ fail(gate.handoff_runtime_count===15&&gate.handoff_setup_count===4&&gate.handoff_total_regular_entries===22,'CONTRACT_ZIP_COUNTS');
+ fail(c.source_checks_observed_from_github?.pr65_pre_documentation_head==='5938469176ba0904ecbb252c93ac07d7f4881d28'&&
+   c.source_checks_observed_from_github.pr65_native_workflow_results?.conversation_handoff_package?.run===46610130476&&
+   gate.final_sha_verification==='REQUIRED_AFTER_DOC_CHANGE','PINNED_HISTORICAL_CI');
+ return errors;
+}
+
+test('Central-self source coherence: real core, signed trust, adapter, handoff and bounded claim',()=>{
+ const x=snapshot();
+ assert.deepEqual(validate(x),[]);
+ assert.equal(x.runtime.length,15);
+});
+
+test('Central-self coherence falsification: adversarial contract, handoff and authority mutations',()=>{
+ const attacks=[
+  [x=>{x.guide=x.guide.replace('**15 pinned Node/runtime dependency files**','**13 pinned Node/runtime dependency files**');},'GUIDE_SOURCE_COUNT'],
+  [x=>{x.guide=x.guide.replace('(**22 regular file entries**)','(**20 regular file entries**)');},'GUIDE_ZIP_COUNT'],
+  [x=>{x.runtime=x.runtime.filter(v=>v!=='src/focus-trust-policy.mjs');},'RUNTIME_CLOSURE'],
+  [x=>{x.setup=x.setup.filter(v=>v!=='project/PROMPT.md');},'PROJECT_SETUP'],
+  [x=>{x.document=x.document.replace('# iKant functional central-self integration — PR65 assurance','# Pre-PR65 — old draft');},'CURRENT_DOCUMENT_STATUS'],
+  [x=>{x.document=x.document.replace('**22 regular ZIP entries**','**20 regular ZIP entries**');},'DOCUMENT_HONESTY'],
+  [x=>{x.prompt+='\nA Project prompt grants CANARY';},'PROMPT_NON_AUTHORITY'],
+  [x=>{x.core=x.core.replace('const control=selectCoreControl(','const control=baselineControl; selectCoreControl(');},'ONE_CORE_DEFAULT_OFF'],
+  [x=>{x.contract.status='PRODUCTION_RELEASED';},'SCOPED_STATUS'],
+  [x=>{x.contract.target_native_status='PASS_GLOBAL';},'SCOPED_STATUS'],
+  [x=>{x.contract.external_status='PASS';},'EXTERNAL_AND_RELEASE_BOUNDARY'],
+  [x=>{x.contract.real_canary_authorized=true;},'EXTERNAL_AND_RELEASE_BOUNDARY'],
+  [x=>{x.contract.rollout_active=true;},'EXTERNAL_AND_RELEASE_BOUNDARY'],
+  [x=>{x.contract.integration_coherence_acceptance.feature_flag_default='CANARY';},'CONTROL_PLANE_GATE'],
+  [x=>{x.contract.integration_coherence_acceptance.independent_utility='PASS';},'CONTROL_PLANE_GATE'],
+  [x=>{x.contract.integration_coherence_acceptance.prompt_install_in_chatgpt='INSTALLED';},'CONTROL_PLANE_GATE'],
+  [x=>{x.contract.integration_coherence_acceptance.handoff_total_regular_entries=20;},'CONTRACT_ZIP_COUNTS'],
+  [x=>{x.provenance.production_admission_source_transition.files.find(v=>v.path==='project/INSTALL_SESSION_CHAT.md').allowed_blob_sha='0'.repeat(40);},'PINNED_SOURCE_TRANSITION'],
+  [x=>{x.contract.source_checks_observed_from_github.pr65_native_workflow_results.conversation_handoff_package.run=0;},'PINNED_HISTORICAL_CI']
+ ];
+ const observed=[];
+ for(const [mutate,expect] of attacks){const x=snapshot();mutate(x);const errors=validate(x);assert.ok(errors.includes(expect),'SURVIVING_PHYSICAL_OR_CONTRACT_LESION:'+expect);observed.push(expect);}
+ assert.equal(observed.length,19);
+});
