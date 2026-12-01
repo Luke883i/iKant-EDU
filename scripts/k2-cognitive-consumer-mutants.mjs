@@ -17,7 +17,7 @@ const mutations=[
  ['policy_effect_masked',"if(proposedMode!==null && proposedMode!==mode){","if(false){",'K24 02'],
  ['policy_writer_ignored',"control.mode=proposedMode;","control.mode=mode;",'K24 02'],
  ['broken_same_state_lesion',"const lesion=evaluateCausalLesion(input,{ablateCognitiveDelta:true});","const lesion=evaluateCausalLesion(input,{ablateCognitiveDelta:false});",'K24 07'],
- ['turn_does_not_consume',"const control=evaluateCausalLesion(input,{ablateReticulum,ablateFaculties,ablateCognitiveDelta});","const control=evaluateCausalLesion(input,{ablateReticulum,ablateFaculties,ablateCognitiveDelta:true});",'K24 02'],
+ ['turn_does_not_consume',"const baselineControl=evaluateCausalLesion(input,{ablateReticulum,ablateFaculties,ablateCognitiveDelta});","const baselineControl=evaluateCausalLesion(input,{ablateReticulum,ablateFaculties,ablateCognitiveDelta:true});",'K24 02'],
  ['abstention_text_missing',"plan.mode==='ABSTAIN'?","plan.mode==='ANSWER'?",'K24 03'],
  ['revision_text_missing',"plan.mode==='REVISE'?","plan.mode==='ANSWER'?",'K24 04'],
  ['provider_mode_masked',"mode:plan.mode,steps:plan.decomposition","mode:'ANSWER',steps:plan.decomposition",'K24 11'],
