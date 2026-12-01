@@ -49,7 +49,7 @@ const mutations=[
  ['x_dialogic2','src/core.mjs',"/\\b(rispondi|parla|continua)\\s+(?:in\\s+)?inglese\\b/i.test(text)) return 'en'","/\\b(rispondi|parla|continua)\\s+(?:in\\s+)?inglese\\b/i.test(text)) return 'it'",'GOLD x_dialogic:'],
  ['x_relational1','src/core.mjs',"return psyche.boundary_pressure>.4 ? 'CALM_BOUNDARIES'","return psyche.boundary_pressure>.99 ? 'CALM_BOUNDARIES'",'GOLD x_relational:'],
  ['x_relational2','src/core.mjs','raw_user_traits_persisted:false','raw_user_traits_persisted:true','GOLD x_relational negative:'],
- ['x_synaptic1','src/core.mjs','if(!ablateGraph){','if(false){','GOLD x_synaptic:'],
+ ['x_synaptic1','src/core.mjs','if(!ablateGraph){const direct=new Set(hits.filter(h=>h.score>0).map(h=>h.episode.id));','if(false){const direct=new Set(hits.filter(h=>h.score>0).map(h=>h.episode.id));','GOLD x_synaptic:'],
  ['x_synaptic2','src/core.mjs',"via:h.score?'LEXICAL':'GRAPH'","via:h.score?'LEXICAL':'FAKE'",'GOLD x_synaptic:'],
  ['x_temporal1','src/core.mjs','if(approved!==true)throw new Error(\'SCHEDULE_REQUIRES_EXPLICIT_APPROVAL\')','if(false)throw new Error(\'SCHEDULE_REQUIRES_EXPLICIT_APPROVAL\')','GOLD x_temporal:'],
  ['x_temporal2','src/core.mjs','Date.parse(x.dueAt)<=ms','Date.parse(x.dueAt)>=ms','GOLD x_temporal:'],

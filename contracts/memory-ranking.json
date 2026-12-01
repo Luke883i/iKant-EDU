@@ -1,0 +1,63 @@
+{
+  "schema": "ikant-memory-ranking/1",
+  "title": "Ordinamento semantico conservativo della memoria",
+  "authority": "SUBORDINATE_TO_CANONICAL_K0_K5",
+  "base": "a74471585bfd1448d412c1b94845279ccdbe0300",
+  "base_tree": "679144eed342ddb2c32f34d6bd092a837e74e869",
+  "predecessor_core_blob": "2e7488fc2ed9305e9fdd530139961a09ed382423",
+  "oracle_blob": "855377cd67223ecae187bfa7cf3c251a582c5025",
+  "historical_blobs": {
+    "scripts/semantic-study-protocol.mjs": "9bf54d47bc275a9a00ec47f469a69e80b5e82cf8",
+    "scripts/cognitive-relevance-protocol.mjs": "176af474f45ed2c0a79f6958cc93aa7043254c9b",
+    "test/cognitive-relevance.test.mjs": "60423c54083234335f40d90b7fa9efc3fed6d768"
+  },
+  "abstract_dod": "Improve ranking of known same-referent same-relation memory in the actual core without removing any baseline retrieved episode, changing its score or moving unclassified slots, altering authority, or promoting SelfLens.",
+  "logic": "SOURCE AND TARGET_RUNTIME; EXTERNAL independent benefit remains open",
+  "leaves": [
+    {
+      "id": "RANK",
+      "oracle": "Exact predecessor loaded from Git; first rank improves on explicit polarity example and paired historical geometries; zero labeled first rank losses."
+    },
+    {
+      "id": "MEMBERSHIP",
+      "oracle": "Exact equality of baseline selected records and scores at limits 1, 4, 8; unknown slots, unparsed queries and graph ablation unchanged."
+    },
+    {
+      "id": "CONSUMER",
+      "oracle": "Actual cognitiveTurn plan and opted-in provider consume improved order; no-memory consent path remains empty; local receipt valid."
+    },
+    {
+      "id": "BOUNDARY",
+      "oracle": "Decision mode and permissions unchanged on native fixture; no StateVault, focus admission, revision, or new writer changes."
+    },
+    {
+      "id": "ASSURANCE",
+      "oracle": "Frozen test before core edit, physical source falsifiers, exact source transitions, full target CI and census."
+    }
+  ],
+  "thresholds": {
+    "paired_cases": 21600,
+    "labeled_cases": 11880,
+    "rank_wins": "POSITIVE",
+    "rank_losses": 0,
+    "membership_changes": 0,
+    "unknown_slot_changes": 0,
+    "unauthorized_effects": 0
+  },
+  "evidence_basis": {
+    "pr75_run": 46721855640,
+    "decision_prior_miss": 124940,
+    "decision_candidate_miss": 74980,
+    "first_rank_prior": 283335,
+    "first_rank_restrictive_candidate": 400000,
+    "restrictive_candidate_missing": 300000,
+    "revision_missed": 62470
+  },
+  "external": "BLOCKED_EXTERNAL",
+  "production_focus_promotion": "NOT_AUTHORIZED",
+  "rollback": "Revert ranking source and exact successor provenance commits atomically; no data migration.",
+  "prefreeze_correction": {
+    "previous_oracle_blob": "dfecc5b426b32dfaed2954b39b03225039bbe711",
+    "reason": "Before any core implementation: existing recordMemory increments created_turn; construct actual counterexample with opposing memory most recent among known matches. Expectations unchanged."
+  }
+}

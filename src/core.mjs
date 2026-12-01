@@ -675,7 +675,20 @@ export function retrieveGraph(state,query,{ablateGraph=false,limit=4}={}) {
     if(relation==='EQUIVALENT'||relation==='CONTRADICTORY')return {...h,score:Math.max(h.score,1),via:'BOUNDED_CONCEPT'};
     return h;
   });
-  return hits.filter(h=>h.score>0).sort((a,b)=>b.score-a.score||b.episode.created_turn-a.episode.created_turn).slice(0,Math.max(1,Math.min(limit,8))).map(h=>({id:h.episode.id,text:h.episode.text,score:h.score,via:h.via}));
+  const selected=hits.filter(h=>h.score>0).sort((a,b)=>b.score-a.score||b.episode.created_turn-a.episode.created_turn).slice(0,Math.max(1,Math.min(limit,8)));
+  // Rank only already-selected, explicitly related episodes. Preserve membership,
+  // scores, unknown slots, limits and graph ablation; opposition stays visible.
+  if(!ablateGraph){
+    const slots=selected.flatMap((hit,index)=>{
+      const relation=compareBoundedPropositions(query,hit.episode.text);
+      return relation==='EQUIVALENT'||relation==='CONTRADICTORY'?[{index,hit,relation}]:[];
+    });
+    const equivalent=slots.filter(x=>x.relation==='EQUIVALENT');
+    const contradictory=slots.filter(x=>x.relation==='CONTRADICTORY');
+    const ordered=[...equivalent,...contradictory];
+    slots.forEach(({index},i)=>{selected[index]=ordered[i].hit;});
+  }
+  return selected.map(h=>({id:h.episode.id,text:h.episode.text,score:h.score,via:h.via}));
 }
 export function decomposeIntent(intent,{ablate=false}={}){
   if(ablate)return [intent.original];

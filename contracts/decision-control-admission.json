@@ -53,6 +53,8 @@
     "active_voice_core_blob": "089318554f65f537feadf69d186a2de148f5431b",
     "active_semantic_core_blob": "d86d2904d7da349c0b6a9452daf8ca9b99c9c7c2",
     "active_qualified_core_blob": "2e7488fc2ed9305e9fdd530139961a09ed382423",
+    "active_ranked_core_blob": "04d1fff12be80eee85cc309a26a3c37bc77fbf58",
+    "ranking_core_successor_base": "a74471585bfd1448d412c1b94845279ccdbe0300",
     "qualification_core_successor_base": "48fc7f79efa8b85c1b827ec08aa358d9bc2a09a8",
     "semantic_core_successor_base": "4c0ff5061da2d734be3dde8fde38f24a9defb218",
     "voice_core_successor_base": "2010805720f9b9432b2ad46f9e3e7944e1f0a078",
