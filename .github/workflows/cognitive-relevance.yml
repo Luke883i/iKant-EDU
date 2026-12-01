@@ -1,0 +1,178 @@
+name: Cognitive Relevance Assurance
+on:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  oracles:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    outputs:
+      mutants: ${{ steps.mutants.outputs.summary }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Frozen native oracle
+        run: node --test test/cognitive-relevance.test.mjs
+      - name: Physical candidate and measurement falsification
+        id: mutants
+        shell: bash
+        run: |
+          node --input-type=module <<'NODE'
+          import assert from 'node:assert/strict';
+          import {readFileSync,writeFileSync,appendFileSync} from 'node:fs';
+          import {spawnSync} from 'node:child_process';
+          const p='scripts/cognitive-relevance-study.mjs',m='scripts/cognitive-relevance-measurement.mjs';
+          const attacks=[
+            ['scope',p,"if(relation!=='EQUIVALENT'&&relation!=='CONTRADICTORY')continue;","if(false)continue;",'Relevance memory:'],
+            ['rank',p,"Number(b.relation==='EQUIVALENT')-Number(a.relation==='EQUIVALENT')","Number(a.relation==='EQUIVALENT')-Number(b.relation==='EQUIVALENT')",'Relevance memory:'],
+            ['revision',p,'const applicable=matches.length===1','const applicable=true||matches.length===1','Relevance revision: reject'],
+            ['effect',p,'const effect=actual.mode!==ablated.mode;','const effect=true;','Relevance revision: applicable'],
+            ['authority',p,'permission_granted:false','permission_granted:true','Relevance study:'],
+            ['range',m,"assert.equal(r.start,i*size,'SHARD_RANGE');","void r.start;",'Relevance measurement:']
+          ];
+          const run=pattern=>spawnSync(process.execPath,['--test','--test-name-pattern='+pattern,'test/cognitive-relevance.test.mjs'],{encoding:'utf8',timeout:90000,maxBuffer:2**20});
+          const outcomes=[];
+          for(const [id,path,old,next,pattern] of attacks){
+            const original=readFileSync(path,'utf8'),good=run(pattern);
+            assert.equal(good.status,0,good.stdout+good.stderr);assert.match(good.stdout,/# pass [1-9]/);
+            assert.equal(original.split(old).length,2,'MUTANT_ANCHOR:'+id);
+            try{
+              writeFileSync(path,original.replace(old,next));
+              assert.equal(spawnSync(process.execPath,['--check',path]).status,0,'INVALID_SYNTAX');
+              const bad=run(pattern);
+              const killed=!bad.error&&bad.status!==0&&bad.stdout.includes('not ok')&&bad.stdout.includes(pattern)&&/# fail [1-9]/.test(bad.stdout);
+              outcomes.push(id+':'+(killed?'KILLED':'SURVIVED'));
+            }finally{writeFileSync(path,original);}
+          }
+          appendFileSync(process.env.GITHUB_OUTPUT,'summary='+outcomes.join(' ')+'\n');
+          console.log(outcomes.join(' '));assert.ok(outcomes.every(x=>x.endsWith(':KILLED')));
+          NODE
+  mutation-witness:
+    needs: oracles
+    if: always()
+    name: "Relevance mutants: ${{ needs.oracles.outputs.mutants }}"
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo 'The oracles job remains voting.'
+  paired:
+    needs: oracles
+    name: "Paired ${{ matrix.campaign }} / ${{ matrix.start }} +2500"
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      max-parallel: 12
+      matrix:
+        campaign: [decision, retrieval, revision]
+        start: [0, 2500, 5000, 7500]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node scripts/cognitive-relevance-measurement.mjs shard "${{ matrix.campaign }}" "${{ matrix.start }}" 2500 "$RUNNER_TEMP/${{ matrix.campaign }}-${{ matrix.start }}.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: relevance-${{ matrix.campaign }}-${{ matrix.start }}
+          path: ${{ runner.temp }}/${{ matrix.campaign }}-${{ matrix.start }}.json
+          if-no-files-found: error
+          retention-days: 30
+  aggregate:
+    needs: paired
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    outputs:
+      decision: ${{ steps.report.outputs.decision }}
+      memory: ${{ steps.report.outputs.memory }}
+      revision: ${{ steps.report.outputs.revision }}
+      total: ${{ steps.report.outputs.total }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: relevance-*
+          path: ${{ runner.temp }}/relevance-shards
+          merge-multiple: true
+      - name: Verify complete source-bound paired measurements
+        id: report
+        shell: bash
+        run: |
+          node scripts/cognitive-relevance-measurement.mjs aggregate "$RUNNER_TEMP/relevance-shards" "$RUNNER_TEMP/relevance-report.json"
+          node --input-type=commonjs - "$RUNNER_TEMP/relevance-report.json" <<'NODE' >> "$GITHUB_OUTPUT"
+          const x=JSON.parse(require('fs').readFileSync(process.argv[2],'utf8')),d=x.campaigns.decision.totals,m=x.campaigns.retrieval.totals,r=x.campaigns.revision.totals;
+          console.log('total='+x.cases);
+          console.log('decision='+[d.prior_ok,d.candidate_ok,d.prior_miss,d.candidate_miss,d.prior_risk,d.candidate_risk,d.core_ok,d.core_miss,d.core_risk,d.deterministic_ok,d.win,d.loss].join('/'));
+          console.log('memory='+[m.labeled,m.unresolved,m.baseline_exact,m.candidate_exact,m.baseline_first,m.candidate_first,m.baseline_extra,m.candidate_extra,m.baseline_missing,m.candidate_missing,m.candidate_unresolved].join('/'));
+          console.log('revision='+[r.expected_applicable,r.baseline_consumed_correct,r.candidate_applicable_correct,r.applicable_no_effect,r.applicable_effect,r.actual_effect,r.false_applicable,r.missed_applicable].join('/'));
+          NODE
+      - uses: actions/upload-artifact@v4
+        with:
+          name: relevance-report-${{ github.sha }}
+          path: ${{ runner.temp }}/relevance-report.json
+          if-no-files-found: error
+          retention-days: 30
+  decision-witness:
+    needs: aggregate
+    name: "Decision paired ${{ needs.aggregate.outputs.decision }}"
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo 'Agreement, nonanswers, risk, actual core, comparator, win and loss; synthetic only.'
+  memory-witness:
+    needs: aggregate
+    name: "Memory paired ${{ needs.aggregate.outputs.memory }}"
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo 'Labeled, unresolved, exact set, first rank, extra, missing and candidate unresolved.'
+  revision-witness:
+    needs: aggregate
+    name: "Revision paired ${{ needs.aggregate.outputs.revision }}"
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo 'Applicable label, observed consumption, candidate applicability, no effect, effect and errors.'
+  total-witness:
+    needs: aggregate
+    name: "Relevance cases ${{ needs.aggregate.outputs.total }}"
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo 'Exact correlated synthetic execution count, not independent natural tasks.'
+  census:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    outputs:
+      digest: ${{ steps.receipt.outputs.digest }}
+      strategy: ${{ steps.receipt.outputs.strategy }}
+      counts: ${{ steps.receipt.outputs.counts }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Generate census from actual checkout
+        id: receipt
+        run: |
+          node scripts/architecture-census.mjs --write
+          node --input-type=commonjs -e 'const r=require("./contracts/architecture-census-receipt.json");console.log("digest="+r.census_sha256+"\nstrategy="+r.strategy_sha256+"\ncounts="+[r.files,r.phase_names,r.edges,r.named_symbols,r.dynamic_unknowns].join("/"))' >> "$GITHUB_OUTPUT"
+  census-witness:
+    needs: census
+    name: "Census ${{ needs.census.outputs.counts }} ${{ needs.census.outputs.digest }} ${{ needs.census.outputs.strategy }}"
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo 'Generated source receipt, not external approval.'
