@@ -1,0 +1,90 @@
+{
+  "schema": "ikant-4.6-development-task-packet/1",
+  "status": "COPY_ONLY_NOT_AUTHORIZED_TO_EXECUTE",
+  "target": "Luke883i/iKant-EDU",
+  "base": "UNKNOWN_UNTIL_PR79_MERGED",
+  "candidate_reference": "975433fdf1ab36ada62271bfcf6e9a843e7773d6",
+  "pr79_merged": false,
+  "contract_blob": "2b646daf4ca32a8f4ed1710c5995b4f4305a10b6",
+  "protocol_blob": "79220127644d5653f6e807686b90af59e0264c03",
+  "permissions": {
+    "current": "Read and unreferenced Git blob/tree writes only for this planning iteration; no branch, commit or PR; no native execution",
+    "future": "Separate user authorization after merge; actual approved runner required; no automatic transfer to agent or merge/deploy"
+  },
+  "agents_files": [],
+  "source_scope": {
+    "read": [
+      "ontology.json",
+      "src/faculties.mjs",
+      "src/core.mjs",
+      "src/store.mjs",
+      "src/session-chat.mjs",
+      "src/server.mjs",
+      "src/session-bootstrap.mjs",
+      "scripts/build-session-handoff.mjs",
+      "contracts/",
+      "test/",
+      "scripts/"
+    ],
+    "allowed_candidate": "New minimal pure model code/data and reference fixtures, existing faculty/core consumer and exact validators only if proved necessary; manifest, prompt, tests, historical pin successors and canonical derived roadmap only when affected. No store migration or public API expansion.",
+    "excluded": [
+      "StateVault replacement",
+      "new external services",
+      "new dependencies",
+      "provider credentials",
+      "new autonomous writer",
+      "release"
+    ]
+  },
+  "sequence": [
+    "Readback actual BASE/TREE, HEAD and PR79 tests; verify caller permissions; revalidate contract assumptions.",
+    "Freeze protocol, independent-code reference, root split, baseline and comparator before productive change; use authentic Git predecessor and record review status.",
+    "Implement isolated typed composition, validate on dev only; lock candidate; run confirmation; record full paired ledger.",
+    "If thresholds met, integrate into existing cognitiveTurn consumer with old safety gates; rerun final acceptance on real target; otherwise exclusion/no productive change.",
+    "Run full historical native suite, physical falsifiers, rollback and performance; rebuild and verify current bundle and paired local surfaces.",
+    "Seal architecture census from approved runner, readback Git objects and prepare candidate PR only with authorization."
+  ],
+  "command_plan": [
+    "git rev-parse HEAD HEAD^{tree}",
+    "npm ci --ignore-scripts",
+    "node --test test/micro-universe.test.mjs (proposed new test, does not yet exist)",
+    "node scripts/micro-universe-assurance.mjs (proposed new paired runner)",
+    "npm test",
+    "node scripts/architecture-census.mjs --write",
+    "node scripts/canonical-roadmap-check.mjs",
+    "node scripts/k4-dual-surface-check.mjs",
+    "node --test test/surface-unification.test.mjs test/functional-access.test.mjs",
+    "node scripts/build-session-handoff.mjs (confirm actual CLI options from pinned source; run repository-native handoff workflow and verify downloaded ZIP)"
+  ],
+  "rollback": "No persistent schema migration. Revert minimal integrated slice including exact pins and delivery metadata, run predecessor tests and rebuild old authorized artifact.",
+  "required_readback": "Agent repeats exact BASE/HEAD, all U01-U20 and exclusions before changing source. Report SOURCE, TARGET_RUNTIME and EXTERNAL separately; actual exit codes, SHAs, survivor counts, no average of AND leaves.",
+  "planning_crosscheck": {
+    "method": "Independent axis eligibility intersection and Cartesian set equality with recorded 1000-row ledger",
+    "eligible_axes": [
+      [
+        "R03",
+        "R04",
+        "R05",
+        "R08"
+      ],
+      [
+        "I04",
+        "I05",
+        "I10"
+      ],
+      [
+        "D03",
+        "D04",
+        "D10"
+      ]
+    ],
+    "admissible": 36,
+    "matched": true
+  },
+  "external_blockers": [
+    "PR79 merge and all green",
+    "independent oracle reviewer and sealed held-out source",
+    "approved target runner",
+    "real Host and MCP, same LLM/provider and independent annotators for 4.7"
+  ]
+}

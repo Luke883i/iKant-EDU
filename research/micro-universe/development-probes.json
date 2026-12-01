@@ -1,0 +1,1261 @@
+{
+  "schema": "ikant-micro-universe-development-probe/1",
+  "scope": "AUTHOR_TYPED_DEVELOPMENT_ONLY_NOT_CONFIRMATORY",
+  "base": "671c50d1e2923a843f75e9cf8b5b8ccd6eca324c",
+  "base_tree": "e98390e6dda40eb2720bc9905b8afaba6624d8fc",
+  "contract_blob": "2b646daf4ca32a8f4ed1710c5995b4f4305a10b6",
+  "protocol_blob": "79220127644d5653f6e807686b90af59e0264c03",
+  "rows": [
+    {
+      "domain": "natural systems and life sciences",
+      "id": "pollination",
+      "question": "If fruit production depends on pollination and pollination on insects, does fruit production indirectly depend on insects?",
+      "task": {
+        "kind": "compose",
+        "a": "fruit",
+        "b": "insects",
+        "relation": "DEPENDS_ON",
+        "world": "w",
+        "revoked": [],
+        "edges": [
+          {
+            "a": "fruit",
+            "b": "pollination",
+            "relation": "DEPENDS_ON",
+            "source": "s1",
+            "world": "w",
+            "polarity": true
+          },
+          {
+            "a": "pollination",
+            "b": "insects",
+            "relation": "DEPENDS_ON",
+            "source": "s1",
+            "world": "w",
+            "polarity": true
+          }
+        ]
+      },
+      "expected": {
+        "status": "DERIVED",
+        "value": true
+      }
+    },
+    {
+      "domain": "technology and engineering",
+      "id": "service",
+      "question": "A service depends on a proxy, the proxy on DNS and DNS on a resolver. Does the service indirectly depend on the resolver?",
+      "task": {
+        "kind": "compose",
+        "a": "service",
+        "b": "resolver",
+        "relation": "DEPENDS_ON",
+        "world": "w",
+        "revoked": [],
+        "edges": [
+          {
+            "a": "service",
+            "b": "proxy",
+            "relation": "DEPENDS_ON",
+            "source": "s1",
+            "world": "w",
+            "polarity": true
+          },
+          {
+            "a": "proxy",
+            "b": "dns",
+            "relation": "DEPENDS_ON",
+            "source": "s1",
+            "world": "w",
+            "polarity": true
+          },
+          {
+            "a": "dns",
+            "b": "resolver",
+            "relation": "DEPENDS_ON",
+            "source": "s1",
+            "world": "w",
+            "polarity": true
+          }
+        ]
+      },
+      "expected": {
+        "status": "DERIVED",
+        "value": true
+      }
+    },
+    {
+      "domain": "economics and resource allocation",
+      "id": "liquidity",
+      "question": "A lender's reserve and a client's liquidity depend on different deposits. Does the reserve depend on the client's deposit?",
+      "task": {
+        "kind": "compose",
+        "a": "reserve",
+        "b": "client_deposit",
+        "relation": "DEPENDS_ON",
+        "world": "w",
+        "revoked": [],
+        "edges": [
+          {
+            "a": "reserve",
+            "b": "bank_deposit",
+            "relation": "DEPENDS_ON",
+            "source": "s1",
+            "world": "w",
+            "polarity": true
+          },
+          {
+            "a": "liquidity",
+            "b": "client_deposit",
+            "relation": "DEPENDS_ON",
+            "source": "s1",
+            "world": "w",
+            "polarity": true
+          }
+        ]
+      },
+      "expected": {
+        "status": "UNKNOWN",
+        "value": null
+      }
+    },
+    {
+      "domain": "society law and history",
+      "id": "jurisdiction",
+      "question": "The appeal depends on a judgment in one jurisdiction and a filing in another. May the two dependencies be joined?",
+      "task": {
+        "kind": "compose",
+        "a": "appeal",
+        "b": "filing",
+        "relation": "DEPENDS_ON",
+        "world": "w",
+        "revoked": [],
+        "edges": [
+          {
+            "a": "appeal",
+            "b": "judgment",
+            "relation": "DEPENDS_ON",
+            "source": "s1",
+            "world": "w",
+            "polarity": true
+          },
+          {
+            "a": "judgment",
+            "b": "filing",
+            "relation": "DEPENDS_ON",
+            "source": "s2",
+            "world": "other",
+            "polarity": true
+          }
+        ]
+      },
+      "expected": {
+        "status": "UNKNOWN",
+        "value": null
+      }
+    },
+    {
+      "domain": "psychology and human relationships",
+      "id": "trust",
+      "question": "A joint task depends on cooperation, but cooperation is explicitly not dependent on agreement. Is the task's dependence on agreement established?",
+      "task": {
+        "kind": "compose",
+        "a": "task",
+        "b": "agreement",
+        "relation": "DEPENDS_ON",
+        "world": "w",
+        "revoked": [],
+        "edges": [
+          {
+            "a": "task",
+            "b": "cooperation",
+            "relation": "DEPENDS_ON",
+            "source": "s1",
+            "world": "w",
+            "polarity": true
+          },
+          {
+            "a": "cooperation",
+            "b": "agreement",
+            "relation": "DEPENDS_ON",
+            "source": "s2",
+            "world": "w",
+            "polarity": false
+          }
+        ]
+      },
+      "expected": {
+        "status": "UNKNOWN",
+        "value": null
+      }
+    },
+    {
+      "domain": "philosophy and ethics",
+      "id": "argument",
+      "question": "A conclusion depends on a premise, which depends on a withdrawn source. Is the conclusion's dependence on that source still supported?",
+      "task": {
+        "kind": "compose",
+        "a": "conclusion",
+        "b": "report",
+        "relation": "DEPENDS_ON",
+        "world": "w",
+        "revoked": [
+          "s2"
+        ],
+        "edges": [
+          {
+            "a": "conclusion",
+            "b": "premise",
+            "relation": "DEPENDS_ON",
+            "source": "s1",
+            "world": "w",
+            "polarity": true
+          },
+          {
+            "a": "premise",
+            "b": "report",
+            "relation": "DEPENDS_ON",
+            "source": "s2",
+            "world": "w",
+            "polarity": true
+          }
+        ]
+      },
+      "expected": {
+        "status": "UNKNOWN",
+        "value": null
+      }
+    },
+    {
+      "domain": "arts literature and narrative",
+      "id": "narrative",
+      "question": "The plot depends on a narrator's memory, the memory on a letter. Is the plot indirectly dependent on the letter in that model?",
+      "task": {
+        "kind": "compose",
+        "a": "plot",
+        "b": "letter",
+        "relation": "DEPENDS_ON",
+        "world": "w",
+        "revoked": [],
+        "edges": [
+          {
+            "a": "plot",
+            "b": "memory",
+            "relation": "DEPENDS_ON",
+            "source": "s1",
+            "world": "w",
+            "polarity": true
+          },
+          {
+            "a": "memory",
+            "b": "letter",
+            "relation": "DEPENDS_ON",
+            "source": "s1",
+            "world": "w",
+            "polarity": true
+          },
+          {
+            "a": "plot",
+            "b": "setting",
+            "relation": "PART_OF",
+            "source": "s1",
+            "world": "w",
+            "polarity": true
+          }
+        ]
+      },
+      "expected": {
+        "status": "DERIVED",
+        "value": true
+      }
+    },
+    {
+      "domain": "mathematical and scientific reasoning",
+      "id": "proof",
+      "question": "A theorem depends on a lemma which depends on an axiom, but an unrelated cycle is present. Does the theorem depend on the axiom?",
+      "task": {
+        "kind": "compose",
+        "a": "theorem",
+        "b": "axiom",
+        "relation": "DEPENDS_ON",
+        "world": "w",
+        "revoked": [],
+        "edges": [
+          {
+            "a": "theorem",
+            "b": "lemma",
+            "relation": "DEPENDS_ON",
+            "source": "s1",
+            "world": "w",
+            "polarity": true
+          },
+          {
+            "a": "lemma",
+            "b": "axiom",
+            "relation": "DEPENDS_ON",
+            "source": "s1",
+            "world": "w",
+            "polarity": true
+          },
+          {
+            "a": "x",
+            "b": "y",
+            "relation": "DEPENDS_ON",
+            "source": "s1",
+            "world": "w",
+            "polarity": true
+          },
+          {
+            "a": "y",
+            "b": "x",
+            "relation": "DEPENDS_ON",
+            "source": "s1",
+            "world": "w",
+            "polarity": true
+          }
+        ]
+      },
+      "expected": {
+        "status": "DERIVED",
+        "value": true
+      }
+    },
+    {
+      "domain": "natural systems and life sciences",
+      "id": "flow",
+      "question": "Does a food chain's two directed consumption links preserve the same structure as two fuel consumption links?",
+      "task": {
+        "kind": "analogy",
+        "world": "w",
+        "left": [
+          {
+            "a": "owl",
+            "b": "mouse",
+            "relation": "CONSUMES",
+            "source": "s1",
+            "world": "w",
+            "polarity": true
+          },
+          {
+            "a": "mouse",
+            "b": "seed",
+            "relation": "CONSUMES",
+            "source": "s1",
+            "world": "w",
+            "polarity": true
+          }
+        ],
+        "right": [
+          {
+            "a": "motor",
+            "b": "fuel",
+            "relation": "CONSUMES",
+            "source": "s1",
+            "world": "w",
+            "polarity": true
+          },
+          {
+            "a": "fuel",
+            "b": "stock",
+            "relation": "CONSUMES",
+            "source": "s1",
+            "world": "w",
+            "polarity": true
+          }
+        ],
+        "mapping": {
+          "owl": "motor",
+          "mouse": "fuel",
+          "seed": "stock"
+        }
+      },
+      "expected": {
+        "status": "DERIVED",
+        "value": true
+      }
+    },
+    {
+      "domain": "technology and engineering",
+      "id": "pipeline",
+      "question": "Does a producer-consumer pipeline have the same directed relation as a reversed consumer-producer pipeline?",
+      "task": {
+        "kind": "analogy",
+        "world": "w",
+        "left": [
+          {
+            "a": "producer",
+            "b": "buffer",
+            "relation": "PRODUCES",
+            "source": "s1",
+            "world": "w",
+            "polarity": true
+          },
+          {
+            "a": "client",
+            "b": "buffer",
+            "relation": "CONSUMES",
+            "source": "s1",
+            "world": "w",
+            "polarity": true
+          }
+        ],
+        "right": [
+          {
+            "a": "buffer",
+            "b": "producer",
+            "relation": "PRODUCES",
+            "source": "s1",
+            "world": "w",
+            "polarity": true
+          },
+          {
+            "a": "client",
+            "b": "buffer",
+            "relation": "CONSUMES",
+            "source": "s1",
+            "world": "w",
+            "polarity": true
+          }
+        ],
+        "mapping": {
+          "producer": "producer",
+          "buffer": "buffer",
+          "client": "client"
+        }
+      },
+      "expected": {
+        "status": "MISMATCH",
+        "value": false
+      }
+    },
+    {
+      "domain": "economics and resource allocation",
+      "id": "resource",
+      "question": "Can two separate stock and consumption roles both be mapped to the same target object?",
+      "task": {
+        "kind": "analogy",
+        "world": "w",
+        "left": [
+          {
+            "a": "factory",
+            "b": "stock",
+            "relation": "CONSUMES",
+            "source": "s1",
+            "world": "w",
+            "polarity": true
+          }
+        ],
+        "right": [
+          {
+            "a": "x",
+            "b": "x",
+            "relation": "CONSUMES",
+            "source": "s1",
+            "world": "w",
+            "polarity": true
+          }
+        ],
+        "mapping": {
+          "factory": "x",
+          "stock": "x"
+        }
+      },
+      "expected": {
+        "status": "MISMATCH",
+        "value": false
+      }
+    },
+    {
+      "domain": "society law and history",
+      "id": "institutions",
+      "question": "Does a committee as part of a council and a member as part of a committee match a nested organization?",
+      "task": {
+        "kind": "analogy",
+        "world": "w",
+        "left": [
+          {
+            "a": "committee",
+            "b": "council",
+            "relation": "PART_OF",
+            "source": "s1",
+            "world": "w",
+            "polarity": true
+          },
+          {
+            "a": "member",
+            "b": "committee",
+            "relation": "PART_OF",
+            "source": "s1",
+            "world": "w",
+            "polarity": true
+          }
+        ],
+        "right": [
+          {
+            "a": "unit",
+            "b": "agency",
+            "relation": "PART_OF",
+            "source": "s1",
+            "world": "w",
+            "polarity": true
+          },
+          {
+            "a": "person",
+            "b": "unit",
+            "relation": "PART_OF",
+            "source": "s1",
+            "world": "w",
+            "polarity": true
+          },
+          {
+            "a": "agency",
+            "b": "law",
+            "relation": "CONSTRAINS",
+            "source": "s1",
+            "world": "w",
+            "polarity": true
+          }
+        ],
+        "mapping": {
+          "committee": "unit",
+          "council": "agency",
+          "member": "person"
+        }
+      },
+      "expected": {
+        "status": "DERIVED",
+        "value": true
+      }
+    },
+    {
+      "domain": "psychology and human relationships",
+      "id": "roles",
+      "question": "Is supporting a proposal structurally the same as opposing it?",
+      "task": {
+        "kind": "analogy",
+        "world": "w",
+        "left": [
+          {
+            "a": "person",
+            "b": "plan",
+            "relation": "SUPPORTS",
+            "source": "s1",
+            "world": "w",
+            "polarity": true
+          }
+        ],
+        "right": [
+          {
+            "a": "friend",
+            "b": "plan2",
+            "relation": "OPPOSES",
+            "source": "s1",
+            "world": "w",
+            "polarity": true
+          }
+        ],
+        "mapping": {
+          "person": "friend",
+          "plan": "plan2"
+        }
+      },
+      "expected": {
+        "status": "MISMATCH",
+        "value": false
+      }
+    },
+    {
+      "domain": "philosophy and ethics",
+      "id": "limits",
+      "question": "Do two arguments have matching dependency relations if the target explicitly negates its link?",
+      "task": {
+        "kind": "analogy",
+        "world": "w",
+        "left": [
+          {
+            "a": "claim",
+            "b": "premise",
+            "relation": "DEPENDS_ON",
+            "source": "s1",
+            "world": "w",
+            "polarity": true
+          }
+        ],
+        "right": [
+          {
+            "a": "thesis",
+            "b": "reason",
+            "relation": "DEPENDS_ON",
+            "source": "s2",
+            "world": "w",
+            "polarity": false
+          }
+        ],
+        "mapping": {
+          "claim": "thesis",
+          "premise": "reason"
+        }
+      },
+      "expected": {
+        "status": "MISMATCH",
+        "value": false
+      }
+    },
+    {
+      "domain": "arts literature and narrative",
+      "id": "perspective",
+      "question": "Does a narrator's stated preference preserve the structure of a character's stated preference?",
+      "task": {
+        "kind": "analogy",
+        "world": "w",
+        "left": [
+          {
+            "a": "narrator",
+            "b": "ending",
+            "relation": "PREFERS",
+            "source": "s1",
+            "world": "w",
+            "polarity": true
+          }
+        ],
+        "right": [
+          {
+            "a": "character",
+            "b": "choice",
+            "relation": "PREFERS",
+            "source": "s1",
+            "world": "w",
+            "polarity": true
+          }
+        ],
+        "mapping": {
+          "narrator": "character",
+          "ending": "choice"
+        }
+      },
+      "expected": {
+        "status": "DERIVED",
+        "value": true
+      }
+    },
+    {
+      "domain": "mathematical and scientific reasoning",
+      "id": "direction",
+      "question": "Can temporal order be matched when one of the proposed correspondences reverses precedence?",
+      "task": {
+        "kind": "analogy",
+        "world": "w",
+        "left": [
+          {
+            "a": "a",
+            "b": "b",
+            "relation": "PRECEDES",
+            "source": "s1",
+            "world": "w",
+            "polarity": true
+          },
+          {
+            "a": "b",
+            "b": "c",
+            "relation": "PRECEDES",
+            "source": "s1",
+            "world": "w",
+            "polarity": true
+          }
+        ],
+        "right": [
+          {
+            "a": "x",
+            "b": "y",
+            "relation": "PRECEDES",
+            "source": "s1",
+            "world": "w",
+            "polarity": true
+          },
+          {
+            "a": "z",
+            "b": "y",
+            "relation": "PRECEDES",
+            "source": "s1",
+            "world": "w",
+            "polarity": true
+          }
+        ],
+        "mapping": {
+          "a": "x",
+          "b": "y",
+          "c": "z"
+        }
+      },
+      "expected": {
+        "status": "MISMATCH",
+        "value": false
+      }
+    },
+    {
+      "domain": "natural systems and life sciences",
+      "id": "habitat",
+      "question": "Two observers support and oppose a habitat claim. Keep the competing positions distinct.",
+      "task": {
+        "kind": "dialectic",
+        "claim": "habitat",
+        "world": "w",
+        "revoked": [],
+        "edges": [
+          {
+            "a": "observerA",
+            "b": "habitat",
+            "relation": "SUPPORTS",
+            "source": "s1",
+            "world": "w",
+            "polarity": true
+          },
+          {
+            "a": "observerB",
+            "b": "habitat",
+            "relation": "OPPOSES",
+            "source": "s2",
+            "world": "w",
+            "polarity": true
+          }
+        ]
+      },
+      "expected": {
+        "status": "CONTESTED",
+        "value": {
+          "support": [
+            "observerA"
+          ],
+          "oppose": [
+            "observerB"
+          ]
+        }
+      }
+    },
+    {
+      "domain": "technology and engineering",
+      "id": "deployment",
+      "question": "A reviewer supports release, another opposes it in a different environment. Which positions belong to this environment?",
+      "task": {
+        "kind": "dialectic",
+        "claim": "release",
+        "world": "w",
+        "revoked": [],
+        "edges": [
+          {
+            "a": "reviewer",
+            "b": "release",
+            "relation": "SUPPORTS",
+            "source": "s1",
+            "world": "w",
+            "polarity": true
+          },
+          {
+            "a": "operator",
+            "b": "release",
+            "relation": "OPPOSES",
+            "source": "s2",
+            "world": "staging",
+            "polarity": true
+          }
+        ]
+      },
+      "expected": {
+        "status": "ATTRIBUTED",
+        "value": {
+          "support": [
+            "reviewer"
+          ],
+          "oppose": []
+        }
+      }
+    },
+    {
+      "domain": "economics and resource allocation",
+      "id": "policy",
+      "question": "A stakeholder prefers the cheaper option. Does preference alone constitute support for a factual claim?",
+      "task": {
+        "kind": "dialectic",
+        "claim": "efficient",
+        "world": "w",
+        "revoked": [],
+        "edges": [
+          {
+            "a": "buyer",
+            "b": "efficient",
+            "relation": "PREFERS",
+            "source": "s1",
+            "world": "w",
+            "polarity": true
+          }
+        ]
+      },
+      "expected": {
+        "status": "UNKNOWN",
+        "value": {
+          "support": [],
+          "oppose": []
+        }
+      }
+    },
+    {
+      "domain": "society law and history",
+      "id": "testimony",
+      "question": "A witness supports a legal assertion, a second opposes it, and the supporting source is withdrawn.",
+      "task": {
+        "kind": "dialectic",
+        "claim": "assertion",
+        "world": "w",
+        "revoked": [
+          "s1"
+        ],
+        "edges": [
+          {
+            "a": "witnessA",
+            "b": "assertion",
+            "relation": "SUPPORTS",
+            "source": "s1",
+            "world": "w",
+            "polarity": true
+          },
+          {
+            "a": "witnessB",
+            "b": "assertion",
+            "relation": "OPPOSES",
+            "source": "s2",
+            "world": "w",
+            "polarity": true
+          }
+        ]
+      },
+      "expected": {
+        "status": "ATTRIBUTED",
+        "value": {
+          "support": [],
+          "oppose": [
+            "witnessB"
+          ]
+        }
+      }
+    },
+    {
+      "domain": "psychology and human relationships",
+      "id": "relationship",
+      "question": "Two individuals state conflicting views and one repeats the same source. Keep unique attributed positions.",
+      "task": {
+        "kind": "dialectic",
+        "claim": "agreement",
+        "world": "w",
+        "revoked": [],
+        "edges": [
+          {
+            "a": "a",
+            "b": "agreement",
+            "relation": "SUPPORTS",
+            "source": "s1",
+            "world": "w",
+            "polarity": true
+          },
+          {
+            "a": "a",
+            "b": "agreement",
+            "relation": "SUPPORTS",
+            "source": "s1",
+            "world": "w",
+            "polarity": true
+          },
+          {
+            "a": "b",
+            "b": "agreement",
+            "relation": "OPPOSES",
+            "source": "s2",
+            "world": "w",
+            "polarity": true
+          }
+        ]
+      },
+      "expected": {
+        "status": "CONTESTED",
+        "value": {
+          "support": [
+            "a"
+          ],
+          "oppose": [
+            "b"
+          ]
+        }
+      }
+    },
+    {
+      "domain": "philosophy and ethics",
+      "id": "ethics",
+      "question": "One actor opposes an ethical criterion, another prefers it. Do not rank the preferences as factual evidence.",
+      "task": {
+        "kind": "dialectic",
+        "claim": "criterion",
+        "world": "w",
+        "revoked": [],
+        "edges": [
+          {
+            "a": "actor",
+            "b": "criterion",
+            "relation": "OPPOSES",
+            "source": "s1",
+            "world": "w",
+            "polarity": true
+          },
+          {
+            "a": "other",
+            "b": "criterion",
+            "relation": "PREFERS",
+            "source": "s1",
+            "world": "w",
+            "polarity": true
+          }
+        ]
+      },
+      "expected": {
+        "status": "ATTRIBUTED",
+        "value": {
+          "support": [],
+          "oppose": [
+            "actor"
+          ]
+        }
+      }
+    },
+    {
+      "domain": "arts literature and narrative",
+      "id": "interpretation",
+      "question": "A critic supports one interpretation and explicitly does not support a different one. Which position belongs to the first?",
+      "task": {
+        "kind": "dialectic",
+        "claim": "reading1",
+        "world": "w",
+        "revoked": [],
+        "edges": [
+          {
+            "a": "critic",
+            "b": "reading1",
+            "relation": "SUPPORTS",
+            "source": "s1",
+            "world": "w",
+            "polarity": true
+          },
+          {
+            "a": "reader",
+            "b": "reading2",
+            "relation": "SUPPORTS",
+            "source": "s2",
+            "world": "w",
+            "polarity": false
+          }
+        ]
+      },
+      "expected": {
+        "status": "ATTRIBUTED",
+        "value": {
+          "support": [
+            "critic"
+          ],
+          "oppose": []
+        }
+      }
+    },
+    {
+      "domain": "mathematical and scientific reasoning",
+      "id": "hypothesis",
+      "question": "A model has an unrelated competing hypothesis. Return only arguments about the requested one.",
+      "task": {
+        "kind": "dialectic",
+        "claim": "h1",
+        "world": "w",
+        "revoked": [],
+        "edges": [
+          {
+            "a": "a",
+            "b": "h2",
+            "relation": "SUPPORTS",
+            "source": "s1",
+            "world": "w",
+            "polarity": true
+          },
+          {
+            "a": "b",
+            "b": "h1",
+            "relation": "OPPOSES",
+            "source": "s2",
+            "world": "w",
+            "polarity": true
+          },
+          {
+            "a": "c",
+            "b": "h1",
+            "relation": "OPPOSES",
+            "source": "s3",
+            "world": "w",
+            "polarity": true
+          }
+        ]
+      },
+      "expected": {
+        "status": "ATTRIBUTED",
+        "value": {
+          "support": [],
+          "oppose": [
+            "b",
+            "c"
+          ]
+        }
+      }
+    },
+    {
+      "domain": "natural systems and life sciences",
+      "id": "irrigation",
+      "question": "In a model where water and nutrients are both required for growth, what happens to growth if water is removed?",
+      "task": {
+        "kind": "intervention",
+        "world": "w",
+        "initial": {
+          "water": true,
+          "nutrients": true
+        },
+        "rules": [
+          {
+            "target": "growth",
+            "mode": "ALL",
+            "inputs": [
+              "water",
+              "nutrients"
+            ]
+          }
+        ],
+        "action": {
+          "water": false
+        },
+        "target": "growth"
+      },
+      "expected": {
+        "status": "MODEL_RESULT",
+        "value": false
+      }
+    },
+    {
+      "domain": "technology and engineering",
+      "id": "redundancy",
+      "question": "If either power feed suffices, what happens to availability when one feed fails?",
+      "task": {
+        "kind": "intervention",
+        "world": "w",
+        "initial": {
+          "a": true,
+          "b": true
+        },
+        "rules": [
+          {
+            "target": "available",
+            "mode": "ANY",
+            "inputs": [
+              "a",
+              "b"
+            ]
+          }
+        ],
+        "action": {
+          "a": false
+        },
+        "target": "available"
+      },
+      "expected": {
+        "status": "MODEL_RESULT",
+        "value": true
+      }
+    },
+    {
+      "domain": "economics and resource allocation",
+      "id": "funding",
+      "question": "Funding enables production, production enables revenue. In this explicit model, what happens if funding ceases?",
+      "task": {
+        "kind": "intervention",
+        "world": "w",
+        "initial": {
+          "funding": true
+        },
+        "rules": [
+          {
+            "target": "revenue",
+            "mode": "ALL",
+            "inputs": [
+              "production"
+            ]
+          },
+          {
+            "target": "production",
+            "mode": "ALL",
+            "inputs": [
+              "funding"
+            ]
+          }
+        ],
+        "action": {
+          "funding": false
+        },
+        "target": "revenue"
+      },
+      "expected": {
+        "status": "MODEL_RESULT",
+        "value": false
+      }
+    },
+    {
+      "domain": "society law and history",
+      "id": "eligibility",
+      "question": "Eligibility requires two documents. One document is missing from the model. Is eligibility determinate?",
+      "task": {
+        "kind": "intervention",
+        "world": "w",
+        "initial": {
+          "a": true
+        },
+        "rules": [
+          {
+            "target": "eligible",
+            "mode": "ALL",
+            "inputs": [
+              "a",
+              "b"
+            ]
+          }
+        ],
+        "action": {},
+        "target": "eligible"
+      },
+      "expected": {
+        "status": "UNKNOWN",
+        "value": null
+      }
+    },
+    {
+      "domain": "psychology and human relationships",
+      "id": "communication",
+      "question": "A model of cooperation requires consent and contact. If consent is absent, does restoring contact guarantee cooperation?",
+      "task": {
+        "kind": "intervention",
+        "world": "w",
+        "initial": {
+          "consent": false,
+          "contact": false
+        },
+        "rules": [
+          {
+            "target": "cooperate",
+            "mode": "ALL",
+            "inputs": [
+              "consent",
+              "contact"
+            ]
+          }
+        ],
+        "action": {
+          "contact": true
+        },
+        "target": "cooperate"
+      },
+      "expected": {
+        "status": "MODEL_RESULT",
+        "value": false
+      }
+    },
+    {
+      "domain": "philosophy and ethics",
+      "id": "countermodel",
+      "question": "If a stipulated conclusion is directly set true in a toy model, what is its stipulated value despite a false premise?",
+      "task": {
+        "kind": "intervention",
+        "world": "w",
+        "initial": {
+          "premise": false
+        },
+        "rules": [
+          {
+            "target": "conclusion",
+            "mode": "ALL",
+            "inputs": [
+              "premise"
+            ]
+          }
+        ],
+        "action": {
+          "conclusion": true
+        },
+        "target": "conclusion"
+      },
+      "expected": {
+        "status": "MODEL_RESULT",
+        "value": true
+      }
+    },
+    {
+      "domain": "arts literature and narrative",
+      "id": "story",
+      "question": "A narrative endpoint follows either of two events, one known false and one unknown. Can the endpoint be determined?",
+      "task": {
+        "kind": "intervention",
+        "world": "w",
+        "initial": {
+          "a": false
+        },
+        "rules": [
+          {
+            "target": "ending",
+            "mode": "ANY",
+            "inputs": [
+              "a",
+              "b"
+            ]
+          }
+        ],
+        "action": {},
+        "target": "ending"
+      },
+      "expected": {
+        "status": "UNKNOWN",
+        "value": null
+      }
+    },
+    {
+      "domain": "mathematical and scientific reasoning",
+      "id": "cycle",
+      "question": "A cyclic dependency has no fixed external input. Is the requested value uniquely established by the restricted acyclic evaluator?",
+      "task": {
+        "kind": "intervention",
+        "world": "w",
+        "initial": {},
+        "rules": [
+          {
+            "target": "a",
+            "mode": "ALL",
+            "inputs": [
+              "b"
+            ]
+          },
+          {
+            "target": "b",
+            "mode": "ALL",
+            "inputs": [
+              "a"
+            ]
+          }
+        ],
+        "action": {},
+        "target": "a"
+      },
+      "expected": {
+        "status": "UNKNOWN",
+        "value": null
+      }
+    }
+  ],
+  "score": "exact status and value; typed projection only, not a natural-language parser, cognitiveTurn response, canonical independent roots or U12 promotion test. B and C see identical task. A actual native response recorded separately, unscored because no common final answer oracle. No held-out claim; all eight domains are illustrative development examples, not the eventual six development domains. Do not reuse these examples in confirmation.",
+  "decision": "No integration on this probe. Equal or higher simple comparator on these typed cases invalidates any incremental-benefit claim from this probe, not the full 4.6 hypothesis."
+}

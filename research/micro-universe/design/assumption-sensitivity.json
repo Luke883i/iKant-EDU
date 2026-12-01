@@ -1,0 +1,153 @@
+{
+  "schema": "ikant-design-assumption-sensitivity/1",
+  "scope": "Planning model ordinal cost perturbations, not measured execution",
+  "method": "For each of 30 design options, perturb either last ordinal cost coordinate +/-1 if nonnegative, re-rank feasible rows by sum of both coordinates; keep hard constraints fixed.",
+  "total": 116,
+  "unique": 108,
+  "ties": 8,
+  "displaced": 0,
+  "nearest": [
+    {
+      "id": "R03-I04-D10",
+      "admissible": true,
+      "violations": [],
+      "costs": [
+        0,
+        0,
+        0,
+        4,
+        9
+      ]
+    },
+    {
+      "id": "R03-I10-D03",
+      "admissible": true,
+      "violations": [],
+      "costs": [
+        0,
+        0,
+        0,
+        4,
+        9
+      ]
+    },
+    {
+      "id": "R03-I04-D04",
+      "admissible": true,
+      "violations": [],
+      "costs": [
+        0,
+        0,
+        0,
+        4,
+        10
+      ]
+    },
+    {
+      "id": "R03-I05-D03",
+      "admissible": true,
+      "violations": [],
+      "costs": [
+        0,
+        0,
+        0,
+        4,
+        10
+      ]
+    },
+    {
+      "id": "R03-I10-D10",
+      "admissible": true,
+      "violations": [],
+      "costs": [
+        0,
+        0,
+        0,
+        5,
+        9
+      ]
+    }
+  ],
+  "witnesses": [
+    {
+      "axis": 1,
+      "opt": "I04",
+      "k": 3,
+      "d": 1,
+      "best": [
+        "R03-I04-D03",
+        "R03-I10-D03"
+      ]
+    },
+    {
+      "axis": 1,
+      "opt": "I04",
+      "k": 4,
+      "d": 1,
+      "best": [
+        "R03-I04-D03",
+        "R03-I10-D03"
+      ]
+    },
+    {
+      "axis": 1,
+      "opt": "I10",
+      "k": 3,
+      "d": -1,
+      "best": [
+        "R03-I04-D03",
+        "R03-I10-D03"
+      ]
+    },
+    {
+      "axis": 1,
+      "opt": "I10",
+      "k": 4,
+      "d": -1,
+      "best": [
+        "R03-I04-D03",
+        "R03-I10-D03"
+      ]
+    },
+    {
+      "axis": 2,
+      "opt": "D03",
+      "k": 3,
+      "d": 1,
+      "best": [
+        "R03-I04-D03",
+        "R03-I04-D10"
+      ]
+    },
+    {
+      "axis": 2,
+      "opt": "D03",
+      "k": 4,
+      "d": 1,
+      "best": [
+        "R03-I04-D03",
+        "R03-I04-D10"
+      ]
+    },
+    {
+      "axis": 2,
+      "opt": "D10",
+      "k": 3,
+      "d": -1,
+      "best": [
+        "R03-I04-D03",
+        "R03-I04-D10"
+      ]
+    },
+    {
+      "axis": 2,
+      "opt": "D10",
+      "k": 4,
+      "d": -1,
+      "best": [
+        "R03-I04-D03",
+        "R03-I04-D10"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,669 @@
+{
+  "schema": "ikant-micro-universe-planning-space/1",
+  "scope": "FINITE_DECLARED_DESIGN_MODEL_ONLY",
+  "warning": "Features and burdens are authored design specifications, not measured capabilities or costs. Reject means incompatible with declared contract, not universal impossibility.",
+  "representation": [
+    {
+      "id": "R01",
+      "name": "Attributed text",
+      "features": [
+        "provenance",
+        "scope",
+        "plurality"
+      ],
+      "cost": [
+        0,
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "id": "R02",
+      "name": "Flat typed binary graph",
+      "features": [
+        "typed",
+        "provenance",
+        "scope",
+        "plurality",
+        "canonical"
+      ],
+      "cost": [
+        0,
+        0,
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "id": "R03",
+      "name": "Canonical typed role tuples and nested contexts",
+      "features": [
+        "typed",
+        "roles",
+        "context",
+        "provenance",
+        "scope",
+        "plurality",
+        "canonical",
+        "bounded"
+      ],
+      "cost": [
+        0,
+        0,
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "id": "R04",
+      "name": "Typed attributed hypergraph",
+      "features": [
+        "typed",
+        "roles",
+        "context",
+        "provenance",
+        "scope",
+        "plurality",
+        "canonical",
+        "bounded"
+      ],
+      "cost": [
+        0,
+        0,
+        0,
+        2,
+        3
+      ]
+    },
+    {
+      "id": "R05",
+      "name": "Embedded restricted Datalog",
+      "features": [
+        "typed",
+        "roles",
+        "context",
+        "provenance",
+        "scope",
+        "plurality",
+        "canonical",
+        "bounded"
+      ],
+      "cost": [
+        0,
+        0,
+        0,
+        2,
+        3
+      ]
+    },
+    {
+      "id": "R06",
+      "name": "RDF named graph with external OWL reasoner",
+      "features": [
+        "typed",
+        "roles",
+        "context",
+        "provenance",
+        "scope",
+        "plurality",
+        "canonical"
+      ],
+      "cost": [
+        1,
+        0,
+        1,
+        3,
+        4
+      ]
+    },
+    {
+      "id": "R07",
+      "name": "Vector-only embedding index",
+      "features": [
+        "scope"
+      ],
+      "cost": [
+        1,
+        0,
+        1,
+        2,
+        2
+      ]
+    },
+    {
+      "id": "R08",
+      "name": "Typed frames with canonical reification",
+      "features": [
+        "typed",
+        "roles",
+        "context",
+        "provenance",
+        "scope",
+        "plurality",
+        "canonical",
+        "bounded"
+      ],
+      "cost": [
+        0,
+        0,
+        0,
+        2,
+        3
+      ]
+    },
+    {
+      "id": "R09",
+      "name": "Persistent personal world graph",
+      "features": [
+        "typed",
+        "roles",
+        "context",
+        "provenance",
+        "scope",
+        "plurality",
+        "canonical",
+        "bounded"
+      ],
+      "cost": [
+        0,
+        1,
+        0,
+        3,
+        4
+      ]
+    },
+    {
+      "id": "R10",
+      "name": "Probabilistic graphical world model",
+      "features": [
+        "typed",
+        "roles",
+        "context",
+        "provenance",
+        "scope",
+        "canonical"
+      ],
+      "cost": [
+        1,
+        0,
+        1,
+        3,
+        4
+      ]
+    }
+  ],
+  "inference": [
+    {
+      "id": "I01",
+      "name": "Lexical retrieval",
+      "features": [
+        "bounded"
+      ],
+      "cost": [
+        0,
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "id": "I02",
+      "name": "Typed rule lookup",
+      "features": [
+        "bounded",
+        "proof",
+        "unknown"
+      ],
+      "cost": [
+        0,
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "I03",
+      "name": "Relational analogy only",
+      "features": [
+        "bounded",
+        "proof",
+        "unknown",
+        "transfer",
+        "abstract"
+      ],
+      "cost": [
+        0,
+        0,
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "id": "I04",
+      "name": "Bounded typed composition, structural mapping, explicit worlds, revision references",
+      "features": [
+        "bounded",
+        "proof",
+        "unknown",
+        "transfer",
+        "abstract",
+        "instantiate",
+        "dialectic",
+        "counterfactual",
+        "revision",
+        "nonamplification"
+      ],
+      "cost": [
+        0,
+        0,
+        0,
+        1,
+        4
+      ]
+    },
+    {
+      "id": "I05",
+      "name": "Bounded proof search and alternative model replay",
+      "features": [
+        "bounded",
+        "proof",
+        "unknown",
+        "transfer",
+        "abstract",
+        "instantiate",
+        "dialectic",
+        "counterfactual",
+        "revision",
+        "nonamplification"
+      ],
+      "cost": [
+        0,
+        0,
+        0,
+        2,
+        5
+      ]
+    },
+    {
+      "id": "I06",
+      "name": "Provider-dependent proposal plus local verifier",
+      "features": [
+        "bounded",
+        "proof",
+        "unknown",
+        "transfer",
+        "abstract",
+        "instantiate",
+        "dialectic",
+        "counterfactual",
+        "revision",
+        "nonamplification"
+      ],
+      "cost": [
+        0,
+        0,
+        1,
+        2,
+        5
+      ]
+    },
+    {
+      "id": "I07",
+      "name": "Unbounded recursive graph search",
+      "features": [
+        "proof",
+        "unknown",
+        "transfer",
+        "abstract",
+        "instantiate",
+        "dialectic",
+        "counterfactual",
+        "revision",
+        "nonamplification"
+      ],
+      "cost": [
+        0,
+        0,
+        0,
+        2,
+        4
+      ]
+    },
+    {
+      "id": "I08",
+      "name": "Closed-world single interpretation",
+      "features": [
+        "bounded",
+        "proof",
+        "transfer",
+        "abstract",
+        "instantiate",
+        "counterfactual",
+        "revision"
+      ],
+      "cost": [
+        0,
+        0,
+        0,
+        1,
+        3
+      ]
+    },
+    {
+      "id": "I09",
+      "name": "Causal simulator only",
+      "features": [
+        "bounded",
+        "proof",
+        "unknown",
+        "counterfactual",
+        "revision",
+        "nonamplification"
+      ],
+      "cost": [
+        0,
+        0,
+        0,
+        1,
+        3
+      ]
+    },
+    {
+      "id": "I10",
+      "name": "Bounded relational engine with additional independent proof kernel",
+      "features": [
+        "bounded",
+        "proof",
+        "unknown",
+        "transfer",
+        "abstract",
+        "instantiate",
+        "dialectic",
+        "counterfactual",
+        "revision",
+        "nonamplification"
+      ],
+      "cost": [
+        0,
+        0,
+        0,
+        2,
+        4
+      ]
+    }
+  ],
+  "delivery": [
+    {
+      "id": "D01",
+      "name": "Research report only",
+      "features": [
+        "freeze",
+        "negative"
+      ],
+      "cost": [
+        0,
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "id": "D02",
+      "name": "Prompt-only injection",
+      "features": [
+        "handoff",
+        "onewriter"
+      ],
+      "cost": [
+        0,
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "id": "D03",
+      "name": "Isolated experiment, conditional integration in existing frame, one delivery slice",
+      "features": [
+        "freeze",
+        "heldout",
+        "equalinfo",
+        "consumer",
+        "paired",
+        "negative",
+        "handoff",
+        "onewriter",
+        "rollback",
+        "conditional",
+        "offline",
+        "externalhonesty"
+      ],
+      "cost": [
+        0,
+        0,
+        0,
+        1,
+        3
+      ]
+    },
+    {
+      "id": "D04",
+      "name": "Conditional integration with additional local verifier layer",
+      "features": [
+        "freeze",
+        "heldout",
+        "equalinfo",
+        "consumer",
+        "paired",
+        "negative",
+        "handoff",
+        "onewriter",
+        "rollback",
+        "conditional",
+        "offline",
+        "externalhonesty"
+      ],
+      "cost": [
+        0,
+        0,
+        0,
+        2,
+        4
+      ]
+    },
+    {
+      "id": "D05",
+      "name": "Immediate integration before evaluation",
+      "features": [
+        "consumer",
+        "paired",
+        "negative",
+        "handoff",
+        "onewriter",
+        "rollback",
+        "offline",
+        "externalhonesty"
+      ],
+      "cost": [
+        0,
+        0,
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "id": "D06",
+      "name": "Independent service and writer",
+      "features": [
+        "freeze",
+        "heldout",
+        "equalinfo",
+        "consumer",
+        "paired",
+        "negative",
+        "handoff",
+        "rollback",
+        "conditional",
+        "externalhonesty"
+      ],
+      "cost": [
+        1,
+        1,
+        1,
+        3,
+        5
+      ]
+    },
+    {
+      "id": "D07",
+      "name": "Research and integration without handoff",
+      "features": [
+        "freeze",
+        "heldout",
+        "equalinfo",
+        "consumer",
+        "paired",
+        "negative",
+        "onewriter",
+        "rollback",
+        "conditional",
+        "offline",
+        "externalhonesty"
+      ],
+      "cost": [
+        0,
+        0,
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "id": "D08",
+      "name": "Optimize after final test labels",
+      "features": [
+        "equalinfo",
+        "consumer",
+        "paired",
+        "negative",
+        "handoff",
+        "onewriter",
+        "rollback",
+        "conditional",
+        "offline",
+        "externalhonesty"
+      ],
+      "cost": [
+        0,
+        0,
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "id": "D09",
+      "name": "Mandatory live external acceptance first",
+      "features": [
+        "freeze",
+        "heldout",
+        "equalinfo",
+        "consumer",
+        "paired",
+        "negative",
+        "handoff",
+        "onewriter",
+        "rollback",
+        "conditional",
+        "externalhonesty"
+      ],
+      "cost": [
+        0,
+        0,
+        1,
+        2,
+        4
+      ]
+    },
+    {
+      "id": "D10",
+      "name": "Conditional integration with separate proof-verification delivery stage",
+      "features": [
+        "freeze",
+        "heldout",
+        "equalinfo",
+        "consumer",
+        "paired",
+        "negative",
+        "handoff",
+        "onewriter",
+        "rollback",
+        "conditional",
+        "offline",
+        "externalhonesty"
+      ],
+      "cost": [
+        0,
+        0,
+        0,
+        2,
+        3
+      ]
+    }
+  ],
+  "required": [
+    [
+      "typed",
+      "roles",
+      "context",
+      "provenance",
+      "scope",
+      "plurality",
+      "canonical",
+      "bounded"
+    ],
+    [
+      "bounded",
+      "proof",
+      "unknown",
+      "transfer",
+      "abstract",
+      "instantiate",
+      "dialectic",
+      "counterfactual",
+      "revision",
+      "nonamplification"
+    ],
+    [
+      "freeze",
+      "heldout",
+      "equalinfo",
+      "consumer",
+      "paired",
+      "negative",
+      "handoff",
+      "onewriter",
+      "rollback",
+      "conditional",
+      "offline",
+      "externalhonesty"
+    ]
+  ],
+  "cost_names": [
+    "new_runtime_dependency",
+    "state_migration",
+    "mandatory_external_dependency",
+    "estimated_new_responsibility_units",
+    "estimated_mechanism_units"
+  ]
+}

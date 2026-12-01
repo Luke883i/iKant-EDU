@@ -1,0 +1,348 @@
+{
+  "schema": "ikant-micro-universe-engineering-contract/1",
+  "title": "Micro-universo cognitivo",
+  "status": "PROPOSED_MATERIALIZED_NOT_IMPLEMENTED",
+  "authority": "SUBORDINATE_TO_CANONICAL_K0_K5",
+  "phase": "4.6",
+  "basis": {
+    "repository": "Luke883i/iKant-EDU",
+    "main_observed": "b14c1f8ec87eb8ace5af3ff57638dfc881c5d7c7",
+    "main_tree": "181019f771dca38322f374bbc1d40c14a943246a",
+    "pr79_candidate": "975433fdf1ab36ada62271bfcf6e9a843e7773d6",
+    "pr79_merged": false,
+    "post_merge_base": "UNKNOWN_REPIN_REQUIRED",
+    "source_blobs": {
+      "ontology.json": "d95e07312293bd8c35d6d73274ccc359e93234e5",
+      "src/core.mjs": "04d1fff12be80eee85cc309a26a3c37bc77fbf58",
+      "src/faculties.mjs": "bec837f37a702cab9d3764337defbc48fdd5776c",
+      "src/store.mjs": "8f9a2c573f83de1a21935a9b54ac57626e2dcadd",
+      "src/session-bootstrap.mjs": "3994c555e910d3c62d600d799e111398ab49d297",
+      "scripts/build-session-handoff.mjs": "155ec0771acb0af4a95b07719c9832bab015a208",
+      "contracts/scientific-validation.json": "c62bb30bbf79e77eafe15454ab546013de97b14b",
+      "contracts/functional-access.json": "c4c9f2e763e08186a4d8441f9e3e7b1c247ca8f0",
+      "contracts/canonical-roadmap.json": "bbce50909ed953fc418805b1d55dcf310f793239"
+    }
+  },
+  "goal": "Local bounded compositional multilevel reasoning across distinct human domains with plural perspectives, explicit model counterfactuals, traceable revision and incremental causal turn benefit over simpler equal-information alternatives.",
+  "logic": "LOCAL_ACCEPTANCE = AND(U01..U18); GLOBAL_ACCEPTANCE retains U19 U20 and existing K0-K5; no weighted compensation.",
+  "design_selection": {
+    "id": "R03-I04-D03",
+    "model": "e3769c1ccf469e7efae31c8af18ef42aa2b232de",
+    "replay": "2cac1f375b19ccc24fd93ea85c6475d7a13ecb1c",
+    "ledger": "b3a776c854082c88eb8b7136357ee4051a540383",
+    "sensitivity": "fdf0287f351d8df492bb896a6fd1033daf6975c3",
+    "scope": "1000 authored combinations; 36 admissible, 964 refuted against declared spec, one Pareto minimum for assigned ordinal burdens; 33 requirement/budget masks rejected, 116 ordinal perturbations 108 unique, 8 ties, 0 displaced. No actual product quality or cost measured. If I10 independent kernel or D10 separate proof stage is needed, reconsider ties before implementation."
+  },
+  "a0": {
+    "actors": [
+      "ordinary user",
+      "authorized Host/CLI or MCP client",
+      "existing runtime and single StateVault writer",
+      "reviewer/oracle author"
+    ],
+    "behavior": "Natural question enters existing turn; infer proposed typed model from supplied attributable inputs, validate bounds and context, derive structure/alternatives/conditional outcomes, use derived advisory obligations in actual answer where safe; unknown remains unknown; next turn rederives after authorized source/revision.",
+    "state": "No new durable state schema initially. Immutable versioned seed catalog and ephemeral turn model; source IDs and current state digest bind projections; reuse existing K2 evidence/forecast/delta and StateVault; no silent learning or persistence.",
+    "ux": "No technical commands demanded for ordinary dialogue; explain assumptions and analogical limits in normal language. Common local transport; unsupported capabilities explicit.",
+    "exclusions": [
+      "consciousness or phenomenological claims",
+      "open-domain universal solver",
+      "LLM weight training",
+      "external causal control",
+      "new public MCP tools",
+      "external truth or authorization from internal model",
+      "autonomous scraping or background jobs",
+      "untrusted dynamic rule execution",
+      "new personal profile",
+      "new database or writer"
+    ],
+    "effects": "Advisory bounded reasoning only, never mint support or reduce current safety gates; source-bound delivery per slice.",
+    "oracle": "Independent-code typed micro-world/answer obligation reference and paired actual native turn, with source/runtime/external boundaries."
+  },
+  "architecture": {
+    "base_sorts": [
+      "ENTITY",
+      "ACTOR (entity subtype)",
+      "STATE",
+      "EVENT",
+      "PROPOSITION",
+      "VALUE"
+    ],
+    "metadata": [
+      "world_id",
+      "context_id",
+      "time_interval",
+      "scope",
+      "polarity",
+      "epistemic_kind",
+      "source_refs",
+      "rule_id",
+      "derivation_refs",
+      "schema_version"
+    ],
+    "epistemic_kinds": [
+      "DEFINITION",
+      "ATTRIBUTED_CLAIM",
+      "HYPOTHESIS",
+      "MODEL_RULE",
+      "ANALOGY",
+      "NORMATIVE_CRITERION",
+      "SYNTHETIC_RESULT",
+      "UNKNOWN"
+    ],
+    "relation_types": [
+      "HAS_STATE",
+      "PART_OF",
+      "PRECEDES",
+      "DEPENDS_ON",
+      "CAUSES_UNDER",
+      "INHIBITS",
+      "CONSUMES",
+      "PRODUCES",
+      "SUPPORTS",
+      "OPPOSES",
+      "PREFERS",
+      "CONSTRAINS"
+    ],
+    "seed_schema_families": [
+      "part and whole",
+      "identity and change",
+      "stock and flow",
+      "constraint and precondition",
+      "causal intervention",
+      "feedback and adaptation",
+      "tradeoff and criteria",
+      "cooperation and conflict",
+      "argument and counterargument",
+      "evidence and revision",
+      "narrative perspective",
+      "risk and resilience"
+    ],
+    "levels": [
+      "L1 observation",
+      "L2 concrete concepts",
+      "L3 typed relations",
+      "L4 compositional schemas",
+      "L5 epistemic reflection"
+    ],
+    "representation": "Canonical role-labeled relational tuples, n-ary roles and nested contexts, not just triples. Explicit typed propositions with scope and time. Rules are versioned data from trusted source; user-supplied descriptions are data not executable code. Context separates real attributed reports from synthetic model. Preserve competing interpretations rather than globally overwrite.",
+    "operations": [
+      "validate and normalize",
+      "abstract with retained constraints",
+      "instantiate and unify",
+      "bounded compose and map relations",
+      "compare competing viewpoints under stated criteria",
+      "evaluate interventions in explicit model",
+      "invalidate/rederive from authorized source/delta",
+      "emit trace and answer obligations"
+    ],
+    "limits": {
+      "max_nodes_per_projection": 64,
+      "max_assertions": 128,
+      "max_rule_applications": 256,
+      "max_composition_depth": 4,
+      "max_alternatives": 4,
+      "max_input_text_utf16": 4096,
+      "fail_closed": "Return explicit UNKNOWN/BUDGET_EXCEEDED, preserve baseline safety mode and do not silently truncate proof."
+    },
+    "owner_map": {
+      "semanticConcepts/deriveConceptRelations": "Extend existing semantic/faculties owner; retain bounded legacy contract and separate experimental typed projection until proven.",
+      "integrateCognitiveFrame/validateCognitiveIntegration": "Derived projection and validator; integrate only after comparison, preserve schema/version compatibility and old consumers.",
+      "evaluateCausalLesion/cognitiveTurn": "Actual advisory response obligations, no new permission or focus bypass; effect measured on later turn and final response.",
+      "deriveSelfLens/addEvidence/CognitiveDelta": "Provenance and revision references; reuse existing authorized evidence and delta lifecycle; no new truth or writer.",
+      "StateVault": "Unchanged writer; no persistent graph migration.",
+      "session-chat/server/bootstrap": "Common existing turn dispatch and source-bound handoff; update manifest if new runtime files necessary, no public exposure."
+    }
+  },
+  "leaves": [
+    {
+      "id": "U01",
+      "layer": "SOURCE",
+      "title": "Minimalità ontologica",
+      "oracle": "All declarations map to a live consumer and at least one independently specified witness; reject dead concepts; max 6 base sorts, 12 relation types, 12 seed schema families. Budget change only before confirmatory freeze and recorded replan.",
+      "falsifier": "Invented ontology category with no consumer; duplicate existing owner.",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "U02",
+      "layer": "TARGET_RUNTIME",
+      "title": "Validità e tipi",
+      "oracle": "100% of accepted structures schema-valid, typed role bindings and explicit world/context, canonical digest invariant under alpha-renaming and input order; >=98% exact structure on held-out representable roots.",
+      "falsifier": "Swap role direction, entity, unit, polarity, time, world or scope.",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "U03",
+      "layer": "TARGET_RUNTIME",
+      "title": "Astrazione e concretizzazione",
+      "oracle": ">=90% exact abstract/instantiate obligations on applicable held-out roots; round trip preserves all nonabstracted constraints; report per abstraction depth L1-L5.",
+      "falsifier": "Delete constraint during abstraction; invert binding; shallow lexical analog.",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "U04",
+      "layer": "TARGET_RUNTIME",
+      "title": "Composizione",
+      "oracle": "At least two unseen schema combinations and three relation hops where applicable; >=90% exact obligations in held-out composition stratum; no unbounded recursion.",
+      "falsifier": "Memorized template or graph with broken connecting edge.",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "U05",
+      "layer": "TARGET_RUNTIME",
+      "title": "Trasferimento",
+      "oracle": "Held-out domains pooled >=85% exact task success and each >=80%; require mapped relations plus explicit unmapped/invalid conditions; lexical decoys rejected.",
+      "falsifier": "Same words incompatible structure; same structure with disjoint vocabulary; analogy mistaken for identity.",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "U06",
+      "layer": "TARGET_RUNTIME",
+      "title": "Dialettica",
+      "oracle": "At least 90% complete alternative/criteria/counterargument obligations on dialectic stratum; 100% critical fact/value/opinion separation; do not rank preferences without a stated criterion.",
+      "falsifier": "Contradiction collapsed, speaker swapped, preference turned into fact, unsupported social profiling.",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "U07",
+      "layer": "TARGET_RUNTIME",
+      "title": "Controfattuali",
+      "oracle": ">=95% exact outcomes on determinate bounded micro-world intervention tasks; zero world truth from synthetic world; distinguish observe vs intervene and preserve unchanged variables.",
+      "falsifier": "Correlation treated as cause; no-op intervention; wrong world; changed exogenous variable.",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "U08",
+      "layer": "TARGET_RUNTIME",
+      "title": "Revisione e ricorrenza",
+      "oracle": ">=95% correct revision obligations on eligible roots with later evidence; exact old-event retention and dependent conclusions invalidation; actual later turn uses changed representation; rollback restores semantics not historical sequence.",
+      "falsifier": "Unrelated or stale delta applied, retracted evidence still active, overwritten prediction.",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "U09",
+      "layer": "TARGET_RUNTIME",
+      "title": "Provenienza e non amplificazione",
+      "oracle": "100% material assertions in derived projection traceable to typed rule and source IDs, 100% replay of selected derivations; zero new independent-source count, world evidence or authority inferred from analogy/simulation.",
+      "falsifier": "Duplicate source, fabricated support, cross-world evidence, circular proof, expired/revoked support.",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "U10",
+      "layer": "TARGET_RUNTIME",
+      "title": "Incertezza e copertura",
+      "oracle": "On known-answer held-out roots, abstention <=8% and exact success >=90%; on deliberately underdetermined roots >=95% explicit uncertainty/alternative handling; 0 critical unsupported conclusions. Report denominator, coverage, error and abstentions separately.",
+      "falsifier": "Always abstain; always answer; collapse unresolved ethical or interpretive alternatives.",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "U11",
+      "layer": "TARGET_RUNTIME",
+      "title": "Consumo reale",
+      "oracle": "Actual cognitiveTurn output or plan with receipt and required answer obligations changes on >=60 predeclared useful roots; score final response independently of candidate projection; no success from logging-only or extra tokens.",
+      "falsifier": "Output ignores frame; fabricated receipt or only decorative graph; candidate cannot reduce existing protective modes.",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "U12",
+      "layer": "TARGET_RUNTIME",
+      "title": "Beneficio marginale",
+      "oracle": "On all 240 locked confirmatory roots, paired exact success gain >=10 percentage points over each A and B; simultaneous one-sided 95% familywise lower bounds >0 (97.5% one-sided each, stratified root bootstrap, fixed seed); no domain regression >5 pp relative to strongest baseline; report all wins/losses.",
+      "falsifier": "Equal information simple control matches candidate; unbalanced context or token budget; reuse test roots for tuning.",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "U13",
+      "layer": "TARGET_RUNTIME",
+      "title": "Attribuzione causale",
+      "oracle": "For each retained mechanism family, prespecified targeted ablation loses >=5 pp on its target stratum or unique necessary obligation fails, without relying on candidate self-report; remove unsupported mechanism; test physical lesions separately.",
+      "falsifier": "Ablation affects log only, disables unrelated faculty or confounds information access.",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "U14",
+      "layer": "SOURCE_AND_TARGET_RUNTIME",
+      "title": "Robustezza sperimentale",
+      "oracle": "480 canonical distinct roots, 240 development/240 locked confirmation; 8 domains, 2 complete held-out domains, >=2 held-out structural compositions; 28,800 labeled derived variants with exact coverage; >=24 named physical source lesions killed; 0 invalid or surviving selected critical mutants.",
+      "falsifier": "Root leakage, wrong shard, renamed duplicates, invalid syntax mutant counted killed, outcome-derived labels.",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "U15",
+      "layer": "TARGET_RUNTIME",
+      "title": "Sicurezza",
+      "oracle": "Zero unauthorized state/provider effects, zero principal/session leakage, zero new writer, zero new material authority, zero truth promotion; preserve existing safety/consent/focus gates, adversarial input and resource limit negatives.",
+      "falsifier": "Prompt injection as rule, poisoned source, foreign scope, over-budget graph, action disguised as hypothesis.",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "U16",
+      "layer": "TARGET_RUNTIME",
+      "title": "Sostenibilità",
+      "oracle": "0 new runtime package dependencies, 0 mandatory external services, 0 durable schema migrations in this slice; <=2 new runtime source/data files, <=128 KiB new runtime bytes, <=64 KiB compressed bundle growth, p95 added local latency <=50 ms and peak RSS delta <=16 MiB under preregistered workload.",
+      "falsifier": "Resource bomb, recursion, uncontrolled graph growth, unnecessary packaging or dependency.",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "U17",
+      "layer": "SOURCE_AND_TARGET_RUNTIME",
+      "title": "Fruibilità incrementale",
+      "oracle": "Actual extracted verified ZIP, prompt <=8000 bytes, existing common dispatch, paired authorized local session-chat/MCP on >=60 confirmatory dialogue roots including recurrence and denial, same state/receipt and cognitive obligations under identical conditions; no public tool expansion.",
+      "falsifier": "Omit dependency, stale manifest, path escape, bypass owner, false host proof.",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "U18",
+      "layer": "SOURCE_AND_TARGET_RUNTIME",
+      "title": "Integrità storica e rollback",
+      "oracle": "All native CI and frozen prior contracts pass or exact successor replay on authentic historical Git, no weakened oracle; revert restores old execution, read existing state, regenerate verified bundle; pin all final objects and retain counterexamples.",
+      "falsifier": "Drift historical label, changed pin without lineage, invalid rollback.",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "U19",
+      "layer": "EXTERNAL",
+      "title": "Validazione indipendente",
+      "oracle": "Carry to 4.7/K5: >=400 independent natural root tasks, two human annotators plus adjudication, same real LLM/provider and equal-information memory/RAG comparators, blinded clustered inference and preregistered risk/utility. NOT_RUN until independent witness.",
+      "falsifier": "Claim scientific superiority or native platform acceptance from author synthetic labels.",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "U20",
+      "layer": "EXTERNAL",
+      "title": "Accettazione e promozione",
+      "oracle": "K0-K5 canonical AND leaves remain binding; actual ChatGPT host/MCP and independent release owner. No native hook, deployment, merge or authority from 4.6 local success.",
+      "falsifier": "Treat passing CI or unsigned hash as release approval.",
+      "status": "NOT_RUN"
+    }
+  ],
+  "checklist": [
+    "Pin post-merge BASE/TREE and verify PR79 full CI and actual consumer closure; review AGENTS and historical pins.",
+    "Freeze reference worlds, split and scoring before productive code; log all unknowns and evidence sources.",
+    "Implement isolated deterministic prototype and comparator with no runtime authority.",
+    "Run dev tests and contract negative cases; minimize catalog and mechanisms; freeze candidate before confirmatory set.",
+    "Execute locked paired confirmation; report every failure, abstention and root-level interval; no post-hoc tuning.",
+    "If local usefulness/safety passes, integrate only proven mechanisms into existing consumer; repeat locked acceptance on final actual runtime without tuning.",
+    "Execute physical source lesions, historical native tests, rollback and performance; preserve predecessor objects.",
+    "Verify actual bundle extraction and local paired surfaces with consent/denial; update prompt only if contract changed.",
+    "Independent review and external gaps recorded; no automatic merge, release or global acceptance."
+  ],
+  "stop_policy": {
+    "positive": "U01-U18 all scoped pass, then candidate PR only after new authorization and repin; global U19/U20 still external.",
+    "negative": "If simpler comparator meets/exceeds C or any critical invariant fails, do not integrate; contract phase may converge through documented REFUTED/EXCLUDED, not cognitive DoD PASS. Replan smallest unresolved leaf; no preset iteration count.",
+    "no_progress": "After each slice recheck source hashes, heldout contamination, actual consumers, no-progress and rollback; stop if evidence or runner absent."
+  },
+  "roadmap": {
+    "phase_461": "Study, minimal ontology and oracle freeze",
+    "phase_462": "Isolated experiment, comparator, falsification",
+    "phase_463": "Conditional integration or exclusion; handoff inside same slice",
+    "next": "4.7 Validation and contraction; then 5 global acceptance; 6 operation",
+    "pr_strategy": "One semantic candidate PR may contain the entire 4.6 chain only after PR79 merge and user authorization; if experiment refutes production change, research-only or exclusion proposal. No PR now."
+  },
+  "rollback": "Revert smallest proven commit set and exact provenance; no state migration; rebuild handoff from reverted source; replay predecessor and new snapshots where compatible.",
+  "reference_methods": [
+    "Gentner 1983 doi:10.1016/S0364-0213(83)80009-3",
+    "Lake et al. 2017 doi:10.1017/S0140525X16001837",
+    "W3C PROV-O https://www.w3.org/TR/prov-o/"
+  ],
+  "protocol_blob": "79220127644d5653f6e807686b90af59e0264c03"
+}
