@@ -8,7 +8,7 @@ import {spawnSync} from 'node:child_process';
 const root=fileURLToPath(new URL('..',import.meta.url));
 const mutations=[
  ['active_delta_disabled',"if(ablateCognitiveDelta||!Array.isArray(state.cognitiveDeltas)||","if(true||!Array.isArray(state.cognitiveDeltas)||",'K24 02'],
- ['unrelated_claim_contamination',"return c&&mention.includes(norm(c.statement).toLowerCase());","return c&&true;",'K24 06'],
+ ['unrelated_claim_contamination',"return c&&relevant.length===1&&relevant[0].id===c.id;","return c&&true;",'K24 06'],
  ['action_authority_gate_disabled',"if(frame.action_requested||frame.stale_sources||\n    frame.needs.some(x=>['EXPLICIT_AUTHORIZATION_FOR_MATERIAL_ACTION','MISSING_MEDIA_INPUT',\n      'SENSOR_SEMANTICS_NOT_VERIFIED','FRESH_SOURCE'].includes(x)))return null;","if(false)return null;",'K24 10'],
  ['tampered_source_admitted',"validateState(state,scope[0],scope[1]);","if(false)validateState(state,scope[0],scope[1]);",'K24 12'],
  ['abstention_dropped',"if(delta.next==='AWAIT_BETTER_EVIDENCE')return 'ABSTAIN';","if(delta.next==='AWAIT_BETTER_EVIDENCE')return 'VERIFY';",'K24 03'],

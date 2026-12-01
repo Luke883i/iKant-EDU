@@ -2642,5 +2642,69 @@
         "reason": "Preserve historical hostile-input oracle and independently exercise server renderer preflight on valid structured voice by isolated renderer fault; distinguish precommit protection from core rejection."
       }
     ]
+  },
+  "semantic_generalization_source_transitions": {
+    "schema": "ikant-semantic-generalization-source-transitions/1",
+    "status": "SOURCE_SCOPED_PENDING_FINAL_SHA_NATIVE",
+    "source_base_sha": "4c0ff5061da2d734be3dde8fde38f24a9defb218",
+    "external_release": "BLOCKED_EXTERNAL",
+    "files": [
+      {
+        "path": "src/core.mjs",
+        "baseline_blob_sha": "5d9c39fc64a8e68df87a972f8c1b698bc98043d3",
+        "previous_active_blob_sha": "089318554f65f537feadf69d186a2de148f5431b",
+        "allowed_blob_sha": "d86d2904d7da349c0b6a9452daf8ca9b99c9c7c2",
+        "reason": "Bounded shared semantic relevance; preserve exact historical provenance and current consumer closure."
+      },
+      {
+        "path": "src/faculties.mjs",
+        "baseline_blob_sha": "053ae91ff40a344292fa84f72ff174b7ccf40da6",
+        "previous_active_blob_sha": "053ae91ff40a344292fa84f72ff174b7ccf40da6",
+        "allowed_blob_sha": "56959b534abd7cfa434afa184df2aafae62465d2",
+        "reason": "Bounded shared semantic relevance; preserve exact historical provenance and current consumer closure."
+      },
+      {
+        "path": "src/cognitive-backlog.mjs",
+        "baseline_blob_sha": "59f28900a594336979bb104b1faad8d34230c9da",
+        "previous_active_blob_sha": "9531d743bcc52f740e087c708bbb4e29d4c0bad3",
+        "allowed_blob_sha": "e4521b41c9f9994444b235bbd522dfcd29947d66",
+        "reason": "Bounded shared semantic relevance; preserve exact historical provenance and current consumer closure."
+      },
+      {
+        "path": "scripts/v5-review-30-historical.mjs",
+        "baseline_blob_sha": "bb35dde3e9db7ddbd816425320ffc3e9d8c74748",
+        "previous_active_blob_sha": "bb35dde3e9db7ddbd816425320ffc3e9d8c74748",
+        "allowed_blob_sha": "64578a6679d9ffe03998db2e6a364c79103d32e7",
+        "reason": "Restore and verify both pinned historical cognitive sources for VSC30 replay and physical falsification; do not repin reviewed evidence to current faculties."
+      },
+      {
+        "path": "test/v5-review-30.test.mjs",
+        "baseline_blob_sha": "44d2c9a73c65b3ed7151e296f4cb0708c7382aaf",
+        "previous_active_blob_sha": "44d2c9a73c65b3ed7151e296f4cb0708c7382aaf",
+        "allowed_blob_sha": "7ce1939419f91eea483d41f919eb6f6e84f854be",
+        "reason": "Restore and verify both pinned historical cognitive sources for VSC30 replay and physical falsification; do not repin reviewed evidence to current faculties."
+      },
+      {
+        "path": "test/falsify.mjs",
+        "baseline_blob_sha": "d0e18097f44044bfe6bc89b20b75548eab8965d0",
+        "previous_active_blob_sha": "6f8c045a419e2e08626cb6eb0b1a26236b88d143",
+        "allowed_blob_sha": "cd92a07e910d1bcb71dfbbbd5491d6c1d964baeb",
+        "reason": "Restore and verify both pinned historical cognitive sources for VSC30 replay and physical falsification; do not repin reviewed evidence to current faculties."
+      },
+      {
+        "path": "test/v5-prompt-mutant-sensitivity.test.mjs",
+        "baseline_blob_sha": "7e6ecf7e897cdf07485a7d6ff79e1538bc5eb867",
+        "previous_active_blob_sha": "7e6ecf7e897cdf07485a7d6ff79e1538bc5eb867",
+        "allowed_blob_sha": "429405a8feb3c5dfa02898e74b2b6f72e817a95a",
+        "reason": "Restore and verify both pinned historical cognitive sources for VSC30 replay and physical falsification; do not repin reviewed evidence to current faculties."
+      },
+      {
+        "path": "scripts/k2-cognitive-consumer-mutants.mjs",
+        "baseline_blob_sha": "70df2e10fa94e2a6b538a38023a9b33c72ef9b33",
+        "previous_active_blob_sha": "ce382430b845ae9b65fce20b5d39e7db0b8fcad3",
+        "allowed_blob_sha": "2faef2c9507c4a89e68ba13f99b2a100aeed15f6",
+        "reason": "Retarget K24 06 unrelated claim contamination lesion to the unique semantic relevance and claim-identity guard. Preserve the same native negative oracle and all 15 historical lesions."
+      }
+    ]
   }
 }

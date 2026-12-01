@@ -12,12 +12,15 @@ const tests='test/e2e.test.mjs';
 // A missing or unrelated Git history is a BLOCK, not a mutation kill.
 const VSC_REF='347a54d0e0fcd102a6975ff59df4a7163c56ca70';
 const VSC_CORE='e714db3b09798772302f113786b321b7f2ca05cb';
-function verifiedHistoricalVscCore(){
+const VSC_FACULTIES='053ae91ff40a344292fa84f72ff174b7ccf40da6';
+function verifiedHistoricalVscSources(){
  try{
   const rev=(...args)=>execFileSync('git',['rev-parse',...args],{cwd:root,encoding:'utf8',timeout:15000}).trim();
-  if(rev(VSC_REF+'^{commit}')!==VSC_REF||rev(VSC_REF+':src/core.mjs')!==VSC_CORE)
+  if(rev(VSC_REF+'^{commit}')!==VSC_REF||rev(VSC_REF+':src/core.mjs')!==VSC_CORE||
+     rev(VSC_REF+':src/faculties.mjs')!==VSC_FACULTIES)
     return null;
-  return execFileSync('git',['cat-file','blob',VSC_CORE],{cwd:root,timeout:15000});
+  return {core:execFileSync('git',['cat-file','blob',VSC_CORE],{cwd:root,timeout:15000}),
+   faculties:execFileSync('git',['cat-file','blob',VSC_FACULTIES],{cwd:root,timeout:15000})};
  }catch{return null;}
 }
 const mutations=[
@@ -262,9 +265,10 @@ let results=[];try{
     for(const dir of ['src','test','project','contracts','.github','scripts','assets','checks','docs'])cpSync(join(root,dir),join(folder,dir),{recursive:true});
     for(const file of ['ontology.json','README.md','package.json'])cpSync(join(root,file),join(folder,file));
     if(id.startsWith('vsc30_')){
-      const oldCore=verifiedHistoricalVscCore();
-      if(oldCore===null){results.push({id,outcome:'BLOCKED_HISTORICAL_GIT_SOURCE'});continue;}
-      writeFileSync(join(folder,'src/core.mjs'),oldCore);
+      const historical=verifiedHistoricalVscSources();
+      if(historical===null){results.push({id,outcome:'BLOCKED_HISTORICAL_GIT_SOURCE'});continue;}
+      writeFileSync(join(folder,'src/core.mjs'),historical.core);
+      writeFileSync(join(folder,'src/faculties.mjs'),historical.faculties);
     }
     // A failing baseline must not be misreported as a killed mutant.
     // Read the actual target-owned oracle before changing any source bytes.
