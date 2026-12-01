@@ -165,6 +165,36 @@ export function reviseLongHorizon(plan,{checkpoint='scope',outcome='UNKNOWN',app
     consumes:'CALLER_ATTESTED_CHECKPOINT_NOT_WORLD_VERIFIED',background_execution:false,
     state_written:false,execution_authorized:false,source:'EXPLICIT_HUMAN_REVIEW'};
 }
+// Bounded bilingual proposition recognition. Unknown syntax is not equivalence.
+// Only explicit entity identifiers and a closed relation vocabulary participate.
+// Neither this parser nor its result establishes evidence or permission.
+const PROPOSITION_RELATIONS=Object.freeze([
+ ['LIQUIDITY_RISK',/^(?:has liquidity risk|faces cash shortfall risk|presenta un rischio di liquidità|rischia una carenza di cassa)$/u],
+ ['SERVICE_AVAILABLE',/^(?:is available|is operational|è disponibile|è operativo)$/u],
+ ['ACCESS_REVOKED',/^(?:has revoked access|has withdrawn access|ha revocato l'accesso|ha ritirato l'accesso)$/u]
+]);
+function boundedProposition(text){
+ if(typeof text!=='string'||text.length>4096)return null;
+ // No quote stripping, Unicode folding, stemming, or substring interpretation.
+ const clean=text.trim().toLowerCase().replace(/^(?:explain|recall|verify|spiega|ricorda|verifica)\s+/u,'').replace(/[.?]$/u,'');
+ const m=/^(?:the |il )?(project|progetto|service|servizio|account|conto) ([a-z][a-z0-9-]{0,31}) (.+)$/u.exec(clean);
+ if(!m)return null;
+ const entity=({project:'PROJECT',progetto:'PROJECT',service:'SERVICE',servizio:'SERVICE',account:'ACCOUNT',conto:'ACCOUNT'})[m[1]]+':'+m[2];
+ let predicate=m[3],negative=false;
+ const neg=/^(?:not |non )/u.exec(predicate);
+ if(neg){negative=true;predicate=predicate.slice(neg[0].length);}
+ else if(predicate.startsWith('is not ')){negative=true;predicate='is '+predicate.slice(7);}
+ else if(predicate.startsWith('does not have ')){negative=true;predicate='has '+predicate.slice(14);}
+ const row=PROPOSITION_RELATIONS.find(([,p])=>p.test(predicate));
+ return row?{entity,relation:row[0],negative}:null;
+}
+export function compareBoundedPropositions(query,statement){
+ const q=boundedProposition(query),s=boundedProposition(statement);
+ if(!q||!s)return 'UNKNOWN';
+ if(q.entity!==s.entity)return 'DISTINCT_ENTITY';
+ if(q.relation!==s.relation)return 'DISTINCT_RELATION';
+ return q.negative===s.negative?'EQUIVALENT':'CONTRADICTORY';
+}
 export function semanticSimilarity(a,b) {
   const x=new Set(semanticConcepts(a).concepts),y=new Set(semanticConcepts(b).concepts);
   if(!x.size||!y.size)return 0;

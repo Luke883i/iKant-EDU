@@ -4,8 +4,8 @@ import {selectCoreControl} from './decision-control-admission.mjs';
 import {readOperatorTrustWitnesses, readOperatorFocusContext, deploymentMode} from './focus-trust-policy.mjs';
 import { fileURLToPath } from 'node:url';
 import {isLocalSourceReceipt,verifyLocalSource} from './session-bootstrap.mjs';
-import {semanticConcepts,semanticSimilarity,inferSocialContext,proposeLongHorizon,initialProcedural,updateProcedural,proceduralCaution,perceiveMedia,deriveEpistemicHorizon,deriveConceptRelations,deriveStakeholderQuestions,reviseLongHorizon,deriveReflectiveFrame,observeReflectiveAnswer} from './faculties.mjs';
-export {semanticConcepts,semanticSimilarity,inferSocialContext,proposeLongHorizon,initialProcedural,updateProcedural,proceduralCaution,perceiveMedia,deriveEpistemicHorizon,deriveConceptRelations,deriveStakeholderQuestions,reviseLongHorizon,deriveReflectiveFrame,observeReflectiveAnswer} from './faculties.mjs';
+import {semanticConcepts,semanticSimilarity,compareBoundedPropositions,inferSocialContext,proposeLongHorizon,initialProcedural,updateProcedural,proceduralCaution,perceiveMedia,deriveEpistemicHorizon,deriveConceptRelations,deriveStakeholderQuestions,reviseLongHorizon,deriveReflectiveFrame,observeReflectiveAnswer} from './faculties.mjs';
+export {semanticConcepts,semanticSimilarity,compareBoundedPropositions,inferSocialContext,proposeLongHorizon,initialProcedural,updateProcedural,proceduralCaution,perceiveMedia,deriveEpistemicHorizon,deriveConceptRelations,deriveStakeholderQuestions,reviseLongHorizon,deriveReflectiveFrame,observeReflectiveAnswer} from './faculties.mjs';
 
 const ontologyPath = fileURLToPath(new URL('../ontology.json', import.meta.url));
 const ontologyBytes = readFileSync(ontologyPath, 'utf8');
@@ -669,6 +669,12 @@ export function retrieveGraph(state,query,{ablateGraph=false,limit=4}={}) {
     const similarity=semanticSimilarity(query,h.episode.text);
     return similarity>0?{...h,score:Math.min(.49,similarity*.49),via:'BOUNDED_CONCEPT'}:h;
   });
+  if(!ablateGraph)hits=hits.map(h=>{
+    const relation=compareBoundedPropositions(query,h.episode.text);
+    if(relation==='DISTINCT_ENTITY'||relation==='DISTINCT_RELATION')return {...h,score:0};
+    if(relation==='EQUIVALENT'||relation==='CONTRADICTORY')return {...h,score:Math.max(h.score,1),via:'BOUNDED_CONCEPT'};
+    return h;
+  });
   return hits.filter(h=>h.score>0).sort((a,b)=>b.score-a.score||b.episode.created_turn-a.episode.created_turn).slice(0,Math.max(1,Math.min(limit,8))).map(h=>({id:h.episode.id,text:h.episode.text,score:h.score,via:h.via}));
 }
 export function decomposeIntent(intent,{ablate=false}={}){
@@ -706,6 +712,16 @@ function claimSummary(state,now=new Date().toISOString()){
 // snapshot projection from the existing StateVault-owned state. It has no new
 // memory or writer, no free-text authority and cannot select a real turn mode.
 // Local digests bind bytes and state sequence, but do NOT authenticate a human.
+// The same bounded relation owner is shared by recall, focus and revision.
+function claimRelevance(query,statement){
+ const relation=compareBoundedPropositions(query,statement);
+ if(relation==='EQUIVALENT')return 'SEMANTIC';
+ if(relation!=='UNKNOWN')return 'NONE';
+ // Preserve the historical literal path outside the bounded grammar. A known
+ // proposition with an unparsed question is never promoted by substring alone.
+ if(compareBoundedPropositions(statement,statement)==='EQUIVALENT')return 'NONE';
+ return norm(query).toLowerCase().includes(norm(statement).toLowerCase())?'EXACT':'NONE';
+}
 export function deriveSelfLens(state,{principal='local',session='default',now=new Date().toISOString(),focusClaimId=null,query=null}={}) {
   validateState(state,principal,session);
   const nowMs=finiteDate(now);
@@ -719,9 +735,10 @@ export function deriveSelfLens(state,{principal='local',session='default',now=ne
       status:c.status};
   }).sort((a,b)=>a.claim_id.localeCompare(b.claim_id));
   const byId=focusClaimId===null?null:entries.find(e=>e.claim_id===ensureId(focusClaimId,'focus claim id'));
-  const hits=query===null?[]:Object.values(state.claims).filter(c=>norm(ensureText(query)).toLowerCase().includes(norm(c.statement).toLowerCase()));
+  const hits=query===null?[]:Object.values(state.claims).filter(c=>claimRelevance(ensureText(query),c.statement)!=='NONE');
   const status=focusClaimId===null?'NO_FOCUS':!byId?'UNKNOWN_CLAIM':query===null?'MISSING_QUESTION':
-    hits.length!==1?'AMBIGUOUS_OR_NO_EXACT_STATEMENT':hits[0].id!==focusClaimId?'CLAIM_MISMATCH':'LOCAL_EXACT_MATCH_NOT_AUTHORIZED';
+    hits.length!==1?'AMBIGUOUS_OR_NO_EXACT_STATEMENT':hits[0].id!==focusClaimId?'CLAIM_MISMATCH':
+    norm(query).toLowerCase().includes(norm(hits[0].statement).toLowerCase())?'LOCAL_EXACT_MATCH_NOT_AUTHORIZED':'LOCAL_SEMANTIC_CANDIDATE_NOT_AUTHORIZED';
   const stateDigest=sha(stable(state));
   const focus={status,claim_id:byId?.claim_id??null,claim_statement_sha256:byId?.statement_sha256??null,
     candidate:byId?.claim_id??null,local_binding:status==='LOCAL_EXACT_MATCH_NOT_AUTHORIZED'?
@@ -942,11 +959,11 @@ function applicableCognitiveDelta(state,intent,frame,ablateCognitiveDelta=false)
  if(frame.action_requested||frame.stale_sources||
     frame.needs.some(x=>['EXPLICIT_AUTHORIZATION_FOR_MATERIAL_ACTION','MISSING_MEDIA_INPUT',
       'SENSOR_SEMANTICS_NOT_VERIFIED','FRESH_SOURCE'].includes(x)))return null;
- const mention=norm(intent.original).toLowerCase();
+ const relevant=Object.values(state.claims).filter(c=>claimRelevance(intent.original,c.statement)!=='NONE');
  const matches=state.cognitiveDeltas.filter(d=>{
   if(d.status!=='APPLIED')return false;
   const c=state.claims[d.claimId];
-  return c&&mention.includes(norm(c.statement).toLowerCase());
+  return c&&relevant.length===1&&relevant[0].id===c.id;
  });
  if(matches.length!==1)return null; // Ambiguous matches must never transfer policy.
  // Validate the active ledger and its source/receipt/claim ownership before
@@ -1437,7 +1454,8 @@ export async function cognitiveTurn({text,state=null,principal='local',session='
   // not accept a client-selected release flag, issuer, or trust root.
   const focusMode=deploymentMode();
   const shadowCandidates=(focusMode==='SHADOW'||focusMode==='CANARY')&&decisionFocus===null?
-    Object.values(next.claims).filter(c=>typeof c.statement==='string'&&c.statement.length>0&&msg.includes(c.statement)).slice(0,2):[];
+    Object.values(next.claims).filter(c=>typeof c.statement==='string'&&c.statement.length>0&&
+      (focusMode==='CANARY'?msg.includes(c.statement)&&claimRelevance(msg,c.statement)!=='NONE':claimRelevance(msg,c.statement)!=='NONE')).slice(0,2):[];
   const operatorFocus=focusMode==='CANARY'?readOperatorFocusContext():null;
   const scopedFocus=focusMode==='CANARY'?(shadowCandidates.length===1&&operatorFocus?.claimId===shadowCandidates[0].id?operatorFocus:null):
     (decisionFocus??(shadowCandidates.length===1?{claimId:shadowCandidates[0].id}:null));
