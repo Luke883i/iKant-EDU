@@ -160,13 +160,14 @@ function validate(c){
  const ranking=c?.memory_ranking_source_transitions;
  const expectedRanking=new Map([
   ['src/core.mjs',['2e7488fc2ed9305e9fdd530139961a09ed382423','04d1fff12be80eee85cc309a26a3c37bc77fbf58']],
-  ['src/cognitive-backlog.mjs',['8925e76ac63bbd654ce9790eacec2d7c6db65354','5decae443dbcd280f50981db3e6c359c7b65f046']]
+  ['src/cognitive-backlog.mjs',['8925e76ac63bbd654ce9790eacec2d7c6db65354','5decae443dbcd280f50981db3e6c359c7b65f046']],
+  ['test/falsify.mjs',['cd92a07e910d1bcb71dfbbbd5491d6c1d964baeb','fa948f44698fa71931c006df413fdf4070e77c74']]
  ]);
  const rankFiles=new Map();
  if(ranking?.schema!=='ikant-memory-ranking-source-transitions/1'||ranking?.status!=='SOURCE_SCOPED_PENDING_FINAL_SHA_NATIVE'||
     ranking?.source_base_sha!=='a74471585bfd1448d412c1b94845279ccdbe0300'||ranking?.external_release!=='BLOCKED_EXTERNAL'||!Array.isArray(ranking?.files)||ranking.files.length!==expectedRanking.size)
    errors.push('RANKING_TRANSITION_SCHEMA');
- const previousRanking=new Map((qualification?.files??[]).map(x=>[x.path,x.allowed_blob_sha]));
+ const previousRanking=new Map([...(c?.semantic_generalization_source_transitions?.files??[]),...(qualification?.files??[])].map(x=>[x.path,x.allowed_blob_sha]));
  for(const entry of ranking?.files??[]){
   const known=expectedRanking.get(entry.path);
   if(!known||rankFiles.has(entry.path)||!entry.reason)errors.push('RANKING_UNAUTHORIZED_TRANSITION');

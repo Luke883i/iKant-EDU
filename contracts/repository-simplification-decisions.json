@@ -2798,6 +2798,13 @@
         "previous_active_blob_sha": "8925e76ac63bbd654ce9790eacec2d7c6db65354",
         "allowed_blob_sha": "5decae443dbcd280f50981db3e6c359c7b65f046",
         "reason": "Repin the existing diary consumer without changing its behavior."
+      },
+      {
+        "path": "test/falsify.mjs",
+        "baseline_blob_sha": "d0e18097f44044bfe6bc89b20b75548eab8965d0",
+        "previous_active_blob_sha": "cd92a07e910d1bcb71dfbbbd5491d6c1d964baeb",
+        "allowed_blob_sha": "fa948f44698fa71931c006df413fdf4070e77c74",
+        "reason": "Disambiguate the physical x_synaptic1 lesion to the original graph expansion guard; same named behavioral oracle, unchanged mutant effect, no survivor exemption."
       }
     ]
   }
