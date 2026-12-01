@@ -255,6 +255,23 @@ export function createSessionChatRuntime({vault=new StateVault(),principal='sess
     native_chat_delivery:'NOT_ATTESTED',mcp_invoked:false,
     source_git_head:observedSource?.expected_head??'NOT_ATTESTED'});
  }
+ function reconcileAdvanced(input){
+  if(!input||typeof input!=='object'||Array.isArray(input)||input.event!=='reconcile_advanced_turn'||input.ack!=='CALLER_REQUESTED_LOCAL_RECONCILIATION')
+   throw new TypeError('LOCAL_RECONCILIATION_ARGUMENT_INVALID');
+  const {event,ack,...args}=input,a=advancedArguments(args);
+  if(!allowAdvanced)throw new TypeError('LOCAL_ADVANCED_DISABLED');
+  if(a.shareMemory===true&&!allowProviderMemory)throw new TypeError('LOCAL_PROVIDER_MEMORY_DISABLED');
+  if(a.shareMedia===true&&!allowProviderMedia)throw new TypeError('LOCAL_PROVIDER_MEDIA_DISABLED');
+  if(a.feedback!=null&&!allowFeedback)throw new TypeError('LOCAL_FEEDBACK_DISABLED');
+  if(a.persist&&(!allowDurable||!vault.db))throw new TypeError('LOCAL_PERSIST_REQUIRES_OPERATOR_AND_USER');
+  if(!a.persist&&vault.db&&vault.audit(principal,a.session).events>0)throw new TypeError('LOCAL_DURABLE_SESSION_REQUIRES_EXPLICIT_OPT_IN');
+  const observation=vault.reconcileTurn(principal,a.session,{requestId:a.requestId,fingerprint:advancedFingerprint(a),persist:a.persist});
+  return Object.freeze({schema:'ikant-edu-turn-reconciliation/1',...observation,
+    origin:'SESSION_CHAT_LOCAL_NODE',request_id:a.requestId,session:a.session,
+    new_turn:false,answer:null,oneshell:null,original_answer:'NOT_REDELIVERED',
+    native_chat_delivery:'NOT_ATTESTED',mcp_invoked:false,
+    source_git_head:observedSource?.expected_head??'NOT_ATTESTED'});
+ }
  function exportSession({session='default',approved=false}={}){
   if(!allowDurable||!vault.db)throw new Error('LOCAL_EXPORT_OPERATOR_DISABLED');
   return vault.exportBacklog(principal,session,{approved});
@@ -264,7 +281,7 @@ export function createSessionChatRuntime({vault=new StateVault(),principal='sess
   const projection=readCapability(input.action,input.data,{vault,principal});
   return Object.freeze({schema:'ikant-local-capability/1',status:'PASS_SCOPED',action:input.action,projection,new_turn:false,answer:null,oneshell:null,origin:'SESSION_CHAT_LOCAL_NODE',mcp_invoked:false,native_chat_delivery:'NOT_ATTESTED',external_truth:'NOT_ATTESTED'});
  }
- return Object.freeze({turn:input=>turn(input),advancedTurn:input=>turn(input,true),capability,command,reconcile,exportSession,vault,close(){vault.close();}});
+ return Object.freeze({turn:input=>turn(input),advancedTurn:input=>turn(input,true),capability,command,reconcile,reconcileAdvanced,exportSession,vault,close(){vault.close();}});
 }
 export const safeHostErrorCode=err=>{
  const code=String(err?.message??'');
@@ -323,6 +340,7 @@ export async function runLocalSessionLines(input=process.stdin,output=process.st
    try{
     if(line.length>100000)throw new TypeError('LOCAL_REQUEST_INVALID');
     const request=JSON.parse(line);
+    if(request?.event==='reconcile_advanced_turn'){output.write(JSON.stringify(runner.reconcileAdvanced(request))+'\n');continue;}
     if(line.length>16384&&!['capability','advanced_turn'].includes(request?.event))throw new TypeError('LOCAL_REQUEST_INVALID');
     const {event,...args}=request??{};
     output.write(JSON.stringify(await (event==='capability'?runner.capability(request):event==='advanced_turn'?runner.advancedTurn(args):event==='reconcile_turn'?runner.reconcile(request):event==='k2_command'?runner.command(request):runner.turn(request)))+'\n');
@@ -405,6 +423,7 @@ export async function runHostIngressLines(input=process.stdin,output=process.std
    try{
     if(line.length>100000)throw new TypeError('LOCAL_REQUEST_INVALID');
     const request=JSON.parse(line);
+    if(request?.event==='reconcile_advanced_turn'){output.write(JSON.stringify(runtime.reconcileAdvanced(request))+'\n');continue;}
     if(line.length>16384&&!['capability','advanced_turn'].includes(request?.event))throw new TypeError('LOCAL_REQUEST_INVALID');
     if(request?.event==='capability'){output.write(JSON.stringify(await runtime.capability(request))+'\n');continue;}
     if(request?.event==='reconcile_turn'){output.write(JSON.stringify(runtime.reconcile(request))+'\n');continue;}
@@ -490,6 +509,10 @@ export async function runHostLanguageLines(input=process.stdin,output=process.st
    try{
     if(line.length>100000)throw new Error('HOST_BRIDGE_INPUT_TOO_LARGE');
     e=JSON.parse(line);
+    if(e?.event==='reconcile_advanced_turn'){
+     if(active)throw new Error('HOST_BRIDGE_BUSY');
+     emit(runtime.reconcileAdvanced(e));continue;
+    }
     if(line.length>24000&&!['capability','advanced_turn'].includes(e?.event))throw new Error('HOST_BRIDGE_INPUT_TOO_LARGE');
     if(!e||typeof e!=='object'||Array.isArray(e))throw new Error('HOST_BRIDGE_EVENT_INVALID');
     if(e.event==='host_completion'){
@@ -531,7 +554,7 @@ export async function runHostLanguageLines(input=process.stdin,output=process.st
      const accepted=raw.status==='PASS_SCOPED'?
        hostIngressAccepted(raw,a.text,sourceReceipt):hostIngressBlank('ALREADY_APPLIED');
      if(accepted.status==='PASS_SCOPED'){
-       const original={...accepted,language_transport:'HOST_CANDIDATE_RELAYED_TO_EXISTING_CORE',
+       const original={...accepted,language_transport:raw.receipt.provider_invoked?'HOST_CANDIDATE_RELAYED_TO_EXISTING_CORE':'LOCAL_CORE_ANSWER_NO_HOST_COMPLETION',
        host_identity:'NOT_ATTESTED_BY_NODE'};
        // Original iKant answer and traditional telemetry are emitted first.
        emit(original);

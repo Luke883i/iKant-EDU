@@ -1316,6 +1316,76 @@ function makePrompt(intent,plan,attention,claims,shareMemory,shareMedia=false,re
     self_regulation:regulation && regulation.complexity.selected_controls.length?regulationPromptControls(regulation):null,
     claims, subject_scope:intent.subject_scope, boundaries:{phenomenology:'UNKNOWN',external_truth:'NOT_VERIFIED',permission:'NONE',no_internal_reasoning:true}};
 }
+// Selective adoption of the PR81 governed composition and pre-PR82
+// controlled-language probe. No new state, provider or epistemic authority.
+// Only an explicitly named transitive toy model is admitted. User-attributed
+// claims already owned by StateVault are the only premises.
+const MODEL_ENTITY="([\\p{L}][\\p{L}\\p{N}-]*(?: [\\p{L}][\\p{L}\\p{N}-]*){0,3})";
+const modelEntity=s=>s.normalize('NFC').toLowerCase().trim().replace(/^(?:the |a |an |il |lo |la |i |gli |le |un |una )/u,'');
+const modelQueryEn=new RegExp('^In transitive model ([a-zA-Z0-9_-]{1,40})( with parts| with constraints)?, does '+MODEL_ENTITY+' depend on '+MODEL_ENTITY+'\\?$','iu');
+const modelQueryIt=new RegExp('^Nel modello transitivo ([a-zA-Z0-9_-]{1,40}), '+MODEL_ENTITY+' dipende da '+MODEL_ENTITY+'\\?$','iu');
+const modelPrefix=/^(?:In model|Nel modello) ([a-zA-Z0-9_-]{1,40}), /iu;
+const modelStatementRules=[
+ [new RegExp('^'+MODEL_ENTITY+' (does not depend on|depends on) '+MODEL_ENTITY+'\\.$','iu'),'DEPENDS_ON',m=>!m[2].toLowerCase().startsWith('does not')],
+ [new RegExp('^'+MODEL_ENTITY+' (is not part of|is part of) '+MODEL_ENTITY+'\\.$','iu'),'PART_OF',m=>!m[2].toLowerCase().includes('not')],
+ [new RegExp('^'+MODEL_ENTITY+' (does not constrain|constrains) '+MODEL_ENTITY+'\\.$','iu'),'CONSTRAINS',m=>!m[2].toLowerCase().startsWith('does not')],
+ [new RegExp('^'+MODEL_ENTITY+' (non dipende|dipende) da '+MODEL_ENTITY+'\\.$','iu'),'DEPENDS_ON',m=>!m[2].toLowerCase().startsWith('non')]
+];
+function modelStatement(text){
+ for(const [re,relation,sign] of modelStatementRules){const m=re.exec(text);if(m)return {a:modelEntity(m[1]),b:modelEntity(m[3]),relation,positive:sign(m)};}
+ return null;
+}
+function dialogueCompositionAnswer(msg,state,now){
+ if(process.env.IKANT_COMPOSITION_MODE!=='ON')return null;
+ const en=modelQueryEn.exec(msg),it=en?null:modelQueryIt.exec(msg);
+ if(!en&&!it)return null;
+ const m=en??it,model=m[1].toLowerCase(),a=modelEntity(m[en?3:2]),b=modelEntity(m[en?4:3]);
+ const license=new Set(['DEPENDS_ON',...(en?.[2]===' with parts'?['PART_OF']:en?.[2]===' with constraints'?['CONSTRAINS']:[])]);
+ const answer=(status,proof=[],contrary=[])=>{
+  const labels=it?{DERIVED:'Nel modello dichiarato esiste una derivazione supportata.',CONTESTED:'Nel modello dichiarato la conclusione e contestata.',UNKNOWN:'Le evidenze dichiarate non determinano la conclusione.'}:{DERIVED:'In the stated model a supported derivation exists.',CONTESTED:'In the stated model the conclusion is contested.',UNKNOWN:'The stated evidence does not determine the conclusion.'};
+  const sourceIds=xs=>[...new Set(xs.map(e=>e.source))].sort().join(', ');
+  return labels[status]+(proof.length?(it?' Fonti attribuite: ':' Attributed sources: ')+sourceIds(proof)+'.':'')+(contrary.length?(it?' Fonti contrarie: ':' Contrary sources: ')+sourceIds(contrary)+'.':'')+(it?' Nessuna verita esterna attestata.':' No external truth attested.');
+ };
+ if(a===b)return answer('UNKNOWN');
+ const live=e=>e.sourceType!=='inference'&&!sourceStale(e,finiteDate(now))&&!(state.revokedSourceAliases??[]).includes(e.key)&&!(e.sourceFingerprint&&(state.revokedSourceFingerprints??[]).includes(e.sourceFingerprint));
+ const edges=[];
+ for(const c of Object.values(state.claims)){
+  const prefix=modelPrefix.exec(c.statement);
+  if(!prefix||prefix[1].toLowerCase()!==model)continue;
+  const supports=c.supports.filter(live),opposes=c.contradictions.filter(live);
+  if(!supports.length&&!opposes.length)continue;
+  const p=modelStatement(c.statement.slice(prefix[0].length));
+  if(!p)return answer('UNKNOWN');
+  for(const s of supports)edges.push({...p,source:s.key});
+  // Opposition to a positive premise supplies contrary evidence, but mere
+  // opposition to a negative premise never manufactures a positive premise.
+  if(p.positive)for(const s of opposes)edges.push({...p,positive:false,source:s.key});
+  if(edges.length>128)return answer('UNKNOWN');
+ }
+ const key=e=>JSON.stringify([e.a,e.b,e.relation]);
+ const positive=new Map(),negative=new Map();
+ for(const e of edges){const map=e.positive?positive:negative,k=e.positive?e.a:key(e);map.set(k,[...(map.get(k)??[]),e]);}
+ const denied=negative.get(key({a,b,relation:'DEPENDS_ON'}))??[];
+ let steps=0,contested=null,clean=null,exhausted=false;
+ function walk(at,path,seen){
+  if(path.length>=4||clean||exhausted)return;
+  for(const e of positive.get(at)??[]){
+   if(++steps>4096){exhausted=true;return;}
+   if(seen.has(e.b)||(!path.length?e.relation!=='DEPENDS_ON':!license.has(e.relation)))continue;
+   const next=[...path,e];
+   if(e.b===b){
+    const opposing=[...next.flatMap(x=>negative.get(key(x))??[]),...denied];
+    if(!opposing.length){clean=next;return;}
+    contested??={proof:next,contrary:opposing};
+   }else walk(e.b,next,new Set([...seen,e.b]));
+   if(clean||exhausted)return;
+  }
+ }
+ walk(a,[],new Set([a]));
+ if(exhausted)return answer('UNKNOWN');
+ return clean?answer('DERIVED',clean):contested?answer('CONTESTED',contested.proof,contested.contrary):answer('UNKNOWN');
+}
+
 // Pure, read-only construction of the bounded local answer. No provider, state
 // writer or authority is introduced; receipt and decision remain in cognitiveTurn.
 function deriveBoundedFallback({msg,intent,plan,psyche,attention,perception,reflection,regulationPre,next}) {
@@ -1521,8 +1591,9 @@ export async function cognitiveTurn({text,state=null,principal='local',session='
   const {fallback,directBoundaryAnswer}=deriveBoundedFallback({
     msg,intent,plan,psyche,attention,perception,reflection,regulationPre,next
   });
+  const modelAnswer=perception.present||feedback!==null?null:dialogueCompositionAnswer(msg,next,now);
   const reply=resolveTurnResponse({
-    msg,fallback,provider,intent,plan,attention,claims,reflection,regulationPre,
+    msg,fallback:modelAnswer??fallback,provider:modelAnswer===null?provider:null,intent,plan,attention,claims,reflection,regulationPre,
     allowReflectiveRepair,shareMemoryWithProvider,shareMediaWithProvider
   });
   const {response,provider_used,responseObservation}=provider===null?reply:await reply;
@@ -1534,7 +1605,7 @@ export async function cognitiveTurn({text,state=null,principal='local',session='
     constitution_sha256:CONSTITUTION_SHA256,provider_invoked:provider_used,
     durable_write:'NOT_ATTESTED_BY_CORE',native_chat_delivery:'NOT_ATTESTED',external_truth:'NOT_ATTESTED'};
   const result={schema:'ikant-edu-turn/1',identity:'iKant',mode:'EDU',first_message_is_turn:true,turn:next.turns,request_id:requestId,answer:response,
-    method:provider_used?'INJECTED_PROVIDER':directBoundaryAnswer?'LOCAL_CONSTITUTION_BOUND_ANSWER':'LOCAL_BOUNDED_FALLBACK',provider_executed:provider_used,provider_memory_shared:provider_used&&shareMemoryWithProvider===true,
+    method:provider_used?'INJECTED_PROVIDER':(directBoundaryAnswer||modelAnswer!==null)?'LOCAL_CONSTITUTION_BOUND_ANSWER':'LOCAL_BOUNDED_FALLBACK',provider_executed:provider_used,provider_memory_shared:provider_used&&shareMemoryWithProvider===true,
     evidence:claims,feedback_binding:feedbackBinding,psyche:{style:relationalStyle(psyche),valence:psyche.valence,arousal:psyche.arousal},intent:{kind:intent.kind,language:intent.language,subject_scope:intent.subject_scope,subject_method:intent.subject_method,interpretation:intent.interpretation,authoritative:false},
     plan,integration:plan.integration,faculties:plan.integration.faculties,central_coherence:centralCoherence,
     reflection,response_observation:responseObservation,self_regulation:selfRegulation,
