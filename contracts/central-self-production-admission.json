@@ -295,7 +295,7 @@
     }
   ],
   "source_execution_status": "ACTUAL_CORE_ADAPTER_AND_TRUST_MODULES_INTEGRATED_WITH_DEFAULT_OFF",
-  "target_native_status": "PASS_SCOPED_PRE_DOCUMENTATION_UPDATE_RECHECK_FINAL_SHA",
+  "target_native_status": "PENDING_FINAL_SHA_TARGET_NATIVE_RUNNER",
   "external_status": "BLOCKED_EXTERNAL",
   "real_canary_authorized": false,
   "rollout_active": false,
