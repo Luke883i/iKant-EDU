@@ -2884,8 +2884,9 @@
         "path": "project/PROMPT.md",
         "baseline_blob_sha": "31707ebf44ea52d27b8f5e1bcc044c7b08ea79bf",
         "previous_active_blob_sha": "b6c8a6ac0a841422dbb5b6f7e3d9082260c505d2",
-        "allowed_blob_sha": "6ef3cf28fc38ddd2d503403ef27ed83f8db7d069",
-        "reason": "Route requested capabilities through verified guide within prompt byte limit."
+        "allowed_blob_sha": "114c1e738f737638d579e623c43ae8f8c96085c9",
+        "reason": "Route requested capabilities through verified guide within prompt byte limit. Restore exact K2 source-check anchors and historical no-ceremony wording.",
+        "candidate_predecessor_blob_sha": "6ef3cf28fc38ddd2d503403ef27ed83f8db7d069"
       },
       {
         "path": "project/INSTALL_SESSION_CHAT.md",
