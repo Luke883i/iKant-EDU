@@ -155,12 +155,22 @@ test('SIMPLIFY 01 every 315 baseline file has a unique disposition, never global
  assert.deepEqual(validate(load()),[]);
  assert.equal(load().objects.filter(x=>x[3]===0).length>0,true);
 });
-test('CENTRAL-SELF historical consumer source transitions preserve four exact before/after blobs',()=>{
+test('CENTRAL-SELF historical consumer source transitions preserve five exact before/after blobs',()=>{
  const x=load().production_admission_source_transition;
  assert.equal(x.production_canary,'BLOCKED_EXTERNAL');
  const successors=x.files.filter(r=>r.scope==='HISTORICAL_COMPATIBILITY_CONSUMER');
- assert.equal(successors.length,4);
- const distinct=new Set(successors.map(r=>r.path));assert.equal(distinct.size,4);
+ assert.equal(successors.length,5);
+ const distinct=new Set(successors.map(r=>r.path));assert.equal(distinct.size,5);
+ assert.deepEqual(distinct,new Set([
+  'project/INSTALL_SESSION_CHAT.md','project/PROMPT.md',
+  'src/session-bootstrap.mjs','test/session-handoff.test.mjs',
+  'scripts/k2-cognitive-consumer-mutants.mjs'
+ ]));
+ const falsifier=successors.find(r=>r.path==='scripts/k2-cognitive-consumer-mutants.mjs');
+ assert.equal(falsifier.baseline_blob_sha,'70df2e10fa94e2a6b538a38023a9b33c72ef9b33');
+ assert.equal(falsifier.allowed_blob_sha,'ce382430b845ae9b65fce20b5d39e7db0b8fcad3');
+ assert.match(falsifier.reason,/K24 02.*15\/15/);
+ assert.notEqual(gitBlob(readFileSync(join(ROOT,falsifier.path))),'0'.repeat(40),'FORGED_FALSIFIER_BLOB_SURVIVED');
  for(const row of successors){
   const baseline=rows().get(row.path)?.[1];
   assert.equal(row.baseline_blob_sha,baseline);

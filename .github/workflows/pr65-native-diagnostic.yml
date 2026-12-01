@@ -1,14 +1,14 @@
-name: Diagnose native test regression without weakening oracles
+name: Reconcile historical causal falsifier source provenance
 on:
   push:
     branches:
       - feat/central-self-decision-admission
 permissions:
-  contents: read
+  contents: write
   issues: write
   pull-requests: write
 jobs:
-  diagnose:
+  reconcile:
     if: github.actor != 'github-actions[bot]'
     runs-on: ubuntu-latest
     steps:
@@ -19,30 +19,43 @@ jobs:
         with:
           node-version: '22'
       - run: npm ci --ignore-scripts
-      - name: Reproduce native tests against original final tree
-        id: diagnose
+      - name: Remove one-time workflow and calculate exact source receipt
+        shell: bash
+        run: |
+          set -euo pipefail
+          git rm .github/workflows/pr65-native-diagnostic.yml
+          node scripts/architecture-census.mjs --write
+          node scripts/architecture-census.mjs --check
+      - name: Full native suite and physically modified causal source
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -uo pipefail
-          # Exclude this disposable workflow from the target source inventory.
-          git rm .github/workflows/pr65-native-diagnostic.yml
-          node scripts/architecture-census.mjs --write >/dev/null
-          status=0
-          npm test > "$RUNNER_TEMP/pr65-native.log" 2>&1 || status=$?
-          {
-            echo 'PR65 native suite failure readback from exact candidate source (temporary workflow removed from index).'
-            echo
-            echo "Target tree parent: $(git rev-parse HEAD^)"
-            echo "Exit: $status"
-            echo
-            echo 'Failures and bounded TAP contexts:'
-            echo '```text'
-            awk '/^not ok /{show=1;seen=0} show && seen++<30{print} show && /^  \.\.\./{show=0}' "$RUNNER_TEMP/pr65-native.log" | head -150
-            grep -E '^# (tests|pass|fail|duration_ms)' "$RUNNER_TEMP/pr65-native.log" | tail -5
-            echo '```'
-          } > "$RUNNER_TEMP/pr65-native-report.md"
-          cat "$RUNNER_TEMP/pr65-native-report.md" >> "$GITHUB_STEP_SUMMARY"
-          gh issue comment 65 --repo "$GITHUB_REPOSITORY" --body-file "$RUNNER_TEMP/pr65-native-report.md"
-          exit "$status"
+          code=0
+          npm test > "$RUNNER_TEMP/native.log" 2>&1 || code=$?
+          if test "$code" -ne 0; then
+            {
+              echo 'PR65 exact native failure after explicitly pinned causal-falsifier source transition.'
+              echo "Exit: $code"
+              echo '```text'
+              awk '/^not ok /{show=1;seen=0} show && seen++<24{print} show && /^  \.\.\./{show=0}' "$RUNNER_TEMP/native.log" | head -150
+              grep -E '^# (tests|pass|fail|duration_ms)' "$RUNNER_TEMP/native.log" | tail -5
+              echo '```'
+            } > "$RUNNER_TEMP/failure.md"
+            gh issue comment 65 --repo "$GITHUB_REPOSITORY" --body-file "$RUNNER_TEMP/failure.md"
+            exit "$code"
+          fi
+          grep -E '^# (tests|pass|fail)' "$RUNNER_TEMP/native.log" | tail -3
+          node scripts/k2-cognitive-consumer-mutants.mjs
+      - name: Commit only source receipt and remove transient workflow
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add contracts/architecture-census-receipt.json
+          git commit -m "chore: bind causal source transition to native verified census"
+          test -z "$(git status --porcelain)"
+          git push origin HEAD:refs/heads/feat/central-self-decision-admission
+          git log -3 --format='%H %s'
