@@ -140,6 +140,63 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - run: echo 'Finite typed comparison, no confirmation or promotion.'
+  abstraction:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      summary: ${{ steps.run.outputs.summary }}
+      lesions: ${{ steps.lesions.outputs.summary }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Frozen abstraction probes
+        id: run
+        shell: bash
+        run: |
+          set -o pipefail
+          node --test test/typed-abstraction.test.mjs | tee "$RUNNER_TEMP/abstraction.log"
+          grep -o 'ABSTRACTION_WITNESS [0-9/]*' "$RUNNER_TEMP/abstraction.log" | sed 's/ABSTRACTION_WITNESS /summary=/' >> "$GITHUB_OUTPUT"
+      - name: Physical abstraction lesions
+        id: lesions
+        shell: bash
+        run: |
+          node --input-type=module <<'NODE'
+          import assert from 'node:assert/strict';
+          import {readFileSync,writeFileSync,appendFileSync} from 'node:fs';
+          import {spawnSync} from 'node:child_process';
+          const p='research/micro-universe/typed-abstraction.mjs',s=readFileSync(p,'utf8');
+          const attacks=[
+           ['context','[e.relation,e.context,e.from,e.to,e.polarity]','[e.relation,e.from,e.to,e.polarity]','context'],
+           ['interval','[e.relation,e.context,e.from,e.to,e.polarity]','[e.relation,e.context,e.polarity]','interval'],
+           ['polarity','[e.relation,e.context,e.from,e.to,e.polarity]','[e.relation,e.context,e.from,e.to]','polarity'],
+           ['relation','[e.relation,e.context,e.from,e.to,e.polarity]','[e.context,e.from,e.to,e.polarity]','relation'],
+           ['ambiguity',"matches.length===1?'UNIQUE':matches.length?'AMBIGUOUS':'MISMATCH'","matches.length?'UNIQUE':'MISMATCH'",'symmetry'],
+           ['roundtrip','if(abstractGraph(g).canonical!==a.canonical)','if(false)','invalid interval and roundtrip drift']
+          ];
+          const run=k=>spawnSync(process.execPath,['--test','--test-name-pattern=^Abstraction '+k+'$','test/typed-abstraction.test.mjs'],{encoding:'utf8',timeout:30000,maxBuffer:2**20});
+          const outcomes=[];
+          try{for(const [id,old,next,k] of attacks){
+           const good=run(k);assert.equal(good.status,0,good.stdout+good.stderr);assert.match(good.stdout,/# pass [1-9]/);
+           assert.equal(s.split(old).length,2,id);
+           writeFileSync(p,s.replace(old,next));assert.equal(spawnSync(process.execPath,['--check',p]).status,0);
+           const bad=run(k);const killed=!bad.error&&bad.status!==0&&bad.stdout.includes('not ok')&&bad.stdout.includes('Abstraction '+k)&&/# fail [1-9]/.test(bad.stdout);
+           outcomes.push(id+':'+(killed?'KILLED':'SURVIVED'));writeFileSync(p,s);
+          }}finally{writeFileSync(p,s);}
+          appendFileSync(process.env.GITHUB_OUTPUT,'summary='+outcomes.join(' ')+'\n');
+          console.log(outcomes);assert.ok(outcomes.every(x=>x.endsWith(':KILLED')));
+          NODE
+  abstraction-witness:
+    needs: abstraction
+    if: always()
+    name: "Abstraction ${{ needs.abstraction.outputs.summary }} / ${{ needs.abstraction.outputs.lesions }}"
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo 'Bounded exact isomorphism, not natural-language transfer.'
   census:
     runs-on: ubuntu-latest
     timeout-minutes: 8
