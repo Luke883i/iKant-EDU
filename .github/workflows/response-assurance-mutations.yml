@@ -106,6 +106,7 @@ jobs:
     timeout-minutes: 12
     outputs:
       issue: ${{ steps.native.outputs.issue }}
+      mutants: ${{ steps.mutants.outputs.summary }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -126,13 +127,22 @@ jobs:
           printf 'issue=%s\n' "${issue:-NONE}" >> "$GITHUB_OUTPUT"
           exit "$rc"
       - name: Cognitive coordination physical source falsification
+        id: mutants
         env:
           IKANT_ISOLATED_MUTATION_RUNNER: '1'
-        run: node scripts/falsify-cognitive-coordination.mjs
+        shell: bash
+        run: |
+          set +e
+          node scripts/falsify-cognitive-coordination.mjs > "$RUNNER_TEMP/coordination-mutants.log" 2>&1
+          rc=$?
+          cat "$RUNNER_TEMP/coordination-mutants.log"
+          summary="$(node --input-type=commonjs -e 'try{const r=JSON.parse(require("fs").readFileSync(process.argv[1],"utf8"));console.log(r.results.map(x=>x.id+":"+x.outcome).join(" "))}catch{console.log("INVALID_MUTANT_RUN")}' "$RUNNER_TEMP/coordination-mutants.log")"
+          printf 'summary=%s\n' "$summary" >> "$GITHUB_OUTPUT"
+          exit "$rc"
   coordination-oracle-diagnostic:
     needs: coordination-oracles
     if: always()
-    name: "Coordination oracle ${{ needs.coordination-oracles.outputs.issue }}"
+    name: "Coordination oracle ${{ needs.coordination-oracles.outputs.issue }} / ${{ needs.coordination-oracles.outputs.mutants }}"
     runs-on: ubuntu-latest
     steps:
       - run: echo "Read-only summary; no independent scientific attestation."

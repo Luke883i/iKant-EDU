@@ -65,6 +65,13 @@ test('Coordination factorial: eight actual turns isolate recall policy, revision
   const n=await run(s,unrelated);safe(n,unrelated);
   assert.equal(n.result.plan.cognitive_delta_consumer,undefined);
   assert.ok(!n.result.plan.attention.includes('target-memory'));
+  // Same-language high lexical overlap makes the typed entity filter causally
+  // necessary, not merely redundant with the lexical scorer.
+  const close='Ricorda Service nimbus is operational';
+  const contrasted=await run(s,close);safe(contrasted,close);
+  assert.ok(contrasted.result.plan.attention.includes('target-memory'));
+  assert.ok(!contrasted.result.plan.attention.includes('foreign-memory'));
+  assert.equal(contrasted.result.plan.cognitive_delta_consumer?.claimId,'target');
  }finally{if(old===undefined)delete process.env.IKANT_FOCUS_MODE;else process.env.IKANT_FOCUS_MODE=old;}
 });
 
