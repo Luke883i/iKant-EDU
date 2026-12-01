@@ -35,7 +35,12 @@ function validate(x){
  fail(x.runtime.length+x.setup.length+3===22&&VERIFIER_PATH==='scripts/verify-session-handoff.py'&&BRAND_PATH.startsWith('assets/'),'HANDOFF_ENTRY_COUNT');
  fail(x.guide.includes('**15 pinned Node/runtime dependency files**')&&!x.guide.includes('**13 pinned Node/runtime dependency files**'),'GUIDE_SOURCE_COUNT');
  fail(x.guide.includes('(**22 regular file entries**)')&&!x.guide.includes('(**20 regular file entries**)'),'GUIDE_ZIP_COUNT');
- fail(transition.length===1&&transition[0].allowed_blob_sha===x.guideBlob&&
+ const successor=p.surface_unification_source_transitions?.files?.filter(v=>v.path==='project/INSTALL_SESSION_CHAT.md')??[];
+ fail(transition.length===1&&transition[0].allowed_blob_sha==='a36242af4e57c11c491c7c073c5f9c46f458343d'&&
+  successor.length===1&&successor[0].previous_active_blob_sha===transition[0].allowed_blob_sha&&
+  successor[0].baseline_blob_sha===transition[0].baseline_blob_sha&&
+  successor[0].allowed_blob_sha==='2505a444786919d69913c77698216a0b046b0e93'&&successor[0].allowed_blob_sha===x.guideBlob&&
+  p.surface_unification_source_transitions.external_release==='BLOCKED_EXTERNAL'&&
   transition[0].previous_allowed_blob_sha==='e4dc4c50154f7b96d4e3cf82d8ca0436a25718b2'&&
   transition[0].baseline_blob_sha==='f669f490c692591fb4af97da50513a2ba5af8cd3','PINNED_SOURCE_TRANSITION');
  fail(x.document.startsWith('# iKant functional central-self integration — PR65 assurance')&&
@@ -96,9 +101,12 @@ test('Central-self coherence falsification: adversarial contract, handoff and au
   [x=>{x.contract.integration_coherence_acceptance.prompt_install_in_chatgpt='INSTALLED';},'CONTROL_PLANE_GATE'],
   [x=>{x.contract.integration_coherence_acceptance.handoff_total_regular_entries=20;},'CONTRACT_ZIP_COUNTS'],
   [x=>{x.provenance.production_admission_source_transition.files.find(v=>v.path==='project/INSTALL_SESSION_CHAT.md').allowed_blob_sha='0'.repeat(40);},'PINNED_SOURCE_TRANSITION'],
-  [x=>{x.contract.source_checks_observed_from_github.pr65_native_workflow_results.conversation_handoff_package.run=0;},'PINNED_HISTORICAL_CI']
+  [x=>{x.contract.source_checks_observed_from_github.pr65_native_workflow_results.conversation_handoff_package.run=0;},'PINNED_HISTORICAL_CI'],
+  [x=>{x.provenance.surface_unification_source_transitions.files.find(v=>v.path==='project/INSTALL_SESSION_CHAT.md').previous_active_blob_sha='0'.repeat(40);},'PINNED_SOURCE_TRANSITION'],
+  [x=>{x.provenance.surface_unification_source_transitions.files.find(v=>v.path==='project/INSTALL_SESSION_CHAT.md').allowed_blob_sha='0'.repeat(40);},'PINNED_SOURCE_TRANSITION'],
+  [x=>{x.provenance.surface_unification_source_transitions.external_release='AUTHORIZED';},'PINNED_SOURCE_TRANSITION']
  ];
  const observed=[];
  for(const [mutate,expect] of attacks){const x=snapshot();mutate(x);const errors=validate(x);assert.ok(errors.includes(expect),'SURVIVING_PHYSICAL_OR_CONTRACT_LESION:'+expect);observed.push(expect);}
- assert.equal(observed.length,22);
+ assert.equal(observed.length,25);
 });
