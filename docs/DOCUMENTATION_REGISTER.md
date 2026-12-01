@@ -22,6 +22,7 @@
 - [docs/S2APLUS_COMPETITIVE_EVALUATION.md](S2APLUS_COMPETITIVE_EVALUATION.md) — subordinate competitive A/B+/C post-PR61 experiment, million synthetic trials, 22 physical mutations, lab-only durable replay and independent-evidence blockers.
 - [docs/DECISION_RELEVANCE_ASSURANCE.md](DECISION_RELEVANCE_ASSURANCE.md) — active bounded relevance assessment, semantic perturbations, physical mutation oracles and external decision-utility limits.
 - [docs/CENTRAL_SELF_INTEGRATION.md](CENTRAL_SELF_INTEGRATION.md) — single-core SelfLens, operator trust, guarded decision control, Chat/MCP and handoff integration contract.
+- [docs/SESSION_RESPONSE_ASSURANCE.md](SESSION_RESPONSE_ASSURANCE.md) — candidate source-only contract for core-owned 4096-unit language responses, safe Host diagnostic provenance and deferred recovery/structured-language boundaries.
 - [docs/SELF_MODEL_ASSURANCE.md](SELF_MODEL_ASSURANCE.md) — engineering self-model and bounded source claims.
 - [docs/ARCHITECTURE_CENSUS_STRATEGY.md](ARCHITECTURE_CENSUS_STRATEGY.md) — live source-object census, consumer graph and backward DoD; dynamic/external consumers unverified.
 - [docs/LOCAL_GOVERNANCE_TRUST_BOUNDARY.md](LOCAL_GOVERNANCE_TRUST_BOUNDARY.md) — local operator signature versus independent review.

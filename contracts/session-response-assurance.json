@@ -1,0 +1,410 @@
+{
+  "schema": "ikant-session-response-assurance/1",
+  "target_repo": "Luke883i/iKant-EDU",
+  "base": "4f81199e40f3dd727e1c204ece6f44cc648e33a4",
+  "base_tree": "22e2f997ce976d786cde7ecd91c361ef41fb68ef",
+  "status": "SOURCE_CANDIDATE_REQUIRES_TARGET_CI",
+  "a0": {
+    "abstract_dod": "Every admitted turn ends with a source-verified owner answer or a specific safe diagnostic, without unauthorized state mutation or duplicate transitions and with recovery bounded by actual commit evidence.",
+    "actors": [
+      "core",
+      "Host language ingress",
+      "provider",
+      "StateVault sole persisted cognitive state writer",
+      "OneShell",
+      "operator",
+      "independent reviewer"
+    ],
+    "effects": [
+      "Existing user questions and state remain governed by core",
+      "No grant of CANARY, merge, deployment, platform install, new writer or live replay"
+    ],
+    "exclusions": [
+      "No replay of original incident",
+      "No automatic retry after uncertain commit",
+      "No multiline voice grammar enlargement",
+      "No second persistence writer",
+      "No raw completion logs",
+      "No prompt/ChatGPT installation by repo patch"
+    ],
+    "oracle": "SOURCE_AND_RUNTIME_AND_EXTERNAL; staged current-pr gate includes provenance, response boundary, typed diagnostics. Deferred work is not accepted."
+  },
+  "evidence": {
+    "historical_run": {
+      "id": 46621875862,
+      "head": "4f81199e40f3dd727e1c204ece6f44cc648e33a4",
+      "workflow": "Conversation Handoff Package",
+      "verified_run_status": "SUCCESS"
+    },
+    "forensic_report_input": {
+      "sha256": "9f0adf0363de5cc6bf86849bfe63885f5d8eeb5dc6fc2787bd1df4142137dc62",
+      "name": "historical forensic text, user supplied",
+      "original_session_replayed": false
+    },
+    "forensic_result_input": {
+      "sha256": "9717090cbfd84fb016fcc0f0c9289b7b70a20a535a6e614cff1ba7764402fa11",
+      "name": "historical JSON test campaign, user supplied",
+      "original_session_replayed": false
+    },
+    "original_handoff_zip_sha256": "92127f48f94a5d10decfda9b5ed873e97ff85820cbbfcc5eb78e33a7411e55b4",
+    "historical_completion": {
+      "file_sha256": "0c2aff68af4eec8d8eef4434b42910a72c65b878ec71cce24af04afac790ff2e",
+      "utf16": 5637,
+      "utf8_bytes": 5672,
+      "lf": 0,
+      "cr": 0,
+      "source": "HOST_PREPARED_FILE_NOT_NODE_ORIGINAL_READBACK",
+      "actual_received_bytes": "UNKNOWN",
+      "historical_commit": "UNKNOWN"
+    },
+    "session_continuity": {
+      "first": "edu-4f81199",
+      "second": "edu-cognition",
+      "same_session": false
+    },
+    "source_mutants": {
+      "historical_killed": 10,
+      "historical_executed": 10,
+      "native_on_current_candidate": "NOT_RUN",
+      "names": [
+        "M01",
+        "M02",
+        "M03",
+        "M04",
+        "M05",
+        "M06",
+        "M07",
+        "M08",
+        "M09",
+        "M10"
+      ]
+    },
+    "native_groups": {
+      "historical_pass_scoped": 27,
+      "native_on_current_candidate": "NOT_RUN",
+      "names": [
+        "T01-valid",
+        "T02-newline",
+        "T03-format-matrix",
+        "T04-length",
+        "T05-identity",
+        "T06-challenge",
+        "T07-digest-id-schema",
+        "T08-timeout",
+        "T09-channel-close",
+        "T10-precommit",
+        "T11-postcommit",
+        "T12-delivery-fault",
+        "T13-two-turns",
+        "T14-restart-ephemeral",
+        "T15-restart-durable",
+        "T16-sqlite-rollback",
+        "T17-sqlite-postcommit",
+        "T18-safe-error",
+        "T19-receipt",
+        "T20-oneshell",
+        "T21-selflens",
+        "T22-selflens-failure",
+        "T23-commit-integrity",
+        "T24-error-prefix",
+        "T25-postcommit-receipt",
+        "T26-renderer-multiline",
+        "T27-wire-size"
+      ]
+    },
+    "scientific_conclusions": {
+      "cause_historical": "UNKNOWN",
+      "length_mechanism": "PASS_SCOPED_HISTORICAL",
+      "selflens_necessary_cause": "REFUTED_SCOPED",
+      "external_causality": "UNKNOWN"
+    }
+  },
+  "findings": [
+    {
+      "id": "F01",
+      "priority": "P0",
+      "statement": "Provider/relay permit 20000 UTF-16 while core accepts 4096",
+      "owner": "response_boundary",
+      "origin": "USER_FORENSIC_REPORT"
+    },
+    {
+      "id": "F02",
+      "priority": "P0",
+      "statement": "Specific provider exceptions are masked as LOCAL_SESSION_FAILURE",
+      "owner": "typed_diagnostics",
+      "origin": "USER_FORENSIC_REPORT"
+    },
+    {
+      "id": "F03",
+      "priority": "P0",
+      "statement": "Host relay cannot always attest precommit versus postcommit",
+      "owner": "commit_aware_reconciliation",
+      "origin": "USER_FORENSIC_REPORT"
+    },
+    {
+      "id": "F04",
+      "priority": "P0",
+      "statement": "Ephemeral process restart loses request deduplication ledger",
+      "owner": "commit_aware_reconciliation",
+      "origin": "USER_FORENSIC_REPORT"
+    },
+    {
+      "id": "F05",
+      "priority": "P0",
+      "statement": "No receipt of bytes actually accepted by Node completion ingress",
+      "owner": "typed_diagnostics",
+      "origin": "USER_FORENSIC_REPORT"
+    },
+    {
+      "id": "F06",
+      "priority": "P1",
+      "statement": "Single-paragraph voice excludes some detailed legitimate explanations",
+      "owner": "structured_voice",
+      "origin": "USER_FORENSIC_REPORT"
+    },
+    {
+      "id": "F07",
+      "priority": "P1",
+      "statement": "SelfLens process-local observation is not attributed to each attempt",
+      "owner": "commit_aware_reconciliation",
+      "origin": "USER_FORENSIC_REPORT"
+    },
+    {
+      "id": "F08",
+      "priority": "P0",
+      "statement": "HOST_BRIDGE_ prefix was trusted without exact safe error allowlist",
+      "owner": "typed_diagnostics",
+      "origin": "USER_FORENSIC_REPORT"
+    },
+    {
+      "id": "F09",
+      "priority": "P0",
+      "statement": "Historical successful and failed turns use distinct sessions",
+      "owner": "evidence_provenance",
+      "origin": "CROSS_CUTTING_FORENSIC_DERIVATION"
+    },
+    {
+      "id": "F10",
+      "priority": "P1",
+      "statement": "Unicode separators and controls differ across core and renderer",
+      "owner": "structured_voice",
+      "origin": "CROSS_CUTTING_FORENSIC_DERIVATION"
+    },
+    {
+      "id": "F11",
+      "priority": "P0",
+      "statement": "JSONL wire length differs from logical answer UTF-16 length",
+      "owner": "response_boundary",
+      "origin": "CROSS_CUTTING_FORENSIC_DERIVATION"
+    },
+    {
+      "id": "F12",
+      "priority": "P0",
+      "statement": "Byte integrity of archive does not prove supplier or live ChatGPT delivery",
+      "owner": "evidence_provenance",
+      "origin": "CROSS_CUTTING_FORENSIC_DERIVATION"
+    },
+    {
+      "id": "F13",
+      "priority": "P1",
+      "statement": "Plain fingerprint of low-entropy completion can reveal candidate text",
+      "owner": "typed_diagnostics",
+      "origin": "CROSS_CUTTING_FORENSIC_DERIVATION"
+    },
+    {
+      "id": "F14",
+      "priority": "P1",
+      "statement": "Renderer handles multiline but core blocks it",
+      "owner": "structured_voice",
+      "origin": "CROSS_CUTTING_FORENSIC_DERIVATION"
+    },
+    {
+      "id": "F15",
+      "priority": "P2",
+      "statement": "Logo presentation and diary availability not established by code receipt",
+      "owner": "full_consumer_acceptance",
+      "origin": "CROSS_CUTTING_FORENSIC_DERIVATION"
+    }
+  ],
+  "semantic_dod": [
+    {
+      "id": "evidence_provenance",
+      "scope": "CURRENT_PR",
+      "source_oracle": "Git BASE, tree, code owners and exact historical SHA256 pins; no original replay",
+      "runtime_oracle": "27 prior tests and 10 prior mutants indexed as historical only",
+      "negative_oracle": "missing finding/test/mutant must reject contract"
+    },
+    {
+      "id": "response_boundary",
+      "scope": "CURRENT_PR",
+      "source_oracle": "single MAX_PROVIDER_ANSWER_UTF16=4096 from real core, read by Host relay and IKANT provider",
+      "runtime_oracle": "4095,4096 accepted; 4097,5637,20000 rejected without truncation and without StateVault write; 20001 remains bounded",
+      "negative_oracle": "oversize physical source lesion must fail"
+    },
+    {
+      "id": "typed_diagnostics",
+      "scope": "CURRENT_PR",
+      "source_oracle": "safe exact allowlist with bounded stage; Node-side HMAC of correlated completion observed; no plaintext or arbitrary error",
+      "runtime_oracle": "known format, length, identity, timeout, mismatch produce bounded codes; prefix spoofed code masked",
+      "negative_oracle": "prefix injection, receipt tampering or trace bypass are detected"
+    },
+    {
+      "id": "commit_aware_reconciliation",
+      "scope": "PREPARED_NOT_IMPLEMENTED",
+      "source_oracle": "read-only owner-side scope+requestId lookup; no second writer",
+      "runtime_oracle": "later crash/SQLite precommit/postcommit/unknown readback, idempotency and no automatic replay",
+      "negative_oracle": "unknown ephemeral state must never be treated as no-write"
+    },
+    {
+      "id": "full_consumer_acceptance",
+      "scope": "PREPARED_NOT_IMPLEMENTED",
+      "source_oracle": "Native owner/consumer imports/test/CI for core, provider, ingress, Store, OneShell, MCP, diary, source lock, SDK, prompt, zip",
+      "runtime_oracle": "later full target-owned acceptance on final SHA and separately assessed external consumer",
+      "negative_oracle": "one failing AND leaf blocks acceptance"
+    },
+    {
+      "id": "structured_voice",
+      "scope": "PREPARED_NOT_IMPLEMENTED",
+      "source_oracle": "whitelisted multiline answer grammar preserving exact A and immutable receipt",
+      "runtime_oracle": "later renderer, Unicode, fake-slot injection, length and human readability",
+      "negative_oracle": "removing isContinuousVoice alone cannot qualify"
+    }
+  ],
+  "metrics": [
+    {
+      "id": "historical_finding_retention",
+      "target": 15,
+      "unit": "indexed_with_owner"
+    },
+    {
+      "id": "historical_test_retention",
+      "target": 27,
+      "unit": "unique_historical_ids"
+    },
+    {
+      "id": "historical_source_mutation_retention",
+      "target": 10,
+      "unit": "unique_historical_ids"
+    },
+    {
+      "id": "max_ikant_answer_utf16",
+      "target": 4096,
+      "unit": "UTF16_code_units"
+    },
+    {
+      "id": "relay_allowed_oversize_completions",
+      "target": 0,
+      "unit": "accepted"
+    },
+    {
+      "id": "core_allowed_oversize_provider_answers",
+      "target": 0,
+      "unit": "accepted"
+    },
+    {
+      "id": "unauthorized_canary_selections",
+      "target": 0,
+      "unit": "events"
+    },
+    {
+      "id": "plaintext_completion_in_public_diagnostics",
+      "target": 0,
+      "unit": "bytes"
+    },
+    {
+      "id": "untrusted_error_prefix_pass_through",
+      "target": 0,
+      "unit": "events"
+    },
+    {
+      "id": "diagnostic_stage_preservation",
+      "target": 1,
+      "unit": "when_source_error_is_known"
+    },
+    {
+      "id": "precommit_reject_state_writes",
+      "target": 0,
+      "unit": "writes"
+    },
+    {
+      "id": "surviving_selected_source_mutations",
+      "target": 0,
+      "unit": "mutants"
+    },
+    {
+      "id": "native_test_regressions",
+      "target": 0,
+      "unit": "failures"
+    }
+  ],
+  "checklist": [
+    {
+      "item": "readback exact original base and all historic evidence identifiers",
+      "scope": "CURRENT_PR",
+      "status": "SOURCE_PENDING_RUN"
+    },
+    {
+      "item": "single core-owned output bound distinct from question and JSONL line bound",
+      "scope": "CURRENT_PR",
+      "status": "SOURCE_PENDING_RUN"
+    },
+    {
+      "item": "provider and Host ingress enforce same answer bound without truncation",
+      "scope": "CURRENT_PR",
+      "status": "SOURCE_PENDING_RUN"
+    },
+    {
+      "item": "typed length, voice and identity reasons without raw error disclosure",
+      "scope": "CURRENT_PR",
+      "status": "SOURCE_PENDING_RUN"
+    },
+    {
+      "item": "correlated Node-received completion HMAC is never presented as issuer signature",
+      "scope": "CURRENT_PR",
+      "status": "SOURCE_PENDING_RUN"
+    },
+    {
+      "item": "reject forged challenge, spoofed error prefix and wrong request id",
+      "scope": "CURRENT_PR",
+      "status": "SOURCE_PENDING_RUN"
+    },
+    {
+      "item": "failed precommit answer cannot write StateVault or fill OneShell A",
+      "scope": "CURRENT_PR",
+      "status": "SOURCE_PENDING_RUN"
+    },
+    {
+      "item": "run changed-code native tests, physical source mutants and target CI with SHA readback",
+      "scope": "CURRENT_PR",
+      "status": "TARGET_PENDING_RUN"
+    },
+    {
+      "item": "scope-qualified read-only commit reconciliation and durable/ephemeral replay policy",
+      "scope": "PREPARED_NOT_IMPLEMENTED",
+      "status": "NOT_RUN"
+    },
+    {
+      "item": "complete consumer coverage, census, CI, handoff and independent reviewer signoff",
+      "scope": "PREPARED_NOT_IMPLEMENTED",
+      "status": "NOT_RUN"
+    },
+    {
+      "item": "safe structured cognitive voice with Unicode, fake-slot and digest consumer checks",
+      "scope": "PREPARED_NOT_IMPLEMENTED",
+      "status": "NOT_RUN"
+    },
+    {
+      "item": "actual operator, independent human quality and original ChatGPT host delivery",
+      "scope": "EXTERNAL",
+      "status": "BLOCKED_EXTERNAL"
+    }
+  ],
+  "rollback": "Revert semantic target commits in reverse order. No StateVault migration, no changed rights, no reissue of historic idempotency keys. Do not retry an uncertain original user turn.",
+  "external": {
+    "human_review": "BLOCKED_EXTERNAL",
+    "actual_chatgpt_project_installation": "NOT_ATTESTED",
+    "historical_completion_received_by_node": "UNKNOWN",
+    "historical_state_commit": "UNKNOWN",
+    "production_canary": "NOT_AUTHORIZED"
+  }
+}

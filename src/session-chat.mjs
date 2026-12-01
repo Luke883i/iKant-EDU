@@ -6,13 +6,13 @@ import {createCognitiveDiaryDelivery} from './cognitive-backlog.mjs';
  * host runner must execute it and read the actual output before attribution.
  * Existing cognitiveTurn, StateVault and receipt validator remain sole owners.
  */
-import {createHash,randomBytes} from 'node:crypto';
+import {createHash,createHmac,randomBytes} from 'node:crypto';
 import {createInterface} from 'node:readline';
 import {fileURLToPath} from 'node:url';
 import {isAbsolute} from 'node:path';
 import {isLocalSourceReceipt} from './session-bootstrap.mjs';
 import {StateVault} from './store.mjs';
-import {cognitiveTurn,verifyLocalTurnReceipt,commonTextFingerprint,addEvidence,retractSourceFamily,sourceFamilySummary,precommitClaimForecast,reconcileClaimOutcome,deriveCognitiveDelta,applyCognitiveDelta,revertCognitiveDelta} from './core.mjs';
+import {cognitiveTurn,MAX_IKANT_RESPONSE_UTF16,verifyLocalTurnReceipt,commonTextFingerprint,addEvidence,retractSourceFamily,sourceFamilySummary,precommitClaimForecast,reconcileClaimOutcome,deriveCognitiveDelta,applyCognitiveDelta,revertCognitiveDelta} from './core.mjs';
 import {openAIProviderFromEnvironment,buildResponseRequest} from './openai-responses.mjs';
 import {renderOneShell} from './oneshell.mjs';
 import {projectOneShellVisual,renderOneShellReaderHtml} from './oneshell-visual.mjs';
@@ -207,15 +207,34 @@ export function createSessionChatRuntime({vault=new StateVault(),principal='sess
  }
  return Object.freeze({turn,command,exportSession,vault,close(){vault.close();}});
 }
-const safeError=err=>{
+export const safeHostErrorCode=err=>{
  const code=String(err?.message??'');
  const allow=new Set(['LOCAL_REQUEST_INVALID','LOCAL_UNDECLARED_ARGUMENT','LOCAL_TEXT_INVALID',
   'LOCAL_REQUEST_ID_REQUIRED','LOCAL_SESSION_INVALID','LOCAL_REQUEST_ID_REUSED_WITH_DIFFERENT_INPUT',
   'LOCAL_PERSIST_INVALID','LOCAL_PERSIST_REQUIRES_OPERATOR_AND_USER','LOCAL_DURABLE_SESSION_REQUIRES_EXPLICIT_OPT_IN',
   'SESSION_CHAT_OWNER_RECEIPT_INVALID','SESSION_CHAT_FRAME_READBACK_FAILED','HOST_PORT_OWNER_PROOF_INVALID',
-  'K2_COMMAND_INVALID','K2_COMMAND_ACK_REQUIRED','K2_REQUEST_ID_REUSED_WITH_DIFFERENT_INPUT']);
+  'K2_COMMAND_INVALID','K2_COMMAND_ACK_REQUIRED','K2_REQUEST_ID_REUSED_WITH_DIFFERENT_INPUT',
+  'IKANT_PROVIDER_OUTPUT_TOO_LONG','IKANT_CONTINUOUS_PROSE_REQUIRED',
+  'UNATTESTED_FIRST_PERSON_IDENTITY_OR_ACTION_CLAIM','OPENAI_PROVIDER_OUTPUT_TOO_LONG',
+  'HOST_BRIDGE_TIMEOUT','HOST_BRIDGE_CHANNEL_CLOSED','HOST_BRIDGE_COMPLETION_MISMATCH',
+  'HOST_BRIDGE_INPUT_TOO_LARGE','HOST_BRIDGE_EVENT_INVALID','HOST_BRIDGE_EVENT_UNKNOWN',
+  'HOST_BRIDGE_BUSY','HOST_BRIDGE_ANSWER_TOO_LONG','HOST_BRIDGE_PROVIDER_STATE_INVALID']);
  return allow.has(code)?code:'LOCAL_SESSION_FAILURE';
 };
+const safeError=safeHostErrorCode;
+// Only fixed, reviewed stages can be reported; raw error messages are not evidence.
+const HOST_DIAGNOSTIC_STAGES=Object.freeze({
+ IKANT_PROVIDER_OUTPUT_TOO_LONG:'CORE_PROVIDER_VALIDATION',
+ IKANT_CONTINUOUS_PROSE_REQUIRED:'CORE_PROVIDER_VALIDATION',
+ UNATTESTED_FIRST_PERSON_IDENTITY_OR_ACTION_CLAIM:'CORE_IDENTITY_VALIDATION',
+ HOST_BRIDGE_ANSWER_TOO_LONG:'HOST_COMPLETION_VALIDATION',
+ HOST_BRIDGE_COMPLETION_MISMATCH:'HOST_COMPLETION_CORRELATION',
+ HOST_BRIDGE_TIMEOUT:'HOST_COMPLETION_TIMEOUT',
+ HOST_BRIDGE_CHANNEL_CLOSED:'HOST_TRANSPORT',
+ HOST_BRIDGE_INPUT_TOO_LARGE:'HOST_TRANSPORT',
+ HOST_BRIDGE_BUSY:'HOST_TRANSPORT',
+ OPENAI_PROVIDER_OUTPUT_TOO_LONG:'EXTERNAL_PROVIDER_VALIDATION'
+});
 function configuredLocalRuntime(sourceReceipt,{providerOverride=null,compactHostFrame=false,readerHtml=false}={}){
  if(providerOverride!==null && process.env.IKANT_SESSION_PROVIDER_ENABLED==='1')
   throw new Error('HOST_BRIDGE_PROVIDER_CONFLICT');
@@ -256,7 +275,7 @@ export async function runLocalSessionLines(input=process.stdin,output=process.st
  * separately authorized Host. It neither invokes MCP nor writes a second state.
  * Only an in-process source verifier receipt can enable the owner route.
  */
-function hostIngressBlank(code,{stateEffect='NO_NEW_WRITE_ATTESTED',reportedTurn=null}={}){
+function hostIngressBlank(code,{stateEffect='NO_NEW_WRITE_ATTESTED',reportedTurn=null,completionObservation=null}={}){
  const uncertain=stateEffect==='UNKNOWN_AFTER_RUNTIME_ATTEMPT'||stateEffect==='COMMITTED_UNDELIVERED';
  const slots={
   ESITO:(uncertain?'UNKNOWN | HOST_ONLY | NO_VERIFIED_IKANT_ANSWER':'NOT_RUN | HOST_ONLY | NO_VERIFIED_IKANT_ANSWER'),A:'',
@@ -272,6 +291,10 @@ function hostIngressBlank(code,{stateEffect='NO_NEW_WRITE_ATTESTED',reportedTurn
   owner_status:code,new_turn:false,state_effect:stateEffect,
   state_may_have_advanced:uncertain,
   reported_owner_turn:stateEffect==='COMMITTED_UNDELIVERED'&&Number.isInteger(reportedTurn)?reportedTurn:null,
+  diagnostic:Object.freeze({schema:'ikant-host-safe-diagnostic/1',code,
+   stage:HOST_DIAGNOSTIC_STAGES[code]??'UNCLASSIFIED_OR_UNVERIFIED',
+   state_effect:stateEffect,
+   ...(completionObservation?{completion_observation:completionObservation}:{})}),
   retry_policy:uncertain?'NO_AUTOMATIC_RETRY_KEEP_REQUEST_ID':'NO_AUTOMATIC_RETRY',
   oneshell:Object.freeze({slots:Object.freeze(slots),text:frame}),
   visual,native_chat_delivery:'NOT_ATTESTED',mcp_invoked:false});
@@ -355,9 +378,17 @@ export async function runHostLanguageLines(input=process.stdin,output=process.st
  const diaryAfterAccepted=diary===null?null:createCognitiveDiaryDelivery({
   ...diary,expectedHead:sourceReceipt.expected_head});
  let active=null,pending=null;
+ // A process-local keyed digest binds observations without publishing text or key.
+ // It is neither a durable commit witness nor an issuer signature.
+ const completionSecret=randomBytes(32);
+ const completionObservation=answer=>Object.freeze({
+  schema:'ikant-node-received-completion/1',origin:'LOCAL_NODE_PROCESS_NOT_EXTERNAL_ATTESTATION',
+  attempt_id:active.attemptId,request_id:active.a.requestId,
+  utf16_units:answer.length,proof_kind:'PROCESS_LOCAL_HMAC_SHA256_NOT_SIGNATURE',
+  hmac_sha256:createHmac('sha256',completionSecret).update(answer,'utf8').digest('hex')
+ });
  const emit=x=>output.write(JSON.stringify(x)+'\n');
- const errorCode=e=>{const code=String(e?.message??'');return code.startsWith('HOST_BRIDGE_')?
-   code:safeError(e)};
+ const errorCode=e=>safeError(e);
  // The Host-provided answer is a *candidate*. The existing core remains its
  // only consumer/validator, and the existing StateVault remains its writer.
  const hostProvider=prompt=>{
@@ -395,8 +426,15 @@ export async function runHostLanguageLines(input=process.stdin,output=process.st
      if(keys.length!==5||keys.some(k=>!['event','requestId','challenge','prompt_sha256','answer'].includes(k))||
        !pending||!active||e.requestId!==pending.requestId||
        e.challenge!==pending.challenge||e.prompt_sha256!==pending.prompt_sha256||
-       typeof e.answer!=='string'||!e.answer.trim()||e.answer.length>20000)
+       typeof e.answer!=='string'||!e.answer.trim())
        throw new Error('HOST_BRIDGE_COMPLETION_MISMATCH');
+     if(e.answer.length>MAX_IKANT_RESPONSE_UTF16){
+       // Correlated, but not accepted for execution. Pending remains open: no commit possible yet.
+       emit(hostIngressBlank('HOST_BRIDGE_ANSWER_TOO_LONG',{
+        stateEffect:'NO_NEW_WRITE_ATTESTED',completionObservation:completionObservation(e.answer)}));
+       continue;
+     }
+     active.completionObservation=completionObservation(e.answer);
      const slot=pending;pending=null;clearTimeout(slot.timer);slot.resolve(e.answer);
      continue;
     }
@@ -409,7 +447,7 @@ export async function runHostLanguageLines(input=process.stdin,output=process.st
     if(active)throw new Error('HOST_BRIDGE_BUSY');
     const {event,...inputTurn}=e;
     const a=argumentsFor(inputTurn); // retain existing request, session and consent rules
-    active={a,task:null,hostRequest:null};
+    active={a,task:null,hostRequest:null,attemptId:randomBytes(12).toString('hex'),completionObservation:null};
     const task=runtime.turn(a).then(raw=>{
      const accepted=raw.status==='PASS_SCOPED'?
        hostIngressAccepted(raw,a.text,sourceReceipt):hostIngressBlank('ALREADY_APPLIED');
@@ -440,7 +478,7 @@ export async function runHostLanguageLines(input=process.stdin,output=process.st
        }
       }else emit(accepted);
     }).catch(err=>emit(hostIngressBlank(errorCode(err),{
-     stateEffect:'UNKNOWN_AFTER_RUNTIME_ATTEMPT'}))).finally(()=>{active=null;});
+     stateEffect:'UNKNOWN_AFTER_RUNTIME_ATTEMPT',completionObservation:active?.completionObservation??null}))).finally(()=>{active=null;});
     active.task=task;
    }catch(err){emit(hostIngressBlank(errorCode(err)));}
   }

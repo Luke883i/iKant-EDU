@@ -42,11 +42,11 @@ test('V6 live usage requires explicit operator gate, configured model and bounde
  assert.throws(()=>authorizeLiveEvaluation(env,{limit:11}),/LIMIT_1_TO_10/);
 });
 
-test('V6 source mutation runner has one active selector and all five V6 physical falsifiers',()=>{
+test('V6 source mutation runner has one active selector and all declared V6 physical falsifiers',()=>{
  const source=readFileSync(new URL('../test/falsify.mjs',import.meta.url),'utf8');
  assert.equal((source.match(/const selectedTest=/g)??[]).length,1);
  for(const id of ['v6_faculty_social','v6_provider_storage','v6_provider_identity',
-  'v6_provider_output_guard','v6_causal_overclaim']){
+  'v6_provider_output_guard','v6_provider_output_cap','v6_causal_overclaim']){
   assert.equal(source.split("['"+id+"'").length-1,1,'Missing physical mutant '+id);
  }
 });

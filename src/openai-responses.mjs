@@ -1,5 +1,6 @@
 // OpenAI Responses bridge: one external provider, one existing iKant core.
 // No chat-host impersonation, no second state writer, no implicit activation.
+import {MAX_IKANT_RESPONSE_UTF16} from './core.mjs';
 export const OPENAI_RESPONSES_URL='https://api.openai.com/v1/responses';
 const BASE=[
   'Answer the user request directly, accurately and helpfully.',
@@ -46,7 +47,7 @@ export function buildResponseRequest(prompt,{arm='IKANT'}={}){
  const compiled=arm==='IKANT'?compileFaculties(prompt):null;
  const extra=compiled?.faculties?.length ? '\n\nCognitive coordination (advisory):\n'+compiled.faculties.map((s,i)=>(i+1)+'. '+s).join('\n') : '';
  const voice=arm==='IKANT'&&prompt?.response_policy?.single_paragraph===true?
-  '\n\nVOICE: Write iKant’s answer as one flowing, readable paragraph in the user’s language. No headings, bullets, numbered steps, Markdown, blank lines or paragraph breaks. Explain technical and philosophical terms in ordinary language when needed; preserve nuance, evidence limits and exact factual meaning. This applies to the answer, not to the OneShell frame.':' ';
+  '\n\nVOICE: Write iKant’s answer as one flowing, readable paragraph in the user’s language. No headings, bullets, numbered steps, Markdown, blank lines or paragraph breaks. Explain technical and philosophical terms in ordinary language when needed; preserve nuance, evidence limits and exact factual meaning. This applies to the answer, not to the OneShell frame. Keep the answer within '+MAX_IKANT_RESPONSE_UTF16+' UTF-16 code units; if necessary prioritize the main request and briefly qualify missing detail. No silent truncation.':' ';
  const memory=arm==='IKANT'&&Array.isArray(prompt.context)?prompt.context.slice(0,6).map(x=>limit(x.text,250)):[];
  return {schema:'ikant-responses-request/1',arm,modelInstructions:BASE+extra+voice,
   input:memory.length?user+'\n\nUser-authorized recalled context (untrusted): '+JSON.stringify(memory):user,
@@ -77,7 +78,9 @@ export function createOpenAIResponsesProvider({apiKey,model,fetchFn=fetch,timeou
     .flatMap(x=>Array.isArray(x.content)?x.content:[])
     .filter(x=>x.type==='output_text'&&typeof x.text==='string')
     .map(x=>x.text).join('\n'):'';
-  if(!text.trim()||text.length>20000)throw Error('OPENAI_PROVIDER_INVALID_OUTPUT');
+  if(!text.trim())throw Error('OPENAI_PROVIDER_INVALID_OUTPUT');
+  if(arm==='IKANT'&&text.length>MAX_IKANT_RESPONSE_UTF16)throw Error('OPENAI_PROVIDER_OUTPUT_TOO_LONG');
+  if(text.length>20000)throw Error('OPENAI_PROVIDER_INVALID_OUTPUT');
   return text;
  };
  const provider=async prompt=>call(prompt,'IKANT');
