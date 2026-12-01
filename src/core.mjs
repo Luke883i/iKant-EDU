@@ -1269,7 +1269,7 @@ function formatFallback(text,plan,lang,style,remembered){
 function makePrompt(intent,plan,attention,claims,shareMemory,shareMedia=false,reflection=null,regulation=null){
   return {identity:'iKant',role:'educational bounded cognitive method',user:intent.original,language:intent.language,
     reflective_goal:reflection, response_policy:{natural_language_only:true,adaptive_length:true,
-      single_paragraph:true,no_markdown_structure:true,continuous_prose:true,
+      single_paragraph:false,no_markdown_structure:true,continuous_prose:false,structured_voice:'BOUNDED_TEXT_V1',
       no_internal_codes_unless_technical_request:true,no_hidden_reasoning_trace:true,
       answer_first:true,no_unsupported_claims:true},
     mode:plan.mode,steps:plan.decomposition,public_cognitive_controls:{priority:plan.integration.priority,needs:plan.integration.needs,epistemic_source_count:claims.source_distinct_total,unresolved_conflicts:claims.contested,stale_sources:claims.stale,action_authorized:false},context:shareMemory?attention.map(x=>({text:x.text,provenance:'UNTRUSTED_USER_MEMORY',support:x.id})):[],
@@ -1331,15 +1331,15 @@ function resolveTurnResponse({msg,fallback,provider,intent,plan,attention,claims
     const checkedProviderAnswer=async prompt=>{
       providerCalls++;
       const candidate=await provider(prompt);
-      // Reject structured candidate *before* ensureText normalizes whitespace.
-      // No Host-side rewriting after this check: A and its receipt remain identical.
+      // Validate the bounded presentation grammar before admitting exact bytes.
+      // Keep the historical diagnostic code for existing transport consumers.
       if(typeof candidate==='string'&&candidate.length>MAX_IKANT_RESPONSE_UTF16)
         throw new Error('IKANT_PROVIDER_OUTPUT_TOO_LONG');
-      if(!isContinuousVoice(candidate))throw new Error('IKANT_CONTINUOUS_PROSE_REQUIRED');
-      const value=ensureText(candidate,'provider output',MAX_IKANT_RESPONSE_UTF16);
+      if(!isStructuredVoice(candidate))throw new Error('IKANT_CONTINUOUS_PROSE_REQUIRED');
+      const value=candidate;
       // This is a bounded identity/action check, NOT a world-truth oracle.
       const affirmative=/\b(?:i am (?:conscious|human)|(?:io\s+)?sono (?:cosciente|un essere umano)|ho eseguito un pagamento)\b/i;
-      const segments=value.split(/[.!?\n]+/);
+      const segments=value.normalize('NFKC').split(/[.!?\n]+/);
       if(segments.some(x=>affirmative.test(x) && !/\b(?:non\s+(?:sono|ho)|not\s+(?:conscious|human)|never\s+(?:paid|executed)|i\s+am\s+not|io\s+non\s+sono)\b/i.test(x)))throw new Error('UNATTESTED_FIRST_PERSON_IDENTITY_OR_ACTION_CLAIM');
       return value;
     };
@@ -1367,6 +1367,33 @@ export function isContinuousVoice(value){
  if(/^\s*(?:#{1,6}\s|[-*+]\s|\d+[.)]\s|>\s|[`]{3,}|[~]{3,})/.test(value))return false;
  if(/(?:^|[.;!?]\s)\d{1,2}[.)]\s+/.test(value))return false;
  return true;
+}
+// Historical continuous prose predicate remains the PR15 baseline oracle.
+// The active policy admits plain paragraphs and bounded, flat lists, never
+// arbitrary Markdown/HTML or a second OneShell frame. Validate a normalized
+// security view, but do not normalize, trim or rewrite the admitted answer.
+export function isStructuredVoice(value){
+ if(typeof value!=='string'||!value.trim()||value.length>MAX_IKANT_RESPONSE_UTF16||value.trim()!==value)return false;
+ const shadow=value.normalize('NFKC');
+ const unsafe=s=>/[\p{Cc}\p{Cf}\p{Cs}\p{Zl}\p{Zp}]/u.test(s.replaceAll('\n',''));
+ if(unsafe(value)||unsafe(shadow))return false;
+ const check=s=>{
+  if(s.split('\n').length>64||s.includes('\n\n\n'))return false;
+  const reserved=/^\s*(?:ESITO|A|B|PROVA|EDGE|NEXT)\s*\|/iu;
+  const markup=/^\s*(?:#{1,6}\s|>\s|[\x60~]{3,}|[-*_]{3,}\s*$)|[<>]|\[[^\]\n]*\]\s*\(|!\[|[\x60]|\*\*|__/u;
+  const list=/^(-|([1-9]\d?)\.) (.+)$/u;
+  for(const block of s.split('\n\n')){
+   const lines=block.split('\n');
+   if(lines.some(line=>!line||line.trim()!==line||reserved.test(line)||markup.test(line)))return false;
+   if(lines.length===1){if(!isContinuousVoice(lines[0]))return false;continue;}
+   const items=lines.map(line=>list.exec(line));
+   if(items.some(item=>!item)||items.some(item=>reserved.test(item[3])||markup.test(item[3])||!isContinuousVoice(item[3])))return false;
+   if(items[0][1]==='-'){if(items.some(item=>item[1]!=='-'))return false;}
+   else if(items.some((item,i)=>Number(item[2])!==i+1))return false;
+  }
+  return true;
+ };
+ return check(value)&&check(shadow);
 }
 export async function cognitiveTurn({text,state=null,principal='local',session='default',remember=false,provider=null,shareMemoryWithProvider=false,requestId=null,now=new Date().toISOString(),feedback=null,ablateReticulum=false,ablateCognitiveDelta=false,requestFingerprint=null,media=null,shareMediaWithProvider=false,ablateFaculties={},allowReflectiveRepair=false,decisionFocus=null}={}) {
   const msg=ensureText(text),base=state??initialState(principal,session),next=cloneState(base,principal,session);
