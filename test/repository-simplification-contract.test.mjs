@@ -135,7 +135,8 @@ function validate(c){
   ['src/openai-responses.mjs',['7124600263271197d625427a563a492ffde41ec8','8a794e1e14b68125db1de45f4ed149d107d8a321']],
   ['test/oneshell-voice-audience.test.mjs',['139b18049c16dc650d196e502719b50b15cd3e66','89edc3a4a0dcafe21edef44240dd8ddeef0e07b2']],
   ['test/w2-bounded-fallback.test.mjs',['82553fd247c3b97ed1d16ead9d27cd111fd553ec','6c2d21b7b2c338a86725a35d23c07bfe0d00f83b']],
-  ['test/w2-provider-boundary.test.mjs',['a62f323e44d33fcc26d1a83d4b0a6e4d6d5de021','a2a487725203e40f28fa54bd5d320417f04a402b']]
+  ['test/w2-provider-boundary.test.mjs',['a62f323e44d33fcc26d1a83d4b0a6e4d6d5de021','a2a487725203e40f28fa54bd5d320417f04a402b']],
+  ['test/e2e.test.mjs',['5fe13a1baf5b3f4341de0387d3e22fb3b4c2516a','b585e9d7a10e63e43e8e91469d85b3c4cbc8803a']]
  ]);
  if(voice?.schema!=='ikant-structured-voice-source-transitions/1'||
     voice?.status!=='SOURCE_SCOPED_PENDING_FINAL_SHA_NATIVE'||

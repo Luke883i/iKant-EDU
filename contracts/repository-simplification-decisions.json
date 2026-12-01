@@ -2633,6 +2633,13 @@
         "previous_active_blob_sha": "a62f323e44d33fcc26d1a83d4b0a6e4d6d5de021",
         "allowed_blob_sha": "a2a487725203e40f28fa54bd5d320417f04a402b",
         "reason": "Require fresh structured policy in each provider attempt."
+      },
+      {
+        "path": "test/e2e.test.mjs",
+        "baseline_blob_sha": "5fe13a1baf5b3f4341de0387d3e22fb3b4c2516a",
+        "previous_active_blob_sha": "5fe13a1baf5b3f4341de0387d3e22fb3b4c2516a",
+        "allowed_blob_sha": "b585e9d7a10e63e43e8e91469d85b3c4cbc8803a",
+        "reason": "Preserve historical hostile-input oracle and independently exercise server renderer preflight on valid structured voice by isolated renderer fault; distinguish precommit protection from core rejection."
       }
     ]
   }
