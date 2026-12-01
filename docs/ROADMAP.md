@@ -291,3 +291,19 @@ Baseline di confronto: `244dc14f5ea73d1b8d686fa303a5246eb521eb72` (tree `d998b0f
 Responsabilità: Ricevute e provenienza → Identità e fiducia → EDU Project → Render → MCP ChatGPT. EDU Project non dipende tecnicamente da Render. Primo gate globale: `K1.REVIEW`; accettazione esterna `BLOCKED_EXTERNAL`; rilascio `NOT_AUTHORIZED`.
 
 Le verifiche di distribuzione in CI non attestano un download umano, OAuth reale, un deployment o un client ChatGPT nativo. Le baseline e le decisioni storiche restano immutate.
+
+## Convergenza operativa — consegna incrementale
+
+**Baseline:** `b14c1f8ec87eb8ace5af3ff57638dfc881c5d7c7` · PR78 merged. Contratto subordinato: `contracts/functional-access.json`. Stato: `CANDIDATE_PENDING_NATIVE_AND_EXTERNAL`.
+
+| ID | Responsabilità | Uscita necessaria |
+| --- | --- | --- |
+| 4.5.4 | Contratto funzionale comune | Shared authorized capability access; each affected slice ships verified source-bound handoff; explicit unresolved local and external leaves. |
+| 4.6 | Micro-universo cognitivo | Minimal ontology, compositional experiments, held-out domains; integrate only incremental benefit or exclude. |
+| 4.7 | Validazione e contrazione | Independent same-LLM/RAG/memory comparisons, causal attribution, quality/cost/risk and remove needless complexity. |
+| 5 | Accettazione globale | All existing K0-K5 AND leaves independently verified; human release decision. |
+| 6 | Esercizio e manutenzione | Backup, rollback and maintenance after acceptance. |
+
+Handoff: `EACH_AFFECTED_SLICE`. 4.6 study and isolated prototype may precede local completion; production integration needs stable common contract and demonstrated marginal benefit.
+
+Primo gate globale: `K1.REVIEW`; esterno `BLOCKED_EXTERNAL`; rilascio `NOT_AUTHORIZED`. Le soglie e foglie canoniche storiche restano vincolanti; nessun numero fisso di PR.

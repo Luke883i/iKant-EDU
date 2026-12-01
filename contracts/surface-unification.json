@@ -3,7 +3,7 @@
   "authority": "SUBORDINATE_TO_CANONICAL_K0_K5",
   "base": "7adc3dc26f9fd9ac5a4df334593e78dbb7f83bea",
   "base_tree": "cad2409d04ae6c39abd64c1699bc57de54337b96",
-  "oracle_blob": "a7336de0f3b20919a0c184d53eb3f625146e223b",
+  "oracle_blob": "62665daf20eca17e2148b1e9fd352645e3d12744",
   "unchanged_blobs": {
     "src/core.mjs": "04d1fff12be80eee85cc309a26a3c37bc77fbf58",
     "src/faculties.mjs": "bec837f37a702cab9d3764337defbc48fdd5776c",
@@ -72,5 +72,13 @@
     "Public capability policy review",
     "Real ChatGPT host onboarding and UI witness"
   ],
-  "rollback": "Revert local adapter, prompt and exact provenance; no state migration."
+  "rollback": "Revert local adapter, prompt and exact provenance; no state migration.",
+  "historical_oracle_blob": "a7336de0f3b20919a0c184d53eb3f625146e223b",
+  "authorized_successor": {
+    "src/session-chat.mjs": "49f06f0abc80790ff51015f10dc6be5cead2ff82"
+  },
+  "oracle_transition": {
+    "base": "b14c1f8ec87eb8ace5af3ff57638dfc881c5d7c7",
+    "reason": "Preserve all original K2 behavior, verify frozen predecessor from Git and exact successor for functional access; no behavioral oracle changed."
+  }
 }
