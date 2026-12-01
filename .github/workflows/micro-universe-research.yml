@@ -81,6 +81,97 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - run: echo 'Development typed projection only; not confirmatory or production promotion.'
+  epistemic:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      summary: ${{ steps.run.outputs.summary }}
+      lesions: ${{ steps.lesions.outputs.summary }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Exhaustive epistemic comparison
+        id: run
+        shell: bash
+        run: |
+          set -o pipefail
+          node --test test/epistemic-composition.test.mjs | tee "$RUNNER_TEMP/epistemic.log"
+          node --input-type=commonjs -e 'const s=require("fs").readFileSync(process.argv[1],"utf8").match(/EPISTEMIC_WITNESS (\{[^\n]+\})/);const j=JSON.parse(s[1]);console.log("summary="+[j.worlds,j.evaluations,j.A,j.B,j.C,j.D,j.wins,j.losses,j.unknown,j.contested,j.derived].join("/"))' "$RUNNER_TEMP/epistemic.log" >> "$GITHUB_OUTPUT"
+      - name: Physical epistemic lesions
+        id: lesions
+        shell: bash
+        run: |
+          node --input-type=module <<'NODE'
+          import assert from 'node:assert/strict';
+          import {readFileSync,writeFileSync,appendFileSync} from 'node:fs';
+          import {spawnSync} from 'node:child_process';
+          const p='research/micro-universe/epistemic-composition.mjs',s=readFileSync(p,'utf8');
+          const attacks=[
+           ['conflict',"negative.get(key(e.a,e.b))??[]","[]","conflict"],
+           ['conclusion',"negative.get(key(t.a,t.b))??[]","[]","denied_conclusion"],
+           ['alternative',"contested??=out('CONTESTED',proof,opposing);","return out('CONTESTED',proof,opposing);","alternative"],
+           ['revocation',"const live=t.edges.filter(e=>e.world===t.world&&!t.revoked.includes(e.source));","const live=t.edges.filter(e=>e.world===t.world);","revoked_denial"],
+           ['world',"const live=t.edges.filter(e=>e.world===t.world&&!t.revoked.includes(e.source));","const live=t.edges.filter(e=>!t.revoked.includes(e.source));","other_world"],
+           ['proof',"return out('DERIVED',proof);","return out('DERIVED',[]);","revoked_denial"],
+           ['polarity',"const positive=live.filter(e=>e.polarity);","const positive=live;","no_positive"],
+           ['budget',"if(++steps>256)return out('BUDGET_EXCEEDED');","if(++steps>100000)return out('BUDGET_EXCEEDED');","budget and invalid world"]
+          ];
+          const run=k=>spawnSync(process.execPath,['--test','--test-name-pattern=^Epistemic '+k+'    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    outputs:
+      digest: ${{ steps.receipt.outputs.digest }}
+      strategy: ${{ steps.receipt.outputs.strategy }}
+      counts: ${{ steps.receipt.outputs.counts }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Generate actual checkout census
+        id: receipt
+        run: |
+          node scripts/architecture-census.mjs --write
+          node --input-type=commonjs -e 'const r=require("./contracts/architecture-census-receipt.json");console.log("digest="+r.census_sha256+"\nstrategy="+r.strategy_sha256+"\ncounts="+[r.files,r.phase_names,r.edges,r.named_symbols,r.dynamic_unknowns].join("/"))' >> "$GITHUB_OUTPUT"
+  census-witness:
+    needs: census
+    name: "Census ${{ needs.census.outputs.counts }} ${{ needs.census.outputs.digest }} ${{ needs.census.outputs.strategy }}"
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo 'Source receipt, not external approval.'
+  adversarial-witness:
+    needs: native
+    if: always()
+    name: "Diagnostic ${{ needs.native.outputs.adversarial }}"
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo 'Observed diagnostic is not a confirmation test or acceptance.'
+,'test/epistemic-composition.test.mjs'],{encoding:'utf8',timeout:30000,maxBuffer:2**20});
+          const outcomes=[];
+          try{for(const [id,old,next,k] of attacks){
+           const good=run(k);assert.equal(good.status,0,good.stdout+good.stderr);assert.match(good.stdout,/# pass [1-9]/);
+           assert.equal(s.split(old).length-1,['revocation','world'].includes(id)?2:1,id);
+           writeFileSync(p,s.replace(old,next));assert.equal(spawnSync(process.execPath,['--check',p]).status,0);
+           const bad=run(k);const killed=!bad.error&&bad.status!==0&&bad.stdout.includes('not ok')&&bad.stdout.includes('Epistemic '+k)&&/# fail [1-9]/.test(bad.stdout);
+           outcomes.push(id+':'+(killed?'KILLED':'SURVIVED'));writeFileSync(p,s);
+          }}finally{writeFileSync(p,s);}
+          appendFileSync(process.env.GITHUB_OUTPUT,'summary='+outcomes.join(' ')+'\n');
+          console.log(outcomes);assert.ok(outcomes.every(x=>x.endsWith(':KILLED')));
+          NODE
+  epistemic-witness:
+    needs: epistemic
+    if: always()
+    name: "Epistemic ${{ needs.epistemic.outputs.summary }} / ${{ needs.epistemic.outputs.lesions }}"
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo 'Finite typed comparison, no confirmation or promotion.'
   census:
     runs-on: ubuntu-latest
     timeout-minutes: 8
