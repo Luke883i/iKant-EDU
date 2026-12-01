@@ -1,0 +1,48 @@
+name: Diagnose native test regression without weakening oracles
+on:
+  push:
+    branches:
+      - feat/central-self-decision-admission
+permissions:
+  contents: read
+  issues: write
+  pull-requests: write
+jobs:
+  diagnose:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci --ignore-scripts
+      - name: Reproduce native tests against original final tree
+        id: diagnose
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -uo pipefail
+          # Exclude this disposable workflow from the target source inventory.
+          git rm .github/workflows/pr65-native-diagnostic.yml
+          node scripts/architecture-census.mjs --write >/dev/null
+          status=0
+          npm test > "$RUNNER_TEMP/pr65-native.log" 2>&1 || status=$?
+          {
+            echo 'PR65 native suite failure readback from exact candidate source (temporary workflow removed from index).'
+            echo
+            echo "Target tree parent: $(git rev-parse HEAD^)"
+            echo "Exit: $status"
+            echo
+            echo 'Failures and bounded TAP contexts:'
+            echo '```text'
+            awk '/^not ok /{show=1;seen=0} show && seen++<30{print} show && /^  \.\.\./{show=0}' "$RUNNER_TEMP/pr65-native.log" | head -150
+            grep -E '^# (tests|pass|fail|duration_ms)' "$RUNNER_TEMP/pr65-native.log" | tail -5
+            echo '```'
+          } > "$RUNNER_TEMP/pr65-native-report.md"
+          cat "$RUNNER_TEMP/pr65-native-report.md" >> "$GITHUB_STEP_SUMMARY"
+          gh issue comment 65 --repo "$GITHUB_REPOSITORY" --body-file "$RUNNER_TEMP/pr65-native-report.md"
+          exit "$status"
