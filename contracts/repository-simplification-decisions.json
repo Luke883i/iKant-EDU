@@ -2697,6 +2697,13 @@
         "previous_active_blob_sha": "7e6ecf7e897cdf07485a7d6ff79e1538bc5eb867",
         "allowed_blob_sha": "429405a8feb3c5dfa02898e74b2b6f72e817a95a",
         "reason": "Restore and verify both pinned historical cognitive sources for VSC30 replay and physical falsification; do not repin reviewed evidence to current faculties."
+      },
+      {
+        "path": "scripts/k2-cognitive-consumer-mutants.mjs",
+        "baseline_blob_sha": "70df2e10fa94e2a6b538a38023a9b33c72ef9b33",
+        "previous_active_blob_sha": "ce382430b845ae9b65fce20b5d39e7db0b8fcad3",
+        "allowed_blob_sha": "2faef2c9507c4a89e68ba13f99b2a100aeed15f6",
+        "reason": "Retarget K24 06 unrelated claim contamination lesion to the unique semantic relevance and claim-identity guard. Preserve the same native negative oracle and all 15 historical lesions."
       }
     ]
   }

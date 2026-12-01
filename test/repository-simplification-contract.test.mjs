@@ -133,7 +133,8 @@ function validate(c){
   ['scripts/v5-review-30-historical.mjs',['bb35dde3e9db7ddbd816425320ffc3e9d8c74748','64578a6679d9ffe03998db2e6a364c79103d32e7']],
   ['test/v5-review-30.test.mjs',['44d2c9a73c65b3ed7151e296f4cb0708c7382aaf','7ce1939419f91eea483d41f919eb6f6e84f854be']],
   ['test/falsify.mjs',['6f8c045a419e2e08626cb6eb0b1a26236b88d143','cd92a07e910d1bcb71dfbbbd5491d6c1d964baeb']],
-  ['test/v5-prompt-mutant-sensitivity.test.mjs',['7e6ecf7e897cdf07485a7d6ff79e1538bc5eb867','429405a8feb3c5dfa02898e74b2b6f72e817a95a']]
+  ['test/v5-prompt-mutant-sensitivity.test.mjs',['7e6ecf7e897cdf07485a7d6ff79e1538bc5eb867','429405a8feb3c5dfa02898e74b2b6f72e817a95a']],
+  ['scripts/k2-cognitive-consumer-mutants.mjs',['ce382430b845ae9b65fce20b5d39e7db0b8fcad3','2faef2c9507c4a89e68ba13f99b2a100aeed15f6']]
  ]);
  if(semantic?.schema!=='ikant-semantic-generalization-source-transitions/1'||semantic?.status!=='SOURCE_SCOPED_PENDING_FINAL_SHA_NATIVE'||
     semantic?.source_base_sha!=='4c0ff5061da2d734be3dde8fde38f24a9defb218'||semantic?.external_release!=='BLOCKED_EXTERNAL'||!Array.isArray(semantic?.files)||semantic.files.length!==expectedSemantic.size)
