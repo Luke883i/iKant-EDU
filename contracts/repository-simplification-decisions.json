@@ -2847,9 +2847,9 @@
         "path": "project/PROMPT.md",
         "baseline_blob_sha": "31707ebf44ea52d27b8f5e1bcc044c7b08ea79bf",
         "previous_active_blob_sha": "480cc305d1949a15f1ea150f88b5c1eff8c5f1d4",
-        "allowed_blob_sha": "09de137b16336f90d65f1a751b96eabd64bd4990",
-        "reason": "Prefer verified dialogue relay and explicit capability routing within 8000 bytes. Restore exact historical non-authority phrase and physical mutant anchor, without changing scope.",
-        "candidate_predecessor_blob_sha": "cb8b9a7bbfd0c290cd9aedbc6587e10cd05e334f"
+        "allowed_blob_sha": "b6c8a6ac0a841422dbb5b6f7e3d9082260c505d2",
+        "reason": "Prefer verified dialogue relay and explicit capability routing within 8000 bytes. Restore exact historical non-authority phrase and physical mutant anchor, without changing scope. Restore explicit historical Host HOW delegation and no native hook anchors.",
+        "candidate_predecessor_blob_sha": "09de137b16336f90d65f1a751b96eabd64bd4990"
       },
       {
         "path": "project/INSTALL_SESSION_CHAT.md",

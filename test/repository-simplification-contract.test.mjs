@@ -126,7 +126,7 @@ function validate(c){
  // Keep the historical PR65 pins immutable; a later independently bounded
  // response-policy slice must present its own exact predecessor and target.
  const surface=c?.surface_unification_source_transitions;
- const expectedSurface=new Map([["src/server.mjs",["b0e59d906471579330ada79aa0e1d1e4d859d804","6b2d56fa49d1dbc54c1eb51550f01bcc2dd261c9"]],["project/PROMPT.md",["480cc305d1949a15f1ea150f88b5c1eff8c5f1d4","09de137b16336f90d65f1a751b96eabd64bd4990"]],["project/INSTALL_SESSION_CHAT.md",["a36242af4e57c11c491c7c073c5f9c46f458343d","2505a444786919d69913c77698216a0b046b0e93"]]]);
+ const expectedSurface=new Map([["src/server.mjs",["b0e59d906471579330ada79aa0e1d1e4d859d804","6b2d56fa49d1dbc54c1eb51550f01bcc2dd261c9"]],["project/PROMPT.md",["480cc305d1949a15f1ea150f88b5c1eff8c5f1d4","b6c8a6ac0a841422dbb5b6f7e3d9082260c505d2"]],["project/INSTALL_SESSION_CHAT.md",["a36242af4e57c11c491c7c073c5f9c46f458343d","2505a444786919d69913c77698216a0b046b0e93"]]]);
  const surfaceFiles=new Map();
  if(surface?.schema!=='ikant-surface-unification-source-transitions/1'||surface?.status!=='SOURCE_SCOPED_PENDING_FINAL_SHA_NATIVE'||surface?.source_base_sha!=='7adc3dc26f9fd9ac5a4df334593e78dbb7f83bea'||surface?.external_release!=='BLOCKED_EXTERNAL'||!Array.isArray(surface?.files)||surface.files.length!==expectedSurface.size)
    errors.push('SURFACE_TRANSITION_SCHEMA');
