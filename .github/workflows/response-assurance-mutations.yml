@@ -27,3 +27,39 @@ jobs:
         env:
           IKANT_ISOLATED_MUTATION_RUNNER: '1'
         run: node scripts/falsify-session-response-boundaries.mjs
+
+  source-census-diagnostic:
+    name: Compute exact source census receipt
+    runs-on: ubuntu-latest
+    outputs:
+      census: ${{ steps.receipt.outputs.census }}
+      strategy: ${{ steps.receipt.outputs.strategy }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Compute expected receipt without modifying tracked files
+        id: receipt
+        shell: bash
+        run: |
+          node --input-type=module <<'NODE' >> "$GITHUB_OUTPUT"
+          import {snapshot,receipt} from './scripts/architecture-census.mjs';
+          const {census,strategy}=snapshot();
+          const r=receipt(census,strategy);
+          console.log('census='+[r.files,r.phase_names,r.edges,r.named_symbols,r.dynamic_unknowns,r.census_sha256].join('/'));
+          console.log('strategy='+r.strategy_sha256);
+          NODE
+      - run: git diff --exit-code
+  source-census-digest:
+    needs: source-census-diagnostic
+    name: "Census ${{ needs.source-census-diagnostic.outputs.census }}"
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "Read-only diagnostic; the committed census must still pass the product integrity gate."
+  source-strategy-digest:
+    needs: source-census-diagnostic
+    name: "Strategy ${{ needs.source-census-diagnostic.outputs.strategy }}"
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "Read-only diagnostic; not an external attestation."
