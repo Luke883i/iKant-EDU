@@ -3,6 +3,9 @@ on:
   pull_request:
     paths:
       - 'src/core.mjs'
+      - 'test/cognitive-coordination.test.mjs'
+      - 'contracts/cognitive-coordination.json'
+      - 'scripts/falsify-cognitive-coordination.mjs'
       - 'src/faculties.mjs'
       - 'test/semantic-generalization.test.mjs'
       - 'contracts/semantic-generalization.json'
@@ -98,6 +101,41 @@ jobs:
     steps:
       - run: echo "Read-only summary; not an external attestation."
 
+  coordination-oracles:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    outputs:
+      issue: ${{ steps.native.outputs.issue }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci --ignore-scripts
+      - name: Cognitive coordination native oracles
+        id: native
+        shell: bash
+        run: |
+          set +e
+          node --test test/cognitive-coordination.test.mjs > "$RUNNER_TEMP/coordination.log" 2>&1
+          rc=$?
+          cat "$RUNNER_TEMP/coordination.log"
+          issue="$(grep '^not ok ' "$RUNNER_TEMP/coordination.log" | head -n 1 | tr -cd '[:print:]' | cut -c 1-140)"
+          printf 'issue=%s\n' "${issue:-NONE}" >> "$GITHUB_OUTPUT"
+          exit "$rc"
+      - name: Cognitive coordination physical source falsification
+        env:
+          IKANT_ISOLATED_MUTATION_RUNNER: '1'
+        run: node scripts/falsify-cognitive-coordination.mjs
+  coordination-oracle-diagnostic:
+    needs: coordination-oracles
+    if: always()
+    name: "Coordination oracle ${{ needs.coordination-oracles.outputs.issue }}"
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "Read-only summary; no independent scientific attestation."
   source-census-diagnostic:
     name: Compute exact source census receipt
     runs-on: ubuntu-latest
