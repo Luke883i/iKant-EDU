@@ -32,9 +32,27 @@ jobs:
           node --check src/focus-trust-policy.mjs
       - name: Test real always-observing core, trust, baseline rollback and consumer pins
         shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
-          set -euo pipefail
-          node --test test/central-self-active-default.test.mjs test/central-focus-runtime.test.mjs test/decision-focus.test.mjs test/central-self-handoff-coherence.test.mjs test/repository-simplification-contract.test.mjs
+          set -uo pipefail
+          rc=0
+          node --test test/central-self-active-default.test.mjs test/central-focus-runtime.test.mjs test/decision-focus.test.mjs test/central-self-handoff-coherence.test.mjs test/repository-simplification-contract.test.mjs > "$RUNNER_TEMP/targeted-active.log" 2>&1 || rc=$?
+          if test "$rc" -ne 0; then
+            {
+              echo 'Central SelfLens ON targeted native failures on exact original candidate:'
+              echo "Git candidate: $(git rev-parse HEAD)"
+              echo "Exit: $rc"
+              echo '```text'
+              awk '/^not ok /{show=1;seen=0} show && seen++<45{print} show && /^  \.\.\./{show=0}' "$RUNNER_TEMP/targeted-active.log" | head -240
+              grep -E '^# (tests|pass|fail)' "$RUNNER_TEMP/targeted-active.log" | tail -5
+              echo '```'
+            } > "$RUNNER_TEMP/targeted-failure.md"
+            cat "$RUNNER_TEMP/targeted-failure.md" >> "$GITHUB_STEP_SUMMARY"
+            gh issue comment 65 --repo "$GITHUB_REPOSITORY" --body-file "$RUNNER_TEMP/targeted-failure.md"
+            exit "$rc"
+          fi
+          grep -E '^# (tests|pass|fail)' "$RUNNER_TEMP/targeted-active.log" | tail -3
       - name: Full target-owned native suite and K2.4 physical source mutation
         shell: bash
         env:
