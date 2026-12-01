@@ -3034,5 +3034,48 @@
         "reason": "Preserve historical source witness and update exact current successor or historical epoch; no behavioral oracle removed."
       }
     ]
+  },
+  "roadmap_alignment_source_transitions": {
+    "schema": "ikant-roadmap-alignment-source-transitions/1",
+    "status": "SOURCE_SCOPED_PENDING_FINAL_SHA_NATIVE",
+    "source_base_sha": "19a2247f5cc8094068661d17484806c7e415b6fb",
+    "external_release": "BLOCKED_EXTERNAL",
+    "files": [
+      {
+        "path": "contracts/canonical-roadmap.json",
+        "baseline_blob_sha": "5b8709bddd113421674c6600afc518d12249f963",
+        "previous_active_blob_sha": "bbce50909ed953fc418805b1d55dcf310f793239",
+        "allowed_blob_sha": "4a8f5eaadbd49f91d8dd05fd2c691b5f6b9f9416",
+        "reason": "Exact source successor for contestable canonical roadmap, bidirectional governance, live local priority or session host instruction; historical AND and source pins retained."
+      },
+      {
+        "path": "scripts/canonical-roadmap-check.mjs",
+        "baseline_blob_sha": "72e4483a04665cbbad267f7999a8a9ee272c65d1",
+        "previous_active_blob_sha": "8ec0d68b457b98d3ea038cf2e2374cc16cc0bc69",
+        "allowed_blob_sha": "10d288131bd24ffb2ac2ecb91a331bc4a9b40eac",
+        "reason": "Exact source successor for contestable canonical roadmap, bidirectional governance, live local priority or session host instruction; historical AND and source pins retained."
+      },
+      {
+        "path": "docs/ROADMAP.md",
+        "baseline_blob_sha": "9a456b577a442d2d8b3952cc2c345dc790c0ea27",
+        "previous_active_blob_sha": "8f17f3af56f8f35b71b710d8d23eb7c6f4cd8ecc",
+        "allowed_blob_sha": "866d1006fb32132371f3ffdcb68f47e6f3c0a8ca",
+        "reason": "Exact source successor for contestable canonical roadmap, bidirectional governance, live local priority or session host instruction; historical AND and source pins retained."
+      },
+      {
+        "path": "scripts/roadmap-continuation.mjs",
+        "baseline_blob_sha": "18129e4c316a897ae6d4e52dc123f1b88401e554",
+        "previous_active_blob_sha": "18129e4c316a897ae6d4e52dc123f1b88401e554",
+        "allowed_blob_sha": "7df9ef83b58a203d53f0b32dc71fa4f1a979154b",
+        "reason": "Exact source successor for contestable canonical roadmap, bidirectional governance, live local priority or session host instruction; historical AND and source pins retained."
+      },
+      {
+        "path": "project/PROMPT.md",
+        "baseline_blob_sha": "31707ebf44ea52d27b8f5e1bcc044c7b08ea79bf",
+        "previous_active_blob_sha": "a63485ed4032afac26b927ab86b1af94b5e09ef3",
+        "allowed_blob_sha": "8ef8b0e1a5f6d419128cc7581667de9dbe0f855c",
+        "reason": "Exact source successor for contestable canonical roadmap, bidirectional governance, live local priority or session host instruction; historical AND and source pins retained."
+      }
+    ]
   }
 }
