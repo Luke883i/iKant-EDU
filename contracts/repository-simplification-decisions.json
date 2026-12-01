@@ -2964,7 +2964,7 @@
         "path": "src/session-chat.mjs",
         "baseline_blob_sha": "12f239be120081d45cd9b2a20b583538c1473b88",
         "previous_active_blob_sha": "7b15817ce1a43bb93a6e7d5a2ad1b97d782ffdf9",
-        "allowed_blob_sha": "24b6b7dd2f864ea29d26cf39b394169bb96dfd80",
+        "allowed_blob_sha": "ba3167cc5d8d72c05d99104c698c647bfaa245f7",
         "reason": "Exact reversible bounded dialogue adoption successor; existing behavior and source genealogy retained."
       },
       {
@@ -2978,7 +2978,7 @@
         "path": "project/INSTALL_SESSION_CHAT.md",
         "baseline_blob_sha": "f669f490c692591fb4af97da50513a2ba5af8cd3",
         "previous_active_blob_sha": "0f87d28e0ce78a02a2e1d26d4f28c630c0b2662f",
-        "allowed_blob_sha": "b53942967926ae60a0133f63f8a3182eaf729951",
+        "allowed_blob_sha": "e1bb9e42455bb02d6973d1e3f0684ce5e0067ec2",
         "reason": "Exact reversible bounded dialogue adoption successor; existing behavior and source genealogy retained."
       },
       {
@@ -2987,6 +2987,13 @@
         "previous_active_blob_sha": "5363a55928a0d58b9f12531c81c582300fd9aa6c",
         "allowed_blob_sha": "1f128cefb5c5f5d6f686622809d3764e3fe16ed9",
         "reason": "Exact reversible bounded dialogue adoption successor; existing behavior and source genealogy retained."
+      },
+      {
+        "path": "src/server.mjs",
+        "baseline_blob_sha": "b0e59d906471579330ada79aa0e1d1e4d859d804",
+        "previous_active_blob_sha": "8380f71f4c4fe6adcd43680d5ec564b333d274f6",
+        "allowed_blob_sha": "b67952c8187915b9ca746ac566cd14f25273b4dc",
+        "reason": "Common authorized status/export/fingerprint and opt-in reconciliation; historical and default public surface retained."
       }
     ],
     "historical_oracles": [
@@ -2999,13 +3006,13 @@
       {
         "path": "contracts/surface-unification.json",
         "previous_active_blob_sha": "313c6806c2cc310067a8e0cf33aae2b8437b776b",
-        "allowed_blob_sha": "613b2ceb901b4bd792453c12f902ec1ae0e8cdac",
+        "allowed_blob_sha": "90bb9d2b188ba3a64bb3cb1ca9c2fa2001f72c6f",
         "reason": "Preserve historical source witness and update exact current successor or historical epoch; no behavioral oracle removed."
       },
       {
         "path": "test/central-self-handoff-coherence.test.mjs",
         "previous_active_blob_sha": "82b6a9b82bb205b5b1bd5169e21fdd1d3e2c2bf2",
-        "allowed_blob_sha": "158cee558147c72cf313462f83241ac482e1de21",
+        "allowed_blob_sha": "4655aa497d28bd1368fcb1a8a23bc1a90670c88a",
         "reason": "Preserve historical source witness and update exact current successor or historical epoch; no behavioral oracle removed."
       },
       {
