@@ -3077,6 +3077,13 @@
         "reason": "Scope V5H Git-history oracle and physical negative to each owning CI job; preserve original historical VSC30 pin, existing negative cases and neutral restoration."
       },
       {
+        "path": "scripts/readme-reticular-mutants.py",
+        "baseline_blob_sha": "e2161fcf5c7cb0330e4e36978dd5fa34816610b5",
+        "previous_active_blob_sha": "e2161fcf5c7cb0330e4e36978dd5fa34816610b5",
+        "allowed_blob_sha": "40126d9b1228c339e733bdb3436bed179d1fcf09",
+        "reason": "Include the new linked root AGENTS.md in isolated README/Atlas fixtures and add its physical deletion negative; preserve every historical mutant and fail-closed green preimage."
+      },
+      {
         "path": "project/PROMPT.md",
         "baseline_blob_sha": "31707ebf44ea52d27b8f5e1bcc044c7b08ea79bf",
         "previous_active_blob_sha": "a63485ed4032afac26b927ab86b1af94b5e09ef3",
