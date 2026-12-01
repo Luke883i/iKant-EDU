@@ -1062,5 +1062,168 @@
     "release": "NOT_AUTHORIZED",
     "global_first_open": "K1.REVIEW",
     "fixed_pr_count": false
+  },
+  "roadmap_alignment": {
+    "schema": "ikant-roadmap-alignment/1",
+    "authority": "CANONICAL_BENCHMARK_NOT_INFALLIBLE",
+    "anchor": {
+      "main_head": "19a2247f5cc8094068661d17484806c7e415b6fb",
+      "main_tree": "c934f95dde86a1a87dec66ab5d7b7f6c9b364aa5",
+      "merge_pr": 82,
+      "native_candidate": "0adc9c5054a6785b0916421cae876d9a03c1b98d",
+      "native_run": 46768102557,
+      "scope": "MERGED_SOURCE_AND_PRIOR_CANDIDATE_EVIDENCE_NOT_FINAL_EXTERNAL_ACCEPTANCE"
+    },
+    "goal": "Acquire, compose, reuse and revise attributable knowledge from natural dialogue; demonstrate actual answer utility, safety and operational continuity without new authority or unjustified complexity.",
+    "global_first_open": "K1.REVIEW",
+    "legacy_local_orders": "HISTORICAL_ORACLES_NOT_LIVE_NEXT",
+    "policy": {
+      "directions": [
+        "REPOSITORY_TO_SESSION",
+        "SESSION_TO_REPOSITORY"
+      ],
+      "triggers": [
+        "BEFORE_ROADMAP_DECLARATION",
+        "BEFORE_SLICE",
+        "AFTER_SLICE",
+        "HEAD_OR_BASE_CHANGE",
+        "BEFORE_PR"
+      ],
+      "gap_policy": "EXACT_STRUCTURED_DIFF_AND_EXPLICIT_DISPOSITIONS",
+      "canonical": "CONTESTABLE_BY_EVIDENCE_AND_AUTHORIZED_PR",
+      "no_fixed_pr_count": true,
+      "independent_external_and": true,
+      "external_acceptance": "BLOCKED_EXTERNAL",
+      "release": "NOT_AUTHORIZED",
+      "no_implicit_chat_sync": true,
+      "scope": "DEVELOPMENT_GOVERNANCE_ONLY"
+    },
+    "local_order": [
+      {
+        "id": "DIALOGUE_ABSTRACTION",
+        "title": "Astrazione semantica dal dialogo naturale",
+        "needs": [],
+        "owner": "Existing core and K2 evidence owners",
+        "positive": "Extract attributed candidate entities and relations from heterogeneous utterances; test held-out paraphrases and actual final answers against PR82 and a simple extractor.",
+        "negative": "Reject quoted, hypothetical, contradictory, ambiguous and out-of-scope assertions; no implicit persistence or truth.",
+        "rollback": "Disable extraction; preserve the controlled PR82 path.",
+        "covers": [
+          "4.5.4",
+          "4.6",
+          "K2",
+          "K5"
+        ],
+        "scope": "SOURCE + TARGET_RUNTIME",
+        "status": "PROPOSED"
+      },
+      {
+        "id": "COGNITIVE_CONTINUITY",
+        "title": "Continuità cognitiva e composizione delle conoscenze",
+        "needs": [
+          "DIALOGUE_ABSTRACTION"
+        ],
+        "owner": "Existing core and StateVault owners",
+        "positive": "Reuse authorized attributed knowledge across turns; compare actual answers against equal-information retrieval and simple memory.",
+        "negative": "Reject cross-context mixing, spurious transfer, missing provenance and unauthorized persistence.",
+        "rollback": "Disable incremental consumer, retain prior state.",
+        "covers": [
+          "4.6",
+          "K2",
+          "K5"
+        ],
+        "scope": "SOURCE + TARGET_RUNTIME",
+        "status": "PROPOSED"
+      },
+      {
+        "id": "EPISTEMIC_REVISION",
+        "title": "Revisione epistemica ricorrente",
+        "needs": [
+          "COGNITIVE_CONTINUITY"
+        ],
+        "owner": "Existing revision, SelfLens and decision owners",
+        "positive": "New support, revocation or contradiction selectively changes subsequent inferences and answers; measure unsupported acceptance and false refusal.",
+        "negative": "Reject circular confirmation, excessive forgetting, unsupported revisions and forged feedback.",
+        "rollback": "Disable recurrent integration; retain existing revision.",
+        "covers": [
+          "4.6",
+          "K2",
+          "K5"
+        ],
+        "scope": "SOURCE + TARGET_RUNTIME",
+        "status": "PROPOSED"
+      },
+      {
+        "id": "COGNITIVE_UTILITY",
+        "title": "Qualificazione dell'utilità cognitiva",
+        "needs": [
+          "EPISTEMIC_REVISION"
+        ],
+        "owner": "Local research owner and independent evaluators",
+        "positive": "Preregister held-out tasks and margins; compare actual answers against same LLM, memory/RAG, deterministic and post-PR82 baselines; preserve W4/W5 six-arm gates and costs.",
+        "negative": "Synthetic fixtures, self-scoring or label parity cannot establish independent noninferiority or superiority.",
+        "rollback": "Withdraw unsupported claims; retain bounded experiments.",
+        "covers": [
+          "4.7",
+          "K5"
+        ],
+        "scope": "SOURCE + TARGET_RUNTIME",
+        "status": "PROPOSED"
+      },
+      {
+        "id": "ADAPTIVE_ADMISSION",
+        "title": "Ammissione cognitiva adattiva",
+        "needs": [
+          "COGNITIVE_UTILITY"
+        ],
+        "owner": "Existing decision-control and focus-trust owners",
+        "positive": "Compare selective admission with deterministic policy; enable only in qualified scope with explicit operator grant, rollback, safety and measured utility.",
+        "negative": "Reject unauthorized default-on, unsupported benefit, excessive cost and false refusal.",
+        "rollback": "Restore OFF or prior explicitly approved mode.",
+        "covers": [
+          "4.6",
+          "4.7",
+          "K2",
+          "K5"
+        ],
+        "scope": "SOURCE + TARGET_RUNTIME",
+        "status": "PROPOSED"
+      },
+      {
+        "id": "ARCHITECTURAL_CONTRACTION",
+        "title": "Convergenza architetturale e contrazione",
+        "needs": [],
+        "owner": "Architecture census, contract and consumer owners",
+        "positive": "Continuously reduce proven redundancy; final census, dependencies, behavior and consumer tests show no loss of capability or history.",
+        "negative": "Static non-use alone does not justify deletion; dynamic and external consumers remain explicit.",
+        "rollback": "Revert individual refactors and regenerate census/handoff.",
+        "covers": [
+          "4.7",
+          "K0",
+          "K5"
+        ],
+        "scope": "SOURCE + TARGET_RUNTIME",
+        "status": "PROPOSED"
+      },
+      {
+        "id": "OPERATIONAL_DELIVERY",
+        "title": "Qualificazione operativa end-to-end",
+        "needs": [],
+        "owner": "Independent EDU, MCP, security, release and operations owners",
+        "positive": "Separate real EDU and MCP acceptance; official handoff, identity, authorization, deployment, backup, rollback and maintenance preserve K0-K5 AND.",
+        "negative": "Local parity or passing CI does not prove real host, independent research, reviewer consent, release or production.",
+        "rollback": "Separate revocation, disconnect and rollback; human release only.",
+        "covers": [
+          "5",
+          "6",
+          "K1",
+          "K2",
+          "K3",
+          "K4",
+          "K5"
+        ],
+        "scope": "EXTERNAL + TARGET_RUNTIME",
+        "status": "BLOCKED_EXTERNAL"
+      }
+    ]
   }
 }
