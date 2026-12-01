@@ -1,0 +1,88 @@
+name: Reconcile language response assurance and native evidence
+on:
+  push:
+    branches:
+      - fix/session-response-validation-and-diagnostics
+permissions:
+  contents: write
+  issues: write
+  pull-requests: write
+jobs:
+  reconcile:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci --ignore-scripts
+      - name: Exclude this transient workflow from the exact source inventory
+        shell: bash
+        run: |
+          set -euo pipefail
+          git rm .github/workflows/response-assurance-reconcile.yml
+          node scripts/architecture-census.mjs --write
+          node scripts/architecture-census.mjs --check
+          node --check src/core.mjs
+          node --check src/session-chat.mjs
+          node --check src/openai-responses.mjs
+      - name: Run exact target-native response boundary, provenance and Host protocol oracles
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -uo pipefail
+          rc=0
+          node --test test/session-response-assurance-contract.test.mjs test/session-answer-boundary.test.mjs test/repository-simplification-contract.test.mjs test/decision-control-contract.test.mjs test/session-host-language.test.mjs test/session-handoff.test.mjs > "$RUNNER_TEMP/assurance-targeted.log" 2>&1 || rc=$?
+          if test "$rc" -ne 0; then
+            {
+              echo 'Target native candidate failure on original source with transient workflow removed:'
+              echo "Git candidate: $(git rev-parse HEAD)"
+              echo "Exit: $rc"
+              echo '```text'
+              awk '/^not ok /{show=1;seen=0} show && seen++<35{print} show && /^  \.\.\./{show=0}' "$RUNNER_TEMP/assurance-targeted.log" | head -230
+              grep -E '^# (tests|pass|fail)' "$RUNNER_TEMP/assurance-targeted.log" | tail -6
+              echo '```'
+            } > "$RUNNER_TEMP/assurance-fail.md"
+            cat "$RUNNER_TEMP/assurance-fail.md" >> "$GITHUB_STEP_SUMMARY"
+            gh issue comment 66 --repo "$GITHUB_REPOSITORY" --body-file "$RUNNER_TEMP/assurance-fail.md"
+            exit "$rc"
+          fi
+          grep -E '^# (tests|pass|fail)' "$RUNNER_TEMP/assurance-targeted.log" | tail -5
+      - name: Run complete target-owned Node test suite
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -uo pipefail
+          rc=0
+          npm test > "$RUNNER_TEMP/assurance-native.log" 2>&1 || rc=$?
+          if test "$rc" -ne 0; then
+            {
+              echo 'Full target-native suite regression:'
+              echo "Exit: $rc"
+              echo '```text'
+              awk '/^not ok /{show=1;seen=0} show && seen++<35{print} show && /^  \.\.\./{show=0}' "$RUNNER_TEMP/assurance-native.log" | head -240
+              grep -E '^# (tests|pass|fail)' "$RUNNER_TEMP/assurance-native.log" | tail -6
+              echo '```'
+            } > "$RUNNER_TEMP/native-failure.md"
+            cat "$RUNNER_TEMP/native-failure.md" >> "$GITHUB_STEP_SUMMARY"
+            gh issue comment 66 --repo "$GITHUB_REPOSITORY" --body-file "$RUNNER_TEMP/native-failure.md"
+            exit "$rc"
+          fi
+          grep -E '^# (tests|pass|fail)' "$RUNNER_TEMP/assurance-native.log" | tail -5
+      - name: Materialize final exact-tree census and remove the temporary workflow
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add contracts/architecture-census-receipt.json
+          git commit -m "chore: bind language-response assurance to exact native source census"
+          test -z "$(git status --porcelain)"
+          git push origin HEAD:refs/heads/fix/session-response-validation-and-diagnostics
+          git log -5 --format='%H %s'
