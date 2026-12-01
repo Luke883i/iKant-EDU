@@ -1,0 +1,96 @@
+{
+  "schema": "ikant-semantic-generalization/1",
+  "title": "Generalizzazione semantica",
+  "macro_goal": "Qualificazione cognitiva",
+  "slice": "2.2",
+  "base": "4c0ff5061da2d734be3dde8fde38f24a9defb218",
+  "base_tree": "0aa5dbe6e593402ea7fc9d1c37761e4c4081b2e4",
+  "logic": "SOURCE AND TARGET_RUNTIME AND EXTERNAL",
+  "abstract_dod": "Recognize bounded paraphrase relevance without transferring evidence, truth or permission; demonstrate actual consumers and explicit scope.",
+  "grammar": "Three closed bilingual predicate families with exact typed entity identifiers, explicit polarity and full-clause syntax. Unknown syntax abstains in the new grammar; unrecognized historical statements retain legacy matching.",
+  "open_generalization": "NOT_ATTESTED",
+  "new_writers": 0,
+  "external": "BLOCKED_EXTERNAL",
+  "semantic_focus": "OBSERVATION_ONLY_NO_LOCAL_BINDING",
+  "revision": "Existing cautious delta consumer; no promotion to ANSWER or new evidence",
+  "memory": "Typed negative discrimination and relevance only, not corroboration; legacy unparsed retrieval unchanged",
+  "metrics": {
+    "critical_wrong_entity_transfer": 0,
+    "critical_wrong_polarity_revision": 0,
+    "semantic_focus_authority": 0,
+    "new_writers": 0,
+    "selected_mutant_survivors": 0,
+    "native_regressions": 0,
+    "independent_semantic_precision": "PENDING_PREREGISTRATION",
+    "independent_semantic_recall": "PENDING_PREREGISTRATION",
+    "false_refusals": "NOT_MEASURED",
+    "unsupported_admissions": "NOT_MEASURED"
+  },
+  "checklist": [
+    {
+      "id": "representation",
+      "oracle": "typed bounded clause matrix",
+      "falsifier": "remove entity comparison",
+      "status": "PENDING_FINAL_SHA"
+    },
+    {
+      "id": "generalization",
+      "oracle": "bilingual paraphrase positive",
+      "falsifier": "disable equivalence",
+      "status": "PENDING_FINAL_SHA"
+    },
+    {
+      "id": "discrimination",
+      "oracle": "different entity, polarity, relation, unparsed context",
+      "falsifier": "remove polarity comparison",
+      "status": "PENDING_FINAL_SHA"
+    },
+    {
+      "id": "relevance",
+      "oracle": "full clause, no quoted or temporal suffix",
+      "falsifier": "accept unsupported syntax",
+      "status": "PENDING_FINAL_SHA"
+    },
+    {
+      "id": "memory",
+      "oracle": "actual core attention positive and foreign negative",
+      "falsifier": "remove typed memory filter",
+      "status": "PENDING_FINAL_SHA"
+    },
+    {
+      "id": "SelfLens",
+      "oracle": "candidate with null binding and no mode change",
+      "falsifier": "permit semantic binding",
+      "status": "PENDING_FINAL_SHA"
+    },
+    {
+      "id": "CognitiveDelta",
+      "oracle": "actual applied/reverted delta and ablation",
+      "falsifier": "bypass uniqueness",
+      "status": "PENDING_FINAL_SHA"
+    },
+    {
+      "id": "security",
+      "oracle": "scope and no authorization",
+      "falsifier": "bypass focus binding",
+      "status": "PENDING_FINAL_SHA"
+    },
+    {
+      "id": "continuity",
+      "oracle": "full native regression suite",
+      "falsifier": "legacy assurance suite",
+      "status": "PENDING_FINAL_SHA"
+    },
+    {
+      "id": "falsifiability",
+      "oracle": "physical mutations and baseline comparison",
+      "falsifier": "baseline or named oracle missing",
+      "status": "PENDING_FINAL_SHA"
+    }
+  ],
+  "external_oracles": [
+    "At least 400 independent natural root tasks, frozen families, two independent annotators and adjudication; competent simple filter, actual baseline, same model and ablation; preregister precision, recall, false refusal and unsupported admission budgets before seeing labels.",
+    "No inference of open semantic generalization from a finite vocabulary or assistant-authored tests."
+  ],
+  "rollback": "Revert additive source and assurance changes; no schema migration, no replay, no new authority."
+}
