@@ -2946,5 +2946,86 @@
         "candidate_predecessor_blob_sha": "997cc6e4367149906703584be5b8116cdb69e987"
       }
     ]
+  },
+  "dialogue_composition_source_transitions": {
+    "schema": "ikant-dialogue-composition-source-transitions/1",
+    "status": "SOURCE_SCOPED_PENDING_FINAL_SHA_NATIVE",
+    "source_base_sha": "16cdf7e21b32972fab172f96560a983e16d544b9",
+    "external_release": "BLOCKED_EXTERNAL",
+    "files": [
+      {
+        "path": "src/core.mjs",
+        "baseline_blob_sha": "5d9c39fc64a8e68df87a972f8c1b698bc98043d3",
+        "previous_active_blob_sha": "04d1fff12be80eee85cc309a26a3c37bc77fbf58",
+        "allowed_blob_sha": "1c3608e3a38a64411867b0c1c47c10aad9f0747f",
+        "reason": "Exact reversible bounded dialogue adoption successor; existing behavior and source genealogy retained."
+      },
+      {
+        "path": "src/session-chat.mjs",
+        "baseline_blob_sha": "12f239be120081d45cd9b2a20b583538c1473b88",
+        "previous_active_blob_sha": "7b15817ce1a43bb93a6e7d5a2ad1b97d782ffdf9",
+        "allowed_blob_sha": "914f47c0370d94e97254c2a9388f0241546dc59e",
+        "reason": "Exact reversible bounded dialogue adoption successor; existing behavior and source genealogy retained."
+      },
+      {
+        "path": "project/PROMPT.md",
+        "baseline_blob_sha": "31707ebf44ea52d27b8f5e1bcc044c7b08ea79bf",
+        "previous_active_blob_sha": "114c1e738f737638d579e623c43ae8f8c96085c9",
+        "allowed_blob_sha": "a63485ed4032afac26b927ab86b1af94b5e09ef3",
+        "reason": "Exact reversible bounded dialogue adoption successor; existing behavior and source genealogy retained."
+      },
+      {
+        "path": "project/INSTALL_SESSION_CHAT.md",
+        "baseline_blob_sha": "f669f490c692591fb4af97da50513a2ba5af8cd3",
+        "previous_active_blob_sha": "0f87d28e0ce78a02a2e1d26d4f28c630c0b2662f",
+        "allowed_blob_sha": "b53942967926ae60a0133f63f8a3182eaf729951",
+        "reason": "Exact reversible bounded dialogue adoption successor; existing behavior and source genealogy retained."
+      },
+      {
+        "path": "src/cognitive-backlog.mjs",
+        "baseline_blob_sha": "59f28900a594336979bb104b1faad8d34230c9da",
+        "previous_active_blob_sha": "5363a55928a0d58b9f12531c81c582300fd9aa6c",
+        "allowed_blob_sha": "1f128cefb5c5f5d6f686622809d3764e3fe16ed9",
+        "reason": "Exact reversible bounded dialogue adoption successor; existing behavior and source genealogy retained."
+      }
+    ],
+    "historical_oracles": [
+      {
+        "path": "contracts/functional-access.json",
+        "previous_active_blob_sha": "c4c9f2e763e08186a4d8441f9e3e7b1c247ca8f0",
+        "allowed_blob_sha": "d24cf62c5328eddd6aa64ad04dcee2d5a1ae9bb2",
+        "reason": "Preserve historical source witness and update exact current successor or historical epoch; no behavioral oracle removed."
+      },
+      {
+        "path": "contracts/surface-unification.json",
+        "previous_active_blob_sha": "313c6806c2cc310067a8e0cf33aae2b8437b776b",
+        "allowed_blob_sha": "01695750f8d00668d44070bc1d386db3ac9b8785",
+        "reason": "Preserve historical source witness and update exact current successor or historical epoch; no behavioral oracle removed."
+      },
+      {
+        "path": "test/central-self-handoff-coherence.test.mjs",
+        "previous_active_blob_sha": "82b6a9b82bb205b5b1bd5169e21fdd1d3e2c2bf2",
+        "allowed_blob_sha": "158cee558147c72cf313462f83241ac482e1de21",
+        "reason": "Preserve historical source witness and update exact current successor or historical epoch; no behavioral oracle removed."
+      },
+      {
+        "path": "scripts/decision-control-contract-check.mjs",
+        "previous_active_blob_sha": "7bc8a347a91fd3ae44318e35e91dbdcf5424e2b5",
+        "allowed_blob_sha": "bf57645dade8a4f29d03fc7271d014d9c3275660",
+        "reason": "Preserve historical source witness and update exact current successor or historical epoch; no behavioral oracle removed."
+      },
+      {
+        "path": "contracts/decision-control-admission.json",
+        "previous_active_blob_sha": "f8d697b4b526bdb5e13333240d99e8f4b7d372d9",
+        "allowed_blob_sha": "1910f905e24d7c5a3124a6ae72e524a7ef9ad7af",
+        "reason": "Preserve historical source witness and update exact current successor or historical epoch; no behavioral oracle removed."
+      },
+      {
+        "path": "test/compositional-epistemic.test.mjs",
+        "previous_active_blob_sha": "6b355f420f5023a2834f33094f11cf75178c6df5",
+        "allowed_blob_sha": "ca42f86fac40673b9d1227a2c0cd44d25fad1622",
+        "reason": "Preserve historical source witness and update exact current successor or historical epoch; no behavioral oracle removed."
+      }
+    ]
   }
 }

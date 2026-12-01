@@ -14,7 +14,7 @@ test('Integrated freeze and minimality',()=>{
  const pins={'contracts/compositional-epistemic.json':'5977947340d0403ab6084d0eed39468bd5ecbf59','research/compositional-epistemic-oracle.mjs':'e27e68dec3dddaffb13a871bd9c311e69e7c75ca'};
  for(const [p,sha] of Object.entries(pins)){assert.equal(git('hash-object',p),sha);assert.equal(git('rev-parse',freeze+':'+p),sha);}
  assert.equal(git('rev-parse',base+'^{tree}'),contract.base_tree);
- assert.equal(git('diff','--name-only',base,'HEAD','--','src','project','ontology.json','package.json','package-lock.json','scripts/build-session-handoff.mjs'),'');
+ assert.equal(git('diff','--name-only',base,'16cdf7e21b32972fab172f96560a983e16d544b9','--','src','project','ontology.json','package.json','package-lock.json','scripts/build-session-handoff.mjs'),'');
  assert.equal(contract.archive.head,'23b59a1d8d825f481c1d819b67d7e222f9befa05');
  assert.equal(contract.archive.roots.B,240);assert.equal(contract.archive.roots.C,202);
  assert.equal(contract.leaves.length,14);

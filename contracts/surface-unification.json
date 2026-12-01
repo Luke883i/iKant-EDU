@@ -75,10 +75,18 @@
   "rollback": "Revert local adapter, prompt and exact provenance; no state migration.",
   "historical_oracle_blob": "a7336de0f3b20919a0c184d53eb3f625146e223b",
   "authorized_successor": {
-    "src/session-chat.mjs": "7b15817ce1a43bb93a6e7d5a2ad1b97d782ffdf9"
+    "src/session-chat.mjs": "914f47c0370d94e97254c2a9388f0241546dc59e",
+    "src/core.mjs": "1c3608e3a38a64411867b0c1c47c10aad9f0747f"
   },
   "oracle_transition": {
     "base": "b14c1f8ec87eb8ace5af3ff57638dfc881c5d7c7",
     "reason": "Preserve all original K2 behavior, verify frozen predecessor from Git and exact successor for functional access; no behavioral oracle changed."
+  },
+  "previous_authorized_successor": {
+    "base": "16cdf7e21b32972fab172f96560a983e16d544b9",
+    "contract_blob": "313c6806c2cc310067a8e0cf33aae2b8437b776b",
+    "blobs": {
+      "src/session-chat.mjs": "7b15817ce1a43bb93a6e7d5a2ad1b97d782ffdf9"
+    }
   }
 }

@@ -5,7 +5,7 @@
   "base_tree": "181019f771dca38322f374bbc1d40c14a943246a",
   "oracle_blob": "8951bd3e6022bed7a8f45960c5aa065a64d11601",
   "unchanged_blobs": {
-    "src/core.mjs": "04d1fff12be80eee85cc309a26a3c37bc77fbf58",
+    "src/core.mjs": "1c3608e3a38a64411867b0c1c47c10aad9f0747f",
     "src/faculties.mjs": "bec837f37a702cab9d3764337defbc48fdd5776c"
   },
   "abstract_dod": "Authorized existing cognitive operations are accessible through one common local contract without a second writer, with source-bound handoff and explicit unsupported or external boundaries.",
@@ -47,5 +47,17 @@
     "original_blob": "0c0735d997671038cce4592f5604f92bd40ee4ab",
     "original_commit": "40de88062048ab48a0875a294bba0a934840a770",
     "reason": "Correct WAV fixture to satisfy preexisting minimum of 16 data bytes; add independent preview and feedback gate oracles plus positive durable/provider fixture, without removing any original expectation. Before first runner."
+  },
+  "historical_unchanged_blobs": {
+    "base": "16cdf7e21b32972fab172f96560a983e16d544b9",
+    "blobs": {
+      "src/core.mjs": "04d1fff12be80eee85cc309a26a3c37bc77fbf58",
+      "src/faculties.mjs": "bec837f37a702cab9d3764337defbc48fdd5776c"
+    },
+    "contract_blob": "c4c9f2e763e08186a4d8441f9e3e7b1c247ca8f0"
+  },
+  "current_source_successor": {
+    "base": "16cdf7e21b32972fab172f96560a983e16d544b9",
+    "scope": "Exact source successor; behavior oracles unchanged; historical baseline kept."
   }
 }
