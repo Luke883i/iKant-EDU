@@ -3,6 +3,13 @@ on:
   pull_request:
     paths:
       - 'src/core.mjs'
+      - '.github/workflows/scientific-validation.yml'
+      - 'contracts/scientific-validation.json'
+      - 'scripts/semantic-study-protocol.mjs'
+      - 'scripts/semantic-mutation-campaigns.mjs'
+      - 'scripts/scientific-validation-check.mjs'
+      - 'scripts/falsify-scientific-validation.mjs'
+      - 'test/scientific-validation.test.mjs'
       - '.github/workflows/product-delivery.yml'
       - '.github/workflows/k1-provenance.yml'
       - '.github/workflows/session-handoff.yml'

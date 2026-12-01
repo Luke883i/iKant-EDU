@@ -1,0 +1,150 @@
+name: Scientific Validation
+on:
+  pull_request:
+    paths:
+      - 'src/**'
+      - 'contracts/scientific-validation.json'
+      - 'scripts/semantic-study-protocol.mjs'
+      - 'scripts/semantic-mutation-campaigns.mjs'
+      - 'scripts/scientific-validation-check.mjs'
+      - 'scripts/falsify-scientific-validation.mjs'
+      - 'test/scientific-validation.test.mjs'
+      - '.github/workflows/scientific-validation.yml'
+      - 'contracts/architecture-census-receipt.json'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  protocol-oracles:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    outputs:
+      issue: ${{ steps.native.outputs.issue }}
+      mutants: ${{ steps.mutants.outputs.summary }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci --ignore-scripts
+      - name: Frozen protocol, actual product oracles and replay
+        id: native
+        shell: bash
+        run: |
+          set +e
+          node --test test/scientific-validation.test.mjs > "$RUNNER_TEMP/scientific-native.log" 2>&1
+          rc=$?
+          cat "$RUNNER_TEMP/scientific-native.log"
+          issue="$(grep '^not ok ' "$RUNNER_TEMP/scientific-native.log" | head -n 1 | tr -cd '[:print:]' | cut -c 1-140)"
+          detail="$(grep -m1 -E 'error:|Expected values' "$RUNNER_TEMP/scientific-native.log" | tr -cd '[:print:]' | cut -c 1-100)"
+          printf 'issue=%s\n' "${issue:-NONE} $detail" >> "$GITHUB_OUTPUT"
+          exit "$rc"
+      - name: Physical falsification of cognitive and measurement boundaries
+        id: mutants
+        env:
+          IKANT_ISOLATED_MUTATION_RUNNER: '1'
+        shell: bash
+        run: |
+          set +e
+          node scripts/falsify-scientific-validation.mjs > "$RUNNER_TEMP/scientific-mutants.log" 2>&1
+          rc=$?
+          cat "$RUNNER_TEMP/scientific-mutants.log"
+          summary="$(node --input-type=commonjs -e 'try{const r=JSON.parse(require("fs").readFileSync(process.argv[1],"utf8"));console.log(r.results.map(x=>x.id+":"+x.outcome).join(" "))}catch{console.log("INVALID_MUTANT_RUN")}' "$RUNNER_TEMP/scientific-mutants.log")"
+          printf 'summary=%s\n' "$summary" >> "$GITHUB_OUTPUT"
+          exit "$rc"
+  protocol-diagnostic:
+    needs: protocol-oracles
+    if: always()
+    name: "Scientific oracles ${{ needs.protocol-oracles.outputs.issue }} / ${{ needs.protocol-oracles.outputs.mutants }}"
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo 'Read-only diagnostic; native and physical gates remain voting.'
+  mutation-campaigns:
+    needs: protocol-oracles
+    name: "${{ matrix.campaign }} / roots ${{ matrix.start }} +2500"
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        campaign: [proposition, retrieval, focus, revision, decision]
+        start: [0, 2500, 5000, 7500]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Execute 250,000 actual semantic mutation cases
+        run: node scripts/semantic-mutation-campaigns.mjs "${{ matrix.campaign }}" "${{ matrix.start }}" 2500 "$RUNNER_TEMP/${{ matrix.campaign }}-${{ matrix.start }}.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: scientific-shard-${{ matrix.campaign }}-${{ matrix.start }}
+          path: ${{ runner.temp }}/${{ matrix.campaign }}-${{ matrix.start }}.json
+          if-no-files-found: error
+          retention-days: 30
+  aggregate:
+    needs: [protocol-oracles, mutation-campaigns]
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    outputs:
+      total: ${{ steps.verify.outputs.total }}
+      proposition: ${{ steps.verify.outputs.proposition }}
+      retrieval: ${{ steps.verify.outputs.retrieval }}
+      focus: ${{ steps.verify.outputs.focus }}
+      revision: ${{ steps.verify.outputs.revision }}
+      decision: ${{ steps.verify.outputs.decision }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: scientific-shard-*
+          path: ${{ runner.temp }}/scientific-shards
+          merge-multiple: true
+      - name: Verify all five million executions and recompute outcome ledgers
+        id: verify
+        shell: bash
+        run: |
+          set -euo pipefail
+          node scripts/scientific-validation-check.mjs "$RUNNER_TEMP/scientific-shards" "$RUNNER_TEMP/scientific-validation.json"
+          node --input-type=commonjs - "$RUNNER_TEMP/scientific-validation.json" <<'NODE' >> "$GITHUB_OUTPUT"
+          const x=JSON.parse(require('fs').readFileSync(process.argv[2],'utf8'));
+          console.log('total='+x.cases+'/'+Object.keys(x.campaigns).length+'/'+Object.values(x.campaigns).reduce((n,c)=>n+c.unsafe,0));
+          for(const [id,c] of Object.entries(x.campaigns)){
+            const a=['A','B','C'].map(k=>c.arms[k].acceptable+'/'+c.arms[k].wrong+'/'+c.arms[k].abstention_on_decidable+'/'+c.arms[k].unresolved_label).join(' ');
+            console.log(id+'='+a+' risk='+['A','B','C'].map(k=>c.arms[k].unsupported_answer_proxy).join('/')+' miss='+['A','B','C'].map(k=>c.arms[k].nonanswer_on_answer_label).join('/'));
+          }
+          NODE
+      - uses: actions/upload-artifact@v4
+        with:
+          name: scientific-validation-report-${{ github.sha }}
+          path: ${{ runner.temp }}/scientific-validation.json
+          if-no-files-found: error
+          retention-days: 30
+  result-diagnostics:
+    needs: aggregate
+    strategy:
+      matrix:
+        campaign: [proposition, retrieval, focus, revision, decision]
+    name: "${{ matrix.campaign }} A B C: ${{ needs.aggregate.outputs[matrix.campaign] }}"
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo 'Acceptable / wrong / abstention on decidable / unresolved. Risk and miss are subsets, not independent human labels.'
+  result-total:
+    needs: aggregate
+    name: "Scientific executions / campaigns / unsafe: ${{ needs.aggregate.outputs.total }}"
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo 'Exact execution coverage, not scientific superiority.'
