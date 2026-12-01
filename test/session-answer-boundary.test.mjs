@@ -66,6 +66,7 @@ test('Node rejects overlong correlated Host completions with typed safe stage an
  try{
   b.send(req);const pending=await b.take();
   assert.equal(pending.event,'host_language_request');
+  const observedHmacs=new Set();
   for(const n of [4097,5637,20000]){
    b.send({event:'host_completion',requestId:req.requestId,challenge:pending.challenge,prompt_sha256:pending.prompt_sha256,answer:'a'.repeat(n)});
    const reject=await b.take();
@@ -75,6 +76,8 @@ test('Node rejects overlong correlated Host completions with typed safe stage an
    assert.equal(reject.diagnostic.stage,'HOST_COMPLETION_VALIDATION');
    assert.equal(reject.diagnostic.completion_observation.utf16_units,n);
    assert.match(reject.diagnostic.completion_observation.hmac_sha256,/^[a-f0-9]{64}$/);
+   assert.ok(!observedHmacs.has(reject.diagnostic.completion_observation.hmac_sha256),'UNBOUND_COMPLETION_HMAC');
+   observedHmacs.add(reject.diagnostic.completion_observation.hmac_sha256);
    assert.equal(reject.diagnostic.completion_observation.origin,'LOCAL_NODE_PROCESS_NOT_EXTERNAL_ATTESTATION');
    assert.equal(JSON.stringify(reject).includes('a'.repeat(128)),false,'PRIVATE_ANSWER_LEAK');
   }

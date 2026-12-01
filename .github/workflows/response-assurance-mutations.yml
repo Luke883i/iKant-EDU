@@ -1,0 +1,29 @@
+name: Language response physical mutation verification
+on:
+  pull_request:
+    paths:
+      - 'src/core.mjs'
+      - 'src/session-chat.mjs'
+      - 'src/openai-responses.mjs'
+      - 'test/session-answer-boundary.test.mjs'
+      - 'scripts/falsify-session-response-boundaries.mjs'
+      - '.github/workflows/response-assurance-mutations.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  physical-source-falsification:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci --ignore-scripts
+      - name: Mutate actual committed source in an isolated disposable runner
+        env:
+          IKANT_ISOLATED_MUTATION_RUNNER: '1'
+        run: node scripts/falsify-session-response-boundaries.mjs
