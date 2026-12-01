@@ -193,8 +193,7 @@ export function createSessionChatRuntime({vault=new StateVault(),principal='sess
    state_seq:result.state.seq,
    projection_sha256:sha(JSON.stringify(result.projection))});
  }
- async function turn(input,advanced=false){
-  const a=advanced?advancedArguments(input):argumentsFor(input);
+ function validateTurnGrants(a,advanced){
   if(advanced&&!allowAdvanced)throw new TypeError('LOCAL_ADVANCED_DISABLED');
   if(a.shareMemory===true&&!allowProviderMemory)throw new TypeError('LOCAL_PROVIDER_MEMORY_DISABLED');
   if(a.shareMedia===true&&!allowProviderMedia)throw new TypeError('LOCAL_PROVIDER_MEDIA_DISABLED');
@@ -202,6 +201,10 @@ export function createSessionChatRuntime({vault=new StateVault(),principal='sess
   if(a.persist && (!allowDurable||!vault.db))throw new TypeError('LOCAL_PERSIST_REQUIRES_OPERATOR_AND_USER');
   if(!a.persist && vault.db && vault.audit(principal,a.session).events>0)
     throw new TypeError('LOCAL_DURABLE_SESSION_REQUIRES_EXPLICIT_OPT_IN');
+ }
+ async function turn(input,advanced=false){
+  const a=advanced?advancedArguments(input):argumentsFor(input);
+  validateTurnGrants(a,advanced);
   const result=await vault.transact(principal,a.session,async state=>{
    const prior=(state.requestKeys??[]).find(r=>r.id===a.requestId);
    if(prior){
@@ -259,12 +262,7 @@ export function createSessionChatRuntime({vault=new StateVault(),principal='sess
   if(!input||typeof input!=='object'||Array.isArray(input)||input.event!=='reconcile_advanced_turn'||input.ack!=='CALLER_REQUESTED_LOCAL_RECONCILIATION')
    throw new TypeError('LOCAL_RECONCILIATION_ARGUMENT_INVALID');
   const {event,ack,...args}=input,a=advancedArguments(args);
-  if(!allowAdvanced)throw new TypeError('LOCAL_ADVANCED_DISABLED');
-  if(a.shareMemory===true&&!allowProviderMemory)throw new TypeError('LOCAL_PROVIDER_MEMORY_DISABLED');
-  if(a.shareMedia===true&&!allowProviderMedia)throw new TypeError('LOCAL_PROVIDER_MEDIA_DISABLED');
-  if(a.feedback!=null&&!allowFeedback)throw new TypeError('LOCAL_FEEDBACK_DISABLED');
-  if(a.persist&&(!allowDurable||!vault.db))throw new TypeError('LOCAL_PERSIST_REQUIRES_OPERATOR_AND_USER');
-  if(!a.persist&&vault.db&&vault.audit(principal,a.session).events>0)throw new TypeError('LOCAL_DURABLE_SESSION_REQUIRES_EXPLICIT_OPT_IN');
+  validateTurnGrants(a,true);
   const observation=vault.reconcileTurn(principal,a.session,{requestId:a.requestId,fingerprint:advancedFingerprint(a),persist:a.persist});
   return Object.freeze({schema:'ikant-edu-turn-reconciliation/1',...observation,
     origin:'SESSION_CHAT_LOCAL_NODE',request_id:a.requestId,session:a.session,

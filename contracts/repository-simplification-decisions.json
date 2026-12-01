@@ -2964,7 +2964,7 @@
         "path": "src/session-chat.mjs",
         "baseline_blob_sha": "12f239be120081d45cd9b2a20b583538c1473b88",
         "previous_active_blob_sha": "7b15817ce1a43bb93a6e7d5a2ad1b97d782ffdf9",
-        "allowed_blob_sha": "914f47c0370d94e97254c2a9388f0241546dc59e",
+        "allowed_blob_sha": "24b6b7dd2f864ea29d26cf39b394169bb96dfd80",
         "reason": "Exact reversible bounded dialogue adoption successor; existing behavior and source genealogy retained."
       },
       {
@@ -2999,7 +2999,7 @@
       {
         "path": "contracts/surface-unification.json",
         "previous_active_blob_sha": "313c6806c2cc310067a8e0cf33aae2b8437b776b",
-        "allowed_blob_sha": "01695750f8d00668d44070bc1d386db3ac9b8785",
+        "allowed_blob_sha": "613b2ceb901b4bd792453c12f902ec1ae0e8cdac",
         "reason": "Preserve historical source witness and update exact current successor or historical epoch; no behavioral oracle removed."
       },
       {
