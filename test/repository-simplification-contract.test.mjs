@@ -130,13 +130,16 @@ function validate(c){
   ['src/core.mjs',['199a30f5ee54368c49d9fefba3be9181f6458124','bb7846584458a68327f6354d9ae76e16c0ba6da1']],
   ['src/cognitive-backlog.mjs',['70bcd92a0114ddf8ab2f8b3ded8714fa442f8d3b','dd36841c9e19474c1a9f478f8542598365de1732']],
   ['src/session-chat.mjs',['12f239be120081d45cd9b2a20b583538c1473b88','8ba4afa47d23ed44810ddb5ed16c3f4206b2485f']],
-  ['src/openai-responses.mjs',['8b6b580f760c5fbb39cb13cb71802a6b48416c12','7124600263271197d625427a563a492ffde41ec8']]
+  ['src/openai-responses.mjs',['8b6b580f760c5fbb39cb13cb71802a6b48416c12','7124600263271197d625427a563a492ffde41ec8']],
+  ['test/falsify.mjs',['d0e18097f44044bfe6bc89b20b75548eab8965d0','ba152cfb47afd191791b8c441aacb821b6f38892']],
+  ['test/v6-contract.test.mjs',['958d582879d3c565f1b5f0d9cbc5ed36a719fa20','a54cc56b57f7a919b0f2f51cafe3663c5bd78c6f']],
+  ['test/v6-provider.test.mjs',['e7067809b9ee46b2de83bfd1b441d3d2f9bdd726','a6b128260edc1561ee6a8db45553b6429dce78e2']]
  ]);
  if(latest?.schema!=='ikant-language-session-source-transitions/1'||
    latest?.status!=='SOURCE_SCOPED_PENDING_FINAL_SHA_NATIVE'||
    latest?.external_release!=='BLOCKED_EXTERNAL'||
    latest?.source_base_sha!=='4f81199e40f3dd727e1c204ece6f44cc648e33a4'||
-   !Array.isArray(latest?.files)||latest.files.length!==4)
+   !Array.isArray(latest?.files)||latest.files.length!==expectedNext.size)
    errors.push('LANGUAGE_TRANSITION_SCHEMA');
  const latestFiles=new Map();
  for(const entry of latest?.files??[]){
@@ -308,7 +311,7 @@ test('SIMPLIFY 02D pure core science amendment preserves immutable old/new SHA a
 test('Recent source transitions are exact, reversible and cannot promote release',()=>{
  const original=load();
  const items=original.language_session_source_transitions.files;
- assert.equal(items.length,4);
+ assert.equal(items.length,7);
  for(const row of items){
   assert.match(row.previous_active_blob_sha,/^[a-f0-9]{40}$/);
   assert.notEqual(row.previous_active_blob_sha,row.allowed_blob_sha);
@@ -320,6 +323,12 @@ test('Recent source transitions are exact, reversible and cannot promote release
  const missing=structuredClone(original);
  missing.language_session_source_transitions.files.pop();
  assert.ok(validate(missing).includes('LANGUAGE_TRANSITION_SCHEMA'));
+ const forgedTest=structuredClone(original);
+ forgedTest.language_session_source_transitions.files.find(x=>x.path==='test/falsify.mjs').allowed_blob_sha='0'.repeat(40);
+ assert.ok(validate(forgedTest).includes('LANGUAGE_NEW_BLOB_DRIFT:test/falsify.mjs'));
+ const unknownOwner=structuredClone(original);
+ unknownOwner.language_session_source_transitions.files.at(-1).path='src/store.mjs';
+ assert.ok(validate(unknownOwner).includes('LANGUAGE_UNAUTHORIZED_TRANSITION'));
  const approval=structuredClone(original);
  approval.language_session_source_transitions.external_release='AUTHORIZED';
  assert.ok(validate(approval).includes('LANGUAGE_TRANSITION_SCHEMA'));

@@ -2505,6 +2505,27 @@
         "previous_active_blob_sha": "8b6b580f760c5fbb39cb13cb71802a6b48416c12",
         "allowed_blob_sha": "7124600263271197d625427a563a492ffde41ec8",
         "reason": "Bounded core-owned language response admission and fixed safe Host diagnostics. Previous merged-source Git object retained for precise rollback. No new writer, canary, UI release or broad historical exception."
+      },
+      {
+        "path": "test/falsify.mjs",
+        "baseline_blob_sha": "d0e18097f44044bfe6bc89b20b75548eab8965d0",
+        "previous_active_blob_sha": "d0e18097f44044bfe6bc89b20b75548eab8965d0",
+        "allowed_blob_sha": "ba152cfb47afd191791b8c441aacb821b6f38892",
+        "reason": "Retarget the obsolete compound guard and retain separate physical empty and oversized response mutations."
+      },
+      {
+        "path": "test/v6-contract.test.mjs",
+        "baseline_blob_sha": "958d582879d3c565f1b5f0d9cbc5ed36a719fa20",
+        "previous_active_blob_sha": "958d582879d3c565f1b5f0d9cbc5ed36a719fa20",
+        "allowed_blob_sha": "a54cc56b57f7a919b0f2f51cafe3663c5bd78c6f",
+        "reason": "Require the additional physical provider cap falsifier without removing historical mutant identities."
+      },
+      {
+        "path": "test/v6-provider.test.mjs",
+        "baseline_blob_sha": "e7067809b9ee46b2de83bfd1b441d3d2f9bdd726",
+        "previous_active_blob_sha": "e7067809b9ee46b2de83bfd1b441d3d2f9bdd726",
+        "allowed_blob_sha": "a6b128260edc1561ee6a8db45553b6429dce78e2",
+        "reason": "Assert independent direct provider 20000/20001 boundary and preserve empty response oracle."
       }
     ]
   }
