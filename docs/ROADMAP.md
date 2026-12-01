@@ -283,3 +283,11 @@ Questa sezione aggiorna la realizzazione K2 del software senza cambiare la basel
 | K5.VALUE | Preregister six-arm experiment, same LLM held-out protocol, ablations, cost and risk metrics | Independent blinded participants and evaluators, authorized model/provider accounts |
 
 **Confine di sicurezza:** un test con fixture o SDK loopback non diventa una firma OAuth, un rilascio Render, un client ChatGPT nativo o una prova di efficacia sugli utenti. Dopo ogni slice si rivalutano le 24 foglie, i 42 DoD e i 39 finding. `LOCAL_PROTOTYPE_ONLY_NOT_RELEASE_OR_TRUTH` non può promuovere K1/K2/K3/K4/K5 a PASS. Nessun numero fisso di PR future.
+
+## Operatività E2E — qualificazione operativa
+
+Baseline di confronto: `244dc14f5ea73d1b8d686fa303a5246eb521eb72` (tree `d998b0fc6615a0b0dce715b787673ad7a9b5e5e0`). Qualificazione cognitiva: `MERGED_PASS_SCOPED`. Contratto subordinato: [`contracts/product-delivery.json`](../contracts/product-delivery.json). Stato della candidata: `PENDING_FINAL_SHA_NATIVE`.
+
+Responsabilità: Ricevute e provenienza → Identità e fiducia → EDU Project → Render → MCP ChatGPT. EDU Project non dipende tecnicamente da Render. Primo gate globale: `K1.REVIEW`; accettazione esterna `BLOCKED_EXTERNAL`; rilascio `NOT_AUTHORIZED`.
+
+Le verifiche di distribuzione in CI non attestano un download umano, OAuth reale, un deployment o un client ChatGPT nativo. Le baseline e le decisioni storiche restano immutate.

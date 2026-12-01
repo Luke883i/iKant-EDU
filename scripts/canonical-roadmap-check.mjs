@@ -321,6 +321,15 @@ function renderK3RenderOverlay(p){
  `K4 \`${p.k4_global}\`. **Next external step:** \`${p.next_external_step}\`.\n`;
 }
 
+function renderProductDelivery(x){
+ return "\n## Operatività E2E — qualificazione operativa\n\n"+
+ "Baseline di confronto: `"+x.base+"` (tree `"+x.base_tree+"`). Qualificazione cognitiva: `"+x.qualification+"`. "+
+ "Contratto subordinato: [`"+x.contract+"`](../"+x.contract+"). Stato della candidata: `"+x.status+"`.\n\n"+
+ "Responsabilità: "+x.local_order.join(" → ")+". EDU Project non dipende tecnicamente da Render. "+
+ "Primo gate globale: `"+x.global_first_open+"`; accettazione esterna `"+x.external+"`; rilascio `"+x.release+"`.\n\n"+
+ "Le verifiche di distribuzione in CI non attestano un download umano, OAuth reale, un deployment o un client ChatGPT nativo. "+
+ "Le baseline e le decisioni storiche restano immutate.\n";
+}
 export function renderCanonicalRoadmap(c){
  const f=x=>x.replace(/\|/g,"\\|").replace(/\n/g," ");
  const rows=c.stages.map(x=>"| **"+x.id+" · "+f(x.title)+"** | "+x.status+" | "+f(x.actor)+" | "+f(x.positive)+" |").join("\n");
@@ -335,11 +344,21 @@ export function renderCanonicalRoadmap(c){
  const prior=c.audit4 ? withRender.replace('\n## Fonti archiviate (non roadmap attive)\n',audit4Section(c.audit4)+'\n## Fonti archiviate (non roadmap attive)\n') : withK3R;
  const body=c.refactor_hypothesis?prior+renderCognitiveRefactor(c.refactor_hypothesis):prior;
  const priorText=c.refactor_hypothesis?.continuation?body+renderContinuationPolicy(c.refactor_hypothesis.continuation):body;
- return c.refactor_hypothesis?.local_work_policy?priorText+renderLocalWorkPolicy(c.refactor_hypothesis.local_work_policy):priorText;
+ const legacyText=c.refactor_hypothesis?.local_work_policy?priorText+renderLocalWorkPolicy(c.refactor_hypothesis.local_work_policy):priorText;
+ return legacyText+(c.product_delivery?renderProductDelivery(c.product_delivery):'');
 }
 
 export function verifyCanonicalRoadmap(c,{legacySources=null}={}){
  const errors=[...verifyLocalDeliveryOverlay(c),...verifyK3PreflightOverlay(c),...verifyK3HardeningOverlay(c),...verifyK3ReleaseCandidateOverlay(c),...verifyK4DualSurfaceOverlay(c),...verifyK3RenderOverlay(c)];
+ const delivery=c?.product_delivery;
+ if(delivery?.schema!=='ikant-product-delivery-roadmap-overlay/1'||delivery?.authority!=='SUBORDINATE_TO_CANONICAL_K0_K5'||
+    delivery?.base!=='244dc14f5ea73d1b8d686fa303a5246eb521eb72'||delivery?.base_tree!=='d998b0fc6615a0b0dce715b787673ad7a9b5e5e0'||
+    delivery?.contract!=='contracts/product-delivery.json'||delivery?.status!=='PENDING_FINAL_SHA_NATIVE'||
+    delivery?.qualification!=='MERGED_PASS_SCOPED'||delivery?.global_first_open!=='K1.REVIEW'||
+    delivery?.external!=='BLOCKED_EXTERNAL'||delivery?.edu_requires_render!==false||delivery?.release!=='NOT_AUTHORIZED'||
+    JSON.stringify(delivery?.local_order)!==JSON.stringify(["Ricevute e provenienza","Identità e fiducia","EDU Project","Render","MCP ChatGPT"])||
+    delivery?.baseline_evidence?.qualification_run!==46687544928||delivery?.baseline_evidence?.build_run!==46689717724||
+    delivery?.baseline_evidence?.handoff_run!==46689717047)errors.push('DELIVERY_OVERLAY_FALSE_SCOPE_OR_PROVENANCE');
  const ids=['K0','K1','K2','K3','K4','K5'];
  if(c?.schema!=='ikant-edu-canonical-roadmap/1'||c?.authority!=='SINGLE_LIVE_EXECUTION_PLAN')errors.push('CANONICAL_AUTHORITY_MISSING');
  if(!Array.isArray(c?.stages)||c.stages.length!==6)return [...errors,'STAGE_COUNT_DRIFT'];

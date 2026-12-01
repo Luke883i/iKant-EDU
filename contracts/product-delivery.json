@@ -1,0 +1,176 @@
+{
+  "schema": "ikant-product-delivery/1",
+  "title": "Operatività E2E",
+  "authority": "SUBORDINATE_TO_CANONICAL_K0_K5",
+  "base": "244dc14f5ea73d1b8d686fa303a5246eb521eb72",
+  "base_tree": "d998b0fc6615a0b0dce715b787673ad7a9b5e5e0",
+  "abstract_dod": "Deliver the same bounded cognitive core in two distinguishable authorized user surfaces, with exact received software provenance, scoped identity, secure and reversible operation, authentic answer and honest evidence ceilings.",
+  "acceptance": "SOURCE AND TARGET_RUNTIME AND EXTERNAL",
+  "engineering": "PENDING_FINAL_SHA",
+  "external": "BLOCKED_EXTERNAL",
+  "new_writers": 0,
+  "delivery_authority": "HUMAN_ONLY",
+  "stages": [
+    {
+      "id": "provenance",
+      "title": "Ricevute e provenienza",
+      "canonical": [
+        "K1a",
+        "K1b"
+      ],
+      "requires": [],
+      "local": [
+        "Public receipt integrity",
+        "Exact Git archive and SBOM",
+        "Separate runner downloads and verifies actual signed subject without signing authority"
+      ],
+      "external": [
+        "Independent human review; no signature on each local answer implied"
+      ],
+      "oracle": [
+        "test/public-answer-receipt-integrity.test.mjs",
+        "test/k1-build.test.mjs",
+        ".github/workflows/k1-provenance.yml"
+      ],
+      "negative": [
+        "Coherent omitted source",
+        "Wrong signed commit",
+        "Tampered subject",
+        "Forged authority"
+      ]
+    },
+    {
+      "id": "identity",
+      "title": "Identità e fiducia",
+      "canonical": [
+        "K2"
+      ],
+      "requires": [
+        "provenance"
+      ],
+      "local": [
+        "Local RSA/EdDSA validation; issuer audience client consent scope expiry; isolation; source lineage and withdrawal"
+      ],
+      "external": [
+        "Real issuer authorization code PKCE, consent revocation, actual independent evidence/outcome issuers; no local fixture substituted"
+      ],
+      "oracle": [
+        "test/m2-workos-identity.test.mjs",
+        "test/k2-lineage.test.mjs",
+        "test/k2-precommit.test.mjs",
+        "test/k3-oauth-issuer-preflight.test.mjs"
+      ],
+      "negative": [
+        "Wrong issuer/audience",
+        "Missing consent",
+        "Expired token",
+        "Cross-scope evidence"
+      ]
+    },
+    {
+      "id": "edu",
+      "title": "EDU Project",
+      "canonical": [
+        "K4.E"
+      ],
+      "requires": [
+        "provenance"
+      ],
+      "local": [
+        "Exact downloaded ZIP and Git bytes, local Node bootstrap, two owner answers and retry; existing K2 cycle"
+      ],
+      "external": [
+        "User downloads and installs Project instructions, authorized per-message Node dispatch, actual UI/answer witness"
+      ],
+      "oracle": [
+        "test/product-delivery.test.mjs",
+        "test/session-handoff.test.mjs",
+        ".github/workflows/session-handoff.yml"
+      ],
+      "negative": [
+        "Forged setup and self-consistent manifest",
+        "Wrong ZIP digest",
+        "Duplicate answer",
+        "Invented native identity"
+      ]
+    },
+    {
+      "id": "hosting",
+      "title": "Render",
+      "canonical": [
+        "K3"
+      ],
+      "requires": [
+        "provenance",
+        "identity"
+      ],
+      "local": [
+        "Sealed default, manual deployment configuration, pinned issuer/SHA, local gated boot and sealed recovery"
+      ],
+      "external": [
+        "Operator account deployment, HTTPS live artifact digest, verified rollback of deployed release and real security review"
+      ],
+      "oracle": [
+        "test/render-ingress.test.mjs",
+        "test/render-oauth-resource.test.mjs",
+        "test/k3-release-candidate.test.mjs",
+        "test/product-delivery.test.mjs"
+      ],
+      "negative": [
+        "Wrong pinned SHA",
+        "Untrusted host/origin",
+        "Sealed exposure",
+        "Durable scope"
+      ]
+    },
+    {
+      "id": "mcp",
+      "title": "MCP ChatGPT",
+      "canonical": [
+        "K4.M",
+        "K4.P"
+      ],
+      "requires": [
+        "identity",
+        "hosting"
+      ],
+      "local": [
+        "One tool; local actual HTTP transport; 100 admitted turns and 100 retries in 10 isolated scopes; M1 common turn parity and existing official SDK gate"
+      ],
+      "external": [
+        "Actual authorized ChatGPT client two-turn/retry and separately preregistered 100-turn native reliability witness"
+      ],
+      "oracle": [
+        "test/product-delivery.test.mjs",
+        "test/m1-parity.test.mjs",
+        "test/m2-loopback.test.mjs",
+        "test/render-workos-ingress.test.mjs"
+      ],
+      "negative": [
+        "Private tools",
+        "Cross-scope replay",
+        "Wrong identity",
+        "False native-client attestation"
+      ]
+    }
+  ],
+  "metrics": {
+    "local_http_turns": 100,
+    "local_http_retries": 100,
+    "local_scopes": 10,
+    "received_session_turns": 2,
+    "unexpected_duplicate_transitions": 0,
+    "wrong_scope_admissions": 0,
+    "selected_mutant_survivors": 0,
+    "new_writers": 0,
+    "native_regressions": 0,
+    "external_chatgpt_turns": "NOT_ATTESTED"
+  },
+  "rollback": "Revert additive assurance commits. No storage migration, secret creation, service admission or production deployment. User may disconnect separately.",
+  "limitations": [
+    "Separate CI verification is not independent human approval.",
+    "Source-pinned Render environment is not attestation of live release.",
+    "Local signed fixture is not real WorkOS consent or revocation.",
+    "Local 100-turn exercise is not actual ChatGPT usage; no external release."
+  ]
+}

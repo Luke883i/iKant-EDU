@@ -15,6 +15,8 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       first_upload_issue: ${{ steps.verify_upload.outputs.first_issue }}
+      artifact_id: ${{ steps.upload_handoff.outputs.artifact-id }}
+      artifact_digest: ${{ steps.upload_handoff.outputs.artifact-digest }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -67,6 +69,33 @@ jobs:
           echo '[Download ZIP](${{ steps.upload_handoff.outputs.artifact-url }})' >> "$GITHUB_STEP_SUMMARY"
           echo 'Artifact SHA-256: `${{ steps.upload_handoff.outputs.artifact-digest }}`' >> "$GITHUB_STEP_SUMMARY"
           echo 'Source HEAD: `${{ github.sha }}`' >> "$GITHUB_STEP_SUMMARY"
+  received-session-verification:
+    name: Verify downloaded conversation package and execute local session
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Download exact artifact bytes and check independent metadata
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ARTIFACT_ID: ${{ needs.build.outputs.artifact_id }}
+          UPLOAD_DIGEST: ${{ needs.build.outputs.artifact_digest }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$ARTIFACT_ID" =~ ^[0-9]+$ ]]
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$ARTIFACT_ID" > "$RUNNER_TEMP/metadata.json"
+          digest="$(node --input-type=commonjs -e 'const a=JSON.parse(require("fs").readFileSync(process.argv[1],"utf8"));const ok=a.id===Number(process.env.ARTIFACT_ID)&&a.name==="ikant-session-"+process.env.GITHUB_SHA&&a.expired===false&&a.workflow_run?.id===Number(process.env.GITHUB_RUN_ID)&&a.workflow_run?.head_sha===process.env.GITHUB_SHA&&/^sha256:[a-f0-9]{64}$/.test(a.digest)&&a.digest.slice(7)===process.env.UPLOAD_DIGEST.replace(/^sha256:/,"");if(!ok)process.exit(1);console.log(a.digest.slice(7))' "$RUNNER_TEMP/metadata.json")"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$ARTIFACT_ID/zip" > "$RUNNER_TEMP/received.zip"
+          node scripts/verify-delivered-session.mjs "$RUNNER_TEMP/received.zip" "$GITHUB_SHA" "$digest"
   upload-failure-witness:
     needs: build
     if: ${{ always() && needs.build.outputs.first_upload_issue != '' }}
