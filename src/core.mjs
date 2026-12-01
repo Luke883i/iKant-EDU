@@ -32,7 +32,7 @@ const ALLOWED_SOURCE_TYPES = new Set(['user', 'document', 'repository', 'live', 
 const STOP = new Set(['a','di','da','la','il','lo','le','i','e','ed','un','una','per','che','con','come','se','in','non','si','su','the','is','and','a','an','to','of','for','what','can','do','you','me','my','it','this','that','please','about','be','or']);
 const MAX_TEXT = 4096;
 // Core-owned accepted provider reply bound. Questions and JSONL wire have separate limits.
-export const MAX_IKANT_RESPONSE_UTF16=MAX_TEXT;
+export const MAX_IKANT_RESPONSE_UTF16=4096;
 const clamp = (x, lo = 0, hi = 1) => Math.max(lo, Math.min(hi, x));
 const sha = (text) => createHash('sha256').update(text).digest('hex');
 export const CONSTITUTION_SHA256 = sha(ontologyBytes);
@@ -65,8 +65,8 @@ const LOCAL_RECEIPT_FIELDS = Object.freeze([
 ].sort().join('|'));
 const norm = (s) => String(s ?? '').normalize('NFKC').trim().replace(/\s+/g,' ');
 const tokens = (s) => [...new Set((norm(s).toLowerCase().match(/[\p{L}\p{N}]{3,}/gu) ?? []).filter(x=>!STOP.has(x)))];
-function ensureText(s, name='text') {
-  if (typeof s !== 'string' || !s.trim() || s.length > MAX_TEXT || /[\u0000-\u0008\u000b\u000c\u000e-\u001f]/.test(s)) throw new TypeError(`${name} must be non-empty, bounded, printable text`);
+function ensureText(s, name='text', maxLength=MAX_TEXT) {
+  if (typeof s !== 'string' || !s.trim() || s.length > maxLength || /[\u0000-\u0008\u000b\u000c\u000e-\u001f]/.test(s)) throw new TypeError(`${name} must be non-empty, bounded, printable text`);
   return norm(s);
 }
 function ensureId(v, name='id') { if (typeof v !== 'string' || !/^[\w-]{1,90}$/.test(v)) throw new TypeError(`invalid ${name}`); return v; }
@@ -1336,7 +1336,7 @@ function resolveTurnResponse({msg,fallback,provider,intent,plan,attention,claims
       if(typeof candidate==='string'&&candidate.length>MAX_IKANT_RESPONSE_UTF16)
         throw new Error('IKANT_PROVIDER_OUTPUT_TOO_LONG');
       if(!isContinuousVoice(candidate))throw new Error('IKANT_CONTINUOUS_PROSE_REQUIRED');
-      const value=ensureText(candidate,'provider output');
+      const value=ensureText(candidate,'provider output',MAX_IKANT_RESPONSE_UTF16);
       // This is a bounded identity/action check, NOT a world-truth oracle.
       const affirmative=/\b(?:i am (?:conscious|human)|(?:io\s+)?sono (?:cosciente|un essere umano)|ho eseguito un pagamento)\b/i;
       const segments=value.split(/[.!?\n]+/);

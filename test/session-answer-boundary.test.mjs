@@ -1,4 +1,5 @@
 import test from 'node:test';
+import {readFileSync} from 'node:fs';
 import assert from 'node:assert/strict';
 import {PassThrough} from 'node:stream';
 import {createInterface} from 'node:readline';
@@ -28,6 +29,11 @@ function bridge(){
 
 test('Core owns one precise UTF-16 answer bound without changing the user-question bound',async()=>{
  assert.equal(MAX_IKANT_RESPONSE_UTF16,4096);
+ const core=readFileSync(new URL('../src/core.mjs',import.meta.url),'utf8');
+ assert.match(core,/const MAX_TEXT = 4096;/);
+ assert.match(core,/export const MAX_IKANT_RESPONSE_UTF16=4096;/);
+ assert.match(core,/function ensureText\(s, name='text', maxLength=MAX_TEXT\)/);
+ assert.match(core,/ensureText\(candidate,'provider output',MAX_IKANT_RESPONSE_UTF16\)/);
  for(const length of [4095,4096,4097,5637,20000]){
   const provider=async()=>'a'.repeat(length);
   const scope='bound-'+length;

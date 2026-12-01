@@ -14,7 +14,7 @@ if(process.env.GITHUB_ACTIONS!=='true'||process.env.IKANT_ISOLATED_MUTATION_RUNN
  throw new Error('ISOLATED_APPROVED_CLEAN_RUNNER_REQUIRED');
 const baseline=git('rev-parse','HEAD');
 const tests=[
- ['core_bound','src/core.mjs',"export const MAX_IKANT_RESPONSE_UTF16=MAX_TEXT;","export const MAX_IKANT_RESPONSE_UTF16=MAX_TEXT+1;",'test/session-answer-boundary.test.mjs','Core owns one precise'],
+ ['core_bound','src/core.mjs',"export const MAX_IKANT_RESPONSE_UTF16=4096;","export const MAX_IKANT_RESPONSE_UTF16=4097;",'test/session-answer-boundary.test.mjs','Core owns one precise'],
  ['core_typed_size','src/core.mjs',"if(typeof candidate==='string'&&candidate.length>MAX_IKANT_RESPONSE_UTF16)","if(false&&typeof candidate==='string'&&candidate.length>MAX_IKANT_RESPONSE_UTF16)",'test/session-answer-boundary.test.mjs','Core owns one precise'],
  ['external_provider_size','src/openai-responses.mjs',"if(arm==='IKANT'&&text.length>MAX_IKANT_RESPONSE_UTF16)","if(false&&text.length>MAX_IKANT_RESPONSE_UTF16)",'test/session-answer-boundary.test.mjs','External iKant provider obeys'],
  ['host_size','src/session-chat.mjs',"if(e.answer.length>MAX_IKANT_RESPONSE_UTF16){","if(false&&e.answer.length>MAX_IKANT_RESPONSE_UTF16){",'test/session-answer-boundary.test.mjs','Node rejects overlong correlated'],

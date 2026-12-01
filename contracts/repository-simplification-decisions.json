@@ -2482,14 +2482,14 @@
         "path": "src/core.mjs",
         "baseline_blob_sha": "5d9c39fc64a8e68df87a972f8c1b698bc98043d3",
         "previous_active_blob_sha": "199a30f5ee54368c49d9fefba3be9181f6458124",
-        "allowed_blob_sha": "4e48c9fb38dd1abd97d7b732629ef5d7416fa989",
+        "allowed_blob_sha": "bb7846584458a68327f6354d9ae76e16c0ba6da1",
         "reason": "Bounded core-owned language response admission and fixed safe Host diagnostics. Previous merged-source Git object retained for precise rollback. No new writer, canary, UI release or broad historical exception."
       },
       {
         "path": "src/cognitive-backlog.mjs",
         "baseline_blob_sha": "59f28900a594336979bb104b1faad8d34230c9da",
         "previous_active_blob_sha": "70bcd92a0114ddf8ab2f8b3ded8714fa442f8d3b",
-        "allowed_blob_sha": "011cd838e41899bc8a241badf5b237214edd8d63",
+        "allowed_blob_sha": "dd36841c9e19474c1a9f478f8542598365de1732",
         "reason": "Bounded core-owned language response admission and fixed safe Host diagnostics. Previous merged-source Git object retained for precise rollback. No new writer, canary, UI release or broad historical exception."
       },
       {

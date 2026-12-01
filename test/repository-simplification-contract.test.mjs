@@ -127,8 +127,8 @@ function validate(c){
  // response-policy slice must present its own exact predecessor and target.
  const latest=c?.language_session_source_transitions;
  const expectedNext=new Map([
-  ['src/core.mjs',['199a30f5ee54368c49d9fefba3be9181f6458124','4e48c9fb38dd1abd97d7b732629ef5d7416fa989']],
-  ['src/cognitive-backlog.mjs',['70bcd92a0114ddf8ab2f8b3ded8714fa442f8d3b','011cd838e41899bc8a241badf5b237214edd8d63']],
+  ['src/core.mjs',['199a30f5ee54368c49d9fefba3be9181f6458124','bb7846584458a68327f6354d9ae76e16c0ba6da1']],
+  ['src/cognitive-backlog.mjs',['70bcd92a0114ddf8ab2f8b3ded8714fa442f8d3b','dd36841c9e19474c1a9f478f8542598365de1732']],
   ['src/session-chat.mjs',['12f239be120081d45cd9b2a20b583538c1473b88','8ba4afa47d23ed44810ddb5ed16c3f4206b2485f']],
   ['src/openai-responses.mjs',['8b6b580f760c5fbb39cb13cb71802a6b48416c12','7124600263271197d625427a563a492ffde41ec8']]
  ]);
@@ -284,7 +284,7 @@ test('SIMPLIFY 02D pure core science amendment preserves immutable old/new SHA a
  assert.equal(row.previous_allowed_blob_sha,'8cb21c176d4e8d2c349b0b9b5ccf5a9196167faa');
  assert.equal(v3.previous_allowed_blob_sha,'8b0e3d54159865bf8e1899c6f3a64305c625c083');
  assert.equal(original.production_admission_source_transition.production_canary,'BLOCKED_EXTERNAL');
- assert.ok(readFileSync(join(ROOT,v3.path),'utf8').includes("'src/core.mjs':'4e48c9fb38dd1abd97d7b732629ef5d7416fa989'"),'CURRENT_V3_CORE_SOURCE_PIN_NOT_REPAIRED');
+ assert.ok(readFileSync(join(ROOT,v3.path),'utf8').includes("'src/core.mjs':'bb7846584458a68327f6354d9ae76e16c0ba6da1'"),'CURRENT_V3_CORE_SOURCE_PIN_NOT_REPAIRED');
  assert.equal(row.path,'src/core.mjs');
  assert.equal(row.baseline_blob_sha,'5d9c39fc64a8e68df87a972f8c1b698bc98043d3');
  assert.equal(gitBlob(readFileSync(join(ROOT,row.path))),original.language_session_source_transitions.files.find(x=>x.path===row.path).allowed_blob_sha);
