@@ -2870,8 +2870,9 @@
         "path": "src/session-chat.mjs",
         "baseline_blob_sha": "12f239be120081d45cd9b2a20b583538c1473b88",
         "previous_active_blob_sha": "13db8265786d4bb2bf5c3f7df2f2c1fd799e2815",
-        "allowed_blob_sha": "49f06f0abc80790ff51015f10dc6be5cead2ff82",
-        "reason": "Shared read/preview owner, explicit operator-gated advanced turns, same existing core and StateVault."
+        "allowed_blob_sha": "7b15817ce1a43bb93a6e7d5a2ad1b97d782ffdf9",
+        "reason": "Shared read/preview owner, explicit operator-gated advanced turns, same existing core and StateVault. Preserve historical K4 ingress and its physical counterexample; separate advanced dispatch.",
+        "candidate_predecessor_blob_sha": "49f06f0abc80790ff51015f10dc6be5cead2ff82"
       },
       {
         "path": "src/server.mjs",
@@ -2940,8 +2941,9 @@
       {
         "path": "contracts/surface-unification.json",
         "previous_active_blob_sha": "eebfa7853296814f8b23d59639eedb8ca8f6f4c0",
-        "allowed_blob_sha": "997cc6e4367149906703584be5b8116cdb69e987",
-        "reason": "Exact source successor; retain historical oracle and all behavioral expectations."
+        "allowed_blob_sha": "313c6806c2cc310067a8e0cf33aae2b8437b776b",
+        "reason": "Exact source successor; retain historical oracle and all behavioral expectations. Preserve historical K4 ingress and its physical counterexample; separate advanced dispatch.",
+        "candidate_predecessor_blob_sha": "997cc6e4367149906703584be5b8116cdb69e987"
       }
     ]
   }

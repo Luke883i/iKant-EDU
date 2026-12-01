@@ -410,7 +410,8 @@ export async function runHostIngressLines(input=process.stdin,output=process.std
     if(request?.event==='reconcile_turn'){output.write(JSON.stringify(runtime.reconcile(request))+'\n');continue;}
     attempted=true;
     const {event,...args}=request??{};
-    raw=await (event==='advanced_turn'?runtime.advancedTurn(args):event==='k2_command'?runtime.command(request):runtime.turn(request));
+    if(event==='advanced_turn')raw=await runtime.advancedTurn(args);
+    else raw=await (request?.event==='k2_command'?runtime.command(request):runtime.turn(request));
     if(request?.event==='k2_command'){result=raw;output.write(JSON.stringify(result)+'\n');continue;}
     result=raw.status==='PASS_SCOPED'
        ?hostIngressAccepted(raw,request.text,sourceReceipt)

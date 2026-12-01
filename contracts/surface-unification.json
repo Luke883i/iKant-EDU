@@ -75,7 +75,7 @@
   "rollback": "Revert local adapter, prompt and exact provenance; no state migration.",
   "historical_oracle_blob": "a7336de0f3b20919a0c184d53eb3f625146e223b",
   "authorized_successor": {
-    "src/session-chat.mjs": "49f06f0abc80790ff51015f10dc6be5cead2ff82"
+    "src/session-chat.mjs": "7b15817ce1a43bb93a6e7d5a2ad1b97d782ffdf9"
   },
   "oracle_transition": {
     "base": "b14c1f8ec87eb8ace5af3ff57638dfc881c5d7c7",
