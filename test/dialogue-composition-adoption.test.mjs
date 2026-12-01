@@ -67,7 +67,9 @@ test('Adoption trajectories actual paired final answers',async()=>{
   for(const [j,[state,es,expected]] of stages.entries()){
    const bb=flat(es,a,z,['D',L]);assert.equal(bb,expected);B++;
    const prior=await mode('OFF',()=>core(state,queryText,'r'+j));
-   const next=await mode('ON',()=>core(state,queryText,'r'+j,provider));
+   const next=await mode('ON',()=>core(state,queryText,'r'+j));
+   assert.deepEqual(next.state,prior.state);
+   if(i===0&&j===0){const relay=await mode('ON',()=>core(state,queryText,'r'+j,provider));assert.deepEqual(relay,next);}
    const c=answerStatus(next.result.answer,it),old=answerStatus(prior.result.answer,it);
    assert.equal(c,expected);assert.equal(next.result.receipt.provider_invoked,false);
    if(expected==='DERIVED'){assert.match(next.result.answer,/user:p1/);assert.match(next.result.answer,/user:p2/);}
@@ -135,4 +137,26 @@ test('Adoption official verified handoff runs core',()=>{
   const r=spawnSync(process.execPath,['src/session-bootstrap.mjs','--run',p.head,join(dest,'source-lock.json')],{cwd:dest,encoding:'utf8',timeout:30000,input:events.map(x=>JSON.stringify(x)).join('\n')+'\n',env:{...process.env,IKANT_COMPOSITION_MODE:'ON',IKANT_SESSION_PROVIDER_ENABLED:'0',IKANT_SESSION_ALLOW_DURABLE:'0',IKANT_SESSION_DB_PATH:''}});
   assert.equal(r.status,0,r.stderr);const lines=r.stdout.trim().split('\n').map(JSON.parse);assert.equal(lines.length,4);assert.equal(lines.at(-1).status,'PASS_SCOPED');assert.equal(answerStatus(lines.at(-1).answer),'DERIVED');assert.equal(lines.at(-1).answer,lines.at(-1).oneshell.slots.A);assert.equal(p.payload.has('src/server.mjs'),false);
  }finally{rmSync(dir,{recursive:true,force:true});}
+});
+
+test('Adoption opt-in and provider boundary',async()=>{
+ const q=query('one','alpha','omega'),s=add(add(initialState(P,S),source('a',fact('one','alpha','depends on','beta'))),source('b',fact('one','beta','depends on','omega')));
+ const prev=await mode('OFF',()=>core(s,q,'r'));
+ const on=await mode('ON',()=>core(s,q,'r',async()=>{throw Error('MODEL_PROVIDER_INVOKED');}));
+ assert.equal(answerStatus(prev.result.answer),'OTHER');assert.equal(answerStatus(on.result.answer),'DERIVED');
+ assert.match(on.result.answer,/user:a/);assert.match(on.result.answer,/user:b/);
+ assert.equal(on.result.receipt.provider_invoked,false);assert.deepEqual(on.state,prev.state);
+});
+test('Adoption live contradiction and revocation',async()=>{
+ const q=query('one','alpha','omega'),a=source('a',fact('one','alpha','depends on','beta')),b=source('b',fact('one','beta','depends on','omega'));
+ const s=add(add(initialState(P,S),a),b),n=source('b',b.statement,'CONTRADICT',{sourceId:'n',sourceBody:'opposition'});
+ const contested=add(s,n);
+ const r=await mode('ON',()=>core(contested,q,'c'));assert.equal(answerStatus(r.result.answer),'CONTESTED');assert.match(r.result.answer,/user:n/);
+ const revised=retractSourceFamily(contested,{sourceFingerprint:sha(b.sourceBody)},P,S).state;
+ const z=await mode('ON',()=>core(revised,q,'c'));assert.equal(answerStatus(z.result.answer),'UNKNOWN');assert.doesNotMatch(z.result.answer,/user:b/);
+});
+test('Adoption advanced reconciliation denied without grant',()=>{
+ const h=createSessionChatRuntime({principal:P});
+ try{assert.throws(()=>h.reconcileAdvanced({event:'reconcile_advanced_turn',ack:'CALLER_REQUESTED_LOCAL_RECONCILIATION',text:'Question',requestId:'r',session:S,feedback:{turn:1,requestId:'prior',correct:true}}),/LOCAL_ADVANCED_DISABLED/);}
+ finally{h.close();}
 });
