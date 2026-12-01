@@ -176,3 +176,40 @@ test('Adoption advanced reconciliation denied without grant',()=>{
  try{assert.throws(()=>h.reconcileAdvanced({event:'reconcile_advanced_turn',ack:'CALLER_REQUESTED_LOCAL_RECONCILIATION',text:'Question',requestId:'r',session:S,feedback:{turn:1,requestId:'prior',correct:true}}),/LOCAL_ADVANCED_DISABLED/);}
  finally{h.close();}
 });
+
+test('Adoption complete authorized local access contract',async()=>{
+ const v=new StateVault({dbPath:':memory:'}),w=new StateVault({dbPath:':memory:'});
+ const seen=[];
+ const authorizer=async x=>(seen.push(x),x.principal===P&&x.session===S&&x.purpose==='EXPORT_OWN_RECORDED_BACKLOG');
+ const h=createSessionChatRuntime({vault:v,principal:P,allowDurable:true,allowAdvanced:true,allowFeedback:true,allowExport:true,exportAuthorizer:authorizer});
+ const m=createMcpRuntime({vault:w,principal:P,allowPersistentWrites:true,allowFeedback:true,allowExport:true,exportAuthorizer:authorizer,allowLocalReconciliation:true});
+ const cap=(action,data)=>({event:'capability',action,data,ack:'CALLER_REQUESTED_LOCAL_READ_ONLY'});
+ const q={text:'Explain geometry',requestId:'first',session:S,persist:true};
+ try{
+  const a=await h.turn(q),b=await m.callTool('ikant_turn',q);assert.deepEqual(a.receipt,b.receipt);
+  const x={text:'Reconsider geometry',requestId:'advanced',session:S,persist:true,feedback:{turn:1,requestId:'first',correct:true}};
+  const d=await h.advancedTurn(x),e=await m.callTool('ikant_turn',x);assert.deepEqual(d.receipt,e.receipt);assert.equal(d.answer,e.answer);assert.deepEqual(v.load(P,S),w.load(P,S));
+  assert.equal(d.persistence.durable,true);assert.equal(v.load(P,S).episodes.length,0);
+  const r={event:'reconcile_advanced_turn',ack:'CALLER_REQUESTED_LOCAL_RECONCILIATION',...x};
+  const u=h.reconcileAdvanced(r),z=await m.callTool('ikant_reconcile',r);assert.equal(u.status,'APPLIED');assert.equal(z.status,'APPLIED');assert.equal(u.turn,z.turn);assert.equal(z.new_turn,false);assert.equal(z.answer,null);
+  assert.equal((await h.advancedTurn(x)).status,'ALREADY_APPLIED');assert.equal((await m.callTool('ikant_turn',x)).status,'ALREADY_APPLIED');
+  const before=structuredClone(v.load(P,S));
+  await assert.rejects(()=>h.advancedTurn({...x,persist:false}));await assert.rejects(()=>m.callTool('ikant_turn',{...x,persist:false}));
+  const ex=await h.capability(cap('ikant_export',{session:S})),ey=await m.callTool('ikant_export',{session:S});
+  assert.equal(ex.projection.recorded,true);assert.equal(ey.recorded,true);assert.equal(ex.projection.scope,ey.scope);assert.deepEqual(ex.projection.events.map(x=>x.record),ey.events.map(x=>x.record));
+  await assert.rejects(()=>h.capability(cap('ikant_export',{session:'other'})));await assert.rejects(()=>m.callTool('ikant_export',{session:'other'}));await assert.rejects(()=>h.capability(cap('ikant_export',{session:S,approved:true})));
+  assert.equal(seen.length,4);assert.ok(seen.every(x=>x.principal===P&&x.purpose==='EXPORT_OWN_RECORDED_BACKLOG'));
+  const sx=await h.capability(cap('ikant_status',{})),sy=await m.callTool('ikant_status',{});
+  assert.deepEqual(sx.projection.map(({mcp_execution,...x})=>x),sy.map(({mcp_execution,...x})=>x));
+  assert.ok(sx.projection.every(x=>x.mcp_execution==='NOT_ATTESTED'));
+  const engineering={view:'engineering',expectedHead:git('rev-parse','HEAD'),question:'core'};
+  const g=await h.capability(cap('ikant_status',engineering)),j=await m.callTool('ikant_status',engineering);
+  assert.deepEqual(g.projection,j);assert.equal(j.status,'SOURCE_REPLAYED_SCOPED');
+  assert.deepEqual(v.load(P,S),before);assert.deepEqual(w.load(P,S),before);
+  const tools=await m.handle({jsonrpc:'2.0',id:1,method:'tools/list'});assert.equal(tools.result.tools.length,12);assert.ok(tools.result.tools.some(x=>x.name==='ikant_reconcile'));
+ }finally{h.close();w.close();}
+ const denied=createSessionChatRuntime({principal:P,allowExport:true});
+ const defaultMcp=createMcpRuntime({vault:new StateVault(),principal:P});
+ try{await assert.rejects(()=>denied.capability(cap('ikant_export',{session:S})));await assert.rejects(()=>defaultMcp.callTool('ikant_reconcile',{}));}
+ finally{denied.close();defaultMcp.vault.close();}
+});

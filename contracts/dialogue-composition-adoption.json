@@ -85,5 +85,21 @@
     "Repin historical exact source genealogy; retain historical behavioral tests",
     "Seal actual census and final CI; no acceptance on pending runner",
     "Body with objective, actual changes, observed evidence, limitations and rollback"
-  ]
+  ],
+  "local_parity_successor": {
+    "scope": "AUTHORIZED_COMPARABLE_LOCAL_CAPABILITIES_NOT_IDENTICAL_TRANSPORTS",
+    "predecessor_contract_blob": "2874aee223d4ad0af93524ab3963521eed7bf756",
+    "preregistered": [
+      "Gold and genuine Git-bound engineering status share read-only owner; transport observations remain distinct.",
+      "Private export requires a separate trusted callback, exact principal/session/purpose and enabled durable store. No model approval or native CLI callback invented.",
+      "Advanced archive-only persist with explicit grants, same receipts/state, no episode write; new archive-only fingerprint binds persist. Historical advanced archive retries fail closed on old hash, no migration.",
+      "Local MCP reconciliation tool separately opt-in, no default/public catalog expansion; same metadata owner and grants.",
+      "All previously qualified operations, K2/legacy evidence equivalence, read/preview, advanced turns and official handoff retained."
+    ],
+    "limits": [
+      "Actual callback must be supplied by trusted host application; default CLI denies both surfaces.",
+      "Engineering Git source proof unavailable in extracted ZIP by design.",
+      "Native platform, public MCP and independent scientific evaluation remain external."
+    ]
+  }
 }
