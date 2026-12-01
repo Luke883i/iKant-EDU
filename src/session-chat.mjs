@@ -10,9 +10,9 @@ import {createHash,createHmac,randomBytes} from 'node:crypto';
 import {createInterface} from 'node:readline';
 import {fileURLToPath} from 'node:url';
 import {isAbsolute} from 'node:path';
-import {isLocalSourceReceipt} from './session-bootstrap.mjs';
+import {isLocalSourceReceipt,verifyLocalSource} from './session-bootstrap.mjs';
 import {StateVault} from './store.mjs';
-import {cognitiveTurn,MAX_IKANT_RESPONSE_UTF16,verifyLocalTurnReceipt,commonTextFingerprint,addEvidence,retractSourceFamily,sourceFamilySummary,precommitClaimForecast,reconcileClaimOutcome,deriveCognitiveDelta,applyCognitiveDelta,revertCognitiveDelta,forgetMemory,addSchedule,dueTasks,perceiveMedia,proposeLongHorizon,reviseLongHorizon,mcpIsSharedTextTurn} from './core.mjs';
+import {cognitiveTurn,MAX_IKANT_RESPONSE_UTF16,verifyLocalTurnReceipt,commonTextFingerprint,addEvidence,retractSourceFamily,sourceFamilySummary,precommitClaimForecast,reconcileClaimOutcome,deriveCognitiveDelta,applyCognitiveDelta,revertCognitiveDelta,forgetMemory,addSchedule,dueTasks,perceiveMedia,proposeLongHorizon,reviseLongHorizon,mcpIsSharedTextTurn,goldReality,engineeringSelfModel,engineeringForecast,engineeringReconcile} from './core.mjs';
 import {openAIProviderFromEnvironment,buildResponseRequest} from './openai-responses.mjs';
 import {renderOneShell} from './oneshell.mjs';
 import {projectOneShellVisual,renderOneShellReaderHtml} from './oneshell-visual.mjs';
@@ -135,20 +135,46 @@ export function readCapability(name,a,{vault,principal}){
  if(name==='ikant_schedule_preview'){const p=addSchedule(state,{id:a.id,description:a.description,dueAt:a.dueAt,approved:true},principal,session);return {task:p.task,persisted:false,executed:false,requires_user_approval:true};}
  return {tasks:dueTasks(state,a.now??new Date().toISOString()),background_execution:false};
 }
-function advancedArguments(input){
+export function advancedArguments(input){
  if(!input||typeof input!=='object'||Array.isArray(input))throw new TypeError('LOCAL_REQUEST_INVALID');
  const {remember=false,shareMemory=false,media=null,shareMedia=false,feedback=null,...plain}=input;
  const a=argumentsFor(plain);
- if([remember,shareMemory,shareMedia].some(x=>typeof x!=='boolean')||a.persist)
+ if([remember,shareMemory,shareMedia].some(x=>typeof x!=='boolean')||(a.persist&&remember))
   throw new TypeError('LOCAL_ADVANCED_ARGUMENT_INVALID');
  if(media!==null&&(!media||typeof media!=='object'||Array.isArray(media)||Object.keys(media).some(k=>!['type','base64'].includes(k))))throw new TypeError('LOCAL_ADVANCED_ARGUMENT_INVALID');
  if(feedback!==null&&(!feedback||typeof feedback!=='object'||Array.isArray(feedback)||Object.keys(feedback).some(k=>!['correct','turn','requestId'].includes(k))))throw new TypeError('LOCAL_ADVANCED_ARGUMENT_INVALID');
  const x={...a,remember,shareMemory,media,shareMedia,feedback};
  if(mcpIsSharedTextTurn(x))throw new TypeError('LOCAL_ADVANCED_ARGUMENT_INVALID');
- return {...x,persist:remember};
+ return {...x,persist:remember||a.persist};
 }
-const advancedFingerprint=a=>sha(JSON.stringify([a.text,a.remember===true,a.shareMemory===true,a.media??null,a.shareMedia===true,a.feedback??null]));
-export function createSessionChatRuntime({vault=new StateVault(),principal='session-chat-local',provider=null,allowDurable=false,sourceReceipt=null,allowReflectiveRepair=false,compactHostFrame=false,readerHtml=false,allowAdvanced=false,allowFeedback=false,allowProviderMemory=false,allowProviderMedia=false}={}){
+export const advancedFingerprint=a=>{
+ const material=[a.text,a.remember===true,a.shareMemory===true,a.media??null,a.shareMedia===true,a.feedback??null];
+ // Preserve all historical ordinary/legacy-memory advanced fingerprints.
+ // Archive-only advanced requests need a distinct persistence-bound fingerprint.
+ if(a.persist===true&&a.remember!==true)material.push('archive-only-v2');
+ return sha(JSON.stringify(material));
+};
+export function readStatus(a,{mcpExecuted=false}={}){
+ if(!a||typeof a!=='object'||Array.isArray(a)||Object.keys(a).some(k=>!['view','expectedHead','question','goldId','text','facet','observedMode'].includes(k)))throw TypeError('LOCAL_CAPABILITY_INVALID');
+ if(Object.keys(a).length===0)return goldReality({mcpExecuted});
+ if(a.view!=='engineering')throw TypeError('ENGINEERING_VIEW_REQUIRED');
+ let sourceReceipt=null;
+ if(typeof a.expectedHead==='string'){try{sourceReceipt=verifyLocalSource({expectedHead:a.expectedHead});}catch{}}
+ if(a.text!==undefined||a.facet!==undefined||a.observedMode!==undefined){
+  if(typeof a.text!=='string'||typeof a.facet!=='string')throw TypeError('ENGINEERING_FORECAST_REQUIRES_TEXT_AND_FACET');
+  const forecast=engineeringForecast({sourceReceipt,text:a.text,facet:a.facet});
+  return a.observedMode===undefined?forecast:{forecast,reconciliation:engineeringReconcile({forecast,observedMode:a.observedMode,sourceReceipt})};
+ }
+ return engineeringSelfModel({sourceReceipt,question:a.question??null,goldId:a.goldId??null});
+}
+export async function authorizedBacklogExport(a,{vault,principal,allowExport=false,exportAuthorizer=null}){
+ if(!a||typeof a!=='object'||Array.isArray(a)||Object.keys(a).some(k=>k!=='session'))throw TypeError('LOCAL_CAPABILITY_INVALID');
+ const session=a.session??'default';if(typeof session!=='string'||!SESSION.test(session))throw TypeError('LOCAL_SESSION_INVALID');
+ if(!allowExport||!vault.db)throw Error('EXPORT_NOT_AUTHORIZED_OR_NOT_RECORDED');
+ if(typeof exportAuthorizer!=='function'||await exportAuthorizer({principal,session,purpose:'EXPORT_OWN_RECORDED_BACKLOG'})!==true)throw Error('EXPORT_TRUSTED_USER_APPROVAL_REQUIRED');
+ return vault.exportBacklog(principal,session,{approved:true});
+}
+export function createSessionChatRuntime({vault=new StateVault(),principal='session-chat-local',provider=null,allowDurable=false,sourceReceipt=null,allowReflectiveRepair=false,compactHostFrame=false,readerHtml=false,allowAdvanced=false,allowFeedback=false,allowProviderMemory=false,allowProviderMedia=false,allowExport=false,exportAuthorizer=null}={}){
  if(typeof principal!=='string'||!SESSION.test(principal))throw new TypeError('LOCAL_PRINCIPAL_INVALID');
  if(typeof readerHtml!=='boolean')throw new TypeError('LOCAL_READER_OPT_IN_INVALID');
  const fingerprint=a=>commonTextFingerprint(a);
@@ -276,7 +302,7 @@ export function createSessionChatRuntime({vault=new StateVault(),principal='sess
  }
  async function capability(input){
   if(!input||typeof input!=='object'||Array.isArray(input)||Object.keys(input).some(k=>!['event','action','data','ack'].includes(k))||input.event!=='capability'||input.ack!=='CALLER_REQUESTED_LOCAL_READ_ONLY')throw new TypeError('LOCAL_CAPABILITY_INVALID');
-  const projection=readCapability(input.action,input.data,{vault,principal});
+  const projection=input.action==='ikant_status'?readStatus(input.data):input.action==='ikant_export'?await authorizedBacklogExport(input.data,{vault,principal,allowExport,exportAuthorizer}):readCapability(input.action,input.data,{vault,principal});
   return Object.freeze({schema:'ikant-local-capability/1',status:'PASS_SCOPED',action:input.action,projection,new_turn:false,answer:null,oneshell:null,origin:'SESSION_CHAT_LOCAL_NODE',mcp_invoked:false,native_chat_delivery:'NOT_ATTESTED',external_truth:'NOT_ATTESTED'});
  }
  return Object.freeze({turn:input=>turn(input),advancedTurn:input=>turn(input,true),capability,command,reconcile,reconcileAdvanced,exportSession,vault,close(){vault.close();}});
