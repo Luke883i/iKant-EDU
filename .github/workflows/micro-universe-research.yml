@@ -232,6 +232,57 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - run: echo 'Corpus generation and reference replay, not candidate accuracy or independent natural evidence.'
+  comparison:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    outputs:
+      root: ${{ steps.run.outputs.root }}
+      variant: ${{ steps.run.outputs.variant }}
+      strata: ${{ steps.run.outputs.strata }}
+      baseline: ${{ steps.run.outputs.baseline }}
+      issue: ${{ steps.run.outputs.issue }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Locked typed comparison and unscored predecessor turns
+        id: run
+        shell: bash
+        run: |
+          set +e
+          node --test test/micro-universe-locked-comparison.test.mjs > "$RUNNER_TEMP/locked.log" 2>&1
+          rc=$?
+          cat "$RUNNER_TEMP/locked.log"
+          issue="$(grep -m1 '^not ok ' "$RUNNER_TEMP/locked.log" | cut -c 1-140)"
+          detail="$(grep -m1 'error:' "$RUNNER_TEMP/locked.log" | tr -cd '[:print:]' | cut -c 1-100)"
+          printf 'issue=%s\n' "${issue:-NONE} $detail" >> "$GITHUB_OUTPUT"
+          node --input-type=commonjs -e 'const fs=require("fs"),s=fs.readFileSync(process.argv[1],"utf8"),x=s.match(/LOCKED_WITNESS (\{[^\n]+\})/),y=s.match(/BASELINE_CORPUS (\{[^\n]+\})/);if(x){const j=JSON.parse(x[1]);for(const k of ["root","variant","strata"])console.log(k+"="+j[k])}if(y){const j=JSON.parse(y[1]);console.log("baseline="+j.receipts+"/"+j.scored+" "+JSON.stringify(j.modes))}' "$RUNNER_TEMP/locked.log" >> "$GITHUB_OUTPUT"
+          exit "$rc"
+  comparison-witness:
+    needs: comparison
+    if: always()
+    name: "Locked roots ${{ needs.comparison.outputs.root }} variants ${{ needs.comparison.outputs.variant }} / ${{ needs.comparison.outputs.issue }}"
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo 'Paired typed projection only.'
+  comparison-strata:
+    needs: comparison
+    if: always()
+    name: "Strata ${{ needs.comparison.outputs.strata }}"
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo 'Confirmation roots, author-controlled.'
+  comparison-baseline:
+    needs: comparison
+    if: always()
+    name: "Actual baseline ${{ needs.comparison.outputs.baseline }}"
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo 'Native predecessor receipts are unscored, not a U12 comparison.'
   census:
     runs-on: ubuntu-latest
     timeout-minutes: 8
