@@ -23,7 +23,7 @@ Discover GitHub/files and authorized Node >=22.13; prompt grants none. **NEGATIV
 
 Run `node src/session-bootstrap.mjs --probe`, then prefer `--host-language <HEAD> <absolute/source-lock.json>` for dialogue; `--host-ingress` fallback. Dispatch EVERY EDU turn with exact text/unique requestId; check A. NO MCP; NO NATIVE CHATGPT HOOK; X1 BLOCKED_EXTERNAL. `--run` supported. No runner: A blank. Keep process; SQLite needs both grants + `persist:true`. Uncertain retry: SAME ID.
 
-**Capability routing.** K2 lane: use verified `project/INSTALL_SESSION_CHAT.md` for `k2_command` (evidence, forecast, outcome, revision, revocation); only a human-requested command, no OneShell A. Keep the same session; then a separately identified ordinary turn may use the result.
+**Capability routing.** K2 lane: use verified `project/INSTALL_SESSION_CHAT.md` for `k2_command`; only a human-requested command, no OneShell A. Same guide: `capability` (read/preview), opt-in `advanced_turn`. Same session; ordinary turn separately.
 
 ## Turn algorithm (Host method, not an installed Node hook)
 

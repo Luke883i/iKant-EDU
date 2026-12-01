@@ -330,6 +330,14 @@ function renderProductDelivery(x){
  "Le verifiche di distribuzione in CI non attestano un download umano, OAuth reale, un deployment o un client ChatGPT nativo. "+
  "Le baseline e le decisioni storiche restano immutate.\n";
 }
+function renderFunctionalDelivery(o){
+ return "\n## Convergenza operativa — consegna incrementale\n\n"+
+ "**Baseline:** `"+o.base+"` · PR"+o.prior_merge+" merged. Contratto subordinato: `"+o.contract+"`. Stato: `"+o.status+"`.\n\n"+
+ "| ID | Responsabilità | Uscita necessaria |\n| --- | --- | --- |\n"+
+ o.local_order.map(x=>"| "+x.id+" | "+x.title+" | "+x.exit+" |").join("\n")+"\n\n"+
+ "Handoff: `"+o.handoff+"`. "+o.early_study+"\n\n"+
+ "Primo gate globale: `"+o.global_first_open+"`; esterno `"+o.external+"`; rilascio `"+o.release+"`. Le soglie e foglie canoniche storiche restano vincolanti; nessun numero fisso di PR.\n";
+}
 export function renderCanonicalRoadmap(c){
  const f=x=>x.replace(/\|/g,"\\|").replace(/\n/g," ");
  const rows=c.stages.map(x=>"| **"+x.id+" · "+f(x.title)+"** | "+x.status+" | "+f(x.actor)+" | "+f(x.positive)+" |").join("\n");
@@ -345,11 +353,14 @@ export function renderCanonicalRoadmap(c){
  const body=c.refactor_hypothesis?prior+renderCognitiveRefactor(c.refactor_hypothesis):prior;
  const priorText=c.refactor_hypothesis?.continuation?body+renderContinuationPolicy(c.refactor_hypothesis.continuation):body;
  const legacyText=c.refactor_hypothesis?.local_work_policy?priorText+renderLocalWorkPolicy(c.refactor_hypothesis.local_work_policy):priorText;
- return legacyText+(c.product_delivery?renderProductDelivery(c.product_delivery):'');
+ return legacyText+(c.product_delivery?renderProductDelivery(c.product_delivery):'')+(c.functional_delivery?renderFunctionalDelivery(c.functional_delivery):'');
 }
 
 export function verifyCanonicalRoadmap(c,{legacySources=null}={}){
  const errors=[...verifyLocalDeliveryOverlay(c),...verifyK3PreflightOverlay(c),...verifyK3HardeningOverlay(c),...verifyK3ReleaseCandidateOverlay(c),...verifyK4DualSurfaceOverlay(c),...verifyK3RenderOverlay(c)];
+ const functional=c?.functional_delivery;
+ if(functional?.schema!=='ikant-functional-delivery-overlay/1'||functional?.authority!=='SUBORDINATE_TO_CANONICAL_K0_K5'||functional?.base!=='b14c1f8ec87eb8ace5af3ff57638dfc881c5d7c7'||functional?.base_tree!=='181019f771dca38322f374bbc1d40c14a943246a'||functional?.prior_merge!==78||functional?.prior_candidate!=='fb97a0142eabcca79647e797048c766a517171ce'||functional?.planning_model!=='77d16a086e5c78bb795a9f3946485bfd79a8e322'||functional?.contract!=='contracts/functional-access.json'||functional?.status!=='CANDIDATE_PENDING_NATIVE_AND_EXTERNAL'||functional?.handoff!=='EACH_AFFECTED_SLICE'||functional?.external!=='BLOCKED_EXTERNAL'||functional?.release!=='NOT_AUTHORIZED'||functional?.global_first_open!=='K1.REVIEW'||functional?.fixed_pr_count!==false||JSON.stringify(functional?.local_order?.map(x=>x.id))!==JSON.stringify(['4.5.4','4.6','4.7','5','6'])||functional?.local_order?.some(x=>!x.title||!x.exit)||!functional?.early_study?.includes('production integration needs stable common contract'))
+  errors.push('FUNCTIONAL_DELIVERY_FALSE_SCOPE_OR_PROVENANCE');
  const delivery=c?.product_delivery;
  if(delivery?.schema!=='ikant-product-delivery-roadmap-overlay/1'||delivery?.authority!=='SUBORDINATE_TO_CANONICAL_K0_K5'||
     delivery?.base!=='244dc14f5ea73d1b8d686fa303a5246eb521eb72'||delivery?.base_tree!=='d998b0fc6615a0b0dce715b787673ad7a9b5e5e0'||

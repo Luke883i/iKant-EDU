@@ -1018,5 +1018,49 @@
     "external": "BLOCKED_EXTERNAL",
     "edu_requires_render": false,
     "release": "NOT_AUTHORIZED"
+  },
+  "functional_delivery": {
+    "schema": "ikant-functional-delivery-overlay/1",
+    "authority": "SUBORDINATE_TO_CANONICAL_K0_K5",
+    "base": "b14c1f8ec87eb8ace5af3ff57638dfc881c5d7c7",
+    "base_tree": "181019f771dca38322f374bbc1d40c14a943246a",
+    "prior_merge": 78,
+    "prior_candidate": "fb97a0142eabcca79647e797048c766a517171ce",
+    "planning_model": "77d16a086e5c78bb795a9f3946485bfd79a8e322",
+    "contract": "contracts/functional-access.json",
+    "status": "CANDIDATE_PENDING_NATIVE_AND_EXTERNAL",
+    "local_order": [
+      {
+        "id": "4.5.4",
+        "title": "Contratto funzionale comune",
+        "exit": "Shared authorized capability access; each affected slice ships verified source-bound handoff; explicit unresolved local and external leaves."
+      },
+      {
+        "id": "4.6",
+        "title": "Micro-universo cognitivo",
+        "exit": "Minimal ontology, compositional experiments, held-out domains; integrate only incremental benefit or exclude."
+      },
+      {
+        "id": "4.7",
+        "title": "Validazione e contrazione",
+        "exit": "Independent same-LLM/RAG/memory comparisons, causal attribution, quality/cost/risk and remove needless complexity."
+      },
+      {
+        "id": "5",
+        "title": "Accettazione globale",
+        "exit": "All existing K0-K5 AND leaves independently verified; human release decision."
+      },
+      {
+        "id": "6",
+        "title": "Esercizio e manutenzione",
+        "exit": "Backup, rollback and maintenance after acceptance."
+      }
+    ],
+    "handoff": "EACH_AFFECTED_SLICE",
+    "early_study": "4.6 study and isolated prototype may precede local completion; production integration needs stable common contract and demonstrated marginal benefit.",
+    "external": "BLOCKED_EXTERNAL",
+    "release": "NOT_AUTHORIZED",
+    "global_first_open": "K1.REVIEW",
+    "fixed_pr_count": false
   }
 }

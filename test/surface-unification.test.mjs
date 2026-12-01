@@ -28,7 +28,10 @@ const rpc=(r,name,args)=>r.handle({jsonrpc:'2.0',id:1,method:'tools/call',params
 const call=async(r,a)=>{const x=await rpc(r,'ikant_k2',a);assert.ok(!x.error,JSON.stringify(x.error));return x.result.structuredContent;};
 test('Surface frozen: exact oracle and historical owners',()=>{
  assert.equal(git('hash-object','test/surface-unification.test.mjs'),c.oracle_blob);
- for(const [path,sha] of Object.entries(c.unchanged_blobs))assert.equal(git('hash-object',path),sha);
+ for(const [path,sha] of Object.entries(c.unchanged_blobs)){
+  assert.equal(git('rev-parse',c.base+':'+path),sha);
+  assert.equal(git('hash-object',path),c.authorized_successor?.[path]??sha);
+ }
  assert.equal(c.external,'BLOCKED_EXTERNAL');assert.equal(c.next,'4.4-fork:B');
 });
 test('Surface default: no K2 tool without explicit local operator gate',async()=>{
