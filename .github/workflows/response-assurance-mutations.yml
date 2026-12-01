@@ -3,6 +3,10 @@ on:
   pull_request:
     paths:
       - 'src/core.mjs'
+      - 'src/faculties.mjs'
+      - 'test/semantic-generalization.test.mjs'
+      - 'contracts/semantic-generalization.json'
+      - 'scripts/falsify-semantic-generalization.mjs'
       - 'test/structured-cognitive-voice.test.mjs'
       - 'contracts/structured-cognitive-voice.json'
       - 'scripts/falsify-structured-cognitive-voice.mjs'
@@ -49,6 +53,12 @@ jobs:
         env:
           IKANT_ISOLATED_MUTATION_RUNNER: '1'
         run: node scripts/falsify-structured-cognitive-voice.mjs
+      - name: Semantic generalization native oracles
+        run: node --test test/semantic-generalization.test.mjs
+      - name: Semantic generalization physical source falsification
+        env:
+          IKANT_ISOLATED_MUTATION_RUNNER: '1'
+        run: node scripts/falsify-semantic-generalization.mjs
 
   source-census-diagnostic:
     name: Compute exact source census receipt

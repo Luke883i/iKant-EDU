@@ -2642,5 +2642,34 @@
         "reason": "Preserve historical hostile-input oracle and independently exercise server renderer preflight on valid structured voice by isolated renderer fault; distinguish precommit protection from core rejection."
       }
     ]
+  },
+  "semantic_generalization_source_transitions": {
+    "schema": "ikant-semantic-generalization-source-transitions/1",
+    "status": "SOURCE_SCOPED_PENDING_FINAL_SHA_NATIVE",
+    "source_base_sha": "4c0ff5061da2d734be3dde8fde38f24a9defb218",
+    "external_release": "BLOCKED_EXTERNAL",
+    "files": [
+      {
+        "path": "src/core.mjs",
+        "baseline_blob_sha": "5d9c39fc64a8e68df87a972f8c1b698bc98043d3",
+        "previous_active_blob_sha": "089318554f65f537feadf69d186a2de148f5431b",
+        "allowed_blob_sha": "d86d2904d7da349c0b6a9452daf8ca9b99c9c7c2",
+        "reason": "Bounded shared semantic relevance; preserve exact historical provenance and current consumer closure."
+      },
+      {
+        "path": "src/faculties.mjs",
+        "baseline_blob_sha": "053ae91ff40a344292fa84f72ff174b7ccf40da6",
+        "previous_active_blob_sha": "053ae91ff40a344292fa84f72ff174b7ccf40da6",
+        "allowed_blob_sha": "56959b534abd7cfa434afa184df2aafae62465d2",
+        "reason": "Bounded shared semantic relevance; preserve exact historical provenance and current consumer closure."
+      },
+      {
+        "path": "src/cognitive-backlog.mjs",
+        "baseline_blob_sha": "59f28900a594336979bb104b1faad8d34230c9da",
+        "previous_active_blob_sha": "9531d743bcc52f740e087c708bbb4e29d4c0bad3",
+        "allowed_blob_sha": "e4521b41c9f9994444b235bbd522dfcd29947d66",
+        "reason": "Bounded shared semantic relevance; preserve exact historical provenance and current consumer closure."
+      }
+    ]
   }
 }
