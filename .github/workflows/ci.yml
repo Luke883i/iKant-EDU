@@ -4,6 +4,49 @@ on: [push, pull_request]
 permissions:
   contents: read
 jobs:
+  roadmap-alignment:
+    name: Roadmap alignment governance
+    runs-on: ubuntu-latest
+    outputs:
+      summary: ${{ steps.verify.outputs.summary }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Native comparator and physical counterexamples
+        run: node --test test/roadmap-alignment.test.mjs
+      - name: Verify committed roadmap reconciliation against actual PR base
+        id: verify
+        env:
+          PR_BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          if [ "$GITHUB_EVENT_NAME" = pull_request ]; then
+            test -n "$PR_BASE"
+            node scripts/roadmap-alignment.mjs --verify --base="$PR_BASE" > "$RUNNER_TEMP/roadmap-alignment.json"
+          else
+            node scripts/roadmap-alignment.mjs --verify > "$RUNNER_TEMP/roadmap-alignment.json"
+          fi
+          node scripts/roadmap-alignment.mjs --inventory > "$RUNNER_TEMP/roadmap-references.json"
+          node scripts/canonical-roadmap-check.mjs --check
+          node --input-type=commonjs -e 'const r=require(process.argv[1]),i=require(process.argv[2]);console.log("summary="+[r.report.base_gaps.length,r.report.candidate_gaps.length,i.tracked,i.text,i.candidates.length,i.missing_explicit.length].join("/")+" "+r.next_local+" "+r.global_first_open)' "$RUNNER_TEMP/roadmap-alignment.json" "$RUNNER_TEMP/roadmap-references.json" >> "$GITHUB_OUTPUT"
+      - name: Upload source-bound roadmap evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: roadmap-governance-${{ github.sha }}
+          path: |
+            ${{ runner.temp }}/roadmap-alignment.json
+            ${{ runner.temp }}/roadmap-references.json
+          retention-days: 7
+  roadmap-alignment-witness:
+    needs: roadmap-alignment
+    name: "Roadmap gaps/base-candidate and inventory ${{ needs.roadmap-alignment.outputs.summary }}"
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "Source-bound structured comparison only; not chat or external approval."
   test:
     outputs:
       first_failure: ${{ steps.native_diag.outputs.first_failure }}

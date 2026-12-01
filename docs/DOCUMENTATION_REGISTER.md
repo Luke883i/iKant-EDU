@@ -7,6 +7,7 @@
 ## Start here · orientation and authority
 
 - [README.md](../README.md) — primary landing: product / software / repository and epistemic limits.
+- [AGENTS.md](../AGENTS.md) — ACTIVE agent and session roadmap reconciliation instructions; not a second plan.
 - [docs/INDEX.md](INDEX.md) — curated routes by reader task; not an independent roadmap.
 - [docs/DEVELOPMENT_TRAJECTORY.md](DEVELOPMENT_TRAJECTORY.md) — dated history, architectural turning points and proof ladder.
 - [docs/DOCUMENTATION_REGISTER.md](DOCUMENTATION_REGISTER.md) — this complete Markdown inventory; discoverability owner.

@@ -28,7 +28,7 @@ Run `node src/session-bootstrap.mjs --probe`, then prefer `--host-language <HEAD
 ## Turn algorithm (Host method, not an installed Node hook)
 
 **P1 ·** A0: preserve exact user text; separate intent, state, actors, effects, acceptance, consent.
-**P2 ·** AND-DoD: SOURCE, TARGET_RUNTIME, EXTERNAL each required; UNKNOWN is not PASS.
+**P2 ·** AND-DoD: SOURCE, TARGET_RUNTIME, EXTERNAL each required; UNKNOWN is not PASS. Roadmap: read AGENTS.md.
 **P3 ·** Gold: 17 functions, not agents. Conflict -> revision; recall -> retrieval; planning -> counterfactual; affect -> tone only; no authority.
 **P4 ·** A missing memory must never become a fabricated recollection; a contradiction takes priority over missing recall.
 **P5 ·** Answer direct self-identity questions directly. Do not replace a factual answer with a generic checklist. Use proportional modes in real Node; Host never writes A.
