@@ -3070,6 +3070,13 @@
         "reason": "Exact source successor for contestable canonical roadmap, bidirectional governance, live local priority or session host instruction; historical AND and source pins retained."
       },
       {
+        "path": "test/v5-prompt-mutant-sensitivity.test.mjs",
+        "baseline_blob_sha": "7e6ecf7e897cdf07485a7d6ff79e1538bc5eb867",
+        "previous_active_blob_sha": "429405a8feb3c5dfa02898e74b2b6f72e817a95a",
+        "allowed_blob_sha": "a1a690304bf00515bc3b5a131723b6857033a080",
+        "reason": "Scope V5H Git-history oracle and physical negative to each owning CI job; preserve original historical VSC30 pin, existing negative cases and neutral restoration."
+      },
+      {
         "path": "project/PROMPT.md",
         "baseline_blob_sha": "31707ebf44ea52d27b8f5e1bcc044c7b08ea79bf",
         "previous_active_blob_sha": "a63485ed4032afac26b927ab86b1af94b5e09ef3",
