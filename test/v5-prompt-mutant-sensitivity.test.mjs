@@ -44,6 +44,10 @@ function verifyNativeCiCoverage(workflow,historical){
  assert.match(historical,/assert\.equal\(git\('rev-parse',PIN\+'\^\{commit\}'\),PIN\)/);
  assert.match(historical,/assert\.equal\(git\('rev-parse',PIN\+':src\/core\.mjs'\),CORE\)/);
  assert.match(historical,/writeFileSync\(join\(wt,'src\/core\.mjs'\),bytes\)/);
+ assert.match(historical,/const FACULTIES='053ae91ff40a344292fa84f72ff174b7ccf40da6'/);
+ assert.match(historical,/assert\.equal\(git\('rev-parse',PIN\+':src\/faculties\.mjs'\),FACULTIES\)/);
+ assert.match(historical,/writeFileSync\(join\(wt,'src\/faculties\.mjs'\),facultiesBytes\)/);
+ assert.match(historical,/assert\.equal\(result\.source_blobs\.faculties,FACULTIES\)/);
  assert.match(workflow,/v5-reviewed-30-analysis\.json/);
  assert.match(workflow,/actions\/upload-artifact@v4/);
  for(const owner of ['e2e.test.mjs','pr3-contract.test.mjs','v5-v3-recovery.test.mjs',
@@ -72,6 +76,8 @@ test('V5H CI negative: logging must not mask failure; historical VSC30 pin canno
   [workflow.replace('node scripts/v5-review-30-historical.mjs','node scripts/v5-review-30.mjs'),historical],
   [workflow.replace('npm run falsify','npm run fake-green'),historical],
   [workflow,historical.replace("const CORE='e714db3b09798772302f113786b321b7f2ca05cb'","const CORE='0000000000000000000000000000000000000000'")],
+  [workflow,historical.replace("const FACULTIES='053ae91ff40a344292fa84f72ff174b7ccf40da6'","const FACULTIES='0000000000000000000000000000000000000000'")],
+  [workflow,historical.replace("writeFileSync(join(wt,'src/faculties.mjs'),facultiesBytes)","void facultiesBytes")],
  ];
  for(const [altered,source] of bad)assert.throws(()=>verifyNativeCiCoverage(altered,source));
 });

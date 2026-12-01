@@ -2669,6 +2669,34 @@
         "previous_active_blob_sha": "9531d743bcc52f740e087c708bbb4e29d4c0bad3",
         "allowed_blob_sha": "e4521b41c9f9994444b235bbd522dfcd29947d66",
         "reason": "Bounded shared semantic relevance; preserve exact historical provenance and current consumer closure."
+      },
+      {
+        "path": "scripts/v5-review-30-historical.mjs",
+        "baseline_blob_sha": "bb35dde3e9db7ddbd816425320ffc3e9d8c74748",
+        "previous_active_blob_sha": "bb35dde3e9db7ddbd816425320ffc3e9d8c74748",
+        "allowed_blob_sha": "64578a6679d9ffe03998db2e6a364c79103d32e7",
+        "reason": "Restore and verify both pinned historical cognitive sources for VSC30 replay and physical falsification; do not repin reviewed evidence to current faculties."
+      },
+      {
+        "path": "test/v5-review-30.test.mjs",
+        "baseline_blob_sha": "44d2c9a73c65b3ed7151e296f4cb0708c7382aaf",
+        "previous_active_blob_sha": "44d2c9a73c65b3ed7151e296f4cb0708c7382aaf",
+        "allowed_blob_sha": "7ce1939419f91eea483d41f919eb6f6e84f854be",
+        "reason": "Restore and verify both pinned historical cognitive sources for VSC30 replay and physical falsification; do not repin reviewed evidence to current faculties."
+      },
+      {
+        "path": "test/falsify.mjs",
+        "baseline_blob_sha": "d0e18097f44044bfe6bc89b20b75548eab8965d0",
+        "previous_active_blob_sha": "6f8c045a419e2e08626cb6eb0b1a26236b88d143",
+        "allowed_blob_sha": "cd92a07e910d1bcb71dfbbbd5491d6c1d964baeb",
+        "reason": "Restore and verify both pinned historical cognitive sources for VSC30 replay and physical falsification; do not repin reviewed evidence to current faculties."
+      },
+      {
+        "path": "test/v5-prompt-mutant-sensitivity.test.mjs",
+        "baseline_blob_sha": "7e6ecf7e897cdf07485a7d6ff79e1538bc5eb867",
+        "previous_active_blob_sha": "7e6ecf7e897cdf07485a7d6ff79e1538bc5eb867",
+        "allowed_blob_sha": "429405a8feb3c5dfa02898e74b2b6f72e817a95a",
+        "reason": "Restore and verify both pinned historical cognitive sources for VSC30 replay and physical falsification; do not repin reviewed evidence to current faculties."
       }
     ]
   }

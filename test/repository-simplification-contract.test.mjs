@@ -129,7 +129,11 @@ function validate(c){
  const expectedSemantic=new Map([
   ['src/core.mjs',['089318554f65f537feadf69d186a2de148f5431b','d86d2904d7da349c0b6a9452daf8ca9b99c9c7c2']],
   ['src/faculties.mjs',['053ae91ff40a344292fa84f72ff174b7ccf40da6','56959b534abd7cfa434afa184df2aafae62465d2']],
-  ['src/cognitive-backlog.mjs',['9531d743bcc52f740e087c708bbb4e29d4c0bad3','e4521b41c9f9994444b235bbd522dfcd29947d66']]
+  ['src/cognitive-backlog.mjs',['9531d743bcc52f740e087c708bbb4e29d4c0bad3','e4521b41c9f9994444b235bbd522dfcd29947d66']],
+  ['scripts/v5-review-30-historical.mjs',['bb35dde3e9db7ddbd816425320ffc3e9d8c74748','64578a6679d9ffe03998db2e6a364c79103d32e7']],
+  ['test/v5-review-30.test.mjs',['44d2c9a73c65b3ed7151e296f4cb0708c7382aaf','7ce1939419f91eea483d41f919eb6f6e84f854be']],
+  ['test/falsify.mjs',['6f8c045a419e2e08626cb6eb0b1a26236b88d143','cd92a07e910d1bcb71dfbbbd5491d6c1d964baeb']],
+  ['test/v5-prompt-mutant-sensitivity.test.mjs',['7e6ecf7e897cdf07485a7d6ff79e1538bc5eb867','429405a8feb3c5dfa02898e74b2b6f72e817a95a']]
  ]);
  if(semantic?.schema!=='ikant-semantic-generalization-source-transitions/1'||semantic?.status!=='SOURCE_SCOPED_PENDING_FINAL_SHA_NATIVE'||
     semantic?.source_base_sha!=='4c0ff5061da2d734be3dde8fde38f24a9defb218'||semantic?.external_release!=='BLOCKED_EXTERNAL'||!Array.isArray(semantic?.files)||semantic.files.length!==expectedSemantic.size)
