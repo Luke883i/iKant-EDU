@@ -1340,11 +1340,12 @@ function dialogueCompositionAnswer(msg,state,now){
  const en=modelQueryEn.exec(msg),it=en?null:modelQueryIt.exec(msg);
  if(!en&&!it)return null;
  const m=en??it,model=m[1].toLowerCase(),a=modelEntity(m[en?3:2]),b=modelEntity(m[en?4:3]);
- const license=new Set(['DEPENDS_ON',...(en?.[2]===' with parts'?['PART_OF']:en?.[2]===' with constraints'?['CONSTRAINS']:[])]);
+ const license=new Set(['DEPENDS_ON',...(en?.[2]?.toLowerCase()===' with parts'?['PART_OF']:en?.[2]?.toLowerCase()===' with constraints'?['CONSTRAINS']:[])]);
  const answer=(status,proof=[],contrary=[])=>{
   const labels=it?{DERIVED:'Nel modello dichiarato esiste una derivazione supportata.',CONTESTED:'Nel modello dichiarato la conclusione e contestata.',UNKNOWN:'Le evidenze dichiarate non determinano la conclusione.'}:{DERIVED:'In the stated model a supported derivation exists.',CONTESTED:'In the stated model the conclusion is contested.',UNKNOWN:'The stated evidence does not determine the conclusion.'};
   const sourceIds=xs=>[...new Set(xs.map(e=>e.source))].sort().join(', ');
-  return labels[status]+(proof.length?(it?' Fonti attribuite: ':' Attributed sources: ')+sourceIds(proof)+'.':'')+(contrary.length?(it?' Fonti contrarie: ':' Contrary sources: ')+sourceIds(contrary)+'.':'')+(it?' Nessuna verita esterna attestata.':' No external truth attested.');
+  const text=labels[status]+(proof.length?(it?' Fonti attribuite: ':' Attributed sources: ')+sourceIds(proof)+'.':'')+(contrary.length?(it?' Fonti contrarie: ':' Contrary sources: ')+sourceIds(contrary)+'.':'')+(it?' Nessuna verita esterna attestata.':' No external truth attested.');
+  return text.length<=MAX_IKANT_RESPONSE_UTF16?text:labels.UNKNOWN+(it?' Nessuna verita esterna attestata.':' No external truth attested.');
  };
  if(a===b)return answer('UNKNOWN');
  const live=e=>e.sourceType!=='inference'&&!sourceStale(e,finiteDate(now))&&!(state.revokedSourceAliases??[]).includes(e.key)&&!(e.sourceFingerprint&&(state.revokedSourceFingerprints??[]).includes(e.sourceFingerprint));
