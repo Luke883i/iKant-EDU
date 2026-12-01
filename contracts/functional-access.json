@@ -1,0 +1,47 @@
+{
+  "schema": "ikant-functional-access/1",
+  "authority": "SUBORDINATE_TO_CANONICAL_K0_K5",
+  "base": "b14c1f8ec87eb8ace5af3ff57638dfc881c5d7c7",
+  "base_tree": "181019f771dca38322f374bbc1d40c14a943246a",
+  "oracle_blob": "0c0735d997671038cce4592f5604f92bd40ee4ab",
+  "unchanged_blobs": {
+    "src/core.mjs": "04d1fff12be80eee85cc309a26a3c37bc77fbf58",
+    "src/faculties.mjs": "bec837f37a702cab9d3764337defbc48fdd5776c"
+  },
+  "abstract_dod": "Authorized existing cognitive operations are accessible through one common local contract without a second writer, with source-bound handoff and explicit unsupported or external boundaries.",
+  "leaves": [
+    {
+      "id": "F01",
+      "oracle": "Seven read/preview operations with same projections, no writes, and rejection of forged fields."
+    },
+    {
+      "id": "F02",
+      "oracle": "Advanced local turn media and attributed feedback same core, same receipt, exact state, retry and changed-input rejection."
+    },
+    {
+      "id": "F03",
+      "oracle": "Operator gates for advanced turns, provider sharing, feedback, persistence, no public expansion."
+    },
+    {
+      "id": "F04",
+      "oracle": "Verified current ZIP, prompt <=8000 bytes, real Node read and advanced turn."
+    },
+    {
+      "id": "F05",
+      "oracle": "Preserve K2 parity and previous source genealogy; physical lesions and global CI."
+    }
+  ],
+  "limits": [
+    "Native Host and actual public MCP BLOCKED_EXTERNAL",
+    "Legacy evidence superseded by K2 for new typed operations",
+    "Export requires separately trusted authorizer; no model export authority",
+    "Advanced archive persist:true not qualified in this slice; plain persist remains unchanged",
+    "Provider sharing positive and durable remember require separate positive witness",
+    "Status engineering Git-only and diary delivery are distinct route-specific capabilities"
+  ],
+  "external": "BLOCKED_EXTERNAL",
+  "promotion": "NOT_AUTHORIZED",
+  "next": "4.6 Micro-universo cognitivo",
+  "delivery": "Every affected capability slice includes current source-bound handoff and prompt delta if needed; no separate recurrent handoff stage.",
+  "rollback": "Revert slice and provenance together, regenerate bundle; no state migration."
+}
