@@ -22,7 +22,7 @@ const canonical=hits=>[...hits].sort((a,b)=>a.id.localeCompare(b.id));
 const P='ranking',S='one',NOW='2026-12-01T12:00:00.000Z';
 function memory(){
  let s=core.initialState(P,S);
- for(const [id,text] of [['opposite','Service atlas is not available'],['target','Service atlas is available'],['noise','Service atlas is available yesterday'],['other','Service orion is available']])
+ for(const [id,text] of [['target','Service atlas is available'],['noise','Service atlas is available yesterday'],['opposite','Service atlas is not available'],['other','Service orion is available']])
   s=core.recordMemory(s,{id,text,supports:[]},P,S).state;
  return s;
 }
