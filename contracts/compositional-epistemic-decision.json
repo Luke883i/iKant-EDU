@@ -43,7 +43,12 @@
   "oracle_hardening": {
     "old_blob": "cf013619e8da2765b339baa2844dafcab6061569",
     "new_blob": "6b355f420f5023a2834f33094f11cf75178c6df5",
-    "reason": "Shared output formatter allowed ambiguity mutant to survive targeted paired comparison; add independent exact transfer label assertion against preexisting explicit mapping cardinalities. No candidate, reference, corpus, thresholds or original labels changed. Rerun required."
+    "reason": "Shared output formatter allowed ambiguity mutant to survive targeted paired comparison; add independent exact transfer label assertion against preexisting explicit mapping cardinalities. No candidate, reference, corpus, thresholds or original labels changed. Rerun required.",
+    "rerun": {
+      "head": "f5667ce15f7c3c1a024229199f65d5e42c596d12",
+      "run": 46756966976,
+      "result": "AMBIGUITY_KILLED; ALL_14_KILLED"
+    }
   },
   "promotion": "REFUTED_IN_TYPED_SCOPE_NO_MARGINAL_BENEFIT; ACTUAL_C_E_GATE_NOT_RUN",
   "limits": [
@@ -64,12 +69,33 @@
     "P07": "PASS_SCOPED_TYPED_EQUAL_INFORMATION",
     "P08": "NOT_RUN_ACTUAL_GATE; REFUTED_TYPED_GAIN",
     "P09": "NOT_RUN",
-    "P10": "REFUTED_INITIAL_SURVIVOR; RERUN_REQUIRED",
+    "P10": "PASS_SCOPED_14_SELECTED_PHYSICAL_LESIONS; ORIGINAL_U14_NOT_CLOSED",
     "P11": "PASS_SCOPED_NO_RUNTIME_CHANGE; PRODUCT_DELIVERY_NOT_RUN",
     "P12": "NOT_RUN_FINAL_CI_AND_ROLLBACK",
     "P13": "BLOCKED_EXTERNAL",
     "P14": "BLOCKED_EXTERNAL"
   },
   "next": "Avoid further identical-information typed experiments as proof of product benefit. Freeze actual final-answer oracle and compare natural-language evidence interpretation/recurrent revision on real turns with same resources; integrate only if prospective C/E and G pass. If neither route can win against competent simpler architecture, exclude the new engine.",
-  "rollback": "Revert research-only slice and exact census receipt; no state migration."
+  "rollback": "Revert research-only slice and exact census receipt; no state migration.",
+  "corrected_observed": {
+    "head": "f5667ce15f7c3c1a024229199f65d5e42c596d12",
+    "run": 46756966976,
+    "native_job": "SUCCESS",
+    "physical_selected": 14,
+    "physical_killed": 14,
+    "survivors": [],
+    "root_correct_B": 240,
+    "root_correct_C": 240,
+    "stage_correct_B": 720,
+    "stage_correct_C": 720,
+    "wins": 0,
+    "losses": 0,
+    "unsupported_B": 0,
+    "unsupported_C": 0,
+    "false_abstention_B": 0,
+    "false_abstention_C": 0,
+    "actual_predecessor_receipts": 240,
+    "actual_predecessor_scored": 0,
+    "decision": "NO_INCREMENTAL_COGNITIVE_OR_EPISTEMIC_BENEFIT_DEMONSTRATED_IN_TYPED_SCOPE"
+  }
 }
