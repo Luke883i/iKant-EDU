@@ -43,7 +43,7 @@ jobs:
           const attacks=[
             ['gate','allowLocalK2===true?createSessionChatRuntime','true?createSessionChatRuntime','Surface default:'],
             ['owner','const observed=await localK2(a);','const observed=await localK2({...a,session:"wrong_scope"});','Surface K2:'],
-            ['origin',"origin:'LOCAL_MCP_SOFTWARE',mcp_invoked:true","origin:'SESSION_CHAT_LOCAL_NODE',mcp_invoked:false",'Surface K2:'],
+            ['origin',"// The command owner is reused, not a second transaction or state writer.\n      return Object.freeze({...observed,origin:'LOCAL_MCP_SOFTWARE',mcp_invoked:true});","// The command owner is reused, not a second transaction or state writer.\n      return Object.freeze({...observed,origin:'SESSION_CHAT_LOCAL_NODE',mcp_invoked:false});",'Surface K2:'],
             ['catalog','const availableTools=localK2?[...TOOLS,LOCAL_K2_TOOL]:TOOLS;','const availableTools=TOOLS;','Surface K2:']
           ];
           const run=pattern=>spawnSync(process.execPath,['--test','--test-name-pattern='+pattern,'test/surface-unification.test.mjs'],{encoding:'utf8',timeout:120000,maxBuffer:2**20});

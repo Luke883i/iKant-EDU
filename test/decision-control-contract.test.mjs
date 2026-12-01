@@ -22,7 +22,8 @@ test('DECISION-CONTRACT source and governance invariants use real target owners'
 });
 test('DECISION-CONTRACT actual Git blob IDs pin the unchanged core and sole StateVault',()=>{
  const [a]=snapshot();const root=new URL('../',import.meta.url);
- for(const [path,sha] of [['src/core.mjs',a.source_lock.active_ranked_core_blob],['src/store.mjs',a.source_lock.active_state_vault_blob]]){
+ assert.equal(execFileSync('git',['rev-parse',a.source_lock.dialogue_core_successor_base+':src/core.mjs'],{cwd:root,encoding:'utf8'}).trim(),a.source_lock.active_ranked_core_blob);
+ for(const [path,sha] of [['src/core.mjs',a.source_lock.active_dialogue_core_blob],['src/store.mjs',a.source_lock.active_state_vault_blob]]){
   const actual=execFileSync('git',['hash-object',path],{cwd:root,encoding:'utf8'}).trim();
   assert.equal(actual,sha,'CORE_OR_WRITER_BLOB_CHANGED:'+path);
  }
@@ -96,3 +97,5 @@ test('DECISION-CONTRACT negative semantics: 39 independent contract lesions are 
  }
  assert.equal(samples.length,39);
 });
+
+test('DECISION-CONTRACT dialogue successor cannot forge source epoch',()=>{for(const p of ['source_lock.active_dialogue_core_blob','source_lock.dialogue_core_successor_base'])assert.ok(inspectContracts(...mut(0,p,'0'.repeat(40))).includes('DIALOGUE_CORE_SUCCESSOR_PIN'));});

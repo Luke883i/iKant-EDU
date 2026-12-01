@@ -59,7 +59,9 @@
     "semantic_core_successor_base": "4c0ff5061da2d734be3dde8fde38f24a9defb218",
     "voice_core_successor_base": "2010805720f9b9432b2ad46f9e3e7944e1f0a078",
     "previous_integrated_core_blob": "6a6f7c3d600fdcaa1250062333e494f2aa0abbdf",
-    "previous_response_bound_core_blob": "199a30f5ee54368c49d9fefba3be9181f6458124"
+    "previous_response_bound_core_blob": "199a30f5ee54368c49d9fefba3be9181f6458124",
+    "active_dialogue_core_blob": "1c3608e3a38a64411867b0c1c47c10aad9f0747f",
+    "dialogue_core_successor_base": "16cdf7e21b32972fab172f96560a983e16d544b9"
   },
   "runtime_owner": {
     "turn": "src/core.mjs::cognitiveTurn",
