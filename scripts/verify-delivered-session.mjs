@@ -28,7 +28,8 @@ export function verifyDeliveredSession({archive,head,digest}){
   const lines=child.stdout.trim().split('\n').map(JSON.parse);
   assert.equal(lines.length,4);assert.equal(lines[0].expected_head,head);
   for(const [i,row] of lines.slice(1,3).entries()){
-   assert.equal(row.status,'PASS_SCOPED');assert.equal(row.receipt.turn,i+1);
+   assert.equal(row.status,'PASS_SCOPED');assert.equal(row.owner_receipt.turn,i+1);
+   assert.equal(row.source_git_head,head);
    assert.ok(row.oneshell.slots.A.trim());assert.equal(row.oneshell.slots.A,row.visual.slots.A);
    assert.equal(row.native_chat_delivery,'NOT_ATTESTED');assert.equal(row.mcp_invoked,false);
   }
