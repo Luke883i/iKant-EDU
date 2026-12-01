@@ -993,5 +993,30 @@
     "user_reported_edu": "DONE_REPORTED_NOT_INDEPENDENTLY_ATTESTED",
     "next_external_step": "K3.STAGING_EXTERNAL_GATE",
     "no_second_roadmap": true
+  },
+  "product_delivery": {
+    "schema": "ikant-product-delivery-roadmap-overlay/1",
+    "authority": "SUBORDINATE_TO_CANONICAL_K0_K5",
+    "base": "244dc14f5ea73d1b8d686fa303a5246eb521eb72",
+    "base_tree": "d998b0fc6615a0b0dce715b787673ad7a9b5e5e0",
+    "contract": "contracts/product-delivery.json",
+    "status": "PENDING_FINAL_SHA_NATIVE",
+    "qualification": "MERGED_PASS_SCOPED",
+    "baseline_evidence": {
+      "qualification_run": 46687544928,
+      "build_run": 46689717724,
+      "handoff_run": 46689717047
+    },
+    "local_order": [
+      "Ricevute e provenienza",
+      "Identità e fiducia",
+      "EDU Project",
+      "Render",
+      "MCP ChatGPT"
+    ],
+    "global_first_open": "K1.REVIEW",
+    "external": "BLOCKED_EXTERNAL",
+    "edu_requires_render": false,
+    "release": "NOT_AUTHORIZED"
   }
 }

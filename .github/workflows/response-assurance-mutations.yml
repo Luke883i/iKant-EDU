@@ -3,6 +3,14 @@ on:
   pull_request:
     paths:
       - 'src/core.mjs'
+      - '.github/workflows/product-delivery.yml'
+      - '.github/workflows/k1-provenance.yml'
+      - '.github/workflows/session-handoff.yml'
+      - 'scripts/verify-delivered-session.mjs'
+      - 'contracts/product-delivery.json'
+      - 'test/product-delivery.test.mjs'
+      - 'scripts/product-delivery-check.mjs'
+      - 'scripts/falsify-product-delivery.mjs'
       - 'test/cognitive-qualification.test.mjs'
       - 'contracts/cognitive-qualification.json'
       - 'scripts/cognitive-qualification-check.mjs'
