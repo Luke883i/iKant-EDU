@@ -1,0 +1,65 @@
+{
+  "schema": "ikant-scientific-validation/1",
+  "title": "Validazione scientifica",
+  "authority": "SUBORDINATE_TO_CANONICAL_K0_K5",
+  "base": "2cb3ac1f31db61b22c1cbaf1fd5b87bac5ff0cc1",
+  "base_tree": "3e402a986457e1e178c6cbb4347fe4684eba8bf0",
+  "protocol": {
+    "path": "scripts/semantic-study-protocol.mjs",
+    "blob": "9bf54d47bc275a9a00ec47f469a69e80b5e82cf8",
+    "roots": 10000,
+    "operators": 20,
+    "styles": 5,
+    "cases_per_campaign": 1000000,
+    "shards": 4,
+    "campaigns": [
+      "proposition",
+      "retrieval",
+      "focus",
+      "revision",
+      "decision"
+    ],
+    "labels": "AUTHOR_DEFINED_TYPED_SYNTHETIC_NOT_INDEPENDENT",
+    "unique": "DISTINCT_MUTATED_INPUTS_NOT_INDEPENDENT_NATURAL_TASKS",
+    "comparators": "Lexical control; separately implemented deterministic semantic comparator; actual product primitives; current/ablated gate where specified"
+  },
+  "logic": "SOURCE AND TARGET_RUNTIME AND EXTERNAL",
+  "engineering_logic": "SOURCE AND TARGET_RUNTIME",
+  "external": "BLOCKED_EXTERNAL",
+  "new_writers": 0,
+  "promotion": "NOT_AUTHORIZED",
+  "scientific_winner": "NOT_ATTESTED",
+  "abstract_dod": "Evaluate actual bounded cognitive mechanisms against preregistered semantic mutations, competent independent-code comparators and negative controls; disclose losses, abstentions, uncertainty and reproducibility without inferring natural-task superiority or granting authority.",
+  "leaves": [
+    {
+      "id": "protocol",
+      "title": "Protocollo sperimentale",
+      "oracle": "Frozen generator blob; deterministic typed labels; unique inputs within each root; no target-output-derived labels; per-shard range exact."
+    },
+    {
+      "id": "comparison",
+      "title": "Confronto competitivo",
+      "oracle": "Five distinct actual product-primitive campaigns, one million executions each; independent-code comparator sees raw text/state only; ablated control; record paired wins/losses and complete modes."
+    },
+    {
+      "id": "benefit",
+      "title": "Misurazione del beneficio",
+      "oracle": "Disjoint outcome ledger, disagreement, known-label abstentions, unresolved labels, safety/authority invariants, per-family results and reproducible digests; no forced winner."
+    }
+  ],
+  "thresholds": {
+    "cases": 5000000,
+    "coverage": 1,
+    "source_mutant_survivors": 0,
+    "unauthorized_control_or_state_effects": 0,
+    "ledger_partition_errors": 0,
+    "replay_mismatches": 0,
+    "native_regressions": 0,
+    "product_accuracy_threshold": "NONE_MEASURE_NOT_FORCE_WIN"
+  },
+  "external_oracles": [
+    "At least 400 independent natural root tasks, two human annotators plus adjudication; same LLM/provider with competent RAG and memory baselines, blinded and clustered uncertainty; preregistered utility and risk limits.",
+    "Actual platform and operator consent, deployment, independent review and no scientific promotion from synthetic cases."
+  ],
+  "rollback": "Revert research/assurance additions; no runtime owner, state, model, provider or admission policy change."
+}
