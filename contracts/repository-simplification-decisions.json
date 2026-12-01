@@ -2735,5 +2735,48 @@
         "reason": "Preserve all original W2 digests via pinned predecessor replay of the ablate case; verify current causal correction, unchanged state/answer and exact field-level differences."
       }
     ]
+  },
+  "product_delivery_source_transitions": {
+    "schema": "ikant-product-delivery-source-transitions/1",
+    "status": "SOURCE_SCOPED_PENDING_FINAL_SHA_NATIVE",
+    "source_base_sha": "244dc14f5ea73d1b8d686fa303a5246eb521eb72",
+    "external_release": "BLOCKED_EXTERNAL",
+    "files": [
+      {
+        "path": ".github/workflows/k1-provenance.yml",
+        "baseline_blob_sha": "1dbd68c40811f4346b22ff6e71270326cdd3376a",
+        "previous_active_blob_sha": "1dbd68c40811f4346b22ff6e71270326cdd3376a",
+        "allowed_blob_sha": "95fe3f9592bbc3de62f0aca232f80f7b103b70e6",
+        "reason": "Independent distributed package verification or canonical delivery evidence projection; no production authority."
+      },
+      {
+        "path": ".github/workflows/session-handoff.yml",
+        "baseline_blob_sha": "7a6e4a2ca35969b41899c06f46c99a21fa73fa8c",
+        "previous_active_blob_sha": "7a6e4a2ca35969b41899c06f46c99a21fa73fa8c",
+        "allowed_blob_sha": "35e05cdd69b59bdb9af85e170d6eb4ac669dc88c",
+        "reason": "Independent distributed package verification or canonical delivery evidence projection; no production authority."
+      },
+      {
+        "path": "contracts/canonical-roadmap.json",
+        "baseline_blob_sha": "5b8709bddd113421674c6600afc518d12249f963",
+        "previous_active_blob_sha": "5b8709bddd113421674c6600afc518d12249f963",
+        "allowed_blob_sha": "0b87dfc57d5eecf40cf041b3ff5a82bad22457d7",
+        "reason": "Independent distributed package verification or canonical delivery evidence projection; no production authority."
+      },
+      {
+        "path": "scripts/canonical-roadmap-check.mjs",
+        "baseline_blob_sha": "72e4483a04665cbbad267f7999a8a9ee272c65d1",
+        "previous_active_blob_sha": "72e4483a04665cbbad267f7999a8a9ee272c65d1",
+        "allowed_blob_sha": "6771d1140a48a95af8376494a266bab61d98f56d",
+        "reason": "Independent distributed package verification or canonical delivery evidence projection; no production authority."
+      },
+      {
+        "path": "docs/ROADMAP.md",
+        "baseline_blob_sha": "9a456b577a442d2d8b3952cc2c345dc790c0ea27",
+        "previous_active_blob_sha": "9a456b577a442d2d8b3952cc2c345dc790c0ea27",
+        "allowed_blob_sha": "4834acb4a660ade147a560b75e5e5ca6f07edc6d",
+        "reason": "Independent distributed package verification or canonical delivery evidence projection; no production authority."
+      }
+    ]
   }
 }
