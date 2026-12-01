@@ -1,0 +1,28 @@
+{
+  "schema": "ikant-proposition-composition/1",
+  "title": "Composizione proposizionale circoscritta",
+  "base": "a54353c19c338aa7d0b78b08abc7380f084eeeb5",
+  "base_tree": "be24a6c14c2ae521ca71e32915bcc0a11b819973",
+  "predecessor_faculties": "56959b534abd7cfa434afa184df2aafae62465d2",
+  "oracle_blob": "eb4f21dd7a58625e1849d5517c9b4baadac94e92",
+  "historical_blobs": {
+    "scripts/semantic-study-protocol.mjs": "9bf54d47bc275a9a00ec47f469a69e80b5e82cf8",
+    "test/cognitive-utility.test.mjs": "7069c9f21a234aa19d26299074f1599f9cbde5e8",
+    "test/memory-ranking.test.mjs": "855377cd67223ecae187bfa7cf3c251a582c5025"
+  },
+  "abstract_dod": "Recover bounded compositional equivalences and explicit polarity without widening authority, preserve resolved historical cases and measure actual retrieval/revision/focus against an authentic predecessor.",
+  "logic": "SOURCE AND TARGET_RUNTIME; EXTERNAL independent benefit remains open",
+  "scope": "LIQUIDITY_RISK_AND_ACCESS_REVOCATION_BOUNDED_ENGLISH_COMPOSITION; not open domain",
+  "thresholds": {
+    "proposition_cases": 7200,
+    "runtime_cases": 7200,
+    "positive_paired_gains_required": true,
+    "paired_losses": 0,
+    "unsupported_admissions": 0,
+    "selected_mutant_survivors": 0
+  },
+  "promotion": "NOT_AUTHORIZED",
+  "external": "BLOCKED_EXTERNAL",
+  "rollback": "Revert parser and exact successor provenance; no state migration.",
+  "next": "4.4-fork:A — functional surface unification, prompt and session-chat handoff"
+}
