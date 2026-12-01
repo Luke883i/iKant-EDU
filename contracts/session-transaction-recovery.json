@@ -1,0 +1,126 @@
+{
+  "schema": "ikant-session-transaction-recovery/1",
+  "title": "Recuperabilità transazionale",
+  "base": "2e2073e423cbb4db4fa0ea49eca68c7bf8c3ebb6",
+  "base_tree": "85c3dd49050940fff43b61a12bd1f493d2a66817",
+  "authority": "SUBORDINATE_TO_CANONICAL_ROADMAP",
+  "acceptance": "SOURCE_AND_TARGET_RUNTIME_AND_EXTERNAL",
+  "abstract_dod": "Every admitted turn has an attributable safe result or a conservative read-only reconciliation of the exact request, never treating missing evidence as non-application or replay authority.",
+  "owners": [
+    "StateVault.reconcileTurn",
+    "createSessionChatRuntime.reconcile",
+    "runLocalSessionLines",
+    "runHostIngressLines",
+    "runHostLanguageLines"
+  ],
+  "historical_incident": "UNKNOWN",
+  "external": "BLOCKED_EXTERNAL",
+  "states": {
+    "APPLIED": "Exact matching validated local ledger; delivery and original answer not attested by reconciliation.",
+    "INDETERMINATE": "Absent, busy, conflicting, corrupt, inaccessible or lost state; no automatic replay.",
+    "NO_NEW_WRITE_ATTESTED": "Existing attempt-specific precommit diagnostics, not a global negative from a missing ledger."
+  },
+  "scope": {
+    "new_writers": 0,
+    "new_mcp_tools": 0,
+    "storage_schema_changes": 0,
+    "replay": "NEVER_AUTOMATIC",
+    "answer": "METADATA_ONLY_NO_ONESHELL_A",
+    "external_host_install": "NOT_ATTESTED"
+  },
+  "metrics": [
+    {
+      "id": "duplicate_transitions",
+      "target": 0
+    },
+    {
+      "id": "automatic_replays",
+      "target": 0
+    },
+    {
+      "id": "false_nonapplication_claims",
+      "target": 0
+    },
+    {
+      "id": "unauthorized_reads",
+      "target": 0
+    },
+    {
+      "id": "new_writers",
+      "target": 0
+    },
+    {
+      "id": "private_payload_disclosures",
+      "target": 0
+    },
+    {
+      "id": "required_scenarios_covered",
+      "target": 1
+    },
+    {
+      "id": "surviving_selected_mutants",
+      "target": 0
+    },
+    {
+      "id": "native_regressions",
+      "target": 0
+    }
+  ],
+  "checklist": [
+    {
+      "id": "exact request and principal/session scope",
+      "oracle": "ephemeral exact match and foreign principal",
+      "falsifier": "remove fingerprint or scope check",
+      "status": "PENDING_FINAL_SHA"
+    },
+    {
+      "id": "read only owner query",
+      "oracle": "state/cache unchanged",
+      "falsifier": "remove no-write boundary",
+      "status": "PENDING_FINAL_SHA"
+    },
+    {
+      "id": "durable consent",
+      "oracle": "operator denied and opt-out",
+      "falsifier": "remove consent check",
+      "status": "PENDING_FINAL_SHA"
+    },
+    {
+      "id": "authoritative snapshot",
+      "oracle": "stale cache and tampered row",
+      "falsifier": "skip snapshot digest",
+      "status": "PENDING_FINAL_SHA"
+    },
+    {
+      "id": "precommit/postcommit",
+      "oracle": "child process termination before and after commit",
+      "falsifier": "misclassify missing ledger",
+      "status": "PENDING_FINAL_SHA"
+    },
+    {
+      "id": "idempotency",
+      "oracle": "duplicate same key no second provider call",
+      "falsifier": "replay on recovery",
+      "status": "PENDING_FINAL_SHA"
+    },
+    {
+      "id": "ephemeral continuity",
+      "oracle": "fresh process and in-memory SQLite",
+      "falsifier": "false durable classification",
+      "status": "PENDING_FINAL_SHA"
+    },
+    {
+      "id": "transport coverage",
+      "oracle": "local and both Host routes",
+      "falsifier": "missing recovery dispatch",
+      "status": "PENDING_FINAL_SHA"
+    },
+    {
+      "id": "consumer closure",
+      "oracle": "full native CI, source pins, census, physical mutations",
+      "falsifier": "missing necessary oracle",
+      "status": "PENDING_FINAL_SHA"
+    }
+  ],
+  "rollback": "Revert additive recovery changes in reverse order. No schema migration, no reissue of request keys; preserve original PR66 state and historical evidence."
+}
