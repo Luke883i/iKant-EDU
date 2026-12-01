@@ -197,6 +197,41 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - run: echo 'Bounded exact isomorphism, not natural-language transfer.'
+  corpus:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    outputs:
+      summary: ${{ steps.run.outputs.summary }}
+      digest: ${{ steps.run.outputs.digest }}
+      issue: ${{ steps.run.outputs.issue }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Replay frozen corpus and all correlated variants
+        id: run
+        shell: bash
+        run: |
+          set +e
+          node --test test/micro-universe-corpus.test.mjs > "$RUNNER_TEMP/corpus.log" 2>&1
+          rc=$?
+          cat "$RUNNER_TEMP/corpus.log"
+          issue="$(grep -m1 '^not ok ' "$RUNNER_TEMP/corpus.log" | cut -c 1-140)"
+          detail="$(grep -m1 'error:' "$RUNNER_TEMP/corpus.log" | tr -cd '[:print:]' | cut -c 1-100)"
+          printf 'issue=%s\n' "${issue:-NONE} $detail" >> "$GITHUB_OUTPUT"
+          node --input-type=commonjs -e 'const s=require("fs").readFileSync(process.argv[1],"utf8").match(/CORPUS_WITNESS (\{[^\n]+\})/);if(s){const j=JSON.parse(s[1]);console.log("summary="+[j.roots,j.development,j.confirmation,j.heldout,j.variants,j.dev_variants,j.confirmation_variants,j.changed,j.invariant,j.worldClaims].join("/"));console.log("digest="+j.digest)}' "$RUNNER_TEMP/corpus.log" >> "$GITHUB_OUTPUT"
+          exit "$rc"
+  corpus-witness:
+    needs: corpus
+    if: always()
+    name: "Corpus ${{ needs.corpus.outputs.summary }} ${{ needs.corpus.outputs.digest }} / ${{ needs.corpus.outputs.issue }}"
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo 'Corpus generation and reference replay, not candidate accuracy or independent natural evidence.'
   census:
     runs-on: ubuntu-latest
     timeout-minutes: 8
