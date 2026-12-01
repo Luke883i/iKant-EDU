@@ -33,7 +33,8 @@ test('Core owns one precise UTF-16 answer bound without changing the user-questi
  assert.match(core,/const MAX_TEXT = 4096;/);
  assert.match(core,/export const MAX_IKANT_RESPONSE_UTF16=4096;/);
  assert.match(core,/function ensureText\(s, name='text', maxLength=MAX_TEXT\)/);
- assert.match(core,/ensureText\(candidate,'provider output',MAX_IKANT_RESPONSE_UTF16\)/);
+ assert.match(core,/if\(!isStructuredVoice\(candidate\)\)/);
+ assert.match(core,/const value=candidate;/);
  for(const length of [4095,4096,4097,5637,20000]){
   const provider=async()=>'a'.repeat(length);
   const scope='bound-'+length;

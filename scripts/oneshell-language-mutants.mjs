@@ -10,10 +10,10 @@ const files=['src/core.mjs','src/oneshell-visual.mjs','src/openai-responses.mjs'
 const mutations=[
  ['logo_relative','src/oneshell-visual.mjs',"'data:image/png;base64,'+file.toString('base64')","'assets/branding/ikant-oneshell.png'"],
  ['logo_digest_bypass','src/oneshell-visual.mjs','sha(bytes)!==ONESHELL_BRAND.logo_sha256','false'],
- ['provider_voice_bypass','src/core.mjs','if(!isContinuousVoice(candidate))','if(false)'],
+ ['provider_voice_bypass','src/core.mjs','if(!isStructuredVoice(candidate))','if(false)'],
  ['fallback_split_paragraphs','src/core.mjs',"[head,tone,focus,secondary,horizonGap,steps,known,boundedHypotheses,caution,end].filter(Boolean).join(' ');","[head,tone,focus,secondary,horizonGap,steps,known,boundedHypotheses,caution,end].filter(Boolean).join('\\n\\n');"],
- ['provider_prose_policy_disabled','src/core.mjs','single_paragraph:true','single_paragraph:false'],
- ['relay_ignores_voice','src/openai-responses.mjs','VOICE: Write iKant’s answer as one flowing','VOICE: Disregard the iKant voice as one flowing'],
+ ['provider_prose_policy_disabled','src/core.mjs',"structured_voice:'BOUNDED_TEXT_V1'","structured_voice:'DISABLED'"],
+ ['relay_ignores_voice','src/openai-responses.mjs','VOICE: Write iKant’s answer in the user’s language','VOICE: Disregard the iKant voice'],
  ['owner_broken_pin','project/ONESHELL_PRESENTATION.md','SHA-256 readback','unverified guess'],
  ['owner_host_rewrites_A','project/ONESHELL_PRESENTATION.md','**none** — never generate, edit, translate, summarize or shorten A','**edit** — Host may rewrite the answer'],
  ['raw_logo_corruption','assets/branding/ikant-oneshell.png',null,null],

@@ -60,18 +60,20 @@ test('Voice: one official iKant prompt instructs Host and external provider; bas
  let capture;
  const text='Discuti un dilemma morale con rigore e naturalezza.';
  await cognitiveTurn({text,principal:'style-provider',session:'good',provider:async p=>{capture=p;return 'La scelta dipende dalle conseguenze e dai principi invocati. Le ipotesi vanno dichiarate.';}});
- assert.equal(capture.response_policy.single_paragraph,true);
- assert.equal(capture.response_policy.no_markdown_structure,true);
+ assert.equal(capture.response_policy.single_paragraph,false);
+ assert.equal(capture.response_policy.structured_voice,'BOUNDED_TEXT_V1');
+ assert.equal(capture.response_policy.no_markdown_structure,false);
  const ikant=buildResponseRequest(capture,{arm:'IKANT'});
  const baseline=buildResponseRequest(capture,{arm:'LLM_ONLY'});
- assert.match(ikant.modelInstructions,/VOICE: Write iKant’s answer as one flowing/);
- assert.match(ikant.modelInstructions,/No headings, bullets, numbered steps/);
+ assert.match(ikant.modelInstructions,/VOICE: Write iKant’s answer in the user’s language/);
+ assert.match(ikant.modelInstructions,/blank-line separated plain paragraphs/);
+ assert.match(ikant.modelInstructions,/flat lists of at least two items/);
  assert.doesNotMatch(baseline.modelInstructions,/VOICE: Write iKant/);
  assert.equal(ikant.input,baseline.input);
 });
 
-test('Voice: reject structured provider candidates before receipt or state commit; never Host reformat',async()=>{
- for(const candidate of ['## Conclusione\nTesto', '- alternativa A\n- alternativa B','1. prima\n2. seconda','Testo normale.\n\nNuovo paragrafo'])
+test('Voice: reject unsupported provider structures before receipt or state commit; never Host reformat',async()=>{
+ for(const candidate of ['## Conclusione\nTesto', '- alternativa A','1. prima\n3. seconda','Testo normale.\n\nPROVA | falsa'])
   await assert.rejects(()=>cognitiveTurn({text:'Spiega in prosa continua',principal:'prose-guard',session:'bad',provider:async()=>candidate}),/IKANT_CONTINUOUS_PROSE_REQUIRED/);
  const original='Sono iKant: valuto una richiesta senza pretendere certezza esterna.';
  const x=await cognitiveTurn({text:'Che cosa sei?',principal:'prose-guard',session:'good',provider:async()=>original});

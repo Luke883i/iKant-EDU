@@ -11,12 +11,14 @@ test('W2 repair reconstructs a fresh prompt even when the provider mutates its f
   const provider=async prompt=>{
     seen.push(structuredClone(prompt));
     if(!prompt.repair){
-      prompt.response_policy.single_paragraph=false;
+      prompt.response_policy.single_paragraph=true;
+      prompt.response_policy.structured_voice='HOST_TAMPER';
       prompt.user='HOST_TAMPER';
       prompt.injected_for_next_attempt=true;
       return 'No.';
     }
-    assert.equal(prompt.response_policy.single_paragraph,true);
+    assert.equal(prompt.response_policy.single_paragraph,false);
+    assert.equal(prompt.response_policy.structured_voice,'BOUNDED_TEXT_V1');
     assert.equal(prompt.user,TEXT);
     assert.equal(prompt.injected_for_next_attempt,undefined);
     assert.equal(prompt.repair.max_attempts,1);
@@ -25,7 +27,8 @@ test('W2 repair reconstructs a fresh prompt even when the provider mutates its f
   const result=await cognitiveTurn({...options,provider,allowReflectiveRepair:true});
   assert.equal(seen.length,2);
   assert.equal(seen[0].repair,undefined);
-  assert.equal(seen[1].response_policy.single_paragraph,true);
+  assert.equal(seen[1].response_policy.single_paragraph,false);
+  assert.equal(seen[1].response_policy.structured_voice,'BOUNDED_TEXT_V1');
   assert.equal(seen[1].user,TEXT);
   assert.equal(result.result.response_observation.repair_attempts,1);
   assert.equal(result.result.response_observation.repair_performed,true);

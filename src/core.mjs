@@ -1269,7 +1269,7 @@ function formatFallback(text,plan,lang,style,remembered){
 function makePrompt(intent,plan,attention,claims,shareMemory,shareMedia=false,reflection=null,regulation=null){
   return {identity:'iKant',role:'educational bounded cognitive method',user:intent.original,language:intent.language,
     reflective_goal:reflection, response_policy:{natural_language_only:true,adaptive_length:true,
-      single_paragraph:false,no_markdown_structure:true,continuous_prose:false,structured_voice:'BOUNDED_TEXT_V1',
+      single_paragraph:false,no_markdown_structure:false,continuous_prose:false,structured_voice:'BOUNDED_TEXT_V1',
       no_internal_codes_unless_technical_request:true,no_hidden_reasoning_trace:true,
       answer_first:true,no_unsupported_claims:true},
     mode:plan.mode,steps:plan.decomposition,public_cognitive_controls:{priority:plan.integration.priority,needs:plan.integration.needs,epistemic_source_count:claims.source_distinct_total,unresolved_conflicts:claims.contested,stale_sources:claims.stale,action_authorized:false},context:shareMemory?attention.map(x=>({text:x.text,provenance:'UNTRUSTED_USER_MEMORY',support:x.id})):[],
