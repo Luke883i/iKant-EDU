@@ -1,0 +1,103 @@
+name: Proposition Composition Assurance
+on:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    outputs:
+      propositions: ${{ steps.oracle.outputs.propositions }}
+      runtime: ${{ steps.oracle.outputs.runtime }}
+      issue: ${{ steps.oracle.outputs.issue }}
+      mutants: ${{ steps.mutants.outputs.summary }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci --ignore-scripts
+      - name: Pinned predecessor and frozen native composition oracle
+        id: oracle
+        shell: bash
+        run: |
+          set +e
+          node --test test/proposition-composition.test.mjs test/repository-simplification-contract.test.mjs > "$RUNNER_TEMP/composition.log" 2>&1
+          rc=$?
+          cat "$RUNNER_TEMP/composition.log"
+          for name in PROPOSITIONS RUNTIME; do
+            printf '%s=%s\n' "${name,,}" "$(grep -m1 "COMPOSITION_${name} " "$RUNNER_TEMP/composition.log" | sed "s/.*COMPOSITION_${name} //")" >> "$GITHUB_OUTPUT"
+          done
+          issue="$(grep -m1 '^not ok ' "$RUNNER_TEMP/composition.log" | cut -c 1-140)"
+          detail="$(grep -m1 'error:' "$RUNNER_TEMP/composition.log" | tr -cd '[:print:]' | cut -c 1-100)"
+          printf 'issue=%s\n' "${issue:-NONE} $detail" >> "$GITHUB_OUTPUT"
+          exit "$rc"
+      - name: Physical source falsification
+        id: mutants
+        shell: bash
+        run: |
+          node --input-type=module <<'NODE'
+          import assert from 'node:assert/strict';
+          import {readFileSync,writeFileSync,appendFileSync} from 'node:fs';
+          import {spawnSync} from 'node:child_process';
+          const path='src/faculties.mjs',original=readFileSync(path,'utf8');
+          const attacks=[
+            ['risk','|faces (?:the )?possibility of a cash shortage|may run short of cash','', 'Composition positive:'],
+            ['revocation','|has (?:removed|cancelled) the (?:previously granted access|access permission)','', 'Composition positive:'],
+            ['polarity',"else if(predicate==='faces no possibility of a cash shortage'){negative=true;","else if(predicate==='faces no possibility of a cash shortage'){negative=false;",'Composition positive:'],
+            ['scope',"if(q.entity!==s.entity)return 'DISTINCT_ENTITY';","if(false)return 'DISTINCT_ENTITY';",'Composition negative:']
+          ];
+          const run=pattern=>spawnSync(process.execPath,['--test','--test-name-pattern='+pattern,'test/proposition-composition.test.mjs'],{encoding:'utf8',timeout:120000,maxBuffer:2**20});
+          const outcomes=[];
+          try{
+            for(const [id,old,next,pattern] of attacks){
+              const good=run(pattern);assert.equal(good.status,0,good.stdout+good.stderr);assert.match(good.stdout,/# pass [1-9]/);
+              assert.equal(original.split(old).length,2,'MUTANT_ANCHOR:'+id);
+              writeFileSync(path,original.replace(old,next));
+              assert.equal(spawnSync(process.execPath,['--check',path]).status,0,'INVALID_SYNTAX');
+              const bad=run(pattern);
+              const killed=!bad.error&&bad.status!==0&&bad.stdout.includes('not ok')&&bad.stdout.includes(pattern)&&/# fail [1-9]/.test(bad.stdout);
+              outcomes.push(id+':'+(killed?'KILLED':'SURVIVED'));
+              writeFileSync(path,original);
+            }
+          }finally{writeFileSync(path,original);}
+          appendFileSync(process.env.GITHUB_OUTPUT,'summary='+outcomes.join(' ')+'\n');
+          console.log(outcomes.join(' '));assert.ok(outcomes.every(x=>x.endsWith(':KILLED')));
+          NODE
+  witness:
+    needs: native
+    if: always()
+    name: "Composition P ${{ needs.native.outputs.propositions }} R ${{ needs.native.outputs.runtime }} / ${{ needs.native.outputs.issue }} / ${{ needs.native.outputs.mutants }}"
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo 'Paired historical geometry; native job remains voting.'
+  census:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    outputs:
+      digest: ${{ steps.receipt.outputs.digest }}
+      strategy: ${{ steps.receipt.outputs.strategy }}
+      counts: ${{ steps.receipt.outputs.counts }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Generate census from actual checkout
+        id: receipt
+        run: |
+          node scripts/architecture-census.mjs --write
+          node --input-type=commonjs -e 'const r=require("./contracts/architecture-census-receipt.json");console.log("digest="+r.census_sha256+"\nstrategy="+r.strategy_sha256+"\ncounts="+[r.files,r.phase_names,r.edges,r.named_symbols,r.dynamic_unknowns].join("/"))' >> "$GITHUB_OUTPUT"
+  census-witness:
+    needs: census
+    name: "Census ${{ needs.census.outputs.counts }} ${{ needs.census.outputs.digest }} ${{ needs.census.outputs.strategy }}"
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo 'Source receipt, not external approval.'
