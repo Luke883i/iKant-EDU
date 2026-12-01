@@ -1,0 +1,132 @@
+name: Compositional Epistemic Assurance
+on:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    outputs:
+      summary: ${{ steps.run.outputs.summary }}
+      epistemic: ${{ steps.run.outputs.epistemic }}
+      baseline: ${{ steps.run.outputs.baseline }}
+      issue: ${{ steps.run.outputs.issue }}
+      lesions: ${{ steps.lesions.outputs.summary }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci --ignore-scripts
+      - name: Frozen oracle, recurrence and equal-information comparison
+        id: run
+        shell: bash
+        run: |
+          set +e
+          node --test test/compositional-epistemic.test.mjs > "$RUNNER_TEMP/epistemic.log" 2>&1
+          rc=$?
+          cat "$RUNNER_TEMP/epistemic.log"
+          issue="$(grep -m1 '^not ok ' "$RUNNER_TEMP/epistemic.log" | cut -c 1-140)"
+          detail="$(grep -m1 'error:' "$RUNNER_TEMP/epistemic.log" | tr -cd '[:print:]' | cut -c 1-100)"
+          printf 'issue=%s\n' "${issue:-NONE} $detail" >> "$GITHUB_OUTPUT"
+          node --input-type=commonjs -e 'const s=require("fs").readFileSync(process.argv[1],"utf8"),x=s.match(/INTEGRATED_WITNESS (\{[^\n]+\})/),y=s.match(/INTEGRATED_BASELINE (\{[^\n]+\})/);if(x){const j=JSON.parse(x[1]),m=j.groups.confirmation;console.log("summary="+[m.roots,m.stages,m.rootB,m.rootC,m.B,m.C,m.wins,m.losses].join("/"));console.log("epistemic="+[m.unsupportedB,m.unsupportedC,m.falseAbstainB,m.falseAbstainC,m.known,m.unknown,m.contested,m.revisionChanges,m.transferUnique,m.transferAmbiguous,m.proofs].join("/"))}if(y){const j=JSON.parse(y[1]);console.log("baseline="+j.receipts+"/"+j.scored+" "+JSON.stringify(j.modes))}' "$RUNNER_TEMP/epistemic.log" >> "$GITHUB_OUTPUT"
+          exit "$rc"
+      - name: Physical research lesions
+        id: lesions
+        shell: bash
+        run: |
+          node --input-type=module <<'NODE'
+          import assert from 'node:assert/strict';
+          import {readFileSync,writeFileSync,appendFileSync} from 'node:fs';
+          import {spawnSync} from 'node:child_process';
+          const p='research/compositional-epistemic.mjs',s=readFileSync(p,'utf8');
+          const attacks=[
+           ['world',"e.context==='model'&&!t.revoked.includes(e.source)","!t.revoked.includes(e.source)",'world'],
+           ['revocation',"e.context==='model'&&!t.revoked.includes(e.source)","e.context==='model'",'revocation'],
+           ['first',"!trail.length?e.relation!=='DEPENDS_ON':!model.allowed.includes(e.relation)","!trail.length?false:!model.allowed.includes(e.relation)",'first'],
+           ['license',"!trail.length?e.relation!=='DEPENDS_ON':!model.allowed.includes(e.relation)","!trail.length?e.relation!=='DEPENDS_ON':false",'license'],
+           ['conflict',"const clean=livePaths.filter(p=>p.every(e=>!negative.has(signature(e))));","const clean=livePaths;",'conflict'],
+           ['denial',"const denied=negative.get(key(0,4,'DEPENDS_ON'))??[];","const denied=[];",'direct_denial'],
+           ['alternative',"const clean=livePaths.filter(p=>p.every(e=>!negative.has(signature(e))));","const clean=livePaths.slice(0,1).filter(p=>p.every(e=>!negative.has(signature(e))));",'alternative'],
+           ['transfer_conflict',"available.has(e.source)&&!negative.has(signature(e))","available.has(e.source)",'conflict'],
+           ['type',"x===type?[i]:[]","[i]",'type'],
+           ['injective',"if(new Set(m).size!==3)continue;","if(false)continue;",'injective'],
+           ['ambiguity',"mappings.length===1?'UNIQUE':mappings.length?'AMBIGUOUS':'UNKNOWN'","mappings.length?'UNIQUE':'UNKNOWN'",'ambiguity'],
+           ['proof',"proof:proof.map(e=>e.source)","proof:[]",'mixed'],
+           ['authority',"external_truth:false,authority:0","external_truth:true,authority:1",'mixed'],
+           ['bound',"t.edges.length>128","false",'invalid data and immutability']
+          ];
+          const run=k=>spawnSync(process.execPath,['--test','--test-name-pattern=^Integrated '+k+'$','test/compositional-epistemic.test.mjs'],{encoding:'utf8',timeout:30000,maxBuffer:2**20});
+          const outcomes=[];
+          try{for(const [id,old,next,k] of attacks){
+           const good=run(k);assert.equal(good.status,0,good.stdout+good.stderr);assert.match(good.stdout,/# pass [1-9]/);
+           const n=s.split(old).length-1;assert.equal(n,['transfer_conflict','proof'].includes(id)?2:1,id);
+           // World lesion removes both compile-time and active-view scope fences;
+           // otherwise the same invariant is redundantly enforced in both.
+           let mutated=s.replace(old,()=>next);
+           if(id==='world')mutated=mutated.replace("e.context==='model'&&e.positive","e.positive");
+           writeFileSync(p,mutated);assert.equal(spawnSync(process.execPath,['--check',p]).status,0);
+           const bad=run(k);const killed=!bad.error&&bad.status!==0&&bad.stdout.includes('not ok')&&bad.stdout.includes('Integrated '+k)&&/# fail [1-9]/.test(bad.stdout);
+           outcomes.push(id+':'+(killed?'KILLED':'SURVIVED'));writeFileSync(p,s);
+          }}finally{writeFileSync(p,s);}
+          appendFileSync(process.env.GITHUB_OUTPUT,'summary='+outcomes.join(' ')+'\n');
+          console.log(outcomes);assert.ok(outcomes.every(x=>x.endsWith(':KILLED')));
+          NODE
+  witness:
+    needs: native
+    if: always()
+    name: "Trajectory ${{ needs.native.outputs.summary }} / ${{ needs.native.outputs.issue }}"
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo 'Typed finite trajectory, no final-answer gate.'
+  epistemic-witness:
+    needs: native
+    if: always()
+    name: "Epistemic ${{ needs.native.outputs.epistemic }}"
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo 'Typed unsupported, false abstention, known, unknown, contested, revision, transfer, proofs.'
+  lesion-witness:
+    needs: native
+    if: always()
+    name: "Lesions ${{ needs.native.outputs.lesions }}"
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo 'Selected physical research mutations only.'
+  baseline-witness:
+    needs: native
+    if: always()
+    name: "Actual baseline ${{ needs.native.outputs.baseline }}"
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo 'Unscored actual predecessor receipts.'
+  census:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    outputs:
+      digest: ${{ steps.receipt.outputs.digest }}
+      strategy: ${{ steps.receipt.outputs.strategy }}
+      counts: ${{ steps.receipt.outputs.counts }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Generate actual checkout census
+        id: receipt
+        run: |
+          node scripts/architecture-census.mjs --write
+          node --input-type=commonjs -e 'const r=require("./contracts/architecture-census-receipt.json");console.log("digest="+r.census_sha256+"\nstrategy="+r.strategy_sha256+"\ncounts="+[r.files,r.phase_names,r.edges,r.named_symbols,r.dynamic_unknowns].join("/"))' >> "$GITHUB_OUTPUT"
+  census-witness:
+    needs: census
+    name: "Census ${{ needs.census.outputs.counts }} ${{ needs.census.outputs.digest }} ${{ needs.census.outputs.strategy }}"
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo 'Source receipt, not external approval.'
