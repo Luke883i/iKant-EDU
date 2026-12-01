@@ -22,7 +22,7 @@ test('DECISION-CONTRACT source and governance invariants use real target owners'
 });
 test('DECISION-CONTRACT actual Git blob IDs pin the unchanged core and sole StateVault',()=>{
  const [a]=snapshot();const root=new URL('../',import.meta.url);
- for(const [path,sha] of [['src/core.mjs',a.source_lock.active_semantic_core_blob],['src/store.mjs',a.source_lock.active_state_vault_blob]]){
+ for(const [path,sha] of [['src/core.mjs',a.source_lock.active_qualified_core_blob],['src/store.mjs',a.source_lock.active_state_vault_blob]]){
   const actual=execFileSync('git',['hash-object',path],{cwd:root,encoding:'utf8'}).trim();
   assert.equal(actual,sha,'CORE_OR_WRITER_BLOB_CHANGED:'+path);
  }
@@ -48,7 +48,7 @@ test('DECISION-CONTRACT real focused counterfactual cannot change cognitiveTurn'
  const turn=await cognitiveTurn({text:question,state,principal:P,session:S,now:NOW});
  assert.equal(turn.result.plan.mode,'VERIFY');
 });
-test('DECISION-CONTRACT negative semantics: 35 independent contract lesions are rejected',()=>{
+test('DECISION-CONTRACT negative semantics: 37 independent contract lesions are rejected',()=>{
  const samples=[
   [0,'status','PRODUCTION_ENABLED','NO_PRODUCTION_PROMOTION'],
   [0,'source_lock.verified_main_after_research_merges','0'.repeat(40),'BASE_PIN'],
@@ -56,6 +56,8 @@ test('DECISION-CONTRACT negative semantics: 35 independent contract lesions are 
   [0,'source_lock.active_state_vault_blob','0'.repeat(40),'STATE_VAULT_SUCCESSOR_PIN'],
   [0,'source_lock.active_voice_core_blob','0'.repeat(40),'VOICE_CORE_SUCCESSOR_PIN'],
   [0,'source_lock.active_semantic_core_blob','0'.repeat(40),'SEMANTIC_CORE_SUCCESSOR_PIN'],
+  [0,'source_lock.active_qualified_core_blob','0'.repeat(40),'QUALIFICATION_CORE_SUCCESSOR_PIN'],
+  [0,'source_lock.qualification_core_successor_base','0'.repeat(40),'QUALIFICATION_CORE_SUCCESSOR_PIN'],
   [0,'source_lock.semantic_core_successor_base','0'.repeat(40),'SEMANTIC_CORE_SUCCESSOR_PIN'],
   [0,'source_lock.voice_core_successor_base','0'.repeat(40),'VOICE_CORE_SUCCESSOR_PIN'],
   [0,'source_lock.integrated_core_blob','0'.repeat(40),'VOICE_CORE_SUCCESSOR_PIN'],
@@ -90,5 +92,5 @@ test('DECISION-CONTRACT negative semantics: 35 independent contract lesions are 
   const pair=snapshot(),keys=path.split('.');let obj=pair[which];for(const k of keys.slice(0,-1))obj=obj[k];obj[keys.at(-1)]=value;
   assert.ok(inspectContracts(...pair).includes(code),`SURVIVOR:${which}:${path}`);
  }
- assert.equal(samples.length,35);
+ assert.equal(samples.length,37);
 });

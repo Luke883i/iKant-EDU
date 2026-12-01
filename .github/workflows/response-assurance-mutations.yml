@@ -3,6 +3,10 @@ on:
   pull_request:
     paths:
       - 'src/core.mjs'
+      - 'test/cognitive-qualification.test.mjs'
+      - 'contracts/cognitive-qualification.json'
+      - 'scripts/cognitive-qualification-check.mjs'
+      - 'scripts/falsify-cognitive-qualification.mjs'
       - 'test/cognitive-coordination.test.mjs'
       - 'contracts/cognitive-coordination.json'
       - 'scripts/falsify-cognitive-coordination.mjs'
@@ -143,6 +147,51 @@ jobs:
     needs: coordination-oracles
     if: always()
     name: "Coordination oracle ${{ needs.coordination-oracles.outputs.issue }} / ${{ needs.coordination-oracles.outputs.mutants }}"
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "Read-only summary; no independent scientific attestation."
+  qualification-oracles:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    outputs:
+      summary: ${{ steps.native.outputs.summary }}
+      mutants: ${{ steps.mutants.outputs.summary }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci --ignore-scripts
+      - name: Operational cognitive qualification native AND gate
+        id: native
+        shell: bash
+        run: |
+          set +e
+          node scripts/cognitive-qualification-check.mjs > "$RUNNER_TEMP/qualification.log" 2>&1
+          rc=$?
+          cat "$RUNNER_TEMP/qualification.log"
+          summary="$(node --input-type=commonjs -e 'try{const r=JSON.parse(require("fs").readFileSync(process.argv[1],"utf8"));console.log([r.gold_responsibilities,r.gold_named_tests,r.native_tests,r.operational_native_groups].join("/"))}catch{console.log("NATIVE_GATE_FAILED")}' "$RUNNER_TEMP/qualification.log")"
+          printf 'summary=%s\n' "$summary" >> "$GITHUB_OUTPUT"
+          exit "$rc"
+      - name: Cognitive qualification physical source falsification
+        id: mutants
+        env:
+          IKANT_ISOLATED_MUTATION_RUNNER: '1'
+        shell: bash
+        run: |
+          set +e
+          node scripts/falsify-cognitive-qualification.mjs > "$RUNNER_TEMP/qualification-mutants.log" 2>&1
+          rc=$?
+          cat "$RUNNER_TEMP/qualification-mutants.log"
+          summary="$(node --input-type=commonjs -e 'try{const r=JSON.parse(require("fs").readFileSync(process.argv[1],"utf8"));console.log(r.results.map(x=>x.id+":"+x.outcome).join(" "))}catch{console.log("INVALID_MUTANT_RUN")}' "$RUNNER_TEMP/qualification-mutants.log")"
+          printf 'summary=%s\n' "$summary" >> "$GITHUB_OUTPUT"
+          exit "$rc"
+  qualification-oracle-diagnostic:
+    needs: qualification-oracles
+    if: always()
+    name: "Qualification ${{ needs.qualification-oracles.outputs.summary }} / ${{ needs.qualification-oracles.outputs.mutants }}"
     runs-on: ubuntu-latest
     steps:
       - run: echo "Read-only summary; no independent scientific attestation."

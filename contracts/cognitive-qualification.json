@@ -1,0 +1,192 @@
+{
+  "schema": "ikant-cognitive-qualification/1",
+  "title": "Qualificazione cognitiva",
+  "slice": "2.global",
+  "base": "48fc7f79efa8b85c1b827ec08aa358d9bc2a09a8",
+  "base_tree": "8f9206cb304f5277f0cd3a864040726e1f0b253f",
+  "logic": "SOURCE AND TARGET_RUNTIME AND EXTERNAL",
+  "operational_logic": "SOURCE AND TARGET_RUNTIME",
+  "abstract_dod": "Demonstrate exact bounded voice, semantic discrimination, recurrent coordination and faithful causal attribution on the same candidate, with every declared responsibility tested against its actual evidence ceiling and all prior safety/continuity guarantees retained.",
+  "new_writers": 0,
+  "external": "BLOCKED_EXTERNAL",
+  "open_generalization": "NOT_ATTESTED",
+  "independent_benefit": "NOT_MEASURED",
+  "leaves": [
+    {
+      "id": "voice",
+      "oracle": "test/structured-cognitive-voice.test.mjs",
+      "falsifier": "scripts/falsify-structured-cognitive-voice.mjs",
+      "status": "PENDING_FINAL_SHA"
+    },
+    {
+      "id": "semantic",
+      "oracle": "test/semantic-generalization.test.mjs and scripts/semantic-generalization-comparison.mjs",
+      "falsifier": "scripts/falsify-semantic-generalization.mjs",
+      "status": "PENDING_FINAL_SHA"
+    },
+    {
+      "id": "coordination",
+      "oracle": "test/cognitive-coordination.test.mjs",
+      "falsifier": "scripts/falsify-cognitive-coordination.mjs",
+      "status": "PENDING_FINAL_SHA"
+    },
+    {
+      "id": "attribution",
+      "oracle": "test/cognitive-qualification.test.mjs",
+      "falsifier": "scripts/falsify-cognitive-qualification.mjs",
+      "status": "PENDING_FINAL_SHA"
+    },
+    {
+      "id": "responsibilities",
+      "oracle": "17 named positive and negative GOLD oracles in test/e2e.test.mjs",
+      "falsifier": "test/falsify.mjs plus absence of actual named TAP success",
+      "status": "PENDING_FINAL_SHA"
+    },
+    {
+      "id": "continuity",
+      "oracle": "test/session-transaction-recovery.test.mjs",
+      "falsifier": "scripts/falsify-session-transaction-recovery.mjs",
+      "status": "PENDING_FINAL_SHA"
+    },
+    {
+      "id": "provenance",
+      "oracle": "test/repository-simplification-contract.test.mjs and test/decision-control-contract.test.mjs and final architecture census",
+      "falsifier": "source drift or failed required CI",
+      "status": "PENDING_FINAL_SHA"
+    }
+  ],
+  "responsibilities": [
+    {
+      "id": "g_affect",
+      "policy": "REQUIRED_DESIGN",
+      "runtime_scope": "LOCAL_FUNCTIONAL",
+      "oracle": "test/e2e.test.mjs#GOLD g_affect",
+      "claim_ceiling": "AS_DECLARED_NOT_INDEPENDENT_EFFICACY"
+    },
+    {
+      "id": "g_counterfactual",
+      "policy": "REQUIRED_DESIGN",
+      "runtime_scope": "LOCAL_FUNCTIONAL",
+      "oracle": "test/e2e.test.mjs#GOLD g_counterfactual",
+      "claim_ceiling": "AS_DECLARED_NOT_INDEPENDENT_EFFICACY"
+    },
+    {
+      "id": "g_decompose",
+      "policy": "REQUIRED_DESIGN",
+      "runtime_scope": "LOCAL_FUNCTIONAL",
+      "oracle": "test/e2e.test.mjs#GOLD g_decompose",
+      "claim_ceiling": "AS_DECLARED_NOT_INDEPENDENT_EFFICACY"
+    },
+    {
+      "id": "g_edu",
+      "policy": "REQUIRED_DESIGN",
+      "runtime_scope": "LOCAL_FUNCTIONAL",
+      "oracle": "test/e2e.test.mjs#GOLD g_edu",
+      "claim_ceiling": "AS_DECLARED_NOT_INDEPENDENT_EFFICACY"
+    },
+    {
+      "id": "g_evidence",
+      "policy": "REQUIRED_DESIGN",
+      "runtime_scope": "LOCAL_FUNCTIONAL",
+      "oracle": "test/e2e.test.mjs#GOLD g_evidence",
+      "claim_ceiling": "AS_DECLARED_NOT_INDEPENDENT_EFFICACY"
+    },
+    {
+      "id": "g_intent",
+      "policy": "REQUIRED_DESIGN",
+      "runtime_scope": "LOCAL_FUNCTIONAL",
+      "oracle": "test/e2e.test.mjs#GOLD g_intent",
+      "claim_ceiling": "AS_DECLARED_NOT_INDEPENDENT_EFFICACY"
+    },
+    {
+      "id": "g_memory",
+      "policy": "REQUIRED_DESIGN",
+      "runtime_scope": "LOCAL_FUNCTIONAL",
+      "oracle": "test/e2e.test.mjs#GOLD g_memory",
+      "claim_ceiling": "AS_DECLARED_NOT_INDEPENDENT_EFFICACY"
+    },
+    {
+      "id": "g_reticulum",
+      "policy": "REQUIRED_DESIGN",
+      "runtime_scope": "LOCAL_FUNCTIONAL",
+      "oracle": "test/e2e.test.mjs#GOLD g_reticulum",
+      "claim_ceiling": "AS_DECLARED_NOT_INDEPENDENT_EFFICACY"
+    },
+    {
+      "id": "g_revision",
+      "policy": "REQUIRED_DESIGN",
+      "runtime_scope": "LOCAL_FUNCTIONAL",
+      "oracle": "test/e2e.test.mjs#GOLD g_revision",
+      "claim_ceiling": "AS_DECLARED_NOT_INDEPENDENT_EFFICACY"
+    },
+    {
+      "id": "g_self",
+      "policy": "REQUIRED_DESIGN",
+      "runtime_scope": "LOCAL_FUNCTIONAL",
+      "oracle": "test/e2e.test.mjs#GOLD g_self",
+      "claim_ceiling": "AS_DECLARED_NOT_INDEPENDENT_EFFICACY"
+    },
+    {
+      "id": "x_causal_control",
+      "policy": "PARKED_RESEARCH",
+      "runtime_scope": "LAB_ONLY",
+      "oracle": "test/e2e.test.mjs#GOLD x_causal_control",
+      "claim_ceiling": "AS_DECLARED_NOT_INDEPENDENT_EFFICACY"
+    },
+    {
+      "id": "x_cohost",
+      "policy": "PARKED_EXTERNAL",
+      "runtime_scope": "EXTERNAL_UNAVAILABLE",
+      "oracle": "test/e2e.test.mjs#GOLD x_cohost",
+      "claim_ceiling": "AS_DECLARED_NOT_INDEPENDENT_EFFICACY"
+    },
+    {
+      "id": "x_dialogic",
+      "policy": "REQUIRED_BOUNDED",
+      "runtime_scope": "BOUNDED",
+      "oracle": "test/e2e.test.mjs#GOLD x_dialogic",
+      "claim_ceiling": "AS_DECLARED_NOT_INDEPENDENT_EFFICACY"
+    },
+    {
+      "id": "x_relational",
+      "policy": "PARKED_TRIGGERED",
+      "runtime_scope": "LOCAL_FUNCTIONAL",
+      "oracle": "test/e2e.test.mjs#GOLD x_relational",
+      "claim_ceiling": "AS_DECLARED_NOT_INDEPENDENT_EFFICACY"
+    },
+    {
+      "id": "x_synaptic",
+      "policy": "PARKED_TRIGGERED",
+      "runtime_scope": "LOCAL_FUNCTIONAL",
+      "oracle": "test/e2e.test.mjs#GOLD x_synaptic",
+      "claim_ceiling": "AS_DECLARED_NOT_INDEPENDENT_EFFICACY"
+    },
+    {
+      "id": "x_temporal",
+      "policy": "PARKED_TRIGGERED",
+      "runtime_scope": "BOUNDED",
+      "oracle": "test/e2e.test.mjs#GOLD x_temporal",
+      "claim_ceiling": "AS_DECLARED_NOT_INDEPENDENT_EFFICACY"
+    },
+    {
+      "id": "x_value_levels",
+      "policy": "REQUIRED_DESIGN",
+      "runtime_scope": "LOCAL_FUNCTIONAL",
+      "oracle": "test/e2e.test.mjs#GOLD x_value_levels",
+      "claim_ceiling": "AS_DECLARED_NOT_INDEPENDENT_EFFICACY"
+    }
+  ],
+  "metrics": {
+    "required_gold_positive_and_negative": 17,
+    "required_operational_leaves": 7,
+    "physical_attribution_survivors": 0,
+    "reactivated_disabled_faculties_in_selected_cases": 0,
+    "new_writers": 0,
+    "regressions": 0
+  },
+  "external_oracles": [
+    "Independent natural tasks outside the closed grammar and blinded same-LLM comparison; independent human utility and actual native ChatGPT installation.",
+    "No promotion to CONTROL or CANARY from local tests; external gates remain required."
+  ],
+  "rollback": "Revert qualification commits in reverse order. No migration, no new writer, no new external authorization."
+}

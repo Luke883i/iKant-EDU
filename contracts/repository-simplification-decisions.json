@@ -2706,5 +2706,34 @@
         "reason": "Retarget K24 06 unrelated claim contamination lesion to the unique semantic relevance and claim-identity guard. Preserve the same native negative oracle and all 15 historical lesions."
       }
     ]
+  },
+  "cognitive_qualification_source_transitions": {
+    "schema": "ikant-cognitive-qualification-source-transitions/1",
+    "status": "SOURCE_SCOPED_PENDING_FINAL_SHA_NATIVE",
+    "source_base_sha": "48fc7f79efa8b85c1b827ec08aa358d9bc2a09a8",
+    "external_release": "BLOCKED_EXTERNAL",
+    "files": [
+      {
+        "path": "src/core.mjs",
+        "baseline_blob_sha": "5d9c39fc64a8e68df87a972f8c1b698bc98043d3",
+        "previous_active_blob_sha": "d86d2904d7da349c0b6a9452daf8ca9b99c9c7c2",
+        "allowed_blob_sha": "2e7488fc2ed9305e9fdd530139961a09ed382423",
+        "reason": "Preserve all experimental lesions in nested causal attribution and repin existing diary consumer without changing ordinary decisions."
+      },
+      {
+        "path": "src/cognitive-backlog.mjs",
+        "baseline_blob_sha": "59f28900a594336979bb104b1faad8d34230c9da",
+        "previous_active_blob_sha": "e4521b41c9f9994444b235bbd522dfcd29947d66",
+        "allowed_blob_sha": "8925e76ac63bbd654ce9790eacec2d7c6db65354",
+        "reason": "Preserve all experimental lesions in nested causal attribution and repin existing diary consumer without changing ordinary decisions."
+      },
+      {
+        "path": "test/w2-bounded-fallback.test.mjs",
+        "baseline_blob_sha": "82553fd247c3b97ed1d16ead9d27cd111fd553ec",
+        "previous_active_blob_sha": "6c2d21b7b2c338a86725a35d23c07bfe0d00f83b",
+        "allowed_blob_sha": "9c915c2f323ae21df2f9594b779b26d2729c3e76",
+        "reason": "Preserve all original W2 digests via pinned predecessor replay of the ablate case; verify current causal correction, unchanged state/answer and exact field-level differences."
+      }
+    ]
   }
 }

@@ -1066,8 +1066,8 @@ export function evaluateCognitiveDeltaAblation(input){
   consumed_delta_sha256:actual.cognitive_delta_consumer?.deltaSha256??null,
   independent_world_evidence:false,external_benefit:'NOT_MEASURED',evidence_class:'LOCAL_SOFTWARE_CAUSAL_ABLATION'};
 }
-function counterfactual(input,actual){
-  const lesion=evaluateCausalLesion(input,{ablateReticulum:true,ablateGraph:true});
+function counterfactual(input,actual,opts={}){
+  const lesion=evaluateCausalLesion(input,{...opts,ablateReticulum:true,ablateGraph:true});
   const structural=stable(actual)!==stable(lesion);
   return {level:!structural?'NONE':actual.mode!==lesion.mode?'DECISION':'STRUCTURAL',actual_mode:actual.mode,lesion_mode:lesion.mode,paired_real_world_control:'UNAVAILABLE',explanation:'same-state software lesion, not measured world advantage'};
 }
@@ -1095,7 +1095,8 @@ export function evaluateCentralCoherence(input,actual,opts={}) {
     const ablateFaculties=flag==='graph'||flag==='reticulum'?flags:{...flags,[flag]:true};
     const lesion=preablated?actual:evaluateCausalLesion(input,{
       ablateReticulum:opts.ablateReticulum===true||flag==='reticulum',
-      ablateGraph:opts.ablateGraph===true||flag==='graph',ablateFaculties});
+      ablateGraph:opts.ablateGraph===true||flag==='graph',ablateFaculties,
+      ablateCognitiveDelta:opts.ablateCognitiveDelta===true});
     return {facet:id,baseline_mode:actual.mode,lesion_mode:lesion.mode,
       decision_changed:!preablated&&actual.mode!==lesion.mode,already_ablated:preablated};
   });
@@ -1106,7 +1107,8 @@ export function evaluateCentralCoherence(input,actual,opts={}) {
   const joint=pairAvailable?evaluateCausalLesion(input,{
     ablateReticulum:opts.ablateReticulum===true,
     ablateGraph:opts.ablateGraph===true,
-    ablateFaculties:{...flags,social:true,planning:true}}):null;
+    ablateFaculties:{...flags,social:true,planning:true},
+    ablateCognitiveDelta:opts.ablateCognitiveDelta===true}):null;
   const conditionalSocial=pairAvailable&&planningOnly.lesion_mode!==joint.mode;
   // Metacognitive *source accounting*, not confidence in world truth. Related
   // to uncertainty monitoring in cognitive neuroscience only by functional analogy.
@@ -1475,9 +1477,9 @@ export async function cognitiveTurn({text,state=null,principal='local',session='
       return evaluateFocusGateHypothesis(input,{focusClaimId:scopedFocus.claimId,
         localBinding:centralSelfLens?.focus?.local_binding??null});
     }});
-  const centralCoherence=evaluateCentralCoherence(input,control,{ablateReticulum,ablateFaculties});
+  const centralCoherence=evaluateCentralCoherence(input,control,{ablateReticulum,ablateFaculties,ablateCognitiveDelta});
   if(!validateCentralCoherence(centralCoherence))throw new Error('CENTRAL_COHERENCE_INVALID');
-  const plan={...control,decomposition:decomposeIntent(intent),counterfactual:counterfactual(input,control)};
+  const plan={...control,decomposition:decomposeIntent(intent),counterfactual:counterfactual(input,control,{ablateReticulum,ablateFaculties,ablateCognitiveDelta})};
   // The lesion is computed before reporting the decision-level consumer effect.
   plan.integration={...plan.integration,decision_effect:plan.counterfactual.level,
     real_world_control:'UNAVAILABLE'};
