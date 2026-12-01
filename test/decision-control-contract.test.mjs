@@ -48,7 +48,7 @@ test('DECISION-CONTRACT real focused counterfactual cannot change cognitiveTurn'
  const turn=await cognitiveTurn({text:question,state,principal:P,session:S,now:NOW});
  assert.equal(turn.result.plan.mode,'VERIFY');
 });
-test('DECISION-CONTRACT negative semantics: 37 independent contract lesions are rejected',()=>{
+test('DECISION-CONTRACT negative semantics: 39 independent contract lesions are rejected',()=>{
  const samples=[
   [0,'status','PRODUCTION_ENABLED','NO_PRODUCTION_PROMOTION'],
   [0,'source_lock.verified_main_after_research_merges','0'.repeat(40),'BASE_PIN'],
@@ -94,5 +94,5 @@ test('DECISION-CONTRACT negative semantics: 37 independent contract lesions are 
   const pair=snapshot(),keys=path.split('.');let obj=pair[which];for(const k of keys.slice(0,-1))obj=obj[k];obj[keys.at(-1)]=value;
   assert.ok(inspectContracts(...pair).includes(code),`SURVIVOR:${which}:${path}`);
  }
- assert.equal(samples.length,37);
+ assert.equal(samples.length,39);
 });

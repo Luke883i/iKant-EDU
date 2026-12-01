@@ -10,6 +10,7 @@ jobs:
     outputs:
       paired: ${{ steps.ranking.outputs.paired }}
       issue: ${{ steps.ranking.outputs.issue }}
+      consumer_issue: ${{ steps.consumers.outputs.issue }}
       mutants: ${{ steps.mutants.outputs.summary }}
     steps:
       - uses: actions/checkout@v4
@@ -32,7 +33,17 @@ jobs:
           printf 'issue=%s\n' "$(grep -m1 '^not ok ' "$RUNNER_TEMP/ranking.log" | tr -cd '[:print:]' | cut -c 1-160)" >> "$GITHUB_OUTPUT"
           exit "$rc"
       - name: Existing source transition and authority consumers
-        run: node --test test/repository-simplification-contract.test.mjs test/decision-control-contract.test.mjs
+        id: consumers
+        shell: bash
+        run: |
+          set +e
+          node --test test/repository-simplification-contract.test.mjs test/decision-control-contract.test.mjs > "$RUNNER_TEMP/ranking-consumers.log" 2>&1
+          rc=$?
+          cat "$RUNNER_TEMP/ranking-consumers.log"
+          issue="$(grep -m1 '^not ok ' "$RUNNER_TEMP/ranking-consumers.log" | tr -cd '[:print:]' | cut -c 1-140)"
+          detail="$(grep -m1 -E 'error:|Expected values' "$RUNNER_TEMP/ranking-consumers.log" | tr -cd '[:print:]' | cut -c 1-90)"
+          printf 'issue=%s\n' "${issue:-NONE} $detail" >> "$GITHUB_OUTPUT"
+          exit "$rc"
       - name: Physical falsification of ranking, membership and ablation boundaries
         id: mutants
         shell: bash
@@ -67,7 +78,7 @@ jobs:
   native-witness:
     needs: native
     if: always()
-    name: "Ranking paired ${{ needs.native.outputs.paired }} / issue ${{ needs.native.outputs.issue }} / mutants ${{ needs.native.outputs.mutants }}"
+    name: "Ranking paired ${{ needs.native.outputs.paired }} / issue ${{ needs.native.outputs.issue }} / consumer ${{ needs.native.outputs.consumer_issue }} / mutants ${{ needs.native.outputs.mutants }}"
     runs-on: ubuntu-latest
     steps:
       - run: echo 'Paired cases / labeled / gains / losses; native job remains voting.'
