@@ -1,0 +1,76 @@
+{
+  "schema": "ikant-surface-unification/1",
+  "authority": "SUBORDINATE_TO_CANONICAL_K0_K5",
+  "base": "7adc3dc26f9fd9ac5a4df334593e78dbb7f83bea",
+  "base_tree": "cad2409d04ae6c39abd64c1699bc57de54337b96",
+  "oracle_blob": "a7336de0f3b20919a0c184d53eb3f625146e223b",
+  "unchanged_blobs": {
+    "src/core.mjs": "04d1fff12be80eee85cc309a26a3c37bc77fbf58",
+    "src/faculties.mjs": "bec837f37a702cab9d3764337defbc48fdd5776c",
+    "src/session-chat.mjs": "13db8265786d4bb2bf5c3f7df2f2c1fd799e2815"
+  },
+  "abstract_dod": "Same authorized operations use one owner and identical scoped transitions across transports; no capability or authority inferred from prompt alone.",
+  "slice": "K2 local MCP parity, prompt routing and verified offline bundle; not full public/advanced parity",
+  "leaves": [
+    {
+      "id": "A01",
+      "oracle": "Audit all declared MCP tools and K2 commands; explicit gaps and transport boundaries."
+    },
+    {
+      "id": "A02",
+      "oracle": "Seven K2 actions share original session-chat command and existing vault; exact independent state/projection and next turn parity."
+    },
+    {
+      "id": "A03",
+      "oracle": "Default 11 tools unchanged; local gate explicit; no public Render expansion; replay, forged fields and persistence denied."
+    },
+    {
+      "id": "A04",
+      "oracle": "Prompt routes actual human requested typed operation and ordinary dialogue to verified runtime; extracted ZIP executes original K2 and turn, not MCP."
+    },
+    {
+      "id": "A05",
+      "oracle": "Frozen test, physical source lesions, exact provenance, full CI and census."
+    }
+  ],
+  "inventory": {
+    "shared": [
+      "ikant_turn (text/receipt/idempotency/archive-only)",
+      "K2 seven actions (candidate local opt-in)"
+    ],
+    "mcp_local_only": [
+      "ikant_evidence (legacy)",
+      "ikant_export",
+      "ikant_memory_view",
+      "ikant_forget_preview",
+      "ikant_schedule_preview",
+      "ikant_due",
+      "ikant_perceive",
+      "ikant_long_plan",
+      "ikant_replan_preview",
+      "ikant_status"
+    ],
+    "turn_gaps": [
+      "remember",
+      "media",
+      "feedback",
+      "shareMemory",
+      "shareMedia"
+    ],
+    "session_chat_only": [
+      "reconcile_turn metadata",
+      "host_language relay",
+      "private diary delivery"
+    ],
+    "public_mcp": "One ikant_turn; no K2 exposure authorized"
+  },
+  "external": "BLOCKED_EXTERNAL",
+  "promotion": "NOT_AUTHORIZED",
+  "next": "4.4-fork:B",
+  "remaining_before_next": [
+    "Common authorized read/preview operations and advanced turn parity",
+    "Public capability policy review",
+    "Real ChatGPT host onboarding and UI witness"
+  ],
+  "rollback": "Revert local adapter, prompt and exact provenance; no state migration."
+}
