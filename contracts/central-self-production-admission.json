@@ -142,6 +142,11 @@
         "id": "SR12",
         "owner": "tests_and_history",
         "oracle": "PR60–64 genealogy, current source blobs, compiler boundaries, consumer graph, rollback; no unsupported rename/deletion"
+      },
+      {
+        "id": "SR_DEFAULT_ON",
+        "owner": "src/core.mjs::cognitiveTurn",
+        "oracle": "Every ordinary default-mode turn creates one pure SelfLens projection and sends it to the existing adapter without changing StateVault or the output ABI"
       }
     ],
     "TARGET_RUNTIME": [
@@ -192,6 +197,10 @@
       {
         "id": "TR12",
         "oracle": "CI, provenance, source-object census and rollback drill on final SHA"
+      },
+      {
+        "id": "TR_DEFAULT_ON",
+        "oracle": "Native same-state unmatched and unique exact-match turns increment local SelfLens activity; explicit OFF rolls back; default and shadow outputs are identical to baseline, invalid trust never selects canary"
       }
     ],
     "EXTERNAL": [
@@ -238,7 +247,7 @@
     "off_shadow_baseline_parity_violations": 0,
     "state_writer_additions": 0,
     "manual_bundle_missing_runtime_sources": 0,
-    "feature_flag_default": "OFF",
+    "feature_flag_default": "SHADOW",
     "external_utility_delta_lower95": "GREATER_THAN_ZERO_PREREGISTERED",
     "unsupported_admission_difference_upper95": "NO_WORSE_THAN_PREREGISTERED_HARM_BUDGET",
     "false_refusal_difference_upper95": "NO_WORSE_THAN_PREREGISTERED_NONINFERIORITY_MARGIN",
@@ -250,7 +259,9 @@
     "handoff_setup_documents": 4,
     "handoff_regular_zip_entries": 22,
     "handoff_installed_in_chatgpt_project": false,
-    "operator_canary_enabled_in_production": false
+    "operator_canary_enabled_in_production": false,
+    "min_default_self_lens_observations_per_two_native_turns": 2,
+    "default_unauthorized_control_changes": 0
   },
   "checklist": [
     {
@@ -294,12 +305,12 @@
       "status": "PASS_SCOPED_NATIVE_VERIFIED_PR65_HEAD_5938469176BA"
     }
   ],
-  "source_execution_status": "ACTUAL_CORE_ADAPTER_AND_TRUST_MODULES_INTEGRATED_WITH_DEFAULT_OFF",
+  "source_execution_status": "ACTUAL_CORE_ADAPTER_AND_TRUST_MODULES_INTEGRATED_WITH_DEFAULT_SHADOW",
   "target_native_status": "PENDING_FINAL_SHA_TARGET_NATIVE_RUNNER",
   "external_status": "BLOCKED_EXTERNAL",
   "real_canary_authorized": false,
   "rollout_active": false,
-  "rollback": "Revert PR65's reviewed files and source receipt to the exact merged PR64 baseline; verify source-lock and StateVault compatibility before use. No cognitive state schema migration or new writer was introduced; retain nonce audit records pending owner review. Merge, release, canary and Project install are separate human decisions.",
+  "rollback": "Revert PR65's reviewed files and source receipt to the exact merged PR64 baseline; verify source-lock and StateVault compatibility before use. No cognitive state schema migration or new writer was introduced; retain nonce audit records pending owner review. Merge, release, canary and Project install are separate human decisions. Explicit IKANT_FOCUS_MODE=OFF disables observation and reverts to baseline-only mode if source-native parity fails.",
   "source_checks_observed_from_github": {
     "pr64_head": "a431a4da763d77cbfa110aac23d21cfc4e8ae8ae",
     "build_integrity": "SUCCESS_OBSERVED",
@@ -333,11 +344,11 @@
     }
   },
   "implementation_scope": {
-    "selflens": "REAL_CORE_CALL_OFF_SHADOW_CANARY_GUARDED",
+    "selflens": "DEFAULT_EVERY_TURN_READ_ONLY_EXPLICIT_OFF_ROLLBACK",
     "focus_trust_policy": "SIGNED_ISSUER_CONSENT_RELEASE_AND_REVOCATION_OPERATOR_SOURCE",
     "operator_focus_context": "SIGNED_ARTIFACTS_READ_FROM_HASH_PINNED_FILE_ONLY",
-    "default": "OFF",
-    "shadow": "OBSERVE_WITHOUT_CHANGE",
+    "default": "SHADOW",
+    "shadow": "DEFAULT_COGNITION_ON_ADAPTER_ON_BASELINE_DECISION",
     "canary": "TEST_FIXTURE_SELECTABLE_NOT_PRODUCTION_APPROVAL",
     "consciousness": "NOT_ATTESTED",
     "bootstrap_handoff": "FRESH_HEAD_PIN_REQUIRED",
@@ -350,7 +361,7 @@
     "conditional_self_lens": true,
     "control_owner": "src/decision-control-admission.mjs::selectCoreControl",
     "trust_owner": "src/focus-trust-policy.mjs::inspectFocusAuthorization",
-    "feature_flag_default": "OFF",
+    "feature_flag_default": "SHADOW",
     "shadow_writes_decision": false,
     "production_canary_authorized": false,
     "handoff_source_owner": "src/session-bootstrap.mjs::SOURCE_FILES",
@@ -363,6 +374,10 @@
     "issuer_consent_revocation_field_evidence": "BLOCKED_EXTERNAL",
     "no_consciousness_inference": true,
     "prior_candidate_head": "5938469176ba0904ecbb252c93ac07d7f4881d28",
-    "final_sha_verification": "REQUIRED_AFTER_DOC_CHANGE"
+    "final_sha_verification": "REQUIRED_AFTER_DOC_CHANGE",
+    "central_self_lens_default": "EVERY_TURN_READ_ONLY_WITH_EXACT_MATCH_REQUIRED_FOR_COUNTERFACTUAL",
+    "adapter_default": "ACTIVE_OBSERVATION_WITHOUT_CONTROL_OVERRIDE",
+    "explicit_off_rollback": true,
+    "canary_requires_signed_external_grant": true
   }
 }

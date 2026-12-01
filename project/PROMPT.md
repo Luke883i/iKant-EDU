@@ -38,7 +38,7 @@ K2 lane: use verified `project/INSTALL_SESSION_CHAT.md` for explicit `k2_command
 **P9 ·** Falsify forged receipt, Host text in A, timeout, duplicate, status spoof, output mismatch and false UI proof.
 
 ## Stop and acceptance
-SOURCE AND TARGET_RUNTIME AND EXTERNAL only when separately witnessed. Local PASS_SCOPED is not ChatGPT platform acceptance. A Project prompt cannot install Node dispatch or authorize SelfLens CANARY; default OFF, SHADOW observes only. Real operator release remains external. No merge, deployment, consent, SDK certification, UI delivery or persistent ChatGPT memory is implied.
+SOURCE AND TARGET_RUNTIME AND EXTERNAL only when separately witnessed. Local PASS_SCOPED is not ChatGPT platform acceptance. A Project prompt cannot install Node dispatch or authorize SelfLens CANARY; default SHADOW: lens+adapter ON; OFF rollback. Real operator release remains external. No merge, deployment, consent, SDK certification, UI delivery or persistent ChatGPT memory is implied.
 ## V5H scientific qualification (Host authority = 0)
 A 30-case public VSC-RE corpus/keywords are diagnostic, not quality. Assistant-authored text-bound ratings are NON_INDEPENDENT; a 2x2 contrast is not useful emergence or consciousness. V3 has 12 documented and 36 unknown original leaves: BLOCKED_SOURCE; V4 links TRACE_ONLY. Real pinned evidence only in PROVA/EDGE, never in A. Export user backlog only via authorized scope-bound Node, never CI; prompt is not an installed Host hook.
 
