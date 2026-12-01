@@ -3,7 +3,7 @@
   "authority": "SUBORDINATE_TO_CANONICAL_K0_K5",
   "base": "b14c1f8ec87eb8ace5af3ff57638dfc881c5d7c7",
   "base_tree": "181019f771dca38322f374bbc1d40c14a943246a",
-  "oracle_blob": "0c0735d997671038cce4592f5604f92bd40ee4ab",
+  "oracle_blob": "8951bd3e6022bed7a8f45960c5aa065a64d11601",
   "unchanged_blobs": {
     "src/core.mjs": "04d1fff12be80eee85cc309a26a3c37bc77fbf58",
     "src/faculties.mjs": "bec837f37a702cab9d3764337defbc48fdd5776c"
@@ -36,12 +36,16 @@
     "Legacy evidence superseded by K2 for new typed operations",
     "Export requires separately trusted authorizer; no model export authority",
     "Advanced archive persist:true not qualified in this slice; plain persist remains unchanged",
-    "Provider sharing positive and durable remember require separate positive witness",
     "Status engineering Git-only and diary delivery are distinct route-specific capabilities"
   ],
   "external": "BLOCKED_EXTERNAL",
   "promotion": "NOT_AUTHORIZED",
   "next": "4.6 Micro-universo cognitivo",
   "delivery": "Every affected capability slice includes current source-bound handoff and prompt delta if needed; no separate recurrent handoff stage.",
-  "rollback": "Revert slice and provenance together, regenerate bundle; no state migration."
+  "rollback": "Revert slice and provenance together, regenerate bundle; no state migration.",
+  "oracle_harness_transition": {
+    "original_blob": "0c0735d997671038cce4592f5604f92bd40ee4ab",
+    "original_commit": "40de88062048ab48a0875a294bba0a934840a770",
+    "reason": "Correct WAV fixture to satisfy preexisting minimum of 16 data bytes; add independent preview and feedback gate oracles plus positive durable/provider fixture, without removing any original expectation. Before first runner."
+  }
 }
