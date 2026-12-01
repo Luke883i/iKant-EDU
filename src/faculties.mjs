@@ -169,9 +169,9 @@ export function reviseLongHorizon(plan,{checkpoint='scope',outcome='UNKNOWN',app
 // Only explicit entity identifiers and a closed relation vocabulary participate.
 // Neither this parser nor its result establishes evidence or permission.
 const PROPOSITION_RELATIONS=Object.freeze([
- ['LIQUIDITY_RISK',/^(?:has liquidity risk|faces cash shortfall risk|presenta un rischio di liquidità|rischia una carenza di cassa)$/u],
+ ['LIQUIDITY_RISK',/^(?:has liquidity risk|faces cash shortfall risk|presenta un rischio di liquidità|rischia una carenza di cassa|faces (?:the )?possibility of a cash shortage|may run short of cash)$/u],
  ['SERVICE_AVAILABLE',/^(?:is available|is operational|è disponibile|è operativo)$/u],
- ['ACCESS_REVOKED',/^(?:has revoked access|has withdrawn access|ha revocato l'accesso|ha ritirato l'accesso)$/u]
+ ['ACCESS_REVOKED',/^(?:has revoked access|has withdrawn access|ha revocato l'accesso|ha ritirato l'accesso|has (?:removed|cancelled) the (?:previously granted access|access permission))$/u]
 ]);
 function boundedProposition(text){
  if(typeof text!=='string'||text.length>4096)return null;
@@ -185,6 +185,8 @@ function boundedProposition(text){
  if(neg){negative=true;predicate=predicate.slice(neg[0].length);}
  else if(predicate.startsWith('is not ')){negative=true;predicate='is '+predicate.slice(7);}
  else if(predicate.startsWith('does not have ')){negative=true;predicate='has '+predicate.slice(14);}
+ else if(predicate==='faces no possibility of a cash shortage'){negative=true;predicate='has liquidity risk';}
+ else if(/^has not (?:revoked|withdrawn) access$/u.test(predicate)){negative=true;predicate='has '+predicate.slice(8);}
  const row=PROPOSITION_RELATIONS.find(([,p])=>p.test(predicate));
  return row?{entity,relation:row[0],negative}:null;
 }

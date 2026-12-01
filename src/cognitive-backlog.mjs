@@ -15,7 +15,7 @@ const TRACE=['integration_sha256','reflection_sha256','central_coherence_sha256'
 // Pinned source blobs are checked separately; an internal pin is not approval.
 const CODE_PINS=Object.freeze({
  'src/core.mjs':'04d1fff12be80eee85cc309a26a3c37bc77fbf58',
- 'src/faculties.mjs':'56959b534abd7cfa434afa184df2aafae62465d2',
+ 'src/faculties.mjs':'bec837f37a702cab9d3764337defbc48fdd5776c',
  'src/openai-responses.mjs':'8a794e1e14b68125db1de45f4ed149d107d8a321',
  'src/store.mjs':'8f9a2c573f83de1a21935a9b54ac57626e2dcadd',
  'src/oneshell.mjs':'77fd1d1c629cd8cd6a750603b594d0349f5bff8c'
