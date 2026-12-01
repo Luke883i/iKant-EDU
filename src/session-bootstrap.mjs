@@ -15,6 +15,7 @@ export const SOURCE_FILES=Object.freeze([
  'ontology.json','package.json','src/core.mjs','src/faculties.mjs',
  'src/oneshell.mjs','src/oneshell-visual.mjs','src/openai-responses.mjs','src/session-chat.mjs',
  'src/session-bootstrap.mjs','src/store.mjs','src/witness-fence.mjs','src/cognitive-backlog.mjs',
+ 'src/focus-trust-policy.mjs','src/decision-control-admission.mjs',
  'assets/cognitive-backlog-template.html'
 ]);
 const HEX=/^[a-f0-9]{40}$/;
@@ -107,6 +108,9 @@ export async function runBootstrap(argv=process.argv.slice(2),{output=process.st
   lock=JSON.parse(readFileSync(manifestPath,'utf8'));
  }
  const receipt=verifyLocalSource({directory,expectedHead:head,sourceLock:lock});
+ // Prevent a caller-controlled environment from contradicting the verified local source.
+ if(process.env.IKANT_RUNNING_SOURCE_HEAD&&process.env.IKANT_RUNNING_SOURCE_HEAD!==head)fail('RUNNING_SOURCE_HEAD_MISMATCH');
+ process.env.IKANT_RUNNING_SOURCE_HEAD=head;
  // Only after the complete source readback may the local cognitive runner start.
  output.write(JSON.stringify(receipt)+'\n');
  const {runLocalSessionLines,runHostIngressLines,runHostLanguageLines}=await import('./session-chat.mjs');

@@ -10,7 +10,11 @@ const mut=(which,path,value)=>{const a=snapshot(),parts=path.split('.');let obj=
 test('DECISION-CONTRACT source and governance invariants use real target owners',()=>{
  assert.deepEqual(checkRepository(new URL('../',import.meta.url).pathname),[]);
  const [a,d]=snapshot();assert.deepEqual(inspectContracts(a,d),[]);
- assert.equal(a.operation_contract.default_mode,'BASELINE_ONLY');
+ assert.equal(a.operation_contract.default_mode,'SHADOW_EVALUATE_BASELINE_SELECTED');
+ assert.equal(a.operation_contract.default_decision_effect,'NO_OVERRIDE');
+ assert.equal(a.evidence.default_enabled,true);
+ assert.equal(a.evidence.default_effect_enabled,false);
+ assert.equal(a.source_lock.integrated_core_blob.length,40);
  assert.equal(d.workstreams[2].production_state,'NOT_PROPOSED');
  assert.equal(d.evidence.research_pr63_merged,true);
  assert.equal(d.next_pull_request.ready_for_production,'NO_NOT_UNTIL_EXTERNAL_AND_TARGET_RUNTIME_GATES');
@@ -18,7 +22,7 @@ test('DECISION-CONTRACT source and governance invariants use real target owners'
 });
 test('DECISION-CONTRACT actual Git blob IDs pin the unchanged core and sole StateVault',()=>{
  const [a]=snapshot();const root=new URL('../',import.meta.url);
- for(const [path,sha] of [['src/core.mjs',a.source_lock.existing_core_blob],['src/store.mjs',a.source_lock.existing_state_vault_blob]]){
+ for(const [path,sha] of [['src/core.mjs',a.source_lock.integrated_core_blob],['src/store.mjs',a.source_lock.existing_state_vault_blob]]){
   const actual=execFileSync('git',['hash-object',path],{cwd:root,encoding:'utf8'}).trim();
   assert.equal(actual,sha,'CORE_OR_WRITER_BLOB_CHANGED:'+path);
  }

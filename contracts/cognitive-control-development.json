@@ -2,7 +2,7 @@
   "schema": "ikant-cognitive-control-development/1",
   "repository": "Luke883i/iKant-EDU",
   "authority": "SUBORDINATE_RESEARCH_AND_ENGINEERING_CONTRACT_NOT_RELEASE_AUTHORITY",
-  "status": "PROPOSED_NO_RUNTIME_EFFECT",
+  "status": "SOURCE_INTEGRATED_OFFLINE_RESEARCH_NOT_RELEASED",
   "goal": "Develop trusted claim focus, conditional real-turn decision control, and multi-turn synergy research through smallest reversible test-owned slices without claiming scientific or human approval.",
   "logical_gate": "SOURCE AND TARGET_RUNTIME AND EXTERNAL",
   "product_owners": {
@@ -158,14 +158,14 @@
     "current_canary": "NOT_AUTHORIZED",
     "current_production_synergy": "NOT_AUTHORIZED",
     "research_pr63_merged": true,
-    "core_integration_implemented": false,
+    "core_integration_implemented": true,
     "production_release_readiness": "BLOCKED_EXTERNAL"
   },
   "rollback": "Each source or evaluation slice is reversible; no server or core mutation is authorized by this planning contract.",
   "next_pull_request": {
     "scope": "ONE_REVERSIBLE_VERTICAL_SLICE_DISABLE_BY_DEFAULT",
     "product_goal": "Introduce a trusted decision-relevance observer in the real core without any alteration to production behavior until independent benefit and authorization are accepted.",
-    "baseline": "8c4d86ec26e5938da3a91b02b77b6847d0869d49",
+    "baseline": "fb6a9b6b5d813976199f5d47d0cb8464fa337ccc",
     "source_owners": [
       "src/core.mjs::cognitiveTurn",
       "src/core.mjs::evaluateCausalLesion",
@@ -212,6 +212,7 @@
     ],
     "stop_rule": "ANY_EXTERNAL_UNRESOLVED_LEAF_BLOCKS_CANARY_AND_RELEASE",
     "ready_for_production": "NO_NOT_UNTIL_EXTERNAL_AND_TARGET_RUNTIME_GATES",
-    "ready_for_next_source_pr": "CONDITIONAL_ON_PR64_FINAL_CI_AND_HUMAN_REVIEW"
+    "ready_for_next_source_pr": "SOURCE_IMPLEMENTED_PENDING_FINAL_SHA_NATIVE_AND_EXTERNAL_REVIEW",
+    "runtime_integrated_under_default_off": true
   }
 }
