@@ -1,0 +1,48 @@
+{
+  "schema": "ikant-cognitive-utility/1",
+  "title": "Attendibilità e utilità cognitiva",
+  "authority": "SUBORDINATE_TO_CANONICAL_K0_K5",
+  "base": "9d9d941867fa525cda1a711c9e881cf2d7fd1927",
+  "base_tree": "085e61af2186cd7b037b78f8e8a7a12626b8dedd",
+  "historical_protocol_blob": "9bf54d47bc275a9a00ec47f469a69e80b5e82cf8",
+  "oracle_path": "test/cognitive-utility.test.mjs",
+  "oracle_blob": "7069c9f21a234aa19d26299074f1599f9cbde5e8",
+  "abstract_dod": "Recover useful semantic nonadmissions only where the existing full core already answers and bounded attributed support is uniquely relevant; never authorize a real decision or claim external benefit.",
+  "engineering_dod": "FROZEN_ORACLES AND REAL_BASELINE AND BOUNDED_FOCUS AND PAIRED_RECOVERY AND NEGATIVE_SCOPE AND NO_EFFECT AND PHYSICAL_FALSIFICATION AND FINAL_NATIVE_CI",
+  "leaves": [
+    {
+      "id": "oracle",
+      "expected": "Exact frozen test blob before candidate implementation; prior protocol unchanged."
+    },
+    {
+      "id": "focus",
+      "expected": "Four bounded prospective paraphrases, old local study not admitted, existing full core ANSWER, candidate retains ANSWER only with unique supported focus."
+    },
+    {
+      "id": "negative",
+      "expected": "Fourteen negative cases: no candidate ANSWER for distinct entity/type/relation, polarity, quotation, conditional, temporal, action, unknown, duplicate, stale, conflict, unrelated conflict, wrong focus."
+    },
+    {
+      "id": "authority",
+      "expected": "No binding, state mutation, permission, actual turn selection or new writer; adapter preserves baseline OFF, SHADOW, CANARY."
+    },
+    {
+      "id": "falsification",
+      "expected": "All selected physical source mutants must be killed by frozen named tests; full native CI and census on final SHA."
+    }
+  ],
+  "thresholds": {
+    "paired_recovered": 4,
+    "negative_answers": 0,
+    "selected_mutant_survivors": 0,
+    "new_writers": 0,
+    "production_decision_changes": 0
+  },
+  "scope": "LOCAL_AUTHORED_BOUNDED_COUNTERFACTUAL_NOT_NATURAL_TASK_OR_LLM_BENEFIT",
+  "production_promotion": "NOT_AUTHORIZED",
+  "external": "BLOCKED_EXTERNAL",
+  "remaining": [
+    "Open semantic grammar, memory ranking, revision applicability versus consumed delta, natural task holdout, same LLM and RAG comparison, independently reviewed production admission."
+  ],
+  "rollback": "Revert additive research, frozen tests and workflow; no runtime or state migration."
+}
