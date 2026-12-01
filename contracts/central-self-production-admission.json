@@ -1,6 +1,6 @@
 {
   "schema": "ikant-functional-central-self-admission/1",
-  "status": "REAL_SOURCE_INTEGRATION_CANDIDATE_PRE_RELEASE",
+  "status": "REAL_CORE_INTEGRATED_SOURCE_CANDIDATE_NOT_RELEASED",
   "target": "Luke883i/iKant-EDU",
   "base": {
     "pr64_head": "a431a4da763d77cbfa110aac23d21cfc4e8ae8ae",
@@ -36,7 +36,7 @@
       "no_automatic_chatgpt_project_install",
       "no_consciousness_proof_from_code"
     ],
-    "effects": "No live canary, merge, actual user consent, external service configuration or deployment from this package.",
+    "effects": "Source candidate only: the PR does not grant live canary, merge, actual user consent, external service configuration, prompt installation or deployment.",
     "oracle": "SOURCE AND TARGET_RUNTIME AND EXTERNAL, all nonoptional and witnessed on identical candidate SHA."
   },
   "logic": "SOURCE AND TARGET_RUNTIME AND EXTERNAL",
@@ -245,7 +245,12 @@
     "latency_p95_cost": "MEASURED_AND_APPROVED_EXTERNAL",
     "functional_owner_coverage": "ALL_17_DECLARED_CAPABILITIES_WITH_TARGET_NATIVE_ORACLES",
     "exact_host_source_lock": "REQUIRED_AFTER_MERGE",
-    "runtime_production_ready": false
+    "runtime_production_ready": false,
+    "handoff_runtime_sources": 15,
+    "handoff_setup_documents": 4,
+    "handoff_regular_zip_entries": 22,
+    "handoff_installed_in_chatgpt_project": false,
+    "operator_canary_enabled_in_production": false
   },
   "checklist": [
     {
@@ -266,11 +271,11 @@
     },
     {
       "item": "Apply patch to real exact PR64 checkout and run full target-native tests",
-      "status": "PENDING_EXACT_TARGET_NATIVE_GITHUB_RUNNER"
+      "status": "PASS_SCOPED_OBSERVED_PR65_HEAD_5938469176BA"
     },
     {
       "item": "No-drift verified bundle, Project prompt and manual Host installation",
-      "status": "NOT_RUN_AND_EXTERNAL"
+      "status": "CI_HANDOFF_PASS_SCOPED_PROJECT_INSTALL_BLOCKED_EXTERNAL"
     },
     {
       "item": "Independent real task cognition and utility acceptance",
@@ -286,21 +291,46 @@
     },
     {
       "item": "Re-pin src/cognitive-backlog.mjs core blob after core insertion; verify V3 backlog, diary and OneShell consumers",
-      "status": "SOURCE_IMPLEMENTED_PENDING_NATIVE_RECEIPT"
+      "status": "PASS_SCOPED_NATIVE_VERIFIED_PR65_HEAD_5938469176BA"
     }
   ],
-  "source_execution_status": "LOCAL_ADAPTER_AND_SYNTHETIC_PROOFS_ONLY",
-  "target_native_status": "PENDING_FINAL_SHA_TARGET_NATIVE_RUNNER",
+  "source_execution_status": "ACTUAL_CORE_ADAPTER_AND_TRUST_MODULES_INTEGRATED_WITH_DEFAULT_OFF",
+  "target_native_status": "PASS_SCOPED_PRE_DOCUMENTATION_UPDATE_RECHECK_FINAL_SHA",
   "external_status": "BLOCKED_EXTERNAL",
   "real_canary_authorized": false,
   "rollout_active": false,
-  "rollback": "In proposed next PR, revert added runtime modules and structural core/bootstrap/prompt/handoff edits; restore exact pre-PR SHA; no schema migration, no StateVault rewrite, preserve security nonce journal for later operator review.",
+  "rollback": "Revert PR65's reviewed files and source receipt to the exact merged PR64 baseline; verify source-lock and StateVault compatibility before use. No cognitive state schema migration or new writer was introduced; retain nonce audit records pending owner review. Merge, release, canary and Project install are separate human decisions.",
   "source_checks_observed_from_github": {
     "pr64_head": "a431a4da763d77cbfa110aac23d21cfc4e8ae8ae",
     "build_integrity": "SUCCESS_OBSERVED",
     "product_integrity": "SUCCESS_OBSERVED",
     "pr64_state": "MERGED",
-    "merge_authorization": "HUMAN_MERGED_OBSERVED"
+    "merge_authorization": "HUMAN_MERGED_OBSERVED",
+    "pr65_pre_documentation_head": "5938469176ba0904ecbb252c93ac07d7f4881d28",
+    "pr65_native_workflow_results": {
+      "source_head": "5938469176ba0904ecbb252c93ac07d7f4881d28",
+      "build_integrity_pr": {
+        "run": 46610134464,
+        "conclusion": "SUCCESS"
+      },
+      "build_integrity_push": {
+        "run": 46610130613,
+        "conclusion": "SUCCESS"
+      },
+      "product_integrity_pr": {
+        "run": 46610134470,
+        "conclusion": "SUCCESS"
+      },
+      "product_integrity_push": {
+        "run": 46610130474,
+        "conclusion": "SUCCESS"
+      },
+      "conversation_handoff_package": {
+        "run": 46610130476,
+        "conclusion": "SUCCESS"
+      },
+      "limitations": "Observed results apply to the pinned source SHA above only; final documentation SHA must be reverified independently."
+    }
   },
   "implementation_scope": {
     "selflens": "REAL_CORE_CALL_OFF_SHADOW_CANARY_GUARDED",
@@ -312,5 +342,27 @@
     "consciousness": "NOT_ATTESTED",
     "bootstrap_handoff": "FRESH_HEAD_PIN_REQUIRED",
     "external": "BLOCKED_EXTERNAL"
+  },
+  "integration_coherence_acceptance": {
+    "schema": "ikant-central-self-coherence-closure/1",
+    "runtime_owner": "src/core.mjs::cognitiveTurn",
+    "state_writer": "src/store.mjs::StateVault",
+    "conditional_self_lens": true,
+    "control_owner": "src/decision-control-admission.mjs::selectCoreControl",
+    "trust_owner": "src/focus-trust-policy.mjs::inspectFocusAuthorization",
+    "feature_flag_default": "OFF",
+    "shadow_writes_decision": false,
+    "production_canary_authorized": false,
+    "handoff_source_owner": "src/session-bootstrap.mjs::SOURCE_FILES",
+    "handoff_runtime_count": 15,
+    "handoff_setup_count": 4,
+    "handoff_total_regular_entries": 22,
+    "prompt_repo_source": "project/PROMPT.md",
+    "prompt_install_in_chatgpt": "NOT_ATTESTED",
+    "independent_utility": "BLOCKED_EXTERNAL",
+    "issuer_consent_revocation_field_evidence": "BLOCKED_EXTERNAL",
+    "no_consciousness_inference": true,
+    "prior_candidate_head": "5938469176ba0904ecbb252c93ac07d7f4881d28",
+    "final_sha_verification": "REQUIRED_AFTER_DOC_CHANGE"
   }
 }
