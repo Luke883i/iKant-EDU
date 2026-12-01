@@ -1560,6 +1560,43 @@ test('P0 atomic turn: unrenderable provider response fails before state commit',
     assert.equal(rt.vault.load('p0_atomic','default').turns,0);
     assert.equal(rt.vault.load('p0_atomic','default').seq,0);
   }finally{rt.vault.close()}
+  // Since PR68, the core independently rejects the bidi fixture above.
+  // Exercise the server precommit boundary with valid structured voice and
+  // a separate rendering fault in a disposable copy. This must not rely on
+  // weakening the active grammar, and a postcommit failure cannot pass.
+  const dir=mkdtempSync(join(tmpdir(),'ikant-oneshell-preflight-'));
+  try{
+    cpSync(new URL('../src/',import.meta.url),join(dir,'src'),{recursive:true});
+    cpSync(new URL('../ontology.json',import.meta.url),join(dir,'ontology.json'));
+    cpSync(new URL('../package.json',import.meta.url),join(dir,'package.json'));
+    const fixture=join(dir,'src','oneshell.mjs');
+    const original=readFileSync(fixture,'utf8');
+    const anchor="export function runtimeOneShell({result,persistence,state,text,media=null,principal,session}={}) {";
+    assert.equal(original.split(anchor).length,2,'unique isolated renderer fault anchor');
+    writeFileSync(fixture,original.replace(anchor,anchor+
+      "\n  if(persistence?.status==='NOT_COMMITTED_PREFLIGHT')throw new Error('TEST_ONLY_ONESHELL_PREFLIGHT_FAILURE');"));
+    const script = `import {createMcpRuntime} from './src/server.mjs';
+import {StateVault} from './src/store.mjs';
+import {isStructuredVoice} from './src/core.mjs';
+const answer='Controlla la fonte.\\n\\nConfronta riscontri indipendenti.';
+const rt=createMcpRuntime({vault:new StateVault(),principal:'p0_atomic',provider:async()=>answer});
+try{
+ const before=rt.vault.load('p0_atomic','default');
+ const request={text:'Una domanda ordinaria',requestId:'p0-preflight'};
+ let failure=null,accepted=false;
+ try{await rt.callTool('ikant_turn',request);accepted=true;}catch(e){failure=e.message;}
+ const after=rt.vault.load('p0_atomic','default');
+ process.stdout.write(JSON.stringify({grammar:isStructuredVoice(answer),accepted,failure,before,after}));
+}finally{rt.vault.close();}`;
+    const observed=JSON.parse(execFileSync(process.execPath,['--input-type=module','-e',script],
+      {cwd:dir,encoding:'utf8',timeout:5000}));
+    assert.equal(observed.grammar,true,'fixture must reach renderer rather than fail core grammar');
+    assert.equal(observed.accepted,false,'server must preflight the renderer');
+    assert.equal(observed.failure,'TEST_ONLY_ONESHELL_PREFLIGHT_FAILURE');
+    assert.deepEqual(observed.after,observed.before,'a renderer fault must not commit a turn');
+    assert.equal(observed.after.seq,0);
+    assert.equal(observed.after.turns,0);
+  }finally{rmSync(dir,{recursive:true,force:true});}
 });
 
 

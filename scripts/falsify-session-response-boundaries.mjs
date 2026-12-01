@@ -22,7 +22,7 @@ const tests=[
  ['unclassified_size','src/session-chat.mjs',"HOST_BRIDGE_ANSWER_TOO_LONG:'HOST_COMPLETION_VALIDATION'","HOST_BRIDGE_ANSWER_TOO_LONG:'UNCLASSIFIED_OR_UNVERIFIED'",'test/session-answer-boundary.test.mjs','Node rejects overlong correlated'],
  ['unbound_hmac','src/session-chat.mjs',".update(answer,'utf8').digest('hex')",".update('constant','utf8').digest('hex')",'test/session-answer-boundary.test.mjs','Node rejects overlong correlated'],
  ['identity_error_masked','src/session-chat.mjs',"'UNATTESTED_FIRST_PERSON_IDENTITY_OR_ACTION_CLAIM','OPENAI_PROVIDER_OUTPUT_TOO_LONG',","'OPENAI_PROVIDER_OUTPUT_TOO_LONG',",'test/session-answer-boundary.test.mjs','A matching short but false identity'],
- ['continuous_voice_removed','src/core.mjs',"if(!isContinuousVoice(candidate))throw new Error('IKANT_CONTINUOUS_PROSE_REQUIRED');","if(false&&!isContinuousVoice(candidate))throw new Error('IKANT_CONTINUOUS_PROSE_REQUIRED');",'test/w2-provider-boundary.test.mjs','W2 first invalid provider output'],
+ ['continuous_voice_removed','src/core.mjs',"if(!isStructuredVoice(candidate))throw new Error('IKANT_CONTINUOUS_PROSE_REQUIRED');","if(false&&!isStructuredVoice(candidate))throw new Error('IKANT_CONTINUOUS_PROSE_REQUIRED');",'test/w2-provider-boundary.test.mjs','W2 first invalid provider output'],
  ['missing_received_fingerprint','src/session-chat.mjs',"completionObservation:completionObservation(e.answer)","completionObservation:null",'test/session-answer-boundary.test.mjs','Node rejects overlong correlated']
 ];
 let results=[];

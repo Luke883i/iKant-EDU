@@ -39,9 +39,20 @@ async function probe(id,text,{provider=null,remember=false,state=null,feedback=n
  // stripped, and separately require its new 64-hex full public digest.
  assert.match(out.result.receipt.public_projection_sha256,/^[a-f0-9]{64}$/);
  const legacyShape=structuredClone(out.result);
+ // The only intended prompt evolution is the explicitly verified voice policy.
+ // Project to the historical W2 prompt for the unchanged state/result oracle.
+ const historicalCalls=calls.map(p=>{
+  assert.equal(p.response_policy.structured_voice,'BOUNDED_TEXT_V1');
+  assert.equal(p.response_policy.single_paragraph,false);
+  assert.equal(p.response_policy.no_markdown_structure,false);
+  assert.equal(p.response_policy.continuous_prose,false);
+  const old=structuredClone(p);delete old.response_policy.structured_voice;
+  Object.assign(old.response_policy,{single_paragraph:true,no_markdown_structure:true,continuous_prose:true});
+  return old;
+ });
  delete legacyShape.receipt.public_projection_sha256;
  evidence[id]={text,answer:out.result.answer,receipt:out.result.receipt,method:out.result.method,
-  complete_digest:digest({state:out.state,result:legacyShape,prompts:calls}),prompt_digest:digest(calls),
+  complete_digest:digest({state:out.state,result:legacyShape,prompts:historicalCalls}),prompt_digest:digest(calls),
   state_digest:digest(out.state),result_digest:digest(out.result),provider_calls:calls.length};
  return {out,session};
 }

@@ -50,6 +50,8 @@
     "original_pr64_core_blob": "8cb21c176d4e8d2c349b0b9b5ccf5a9196167faa",
     "pr64_merge": "fb6a9b6b5d813976199f5d47d0cb8464fa337ccc",
     "integrated_core_blob": "bb7846584458a68327f6354d9ae76e16c0ba6da1",
+    "active_voice_core_blob": "089318554f65f537feadf69d186a2de148f5431b",
+    "voice_core_successor_base": "2010805720f9b9432b2ad46f9e3e7944e1f0a078",
     "previous_integrated_core_blob": "6a6f7c3d600fdcaa1250062333e494f2aa0abbdf",
     "previous_response_bound_core_blob": "199a30f5ee54368c49d9fefba3be9181f6458124"
   },

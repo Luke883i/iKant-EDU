@@ -2564,5 +2564,83 @@
         "reason": "Retarget historical PR3 fake-MCP mutant to the unique original cognitive-turn output, not the new read-only reconciliation projection; preserve original negative oracle."
       }
     ]
+  },
+  "structured_voice_source_transitions": {
+    "schema": "ikant-structured-voice-source-transitions/1",
+    "status": "SOURCE_SCOPED_PENDING_FINAL_SHA_NATIVE",
+    "source_base_sha": "2010805720f9b9432b2ad46f9e3e7944e1f0a078",
+    "external_release": "BLOCKED_EXTERNAL",
+    "files": [
+      {
+        "path": "project/ONESHELL_PRESENTATION.md",
+        "baseline_blob_sha": "ef56b9099340031e412a060e0d0c13bd7a0caeef",
+        "previous_active_blob_sha": "ef56b9099340031e412a060e0d0c13bd7a0caeef",
+        "allowed_blob_sha": "899c6eb97b92eff0db3cef7ed37afb349ed790e7",
+        "reason": "Update sole Host presentation owner for bounded paragraphs and flat lists with exact A."
+      },
+      {
+        "path": "project/PROMPT.md",
+        "baseline_blob_sha": "31707ebf44ea52d27b8f5e1bcc044c7b08ea79bf",
+        "previous_active_blob_sha": "e8eca144afaf5caa578713564c7fa89ee35f8d91",
+        "allowed_blob_sha": "480cc305d1949a15f1ea150f88b5c1eff8c5f1d4",
+        "reason": "Align Host relay with current grammar within prompt limit."
+      },
+      {
+        "path": "scripts/oneshell-language-mutants.mjs",
+        "baseline_blob_sha": "ec0e31ef7311ddac544a4fdba863cff7f1371ac7",
+        "previous_active_blob_sha": "ec0e31ef7311ddac544a4fdba863cff7f1371ac7",
+        "allowed_blob_sha": "f56ed0a02d97cdeb8ce669f877d299f66f4319b6",
+        "reason": "Retarget current policy lesions without removing historical prose oracle."
+      },
+      {
+        "path": "src/cognitive-backlog.mjs",
+        "baseline_blob_sha": "59f28900a594336979bb104b1faad8d34230c9da",
+        "previous_active_blob_sha": "c67a0e91686c79aac69387ea05276702fa0b4767",
+        "allowed_blob_sha": "9531d743bcc52f740e087c708bbb4e29d4c0bad3",
+        "reason": "Repin actual core and provider source bytes for diary."
+      },
+      {
+        "path": "src/core.mjs",
+        "baseline_blob_sha": "5d9c39fc64a8e68df87a972f8c1b698bc98043d3",
+        "previous_active_blob_sha": "bb7846584458a68327f6354d9ae76e16c0ba6da1",
+        "allowed_blob_sha": "089318554f65f537feadf69d186a2de148f5431b",
+        "reason": "Admit bounded structured voice with exact answer bytes and normalized security checks."
+      },
+      {
+        "path": "src/openai-responses.mjs",
+        "baseline_blob_sha": "8b6b580f760c5fbb39cb13cb71802a6b48416c12",
+        "previous_active_blob_sha": "7124600263271197d625427a563a492ffde41ec8",
+        "allowed_blob_sha": "8a794e1e14b68125db1de45f4ed149d107d8a321",
+        "reason": "Compile same explicit voice policy for Host and external provider."
+      },
+      {
+        "path": "test/oneshell-voice-audience.test.mjs",
+        "baseline_blob_sha": "139b18049c16dc650d196e502719b50b15cd3e66",
+        "previous_active_blob_sha": "139b18049c16dc650d196e502719b50b15cd3e66",
+        "allowed_blob_sha": "89edc3a4a0dcafe21edef44240dd8ddeef0e07b2",
+        "reason": "Test active policy and preserve historical design search."
+      },
+      {
+        "path": "test/w2-bounded-fallback.test.mjs",
+        "baseline_blob_sha": "82553fd247c3b97ed1d16ead9d27cd111fd553ec",
+        "previous_active_blob_sha": "82553fd247c3b97ed1d16ead9d27cd111fd553ec",
+        "allowed_blob_sha": "6c2d21b7b2c338a86725a35d23c07bfe0d00f83b",
+        "reason": "Preserve historical goldens through explicit projection of verified policy delta."
+      },
+      {
+        "path": "test/w2-provider-boundary.test.mjs",
+        "baseline_blob_sha": "a62f323e44d33fcc26d1a83d4b0a6e4d6d5de021",
+        "previous_active_blob_sha": "a62f323e44d33fcc26d1a83d4b0a6e4d6d5de021",
+        "allowed_blob_sha": "a2a487725203e40f28fa54bd5d320417f04a402b",
+        "reason": "Require fresh structured policy in each provider attempt."
+      },
+      {
+        "path": "test/e2e.test.mjs",
+        "baseline_blob_sha": "5fe13a1baf5b3f4341de0387d3e22fb3b4c2516a",
+        "previous_active_blob_sha": "5fe13a1baf5b3f4341de0387d3e22fb3b4c2516a",
+        "allowed_blob_sha": "b585e9d7a10e63e43e8e91469d85b3c4cbc8803a",
+        "reason": "Preserve historical hostile-input oracle and independently exercise server renderer preflight on valid structured voice by isolated renderer fault; distinguish precommit protection from core rejection."
+      }
+    ]
   }
 }
