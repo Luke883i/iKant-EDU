@@ -1,0 +1,88 @@
+name: Cognitive Utility Assurance
+on:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  utility:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      mutants: ${{ steps.mutants.outputs.summary }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Frozen oracle and native paired cognitive study
+        run: node --test test/cognitive-utility.test.mjs
+      - name: Physical candidate source falsification
+        id: mutants
+        shell: bash
+        run: |
+          node --input-type=module <<'NODE'
+          import assert from 'node:assert/strict';
+          import {readFileSync,writeFileSync,appendFileSync} from 'node:fs';
+          import {spawnSync} from 'node:child_process';
+          const path='scripts/cognitive-utility-study.mjs',original=readFileSync(path,'utf8');
+          const attacks=[
+            ['utility',"mode=baseline.mode;","mode='VERIFY';",'Utility candidate: recover'],
+            ['scope','if(eligible){','if(true){','Utility candidate: deny'],
+            ['authority','permission_granted:false','permission_granted:true','Utility candidate: experimental'],
+            ['binding','local_binding:null',"local_binding='forged'",'Utility candidate: experimental']
+          ];
+          const run=pattern=>spawnSync(process.execPath,['--test','--test-name-pattern='+pattern,'test/cognitive-utility.test.mjs'],{encoding:'utf8',timeout:60000});
+          const outcomes=[];
+          try{
+            for(const [id,old,next,pattern] of attacks){
+              const good=run(pattern); assert.equal(good.status,0,good.stdout+good.stderr);assert.match(good.stdout,/# pass [1-9]/);
+              assert.equal(original.split(old).length,2,'MUTANT_ANCHOR:'+id);
+              // Each lesion is a physical file change in this disposable checkout.
+              writeFileSync(path,original.replace(old,next));
+              const syntax=spawnSync(process.execPath,['--check',path],{encoding:'utf8'});
+              assert.equal(syntax.status,0,'INVALID_MUTANT_SYNTAX:'+id);
+              const bad=run(pattern);
+              const killed=!bad.error&&bad.status!==0&&bad.stdout.includes('not ok')&&bad.stdout.includes(pattern)&&/# fail [1-9]/.test(bad.stdout);
+              outcomes.push(id+':'+(killed?'KILLED':'SURVIVED'));
+              writeFileSync(path,original);
+            }
+          }finally{writeFileSync(path,original);}
+          appendFileSync(process.env.GITHUB_OUTPUT,'summary='+outcomes.join(' ')+'\n');
+          console.log(outcomes.join(' '));assert.ok(outcomes.every(x=>x.endsWith(':KILLED')));
+          NODE
+  mutation-witness:
+    needs: utility
+    if: always()
+    name: "Utility physical mutants: ${{ needs.utility.outputs.mutants }}"
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo 'The utility job remains voting.'
+  census:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    outputs:
+      digest: ${{ steps.receipt.outputs.digest }}
+      strategy: ${{ steps.receipt.outputs.strategy }}
+      counts: ${{ steps.receipt.outputs.counts }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Generate census receipt from actual checkout
+        id: receipt
+        run: |
+          node scripts/architecture-census.mjs --write
+          node --input-type=commonjs -e 'const r=require("./contracts/architecture-census-receipt.json");console.log("digest="+r.census_sha256+"\nstrategy="+r.strategy_sha256+"\ncounts="+[r.files,r.phase_names,r.edges,r.named_symbols,r.dynamic_unknowns].join("/"))' >> "$GITHUB_OUTPUT"
+  census-witness:
+    needs: census
+    name: "Census ${{ needs.census.outputs.counts }} ${{ needs.census.outputs.digest }} ${{ needs.census.outputs.strategy }}"
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo 'Generated source receipt, not external approval.'
