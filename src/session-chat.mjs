@@ -12,7 +12,7 @@ import {fileURLToPath} from 'node:url';
 import {isAbsolute} from 'node:path';
 import {isLocalSourceReceipt} from './session-bootstrap.mjs';
 import {StateVault} from './store.mjs';
-import {cognitiveTurn,MAX_IKANT_RESPONSE_UTF16,verifyLocalTurnReceipt,commonTextFingerprint,addEvidence,retractSourceFamily,sourceFamilySummary,precommitClaimForecast,reconcileClaimOutcome,deriveCognitiveDelta,applyCognitiveDelta,revertCognitiveDelta} from './core.mjs';
+import {cognitiveTurn,MAX_IKANT_RESPONSE_UTF16,verifyLocalTurnReceipt,commonTextFingerprint,addEvidence,retractSourceFamily,sourceFamilySummary,precommitClaimForecast,reconcileClaimOutcome,deriveCognitiveDelta,applyCognitiveDelta,revertCognitiveDelta,forgetMemory,addSchedule,dueTasks,perceiveMedia,proposeLongHorizon,reviseLongHorizon,mcpIsSharedTextTurn} from './core.mjs';
 import {openAIProviderFromEnvironment,buildResponseRequest} from './openai-responses.mjs';
 import {renderOneShell} from './oneshell.mjs';
 import {projectOneShellVisual,renderOneShellReaderHtml} from './oneshell-visual.mjs';
@@ -87,8 +87,8 @@ function k2Projection(action,outcome){
  return {status:'NOT_ATTESTED'};
 }
 
-export function sessionChatOneShell({result,state,text,principal,session,persistence,sourceReceipt=null,compactHostFrame=false}={}){
- if(!state||!result||!verifyLocalTurnReceipt({result,state,text,principal,session}))
+export function sessionChatOneShell({result,state,text,media=null,principal,session,persistence,sourceReceipt=null,compactHostFrame=false}={}){
+ if(!state||!result||!verifyLocalTurnReceipt({result,state,text,media,principal,session}))
     throw new TypeError('SESSION_CHAT_OWNER_RECEIPT_INVALID');
  const r=result.receipt;
  const slots={
@@ -115,7 +115,40 @@ export function sessionChatOneShell({result,state,text,principal,session,persist
   receipt_class:'LOCAL_SOFTWARE_SELF_RECEIPT',native_chat_delivery:'NOT_ATTESTED',
   slots:Object.freeze(slots),text:rendered});
 }
-export function createSessionChatRuntime({vault=new StateVault(),principal='session-chat-local',provider=null,allowDurable=false,sourceReceipt=null,allowReflectiveRepair=false,compactHostFrame=false,readerHtml=false}={}){
+// Read-only operations shared by both local transports. No transaction or write.
+const READ_FIELDS=Object.freeze({
+ ikant_memory_view:['session'],ikant_forget_preview:['session','id'],
+ ikant_schedule_preview:['session','id','description','dueAt'],ikant_due:['session','now'],
+ ikant_perceive:['media'],ikant_long_plan:['text'],ikant_replan_preview:['text','checkpoint','outcome']
+});
+export function readCapability(name,a,{vault,principal}){
+ if(!Object.hasOwn(READ_FIELDS,name)||!a||typeof a!=='object'||Array.isArray(a)||
+   Object.keys(a).some(k=>!READ_FIELDS[name].includes(k)))throw new TypeError('LOCAL_CAPABILITY_INVALID');
+ const session=a.session??'default';
+ if(typeof session!=='string'||!SESSION.test(session))throw new TypeError('LOCAL_SESSION_INVALID');
+ if(name==='ikant_perceive')return perceiveMedia(a.media);
+ if(name==='ikant_long_plan')return proposeLongHorizon(a.text);
+ if(name==='ikant_replan_preview')return reviseLongHorizon(proposeLongHorizon(a.text),{checkpoint:a.checkpoint,outcome:a.outcome,approved:true});
+ const state=vault.load(principal,session);
+ if(name==='ikant_memory_view')return {session,episodes:state.episodes.map(e=>({id:e.id,text:e.text,supports:e.supports})),scope:state.scope,durable:!!vault.db&&vault.audit(principal,session).events>0};
+ if(name==='ikant_forget_preview'){const f=forgetMemory(state,a.id,principal,session);return {preview:f.status,impacted_ids:f.removed,executed:false,authorization:'TRUSTED_USER_ACTION_REQUIRED'};}
+ if(name==='ikant_schedule_preview'){const p=addSchedule(state,{id:a.id,description:a.description,dueAt:a.dueAt,approved:true},principal,session);return {task:p.task,persisted:false,executed:false,requires_user_approval:true};}
+ return {tasks:dueTasks(state,a.now??new Date().toISOString()),background_execution:false};
+}
+function advancedArguments(input){
+ if(!input||typeof input!=='object'||Array.isArray(input))throw new TypeError('LOCAL_REQUEST_INVALID');
+ const {remember=false,shareMemory=false,media=null,shareMedia=false,feedback=null,...plain}=input;
+ const a=argumentsFor(plain);
+ if([remember,shareMemory,shareMedia].some(x=>typeof x!=='boolean')||a.persist)
+  throw new TypeError('LOCAL_ADVANCED_ARGUMENT_INVALID');
+ if(media!==null&&(!media||typeof media!=='object'||Array.isArray(media)||Object.keys(media).some(k=>!['type','base64'].includes(k))))throw new TypeError('LOCAL_ADVANCED_ARGUMENT_INVALID');
+ if(feedback!==null&&(!feedback||typeof feedback!=='object'||Array.isArray(feedback)||Object.keys(feedback).some(k=>!['correct','turn','requestId'].includes(k))))throw new TypeError('LOCAL_ADVANCED_ARGUMENT_INVALID');
+ const x={...a,remember,shareMemory,media,shareMedia,feedback};
+ if(mcpIsSharedTextTurn(x))throw new TypeError('LOCAL_ADVANCED_ARGUMENT_INVALID');
+ return {...x,persist:remember};
+}
+const advancedFingerprint=a=>sha(JSON.stringify([a.text,a.remember===true,a.shareMemory===true,a.media??null,a.shareMedia===true,a.feedback??null]));
+export function createSessionChatRuntime({vault=new StateVault(),principal='session-chat-local',provider=null,allowDurable=false,sourceReceipt=null,allowReflectiveRepair=false,compactHostFrame=false,readerHtml=false,allowAdvanced=false,allowFeedback=false,allowProviderMemory=false,allowProviderMedia=false}={}){
  if(typeof principal!=='string'||!SESSION.test(principal))throw new TypeError('LOCAL_PRINCIPAL_INVALID');
  if(typeof readerHtml!=='boolean')throw new TypeError('LOCAL_READER_OPT_IN_INVALID');
  const fingerprint=a=>commonTextFingerprint(a);
@@ -160,21 +193,26 @@ export function createSessionChatRuntime({vault=new StateVault(),principal='sess
    state_seq:result.state.seq,
    projection_sha256:sha(JSON.stringify(result.projection))});
  }
- async function turn(input){
-  const a=argumentsFor(input);
+ async function turn(input,advanced=false){
+  const a=advanced?advancedArguments(input):argumentsFor(input);
+  if(advanced&&!allowAdvanced)throw new TypeError('LOCAL_ADVANCED_DISABLED');
+  if(a.shareMemory===true&&!allowProviderMemory)throw new TypeError('LOCAL_PROVIDER_MEMORY_DISABLED');
+  if(a.shareMedia===true&&!allowProviderMedia)throw new TypeError('LOCAL_PROVIDER_MEDIA_DISABLED');
+  if(a.feedback!=null&&!allowFeedback)throw new TypeError('LOCAL_FEEDBACK_DISABLED');
   if(a.persist && (!allowDurable||!vault.db))throw new TypeError('LOCAL_PERSIST_REQUIRES_OPERATOR_AND_USER');
   if(!a.persist && vault.db && vault.audit(principal,a.session).events>0)
     throw new TypeError('LOCAL_DURABLE_SESSION_REQUIRES_EXPLICIT_OPT_IN');
   const result=await vault.transact(principal,a.session,async state=>{
    const prior=(state.requestKeys??[]).find(r=>r.id===a.requestId);
    if(prior){
-    if(prior.fingerprint!==fingerprint(a))throw new TypeError('LOCAL_REQUEST_ID_REUSED_WITH_DIFFERENT_INPUT');
+    if(advanced){if(prior.fingerprint!==advancedFingerprint(a))throw new TypeError('LOCAL_REQUEST_ID_REUSED_WITH_DIFFERENT_INPUT');}
+    else if(prior.fingerprint!==fingerprint(a))throw new TypeError('LOCAL_REQUEST_ID_REUSED_WITH_DIFFERENT_INPUT');
     return {state,noWrite:true,result:{status:'ALREADY_APPLIED',turn:prior.turn,request_id:a.requestId}};
    }
    const proposed=await cognitiveTurn({text:a.text,state,principal,session:a.session,requestId:a.requestId,
-    requestFingerprint:fingerprint(a),remember:false,shareMemoryWithProvider:false,
-    media:null,shareMediaWithProvider:false,feedback:null,provider,allowReflectiveRepair});
-   const evidence={state:proposed.state,result:proposed.result,text:a.text,principal,session:a.session};
+    requestFingerprint:advanced?advancedFingerprint(a):fingerprint(a),remember:a.remember===true,shareMemoryWithProvider:a.shareMemory===true,
+    media:a.media??null,shareMediaWithProvider:a.shareMedia===true,feedback:a.feedback??null,provider,allowReflectiveRepair});
+   const evidence={state:proposed.state,result:proposed.result,text:a.text,media:a.media??null,principal,session:a.session};
    if(!verifyLocalTurnReceipt(evidence))throw new Error('LOCAL_PRECOMMIT_RECEIPT_FAILURE');
    const prelim=sessionChatOneShell({...evidence,persistence:{status:'NOT_COMMITTED_PREFLIGHT'},sourceReceipt:observedSource,compactHostFrame});
    const preview=projectOneShellVisual({frame:prelim,route:'SESSION_CHAT_LOCAL_NODE',originalAnswer:proposed.result.answer});
@@ -185,7 +223,7 @@ export function createSessionChatRuntime({vault=new StateVault(),principal='sess
     schema:'ikant-edu-session-chat-turn/1',status:'ALREADY_APPLIED',request_id:a.requestId,
     oneshell:null,visual:null,answer:null,new_turn:false,native_chat_delivery:'NOT_ATTESTED'
   });
-  const proof={state:result.state,result:result.result,text:a.text,principal,session:a.session};
+  const proof={state:result.state,result:result.result,text:a.text,media:a.media??null,principal,session:a.session};
   if(!verifyLocalTurnReceipt(proof))throw new Error('LOCAL_POSTCOMMIT_RECEIPT_FAILURE');
   const frame=sessionChatOneShell({...proof,persistence:result.persistence,sourceReceipt:observedSource,compactHostFrame});
   const visual=projectOneShellVisual({frame,route:'SESSION_CHAT_LOCAL_NODE',originalAnswer:result.result.answer});
@@ -221,7 +259,12 @@ export function createSessionChatRuntime({vault=new StateVault(),principal='sess
   if(!allowDurable||!vault.db)throw new Error('LOCAL_EXPORT_OPERATOR_DISABLED');
   return vault.exportBacklog(principal,session,{approved});
  }
- return Object.freeze({turn,command,reconcile,exportSession,vault,close(){vault.close();}});
+ async function capability(input){
+  if(!input||typeof input!=='object'||Array.isArray(input)||Object.keys(input).some(k=>!['event','action','data','ack'].includes(k))||input.event!=='capability'||input.ack!=='CALLER_REQUESTED_LOCAL_READ_ONLY')throw new TypeError('LOCAL_CAPABILITY_INVALID');
+  const projection=readCapability(input.action,input.data,{vault,principal});
+  return Object.freeze({schema:'ikant-local-capability/1',status:'PASS_SCOPED',action:input.action,projection,new_turn:false,answer:null,oneshell:null,origin:'SESSION_CHAT_LOCAL_NODE',mcp_invoked:false,native_chat_delivery:'NOT_ATTESTED',external_truth:'NOT_ATTESTED'});
+ }
+ return Object.freeze({turn:input=>turn(input),advancedTurn:input=>turn(input,true),capability,command,reconcile,exportSession,vault,close(){vault.close();}});
 }
 export const safeHostErrorCode=err=>{
  const code=String(err?.message??'');
@@ -231,6 +274,7 @@ export const safeHostErrorCode=err=>{
   'LOCAL_PERSIST_INVALID','LOCAL_PERSIST_REQUIRES_OPERATOR_AND_USER','LOCAL_DURABLE_SESSION_REQUIRES_EXPLICIT_OPT_IN',
   'SESSION_CHAT_OWNER_RECEIPT_INVALID','SESSION_CHAT_FRAME_READBACK_FAILED','HOST_PORT_OWNER_PROOF_INVALID',
   'K2_COMMAND_INVALID','K2_COMMAND_ACK_REQUIRED','K2_REQUEST_ID_REUSED_WITH_DIFFERENT_INPUT',
+  'LOCAL_CAPABILITY_INVALID','LOCAL_ADVANCED_ARGUMENT_INVALID','LOCAL_ADVANCED_DISABLED','LOCAL_PROVIDER_MEMORY_DISABLED','LOCAL_PROVIDER_MEDIA_DISABLED','LOCAL_FEEDBACK_DISABLED',
   'IKANT_PROVIDER_OUTPUT_TOO_LONG','IKANT_CONTINUOUS_PROSE_REQUIRED',
   'UNATTESTED_FIRST_PERSON_IDENTITY_OR_ACTION_CLAIM','OPENAI_PROVIDER_OUTPUT_TOO_LONG',
   'HOST_BRIDGE_TIMEOUT','HOST_BRIDGE_CHANNEL_CLOSED','HOST_BRIDGE_COMPLETION_MISMATCH',
@@ -263,6 +307,8 @@ function configuredLocalRuntime(sourceReceipt,{providerOverride=null,compactHost
  return createSessionChatRuntime({
   vault:new StateVault({dbPath:operatorAllowed?dbPath:null}),
   allowDurable:operatorAllowed,sourceReceipt,compactHostFrame,readerHtml,
+  allowAdvanced:process.env.IKANT_SESSION_ALLOW_ADVANCED==='1',allowFeedback:process.env.IKANT_SESSION_ALLOW_FEEDBACK==='1',
+  allowProviderMemory:process.env.IKANT_SESSION_ALLOW_PROVIDER_MEMORY==='1',allowProviderMedia:process.env.IKANT_SESSION_ALLOW_PROVIDER_MEDIA==='1',
   provider:providerOverride??(process.env.IKANT_SESSION_PROVIDER_ENABLED==='1'?
     (openAIProviderFromEnvironment(process.env)??(()=>{throw Error('SESSION_PROVIDER_KIND_REQUIRED')})()):null),
   allowReflectiveRepair:process.env.IKANT_ALLOW_REFLECTIVE_REPAIR==='1'
@@ -275,9 +321,11 @@ export async function runLocalSessionLines(input=process.stdin,output=process.st
   for await(const line of lines){
    if(!line.trim())continue;
    try{
-    if(line.length>16384)throw new TypeError('LOCAL_REQUEST_INVALID');
+    if(line.length>100000)throw new TypeError('LOCAL_REQUEST_INVALID');
     const request=JSON.parse(line);
-    output.write(JSON.stringify(await (request?.event==='reconcile_turn'?runner.reconcile(request):request?.event==='k2_command'?runner.command(request):runner.turn(request)))+'\n');
+    if(line.length>16384&&!['capability','advanced_turn'].includes(request?.event))throw new TypeError('LOCAL_REQUEST_INVALID');
+    const {event,...args}=request??{};
+    output.write(JSON.stringify(await (event==='capability'?runner.capability(request):event==='advanced_turn'?runner.advancedTurn(args):event==='reconcile_turn'?runner.reconcile(request):event==='k2_command'?runner.command(request):runner.turn(request)))+'\n');
    }catch(e){
     output.write(JSON.stringify({schema:'ikant-edu-session-chat-turn/1',
       status:'REFUTED',origin:'SESSION_CHAT_LOCAL_NODE',new_turn:false,
@@ -355,11 +403,14 @@ export async function runHostIngressLines(input=process.stdin,output=process.std
    if(!line.trim())continue;
    let result,attempted=false,raw=null;
    try{
-    if(line.length>16384)throw new TypeError('LOCAL_REQUEST_INVALID');
+    if(line.length>100000)throw new TypeError('LOCAL_REQUEST_INVALID');
     const request=JSON.parse(line);
+    if(line.length>16384&&!['capability','advanced_turn'].includes(request?.event))throw new TypeError('LOCAL_REQUEST_INVALID');
+    if(request?.event==='capability'){output.write(JSON.stringify(await runtime.capability(request))+'\n');continue;}
     if(request?.event==='reconcile_turn'){output.write(JSON.stringify(runtime.reconcile(request))+'\n');continue;}
     attempted=true;
-    raw=await (request?.event==='k2_command'?runtime.command(request):runtime.turn(request));
+    const {event,...args}=request??{};
+    raw=await (event==='advanced_turn'?runtime.advancedTurn(args):event==='k2_command'?runtime.command(request):runtime.turn(request));
     if(request?.event==='k2_command'){result=raw;output.write(JSON.stringify(result)+'\n');continue;}
     result=raw.status==='PASS_SCOPED'
        ?hostIngressAccepted(raw,request.text,sourceReceipt)
@@ -436,8 +487,9 @@ export async function runHostLanguageLines(input=process.stdin,output=process.st
    if(!line.trim())continue;
    let e;
    try{
-    if(line.length>24000)throw new Error('HOST_BRIDGE_INPUT_TOO_LARGE');
+    if(line.length>100000)throw new Error('HOST_BRIDGE_INPUT_TOO_LARGE');
     e=JSON.parse(line);
+    if(line.length>24000&&!['capability','advanced_turn'].includes(e?.event))throw new Error('HOST_BRIDGE_INPUT_TOO_LARGE');
     if(!e||typeof e!=='object'||Array.isArray(e))throw new Error('HOST_BRIDGE_EVENT_INVALID');
     if(e.event==='host_completion'){
      const keys=Object.keys(e);
@@ -460,17 +512,21 @@ export async function runHostLanguageLines(input=process.stdin,output=process.st
      if(active)throw new Error('HOST_BRIDGE_BUSY');
      emit(runtime.reconcile(e));continue;
     }
+    if(e.event==='capability'){
+     if(active)throw new Error('HOST_BRIDGE_BUSY');
+     emit(await runtime.capability(e));continue;
+    }
     if(e.event==='k2_command'){
      if(active)throw new Error('HOST_BRIDGE_BUSY');
      emit(await runtime.command(e));
      continue;
     }
-    if(e.event!=='turn')throw new Error('HOST_BRIDGE_EVENT_UNKNOWN');
+    if(e.event!=='turn'&&e.event!=='advanced_turn')throw new Error('HOST_BRIDGE_EVENT_UNKNOWN');
     if(active)throw new Error('HOST_BRIDGE_BUSY');
     const {event,...inputTurn}=e;
-    const a=argumentsFor(inputTurn); // retain existing request, session and consent rules
+    const a=event==='advanced_turn'?advancedArguments(inputTurn):argumentsFor(inputTurn); // retain existing request, session and consent rules
     active={a,task:null,hostRequest:null,attemptId:randomBytes(12).toString('hex'),completionObservation:null};
-    const task=runtime.turn(a).then(raw=>{
+    const task=(event==='advanced_turn'?runtime.advancedTurn(inputTurn):runtime.turn(a)).then(raw=>{
      const accepted=raw.status==='PASS_SCOPED'?
        hostIngressAccepted(raw,a.text,sourceReceipt):hostIngressBlank('ALREADY_APPLIED');
      if(accepted.status==='PASS_SCOPED'){

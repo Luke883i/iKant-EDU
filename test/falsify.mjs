@@ -96,7 +96,7 @@ const mutations=[
  ['mcp_auth','src/server.mjs','if(safeTokenMatch(req.headers.authorization,`Bearer ${candidate.token}`))','if(true)','MCP: local HTTP auth'],
  ['mcp_tls','src/server.mjs',"if(!['127.0.0.1','::1'].includes(host))","if(false)",'MCP security: remote binding fails closed'],
  ['mcp_name','src/server.mjs',"name:'iKant-EDU',version:'0.1.0-local'","name:'FakeKit',version:'0.1.0-local'",'MCP: true initialize'],
- ['mcp_preview','src/server.mjs',"executed:false,authorization:'TRUSTED_USER_ACTION_REQUIRED'","executed:true,authorization:'TRUSTED_USER_ACTION_REQUIRED'",'MCP: side-effect tools'],
+ ['mcp_preview','src/session-chat.mjs',"executed:false,authorization:'TRUSTED_USER_ACTION_REQUIRED'","executed:true,authorization:'TRUSTED_USER_ACTION_REQUIRED'",'MCP: side-effect tools'],
  ['provider_tls','src/server.mjs',"url.protocol!=='https:' && !(url.protocol==='http:'","false && url.protocol!=='https:' && !(url.protocol==='http:'",'PROVIDER security:'],
  ['atlas_no_gold','src/core.mjs',"return `<!-- ATLAS:START -->","return `<!-- ATLAS:START -->\\n# EMPTY ATLAS",'ATLAS: generated GitHub'],
  ['memory_claim_forget','src/core.mjs','if(c.supports.length===0&&c.contradictions.length===0)delete next.claims[claimId];','if(false)delete next.claims[claimId];','GOLD g_memory: forgetting a memory'],

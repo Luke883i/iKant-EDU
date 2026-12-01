@@ -4,7 +4,7 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { timingSafeEqual, createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { StateVault } from './store.mjs';
-import {createSessionChatRuntime} from './session-chat.mjs';
+import {createSessionChatRuntime,readCapability} from './session-chat.mjs';
 import {openAIProviderFromEnvironment} from './openai-responses.mjs';
 import {verifyLocalSource} from './session-bootstrap.mjs';
 import { runtimeOneShell } from './oneshell.mjs';
@@ -113,13 +113,8 @@ export function createMcpRuntime({vault=new StateVault({dbPath:process.env.IKANT
         throw rpcError(-32021,'EXPORT_TRUSTED_USER_APPROVAL_REQUIRED');
       return vault.exportBacklog(principal,session,{approved:true});
     }
-    if(name==='ikant_perceive')return perceiveMedia(a.media);
-    if(name==='ikant_long_plan')return proposeLongHorizon(a.text);
-    if(name==='ikant_replan_preview'){
-      const p=proposeLongHorizon(a.text);
-      // Internal flag permits *pure calculation*, not a user approval or a material action.
-      return reviseLongHorizon(p,{checkpoint:a.checkpoint,outcome:a.outcome,approved:true});
-    }
+    if(name==='ikant_perceive'||name==='ikant_long_plan')return readCapability(name,a,{vault,principal});
+    if(name==='ikant_replan_preview')return readCapability(name,a,{vault,principal});
     if(name==='ikant_turn'){
       if(typeof a.requestId!=='string'||!M1_ID.test(a.requestId))throw rpcError(-32602,'M1_REQUEST_ID_REQUIRED');
       if(typeof session!=='string'||!M1_ID.test(session))throw rpcError(-32602,'M1_SESSION_INVALID');
@@ -171,19 +166,7 @@ export function createMcpRuntime({vault=new StateVault({dbPath:process.env.IKANT
       locallyObserved++;
       return {claim:r.claim,evidence_class:r.evidence_class,persistence:r.persistence};
     }
-    if(name==='ikant_memory_view'){
-      const state=vault.load(principal,session);
-      return {session,episodes:state.episodes.map(e=>({id:e.id,text:e.text,supports:e.supports})),scope:state.scope,durable:!!vault.db&&vault.audit(principal,session).events>0};
-    }
-    if(name==='ikant_forget_preview'){
-      const state=vault.load(principal,session),f=forgetMemory(state,a.id,principal,session);
-      return {preview:f.status,impacted_ids:f.removed,executed:false,authorization:'TRUSTED_USER_ACTION_REQUIRED'};
-    }
-    if(name==='ikant_schedule_preview'){
-      const state=vault.load(principal,session),p=addSchedule(state,{id:a.id,description:a.description,dueAt:a.dueAt,approved:true},principal,session);
-      return {task:p.task,persisted:false,executed:false,requires_user_approval:true};
-    }
-    if(name==='ikant_due')return {tasks:dueTasks(vault.load(principal,session),a.now??new Date().toISOString()),background_execution:false};
+    if(['ikant_memory_view','ikant_forget_preview','ikant_schedule_preview','ikant_due'].includes(name))return readCapability(name,a,{vault,principal});
     throw rpcError(-32601,'unsupported tool');
   }
   async function handle(request){
