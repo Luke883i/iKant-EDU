@@ -1,0 +1,52 @@
+name: Product Delivery Assurance
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  delivery-oracles:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    outputs:
+      summary: ${{ steps.native.outputs.summary }}
+      mutants: ${{ steps.mutants.outputs.summary }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci --ignore-scripts
+      - name: Product delivery native AND gate
+        id: native
+        shell: bash
+        run: |
+          set +e
+          node scripts/product-delivery-check.mjs > "$RUNNER_TEMP/delivery.log" 2>&1
+          rc=$?
+          cat "$RUNNER_TEMP/delivery.log"
+          summary="$(node --input-type=commonjs -e 'try{const r=JSON.parse(require("fs").readFileSync(process.argv[1],"utf8"));console.log([r.suites,r.passed,r.local_http_turns,r.local_http_retries,r.local_scopes].join("/"))}catch{console.log("NATIVE_GATE_FAILED")}' "$RUNNER_TEMP/delivery.log")"
+          if [ "$rc" -ne 0 ]; then summary="$(grep '^not ok ' "$RUNNER_TEMP/delivery.log" | head -n 1 | tr -cd '[:print:]' | cut -c 1-140)"; fi
+          printf 'summary=%s\n' "$summary" >> "$GITHUB_OUTPUT"
+          exit "$rc"
+      - name: Product delivery physical source falsification
+        id: mutants
+        env:
+          IKANT_ISOLATED_MUTATION_RUNNER: '1'
+        shell: bash
+        run: |
+          set +e
+          node scripts/falsify-product-delivery.mjs > "$RUNNER_TEMP/delivery-mutants.log" 2>&1
+          rc=$?
+          cat "$RUNNER_TEMP/delivery-mutants.log"
+          summary="$(node --input-type=commonjs -e 'try{const r=JSON.parse(require("fs").readFileSync(process.argv[1],"utf8"));console.log(r.results.map(x=>x.id+":"+x.outcome).join(" "))}catch{console.log("INVALID_MUTANT_RUN")}' "$RUNNER_TEMP/delivery-mutants.log")"
+          printf 'summary=%s\n' "$summary" >> "$GITHUB_OUTPUT"
+          exit "$rc"
+  delivery-diagnostic:
+    needs: delivery-oracles
+    if: always()
+    name: "Delivery ${{ needs.delivery-oracles.outputs.summary }} / ${{ needs.delivery-oracles.outputs.mutants }}"
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "Read-only summary; no external acceptance."
