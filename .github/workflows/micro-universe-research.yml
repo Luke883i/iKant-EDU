@@ -121,39 +121,7 @@ jobs:
            ['polarity',"const positive=live.filter(e=>e.polarity);","const positive=live;","no_positive"],
            ['budget',"if(++steps>256)return out('BUDGET_EXCEEDED');","if(++steps>100000)return out('BUDGET_EXCEEDED');","budget and invalid world"]
           ];
-          const run=k=>spawnSync(process.execPath,['--test','--test-name-pattern=^Epistemic '+k+'    runs-on: ubuntu-latest
-    timeout-minutes: 8
-    outputs:
-      digest: ${{ steps.receipt.outputs.digest }}
-      strategy: ${{ steps.receipt.outputs.strategy }}
-      counts: ${{ steps.receipt.outputs.counts }}
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
-          persist-credentials: false
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '22'
-      - name: Generate actual checkout census
-        id: receipt
-        run: |
-          node scripts/architecture-census.mjs --write
-          node --input-type=commonjs -e 'const r=require("./contracts/architecture-census-receipt.json");console.log("digest="+r.census_sha256+"\nstrategy="+r.strategy_sha256+"\ncounts="+[r.files,r.phase_names,r.edges,r.named_symbols,r.dynamic_unknowns].join("/"))' >> "$GITHUB_OUTPUT"
-  census-witness:
-    needs: census
-    name: "Census ${{ needs.census.outputs.counts }} ${{ needs.census.outputs.digest }} ${{ needs.census.outputs.strategy }}"
-    runs-on: ubuntu-latest
-    steps:
-      - run: echo 'Source receipt, not external approval.'
-  adversarial-witness:
-    needs: native
-    if: always()
-    name: "Diagnostic ${{ needs.native.outputs.adversarial }}"
-    runs-on: ubuntu-latest
-    steps:
-      - run: echo 'Observed diagnostic is not a confirmation test or acceptance.'
-,'test/epistemic-composition.test.mjs'],{encoding:'utf8',timeout:30000,maxBuffer:2**20});
+          const run=k=>spawnSync(process.execPath,['--test','--test-name-pattern=^Epistemic '+k+'$','test/epistemic-composition.test.mjs'],{encoding:'utf8',timeout:30000,maxBuffer:2**20});
           const outcomes=[];
           try{for(const [id,old,next,k] of attacks){
            const good=run(k);assert.equal(good.status,0,good.stdout+good.stderr);assert.match(good.stdout,/# pass [1-9]/);
