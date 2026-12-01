@@ -2420,8 +2420,9 @@
         "path": "project/INSTALL_SESSION_CHAT.md",
         "scope": "HISTORICAL_COMPATIBILITY_CONSUMER",
         "baseline_blob_sha": "f669f490c692591fb4af97da50513a2ba5af8cd3",
-        "allowed_blob_sha": "e4dc4c50154f7b96d4e3cf82d8ca0436a25718b2",
-        "reason": "Manual ChatGPT host setup documents disabled-by-default SelfLens, provenance and signed authorization without granting native UI authority."
+        "allowed_blob_sha": "a36242af4e57c11c491c7c073c5f9c46f458343d",
+        "reason": "Manual ChatGPT host setup preserves operator-only SelfLens/decision authority and exact verified 15 runtime sources / 22 ZIP entries; previous PR65 candidate blob retained for audit.",
+        "previous_allowed_blob_sha": "e4dc4c50154f7b96d4e3cf82d8ca0436a25718b2"
       },
       {
         "path": "project/PROMPT.md",
