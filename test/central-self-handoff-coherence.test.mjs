@@ -51,7 +51,7 @@ function validate(x){
    x.adapter.includes("if(mode==='OFF'")&&x.trust.includes("??'OFF'"),'ONE_CORE_DEFAULT_OFF');
  fail(c.status==='REAL_CORE_INTEGRATED_SOURCE_CANDIDATE_NOT_RELEASED'&&
    c.source_execution_status==='ACTUAL_CORE_ADAPTER_AND_TRUST_MODULES_INTEGRATED_WITH_DEFAULT_OFF'&&
-   c.target_native_status==='PASS_SCOPED_PRE_DOCUMENTATION_UPDATE_RECHECK_FINAL_SHA','SCOPED_STATUS');
+   c.target_native_status==='PENDING_FINAL_SHA_TARGET_NATIVE_RUNNER','SCOPED_STATUS');
  fail(c.logic==='SOURCE AND TARGET_RUNTIME AND EXTERNAL'&&
    c.external_status==='BLOCKED_EXTERNAL'&&c.real_canary_authorized===false&&
    c.rollout_active===false&&c.metrics.runtime_production_ready===false,'EXTERNAL_AND_RELEASE_BOUNDARY');
