@@ -50,7 +50,7 @@ for(const r of frozen.rows)test('Probe fixture '+r.id,()=>{
   }
  }
  if(r.task.kind==='dialectic')for(const e of a.proof){
-  assert.ok(r.task.edges.some(x=>same(x,e)));assert.equal(e.world,r.task.world);assert.equal(e.b,r.task.claim);assert.ok(!r.task.revoked.includes(e.source));assert.equal(e.polarity,true);
+  assert.ok(r.task.edges.some(x=>same(x,e)));assert.equal(e.world,r.task.world);assert.equal(e.b,r.task.claim);assert.ok(!r.task.revoked.includes(e.source));assert.equal(e.polarity,true);assert.ok(['SUPPORTS','OPPOSES'].includes(e.relation));
  }
 });
 test('Probe invalid type and bounds',()=>{
@@ -74,4 +74,21 @@ test('Probe paired projection ledger and real predecessor turns (not scored)',as
   console.log('BASELINE_WITNESS '+JSON.stringify({id:r.id,mode:a.result.plan.mode,answer_sha256:a.result.receipt.answer_sha256}));
  }
  console.log('MICRO_WITNESS '+JSON.stringify({roots:frozen.rows.length,B:b,C:c,wins,losses,native_receipts:receipt,confirmatory:0,promotion:'NOT_AUTHORIZED'}));
+});
+
+// Post-prototype adversarial diagnosis, deliberately outside the frozen
+// development score. This is not a confirmation fixture or a voting success
+// of the cognitive capability. It checks that a discrepancy cannot promote C.
+test('Probe adversarial contradiction witness (diagnostic only)',()=>{
+ const t={kind:'compose',a:'x',b:'z',relation:'DEPENDS_ON',world:'w',revoked:[],edges:[
+  {a:'x',b:'y',relation:'DEPENDS_ON',source:'s1',world:'w',polarity:true},
+  {a:'y',b:'z',relation:'DEPENDS_ON',source:'s2',world:'w',polarity:true},
+  {a:'y',b:'z',relation:'DEPENDS_ON',source:'s3',world:'w',polarity:false}]};
+ // The full contract preserves unresolved contrary evidence; a positive
+ // derivation is not an adequate answer to this adversarial task.
+ const expected=['UNKNOWN','CONTESTED'],a=probe(t),b=simple(t);
+ const c_ok=expected.includes(a.status),b_ok=expected.includes(b.status);
+ const gate=JSON.parse(readFileSync('contracts/micro-universe-research-gate.json','utf8'));
+ assert.equal(gate.production_integration,'NOT_AUTHORIZED_BY_EVIDENCE');
+ console.log('MICRO_ADVERSARIAL '+JSON.stringify({id:'contested_dependency',expected,C:a.status,B:b.status,C_pass:c_ok,B_pass:b_ok,scope:'POST_PROTOTYPE_DIAGNOSIS_NOT_CONFIRMATION'}));
 });

@@ -13,75 +13,75 @@
   "leaves": [
     {
       "id": "U01",
-      "status": "NOT_RUN_FULL_ORACLE"
+      "status": "NOT_RUN"
     },
     {
       "id": "U02",
-      "status": "NOT_RUN_FULL_ORACLE"
+      "status": "NOT_RUN"
     },
     {
       "id": "U03",
-      "status": "NOT_RUN_FULL_ORACLE"
+      "status": "NOT_RUN"
     },
     {
       "id": "U04",
-      "status": "NOT_RUN_FULL_ORACLE"
+      "status": "NOT_RUN"
     },
     {
       "id": "U05",
-      "status": "NOT_RUN_FULL_ORACLE"
+      "status": "NOT_RUN"
     },
     {
       "id": "U06",
-      "status": "NOT_RUN_FULL_ORACLE"
+      "status": "NOT_RUN"
     },
     {
       "id": "U07",
-      "status": "NOT_RUN_FULL_ORACLE"
+      "status": "NOT_RUN"
     },
     {
       "id": "U08",
-      "status": "NOT_RUN_FULL_ORACLE"
+      "status": "NOT_RUN"
     },
     {
       "id": "U09",
-      "status": "NOT_RUN_FULL_ORACLE"
+      "status": "NOT_RUN"
     },
     {
       "id": "U10",
-      "status": "NOT_RUN_FULL_ORACLE"
+      "status": "NOT_RUN"
     },
     {
       "id": "U11",
-      "status": "NOT_RUN_FULL_ORACLE"
+      "status": "NOT_RUN"
     },
     {
       "id": "U12",
-      "status": "NOT_RUN_FULL_ORACLE"
+      "status": "NOT_RUN"
     },
     {
       "id": "U13",
-      "status": "NOT_RUN_FULL_ORACLE"
+      "status": "NOT_RUN"
     },
     {
       "id": "U14",
-      "status": "NOT_RUN_FULL_ORACLE"
+      "status": "NOT_RUN"
     },
     {
       "id": "U15",
-      "status": "NOT_RUN_FULL_ORACLE"
+      "status": "NOT_RUN"
     },
     {
       "id": "U16",
-      "status": "NOT_RUN_FULL_ORACLE"
+      "status": "NOT_RUN"
     },
     {
       "id": "U17",
-      "status": "NOT_RUN_FULL_ORACLE"
+      "status": "NOT_RUN"
     },
     {
       "id": "U18",
-      "status": "NOT_RUN_FULL_ORACLE"
+      "status": "NOT_RUN"
     },
     {
       "id": "U19",
@@ -92,6 +92,28 @@
       "status": "BLOCKED_EXTERNAL"
     }
   ],
-  "next_unresolved": "Freeze actual independent-code reference and structurally distinct corpus before confirmation; no integration until all U01-U18 satisfied. Preliminary typed comparison cannot replace natural-language or final-turn oracle.",
-  "rollback": "Revert research-only files and census receipt. No product state change."
+  "next_unresolved": "Construct distinct canonical roots and separately specified typed and natural-language final-answer reference obligations; solve contradiction preservation and independent mapping/abstraction, then lock confirmation. No production integration based on equal development projection scores.",
+  "rollback": "Revert research-only files and census receipt. No product state change.",
+  "observed_development": {
+    "head": "f1efcef55c1fe39fd3b4e0c46995ef38d0c535a5",
+    "run": 46751687445,
+    "scope": "AUTHOR_TYPED_DEVELOPMENT_ONLY_NOT_CONFIRMATORY",
+    "B_correct": 32,
+    "C_correct": 32,
+    "paired_wins": 0,
+    "paired_losses": 0,
+    "native_unscored_baseline_receipts": 32,
+    "confirmatory_roots": 0,
+    "physical_selected": 11,
+    "physical_killed": 11,
+    "decision": "NO_INCREMENTAL_BENEFIT_DEMONSTRATED_ON_PROBE",
+    "full_U12": "NOT_RUN",
+    "external": "BLOCKED_EXTERNAL"
+  },
+  "post_probe_falsifier": {
+    "id": "contested_dependency",
+    "status": "NOT_RUN",
+    "scope": "post-prototype diagnostic, not locked confirmation; no change to prototype",
+    "expected": "UNKNOWN or CONTESTED; do not silently accept contradictory premise"
+  }
 }
