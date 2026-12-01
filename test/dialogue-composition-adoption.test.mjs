@@ -7,7 +7,7 @@ import {join} from 'node:path';
 import {execFileSync,spawnSync} from 'node:child_process';
 import {cognitiveTurn,verifyLocalTurnReceipt,addEvidence,retractSourceFamily,initialState} from '../src/core.mjs';
 import {StateVault} from '../src/store.mjs';
-import {createSessionChatRuntime} from '../src/session-chat.mjs';
+import {createSessionChatRuntime,advancedFingerprint} from '../src/session-chat.mjs';
 import {createMcpRuntime,TOOLS} from '../src/server.mjs';
 import {buildFromGit,stagePayload} from '../scripts/build-session-handoff.mjs';
 const P='composition_owner',S='lesson',NOW='2026-11-28T00:00:00.000Z';
@@ -212,4 +212,33 @@ test('Adoption complete authorized local access contract',async()=>{
  const defaultMcp=createMcpRuntime({vault:new StateVault(),principal:P});
  try{await assert.rejects(()=>denied.capability(cap('ikant_export',{session:S})));await assert.rejects(()=>defaultMcp.callTool('ikant_reconcile',{}));}
  finally{denied.close();defaultMcp.vault.close();}
+});
+
+test('Adoption archive fingerprint binds durable intent',()=>{
+ const a={text:'Question',remember:false,shareMemory:false,feedback:{turn:1,requestId:'prior',correct:true},persist:true};
+ const material=[a.text,false,false,null,false,a.feedback];
+ assert.equal(advancedFingerprint(a),sha(JSON.stringify([...material,'archive-only-v2'])));
+ assert.equal(advancedFingerprint({...a,persist:false}),sha(JSON.stringify(material)));
+});
+test('Adoption export authorizer scope',async()=>{
+ const v=new StateVault({dbPath:':memory:'}),seen=[];
+ const h=createSessionChatRuntime({vault:v,principal:P,allowDurable:true,allowExport:true,exportAuthorizer:async a=>(seen.push(a),a.principal===P&&a.session===S&&a.purpose==='EXPORT_OWN_RECORDED_BACKLOG')});
+ const cap=session=>({event:'capability',action:'ikant_export',data:{session},ack:'CALLER_REQUESTED_LOCAL_READ_ONLY'});
+ try{
+  await h.turn({text:'Explain geometry',requestId:'first',session:S,persist:true});
+  assert.equal((await h.capability(cap(S))).projection.recorded,true);
+  await assert.rejects(()=>h.capability(cap('other')),/EXPORT_TRUSTED_USER_APPROVAL_REQUIRED/);
+  assert.deepEqual(seen,[{principal:P,session:S,purpose:'EXPORT_OWN_RECORDED_BACKLOG'},{principal:P,session:'other',purpose:'EXPORT_OWN_RECORDED_BACKLOG'}]);
+ }finally{h.close();}
+});
+test('Adoption reconciliation catalog and default denial',async()=>{
+ for(const enabled of [false,true]){
+  const m=createMcpRuntime({vault:new StateVault(),principal:P,allowLocalReconciliation:enabled});
+  try{
+   const r=await m.handle({jsonrpc:'2.0',id:1,method:'tools/list'});
+   assert.equal(r.result.tools.length,enabled?12:11);
+   assert.equal(r.result.tools.some(x=>x.name==='ikant_reconcile'),enabled);
+   if(!enabled)await assert.rejects(()=>m.callTool('ikant_reconcile',{event:'reconcile_turn',text:'Question',requestId:'r',session:S,ack:'CALLER_REQUESTED_LOCAL_RECONCILIATION'}));
+  }finally{m.vault.close();}
+ }
 });
