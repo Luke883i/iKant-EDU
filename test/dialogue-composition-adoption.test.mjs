@@ -136,6 +136,22 @@ test('Adoption official verified handoff runs core',()=>{
   const events=[...['alpha','beta'].map((a,i)=>({event:'k2_command',action:'ADD_EVIDENCE',data:source('s'+i,fact('one',a,'depends on',i?'omega':'beta')),requestId:'s'+i,session:S,ack})),{text:query('one','alpha','omega'),requestId:'q',session:S}];
   const r=spawnSync(process.execPath,['src/session-bootstrap.mjs','--run',p.head,join(dest,'source-lock.json')],{cwd:dest,encoding:'utf8',timeout:30000,input:events.map(x=>JSON.stringify(x)).join('\n')+'\n',env:{...process.env,IKANT_COMPOSITION_MODE:'ON',IKANT_SESSION_PROVIDER_ENABLED:'0',IKANT_SESSION_ALLOW_DURABLE:'0',IKANT_SESSION_DB_PATH:''}});
   assert.equal(r.status,0,r.stderr);const lines=r.stdout.trim().split('\n').map(JSON.parse);assert.equal(lines.length,4);assert.equal(lines.at(-1).status,'PASS_SCOPED');assert.equal(answerStatus(lines.at(-1).answer),'DERIVED');assert.equal(lines.at(-1).answer,lines.at(-1).oneshell.slots.A);assert.equal(p.payload.has('src/server.mjs'),false);
+  // Both remaining official session transports must consume the same verified
+  // core; host-language needs no completion for a locally owned model answer.
+  for(const route of ['--host-ingress','--host-language']){
+   const wire=events.map((x,i)=>route==='--host-language'&&i===events.length-1?{event:'turn',...x}:x);
+   const child=spawnSync(process.execPath,['src/session-bootstrap.mjs',route,p.head,join(dest,'source-lock.json')],{cwd:dest,encoding:'utf8',timeout:30000,input:wire.map(x=>JSON.stringify(x)).join('\n')+'\n',env:{...process.env,IKANT_COMPOSITION_MODE:'ON',IKANT_SESSION_PROVIDER_ENABLED:'0',IKANT_SESSION_ALLOW_DURABLE:'0',IKANT_SESSION_DB_PATH:'',IKANT_DIARY_AUTO_ENABLED:'0'}});
+   assert.equal(child.status,0,child.stderr);
+   const output=child.stdout.trim().split('\n').map(JSON.parse);
+   const accepted=output.find(x=>x.schema==='ikant-edu-session-host-ingress/1'&&x.status==='PASS_SCOPED');
+   assert.ok(accepted,JSON.stringify(output));
+   assert.equal(accepted.oneshell.slots.A,lines.at(-1).answer);assert.equal(accepted.owner_receipt.provider_invoked,false);assert.equal(accepted.mcp_invoked,false);
+   if(route==='--host-language'){
+    assert.equal(accepted.language_transport,'LOCAL_CORE_ANSWER_NO_HOST_COMPLETION');
+    assert.equal(output.at(-1).status,'DOCUMENT_NOT_CREATED');
+   }
+  }
+
  }finally{rmSync(dir,{recursive:true,force:true});}
 });
 
