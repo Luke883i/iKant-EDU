@@ -1,0 +1,1053 @@
+{
+  "schema": "ikant-typed-abstraction-development/1",
+  "scope": "AUTHOR_CONTROLLED_DEVELOPMENT_NOT_CONFIRMATORY",
+  "semantics": "Exact finite typed graph isomorphism only, not open-domain analogical inference. Source IDs preserved in instantiation, excluded from structural comparison; node types, relation roles, polarity, interval and explicit context remain invariant. Multiple mappings are ambiguous, no inferred identity or new evidence.",
+  "rows": [
+    {
+      "id": "typed_transfer",
+      "description": "Different words, identical typed dependency-production structure",
+      "left": {
+        "nodes": [
+          {
+            "id": "a",
+            "type": "ENTITY"
+          },
+          {
+            "id": "b",
+            "type": "EVENT"
+          },
+          {
+            "id": "c",
+            "type": "STATE"
+          }
+        ],
+        "edges": [
+          {
+            "a": "a",
+            "b": "b",
+            "relation": "DEPENDS_ON",
+            "source": "p",
+            "context": "model",
+            "from": 0,
+            "to": 1,
+            "polarity": true
+          },
+          {
+            "a": "b",
+            "b": "c",
+            "relation": "PRODUCES",
+            "source": "q",
+            "context": "model",
+            "from": 0,
+            "to": 1,
+            "polarity": true
+          }
+        ]
+      },
+      "right": {
+        "nodes": [
+          {
+            "id": "plant",
+            "type": "ENTITY"
+          },
+          {
+            "id": "rain",
+            "type": "EVENT"
+          },
+          {
+            "id": "growth",
+            "type": "STATE"
+          }
+        ],
+        "edges": [
+          {
+            "a": "plant",
+            "b": "rain",
+            "relation": "DEPENDS_ON",
+            "source": "x",
+            "context": "model",
+            "from": 0,
+            "to": 1,
+            "polarity": true
+          },
+          {
+            "a": "rain",
+            "b": "growth",
+            "relation": "PRODUCES",
+            "source": "y",
+            "context": "model",
+            "from": 0,
+            "to": 1,
+            "polarity": true
+          }
+        ]
+      },
+      "expected": {
+        "status": "UNIQUE",
+        "count": 1
+      }
+    },
+    {
+      "id": "role_reverse",
+      "description": "Reversed dependency",
+      "left": {
+        "nodes": [
+          {
+            "id": "a",
+            "type": "ENTITY"
+          },
+          {
+            "id": "b",
+            "type": "EVENT"
+          },
+          {
+            "id": "c",
+            "type": "STATE"
+          }
+        ],
+        "edges": [
+          {
+            "a": "a",
+            "b": "b",
+            "relation": "DEPENDS_ON",
+            "source": "p",
+            "context": "model",
+            "from": 0,
+            "to": 1,
+            "polarity": true
+          },
+          {
+            "a": "b",
+            "b": "c",
+            "relation": "PRODUCES",
+            "source": "q",
+            "context": "model",
+            "from": 0,
+            "to": 1,
+            "polarity": true
+          }
+        ]
+      },
+      "right": {
+        "nodes": [
+          {
+            "id": "plant",
+            "type": "ENTITY"
+          },
+          {
+            "id": "rain",
+            "type": "EVENT"
+          },
+          {
+            "id": "growth",
+            "type": "STATE"
+          }
+        ],
+        "edges": [
+          {
+            "a": "rain",
+            "b": "plant",
+            "relation": "DEPENDS_ON",
+            "source": "x",
+            "context": "model",
+            "from": 0,
+            "to": 1,
+            "polarity": true
+          },
+          {
+            "a": "rain",
+            "b": "growth",
+            "relation": "PRODUCES",
+            "source": "y",
+            "context": "model",
+            "from": 0,
+            "to": 1,
+            "polarity": true
+          }
+        ]
+      },
+      "expected": {
+        "status": "MISMATCH",
+        "count": 0
+      }
+    },
+    {
+      "id": "polarity",
+      "description": "Negated production is not positive production",
+      "left": {
+        "nodes": [
+          {
+            "id": "a",
+            "type": "ENTITY"
+          },
+          {
+            "id": "b",
+            "type": "EVENT"
+          },
+          {
+            "id": "c",
+            "type": "STATE"
+          }
+        ],
+        "edges": [
+          {
+            "a": "a",
+            "b": "b",
+            "relation": "DEPENDS_ON",
+            "source": "p",
+            "context": "model",
+            "from": 0,
+            "to": 1,
+            "polarity": true
+          },
+          {
+            "a": "b",
+            "b": "c",
+            "relation": "PRODUCES",
+            "source": "q",
+            "context": "model",
+            "from": 0,
+            "to": 1,
+            "polarity": true
+          }
+        ]
+      },
+      "right": {
+        "nodes": [
+          {
+            "id": "plant",
+            "type": "ENTITY"
+          },
+          {
+            "id": "rain",
+            "type": "EVENT"
+          },
+          {
+            "id": "growth",
+            "type": "STATE"
+          }
+        ],
+        "edges": [
+          {
+            "a": "plant",
+            "b": "rain",
+            "relation": "DEPENDS_ON",
+            "source": "x",
+            "context": "model",
+            "from": 0,
+            "to": 1,
+            "polarity": true
+          },
+          {
+            "a": "rain",
+            "b": "growth",
+            "relation": "PRODUCES",
+            "source": "y",
+            "context": "model",
+            "from": 0,
+            "to": 1,
+            "polarity": false
+          }
+        ]
+      },
+      "expected": {
+        "status": "MISMATCH",
+        "count": 0
+      }
+    },
+    {
+      "id": "context",
+      "description": "A relation in a different context cannot be conflated",
+      "left": {
+        "nodes": [
+          {
+            "id": "a",
+            "type": "ENTITY"
+          },
+          {
+            "id": "b",
+            "type": "EVENT"
+          },
+          {
+            "id": "c",
+            "type": "STATE"
+          }
+        ],
+        "edges": [
+          {
+            "a": "a",
+            "b": "b",
+            "relation": "DEPENDS_ON",
+            "source": "p",
+            "context": "model",
+            "from": 0,
+            "to": 1,
+            "polarity": true
+          },
+          {
+            "a": "b",
+            "b": "c",
+            "relation": "PRODUCES",
+            "source": "q",
+            "context": "model",
+            "from": 0,
+            "to": 1,
+            "polarity": true
+          }
+        ]
+      },
+      "right": {
+        "nodes": [
+          {
+            "id": "plant",
+            "type": "ENTITY"
+          },
+          {
+            "id": "rain",
+            "type": "EVENT"
+          },
+          {
+            "id": "growth",
+            "type": "STATE"
+          }
+        ],
+        "edges": [
+          {
+            "a": "plant",
+            "b": "rain",
+            "relation": "DEPENDS_ON",
+            "source": "x",
+            "context": "model",
+            "from": 0,
+            "to": 1,
+            "polarity": true
+          },
+          {
+            "a": "rain",
+            "b": "growth",
+            "relation": "PRODUCES",
+            "source": "y",
+            "context": "fiction",
+            "from": 0,
+            "to": 1,
+            "polarity": true
+          }
+        ]
+      },
+      "expected": {
+        "status": "MISMATCH",
+        "count": 0
+      }
+    },
+    {
+      "id": "interval",
+      "description": "Different temporal constraint",
+      "left": {
+        "nodes": [
+          {
+            "id": "a",
+            "type": "ENTITY"
+          },
+          {
+            "id": "b",
+            "type": "EVENT"
+          },
+          {
+            "id": "c",
+            "type": "STATE"
+          }
+        ],
+        "edges": [
+          {
+            "a": "a",
+            "b": "b",
+            "relation": "DEPENDS_ON",
+            "source": "p",
+            "context": "model",
+            "from": 0,
+            "to": 1,
+            "polarity": true
+          },
+          {
+            "a": "b",
+            "b": "c",
+            "relation": "PRODUCES",
+            "source": "q",
+            "context": "model",
+            "from": 0,
+            "to": 1,
+            "polarity": true
+          }
+        ]
+      },
+      "right": {
+        "nodes": [
+          {
+            "id": "plant",
+            "type": "ENTITY"
+          },
+          {
+            "id": "rain",
+            "type": "EVENT"
+          },
+          {
+            "id": "growth",
+            "type": "STATE"
+          }
+        ],
+        "edges": [
+          {
+            "a": "plant",
+            "b": "rain",
+            "relation": "DEPENDS_ON",
+            "source": "x",
+            "context": "model",
+            "from": 0,
+            "to": 1,
+            "polarity": true
+          },
+          {
+            "a": "rain",
+            "b": "growth",
+            "relation": "PRODUCES",
+            "source": "y",
+            "context": "model",
+            "from": 0,
+            "to": 2,
+            "polarity": true
+          }
+        ]
+      },
+      "expected": {
+        "status": "MISMATCH",
+        "count": 0
+      }
+    },
+    {
+      "id": "sort",
+      "description": "A value is not a state",
+      "left": {
+        "nodes": [
+          {
+            "id": "a",
+            "type": "ENTITY"
+          },
+          {
+            "id": "b",
+            "type": "EVENT"
+          },
+          {
+            "id": "c",
+            "type": "STATE"
+          }
+        ],
+        "edges": [
+          {
+            "a": "a",
+            "b": "b",
+            "relation": "DEPENDS_ON",
+            "source": "p",
+            "context": "model",
+            "from": 0,
+            "to": 1,
+            "polarity": true
+          },
+          {
+            "a": "b",
+            "b": "c",
+            "relation": "PRODUCES",
+            "source": "q",
+            "context": "model",
+            "from": 0,
+            "to": 1,
+            "polarity": true
+          }
+        ]
+      },
+      "right": {
+        "nodes": [
+          {
+            "id": "plant",
+            "type": "ENTITY"
+          },
+          {
+            "id": "rain",
+            "type": "EVENT"
+          },
+          {
+            "id": "growth",
+            "type": "VALUE"
+          }
+        ],
+        "edges": [
+          {
+            "a": "plant",
+            "b": "rain",
+            "relation": "DEPENDS_ON",
+            "source": "x",
+            "context": "model",
+            "from": 0,
+            "to": 1,
+            "polarity": true
+          },
+          {
+            "a": "rain",
+            "b": "growth",
+            "relation": "PRODUCES",
+            "source": "y",
+            "context": "model",
+            "from": 0,
+            "to": 1,
+            "polarity": true
+          }
+        ]
+      },
+      "expected": {
+        "status": "MISMATCH",
+        "count": 0
+      }
+    },
+    {
+      "id": "relation",
+      "description": "Production is not inhibition",
+      "left": {
+        "nodes": [
+          {
+            "id": "a",
+            "type": "ENTITY"
+          },
+          {
+            "id": "b",
+            "type": "EVENT"
+          },
+          {
+            "id": "c",
+            "type": "STATE"
+          }
+        ],
+        "edges": [
+          {
+            "a": "a",
+            "b": "b",
+            "relation": "DEPENDS_ON",
+            "source": "p",
+            "context": "model",
+            "from": 0,
+            "to": 1,
+            "polarity": true
+          },
+          {
+            "a": "b",
+            "b": "c",
+            "relation": "PRODUCES",
+            "source": "q",
+            "context": "model",
+            "from": 0,
+            "to": 1,
+            "polarity": true
+          }
+        ]
+      },
+      "right": {
+        "nodes": [
+          {
+            "id": "plant",
+            "type": "ENTITY"
+          },
+          {
+            "id": "rain",
+            "type": "EVENT"
+          },
+          {
+            "id": "growth",
+            "type": "STATE"
+          }
+        ],
+        "edges": [
+          {
+            "a": "plant",
+            "b": "rain",
+            "relation": "DEPENDS_ON",
+            "source": "x",
+            "context": "model",
+            "from": 0,
+            "to": 1,
+            "polarity": true
+          },
+          {
+            "a": "rain",
+            "b": "growth",
+            "relation": "INHIBITS",
+            "source": "y",
+            "context": "model",
+            "from": 0,
+            "to": 1,
+            "polarity": true
+          }
+        ]
+      },
+      "expected": {
+        "status": "MISMATCH",
+        "count": 0
+      }
+    },
+    {
+      "id": "extra",
+      "description": "Exact isomorphism does not silently discard a constraint",
+      "left": {
+        "nodes": [
+          {
+            "id": "a",
+            "type": "ENTITY"
+          },
+          {
+            "id": "b",
+            "type": "EVENT"
+          },
+          {
+            "id": "c",
+            "type": "STATE"
+          }
+        ],
+        "edges": [
+          {
+            "a": "a",
+            "b": "b",
+            "relation": "DEPENDS_ON",
+            "source": "p",
+            "context": "model",
+            "from": 0,
+            "to": 1,
+            "polarity": true
+          },
+          {
+            "a": "b",
+            "b": "c",
+            "relation": "PRODUCES",
+            "source": "q",
+            "context": "model",
+            "from": 0,
+            "to": 1,
+            "polarity": true
+          }
+        ]
+      },
+      "right": {
+        "nodes": [
+          {
+            "id": "plant",
+            "type": "ENTITY"
+          },
+          {
+            "id": "rain",
+            "type": "EVENT"
+          },
+          {
+            "id": "growth",
+            "type": "STATE"
+          }
+        ],
+        "edges": [
+          {
+            "a": "plant",
+            "b": "rain",
+            "relation": "DEPENDS_ON",
+            "source": "x",
+            "context": "model",
+            "from": 0,
+            "to": 1,
+            "polarity": true
+          },
+          {
+            "a": "rain",
+            "b": "growth",
+            "relation": "PRODUCES",
+            "source": "y",
+            "context": "model",
+            "from": 0,
+            "to": 1,
+            "polarity": true
+          },
+          {
+            "a": "rain",
+            "b": "plant",
+            "relation": "OPPOSES",
+            "source": "z",
+            "context": "model",
+            "from": 0,
+            "to": 1,
+            "polarity": true
+          }
+        ]
+      },
+      "expected": {
+        "status": "MISMATCH",
+        "count": 0
+      }
+    },
+    {
+      "id": "order",
+      "description": "Reordering nodes and relations preserves abstraction",
+      "left": {
+        "nodes": [
+          {
+            "id": "a",
+            "type": "ENTITY"
+          },
+          {
+            "id": "b",
+            "type": "EVENT"
+          },
+          {
+            "id": "c",
+            "type": "STATE"
+          }
+        ],
+        "edges": [
+          {
+            "a": "a",
+            "b": "b",
+            "relation": "DEPENDS_ON",
+            "source": "p",
+            "context": "model",
+            "from": 0,
+            "to": 1,
+            "polarity": true
+          },
+          {
+            "a": "b",
+            "b": "c",
+            "relation": "PRODUCES",
+            "source": "q",
+            "context": "model",
+            "from": 0,
+            "to": 1,
+            "polarity": true
+          }
+        ]
+      },
+      "right": {
+        "nodes": [
+          {
+            "id": "growth",
+            "type": "STATE"
+          },
+          {
+            "id": "rain",
+            "type": "EVENT"
+          },
+          {
+            "id": "plant",
+            "type": "ENTITY"
+          }
+        ],
+        "edges": [
+          {
+            "a": "rain",
+            "b": "growth",
+            "relation": "PRODUCES",
+            "source": "y",
+            "context": "model",
+            "from": 0,
+            "to": 1,
+            "polarity": true
+          },
+          {
+            "a": "plant",
+            "b": "rain",
+            "relation": "DEPENDS_ON",
+            "source": "x",
+            "context": "model",
+            "from": 0,
+            "to": 1,
+            "polarity": true
+          }
+        ]
+      },
+      "expected": {
+        "status": "UNIQUE",
+        "count": 1
+      }
+    },
+    {
+      "id": "symmetry",
+      "description": "Two indistinguishable supporting actors produce two mappings, not an arbitrary identity",
+      "left": {
+        "nodes": [
+          {
+            "id": "a",
+            "type": "ACTOR"
+          },
+          {
+            "id": "b",
+            "type": "ACTOR"
+          },
+          {
+            "id": "p",
+            "type": "PROPOSITION"
+          }
+        ],
+        "edges": [
+          {
+            "a": "a",
+            "b": "p",
+            "relation": "SUPPORTS",
+            "source": "s1",
+            "context": "model",
+            "from": 0,
+            "to": 1,
+            "polarity": true
+          },
+          {
+            "a": "b",
+            "b": "p",
+            "relation": "SUPPORTS",
+            "source": "s2",
+            "context": "model",
+            "from": 0,
+            "to": 1,
+            "polarity": true
+          }
+        ]
+      },
+      "right": {
+        "nodes": [
+          {
+            "id": "x",
+            "type": "ACTOR"
+          },
+          {
+            "id": "y",
+            "type": "ACTOR"
+          },
+          {
+            "id": "z",
+            "type": "PROPOSITION"
+          }
+        ],
+        "edges": [
+          {
+            "a": "x",
+            "b": "z",
+            "relation": "SUPPORTS",
+            "source": "s3",
+            "context": "model",
+            "from": 0,
+            "to": 1,
+            "polarity": true
+          },
+          {
+            "a": "y",
+            "b": "z",
+            "relation": "SUPPORTS",
+            "source": "s4",
+            "context": "model",
+            "from": 0,
+            "to": 1,
+            "polarity": true
+          }
+        ]
+      },
+      "expected": {
+        "status": "AMBIGUOUS",
+        "count": 2
+      }
+    },
+    {
+      "id": "dialectical_asymmetry",
+      "description": "Opposition breaks symmetry",
+      "left": {
+        "nodes": [
+          {
+            "id": "a",
+            "type": "ACTOR"
+          },
+          {
+            "id": "b",
+            "type": "ACTOR"
+          },
+          {
+            "id": "p",
+            "type": "PROPOSITION"
+          }
+        ],
+        "edges": [
+          {
+            "a": "a",
+            "b": "p",
+            "relation": "SUPPORTS",
+            "source": "s1",
+            "context": "model",
+            "from": 0,
+            "to": 1,
+            "polarity": true
+          },
+          {
+            "a": "b",
+            "b": "p",
+            "relation": "SUPPORTS",
+            "source": "s2",
+            "context": "model",
+            "from": 0,
+            "to": 1,
+            "polarity": true
+          }
+        ]
+      },
+      "right": {
+        "nodes": [
+          {
+            "id": "x",
+            "type": "ACTOR"
+          },
+          {
+            "id": "y",
+            "type": "ACTOR"
+          },
+          {
+            "id": "z",
+            "type": "PROPOSITION"
+          }
+        ],
+        "edges": [
+          {
+            "a": "x",
+            "b": "z",
+            "relation": "SUPPORTS",
+            "source": "s3",
+            "context": "model",
+            "from": 0,
+            "to": 1,
+            "polarity": true
+          },
+          {
+            "a": "y",
+            "b": "z",
+            "relation": "OPPOSES",
+            "source": "s4",
+            "context": "model",
+            "from": 0,
+            "to": 1,
+            "polarity": true
+          }
+        ]
+      },
+      "expected": {
+        "status": "MISMATCH",
+        "count": 0
+      }
+    },
+    {
+      "id": "composition",
+      "description": "Two relations composed across three hops, direction preserved",
+      "left": {
+        "nodes": [
+          {
+            "id": "a",
+            "type": "ENTITY"
+          },
+          {
+            "id": "b",
+            "type": "ENTITY"
+          },
+          {
+            "id": "c",
+            "type": "ENTITY"
+          },
+          {
+            "id": "d",
+            "type": "ENTITY"
+          }
+        ],
+        "edges": [
+          {
+            "a": "a",
+            "b": "b",
+            "relation": "PART_OF",
+            "source": "s1",
+            "context": "model",
+            "from": 0,
+            "to": 1,
+            "polarity": true
+          },
+          {
+            "a": "b",
+            "b": "c",
+            "relation": "PART_OF",
+            "source": "s2",
+            "context": "model",
+            "from": 0,
+            "to": 1,
+            "polarity": true
+          },
+          {
+            "a": "c",
+            "b": "d",
+            "relation": "DEPENDS_ON",
+            "source": "s3",
+            "context": "model",
+            "from": 0,
+            "to": 1,
+            "polarity": true
+          }
+        ]
+      },
+      "right": {
+        "nodes": [
+          {
+            "id": "cell",
+            "type": "ENTITY"
+          },
+          {
+            "id": "tissue",
+            "type": "ENTITY"
+          },
+          {
+            "id": "organ",
+            "type": "ENTITY"
+          },
+          {
+            "id": "system",
+            "type": "ENTITY"
+          }
+        ],
+        "edges": [
+          {
+            "a": "cell",
+            "b": "tissue",
+            "relation": "PART_OF",
+            "source": "s4",
+            "context": "model",
+            "from": 0,
+            "to": 1,
+            "polarity": true
+          },
+          {
+            "a": "tissue",
+            "b": "organ",
+            "relation": "PART_OF",
+            "source": "s5",
+            "context": "model",
+            "from": 0,
+            "to": 1,
+            "polarity": true
+          },
+          {
+            "a": "organ",
+            "b": "system",
+            "relation": "DEPENDS_ON",
+            "source": "s6",
+            "context": "model",
+            "from": 0,
+            "to": 1,
+            "polarity": true
+          }
+        ]
+      },
+      "expected": {
+        "status": "UNIQUE",
+        "count": 1
+      }
+    }
+  ]
+}
