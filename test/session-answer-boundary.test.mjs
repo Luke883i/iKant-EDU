@@ -83,9 +83,8 @@ test('Node rejects overlong correlated Host completions with typed safe stage an
   assert.equal(accepted.status,'PASS_SCOPED');
   assert.equal(accepted.owner_receipt.turn,1);
   assert.equal(accepted.oneshell.slots.A,SHORT);
-  assert.equal(accepted.completion_observation.utf16_units,SHORT.length);
-  assert.equal(accepted.completion_observation.proof_kind,'PROCESS_LOCAL_HMAC_SHA256_NOT_SIGNATURE');
-  assert.notEqual(accepted.completion_observation.hmac_sha256,SHA(SHORT),'NOT_PLAIN_HASH');
+  assert.equal(accepted.completion_observation,undefined,'SUCCESS_SCHEMA_MUST_REMAIN_DIARY_COMPATIBLE');
+  assert.equal(accepted.owner_receipt.answer_sha256,SHA(SHORT),'SUCCESS_ALREADY_HAS_OWNER_RECEIPT');
   const diary=await b.take();assert.equal(diary.status,'DOCUMENT_NOT_CREATED');
   b.send(req);const dup=await b.take();assert.equal(dup.owner_status,'ALREADY_APPLIED');
  }finally{await b.close();}

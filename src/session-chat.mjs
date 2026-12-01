@@ -453,8 +453,7 @@ export async function runHostLanguageLines(input=process.stdin,output=process.st
        hostIngressAccepted(raw,a.text,sourceReceipt):hostIngressBlank('ALREADY_APPLIED');
      if(accepted.status==='PASS_SCOPED'){
        const original={...accepted,language_transport:'HOST_CANDIDATE_RELAYED_TO_EXISTING_CORE',
-       host_identity:'NOT_ATTESTED_BY_NODE',
-       ...(active.completionObservation?{completion_observation:active.completionObservation}:{})};
+       host_identity:'NOT_ATTESTED_BY_NODE'};
        // Original iKant answer and traditional telemetry are emitted first.
        emit(original);
        if(diaryAfterAccepted){
