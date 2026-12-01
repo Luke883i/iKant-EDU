@@ -8,10 +8,10 @@ const P='semantic-lab',S='one',NOW='2026-11-30T12:00:00.000Z';
 const pairs=[
  ['Project argo has liquidity risk','Progetto argo rischia una carenza di cassa','Project boris faces cash shortfall risk','Project argo does not have liquidity risk'],
  ['Service nimbus is available','Servizio nimbus è operativo','Service lumen is operational','Service nimbus is not available'],
- ['Account cedar has revoked access','Conto cedar ha ritirato l'accesso','Account maple has withdrawn access','Account cedar non ha revocato l'accesso']
+ ['Account cedar has revoked access',"Conto cedar ha ritirato l'accesso",'Account maple has withdrawn access',"Account cedar non ha revocato l'accesso"]
 ];
 const claim=pairs[0][0],query=pairs[0][1],other=pairs[0][2],neg=pairs[0][3];
-const add=(s,id,statement,sourceId=id)=>core.addEvidence(s,{claimId:id,statement,sourceId,sourceType:'document',observedAt:'2026-11-28T10:00:00.000Z'},P,S).state;
+const add=(s,id,statement,sourceId=id)=>core.addEvidence(s,{claimId:id,statement,sourceId,sourceType:'document',sourceBody:'Attributed fixture '+sourceId,observedAt:'2026-11-28T10:00:00.000Z'},P,S).state;
 const turn=(s,text,extra={})=>core.cognitiveTurn({state:structuredClone(s),text,principal:P,session:S,now:NOW,...extra});
 const lens=(state,q,id='claim')=>core.deriveSelfLens(state,{principal:P,session:S,now:NOW,focusClaimId:id,query:q});
 test('Semantic relation: bounded bilingual paraphrases distinguish entity polarity relation and unsupported syntax',()=>{

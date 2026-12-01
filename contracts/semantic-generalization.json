@@ -92,5 +92,20 @@
     "At least 400 independent natural root tasks, frozen families, two independent annotators and adjudication; competent simple filter, actual baseline, same model and ablation; preregister precision, recall, false refusal and unsupported admission budgets before seeing labels.",
     "No inference of open semantic generalization from a finite vocabulary or assistant-authored tests."
   ],
-  "rollback": "Revert additive source and assurance changes; no schema migration, no replay, no new authority."
+  "rollback": "Revert additive source and assurance changes; no schema migration, no replay, no new authority.",
+  "finite_comparison": {
+    "script": "scripts/semantic-generalization-comparison.mjs",
+    "scope": "AUTHORED_CLOSED_GRAMMAR_FOCUS_CLASSIFICATION",
+    "arms": [
+      "A exact baseline Git core",
+      "B lexical Jaccard >= 0.6",
+      "C current core"
+    ],
+    "roots": 12,
+    "contrast_cases": 84,
+    "actual_core_turns": 168,
+    "independent_natural_tasks": 0,
+    "scientific_winner": "NOT_ATTESTED",
+    "status": "PENDING_NATIVE_RUN"
+  }
 }

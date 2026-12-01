@@ -7,6 +7,7 @@ on:
       - 'test/semantic-generalization.test.mjs'
       - 'contracts/semantic-generalization.json'
       - 'scripts/falsify-semantic-generalization.mjs'
+      - 'scripts/semantic-generalization-comparison.mjs'
       - 'test/structured-cognitive-voice.test.mjs'
       - 'contracts/structured-cognitive-voice.json'
       - 'scripts/falsify-structured-cognitive-voice.mjs'
@@ -53,12 +54,49 @@ jobs:
         env:
           IKANT_ISOLATED_MUTATION_RUNNER: '1'
         run: node scripts/falsify-structured-cognitive-voice.mjs
+  semantic-oracles:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    outputs:
+      issue: ${{ steps.native.outputs.issue }}
+      comparison: ${{ steps.comparison.outputs.summary }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci --ignore-scripts
       - name: Semantic generalization native oracles
-        run: node --test test/semantic-generalization.test.mjs
+        id: native
+        shell: bash
+        run: |
+          set +e
+          node --test test/semantic-generalization.test.mjs > "$RUNNER_TEMP/semantic-native.log" 2>&1
+          rc=$?
+          cat "$RUNNER_TEMP/semantic-native.log"
+          issue="$(grep '^not ok ' "$RUNNER_TEMP/semantic-native.log" | head -n 1 | tr -cd '[:print:]' | cut -c 1-140)"
+          printf 'issue=%s\n' "${issue:-NONE}" >> "$GITHUB_OUTPUT"
+          exit "$rc"
+      - name: Compare exact previous core, lexical filter and candidate on finite contrast cases
+        id: comparison
+        shell: bash
+        run: |
+          node scripts/semantic-generalization-comparison.mjs > "$RUNNER_TEMP/semantic-comparison.json"
+          cat "$RUNNER_TEMP/semantic-comparison.json"
+          node --input-type=commonjs -e 'const r=JSON.parse(require("fs").readFileSync(process.argv[1],"utf8"));console.log("summary="+[r.cases,r.actual_core_turns,r.arms.A.fp,r.arms.A.fn,r.arms.B.fp,r.arms.B.fn,r.arms.C.fp,r.arms.C.fn,r.unapproved_mode_changes].join("/"))' "$RUNNER_TEMP/semantic-comparison.json" >> "$GITHUB_OUTPUT"
       - name: Semantic generalization physical source falsification
         env:
           IKANT_ISOLATED_MUTATION_RUNNER: '1'
         run: node scripts/falsify-semantic-generalization.mjs
+  semantic-oracle-diagnostic:
+    needs: semantic-oracles
+    if: always()
+    name: "Semantic oracle ${{ needs.semantic-oracles.outputs.issue }} / comparison ${{ needs.semantic-oracles.outputs.comparison }}"
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "Read-only summary; not an external attestation."
 
   source-census-diagnostic:
     name: Compute exact source census receipt
