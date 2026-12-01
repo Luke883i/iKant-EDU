@@ -3,6 +3,11 @@ on:
   pull_request:
     paths:
       - 'src/core.mjs'
+      - 'test/structured-cognitive-voice.test.mjs'
+      - 'contracts/structured-cognitive-voice.json'
+      - 'scripts/falsify-structured-cognitive-voice.mjs'
+      - 'project/PROMPT.md'
+      - 'project/ONESHELL_PRESENTATION.md'
       - 'src/store.mjs'
       - 'src/cognitive-backlog.mjs'
       - 'test/session-transaction-recovery.test.mjs'
@@ -38,6 +43,12 @@ jobs:
         env:
           IKANT_ISOLATED_MUTATION_RUNNER: '1'
         run: node scripts/falsify-session-transaction-recovery.mjs
+      - name: Structured cognitive voice native oracles
+        run: node --test test/structured-cognitive-voice.test.mjs
+      - name: Structured cognitive voice physical source falsification
+        env:
+          IKANT_ISOLATED_MUTATION_RUNNER: '1'
+        run: node scripts/falsify-structured-cognitive-voice.mjs
 
   source-census-diagnostic:
     name: Compute exact source census receipt
