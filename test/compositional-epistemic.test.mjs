@@ -75,7 +75,10 @@ const targetCases=[
 ];
 for(const [name,t,status,mappings] of targetCases)test('Integrated '+name,()=>{
  const c=compileModel(t).evaluate(t.revoked),b=flatModel(t);
- assert.equal(c.answer.status,status);assert.deepEqual(c.answer.mappings,mappings);assert.deepEqual(c.answer,b.answer);
+ assert.equal(c.answer.status,status);assert.deepEqual(c.answer.mappings,mappings);
+ // Independent cardinality oracle: do not compare two answers produced by a shared formatter.
+ const label=mappings.length===0?'UNKNOWN':mappings.length===1?'UNIQUE':'AMBIGUOUS';
+ assert.equal(c.answer.transfer,label);assert.equal(b.answer.transfer,label);assert.deepEqual(c.answer,b.answer);
  proofCheck(t,c);proofCheck(t,b);
 });
 test('Integrated recurring withdrawal and restoration',()=>{
