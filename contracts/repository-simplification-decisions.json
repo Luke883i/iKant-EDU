@@ -2807,5 +2807,27 @@
         "reason": "Disambiguate the physical x_synaptic1 lesion to the original graph expansion guard; same named behavioral oracle, unchanged mutant effect, no survivor exemption."
       }
     ]
+  },
+  "proposition_composition_source_transitions": {
+    "schema": "ikant-proposition-composition-source-transitions/1",
+    "status": "SOURCE_SCOPED_PENDING_FINAL_SHA_NATIVE",
+    "source_base_sha": "a54353c19c338aa7d0b78b08abc7380f084eeeb5",
+    "external_release": "BLOCKED_EXTERNAL",
+    "files": [
+      {
+        "path": "src/faculties.mjs",
+        "baseline_blob_sha": "053ae91ff40a344292fa84f72ff174b7ccf40da6",
+        "previous_active_blob_sha": "56959b534abd7cfa434afa184df2aafae62465d2",
+        "allowed_blob_sha": "bec837f37a702cab9d3764337defbc48fdd5776c",
+        "reason": "Extend closed grammatical composition and explicit polarity without granting evidence or authority."
+      },
+      {
+        "path": "src/cognitive-backlog.mjs",
+        "baseline_blob_sha": "59f28900a594336979bb104b1faad8d34230c9da",
+        "previous_active_blob_sha": "5decae443dbcd280f50981db3e6c359c7b65f046",
+        "allowed_blob_sha": "5363a55928a0d58b9f12531c81c582300fd9aa6c",
+        "reason": "Repin existing diary consumer without behavioral change."
+      }
+    ]
   }
 }
