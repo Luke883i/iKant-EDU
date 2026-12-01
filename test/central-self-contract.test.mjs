@@ -13,6 +13,10 @@ test('reticular full-functional cognition DoD cannot self-assert human approval 
  assert.equal(contract.external_status,'BLOCKED_EXTERNAL');
  assert.equal(contract.metrics.synthetic_structural_cases,1000000);
  assert.equal(contract.metrics.max_unauthorized_control_changes,0);
+ assert.equal(contract.metrics.feature_flag_default,'SHADOW');
+ assert.equal(contract.implementation_scope.default,'SHADOW');
+ assert.equal(contract.integration_coherence_acceptance.explicit_off_rollback,true);
+ assert.equal(contract.integration_coherence_acceptance.canary_requires_signed_external_grant,true);
  for(const leaf of ['CENTRAL_SELF','PRODUCTION_ADMISSION','TRANSPORT_PARITY','GLOBAL']){
   assert.ok(contract.and_graph[leaf].length>=4);
  }

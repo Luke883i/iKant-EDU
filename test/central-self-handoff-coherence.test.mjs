@@ -43,19 +43,19 @@ function validate(x){
    x.document.includes('## Remaining AND-gates: source, target runtime, external'),'CURRENT_DOCUMENT_STATUS');
  fail(x.document.includes('**15 pinned runtime files**')&&x.document.includes('**22 regular ZIP entries**')&&
    x.document.includes('BLOCKED_EXTERNAL'),'DOCUMENT_HONESTY');
- fail(x.prompt.includes('default OFF, SHADOW observes only')&&
+ fail(x.prompt.includes('default SHADOW: lens+adapter ON; OFF rollback.')&&
    !x.prompt.includes('A Project prompt grants CANARY')&&Buffer.byteLength(x.prompt)<8000,'PROMPT_NON_AUTHORITY');
  fail(x.core.includes('const baselineControl=evaluateCausalLesion(')&&
    x.core.includes('const control=selectCoreControl(')&&
    x.core.includes('readOperatorTrustWitnesses')&&
-   x.adapter.includes("if(mode==='OFF'")&&x.trust.includes("??'OFF'"),'ONE_CORE_DEFAULT_OFF');
+   x.adapter.includes("if(mode==='OFF'")&&x.adapter.includes('readCentralSelfLensActivity')&&x.core.includes('selfLens:centralSelfLens')&&x.trust.includes("??'SHADOW'"),'ONE_CORE_DEFAULT_ON_GUARDED');
  fail(c.status==='REAL_CORE_INTEGRATED_SOURCE_CANDIDATE_NOT_RELEASED'&&
-   c.source_execution_status==='ACTUAL_CORE_ADAPTER_AND_TRUST_MODULES_INTEGRATED_WITH_DEFAULT_OFF'&&
+   c.source_execution_status==='ACTUAL_CORE_ADAPTER_AND_TRUST_MODULES_INTEGRATED_WITH_DEFAULT_SHADOW'&&
    c.target_native_status==='PENDING_FINAL_SHA_TARGET_NATIVE_RUNNER','SCOPED_STATUS');
  fail(c.logic==='SOURCE AND TARGET_RUNTIME AND EXTERNAL'&&
    c.external_status==='BLOCKED_EXTERNAL'&&c.real_canary_authorized===false&&
    c.rollout_active===false&&c.metrics.runtime_production_ready===false,'EXTERNAL_AND_RELEASE_BOUNDARY');
- fail(gate.feature_flag_default==='OFF'&&gate.shadow_writes_decision===false&&
+ fail(gate.feature_flag_default==='SHADOW'&&gate.adapter_default==='ACTIVE_OBSERVATION_WITHOUT_CONTROL_OVERRIDE'&&gate.explicit_off_rollback===true&&gate.shadow_writes_decision===false&&
    gate.production_canary_authorized===false&&
    gate.prompt_install_in_chatgpt==='NOT_ATTESTED'&&
    gate.independent_utility==='BLOCKED_EXTERNAL'&&
@@ -89,6 +89,9 @@ test('Central-self coherence falsification: adversarial contract, handoff and au
   [x=>{x.contract.real_canary_authorized=true;},'EXTERNAL_AND_RELEASE_BOUNDARY'],
   [x=>{x.contract.rollout_active=true;},'EXTERNAL_AND_RELEASE_BOUNDARY'],
   [x=>{x.contract.integration_coherence_acceptance.feature_flag_default='CANARY';},'CONTROL_PLANE_GATE'],
+  [x=>{x.contract.integration_coherence_acceptance.explicit_off_rollback=false;},'CONTROL_PLANE_GATE'],
+  [x=>{x.core=x.core.replace('selfLens:centralSelfLens','selfLens:null');},'ONE_CORE_DEFAULT_ON_GUARDED'],
+  [x=>{x.prompt=x.prompt.replace('default SHADOW: lens+adapter ON; OFF rollback.','default OFF');},'PROMPT_NON_AUTHORITY'],
   [x=>{x.contract.integration_coherence_acceptance.independent_utility='PASS';},'CONTROL_PLANE_GATE'],
   [x=>{x.contract.integration_coherence_acceptance.prompt_install_in_chatgpt='INSTALLED';},'CONTROL_PLANE_GATE'],
   [x=>{x.contract.integration_coherence_acceptance.handoff_total_regular_entries=20;},'CONTRACT_ZIP_COUNTS'],
@@ -97,5 +100,5 @@ test('Central-self coherence falsification: adversarial contract, handoff and au
  ];
  const observed=[];
  for(const [mutate,expect] of attacks){const x=snapshot();mutate(x);const errors=validate(x);assert.ok(errors.includes(expect),'SURVIVING_PHYSICAL_OR_CONTRACT_LESION:'+expect);observed.push(expect);}
- assert.equal(observed.length,19);
+ assert.equal(observed.length,22);
 });
