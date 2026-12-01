@@ -35,6 +35,7 @@ test('Recovery ephemeral: exact scope and request, no provider replay, no fresh 
   result(recovered,'APPLIED','PROCESS_LOCAL_STATE');assert.equal(recovered.turn,1);assert.equal(recovered.state_seq,before.seq);
   assert.deepEqual(rt.vault.load(principal,'recovery'),before);assert.equal(calls,1);
   result(rt.reconcile(query({...request(),text:'different request'})),'INDETERMINATE','NO_COMMIT_WITNESS');
+  result(rt.reconcile(query({...request(),requestId:'unknown-id'})),'INDETERMINATE','NO_COMMIT_WITNESS');
   result(rt.reconcile(query({...request(),session:'other'})),'INDETERMINATE','NO_COMMIT_WITNESS');
   assert.throws(()=>rt.reconcile({...query(),principal:'other'}),/LOCAL_RECONCILIATION_ARGUMENT_INVALID/);
   assert.throws(()=>rt.reconcile({...query(),ack:false}),/LOCAL_RECONCILIATION_ARGUMENT_INVALID/);
@@ -71,7 +72,9 @@ test('Recovery durable: independent readers, stale caches, consent, corruption a
   try{result(foreign.reconcile(query(request(true))),'INDETERMINATE','NO_COMMIT_WITNESS');}finally{foreign.close();}
   const denied=runtime(new StateVault({dbPath}));
   try{assert.throws(()=>denied.reconcile(query(request(true))),/LOCAL_PERSIST_REQUIRES_OPERATOR_AND_USER/);}finally{denied.close();}
-  writer.vault.db.prepare('UPDATE sessions SET state=? WHERE scope=?').run('{}',principal+':recovery');
+  const stored=writer.vault.db.prepare('SELECT state FROM sessions WHERE scope=?').get(principal+':recovery');
+  // Valid JSON with unchanged semantics but modified bytes must still be rejected.
+  writer.vault.db.prepare('UPDATE sessions SET state=? WHERE scope=?').run(stored.state+' ',principal+':recovery');
   result(reader.reconcile(query(request(true))),'INDETERMINATE','NO_COMMIT_WITNESS');
   writer.vault.deleteSession(principal,'recovery',{approved:true});
   result(reader.reconcile(query(request(true))),'INDETERMINATE','NO_COMMIT_WITNESS');
