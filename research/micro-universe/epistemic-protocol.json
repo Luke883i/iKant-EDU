@@ -1,0 +1,11 @@
+{
+  "schema": "ikant-epistemic-composition-development/1",
+  "scope": "FINITE_AUTHOR_CONTROLLED_MODEL_NOT_CONFIRMATORY",
+  "previous_head": "f2fca29ed4402fd3f2a30df933628d2f64ff3b8e",
+  "base": "671c50d1e2923a843f75e9cf8b5b8ccd6eca324c",
+  "contract": "2b646daf4ca32a8f4ed1710c5995b4f4305a10b6",
+  "semantics": "For explicit transitive toy dependency, a positive path is contested if a constituent has active negative evidence; a clean path establishes a positive conditional derivation unless the queried conclusion is explicitly denied. No positive path means unknown, not false. Revoked and foreign-world evidence excluded; no assertion of real-world truth.",
+  "oracle": "Independent-code enumerated four possible simple forward paths; no candidate import. 4096 assignments, four renderings including identity, reverse order, alpha rename, foreign denial; 16384 correlated evaluations, not 480 distinct natural roots. 12 separately specified targeted cases.",
+  "comparison": "Historic B/C unchanged and measured; new competent flat B+ must implement same conflict semantics as governed C+. Candidate wins only if independently scored behavior exceeds B+, not if predecessor defect fixed. No promotion on finite typed cases.",
+  "limits": "No new runtime owner; no confirmation, final-turn benefit, independent human reviewer or U12 claim."
+}
