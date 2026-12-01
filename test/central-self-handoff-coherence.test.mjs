@@ -82,7 +82,7 @@ test('Central-self coherence falsification: adversarial contract, handoff and au
   [x=>{x.document=x.document.replace('# iKant functional central-self integration — PR65 assurance','# Pre-PR65 — old draft');},'CURRENT_DOCUMENT_STATUS'],
   [x=>{x.document=x.document.replace('**22 regular ZIP entries**','**20 regular ZIP entries**');},'DOCUMENT_HONESTY'],
   [x=>{x.prompt+='\nA Project prompt grants CANARY';},'PROMPT_NON_AUTHORITY'],
-  [x=>{x.core=x.core.replace('const control=selectCoreControl(','const control=baselineControl; selectCoreControl(');},'ONE_CORE_DEFAULT_OFF'],
+  [x=>{x.core=x.core.replace('const control=selectCoreControl(','const control=baselineControl; selectCoreControl(');},'ONE_CORE_DEFAULT_ON_GUARDED'],
   [x=>{x.contract.status='PRODUCTION_RELEASED';},'SCOPED_STATUS'],
   [x=>{x.contract.target_native_status='PASS_GLOBAL';},'SCOPED_STATUS'],
   [x=>{x.contract.external_status='PASS';},'EXTERNAL_AND_RELEASE_BOUNDARY'],
