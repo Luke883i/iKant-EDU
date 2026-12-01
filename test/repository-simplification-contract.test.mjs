@@ -128,12 +128,13 @@ function validate(c){
  const qualification=c?.cognitive_qualification_source_transitions;
  const expectedQualification=new Map([
   ['src/core.mjs',['d86d2904d7da349c0b6a9452daf8ca9b99c9c7c2','2e7488fc2ed9305e9fdd530139961a09ed382423']],
-  ['src/cognitive-backlog.mjs',['e4521b41c9f9994444b235bbd522dfcd29947d66','8925e76ac63bbd654ce9790eacec2d7c6db65354']]
+  ['src/cognitive-backlog.mjs',['e4521b41c9f9994444b235bbd522dfcd29947d66','8925e76ac63bbd654ce9790eacec2d7c6db65354']],
+  ['test/w2-bounded-fallback.test.mjs',['6c2d21b7b2c338a86725a35d23c07bfe0d00f83b','9c915c2f323ae21df2f9594b779b26d2729c3e76']]
  ]);
  if(qualification?.schema!=='ikant-cognitive-qualification-source-transitions/1'||qualification?.status!=='SOURCE_SCOPED_PENDING_FINAL_SHA_NATIVE'||
     qualification?.source_base_sha!=='48fc7f79efa8b85c1b827ec08aa358d9bc2a09a8'||qualification?.external_release!=='BLOCKED_EXTERNAL'||!Array.isArray(qualification?.files)||qualification.files.length!==expectedQualification.size)
    errors.push('QUALIFICATION_TRANSITION_SCHEMA');
- const previousQualification=new Map((c?.semantic_generalization_source_transitions?.files??[]).map(x=>[x.path,x.allowed_blob_sha]));
+ const previousQualification=new Map([...(c?.structured_voice_source_transitions?.files??[]),...(c?.semantic_generalization_source_transitions?.files??[])].map(x=>[x.path,x.allowed_blob_sha]));
  const qualificationFiles=new Map();
  for(const entry of qualification?.files??[]){
   const known=expectedQualification.get(entry.path);

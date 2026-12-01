@@ -2726,6 +2726,13 @@
         "previous_active_blob_sha": "e4521b41c9f9994444b235bbd522dfcd29947d66",
         "allowed_blob_sha": "8925e76ac63bbd654ce9790eacec2d7c6db65354",
         "reason": "Preserve all experimental lesions in nested causal attribution and repin existing diary consumer without changing ordinary decisions."
+      },
+      {
+        "path": "test/w2-bounded-fallback.test.mjs",
+        "baseline_blob_sha": "82553fd247c3b97ed1d16ead9d27cd111fd553ec",
+        "previous_active_blob_sha": "6c2d21b7b2c338a86725a35d23c07bfe0d00f83b",
+        "allowed_blob_sha": "9c915c2f323ae21df2f9594b779b26d2729c3e76",
+        "reason": "Preserve all original W2 digests via pinned predecessor replay of the ablate case; verify current causal correction, unchanged state/answer and exact field-level differences."
       }
     ]
   }

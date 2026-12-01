@@ -1,7 +1,12 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
-import {cognitiveTurn,initialState,addEvidence} from '../src/core.mjs';
+import {cognitiveTurn,initialState,addEvidence,verifyLocalTurnReceipt} from '../src/core.mjs';
+import {execFileSync,spawnSync} from 'node:child_process';
+import {mkdtempSync,rmSync} from 'node:fs';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
+import {pathToFileURL} from 'node:url';
 
 // Independent baseline captured before changing the merged W1 core (tree ac721725...).
 // Each digest binds the complete state, result, receipt and provider prompt sequence.
@@ -51,6 +56,39 @@ async function probe(id,text,{provider=null,remember=false,state=null,feedback=n
   return old;
  });
  delete legacyShape.receipt.public_projection_sha256;
+ // PR71 corrects a false structural effect in the historical preablated case.
+ // Preserve the original W2 digest via an exact predecessor replay, and prove
+ // that ONLY the causal level and its bound integration digest have changed.
+ if(id==='ablate'){
+  const base='48fc7f79efa8b85c1b827ec08aa358d9bc2a09a8';
+  assert.equal(execFileSync('git',['rev-parse',base+':src/core.mjs'],{encoding:'utf8'}).trim(),'d86d2904d7da349c0b6a9452daf8ca9b99c9c7c2');
+  const dir=mkdtempSync(join(tmpdir(),'ikant-w2-qualification-'));
+  try{
+   const archive=execFileSync('git',['archive',base,'src','ontology.json'],{maxBuffer:10*1024*1024});
+   assert.equal(spawnSync('tar',['-xf','-','-C',dir],{input:archive}).status,0);
+   const historical=await import(pathToFileURL(join(dir,'src/core.mjs')).href);
+   const prior=await historical.cognitiveTurn(input);
+   assert.equal(historical.verifyLocalTurnReceipt({...prior,text,principal,session}),true);
+   assert.equal(verifyLocalTurnReceipt({...out,text,principal,session}),true);
+   assert.deepEqual(out.state,prior.state);
+   assert.equal(prior.result.counterfactual.level,'STRUCTURAL');
+   assert.equal(out.result.counterfactual.level,'NONE');
+   assert.equal(out.result.counterfactual.actual_mode,prior.result.counterfactual.actual_mode);
+   assert.equal(out.result.counterfactual.lesion_mode,prior.result.counterfactual.lesion_mode);
+   assert.equal(out.result.integration.decision_effect,'NONE');
+   assert.equal(prior.result.integration.decision_effect,'STRUCTURAL');
+   assert.equal(digest({state:out.state,result:legacyShape,prompts:historicalCalls}),'340bdca9685c90f10bc3d31415c5eb6bb40dd0eb453b43fe4e1445edd0e6fee9');
+   const priorShape=structuredClone(prior.result);
+   delete priorShape.receipt.public_projection_sha256;
+   assert.equal(digest({state:prior.state,result:priorShape,prompts:historicalCalls}),GOLDEN.ablate);
+   legacyShape.counterfactual.level=priorShape.counterfactual.level;
+   legacyShape.plan.counterfactual.level=priorShape.plan.counterfactual.level;
+   legacyShape.integration.decision_effect=priorShape.integration.decision_effect;
+   legacyShape.plan.integration.decision_effect=priorShape.plan.integration.decision_effect;
+   legacyShape.receipt.integration_sha256=priorShape.receipt.integration_sha256;
+   assert.deepEqual(legacyShape,priorShape,'only explicitly attributed causal fields may differ');
+  }finally{rmSync(dir,{recursive:true,force:true});}
+ }
  evidence[id]={text,answer:out.result.answer,receipt:out.result.receipt,method:out.result.method,
   complete_digest:digest({state:out.state,result:legacyShape,prompts:historicalCalls}),prompt_digest:digest(calls),
   state_digest:digest(out.state),result_digest:digest(out.result),provider_calls:calls.length};

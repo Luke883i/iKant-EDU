@@ -14,7 +14,7 @@ for(const {id} of contract.responsibilities){
  assert.ok(names.some(l=>l.includes('GOLD '+id+':')),'MISSING_EXECUTED_POSITIVE:'+id);
  assert.ok(names.some(l=>l.includes('GOLD '+id+' negative:')),'MISSING_EXECUTED_NEGATIVE:'+id);
 }
-const paths=['test/structured-cognitive-voice.test.mjs','test/semantic-generalization.test.mjs','test/cognitive-coordination.test.mjs','test/cognitive-qualification.test.mjs','test/session-transaction-recovery.test.mjs','test/repository-simplification-contract.test.mjs','test/decision-control-contract.test.mjs'];
+const paths=['test/structured-cognitive-voice.test.mjs','test/semantic-generalization.test.mjs','test/cognitive-coordination.test.mjs','test/cognitive-qualification.test.mjs','test/session-transaction-recovery.test.mjs','test/repository-simplification-contract.test.mjs','test/decision-control-contract.test.mjs','test/w2-bounded-fallback.test.mjs'];
 const native=run(['--test','--test-reporter=tap',...paths]);
 const passed=Number(/^# pass (\d+)$/m.exec(native)?.[1]);
 assert.ok(passed>=paths.length);assert.match(native,/^# fail 0$/m);
