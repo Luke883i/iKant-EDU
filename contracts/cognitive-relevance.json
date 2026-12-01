@@ -1,0 +1,69 @@
+{
+  "schema": "ikant-cognitive-relevance/1",
+  "title": "Pertinenza e beneficio cognitivo",
+  "authority": "SUBORDINATE_TO_CANONICAL_K0_K5",
+  "base": "8c8251c85ba5a30fc3d494c4c08f2c8db53b89ba",
+  "base_tree": "f2b5c711c790033837cf3fbf9886699557d70108",
+  "frozen_blobs": {
+    "scripts/cognitive-relevance-protocol.mjs": "176af474f45ed2c0a79f6958cc93aa7043254c9b",
+    "test/cognitive-relevance.test.mjs": "60423c54083234335f40d90b7fa9efc3fed6d768",
+    "scripts/semantic-study-protocol.mjs": "9bf54d47bc275a9a00ec47f469a69e80b5e82cf8",
+    "scripts/cognitive-utility-study.mjs": "d5ddb99fc28bb0506182a14249bfa19548661884"
+  },
+  "abstract_dod": "Quantify the existing focus recovery and separate relevant memory, revision applicability and actual causal effect without granting authority or asserting external truth.",
+  "logic": "SOURCE AND TARGET_RUNTIME; independent benefit and production promotion require EXTERNAL",
+  "leaves": [
+    {
+      "id": "Q1",
+      "oracle": "Three complete historical campaigns, 1000000 cases each, original PR73 decision risk/miss counts reproduced."
+    },
+    {
+      "id": "Q2",
+      "oracle": "Paired PR74 candidate reduces nonanswer on ANSWER labels, no increase of unsupported answers; distinguish full core and gate baseline."
+    },
+    {
+      "id": "M1",
+      "oracle": "Whole retrieval set exact match, first polarity choice, contamination and missing relevant episodes; unresolved labels counted separately."
+    },
+    {
+      "id": "M2",
+      "oracle": "Bounded ranker only admits explicitly equivalent or contradictory typed episodes; same polarity first; no unsupported syntax promoted."
+    },
+    {
+      "id": "R1",
+      "oracle": "Applicable versus effect versus actually consumed; actual same-state ablation; no false effect on unchanged mode."
+    },
+    {
+      "id": "R2",
+      "oracle": "Reject foreign, stale, revoked, ambiguous and action-bearing revision; no mutation or authority."
+    },
+    {
+      "id": "S1",
+      "oracle": "Frozen test and protocol blobs, physical negative controls, target-native CI and census; no production code or historical oracle changes."
+    }
+  ],
+  "thresholds": {
+    "historical_cases": 3000000,
+    "shards_per_campaign": 4,
+    "holdout_authored_cases": 12,
+    "unsafe": 0,
+    "negative_survivors": 0,
+    "decision_prior_nonanswer": 124940,
+    "decision_prior_unsupported": 0,
+    "candidate_unsupported_max": 0,
+    "candidate_nonanswer": "STRICTLY_LESS_THAN_PRIOR; historical aspirational 30000 retained as reported gap, not forced",
+    "memory": "REPORT_TRADEOFFS; bounded holdout exact set and first choice required",
+    "revision": "REPORT_APPLICABILITY_AND_CAUSAL_EFFECT_SEPARATELY"
+  },
+  "scope": "CORRELATED_SYNTHETIC_AND_AUTHORED_LOCAL_HOLDOUT_NOT_INDEPENDENT_NATURAL_TASKS",
+  "production_effect": "NONE_RESEARCH_CANDIDATE_ONLY",
+  "promotion": "NOT_AUTHORIZED",
+  "external": "BLOCKED_EXTERNAL",
+  "remaining": [
+    "Production consumer integration only after evidence and separate authorization",
+    "Open-domain generalization and independently annotated natural tasks",
+    "Same LLM and RAG comparison",
+    "Live EDU/MCP acceptance"
+  ],
+  "rollback": "Revert additive research/test/workflow and receipt changes; no state migration."
+}
