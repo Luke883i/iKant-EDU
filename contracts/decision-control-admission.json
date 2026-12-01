@@ -2,7 +2,7 @@
   "schema": "ikant-decision-control-admission/1",
   "repository": "Luke883i/iKant-EDU",
   "authority": "SUBORDINATE_TO_CANONICAL_ROADMAP_NOT_A_SECOND_ROADMAP",
-  "status": "INTEGRATED_OFF_DEFAULT_NO_RELEASE_AUTHORITY",
+  "status": "INTEGRATED_SHADOW_DEFAULT_NO_RELEASE_AUTHORITY",
   "abstract_dod": "A claim-specific alternate mode may affect a real turn only if independent benefit, genuine scoped authority, native consumer closure, observability and reversible deployment are jointly demonstrated; otherwise the existing core decision remains authoritative.",
   "source_lock": {
     "verified_main_after_research_merges": "fb6a9b6b5d813976199f5d47d0cb8464fa337ccc",
@@ -47,7 +47,8 @@
     },
     "original_pr64_core_blob": "8cb21c176d4e8d2c349b0b9b5ccf5a9196167faa",
     "pr64_merge": "fb6a9b6b5d813976199f5d47d0cb8464fa337ccc",
-    "integrated_core_blob": "6a6f7c3d600fdcaa1250062333e494f2aa0abbdf"
+    "integrated_core_blob": "199a30f5ee54368c49d9fefba3be9181f6458124",
+    "previous_integrated_core_blob": "6a6f7c3d600fdcaa1250062333e494f2aa0abbdf"
   },
   "runtime_owner": {
     "turn": "src/core.mjs::cognitiveTurn",
@@ -69,7 +70,7 @@
     "state_write_owner_unchanged": true
   },
   "operation_contract": {
-    "default_mode": "BASELINE_ONLY",
+    "default_mode": "SHADOW_EVALUATE_BASELINE_SELECTED",
     "shadow_mode": "OBSERVE_ONLY_NO_RESPONSE_OR_STATE_CHANGE",
     "canary_mode": "BLOCKED_UNTIL_SEPARATE_HUMAN_RELEASE_AUTHORIZATION",
     "mode_fallback": "BASELINE_ONLY_FAIL_CLOSED",
@@ -93,7 +94,9 @@
     "revocation_unavailable": "DENY_FOCUSED_PATH",
     "nonce_reservation": "ATOMIC_DURABLE_BUT_NOT_EXACTLY_ONCE_EFFECT",
     "observe_only_no_new_state_fields": true,
-    "selection_requires_full_turn_compatibility": true
+    "selection_requires_full_turn_compatibility": true,
+    "default_projection": "READ_ONLY_SELF_LENS_EVERY_TURN",
+    "default_decision_effect": "NO_OVERRIDE"
   },
   "acceptance": {
     "logical_gate": "SOURCE AND TARGET_RUNTIME AND EXTERNAL",
@@ -110,7 +113,7 @@
       "SAME_STATE_LOCAL_GATE_AND_REAL_TURN_PARITY",
       "INVALID_SCOPE_REPLAY_REVOKED_AND_STALE_FAIL_CLOSED",
       "NO_NEW_STATE_WRITES_OR_MATERIAL_ACTIONS",
-      "FLAG_DEFAULT_OFF_SHADOW_NO_EFFECT_CANARY_ROLLBACK",
+      "DEFAULT_OBSERVATION_AND_ADAPTER_ON_EXPLICIT_OFF_ROLLBACK_CANARY_GATED",
       "ORIGINAL_AND_MUTATED_TEST_ORACLES_AND_FULL_FINAL_SHA_CI"
     ],
     "EXTERNAL": [
@@ -126,14 +129,15 @@
     "real_issuer_and_consent": "BLOCKED_EXTERNAL",
     "real_canary_authorized": false,
     "production_decision_changed": false,
-    "default_enabled": false,
+    "default_enabled": true,
     "synthetic_variants_are_independent_human_cases": false,
     "readiness": "BLOCKED_EXTERNAL",
     "engineering_handoff": "SOURCE_CONTRACT_READY_PENDING_FINAL_PR_SHA_NATIVE_CI",
     "production_release_readiness": "BLOCKED_EXTERNAL",
-    "source_only_integration_implemented": true
+    "source_only_integration_implemented": true,
+    "default_effect_enabled": false
   },
-  "rollback": "Revert additive contracts/tests; any future runtime change separately requires an observed baseline-only rollback on exact deployed SHA.",
+  "rollback": "Revert additive contracts/tests; any future runtime change separately requires an observed baseline-only rollback on exact deployed SHA. Explicit IKANT_FOCUS_MODE=OFF remains a reversible same-source baseline-only rollback; no issuer or canary effects are enabled by default.",
   "next_pull_request_contract": {
     "status": "IMPLEMENTED_SOURCE_SCOPE_UNRELEASED",
     "source_baseline": "fb6a9b6b5d813976199f5d47d0cb8464fa337ccc",
@@ -153,7 +157,7 @@
         "name": "decision-control-admission",
         "kind": "SOURCE_MODULE",
         "location": "src/decision-control-admission.mjs",
-        "effects": "DISABLED_BY_DEFAULT"
+        "effects": "OBSERVES_BY_DEFAULT_NO_DECISION_OVERRIDE"
       },
       {
         "name": "recurrent-coordination-evaluation",

@@ -10,7 +10,10 @@ const mut=(which,path,value)=>{const a=snapshot(),parts=path.split('.');let obj=
 test('DECISION-CONTRACT source and governance invariants use real target owners',()=>{
  assert.deepEqual(checkRepository(new URL('../',import.meta.url).pathname),[]);
  const [a,d]=snapshot();assert.deepEqual(inspectContracts(a,d),[]);
- assert.equal(a.operation_contract.default_mode,'BASELINE_ONLY');
+ assert.equal(a.operation_contract.default_mode,'SHADOW_EVALUATE_BASELINE_SELECTED');
+ assert.equal(a.operation_contract.default_decision_effect,'NO_OVERRIDE');
+ assert.equal(a.evidence.default_enabled,true);
+ assert.equal(a.evidence.default_effect_enabled,false);
  assert.equal(a.source_lock.integrated_core_blob.length,40);
  assert.equal(d.workstreams[2].production_state,'NOT_PROPOSED');
  assert.equal(d.evidence.research_pr63_merged,true);
