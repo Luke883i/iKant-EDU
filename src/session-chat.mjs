@@ -201,16 +201,33 @@ export function createSessionChatRuntime({vault=new StateVault(),principal='sess
     permissions:result.result.permissions,oneshell:frame,visual,new_turn:true,
     ...(readerHtml?{reader_html:reader}:{})});
  }
+ // A separate local metadata query, never a cognitive turn or a replay.
+ function reconcile(input){
+  if(!input||typeof input!=='object'||Array.isArray(input)||
+    Object.keys(input).some(k=>!['event','text','requestId','session','persist','ack'].includes(k))||
+    input.event!=='reconcile_turn'||input.ack!=='CALLER_REQUESTED_LOCAL_RECONCILIATION')
+   throw new TypeError('LOCAL_RECONCILIATION_ARGUMENT_INVALID');
+  const {event,ack,...args}=input,a=argumentsFor(args);
+  if(a.persist&&(!allowDurable||!vault.db))throw new TypeError('LOCAL_PERSIST_REQUIRES_OPERATOR_AND_USER');
+  const observation=vault.reconcileTurn(principal,a.session,{requestId:a.requestId,
+    fingerprint:fingerprint(a),persist:a.persist});
+  return Object.freeze({schema:'ikant-edu-turn-reconciliation/1',...observation,
+    origin:'SESSION_CHAT_LOCAL_NODE',request_id:a.requestId,session:a.session,
+    new_turn:false,answer:null,oneshell:null,original_answer:'NOT_REDELIVERED',
+    native_chat_delivery:'NOT_ATTESTED',mcp_invoked:false,
+    source_git_head:observedSource?.expected_head??'NOT_ATTESTED'});
+ }
  function exportSession({session='default',approved=false}={}){
   if(!allowDurable||!vault.db)throw new Error('LOCAL_EXPORT_OPERATOR_DISABLED');
   return vault.exportBacklog(principal,session,{approved});
  }
- return Object.freeze({turn,command,exportSession,vault,close(){vault.close();}});
+ return Object.freeze({turn,command,reconcile,exportSession,vault,close(){vault.close();}});
 }
 export const safeHostErrorCode=err=>{
  const code=String(err?.message??'');
  const allow=new Set(['LOCAL_REQUEST_INVALID','LOCAL_UNDECLARED_ARGUMENT','LOCAL_TEXT_INVALID',
   'LOCAL_REQUEST_ID_REQUIRED','LOCAL_SESSION_INVALID','LOCAL_REQUEST_ID_REUSED_WITH_DIFFERENT_INPUT',
+  'LOCAL_RECONCILIATION_ARGUMENT_INVALID',
   'LOCAL_PERSIST_INVALID','LOCAL_PERSIST_REQUIRES_OPERATOR_AND_USER','LOCAL_DURABLE_SESSION_REQUIRES_EXPLICIT_OPT_IN',
   'SESSION_CHAT_OWNER_RECEIPT_INVALID','SESSION_CHAT_FRAME_READBACK_FAILED','HOST_PORT_OWNER_PROOF_INVALID',
   'K2_COMMAND_INVALID','K2_COMMAND_ACK_REQUIRED','K2_REQUEST_ID_REUSED_WITH_DIFFERENT_INPUT',
@@ -260,7 +277,7 @@ export async function runLocalSessionLines(input=process.stdin,output=process.st
    try{
     if(line.length>16384)throw new TypeError('LOCAL_REQUEST_INVALID');
     const request=JSON.parse(line);
-    output.write(JSON.stringify(await (request?.event==='k2_command'?runner.command(request):runner.turn(request)))+'\n');
+    output.write(JSON.stringify(await (request?.event==='reconcile_turn'?runner.reconcile(request):request?.event==='k2_command'?runner.command(request):runner.turn(request)))+'\n');
    }catch(e){
     output.write(JSON.stringify({schema:'ikant-edu-session-chat-turn/1',
       status:'REFUTED',origin:'SESSION_CHAT_LOCAL_NODE',new_turn:false,
@@ -340,6 +357,7 @@ export async function runHostIngressLines(input=process.stdin,output=process.std
    try{
     if(line.length>16384)throw new TypeError('LOCAL_REQUEST_INVALID');
     const request=JSON.parse(line);
+    if(request?.event==='reconcile_turn'){output.write(JSON.stringify(runtime.reconcile(request))+'\n');continue;}
     attempted=true;
     raw=await (request?.event==='k2_command'?runtime.command(request):runtime.turn(request));
     if(request?.event==='k2_command'){result=raw;output.write(JSON.stringify(result)+'\n');continue;}
@@ -437,6 +455,10 @@ export async function runHostLanguageLines(input=process.stdin,output=process.st
      active.completionObservation=completionObservation(e.answer);
      const slot=pending;pending=null;clearTimeout(slot.timer);slot.resolve(e.answer);
      continue;
+    }
+    if(e.event==='reconcile_turn'){
+     if(active)throw new Error('HOST_BRIDGE_BUSY');
+     emit(runtime.reconcile(e));continue;
     }
     if(e.event==='k2_command'){
      if(active)throw new Error('HOST_BRIDGE_BUSY');

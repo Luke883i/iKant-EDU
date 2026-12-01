@@ -222,6 +222,48 @@ export class StateVault {
       return {...outcome,persistence:persisted};
     }finally{release();if(this.pending.get(key)===tail)this.pending.delete(key);}
   }
+  // Read-only request reconciliation. A missing ledger entry is never proof
+  // of non-application: the process, database, or retained history may be gone.
+  // This is a local state witness, not a delivery receipt or replay permission.
+  reconcileTurn(principal,session,{requestId,fingerprint,persist=false}={}){
+    assertName(principal,'principal');assertName(session,'session');assertName(requestId,'requestId');
+    if(typeof fingerprint!=='string'||! /^[a-f0-9]{64}$/.test(fingerprint)||typeof persist!=='boolean')
+      throw new Error('RECONCILIATION_ARGUMENT_INVALID');
+    const scope=sessionKey(principal,session);
+    const unknown=reason=>Object.freeze({status:'INDETERMINATE',reason,turn:null,state_seq:null,
+      evidence:'NO_COMMIT_WITNESS',delivery:'NOT_ATTESTED',automatic_retry:false});
+    const inspect=(state,evidence)=>{
+      validateState(state,principal,session);
+      const prior=(state.requestKeys??[]).find(row=>row.id===requestId);
+      if(!prior)return unknown('REQUEST_NOT_PROVEN');
+      if(prior.fingerprint!==fingerprint)return unknown('REQUEST_ID_CONFLICT');
+      return Object.freeze({status:'APPLIED',reason:'MATCHED_VALIDATED_REQUEST_LEDGER',
+        turn:prior.turn,state_seq:state.seq,evidence,delivery:'NOT_ATTESTED',automatic_retry:false});
+    };
+    if(this.pending.has(scope))return unknown('REQUEST_SCOPE_BUSY');
+    if(!persist){
+      // A caller who did not opt into persistence must never inspect a durable cache.
+      if(this.db&&!this.ephemeralBranches.has(scope))return unknown('EPHEMERAL_WITNESS_UNAVAILABLE');
+      if(!this.cache.has(scope))return unknown('EPHEMERAL_WITNESS_UNAVAILABLE');
+      try{return inspect(copy(this.cache.get(scope)),'PROCESS_LOCAL_STATE');}
+      catch{return unknown('STATE_READBACK_UNVERIFIED');}
+    }
+    if(!this.db||this.ephemeralBranches.has(scope))return unknown('DURABLE_WITNESS_UNAVAILABLE');
+    // Read a consistent SQLite snapshot, never the potentially stale process cache.
+    // No INSERT/UPDATE, schema migration, provider invocation, or state transition.
+    let reading=false;
+    try{
+      this.db.exec('BEGIN');reading=true;
+      const row=this.db.prepare('SELECT seq,digest,state FROM sessions WHERE scope=?').get(scope);
+      this.audit(principal,session);
+      if(!row)return unknown('DURABLE_WITNESS_UNAVAILABLE');
+      if(hash(row.state)!==row.digest)throw new Error('STATE_INTEGRITY_FAILURE');
+      const state=JSON.parse(row.state);
+      if(state.seq!==row.seq)throw new Error('STATE_SEQ_CONFLICT');
+      return inspect(state,this.dbPath===':memory:'?'SQLITE_PROCESS_LOCAL_READBACK':'SQLITE_VERIFIED_READBACK');
+    }catch{return unknown('STATE_READBACK_UNVERIFIED');}
+    finally{if(reading)this.db.exec('ROLLBACK');}
+  }
   // Read only, explicitly approved by the authenticated transport/operator.
   // Do not invent past messages from a bounded state snapshot.
   exportBacklog(principal,session,{approved=false}={}){
