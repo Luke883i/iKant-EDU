@@ -1,0 +1,38 @@
+{
+  "schema": "ikant-micro-universe-corpus-freeze/1",
+  "contract": "2b646daf4ca32a8f4ed1710c5995b4f4305a10b6",
+  "base": "671c50d1e2923a843f75e9cf8b5b8ccd6eca324c",
+  "parent": "45cea8b2317871ee0065593afb37a3e7f36d2b0c",
+  "scope": "AUTHOR_CONTROLLED_SYNTHETIC_SPLIT_NOT_BLINDED",
+  "seed": 4606,
+  "roots": 480,
+  "development": 240,
+  "confirmation": 240,
+  "domains": [
+    "natural systems and life sciences",
+    "technology and engineering",
+    "economics and resource allocation",
+    "society law and history",
+    "psychology and human relationships",
+    "philosophy and ethics",
+    "arts literature and narrative",
+    "mathematical and scientific reasoning"
+  ],
+  "strata": [
+    "composition",
+    "analogy",
+    "dialectic",
+    "intervention"
+  ],
+  "heldout_domains": [
+    "arts literature and narrative",
+    "mathematical and scientific reasoning"
+  ],
+  "heldout_schema_combinations": [
+    "DEPENDENCE_PART",
+    "DEPENDENCE_CONSTRAINT"
+  ],
+  "structural_dedup": "Exact canonical rooted graph encodings modulo vertex permutation, preserving task roles, relation labels, signed/contextual attributes and intervention/rule bindings. Global uniqueness within stratum (not independent sampling). Earlier 32+12 probes not counted; new corpus uses different structural sizes/obligations, lexical overlap not independently reviewed.",
+  "oracle": "Separate deterministic exhaustive reference, no candidate imports; raw questions rendered from explicit toy models. Expected fields are necessary answer obligations, not a full natural-language final-answer scorer. Confirmation labels are visible in Git; author-controlled, not reviewer sealed. No tuning on confirmation; further changes require new version and clean split.",
+  "remaining": "28,800 independently specified semantic variants and actual final-answer scoring are not yet implemented. No U11/U12/U14 acceptance; no production integration or independent science."
+}
