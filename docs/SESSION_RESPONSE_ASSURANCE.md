@@ -36,3 +36,13 @@ Prepare evidence; integrate the bounded response contract; implement safe Host d
 ### What follows later (not implemented)
 
 **Commit-aware reconciliation:** operator-authorized read-only StateVault ledger, exact principal/session/requestId scope, ephemerality restrictions, no second state writer, crash and replay faults. **Full consumer assurance:** native Host–Node/SQLite/MCP/OneShell/diary/handoff tests and review against actual released SHA, including measured noninferiority. **Structured language:** optional validated multi-paragraph form, Unicode controls and fake OneShell label isolation. These items are future AND leaves, not feature claims for this PR.
+
+## Recuperabilità transazionale — successor candidate
+
+The separate [transaction recovery contract](../contracts/session-transaction-recovery.json) preserves the historical PR66 evidence. A local operator may explicitly submit a JSONL reconciliation event using the same original turn arguments and `ack: CALLER_REQUESTED_LOCAL_RECONCILIATION`:
+
+```json
+{"event":"reconcile_turn","text":"Original question","requestId":"original-id","session":"original-session","persist":false,"ack":"CALLER_REQUESTED_LOCAL_RECONCILIATION"}
+```
+
+This returns metadata only. APPLIED means the exact request fingerprint was observed in a validated, scoped local ledger; delivery and the original answer are not re-attested. INDETERMINATE never permits automatic retry. An absent ledger cannot prove non-application after loss, deletion or a different process. For durable readback, the original persistence choice and operator permission must both be present. The read-only query does not invoke a provider, add a writer, change the storage schema or add an MCP tool. Existing attempt-specific precommit diagnostics remain distinct from global request reconciliation. Actual Host installation and deployment are separate external gates. This does not guarantee global exactly-once behavior across lost ephemeral state or external effects.

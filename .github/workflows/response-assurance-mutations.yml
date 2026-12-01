@@ -3,6 +3,11 @@ on:
   pull_request:
     paths:
       - 'src/core.mjs'
+      - 'src/store.mjs'
+      - 'src/cognitive-backlog.mjs'
+      - 'test/session-transaction-recovery.test.mjs'
+      - 'contracts/session-transaction-recovery.json'
+      - 'scripts/falsify-session-transaction-recovery.mjs'
       - 'src/session-chat.mjs'
       - 'src/openai-responses.mjs'
       - 'test/session-answer-boundary.test.mjs'
@@ -27,6 +32,12 @@ jobs:
         env:
           IKANT_ISOLATED_MUTATION_RUNNER: '1'
         run: node scripts/falsify-session-response-boundaries.mjs
+      - name: Transaction recovery native oracles
+        run: node --test test/session-transaction-recovery.test.mjs
+      - name: Transaction recovery physical source falsification
+        env:
+          IKANT_ISOLATED_MUTATION_RUNNER: '1'
+        run: node scripts/falsify-session-transaction-recovery.mjs
 
   source-census-diagnostic:
     name: Compute exact source census receipt

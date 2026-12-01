@@ -205,7 +205,7 @@ const mutations=[
  // PR3 physical code and prompt mutations; each uses its independently named target oracle.
  ['pr3_local_undeclared','src/session-chat.mjs',"const keys=new Set(['text','requestId','session','persist']);","const keys=new Set(['text','requestId','session','persist','principal']);",'PR3 LOCAL negative: no caller'],
  ['pr3_local_replay','src/session-chat.mjs','if(prior.fingerprint!==fingerprint(a))','if(false)','PR3 LOCAL negative: no caller'],
- ['pr3_local_fake_mcp','src/session-chat.mjs',"native_chat_delivery:'NOT_ATTESTED',mcp_invoked:false,","native_chat_delivery:'NOT_ATTESTED',mcp_invoked:true,",'PR3 LOCAL: two genuine'],
+ ['pr3_local_fake_mcp','src/session-chat.mjs',"native_chat_delivery:'NOT_ATTESTED',mcp_invoked:false,\n    source_git_head:observedSource?.expected_head??'NOT_ATTESTED',\n    source_image_kind:","native_chat_delivery:'NOT_ATTESTED',mcp_invoked:true,\n    source_git_head:observedSource?.expected_head??'NOT_ATTESTED',\n    source_image_kind:",'PR3 LOCAL: two genuine'],
  ['pr3_local_fake_A','src/session-chat.mjs','A:result.answer,',"A:'HOST_PARAPHRASE',",'PR3 LOCAL: two genuine'],
  ['pr3_local_retry_voice','src/session-chat.mjs','oneshell:null,visual:null,answer:null,new_turn:false','oneshell:{},visual:null,answer:null,new_turn:false','PR3 LOCAL: two genuine'],
  ['pr3_visual_brand_hash_bypass','src/oneshell-visual.mjs','sha(bytes)!==ONESHELL_BRAND.logo_sha256','false','BRAND negative: wrong or missing PNG'],
