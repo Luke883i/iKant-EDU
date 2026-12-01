@@ -31,6 +31,8 @@ const ALLOWED_RELATIONS = new Set(['SUPPORT', 'CONTRADICT', 'RETRACT']);
 const ALLOWED_SOURCE_TYPES = new Set(['user', 'document', 'repository', 'live', 'inference', 'memory']);
 const STOP = new Set(['a','di','da','la','il','lo','le','i','e','ed','un','una','per','che','con','come','se','in','non','si','su','the','is','and','a','an','to','of','for','what','can','do','you','me','my','it','this','that','please','about','be','or']);
 const MAX_TEXT = 4096;
+// Core-owned accepted provider reply bound. Questions and JSONL wire have separate limits.
+export const MAX_IKANT_RESPONSE_UTF16=MAX_TEXT;
 const clamp = (x, lo = 0, hi = 1) => Math.max(lo, Math.min(hi, x));
 const sha = (text) => createHash('sha256').update(text).digest('hex');
 export const CONSTITUTION_SHA256 = sha(ontologyBytes);
@@ -1331,6 +1333,8 @@ function resolveTurnResponse({msg,fallback,provider,intent,plan,attention,claims
       const candidate=await provider(prompt);
       // Reject structured candidate *before* ensureText normalizes whitespace.
       // No Host-side rewriting after this check: A and its receipt remain identical.
+      if(typeof candidate==='string'&&candidate.length>MAX_IKANT_RESPONSE_UTF16)
+        throw new Error('IKANT_PROVIDER_OUTPUT_TOO_LONG');
       if(!isContinuousVoice(candidate))throw new Error('IKANT_CONTINUOUS_PROSE_REQUIRED');
       const value=ensureText(candidate,'provider output');
       // This is a bounded identity/action check, NOT a world-truth oracle.

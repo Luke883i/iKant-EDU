@@ -12,7 +12,7 @@ import {fileURLToPath} from 'node:url';
 import {isAbsolute} from 'node:path';
 import {isLocalSourceReceipt} from './session-bootstrap.mjs';
 import {StateVault} from './store.mjs';
-import {cognitiveTurn,verifyLocalTurnReceipt,commonTextFingerprint,addEvidence,retractSourceFamily,sourceFamilySummary,precommitClaimForecast,reconcileClaimOutcome,deriveCognitiveDelta,applyCognitiveDelta,revertCognitiveDelta} from './core.mjs';
+import {cognitiveTurn,MAX_IKANT_RESPONSE_UTF16,verifyLocalTurnReceipt,commonTextFingerprint,addEvidence,retractSourceFamily,sourceFamilySummary,precommitClaimForecast,reconcileClaimOutcome,deriveCognitiveDelta,applyCognitiveDelta,revertCognitiveDelta} from './core.mjs';
 import {openAIProviderFromEnvironment,buildResponseRequest} from './openai-responses.mjs';
 import {renderOneShell} from './oneshell.mjs';
 import {projectOneShellVisual,renderOneShellReaderHtml} from './oneshell-visual.mjs';
@@ -395,8 +395,10 @@ export async function runHostLanguageLines(input=process.stdin,output=process.st
      if(keys.length!==5||keys.some(k=>!['event','requestId','challenge','prompt_sha256','answer'].includes(k))||
        !pending||!active||e.requestId!==pending.requestId||
        e.challenge!==pending.challenge||e.prompt_sha256!==pending.prompt_sha256||
-       typeof e.answer!=='string'||!e.answer.trim()||e.answer.length>20000)
+       typeof e.answer!=='string'||!e.answer.trim())
        throw new Error('HOST_BRIDGE_COMPLETION_MISMATCH');
+     if(e.answer.length>MAX_IKANT_RESPONSE_UTF16)
+       throw new Error('HOST_BRIDGE_ANSWER_TOO_LONG');
      const slot=pending;pending=null;clearTimeout(slot.timer);slot.resolve(e.answer);
      continue;
     }
