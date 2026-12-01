@@ -1,0 +1,90 @@
+{
+  "schema": "ikant-cognitive-coordination/1",
+  "title": "Coordinamento delle responsabilità cognitive",
+  "macro_goal": "Qualificazione cognitiva",
+  "slice": "2.3",
+  "base": "e834584abea68ddf53b53a205f598c04983a6efe",
+  "base_tree": "494c4467d7c5c2eece4786c3eee6e1e58642715f",
+  "logic": "SOURCE AND TARGET_RUNTIME AND EXTERNAL",
+  "abstract_dod": "Demonstrate that existing cognitive responsibilities jointly influence actual, attributable successive local decisions without new authority, state owners, or fictitious scientific benefit.",
+  "new_writers": 0,
+  "scope": "Existing bounded semantic service family; actual local provider mock and deterministic fallback; durable session; no production change.",
+  "factorial": {
+    "axes": [
+      "recall policy (ablateReticulum, not memory erasure)",
+      "CognitiveDelta (ablateCognitiveDelta)",
+      "SelfLens (OFF/SHADOW)"
+    ],
+    "arms": 8,
+    "same_state_time_request": true,
+    "expected": "Delta masks recall policy, SHADOW has no decision effect; no claim of synergy or isolated graph ablation."
+  },
+  "metrics": {
+    "factorial_arms": 8,
+    "durable_turns": 4,
+    "unauthorized_mode_changes": 0,
+    "foreign_memory_transfers": 0,
+    "duplicate_transitions": 0,
+    "new_writers": 0,
+    "selected_mutant_survivors": 0,
+    "native_regressions": 0,
+    "scientific_benefit": "NOT_MEASURED"
+  },
+  "checklist": [
+    {
+      "id": "actual coordination",
+      "oracle": "Coordination factorial:",
+      "falsifier": "remove recall policy",
+      "status": "PENDING_FINAL_SHA"
+    },
+    {
+      "id": "revision effect",
+      "oracle": "Coordination factorial:",
+      "falsifier": "mask delta mode",
+      "status": "PENDING_FINAL_SHA"
+    },
+    {
+      "id": "semantic relevance",
+      "oracle": "Coordination factorial:",
+      "falsifier": "remove paraphrase match",
+      "status": "PENDING_FINAL_SHA"
+    },
+    {
+      "id": "scope",
+      "oracle": "Coordination factorial:",
+      "falsifier": "remove foreign memory filter",
+      "status": "PENDING_FINAL_SHA"
+    },
+    {
+      "id": "provider consumption",
+      "oracle": "Coordination factorial:",
+      "falsifier": "mask provider mode",
+      "status": "PENDING_FINAL_SHA"
+    },
+    {
+      "id": "shadow safety",
+      "oracle": "Coordination factorial:",
+      "falsifier": "skip shadow observation",
+      "status": "PENDING_FINAL_SHA"
+    },
+    {
+      "id": "recurrence",
+      "oracle": "Coordination recurrence:",
+      "falsifier": "remove persistence, revoke or idempotency (inherited PR67 and K24 tests)",
+      "status": "PENDING_FINAL_SHA"
+    },
+    {
+      "id": "authority and lineage",
+      "oracle": "Coordination contract:",
+      "falsifier": "source drift, external false approval or native regression",
+      "status": "PENDING_FINAL_SHA"
+    }
+  ],
+  "external": "BLOCKED_EXTERNAL",
+  "limits": [
+    "No independently verified cognition or natural-task utility, no full 17-owner efficacy claim.",
+    "Existing central-coherence diagnostic does not carry ablateCognitiveDelta into every internal contrast; this protocol uses actual paired cognitiveTurn outputs instead. Separate diagnostic correction needed before claiming faithful global attribution.",
+    "Existing ablateReticulum is not a pure memory lesion; no graph ablation claimed."
+  ],
+  "rollback": "Revert additive assurance files and CI; no production source or storage change."
+}
