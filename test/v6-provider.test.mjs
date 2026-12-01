@@ -72,6 +72,12 @@ test('V6 explicit operator opt-in and fail closed configuration/transport',async
  const noOutput=createOpenAIResponsesProvider({apiKey:'test-secret',model:'gpt-6-test',
   fetchFn:async()=>({ok:true,status:200,json:async()=>({status:'completed',output:[]})})});
  await assert.rejects(()=>noOutput.direct('hello'),/OPENAI_PROVIDER_INVALID_OUTPUT/);
+ let directOutput='a'.repeat(20000);
+ const boundedDirect=createOpenAIResponsesProvider({apiKey:'test-secret',model:'gpt-6-test',
+  fetchFn:async()=>({ok:true,status:200,json:async()=>({status:'completed',output_text:directOutput})})});
+ assert.equal((await boundedDirect.direct('hello')).length,20000);
+ directOutput+='a';
+ await assert.rejects(()=>boundedDirect.direct('hello'),{message:'OPENAI_PROVIDER_INVALID_OUTPUT'});
 });
 test('V6 paired protocol reaches real consumer with 5 same-provider arms and receipts',async()=>{
  const requests=[];
