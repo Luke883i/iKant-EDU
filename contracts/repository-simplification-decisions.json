@@ -2829,5 +2829,34 @@
         "reason": "Repin existing diary consumer without behavioral change."
       }
     ]
+  },
+  "surface_unification_source_transitions": {
+    "schema": "ikant-surface-unification-source-transitions/1",
+    "status": "SOURCE_SCOPED_PENDING_FINAL_SHA_NATIVE",
+    "source_base_sha": "7adc3dc26f9fd9ac5a4df334593e78dbb7f83bea",
+    "external_release": "BLOCKED_EXTERNAL",
+    "files": [
+      {
+        "path": "src/server.mjs",
+        "baseline_blob_sha": "b0e59d906471579330ada79aa0e1d1e4d859d804",
+        "previous_active_blob_sha": "b0e59d906471579330ada79aa0e1d1e4d859d804",
+        "allowed_blob_sha": "6b2d56fa49d1dbc54c1eb51550f01bcc2dd261c9",
+        "reason": "Reuse existing K2 owner through operator-enabled local MCP only."
+      },
+      {
+        "path": "project/PROMPT.md",
+        "baseline_blob_sha": "31707ebf44ea52d27b8f5e1bcc044c7b08ea79bf",
+        "previous_active_blob_sha": "480cc305d1949a15f1ea150f88b5c1eff8c5f1d4",
+        "allowed_blob_sha": "cb8b9a7bbfd0c290cd9aedbc6587e10cd05e334f",
+        "reason": "Prefer verified dialogue relay and explicit capability routing within 8000 bytes."
+      },
+      {
+        "path": "project/INSTALL_SESSION_CHAT.md",
+        "baseline_blob_sha": "f669f490c692591fb4af97da50513a2ba5af8cd3",
+        "previous_active_blob_sha": "a36242af4e57c11c491c7c073c5f9c46f458343d",
+        "allowed_blob_sha": "2505a444786919d69913c77698216a0b046b0e93",
+        "reason": "Describe local-only parity and honest remaining boundaries."
+      }
+    ]
   }
 }
