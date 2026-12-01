@@ -28,7 +28,7 @@ function pemEnv(name){
  if(decoded.toString('base64')!==value||decoded.length>4096)return null;
  try {const key=createPublicKey(decoded.toString('utf8'));return key.asymmetricKeyType==='ed25519'?key:null;}catch{return null;}
 }
-export function deploymentMode(){const m=process.env.IKANT_FOCUS_MODE??'OFF';return MODES.has(m)?m:'OFF';}
+export function deploymentMode(){const m=process.env.IKANT_FOCUS_MODE??'SHADOW';return MODES.has(m)?m:'SHADOW';}
 function signatureOK(wrapper,fields,purpose,key){
  if(!key||!exact(wrapper,['payload','signature'])||!exact(wrapper.payload,fields)||typeof wrapper.signature!=='string'||!/^[a-f0-9]{128}$/.test(wrapper.signature))return false;
  const p=wrapper.payload;

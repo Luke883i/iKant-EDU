@@ -1401,7 +1401,7 @@ export async function cognitiveTurn({text,state=null,principal='local',session='
   const claims={...claimSummary(next,now),stale:assessFreshness(next,now).length};
   const input={state:next,intent,psyche,now,perception};
   const baselineControl=evaluateCausalLesion(input,{ablateReticulum,ablateFaculties,ablateCognitiveDelta});
-  // Central self-projection is observational: a unique EXACT claim mention may
+  // Central self-projection is ON by default. A unique EXACT claim mention may
   // select a read-only shadow hypothesis, but never a permission. Chat/MCP do
   // not accept a client-selected release flag, issuer, or trust root.
   const focusMode=deploymentMode();
@@ -1413,14 +1413,18 @@ export async function cognitiveTurn({text,state=null,principal='local',session='
   const trusted=focusMode==='CANARY'?readOperatorTrustWitnesses():null;
   const authoritativePreTurn=focusMode==='CANARY'&&scopedFocus?
     deriveSelfLens(base,{principal,session,now,focusClaimId:scopedFocus.claimId,query:msg}):null;
-  const control=selectCoreControl({baseline:baselineControl,input,focus:scopedFocus,
+  // Default ON (read-only): evaluate self-state every turn even when no claim is
+  // selected. Explicit OFF is the reversible, baseline-only rollback switch.
+  const centralSelfLens=focusMode==='OFF'?null:deriveSelfLens(next,{principal,session,now,
+    focusClaimId:scopedFocus?.claimId??null,query:msg});
+  const control=selectCoreControl({baseline:baselineControl,input,focus:scopedFocus,selfLens:centralSelfLens,
     sourceHead:process.env.IKANT_RUNNING_SOURCE_HEAD??null,now,
     authorizationStateSha256:authoritativePreTurn?.state_sha256??null,
     authorizationStateSeq:authoritativePreTurn?.seq??null,
     revocations:trusted?.revocations??null,reservation:trusted?.reservation??null,
     measureFocus:()=>{
-      const lens=deriveSelfLens(next,{principal,session,now,focusClaimId:scopedFocus.claimId,query:msg});
-      return evaluateFocusGateHypothesis(input,{focusClaimId:scopedFocus.claimId,localBinding:lens.focus.local_binding});
+      return evaluateFocusGateHypothesis(input,{focusClaimId:scopedFocus.claimId,
+        localBinding:centralSelfLens?.focus?.local_binding??null});
     }});
   const centralCoherence=evaluateCentralCoherence(input,control,{ablateReticulum,ablateFaculties});
   if(!validateCentralCoherence(centralCoherence))throw new Error('CENTRAL_COHERENCE_INVALID');

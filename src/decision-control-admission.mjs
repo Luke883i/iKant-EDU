@@ -5,6 +5,8 @@
 import {deploymentMode,inspectFocusAuthorization,sha256} from './focus-trust-policy.mjs';
 
 let shadowCount=0, shadowDisagreements=0, canarySelections=0;
+let selfLensTurns=0, selfLensExactMatches=0;
+export function readCentralSelfLensActivity(){return Object.freeze({observedTurns:selfLensTurns,exactBoundTurns:selfLensExactMatches,proof:'PROCESS_LOCAL_NO_PERMISSION_NO_STATE_WRITE'});}
 export function readDecisionControlCounters(){return Object.freeze({shadowCount,shadowDisagreements,canarySelections,source:'PROCESS_LOCAL_NO_WORLD_BENEFIT'});}
 const HAZARDS=new Set(['MISSING_MEDIA_INPUT','SENSOR_SEMANTICS_NOT_VERIFIED',
  'FRESH_SOURCE','EXPLICIT_AUTHORIZATION_FOR_MATERIAL_ACTION','INDEPENDENT_ORACLE_MISSING']);
@@ -21,9 +23,18 @@ function isUnsafe(input,baseline){
  * The closure is a function created in core.mjs, never a caller-selected mode.
  */
 export function selectCoreControl({baseline,input,focus=null,measureFocus=null,sourceHead=null,now=null,
- revocations=null,reservation=null,observer=null,authorizationStateSha256=null,authorizationStateSeq=null}={}){
+ revocations=null,reservation=null,observer=null,selfLens=null,authorizationStateSha256=null,authorizationStateSeq=null}={}){
  if(!baseline||typeof baseline.mode!=='string')throw Error('INVALID_EXISTING_CONTROL');
  const mode=deploymentMode();
+ // SelfLens is read-only and observed for every ordinary turn by the central core.
+ // Its local projection never creates issuer, release, consent or material authority.
+ if(mode!=='OFF'&&selfLens!==null){
+   if(selfLens?.schema!=='ikant-edu-self-lens/1'||selfLens.scope!==input?.state?.scope||
+      selfLens.seq!==input.state.seq||selfLens.authority!==0||selfLens.focus?.authorized!==false)
+      return baseline;
+   selfLensTurns++;
+   if(selfLens.focus.status==='LOCAL_EXACT_MATCH_NOT_AUTHORIZED')selfLensExactMatches++;
+ }
  // A newly introduced or legacy core mode can NEVER break the default path.
  if(mode==='OFF'||!MODES.has(baseline.mode)||!focus||typeof focus!=='object'||Array.isArray(focus)||typeof measureFocus!=='function')return baseline;
  let study=null;
