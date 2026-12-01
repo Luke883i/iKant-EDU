@@ -2555,6 +2555,13 @@
         "previous_active_blob_sha": "dd36841c9e19474c1a9f478f8542598365de1732",
         "allowed_blob_sha": "c67a0e91686c79aac69387ea05276702fa0b4767",
         "reason": "Pin exact updated StateVault source for existing read-only cognitive diary consumer."
+      },
+      {
+        "path": "test/falsify.mjs",
+        "baseline_blob_sha": "d0e18097f44044bfe6bc89b20b75548eab8965d0",
+        "previous_active_blob_sha": "ba152cfb47afd191791b8c441aacb821b6f38892",
+        "allowed_blob_sha": "6f8c045a419e2e08626cb6eb0b1a26236b88d143",
+        "reason": "Retarget historical PR3 fake-MCP mutant to the unique original cognitive-turn output, not the new read-only reconciliation projection; preserve original negative oracle."
       }
     ]
   }

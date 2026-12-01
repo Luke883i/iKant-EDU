@@ -129,7 +129,8 @@ function validate(c){
  const expectedRecovery=new Map([
   ['src/store.mjs',['ca9e82ce85bfe7f451c803bc6a63620d09c2b524','8f9a2c573f83de1a21935a9b54ac57626e2dcadd']],
   ['src/session-chat.mjs',['8ba4afa47d23ed44810ddb5ed16c3f4206b2485f','13db8265786d4bb2bf5c3f7df2f2c1fd799e2815']],
-  ['src/cognitive-backlog.mjs',['dd36841c9e19474c1a9f478f8542598365de1732','c67a0e91686c79aac69387ea05276702fa0b4767']]
+  ['src/cognitive-backlog.mjs',['dd36841c9e19474c1a9f478f8542598365de1732','c67a0e91686c79aac69387ea05276702fa0b4767']],
+  ['test/falsify.mjs',['ba152cfb47afd191791b8c441aacb821b6f38892','6f8c045a419e2e08626cb6eb0b1a26236b88d143']]
  ]);
  if(recovery?.schema!=='ikant-transaction-recovery-source-transitions/1'||
     recovery?.status!=='SOURCE_SCOPED_PENDING_FINAL_SHA_NATIVE'||

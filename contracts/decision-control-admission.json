@@ -8,6 +8,8 @@
     "verified_main_after_research_merges": "fb6a9b6b5d813976199f5d47d0cb8464fa337ccc",
     "existing_core_blob": "8cb21c176d4e8d2c349b0b9b5ccf5a9196167faa",
     "existing_state_vault_blob": "ca9e82ce85bfe7f451c803bc6a63620d09c2b524",
+    "active_state_vault_blob": "8f9a2c573f83de1a21935a9b54ac57626e2dcadd",
+    "state_vault_successor_base": "2e2073e423cbb4db4fa0ea49eca68c7bf8c3ebb6",
     "research_history": [
       {
         "pull_request": 60,
