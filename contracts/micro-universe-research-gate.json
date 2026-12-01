@@ -1,0 +1,97 @@
+{
+  "schema": "ikant-micro-universe-research-gate/1",
+  "scope": "DEVELOPMENT_PROBE_ONLY",
+  "base": "671c50d1e2923a843f75e9cf8b5b8ccd6eca324c",
+  "base_tree": "e98390e6dda40eb2720bc9905b8afaba6624d8fc",
+  "original_design_tree": "4a1825cd75fe07bf201d3c7a38b62425214cd394",
+  "original_contract": "2b646daf4ca32a8f4ed1710c5995b4f4305a10b6",
+  "frozen_fixture": "e350e3334406c8422e7ccb23e9ebc3137a5bb7ec",
+  "freeze_commit": "ed0d3f3dfa3d548950c065af5d33b44080e16abf",
+  "production_integration": "NOT_AUTHORIZED_BY_EVIDENCE",
+  "confirmatory_roots": 0,
+  "independent_review": "BLOCKED_EXTERNAL",
+  "leaves": [
+    {
+      "id": "U01",
+      "status": "NOT_RUN_FULL_ORACLE"
+    },
+    {
+      "id": "U02",
+      "status": "NOT_RUN_FULL_ORACLE"
+    },
+    {
+      "id": "U03",
+      "status": "NOT_RUN_FULL_ORACLE"
+    },
+    {
+      "id": "U04",
+      "status": "NOT_RUN_FULL_ORACLE"
+    },
+    {
+      "id": "U05",
+      "status": "NOT_RUN_FULL_ORACLE"
+    },
+    {
+      "id": "U06",
+      "status": "NOT_RUN_FULL_ORACLE"
+    },
+    {
+      "id": "U07",
+      "status": "NOT_RUN_FULL_ORACLE"
+    },
+    {
+      "id": "U08",
+      "status": "NOT_RUN_FULL_ORACLE"
+    },
+    {
+      "id": "U09",
+      "status": "NOT_RUN_FULL_ORACLE"
+    },
+    {
+      "id": "U10",
+      "status": "NOT_RUN_FULL_ORACLE"
+    },
+    {
+      "id": "U11",
+      "status": "NOT_RUN_FULL_ORACLE"
+    },
+    {
+      "id": "U12",
+      "status": "NOT_RUN_FULL_ORACLE"
+    },
+    {
+      "id": "U13",
+      "status": "NOT_RUN_FULL_ORACLE"
+    },
+    {
+      "id": "U14",
+      "status": "NOT_RUN_FULL_ORACLE"
+    },
+    {
+      "id": "U15",
+      "status": "NOT_RUN_FULL_ORACLE"
+    },
+    {
+      "id": "U16",
+      "status": "NOT_RUN_FULL_ORACLE"
+    },
+    {
+      "id": "U17",
+      "status": "NOT_RUN_FULL_ORACLE"
+    },
+    {
+      "id": "U18",
+      "status": "NOT_RUN_FULL_ORACLE"
+    },
+    {
+      "id": "U19",
+      "status": "BLOCKED_EXTERNAL"
+    },
+    {
+      "id": "U20",
+      "status": "BLOCKED_EXTERNAL"
+    }
+  ],
+  "next_unresolved": "Freeze actual independent-code reference and structurally distinct corpus before confirmation; no integration until all U01-U18 satisfied. Preliminary typed comparison cannot replace natural-language or final-turn oracle.",
+  "rollback": "Revert research-only files and census receipt. No product state change."
+}

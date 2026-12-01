@@ -1,0 +1,105 @@
+name: Micro-universe Research Assurance
+on:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    outputs:
+      issue: ${{ steps.oracles.outputs.issue }}
+      result: ${{ steps.oracles.outputs.result }}
+      mutants: ${{ steps.mutants.outputs.summary }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci --ignore-scripts
+      - name: Frozen development probes and actual baseline
+        id: oracles
+        shell: bash
+        run: |
+          set +e
+          node --test test/micro-universe-research.test.mjs > "$RUNNER_TEMP/probes.log" 2>&1
+          rc=$?
+          cat "$RUNNER_TEMP/probes.log"
+          issue="$(grep -m1 '^not ok ' "$RUNNER_TEMP/probes.log" | cut -c 1-140)"
+          detail="$(grep -m1 'error:' "$RUNNER_TEMP/probes.log" | tr -cd '[:print:]' | cut -c 1-100)"
+          printf 'issue=%s\n' "${issue:-NONE} $detail" >> "$GITHUB_OUTPUT"
+          node --input-type=commonjs -e 'const s=require("fs").readFileSync(process.argv[1],"utf8").match(/MICRO_WITNESS (\{[^\n]+\})/);if(s){const j=JSON.parse(s[1]);console.log("result="+[j.roots,j.B,j.C,j.wins,j.losses,j.native_receipts,j.confirmatory].join("/"))}' "$RUNNER_TEMP/probes.log" >> "$GITHUB_OUTPUT"
+          exit "$rc"
+      - name: Physically falsify isolated prototype
+        id: mutants
+        shell: bash
+        run: |
+          node --input-type=module <<'NODE'
+          import assert from 'node:assert/strict';
+          import {readFileSync,writeFileSync,appendFileSync} from 'node:fs';
+          import {spawnSync} from 'node:child_process';
+          const path='research/micro-universe/typed-probe.mjs',original=readFileSync(path,'utf8');
+          const attacks=[
+            ['world','e.world===world&&e.polarity===true','e.polarity===true','Probe fixture jurisdiction'],
+            ['polarity','e.polarity===true&&!revoked.includes(e.source)','!revoked.includes(e.source)','Probe fixture trust'],
+            ['revocation','!revoked.includes(e.source)','true','Probe fixture argument'],
+            ['composition','cur.chain.length>=4','cur.chain.length>=1','Probe fixture service'],
+            ['injectivity','if(new Set(values).size!==values.length)','if(false)','Probe fixture resource'],
+            ['direction','x.a===t.mapping[e.a]&&x.b===t.mapping[e.b]','(x.a===t.mapping[e.a]&&x.b===t.mapping[e.b]||x.b===t.mapping[e.a]&&x.a===t.mapping[e.b])','Probe fixture pipeline'],
+            ['relation','x.relation===e.relation&&x.polarity===e.polarity','x.polarity===e.polarity','Probe fixture roles'],
+            ['dialectic',"support.length&&oppose.length?'CONTESTED'","support.length&&oppose.length?'ATTRIBUTED'",'Probe fixture habitat'],
+            ['intervention','if(Object.hasOwn(action,k))return action[k];','if(false)return action[k];','Probe fixture irrigation'],
+            ['unknown','vs.includes(null)?null:true','vs.includes(null)?true:true','Probe fixture eligibility'],
+            ['budget',"if(++steps>256)return result('BUDGET_EXCEEDED',null);","if(++steps>100000)return result('BUDGET_EXCEEDED',null);",'Probe invalid type and bounds']
+          ];
+          const run=pattern=>spawnSync(process.execPath,['--test','--test-name-pattern=^'+pattern+'$','test/micro-universe-research.test.mjs'],{encoding:'utf8',timeout:120000,maxBuffer:2**20});
+          const outcomes=[];
+          try{
+            for(const [id,old,next,pattern] of attacks){
+              const good=run(pattern);assert.equal(good.status,0,good.stdout+good.stderr);assert.match(good.stdout,/# pass [1-9]/);
+              const count=original.split(old).length-1;
+              assert.equal(count,id==='budget'?2:1,'MUTANT_ANCHOR:'+id);
+              writeFileSync(path,original.replace(old,next));assert.equal(spawnSync(process.execPath,['--check',path]).status,0,'INVALID_SYNTAX');
+              const bad=run(pattern);const killed=!bad.error&&bad.status!==0&&bad.stdout.includes('not ok')&&bad.stdout.includes(pattern)&&/# fail [1-9]/.test(bad.stdout);
+              outcomes.push(id+':'+(killed?'KILLED':'SURVIVED'));writeFileSync(path,original);
+            }
+          }finally{writeFileSync(path,original);}
+          appendFileSync(process.env.GITHUB_OUTPUT,'summary='+outcomes.join(' ')+'\n');
+          console.log(outcomes.join(' '));assert.ok(outcomes.every(x=>x.endsWith(':KILLED')));
+          NODE
+  witness:
+    needs: native
+    if: always()
+    name: "Probe ${{ needs.native.outputs.result }} / ${{ needs.native.outputs.issue }} / ${{ needs.native.outputs.mutants }}"
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo 'Development typed projection only; not confirmatory or production promotion.'
+  census:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    outputs:
+      digest: ${{ steps.receipt.outputs.digest }}
+      strategy: ${{ steps.receipt.outputs.strategy }}
+      counts: ${{ steps.receipt.outputs.counts }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Generate actual checkout census
+        id: receipt
+        run: |
+          node scripts/architecture-census.mjs --write
+          node --input-type=commonjs -e 'const r=require("./contracts/architecture-census-receipt.json");console.log("digest="+r.census_sha256+"\nstrategy="+r.strategy_sha256+"\ncounts="+[r.files,r.phase_names,r.edges,r.named_symbols,r.dynamic_unknowns].join("/"))' >> "$GITHUB_OUTPUT"
+  census-witness:
+    needs: census
+    name: "Census ${{ needs.census.outputs.counts }} ${{ needs.census.outputs.digest }} ${{ needs.census.outputs.strategy }}"
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo 'Source receipt, not external approval.'
