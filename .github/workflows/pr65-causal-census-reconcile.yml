@@ -1,0 +1,44 @@
+name: Reconcile causal mutation and source census
+on:
+  push:
+    branches:
+      - feat/central-self-decision-admission
+permissions:
+  contents: write
+jobs:
+  reconcile:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci --ignore-scripts
+      - name: Validate exact bugfix and remove transient workflow before census
+        shell: bash
+        run: |
+          set -euo pipefail
+          grep -F 'const baselineControl=evaluateCausalLesion(input,{ablateReticulum,ablateFaculties,ablateCognitiveDelta});' scripts/k2-cognitive-consumer-mutants.mjs
+          git rm .github/workflows/pr65-causal-census-reconcile.yml
+          node scripts/architecture-census.mjs --write
+          node scripts/architecture-census.mjs --check
+      - name: Verify native owner and physical source mutants
+        shell: bash
+        run: |
+          set -euo pipefail
+          node --test test/architecture-census.test.mjs test/k2-cognitive-consumer.test.mjs
+          node scripts/k2-cognitive-consumer-mutants.mjs
+      - name: Materialize exact final source receipt
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add contracts/architecture-census-receipt.json
+          git commit -m "chore: bind causal falsifier repair to exact source census"
+          test -z "$(git status --porcelain)"
+          git push origin HEAD:refs/heads/feat/central-self-decision-admission
+          git log -2 --format='%H %s'
