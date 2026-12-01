@@ -1,0 +1,136 @@
+{
+  "schema": "ikant-structured-cognitive-voice/1",
+  "title": "Voce cognitiva strutturata",
+  "macro_goal": "Qualificazione cognitiva",
+  "slice": "2.1",
+  "authority": "SUBORDINATE_TO_CANONICAL_ROADMAP",
+  "base": "2010805720f9b9432b2ad46f9e3e7944e1f0a078",
+  "base_tree": "16d84a742b31ec9dc0d9700abb75f3a535fbecee",
+  "logic": "SOURCE AND TARGET_RUNTIME AND EXTERNAL",
+  "abstract_dod": "iKant adapts the form of its owner-validated response to the request while preserving exact admitted text, receipt identity, cognitive authority, privacy, and transaction recovery.",
+  "default_policy": "BOUNDED_TEXT_V1",
+  "grammar": {
+    "forms": [
+      "SINGLE_PROSE",
+      "BLANK_LINE_PARAGRAPHS",
+      "FLAT_DASH_LIST",
+      "FLAT_CONSECUTIVE_NUMBERED_LIST"
+    ],
+    "max_utf16": 4096,
+    "max_lines": 64,
+    "lists_min_items": 2,
+    "block_separator": "LF_LF",
+    "reject": [
+      "unsupported headings/markup/links",
+      "nested or singleton lists",
+      "fake OneShell labels",
+      "control, format, isolated surrogate and Unicode separator characters",
+      "noncanonical block edges"
+    ],
+    "normalization": "NFKC security shadow only; accepted original bytes are preserved",
+    "fallback": "Existing deterministic plain-prose fallback unchanged",
+    "historical_guard": "isContinuousVoice remains PR15 historical oracle; legacy error code retained for safe transport consumers."
+  },
+  "scope": {
+    "new_state_writers": 0,
+    "storage_schema_changes": 0,
+    "new_mcp_tools": 0,
+    "decision_policy": "UNCHANGED_SHADOW",
+    "host_install": "NOT_ATTESTED",
+    "historical_PR15_benchmark": "RETAINED_NOT_CURRENT_POLICY",
+    "scientific_benefit": "NOT_ATTESTED"
+  },
+  "metrics": [
+    {
+      "id": "host_answer_changes",
+      "target": 0
+    },
+    {
+      "id": "receipt_digest_mismatches",
+      "target": 0
+    },
+    {
+      "id": "successful_fake_slots",
+      "target": 0
+    },
+    {
+      "id": "accepted_oversize",
+      "target": 0
+    },
+    {
+      "id": "silent_truncations",
+      "target": 0
+    },
+    {
+      "id": "invalid_response_state_writes",
+      "target": 0
+    },
+    {
+      "id": "transaction_regressions",
+      "target": 0
+    },
+    {
+      "id": "new_writers",
+      "target": 0
+    },
+    {
+      "id": "selected_format_coverage",
+      "target": 1
+    },
+    {
+      "id": "selected_physical_survivors",
+      "target": 0
+    }
+  ],
+  "checklist": [
+    {
+      "id": "adequacy",
+      "oracle": "grammar and provider policy",
+      "falsifier": "remove paragraph or list acceptance",
+      "status": "PENDING_FINAL_SHA"
+    },
+    {
+      "id": "integrity",
+      "oracle": "exact core, OneShell, visual, reader and durable archive",
+      "falsifier": "normalize admitted bytes",
+      "status": "PENDING_FINAL_SHA"
+    },
+    {
+      "id": "security",
+      "oracle": "invalid and Unicode matrix",
+      "falsifier": "remove control or slot guard",
+      "status": "PENDING_FINAL_SHA"
+    },
+    {
+      "id": "cognitive invariants",
+      "oracle": "unchanged fallback goldens, no material authority, normalized identity guard",
+      "falsifier": "bypass active grammar or identity",
+      "status": "PENDING_FINAL_SHA"
+    },
+    {
+      "id": "continuity",
+      "oracle": "PR67 regression and actual reconciliation",
+      "falsifier": "rewrite response or repeat transition",
+      "status": "PENDING_FINAL_SHA"
+    },
+    {
+      "id": "consumer closure",
+      "oracle": "local runtime, MCP, Host relay, provider, prompt and handoff",
+      "falsifier": "ignore voice policy",
+      "status": "PENDING_FINAL_SHA"
+    },
+    {
+      "id": "reversibility",
+      "oracle": "exact successor pins and census; no migration",
+      "falsifier": "missing provenance or final native CI",
+      "status": "PENDING_FINAL_SHA"
+    }
+  ],
+  "external": "BLOCKED_EXTERNAL",
+  "external_oracles": [
+    "Independent reader study on exact source and actual desktop/mobile ChatGPT surfaces",
+    "Semantic usefulness and appropriateness versus previous policy; no claims from synthetics alone",
+    "Independent authorization and acceptance; no deployment or native install by this PR"
+  ],
+  "rollback": "Revert semantic commits in reverse order. No migration, no reissue of request IDs, no new authority."
+}
