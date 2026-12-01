@@ -16,7 +16,7 @@ const TRACE=['integration_sha256','reflection_sha256','central_coherence_sha256'
 const CODE_PINS=Object.freeze({
  'src/core.mjs':'4e48c9fb38dd1abd97d7b732629ef5d7416fa989',
  'src/faculties.mjs':'053ae91ff40a344292fa84f72ff174b7ccf40da6',
- 'src/openai-responses.mjs':'8b6b580f760c5fbb39cb13cb71802a6b48416c12',
+ 'src/openai-responses.mjs':'7124600263271197d625427a563a492ffde41ec8',
  'src/store.mjs':'ca9e82ce85bfe7f451c803bc6a63620d09c2b524',
  'src/oneshell.mjs':'77fd1d1c629cd8cd6a750603b594d0349f5bff8c'
 });

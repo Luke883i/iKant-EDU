@@ -128,7 +128,7 @@ function validate(c){
  const latest=c?.language_session_source_transitions;
  const expectedNext=new Map([
   ['src/core.mjs',['199a30f5ee54368c49d9fefba3be9181f6458124','4e48c9fb38dd1abd97d7b732629ef5d7416fa989']],
-  ['src/cognitive-backlog.mjs',['70bcd92a0114ddf8ab2f8b3ded8714fa442f8d3b','6c114ac7972382a9e964854071ee48d32074ce37']],
+  ['src/cognitive-backlog.mjs',['70bcd92a0114ddf8ab2f8b3ded8714fa442f8d3b','011cd838e41899bc8a241badf5b237214edd8d63']],
   ['src/session-chat.mjs',['12f239be120081d45cd9b2a20b583538c1473b88','8ba4afa47d23ed44810ddb5ed16c3f4206b2485f']],
   ['src/openai-responses.mjs',['8b6b580f760c5fbb39cb13cb71802a6b48416c12','7124600263271197d625427a563a492ffde41ec8']]
  ]);

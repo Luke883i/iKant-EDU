@@ -2489,7 +2489,7 @@
         "path": "src/cognitive-backlog.mjs",
         "baseline_blob_sha": "59f28900a594336979bb104b1faad8d34230c9da",
         "previous_active_blob_sha": "70bcd92a0114ddf8ab2f8b3ded8714fa442f8d3b",
-        "allowed_blob_sha": "6c114ac7972382a9e964854071ee48d32074ce37",
+        "allowed_blob_sha": "011cd838e41899bc8a241badf5b237214edd8d63",
         "reason": "Bounded core-owned language response admission and fixed safe Host diagnostics. Previous merged-source Git object retained for precise rollback. No new writer, canary, UI release or broad historical exception."
       },
       {
