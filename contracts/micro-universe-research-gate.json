@@ -1,6 +1,6 @@
 {
   "schema": "ikant-micro-universe-research-gate/1",
-  "scope": "DEVELOPMENT_PROBE_ONLY",
+  "scope": "RESEARCH_ONLY_NO_PRODUCTION_PROMOTION",
   "base": "671c50d1e2923a843f75e9cf8b5b8ccd6eca324c",
   "base_tree": "e98390e6dda40eb2720bc9905b8afaba6624d8fc",
   "original_design_tree": "4a1825cd75fe07bf201d3c7a38b62425214cd394",
@@ -8,91 +8,111 @@
   "frozen_fixture": "e350e3334406c8422e7ccb23e9ebc3137a5bb7ec",
   "freeze_commit": "ed0d3f3dfa3d548950c065af5d33b44080e16abf",
   "production_integration": "NOT_AUTHORIZED_BY_EVIDENCE",
-  "confirmatory_roots": 0,
+  "confirmatory_roots": 240,
   "independent_review": "BLOCKED_EXTERNAL",
   "leaves": [
     {
       "id": "U01",
-      "status": "NOT_RUN"
+      "status": "NOT_RUN",
+      "scope_evidence": "No runtime owner added; future ontology consumer inventory still open."
     },
     {
       "id": "U02",
-      "status": "NOT_RUN"
+      "status": "NOT_RUN",
+      "scope_evidence": "Typed finite validation and abstraction roundtrip observed; full representation oracle open."
     },
     {
       "id": "U03",
-      "status": "NOT_RUN"
+      "status": "NOT_RUN",
+      "scope_evidence": "Exact finite canonical abstraction and instantiation passed 12 development probes; full multilevel abstraction not run."
     },
     {
       "id": "U04",
-      "status": "NOT_RUN"
+      "status": "NOT_RUN",
+      "scope_evidence": "Finite dependency composition passed 16384 evaluations; mixed schema and full end-turn oracle open."
     },
     {
       "id": "U05",
-      "status": "NOT_RUN"
+      "status": "NOT_RUN",
+      "scope_evidence": "Exact finite typed mapping passed; general transfer and full heldout domains not attested."
     },
     {
       "id": "U06",
-      "status": "NOT_RUN"
+      "status": "NOT_RUN",
+      "scope_evidence": "Historic contested dependency refuted; governed finite correction passed; broader dialectic still open."
     },
     {
       "id": "U07",
-      "status": "NOT_RUN"
+      "status": "NOT_RUN",
+      "scope_evidence": "Earlier boolean toy probes passed; full intervention and recurrence oracle open."
     },
     {
       "id": "U08",
-      "status": "NOT_RUN"
+      "status": "NOT_RUN",
+      "scope_evidence": "Revocation and contrary premise rederivation passed finite cases; real later-turn use and rollback not run."
     },
     {
       "id": "U09",
-      "status": "NOT_RUN"
+      "status": "NOT_RUN",
+      "scope_evidence": "Finite proof witnesses checked; full provenance and anti-amplification not attested."
     },
     {
       "id": "U10",
-      "status": "NOT_RUN"
+      "status": "NOT_RUN",
+      "scope_evidence": "Finite unknown/contested distinctions observed; full known/unknown coverage not run."
     },
     {
       "id": "U11",
-      "status": "NOT_RUN"
+      "status": "NOT_RUN",
+      "scope_evidence": "No candidate production integration; actual final-turn effect not run."
     },
     {
       "id": "U12",
-      "status": "NOT_RUN"
+      "status": "NOT_RUN",
+      "scope_evidence": "No incremental benefit over corrected simple comparators in observed probes; full final-turn oracle not run."
     },
     {
       "id": "U13",
-      "status": "NOT_RUN"
+      "status": "NOT_RUN",
+      "scope_evidence": "26 selected research mutants killed; causal benefit by retained mechanism not demonstrated."
     },
     {
       "id": "U14",
-      "status": "NOT_RUN"
+      "status": "NOT_RUN",
+      "scope_evidence": "480 authored structurally deduplicated roots and generator materialized; full native replay, exact contract lesions and holdout qualification not attested."
     },
     {
       "id": "U15",
-      "status": "NOT_RUN"
+      "status": "NOT_RUN",
+      "scope_evidence": "No production effects; full adversarial safety oracle not run."
     },
     {
       "id": "U16",
-      "status": "NOT_RUN"
+      "status": "NOT_RUN",
+      "scope_evidence": "No runtime files/dependencies added; performance budget unmeasured."
     },
     {
       "id": "U17",
-      "status": "NOT_RUN"
+      "status": "NOT_RUN",
+      "scope_evidence": "Runtime and prompt unchanged; no new cognitive capability exposed."
     },
     {
       "id": "U18",
-      "status": "NOT_RUN"
+      "status": "NOT_RUN",
+      "scope_evidence": "Current final CI/census not attested."
     },
     {
       "id": "U19",
-      "status": "BLOCKED_EXTERNAL"
+      "status": "BLOCKED_EXTERNAL",
+      "scope_evidence": "Independent natural corpus and same-LLM evaluation external."
     },
     {
       "id": "U20",
-      "status": "BLOCKED_EXTERNAL"
+      "status": "BLOCKED_EXTERNAL",
+      "scope_evidence": "Actual host/MCP and independent release owner external."
     }
   ],
-  "next_unresolved": "Construct distinct canonical roots and separately specified typed and natural-language final-answer reference obligations; solve contradiction preservation and independent mapping/abstraction, then lock confirmation. No production integration based on equal development projection scores.",
+  "next_unresolved": "Complete native corpus and locked typed comparison replay; on actual final-answer benefit remain blocked without a common final-answer scoring oracle and real candidate consumer. No promotion on finite or typed comparison. Preserve U01-U18 full conditions and independent U19/U20 external.",
   "rollback": "Revert research-only files and census receipt. No product state change.",
   "observed_development": {
     "head": "f1efcef55c1fe39fd3b4e0c46995ef38d0c535a5",
@@ -112,8 +132,84 @@
   },
   "post_probe_falsifier": {
     "id": "contested_dependency",
-    "status": "NOT_RUN",
+    "status": "REFUTED",
     "scope": "post-prototype diagnostic, not locked confirmation; no change to prototype",
-    "expected": "UNKNOWN or CONTESTED; do not silently accept contradictory premise"
-  }
+    "expected": "UNKNOWN or CONTESTED; do not silently accept contradictory premise",
+    "head": "8eeabf58970f8fd077a203d093897314ae704490",
+    "run": 46751915173,
+    "observed": "B and C DERIVED despite contested premise"
+  },
+  "confirmatory_root_scope": "AUTHOR_CONTROLLED_SYNTHETIC_SPLIT_NOT_BLINDED",
+  "confirmatory_final_answer_scored": 0,
+  "epistemic_correction": {
+    "head": "ccedaf94281ce988092bc54b15b780418421e117",
+    "run": 46752899978,
+    "scope": "FINITE_TYPED_DEVELOPMENT_NOT_U12",
+    "worlds": 4096,
+    "evaluations": 16384,
+    "oldB": 8980,
+    "oldC": 8980,
+    "newB": 16384,
+    "newC": 16384,
+    "wins": 0,
+    "losses": 0,
+    "unknown": 4352,
+    "contested": 7404,
+    "derived": 4628,
+    "physical_killed": 8,
+    "physical_selected": 8,
+    "decision": "NO_INCREMENTAL_BENEFIT_OVER_CORRECTED_SIMPLE_COMPARATOR"
+  },
+  "abstraction": {
+    "head": "45cea8b2317871ee0065593afb37a3e7f36d2b0c",
+    "run": 46753252705,
+    "scope": "AUTHOR_TYPED_DEVELOPMENT_NOT_U12",
+    "cases": 12,
+    "B": 12,
+    "C": 12,
+    "wins": 0,
+    "losses": 0,
+    "physical_killed": 6,
+    "physical_selected": 6,
+    "decision": "NO_INCREMENTAL_BENEFIT_OVER_FLAT_EXACT_ISOMORPHISM"
+  },
+  "corpus": {
+    "freeze_commit": "8cc6eca52d311729d5e74fac463bd4325ed0aa41",
+    "freeze_blob": "7e05bcccbacf76b16ae5cd093707877d65dd1e7f",
+    "reference_blob": "7be819c7cd7f4ca85d779da5560469498fd87196",
+    "variant_reference_blob": "7f3681d49123754776cf3139c24ef445a9a32112",
+    "variant_generator_blob": "5484a3b912005a5950d705e9bcef838baf36c567",
+    "root_files": [
+      "36ee94b466f4868d8965b75a6a13c63d948dd918",
+      "8c0c7f67a688421e8ed5cbc65cbdc39159ba7802",
+      "14d3207e2445215757a37fabb28deacaf3cbc2fb",
+      "38b60d263528c0494d8d5549daef1c806409340a"
+    ],
+    "roots": 480,
+    "development": 240,
+    "confirmation": 240,
+    "heldout_split_roots": 120,
+    "heldout_caveat": "Excluded from development partition of this corpus only. Earlier illustrative probes covered all eight domain labels, so global domain novelty is not attested.",
+    "variants_expected": 28800,
+    "native_replay": "NOT_RUN",
+    "correlated_variants": true,
+    "independent_review": "BLOCKED_EXTERNAL",
+    "confirmation_labels_visible": true
+  },
+  "locked_projection": {
+    "freeze_commit": "c0b9183758daff1a65a72220d207ebf8a39f6ad5",
+    "comparator_blob": "504aa6898f72dd6ec888ad79b3c6e5aada5a387b",
+    "runner_head": "6361a41d5be4812363b5877f7df5569143b7f865",
+    "run": 46754251275,
+    "scope": "TYPED_PROJECTION_ONLY_NOT_U12",
+    "result": "NOT_RUN",
+    "baseline_receipts": "NOT_RUN",
+    "final_answer_comparison": "NOT_RUN"
+  },
+  "physical_scope": {
+    "observed_selected_killed": 26,
+    "observed_selected_total": 26,
+    "warning": "Three selected research campaigns 12+8+6; overlapping mechanisms, not the exact 24 named contract lesions, do not claim U14 closure."
+  },
+  "local_acceptance": "BLOCKED"
 }
