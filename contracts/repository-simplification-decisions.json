@@ -2528,5 +2528,34 @@
         "reason": "Assert independent direct provider 20000/20001 boundary and preserve empty response oracle."
       }
     ]
+  },
+  "transaction_recovery_source_transitions": {
+    "schema": "ikant-transaction-recovery-source-transitions/1",
+    "status": "SOURCE_SCOPED_PENDING_FINAL_SHA_NATIVE",
+    "source_base_sha": "2e2073e423cbb4db4fa0ea49eca68c7bf8c3ebb6",
+    "external_release": "BLOCKED_EXTERNAL",
+    "files": [
+      {
+        "path": "src/store.mjs",
+        "baseline_blob_sha": "ca9e82ce85bfe7f451c803bc6a63620d09c2b524",
+        "previous_active_blob_sha": "ca9e82ce85bfe7f451c803bc6a63620d09c2b524",
+        "allowed_blob_sha": "8f9a2c573f83de1a21935a9b54ac57626e2dcadd",
+        "reason": "StateVault owns a read-only consistent scope-bound request ledger inspection; no writer or schema added."
+      },
+      {
+        "path": "src/session-chat.mjs",
+        "baseline_blob_sha": "12f239be120081d45cd9b2a20b583538c1473b88",
+        "previous_active_blob_sha": "8ba4afa47d23ed44810ddb5ed16c3f4206b2485f",
+        "allowed_blob_sha": "13db8265786d4bb2bf5c3f7df2f2c1fd799e2815",
+        "reason": "Expose a separate explicit local reconciliation event without turn replay or OneShell A attribution."
+      },
+      {
+        "path": "src/cognitive-backlog.mjs",
+        "baseline_blob_sha": "59f28900a594336979bb104b1faad8d34230c9da",
+        "previous_active_blob_sha": "dd36841c9e19474c1a9f478f8542598365de1732",
+        "allowed_blob_sha": "c67a0e91686c79aac69387ea05276702fa0b4767",
+        "reason": "Pin exact updated StateVault source for existing read-only cognitive diary consumer."
+      }
+    ]
   }
 }
