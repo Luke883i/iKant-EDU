@@ -24,6 +24,28 @@ test('V5H prompt: identity and negative controls survive meaningful compression'
  assert.match(prompt,/six regions/i);
 });
 
+// Scope Git-history checks to the owning job, not to an unrelated checkout.
+function jobBody(workflow,id){
+ const lines=workflow.split('\n'),anchor='  '+id+':';
+ const starts=lines.flatMap((line,i)=>line===anchor?[i]:[]);
+ assert.equal(starts.length,1,'Expected one CI job: '+id);
+ const start=starts[0]+1;
+ let end=start;
+ while(end<lines.length&&!/^  [A-Za-z0-9_-]+:\s*$/.test(lines[end]))end++;
+ return lines.slice(start,end).join('\n');
+}
+function verifyFullHistory(workflow,id){
+ const job=jobBody(workflow,id);
+ assert.equal((job.match(/^\s*-\s+uses: actions\/checkout@v4\s*$/gm)??[]).length,1,'Checkout owner: '+id);
+ assert.equal((job.match(/^\s*fetch-depth:\s*0\s*$/gm)??[]).length,1,'Full Git history required: '+id);
+ assert.equal((job.match(/^\s*fetch-depth:/gm)??[]).length,1,'Ambiguous Git history: '+id);
+}
+function mutateHistory(workflow,id){
+ const before=jobBody(workflow,id);
+ const after=before.replace('fetch-depth: 0','fetch-depth: 1');
+ assert.notEqual(after,before,'History mutation did not change owner: '+id);
+ return workflow.replace(before,after);
+}
 function verifyNativeCiCoverage(workflow,historical){
  // Historical V5H protected the *execution* of npm test, not one YAML spelling.
  // Both forms execute precisely the same target-owned glob and fail closed.
@@ -32,7 +54,8 @@ function verifyNativeCiCoverage(workflow,historical){
  assert.equal(Number(direct)+Number(captured),1,'Native suite must execute once without masking failure');
  assert.equal((workflow.match(/^\s*(?:run: )?npm test(?: 2>&1 \| tee "\$RUNNER_TEMP\/ikant-native-test\.log")?\s*$/gm)??[]).length,1);
  assert.doesNotMatch(workflow,/continue-on-error:\s*true|npm test[^\n]*\|\|\s*true/);
- assert.match(workflow,/fetch-depth:\s*0/);
+ verifyFullHistory(workflow,'test');
+ if(/^  roadmap-alignment:$/m.test(workflow))verifyFullHistory(workflow,'roadmap-alignment');
  assert.match(workflow,/node --test checks\/v4-independent-cognitive\.test\.mjs/);
  assert.match(workflow,/run: npm run falsify/);
  assert.match(workflow,/run: npm run atlas:check/);
@@ -72,14 +95,18 @@ test('V5H CI negative: logging must not mask failure; historical VSC30 pin canno
  const bad=[
   [workflow.replace('set -o pipefail','set +o pipefail'),historical],
   [workflow.replace('npm test 2>&1 | tee','npm test || true 2>&1 | tee'),historical],
-  [workflow.replace('fetch-depth: 0','fetch-depth: 1'),historical],
+  [mutateHistory(workflow,'test'),historical],
+  ...(/^  roadmap-alignment:$/m.test(workflow)?[[mutateHistory(workflow,'roadmap-alignment'),historical]]:[]),
   [workflow.replace('node scripts/v5-review-30-historical.mjs','node scripts/v5-review-30.mjs'),historical],
   [workflow.replace('npm run falsify','npm run fake-green'),historical],
   [workflow,historical.replace("const CORE='e714db3b09798772302f113786b321b7f2ca05cb'","const CORE='0000000000000000000000000000000000000000'")],
   [workflow,historical.replace("const FACULTIES='053ae91ff40a344292fa84f72ff174b7ccf40da6'","const FACULTIES='0000000000000000000000000000000000000000'")],
   [workflow,historical.replace("writeFileSync(join(wt,'src/faculties.mjs'),facultiesBytes)","void facultiesBytes")],
  ];
- for(const [altered,source] of bad)assert.throws(()=>verifyNativeCiCoverage(altered,source));
+ for(const [i,[altered,source]] of bad.entries())assert.throws(()=>verifyNativeCiCoverage(altered,source),undefined,'V5H mutant survived: '+i);
+ assert.throws(()=>verifyNativeCiCoverage(mutateHistory(workflow,'test'),historical),/Full Git history required: test/);
+ if(/^  roadmap-alignment:$/m.test(workflow))assert.throws(()=>verifyNativeCiCoverage(mutateHistory(workflow,'roadmap-alignment'),historical),/Full Git history required: roadmap-alignment/);
+ verifyNativeCiCoverage(workflow,historical);
 });
 
 test('V5 docs: one canonical dossier, short legacy redirects, full machine evidence intact',()=>{

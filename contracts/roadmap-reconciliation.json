@@ -1,0 +1,435 @@
+{
+  "schema": "ikant-roadmap-reconciliation/1",
+  "base_head": "19a2247f5cc8094068661d17484806c7e415b6fb",
+  "benchmark_blob": "bbce50909ed953fc418805b1d55dcf310f793239",
+  "candidate_blob": "4a8f5eaadbd49f91d8dd05fd2c691b5f6b9f9416",
+  "source_status": "SESSION_PROPOSAL_REPORTED",
+  "origin": "Normalized and enriched planning proposal from the immediately preceding session-chat roadmap (seven candidate slices after PR82); global K0-K5 and inherited AND were not explicitly restated there. Agent-reported, not a private transcript or independent witness.",
+  "authority": "PROPOSAL_ONLY_NO_APPROVAL",
+  "relay": "REQUIRED_NOT_ATTESTED",
+  "selected": "ROADMAP_GOVERNANCE",
+  "next_action": "After this governance candidate passes scoped native gates and is merged by the owner, re-read main and select the first still unresolved local slice; relay the canonical benchmark and retained global obligations.",
+  "session": {
+    "global": [],
+    "reticulum": [],
+    "local": [
+      {
+        "id": "DIALOGUE_ABSTRACTION",
+        "title": "Astrazione semantica dal dialogo naturale",
+        "needs": [],
+        "owner": "Existing core and K2 evidence owners",
+        "positive": "Extract attributed candidate entities and relations from heterogeneous utterances; test held-out paraphrases and actual final answers against PR82 and a simple extractor.",
+        "negative": "Reject quoted, hypothetical, contradictory, ambiguous and out-of-scope assertions; no implicit persistence or truth.",
+        "rollback": "Disable extraction; preserve the controlled PR82 path.",
+        "covers": [
+          "4.5.4",
+          "4.6",
+          "K2",
+          "K5"
+        ],
+        "scope": "SOURCE + TARGET_RUNTIME",
+        "status": "PROPOSED"
+      },
+      {
+        "id": "COGNITIVE_CONTINUITY",
+        "title": "Continuità cognitiva e composizione delle conoscenze",
+        "needs": [
+          "DIALOGUE_ABSTRACTION"
+        ],
+        "owner": "Existing core and StateVault owners",
+        "positive": "Reuse authorized attributed knowledge across turns; compare actual answers against equal-information retrieval and simple memory.",
+        "negative": "Reject cross-context mixing, spurious transfer, missing provenance and unauthorized persistence.",
+        "rollback": "Disable incremental consumer, retain prior state.",
+        "covers": [
+          "4.6",
+          "K2",
+          "K5"
+        ],
+        "scope": "SOURCE + TARGET_RUNTIME",
+        "status": "PROPOSED"
+      },
+      {
+        "id": "EPISTEMIC_REVISION",
+        "title": "Revisione epistemica ricorrente",
+        "needs": [
+          "COGNITIVE_CONTINUITY"
+        ],
+        "owner": "Existing revision, SelfLens and decision owners",
+        "positive": "New support, revocation or contradiction selectively changes subsequent inferences and answers; measure unsupported acceptance and false refusal.",
+        "negative": "Reject circular confirmation, excessive forgetting, unsupported revisions and forged feedback.",
+        "rollback": "Disable recurrent integration; retain existing revision.",
+        "covers": [
+          "4.6",
+          "K2",
+          "K5"
+        ],
+        "scope": "SOURCE + TARGET_RUNTIME",
+        "status": "PROPOSED"
+      },
+      {
+        "id": "COGNITIVE_UTILITY",
+        "title": "Qualificazione dell'utilità cognitiva",
+        "needs": [
+          "EPISTEMIC_REVISION"
+        ],
+        "owner": "Local research owner and independent evaluators",
+        "positive": "Preregister held-out tasks and margins; compare actual answers against same LLM, memory/RAG, deterministic and post-PR82 baselines; preserve W4/W5 six-arm gates and costs.",
+        "negative": "Synthetic fixtures, self-scoring or label parity cannot establish independent noninferiority or superiority.",
+        "rollback": "Withdraw unsupported claims; retain bounded experiments.",
+        "covers": [
+          "4.7",
+          "K5"
+        ],
+        "scope": "SOURCE + TARGET_RUNTIME",
+        "status": "PROPOSED"
+      },
+      {
+        "id": "ADAPTIVE_ADMISSION",
+        "title": "Ammissione cognitiva adattiva",
+        "needs": [
+          "COGNITIVE_UTILITY"
+        ],
+        "owner": "Existing decision-control and focus-trust owners",
+        "positive": "Compare selective admission with deterministic policy; enable only in qualified scope with explicit operator grant, rollback, safety and measured utility.",
+        "negative": "Reject unauthorized default-on, unsupported benefit, excessive cost and false refusal.",
+        "rollback": "Restore OFF or prior explicitly approved mode.",
+        "covers": [
+          "4.6",
+          "4.7",
+          "K2",
+          "K5"
+        ],
+        "scope": "SOURCE + TARGET_RUNTIME",
+        "status": "PROPOSED"
+      },
+      {
+        "id": "ARCHITECTURAL_CONTRACTION",
+        "title": "Convergenza architetturale e contrazione",
+        "needs": [],
+        "owner": "Architecture census, contract and consumer owners",
+        "positive": "Continuously reduce proven redundancy; final census, dependencies, behavior and consumer tests show no loss of capability or history.",
+        "negative": "Static non-use alone does not justify deletion; dynamic and external consumers remain explicit.",
+        "rollback": "Revert individual refactors and regenerate census/handoff.",
+        "covers": [
+          "4.7",
+          "K0",
+          "K5"
+        ],
+        "scope": "SOURCE + TARGET_RUNTIME",
+        "status": "PROPOSED"
+      },
+      {
+        "id": "OPERATIONAL_DELIVERY",
+        "title": "Qualificazione operativa end-to-end",
+        "needs": [],
+        "owner": "Independent EDU, MCP, security, release and operations owners",
+        "positive": "Separate real EDU and MCP acceptance; official handoff, identity, authorization, deployment, backup, rollback and maintenance preserve K0-K5 AND.",
+        "negative": "Local parity or passing CI does not prove real host, independent research, reviewer consent, release or production.",
+        "rollback": "Separate revocation, disconnect and rollback; human release only.",
+        "covers": [
+          "5",
+          "6",
+          "K1",
+          "K2",
+          "K3",
+          "K4",
+          "K5"
+        ],
+        "scope": "EXTERNAL + TARGET_RUNTIME",
+        "status": "BLOCKED_EXTERNAL"
+      }
+    ]
+  },
+  "report": {
+    "base_gaps": [
+      {
+        "id": "REPO_ONLY:GLOBAL:K0",
+        "fields": []
+      },
+      {
+        "id": "REPO_ONLY:GLOBAL:K1",
+        "fields": []
+      },
+      {
+        "id": "REPO_ONLY:GLOBAL:K2",
+        "fields": []
+      },
+      {
+        "id": "REPO_ONLY:GLOBAL:K3",
+        "fields": []
+      },
+      {
+        "id": "REPO_ONLY:GLOBAL:K4",
+        "fields": []
+      },
+      {
+        "id": "REPO_ONLY:GLOBAL:K5",
+        "fields": []
+      },
+      {
+        "id": "REPO_ONLY:RETICULUM:AUDIT4",
+        "fields": []
+      },
+      {
+        "id": "REPO_ONLY:RETICULUM:GLOBAL_STOP",
+        "fields": []
+      },
+      {
+        "id": "REPO_ONLY:RETICULUM:LOCAL_DEFERRED",
+        "fields": []
+      },
+      {
+        "id": "REPO_ONLY:RETICULUM:SOURCE_ORACLES",
+        "fields": []
+      },
+      {
+        "id": "REPO_ONLY:RETICULUM:TYPED_AND",
+        "fields": []
+      },
+      {
+        "id": "REPO_ONLY:LOCAL:4.5.4",
+        "fields": []
+      },
+      {
+        "id": "REPO_ONLY:LOCAL:4.6",
+        "fields": []
+      },
+      {
+        "id": "REPO_ONLY:LOCAL:4.7",
+        "fields": []
+      },
+      {
+        "id": "REPO_ONLY:LOCAL:5",
+        "fields": []
+      },
+      {
+        "id": "REPO_ONLY:LOCAL:6",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:LOCAL:ADAPTIVE_ADMISSION",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:LOCAL:ARCHITECTURAL_CONTRACTION",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:LOCAL:COGNITIVE_CONTINUITY",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:LOCAL:COGNITIVE_UTILITY",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:LOCAL:DIALOGUE_ABSTRACTION",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:LOCAL:EPISTEMIC_REVISION",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:LOCAL:OPERATIONAL_DELIVERY",
+        "fields": []
+      }
+    ],
+    "candidate_gaps": [
+      {
+        "id": "REPO_ONLY:GLOBAL:K0",
+        "fields": []
+      },
+      {
+        "id": "REPO_ONLY:GLOBAL:K1",
+        "fields": []
+      },
+      {
+        "id": "REPO_ONLY:GLOBAL:K2",
+        "fields": []
+      },
+      {
+        "id": "REPO_ONLY:GLOBAL:K3",
+        "fields": []
+      },
+      {
+        "id": "REPO_ONLY:GLOBAL:K4",
+        "fields": []
+      },
+      {
+        "id": "REPO_ONLY:GLOBAL:K5",
+        "fields": []
+      },
+      {
+        "id": "REPO_ONLY:RETICULUM:AUDIT4",
+        "fields": []
+      },
+      {
+        "id": "REPO_ONLY:RETICULUM:GLOBAL_STOP",
+        "fields": []
+      },
+      {
+        "id": "REPO_ONLY:RETICULUM:LOCAL_DEFERRED",
+        "fields": []
+      },
+      {
+        "id": "REPO_ONLY:RETICULUM:SOURCE_ORACLES",
+        "fields": []
+      },
+      {
+        "id": "REPO_ONLY:RETICULUM:TYPED_AND",
+        "fields": []
+      }
+    ],
+    "source_changes": [
+      "$.roadmap_alignment"
+    ]
+  },
+  "dispositions": [
+    {
+      "id": "REPO_ONLY:GLOBAL:K0",
+      "action": "UPDATE_SESSION",
+      "reason": "The previous dialogue plan omitted inherited canonical checkpoint or AND obligations; retain them and explicitly return the benchmark to the session.",
+      "evidence": "contracts/canonical-roadmap.json#stages-and-refactor_hypothesis"
+    },
+    {
+      "id": "REPO_ONLY:GLOBAL:K1",
+      "action": "UPDATE_SESSION",
+      "reason": "The previous dialogue plan omitted inherited canonical checkpoint or AND obligations; retain them and explicitly return the benchmark to the session.",
+      "evidence": "contracts/canonical-roadmap.json#stages-and-refactor_hypothesis"
+    },
+    {
+      "id": "REPO_ONLY:GLOBAL:K2",
+      "action": "UPDATE_SESSION",
+      "reason": "The previous dialogue plan omitted inherited canonical checkpoint or AND obligations; retain them and explicitly return the benchmark to the session.",
+      "evidence": "contracts/canonical-roadmap.json#stages-and-refactor_hypothesis"
+    },
+    {
+      "id": "REPO_ONLY:GLOBAL:K3",
+      "action": "UPDATE_SESSION",
+      "reason": "The previous dialogue plan omitted inherited canonical checkpoint or AND obligations; retain them and explicitly return the benchmark to the session.",
+      "evidence": "contracts/canonical-roadmap.json#stages-and-refactor_hypothesis"
+    },
+    {
+      "id": "REPO_ONLY:GLOBAL:K4",
+      "action": "UPDATE_SESSION",
+      "reason": "The previous dialogue plan omitted inherited canonical checkpoint or AND obligations; retain them and explicitly return the benchmark to the session.",
+      "evidence": "contracts/canonical-roadmap.json#stages-and-refactor_hypothesis"
+    },
+    {
+      "id": "REPO_ONLY:GLOBAL:K5",
+      "action": "UPDATE_SESSION",
+      "reason": "The previous dialogue plan omitted inherited canonical checkpoint or AND obligations; retain them and explicitly return the benchmark to the session.",
+      "evidence": "contracts/canonical-roadmap.json#stages-and-refactor_hypothesis"
+    },
+    {
+      "id": "REPO_ONLY:LOCAL:4.5.4",
+      "action": "UPDATE_REPOSITORY",
+      "reason": "The authorized governance candidate absorbs the session proposal as the current local plan; prior local orders remain historical and crosswalks are preserved.",
+      "evidence": "contracts/canonical-roadmap.json#roadmap_alignment"
+    },
+    {
+      "id": "REPO_ONLY:LOCAL:4.6",
+      "action": "UPDATE_REPOSITORY",
+      "reason": "The authorized governance candidate absorbs the session proposal as the current local plan; prior local orders remain historical and crosswalks are preserved.",
+      "evidence": "contracts/canonical-roadmap.json#roadmap_alignment"
+    },
+    {
+      "id": "REPO_ONLY:LOCAL:4.7",
+      "action": "UPDATE_REPOSITORY",
+      "reason": "The authorized governance candidate absorbs the session proposal as the current local plan; prior local orders remain historical and crosswalks are preserved.",
+      "evidence": "contracts/canonical-roadmap.json#roadmap_alignment"
+    },
+    {
+      "id": "REPO_ONLY:LOCAL:5",
+      "action": "UPDATE_REPOSITORY",
+      "reason": "The authorized governance candidate absorbs the session proposal as the current local plan; prior local orders remain historical and crosswalks are preserved.",
+      "evidence": "contracts/canonical-roadmap.json#roadmap_alignment"
+    },
+    {
+      "id": "REPO_ONLY:LOCAL:6",
+      "action": "UPDATE_REPOSITORY",
+      "reason": "The authorized governance candidate absorbs the session proposal as the current local plan; prior local orders remain historical and crosswalks are preserved.",
+      "evidence": "contracts/canonical-roadmap.json#roadmap_alignment"
+    },
+    {
+      "id": "REPO_ONLY:RETICULUM:AUDIT4",
+      "action": "UPDATE_SESSION",
+      "reason": "The previous dialogue plan omitted inherited canonical checkpoint or AND obligations; retain them and explicitly return the benchmark to the session.",
+      "evidence": "contracts/canonical-roadmap.json#stages-and-refactor_hypothesis"
+    },
+    {
+      "id": "REPO_ONLY:RETICULUM:GLOBAL_STOP",
+      "action": "UPDATE_SESSION",
+      "reason": "The previous dialogue plan omitted inherited canonical checkpoint or AND obligations; retain them and explicitly return the benchmark to the session.",
+      "evidence": "contracts/canonical-roadmap.json#stages-and-refactor_hypothesis"
+    },
+    {
+      "id": "REPO_ONLY:RETICULUM:LOCAL_DEFERRED",
+      "action": "UPDATE_SESSION",
+      "reason": "The previous dialogue plan omitted inherited canonical checkpoint or AND obligations; retain them and explicitly return the benchmark to the session.",
+      "evidence": "contracts/canonical-roadmap.json#stages-and-refactor_hypothesis"
+    },
+    {
+      "id": "REPO_ONLY:RETICULUM:SOURCE_ORACLES",
+      "action": "UPDATE_SESSION",
+      "reason": "The previous dialogue plan omitted inherited canonical checkpoint or AND obligations; retain them and explicitly return the benchmark to the session.",
+      "evidence": "contracts/canonical-roadmap.json#stages-and-refactor_hypothesis"
+    },
+    {
+      "id": "REPO_ONLY:RETICULUM:TYPED_AND",
+      "action": "UPDATE_SESSION",
+      "reason": "The previous dialogue plan omitted inherited canonical checkpoint or AND obligations; retain them and explicitly return the benchmark to the session.",
+      "evidence": "contracts/canonical-roadmap.json#stages-and-refactor_hypothesis"
+    },
+    {
+      "id": "SESSION_ONLY:LOCAL:ADAPTIVE_ADMISSION",
+      "action": "UPDATE_REPOSITORY",
+      "reason": "The authorized governance candidate absorbs the session proposal as the current local plan; prior local orders remain historical and crosswalks are preserved.",
+      "evidence": "contracts/canonical-roadmap.json#roadmap_alignment"
+    },
+    {
+      "id": "SESSION_ONLY:LOCAL:ARCHITECTURAL_CONTRACTION",
+      "action": "UPDATE_REPOSITORY",
+      "reason": "The authorized governance candidate absorbs the session proposal as the current local plan; prior local orders remain historical and crosswalks are preserved.",
+      "evidence": "contracts/canonical-roadmap.json#roadmap_alignment"
+    },
+    {
+      "id": "SESSION_ONLY:LOCAL:COGNITIVE_CONTINUITY",
+      "action": "UPDATE_REPOSITORY",
+      "reason": "The authorized governance candidate absorbs the session proposal as the current local plan; prior local orders remain historical and crosswalks are preserved.",
+      "evidence": "contracts/canonical-roadmap.json#roadmap_alignment"
+    },
+    {
+      "id": "SESSION_ONLY:LOCAL:COGNITIVE_UTILITY",
+      "action": "UPDATE_REPOSITORY",
+      "reason": "The authorized governance candidate absorbs the session proposal as the current local plan; prior local orders remain historical and crosswalks are preserved.",
+      "evidence": "contracts/canonical-roadmap.json#roadmap_alignment"
+    },
+    {
+      "id": "SESSION_ONLY:LOCAL:DIALOGUE_ABSTRACTION",
+      "action": "UPDATE_REPOSITORY",
+      "reason": "The authorized governance candidate absorbs the session proposal as the current local plan; prior local orders remain historical and crosswalks are preserved.",
+      "evidence": "contracts/canonical-roadmap.json#roadmap_alignment"
+    },
+    {
+      "id": "SESSION_ONLY:LOCAL:EPISTEMIC_REVISION",
+      "action": "UPDATE_REPOSITORY",
+      "reason": "The authorized governance candidate absorbs the session proposal as the current local plan; prior local orders remain historical and crosswalks are preserved.",
+      "evidence": "contracts/canonical-roadmap.json#roadmap_alignment"
+    },
+    {
+      "id": "SESSION_ONLY:LOCAL:OPERATIONAL_DELIVERY",
+      "action": "UPDATE_REPOSITORY",
+      "reason": "The authorized governance candidate absorbs the session proposal as the current local plan; prior local orders remain historical and crosswalks are preserved.",
+      "evidence": "contracts/canonical-roadmap.json#roadmap_alignment"
+    }
+  ],
+  "source_decisions": [
+    {
+      "path": "$.roadmap_alignment",
+      "reason": "Absorb and qualify the user-requested bidirectional governance and post-PR82 local planning order; preserve historical contracts and gates.",
+      "evidence": "PR82 merge and Dialogue Composition Adoption run 46768102557; current user request."
+    }
+  ]
+}

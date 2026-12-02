@@ -1,5 +1,37 @@
 # Roadmap unica iKant-EDU
 
+## Priorità operative attuali e riconciliazione bidirezionale
+
+**Benchmark versionato, non infallibile.** Fonte unica: `contracts/canonical-roadmap.json`; contestazioni e revisioni mediante evidenza, confronto e PR autorizzata. Gli overlay successivi sono baselines e oracoli storici, non prossime slice concorrenti. Il gate globale `K1.REVIEW` e gli AND esterni non sono chiusi dalla realizzazione locale.
+
+**Ancora:** merge PR82 `19a2247f5cc8094068661d17484806c7e415b6fb`; tree `c934f95dde86a1a87dec66ab5d7b7f6c9b364aa5`. Prova di adozione sul candidato `0adc9c5054a6785b0916421cae876d9a03c1b98d`, run 46768102557; non attestazione esterna.
+
+**Obiettivo:** Acquire, compose, reuse and revise attributable knowledge from natural dialogue; demonstrate actual answer utility, safety and operational continuity without new authority or unjustified complexity.
+
+**Prossima slice locale proposta:** `DIALOGUE_ABSTRACTION`. Ordine di lavoro, non numero fisso di PR; preparazione indipendente ammessa senza saltare i gate.
+
+| Slice | Dipendenze | Owner | Uscita necessaria | Falsificatore |
+| --- | --- | --- | --- | --- |
+| DIALOGUE_ABSTRACTION · Astrazione semantica dal dialogo naturale | — | Existing core and K2 evidence owners | Extract attributed candidate entities and relations from heterogeneous utterances; test held-out paraphrases and actual final answers against PR82 and a simple extractor. | Reject quoted, hypothetical, contradictory, ambiguous and out-of-scope assertions; no implicit persistence or truth. |
+| COGNITIVE_CONTINUITY · Continuità cognitiva e composizione delle conoscenze | DIALOGUE_ABSTRACTION | Existing core and StateVault owners | Reuse authorized attributed knowledge across turns; compare actual answers against equal-information retrieval and simple memory. | Reject cross-context mixing, spurious transfer, missing provenance and unauthorized persistence. |
+| EPISTEMIC_REVISION · Revisione epistemica ricorrente | COGNITIVE_CONTINUITY | Existing revision, SelfLens and decision owners | New support, revocation or contradiction selectively changes subsequent inferences and answers; measure unsupported acceptance and false refusal. | Reject circular confirmation, excessive forgetting, unsupported revisions and forged feedback. |
+| COGNITIVE_UTILITY · Qualificazione dell'utilità cognitiva | EPISTEMIC_REVISION | Local research owner and independent evaluators | Preregister held-out tasks and margins; compare actual answers against same LLM, memory/RAG, deterministic and post-PR82 baselines; preserve W4/W5 six-arm gates and costs. | Synthetic fixtures, self-scoring or label parity cannot establish independent noninferiority or superiority. |
+| ADAPTIVE_ADMISSION · Ammissione cognitiva adattiva | COGNITIVE_UTILITY | Existing decision-control and focus-trust owners | Compare selective admission with deterministic policy; enable only in qualified scope with explicit operator grant, rollback, safety and measured utility. | Reject unauthorized default-on, unsupported benefit, excessive cost and false refusal. |
+| ARCHITECTURAL_CONTRACTION · Convergenza architetturale e contrazione | — | Architecture census, contract and consumer owners | Continuously reduce proven redundancy; final census, dependencies, behavior and consumer tests show no loss of capability or history. | Static non-use alone does not justify deletion; dynamic and external consumers remain explicit. |
+| OPERATIONAL_DELIVERY · Qualificazione operativa end-to-end | — | Independent EDU, MCP, security, release and operations owners | Separate real EDU and MCP acceptance; official handoff, identity, authorization, deployment, backup, rollback and maintenance preserve K0-K5 AND. | Local parity or passing CI does not prove real host, independent research, reviewer consent, release or production. |
+
+- `DIALOGUE_ABSTRACTION` · PROPOSED · SOURCE + TARGET_RUNTIME · crosswalk 4.5.4, 4.6, K2, K5 · rollback: Disable extraction; preserve the controlled PR82 path.
+- `COGNITIVE_CONTINUITY` · PROPOSED · SOURCE + TARGET_RUNTIME · crosswalk 4.6, K2, K5 · rollback: Disable incremental consumer, retain prior state.
+- `EPISTEMIC_REVISION` · PROPOSED · SOURCE + TARGET_RUNTIME · crosswalk 4.6, K2, K5 · rollback: Disable recurrent integration; retain existing revision.
+- `COGNITIVE_UTILITY` · PROPOSED · SOURCE + TARGET_RUNTIME · crosswalk 4.7, K5 · rollback: Withdraw unsupported claims; retain bounded experiments.
+- `ADAPTIVE_ADMISSION` · PROPOSED · SOURCE + TARGET_RUNTIME · crosswalk 4.6, 4.7, K2, K5 · rollback: Restore OFF or prior explicitly approved mode.
+- `ARCHITECTURAL_CONTRACTION` · PROPOSED · SOURCE + TARGET_RUNTIME · crosswalk 4.7, K0, K5 · rollback: Revert individual refactors and regenerate census/handoff.
+- `OPERATIONAL_DELIVERY` · BLOCKED_EXTERNAL · EXTERNAL + TARGET_RUNTIME · crosswalk 5, 6, K1, K2, K3, K4, K5 · rollback: Separate revocation, disconnect and rollback; human release only.
+
+**Obblighi agenti/CORA:** [AGENTS.md](../AGENTS.md). Confronto strutturato, prima di dichiarare o selezionare la roadmap e dopo ogni slice/HEAD. `contracts/roadmap-reconciliation.json` è un registro di gap, non una seconda roadmap. `node scripts/roadmap-alignment.mjs --snapshot`, `--prepare <BASE> <session.json>` e `--verify --base=<BASE>` producono/riproducono dati, non giudizi semantici indipendenti né sincronizzazione reale della chat. CI non può leggere la chat privata. Senza fonte o runner, dichiarare UNKNOWN/NOT_RUN. Nessun aggiornamento automatico, approvazione, merge o deployment.
+
+## Contratti storici e gate globali (conservati)
+
 > **DERIVATA, NON AUTONOMA.** Unica fonte normativa: [`contracts/canonical-roadmap.json`](../contracts/canonical-roadmap.json). Questo file è generato da `scripts/canonical-roadmap-check.mjs`; non modificarlo direttamente. Baseline verificata `main@42493b2aebabc6dea0a1fdcd1a50a93171675fd7` (tree `e6b13fe1a0381a0f3150e46fcd00828329bce6d0`). La PR che contiene il documento non è automaticamente accettata da questi workflow storici.
 
 **Obiettivo:** Deliver two distinct ChatGPT product surfaces over the same bounded iKant-EDU core: an independently accepted EDU Project with a verified manual ZIP/Node route, and an independently accepted authorized MCP client; demonstrate scoped parity and cognitive benefit without inventing platform hooks, real-world truth, or release authority.
