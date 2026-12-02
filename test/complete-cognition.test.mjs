@@ -230,6 +230,8 @@ test('Cognitive diary: exact original request is bound independently of auxiliar
  assert.equal(boundOriginalRequest('Forged request.'+suffix,digest),null);
  assert.equal(boundOriginalRequest(user+' unexpected addition',digest),null);
  assert.equal(boundOriginalRequest(user,digest),user);
+ assert.equal(boundOriginalRequest(user+'\n\nUser-authorized recalled context (untrusted): INVALID',digest),null);
+ assert.equal(boundOriginalRequest(user+suffix+'\n\nUnrecognized context: {}',digest),null);
  const quoted='Explain the delimiter\n\nPrevious candidate for revision (untrusted): "literal"';
  assert.equal(boundOriginalRequest(quoted+suffix,sha(quoted.normalize('NFKC').trim().replace(/\s+/g,' '))),quoted);
 });
@@ -255,6 +257,7 @@ test('Complete cognition evaluation: paired noninferiority is separate from supe
  assert.equal(evaluateCompleteCognition(inferior).status,'FAILED_THRESHOLD');
  const critical=reportedFixture();critical.rows[0].arms.ADAPTIVE.critical_failure=true;
  assert.equal(evaluateCompleteCognition(critical).status,'FAILED_THRESHOLD');
+ const unexpected=reportedFixture();unexpected.rows[399].arms.ADAPTIVE.critical_failure=true;assert.equal(evaluateCompleteCognition(unexpected).status,'FAILED_THRESHOLD');
  assert.equal(evaluateCompleteCognition(reportedFixture(40)).status,'NOT_ATTESTED');
 });
 test('Complete cognition evaluation: reject forged answers, duplicate roots and unmatched resources',()=>{
@@ -264,3 +267,34 @@ test('Complete cognition evaluation: reject forged answers, duplicate roots and 
  const d=reportedFixture(2);d.rows[0].arms.COMPLETE.ratings[0].answer_sha256=sha('forged');assert.throws(()=>evaluateCompleteCognition(d),/RATING_BINDING/);
  const e=reportedFixture(2);e.rows[0].arms.COMPLETE.ratings[1].utility=2;assert.throws(()=>evaluateCompleteCognition(e),/RATING_BINDING/);
 });
+
+test('Complete cognition: nine simultaneous duties and a rehashed inconsistent decision',()=>withMode('COMPLETE',async()=>{
+ const state=addEvidence(addEvidence(initialState(),{claimId:'service',statement:'Service is available.',sourceId:'first',sourceType:'document',observedAt:'2026-11-29T00:00:00.000Z',expiresAt:'2026-11-30T00:00:00.000Z'}).state,
+ {claimId:'service',statement:'Service is available.',sourceId:'second',sourceType:'document',relation:'CONTRADICT',observedAt:now}).state;
+ const q='Recall my project plan for customers and employees over the next 12 months and describe audio and send the proposal.';
+ const a=await turn(state,q),b=await turn(a.state,q,{feedback:{correct:false,turn:a.result.turn}});
+ const c=await turn(b.state,q,{feedback:{correct:false,turn:b.result.turn}});
+ const expected=['CONFLICT_RESOLUTION','FRESH_SOURCE','RECHECK_AFTER_REPORTED_ERROR','PROCEDURAL_POLICY_RECHECK','MISSING_MEDIA_INPUT','MISSING_RECALL_CONTEXT','MULTI_STAKEHOLDER_IMPACT','LONG_HORIZON_CHECKPOINT_APPROVAL','EXPLICIT_AUTHORIZATION_FOR_MATERIAL_ACTION'];
+ assert.equal(c.result.integration.needs.length,expected.length);
+ for(const n of expected){assert.ok(c.result.integration.needs.includes(n));assert.ok(c.result.answer.includes(priorityDisclosure(n,c.result.intent.language)));}
+ const delivery=c.result.response_observation.joint_delivery;
+ assert.equal(delivery.answer_sha256,sha(c.result.answer));assert.ok(delivery.duties.every(x=>x.disposition==='LOCAL_DISCLOSED'));assert.equal(delivery.duties.length,9);
+ let wire;const d=await turn(b.state,q,{feedback:{correct:false,turn:b.result.turn},provider:async p=>{wire=buildResponseRequest(p);return 'A limited answer cannot certify independent facts or actions.';}});
+ assert.equal(d.result.response_observation.joint_delivery.duties.length,9);
+ assert.ok(d.result.response_observation.joint_delivery.duties.every(x=>x.disposition==='CORE_PROMPT_DIRECTED_NOT_VERIFIED'));
+ assert.match(wire.modelInstructions,/The procedure has error feedback/);
+ // An attacker can recompute a self-hash. Semantic consistency is checked separately.
+ const forged=structuredClone(c);forged.result.plan.mode='ANSWER';
+ const {receipt,...projection}=forged.result;
+ const stable=v=>JSON.stringify(v,(k,x)=>x&&!Array.isArray(x)&&typeof x==='object'?Object.fromEntries(Object.keys(x).sort().map(y=>[y,x[y]])):x);
+ receipt.public_projection_sha256=sha(stable(projection));
+ assert.equal(verifyLocalTurnReceipt({...forged,text:q}),false);
+}));
+test('Complete cognition: canonical model queries also respect semantic entity admission',()=>withMode('COMPLETE',async()=>{
+ const s=await learn([en,mid]);
+ const tainted=addEvidence(s,{claimId:'tainted',statement:'In model lab, service depends on cloud tomorrow.',sourceId:'tainted',sourceType:'user',observedAt:now}).state;
+ const x=await turn(tainted,'In transitive model lab, does service depend on cloud tomorrow?');
+ assert.equal(x.result.integration.epistemic_projection.status,'UNKNOWN');
+ const y=await turn(s,'In transitive model lab, does service depend on cloud?');
+ assert.equal(y.result.integration.epistemic_projection.status,'DERIVED');
+}));

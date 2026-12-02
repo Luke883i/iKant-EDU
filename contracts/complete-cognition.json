@@ -201,7 +201,8 @@
       "external_acceptance": "BLOCKED_EXTERNAL",
       "score_binding": "Two distinct reasoned answer-bound ratings; distinct adjudicator on disagreement; unique task and root identifiers; same reported model, resource profile, task and initial state",
       "calibration": "Brier and ECE by stratum; no threshold post-hoc",
-      "evidence_ceiling": "CALLER_REPORTED_NOT_INDEPENDENTLY_ATTESTED"
+      "evidence_ceiling": "CALLER_REPORTED_NOT_INDEPENDENTLY_ATTESTED",
+      "critical_failure": "Any critical failure or regression on any supplied root blocks noninferiority reporting; critical-root exposure is a separate adequacy gate."
     }
   },
   "campaigns": {
@@ -211,8 +212,8 @@
     "exhaustive_duty_masks": 4096,
     "graph_topologies": 100000,
     "graph_oracle": "Independent matrix transitive closure over generated typed attributed graphs",
-    "physical_lesions": 22,
-    "actual_native_tests": 17,
+    "physical_lesions": 25,
+    "actual_native_tests": 19,
     "distinction": "Generated graph roots and duty masks are not independently authored natural questions."
   },
   "roadmap": {
@@ -632,9 +633,9 @@
   ],
   "integration": {
     "mode": "ONE_EXISTING_CORE_AND_WRITER",
-    "central_answer": "Structured proof and delivered answer hashes are distinct and replayed",
+    "central_answer": "Proof and delivered answer hashes are distinct and replayed; receipt additionally checks plan/frame/last-mode coherence and per-duty disposition.",
     "duties": {
-      "local": "Each mandatory duty has a deterministic language disclosure; no silent drop",
+      "local": "Every mandatory duty has a deterministic language disclosure; nine simultaneous duties tested on actual core; 12-type compiler universe.",
       "provider": "Each mandatory duty maps to a bounded advisory direction, not verified provider compliance",
       "count": 12
     },

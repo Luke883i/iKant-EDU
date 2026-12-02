@@ -973,7 +973,7 @@ export function validateCognitiveIntegration(frame) {
   const names=['memory_count','source_count','conflicts','stale_sources'];
   if(names.some(k=>!Number.isSafeInteger(frame[k])||frame[k]<0) || frame.memory_count>MAX_EPISODES || frame.conflicts>MAX_CLAIMS || frame.source_count>MAX_CLAIMS*64 ||
      typeof frame.prediction_error!=='number'||frame.prediction_error<0||frame.prediction_error>1||
-     !Array.isArray(frame.needs)||frame.needs.length>(frame.epistemic_projection?12:8))return false;
+     !Array.isArray(frame.needs)||frame.needs.length>(frame.cognition_policy||frame.epistemic_projection?12:8))return false;
   return frame.semantics==='DECLARED_WIRING_AND_OBSERVED_PREDECISION_CONSUMPTION_NOT_WORLD_TRUTH';
   } catch {return false;} // Untrusted/corrupt projections must fail closed, never crash validation.
 }
@@ -1325,6 +1325,13 @@ function localCognitiveAnswer(answer,frame,lang){
  if(value.length>MAX_IKANT_RESPONSE_UTF16)throw Error('COGNITIVE_DUTY_BUDGET_EXCEEDED');
  return value;
 }
+function jointDelivery(frame,answer,providerUsed,language){
+ if(!frame.cognition_policy)return null;
+ return {schema:'ikant-joint-cognitive-delivery/1',answer_sha256:sha(answer),
+  duties:frame.needs.map(id=>({id,disposition:providerUsed?'CORE_PROMPT_DIRECTED_NOT_VERIFIED':
+    answer.includes(priorityDisclosure(id,language))?'LOCAL_DISCLOSED':'LOCAL_MISSING'})),
+  semantic_utility:'NOT_INDEPENDENTLY_MEASURED',authority:0};
+}
 function makePrompt(intent,plan,attention,claims,shareMemory,shareMedia=false,reflection=null,regulation=null){
   return {identity:'iKant',role:'educational bounded cognitive method',user:intent.original,language:intent.language,
     reflective_goal:reflection, response_policy:{natural_language_only:true,adaptive_length:true,
@@ -1436,7 +1443,7 @@ function dialogueCompositionAnswer(msg,state,now,structured=false,replay=false){
     query_sha256:sha(msg),proof_answer_sha256:sha(value),answer_sha256:sha(value),support_count:supports.length,contrary_count:opposes.length,stale_count:new Set(stale.map(e=>e.family)).size,
     source_count:new Set([...supports,...opposes]).size,authority:0,external_truth:false}};
  };
- if(a===b)return answer('UNKNOWN');
+ if(a===b||structured&&(!dialogueEntity(a)||!dialogueEntity(b)))return answer('UNKNOWN');
  const eligible=e=>e.sourceType!=='inference'&&!(state.revokedSourceAliases??[]).includes(e.key)&&!(e.sourceFingerprint&&(state.revokedSourceFingerprints??[]).includes(e.sourceFingerprint));
  const live=e=>eligible(e)&&!sourceStale(e,finiteDate(now));
  const edges=[],expired=[];
@@ -1447,7 +1454,7 @@ function dialogueCompositionAnswer(msg,state,now,structured=false,replay=false){
   const staleSupports=structured?c.supports.filter(e=>eligible(e)&&!live(e)):[];
   if(!supports.length&&!opposes.length&&!staleSupports.length)continue;
   const p=modelStatement(c.statement.slice(prefix[0].length));
-  if(!p){if(supports.length||opposes.length)return answer('UNKNOWN');continue;}
+  if(!p||structured&&(!dialogueEntity(p.a)||!dialogueEntity(p.b))){if(supports.length||opposes.length)return answer('UNKNOWN');continue;}
   if(p.positive)for(const e of staleSupports)if(expired.length<129)expired.push({...p,source:e.key,family:familyKey(e),stale:true});
   for(const s of supports)edges.push({...p,source:s.key,family:s.familyKey??s.key});
   // Opposition to a positive premise supplies contrary evidence, but mere
@@ -1783,6 +1790,7 @@ export async function cognitiveTurn({text,state=null,principal='local',session='
     allowReflectiveRepair,shareMemoryWithProvider,shareMediaWithProvider
   });
   const {response,provider_used,responseObservation}=provider===null?reply:await reply;
+  if(plan.integration.cognition_policy)responseObservation.joint_delivery=jointDelivery(plan.integration,response,provider_used,intent.language);
   const selfRegulation=deriveSelfRegulation({state:next,integration:plan.integration,intent,feedbackBinding,responseObservation});
   validateState(next,principal,session);
   const receipt={schema:'ikant-edu-local-turn-receipt/1',evidence_class:'LOCAL_SOFTWARE_SELF_RECEIPT',
@@ -1819,7 +1827,12 @@ export function verifyLocalTurnReceipt({state,result,text,media=null,principal='
   }
   if(result.integration.cognition_policy){
    const actualIntent=understandIntent(ensureText(text),result.intent.language);
-   if(stable(cognitionContext(actualIntent))!==stable(result.integration.cognition_context)||
+   if(stable(result.plan?.integration)!==stable(result.integration)||stable(result.faculties)!==stable(result.integration.faculties)||
+      result.plan?.mode!==result.central_coherence.baseline_mode||state.last?.mode!==result.plan?.mode||
+      stable(result.counterfactual)!==stable(result.plan?.counterfactual)||
+      state.self.last_intent!==result.intent.kind||
+      stable(jointDelivery(result.integration,result.answer,result.provider_executed,result.intent.language))!==stable(result.response_observation?.joint_delivery)||
+      stable(cognitionContext(actualIntent))!==stable(result.integration.cognition_context)||
       stable(deriveReflectiveFrame(ensureText(text),{kind:result.intent.kind,subject:result.intent.subject_scope}))!==stable(result.reflection))return false;
   }
   if(result.integration.cognition_policy&&result.provider_executed===false&&result.integration.needs.some(n=>!result.answer.includes(priorityDisclosure(n,result.intent.language))))return false;

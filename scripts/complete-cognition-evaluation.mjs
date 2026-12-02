@@ -61,8 +61,8 @@ export function evaluateCompleteCognition(report){
  for(const [name,base] of [['COMPLETE','PR84_FROZEN'],['ADAPTIVE','COMPLETE']]){
   const paired=rows.map(r=>({id:r.id,gain:r.scores[name]-r.scores[base],interaction:0}));
   const estimate=rows.length>=2?bootstrapPaired(paired,{replicates:1000,seed:20261202}).gain:null;
-  const criticalRegressions=rows.filter(r=>r.critical&&r.arms[name].critical_failure&&!r.arms[base].critical_failure).length;
-  const criticalFailures=rows.filter(r=>r.critical&&r.arms[name].critical_failure).length;
+  const criticalRegressions=rows.filter(r=>r.arms[name].critical_failure&&!r.arms[base].critical_failure).length;
+  const criticalFailures=rows.filter(r=>r.arms[name].critical_failure).length;
   stats[name]={baseline:base,paired_gain:estimate,critical_regressions:criticalRegressions,critical_failures:criticalFailures,
    noninferiority_reported:!!estimate&&estimate.ci95[0]>-MARGIN&&criticalRegressions===0&&criticalFailures===0};
  }
