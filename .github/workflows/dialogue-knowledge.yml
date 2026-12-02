@@ -54,7 +54,7 @@ jobs:
           const path='src/core.mjs',source=readFileSync(path,'utf8');
           const attacks=[
             ['consent','if(remember!==true)return null;','if(false)return null;','consent and rollback'],
-            ['mode',"process.env.IKANT_DIALOGUE_KNOWLEDGE_MODE==='ON'&&process.env.IKANT_COMPOSITION_MODE==='ON'","process.env.IKANT_COMPOSITION_MODE==='ON'",'consent and rollback'],
+            ['mode',"const dialogueEnabled=dialogueKnowledgeEnabled();","const dialogueEnabled=compositionEnabled();",'consent and rollback'],
             ['acquire','if(dialogueLearned)Object.assign(next,dialogueLearned.state);','if(false)Object.assign(next,dialogueLearned.state);','consent and rollback'],
             ['negative',"(positive?' depends on ':' does not depend on ')","' depends on '",'abstraction and negative boundaries'],
             ['atomic','if(found===null)return null;','if(found===null)continue;','abstraction and negative boundaries'],

@@ -43,7 +43,7 @@ jobs:
           import {spawnSync} from 'node:child_process';
           const core='src/core.mjs',session='src/session-chat.mjs',server='src/server.mjs';
           const attacks=[
-           ['gate',core,"if(!replay&&process.env.IKANT_COMPOSITION_MODE!=='ON')return null;","if(false)return null;",'opt-in and provider boundary'],
+           ['gate',core,"if(!replay&&!compositionEnabled())return null;","if(false)return null;",'opt-in and provider boundary'],
            ['scope',core,"if(!prefix||prefix[1].toLowerCase()!==model)continue;","if(!prefix)continue;",'isolation licence and negative premise'],
            ['freshness',core,"&&!sourceStale(e,finiteDate(now))","",'isolation licence and negative premise'],
            ['license',core,"!license.has(e.relation)","false",'isolation licence and negative premise'],
