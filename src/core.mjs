@@ -359,6 +359,7 @@ export function addEvidence(state,{claimId,statement,sourceId,sourceType='user',
   if(!ALLOWED_RELATIONS.has(relation)||!ALLOWED_SOURCE_TYPES.has(sourceType)) throw new TypeError('invalid evidence type');
   const stmt=ensureText(statement,'statement');
   if(sourceType==='memory'&&!next.episodes.some(e=>e.id===sourceId))throw new TypeError('unknown memory provenance');
+  if(sourceType==='memory'&&relation!=='RETRACT'&&!activeMemoryEpisodes(next).some(e=>e.id===sourceId))throw new Error('MEMORY_SOURCE_REVOKED');
   if(observedAt!==null) finiteDate(observedAt);
   if(sourceFingerprint!==null)assertSourceFingerprint(sourceFingerprint);
   const contentFingerprint=sourceBody===null?null:sha(ensureText(sourceBody,'source body'));
@@ -555,28 +556,33 @@ export function retractSourceFamily(state,{sourceFingerprint},principal='local',
  const next=cloneState(state,principal,session);
  assertSourceFingerprint(sourceFingerprint);
  next.revokedSourceFingerprints??=[];
- if(next.revokedSourceFingerprints.includes(sourceFingerprint))
-  return {state:next,status:'ALREADY_REVOKED',affectedClaims:[],removedSources:0,
-    physical_backup_erasure:'NOT_ATTESTED',evidence_class:'CALLER_ATTRIBUTED_NOT_WORLD_VERIFIED'};
- if(next.revokedSourceFingerprints.length>=MAX_REVOKED_SOURCE_FAMILIES)throw new Error('SOURCE_TOMBSTONE_CAPACITY');
- next.revokedSourceFingerprints.push(sourceFingerprint);
+ const already=next.revokedSourceFingerprints.includes(sourceFingerprint);
+ if(!already){
+  if(next.revokedSourceFingerprints.length>=MAX_REVOKED_SOURCE_FAMILIES)throw new Error('SOURCE_TOMBSTONE_CAPACITY');
+  next.revokedSourceFingerprints.push(sourceFingerprint);
+ }
  next.revokedSourceAliases??=[];
  const key='sha256:'+sourceFingerprint;
+ // Collect exact aliases before computing memory dependency withdrawal.
+ for(const c of Object.values(next.claims))for(const e of [...c.supports,...c.contradictions])
+  if(familyKey(e)===key&&!next.revokedSourceAliases.includes(e.key))next.revokedSourceAliases.push(e.key);
+ const activeIds=new Set(activeMemoryEpisodes(next).map(e=>e.id));
+ const withdrawn=e=>e.sourceType==='memory'&&!activeIds.has(e.sourceId);
  const affectedClaims=[];
  let removedSources=0;
  for(const [claimId,c] of Object.entries(next.claims)){
-  const familyEntries=[...c.supports,...c.contradictions].filter(e=>familyKey(e)===key);
-  for(const entry of familyEntries)if(!next.revokedSourceAliases.includes(entry.key))next.revokedSourceAliases.push(entry.key);
   const n=c.supports.length+c.contradictions.length;
   c.supports=c.supports.filter(e=>familyKey(e)!==key);
   c.contradictions=c.contradictions.filter(e=>familyKey(e)!==key);
+  c.supports=c.supports.filter(e=>!withdrawn(e));
+  c.contradictions=c.contradictions.filter(e=>!withdrawn(e));
   const removed=n-c.supports.length-c.contradictions.length;
   if(!removed)continue;
   affectedClaims.push(claimId);removedSources+=removed;
   if(!c.supports.length&&!c.contradictions.length)delete next.claims[claimId];
   else{
    c.status=c.contradictions.length?'CONTESTED':c.supports.length?'SUPPORTED_SOURCE_ATTRIBUTED':'UNKNOWN';
-   c.history=c.history.filter(e=>e.familyKey!==key);
+   c.history=c.history.filter(e=>e.familyKey!==key&&!(e.source?.startsWith('memory:')&&!activeIds.has(e.source.slice(7))));
   }
  }
  if(next.revokedSourceAliases.length>MAX_REVOKED_SOURCE_ALIASES)throw new Error('SOURCE_ALIAS_TOMBSTONE_CAPACITY');
@@ -588,7 +594,10 @@ export function retractSourceFamily(state,{sourceFingerprint},principal='local',
   .map(d=>d.claimId);
  retireCognitiveDeltas(next,outcomeDependent);
  // Never send revoked claim text from cached context to a later provider turn.
- if(affectedClaims.length||outcomeDependent.length){next.recent=[];next.self.workspace=[];next.last=null;next.procedural=initialProcedural();}
+ if(already&&!affectedClaims.length&&!outcomeDependent.length)
+  return {state:next,status:'ALREADY_REVOKED',affectedClaims:[],removedSources:0,
+    physical_backup_erasure:'NOT_ATTESTED',evidence_class:'CALLER_ATTRIBUTED_NOT_WORLD_VERIFIED'};
+ if(affectedClaims.length||outcomeDependent.length||activeIds.size!==activeMemoryEpisodes(state).length){next.recent=[];next.self.workspace=[];next.last=null;next.procedural=initialProcedural();}
  next.seq++;
  validateState(next,principal,session);
  return {state:next,status:'SOURCE_FAMILY_REVOKED',affectedClaims,removedSources,
@@ -658,10 +667,43 @@ export function dueTasks(state,now=new Date().toISOString()) {
   const ms=finiteDate(now);
   return state.tasks.filter(x=>x.status==='SCHEDULED_MANUAL_POLL'&&Date.parse(x.dueAt)<=ms).map(frozen);
 }
+// A revoked attribution must not return through the episodic consumer. The
+// view is derived, never persisted; independent alternative supports survive.
+function activeMemoryEpisodes(state){
+  // Epistemic primitive fixtures may omit episodic state; absence grants no support.
+  const episodes=state.episodes??[];
+  const fingerprints=new Set(state.revokedSourceFingerprints??[]);
+  const aliases=new Set(state.revokedSourceAliases??[]);
+  if(!fingerprints.size&&!aliases.size)return episodes;
+  const excluded=new Set(episodes.filter(e=>fingerprints.has(sha(e.text))||aliases.has('memory:'+e.id)).map(e=>e.id));
+  if(!excluded.size)return episodes;
+  let changed=true;
+  while(changed){
+    changed=false;
+    for(const e of episodes)if(!excluded.has(e.id)&&e.supports.length&&e.supports.every(id=>excluded.has(id))){
+      excluded.add(e.id);changed=true;
+    }
+  }
+  return episodes.filter(e=>!excluded.has(e.id));
+}
+// Only explicit, recognized model scopes may exclude foreign memories.
+// Unknown natural-language content remains unknown, not inferred foreign.
+function scopedMemoryEpisodes(episodes,query){
+  const parsed=parseDialogueKnowledge(query);
+  const canonical=parsed?.kind==='QUERY'?parsed.query:query;
+  const scope=parsed?.kind==='REFERENCE_QUERY'?parsed.model:(modelQueryEn.exec(canonical)??modelQueryIt.exec(canonical))?.[1]?.toLowerCase();
+  if(!scope)return episodes;
+  return episodes.filter(e=>{
+    const p=parseDialogueKnowledge(e.text);
+    const model=p?.kind==='ASSERTION'?modelPrefix.exec(p.statements[0])?.[1]?.toLowerCase():null;
+    return !model||model===scope;
+  });
+}
 export function retrieveGraph(state,query,{ablateGraph=false,limit=4}={}) {
-  const q=new Set(tokens(query));let hits=state.episodes.map(e=>({episode:e,score:tokens(e.text).filter(x=>q.has(x)).length,via:'LEXICAL'}));
+  const live=activeMemoryEpisodes(state),episodes=ablateGraph?live:scopedMemoryEpisodes(live,query);
+  const q=new Set(tokens(query));let hits=episodes.map(e=>({episode:e,score:tokens(e.text).filter(x=>q.has(x)).length,via:'LEXICAL'}));
   if(!ablateGraph){const direct=new Set(hits.filter(h=>h.score>0).map(h=>h.episode.id));
-    hits=hits.map(h=>({...h,score:h.score|| (h.episode.supports.some(s=>direct.has(s))||state.episodes.some(x=>x.supports.includes(h.episode.id)&&direct.has(x.id))?.5:0),via:h.score?'LEXICAL':'GRAPH'}));
+    hits=hits.map(h=>({...h,score:h.score|| (h.episode.supports.some(s=>direct.has(s))||episodes.some(x=>x.supports.includes(h.episode.id)&&direct.has(x.id))?.5:0),via:h.score?'LEXICAL':'GRAPH'}));
   }
   // Small, bounded compositional retrieval; concept overlap is relevance, NEVER corroboration.
   if(!ablateGraph && semanticConcepts(query).concepts.length)hits=hits.map(h=>{
@@ -1383,7 +1425,13 @@ export function parseDialogueKnowledge(text){
  const input=text.normalize('NFC').trim();
  const q=/^Following dependencies in model ([a-z0-9_-]{1,40}), does (.+?) (?:depend on|rely on|require|need) (.+?)\?$/iu.exec(input);
  const qi=/^Seguendo le dipendenze nel modello ([a-z0-9_-]{1,40}), (.+?) (?:dipende (?:da|dal|dalla|dai|dalle)|si appoggia (?:a|al|alla|ai|alle)|ha bisogno (?:di|del|della|dei|delle)) (.+?)\?$/iu.exec(input);
- if(q||qi){const m=q??qi,a=dialogueEntity(m[2]),b=dialogueEntity(m[3]);if(!a||!b||a===b)return null;return {kind:'QUERY',query:q?'In transitive model '+m[1].toLowerCase()+', does '+a+' depend on '+b+'?':'Nel modello transitivo '+m[1].toLowerCase()+', '+a+' dipende da '+b+'?'};}
+ if(q||qi){
+  const m=q??qi,b=dialogueEntity(m[3]);
+  const ref=(q?/^(?:the )?(?:(supported) )?subject of memory ([\w-]{1,90})$/iu:/^(?:il )?soggetto (supportato )?della memoria ([\w-]{1,90})$/iu).exec(m[2]);
+  if(ref)return b?{kind:'REFERENCE_QUERY',model:m[1].toLowerCase(),episodeId:ref[2],supported:!!ref[1],target:b,language:q?'en':'it'}:null;
+  const a=dialogueEntity(m[2]);if(!a||!b||a===b)return null;
+  return {kind:'QUERY',query:q?'In transitive model '+m[1].toLowerCase()+', does '+a+' depend on '+b+'?':'Nel modello transitivo '+m[1].toLowerCase()+', '+a+' dipende da '+b+'?'};
+ }
  const h=/^(?:(?:Correction|Correzione): )?(?:In model|Within model|Nel modello) ([a-z0-9_-]{1,40}), (.+)\.$/iu.exec(input);
  if(!h)return null;
  const model=h[1].toLowerCase(),clauses=h[2].split('; ');
@@ -1420,11 +1468,12 @@ export function acquireDialogueKnowledge(state,text,{principal='local',session='
 }
 export function answerDialogueKnowledge(state,text,now){
  const parsed=parseDialogueKnowledge(text);
+ if(parsed?.kind==='REFERENCE_QUERY'&&process.env.IKANT_COGNITION_MODE!=='LEGACY')return scopedDialogueDecision(text,state,now,false,true)?.answer??null;
  return parsed?.kind==='QUERY'?dialogueCompositionAnswer(parsed.query,state,now):null;
 }
 // One result owns both the structured epistemic decision and its exact answer.
 // The replay path recomputes from attributed state rather than trusting a label.
-function dialogueCompositionAnswer(msg,state,now,structured=false,replay=false){
+function dialogueCompositionAnswer(msg,state,now,structured=false,replay=false,unresolvedReference=false){
  if(!replay&&process.env.IKANT_COMPOSITION_MODE!=='ON')return null;
  const en=modelQueryEn.exec(msg),it=en?null:modelQueryIt.exec(msg);
  if(!en&&!it)return null;
@@ -1443,8 +1492,9 @@ function dialogueCompositionAnswer(msg,state,now,structured=false,replay=false){
     query_sha256:sha(msg),proof_answer_sha256:sha(value),answer_sha256:sha(value),support_count:supports.length,contrary_count:opposes.length,stale_count:new Set(stale.map(e=>e.family)).size,
     source_count:new Set([...supports,...opposes]).size,authority:0,external_truth:false}};
  };
- if(a===b||structured&&(!dialogueEntity(a)||!dialogueEntity(b)))return answer('UNKNOWN');
- const eligible=e=>e.sourceType!=='inference'&&!(state.revokedSourceAliases??[]).includes(e.key)&&!(e.sourceFingerprint&&(state.revokedSourceFingerprints??[]).includes(e.sourceFingerprint));
+ if(unresolvedReference||a===b||structured&&(!dialogueEntity(a)||!dialogueEntity(b)))return answer('UNKNOWN');
+ const activeMemory=new Set(activeMemoryEpisodes(state).map(e=>e.id));
+ const eligible=e=>e.sourceType!=='inference'&&(e.sourceType!=='memory'||activeMemory.has(e.sourceId))&&!(state.revokedSourceAliases??[]).includes(e.key)&&!(e.sourceFingerprint&&(state.revokedSourceFingerprints??[]).includes(e.sourceFingerprint));
  const live=e=>eligible(e)&&!sourceStale(e,finiteDate(now));
  const edges=[],expired=[];
  for(const c of Object.values(state.claims)){
@@ -1513,8 +1563,33 @@ function validEpistemicProjection(p){
   (p.status==='UNKNOWN'?(p.source_count===0):p.support_count>0)&&
   (p.status==='CONTESTED'?(p.contrary_count>0):p.contrary_count===0)&&(p.status==='UNKNOWN'||p.stale_count===0)&&p.authority===0&&p.external_truth===false;
 }
+// Explicit reference only: a memory can supply the subject of a new query.
+// The supported-subject variant asks epistemology to disambiguate, never to
+// guess an implicit human referent. Reuse the same proof owner (max 4 clauses).
+function resolveDialogueReference(parsed,state,now,replay){
+ const {model,episodeId,supported,target,language}=parsed;
+ const query=(a,b)=>language==='it'?'Nel modello transitivo '+model+', '+a+' dipende da '+b+'?':'In transitive model '+model+', does '+a+' depend on '+b+'?';
+ const episode=activeMemoryEpisodes(state).find(e=>e.id===episodeId);
+ const source=episode?parseDialogueKnowledge(episode.text):null;
+ const subjects=new Set();
+ if(source?.kind==='ASSERTION')for(const statement of source.statements){
+  const prefix=modelPrefix.exec(statement);
+  if(prefix?.[1].toLowerCase()!==model)continue;
+  const p=modelStatement(statement.slice(prefix[0].length));
+  if(!p)continue;
+  if(supported&&(!p.positive||dialogueCompositionAnswer(query(p.a,p.b),state,now,true,replay)?.projection.status!=='DERIVED'))continue;
+  subjects.add(p.a);
+ }
+ if(subjects.size!==1)return {query:query('reference-'+sha(episodeId).slice(0,16),target),unresolved:true,episodeId:null};
+ return {query:query([...subjects][0],target),unresolved:false,episodeId};
+}
 function scopedDialogueDecision(text,state,now,replay=false,allowNatural=true){
  const parsed=allowNatural?parseDialogueKnowledge(text):null;
+ if(parsed?.kind==='REFERENCE_QUERY'){
+  const ref=resolveDialogueReference(parsed,state,now,replay);
+  const answer=dialogueCompositionAnswer(ref.query,state,now,true,replay,ref.unresolved);
+  return answer?{...answer,referenceEpisode:ref.episodeId}:null;
+ }
  const query=parsed?.kind==='QUERY'?parsed.query:text;
  return dialogueCompositionAnswer(query,state,now,true,replay);
 }
@@ -1772,7 +1847,7 @@ export async function cognitiveTurn({text,state=null,principal='local',session='
     next.requestKeys??=[];
     next.requestKeys.push({id:requestId,fingerprint:requestFingerprint??sha(stable({text:msg,remember,shareMemoryWithProvider})),turn:next.turns});
   }
-  if(remember===true){const mem=recordMemory(next,{text:msg},principal,session);Object.assign(next,mem.state);}
+  if(remember===true){const mem=recordMemory(next,{text:msg,supports:scoped?.referenceEpisode?[scoped.referenceEpisode]:[]},principal,session);Object.assign(next,mem.state);}
   // The existing Node core owns regulation. This derives a read-only policy
   // from the same scoped state and its already-validated integration frame.
   const regulationPre=deriveSelfRegulation({state:next,integration:plan.integration,intent,feedbackBinding});

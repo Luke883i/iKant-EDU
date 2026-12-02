@@ -1,42 +1,35 @@
 {
   "schema": "ikant-roadmap-reconciliation/1",
-  "base_head": "a22433a1749662c31e218ddf0bd6109edcbf7242",
+  "base_head": "a497c4d45e4c25f71f635d663a4d9026aa2edfe2",
   "benchmark_blob": "4a8f5eaadbd49f91d8dd05fd2c691b5f6b9f9416",
   "candidate_blob": "4a8f5eaadbd49f91d8dd05fd2c691b5f6b9f9416",
   "source_status": "SESSION_PROPOSAL_REPORTED",
-  "origin": "Normalized current owner request for Cognizione ricorrente integrale after PR85, including C1000, reciprocal transformation, longitudinal recurrence, convergence, emergence and economy. The session proposal does not reproduce omitted canonical stages; gaps remain explicit.",
+  "origin": "Normalized current owner requests: qualify the abstraction-epistemology-memory triangle, demonstrate recurrent transformation and benefit with minimum sufficient complexity, run three 100k scenario domains, then continue within PR87 toward all CRI obligations. The session proposal does not restate omitted canonical obligations.",
   "authority": "PROPOSAL_ONLY_NO_APPROVAL",
   "relay": "REQUIRED_NOT_ATTESTED",
-  "selected": "RECURRENT_INTEGRAL_COGNITION",
-  "next_action": "Execute the exact candidate native trajectory and inherited CI; qualify integration in existing owners before any production or canonical promotion.",
+  "selected": "DIALOGUE_ABSTRACTION",
+  "next_action": "Replay the repaired knowledge triangle, run actual same-input factorial and longitudinal alternatives and validate the CRI_FULL evidence overlay; preserve all inherited obligations, remaining proposed edges and external gates. Close the generated architecture receipt against the final candidate tree.",
   "session": {
     "global": [],
     "reticulum": [
       {
-        "id": "RECURRENT_INTEGRAL_AND",
+        "id": "CRI_GO_LIVE_AND",
         "logic": "AND",
-        "leaves": [
-          "S01",
-          "S02",
-          "S03",
-          "L01",
-          "L02",
-          "L03",
-          "L04",
-          "L05",
-          "L06",
-          "L07",
-          "I01",
-          "I02",
-          "I03",
-          "I04",
-          "I05",
-          "G01",
-          "G02",
-          "G03",
-          "G04"
+        "families": [
+          "S",
+          "K",
+          "T",
+          "R",
+          "C",
+          "V",
+          "X",
+          "N",
+          "O",
+          "A",
+          "E",
+          "D"
         ],
-        "inherited": "All 14 complete-cognition leaves; external authority remains blocked"
+        "scope": "SESSION_PROPOSAL_NOT_CANONICAL_ADOPTION"
       }
     ],
     "local": [
@@ -44,10 +37,10 @@
         "id": "DIALOGUE_ABSTRACTION",
         "title": "Reciprocal abstraction, epistemology and memory",
         "needs": [],
-        "owner": "Existing core and faculties",
-        "positive": "Causal relevant abstraction and authorized knowledge reuse",
-        "negative": "Quotation, ambiguity, foreign or unauthorized data",
-        "rollback": "Disable experimental integration; preserve PR85",
+        "owner": "Existing core and facets",
+        "positive": "Qualify the six directed transformations; bounded grammar, revocation and causal answer evidence",
+        "negative": "Foreign scope, revoked source, missing or ambiguous concept",
+        "rollback": "Revert exact core and source successors",
         "status": "PROPOSED"
       },
       {
@@ -57,59 +50,21 @@
           "DIALOGUE_ABSTRACTION"
         ],
         "owner": "Existing core and StateVault",
-        "positive": "Matched trajectory and selective revocation",
-        "negative": "Resurrection or cross-context mixing",
-        "rollback": "Revert experimental consumer",
-        "status": "PROPOSED"
-      },
-      {
-        "id": "EPISTEMIC_REVISION",
-        "title": "Bounded reciprocal reflection and correction",
-        "needs": [
-          "COGNITIVE_CONTINUITY"
-        ],
-        "owner": "Existing revision and SelfLens owners",
-        "positive": "Bound partial revision preserves valid units and improves subsequent turns",
-        "negative": "Forged verdict or semantic regression",
-        "rollback": "Preserve PR85 policy",
+        "positive": "Three 100k native primitive domains, actual longitudinal turn and provider consent",
+        "negative": "Resurrection, loss of independent support, misleading scientific promotion",
+        "rollback": "Revert read-only projection; no state migration",
         "status": "PROPOSED"
       },
       {
         "id": "COGNITIVE_UTILITY",
-        "title": "Independent utility and emergence",
+        "title": "Independent utility and minimum sufficient cognitive complexity",
         "needs": [
-          "EPISTEMIC_REVISION"
+          "COGNITIVE_CONTINUITY"
         ],
-        "owner": "Independent reviewers and existing evaluation owner",
-        "positive": "Paired actual answers and longitudinal factorial effect",
-        "negative": "Synthetic oracle presented as independent benefit",
-        "rollback": "Withdraw unsupported result",
-        "status": "PROPOSED"
-      },
-      {
-        "id": "ADAPTIVE_ADMISSION",
-        "title": "Causal economy and direct noninferiority",
-        "needs": [
-          "COGNITIVE_UTILITY"
-        ],
-        "owner": "Existing evaluator and operator",
-        "positive": "Direct and chained comparisons; active subset, strata, calibration and cost",
-        "negative": "Transitive loss, dilution and unqualified admission",
+        "owner": "Independent evaluators and existing evaluator",
+        "positive": "Equal-information actual answers, factorial interaction, resource cost and direct noninferiority",
+        "negative": "Synthetic oracle agreement misrepresented as emergence",
         "rollback": "Retain COMPLETE reference",
-        "status": "PROPOSED"
-      },
-      {
-        "id": "RECURRENT_INTEGRAL_COGNITION",
-        "title": "Reciprocal recurrent integral cognition",
-        "needs": [
-          "DIALOGUE_ABSTRACTION",
-          "COGNITIVE_CONTINUITY",
-          "EPISTEMIC_REVISION"
-        ],
-        "owner": "Existing core, faculties and writer",
-        "positive": "All 19 new AND leaves plus predecessor gates",
-        "negative": "Second executive, unqualified causal claim or unsafe promotion",
-        "rollback": "No production activation; revert candidate",
         "status": "PROPOSED"
       }
     ]
@@ -145,15 +100,15 @@
         "fields": []
       },
       {
+        "id": "SESSION_ONLY:RETICULUM:CRI_GO_LIVE_AND",
+        "fields": []
+      },
+      {
         "id": "REPO_ONLY:RETICULUM:GLOBAL_STOP",
         "fields": []
       },
       {
         "id": "REPO_ONLY:RETICULUM:LOCAL_DEFERRED",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:RECURRENT_INTEGRAL_AND",
         "fields": []
       },
       {
@@ -165,16 +120,8 @@
         "fields": []
       },
       {
-        "id": "DIFF:LOCAL:ADAPTIVE_ADMISSION",
-        "fields": [
-          "covers",
-          "negative",
-          "owner",
-          "positive",
-          "rollback",
-          "scope",
-          "title"
-        ]
+        "id": "REPO_ONLY:LOCAL:ADAPTIVE_ADMISSION",
+        "fields": []
       },
       {
         "id": "REPO_ONLY:LOCAL:ARCHITECTURAL_CONTRACTION",
@@ -196,6 +143,7 @@
         "id": "DIFF:LOCAL:COGNITIVE_UTILITY",
         "fields": [
           "covers",
+          "needs",
           "negative",
           "owner",
           "positive",
@@ -217,23 +165,11 @@
         ]
       },
       {
-        "id": "DIFF:LOCAL:EPISTEMIC_REVISION",
-        "fields": [
-          "covers",
-          "negative",
-          "owner",
-          "positive",
-          "rollback",
-          "scope",
-          "title"
-        ]
-      },
-      {
-        "id": "REPO_ONLY:LOCAL:OPERATIONAL_DELIVERY",
+        "id": "REPO_ONLY:LOCAL:EPISTEMIC_REVISION",
         "fields": []
       },
       {
-        "id": "SESSION_ONLY:LOCAL:RECURRENT_INTEGRAL_COGNITION",
+        "id": "REPO_ONLY:LOCAL:OPERATIONAL_DELIVERY",
         "fields": []
       }
     ],
@@ -267,15 +203,15 @@
         "fields": []
       },
       {
+        "id": "SESSION_ONLY:RETICULUM:CRI_GO_LIVE_AND",
+        "fields": []
+      },
+      {
         "id": "REPO_ONLY:RETICULUM:GLOBAL_STOP",
         "fields": []
       },
       {
         "id": "REPO_ONLY:RETICULUM:LOCAL_DEFERRED",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:RECURRENT_INTEGRAL_AND",
         "fields": []
       },
       {
@@ -287,16 +223,8 @@
         "fields": []
       },
       {
-        "id": "DIFF:LOCAL:ADAPTIVE_ADMISSION",
-        "fields": [
-          "covers",
-          "negative",
-          "owner",
-          "positive",
-          "rollback",
-          "scope",
-          "title"
-        ]
+        "id": "REPO_ONLY:LOCAL:ADAPTIVE_ADMISSION",
+        "fields": []
       },
       {
         "id": "REPO_ONLY:LOCAL:ARCHITECTURAL_CONTRACTION",
@@ -318,6 +246,7 @@
         "id": "DIFF:LOCAL:COGNITIVE_UTILITY",
         "fields": [
           "covers",
+          "needs",
           "negative",
           "owner",
           "positive",
@@ -339,23 +268,11 @@
         ]
       },
       {
-        "id": "DIFF:LOCAL:EPISTEMIC_REVISION",
-        "fields": [
-          "covers",
-          "negative",
-          "owner",
-          "positive",
-          "rollback",
-          "scope",
-          "title"
-        ]
-      },
-      {
-        "id": "REPO_ONLY:LOCAL:OPERATIONAL_DELIVERY",
+        "id": "REPO_ONLY:LOCAL:EPISTEMIC_REVISION",
         "fields": []
       },
       {
-        "id": "SESSION_ONLY:LOCAL:RECURRENT_INTEGRAL_COGNITION",
+        "id": "REPO_ONLY:LOCAL:OPERATIONAL_DELIVERY",
         "fields": []
       }
     ],
@@ -363,124 +280,118 @@
   },
   "dispositions": [
     {
-      "id": "DIFF:LOCAL:ADAPTIVE_ADMISSION",
-      "action": "KEEP_GAP",
-      "reason": "New session proposal is not an accepted canonical change; retain this difference until target-native and external evidence supports owner review.",
-      "evidence": "contracts/recurrent-integral-cognition.json and unchanged canonical benchmark"
-    },
-    {
       "id": "DIFF:LOCAL:COGNITIVE_CONTINUITY",
       "action": "KEEP_GAP",
-      "reason": "New session proposal is not an accepted canonical change; retain this difference until target-native and external evidence supports owner review.",
-      "evidence": "contracts/recurrent-integral-cognition.json and unchanged canonical benchmark"
+      "reason": "The session proposal is not an accepted canonical change; retain this difference until target-native and external evidence supports independent review.",
+      "evidence": "contracts/knowledge-triangle.json and unchanged canonical benchmark"
     },
     {
       "id": "DIFF:LOCAL:COGNITIVE_UTILITY",
       "action": "KEEP_GAP",
-      "reason": "New session proposal is not an accepted canonical change; retain this difference until target-native and external evidence supports owner review.",
-      "evidence": "contracts/recurrent-integral-cognition.json and unchanged canonical benchmark"
+      "reason": "The session proposal is not an accepted canonical change; retain this difference until target-native and external evidence supports independent review.",
+      "evidence": "contracts/knowledge-triangle.json and unchanged canonical benchmark"
     },
     {
       "id": "DIFF:LOCAL:DIALOGUE_ABSTRACTION",
       "action": "KEEP_GAP",
-      "reason": "New session proposal is not an accepted canonical change; retain this difference until target-native and external evidence supports owner review.",
-      "evidence": "contracts/recurrent-integral-cognition.json and unchanged canonical benchmark"
-    },
-    {
-      "id": "DIFF:LOCAL:EPISTEMIC_REVISION",
-      "action": "KEEP_GAP",
-      "reason": "New session proposal is not an accepted canonical change; retain this difference until target-native and external evidence supports owner review.",
-      "evidence": "contracts/recurrent-integral-cognition.json and unchanged canonical benchmark"
+      "reason": "The session proposal is not an accepted canonical change; retain this difference until target-native and external evidence supports independent review.",
+      "evidence": "contracts/knowledge-triangle.json and unchanged canonical benchmark"
     },
     {
       "id": "REPO_ONLY:GLOBAL:K0",
       "action": "UPDATE_SESSION",
-      "reason": "Canonical obligations are preserved and must be relayed; the session proposal did not restate them.",
-      "evidence": "contracts/recurrent-integral-cognition.json and unchanged canonical benchmark"
+      "reason": "Canonical obligations are preserved and must be relayed; the normalized session proposal did not restate them.",
+      "evidence": "contracts/knowledge-triangle.json and unchanged canonical benchmark"
     },
     {
       "id": "REPO_ONLY:GLOBAL:K1",
       "action": "UPDATE_SESSION",
-      "reason": "Canonical obligations are preserved and must be relayed; the session proposal did not restate them.",
-      "evidence": "contracts/recurrent-integral-cognition.json and unchanged canonical benchmark"
+      "reason": "Canonical obligations are preserved and must be relayed; the normalized session proposal did not restate them.",
+      "evidence": "contracts/knowledge-triangle.json and unchanged canonical benchmark"
     },
     {
       "id": "REPO_ONLY:GLOBAL:K2",
       "action": "UPDATE_SESSION",
-      "reason": "Canonical obligations are preserved and must be relayed; the session proposal did not restate them.",
-      "evidence": "contracts/recurrent-integral-cognition.json and unchanged canonical benchmark"
+      "reason": "Canonical obligations are preserved and must be relayed; the normalized session proposal did not restate them.",
+      "evidence": "contracts/knowledge-triangle.json and unchanged canonical benchmark"
     },
     {
       "id": "REPO_ONLY:GLOBAL:K3",
       "action": "UPDATE_SESSION",
-      "reason": "Canonical obligations are preserved and must be relayed; the session proposal did not restate them.",
-      "evidence": "contracts/recurrent-integral-cognition.json and unchanged canonical benchmark"
+      "reason": "Canonical obligations are preserved and must be relayed; the normalized session proposal did not restate them.",
+      "evidence": "contracts/knowledge-triangle.json and unchanged canonical benchmark"
     },
     {
       "id": "REPO_ONLY:GLOBAL:K4",
       "action": "UPDATE_SESSION",
-      "reason": "Canonical obligations are preserved and must be relayed; the session proposal did not restate them.",
-      "evidence": "contracts/recurrent-integral-cognition.json and unchanged canonical benchmark"
+      "reason": "Canonical obligations are preserved and must be relayed; the normalized session proposal did not restate them.",
+      "evidence": "contracts/knowledge-triangle.json and unchanged canonical benchmark"
     },
     {
       "id": "REPO_ONLY:GLOBAL:K5",
       "action": "UPDATE_SESSION",
-      "reason": "Canonical obligations are preserved and must be relayed; the session proposal did not restate them.",
-      "evidence": "contracts/recurrent-integral-cognition.json and unchanged canonical benchmark"
+      "reason": "Canonical obligations are preserved and must be relayed; the normalized session proposal did not restate them.",
+      "evidence": "contracts/knowledge-triangle.json and unchanged canonical benchmark"
+    },
+    {
+      "id": "REPO_ONLY:LOCAL:ADAPTIVE_ADMISSION",
+      "action": "UPDATE_SESSION",
+      "reason": "Canonical obligations are preserved and must be relayed; the normalized session proposal did not restate them.",
+      "evidence": "contracts/knowledge-triangle.json and unchanged canonical benchmark"
     },
     {
       "id": "REPO_ONLY:LOCAL:ARCHITECTURAL_CONTRACTION",
       "action": "UPDATE_SESSION",
-      "reason": "Canonical obligations are preserved and must be relayed; the session proposal did not restate them.",
-      "evidence": "contracts/recurrent-integral-cognition.json and unchanged canonical benchmark"
+      "reason": "Canonical obligations are preserved and must be relayed; the normalized session proposal did not restate them.",
+      "evidence": "contracts/knowledge-triangle.json and unchanged canonical benchmark"
+    },
+    {
+      "id": "REPO_ONLY:LOCAL:EPISTEMIC_REVISION",
+      "action": "UPDATE_SESSION",
+      "reason": "Canonical obligations are preserved and must be relayed; the normalized session proposal did not restate them.",
+      "evidence": "contracts/knowledge-triangle.json and unchanged canonical benchmark"
     },
     {
       "id": "REPO_ONLY:LOCAL:OPERATIONAL_DELIVERY",
       "action": "UPDATE_SESSION",
-      "reason": "Canonical obligations are preserved and must be relayed; the session proposal did not restate them.",
-      "evidence": "contracts/recurrent-integral-cognition.json and unchanged canonical benchmark"
+      "reason": "Canonical obligations are preserved and must be relayed; the normalized session proposal did not restate them.",
+      "evidence": "contracts/knowledge-triangle.json and unchanged canonical benchmark"
     },
     {
       "id": "REPO_ONLY:RETICULUM:AUDIT4",
       "action": "UPDATE_SESSION",
-      "reason": "Canonical obligations are preserved and must be relayed; the session proposal did not restate them.",
-      "evidence": "contracts/recurrent-integral-cognition.json and unchanged canonical benchmark"
+      "reason": "Canonical obligations are preserved and must be relayed; the normalized session proposal did not restate them.",
+      "evidence": "contracts/knowledge-triangle.json and unchanged canonical benchmark"
     },
     {
       "id": "REPO_ONLY:RETICULUM:GLOBAL_STOP",
       "action": "UPDATE_SESSION",
-      "reason": "Canonical obligations are preserved and must be relayed; the session proposal did not restate them.",
-      "evidence": "contracts/recurrent-integral-cognition.json and unchanged canonical benchmark"
+      "reason": "Canonical obligations are preserved and must be relayed; the normalized session proposal did not restate them.",
+      "evidence": "contracts/knowledge-triangle.json and unchanged canonical benchmark"
     },
     {
       "id": "REPO_ONLY:RETICULUM:LOCAL_DEFERRED",
       "action": "UPDATE_SESSION",
-      "reason": "Canonical obligations are preserved and must be relayed; the session proposal did not restate them.",
-      "evidence": "contracts/recurrent-integral-cognition.json and unchanged canonical benchmark"
+      "reason": "Canonical obligations are preserved and must be relayed; the normalized session proposal did not restate them.",
+      "evidence": "contracts/knowledge-triangle.json and unchanged canonical benchmark"
     },
     {
       "id": "REPO_ONLY:RETICULUM:SOURCE_ORACLES",
       "action": "UPDATE_SESSION",
-      "reason": "Canonical obligations are preserved and must be relayed; the session proposal did not restate them.",
-      "evidence": "contracts/recurrent-integral-cognition.json and unchanged canonical benchmark"
+      "reason": "Canonical obligations are preserved and must be relayed; the normalized session proposal did not restate them.",
+      "evidence": "contracts/knowledge-triangle.json and unchanged canonical benchmark"
     },
     {
       "id": "REPO_ONLY:RETICULUM:TYPED_AND",
       "action": "UPDATE_SESSION",
-      "reason": "Canonical obligations are preserved and must be relayed; the session proposal did not restate them.",
-      "evidence": "contracts/recurrent-integral-cognition.json and unchanged canonical benchmark"
+      "reason": "Canonical obligations are preserved and must be relayed; the normalized session proposal did not restate them.",
+      "evidence": "contracts/knowledge-triangle.json and unchanged canonical benchmark"
     },
     {
-      "id": "SESSION_ONLY:LOCAL:RECURRENT_INTEGRAL_COGNITION",
+      "id": "SESSION_ONLY:RETICULUM:CRI_GO_LIVE_AND",
       "action": "KEEP_GAP",
-      "reason": "New session proposal is not an accepted canonical change; retain this difference until target-native and external evidence supports owner review.",
-      "evidence": "contracts/recurrent-integral-cognition.json and unchanged canonical benchmark"
-    },
-    {
-      "id": "SESSION_ONLY:RETICULUM:RECURRENT_INTEGRAL_AND",
-      "action": "KEEP_GAP",
-      "reason": "New session proposal is not an accepted canonical change; retain this difference until target-native and external evidence supports owner review.",
-      "evidence": "contracts/recurrent-integral-cognition.json and unchanged canonical benchmark"
+      "reason": "The session proposal is not an accepted canonical change; retain this difference until target-native and external evidence supports independent review.",
+      "evidence": "contracts/knowledge-triangle.json and unchanged canonical benchmark"
     }
   ],
   "source_decisions": []

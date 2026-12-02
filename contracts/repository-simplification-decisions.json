@@ -3213,5 +3213,57 @@
         "reason": "Exact source successor for complete cognition and bounded adaptive experimentation; historical identities, oracles and external gates retained."
       }
     ]
+  },
+  "knowledge_triangle_source_transitions": {
+    "schema": "ikant-knowledge-triangle-source-transitions/1",
+    "source_base_sha": "a497c4d45e4c25f71f635d663a4d9026aa2edfe2",
+    "status": "SOURCE_SCOPED_PENDING_FINAL_SHA_NATIVE",
+    "external_release": "BLOCKED_EXTERNAL",
+    "files": [
+      {
+        "path": "src/core.mjs",
+        "baseline_blob_sha": "5d9c39fc64a8e68df87a972f8c1b698bc98043d3",
+        "previous_active_blob_sha": "c9354bf1f1bb0ca9c0f53927ab0236860cd3799d",
+        "allowed_blob_sha": "05708983c734356f67f466d1c4610cc5b785a4e2",
+        "reason": "Exact source successor for revocation-aware cognitive memory; preserve inherited behavior and historical identity."
+      },
+      {
+        "path": "src/cognitive-backlog.mjs",
+        "baseline_blob_sha": "59f28900a594336979bb104b1faad8d34230c9da",
+        "previous_active_blob_sha": "3e429ff0e7ed73cd6f26d6082887aa9bbf075be3",
+        "allowed_blob_sha": "f73666381156aca59e577c30fced7628f77fb311",
+        "reason": "Exact source successor for revocation-aware cognitive memory; preserve inherited behavior and historical identity."
+      },
+      {
+        "path": "contracts/functional-access.json",
+        "previous_active_blob_sha": "c4fbd152e0db663b524b9d2a30efeb1a8f124900",
+        "allowed_blob_sha": "c4cd3c0e5cfceb4411fd45ffb2306c4f660c4a46",
+        "reason": "Exact source successor for revocation-aware cognitive memory; preserve inherited behavior and historical identity."
+      },
+      {
+        "path": "contracts/surface-unification.json",
+        "previous_active_blob_sha": "fb7b3dc2540a426d8c49ae090ee24597ab27b08d",
+        "allowed_blob_sha": "f3024dd3f35fb6284e08a215e0426df1400eabf3",
+        "reason": "Exact source successor for revocation-aware cognitive memory; preserve inherited behavior and historical identity."
+      },
+      {
+        "path": "contracts/decision-control-admission.json",
+        "previous_active_blob_sha": "e4f4e14acb6f14d58d32f6329999aa0fd18699a9",
+        "allowed_blob_sha": "4a81a820dcb848c33b3e2352a3993e1f8209ef87",
+        "reason": "Exact source successor for revocation-aware cognitive memory; preserve inherited behavior and historical identity."
+      },
+      {
+        "path": "scripts/decision-control-contract-check.mjs",
+        "previous_active_blob_sha": "47e15ff05f96faf4fca40eada6c5e1c6d7db4e55",
+        "allowed_blob_sha": "c913514c5803f1a506bf3c7cb685f3434a3e9eef",
+        "reason": "Exact source successor for revocation-aware cognitive memory; preserve inherited behavior and historical identity."
+      },
+      {
+        "path": "test/decision-control-contract.test.mjs",
+        "previous_active_blob_sha": "23ffd2920c99a0583146f799351999ab96c8caf0",
+        "allowed_blob_sha": "685e1588b3bdfd95375cc38365d291c9df3ed255",
+        "reason": "Exact source successor for revocation-aware cognitive memory; preserve inherited behavior and historical identity."
+      }
+    ]
   }
 }
