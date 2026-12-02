@@ -10,8 +10,8 @@
     "contracts/complete-cognition.json": "3fc9bd8122754f082039aa9921d713a4b5e8c60b",
     "contracts/recurrent-integral-cognition.json": "2dde2350c0c62238350c3f7e4090ec312e742e37",
     "contracts/canonical-roadmap.json": "4a8f5eaadbd49f91d8dd05fd2c691b5f6b9f9416",
-    "contracts/knowledge-triangle.json": "cd9d672150a85e5e330044a44fb391f2cdfe3f62",
-    "src/core.mjs": "3445eb9fd6a0b41a354f56765d0a2b744dbfac65",
+    "contracts/knowledge-triangle.json": "7b3feeffa93fb5501b59aea6e2f374df93e0cb1b",
+    "src/core.mjs": "2a7205d3c2742bdf4546db04c0327fb8890cfcc0",
     "scripts/complete-cognition-evaluation.mjs": "0a2b7b9841fee07dc59d88f2921e0b8948ea92f6",
     "scripts/knowledge-triangle-factorial.mjs": "359376c476853f5fe8f57b4d89629b68b91db71a"
   },
@@ -327,5 +327,11 @@
     "contract_blob": "78d975ff600a810b744f19f7cb1f44a0427a16cf",
     "core_blob": "05708983c734356f67f466d1c4610cc5b785a4e2",
     "triangle_blob": "11e6fb4f6aff96735272419951d62e3377f770b9"
+  },
+  "recurrent_reflection_source_epoch": {
+    "head": "220763f0860d4e75422291bb6ad2563639e6079e",
+    "contract_blob": "a387f1478a082c2b713dd57be6f34cb28798c1d9",
+    "core_blob": "3445eb9fd6a0b41a354f56765d0a2b744dbfac65",
+    "triangle_blob": "cd9d672150a85e5e330044a44fb391f2cdfe3f62"
   }
 }

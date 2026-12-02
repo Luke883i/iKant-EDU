@@ -811,7 +811,7 @@ export function deriveSelfLens(state,{principal='local',session='default',now=ne
 // The facets below are public, bounded, privacy-preserving control observations.
 export function integrateCognitiveFrame({state,intent,psyche,now,ablateGraph=false,perception=null,ablateFaculties={},epistemicProjection=null,epistemicAnswer=null,cognitionMode='LEGACY'}={}) {
   if (!state || !intent || !psyche) throw new TypeError('cognitive frame requires actual inputs');
-  const memory=retrieveGraph(state,intent.original,{ablateGraph});
+  const memory=retrieveGraph(state,epistemicProjection?.counterfactual_revision?revisionRequest(intent.original)?.[1]??intent.original:intent.original,{ablateGraph});
   const claims=turnClaimSummary(state,now??new Date().toISOString(),epistemicProjection);
   const error=clamp(state.self.prediction_error);
   const semantic=semanticConcepts(intent.original,{ablate:ablateFaculties.semantic===true});
@@ -1402,6 +1402,7 @@ const modelEntity=s=>s.normalize('NFC').toLowerCase().trim().replace(/^(?:the |a
 const modelQueryEn=new RegExp('^In transitive model ([a-zA-Z0-9_-]{1,40})( with parts| with constraints)?, does '+MODEL_ENTITY+' depend on '+MODEL_ENTITY+'\\?$','iu');
 const modelQueryIt=new RegExp('^Nel modello transitivo ([a-zA-Z0-9_-]{1,40}), '+MODEL_ENTITY+' dipende da '+MODEL_ENTITY+'\\?$','iu');
 const modelPrefix=/^(?:In model|Nel modello) ([a-zA-Z0-9_-]{1,40}), /iu;
+const revisionRequest=text=>/^(.+\?) (?:Without source family|Senza la famiglia fonte) ([a-f0-9]{64})\.$/u.exec(text);
 const modelStatementRules=[
  [new RegExp('^'+MODEL_ENTITY+' (does not depend on|depends on) '+MODEL_ENTITY+'\\.$','iu'),'DEPENDS_ON',m=>!m[2].toLowerCase().startsWith('does not')],
  [new RegExp('^'+MODEL_ENTITY+' (is not part of|is part of) '+MODEL_ENTITY+'\\.$','iu'),'PART_OF',m=>!m[2].toLowerCase().includes('not')],
@@ -1561,7 +1562,15 @@ function validEpistemicProjection(p){
   [p.support_count,p.contrary_count,p.source_count,p.stale_count].every(x=>Number.isSafeInteger(x)&&x>=0&&x<=128)&&
   p.source_count>=Math.max(p.support_count,p.contrary_count)&&p.source_count<=p.support_count+p.contrary_count&&
   (p.status==='UNKNOWN'?(p.source_count===0):p.support_count>0)&&
-  (p.status==='CONTESTED'?(p.contrary_count>0):p.contrary_count===0)&&(p.status==='UNKNOWN'||p.stale_count===0)&&p.authority===0&&p.external_truth===false;
+  (p.status==='CONTESTED'?(p.contrary_count>0):p.contrary_count===0)&&(p.status==='UNKNOWN'||p.stale_count===0)&&p.authority===0&&p.external_truth===false&&
+  (p.counterfactual_revision===undefined||validCounterfactualRevision(p));
+}
+function validCounterfactualRevision(p){
+ const c=p.counterfactual_revision;
+ return !!c&&Object.keys(c).sort().join('|')==='authority|external_truth|extra_proofs|family_sha256|outcome|schema'&&
+  c.schema==='ikant-counterfactual-epistemic-revision/1'&&SOURCE_FINGERPRINT.test(c.family_sha256)&&
+  ['DERIVED','UNKNOWN','CONTESTED','NOT_QUALIFIABLE'].includes(c.outcome)&&c.authority===0&&c.external_truth===false&&
+  c.extra_proofs===(c.outcome==='NOT_QUALIFIABLE'?0:1)&&(c.extra_proofs===0||p.status==='DERIVED');
 }
 // Explicit reference only: a memory can supply the subject of a new query.
 // The supported-subject variant asks epistemology to disambiguate, never to
@@ -1583,7 +1592,36 @@ function resolveDialogueReference(parsed,state,now,replay){
  if(subjects.size!==1)return {query:query('reference-'+sha(episodeId).slice(0,16),target),unresolved:true,episodeId:null};
  return {query:query([...subjects][0],target),unresolved:false,episodeId};
 }
-function scopedDialogueDecision(text,state,now,replay=false,allowNatural=true){
+// Explicit bounded source-family hypothesis; the initial proof is reused. The
+// shadow transition never reaches StateVault and its tombstones are discarded.
+function scopedDialogueDecision(text,state,now,replay=false,allowNatural=true,revisionScope=null){
+ if(revisionScope){
+  const match=revisionRequest(text);
+  if(match){
+   const [,query,fingerprint]=match,en=modelQueryEn.exec(query),it=en?null:modelQueryIt.exec(query);
+   if(!en&&!it||en?.[2])return null;
+   const base=dialogueCompositionAnswer(query,state,now,true,replay);
+   if(!base)return null;
+   const active=new Set(activeMemoryEpisodes(state).map(e=>e.id));
+   const family=Object.values(state.claims).filter(c=>modelPrefix.exec(c.statement)?.[1]?.toLowerCase()===base.projection.model)
+    .flatMap(c=>[...c.supports,...c.contradictions]).filter(e=>e.sourceFingerprint===fingerprint);
+   const eligible=e=>e.sourceType!=='inference'&&(e.sourceType!=='memory'||active.has(e.sourceId))&&
+    !(state.revokedSourceAliases??[]).includes(e.key)&&!(state.revokedSourceFingerprints??[]).includes(fingerprint)&&!sourceStale(e,finiteDate(now));
+   let after=null;
+   if(base.projection.status==='DERIVED'&&family.length&&family.every(eligible)){
+    let shadow=null;
+    try{shadow=retractSourceFamily(state,{sourceFingerprint:fingerprint},revisionScope.principal,revisionScope.session).state;}
+    catch(e){if(!['SOURCE_TOMBSTONE_CAPACITY','SOURCE_ALIAS_TOMBSTONE_CAPACITY'].includes(e.message))throw e;}
+    if(shadow)after=dialogueCompositionAnswer(query,shadow,now,true,replay).projection.status;
+   }
+   const outcome=after??'NOT_QUALIFIABLE';
+   const notes=it?{DERIVED:'Senza la famiglia fonte, la derivazione resta supportata.',UNKNOWN:'Senza la famiglia fonte, il supporto non e stabilito; questo non significa falsita.',CONTESTED:'Senza la famiglia fonte, la conclusione risulta contestata; il supporto non e stabilito.',NOT_QUALIFIABLE:'La verifica controfattuale non e qualificabile con queste evidenze.'}:{DERIVED:'Without the source family, the derivation remains supported.',UNKNOWN:'Without the source family, support is not established; this does not mean falsity.',CONTESTED:'Without the source family, the conclusion is contested; clean support is not established.',NOT_QUALIFIABLE:'The counterfactual cannot be qualified with this evidence.'};
+   const answer=base.answer+' '+notes[outcome]+(it?' Nessuna fonte e stata realmente revocata.':' No source was actually revoked.');
+   const counterfactual_revision={schema:'ikant-counterfactual-epistemic-revision/1',family_sha256:fingerprint,outcome,extra_proofs:after===null?0:1,authority:0,external_truth:false};
+   return {answer,projection:{...base.projection,query_sha256:sha(text),proof_answer_sha256:sha(answer),answer_sha256:sha(answer),counterfactual_revision}};
+  }
+ }
+
  const parsed=allowNatural?parseDialogueKnowledge(text):null;
  if(parsed?.kind==='REFERENCE_QUERY'){
   const ref=resolveDialogueReference(parsed,state,now,replay);
@@ -1818,9 +1856,10 @@ export async function cognitiveTurn({text,state=null,principal='local',session='
   if(dialogueLearned)Object.assign(next,dialogueLearned.state);
   const cognitionMode=cognitionExperimentMode();
   const coherent=process.env.IKANT_COGNITION_MODE!=='LEGACY'&&(cognitionMode!=='LEGACY'||dialogueEnabled);
-  const scoped=coherent&&!perception.present&&feedback===null?scopedDialogueDecision(msg,next,now,false,dialogueEnabled):null;
+  const revisionScope=cognitionMode==='COMPLETE'&&dialogueEnabled&&process.env.IKANT_EPISTEMIC_REVISION_MODE==='ON'&&remember!==true?{principal,session}:null;
+  const scoped=coherent&&!perception.present&&feedback===null?scopedDialogueDecision(msg,next,now,false,dialogueEnabled,revisionScope):null;
   const epistemicProjection=scoped?.projection??null;
-  const attention=retrieveGraph(next,intent.original);
+  const attention=retrieveGraph(next,epistemicProjection?.counterfactual_revision?revisionRequest(intent.original)?.[1]??intent.original:intent.original);
   const claims=turnClaimSummary(next,now,epistemicProjection);
   const input={state:next,intent,psyche,now,perception,epistemicProjection,epistemicAnswer:scoped?.answer??null,cognitionMode:scoped&&cognitionMode==='LEGACY'?'COMPLETE':cognitionMode};
   const baselineControl=evaluateCausalLesion(input,{ablateReticulum,ablateFaculties,ablateCognitiveDelta});
@@ -1919,7 +1958,9 @@ export function verifyLocalTurnReceipt({state,result,text,media=null,principal='
   if (!validateCognitiveIntegration(result?.integration) || !validateCentralCoherence(result?.central_coherence))return false;
   const p=result.integration.epistemic_projection;
   if(p){
-   const replay=scopedDialogueDecision(ensureText(text),state,p.as_of,true);
+   const revisionScope=p.counterfactual_revision?{principal,session}:null;
+   if(revisionScope&&(result.provider_executed!==false||result.memory?.opt_in_requested!==false||result.integration.cognition_policy?.mode!=='COMPLETE'))return false;
+   const replay=scopedDialogueDecision(ensureText(text),state,p.as_of,true,true,revisionScope);
    if(!replay)return false;
    const delivered=localCognitiveAnswer(replay.answer,result.integration,result.intent.language);
    if(stable({...replay.projection,answer_sha256:sha(delivered)})!==stable(p)||delivered!==result.answer||

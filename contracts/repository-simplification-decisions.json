@@ -3337,5 +3337,84 @@
         "reason": "Preserve the historical handoff transition oracle while verifying the exact current guide successor."
       }
     ]
+  },
+  "counterfactual_revision_source_transitions": {
+    "schema": "ikant-counterfactual-revision-source-transitions/1",
+    "source_base_sha": "220763f0860d4e75422291bb6ad2563639e6079e",
+    "status": "SOURCE_SCOPED_PENDING_FINAL_SHA_NATIVE",
+    "external_release": "BLOCKED_EXTERNAL",
+    "files": [
+      {
+        "path": "src/core.mjs",
+        "baseline_blob_sha": "5d9c39fc64a8e68df87a972f8c1b698bc98043d3",
+        "previous_active_blob_sha": "3445eb9fd6a0b41a354f56765d0a2b744dbfac65",
+        "allowed_blob_sha": "2a7205d3c2742bdf4546db04c0327fb8890cfcc0",
+        "reason": "Exact bounded counterfactual revision successor; preserve inherited behavior, local handoff and source authority."
+      },
+      {
+        "path": "src/cognitive-backlog.mjs",
+        "baseline_blob_sha": "59f28900a594336979bb104b1faad8d34230c9da",
+        "previous_active_blob_sha": "e2dd8f2ab4bb6967e4c458cbd244cb63ac975ca8",
+        "allowed_blob_sha": "c422d83ff0d7fa150193fbe5105d3df389505539",
+        "reason": "Exact bounded counterfactual revision successor; preserve inherited behavior, local handoff and source authority."
+      },
+      {
+        "path": "project/PROMPT.md",
+        "baseline_blob_sha": "31707ebf44ea52d27b8f5e1bcc044c7b08ea79bf",
+        "previous_active_blob_sha": "14a2b9504f4a40b48394b0a21d7d624c9c5a0921",
+        "allowed_blob_sha": "9e9dbbfdfe97be666b2e67c7ef4f8893d22571d6",
+        "reason": "Exact bounded counterfactual revision successor; preserve inherited behavior, local handoff and source authority."
+      },
+      {
+        "path": "project/ONESHELL_PRESENTATION.md",
+        "baseline_blob_sha": "ef56b9099340031e412a060e0d0c13bd7a0caeef",
+        "previous_active_blob_sha": "899c6eb97b92eff0db3cef7ed37afb349ed790e7",
+        "allowed_blob_sha": "24304da2f1f74e4498acee39f2049c76914a86ae",
+        "reason": "Exact bounded counterfactual revision successor; preserve inherited behavior, local handoff and source authority."
+      },
+      {
+        "path": "project/INSTALL_SESSION_CHAT.md",
+        "baseline_blob_sha": "f669f490c692591fb4af97da50513a2ba5af8cd3",
+        "previous_active_blob_sha": "2057fc016078050c8dc35cde56b5c45fcaf04991",
+        "allowed_blob_sha": "11201a075a3dafc1a4917249f0946923f5f2f330",
+        "reason": "Exact bounded counterfactual revision successor; preserve inherited behavior, local handoff and source authority."
+      },
+      {
+        "path": "contracts/decision-control-admission.json",
+        "previous_active_blob_sha": "65569e2476adb61f653d733f9ad4d673c40d980a",
+        "allowed_blob_sha": "974557fe17e5eeca3224d66fa18b12361f1ee353",
+        "reason": "Exact bounded counterfactual revision successor; preserve inherited behavior, local handoff and source authority."
+      },
+      {
+        "path": "scripts/decision-control-contract-check.mjs",
+        "previous_active_blob_sha": "8d6f3c4b9b80152bd18d6aa7cfee7f5e198f1eb3",
+        "allowed_blob_sha": "39147f47339a7b37ec73d30082bc46a642ec7afc",
+        "reason": "Exact bounded counterfactual revision successor; preserve inherited behavior, local handoff and source authority."
+      },
+      {
+        "path": "test/decision-control-contract.test.mjs",
+        "previous_active_blob_sha": "890ad070e471d448232d39310b42a838a495aebd",
+        "allowed_blob_sha": "22aae1b05ce3a24ec3bfa52a94b4115abd0a5b74",
+        "reason": "Exact bounded counterfactual revision successor; preserve inherited behavior, local handoff and source authority."
+      },
+      {
+        "path": "contracts/functional-access.json",
+        "previous_active_blob_sha": "1b601eb5083926e7cc6f244f138de3d5553b931e",
+        "allowed_blob_sha": "781245d3e0854f10a2bbdd63e85575ead3ce4014",
+        "reason": "Exact bounded counterfactual revision successor; preserve inherited behavior, local handoff and source authority."
+      },
+      {
+        "path": "contracts/surface-unification.json",
+        "previous_active_blob_sha": "674c36b2b678bfff82122644ee2e819dd8fac55f",
+        "allowed_blob_sha": "e274fcbb771aa2a4de811db832bf9bef9b6e4a13",
+        "reason": "Exact bounded counterfactual revision successor; preserve inherited behavior, local handoff and source authority."
+      },
+      {
+        "path": "test/central-self-handoff-coherence.test.mjs",
+        "previous_active_blob_sha": "515b5cdcba7d0c179ca05fd222d6f3e74d57da75",
+        "allowed_blob_sha": "ac14cc2956a01cb5e2f373b6e543a8872a37d00e",
+        "reason": "Exact bounded counterfactual revision successor; preserve inherited behavior, local handoff and source authority."
+      }
+    ]
   }
 }

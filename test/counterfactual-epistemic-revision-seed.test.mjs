@@ -4,6 +4,8 @@ import {readFileSync,writeFileSync,mkdtempSync,rmSync} from 'node:fs';
 import {join} from 'node:path';
 import {tmpdir} from 'node:os';
 import {createHash} from 'node:crypto';
+import {execFileSync} from 'node:child_process';
+import {fileURLToPath} from 'node:url';
 const file=new URL('../contracts/counterfactual-epistemic-revision.json',import.meta.url);
 const read=p=>JSON.parse(readFileSync(p,'utf8'));
 const blob=p=>{const b=readFileSync(new URL(p,import.meta.url));return createHash('sha1').update('blob '+b.length+'\0').update(b).digest('hex');};
@@ -13,7 +15,7 @@ function validate(c){
  assert.deepEqual(c.activation,{implemented:false,enabled:false,future_default:'OFF',auto_admission:false,future_pr_created:false});
  assert.deepEqual(c.budget,{new_runtime_modules:0,new_executives:0,new_writers:0,new_providers:0,new_persisted_fields:0,extra_full_turns:0,extra_provider_calls:0,extra_scoped_proofs_max:1});
  assert.equal(c.predecessor.pr,88);assert.equal(c.predecessor.base,'c0c7f80a9629aeed9ce9cf989550029b22b6798b');
- assert.equal(c.predecessor.core_blob,blob('../src/core.mjs'));assert.equal(c.predecessor.native_reflection_test_blob,blob('./recurrent-reflection.test.mjs'));
+ assert.equal(c.predecessor.core_blob,execFileSync('git',['rev-parse','220763f0860d4e75422291bb6ad2563639e6079e:src/core.mjs'],{cwd:fileURLToPath(new URL('../',import.meta.url)),encoding:'utf8'}).trim());assert.equal(c.predecessor.native_reflection_test_blob,blob('./recurrent-reflection.test.mjs'));
  assert.equal(c.owners.turn,'src/core.mjs::cognitiveTurn');assert.equal(c.owners.writer,'src/store.mjs::StateVault');assert.match(c.owners.proof,/scopedDialogueDecision \/ dialogueCompositionAnswer/);assert.match(c.owners.hypothesis,/isolated hypothetical state/);
  assert.deepEqual(Object.keys(c.outcomes).sort(),['CONTESTED','DERIVED','NOT_QUALIFIABLE','UNKNOWN']);assert.match(c.outcomes.UNKNOWN,/not falsity/);
  assert.deepEqual(c.leaves.map(x=>x.id),['S','K','V','R','T','C','X','N_E_D_O_A']);
