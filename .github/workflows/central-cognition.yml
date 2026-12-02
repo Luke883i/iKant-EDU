@@ -1,0 +1,53 @@
+name: Complete Cognition Assurance
+on:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  cognition:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    outputs:
+      summary: ${{ steps.campaign.outputs.summary }}
+      duties: ${{ steps.campaign.outputs.duties }}
+      graphs: ${{ steps.campaign.outputs.graphs }}
+      issue: ${{ steps.native.outputs.issue }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci --ignore-scripts
+      - name: Native cognition and actual answer contrasts
+        id: native
+        shell: bash
+        run: |
+          set +e
+          node --test test/complete-cognition.test.mjs > "$RUNNER_TEMP/complete-native.log" 2>&1
+          rc=$?
+          cat "$RUNNER_TEMP/complete-native.log"
+          issue="$(grep -m1 '^not ok ' "$RUNNER_TEMP/complete-native.log" | cut -c 1-140)"
+          detail="$(grep -m1 'error:' "$RUNNER_TEMP/complete-native.log" | tr -cd '[:print:]' | cut -c 1-100)"
+          printf 'issue=%s\n' "${issue:-NONE} $detail" >> "$GITHUB_OUTPUT"
+          exit "$rc"
+      - name: Generated joint duty contrasts
+        id: campaign
+        shell: bash
+        run: |
+          set -o pipefail
+          node scripts/complete-cognition-campaign.mjs | tee "$RUNNER_TEMP/complete-cognition.log"
+          grep -o 'COMPLETE_COGNITION [0-9/]*' "$RUNNER_TEMP/complete-cognition.log" | sed 's/COMPLETE_COGNITION /summary=/' >> "$GITHUB_OUTPUT"
+          grep -o 'COMPLETE_DUTIES [0-9/]*' "$RUNNER_TEMP/complete-cognition.log" | sed 's/COMPLETE_DUTIES /duties=/' >> "$GITHUB_OUTPUT"
+          grep -o 'COMPLETE_GRAPHS [0-9/]*' "$RUNNER_TEMP/complete-cognition.log" | sed 's/COMPLETE_GRAPHS /graphs=/' >> "$GITHUB_OUTPUT"
+      - name: Physical lesions and neutral restoration
+        run: node scripts/complete-cognition-falsify.mjs
+  witness:
+    needs: cognition
+    if: always()
+    name: "Cognition ${{ needs.cognition.outputs.summary }} duties ${{ needs.cognition.outputs.duties }} graphs ${{ needs.cognition.outputs.graphs }} / ${{ needs.cognition.outputs.issue }}"
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo 'Bounded source and runtime assurance, not independent utility or rollout.'

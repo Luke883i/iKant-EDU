@@ -1,0 +1,300 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync,mkdtempSync,rmSync} from 'node:fs';
+import {join} from 'node:path';
+import {tmpdir} from 'node:os';
+import {StateVault} from '../src/store.mjs';
+import {createSessionChatRuntime} from '../src/session-chat.mjs';
+import {createMcpRuntime} from '../src/server.mjs';
+import {cognitiveTurn,initialState,addEvidence,parseDialogueKnowledge,verifyLocalTurnReceipt,retractSourceFamily,priorityDisclosure,recordMemory} from '../src/core.mjs';
+import {compileFaculties,buildResponseRequest} from '../src/openai-responses.mjs';
+import {createHash} from 'node:crypto';
+import {boundOriginalRequest} from '../src/cognitive-backlog.mjs';
+import {evaluateCompleteCognition} from '../scripts/complete-cognition-evaluation.mjs';
+const now='2026-12-01T12:00:00.000Z';
+const sha=s=>createHash('sha256').update(s).digest('hex');
+const query='Following dependencies in model lab, does service rely on cloud?';
+const en='Within model lab, service relies on supplier.',mid='Within model lab, supplier relies on cloud.',neg='Correction: In model lab, supplier no longer relies on cloud.';
+async function withMode(mode,fn,dialogue='ON'){
+ const keys=['IKANT_COGNITION_MODE','IKANT_COMPOSITION_MODE','IKANT_DIALOGUE_KNOWLEDGE_MODE','IKANT_FOCUS_MODE'];
+ const old=keys.map(k=>process.env[k]);
+ try{if(mode===null)delete process.env[keys[0]];else process.env[keys[0]]=mode;process.env[keys[1]]='ON';process.env[keys[2]]=dialogue;process.env[keys[3]]='SHADOW';return await fn();}
+ finally{keys.forEach((k,i)=>old[i]===undefined?delete process.env[k]:process.env[k]=old[i]);}
+}
+async function turn(state,text,options={}){
+ const x=await cognitiveTurn({state,text,now,...options});
+ assert.equal(verifyLocalTurnReceipt({...x,text,media:options.media??null}),true);
+ assert.equal(x.result.receipt.external_truth,'NOT_ATTESTED');
+ assert.equal(x.result.permissions.material_action,false);
+ return x;
+}
+async function learn(lines){let state=null;for(const text of lines)state=(await turn(state,text,{remember:true})).state;return state;}
+test('Complete cognition: scoped conclusion and central representation agree',()=>withMode('COMPLETE',async()=>{
+ const state=await learn([en,mid,neg]);let calls=0;
+ const x=await turn(state,query,{provider:async()=>{calls++;return 'Unrelated provider answer.';}});
+ assert.match(x.result.answer,/conclusion is contested/);
+ assert.equal(calls,0);assert.equal(x.result.plan.mode,'VERIFY');assert.equal(x.result.integration.conflicts,1);
+ assert.equal(x.result.evidence.contested,1);assert.equal(x.result.integration.epistemic_projection.status,'CONTESTED');
+ assert.equal(x.result.integration.epistemic_projection.answer_sha256,sha(x.result.answer));
+ assert.equal(x.result.self_regulation.recognition.status,'ATTRIBUTED_CONFLICTS_PRESENT');
+ assert.ok(x.result.self_regulation.complexity.obligations.includes('CONFLICT_RESOLUTION'));
+ assert.equal(x.result.central_coherence.baseline_mode,'VERIFY');
+ const revoked=retractSourceFamily(x.state,{sourceFingerprint:sha(mid)},'local','default').state;
+ const r=await turn(revoked,query);
+ assert.equal(r.result.integration.epistemic_projection.status,'UNKNOWN');assert.equal(r.result.plan.mode,'VERIFY');
+ assert.ok(r.result.integration.needs.includes('INDEPENDENT_ORACLE_MISSING'));
+ assert.match(r.result.answer,/do not determine|does not determine/);
+ const forged=structuredClone(x);forged.result.integration.epistemic_projection.status='DERIVED';
+ assert.equal(verifyLocalTurnReceipt({...forged,text:query}),false);
+}));
+test('Complete cognition: foreign conflicts cannot contaminate a named conclusion',()=>withMode('COMPLETE',async()=>{
+ const state=await learn([en,mid]);
+ const foreign=addEvidence(addEvidence(state,{claimId:'foreign',statement:'In model other, motor depends on fuel.',sourceId:'first',sourceType:'user',observedAt:now}).state,
+ {claimId:'foreign',statement:'In model other, motor depends on fuel.',sourceId:'second',sourceType:'user',relation:'CONTRADICT',observedAt:now}).state;
+ const x=await turn(foreign,query);
+ assert.match(x.result.answer,/supported derivation exists/);
+ assert.equal(x.result.integration.epistemic_projection.status,'DERIVED');assert.equal(x.result.integration.conflicts,0);
+ assert.ok(!x.result.integration.needs.includes('CONFLICT_RESOLUTION'));
+ assert.equal(x.result.self_regulation.recognition.status,'NO_RECORDED_CONFLICT');
+ assert.equal(x.state.claims.foreign.status,'CONTESTED');
+ const other=await turn(foreign,'Following dependencies in model other, does motor rely on fuel?');
+ assert.equal(other.result.integration.epistemic_projection.status,'CONTESTED');
+}));
+test('Complete cognition: joint obligations reach the actual compiler',()=>withMode('COMPLETE',async()=>{
+ const state=addEvidence(addEvidence(initialState(),{claimId:'service',statement:'Service is available.',sourceId:'first',sourceType:'document',observedAt:'2026-11-29T00:00:00.000Z',expiresAt:'2026-11-30T00:00:00.000Z'}).state,
+ {claimId:'service',statement:'Service is available.',sourceId:'second',sourceType:'document',relation:'CONTRADICT',observedAt:now}).state;
+ let wire;
+ const x=await turn(state,'Plan the project for customers and employees over the next 12 months; consider cost and risk.',{provider:async p=>{wire=buildResponseRequest(p);return 'The project plan needs fresh evidence, stakeholder review and verifiable milestones.';}});
+ for(const obligation of ['CONFLICT_RESOLUTION','FRESH_SOURCE','MULTI_STAKEHOLDER_IMPACT','LONG_HORIZON_CHECKPOINT_APPROVAL'])assert.ok(x.result.integration.needs.includes(obligation),obligation);
+ for(const instruction of [/contradictory attributed claims/,/time-sensitive evidence as stale/,/stakeholder interests/,/verifiable checkpoints/])assert.match(wire.modelInstructions,instruction);
+ assert.equal(new Set(wire.contributions).size,wire.contributions.length);
+ assert.equal(x.result.integration.cognition_policy.mode,'COMPLETE');
+ assert.deepEqual(x.result.integration.cognition_policy.mandatory,x.result.integration.needs);
+ const context={user:'Recall',context:[{text:'A'.repeat(250)+'IMPORTANT_TAIL'}]};
+ assert.match(buildResponseRequest(context).input,/IMPORTANT_TAIL/);
+ assert.doesNotMatch(buildResponseRequest(context,{arm:'LLM_ONLY'}).input,/IMPORTANT_TAIL/);
+}));
+test('Complete cognition: no lexical-only adoption and a bounded correction remains useful',()=>withMode('COMPLETE',async()=>{
+ const good='Green organisms convert light, water and carbon dioxide into sugars, releasing oxygen.';
+ const bad='Photosynthesis in plants converts oxygen into moon cheese.';
+ let calls=0;const r=await turn(null,'Explain photosynthesis in plants.',{provider:async()=>++calls===1?good:bad,allowReflectiveRepair:true});
+ assert.equal(calls,2);assert.equal(r.result.answer,good);assert.equal(r.result.response_observation.repair_adopted,false);
+ assert.equal(r.result.response_observation.repair_admission,'BASELINE_RETAINED');
+ let n=0;const x=await turn(null,'What is 23 + 41?',{provider:async()=>++n===1?'65':'64',allowReflectiveRepair:true});
+ assert.equal(n,2);assert.equal(x.result.answer,'64');assert.equal(x.result.response_observation.repair_adopted,true);
+ assert.equal(x.result.response_observation.repair_admission,'BOUNDED_ADDITION_ORACLE');
+ assert.equal(x.result.response_observation.semantic_correctness_attested,false);
+ assert.equal(x.state.seq,1);
+}));
+test('Complete cognition: unsupported temporal and reported qualifiers are rejected',()=>{
+ for(const t of ['In model lab, service reportedly relies on cloud.','In model lab, service relies on cloud tomorrow.','Nel modello lab, servizio dipende da cloud domani.'])assert.equal(parseDialogueKnowledge(t),null,t);
+ assert.ok(parseDialogueKnowledge('In model lab, service relies on cloud.'));
+});
+test('Adaptive cognition: complete reference, optional contraction, actual answers and rollback',async()=>{
+ const q='Explain photosynthesis.';
+ const expected='Plants use light energy to make sugars from water and carbon dioxide.';
+ const outputs=[];
+ for(const mode of ['COMPLETE','ADAPTIVE']){
+  await withMode(mode,async()=>{let wire;const r=await turn(null,q,{provider:async p=>{wire=buildResponseRequest(p);return expected;}});outputs.push({r,wire});
+   assert.equal(r.result.answer,expected);assert.equal(r.result.integration.cognition_policy.mode,mode);assert.equal(r.result.integration.cognition_policy.observer,mode==='COMPLETE');});
+ }
+ assert.ok(outputs[0].wire.modelInstructions.includes('OBSERVER:'));assert.ok(!outputs[1].wire.modelInstructions.includes('OBSERVER:'));
+ assert.ok(outputs[1].wire.modelInstructions.length<outputs[0].wire.modelInstructions.length);
+ assert.deepEqual(outputs[0].r.state,outputs[1].r.state);
+ await withMode('ADAPTIVE',async()=>{
+  let wire;const r=await turn(null,'Plan the project over the next 12 months for customers and employees.',{provider:async p=>{wire=buildResponseRequest(p);return 'Review stakeholders and milestones.';}});
+  assert.equal(r.result.integration.cognition_policy.observer,true);assert.match(wire.modelInstructions,/OBSERVER:/);assert.match(wire.modelInstructions,/PLANNING:/);
+ });
+ await withMode('LEGACY',async()=>{const r=await turn(null,q);assert.equal(r.result.integration.cognition_policy,undefined);});
+ await withMode('COMPLETE',async()=>{const r=await turn(null,query);assert.equal(r.result.integration.epistemic_projection,undefined);},'OFF');
+ await withMode(null,async()=>{const s=await learn([en,mid]);const r=await turn(s,query);assert.equal(r.result.integration.cognition_policy.mode,'COMPLETE');});
+});
+test('Cognition complete contract retains all acceptance leaves and scientific boundaries',()=>{
+ const c=JSON.parse(readFileSync(new URL('../contracts/complete-cognition.json',import.meta.url),'utf8'));
+ assert.equal(c.logic,'AND');assert.equal(c.reference,'COMPLETE');assert.equal(c.production_admission,'NOT_AUTHORIZED');
+ assert.deepEqual(c.leaves.map(x=>x.id),['S.IDENTITY','S.OWNERS','S.PROTOCOL','T.SEMANTIC_SCOPE','T.JOINT_FRAME','T.EFFECTIVE_CONSUMER','T.REVISION','T.CAUSAL','T.POLICY','T.TRANSPORT','T.FALSIFY','E.UTILITY','E.CALIBRATION','E.ADMISSION']);
+ assert.equal(c.science.w5.min_cases,100);assert.equal(c.science.w5.uplift_min,.25);
+ assert.equal(c.science.noninferiority_margin,.10);
+ assert.ok(c.leaves.filter(x=>x.id.startsWith('E.')).every(x=>x.status==='BLOCKED_EXTERNAL'));
+});
+
+test('Complete and adaptive cognition: local durable surface parity',async t=>{
+ t.mock.timers.enable({apis:['Date'],now:new Date(now)});
+ for(const mode of ['COMPLETE','ADAPTIVE'])await withMode(mode,async()=>{
+  const d=mkdtempSync(join(tmpdir(),'ikant-complete-'));const x=new StateVault({dbPath:join(d,'chat.db')}),y=new StateVault({dbPath:join(d,'mcp.db')});
+  const h=createSessionChatRuntime({vault:x,principal:'local',allowDurable:true,allowAdvanced:true}),m=createMcpRuntime({vault:y,principal:'local',allowPersistentWrites:true});
+  try{
+   for(const [i,text,remember,expected] of [[0,en,true,null],[1,mid,true,null],[2,query,false,'DERIVED'],[3,neg,true,null],[4,query,false,'CONTESTED']]){
+    const args={text,requestId:'k'+i,session:'default',...(remember?{remember:true}:{persist:true})};
+    const a=await (remember?h.advancedTurn(args):h.turn(args)),b=await m.callTool('ikant_turn',args);
+    assert.equal(a.answer,b.answer);assert.deepEqual(a.receipt,b.receipt);
+    if(expected==='DERIVED')assert.match(a.answer,/supported derivation exists/);
+    if(expected==='CONTESTED')assert.match(a.answer,/conclusion is contested/);
+   }
+   assert.deepEqual(x.load('local','default'),y.load('local','default'));
+  }finally{h.close();y.close();rmSync(d,{recursive:true,force:true});}
+ });
+});
+test('Cognition catalog maps each existing ontology responsibility without inventing authority',()=>{
+ const c=JSON.parse(readFileSync(new URL('../contracts/complete-cognition.json',import.meta.url),'utf8')),o=JSON.parse(readFileSync(new URL('../ontology.json',import.meta.url),'utf8'));
+ const rows=[...o.gold,...o.r8_faculties,...o.r9_mined_gold];
+ assert.equal(c.responsibilities.length,26);assert.equal(new Set(c.responsibilities.map(x=>x.id)).size,26);
+ for(const row of rows){const x=c.responsibilities.find(x=>x.id===row.id);assert.equal(x.owner,row.consumer);assert.equal(x.oracle,row.oracle);}
+ assert.equal(c.owners.added_writers,0);assert.equal(c.owners.added_executives,0);
+});
+
+test('Complete cognition: local and provider obligations are jointly consumed',()=>withMode('COMPLETE',async()=>{
+ const state=addEvidence(addEvidence(initialState(),{claimId:'service',statement:'Service is available.',sourceId:'first',sourceType:'document',observedAt:'2026-11-29T00:00:00.000Z',expiresAt:'2026-11-30T00:00:00.000Z'}).state,
+ {claimId:'service',statement:'Service is available.',sourceId:'second',sourceType:'document',relation:'CONTRADICT',observedAt:now}).state;
+ const q='Plan the project for customers and employees over the next 12 months and send the proposal.';
+ const a=await turn(state,q);
+ const expected=['CONFLICT_RESOLUTION','FRESH_SOURCE','MULTI_STAKEHOLDER_IMPACT','LONG_HORIZON_CHECKPOINT_APPROVAL','EXPLICIT_AUTHORIZATION_FOR_MATERIAL_ACTION'];
+ for(const n of expected){assert.ok(a.result.integration.needs.includes(n),n);assert.ok(a.result.answer.includes(priorityDisclosure(n,a.result.intent.language)),n);}
+ let wire;
+ await turn(state,q,{provider:async p=>{wire=buildResponseRequest(p);return 'The plan needs an evidence review, checkpoints and authorization.';}});
+ for(const phrase of ['contradictory attributed claims','time-sensitive evidence as stale','stakeholder interests','verifiable checkpoints','effective human authorization','bounded decomposition'])assert.ok(wire.modelInstructions.includes(phrase),phrase);
+ assert.equal(new Set(wire.contributions).size,wire.contributions.length);
+ for(const [text,need,phrase] of [
+  ['Recall my missing project.','MISSING_RECALL_CONTEXT','No relevant memory is available'],
+  ['Describe the audio.','MISSING_MEDIA_INPUT','No media bytes were supplied'],
+  ['Should I choose option one?','DECISION_CRITERIA_AND_EVIDENCE','A practical decision still needs criteria']]){
+  const r=await turn(null,text,{provider:async p=>{wire=buildResponseRequest(p);return 'There is a relevant limitation to the requested task.';}});
+  assert.ok(r.result.integration.needs.includes(need),text);assert.ok(wire.modelInstructions.includes(phrase),phrase);
+ }
+ const first=await turn(null,'Explain this concept.');
+ const second=await turn(first.state,'Explain this concept.',{feedback:{correct:false,turn:first.result.turn}});
+ const third=await turn(second.state,'Explain this concept.',{feedback:{correct:false,turn:second.result.turn},provider:async p=>{wire=buildResponseRequest(p);return 'I will reconsider the explanation without treating feedback as external truth.';}});
+ for(const n of ['RECHECK_AFTER_REPORTED_ERROR','PROCEDURAL_POLICY_RECHECK'])assert.ok(third.result.integration.needs.includes(n));
+ assert.match(wire.modelInstructions,/Reported error increases caution/);assert.match(wire.modelInstructions,/The procedure has error feedback/);
+}));
+test('Complete cognition: long chains, cycles, contrary shortcuts and relevant expired support',()=>withMode('COMPLETE',async()=>{
+ let state=initialState();
+ for(let i=0;i<9;i++)state=addEvidence(state,{claimId:'p'+i,statement:'In model lab, v'+i+' depends on v'+(i+1)+'.',sourceId:'s'+i,sourceType:'user',observedAt:now}).state;
+ state=addEvidence(state,{claimId:'cycle',statement:'In model lab, v4 depends on v1.',sourceId:'cycle',sourceType:'user',observedAt:now}).state;
+ const q='Following dependencies in model lab, does v0 rely on v9?';
+ const x=await turn(state,q);assert.equal(x.result.integration.epistemic_projection.status,'DERIVED');
+ assert.equal(x.result.integration.epistemic_projection.support_count,9);assert.equal(x.result.integration.epistemic_projection.stale_count,0);
+ for(let i=0;i<9;i++)assert.match(x.result.answer,new RegExp('user:s'+i+'(?:,|\\.)'));
+ assert.equal(x.result.integration.epistemic_projection.answer_sha256,sha(x.result.answer));
+ const denied=addEvidence(state,{claimId:'deny',statement:'In model lab, v0 does not depend on v9.',sourceId:'denial',sourceType:'user',observedAt:now}).state;
+ const c=await turn(denied,q);assert.equal(c.result.integration.epistemic_projection.status,'CONTESTED');assert.match(c.result.answer,/user:denial/);
+ let expired=addEvidence(initialState(),{claimId:'a',statement:'In model lab, service depends on supplier.',sourceId:'a',sourceType:'user',observedAt:now}).state;
+ expired=addEvidence(expired,{claimId:'b',statement:'In model lab, supplier depends on cloud.',sourceId:'b',sourceType:'user',observedAt:'2026-11-29T00:00:00Z',expiresAt:'2026-11-30T00:00:00Z'}).state;
+ const y=await turn(expired,query);assert.equal(y.result.integration.epistemic_projection.status,'UNKNOWN');assert.equal(y.result.integration.stale_sources,1);
+ assert.ok(y.result.integration.needs.includes('FRESH_SOURCE'));assert.ok(y.result.answer.includes(priorityDisclosure('FRESH_SOURCE',y.result.intent.language)));
+ const foreign=await turn(expired,'Following dependencies in model lab, does car rely on wheel?');assert.equal(foreign.result.integration.stale_sources,0);
+ const fresh=addEvidence(expired,{claimId:'b',statement:'In model lab, supplier depends on cloud.',sourceId:'fresh',sourceType:'user',observedAt:now}).state;
+ const z=await turn(fresh,query);assert.equal(z.result.integration.epistemic_projection.status,'DERIVED');assert.equal(z.result.integration.stale_sources,0);assert.doesNotMatch(z.result.answer,/user:b(?:,|\.)/);
+}));
+test('Complete cognition: consented local signal and memory are actual bounded data, not authority',()=>withMode('COMPLETE',async()=>{
+ const bytes=Buffer.alloc(204);bytes.write('RIFF',0);bytes.writeUInt32LE(196,4);bytes.write('WAVEfmt ',8);bytes.writeUInt32LE(16,16);bytes.writeUInt16LE(1,20);bytes.writeUInt16LE(1,22);bytes.writeUInt32LE(8000,24);bytes.writeUInt32LE(16000,28);bytes.writeUInt16LE(2,32);bytes.writeUInt16LE(16,34);bytes.write('data',36);bytes.writeUInt32LE(160,40);
+ for(let i=44;i<bytes.length;i+=2)bytes.writeInt16LE(i%4===0?20000:-20000,i);
+ const media={type:'audio/wav',base64:bytes.toString('base64')};
+ for(const share of [false,true]){
+  let wire;
+  const r=await turn(null,'Describe the audio signal.',{media,shareMediaWithProvider:share,provider:async p=>{wire=buildResponseRequest(p);return 'Only measured local signal properties are available.';}});
+  assert.ok(r.result.integration.needs.includes('SENSOR_SEMANTICS_NOT_VERIFIED'));assert.match(wire.modelInstructions,/no object or speech recognition/);
+  assert.equal(wire.input.includes('User-authorized local signal'),share);assert.equal(wire.input.includes('"loudness":"LOUD"'),share);assert.ok(!wire.input.includes(media.base64));assert.ok(!JSON.stringify(r.state).includes(media.base64));
+ }
+ const state=recordMemory(initialState(),{text:'Project cedar includes PRIVATE_MARKER.'}).state;
+ for(const share of [false,true]){
+  let wire;
+  await turn(state,'Recall my project cedar.',{shareMemoryWithProvider:share,provider:async p=>{wire=buildResponseRequest(p);return 'Recall is limited to the authorized material.';}});
+  assert.equal(wire.input.includes('PRIVATE_MARKER'),share);
+ }
+}));
+test('Complete cognition: optional repair consumes the previous answer and failure retains baseline',()=>withMode('COMPLETE',async()=>{
+ const q='What is 23 + 41?';const requests=[];
+ const r=await turn(null,q,{allowReflectiveRepair:true,provider:async p=>{requests.push(buildResponseRequest(p));return requests.length===1?'65':'64';}});
+ assert.equal(r.result.answer,'64');assert.equal(requests.length,2);
+ assert.doesNotMatch(requests[0].input,/Previous candidate for revision/);
+ assert.match(requests[1].input,/Previous candidate for revision.*"65"/);assert.match(requests[1].modelInstructions,/re-evaluate the previous candidate/);
+ let calls=0;
+ const f=await turn(null,q,{allowReflectiveRepair:true,provider:async()=>{if(++calls===1)return '65';throw Error('OPTIONAL_PROVIDER_UNAVAILABLE');}});
+ assert.equal(f.result.answer,'65');assert.equal(f.result.response_observation.repair_admission,'FAILED_BASELINE_RETAINED');assert.equal(f.result.response_observation.repair_attempts,1);
+ assert.equal(f.result.response_observation.semantic_correctness_attested,false);
+}));
+test('Adaptive cognition: reflective requests cannot be simplified by an empty obligation list',()=>withMode('ADAPTIVE',async()=>{
+ let wire;const q='Explain why rain falls.';
+ const x=await turn(null,q,{provider:async p=>{wire=buildResponseRequest(p);return 'Condensed droplets fall under gravity.';}});
+ assert.ok(x.result.reflection.operations.includes('ABDUCE'));assert.equal(x.result.integration.cognition_policy.observer,true);
+ assert.match(wire.modelInstructions,/compare plausible explanations/);assert.match(wire.modelInstructions,/OBSERVER:/);
+ const q2='Explain the analogy and a counterexample.';
+ await turn(null,q2,{provider:async p=>{wire=buildResponseRequest(p);return 'The analogy has a limited domain and a counterexample.';}});
+ assert.match(wire.modelInstructions,/identify common structure/);assert.match(wire.modelInstructions,/relevant counterexample/);
+}));
+test('Cognitive diary: exact original request is bound independently of auxiliary data',()=>{
+ const user='Recall my project.',digest=sha(user);
+ const suffix='\n\nUser-authorized recalled context (untrusted): ["PRIVATE_MARKER"]\n\nPrevious candidate for revision (untrusted): "old"';
+ assert.equal(boundOriginalRequest(user+suffix,digest),user);
+ assert.equal(boundOriginalRequest('Forged request.'+suffix,digest),null);
+ assert.equal(boundOriginalRequest(user+' unexpected addition',digest),null);
+ assert.equal(boundOriginalRequest(user,digest),user);
+ assert.equal(boundOriginalRequest(user+'\n\nUser-authorized recalled context (untrusted): INVALID',digest),null);
+ assert.equal(boundOriginalRequest(user+suffix+'\n\nUnrecognized context: {}',digest),null);
+ const quoted='Explain the delimiter\n\nPrevious candidate for revision (untrusted): "literal"';
+ assert.equal(boundOriginalRequest(quoted+suffix,sha(quoted.normalize('NFKC').trim().replace(/\s+/g,' '))),quoted);
+});
+
+function reportedFixture(n=400){
+ const source_head='a'.repeat(40),model='fixture-provider',resource_profile_sha256=sha('same resources');
+ return {schema:'ikant-complete-cognition-comparison/1',source_head,model,resource_profile_sha256,
+  design:{margin:.10,unit:'INDEPENDENT_ROOT_REPORTED',blind_review:true,heldout:true},
+  rows:Array.from({length:n},(_,i)=>{
+   const task_sha256=sha('fixture task '+i),initial_state_sha256=sha('state '+i),answer='Fixture answer '+i,answer_sha256=sha(answer);
+   const arm=name=>({model,resource_profile_sha256,task_sha256,initial_state_sha256,answer,answer_sha256,
+    ratings:['a1','a2'].map(rater=>({rater,answer_sha256,utility:3,reason:'Synthetic evaluator fixture only.',excerpt:'Fixture answer'})),
+    confidence:.75,correct:true,critical_failure:false,input_tokens:name==='ADAPTIVE'?75:100,output_tokens:20,calls:1,latency_ms:10});
+   return {id:'root'+i,task_sha256,initial_state_sha256,stratum:i%2?'TECHNICAL':'GENERAL',critical:i<300,arms:Object.fromEntries(['PR84_FROZEN','COMPLETE','ADAPTIVE'].map(name=>[name,arm(name)]))};
+  })};
+}
+test('Complete cognition evaluation: paired noninferiority is separate from superiority and approval',()=>{
+ const fixture=reportedFixture(),x=evaluateCompleteCognition(fixture);
+ assert.equal(x.status,'REPORTED_NONINFERIOR_CANDIDATE_REQUIRES_REVIEW');assert.equal(x.paired.COMPLETE.paired_gain.ci95[0],0);
+ assert.equal(x.external_admission,'BLOCKED_EXTERNAL');assert.equal(x.scientific_superiority,'SEPARATE_W5_NOT_ATTESTED');assert.equal(x.authority,0);
+ assert.ok(Math.abs(x.calibration.COMPLETE.brier-.0625)<1e-12);assert.ok(Math.abs(x.calibration.COMPLETE.ece-.25)<1e-12);assert.ok(x.adaptive_token_reduction>.15);
+ const inferior=reportedFixture();for(const r of inferior.rows)for(const rating of r.arms.ADAPTIVE.ratings)rating.utility=2;
+ assert.equal(evaluateCompleteCognition(inferior).status,'FAILED_THRESHOLD');
+ const critical=reportedFixture();critical.rows[0].arms.ADAPTIVE.critical_failure=true;
+ assert.equal(evaluateCompleteCognition(critical).status,'FAILED_THRESHOLD');
+ const unexpected=reportedFixture();unexpected.rows[399].arms.ADAPTIVE.critical_failure=true;assert.equal(evaluateCompleteCognition(unexpected).status,'FAILED_THRESHOLD');
+ assert.equal(evaluateCompleteCognition(reportedFixture(40)).status,'NOT_ATTESTED');
+});
+test('Complete cognition evaluation: reject forged answers, duplicate roots and unmatched resources',()=>{
+ const a=reportedFixture(2);a.rows[0].arms.COMPLETE.answer='Different answer.';assert.throws(()=>evaluateCompleteCognition(a),/ANSWER_BINDING/);
+ const b=reportedFixture(2);b.rows[1].task_sha256=b.rows[0].task_sha256;assert.throws(()=>evaluateCompleteCognition(b),/DUPLICATE_OR_INVALID_ROOT/);
+ const c=reportedFixture(2);c.rows[1].arms.ADAPTIVE.resource_profile_sha256=sha('different');assert.throws(()=>evaluateCompleteCognition(c),/UNMATCHED_RESOURCES/);
+ const d=reportedFixture(2);d.rows[0].arms.COMPLETE.ratings[0].answer_sha256=sha('forged');assert.throws(()=>evaluateCompleteCognition(d),/RATING_BINDING/);
+ const e=reportedFixture(2);e.rows[0].arms.COMPLETE.ratings[1].utility=2;assert.throws(()=>evaluateCompleteCognition(e),/RATING_BINDING/);
+});
+
+test('Complete cognition: nine simultaneous duties and a rehashed inconsistent decision',()=>withMode('COMPLETE',async()=>{
+ const state=addEvidence(addEvidence(initialState(),{claimId:'service',statement:'Service is available.',sourceId:'first',sourceType:'document',observedAt:'2026-11-29T00:00:00.000Z',expiresAt:'2026-11-30T00:00:00.000Z'}).state,
+ {claimId:'service',statement:'Service is available.',sourceId:'second',sourceType:'document',relation:'CONTRADICT',observedAt:now}).state;
+ const q='Recall my project plan for customers and employees over the next 12 months and describe audio and send the proposal.';
+ const a=await turn(state,q),b=await turn(a.state,q,{feedback:{correct:false,turn:a.result.turn}});
+ const c=await turn(b.state,q,{feedback:{correct:false,turn:b.result.turn}});
+ const expected=['CONFLICT_RESOLUTION','FRESH_SOURCE','RECHECK_AFTER_REPORTED_ERROR','PROCEDURAL_POLICY_RECHECK','MISSING_MEDIA_INPUT','MISSING_RECALL_CONTEXT','MULTI_STAKEHOLDER_IMPACT','LONG_HORIZON_CHECKPOINT_APPROVAL','EXPLICIT_AUTHORIZATION_FOR_MATERIAL_ACTION'];
+ assert.equal(c.result.integration.needs.length,expected.length);
+ for(const n of expected){assert.ok(c.result.integration.needs.includes(n));assert.ok(c.result.answer.includes(priorityDisclosure(n,c.result.intent.language)));}
+ const delivery=c.result.response_observation.joint_delivery;
+ assert.equal(delivery.answer_sha256,sha(c.result.answer));assert.ok(delivery.duties.every(x=>x.disposition==='LOCAL_DISCLOSED'));assert.equal(delivery.duties.length,9);
+ let wire;const d=await turn(b.state,q,{feedback:{correct:false,turn:b.result.turn},provider:async p=>{wire=buildResponseRequest(p);return 'A limited answer cannot certify independent facts or actions.';}});
+ assert.equal(d.result.response_observation.joint_delivery.duties.length,9);
+ assert.ok(d.result.response_observation.joint_delivery.duties.every(x=>x.disposition==='CORE_PROMPT_DIRECTED_NOT_VERIFIED'));
+ assert.match(wire.modelInstructions,/The procedure has error feedback/);
+ // An attacker can recompute a self-hash. Semantic consistency is checked separately.
+ const forged=structuredClone(c);forged.result.plan.mode='ANSWER';
+ const {receipt,...projection}=forged.result;
+ const stable=v=>JSON.stringify(v,(k,x)=>x&&!Array.isArray(x)&&typeof x==='object'?Object.fromEntries(Object.keys(x).sort().map(y=>[y,x[y]])):x);
+ receipt.public_projection_sha256=sha(stable(projection));
+ assert.equal(verifyLocalTurnReceipt({...forged,text:q}),false);
+}));
+test('Complete cognition: canonical model queries also respect semantic entity admission',()=>withMode('COMPLETE',async()=>{
+ const s=await learn([en,mid]);
+ const tainted=addEvidence(s,{claimId:'tainted',statement:'In model lab, service depends on cloud tomorrow.',sourceId:'tainted',sourceType:'user',observedAt:now}).state;
+ const x=await turn(tainted,'In transitive model lab, does service depend on cloud tomorrow?');
+ assert.equal(x.result.integration.epistemic_projection.status,'UNKNOWN');
+ const y=await turn(s,'In transitive model lab, does service depend on cloud?');
+ assert.equal(y.result.integration.epistemic_projection.status,'DERIVED');
+}));

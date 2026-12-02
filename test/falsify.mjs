@@ -234,7 +234,7 @@ const mutations=[
  ['v6_provider_output_guard','src/openai-responses.mjs','if(!text.trim())','if(false)','V6 explicit operator opt-in and fail closed'],
  ['v6_provider_output_cap','src/openai-responses.mjs','if(text.length>20000)','if(false)','V6 explicit operator opt-in and fail closed'],
  ['v6_causal_overclaim','src/paired-llm.mjs',"causal_benefit:'NOT_ATTESTED'","causal_benefit:'PROVEN'",'V6 paired protocol reaches real consumer'],
- ['edu_host_plan','src/openai-responses.mjs',"f.long_horizon===true && prompt.mode==='LONG_HORIZON_PLAN'","false && prompt.mode==='LONG_HORIZON_PLAN'",'EDU P0: actual core schema propagates planning'],
+ ['edu_host_plan','src/openai-responses.mjs',"f.long_horizon===true && (prompt.mode==='LONG_HORIZON_PLAN'||control.needs?.includes('LONG_HORIZON_CHECKPOINT_APPROVAL'))","false",'EDU P0: actual core schema propagates planning'],
  ['edu_host_false_model','src/session-chat.mjs',"host_model:'NOT_ATTESTED'","host_model:'HOST_PROVEN'",'EDU P0: source-verified Host linguistic relay'],
  ['edu_host_challenge','src/session-chat.mjs','e.challenge!==pending.challenge','false','EDU P0 negative: forged completion'],
  ['edu_host_owner','src/session-chat.mjs',"hostIngressAccepted(raw,a.text,sourceReceipt):hostIngressBlank('ALREADY_APPLIED')","hostIngressBlank('HOST_OWNER_BYPASS'):hostIngressBlank('ALREADY_APPLIED')",'EDU P0: source-verified Host linguistic relay'],

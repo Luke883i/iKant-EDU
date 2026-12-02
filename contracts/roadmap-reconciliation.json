@@ -1,14 +1,14 @@
 {
   "schema": "ikant-roadmap-reconciliation/1",
-  "base_head": "a1de0c22ef591d4710f3684240ddef902046ba39",
+  "base_head": "7523774dac35d007602c4cd0a7d692b4df76bb21",
   "benchmark_blob": "4a8f5eaadbd49f91d8dd05fd2c691b5f6b9f9416",
   "candidate_blob": "4a8f5eaadbd49f91d8dd05fd2c691b5f6b9f9416",
   "source_status": "SESSION_PROPOSAL_REPORTED",
-  "origin": "Normalized current user request: deliver the first three canonical capabilities together in one semantic PR. Local rows enriched from canonical benchmark; other global and local obligations are not restated in the request, and are explicitly retained.",
+  "origin": "Normalized current owner request: complete cognition, repair PR84 findings, jointly qualify utility and adaptive admission; distinguish engineering experimentation, noninferiority and independent superiority. Existing canonical rows are used as explicit benchmark context; omitted obligations remain visible.",
   "authority": "PROPOSAL_ONLY_NO_APPROVAL",
   "relay": "REQUIRED_NOT_ATTESTED",
-  "selected": "DIALOGUE_KNOWLEDGE_LIFECYCLE",
-  "next_action": "Verify the bounded joint candidate on this Git base, report residual gaps and preserve all three canonical statuses until complete evidence is available. Reconcile again after new HEAD or merge.",
+  "selected": "COMPLETE_COGNITION",
+  "next_action": "Verify the scoped actual turn and all inherited gates; retain the open scientific and owner decisions and unclosed predecessor generalization.",
   "session": {
     "global": [],
     "reticulum": [],
@@ -29,7 +29,8 @@
         ],
         "scope": "SOURCE + TARGET_RUNTIME",
         "status": "PROPOSED",
-        "delivery_group": "DIALOGUE_KNOWLEDGE_LIFECYCLE"
+        "delivery_group": "COMPLETE_COGNITION",
+        "acceptance_policy": "Repair audited coherence findings; no promotion of general predecessor capability."
       },
       {
         "id": "COGNITIVE_CONTINUITY",
@@ -48,7 +49,8 @@
         ],
         "scope": "SOURCE + TARGET_RUNTIME",
         "status": "PROPOSED",
-        "delivery_group": "DIALOGUE_KNOWLEDGE_LIFECYCLE"
+        "delivery_group": "COMPLETE_COGNITION",
+        "acceptance_policy": "Repair audited coherence findings; no promotion of general predecessor capability."
       },
       {
         "id": "EPISTEMIC_REVISION",
@@ -67,7 +69,48 @@
         ],
         "scope": "SOURCE + TARGET_RUNTIME",
         "status": "PROPOSED",
-        "delivery_group": "DIALOGUE_KNOWLEDGE_LIFECYCLE"
+        "delivery_group": "COMPLETE_COGNITION",
+        "acceptance_policy": "Repair audited coherence findings; no promotion of general predecessor capability."
+      },
+      {
+        "id": "COGNITIVE_UTILITY",
+        "title": "Qualificazione dell'utilità cognitiva",
+        "needs": [
+          "EPISTEMIC_REVISION"
+        ],
+        "owner": "Local research owner and independent evaluators",
+        "positive": "Preregister held-out tasks and margins; compare actual answers against same LLM, memory/RAG, deterministic and post-PR82 baselines; preserve W4/W5 six-arm gates and costs.",
+        "negative": "Synthetic fixtures, self-scoring or label parity cannot establish independent noninferiority or superiority.",
+        "rollback": "Withdraw unsupported claims; retain bounded experiments.",
+        "covers": [
+          "4.7",
+          "K5"
+        ],
+        "scope": "SOURCE + TARGET_RUNTIME",
+        "status": "PROPOSED",
+        "delivery_group": "COMPLETE_COGNITION",
+        "acceptance_policy": "Engineering experiment permitted; noninferiority for ordinary admission; independent superiority retained as separate W5 obligation."
+      },
+      {
+        "id": "ADAPTIVE_ADMISSION",
+        "title": "Ammissione cognitiva adattiva",
+        "needs": [
+          "COGNITIVE_UTILITY"
+        ],
+        "owner": "Existing decision-control and focus-trust owners",
+        "positive": "Compare selective admission with deterministic policy; enable only in qualified scope with explicit operator grant, rollback, safety and measured utility.",
+        "negative": "Reject unauthorized default-on, unsupported benefit, excessive cost and false refusal.",
+        "rollback": "Restore OFF or prior explicitly approved mode.",
+        "covers": [
+          "4.6",
+          "4.7",
+          "K2",
+          "K5"
+        ],
+        "scope": "SOURCE + TARGET_RUNTIME",
+        "status": "PROPOSED",
+        "delivery_group": "COMPLETE_COGNITION",
+        "acceptance_policy": "Engineering experiment permitted; noninferiority for ordinary admission; independent superiority retained as separate W5 obligation."
       }
     ]
   },
@@ -118,8 +161,11 @@
         "fields": []
       },
       {
-        "id": "REPO_ONLY:LOCAL:ADAPTIVE_ADMISSION",
-        "fields": []
+        "id": "DIFF:LOCAL:ADAPTIVE_ADMISSION",
+        "fields": [
+          "acceptance_policy",
+          "delivery_group"
+        ]
       },
       {
         "id": "REPO_ONLY:LOCAL:ARCHITECTURAL_CONTRACTION",
@@ -128,22 +174,28 @@
       {
         "id": "DIFF:LOCAL:COGNITIVE_CONTINUITY",
         "fields": [
+          "acceptance_policy",
           "delivery_group"
         ]
       },
       {
-        "id": "REPO_ONLY:LOCAL:COGNITIVE_UTILITY",
-        "fields": []
+        "id": "DIFF:LOCAL:COGNITIVE_UTILITY",
+        "fields": [
+          "acceptance_policy",
+          "delivery_group"
+        ]
       },
       {
         "id": "DIFF:LOCAL:DIALOGUE_ABSTRACTION",
         "fields": [
+          "acceptance_policy",
           "delivery_group"
         ]
       },
       {
         "id": "DIFF:LOCAL:EPISTEMIC_REVISION",
         "fields": [
+          "acceptance_policy",
           "delivery_group"
         ]
       },
@@ -198,8 +250,11 @@
         "fields": []
       },
       {
-        "id": "REPO_ONLY:LOCAL:ADAPTIVE_ADMISSION",
-        "fields": []
+        "id": "DIFF:LOCAL:ADAPTIVE_ADMISSION",
+        "fields": [
+          "acceptance_policy",
+          "delivery_group"
+        ]
       },
       {
         "id": "REPO_ONLY:LOCAL:ARCHITECTURAL_CONTRACTION",
@@ -208,22 +263,28 @@
       {
         "id": "DIFF:LOCAL:COGNITIVE_CONTINUITY",
         "fields": [
+          "acceptance_policy",
           "delivery_group"
         ]
       },
       {
-        "id": "REPO_ONLY:LOCAL:COGNITIVE_UTILITY",
-        "fields": []
+        "id": "DIFF:LOCAL:COGNITIVE_UTILITY",
+        "fields": [
+          "acceptance_policy",
+          "delivery_group"
+        ]
       },
       {
         "id": "DIFF:LOCAL:DIALOGUE_ABSTRACTION",
         "fields": [
+          "acceptance_policy",
           "delivery_group"
         ]
       },
       {
         "id": "DIFF:LOCAL:EPISTEMIC_REVISION",
         "fields": [
+          "acceptance_policy",
           "delivery_group"
         ]
       },
@@ -236,111 +297,111 @@
   },
   "dispositions": [
     {
+      "id": "DIFF:LOCAL:ADAPTIVE_ADMISSION",
+      "action": "KEEP_GAP",
+      "reason": "The joint experimental delivery and distinction of engineering opportunity from scientific proof do not erase the existing canonical acceptance and external gates.",
+      "evidence": "Current user request; contracts/complete-cognition.json"
+    },
+    {
       "id": "DIFF:LOCAL:COGNITIVE_CONTINUITY",
       "action": "KEEP_GAP",
-      "reason": "The user requests one PR for three distinct canonical capability obligations. This packaging choice does not alter their dependencies or prove acceptance.",
-      "evidence": "Current user request; contracts/dialogue-knowledge.json"
+      "reason": "The joint experimental delivery and distinction of engineering opportunity from scientific proof do not erase the existing canonical acceptance and external gates.",
+      "evidence": "Current user request; contracts/complete-cognition.json"
+    },
+    {
+      "id": "DIFF:LOCAL:COGNITIVE_UTILITY",
+      "action": "KEEP_GAP",
+      "reason": "The joint experimental delivery and distinction of engineering opportunity from scientific proof do not erase the existing canonical acceptance and external gates.",
+      "evidence": "Current user request; contracts/complete-cognition.json"
     },
     {
       "id": "DIFF:LOCAL:DIALOGUE_ABSTRACTION",
       "action": "KEEP_GAP",
-      "reason": "The user requests one PR for three distinct canonical capability obligations. This packaging choice does not alter their dependencies or prove acceptance.",
-      "evidence": "Current user request; contracts/dialogue-knowledge.json"
+      "reason": "The joint experimental delivery and distinction of engineering opportunity from scientific proof do not erase the existing canonical acceptance and external gates.",
+      "evidence": "Current user request; contracts/complete-cognition.json"
     },
     {
       "id": "DIFF:LOCAL:EPISTEMIC_REVISION",
       "action": "KEEP_GAP",
-      "reason": "The user requests one PR for three distinct canonical capability obligations. This packaging choice does not alter their dependencies or prove acceptance.",
-      "evidence": "Current user request; contracts/dialogue-knowledge.json"
+      "reason": "The joint experimental delivery and distinction of engineering opportunity from scientific proof do not erase the existing canonical acceptance and external gates.",
+      "evidence": "Current user request; contracts/complete-cognition.json"
     },
     {
       "id": "REPO_ONLY:GLOBAL:K0",
       "action": "UPDATE_SESSION",
-      "reason": "The session request did not restate this inherited canonical obligation; retain it and relay it in the current planning response.",
+      "reason": "The session request did not restate this inherited canonical obligation; retain it and relay the benchmark.",
       "evidence": "contracts/canonical-roadmap.json"
     },
     {
       "id": "REPO_ONLY:GLOBAL:K1",
       "action": "UPDATE_SESSION",
-      "reason": "The session request did not restate this inherited canonical obligation; retain it and relay it in the current planning response.",
+      "reason": "The session request did not restate this inherited canonical obligation; retain it and relay the benchmark.",
       "evidence": "contracts/canonical-roadmap.json"
     },
     {
       "id": "REPO_ONLY:GLOBAL:K2",
       "action": "UPDATE_SESSION",
-      "reason": "The session request did not restate this inherited canonical obligation; retain it and relay it in the current planning response.",
+      "reason": "The session request did not restate this inherited canonical obligation; retain it and relay the benchmark.",
       "evidence": "contracts/canonical-roadmap.json"
     },
     {
       "id": "REPO_ONLY:GLOBAL:K3",
       "action": "UPDATE_SESSION",
-      "reason": "The session request did not restate this inherited canonical obligation; retain it and relay it in the current planning response.",
+      "reason": "The session request did not restate this inherited canonical obligation; retain it and relay the benchmark.",
       "evidence": "contracts/canonical-roadmap.json"
     },
     {
       "id": "REPO_ONLY:GLOBAL:K4",
       "action": "UPDATE_SESSION",
-      "reason": "The session request did not restate this inherited canonical obligation; retain it and relay it in the current planning response.",
+      "reason": "The session request did not restate this inherited canonical obligation; retain it and relay the benchmark.",
       "evidence": "contracts/canonical-roadmap.json"
     },
     {
       "id": "REPO_ONLY:GLOBAL:K5",
       "action": "UPDATE_SESSION",
-      "reason": "The session request did not restate this inherited canonical obligation; retain it and relay it in the current planning response.",
-      "evidence": "contracts/canonical-roadmap.json"
-    },
-    {
-      "id": "REPO_ONLY:LOCAL:ADAPTIVE_ADMISSION",
-      "action": "UPDATE_SESSION",
-      "reason": "The session request did not restate this inherited canonical obligation; retain it and relay it in the current planning response.",
+      "reason": "The session request did not restate this inherited canonical obligation; retain it and relay the benchmark.",
       "evidence": "contracts/canonical-roadmap.json"
     },
     {
       "id": "REPO_ONLY:LOCAL:ARCHITECTURAL_CONTRACTION",
       "action": "UPDATE_SESSION",
-      "reason": "The session request did not restate this inherited canonical obligation; retain it and relay it in the current planning response.",
-      "evidence": "contracts/canonical-roadmap.json"
-    },
-    {
-      "id": "REPO_ONLY:LOCAL:COGNITIVE_UTILITY",
-      "action": "UPDATE_SESSION",
-      "reason": "The session request did not restate this inherited canonical obligation; retain it and relay it in the current planning response.",
+      "reason": "The session request did not restate this inherited canonical obligation; retain it and relay the benchmark.",
       "evidence": "contracts/canonical-roadmap.json"
     },
     {
       "id": "REPO_ONLY:LOCAL:OPERATIONAL_DELIVERY",
       "action": "UPDATE_SESSION",
-      "reason": "The session request did not restate this inherited canonical obligation; retain it and relay it in the current planning response.",
+      "reason": "The session request did not restate this inherited canonical obligation; retain it and relay the benchmark.",
       "evidence": "contracts/canonical-roadmap.json"
     },
     {
       "id": "REPO_ONLY:RETICULUM:AUDIT4",
       "action": "UPDATE_SESSION",
-      "reason": "The session request did not restate this inherited canonical obligation; retain it and relay it in the current planning response.",
+      "reason": "The session request did not restate this inherited canonical obligation; retain it and relay the benchmark.",
       "evidence": "contracts/canonical-roadmap.json"
     },
     {
       "id": "REPO_ONLY:RETICULUM:GLOBAL_STOP",
       "action": "UPDATE_SESSION",
-      "reason": "The session request did not restate this inherited canonical obligation; retain it and relay it in the current planning response.",
+      "reason": "The session request did not restate this inherited canonical obligation; retain it and relay the benchmark.",
       "evidence": "contracts/canonical-roadmap.json"
     },
     {
       "id": "REPO_ONLY:RETICULUM:LOCAL_DEFERRED",
       "action": "UPDATE_SESSION",
-      "reason": "The session request did not restate this inherited canonical obligation; retain it and relay it in the current planning response.",
+      "reason": "The session request did not restate this inherited canonical obligation; retain it and relay the benchmark.",
       "evidence": "contracts/canonical-roadmap.json"
     },
     {
       "id": "REPO_ONLY:RETICULUM:SOURCE_ORACLES",
       "action": "UPDATE_SESSION",
-      "reason": "The session request did not restate this inherited canonical obligation; retain it and relay it in the current planning response.",
+      "reason": "The session request did not restate this inherited canonical obligation; retain it and relay the benchmark.",
       "evidence": "contracts/canonical-roadmap.json"
     },
     {
       "id": "REPO_ONLY:RETICULUM:TYPED_AND",
       "action": "UPDATE_SESSION",
-      "reason": "The session request did not restate this inherited canonical obligation; retain it and relay it in the current planning response.",
+      "reason": "The session request did not restate this inherited canonical obligation; retain it and relay the benchmark.",
       "evidence": "contracts/canonical-roadmap.json"
     }
   ],

@@ -43,12 +43,12 @@ jobs:
           import {spawnSync} from 'node:child_process';
           const core='src/core.mjs',session='src/session-chat.mjs',server='src/server.mjs';
           const attacks=[
-           ['gate',core,"if(process.env.IKANT_COMPOSITION_MODE!=='ON')return null;","if(false)return null;",'opt-in and provider boundary'],
+           ['gate',core,"if(!replay&&process.env.IKANT_COMPOSITION_MODE!=='ON')return null;","if(false)return null;",'opt-in and provider boundary'],
            ['scope',core,"if(!prefix||prefix[1].toLowerCase()!==model)continue;","if(!prefix)continue;",'isolation licence and negative premise'],
            ['freshness',core,"&&!sourceStale(e,finiteDate(now))","",'isolation licence and negative premise'],
            ['license',core,"!license.has(e.relation)","false",'isolation licence and negative premise'],
            ['negative',core,"if(p.positive)for(const s of opposes)","if(false)for(const s of opposes)",'live contradiction and revocation'],
-           ['denial',core,"...next.flatMap(x=>negative.get(key(x))??[]),...denied","...next.flatMap(x=>negative.get(key(x))??[])",'isolation licence and negative premise'],
+           ['denial',core,"const denied=negative.get(key({a,b,relation:'DEPENDS_ON'}))??[];","const denied=[];",'isolation licence and negative premise'],
            ['provider',core,"provider:modelAnswer===null?provider:null","provider",'opt-in and provider boundary'],
            ['provenance',core,"sourceIds(proof)","'none'",'opt-in and provider boundary'],
            ['reconcile',session,"fingerprint:advancedFingerprint(a),persist:a.persist","fingerprint:fingerprint(a),persist:a.persist",'actual local surfaces and advanced reconciliation'],

@@ -5,7 +5,7 @@
   "base_tree": "181019f771dca38322f374bbc1d40c14a943246a",
   "oracle_blob": "8951bd3e6022bed7a8f45960c5aa065a64d11601",
   "unchanged_blobs": {
-    "src/core.mjs": "5ed6d0980a51de1bb9d75228f2e892b18f571cd3",
+    "src/core.mjs": "c9354bf1f1bb0ca9c0f53927ab0236860cd3799d",
     "src/faculties.mjs": "bec837f37a702cab9d3764337defbc48fdd5776c"
   },
   "abstract_dod": "Authorized existing cognitive operations are accessible through one common local contract without a second writer, with source-bound handoff and explicit unsupported or external boundaries.",
@@ -66,5 +66,12 @@
     "previous_core_blob": "1c3608e3a38a64411867b0c1c47c10aad9f0747f",
     "active_core_blob": "5ed6d0980a51de1bb9d75228f2e892b18f571cd3",
     "scope": "Exact source successor; frozen behavior oracles and previous source history retained."
+  },
+  "complete_cognition_successor": {
+    "base": "7523774dac35d007602c4cd0a7d692b4df76bb21",
+    "previous_contract_blob": "cf47c46140acd1e8383e67baa873487f40bf9b94",
+    "previous_core_blob": "5ed6d0980a51de1bb9d75228f2e892b18f571cd3",
+    "active_core_blob": "c9354bf1f1bb0ca9c0f53927ab0236860cd3799d",
+    "scope": "Exact source successor; historical consent and functional parity remain mandatory."
   }
 }

@@ -767,10 +767,10 @@ export function deriveSelfLens(state,{principal='local',session='default',now=ne
 
 // One causal integration plane, not a second planner, writer, memory or source of authority.
 // The facets below are public, bounded, privacy-preserving control observations.
-export function integrateCognitiveFrame({state,intent,psyche,now,ablateGraph=false,perception=null,ablateFaculties={}}={}) {
+export function integrateCognitiveFrame({state,intent,psyche,now,ablateGraph=false,perception=null,ablateFaculties={},epistemicProjection=null,epistemicAnswer=null,cognitionMode='LEGACY'}={}) {
   if (!state || !intent || !psyche) throw new TypeError('cognitive frame requires actual inputs');
   const memory=retrieveGraph(state,intent.original,{ablateGraph});
-  const claims={...claimSummary(state,now??new Date().toISOString()),stale:assessFreshness(state,now??new Date().toISOString()).length};
+  const claims=turnClaimSummary(state,now??new Date().toISOString(),epistemicProjection);
   const error=clamp(state.self.prediction_error);
   const semantic=semanticConcepts(intent.original,{ablate:ablateFaculties.semantic===true});
   const social=inferSocialContext(intent.original,{ablate:ablateFaculties.social===true});
@@ -786,6 +786,7 @@ export function integrateCognitiveFrame({state,intent,psyche,now,ablateGraph=fal
   const needs=[];
   if (claims.contested) needs.push('CONFLICT_RESOLUTION');
   if (claims.stale) needs.push('FRESH_SOURCE');
+  if(epistemicProjection?.status==='UNKNOWN')needs.push('INDEPENDENT_ORACLE_MISSING');
   if (error>.42) needs.push('RECHECK_AFTER_REPORTED_ERROR');
   if (caution) needs.push('PROCEDURAL_POLICY_RECHECK');
   if (sensed.present) needs.push('SENSOR_SEMANTICS_NOT_VERIFIED');
@@ -836,6 +837,12 @@ export function integrateCognitiveFrame({state,intent,psyche,now,ablateGraph=fal
     declared_gold_count:new Set(links.flatMap(x=>[x.from,x.to])).size,
     executed_gold_count:new Set(activeLinks.flatMap(x=>[x.from,x.to])).size,
     semantics:'DECLARED_WIRING_AND_OBSERVED_PREDECISION_CONSUMPTION_NOT_WORLD_TRUTH'};
+  if(epistemicProjection)frame.epistemic_projection=epistemicProjection;
+  if(cognitionMode!=='LEGACY'){
+   frame.cognition_context=cognitionContext(intent);
+   frame.cognition_policy=turnCognitionPolicy(frame,cognitionMode);
+  }
+  if(epistemicProjection&&typeof epistemicAnswer==='string')frame.epistemic_projection={...epistemicProjection,answer_sha256:sha(localCognitiveAnswer(epistemicAnswer,frame,intent.language))};
   return {frame,memory,claims};
 }
 // Fail closed on malformed control-plane projections: no promotion to world truth or authority.
@@ -849,6 +856,16 @@ export function validateCognitiveIntegration(frame) {
      !Array.isArray(frame.observed_predecision_links))return false;
   // Derived faculty projections may guide policy, but can never mint sensory, social or action authority.
   const {semantic,social,horizon,procedural,perception,r9}=frame.faculties;
+  if(frame.epistemic_projection!==undefined){
+   const p=frame.epistemic_projection;
+   if(!validEpistemicProjection(p)||frame.conflicts!==Number(p.status==='CONTESTED')||
+      frame.source_count!==p.source_count||frame.stale_sources!==p.stale_count||
+      frame.needs.includes('INDEPENDENT_ORACLE_MISSING')!==(p.status==='UNKNOWN'))return false;
+  }
+  if(frame.cognition_policy!==undefined){
+   if(!validCognitionContext(frame.cognition_context)||!['COMPLETE','ADAPTIVE'].includes(frame.cognition_policy.mode)||
+      stable(frame.cognition_policy)!==stable(turnCognitionPolicy(frame,frame.cognition_policy.mode)))return false;
+  }
   const ROLES=new Set(['TEAM','CUSTOMER','FAMILY','PARTNER','PUBLIC']);
   if(social.traits_inferred!==false || !social.stakeholders.every(x=>x && ROLES.has(x.role)&&x.origin==='EXPLICIT_TEXT_ONLY'&&x.interests==='UNKNOWN') ||
     horizon.material_actions_authorized!==false || horizon.background_execution!==false || horizon.commit_requires_operator!==true ||
@@ -956,7 +973,7 @@ export function validateCognitiveIntegration(frame) {
   const names=['memory_count','source_count','conflicts','stale_sources'];
   if(names.some(k=>!Number.isSafeInteger(frame[k])||frame[k]<0) || frame.memory_count>MAX_EPISODES || frame.conflicts>MAX_CLAIMS || frame.source_count>MAX_CLAIMS*64 ||
      typeof frame.prediction_error!=='number'||frame.prediction_error<0||frame.prediction_error>1||
-     !Array.isArray(frame.needs)||frame.needs.length>8)return false;
+     !Array.isArray(frame.needs)||frame.needs.length>(frame.cognition_policy||frame.epistemic_projection?12:8))return false;
   return frame.semantics==='DECLARED_WIRING_AND_OBSERVED_PREDECISION_CONSUMPTION_NOT_WORLD_TRUTH';
   } catch {return false;} // Untrusted/corrupt projections must fail closed, never crash validation.
 }
@@ -1010,7 +1027,7 @@ function localMode({intent,memory,claims,psyche,predictionError=0,ablateReticulu
 }
 export function evaluateCausalLesion(input,{ablateReticulum=false,ablateGraph=false,ablateFaculties={},ablateCognitiveDelta=false}={}) {
   const {intent,state,psyche}=input;
-  const {frame,memory,claims}=integrateCognitiveFrame({state,intent,psyche,now:input.now,ablateGraph,perception:input.perception,ablateFaculties});
+  const {frame,memory,claims}=integrateCognitiveFrame({state,intent,psyche,now:input.now,ablateGraph,perception:input.perception,ablateFaculties,epistemicProjection:input.epistemicProjection??null,epistemicAnswer:input.epistemicAnswer??null,cognitionMode:input.cognitionMode??'LEGACY'});
   let mode=localMode({intent,memory,claims,psyche,predictionError:state.self.prediction_error,ablateReticulum});
   // Executive control: make an absent recall explicit instead of treating it as a normal answer.
   if(intent.kind==='RECALL' && memory.length===0 && !claims.contested && !claims.stale)mode='ASK_FOR_CONTEXT';
@@ -1022,7 +1039,8 @@ export function evaluateCausalLesion(input,{ablateReticulum=false,ablateGraph=fa
     else if(intent.kind==='DECIDE'&&frame.faculties.social.requires_impact_review)mode='WEIGH_STAKEHOLDERS';
     else if(intent.kind==='EXPLAIN'&&['COST','RISK','CHOICE'].every(x=>frame.faculties.semantic.concepts.includes(x)))mode='WEIGH_ALTERNATIVES';
   }
-  const applicable=applicableCognitiveDelta(state,intent,frame,ablateCognitiveDelta);
+  if(frame.epistemic_projection&&frame.epistemic_projection.status!=='DERIVED')mode='VERIFY';
+  const applicable=frame.epistemic_projection?null:applicableCognitiveDelta(state,intent,frame,ablateCognitiveDelta);
   const proposedMode=applicable?deltaDecisionMode(applicable,intent):null;
   const control={mode,attention:memory.map(m=>m.id),decomposition:decomposeIntent(intent),
     salience:memory.length+claims.contested+(psyche.arousal>.4?1:0),integration:frame};
@@ -1249,7 +1267,7 @@ export function frontierSelfAnswer(text,lang='it',subjectScope=null,sessionState
     'I am iKant-EDU, functional software organizing intentions, evidence, optional memory and evaluation. I am not an independently established person or conscious subject. Local receipts are not proof of platform operation, external truth or human benefit.';
   return null;
 }
-function priorityDisclosure(priority,lang){
+export function priorityDisclosure(priority,lang){
   const it=lang==='it';
   const messages={
     CONFLICT_RESOLUTION:["Le evidenze attribuite sono in conflitto e si contraddicono: serve una verifica prima di concludere.","Attributed evidence conflicts: verify before concluding."],
@@ -1298,6 +1316,22 @@ function formatFallback(text,plan,lang,style,remembered){
     (it?'Il prossimo passo è chiarire l’informazione decisiva mancante.':'Next, clarify the most decision-relevant missing information.');
   return [head,tone,focus,secondary,horizonGap,steps,known,boundedHypotheses,caution,end].filter(Boolean).join(' ');
 }
+// The same typed duties feed both local output and the external language bridge.
+// Disclosure is a software obligation, not proof of world truth or utility.
+function localCognitiveAnswer(answer,frame,lang){
+ if(!frame.cognition_policy)return answer;
+ const missing=frame.needs.map(n=>priorityDisclosure(n,lang)).filter(note=>note&&!answer.includes(note));
+ const value=[answer,...missing].join(' ');
+ if(value.length>MAX_IKANT_RESPONSE_UTF16)throw Error('COGNITIVE_DUTY_BUDGET_EXCEEDED');
+ return value;
+}
+function jointDelivery(frame,answer,providerUsed,language){
+ if(!frame.cognition_policy)return null;
+ return {schema:'ikant-joint-cognitive-delivery/1',answer_sha256:sha(answer),
+  duties:frame.needs.map(id=>({id,disposition:providerUsed?'CORE_PROMPT_DIRECTED_NOT_VERIFIED':
+    answer.includes(priorityDisclosure(id,language))?'LOCAL_DISCLOSED':'LOCAL_MISSING'})),
+  semantic_utility:'NOT_INDEPENDENTLY_MEASURED',authority:0};
+}
 function makePrompt(intent,plan,attention,claims,shareMemory,shareMedia=false,reflection=null,regulation=null){
   return {identity:'iKant',role:'educational bounded cognitive method',user:intent.original,language:intent.language,
     reflective_goal:reflection, response_policy:{natural_language_only:true,adaptive_length:true,
@@ -1313,6 +1347,7 @@ function makePrompt(intent,plan,attention,claims,shareMemory,shareMedia=false,re
       r9_epistemic_gaps:plan.integration.faculties.r9?.epistemic.gaps??[],
       r9_hypothesis_relations:plan.integration.faculties.r9?.relations.hypotheses.map(x=>x.relation)??[],
       r9_social_review:plan.integration.faculties.r9?.socialImpact.questions.map(x=>x.role)??[]},
+    ...(plan.integration.cognition_policy?{cognition_policy:plan.integration.cognition_policy,affective_style:plan.integration.affective_style}:{}),
     self_regulation:regulation && regulation.complexity.selected_controls.length?regulationPromptControls(regulation):null,
     claims, subject_scope:intent.subject_scope, boundaries:{phenomenology:'UNKNOWN',external_truth:'NOT_VERIFIED',permission:'NONE',no_internal_reasoning:true}};
 }
@@ -1338,7 +1373,7 @@ function modelStatement(text){
 // Bounded natural dialogue abstraction. Explicit model scope is necessary;
 // unsupported, quoted, conditional and ambiguous clauses are not evidence.
 const DIALOGUE_ENTITY=/^[\p{L}][\p{L}\p{N}-]*(?: [\p{L}][\p{L}\p{N}-]*){0,3}$/u;
-const DIALOGUE_RESERVED=/(?:^| )(?:if|unless|when|maybe|perhaps|probably|possibly|might|may|could|would|should|must|not|no|never|and|or|but|said|says|claim|claims|according|imagine|suppose|hypothetical|actually|reports|reported|report|believes|believe|thinks|think|assume|assuming|assumes|asserts|asserted|seems|appears|supposedly|apparently|allegedly|depends|depend|relies|rely|requires|require|needs|need|dependent|se|forse|potrebbe|dovrebbe|non|mai|oppure|anche|ma|dice|detto|secondo|ipotizza|immagina|sostiene|ritiene|pensa|crede|riferisce|sembra|pare|dipende|appoggia|bisogno)(?:$| )/iu;
+const DIALOGUE_RESERVED=/(?:^| )(?:if|unless|when|maybe|perhaps|probably|possibly|might|may|could|would|should|must|not|no|never|and|or|but|said|says|claim|claims|according|imagine|suppose|hypothetical|actually|reports|reported|report|believes|believe|thinks|think|assume|assuming|assumes|asserts|asserted|seems|appears|supposedly|apparently|allegedly|reportedly|tomorrow|yesterday|today|currently|formerly|domani|ieri|oggi|attualmente|depends|depend|relies|rely|requires|require|needs|need|dependent|se|forse|potrebbe|dovrebbe|non|mai|oppure|anche|ma|dice|detto|secondo|ipotizza|immagina|sostiene|ritiene|pensa|crede|riferisce|sembra|pare|dipende|appoggia|bisogno)(?:$| )/iu;
 function dialogueEntity(raw){
  const value=modelEntity(raw);
  return value.length<=80&&DIALOGUE_ENTITY.test(value)&&!DIALOGUE_RESERVED.test(value)?value:null;
@@ -1387,58 +1422,139 @@ export function answerDialogueKnowledge(state,text,now){
  const parsed=parseDialogueKnowledge(text);
  return parsed?.kind==='QUERY'?dialogueCompositionAnswer(parsed.query,state,now):null;
 }
-function dialogueCompositionAnswer(msg,state,now){
- if(process.env.IKANT_COMPOSITION_MODE!=='ON')return null;
+// One result owns both the structured epistemic decision and its exact answer.
+// The replay path recomputes from attributed state rather than trusting a label.
+function dialogueCompositionAnswer(msg,state,now,structured=false,replay=false){
+ if(!replay&&process.env.IKANT_COMPOSITION_MODE!=='ON')return null;
  const en=modelQueryEn.exec(msg),it=en?null:modelQueryIt.exec(msg);
  if(!en&&!it)return null;
  const m=en??it,model=m[1].toLowerCase(),a=modelEntity(m[en?3:2]),b=modelEntity(m[en?4:3]);
  const license=new Set(['DEPENDS_ON',...(en?.[2]?.toLowerCase()===' with parts'?['PART_OF']:en?.[2]?.toLowerCase()===' with constraints'?['CONSTRAINS']:[])]);
- const answer=(status,proof=[],contrary=[])=>{
+ const answer=(status,proof=[],contrary=[],stale=[])=>{
   const labels=it?{DERIVED:'Nel modello dichiarato esiste una derivazione supportata.',CONTESTED:'Nel modello dichiarato la conclusione e contestata.',UNKNOWN:'Le evidenze dichiarate non determinano la conclusione.'}:{DERIVED:'In the stated model a supported derivation exists.',CONTESTED:'In the stated model the conclusion is contested.',UNKNOWN:'The stated evidence does not determine the conclusion.'};
   const sourceIds=xs=>[...new Set(xs.map(e=>e.source))].sort().join(', ');
   const text=labels[status]+(proof.length?(it?' Fonti attribuite: ':' Attributed sources: ')+sourceIds(proof)+'.':'')+(contrary.length?(it?' Fonti contrarie: ':' Contrary sources: ')+sourceIds(contrary)+'.':'')+(it?' Nessuna verita esterna attestata.':' No external truth attested.');
-  return text.length<=MAX_IKANT_RESPONSE_UTF16?text:labels.UNKNOWN+(it?' Nessuna verita esterna attestata.':' No external truth attested.');
+  const proofBudget=structured?MAX_IKANT_RESPONSE_UTF16-1600:MAX_IKANT_RESPONSE_UTF16;
+  if(text.length>proofBudget){status='UNKNOWN';proof=[];contrary=[];}
+  const value=text.length<=proofBudget?text:labels.UNKNOWN+(it?' Nessuna verita esterna attestata.':' No external truth attested.');
+  if(!structured)return value;
+  const supports=[...new Set(proof.map(e=>e.family))].sort(),opposes=[...new Set(contrary.map(e=>e.family))].sort();
+  return {answer:value,projection:{schema:'ikant-turn-epistemic-projection/1',status,model,as_of:now,
+    query_sha256:sha(msg),proof_answer_sha256:sha(value),answer_sha256:sha(value),support_count:supports.length,contrary_count:opposes.length,stale_count:new Set(stale.map(e=>e.family)).size,
+    source_count:new Set([...supports,...opposes]).size,authority:0,external_truth:false}};
  };
- if(a===b)return answer('UNKNOWN');
- const live=e=>e.sourceType!=='inference'&&!sourceStale(e,finiteDate(now))&&!(state.revokedSourceAliases??[]).includes(e.key)&&!(e.sourceFingerprint&&(state.revokedSourceFingerprints??[]).includes(e.sourceFingerprint));
- const edges=[];
+ if(a===b||structured&&(!dialogueEntity(a)||!dialogueEntity(b)))return answer('UNKNOWN');
+ const eligible=e=>e.sourceType!=='inference'&&!(state.revokedSourceAliases??[]).includes(e.key)&&!(e.sourceFingerprint&&(state.revokedSourceFingerprints??[]).includes(e.sourceFingerprint));
+ const live=e=>eligible(e)&&!sourceStale(e,finiteDate(now));
+ const edges=[],expired=[];
  for(const c of Object.values(state.claims)){
   const prefix=modelPrefix.exec(c.statement);
   if(!prefix||prefix[1].toLowerCase()!==model)continue;
   const supports=c.supports.filter(live),opposes=c.contradictions.filter(live);
-  if(!supports.length&&!opposes.length)continue;
+  const staleSupports=structured?c.supports.filter(e=>eligible(e)&&!live(e)):[];
+  if(!supports.length&&!opposes.length&&!staleSupports.length)continue;
   const p=modelStatement(c.statement.slice(prefix[0].length));
-  if(!p)return answer('UNKNOWN');
-  for(const s of supports)edges.push({...p,source:s.key});
+  if(!p||structured&&(!dialogueEntity(p.a)||!dialogueEntity(p.b))){if(supports.length||opposes.length)return answer('UNKNOWN');continue;}
+  if(p.positive)for(const e of staleSupports)if(expired.length<129)expired.push({...p,source:e.key,family:familyKey(e),stale:true});
+  for(const s of supports)edges.push({...p,source:s.key,family:s.familyKey??s.key});
   // Opposition to a positive premise supplies contrary evidence, but mere
   // opposition to a negative premise never manufactures a positive premise.
-  if(p.positive)for(const s of opposes)edges.push({...p,positive:false,source:s.key});
+  if(p.positive)for(const s of opposes)edges.push({...p,positive:false,source:s.key,family:s.familyKey??s.key});
   if(edges.length>128)return answer('UNKNOWN');
  }
  const key=e=>JSON.stringify([e.a,e.b,e.relation]);
  const positive=new Map(),negative=new Map();
  for(const e of edges){const map=e.positive?positive:negative,k=e.positive?e.a:key(e);map.set(k,[...(map.get(k)??[]),e]);}
  const denied=negative.get(key({a,b,relation:'DEPENDS_ON'}))??[];
- let steps=0,contested=null,clean=null,exhausted=false;
- function walk(at,path,seen){
-  if(path.length>=4||clean||exhausted)return;
-  for(const e of positive.get(at)??[]){
-   if(++steps>4096){exhausted=true;return;}
-   if(seen.has(e.b)||(!path.length?e.relation!=='DEPENDS_ON':!license.has(e.relation)))continue;
-   const next=[...path,e];
-   if(e.b===b){
-    const opposing=[...next.flatMap(x=>negative.get(key(x))??[]),...denied];
-    if(!opposing.length){clean=next;return;}
-    contested??={proof:next,contrary:opposing};
-   }else walk(e.b,next,new Set([...seen,e.b]));
-   if(clean||exhausted)return;
+ // Breadth-first reachability: at most one visit per vertex per search, with
+ // the first dependency and subsequent explicitly licensed relations intact.
+ // Clean evidence outranks contested evidence, never the reverse.
+ function findPath(adjacency,excludeContrary){
+  if(excludeContrary&&denied.length)return null;
+  const queue=[{at:a,path:[]}],seen=new Set([a]);
+  for(let i=0;i<queue.length;i++){
+   const {at,path}=queue[i];
+   for(const e of adjacency.get(at)??[]){
+    if(seen.has(e.b)||(!path.length?e.relation!=='DEPENDS_ON':!license.has(e.relation)))continue;
+    if(excludeContrary&&(negative.get(key(e))??[]).length)continue;
+    const next=[...path,e];
+    if(e.b===b)return next;
+    seen.add(e.b);queue.push({at:e.b,path:next});
+   }
   }
+  return null;
  }
- walk(a,[],new Set([a]));
- if(exhausted)return answer('UNKNOWN');
- return clean?answer('DERIVED',clean):contested?answer('CONTESTED',contested.proof,contested.contrary):answer('UNKNOWN');
+ const clean=findPath(positive,true);
+ if(clean)return answer('DERIVED',clean);
+ const next=findPath(positive,false);
+ if(next){
+  const opposing=[...next.flatMap(x=>negative.get(key(x))??[]),...denied];
+  return answer(opposing.length?'CONTESTED':'DERIVED',next,opposing);
+ }
+ // Freshness is relevant only when expired attributed support can actually
+ // bridge the requested conclusion. Unrelated or revoked evidence is not used.
+ if(structured&&expired.length&&edges.length+expired.length<=128){
+  const potential=new Map([...positive].map(([k,v])=>[k,[...v]]));
+  for(const e of expired)potential.set(e.a,[...(potential.get(e.a)??[]),e]);
+  const path=findPath(potential,true);
+  if(path)return answer('UNKNOWN',[],[],path.filter(e=>e.stale));
+ }
+ return answer('UNKNOWN');
 }
 
+// A named model query is a scoped evidence problem, not an assertion about
+// every claim in the vault. Unknown retains its own verification obligation.
+function validEpistemicProjection(p){
+ return !!p&&p.schema==='ikant-turn-epistemic-projection/1'&&['DERIVED','CONTESTED','UNKNOWN'].includes(p.status)&&
+  typeof p.model==='string'&&/^[a-z0-9_-]{1,40}$/.test(p.model)&&Number.isFinite(Date.parse(p.as_of))&&
+  [p.query_sha256,p.proof_answer_sha256,p.answer_sha256].every(x=>typeof x==='string'&&SOURCE_FINGERPRINT.test(x))&&
+  [p.support_count,p.contrary_count,p.source_count,p.stale_count].every(x=>Number.isSafeInteger(x)&&x>=0&&x<=128)&&
+  p.source_count>=Math.max(p.support_count,p.contrary_count)&&p.source_count<=p.support_count+p.contrary_count&&
+  (p.status==='UNKNOWN'?(p.source_count===0):p.support_count>0)&&
+  (p.status==='CONTESTED'?(p.contrary_count>0):p.contrary_count===0)&&(p.status==='UNKNOWN'||p.stale_count===0)&&p.authority===0&&p.external_truth===false;
+}
+function scopedDialogueDecision(text,state,now,replay=false,allowNatural=true){
+ const parsed=allowNatural?parseDialogueKnowledge(text):null;
+ const query=parsed?.kind==='QUERY'?parsed.query:text;
+ return dialogueCompositionAnswer(query,state,now,true,replay);
+}
+function turnClaimSummary(state,now,p){
+ if(!p)return {...claimSummary(state,now),stale:assessFreshness(state,now).length};
+ return {total:Object.values(state.claims).filter(c=>modelPrefix.exec(c.statement)?.[1]?.toLowerCase()===p.model).length,
+  contested:Number(p.status==='CONTESTED'),source_distinct_total:p.source_count,verified_external:0,stale:p.stale_count};
+}
+// Complete is the reference policy; adaptive only omits one optional observer
+// instruction on uncomplicated explanations. No mandatory duty may be pruned.
+function cognitionContext(intent){
+ const r=deriveReflectiveFrame(intent.original,{kind:intent.kind,subject:intent.subject_scope});
+ return {subject_scope:intent.subject_scope,style:r.style,operations:[...r.operations,...r.deferred_operations],
+  decomposition_count:decomposeIntent(intent).length,formal_conclusion:r.conclusion!==null};
+}
+function validCognitionContext(c){
+ return c&&['GENERAL','SOFTWARE','HUMAN','MIXED'].includes(c.subject_scope)&&['SIMPLE','SHORT','NORMAL','DETAILED'].includes(c.style)&&
+  Array.isArray(c.operations)&&c.operations.length<=4&&new Set(c.operations).size===c.operations.length&&c.operations.every(x=>['DEDUCE','ABDUCE','ABSTRACT','COUNTEREXAMPLE'].includes(x))&&
+  Number.isSafeInteger(c.decomposition_count)&&c.decomposition_count>=1&&c.decomposition_count<=3&&typeof c.formal_conclusion==='boolean';
+}
+function turnCognitionPolicy(frame,mode){
+ const c=frame.cognition_context;
+ const simple=c?.subject_scope==='GENERAL'&&c.style!=='DETAILED'&&c.operations.length===0&&
+  c.decomposition_count===1&&!c.formal_conclusion&&frame.affective_style==='WARM_PRECISE'&&frame.needs.length===0&&frame.faculties.r9.epistemic.goal==='EXPLAIN'&&
+  !frame.faculties.semantic.concepts.length&&!frame.memory_count&&!frame.source_count&&!frame.epistemic_projection;
+ return {schema:'ikant-turn-cognition-policy/1',mode,mandatory:[...frame.needs],
+  observer:!(mode==='ADAPTIVE'&&simple),scope:'LOCAL_EXPERIMENT_NO_UTILITY_ATTESTATION',authority:0};
+}
+function cognitionExperimentMode(){
+ const v=process.env.IKANT_COGNITION_MODE;
+ return ['COMPLETE','ADAPTIVE'].includes(v)?v:'LEGACY';
+}
+// Exact integer addition is a deliberately bounded, independent answer oracle.
+// No general correctness or world truth is inferred from lexical overlap.
+function boundedRepairOracle(question,answer){
+ const m=/^(?:What is|Quanto fa) ([0-9]{1,6}) \+ ([0-9]{1,6})\?$/iu.exec(question);
+ if(!m)return null;
+ const n=/^([0-9]{1,7})\.?$/u.exec(answer);
+ return !!n&&Number(n[1])===Number(m[1])+Number(m[2]);
+}
 // Pure, read-only construction of the bounded local answer. No provider, state
 // writer or authority is introduced; receipt and decision remain in cognitiveTurn.
 function deriveBoundedFallback({msg,intent,plan,psyche,attention,perception,reflection,regulationPre,next}) {
@@ -1471,12 +1587,13 @@ function resolveTurnResponse({msg,fallback,provider,intent,plan,attention,claims
   // No provider: preserve the original synchronous local-turn completion path.
   // Awaiting an already-resolved Promise here would change caller scheduling.
   if(provider===null){
-    const observed=observeReflectiveAnswer(msg,fallback,reflection);
-    return {response:fallback,provider_used:false,responseObservation:{...observed,
+    const delivered=localCognitiveAnswer(fallback,plan.integration,intent.language);
+    const observed=observeReflectiveAnswer(msg,delivered,reflection);
+    return {response:delivered,provider_used:false,responseObservation:{...observed,
       repair_performed:false,repair_attempts:0,repair_adopted:false}};
   }
   return (async()=>{
-    let response=fallback,providerCalls=0,adoptedRepair=false;
+    let response=fallback,providerCalls=0,adoptedRepair=false,repairFailed=false;
     // A fresh policy is constructed for each provider call. In particular, the
     // first (untrusted) provider can mutate its prompt; never reuse it for repair.
     const promptForAttempt=()=>makePrompt(intent,plan,attention,claims,
@@ -1503,15 +1620,24 @@ function resolveTurnResponse({msg,fallback,provider,intent,plan,attention,claims
     let observed=observeReflectiveAnswer(msg,response,reflection);
     // Lexical warnings may be false positives; they authorize no claims of
     // correctness. An improved warning count is only a diagnostic selection.
-    if(allowReflectiveRepair===true&&observed.risks.length>0 && reflection.max_revision_attempts===1){
-      const revised=await checkedProviderAnswer({...promptForAttempt(),
+    const experimental=!!plan.integration.cognition_policy;
+    const firstOracle=experimental?boundedRepairOracle(msg,response):null;
+    if(allowReflectiveRepair===true&&(observed.risks.length>0||firstOracle===false) && reflection.max_revision_attempts===1){
+      let revised=null;
+      try{revised=await checkedProviderAnswer({...promptForAttempt(),
         repair:{schema:'ikant-edu-repair-request/1',previous_answer:response,risks:observed.risks,
-          instructions:'Address the actual main request directly; preserve attribution and uncertainty. This is one optional revision, not an external truth check.',max_attempts:1}});
+          instructions:'Address the actual main request directly; preserve attribution and uncertainty. This is one optional revision, not an external truth check.',max_attempts:1}});}
+      catch(error){if(!experimental)throw error;repairFailed=true;}
+      if(!repairFailed){
       const revisedObservation=observeReflectiveAnswer(msg,revised,reflection);
-      if(revisedObservation.risks.length<observed.risks.length){response=revised;observed=revisedObservation;adoptedRepair=true;}
+      const admit=experimental?boundedRepairOracle(msg,revised)===true&&firstOracle===false:
+        revisedObservation.risks.length<observed.risks.length;
+      if(admit){response=revised;observed=revisedObservation;adoptedRepair=true;}
+      }
     }
     const responseObservation={...observed,repair_performed:providerCalls===2,
-      repair_attempts:Math.max(0,providerCalls-1),repair_adopted:adoptedRepair};
+      repair_attempts:Math.max(0,providerCalls-1),repair_adopted:adoptedRepair,
+      ...(experimental?{repair_admission:adoptedRepair?'BOUNDED_ADDITION_ORACLE':repairFailed?'FAILED_BASELINE_RETAINED':providerCalls===2?'BASELINE_RETAINED':'NOT_ATTEMPTED'}:{})};
     return {response,provider_used:true,responseObservation};
   })();
 }
@@ -1589,9 +1715,13 @@ export async function cognitiveTurn({text,state=null,principal='local',session='
   const dialogueLearned=dialogueEnabled&&!perception.present&&feedback===null?
     acquireDialogueKnowledge(next,msg,{principal,session,now,remember}):null;
   if(dialogueLearned)Object.assign(next,dialogueLearned.state);
+  const cognitionMode=cognitionExperimentMode();
+  const coherent=process.env.IKANT_COGNITION_MODE!=='LEGACY'&&(cognitionMode!=='LEGACY'||dialogueEnabled);
+  const scoped=coherent&&!perception.present&&feedback===null?scopedDialogueDecision(msg,next,now,false,dialogueEnabled):null;
+  const epistemicProjection=scoped?.projection??null;
   const attention=retrieveGraph(next,intent.original);
-  const claims={...claimSummary(next,now),stale:assessFreshness(next,now).length};
-  const input={state:next,intent,psyche,now,perception};
+  const claims=turnClaimSummary(next,now,epistemicProjection);
+  const input={state:next,intent,psyche,now,perception,epistemicProjection,epistemicAnswer:scoped?.answer??null,cognitionMode:scoped&&cognitionMode==='LEGACY'?'COMPLETE':cognitionMode};
   const baselineControl=evaluateCausalLesion(input,{ablateReticulum,ablateFaculties,ablateCognitiveDelta});
   // Central self-projection is ON by default. A unique EXACT claim mention may
   // select a read-only shadow hypothesis, but never a permission. Chat/MCP do
@@ -1610,7 +1740,7 @@ export async function cognitiveTurn({text,state=null,principal='local',session='
   // selected. Explicit OFF is the reversible, baseline-only rollback switch.
   const centralSelfLens=focusMode==='OFF'?null:deriveSelfLens(next,{principal,session,now,
     focusClaimId:scopedFocus?.claimId??null,query:msg});
-  const control=selectCoreControl({baseline:baselineControl,input,focus:scopedFocus,selfLens:centralSelfLens,
+  const control=selectCoreControl({baseline:baselineControl,input,focus:epistemicProjection?null:scopedFocus,selfLens:centralSelfLens,
     sourceHead:process.env.IKANT_RUNNING_SOURCE_HEAD??null,now,
     authorizationStateSha256:authoritativePreTurn?.state_sha256??null,
     authorizationStateSeq:authoritativePreTurn?.seq??null,
@@ -1654,12 +1784,13 @@ export async function cognitiveTurn({text,state=null,principal='local',session='
     'Conoscenze registrate come dichiarazioni attribuite. Fonte: user:'+dialogueLearned.sourceId+'. Nessuna verita esterna attestata.':
     'Knowledge recorded as attributed statements. Source: user:'+dialogueLearned.sourceId+'. No external truth attested.'):null;
   const modelAnswer=perception.present||feedback!==null?null:
-    acquiredAnswer??(dialogueEnabled?answerDialogueKnowledge(next,msg,now):null)??dialogueCompositionAnswer(msg,next,now);
+    acquiredAnswer??(coherent?scoped?.answer??null:(dialogueEnabled?answerDialogueKnowledge(next,msg,now):null))??dialogueCompositionAnswer(msg,next,now);
   const reply=resolveTurnResponse({
     msg,fallback:modelAnswer??fallback,provider:modelAnswer===null?provider:null,intent,plan,attention,claims,reflection,regulationPre,
     allowReflectiveRepair,shareMemoryWithProvider,shareMediaWithProvider
   });
   const {response,provider_used,responseObservation}=provider===null?reply:await reply;
+  if(plan.integration.cognition_policy)responseObservation.joint_delivery=jointDelivery(plan.integration,response,provider_used,intent.language);
   const selfRegulation=deriveSelfRegulation({state:next,integration:plan.integration,intent,feedbackBinding,responseObservation});
   validateState(next,principal,session);
   const receipt={schema:'ikant-edu-local-turn-receipt/1',evidence_class:'LOCAL_SOFTWARE_SELF_RECEIPT',
@@ -1685,6 +1816,26 @@ export function verifyLocalTurnReceipt({state,result,text,media=null,principal='
   validateState(state,principal,session);
   const r=result?.receipt;
   if (!validateCognitiveIntegration(result?.integration) || !validateCentralCoherence(result?.central_coherence))return false;
+  const p=result.integration.epistemic_projection;
+  if(p){
+   const replay=scopedDialogueDecision(ensureText(text),state,p.as_of,true);
+   if(!replay)return false;
+   const delivered=localCognitiveAnswer(replay.answer,result.integration,result.intent.language);
+   if(stable({...replay.projection,answer_sha256:sha(delivered)})!==stable(p)||delivered!==result.answer||
+      (p.status!=='DERIVED'&&result.plan?.mode!=='VERIFY')||
+      stable(result.evidence)!==stable(turnClaimSummary(state,p.as_of,p)))return false;
+  }
+  if(result.integration.cognition_policy){
+   const actualIntent=understandIntent(ensureText(text),result.intent.language);
+   if(stable(result.plan?.integration)!==stable(result.integration)||stable(result.faculties)!==stable(result.integration.faculties)||
+      result.plan?.mode!==result.central_coherence.baseline_mode||state.last?.mode!==result.plan?.mode||
+      stable(result.counterfactual)!==stable(result.plan?.counterfactual)||
+      state.self.last_intent!==result.intent.kind||
+      stable(jointDelivery(result.integration,result.answer,result.provider_executed,result.intent.language))!==stable(result.response_observation?.joint_delivery)||
+      stable(cognitionContext(actualIntent))!==stable(result.integration.cognition_context)||
+      stable(deriveReflectiveFrame(ensureText(text),{kind:result.intent.kind,subject:result.intent.subject_scope}))!==stable(result.reflection))return false;
+  }
+  if(result.integration.cognition_policy&&result.provider_executed===false&&result.integration.needs.some(n=>!result.answer.includes(priorityDisclosure(n,result.intent.language))))return false;
   if (!r || r.schema!=='ikant-edu-local-turn-receipt/1' || r.evidence_class!=='LOCAL_SOFTWARE_SELF_RECEIPT') return false;
   if (Object.keys(r).sort().join('|')!==LOCAL_RECEIPT_FIELDS || !publicKeysPermitted(result))return false;
   if (!/^[a-f0-9]{64}$/.test(r.public_projection_sha256??'') ||
@@ -1960,7 +2111,11 @@ export function deriveSelfRegulation({state,integration,intent,feedbackBinding=n
      !['EXPLAIN','VERIFY','RECALL','PLAN','DECIDE'].includes(intent.kind) ||
      !['SOFTWARE','GENERAL','HUMAN','MIXED'].includes(intent.subject_scope))
      throw new TypeError('REGULATION_REQUIRES_ACTUAL_CORE_INPUTS');
-  const conflicts=conflictEvidence(state);
+  const p=integration.epistemic_projection;
+  if(p&&!validEpistemicProjection(p))throw new TypeError('REGULATION_INVALID_EPISTEMIC_PROJECTION');
+  const conflicts=p?(p.status==='CONTESTED'?[{conclusion_ref_sha256:p.query_sha256,
+    support_count:p.support_count,contradiction_count:p.contrary_count,
+    evidence_class:'ATTRIBUTED_SOURCES_NOT_WORLD_VERIFIED',both_sides_present:true}]:[]):conflictEvidence(state);
   if(integration.conflicts!==conflicts.length ||
      integration.needs.includes('CONFLICT_RESOLUTION')!==(conflicts.length>0))
     throw new TypeError('REGULATION_CONFLICT_FRAME_MISMATCH');
@@ -1982,14 +2137,14 @@ export function deriveSelfRegulation({state,integration,intent,feedbackBinding=n
     responseObservation.repair_attempts>1))
     throw new TypeError('REGULATION_INVALID_OBSERVATION');
   const answerRepaired=responseObservation?.repair_adopted===true;
-  const pending=reportedError || conflicts.length>0;
+  const pending=reportedError || conflicts.length>0 || p?.status==='UNKNOWN';
   return {
     schema:'ikant-edu-self-regulation/1',
     source:'SAME_STATE_SINGLE_CORE_DERIVATION',authority:0,new_writer:false,
     phenomenology:'UNKNOWN',world_truth_attested:false,semantic_correctness_attested:false,
     recognition:{status:conflicts.length?'ATTRIBUTED_CONFLICTS_PRESENT':'NO_RECORDED_CONFLICT',
       count:conflicts.length,items:conflicts},
-    correction:{status:answerRepaired?'LEXICAL_REVISION_ONLY':
+    correction:{status:answerRepaired?(responseObservation?.repair_admission==='BOUNDED_ADDITION_ORACLE'?'BOUNDED_ORACLE_REVISION':'LEXICAL_REVISION_ONLY'):
       pending?'PENDING_INDEPENDENT_VERIFICATION':'NO_VERIFIED_CORRECTION_REQUIRED',
       caller_feedback_attributed:feedbackIsAttributed,
       error_recheck_requested:reportedError,

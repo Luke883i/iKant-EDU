@@ -14,9 +14,9 @@ const TRACE=['integration_sha256','reflection_sha256','central_coherence_sha256'
 // Stable semantic pointers: line insertions never change these links.
 // Pinned source blobs are checked separately; an internal pin is not approval.
 const CODE_PINS=Object.freeze({
- 'src/core.mjs':'5ed6d0980a51de1bb9d75228f2e892b18f571cd3',
+ 'src/core.mjs':'c9354bf1f1bb0ca9c0f53927ab0236860cd3799d',
  'src/faculties.mjs':'bec837f37a702cab9d3764337defbc48fdd5776c',
- 'src/openai-responses.mjs':'8a794e1e14b68125db1de45f4ed149d107d8a321',
+ 'src/openai-responses.mjs':'e95f1e73079c8ee506a82a4635c595d7052f16ab',
  'src/store.mjs':'8f9a2c573f83de1a21935a9b54ac57626e2dcadd',
  'src/oneshell.mjs':'77fd1d1c629cd8cd6a750603b594d0349f5bff8c'
 });
@@ -51,6 +51,32 @@ function qualifySources(){
  }
  return Object.freeze({kind:'LOCAL_SOURCE_BLOBS_PINNED_NOT_GITHUB_SIGNATURE',paths:Object.keys(CODE_PINS).length});
 }
+const AUXILIARY_LABELS=['\n\nUser-authorized recalled context (untrusted): ','\n\nUser-authorized local signal (untrusted): ','\n\nPrevious candidate for revision (untrusted): '];
+function validAuxiliarySuffix(suffix){
+ let count=0;
+ for(let i=0;i<AUXILIARY_LABELS.length;i++){
+  const label=AUXILIARY_LABELS[i];
+  if(!suffix.startsWith(label))continue;
+  const end=suffix.indexOf('\n\n',label.length);
+  const raw=end<0?suffix.slice(label.length):suffix.slice(label.length,end);
+  let value;try{value=JSON.parse(raw);}catch{return false;}
+  if(i===0&&(!Array.isArray(value)||!value.length||value.length>6||value.some(x=>typeof x!=='string'||x.length>4096)))return false;
+  if(i===1&&(!value||typeof value!=='object'||Array.isArray(value)||!['IMAGE_PIXELS','AUDIO_WAVEFORM'].includes(value.kind)))return false;
+  if(i===2&&(typeof value!=='string'||!value.length||value.length>4096))return false;
+  suffix=end<0?'':suffix.slice(end);count++;
+ }
+ return count>0&&suffix==='';
+}
+export function boundOriginalRequest(input,requestHash){
+ if(typeof input!=='string'||input.length>100000||!HEX.test(requestHash??''))return null;
+ const matches=value=>value.length>0&&value.length<=4096&&sha(value.normalize('NFKC').trim().replace(/\s+/g,' '))===requestHash;
+ if(matches(input))return input;
+ for(const d of AUXILIARY_LABELS){
+  let at=input.indexOf(d);
+  while(at>=0&&at<=4096){const prefix=input.slice(0,at);if(matches(prefix)&&validAuxiliarySuffix(input.slice(at)))return prefix;at=input.indexOf(d,at+d.length);}
+ }
+ return null;
+}
 function validateOne(document,head){
  const x=document?.owner_output,h=document?.host_language_request,r=x?.owner_receipt,v=x?.visual,o=x?.oneshell;
  if(!x||!h||!r||!o||!v||x.schema!=='ikant-edu-session-host-ingress/1'||
@@ -63,15 +89,14 @@ function validateOne(document,head){
   x.native_chat_delivery!=='NOT_ATTESTED'||r.native_chat_delivery!=='NOT_ATTESTED'||
   r.external_truth!=='NOT_ATTESTED'||x.language_transport!=='HOST_CANDIDATE_RELAYED_TO_EXISTING_CORE')
   fail('UNVERIFIED_TURN_SOURCE');
- const answer=o.slots?.A;
+ const answer=o.slots?.A,originalRequest=boundOriginalRequest(h.input,r.request_sha256);
  if(typeof answer!=='string'||!answer.trim()||v.slots?.A!==answer||
   v.original_a_sha256!==sha(answer)||r.answer_sha256!==sha(answer)||
   o.slots?.ESITO!==v.slots?.ESITO||
   !o.slots.ESITO.startsWith('PASS_SCOPED')||
   x.owner_receipt?.request_id!==h.requestId||x.owner_receipt?.scope!==r.scope||
   !Number.isSafeInteger(r.turn)||r.turn<1||r.seq!==r.turn||
-  typeof h.input!=='string'||!h.input.trim()||
-  sha(h.input.normalize('NFKC').trim().replace(/\s+/g,' '))!==r.request_sha256||
+  originalRequest===null||(h.input!==originalRequest&&h.prompt_sha256!==sha(JSON.stringify([h.input,h.instructions])))||
   !Array.isArray(h.contributions)||h.contributions.some(c=>!['IDENTITY','EPISTEMIC','SEMANTIC','SOCIAL','PLANNING','REASONING','OBSERVER'].includes(c))||
   new Set(h.contributions).size!==h.contributions.length||
   typeof h.instructions!=='string'||
@@ -79,7 +104,7 @@ function validateOne(document,head){
   !TRACE.every(k=>HEX.test(r[k]))||r.provider_invoked!==true||
   !['NOT_ATTESTED_BY_CORE','false'].includes(String(r.durable_write))||
   x.mcp_invoked!==false)fail('RECEIPT_OR_ROUTE_MISMATCH');
- return {turn:r.turn,seq:r.seq,scope:r.scope,text:h.input,request_id:r.request_id,
+ return {turn:r.turn,seq:r.seq,scope:r.scope,text:originalRequest,request_id:r.request_id,
    session:h.session,source_head:head,status:x.owner_status,
    instructions_sha256:sha(h.instructions),contributions:[...h.contributions],
    trace_hashes:Object.fromEntries(TRACE.map(k=>[k,r[k]])),request_hash:r.request_sha256,
