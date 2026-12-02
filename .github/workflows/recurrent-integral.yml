@@ -16,15 +16,14 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.13.5'
+      - name: Identify runner Python
+        run: python3 --version
       - name: Native evaluator and longitudinal trajectory
         run: node --test test/recurrent-integral.test.mjs
       - name: Integrated finite reference campaign and physical lesions
         run: |
-          python scripts/recurrent-integral-campaign.py > "$RUNNER_TEMP/recurrent-campaign.json"
-          python scripts/recurrent-integral-campaign.py --falsify > "$RUNNER_TEMP/recurrent-mutations.json"
+          python3 scripts/recurrent-integral-campaign.py > "$RUNNER_TEMP/recurrent-campaign.json"
+          python3 scripts/recurrent-integral-campaign.py --falsify > "$RUNNER_TEMP/recurrent-mutations.json"
           cat "$RUNNER_TEMP/recurrent-campaign.json"
           node --input-type=commonjs - "$RUNNER_TEMP/recurrent-campaign.json" "$RUNNER_TEMP/recurrent-mutations.json" <<'NODE'
           const assert=require('node:assert/strict'),fs=require('node:fs'),cp=require('node:child_process');
