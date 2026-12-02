@@ -1,0 +1,87 @@
+name: Recurrent Integral Cognition Assurance
+on:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  recurrence:
+    name: Finite recurrence and native causal witnesses
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13.5'
+      - name: Native evaluator and longitudinal trajectory
+        run: node --test test/recurrent-integral.test.mjs
+      - name: Integrated finite reference campaign and physical lesions
+        run: |
+          python scripts/recurrent-integral-campaign.py > "$RUNNER_TEMP/recurrent-campaign.json"
+          python scripts/recurrent-integral-campaign.py --falsify > "$RUNNER_TEMP/recurrent-mutations.json"
+          cat "$RUNNER_TEMP/recurrent-campaign.json"
+          node --input-type=commonjs - "$RUNNER_TEMP/recurrent-campaign.json" "$RUNNER_TEMP/recurrent-mutations.json" <<'NODE'
+          const assert=require('node:assert/strict'),fs=require('node:fs'),cp=require('node:child_process');
+          const c=require('./contracts/recurrent-integral-cognition.json'),p=require('./contracts/complete-cognition.json');
+          const report=JSON.parse(fs.readFileSync(process.argv[2])),mutants=JSON.parse(fs.readFileSync(process.argv[3]));
+          assert.equal(c.logic,'AND');assert.equal(c.global_acceptance,false);assert.equal(c.authority,0);
+          assert.deepEqual(c.predecessor.leaves,p.leaves.map(x=>x.id));
+          assert.deepEqual(c.responsibilities.map(x=>x.id),p.responsibilities.map(x=>x.id));
+          assert.deepEqual(c.leaves.map(x=>x.id),['S01','S02','S03','L01','L02','L03','L04','L05','L06','L07','I01','I02','I03','I04','I05','G01','G02','G03','G04']);
+          assert.equal(c.relations.length,56);assert.equal(new Set(c.relations.map(x=>x.from+'>'+x.to)).size,56);
+          assert.equal(c.relations.filter(x=>x.status==='PROPOSED_NOT_CAUSALLY_ADMITTED').length,20);
+          assert.equal(c.relations.filter(x=>x.status==='UNQUALIFIED').length,36);
+          assert.ok(c.relations.every(x=>x.from!==x.to));
+          assert.ok(c.leaves.filter(x=>x.kind==='EXTERNAL').every(x=>x.status==='BLOCKED_EXTERNAL'));
+          assert.equal(c.owners.added_writers,0);assert.equal(c.owners.added_providers,0);assert.equal(c.owners.added_executives,0);
+          assert.equal(report.scenarios,100000);assert.equal(report.matches,100000);assert.equal(report.digest,c.evidence.digest);
+          assert.equal(mutants.killed,18);assert.equal(mutants.total,18);assert.equal(mutants.restored,true);
+          for(const [path,key] of [['scripts/recurrent-integral-campaign.py','campaign_blob'],['scripts/complete-cognition-evaluation.mjs','evaluator_blob'],['test/recurrent-integral.test.mjs','test_blob']]) {
+            assert.equal(cp.execFileSync('git',['hash-object',path],{encoding:'utf8'}).trim(),c.evidence[key]);
+          }
+          NODE
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: recurrent-integral-finite-evidence
+          path: |
+            ${{ runner.temp }}/recurrent-campaign.json
+            ${{ runner.temp }}/recurrent-mutations.json
+          retention-days: 7
+  census:
+    name: Recompute architecture receipt from authentic checkout
+    runs-on: ubuntu-latest
+    outputs:
+      summary: ${{ steps.census.outputs.summary }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Generate and verify receipt in runner workspace only
+        id: census
+        run: |
+          node scripts/architecture-census.mjs --write
+          node scripts/architecture-census.mjs --check
+          cat contracts/architecture-census-receipt.json
+          node --input-type=commonjs -e 'const r=require("./contracts/architecture-census-receipt.json");console.log("summary="+[r.files,r.phase_names,r.edges,r.named_symbols,r.dynamic_unknowns,r.census_sha256,r.strategy_sha256].join("/"))' >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: recurrent-integral-architecture-receipt
+          path: contracts/architecture-census-receipt.json
+          retention-days: 7
+  witness:
+    needs: census
+    name: "Architecture receipt ${{ needs.census.outputs.summary }}"
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo 'Generated source receipt only; committed receipt and inherited CI must separately pass.'
