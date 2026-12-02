@@ -631,6 +631,11 @@
     "previous_packet": "ac0f8af5411c4ea18180110a594e3e422c943763",
     "changes": [
       {
+        "path": ".github/workflows/recurrent-integral.yml",
+        "before": "100644 blob 6f9caf4f72e2c039685c132b666df91b7a4e041c",
+        "after": "100644 blob 918df9b27aca098a4b32f39d747c5e0e1d2d89bd"
+      },
+      {
         "path": "AGENTS.md",
         "before": "100644 blob 7ea445be1d2e101cd6e0a746b51c7358489685d8",
         "after": "100644 blob 271559aba181d0dfa61b611d6b3c27a30751d1e7"
@@ -649,6 +654,11 @@
         "path": "docs/ROADMAP.md",
         "before": "100644 blob 866d1006fb32132371f3ffdcb68f47e6f3c0a8ca",
         "after": "100644 blob 190b85b8986a587c642455271fd37e13567d46a6"
+      },
+      {
+        "path": "scripts/recurrent-integral-completion.mjs",
+        "before": "100644 blob d5a893fd155a1655f25ebe475630340b64888e27",
+        "after": "100644 blob 8626cf1dc202ee3ba6e3e51e899a760c63160300"
       },
       {
         "path": "scripts/roadmap-alignment.mjs",
@@ -671,7 +681,7 @@
     "decision": "REPLAN",
     "intent": "Canonize the corrected vertical cognitive roadmap and require a fresh trace on every candidate PR.",
     "before_assessment": "Canonical local next was stale; PR93 showed semantic omission had no net benefit and no independent qualification.",
-    "after_assessment": "Governance candidate preserves global AND gates and selects a bounded strategy improvement next; native verification pending.",
+    "after_assessment": "Governance candidate preserves global AND gates; initial roadmap CI passed, historical frozen checks require exact historical replay rather than current mutable roadmap pins; final native CI pending.",
     "next_action": "Identify actual cognitive insufficiency, derive an executable alternative, compare on held-out tasks and reject or replan if no benefit.",
     "rollback": "Revert governance successor and regenerate census; retain prior packets in authentic Git history.",
     "falsifiers": [
@@ -692,6 +702,12 @@
         "counterexample": "Declare authority or close independent product gates using local source evidence.",
         "oracle": "TRACE_AUTHORITY / CONVERGENCE_EXTERNAL",
         "status": "NOT_RUN"
+      },
+      {
+        "hypothesis": "Historical cognitive receipts remain exact while governance evolves.",
+        "counterexample": "Replaying historical checks against changed living roadmap bytes refutes the original pin.",
+        "oracle": "CRI_COMPLETION_PIN and inherited utility pins",
+        "status": "REFUTED"
       }
     ],
     "external": "BLOCKED_EXTERNAL",

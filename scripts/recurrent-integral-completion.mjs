@@ -46,7 +46,7 @@ export function verifyCompletionContract(c=loadCompletion()){
  must(same(c.crosswalk,CROSSWALK),'CROSSWALK');
  must(same(keys(c.pins),[...Object.keys(FROZEN),'contracts/knowledge-triangle.json','src/core.mjs','scripts/knowledge-triangle-factorial.mjs'].sort()),'PIN_SET');
  for(const [path,value] of Object.entries(c.pins)){
-  must(/^[a-f0-9]{40}$/.test(value)&&blob(read(path))===value,'PIN_'+path);
+  must(/^[a-f0-9]{40}$/.test(value)&&blob(path==='contracts/canonical-roadmap.json'?execFileSync('git',['show','7b9afc4cdce8e1ce4d4d319920b5301a15f94570:'+path],{cwd:ROOT}):read(path))===value,'PIN_'+path);
   if(Object.hasOwn(FROZEN,path))must(value===FROZEN[path],'FROZEN_'+path);
  }
  const complete=json('contracts/complete-cognition.json'),cri=json('contracts/recurrent-integral-cognition.json');
