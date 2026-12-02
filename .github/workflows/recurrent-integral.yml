@@ -53,6 +53,56 @@ jobs:
             ${{ runner.temp }}/recurrent-campaign.json
             ${{ runner.temp }}/recurrent-mutations.json
           retention-days: 7
+  reflection:
+    name: Native recurrent reflection, local surface parity and received handoff
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      summary: ${{ steps.replay.outputs.summary }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Current contract pins and source identity
+        run: |
+          node --input-type=commonjs <<'NODE'
+          const assert=require('node:assert/strict'),cp=require('node:child_process'),c=require('./contracts/recurrent-reflection.json');
+          assert.equal(c.logic,'AND');assert.equal(c.authority,0);assert.equal(c.global_acceptance,false);
+          assert.equal(c.base,'c0c7f80a9629aeed9ce9cf989550029b22b6798b');
+          for(const [path,sha] of Object.entries(c.pins))assert.equal(cp.execFileSync('git',['hash-object',path],{encoding:'utf8'}).trim(),sha,path);
+          assert.equal(c.external,'BLOCKED_EXTERNAL');
+          NODE
+      - name: Run positive, negative, transport, handoff and physical lesions
+        id: replay
+        shell: bash
+        run: |
+          set +e
+          node --test test/recurrent-reflection.test.mjs > "$RUNNER_TEMP/reflection.log" 2>&1
+          rc=$?
+          cat "$RUNNER_TEMP/reflection.log"
+          issue="$(grep -m1 '^not ok ' "$RUNNER_TEMP/reflection.log" | cut -c 1-160)"
+          detail="$(grep -m1 'error:' "$RUNNER_TEMP/reflection.log" | tr -cd '[:print:]' | cut -c 1-100)"
+          counts="$(grep -E '^# (tests|pass|fail) ' "$RUNNER_TEMP/reflection.log" | tr '\n' ' ')"
+          lesions="$(grep -o '"scope":"NATIVE_PHYSICAL_RECURRENT_REFLECTION","total":[0-9]*,"killed":[0-9]*,"restored":true' "$RUNNER_TEMP/reflection.log" | head -1)"
+          printf 'summary=%s %s %s %s\n' "$counts" "$lesions" "${issue:-NONE}" "$detail" >> "$GITHUB_OUTPUT"
+          exit "$rc"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: recurrent-reflection-native-evidence
+          path: ${{ runner.temp }}/reflection.log
+          retention-days: 7
+  reflection-witness:
+    needs: reflection
+    if: always()
+    name: "Recurrent reflection ${{ needs.reflection.outputs.summary }}"
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo 'Native bounded recurrence only; external utility and release are not attested.'
   census:
     name: Recompute architecture receipt from authentic checkout
     runs-on: ubuntu-latest

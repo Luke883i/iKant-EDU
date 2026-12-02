@@ -1,0 +1,39 @@
+{
+  "schema": "ikant-counterfactual-epistemic-revision/1",
+  "status": "DEFERRED_SEED_NOT_IMPLEMENTED",
+  "logic": "AND",
+  "authority": 0,
+  "global_acceptance": false,
+  "predecessor": {
+    "pr": 88,
+    "base": "c0c7f80a9629aeed9ce9cf989550029b22b6798b",
+    "observed_head": "087d930975cc0149ba61bb195ebeb9fd6d2f9a71",
+    "core_blob": "3445eb9fd6a0b41a354f56765d0a2b744dbfac65",
+    "native_reflection_test_blob": "909a598f2e130472ad6ab32bf2a4d61f93e973b9"
+  },
+  "abstract_dod": "One functional central cognitive subject tests the necessity of an explicitly identified attributed source family for an existing clean derivation, by reusing the current scoped proof on a hypothetical isolated state, communicates the bounded result in the actual answer, and preserves attribution, uncertainty, authority and state. No world-truth or general correction claim.",
+  "scope": "Future slice only: explicitly requested, direct named transitive model, initially DERIVED, known eligible exact source family. Unsupported, ambiguous, stale or contested cases abstain. No general natural-language or implicit reference qualification.",
+  "owners": {
+    "turn": "src/core.mjs::cognitiveTurn",
+    "proof": "src/core.mjs::scopedDialogueDecision / dialogueCompositionAnswer",
+    "hypothesis": "src/core.mjs::retractSourceFamily on isolated hypothetical state",
+    "response": "src/core.mjs::resolveTurnResponse",
+    "writer": "src/store.mjs::StateVault"
+  },
+  "budget": {"new_runtime_modules": 0, "new_executives": 0, "new_writers": 0, "new_providers": 0, "new_persisted_fields": 0, "extra_full_turns": 0, "extra_provider_calls": 0, "extra_scoped_proofs_max": 1},
+  "outcomes": {"DERIVED": "Clean derivation survives the hypothetical withdrawal; the family is not necessary to the studied derivation.", "UNKNOWN": "Clean support is no longer established under the hypothesis; this is not falsity.", "CONTESTED": "Clean derivation no longer established; competing attributed evidence remains.", "NOT_QUALIFIABLE": "No admissible initial proof, family, scope or sufficient budget; preserve reference response."},
+  "leaves": [
+    {"id":"S","kind":"SOURCE","status":"NOT_RUN","oracle":"Successor of actual merged PR88; exact source pins, history, inherited native CI, seed crosswalk and rollback.","falsifier":"Stale or forged epoch; missing inherited gate."},
+    {"id":"K","kind":"TARGET_RUNTIME","status":"NOT_RUN","oracle":"Explicit scope and eligible family; clean DERIVED baseline; same now, polarity, provenance and consent.","falsifier":"Unknown family, foreign scope, stale or contested evidence admitted."},
+    {"id":"V","kind":"TARGET_RUNTIME","status":"NOT_RUN","oracle":"Actual independent expected proof outcomes: single path, independent alternative, shared-family aliases, conflict and irrelevant family; bilingual controls; UNKNOWN never becomes false.","falsifier":"Cited family assumed necessary; alternative erased; shared family survives; uncertainty promoted."},
+    {"id":"R","kind":"TARGET_RUNTIME","status":"NOT_RUN","oracle":"Hypothetical withdrawal never mutates real state, memory, tombstones, permissions or writer; next unaffected turn preserves baseline.","falsifier":"Real source revocation, hidden state write or persistence."},
+    {"id":"T","kind":"TARGET_RUNTIME","status":"NOT_RUN","oracle":"Actual core response consumes bound counterfactual result; no prompt-only or telemetry-only claim; versioned receipt replays exact scope, result and epoch.","falsifier":"Wrong or missing result; forged receipt; incompatible historic replay; provider changes conclusion."},
+    {"id":"C","kind":"TARGET_RUNTIME","status":"NOT_RUN","oracle":"Reuse initial proof and at most one extra scoped proof; no extra turn or provider call; full measured resource accounting against competent alternative.","falsifier":"Second full turn, duplicate solver, or hidden cost."},
+    {"id":"X","kind":"TARGET_RUNTIME","status":"NOT_RUN","oracle":"Session Chat and MCP share identical response, receipt and state; idempotency, privacy, explicit OFF and LEGACY rollback; physical lesions and restored preimage.","falsifier":"Surface divergence, grant bypass, regression or mutation survivor."},
+    {"id":"N_E_D_O_A","kind":"EXTERNAL","status":"BLOCKED_EXTERNAL","oracle":"Independent utility, emergence, minimality, operational qualification, reviewer and owner admission remain separate.","falsifier":"Finite synthetic results or local hashes promoted to release or independent correctness."}
+  ],
+  "inheritance": {"cri_full": ["S","K","T","R","C","V","X","N","O","A","E","D"], "canonical_first_open": "K1.REVIEW", "canonical_roadmap_changed": false},
+  "activation": {"implemented": false, "enabled": false, "future_default": "OFF", "auto_admission": false, "future_pr_created": false},
+  "rollback": "In PR88 remove the seed and its source test only, regenerate census. Future implementation: OFF/LEGACY or revert exact successors, restore compatible verifier and rebuild handoff; no state migration.",
+  "next_action": "Finish PR88 native and inherited CI first. On actual merged HEAD, rederive and qualify this seed in a separately authorized successor PR; no successor PR now. Autoevolution remains a later independent strategy qualification, not part of this seed."
+}

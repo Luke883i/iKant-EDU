@@ -881,7 +881,7 @@ export function integrateCognitiveFrame({state,intent,psyche,now,ablateGraph=fal
     semantics:'DECLARED_WIRING_AND_OBSERVED_PREDECISION_CONSUMPTION_NOT_WORLD_TRUTH'};
   if(epistemicProjection)frame.epistemic_projection=epistemicProjection;
   if(cognitionMode!=='LEGACY'){
-   frame.cognition_context=cognitionContext(intent);
+   frame.cognition_context=cognitionContext(intent,state,frame);
    frame.cognition_policy=turnCognitionPolicy(frame,cognitionMode);
   }
   if(epistemicProjection&&typeof epistemicAnswer==='string')frame.epistemic_projection={...epistemicProjection,answer_sha256:sha(localCognitiveAnswer(epistemicAnswer,frame,intent.language))};
@@ -1474,7 +1474,7 @@ export function answerDialogueKnowledge(state,text,now){
 // One result owns both the structured epistemic decision and its exact answer.
 // The replay path recomputes from attributed state rather than trusting a label.
 function dialogueCompositionAnswer(msg,state,now,structured=false,replay=false,unresolvedReference=false){
- if(!replay&&process.env.IKANT_COMPOSITION_MODE!=='ON')return null;
+ if(!replay&&!compositionEnabled())return null;
  const en=modelQueryEn.exec(msg),it=en?null:modelQueryIt.exec(msg);
  if(!en&&!it)return null;
  const m=en??it,model=m[1].toLowerCase(),a=modelEntity(m[en?3:2]),b=modelEntity(m[en?4:3]);
@@ -1600,8 +1600,22 @@ function turnClaimSummary(state,now,p){
 }
 // Complete is the reference policy; adaptive only omits one optional observer
 // instruction on uncomplicated explanations. No mandatory duty may be pruned.
-function cognitionContext(intent){
+// Reuse existing attributed procedural memory, not new beliefs or a learned
+// truth classifier. Transfer only to a recorded matching semantic context.
+function recurrentReflection(intent,state,frame,active=!!frame?.cognition_policy){
  const r=deriveReflectiveFrame(intent.original,{kind:intent.kind,subject:intent.subject_scope});
+ const matching=frame?.faculties?.semantic?.concepts?.some(c=>(state?.procedural?.context_losses?.[intent.kind+':'+c]??0)>=1.5);
+ if(!active||!frame?.faculties?.procedural?.caution||!matching||r.operations.length>=3||
+    r.operations.includes('COUNTEREXAMPLE')||r.deferred_operations.includes('COUNTEREXAMPLE'))return r;
+ return {...r,operations:[...r.operations,'COUNTEREXAMPLE'],
+  obligations:[...r.obligations,'CONSIDER_VALID_COUNTEREXAMPLE'],recurrent_review:'ATTRIBUTED_CONTEXT_RECHECK'};
+}
+function recurrentReviewNote(language){
+ return language==='it'?'Un errore attribuito in questo contesto richiede di cercare un controesempio pertinente prima di riutilizzare la conclusione.':
+  'An attributed error in this context calls for a relevant counterexample before relying on the conclusion.';
+}
+function cognitionContext(intent,state,frame){
+ const r=recurrentReflection(intent,state,frame,true);
  return {subject_scope:intent.subject_scope,style:r.style,operations:[...r.operations,...r.deferred_operations],
   decomposition_count:decomposeIntent(intent).length,formal_conclusion:r.conclusion!==null};
 }
@@ -1621,6 +1635,17 @@ function turnCognitionPolicy(frame,mode){
 function cognitionExperimentMode(){
  const v=process.env.IKANT_COGNITION_MODE;
  return ['COMPLETE','ADAPTIVE'].includes(v)?v:'LEGACY';
+}
+// A selected local cognition profile activates its qualified read-only/consented
+// capabilities together. Explicit OFF (or any invalid override) is fail closed.
+// Default legacy, provider grants, persistence and SelfLens authority stay unchanged.
+function compositionEnabled(){
+ const mode=process.env.IKANT_COMPOSITION_MODE;
+ return mode==='ON'||(mode===undefined&&cognitionExperimentMode()!=='LEGACY');
+}
+function dialogueKnowledgeEnabled(){
+ const mode=process.env.IKANT_DIALOGUE_KNOWLEDGE_MODE;
+ return compositionEnabled()&&(mode==='ON'||(mode===undefined&&cognitionExperimentMode()!=='LEGACY'));
 }
 // Exact integer addition is a deliberately bounded, independent answer oracle.
 // No general correctness or world truth is inferred from lexical overlap.
@@ -1662,7 +1687,8 @@ function resolveTurnResponse({msg,fallback,provider,intent,plan,attention,claims
   // No provider: preserve the original synchronous local-turn completion path.
   // Awaiting an already-resolved Promise here would change caller scheduling.
   if(provider===null){
-    const delivered=localCognitiveAnswer(fallback,plan.integration,intent.language);
+    const reviewed=reflection.recurrent_review&&!plan.integration.epistemic_projection?fallback+' '+recurrentReviewNote(intent.language):fallback;
+    const delivered=localCognitiveAnswer(reviewed,plan.integration,intent.language);
     const observed=observeReflectiveAnswer(msg,delivered,reflection);
     return {response:delivered,provider_used:false,responseObservation:{...observed,
       repair_performed:false,repair_attempts:0,repair_adopted:false}};
@@ -1786,7 +1812,7 @@ export async function cognitiveTurn({text,state=null,principal='local',session='
   }
   // A separate operator opt-in, plus the established composition switch and
   // explicit remember consent. No external authority or additional writer.
-  const dialogueEnabled=process.env.IKANT_DIALOGUE_KNOWLEDGE_MODE==='ON'&&process.env.IKANT_COMPOSITION_MODE==='ON';
+  const dialogueEnabled=dialogueKnowledgeEnabled();
   const dialogueLearned=dialogueEnabled&&!perception.present&&feedback===null?
     acquireDialogueKnowledge(next,msg,{principal,session,now,remember}):null;
   if(dialogueLearned)Object.assign(next,dialogueLearned.state);
@@ -1851,7 +1877,7 @@ export async function cognitiveTurn({text,state=null,principal='local',session='
   // The existing Node core owns regulation. This derives a read-only policy
   // from the same scoped state and its already-validated integration frame.
   const regulationPre=deriveSelfRegulation({state:next,integration:plan.integration,intent,feedbackBinding});
-  const reflection=deriveReflectiveFrame(msg,{kind:intent.kind,subject:intent.subject_scope});
+  const reflection=recurrentReflection(intent,next,plan.integration);
   const {fallback,directBoundaryAnswer}=deriveBoundedFallback({
     msg,intent,plan,psyche,attention,perception,reflection,regulationPre,next
   });
@@ -1907,8 +1933,9 @@ export function verifyLocalTurnReceipt({state,result,text,media=null,principal='
       stable(result.counterfactual)!==stable(result.plan?.counterfactual)||
       state.self.last_intent!==result.intent.kind||
       stable(jointDelivery(result.integration,result.answer,result.provider_executed,result.intent.language))!==stable(result.response_observation?.joint_delivery)||
-      stable(cognitionContext(actualIntent))!==stable(result.integration.cognition_context)||
-      stable(deriveReflectiveFrame(ensureText(text),{kind:result.intent.kind,subject:result.intent.subject_scope}))!==stable(result.reflection))return false;
+      stable(cognitionContext(actualIntent,state,result.integration))!==stable(result.integration.cognition_context)||
+      stable(recurrentReflection(actualIntent,state,result.integration))!==stable(result.reflection))return false;
+   if(result.reflection.recurrent_review&&!p&&!result.provider_executed&&!result.answer.includes(recurrentReviewNote(result.intent.language)))return false;
   }
   if(result.integration.cognition_policy&&result.provider_executed===false&&result.integration.needs.some(n=>!result.answer.includes(priorityDisclosure(n,result.intent.language))))return false;
   if (!r || r.schema!=='ikant-edu-local-turn-receipt/1' || r.evidence_class!=='LOCAL_SOFTWARE_SELF_RECEIPT') return false;

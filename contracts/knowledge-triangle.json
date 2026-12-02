@@ -7,7 +7,7 @@
   "base": "a497c4d45e4c25f71f635d663a4d9026aa2edfe2",
   "base_tree": "33fbf0a938e663e7dd0bf3824610b85d45c56d60",
   "previous_core_blob": "c9354bf1f1bb0ca9c0f53927ab0236860cd3799d",
-  "candidate_core_blob": "05708983c734356f67f466d1c4610cc5b785a4e2",
+  "candidate_core_blob": "3445eb9fd6a0b41a354f56765d0a2b744dbfac65",
   "predecessors": [
     {
       "path": "contracts/complete-cognition.json",
@@ -243,5 +243,11 @@
     "digest": "70c27393dcf556548d0bdda8ec2d6e3b39bb3a28fedbeb932984ffa60591aea2",
     "physical": 16,
     "scope": "PRIOR_REVISION_ONLY_RERUN_REQUIRED"
+  },
+  "historical_candidate": {
+    "head": "c0c7f80a9629aeed9ce9cf989550029b22b6798b",
+    "contract_blob": "11e6fb4f6aff96735272419951d62e3377f770b9",
+    "core_blob": "05708983c734356f67f466d1c4610cc5b785a4e2",
+    "scope": "PR87 merged and historical evidence, not a proof of current source"
   }
 }

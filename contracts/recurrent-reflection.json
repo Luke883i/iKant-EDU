@@ -1,0 +1,98 @@
+{
+  "schema": "ikant-recurrent-reflection/1",
+  "logic": "AND",
+  "authority": 0,
+  "global_acceptance": false,
+  "status": "SOURCE_CANDIDATE_PENDING_NATIVE",
+  "base": "c0c7f80a9629aeed9ce9cf989550029b22b6798b",
+  "base_tree": "b33a05bc51a8ce5e70e1e187f90fa7e0cad0ca2c",
+  "abstract_dod": "An attributed error on an earlier turn modifies a later reflective operation in the same bounded context, is consumed in the actual answer or provider compiler, and can be withdrawn by corrective feedback or rollback. The same selected qualified cognitive profile and grants operate in the existing core, session-chat and MCP. No new writer, provider, stored representation, or independent truth claim.",
+  "pins": {
+    "src/core.mjs": "3445eb9fd6a0b41a354f56765d0a2b744dbfac65",
+    "project/PROMPT.md": "14a2b9504f4a40b48394b0a21d7d624c9c5a0921",
+    "project/INSTALL_SESSION_CHAT.md": "2057fc016078050c8dc35cde56b5c45fcaf04991",
+    "test/recurrent-reflection.test.mjs": "909a598f2e130472ad6ab32bf2a4d61f93e973b9",
+    "contracts/complete-cognition.json": "3fc9bd8122754f082039aa9921d713a4b5e8c60b",
+    "contracts/recurrent-integral-cognition.json": "2dde2350c0c62238350c3f7e4090ec312e742e37",
+    "contracts/knowledge-triangle.json": "cd9d672150a85e5e330044a44fb391f2cdfe3f62",
+    "contracts/recurrent-integral-completion.json": "a387f1478a082c2b713dd57be6f34cb28798c1d9",
+    "contracts/counterfactual-epistemic-revision.json": "f1fa2cd209a74c898ec300c1c496520c29fae02d",
+    "test/counterfactual-epistemic-revision-seed.test.mjs": "14016ba71858838ef7149f2066bef7d41e35b1ba"
+  },
+  "profile": {
+    "selection": "IKANT_COGNITION_MODE=COMPLETE",
+    "composition": "ON unless explicitly overridden",
+    "dialogue": "ON unless explicitly overridden",
+    "legacy_default": "UNCHANGED",
+    "adaptive": "SEPARATE_COMPARATOR_NOT_ADMITTED",
+    "focus": "SHADOW; CANARY remains externally governed",
+    "grants": "unchanged; no implicit permission to persist, remember, share, provide feedback or use a provider"
+  },
+  "leaves": [
+    {
+      "id": "K",
+      "positive": "Explicit prior-turn feedback and matching bounded concept",
+      "negative": "Forged, foreign, absent or untyped context",
+      "status": "PENDING_NATIVE"
+    },
+    {
+      "id": "T",
+      "positive": "Counterexample operation added to existing reflection only if capacity; actual local response and compiled provider request",
+      "negative": "Operation omitted, duplicated or consumer bypassed",
+      "status": "PENDING_NATIVE"
+    },
+    {
+      "id": "R",
+      "positive": "Later equivalent task changes after attributed errors; positive feedback reverses caution",
+      "negative": "No-history and learning ablation; no new truth, belief or raw memory",
+      "status": "PENDING_NATIVE"
+    },
+    {
+      "id": "V",
+      "positive": "Replay derived reflection from state and exact request; preserve qualified bounded repair",
+      "negative": "Forged marker and local disclosure missing",
+      "status": "PENDING_NATIVE"
+    },
+    {
+      "id": "X",
+      "positive": "Selected profile with actual local core, session-chat and MCP JSON-RPC, matched state/receipt and retry",
+      "negative": "Explicit OFF and LEGACY, no grants inferred",
+      "status": "PENDING_NATIVE"
+    },
+    {
+      "id": "S",
+      "positive": "Exact historical successors, six physical lesions, inherited full native CI and rollback",
+      "negative": "Stale or forged source pin, removed gate",
+      "status": "PENDING_NATIVE"
+    },
+    {
+      "id": "H",
+      "positive": "Current one ZIP and exact source lock, 15 runtime files, 4 setup files, 22 regular entries, prompt under 8000 bytes, actual extracted Node turn",
+      "negative": "Old or unverified handoff, missing runner, unsupported native UI",
+      "status": "PENDING_NATIVE"
+    },
+    {
+      "id": "N_E_D_O_A",
+      "positive": "Independent utility, general emergence, economy, external operation and authorization",
+      "negative": "Finite fixtures promoted to full CRI or external approval",
+      "status": "BLOCKED_EXTERNAL"
+    }
+  ],
+  "coverage": {
+    "inherited_responsibilities": 26,
+    "classification": "Existing native oracles and shared owner, not independent exhaustive per-faculty new dual-surface proof",
+    "new_runtime_modules": 0,
+    "new_writers": 0,
+    "new_providers": 0,
+    "new_persisted_fields": 0,
+    "scope": "Attributed bounded procedural feedback; not verified open-domain correction or general learning"
+  },
+  "rollback": "LEGACY with composition/dialogue OFF, or revert this slice and exact source successors; regenerate handoff; no migration",
+  "external": "BLOCKED_EXTERNAL",
+  "canonical_first_open": "K1.REVIEW",
+  "deferred_successor": {
+    "path": "contracts/counterfactual-epistemic-revision.json",
+    "status": "DEFERRED_SEED_NOT_IMPLEMENTED",
+    "scope": "Planning only; next PR requires separate authorization."
+  }
+}
