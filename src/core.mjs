@@ -1335,6 +1335,40 @@ function modelStatement(text){
  for(const [re,relation,sign] of modelStatementRules){const m=re.exec(text);if(m)return {a:modelEntity(m[1]),b:modelEntity(m[3]),relation,positive:sign(m)};}
  return null;
 }
+// Bounded natural dialogue abstraction. Explicit model scope is necessary;
+// unsupported, quoted, conditional and ambiguous clauses are not evidence.
+const DIALOGUE_ENTITY=/^[\p{L}][\p{L}\p{N}-]*(?: [\p{L}][\p{L}\p{N}-]*){0,3}$/u;
+const DIALOGUE_RESERVED=/\b(?:if|unless|when|maybe|perhaps|probably|possibly|might|may|could|would|should|must|not|no|never|and|or|but|said|says|claim|claims|according|imagine|suppose|hypothetical|actually|se|forse|potrebbe|dovrebbe|non|mai|oppure|anche|ma|dice|detto|secondo|ipotizza|immagina)\b/iu;
+function dialogueEntity(raw){
+ const value=modelEntity(raw);
+ return value.length<=80&&DIALOGUE_ENTITY.test(value)&&!DIALOGUE_RESERVED.test(value)?value:null;
+}
+export function parseDialogueKnowledge(text){
+ if(typeof text!=='string'||text.length>700||/["“”«»'’\r\n]/u.test(text))return null;
+ const input=text.normalize('NFC').trim();
+ const q=/^Following dependencies in model ([a-z0-9_-]{1,40}), does (.+?) (?:depend on|rely on|require|need) (.+?)\?$/iu.exec(input);
+ const qi=/^Seguendo le dipendenze nel modello ([a-z0-9_-]{1,40}), (.+?) (?:dipende da|si appoggia a|ha bisogno di) (.+?)\?$/iu.exec(input);
+ if(q||qi){const m=q??qi,a=dialogueEntity(m[2]),b=dialogueEntity(m[3]);if(!a||!b||a===b)return null;return {kind:'QUERY',query:q?'In transitive model '+m[1].toLowerCase()+', does '+a+' depend on '+b+'?':'Nel modello transitivo '+m[1].toLowerCase()+', '+a+' dipende da '+b+'?'};}
+ const h=/^(?:(?:Correction|Correzione): )?(?:In model|Within model|Nel modello) ([a-z0-9_-]{1,40}), (.+)\.$/iu.exec(input);
+ if(!h)return null;
+ const model=h[1].toLowerCase(),clauses=h[2].split('; ');
+ if(clauses.length>4)return null;
+ const rules=[
+ [/^(.+?) (?:does not depend on|does not rely on|does not require|no longer depends on|no longer relies on|no longer needs) (.+)$/iu,false],
+ [/^(.+?) (?:non dipende da|non si appoggia a|non ha bisogno di) (.+)$/iu,false],
+ [/^(.+?) (?:depends on|relies on|requires|needs|is dependent on) (.+)$/iu,true],
+ [/^(.+?) (?:dipende da|si appoggia a|ha bisogno di) (.+)$/iu,true]
+ ];
+ const statements=[];
+ for(const clause of clauses){
+  let found=null;
+  for(const [re,positive] of rules){const m=re.exec(clause);if(!m)continue;const a=dialogueEntity(m[1]),b=dialogueEntity(m[2]);if(!a||!b||a===b)return null;found='In model '+model+', '+a+(positive?' depends on ':' does not depend on ')+b+'.';break;}
+  if(found===null)return null;
+  statements.push(found);
+ }
+ return {kind:'ASSERTION',statements:[...new Set(statements)]};
+}
+
 function dialogueCompositionAnswer(msg,state,now){
  if(process.env.IKANT_COMPOSITION_MODE!=='ON')return null;
  const en=modelQueryEn.exec(msg),it=en?null:modelQueryIt.exec(msg);
