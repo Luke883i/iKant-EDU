@@ -1,0 +1,57 @@
+{
+  "schema": "ikant-dialogue-knowledge/1",
+  "authority": "NONE",
+  "base": "a1de0c22ef591d4710f3684240ddef902046ba39",
+  "logic": "AND",
+  "default": "OFF",
+  "activation": [
+    "IKANT_COMPOSITION_MODE=ON",
+    "IKANT_DIALOGUE_KNOWLEDGE_MODE=ON"
+  ],
+  "scope": "BOUNDED_NAMED_MODELS_DEPENDENCY_RELATIONS_ITALIAN_ENGLISH",
+  "leaves": [
+    {
+      "id": "A",
+      "oracle": "Attributed bounded assertion/query parser, paraphrases, modality, ambiguity, all-or-none multi-clause admission"
+    },
+    {
+      "id": "C",
+      "oracle": "Actual longitudinal answers, source attribution, explicit consent, bounded paths, scope, freshness, revocation"
+    },
+    {
+      "id": "R",
+      "oracle": "Contrary premises, contested inference, alternate path, revocation and reacquisition through existing owner"
+    },
+    {
+      "id": "T",
+      "oracle": "One core and writer, local durable surface parity, native tests, physical source lesions, exact Git transitions, official handoff inherited"
+    }
+  ],
+  "campaigns": [
+    {
+      "id": "ABSTRACTION",
+      "cases": 100000,
+      "kind": "GENERATED_INPUT"
+    },
+    {
+      "id": "CONTINUITY",
+      "cases": 100000,
+      "kind": "GENERATED_READ_ONLY_STATE"
+    },
+    {
+      "id": "REVISION",
+      "cases": 100000,
+      "kind": "GENERATED_READ_ONLY_STATE"
+    }
+  ],
+  "alternatives": 100,
+  "alternative_scope": "COMPLETE_FINITE_POLICY_TRIPLES_NOT_COMPLETE_PRODUCT_ARCHITECTURES",
+  "external": "BLOCKED_EXTERNAL",
+  "open": [
+    "Open-domain extraction and pragmatics",
+    "Independent held-out natural dialogue and same-resource provider quality",
+    "External host, deployment and review",
+    "Scalability and minimality beyond finite generated corpus"
+  ],
+  "rollback": "Disable IKANT_DIALOGUE_KNOWLEDGE_MODE; no schema or writer change; existing attributed knowledge remains subject to existing revocation."
+}
