@@ -4,11 +4,11 @@
   "benchmark_blob": "4a8f5eaadbd49f91d8dd05fd2c691b5f6b9f9416",
   "candidate_blob": "4a8f5eaadbd49f91d8dd05fd2c691b5f6b9f9416",
   "source_status": "SESSION_PROPOSAL_REPORTED",
-  "origin": "Normalized owner request post PR87: smallest recurrent reflection slice, qualified cognitive profile, local session-chat and MCP parity and minimal current manual prompt/handoff. Omitted benchmark obligations remain explicit.",
+  "origin": "Normalized owner request post PR87: smallest recurrent reflection slice, qualified cognitive profile, local session-chat and MCP parity and minimal current manual prompt/handoff. Omitted benchmark obligations remain explicit. Owner request: retain PR88 scope, repair CI and commit a deferred counterfactual epistemic revision seed for the separately authorized next PR.",
   "authority": "PROPOSAL_ONLY_NO_APPROVAL",
   "relay": "REQUIRED_NOT_ATTESTED",
   "selected": "EPISTEMIC_REVISION",
-  "next_action": "Execute the exact local recurrent reflection and selected profile witnesses, historical campaigns, parity, handoff and full CI. Preserve earlier canonical abstraction and continuity gaps; external admission remains blocked.",
+  "next_action": "Finish PR88 native and inherited CI and exact handoff. Preserve all earlier gaps. After merge and separate authorization, rederive the deferred contract at contracts/counterfactual-epistemic-revision.json on the authentic successor HEAD; no next PR now.",
   "session": {
     "global": [],
     "reticulum": [
@@ -38,8 +38,8 @@
         "title": "Context-bound recurrent reflection and revision",
         "needs": [],
         "owner": "Existing core and procedural memory",
-        "positive": "Attributed context feedback causally changes a later reflective operation and actual response; preserve budget and rollback",
-        "negative": "Foreign context, no feedback, fabricated truth, duplicate operation or missing consumer",
+        "positive": "Attributed context feedback causally changes a later reflective operation and actual response; preserve budget and rollback; in PR88 materialize only the deferred counterfactual epistemic revision seed and its contract oracles, then qualify actual inferential effects on the merged successor epoch.",
+        "negative": "Foreign context, no feedback, fabricated truth, duplicate operation or missing consumer; no activation, no next PR or promotion of seed into runtime acceptance.",
         "rollback": "LEGACY and revert exact source successors",
         "status": "PROPOSED"
       },
@@ -305,7 +305,7 @@
       "id": "DIFF:LOCAL:EPISTEMIC_REVISION",
       "action": "KEEP_GAP",
       "reason": "Independent preparation of a bounded revision slice is not canonical promotion; preserve gap pending qualified evidence.",
-      "evidence": "contracts/recurrent-reflection.json and unchanged canonical benchmark"
+      "evidence": "contracts/recurrent-reflection.json and unchanged canonical benchmark; contracts/counterfactual-epistemic-revision.json (deferred seed only)"
     },
     {
       "id": "DIFF:LOCAL:OPERATIONAL_DELIVERY",
