@@ -15,14 +15,14 @@
   "pins": {
     "src/core.mjs": "2a7205d3c2742bdf4546db04c0327fb8890cfcc0",
     "src/cognitive-backlog.mjs": "c422d83ff0d7fa150193fbe5105d3df389505539",
-    "project/PROMPT.md": "9e9dbbfdfe97be666b2e67c7ef4f8893d22571d6",
+    "project/PROMPT.md": "6fc12b8ea03591bcb2ff08f47c79316cb1a3858c",
     "project/ONESHELL_PRESENTATION.md": "24304da2f1f74e4498acee39f2049c76914a86ae",
     "project/INSTALL_SESSION_CHAT.md": "11201a075a3dafc1a4917249f0946923f5f2f330",
     "test/counterfactual-epistemic-revision.test.mjs": "ac94bae03f58afbfedaa97b16a38a2f4ced267ad",
     "test/counterfactual-epistemic-revision-seed.test.mjs": "42006ca7576c5460af1ae3768ca55735c10db9e5",
     "contracts/counterfactual-epistemic-revision.json": "f1fa2cd209a74c898ec300c1c496520c29fae02d",
-    "contracts/repository-simplification-decisions.json": "a54d68878a6efbd52e73d31d57ceadb1445392b2",
-    "test/repository-simplification-contract.test.mjs": "012e7c532b726fee6baff10be6b061e9015bbd72"
+    "contracts/repository-simplification-decisions.json": "30dc6437db323c5e51cb45af8963cf7dd5ae514d",
+    "test/repository-simplification-contract.test.mjs": "cd2349c2b722738a9e1c3240f48ce69bda97a15e"
   },
   "activation": {
     "default": "OFF",

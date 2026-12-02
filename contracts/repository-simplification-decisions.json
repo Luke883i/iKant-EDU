@@ -3362,7 +3362,7 @@
         "path": "project/PROMPT.md",
         "baseline_blob_sha": "31707ebf44ea52d27b8f5e1bcc044c7b08ea79bf",
         "previous_active_blob_sha": "14a2b9504f4a40b48394b0a21d7d624c9c5a0921",
-        "allowed_blob_sha": "9e9dbbfdfe97be666b2e67c7ef4f8893d22571d6",
+        "allowed_blob_sha": "6fc12b8ea03591bcb2ff08f47c79316cb1a3858c",
         "reason": "Exact bounded counterfactual revision successor; preserve inherited behavior, local handoff and source authority."
       },
       {
