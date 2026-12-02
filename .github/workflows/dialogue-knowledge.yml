@@ -60,7 +60,7 @@ jobs:
             ['atomic','if(found===null)return null;','if(found===null)continue;','abstraction and negative boundaries'],
             ['scope',"if(!prefix||prefix[1].toLowerCase()!==model)continue;","if(!prefix)continue;",'longitudinal actual answers, scope and revision'],
             ['revocation',"(state.revokedSourceFingerprints??[]).includes(fingerprint)||(state.revokedSourceAliases??[]).includes('user:'+sourceId)","false",'longitudinal actual answers, scope and revision'],
-            ['natural-query','dialogueEnabled?answerDialogueKnowledge(next,msg,now):null','null','longitudinal actual answers, scope and revision']
+            ['natural-query','const parsed=allowNatural?parseDialogueKnowledge(text):null;','const parsed=null;','longitudinal actual answers, scope and revision']
           ];
           const run=k=>spawnSync(process.execPath,['--test','--test-name-pattern=^Dialogue knowledge '+k+'$','test/dialogue-knowledge.test.mjs'],{encoding:'utf8',timeout:60000,maxBuffer:2**21});
           const outcomes=[];

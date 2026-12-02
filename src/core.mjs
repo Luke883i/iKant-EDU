@@ -1417,7 +1417,7 @@ function dialogueCompositionAnswer(msg,state,now,structured=false,replay=false){
   if(text.length>MAX_IKANT_RESPONSE_UTF16){status='UNKNOWN';proof=[];contrary=[];}
   const value=text.length<=MAX_IKANT_RESPONSE_UTF16?text:labels.UNKNOWN+(it?' Nessuna verita esterna attestata.':' No external truth attested.');
   if(!structured)return value;
-  const supports=[...new Set(proof.map(e=>e.source))].sort(),opposes=[...new Set(contrary.map(e=>e.source))].sort();
+  const supports=[...new Set(proof.map(e=>e.family))].sort(),opposes=[...new Set(contrary.map(e=>e.family))].sort();
   return {answer:value,projection:{schema:'ikant-turn-epistemic-projection/1',status,model,as_of:now,
     query_sha256:sha(msg),answer_sha256:sha(value),support_count:supports.length,contrary_count:opposes.length,
     source_count:new Set([...supports,...opposes]).size,authority:0,external_truth:false}};
@@ -1432,10 +1432,10 @@ function dialogueCompositionAnswer(msg,state,now,structured=false,replay=false){
   if(!supports.length&&!opposes.length)continue;
   const p=modelStatement(c.statement.slice(prefix[0].length));
   if(!p)return answer('UNKNOWN');
-  for(const s of supports)edges.push({...p,source:s.key});
+  for(const s of supports)edges.push({...p,source:s.key,family:s.familyKey??s.key});
   // Opposition to a positive premise supplies contrary evidence, but mere
   // opposition to a negative premise never manufactures a positive premise.
-  if(p.positive)for(const s of opposes)edges.push({...p,positive:false,source:s.key});
+  if(p.positive)for(const s of opposes)edges.push({...p,positive:false,source:s.key,family:s.familyKey??s.key});
   if(edges.length>128)return answer('UNKNOWN');
  }
  const key=e=>JSON.stringify([e.a,e.b,e.relation]);
@@ -1473,8 +1473,8 @@ function validEpistemicProjection(p){
   (p.status==='UNKNOWN'?(p.source_count===0):p.support_count>0)&&
   (p.status==='CONTESTED'?(p.contrary_count>0):p.contrary_count===0)&&p.authority===0&&p.external_truth===false;
 }
-function scopedDialogueDecision(text,state,now,replay=false){
- const parsed=parseDialogueKnowledge(text);
+function scopedDialogueDecision(text,state,now,replay=false,allowNatural=true){
+ const parsed=allowNatural?parseDialogueKnowledge(text):null;
  const query=parsed?.kind==='QUERY'?parsed.query:text;
  return dialogueCompositionAnswer(query,state,now,true,replay);
 }
@@ -1659,12 +1659,12 @@ export async function cognitiveTurn({text,state=null,principal='local',session='
     acquireDialogueKnowledge(next,msg,{principal,session,now,remember}):null;
   if(dialogueLearned)Object.assign(next,dialogueLearned.state);
   const cognitionMode=cognitionExperimentMode();
-  const coherent=cognitionMode!=='LEGACY'||dialogueEnabled;
-  const scoped=coherent&&!perception.present&&feedback===null?scopedDialogueDecision(msg,next,now):null;
+  const coherent=process.env.IKANT_COGNITION_MODE!=='LEGACY'&&(cognitionMode!=='LEGACY'||dialogueEnabled);
+  const scoped=coherent&&!perception.present&&feedback===null?scopedDialogueDecision(msg,next,now,false,dialogueEnabled):null;
   const epistemicProjection=scoped?.projection??null;
   const attention=retrieveGraph(next,intent.original);
   const claims=turnClaimSummary(next,now,epistemicProjection);
-  const input={state:next,intent,psyche,now,perception,epistemicProjection,cognitionMode};
+  const input={state:next,intent,psyche,now,perception,epistemicProjection,cognitionMode:scoped&&cognitionMode==='LEGACY'?'COMPLETE':cognitionMode};
   const baselineControl=evaluateCausalLesion(input,{ablateReticulum,ablateFaculties,ablateCognitiveDelta});
   // Central self-projection is ON by default. A unique EXACT claim mention may
   // select a read-only shadow hypothesis, but never a permission. Chat/MCP do
@@ -1727,7 +1727,7 @@ export async function cognitiveTurn({text,state=null,principal='local',session='
     'Conoscenze registrate come dichiarazioni attribuite. Fonte: user:'+dialogueLearned.sourceId+'. Nessuna verita esterna attestata.':
     'Knowledge recorded as attributed statements. Source: user:'+dialogueLearned.sourceId+'. No external truth attested.'):null;
   const modelAnswer=perception.present||feedback!==null?null:
-    acquiredAnswer??scoped?.answer??(dialogueEnabled?answerDialogueKnowledge(next,msg,now):null)??dialogueCompositionAnswer(msg,next,now);
+    acquiredAnswer??(coherent?scoped?.answer??null:(dialogueEnabled?answerDialogueKnowledge(next,msg,now):null))??dialogueCompositionAnswer(msg,next,now);
   const reply=resolveTurnResponse({
     msg,fallback:modelAnswer??fallback,provider:modelAnswer===null?provider:null,intent,plan,attention,claims,reflection,regulationPre,
     allowReflectiveRepair,shareMemoryWithProvider,shareMediaWithProvider
@@ -2066,7 +2066,7 @@ export function deriveSelfRegulation({state,integration,intent,feedbackBinding=n
     responseObservation.repair_attempts>1))
     throw new TypeError('REGULATION_INVALID_OBSERVATION');
   const answerRepaired=responseObservation?.repair_adopted===true;
-  const pending=reportedError || conflicts.length>0;
+  const pending=reportedError || conflicts.length>0 || p?.status==='UNKNOWN';
   return {
     schema:'ikant-edu-self-regulation/1',
     source:'SAME_STATE_SINGLE_CORE_DERIVATION',authority:0,new_writer:false,
