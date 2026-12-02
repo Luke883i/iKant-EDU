@@ -41,6 +41,8 @@ R0 is **header, not a software slot**. `local_prompt` applies to **Host-authored
 
 **Install once per ChatGPT Project (human):** add the actual `assets/branding/ikant-oneshell.png` as a separate image **Project Source**, alongside this Markdown Source. It must be the canonical 192×190 PNG from the pinned Git tree; expected SHA-256: `8e8942acd7a3673bac453c4bedc50d73564e9c43e43a8995a8f07763bf47c15f`. A private GitHub link, filename, prompt or ZIP reference does **not** install image bytes into ChatGPT.
 
+**R0 is mandatory.** A title-only fallback is degraded and does not satisfy graphical OneShell acceptance; expose the missing asset/render capability in EDGE as `R0_RENDER_BLOCKED_EXTERNAL`. Never alter A to compensate.
+
 **On every OneShell, including `HOST_METHOD_ONLY`:** find the installed PNG or image bytes verified from a runtime ZIP; compute/validate SHA-256 on the actual image bytes and then use a real Host image-capable visual element to display the original logo beside **iKant OneShell**, before ESITO, on a light contrast patch. Never substitute unverified images, raw private URLs or Markdown `data:` strings for an actual rendered image. R0 is presentation only: a visible logo is **not** proof that Node executed or A exists. If the source cannot be accessed or hashed, or no image renderer is available, use the text-only header and report the specific limitation in EDGE. CI and instructions cannot certify browser rendering: `EXTERNAL = BLOCKED_EXTERNAL` until a human verifies the image on screen.
 
 ### W4 optional accessible HTML reader (source-only; not a ChatGPT UI hook)

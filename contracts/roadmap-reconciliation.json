@@ -1,14 +1,14 @@
 {
   "schema": "ikant-roadmap-reconciliation/1",
-  "base_head": "c0c7f80a9629aeed9ce9cf989550029b22b6798b",
+  "base_head": "220763f0860d4e75422291bb6ad2563639e6079e",
   "benchmark_blob": "4a8f5eaadbd49f91d8dd05fd2c691b5f6b9f9416",
   "candidate_blob": "4a8f5eaadbd49f91d8dd05fd2c691b5f6b9f9416",
   "source_status": "SESSION_PROPOSAL_REPORTED",
-  "origin": "Normalized owner request post PR87: smallest recurrent reflection slice, qualified cognitive profile, local session-chat and MCP parity and minimal current manual prompt/handoff. Omitted benchmark obligations remain explicit. Owner request: retain PR88 scope, repair CI and commit a deferred counterfactual epistemic revision seed for the separately authorized next PR.",
+  "origin": "Owner request after verified PR88 merge: qualify bounded counterfactual epistemic revision and review manual prompt, OneShell and handoff, with mandatory canonical logo. Independent preparation; canonical order and all gaps retained.",
   "authority": "PROPOSAL_ONLY_NO_APPROVAL",
   "relay": "REQUIRED_NOT_ATTESTED",
   "selected": "EPISTEMIC_REVISION",
-  "next_action": "Finish PR88 native and inherited CI and exact handoff. Preserve all earlier gaps. After merge and separate authorization, rederive the deferred contract at contracts/counterfactual-epistemic-revision.json on the authentic successor HEAD; no next PR now.",
+  "next_action": "Run candidate native and inherited CI, reconcile census from the exact candidate runner, review independently; no production admission or global closure.",
   "session": {
     "global": [],
     "reticulum": [
@@ -38,8 +38,8 @@
         "title": "Context-bound recurrent reflection and revision",
         "needs": [],
         "owner": "Existing core and procedural memory",
-        "positive": "Attributed context feedback causally changes a later reflective operation and actual response; preserve budget and rollback; in PR88 materialize only the deferred counterfactual epistemic revision seed and its contract oracles, then qualify actual inferential effects on the merged successor epoch.",
-        "negative": "Foreign context, no feedback, fabricated truth, duplicate operation or missing consumer; no activation, no next PR or promotion of seed into runtime acceptance.",
+        "positive": "A supported attributed inference is tested with exactly one additional proof after hypothetical source-family withdrawal, no actual revocation, provider, extra turn or writer; visible bounded answer and receipt.",
+        "negative": "Absent, stale, foreign or non-attributed family; no clean initial derivation; unauthorized profile; forged receipt; actual state mutation or duplicate turn.",
         "rollback": "LEGACY and revert exact source successors",
         "status": "PROPOSED"
       },
@@ -62,8 +62,8 @@
           "COGNITIVE_CONTINUITY"
         ],
         "owner": "Existing handoff and Host",
-        "positive": "Current exact SHA ZIP, four setup files, local execution and prompt under 8000 bytes",
-        "negative": "Stale ZIP, unobserved Host or public delivery",
+        "positive": "Exact candidate source lock ZIP, four setup files, local execution, prompt under 8000 bytes, canonical logo mandatory in OneShell before ESITO.",
+        "negative": "Stale ZIP, absent or unverified logo, false Host rendering claim, external delivery not witnessed.",
         "rollback": "Rebuild source-bound artifact; retain external gates",
         "status": "BLOCKED_EXTERNAL"
       }
@@ -305,13 +305,13 @@
       "id": "DIFF:LOCAL:EPISTEMIC_REVISION",
       "action": "KEEP_GAP",
       "reason": "Independent preparation of a bounded revision slice is not canonical promotion; preserve gap pending qualified evidence.",
-      "evidence": "contracts/recurrent-reflection.json and unchanged canonical benchmark; contracts/counterfactual-epistemic-revision.json (deferred seed only)"
+      "evidence": "contracts/counterfactual-epistemic-revision-qualification.json and unchanged canonical benchmark"
     },
     {
       "id": "DIFF:LOCAL:OPERATIONAL_DELIVERY",
       "action": "KEEP_GAP",
       "reason": "Independent preparation of a bounded revision slice is not canonical promotion; preserve gap pending qualified evidence.",
-      "evidence": "contracts/recurrent-reflection.json and unchanged canonical benchmark"
+      "evidence": "project/PROMPT.md, project/ONESHELL_PRESENTATION.md, project/INSTALL_SESSION_CHAT.md and native handoff oracle"
     },
     {
       "id": "ORDER:LOCAL",

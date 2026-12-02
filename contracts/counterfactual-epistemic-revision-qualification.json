@@ -1,0 +1,146 @@
+{
+  "schema": "ikant-counterfactual-epistemic-revision-qualification/1",
+  "logic": "AND",
+  "authority": 0,
+  "global_acceptance": false,
+  "status": "SOURCE_CANDIDATE_PENDING_NATIVE",
+  "base": "220763f0860d4e75422291bb6ad2563639e6079e",
+  "predecessor": {
+    "pr": 88,
+    "seed_blob": "f1fa2cd209a74c898ec300c1c496520c29fae02d",
+    "core_blob": "3445eb9fd6a0b41a354f56765d0a2b744dbfac65",
+    "seed_test_blob": "14016ba71858838ef7149f2066bef7d41e35b1ba"
+  },
+  "abstract_dod": "The existing unitary cognitive core tests a clean attributed inference against one isolated hypothetical source-family withdrawal, consumes the bounded result in the actual answer, verifies replay and preserves real state, provenance, authority, economy and both local surfaces. OneShell always requires the verified canonical emblem; missing render is degraded, never acceptance.",
+  "pins": {
+    "src/core.mjs": "2a7205d3c2742bdf4546db04c0327fb8890cfcc0",
+    "src/cognitive-backlog.mjs": "c422d83ff0d7fa150193fbe5105d3df389505539",
+    "project/PROMPT.md": "cae9fe4eb9495c493e9a3b0df2bc8a10dd935763",
+    "project/ONESHELL_PRESENTATION.md": "24304da2f1f74e4498acee39f2049c76914a86ae",
+    "project/INSTALL_SESSION_CHAT.md": "11201a075a3dafc1a4917249f0946923f5f2f330",
+    "test/counterfactual-epistemic-revision.test.mjs": "ac94bae03f58afbfedaa97b16a38a2f4ced267ad",
+    "test/counterfactual-epistemic-revision-seed.test.mjs": "42006ca7576c5460af1ae3768ca55735c10db9e5",
+    "contracts/counterfactual-epistemic-revision.json": "f1fa2cd209a74c898ec300c1c496520c29fae02d",
+    "contracts/repository-simplification-decisions.json": "654c58f4665a35863f82d807aa9932f8be031aa4",
+    "test/repository-simplification-contract.test.mjs": "13aa250f73d34eb1527c970b6dfe51941623e3c2"
+  },
+  "activation": {
+    "default": "OFF",
+    "operator": "IKANT_EPISTEMIC_REVISION_MODE=ON",
+    "profile": "COMPLETE",
+    "requires": [
+      "composition",
+      "dialogue",
+      "explicit direct named transitive-model request",
+      "no remember",
+      "no feedback",
+      "no media"
+    ],
+    "external_release": "BLOCKED_EXTERNAL"
+  },
+  "budget": {
+    "new_runtime_modules": 0,
+    "new_executives": 0,
+    "new_writers": 0,
+    "new_providers": 0,
+    "new_persisted_fields": 0,
+    "extra_full_turns": 0,
+    "extra_provider_calls": 0,
+    "extra_scoped_proofs_max": 1
+  },
+  "owners": {
+    "turn": "src/core.mjs::cognitiveTurn",
+    "proof": "src/core.mjs::scopedDialogueDecision / dialogueCompositionAnswer",
+    "hypothesis": "src/core.mjs::retractSourceFamily on isolated hypothetical state",
+    "writer": "src/store.mjs::StateVault",
+    "visual": "src/oneshell-visual.mjs",
+    "handoff": "scripts/build-session-handoff.mjs"
+  },
+  "leaves": [
+    {
+      "id": "S",
+      "kind": "SOURCE",
+      "positive": "Exact immutable PR88 seed and core, current blob pins and prior receipts",
+      "falsifier": "Forged predecessor/pin, changed seed, disabled behavior differs",
+      "oracle": "Revision historical; repository simplification; seed contract",
+      "status": "PENDING_AUTHENTIC_NATIVE"
+    },
+    {
+      "id": "K",
+      "kind": "TARGET_RUNTIME",
+      "positive": "Explicit COMPLETE opt-in with known eligible exact scoped family and clean initial proof",
+      "falsifier": "Foreign, stale, missing, revoked or inference family; implicit activation",
+      "oracle": "Revision native",
+      "status": "PENDING_AUTHENTIC_NATIVE"
+    },
+    {
+      "id": "V",
+      "kind": "TARGET_RUNTIME",
+      "positive": "128 bilingual labelled fixtures preserve alternate derivations, family aliases and conflict",
+      "falsifier": "Wrong proof status, false negation, erased alternate support",
+      "oracle": "Revision native",
+      "status": "PENDING_AUTHENTIC_NATIVE"
+    },
+    {
+      "id": "R",
+      "kind": "TARGET_RUNTIME",
+      "positive": "Hypothetical withdrawal never mutates actual claims, memory, tombstones or state except one ordinary turn",
+      "falsifier": "Real write, consent bypass, contaminated scope",
+      "oracle": "Revision native; Revision surfaces",
+      "status": "PENDING_AUTHENTIC_NATIVE"
+    },
+    {
+      "id": "T",
+      "kind": "TARGET_RUNTIME",
+      "positive": "Actual local answer and versioned receipt bind hypothetical outcome; no provider override",
+      "falsifier": "Answer omitted, forged replay, provider override",
+      "oracle": "Revision native; Revision historical",
+      "status": "PENDING_AUTHENTIC_NATIVE"
+    },
+    {
+      "id": "C",
+      "kind": "TARGET_RUNTIME",
+      "positive": "One initial proof plus at most one scoped proof; no additional full turn/provider; 80 paired reference comparisons and measured CPU/time",
+      "falsifier": "Second full turn, unnecessary proof or duplicate solver",
+      "oracle": "Revision comparison; Revision physical",
+      "status": "PENDING_AUTHENTIC_NATIVE"
+    },
+    {
+      "id": "X",
+      "kind": "TARGET_RUNTIME",
+      "positive": "Actual Session Chat and MCP share answer, receipt, state and one writer; idempotency; rollback OFF/LEGACY; 11 lesions",
+      "falsifier": "Divergent state, repeated write, surviving lesion",
+      "oracle": "Revision surfaces; Revision physical",
+      "status": "PENDING_AUTHENTIC_NATIVE"
+    },
+    {
+      "id": "H",
+      "kind": "SOURCE_AND_TARGET_RUNTIME",
+      "positive": "Review current prompt (<8000 bytes), OneShell owner, manual guide; current verified handoff (15 runtime, 4 setup, 22 files); actual canonical PNG before ESITO in local and no-run OneShell; no A invention",
+      "falsifier": "Stale lock, missing/unverified canonical logo, false graphical acceptance, unsupported A",
+      "oracle": "Revision presentation; Revision handoff",
+      "status": "PENDING_AUTHENTIC_NATIVE"
+    },
+    {
+      "id": "N_E_D_O_A",
+      "kind": "EXTERNAL",
+      "positive": "Independent utility, general emergence, optimality, release and actual host rendering witnessed by authorized reviewer",
+      "falsifier": "Local fixture promoted to real-world truth, graphical ChatGPT acceptance, global closure",
+      "oracle": "Independent reviewer and actual client",
+      "status": "BLOCKED_EXTERNAL"
+    }
+  ],
+  "rollback": "OFF or LEGACY; revert exact source successors, rebuild handoff and preserve old verifier; no state migration.",
+  "local_evidence": {
+    "scope": "RECONSTRUCTED_RUNTIME_EXACT_CORE_AND_TEST_BLOBS",
+    "native_tests": 6,
+    "fixture_cases": 128,
+    "paired_cases": 80,
+    "physical_lesions": 11,
+    "physical_killed": 11,
+    "authentic_git_and_handoff": "PENDING_NATIVE"
+  },
+  "canonical_first_open": "K1.REVIEW",
+  "canonical_roadmap_changed": false,
+  "external": "BLOCKED_EXTERNAL"
+}

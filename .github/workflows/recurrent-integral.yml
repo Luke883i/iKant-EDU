@@ -73,7 +73,7 @@ jobs:
           const assert=require('node:assert/strict'),cp=require('node:child_process'),c=require('./contracts/recurrent-reflection.json');
           assert.equal(c.logic,'AND');assert.equal(c.authority,0);assert.equal(c.global_acceptance,false);
           assert.equal(c.base,'c0c7f80a9629aeed9ce9cf989550029b22b6798b');
-          for(const [path,sha] of Object.entries(c.pins))assert.equal(cp.execFileSync('git',['hash-object',path],{encoding:'utf8'}).trim(),sha,path);
+          for(const [path,sha] of Object.entries(c.pins))assert.equal(cp.execFileSync('git',['rev-parse','220763f0860d4e75422291bb6ad2563639e6079e:'+path],{encoding:'utf8'}).trim(),sha,path);
           assert.equal(c.external,'BLOCKED_EXTERNAL');
           NODE
       - name: Run positive, negative, transport, handoff and physical lesions
@@ -103,6 +103,41 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - run: echo 'Native bounded recurrence only; external utility and release are not attested.'
+  revision:
+    name: Native counterfactual revision and exact handoff
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Exact successor contract and inherited seed
+        run: |
+          node --input-type=commonjs <<'NODE'
+          const a=require('node:assert/strict'),cp=require('node:child_process'),c=require('./contracts/counterfactual-epistemic-revision-qualification.json');
+          a.equal(c.base,'220763f0860d4e75422291bb6ad2563639e6079e');a.equal(c.logic,'AND');a.equal(c.authority,0);a.equal(c.global_acceptance,false);a.equal(c.external,'BLOCKED_EXTERNAL');
+          a.deepEqual(c.leaves.map(x=>x.id),['S','K','V','R','T','C','X','H','N_E_D_O_A']);
+          a.deepEqual(c.budget,{new_runtime_modules:0,new_executives:0,new_writers:0,new_providers:0,new_persisted_fields:0,extra_full_turns:0,extra_provider_calls:0,extra_scoped_proofs_max:1});
+          a.equal(c.activation.default,'OFF');a.equal(c.activation.external_release,'BLOCKED_EXTERNAL');
+          for(const [path,sha] of Object.entries(c.pins))a.equal(cp.execFileSync('git',['hash-object',path],{encoding:'utf8'}).trim(),sha,path);
+          a.equal(cp.execFileSync('git',['rev-parse',c.base+':src/core.mjs'],{encoding:'utf8'}).trim(),c.predecessor.core_blob);
+          a.equal(cp.execFileSync('git',['rev-parse',c.base+':contracts/counterfactual-epistemic-revision.json'],{encoding:'utf8'}).trim(),c.predecessor.seed_blob);
+          NODE
+      - name: Native revision, historical replay, logo and ZIP; physical lesions
+        shell: bash
+        run: |
+          set -o pipefail
+          node --test test/counterfactual-epistemic-revision-seed.test.mjs test/counterfactual-epistemic-revision.test.mjs | tee "$RUNNER_TEMP/revision.log"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: counterfactual-revision-native-evidence
+          path: ${{ runner.temp }}/revision.log
+          retention-days: 7
   census:
     name: Recompute architecture receipt from authentic checkout
     runs-on: ubuntu-latest

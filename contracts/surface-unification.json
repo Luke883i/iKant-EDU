@@ -76,7 +76,7 @@
   "historical_oracle_blob": "a7336de0f3b20919a0c184d53eb3f625146e223b",
   "authorized_successor": {
     "src/session-chat.mjs": "ba3167cc5d8d72c05d99104c698c647bfaa245f7",
-    "src/core.mjs": "3445eb9fd6a0b41a354f56765d0a2b744dbfac65"
+    "src/core.mjs": "2a7205d3c2742bdf4546db04c0327fb8890cfcc0"
   },
   "oracle_transition": {
     "base": "b14c1f8ec87eb8ace5af3ff57638dfc881c5d7c7",
@@ -116,5 +116,12 @@
     "previous_core_blob": "05708983c734356f67f466d1c4610cc5b785a4e2",
     "active_core_blob": "3445eb9fd6a0b41a354f56765d0a2b744dbfac65",
     "scope": "Exact source successor; existing grants, behavioral oracles, transport parity and historical boundaries remain required."
+  },
+  "counterfactual_revision_successor": {
+    "base": "220763f0860d4e75422291bb6ad2563639e6079e",
+    "previous_contract_blob": "674c36b2b678bfff82122644ee2e819dd8fac55f",
+    "previous_core_blob": "3445eb9fd6a0b41a354f56765d0a2b744dbfac65",
+    "active_core_blob": "2a7205d3c2742bdf4546db04c0327fb8890cfcc0",
+    "scope": "Exact source successor; inherited consent, parity, rollback and historical oracles remain mandatory."
   }
 }
