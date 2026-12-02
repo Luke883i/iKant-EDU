@@ -3102,14 +3102,14 @@
         "path": "src/core.mjs",
         "baseline_blob_sha": "5d9c39fc64a8e68df87a972f8c1b698bc98043d3",
         "previous_active_blob_sha": "1c3608e3a38a64411867b0c1c47c10aad9f0747f",
-        "allowed_blob_sha": "1732b83e0d0df34ad0f2bd9605bbb43ce3e2653e",
+        "allowed_blob_sha": "5ed6d0980a51de1bb9d75228f2e892b18f571cd3",
         "reason": "Exact source successor for bounded attributed dialogue knowledge; preserve prior source and target-owned behavior checks; external authority remains blocked."
       },
       {
         "path": "src/cognitive-backlog.mjs",
         "baseline_blob_sha": "59f28900a594336979bb104b1faad8d34230c9da",
         "previous_active_blob_sha": "1f128cefb5c5f5d6f686622809d3764e3fe16ed9",
-        "allowed_blob_sha": "c479ba80b2f4b7f3d2d0a5a6bfeb03b86ec7d7f0",
+        "allowed_blob_sha": "e1714c70b645a728d57c147f95f19587117c0544",
         "reason": "Exact source successor for bounded attributed dialogue knowledge; preserve prior source and target-owned behavior checks; external authority remains blocked."
       }
     ],
@@ -3117,13 +3117,13 @@
       {
         "path": "contracts/decision-control-admission.json",
         "previous_active_blob_sha": "1910f905e24d7c5a3124a6ae72e524a7ef9ad7af",
-        "allowed_blob_sha": "ec75e60f70c806f5d8a7fa7aea4933a9850b3e95",
+        "allowed_blob_sha": "df29cc5b683692fc5d29bad994aadd4f3b81f236",
         "reason": "Exact source successor for bounded attributed dialogue knowledge; preserve prior source and target-owned behavior checks; external authority remains blocked."
       },
       {
         "path": "scripts/decision-control-contract-check.mjs",
         "previous_active_blob_sha": "bf57645dade8a4f29d03fc7271d014d9c3275660",
-        "allowed_blob_sha": "1c1801d52365522afc956dbe38b7b1cded2c9eed",
+        "allowed_blob_sha": "ba332711c22ccee211f748aeed23304cdcfb86c1",
         "reason": "Exact source successor for bounded attributed dialogue knowledge; preserve prior source and target-owned behavior checks; external authority remains blocked."
       },
       {
@@ -3135,13 +3135,13 @@
       {
         "path": "contracts/functional-access.json",
         "previous_active_blob_sha": "d24cf62c5328eddd6aa64ad04dcee2d5a1ae9bb2",
-        "allowed_blob_sha": "873f20e5562675aafe8c83d99cc09f10b5d36a4e",
+        "allowed_blob_sha": "cf47c46140acd1e8383e67baa873487f40bf9b94",
         "reason": "Exact source successor for bounded attributed dialogue knowledge; preserve prior source and target-owned behavior checks; external authority remains blocked."
       },
       {
         "path": "contracts/surface-unification.json",
         "previous_active_blob_sha": "90bb9d2b188ba3a64bb3cb1ca9c2fa2001f72c6f",
-        "allowed_blob_sha": "f25f63131f9513521d917c631ab23f00e31bbb68",
+        "allowed_blob_sha": "3ac24c812b69081f66bcebb5aa6d2fb24129013b",
         "reason": "Exact source successor for bounded attributed dialogue knowledge; preserve prior source and target-owned behavior checks; external authority remains blocked."
       }
     ]
