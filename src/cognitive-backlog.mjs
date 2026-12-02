@@ -14,9 +14,9 @@ const TRACE=['integration_sha256','reflection_sha256','central_coherence_sha256'
 // Stable semantic pointers: line insertions never change these links.
 // Pinned source blobs are checked separately; an internal pin is not approval.
 const CODE_PINS=Object.freeze({
- 'src/core.mjs':'e047ed92f407e1181f6ab78178debb37fe55ab91',
+ 'src/core.mjs':'c5a2149fe28dca85596362bcac806d4379302141',
  'src/faculties.mjs':'bec837f37a702cab9d3764337defbc48fdd5776c',
- 'src/openai-responses.mjs':'4ae2c3fc36fdbb7e71b39460d9c1eb8193788336',
+ 'src/openai-responses.mjs':'e95f1e73079c8ee506a82a4635c595d7052f16ab',
  'src/store.mjs':'8f9a2c573f83de1a21935a9b54ac57626e2dcadd',
  'src/oneshell.mjs':'77fd1d1c629cd8cd6a750603b594d0349f5bff8c'
 });
