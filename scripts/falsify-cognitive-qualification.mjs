@@ -14,8 +14,8 @@ const attacks=[
   [
     "coherence_call",
     "src/core.mjs",
-    "evaluateCentralCoherence(input,control,{ablateReticulum,ablateFaculties,ablateCognitiveDelta})",
-    "evaluateCentralCoherence(input,control,{ablateReticulum,ablateFaculties})",
+    "evaluateCentralCoherence(input,control,{ablateReticulum,ablateFaculties,ablateCognitiveDelta,baselineControl,utilityDiagnostic:cognitionMode==='COMPLETE'&&process.env.IKANT_COGNITIVE_UTILITY_MODE==='ON'})",
+    "evaluateCentralCoherence(input,control,{ablateReticulum,ablateFaculties,baselineControl,utilityDiagnostic:cognitionMode==='COMPLETE'&&process.env.IKANT_COGNITIVE_UTILITY_MODE==='ON'})",
     "Qualification delta attribution:"
   ],
   [
