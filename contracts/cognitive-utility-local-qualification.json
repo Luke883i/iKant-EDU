@@ -1,0 +1,115 @@
+{
+  "schema": "ikant-cognitive-utility-local-qualification/1",
+  "authority": 0,
+  "logic": "AND",
+  "status": "RESEARCH_PASS_SCOPED_PRODUCT_OPEN",
+  "base": "614c6e7a415cbefbed3fddb05790ac05bd1265f3",
+  "base_tree": "d1f8b3c6534ff2ca9a47a7f4e50a3f18802a0020",
+  "predecessor_pr": 89,
+  "abstract_dod": "Rendere iKant capace di riconoscere quali proprie responsabilità cognitive contribuiscono effettivamente alla qualità delle inferenze, delle decisioni e delle risposte, diagnosticando le insufficienze delle proprie strategie e derivando alternative falsificabili. Dimostrare parità o non inferiorità nel dominio qualificato, con benefici locali misurabili e senza regressioni critiche.",
+  "protocol": "research/cognitive-utility/protocol.json",
+  "leaves": [
+    {
+      "id": "U0",
+      "kind": "SOURCE",
+      "status": "PASS_SCOPED",
+      "oracle": "Pinned source subset and remote PR89 merge/tree identity; not authentic checkout",
+      "evidence": "source-pins.json"
+    },
+    {
+      "id": "U1",
+      "kind": "MODEL",
+      "status": "PASS_SCOPED",
+      "oracle": "1m distinct structured semantic input mutations; independent algorithmic comparators, not native turns",
+      "evidence": "semantic-results.json"
+    },
+    {
+      "id": "U2",
+      "kind": "TARGET_RUNTIME",
+      "status": "PASS_SCOPED",
+      "oracle": "256 paired attributed inferences, 12 authored Host answers, local receipts and zero provider calls",
+      "evidence": "native-results.json"
+    },
+    {
+      "id": "U3",
+      "kind": "TARGET_RUNTIME",
+      "status": "PASS_SCOPED",
+      "oracle": "648 paired actual-turn contrasts; 324 local answer obligation comparisons; distinguish effects from gains",
+      "evidence": "diagnostic-results.json"
+    },
+    {
+      "id": "U4",
+      "kind": "TARGET_RUNTIME",
+      "status": "PASS_SCOPED",
+      "oracle": "Three disposable candidate strategies; 36 local improvements and 16 rejected historic receipts explicitly retained",
+      "evidence": "strategy-results.json"
+    },
+    {
+      "id": "U5",
+      "kind": "MODEL_AND_TARGET_RUNTIME",
+      "status": "PASS_SCOPED",
+      "oracle": "Fixed noninferiority+benefit gate model and measured paired work; no product-wide utility claim",
+      "evidence": "semantic-results.json and native-results.json"
+    },
+    {
+      "id": "U6",
+      "kind": "MODEL",
+      "status": "PASS_SCOPED",
+      "oracle": "Contextual recurrence tradeoff and negative cases; no automatic adoption",
+      "evidence": "semantic-results.json E4"
+    },
+    {
+      "id": "U7",
+      "kind": "TARGET_RUNTIME_AND_SOURCE",
+      "status": "PASS_SCOPED",
+      "oracle": "25 new physical mutants rejected, two neutral survive; restored source",
+      "evidence": "lab-mutations.json and candidate-mutations.json"
+    },
+    {
+      "id": "U8",
+      "kind": "SOURCE",
+      "status": "PASS_SCOPED",
+      "oracle": "Additive local pre-PR, replayable artifacts and provisional roadmap, no authority",
+      "evidence": "source-pins.json; roadmap-proposal.json"
+    },
+    {
+      "id": "P.HISTORY",
+      "kind": "TARGET_RUNTIME",
+      "status": "REFUTED",
+      "oracle": "Recall candidate rejects 16 old valid receipts; no integration",
+      "evidence": "strategy-results.json"
+    },
+    {
+      "id": "P.INTEGRATION",
+      "kind": "TARGET_RUNTIME",
+      "status": "NOT_RUN",
+      "oracle": "Integrate and qualify self-diagnosis, actual response witness and strategy revision with all consumers",
+      "evidence": "successor seed"
+    },
+    {
+      "id": "P.CI",
+      "kind": "TARGET_RUNTIME",
+      "status": "NOT_RUN",
+      "oracle": "Authentic merged checkout, canonical reconciliation, census, complete native CI on candidate SHA",
+      "evidence": "future authentic PR"
+    },
+    {
+      "id": "E.UTILITY",
+      "kind": "EXTERNAL",
+      "status": "BLOCKED_EXTERNAL",
+      "oracle": "Independent same-model matched resource holdout; preserve W4/W5; no universal superiority required for bounded claim",
+      "evidence": "complete-cognition.json"
+    },
+    {
+      "id": "E.AUTHORITY",
+      "kind": "EXTERNAL",
+      "status": "BLOCKED_EXTERNAL",
+      "oracle": "Human review, operational evidence, release and rendering; K1.REVIEW unchanged",
+      "evidence": "canonical-roadmap.json"
+    }
+  ],
+  "production_admission": "NOT_AUTHORIZED",
+  "canonical_first_open": "K1.REVIEW",
+  "rollback": "Revert additive research commits; no runtime changes or state migration.",
+  "note": "Research leaves are scoped, not full product DoD closure; 1m correlated generated inputs, authored Host comparison, not scientific independent roots."
+}

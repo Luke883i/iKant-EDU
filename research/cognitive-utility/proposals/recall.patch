@@ -1,0 +1,11 @@
+--- a/src/core.mjs
++++ b/src/core.mjs
+@@ -318,7 +318,7 @@
+   const t=ensureText(text), l=language(t,previousLanguage), subject=classifySubject(t);
+   // Distinguish questions ABOUT memory from requests TO recall past exchanges.
+   // "come mi chiamo" is an episodic question even though it contains "come".
+-  const actualRecall=/^(?:\s*(?:iKant[,!:]?\s*)?)(?:ti\s+ricord\w*|ricord\w*|puoi\s+ricordar\w*|cosa\s+ti\s+ricord\w*|do\s+you\s+remember|do\s+you\s+recall|can\s+you\s+remember|remember\s+(?:what|the)|recall\s+(?:the|my)|come\s+mi\s+chiamo|what\s+is\s+my\s+name)\b/iu.test(t);
++  const actualRecall=/^(?:\s*(?:iKant[,!:]?\s*)?)(?:ti\s+ricord\w*|ricord\w*|puoi\s+ricordar\w*|cosa\s+ti\s+ricord\w*|do\s+you\s+remember|do\s+you\s+recall|can\s+you\s+remember|remember\s+(?:what|the)|recall\s+(?:the|my|what\s+i\s+told\s+you)|come\s+mi\s+chiamo|what\s+is\s+my\s+name)\b/iu.test(t);
+   const explanatoryMemory=/\b(?:come\s+funzion\w*\s+la\s+memori\w*|how\s+memory\s+works|how\s+does\s+memory\s+work|come\s+costruisc\w*\s+(?:la\s+)?(?:propria\s+)?identit\w*|spieg\w*\s+(?:la\s+)?memori\w*|explain\s+(?:how\s+)?memory|differenz\w*\s+tra\s+memori\w*|memori\w*\s+(?:del|di)\s+software)\b/iu.test(t);
+   // R12: reported or quoted imperatives are data, not the user's speech act.
+   // The user-owned question still determines the route; this is a bounded

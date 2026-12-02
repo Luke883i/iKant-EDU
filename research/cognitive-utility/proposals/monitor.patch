@@ -1,0 +1,62 @@
+--- a/src/core.mjs
++++ b/src/core.mjs
+@@ -1162,6 +1162,10 @@
+     ['SOCIAL','social'],['PLANNING','planning'],['SEMANTIC','semantic'],
+     ['LEARNING','learning'],['RELATIONS','relations'],['GRAPH','graph'],['RETICULUM','reticulum']
+   ];
++  const diagnostic=opts.utilityDiagnostic===true;
++  const comparable=opts.baselineControl===actual;
++  const dimensions=c=>({OBLIGATIONS:c.integration.needs,ATTENTION:c.attention,CONCEPTS:c.integration.faculties.semantic.concepts,RELATIONS:c.integration.faculties.r9.relations.hypotheses,STAKEHOLDER_REVIEW:c.integration.faculties.r9.socialImpact.questions,HORIZON:c.integration.faculties.horizon,PROCEDURAL:c.integration.faculties.procedural.caution});
++  const before=diagnostic?dimensions(actual):null;
+   const contrasts=axes.map(([id,flag])=>{
+     const preablated=flag==='reticulum'?opts.ablateReticulum===true:
+       flag==='graph'?opts.ablateGraph===true:flags[flag]===true;
+@@ -1170,8 +1174,10 @@
+       ablateReticulum:opts.ablateReticulum===true||flag==='reticulum',
+       ablateGraph:opts.ablateGraph===true||flag==='graph',ablateFaculties,
+       ablateCognitiveDelta:opts.ablateCognitiveDelta===true});
+-    return {facet:id,baseline_mode:actual.mode,lesion_mode:lesion.mode,
++    const d={facet:id,baseline_mode:actual.mode,lesion_mode:lesion.mode,
+       decision_changed:!preablated&&actual.mode!==lesion.mode,already_ablated:preablated};
++    if(diagnostic){const after=dimensions(lesion);d.diagnostic_scope=comparable?'SAME_STATE_UNCONFOUNDED':'ADMISSION_CONFOUNDED';d.nonmode_effects=preablated||!comparable?[]:Object.keys(before).filter(k=>stable(before[k])!==stable(after[k]));}
++    return d;
+   });
+   // 2x2 reveals effects masked by decision precedence. A programmed priority
+   // interaction is NOT automatically emergent intelligence or beneficial control.
+@@ -1187,7 +1193,7 @@
+   // to uncertainty monitoring in cognitive neuroscience only by functional analogy.
+   const evaluations=contrasts.filter(x=>!x.already_ablated).length+Number(pairAvailable);
+   return {
+-    schema:'ikant-edu-central-coherence/1',authority:0,
++    schema:diagnostic?'ikant-edu-central-coherence/2':'ikant-edu-central-coherence/1',authority:0,
+     bounded_computation:{observed_lesion_evaluations:evaluations,max_lesion_evaluations:8},
+     metacognitive_monitor:{caller_feedback_count:input.state.calibration?.total??0,
+       feedback_evidence_class:'CALLER_ATTRIBUTED_ONLY',world_accuracy_attested:false},
+@@ -1205,7 +1211,7 @@
+ }
+ export function validateCentralCoherence(c) {
+   try {
+-    if(!c || c.schema!=='ikant-edu-central-coherence/1'||c.authority!==0||
++    if(!c || !['ikant-edu-central-coherence/1','ikant-edu-central-coherence/2'].includes(c.schema)||c.authority!==0||
+       c.core!=='src/core.mjs#evaluateCausalLesion'||c.single_state!==true||
+       c.source!=='SAME_STATE_PURE_SOFTWARE_ABLATION'||c.independent_world_evidence!==false||
+       c.control_effect!=='UNAVAILABLE'||c.consciousness_claim!==false||
+@@ -1224,6 +1230,9 @@
+       typeof x.lesion_mode!=='string'||typeof x.decision_changed!=='boolean'||
+       typeof x.already_ablated!=='boolean'||
+       x.decision_changed!==(x.lesion_mode!==c.baseline_mode&&!x.already_ablated)))return false;
++    const dimensions=['OBLIGATIONS','ATTENTION','CONCEPTS','RELATIONS','STAKEHOLDER_REVIEW','HORIZON','PROCEDURAL'];
++    if(c.schema==='ikant-edu-central-coherence/1'&&c.contrasts.some(x=>Object.hasOwn(x,'diagnostic_scope')||Object.hasOwn(x,'nonmode_effects')))return false;
++    if(c.schema==='ikant-edu-central-coherence/2'&&(new Set(c.contrasts.map(x=>x.diagnostic_scope)).size!==1||c.contrasts.some(x=>!['SAME_STATE_UNCONFOUNDED','ADMISSION_CONFOUNDED'].includes(x.diagnostic_scope)||!Array.isArray(x.nonmode_effects)||stable(x.nonmode_effects)!==stable(dimensions.filter(k=>x.nonmode_effects.includes(k)))||((x.already_ablated||x.diagnostic_scope==='ADMISSION_CONFOUNDED')&&x.nonmode_effects.length))))return false;
+     const x=c.two_by_two_social_planning;
+     if(c.bounded_computation.observed_lesion_evaluations!==c.contrasts.filter(y=>!y.already_ablated).length+Number(x?.status==='OBSERVED_LOCAL_MODES'))return false;
+     if(!x||!['OBSERVED_LOCAL_MODES','NOT_TESTED_PREABLATED'].includes(x.status))return false;
+@@ -1889,7 +1898,7 @@
+       return evaluateFocusGateHypothesis(input,{focusClaimId:scopedFocus.claimId,
+         localBinding:centralSelfLens?.focus?.local_binding??null});
+     }});
+-  const centralCoherence=evaluateCentralCoherence(input,control,{ablateReticulum,ablateFaculties,ablateCognitiveDelta});
++  const centralCoherence=evaluateCentralCoherence(input,control,{ablateReticulum,ablateFaculties,ablateCognitiveDelta,baselineControl,utilityDiagnostic:process.env.IKANT_RESEARCH_UTILITY_DIAGNOSIS==='ON'});
+   if(!validateCentralCoherence(centralCoherence))throw new Error('CENTRAL_COHERENCE_INVALID');
+   const plan={...control,decomposition:decomposeIntent(intent),counterfactual:counterfactual(input,control,{ablateReticulum,ablateFaculties,ablateCognitiveDelta})};
+   // The lesion is computed before reporting the decision-level consumer effect.

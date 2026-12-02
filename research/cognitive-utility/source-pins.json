@@ -1,0 +1,265 @@
+{
+  "target": "Luke883i/iKant-EDU",
+  "remote_pr89_head": "e4092b1c89aa206acd58ecad0e9af8322e8415ac",
+  "remote_merge": "614c6e7a415cbefbed3fddb05790ac05bd1265f3",
+  "remote_tree": "d1f8b3c6534ff2ca9a47a7f4e50a3f18802a0020",
+  "remote_pr89_ci": {
+    "success": 21,
+    "total": 21
+  },
+  "local_synthetic_base": "a8b3f744c77256e6eed99c6e2cb0922084909fd5",
+  "local_tree": "da60f4384cd7c78ca6a4ae4672a0891d337732c5",
+  "local_files": 469,
+  "remote_files": 481,
+  "node": "v22.16.0",
+  "source_scope": "Verified per-file subset, not authentic Git checkout",
+  "pins": [
+    {
+      "path": "src/cognitive-backlog.mjs",
+      "remote": "c422d83ff0d7fa150193fbe5105d3df389505539",
+      "local": "c422d83ff0d7fa150193fbe5105d3df389505539",
+      "match": true
+    },
+    {
+      "path": "src/core.mjs",
+      "remote": "2a7205d3c2742bdf4546db04c0327fb8890cfcc0",
+      "local": "2a7205d3c2742bdf4546db04c0327fb8890cfcc0",
+      "match": true
+    },
+    {
+      "path": "src/decision-control-admission.mjs",
+      "remote": "ef28799b8616e0c9dc8f7d6587b1739db141e6ee",
+      "local": "ef28799b8616e0c9dc8f7d6587b1739db141e6ee",
+      "match": true
+    },
+    {
+      "path": "src/faculties.mjs",
+      "remote": "bec837f37a702cab9d3764337defbc48fdd5776c",
+      "local": "bec837f37a702cab9d3764337defbc48fdd5776c",
+      "match": true
+    },
+    {
+      "path": "src/focus-trust-policy.mjs",
+      "remote": "613df8beee52d3a7180b938b0ac705721dc29f97",
+      "local": "613df8beee52d3a7180b938b0ac705721dc29f97",
+      "match": true
+    },
+    {
+      "path": "src/governed-session.mjs",
+      "remote": "8116a256d0f4c5133df8c4ab112b7e79e415d674",
+      "local": "8116a256d0f4c5133df8c4ab112b7e79e415d674",
+      "match": true
+    },
+    {
+      "path": "src/k3-release-candidate.mjs",
+      "remote": "e74113bb76f2d252e37d6605ccab5b38e780e4a1",
+      "local": "e74113bb76f2d252e37d6605ccab5b38e780e4a1",
+      "match": true
+    },
+    {
+      "path": "src/m2-identity.mjs",
+      "remote": "47a1ccd5504e5f62fb932c5b593c020cd0cef46b",
+      "local": "47a1ccd5504e5f62fb932c5b593c020cd0cef46b",
+      "match": true
+    },
+    {
+      "path": "src/m2-loopback.mjs",
+      "remote": "0c006208dc3e834be10f044185a14a3d10cdca4a",
+      "local": "0c006208dc3e834be10f044185a14a3d10cdca4a",
+      "match": true
+    },
+    {
+      "path": "src/m2-workos-identity.mjs",
+      "remote": "002f17b1ef3835d4e4d42b39b4a348544eabac6e",
+      "local": "002f17b1ef3835d4e4d42b39b4a348544eabac6e",
+      "match": true
+    },
+    {
+      "path": "src/oneshell-visual.mjs",
+      "remote": "1549a2369793d25166d36e51d002bb20fb9ab213",
+      "local": "1549a2369793d25166d36e51d002bb20fb9ab213",
+      "match": true
+    },
+    {
+      "path": "src/oneshell.mjs",
+      "remote": "77fd1d1c629cd8cd6a750603b594d0349f5bff8c",
+      "local": "77fd1d1c629cd8cd6a750603b594d0349f5bff8c",
+      "match": true
+    },
+    {
+      "path": "src/openai-responses.mjs",
+      "remote": "e95f1e73079c8ee506a82a4635c595d7052f16ab",
+      "local": "e95f1e73079c8ee506a82a4635c595d7052f16ab",
+      "match": true
+    },
+    {
+      "path": "src/paired-llm.mjs",
+      "remote": "3988b9424ec367057731998538de0a6ca4f92ec2",
+      "local": "3988b9424ec367057731998538de0a6ca4f92ec2",
+      "match": true
+    },
+    {
+      "path": "src/render-ingress.mjs",
+      "remote": "8ab60fa8011e741186d12cfe222e251a405c98bf",
+      "local": "8ab60fa8011e741186d12cfe222e251a405c98bf",
+      "match": true
+    },
+    {
+      "path": "src/server.mjs",
+      "remote": "b67952c8187915b9ca746ac566cd14f25273b4dc",
+      "local": "b67952c8187915b9ca746ac566cd14f25273b4dc",
+      "match": true
+    },
+    {
+      "path": "src/session-bootstrap.mjs",
+      "remote": "3994c555e910d3c62d600d799e111398ab49d297",
+      "local": "3994c555e910d3c62d600d799e111398ab49d297",
+      "match": true
+    },
+    {
+      "path": "src/session-chat.mjs",
+      "remote": "ba3167cc5d8d72c05d99104c698c647bfaa245f7",
+      "local": "ba3167cc5d8d72c05d99104c698c647bfaa245f7",
+      "match": true
+    },
+    {
+      "path": "src/shared-ux-projection.mjs",
+      "remote": "8a7144d0c06f324f99683e3a834455e50ee1baba",
+      "local": "8a7144d0c06f324f99683e3a834455e50ee1baba",
+      "match": true
+    },
+    {
+      "path": "src/store.mjs",
+      "remote": "8f9a2c573f83de1a21935a9b54ac57626e2dcadd",
+      "local": "8f9a2c573f83de1a21935a9b54ac57626e2dcadd",
+      "match": true
+    },
+    {
+      "path": "src/witness-fence.mjs",
+      "remote": "db7a4f2d441a326a2c67b1c1ce6ac1b0875a1c2b",
+      "local": "db7a4f2d441a326a2c67b1c1ce6ac1b0875a1c2b",
+      "match": true
+    },
+    {
+      "path": "ontology.json",
+      "remote": "d95e07312293bd8c35d6d73274ccc359e93234e5",
+      "local": "d95e07312293bd8c35d6d73274ccc359e93234e5",
+      "match": true
+    },
+    {
+      "path": "test/cognitive-utility.test.mjs",
+      "remote": "7069c9f21a234aa19d26299074f1599f9cbde5e8",
+      "local": "7069c9f21a234aa19d26299074f1599f9cbde5e8",
+      "match": true
+    },
+    {
+      "path": "test/complete-cognition.test.mjs",
+      "remote": "27e4c12f298e8478f776c14b4cae31e8009a37d1",
+      "local": "27e4c12f298e8478f776c14b4cae31e8009a37d1",
+      "match": true
+    },
+    {
+      "path": "test/counterfactual-epistemic-revision.test.mjs",
+      "remote": "ac94bae03f58afbfedaa97b16a38a2f4ced267ad",
+      "local": "ac94bae03f58afbfedaa97b16a38a2f4ced267ad",
+      "match": true
+    },
+    {
+      "path": "test/knowledge-triangle.test.mjs",
+      "remote": "090de84560fb5ccbbfdb3f9b14429df6c771d107",
+      "local": "090de84560fb5ccbbfdb3f9b14429df6c771d107",
+      "match": true
+    },
+    {
+      "path": "test/recurrent-reflection.test.mjs",
+      "remote": "909a598f2e130472ad6ab32bf2a4d61f93e973b9",
+      "local": "909a598f2e130472ad6ab32bf2a4d61f93e973b9",
+      "match": true
+    },
+    {
+      "path": "test/m1-parity.test.mjs",
+      "remote": "05cc2f5b3772442442ecb311d10145d1ad0716be",
+      "local": "05cc2f5b3772442442ecb311d10145d1ad0716be",
+      "match": true
+    },
+    {
+      "path": "scripts/cognitive-utility-study.mjs",
+      "remote": "d5ddb99fc28bb0506182a14249bfa19548661884",
+      "local": "d5ddb99fc28bb0506182a14249bfa19548661884",
+      "match": true
+    },
+    {
+      "path": "scripts/v5-causal-qualification.mjs",
+      "remote": "6d8c54cf365ce6c628b4a06725bf0657d2d0ca4a",
+      "local": "6d8c54cf365ce6c628b4a06725bf0657d2d0ca4a",
+      "match": true
+    },
+    {
+      "path": "scripts/complete-cognition-evaluation.mjs",
+      "remote": "0a2b7b9841fee07dc59d88f2921e0b8948ea92f6",
+      "local": "0a2b7b9841fee07dc59d88f2921e0b8948ea92f6",
+      "match": true
+    },
+    {
+      "path": "contracts/cognitive-utility.json",
+      "remote": "f36afd8050dde9780482296bd0bf361bbbb88f93",
+      "local": "f36afd8050dde9780482296bd0bf361bbbb88f93",
+      "match": true
+    },
+    {
+      "path": "contracts/complete-cognition.json",
+      "remote": "3fc9bd8122754f082039aa9921d713a4b5e8c60b",
+      "local": "3fc9bd8122754f082039aa9921d713a4b5e8c60b",
+      "match": true
+    },
+    {
+      "path": "contracts/canonical-roadmap.json",
+      "remote": "4a8f5eaadbd49f91d8dd05fd2c691b5f6b9f9416",
+      "local": "4a8f5eaadbd49f91d8dd05fd2c691b5f6b9f9416",
+      "match": true
+    },
+    {
+      "path": "assets/branding/ikant-oneshell.png",
+      "remote": "cc6fa4eeb31ae76c4db35d8a571799c355014a1a",
+      "local": "cc6fa4eeb31ae76c4db35d8a571799c355014a1a",
+      "match": true
+    },
+    {
+      "path": "project/PROMPT.md",
+      "remote": "cae9fe4eb9495c493e9a3b0df2bc8a10dd935763",
+      "local": "cae9fe4eb9495c493e9a3b0df2bc8a10dd935763",
+      "match": true
+    },
+    {
+      "path": "project/ONESHELL_PRESENTATION.md",
+      "remote": "24304da2f1f74e4498acee39f2049c76914a86ae",
+      "local": "24304da2f1f74e4498acee39f2049c76914a86ae",
+      "match": true
+    },
+    {
+      "path": ".node-version",
+      "remote": "85e502778f623f5950dd0115cb1f9c501d0a76ab",
+      "local": "85e502778f623f5950dd0115cb1f9c501d0a76ab",
+      "match": true
+    },
+    {
+      "path": "project/INSTALL_SESSION_CHAT.md",
+      "remote": "11201a075a3dafc1a4917249f0946923f5f2f330",
+      "local": "65bf882ebe426a3dde8c92a9d0d05c3dfeffccac",
+      "match": false
+    },
+    {
+      "path": "contracts/roadmap-reconciliation.json",
+      "remote": "c4378b11fd9fb284e9052d4790993a8067d6168f",
+      "local": "b214ef5a9cab65d88647d1885ebd38c24db4f346",
+      "match": false
+    },
+    {
+      "path": "contracts/counterfactual-epistemic-revision-qualification.json",
+      "remote": "4bab5e931036bcbc3c25068e2436e3cc71bf4fc5",
+      "local": null,
+      "match": false
+    }
+  ],
+  "one_run": "NOT_RUN"
+}

@@ -1,0 +1,616 @@
+{
+  "schema": "ikant-local-provisional-roadmap-comparison/1",
+  "status": "PROVISIONAL_STATIC_COMPARISON_NOT_AUTHENTIC_PACKET",
+  "base": "614c6e7a415cbefbed3fddb05790ac05bd1265f3",
+  "benchmark_blob": "4a8f5eaadbd49f91d8dd05fd2c691b5f6b9f9416",
+  "canonical_changed": false,
+  "selected": "COGNITIVE_UTILITY",
+  "canonical_first_open": "K1.REVIEW",
+  "authentic_prepare": "NOT_RUN",
+  "authentic_verify": "NOT_RUN",
+  "session": {
+    "global": [
+      {
+        "id": "K0",
+        "status": "PASS_SCOPED"
+      },
+      {
+        "id": "K1",
+        "status": "OPEN"
+      },
+      {
+        "id": "K2",
+        "status": "BLOCKED_EXTERNAL"
+      },
+      {
+        "id": "K3",
+        "status": "NOT_DEPLOYED"
+      },
+      {
+        "id": "K4",
+        "status": "NOT_CONNECTED"
+      },
+      {
+        "id": "K5",
+        "status": "BLOCKED_EXTERNAL"
+      }
+    ],
+    "reticulum": [
+      {
+        "id": "GLOBAL_STOP",
+        "first": "K1.REVIEW"
+      }
+    ],
+    "local": [
+      {
+        "id": "DIALOGUE_ABSTRACTION",
+        "status": "PARTIAL_SCOPED"
+      },
+      {
+        "id": "COGNITIVE_CONTINUITY",
+        "status": "PARTIAL_SCOPED"
+      },
+      {
+        "id": "EPISTEMIC_REVISION",
+        "status": "PARTIAL_SCOPED"
+      },
+      {
+        "id": "COGNITIVE_UTILITY",
+        "status": "LOCAL_RESEARCH_PASS_SCOPED_PRODUCT_OPEN"
+      },
+      {
+        "id": "ADAPTIVE_ADMISSION",
+        "status": "DEFERRED_SEED_NOT_IMPLEMENTED"
+      },
+      {
+        "id": "ARCHITECTURAL_CONTRACTION",
+        "status": "PROPOSED"
+      },
+      {
+        "id": "OPERATIONAL_DELIVERY",
+        "status": "BLOCKED_EXTERNAL"
+      }
+    ]
+  },
+  "report": {
+    "base_gaps": [
+      {
+        "id": "DIFF:GLOBAL:K0",
+        "fields": [
+          "covers",
+          "needs",
+          "negative",
+          "oracle",
+          "owner",
+          "positive",
+          "rollback",
+          "scope",
+          "title"
+        ]
+      },
+      {
+        "id": "DIFF:GLOBAL:K1",
+        "fields": [
+          "covers",
+          "needs",
+          "negative",
+          "oracle",
+          "owner",
+          "positive",
+          "rollback",
+          "scope",
+          "title"
+        ]
+      },
+      {
+        "id": "DIFF:GLOBAL:K2",
+        "fields": [
+          "covers",
+          "needs",
+          "negative",
+          "oracle",
+          "owner",
+          "positive",
+          "rollback",
+          "scope",
+          "title"
+        ]
+      },
+      {
+        "id": "DIFF:GLOBAL:K3",
+        "fields": [
+          "covers",
+          "needs",
+          "negative",
+          "oracle",
+          "owner",
+          "positive",
+          "rollback",
+          "scope",
+          "title"
+        ]
+      },
+      {
+        "id": "DIFF:GLOBAL:K4",
+        "fields": [
+          "covers",
+          "needs",
+          "negative",
+          "oracle",
+          "owner",
+          "positive",
+          "rollback",
+          "scope",
+          "title"
+        ]
+      },
+      {
+        "id": "DIFF:GLOBAL:K5",
+        "fields": [
+          "covers",
+          "needs",
+          "negative",
+          "oracle",
+          "owner",
+          "positive",
+          "rollback",
+          "scope",
+          "title"
+        ]
+      },
+      {
+        "id": "REPO_ONLY:RETICULUM:AUDIT4",
+        "fields": []
+      },
+      {
+        "id": "DIFF:RETICULUM:GLOBAL_STOP",
+        "fields": [
+          "semantics",
+          "stop"
+        ]
+      },
+      {
+        "id": "REPO_ONLY:RETICULUM:LOCAL_DEFERRED",
+        "fields": []
+      },
+      {
+        "id": "REPO_ONLY:RETICULUM:SOURCE_ORACLES",
+        "fields": []
+      },
+      {
+        "id": "REPO_ONLY:RETICULUM:TYPED_AND",
+        "fields": []
+      },
+      {
+        "id": "DIFF:LOCAL:ADAPTIVE_ADMISSION",
+        "fields": [
+          "covers",
+          "needs",
+          "negative",
+          "owner",
+          "positive",
+          "rollback",
+          "scope",
+          "status",
+          "title"
+        ]
+      },
+      {
+        "id": "DIFF:LOCAL:ARCHITECTURAL_CONTRACTION",
+        "fields": [
+          "covers",
+          "needs",
+          "negative",
+          "owner",
+          "positive",
+          "rollback",
+          "scope",
+          "title"
+        ]
+      },
+      {
+        "id": "DIFF:LOCAL:COGNITIVE_CONTINUITY",
+        "fields": [
+          "covers",
+          "needs",
+          "negative",
+          "owner",
+          "positive",
+          "rollback",
+          "scope",
+          "status",
+          "title"
+        ]
+      },
+      {
+        "id": "DIFF:LOCAL:COGNITIVE_UTILITY",
+        "fields": [
+          "covers",
+          "needs",
+          "negative",
+          "owner",
+          "positive",
+          "rollback",
+          "scope",
+          "status",
+          "title"
+        ]
+      },
+      {
+        "id": "DIFF:LOCAL:DIALOGUE_ABSTRACTION",
+        "fields": [
+          "covers",
+          "needs",
+          "negative",
+          "owner",
+          "positive",
+          "rollback",
+          "scope",
+          "status",
+          "title"
+        ]
+      },
+      {
+        "id": "DIFF:LOCAL:EPISTEMIC_REVISION",
+        "fields": [
+          "covers",
+          "needs",
+          "negative",
+          "owner",
+          "positive",
+          "rollback",
+          "scope",
+          "status",
+          "title"
+        ]
+      },
+      {
+        "id": "DIFF:LOCAL:OPERATIONAL_DELIVERY",
+        "fields": [
+          "covers",
+          "needs",
+          "negative",
+          "owner",
+          "positive",
+          "rollback",
+          "scope",
+          "title"
+        ]
+      }
+    ],
+    "candidate_gaps": [
+      {
+        "id": "DIFF:GLOBAL:K0",
+        "fields": [
+          "covers",
+          "needs",
+          "negative",
+          "oracle",
+          "owner",
+          "positive",
+          "rollback",
+          "scope",
+          "title"
+        ]
+      },
+      {
+        "id": "DIFF:GLOBAL:K1",
+        "fields": [
+          "covers",
+          "needs",
+          "negative",
+          "oracle",
+          "owner",
+          "positive",
+          "rollback",
+          "scope",
+          "title"
+        ]
+      },
+      {
+        "id": "DIFF:GLOBAL:K2",
+        "fields": [
+          "covers",
+          "needs",
+          "negative",
+          "oracle",
+          "owner",
+          "positive",
+          "rollback",
+          "scope",
+          "title"
+        ]
+      },
+      {
+        "id": "DIFF:GLOBAL:K3",
+        "fields": [
+          "covers",
+          "needs",
+          "negative",
+          "oracle",
+          "owner",
+          "positive",
+          "rollback",
+          "scope",
+          "title"
+        ]
+      },
+      {
+        "id": "DIFF:GLOBAL:K4",
+        "fields": [
+          "covers",
+          "needs",
+          "negative",
+          "oracle",
+          "owner",
+          "positive",
+          "rollback",
+          "scope",
+          "title"
+        ]
+      },
+      {
+        "id": "DIFF:GLOBAL:K5",
+        "fields": [
+          "covers",
+          "needs",
+          "negative",
+          "oracle",
+          "owner",
+          "positive",
+          "rollback",
+          "scope",
+          "title"
+        ]
+      },
+      {
+        "id": "REPO_ONLY:RETICULUM:AUDIT4",
+        "fields": []
+      },
+      {
+        "id": "DIFF:RETICULUM:GLOBAL_STOP",
+        "fields": [
+          "semantics",
+          "stop"
+        ]
+      },
+      {
+        "id": "REPO_ONLY:RETICULUM:LOCAL_DEFERRED",
+        "fields": []
+      },
+      {
+        "id": "REPO_ONLY:RETICULUM:SOURCE_ORACLES",
+        "fields": []
+      },
+      {
+        "id": "REPO_ONLY:RETICULUM:TYPED_AND",
+        "fields": []
+      },
+      {
+        "id": "DIFF:LOCAL:ADAPTIVE_ADMISSION",
+        "fields": [
+          "covers",
+          "needs",
+          "negative",
+          "owner",
+          "positive",
+          "rollback",
+          "scope",
+          "status",
+          "title"
+        ]
+      },
+      {
+        "id": "DIFF:LOCAL:ARCHITECTURAL_CONTRACTION",
+        "fields": [
+          "covers",
+          "needs",
+          "negative",
+          "owner",
+          "positive",
+          "rollback",
+          "scope",
+          "title"
+        ]
+      },
+      {
+        "id": "DIFF:LOCAL:COGNITIVE_CONTINUITY",
+        "fields": [
+          "covers",
+          "needs",
+          "negative",
+          "owner",
+          "positive",
+          "rollback",
+          "scope",
+          "status",
+          "title"
+        ]
+      },
+      {
+        "id": "DIFF:LOCAL:COGNITIVE_UTILITY",
+        "fields": [
+          "covers",
+          "needs",
+          "negative",
+          "owner",
+          "positive",
+          "rollback",
+          "scope",
+          "status",
+          "title"
+        ]
+      },
+      {
+        "id": "DIFF:LOCAL:DIALOGUE_ABSTRACTION",
+        "fields": [
+          "covers",
+          "needs",
+          "negative",
+          "owner",
+          "positive",
+          "rollback",
+          "scope",
+          "status",
+          "title"
+        ]
+      },
+      {
+        "id": "DIFF:LOCAL:EPISTEMIC_REVISION",
+        "fields": [
+          "covers",
+          "needs",
+          "negative",
+          "owner",
+          "positive",
+          "rollback",
+          "scope",
+          "status",
+          "title"
+        ]
+      },
+      {
+        "id": "DIFF:LOCAL:OPERATIONAL_DELIVERY",
+        "fields": [
+          "covers",
+          "needs",
+          "negative",
+          "owner",
+          "positive",
+          "rollback",
+          "scope",
+          "title"
+        ]
+      }
+    ],
+    "source_changes": []
+  },
+  "dispositions": [
+    {
+      "id": "DIFF:GLOBAL:K0",
+      "action": "KEEP_GAP",
+      "reason": "Preserve missing canonical details and scope differences; local preparation does not establish closure.",
+      "evidence": "contracts/canonical-roadmap.json; local qualification contract",
+      "next": "Reconcile on actual Git ancestry before any remote PR"
+    },
+    {
+      "id": "DIFF:GLOBAL:K1",
+      "action": "KEEP_GAP",
+      "reason": "Preserve missing canonical details and scope differences; local preparation does not establish closure.",
+      "evidence": "contracts/canonical-roadmap.json; local qualification contract",
+      "next": "Reconcile on actual Git ancestry before any remote PR"
+    },
+    {
+      "id": "DIFF:GLOBAL:K2",
+      "action": "KEEP_GAP",
+      "reason": "Preserve missing canonical details and scope differences; local preparation does not establish closure.",
+      "evidence": "contracts/canonical-roadmap.json; local qualification contract",
+      "next": "Reconcile on actual Git ancestry before any remote PR"
+    },
+    {
+      "id": "DIFF:GLOBAL:K3",
+      "action": "KEEP_GAP",
+      "reason": "Preserve missing canonical details and scope differences; local preparation does not establish closure.",
+      "evidence": "contracts/canonical-roadmap.json; local qualification contract",
+      "next": "Reconcile on actual Git ancestry before any remote PR"
+    },
+    {
+      "id": "DIFF:GLOBAL:K4",
+      "action": "KEEP_GAP",
+      "reason": "Preserve missing canonical details and scope differences; local preparation does not establish closure.",
+      "evidence": "contracts/canonical-roadmap.json; local qualification contract",
+      "next": "Reconcile on actual Git ancestry before any remote PR"
+    },
+    {
+      "id": "DIFF:GLOBAL:K5",
+      "action": "KEEP_GAP",
+      "reason": "Preserve missing canonical details and scope differences; local preparation does not establish closure.",
+      "evidence": "contracts/canonical-roadmap.json; local qualification contract",
+      "next": "Reconcile on actual Git ancestry before any remote PR"
+    },
+    {
+      "id": "REPO_ONLY:RETICULUM:AUDIT4",
+      "action": "UPDATE_SESSION",
+      "reason": "Preserve missing canonical details and scope differences; local preparation does not establish closure.",
+      "evidence": "contracts/canonical-roadmap.json; local qualification contract",
+      "next": "Reconcile on actual Git ancestry before any remote PR"
+    },
+    {
+      "id": "DIFF:RETICULUM:GLOBAL_STOP",
+      "action": "KEEP_GAP",
+      "reason": "Preserve missing canonical details and scope differences; local preparation does not establish closure.",
+      "evidence": "contracts/canonical-roadmap.json; local qualification contract",
+      "next": "Reconcile on actual Git ancestry before any remote PR"
+    },
+    {
+      "id": "REPO_ONLY:RETICULUM:LOCAL_DEFERRED",
+      "action": "UPDATE_SESSION",
+      "reason": "Preserve missing canonical details and scope differences; local preparation does not establish closure.",
+      "evidence": "contracts/canonical-roadmap.json; local qualification contract",
+      "next": "Reconcile on actual Git ancestry before any remote PR"
+    },
+    {
+      "id": "REPO_ONLY:RETICULUM:SOURCE_ORACLES",
+      "action": "UPDATE_SESSION",
+      "reason": "Preserve missing canonical details and scope differences; local preparation does not establish closure.",
+      "evidence": "contracts/canonical-roadmap.json; local qualification contract",
+      "next": "Reconcile on actual Git ancestry before any remote PR"
+    },
+    {
+      "id": "REPO_ONLY:RETICULUM:TYPED_AND",
+      "action": "UPDATE_SESSION",
+      "reason": "Preserve missing canonical details and scope differences; local preparation does not establish closure.",
+      "evidence": "contracts/canonical-roadmap.json; local qualification contract",
+      "next": "Reconcile on actual Git ancestry before any remote PR"
+    },
+    {
+      "id": "DIFF:LOCAL:ADAPTIVE_ADMISSION",
+      "action": "KEEP_GAP",
+      "reason": "Preserve missing canonical details and scope differences; local preparation does not establish closure.",
+      "evidence": "contracts/canonical-roadmap.json; local qualification contract",
+      "next": "Reconcile on actual Git ancestry before any remote PR"
+    },
+    {
+      "id": "DIFF:LOCAL:ARCHITECTURAL_CONTRACTION",
+      "action": "KEEP_GAP",
+      "reason": "Preserve missing canonical details and scope differences; local preparation does not establish closure.",
+      "evidence": "contracts/canonical-roadmap.json; local qualification contract",
+      "next": "Reconcile on actual Git ancestry before any remote PR"
+    },
+    {
+      "id": "DIFF:LOCAL:COGNITIVE_CONTINUITY",
+      "action": "KEEP_GAP",
+      "reason": "Preserve missing canonical details and scope differences; local preparation does not establish closure.",
+      "evidence": "contracts/canonical-roadmap.json; local qualification contract",
+      "next": "Reconcile on actual Git ancestry before any remote PR"
+    },
+    {
+      "id": "DIFF:LOCAL:COGNITIVE_UTILITY",
+      "action": "KEEP_GAP",
+      "reason": "Preserve missing canonical details and scope differences; local preparation does not establish closure.",
+      "evidence": "contracts/canonical-roadmap.json; local qualification contract",
+      "next": "Reconcile on actual Git ancestry before any remote PR"
+    },
+    {
+      "id": "DIFF:LOCAL:DIALOGUE_ABSTRACTION",
+      "action": "KEEP_GAP",
+      "reason": "Preserve missing canonical details and scope differences; local preparation does not establish closure.",
+      "evidence": "contracts/canonical-roadmap.json; local qualification contract",
+      "next": "Reconcile on actual Git ancestry before any remote PR"
+    },
+    {
+      "id": "DIFF:LOCAL:EPISTEMIC_REVISION",
+      "action": "KEEP_GAP",
+      "reason": "Preserve missing canonical details and scope differences; local preparation does not establish closure.",
+      "evidence": "contracts/canonical-roadmap.json; local qualification contract",
+      "next": "Reconcile on actual Git ancestry before any remote PR"
+    },
+    {
+      "id": "DIFF:LOCAL:OPERATIONAL_DELIVERY",
+      "action": "KEEP_GAP",
+      "reason": "Preserve missing canonical details and scope differences; local preparation does not establish closure.",
+      "evidence": "contracts/canonical-roadmap.json; local qualification contract",
+      "next": "Reconcile on actual Git ancestry before any remote PR"
+    }
+  ]
+}

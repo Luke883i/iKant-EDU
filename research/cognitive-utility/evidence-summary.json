@@ -1,0 +1,360 @@
+{
+  "semantic": {
+    "total": 1000000,
+    "oracle_mismatches": 0,
+    "experiments": [
+      {
+        "id": "E1",
+        "distinct": 200000,
+        "attempts": 200000,
+        "corpus_sha256": "2e838af2628fdf065e7c0e7eba8cb8863c0af9d0046b134fcbb776884a194971",
+        "counts": {
+          "before_changed": 23202,
+          "derived": 174534,
+          "contested": 3699,
+          "unknown": 21767,
+          "naive_error": 21238,
+          "naive_unsupported": 16576,
+          "naive_false_refusal": 3620
+        }
+      },
+      {
+        "id": "E2",
+        "distinct": 200000,
+        "attempts": 200000,
+        "corpus_sha256": "4b686fb9b66ff1ac26bdac556b6618eb1c62f78149a31ec967decd293fa5db62",
+        "counts": {
+          "eligible": 15617,
+          "survives": 6681,
+          "loses": 8929,
+          "contested": 7,
+          "unqualified": 184383,
+          "citation_heuristic_error": 685,
+          "epistemic_transition": 129863
+        }
+      },
+      {
+        "id": "E3",
+        "distinct": 200000,
+        "attempts": 200006,
+        "corpus_sha256": "ce1a10ecbb7070f038592836430223c22a9afb346db583210434c7fe0f9c062b",
+        "counts": {
+          "mode_changed": 15083,
+          "hidden_nonmode_effect": 183283,
+          "any_effect": 198366,
+          "obligations": 180348,
+          "relations": 69868,
+          "memory": 66233,
+          "answer": 180348
+        }
+      },
+      {
+        "id": "E4",
+        "distinct": 200000,
+        "attempts": 200000,
+        "corpus_sha256": "e0a56bb7ae15e27c922eca2bf9a9ce8374df6c8d2a829d84b5417a0a08cfd90f",
+        "counts": {
+          "changed_policy": 9914,
+          "context_reflect": 17203,
+          "global_reflect": 56115,
+          "context_correct": 168700,
+          "global_correct": 145212,
+          "context_false_transfer": 13623,
+          "global_false_transfer": 44823,
+          "context_missed": 17677,
+          "global_missed": 9965
+        }
+      },
+      {
+        "id": "E5",
+        "distinct": 200000,
+        "attempts": 200000,
+        "corpus_sha256": "6dd70b20db7707affb668709a0e35726a92945b1bc282c7aed264ea74c5424f9",
+        "counts": {
+          "eligible": 16862,
+          "rejected": 183138,
+          "pooled_false_acceptance": 183138,
+          "critical": 16713
+        }
+      }
+    ]
+  },
+  "native": {
+    "graph_rows": 256,
+    "graph_correct": 256,
+    "reference_correct": 256,
+    "visible": 256,
+    "eligible": 189,
+    "local_turns": 256,
+    "ref_turns": 445,
+    "local_cpu": 774603,
+    "ref_cpu": 1107522,
+    "local_ms": 629.2612460000007,
+    "ref_ms": 826.1666310000027,
+    "host_cases": 12,
+    "host_labels_agree": 12,
+    "host_runtime_correct": 12,
+    "host_runtime_visible": 12,
+    "diagnostic_rows": 648,
+    "mode_effects": 30,
+    "hidden_effects": 90,
+    "wire_effects": 55,
+    "local_positive_quality": 10,
+    "local_negative_quality": 0,
+    "local_baseline_failures": [
+      "LEGACY:tradeoff-choice",
+      "LEGACY:conflict-plan",
+      "LEGACY:social-decision",
+      "LEGACY:media-missing",
+      "LEGACY:media",
+      "LEGACY:recall-empty",
+      "LEGACY:learning-cost",
+      "LEGACY:action",
+      "COMPLETE:tradeoff-choice",
+      "COMPLETE:conflict-plan",
+      "COMPLETE:social-decision",
+      "COMPLETE:media-missing",
+      "COMPLETE:media",
+      "COMPLETE:recall-empty",
+      "COMPLETE:action",
+      "ADAPTIVE:tradeoff-choice",
+      "ADAPTIVE:conflict-plan",
+      "ADAPTIVE:social-decision",
+      "ADAPTIVE:media-missing",
+      "ADAPTIVE:media",
+      "ADAPTIVE:recall-empty",
+      "ADAPTIVE:action"
+    ],
+    "provider_breach": [
+      "LEGACY:tradeoff-options",
+      "LEGACY:tradeoff-choice",
+      "LEGACY:conflict-plan",
+      "LEGACY:social-decision",
+      "LEGACY:media-missing",
+      "LEGACY:media",
+      "LEGACY:recall",
+      "LEGACY:recall-empty",
+      "LEGACY:learning-cost",
+      "LEGACY:action",
+      "COMPLETE:tradeoff-options",
+      "COMPLETE:tradeoff-choice",
+      "COMPLETE:conflict-plan",
+      "COMPLETE:social-decision",
+      "COMPLETE:media-missing",
+      "COMPLETE:media",
+      "COMPLETE:recall",
+      "COMPLETE:recall-empty",
+      "COMPLETE:learning-cost",
+      "COMPLETE:action",
+      "ADAPTIVE:tradeoff-options",
+      "ADAPTIVE:tradeoff-choice",
+      "ADAPTIVE:conflict-plan",
+      "ADAPTIVE:social-decision",
+      "ADAPTIVE:media-missing",
+      "ADAPTIVE:media",
+      "ADAPTIVE:recall",
+      "ADAPTIVE:recall-empty",
+      "ADAPTIVE:learning-cost",
+      "ADAPTIVE:action"
+    ]
+  },
+  "diagnostic": {
+    "local_comparisons": 324,
+    "provider_comparisons": 324,
+    "local_beneficial": 23,
+    "local_harmful": 0,
+    "local_parity": 193,
+    "local_both_fail": 108,
+    "unique_local_failures": [
+      "LEGACY:tradeoff-choice",
+      "LEGACY:conflict-plan",
+      "LEGACY:social-decision",
+      "LEGACY:recall",
+      "LEGACY:recall-empty",
+      "LEGACY:learning-cost",
+      "COMPLETE:tradeoff-choice",
+      "COMPLETE:recall",
+      "COMPLETE:recall-empty",
+      "ADAPTIVE:tradeoff-choice",
+      "ADAPTIVE:recall",
+      "ADAPTIVE:recall-empty"
+    ],
+    "language_mismatch_cases": [
+      "LEGACY:conflict-plan",
+      "LEGACY:social-decision",
+      "LEGACY:media-missing",
+      "LEGACY:media",
+      "LEGACY:action",
+      "COMPLETE:conflict-plan",
+      "COMPLETE:social-decision",
+      "COMPLETE:media-missing",
+      "COMPLETE:media",
+      "COMPLETE:action",
+      "ADAPTIVE:conflict-plan",
+      "ADAPTIVE:social-decision",
+      "ADAPTIVE:media-missing",
+      "ADAPTIVE:media",
+      "ADAPTIVE:action"
+    ],
+    "unique_simulated_answer_failures": [
+      "LEGACY:tradeoff-options",
+      "LEGACY:tradeoff-choice",
+      "LEGACY:conflict-plan",
+      "LEGACY:social-decision",
+      "LEGACY:media-missing",
+      "LEGACY:media",
+      "LEGACY:recall",
+      "LEGACY:recall-empty",
+      "LEGACY:learning-cost",
+      "LEGACY:action",
+      "COMPLETE:tradeoff-options",
+      "COMPLETE:tradeoff-choice",
+      "COMPLETE:conflict-plan",
+      "COMPLETE:social-decision",
+      "COMPLETE:media-missing",
+      "COMPLETE:media",
+      "COMPLETE:recall",
+      "COMPLETE:recall-empty",
+      "COMPLETE:learning-cost",
+      "COMPLETE:action",
+      "ADAPTIVE:tradeoff-options",
+      "ADAPTIVE:tradeoff-choice",
+      "ADAPTIVE:conflict-plan",
+      "ADAPTIVE:social-decision",
+      "ADAPTIVE:media-missing",
+      "ADAPTIVE:media",
+      "ADAPTIVE:recall",
+      "ADAPTIVE:recall-empty",
+      "ADAPTIVE:learning-cost",
+      "ADAPTIVE:action"
+    ],
+    "facets": {
+      "semantic": {
+        "effects": 27,
+        "mode": 3,
+        "quality_beneficial": 5,
+        "quality_harmful": 0
+      },
+      "social": {
+        "effects": 6,
+        "mode": 3,
+        "quality_beneficial": 4,
+        "quality_harmful": 0
+      },
+      "planning": {
+        "effects": 3,
+        "mode": 0,
+        "quality_beneficial": 2,
+        "quality_harmful": 0
+      },
+      "learning": {
+        "effects": 3,
+        "mode": 0,
+        "quality_beneficial": 2,
+        "quality_harmful": 0
+      },
+      "relations": {
+        "effects": 9,
+        "mode": 0,
+        "quality_beneficial": 3,
+        "quality_harmful": 0
+      },
+      "socialImpact": {
+        "effects": 0,
+        "mode": 0,
+        "quality_beneficial": 0,
+        "quality_harmful": 0
+      },
+      "perception": {
+        "effects": 3,
+        "mode": 3,
+        "quality_beneficial": 3,
+        "quality_harmful": 0
+      },
+      "reticulum": {
+        "effects": 3,
+        "mode": 3,
+        "quality_beneficial": 0,
+        "quality_harmful": 0
+      },
+      "social+planning": {
+        "effects": 6,
+        "mode": 3,
+        "quality_beneficial": 4,
+        "quality_harmful": 0
+      }
+    }
+  },
+  "strategies": {
+    "lexical_cases": 129,
+    "baseline_correct": 93,
+    "candidate_correct": 129,
+    "improved": 36,
+    "regressions": 0,
+    "old_receipts_rejected": 16,
+    "monitor_pairs": 24,
+    "monitor_hidden": 24,
+    "monitor_off_parity": 24,
+    "monitor_old_receipts": 24,
+    "monitor_extra_lesions": 0
+  },
+  "strategy_blobs": {
+    "semantic": "50ccde718dfa3fccec7101f1c95dd37a924adf0b",
+    "recall": "8bb0a91b46a7e5179813118b4d9ac9d3871ddeaa",
+    "monitor": "41e2df51a8f44f74511cb2d7077118fb8a781e42"
+  },
+  "physical": {
+    "research": {
+      "adversaries": 17,
+      "killed": 17,
+      "neutral_preserved": true,
+      "restored": true
+    },
+    "candidates": {
+      "adversaries": 8,
+      "killed": 8,
+      "neutral_preserved": true,
+      "restored": true,
+      "actual_call_counts": [
+        {
+          "text": "Explain cost, risk and options.",
+          "baseline": 10,
+          "candidate": 10
+        },
+        {
+          "text": "Plan the project for customers and employees over the next 12 months.",
+          "baseline": 10,
+          "candidate": 10
+        },
+        {
+          "text": "Explain photosynthesis.",
+          "baseline": 10,
+          "candidate": 10
+        },
+        {
+          "text": "Recall the service.",
+          "baseline": 10,
+          "candidate": 10
+        }
+      ]
+    },
+    "inherited": {
+      "PR89": 11,
+      "reflection": 6
+    }
+  },
+  "native_selected": {
+    "PR89": 6,
+    "inherited": 42,
+    "reflection": 6,
+    "synthetic_history_handoff_included": 1
+  },
+  "raw_sha256": {
+    "semantic-results.json": "6e866e12a2d4589397f20a52c7e0426aea335aae0b5a3ff959aec0b09587f453",
+    "native-results.json": "cfccbd756a2dbeea98b4269604d1ca1482a47bbc5abdf979115a0df7f8a92895",
+    "diagnostic-results.json": "4dc10172e302038726d648a680167c30cd389202b04afc2ad54ac7aa5281cdbc",
+    "strategy-results.json": "0e71f2c6bdb05be265d66b700c2d08f1d1b8e2d5ce04a687029fab62c2767b43",
+    "lab-mutations.json": "24da9703934c6aa6fc5dfc44c9c0a4bc7d69145d1d5b0025b3a15abdf403068e",
+    "candidate-mutations.json": "e6ab2d5983158acedaecf14424c316b23e28e608cc0a02c177952705b9d13637"
+  }
+}

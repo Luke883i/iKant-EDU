@@ -1,0 +1,20 @@
+{
+  "schema":"ikant-local-utility-study/1",
+  "source_head":"e4092b1c89aa206acd58ecad0e9af8322e8415ac",
+  "source_tree":"d1f8b3c6534ff2ca9a47a7f4e50a3f18802a0020",
+  "source_core_blob":"2a7205d3c2742bdf4546db04c0327fb8890cfcc0",
+  "evidence":"LOCAL_GENERATED_MODEL_AND_SEPARATE_TARGET_NATIVE; NOT_INDEPENDENT_UTILITY",
+  "seed":8912026,
+  "experiments":[
+    {"id":"E1","variants":200000,"hypothesis":"Scoped typed graph search equals independent transitive closure under simultaneous source, topology, polarity and licensing mutations."},
+    {"id":"E2","variants":200000,"hypothesis":"Counterfactual withdrawal/revocation/expiry/forgetting maintains attributed support and distinguishes no proof from negation; independent event-ledger closure."},
+    {"id":"E3","variants":200000,"hypothesis":"Multi-dimensional diagnostic observes decision, obligations, evidence/memory, relations and answer separately; a mode-only monitor is not sufficient."},
+    {"id":"E4","variants":200000,"hypothesis":"Context-bound feedback reduces false transfer compared with global caution but is not assumed to be more accurate than a competent reference or hidden task oracle."},
+    {"id":"E5","variants":200000,"hypothesis":"A predeclared local noninferiority+benefit gate rejects critical regressions, missing strata, information mismatch, provenance forgery and unjustified cost even if pooled utility improves."}
+  ],
+  "mutation_definition":"One distinct, non-noop semantic input transformation, with at least two interacting changed attributes or events. Not a physical source lesion, independent scientific root or full runtime invocation.",
+  "native":{"generated_graph_pairs":256,"host_cases":12,"diagnostic_axes":["semantic","social","planning","learning","relations","socialImpact","perception","reticulum"],"profiles":["LEGACY","COMPLETE","ADAPTIVE"]},
+  "local_gate":{"margin_utility_points":0.10,"max_critical_regressions":0,"max_critical_failures":0,"max_unsupported_acceptance_regressions":0,"max_false_refusal_regressions_per_stratum":0,"max_cost_ratio":1.10,"min_roots_per_stratum":5,"benefit":"strict epistemic verification gain or fewer work units with preserved quality; never mode/verbosity alone","always_no_authority":true},
+  "external_gate":{"minimum_roots":400,"minimum_critical":300,"noninferiority_lower_ci_strictly_greater_than":-0.10,"inherit_W4_W5":true,"same_model_information_and_resources":true,"blind_independent_raters":true,"status":"BLOCKED_EXTERNAL"},
+  "stopping_rule":"Freeze design before run. Record all discrepancies, including survivors. No threshold tuning after observation. If an oracle is blind, preserve initial result and amend prospectively. Global AND is never averaged. Reuse existing core; no product activation from this research."
+}

@@ -1,0 +1,11 @@
+--- a/src/faculties.mjs
++++ b/src/faculties.mjs
+@@ -107,7 +107,7 @@
+   if(ablate)return {schema:'ikant-semantic-concepts/1',concepts:[],method:'ABLATION'};
+   if(typeof text!=='string'||text.length>4096)throw new TypeError('invalid semantic input');
+   const ws=words(text),concepts=[];
+-  for(const [concept,stems] of Object.entries(VOCAB))if([...ws].some(w=>stems.some(st=>w.startsWith(st))))concepts.push(concept);
++  for(const [concept,stems] of Object.entries(VOCAB))if([...ws].some(w=>stems.some(st=>w.startsWith(st))||(concept==='CHOICE'&&['choice','choices'].includes(w))))concepts.push(concept);
+   return {schema:'ikant-semantic-concepts/1',concepts,method:'FINITE_BILINGUAL_COMPOSITION_NOT_OPEN_GENERALIZATION'};
+ }
+ // R9: context-dependent, source-typed epistemic horizon. This is a derived
