@@ -3224,38 +3224,38 @@
         "path": "src/core.mjs",
         "baseline_blob_sha": "5d9c39fc64a8e68df87a972f8c1b698bc98043d3",
         "previous_active_blob_sha": "c9354bf1f1bb0ca9c0f53927ab0236860cd3799d",
-        "allowed_blob_sha": "3a806849fc8af1291c380cf6d3ca0938c1d525d0",
+        "allowed_blob_sha": "05708983c734356f67f466d1c4610cc5b785a4e2",
         "reason": "Exact source successor for revocation-aware cognitive memory; preserve inherited behavior and historical identity."
       },
       {
         "path": "src/cognitive-backlog.mjs",
         "baseline_blob_sha": "59f28900a594336979bb104b1faad8d34230c9da",
         "previous_active_blob_sha": "3e429ff0e7ed73cd6f26d6082887aa9bbf075be3",
-        "allowed_blob_sha": "50d9e4bab20f75a318b2e8c179c1f4dae8c3c0a7",
+        "allowed_blob_sha": "f73666381156aca59e577c30fced7628f77fb311",
         "reason": "Exact source successor for revocation-aware cognitive memory; preserve inherited behavior and historical identity."
       },
       {
         "path": "contracts/functional-access.json",
         "previous_active_blob_sha": "c4fbd152e0db663b524b9d2a30efeb1a8f124900",
-        "allowed_blob_sha": "962c1da3ebeef0da07e2bca67b67d265977aae1f",
+        "allowed_blob_sha": "c4cd3c0e5cfceb4411fd45ffb2306c4f660c4a46",
         "reason": "Exact source successor for revocation-aware cognitive memory; preserve inherited behavior and historical identity."
       },
       {
         "path": "contracts/surface-unification.json",
         "previous_active_blob_sha": "fb7b3dc2540a426d8c49ae090ee24597ab27b08d",
-        "allowed_blob_sha": "45fdd26242a4c1d06dd655d042a1c2c11f787186",
+        "allowed_blob_sha": "f3024dd3f35fb6284e08a215e0426df1400eabf3",
         "reason": "Exact source successor for revocation-aware cognitive memory; preserve inherited behavior and historical identity."
       },
       {
         "path": "contracts/decision-control-admission.json",
         "previous_active_blob_sha": "e4f4e14acb6f14d58d32f6329999aa0fd18699a9",
-        "allowed_blob_sha": "e43cf6b0e37063b41a745340bc66b6f1417a7bbc",
+        "allowed_blob_sha": "4a81a820dcb848c33b3e2352a3993e1f8209ef87",
         "reason": "Exact source successor for revocation-aware cognitive memory; preserve inherited behavior and historical identity."
       },
       {
         "path": "scripts/decision-control-contract-check.mjs",
         "previous_active_blob_sha": "47e15ff05f96faf4fca40eada6c5e1c6d7db4e55",
-        "allowed_blob_sha": "ba952d3f40deb8d6d46a3b7ffce9f34cc421f497",
+        "allowed_blob_sha": "c913514c5803f1a506bf3c7cb685f3434a3e9eef",
         "reason": "Exact source successor for revocation-aware cognitive memory; preserve inherited behavior and historical identity."
       },
       {

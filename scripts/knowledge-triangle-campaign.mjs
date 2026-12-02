@@ -40,10 +40,10 @@ const MUTATIONS=[
  ['M-unknown-scope',"return !model||model===scope;","return model===scope;"],
  ['M-unknown-query',"if(!scope)return episodes;","if(!scope)return [];"],
  ['M-ablation-bypass',"const live=activeMemoryEpisodes(state),episodes=ablateGraph?live:scopedMemoryEpisodes(live,query);","const live=ablateGraph?state.episodes:activeMemoryEpisodes(state),episodes=ablateGraph?live:scopedMemoryEpisodes(live,query);"],
- ['E-withdrawn-state',"const withdrawn=e=>familyKey(e)===key||(e.sourceType==='memory'&&!activeIds.has(e.sourceId));","const withdrawn=e=>familyKey(e)===key;"],
+ ['E-withdrawn-state',"const withdrawn=e=>e.sourceType==='memory'&&!activeIds.has(e.sourceId);","const withdrawn=e=>false;"],
  ['M-reacquisition',"if(sourceType==='memory'&&relation!=='RETRACT'&&!activeMemoryEpisodes(next).some(e=>e.id===sourceId))throw new Error('MEMORY_SOURCE_REVOKED');","if(false)throw new Error('MEMORY_SOURCE_REVOKED');"],
  ['E-reference-revocation',"const episode=activeMemoryEpisodes(state).find(e=>e.id===episodeId);","const episode=state.episodes.find(e=>e.id===episodeId);"],
- ['E-reference-scope',"const prefix=modelPrefix.exec(statement);\n  if(!prefix||prefix[1].toLowerCase()!==model)continue;","const prefix=modelPrefix.exec(statement);\n  if(!prefix)continue;"],
+ ['E-reference-scope',"const prefix=modelPrefix.exec(statement);\n  if(prefix?.[1].toLowerCase()!==model)continue;","const prefix=modelPrefix.exec(statement);\n  if(!prefix)continue;"],
  ['E-reference-ambiguity',"if(subjects.size!==1)return {query:","if(subjects.size===0)return {query:"],
  ['E-reference-epistemic-filter',"if(supported&&(!p.positive||dialogueCompositionAnswer(query(p.a,p.b),state,now,true,replay)?.projection.status!=='DERIVED'))continue;","if(false)continue;"],
  ['E-reference-replay',"supports:scoped?.referenceEpisode?[scoped.referenceEpisode]:[]","supports:[]"]

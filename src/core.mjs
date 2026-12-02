@@ -567,11 +567,13 @@ export function retractSourceFamily(state,{sourceFingerprint},principal='local',
  for(const c of Object.values(next.claims))for(const e of [...c.supports,...c.contradictions])
   if(familyKey(e)===key&&!next.revokedSourceAliases.includes(e.key))next.revokedSourceAliases.push(e.key);
  const activeIds=new Set(activeMemoryEpisodes(next).map(e=>e.id));
- const withdrawn=e=>familyKey(e)===key||(e.sourceType==='memory'&&!activeIds.has(e.sourceId));
+ const withdrawn=e=>e.sourceType==='memory'&&!activeIds.has(e.sourceId);
  const affectedClaims=[];
  let removedSources=0;
  for(const [claimId,c] of Object.entries(next.claims)){
   const n=c.supports.length+c.contradictions.length;
+  c.supports=c.supports.filter(e=>familyKey(e)!==key);
+  c.contradictions=c.contradictions.filter(e=>familyKey(e)!==key);
   c.supports=c.supports.filter(e=>!withdrawn(e));
   c.contradictions=c.contradictions.filter(e=>!withdrawn(e));
   const removed=n-c.supports.length-c.contradictions.length;
@@ -668,19 +670,21 @@ export function dueTasks(state,now=new Date().toISOString()) {
 // A revoked attribution must not return through the episodic consumer. The
 // view is derived, never persisted; independent alternative supports survive.
 function activeMemoryEpisodes(state){
+  // Epistemic primitive fixtures may omit episodic state; absence grants no support.
+  const episodes=state.episodes??[];
   const fingerprints=new Set(state.revokedSourceFingerprints??[]);
   const aliases=new Set(state.revokedSourceAliases??[]);
-  if(!fingerprints.size&&!aliases.size)return state.episodes;
-  const excluded=new Set(state.episodes.filter(e=>fingerprints.has(sha(e.text))||aliases.has('memory:'+e.id)).map(e=>e.id));
-  if(!excluded.size)return state.episodes;
+  if(!fingerprints.size&&!aliases.size)return episodes;
+  const excluded=new Set(episodes.filter(e=>fingerprints.has(sha(e.text))||aliases.has('memory:'+e.id)).map(e=>e.id));
+  if(!excluded.size)return episodes;
   let changed=true;
   while(changed){
     changed=false;
-    for(const e of state.episodes)if(!excluded.has(e.id)&&e.supports.length&&e.supports.every(id=>excluded.has(id))){
+    for(const e of episodes)if(!excluded.has(e.id)&&e.supports.length&&e.supports.every(id=>excluded.has(id))){
       excluded.add(e.id);changed=true;
     }
   }
-  return state.episodes.filter(e=>!excluded.has(e.id));
+  return episodes.filter(e=>!excluded.has(e.id));
 }
 // Only explicit, recognized model scopes may exclude foreign memories.
 // Unknown natural-language content remains unknown, not inferred foreign.
@@ -1570,7 +1574,7 @@ function resolveDialogueReference(parsed,state,now,replay){
  const subjects=new Set();
  if(source?.kind==='ASSERTION')for(const statement of source.statements){
   const prefix=modelPrefix.exec(statement);
-  if(!prefix||prefix[1].toLowerCase()!==model)continue;
+  if(prefix?.[1].toLowerCase()!==model)continue;
   const p=modelStatement(statement.slice(prefix[0].length));
   if(!p)continue;
   if(supported&&(!p.positive||dialogueCompositionAnswer(query(p.a,p.b),state,now,true,replay)?.projection.status!=='DERIVED'))continue;

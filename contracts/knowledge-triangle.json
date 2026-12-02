@@ -7,7 +7,7 @@
   "base": "a497c4d45e4c25f71f635d663a4d9026aa2edfe2",
   "base_tree": "33fbf0a938e663e7dd0bf3824610b85d45c56d60",
   "previous_core_blob": "c9354bf1f1bb0ca9c0f53927ab0236860cd3799d",
-  "candidate_core_blob": "3a806849fc8af1291c380cf6d3ca0938c1d525d0",
+  "candidate_core_blob": "05708983c734356f67f466d1c4610cc5b785a4e2",
   "predecessors": [
     {
       "path": "contracts/complete-cognition.json",
@@ -186,7 +186,7 @@
   ],
   "campaign": {
     "script": "scripts/knowledge-triangle-campaign.mjs",
-    "blob": "3f2be8b5de55f9d6fe745097f7b1777996619a29",
+    "blob": "8e8364561b00bc954e13528288152ef2ed659a8a",
     "domains": [
       {
         "id": "A",
