@@ -1,0 +1,325 @@
+{
+  "schema": "ikant-recurrent-integral-completion/1",
+  "authority": 0,
+  "global_acceptance": false,
+  "logic": "AND",
+  "status": "PROPOSED_BLOCKED",
+  "purpose": "Evidence overlay for CRI_FULL, not a second roadmap, admission authority or replacement of inherited leaves.",
+  "base": "a497c4d45e4c25f71f635d663a4d9026aa2edfe2",
+  "pins": {
+    "contracts/complete-cognition.json": "3fc9bd8122754f082039aa9921d713a4b5e8c60b",
+    "contracts/recurrent-integral-cognition.json": "2dde2350c0c62238350c3f7e4090ec312e742e37",
+    "contracts/canonical-roadmap.json": "4a8f5eaadbd49f91d8dd05fd2c691b5f6b9f9416",
+    "contracts/knowledge-triangle.json": "11e6fb4f6aff96735272419951d62e3377f770b9",
+    "src/core.mjs": "05708983c734356f67f466d1c4610cc5b785a4e2",
+    "scripts/complete-cognition-evaluation.mjs": "0a2b7b9841fee07dc59d88f2921e0b8948ea92f6",
+    "scripts/knowledge-triangle-factorial.mjs": "359376c476853f5fe8f57b4d89629b68b91db71a"
+  },
+  "profiles": {
+    "COMPLETE_ORDINARY": [
+      "S",
+      "K",
+      "T",
+      "R",
+      "C",
+      "V",
+      "X",
+      "N",
+      "O",
+      "A"
+    ],
+    "CRI_FULL": [
+      "S",
+      "K",
+      "T",
+      "R",
+      "C",
+      "V",
+      "X",
+      "N",
+      "O",
+      "A",
+      "E",
+      "D"
+    ]
+  },
+  "families": [
+    {
+      "id": "S",
+      "kind": "SOURCE",
+      "status": "OPEN",
+      "oracle": "Authentic source epoch, complete CI, historical mutation replay and rollback; independent review remains external.",
+      "falsifier": "Wrong epoch, stale generated census or missing native check."
+    },
+    {
+      "id": "K",
+      "kind": "TARGET_RUNTIME",
+      "status": "PARTIAL_SCOPED",
+      "oracle": "Attributed semantics across all faculties and relevant tasks; precision, recall and abstention by stratum.",
+      "falsifier": "Scope, polarity, consent or provenance loss."
+    },
+    {
+      "id": "T",
+      "kind": "TARGET_RUNTIME",
+      "status": "PARTIAL_SCOPED",
+      "oracle": "All needed directed edges have representation and actual consumer change, controls, physical lesion and rollback.",
+      "falsifier": "Declare a telemetry-only or unjustified edge admitted."
+    },
+    {
+      "id": "R",
+      "kind": "TARGET_RUNTIME",
+      "status": "PARTIAL_SCOPED",
+      "oracle": "Longitudinal improvement vs reset, no-update and memory-matched controls; selective revocation.",
+      "falsifier": "Revived or irrelevant support; merely repeat retrieved text."
+    },
+    {
+      "id": "C",
+      "kind": "TARGET_RUNTIME",
+      "status": "PARTIAL_SCOPED",
+      "oracle": "Bounded convergence across faculties, explicit unknown, complete E2E budget.",
+      "falsifier": "Partial closure promoted or cost omitted."
+    },
+    {
+      "id": "V",
+      "kind": "TARGET_RUNTIME",
+      "status": "OPEN",
+      "oracle": "Bound answer and unit-level independent repair judgment preserving valid units.",
+      "falsifier": "Candidate changed after judgment; unsupported repair."
+    },
+    {
+      "id": "X",
+      "kind": "TARGET_RUNTIME",
+      "status": "PARTIAL_SCOPED",
+      "oracle": "One core and writer; receipts, SQLite, parity, concurrency, consent and recovery.",
+      "falsifier": "Divergent adapter state or duplicate write."
+    },
+    {
+      "id": "N",
+      "kind": "EXTERNAL",
+      "status": "BLOCKED_EXTERNAL",
+      "oracle": "Frozen independent paired utility, direct and stratum/subset noninferiority, calibrated uncertainty.",
+      "falsifier": "Aggregate dilution, self-rating, missing stratum or uncalibrated confidence."
+    },
+    {
+      "id": "O",
+      "kind": "EXTERNAL",
+      "status": "BLOCKED_EXTERNAL",
+      "oracle": "Authorized canary and post-deployment SLO, backup/restore and rollback evidence.",
+      "falsifier": "Offline result presented as operational acceptance."
+    },
+    {
+      "id": "A",
+      "kind": "EXTERNAL",
+      "status": "BLOCKED_EXTERNAL",
+      "oracle": "Independent reviewer, owner and service authorization; K1.REVIEW.",
+      "falsifier": "Hash, report or agent pretends to authorize rollout."
+    },
+    {
+      "id": "E",
+      "kind": "EXTERNAL",
+      "status": "BLOCKED_EXTERNAL",
+      "oracle": "Independent same-resource factorial and longitudinal effects with W5 preserved and preregistered multiplicity.",
+      "falsifier": "Generated fixtures, unequal information or proxy effects claim scientific emergence."
+    },
+    {
+      "id": "D",
+      "kind": "EXTERNAL",
+      "status": "BLOCKED_EXTERNAL",
+      "oracle": "Minimum sufficient implementation among competent alternatives; complete resource and risk accounting.",
+      "falsifier": "Token gain hides latency, cost, critical loss or empty active subset."
+    }
+  ],
+  "crosswalk": {
+    "PR85": {
+      "S.IDENTITY": [
+        "S"
+      ],
+      "S.OWNERS": [
+        "S",
+        "T",
+        "X"
+      ],
+      "S.PROTOCOL": [
+        "S",
+        "N",
+        "E",
+        "D"
+      ],
+      "T.SEMANTIC_SCOPE": [
+        "K"
+      ],
+      "T.JOINT_FRAME": [
+        "T",
+        "C",
+        "X"
+      ],
+      "T.EFFECTIVE_CONSUMER": [
+        "T",
+        "X"
+      ],
+      "T.REVISION": [
+        "V"
+      ],
+      "T.CAUSAL": [
+        "T",
+        "E"
+      ],
+      "T.POLICY": [
+        "D",
+        "N"
+      ],
+      "T.TRANSPORT": [
+        "X",
+        "O"
+      ],
+      "T.FALSIFY": [
+        "S"
+      ],
+      "E.UTILITY": [
+        "N",
+        "E",
+        "D"
+      ],
+      "E.CALIBRATION": [
+        "N"
+      ],
+      "E.ADMISSION": [
+        "A",
+        "O"
+      ]
+    },
+    "C1000": {
+      "S01": [
+        "S"
+      ],
+      "S02": [
+        "S",
+        "T",
+        "X"
+      ],
+      "S03": [
+        "S",
+        "N",
+        "E",
+        "D"
+      ],
+      "L01": [
+        "K",
+        "T"
+      ],
+      "L02": [
+        "K",
+        "R"
+      ],
+      "L03": [
+        "K",
+        "R",
+        "X"
+      ],
+      "L04": [
+        "T",
+        "V"
+      ],
+      "L05": [
+        "V",
+        "K"
+      ],
+      "L06": [
+        "T",
+        "C"
+      ],
+      "L07": [
+        "K",
+        "T",
+        "X"
+      ],
+      "I01": [
+        "T"
+      ],
+      "I02": [
+        "R",
+        "T"
+      ],
+      "I03": [
+        "C"
+      ],
+      "I04": [
+        "X"
+      ],
+      "I05": [
+        "N",
+        "D"
+      ],
+      "G01": [
+        "S",
+        "O"
+      ],
+      "G02": [
+        "N"
+      ],
+      "G03": [
+        "E",
+        "R"
+      ],
+      "G04": [
+        "A",
+        "O"
+      ]
+    }
+  },
+  "relation_scope": {
+    "total": 56,
+    "proposed": 20,
+    "unqualified": 36,
+    "triangle": [
+      "abstraction>epistemology",
+      "abstraction>memory",
+      "epistemology>abstraction",
+      "epistemology>memory",
+      "memory>abstraction",
+      "memory>epistemology"
+    ],
+    "triangle_status": "NATIVE_SCOPE_REPLAY_REQUIRED",
+    "remaining_proposed": 14,
+    "remaining_proposed_status": "OPEN_NOT_CAUSALLY_ADMITTED",
+    "unqualified_status": "NO_ACTIVATION_WITHOUT_NECESSITY"
+  },
+  "native_factorial": {
+    "script": "scripts/knowledge-triangle-factorial.mjs",
+    "roots": 16,
+    "case_families": 13,
+    "factorial_turns": 1664,
+    "longitudinal_turns": 64,
+    "interventions": [
+      "A: canonical-only episodic parser",
+      "E: omit epistemic referent filter",
+      "M: raw episodic access"
+    ],
+    "scope": "Actual core physical alternatives, same starting state and question, generated tasks only; report all interactions including negative and zero; no independent utility or global optimum."
+  },
+  "protocol": {
+    "status": "PROPOSED_DIAGNOSTIC_NOT_OWNER_APPROVED",
+    "margin": 0.1,
+    "min_roots": 400,
+    "min_critical": 300,
+    "strata": {
+      "KNOWLEDGE": 100,
+      "REFLECTION_REVISION": 100,
+      "PLANNING": 100,
+      "SOCIAL_PERCEPTION": 100
+    },
+    "min_active": 100,
+    "min_active_per_represented_stratum": 30,
+    "absolute_brier_max": 0.2,
+    "absolute_ece_max": 0.15,
+    "paired_brier_increase_max": 0.02,
+    "paired_ece_increase_max": 0.03,
+    "adaptive_token_reduction_min": 0.15,
+    "adaptive_latency_ratio_max": 1.05,
+    "adaptive_call_ratio_max": 1,
+    "scope": "Diagnostic overlay of historical PR84/COMPLETE/ADAPTIVE comparisons only; proposed numeric thresholds require independent power/risk review. Nominal paired intervals, not multiplicity-corrected. PR85 and other reference comparisons, W5, independent task acquisition, complete E2E cost and admission remain separately mandatory."
+  },
+  "rollback": "Revert experimental evidence overlay and test harness; no production state migration. Existing CRI, COMPLETE, canonical K0-K5 and 33 inherited obligations retain original scope.",
+  "external": "BLOCKED_EXTERNAL",
+  "canonical_first_open": "K1.REVIEW"
+}

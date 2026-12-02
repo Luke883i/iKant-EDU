@@ -125,3 +125,50 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - run: echo 'Native physical lesions in isolated module copies.'
+  completion:
+    name: CRI evidence lattice and same-input causal alternatives
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    outputs:
+      summary: ${{ steps.factorial.outputs.summary }}
+      lesions: ${{ steps.assurance.outputs.summary }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Native CRI obligation and diagnostic counterexamples
+        run: |
+          node scripts/recurrent-integral-completion.mjs
+          node --test test/cri-completion.test.mjs
+      - name: Physical assurance lesions and restoration
+        id: assurance
+        run: |
+          node scripts/recurrent-integral-completion.mjs --falsify > "$RUNNER_TEMP/cri-assurance.json"
+          cat "$RUNNER_TEMP/cri-assurance.json"
+          node --input-type=commonjs -e 'const r=require(process.argv[1]);require("node:assert/strict").equal(r.killed,9);console.log("summary="+r.killed+"/"+r.total)' "$RUNNER_TEMP/cri-assurance.json" >> "$GITHUB_OUTPUT"
+      - name: Actual eight-arm factorial and recurrent core trajectory
+        id: factorial
+        run: |
+          node scripts/knowledge-triangle-factorial.mjs > "$RUNNER_TEMP/cri-factorial.json"
+          node scripts/recurrent-integral-completion.mjs --factorial "$RUNNER_TEMP/cri-factorial.json" > "$RUNNER_TEMP/cri-completion.json"
+          cat "$RUNNER_TEMP/cri-completion.json"
+          node --input-type=commonjs -e 'const r=require(process.argv[1]);console.log("summary="+[r.factorial_turns,r.longitudinal_turns,r.local_correct.join("-"),r.critical_false_derivation.join("-"),r.interactions.interaction_AEM.sum,r.report_digest].join("/"))' "$RUNNER_TEMP/cri-completion.json" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cri-native-causal-and-assurance-evidence
+          path: |
+            ${{ runner.temp }}/cri-factorial.json
+            ${{ runner.temp }}/cri-completion.json
+            ${{ runner.temp }}/cri-assurance.json
+          retention-days: 7
+  completion-witness:
+    needs: completion
+    name: "CRI local contrasts ${{ needs.completion.outputs.summary }} assurance ${{ needs.completion.outputs.lesions }}"
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo 'Local causal contrasts; independent utility, scientific emergence and release remain blocked.'
