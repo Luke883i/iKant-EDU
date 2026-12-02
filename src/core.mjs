@@ -658,10 +658,41 @@ export function dueTasks(state,now=new Date().toISOString()) {
   const ms=finiteDate(now);
   return state.tasks.filter(x=>x.status==='SCHEDULED_MANUAL_POLL'&&Date.parse(x.dueAt)<=ms).map(frozen);
 }
+// A revoked attribution must not return through the episodic consumer. The
+// view is derived, never persisted; independent alternative supports survive.
+function activeMemoryEpisodes(state){
+  const fingerprints=new Set(state.revokedSourceFingerprints??[]);
+  const aliases=new Set(state.revokedSourceAliases??[]);
+  if(!fingerprints.size&&!aliases.size)return state.episodes;
+  const excluded=new Set(state.episodes.filter(e=>fingerprints.has(sha(e.text))||aliases.has('memory:'+e.id)).map(e=>e.id));
+  if(!excluded.size)return state.episodes;
+  let changed=true;
+  while(changed){
+    changed=false;
+    for(const e of state.episodes)if(!excluded.has(e.id)&&e.supports.length&&e.supports.every(id=>excluded.has(id))){
+      excluded.add(e.id);changed=true;
+    }
+  }
+  return state.episodes.filter(e=>!excluded.has(e.id));
+}
+// Only explicit, recognized model scopes may exclude foreign memories.
+// Unknown natural-language content remains unknown, not inferred foreign.
+function scopedMemoryEpisodes(episodes,query){
+  const parsed=parseDialogueKnowledge(query);
+  const canonical=parsed?.kind==='QUERY'?parsed.query:query;
+  const scope=(modelQueryEn.exec(canonical)??modelQueryIt.exec(canonical))?.[1]?.toLowerCase();
+  if(!scope)return episodes;
+  return episodes.filter(e=>{
+    const p=parseDialogueKnowledge(e.text);
+    const model=p?.kind==='ASSERTION'?modelPrefix.exec(p.statements[0])?.[1]?.toLowerCase():null;
+    return !model||model===scope;
+  });
+}
 export function retrieveGraph(state,query,{ablateGraph=false,limit=4}={}) {
-  const q=new Set(tokens(query));let hits=state.episodes.map(e=>({episode:e,score:tokens(e.text).filter(x=>q.has(x)).length,via:'LEXICAL'}));
+  const live=activeMemoryEpisodes(state),episodes=ablateGraph?live:scopedMemoryEpisodes(live,query);
+  const q=new Set(tokens(query));let hits=episodes.map(e=>({episode:e,score:tokens(e.text).filter(x=>q.has(x)).length,via:'LEXICAL'}));
   if(!ablateGraph){const direct=new Set(hits.filter(h=>h.score>0).map(h=>h.episode.id));
-    hits=hits.map(h=>({...h,score:h.score|| (h.episode.supports.some(s=>direct.has(s))||state.episodes.some(x=>x.supports.includes(h.episode.id)&&direct.has(x.id))?.5:0),via:h.score?'LEXICAL':'GRAPH'}));
+    hits=hits.map(h=>({...h,score:h.score|| (h.episode.supports.some(s=>direct.has(s))||episodes.some(x=>x.supports.includes(h.episode.id)&&direct.has(x.id))?.5:0),via:h.score?'LEXICAL':'GRAPH'}));
   }
   // Small, bounded compositional retrieval; concept overlap is relevance, NEVER corroboration.
   if(!ablateGraph && semanticConcepts(query).concepts.length)hits=hits.map(h=>{
@@ -1444,7 +1475,8 @@ function dialogueCompositionAnswer(msg,state,now,structured=false,replay=false){
     source_count:new Set([...supports,...opposes]).size,authority:0,external_truth:false}};
  };
  if(a===b||structured&&(!dialogueEntity(a)||!dialogueEntity(b)))return answer('UNKNOWN');
- const eligible=e=>e.sourceType!=='inference'&&!(state.revokedSourceAliases??[]).includes(e.key)&&!(e.sourceFingerprint&&(state.revokedSourceFingerprints??[]).includes(e.sourceFingerprint));
+ const activeMemory=new Set(activeMemoryEpisodes(state).map(e=>e.id));
+ const eligible=e=>e.sourceType!=='inference'&&(e.sourceType!=='memory'||activeMemory.has(e.sourceId))&&!(state.revokedSourceAliases??[]).includes(e.key)&&!(e.sourceFingerprint&&(state.revokedSourceFingerprints??[]).includes(e.sourceFingerprint));
  const live=e=>eligible(e)&&!sourceStale(e,finiteDate(now));
  const edges=[],expired=[];
  for(const c of Object.values(state.claims)){

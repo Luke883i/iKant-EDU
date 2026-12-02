@@ -1,0 +1,127 @@
+name: Reciprocal Knowledge Assurance
+on:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  trajectory:
+    name: Native triangle and source provenance
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Native longitudinal answers, scoped memory and provider boundaries
+        run: node --test test/knowledge-triangle.test.mjs
+      - name: Exact source successor oracles
+        run: node --test test/decision-control-contract.test.mjs test/repository-simplification-contract.test.mjs
+  campaign:
+    name: Three 100000-case native primitive domains
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    outputs:
+      summary: ${{ steps.run.outputs.summary }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Matched abstraction, epistemology and memory campaign
+        id: run
+        run: |
+          node scripts/knowledge-triangle-campaign.mjs > "$RUNNER_TEMP/knowledge-triangle.json"
+          cat "$RUNNER_TEMP/knowledge-triangle.json"
+          node --input-type=commonjs - "$RUNNER_TEMP/knowledge-triangle.json" <<'NODE'
+          const fs=require('node:fs'),assert=require('node:assert/strict'),cp=require('node:child_process');
+          const r=JSON.parse(fs.readFileSync(process.argv[2])),c=require('./contracts/knowledge-triangle.json');
+          assert.equal(c.authority,0);assert.equal(c.global_acceptance,false);assert.equal(c.logic,'AND');
+          assert.equal(c.edges.length,6);assert.equal(new Set(c.edges.map(e=>e.from+'>'+e.to)).size,6);
+          assert.equal(c.edges.filter(e=>e.status==='NOT_IMPLEMENTED_NOT_RUN').length,2);
+          assert.equal(r.scenarios,300000);assert.equal(r.authority,0);assert.equal(r.base,c.base);
+          for(const k of ['A','E','M']){assert.equal(r.domains[k].cases,100000);assert.equal(r.domains[k].candidate_correct,100000);assert.equal(r.domains[k].losses,0);}
+          for(const [p,sha] of [['src/core.mjs',c.candidate_core_blob],[c.campaign.script,c.campaign.blob],[c.campaign.native_test.path,c.campaign.native_test.blob]])assert.equal(cp.execFileSync('git',['hash-object',p],{encoding:'utf8'}).trim(),sha);
+          fs.appendFileSync(process.env.GITHUB_OUTPUT,'summary='+['A','E','M'].map(k=>[k,r.domains[k].candidate_correct,r.domains[k].baseline_correct,r.domains[k].wins,r.domains[k].losses].join('/')).join('-')+'/'+r.digest+'\n');
+          NODE
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: knowledge-triangle-native-campaign
+          path: ${{ runner.temp }}/knowledge-triangle.json
+          retention-days: 7
+  physical:
+    name: Physical core lesions and exact restoration
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    outputs:
+      summary: ${{ steps.run.outputs.summary }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Mutate native owners with independent expected outputs
+        id: run
+        run: |
+          node scripts/knowledge-triangle-campaign.mjs --falsify > "$RUNNER_TEMP/knowledge-triangle-mutations.json"
+          cat "$RUNNER_TEMP/knowledge-triangle-mutations.json"
+          node --input-type=commonjs -e 'const r=require(process.argv[1]);require("node:assert/strict").equal(r.killed,16);require("node:assert/strict").equal(r.restored,true);console.log("summary="+r.killed+"/"+r.total)' "$RUNNER_TEMP/knowledge-triangle-mutations.json" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: knowledge-triangle-physical-evidence
+          path: ${{ runner.temp }}/knowledge-triangle-mutations.json
+          retention-days: 7
+  census:
+    name: Architecture receipt from authentic checkout
+    runs-on: ubuntu-latest
+    outputs:
+      summary: ${{ steps.census.outputs.summary }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Generate and verify receipt in runner workspace only
+        id: census
+        run: |
+          node scripts/architecture-census.mjs --write
+          node scripts/architecture-census.mjs --check
+          cat contracts/architecture-census-receipt.json
+          node --input-type=commonjs -e 'const r=require("./contracts/architecture-census-receipt.json");console.log("summary="+[r.files,r.phase_names,r.edges,r.named_symbols,r.dynamic_unknowns,r.census_sha256,r.strategy_sha256].join("/"))' >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: knowledge-triangle-architecture-receipt
+          path: contracts/architecture-census-receipt.json
+          retention-days: 7
+  census-witness:
+    needs: census
+    name: "Architecture receipt ${{ needs.census.outputs.summary }}"
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo 'Generated source receipt only; committed receipt and inherited CI must separately pass.'
+  campaign-witness:
+    needs: campaign
+    name: "Native domains candidate/baseline/win/loss ${{ needs.campaign.outputs.summary }}"
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo 'Finite generated primitive fixtures, not independent utility.'
+  physical-witness:
+    needs: physical
+    name: "Core lesions ${{ needs.physical.outputs.summary }}"
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo 'Native physical lesions in isolated module copies.'

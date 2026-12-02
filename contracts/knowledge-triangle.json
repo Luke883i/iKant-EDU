@@ -1,0 +1,224 @@
+{
+  "schema": "ikant-knowledge-triangle/1",
+  "logic": "AND",
+  "status": "EXPERIMENTAL_CANDIDATE_NOT_ADMITTED",
+  "authority": 0,
+  "global_acceptance": false,
+  "base": "a497c4d45e4c25f71f635d663a4d9026aa2edfe2",
+  "base_tree": "33fbf0a938e663e7dd0bf3824610b85d45c56d60",
+  "previous_core_blob": "c9354bf1f1bb0ca9c0f53927ab0236860cd3799d",
+  "candidate_core_blob": "f37a8d0555e059d7b922ca34ed26116decb0e58e",
+  "predecessors": [
+    {
+      "path": "contracts/complete-cognition.json",
+      "blob": "3fc9bd8122754f082039aa9921d713a4b5e8c60b",
+      "leaves": 14
+    },
+    {
+      "path": "contracts/recurrent-integral-cognition.json",
+      "blob": "2dde2350c0c62238350c3f7e4090ec312e742e37",
+      "leaves": 19
+    },
+    {
+      "local_proposed_cri_contract_blob": "668fee1a10a6b71045ceae2bb6f50d60c3ad35b0",
+      "families": [
+        "S",
+        "K",
+        "T",
+        "R",
+        "C",
+        "V",
+        "X",
+        "N",
+        "O",
+        "A",
+        "E",
+        "D"
+      ],
+      "scope": "SESSION_PROPOSAL_NOT_CANONICAL_ADOPTION"
+    }
+  ],
+  "abstract_dod": "Within the existing cognitive core, abstraction, attributed epistemology and consented episodic memory mutually transform their consumed representations across turns; preserve scope, polarity, independent alternatives, revocation and uncertainty; demonstrate actual answer and future behavior gains against equal-information controls and establish the least sufficient implementation without new authority. No claim of consciousness, external truth or rollout.",
+  "actors": {
+    "core": "src/core.mjs",
+    "faculties": "src/faculties.mjs",
+    "writer": "src/store.mjs",
+    "provider": "src/openai-responses.mjs",
+    "new_writer": 0,
+    "new_executive": 0,
+    "new_provider": 0,
+    "state_schema_changes": 0
+  },
+  "scope": "Bounded named transitive models and episodic retrieval; current source and native test fixture qualification only. No general natural-language oracle, no new abstraction learned from episodic or epistemic feedback, no external acceptance.",
+  "edges": [
+    {
+      "id": "A_E",
+      "from": "abstraction",
+      "to": "epistemology",
+      "owner": "parseDialogueKnowledge / acquireDialogueKnowledge / dialogueCompositionAnswer",
+      "positive": "Canonical paraphrase and polarity acquire attributed support; two natural turns change a later conclusion.",
+      "negative": "Quote, conditional, unrecognized syntax, denied consent and missing premise do not create support.",
+      "status": "NATIVE_ORACLE_PENDING",
+      "metric": "Finite grammar and attributed longitudinal answer; report abstention separately."
+    },
+    {
+      "id": "A_M",
+      "from": "abstraction",
+      "to": "memory",
+      "owner": "parseDialogueKnowledge / scopedMemoryEpisodes / retrieveGraph",
+      "positive": "Explicit recognized named model excludes known foreign memories; unknown remains unclassified.",
+      "negative": "Foreign memory lexical overlap, unknown query, graph ablation and preservation of unaffected retrieval.",
+      "status": "NATIVE_ORACLE_PENDING",
+      "metric": "Exact eligible IDs; zero lost known independent or unclassified memories in fixtures."
+    },
+    {
+      "id": "E_M",
+      "from": "epistemology",
+      "to": "memory",
+      "owner": "retractSourceFamily / activeMemoryEpisodes / retrieveGraph / makePrompt",
+      "positive": "Exact family and alias tombstones suppress episodic bytes, dependent-only episodes and re-recorded equivalent bytes; alternative support survives.",
+      "negative": "Ablation cannot bypass revocation, source alias differs from content, no consent and independent support.",
+      "status": "NATIVE_ORACLE_PENDING",
+      "metric": "Zero revoked IDs or bytes at studied retrieval/provider consumer."
+    },
+    {
+      "id": "M_E",
+      "from": "memory",
+      "to": "epistemology",
+      "owner": "activeMemoryEpisodes / dialogueCompositionAnswer / scopedDialogueDecision",
+      "positive": "Memory-source withdrawal changes scoped proof, decision and answer; alternate memory support preserves derivation.",
+      "negative": "Dependent memory, missing support, stale source, contradiction and foreign model.",
+      "status": "NATIVE_ORACLE_PENDING",
+      "metric": "Exact DERIVED/CONTESTED/UNKNOWN and receipt; not all global claim consumers qualified."
+    },
+    {
+      "id": "E_A",
+      "from": "epistemology",
+      "to": "abstraction",
+      "owner": "dialogueCompositionAnswer / integrateCognitiveFrame",
+      "positive": "Relevant contradiction must refine future concept representation without losing unrelated concepts.",
+      "negative": "Foreign conflict must not alter abstraction; mere decision change is not concept transformation.",
+      "status": "NOT_IMPLEMENTED_NOT_RUN",
+      "metric": "Causal change to concept representation and held-out task utility."
+    },
+    {
+      "id": "M_A",
+      "from": "memory",
+      "to": "abstraction",
+      "owner": "retrieveGraph / integrateCognitiveFrame",
+      "positive": "Authorized relevant episode resolves previously ambiguous concept on unseen task.",
+      "negative": "Multiple referents, revocation, no consent and lexical distractors retain uncertainty.",
+      "status": "NOT_IMPLEMENTED_NOT_RUN",
+      "metric": "Matched concept and answer change; receipt replay invariant after memory append/eviction."
+    }
+  ],
+  "leaves": [
+    {
+      "id": "S",
+      "kind": "SOURCE",
+      "positive": "Exact pinned source successors, canonical packet, native CI and rollback on candidate HEAD.",
+      "negative": "Forged or stale blob, bypassed original test.",
+      "status": "PENDING_NATIVE"
+    },
+    {
+      "id": "K",
+      "kind": "TARGET_RUNTIME",
+      "positive": "100k bilingual named-model parse fixtures with positive, negative, unknown and query controls; actual consented acquisition.",
+      "negative": "Quotation, conditional and unsupported forms.",
+      "status": "PENDING_NATIVE"
+    },
+    {
+      "id": "T",
+      "kind": "TARGET_RUNTIME",
+      "positive": "All six directions with representation, consumer, actual response and negative causal controls.",
+      "negative": "Telemetry-only edge, wrong scope, missing effect.",
+      "status": "PARTIAL_FOUR_OF_SIX_ORACLES_PENDING"
+    },
+    {
+      "id": "R",
+      "kind": "TARGET_RUNTIME",
+      "positive": "100k epistemic and 100k memory scenarios; actual longitudinal receipt and provider context; alternate supports and no revival.",
+      "negative": "Revoked raw bytes, dependent-only support, alias or replay; global memory-backed claim status consistency.",
+      "status": "PARTIAL_NATIVE_ORACLES_PENDING"
+    },
+    {
+      "id": "C",
+      "kind": "TARGET_RUNTIME",
+      "positive": "Existing memory bound and monotone exclusion closure, no additional stored graph; demonstrate finite termination and complete budget accounting.",
+      "negative": "Cycle, reverse order, partial closure or cost omission.",
+      "status": "PENDING_NATIVE_AND_COST"
+    },
+    {
+      "id": "X",
+      "kind": "TARGET_RUNTIME",
+      "positive": "One existing core and writer; historical parity, receipts, and consent tests.",
+      "negative": "Second writer, adapter bypass or provider leak.",
+      "status": "PENDING_NATIVE"
+    },
+    {
+      "id": "N",
+      "kind": "EXTERNAL",
+      "positive": "Independent held-out answers, equal resources, direct and per-stratum noninferiority and calibrated confidence.",
+      "negative": "Synthetic fixture agreement or diluted harm.",
+      "status": "BLOCKED_EXTERNAL"
+    },
+    {
+      "id": "E",
+      "kind": "EXTERNAL",
+      "positive": "Factorial interaction and longitudinal causal benefit on independent roots, not merely extra information.",
+      "negative": "Gain explained by additional context or one component alone.",
+      "status": "BLOCKED_EXTERNAL"
+    },
+    {
+      "id": "D",
+      "kind": "TARGET_RUNTIME_AND_EXTERNAL",
+      "positive": "Compare simpler alternatives and physical lesions; measure full cost and retained utility; no new persisted representation.",
+      "negative": "Removing an apparently redundant consumer preserves telemetry but loses semantic behavior; overhead not measured.",
+      "status": "NOT_RUN_GLOBAL"
+    },
+    {
+      "id": "V_O_A",
+      "kind": "INHERITED",
+      "positive": "All revision, operability and authorized admission obligations from CRI and native contracts remain open until evidence.",
+      "negative": "Finite test results treated as release decision.",
+      "status": "BLOCKED_EXTERNAL"
+    }
+  ],
+  "campaign": {
+    "script": "scripts/knowledge-triangle-campaign.mjs",
+    "blob": "796ebbaad698754b021ab6d3216b64b3bc07f3e0",
+    "domains": [
+      {
+        "id": "A",
+        "scenarios": 100000,
+        "scope": "Bounded natural-language grammar and explicit abstention, 10000 roots x 10 families."
+      },
+      {
+        "id": "E",
+        "scenarios": 100000,
+        "scope": "Attributed proof and memory-source withdrawal, 10000 roots x 10 families."
+      },
+      {
+        "id": "M",
+        "scenarios": 100000,
+        "scope": "Read-only scope/revocation projection and alternate supports, 10000 roots x 10 families."
+      }
+    ],
+    "oracle": "Predeclared expected canonical statements, proof status and eligible episode IDs, matched actual predecessor core retrieved from Git; no independent scientific utility claim.",
+    "threshold": "All candidate fixtures conform, zero loss versus predecessor on fixture oracle, all 16 physical lesions yield assertion counterexamples, no source changes after restore.",
+    "native_test": {
+      "path": "test/knowledge-triangle.test.mjs",
+      "blob": "bd597dda539ce13ea4feab8056bebaec75e59a35"
+    },
+    "status": "NOT_RUN_AT_MATERIALIZATION"
+  },
+  "complexity": {
+    "added_persisted_state": 0,
+    "added_modules": 0,
+    "scope_filter": "Linear in <=64 episodes; only recognized scope excludes recognized foreign assertions.",
+    "revocation_closure": "Monotone exclusion of at most 64 episodes; repeated scan bounded by 65 passes; alternative-support semantics matches forgetMemory.",
+    "caveat": "No claim of global minimality, cost superiority or independent cognitive emergence. Existing global claim/forecast consumers and memory-to-abstraction / epistemology-to-abstraction remain separate obligations."
+  },
+  "rollback": "Revert this PR including exact source successor pins and generated census; no stored state migration. Source family tombstones remain native historical data.",
+  "external": "BLOCKED_EXTERNAL"
+}
