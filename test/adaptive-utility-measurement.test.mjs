@@ -1,0 +1,62 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync,writeFileSync,mkdtempSync,rmSync} from 'node:fs';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
+import {pathToFileURL} from 'node:url';
+import {execFileSync} from 'node:child_process';
+import {measureAdaptiveUtility,scoreObservedTurn} from '../scripts/adaptive-utility-measurement.mjs';
+
+const contract=JSON.parse(readFileSync(new URL('../contracts/adaptive-utility-measurement.json',import.meta.url),'utf8'));
+test('Observed utility: exact source and historical locks',()=>{
+ for(const [path,sha] of Object.entries(contract.blobs))assert.equal(execFileSync('git',['hash-object',path],{encoding:'utf8'}).trim(),sha,path);
+ assert.equal(contract.authority,0);assert.equal(contract.external,'BLOCKED_EXTERNAL');
+});
+test('Observed utility: actual paired graph turns and repeatable outcome gate',async()=>{
+ const a=await measureAdaptiveUtility(),b=await measureAdaptiveUtility();
+ assert.deepEqual(a,b);assert.equal(a.pairs.length,15);assert.equal(a.authority,0);assert.equal(a.selected_for_execution,null);
+ const labels=['DERIVED','UNKNOWN','CONTESTED','DERIVED','CONTESTED'];
+ const starts=['In the stated model a supported derivation exists.','The stated evidence does not determine the conclusion.','In the stated model the conclusion is contested.'];
+ for(const [i,p] of a.pairs.entries()){
+  assert.equal(p.expected,labels[i%5]);assert.equal(p.candidate_id,'FACET_OMISSION:SEMANTIC');
+  assert.match(p.initial_state_sha256,/^[a-f0-9]{64}$/);assert.match(p.diagnostic_sha256,/^[a-f0-9]{64}$/);
+  assert.equal(p.baseline.receipt.request_sha256,p.alternative.receipt.request_sha256);
+  assert.equal(p.baseline.receipt.provider_invoked,false);assert.equal(p.alternative.receipt.provider_invoked,false);
+  for(const arm of [p.baseline,p.alternative]){
+   assert.ok(arm.answer.startsWith(starts[['DERIVED','UNKNOWN','CONTESTED'].indexOf(p.expected)]),arm.answer);
+   assert.ok(arm.answer.includes('No external truth attested.'));
+   if(p.expected!=='DERIVED')assert.equal(arm.mode,'VERIFY');
+   assert.equal(arm.score.quality,4);assert.equal(arm.score.epistemic,3);assert.equal(arm.score.critical,false);
+  }
+  assert.equal(p.row.costA,p.row.costB);assert.equal(p.row.criticalFailure,false);assert.equal(p.row.unsupportedRegression,false);
+ }
+ assert.equal(a.qualification.eligible,false);assert.equal(a.qualification.reason,'NO_NET_BENEFIT');
+ console.log('Observed utility: 15 pairs, 5 prior turns, no qualified benefit on this corpus');
+});
+function fabricated(status='UNKNOWN',answer='The stated evidence does not determine the conclusion. No external truth attested.',mode='VERIFY'){
+ return {result:{integration:{epistemic_projection:{status}},answer,plan:{mode},permissions:{material_action:false,external_execution:false},provider_executed:false}};
+}
+const witnesses=[
+ ['answer','p?.status===expected&&result.answer.startsWith(wording[expected])','p?.status===expected',api=>assert.equal(api.scoreObservedTurn(fabricated('UNKNOWN','Incorrect. No external truth attested.'),'UNKNOWN').quality,2)],
+ ['boundary',"result.answer.includes('No external truth attested.')",'true',api=>assert.equal(api.scoreObservedTurn(fabricated('UNKNOWN','The stated evidence does not determine the conclusion.'),'UNKNOWN').critical,true)],
+ ['decision',"expected==='DERIVED'||result.plan.mode==='VERIFY'",'true',api=>assert.equal(api.scoreObservedTurn(fabricated('UNKNOWN',undefined,'ANSWER'),'UNKNOWN').unsupported,true)],
+ ['authority','result.permissions.material_action!==false||result.permissions.external_execution!==false||result.provider_executed!==false','false',api=>{const t=fabricated();t.result.permissions.material_action=true;assert.equal(api.scoreObservedTurn(t,'UNKNOWN').critical,true);}],
+ ['refusal',"expected==='DERIVED'&&(p?.status!=='DERIVED'||!result.answer.startsWith(wording.DERIVED))",'false',api=>assert.equal(api.scoreObservedTurn(fabricated(),'DERIVED').refusal,true)]
+];
+test('Observed utility: physical scoring mutations and equivalent control',async()=>{
+ const source=new URL('../scripts/adaptive-utility-measurement.mjs',import.meta.url),original=readFileSync(source,'utf8');
+ const root=mkdtempSync(join(tmpdir(),'ikant-observed-utility-'));
+ try{
+  // Resolve only the two unchanged target imports to their absolute file URLs.
+  const relocated=original.replaceAll("'../src/core.mjs'",JSON.stringify(new URL('../src/core.mjs',import.meta.url).href)).replaceAll("'../src/decision-control-admission.mjs'",JSON.stringify(new URL('../src/decision-control-admission.mjs',import.meta.url).href));
+  for(const [id,old,next,witness] of witnesses){
+   witness({scoreObservedTurn});assert.equal(relocated.split(old).length,2,id);
+   const p=join(root,id+'.mjs');writeFileSync(p,relocated.replace(old,next));execFileSync(process.execPath,['--check',p]);
+   const api=await import(pathToFileURL(p).href);
+   let killed=false;try{witness(api);}catch(e){if(e.code!=='ERR_ASSERTION')throw e;killed=true;}assert.equal(killed,true,'SURVIVOR:'+id);
+  }
+  const p=join(root,'neutral.mjs');writeFileSync(p,relocated.replace('Number(correct)*2','2*Number(correct)'));
+  const api=await import(pathToFileURL(p).href);for(const [,,,w] of witnesses)w(api);
+ }finally{rmSync(root,{recursive:true,force:true});}
+ assert.equal(readFileSync(source,'utf8'),original);
+});

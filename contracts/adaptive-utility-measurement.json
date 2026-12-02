@@ -1,0 +1,68 @@
+{
+  "schema": "ikant-observed-adaptive-utility/1",
+  "logic": "SOURCE AND TARGET_RUNTIME AND EXTERNAL",
+  "base": "ac8cd127c77f4d1c9d827446ffe5cc5bb45118f6",
+  "authority": 0,
+  "external": "BLOCKED_EXTERNAL",
+  "scope": "AUTHORED_BOUNDED_GRAPH_ACTUAL_LOCAL_TURNS",
+  "status": "PENDING_AUTHENTIC_NATIVE_CI",
+  "leaves": [
+    {
+      "id": "U1",
+      "oracle": "15 paired full turns; five continuity prior turns"
+    },
+    {
+      "id": "U2",
+      "oracle": "same input state, request, time, profile; semantic facet only"
+    },
+    {
+      "id": "U3",
+      "oracle": "fixed graph labels and delivered answer wording; decision safety"
+    },
+    {
+      "id": "U4",
+      "oracle": "deterministic observed scoring, equal full-turn cost units"
+    },
+    {
+      "id": "U5",
+      "oracle": "existing PR92 qualifyAdaptiveStrategy consumes generated rows"
+    },
+    {
+      "id": "U6",
+      "oracle": "physical answer, boundary, decision, authority and refusal lesions"
+    },
+    {
+      "id": "U7",
+      "oracle": "receipt verification and repeatable exact report"
+    },
+    {
+      "id": "U8",
+      "oracle": "historical source pins, physical tests, final census and CI"
+    },
+    {
+      "id": "U9",
+      "oracle": "no new production code, provider, writer or execution authority"
+    },
+    {
+      "id": "U10",
+      "oracle": "independent natural-task utility, external review",
+      "status": "BLOCKED_EXTERNAL"
+    }
+  ],
+  "blobs": {
+    "scripts/adaptive-utility-measurement.mjs": "823a8fcb5a188c050eafecabfa1edd80bdf23852",
+    "test/adaptive-utility-measurement.test.mjs": "eb91c6f36667ccf9174fd76b1c5e933be0fb7ea9",
+    "src/core.mjs": "f96acdae2fa6444687f07a4786ae0af64e09b3c9",
+    "src/decision-control-admission.mjs": "74e09913f838a8adf5d627a16e02d6ef4119f719",
+    "scripts/adaptive-strategy-review.mjs": "e2a31f290402ad7d33ea96e8de01725db81b95ac",
+    "scripts/cognitive-utility-study.mjs": "d5ddb99fc28bb0506182a14249bfa19548661884",
+    "test/adaptive-strategy.test.mjs": "a1484c01c57453fc42be73b8ebdeec2aa0f9e99b"
+  },
+  "limitations": [
+    "Only semantic facet omission, three authored strata reuse graph tasks; not independent cohorts.",
+    "Equal turn count is not actual compute cost.",
+    "No independent or general semantic utility, no admission, no persistent learning.",
+    "Local receipt is not a signature."
+  ],
+  "rollback": "Revert additive measurement and tests; restore reconciliation and regenerate census."
+}
