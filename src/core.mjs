@@ -1335,6 +1335,58 @@ function modelStatement(text){
  for(const [re,relation,sign] of modelStatementRules){const m=re.exec(text);if(m)return {a:modelEntity(m[1]),b:modelEntity(m[3]),relation,positive:sign(m)};}
  return null;
 }
+// Bounded natural dialogue abstraction. Explicit model scope is necessary;
+// unsupported, quoted, conditional and ambiguous clauses are not evidence.
+const DIALOGUE_ENTITY=/^[\p{L}][\p{L}\p{N}-]*(?: [\p{L}][\p{L}\p{N}-]*){0,3}$/u;
+const DIALOGUE_RESERVED=/(?:^| )(?:if|unless|when|maybe|perhaps|probably|possibly|might|may|could|would|should|must|not|no|never|and|or|but|said|says|claim|claims|according|imagine|suppose|hypothetical|actually|reports|reported|report|believes|believe|thinks|think|assume|assuming|assumes|asserts|asserted|seems|appears|supposedly|apparently|allegedly|depends|depend|relies|rely|requires|require|needs|need|dependent|se|forse|potrebbe|dovrebbe|non|mai|oppure|anche|ma|dice|detto|secondo|ipotizza|immagina|sostiene|ritiene|pensa|crede|riferisce|sembra|pare|dipende|appoggia|bisogno)(?:$| )/iu;
+function dialogueEntity(raw){
+ const value=modelEntity(raw);
+ return value.length<=80&&DIALOGUE_ENTITY.test(value)&&!DIALOGUE_RESERVED.test(value)?value:null;
+}
+export function parseDialogueKnowledge(text){
+ if(typeof text!=='string'||text.length>700||/[\u0022\u201c\u201d\u00ab\u00bb\u0027\u2019\r\n]/u.test(text))return null;
+ const input=text.normalize('NFC').trim();
+ const q=/^Following dependencies in model ([a-z0-9_-]{1,40}), does (.+?) (?:depend on|rely on|require|need) (.+?)\?$/iu.exec(input);
+ const qi=/^Seguendo le dipendenze nel modello ([a-z0-9_-]{1,40}), (.+?) (?:dipende (?:da|dal|dalla|dai|dalle)|si appoggia (?:a|al|alla|ai|alle)|ha bisogno (?:di|del|della|dei|delle)) (.+?)\?$/iu.exec(input);
+ if(q||qi){const m=q??qi,a=dialogueEntity(m[2]),b=dialogueEntity(m[3]);if(!a||!b||a===b)return null;return {kind:'QUERY',query:q?'In transitive model '+m[1].toLowerCase()+', does '+a+' depend on '+b+'?':'Nel modello transitivo '+m[1].toLowerCase()+', '+a+' dipende da '+b+'?'};}
+ const h=/^(?:(?:Correction|Correzione): )?(?:In model|Within model|Nel modello) ([a-z0-9_-]{1,40}), (.+)\.$/iu.exec(input);
+ if(!h)return null;
+ const model=h[1].toLowerCase(),clauses=h[2].split('; ');
+ if(clauses.length>4)return null;
+ const rules=[
+ [/^(.+?) (?:does not depend on|does not rely on|does not require|no longer depends on|no longer relies on|no longer needs) (.+)$/iu,false],
+ [/^(.+?) (?:non dipende (?:da|dal|dalla|dai|dalle)|non si appoggia (?:a|al|alla|ai|alle)|non ha bisogno (?:di|del|della|dei|delle)) (.+)$/iu,false],
+ [/^(.+?) (?:depends on|relies on|requires|needs|is dependent on) (.+)$/iu,true],
+ [/^(.+?) (?:dipende (?:da|dal|dalla|dai|dalle)|si appoggia (?:a|al|alla|ai|alle)|ha bisogno (?:di|del|della|dei|delle)) (.+)$/iu,true]
+ ];
+ const statements=[];
+ for(const clause of clauses){
+  let found=null;
+  for(const [re,positive] of rules){const m=re.exec(clause);if(!m)continue;const a=dialogueEntity(m[1]),b=dialogueEntity(m[2]);if(!a||!b||a===b)return null;found='In model '+model+', '+a+(positive?' depends on ':' does not depend on ')+b+'.';break;}
+  if(found===null)return null;
+  statements.push(found);
+ }
+ return {kind:'ASSERTION',statements:[...new Set(statements)]};
+}
+
+// The existing evidence owner performs each transition on a private state copy.
+// No partial acquisition escapes if a clause is invalid or an existing gate fails.
+export function acquireDialogueKnowledge(state,text,{principal='local',session='default',now,remember=false}={}){
+ if(remember!==true)return null;
+ const parsed=parseDialogueKnowledge(text);
+ if(parsed?.kind!=='ASSERTION')return null;
+ const sourceBody=ensureText(text),fingerprint=sha(sourceBody),sourceId='dialogue-'+fingerprint;
+ if((state.revokedSourceFingerprints??[]).includes(fingerprint)||(state.revokedSourceAliases??[]).includes('user:'+sourceId))return null;
+ let next=state;
+ for(const statement of parsed.statements){
+  next=addEvidence(next,{claimId:'dialogue-'+sha(statement),statement,sourceId,sourceType:'user',sourceBody,observedAt:now},principal,session).state;
+ }
+ return {state:next,sourceId,count:parsed.statements.length};
+}
+export function answerDialogueKnowledge(state,text,now){
+ const parsed=parseDialogueKnowledge(text);
+ return parsed?.kind==='QUERY'?dialogueCompositionAnswer(parsed.query,state,now):null;
+}
 function dialogueCompositionAnswer(msg,state,now){
  if(process.env.IKANT_COMPOSITION_MODE!=='ON')return null;
  const en=modelQueryEn.exec(msg),it=en?null:modelQueryIt.exec(msg);
@@ -1531,6 +1583,12 @@ export async function cognitiveTurn({text,state=null,principal='local',session='
     next.calibration.total++;next.calibration.brier_sum+=(conf-(feedback.correct?1:0))**2;
     next.self.prediction_error=clamp(next.self.prediction_error*.4+(feedback.correct?0:0.6));
   }
+  // A separate operator opt-in, plus the established composition switch and
+  // explicit remember consent. No external authority or additional writer.
+  const dialogueEnabled=process.env.IKANT_DIALOGUE_KNOWLEDGE_MODE==='ON'&&process.env.IKANT_COMPOSITION_MODE==='ON';
+  const dialogueLearned=dialogueEnabled&&!perception.present&&feedback===null?
+    acquireDialogueKnowledge(next,msg,{principal,session,now,remember}):null;
+  if(dialogueLearned)Object.assign(next,dialogueLearned.state);
   const attention=retrieveGraph(next,intent.original);
   const claims={...claimSummary(next,now),stale:assessFreshness(next,now).length};
   const input={state:next,intent,psyche,now,perception};
@@ -1592,7 +1650,11 @@ export async function cognitiveTurn({text,state=null,principal='local',session='
   const {fallback,directBoundaryAnswer}=deriveBoundedFallback({
     msg,intent,plan,psyche,attention,perception,reflection,regulationPre,next
   });
-  const modelAnswer=perception.present||feedback!==null?null:dialogueCompositionAnswer(msg,next,now);
+  const acquiredAnswer=dialogueLearned?(intent.language==='it'?
+    'Conoscenze registrate come dichiarazioni attribuite. Fonte: user:'+dialogueLearned.sourceId+'. Nessuna verita esterna attestata.':
+    'Knowledge recorded as attributed statements. Source: user:'+dialogueLearned.sourceId+'. No external truth attested.'):null;
+  const modelAnswer=perception.present||feedback!==null?null:
+    acquiredAnswer??(dialogueEnabled?answerDialogueKnowledge(next,msg,now):null)??dialogueCompositionAnswer(msg,next,now);
   const reply=resolveTurnResponse({
     msg,fallback:modelAnswer??fallback,provider:modelAnswer===null?provider:null,intent,plan,attention,claims,reflection,regulationPre,
     allowReflectiveRepair,shareMemoryWithProvider,shareMediaWithProvider

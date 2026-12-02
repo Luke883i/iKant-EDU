@@ -74,6 +74,18 @@ function validate(c){
     !Array.isArray(amendment?.files)||amendment.files.length!==pr58AmendmentPaths.length)
    errors.push('PR58_AMENDMENT_SCHEMA');
  const declared=new Map(),orig=new Map((c.objects??[]).map(r=>[r[0],r[1]]));
+ const knowledge=c?.dialogue_knowledge_source_transitions;
+ const expectedKnowledge=new Map([["src/core.mjs",["1c3608e3a38a64411867b0c1c47c10aad9f0747f","5ed6d0980a51de1bb9d75228f2e892b18f571cd3"]],["src/cognitive-backlog.mjs",["1f128cefb5c5f5d6f686622809d3764e3fe16ed9","e1714c70b645a728d57c147f95f19587117c0544"]],["contracts/decision-control-admission.json",["1910f905e24d7c5a3124a6ae72e524a7ef9ad7af","df29cc5b683692fc5d29bad994aadd4f3b81f236"]],["scripts/decision-control-contract-check.mjs",["bf57645dade8a4f29d03fc7271d014d9c3275660","ba332711c22ccee211f748aeed23304cdcfb86c1"]],["test/decision-control-contract.test.mjs",["f38c6ff8417683692865efe8ac86ebaf5392900b","8fbb732a47c3e863d101b78dd0b91e542f016fae"]],["contracts/functional-access.json",["d24cf62c5328eddd6aa64ad04dcee2d5a1ae9bb2","cf47c46140acd1e8383e67baa873487f40bf9b94"]],["contracts/surface-unification.json",["90bb9d2b188ba3a64bb3cb1ca9c2fa2001f72c6f","3ac24c812b69081f66bcebb5aa6d2fb24129013b"]]]);
+ const knowledgeFiles=new Map();
+ const priorKnowledge=new Map([...(c?.dialogue_composition_source_transitions?.files??[]),...(c?.dialogue_composition_source_transitions?.historical_oracles??[])].map(x=>[x.path,x.allowed_blob_sha]));
+ if(knowledge?.schema!=='ikant-dialogue-knowledge-source-transitions/1'||knowledge?.status!=='SOURCE_SCOPED_PENDING_FINAL_SHA_NATIVE'||knowledge?.source_base_sha!=='a1de0c22ef591d4710f3684240ddef902046ba39'||knowledge?.external_release!=='BLOCKED_EXTERNAL'||knowledge?.files?.length!==2||knowledge?.historical_oracles?.length!==5)errors.push('KNOWLEDGE_TRANSITION_SCHEMA');
+ for(const row of [...(knowledge?.files??[]),...(knowledge?.historical_oracles??[])]){
+  const known=expectedKnowledge.get(row.path);
+  if(!known||knowledgeFiles.has(row.path)||!row.reason||row.baseline_blob_sha!==orig.get(row.path)||row.previous_active_blob_sha!==known?.[0]||(priorKnowledge.has(row.path)&&row.previous_active_blob_sha!==priorKnowledge.get(row.path))||row.allowed_blob_sha!==known?.[1]||!existsSync(join(ROOT,row.path))||gitBlob(readFileSync(join(ROOT,row.path)))!==row.allowed_blob_sha)errors.push('KNOWLEDGE_SOURCE_DRIFT:'+row.path);
+  knowledgeFiles.set(row.path,row);
+ }
+ for(const p of expectedKnowledge.keys())if(!knowledgeFiles.has(p))errors.push('KNOWLEDGE_TRANSITION_MISSING:'+p);
+
  // Historical epochs remain pinned; only this exact successor can become current.
  const roadmap=c?.roadmap_alignment_source_transitions;
  const expectedRoadmap=new Map([["contracts/canonical-roadmap.json",["bbce50909ed953fc418805b1d55dcf310f793239","4a8f5eaadbd49f91d8dd05fd2c691b5f6b9f9416"]],["scripts/canonical-roadmap-check.mjs",["8ec0d68b457b98d3ea038cf2e2374cc16cc0bc69","10d288131bd24ffb2ac2ecb91a331bc4a9b40eac"]],["docs/ROADMAP.md",["8f17f3af56f8f35b71b710d8d23eb7c6f4cd8ecc","866d1006fb32132371f3ffdcb68f47e6f3c0a8ca"]],["scripts/roadmap-continuation.mjs",["18129e4c316a897ae6d4e52dc123f1b88401e554","7df9ef83b58a203d53f0b32dc71fa4f1a979154b"]],["test/v5-prompt-mutant-sensitivity.test.mjs",["429405a8feb3c5dfa02898e74b2b6f72e817a95a","a1a690304bf00515bc3b5a131723b6857033a080"]],["scripts/readme-reticular-mutants.py",["e2161fcf5c7cb0330e4e36978dd5fa34816610b5","40126d9b1228c339e733bdb3436bed179d1fcf09"]],["project/PROMPT.md",["a63485ed4032afac26b927ab86b1af94b5e09ef3","8ef8b0e1a5f6d419128cc7581667de9dbe0f855c"]]]);
@@ -146,7 +158,7 @@ function validate(c){
  for(const [items,expected,map] of [[adoption?.files??[],expectedAdoption,adoptFiles],[adoption?.historical_oracles??[],expectedAdoptionOracles,adoptOracles]]){
   for(const entry of items){
    const known=expected.get(entry.path);
-   if(!known||map.has(entry.path)||!entry.reason||entry.previous_active_blob_sha!==known?.[0]||entry.allowed_blob_sha!==known?.[1]||!existsSync(join(ROOT,entry.path))||gitBlob(readFileSync(join(ROOT,entry.path)))!==(roadmapFiles.get(entry.path)?.allowed_blob_sha??entry.allowed_blob_sha))errors.push('ADOPTION_SOURCE_DRIFT:'+entry.path);
+   if(!known||map.has(entry.path)||!entry.reason||entry.previous_active_blob_sha!==known?.[0]||entry.allowed_blob_sha!==known?.[1]||!existsSync(join(ROOT,entry.path))||gitBlob(readFileSync(join(ROOT,entry.path)))!==(knowledgeFiles.get(entry.path)?.allowed_blob_sha??roadmapFiles.get(entry.path)?.allowed_blob_sha??entry.allowed_blob_sha))errors.push('ADOPTION_SOURCE_DRIFT:'+entry.path);
    if(map===adoptFiles&&orig.get(entry.path)!==entry.baseline_blob_sha)errors.push('ADOPTION_BASELINE_DRIFT:'+entry.path);
    map.set(entry.path,entry);
   }
@@ -164,13 +176,13 @@ function validate(c){
   if(!known||accessFiles.has(entry.path)||!entry.reason)errors.push('ACCESS_UNAUTHORIZED_TRANSITION');
   accessFiles.set(entry.path,entry);
   if(orig.get(entry.path)!==entry.baseline_blob_sha||entry.previous_active_blob_sha!==known?.[0]||previousAccess.get(entry.path)!==entry.previous_active_blob_sha)errors.push('ACCESS_OLD_BLOB_DRIFT:'+entry.path);
-  if(entry.allowed_blob_sha!==known?.[1]||!existsSync(join(ROOT,entry.path))||gitBlob(readFileSync(join(ROOT,entry.path)))!==(roadmapFiles.get(entry.path)?.allowed_blob_sha??adoptFiles.get(entry.path)?.allowed_blob_sha??entry.allowed_blob_sha))errors.push('ACCESS_NEW_BLOB_DRIFT:'+entry.path);
+  if(entry.allowed_blob_sha!==known?.[1]||!existsSync(join(ROOT,entry.path))||gitBlob(readFileSync(join(ROOT,entry.path)))!==(knowledgeFiles.get(entry.path)?.allowed_blob_sha??roadmapFiles.get(entry.path)?.allowed_blob_sha??adoptFiles.get(entry.path)?.allowed_blob_sha??entry.allowed_blob_sha))errors.push('ACCESS_NEW_BLOB_DRIFT:'+entry.path);
  }
  for(const path of expectedAccess.keys())if(!accessFiles.has(path))errors.push('ACCESS_MISSING_TRANSITION:'+path);
  const oracleSeen=new Set();
  for(const entry of access?.historical_oracles??[]){
   const known=expectedAccessOracles.get(entry.path);
-  if(!known||oracleSeen.has(entry.path)||!entry.reason||entry.previous_active_blob_sha!==known?.[0]||entry.allowed_blob_sha!==known?.[1]||!existsSync(join(ROOT,entry.path))||gitBlob(readFileSync(join(ROOT,entry.path)))!==(adoptOracles.get(entry.path)?.allowed_blob_sha??entry.allowed_blob_sha))errors.push('ACCESS_ORACLE_DRIFT:'+entry.path);
+  if(!known||oracleSeen.has(entry.path)||!entry.reason||entry.previous_active_blob_sha!==known?.[0]||entry.allowed_blob_sha!==known?.[1]||!existsSync(join(ROOT,entry.path))||gitBlob(readFileSync(join(ROOT,entry.path)))!==(knowledgeFiles.get(entry.path)?.allowed_blob_sha??adoptOracles.get(entry.path)?.allowed_blob_sha??entry.allowed_blob_sha))errors.push('ACCESS_ORACLE_DRIFT:'+entry.path);
   oracleSeen.add(entry.path);
  }
  for(const path of expectedAccessOracles.keys())if(!oracleSeen.has(path))errors.push('ACCESS_ORACLE_MISSING:'+path);
@@ -185,7 +197,7 @@ function validate(c){
   if(!known||surfaceFiles.has(entry.path)||!entry.reason)errors.push('SURFACE_UNAUTHORIZED_TRANSITION');
   surfaceFiles.set(entry.path,entry);
   if(orig.get(entry.path)!==entry.baseline_blob_sha||entry.previous_active_blob_sha!==known?.[0]||(previousSurface.get(entry.path)??orig.get(entry.path))!==entry.previous_active_blob_sha)errors.push('SURFACE_OLD_BLOB_DRIFT:'+entry.path);
-  if(entry.allowed_blob_sha!==known?.[1]||!existsSync(join(ROOT,entry.path))||gitBlob(readFileSync(join(ROOT,entry.path)))!==(roadmapFiles.get(entry.path)?.allowed_blob_sha??adoptFiles.get(entry.path)?.allowed_blob_sha??accessFiles.get(entry.path)?.allowed_blob_sha??entry.allowed_blob_sha))errors.push('SURFACE_NEW_BLOB_DRIFT:'+entry.path);
+  if(entry.allowed_blob_sha!==known?.[1]||!existsSync(join(ROOT,entry.path))||gitBlob(readFileSync(join(ROOT,entry.path)))!==(knowledgeFiles.get(entry.path)?.allowed_blob_sha??roadmapFiles.get(entry.path)?.allowed_blob_sha??adoptFiles.get(entry.path)?.allowed_blob_sha??accessFiles.get(entry.path)?.allowed_blob_sha??entry.allowed_blob_sha))errors.push('SURFACE_NEW_BLOB_DRIFT:'+entry.path);
  }
  for(const path of expectedSurface.keys())if(!surfaceFiles.has(path))errors.push('SURFACE_MISSING_TRANSITION:'+path);
  const delivery=c?.product_delivery_source_transitions;
@@ -206,7 +218,7 @@ function validate(c){
   deliveryFiles.set(entry.path,entry);
   if(orig.get(entry.path)!==entry.baseline_blob_sha||entry.previous_active_blob_sha!==known?.[0]||entry.baseline_blob_sha!==known?.[0])
     errors.push('DELIVERY_OLD_BLOB_DRIFT:'+entry.path);
-  if(entry.allowed_blob_sha!==known?.[1]||!existsSync(join(ROOT,entry.path))||gitBlob(readFileSync(join(ROOT,entry.path)))!==(roadmapFiles.get(entry.path)?.allowed_blob_sha??adoptFiles.get(entry.path)?.allowed_blob_sha??accessFiles.get(entry.path)?.allowed_blob_sha??entry.allowed_blob_sha))
+  if(entry.allowed_blob_sha!==known?.[1]||!existsSync(join(ROOT,entry.path))||gitBlob(readFileSync(join(ROOT,entry.path)))!==(knowledgeFiles.get(entry.path)?.allowed_blob_sha??roadmapFiles.get(entry.path)?.allowed_blob_sha??adoptFiles.get(entry.path)?.allowed_blob_sha??accessFiles.get(entry.path)?.allowed_blob_sha??entry.allowed_blob_sha))
     errors.push('DELIVERY_NEW_BLOB_DRIFT:'+entry.path);
  }
  for(const path of expectedDelivery.keys())if(!deliveryFiles.has(path))errors.push('DELIVERY_MISSING_TRANSITION:'+path);
@@ -242,7 +254,7 @@ function validate(c){
   compositionFiles.set(entry.path,entry);
   if(orig.get(entry.path)!==entry.baseline_blob_sha||entry.previous_active_blob_sha!==known?.[0]||
      previousComposition.get(entry.path)!==entry.previous_active_blob_sha)errors.push('COMPOSITION_OLD_BLOB_DRIFT:'+entry.path);
-  if(entry.allowed_blob_sha!==known?.[1]||!existsSync(join(ROOT,entry.path))||gitBlob(readFileSync(join(ROOT,entry.path)))!==(roadmapFiles.get(entry.path)?.allowed_blob_sha??adoptFiles.get(entry.path)?.allowed_blob_sha??entry.allowed_blob_sha))
+  if(entry.allowed_blob_sha!==known?.[1]||!existsSync(join(ROOT,entry.path))||gitBlob(readFileSync(join(ROOT,entry.path)))!==(knowledgeFiles.get(entry.path)?.allowed_blob_sha??roadmapFiles.get(entry.path)?.allowed_blob_sha??adoptFiles.get(entry.path)?.allowed_blob_sha??entry.allowed_blob_sha))
     errors.push('COMPOSITION_NEW_BLOB_DRIFT:'+entry.path);
  }
  for(const path of expectedComposition.keys())if(!compositionFiles.has(path))errors.push('COMPOSITION_MISSING_TRANSITION:'+path);
@@ -257,7 +269,7 @@ function validate(c){
   rankFiles.set(entry.path,entry);
   if(orig.get(entry.path)!==entry.baseline_blob_sha||entry.previous_active_blob_sha!==known?.[0]||
      previousRanking.get(entry.path)!==entry.previous_active_blob_sha)errors.push('RANKING_OLD_BLOB_DRIFT:'+entry.path);
-  if(entry.allowed_blob_sha!==known?.[1]||!existsSync(join(ROOT,entry.path))||gitBlob(readFileSync(join(ROOT,entry.path)))!==(roadmapFiles.get(entry.path)?.allowed_blob_sha??adoptFiles.get(entry.path)?.allowed_blob_sha??accessFiles.get(entry.path)?.allowed_blob_sha??surfaceFiles.get(entry.path)?.allowed_blob_sha??compositionFiles.get(entry.path)?.allowed_blob_sha??entry.allowed_blob_sha))
+  if(entry.allowed_blob_sha!==known?.[1]||!existsSync(join(ROOT,entry.path))||gitBlob(readFileSync(join(ROOT,entry.path)))!==(knowledgeFiles.get(entry.path)?.allowed_blob_sha??roadmapFiles.get(entry.path)?.allowed_blob_sha??adoptFiles.get(entry.path)?.allowed_blob_sha??accessFiles.get(entry.path)?.allowed_blob_sha??surfaceFiles.get(entry.path)?.allowed_blob_sha??compositionFiles.get(entry.path)?.allowed_blob_sha??entry.allowed_blob_sha))
     errors.push('RANKING_NEW_BLOB_DRIFT:'+entry.path);
  }
  for(const path of expectedRanking.keys())if(!rankFiles.has(path))errors.push('RANKING_MISSING_TRANSITION:'+path);
@@ -269,7 +281,7 @@ function validate(c){
   if(orig.get(entry.path)!==entry.baseline_blob_sha||entry.previous_active_blob_sha!==known?.[0]||
      previousQualification.get(entry.path)!==entry.previous_active_blob_sha)
     errors.push('QUALIFICATION_OLD_BLOB_DRIFT:'+entry.path);
-  if(entry.allowed_blob_sha!==known?.[1]||!existsSync(join(ROOT,entry.path))||gitBlob(readFileSync(join(ROOT,entry.path)))!==(roadmapFiles.get(entry.path)?.allowed_blob_sha??adoptFiles.get(entry.path)?.allowed_blob_sha??accessFiles.get(entry.path)?.allowed_blob_sha??surfaceFiles.get(entry.path)?.allowed_blob_sha??compositionFiles.get(entry.path)?.allowed_blob_sha??rankFiles.get(entry.path)?.allowed_blob_sha??entry.allowed_blob_sha))
+  if(entry.allowed_blob_sha!==known?.[1]||!existsSync(join(ROOT,entry.path))||gitBlob(readFileSync(join(ROOT,entry.path)))!==(knowledgeFiles.get(entry.path)?.allowed_blob_sha??roadmapFiles.get(entry.path)?.allowed_blob_sha??adoptFiles.get(entry.path)?.allowed_blob_sha??accessFiles.get(entry.path)?.allowed_blob_sha??surfaceFiles.get(entry.path)?.allowed_blob_sha??compositionFiles.get(entry.path)?.allowed_blob_sha??rankFiles.get(entry.path)?.allowed_blob_sha??entry.allowed_blob_sha))
     errors.push('QUALIFICATION_NEW_BLOB_DRIFT:'+entry.path);
  }
  for(const path of expectedQualification.keys())if(!qualificationFiles.has(path))errors.push('QUALIFICATION_MISSING_TRANSITION:'+path);
@@ -299,7 +311,7 @@ function validate(c){
   if(orig.get(entry.path)!==entry.baseline_blob_sha||entry.previous_active_blob_sha!==known?.[0]||
      (previousSemantic.get(entry.path)??orig.get(entry.path))!==entry.previous_active_blob_sha)
     errors.push('SEMANTIC_OLD_BLOB_DRIFT:'+entry.path);
-  if(entry.allowed_blob_sha!==known?.[1]||!existsSync(join(ROOT,entry.path))||gitBlob(readFileSync(join(ROOT,entry.path)))!==(roadmapFiles.get(entry.path)?.allowed_blob_sha??adoptFiles.get(entry.path)?.allowed_blob_sha??accessFiles.get(entry.path)?.allowed_blob_sha??surfaceFiles.get(entry.path)?.allowed_blob_sha??compositionFiles.get(entry.path)?.allowed_blob_sha??rankFiles.get(entry.path)?.allowed_blob_sha??qualificationFiles.get(entry.path)?.allowed_blob_sha??entry.allowed_blob_sha))
+  if(entry.allowed_blob_sha!==known?.[1]||!existsSync(join(ROOT,entry.path))||gitBlob(readFileSync(join(ROOT,entry.path)))!==(knowledgeFiles.get(entry.path)?.allowed_blob_sha??roadmapFiles.get(entry.path)?.allowed_blob_sha??adoptFiles.get(entry.path)?.allowed_blob_sha??accessFiles.get(entry.path)?.allowed_blob_sha??surfaceFiles.get(entry.path)?.allowed_blob_sha??compositionFiles.get(entry.path)?.allowed_blob_sha??rankFiles.get(entry.path)?.allowed_blob_sha??qualificationFiles.get(entry.path)?.allowed_blob_sha??entry.allowed_blob_sha))
     errors.push('SEMANTIC_NEW_BLOB_DRIFT:'+entry.path);
  }
  for(const path of expectedSemantic.keys())if(!semanticFiles.has(path))errors.push('SEMANTIC_MISSING_TRANSITION:'+path);
@@ -336,7 +348,7 @@ function validate(c){
      (previousVoice.get(entry.path)??orig.get(entry.path))!==entry.previous_active_blob_sha)
     errors.push('VOICE_OLD_BLOB_DRIFT:'+entry.path);
   if(entry.allowed_blob_sha!==known?.[1]||!existsSync(join(ROOT,entry.path))||
-     gitBlob(readFileSync(join(ROOT,entry.path)))!==(roadmapFiles.get(entry.path)?.allowed_blob_sha??adoptFiles.get(entry.path)?.allowed_blob_sha??accessFiles.get(entry.path)?.allowed_blob_sha??surfaceFiles.get(entry.path)?.allowed_blob_sha??compositionFiles.get(entry.path)?.allowed_blob_sha??rankFiles.get(entry.path)?.allowed_blob_sha??qualificationFiles.get(entry.path)?.allowed_blob_sha??semanticFiles.get(entry.path)?.allowed_blob_sha??entry.allowed_blob_sha))
+     gitBlob(readFileSync(join(ROOT,entry.path)))!==(knowledgeFiles.get(entry.path)?.allowed_blob_sha??roadmapFiles.get(entry.path)?.allowed_blob_sha??adoptFiles.get(entry.path)?.allowed_blob_sha??accessFiles.get(entry.path)?.allowed_blob_sha??surfaceFiles.get(entry.path)?.allowed_blob_sha??compositionFiles.get(entry.path)?.allowed_blob_sha??rankFiles.get(entry.path)?.allowed_blob_sha??qualificationFiles.get(entry.path)?.allowed_blob_sha??semanticFiles.get(entry.path)?.allowed_blob_sha??entry.allowed_blob_sha))
     errors.push('VOICE_NEW_BLOB_DRIFT:'+entry.path);
  }
  for(const path of expectedVoice.keys())if(!voiceFiles.has(path))errors.push('VOICE_MISSING_TRANSITION:'+path);
@@ -361,7 +373,7 @@ function validate(c){
   if(orig.get(entry.path)!==entry.baseline_blob_sha||entry.previous_active_blob_sha!==known?.[0]||
      predecessor!==entry.previous_active_blob_sha)errors.push('RECOVERY_OLD_BLOB_DRIFT:'+entry.path);
   if(entry.allowed_blob_sha!==known?.[1]||!existsSync(join(ROOT,entry.path))||
-     gitBlob(readFileSync(join(ROOT,entry.path)))!==(roadmapFiles.get(entry.path)?.allowed_blob_sha??adoptFiles.get(entry.path)?.allowed_blob_sha??accessFiles.get(entry.path)?.allowed_blob_sha??surfaceFiles.get(entry.path)?.allowed_blob_sha??compositionFiles.get(entry.path)?.allowed_blob_sha??rankFiles.get(entry.path)?.allowed_blob_sha??qualificationFiles.get(entry.path)?.allowed_blob_sha??semanticFiles.get(entry.path)?.allowed_blob_sha??voiceFiles.get(entry.path)?.allowed_blob_sha??entry.allowed_blob_sha))
+     gitBlob(readFileSync(join(ROOT,entry.path)))!==(knowledgeFiles.get(entry.path)?.allowed_blob_sha??roadmapFiles.get(entry.path)?.allowed_blob_sha??adoptFiles.get(entry.path)?.allowed_blob_sha??accessFiles.get(entry.path)?.allowed_blob_sha??surfaceFiles.get(entry.path)?.allowed_blob_sha??compositionFiles.get(entry.path)?.allowed_blob_sha??rankFiles.get(entry.path)?.allowed_blob_sha??qualificationFiles.get(entry.path)?.allowed_blob_sha??semanticFiles.get(entry.path)?.allowed_blob_sha??voiceFiles.get(entry.path)?.allowed_blob_sha??entry.allowed_blob_sha))
     errors.push('RECOVERY_NEW_BLOB_DRIFT:'+entry.path);
  }
  for(const path of expectedRecovery.keys())if(!recoveryFiles.has(path))errors.push('RECOVERY_MISSING_TRANSITION:'+path);
@@ -390,7 +402,7 @@ function validate(c){
   if(orig.get(entry.path)!==entry.baseline_blob_sha||entry.previous_active_blob_sha!==known?.[0])
    errors.push('LANGUAGE_OLD_BLOB_DRIFT:'+entry.path);
   if(entry.allowed_blob_sha!==known?.[1]||!existsSync(join(ROOT,entry.path))||
-     gitBlob(readFileSync(join(ROOT,entry.path)))!==(roadmapFiles.get(entry.path)?.allowed_blob_sha??adoptFiles.get(entry.path)?.allowed_blob_sha??accessFiles.get(entry.path)?.allowed_blob_sha??surfaceFiles.get(entry.path)?.allowed_blob_sha??compositionFiles.get(entry.path)?.allowed_blob_sha??rankFiles.get(entry.path)?.allowed_blob_sha??qualificationFiles.get(entry.path)?.allowed_blob_sha??semanticFiles.get(entry.path)?.allowed_blob_sha??voiceFiles.get(entry.path)?.allowed_blob_sha??recoveryFiles.get(entry.path)?.allowed_blob_sha??entry.allowed_blob_sha))
+     gitBlob(readFileSync(join(ROOT,entry.path)))!==(knowledgeFiles.get(entry.path)?.allowed_blob_sha??roadmapFiles.get(entry.path)?.allowed_blob_sha??adoptFiles.get(entry.path)?.allowed_blob_sha??accessFiles.get(entry.path)?.allowed_blob_sha??surfaceFiles.get(entry.path)?.allowed_blob_sha??compositionFiles.get(entry.path)?.allowed_blob_sha??rankFiles.get(entry.path)?.allowed_blob_sha??qualificationFiles.get(entry.path)?.allowed_blob_sha??semanticFiles.get(entry.path)?.allowed_blob_sha??voiceFiles.get(entry.path)?.allowed_blob_sha??recoveryFiles.get(entry.path)?.allowed_blob_sha??entry.allowed_blob_sha))
    errors.push('LANGUAGE_NEW_BLOB_DRIFT:'+entry.path);
  }
  for(const path of expectedNext.keys())if(!latestFiles.has(path))
@@ -420,7 +432,8 @@ function validate(c){
 
  return [...new Set(errors)];
 }
-const activeLanguageBlob=(c,path)=>c.roadmap_alignment_source_transitions.files.find(x=>x.path===path)?.allowed_blob_sha??
+const activeLanguageBlob=(c,path)=>[...c.dialogue_knowledge_source_transitions.files,...c.dialogue_knowledge_source_transitions.historical_oracles].find(x=>x.path===path)?.allowed_blob_sha??
+ c.roadmap_alignment_source_transitions.files.find(x=>x.path===path)?.allowed_blob_sha??
  c.dialogue_composition_source_transitions.files.find(x=>x.path===path)?.allowed_blob_sha??
  c.functional_access_source_transitions.files.find(x=>x.path===path)?.allowed_blob_sha??
  c.surface_unification_source_transitions.files.find(x=>x.path===path)?.allowed_blob_sha??
@@ -471,7 +484,7 @@ test('CENTRAL-SELF historical consumer source transitions preserve six exact bef
 });
 test('SIMPLIFY 02 physical source check: every unmodified object retains its original Git blob',()=>{
  const exceptions=[];
- const declared=new Map([...load().pr58_verified_document_amendments.files,...load().operator_reported_render_staging_amendments.files,...load().scientific_self_lens_amendments.files,...load().production_admission_source_transition.files.filter(x=>x.scope==='HISTORICAL_COMPATIBILITY_CONSUMER'),...load().language_session_source_transitions.files,...load().transaction_recovery_source_transitions.files,...load().structured_voice_source_transitions.files,...load().semantic_generalization_source_transitions.files,...load().cognitive_qualification_source_transitions.files,...load().product_delivery_source_transitions.files,...load().memory_ranking_source_transitions.files,...load().proposition_composition_source_transitions.files,...load().surface_unification_source_transitions.files,...load().functional_access_source_transitions.files,...load().dialogue_composition_source_transitions.files,...load().roadmap_alignment_source_transitions.files].map(r=>[r.path,r]));
+ const declared=new Map([...load().pr58_verified_document_amendments.files,...load().operator_reported_render_staging_amendments.files,...load().scientific_self_lens_amendments.files,...load().production_admission_source_transition.files.filter(x=>x.scope==='HISTORICAL_COMPATIBILITY_CONSUMER'),...load().language_session_source_transitions.files,...load().transaction_recovery_source_transitions.files,...load().structured_voice_source_transitions.files,...load().semantic_generalization_source_transitions.files,...load().cognitive_qualification_source_transitions.files,...load().product_delivery_source_transitions.files,...load().memory_ranking_source_transitions.files,...load().proposition_composition_source_transitions.files,...load().surface_unification_source_transitions.files,...load().functional_access_source_transitions.files,...load().dialogue_composition_source_transitions.files,...load().roadmap_alignment_source_transitions.files,...load().dialogue_knowledge_source_transitions.files].map(r=>[r.path,r]));
  for(const [path,sha] of load().objects){
   if(allowedChanged.has(path))continue;
   if(declared.has(path)){
@@ -491,7 +504,7 @@ test('SIMPLIFY 02 physical source check: every unmodified object retains its ori
 test('SIMPLIFY 02B actual temporary file mutations refute unauthorized bytes, neutral restoration survives',()=>{
  const temp=mkdtempSync(join(tmpdir(),'ikant-pr58-doc-mutation-'));
  try{
-  for(const item of new Map([...load().pr58_verified_document_amendments.files,...load().operator_reported_render_staging_amendments.files,...load().scientific_self_lens_amendments.files,...load().production_admission_source_transition.files.filter(x=>x.scope==='HISTORICAL_COMPATIBILITY_CONSUMER'),...load().language_session_source_transitions.files,...load().transaction_recovery_source_transitions.files,...load().structured_voice_source_transitions.files,...load().semantic_generalization_source_transitions.files,...load().cognitive_qualification_source_transitions.files,...load().product_delivery_source_transitions.files,...load().memory_ranking_source_transitions.files,...load().proposition_composition_source_transitions.files,...load().surface_unification_source_transitions.files,...load().functional_access_source_transitions.files,...load().dialogue_composition_source_transitions.files,...load().roadmap_alignment_source_transitions.files].map(row=>[row.path,row])).values()){
+  for(const item of new Map([...load().pr58_verified_document_amendments.files,...load().operator_reported_render_staging_amendments.files,...load().scientific_self_lens_amendments.files,...load().production_admission_source_transition.files.filter(x=>x.scope==='HISTORICAL_COMPATIBILITY_CONSUMER'),...load().language_session_source_transitions.files,...load().transaction_recovery_source_transitions.files,...load().structured_voice_source_transitions.files,...load().semantic_generalization_source_transitions.files,...load().cognitive_qualification_source_transitions.files,...load().product_delivery_source_transitions.files,...load().memory_ranking_source_transitions.files,...load().proposition_composition_source_transitions.files,...load().surface_unification_source_transitions.files,...load().functional_access_source_transitions.files,...load().dialogue_composition_source_transitions.files,...load().roadmap_alignment_source_transitions.files,...load().dialogue_knowledge_source_transitions.files].map(row=>[row.path,row])).values()){
    const original=readFileSync(join(ROOT,item.path)),target=join(temp,'source.bin');
    writeFileSync(target,original);
    assert.equal(gitBlob(readFileSync(target)),item.allowed_blob_sha,'DOCUMENT_SOURCE_NOT_PINNED:'+item.path);
@@ -539,7 +552,7 @@ test('SIMPLIFY 02D pure core science amendment preserves immutable old/new SHA a
  assert.equal(row.previous_allowed_blob_sha,'8cb21c176d4e8d2c349b0b9b5ccf5a9196167faa');
  assert.equal(v3.previous_allowed_blob_sha,'8b0e3d54159865bf8e1899c6f3a64305c625c083');
  assert.equal(original.production_admission_source_transition.production_canary,'BLOCKED_EXTERNAL');
- assert.ok(readFileSync(join(ROOT,v3.path),'utf8').includes("'src/core.mjs':'1c3608e3a38a64411867b0c1c47c10aad9f0747f'"),'CURRENT_V3_CORE_SOURCE_PIN_NOT_REPAIRED');
+ assert.ok(readFileSync(join(ROOT,v3.path),'utf8').includes("'src/core.mjs':'5ed6d0980a51de1bb9d75228f2e892b18f571cd3'"),'CURRENT_V3_CORE_SOURCE_PIN_NOT_REPAIRED');
  assert.equal(row.path,'src/core.mjs');
  assert.equal(row.baseline_blob_sha,'5d9c39fc64a8e68df87a972f8c1b698bc98043d3');
  assert.equal(gitBlob(readFileSync(join(ROOT,row.path))),activeLanguageBlob(original,row.path));
@@ -677,7 +690,7 @@ test('SIMPLIFY 05 business and legacy CLI output/exit are identical for all four
  }
 });
 test('SIMPLIFY 06 workflow signer and cognitive product boundaries remain byte-identical except exact audited research core',()=>{
- const scientific=new Map([...load().scientific_self_lens_amendments.files,...load().production_admission_source_transition.files.filter(x=>x.scope==='HISTORICAL_COMPATIBILITY_CONSUMER'),...load().language_session_source_transitions.files,...load().transaction_recovery_source_transitions.files,...load().structured_voice_source_transitions.files,...load().semantic_generalization_source_transitions.files,...load().cognitive_qualification_source_transitions.files,...load().product_delivery_source_transitions.files,...load().memory_ranking_source_transitions.files,...load().proposition_composition_source_transitions.files,...load().surface_unification_source_transitions.files,...load().functional_access_source_transitions.files,...load().dialogue_composition_source_transitions.files,...load().roadmap_alignment_source_transitions.files].map(x=>[x.path,x]));
+ const scientific=new Map([...load().scientific_self_lens_amendments.files,...load().production_admission_source_transition.files.filter(x=>x.scope==='HISTORICAL_COMPATIBILITY_CONSUMER'),...load().language_session_source_transitions.files,...load().transaction_recovery_source_transitions.files,...load().structured_voice_source_transitions.files,...load().semantic_generalization_source_transitions.files,...load().cognitive_qualification_source_transitions.files,...load().product_delivery_source_transitions.files,...load().memory_ranking_source_transitions.files,...load().proposition_composition_source_transitions.files,...load().surface_unification_source_transitions.files,...load().functional_access_source_transitions.files,...load().dialogue_composition_source_transitions.files,...load().roadmap_alignment_source_transitions.files,...load().dialogue_knowledge_source_transitions.files].map(x=>[x.path,x]));
  for(const [path,sha] of load().objects){
   if(path.startsWith('src/')||path==='ontology.json'||path.startsWith('.github/workflows/')&&path!=='.github/workflows/ci.yml'){
    if(scientific.has(path)){
@@ -758,3 +771,12 @@ test('Access successors reject forged bytes, lost oracle and external promotion'
 test('Dialogue adoption exact source successor rejects forged blobs and promotion',()=>{const c=load();assert.deepEqual(validate(c),[]);const fake=structuredClone(c);fake.dialogue_composition_source_transitions.files[0].allowed_blob_sha='0'.repeat(40);assert.ok(validate(fake).includes('ADOPTION_SOURCE_DRIFT:src/core.mjs'));const authority=structuredClone(c);authority.dialogue_composition_source_transitions.external_release='AUTHORIZED';assert.ok(validate(authority).includes('ADOPTION_TRANSITION_SCHEMA'));});
 
 test('Roadmap governance successors retain exact historical and current blobs without external promotion',()=>{const c=load();assert.deepEqual(validate(c),[]);const fake=structuredClone(c);fake.roadmap_alignment_source_transitions.files[0].allowed_blob_sha='0'.repeat(40);assert.ok(validate(fake).includes('ROADMAP_SOURCE_DRIFT:contracts/canonical-roadmap.json'));const authority=structuredClone(c);authority.roadmap_alignment_source_transitions.external_release='AUTHORIZED';assert.ok(validate(authority).includes('ROADMAP_TRANSITION_SCHEMA'));const lost=structuredClone(c);lost.roadmap_alignment_source_transitions.files.pop();assert.ok(validate(lost).includes('ROADMAP_TRANSITION_MISSING:project/PROMPT.md'));});
+
+test('Dialogue knowledge successors keep historical pins and reject false authority',()=>{const c=load();assert.deepEqual(validate(c),[]);const fake=structuredClone(c);fake.dialogue_knowledge_source_transitions.files[0].allowed_blob_sha='0'.repeat(40);assert.ok(validate(fake).includes('KNOWLEDGE_SOURCE_DRIFT:src/core.mjs'));const authority=structuredClone(c);authority.dialogue_knowledge_source_transitions.external_release='AUTHORIZED';assert.ok(validate(authority).includes('KNOWLEDGE_TRANSITION_SCHEMA'));});
+
+test('Access historical oracle chain retains both intermediate and current identities',()=>{
+ const c=load(),path='contracts/surface-unification.json';assert.deepEqual(validate(c),[]);
+ const historic=structuredClone(c);historic.functional_access_source_transitions.historical_oracles.find(x=>x.path===path).allowed_blob_sha='0'.repeat(40);assert.ok(validate(historic).includes('ACCESS_ORACLE_DRIFT:'+path));
+ const intermediate=structuredClone(c);intermediate.dialogue_composition_source_transitions.historical_oracles.find(x=>x.path===path).allowed_blob_sha='0'.repeat(40);assert.ok(validate(intermediate).includes('ADOPTION_SOURCE_DRIFT:'+path));assert.ok(validate(intermediate).includes('KNOWLEDGE_SOURCE_DRIFT:'+path));
+ const current=structuredClone(c);current.dialogue_knowledge_source_transitions.historical_oracles.find(x=>x.path===path).allowed_blob_sha='0'.repeat(40);assert.ok(validate(current).includes('KNOWLEDGE_SOURCE_DRIFT:'+path));assert.ok(validate(current).includes('ACCESS_ORACLE_DRIFT:'+path));
+});

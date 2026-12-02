@@ -1,0 +1,81 @@
+name: Dialogue Knowledge Assurance
+on:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  dialogue:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    outputs:
+      summary: ${{ steps.campaign.outputs.summary }}
+      issue: ${{ steps.lifecycle.outputs.issue }}
+      campaign_issue: ${{ steps.campaign.outputs.issue }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci --ignore-scripts
+      - name: Native dialogue knowledge lifecycle
+        id: lifecycle
+        shell: bash
+        run: |
+          set +e
+          node --test test/dialogue-knowledge.test.mjs > "$RUNNER_TEMP/dialogue-native.log" 2>&1
+          rc=$?
+          cat "$RUNNER_TEMP/dialogue-native.log"
+          issue="$(grep -m1 '^not ok ' "$RUNNER_TEMP/dialogue-native.log" | cut -c 1-140)"
+          detail="$(grep -m1 'error:' "$RUNNER_TEMP/dialogue-native.log" | tr -cd '[:print:]' | cut -c 1-120)"
+          printf 'issue=%s\n' "${issue:-NONE} $detail" >> "$GITHUB_OUTPUT"
+          exit "$rc"
+      - name: Three semantic campaigns and one hundred finite alternative policies
+        id: campaign
+        shell: bash
+        run: |
+          set +e
+          node scripts/dialogue-knowledge-campaigns.mjs > "$RUNNER_TEMP/dialogue-campaigns.log" 2>&1
+          rc=$?
+          cat "$RUNNER_TEMP/dialogue-campaigns.log"
+          grep -o 'DIALOGUE_CAMPAIGNS [0-9/]*' "$RUNNER_TEMP/dialogue-campaigns.log" | sed 's/DIALOGUE_CAMPAIGNS /summary=/' >> "$GITHUB_OUTPUT"
+          issue="$(grep -m1 'AssertionError\|TypeError\|Error:' "$RUNNER_TEMP/dialogue-campaigns.log" | tr -cd '[:print:]' | cut -c 1-140)"
+          location="$(grep -m1 'dialogue-knowledge-campaigns.mjs:' "$RUNNER_TEMP/dialogue-campaigns.log" | tr -cd '[:print:]' | cut -c 1-100)"
+          printf 'issue=%s\n' "${issue:-NONE} $location" >> "$GITHUB_OUTPUT"
+          exit "$rc"
+      - name: Physical dialogue knowledge lesions
+        run: |
+          node --input-type=module <<'NODE'
+          import assert from 'node:assert/strict';
+          import {readFileSync,writeFileSync} from 'node:fs';
+          import {spawnSync} from 'node:child_process';
+          const path='src/core.mjs',source=readFileSync(path,'utf8');
+          const attacks=[
+            ['consent','if(remember!==true)return null;','if(false)return null;','consent and rollback'],
+            ['mode',"process.env.IKANT_DIALOGUE_KNOWLEDGE_MODE==='ON'&&process.env.IKANT_COMPOSITION_MODE==='ON'","process.env.IKANT_COMPOSITION_MODE==='ON'",'consent and rollback'],
+            ['acquire','if(dialogueLearned)Object.assign(next,dialogueLearned.state);','if(false)Object.assign(next,dialogueLearned.state);','consent and rollback'],
+            ['negative',"(positive?' depends on ':' does not depend on ')","' depends on '",'abstraction and negative boundaries'],
+            ['atomic','if(found===null)return null;','if(found===null)continue;','abstraction and negative boundaries'],
+            ['scope',"if(!prefix||prefix[1].toLowerCase()!==model)continue;","if(!prefix)continue;",'longitudinal actual answers, scope and revision'],
+            ['revocation',"(state.revokedSourceFingerprints??[]).includes(fingerprint)||(state.revokedSourceAliases??[]).includes('user:'+sourceId)","false",'longitudinal actual answers, scope and revision'],
+            ['natural-query','dialogueEnabled?answerDialogueKnowledge(next,msg,now):null','null','longitudinal actual answers, scope and revision']
+          ];
+          const run=k=>spawnSync(process.execPath,['--test','--test-name-pattern=^Dialogue knowledge '+k+'$','test/dialogue-knowledge.test.mjs'],{encoding:'utf8',timeout:60000,maxBuffer:2**21});
+          const outcomes=[];
+          for(const [id,old,next,k] of attacks){
+            assert.equal(source.split(old).length,2,id);
+            const good=run(k);assert.equal(good.status,0,good.stdout+good.stderr);assert.match(good.stdout,/# pass [1-9]/);
+            try{writeFileSync(path,source.replace(old,()=>next));assert.equal(spawnSync(process.execPath,['--check',path]).status,0);const bad=run(k);outcomes.push(id+':'+(!bad.error&&bad.status!==0&&bad.stdout.includes('not ok')&&bad.stdout.includes('Dialogue knowledge '+k)&&/# fail [1-9]/.test(bad.stdout)?'KILLED':'SURVIVED'));}
+            finally{writeFileSync(path,source);}
+          }
+          console.log(outcomes.join(' '));assert.ok(outcomes.every(x=>x.endsWith(':KILLED')));
+          NODE
+  witness:
+    needs: dialogue
+    if: always()
+    name: "Dialogue campaigns ${{ needs.dialogue.outputs.summary }} / ${{ needs.dialogue.outputs.issue }} / ${{ needs.dialogue.outputs.campaign_issue }}"
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo 'Bounded generated cases and native software proof; no external truth or general cognitive superiority.'
