@@ -77,10 +77,11 @@ function validate(c){
  const knowledge=c?.dialogue_knowledge_source_transitions;
  const expectedKnowledge=new Map([["src/core.mjs",["1c3608e3a38a64411867b0c1c47c10aad9f0747f","5ed6d0980a51de1bb9d75228f2e892b18f571cd3"]],["src/cognitive-backlog.mjs",["1f128cefb5c5f5d6f686622809d3764e3fe16ed9","e1714c70b645a728d57c147f95f19587117c0544"]],["contracts/decision-control-admission.json",["1910f905e24d7c5a3124a6ae72e524a7ef9ad7af","df29cc5b683692fc5d29bad994aadd4f3b81f236"]],["scripts/decision-control-contract-check.mjs",["bf57645dade8a4f29d03fc7271d014d9c3275660","ba332711c22ccee211f748aeed23304cdcfb86c1"]],["test/decision-control-contract.test.mjs",["f38c6ff8417683692865efe8ac86ebaf5392900b","8fbb732a47c3e863d101b78dd0b91e542f016fae"]],["contracts/functional-access.json",["d24cf62c5328eddd6aa64ad04dcee2d5a1ae9bb2","cf47c46140acd1e8383e67baa873487f40bf9b94"]],["contracts/surface-unification.json",["90bb9d2b188ba3a64bb3cb1ca9c2fa2001f72c6f","3ac24c812b69081f66bcebb5aa6d2fb24129013b"]]]);
  const knowledgeFiles=new Map();
+ const priorKnowledge=new Map([...(c?.dialogue_composition_source_transitions?.files??[]),...(c?.dialogue_composition_source_transitions?.historical_oracles??[])].map(x=>[x.path,x.allowed_blob_sha]));
  if(knowledge?.schema!=='ikant-dialogue-knowledge-source-transitions/1'||knowledge?.status!=='SOURCE_SCOPED_PENDING_FINAL_SHA_NATIVE'||knowledge?.source_base_sha!=='a1de0c22ef591d4710f3684240ddef902046ba39'||knowledge?.external_release!=='BLOCKED_EXTERNAL'||knowledge?.files?.length!==2||knowledge?.historical_oracles?.length!==5)errors.push('KNOWLEDGE_TRANSITION_SCHEMA');
  for(const row of [...(knowledge?.files??[]),...(knowledge?.historical_oracles??[])]){
   const known=expectedKnowledge.get(row.path);
-  if(!known||knowledgeFiles.has(row.path)||!row.reason||row.baseline_blob_sha!==orig.get(row.path)||row.previous_active_blob_sha!==known?.[0]||row.allowed_blob_sha!==known?.[1]||!existsSync(join(ROOT,row.path))||gitBlob(readFileSync(join(ROOT,row.path)))!==row.allowed_blob_sha)errors.push('KNOWLEDGE_SOURCE_DRIFT:'+row.path);
+  if(!known||knowledgeFiles.has(row.path)||!row.reason||row.baseline_blob_sha!==orig.get(row.path)||row.previous_active_blob_sha!==known?.[0]||(priorKnowledge.has(row.path)&&row.previous_active_blob_sha!==priorKnowledge.get(row.path))||row.allowed_blob_sha!==known?.[1]||!existsSync(join(ROOT,row.path))||gitBlob(readFileSync(join(ROOT,row.path)))!==row.allowed_blob_sha)errors.push('KNOWLEDGE_SOURCE_DRIFT:'+row.path);
   knowledgeFiles.set(row.path,row);
  }
  for(const p of expectedKnowledge.keys())if(!knowledgeFiles.has(p))errors.push('KNOWLEDGE_TRANSITION_MISSING:'+p);
@@ -181,7 +182,7 @@ function validate(c){
  const oracleSeen=new Set();
  for(const entry of access?.historical_oracles??[]){
   const known=expectedAccessOracles.get(entry.path);
-  if(!known||oracleSeen.has(entry.path)||!entry.reason||entry.previous_active_blob_sha!==known?.[0]||entry.allowed_blob_sha!==known?.[1]||!existsSync(join(ROOT,entry.path))||gitBlob(readFileSync(join(ROOT,entry.path)))!==(adoptOracles.get(entry.path)?.allowed_blob_sha??entry.allowed_blob_sha))errors.push('ACCESS_ORACLE_DRIFT:'+entry.path);
+  if(!known||oracleSeen.has(entry.path)||!entry.reason||entry.previous_active_blob_sha!==known?.[0]||entry.allowed_blob_sha!==known?.[1]||!existsSync(join(ROOT,entry.path))||gitBlob(readFileSync(join(ROOT,entry.path)))!==(knowledgeFiles.get(entry.path)?.allowed_blob_sha??adoptOracles.get(entry.path)?.allowed_blob_sha??entry.allowed_blob_sha))errors.push('ACCESS_ORACLE_DRIFT:'+entry.path);
   oracleSeen.add(entry.path);
  }
  for(const path of expectedAccessOracles.keys())if(!oracleSeen.has(path))errors.push('ACCESS_ORACLE_MISSING:'+path);
@@ -772,3 +773,10 @@ test('Dialogue adoption exact source successor rejects forged blobs and promotio
 test('Roadmap governance successors retain exact historical and current blobs without external promotion',()=>{const c=load();assert.deepEqual(validate(c),[]);const fake=structuredClone(c);fake.roadmap_alignment_source_transitions.files[0].allowed_blob_sha='0'.repeat(40);assert.ok(validate(fake).includes('ROADMAP_SOURCE_DRIFT:contracts/canonical-roadmap.json'));const authority=structuredClone(c);authority.roadmap_alignment_source_transitions.external_release='AUTHORIZED';assert.ok(validate(authority).includes('ROADMAP_TRANSITION_SCHEMA'));const lost=structuredClone(c);lost.roadmap_alignment_source_transitions.files.pop();assert.ok(validate(lost).includes('ROADMAP_TRANSITION_MISSING:project/PROMPT.md'));});
 
 test('Dialogue knowledge successors keep historical pins and reject false authority',()=>{const c=load();assert.deepEqual(validate(c),[]);const fake=structuredClone(c);fake.dialogue_knowledge_source_transitions.files[0].allowed_blob_sha='0'.repeat(40);assert.ok(validate(fake).includes('KNOWLEDGE_SOURCE_DRIFT:src/core.mjs'));const authority=structuredClone(c);authority.dialogue_knowledge_source_transitions.external_release='AUTHORIZED';assert.ok(validate(authority).includes('KNOWLEDGE_TRANSITION_SCHEMA'));});
+
+test('Access historical oracle chain retains both intermediate and current identities',()=>{
+ const c=load(),path='contracts/surface-unification.json';assert.deepEqual(validate(c),[]);
+ const historic=structuredClone(c);historic.functional_access_source_transitions.historical_oracles.find(x=>x.path===path).allowed_blob_sha='0'.repeat(40);assert.ok(validate(historic).includes('ACCESS_ORACLE_DRIFT:'+path));
+ const intermediate=structuredClone(c);intermediate.dialogue_composition_source_transitions.historical_oracles.find(x=>x.path===path).allowed_blob_sha='0'.repeat(40);assert.ok(validate(intermediate).includes('ADOPTION_SOURCE_DRIFT:'+path));assert.ok(validate(intermediate).includes('KNOWLEDGE_SOURCE_DRIFT:'+path));
+ const current=structuredClone(c);current.dialogue_knowledge_source_transitions.historical_oracles.find(x=>x.path===path).allowed_blob_sha='0'.repeat(40);assert.ok(validate(current).includes('KNOWLEDGE_SOURCE_DRIFT:'+path));assert.ok(validate(current).includes('ACCESS_ORACLE_DRIFT:'+path));
+});
