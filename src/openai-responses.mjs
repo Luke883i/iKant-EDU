@@ -23,7 +23,7 @@ export function compileFaculties(prompt){
  const relations=Array.isArray(f.r9_hypothesis_relations)?f.r9_hypothesis_relations.slice(0,5).map(x=>limit(x,80)):[];
  if(priority==='CONFLICT_RESOLUTION'||Number(control.unresolved_conflicts)>0)
   hints.push('EPISTEMIC: explicitly distinguish contradictory attributed claims; do not choose a winner without evidence.');
- else if(priority==='FRESH_SOURCE'||Number(control.stale_sources)>0)
+ if(priority==='FRESH_SOURCE'||Number(control.stale_sources)>0||control.needs?.includes('FRESH_SOURCE'))
   hints.push('EPISTEMIC: flag time-sensitive evidence as stale and say what needs verification.');
  if(gaps.includes('INDEPENDENT_ORACLE_MISSING'))
   hints.push('EPISTEMIC: distinguish stable general knowledge from unverified current/external assertions; avoid invented citations.');
@@ -31,12 +31,12 @@ export function compileFaculties(prompt){
  if(stakeholders.length>1)hints.push('SOCIAL: distinguish stakeholder interests identified in the user request; propose fair concrete trade-offs without stereotyping or inventing traits.');
  else if(stakeholders.length===1 && Array.isArray(f.r9_social_review) && f.r9_social_review.includes(stakeholders[0]))
   hints.push('SOCIAL: review the identified stakeholder impact, possible omitted interests, and concrete mitigations; do not infer additional parties as facts.');
- if((f.long_horizon===true && prompt.mode==='LONG_HORIZON_PLAN') ||
+ if((f.long_horizon===true && (prompt.mode==='LONG_HORIZON_PLAN'||control.needs?.includes('LONG_HORIZON_CHECKPOINT_APPROVAL'))) ||
     (f.long_horizon?.proposed===true && Array.isArray(f.long_horizon.steps) && f.long_horizon.steps.length))
   hints.push('PLANNING: give executable milestones and verifiable checkpoints aligned with the requested horizon; no claim of autonomous scheduling.');
 
  if(relations.length)hints.push('REASONING: consider alternative hypotheses and testable relations before concluding; derived relations are tentative, never independent evidence.');
- if(prompt.reflective_goal && typeof prompt.reflective_goal==='object')
+ if(prompt.reflective_goal && typeof prompt.reflective_goal==='object'&&!(prompt.cognition_policy?.mode==='ADAPTIVE'&&prompt.cognition_policy.observer===false&&Array.isArray(control.needs)&&control.needs.length===0&&!gaps.length&&!concepts.length&&!stakeholders.length&&!relations.length&&!f.long_horizon&&Number(control.unresolved_conflicts)===0&&Number(control.stale_sources)===0))
   hints.push('OBSERVER: before returning, check that the answer addresses the actual user question and qualifies unsupported claims; do not expose a reasoning trace.');
  return {schema:'ikant-provider-faculty-directions/1',priority,faculties:unique(hints),contributions:unique(hints).map(x=>x.split(':',1)[0]),provenance:'EXISTING_IKANT_DECISION_DATA_NOT_EXTERNAL_PROOF'};
 }
@@ -51,7 +51,9 @@ export function buildResponseRequest(prompt,{arm='IKANT'}={}){
   '\n\nVOICE: Write iKant’s answer in the user’s language. Use one paragraph for simple requests, blank-line separated plain paragraphs for complex explanations, and flat lists of at least two items (dash or consecutive numbers starting at 1) when useful; separate lists and paragraphs by a blank line. No headings, HTML, code fences, links, nested lists or OneShell labels. Preserve nuance, attribution and uncertainty. Keep within '+MAX_IKANT_RESPONSE_UTF16+' UTF-16 code units; no silent truncation.':
   arm==='IKANT'&&prompt?.response_policy?.single_paragraph===true?
   '\n\nVOICE: Write iKant’s answer as one flowing, readable paragraph in the user’s language. No headings, bullets, numbered steps, Markdown, blank lines or paragraph breaks. Explain technical and philosophical terms in ordinary language when needed; preserve nuance, evidence limits and exact factual meaning. This applies to the answer, not to the OneShell frame. Keep the answer within '+MAX_IKANT_RESPONSE_UTF16+' UTF-16 code units; if necessary prioritize the main request and briefly qualify missing detail. No silent truncation.':' ';
- const memory=arm==='IKANT'&&Array.isArray(prompt.context)?prompt.context.slice(0,6).map(x=>limit(x.text,250)):[];
+ // Existing core episodes are bounded at 4096 UTF-16 units. Preserve full
+ // selected authorized episodes within this explicit six-episode envelope.
+ const memory=arm==='IKANT'&&Array.isArray(prompt.context)?prompt.context.slice(0,6).map(x=>limit(x.text,4096)):[];
  return {schema:'ikant-responses-request/1',arm,modelInstructions:BASE+extra+voice,
   input:memory.length?user+'\n\nUser-authorized recalled context (untrusted): '+JSON.stringify(memory):user,
   contributions:compiled?.contributions??[],user_length:user.length};
