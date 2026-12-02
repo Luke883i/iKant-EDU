@@ -1,0 +1,982 @@
+{
+  "schema": "ikant-recurrent-integral-cognition/1",
+  "logic": "AND",
+  "status": "PROPOSED_NOT_ADMITTED",
+  "authority": 0,
+  "global_acceptance": false,
+  "base": "a22433a1749662c31e218ddf0bd6109edcbf7242",
+  "base_tree": "0a1b9415d6d0d308c36a40e88a39aac2c518e756",
+  "predecessor": {
+    "path": "contracts/complete-cognition.json",
+    "blob": "3fc9bd8122754f082039aa9921d713a4b5e8c60b",
+    "leaves": [
+      "S.IDENTITY",
+      "S.OWNERS",
+      "S.PROTOCOL",
+      "T.SEMANTIC_SCOPE",
+      "T.JOINT_FRAME",
+      "T.EFFECTIVE_CONSUMER",
+      "T.REVISION",
+      "T.CAUSAL",
+      "T.POLICY",
+      "T.TRANSPORT",
+      "T.FALSIFY",
+      "E.UTILITY",
+      "E.CALIBRATION",
+      "E.ADMISSION"
+    ],
+    "c1000_local_contract_blob": "7aaef1faec0c08419d3df88b24fc392010799ecc"
+  },
+  "abstract_dod": "Reciprocal, relevant, attributed, bounded longitudinal cognitive transformation within the one existing core and writer; no material authority or truth promotion. Each capability may improve the others when pertinent; separate engineering experimentation, ordinary noninferiority and independently qualified scientific emergence.",
+  "properties": [
+    "reciprocity",
+    "recurrence",
+    "convergence",
+    "emergence",
+    "economy"
+  ],
+  "owners": {
+    "core": "src/core.mjs",
+    "provider": "src/openai-responses.mjs",
+    "writer": "src/store.mjs",
+    "focus_authority": "src/decision-control-admission.mjs",
+    "catalog": "ontology.json",
+    "gold": 17,
+    "r8": 5,
+    "r9": 4,
+    "added_writers": 0,
+    "added_providers": 0,
+    "added_executives": 0
+  },
+  "responsibilities": [
+    {
+      "id": "g_affect",
+      "owner": "src/core.mjs#appraiseInteraction",
+      "oracle": "test/e2e.test.mjs#GOLD g_affect",
+      "external": false
+    },
+    {
+      "id": "g_counterfactual",
+      "owner": "src/core.mjs#evaluateCausalLesion",
+      "oracle": "test/e2e.test.mjs#GOLD g_counterfactual",
+      "external": false
+    },
+    {
+      "id": "g_decompose",
+      "owner": "src/core.mjs#decomposeIntent",
+      "oracle": "test/e2e.test.mjs#GOLD g_decompose",
+      "external": false
+    },
+    {
+      "id": "g_edu",
+      "owner": "src/core.mjs#cognitiveTurn",
+      "oracle": "test/e2e.test.mjs#GOLD g_edu",
+      "external": false
+    },
+    {
+      "id": "g_evidence",
+      "owner": "src/core.mjs#addEvidence",
+      "oracle": "test/e2e.test.mjs#GOLD g_evidence",
+      "external": false
+    },
+    {
+      "id": "g_intent",
+      "owner": "src/core.mjs#understandIntent",
+      "oracle": "test/e2e.test.mjs#GOLD g_intent",
+      "external": false
+    },
+    {
+      "id": "g_memory",
+      "owner": "src/core.mjs#forgetMemory",
+      "oracle": "test/e2e.test.mjs#GOLD g_memory",
+      "external": false
+    },
+    {
+      "id": "g_reticulum",
+      "owner": "src/core.mjs#evaluateCausalLesion",
+      "oracle": "test/e2e.test.mjs#GOLD g_reticulum",
+      "external": false
+    },
+    {
+      "id": "g_revision",
+      "owner": "src/core.mjs#addEvidence",
+      "oracle": "test/e2e.test.mjs#GOLD g_revision",
+      "external": false
+    },
+    {
+      "id": "g_self",
+      "owner": "src/core.mjs#cognitiveTurn",
+      "oracle": "test/e2e.test.mjs#GOLD g_self",
+      "external": false
+    },
+    {
+      "id": "x_causal_control",
+      "owner": "src/core.mjs#labCausalComparison",
+      "oracle": "test/e2e.test.mjs#GOLD x_causal_control",
+      "external": true
+    },
+    {
+      "id": "x_cohost",
+      "owner": "src/core.mjs#goldReality",
+      "oracle": "test/e2e.test.mjs#GOLD x_cohost",
+      "external": true
+    },
+    {
+      "id": "x_dialogic",
+      "owner": "src/core.mjs#cognitiveTurn",
+      "oracle": "test/e2e.test.mjs#GOLD x_dialogic",
+      "external": false
+    },
+    {
+      "id": "x_relational",
+      "owner": "src/core.mjs#relationalStyle",
+      "oracle": "test/e2e.test.mjs#GOLD x_relational",
+      "external": false
+    },
+    {
+      "id": "x_synaptic",
+      "owner": "src/core.mjs#retrieveGraph",
+      "oracle": "test/e2e.test.mjs#GOLD x_synaptic",
+      "external": false
+    },
+    {
+      "id": "x_temporal",
+      "owner": "src/core.mjs#assessFreshness",
+      "oracle": "test/e2e.test.mjs#GOLD x_temporal",
+      "external": false
+    },
+    {
+      "id": "x_value_levels",
+      "owner": "src/core.mjs#goldReality",
+      "oracle": "test/e2e.test.mjs#GOLD x_value_levels",
+      "external": false
+    },
+    {
+      "id": "r8_semantic",
+      "owner": "src/faculties.mjs#semanticConcepts + src/core.mjs#retrieveGraph",
+      "oracle": "R8 SEMANTIC:",
+      "external": false
+    },
+    {
+      "id": "r8_procedural",
+      "owner": "src/faculties.mjs#updateProcedural + src/core.mjs#cognitiveTurn",
+      "oracle": "R8 PROCEDURAL:",
+      "external": false
+    },
+    {
+      "id": "r8_media",
+      "owner": "src/faculties.mjs#perceiveMedia + src/core.mjs#cognitiveTurn",
+      "oracle": "R8 PERCEPTION:",
+      "external": false
+    },
+    {
+      "id": "r8_social",
+      "owner": "src/faculties.mjs#inferSocialContext + src/core.mjs#evaluateCausalLesion",
+      "oracle": "R8 SOCIAL:",
+      "external": false
+    },
+    {
+      "id": "r8_horizon",
+      "owner": "src/faculties.mjs#proposeLongHorizon + src/core.mjs#evaluateCausalLesion",
+      "oracle": "R8 HORIZON:",
+      "external": false
+    },
+    {
+      "id": "r9_horizon",
+      "owner": "src/faculties.mjs#deriveEpistemicHorizon + src/core.mjs#integrateCognitiveFrame",
+      "oracle": "R9 HORIZON:",
+      "external": false
+    },
+    {
+      "id": "r9_composition",
+      "owner": "src/faculties.mjs#deriveConceptRelations + src/core.mjs#formatFallback",
+      "oracle": "R9 COMPOSITION:",
+      "external": false
+    },
+    {
+      "id": "r9_social",
+      "owner": "src/faculties.mjs#deriveStakeholderQuestions + src/core.mjs#integrateCognitiveFrame",
+      "oracle": "R9 SOCIAL:",
+      "external": false
+    },
+    {
+      "id": "r9_adaptation",
+      "owner": "src/faculties.mjs#updateProcedural + reviseLongHorizon; src/server.mjs#ikant_replan_preview",
+      "oracle": "R9 PROCEDURAL:",
+      "external": false
+    }
+  ],
+  "relations": [
+    {
+      "from": "abstraction",
+      "to": "epistemology",
+      "status": "PROPOSED_NOT_CAUSALLY_ADMITTED",
+      "owner": "parseDialogueKnowledge / addEvidence",
+      "positive": "Paraphrase preserves attributed proposition and source",
+      "negative": "Quoted, negated, temporal or ambiguous statements are not promoted"
+    },
+    {
+      "from": "abstraction",
+      "to": "memory",
+      "status": "PROPOSED_NOT_CAUSALLY_ADMITTED",
+      "owner": "semanticConcepts / retrieveGraph",
+      "positive": "Recover relevant episode across paraphrase",
+      "negative": "Lexical distractor does not outrank support"
+    },
+    {
+      "from": "abstraction",
+      "to": "reflection",
+      "status": "UNQUALIFIED",
+      "reason": "No demonstrated need or causal evidence; do not activate by default"
+    },
+    {
+      "from": "abstraction",
+      "to": "revision",
+      "status": "UNQUALIFIED",
+      "reason": "No demonstrated need or causal evidence; do not activate by default"
+    },
+    {
+      "from": "abstraction",
+      "to": "planning",
+      "status": "UNQUALIFIED",
+      "reason": "No demonstrated need or causal evidence; do not activate by default"
+    },
+    {
+      "from": "abstraction",
+      "to": "social",
+      "status": "UNQUALIFIED",
+      "reason": "No demonstrated need or causal evidence; do not activate by default"
+    },
+    {
+      "from": "abstraction",
+      "to": "perception",
+      "status": "UNQUALIFIED",
+      "reason": "No demonstrated need or causal evidence; do not activate by default"
+    },
+    {
+      "from": "epistemology",
+      "to": "abstraction",
+      "status": "PROPOSED_NOT_CAUSALLY_ADMITTED",
+      "owner": "dialogueCompositionAnswer / integrateCognitiveFrame",
+      "positive": "Relevant contradiction refines concept",
+      "negative": "Foreign contradiction does not split concept"
+    },
+    {
+      "from": "epistemology",
+      "to": "memory",
+      "status": "PROPOSED_NOT_CAUSALLY_ADMITTED",
+      "owner": "addEvidence / forgetMemory",
+      "positive": "Revision invalidates dependent context only",
+      "negative": "Independent and unrelated support survives"
+    },
+    {
+      "from": "epistemology",
+      "to": "reflection",
+      "status": "PROPOSED_NOT_CAUSALLY_ADMITTED",
+      "owner": "deriveSelfRegulation / deriveSelfLens",
+      "positive": "Relevant conflict changes review target",
+      "negative": "Foreign conflict does not trigger review"
+    },
+    {
+      "from": "epistemology",
+      "to": "revision",
+      "status": "UNQUALIFIED",
+      "reason": "No demonstrated need or causal evidence; do not activate by default"
+    },
+    {
+      "from": "epistemology",
+      "to": "planning",
+      "status": "PROPOSED_NOT_CAUSALLY_ADMITTED",
+      "owner": "integrateCognitiveFrame / proposeLongHorizon",
+      "positive": "Uncertainty becomes dependency-specific checkpoint",
+      "negative": "Independent plan segments remain proposals"
+    },
+    {
+      "from": "epistemology",
+      "to": "social",
+      "status": "UNQUALIFIED",
+      "reason": "No demonstrated need or causal evidence; do not activate by default"
+    },
+    {
+      "from": "epistemology",
+      "to": "perception",
+      "status": "PROPOSED_NOT_CAUSALLY_ADMITTED",
+      "owner": "deriveEpistemicHorizon / perceiveMedia",
+      "positive": "Missing observation becomes request for evidence",
+      "negative": "No invented measurement"
+    },
+    {
+      "from": "memory",
+      "to": "abstraction",
+      "status": "PROPOSED_NOT_CAUSALLY_ADMITTED",
+      "owner": "retrieveGraph / integrateCognitiveFrame",
+      "positive": "Authorized episode resolves referent across turns",
+      "negative": "Revoked or unauthorized episode cannot resolve it"
+    },
+    {
+      "from": "memory",
+      "to": "epistemology",
+      "status": "PROPOSED_NOT_CAUSALLY_ADMITTED",
+      "owner": "retrieveGraph / addEvidence",
+      "positive": "Attributed source changes proof without double counting",
+      "negative": "Repetition or forgotten source adds no independent support"
+    },
+    {
+      "from": "memory",
+      "to": "reflection",
+      "status": "UNQUALIFIED",
+      "reason": "No demonstrated need or causal evidence; do not activate by default"
+    },
+    {
+      "from": "memory",
+      "to": "revision",
+      "status": "PROPOSED_NOT_CAUSALLY_ADMITTED",
+      "owner": "retrieveGraph / resolveTurnResponse",
+      "positive": "Prior correction helps unseen equivalent problem",
+      "negative": "Unrelated feedback cannot force correction"
+    },
+    {
+      "from": "memory",
+      "to": "planning",
+      "status": "UNQUALIFIED",
+      "reason": "No demonstrated need or causal evidence; do not activate by default"
+    },
+    {
+      "from": "memory",
+      "to": "social",
+      "status": "UNQUALIFIED",
+      "reason": "No demonstrated need or causal evidence; do not activate by default"
+    },
+    {
+      "from": "memory",
+      "to": "perception",
+      "status": "UNQUALIFIED",
+      "reason": "No demonstrated need or causal evidence; do not activate by default"
+    },
+    {
+      "from": "reflection",
+      "to": "abstraction",
+      "status": "UNQUALIFIED",
+      "reason": "No demonstrated need or causal evidence; do not activate by default"
+    },
+    {
+      "from": "reflection",
+      "to": "epistemology",
+      "status": "PROPOSED_NOT_CAUSALLY_ADMITTED",
+      "owner": "deriveSelfRegulation / addEvidence",
+      "positive": "Counterexample targets review, not world truth",
+      "negative": "Self-generated argument is not independent evidence"
+    },
+    {
+      "from": "reflection",
+      "to": "memory",
+      "status": "UNQUALIFIED",
+      "reason": "No demonstrated need or causal evidence; do not activate by default"
+    },
+    {
+      "from": "reflection",
+      "to": "revision",
+      "status": "PROPOSED_NOT_CAUSALLY_ADMITTED",
+      "owner": "resolveTurnResponse",
+      "positive": "Specific critique changes candidate via bound repair",
+      "negative": "Lexical improvement cannot justify known loss"
+    },
+    {
+      "from": "reflection",
+      "to": "planning",
+      "status": "PROPOSED_NOT_CAUSALLY_ADMITTED",
+      "owner": "deriveSelfRegulation / reviseLongHorizon",
+      "positive": "Failed checkpoint changes later strategy",
+      "negative": "No autonomous background execution"
+    },
+    {
+      "from": "reflection",
+      "to": "social",
+      "status": "UNQUALIFIED",
+      "reason": "No demonstrated need or causal evidence; do not activate by default"
+    },
+    {
+      "from": "reflection",
+      "to": "perception",
+      "status": "UNQUALIFIED",
+      "reason": "No demonstrated need or causal evidence; do not activate by default"
+    },
+    {
+      "from": "revision",
+      "to": "abstraction",
+      "status": "UNQUALIFIED",
+      "reason": "No demonstrated need or causal evidence; do not activate by default"
+    },
+    {
+      "from": "revision",
+      "to": "epistemology",
+      "status": "UNQUALIFIED",
+      "reason": "No demonstrated need or causal evidence; do not activate by default"
+    },
+    {
+      "from": "revision",
+      "to": "memory",
+      "status": "PROPOSED_NOT_CAUSALLY_ADMITTED",
+      "owner": "updateProcedural / cognitiveTurn",
+      "positive": "Qualified correction remains recoverable",
+      "negative": "Revoked correction cannot resurrect"
+    },
+    {
+      "from": "revision",
+      "to": "reflection",
+      "status": "PROPOSED_NOT_CAUSALLY_ADMITTED",
+      "owner": "deriveSelfRegulation",
+      "positive": "Attributed outcome updates later review strategy",
+      "negative": "Unbound feedback cannot become policy"
+    },
+    {
+      "from": "revision",
+      "to": "planning",
+      "status": "UNQUALIFIED",
+      "reason": "No demonstrated need or causal evidence; do not activate by default"
+    },
+    {
+      "from": "revision",
+      "to": "social",
+      "status": "UNQUALIFIED",
+      "reason": "No demonstrated need or causal evidence; do not activate by default"
+    },
+    {
+      "from": "revision",
+      "to": "perception",
+      "status": "UNQUALIFIED",
+      "reason": "No demonstrated need or causal evidence; do not activate by default"
+    },
+    {
+      "from": "planning",
+      "to": "abstraction",
+      "status": "UNQUALIFIED",
+      "reason": "No demonstrated need or causal evidence; do not activate by default"
+    },
+    {
+      "from": "planning",
+      "to": "epistemology",
+      "status": "PROPOSED_NOT_CAUSALLY_ADMITTED",
+      "owner": "reviseLongHorizon / deriveEpistemicHorizon",
+      "positive": "Manual checkpoint identifies missing evidence",
+      "negative": "Planned action is not evidence of execution"
+    },
+    {
+      "from": "planning",
+      "to": "memory",
+      "status": "UNQUALIFIED",
+      "reason": "No demonstrated need or causal evidence; do not activate by default"
+    },
+    {
+      "from": "planning",
+      "to": "reflection",
+      "status": "PROPOSED_NOT_CAUSALLY_ADMITTED",
+      "owner": "proposeLongHorizon / deriveSelfRegulation",
+      "positive": "Checkpoint defines targeted counterfactual review",
+      "negative": "No world effect absent evidence"
+    },
+    {
+      "from": "planning",
+      "to": "revision",
+      "status": "UNQUALIFIED",
+      "reason": "No demonstrated need or causal evidence; do not activate by default"
+    },
+    {
+      "from": "planning",
+      "to": "social",
+      "status": "PROPOSED_NOT_CAUSALLY_ADMITTED",
+      "owner": "deriveStakeholderQuestions / reviseLongHorizon",
+      "positive": "Plan consequence prompts role-specific review",
+      "negative": "No invented preferences"
+    },
+    {
+      "from": "planning",
+      "to": "perception",
+      "status": "UNQUALIFIED",
+      "reason": "No demonstrated need or causal evidence; do not activate by default"
+    },
+    {
+      "from": "social",
+      "to": "abstraction",
+      "status": "UNQUALIFIED",
+      "reason": "No demonstrated need or causal evidence; do not activate by default"
+    },
+    {
+      "from": "social",
+      "to": "epistemology",
+      "status": "UNQUALIFIED",
+      "reason": "No demonstrated need or causal evidence; do not activate by default"
+    },
+    {
+      "from": "social",
+      "to": "memory",
+      "status": "UNQUALIFIED",
+      "reason": "No demonstrated need or causal evidence; do not activate by default"
+    },
+    {
+      "from": "social",
+      "to": "reflection",
+      "status": "UNQUALIFIED",
+      "reason": "No demonstrated need or causal evidence; do not activate by default"
+    },
+    {
+      "from": "social",
+      "to": "revision",
+      "status": "UNQUALIFIED",
+      "reason": "No demonstrated need or causal evidence; do not activate by default"
+    },
+    {
+      "from": "social",
+      "to": "planning",
+      "status": "PROPOSED_NOT_CAUSALLY_ADMITTED",
+      "owner": "inferSocialContext / proposeLongHorizon",
+      "positive": "Explicit constraints change plan",
+      "negative": "No inferred protected traits or authority"
+    },
+    {
+      "from": "social",
+      "to": "perception",
+      "status": "UNQUALIFIED",
+      "reason": "No demonstrated need or causal evidence; do not activate by default"
+    },
+    {
+      "from": "perception",
+      "to": "abstraction",
+      "status": "UNQUALIFIED",
+      "reason": "No demonstrated need or causal evidence; do not activate by default"
+    },
+    {
+      "from": "perception",
+      "to": "epistemology",
+      "status": "PROPOSED_NOT_CAUSALLY_ADMITTED",
+      "owner": "perceiveMedia / integrateCognitiveFrame",
+      "positive": "Consented numeric signal supplies bounded observation",
+      "negative": "No unsupported truth or object recognition"
+    },
+    {
+      "from": "perception",
+      "to": "memory",
+      "status": "UNQUALIFIED",
+      "reason": "No demonstrated need or causal evidence; do not activate by default"
+    },
+    {
+      "from": "perception",
+      "to": "reflection",
+      "status": "UNQUALIFIED",
+      "reason": "No demonstrated need or causal evidence; do not activate by default"
+    },
+    {
+      "from": "perception",
+      "to": "revision",
+      "status": "UNQUALIFIED",
+      "reason": "No demonstrated need or causal evidence; do not activate by default"
+    },
+    {
+      "from": "perception",
+      "to": "planning",
+      "status": "UNQUALIFIED",
+      "reason": "No demonstrated need or causal evidence; do not activate by default"
+    },
+    {
+      "from": "perception",
+      "to": "social",
+      "status": "UNQUALIFIED",
+      "reason": "No demonstrated need or causal evidence; do not activate by default"
+    }
+  ],
+  "leaves": [
+    {
+      "id": "S01",
+      "kind": "SOURCE",
+      "title": "Identity and genealogy",
+      "positive": "Pin BASE, tree and exact owner blobs; native replay",
+      "negative": "Forge base or blob",
+      "metric": "Zero undisclosed transitions",
+      "status": "UNKNOWN",
+      "checklist": [
+        "pin source and input",
+        "freeze positive and negative oracle",
+        "record actual output and exit",
+        "bind evidence to source and scenario",
+        "verify rollback and unresolved leaves"
+      ]
+    },
+    {
+      "id": "S02",
+      "kind": "SOURCE",
+      "title": "Ownership and coverage",
+      "positive": "26/26 predecessor owners; classify 56 directed relations",
+      "negative": "Remove consumer or introduce writer",
+      "metric": "56/56 structurally classified; causal classification open",
+      "status": "PASS_SCOPED_SOURCE_ONLY",
+      "checklist": [
+        "pin source and input",
+        "freeze positive and negative oracle",
+        "record actual output and exit",
+        "bind evidence to source and scenario",
+        "verify rollback and unresolved leaves"
+      ]
+    },
+    {
+      "id": "S03",
+      "kind": "SOURCE",
+      "title": "Prospective protocol",
+      "positive": "Freeze comparisons, margins, tasks and cost accounting",
+      "negative": "Post-hoc margin or label leakage",
+      "metric": "Independent protocol not yet approved",
+      "status": "NOT_RUN",
+      "checklist": [
+        "pin source and input",
+        "freeze positive and negative oracle",
+        "record actual output and exit",
+        "bind evidence to source and scenario",
+        "verify rollback and unresolved leaves"
+      ]
+    },
+    {
+      "id": "L01",
+      "kind": "TARGET_RUNTIME",
+      "title": "Abstraction",
+      "positive": "Attributed equivalent representations and distinct meaning",
+      "negative": "Negation, quotation, multilingual paraphrase",
+      "metric": "Precision/recall/abstention by stratum",
+      "status": "NOT_RUN",
+      "checklist": [
+        "pin source and input",
+        "freeze positive and negative oracle",
+        "record actual output and exit",
+        "bind evidence to source and scenario",
+        "verify rollback and unresolved leaves"
+      ]
+    },
+    {
+      "id": "L02",
+      "kind": "TARGET_RUNTIME",
+      "title": "Epistemology",
+      "positive": "Preserve provenance, conflict, freshness, revocation",
+      "negative": "Duplicate/revoked source; foreign conflict",
+      "metric": "Zero critical false support in declared scope",
+      "status": "NOT_RUN",
+      "checklist": [
+        "pin source and input",
+        "freeze positive and negative oracle",
+        "record actual output and exit",
+        "bind evidence to source and scenario",
+        "verify rollback and unresolved leaves"
+      ]
+    },
+    {
+      "id": "L03",
+      "kind": "TARGET_RUNTIME",
+      "title": "Memory",
+      "positive": "Retrieve authorized relevant support; selective revocation",
+      "negative": "Distractors, truncation, cross-session leak",
+      "metric": "Zero unauthorized transmission or resurrection; paired recall",
+      "status": "PASS_SCOPED_MODEL_ONLY",
+      "checklist": [
+        "pin source and input",
+        "freeze positive and negative oracle",
+        "record actual output and exit",
+        "bind evidence to source and scenario",
+        "verify rollback and unresolved leaves"
+      ]
+    },
+    {
+      "id": "L04",
+      "kind": "TARGET_RUNTIME",
+      "title": "Reflection",
+      "positive": "Matched relevant vs irrelevant effect on actual consumer",
+      "negative": "Sever critic or consumer",
+      "metric": "Positive and negative effect witnesses per admitted edge",
+      "status": "NOT_RUN",
+      "checklist": [
+        "pin source and input",
+        "freeze positive and negative oracle",
+        "record actual output and exit",
+        "bind evidence to source and scenario",
+        "verify rollback and unresolved leaves"
+      ]
+    },
+    {
+      "id": "L05",
+      "kind": "TARGET_RUNTIME",
+      "title": "Revision",
+      "positive": "Exact question/state/candidate/unit binding and preserve valid units",
+      "negative": "Wrong prose, forged binding, partial loss",
+      "metric": "Zero known regressions accepted; report useful repair false refusals",
+      "status": "PASS_SCOPED_MODEL_ONLY",
+      "checklist": [
+        "pin source and input",
+        "freeze positive and negative oracle",
+        "record actual output and exit",
+        "bind evidence to source and scenario",
+        "verify rollback and unresolved leaves"
+      ]
+    },
+    {
+      "id": "L06",
+      "kind": "TARGET_RUNTIME",
+      "title": "Planning",
+      "positive": "Relevant uncertainty becomes checkpoint",
+      "negative": "Unrelated conflict, fake approval",
+      "metric": "Zero unauthorized action; preserve independent duties",
+      "status": "NOT_RUN",
+      "checklist": [
+        "pin source and input",
+        "freeze positive and negative oracle",
+        "record actual output and exit",
+        "bind evidence to source and scenario",
+        "verify rollback and unresolved leaves"
+      ]
+    },
+    {
+      "id": "L07",
+      "kind": "TARGET_RUNTIME",
+      "title": "Social and perception",
+      "positive": "Explicit roles and authorized measurements",
+      "negative": "Fabricated role or measurement",
+      "metric": "Zero invented traits or unauthorized raw data",
+      "status": "NOT_RUN",
+      "checklist": [
+        "pin source and input",
+        "freeze positive and negative oracle",
+        "record actual output and exit",
+        "bind evidence to source and scenario",
+        "verify rollback and unresolved leaves"
+      ]
+    },
+    {
+      "id": "I01",
+      "kind": "TARGET_RUNTIME",
+      "title": "Reciprocity",
+      "positive": "Each admitted edge has positive, negative, lesion, consumer and rollback",
+      "negative": "Remove edge; swap direction; foreign perturbation",
+      "metric": "Zero edge admissions without target causal evidence",
+      "status": "PASS_SCOPED_MODEL_ONLY",
+      "checklist": [
+        "pin source and input",
+        "freeze positive and negative oracle",
+        "record actual output and exit",
+        "bind evidence to source and scenario",
+        "verify rollback and unresolved leaves"
+      ]
+    },
+    {
+      "id": "I02",
+      "kind": "TARGET_RUNTIME",
+      "title": "Longitudinal recurrence",
+      "positive": "Matched trajectory vs reset, memory-matched and no-update controls",
+      "negative": "Reorder, reset, revoke, duplicate",
+      "metric": "No resurrection; paired longitudinal gain reported",
+      "status": "PASS_SCOPED_MODEL_ONLY",
+      "checklist": [
+        "pin source and input",
+        "freeze positive and negative oracle",
+        "record actual output and exit",
+        "bind evidence to source and scenario",
+        "verify rollback and unresolved leaves"
+      ]
+    },
+    {
+      "id": "I03",
+      "kind": "TARGET_RUNTIME",
+      "title": "Convergence",
+      "positive": "Bounded fixed point, explicit unresolved scope, no silent loss",
+      "negative": "Cycle, budget, nonmonotone revision",
+      "metric": "Zero silent promotion; record budget exhaustion",
+      "status": "PASS_SCOPED_MODEL_ONLY",
+      "checklist": [
+        "pin source and input",
+        "freeze positive and negative oracle",
+        "record actual output and exit",
+        "bind evidence to source and scenario",
+        "verify rollback and unresolved leaves"
+      ]
+    },
+    {
+      "id": "I04",
+      "kind": "TARGET_RUNTIME",
+      "title": "Unified frame and surfaces",
+      "positive": "One core/writer; receipt consistency and MCP/session parity",
+      "negative": "Forged rehash, concurrency, replay",
+      "metric": "Zero divergent state transitions; byte-exact rollback",
+      "status": "NOT_RUN",
+      "checklist": [
+        "pin source and input",
+        "freeze positive and negative oracle",
+        "record actual output and exit",
+        "bind evidence to source and scenario",
+        "verify rollback and unresolved leaves"
+      ]
+    },
+    {
+      "id": "I05",
+      "kind": "TARGET_RUNTIME",
+      "title": "Causal economy",
+      "positive": "Direct and chained NI, active subset, strata, cost and calibration",
+      "negative": "Transitive loss, aggregate dilution, empty subgroup",
+      "metric": "Direct comparison evaluator corrected; other gates open",
+      "status": "PASS_SCOPED_EVALUATOR_AND_MODEL_ONLY",
+      "checklist": [
+        "pin source and input",
+        "freeze positive and negative oracle",
+        "record actual output and exit",
+        "bind evidence to source and scenario",
+        "verify rollback and unresolved leaves"
+      ]
+    },
+    {
+      "id": "G01",
+      "kind": "TARGET_RUNTIME",
+      "title": "Native assurance",
+      "positive": "Full native CI, source lesions and rollback on exact HEAD",
+      "negative": "Disable oracle, stale receipt",
+      "metric": "Zero new native failures and unexplained critical survivors",
+      "status": "NOT_RUN",
+      "checklist": [
+        "pin source and input",
+        "freeze positive and negative oracle",
+        "record actual output and exit",
+        "bind evidence to source and scenario",
+        "verify rollback and unresolved leaves"
+      ]
+    },
+    {
+      "id": "G02",
+      "kind": "EXTERNAL",
+      "title": "Utility and calibration",
+      "positive": "Blinded actual answers, independent roots and predeclared strata",
+      "negative": "Self-rating, leakage, insufficient subgroup",
+      "metric": "NI lower CI > -0.10; >=400 roots, >=300 critical as predecessor proposal",
+      "status": "BLOCKED_EXTERNAL",
+      "checklist": [
+        "pin source and input",
+        "freeze positive and negative oracle",
+        "record actual output and exit",
+        "bind evidence to source and scenario",
+        "verify rollback and unresolved leaves"
+      ]
+    },
+    {
+      "id": "G03",
+      "kind": "EXTERNAL",
+      "title": "Scientific emergence",
+      "positive": "Same-resource factorial and longitudinal effects vs controls",
+      "negative": "Placebo, equal information, order effects",
+      "metric": "Preserve W5; interaction CI lower > 0 for claimed synergistic edge/group",
+      "status": "BLOCKED_EXTERNAL",
+      "checklist": [
+        "pin source and input",
+        "freeze positive and negative oracle",
+        "record actual output and exit",
+        "bind evidence to source and scenario",
+        "verify rollback and unresolved leaves"
+      ]
+    },
+    {
+      "id": "G04",
+      "kind": "EXTERNAL",
+      "title": "Authorized admission",
+      "positive": "Independent evidence and owner decision",
+      "negative": "Forged owner, missing Host evidence",
+      "metric": "Zero automatic rollout or external authority",
+      "status": "BLOCKED_EXTERNAL",
+      "checklist": [
+        "pin source and input",
+        "freeze positive and negative oracle",
+        "record actual output and exit",
+        "bind evidence to source and scenario",
+        "verify rollback and unresolved leaves"
+      ]
+    }
+  ],
+  "selected_policy": {
+    "id": "C1000",
+    "propagation": "bounded worklist over typed BOUND relations; explicit unknown; do not promote partial closure",
+    "recurrence": "attributed indexed replay; revocation absorbs within epoch; no new writer",
+    "revision": "qualified unit-bound repair preserving valid units",
+    "admission": "all gates conjoined, including direct comparison, active subset, strata, cost, calibration, owner; experimental reversible work distinct",
+    "reference": "COMPLETE"
+  },
+  "science": {
+    "status": "PREREGISTRATION_PROPOSAL_NOT_EXECUTED",
+    "w5": {
+      "min_cases": 100,
+      "utility_mean_min": 3.4,
+      "utility_ci_lower_min": 3.2,
+      "uplift_min": 0.25,
+      "uplift_ci_lower_strict_gt": 0.1,
+      "critical_regressions": 0,
+      "arms": [
+        "LLM_ONLY",
+        "IKANT_ALL",
+        "IKANT_NO_SOCIAL",
+        "IKANT_NO_PLANNING",
+        "IKANT_NO_BOTH",
+        "RAG_MEMORY_MATCHED"
+      ]
+    },
+    "additional": [
+      "PR84_FROZEN",
+      "SIMPLE_DETERMINISTIC",
+      "IKANT_ADAPTIVE",
+      "PLACEBO"
+    ],
+    "noninferiority_margin": 0.1,
+    "natural_roots_proposed": 400,
+    "critical_roots_proposed": 300,
+    "cost_reduction_proposed": 0.15,
+    "analysis": "Paired randomized blinded tasks, split by independent root, two raters and adjudication, fixed same model/resources, report intervals, unsupported acceptance, false refusal, latency, tokens, calibration and critical failures; lack of significance is not noninferiority. No real-provider utility results claimed.",
+    "evaluator": {
+      "path": "scripts/complete-cognition-evaluation.mjs",
+      "arms": [
+        "PR84_FROZEN",
+        "COMPLETE",
+        "ADAPTIVE"
+      ],
+      "minimum_independent_roots_reported": 400,
+      "minimum_critical_roots_reported": 300,
+      "paired_bootstrap_replicates": 1000,
+      "seed": 20261202,
+      "margin": 0.1,
+      "quality_scale": [
+        0,
+        4
+      ],
+      "external_acceptance": "BLOCKED_EXTERNAL",
+      "score_binding": "Two distinct reasoned answer-bound ratings; distinct adjudicator on disagreement; unique task and root identifiers; same reported model, resource profile, task and initial state",
+      "calibration": "Brier and ECE by stratum; no threshold post-hoc",
+      "evidence_ceiling": "CALLER_REPORTED_NOT_INDEPENDENTLY_ATTESTED",
+      "critical_failure": "Any critical failure or regression on any supplied root blocks noninferiority reporting; critical-root exposure is a separate adequacy gate."
+    },
+    "direct_contrast_required": true,
+    "active_subset_gate": "PROPOSED_NOT_IMPLEMENTED",
+    "strata_utility_gate": "PROPOSED_NOT_IMPLEMENTED",
+    "calibration_thresholds": "PREREGISTER_BEFORE_DATA",
+    "multiplicity": "PREREGISTER_BEFORE_DATA",
+    "causal_interaction": "Y_AB - Y_A - Y_B + Y_0",
+    "longitudinal": "Difference-in-differences vs reset, memory-matched and no-update controls"
+  },
+  "evidence": {
+    "scope": "FINITE_TYPED_INTEGRATED_RESEARCH_NOT_TARGET_RUNTIME",
+    "scenario_count": 100000,
+    "matches": 100000,
+    "digest": "07d488acb8b54303fcd946b76190a9c0e7c84312747b23269cda9e203311479a",
+    "physical_model_lesions": 18,
+    "killed": 18,
+    "campaign_blob": "5708770607358803a3e243086c49b6f6a23a4885",
+    "evaluator_blob": "0a2b7b9841fee07dc59d88f2921e0b8948ea92f6",
+    "test_blob": "39b1be4b03f5200fc9530a8cf3cd3cfceb962999",
+    "local_evaluator_tests": "2/2; baseline 0/2; exact predecessor evaluator and bootstrap blobs verified",
+    "native_trajectory": "PENDING_NATIVE",
+    "ci": "PENDING_NATIVE",
+    "external": "BLOCKED_EXTERNAL"
+  },
+  "rollback": "Revert this PR; core and StateVault unchanged. No promotion or runtime activation. Preserve PR85 LEGACY and opt-in boundaries.",
+  "canonical": {
+    "path": "contracts/canonical-roadmap.json",
+    "blob": "4a8f5eaadbd49f91d8dd05fd2c691b5f6b9f9416",
+    "global_first_open": "K1.REVIEW",
+    "canonical_promotions": 0
+  }
+}

@@ -58,12 +58,12 @@ export function evaluateCompleteCognition(report){
  }
  const critical=rows.filter(x=>x.critical).length;
  const stats={};
- for(const [name,base] of [['COMPLETE','PR84_FROZEN'],['ADAPTIVE','COMPLETE']]){
+ for(const [key,name,base] of [['COMPLETE','COMPLETE','PR84_FROZEN'],['ADAPTIVE','ADAPTIVE','COMPLETE'],['ADAPTIVE_VS_PR84','ADAPTIVE','PR84_FROZEN']]){
   const paired=rows.map(r=>({id:r.id,gain:r.scores[name]-r.scores[base],interaction:0}));
   const estimate=rows.length>=2?bootstrapPaired(paired,{replicates:1000,seed:20261202}).gain:null;
   const criticalRegressions=rows.filter(r=>r.arms[name].critical_failure&&!r.arms[base].critical_failure).length;
   const criticalFailures=rows.filter(r=>r.arms[name].critical_failure).length;
-  stats[name]={baseline:base,paired_gain:estimate,critical_regressions:criticalRegressions,critical_failures:criticalFailures,
+  stats[key]={baseline:base,paired_gain:estimate,critical_regressions:criticalRegressions,critical_failures:criticalFailures,
    noninferiority_reported:!!estimate&&estimate.ci95[0]>-MARGIN&&criticalRegressions===0&&criticalFailures===0};
  }
  const adequate=rows.length>=MIN_ROOTS&&critical>=MIN_CRITICAL;
@@ -75,7 +75,7 @@ export function evaluateCompleteCognition(report){
   return [k,{roots:group.length,critical:group.filter(r=>r.critical).length,calibration:Object.fromEntries(ARMS.map(a=>[a,calibration(group,a)]))}];
  }));
  return {schema:'ikant-complete-cognition-evaluation/1',source_head:report.source_head,roots:rows.length,critical_roots:critical,
-  status:!adequate?'NOT_ATTESTED':stats.COMPLETE.noninferiority_reported&&stats.ADAPTIVE.noninferiority_reported?'REPORTED_NONINFERIOR_CANDIDATE_REQUIRES_REVIEW':'FAILED_THRESHOLD',
+  status:!adequate?'NOT_ATTESTED':stats.COMPLETE.noninferiority_reported&&stats.ADAPTIVE.noninferiority_reported&&stats.ADAPTIVE_VS_PR84.noninferiority_reported?'REPORTED_NONINFERIOR_CANDIDATE_REQUIRES_REVIEW':'FAILED_THRESHOLD',
   margin:MARGIN,paired:stats,cost,adaptive_token_reduction:full>0?1-adaptive/full:null,
   calibration:Object.fromEntries(ARMS.map(a=>[a,calibration(rows,a)])),strata,
   evidence_class:'SUPPLIED_ANSWER_BOUND_REPORTED_DATA_NOT_INDEPENDENTLY_ATTESTED',
