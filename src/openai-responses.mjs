@@ -63,10 +63,19 @@ export function compileFaculties(prompt){
    hints.push('SOCIAL: maintain respectful boundaries without changing evidence strength or inferring personal traits.');
   if(prompt.affective_style==='CAREFUL_ATTENTION')
    hints.push('SOCIAL: use careful, precise language without promoting uncertainty to certainty.');
+  const operations=prompt.reflective_goal?.operations??[];
+  const methods={DEDUCE:'derive only consequences of stated premises; distinguish validity from truth',
+   ABDUCE:'compare plausible explanations and state what would distinguish them; hypotheses are not facts',
+   ABSTRACT:'identify common structure and state where the abstraction fails',
+   COUNTEREXAMPLE:'test the proposed conclusion against a relevant counterexample'};
+  for(const operation of ['DEDUCE','ABDUCE','ABSTRACT','COUNTEREXAMPLE'])if(Array.isArray(operations)&&operations.includes(operation))
+   hints.push('REASONING: '+methods[operation]+'.');
+  if(prompt.reflective_goal?.style==='SIMPLE')hints.push('SEMANTIC: explain in simple accessible language without losing accuracy.');
+  if(prompt.reflective_goal?.style==='DETAILED')hints.push('SEMANTIC: give sufficient detail to answer the requested depth; respect the output bound.');
   if(prompt.repair?.schema==='ikant-edu-repair-request/1')
    hints.push('OBSERVER: re-evaluate the previous candidate against the actual question and stated constraints; do not simply increase lexical overlap.');
  }
- if(prompt.reflective_goal && typeof prompt.reflective_goal==='object'&&!(prompt.cognition_policy?.mode==='ADAPTIVE'&&prompt.cognition_policy.observer===false&&Array.isArray(control.needs)&&control.needs.length===0&&!gaps.length&&!concepts.length&&!stakeholders.length&&!relations.length&&!f.long_horizon&&Number(control.unresolved_conflicts)===0&&Number(control.stale_sources)===0))
+ if(prompt.reflective_goal && typeof prompt.reflective_goal==='object'&&!(prompt.cognition_policy?.mode==='ADAPTIVE'&&prompt.cognition_policy.observer===false&&!prompt.repair&&!prompt.reflective_goal?.operations?.length&&!prompt.reflective_goal?.conclusion&&prompt.reflective_goal?.style!=='DETAILED'&&(!Array.isArray(prompt.steps)||prompt.steps.length<=1)&&Array.isArray(control.needs)&&control.needs.length===0&&!gaps.length&&!concepts.length&&!stakeholders.length&&!relations.length&&!f.long_horizon&&Number(control.unresolved_conflicts)===0&&Number(control.stale_sources)===0))
   hints.push('OBSERVER: before returning, check that the answer addresses the actual user question and qualifies unsupported claims; do not expose a reasoning trace.');
  return {schema:'ikant-provider-faculty-directions/1',priority,faculties:unique(hints),contributions:unique(hints.map(x=>x.split(':',1)[0])),provenance:'EXISTING_IKANT_DECISION_DATA_NOT_EXTERNAL_PROOF'};
 }

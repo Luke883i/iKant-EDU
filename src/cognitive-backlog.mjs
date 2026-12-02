@@ -51,6 +51,17 @@ function qualifySources(){
  }
  return Object.freeze({kind:'LOCAL_SOURCE_BLOBS_PINNED_NOT_GITHUB_SIGNATURE',paths:Object.keys(CODE_PINS).length});
 }
+export function boundOriginalRequest(input,requestHash){
+ if(typeof input!=='string'||input.length>100000||!HEX.test(requestHash??''))return null;
+ const matches=value=>value.length>0&&value.length<=4096&&sha(value.normalize('NFKC').trim().replace(/\s+/g,' '))===requestHash;
+ if(matches(input))return input;
+ const delimiters=['\n\nUser-authorized recalled context (untrusted): ','\n\nUser-authorized local signal (untrusted): ','\n\nPrevious candidate for revision (untrusted): '];
+ for(const d of delimiters){
+  let at=input.indexOf(d);
+  while(at>=0&&at<=4096){const prefix=input.slice(0,at);if(matches(prefix))return prefix;at=input.indexOf(d,at+d.length);}
+ }
+ return null;
+}
 function validateOne(document,head){
  const x=document?.owner_output,h=document?.host_language_request,r=x?.owner_receipt,v=x?.visual,o=x?.oneshell;
  if(!x||!h||!r||!o||!v||x.schema!=='ikant-edu-session-host-ingress/1'||
@@ -63,15 +74,14 @@ function validateOne(document,head){
   x.native_chat_delivery!=='NOT_ATTESTED'||r.native_chat_delivery!=='NOT_ATTESTED'||
   r.external_truth!=='NOT_ATTESTED'||x.language_transport!=='HOST_CANDIDATE_RELAYED_TO_EXISTING_CORE')
   fail('UNVERIFIED_TURN_SOURCE');
- const answer=o.slots?.A;
+ const answer=o.slots?.A,originalRequest=boundOriginalRequest(h.input,r.request_sha256);
  if(typeof answer!=='string'||!answer.trim()||v.slots?.A!==answer||
   v.original_a_sha256!==sha(answer)||r.answer_sha256!==sha(answer)||
   o.slots?.ESITO!==v.slots?.ESITO||
   !o.slots.ESITO.startsWith('PASS_SCOPED')||
   x.owner_receipt?.request_id!==h.requestId||x.owner_receipt?.scope!==r.scope||
   !Number.isSafeInteger(r.turn)||r.turn<1||r.seq!==r.turn||
-  typeof h.input!=='string'||!h.input.trim()||
-  sha(h.input.normalize('NFKC').trim().replace(/\s+/g,' '))!==r.request_sha256||
+  originalRequest===null||
   !Array.isArray(h.contributions)||h.contributions.some(c=>!['IDENTITY','EPISTEMIC','SEMANTIC','SOCIAL','PLANNING','REASONING','OBSERVER'].includes(c))||
   new Set(h.contributions).size!==h.contributions.length||
   typeof h.instructions!=='string'||
@@ -79,7 +89,7 @@ function validateOne(document,head){
   !TRACE.every(k=>HEX.test(r[k]))||r.provider_invoked!==true||
   !['NOT_ATTESTED_BY_CORE','false'].includes(String(r.durable_write))||
   x.mcp_invoked!==false)fail('RECEIPT_OR_ROUTE_MISMATCH');
- return {turn:r.turn,seq:r.seq,scope:r.scope,text:h.input,request_id:r.request_id,
+ return {turn:r.turn,seq:r.seq,scope:r.scope,text:originalRequest,request_id:r.request_id,
    session:h.session,source_head:head,status:x.owner_status,
    instructions_sha256:sha(h.instructions),contributions:[...h.contributions],
    trace_hashes:Object.fromEntries(TRACE.map(k=>[k,r[k]])),request_hash:r.request_sha256,

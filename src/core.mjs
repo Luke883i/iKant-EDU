@@ -838,7 +838,10 @@ export function integrateCognitiveFrame({state,intent,psyche,now,ablateGraph=fal
     executed_gold_count:new Set(activeLinks.flatMap(x=>[x.from,x.to])).size,
     semantics:'DECLARED_WIRING_AND_OBSERVED_PREDECISION_CONSUMPTION_NOT_WORLD_TRUTH'};
   if(epistemicProjection)frame.epistemic_projection=epistemicProjection;
-  if(cognitionMode!=='LEGACY')frame.cognition_policy=turnCognitionPolicy(frame,cognitionMode);
+  if(cognitionMode!=='LEGACY'){
+   frame.cognition_context=cognitionContext(intent);
+   frame.cognition_policy=turnCognitionPolicy(frame,cognitionMode);
+  }
   if(epistemicProjection&&typeof epistemicAnswer==='string')frame.epistemic_projection={...epistemicProjection,answer_sha256:sha(localCognitiveAnswer(epistemicAnswer,frame,intent.language))};
   return {frame,memory,claims};
 }
@@ -860,7 +863,7 @@ export function validateCognitiveIntegration(frame) {
       frame.needs.includes('INDEPENDENT_ORACLE_MISSING')!==(p.status==='UNKNOWN'))return false;
   }
   if(frame.cognition_policy!==undefined){
-   if(!['COMPLETE','ADAPTIVE'].includes(frame.cognition_policy.mode)||
+   if(!validCognitionContext(frame.cognition_context)||!['COMPLETE','ADAPTIVE'].includes(frame.cognition_policy.mode)||
       stable(frame.cognition_policy)!==stable(turnCognitionPolicy(frame,frame.cognition_policy.mode)))return false;
   }
   const ROLES=new Set(['TEAM','CUSTOMER','FAMILY','PARTNER','PUBLIC']);
@@ -1515,8 +1518,20 @@ function turnClaimSummary(state,now,p){
 }
 // Complete is the reference policy; adaptive only omits one optional observer
 // instruction on uncomplicated explanations. No mandatory duty may be pruned.
+function cognitionContext(intent){
+ const r=deriveReflectiveFrame(intent.original,{kind:intent.kind,subject:intent.subject_scope});
+ return {subject_scope:intent.subject_scope,style:r.style,operations:[...r.operations,...r.deferred_operations],
+  decomposition_count:decomposeIntent(intent).length,formal_conclusion:r.conclusion!==null};
+}
+function validCognitionContext(c){
+ return c&&['GENERAL','SOFTWARE','HUMAN','MIXED'].includes(c.subject_scope)&&['SIMPLE','SHORT','NORMAL','DETAILED'].includes(c.style)&&
+  Array.isArray(c.operations)&&c.operations.length<=4&&new Set(c.operations).size===c.operations.length&&c.operations.every(x=>['DEDUCE','ABDUCE','ABSTRACT','COUNTEREXAMPLE'].includes(x))&&
+  Number.isSafeInteger(c.decomposition_count)&&c.decomposition_count>=1&&c.decomposition_count<=3&&typeof c.formal_conclusion==='boolean';
+}
 function turnCognitionPolicy(frame,mode){
- const simple=frame.needs.length===0&&frame.faculties.r9.epistemic.goal==='EXPLAIN'&&
+ const c=frame.cognition_context;
+ const simple=c?.subject_scope==='GENERAL'&&c.style!=='DETAILED'&&c.operations.length===0&&
+  c.decomposition_count===1&&!c.formal_conclusion&&frame.affective_style==='WARM_PRECISE'&&frame.needs.length===0&&frame.faculties.r9.epistemic.goal==='EXPLAIN'&&
   !frame.faculties.semantic.concepts.length&&!frame.memory_count&&!frame.source_count&&!frame.epistemic_projection;
  return {schema:'ikant-turn-cognition-policy/1',mode,mandatory:[...frame.needs],
   observer:!(mode==='ADAPTIVE'&&simple),scope:'LOCAL_EXPERIMENT_NO_UTILITY_ATTESTATION',authority:0};
@@ -1801,6 +1816,11 @@ export function verifyLocalTurnReceipt({state,result,text,media=null,principal='
    if(stable({...replay.projection,answer_sha256:sha(delivered)})!==stable(p)||delivered!==result.answer||
       (p.status!=='DERIVED'&&result.plan?.mode!=='VERIFY')||
       stable(result.evidence)!==stable(turnClaimSummary(state,p.as_of,p)))return false;
+  }
+  if(result.integration.cognition_policy){
+   const actualIntent=understandIntent(ensureText(text),result.intent.language);
+   if(stable(cognitionContext(actualIntent))!==stable(result.integration.cognition_context)||
+      stable(deriveReflectiveFrame(ensureText(text),{kind:result.intent.kind,subject:result.intent.subject_scope}))!==stable(result.reflection))return false;
   }
   if(result.integration.cognition_policy&&result.provider_executed===false&&result.integration.needs.some(n=>!result.answer.includes(priorityDisclosure(n,result.intent.language))))return false;
   if (!r || r.schema!=='ikant-edu-local-turn-receipt/1' || r.evidence_class!=='LOCAL_SOFTWARE_SELF_RECEIPT') return false;
