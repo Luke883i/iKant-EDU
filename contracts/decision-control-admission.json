@@ -67,7 +67,9 @@
     "active_complete_cognition_core_blob": "c9354bf1f1bb0ca9c0f53927ab0236860cd3799d",
     "complete_cognition_successor_base": "7523774dac35d007602c4cd0a7d692b4df76bb21",
     "active_knowledge_triangle_core_blob": "05708983c734356f67f466d1c4610cc5b785a4e2",
-    "knowledge_triangle_successor_base": "a497c4d45e4c25f71f635d663a4d9026aa2edfe2"
+    "knowledge_triangle_successor_base": "a497c4d45e4c25f71f635d663a4d9026aa2edfe2",
+    "active_recurrent_reflection_core_blob": "3445eb9fd6a0b41a354f56765d0a2b744dbfac65",
+    "recurrent_reflection_successor_base": "c0c7f80a9629aeed9ce9cf989550029b22b6798b"
   },
   "runtime_owner": {
     "turn": "src/core.mjs::cognitiveTurn",

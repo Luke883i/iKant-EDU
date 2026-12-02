@@ -1,14 +1,14 @@
 {
   "schema": "ikant-roadmap-reconciliation/1",
-  "base_head": "a497c4d45e4c25f71f635d663a4d9026aa2edfe2",
+  "base_head": "c0c7f80a9629aeed9ce9cf989550029b22b6798b",
   "benchmark_blob": "4a8f5eaadbd49f91d8dd05fd2c691b5f6b9f9416",
   "candidate_blob": "4a8f5eaadbd49f91d8dd05fd2c691b5f6b9f9416",
   "source_status": "SESSION_PROPOSAL_REPORTED",
-  "origin": "Normalized current owner requests: qualify the abstraction-epistemology-memory triangle, demonstrate recurrent transformation and benefit with minimum sufficient complexity, run three 100k scenario domains, then continue within PR87 toward all CRI obligations. The session proposal does not restate omitted canonical obligations.",
+  "origin": "Normalized owner request post PR87: smallest recurrent reflection slice, qualified cognitive profile, local session-chat and MCP parity and minimal current manual prompt/handoff. Omitted benchmark obligations remain explicit.",
   "authority": "PROPOSAL_ONLY_NO_APPROVAL",
   "relay": "REQUIRED_NOT_ATTESTED",
-  "selected": "DIALOGUE_ABSTRACTION",
-  "next_action": "Replay the repaired knowledge triangle, run actual same-input factorial and longitudinal alternatives and validate the CRI_FULL evidence overlay; preserve all inherited obligations, remaining proposed edges and external gates. Close the generated architecture receipt against the final candidate tree.",
+  "selected": "EPISTEMIC_REVISION",
+  "next_action": "Execute the exact local recurrent reflection and selected profile witnesses, historical campaigns, parity, handoff and full CI. Preserve earlier canonical abstraction and continuity gaps; external admission remains blocked.",
   "session": {
     "global": [],
     "reticulum": [
@@ -34,38 +34,38 @@
     ],
     "local": [
       {
-        "id": "DIALOGUE_ABSTRACTION",
-        "title": "Reciprocal abstraction, epistemology and memory",
+        "id": "EPISTEMIC_REVISION",
+        "title": "Context-bound recurrent reflection and revision",
         "needs": [],
-        "owner": "Existing core and facets",
-        "positive": "Qualify the six directed transformations; bounded grammar, revocation and causal answer evidence",
-        "negative": "Foreign scope, revoked source, missing or ambiguous concept",
-        "rollback": "Revert exact core and source successors",
+        "owner": "Existing core and procedural memory",
+        "positive": "Attributed context feedback causally changes a later reflective operation and actual response; preserve budget and rollback",
+        "negative": "Foreign context, no feedback, fabricated truth, duplicate operation or missing consumer",
+        "rollback": "LEGACY and revert exact source successors",
         "status": "PROPOSED"
       },
       {
         "id": "COGNITIVE_CONTINUITY",
-        "title": "Longitudinal attributed memory and epistemology",
+        "title": "One qualified profile and equal local access",
         "needs": [
-          "DIALOGUE_ABSTRACTION"
+          "EPISTEMIC_REVISION"
         ],
-        "owner": "Existing core and StateVault",
-        "positive": "Three 100k native primitive domains, actual longitudinal turn and provider consent",
-        "negative": "Resurrection, loss of independent support, misleading scientific promotion",
-        "rollback": "Revert read-only projection; no state migration",
+        "owner": "Existing core, session-chat, MCP and StateVault",
+        "positive": "Single explicit COMPLETE profile activates composition and consented dialogue; native receipt and state parity",
+        "negative": "OFF bypass, denied grants, divergent state, duplicate write",
+        "rollback": "Explicit OFF and LEGACY; no state migration",
         "status": "PROPOSED"
       },
       {
-        "id": "COGNITIVE_UTILITY",
-        "title": "Independent utility and minimum sufficient cognitive complexity",
+        "id": "OPERATIONAL_DELIVERY",
+        "title": "Verified minimal manual handoff",
         "needs": [
           "COGNITIVE_CONTINUITY"
         ],
-        "owner": "Independent evaluators and existing evaluator",
-        "positive": "Equal-information actual answers, factorial interaction, resource cost and direct noninferiority",
-        "negative": "Synthetic oracle agreement misrepresented as emergence",
-        "rollback": "Retain COMPLETE reference",
-        "status": "PROPOSED"
+        "owner": "Existing handoff and Host",
+        "positive": "Current exact SHA ZIP, four setup files, local execution and prompt under 8000 bytes",
+        "negative": "Stale ZIP, unobserved Host or public delivery",
+        "rollback": "Rebuild source-bound artifact; retain external gates",
+        "status": "BLOCKED_EXTERNAL"
       }
     ]
   },
@@ -131,6 +131,7 @@
         "id": "DIFF:LOCAL:COGNITIVE_CONTINUITY",
         "fields": [
           "covers",
+          "needs",
           "negative",
           "owner",
           "positive",
@@ -140,7 +141,15 @@
         ]
       },
       {
-        "id": "DIFF:LOCAL:COGNITIVE_UTILITY",
+        "id": "REPO_ONLY:LOCAL:COGNITIVE_UTILITY",
+        "fields": []
+      },
+      {
+        "id": "REPO_ONLY:LOCAL:DIALOGUE_ABSTRACTION",
+        "fields": []
+      },
+      {
+        "id": "DIFF:LOCAL:EPISTEMIC_REVISION",
         "fields": [
           "covers",
           "needs",
@@ -153,9 +162,10 @@
         ]
       },
       {
-        "id": "DIFF:LOCAL:DIALOGUE_ABSTRACTION",
+        "id": "DIFF:LOCAL:OPERATIONAL_DELIVERY",
         "fields": [
           "covers",
+          "needs",
           "negative",
           "owner",
           "positive",
@@ -165,12 +175,10 @@
         ]
       },
       {
-        "id": "REPO_ONLY:LOCAL:EPISTEMIC_REVISION",
-        "fields": []
-      },
-      {
-        "id": "REPO_ONLY:LOCAL:OPERATIONAL_DELIVERY",
-        "fields": []
+        "id": "ORDER:LOCAL",
+        "fields": [
+          "order"
+        ]
       }
     ],
     "candidate_gaps": [
@@ -234,6 +242,7 @@
         "id": "DIFF:LOCAL:COGNITIVE_CONTINUITY",
         "fields": [
           "covers",
+          "needs",
           "negative",
           "owner",
           "positive",
@@ -243,7 +252,15 @@
         ]
       },
       {
-        "id": "DIFF:LOCAL:COGNITIVE_UTILITY",
+        "id": "REPO_ONLY:LOCAL:COGNITIVE_UTILITY",
+        "fields": []
+      },
+      {
+        "id": "REPO_ONLY:LOCAL:DIALOGUE_ABSTRACTION",
+        "fields": []
+      },
+      {
+        "id": "DIFF:LOCAL:EPISTEMIC_REVISION",
         "fields": [
           "covers",
           "needs",
@@ -256,9 +273,10 @@
         ]
       },
       {
-        "id": "DIFF:LOCAL:DIALOGUE_ABSTRACTION",
+        "id": "DIFF:LOCAL:OPERATIONAL_DELIVERY",
         "fields": [
           "covers",
+          "needs",
           "negative",
           "owner",
           "positive",
@@ -268,12 +286,10 @@
         ]
       },
       {
-        "id": "REPO_ONLY:LOCAL:EPISTEMIC_REVISION",
-        "fields": []
-      },
-      {
-        "id": "REPO_ONLY:LOCAL:OPERATIONAL_DELIVERY",
-        "fields": []
+        "id": "ORDER:LOCAL",
+        "fields": [
+          "order"
+        ]
       }
     ],
     "source_changes": []
@@ -282,116 +298,122 @@
     {
       "id": "DIFF:LOCAL:COGNITIVE_CONTINUITY",
       "action": "KEEP_GAP",
-      "reason": "The session proposal is not an accepted canonical change; retain this difference until target-native and external evidence supports independent review.",
-      "evidence": "contracts/knowledge-triangle.json and unchanged canonical benchmark"
+      "reason": "Independent preparation of a bounded revision slice is not canonical promotion; preserve gap pending qualified evidence.",
+      "evidence": "contracts/recurrent-reflection.json and unchanged canonical benchmark"
     },
     {
-      "id": "DIFF:LOCAL:COGNITIVE_UTILITY",
+      "id": "DIFF:LOCAL:EPISTEMIC_REVISION",
       "action": "KEEP_GAP",
-      "reason": "The session proposal is not an accepted canonical change; retain this difference until target-native and external evidence supports independent review.",
-      "evidence": "contracts/knowledge-triangle.json and unchanged canonical benchmark"
+      "reason": "Independent preparation of a bounded revision slice is not canonical promotion; preserve gap pending qualified evidence.",
+      "evidence": "contracts/recurrent-reflection.json and unchanged canonical benchmark"
     },
     {
-      "id": "DIFF:LOCAL:DIALOGUE_ABSTRACTION",
+      "id": "DIFF:LOCAL:OPERATIONAL_DELIVERY",
       "action": "KEEP_GAP",
-      "reason": "The session proposal is not an accepted canonical change; retain this difference until target-native and external evidence supports independent review.",
-      "evidence": "contracts/knowledge-triangle.json and unchanged canonical benchmark"
+      "reason": "Independent preparation of a bounded revision slice is not canonical promotion; preserve gap pending qualified evidence.",
+      "evidence": "contracts/recurrent-reflection.json and unchanged canonical benchmark"
+    },
+    {
+      "id": "ORDER:LOCAL",
+      "action": "KEEP_GAP",
+      "reason": "Independent preparation of a bounded revision slice is not canonical promotion; preserve gap pending qualified evidence.",
+      "evidence": "contracts/recurrent-reflection.json and unchanged canonical benchmark"
     },
     {
       "id": "REPO_ONLY:GLOBAL:K0",
       "action": "UPDATE_SESSION",
-      "reason": "Canonical obligations are preserved and must be relayed; the normalized session proposal did not restate them.",
-      "evidence": "contracts/knowledge-triangle.json and unchanged canonical benchmark"
+      "reason": "Preserve and relay omitted canonical obligations; no historical gate is closed by this local slice.",
+      "evidence": "contracts/recurrent-reflection.json and unchanged canonical benchmark"
     },
     {
       "id": "REPO_ONLY:GLOBAL:K1",
       "action": "UPDATE_SESSION",
-      "reason": "Canonical obligations are preserved and must be relayed; the normalized session proposal did not restate them.",
-      "evidence": "contracts/knowledge-triangle.json and unchanged canonical benchmark"
+      "reason": "Preserve and relay omitted canonical obligations; no historical gate is closed by this local slice.",
+      "evidence": "contracts/recurrent-reflection.json and unchanged canonical benchmark"
     },
     {
       "id": "REPO_ONLY:GLOBAL:K2",
       "action": "UPDATE_SESSION",
-      "reason": "Canonical obligations are preserved and must be relayed; the normalized session proposal did not restate them.",
-      "evidence": "contracts/knowledge-triangle.json and unchanged canonical benchmark"
+      "reason": "Preserve and relay omitted canonical obligations; no historical gate is closed by this local slice.",
+      "evidence": "contracts/recurrent-reflection.json and unchanged canonical benchmark"
     },
     {
       "id": "REPO_ONLY:GLOBAL:K3",
       "action": "UPDATE_SESSION",
-      "reason": "Canonical obligations are preserved and must be relayed; the normalized session proposal did not restate them.",
-      "evidence": "contracts/knowledge-triangle.json and unchanged canonical benchmark"
+      "reason": "Preserve and relay omitted canonical obligations; no historical gate is closed by this local slice.",
+      "evidence": "contracts/recurrent-reflection.json and unchanged canonical benchmark"
     },
     {
       "id": "REPO_ONLY:GLOBAL:K4",
       "action": "UPDATE_SESSION",
-      "reason": "Canonical obligations are preserved and must be relayed; the normalized session proposal did not restate them.",
-      "evidence": "contracts/knowledge-triangle.json and unchanged canonical benchmark"
+      "reason": "Preserve and relay omitted canonical obligations; no historical gate is closed by this local slice.",
+      "evidence": "contracts/recurrent-reflection.json and unchanged canonical benchmark"
     },
     {
       "id": "REPO_ONLY:GLOBAL:K5",
       "action": "UPDATE_SESSION",
-      "reason": "Canonical obligations are preserved and must be relayed; the normalized session proposal did not restate them.",
-      "evidence": "contracts/knowledge-triangle.json and unchanged canonical benchmark"
+      "reason": "Preserve and relay omitted canonical obligations; no historical gate is closed by this local slice.",
+      "evidence": "contracts/recurrent-reflection.json and unchanged canonical benchmark"
     },
     {
       "id": "REPO_ONLY:LOCAL:ADAPTIVE_ADMISSION",
       "action": "UPDATE_SESSION",
-      "reason": "Canonical obligations are preserved and must be relayed; the normalized session proposal did not restate them.",
-      "evidence": "contracts/knowledge-triangle.json and unchanged canonical benchmark"
+      "reason": "Preserve and relay omitted canonical obligations; no historical gate is closed by this local slice.",
+      "evidence": "contracts/recurrent-reflection.json and unchanged canonical benchmark"
     },
     {
       "id": "REPO_ONLY:LOCAL:ARCHITECTURAL_CONTRACTION",
       "action": "UPDATE_SESSION",
-      "reason": "Canonical obligations are preserved and must be relayed; the normalized session proposal did not restate them.",
-      "evidence": "contracts/knowledge-triangle.json and unchanged canonical benchmark"
+      "reason": "Preserve and relay omitted canonical obligations; no historical gate is closed by this local slice.",
+      "evidence": "contracts/recurrent-reflection.json and unchanged canonical benchmark"
     },
     {
-      "id": "REPO_ONLY:LOCAL:EPISTEMIC_REVISION",
+      "id": "REPO_ONLY:LOCAL:COGNITIVE_UTILITY",
       "action": "UPDATE_SESSION",
-      "reason": "Canonical obligations are preserved and must be relayed; the normalized session proposal did not restate them.",
-      "evidence": "contracts/knowledge-triangle.json and unchanged canonical benchmark"
+      "reason": "Preserve and relay omitted canonical obligations; no historical gate is closed by this local slice.",
+      "evidence": "contracts/recurrent-reflection.json and unchanged canonical benchmark"
     },
     {
-      "id": "REPO_ONLY:LOCAL:OPERATIONAL_DELIVERY",
+      "id": "REPO_ONLY:LOCAL:DIALOGUE_ABSTRACTION",
       "action": "UPDATE_SESSION",
-      "reason": "Canonical obligations are preserved and must be relayed; the normalized session proposal did not restate them.",
-      "evidence": "contracts/knowledge-triangle.json and unchanged canonical benchmark"
+      "reason": "Preserve and relay omitted canonical obligations; no historical gate is closed by this local slice.",
+      "evidence": "contracts/recurrent-reflection.json and unchanged canonical benchmark"
     },
     {
       "id": "REPO_ONLY:RETICULUM:AUDIT4",
       "action": "UPDATE_SESSION",
-      "reason": "Canonical obligations are preserved and must be relayed; the normalized session proposal did not restate them.",
-      "evidence": "contracts/knowledge-triangle.json and unchanged canonical benchmark"
+      "reason": "Preserve and relay omitted canonical obligations; no historical gate is closed by this local slice.",
+      "evidence": "contracts/recurrent-reflection.json and unchanged canonical benchmark"
     },
     {
       "id": "REPO_ONLY:RETICULUM:GLOBAL_STOP",
       "action": "UPDATE_SESSION",
-      "reason": "Canonical obligations are preserved and must be relayed; the normalized session proposal did not restate them.",
-      "evidence": "contracts/knowledge-triangle.json and unchanged canonical benchmark"
+      "reason": "Preserve and relay omitted canonical obligations; no historical gate is closed by this local slice.",
+      "evidence": "contracts/recurrent-reflection.json and unchanged canonical benchmark"
     },
     {
       "id": "REPO_ONLY:RETICULUM:LOCAL_DEFERRED",
       "action": "UPDATE_SESSION",
-      "reason": "Canonical obligations are preserved and must be relayed; the normalized session proposal did not restate them.",
-      "evidence": "contracts/knowledge-triangle.json and unchanged canonical benchmark"
+      "reason": "Preserve and relay omitted canonical obligations; no historical gate is closed by this local slice.",
+      "evidence": "contracts/recurrent-reflection.json and unchanged canonical benchmark"
     },
     {
       "id": "REPO_ONLY:RETICULUM:SOURCE_ORACLES",
       "action": "UPDATE_SESSION",
-      "reason": "Canonical obligations are preserved and must be relayed; the normalized session proposal did not restate them.",
-      "evidence": "contracts/knowledge-triangle.json and unchanged canonical benchmark"
+      "reason": "Preserve and relay omitted canonical obligations; no historical gate is closed by this local slice.",
+      "evidence": "contracts/recurrent-reflection.json and unchanged canonical benchmark"
     },
     {
       "id": "REPO_ONLY:RETICULUM:TYPED_AND",
       "action": "UPDATE_SESSION",
-      "reason": "Canonical obligations are preserved and must be relayed; the normalized session proposal did not restate them.",
-      "evidence": "contracts/knowledge-triangle.json and unchanged canonical benchmark"
+      "reason": "Preserve and relay omitted canonical obligations; no historical gate is closed by this local slice.",
+      "evidence": "contracts/recurrent-reflection.json and unchanged canonical benchmark"
     },
     {
       "id": "SESSION_ONLY:RETICULUM:CRI_GO_LIVE_AND",
       "action": "KEEP_GAP",
-      "reason": "The session proposal is not an accepted canonical change; retain this difference until target-native and external evidence supports independent review.",
-      "evidence": "contracts/knowledge-triangle.json and unchanged canonical benchmark"
+      "reason": "Independent preparation of a bounded revision slice is not canonical promotion; preserve gap pending qualified evidence.",
+      "evidence": "contracts/recurrent-reflection.json and unchanged canonical benchmark"
     }
   ],
   "source_decisions": []

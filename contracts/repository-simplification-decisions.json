@@ -3265,5 +3265,71 @@
         "reason": "Exact source successor for revocation-aware cognitive memory; preserve inherited behavior and historical identity."
       }
     ]
+  },
+  "recurrent_reflection_source_transitions": {
+    "schema": "ikant-recurrent-reflection-source-transitions/1",
+    "source_base_sha": "c0c7f80a9629aeed9ce9cf989550029b22b6798b",
+    "status": "SOURCE_SCOPED_PENDING_FINAL_SHA_NATIVE",
+    "external_release": "BLOCKED_EXTERNAL",
+    "files": [
+      {
+        "path": "src/core.mjs",
+        "baseline_blob_sha": "5d9c39fc64a8e68df87a972f8c1b698bc98043d3",
+        "previous_active_blob_sha": "05708983c734356f67f466d1c4610cc5b785a4e2",
+        "allowed_blob_sha": "3445eb9fd6a0b41a354f56765d0a2b744dbfac65",
+        "reason": "Exact successor for context-bound recurrent reflection and one selected local cognition profile; inherited oracles and grants remain binding."
+      },
+      {
+        "path": "src/cognitive-backlog.mjs",
+        "baseline_blob_sha": "59f28900a594336979bb104b1faad8d34230c9da",
+        "previous_active_blob_sha": "f73666381156aca59e577c30fced7628f77fb311",
+        "allowed_blob_sha": "e2dd8f2ab4bb6967e4c458cbd244cb63ac975ca8",
+        "reason": "Exact successor for context-bound recurrent reflection and one selected local cognition profile; inherited oracles and grants remain binding."
+      },
+      {
+        "path": "project/PROMPT.md",
+        "baseline_blob_sha": "31707ebf44ea52d27b8f5e1bcc044c7b08ea79bf",
+        "previous_active_blob_sha": "8ef8b0e1a5f6d419128cc7581667de9dbe0f855c",
+        "allowed_blob_sha": "96e89525c76b966af7745df04815cbb9a30bbb45",
+        "reason": "Exact successor for context-bound recurrent reflection and one selected local cognition profile; inherited oracles and grants remain binding."
+      },
+      {
+        "path": "project/INSTALL_SESSION_CHAT.md",
+        "baseline_blob_sha": "f669f490c692591fb4af97da50513a2ba5af8cd3",
+        "previous_active_blob_sha": "e1bb9e42455bb02d6973d1e3f0684ce5e0067ec2",
+        "allowed_blob_sha": "2057fc016078050c8dc35cde56b5c45fcaf04991",
+        "reason": "Exact successor for context-bound recurrent reflection and one selected local cognition profile; inherited oracles and grants remain binding."
+      },
+      {
+        "path": "contracts/functional-access.json",
+        "previous_active_blob_sha": "c4cd3c0e5cfceb4411fd45ffb2306c4f660c4a46",
+        "allowed_blob_sha": "1b601eb5083926e7cc6f244f138de3d5553b931e",
+        "reason": "Exact successor for context-bound recurrent reflection and one selected local cognition profile; inherited oracles and grants remain binding."
+      },
+      {
+        "path": "contracts/surface-unification.json",
+        "previous_active_blob_sha": "f3024dd3f35fb6284e08a215e0426df1400eabf3",
+        "allowed_blob_sha": "674c36b2b678bfff82122644ee2e819dd8fac55f",
+        "reason": "Exact successor for context-bound recurrent reflection and one selected local cognition profile; inherited oracles and grants remain binding."
+      },
+      {
+        "path": "contracts/decision-control-admission.json",
+        "previous_active_blob_sha": "4a81a820dcb848c33b3e2352a3993e1f8209ef87",
+        "allowed_blob_sha": "65569e2476adb61f653d733f9ad4d673c40d980a",
+        "reason": "Exact successor for context-bound recurrent reflection and one selected local cognition profile; inherited oracles and grants remain binding."
+      },
+      {
+        "path": "scripts/decision-control-contract-check.mjs",
+        "previous_active_blob_sha": "c913514c5803f1a506bf3c7cb685f3434a3e9eef",
+        "allowed_blob_sha": "8d6f3c4b9b80152bd18d6aa7cfee7f5e198f1eb3",
+        "reason": "Exact successor for context-bound recurrent reflection and one selected local cognition profile; inherited oracles and grants remain binding."
+      },
+      {
+        "path": "test/decision-control-contract.test.mjs",
+        "previous_active_blob_sha": "685e1588b3bdfd95375cc38365d291c9df3ed255",
+        "allowed_blob_sha": "890ad070e471d448232d39310b42a838a495aebd",
+        "reason": "Exact successor for context-bound recurrent reflection and one selected local cognition profile; inherited oracles and grants remain binding."
+      }
+    ]
   }
 }
