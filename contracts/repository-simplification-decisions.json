@@ -3290,7 +3290,7 @@
         "path": "project/PROMPT.md",
         "baseline_blob_sha": "31707ebf44ea52d27b8f5e1bcc044c7b08ea79bf",
         "previous_active_blob_sha": "8ef8b0e1a5f6d419128cc7581667de9dbe0f855c",
-        "allowed_blob_sha": "96e89525c76b966af7745df04815cbb9a30bbb45",
+        "allowed_blob_sha": "1472797f2bbc947e583565900ce291fecb1f4372",
         "reason": "Exact successor for context-bound recurrent reflection and one selected local cognition profile; inherited oracles and grants remain binding."
       },
       {
@@ -3329,6 +3329,12 @@
         "previous_active_blob_sha": "685e1588b3bdfd95375cc38365d291c9df3ed255",
         "allowed_blob_sha": "890ad070e471d448232d39310b42a838a495aebd",
         "reason": "Exact successor for context-bound recurrent reflection and one selected local cognition profile; inherited oracles and grants remain binding."
+      },
+      {
+        "path": "test/central-self-handoff-coherence.test.mjs",
+        "previous_active_blob_sha": "4655aa497d28bd1368fcb1a8a23bc1a90670c88a",
+        "allowed_blob_sha": "515b5cdcba7d0c179ca05fd222d6f3e74d57da75",
+        "reason": "Preserve the historical handoff transition oracle while verifying the exact current guide successor."
       }
     ]
   }
