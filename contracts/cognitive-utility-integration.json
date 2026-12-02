@@ -1,0 +1,178 @@
+{
+  "schema": "ikant-cognitive-utility-integration/1",
+  "logic": "AND",
+  "authority": 0,
+  "global_acceptance": false,
+  "status": "SOURCE_CANDIDATE_PENDING_NATIVE",
+  "base": "614c6e7a415cbefbed3fddb05790ac05bd1265f3",
+  "base_tree": "d1f8b3c6534ff2ca9a47a7f4e50a3f18802a0020",
+  "abstract_dod": "Turn the bounded gold of PR90 into actual local cognitive capability using existing owners: observe causal non-mode effects without treating them as benefits, explain the residual attributed proof using the existing proof result, preserve old receipts and full historical replay without merging the laboratory.",
+  "archive": {
+    "pr": 90,
+    "head": "30b8dd6115ca59007fe7a862627d22f8c5b7dac2",
+    "tree": "8a34512c0e0dd7964a7b6f7a347ddbe7943ba17c",
+    "ref": "refs/heads/archive/bounded-cognitive-utility-pr90",
+    "replay_blob": "ba5209adb8606332eadddeff0fdd47aafcae11e0",
+    "manifest_blob": "081accf54d3452a0531eb14056a8e2a25a57e16c",
+    "seed_blob": "d9c22cafb12b23d5d809f92b950e568e8e1a8b7b",
+    "observed_ci": {
+      "success": 21,
+      "total": 21
+    },
+    "policy": "Retain exact Git commit and tree; never merge PR90 or delete the archive ref. Ref is mutable; reject drift. Replay on the archived worktree with Node 22.16.0, not candidate runtime."
+  },
+  "pins": {
+    "src/core.mjs": "f96acdae2fa6444687f07a4786ae0af64e09b3c9",
+    "src/session-chat.mjs": "7ff95f6cf4e8c2ee63d62ad3673fc73cd9087391",
+    "src/cognitive-backlog.mjs": "061213c98db52200b6b36d13a8e8dab40f7623ca",
+    "test/counterfactual-epistemic-revision.test.mjs": "4ad0c8fdd6abbece5756eb778d932ea54320e7f0",
+    "project/INSTALL_SESSION_CHAT.md": "d944f59b6e0fcc37732873c0da2cd43693bb8509",
+    "project/PROMPT.md": "cae9fe4eb9495c493e9a3b0df2bc8a10dd935763",
+    "project/ONESHELL_PRESENTATION.md": "24304da2f1f74e4498acee39f2049c76914a86ae",
+    "assets/branding/ikant-oneshell.png": "cc6fa4eeb31ae76c4db35d8a571799c355014a1a",
+    "contracts/repository-simplification-decisions.json": "e0e4023116bcad17b0e13f21e2a6ac5396da4992",
+    "test/repository-simplification-contract.test.mjs": "ed91e327d33f8b6558bd55e28f7dcf3d98a6090d",
+    "contracts/decision-control-admission.json": "9198019abc8b38fd485639725972c5d4d55b8190",
+    "scripts/decision-control-contract-check.mjs": "fead7f71438a43c05dec575730a9a2cbc9b07217",
+    "test/decision-control-contract.test.mjs": "131c96cea47c40d66e6626cf1905374ea0885b09",
+    "contracts/functional-access.json": "dfd1dd6b08e689ee6b487dba9822ac55363f9215",
+    "contracts/surface-unification.json": "c37b0d045f2acae643afb84e6681a814a2f65043",
+    "contracts/knowledge-triangle.json": "b8af16fc09aff7a639ba79cc2f0e7e53fd1ecadf",
+    "contracts/recurrent-integral-completion.json": "ef389d7ea5451fc3a9babea4471cf392c76f4234",
+    "test/central-self-handoff-coherence.test.mjs": "90a0c7f7c6ee2d80d769fb04181b05b911cbfa7f",
+    "contracts/counterfactual-epistemic-revision-qualification.json": "4bab5e931036bcbc3c25068e2436e3cc71bf4fc5",
+    "contracts/canonical-roadmap.json": "4a8f5eaadbd49f91d8dd05fd2c691b5f6b9f9416"
+  },
+  "activation": {
+    "profile": "COMPLETE",
+    "operator": "IKANT_COGNITIVE_UTILITY_MODE=ON",
+    "default": "OFF",
+    "automatic_admission": false,
+    "external_release": "BLOCKED_EXTERNAL"
+  },
+  "budget": {
+    "new_runtime_modules": 0,
+    "new_executives": 0,
+    "new_writers": 0,
+    "new_providers": 0,
+    "new_persisted_fields": 0,
+    "extra_full_turns": 0,
+    "extra_provider_calls": 0,
+    "extra_lesion_evaluations": 0,
+    "extra_proofs_beyond_PR89": 0,
+    "new_workflows": 0,
+    "new_tracked_files_max": 1
+  },
+  "owners": [
+    "src/core.mjs::evaluateCentralCoherence",
+    "src/core.mjs::evaluateCausalLesion",
+    "src/core.mjs::scopedDialogueDecision",
+    "src/core.mjs::dialogueCompositionAnswer",
+    "src/core.mjs::verifyLocalTurnReceipt",
+    "src/session-chat.mjs::createSessionChatRuntime",
+    "existing StateVault and handoff"
+  ],
+  "leaves": [
+    {
+      "id": "S",
+      "kind": "SOURCE",
+      "positive": "Exact post-PR89 main and PR90 archive ref/tree; retain all frozen research through the original worktree, no ancestry from PR90.",
+      "falsifier": "Wrong base, archived tree drift, imported research files or historical qualification rewritten.",
+      "oracle": "Exact contract pins and archive fetch/replay",
+      "status": "PENDING_AUTHENTIC_NATIVE"
+    },
+    {
+      "id": "D",
+      "kind": "TARGET_RUNTIME",
+      "positive": "Observe seven non-mode dimensions in existing central coherence using the same selected baseline; report confounding, preablation and lack of measured benefit.",
+      "falsifier": "Mode-only, false effect under preablation or admission change, auto-approval.",
+      "oracle": "Gold native multidimensional and Gold physical",
+      "status": "PENDING_AUTHENTIC_NATIVE"
+    },
+    {
+      "id": "V",
+      "kind": "TARGET_RUNTIME",
+      "positive": "Actual surviving or contested residual proof path and source keys appear in A, using the existing proof result; never imply unknown is false; budget fallback.",
+      "falsifier": "Invented route, withdrawn source in residual proof, omission, overlong output or third proof.",
+      "oracle": "Gold native bilingual and bounded residual proof",
+      "status": "PENDING_AUTHENTIC_NATIVE"
+    },
+    {
+      "id": "R",
+      "kind": "TARGET_RUNTIME",
+      "positive": "Prior PR89 receipt and OFF/invalid/LEGACY behavior preserved; new receipt replays by schema with flag OFF; real state unchanged except ordinary turn.",
+      "falsifier": "Historical rejection, state mutation, witness changed after replay, unqualified activation.",
+      "oracle": "Gold history and Gold native",
+      "status": "PENDING_AUTHENTIC_NATIVE"
+    },
+    {
+      "id": "C",
+      "kind": "TARGET_RUNTIME",
+      "positive": "No new modules, writer, provider, state fields, full turns or extra causal/proof invocations beyond PR89; instrument counts; preserve original budget.",
+      "falsifier": "Extra proof or lesion evaluation, hidden write, second agent.",
+      "oracle": "Gold physical and inherited Revision physical",
+      "status": "PENDING_AUTHENTIC_NATIVE"
+    },
+    {
+      "id": "X",
+      "kind": "TARGET_RUNTIME",
+      "positive": "Same local Session Chat and MCP diagnostic, receipt, answer and state; original A and verified canonical R0; current ZIP and operator guide.",
+      "falsifier": "Surface mismatch, fabricated A, absent logo, stale handoff.",
+      "oracle": "Gold surfaces and Revision handoff",
+      "status": "PENDING_AUTHENTIC_NATIVE"
+    },
+    {
+      "id": "A",
+      "kind": "SOURCE_AND_TARGET_RUNTIME",
+      "positive": "Full historical PR90 replay from exact retained archive on this candidate once; retain all failures and seed; no lab import or permanent new workflow.",
+      "falsifier": "Missing historical corpus, altered archive, copying whole lab into main or requiring repeat on unrelated PRs.",
+      "oracle": "Existing recurrent-integral workflow archive step",
+      "status": "PENDING_AUTHENTIC_NATIVE"
+    },
+    {
+      "id": "G",
+      "kind": "SOURCE_AND_TARGET_RUNTIME",
+      "positive": "Exact successor pins, current roadmap reconciliation and census; inherited CI on same HEAD; only one new contract file and no new workflow.",
+      "falsifier": "Stale pins, hidden growth, changed canonical roadmap or unsupported acceptance.",
+      "oracle": "Source-transition test, roadmap alignment and census",
+      "status": "PENDING_AUTHENTIC_NATIVE"
+    },
+    {
+      "id": "E",
+      "kind": "EXTERNAL",
+      "positive": "Independent W4/W5, actual strategy utility, review, native rendering and product admission remain blocked.",
+      "falsifier": "Self-hash or local effect promoted to independent quality or authorization.",
+      "oracle": "Independent reviewer and actual client",
+      "status": "BLOCKED_EXTERNAL"
+    }
+  ],
+  "local_evidence": {
+    "scope": "RECONSTRUCTED_CHECKOUT_EXACT_CORE_SESSION_AND_TEST_BLOBS",
+    "native_tests": 12,
+    "bilingual_pairs": 64,
+    "historical_receipts": 32,
+    "physical_adversaries": 8,
+    "physical_killed": 8,
+    "inherited_revision_lesions": 11,
+    "equivalent_control_preserved": 1,
+    "runner": "Node 22.16.0",
+    "archive_replay_on_candidate": "PENDING_NATIVE"
+  },
+  "deferred_strategy_revision": {
+    "original_seed_blob": "d9c22cafb12b23d5d809f92b950e568e8e1a8b7b",
+    "original_path": "contracts/cognitive-strategy-revision-seed.json",
+    "status": "DEFERRED_SEED_NOT_IMPLEMENTED",
+    "automatic_admission": false,
+    "retain": [
+      "16 historical recall receipt rejections",
+      "108 paired response failures",
+      "recurrence false-transfer versus missed-review tradeoff",
+      "refined gate requires epistemic gain or aggregate economy with pairwise preserved quality"
+    ],
+    "next": "Qualify actual response/decision utility with independent matched held-out evaluation and resolve receipt continuity before lexical adoption. Do not install the gate on unverified scores or autonomously rewrite the core."
+  },
+  "rollback": "OFF or LEGACY; revert the exact candidate and rebuild handoff, retaining historical archive and compatible receipt verifier. No state migration.",
+  "canonical_first_open": "K1.REVIEW",
+  "canonical_roadmap_changed": false,
+  "external": "BLOCKED_EXTERNAL"
+}

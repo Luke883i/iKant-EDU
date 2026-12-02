@@ -23,7 +23,7 @@ test('DECISION-CONTRACT source and governance invariants use real target owners'
 test('DECISION-CONTRACT actual Git blob IDs pin the unchanged core and sole StateVault',()=>{
  const [a]=snapshot();const root=new URL('../',import.meta.url);
  assert.equal(execFileSync('git',['rev-parse',a.source_lock.dialogue_core_successor_base+':src/core.mjs'],{cwd:root,encoding:'utf8'}).trim(),a.source_lock.active_ranked_core_blob);
- for(const [path,sha] of [['src/core.mjs',a.source_lock.active_counterfactual_revision_core_blob],['src/store.mjs',a.source_lock.active_state_vault_blob]]){
+ for(const [path,sha] of [['src/core.mjs',a.source_lock.active_cognitive_utility_core_blob],['src/store.mjs',a.source_lock.active_state_vault_blob]]){
   const actual=execFileSync('git',['hash-object',path],{cwd:root,encoding:'utf8'}).trim();
   assert.equal(actual,sha,'CORE_OR_WRITER_BLOB_CHANGED:'+path);
  }
@@ -109,3 +109,5 @@ test('DECISION-CONTRACT knowledge triangle preserves prior source and rejects fo
 test('DECISION-CONTRACT recurrent reflection retains the exact knowledge-triangle predecessor and rejects forged pins',()=>{for(const p of ['source_lock.active_recurrent_reflection_core_blob','source_lock.recurrent_reflection_successor_base'])assert.ok(inspectContracts(...mut(0,p,'0'.repeat(40))).includes('RECURRENT_REFLECTION_SUCCESSOR_PIN'));});
 
 test('DECISION-CONTRACT revision retains exact PR88 predecessor and rejects forged pins',()=>{for(const p of ['source_lock.active_counterfactual_revision_core_blob','source_lock.counterfactual_revision_successor_base'])assert.ok(inspectContracts(...mut(0,p,'0'.repeat(40))).includes('COUNTERFACTUAL_REVISION_SUCCESSOR_PIN'));});
+
+test('DECISION-CONTRACT bounded cognitive utility retains exact PR89 predecessor and rejects forged pins',()=>{for(const p of ['source_lock.active_cognitive_utility_core_blob','source_lock.cognitive_utility_successor_base'])assert.ok(inspectContracts(...mut(0,p,'0'.repeat(40))).includes('COGNITIVE_UTILITY_SUCCESSOR_PIN'));});

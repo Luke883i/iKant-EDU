@@ -15,8 +15,8 @@ const core=await import(process.env.IKANT_REVISION_TEST_CORE??'../src/core.mjs')
 const ROOT=fileURLToPath(new URL('../',import.meta.url));
 const NOW='2026-12-02T09:00:00.000Z';
 const sha=s=>createHash('sha256').update(s).digest('hex');
-const keys=['IKANT_COGNITION_MODE','IKANT_COMPOSITION_MODE','IKANT_DIALOGUE_KNOWLEDGE_MODE','IKANT_EPISTEMIC_REVISION_MODE','IKANT_FOCUS_MODE'];
-async function profile(fn){const old=keys.map(k=>process.env[k]);try{process.env[keys[0]]='COMPLETE';delete process.env[keys[1]];delete process.env[keys[2]];process.env[keys[3]]='ON';process.env[keys[4]]='SHADOW';return await fn();}finally{keys.forEach((k,i)=>old[i]===undefined?delete process.env[k]:process.env[k]=old[i]);}}
+const keys=['IKANT_COGNITION_MODE','IKANT_COMPOSITION_MODE','IKANT_DIALOGUE_KNOWLEDGE_MODE','IKANT_EPISTEMIC_REVISION_MODE','IKANT_FOCUS_MODE','IKANT_COGNITIVE_UTILITY_MODE'];
+async function profile(fn){const old=keys.map(k=>process.env[k]);try{process.env[keys[0]]='COMPLETE';delete process.env[keys[1]];delete process.env[keys[2]];process.env[keys[3]]='ON';process.env[keys[4]]='SHADOW';delete process.env[keys[5]];return await fn();}finally{keys.forEach((k,i)=>old[i]===undefined?delete process.env[k]:process.env[k]=old[i]);}}
 const request=(q,f,it=false)=>q+(it?' Senza la famiglia fonte ':' Without source family ')+f+'.';
 const revision=x=>x.result.integration.epistemic_projection?.counterfactual_revision;
 const cases=[
@@ -133,9 +133,9 @@ test('Revision handoff: current authenticated source lock, original local turns 
  assert.ok(Buffer.byteLength(prompt)<8000);assert.match(prompt,/R0:\*\* mandatory/);assert.match(owner,/R0 is mandatory/);assert.match(guide,/R0 is mandatory/);assert.match(guide,/IKANT_EPISTEMIC_REVISION_MODE=ON/);
  const a='In model lab, service depends on supplier.',b='In model lab, supplier depends on cloud.',q=request('In transitive model lab, does service depend on cloud?',sha(a));
  const wire=[{event:'advanced_turn',text:a,requestId:'a1',remember:true},{event:'advanced_turn',text:b,requestId:'a2',remember:true},{text:q,requestId:'a3',persist:true},{text:q,requestId:'a3',persist:true}];
- const env={...process.env,IKANT_COGNITION_MODE:'COMPLETE',IKANT_EPISTEMIC_REVISION_MODE:'ON',IKANT_FOCUS_MODE:'SHADOW',IKANT_SESSION_PROVIDER_ENABLED:'0',IKANT_SESSION_ALLOW_ADVANCED:'1',IKANT_SESSION_ALLOW_DURABLE:'1',IKANT_SESSION_DB_PATH:join(d,'state.sqlite'),IKANT_DIARY_AUTO_ENABLED:'0'};delete env.IKANT_COMPOSITION_MODE;delete env.IKANT_DIALOGUE_KNOWLEDGE_MODE;
+ const env={...process.env,IKANT_COGNITION_MODE:'COMPLETE',IKANT_EPISTEMIC_REVISION_MODE:'ON',IKANT_COGNITIVE_UTILITY_MODE:'ON',IKANT_FOCUS_MODE:'SHADOW',IKANT_SESSION_PROVIDER_ENABLED:'0',IKANT_SESSION_ALLOW_ADVANCED:'1',IKANT_SESSION_ALLOW_DURABLE:'1',IKANT_SESSION_DB_PATH:join(d,'state.sqlite'),IKANT_DIARY_AUTO_ENABLED:'0'};delete env.IKANT_COMPOSITION_MODE;delete env.IKANT_DIALOGUE_KNOWLEDGE_MODE;
  const r=spawnSync(process.execPath,['src/session-bootstrap.mjs','--run',p.head,join(dest,'source-lock.json')],{cwd:dest,encoding:'utf8',timeout:30000,maxBuffer:2**21,env,input:wire.map(x=>JSON.stringify(x)).join('\n')+'\n'});assert.equal(r.status,0,r.stderr);
- const turns=r.stdout.trim().split('\n').map(JSON.parse).filter(x=>x.schema==='ikant-edu-session-chat-turn/1');assert.equal(turns.length,4,r.stdout);for(const x of turns.slice(0,3)){assert.equal(x.status,'PASS_SCOPED');assert.equal(x.answer,x.oneshell.slots.A);logo(x.visual);}assert.match(turns[2].answer,/this does not mean falsity/);assert.equal(turns[2].receipt.provider_invoked,false);assert.equal(turns[3].status,'ALREADY_APPLIED');assert.equal(turns[3].answer,null);
+ const turns=r.stdout.trim().split('\n').map(JSON.parse).filter(x=>x.schema==='ikant-edu-session-chat-turn/1');assert.equal(turns.length,4,r.stdout);for(const x of turns.slice(0,3)){assert.equal(x.status,'PASS_SCOPED');assert.equal(x.answer,x.oneshell.slots.A);logo(x.visual);}assert.match(turns[2].answer,/this does not mean falsity/);assert.equal(turns[2].receipt.provider_invoked,false);assert.equal(turns[2].central_coherence.schema,'ikant-edu-central-coherence/2');assert.equal(turns[3].status,'ALREADY_APPLIED');assert.equal(turns[3].answer,null);
  }finally{rmSync(d,{recursive:true,force:true});}
 });
 test('Revision physical: native positive preimage, 11 isolated lesions, count instrumentation and restoration',()=>{
@@ -145,12 +145,12 @@ test('Revision physical: native positive preimage, 11 isolated lesions, count in
  ['eligibility','&&family.length&&family.every(eligible)',''],
  ['clean',"base.projection.status==='DERIVED'&&family.length",'family.length'],
  ['shadow','shadow=retractSourceFamily(state,{sourceFingerprint:fingerprint},revisionScope.principal,revisionScope.session).state;','shadow=state;'],
- ['alternate','if(shadow)after=dialogueCompositionAnswer(query,shadow,now,true,replay).projection.status;',"if(shadow)after='UNKNOWN';"],
- ['real-write','if(shadow)after=dialogueCompositionAnswer(query,shadow,now,true,replay).projection.status;','if(shadow){Object.assign(state,shadow);after=dialogueCompositionAnswer(query,shadow,now,true,replay).projection.status;}'],
- ['answer','const answer=base.answer+\' \'+notes[outcome]+','const answer=base.answer+'],
+ ['alternate','if(shadow)after=(residual=dialogueCompositionAnswer(query,shadow,now,revisionScope.witness?\'WITNESS\':true,replay)).projection.status;',"if(shadow)after='UNKNOWN';"],
+ ['real-write','if(shadow)after=(residual=dialogueCompositionAnswer(query,shadow,now,revisionScope.witness?\'WITNESS\':true,replay)).projection.status;','if(shadow){Object.assign(state,shadow);after=dialogueCompositionAnswer(query,shadow,now,true,replay).projection.status;}'],
+ ['answer','const ordinary=base.answer+\' \'+notes[outcome]+','const ordinary=base.answer+'],
  ['replay','state,p.as_of,true,true,revisionScope);','state,p.as_of,true,true,null);'],
  ['provider','provider:modelAnswer===null?provider:null,intent','provider,intent'],
- ['consent','&&remember!==true?{principal,session}', '?{principal,session}'],
+ ['consent','&&remember!==true?{principal,session', '?{principal,session'],
  ['scope','epistemicProjection?.counterfactual_revision?revisionRequest(intent.original)?.[1]??intent.original:intent.original,{ablateGraph}', 'intent.original,{ablateGraph}']
  ];
  function launch(variant,count=false){const env={...process.env};delete env.NODE_TEST_CONTEXT;delete env.IKANT_REVISION_TEST_CORE;delete env.IKANT_REVISION_COUNT;if(variant)env.IKANT_REVISION_TEST_CORE=pathToFileURL(variant).href;if(count)env.IKANT_REVISION_COUNT='1';return spawnSync(process.execPath,['--test','--test-name-pattern=^Revision native',fileURLToPath(import.meta.url)],{cwd:ROOT,encoding:'utf8',timeout:90000,maxBuffer:2**21,env});}
@@ -163,3 +163,81 @@ test('Revision physical: native positive preimage, 11 isolated lesions, count in
  }
  assert.deepEqual(readFileSync(file),original);const post=launch();assert.equal(post.status,0,post.stdout+post.stderr);console.log(JSON.stringify({scope:'NATIVE_PHYSICAL_COUNTERFACTUAL_REVISION',total:results.length,killed:results.filter(x=>x.killed).length,restored:true,results}));
 });
+
+test('Gold native: bilingual residual proof and historical receipt continuity',()=>profile(async()=>{
+ for(const it of [false,true])for(let n=0;n<4;n++)for(const row of cases){
+  const f=fixture(row,n,it);delete process.env[keys[5]];const prior=await run(f);process.env[keys[5]]='ON';const x=await run(f);
+  assert.deepEqual(x.state,prior.state);assert.deepEqual(x.result.central_coherence.bounded_computation,prior.result.central_coherence.bounded_computation);
+  const marker=it?' Prova ipotetica: ':' Hypothetical proof: ',show=['DERIVED','CONTESTED'].includes(f.outcome);
+  assert.equal(revision(x).schema,'ikant-counterfactual-epistemic-revision/'+(show?'2':'1'));
+  assert.equal(x.result.answer.includes(marker),show);
+  if(show){const residual=x.result.answer.split(marker)[1];const support=f.id==='irrelevant'?['s0','s1']:['s2','s3'];for(const id of support)assert.ok(residual.includes(':'+id));assert.ok(!residual.includes(':'+(f.id==='irrelevant'?'s2':'s0')));if(f.outcome==='CONTESTED')assert.ok(residual.includes(':s4'));assert.ok(residual.includes('a'+n+' -> '+(f.id==='irrelevant'?'b':'c')+n+' -> z'+n));}
+  else assert.equal(x.result.answer,prior.result.answer);
+  assert.equal(core.verifyLocalTurnReceipt({...prior,text:f.text}),true);
+  delete process.env[keys[5]];assert.equal(core.verifyLocalTurnReceipt({...x,text:f.text}),true);
+ }
+}));
+test('Gold native: multidimensional same-state diagnosis, no added lesions or benefit claim',()=>profile(async()=>{
+ const text='Explain cost, risk and options.',state=core.initialState(),args={text,state,now:NOW};
+ const count=async()=>{const before=globalThis.__ikantGoldLesions??0;const r=await core.cognitiveTurn(args);return {r,n:(globalThis.__ikantGoldLesions??0)-before};};
+ const a=await count();process.env[keys[5]]='ON';const b=await count(),c=b.r.result.central_coherence;
+ assert.equal(c.schema,'ikant-edu-central-coherence/2');assert.equal(c.interpretation,'MULTIDIMENSIONAL_EFFECTS_NOT_BENEFIT_OR_EMERGENT_EFFICACY');assert.equal(c.authority,0);
+ const rel=c.contrasts.find(r=>r.facet==='RELATIONS');assert.equal(rel.decision_changed,false);assert.ok(rel.nonmode_effects.includes('RELATIONS'));assert.equal(rel.diagnostic_scope,'SAME_STATE_UNCONFOUNDED');
+ assert.deepEqual(b.r.state,a.r.state);assert.equal(b.r.result.answer,a.r.result.answer);assert.deepEqual(b.r.result.integration,a.r.result.integration);assert.equal(b.n,a.n);if(process.env.IKANT_REVISION_COUNT==='1')assert.ok(b.n>0);
+ const pre=await core.cognitiveTurn({...args,ablateFaculties:{semantic:true}});assert.deepEqual(pre.result.central_coherence.contrasts.find(r=>r.facet==='SEMANTIC').nonmode_effects,[]);
+ const forged=structuredClone(pre.result.central_coherence);forged.contrasts.find(r=>r.facet==='SEMANTIC').nonmode_effects=['CONCEPTS'];assert.equal(core.validateCentralCoherence(forged),false);
+ const input={state,intent:core.understandIntent(text),psyche:state.psyche,now:NOW,cognitionMode:'COMPLETE'},actual=core.evaluateCausalLesion(input),selected={...actual,mode:'VERIFY'};
+ const conf=core.evaluateCentralCoherence(input,selected,{baselineControl:actual,utilityDiagnostic:true});assert.ok(conf.contrasts.every(x=>x.diagnostic_scope==='ADMISSION_CONFOUNDED'&&!x.nonmode_effects.length));
+ assert.equal(core.verifyLocalTurnReceipt({...a.r,text}),true);assert.equal(core.verifyLocalTurnReceipt({...b.r,text}),true);
+ for(const mode of ['LEGACY','ADAPTIVE']){process.env[keys[0]]=mode;assert.equal((await core.cognitiveTurn(args)).result.central_coherence.schema,'ikant-edu-central-coherence/1');}
+ process.env[keys[0]]='COMPLETE';for(const flag of ['OFF','INVALID']){process.env[keys[5]]=flag;assert.deepEqual(await core.cognitiveTurn(args),a.r);}
+}));
+test('Gold surfaces: same receipt-bound diagnosis on Session Chat and MCP',async t=>{
+ t.mock.timers.enable({apis:['Date'],now:new Date(NOW)});
+ await profile(async()=>{process.env[keys[5]]='ON';const v=new StateVault({dbPath:':memory:'}),w=new StateVault({dbPath:':memory:'}),h=createSessionChatRuntime({vault:v,principal:'local'}),m=createMcpRuntime({vault:w,principal:'local'});
+ try{const args={text:'Explain cost, risk and options.',requestId:'gold1',session:'gold'},a=await h.turn(args),b=(await m.handle({jsonrpc:'2.0',id:1,method:'tools/call',params:{name:'ikant_turn',arguments:args}})).result.structuredContent;
+ assert.equal(a.answer,b.answer);assert.deepEqual(a.receipt,b.receipt);assert.deepEqual(a.central_coherence,b.central_coherence);assert.equal(a.central_coherence.schema,'ikant-edu-central-coherence/2');assert.deepEqual(v.load('local','gold'),w.load('local','gold'));assert.equal(a.oneshell.slots.A,a.answer);logo(a.visual);
+ }finally{h.close();w.close();}});
+});
+test('Gold physical: reuse existing lesion and proof counts, reject new adversaries',()=>{
+ const file=join(ROOT,'src/core.mjs'),original=readFileSync(file),s=original.toString('utf8');
+ const lesions=[
+ ['blind','Object.keys(before).filter(k=>stable(before[k])!==stable(after[k]))','[]'],
+ ['confounded','const comparable=opts.baselineControl===actual;','const comparable=true;'],
+ ['preablated-forged','d.nonmode_effects=preablated||!comparable?[]:',"d.nonmode_effects=preablated?['RELATIONS']:!comparable?[]:"],
+ ['preablated-equivalent','d.nonmode_effects=preablated||!comparable?[]:','d.nonmode_effects=!comparable?[]:'],
+ ['admission',"utilityDiagnostic:cognitionMode==='COMPLETE'&&process.env.IKANT_COGNITIVE_UTILITY_MODE==='ON'",'utilityDiagnostic:true'],
+ ['wrong-witness','+residual.answer+','+base.answer+'],
+ ['wrong-path',"residual.proof_path.join(' -> ')","'invented'"],
+ ['omit-witness',"const answer=ordinary+(include?witness:'');","const answer=ordinary;"],
+ ['replay-witness',"witness:p.counterfactual_revision.schema==='ikant-counterfactual-epistemic-revision/2'","witness:false"],
+ ['instrument','function dialogueCompositionAnswer(msg,state,now,structured=false,replay=false,unresolvedReference=false){','function dialogueCompositionAnswer(msg,state,now,structured=false,replay=false,unresolvedReference=false){ globalThis.__ikantRevisionProofCalls=(globalThis.__ikantRevisionProofCalls??0)+1;']
+ ];
+ function launch(variant,count=false){const env={...process.env};delete env.NODE_TEST_CONTEXT;delete env.IKANT_REVISION_TEST_CORE;delete env.IKANT_REVISION_COUNT;if(variant)env.IKANT_REVISION_TEST_CORE=pathToFileURL(variant).href;if(count)env.IKANT_REVISION_COUNT='1';return spawnSync(process.execPath,['--test','--test-name-pattern=^Gold native',fileURLToPath(import.meta.url)],{cwd:ROOT,encoding:'utf8',timeout:90000,maxBuffer:2**21,env});}
+ const pre=launch();assert.equal(pre.status,0,pre.stdout+pre.stderr);
+ const results=[];
+ for(const [id,from,to] of lesions){assert.equal(s.split(from).length,2,id);let body=s.replace(from,()=>to);const p=join(ROOT,'src','.gold-'+process.pid+'-'+id+'.mjs');
+  if(id==='instrument'){const anchor='export function evaluateCausalLesion(input,{ablateReticulum=false,ablateGraph=false,ablateFaculties={},ablateCognitiveDelta=false}={}) {';assert.equal(body.split(anchor).length,2);body=body.replace(anchor,anchor+' globalThis.__ikantGoldLesions=(globalThis.__ikantGoldLesions??0)+1;');}
+  try{writeFileSync(p,body,{flag:'wx'});execFileSync(process.execPath,['--check',p]);const run=launch(p,id==='instrument');if(id==='instrument'||id==='preablated-equivalent'){assert.equal(run.status,0,run.stdout+run.stderr);}else{const killed=!run.error&&run.status!==0&&run.stdout.includes('not ok')&&(run.stdout.includes('AssertionError')||run.stdout.includes('CENTRAL_COHERENCE_INVALID'));results.push({id,killed,exit:run.status});assert.ok(killed,id+' '+run.stdout+run.stderr);}}
+  finally{unlinkSync(p);}
+ }
+ assert.deepEqual(readFileSync(file),original);assert.equal(launch().status,0);console.log(JSON.stringify({scope:'GOLD_NATIVE_PHYSICAL',total:results.length,killed:results.filter(x=>x.killed).length,restored:true,results}));
+});
+
+test('Gold history: exact PR89 core receipts remain valid and OFF is byte-equivalent',()=>profile(async()=>{
+ const sha1='2a7205d3c2742bdf4546db04c0327fb8890cfcc0',bytes=execFileSync('git',['cat-file','blob',sha1],{cwd:ROOT});
+ assert.equal(createHash('sha1').update('blob '+bytes.length+'\0').update(bytes).digest('hex'),sha1);
+ const p=join(ROOT,'src','.gold-history-'+process.pid+'.mjs');
+ try{writeFileSync(p,bytes,{flag:'wx'});const old=await import(pathToFileURL(p).href);
+  for(const it of [false,true])for(const row of cases){const f=fixture(row,0,it);for(const text of [f.query,f.text]){const args={state:f.state,text,now:NOW};delete process.env[keys[5]];const prior=await old.cognitiveTurn(args),off=await core.cognitiveTurn(args);assert.deepEqual(off,prior);process.env[keys[5]]='ON';assert.equal(core.verifyLocalTurnReceipt({...prior,text}),true);}}
+ }finally{unlinkSync(p);}
+}));
+test('Gold native: bounded residual proof never overflows or creates an extra proof',()=>profile(async()=>{
+ let state=core.initialState();const family=sha('long-family');
+ for(const prefix of ['x','y'])for(let i=0;i<18;i++){
+  const a=i===0?'start':prefix+i,b=i===17?'end':prefix+(i+1),sourceId=prefix+i+'a'.repeat(78);
+  state=core.addEvidence(state,{claimId:prefix+i,statement:'In model lab, '+a+' depends on '+b+'.',sourceId,sourceFingerprint:prefix==='x'&&i===0?family:sha(prefix+i),observedAt:NOW}).state;
+ }
+ const query='In transitive model lab, does start depend on end?',f={state,text:request(query,family),principal:'local',session:'default',fingerprint:family,before:'DERIVED',outcome:'DERIVED',it:false};
+ const prior=await run(f);process.env[keys[5]]='ON';const x=await run(f);assert.equal(revision(x).schema,'ikant-counterfactual-epistemic-revision/1');assert.equal(x.result.answer,prior.result.answer);assert.deepEqual(x.state,prior.state);
+}));
