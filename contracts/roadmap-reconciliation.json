@@ -1,14 +1,14 @@
 {
   "schema": "ikant-roadmap-reconciliation/1",
-  "base_head": "8e1cb896430ba6645d5fa06dfeaa5691910bd830",
+  "base_head": "ac8cd127c77f4d1c9d827446ffe5cc5bb45118f6",
   "benchmark_blob": "4a8f5eaadbd49f91d8dd05fd2c691b5f6b9f9416",
   "candidate_blob": "4a8f5eaadbd49f91d8dd05fd2c691b5f6b9f9416",
   "source_status": "SESSION_PROPOSAL_REPORTED",
-  "origin": "Owner authorizes adaptive admission candidate after merged PR91; earlier session roadmap summary retained, no independent closure or approval.",
+  "origin": "Owner authorizes observed adaptive utility after merged PR92; bounded local measurement, independent gates retained.",
   "authority": "PROPOSAL_ONLY_NO_APPROVAL",
   "relay": "REQUIRED_NOT_ATTESTED",
   "selected": "ADAPTIVE_ADMISSION",
-  "next_action": "Qualify the bounded review-only adaptive candidate on authentic native CI, then resolve independent strategy utility and authorization; canonical DIALOGUE_ABSTRACTION remains open.",
+  "next_action": "Run actual paired graph turns and physical scoring lesions; verify final census and native CI before independent utility and admission.",
   "session": {
     "global": [
       {
@@ -61,7 +61,7 @@
       },
       {
         "id": "ADAPTIVE_ADMISSION",
-        "status": "PROPOSED_BOUNDED_REVIEW_ONLY"
+        "status": "PROPOSED_BOUNDED_OBSERVED_UTILITY"
       },
       {
         "id": "ARCHITECTURAL_CONTRACTION",
