@@ -38,7 +38,7 @@ export function compileFaculties(prompt){
  if(relations.length)hints.push('REASONING: consider alternative hypotheses and testable relations before concluding; derived relations are tentative, never independent evidence.');
  if(prompt.reflective_goal && typeof prompt.reflective_goal==='object'&&!(prompt.cognition_policy?.mode==='ADAPTIVE'&&prompt.cognition_policy.observer===false&&Array.isArray(control.needs)&&control.needs.length===0&&!gaps.length&&!concepts.length&&!stakeholders.length&&!relations.length&&!f.long_horizon&&Number(control.unresolved_conflicts)===0&&Number(control.stale_sources)===0))
   hints.push('OBSERVER: before returning, check that the answer addresses the actual user question and qualifies unsupported claims; do not expose a reasoning trace.');
- return {schema:'ikant-provider-faculty-directions/1',priority,faculties:unique(hints),contributions:unique(hints).map(x=>x.split(':',1)[0]),provenance:'EXISTING_IKANT_DECISION_DATA_NOT_EXTERNAL_PROOF'};
+ return {schema:'ikant-provider-faculty-directions/1',priority,faculties:unique(hints),contributions:unique(hints.map(x=>x.split(':',1)[0])),provenance:'EXISTING_IKANT_DECISION_DATA_NOT_EXTERNAL_PROOF'};
 }
 export function buildResponseRequest(prompt,{arm='IKANT'}={}){
  if(!['IKANT','LLM_ONLY'].includes(arm))throw Error('IKANT_UNKNOWN_ARM');

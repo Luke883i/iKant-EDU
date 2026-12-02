@@ -201,5 +201,276 @@
       "EPISTEMIC_REVISION"
     ],
     "canonical_promotions": 0
-  }
+  },
+  "responsibilities": [
+    {
+      "id": "g_affect",
+      "family": "GOLD",
+      "owner": "src/core.mjs#appraiseInteraction",
+      "oracle": "test/e2e.test.mjs#GOLD g_affect",
+      "negative": "Changing affect changes tone or attention but not claim strength or permission.",
+      "scope": "CONSTITUTIVE",
+      "external": false
+    },
+    {
+      "id": "g_counterfactual",
+      "family": "GOLD",
+      "owner": "src/core.mjs#evaluateCausalLesion",
+      "oracle": "test/e2e.test.mjs#GOLD g_counterfactual",
+      "negative": "STRUCTURAL is not DECISION; DECISION is not CONTROL without paired outcomes.",
+      "scope": "CONSTITUTIVE",
+      "external": false
+    },
+    {
+      "id": "g_decompose",
+      "family": "GOLD",
+      "owner": "src/core.mjs#decomposeIntent",
+      "oracle": "test/e2e.test.mjs#GOLD g_decompose",
+      "negative": "Ablating decomposition on complex tasks changes answer quality or decomposition is unnecessary.",
+      "scope": "CONSTITUTIVE",
+      "external": false
+    },
+    {
+      "id": "g_edu",
+      "family": "GOLD",
+      "owner": "src/core.mjs#cognitiveTurn",
+      "oracle": "test/e2e.test.mjs#GOLD g_edu",
+      "negative": "First user question is answered without consent/selection, and no host claims absent Node execution.",
+      "scope": "CONSTITUTIVE",
+      "external": false
+    },
+    {
+      "id": "g_evidence",
+      "family": "GOLD",
+      "owner": "src/core.mjs#addEvidence",
+      "oracle": "test/e2e.test.mjs#GOLD g_evidence",
+      "negative": "Repeat one uncorroborated statement: independent evidence count must not rise.",
+      "scope": "CONSTITUTIVE",
+      "external": false
+    },
+    {
+      "id": "g_intent",
+      "family": "GOLD",
+      "owner": "src/core.mjs#understandIntent",
+      "oracle": "test/e2e.test.mjs#GOLD g_intent",
+      "negative": "Interpretations never become user-approved actions or external facts.",
+      "scope": "CONSTITUTIVE",
+      "external": false
+    },
+    {
+      "id": "g_memory",
+      "family": "GOLD",
+      "owner": "src/core.mjs#forgetMemory",
+      "oracle": "test/e2e.test.mjs#GOLD g_memory",
+      "negative": "Deleting a memory revokes unsupported derived claims, not unrelated facts.",
+      "scope": "CONSTITUTIVE",
+      "external": false
+    },
+    {
+      "id": "g_reticulum",
+      "family": "GOLD",
+      "owner": "src/core.mjs#evaluateCausalLesion",
+      "oracle": "test/e2e.test.mjs#GOLD g_reticulum",
+      "negative": "Ablating relevance/counterfactual update changes downstream selection but never evidence truth.",
+      "scope": "CONSTITUTIVE",
+      "external": false
+    },
+    {
+      "id": "g_revision",
+      "family": "GOLD",
+      "owner": "src/core.mjs#addEvidence",
+      "oracle": "test/e2e.test.mjs#GOLD g_revision",
+      "negative": "Contradict a claim: unresolved conflict stays visible; prior event is not silently overwritten.",
+      "scope": "CONSTITUTIVE",
+      "external": false
+    },
+    {
+      "id": "g_self",
+      "family": "GOLD",
+      "owner": "src/core.mjs#cognitiveTurn",
+      "oracle": "test/e2e.test.mjs#GOLD g_self",
+      "negative": "Missing sensor receipt remains no-body; recurrence must affect a real consumer.",
+      "scope": "CONSTITUTIVE",
+      "external": false
+    },
+    {
+      "id": "x_causal_control",
+      "family": "GOLD",
+      "owner": "src/core.mjs#labCausalComparison",
+      "oracle": "test/e2e.test.mjs#GOLD x_causal_control",
+      "negative": "Structural or decision difference is promoted to CONTROL without paired world evidence.",
+      "scope": "CONDITIONAL",
+      "external": true
+    },
+    {
+      "id": "x_cohost",
+      "family": "GOLD",
+      "owner": "src/core.mjs#goldReality",
+      "oracle": "test/e2e.test.mjs#GOLD x_cohost",
+      "negative": "A UI label or prompt is mistaken for independent native participant lease.",
+      "scope": "CONDITIONAL",
+      "external": true
+    },
+    {
+      "id": "x_dialogic",
+      "family": "GOLD",
+      "owner": "src/core.mjs#cognitiveTurn",
+      "oracle": "test/e2e.test.mjs#GOLD x_dialogic",
+      "negative": "A corrected user preference is forgotten within visible chat or fabricated across sessions.",
+      "scope": "BOUNDED",
+      "external": false
+    },
+    {
+      "id": "x_relational",
+      "family": "GOLD",
+      "owner": "src/core.mjs#relationalStyle",
+      "oracle": "test/e2e.test.mjs#GOLD x_relational",
+      "negative": "Affect raises source credibility or infers/stores a lasting user trait.",
+      "scope": "CONDITIONAL",
+      "external": false
+    },
+    {
+      "id": "x_synaptic",
+      "family": "GOLD",
+      "owner": "src/core.mjs#retrieveGraph",
+      "oracle": "test/e2e.test.mjs#GOLD x_synaptic",
+      "negative": "Search gains no accuracy over FTS or returns an unsupported source.",
+      "scope": "CONDITIONAL",
+      "external": false
+    },
+    {
+      "id": "x_temporal",
+      "family": "GOLD",
+      "owner": "src/core.mjs#assessFreshness",
+      "oracle": "test/e2e.test.mjs#GOLD x_temporal",
+      "negative": "Time-stale observation is presented as current, or a speculative schedule is executed without approval.",
+      "scope": "CONDITIONAL",
+      "external": false
+    },
+    {
+      "id": "x_value_levels",
+      "family": "GOLD",
+      "owner": "src/core.mjs#goldReality",
+      "oracle": "test/e2e.test.mjs#GOLD x_value_levels",
+      "negative": "Green unit tests are used as proof of actual ChatGPT hosting or benefit.",
+      "scope": "CONSTITUTIVE",
+      "external": false
+    },
+    {
+      "id": "r8_semantic",
+      "family": "R8",
+      "owner": "src/faculties.mjs#semanticConcepts + src/core.mjs#retrieveGraph",
+      "oracle": "R8 SEMANTIC:",
+      "scope": "FINITE_BILINGUAL_TAXONOMY_NOT_OPEN_GENERALIZATION",
+      "source_gold": [
+        "g_intent",
+        "x_synaptic",
+        "g_reticulum"
+      ]
+    },
+    {
+      "id": "r8_procedural",
+      "family": "R8",
+      "owner": "src/faculties.mjs#updateProcedural + src/core.mjs#cognitiveTurn",
+      "oracle": "R8 PROCEDURAL:",
+      "scope": "ATTRIBUTED_FEEDBACK_NOT_WORLD_LEARNING",
+      "source_gold": [
+        "g_self",
+        "g_revision",
+        "g_reticulum"
+      ]
+    },
+    {
+      "id": "r8_media",
+      "family": "R8",
+      "owner": "src/faculties.mjs#perceiveMedia + src/core.mjs#cognitiveTurn",
+      "oracle": "R8 PERCEPTION:",
+      "scope": "PIXEL_AND_WAVEFORM_ONLY_NO_OBJECT_OR_SPEECH_RECOGNITION",
+      "source_gold": [
+        "g_self",
+        "g_evidence",
+        "x_value_levels"
+      ]
+    },
+    {
+      "id": "r8_social",
+      "family": "R8",
+      "owner": "src/faculties.mjs#inferSocialContext + src/core.mjs#evaluateCausalLesion",
+      "oracle": "R8 SOCIAL:",
+      "scope": "EXPLICIT_ROLES_ONLY_NO_PERSON_PROFILING",
+      "source_gold": [
+        "x_relational",
+        "g_decompose",
+        "g_affect"
+      ]
+    },
+    {
+      "id": "r8_horizon",
+      "family": "R8",
+      "owner": "src/faculties.mjs#proposeLongHorizon + src/core.mjs#evaluateCausalLesion",
+      "oracle": "R8 HORIZON:",
+      "scope": "NO_BACKGROUND_EXECUTION_OR_MATERIAL_AUTONOMY",
+      "source_gold": [
+        "g_decompose",
+        "x_temporal",
+        "g_intent"
+      ]
+    },
+    {
+      "id": "r9_horizon",
+      "family": "R9",
+      "owner": "src/faculties.mjs#deriveEpistemicHorizon + src/core.mjs#integrateCognitiveFrame",
+      "oracle": "R9 HORIZON:",
+      "scope": "CALLER_SOURCE_ATTRIBUTED_NO_INDEPENDENT_WORLD_ORACLE",
+      "source_gold": [
+        "g_intent",
+        "g_evidence",
+        "g_revision"
+      ]
+    },
+    {
+      "id": "r9_composition",
+      "family": "R9",
+      "owner": "src/faculties.mjs#deriveConceptRelations + src/core.mjs#formatFallback",
+      "oracle": "R9 COMPOSITION:",
+      "scope": "FINITE_SEMANTIC_HYPOTHESIS_NOT_NEW_EVIDENCE",
+      "source_gold": [
+        "g_reticulum",
+        "x_synaptic",
+        "g_counterfactual"
+      ]
+    },
+    {
+      "id": "r9_social",
+      "family": "R9",
+      "owner": "src/faculties.mjs#deriveStakeholderQuestions + src/core.mjs#integrateCognitiveFrame",
+      "oracle": "R9 SOCIAL:",
+      "scope": "EXPLICIT_ROLES_UNVERIFIED_HUMAN_INTERESTS",
+      "source_gold": [
+        "x_relational",
+        "g_affect",
+        "g_decompose"
+      ]
+    },
+    {
+      "id": "r9_adaptation",
+      "family": "R9",
+      "owner": "src/faculties.mjs#updateProcedural + reviseLongHorizon; src/server.mjs#ikant_replan_preview",
+      "oracle": "R9 PROCEDURAL:",
+      "scope": "ATTRIBUTED_FEEDBACK_AND_MANUAL_CHECKPOINTS_NOT_WORLD_LEARNING",
+      "source_gold": [
+        "g_self",
+        "x_temporal",
+        "g_revision"
+      ]
+    }
+  ],
+  "checklist": [
+    "Acquire authentic checkout and verify base and exact historical pins",
+    "Run roadmap-alignment prepare and verify against actual PR base",
+    "Replay audit counterexamples and compare effective answers",
+    "Run native local lifecycle, surface parity, official handoff, census and full global CI",
+    "Separate independent blinded evaluation from fixture evidence",
+    "No external admission or canonical promotion without necessary AND leaves"
+  ]
 }

@@ -1,6 +1,11 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {readFileSync} from 'node:fs';
+import {readFileSync,mkdtempSync,rmSync} from 'node:fs';
+import {join} from 'node:path';
+import {tmpdir} from 'node:os';
+import {StateVault} from '../src/store.mjs';
+import {createSessionChatRuntime} from '../src/session-chat.mjs';
+import {createMcpRuntime} from '../src/server.mjs';
 import {cognitiveTurn,initialState,addEvidence,parseDialogueKnowledge,verifyLocalTurnReceipt,retractSourceFamily} from '../src/core.mjs';
 import {compileFaculties,buildResponseRequest} from '../src/openai-responses.mjs';
 import {createHash} from 'node:crypto';
@@ -60,6 +65,7 @@ test('Complete cognition: joint obligations reach the actual compiler',()=>withM
  const x=await turn(state,'Plan the project for customers and employees over the next 12 months; consider cost and risk.',{provider:async p=>{wire=buildResponseRequest(p);return 'The project plan needs fresh evidence, stakeholder review and verifiable milestones.';}});
  for(const obligation of ['CONFLICT_RESOLUTION','FRESH_SOURCE','MULTI_STAKEHOLDER_IMPACT','LONG_HORIZON_CHECKPOINT_APPROVAL'])assert.ok(x.result.integration.needs.includes(obligation),obligation);
  for(const instruction of [/contradictory attributed claims/,/time-sensitive evidence as stale/,/stakeholder interests/,/verifiable checkpoints/])assert.match(wire.modelInstructions,instruction);
+ assert.equal(new Set(wire.contributions).size,wire.contributions.length);
  assert.equal(x.result.integration.cognition_policy.mode,'COMPLETE');
  assert.deepEqual(x.result.integration.cognition_policy.mandatory,x.result.integration.needs);
  const context={user:'Recall',context:[{text:'A'.repeat(250)+'IMPORTANT_TAIL'}]};
@@ -108,4 +114,29 @@ test('Cognition complete contract retains all acceptance leaves and scientific b
  assert.equal(c.science.w5.min_cases,100);assert.equal(c.science.w5.uplift_min,.25);
  assert.equal(c.science.noninferiority_margin,.10);
  assert.ok(c.leaves.filter(x=>x.id.startsWith('E.')).every(x=>x.status==='BLOCKED_EXTERNAL'));
+});
+
+test('Complete and adaptive cognition: local durable surface parity',async t=>{
+ t.mock.timers.enable({apis:['Date'],now:new Date(now)});
+ for(const mode of ['COMPLETE','ADAPTIVE'])await withMode(mode,async()=>{
+  const d=mkdtempSync(join(tmpdir(),'ikant-complete-'));const x=new StateVault({dbPath:join(d,'chat.db')}),y=new StateVault({dbPath:join(d,'mcp.db')});
+  const h=createSessionChatRuntime({vault:x,principal:'local',allowDurable:true,allowAdvanced:true}),m=createMcpRuntime({vault:y,principal:'local',allowPersistentWrites:true});
+  try{
+   for(const [i,text,remember,expected] of [[0,en,true,null],[1,mid,true,null],[2,query,false,'DERIVED'],[3,neg,true,null],[4,query,false,'CONTESTED']]){
+    const args={text,requestId:'k'+i,session:'default',...(remember?{remember:true}:{persist:true})};
+    const a=await (remember?h.advancedTurn(args):h.turn(args)),b=await m.callTool('ikant_turn',args);
+    assert.equal(a.answer,b.answer);assert.deepEqual(a.receipt,b.receipt);
+    if(expected==='DERIVED')assert.match(a.answer,/supported derivation exists/);
+    if(expected==='CONTESTED')assert.match(a.answer,/conclusion is contested/);
+   }
+   assert.deepEqual(x.load('local','default'),y.load('local','default'));
+  }finally{h.close();y.close();rmSync(d,{recursive:true,force:true});}
+ });
+});
+test('Cognition catalog maps each existing ontology responsibility without inventing authority',()=>{
+ const c=JSON.parse(readFileSync(new URL('../contracts/complete-cognition.json',import.meta.url),'utf8')),o=JSON.parse(readFileSync(new URL('../ontology.json',import.meta.url),'utf8'));
+ const rows=[...o.gold,...o.r8_faculties,...o.r9_mined_gold];
+ assert.equal(c.responsibilities.length,26);assert.equal(new Set(c.responsibilities.map(x=>x.id)).size,26);
+ for(const row of rows){const x=c.responsibilities.find(x=>x.id===row.id);assert.equal(x.owner,row.consumer);assert.equal(x.oracle,row.oracle);}
+ assert.equal(c.owners.added_writers,0);assert.equal(c.owners.added_executives,0);
 });
