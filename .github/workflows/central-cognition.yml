@@ -1,0 +1,37 @@
+name: Complete Cognition Assurance
+on:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  cognition:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    outputs:
+      summary: ${{ steps.campaign.outputs.summary }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci --ignore-scripts
+      - name: Native cognition and actual answer contrasts
+        run: node --test test/complete-cognition.test.mjs
+      - name: Generated joint duty contrasts
+        id: campaign
+        shell: bash
+        run: |
+          set -o pipefail
+          node scripts/complete-cognition-campaign.mjs | tee "$RUNNER_TEMP/complete-cognition.log"
+          grep -o 'COMPLETE_COGNITION [0-9/]*' "$RUNNER_TEMP/complete-cognition.log" | sed 's/COMPLETE_COGNITION /summary=/' >> "$GITHUB_OUTPUT"
+      - name: Physical lesions and neutral restoration
+        run: node scripts/complete-cognition-falsify.mjs
+  witness:
+    needs: cognition
+    name: "Complete cognition generated cases ${{ needs.cognition.outputs.summary }}"
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo 'Bounded source and runtime assurance, not independent utility or rollout.'

@@ -1,0 +1,205 @@
+{
+  "schema": "ikant-complete-cognition/1",
+  "logic": "AND",
+  "base": "7523774dac35d007602c4cd0a7d692b4df76bb21",
+  "reference": "COMPLETE",
+  "abstract_dod": "Full functional cognition through optimal calibrated integration of existing cognitive responsibilities in the central thinking self; one coherent evidence decision and actual answer; noninferiority supports ordinary adoption, superiority remains an independent scientific outcome.",
+  "production_admission": "NOT_AUTHORIZED",
+  "activation": {
+    "named_dialogue": "COMPLETE when existing dialogue and composition opt-ins are ON, unless explicit LEGACY",
+    "general": "IKANT_COGNITION_MODE=COMPLETE or ADAPTIVE",
+    "default": "LEGACY for other turns; joint compiler fixes remain active",
+    "rollback": "IKANT_COGNITION_MODE=LEGACY; existing dialogue switches remain authoritative; revert compiler and source changes if necessary"
+  },
+  "scope": "Existing bounded named models, joint compiler, exact addition repair oracle, optional observer experiment. No open-domain truth oracle.",
+  "owners": {
+    "core": "src/core.mjs",
+    "provider": "src/openai-responses.mjs",
+    "writer": "src/store.mjs",
+    "focus_authority": "src/decision-control-admission.mjs",
+    "catalog": "ontology.json",
+    "gold": 17,
+    "r8": 5,
+    "r9": 4,
+    "added_writers": 0,
+    "added_providers": 0,
+    "added_executives": 0
+  },
+  "leaves": [
+    {
+      "id": "S.IDENTITY",
+      "title": "Source identity",
+      "kind": "SOURCE",
+      "status": "PENDING_NATIVE",
+      "positive": "Pinned BASE, current tree, native runner, canonical gap reconciliation",
+      "negative": "Forged predecessor or base is rejected",
+      "metric": "0 undisclosed transitions; packet verifies"
+    },
+    {
+      "id": "S.OWNERS",
+      "title": "Complete cognitive responsibilities",
+      "kind": "SOURCE",
+      "status": "PENDING_NATIVE",
+      "positive": "Map 17 Gold, 5 R8 and 4 R9 to actual owners, decision and answer consumers",
+      "negative": "Missing or duplicate owner; false external capability",
+      "metric": "26/26 mapped; one core and writer"
+    },
+    {
+      "id": "S.PROTOCOL",
+      "title": "Prospective evaluation",
+      "kind": "SOURCE",
+      "status": "PENDING_NATIVE",
+      "positive": "Freeze comparator arms, scoring, margins, tasks and cost accounting",
+      "negative": "Post-hoc margin or label leakage",
+      "metric": "Preregistered independent evaluation protocol"
+    },
+    {
+      "id": "T.SEMANTIC_SCOPE",
+      "title": "Epistemic relevance",
+      "kind": "TARGET_RUNTIME",
+      "status": "PENDING_NATIVE",
+      "positive": "Named query resolves one structured conclusion; source families, freshness, revocation and unsupported qualifiers",
+      "negative": "Foreign evidence and unsupported reported or temporal qualifiers",
+      "metric": "0 critical scope violations in declared tests"
+    },
+    {
+      "id": "T.JOINT_FRAME",
+      "title": "Central reconciliation",
+      "kind": "TARGET_RUNTIME",
+      "status": "PENDING_NATIVE",
+      "positive": "Same proof drives mode, evidence frame, regulation, and answer",
+      "negative": "Contested answer with ANSWER mode, unknown without obligation",
+      "metric": "0 contradictory projections in declared scope"
+    },
+    {
+      "id": "T.EFFECTIVE_CONSUMER",
+      "title": "Joint answer obligations",
+      "kind": "TARGET_RUNTIME",
+      "status": "PENDING_NATIVE",
+      "positive": "Freshness, conflict, planning, social controls coexist in actual provider wire; complete authorized memory within bound",
+      "negative": "Priority masks mandatory instructions, unauthorized memory",
+      "metric": "100% declared mandatory obligations delivered; no silent truncation within 4096 x 6"
+    },
+    {
+      "id": "T.REVISION",
+      "title": "Semantic revision",
+      "kind": "TARGET_RUNTIME",
+      "status": "PENDING_NATIVE",
+      "positive": "Bounded addition oracle can repair objectively wrong answer; unknown oracle retains baseline in new modes",
+      "negative": "Lexical overlap admits worse answer; correct repair denied in supported arithmetic domain",
+      "metric": "0 unsupported adoptions in declared oracle; track false refusals separately"
+    },
+    {
+      "id": "T.CAUSAL",
+      "title": "Actual answer contrast",
+      "kind": "TARGET_RUNTIME",
+      "status": "PENDING_NATIVE",
+      "positive": "Same-state complete/adaptive and legacy comparisons; provider wire and answer observed",
+      "negative": "Mode label or prompt alone asserted as benefit",
+      "metric": "Scoped paired outcomes; independent quality still open"
+    },
+    {
+      "id": "T.POLICY",
+      "title": "Selective admission",
+      "kind": "TARGET_RUNTIME",
+      "status": "PENDING_NATIVE",
+      "positive": "Complete reference; optional observer omitted only in simple no-obligation stratum; explicit experiment",
+      "negative": "Mandatory obligation pruned, activation forged, wrong scope",
+      "metric": "0 critical coverage losses; measured instruction bytes only"
+    },
+    {
+      "id": "T.TRANSPORT",
+      "title": "One core and rollback",
+      "kind": "TARGET_RUNTIME",
+      "status": "PENDING_NATIVE",
+      "positive": "Session-chat/MCP target-native parity, replay, consent, no extra writer",
+      "negative": "Cross-surface mismatch or new authority",
+      "metric": "Native parity and historical gates; rollback LEGACY"
+    },
+    {
+      "id": "T.FALSIFY",
+      "title": "Native assurance",
+      "kind": "TARGET_RUNTIME",
+      "status": "PENDING_NATIVE",
+      "positive": "Positive preimage, physical lesion and restored preimage; full CI and census",
+      "negative": "Surviving critical lesion, stale handoff",
+      "metric": "0 survivors in named campaign; CI exact HEAD"
+    },
+    {
+      "id": "E.UTILITY",
+      "title": "Independent noninferiority and superiority",
+      "kind": "EXTERNAL",
+      "status": "BLOCKED_EXTERNAL",
+      "positive": "Blinded actual answers vs same-model, memory-matched, PR84, complete/adaptive; preserve six-arm W5",
+      "negative": "Self-scored synthetic cases passed as independent evidence",
+      "metric": "Noninferiority lower CI > -0.10; W5 thresholds unchanged"
+    },
+    {
+      "id": "E.CALIBRATION",
+      "title": "Independent calibration",
+      "kind": "EXTERNAL",
+      "status": "BLOCKED_EXTERNAL",
+      "positive": "Held-out feedback, confidence and abstention evaluated against external labels",
+      "negative": "Caller feedback passed as world truth",
+      "metric": "Brier and ECE reported by stratum; margins preregistered"
+    },
+    {
+      "id": "E.ADMISSION",
+      "title": "Authorized product rollout",
+      "kind": "EXTERNAL",
+      "status": "BLOCKED_EXTERNAL",
+      "positive": "Noninferiority, no critical regression, cost/safety and operator scope accepted",
+      "negative": "Default unauthorized rollout or claim of scientific superiority",
+      "metric": "Owner decision with rollback and independent evidence"
+    }
+  ],
+  "science": {
+    "status": "PREREGISTRATION_PROPOSAL_NOT_EXECUTED",
+    "w5": {
+      "min_cases": 100,
+      "utility_mean_min": 3.4,
+      "utility_ci_lower_min": 3.2,
+      "uplift_min": 0.25,
+      "uplift_ci_lower_strict_gt": 0.1,
+      "critical_regressions": 0,
+      "arms": [
+        "LLM_ONLY",
+        "IKANT_ALL",
+        "IKANT_NO_SOCIAL",
+        "IKANT_NO_PLANNING",
+        "IKANT_NO_BOTH",
+        "RAG_MEMORY_MATCHED"
+      ]
+    },
+    "additional": [
+      "PR84_FROZEN",
+      "SIMPLE_DETERMINISTIC",
+      "IKANT_ADAPTIVE",
+      "PLACEBO"
+    ],
+    "noninferiority_margin": 0.1,
+    "natural_roots_proposed": 400,
+    "critical_roots_proposed": 300,
+    "cost_reduction_proposed": 0.15,
+    "analysis": "Paired randomized blinded tasks, split by independent root, two raters and adjudication, fixed same model/resources, report intervals, unsupported acceptance, false refusal, latency, tokens, calibration and critical failures; lack of significance is not noninferiority. No real-provider utility results claimed."
+  },
+  "campaigns": {
+    "generated_compiler_cases": 100000,
+    "physical_scope": "Independent source lesions, not generated state masks",
+    "external": "NOT_RUN"
+  },
+  "roadmap": {
+    "canonical": "contracts/canonical-roadmap.json",
+    "global_first_open": "K1.REVIEW",
+    "selected": [
+      "COGNITIVE_UTILITY",
+      "ADAPTIVE_ADMISSION"
+    ],
+    "prerequisites": [
+      "DIALOGUE_ABSTRACTION",
+      "COGNITIVE_CONTINUITY",
+      "EPISTEMIC_REVISION"
+    ],
+    "canonical_promotions": 0
+  }
+}
