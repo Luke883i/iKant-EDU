@@ -72,7 +72,7 @@ for(let i=0;i<N;i++){
 // a finite comparison of alternative policies, NOT 100 production architectures.
 const admissions=['strict','hypothesis','quote','both','all'],retrievals=['scoped','all','last','direct','ignore-revocation'],revisions=['preserve','overwrite','ignore-negative','abstain'];
 function policy(p,scenario){
- const admitted=scenario.kind==='assertion'||(scenario.kind==='hypothesis'&&['hypothesis','both','all'].includes(p.a))||(scenario.kind==='quote'&&['quote','both','all'].includes(p.a))||(scenario.kind==='ambiguous'&&p.a==='all');
+ const admitted=p.a!=='reject-all'&&(scenario.kind==='assertion'||(scenario.kind==='hypothesis'&&['hypothesis','both','all'].includes(p.a))||(scenario.kind==='quote'&&['quote','both','all'].includes(p.a))||(scenario.kind==='ambiguous'&&p.a==='all'));
  if(scenario.stage==='admission')return admitted;
  if(!admitted)return 'UNKNOWN';
  if(p.r==='abstain')return 'UNKNOWN';

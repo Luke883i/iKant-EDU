@@ -21,9 +21,10 @@ async function turn(state,text,id,remember=false){const r=await cognitiveTurn({t
 test('Dialogue knowledge abstraction and negative boundaries',()=>{
  assert.deepEqual(parseDialogueKnowledge(a),{kind:'ASSERTION',statements:['In model lab, service depends on supplier.']});
  assert.deepEqual(parseDialogueKnowledge(b),{kind:'ASSERTION',statements:['In model lab, supplier depends on cloud.']});
+ assert.deepEqual(parseDialogueKnowledge('Nel modello lab, il servizio si appoggia al fornitore; il fornitore ha bisogno del cloud.'),{kind:'ASSERTION',statements:['In model lab, servizio depends on fornitore.','In model lab, fornitore depends on cloud.']});
  assert.deepEqual(parseDialogueKnowledge(n),{kind:'ASSERTION',statements:['In model lab, supplier does not depend on cloud.']});
  assert.deepEqual(parseDialogueKnowledge('In model lab, service needs supplier; supplier requires cloud.'),{kind:'ASSERTION',statements:['In model lab, service depends on supplier.','In model lab, supplier depends on cloud.']});
- for(const bad of ['If service relies on supplier.','In model lab, if service relies on supplier.','In model lab, service might rely on supplier.','In model lab, "service relies on supplier".','In model lab, service relies on supplier or cloud.','In model lab, service relies on supplier; maybe supplier relies on cloud.','In model lab, service relies on service.','In model lab, Alice said service relies on supplier.'])assert.equal(parseDialogueKnowledge(bad),null,bad);
+ for(const bad of ['If service relies on supplier.','In model lab, if service relies on supplier.','In model lab, service might rely on supplier.','In model lab, "service relies on supplier".','In model lab, service relies on supplier or cloud.','In model lab, service relies on supplier; maybe supplier relies on cloud.','In model lab, service relies on service.','In model lab, Alice said service relies on supplier.','In model lab, Alice reports service relies on supplier.','In model lab, service relies on supplier; everything is green.','In model lab, service needs supplier relies on cloud.'])assert.equal(parseDialogueKnowledge(bad),null,bad);
 });
 test('Dialogue knowledge consent and rollback',()=>modes('ON','ON',async()=>{
  const off=await modes('OFF','ON',()=>turn(null,a,'off',true));assert.equal(Object.keys(off.state.claims).length,0);
@@ -47,9 +48,10 @@ test('Dialogue knowledge longitudinal actual answers, scope and revision',()=>mo
  assert.equal(status((await turn(restored.state,q,'q4')).result.answer),'CONTESTED');
  const clean=retractSourceFamily(restored.state,{sourceFingerprint:sha(n)},P,S).state;
  assert.equal(status((await turn(clean,q,'q5')).result.answer),'DERIVED');
- assert.equal(answerDialogueKnowledge(initialState(P,S),q,NOW)?.includes('do not determine'),true);
+ assert.equal(answerDialogueKnowledge(initialState(P,S),q,NOW)?.includes('does not determine'),true);
 }));
-test('Dialogue knowledge local durable surface parity',()=>modes('ON','ON',async()=>{
+test('Dialogue knowledge local durable surface parity',t=>modes('ON','ON',async()=>{
+ t.mock.timers.enable({apis:['Date'],now:new Date(NOW)});
  const d=mkdtempSync(join(tmpdir(),'ikant-dialogue-'));const x=new StateVault({dbPath:join(d,'chat.db')}),y=new StateVault({dbPath:join(d,'mcp.db')});
  const h=createSessionChatRuntime({vault:x,principal:P,allowDurable:true,allowAdvanced:true}),m=createMcpRuntime({vault:y,principal:P,allowPersistentWrites:true});
  try{
