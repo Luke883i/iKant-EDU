@@ -1,0 +1,84 @@
+{
+  "schema": "ikant-cognitive-strategy-revision-seed/1",
+  "status": "DEFERRED_SEED_NOT_IMPLEMENTED",
+  "authority": 0,
+  "logic": "AND",
+  "activation": {
+    "default": "OFF",
+    "auto_admission": false,
+    "implemented": false
+  },
+  "source_base": "614c6e7a415cbefbed3fddb05790ac05bd1265f3",
+  "source_tree": "d1f8b3c6534ff2ca9a47a7f4e50a3f18802a0020",
+  "canonical_successor": "ADAPTIVE_ADMISSION",
+  "preconditions": [
+    "Reconcile actual merged base, native CI, remaining canonical dependencies and local utility scope",
+    "Version historical verification before recall change",
+    "Human owner authorizes bounded scope; independent qualification where required"
+  ],
+  "abstract_dod": "Rendere iKant capace di riconoscere quali proprie responsabilità cognitive contribuiscono effettivamente alla qualità delle inferenze, delle decisioni e delle risposte, diagnosticando le insufficienze delle proprie strategie e derivando alternative falsificabili. Qualificare e adottare soltanto strategie migliori o non inferiori con benefici verificabili, senza autoapprovazione.",
+  "owners": [
+    "src/core.mjs::evaluateCentralCoherence",
+    "src/core.mjs::evaluateCausalLesion",
+    "src/core.mjs::deriveSelfRegulation",
+    "src/core.mjs::recurrentReflection",
+    "src/core.mjs::verifyLocalTurnReceipt",
+    "existing proof and decision-control owners"
+  ],
+  "budget": {
+    "new_runtime_modules": 0,
+    "new_executives": 0,
+    "new_writers": 0,
+    "new_providers": 0,
+    "new_persisted_fields": 0,
+    "extra_recurring_full_turns": 0,
+    "extra_lesion_evaluations_for_monitor": 0
+  },
+  "leaves": [
+    {
+      "id": "S",
+      "status": "NOT_RUN",
+      "oracle": "Exact Git base, qualified utility and historical epochs",
+      "falsifier": "Stale base, rejected historic receipt"
+    },
+    {
+      "id": "D",
+      "status": "NOT_RUN",
+      "oracle": "Same-state diagnostic dimensions; preablated and admission-confounded explicit",
+      "falsifier": "Mode-only or confounded attribution"
+    },
+    {
+      "id": "Q",
+      "status": "NOT_RUN",
+      "oracle": "Actual response/inference/decision scoring vs competent comparators; equal resources; no critical regressions",
+      "falsifier": "Prompt or effect mistaken for quality; pooled masking"
+    },
+    {
+      "id": "V",
+      "status": "NOT_RUN",
+      "oracle": "Frozen alternatives and independent heldout evaluation; budget and rollback",
+      "falsifier": "Self-scored promotion or hidden cost"
+    },
+    {
+      "id": "R",
+      "status": "NOT_RUN",
+      "oracle": "Version-safe replay and next-turn state continuity",
+      "falsifier": "Old receipt rejected, hidden write"
+    },
+    {
+      "id": "H",
+      "status": "NOT_RUN",
+      "oracle": "If source changes review prompt, OneShell mandatory verified logo, manual handoff and consumer pins",
+      "falsifier": "Unverified logo/rendering or stale handoff"
+    }
+  ],
+  "external": "BLOCKED_EXTERNAL",
+  "rollback": "OFF or LEGACY; revert exact successor; no migration",
+  "proposals": [
+    "monitor.patch: preferred bounded diagnostic shadow candidate; not adopted",
+    "semantic.patch: narrow lexical candidate; separate review",
+    "recall.patch: blocked by 16 old receipt failures",
+    "Preserve actual alternate proof witness using already computed result; not implemented"
+  ],
+  "prohibition": "No autonomous code rewriting, no automatic approval, no universal superiority claim."
+}

@@ -1,0 +1,36 @@
+name: Cognitive utility bounded research
+on:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  qualify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.16.0'
+      - name: Replay frozen pre-PR and refined policy
+        env:
+          PR_BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: python3 research/cognitive-utility/replay-qualification.py
+      - name: Reconcile current candidate
+        env:
+          PR_BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          node scripts/roadmap-alignment.mjs --snapshot
+          node scripts/roadmap-alignment.mjs --inventory > "$RUNNER_TEMP/roadmap-inventory.json"
+          node scripts/roadmap-alignment.mjs --verify --base="$PR_BASE_SHA"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: bounded-cognitive-utility-evidence
+          path: |
+            ${{ runner.temp }}/cognitive-utility-evidence
+            ${{ runner.temp }}/roadmap-inventory.json
+          retention-days: 7

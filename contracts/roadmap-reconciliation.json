@@ -1,70 +1,74 @@
 {
   "schema": "ikant-roadmap-reconciliation/1",
-  "base_head": "220763f0860d4e75422291bb6ad2563639e6079e",
+  "base_head": "614c6e7a415cbefbed3fddb05790ac05bd1265f3",
   "benchmark_blob": "4a8f5eaadbd49f91d8dd05fd2c691b5f6b9f9416",
   "candidate_blob": "4a8f5eaadbd49f91d8dd05fd2c691b5f6b9f9416",
   "source_status": "SESSION_PROPOSAL_REPORTED",
-  "origin": "Owner request after verified PR88 merge: qualify bounded counterfactual epistemic revision and review manual prompt, OneShell and handoff, with mandatory canonical logo. Independent preparation; canonical order and all gaps retained.",
+  "origin": "Owner-authorized bounded cognitive utility qualification after PR89 merge. Preserve pre-PR research and counterexamples; no product activation or external acceptance.",
   "authority": "PROPOSAL_ONLY_NO_APPROVAL",
   "relay": "REQUIRED_NOT_ATTESTED",
-  "selected": "EPISTEMIC_REVISION",
-  "next_action": "Run candidate native and inherited CI, reconcile census from the exact candidate runner, review independently; no production admission or global closure.",
+  "selected": "COGNITIVE_UTILITY",
+  "next_action": "Qualify the exact candidate CI and census; preserve all independent gates. Only after owner review, consider the separately deferred cognitive strategy revision.",
   "session": {
-    "global": [],
+    "global": [
+      {
+        "id": "K0",
+        "status": "PASS_SCOPED"
+      },
+      {
+        "id": "K1",
+        "status": "OPEN"
+      },
+      {
+        "id": "K2",
+        "status": "BLOCKED_EXTERNAL"
+      },
+      {
+        "id": "K3",
+        "status": "NOT_DEPLOYED"
+      },
+      {
+        "id": "K4",
+        "status": "NOT_CONNECTED"
+      },
+      {
+        "id": "K5",
+        "status": "BLOCKED_EXTERNAL"
+      }
+    ],
     "reticulum": [
       {
-        "id": "CRI_GO_LIVE_AND",
-        "logic": "AND",
-        "families": [
-          "S",
-          "K",
-          "T",
-          "R",
-          "C",
-          "V",
-          "X",
-          "N",
-          "O",
-          "A",
-          "E",
-          "D"
-        ],
-        "scope": "SESSION_PROPOSAL_NOT_CANONICAL_ADOPTION"
+        "id": "GLOBAL_STOP",
+        "first": "K1.REVIEW"
       }
     ],
     "local": [
       {
-        "id": "EPISTEMIC_REVISION",
-        "title": "Context-bound recurrent reflection and revision",
-        "needs": [],
-        "owner": "Existing core and procedural memory",
-        "positive": "A supported attributed inference is tested with exactly one additional proof after hypothetical source-family withdrawal, no actual revocation, provider, extra turn or writer; visible bounded answer and receipt.",
-        "negative": "Absent, stale, foreign or non-attributed family; no clean initial derivation; unauthorized profile; forged receipt; actual state mutation or duplicate turn.",
-        "rollback": "LEGACY and revert exact source successors",
-        "status": "PROPOSED"
+        "id": "DIALOGUE_ABSTRACTION",
+        "status": "PARTIAL_SCOPED"
       },
       {
         "id": "COGNITIVE_CONTINUITY",
-        "title": "One qualified profile and equal local access",
-        "needs": [
-          "EPISTEMIC_REVISION"
-        ],
-        "owner": "Existing core, session-chat, MCP and StateVault",
-        "positive": "Single explicit COMPLETE profile activates composition and consented dialogue; native receipt and state parity",
-        "negative": "OFF bypass, denied grants, divergent state, duplicate write",
-        "rollback": "Explicit OFF and LEGACY; no state migration",
+        "status": "PARTIAL_SCOPED"
+      },
+      {
+        "id": "EPISTEMIC_REVISION",
+        "status": "PARTIAL_SCOPED"
+      },
+      {
+        "id": "COGNITIVE_UTILITY",
+        "status": "LOCAL_RESEARCH_PASS_SCOPED_PRODUCT_OPEN"
+      },
+      {
+        "id": "ADAPTIVE_ADMISSION",
+        "status": "DEFERRED_SEED_NOT_IMPLEMENTED"
+      },
+      {
+        "id": "ARCHITECTURAL_CONTRACTION",
         "status": "PROPOSED"
       },
       {
         "id": "OPERATIONAL_DELIVERY",
-        "title": "Verified minimal manual handoff",
-        "needs": [
-          "COGNITIVE_CONTINUITY"
-        ],
-        "owner": "Existing handoff and Host",
-        "positive": "Exact candidate source lock ZIP, four setup files, local execution, prompt under 8000 bytes, canonical logo mandatory in OneShell before ESITO.",
-        "negative": "Stale ZIP, absent or unverified logo, false Host rendering claim, external delivery not witnessed.",
-        "rollback": "Rebuild source-bound artifact; retain external gates",
         "status": "BLOCKED_EXTERNAL"
       }
     ]
@@ -72,40 +76,99 @@
   "report": {
     "base_gaps": [
       {
-        "id": "REPO_ONLY:GLOBAL:K0",
-        "fields": []
+        "id": "DIFF:GLOBAL:K0",
+        "fields": [
+          "covers",
+          "needs",
+          "negative",
+          "oracle",
+          "owner",
+          "positive",
+          "rollback",
+          "scope",
+          "title"
+        ]
       },
       {
-        "id": "REPO_ONLY:GLOBAL:K1",
-        "fields": []
+        "id": "DIFF:GLOBAL:K1",
+        "fields": [
+          "covers",
+          "needs",
+          "negative",
+          "oracle",
+          "owner",
+          "positive",
+          "rollback",
+          "scope",
+          "title"
+        ]
       },
       {
-        "id": "REPO_ONLY:GLOBAL:K2",
-        "fields": []
+        "id": "DIFF:GLOBAL:K2",
+        "fields": [
+          "covers",
+          "needs",
+          "negative",
+          "oracle",
+          "owner",
+          "positive",
+          "rollback",
+          "scope",
+          "title"
+        ]
       },
       {
-        "id": "REPO_ONLY:GLOBAL:K3",
-        "fields": []
+        "id": "DIFF:GLOBAL:K3",
+        "fields": [
+          "covers",
+          "needs",
+          "negative",
+          "oracle",
+          "owner",
+          "positive",
+          "rollback",
+          "scope",
+          "title"
+        ]
       },
       {
-        "id": "REPO_ONLY:GLOBAL:K4",
-        "fields": []
+        "id": "DIFF:GLOBAL:K4",
+        "fields": [
+          "covers",
+          "needs",
+          "negative",
+          "oracle",
+          "owner",
+          "positive",
+          "rollback",
+          "scope",
+          "title"
+        ]
       },
       {
-        "id": "REPO_ONLY:GLOBAL:K5",
-        "fields": []
+        "id": "DIFF:GLOBAL:K5",
+        "fields": [
+          "covers",
+          "needs",
+          "negative",
+          "oracle",
+          "owner",
+          "positive",
+          "rollback",
+          "scope",
+          "title"
+        ]
       },
       {
         "id": "REPO_ONLY:RETICULUM:AUDIT4",
         "fields": []
       },
       {
-        "id": "SESSION_ONLY:RETICULUM:CRI_GO_LIVE_AND",
-        "fields": []
-      },
-      {
-        "id": "REPO_ONLY:RETICULUM:GLOBAL_STOP",
-        "fields": []
+        "id": "DIFF:RETICULUM:GLOBAL_STOP",
+        "fields": [
+          "semantics",
+          "stop"
+        ]
       },
       {
         "id": "REPO_ONLY:RETICULUM:LOCAL_DEFERRED",
@@ -120,15 +183,21 @@
         "fields": []
       },
       {
-        "id": "REPO_ONLY:LOCAL:ADAPTIVE_ADMISSION",
-        "fields": []
+        "id": "DIFF:LOCAL:ADAPTIVE_ADMISSION",
+        "fields": [
+          "covers",
+          "needs",
+          "negative",
+          "owner",
+          "positive",
+          "rollback",
+          "scope",
+          "status",
+          "title"
+        ]
       },
       {
-        "id": "REPO_ONLY:LOCAL:ARCHITECTURAL_CONTRACTION",
-        "fields": []
-      },
-      {
-        "id": "DIFF:LOCAL:COGNITIVE_CONTINUITY",
+        "id": "DIFF:LOCAL:ARCHITECTURAL_CONTRACTION",
         "fields": [
           "covers",
           "needs",
@@ -141,12 +210,46 @@
         ]
       },
       {
-        "id": "REPO_ONLY:LOCAL:COGNITIVE_UTILITY",
-        "fields": []
+        "id": "DIFF:LOCAL:COGNITIVE_CONTINUITY",
+        "fields": [
+          "covers",
+          "needs",
+          "negative",
+          "owner",
+          "positive",
+          "rollback",
+          "scope",
+          "status",
+          "title"
+        ]
       },
       {
-        "id": "REPO_ONLY:LOCAL:DIALOGUE_ABSTRACTION",
-        "fields": []
+        "id": "DIFF:LOCAL:COGNITIVE_UTILITY",
+        "fields": [
+          "covers",
+          "needs",
+          "negative",
+          "owner",
+          "positive",
+          "rollback",
+          "scope",
+          "status",
+          "title"
+        ]
+      },
+      {
+        "id": "DIFF:LOCAL:DIALOGUE_ABSTRACTION",
+        "fields": [
+          "covers",
+          "needs",
+          "negative",
+          "owner",
+          "positive",
+          "rollback",
+          "scope",
+          "status",
+          "title"
+        ]
       },
       {
         "id": "DIFF:LOCAL:EPISTEMIC_REVISION",
@@ -158,6 +261,7 @@
           "positive",
           "rollback",
           "scope",
+          "status",
           "title"
         ]
       },
@@ -172,51 +276,104 @@
           "rollback",
           "scope",
           "title"
-        ]
-      },
-      {
-        "id": "ORDER:LOCAL",
-        "fields": [
-          "order"
         ]
       }
     ],
     "candidate_gaps": [
       {
-        "id": "REPO_ONLY:GLOBAL:K0",
-        "fields": []
+        "id": "DIFF:GLOBAL:K0",
+        "fields": [
+          "covers",
+          "needs",
+          "negative",
+          "oracle",
+          "owner",
+          "positive",
+          "rollback",
+          "scope",
+          "title"
+        ]
       },
       {
-        "id": "REPO_ONLY:GLOBAL:K1",
-        "fields": []
+        "id": "DIFF:GLOBAL:K1",
+        "fields": [
+          "covers",
+          "needs",
+          "negative",
+          "oracle",
+          "owner",
+          "positive",
+          "rollback",
+          "scope",
+          "title"
+        ]
       },
       {
-        "id": "REPO_ONLY:GLOBAL:K2",
-        "fields": []
+        "id": "DIFF:GLOBAL:K2",
+        "fields": [
+          "covers",
+          "needs",
+          "negative",
+          "oracle",
+          "owner",
+          "positive",
+          "rollback",
+          "scope",
+          "title"
+        ]
       },
       {
-        "id": "REPO_ONLY:GLOBAL:K3",
-        "fields": []
+        "id": "DIFF:GLOBAL:K3",
+        "fields": [
+          "covers",
+          "needs",
+          "negative",
+          "oracle",
+          "owner",
+          "positive",
+          "rollback",
+          "scope",
+          "title"
+        ]
       },
       {
-        "id": "REPO_ONLY:GLOBAL:K4",
-        "fields": []
+        "id": "DIFF:GLOBAL:K4",
+        "fields": [
+          "covers",
+          "needs",
+          "negative",
+          "oracle",
+          "owner",
+          "positive",
+          "rollback",
+          "scope",
+          "title"
+        ]
       },
       {
-        "id": "REPO_ONLY:GLOBAL:K5",
-        "fields": []
+        "id": "DIFF:GLOBAL:K5",
+        "fields": [
+          "covers",
+          "needs",
+          "negative",
+          "oracle",
+          "owner",
+          "positive",
+          "rollback",
+          "scope",
+          "title"
+        ]
       },
       {
         "id": "REPO_ONLY:RETICULUM:AUDIT4",
         "fields": []
       },
       {
-        "id": "SESSION_ONLY:RETICULUM:CRI_GO_LIVE_AND",
-        "fields": []
-      },
-      {
-        "id": "REPO_ONLY:RETICULUM:GLOBAL_STOP",
-        "fields": []
+        "id": "DIFF:RETICULUM:GLOBAL_STOP",
+        "fields": [
+          "semantics",
+          "stop"
+        ]
       },
       {
         "id": "REPO_ONLY:RETICULUM:LOCAL_DEFERRED",
@@ -231,15 +388,21 @@
         "fields": []
       },
       {
-        "id": "REPO_ONLY:LOCAL:ADAPTIVE_ADMISSION",
-        "fields": []
+        "id": "DIFF:LOCAL:ADAPTIVE_ADMISSION",
+        "fields": [
+          "covers",
+          "needs",
+          "negative",
+          "owner",
+          "positive",
+          "rollback",
+          "scope",
+          "status",
+          "title"
+        ]
       },
       {
-        "id": "REPO_ONLY:LOCAL:ARCHITECTURAL_CONTRACTION",
-        "fields": []
-      },
-      {
-        "id": "DIFF:LOCAL:COGNITIVE_CONTINUITY",
+        "id": "DIFF:LOCAL:ARCHITECTURAL_CONTRACTION",
         "fields": [
           "covers",
           "needs",
@@ -252,12 +415,46 @@
         ]
       },
       {
-        "id": "REPO_ONLY:LOCAL:COGNITIVE_UTILITY",
-        "fields": []
+        "id": "DIFF:LOCAL:COGNITIVE_CONTINUITY",
+        "fields": [
+          "covers",
+          "needs",
+          "negative",
+          "owner",
+          "positive",
+          "rollback",
+          "scope",
+          "status",
+          "title"
+        ]
       },
       {
-        "id": "REPO_ONLY:LOCAL:DIALOGUE_ABSTRACTION",
-        "fields": []
+        "id": "DIFF:LOCAL:COGNITIVE_UTILITY",
+        "fields": [
+          "covers",
+          "needs",
+          "negative",
+          "owner",
+          "positive",
+          "rollback",
+          "scope",
+          "status",
+          "title"
+        ]
+      },
+      {
+        "id": "DIFF:LOCAL:DIALOGUE_ABSTRACTION",
+        "fields": [
+          "covers",
+          "needs",
+          "negative",
+          "owner",
+          "positive",
+          "rollback",
+          "scope",
+          "status",
+          "title"
+        ]
       },
       {
         "id": "DIFF:LOCAL:EPISTEMIC_REVISION",
@@ -269,6 +466,7 @@
           "positive",
           "rollback",
           "scope",
+          "status",
           "title"
         ]
       },
@@ -283,12 +481,6 @@
           "rollback",
           "scope",
           "title"
-        ]
-      },
-      {
-        "id": "ORDER:LOCAL",
-        "fields": [
-          "order"
         ]
       }
     ],
@@ -296,124 +488,112 @@
   },
   "dispositions": [
     {
-      "id": "DIFF:LOCAL:COGNITIVE_CONTINUITY",
+      "id": "DIFF:GLOBAL:K0",
       "action": "KEEP_GAP",
-      "reason": "Independent preparation of a bounded revision slice is not canonical promotion; preserve gap pending qualified evidence.",
-      "evidence": "contracts/recurrent-reflection.json and unchanged canonical benchmark"
+      "reason": "Preserve all missing canonical details and scoped status differences. Research evidence cannot establish external or global closure.",
+      "evidence": "contracts/cognitive-utility-local-qualification.json; contracts/canonical-roadmap.json"
     },
     {
-      "id": "DIFF:LOCAL:EPISTEMIC_REVISION",
+      "id": "DIFF:GLOBAL:K1",
       "action": "KEEP_GAP",
-      "reason": "Independent preparation of a bounded revision slice is not canonical promotion; preserve gap pending qualified evidence.",
-      "evidence": "contracts/counterfactual-epistemic-revision-qualification.json and unchanged canonical benchmark"
+      "reason": "Preserve all missing canonical details and scoped status differences. Research evidence cannot establish external or global closure.",
+      "evidence": "contracts/cognitive-utility-local-qualification.json; contracts/canonical-roadmap.json"
     },
     {
-      "id": "DIFF:LOCAL:OPERATIONAL_DELIVERY",
+      "id": "DIFF:GLOBAL:K2",
       "action": "KEEP_GAP",
-      "reason": "Independent preparation of a bounded revision slice is not canonical promotion; preserve gap pending qualified evidence.",
-      "evidence": "project/PROMPT.md, project/ONESHELL_PRESENTATION.md, project/INSTALL_SESSION_CHAT.md and native handoff oracle"
+      "reason": "Preserve all missing canonical details and scoped status differences. Research evidence cannot establish external or global closure.",
+      "evidence": "contracts/cognitive-utility-local-qualification.json; contracts/canonical-roadmap.json"
     },
     {
-      "id": "ORDER:LOCAL",
+      "id": "DIFF:GLOBAL:K3",
       "action": "KEEP_GAP",
-      "reason": "Independent preparation of a bounded revision slice is not canonical promotion; preserve gap pending qualified evidence.",
-      "evidence": "contracts/recurrent-reflection.json and unchanged canonical benchmark"
+      "reason": "Preserve all missing canonical details and scoped status differences. Research evidence cannot establish external or global closure.",
+      "evidence": "contracts/cognitive-utility-local-qualification.json; contracts/canonical-roadmap.json"
     },
     {
-      "id": "REPO_ONLY:GLOBAL:K0",
-      "action": "UPDATE_SESSION",
-      "reason": "Preserve and relay omitted canonical obligations; no historical gate is closed by this local slice.",
-      "evidence": "contracts/recurrent-reflection.json and unchanged canonical benchmark"
+      "id": "DIFF:GLOBAL:K4",
+      "action": "KEEP_GAP",
+      "reason": "Preserve all missing canonical details and scoped status differences. Research evidence cannot establish external or global closure.",
+      "evidence": "contracts/cognitive-utility-local-qualification.json; contracts/canonical-roadmap.json"
     },
     {
-      "id": "REPO_ONLY:GLOBAL:K1",
-      "action": "UPDATE_SESSION",
-      "reason": "Preserve and relay omitted canonical obligations; no historical gate is closed by this local slice.",
-      "evidence": "contracts/recurrent-reflection.json and unchanged canonical benchmark"
-    },
-    {
-      "id": "REPO_ONLY:GLOBAL:K2",
-      "action": "UPDATE_SESSION",
-      "reason": "Preserve and relay omitted canonical obligations; no historical gate is closed by this local slice.",
-      "evidence": "contracts/recurrent-reflection.json and unchanged canonical benchmark"
-    },
-    {
-      "id": "REPO_ONLY:GLOBAL:K3",
-      "action": "UPDATE_SESSION",
-      "reason": "Preserve and relay omitted canonical obligations; no historical gate is closed by this local slice.",
-      "evidence": "contracts/recurrent-reflection.json and unchanged canonical benchmark"
-    },
-    {
-      "id": "REPO_ONLY:GLOBAL:K4",
-      "action": "UPDATE_SESSION",
-      "reason": "Preserve and relay omitted canonical obligations; no historical gate is closed by this local slice.",
-      "evidence": "contracts/recurrent-reflection.json and unchanged canonical benchmark"
-    },
-    {
-      "id": "REPO_ONLY:GLOBAL:K5",
-      "action": "UPDATE_SESSION",
-      "reason": "Preserve and relay omitted canonical obligations; no historical gate is closed by this local slice.",
-      "evidence": "contracts/recurrent-reflection.json and unchanged canonical benchmark"
-    },
-    {
-      "id": "REPO_ONLY:LOCAL:ADAPTIVE_ADMISSION",
-      "action": "UPDATE_SESSION",
-      "reason": "Preserve and relay omitted canonical obligations; no historical gate is closed by this local slice.",
-      "evidence": "contracts/recurrent-reflection.json and unchanged canonical benchmark"
-    },
-    {
-      "id": "REPO_ONLY:LOCAL:ARCHITECTURAL_CONTRACTION",
-      "action": "UPDATE_SESSION",
-      "reason": "Preserve and relay omitted canonical obligations; no historical gate is closed by this local slice.",
-      "evidence": "contracts/recurrent-reflection.json and unchanged canonical benchmark"
-    },
-    {
-      "id": "REPO_ONLY:LOCAL:COGNITIVE_UTILITY",
-      "action": "UPDATE_SESSION",
-      "reason": "Preserve and relay omitted canonical obligations; no historical gate is closed by this local slice.",
-      "evidence": "contracts/recurrent-reflection.json and unchanged canonical benchmark"
-    },
-    {
-      "id": "REPO_ONLY:LOCAL:DIALOGUE_ABSTRACTION",
-      "action": "UPDATE_SESSION",
-      "reason": "Preserve and relay omitted canonical obligations; no historical gate is closed by this local slice.",
-      "evidence": "contracts/recurrent-reflection.json and unchanged canonical benchmark"
+      "id": "DIFF:GLOBAL:K5",
+      "action": "KEEP_GAP",
+      "reason": "Preserve all missing canonical details and scoped status differences. Research evidence cannot establish external or global closure.",
+      "evidence": "contracts/cognitive-utility-local-qualification.json; contracts/canonical-roadmap.json"
     },
     {
       "id": "REPO_ONLY:RETICULUM:AUDIT4",
       "action": "UPDATE_SESSION",
-      "reason": "Preserve and relay omitted canonical obligations; no historical gate is closed by this local slice.",
-      "evidence": "contracts/recurrent-reflection.json and unchanged canonical benchmark"
+      "reason": "Preserve all missing canonical details and scoped status differences. Research evidence cannot establish external or global closure.",
+      "evidence": "contracts/cognitive-utility-local-qualification.json; contracts/canonical-roadmap.json"
     },
     {
-      "id": "REPO_ONLY:RETICULUM:GLOBAL_STOP",
-      "action": "UPDATE_SESSION",
-      "reason": "Preserve and relay omitted canonical obligations; no historical gate is closed by this local slice.",
-      "evidence": "contracts/recurrent-reflection.json and unchanged canonical benchmark"
+      "id": "DIFF:RETICULUM:GLOBAL_STOP",
+      "action": "KEEP_GAP",
+      "reason": "Preserve all missing canonical details and scoped status differences. Research evidence cannot establish external or global closure.",
+      "evidence": "contracts/cognitive-utility-local-qualification.json; contracts/canonical-roadmap.json"
     },
     {
       "id": "REPO_ONLY:RETICULUM:LOCAL_DEFERRED",
       "action": "UPDATE_SESSION",
-      "reason": "Preserve and relay omitted canonical obligations; no historical gate is closed by this local slice.",
-      "evidence": "contracts/recurrent-reflection.json and unchanged canonical benchmark"
+      "reason": "Preserve all missing canonical details and scoped status differences. Research evidence cannot establish external or global closure.",
+      "evidence": "contracts/cognitive-utility-local-qualification.json; contracts/canonical-roadmap.json"
     },
     {
       "id": "REPO_ONLY:RETICULUM:SOURCE_ORACLES",
       "action": "UPDATE_SESSION",
-      "reason": "Preserve and relay omitted canonical obligations; no historical gate is closed by this local slice.",
-      "evidence": "contracts/recurrent-reflection.json and unchanged canonical benchmark"
+      "reason": "Preserve all missing canonical details and scoped status differences. Research evidence cannot establish external or global closure.",
+      "evidence": "contracts/cognitive-utility-local-qualification.json; contracts/canonical-roadmap.json"
     },
     {
       "id": "REPO_ONLY:RETICULUM:TYPED_AND",
       "action": "UPDATE_SESSION",
-      "reason": "Preserve and relay omitted canonical obligations; no historical gate is closed by this local slice.",
-      "evidence": "contracts/recurrent-reflection.json and unchanged canonical benchmark"
+      "reason": "Preserve all missing canonical details and scoped status differences. Research evidence cannot establish external or global closure.",
+      "evidence": "contracts/cognitive-utility-local-qualification.json; contracts/canonical-roadmap.json"
     },
     {
-      "id": "SESSION_ONLY:RETICULUM:CRI_GO_LIVE_AND",
+      "id": "DIFF:LOCAL:ADAPTIVE_ADMISSION",
       "action": "KEEP_GAP",
-      "reason": "Independent preparation of a bounded revision slice is not canonical promotion; preserve gap pending qualified evidence.",
-      "evidence": "contracts/recurrent-reflection.json and unchanged canonical benchmark"
+      "reason": "Preserve all missing canonical details and scoped status differences. Research evidence cannot establish external or global closure.",
+      "evidence": "contracts/cognitive-utility-local-qualification.json; contracts/canonical-roadmap.json"
+    },
+    {
+      "id": "DIFF:LOCAL:ARCHITECTURAL_CONTRACTION",
+      "action": "KEEP_GAP",
+      "reason": "Preserve all missing canonical details and scoped status differences. Research evidence cannot establish external or global closure.",
+      "evidence": "contracts/cognitive-utility-local-qualification.json; contracts/canonical-roadmap.json"
+    },
+    {
+      "id": "DIFF:LOCAL:COGNITIVE_CONTINUITY",
+      "action": "KEEP_GAP",
+      "reason": "Preserve all missing canonical details and scoped status differences. Research evidence cannot establish external or global closure.",
+      "evidence": "contracts/cognitive-utility-local-qualification.json; contracts/canonical-roadmap.json"
+    },
+    {
+      "id": "DIFF:LOCAL:COGNITIVE_UTILITY",
+      "action": "KEEP_GAP",
+      "reason": "Preserve all missing canonical details and scoped status differences. Research evidence cannot establish external or global closure.",
+      "evidence": "contracts/cognitive-utility-local-qualification.json; contracts/canonical-roadmap.json"
+    },
+    {
+      "id": "DIFF:LOCAL:DIALOGUE_ABSTRACTION",
+      "action": "KEEP_GAP",
+      "reason": "Preserve all missing canonical details and scoped status differences. Research evidence cannot establish external or global closure.",
+      "evidence": "contracts/cognitive-utility-local-qualification.json; contracts/canonical-roadmap.json"
+    },
+    {
+      "id": "DIFF:LOCAL:EPISTEMIC_REVISION",
+      "action": "KEEP_GAP",
+      "reason": "Preserve all missing canonical details and scoped status differences. Research evidence cannot establish external or global closure.",
+      "evidence": "contracts/cognitive-utility-local-qualification.json; contracts/canonical-roadmap.json"
+    },
+    {
+      "id": "DIFF:LOCAL:OPERATIONAL_DELIVERY",
+      "action": "KEEP_GAP",
+      "reason": "Preserve all missing canonical details and scoped status differences. Research evidence cannot establish external or global closure.",
+      "evidence": "contracts/cognitive-utility-local-qualification.json; contracts/canonical-roadmap.json"
     }
   ],
   "source_decisions": []

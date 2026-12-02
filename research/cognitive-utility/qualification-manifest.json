@@ -1,0 +1,149 @@
+{
+  "schema": "ikant-local-utility-transfer/1",
+  "base": "614c6e7a415cbefbed3fddb05790ac05bd1265f3",
+  "base_tree": "d1f8b3c6534ff2ca9a47a7f4e50a3f18802a0020",
+  "prior_local_head": "75caefca9a714e350502a69b2a589ea5ed57f76a",
+  "prior_local_tree": "bac6dd3614fc744adffeb496d040306e508f7aad",
+  "scope": "RESEARCH_ONLY",
+  "authority": 0,
+  "external": "BLOCKED_EXTERNAL",
+  "exante_sha256": "6604339aa24917e4e34eddee20c50b83a2cd292708c05af8894ab76ded77b261",
+  "pins": [
+    {
+      "path": "contracts/cognitive-strategy-revision-seed.json",
+      "blob": "d9c22cafb12b23d5d809f92b950e568e8e1a8b7b"
+    },
+    {
+      "path": "contracts/cognitive-utility-local-qualification.json",
+      "blob": "b6f0f1b163fb7e74914491e2e53ab83fb63bb0d6"
+    },
+    {
+      "path": "research/cognitive-utility/STRATEGIA.md",
+      "blob": "9f28ee3ee73ae161a394bd3a480511a6236757d7"
+    },
+    {
+      "path": "research/cognitive-utility/candidate-witnesses.mjs",
+      "blob": "93c27f2afab1b861bd362dde884c2799c8999fd9"
+    },
+    {
+      "path": "research/cognitive-utility/evidence-summary.json",
+      "blob": "3b85e7129fae43bacdb31aafabd25a38ad503014"
+    },
+    {
+      "path": "research/cognitive-utility/falsify-candidates.py",
+      "blob": "034b2562d02f67fbfcf9640c39696cc007a8bdcb"
+    },
+    {
+      "path": "research/cognitive-utility/falsify-lab.py",
+      "blob": "9bee7812f2c9e0939ba9cb0625011a862b90c92a"
+    },
+    {
+      "path": "research/cognitive-utility/frozen-candidate-falsifiers.sha256",
+      "blob": "80331d552eff1ee0defbdd6982591e1419297731"
+    },
+    {
+      "path": "research/cognitive-utility/frozen-design.sha256",
+      "blob": "218f203331a14e739de3d4b9325b22217fb143b7"
+    },
+    {
+      "path": "research/cognitive-utility/frozen-falsifiers.sha256",
+      "blob": "4617b510213777d1588288fbf709ec124679c988"
+    },
+    {
+      "path": "research/cognitive-utility/frozen-native.sha256",
+      "blob": "ce330d9be6c97aabf013fe42a98119429ef7e9c6"
+    },
+    {
+      "path": "research/cognitive-utility/frozen-review.sha256",
+      "blob": "f2439f6f2e08f8959f635d6e72ab00832948e884"
+    },
+    {
+      "path": "research/cognitive-utility/frozen-strategies.sha256",
+      "blob": "0ce266e3914a6a73ea09b55d4c81dcde234ce330"
+    },
+    {
+      "path": "research/cognitive-utility/host-cases.json",
+      "blob": "ba4975f1439e66d7c6ced53565698f9fddaaa6bd"
+    },
+    {
+      "path": "research/cognitive-utility/lab.mjs",
+      "blob": "6c5a628c77e94adfadc07d9b40c818fb54984c2d"
+    },
+    {
+      "path": "research/cognitive-utility/native-study.mjs",
+      "blob": "a08a119e8aa7ad6729a58e2eadb0e478ade7c945"
+    },
+    {
+      "path": "research/cognitive-utility/proposals/monitor.patch",
+      "blob": "414b78dff93b5294148dfdb9d946aec2f5f3deea"
+    },
+    {
+      "path": "research/cognitive-utility/proposals/recall.patch",
+      "blob": "7ec29ececc3459aac6961b104ad99e701240d246"
+    },
+    {
+      "path": "research/cognitive-utility/proposals/semantic.patch",
+      "blob": "0e4947196cea7a8afccf9997c3b06ffe9206fdc2"
+    },
+    {
+      "path": "research/cognitive-utility/protocol.json",
+      "blob": "341a3df4f634542f2661f66b1b74480e4081a71e"
+    },
+    {
+      "path": "research/cognitive-utility/review-observations.mjs",
+      "blob": "33d91eef12e9c33640fd4017c16f732fe8365360"
+    },
+    {
+      "path": "research/cognitive-utility/roadmap-proposal.json",
+      "blob": "9abb1ca09a3a0a817101bf162271448ee8fec247"
+    },
+    {
+      "path": "research/cognitive-utility/roadmap-proposal.mjs",
+      "blob": "82e1f4e4ca69737818c7827928a2cd0607baee21"
+    },
+    {
+      "path": "research/cognitive-utility/semantic-campaign.mjs",
+      "blob": "36c89ffdbd348f3c310029bbf82b8f04f40d549a"
+    },
+    {
+      "path": "research/cognitive-utility/source-pins.json",
+      "blob": "62bc4b4a205bba540af3d745c871fc8bf27ccb7f"
+    },
+    {
+      "path": "research/cognitive-utility/strategy-candidates.mjs",
+      "blob": "2e30abec4f69ea25d8023ee124b88d8377db3002"
+    },
+    {
+      "path": "research/cognitive-utility/witnesses.test.mjs",
+      "blob": "914991b05158312f51656ea049faf422e65f389f"
+    },
+    {
+      "path": "research/cognitive-utility/qualification-gate.mjs",
+      "blob": "c3268aa53602614d90d18676568b6334cbdc02b6"
+    },
+    {
+      "path": "research/cognitive-utility/qualification-gate.test.mjs",
+      "blob": "bf98a3a7d416be4cb7ccd683d2c2810ad3c3d0a6"
+    },
+    {
+      "path": "research/cognitive-utility/falsify-refined.py",
+      "blob": "6b319a32063b67589b25c4a8152df741fcdcefae"
+    },
+    {
+      "path": "research/cognitive-utility/EXANTE.json",
+      "blob": "d8313132e48b617387d196a2ea3f7e50a3d33af4"
+    },
+    {
+      "path": "research/cognitive-utility/REFINEMENT.md",
+      "blob": "cee22852a69f01af7cd84e78ee3da2a91d702c8a"
+    }
+  ],
+  "refinement": {
+    "n": 2808,
+    "eligible": 513,
+    "rejectedPrior": 345,
+    "adversaries": 4,
+    "killed": 4
+  },
+  "state": "PENDING_AUTHENTIC_CANDIDATE_CI"
+}
