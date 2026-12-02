@@ -9,6 +9,7 @@ jobs:
     timeout-minutes: 18
     outputs:
       summary: ${{ steps.campaign.outputs.summary }}
+      issue: ${{ steps.lifecycle.outputs.issue }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -19,7 +20,17 @@ jobs:
           node-version: '22'
       - run: npm ci --ignore-scripts
       - name: Native dialogue knowledge lifecycle
-        run: node --test test/dialogue-knowledge.test.mjs
+        id: lifecycle
+        shell: bash
+        run: |
+          set +e
+          node --test test/dialogue-knowledge.test.mjs > "$RUNNER_TEMP/dialogue-native.log" 2>&1
+          rc=$?
+          cat "$RUNNER_TEMP/dialogue-native.log"
+          issue="$(grep -m1 '^not ok ' "$RUNNER_TEMP/dialogue-native.log" | cut -c 1-140)"
+          detail="$(grep -m1 'error:' "$RUNNER_TEMP/dialogue-native.log" | tr -cd '[:print:]' | cut -c 1-120)"
+          printf 'issue=%s\n' "${issue:-NONE} $detail" >> "$GITHUB_OUTPUT"
+          exit "$rc"
       - name: Three semantic campaigns and one hundred finite alternative policies
         id: campaign
         shell: bash
@@ -57,7 +68,7 @@ jobs:
   witness:
     needs: dialogue
     if: always()
-    name: "Dialogue campaigns ${{ needs.dialogue.outputs.summary }}"
+    name: "Dialogue campaigns ${{ needs.dialogue.outputs.summary }} / ${{ needs.dialogue.outputs.issue }}"
     runs-on: ubuntu-latest
     steps:
       - run: echo 'Bounded generated cases and native software proof; no external truth or general cognitive superiority.'

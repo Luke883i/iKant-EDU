@@ -57,11 +57,11 @@ test('Dialogue knowledge local durable surface parity',t=>modes('ON','ON',async(
  try{
   for(const [i,text,remember,expected] of [[0,a,true,'OTHER'],[1,b,true,'OTHER'],[2,q,false,'DERIVED'],[3,n,true,'OTHER'],[4,q,false,'CONTESTED']]){
    const args={text,requestId:'k'+i,session:S,...(remember?{remember:true}:{persist:true})};
-   const u=await h.advancedTurn(args),v=await m.callTool('ikant_turn',args);
+   const u=await (remember?h.advancedTurn(args):h.turn(args)),v=await m.callTool('ikant_turn',args);
    assert.equal(u.answer,v.answer);assert.deepEqual(u.receipt,v.receipt);assert.equal(status(u.answer),expected);
   }
   assert.deepEqual(x.load(P,S),y.load(P,S));assert.equal(Object.keys(x.load(P,S).claims).length,3);
- }finally{h.close();m.close?.();x.close();y.close();rmSync(d,{recursive:true,force:true});}
+ }finally{h.close();y.close();rmSync(d,{recursive:true,force:true});}
 }));
 test('Dialogue knowledge contract is scoped and all required campaign gates are named',()=>{
  const c=JSON.parse(readFileSync('contracts/dialogue-knowledge.json','utf8'));assert.equal(c.authority,'NONE');assert.equal(c.default,'OFF');assert.equal(c.base,'a1de0c22ef591d4710f3684240ddef902046ba39');assert.equal(c.logic,'AND');assert.deepEqual(c.campaigns.map(x=>x.cases),[100000,100000,100000]);assert.equal(c.alternatives,100);assert.equal(c.external,'BLOCKED_EXTERNAL');
