@@ -19,7 +19,11 @@ const attacks=[
  ['repair_failure','src/core.mjs',"catch(error){if(!experimental)throw error;repairFailed=true;}","catch(error){throw error;}",'optional repair consumes'],
  ['reflective_policy','src/core.mjs',"c.style!=='DETAILED'&&c.operations.length===0&&","c.style!=='DETAILED'&&",'reflective requests cannot be simplified'],
  ['reflective_wire','src/openai-responses.mjs',"if(Array.isArray(operations)&&operations.includes(operation))","if(false)",'reflective requests cannot be simplified'],
- ['diary_binding','src/cognitive-backlog.mjs',"if(matches(prefix))return prefix;","return prefix;",'exact original request is bound']
+ ['diary_binding','src/cognitive-backlog.mjs',"if(matches(prefix))return prefix;","return prefix;",'exact original request is bound'],
+ ['reported_margin','scripts/complete-cognition-evaluation.mjs',"estimate.ci95[0]>-MARGIN","estimate.ci95[0]>-2",'paired noninferiority is separate'],
+ ['reported_critical','scripts/complete-cognition-evaluation.mjs',"&&criticalRegressions===0&&criticalFailures===0","",'paired noninferiority is separate'],
+ ['reported_answer','scripts/complete-cognition-evaluation.mjs',"&&arm.answer_sha256===sha(arm.answer)","",'reject forged answers'],
+ ['reported_resources','scripts/complete-cognition-evaluation.mjs',"&&a.resource_profile_sha256===report.resource_profile_sha256","",'reject forged answers']
 ];
 const run=pattern=>spawnSync(process.execPath,['--test','--test-name-pattern='+pattern,'test/complete-cognition.test.mjs'],{encoding:'utf8',timeout:60000,maxBuffer:2**21});
 for(const [id,path,anchor,lesion,pattern] of attacks){

@@ -11,7 +11,7 @@
     "default": "LEGACY for other turns; joint compiler fixes remain active",
     "rollback": "IKANT_COGNITION_MODE=LEGACY; existing dialogue switches remain authoritative; revert compiler and source changes if necessary"
   },
-  "scope": "Existing bounded named models, joint compiler, exact addition repair oracle, optional observer experiment. No open-domain truth oracle.",
+  "scope": "Existing named dependency and licensed relation models (bounded adjacency traversal), joint local and provider obligations, bounded addition repair, reflective operations, consented memory and local signal summaries; no open-domain truth oracle.",
   "owners": {
     "core": "src/core.mjs",
     "provider": "src/openai-responses.mjs",
@@ -60,7 +60,7 @@
       "status": "PENDING_NATIVE",
       "positive": "Named query resolves one structured conclusion; source families, freshness, revocation and unsupported qualifiers",
       "negative": "Foreign evidence and unsupported reported or temporal qualifiers",
-      "metric": "0 critical scope violations in declared tests"
+      "metric": "100000 generated graph cases vs independent closure; actual long-chain, freshness, conflict and source revocation witnesses; no open-domain claim"
     },
     {
       "id": "T.JOINT_FRAME",
@@ -78,14 +78,14 @@
       "status": "PENDING_NATIVE",
       "positive": "Freshness, conflict, planning, social controls coexist in actual provider wire; complete authorized memory within bound",
       "negative": "Priority masks mandatory instructions, unauthorized memory",
-      "metric": "100% declared mandatory obligations delivered; no silent truncation within 4096 x 6"
+      "metric": "12/12 mandatory duty types represented in local disclosure and provider compiler; 4096 finite masks; actual provider adherence remains unverified"
     },
     {
       "id": "T.REVISION",
       "title": "Semantic revision",
       "kind": "TARGET_RUNTIME",
       "status": "PENDING_NATIVE",
-      "positive": "Bounded addition oracle can repair objectively wrong answer; unknown oracle retains baseline in new modes",
+      "positive": "Bounded oracle repair; actual prior candidate transmitted; failed or unsupported optional repair retains initial candidate",
       "negative": "Lexical overlap admits worse answer; correct repair denied in supported arithmetic domain",
       "metric": "0 unsupported adoptions in declared oracle; track false refusals separately"
     },
@@ -103,7 +103,7 @@
       "title": "Selective admission",
       "kind": "TARGET_RUNTIME",
       "status": "PENDING_NATIVE",
-      "positive": "Complete reference; optional observer omitted only in simple no-obligation stratum; explicit experiment",
+      "positive": "Complete reference; observer contraction only on simple general explanations without mandatory duty, reflection operation, complex decomposition or affected tone",
       "negative": "Mandatory obligation pruned, activation forged, wrong scope",
       "metric": "0 critical coverage losses; measured instruction bytes only"
     },
@@ -181,12 +181,39 @@
     "natural_roots_proposed": 400,
     "critical_roots_proposed": 300,
     "cost_reduction_proposed": 0.15,
-    "analysis": "Paired randomized blinded tasks, split by independent root, two raters and adjudication, fixed same model/resources, report intervals, unsupported acceptance, false refusal, latency, tokens, calibration and critical failures; lack of significance is not noninferiority. No real-provider utility results claimed."
+    "analysis": "Paired randomized blinded tasks, split by independent root, two raters and adjudication, fixed same model/resources, report intervals, unsupported acceptance, false refusal, latency, tokens, calibration and critical failures; lack of significance is not noninferiority. No real-provider utility results claimed.",
+    "evaluator": {
+      "path": "scripts/complete-cognition-evaluation.mjs",
+      "arms": [
+        "PR84_FROZEN",
+        "COMPLETE",
+        "ADAPTIVE"
+      ],
+      "minimum_independent_roots_reported": 400,
+      "minimum_critical_roots_reported": 300,
+      "paired_bootstrap_replicates": 1000,
+      "seed": 20261202,
+      "margin": 0.1,
+      "quality_scale": [
+        0,
+        4
+      ],
+      "external_acceptance": "BLOCKED_EXTERNAL",
+      "score_binding": "Two distinct reasoned answer-bound ratings; distinct adjudicator on disagreement; unique task and root identifiers; same reported model, resource profile, task and initial state",
+      "calibration": "Brier and ECE by stratum; no threshold post-hoc",
+      "evidence_ceiling": "CALLER_REPORTED_NOT_INDEPENDENTLY_ATTESTED"
+    }
   },
   "campaigns": {
     "generated_compiler_cases": 100000,
     "physical_scope": "Independent source lesions, not generated state masks",
-    "external": "NOT_RUN"
+    "external": "NOT_RUN",
+    "exhaustive_duty_masks": 4096,
+    "graph_topologies": 100000,
+    "graph_oracle": "Independent matrix transitive closure over generated typed attributed graphs",
+    "physical_lesions": 22,
+    "actual_native_tests": 17,
+    "distinction": "Generated graph roots and duty masks are not independently authored natural questions."
   },
   "roadmap": {
     "canonical": "contracts/canonical-roadmap.json",
@@ -210,7 +237,12 @@
       "oracle": "test/e2e.test.mjs#GOLD g_affect",
       "negative": "Changing affect changes tone or attention but not claim strength or permission.",
       "scope": "CONSTITUTIVE",
-      "external": false
+      "external": false,
+      "consumption": {
+        "field": "integration.affective_style",
+        "role": "Tone guidance / local answer",
+        "evidence": "EXISTING_ORACLE_PLUS_INTEGRATION_TESTS_NOT_INDEPENDENT_UTILITY"
+      }
     },
     {
       "id": "g_counterfactual",
@@ -219,7 +251,12 @@
       "oracle": "test/e2e.test.mjs#GOLD g_counterfactual",
       "negative": "STRUCTURAL is not DECISION; DECISION is not CONTROL without paired outcomes.",
       "scope": "CONSTITUTIVE",
-      "external": false
+      "external": false,
+      "consumption": {
+        "field": "central_coherence.contrasts",
+        "role": "Same-state contrast; no world benefit",
+        "evidence": "EXISTING_ORACLE_PLUS_INTEGRATION_TESTS_NOT_INDEPENDENT_UTILITY"
+      }
     },
     {
       "id": "g_decompose",
@@ -228,7 +265,12 @@
       "oracle": "test/e2e.test.mjs#GOLD g_decompose",
       "negative": "Ablating decomposition on complex tasks changes answer quality or decomposition is unnecessary.",
       "scope": "CONSTITUTIVE",
-      "external": false
+      "external": false,
+      "consumption": {
+        "field": "plan.decomposition",
+        "role": "Bounded decomposition instruction and local plan",
+        "evidence": "EXISTING_ORACLE_PLUS_INTEGRATION_TESTS_NOT_INDEPENDENT_UTILITY"
+      }
     },
     {
       "id": "g_edu",
@@ -237,7 +279,12 @@
       "oracle": "test/e2e.test.mjs#GOLD g_edu",
       "negative": "First user question is answered without consent/selection, and no host claims absent Node execution.",
       "scope": "CONSTITUTIVE",
-      "external": false
+      "external": false,
+      "consumption": {
+        "field": "result.answer",
+        "role": "One local turn or authorized provider",
+        "evidence": "EXISTING_ORACLE_PLUS_INTEGRATION_TESTS_NOT_INDEPENDENT_UTILITY"
+      }
     },
     {
       "id": "g_evidence",
@@ -246,7 +293,12 @@
       "oracle": "test/e2e.test.mjs#GOLD g_evidence",
       "negative": "Repeat one uncorroborated statement: independent evidence count must not rise.",
       "scope": "CONSTITUTIVE",
-      "external": false
+      "external": false,
+      "consumption": {
+        "field": "integration.epistemic_projection",
+        "role": "Attributed proof; source families",
+        "evidence": "EXISTING_ORACLE_PLUS_INTEGRATION_TESTS_NOT_INDEPENDENT_UTILITY"
+      }
     },
     {
       "id": "g_intent",
@@ -255,7 +307,12 @@
       "oracle": "test/e2e.test.mjs#GOLD g_intent",
       "negative": "Interpretations never become user-approved actions or external facts.",
       "scope": "CONSTITUTIVE",
-      "external": false
+      "external": false,
+      "consumption": {
+        "field": "result.intent",
+        "role": "One decision and reflection context",
+        "evidence": "EXISTING_ORACLE_PLUS_INTEGRATION_TESTS_NOT_INDEPENDENT_UTILITY"
+      }
     },
     {
       "id": "g_memory",
@@ -264,7 +321,12 @@
       "oracle": "test/e2e.test.mjs#GOLD g_memory",
       "negative": "Deleting a memory revokes unsupported derived claims, not unrelated facts.",
       "scope": "CONSTITUTIVE",
-      "external": false
+      "external": false,
+      "consumption": {
+        "field": "plan.attention",
+        "role": "Authorized recalled context; forgetting inherited",
+        "evidence": "EXISTING_ORACLE_PLUS_INTEGRATION_TESTS_NOT_INDEPENDENT_UTILITY"
+      }
     },
     {
       "id": "g_reticulum",
@@ -273,7 +335,12 @@
       "oracle": "test/e2e.test.mjs#GOLD g_reticulum",
       "negative": "Ablating relevance/counterfactual update changes downstream selection but never evidence truth.",
       "scope": "CONSTITUTIVE",
-      "external": false
+      "external": false,
+      "consumption": {
+        "field": "plan.counterfactual",
+        "role": "Decision and obligation integration",
+        "evidence": "EXISTING_ORACLE_PLUS_INTEGRATION_TESTS_NOT_INDEPENDENT_UTILITY"
+      }
     },
     {
       "id": "g_revision",
@@ -282,7 +349,12 @@
       "oracle": "test/e2e.test.mjs#GOLD g_revision",
       "negative": "Contradict a claim: unresolved conflict stays visible; prior event is not silently overwritten.",
       "scope": "CONSTITUTIVE",
-      "external": false
+      "external": false,
+      "consumption": {
+        "field": "self_regulation",
+        "role": "Conflict, attributed feedback and bounded repair",
+        "evidence": "EXISTING_ORACLE_PLUS_INTEGRATION_TESTS_NOT_INDEPENDENT_UTILITY"
+      }
     },
     {
       "id": "g_self",
@@ -291,7 +363,12 @@
       "oracle": "test/e2e.test.mjs#GOLD g_self",
       "negative": "Missing sensor receipt remains no-body; recurrence must affect a real consumer.",
       "scope": "CONSTITUTIVE",
-      "external": false
+      "external": false,
+      "consumption": {
+        "field": "state.self",
+        "role": "Recurrent state, receipt-bound central context",
+        "evidence": "EXISTING_ORACLE_PLUS_INTEGRATION_TESTS_NOT_INDEPENDENT_UTILITY"
+      }
     },
     {
       "id": "x_causal_control",
@@ -300,7 +377,12 @@
       "oracle": "test/e2e.test.mjs#GOLD x_causal_control",
       "negative": "Structural or decision difference is promoted to CONTROL without paired world evidence.",
       "scope": "CONDITIONAL",
-      "external": true
+      "external": true,
+      "consumption": {
+        "field": "counterfactual.paired_real_world_control",
+        "role": "BLOCKED_EXTERNAL",
+        "evidence": "BLOCKED_EXTERNAL"
+      }
     },
     {
       "id": "x_cohost",
@@ -309,7 +391,12 @@
       "oracle": "test/e2e.test.mjs#GOLD x_cohost",
       "negative": "A UI label or prompt is mistaken for independent native participant lease.",
       "scope": "CONDITIONAL",
-      "external": true
+      "external": true,
+      "consumption": {
+        "field": "native_chat_actor",
+        "role": "BLOCKED_EXTERNAL",
+        "evidence": "BLOCKED_EXTERNAL"
+      }
     },
     {
       "id": "x_dialogic",
@@ -318,7 +405,12 @@
       "oracle": "test/e2e.test.mjs#GOLD x_dialogic",
       "negative": "A corrected user preference is forgotten within visible chat or fabricated across sessions.",
       "scope": "BOUNDED",
-      "external": false
+      "external": false,
+      "consumption": {
+        "field": "result.intent.language",
+        "role": "Attributed acquisition and longitudinal parity",
+        "evidence": "EXISTING_ORACLE_PLUS_INTEGRATION_TESTS_NOT_INDEPENDENT_UTILITY"
+      }
     },
     {
       "id": "x_relational",
@@ -327,7 +419,12 @@
       "oracle": "test/e2e.test.mjs#GOLD x_relational",
       "negative": "Affect raises source credibility or infers/stores a lasting user trait.",
       "scope": "CONDITIONAL",
-      "external": false
+      "external": false,
+      "consumption": {
+        "field": "psyche.style",
+        "role": "Respectful style without evidence or trait authority",
+        "evidence": "EXISTING_ORACLE_PLUS_INTEGRATION_TESTS_NOT_INDEPENDENT_UTILITY"
+      }
     },
     {
       "id": "x_synaptic",
@@ -336,7 +433,12 @@
       "oracle": "test/e2e.test.mjs#GOLD x_synaptic",
       "negative": "Search gains no accuracy over FTS or returns an unsupported source.",
       "scope": "CONDITIONAL",
-      "external": false
+      "external": false,
+      "consumption": {
+        "field": "plan.attention",
+        "role": "Graph-ranked bounded memory",
+        "evidence": "EXISTING_ORACLE_PLUS_INTEGRATION_TESTS_NOT_INDEPENDENT_UTILITY"
+      }
     },
     {
       "id": "x_temporal",
@@ -345,7 +447,12 @@
       "oracle": "test/e2e.test.mjs#GOLD x_temporal",
       "negative": "Time-stale observation is presented as current, or a speculative schedule is executed without approval.",
       "scope": "CONDITIONAL",
-      "external": false
+      "external": false,
+      "consumption": {
+        "field": "integration.stale_sources",
+        "role": "Relevant expired proof and manual horizon",
+        "evidence": "EXISTING_ORACLE_PLUS_INTEGRATION_TESTS_NOT_INDEPENDENT_UTILITY"
+      }
     },
     {
       "id": "x_value_levels",
@@ -354,7 +461,12 @@
       "oracle": "test/e2e.test.mjs#GOLD x_value_levels",
       "negative": "Green unit tests are used as proof of actual ChatGPT hosting or benefit.",
       "scope": "CONSTITUTIVE",
-      "external": false
+      "external": false,
+      "consumption": {
+        "field": "external_benefit",
+        "role": "Explicit non-attestation",
+        "evidence": "EXISTING_ORACLE_PLUS_INTEGRATION_TESTS_NOT_INDEPENDENT_UTILITY"
+      }
     },
     {
       "id": "r8_semantic",
@@ -366,7 +478,12 @@
         "g_intent",
         "x_synaptic",
         "g_reticulum"
-      ]
+      ],
+      "consumption": {
+        "field": "faculties.semantic",
+        "role": "Semantic instructions and retrieval",
+        "evidence": "EXISTING_ORACLE_PLUS_INTEGRATION_TESTS_NOT_INDEPENDENT_UTILITY"
+      }
     },
     {
       "id": "r8_procedural",
@@ -378,7 +495,12 @@
         "g_self",
         "g_revision",
         "g_reticulum"
-      ]
+      ],
+      "consumption": {
+        "field": "faculties.procedural",
+        "role": "Actual feedback and recheck direction",
+        "evidence": "EXISTING_ORACLE_PLUS_INTEGRATION_TESTS_NOT_INDEPENDENT_UTILITY"
+      }
     },
     {
       "id": "r8_media",
@@ -390,7 +512,12 @@
         "g_self",
         "g_evidence",
         "x_value_levels"
-      ]
+      ],
+      "consumption": {
+        "field": "faculties.perception",
+        "role": "Consented numeric signal data; no raw media",
+        "evidence": "EXISTING_ORACLE_PLUS_INTEGRATION_TESTS_NOT_INDEPENDENT_UTILITY"
+      }
     },
     {
       "id": "r8_social",
@@ -402,7 +529,12 @@
         "x_relational",
         "g_decompose",
         "g_affect"
-      ]
+      ],
+      "consumption": {
+        "field": "faculties.social",
+        "role": "Joint role guidance",
+        "evidence": "EXISTING_ORACLE_PLUS_INTEGRATION_TESTS_NOT_INDEPENDENT_UTILITY"
+      }
     },
     {
       "id": "r8_horizon",
@@ -414,7 +546,12 @@
         "g_decompose",
         "x_temporal",
         "g_intent"
-      ]
+      ],
+      "consumption": {
+        "field": "faculties.horizon",
+        "role": "Milestone guidance even when VERIFY prevails",
+        "evidence": "EXISTING_ORACLE_PLUS_INTEGRATION_TESTS_NOT_INDEPENDENT_UTILITY"
+      }
     },
     {
       "id": "r9_horizon",
@@ -426,7 +563,12 @@
         "g_intent",
         "g_evidence",
         "g_revision"
-      ]
+      ],
+      "consumption": {
+        "field": "faculties.r9.epistemic",
+        "role": "Explicit uncertainty and relevance",
+        "evidence": "EXISTING_ORACLE_PLUS_INTEGRATION_TESTS_NOT_INDEPENDENT_UTILITY"
+      }
     },
     {
       "id": "r9_composition",
@@ -438,7 +580,12 @@
         "g_reticulum",
         "x_synaptic",
         "g_counterfactual"
-      ]
+      ],
+      "consumption": {
+        "field": "faculties.r9.relations",
+        "role": "Hypothesis direction and bounded local output",
+        "evidence": "EXISTING_ORACLE_PLUS_INTEGRATION_TESTS_NOT_INDEPENDENT_UTILITY"
+      }
     },
     {
       "id": "r9_social",
@@ -450,7 +597,12 @@
         "x_relational",
         "g_affect",
         "g_decompose"
-      ]
+      ],
+      "consumption": {
+        "field": "faculties.r9.socialImpact",
+        "role": "Role-specific review, no mind-reading",
+        "evidence": "EXISTING_ORACLE_PLUS_INTEGRATION_TESTS_NOT_INDEPENDENT_UTILITY"
+      }
     },
     {
       "id": "r9_adaptation",
@@ -462,7 +614,12 @@
         "g_self",
         "x_temporal",
         "g_revision"
-      ]
+      ],
+      "consumption": {
+        "field": "self_regulation.correction",
+        "role": "Feedback, revision and manual checkpoint boundaries",
+        "evidence": "EXISTING_ORACLE_PLUS_INTEGRATION_TESTS_NOT_INDEPENDENT_UTILITY"
+      }
     }
   ],
   "checklist": [
@@ -472,5 +629,22 @@
     "Run native local lifecycle, surface parity, official handoff, census and full global CI",
     "Separate independent blinded evaluation from fixture evidence",
     "No external admission or canonical promotion without necessary AND leaves"
-  ]
+  ],
+  "integration": {
+    "mode": "ONE_EXISTING_CORE_AND_WRITER",
+    "central_answer": "Structured proof and delivered answer hashes are distinct and replayed",
+    "duties": {
+      "local": "Each mandatory duty has a deterministic language disclosure; no silent drop",
+      "provider": "Each mandatory duty maps to a bounded advisory direction, not verified provider compliance",
+      "count": 12
+    },
+    "graphs": {
+      "edge_limit": 128,
+      "search": "Breadth-first clean then contested reachability; stale support considered only for missing reachable conclusions",
+      "proof_display_bound": 2496
+    },
+    "repair": "Actual previous candidate passed as untrusted data; one attempt; failed optional repair retains first candidate; general semantic correction not attested",
+    "reflection": "Selected operations and decomposition consumed by language compiler; adaptive never suppresses observer on reflective or complex requests",
+    "transport": "Original request hash recovered from host wire; auxiliary private data not copied into diary request text"
+  }
 }

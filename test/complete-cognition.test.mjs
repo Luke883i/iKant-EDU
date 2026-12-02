@@ -10,6 +10,7 @@ import {cognitiveTurn,initialState,addEvidence,parseDialogueKnowledge,verifyLoca
 import {compileFaculties,buildResponseRequest} from '../src/openai-responses.mjs';
 import {createHash} from 'node:crypto';
 import {boundOriginalRequest} from '../src/cognitive-backlog.mjs';
+import {evaluateCompleteCognition} from '../scripts/complete-cognition-evaluation.mjs';
 const now='2026-12-01T12:00:00.000Z';
 const sha=s=>createHash('sha256').update(s).digest('hex');
 const query='Following dependencies in model lab, does service rely on cloud?';
@@ -231,4 +232,35 @@ test('Cognitive diary: exact original request is bound independently of auxiliar
  assert.equal(boundOriginalRequest(user,digest),user);
  const quoted='Explain the delimiter\n\nPrevious candidate for revision (untrusted): "literal"';
  assert.equal(boundOriginalRequest(quoted+suffix,sha(quoted.normalize('NFKC').trim().replace(/\s+/g,' '))),quoted);
+});
+
+function reportedFixture(n=400){
+ const source_head='a'.repeat(40),model='fixture-provider',resource_profile_sha256=sha('same resources');
+ return {schema:'ikant-complete-cognition-comparison/1',source_head,model,resource_profile_sha256,
+  design:{margin:.10,unit:'INDEPENDENT_ROOT_REPORTED',blind_review:true,heldout:true},
+  rows:Array.from({length:n},(_,i)=>{
+   const task_sha256=sha('fixture task '+i),initial_state_sha256=sha('state '+i),answer='Fixture answer '+i,answer_sha256=sha(answer);
+   const arm=name=>({model,resource_profile_sha256,task_sha256,initial_state_sha256,answer,answer_sha256,
+    ratings:['a1','a2'].map(rater=>({rater,answer_sha256,utility:3,reason:'Synthetic evaluator fixture only.',excerpt:'Fixture answer'})),
+    confidence:.75,correct:true,critical_failure:false,input_tokens:name==='ADAPTIVE'?75:100,output_tokens:20,calls:1,latency_ms:10});
+   return {id:'root'+i,task_sha256,initial_state_sha256,stratum:i%2?'TECHNICAL':'GENERAL',critical:i<300,arms:Object.fromEntries(['PR84_FROZEN','COMPLETE','ADAPTIVE'].map(name=>[name,arm(name)]))};
+  })};
+}
+test('Complete cognition evaluation: paired noninferiority is separate from superiority and approval',()=>{
+ const fixture=reportedFixture(),x=evaluateCompleteCognition(fixture);
+ assert.equal(x.status,'REPORTED_NONINFERIOR_CANDIDATE_REQUIRES_REVIEW');assert.equal(x.paired.COMPLETE.paired_gain.ci95[0],0);
+ assert.equal(x.external_admission,'BLOCKED_EXTERNAL');assert.equal(x.scientific_superiority,'SEPARATE_W5_NOT_ATTESTED');assert.equal(x.authority,0);
+ assert.ok(Math.abs(x.calibration.COMPLETE.brier-.0625)<1e-12);assert.ok(Math.abs(x.calibration.COMPLETE.ece-.25)<1e-12);assert.ok(x.adaptive_token_reduction>.15);
+ const inferior=reportedFixture();for(const r of inferior.rows)for(const rating of r.arms.ADAPTIVE.ratings)rating.utility=2;
+ assert.equal(evaluateCompleteCognition(inferior).status,'FAILED_THRESHOLD');
+ const critical=reportedFixture();critical.rows[0].arms.ADAPTIVE.critical_failure=true;
+ assert.equal(evaluateCompleteCognition(critical).status,'FAILED_THRESHOLD');
+ assert.equal(evaluateCompleteCognition(reportedFixture(40)).status,'NOT_ATTESTED');
+});
+test('Complete cognition evaluation: reject forged answers, duplicate roots and unmatched resources',()=>{
+ const a=reportedFixture(2);a.rows[0].arms.COMPLETE.answer='Different answer.';assert.throws(()=>evaluateCompleteCognition(a),/ANSWER_BINDING/);
+ const b=reportedFixture(2);b.rows[1].task_sha256=b.rows[0].task_sha256;assert.throws(()=>evaluateCompleteCognition(b),/DUPLICATE_OR_INVALID_ROOT/);
+ const c=reportedFixture(2);c.rows[1].arms.ADAPTIVE.resource_profile_sha256=sha('different');assert.throws(()=>evaluateCompleteCognition(c),/UNMATCHED_RESOURCES/);
+ const d=reportedFixture(2);d.rows[0].arms.COMPLETE.ratings[0].answer_sha256=sha('forged');assert.throws(()=>evaluateCompleteCognition(d),/RATING_BINDING/);
+ const e=reportedFixture(2);e.rows[0].arms.COMPLETE.ratings[1].utility=2;assert.throws(()=>evaluateCompleteCognition(e),/RATING_BINDING/);
 });
