@@ -1,5 +1,26 @@
 # Roadmap unica iKant-EDU
 
+## Roadmap convergente di sviluppo locale
+
+**Priorità concreta:** ADAPTIVE_STRATEGY_IMPROVEMENT · fase ADAPTIVE_ADMISSION. I contratti di fase sotto restano obblighi di qualificazione aperti; la rotta seguente guida il lavoro locale senza chiudere gli AND globali.
+
+| Fase | Capacità | Stato | Uscita / evidenza |
+| --- | --- | --- | --- |
+| 1 | Astrazione semantica | LOCAL_IMPLEMENTATION_PARTIAL | Natural-dialogue extraction exists; independent and broader held-out qualification remains open. |
+| 2 | Continuità cognitiva | LOCAL_IMPLEMENTATION_PARTIAL | Attributed reuse exists; wider cross-context generalization remains open. |
+| 3 | Revisione epistemica ricorrente | LOCAL_IMPLEMENTATION_PARTIAL | Bounded counterfactual revision exists; independent outcomes remain open. |
+| 4 | Diagnosi dell’utilità cognitiva | LOCAL_IMPLEMENTATION_PARTIAL | PR91 diagnoses effects, not independent benefit. |
+| 5.A | Derivazione e qualificazione delle ipotesi | PASS_SCOPED | PR92 qualifies supplied scores without authority. |
+| 5.B.1 | Misurazione comparativa effettiva | PASS_SCOPED | PR93 actual paired graph turns; semantic omission NO_NET_BENEFIT. |
+| 5.B.2 | Derivazione e qualificazione di una strategia realmente migliorativa | PROPOSED | Diagnose actual failure; compare executable alternatives on held-out tasks; positive benefit or replan; never lower thresholds. |
+| 5.C | Adozione selettiva e reversibile | PROPOSED | Require qualified benefit, explicit operator authorization, safety and rollback. |
+| 5.D | Apprendimento cognitivo ricorrente | PROPOSED | Consume observed outcomes, revoke degrading strategies and preserve history. |
+| 5.E | Generalizzazione e convergenza del ciclo | PROPOSED | End-to-end causal cycle, held-out domains, compare against simple baselines. |
+| 6 | Contrazione architetturale | CONTINUOUS | Reduce proven redundancy without loss of capabilities, history or consumer behavior. |
+| 7 | Qualificazione globale del prodotto | BLOCKED_EXTERNAL | Preserve K0–K5 AND, independent W4/W5, identity, release and actual host acceptance. |
+
+**Traccia obbligatoria per ogni PR:** aggiornare la riconciliazione anche senza modifica del piano; dichiarare prima/dopo, controesempi, esito, rollback e prossima azione. Il gate verifica BASE, predecessore e inventario delle modifiche effettive, non il ragionamento privato o un’autorizzazione esterna.
+
 ## Priorità operative attuali e riconciliazione bidirezionale
 
 **Benchmark versionato, non infallibile.** Fonte unica: `contracts/canonical-roadmap.json`; contestazioni e revisioni mediante evidenza, confronto e PR autorizzata. Gli overlay successivi sono baselines e oracoli storici, non prossime slice concorrenti. Il gate globale `K1.REVIEW` e gli AND esterni non sono chiusi dalla realizzazione locale.
@@ -8,7 +29,7 @@
 
 **Obiettivo:** Acquire, compose, reuse and revise attributable knowledge from natural dialogue; demonstrate actual answer utility, safety and operational continuity without new authority or unjustified complexity.
 
-**Prossima slice locale proposta:** `DIALOGUE_ABSTRACTION`. Ordine di lavoro, non numero fisso di PR; preparazione indipendente ammessa senza saltare i gate.
+**Prossima slice locale proposta:** `ADAPTIVE_ADMISSION`. Ordine di lavoro, non numero fisso di PR; preparazione indipendente ammessa senza saltare i gate.
 
 | Slice | Dipendenze | Owner | Uscita necessaria | Falsificatore |
 | --- | --- | --- | --- | --- |
