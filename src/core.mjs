@@ -1344,7 +1344,7 @@ function dialogueEntity(raw){
  return value.length<=80&&DIALOGUE_ENTITY.test(value)&&!DIALOGUE_RESERVED.test(value)?value:null;
 }
 export function parseDialogueKnowledge(text){
- if(typeof text!=='string'||text.length>700||/["“”«»'’\r\n]/u.test(text))return null;
+ if(typeof text!=='string'||text.length>700||/[\u0022\u201c\u201d\u00ab\u00bb\u0027\u2019\r\n]/u.test(text))return null;
  const input=text.normalize('NFC').trim();
  const q=/^Following dependencies in model ([a-z0-9_-]{1,40}), does (.+?) (?:depend on|rely on|require|need) (.+?)\?$/iu.exec(input);
  const qi=/^Seguendo le dipendenze nel modello ([a-z0-9_-]{1,40}), (.+?) (?:dipende (?:da|dal|dalla|dai|dalle)|si appoggia (?:a|al|alla|ai|alle)|ha bisogno (?:di|del|della|dei|delle)) (.+?)\?$/iu.exec(input);
