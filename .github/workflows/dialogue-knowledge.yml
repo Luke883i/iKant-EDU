@@ -10,6 +10,7 @@ jobs:
     outputs:
       summary: ${{ steps.campaign.outputs.summary }}
       issue: ${{ steps.lifecycle.outputs.issue }}
+      campaign_issue: ${{ steps.campaign.outputs.issue }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -35,9 +36,15 @@ jobs:
         id: campaign
         shell: bash
         run: |
-          set -o pipefail
-          node scripts/dialogue-knowledge-campaigns.mjs | tee "$RUNNER_TEMP/dialogue-campaigns.log"
+          set +e
+          node scripts/dialogue-knowledge-campaigns.mjs > "$RUNNER_TEMP/dialogue-campaigns.log" 2>&1
+          rc=$?
+          cat "$RUNNER_TEMP/dialogue-campaigns.log"
           grep -o 'DIALOGUE_CAMPAIGNS [0-9/]*' "$RUNNER_TEMP/dialogue-campaigns.log" | sed 's/DIALOGUE_CAMPAIGNS /summary=/' >> "$GITHUB_OUTPUT"
+          issue="$(grep -m1 'AssertionError\|TypeError\|Error:' "$RUNNER_TEMP/dialogue-campaigns.log" | tr -cd '[:print:]' | cut -c 1-140)"
+          location="$(grep -m1 'dialogue-knowledge-campaigns.mjs:' "$RUNNER_TEMP/dialogue-campaigns.log" | tr -cd '[:print:]' | cut -c 1-100)"
+          printf 'issue=%s\n' "${issue:-NONE} $location" >> "$GITHUB_OUTPUT"
+          exit "$rc"
       - name: Physical dialogue knowledge lesions
         run: |
           node --input-type=module <<'NODE'
@@ -68,7 +75,7 @@ jobs:
   witness:
     needs: dialogue
     if: always()
-    name: "Dialogue campaigns ${{ needs.dialogue.outputs.summary }} / ${{ needs.dialogue.outputs.issue }}"
+    name: "Dialogue campaigns ${{ needs.dialogue.outputs.summary }} / ${{ needs.dialogue.outputs.issue }} / ${{ needs.dialogue.outputs.campaign_issue }}"
     runs-on: ubuntu-latest
     steps:
       - run: echo 'Bounded generated cases and native software proof; no external truth or general cognitive superiority.'

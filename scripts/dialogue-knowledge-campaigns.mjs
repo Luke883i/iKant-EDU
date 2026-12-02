@@ -29,6 +29,7 @@ for(let i=0;i<N;i++){
  if(expected===null)assert.equal(got,null);else assert.deepEqual(got,{kind:'ASSERTION',statements:expected.map(x=>'In model '+m+', '+x+'.')});
  aCount++;
 }
+console.log('DIALOGUE_ABSTRACTION_CASES '+aCount);
 function entry(model,a,b,sign,key,extra={}){
  return {statement:'In model '+model+', '+a+(sign?' depends on ':' does not depend on ')+b+'.',supports:[{key:'user:'+key,sourceType:'user',observedAt:NOW,sourceFingerprint:sha(key),...extra}],contradictions:[]};
 }
@@ -51,6 +52,7 @@ for(let i=0;i<N;i++){
  if(expected==='UNKNOWN')assert.ok(!answer.includes('user:noise'));
  cCount++;
 }
+console.log('DIALOGUE_CONTINUITY_CASES '+cCount);
 for(let i=0;i<N;i++){
  const [a,b,c,d]=words(i),m='m'+i.toString(36),query='Following dependencies in model '+m+', does '+a+' rely on '+c+'?';
  const x=entry(m,a,b,true,'a'),y=entry(m,b,c,true,'b'),n=entry(m,b,c,false,'negative'),denied=entry(m,a,c,false,'denial'),alt=[entry(m,a,d,true,'d1'),entry(m,d,c,true,'d2')];
@@ -68,6 +70,7 @@ for(let i=0;i<N;i++){
  ];
  const [claims,revoked,expected]=variants[i%variants.length];assertStatus(answerDialogueKnowledge(state(claims,revoked),query,NOW),expected);rCount++;
 }
+console.log('DIALOGUE_REVISION_CASES '+rCount);
 // Complete bounded policy triples: admission, retrieval and revision. This is
 // a finite comparison of alternative policies, NOT 100 production architectures.
 const admissions=['strict','hypothesis','quote','both','all'],retrievals=['scoped','all','last','direct','ignore-revocation'],revisions=['preserve','overwrite','ignore-negative','abstain'];

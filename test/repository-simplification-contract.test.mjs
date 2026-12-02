@@ -75,7 +75,7 @@ function validate(c){
    errors.push('PR58_AMENDMENT_SCHEMA');
  const declared=new Map(),orig=new Map((c.objects??[]).map(r=>[r[0],r[1]]));
  const knowledge=c?.dialogue_knowledge_source_transitions;
- const expectedKnowledge=new Map([["src/core.mjs",["1c3608e3a38a64411867b0c1c47c10aad9f0747f","92eb11d137a4dfbd1cd620dcf0530c24a08431ff"]],["src/cognitive-backlog.mjs",["1f128cefb5c5f5d6f686622809d3764e3fe16ed9","6252b4e1fcb94a85aa084e6d1c221ed78c977e1d"]],["contracts/decision-control-admission.json",["1910f905e24d7c5a3124a6ae72e524a7ef9ad7af","2f3f7eb94cbc0c4dae947de123854c9b66546d24"]],["scripts/decision-control-contract-check.mjs",["bf57645dade8a4f29d03fc7271d014d9c3275660","ea5bc99e0bdbff31c4e1769751f123ab71c688b3"]],["test/decision-control-contract.test.mjs",["f38c6ff8417683692865efe8ac86ebaf5392900b","8fbb732a47c3e863d101b78dd0b91e542f016fae"]],["contracts/functional-access.json",["d24cf62c5328eddd6aa64ad04dcee2d5a1ae9bb2","18e40951a8f9777fee169e3ae68a4fe833a07766"]],["contracts/surface-unification.json",["90bb9d2b188ba3a64bb3cb1ca9c2fa2001f72c6f","3373d6892b5bd5921fea735504515b6a8794e2a0"]]]);
+ const expectedKnowledge=new Map([["src/core.mjs",["1c3608e3a38a64411867b0c1c47c10aad9f0747f","1732b83e0d0df34ad0f2bd9605bbb43ce3e2653e"]],["src/cognitive-backlog.mjs",["1f128cefb5c5f5d6f686622809d3764e3fe16ed9","c479ba80b2f4b7f3d2d0a5a6bfeb03b86ec7d7f0"]],["contracts/decision-control-admission.json",["1910f905e24d7c5a3124a6ae72e524a7ef9ad7af","ec75e60f70c806f5d8a7fa7aea4933a9850b3e95"]],["scripts/decision-control-contract-check.mjs",["bf57645dade8a4f29d03fc7271d014d9c3275660","1c1801d52365522afc956dbe38b7b1cded2c9eed"]],["test/decision-control-contract.test.mjs",["f38c6ff8417683692865efe8ac86ebaf5392900b","8fbb732a47c3e863d101b78dd0b91e542f016fae"]],["contracts/functional-access.json",["d24cf62c5328eddd6aa64ad04dcee2d5a1ae9bb2","873f20e5562675aafe8c83d99cc09f10b5d36a4e"]],["contracts/surface-unification.json",["90bb9d2b188ba3a64bb3cb1ca9c2fa2001f72c6f","f25f63131f9513521d917c631ab23f00e31bbb68"]]]);
  const knowledgeFiles=new Map();
  if(knowledge?.schema!=='ikant-dialogue-knowledge-source-transitions/1'||knowledge?.status!=='SOURCE_SCOPED_PENDING_FINAL_SHA_NATIVE'||knowledge?.source_base_sha!=='a1de0c22ef591d4710f3684240ddef902046ba39'||knowledge?.external_release!=='BLOCKED_EXTERNAL'||knowledge?.files?.length!==2||knowledge?.historical_oracles?.length!==5)errors.push('KNOWLEDGE_TRANSITION_SCHEMA');
  for(const row of [...(knowledge?.files??[]),...(knowledge?.historical_oracles??[])]){
@@ -551,7 +551,7 @@ test('SIMPLIFY 02D pure core science amendment preserves immutable old/new SHA a
  assert.equal(row.previous_allowed_blob_sha,'8cb21c176d4e8d2c349b0b9b5ccf5a9196167faa');
  assert.equal(v3.previous_allowed_blob_sha,'8b0e3d54159865bf8e1899c6f3a64305c625c083');
  assert.equal(original.production_admission_source_transition.production_canary,'BLOCKED_EXTERNAL');
- assert.ok(readFileSync(join(ROOT,v3.path),'utf8').includes("'src/core.mjs':'92eb11d137a4dfbd1cd620dcf0530c24a08431ff'"),'CURRENT_V3_CORE_SOURCE_PIN_NOT_REPAIRED');
+ assert.ok(readFileSync(join(ROOT,v3.path),'utf8').includes("'src/core.mjs':'1732b83e0d0df34ad0f2bd9605bbb43ce3e2653e'"),'CURRENT_V3_CORE_SOURCE_PIN_NOT_REPAIRED');
  assert.equal(row.path,'src/core.mjs');
  assert.equal(row.baseline_blob_sha,'5d9c39fc64a8e68df87a972f8c1b698bc98043d3');
  assert.equal(gitBlob(readFileSync(join(ROOT,row.path))),activeLanguageBlob(original,row.path));
