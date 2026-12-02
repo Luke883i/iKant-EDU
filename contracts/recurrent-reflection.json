@@ -11,7 +11,7 @@
     "src/core.mjs": "3445eb9fd6a0b41a354f56765d0a2b744dbfac65",
     "project/PROMPT.md": "1472797f2bbc947e583565900ce291fecb1f4372",
     "project/INSTALL_SESSION_CHAT.md": "2057fc016078050c8dc35cde56b5c45fcaf04991",
-    "test/recurrent-reflection.test.mjs": "04407f5a2620c6e7421ce54e7edb964bff9919d9",
+    "test/recurrent-reflection.test.mjs": "909a598f2e130472ad6ab32bf2a4d61f93e973b9",
     "contracts/complete-cognition.json": "3fc9bd8122754f082039aa9921d713a4b5e8c60b",
     "contracts/recurrent-integral-cognition.json": "2dde2350c0c62238350c3f7e4090ec312e742e37",
     "contracts/knowledge-triangle.json": "cd9d672150a85e5e330044a44fb391f2cdfe3f62",

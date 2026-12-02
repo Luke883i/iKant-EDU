@@ -186,7 +186,14 @@ test('Recurrent physical: six isolated native lesions with positive preimage and
  ['dialogue',"return compositionEnabled()&&(mode==='ON'||(mode===undefined&&cognitionExperimentMode()!=='LEGACY'));","return compositionEnabled()&&mode==='ON';"],
  ['rollback',"return mode==='ON'||(mode===undefined&&cognitionExperimentMode()!=='LEGACY');","return mode==='ON'||cognitionExperimentMode()!=='LEGACY';"]
  ];
- const run=variant=>spawnSync(process.execPath,['--test','--test-name-pattern=^Recurrent native',fileURLToPath(import.meta.url)],{cwd:ROOT,encoding:'utf8',timeout:60000,maxBuffer:2**21,env:{...process.env,...(variant?{IKANT_RECURRENT_TEST_CORE:pathToFileURL(variant).href}:{})}});
+ const run=variant=>{
+  const env={...process.env};
+  // Node's test worker marks its own environment; a fresh child runner
+  // otherwise skips its tests while exiting zero. Never count that as a kill.
+  delete env.NODE_TEST_CONTEXT;delete env.IKANT_RECURRENT_TEST_CORE;
+  if(variant)env.IKANT_RECURRENT_TEST_CORE=pathToFileURL(variant).href;
+  return spawnSync(process.execPath,['--test','--test-name-pattern=^Recurrent native',fileURLToPath(import.meta.url)],{cwd:ROOT,encoding:'utf8',timeout:60000,maxBuffer:2**21,env});
+ };
  const before=run();assert.equal(before.status,0,before.stdout+before.stderr);assert.match(before.stdout,/# pass 3/);
  const results=[];
  for(const [id,from,to] of lesions){
