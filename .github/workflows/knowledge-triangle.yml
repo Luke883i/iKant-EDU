@@ -44,7 +44,7 @@ jobs:
           const r=JSON.parse(fs.readFileSync(process.argv[2])),c=require('./contracts/knowledge-triangle.json');
           assert.equal(c.authority,0);assert.equal(c.global_acceptance,false);assert.equal(c.logic,'AND');
           assert.equal(c.edges.length,6);assert.equal(new Set(c.edges.map(e=>e.from+'>'+e.to)).size,6);
-          assert.equal(c.edges.filter(e=>e.status==='NOT_IMPLEMENTED_NOT_RUN').length,2);
+          assert.ok(c.edges.every(e=>e.status==='NATIVE_ORACLE_PENDING'));
           assert.equal(r.scenarios,300000);assert.equal(r.authority,0);assert.equal(r.base,c.base);
           for(const k of ['A','E','M']){assert.equal(r.domains[k].cases,100000);assert.equal(r.domains[k].candidate_correct,100000);assert.equal(r.domains[k].losses,0);}
           for(const [p,sha] of [['src/core.mjs',c.candidate_core_blob],[c.campaign.script,c.campaign.blob],[c.campaign.native_test.path,c.campaign.native_test.blob]])assert.equal(cp.execFileSync('git',['hash-object',p],{encoding:'utf8'}).trim(),sha);
@@ -75,7 +75,7 @@ jobs:
         run: |
           node scripts/knowledge-triangle-campaign.mjs --falsify > "$RUNNER_TEMP/knowledge-triangle-mutations.json"
           cat "$RUNNER_TEMP/knowledge-triangle-mutations.json"
-          node --input-type=commonjs -e 'const r=require(process.argv[1]);require("node:assert/strict").equal(r.killed,16);require("node:assert/strict").equal(r.restored,true);console.log("summary="+r.killed+"/"+r.total)' "$RUNNER_TEMP/knowledge-triangle-mutations.json" >> "$GITHUB_OUTPUT"
+          node --input-type=commonjs -e 'const r=require(process.argv[1]);require("node:assert/strict").equal(r.killed,23);require("node:assert/strict").equal(r.restored,true);console.log("summary="+r.killed+"/"+r.total)' "$RUNNER_TEMP/knowledge-triangle-mutations.json" >> "$GITHUB_OUTPUT"
       - uses: actions/upload-artifact@v4
         if: always()
         with:

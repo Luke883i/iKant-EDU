@@ -20,6 +20,9 @@ const git=(...a)=>execFileSync('git',a,{cwd:ROOT,encoding:'utf8',maxBuffer:10*10
 const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
 const status=a=>/supported derivation exists|derivazione supportata/.test(a??'')?'DERIVED':/conclusion is contested|conclusione e contestata/.test(a??'')?'CONTESTED':/do not determine|does not determine|non determinano/.test(a??'')?'UNKNOWN':'UNRECOGNIZED';
 process.env.IKANT_COMPOSITION_MODE='ON';
+process.env.IKANT_DIALOGUE_KNOWLEDGE_MODE='ON';
+process.env.IKANT_COGNITION_MODE='COMPLETE';
+process.env.IKANT_FOCUS_MODE='SHADOW';
 const MUTATIONS=[
  ['A-positive-polarity',"[/^(.+?) (?:depends on|relies on|requires|needs|is dependent on) (.+)$/iu,true]","[/^(.+?) (?:depends on|relies on|requires|needs|is dependent on) (.+)$/iu,false]"],
  ['A-negative-polarity',"[/^(.+?) (?:does not depend on|does not rely on|does not require|no longer depends on|no longer relies on|no longer needs) (.+)$/iu,false]","[/^(.+?) (?:does not depend on|does not rely on|does not require|no longer depends on|no longer relies on|no longer needs) (.+)$/iu,true]"],
@@ -36,7 +39,14 @@ const MUTATIONS=[
  ['M-foreign-scope',"return !model||model===scope;","return true;"],
  ['M-unknown-scope',"return !model||model===scope;","return model===scope;"],
  ['M-unknown-query',"if(!scope)return episodes;","if(!scope)return [];"],
- ['M-ablation-bypass',"const live=activeMemoryEpisodes(state),episodes=ablateGraph?live:scopedMemoryEpisodes(live,query);","const live=ablateGraph?state.episodes:activeMemoryEpisodes(state),episodes=ablateGraph?live:scopedMemoryEpisodes(live,query);"]
+ ['M-ablation-bypass',"const live=activeMemoryEpisodes(state),episodes=ablateGraph?live:scopedMemoryEpisodes(live,query);","const live=ablateGraph?state.episodes:activeMemoryEpisodes(state),episodes=ablateGraph?live:scopedMemoryEpisodes(live,query);"],
+ ['E-withdrawn-state',"const withdrawn=e=>familyKey(e)===key||(e.sourceType==='memory'&&!activeIds.has(e.sourceId));","const withdrawn=e=>familyKey(e)===key;"],
+ ['M-reacquisition',"if(sourceType==='memory'&&relation!=='RETRACT'&&!activeMemoryEpisodes(next).some(e=>e.id===sourceId))throw new Error('MEMORY_SOURCE_REVOKED');","if(false)throw new Error('MEMORY_SOURCE_REVOKED');"],
+ ['E-reference-revocation',"const episode=activeMemoryEpisodes(state).find(e=>e.id===episodeId);","const episode=state.episodes.find(e=>e.id===episodeId);"],
+ ['E-reference-scope',"const prefix=modelPrefix.exec(statement);\n  if(!prefix||prefix[1].toLowerCase()!==model)continue;","const prefix=modelPrefix.exec(statement);\n  if(!prefix)continue;"],
+ ['E-reference-ambiguity',"if(subjects.size!==1)return {query:","if(subjects.size===0)return {query:"],
+ ['E-reference-epistemic-filter',"if(supported&&(!p.positive||dialogueCompositionAnswer(query(p.a,p.b),state,now,true,replay)?.projection.status!=='DERIVED'))continue;","if(false)continue;"],
+ ['E-reference-replay',"supports:scoped?.referenceEpisode?[scoped.referenceEpisode]:[]","supports:[]"]
 ];
 function mutate(){
  const original=readFileSync(corePath),source=original.toString('utf8'),out=[];
@@ -78,10 +88,12 @@ try{
  const mk=(i)=>({model:'lab'+i,foreign:'else'+i,a:'node'+i,b:'hub'+i,c:'cloud'+i});
  const statement=(r,a=r.a,b=r.b,positive=true)=>'In model '+r.model+', '+a+(positive?' depends on ':' does not depend on ')+b+'.';
  const question=(r,b=r.c)=>'Following dependencies in model '+r.model+', does '+r.a+' rely on '+b+'?';
+ const refQuestion=(r,id='root',supported=false)=>'Following dependencies in model '+r.model+', does the '+(supported?'supported ':'')+'subject of memory '+id+' rely on '+r.c+'?';
  const expectA=xs=>({kind:'ASSERTION',statements:xs});
  const memo=(s,id,text,supports=[])=>core.recordMemory(s,{id,text,supports}).state;
  const ev=(s,claimId,stmt,sourceId,sourceType='user',extra={})=>core.addEvidence(s,{claimId,statement:stmt,sourceId,sourceType,observedAt:NOW,...extra}).state;
  const revoke=(s,text)=>core.retractSourceFamily(s,{sourceFingerprint:sha(text)}).state;
+ const oldRevoke=(s,text)=>before.retractSourceFamily(s,{sourceFingerprint:sha(text)}).state;
  for(let i=0;i<count/10;i++){
   const r=mk(i),positive=statement(r),negative=statement(r,r.a,r.b,false),second=statement(r,r.b,r.c);
   const cases=[
@@ -94,7 +106,8 @@ try{
    ['quote','"'+positive+'"',null],
    ['conditional','Within model '+r.model+', '+r.a+' depends on '+r.b+' if approved.',null],
    ['unrecognized-paraphrase','Within model '+r.model+', '+r.a+' is contingent on '+r.b+'.',null],
-   ['query',question(r),{kind:'QUERY',query:'In transitive model '+r.model+', does '+r.a+' depend on '+r.c+'?'}]
+   i%3===0?['query',question(r),{kind:'QUERY',query:'In transitive model '+r.model+', does '+r.a+' depend on '+r.c+'?'}]:
+   [i%3===1?'memory-reference-query':'supported-reference-query',refQuestion(r,'root',i%3===2),{kind:'REFERENCE_QUERY',model:r.model,episodeId:'root',supported:i%3===2,target:r.c,language:'en'}]
   ];
   for(const [family,text,expected] of cases)judge('A',family,i,core.parseDialogueKnowledge(text),before.parseDialogueKnowledge(text),expected);
  }
@@ -113,19 +126,48 @@ try{
   const foreign=ev(ev(path,'foreign','In model '+r.foreign+', '+r.a+' depends on '+r.c+'.','foreign-a'),'foreign','In model '+r.foreign+', '+r.a+' depends on '+r.c+'.','foreign-b','user',{relation:'CONTRADICT'});
   const child=ev(ev(s,'a',root,'grand','memory'),'b',second,'second');
   const joint=ev(ev(s,'a',root,'joint','memory'),'b',second,'second');
+  const dead=revoke(path,root),legacy=oldRevoke(path,root),one=revoke(both,root),none=revoke(one,alt);
+  assert.ok(!dead.claims.a,'TRIANGLE_ORACLE E WITHDRAWN_STATE '+i);
+  assert.equal(one.claims.a.supports.length,1,'TRIANGLE_ORACLE E ALTERNATIVE_STATE '+i);
+  assert.ok(!none.claims.a,'TRIANGLE_ORACLE E ALL_WITHDRAWN_STATE '+i);
+  const retry=core.retractSourceFamily(legacy,{sourceFingerprint:sha(root)});
+  assert.ok(!retry.state.claims.a,'TRIANGLE_ORACLE E LEGACY_CLEANUP '+i);
+  assert.equal(core.retractSourceFamily(retry.state,{sourceFingerprint:sha(root)}).status,'ALREADY_REVOKED','TRIANGLE_ORACLE E IDEMPOTENCE '+i);
+  const independent=ev(path,'a',root,'independent');
+  const unrelated='othernode'+i,otherTarget='otherhub'+i,other=statement(r,unrelated,otherTarget);
+  const multi=memo(independent,'multi','In model '+r.model+', '+r.a+' depends on '+r.b+'; '+unrelated+' depends on '+otherTarget+'.');
+  const multiBoth=ev(multi,'other',other,'other-a'),multiContested=ev(multiBoth,'other',other,'other-b','user',{relation:'CONTRADICT'});
+  const foreignMemory=memo(independent,'foreign-memory','In model '+r.foreign+', '+r.a+' depends on '+r.b+'.');
+  const refDead=revoke(independent,root);
+  const extended=[
+   ['missing-conclusion',path,question(r,'unknown'+i),'UNKNOWN'],
+   ['legacy-revocation-replay',legacy,question(r),'UNKNOWN'],
+   ['memory-reference',path,refQuestion(r),'DERIVED'],
+   ['revoked-reference',refDead,refQuestion(r),'UNKNOWN'],
+   ['foreign-reference',foreignMemory,refQuestion(r,'foreign-memory'),'UNKNOWN'],
+   ['ambiguous-reference',multiBoth,refQuestion(r,'multi'),'UNKNOWN'],
+   ['epistemic-disambiguation',multiContested,refQuestion(r,'multi',true),'DERIVED'],
+   ['supported-reference-ambiguous',multiBoth,refQuestion(r,'multi',true),'UNKNOWN'],
+   ['supported-reference-single',multi,refQuestion(r,'multi',true),'DERIVED'],
+   ['no-referenced-episode',independent,refQuestion(r,'missing'),'UNKNOWN']
+  ][i%10];
   const scenarios=[
    ['attributed-chain',path,question(r),'DERIVED'],
-   ['memory-source-revoked',revoke(path,root),question(r),'UNKNOWN'],
-   ['alternative-source',revoke(both,root),question(r),'DERIVED'],
-   ['all-sources-revoked',revoke(revoke(both,root),alt),question(r),'UNKNOWN'],
+   ['memory-source-revoked',dead,question(r),'UNKNOWN',legacy],
+   ['alternative-source',one,question(r),'DERIVED',oldRevoke(both,root)],
+   ['all-sources-revoked',none,question(r),'UNKNOWN',oldRevoke(oldRevoke(both,root),alt)],
    ['contradiction',conflict,question(r),'CONTESTED'],
    ['foreign-conflict',foreign,question(r),'DERIVED'],
    ['expired-source',stale,question(r),'UNKNOWN'],
-   ['missing-conclusion',path,question(r,'unknown'+i),'UNKNOWN'],
-   ['dependent-memory-revoked',revoke(child,root),question(r),'UNKNOWN'],
-   ['independent-memory-survives',revoke(joint,root),question(r),'DERIVED']
+   extended,
+   ['dependent-memory-revoked',revoke(child,root),question(r),'UNKNOWN',oldRevoke(child,root)],
+   ['independent-memory-survives',revoke(joint,root),question(r),'DERIVED',oldRevoke(joint,root)]
   ];
-  for(const [family,state,q,expected] of scenarios)judge('E',family,i,status(core.answerDialogueKnowledge(state,q,NOW)),status(before.answerDialogueKnowledge(state,q,NOW)),expected);
+  for(const [family,state,q,expected,oldState] of scenarios){
+   const old=status(before.answerDialogueKnowledge(oldState??state,q,NOW));
+   // A previous core that cannot parse explicit reference syntax abstains.
+   judge('E',family,i,status(core.answerDialogueKnowledge(state,q,NOW)),old==='UNRECOGNIZED'?'UNKNOWN':old,expected);
+  }
  }
  for(let i=0;i<count/10;i++){
   const r=mk(i),root=statement(r),alt='Within model '+r.model+', '+r.a+' relies on '+r.b+'.',foreign='In model '+r.foreign+', '+r.a+' depends on '+r.b+'.';
@@ -137,6 +179,7 @@ try{
   s=memo(s,'foreign',foreign);s=memo(s,'unknown','Unclassified context '+r.a+' '+r.b+'.');
   const dead=revoke(s,root),both=revoke(dead,alt);
   const replay=memo(dead,'replay',root);
+  assert.throws(()=>ev(replay,'reacquire',root,'replay','memory'),/MEMORY_SOURCE_REVOKED/,'TRIANGLE_ORACLE M RESURRECTION '+i);
   const alias=ev(s,'alias',root,'root','memory',{sourceBody:'different attributed source '+i});
   const deadAlias=revoke(alias,'different attributed source '+i);
   const generic='Explain '+r.a+' '+r.b;
@@ -162,6 +205,16 @@ try{
    assert.equal(JSON.stringify(state),snapshot,'TRIANGLE_ORACLE M STATE_MUTATED');
   }
  }
+ // A real capacity-bound turn must preserve the referenced episode so that
+ // the independent native receipt replay sees exactly the same referent.
+ const rr=mk(99999),rrRoot=statement(rr),rrSecond=statement(rr,rr.b,rr.c);
+ let full=memo(core.initialState(),'root',rrRoot);
+ for(let j=0;j<63;j++)full=memo(full,'noise'+j,'Unrelated context '+j);
+ full=ev(ev(full,'a',rrRoot,'first'),'b',rrSecond,'second');
+ const rq=refQuestion(rr),actual=await core.cognitiveTurn({state:full,text:rq,now:NOW,remember:true});
+ assert.equal(actual.result.integration.epistemic_projection.status,'DERIVED','TRIANGLE_ORACLE E REFERENCE_ANSWER');
+ assert.ok(actual.state.episodes.some(e=>e.id==='root'),'TRIANGLE_ORACLE E REFERENCE_EVICTED');
+ assert.equal(core.verifyLocalTurnReceipt({...actual,text:rq}),true,'TRIANGLE_ORACLE E REFERENCE_REPLAY');
  for(const s of Object.values(stats)){assert.equal(s.cases,count);assert.equal(s.losses,0);}
  console.log(JSON.stringify({scope:'NATIVE_PRIMITIVES_GENERATED_FIXTURES_NOT_INDEPENDENT_UTILITY',base:BASE,scenarios:count*3,domains:stats,digest:digest.digest('hex'),authority:0}));
 }finally{unlinkSync(previousFile);}

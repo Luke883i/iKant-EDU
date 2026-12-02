@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
-import {initialState,recordMemory,addEvidence,retractSourceFamily,cognitiveTurn,verifyLocalTurnReceipt,parseDialogueKnowledge,acquireDialogueKnowledge,retrieveGraph,forgetMemory} from '../src/core.mjs';
+import {initialState,recordMemory,addEvidence,retractSourceFamily,cognitiveTurn,verifyLocalTurnReceipt,parseDialogueKnowledge,acquireDialogueKnowledge,retrieveGraph,forgetMemory,sourceFamilySummary} from '../src/core.mjs';
 const NOW='2026-12-01T12:00:00.000Z';
 const sha=s=>createHash('sha256').update(s).digest('hex');
 const a='Within model lab, service relies on supplier.';
@@ -91,4 +91,69 @@ test('Triangle: revoked episodic bytes cannot cross the actual provider callback
  let denied;
  await turn(s,'Explain service supplier context.',{shareMemoryWithProvider:false,provider:async p=>{denied=p;return 'Service supplier context is attributed and not independently verified.';}});
  assert.deepEqual(denied.context,[]);
+}));
+
+test('Triangle: epistemic revocation withdraws memory-backed claims in the existing state and prevents reacquisition',()=>{
+ let s=memo(initialState(),'root',a);
+ s=memo(s,'alt','In model lab, service requires supplier.');
+ s=memo(s,'child','service supplier derived',['root']);
+ s=ev(ev(s,'a',canon,'root','memory'),'derived',canon,'child','memory');
+ s=ev(s,'a',canon,'alt','memory');
+ const r=retractSourceFamily(s,{sourceFingerprint:sha(a)});
+ assert.deepEqual(r.affectedClaims.sort(),['a','derived']);
+ assert.deepEqual(r.state.claims.a.supports.map(x=>x.sourceId),['alt']);
+ assert.equal(r.state.claims.derived,undefined);
+ assert.equal(sourceFamilySummary(r.state,{now:NOW}).source_family_count,1);
+ const replay=memo(r.state,'replay',a);
+ assert.throws(()=>ev(replay,'reacquire',canon,'replay','memory'),/MEMORY_SOURCE_REVOKED/);
+ assert.equal(retractSourceFamily(replay,{sourceFingerprint:sha(a)}).status,'ALREADY_REVOKED');
+});
+test('Triangle: explicit memory reference changes abstraction, answer and verified receipt; foreign, absent and revoked references abstain',()=>mode(async()=>{
+ const ref='Following dependencies in model lab, does the subject of memory root rely on cloud?';
+ let s=memo(initialState(),'root',a);
+ s=memo(s,'foreign','Within model foreign, service relies on supplier.');
+ s=ev(ev(s,'a',canon,'independent'),'b','In model lab, supplier depends on cloud.','direct');
+ const x=await turn(s,ref);
+ assert.equal(x.result.integration.epistemic_projection.status,'DERIVED');
+ assert.equal(x.result.integration.epistemic_projection.query_sha256,sha('In transitive model lab, does service depend on cloud?'));
+ for(const text of [ref.replace('memory root','memory foreign'),ref.replace('memory root','memory missing')]){
+  assert.equal((await turn(s,text)).result.integration.epistemic_projection.status,'UNKNOWN');
+ }
+ const revoked=await turn(revoke(s,a),ref);
+ assert.equal(revoked.result.integration.epistemic_projection.status,'UNKNOWN');
+ assert.equal(revoked.result.plan.mode,'VERIFY');
+ assert.equal((await turn(forgetMemory(s,'root').state,ref)).result.integration.epistemic_projection.status,'UNKNOWN');
+ const it='Seguendo le dipendenze nel modello lab, il soggetto della memoria root dipende da cloud?';
+ assert.equal((await turn(s,it)).result.integration.epistemic_projection.status,'DERIVED');
+}));
+test('Triangle: epistemic revision transforms an explicitly supported referent in the same later question',()=>mode(async()=>{
+ const memory='In model lab, service depends on supplier; motor depends on fuel.';
+ const ref='Following dependencies in model lab, does the supported subject of memory multi rely on cloud?';
+ let s=memo(initialState(),'multi',memory);
+ s=ev(ev(ev(s,'a',canon,'direct'),'b','In model lab, supplier depends on cloud.','second'),'motor','In model lab, motor depends on fuel.','m1');
+ const ambiguous=await turn(s,ref);
+ assert.equal(ambiguous.result.integration.epistemic_projection.status,'UNKNOWN');
+ const contradicted=addEvidence(s,{claimId:'motor',statement:'In model lab, motor depends on fuel.',sourceId:'m2',sourceType:'user',relation:'CONTRADICT',observedAt:NOW}).state;
+ const resolved=await turn(contradicted,ref);
+ assert.equal(resolved.result.integration.epistemic_projection.status,'DERIVED');
+ assert.equal(resolved.result.integration.epistemic_projection.query_sha256,sha('In transitive model lab, does service depend on cloud?'));
+ assert.notEqual(resolved.result.answer,ambiguous.result.answer);
+ const plain=ref.replace('supported ','');
+ assert.equal((await turn(contradicted,plain)).result.integration.epistemic_projection.status,'UNKNOWN');
+ assert.equal((await turn(s,ref)).result.integration.epistemic_projection.status,'UNKNOWN');
+}));
+test('Triangle: capacity-bound remembered reference preserves its support and receipt; forgetting removes the dependent query',()=>mode(async()=>{
+ const ref='Following dependencies in model lab, does the subject of memory root rely on cloud?';
+ let s=memo(initialState(),'root',a);
+ for(let i=0;i<63;i++)s=memo(s,'noise'+i,'Unrelated context '+i);
+ s=ev(ev(s,'a',canon,'direct'),'b','In model lab, supplier depends on cloud.','second');
+ const x=await turn(s,ref,{remember:true});
+ assert.equal(x.result.integration.epistemic_projection.status,'DERIVED');
+ assert.equal(x.state.episodes.length,64);
+ const e=x.state.episodes.find(y=>y.text===ref);
+ assert.deepEqual(e.supports,['root']);
+ assert.ok(x.state.episodes.some(y=>y.id==='root'));
+ const forgotten=forgetMemory(x.state,'root').state;
+ assert.ok(!forgotten.episodes.some(y=>y.id===e.id));
+ assert.equal((await turn(forgotten,ref)).result.integration.epistemic_projection.status,'UNKNOWN');
 }));

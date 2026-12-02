@@ -75,7 +75,7 @@ function validate(c){
    errors.push('PR58_AMENDMENT_SCHEMA');
  const declared=new Map(),orig=new Map((c.objects??[]).map(r=>[r[0],r[1]]));
  const triangle=c?.knowledge_triangle_source_transitions;
- const expectedTriangle=new Map([["src/core.mjs",["c9354bf1f1bb0ca9c0f53927ab0236860cd3799d","f37a8d0555e059d7b922ca34ed26116decb0e58e"]],["src/cognitive-backlog.mjs",["3e429ff0e7ed73cd6f26d6082887aa9bbf075be3","f4ca14ef495db84465021d9ba3a62575c62578f3"]],["contracts/functional-access.json",["c4fbd152e0db663b524b9d2a30efeb1a8f124900","b30b77fb8fab32bf8df5a9dae48b4c5b819cc2b2"]],["contracts/surface-unification.json",["fb7b3dc2540a426d8c49ae090ee24597ab27b08d","47435bd5f5472df7eb2eeaa9a7512e5380318047"]],["contracts/decision-control-admission.json",["e4f4e14acb6f14d58d32f6329999aa0fd18699a9","fdb77c570b6b56fdae282a31385b26010f9e81bb"]],["scripts/decision-control-contract-check.mjs",["47e15ff05f96faf4fca40eada6c5e1c6d7db4e55","aecddf85b8051d0cf3408ff7b128727320921fd0"]],["test/decision-control-contract.test.mjs",["23ffd2920c99a0583146f799351999ab96c8caf0","685e1588b3bdfd95375cc38365d291c9df3ed255"]]]);
+ const expectedTriangle=new Map([["src/core.mjs",["c9354bf1f1bb0ca9c0f53927ab0236860cd3799d","3a806849fc8af1291c380cf6d3ca0938c1d525d0"]],["src/cognitive-backlog.mjs",["3e429ff0e7ed73cd6f26d6082887aa9bbf075be3","50d9e4bab20f75a318b2e8c179c1f4dae8c3c0a7"]],["contracts/functional-access.json",["c4fbd152e0db663b524b9d2a30efeb1a8f124900","962c1da3ebeef0da07e2bca67b67d265977aae1f"]],["contracts/surface-unification.json",["fb7b3dc2540a426d8c49ae090ee24597ab27b08d","45fdd26242a4c1d06dd655d042a1c2c11f787186"]],["contracts/decision-control-admission.json",["e4f4e14acb6f14d58d32f6329999aa0fd18699a9","e43cf6b0e37063b41a745340bc66b6f1417a7bbc"]],["scripts/decision-control-contract-check.mjs",["47e15ff05f96faf4fca40eada6c5e1c6d7db4e55","ba952d3f40deb8d6d46a3b7ffce9f34cc421f497"]],["test/decision-control-contract.test.mjs",["23ffd2920c99a0583146f799351999ab96c8caf0","685e1588b3bdfd95375cc38365d291c9df3ed255"]]]);
  const triangleFiles=new Map();
  if(triangle?.schema!=='ikant-knowledge-triangle-source-transitions/1'||triangle?.status!=='SOURCE_SCOPED_PENDING_FINAL_SHA_NATIVE'||triangle?.source_base_sha!=='a497c4d45e4c25f71f635d663a4d9026aa2edfe2'||triangle?.external_release!=='BLOCKED_EXTERNAL'||triangle?.files?.length!==expectedTriangle.size)errors.push('TRIANGLE_TRANSITION_SCHEMA');
  for(const row of triangle?.files??[]){
@@ -578,7 +578,7 @@ test('SIMPLIFY 02D pure core science amendment preserves immutable old/new SHA a
  assert.equal(row.previous_allowed_blob_sha,'8cb21c176d4e8d2c349b0b9b5ccf5a9196167faa');
  assert.equal(v3.previous_allowed_blob_sha,'8b0e3d54159865bf8e1899c6f3a64305c625c083');
  assert.equal(original.production_admission_source_transition.production_canary,'BLOCKED_EXTERNAL');
- assert.ok(readFileSync(join(ROOT,v3.path),'utf8').includes("'src/core.mjs':'f37a8d0555e059d7b922ca34ed26116decb0e58e'"),'CURRENT_V3_CORE_SOURCE_PIN_NOT_REPAIRED');
+ assert.ok(readFileSync(join(ROOT,v3.path),'utf8').includes("'src/core.mjs':'3a806849fc8af1291c380cf6d3ca0938c1d525d0'"),'CURRENT_V3_CORE_SOURCE_PIN_NOT_REPAIRED');
  assert.equal(row.path,'src/core.mjs');
  assert.equal(row.baseline_blob_sha,'5d9c39fc64a8e68df87a972f8c1b698bc98043d3');
  assert.equal(gitBlob(readFileSync(join(ROOT,row.path))),activeLanguageBlob(original,row.path));
