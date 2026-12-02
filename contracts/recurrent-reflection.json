@@ -9,7 +9,7 @@
   "abstract_dod": "An attributed error on an earlier turn modifies a later reflective operation in the same bounded context, is consumed in the actual answer or provider compiler, and can be withdrawn by corrective feedback or rollback. The same selected qualified cognitive profile and grants operate in the existing core, session-chat and MCP. No new writer, provider, stored representation, or independent truth claim.",
   "pins": {
     "src/core.mjs": "3445eb9fd6a0b41a354f56765d0a2b744dbfac65",
-    "project/PROMPT.md": "6ed331f3d01c268c3b5310bb711f158b5f80abe9",
+    "project/PROMPT.md": "f776908e6763e4e433a1132dd14dfa09f5d2ebae",
     "project/INSTALL_SESSION_CHAT.md": "2057fc016078050c8dc35cde56b5c45fcaf04991",
     "test/recurrent-reflection.test.mjs": "909a598f2e130472ad6ab32bf2a4d61f93e973b9",
     "contracts/complete-cognition.json": "3fc9bd8122754f082039aa9921d713a4b5e8c60b",
