@@ -48,6 +48,9 @@
 - [docs/V5_CORA_VSC_RE30.md](V5_CORA_VSC_RE30.md) — short pointer to historical reviewed-30 evidence.
 - [docs/V6_SAME_LLM_COORDINATION.md](V6_SAME_LLM_COORDINATION.md) — same-model comparison and independent study protocol.
 
+- [research/cognitive-utility/STRATEGIA.md](../research/cognitive-utility/STRATEGIA.md) — RESEARCH ONLY: bounded utility experiments, authored comparators and deferred candidate strategies; no product admission.
+- [research/cognitive-utility/REFINEMENT.md](../research/cognitive-utility/REFINEMENT.md) — RESEARCH ONLY: counterexamples, refined eligibility policy and physical falsification; no external acceptance.
+
 ## ChatGPT Project, handoff and user-visible presentation
 
 - [project/PROMPT.md](../project/PROMPT.md) — CANONICAL Host/Project instruction algorithm; not an execution hook.
