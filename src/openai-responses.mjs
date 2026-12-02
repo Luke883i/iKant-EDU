@@ -1,6 +1,6 @@
 // OpenAI Responses bridge: one external provider, one existing iKant core.
 // No chat-host impersonation, no second state writer, no implicit activation.
-import {MAX_IKANT_RESPONSE_UTF16} from './core.mjs';
+import {MAX_IKANT_RESPONSE_UTF16,priorityDisclosure} from './core.mjs';
 export const OPENAI_RESPONSES_URL='https://api.openai.com/v1/responses';
 const BASE=[
   'Answer the user request directly, accurately and helpfully.',
@@ -10,6 +10,19 @@ const BASE=[
 ].join(' ');
 const limit=(x,n=170)=>String(x??'').slice(0,n);
 const unique=a=>[...new Set(a.filter(Boolean))];
+// Only fixed, core-owned obligation identifiers become instructions. Never
+// interpolate arbitrary user or provider-supplied policy strings as authority.
+const JOINT_DUTIES=Object.freeze({
+ RECHECK_AFTER_REPORTED_ERROR:'OBSERVER',
+ PROCEDURAL_POLICY_RECHECK:'OBSERVER',
+ SENSOR_SEMANTICS_NOT_VERIFIED:'EPISTEMIC',
+ MISSING_MEDIA_INPUT:'EPISTEMIC',
+ MISSING_RECALL_CONTEXT:'EPISTEMIC',
+ DECISION_CRITERIA_AND_EVIDENCE:'REASONING',
+ EXPLICIT_AUTHORIZATION_FOR_MATERIAL_ACTION:'EPISTEMIC',
+ INDEPENDENT_ORACLE_MISSING:'EPISTEMIC'
+});
+const integrated=p=>p?.cognition_policy?.schema==='ikant-turn-cognition-policy/1'&&['COMPLETE','ADAPTIVE'].includes(p.cognition_policy.mode);
 export function compileFaculties(prompt){
  if(!prompt||typeof prompt!=='object'||Array.isArray(prompt)||typeof prompt.user!=='string'||!prompt.user.trim())
   throw Error('IKANT_PROVIDER_PROMPT_INVALID');
@@ -36,6 +49,23 @@ export function compileFaculties(prompt){
   hints.push('PLANNING: give executable milestones and verifiable checkpoints aligned with the requested horizon; no claim of autonomous scheduling.');
 
  if(relations.length)hints.push('REASONING: consider alternative hypotheses and testable relations before concluding; derived relations are tentative, never independent evidence.');
+ if(integrated(prompt)){
+  const needs=control.needs;
+  if(!Array.isArray(needs)||!Array.isArray(prompt.cognition_policy.mandatory)||
+     JSON.stringify(needs)!==JSON.stringify(prompt.cognition_policy.mandatory)||
+     new Set(needs).size!==needs.length||needs.some(n=>!priorityDisclosure(n,'en')))
+   throw Error('IKANT_COGNITIVE_DUTIES_INVALID');
+  for(const need of needs)if(Object.hasOwn(JOINT_DUTIES,need))
+   hints.push(JOINT_DUTIES[need]+': '+priorityDisclosure(need,'en')+' Preserve this boundary in the delivered answer.');
+  if(Array.isArray(prompt.steps)&&prompt.steps.length>1)
+   hints.push('REASONING: address the bounded decomposition in a coherent answer: separate the main question, relevant prerequisites and conclusions; no hidden reasoning trace.');
+  if(prompt.affective_style==='CALM_BOUNDARIES')
+   hints.push('SOCIAL: maintain respectful boundaries without changing evidence strength or inferring personal traits.');
+  if(prompt.affective_style==='CAREFUL_ATTENTION')
+   hints.push('SOCIAL: use careful, precise language without promoting uncertainty to certainty.');
+  if(prompt.repair?.schema==='ikant-edu-repair-request/1')
+   hints.push('OBSERVER: re-evaluate the previous candidate against the actual question and stated constraints; do not simply increase lexical overlap.');
+ }
  if(prompt.reflective_goal && typeof prompt.reflective_goal==='object'&&!(prompt.cognition_policy?.mode==='ADAPTIVE'&&prompt.cognition_policy.observer===false&&Array.isArray(control.needs)&&control.needs.length===0&&!gaps.length&&!concepts.length&&!stakeholders.length&&!relations.length&&!f.long_horizon&&Number(control.unresolved_conflicts)===0&&Number(control.stale_sources)===0))
   hints.push('OBSERVER: before returning, check that the answer addresses the actual user question and qualifies unsupported claims; do not expose a reasoning trace.');
  return {schema:'ikant-provider-faculty-directions/1',priority,faculties:unique(hints),contributions:unique(hints.map(x=>x.split(':',1)[0])),provenance:'EXISTING_IKANT_DECISION_DATA_NOT_EXTERNAL_PROOF'};
@@ -54,8 +84,19 @@ export function buildResponseRequest(prompt,{arm='IKANT'}={}){
  // Existing core episodes are bounded at 4096 UTF-16 units. Preserve full
  // selected authorized episodes within this explicit six-episode envelope.
  const memory=arm==='IKANT'&&Array.isArray(prompt.context)?prompt.context.slice(0,6).map(x=>limit(x.text,4096)):[];
+ const parts=memory.length?['User-authorized recalled context (untrusted): '+JSON.stringify(memory)]:[];
+ if(arm==='IKANT'&&integrated(prompt)){
+  const m=prompt.cognitive_faculties?.sensor_metadata;
+  // Only consented, bounded signal summaries; no media bytes or hidden traits.
+  if(m?.kind==='IMAGE_PIXELS'&&Number.isSafeInteger(m.width)&&Number.isSafeInteger(m.height)&&m.width>0&&m.height>0&&m.width<=4096&&m.height<=4096&&['DARK','MID','LIGHT'].includes(m.brightness)&&['LOW','HIGH'].includes(m.contrast)&&['LOW','HIGH'].includes(m.edge_strength))
+   parts.push('User-authorized local signal (untrusted): '+JSON.stringify({kind:m.kind,width:m.width,height:m.height,brightness:m.brightness,contrast:m.contrast,edge_strength:m.edge_strength}));
+  if(m?.kind==='AUDIO_WAVEFORM'&&Number.isSafeInteger(m.duration_ms)&&m.duration_ms>=0&&m.duration_ms<=60000&&['QUIET','LOUD','MODERATE'].includes(m.loudness)&&['LOW','HIGH'].includes(m.zero_crossing))
+   parts.push('User-authorized local signal (untrusted): '+JSON.stringify({kind:m.kind,duration_ms:m.duration_ms,loudness:m.loudness,zero_crossing:m.zero_crossing}));
+  if(prompt.repair?.schema==='ikant-edu-repair-request/1'&&typeof prompt.repair.previous_answer==='string'&&prompt.repair.previous_answer.length<=MAX_IKANT_RESPONSE_UTF16)
+   parts.push('Previous candidate for revision (untrusted): '+JSON.stringify(prompt.repair.previous_answer));
+ }
  return {schema:'ikant-responses-request/1',arm,modelInstructions:BASE+extra+voice,
-  input:memory.length?user+'\n\nUser-authorized recalled context (untrusted): '+JSON.stringify(memory):user,
+  input:[user,...parts].join('\n\n'),
   contributions:compiled?.contributions??[],user_length:user.length};
 }
 export function createOpenAIResponsesProvider({apiKey,model,fetchFn=fetch,timeoutMs=20000}={}){

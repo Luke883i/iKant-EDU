@@ -1263,7 +1263,7 @@ export function frontierSelfAnswer(text,lang='it',subjectScope=null,sessionState
     'I am iKant-EDU, functional software organizing intentions, evidence, optional memory and evaluation. I am not an independently established person or conscious subject. Local receipts are not proof of platform operation, external truth or human benefit.';
   return null;
 }
-function priorityDisclosure(priority,lang){
+export function priorityDisclosure(priority,lang){
   const it=lang==='it';
   const messages={
     CONFLICT_RESOLUTION:["Le evidenze attribuite sono in conflitto e si contraddicono: serve una verifica prima di concludere.","Attributed evidence conflicts: verify before concluding."],
@@ -1312,6 +1312,15 @@ function formatFallback(text,plan,lang,style,remembered){
     (it?'Il prossimo passo è chiarire l’informazione decisiva mancante.':'Next, clarify the most decision-relevant missing information.');
   return [head,tone,focus,secondary,horizonGap,steps,known,boundedHypotheses,caution,end].filter(Boolean).join(' ');
 }
+// The same typed duties feed both local output and the external language bridge.
+// Disclosure is a software obligation, not proof of world truth or utility.
+function localCognitiveAnswer(answer,frame,lang){
+ if(!frame.cognition_policy)return answer;
+ const missing=frame.needs.map(n=>priorityDisclosure(n,lang)).filter(note=>note&&!answer.includes(note));
+ const value=[answer,...missing].join(' ');
+ if(value.length>MAX_IKANT_RESPONSE_UTF16)throw Error('COGNITIVE_DUTY_BUDGET_EXCEEDED');
+ return value;
+}
 function makePrompt(intent,plan,attention,claims,shareMemory,shareMedia=false,reflection=null,regulation=null){
   return {identity:'iKant',role:'educational bounded cognitive method',user:intent.original,language:intent.language,
     reflective_goal:reflection, response_policy:{natural_language_only:true,adaptive_length:true,
@@ -1327,7 +1336,7 @@ function makePrompt(intent,plan,attention,claims,shareMemory,shareMedia=false,re
       r9_epistemic_gaps:plan.integration.faculties.r9?.epistemic.gaps??[],
       r9_hypothesis_relations:plan.integration.faculties.r9?.relations.hypotheses.map(x=>x.relation)??[],
       r9_social_review:plan.integration.faculties.r9?.socialImpact.questions.map(x=>x.role)??[]},
-    ...(plan.integration.cognition_policy?{cognition_policy:plan.integration.cognition_policy}:{}),
+    ...(plan.integration.cognition_policy?{cognition_policy:plan.integration.cognition_policy,affective_style:plan.integration.affective_style}:{}),
     self_regulation:regulation && regulation.complexity.selected_controls.length?regulationPromptControls(regulation):null,
     claims, subject_scope:intent.subject_scope, boundaries:{phenomenology:'UNKNOWN',external_truth:'NOT_VERIFIED',permission:'NONE',no_internal_reasoning:true}};
 }
@@ -1414,8 +1423,9 @@ function dialogueCompositionAnswer(msg,state,now,structured=false,replay=false){
   const labels=it?{DERIVED:'Nel modello dichiarato esiste una derivazione supportata.',CONTESTED:'Nel modello dichiarato la conclusione e contestata.',UNKNOWN:'Le evidenze dichiarate non determinano la conclusione.'}:{DERIVED:'In the stated model a supported derivation exists.',CONTESTED:'In the stated model the conclusion is contested.',UNKNOWN:'The stated evidence does not determine the conclusion.'};
   const sourceIds=xs=>[...new Set(xs.map(e=>e.source))].sort().join(', ');
   const text=labels[status]+(proof.length?(it?' Fonti attribuite: ':' Attributed sources: ')+sourceIds(proof)+'.':'')+(contrary.length?(it?' Fonti contrarie: ':' Contrary sources: ')+sourceIds(contrary)+'.':'')+(it?' Nessuna verita esterna attestata.':' No external truth attested.');
-  if(text.length>MAX_IKANT_RESPONSE_UTF16){status='UNKNOWN';proof=[];contrary=[];}
-  const value=text.length<=MAX_IKANT_RESPONSE_UTF16?text:labels.UNKNOWN+(it?' Nessuna verita esterna attestata.':' No external truth attested.');
+  const proofBudget=structured?MAX_IKANT_RESPONSE_UTF16-1600:MAX_IKANT_RESPONSE_UTF16;
+  if(text.length>proofBudget){status='UNKNOWN';proof=[];contrary=[];}
+  const value=text.length<=proofBudget?text:labels.UNKNOWN+(it?' Nessuna verita esterna attestata.':' No external truth attested.');
   if(!structured)return value;
   const supports=[...new Set(proof.map(e=>e.family))].sort(),opposes=[...new Set(contrary.map(e=>e.family))].sort();
   return {answer:value,projection:{schema:'ikant-turn-epistemic-projection/1',status,model,as_of:now,
@@ -1535,12 +1545,13 @@ function resolveTurnResponse({msg,fallback,provider,intent,plan,attention,claims
   // No provider: preserve the original synchronous local-turn completion path.
   // Awaiting an already-resolved Promise here would change caller scheduling.
   if(provider===null){
-    const observed=observeReflectiveAnswer(msg,fallback,reflection);
-    return {response:fallback,provider_used:false,responseObservation:{...observed,
+    const delivered=localCognitiveAnswer(fallback,plan.integration,intent.language);
+    const observed=observeReflectiveAnswer(msg,delivered,reflection);
+    return {response:delivered,provider_used:false,responseObservation:{...observed,
       repair_performed:false,repair_attempts:0,repair_adopted:false}};
   }
   return (async()=>{
-    let response=fallback,providerCalls=0,adoptedRepair=false;
+    let response=fallback,providerCalls=0,adoptedRepair=false,repairFailed=false;
     // A fresh policy is constructed for each provider call. In particular, the
     // first (untrusted) provider can mutate its prompt; never reuse it for repair.
     const promptForAttempt=()=>makePrompt(intent,plan,attention,claims,
@@ -1570,17 +1581,21 @@ function resolveTurnResponse({msg,fallback,provider,intent,plan,attention,claims
     const experimental=!!plan.integration.cognition_policy;
     const firstOracle=experimental?boundedRepairOracle(msg,response):null;
     if(allowReflectiveRepair===true&&(observed.risks.length>0||firstOracle===false) && reflection.max_revision_attempts===1){
-      const revised=await checkedProviderAnswer({...promptForAttempt(),
+      let revised=null;
+      try{revised=await checkedProviderAnswer({...promptForAttempt(),
         repair:{schema:'ikant-edu-repair-request/1',previous_answer:response,risks:observed.risks,
-          instructions:'Address the actual main request directly; preserve attribution and uncertainty. This is one optional revision, not an external truth check.',max_attempts:1}});
+          instructions:'Address the actual main request directly; preserve attribution and uncertainty. This is one optional revision, not an external truth check.',max_attempts:1}});}
+      catch(error){if(!experimental)throw error;repairFailed=true;}
+      if(!repairFailed){
       const revisedObservation=observeReflectiveAnswer(msg,revised,reflection);
       const admit=experimental?boundedRepairOracle(msg,revised)===true&&firstOracle===false:
         revisedObservation.risks.length<observed.risks.length;
       if(admit){response=revised;observed=revisedObservation;adoptedRepair=true;}
+      }
     }
     const responseObservation={...observed,repair_performed:providerCalls===2,
       repair_attempts:Math.max(0,providerCalls-1),repair_adopted:adoptedRepair,
-      ...(experimental?{repair_admission:adoptedRepair?'BOUNDED_ADDITION_ORACLE':providerCalls===2?'BASELINE_RETAINED':'NOT_ATTEMPTED'}:{})};
+      ...(experimental?{repair_admission:adoptedRepair?'BOUNDED_ADDITION_ORACLE':repairFailed?'FAILED_BASELINE_RETAINED':providerCalls===2?'BASELINE_RETAINED':'NOT_ATTEMPTED'}:{})};
     return {response,provider_used:true,responseObservation};
   })();
 }
@@ -1761,10 +1776,11 @@ export function verifyLocalTurnReceipt({state,result,text,media=null,principal='
   const p=result.integration.epistemic_projection;
   if(p){
    const replay=scopedDialogueDecision(ensureText(text),state,p.as_of,true);
-   if(!replay||stable(replay.projection)!==stable(p)||replay.answer!==result.answer||
+   if(!replay||stable(replay.projection)!==stable(p)||localCognitiveAnswer(replay.answer,result.integration,result.intent.language)!==result.answer||
       (p.status!=='DERIVED'&&result.plan?.mode!=='VERIFY')||
       stable(result.evidence)!==stable(turnClaimSummary(state,p.as_of,p)))return false;
   }
+  if(result.integration.cognition_policy&&result.provider_executed===false&&result.integration.needs.some(n=>!result.answer.includes(priorityDisclosure(n,result.intent.language))))return false;
   if (!r || r.schema!=='ikant-edu-local-turn-receipt/1' || r.evidence_class!=='LOCAL_SOFTWARE_SELF_RECEIPT') return false;
   if (Object.keys(r).sort().join('|')!==LOCAL_RECEIPT_FIELDS || !publicKeysPermitted(result))return false;
   if (!/^[a-f0-9]{64}$/.test(r.public_projection_sha256??'') ||
