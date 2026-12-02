@@ -767,7 +767,7 @@ export function deriveSelfLens(state,{principal='local',session='default',now=ne
 
 // One causal integration plane, not a second planner, writer, memory or source of authority.
 // The facets below are public, bounded, privacy-preserving control observations.
-export function integrateCognitiveFrame({state,intent,psyche,now,ablateGraph=false,perception=null,ablateFaculties={},epistemicProjection=null,cognitionMode='LEGACY'}={}) {
+export function integrateCognitiveFrame({state,intent,psyche,now,ablateGraph=false,perception=null,ablateFaculties={},epistemicProjection=null,epistemicAnswer=null,cognitionMode='LEGACY'}={}) {
   if (!state || !intent || !psyche) throw new TypeError('cognitive frame requires actual inputs');
   const memory=retrieveGraph(state,intent.original,{ablateGraph});
   const claims=turnClaimSummary(state,now??new Date().toISOString(),epistemicProjection);
@@ -839,6 +839,7 @@ export function integrateCognitiveFrame({state,intent,psyche,now,ablateGraph=fal
     semantics:'DECLARED_WIRING_AND_OBSERVED_PREDECISION_CONSUMPTION_NOT_WORLD_TRUTH'};
   if(epistemicProjection)frame.epistemic_projection=epistemicProjection;
   if(cognitionMode!=='LEGACY')frame.cognition_policy=turnCognitionPolicy(frame,cognitionMode);
+  if(epistemicProjection&&typeof epistemicAnswer==='string')frame.epistemic_projection={...epistemicProjection,answer_sha256:sha(localCognitiveAnswer(epistemicAnswer,frame,intent.language))};
   return {frame,memory,claims};
 }
 // Fail closed on malformed control-plane projections: no promotion to world truth or authority.
@@ -855,7 +856,7 @@ export function validateCognitiveIntegration(frame) {
   if(frame.epistemic_projection!==undefined){
    const p=frame.epistemic_projection;
    if(!validEpistemicProjection(p)||frame.conflicts!==Number(p.status==='CONTESTED')||
-      frame.source_count!==p.source_count||frame.stale_sources!==0||
+      frame.source_count!==p.source_count||frame.stale_sources!==p.stale_count||
       frame.needs.includes('INDEPENDENT_ORACLE_MISSING')!==(p.status==='UNKNOWN'))return false;
   }
   if(frame.cognition_policy!==undefined){
@@ -1023,7 +1024,7 @@ function localMode({intent,memory,claims,psyche,predictionError=0,ablateReticulu
 }
 export function evaluateCausalLesion(input,{ablateReticulum=false,ablateGraph=false,ablateFaculties={},ablateCognitiveDelta=false}={}) {
   const {intent,state,psyche}=input;
-  const {frame,memory,claims}=integrateCognitiveFrame({state,intent,psyche,now:input.now,ablateGraph,perception:input.perception,ablateFaculties,epistemicProjection:input.epistemicProjection??null,cognitionMode:input.cognitionMode??'LEGACY'});
+  const {frame,memory,claims}=integrateCognitiveFrame({state,intent,psyche,now:input.now,ablateGraph,perception:input.perception,ablateFaculties,epistemicProjection:input.epistemicProjection??null,epistemicAnswer:input.epistemicAnswer??null,cognitionMode:input.cognitionMode??'LEGACY'});
   let mode=localMode({intent,memory,claims,psyche,predictionError:state.self.prediction_error,ablateReticulum});
   // Executive control: make an absent recall explicit instead of treating it as a normal answer.
   if(intent.kind==='RECALL' && memory.length===0 && !claims.contested && !claims.stale)mode='ASK_FOR_CONTEXT';
@@ -1419,7 +1420,7 @@ function dialogueCompositionAnswer(msg,state,now,structured=false,replay=false){
  if(!en&&!it)return null;
  const m=en??it,model=m[1].toLowerCase(),a=modelEntity(m[en?3:2]),b=modelEntity(m[en?4:3]);
  const license=new Set(['DEPENDS_ON',...(en?.[2]?.toLowerCase()===' with parts'?['PART_OF']:en?.[2]?.toLowerCase()===' with constraints'?['CONSTRAINS']:[])]);
- const answer=(status,proof=[],contrary=[])=>{
+ const answer=(status,proof=[],contrary=[],stale=[])=>{
   const labels=it?{DERIVED:'Nel modello dichiarato esiste una derivazione supportata.',CONTESTED:'Nel modello dichiarato la conclusione e contestata.',UNKNOWN:'Le evidenze dichiarate non determinano la conclusione.'}:{DERIVED:'In the stated model a supported derivation exists.',CONTESTED:'In the stated model the conclusion is contested.',UNKNOWN:'The stated evidence does not determine the conclusion.'};
   const sourceIds=xs=>[...new Set(xs.map(e=>e.source))].sort().join(', ');
   const text=labels[status]+(proof.length?(it?' Fonti attribuite: ':' Attributed sources: ')+sourceIds(proof)+'.':'')+(contrary.length?(it?' Fonti contrarie: ':' Contrary sources: ')+sourceIds(contrary)+'.':'')+(it?' Nessuna verita esterna attestata.':' No external truth attested.');
@@ -1429,19 +1430,22 @@ function dialogueCompositionAnswer(msg,state,now,structured=false,replay=false){
   if(!structured)return value;
   const supports=[...new Set(proof.map(e=>e.family))].sort(),opposes=[...new Set(contrary.map(e=>e.family))].sort();
   return {answer:value,projection:{schema:'ikant-turn-epistemic-projection/1',status,model,as_of:now,
-    query_sha256:sha(msg),answer_sha256:sha(value),support_count:supports.length,contrary_count:opposes.length,
+    query_sha256:sha(msg),proof_answer_sha256:sha(value),answer_sha256:sha(value),support_count:supports.length,contrary_count:opposes.length,stale_count:new Set(stale.map(e=>e.family)).size,
     source_count:new Set([...supports,...opposes]).size,authority:0,external_truth:false}};
  };
  if(a===b)return answer('UNKNOWN');
- const live=e=>e.sourceType!=='inference'&&!sourceStale(e,finiteDate(now))&&!(state.revokedSourceAliases??[]).includes(e.key)&&!(e.sourceFingerprint&&(state.revokedSourceFingerprints??[]).includes(e.sourceFingerprint));
- const edges=[];
+ const eligible=e=>e.sourceType!=='inference'&&!(state.revokedSourceAliases??[]).includes(e.key)&&!(e.sourceFingerprint&&(state.revokedSourceFingerprints??[]).includes(e.sourceFingerprint));
+ const live=e=>eligible(e)&&!sourceStale(e,finiteDate(now));
+ const edges=[],expired=[];
  for(const c of Object.values(state.claims)){
   const prefix=modelPrefix.exec(c.statement);
   if(!prefix||prefix[1].toLowerCase()!==model)continue;
   const supports=c.supports.filter(live),opposes=c.contradictions.filter(live);
-  if(!supports.length&&!opposes.length)continue;
+  const staleSupports=structured?c.supports.filter(e=>eligible(e)&&!live(e)):[];
+  if(!supports.length&&!opposes.length&&!staleSupports.length)continue;
   const p=modelStatement(c.statement.slice(prefix[0].length));
-  if(!p)return answer('UNKNOWN');
+  if(!p){if(supports.length||opposes.length)return answer('UNKNOWN');continue;}
+  if(p.positive)for(const e of staleSupports)if(expired.length<129)expired.push({...p,source:e.key,family:familyKey(e),stale:true});
   for(const s of supports)edges.push({...p,source:s.key,family:s.familyKey??s.key});
   // Opposition to a positive premise supplies contrary evidence, but mere
   // opposition to a negative premise never manufactures a positive premise.
@@ -1452,24 +1456,40 @@ function dialogueCompositionAnswer(msg,state,now,structured=false,replay=false){
  const positive=new Map(),negative=new Map();
  for(const e of edges){const map=e.positive?positive:negative,k=e.positive?e.a:key(e);map.set(k,[...(map.get(k)??[]),e]);}
  const denied=negative.get(key({a,b,relation:'DEPENDS_ON'}))??[];
- let steps=0,contested=null,clean=null,exhausted=false;
- function walk(at,path,seen){
-  if(path.length>=4||clean||exhausted)return;
-  for(const e of positive.get(at)??[]){
-   if(++steps>4096){exhausted=true;return;}
-   if(seen.has(e.b)||(!path.length?e.relation!=='DEPENDS_ON':!license.has(e.relation)))continue;
-   const next=[...path,e];
-   if(e.b===b){
-    const opposing=[...next.flatMap(x=>negative.get(key(x))??[]),...denied];
-    if(!opposing.length){clean=next;return;}
-    contested??={proof:next,contrary:opposing};
-   }else walk(e.b,next,new Set([...seen,e.b]));
-   if(clean||exhausted)return;
+ // Breadth-first reachability: at most one visit per vertex per search, with
+ // the first dependency and subsequent explicitly licensed relations intact.
+ // Clean evidence outranks contested evidence, never the reverse.
+ function findPath(adjacency,excludeContrary){
+  if(excludeContrary&&denied.length)return null;
+  const queue=[{at:a,path:[]}],seen=new Set([a]);
+  for(let i=0;i<queue.length;i++){
+   const {at,path}=queue[i];
+   for(const e of adjacency.get(at)??[]){
+    if(seen.has(e.b)||(!path.length?e.relation!=='DEPENDS_ON':!license.has(e.relation)))continue;
+    if(excludeContrary&&(negative.get(key(e))??[]).length)continue;
+    const next=[...path,e];
+    if(e.b===b)return next;
+    seen.add(e.b);queue.push({at:e.b,path:next});
+   }
   }
+  return null;
  }
- walk(a,[],new Set([a]));
- if(exhausted)return answer('UNKNOWN');
- return clean?answer('DERIVED',clean):contested?answer('CONTESTED',contested.proof,contested.contrary):answer('UNKNOWN');
+ const clean=findPath(positive,true);
+ if(clean)return answer('DERIVED',clean);
+ const next=findPath(positive,false);
+ if(next){
+  const opposing=[...next.flatMap(x=>negative.get(key(x))??[]),...denied];
+  return answer(opposing.length?'CONTESTED':'DERIVED',next,opposing);
+ }
+ // Freshness is relevant only when expired attributed support can actually
+ // bridge the requested conclusion. Unrelated or revoked evidence is not used.
+ if(structured&&expired.length&&edges.length+expired.length<=128){
+  const potential=new Map([...positive].map(([k,v])=>[k,[...v]]));
+  for(const e of expired)potential.set(e.a,[...(potential.get(e.a)??[]),e]);
+  const path=findPath(potential,true);
+  if(path)return answer('UNKNOWN',[],[],path.filter(e=>e.stale));
+ }
+ return answer('UNKNOWN');
 }
 
 // A named model query is a scoped evidence problem, not an assertion about
@@ -1477,11 +1497,11 @@ function dialogueCompositionAnswer(msg,state,now,structured=false,replay=false){
 function validEpistemicProjection(p){
  return !!p&&p.schema==='ikant-turn-epistemic-projection/1'&&['DERIVED','CONTESTED','UNKNOWN'].includes(p.status)&&
   typeof p.model==='string'&&/^[a-z0-9_-]{1,40}$/.test(p.model)&&Number.isFinite(Date.parse(p.as_of))&&
-  [p.query_sha256,p.answer_sha256].every(x=>typeof x==='string'&&SOURCE_FINGERPRINT.test(x))&&
-  [p.support_count,p.contrary_count,p.source_count].every(x=>Number.isSafeInteger(x)&&x>=0&&x<=128)&&
+  [p.query_sha256,p.proof_answer_sha256,p.answer_sha256].every(x=>typeof x==='string'&&SOURCE_FINGERPRINT.test(x))&&
+  [p.support_count,p.contrary_count,p.source_count,p.stale_count].every(x=>Number.isSafeInteger(x)&&x>=0&&x<=128)&&
   p.source_count>=Math.max(p.support_count,p.contrary_count)&&p.source_count<=p.support_count+p.contrary_count&&
   (p.status==='UNKNOWN'?(p.source_count===0):p.support_count>0)&&
-  (p.status==='CONTESTED'?(p.contrary_count>0):p.contrary_count===0)&&p.authority===0&&p.external_truth===false;
+  (p.status==='CONTESTED'?(p.contrary_count>0):p.contrary_count===0)&&(p.status==='UNKNOWN'||p.stale_count===0)&&p.authority===0&&p.external_truth===false;
 }
 function scopedDialogueDecision(text,state,now,replay=false,allowNatural=true){
  const parsed=allowNatural?parseDialogueKnowledge(text):null;
@@ -1491,7 +1511,7 @@ function scopedDialogueDecision(text,state,now,replay=false,allowNatural=true){
 function turnClaimSummary(state,now,p){
  if(!p)return {...claimSummary(state,now),stale:assessFreshness(state,now).length};
  return {total:Object.values(state.claims).filter(c=>modelPrefix.exec(c.statement)?.[1]?.toLowerCase()===p.model).length,
-  contested:Number(p.status==='CONTESTED'),source_distinct_total:p.source_count,verified_external:0,stale:0};
+  contested:Number(p.status==='CONTESTED'),source_distinct_total:p.source_count,verified_external:0,stale:p.stale_count};
 }
 // Complete is the reference policy; adaptive only omits one optional observer
 // instruction on uncomplicated explanations. No mandatory duty may be pruned.
@@ -1679,7 +1699,7 @@ export async function cognitiveTurn({text,state=null,principal='local',session='
   const epistemicProjection=scoped?.projection??null;
   const attention=retrieveGraph(next,intent.original);
   const claims=turnClaimSummary(next,now,epistemicProjection);
-  const input={state:next,intent,psyche,now,perception,epistemicProjection,cognitionMode:scoped&&cognitionMode==='LEGACY'?'COMPLETE':cognitionMode};
+  const input={state:next,intent,psyche,now,perception,epistemicProjection,epistemicAnswer:scoped?.answer??null,cognitionMode:scoped&&cognitionMode==='LEGACY'?'COMPLETE':cognitionMode};
   const baselineControl=evaluateCausalLesion(input,{ablateReticulum,ablateFaculties,ablateCognitiveDelta});
   // Central self-projection is ON by default. A unique EXACT claim mention may
   // select a read-only shadow hypothesis, but never a permission. Chat/MCP do
@@ -1776,7 +1796,9 @@ export function verifyLocalTurnReceipt({state,result,text,media=null,principal='
   const p=result.integration.epistemic_projection;
   if(p){
    const replay=scopedDialogueDecision(ensureText(text),state,p.as_of,true);
-   if(!replay||stable(replay.projection)!==stable(p)||localCognitiveAnswer(replay.answer,result.integration,result.intent.language)!==result.answer||
+   if(!replay)return false;
+   const delivered=localCognitiveAnswer(replay.answer,result.integration,result.intent.language);
+   if(stable({...replay.projection,answer_sha256:sha(delivered)})!==stable(p)||delivered!==result.answer||
       (p.status!=='DERIVED'&&result.plan?.mode!=='VERIFY')||
       stable(result.evidence)!==stable(turnClaimSummary(state,p.as_of,p)))return false;
   }
