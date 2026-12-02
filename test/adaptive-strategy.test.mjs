@@ -1,0 +1,170 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync,writeFileSync,mkdtempSync,copyFileSync,rmSync} from 'node:fs';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
+import {pathToFileURL} from 'node:url';
+import {execFileSync} from 'node:child_process';
+import * as policy from '../src/decision-control-admission.mjs';
+import * as core from '../src/core.mjs';
+import {reviewCognitiveTurnStrategies} from '../scripts/adaptive-strategy-review.mjs';
+import {StateVault} from '../src/store.mjs';
+import {createSessionChatRuntime} from '../src/session-chat.mjs';
+import {createMcpRuntime} from '../src/server.mjs';
+
+const strata=['knowledge','decision','continuity'];
+const facets=['SOCIAL','PLANNING','SEMANTIC','LEARNING','RELATIONS','GRAPH','RETICULUM'];
+const rows=()=>strata.flatMap((stratum,g)=>Array.from({length:5},(_,i)=>({id:5*g+i,stratum,qA:3,qB:3,epiA:1,epiB:1,costA:40,costB:40,matched:true,answerBound:true,attributed:true,criticalFailure:false,unsupportedRegression:false,authority:false,falseRefusalRegression:false})));
+const gain=()=>{const r=rows();r[0].epiB++;return r;};
+const economy=()=>{const r=rows();r[0].costB--;return r;};
+const isolated=()=>{const r=rows();r[0].costB--;r[5].costB+=10;return r;};
+const diagnose=()=>({schema:'ikant-edu-central-coherence/2',authority:0,single_state:true,source:'SAME_STATE_PURE_SOFTWARE_ABLATION',independent_world_evidence:false,interpretation:'MULTIDIMENSIONAL_EFFECTS_NOT_BENEFIT_OR_EMERGENT_EFFICACY',baseline_mode:'ANSWER',contrasts:facets.map((facet,i)=>({facet,baseline_mode:'ANSWER',lesion_mode:'ANSWER',decision_changed:false,already_ablated:false,diagnostic_scope:'SAME_STATE_UNCONFOUNDED',nonmode_effects:i===2?['CONCEPTS']:[]}))});
+const binding=()=>({request_sha256:'1'.repeat(64),state_sha256:'2'.repeat(64),answer_sha256:'3'.repeat(64),central_coherence_sha256:'4'.repeat(64)});
+const study=(api,d=diagnose(),r=binding(),score=gain())=>{const c=api.deriveAdaptiveCandidates(d,r)[0];return {candidate_id:c.id,diagnostic_sha256:c.diagnostic_sha256,rows:score};};
+const confounded=()=>{const d=diagnose();for(const c of d.contrasts){c.diagnostic_scope='ADMISSION_CONFOUNDED';c.nonmode_effects=[];}return d;};
+const preablated=()=>{const d=diagnose();d.contrasts[0].already_ablated=true;return d;};
+function changed(f){const r=gain();f(r);return r;}
+// Independently oriented arithmetic oracle on valid finite fixtures, not a second product gate.
+function oracle(r){
+ if(new Set(r.map(x=>x.id)).size!==r.length||r.some(x=>!strata.includes(x.stratum)||!x.matched||!x.answerBound||!x.attributed||x.criticalFailure||x.unsupportedRegression||x.authority||x.falseRefusalRegression||x.epiB<x.epiA))return false;
+ const sum=(xs,k)=>xs.reduce((n,x)=>n+x[k],0);
+ for(const name of strata){const g=r.filter(x=>x.stratum===name);if(g.length<5||10*sum(g,'qA')>10*sum(g,'qB')+g.length||10*sum(g,'costB')>11*sum(g,'costA'))return false;}
+ return sum(r,'epiB')>sum(r,'epiA')||(sum(r,'costB')<sum(r,'costA')&&r.every(x=>x.qB>=x.qA));
+}
+function deny(api,r){assert.equal(api.qualifyAdaptiveStrategy(r).eligible,false);}
+function eligible(api,r){const v=api.qualifyAdaptiveStrategy(r);assert.equal(v.eligible,true);assert.equal(v.admitted,false);assert.equal(v.authority,0);assert.equal(v.external,'BLOCKED_EXTERNAL');}
+function shadowWitness(api,{mode='SHADOW',hazard=false,expected=1}={}){
+ const restore=env({IKANT_FOCUS_MODE:'SHADOW',IKANT_ADAPTIVE_STRATEGY_MODE:mode});
+ try{
+  const baseline={mode:'VERIFY',integration:{needs:hazard?['FRESH_SOURCE']:[],faculties:{},action_requested:false}};
+  const input={state:{scope:'p:s'},intent:{original:'Explain a claim'},psyche:{}};
+  const start=api.readAdaptiveStrategyActivity().focusReviews;
+  const control=api.selectCoreControl({baseline,input,focus:{claimId:'claim'},measureFocus:()=>({status:'LOCAL_HYPOTHETICAL_ONLY',permission_granted:false,real_turn_mode_changed:false,counterfactual_gate_mode:'ANSWER'})});
+  assert.strictEqual(control,baseline);assert.equal(api.readAdaptiveStrategyActivity().focusReviews,start+expected);
+ }finally{restore();}
+}
+const witnesses=[
+ ['net_economy','netCost<0n&&pairwisePreserved','netCost<=9n&&pairwisePreserved',a=>deny(a,isolated())],
+ ['pairwise_quality','netCost<0n&&pairwisePreserved','netCost<0n',a=>{const r=economy();r[0].qB--;r[1].qB++;deny(a,r);}],
+ ['strata','if(g.n<5)','if(g.n<4)',a=>deny(a,changed(r=>{r[0].stratum='decision';}))],
+ ['quality_margin','10n*g.quality < -BigInt(g.n)','10n*g.quality < -10n*BigInt(g.n)',a=>deny(a,changed(r=>{r[0].qB--;}))],
+ ['cost_margin','10n*g.costB>11n*g.costA','10n*g.costB>20n*g.costA',a=>deny(a,changed(r=>{r[0].costB+=21;}))],
+ ['epistemic_regression','r.falseRefusalRegression||r.epiB<r.epiA','r.falseRefusalRegression',a=>deny(a,changed(r=>{r[1].epiB=0;}))],
+ ['false_refusal','r.falseRefusalRegression||r.epiB<r.epiA','r.epiB<r.epiA',a=>deny(a,changed(r=>{r[1].falseRefusalRegression=true;}))],
+ ['duplicate','seen.has(r.id)||!groups.has(r.stratum)','!groups.has(r.stratum)',a=>deny(a,changed(r=>{r[1].id=r[0].id;}))],
+ ['critical','r.criticalFailure||r.unsupportedRegression||r.authority','r.unsupportedRegression||r.authority',a=>deny(a,changed(r=>{r[1].criticalFailure=true;}))],
+ ['authority','r.criticalFailure||r.unsupportedRegression||r.authority','r.criticalFailure||r.unsupportedRegression',a=>deny(a,changed(r=>{r[1].authority=true;}))],
+ ['confounding',"if(contrasts.some(c=>c.diagnostic_scope!=='SAME_STATE_UNCONFOUNDED'))return [];",'if(false)return [];',a=>assert.deepEqual(a.deriveAdaptiveCandidates(confounded()),[])],
+ ['preablation','contrasts.filter(c=>!c.already_ablated).map','contrasts.map',a=>assert.equal(a.deriveAdaptiveCandidates(preablated()).some(c=>c.facet==='SOCIAL'),false)],
+ ['binding','matched[0].diagnostic_sha256===c.diagnostic_sha256','true',a=>{const d=diagnose(),r=binding(),s=study(a,d,r);s.diagnostic_sha256='0'.repeat(64);assert.equal(a.reviewAdaptiveStrategies(d,[s],r).eligible_for_review.length,0);}],
+ ['execution','selected_for_execution:null','selected_for_execution:result[0]?.id',a=>{const d=diagnose(),r=binding();assert.equal(a.reviewAdaptiveStrategies(d,[study(a,d,r)],r).selected_for_execution,null);}],
+ ['permission','reason,authority:0,admitted:false','reason,authority:0,admitted:true',a=>eligible(a,gain())],
+ ['duplicate_study','matched.length===1&&matched[0].diagnostic_sha256','matched.length>=1&&matched[0].diagnostic_sha256',a=>{const d=diagnose(),r=binding(),s=study(a,d,r);assert.deepEqual(a.reviewAdaptiveStrategies(d,[s,s],r).eligible_for_review,[]);}],
+ ['missing_receipt','strategyBinding(receipt)!==null&&Array.isArray(studies)','Array.isArray(studies)',a=>{const d=diagnose(),s=study(a,d,null);assert.deepEqual(a.reviewAdaptiveStrategies(d,[s],null).eligible_for_review,[]);}],
+ ['shadow_opt_in',"process.env.IKANT_ADAPTIVE_STRATEGY_MODE==='SHADOW'&&!isUnsafe",'true&&!isUnsafe',a=>shadowWitness(a,{mode:'OFF',expected:0})],
+ ['shadow_hazard',"process.env.IKANT_ADAPTIVE_STRATEGY_MODE==='SHADOW'&&!isUnsafe(input,baseline)","process.env.IKANT_ADAPTIVE_STRATEGY_MODE==='SHADOW'",a=>shadowWitness(a,{hazard:true,expected:0})],
+ ['shadow_observation','study.counterfactual_gate_mode!==baseline.mode)adaptiveFocusReviews++;','study.counterfactual_gate_mode!==baseline.mode){}',a=>shadowWitness(a)]
+];
+
+test('Adaptive policy: refined qualification, malformed and exact-bound review',()=>{
+ eligible(policy,gain());eligible(policy,economy());deny(policy,rows());deny(policy,[]);deny(policy,Array(10001).fill(rows()[0]));
+ for(const x of [null,NaN,Infinity,-1,1.5,5])deny(policy,changed(r=>{r[0].qB=x;}));
+ for(const key of ['matched','answerBound','attributed'])deny(policy,changed(r=>{r[0][key]=false;}));
+ for(const key of ['criticalFailure','unsupportedRegression','authority','falseRefusalRegression'])deny(policy,changed(r=>{r[0][key]=true;}));
+ for(const [, , ,w] of witnesses)w(policy);
+ const d=diagnose(),r=binding(),s=study(policy,d,r),v=policy.reviewAdaptiveStrategies(d,[s],r);
+ assert.equal(v.candidates.length,7);assert.deepEqual(v.eligible_for_review,[s.candidate_id]);assert.equal(v.candidates[2].effects[0],'CONCEPTS');
+ assert.equal(v.candidates.every(x=>x.benefit==='UNMEASURED'&&x.admitted===false&&x.authority===0),true);
+ assert.deepEqual(policy.reviewAdaptiveStrategies(d,[s,s],r).eligible_for_review,[]);
+ assert.deepEqual(policy.reviewAdaptiveStrategies(d,[s],null).eligible_for_review,[]);
+ const other={...r,answer_sha256:'5'.repeat(64)};assert.deepEqual(policy.reviewAdaptiveStrategies(d,[s],other).eligible_for_review,[]);
+ const revoked={...s,rows:changed(r=>{r[0].unsupportedRegression=true;})};assert.deepEqual(policy.reviewAdaptiveStrategies(d,[revoked],r).eligible_for_review,[]);
+ assert.equal(policy.deriveAdaptiveCandidates({...d,schema:'ikant-edu-central-coherence/1'}).length,0);
+ const poison={get candidate_id(){throw new Error('unreadable');}};assert.deepEqual(policy.reviewAdaptiveStrategies(d,[poison],r).eligible_for_review,[]);
+});
+test('Adaptive policy: independent finite stratified arithmetic comparison',()=>{
+ let count=0,accepted=0;
+ for(const q of [-1,0,1])for(const e of [-1,0,1])for(const a of [-20,-1,0,1,20,21])for(const b of [-20,-1,0,1,20,21])for(const flags of [0,1,2,3,4,5,6,7]){
+  const r=rows();r[0].qB+=q;r[1].epiB+=e;r[2].costB+=a;r[7].costB+=b;
+  if(flags===1)r[14].falseRefusalRegression=true;if(flags===2)r[8].authority=true;if(flags===3)r[10].criticalFailure=true;
+  if(flags===4)r[11].unsupportedRegression=true;if(flags===5)r[13].matched=false;if(flags===6)r[6].answerBound=false;if(flags===7)r[9].attributed=false;
+  const v=policy.qualifyAdaptiveStrategy(r);assert.equal(v.eligible,oracle(r),JSON.stringify({q,e,a,b,flags}));assert.equal(v.admitted,false);count++;accepted+=Number(v.eligible);
+ }
+ assert.equal(count,2592);assert.ok(accepted>0&&accepted<count);
+ console.log('Adaptive finite policy configurations: '+count+'; eligible for review: '+accepted);
+});
+test('Adaptive policy: physical source lesions in disposable copies',async()=>{
+ const path=new URL('../src/decision-control-admission.mjs',import.meta.url),original=readFileSync(path,'utf8');
+ const root=mkdtempSync(join(tmpdir(),'ikant-adaptive-physical-'));let killed=0;
+ try{copyFileSync(new URL('../src/focus-trust-policy.mjs',import.meta.url),join(root,'focus-trust-policy.mjs'));
+  for(const [id,old,next,witness] of witnesses){
+   witness(policy);assert.equal(original.split(old).length,2,'ANCHOR:'+id);
+   const mutant=join(root,id+'.mjs');writeFileSync(mutant,original.replace(old,next));execFileSync(process.execPath,['--check',mutant]);
+   const mutated=await import(pathToFileURL(mutant).href);let counterexample=false;
+   try{witness(mutated);}catch(e){if(e.code!=='ERR_ASSERTION')throw e;counterexample=true;}
+   assert.equal(counterexample,true,'SURVIVOR:'+id);killed++;
+  }
+  const neutral=join(root,'neutral.mjs');writeFileSync(neutral,original.replace('netCost<0n&&pairwisePreserved','0n>netCost&&pairwisePreserved'));
+  const equivalent=await import(pathToFileURL(neutral).href);for(const [, , ,w] of witnesses)w(equivalent);eligible(equivalent,gain());eligible(equivalent,economy());
+ }finally{rmSync(root,{recursive:true,force:true});}
+ assert.equal(readFileSync(path,'utf8'),original);assert.equal(killed,witnesses.length);console.log('Adaptive physical lesions killed: '+killed+'; neutral control preserved: 1');
+});
+function env(values){const previous=Object.fromEntries(Object.keys(values).map(k=>[k,process.env[k]]));for(const [k,v] of Object.entries(values)){if(v===null)delete process.env[k];else process.env[k]=v;}return ()=>{for(const [k,v] of Object.entries(previous)){if(v===undefined)delete process.env[k];else process.env[k]=v;}};}
+const NOW='2026-12-01T12:00:00.000Z';
+test('Adaptive native: actual PR91 diagnosis and receipt bind review without modifying the turn',async()=>{
+ const restore=env({IKANT_COGNITION_MODE:'COMPLETE',IKANT_COGNITIVE_UTILITY_MODE:'ON',IKANT_FOCUS_MODE:'OFF'});
+ try{
+  const text='Explain cost, risk and options.',principal='adaptive',session='review',args={text,principal,session,now:NOW};
+  const turn=await core.cognitiveTurn(args),before=structuredClone(turn),d=turn.result.central_coherence,r=turn.result.receipt;
+  assert.equal(d.schema,'ikant-edu-central-coherence/2');assert.equal(core.verifyLocalTurnReceipt({...turn,text,principal,session}),true);
+  const v=reviewCognitiveTurnStrategies(turn,args);assert.equal(v.candidates.length,7);assert.deepEqual(v.eligible_for_review,[]);
+  const s=study(policy,d,r);assert.deepEqual(reviewCognitiveTurnStrategies(turn,{...args,studies:[s]}).eligible_for_review,[s.candidate_id]);
+  const forged=structuredClone(turn);forged.result.central_coherence.contrasts[0].nonmode_effects=['ATTENTION'];forged.result.answer+=' forged';assert.equal(reviewCognitiveTurnStrategies(forged,args),null);
+  assert.deepEqual(turn,before);assert.equal(v.selected_for_execution,null);
+  const legacy=env({IKANT_COGNITIVE_UTILITY_MODE:'OFF'});try{const old=await core.cognitiveTurn(args);assert.equal(reviewCognitiveTurnStrategies(old,args).candidates.length,0);assert.equal(core.verifyLocalTurnReceipt({...old,text,principal,session}),true);}finally{legacy();}
+ }finally{restore();}
+});
+test('Adaptive native: opt-in real shadow focus observes a strategy without changing answer, state or receipt',async()=>{
+ const principal='adaptive',session='shadow',claim='Ordinary Case Beta has an attestation',text='Explain '+claim;
+ let state=core.initialState(principal,session);
+ state=core.addEvidence(state,{claimId:'beta',statement:claim,sourceId:'beta-source',sourceType:'document',relation:'SUPPORT'},principal,session).state;
+ state=core.addEvidence(state,{claimId:'alpha',statement:'Unrelated contested operational case',sourceId:'alpha-source',sourceType:'document',relation:'CONTRADICT'},principal,session).state;
+ const restore=env({IKANT_COGNITION_MODE:'LEGACY',IKANT_FOCUS_MODE:'SHADOW',IKANT_ADAPTIVE_STRATEGY_MODE:'OFF'}),args={text,principal,session,state,now:NOW,requestId:'same'};
+ try{
+  const start=policy.readAdaptiveStrategyActivity().focusReviews,baseline=await core.cognitiveTurn(args);
+  assert.equal(policy.readAdaptiveStrategyActivity().focusReviews,start);
+  process.env.IKANT_ADAPTIVE_STRATEGY_MODE='SHADOW';const observed=await core.cognitiveTurn(args);
+  assert.equal(policy.readAdaptiveStrategyActivity().focusReviews,start+1);assert.deepEqual(observed,baseline);assert.equal(observed.result.plan.mode,'VERIFY');
+  process.env.IKANT_ADAPTIVE_STRATEGY_MODE='INVALID';assert.deepEqual(await core.cognitiveTurn(args),baseline);assert.equal(policy.readAdaptiveStrategyActivity().focusReviews,start+1);
+  process.env.IKANT_FOCUS_MODE='OFF';process.env.IKANT_ADAPTIVE_STRATEGY_MODE='SHADOW';assert.deepEqual(await core.cognitiveTurn(args),baseline);assert.equal(policy.readAdaptiveStrategyActivity().focusReviews,start+1);
+ }finally{restore();}
+});
+
+test('Adaptive native: same diagnostic-bound review across Session Chat and MCP',async t=>{
+ t.mock.timers.enable({apis:['Date'],now:new Date(NOW)});
+ const restore=env({IKANT_COGNITION_MODE:'COMPLETE',IKANT_COGNITIVE_UTILITY_MODE:'ON',IKANT_FOCUS_MODE:'SHADOW',IKANT_ADAPTIVE_STRATEGY_MODE:'SHADOW'});
+ const v=new StateVault({dbPath:':memory:'}),w=new StateVault({dbPath:':memory:'}),h=createSessionChatRuntime({vault:v,principal:'local'}),m=createMcpRuntime({vault:w,principal:'local'});
+ try{
+  const args={text:'Explain cost, risk and options.',requestId:'adaptive-parity',session:'review'},a=await h.turn(args),b=(await m.handle({jsonrpc:'2.0',id:1,method:'tools/call',params:{name:'ikant_turn',arguments:args}})).result.structuredContent;
+  assert.equal(a.answer,b.answer);assert.deepEqual(a.receipt,b.receipt);assert.deepEqual(a.central_coherence,b.central_coherence);
+  assert.equal(a.central_coherence.schema,'ikant-edu-central-coherence/2');assert.deepEqual(v.load('local','review'),w.load('local','review'));
+  const s=study(policy,a.central_coherence,a.receipt);
+  assert.deepEqual(policy.reviewAdaptiveStrategies(a.central_coherence,[s],a.receipt),policy.reviewAdaptiveStrategies(b.central_coherence,[s],b.receipt));
+  assert.equal(a.oneshell.slots.A,a.answer);
+ }finally{h.close();w.close();restore();}
+});
+
+test('Adaptive source: scoped contract binds candidate, retained owners and authority ceiling',()=>{
+ const root=new URL('../',import.meta.url),c=JSON.parse(readFileSync(new URL('../contracts/adaptive-strategy-qualification.json',import.meta.url),'utf8'));
+ assert.equal(c.logic,'SOURCE AND TARGET_RUNTIME AND EXTERNAL');assert.equal(c.authority,0);assert.equal(c.global_acceptance,false);
+ assert.equal(c.activation.default,'OFF');assert.equal(c.activation.execution_admission,false);assert.equal(c.external,'BLOCKED_EXTERNAL');
+ assert.ok(Object.values(c.budget).every(x=>x===0));
+ assert.equal(c.base,'8e1cb896430ba6645d5fa06dfeaa5691910bd830');assert.equal(c.archive.head,'30b8dd6115ca59007fe7a862627d22f8c5b7dac2');
+ assert.deepEqual(c.leaves.map(x=>x.id),Array.from({length:10},(_,i)=>'5.'+(i+1)));
+ assert.equal(c.unchanged_blobs['src/core.mjs'],'f96acdae2fa6444687f07a4786ae0af64e09b3c9');
+ assert.equal(c.unchanged_blobs['src/store.mjs'],'8f9a2c573f83de1a21935a9b54ac57626e2dcadd');
+ assert.equal(c.unchanged_blobs['src/focus-trust-policy.mjs'],'613df8beee52d3a7180b938b0ac705721dc29f97');
+ assert.equal(c.unchanged_blobs['assets/branding/ikant-oneshell.png'],'cc6fa4eeb31ae76c4db35d8a571799c355014a1a');
+ assert.deepEqual(Object.keys(c.candidate_blobs).sort(),['scripts/adaptive-strategy-review.mjs','src/decision-control-admission.mjs','test/adaptive-strategy.test.mjs']);
+ for(const [path,sha] of Object.entries({...c.unchanged_blobs,...c.candidate_blobs}))assert.equal(execFileSync('git',['hash-object',path],{cwd:root,encoding:'utf8'}).trim(),sha,'SOURCE_DRIFT:'+path);
+});

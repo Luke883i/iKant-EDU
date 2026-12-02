@@ -1,0 +1,213 @@
+{
+  "schema": "ikant-adaptive-strategy-qualification/1",
+  "logic": "SOURCE AND TARGET_RUNTIME AND EXTERNAL",
+  "authority": 0,
+  "global_acceptance": false,
+  "status": "SOURCE_CANDIDATE_PENDING_AUTHENTIC_NATIVE_CI",
+  "base": "8e1cb896430ba6645d5fa06dfeaa5691910bd830",
+  "base_tree": "69ac90671a025367065f62482e80c45287a670b0",
+  "abstract_dod": "Derive bounded, falsifiable strategy hypotheses from real cognitive diagnostics; qualify supplied paired outcomes and revoke review eligibility on adverse evidence; never infer execution authority or independent benefit from local effects or supplied scores.",
+  "scope": "BOUNDED_PRE_ADMISSION_REVIEW_AND_OPT_IN_SHADOW_ONLY",
+  "archive": {
+    "pr": 90,
+    "head": "30b8dd6115ca59007fe7a862627d22f8c5b7dac2",
+    "tree": "8a34512c0e0dd7964a7b6f7a347ddbe7943ba17c",
+    "ref": "refs/heads/archive/bounded-cognitive-utility-pr90",
+    "seed_blob": "d9c22cafb12b23d5d809f92b950e568e8e1a8b7b",
+    "gate_blob": "c3268aa53602614d90d18676568b6334cbdc02b6",
+    "retained_recall_receipt_failures": 16,
+    "retained_joint_answer_failures": 108,
+    "policy": "Keep exact historical lab; no merge or lexical/recall promotion."
+  },
+  "activation": {
+    "default": "OFF",
+    "opt_in": "IKANT_ADAPTIVE_STRATEGY_MODE=SHADOW",
+    "requires_existing_focus_mode": "SHADOW",
+    "execution_admission": false,
+    "external_approval": false,
+    "rollback": "OFF or unset; preserve prior focus policy"
+  },
+  "budget": {
+    "new_runtime_modules": 0,
+    "new_writers": 0,
+    "new_providers": 0,
+    "new_persisted_fields": 0,
+    "extra_full_turns": 0,
+    "extra_lesion_evaluations": 0,
+    "extra_proofs": 0,
+    "new_workflows": 0,
+    "production_decision_changes": 0
+  },
+  "owners": [
+    "src/decision-control-admission.mjs",
+    "scripts/adaptive-strategy-review.mjs",
+    "test/adaptive-strategy.test.mjs"
+  ],
+  "thresholds": {
+    "strata": [
+      "knowledge",
+      "decision",
+      "continuity"
+    ],
+    "minimum_rows_per_stratum": 5,
+    "maximum_total_rows": 10000,
+    "quality_margin_per_case": 0.1,
+    "maximum_cost_ratio_per_stratum": 1.1,
+    "epistemic_regressions": 0,
+    "false_refusal_regressions": 0,
+    "critical_failures": 0,
+    "unsupported_regressions": 0,
+    "require_matched_attributed_answer_bound": true,
+    "benefit": "EPISTEMIC_GAIN_OR_STRICT_AGGREGATE_ECONOMY_WITH_PAIRWISE_PRESERVED_QUALITY",
+    "scores": "SUPPLIED_NOT_INDEPENDENTLY_ATTESTED"
+  },
+  "base_changed_blobs": {
+    "src/decision-control-admission.mjs": "ef28799b8616e0c9dc8f7d6587b1739db141e6ee"
+  },
+  "candidate_blobs": {
+    "src/decision-control-admission.mjs": "74e09913f838a8adf5d627a16e02d6ef4119f719",
+    "test/adaptive-strategy.test.mjs": "a1484c01c57453fc42be73b8ebdeec2aa0f9e99b",
+    "scripts/adaptive-strategy-review.mjs": "e2a31f290402ad7d33ea96e8de01725db81b95ac"
+  },
+  "unchanged_blobs": {
+    "assets/branding/ikant-oneshell.png": "cc6fa4eeb31ae76c4db35d8a571799c355014a1a",
+    "ontology.json": "d95e07312293bd8c35d6d73274ccc359e93234e5",
+    "project/ONESHELL_PRESENTATION.md": "24304da2f1f74e4498acee39f2049c76914a86ae",
+    "project/PROMPT.md": "cae9fe4eb9495c493e9a3b0df2bc8a10dd935763",
+    "scripts/decision-source-mutants.py": "8a1419e7a7f682a008aab8e8697dd66b41b9ef0d",
+    "src/cognitive-backlog.mjs": "061213c98db52200b6b36d13a8e8dab40f7623ca",
+    "src/core.mjs": "f96acdae2fa6444687f07a4786ae0af64e09b3c9",
+    "src/faculties.mjs": "bec837f37a702cab9d3764337defbc48fdd5776c",
+    "src/focus-trust-policy.mjs": "613df8beee52d3a7180b938b0ac705721dc29f97",
+    "src/governed-session.mjs": "8116a256d0f4c5133df8c4ab112b7e79e415d674",
+    "src/k3-release-candidate.mjs": "e74113bb76f2d252e37d6605ccab5b38e780e4a1",
+    "src/m2-identity.mjs": "47a1ccd5504e5f62fb932c5b593c020cd0cef46b",
+    "src/m2-loopback.mjs": "0c006208dc3e834be10f044185a14a3d10cdca4a",
+    "src/m2-workos-identity.mjs": "002f17b1ef3835d4e4d42b39b4a348544eabac6e",
+    "src/oneshell-visual.mjs": "1549a2369793d25166d36e51d002bb20fb9ab213",
+    "src/oneshell.mjs": "77fd1d1c629cd8cd6a750603b594d0349f5bff8c",
+    "src/openai-responses.mjs": "e95f1e73079c8ee506a82a4635c595d7052f16ab",
+    "src/paired-llm.mjs": "3988b9424ec367057731998538de0a6ca4f92ec2",
+    "src/render-ingress.mjs": "8ab60fa8011e741186d12cfe222e251a405c98bf",
+    "src/server.mjs": "b67952c8187915b9ca746ac566cd14f25273b4dc",
+    "src/session-bootstrap.mjs": "3994c555e910d3c62d600d799e111398ab49d297",
+    "src/session-chat.mjs": "7ff95f6cf4e8c2ee63d62ad3673fc73cd9087391",
+    "src/shared-ux-projection.mjs": "8a7144d0c06f324f99683e3a834455e50ee1baba",
+    "src/store.mjs": "8f9a2c573f83de1a21935a9b54ac57626e2dcadd",
+    "src/witness-fence.mjs": "db7a4f2d441a326a2c67b1c1ce6ac1b0875a1c2b",
+    "test/central-self-active-default.test.mjs": "4a5054882e8402312798165fb60bfe5b4b2421bb",
+    "test/cognitive-utility.test.mjs": "7069c9f21a234aa19d26299074f1599f9cbde5e8",
+    "test/decision-focus.test.mjs": "5dcf1d5b3f2bab59b21808faab2dd05d693de2c5",
+    "scripts/cognitive-utility-study.mjs": "d5ddb99fc28bb0506182a14249bfa19548661884"
+  },
+  "leaves": [
+    {
+      "id": "5.1",
+      "kind": "TARGET_RUNTIME",
+      "positive": "Derive the seven existing facet-omission hypotheses from actual receipt-bound PR91 same-state diagnostics, not unbounded strategy invention.",
+      "negative": "Reject preablated, confounded, forged or unsupported comparisons.",
+      "oracle": "Adaptive native: actual PR91 diagnosis; Adaptive policy: physical source lesions",
+      "status": "LOCAL_SCOPED_PASS"
+    },
+    {
+      "id": "5.2",
+      "kind": "TARGET_RUNTIME",
+      "positive": "Evaluate supplied paired outcome rows in three strata using an independent arithmetic oracle.",
+      "negative": "Missing strata, duplicate rows, invalid values, unbound scores.",
+      "oracle": "Adaptive policy: independent finite stratified arithmetic comparison",
+      "status": "LOCAL_POLICY_PASS_ACTUAL_COMPARATIVE_SCORES_UNATTESTED"
+    },
+    {
+      "id": "5.3",
+      "kind": "TARGET_RUNTIME",
+      "positive": "Exact archive margins, epistemic gain or strict aggregate economy with pairwise preserved quality.",
+      "negative": "Isolated savings and net cost increase, concealed quality regression.",
+      "oracle": "Adaptive policy: refined qualification; physical source lesions",
+      "status": "LOCAL_SCOPED_PASS"
+    },
+    {
+      "id": "5.4",
+      "kind": "TARGET_RUNTIME",
+      "positive": "Reject critical, unsupported, epistemic, false refusal and authority regressions.",
+      "negative": "Malformed evidence, duplicated study, mismatched digest, forged receipt or score authority.",
+      "oracle": "Adaptive policy: refined qualification; Adaptive native: actual PR91 diagnosis",
+      "status": "LOCAL_SCOPED_PASS"
+    },
+    {
+      "id": "5.5",
+      "kind": "TARGET_RUNTIME_AND_EXTERNAL",
+      "positive": "Opt-in actual focus shadow observation preserves baseline, answer, state and receipt; review shortlist never selects execution.",
+      "negative": "Unauthorized promotion, hazard, invalid switch, absent opt-in.",
+      "oracle": "Adaptive native: opt-in real shadow focus; physical source lesions",
+      "status": "SHADOW_PASS_EXECUTION_BLOCKED_EXTERNAL"
+    },
+    {
+      "id": "5.6",
+      "kind": "SOURCE_AND_TARGET_RUNTIME",
+      "positive": "Keep exact core, StateVault and trust code; validate v1/v2 receipt paths and unchanged historical source.",
+      "negative": "Source drift, historical receipt rejection, hidden write.",
+      "oracle": "Adaptive source; Adaptive native: actual PR91 diagnosis; inherited tests",
+      "status": "LOCAL_SCOPED_PASS_AUTHENTIC_CI_PENDING"
+    },
+    {
+      "id": "5.7",
+      "kind": "TARGET_RUNTIME",
+      "positive": "Requalify fresh supplied study on each review, including immediate loss of eligibility on negative evidence; no sticky approval.",
+      "negative": "Stale receipt binding or regression retains review eligibility.",
+      "oracle": "Adaptive policy: refined qualification, malformed and exact-bound review",
+      "status": "LOCAL_REQUALIFICATION_PASS_RECURRENT_LEARNING_NOT_IMPLEMENTED"
+    },
+    {
+      "id": "5.8",
+      "kind": "TARGET_RUNTIME",
+      "positive": "Same native local Session Chat and MCP diagnostic, receipt, answer, state and review shortlist.",
+      "negative": "Consumer divergence or different state; native ChatGPT remains separately blocked.",
+      "oracle": "Adaptive native: same diagnostic-bound review across Session Chat and MCP",
+      "status": "LOCAL_SCOPED_PASS"
+    },
+    {
+      "id": "5.9",
+      "kind": "SOURCE_AND_TARGET_RUNTIME",
+      "positive": "Physical mutants killed, neutral preserved, existing trust tests preserved; reconcile roadmap and regenerate architecture census on final SHA.",
+      "negative": "Invalid mutant run, source drift, stale census or false canonical closure.",
+      "oracle": "Adaptive policy: physical source lesions; scripts/decision-source-mutants.py; existing Product Integrity and roadmap CI",
+      "status": "LOCAL_PHYSICAL_PASS_CENSUS_AND_AUTHENTIC_CI_PENDING"
+    },
+    {
+      "id": "5.10",
+      "kind": "EXTERNAL",
+      "positive": "Independent actual response/decision/continuity utility, W4/W5, review and operator grant.",
+      "negative": "Synthetic finite counts, local receipt or self-scoring promoted into independent benefit or permission.",
+      "oracle": "Independent evaluators, identity and release owners",
+      "status": "BLOCKED_EXTERNAL"
+    }
+  ],
+  "local_evidence": {
+    "scope": "RECONSTRUCTED_TARGET_SOURCE_EXACT_RUNTIME_BLOBS_NOT_AUTHENTIC_GIT_CHECKOUT",
+    "node": "22.16.0",
+    "native_new_tests_observed": 6,
+    "source_contract_test": "PENDING_FINAL_BLOB_TEST",
+    "native_inherited_tests": 19,
+    "finite_configurations": 2592,
+    "eligible_for_review": 70,
+    "finite_oracle_disagreements": 0,
+    "new_physical_killed": 20,
+    "inherited_physical_killed": 28,
+    "neutral_controls_preserved": 1,
+    "physical_survivors": 0,
+    "commands": [
+      "node --test test/adaptive-strategy.test.mjs",
+      "node --test test/cognitive-utility.test.mjs test/decision-focus.test.mjs test/central-self-active-default.test.mjs",
+      "python3 scripts/decision-source-mutants.py"
+    ],
+    "full_native_ci": "PENDING",
+    "cora_engine": "NOT_RUN",
+    "compatibility_repair": "Restore frozen historical utility study; isolate receipt consumer; final native CI pending."
+  },
+  "canonical_roadmap_changed": false,
+  "canonical_live_next": "DIALOGUE_ABSTRACTION",
+  "local_proposal": "ADAPTIVE_ADMISSION",
+  "global_first_open": "K1.REVIEW",
+  "external": "BLOCKED_EXTERNAL",
+  "rollback": "Unset IKANT_ADAPTIVE_STRATEGY_MODE or OFF. Revert this source slice and regenerate census/handoff; no migration or change to existing authorization. Retain the PR90 archive."
+}
