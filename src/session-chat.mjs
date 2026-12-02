@@ -266,6 +266,7 @@ export function createSessionChatRuntime({vault=new StateVault(),principal='sess
     source_origin:'LOCAL_READBACK_NOT_GITHUB_ATTESTATION',
     answer:result.result.answer,receipt:result.result.receipt,persistence:result.persistence,
     permissions:result.result.permissions,oneshell:frame,visual,new_turn:true,
+    ...(result.result.central_coherence.schema==='ikant-edu-central-coherence/2'?{central_coherence:result.result.central_coherence}:{}),
     ...(readerHtml?{reader_html:reader}:{})});
  }
  // A separate local metadata query, never a cognitive turn or a replay.

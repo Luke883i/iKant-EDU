@@ -1,14 +1,14 @@
 {
   "schema": "ikant-roadmap-reconciliation/1",
-  "base_head": "220763f0860d4e75422291bb6ad2563639e6079e",
+  "base_head": "614c6e7a415cbefbed3fddb05790ac05bd1265f3",
   "benchmark_blob": "4a8f5eaadbd49f91d8dd05fd2c691b5f6b9f9416",
   "candidate_blob": "4a8f5eaadbd49f91d8dd05fd2c691b5f6b9f9416",
   "source_status": "SESSION_PROPOSAL_REPORTED",
-  "origin": "Owner request after verified PR88 merge: qualify bounded counterfactual epistemic revision and review manual prompt, OneShell and handoff, with mandatory canonical logo. Independent preparation; canonical order and all gaps retained.",
+  "origin": "Owner request: archive unmerged PR90 at exact source identity; integrate only bounded utility gold with native witnesses and minimal repository growth. Retain the complete experimental archive and deferred strategy seed.",
   "authority": "PROPOSAL_ONLY_NO_APPROVAL",
   "relay": "REQUIRED_NOT_ATTESTED",
-  "selected": "EPISTEMIC_REVISION",
-  "next_action": "Run candidate native and inherited CI, reconcile census from the exact candidate runner, review independently; no production admission or global closure.",
+  "selected": "COGNITIVE_UTILITY",
+  "next_action": "Qualify exact candidate CI, archive replay and census; preserve independent W4/W5 and K1.REVIEW. After review consider bounded strategy revision; do not merge PR90.",
   "session": {
     "global": [],
     "reticulum": [
@@ -53,6 +53,58 @@
         "positive": "Single explicit COMPLETE profile activates composition and consented dialogue; native receipt and state parity",
         "negative": "OFF bypass, denied grants, divergent state, duplicate write",
         "rollback": "Explicit OFF and LEGACY; no state migration",
+        "status": "PROPOSED"
+      },
+      {
+        "id": "COGNITIVE_UTILITY",
+        "title": "Qualificazione dell'utilità cognitiva",
+        "needs": [
+          "EPISTEMIC_REVISION"
+        ],
+        "owner": "Local research owner and independent evaluators",
+        "positive": "Use archived research to expose same-state non-mode effects and actual residual proof paths without extra proof or lesion evaluation; compare actual answers, retain full W4/W5 and all negative results.",
+        "negative": "Synthetic fixtures, self-scoring or label parity cannot establish independent noninferiority or superiority. No automatic admission, no effect-to-benefit promotion.",
+        "rollback": "Withdraw unsupported claims; retain bounded experiments.",
+        "covers": [
+          "4.7",
+          "K5"
+        ],
+        "scope": "SOURCE + TARGET_RUNTIME",
+        "status": "PROPOSED"
+      },
+      {
+        "id": "ADAPTIVE_ADMISSION",
+        "title": "Ammissione cognitiva adattiva",
+        "needs": [
+          "COGNITIVE_UTILITY"
+        ],
+        "owner": "Existing decision-control and focus-trust owners",
+        "positive": "Compare selective admission with deterministic policy; enable only in qualified scope with explicit operator grant, rollback, safety and measured utility. The refined supplied-score gate and lexical candidates remain deferred until evidence and historic receipt continuity qualify.",
+        "negative": "Reject unauthorized default-on, unsupported benefit, excessive cost and false refusal.",
+        "rollback": "Restore OFF or prior explicitly approved mode.",
+        "covers": [
+          "4.6",
+          "4.7",
+          "K2",
+          "K5"
+        ],
+        "scope": "SOURCE + TARGET_RUNTIME",
+        "status": "PROPOSED"
+      },
+      {
+        "id": "ARCHITECTURAL_CONTRACTION",
+        "title": "Convergenza architetturale e contrazione",
+        "needs": [],
+        "owner": "Architecture census, contract and consumer owners",
+        "positive": "Continuously reduce proven redundancy; final census, dependencies, behavior and consumer tests show no loss of capability or history. Archive the exact PR90 commit and replay from a separate worktree; at most one new active contract, no copied lab or new workflow.",
+        "negative": "Static non-use alone does not justify deletion; dynamic and external consumers remain explicit.",
+        "rollback": "Revert individual refactors and regenerate census/handoff.",
+        "covers": [
+          "4.7",
+          "K0",
+          "K5"
+        ],
+        "scope": "SOURCE + TARGET_RUNTIME",
         "status": "PROPOSED"
       },
       {
@@ -120,12 +172,16 @@
         "fields": []
       },
       {
-        "id": "REPO_ONLY:LOCAL:ADAPTIVE_ADMISSION",
-        "fields": []
+        "id": "DIFF:LOCAL:ADAPTIVE_ADMISSION",
+        "fields": [
+          "positive"
+        ]
       },
       {
-        "id": "REPO_ONLY:LOCAL:ARCHITECTURAL_CONTRACTION",
-        "fields": []
+        "id": "DIFF:LOCAL:ARCHITECTURAL_CONTRACTION",
+        "fields": [
+          "positive"
+        ]
       },
       {
         "id": "DIFF:LOCAL:COGNITIVE_CONTINUITY",
@@ -141,8 +197,11 @@
         ]
       },
       {
-        "id": "REPO_ONLY:LOCAL:COGNITIVE_UTILITY",
-        "fields": []
+        "id": "DIFF:LOCAL:COGNITIVE_UTILITY",
+        "fields": [
+          "negative",
+          "positive"
+        ]
       },
       {
         "id": "REPO_ONLY:LOCAL:DIALOGUE_ABSTRACTION",
@@ -231,12 +290,16 @@
         "fields": []
       },
       {
-        "id": "REPO_ONLY:LOCAL:ADAPTIVE_ADMISSION",
-        "fields": []
+        "id": "DIFF:LOCAL:ADAPTIVE_ADMISSION",
+        "fields": [
+          "positive"
+        ]
       },
       {
-        "id": "REPO_ONLY:LOCAL:ARCHITECTURAL_CONTRACTION",
-        "fields": []
+        "id": "DIFF:LOCAL:ARCHITECTURAL_CONTRACTION",
+        "fields": [
+          "positive"
+        ]
       },
       {
         "id": "DIFF:LOCAL:COGNITIVE_CONTINUITY",
@@ -252,8 +315,11 @@
         ]
       },
       {
-        "id": "REPO_ONLY:LOCAL:COGNITIVE_UTILITY",
-        "fields": []
+        "id": "DIFF:LOCAL:COGNITIVE_UTILITY",
+        "fields": [
+          "negative",
+          "positive"
+        ]
       },
       {
         "id": "REPO_ONLY:LOCAL:DIALOGUE_ABSTRACTION",
@@ -296,30 +362,6 @@
   },
   "dispositions": [
     {
-      "id": "DIFF:LOCAL:COGNITIVE_CONTINUITY",
-      "action": "KEEP_GAP",
-      "reason": "Independent preparation of a bounded revision slice is not canonical promotion; preserve gap pending qualified evidence.",
-      "evidence": "contracts/recurrent-reflection.json and unchanged canonical benchmark"
-    },
-    {
-      "id": "DIFF:LOCAL:EPISTEMIC_REVISION",
-      "action": "KEEP_GAP",
-      "reason": "Independent preparation of a bounded revision slice is not canonical promotion; preserve gap pending qualified evidence.",
-      "evidence": "contracts/counterfactual-epistemic-revision-qualification.json and unchanged canonical benchmark"
-    },
-    {
-      "id": "DIFF:LOCAL:OPERATIONAL_DELIVERY",
-      "action": "KEEP_GAP",
-      "reason": "Independent preparation of a bounded revision slice is not canonical promotion; preserve gap pending qualified evidence.",
-      "evidence": "project/PROMPT.md, project/ONESHELL_PRESENTATION.md, project/INSTALL_SESSION_CHAT.md and native handoff oracle"
-    },
-    {
-      "id": "ORDER:LOCAL",
-      "action": "KEEP_GAP",
-      "reason": "Independent preparation of a bounded revision slice is not canonical promotion; preserve gap pending qualified evidence.",
-      "evidence": "contracts/recurrent-reflection.json and unchanged canonical benchmark"
-    },
-    {
       "id": "REPO_ONLY:GLOBAL:K0",
       "action": "UPDATE_SESSION",
       "reason": "Preserve and relay omitted canonical obligations; no historical gate is closed by this local slice.",
@@ -356,33 +398,15 @@
       "evidence": "contracts/recurrent-reflection.json and unchanged canonical benchmark"
     },
     {
-      "id": "REPO_ONLY:LOCAL:ADAPTIVE_ADMISSION",
-      "action": "UPDATE_SESSION",
-      "reason": "Preserve and relay omitted canonical obligations; no historical gate is closed by this local slice.",
-      "evidence": "contracts/recurrent-reflection.json and unchanged canonical benchmark"
-    },
-    {
-      "id": "REPO_ONLY:LOCAL:ARCHITECTURAL_CONTRACTION",
-      "action": "UPDATE_SESSION",
-      "reason": "Preserve and relay omitted canonical obligations; no historical gate is closed by this local slice.",
-      "evidence": "contracts/recurrent-reflection.json and unchanged canonical benchmark"
-    },
-    {
-      "id": "REPO_ONLY:LOCAL:COGNITIVE_UTILITY",
-      "action": "UPDATE_SESSION",
-      "reason": "Preserve and relay omitted canonical obligations; no historical gate is closed by this local slice.",
-      "evidence": "contracts/recurrent-reflection.json and unchanged canonical benchmark"
-    },
-    {
-      "id": "REPO_ONLY:LOCAL:DIALOGUE_ABSTRACTION",
-      "action": "UPDATE_SESSION",
-      "reason": "Preserve and relay omitted canonical obligations; no historical gate is closed by this local slice.",
-      "evidence": "contracts/recurrent-reflection.json and unchanged canonical benchmark"
-    },
-    {
       "id": "REPO_ONLY:RETICULUM:AUDIT4",
       "action": "UPDATE_SESSION",
       "reason": "Preserve and relay omitted canonical obligations; no historical gate is closed by this local slice.",
+      "evidence": "contracts/recurrent-reflection.json and unchanged canonical benchmark"
+    },
+    {
+      "id": "SESSION_ONLY:RETICULUM:CRI_GO_LIVE_AND",
+      "action": "KEEP_GAP",
+      "reason": "Independent preparation of a bounded revision slice is not canonical promotion; preserve gap pending qualified evidence.",
       "evidence": "contracts/recurrent-reflection.json and unchanged canonical benchmark"
     },
     {
@@ -410,7 +434,49 @@
       "evidence": "contracts/recurrent-reflection.json and unchanged canonical benchmark"
     },
     {
-      "id": "SESSION_ONLY:RETICULUM:CRI_GO_LIVE_AND",
+      "id": "DIFF:LOCAL:ADAPTIVE_ADMISSION",
+      "action": "KEEP_GAP",
+      "reason": "Bounded active integration and historical archive do not close independent utility, adaptive admission or contraction globally.",
+      "evidence": "contracts/cognitive-utility-integration.json and exact PR90 archive"
+    },
+    {
+      "id": "DIFF:LOCAL:ARCHITECTURAL_CONTRACTION",
+      "action": "KEEP_GAP",
+      "reason": "Bounded active integration and historical archive do not close independent utility, adaptive admission or contraction globally.",
+      "evidence": "contracts/cognitive-utility-integration.json and exact PR90 archive"
+    },
+    {
+      "id": "DIFF:LOCAL:COGNITIVE_CONTINUITY",
+      "action": "KEEP_GAP",
+      "reason": "Independent preparation of a bounded revision slice is not canonical promotion; preserve gap pending qualified evidence.",
+      "evidence": "contracts/recurrent-reflection.json and unchanged canonical benchmark"
+    },
+    {
+      "id": "DIFF:LOCAL:COGNITIVE_UTILITY",
+      "action": "KEEP_GAP",
+      "reason": "Bounded active integration and historical archive do not close independent utility, adaptive admission or contraction globally.",
+      "evidence": "contracts/cognitive-utility-integration.json and exact PR90 archive"
+    },
+    {
+      "id": "REPO_ONLY:LOCAL:DIALOGUE_ABSTRACTION",
+      "action": "UPDATE_SESSION",
+      "reason": "Preserve and relay omitted canonical obligations; no historical gate is closed by this local slice.",
+      "evidence": "contracts/recurrent-reflection.json and unchanged canonical benchmark"
+    },
+    {
+      "id": "DIFF:LOCAL:EPISTEMIC_REVISION",
+      "action": "KEEP_GAP",
+      "reason": "Independent preparation of a bounded revision slice is not canonical promotion; preserve gap pending qualified evidence.",
+      "evidence": "contracts/counterfactual-epistemic-revision-qualification.json and unchanged canonical benchmark"
+    },
+    {
+      "id": "DIFF:LOCAL:OPERATIONAL_DELIVERY",
+      "action": "KEEP_GAP",
+      "reason": "Independent preparation of a bounded revision slice is not canonical promotion; preserve gap pending qualified evidence.",
+      "evidence": "project/PROMPT.md, project/ONESHELL_PRESENTATION.md, project/INSTALL_SESSION_CHAT.md and native handoff oracle"
+    },
+    {
+      "id": "ORDER:LOCAL",
       "action": "KEEP_GAP",
       "reason": "Independent preparation of a bounded revision slice is not canonical promotion; preserve gap pending qualified evidence.",
       "evidence": "contracts/recurrent-reflection.json and unchanged canonical benchmark"

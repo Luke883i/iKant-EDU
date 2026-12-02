@@ -3416,5 +3416,77 @@
         "reason": "Exact bounded counterfactual revision successor; preserve inherited behavior, local handoff and source authority."
       }
     ]
+  },
+  "cognitive_utility_source_transitions": {
+    "schema": "ikant-cognitive-utility-source-transitions/1",
+    "source_base_sha": "614c6e7a415cbefbed3fddb05790ac05bd1265f3",
+    "status": "SOURCE_SCOPED_PENDING_FINAL_SHA_NATIVE",
+    "external_release": "BLOCKED_EXTERNAL",
+    "files": [
+      {
+        "path": "src/core.mjs",
+        "baseline_blob_sha": "5d9c39fc64a8e68df87a972f8c1b698bc98043d3",
+        "previous_active_blob_sha": "2a7205d3c2742bdf4546db04c0327fb8890cfcc0",
+        "allowed_blob_sha": "f96acdae2fa6444687f07a4786ae0af64e09b3c9",
+        "reason": "Exact bounded cognitive utility successor; retain previous source, one core, no new authority."
+      },
+      {
+        "path": "src/session-chat.mjs",
+        "baseline_blob_sha": "12f239be120081d45cd9b2a20b583538c1473b88",
+        "previous_active_blob_sha": "ba3167cc5d8d72c05d99104c698c647bfaa245f7",
+        "allowed_blob_sha": "7ff95f6cf4e8c2ee63d62ad3673fc73cd9087391",
+        "reason": "Exact bounded cognitive utility successor; retain previous source, one core, no new authority."
+      },
+      {
+        "path": "src/cognitive-backlog.mjs",
+        "baseline_blob_sha": "59f28900a594336979bb104b1faad8d34230c9da",
+        "previous_active_blob_sha": "c422d83ff0d7fa150193fbe5105d3df389505539",
+        "allowed_blob_sha": "061213c98db52200b6b36d13a8e8dab40f7623ca",
+        "reason": "Exact bounded cognitive utility successor; retain previous source, one core, no new authority."
+      },
+      {
+        "path": "project/INSTALL_SESSION_CHAT.md",
+        "baseline_blob_sha": "f669f490c692591fb4af97da50513a2ba5af8cd3",
+        "previous_active_blob_sha": "11201a075a3dafc1a4917249f0946923f5f2f330",
+        "allowed_blob_sha": "d944f59b6e0fcc37732873c0da2cd43693bb8509",
+        "reason": "Exact bounded cognitive utility successor; retain previous source, one core, no new authority."
+      },
+      {
+        "path": "contracts/decision-control-admission.json",
+        "previous_active_blob_sha": "974557fe17e5eeca3224d66fa18b12361f1ee353",
+        "allowed_blob_sha": "9198019abc8b38fd485639725972c5d4d55b8190",
+        "reason": "Exact bounded cognitive utility successor; retain previous source, one core, no new authority."
+      },
+      {
+        "path": "scripts/decision-control-contract-check.mjs",
+        "previous_active_blob_sha": "39147f47339a7b37ec73d30082bc46a642ec7afc",
+        "allowed_blob_sha": "fead7f71438a43c05dec575730a9a2cbc9b07217",
+        "reason": "Exact bounded cognitive utility successor; retain previous source, one core, no new authority."
+      },
+      {
+        "path": "test/decision-control-contract.test.mjs",
+        "previous_active_blob_sha": "22aae1b05ce3a24ec3bfa52a94b4115abd0a5b74",
+        "allowed_blob_sha": "131c96cea47c40d66e6626cf1905374ea0885b09",
+        "reason": "Exact bounded cognitive utility successor; retain previous source, one core, no new authority."
+      },
+      {
+        "path": "contracts/functional-access.json",
+        "previous_active_blob_sha": "781245d3e0854f10a2bbdd63e85575ead3ce4014",
+        "allowed_blob_sha": "dfd1dd6b08e689ee6b487dba9822ac55363f9215",
+        "reason": "Exact bounded cognitive utility successor; retain previous source, one core, no new authority."
+      },
+      {
+        "path": "contracts/surface-unification.json",
+        "previous_active_blob_sha": "e274fcbb771aa2a4de811db832bf9bef9b6e4a13",
+        "allowed_blob_sha": "c37b0d045f2acae643afb84e6681a814a2f65043",
+        "reason": "Exact bounded cognitive utility successor; retain previous source, one core, no new authority."
+      },
+      {
+        "path": "test/central-self-handoff-coherence.test.mjs",
+        "previous_active_blob_sha": "ac14cc2956a01cb5e2f373b6e543a8872a37d00e",
+        "allowed_blob_sha": "90a0c7f7c6ee2d80d769fb04181b05b911cbfa7f",
+        "reason": "Exact bounded cognitive utility successor; retain previous source, one core, no new authority."
+      }
+    ]
   }
 }

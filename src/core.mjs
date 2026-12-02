@@ -1162,6 +1162,10 @@ export function evaluateCentralCoherence(input,actual,opts={}) {
     ['SOCIAL','social'],['PLANNING','planning'],['SEMANTIC','semantic'],
     ['LEARNING','learning'],['RELATIONS','relations'],['GRAPH','graph'],['RETICULUM','reticulum']
   ];
+  const diagnostic=opts.utilityDiagnostic===true;
+  const comparable=opts.baselineControl===actual;
+  const dimensions=c=>({OBLIGATIONS:c.integration.needs,ATTENTION:c.attention,CONCEPTS:c.integration.faculties.semantic.concepts,RELATIONS:c.integration.faculties.r9.relations.hypotheses,STAKEHOLDER_REVIEW:c.integration.faculties.r9.socialImpact.questions,HORIZON:c.integration.faculties.horizon,PROCEDURAL:c.integration.faculties.procedural.caution});
+  const before=diagnostic?dimensions(actual):null;
   const contrasts=axes.map(([id,flag])=>{
     const preablated=flag==='reticulum'?opts.ablateReticulum===true:
       flag==='graph'?opts.ablateGraph===true:flags[flag]===true;
@@ -1170,8 +1174,10 @@ export function evaluateCentralCoherence(input,actual,opts={}) {
       ablateReticulum:opts.ablateReticulum===true||flag==='reticulum',
       ablateGraph:opts.ablateGraph===true||flag==='graph',ablateFaculties,
       ablateCognitiveDelta:opts.ablateCognitiveDelta===true});
-    return {facet:id,baseline_mode:actual.mode,lesion_mode:lesion.mode,
+    const d={facet:id,baseline_mode:actual.mode,lesion_mode:lesion.mode,
       decision_changed:!preablated&&actual.mode!==lesion.mode,already_ablated:preablated};
+    if(diagnostic){const after=dimensions(lesion);d.diagnostic_scope=comparable?'SAME_STATE_UNCONFOUNDED':'ADMISSION_CONFOUNDED';d.nonmode_effects=preablated||!comparable?[]:Object.keys(before).filter(k=>stable(before[k])!==stable(after[k]));}
+    return d;
   });
   // 2x2 reveals effects masked by decision precedence. A programmed priority
   // interaction is NOT automatically emergent intelligence or beneficial control.
@@ -1187,7 +1193,7 @@ export function evaluateCentralCoherence(input,actual,opts={}) {
   // to uncertainty monitoring in cognitive neuroscience only by functional analogy.
   const evaluations=contrasts.filter(x=>!x.already_ablated).length+Number(pairAvailable);
   return {
-    schema:'ikant-edu-central-coherence/1',authority:0,
+    schema:diagnostic?'ikant-edu-central-coherence/2':'ikant-edu-central-coherence/1',authority:0,
     bounded_computation:{observed_lesion_evaluations:evaluations,max_lesion_evaluations:8},
     metacognitive_monitor:{caller_feedback_count:input.state.calibration?.total??0,
       feedback_evidence_class:'CALLER_ATTRIBUTED_ONLY',world_accuracy_attested:false},
@@ -1200,17 +1206,17 @@ export function evaluateCentralCoherence(input,actual,opts={}) {
     source:'SAME_STATE_PURE_SOFTWARE_ABLATION', independent_world_evidence:false,
     control_effect:'UNAVAILABLE',consciousness_claim:false,
     full_gold_coverage:false,source_or_host_attestation:'NOT_ATTESTED',
-    interpretation:'DECISION_MODE_CONTRASTS_NOT_EMERGENT_OR_PHENOMENAL_EFFICACY'
+    interpretation:diagnostic?'MULTIDIMENSIONAL_EFFECTS_NOT_BENEFIT_OR_EMERGENT_EFFICACY':'DECISION_MODE_CONTRASTS_NOT_EMERGENT_OR_PHENOMENAL_EFFICACY'
   };
 }
 export function validateCentralCoherence(c) {
   try {
-    if(!c || c.schema!=='ikant-edu-central-coherence/1'||c.authority!==0||
+    if(!c || !['ikant-edu-central-coherence/1','ikant-edu-central-coherence/2'].includes(c.schema)||c.authority!==0||
       c.core!=='src/core.mjs#evaluateCausalLesion'||c.single_state!==true||
       c.source!=='SAME_STATE_PURE_SOFTWARE_ABLATION'||c.independent_world_evidence!==false||
       c.control_effect!=='UNAVAILABLE'||c.consciousness_claim!==false||
       c.full_gold_coverage!==false||c.source_or_host_attestation!=='NOT_ATTESTED'||
-      c.interpretation!=='DECISION_MODE_CONTRASTS_NOT_EMERGENT_OR_PHENOMENAL_EFFICACY'||
+      c.interpretation!==(c.schema==='ikant-edu-central-coherence/2'?'MULTIDIMENSIONAL_EFFECTS_NOT_BENEFIT_OR_EMERGENT_EFFICACY':'DECISION_MODE_CONTRASTS_NOT_EMERGENT_OR_PHENOMENAL_EFFICACY')||
       c.bounded_computation?.max_lesion_evaluations!==8 ||
       !Number.isSafeInteger(c.bounded_computation?.observed_lesion_evaluations) ||
       c.bounded_computation.observed_lesion_evaluations<0 || c.bounded_computation.observed_lesion_evaluations>8 ||
@@ -1224,6 +1230,9 @@ export function validateCentralCoherence(c) {
       typeof x.lesion_mode!=='string'||typeof x.decision_changed!=='boolean'||
       typeof x.already_ablated!=='boolean'||
       x.decision_changed!==(x.lesion_mode!==c.baseline_mode&&!x.already_ablated)))return false;
+    const dimensions=['OBLIGATIONS','ATTENTION','CONCEPTS','RELATIONS','STAKEHOLDER_REVIEW','HORIZON','PROCEDURAL'];
+    if(c.schema==='ikant-edu-central-coherence/1'&&c.contrasts.some(x=>Object.hasOwn(x,'diagnostic_scope')||Object.hasOwn(x,'nonmode_effects')))return false;
+    if(c.schema==='ikant-edu-central-coherence/2'&&(new Set(c.contrasts.map(x=>x.diagnostic_scope)).size!==1||c.contrasts.some(x=>!['SAME_STATE_UNCONFOUNDED','ADMISSION_CONFOUNDED'].includes(x.diagnostic_scope)||!Array.isArray(x.nonmode_effects)||stable(x.nonmode_effects)!==stable(dimensions.filter(k=>x.nonmode_effects.includes(k)))||((x.already_ablated||x.diagnostic_scope==='ADMISSION_CONFOUNDED')&&x.nonmode_effects.length))))return false;
     const x=c.two_by_two_social_planning;
     if(c.bounded_computation.observed_lesion_evaluations!==c.contrasts.filter(y=>!y.already_ablated).length+Number(x?.status==='OBSERVED_LOCAL_MODES'))return false;
     if(!x||!['OBSERVED_LOCAL_MODES','NOT_TESTED_PREABLATED'].includes(x.status))return false;
@@ -1489,7 +1498,7 @@ function dialogueCompositionAnswer(msg,state,now,structured=false,replay=false,u
   const value=text.length<=proofBudget?text:labels.UNKNOWN+(it?' Nessuna verita esterna attestata.':' No external truth attested.');
   if(!structured)return value;
   const supports=[...new Set(proof.map(e=>e.family))].sort(),opposes=[...new Set(contrary.map(e=>e.family))].sort();
-  return {answer:value,projection:{schema:'ikant-turn-epistemic-projection/1',status,model,as_of:now,
+  return {answer:value,...(structured==='WITNESS'?{proof_path:proof.map(e=>e.a).concat(proof.length?[proof.at(-1).b]:[])}:{}),projection:{schema:'ikant-turn-epistemic-projection/1',status,model,as_of:now,
     query_sha256:sha(msg),proof_answer_sha256:sha(value),answer_sha256:sha(value),support_count:supports.length,contrary_count:opposes.length,stale_count:new Set(stale.map(e=>e.family)).size,
     source_count:new Set([...supports,...opposes]).size,authority:0,external_truth:false}};
  };
@@ -1568,7 +1577,7 @@ function validEpistemicProjection(p){
 function validCounterfactualRevision(p){
  const c=p.counterfactual_revision;
  return !!c&&Object.keys(c).sort().join('|')==='authority|external_truth|extra_proofs|family_sha256|outcome|schema'&&
-  c.schema==='ikant-counterfactual-epistemic-revision/1'&&SOURCE_FINGERPRINT.test(c.family_sha256)&&
+  (c.schema==='ikant-counterfactual-epistemic-revision/1'||c.schema==='ikant-counterfactual-epistemic-revision/2'&&['DERIVED','CONTESTED'].includes(c.outcome))&&SOURCE_FINGERPRINT.test(c.family_sha256)&&
   ['DERIVED','UNKNOWN','CONTESTED','NOT_QUALIFIABLE'].includes(c.outcome)&&c.authority===0&&c.external_truth===false&&
   c.extra_proofs===(c.outcome==='NOT_QUALIFIABLE'?0:1)&&(c.extra_proofs===0||p.status==='DERIVED');
 }
@@ -1607,17 +1616,20 @@ function scopedDialogueDecision(text,state,now,replay=false,allowNatural=true,re
     .flatMap(c=>[...c.supports,...c.contradictions]).filter(e=>e.sourceFingerprint===fingerprint);
    const eligible=e=>e.sourceType!=='inference'&&(e.sourceType!=='memory'||active.has(e.sourceId))&&
     !(state.revokedSourceAliases??[]).includes(e.key)&&!(state.revokedSourceFingerprints??[]).includes(fingerprint)&&!sourceStale(e,finiteDate(now));
-   let after=null;
+   let after=null,residual=null;
    if(base.projection.status==='DERIVED'&&family.length&&family.every(eligible)){
     let shadow=null;
     try{shadow=retractSourceFamily(state,{sourceFingerprint:fingerprint},revisionScope.principal,revisionScope.session).state;}
     catch(e){if(!['SOURCE_TOMBSTONE_CAPACITY','SOURCE_ALIAS_TOMBSTONE_CAPACITY'].includes(e.message))throw e;}
-    if(shadow)after=dialogueCompositionAnswer(query,shadow,now,true,replay).projection.status;
+    if(shadow)after=(residual=dialogueCompositionAnswer(query,shadow,now,revisionScope.witness?'WITNESS':true,replay)).projection.status;
    }
    const outcome=after??'NOT_QUALIFIABLE';
    const notes=it?{DERIVED:'Senza la famiglia fonte, la derivazione resta supportata.',UNKNOWN:'Senza la famiglia fonte, il supporto non e stabilito; questo non significa falsita.',CONTESTED:'Senza la famiglia fonte, la conclusione risulta contestata; il supporto non e stabilito.',NOT_QUALIFIABLE:'La verifica controfattuale non e qualificabile con queste evidenze.'}:{DERIVED:'Without the source family, the derivation remains supported.',UNKNOWN:'Without the source family, support is not established; this does not mean falsity.',CONTESTED:'Without the source family, the conclusion is contested; clean support is not established.',NOT_QUALIFIABLE:'The counterfactual cannot be qualified with this evidence.'};
-   const answer=base.answer+' '+notes[outcome]+(it?' Nessuna fonte e stata realmente revocata.':' No source was actually revoked.');
-   const counterfactual_revision={schema:'ikant-counterfactual-epistemic-revision/1',family_sha256:fingerprint,outcome,extra_proofs:after===null?0:1,authority:0,external_truth:false};
+   const ordinary=base.answer+' '+notes[outcome]+(it?' Nessuna fonte e stata realmente revocata.':' No source was actually revoked.');
+   const witness=revisionScope.witness&&residual&&['DERIVED','CONTESTED'].includes(outcome)?(it?' Prova ipotetica: ':' Hypothetical proof: ')+residual.answer+(it?' Percorso: ':' Path: ')+residual.proof_path.join(' -> ')+'.':'';
+   const include=!!witness&&ordinary.length+witness.length<=MAX_IKANT_RESPONSE_UTF16-1600;
+   const answer=ordinary+(include?witness:'');
+   const counterfactual_revision={schema:include?'ikant-counterfactual-epistemic-revision/2':'ikant-counterfactual-epistemic-revision/1',family_sha256:fingerprint,outcome,extra_proofs:after===null?0:1,authority:0,external_truth:false};
    return {answer,projection:{...base.projection,query_sha256:sha(text),proof_answer_sha256:sha(answer),answer_sha256:sha(answer),counterfactual_revision}};
   }
  }
@@ -1856,7 +1868,7 @@ export async function cognitiveTurn({text,state=null,principal='local',session='
   if(dialogueLearned)Object.assign(next,dialogueLearned.state);
   const cognitionMode=cognitionExperimentMode();
   const coherent=process.env.IKANT_COGNITION_MODE!=='LEGACY'&&(cognitionMode!=='LEGACY'||dialogueEnabled);
-  const revisionScope=cognitionMode==='COMPLETE'&&dialogueEnabled&&process.env.IKANT_EPISTEMIC_REVISION_MODE==='ON'&&remember!==true?{principal,session}:null;
+  const revisionScope=cognitionMode==='COMPLETE'&&dialogueEnabled&&process.env.IKANT_EPISTEMIC_REVISION_MODE==='ON'&&remember!==true?{principal,session,witness:process.env.IKANT_COGNITIVE_UTILITY_MODE==='ON'}:null;
   const scoped=coherent&&!perception.present&&feedback===null?scopedDialogueDecision(msg,next,now,false,dialogueEnabled,revisionScope):null;
   const epistemicProjection=scoped?.projection??null;
   const attention=retrieveGraph(next,epistemicProjection?.counterfactual_revision?revisionRequest(intent.original)?.[1]??intent.original:intent.original);
@@ -1889,7 +1901,7 @@ export async function cognitiveTurn({text,state=null,principal='local',session='
       return evaluateFocusGateHypothesis(input,{focusClaimId:scopedFocus.claimId,
         localBinding:centralSelfLens?.focus?.local_binding??null});
     }});
-  const centralCoherence=evaluateCentralCoherence(input,control,{ablateReticulum,ablateFaculties,ablateCognitiveDelta});
+  const centralCoherence=evaluateCentralCoherence(input,control,{ablateReticulum,ablateFaculties,ablateCognitiveDelta,baselineControl,utilityDiagnostic:cognitionMode==='COMPLETE'&&process.env.IKANT_COGNITIVE_UTILITY_MODE==='ON'});
   if(!validateCentralCoherence(centralCoherence))throw new Error('CENTRAL_COHERENCE_INVALID');
   const plan={...control,decomposition:decomposeIntent(intent),counterfactual:counterfactual(input,control,{ablateReticulum,ablateFaculties,ablateCognitiveDelta})};
   // The lesion is computed before reporting the decision-level consumer effect.
@@ -1958,7 +1970,7 @@ export function verifyLocalTurnReceipt({state,result,text,media=null,principal='
   if (!validateCognitiveIntegration(result?.integration) || !validateCentralCoherence(result?.central_coherence))return false;
   const p=result.integration.epistemic_projection;
   if(p){
-   const revisionScope=p.counterfactual_revision?{principal,session}:null;
+   const revisionScope=p.counterfactual_revision?{principal,session,witness:p.counterfactual_revision.schema==='ikant-counterfactual-epistemic-revision/2'}:null;
    if(revisionScope&&(result.provider_executed!==false||result.memory?.opt_in_requested!==false||result.integration.cognition_policy?.mode!=='COMPLETE'))return false;
    const replay=scopedDialogueDecision(ensureText(text),state,p.as_of,true,true,revisionScope);
    if(!replay)return false;

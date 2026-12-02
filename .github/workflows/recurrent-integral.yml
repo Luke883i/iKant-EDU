@@ -106,7 +106,7 @@ jobs:
   revision:
     name: Native counterfactual revision and exact handoff
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
         with:
@@ -123,7 +123,16 @@ jobs:
           a.deepEqual(c.leaves.map(x=>x.id),['S','K','V','R','T','C','X','H','N_E_D_O_A']);
           a.deepEqual(c.budget,{new_runtime_modules:0,new_executives:0,new_writers:0,new_providers:0,new_persisted_fields:0,extra_full_turns:0,extra_provider_calls:0,extra_scoped_proofs_max:1});
           a.equal(c.activation.default,'OFF');a.equal(c.activation.external_release,'BLOCKED_EXTERNAL');
-          for(const [path,sha] of Object.entries(c.pins))a.equal(cp.execFileSync('git',['hash-object',path],{encoding:'utf8'}).trim(),sha,path);
+          for(const [path,sha] of Object.entries(c.pins))a.equal(cp.execFileSync('git',['rev-parse','614c6e7a415cbefbed3fddb05790ac05bd1265f3:'+path],{encoding:'utf8'}).trim(),sha,path);
+          const u=require('./contracts/cognitive-utility-integration.json');
+          a.equal(u.base,'614c6e7a415cbefbed3fddb05790ac05bd1265f3');a.equal(u.logic,'AND');a.equal(u.authority,0);a.equal(u.global_acceptance,false);a.equal(u.external,'BLOCKED_EXTERNAL');
+          a.deepEqual(u.leaves.map(x=>x.id),['S','D','V','R','C','X','A','G','E']);
+          a.deepEqual(u.budget,{new_runtime_modules:0,new_executives:0,new_writers:0,new_providers:0,new_persisted_fields:0,extra_full_turns:0,extra_provider_calls:0,extra_lesion_evaluations:0,extra_proofs_beyond_PR89:0,new_workflows:0,new_tracked_files_max:1});
+          a.equal(u.activation.default,'OFF');a.equal(u.activation.automatic_admission,false);a.equal(u.deferred_strategy_revision.automatic_admission,false);
+          for(const [path,sha] of Object.entries(u.pins))a.equal(cp.execFileSync('git',['hash-object',path],{encoding:'utf8'}).trim(),sha,path);
+          for(const row of require('./contracts/repository-simplification-decisions.json').cognitive_utility_source_transitions.files)a.equal(cp.execFileSync('git',['rev-parse',u.base+':'+row.path],{encoding:'utf8'}).trim(),row.previous_active_blob_sha,row.path);
+          a.match(require('node:fs').readFileSync('project/INSTALL_SESSION_CHAT.md','utf8'),/IKANT_COGNITIVE_UTILITY_MODE=ON/);
+          a.equal(u.archive.head,'30b8dd6115ca59007fe7a862627d22f8c5b7dac2');a.equal(u.archive.tree,'8a34512c0e0dd7964a7b6f7a347ddbe7943ba17c');a.equal(u.archive.ref,'refs/heads/archive/bounded-cognitive-utility-pr90');
           a.equal(cp.execFileSync('git',['rev-parse',c.base+':src/core.mjs'],{encoding:'utf8'}).trim(),c.predecessor.core_blob);
           a.equal(cp.execFileSync('git',['rev-parse',c.base+':contracts/counterfactual-epistemic-revision.json'],{encoding:'utf8'}).trim(),c.predecessor.seed_blob);
           NODE
@@ -132,6 +141,31 @@ jobs:
         run: |
           set -o pipefail
           node --test test/counterfactual-epistemic-revision-seed.test.mjs test/counterfactual-epistemic-revision.test.mjs | tee "$RUNNER_TEMP/revision.log"
+      - uses: actions/setup-node@v4
+        if: github.head_ref == 'feat/cognitive-utility-integration'
+        with:
+          node-version: '22.16.0'
+      - name: Replay archived utility study at its exact historical tree
+        if: github.head_ref == 'feat/cognitive-utility-integration'
+        env:
+          PR_BASE_SHA: 614c6e7a415cbefbed3fddb05790ac05bd1265f3
+        run: |
+          set -euo pipefail
+          git fetch --no-tags origin refs/heads/archive/bounded-cognitive-utility-pr90
+          test "$(git rev-parse FETCH_HEAD)" = "30b8dd6115ca59007fe7a862627d22f8c5b7dac2"
+          test "$(git rev-parse FETCH_HEAD^{tree})" = "8a34512c0e0dd7964a7b6f7a347ddbe7943ba17c"
+          git worktree add --detach "$RUNNER_TEMP/utility-archive" FETCH_HEAD
+          test "$(git -C "$RUNNER_TEMP/utility-archive" hash-object research/cognitive-utility/replay-qualification.py)" = "ba5209adb8606332eadddeff0fdd47aafcae11e0"
+          test "$(git -C "$RUNNER_TEMP/utility-archive" hash-object research/cognitive-utility/qualification-manifest.json)" = "081accf54d3452a0531eb14056a8e2a25a57e16c"
+          test "$(git -C "$RUNNER_TEMP/utility-archive" hash-object contracts/cognitive-strategy-revision-seed.json)" = "d9c22cafb12b23d5d809f92b950e568e8e1a8b7b"
+          cd "$RUNNER_TEMP/utility-archive"
+          python3 research/cognitive-utility/replay-qualification.py
+      - uses: actions/upload-artifact@v4
+        if: always() && github.head_ref == 'feat/cognitive-utility-integration'
+        with:
+          name: archived-cognitive-utility-evidence
+          path: ${{ runner.temp }}/cognitive-utility-evidence
+          retention-days: 7
       - uses: actions/upload-artifact@v4
         if: always()
         with:

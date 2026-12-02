@@ -75,8 +75,8 @@
   "rollback": "Revert local adapter, prompt and exact provenance; no state migration.",
   "historical_oracle_blob": "a7336de0f3b20919a0c184d53eb3f625146e223b",
   "authorized_successor": {
-    "src/session-chat.mjs": "ba3167cc5d8d72c05d99104c698c647bfaa245f7",
-    "src/core.mjs": "2a7205d3c2742bdf4546db04c0327fb8890cfcc0"
+    "src/session-chat.mjs": "7ff95f6cf4e8c2ee63d62ad3673fc73cd9087391",
+    "src/core.mjs": "f96acdae2fa6444687f07a4786ae0af64e09b3c9"
   },
   "oracle_transition": {
     "base": "b14c1f8ec87eb8ace5af3ff57638dfc881c5d7c7",
@@ -123,5 +123,12 @@
     "previous_core_blob": "3445eb9fd6a0b41a354f56765d0a2b744dbfac65",
     "active_core_blob": "2a7205d3c2742bdf4546db04c0327fb8890cfcc0",
     "scope": "Exact source successor; inherited consent, parity, rollback and historical oracles remain mandatory."
+  },
+  "cognitive_utility_successor": {
+    "base": "614c6e7a415cbefbed3fddb05790ac05bd1265f3",
+    "previous_contract_blob": "e274fcbb771aa2a4de811db832bf9bef9b6e4a13",
+    "previous_core_blob": "2a7205d3c2742bdf4546db04c0327fb8890cfcc0",
+    "active_core_blob": "f96acdae2fa6444687f07a4786ae0af64e09b3c9",
+    "scope": "Exact source successor; preserve inherited parity, consent, rollback and historical oracles."
   }
 }

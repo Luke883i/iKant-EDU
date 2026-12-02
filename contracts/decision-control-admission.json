@@ -71,7 +71,9 @@
     "active_recurrent_reflection_core_blob": "3445eb9fd6a0b41a354f56765d0a2b744dbfac65",
     "recurrent_reflection_successor_base": "c0c7f80a9629aeed9ce9cf989550029b22b6798b",
     "active_counterfactual_revision_core_blob": "2a7205d3c2742bdf4546db04c0327fb8890cfcc0",
-    "counterfactual_revision_successor_base": "220763f0860d4e75422291bb6ad2563639e6079e"
+    "counterfactual_revision_successor_base": "220763f0860d4e75422291bb6ad2563639e6079e",
+    "active_cognitive_utility_core_blob": "f96acdae2fa6444687f07a4786ae0af64e09b3c9",
+    "cognitive_utility_successor_base": "614c6e7a415cbefbed3fddb05790ac05bd1265f3"
   },
   "runtime_owner": {
     "turn": "src/core.mjs::cognitiveTurn",
