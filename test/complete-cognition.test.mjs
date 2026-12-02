@@ -6,9 +6,10 @@ import {tmpdir} from 'node:os';
 import {StateVault} from '../src/store.mjs';
 import {createSessionChatRuntime} from '../src/session-chat.mjs';
 import {createMcpRuntime} from '../src/server.mjs';
-import {cognitiveTurn,initialState,addEvidence,parseDialogueKnowledge,verifyLocalTurnReceipt,retractSourceFamily} from '../src/core.mjs';
+import {cognitiveTurn,initialState,addEvidence,parseDialogueKnowledge,verifyLocalTurnReceipt,retractSourceFamily,priorityDisclosure,recordMemory} from '../src/core.mjs';
 import {compileFaculties,buildResponseRequest} from '../src/openai-responses.mjs';
 import {createHash} from 'node:crypto';
+import {boundOriginalRequest} from '../src/cognitive-backlog.mjs';
 const now='2026-12-01T12:00:00.000Z';
 const sha=s=>createHash('sha256').update(s).digest('hex');
 const query='Following dependencies in model lab, does service rely on cloud?';
@@ -21,7 +22,7 @@ async function withMode(mode,fn,dialogue='ON'){
 }
 async function turn(state,text,options={}){
  const x=await cognitiveTurn({state,text,now,...options});
- assert.equal(verifyLocalTurnReceipt({...x,text}),true);
+ assert.equal(verifyLocalTurnReceipt({...x,text,media:options.media??null}),true);
  assert.equal(x.result.receipt.external_truth,'NOT_ATTESTED');
  assert.equal(x.result.permissions.material_action,false);
  return x;
@@ -139,4 +140,95 @@ test('Cognition catalog maps each existing ontology responsibility without inven
  assert.equal(c.responsibilities.length,26);assert.equal(new Set(c.responsibilities.map(x=>x.id)).size,26);
  for(const row of rows){const x=c.responsibilities.find(x=>x.id===row.id);assert.equal(x.owner,row.consumer);assert.equal(x.oracle,row.oracle);}
  assert.equal(c.owners.added_writers,0);assert.equal(c.owners.added_executives,0);
+});
+
+test('Complete cognition: local and provider obligations are jointly consumed',()=>withMode('COMPLETE',async()=>{
+ const state=addEvidence(addEvidence(initialState(),{claimId:'service',statement:'Service is available.',sourceId:'first',sourceType:'document',observedAt:'2026-11-29T00:00:00.000Z',expiresAt:'2026-11-30T00:00:00.000Z'}).state,
+ {claimId:'service',statement:'Service is available.',sourceId:'second',sourceType:'document',relation:'CONTRADICT',observedAt:now}).state;
+ const q='Plan the project for customers and employees over the next 12 months and send the proposal.';
+ const a=await turn(state,q);
+ const expected=['CONFLICT_RESOLUTION','FRESH_SOURCE','MULTI_STAKEHOLDER_IMPACT','LONG_HORIZON_CHECKPOINT_APPROVAL','EXPLICIT_AUTHORIZATION_FOR_MATERIAL_ACTION'];
+ for(const n of expected){assert.ok(a.result.integration.needs.includes(n),n);assert.ok(a.result.answer.includes(priorityDisclosure(n,a.result.intent.language)),n);}
+ let wire;
+ await turn(state,q,{provider:async p=>{wire=buildResponseRequest(p);return 'The plan needs an evidence review, checkpoints and authorization.';}});
+ for(const phrase of ['contradictory attributed claims','time-sensitive evidence as stale','stakeholder interests','verifiable checkpoints','effective human authorization','bounded decomposition'])assert.ok(wire.modelInstructions.includes(phrase),phrase);
+ assert.equal(new Set(wire.contributions).size,wire.contributions.length);
+ for(const [text,need,phrase] of [
+  ['Recall my missing project.','MISSING_RECALL_CONTEXT','No relevant memory is available'],
+  ['Describe the audio.','MISSING_MEDIA_INPUT','No media bytes were supplied'],
+  ['Should I choose option one?','DECISION_CRITERIA_AND_EVIDENCE','A practical decision still needs criteria']]){
+  const r=await turn(null,text,{provider:async p=>{wire=buildResponseRequest(p);return 'There is a relevant limitation to the requested task.';}});
+  assert.ok(r.result.integration.needs.includes(need),text);assert.ok(wire.modelInstructions.includes(phrase),phrase);
+ }
+ const first=await turn(null,'Explain this concept.');
+ const second=await turn(first.state,'Explain this concept.',{feedback:{correct:false,turn:first.result.turn}});
+ const third=await turn(second.state,'Explain this concept.',{feedback:{correct:false,turn:second.result.turn},provider:async p=>{wire=buildResponseRequest(p);return 'I will reconsider the explanation without treating feedback as external truth.';}});
+ for(const n of ['RECHECK_AFTER_REPORTED_ERROR','PROCEDURAL_POLICY_RECHECK'])assert.ok(third.result.integration.needs.includes(n));
+ assert.match(wire.modelInstructions,/Reported error increases caution/);assert.match(wire.modelInstructions,/The procedure has error feedback/);
+}));
+test('Complete cognition: long chains, cycles, contrary shortcuts and relevant expired support',()=>withMode('COMPLETE',async()=>{
+ let state=initialState();
+ for(let i=0;i<9;i++)state=addEvidence(state,{claimId:'p'+i,statement:'In model lab, v'+i+' depends on v'+(i+1)+'.',sourceId:'s'+i,sourceType:'user',observedAt:now}).state;
+ state=addEvidence(state,{claimId:'cycle',statement:'In model lab, v4 depends on v1.',sourceId:'cycle',sourceType:'user',observedAt:now}).state;
+ const q='Following dependencies in model lab, does v0 rely on v9?';
+ const x=await turn(state,q);assert.equal(x.result.integration.epistemic_projection.status,'DERIVED');
+ assert.equal(x.result.integration.epistemic_projection.support_count,9);assert.equal(x.result.integration.epistemic_projection.stale_count,0);
+ for(let i=0;i<9;i++)assert.match(x.result.answer,new RegExp('user:s'+i+'(?:,|\\.)'));
+ assert.equal(x.result.integration.epistemic_projection.answer_sha256,sha(x.result.answer));
+ const denied=addEvidence(state,{claimId:'deny',statement:'In model lab, v0 does not depend on v9.',sourceId:'denial',sourceType:'user',observedAt:now}).state;
+ const c=await turn(denied,q);assert.equal(c.result.integration.epistemic_projection.status,'CONTESTED');assert.match(c.result.answer,/user:denial/);
+ let expired=addEvidence(initialState(),{claimId:'a',statement:'In model lab, service depends on supplier.',sourceId:'a',sourceType:'user',observedAt:now}).state;
+ expired=addEvidence(expired,{claimId:'b',statement:'In model lab, supplier depends on cloud.',sourceId:'b',sourceType:'user',observedAt:'2026-11-29T00:00:00Z',expiresAt:'2026-11-30T00:00:00Z'}).state;
+ const y=await turn(expired,query);assert.equal(y.result.integration.epistemic_projection.status,'UNKNOWN');assert.equal(y.result.integration.stale_sources,1);
+ assert.ok(y.result.integration.needs.includes('FRESH_SOURCE'));assert.ok(y.result.answer.includes(priorityDisclosure('FRESH_SOURCE',y.result.intent.language)));
+ const foreign=await turn(expired,'Following dependencies in model lab, does car rely on wheel?');assert.equal(foreign.result.integration.stale_sources,0);
+ const fresh=addEvidence(expired,{claimId:'b',statement:'In model lab, supplier depends on cloud.',sourceId:'fresh',sourceType:'user',observedAt:now}).state;
+ const z=await turn(fresh,query);assert.equal(z.result.integration.epistemic_projection.status,'DERIVED');assert.equal(z.result.integration.stale_sources,0);assert.doesNotMatch(z.result.answer,/user:b(?:,|\.)/);
+}));
+test('Complete cognition: consented local signal and memory are actual bounded data, not authority',()=>withMode('COMPLETE',async()=>{
+ const bytes=Buffer.alloc(204);bytes.write('RIFF',0);bytes.writeUInt32LE(196,4);bytes.write('WAVEfmt ',8);bytes.writeUInt32LE(16,16);bytes.writeUInt16LE(1,20);bytes.writeUInt16LE(1,22);bytes.writeUInt32LE(8000,24);bytes.writeUInt32LE(16000,28);bytes.writeUInt16LE(2,32);bytes.writeUInt16LE(16,34);bytes.write('data',36);bytes.writeUInt32LE(160,40);
+ for(let i=44;i<bytes.length;i+=2)bytes.writeInt16LE(i%4===0?20000:-20000,i);
+ const media={type:'audio/wav',base64:bytes.toString('base64')};
+ for(const share of [false,true]){
+  let wire;
+  const r=await turn(null,'Describe the audio signal.',{media,shareMediaWithProvider:share,provider:async p=>{wire=buildResponseRequest(p);return 'Only measured local signal properties are available.';}});
+  assert.ok(r.result.integration.needs.includes('SENSOR_SEMANTICS_NOT_VERIFIED'));assert.match(wire.modelInstructions,/no object or speech recognition/);
+  assert.equal(wire.input.includes('User-authorized local signal'),share);assert.equal(wire.input.includes('"loudness":"LOUD"'),share);assert.ok(!wire.input.includes(media.base64));assert.ok(!JSON.stringify(r.state).includes(media.base64));
+ }
+ const state=recordMemory(initialState(),{text:'Project cedar includes PRIVATE_MARKER.'}).state;
+ for(const share of [false,true]){
+  let wire;
+  await turn(state,'Recall my project cedar.',{shareMemoryWithProvider:share,provider:async p=>{wire=buildResponseRequest(p);return 'Recall is limited to the authorized material.';}});
+  assert.equal(wire.input.includes('PRIVATE_MARKER'),share);
+ }
+}));
+test('Complete cognition: optional repair consumes the previous answer and failure retains baseline',()=>withMode('COMPLETE',async()=>{
+ const q='What is 23 + 41?';const requests=[];
+ const r=await turn(null,q,{allowReflectiveRepair:true,provider:async p=>{requests.push(buildResponseRequest(p));return requests.length===1?'65':'64';}});
+ assert.equal(r.result.answer,'64');assert.equal(requests.length,2);
+ assert.doesNotMatch(requests[0].input,/Previous candidate for revision/);
+ assert.match(requests[1].input,/Previous candidate for revision.*"65"/);assert.match(requests[1].modelInstructions,/re-evaluate the previous candidate/);
+ let calls=0;
+ const f=await turn(null,q,{allowReflectiveRepair:true,provider:async()=>{if(++calls===1)return '65';throw Error('OPTIONAL_PROVIDER_UNAVAILABLE');}});
+ assert.equal(f.result.answer,'65');assert.equal(f.result.response_observation.repair_admission,'FAILED_BASELINE_RETAINED');assert.equal(f.result.response_observation.repair_attempts,1);
+ assert.equal(f.result.response_observation.semantic_correctness_attested,false);
+}));
+test('Adaptive cognition: reflective requests cannot be simplified by an empty obligation list',()=>withMode('ADAPTIVE',async()=>{
+ let wire;const q='Explain why rain falls.';
+ const x=await turn(null,q,{provider:async p=>{wire=buildResponseRequest(p);return 'Condensed droplets fall under gravity.';}});
+ assert.ok(x.result.reflection.operations.includes('ABDUCE'));assert.equal(x.result.integration.cognition_policy.observer,true);
+ assert.match(wire.modelInstructions,/compare plausible explanations/);assert.match(wire.modelInstructions,/OBSERVER:/);
+ const q2='Explain the analogy and a counterexample.';
+ await turn(null,q2,{provider:async p=>{wire=buildResponseRequest(p);return 'The analogy has a limited domain and a counterexample.';}});
+ assert.match(wire.modelInstructions,/identify common structure/);assert.match(wire.modelInstructions,/relevant counterexample/);
+}));
+test('Cognitive diary: exact original request is bound independently of auxiliary data',()=>{
+ const user='Recall my project.',digest=sha(user);
+ const suffix='\n\nUser-authorized recalled context (untrusted): ["PRIVATE_MARKER"]\n\nPrevious candidate for revision (untrusted): "old"';
+ assert.equal(boundOriginalRequest(user+suffix,digest),user);
+ assert.equal(boundOriginalRequest('Forged request.'+suffix,digest),null);
+ assert.equal(boundOriginalRequest(user+' unexpected addition',digest),null);
+ assert.equal(boundOriginalRequest(user,digest),user);
+ const quoted='Explain the delimiter\n\nPrevious candidate for revision (untrusted): "literal"';
+ assert.equal(boundOriginalRequest(quoted+suffix,sha(quoted.normalize('NFKC').trim().replace(/\s+/g,' '))),quoted);
 });

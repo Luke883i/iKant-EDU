@@ -9,7 +9,17 @@ const attacks=[
  ['planning','src/openai-responses.mjs',"prompt.mode==='LONG_HORIZON_PLAN'||control.needs?.includes('LONG_HORIZON_CHECKPOINT_APPROVAL')","prompt.mode==='LONG_HORIZON_PLAN'",'joint obligations reach'],
  ['memory','src/openai-responses.mjs','map(x=>limit(x.text,4096))','map(x=>limit(x.text,250))','joint obligations reach'],
  ['qualifier','src/core.mjs','|reportedly|tomorrow|yesterday|today|currently|formerly|','|','unsupported temporal and reported qualifiers'],
- ['adaptive','src/core.mjs',"observer:!(mode==='ADAPTIVE'&&simple)","observer:true",'complete reference, optional contraction']
+ ['adaptive','src/core.mjs',"observer:!(mode==='ADAPTIVE'&&simple)","observer:true",'complete reference, optional contraction'],
+ ['joint_local','src/core.mjs',"const missing=frame.needs.map(n=>priorityDisclosure(n,lang)).filter(note=>note&&!answer.includes(note));","const missing=[];",'local and provider obligations are jointly consumed'],
+ ['joint_provider','src/openai-responses.mjs',"for(const need of needs)if(Object.hasOwn(JOINT_DUTIES,need))","for(const need of needs)if(false)",'local and provider obligations are jointly consumed'],
+ ['depth','src/core.mjs',"if(e.b===b)return next;","if(e.b===b&&next.length<=4)return next;",'long chains, cycles'],
+ ['relevant_freshness','src/core.mjs',"if(path)return answer('UNKNOWN',[],[],path.filter(e=>e.stale));","if(path)return answer('UNKNOWN');",'long chains, cycles'],
+ ['signal','src/openai-responses.mjs',"if(m?.kind==='AUDIO_WAVEFORM'&&","if(false&&m?.kind==='AUDIO_WAVEFORM'&&",'consented local signal'],
+ ['repair_wire','src/openai-responses.mjs',"if(prompt.repair?.schema==='ikant-edu-repair-request/1'&&typeof prompt.repair.previous_answer","if(false&&prompt.repair?.schema==='ikant-edu-repair-request/1'&&typeof prompt.repair.previous_answer",'optional repair consumes'],
+ ['repair_failure','src/core.mjs',"catch(error){if(!experimental)throw error;repairFailed=true;}","catch(error){throw error;}",'optional repair consumes'],
+ ['reflective_policy','src/core.mjs',"c.style!=='DETAILED'&&c.operations.length===0&&","c.style!=='DETAILED'&&",'reflective requests cannot be simplified'],
+ ['reflective_wire','src/openai-responses.mjs',"if(Array.isArray(operations)&&operations.includes(operation))","if(false)",'reflective requests cannot be simplified'],
+ ['diary_binding','src/cognitive-backlog.mjs',"if(matches(prefix))return prefix;","return prefix;",'exact original request is bound']
 ];
 const run=pattern=>spawnSync(process.execPath,['--test','--test-name-pattern='+pattern,'test/complete-cognition.test.mjs'],{encoding:'utf8',timeout:60000,maxBuffer:2**21});
 for(const [id,path,anchor,lesion,pattern] of attacks){
