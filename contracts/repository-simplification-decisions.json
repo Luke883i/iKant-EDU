@@ -3145,5 +3145,66 @@
         "reason": "Exact source successor for bounded attributed dialogue knowledge; preserve prior source and target-owned behavior checks; external authority remains blocked."
       }
     ]
+  },
+  "complete_cognition_source_transitions": {
+    "schema": "ikant-complete-cognition-source-transitions/1",
+    "source_base_sha": "7523774dac35d007602c4cd0a7d692b4df76bb21",
+    "status": "SOURCE_SCOPED_PENDING_FINAL_SHA_NATIVE",
+    "external_release": "BLOCKED_EXTERNAL",
+    "files": [
+      {
+        "path": "src/core.mjs",
+        "baseline_blob_sha": "5d9c39fc64a8e68df87a972f8c1b698bc98043d3",
+        "previous_active_blob_sha": "5ed6d0980a51de1bb9d75228f2e892b18f571cd3",
+        "allowed_blob_sha": "e047ed92f407e1181f6ab78178debb37fe55ab91",
+        "reason": "Exact source successor for complete cognition and bounded adaptive experimentation; historical identities, oracles and external gates retained."
+      },
+      {
+        "path": "src/openai-responses.mjs",
+        "baseline_blob_sha": "8b6b580f760c5fbb39cb13cb71802a6b48416c12",
+        "previous_active_blob_sha": "8a794e1e14b68125db1de45f4ed149d107d8a321",
+        "allowed_blob_sha": "4ae2c3fc36fdbb7e71b39460d9c1eb8193788336",
+        "reason": "Exact source successor for complete cognition and bounded adaptive experimentation; historical identities, oracles and external gates retained."
+      },
+      {
+        "path": "src/cognitive-backlog.mjs",
+        "baseline_blob_sha": "59f28900a594336979bb104b1faad8d34230c9da",
+        "previous_active_blob_sha": "e1714c70b645a728d57c147f95f19587117c0544",
+        "allowed_blob_sha": "d4ffa4a14e44f261f9fb466734f4c887f3ab047f",
+        "reason": "Exact source successor for complete cognition and bounded adaptive experimentation; historical identities, oracles and external gates retained."
+      }
+    ],
+    "historical_oracles": [
+      {
+        "path": "contracts/decision-control-admission.json",
+        "previous_active_blob_sha": "df29cc5b683692fc5d29bad994aadd4f3b81f236",
+        "allowed_blob_sha": "ec055d040dd929c526b8997b79a0564c54827273",
+        "reason": "Exact source successor for complete cognition and bounded adaptive experimentation; historical identities, oracles and external gates retained."
+      },
+      {
+        "path": "scripts/decision-control-contract-check.mjs",
+        "previous_active_blob_sha": "ba332711c22ccee211f748aeed23304cdcfb86c1",
+        "allowed_blob_sha": "a8ba45cbc6a235a11ebe140895ed56a1f3d6720e",
+        "reason": "Exact source successor for complete cognition and bounded adaptive experimentation; historical identities, oracles and external gates retained."
+      },
+      {
+        "path": "test/decision-control-contract.test.mjs",
+        "previous_active_blob_sha": "8fbb732a47c3e863d101b78dd0b91e542f016fae",
+        "allowed_blob_sha": "23ffd2920c99a0583146f799351999ab96c8caf0",
+        "reason": "Exact source successor for complete cognition and bounded adaptive experimentation; historical identities, oracles and external gates retained."
+      },
+      {
+        "path": "contracts/functional-access.json",
+        "previous_active_blob_sha": "cf47c46140acd1e8383e67baa873487f40bf9b94",
+        "allowed_blob_sha": "d15e4a2b0247efd5b9a1b206d7d962b16624075a",
+        "reason": "Exact source successor for complete cognition and bounded adaptive experimentation; historical identities, oracles and external gates retained."
+      },
+      {
+        "path": "contracts/surface-unification.json",
+        "previous_active_blob_sha": "3ac24c812b69081f66bcebb5aa6d2fb24129013b",
+        "allowed_blob_sha": "b704f5245cd7013b5e76f4eaaf48688ec9f29cf7",
+        "reason": "Exact source successor for complete cognition and bounded adaptive experimentation; historical identities, oracles and external gates retained."
+      }
+    ]
   }
 }

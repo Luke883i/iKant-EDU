@@ -76,7 +76,7 @@
   "historical_oracle_blob": "a7336de0f3b20919a0c184d53eb3f625146e223b",
   "authorized_successor": {
     "src/session-chat.mjs": "ba3167cc5d8d72c05d99104c698c647bfaa245f7",
-    "src/core.mjs": "5ed6d0980a51de1bb9d75228f2e892b18f571cd3"
+    "src/core.mjs": "e047ed92f407e1181f6ab78178debb37fe55ab91"
   },
   "oracle_transition": {
     "base": "b14c1f8ec87eb8ace5af3ff57638dfc881c5d7c7",
@@ -95,5 +95,12 @@
     "previous_core_blob": "1c3608e3a38a64411867b0c1c47c10aad9f0747f",
     "active_core_blob": "5ed6d0980a51de1bb9d75228f2e892b18f571cd3",
     "scope": "Exact source successor; frozen behavior oracles and previous source history retained."
+  },
+  "complete_cognition_successor": {
+    "base": "7523774dac35d007602c4cd0a7d692b4df76bb21",
+    "previous_contract_blob": "3ac24c812b69081f66bcebb5aa6d2fb24129013b",
+    "previous_core_blob": "5ed6d0980a51de1bb9d75228f2e892b18f571cd3",
+    "active_core_blob": "e047ed92f407e1181f6ab78178debb37fe55ab91",
+    "scope": "Exact source successor; historical consent and functional parity remain mandatory."
   }
 }
