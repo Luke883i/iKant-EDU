@@ -3172,6 +3172,13 @@
         "previous_active_blob_sha": "e1714c70b645a728d57c147f95f19587117c0544",
         "allowed_blob_sha": "3e429ff0e7ed73cd6f26d6082887aa9bbf075be3",
         "reason": "Exact source successor for complete cognition and bounded adaptive experimentation; historical identities, oracles and external gates retained."
+      },
+      {
+        "path": "test/falsify.mjs",
+        "baseline_blob_sha": "d0e18097f44044bfe6bc89b20b75548eab8965d0",
+        "previous_active_blob_sha": "d7725b72124ab85408fdc6f9e22e15b5eebc9f4c",
+        "allowed_blob_sha": "e894ea00f29e8122a3843ea62a3519588b20ed4b",
+        "reason": "Preserve the historical planning mutant at the exact current consumer; unchanged original EDU named test."
       }
     ],
     "historical_oracles": [
