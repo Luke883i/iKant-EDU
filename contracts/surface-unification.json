@@ -76,7 +76,7 @@
   "historical_oracle_blob": "a7336de0f3b20919a0c184d53eb3f625146e223b",
   "authorized_successor": {
     "src/session-chat.mjs": "ba3167cc5d8d72c05d99104c698c647bfaa245f7",
-    "src/core.mjs": "92eb11d137a4dfbd1cd620dcf0530c24a08431ff"
+    "src/core.mjs": "1732b83e0d0df34ad0f2bd9605bbb43ce3e2653e"
   },
   "oracle_transition": {
     "base": "b14c1f8ec87eb8ace5af3ff57638dfc881c5d7c7",
@@ -93,7 +93,7 @@
     "base": "a1de0c22ef591d4710f3684240ddef902046ba39",
     "previous_contract_blob": "90bb9d2b188ba3a64bb3cb1ca9c2fa2001f72c6f",
     "previous_core_blob": "1c3608e3a38a64411867b0c1c47c10aad9f0747f",
-    "active_core_blob": "92eb11d137a4dfbd1cd620dcf0530c24a08431ff",
+    "active_core_blob": "1732b83e0d0df34ad0f2bd9605bbb43ce3e2653e",
     "scope": "Exact source successor; frozen behavior oracles and previous source history retained."
   }
 }

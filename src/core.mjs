@@ -1338,7 +1338,7 @@ function modelStatement(text){
 // Bounded natural dialogue abstraction. Explicit model scope is necessary;
 // unsupported, quoted, conditional and ambiguous clauses are not evidence.
 const DIALOGUE_ENTITY=/^[\p{L}][\p{L}\p{N}-]*(?: [\p{L}][\p{L}\p{N}-]*){0,3}$/u;
-const DIALOGUE_RESERVED=/\b(?:if|unless|when|maybe|perhaps|probably|possibly|might|may|could|would|should|must|not|no|never|and|or|but|said|says|claim|claims|according|imagine|suppose|hypothetical|actually|reports|reported|report|believes|believe|thinks|think|assume|assuming|assumes|asserts|asserted|seems|appears|supposedly|apparently|allegedly|depends|depend|relies|rely|requires|require|needs|need|dependent|se|forse|potrebbe|dovrebbe|non|mai|oppure|anche|ma|dice|detto|secondo|ipotizza|immagina|sostiene|ritiene|pensa|crede|riferisce|sembra|pare|dipende|appoggia|bisogno)\b/iu;
+const DIALOGUE_RESERVED=/(?:^| )(?:if|unless|when|maybe|perhaps|probably|possibly|might|may|could|would|should|must|not|no|never|and|or|but|said|says|claim|claims|according|imagine|suppose|hypothetical|actually|reports|reported|report|believes|believe|thinks|think|assume|assuming|assumes|asserts|asserted|seems|appears|supposedly|apparently|allegedly|depends|depend|relies|rely|requires|require|needs|need|dependent|se|forse|potrebbe|dovrebbe|non|mai|oppure|anche|ma|dice|detto|secondo|ipotizza|immagina|sostiene|ritiene|pensa|crede|riferisce|sembra|pare|dipende|appoggia|bisogno)(?:$| )/iu;
 function dialogueEntity(raw){
  const value=modelEntity(raw);
  return value.length<=80&&DIALOGUE_ENTITY.test(value)&&!DIALOGUE_RESERVED.test(value)?value:null;
