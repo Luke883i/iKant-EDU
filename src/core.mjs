@@ -1369,6 +1369,24 @@ export function parseDialogueKnowledge(text){
  return {kind:'ASSERTION',statements:[...new Set(statements)]};
 }
 
+// The existing evidence owner performs each transition on a private state copy.
+// No partial acquisition escapes if a clause is invalid or an existing gate fails.
+export function acquireDialogueKnowledge(state,text,{principal='local',session='default',now,remember=false}={}){
+ if(remember!==true)return null;
+ const parsed=parseDialogueKnowledge(text);
+ if(parsed?.kind!=='ASSERTION')return null;
+ const sourceBody=ensureText(text),fingerprint=sha(sourceBody),sourceId='dialogue-'+fingerprint;
+ if((state.revokedSourceFingerprints??[]).includes(fingerprint)||(state.revokedSourceAliases??[]).includes('user:'+sourceId))return null;
+ let next=state;
+ for(const statement of parsed.statements){
+  next=addEvidence(next,{claimId:'dialogue-'+sha(statement),statement,sourceId,sourceType:'user',sourceBody,observedAt:now},principal,session).state;
+ }
+ return {state:next,sourceId,count:parsed.statements.length};
+}
+export function answerDialogueKnowledge(state,text,now){
+ const parsed=parseDialogueKnowledge(text);
+ return parsed?.kind==='QUERY'?dialogueCompositionAnswer(parsed.query,state,now):null;
+}
 function dialogueCompositionAnswer(msg,state,now){
  if(process.env.IKANT_COMPOSITION_MODE!=='ON')return null;
  const en=modelQueryEn.exec(msg),it=en?null:modelQueryIt.exec(msg);
@@ -1565,6 +1583,12 @@ export async function cognitiveTurn({text,state=null,principal='local',session='
     next.calibration.total++;next.calibration.brier_sum+=(conf-(feedback.correct?1:0))**2;
     next.self.prediction_error=clamp(next.self.prediction_error*.4+(feedback.correct?0:0.6));
   }
+  // A separate operator opt-in, plus the established composition switch and
+  // explicit remember consent. No external authority or additional writer.
+  const dialogueEnabled=process.env.IKANT_DIALOGUE_KNOWLEDGE_MODE==='ON'&&process.env.IKANT_COMPOSITION_MODE==='ON';
+  const dialogueLearned=dialogueEnabled&&!perception.present&&feedback===null?
+    acquireDialogueKnowledge(next,msg,{principal,session,now,remember}):null;
+  if(dialogueLearned)Object.assign(next,dialogueLearned.state);
   const attention=retrieveGraph(next,intent.original);
   const claims={...claimSummary(next,now),stale:assessFreshness(next,now).length};
   const input={state:next,intent,psyche,now,perception};
@@ -1626,7 +1650,11 @@ export async function cognitiveTurn({text,state=null,principal='local',session='
   const {fallback,directBoundaryAnswer}=deriveBoundedFallback({
     msg,intent,plan,psyche,attention,perception,reflection,regulationPre,next
   });
-  const modelAnswer=perception.present||feedback!==null?null:dialogueCompositionAnswer(msg,next,now);
+  const acquiredAnswer=dialogueLearned?(intent.language==='it'?
+    'Conoscenze registrate come dichiarazioni attribuite. Fonte: user:'+dialogueLearned.sourceId+'. Nessuna verita esterna attestata.':
+    'Knowledge recorded as attributed statements. Source: user:'+dialogueLearned.sourceId+'. No external truth attested.'):null;
+  const modelAnswer=perception.present||feedback!==null?null:
+    acquiredAnswer??(dialogueEnabled?answerDialogueKnowledge(next,msg,now):null)??dialogueCompositionAnswer(msg,next,now);
   const reply=resolveTurnResponse({
     msg,fallback:modelAnswer??fallback,provider:modelAnswer===null?provider:null,intent,plan,attention,claims,reflection,regulationPre,
     allowReflectiveRepair,shareMemoryWithProvider,shareMediaWithProvider
