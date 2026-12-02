@@ -1,7 +1,6 @@
 // Read-only experimental consumer of existing cognitive primitives.
 // Never imported by the production turn, provider or admission adapter.
-import {deriveSelfLens,evaluateCausalLesion,evaluateFocusGateHypothesis,verifyLocalTurnReceipt} from '../src/core.mjs';
-import {reviewAdaptiveStrategies} from '../src/decision-control-admission.mjs';
+import {deriveSelfLens,evaluateCausalLesion,evaluateFocusGateHypothesis} from '../src/core.mjs';
 import {compareBoundedPropositions} from '../src/faculties.mjs';
 
 export function evaluateCognitiveUtilityStudy(input,{focusClaimId=null}={}){
@@ -32,13 +31,4 @@ export function evaluateCognitiveUtilityStudy(input,{focusClaimId=null}={}){
   prior_mode:priorMode,baseline_mode:baseline.mode,candidate_mode:mode,reason,
   permission_granted:false,real_turn_mode_changed:false,external_truth_attested:false,
   local_binding:null,writer_count_added:0,independent_benefit:'NOT_MEASURED'});
-}
-
-// Consume a real receipt-bound turn, not a fabricated diagnosis. The local
-// receipt verifies integrity, not external correctness or independent scoring.
-export function reviewCognitiveTurnStrategies(turn,{text,principal='local',session='default',media=null,studies=[]}={}){
- try{
-  if(!verifyLocalTurnReceipt({state:turn?.state,result:turn?.result,text,media,principal,session}))return null;
-  return reviewAdaptiveStrategies(turn.result.central_coherence,studies,turn.result.receipt);
- }catch{return null;}
 }

@@ -40,7 +40,7 @@
   },
   "owners": [
     "src/decision-control-admission.mjs",
-    "scripts/cognitive-utility-study.mjs",
+    "scripts/adaptive-strategy-review.mjs",
     "test/adaptive-strategy.test.mjs"
   ],
   "thresholds": {
@@ -62,13 +62,12 @@
     "scores": "SUPPLIED_NOT_INDEPENDENTLY_ATTESTED"
   },
   "base_changed_blobs": {
-    "src/decision-control-admission.mjs": "ef28799b8616e0c9dc8f7d6587b1739db141e6ee",
-    "scripts/cognitive-utility-study.mjs": "d5ddb99fc28bb0506182a14249bfa19548661884"
+    "src/decision-control-admission.mjs": "ef28799b8616e0c9dc8f7d6587b1739db141e6ee"
   },
   "candidate_blobs": {
     "src/decision-control-admission.mjs": "74e09913f838a8adf5d627a16e02d6ef4119f719",
-    "scripts/cognitive-utility-study.mjs": "90bc752a25fb33bb158e6b0234537b5e8591cc16",
-    "test/adaptive-strategy.test.mjs": "8d0f9345a3ef70c9245289ceb8a80922d9688240"
+    "test/adaptive-strategy.test.mjs": "a1484c01c57453fc42be73b8ebdeec2aa0f9e99b",
+    "scripts/adaptive-strategy-review.mjs": "e2a31f290402ad7d33ea96e8de01725db81b95ac"
   },
   "unchanged_blobs": {
     "assets/branding/ikant-oneshell.png": "cc6fa4eeb31ae76c4db35d8a571799c355014a1a",
@@ -98,7 +97,8 @@
     "src/witness-fence.mjs": "db7a4f2d441a326a2c67b1c1ce6ac1b0875a1c2b",
     "test/central-self-active-default.test.mjs": "4a5054882e8402312798165fb60bfe5b4b2421bb",
     "test/cognitive-utility.test.mjs": "7069c9f21a234aa19d26299074f1599f9cbde5e8",
-    "test/decision-focus.test.mjs": "5dcf1d5b3f2bab59b21808faab2dd05d693de2c5"
+    "test/decision-focus.test.mjs": "5dcf1d5b3f2bab59b21808faab2dd05d693de2c5",
+    "scripts/cognitive-utility-study.mjs": "d5ddb99fc28bb0506182a14249bfa19548661884"
   },
   "leaves": [
     {
@@ -201,7 +201,8 @@
       "python3 scripts/decision-source-mutants.py"
     ],
     "full_native_ci": "PENDING",
-    "cora_engine": "NOT_RUN"
+    "cora_engine": "NOT_RUN",
+    "compatibility_repair": "Restore frozen historical utility study; isolate receipt consumer; final native CI pending."
   },
   "canonical_roadmap_changed": false,
   "canonical_live_next": "DIALOGUE_ABSTRACTION",

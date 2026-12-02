@@ -7,7 +7,7 @@ import {pathToFileURL} from 'node:url';
 import {execFileSync} from 'node:child_process';
 import * as policy from '../src/decision-control-admission.mjs';
 import * as core from '../src/core.mjs';
-import {reviewCognitiveTurnStrategies} from '../scripts/cognitive-utility-study.mjs';
+import {reviewCognitiveTurnStrategies} from '../scripts/adaptive-strategy-review.mjs';
 import {StateVault} from '../src/store.mjs';
 import {createSessionChatRuntime} from '../src/session-chat.mjs';
 import {createMcpRuntime} from '../src/server.mjs';
@@ -165,6 +165,6 @@ test('Adaptive source: scoped contract binds candidate, retained owners and auth
  assert.equal(c.unchanged_blobs['src/store.mjs'],'8f9a2c573f83de1a21935a9b54ac57626e2dcadd');
  assert.equal(c.unchanged_blobs['src/focus-trust-policy.mjs'],'613df8beee52d3a7180b938b0ac705721dc29f97');
  assert.equal(c.unchanged_blobs['assets/branding/ikant-oneshell.png'],'cc6fa4eeb31ae76c4db35d8a571799c355014a1a');
- assert.deepEqual(Object.keys(c.candidate_blobs).sort(),['scripts/cognitive-utility-study.mjs','src/decision-control-admission.mjs','test/adaptive-strategy.test.mjs']);
+ assert.deepEqual(Object.keys(c.candidate_blobs).sort(),['scripts/adaptive-strategy-review.mjs','src/decision-control-admission.mjs','test/adaptive-strategy.test.mjs']);
  for(const [path,sha] of Object.entries({...c.unchanged_blobs,...c.candidate_blobs}))assert.equal(execFileSync('git',['hash-object',path],{cwd:root,encoding:'utf8'}).trim(),sha,'SOURCE_DRIFT:'+path);
 });
