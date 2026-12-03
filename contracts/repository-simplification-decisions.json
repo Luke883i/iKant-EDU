@@ -3866,5 +3866,40 @@
         "reason": "Reconcile inherited oracle with documentary source successor; preserve historical evidence and refusal."
       }
     ]
+  },
+  "interdomain_qualification_source_transitions": {
+    "schema": "ikant-interdomain-qualification-source-transitions/1",
+    "source_base_sha": "97f99a6a137eb9ebc8b0cfdd51299040c21deb69",
+    "external_release": "BLOCKED_EXTERNAL",
+    "files": [
+      {
+        "path": "contracts/canonical-roadmap.json",
+        "baseline_blob_sha": "5b8709bddd113421674c6600afc518d12249f963",
+        "previous_active_blob_sha": "fac607c8fa5641f37b4ec734c1f503f0928747f3",
+        "allowed_blob_sha": "b6017fb5805d028f430050e65c3ed2dd42c45aa7",
+        "reason": "Exact 5.E.4 qualification successor; preserve prior source epochs and no new authority."
+      },
+      {
+        "path": "docs/ROADMAP.md",
+        "baseline_blob_sha": "9a456b577a442d2d8b3952cc2c345dc790c0ea27",
+        "previous_active_blob_sha": "9f9bba3dd8781a7452f3fbcd84f78704b62e3ce9",
+        "allowed_blob_sha": "31e5b4f52d6193481a9407db541ab1a9853e9bbc",
+        "reason": "Exact 5.E.4 qualification successor; preserve prior source epochs and no new authority."
+      },
+      {
+        "path": "contracts/documentation-reader-dod.json",
+        "baseline_blob_sha": "1f3b002850623a6ffd7561f7c8c90b96d4bb216a",
+        "previous_active_blob_sha": "7c5e9ab8b9db821f7005041ed0b51f1849c4c7a6",
+        "allowed_blob_sha": "25f18c2b0c730e151c844595198101376f267971",
+        "reason": "Exact 5.E.4 qualification successor; preserve prior source epochs and no new authority."
+      },
+      {
+        "path": "test/interdomain-transfer.test.mjs",
+        "baseline_blob_sha": null,
+        "previous_active_blob_sha": null,
+        "allowed_blob_sha": "99f660b9162a53ea19b9b21c61b15af93d2dbc12",
+        "reason": "Exact 5.E.4 qualification successor; preserve prior source epochs and no new authority."
+      }
+    ]
   }
 }

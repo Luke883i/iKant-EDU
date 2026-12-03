@@ -1229,11 +1229,11 @@
       "schema": "ikant-roadmap-convergence/1",
       "scope": "LOCAL_ENGINEERING_ROUTE_NOT_GLOBAL_ACCEPTANCE",
       "anchor": {
-        "main_head": "4874dd61597d1ca70e28f6b622dbb7b1f1f2c355",
-        "main_tree": "0b076bb7f797edb8c337e61ed92ad29c1ee20e10",
-        "native_candidate": "3b3a399db3a090952c5bd51be3dd5f4c627e7f03",
-        "native_run": 47121464245,
-        "merge_pr": 101
+        "main_head": "97f99a6a137eb9ebc8b0cfdd51299040c21deb69",
+        "main_tree": "52e8fd1ba5610ffcc0e5af24b12cb502c4048e06",
+        "native_candidate": "e7f1f54de7555ae487f8a41dd65213ef034923cc",
+        "native_run": 47183153090,
+        "merge_pr": 103
       },
       "next": "ADAPTIVE_CONVERGENCE",
       "local_phase": "ADAPTIVE_ADMISSION",
@@ -1308,14 +1308,14 @@
           "phase": "5.E",
           "title": "Generalizzazione e convergenza del ciclo",
           "status": "PROPOSED",
-          "exit": "AND: PR99 and PR100 native CI qualified bounded contextual recovery, attributed criterion revision, five-arm policy comparison, veto economy and scoped stop/replan in one dependency grammar. PR101 final native CI 20/20 observed runs green qualifies scoped isolated strategy reassessment and renewed eligibility, not permission. Genuinely distinct semantic domains, full resource economy and integrated convergence remain open. No productive admission. PR102 merged with 20/20 final candidate workflow runs green. Slice 5.E.3 proposes bounded core-owned documentary reference and explicitly scoped natural retrieval, with actual answer comparison, receipt and surface parity; candidate native CI and independent value are not yet qualified."
+          "exit": "AND: PR99–101 qualified contextual recovery, attributed criterion revision, five-arm comparison, veto economy and scoped reassessment in one dependency grammar; no permission. PR102 reconciled documentation and PR103 merged with 21/21 candidate and 4/4 main workflow runs green on identical trees. 5.E.3 PASS_SCOPED. 5.E.4 PARTIAL: test/interdomain-transfer.test.mjs qualifies three bounded operators and causal cross-domain learned reflection on the exact source tree; candidate CI pending. Typed adaptive counterfactual grammar remains restricted, finite concept matching is not open-domain transfer, and independent utility remains open. KEEP 5.E.4 before 5.E.5 full resource economy and 5.E.6 integrated convergence; no productive admission."
         },
         {
           "id": "ARCHITECTURAL_CONTRACTION",
           "phase": "6",
           "title": "Contrazione architetturale",
           "status": "CONTINUOUS",
-          "exit": "Continuous obligation; PR102 merged with 20/20 final candidate workflow runs green for canonical semantic documentation and bidirectional governance (documentation-reader-dod.json). Full proposition audit, direct code comprehension, consumer closure and independent reader/owner acceptance remain open. Qualify 5.E.3 runtime reference and its distribution before dedicated contraction; no contraction authorized."
+          "exit": "Continuous obligation; PR102 merged with 20/20 final candidate workflow runs green for canonical semantic documentation and bidirectional governance (documentation-reader-dod.json). PR103 qualified bounded runtime reference and distribution. Full proposition audit, direct code comprehension, consumer closure and independent reader/owner acceptance remain open. Study source-transition consumer consolidation without deleting historical pins; no contraction authorized."
         },
         {
           "id": "OPERATIONAL_DELIVERY",
@@ -1324,7 +1324,85 @@
           "status": "BLOCKED_EXTERNAL",
           "exit": "Preserve K0–K5 AND, independent W4/W5, identity, release and actual host acceptance."
         }
-      ]
+      ],
+      "interdomain_qualification": {
+        "schema": "ikant-interdomain-qualification/1",
+        "authority": 0,
+        "global_acceptance": false,
+        "external": "BLOCKED_EXTERNAL",
+        "phase": "5.E.4",
+        "status": "PARTIAL_LOCAL_EVIDENCE_CANDIDATE_CI_PENDING",
+        "abstract_dod": "Transfer a qualified cognitive responsibility and learned strategy across genuinely different inference structures when their prerequisites hold, reject invalid transfer, and show causal improvement in actual answers without new authority or disproportionate cost.",
+        "engineering_dod": "DISTINCT_OPERATORS AND CAUSAL_TRANSFER AND NEGATIVE_SCOPE AND RECEIPT_PARITY AND PHYSICAL_FALSIFICATION AND EXACT_SOURCE AND ADAPTIVE_TRANSFER AND INDEPENDENT_VALUE",
+        "oracle": "test/interdomain-transfer.test.mjs",
+        "local_tree": "52e8fd1ba5610ffcc0e5af24b12cb502c4048e06",
+        "local_observations": {
+          "domain_turns": 39,
+          "scenarios": 9,
+          "paired_learned_transfers": 4,
+          "physical_killed": 5,
+          "tests": 5,
+          "neutral_survived": true
+        },
+        "leaves": [
+          {
+            "id": "I01",
+            "owner": "src/core.mjs",
+            "obligation": "Dependency withdrawal, typed relation license/order, chronological forecast/outcome use distinct semantic obligations and actual answers.",
+            "status": "LOCAL_TREE_PASS_SCOPED"
+          },
+          {
+            "id": "I02",
+            "owner": "src/core.mjs",
+            "obligation": "Train reflection in one domain and compare actual later responses in another with no history and same-state learning ablation.",
+            "status": "LOCAL_TREE_PASS_SCOPED"
+          },
+          {
+            "id": "I03",
+            "owner": "src/core.mjs",
+            "obligation": "Foreign evidence, unlicensed relation, wrong premise, contradiction, premature outcome, unrelated concept and rollback must not transfer unsupported authority.",
+            "status": "LOCAL_TREE_PASS_SCOPED"
+          },
+          {
+            "id": "I04",
+            "owner": "src/session-chat.mjs + src/server.mjs",
+            "obligation": "Same actual answer, receipt, state and exact retry across local surfaces; no external truth or material permission.",
+            "status": "LOCAL_TREE_PASS_SCOPED"
+          },
+          {
+            "id": "I05",
+            "owner": "test/interdomain-transfer.test.mjs",
+            "obligation": "Five physical source lesions killed by named semantic assertions; neutral equivalent survives and source bytes restore.",
+            "status": "LOCAL_TREE_PASS_SCOPED"
+          },
+          {
+            "id": "I06",
+            "owner": "contracts/repository-simplification-decisions.json",
+            "obligation": "Exact historical and active source pins, final SHA native CI and rollback.",
+            "status": "CANDIDATE_CI_PENDING"
+          },
+          {
+            "id": "I07",
+            "owner": "scripts/adaptive-recurrent-learning.mjs",
+            "obligation": "Generalize qualified adaptive controller beyond one counterfactual dependency grammar; measure actual matched outcomes and cost.",
+            "status": "OPEN_REFUTED_CURRENT_SCOPE"
+          },
+          {
+            "id": "I08",
+            "owner": "K5.VALUE",
+            "obligation": "Independent equal-information same-model and competent reference comparisons, held-out domains and human value.",
+            "status": "BLOCKED_EXTERNAL"
+          }
+        ],
+        "limits": [
+          "Three constructed domain families do not prove open-domain cognition or legal, scientific or financial correctness.",
+          "Learned reflection uses an existing finite semantic concept gate; the added caution is not proof of answer quality.",
+          "Typed counterfactual query is not qualified; no new runtime mechanism or policy admission.",
+          "Local exact-tree snapshot lacks authentic Git ancestry; final GitHub CI required."
+        ],
+        "next": "KEEP 5.E.4; derive an evidence-bound typed adaptive transfer contract, then challenge matched actual answers and costs.",
+        "rollback": "Revert the qualification-only candidate; no product state or runtime behavior change."
+      }
     }
   }
 }
