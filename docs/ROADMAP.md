@@ -2,19 +2,19 @@
 
 ## Roadmap convergente di sviluppo locale
 
-**Priorità concreta:** ADAPTIVE_SELECTION · fase ADAPTIVE_ADMISSION. I contratti di fase sotto restano obblighi di qualificazione aperti; la rotta seguente guida il lavoro locale senza chiudere gli AND globali.
+**Priorità concreta:** ADAPTIVE_RECURRENCE · fase ADAPTIVE_ADMISSION. I contratti di fase sotto restano obblighi di qualificazione aperti; la rotta seguente guida il lavoro locale senza chiudere gli AND globali.
 
 | Fase | Capacità | Stato | Uscita / evidenza |
 | --- | --- | --- | --- |
-| 1 | Astrazione semantica | PASS_SCOPED | Bounded bilingual named-model acquisition and rejection qualified locally by cognitive-foundations-qualification.json; final native CI required; open-domain evidence remains open. |
-| 2 | Continuità cognitiva | PASS_SCOPED | Bounded attributed longitudinal reuse, composition and isolation locally qualified; final native CI required; broader generalization remains open. |
-| 3 | Revisione epistemica ricorrente | PASS_SCOPED | Bounded contradiction, selective revocation and hypothetical residual proofs locally qualified; final native CI required; independent outcomes remain open. |
-| 4 | Diagnosi dell’utilità cognitiva | PASS_SCOPED | Bounded actual answers match transitive reference and improve over direct lookup, 32/76 gains and no losses; final native CI required; independent benefit and full cost remain open. |
+| 1 | Astrazione semantica | PASS_SCOPED | Bounded bilingual named-model acquisition and rejection qualified locally by cognitive-foundations-qualification.json; PR96 final native CI 16/16 green; open-domain evidence remains open. |
+| 2 | Continuità cognitiva | PASS_SCOPED | Bounded attributed longitudinal reuse, composition and isolation locally qualified; PR96 final native CI 16/16 green; broader generalization remains open. |
+| 3 | Revisione epistemica ricorrente | PASS_SCOPED | Bounded contradiction, selective revocation and hypothetical residual proofs locally qualified; PR96 final native CI 16/16 green; independent outcomes remain open. |
+| 4 | Diagnosi dell’utilità cognitiva | PASS_SCOPED | Bounded actual answers match transitive reference and improve over direct lookup, 32/76 gains and no losses; PR96 final native CI 16/16 green; independent benefit and full cost remain open. |
 | 5.A | Derivazione e qualificazione delle ipotesi | PASS_SCOPED | PR92 qualifies supplied scores without authority. |
 | 5.B.1 | Misurazione comparativa effettiva | PASS_SCOPED | PR93 actual paired graph turns; semantic omission NO_NET_BENEFIT. |
 | 5.B.2 | Derivazione e qualificazione di una strategia realmente migliorativa | PASS_SCOPED | PR95 merged and 16/16 native workflows green; two bounded offline control policies qualified, not independent utility or productive admission. |
-| 5.C | Adozione selettiva e reversibile | PROPOSED | Only after foundations final CI and re-evaluation: require qualified scope, explicit operator authorization, safety and rollback; independent utility and productive admission remain blocked. |
-| 5.D | Apprendimento cognitivo ricorrente | PROPOSED | Consume observed outcomes, revoke degrading strategies and preserve history. |
+| 5.C | Adozione selettiva e reversibile | PASS_SCOPED | PR97 merged and 16/16 native workflows green; explicit ephemeral local operator adoption, rollback and same-seed surface parity; productive admission remains blocked. |
+| 5.D | Apprendimento cognitivo ricorrente | PROPOSED | Consume actual adopted outcomes and same-state baseline; retain or suspend a strategy across fresh worker rounds, preserve history and causal next selection. Candidate native CI required; process restart durability and independent utility remain open. |
 | 5.E | Generalizzazione e convergenza del ciclo | PROPOSED | End-to-end causal cycle, held-out domains, compare against simple baselines. |
 | 6 | Contrazione architetturale | CONTINUOUS | Reduce proven redundancy without loss of capabilities, history or consumer behavior. |
 | 7 | Qualificazione globale del prodotto | BLOCKED_EXTERNAL | Preserve K0–K5 AND, independent W4/W5, identity, release and actual host acceptance. |

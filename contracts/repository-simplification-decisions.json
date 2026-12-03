@@ -3530,5 +3530,26 @@
         "reason": "Exact bounded cognitive foundations qualification and generated roadmap successor; retain historical roadmap epochs and external gates."
       }
     ]
+  },
+  "adaptive_recurrence_source_transitions": {
+    "schema": "ikant-adaptive-recurrence-source-transitions/1",
+    "source_base_sha": "ebf5b0fe99270e873356df3310a778c4c22dc2a8",
+    "external_release": "BLOCKED_EXTERNAL",
+    "files": [
+      {
+        "path": "contracts/canonical-roadmap.json",
+        "baseline_blob_sha": "5b8709bddd113421674c6600afc518d12249f963",
+        "previous_active_blob_sha": "c699d7dcb26ed6de8e04091faf847d8676852334",
+        "allowed_blob_sha": "f6c646e33467493fbc22adb0265a0eec65947360",
+        "reason": "Record authentic PR97 adoption and PR96 foundation CI, advance local recurrence while retaining historical roadmap epochs and external gates."
+      },
+      {
+        "path": "docs/ROADMAP.md",
+        "baseline_blob_sha": "9a456b577a442d2d8b3952cc2c345dc790c0ea27",
+        "previous_active_blob_sha": "fab37a7a4f8f8c3e79512bbbb492205462a0931e",
+        "allowed_blob_sha": "9346f900009ef3b59c7d17bc807444dca06eaf82",
+        "reason": "Record authentic PR97 adoption and PR96 foundation CI, advance local recurrence while retaining historical roadmap epochs and external gates."
+      }
+    ]
   }
 }
