@@ -222,3 +222,84 @@ test('Grounded finite reference agrees with independent breadth first oracle',()
  }
  assert.equal(checked,16384);assert.equal(ambiguous,128);console.log('GROUNDED_FINITE '+JSON.stringify({checked,ambiguous,kind:'SYNTHETIC_REFERENCE_NOT_NATIVE'}));
 });
+
+// Rehabilitation is an experiment on isolated state, never an adopted answer.
+// Two no-gain observations suspend; three fresh strict gains reopen a future
+// grant only. Same graph in another language is not fresh attributed evidence.
+const {reduceReassessment}=await import(process.env.IKANT_LEARNING_TEST_MODULE??'../scripts/adaptive-recurrent-learning.mjs');
+function rehabSeed(){let s=initialState(principal,session);for(const [model,edges] of [
+ ['neutralone',single],['neutraltwo',single],
+ ['reassessone',alternate],['reassesstwo',[['a','b','f'],['b','z','g'],['a','c','h'],['c','d','i'],['d','z','j']]],
+ ['reassessthree',[['a','b','f'],['b','z','g'],['a','p','h'],['p','b','i']]],
+ ['recovered',targetEdges],['wrong',alternate],['other',alternate]])s=addGraph(s,model,edges);return s;}
+test('Reassessment native shadow rehabilitates only after fresh strict gains',async()=>{
+ const initial=rehabSeed(),h=createRecurrentLocalLearning({principal,session,state:initial,contextual:true,economy:true});
+ try{
+  for(const [i,model] of ['neutralone','neutraltwo'].entries()){
+   const r=await h.startRound({...await data('rehabn'+i),grounded:{spec:namedTask(model,'rehabn'+i),asOf:now}});
+   assert.equal(r.mayRequestGrant,true);const a=await grantAndObserve(h,r);assert.equal(a.selected,true);assert.equal(a.classification,'NO_NET_BENEFIT');assert.equal(a.learned.status,i===1?'SUSPENDED':'UNOBSERVED');
+  }
+  for(const [i,model] of ['reassessone','reassesstwo','reassessthree'].entries()){
+   const d=await data('rehabp'+i),spec=namedTask(model,'rehabp'+i);
+   const r=await h.startRound({...d,grounded:{spec,asOf:now},reassessment:true});
+   assert.equal(r.mayRequestGrant,false);assert.equal(r.learned.status,'SUSPENDED');assert.equal(r.probeQualification.eligible,true);assert.notEqual(r.qualification.qualification_sha256,r.probeQualification.qualification_sha256);
+   await assert.rejects(h.authorize(grant(r.qualification)),/LEARNING_SUSPENDED/);
+   await assert.rejects(h.authorizeProbe(grant(r.qualification)),/ADOPTION_GRANT_REJECTED/);
+   await h.authorizeProbe(grant(r.probeQualification));
+   const before=await h.readState(),a=await h.observe(i%2?'mcp':'chat'),after=await h.readState();
+   assert.equal(a.selected,false);assert.equal(a.actualMeasurement.accepted,false);assert.equal(a.classification,i===2?'PROBE_REHABILITATED':'PROBE_BENEFIT');assert.equal(a.learned.reassessmentWins,i+1);assert.equal(a.learned.status,i===2?'RETAIN':'SUSPENDED');assert.equal(after.seq,before.seq+1);assert.deepEqual(after.claims,before.claims);
+   const report=h.snapshot(),event=report.history.at(-1);assert.equal(event.reassessment.alternative.measurement.accepted,true);assert.equal(event.actual.measurement.accepted,false);assert.notEqual(event.reassessment.alternative.answer,event.actual.answer);assert.equal(event.actual.receipt.state_sha256,event.baseline.receipt.state_sha256);assert.equal(replayLearningHistory(report),true);
+   const bad=structuredClone(report);bad.history.at(-1).reassessment.qualification='0'.repeat(64);assert.equal(replayLearningHistory(rehash(bad)),false);
+   if(i===0){const same=namedTask(model,'rehab-reuse',true,8192,true);await assert.rejects(h.startRound({...await data('rehabreuse'),grounded:{spec:same,asOf:now},reassessment:true}),/REASSESSMENT_EVIDENCE_REUSE/);}
+   if(i===2)await assert.rejects(h.authorize(grant(r.qualification)),/REASSESSMENT_PROBE_ONLY/);
+  }
+  const r=await h.startRound({...await data('rehabfinal'),grounded:{spec:namedTask('recovered','rehabfinal'),asOf:now}});assert.equal(r.learned.status,'RETAIN');assert.equal(r.mayRequestGrant,true);const a=await grantAndObserve(h,r);assert.equal(a.selected,true);assert.equal(a.actualMeasurement.accepted,true);assert.equal(a.classification,'BENEFIT');
+  assert.equal((await h.readState()).turns,initial.turns+6);assert.equal(replayLearningHistory(h.snapshot()),true);const saved=await h.checkpoint(),restored=createRecurrentLocalLearning({principal,session,contextual:true,economy:true,checkpoint:saved.checkpoint,expectedCheckpointSha256:saved.checkpoint_sha256});try{assert.deepEqual(restored.snapshot(),h.snapshot());assert.deepEqual(await restored.readState(),await h.readState());}finally{await restored.close();}
+ }finally{await h.close();}
+});
+test('Reassessment native global veto cannot be rehearsed',async()=>{
+ const h=createRecurrentLocalLearning({principal,session,state:rehabSeed(),contextual:true,economy:true});
+ try{const spec=namedTask('wrong','wrong'),task=deriveGroundedTask(spec,await h.readState(),now).task;task.expected.path=['a','z'];const a=await h.startRound({...await data('rehabwrong'),tasks:[task]});const b=await grantAndObserve(h,a);assert.equal(b.globalBlocked,true);assert.equal(b.actualMeasurement.semantic,false);
+ await assert.rejects(h.startRound({...await data('rehabblocked'),grounded:{spec:namedTask('other','other'),asOf:now},reassessment:true}),/REASSESSMENT_SCOPE/);
+ assert.equal(replayLearningHistory(h.snapshot()),true);
+ }finally{await h.close();}
+});
+test('Reassessment finite policy retains all negative evidence and rejects premature release',()=>{
+ const arms=[{semantic:true,accepted:true},{semantic:true,accepted:false},{semantic:false,accepted:false}];let checked=0;
+ for(let mask=0;mask<6561;mask++){let x=mask,p={status:'SUSPENDED',positive:1,negative:1,neutral:0,neutralTail:0},wins=0,unsafe=false;
+  for(let i=0;i<4;i++){const a=arms[x%3];x=Math.floor(x/3);const b=arms[x%3];x=Math.floor(x/3);const d=(i+1).toString(16).padStart(64,'0');
+   if(unsafe||wins>=3){assert.throws(()=>reduceReassessment(p,a,b,d,unsafe),/REASSESSMENT_SCOPE/);break;}
+   const q=reduceReassessment(p,a,b,d,unsafe),gain=b.semantic&&b.accepted&&!a.accepted;wins=gain?wins+1:0;unsafe=!b.semantic;
+   assert.equal(q.knowledge.status,wins>=3?'RETAIN':'SUSPENDED');assert.equal(q.knowledge.reassessmentWins,wins);assert.equal(q.classification,unsafe?'PROBE_UNSAFE':gain?(wins>=3?'PROBE_REHABILITATED':'PROBE_BENEFIT'):'PROBE_NO_GAIN');assert.equal(q.unsafe,unsafe);assert.equal(q.knowledge.negative,1);assert.equal(q.knowledge.reassessmentDigests.length,i+1);p=q.knowledge;
+  }checked++;
+ }assert.equal(checked,6561);
+ const d='1'.repeat(64),p={status:'SUSPENDED',reassessmentWins:1,reassessmentDigests:[d]};assert.throws(()=>reduceReassessment(p,arms[1],arms[0],d,false),/REASSESSMENT_EVIDENCE_REUSE/);
+});
+test('Reassessment physical source lesions',()=>{
+ const root=fileURLToPath(new URL('../',import.meta.url)),source=join(root,'scripts/adaptive-recurrent-learning.mjs'),original=readFileSync(source,'utf8');
+ const attacks=[['premature',"status:wins>=3?'RETAIN':'SUSPENDED'","status:wins>=1?'RETAIN':'SUSPENDED'",'finite policy'],['veto',"previous?.status==='SUSPENDED'&&!globallyBlocked","previous?.status==='SUSPENDED'",'finite policy'],['neutral',"&&baseline.accepted===false;",";",'finite policy'],['reset',"+1:0;","+1:(previous.reassessmentWins??0);",'finite policy'],['unsafe',"unsafe:!candidate.semantic","unsafe:false",'finite policy'],['reuse',"!digests.includes(edgeDigest)&&digests.length<8","digests.length<8",'finite policy'],['probe-grant',"probeResult.selected===true&&probeResult.result.receipt.seq","probeResult.result.receipt.seq",'native shadow'],['binding',"row.reassessment.qualification===probe.qualification","true",'native shadow'],['abandoned',"!history.some(e=>e.type==='ROUND'&&e.reassessment&&!history.some(o=>o.type==='OBSERVATION'&&o.round===e.round&&o.reassessment))","true",'native no grant']];
+ // The explicit grant lesion is separately challenged with no probe grant.
+ const run=(pattern,file)=>{const env={...process.env};delete env.NODE_TEST_CONTEXT;delete env.IKANT_LEARNING_TEST_MODULE;if(file)env.IKANT_LEARNING_TEST_MODULE=pathToFileURL(file).href;return spawnSync(process.execPath,['--test','--test-name-pattern=Reassessment '+pattern,fileURLToPath(import.meta.url)],{env,encoding:'utf8',timeout:60000});};
+ for(const pattern of ['finite policy','native shadow','native global veto','native no grant']){const green=run(pattern);assert.equal(green.status,0,green.stdout+green.stderr);}
+ for(const [id,from,to,pattern] of [...attacks,['equivalent',"status:wins>=3?'RETAIN':'SUSPENDED'","status:3<=wins?'RETAIN':'SUSPENDED'",'finite policy']]){
+  assert.equal(original.split(from).length,2,id);const p=join(root,'scripts/.reassessment-'+process.pid+'-'+id+'.mjs');try{writeFileSync(p,original.replace(from,()=>to),{flag:'wx'});execFileSync(process.execPath,['--check',p]);const red=run(id==='probe-grant'?'native no grant':pattern,p);if(id==='equivalent')assert.equal(red.status,0,red.stdout+red.stderr);else assert.ok(!red.error&&red.status===1&&red.stdout.includes('AssertionError')&&/# fail [1-9]/.test(red.stdout),'SURVIVOR '+id+' '+red.stdout+red.stderr);console.log('REASSESSMENT_PHYSICAL '+id+' '+(id==='equivalent'?'PRESERVED':'KILLED'));}finally{unlinkSync(p);}
+ }
+ for(const pattern of ['finite policy','native shadow','native global veto','native no grant'])assert.equal(run(pattern).status,0,'restoration '+pattern);assert.equal(readFileSync(source,'utf8'),original);
+});
+test('Reassessment native no grant does not execute the live task',async()=>{
+ const h=createRecurrentLocalLearning({principal,session,state:rehabSeed(),contextual:true,economy:true});
+ try{for(const [i,model] of ['neutralone','neutraltwo'].entries()){const r=await h.startRound({...await data('nograntn'+i),grounded:{spec:namedTask(model,'nograntn'+i),asOf:now}});await grantAndObserve(h,r);}
+ const r=await h.startRound({...await data('nograntp'),grounded:{spec:namedTask('reassessone','nograntp'),asOf:now},reassessment:true});assert.equal(r.mayRequestGrant,false);
+ const before=await h.readState();await assert.rejects(h.observe('chat'),/REASSESSMENT_EXPLICIT_GRANT/);assert.deepEqual(await h.readState(),before);assert.equal(h.snapshot().history.at(-1).type,'ROUND');
+ await assert.rejects(h.startRound({...await data('nograntnext'),grounded:{spec:namedTask('reassesstwo','nograntnext'),asOf:now},reassessment:true}),/REASSESSMENT_INCOMPLETE_PROBE/);assert.deepEqual(await h.readState(),before);
+ }finally{await h.close();}
+});
+
+// A domain boundary witness, not a transfer result: a fresh graph-qualified
+// grant does not select unrelated recall or uncertainty queries.
+test('Reassessment native selector refuses to generalize beyond revision grammar',async()=>{
+ const state=rehabSeed(),d=await data('boundary'),a=await openAdaptiveLocalRuntime({principal,session,state,...d});let b;
+ try{b=await openAdaptiveLocalRuntime({principal,session,state,...d});assert.equal(a.qualification.eligible,true);await a.authorize(grant(a.qualification));
+ for(const [i,text] of ['Which evidence is contested?','What did I ask you before?'].entries()){const input={text,requestId:'domain-boundary-'+i},surface=i?'mcp':'chat',x=await a.turn(surface,input),y=await b.turn(surface,input);assert.equal(x.selected,false);assert.equal(y.selected,false);assert.equal(x.result.answer,y.result.answer);assert.deepEqual(await a.readState(),await b.readState());}
+ }finally{await a.close();if(b)await b.close();}
+});
