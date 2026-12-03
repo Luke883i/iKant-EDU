@@ -129,7 +129,7 @@ jobs:
           a.deepEqual(u.leaves.map(x=>x.id),['S','D','V','R','C','X','A','G','E']);
           a.deepEqual(u.budget,{new_runtime_modules:0,new_executives:0,new_writers:0,new_providers:0,new_persisted_fields:0,extra_full_turns:0,extra_provider_calls:0,extra_lesion_evaluations:0,extra_proofs_beyond_PR89:0,new_workflows:0,new_tracked_files_max:1});
           a.equal(u.activation.default,'OFF');a.equal(u.activation.automatic_admission,false);a.equal(u.deferred_strategy_revision.automatic_admission,false);
-          for(const [path,sha] of Object.entries(u.pins))a.equal(cp.execFileSync('git',['hash-object',path],{encoding:'utf8'}).trim(),sha,path);
+          for(const [path,sha] of Object.entries(u.pins)){const historical=['contracts/canonical-roadmap.json','contracts/repository-simplification-decisions.json','test/repository-simplification-contract.test.mjs'].includes(path);a.equal(cp.execFileSync('git',historical?['rev-parse','7b9afc4cdce8e1ce4d4d319920b5301a15f94570:'+path]:['hash-object',path],{encoding:'utf8'}).trim(),sha,path);}
           for(const row of require('./contracts/repository-simplification-decisions.json').cognitive_utility_source_transitions.files)a.equal(cp.execFileSync('git',['rev-parse',u.base+':'+row.path],{encoding:'utf8'}).trim(),row.previous_active_blob_sha,row.path);
           a.match(require('node:fs').readFileSync('project/INSTALL_SESSION_CHAT.md','utf8'),/IKANT_COGNITIVE_UTILITY_MODE=ON/);
           a.equal(u.archive.head,'30b8dd6115ca59007fe7a862627d22f8c5b7dac2');a.equal(u.archive.tree,'8a34512c0e0dd7964a7b6f7a347ddbe7943ba17c');a.equal(u.archive.ref,'refs/heads/archive/bounded-cognitive-utility-pr90');

@@ -4,7 +4,7 @@ import {readFileSync,writeFileSync,mkdtempSync,rmSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {spawnSync} from 'node:child_process';
-import {benchmark,calculateGaps,validateAlignment,buildReport,verifyPacket,referenceInventory,liveNext} from '../scripts/roadmap-alignment.mjs';
+import {benchmark,calculateGaps,validateAlignment,buildReport,verifyPacket,referenceInventory,liveNext,changedObjects,verifyConvergenceTrace} from '../scripts/roadmap-alignment.mjs';
 const root=new URL('../',import.meta.url),read=p=>readFileSync(new URL(p,root),'utf8');
 const candidate=JSON.parse(read('contracts/canonical-roadmap.json'));
 const packet=JSON.parse(read('contracts/roadmap-reconciliation.json'));
@@ -80,5 +80,29 @@ test('Roadmap governance physical implementation lesions: bypassed guard killed 
  writeFileSync(file,source);assert.equal(run().status,0,expected);assert.equal(source.split(anchor).length,2);
  writeFileSync(file,source.replace(anchor,''));const r=run();assert.equal(r.status,1,r.stderr);assert.match(r.stderr,/NEGATIVE_ACCEPTED/);writeFileSync(file,source);assert.equal(run().status,0);}
  console.log('ROADMAP_IMPLEMENTATION_PHYSICAL '+attacks.length+'/'+attacks.length);
+ }finally{rmSync(dir,{recursive:true,force:true});}
+});
+
+test('Convergence trace: exact changed objects, predecessor, next and falsifiers',()=>{
+ const baseObjects={'src/a.mjs':'100644 blob a','gone':'100644 blob b','contracts/roadmap-reconciliation.json':'old'};
+ const headObjects={'src/a.mjs':'100755 blob a','new':'100644 blob c','contracts/roadmap-reconciliation.json':'new','contracts/architecture-census-receipt.json':'generated'};
+ const changes=changedObjects(baseObjects,headObjects);
+ assert.deepEqual(changes,[{path:'gone',before:'100644 blob b',after:null},{path:'new',before:null,after:'100644 blob c'},{path:'src/a.mjs',before:'100644 blob a',after:'100755 blob a'}]);
+ const identity={base_head:'a'.repeat(40),previous_packet:'b'.repeat(40),before_next:'DIALOGUE_ABSTRACTION',changes};
+ const t={schema:'ikant-roadmap-convergence-trace/1',...identity,after_next:candidate.roadmap_alignment.convergence.next,decision:'REPLAN',intent:'Keep the actual evidence-bound development route.',before_assessment:'Previous roadmap is stale relative to merged evidence.',after_assessment:'Next candidate addresses actual cognitive insufficiency.',next_action:'Run an actual comparison of a derived strategy.',rollback:'Revert only the governance candidate and retain history.',falsifiers:[{hypothesis:'A reused packet is acceptable.',counterexample:'Change a tracked object without changing trace.',oracle:'TRACE_CHANGED_OBJECTS',status:'NOT_RUN'}],external:'BLOCKED_EXTERNAL',attestation:'HOST_REPORTED_NOT_INDEPENDENTLY_ATTESTED'};
+ assert.equal(verifyConvergenceTrace(t,identity,candidate),true);
+ for(const [mutate,error] of [[x=>delete x.schema,'TRACE_REQUIRED'],[x=>x.previous_packet='0'.repeat(40),'TRACE_STALE_PREDECESSOR'],[x=>x.base_head='0'.repeat(40),'TRACE_STALE_PREDECESSOR'],[x=>x.changes.pop(),'TRACE_CHANGED_OBJECTS'],[x=>x.after_next='FORGED','TRACE_NEXT'],[x=>x.decision='KEEP','TRACE_DECISION_MISMATCH'],[x=>x.falsifiers=[],'TRACE_FALSIFIERS'],[x=>x.external='AUTHORIZED','TRACE_AUTHORITY']]){
+  const m=structuredClone(t);mutate(m);assert.throws(()=>verifyConvergenceTrace(m,identity,candidate),new RegExp(error));
+ }
+ const keep={...t,before_next:t.after_next,decision:'KEEP'};assert.equal(verifyConvergenceTrace(keep,{...identity,before_next:t.after_next},candidate),true);
+});
+test('Convergence physical checker lesions reject stale trace and changed object bypass',()=>{
+ const dir=mkdtempSync(join(tmpdir(),'ikant-convergence-'));try{
+ const source=read('scripts/roadmap-alignment.mjs'),file=join(dir,'check.mjs'),harness=join(dir,'harness.mjs');
+ const identity={base_head:'a'.repeat(40),previous_packet:'b'.repeat(40),before_next:'DIALOGUE_ABSTRACTION',changes:[]};
+ const t={schema:'ikant-roadmap-convergence-trace/1',...identity,after_next:candidate.roadmap_alignment.convergence.next,decision:'REPLAN',intent:'Keep the actual evidence-bound development route.',before_assessment:'Previous roadmap is stale relative to merged evidence.',after_assessment:'Next candidate addresses actual cognitive insufficiency.',next_action:'Run an actual comparison of a derived strategy.',rollback:'Revert only the governance candidate and retain history.',falsifiers:[{hypothesis:'A reused packet is acceptable.',counterexample:'Change a tracked object without changing trace.',oracle:'TRACE_CHANGED_OBJECTS',status:'NOT_RUN'}],external:'BLOCKED_EXTERNAL',attestation:'HOST_REPORTED_NOT_INDEPENDENTLY_ATTESTED'};
+ const attacks=[['must(equal(t.changes,identity.changes),"TRACE_CHANGED_OBJECTS");',x=>x.changes.push({path:'x'}),'TRACE_CHANGED_OBJECTS'],['must(t.base_head===identity.base_head&&t.previous_packet===identity.previous_packet,"TRACE_STALE_PREDECESSOR");',x=>x.previous_packet='0'.repeat(40),'TRACE_STALE_PREDECESSOR']];
+ const run=()=>spawnSync(process.execPath,[harness],{encoding:'utf8',timeout:10000});
+ for(const [anchor,mutate,error] of attacks){const x=structuredClone(t);mutate(x);writeFileSync(harness,'import {verifyConvergenceTrace} from "./check.mjs";try{verifyConvergenceTrace('+JSON.stringify(x)+','+JSON.stringify(identity)+','+JSON.stringify(candidate)+');process.exitCode=1}catch(e){if(e.message!=='+JSON.stringify(error)+')process.exitCode=2;}');writeFileSync(file,source);assert.equal(run().status,0);assert.equal(source.split(anchor).length,2);writeFileSync(file,source.replace(anchor,''));assert.equal(run().status,1);writeFileSync(file,source);assert.equal(run().status,0);}
  }finally{rmSync(dir,{recursive:true,force:true});}
 });

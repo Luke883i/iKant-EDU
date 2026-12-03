@@ -1224,6 +1224,107 @@
         "scope": "EXTERNAL + TARGET_RUNTIME",
         "status": "BLOCKED_EXTERNAL"
       }
-    ]
+    ],
+    "convergence": {
+      "schema": "ikant-roadmap-convergence/1",
+      "scope": "LOCAL_ENGINEERING_ROUTE_NOT_GLOBAL_ACCEPTANCE",
+      "anchor": {
+        "main_head": "7b9afc4cdce8e1ce4d4d319920b5301a15f94570",
+        "main_tree": "8c3e68106fb7f92de0ce1bc202a177bf8df4316c",
+        "native_candidate": "f8f26c5cb6ec70b1925ae123b40d41130eaa10b5",
+        "native_run": 46972179227,
+        "merge_pr": 93
+      },
+      "next": "ADAPTIVE_STRATEGY_IMPROVEMENT",
+      "local_phase": "ADAPTIVE_ADMISSION",
+      "global_first_open": "K1.REVIEW",
+      "policy": "REVALIDATE_EVERY_PR_AND_HEAD_CHANGE_NO_FIXED_PR_COUNT",
+      "route": [
+        {
+          "id": "DIALOGUE_ABSTRACTION",
+          "phase": "1",
+          "title": "Astrazione semantica",
+          "status": "LOCAL_IMPLEMENTATION_PARTIAL",
+          "exit": "Natural-dialogue extraction exists; independent and broader held-out qualification remains open."
+        },
+        {
+          "id": "COGNITIVE_CONTINUITY",
+          "phase": "2",
+          "title": "Continuità cognitiva",
+          "status": "LOCAL_IMPLEMENTATION_PARTIAL",
+          "exit": "Attributed reuse exists; wider cross-context generalization remains open."
+        },
+        {
+          "id": "EPISTEMIC_REVISION",
+          "phase": "3",
+          "title": "Revisione epistemica ricorrente",
+          "status": "LOCAL_IMPLEMENTATION_PARTIAL",
+          "exit": "Bounded counterfactual revision exists; independent outcomes remain open."
+        },
+        {
+          "id": "COGNITIVE_UTILITY",
+          "phase": "4",
+          "title": "Diagnosi dell’utilità cognitiva",
+          "status": "LOCAL_IMPLEMENTATION_PARTIAL",
+          "exit": "PR91 diagnoses effects, not independent benefit."
+        },
+        {
+          "id": "ADAPTIVE_HYPOTHESES",
+          "phase": "5.A",
+          "title": "Derivazione e qualificazione delle ipotesi",
+          "status": "PASS_SCOPED",
+          "exit": "PR92 qualifies supplied scores without authority."
+        },
+        {
+          "id": "ADAPTIVE_MEASUREMENT",
+          "phase": "5.B.1",
+          "title": "Misurazione comparativa effettiva",
+          "status": "PASS_SCOPED",
+          "exit": "PR93 actual paired graph turns; semantic omission NO_NET_BENEFIT."
+        },
+        {
+          "id": "ADAPTIVE_STRATEGY_IMPROVEMENT",
+          "phase": "5.B.2",
+          "title": "Derivazione e qualificazione di una strategia realmente migliorativa",
+          "status": "PROPOSED",
+          "exit": "Diagnose actual failure; compare executable alternatives on held-out tasks; positive benefit or replan; never lower thresholds."
+        },
+        {
+          "id": "ADAPTIVE_SELECTION",
+          "phase": "5.C",
+          "title": "Adozione selettiva e reversibile",
+          "status": "PROPOSED",
+          "exit": "Require qualified benefit, explicit operator authorization, safety and rollback."
+        },
+        {
+          "id": "ADAPTIVE_RECURRENCE",
+          "phase": "5.D",
+          "title": "Apprendimento cognitivo ricorrente",
+          "status": "PROPOSED",
+          "exit": "Consume observed outcomes, revoke degrading strategies and preserve history."
+        },
+        {
+          "id": "ADAPTIVE_CONVERGENCE",
+          "phase": "5.E",
+          "title": "Generalizzazione e convergenza del ciclo",
+          "status": "PROPOSED",
+          "exit": "End-to-end causal cycle, held-out domains, compare against simple baselines."
+        },
+        {
+          "id": "ARCHITECTURAL_CONTRACTION",
+          "phase": "6",
+          "title": "Contrazione architetturale",
+          "status": "CONTINUOUS",
+          "exit": "Reduce proven redundancy without loss of capabilities, history or consumer behavior."
+        },
+        {
+          "id": "OPERATIONAL_DELIVERY",
+          "phase": "7",
+          "title": "Qualificazione globale del prodotto",
+          "status": "BLOCKED_EXTERNAL",
+          "exit": "Preserve K0–K5 AND, independent W4/W5, identity, release and actual host acceptance."
+        }
+      ]
+    }
   }
 }
