@@ -1229,11 +1229,11 @@
       "schema": "ikant-roadmap-convergence/1",
       "scope": "LOCAL_ENGINEERING_ROUTE_NOT_GLOBAL_ACCEPTANCE",
       "anchor": {
-        "main_head": "97f99a6a137eb9ebc8b0cfdd51299040c21deb69",
-        "main_tree": "52e8fd1ba5610ffcc0e5af24b12cb502c4048e06",
-        "native_candidate": "e7f1f54de7555ae487f8a41dd65213ef034923cc",
-        "native_run": 47183153090,
-        "merge_pr": 103
+        "main_head": "a86feb58f737ae391e7dce8c174a366691a8ae0a",
+        "main_tree": "ef1c65c824698e5650a3d9d810bd9d9eec72b172",
+        "native_candidate": "237330976b621a11aa82dc016b99261ed6af724b",
+        "native_run": 47196033082,
+        "merge_pr": 104
       },
       "next": "ADAPTIVE_CONVERGENCE",
       "local_phase": "ADAPTIVE_ADMISSION",
@@ -1308,7 +1308,7 @@
           "phase": "5.E",
           "title": "Generalizzazione e convergenza del ciclo",
           "status": "PROPOSED",
-          "exit": "AND: PR99–101 qualified contextual recovery, attributed criterion revision, five-arm comparison, veto economy and scoped reassessment in one dependency grammar; no permission. PR102 reconciled documentation and PR103 merged with 21/21 candidate and 4/4 main workflow runs green on identical trees. 5.E.3 PASS_SCOPED. 5.E.4 PARTIAL: test/interdomain-transfer.test.mjs qualifies three bounded operators and causal cross-domain learned reflection on the exact source tree; candidate CI pending. Typed adaptive counterfactual grammar remains restricted, finite concept matching is not open-domain transfer, and independent utility remains open. KEEP 5.E.4 before 5.E.5 full resource economy and 5.E.6 integrated convergence; no productive admission."
+          "exit": "AND: PR99-101 qualified bounded contextual recovery, criterion revision, five-arm comparison, veto economy and reassessment in one dependency grammar; no permission. PR103 documentary reference PASS_SCOPED. PR104 merged with 20/20 final candidate workflow runs green on identical main tree; 5.E.4 PARTIAL, typed adaptive transfer I07 and independent value I08 remain open. 5.E.5 PARTIAL: opt-in economical controller retains actual matched comparisons but eliminates duplicate strategy synthesis and held-out qualification in the never-granted comparator. Native whole-worker parity, cost and physical oracles in test/adaptive-recurrent-learning.test.mjs; final CI pending. Full marginal faculty economy, broader domains and integrated convergence remain open. KEEP ADAPTIVE_CONVERGENCE; no productive admission."
         },
         {
           "id": "ARCHITECTURAL_CONTRACTION",
@@ -1331,7 +1331,7 @@
         "global_acceptance": false,
         "external": "BLOCKED_EXTERNAL",
         "phase": "5.E.4",
-        "status": "PARTIAL_LOCAL_EVIDENCE_CANDIDATE_CI_PENDING",
+        "status": "MERGED_SCOPED_ADAPTIVE_TRANSFER_OPEN",
         "abstract_dod": "Transfer a qualified cognitive responsibility and learned strategy across genuinely different inference structures when their prerequisites hold, reject invalid transfer, and show causal improvement in actual answers without new authority or disproportionate cost.",
         "engineering_dod": "DISTINCT_OPERATORS AND CAUSAL_TRANSFER AND NEGATIVE_SCOPE AND RECEIPT_PARITY AND PHYSICAL_FALSIFICATION AND EXACT_SOURCE AND ADAPTIVE_TRANSFER AND INDEPENDENT_VALUE",
         "oracle": "test/interdomain-transfer.test.mjs",
@@ -1379,7 +1379,7 @@
             "id": "I06",
             "owner": "contracts/repository-simplification-decisions.json",
             "obligation": "Exact historical and active source pins, final SHA native CI and rollback.",
-            "status": "CANDIDATE_CI_PENDING"
+            "status": "CANDIDATE_20_OF_20_CI_PASS_MAIN_CI_PENDING"
           },
           {
             "id": "I07",
@@ -1402,6 +1402,109 @@
         ],
         "next": "KEEP 5.E.4; derive an evidence-bound typed adaptive transfer contract, then challenge matched actual answers and costs.",
         "rollback": "Revert the qualification-only candidate; no product state or runtime behavior change."
+      },
+      "economy_qualification": {
+        "schema": "ikant-cognitive-economy-qualification/1",
+        "phase": "5.E.5",
+        "authority": 0,
+        "global_acceptance": false,
+        "external": "BLOCKED_EXTERNAL",
+        "status": "PARTIAL_LOCAL_EVIDENCE_CANDIDATE_CI_PENDING",
+        "abstract_dod": "Perform only cognitive responsibilities with necessary or measured marginal value; preserve answer quality, provenance, authority, causal evidence and rollback while minimizing total observed resource cost including selection, qualification, replay and storage.",
+        "engineering_dod": "MATCHED_ANSWER_AND_STATE AND OMIT_REDUNDANT_WORK AND RETAIN_NECESSARY_COMPARISONS AND AUTHORITY_DENIAL AND REAL_RESOURCE_COST AND PHYSICAL_FALSIFICATION AND EXACT_SOURCE_CI AND INTEGRAL_ECONOMY AND INDEPENDENT_VALUE",
+        "scope": "LOCAL_OPT_IN_ADAPTIVE_COMPARATOR_ONLY",
+        "oracle": "test/adaptive-recurrent-learning.test.mjs",
+        "local_tree": "ef1c65c824698e5650a3d9d810bd9d9eec72b172",
+        "local_evidence": {
+          "tests": 3,
+          "direct_answer_pairs": 6,
+          "controller_answer_pairs": 4,
+          "physical_killed": 3,
+          "neutral_preserved": 1,
+          "heldout_pairs_omitted_per_comparator": 15,
+          "direct_cpu_us": {
+            "full": 1077485,
+            "economy": 554125
+          },
+          "controller_cpu_us": {
+            "full": 2970217,
+            "economy": 1761614
+          },
+          "controller_wall_ms": {
+            "full": 2444.204,
+            "economy": 1455.355
+          },
+          "checkpoint_bytes": {
+            "full": 86246,
+            "economy": 86586
+          },
+          "node": "22.16.0"
+        },
+        "leaves": [
+          {
+            "id": "C01",
+            "owner": "scripts/adaptive-local-adoption.mjs",
+            "obligation": "Two existing profiles, matched same state and request; actual local answers, decision, full state and clock-invariant receipt fields equal. Each owner verifies its complete receipt.",
+            "status": "LOCAL_TREE_PASS_SCOPED"
+          },
+          {
+            "id": "C02",
+            "owner": "scripts/adaptive-local-adoption.mjs",
+            "obligation": "Baseline-only worker executes no strategy synthesis or held-out qualification; no corpus accepted, no grant possible, no alternate core or writer.",
+            "status": "LOCAL_TREE_PASS_SCOPED"
+          },
+          {
+            "id": "C03",
+            "owner": "scripts/adaptive-recurrent-learning.mjs",
+            "obligation": "Opt-in economy preserves executed matched control for both granted and ungranted observations; only existing veto permits no comparator. Economy false preserves original route.",
+            "status": "LOCAL_TREE_PASS_SCOPED"
+          },
+          {
+            "id": "C04",
+            "owner": "scripts/adaptive-local-adoption.mjs",
+            "obligation": "Source checks, no material authority, no provider or durable write; retry and replay, checkpoint restore and scope denial.",
+            "status": "LOCAL_TREE_PASS_SCOPED"
+          },
+          {
+            "id": "C05",
+            "owner": "test/adaptive-recurrent-learning.test.mjs",
+            "obligation": "Measure entire local worker lifecycle and controller qualification, selection, comparison, checkpoint and close using process CPU and elapsed wall time; account for checkpoint bytes and actual held-out pair count, no timing threshold or universal claim.",
+            "status": "LOCAL_TREE_PASS_SCOPED"
+          },
+          {
+            "id": "C06",
+            "owner": "test/adaptive-recurrent-learning.test.mjs",
+            "obligation": "Three physically altered source copies rejected for repeated qualification, unnecessary search and forged comparator provenance; neutral mutation preserved and source restored.",
+            "status": "LOCAL_TREE_PASS_SCOPED"
+          },
+          {
+            "id": "C07",
+            "owner": "contracts/repository-simplification-decisions.json",
+            "obligation": "Exact historical and active blobs, consumer checks, final authentic CI and rollback.",
+            "status": "CANDIDATE_CI_PENDING"
+          },
+          {
+            "id": "C08",
+            "owner": "src/core.mjs",
+            "obligation": "Measure marginal utility and end-to-end costs of all relevant cognitive responsibilities, counterfactual selectors and joint interactions across distinct held-out domains; no loss in required epistemic duties.",
+            "status": "OPEN"
+          },
+          {
+            "id": "C09",
+            "owner": "K5.VALUE",
+            "obligation": "Independent equal-information same-model and competent controls, human utility, token/provider cost and operational resource budget.",
+            "status": "BLOCKED_EXTERNAL"
+          }
+        ],
+        "limits": [
+          "Two profiles and constructed dependency tasks; not unrestricted cognitive economy.",
+          "Measured CPU includes worker threads and controller but is environment-dependent; no provider, token or independent human-value measurement.",
+          "Receipt integration and public projection include distinct live as_of clocks; each full receipt is owner-verified, only clock-invariant fields are compared across arms.",
+          "Comparison-worker record is an internal replay label, not a signature or independent performance receipt.",
+          "5.E.4 I07 and I08 remain open; this is a separately authorized reversible economy slice, not phase advancement."
+        ],
+        "next": "KEEP ADAPTIVE_CONVERGENCE: close 5.E.4 typed adaptive transfer and measure marginal faculty and joint-selector costs for 5.E.5 before integrated convergence.",
+        "rollback": "Set economy=false to restore full comparator qualification; source rollback by reverting candidate and regenerating census. Checkpoints remain tied to exact controller bytes; no state migration or new grant."
       }
     }
   }
