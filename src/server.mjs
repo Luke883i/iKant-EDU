@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 import { StateVault } from './store.mjs';
 import {createSessionChatRuntime,readCapability,readStatus,authorizedBacklogExport,advancedArguments,advancedFingerprint} from './session-chat.mjs';
 import {openAIProviderFromEnvironment} from './openai-responses.mjs';
-import {verifyLocalSource} from './session-bootstrap.mjs';
+import {verifyLocalSource,configureQualifiedCognition} from './session-bootstrap.mjs';
 import { runtimeOneShell } from './oneshell.mjs';
 import { ONTOLOGY, cognitiveTurn, addEvidence, forgetMemory, addSchedule, dueTasks, goldReality, atlasText, atlasInReference,perceiveMedia,proposeLongHorizon,reviseLongHorizon,verifyLocalTurnReceipt,engineeringSelfModel,engineeringForecast,engineeringReconcile,ENGINEERING_QUESTIONS, commonTextFingerprint,mcpIsSharedTextTurn,M1_ID } from './core.mjs';
 
@@ -288,7 +288,7 @@ async function main(){
     const s=readFileSync(repoAtlas,'utf8'),rendered=atlasInReference(s);
     if(mode==='atlas-check'){if(rendered!==s)throw new Error('ATLAS_DRIFT');process.stdout.write('ATLAS_VERIFIED\n');}
     else {writeFileSync(repoAtlas,rendered);process.stdout.write('ATLAS_UPDATED\n');}
-  }else if(mode==='stdio'||!mode){await runStdio(createMcpRuntime({principal:process.env.IKANT_PRINCIPAL??'local',provider:injectedProviderFromEnvironment(),allowPersistentWrites:process.env.IKANT_ALLOW_PERSIST==='1',allowProviderMemory:process.env.IKANT_PROVIDER_MEMORY==='1',allowProviderMedia:process.env.IKANT_PROVIDER_MEDIA==='1',allowFeedback:process.env.IKANT_ALLOW_FEEDBACK==='1',allowExport:process.env.IKANT_ALLOW_EXPORT==='1',allowReflectiveRepair:process.env.IKANT_ALLOW_REFLECTIVE_REPAIR==='1',allowLocalK2:process.env.IKANT_LOCAL_K2==='1',allowLocalReconciliation:process.env.IKANT_LOCAL_RECONCILIATION==='1'}));}
+  }else if(mode==='stdio'||!mode){configureQualifiedCognition();await runStdio(createMcpRuntime({principal:process.env.IKANT_PRINCIPAL??'local',provider:injectedProviderFromEnvironment(),allowPersistentWrites:process.env.IKANT_ALLOW_PERSIST==='1',allowProviderMemory:process.env.IKANT_PROVIDER_MEMORY==='1',allowProviderMedia:process.env.IKANT_PROVIDER_MEDIA==='1',allowFeedback:process.env.IKANT_ALLOW_FEEDBACK==='1',allowExport:process.env.IKANT_ALLOW_EXPORT==='1',allowReflectiveRepair:process.env.IKANT_ALLOW_REFLECTIVE_REPAIR==='1',allowLocalK2:process.env.IKANT_LOCAL_K2==='1',allowLocalReconciliation:process.env.IKANT_LOCAL_RECONCILIATION==='1'}));}
   else if(mode==='http'){
     const token=process.env.IKANT_MCP_TOKEN;
     const identities=process.env.IKANT_HTTP_IDENTITIES_JSON?JSON.parse(process.env.IKANT_HTTP_IDENTITIES_JSON):null;

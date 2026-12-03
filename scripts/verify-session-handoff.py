@@ -26,7 +26,9 @@ SETUP_FILES = {
 
 
 def permitted_runtime_file(name):
-    return name in {"package.json", "ontology.json", "assets/cognitive-backlog-template.html"} or (
+    return name in {"package.json", "ontology.json", "assets/cognitive-backlog-template.html",
+                    "README.md", "docs/COGNITIVE_RESPONSIBILITIES.md", "docs/MCP_FIRST_DEVELOPER.md",
+                    "docs/ROADMAP.md", "contracts/documentation-reader-dod.json"} or (
         name.startswith("src/") and name.endswith((".mjs", ".js", ".json"))
     )
 

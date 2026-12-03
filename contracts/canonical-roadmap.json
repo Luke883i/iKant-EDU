@@ -1229,11 +1229,11 @@
       "schema": "ikant-roadmap-convergence/1",
       "scope": "LOCAL_ENGINEERING_ROUTE_NOT_GLOBAL_ACCEPTANCE",
       "anchor": {
-        "main_head": "e355520807d3db552503710385c15b76090614b3",
-        "main_tree": "1ab169450eba987e433d015e72389c135aa5f7e2",
-        "native_candidate": "0f6b97deb8041672491421b8e01858185ab975b3",
-        "native_run": 47202801309,
-        "merge_pr": 105
+        "main_head": "a56d9d41ede240543447bb9792e5c7af6c23f253",
+        "main_tree": "e831169f81477ce1dc331509838f452a41c9edac",
+        "native_candidate": "5d981cda0c0a87ad9c7075ab59fe16c86d78858a",
+        "native_run": 47207597237,
+        "merge_pr": 106
       },
       "next": "ADAPTIVE_CONVERGENCE",
       "local_phase": "ADAPTIVE_ADMISSION",
@@ -1308,7 +1308,7 @@
           "phase": "5.E",
           "title": "Generalizzazione e convergenza del ciclo",
           "status": "PROPOSED",
-          "exit": "AND: PR99-101 qualified bounded contextual recovery, criterion revision, five-arm comparison, veto economy and reassessment in one dependency grammar; no permission. PR103 documentary reference PASS_SCOPED. PR104 merged: 5.E.4 PARTIAL, typed adaptive transfer I07 and independent value I08 remain open. PR105 merged with 20/20 final candidate workflow runs green on identical main tree: 5.E.5 PARTIAL, comparator economy qualified within local scope; integral faculty economy C08 and independent value C09 remain open. 5.E.6 PARTIAL: existing replayed STOP_SCOPED or REPLAN recommendation now supports explicit local settlement, worker retirement and exact checkpoint continuity, with fresh authorized round required for new selection. Native scope, semantic veto and physical oracles in test/adaptive-recurrent-learning.test.mjs; candidate CI pending. Integrated generalization, full economy and independent convergence remain open. KEEP ADAPTIVE_CONVERGENCE; no productive admission."
+          "exit": "AND: PR99-101 contextual recovery and reassessment in one dependency grammar; PR103 documentary reference PASS_SCOPED. PR104 interdomain I07/I08 open; PR105 comparator economy C08/C09 open; PR106 merged with 20/20 candidate workflows green, explicit settlement S08/S09 open. 5.E.7 PARTIAL: verified local bootstrap and stdio activate COMPLETE, bounded revision and utility when unset; handoff includes five locked documentary runtime data files, current prompt and guide. Ordinary core and local worker owners remain distinct; merged cognitive features must be traceable and conditionally executable without new authority, but full PR-by-PR behavior coverage and adaptive core adoption are not established. I07/C08/S08 remain open, external blocked. KEEP ADAPTIVE_CONVERGENCE."
         },
         {
           "id": "ARCHITECTURAL_CONTRACTION",
@@ -1379,7 +1379,7 @@
             "id": "I06",
             "owner": "contracts/repository-simplification-decisions.json",
             "obligation": "Exact historical and active source pins, final SHA native CI and rollback.",
-            "status": "CANDIDATE_20_OF_20_CI_PASS_MAIN_CI_PENDING"
+            "status": "CANDIDATE_20_OF_20_CI_PASS_MAIN_4_OF_4_CI_PASS"
           },
           {
             "id": "I07",
@@ -1481,7 +1481,7 @@
             "id": "C07",
             "owner": "contracts/repository-simplification-decisions.json",
             "obligation": "Exact historical and active blobs, consumer checks, final authentic CI and rollback.",
-            "status": "CANDIDATE_20_OF_20_CI_PASS_MAIN_CI_PENDING"
+            "status": "CANDIDATE_20_OF_20_CI_PASS_MAIN_4_OF_4_CI_PASS"
           },
           {
             "id": "C08",
@@ -1512,7 +1512,7 @@
         "authority": 0,
         "global_acceptance": false,
         "external": "BLOCKED_EXTERNAL",
-        "status": "PARTIAL_LOCAL_EVIDENCE_CANDIDATE_CI_PENDING",
+        "status": "MERGED_SCOPED_INTEGRATED_CONVERGENCE_OPEN",
         "abstract_dod": "Converge only from replayable, attributable actual cognitive outcomes with justified stopping or replanning, retire unnecessary workers and grants, preserve the state and negative evidence, and require fresh explicit authorization for further selection; never confuse bounded convergence with global acceptance.",
         "engineering_dod": "REPLAYED_DECISION AND COMPLETE_CURRENT_PLAN AND EXACT_STATE_CONTINUITY AND WORKER_RETIREMENT AND FRESH_AUTHORIZATION AND VETO_PRESERVATION AND PHYSICAL_FALSIFICATION AND EXACT_SOURCE_CI AND INTEGRAL_CONVERGENCE AND INDEPENDENT_VALUE",
         "scope": "LOCAL_CONTEXTUAL_CONTROLLER_EXPLICIT_SETTLEMENT_ONLY",
@@ -1572,7 +1572,7 @@
             "id": "S07",
             "owner": "contracts/repository-simplification-decisions.json",
             "obligation": "Historical and active source pins, exact candidate native CI, consumer checks and rollback.",
-            "status": "CANDIDATE_CI_PENDING"
+            "status": "CANDIDATE_20_OF_20_CI_PASS_MAIN_CI_PENDING"
           },
           {
             "id": "S08",
@@ -1595,6 +1595,294 @@
         ],
         "next": "KEEP ADAPTIVE_CONVERGENCE: qualify exact candidate CI, then close I07 and C08 with integrated held-out convergence and independent controls; only then reassess full 5.E.",
         "rollback": "Do not invoke settle to retain existing lifecycle; revert candidate and regenerate census for source rollback. Existing checkpoint version pin remains mandatory."
+      },
+      "integration_qualification": {
+        "schema": "ikant-integrated-cognitive-activation/1",
+        "phase": "5.E.7",
+        "authority": 0,
+        "global_acceptance": false,
+        "external": "BLOCKED_EXTERNAL",
+        "status": "PARTIAL_LOCAL_EVIDENCE_CANDIDATE_CI_PENDING",
+        "abstract_dod": "Every cognitive behavior introduced by any merged PR is accounted for by its current source owner, reachable in the shared core under its qualified preconditions, causally consumed in real turns when applicable, and independently falsifiable; no lost capability, duplicate engine, blanket grant or research promotion. Full Project prompt and one verified manual handoff reproduce that exact contract.",
+        "engineering_dod": "EXHAUSTIVE_MERGED_BEHAVIOR_CROSSWALK AND QUALIFIED_CORE_ACTIVATION AND EXPLICIT_EFFECT_BOUNDARIES AND VERIFIED_HANDOFF AND PROMPT_PARITY AND PHYSICAL_FALSIFICATION AND INTERDOMAIN_TRANSFER AND MARGINAL_ECONOMY AND INTEGRATED_CONVERGENCE AND EXACT_SOURCE_CI AND EXTERNAL_VALUE",
+        "merge_inventory": {
+          "base": "a56d9d41ede240543447bb9792e5c7af6c23f253",
+          "scope": "100_MERGED_PR_TITLES_SCREENED_NOT_EXHAUSTIVE_DIFF_OR_BEHAVIOR_AUDIT",
+          "groups": [
+            {
+              "id": "CORE",
+              "prs": [
+                1,
+                6,
+                8,
+                11,
+                12,
+                13,
+                19,
+                65,
+                68,
+                69,
+                70,
+                71,
+                74,
+                75,
+                76,
+                77,
+                81,
+                82,
+                84,
+                85,
+                86,
+                87,
+                88,
+                89,
+                91,
+                96,
+                103,
+                104
+              ],
+              "owner": "src/core.mjs",
+              "oracles": [
+                "test/cognitive-foundations.test.mjs",
+                "test/interdomain-transfer.test.mjs",
+                "test/counterfactual-epistemic-revision.test.mjs",
+                "test/recurrent-reflection.test.mjs"
+              ],
+              "status": "BOUNDED_CORE_AND_PARTIAL_QUALIFICATION"
+            },
+            {
+              "id": "EXPLICIT_EVIDENCE_AND_COMMANDS",
+              "prs": [
+                7,
+                33,
+                34,
+                35,
+                36,
+                37,
+                78,
+                79
+              ],
+              "owner": "src/core.mjs",
+              "oracles": [
+                "test/k2-session-handoff.test.mjs",
+                "test/revision-impact-on-decisions-contract.test.mjs"
+              ],
+              "status": "EXPLICIT_SCOPE_AND_GRANTS_NOT_AUTOMATIC"
+            },
+            {
+              "id": "DIARY_AND_PRESENTATION",
+              "prs": [
+                17,
+                18,
+                21,
+                43
+              ],
+              "owner": "src/cognitive-backlog.mjs",
+              "oracles": [
+                "test/diary-postturn-delivery.test.mjs"
+              ],
+              "status": "SEPARATE_CONSENTED_OUTPUT_NOT_INFERENCE"
+            },
+            {
+              "id": "FOCUS_RESEARCH",
+              "prs": [
+                60,
+                61,
+                62,
+                63,
+                64
+              ],
+              "owner": "src/decision-control-admission.mjs",
+              "oracles": [
+                "test/adaptive-strategy.test.mjs",
+                "test/central-focus-runtime.test.mjs"
+              ],
+              "status": "SHADOW_AND_SIGNED_CANARY_GATES_NOT_WAIVED"
+            },
+            {
+              "id": "ADAPTIVE_CONTROL",
+              "prs": [
+                92,
+                93,
+                95,
+                97,
+                98,
+                99,
+                100,
+                101,
+                105,
+                106
+              ],
+              "owner": "scripts/adaptive-recurrent-learning.mjs",
+              "oracles": [
+                "test/adaptive-strategy.test.mjs",
+                "test/adaptive-recurrent-learning.test.mjs"
+              ],
+              "status": "LOCAL_OPERATOR_EXPERIMENT_NOT_ORDINARY_CORE_ADOPTION"
+            },
+            {
+              "id": "ASSURANCE_TRANSPORT_GOVERNANCE",
+              "prs": [
+                2,
+                3,
+                4,
+                5,
+                9,
+                10,
+                14,
+                15,
+                16,
+                20,
+                22,
+                23,
+                24,
+                25,
+                26,
+                27,
+                28,
+                29,
+                30,
+                31,
+                32,
+                38,
+                39,
+                40,
+                41,
+                42,
+                44,
+                45,
+                46,
+                47,
+                48,
+                49,
+                50,
+                51,
+                56,
+                57,
+                58,
+                59,
+                66,
+                67,
+                72,
+                73,
+                83,
+                94,
+                102
+              ],
+              "owner": "AGENTS.md",
+              "oracles": [
+                "test/session-handoff.test.mjs",
+                "test/roadmap-alignment.test.mjs"
+              ],
+              "status": "TITLE_SCREENED_CROSS_CUTTING_REVIEW_REMAINS_OPEN"
+            }
+          ]
+        },
+        "profile": {
+          "routes": [
+            "VERIFIED_SESSION_BOOTSTRAP",
+            "LOCAL_STDIO_MCP"
+          ],
+          "defaults": {
+            "IKANT_COGNITION_MODE": "COMPLETE",
+            "IKANT_EPISTEMIC_REVISION_MODE": "ON",
+            "IKANT_COGNITIVE_UTILITY_MODE": "ON"
+          },
+          "unchanged": [
+            "DIRECT_LIBRARY",
+            "HTTP_MCP",
+            "EXPLICIT_OFF_OR_LEGACY",
+            "SIGNED_CANARY",
+            "PROVIDER",
+            "FEEDBACK",
+            "DURABLE_STATE",
+            "K2_COMMANDS"
+          ]
+        },
+        "handoff": {
+          "runtime": 20,
+          "executable_and_dependencies": 15,
+          "read_only_documentary_data": 5,
+          "setup": 4,
+          "entries": 27,
+          "oracle": "test/session-handoff.test.mjs"
+        },
+        "leaves": [
+          {
+            "id": "A01",
+            "owner": "contracts/canonical-roadmap.json",
+            "obligation": "Exhaustive merged PR behavioral crosswalk down to every cognitive property and current consumer; title screening is only the first pass.",
+            "status": "OPEN"
+          },
+          {
+            "id": "A02",
+            "owner": "src/session-bootstrap.mjs",
+            "obligation": "Activate qualified local COMPLETE, revision and utility through actual verified bootstrap and stdio; explicit off and legacy preserved.",
+            "status": "LOCAL_TREE_PASS_SCOPED"
+          },
+          {
+            "id": "A03",
+            "owner": "src/core.mjs",
+            "obligation": "Every qualified cognitive feature consumes real evidence and affects actual ordinary core answers when applicable, including prior longitudinal and interdomain learning; no grant bypass or duplicate writer.",
+            "status": "PARTIAL"
+          },
+          {
+            "id": "A04",
+            "owner": "scripts/build-session-handoff.mjs",
+            "obligation": "One exact locked ZIP includes all five documentary runtime data dependencies and four setup sources; extract, execute actual core and reject changes to each data file.",
+            "status": "LOCAL_TREE_PASS_SCOPED"
+          },
+          {
+            "id": "A05",
+            "owner": "project/PROMPT.md",
+            "obligation": "Current prompt and manual guide represent actual defaults, rollback, setup, routes and unresolved operator-only research; complete per-capability reconciliation and installed Project readback still required.",
+            "status": "PARTIAL"
+          },
+          {
+            "id": "A06",
+            "owner": "test/session-handoff.test.mjs",
+            "obligation": "Native extracted ZIP and stdio actual turns, explicit rollback, five altered documentary data files rejected, no added permission.",
+            "status": "LOCAL_TREE_PASS_SCOPED"
+          },
+          {
+            "id": "A07",
+            "owner": "scripts/adaptive-recurrent-learning.mjs",
+            "obligation": "I07 typed interdomain transfer and all qualified adaptive strategy capabilities consumed by shared core under explicit admission; no automatic experimental promotion.",
+            "status": "OPEN"
+          },
+          {
+            "id": "A08",
+            "owner": "src/core.mjs",
+            "obligation": "C08 all relevant individual and joint responsibilities measured on matched actual tasks, selector and resource overhead included.",
+            "status": "OPEN"
+          },
+          {
+            "id": "A09",
+            "owner": "contracts/adaptive-convergence-qualification.json",
+            "obligation": "S08 integrated convergence including safe retirement, replan and fresh explicit authorization; actual core adoption and no permanent false stop.",
+            "status": "OPEN"
+          },
+          {
+            "id": "A10",
+            "owner": "contracts/repository-simplification-decisions.json",
+            "obligation": "Authentic source epoch and final native CI, positive and negative consumer proofs, rollback without rewriting history.",
+            "status": "CANDIDATE_CI_PENDING"
+          },
+          {
+            "id": "A11",
+            "owner": "K5.VALUE",
+            "obligation": "Independent equal-information value, actual installed ChatGPT Project, operator and human acceptance; I08 C09 S09 K1.REVIEW remain required.",
+            "status": "BLOCKED_EXTERNAL"
+          }
+        ],
+        "limits": [
+          "Title inventory is not exhaustive semantic property coverage.",
+          "No automatic grant, experimental controller adoption, typed adaptive transfer, integral economy, universal convergence or independent utility claim.",
+          "Default change scoped to verified bootstrap and local stdio; direct APIs and HTTP retain existing behavior.",
+          "Local exact-tree checkout uses synthetic ancestry; authentic final CI required."
+        ],
+        "next": "KEEP ADAPTIVE_CONVERGENCE; qualify exact candidate CI, complete per-PR semantic audit and I07 C08 S08, then integrate only qualified controller behavior into the shared core and re-evaluate prompt and manual handoff.",
+        "rollback": "Explicit LEGACY and relevant OFF switches restore earlier profile; revert candidate and regenerate census for source rollback. Existing checkpoint version pins remain mandatory."
       }
     }
   }

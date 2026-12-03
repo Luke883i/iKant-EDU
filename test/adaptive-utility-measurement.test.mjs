@@ -9,12 +9,15 @@ import {measureAdaptiveUtility,scoreObservedTurn} from '../scripts/adaptive-util
 
 const contract=JSON.parse(readFileSync(new URL('../contracts/adaptive-utility-measurement.json',import.meta.url),'utf8'));
 test('Observed utility: exact source and historical locks',()=>{
- const transition=JSON.parse(readFileSync(new URL('../contracts/repository-simplification-decisions.json',import.meta.url),'utf8')).documentation_navigation_source_transitions;
+ const transitions=JSON.parse(readFileSync(new URL('../contracts/repository-simplification-decisions.json',import.meta.url),'utf8'));
+ const transition=transitions.documentation_navigation_source_transitions,integrated=transitions.integrated_activation_source_transitions;
  assert.equal(transition.source_base_sha,'9e82609f8c7a60e8e5712415169b9a57914ebd6a');
  for(const [path,sha] of Object.entries(contract.blobs)){
   const row=transition.files.find(x=>x.path===path);
   if(row){assert.equal(row.previous_active_blob_sha,sha,path);assert.equal(execFileSync('git',['rev-parse',transition.source_base_sha+':'+path],{encoding:'utf8'}).trim(),sha,path);}
-  assert.equal(execFileSync('git',['hash-object',path],{encoding:'utf8'}).trim(),row?.allowed_blob_sha??sha,path);
+  const active=row?.allowed_blob_sha??sha,latest=integrated.files.find(x=>x.path===path);
+  if(latest){assert.equal(latest.previous_active_blob_sha,active,path);assert.equal(execFileSync('git',['rev-parse',integrated.source_base_sha+':'+path],{encoding:'utf8'}).trim(),active,path);}
+  assert.equal(execFileSync('git',['hash-object',path],{encoding:'utf8'}).trim(),latest?.allowed_blob_sha??active,path);
  }
  assert.equal(contract.authority,0);assert.equal(contract.external,'BLOCKED_EXTERNAL');
 });

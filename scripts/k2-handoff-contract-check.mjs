@@ -41,7 +41,7 @@ export function verifyK2H(c=json('contracts/k2-handoff-closure-dod.json'),roadma
   for(const i of g.needs??[])if(!c.intermediate?.some(x=>x.id===i))failures.push('K2H_UNOWNED_GLOBAL_LEAF:'+i);
  failures.push(...verifyLocalDeliveryOverlay(roadmap));
  const guide=read('project/INSTALL_SESSION_CHAT.md'),prompt=read('project/PROMPT.md');
- if(!guide.includes('22 regular file entries')||!guide.includes('15 pinned Node/runtime dependency files')||guide.includes('(**20 regular file entries**)')||!guide.includes('project/PROMPT.md')||
+ if(!guide.includes('27 regular file entries')||!guide.includes('20 pinned Node/runtime dependency files')||guide.includes('(**20 regular file entries**)')||!guide.includes('project/PROMPT.md')||
     !guide.includes('k2_command')||!guide.includes('not a native chat interception'))
   failures.push('K2H_GUIDANCE_OBSOLETE');
  if(!prompt.includes('K2 lane: use verified')||!prompt.includes('no OneShell A')||

@@ -166,10 +166,13 @@ test('Adaptive source: scoped contract binds candidate, retained owners and auth
  assert.equal(c.unchanged_blobs['src/focus-trust-policy.mjs'],'613df8beee52d3a7180b938b0ac705721dc29f97');
  assert.equal(c.unchanged_blobs['assets/branding/ikant-oneshell.png'],'cc6fa4eeb31ae76c4db35d8a571799c355014a1a');
  assert.deepEqual(Object.keys(c.candidate_blobs).sort(),['scripts/adaptive-strategy-review.mjs','src/decision-control-admission.mjs','test/adaptive-strategy.test.mjs']);
- const successor=JSON.parse(readFileSync(new URL('../contracts/repository-simplification-decisions.json',import.meta.url),'utf8')).documentation_navigation_source_transitions;
+ const transitions=JSON.parse(readFileSync(new URL('../contracts/repository-simplification-decisions.json',import.meta.url),'utf8'));
+ const successor=transitions.documentation_navigation_source_transitions,integrated=transitions.integrated_activation_source_transitions;
  for(const [path,sha] of Object.entries({...c.unchanged_blobs,...c.candidate_blobs})){
   const row=successor.files.find(x=>x.path===path);
   if(row){assert.equal(row.previous_active_blob_sha,sha,'HISTORICAL_PIN_DRIFT:'+path);assert.equal(execFileSync('git',['rev-parse',successor.source_base_sha+':'+path],{cwd:root,encoding:'utf8'}).trim(),sha,'HISTORICAL_SOURCE_DRIFT:'+path);}
-  assert.equal(execFileSync('git',['hash-object',path],{cwd:root,encoding:'utf8'}).trim(),row?.allowed_blob_sha??sha,'SOURCE_DRIFT:'+path);
+  const active=row?.allowed_blob_sha??sha,latest=integrated.files.find(x=>x.path===path);
+  if(latest){assert.equal(latest.previous_active_blob_sha,active,path);assert.equal(execFileSync('git',['rev-parse',integrated.source_base_sha+':'+path],{cwd:root,encoding:'utf8'}).trim(),active,path);}
+  assert.equal(execFileSync('git',['hash-object',path],{cwd:root,encoding:'utf8'}).trim(),latest?.allowed_blob_sha??active,'SOURCE_DRIFT:'+path);
  }
 });
