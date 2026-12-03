@@ -20,6 +20,11 @@ test('K1b: two clean same-Git-tree builds and exact source/SBOM archive readback
   const checked=verifyRelease({directory:first,expectedHead:head,expectedTree:gitTree});
   assert.equal(checked.status,'PASS_SCOPED_LOCAL_DIGEST_NOT_SIGNATURE');
   assert.equal(checked.third_party_npm_components,0);
+  const manifest=JSON.parse(readFileSync(join(first,'ikant-edu-release-manifest.json'),'utf8'));
+  for(const path of ['README.md','docs/COGNITIVE_RESPONSIBILITIES.md','docs/MCP_FIRST_DEVELOPER.md','docs/ROADMAP.md','contracts/documentation-reader-dod.json'])assert.ok(manifest.files.some(f=>f.path===path),'DOCUMENT_DISTRIBUTION_MISSING:'+path);
+  const runtime=join(first,'runtime');execFileSync('mkdir',['-p',runtime]);execFileSync('tar',['-xzf',join(first,'ikant-edu-runtime.tar.gz'),'-C',runtime]);
+  const answer=execFileSync(process.execPath,['--input-type=module','-e',"import {navigateRepositoryDocumentation as read} from './src/core.mjs'; process.stdout.write(read('iKant documentation: reassessment'));"],{cwd:runtime,encoding:'utf8'});
+  assert.match(answer,/Rehearse a suspended rule in isolation/);assert.match(answer,/never permission/);
   const bom=JSON.parse(readFileSync(join(first,'ikant-edu-sbom.cdx.json'),'utf8'));
   assert.equal(bom.bomFormat,'CycloneDX');assert.equal(bom.specVersion,'1.6');
   assert.equal(bom.components.length,0);

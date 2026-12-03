@@ -7,7 +7,7 @@
   "base": "a497c4d45e4c25f71f635d663a4d9026aa2edfe2",
   "base_tree": "33fbf0a938e663e7dd0bf3824610b85d45c56d60",
   "previous_core_blob": "c9354bf1f1bb0ca9c0f53927ab0236860cd3799d",
-  "candidate_core_blob": "f96acdae2fa6444687f07a4786ae0af64e09b3c9",
+  "candidate_core_blob": "be1961ab4050ec8cc2fe3a7ecfa1979de4f2fb75",
   "predecessors": [
     {
       "path": "contracts/complete-cognition.json",
@@ -261,5 +261,12 @@
     "contract_blob": "7b3feeffa93fb5501b59aea6e2f374df93e0cb1b",
     "core_blob": "2a7205d3c2742bdf4546db04c0327fb8890cfcc0",
     "scope": "PR89 merged predecessor, historical evidence only"
+  },
+  "documentation_navigation_successor": {
+    "base": "9e82609f8c7a60e8e5712415169b9a57914ebd6a",
+    "previous_contract_blob": "b8af16fc09aff7a639ba79cc2f0e7e53fd1ecadf",
+    "previous_core_blob": "f96acdae2fa6444687f07a4786ae0af64e09b3c9",
+    "active_core_blob": "be1961ab4050ec8cc2fe3a7ecfa1979de4f2fb75",
+    "scope": "Exact local read-only reference successor; original behavior and historical evidence retained; no independent approval."
   }
 }

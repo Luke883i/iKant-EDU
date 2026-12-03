@@ -548,9 +548,9 @@
     ],
     "bindings": {
       "README.md": "c9e304bcb2243f26fecfe9b78e8b89c56828bbb4",
-      "AGENTS.md": "8adaee560260446050faff3e36e2be447d010701",
-      "docs/COGNITIVE_RESPONSIBILITIES.md": "febaa1e8ae354991a6131ce7056dc12cd540195a",
-      "docs/MCP_FIRST_DEVELOPER.md": "d87b64377459ae27cf6149f3363755c51d012b46",
+      "AGENTS.md": "019e6512e97846811410949e6260c2ab06ef4cab",
+      "docs/COGNITIVE_RESPONSIBILITIES.md": "2545aa48cbe7119f9248ee2c4506cc331067ba3a",
+      "docs/MCP_FIRST_DEVELOPER.md": "c72d3a36a97e5a66e1b83f7f9a09590994f4d3dd",
       "contracts/adaptive-convergence-qualification.json": "65f536717305a8746cc56e3d4c465fc92badf890",
       "contracts/adaptive-local-adoption.json": "247f2fad4669baea73b9c674bb892bf5792f8671",
       "contracts/adaptive-recurrent-learning.json": "0446147f6c397ae9303612f50aaa10771ff60c6e",
@@ -565,9 +565,9 @@
       "docs/SELF_LENS_FOCUS_EXPERIMENT.md": "d38b3e1a1e740ffc4082497d8dda0d5008b280e6",
       "ontology.json": "d95e07312293bd8c35d6d73274ccc359e93234e5",
       "project/PROMPT.md": "cae9fe4eb9495c493e9a3b0df2bc8a10dd935763",
-      "scripts/adaptive-local-adoption.mjs": "2892d2a2ad7e9c2398f47080649ebe2bc5ce1170",
-      "scripts/adaptive-recurrent-learning.mjs": "9bc5d2f3914a33a83246dc8db773a0863d9c3187",
-      "src/core.mjs": "f96acdae2fa6444687f07a4786ae0af64e09b3c9",
+      "scripts/adaptive-local-adoption.mjs": "4309483af7d3dce1bb6a83d488a8bdaf6487f634",
+      "scripts/adaptive-recurrent-learning.mjs": "cf906efe535f855ef3cdb25acaff5ee2dc5ef8b4",
+      "src/core.mjs": "be1961ab4050ec8cc2fe3a7ecfa1979de4f2fb75",
       "test/adaptive-local-adoption.test.mjs": "6acde878670e7c745a00e4b0de336fcbf0ad0ee5",
       "test/adaptive-recurrent-learning.test.mjs": "fa42f9d02d71bbe99142317e0f04b25d919bf8ba",
       "test/cognitive-foundations.test.mjs": "dd46e67533ce764cbeb40439ded6b8fd68194547",
@@ -576,7 +576,8 @@
       "test/e2e.test.mjs": "b585e9d7a10e63e43e8e91469d85b3c4cbc8803a",
       "test/pr3-session-chat.test.mjs": "945a83a39531c519eef1785382b5685c21f2c3d3",
       "test/session-transaction-recovery.test.mjs": "ee61a78a37d64845295c3af5e13e01f0c2b56616",
-      "test/session-host-ingress.test.mjs": "9b26f959c22a039ebfa8f0acdfc3fbca2e26d084"
+      "test/session-host-ingress.test.mjs": "9b26f959c22a039ebfa8f0acdfc3fbca2e26d084",
+      "docs/ROADMAP.md": "9f9bba3dd8781a7452f3fbcd84f78704b62e3ce9"
     },
     "source_snapshot": {
       "head": "4874dd61597d1ca70e28f6b622dbb7b1f1f2c355",
@@ -657,7 +658,7 @@
     "open_gaps": [
       "Full proposition-level audit and semantic owner review outside eight selected claims",
       "General code comprehension and consumer closure across every owner",
-      "Native candidate CI, full inherited suite and current census",
+      "PR102 candidate CI green; 5.E.3 successor native tests, build, inherited suite and fresh census remain pending.",
       "Installed Host relay, independent readers and external acceptance"
     ],
     "proof_ceiling": "Blob pins catch unreviewed changes, not source truth or reviewed semantic equivalence. Coordinated arbitrary prose and repinning still require independent review.",
@@ -676,6 +677,143 @@
       ],
       "acceptance": "SOURCE AND TARGET_RUNTIME AND EXTERNAL",
       "reader_study": "NOT_RUN"
+    },
+    "runtime_navigation": {
+      "schema": "ikant-local-document-navigation/1",
+      "scope": "EXPLICIT_LOCAL_REFERENCE_NOT_EXTERNAL_TRUTH",
+      "authority": 0,
+      "external": "BLOCKED_EXTERNAL",
+      "owner": "src/core.mjs::navigateRepositoryDocumentation",
+      "consumer": "src/core.mjs::cognitiveTurn",
+      "paths": [
+        "README.md",
+        "docs/COGNITIVE_RESPONSIBILITIES.md",
+        "docs/MCP_FIRST_DEVELOPER.md",
+        "docs/ROADMAP.md"
+      ],
+      "max_file_bytes": 262144,
+      "max_answer_utf16": 3000,
+      "oracles": [
+        {
+          "id": "N01",
+          "positive": "Actual local document bytes and section/claim navigation, with source and SHA-256",
+          "negative": "Hardcoded or stale answer, arbitrary filesystem selector"
+        },
+        {
+          "id": "N02",
+          "positive": "Actual document change reaches output only after reconciled binding; missing, symlink or drift reports unavailable",
+          "negative": "Unpinned source silently accepted"
+        },
+        {
+          "id": "N03",
+          "positive": "Existing turn receipt and shared MCP/Session Chat answer; no provider call for explicit reference",
+          "negative": "Reference is passed as a provider instruction or bypasses existing receipt"
+        },
+        {
+          "id": "N04",
+          "positive": "No document-to-evidence admission or new memory writer; ordinary non-document turn unchanged",
+          "negative": "Documentation grants authority, adds claims or hijacks unrelated turn"
+        },
+        {
+          "id": "N05",
+          "positive": "Complete installation and independent reader task measurement",
+          "negative": "Local reference claimed as live deployment or general cognition",
+          "status": "BLOCKED_EXTERNAL"
+        }
+      ],
+      "global_acceptance": false,
+      "runner": "REQUIRES_EXACT_SHA_NATIVE_CI",
+      "index": {
+        "max_sections": 64,
+        "max_slug_utf16": 120,
+        "max_title_utf16": 180,
+        "max_claims": 32,
+        "claim_source": "semantic_governance.claims",
+        "row_reconciliation": "EXACT_BILINGUAL_VALUE_OWNER_SCOPE_EVIDENCE_ORACLE"
+      },
+      "phase": "5.E.3",
+      "rollback": "IKANT_DOCUMENTATION_MODE=OFF or revert exact successor and regenerate census/roadmap.",
+      "retrieval": {
+        "grammar": [
+          "documentazione iKant: selector",
+          "iKant documentation: selector",
+          "Secondo la documentazione di iKant, question?",
+          "According to iKant documentation, question?"
+        ],
+        "method": "Unique highest distinct normalized word overlap with existing bilingual claims; minimum 2 matches; no guess on ties or low confidence.",
+        "authority": 0,
+        "open_domain": false
+      },
+      "abstract_dod": "Make existing reconciled repository knowledge accessible to the cognitive core and improve actual documentary answers without a second knowledge owner, new authority, state writer or independent truth claim.",
+      "engineering_dod": [
+        {
+          "id": "D01",
+          "layer": "SOURCE",
+          "positive": "Read actual pinned local Markdown and contract, not hardcoded facts",
+          "status": "REQUIRES_EXACT_SHA_NATIVE_PROOF"
+        },
+        {
+          "id": "D02",
+          "layer": "TARGET_RUNTIME",
+          "positive": "Navigate four documents, sections and eight bilingual claims with source digest",
+          "status": "REQUIRES_EXACT_SHA_NATIVE_PROOF"
+        },
+        {
+          "id": "D03",
+          "layer": "TARGET_RUNTIME",
+          "positive": "Retrieve unique relevant claim for explicitly grounded natural questions; abstain on tie and low overlap",
+          "status": "REQUIRES_EXACT_SHA_NATIVE_PROOF"
+        },
+        {
+          "id": "D04",
+          "layer": "TARGET_RUNTIME",
+          "positive": "Preserve documentary scope, owner, evidence and oracle references distinct from runtime and external truth",
+          "status": "REQUIRES_EXACT_SHA_NATIVE_PROOF"
+        },
+        {
+          "id": "D05",
+          "layer": "TARGET_RUNTIME",
+          "positive": "Fail closed for missing, altered, oversized, duplicate, symlink, traversal or false authority sources",
+          "status": "REQUIRES_EXACT_SHA_NATIVE_PROOF"
+        },
+        {
+          "id": "D06",
+          "layer": "TARGET_RUNTIME",
+          "positive": "Paired actual core turns, ON versus OFF, fixed seed, distinct relevant claim answer and no new authority",
+          "status": "REQUIRES_EXACT_SHA_NATIVE_PROOF"
+        },
+        {
+          "id": "D07",
+          "layer": "TARGET_RUNTIME",
+          "positive": "Existing core receipt, MCP/Session Chat parity, idempotency, no provider call, no knowledge admission",
+          "status": "REQUIRES_EXACT_SHA_NATIVE_PROOF"
+        },
+        {
+          "id": "D08",
+          "layer": "SOURCE",
+          "positive": "Reuse existing claim map, reader contract and writer; no duplicate corpus or new dependencies",
+          "status": "REQUIRES_EXACT_SHA_NATIVE_PROOF"
+        },
+        {
+          "id": "D09",
+          "layer": "TARGET_RUNTIME",
+          "positive": "Exact source inventory, independently verified reproducible archive and actual extracted navigation",
+          "status": "REQUIRES_EXACT_SHA_NATIVE_PROOF"
+        },
+        {
+          "id": "D10",
+          "layer": "SOURCE",
+          "positive": "Reconcile historical and active Git source pins, roadmap and cost; no global or independent promotion",
+          "status": "REQUIRES_EXACT_SHA_NATIVE_PROOF"
+        },
+        {
+          "id": "D11",
+          "layer": "EXTERNAL",
+          "positive": "Independent reader and product benefit, authentic host and release acceptance",
+          "status": "BLOCKED_EXTERNAL"
+        }
+      ],
+      "acceptance": "SOURCE AND TARGET_RUNTIME AND EXTERNAL"
     }
   }
 }

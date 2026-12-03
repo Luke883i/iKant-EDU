@@ -31,6 +31,13 @@ const FROZEN={
 };
 const git=(...args)=>execFileSync('git',args,{cwd:ROOT,encoding:'utf8'}).trim();
 export const loadCompletion=()=>json(PATH);
+function activeCompletionPin(path,value){
+ const t=json('contracts/repository-simplification-decisions.json').documentation_navigation_source_transitions;
+ const row=t.files.find(x=>x.path===path);
+ if(!row)return value;
+ must(t.source_base_sha==='9e82609f8c7a60e8e5712415169b9a57914ebd6a'&&t.external_release==='BLOCKED_EXTERNAL'&&row.previous_active_blob_sha===value&&git('rev-parse',t.source_base_sha+':'+path)===value,'HISTORICAL_PIN_'+path);
+ return row.allowed_blob_sha;
+}
 export const protocolDigest=p=>sha(JSON.stringify(stable(p)));
 export function verifyCompletionContract(c=loadCompletion()){
  must(c?.schema==='ikant-recurrent-integral-completion/1'&&c.logic==='AND'&&c.status==='PROPOSED_BLOCKED','SCHEMA');
@@ -46,14 +53,14 @@ export function verifyCompletionContract(c=loadCompletion()){
  must(same(c.crosswalk,CROSSWALK),'CROSSWALK');
  must(same(keys(c.pins),[...Object.keys(FROZEN),'contracts/knowledge-triangle.json','src/core.mjs','scripts/knowledge-triangle-factorial.mjs'].sort()),'PIN_SET');
  for(const [path,value] of Object.entries(c.pins)){
-  must(/^[a-f0-9]{40}$/.test(value)&&blob(path==='contracts/canonical-roadmap.json'?execFileSync('git',['show','7b9afc4cdce8e1ce4d4d319920b5301a15f94570:'+path],{cwd:ROOT}):read(path))===value,'PIN_'+path);
+  must(/^[a-f0-9]{40}$/.test(value)&&blob(path==='contracts/canonical-roadmap.json'?execFileSync('git',['show','7b9afc4cdce8e1ce4d4d319920b5301a15f94570:'+path],{cwd:ROOT}):read(path))===(path==='contracts/canonical-roadmap.json'?value:activeCompletionPin(path,value)),'PIN_'+path);
   if(Object.hasOwn(FROZEN,path))must(value===FROZEN[path],'FROZEN_'+path);
  }
  const complete=json('contracts/complete-cognition.json'),cri=json('contracts/recurrent-integral-cognition.json');
  const triangle=json('contracts/knowledge-triangle.json'),canonical=json('contracts/canonical-roadmap.json');
  must(same(keys(c.crosswalk.PR85),complete.leaves.map(x=>x.id).sort())&&same(keys(c.crosswalk.C1000),cri.leaves.map(x=>x.id).sort()),'INHERITED_IDS');
  must(cri.logic==='AND'&&cri.global_acceptance===false&&complete.logic==='AND'&&complete.production_admission==="NOT_AUTHORIZED",'INHERITED_AUTHORITY');
- must(triangle.candidate_core_blob===c.pins['src/core.mjs']&&triangle.global_acceptance===false,'TRIANGLE_PIN');
+ must(triangle.candidate_core_blob===activeCompletionPin('src/core.mjs',c.pins['src/core.mjs'])&&triangle.global_acceptance===false,'TRIANGLE_PIN');
  const relation=x=>x.from+'>'+x.to;
  const all=FACULTIES.flatMap(a=>FACULTIES.filter(b=>a!==b).map(b=>a+'>'+b)).sort();
  const proposed=cri.relations.filter(x=>x.status==='PROPOSED_NOT_CAUSALLY_ADMITTED').map(relation);
@@ -126,7 +133,7 @@ export function evaluateReportedCRI(report,{expectedHead,contract=loadCompletion
 }
 export function verifyFactorialReport(report,{expectedHead,contract=loadCompletion()}={}){
  const c=verifyCompletionContract(contract),n=contract.native_factorial;
- must(report?.schema==='ikant-triangle-factorial/1'&&report.head===expectedHead&&report.core_blob===contract.pins['src/core.mjs'],'FACTORIAL_SOURCE');
+ must(report?.schema==='ikant-triangle-factorial/1'&&report.head===expectedHead&&report.core_blob===activeCompletionPin('src/core.mjs',contract.pins['src/core.mjs']),'FACTORIAL_SOURCE');
  must(report.scope==='LOCAL_SYNTHETIC_PHYSICAL_CONTRASTS_NOT_SCIENTIFIC_EMERGENCE'&&report.authority===0&&report.external==='BLOCKED_EXTERNAL'&&report.restored===true,'FACTORIAL_BOUNDARY');
  must(report.roots===n.roots&&report.case_families===n.case_families&&report.factorial_turns===n.factorial_turns&&report.longitudinal_turns===n.longitudinal_turns&&Array.isArray(report.rows)&&sha(JSON.stringify(report.rows))===report.digest,'FACTORIAL_ROWS');
  const finite=report.rows.filter(x=>Array.isArray(x.outcomes)),long=report.rows.filter(x=>x.family==='longitudinal');

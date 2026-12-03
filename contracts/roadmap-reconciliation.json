@@ -1,14 +1,14 @@
 {
   "schema": "ikant-roadmap-reconciliation/1",
-  "base_head": "4874dd61597d1ca70e28f6b622dbb7b1f1f2c355",
-  "benchmark_blob": "39e339ca83e4ae7c2f3ffab523464a5f9fb1a322",
-  "candidate_blob": "4f03b8a2b8501f980d47191538fd0eac3c9175d9",
+  "base_head": "9e82609f8c7a60e8e5712415169b9a57914ebd6a",
+  "benchmark_blob": "4f03b8a2b8501f980d47191538fd0eac3c9175d9",
+  "candidate_blob": "fac607c8fa5641f37b4ec734c1f503f0928747f3",
   "source_status": "SESSION_PROPOSAL_REPORTED",
-  "origin": "Owner requests consolidation, refalsification and a real semantic documentation/governance PR after merged PR101 and before dedicated architectural contraction. This packet carries only the explicit partial planning facts, not private conversation or proof of its relay.",
+  "origin": "Owner requests 5.E.3 after the observed PR102 merge: integrate documentary cognition before dedicated contraction. Partial session projection, not evidence of private-chat relay.",
   "authority": "PROPOSAL_ONLY_NO_APPROVAL",
   "relay": "REQUIRED_NOT_ATTESTED",
-  "selected": "DOCUMENTATION_GOVERNANCE",
-  "next_action": "Qualify the exact candidate native documentation oracles, full CI and architecture census; audit remaining propositions and consumer/readability gaps before dedicated contraction; retain unresolved 5.E and K1.REVIEW.",
+  "selected": "DOCUMENTARY_COGNITION",
+  "next_action": "Replay the corrected candidate on authentic GitHub CI, including adaptive recurrence, historical source gates, CRI factorial, all physical lesions, and complete native suite; do not advance 5.E.3 or K1.REVIEW without evidence.",
   "session": {
     "global": [
       {
@@ -66,15 +66,25 @@
       {
         "id": "DOCUMENTATION_GOVERNANCE",
         "title": "Canonical semantic documentation and bidirectional engineering governance",
-        "status": "PROPOSED_SOURCE_CANDIDATE",
+        "status": "MERGED_PR102_20_OF_20_CANDIDATE_CI_SCOPE_ONLY",
         "scope": "SOURCE_AND_TARGET_RUNTIME_AND_EXTERNAL",
         "positive": "Qualify the six abstraction levels, eight selected capabilities, historical numeric claims, current source bindings and actor obligations before dedicated contraction."
+      },
+      {
+        "id": "DOCUMENTARY_COGNITION",
+        "status": "PROPOSED_SOURCE_CANDIDATE",
+        "title": "5.E.3 bounded cognitive access to canonical documentation",
+        "needs": [
+          "DOCUMENTATION_GOVERNANCE"
+        ],
+        "positive": "Read selected actual Markdown, retrieve a unique bilingual claim from an explicit natural reference question, verify source limits, improve paired answers, preserve shared receipt and distribution."
       },
       {
         "id": "ARCHITECTURAL_CONTRACTION",
         "status": "PROPOSED_CONTINUOUS",
         "needs": [
-          "DOCUMENTATION_GOVERNANCE"
+          "DOCUMENTATION_GOVERNANCE",
+          "DOCUMENTARY_COGNITION"
         ]
       },
       {
@@ -261,6 +271,10 @@
           "status",
           "title"
         ]
+      },
+      {
+        "id": "SESSION_ONLY:LOCAL:DOCUMENTARY_COGNITION",
+        "fields": []
       },
       {
         "id": "SESSION_ONLY:LOCAL:DOCUMENTATION_GOVERNANCE",
@@ -473,6 +487,10 @@
         ]
       },
       {
+        "id": "SESSION_ONLY:LOCAL:DOCUMENTARY_COGNITION",
+        "fields": []
+      },
+      {
         "id": "SESSION_ONLY:LOCAL:DOCUMENTATION_GOVERNANCE",
         "fields": []
       },
@@ -505,11 +523,6 @@
       }
     ],
     "source_changes": [
-      "$.roadmap_alignment.convergence.anchor.main_head",
-      "$.roadmap_alignment.convergence.anchor.main_tree",
-      "$.roadmap_alignment.convergence.anchor.merge_pr",
-      "$.roadmap_alignment.convergence.anchor.native_candidate",
-      "$.roadmap_alignment.convergence.anchor.native_run",
       "$.roadmap_alignment.convergence.route"
     ]
   },
@@ -517,290 +530,321 @@
     {
       "id": "DIFF:GLOBAL:K0",
       "action": "UPDATE_SESSION",
-      "reason": "The session supplies a partial status projection; relay the exact canonical owner, oracles and dependencies without treating the chat or baseline as independent verification.",
-      "evidence": "contracts/canonical-roadmap.json current candidate; canonical comparator source"
+      "reason": "The session is a partial status projection; reconcile the remaining exact canonical requirements without claiming that the session was relayed or accepted.",
+      "evidence": "contracts/canonical-roadmap.json; contracts/documentation-reader-dod.json#semantic_governance"
     },
     {
       "id": "DIFF:GLOBAL:K1",
       "action": "UPDATE_SESSION",
-      "reason": "The session supplies a partial status projection; relay the exact canonical owner, oracles and dependencies without treating the chat or baseline as independent verification.",
-      "evidence": "contracts/canonical-roadmap.json current candidate; canonical comparator source"
+      "reason": "The session is a partial status projection; reconcile the remaining exact canonical requirements without claiming that the session was relayed or accepted.",
+      "evidence": "contracts/canonical-roadmap.json; contracts/documentation-reader-dod.json#semantic_governance"
     },
     {
       "id": "DIFF:GLOBAL:K2",
       "action": "UPDATE_SESSION",
-      "reason": "The session supplies a partial status projection; relay the exact canonical owner, oracles and dependencies without treating the chat or baseline as independent verification.",
-      "evidence": "contracts/canonical-roadmap.json current candidate; canonical comparator source"
+      "reason": "The session is a partial status projection; reconcile the remaining exact canonical requirements without claiming that the session was relayed or accepted.",
+      "evidence": "contracts/canonical-roadmap.json; contracts/documentation-reader-dod.json#semantic_governance"
     },
     {
       "id": "DIFF:GLOBAL:K3",
       "action": "UPDATE_SESSION",
-      "reason": "The session supplies a partial status projection; relay the exact canonical owner, oracles and dependencies without treating the chat or baseline as independent verification.",
-      "evidence": "contracts/canonical-roadmap.json current candidate; canonical comparator source"
+      "reason": "The session is a partial status projection; reconcile the remaining exact canonical requirements without claiming that the session was relayed or accepted.",
+      "evidence": "contracts/canonical-roadmap.json; contracts/documentation-reader-dod.json#semantic_governance"
     },
     {
       "id": "DIFF:GLOBAL:K4",
       "action": "UPDATE_SESSION",
-      "reason": "The session supplies a partial status projection; relay the exact canonical owner, oracles and dependencies without treating the chat or baseline as independent verification.",
-      "evidence": "contracts/canonical-roadmap.json current candidate; canonical comparator source"
+      "reason": "The session is a partial status projection; reconcile the remaining exact canonical requirements without claiming that the session was relayed or accepted.",
+      "evidence": "contracts/canonical-roadmap.json; contracts/documentation-reader-dod.json#semantic_governance"
     },
     {
       "id": "DIFF:GLOBAL:K5",
       "action": "UPDATE_SESSION",
-      "reason": "The session supplies a partial status projection; relay the exact canonical owner, oracles and dependencies without treating the chat or baseline as independent verification.",
-      "evidence": "contracts/canonical-roadmap.json current candidate; canonical comparator source"
+      "reason": "The session is a partial status projection; reconcile the remaining exact canonical requirements without claiming that the session was relayed or accepted.",
+      "evidence": "contracts/canonical-roadmap.json; contracts/documentation-reader-dod.json#semantic_governance"
     },
     {
       "id": "DIFF:LOCAL:ADAPTIVE_ADMISSION",
       "action": "UPDATE_SESSION",
-      "reason": "The session supplies a partial status projection; relay the exact canonical owner, oracles and dependencies without treating the chat or baseline as independent verification.",
-      "evidence": "contracts/canonical-roadmap.json current candidate; canonical comparator source"
+      "reason": "The session is a partial status projection; reconcile the remaining exact canonical requirements without claiming that the session was relayed or accepted.",
+      "evidence": "contracts/canonical-roadmap.json; contracts/documentation-reader-dod.json#semantic_governance"
     },
     {
       "id": "DIFF:LOCAL:ARCHITECTURAL_CONTRACTION",
       "action": "UPDATE_SESSION",
-      "reason": "The session supplies a partial status projection; relay the exact canonical owner, oracles and dependencies without treating the chat or baseline as independent verification.",
-      "evidence": "contracts/canonical-roadmap.json current candidate; canonical comparator source"
+      "reason": "The session is a partial status projection; reconcile the remaining exact canonical requirements without claiming that the session was relayed or accepted.",
+      "evidence": "contracts/canonical-roadmap.json; contracts/documentation-reader-dod.json#semantic_governance"
     },
     {
       "id": "DIFF:LOCAL:COGNITIVE_CONTINUITY",
       "action": "UPDATE_SESSION",
-      "reason": "The session supplies a partial status projection; relay the exact canonical owner, oracles and dependencies without treating the chat or baseline as independent verification.",
-      "evidence": "contracts/canonical-roadmap.json current candidate; canonical comparator source"
+      "reason": "The session is a partial status projection; reconcile the remaining exact canonical requirements without claiming that the session was relayed or accepted.",
+      "evidence": "contracts/canonical-roadmap.json; contracts/documentation-reader-dod.json#semantic_governance"
     },
     {
       "id": "DIFF:LOCAL:COGNITIVE_UTILITY",
       "action": "UPDATE_SESSION",
-      "reason": "The session supplies a partial status projection; relay the exact canonical owner, oracles and dependencies without treating the chat or baseline as independent verification.",
-      "evidence": "contracts/canonical-roadmap.json current candidate; canonical comparator source"
+      "reason": "The session is a partial status projection; reconcile the remaining exact canonical requirements without claiming that the session was relayed or accepted.",
+      "evidence": "contracts/canonical-roadmap.json; contracts/documentation-reader-dod.json#semantic_governance"
     },
     {
       "id": "DIFF:LOCAL:DIALOGUE_ABSTRACTION",
       "action": "UPDATE_SESSION",
-      "reason": "The session supplies a partial status projection; relay the exact canonical owner, oracles and dependencies without treating the chat or baseline as independent verification.",
-      "evidence": "contracts/canonical-roadmap.json current candidate; canonical comparator source"
+      "reason": "The session is a partial status projection; reconcile the remaining exact canonical requirements without claiming that the session was relayed or accepted.",
+      "evidence": "contracts/canonical-roadmap.json; contracts/documentation-reader-dod.json#semantic_governance"
     },
     {
       "id": "DIFF:LOCAL:EPISTEMIC_REVISION",
       "action": "UPDATE_SESSION",
-      "reason": "The session supplies a partial status projection; relay the exact canonical owner, oracles and dependencies without treating the chat or baseline as independent verification.",
-      "evidence": "contracts/canonical-roadmap.json current candidate; canonical comparator source"
+      "reason": "The session is a partial status projection; reconcile the remaining exact canonical requirements without claiming that the session was relayed or accepted.",
+      "evidence": "contracts/canonical-roadmap.json; contracts/documentation-reader-dod.json#semantic_governance"
     },
     {
       "id": "DIFF:LOCAL:OPERATIONAL_DELIVERY",
       "action": "UPDATE_SESSION",
-      "reason": "The session supplies a partial status projection; relay the exact canonical owner, oracles and dependencies without treating the chat or baseline as independent verification.",
-      "evidence": "contracts/canonical-roadmap.json current candidate; canonical comparator source"
+      "reason": "The session is a partial status projection; reconcile the remaining exact canonical requirements without claiming that the session was relayed or accepted.",
+      "evidence": "contracts/canonical-roadmap.json; contracts/documentation-reader-dod.json#semantic_governance"
     },
     {
       "id": "DIFF:RETICULUM:GLOBAL_STOP",
       "action": "UPDATE_SESSION",
-      "reason": "The session supplies a partial status projection; relay the exact canonical owner, oracles and dependencies without treating the chat or baseline as independent verification.",
-      "evidence": "contracts/canonical-roadmap.json current candidate; canonical comparator source"
+      "reason": "The session is a partial status projection; reconcile the remaining exact canonical requirements without claiming that the session was relayed or accepted.",
+      "evidence": "contracts/canonical-roadmap.json; contracts/documentation-reader-dod.json#semantic_governance"
     },
     {
       "id": "REPO_ONLY:RETICULUM:AUDIT4",
       "action": "UPDATE_SESSION",
-      "reason": "The session supplies a partial status projection; relay the exact canonical owner, oracles and dependencies without treating the chat or baseline as independent verification.",
-      "evidence": "contracts/canonical-roadmap.json current candidate; canonical comparator source"
+      "reason": "The session is a partial status projection; reconcile the remaining exact canonical requirements without claiming that the session was relayed or accepted.",
+      "evidence": "contracts/canonical-roadmap.json; contracts/documentation-reader-dod.json#semantic_governance"
     },
     {
       "id": "REPO_ONLY:RETICULUM:LOCAL_DEFERRED",
       "action": "UPDATE_SESSION",
-      "reason": "The session supplies a partial status projection; relay the exact canonical owner, oracles and dependencies without treating the chat or baseline as independent verification.",
-      "evidence": "contracts/canonical-roadmap.json current candidate; canonical comparator source"
+      "reason": "The session is a partial status projection; reconcile the remaining exact canonical requirements without claiming that the session was relayed or accepted.",
+      "evidence": "contracts/canonical-roadmap.json; contracts/documentation-reader-dod.json#semantic_governance"
     },
     {
       "id": "REPO_ONLY:RETICULUM:SOURCE_ORACLES",
       "action": "UPDATE_SESSION",
-      "reason": "The session supplies a partial status projection; relay the exact canonical owner, oracles and dependencies without treating the chat or baseline as independent verification.",
-      "evidence": "contracts/canonical-roadmap.json current candidate; canonical comparator source"
+      "reason": "The session is a partial status projection; reconcile the remaining exact canonical requirements without claiming that the session was relayed or accepted.",
+      "evidence": "contracts/canonical-roadmap.json; contracts/documentation-reader-dod.json#semantic_governance"
     },
     {
       "id": "REPO_ONLY:RETICULUM:TYPED_AND",
       "action": "UPDATE_SESSION",
-      "reason": "The session supplies a partial status projection; relay the exact canonical owner, oracles and dependencies without treating the chat or baseline as independent verification.",
-      "evidence": "contracts/canonical-roadmap.json current candidate; canonical comparator source"
+      "reason": "The session is a partial status projection; reconcile the remaining exact canonical requirements without claiming that the session was relayed or accepted.",
+      "evidence": "contracts/canonical-roadmap.json; contracts/documentation-reader-dod.json#semantic_governance"
+    },
+    {
+      "id": "SESSION_ONLY:LOCAL:DOCUMENTARY_COGNITION",
+      "action": "KEEP_GAP",
+      "reason": "This is a scoped session slice inside existing adaptive convergence and documentary governance, not a second canonical roadmap phase or independent approval.",
+      "evidence": "contracts/canonical-roadmap.json; contracts/documentation-reader-dod.json#semantic_governance"
     },
     {
       "id": "SESSION_ONLY:LOCAL:DOCUMENTATION_GOVERNANCE",
       "action": "KEEP_GAP",
-      "reason": "Documentation is a cross-cutting prerequisite recorded in canonical phase 6, not a second roadmap phase or a promotion of 5.E. Preserve this distinction until owner review.",
-      "evidence": "contracts/documentation-reader-dod.json#semantic_governance and canonical route phase 6"
+      "reason": "This is a scoped session slice inside existing adaptive convergence and documentary governance, not a second canonical roadmap phase or independent approval.",
+      "evidence": "contracts/canonical-roadmap.json; contracts/documentation-reader-dod.json#semantic_governance"
     }
   ],
   "source_decisions": [
     {
-      "path": "$.roadmap_alignment.convergence.anchor.main_head",
-      "reason": "Advance convergence observation to the authentic merged PR101 main and successful exact candidate native run; do not promote independent acceptance.",
-      "evidence": "PR101 merged 4874dd61597d1ca70e28f6b622dbb7b1f1f2c355; final candidate 3b3a399db3a090952c5bd51be3dd5f4c627e7f03, 20/20 observed workflow runs success; documentation contract candidate"
-    },
-    {
-      "path": "$.roadmap_alignment.convergence.anchor.main_tree",
-      "reason": "Advance convergence observation to the authentic merged PR101 main and successful exact candidate native run; do not promote independent acceptance.",
-      "evidence": "PR101 merged 4874dd61597d1ca70e28f6b622dbb7b1f1f2c355; final candidate 3b3a399db3a090952c5bd51be3dd5f4c627e7f03, 20/20 observed workflow runs success; documentation contract candidate"
-    },
-    {
-      "path": "$.roadmap_alignment.convergence.anchor.merge_pr",
-      "reason": "Advance convergence observation to the authentic merged PR101 main and successful exact candidate native run; do not promote independent acceptance.",
-      "evidence": "PR101 merged 4874dd61597d1ca70e28f6b622dbb7b1f1f2c355; final candidate 3b3a399db3a090952c5bd51be3dd5f4c627e7f03, 20/20 observed workflow runs success; documentation contract candidate"
-    },
-    {
-      "path": "$.roadmap_alignment.convergence.anchor.native_candidate",
-      "reason": "Advance convergence observation to the authentic merged PR101 main and successful exact candidate native run; do not promote independent acceptance.",
-      "evidence": "PR101 merged 4874dd61597d1ca70e28f6b622dbb7b1f1f2c355; final candidate 3b3a399db3a090952c5bd51be3dd5f4c627e7f03, 20/20 observed workflow runs success; documentation contract candidate"
-    },
-    {
-      "path": "$.roadmap_alignment.convergence.anchor.native_run",
-      "reason": "Advance convergence observation to the authentic merged PR101 main and successful exact candidate native run; do not promote independent acceptance.",
-      "evidence": "PR101 merged 4874dd61597d1ca70e28f6b622dbb7b1f1f2c355; final candidate 3b3a399db3a090952c5bd51be3dd5f4c627e7f03, 20/20 observed workflow runs success; documentation contract candidate"
-    },
-    {
       "path": "$.roadmap_alignment.convergence.route",
-      "reason": "Record PR101 scoped qualification and the documentation/governance candidate prerequisite, retaining all open 5.E and external gates.",
-      "evidence": "PR101 merged 4874dd61597d1ca70e28f6b622dbb7b1f1f2c355; final candidate 3b3a399db3a090952c5bd51be3dd5f4c627e7f03, 20/20 observed workflow runs success; documentation contract candidate"
+      "reason": "Record verified PR102 merge and proposed 5.E.3 under existing 5.E; preserve unresolved AND and contraction prerequisites.",
+      "evidence": "PR102 merged 9e82609f8c7a60e8e5712415169b9a57914ebd6a; exact candidate c154b9219c0563e6a5142c1e469c972c7e9e3342 20/20 workflow success; 5.E.3 native qualification pending."
     }
   ],
   "convergence_trace": {
     "schema": "ikant-roadmap-convergence-trace/1",
-    "base_head": "4874dd61597d1ca70e28f6b622dbb7b1f1f2c355",
-    "previous_packet": "f9c71603a8ca4c3b28ed69f6693c77fdaf32f62d",
+    "base_head": "9e82609f8c7a60e8e5712415169b9a57914ebd6a",
+    "previous_packet": "1b9d141c1b03e3278b3ad6f51d077f784fee6306",
     "changes": [
       {
-        "path": "AGENTS.md",
-        "before": "100644 blob 271559aba181d0dfa61b611d6b3c27a30751d1e7",
-        "after": "100644 blob 8adaee560260446050faff3e36e2be447d010701"
+        "path": ".github/workflows/dialogue-knowledge.yml",
+        "before": "100644 blob 0ade09a17286273a66bc43fa8dd13ebda35d7f7f",
+        "after": "100644 blob 0d1f53de304eeca20b17a8b7141f86ab47d025fe"
       },
       {
-        "path": "README.md",
-        "before": "100644 blob c50ff0d796eb242fd23ecd67bdaa82fdfa5aec77",
-        "after": "100644 blob c9e304bcb2243f26fecfe9b78e8b89c56828bbb4"
+        "path": ".github/workflows/recurrent-integral.yml",
+        "before": "100644 blob 918df9b27aca098a4b32f39d747c5e0e1d2d89bd",
+        "after": "100644 blob f22e6c8e6f1356e78a0263c979c4a017fe51b8ba"
+      },
+      {
+        "path": "AGENTS.md",
+        "before": "100644 blob 8adaee560260446050faff3e36e2be447d010701",
+        "after": "100644 blob 019e6512e97846811410949e6260c2ab06ef4cab"
       },
       {
         "path": "contracts/canonical-roadmap.json",
-        "before": "100644 blob 39e339ca83e4ae7c2f3ffab523464a5f9fb1a322",
-        "after": "100644 blob 4f03b8a2b8501f980d47191538fd0eac3c9175d9"
+        "before": "100644 blob 4f03b8a2b8501f980d47191538fd0eac3c9175d9",
+        "after": "100644 blob fac607c8fa5641f37b4ec734c1f503f0928747f3"
       },
       {
         "path": "contracts/documentation-reader-dod.json",
-        "before": "100644 blob 663a35c4e8d803482e198102701ff42c40b44da1",
-        "after": "100644 blob 57593e8e345d60443c0285c05f05e9dc4c14b21c"
+        "before": "100644 blob 57593e8e345d60443c0285c05f05e9dc4c14b21c",
+        "after": "100644 blob 7c5e9ab8b9db821f7005041ed0b51f1849c4c7a6"
+      },
+      {
+        "path": "contracts/functional-access.json",
+        "before": "100644 blob dfd1dd6b08e689ee6b487dba9822ac55363f9215",
+        "after": "100644 blob 2822802a3d5f601e8cec18f2ea0ae75f7550866b"
+      },
+      {
+        "path": "contracts/knowledge-triangle.json",
+        "before": "100644 blob b8af16fc09aff7a639ba79cc2f0e7e53fd1ecadf",
+        "after": "100644 blob 4a85da3b89ba85344ebcf44ba9646a1fc267ee06"
       },
       {
         "path": "contracts/repository-simplification-decisions.json",
-        "before": "100644 blob eb5da9716bc4aac76ec9205e655b863ed23961c7",
-        "after": "100644 blob b79d4d1b16ca7faa00e774f5b0fc75f3a234fa97"
+        "before": "100644 blob b79d4d1b16ca7faa00e774f5b0fc75f3a234fa97",
+        "after": "100644 blob 0f3d8d941a24239d29a7c70c21f2482cd8bfb1a0"
+      },
+      {
+        "path": "contracts/surface-unification.json",
+        "before": "100644 blob c37b0d045f2acae643afb84e6681a814a2f65043",
+        "after": "100644 blob cc32562496689436d2b3f67c1969cdfac507673c"
       },
       {
         "path": "docs/COGNITIVE_RESPONSIBILITIES.md",
-        "before": "100644 blob 3dcfa87f576ef26fa397337a5b7f65c47c6e4c2b",
-        "after": "100644 blob febaa1e8ae354991a6131ce7056dc12cd540195a"
+        "before": "100644 blob febaa1e8ae354991a6131ce7056dc12cd540195a",
+        "after": "100644 blob 2545aa48cbe7119f9248ee2c4506cc331067ba3a"
       },
       {
         "path": "docs/MCP_FIRST_DEVELOPER.md",
-        "before": "100644 blob 606c6c8db5fe34603d09fcbe17b7eb269a3327e0",
-        "after": "100644 blob d87b64377459ae27cf6149f3363755c51d012b46"
+        "before": "100644 blob d87b64377459ae27cf6149f3363755c51d012b46",
+        "after": "100644 blob c72d3a36a97e5a66e1b83f7f9a09590994f4d3dd"
       },
       {
         "path": "docs/ROADMAP.md",
-        "before": "100644 blob 484251e5cff38c8a98f7905bacfec0ab3a06a1c2",
-        "after": "100644 blob efac6397465d11b76ca462bf5907d10f0f4b7681"
+        "before": "100644 blob efac6397465d11b76ca462bf5907d10f0f4b7681",
+        "after": "100644 blob 9f9bba3dd8781a7452f3fbcd84f78704b62e3ce9"
       },
       {
-        "path": "scripts/canonical-roadmap-mutants.mjs",
-        "before": "100644 blob 4fee066cf871880a3b13d6c232722454e65cc153",
-        "after": "100644 blob 7346c1f760ea81b8adba0d71cde31839c3479a74"
+        "path": "scripts/adaptive-local-adoption.mjs",
+        "before": "100644 blob 2892d2a2ad7e9c2398f47080649ebe2bc5ce1170",
+        "after": "100644 blob 4309483af7d3dce1bb6a83d488a8bdaf6487f634"
+      },
+      {
+        "path": "scripts/adaptive-recurrent-learning.mjs",
+        "before": "100644 blob 9bc5d2f3914a33a83246dc8db773a0863d9c3187",
+        "after": "100644 blob cf906efe535f855ef3cdb25acaff5ee2dc5ef8b4"
+      },
+      {
+        "path": "scripts/decision-control-contract-check.mjs",
+        "before": "100644 blob fead7f71438a43c05dec575730a9a2cbc9b07217",
+        "after": "100644 blob 245f79015ceb6310d748c238327d90263fda1f2e"
+      },
+      {
+        "path": "scripts/k1-build.mjs",
+        "before": "100644 blob e0c7bf0294a15358af1512b953639992c32135b1",
+        "after": "100644 blob 83a244fc62dc06fdf6a817243c0765b04849bbb0"
+      },
+      {
+        "path": "scripts/k1-verify-build.mjs",
+        "before": "100644 blob e56333e5710171aefa2429170c8b75b34bb7d0e9",
+        "after": "100644 blob db5be6d7741c63dfd49ac51bf7d79eb110ad5eaa"
+      },
+      {
+        "path": "scripts/recurrent-integral-completion.mjs",
+        "before": "100644 blob 8626cf1dc202ee3ba6e3e51e899a760c63160300",
+        "after": "100644 blob 3a6d9795765b26e5f6ecd516d0db5e1860fad397"
+      },
+      {
+        "path": "src/cognitive-backlog.mjs",
+        "before": "100644 blob 061213c98db52200b6b36d13a8e8dab40f7623ca",
+        "after": "100644 blob bacd8d1f81687da1110dc7d0fe86a8224472ddd2"
+      },
+      {
+        "path": "src/core.mjs",
+        "before": "100644 blob f96acdae2fa6444687f07a4786ae0af64e09b3c9",
+        "after": "100644 blob be1961ab4050ec8cc2fe3a7ecfa1979de4f2fb75"
+      },
+      {
+        "path": "src/k3-release-candidate.mjs",
+        "before": "100644 blob e74113bb76f2d252e37d6605ccab5b38e780e4a1",
+        "after": "100644 blob 38595d06e889cd6572dd3396dfb27770d67a9f43"
+      },
+      {
+        "path": "test/adaptive-strategy.test.mjs",
+        "before": "100644 blob a1484c01c57453fc42be73b8ebdeec2aa0f9e99b",
+        "after": "100644 blob 8f6dd2ebe5da55eeea10df5d46102aa78bfb9cf8"
+      },
+      {
+        "path": "test/adaptive-utility-measurement.test.mjs",
+        "before": "100644 blob eb91c6f36667ccf9174fd76b1c5e933be0fb7ea9",
+        "after": "100644 blob 2c1a8fb482bb22bc0b3509359c52e79b1f4fe369"
+      },
+      {
+        "path": "test/decision-control-contract.test.mjs",
+        "before": "100644 blob 131c96cea47c40d66e6626cf1905374ea0885b09",
+        "after": "100644 blob 3e773d0685b1518ecec6c1b59102e76170cd8361"
       },
       {
         "path": "test/documentation-reticulum.test.mjs",
-        "before": "100644 blob c00f9365f41b89ee00b177ea4f696f5458fe42ee",
-        "after": "100644 blob ca6a4745d0e406ea105253ec25f290975351abb6"
+        "before": "100644 blob ca6a4745d0e406ea105253ec25f290975351abb6",
+        "after": "100644 blob 5f1a66a0ffd001b997c70e130a20fa24615e467b"
+      },
+      {
+        "path": "test/k1-build.test.mjs",
+        "before": "100644 blob d91568f327a135ab66575aea51a1c5753e1697b7",
+        "after": "100644 blob b85e2810a0ed48b098785ef0348747068c4665e6"
       },
       {
         "path": "test/repository-simplification-contract.test.mjs",
-        "before": "100644 blob 2a651e6506e5b67e601ad948133658941d7e0f5c",
-        "after": "100644 blob bd40fefe921adc9e387b8074b848b2a4cb05505c"
+        "before": "100644 blob bd40fefe921adc9e387b8074b848b2a4cb05505c",
+        "after": "100644 blob dc0f92ff03761fd2d9fdb58bcc6a0a6c163a3cfc"
       }
     ],
     "before_next": "ADAPTIVE_CONVERGENCE",
     "after_next": "ADAPTIVE_CONVERGENCE",
     "decision": "KEEP",
-    "intent": "Consolidate documentation and engineering governance before dedicated contraction; preserve source responsibilities, evidence history and all existing AND gates.",
-    "before_assessment": "PR101 merged; twenty observed runs succeeded. All 62 Markdown blob IDs read back on the exact tree; no missing relative inline link path candidate observed; register complete, 88 contracts, 17 Gold. Developer guide still replicates obsolete count 45; recent controller absent from human-facing owner map. Pre-PR fixture had a false-free-prose survivor.",
-    "after_assessment": "Eight bilingual controlled claims, 24 source/projection bindings, exact historical transitions and role obligations materialized in existing owners. README 1729 to 1484 whitespace tokens; all 38 original distinct link destinations preserved. The pre-PR hybrid test rerun observed 21 killed and one neutral; free-prose survivor reproduced. Successor native suite and new physical tests are pending, not local runtime proof. Independent full proposition/readability and host acceptance remain open. Initial native source-consumer jobs reported the historical PR101 route phrase assertion; the successor now verifies that original prerequisite against the authentic merged baseline, and verifies the live canonical contract and open acceptance gates. Exact successor CI remains pending. Exact candidate caed0fced5aa4a6307cc5644378d03d7819c25b6: 18/20 workflow runs succeeded; two Product Integrity Verification jobs failed the same inherited README link-label assertion, making the prompt mutation baseline invalid. Restore the explicit canonical ChatGPT Project instructions label; preserve every link destination, all original native oracles and the 1500-word ceiling. Direct source contrast checks pass all 19 assertions, the original prompt mutant is rejected; native rerun remains pending. Rebind the four changed objects and refresh census from CI. Exact candidate ea5157d26d3c141d66ba4e5e95c053472c561ea2: 18/20 successful runs; both Product Integrity jobs failed the inherited staging disclosure oracle. Restore four missing root predicates (idle interval, first-call failure, restart uncertainty and live SHA disclaimer), retain all original link destinations and the 1500-word ceiling. Direct source contrast 6/10 to 10/10; native rerun and generated census pending. Seven conditional reader boundaries now connect real user questions to source and native test owners. The existing document owners retain their prior material; six additional source/test bindings cover state, grant, retry and delivery boundaries. The root remains at 1495 whitespace tokens. Five necessary reader-upgrade obligations preserve source/native/external AND. The first direct source probe rejected 18/20 authored counterexamples; two source-anchor survivors motivated specific family-count and missing-witness checks. Refined probes reject 20/20; one neutral whitespace change survives. Physical temporary-file tests are implemented, not yet observed on this exact candidate. Arbitrary coordinated free prose and independent reader understanding remain unqualified. No productive owner, runtime, workflow or roadmap change. On af0b664b096f6a1fde7c7b24b6b37a40b373d103 both Product Integrity jobs passed full native suite and npm falsify but failed R29 physical roadmap falsifiers. The root has two valid roadmap destinations; first-occurrence replacement leaves the required navigation intact. Direct contrast confirms complete removal fails the existing predicate; neutral single-route removal retains it. Refine the physical mutant to remove all routes; do not weaken the navigation oracle.",
-    "next_action": "Run exact candidate native oracles and census, resolve any failures without weakening inherited tests; request independent semantic review, retain 5.E remaining AND leaves.",
-    "rollback": "Revert documentation successor commits, restore previous canonical roadmap and exact source transitions, regenerate the architecture census and reconciliation for the reverted HEAD. No product state, permissions or runtime changes.",
+    "intent": "Turn the existing documentary reticulum into bounded source-owned cognitive reference with explicit natural retrieval; no new cognitive authority, personal memory owner or copied corpus.",
+    "before_assessment": "PR102 merged and its exact tree qualified 20/20 workflows; core has no document reader; original build inventories exclude the five necessary reference files. Prior prototype showed oversized index and repinned false-row counterexamples.",
+    "after_assessment": "PR103 HEAD 74dd82845ea792941a278a17f663766cb1c6ade7 had five failed checks (128 success, 12 skipped across push and PR). Reproduced stale LEARNING_ADOPTION_DRIFT and observed utility pin mismatch; exact remote historical tree readback confirms prior pins. Corrected active adoption consumer, inherited utility/CRI source checks, dialogue lesion target and matching source transitions. Core bytes unchanged from candidate. Local full baseline snapshot: 1145/1196 pass, 51 fail including missing authentic Git history; local repaired focused suites 51/60 pass, nine blocked by unavailable history. Dialogue physical workflow 8/8 killed on restored candidate. Exact successor CI and external acceptance pending.",
+    "next_action": "Replay the corrected candidate on authentic GitHub CI, including adaptive recurrence, historical source gates, CRI factorial, all physical lesions, and complete native suite; do not advance 5.E.3 or K1.REVIEW without evidence.",
+    "rollback": "Revert this successor and reconciliation commits and regenerate census/trace. Operator may set IKANT_DOCUMENTATION_MODE=OFF to restore the prior answer route; no state migration or new writer.",
     "falsifiers": [
       {
-        "hypothesis": "Root compression can retain original destinations and tested guarantees while clarifying local research.",
-        "counterexample": "Remove a specialist destination or misstate the staging or independent evaluation boundary.",
-        "oracle": "Actual baseline and candidate blob comparison: 38/38 unique original link destinations retained; 1729 to 1484 tokens. Semantic owner review remains external.",
+        "hypothesis": "Hash-only reference validation and an unbounded heading index suffice.",
+        "counterexample": "Repin a false capability row or add hundreds of long headings.",
+        "oracle": "Previously observed survivors; current candidate exact extracted-code fixture rejects both while accepting a reconciled neutral update. 48/48 scoped tests including source drift, authority, traversal and bounds.",
+        "status": "REFUTED"
+      },
+      {
+        "hypothesis": "Bounded natural retrieval can select the documented claim without guessing unknown or tied requests.",
+        "counterexample": "An unrelated question or equal attributed dialogue overlap cannot identify a unique claim.",
+        "oracle": "Eight natural questions in both languages correctly return the expected claims; ambiguity and low overlap return menu; ordinary unscoped question falls through in actual extracted functions.",
         "status": "PASS_SCOPED"
       },
       {
-        "hypothesis": "Prior pre-PR equality-only narrative qualification would establish all semantic truth.",
-        "counterexample": "Append a false free-prose statement outside its controlled table.",
-        "oracle": "Rerun of uploaded hybrid local_test.py reproduced the known free-narrative survivor; no claim of general semantic equivalence.",
-        "status": "REFUTED"
-      },
-      {
-        "hypothesis": "The new reticulum detects unreviewed source and prose drift, forged controlled translations, premature promotion and omitted bindings.",
-        "counterexample": "Edit code without changing function name; add false prose; rewrite both controlled row and contract with repinning; lose a leaf or grant authority.",
-        "oracle": "Prepared native 25 physical mutant cases, source/projection digest and independent controlled row oracle; exact target native execution pending.",
+        "hypothesis": "The new cognitive route improves actual responses and preserves all turn and consent properties.",
+        "counterexample": "OFF and ON produce the same attributed answer, the provider is invoked, knowledge is admitted or a retry writes twice.",
+        "oracle": "Native tests compare four fixed-seed actual core turns, receipts, no claim/episode change, actual Session Chat/MCP parity and retry; NOT_RUN on this exact SHA.",
         "status": "NOT_RUN"
       },
       {
-        "hypothesis": "Historical source transitions and inherited target-native tests remain intact.",
-        "counterexample": "Forge original or successor Git bytes, delete inherited test or preserve stale census.",
-        "oracle": "Explicit eight before/after source transitions, exact original reader contract keys preserved, native full suite and regenerated census required.",
+        "hypothesis": "The packaged runtime is as functional as the source checkout.",
+        "counterexample": "The runtime archive omits Markdown or contract while all self-hashes agree.",
+        "oracle": "Observed original build path selection excluded all five files. Exact builder/verifier and local release gate now require the selected files; actual extracted Node reference test pending.",
         "status": "NOT_RUN"
       },
       {
-        "hypothesis": "All reader audiences understand identical meaning and actual Host source is updated.",
-        "counterexample": "A new reader infers consciousness, independent truth or product permission from a local receipt; host only has prompt text.",
-        "oracle": "Independent human/host and owner acceptance; no observed external study or installation.",
+        "hypothesis": "A source-owned reference improves independent product cognition and establishes external truth.",
+        "counterexample": "An internally consistent wrong document or unchanged human outcome.",
+        "oracle": "Independent source trust, readers, deployment and W4/W5 remain open; no human study or actual external service.",
         "status": "BLOCKED_EXTERNAL"
       },
       {
-        "hypothesis": "An inherited historical roadmap phrase must remain literal in every future live roadmap even after its candidate exists.",
-        "counterexample": "Materialize the requested documentation candidate with an explicit open gate and run the inherited PR101 source transition oracle.",
-        "oracle": "Initial candidate CI diagnostics from Functional Access, Memory Ranking, Surface Unification and Proposition Composition named Strategy reassessment successor binds epochs and preserves unresolved closure; live assertion required the obsolete literal wording. Historical baseline and current owner/AND now verified separately; successor CI pending.",
-        "status": "REFUTED"
+        "hypothesis": "Historical qualification pins must always equal current working tree bytes.",
+        "counterexample": "Initial native CI rejected a changed core under a historical qualification check despite the exact authorized successor.",
+        "oracle": "Verify historical bytes at pinned source base and current bytes at exact successor separately; rerun native qualification. No prior result rewritten.",
+        "status": "NOT_RUN"
       },
       {
-        "hypothesis": "Renaming the canonical ChatGPT Project instructions link without changing its destination preserves all inherited reader and prompt oracles.",
-        "counterexample": "Both Product Integrity jobs reject the shortened label and the prompt physical mutation has an invalid baseline.",
-        "oracle": "Exact CI diagnostics on caed0fced5aa4a6307cc5644378d03d7819c25b6 and direct re-evaluation of 19 source predicates: original 18/19, restored 19/19, mutated prompt 18/19. Native execution on successor pending.",
-        "status": "REFUTED"
-      },
-      {
-        "hypothesis": "Compressed staging disclosures retain all inherited security and continuity predicates.",
-        "counterexample": "Four required root predicates disappeared even though link destinations survived.",
-        "oracle": "Two exact-HEAD Product Integrity failures; direct comparison of ten staging README predicates, 6/10 before and 10/10 after; native tests unchanged.",
-        "status": "REFUTED"
-      },
-      {
-        "hypothesis": "The source navigation oracle's initial generic markers isolate source-family and retry properties.",
-        "counterexample": "Remove one occurrence of a repeated external truth or automatic retry marker while another occurrence remains.",
-        "oracle": "Direct source evaluation accepted two of twenty first-round counterexamples; replace generic anchors with exact source-family set count and missing-witness record. Refined direct probes reject all twenty; native execution pending.",
-        "status": "REFUTED"
-      },
-      {
-        "hypothesis": "A bounded turn explanation distinguishes proposal, commit, receipt, delivery and authority even after a coordinated false row and repin.",
-        "counterexample": "Swap precommit and postcommit checks, replace writer, drop separate provider grant, or promote reader study.",
-        "oracle": "Twenty authored in-memory contrast checks on fetched source and candidate blobs, seven controlled claims, one neutral whitespace case; physical temporary-file native tests prepared; no new native run attested.",
-        "status": "PASS_SCOPED"
-      },
-      {
-        "hypothesis": "Source navigation and green checks alone establish reader learning and unaided transfer.",
-        "counterexample": "A reader still confuses a proposed state with an accepted or delivered result.",
-        "oracle": "Independent prediction and unaided transfer tasks remain necessary; no participant study run.",
-        "status": "BLOCKED_EXTERNAL"
-      },
-      {
-        "hypothesis": "Removing only one occurrence of the roadmap path always removes the canonical navigation route.",
-        "counterexample": "README has two valid destinations and a surviving route after first-only replacement.",
-        "oracle": "Direct source evaluation of actual README and canonical validator predicate; replaceAll removes every destination while a single replacement retains a route. Full native physical campaign pending.",
+        "hypothesis": "Inherited qualification still consumes its exact historical source as if current after documentary integration.",
+        "counterexample": "A changed adapter with valid new pins trips the old learning consumer; a renamed guard makes a physical mutation baseline fail.",
+        "oracle": "Remote check-run diagnostic LEARNING_ADOPTION_DRIFT; historical tree readback; repaired dialogue workflow eight killed mutants and source restoration. Native successor full CI pending.",
         "status": "REFUTED"
       }
     ],

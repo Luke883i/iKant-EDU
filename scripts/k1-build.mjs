@@ -21,14 +21,14 @@ export function buildRelease({outputDir=arg('out','dist'),expectedHead=arg('expe
  if(expectedHead&&head!==expectedHead)fail('HEAD_DRIFT');
  if(expectedTree&&tree!==expectedTree)fail('TREE_DRIFT');
  if(!/^[0-9a-f]{40}$/.test(head)||!/^[0-9a-f]{40}$/.test(tree))fail('NOT_A_GIT_TREE');
- const files=git(['ls-tree','-r','--name-only','-z',head,'--','src','assets','project','ontology.json','package.json','package-lock.json'])
+ const files=git(['ls-tree','-r','--name-only','-z',head,'--','src','assets','project','ontology.json','package.json','package-lock.json','README.md','docs/COGNITIVE_RESPONSIBILITIES.md','docs/MCP_FIRST_DEVELOPER.md','docs/ROADMAP.md','contracts/documentation-reader-dod.json'])
   .toString('utf8').split('\0').filter(Boolean).sort();
- if(files.length<15||!files.includes('ontology.json')||!files.includes('package-lock.json')||!files.includes('src/core.mjs'))fail('FILE_INVENTORY_INCOMPLETE');
+ if(files.length<15||!files.includes('ontology.json')||!files.includes('package-lock.json')||!files.includes('src/core.mjs')||!['README.md','docs/COGNITIVE_RESPONSIBILITIES.md','docs/MCP_FIRST_DEVELOPER.md','docs/ROADMAP.md','contracts/documentation-reader-dod.json'].every(p=>files.includes(p)))fail('FILE_INVENTORY_INCOMPLETE');
  const stage=mkdtempSync(join(tmpdir(),'ikant-k1-build-'));
  try{
   const sourceInventory=[];
   for(const file of files){
-   if(!/^(?:src|assets|project)\/[a-zA-Z0-9_./-]+$|^(?:ontology\.json|package\.json|package-lock\.json)$/.test(file)||file.includes('..'))fail('PATH_UNSAFE');
+   if((!/^(?:src|assets|project)\/[a-zA-Z0-9_./-]+$|^(?:ontology\.json|package\.json|package-lock\.json)$/.test(file)&&!['README.md','docs/COGNITIVE_RESPONSIBILITIES.md','docs/MCP_FIRST_DEVELOPER.md','docs/ROADMAP.md','contracts/documentation-reader-dod.json'].includes(file))||file.includes('..'))fail('PATH_UNSAFE');
    const from=join(root,file);
    if(!lstatSync(from).isFile())fail('SYMLINK_OR_SPECIAL_FILE');
    const buf=readFileSync(from),gitBytes=git(['show',head+':'+file]);
