@@ -8,7 +8,7 @@
   "authority": "PROPOSAL_ONLY_NO_APPROVAL",
   "relay": "REQUIRED_NOT_ATTESTED",
   "selected": "DOCUMENTARY_COGNITION",
-  "next_action": "Qualify the exact candidate source census, paired actual documentary answers, shared local surfaces, runtime distribution and full inherited native falsifiers; preserve distinct-domain, total economy, integrated convergence and K1.REVIEW.",
+  "next_action": "Replay the corrected candidate on authentic GitHub CI, including adaptive recurrence, historical source gates, CRI factorial, all physical lesions, and complete native suite; do not advance 5.E.3 or K1.REVIEW without evidence.",
   "session": {
     "global": [
       {
@@ -661,6 +661,16 @@
     "previous_packet": "1b9d141c1b03e3278b3ad6f51d077f784fee6306",
     "changes": [
       {
+        "path": ".github/workflows/dialogue-knowledge.yml",
+        "before": "100644 blob 0ade09a17286273a66bc43fa8dd13ebda35d7f7f",
+        "after": "100644 blob 0d1f53de304eeca20b17a8b7141f86ab47d025fe"
+      },
+      {
+        "path": ".github/workflows/recurrent-integral.yml",
+        "before": "100644 blob 918df9b27aca098a4b32f39d747c5e0e1d2d89bd",
+        "after": "100644 blob f22e6c8e6f1356e78a0263c979c4a017fe51b8ba"
+      },
+      {
         "path": "AGENTS.md",
         "before": "100644 blob 8adaee560260446050faff3e36e2be447d010701",
         "after": "100644 blob 019e6512e97846811410949e6260c2ab06ef4cab"
@@ -673,7 +683,7 @@
       {
         "path": "contracts/documentation-reader-dod.json",
         "before": "100644 blob 57593e8e345d60443c0285c05f05e9dc4c14b21c",
-        "after": "100644 blob 2736f0c53af7a93a89b199baefa25df1c8f49a61"
+        "after": "100644 blob 7c5e9ab8b9db821f7005041ed0b51f1849c4c7a6"
       },
       {
         "path": "contracts/functional-access.json",
@@ -688,7 +698,7 @@
       {
         "path": "contracts/repository-simplification-decisions.json",
         "before": "100644 blob b79d4d1b16ca7faa00e774f5b0fc75f3a234fa97",
-        "after": "100644 blob 4a9f4ce45fb7fabcfb1d10f2a99b1cf089fd61d4"
+        "after": "100644 blob 0f3d8d941a24239d29a7c70c21f2482cd8bfb1a0"
       },
       {
         "path": "contracts/surface-unification.json",
@@ -716,6 +726,11 @@
         "after": "100644 blob 4309483af7d3dce1bb6a83d488a8bdaf6487f634"
       },
       {
+        "path": "scripts/adaptive-recurrent-learning.mjs",
+        "before": "100644 blob 9bc5d2f3914a33a83246dc8db773a0863d9c3187",
+        "after": "100644 blob cf906efe535f855ef3cdb25acaff5ee2dc5ef8b4"
+      },
+      {
         "path": "scripts/decision-control-contract-check.mjs",
         "before": "100644 blob fead7f71438a43c05dec575730a9a2cbc9b07217",
         "after": "100644 blob 245f79015ceb6310d748c238327d90263fda1f2e"
@@ -729,6 +744,11 @@
         "path": "scripts/k1-verify-build.mjs",
         "before": "100644 blob e56333e5710171aefa2429170c8b75b34bb7d0e9",
         "after": "100644 blob db5be6d7741c63dfd49ac51bf7d79eb110ad5eaa"
+      },
+      {
+        "path": "scripts/recurrent-integral-completion.mjs",
+        "before": "100644 blob 8626cf1dc202ee3ba6e3e51e899a760c63160300",
+        "after": "100644 blob 3a6d9795765b26e5f6ecd516d0db5e1860fad397"
       },
       {
         "path": "src/cognitive-backlog.mjs",
@@ -751,6 +771,11 @@
         "after": "100644 blob 8f6dd2ebe5da55eeea10df5d46102aa78bfb9cf8"
       },
       {
+        "path": "test/adaptive-utility-measurement.test.mjs",
+        "before": "100644 blob eb91c6f36667ccf9174fd76b1c5e933be0fb7ea9",
+        "after": "100644 blob 2c1a8fb482bb22bc0b3509359c52e79b1f4fe369"
+      },
+      {
         "path": "test/decision-control-contract.test.mjs",
         "before": "100644 blob 131c96cea47c40d66e6626cf1905374ea0885b09",
         "after": "100644 blob 3e773d0685b1518ecec6c1b59102e76170cd8361"
@@ -768,7 +793,7 @@
       {
         "path": "test/repository-simplification-contract.test.mjs",
         "before": "100644 blob bd40fefe921adc9e387b8074b848b2a4cb05505c",
-        "after": "100644 blob 0eda9c391e78c36f2c2a9de06966a682af058084"
+        "after": "100644 blob dc0f92ff03761fd2d9fdb58bcc6a0a6c163a3cfc"
       }
     ],
     "before_next": "ADAPTIVE_CONVERGENCE",
@@ -776,8 +801,8 @@
     "decision": "KEEP",
     "intent": "Turn the existing documentary reticulum into bounded source-owned cognitive reference with explicit natural retrieval; no new cognitive authority, personal memory owner or copied corpus.",
     "before_assessment": "PR102 merged and its exact tree qualified 20/20 workflows; core has no document reader; original build inventories exclude the five necessary reference files. Prior prototype showed oversized index and repinned false-row counterexamples.",
-    "after_assessment": "Materialized existing-core reader, unique lexical retrieval, reconciled actual Markdown and bilingual claim contract, explicit OFF rollback, build inventory and historical source successors. Exact extracted candidate functions executed on an injected filesystem: 48/48 checks, 16 bilingual claim reads and eight natural questions, route, ambiguity, malicious source, bounded index and neutral reconciliation controls; six fetched blob hashes independently verified. These are source-scoped fixtures, not full target runtime. Actual native paired-answer, receipt, replay, surface and extracted-artifact tests are authored and pending. No new files or dependencies.",
-    "next_action": "Qualify the exact candidate source census, paired actual documentary answers, shared local surfaces, runtime distribution and full inherited native falsifiers; preserve distinct-domain, total economy, integrated convergence and K1.REVIEW.",
+    "after_assessment": "PR103 HEAD 74dd82845ea792941a278a17f663766cb1c6ade7 had five failed checks (128 success, 12 skipped across push and PR). Reproduced stale LEARNING_ADOPTION_DRIFT and observed utility pin mismatch; exact remote historical tree readback confirms prior pins. Corrected active adoption consumer, inherited utility/CRI source checks, dialogue lesion target and matching source transitions. Core bytes unchanged from candidate. Local full baseline snapshot: 1145/1196 pass, 51 fail including missing authentic Git history; local repaired focused suites 51/60 pass, nine blocked by unavailable history. Dialogue physical workflow 8/8 killed on restored candidate. Exact successor CI and external acceptance pending.",
+    "next_action": "Replay the corrected candidate on authentic GitHub CI, including adaptive recurrence, historical source gates, CRI factorial, all physical lesions, and complete native suite; do not advance 5.E.3 or K1.REVIEW without evidence.",
     "rollback": "Revert this successor and reconciliation commits and regenerate census/trace. Operator may set IKANT_DOCUMENTATION_MODE=OFF to restore the prior answer route; no state migration or new writer.",
     "falsifiers": [
       {
@@ -815,6 +840,12 @@
         "counterexample": "Initial native CI rejected a changed core under a historical qualification check despite the exact authorized successor.",
         "oracle": "Verify historical bytes at pinned source base and current bytes at exact successor separately; rerun native qualification. No prior result rewritten.",
         "status": "NOT_RUN"
+      },
+      {
+        "hypothesis": "Inherited qualification still consumes its exact historical source as if current after documentary integration.",
+        "counterexample": "A changed adapter with valid new pins trips the old learning consumer; a renamed guard makes a physical mutation baseline fail.",
+        "oracle": "Remote check-run diagnostic LEARNING_ADOPTION_DRIFT; historical tree readback; repaired dialogue workflow eight killed mutants and source restoration. Native successor full CI pending.",
+        "status": "REFUTED"
       }
     ],
     "external": "BLOCKED_EXTERNAL",

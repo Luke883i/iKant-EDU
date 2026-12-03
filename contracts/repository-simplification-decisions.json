@@ -3820,7 +3820,7 @@
         "path": "contracts/documentation-reader-dod.json",
         "baseline_blob_sha": "1f3b002850623a6ffd7561f7c8c90b96d4bb216a",
         "previous_active_blob_sha": "57593e8e345d60443c0285c05f05e9dc4c14b21c",
-        "allowed_blob_sha": "2736f0c53af7a93a89b199baefa25df1c8f49a61",
+        "allowed_blob_sha": "7c5e9ab8b9db821f7005041ed0b51f1849c4c7a6",
         "reason": "Reuse reader contract and native oracles for actual query, paired answers, physical lesions and parity."
       },
       {
@@ -3829,6 +3829,41 @@
         "previous_active_blob_sha": "ca6a4745d0e406ea105253ec25f290975351abb6",
         "allowed_blob_sha": "5f1a66a0ffd001b997c70e130a20fa24615e467b",
         "reason": "Reuse reader contract and native oracles for actual query, paired answers, physical lesions and parity."
+      },
+      {
+        "path": "scripts/adaptive-recurrent-learning.mjs",
+        "baseline_blob_sha": null,
+        "previous_active_blob_sha": "9bc5d2f3914a33a83246dc8db773a0863d9c3187",
+        "allowed_blob_sha": "cf906efe535f855ef3cdb25acaff5ee2dc5ef8b4",
+        "reason": "Reconcile inherited oracle with documentary source successor; preserve historical evidence and refusal."
+      },
+      {
+        "path": "test/adaptive-utility-measurement.test.mjs",
+        "baseline_blob_sha": null,
+        "previous_active_blob_sha": "eb91c6f36667ccf9174fd76b1c5e933be0fb7ea9",
+        "allowed_blob_sha": "2c1a8fb482bb22bc0b3509359c52e79b1f4fe369",
+        "reason": "Reconcile inherited oracle with documentary source successor; preserve historical evidence and refusal."
+      },
+      {
+        "path": "scripts/recurrent-integral-completion.mjs",
+        "baseline_blob_sha": null,
+        "previous_active_blob_sha": "8626cf1dc202ee3ba6e3e51e899a760c63160300",
+        "allowed_blob_sha": "3a6d9795765b26e5f6ecd516d0db5e1860fad397",
+        "reason": "Reconcile inherited oracle with documentary source successor; preserve historical evidence and refusal."
+      },
+      {
+        "path": ".github/workflows/recurrent-integral.yml",
+        "baseline_blob_sha": null,
+        "previous_active_blob_sha": "918df9b27aca098a4b32f39d747c5e0e1d2d89bd",
+        "allowed_blob_sha": "f22e6c8e6f1356e78a0263c979c4a017fe51b8ba",
+        "reason": "Reconcile inherited oracle with documentary source successor; preserve historical evidence and refusal."
+      },
+      {
+        "path": ".github/workflows/dialogue-knowledge.yml",
+        "baseline_blob_sha": null,
+        "previous_active_blob_sha": "0ade09a17286273a66bc43fa8dd13ebda35d7f7f",
+        "allowed_blob_sha": "0d1f53de304eeca20b17a8b7141f86ab47d025fe",
+        "reason": "Reconcile inherited oracle with documentary source successor; preserve historical evidence and refusal."
       }
     ]
   }

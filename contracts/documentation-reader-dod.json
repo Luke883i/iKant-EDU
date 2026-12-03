@@ -566,7 +566,7 @@
       "ontology.json": "d95e07312293bd8c35d6d73274ccc359e93234e5",
       "project/PROMPT.md": "cae9fe4eb9495c493e9a3b0df2bc8a10dd935763",
       "scripts/adaptive-local-adoption.mjs": "4309483af7d3dce1bb6a83d488a8bdaf6487f634",
-      "scripts/adaptive-recurrent-learning.mjs": "9bc5d2f3914a33a83246dc8db773a0863d9c3187",
+      "scripts/adaptive-recurrent-learning.mjs": "cf906efe535f855ef3cdb25acaff5ee2dc5ef8b4",
       "src/core.mjs": "be1961ab4050ec8cc2fe3a7ecfa1979de4f2fb75",
       "test/adaptive-local-adoption.test.mjs": "6acde878670e7c745a00e4b0de336fcbf0ad0ee5",
       "test/adaptive-recurrent-learning.test.mjs": "fa42f9d02d71bbe99142317e0f04b25d919bf8ba",
