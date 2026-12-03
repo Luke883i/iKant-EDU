@@ -577,7 +577,7 @@
       "test/pr3-session-chat.test.mjs": "945a83a39531c519eef1785382b5685c21f2c3d3",
       "test/session-transaction-recovery.test.mjs": "ee61a78a37d64845295c3af5e13e01f0c2b56616",
       "test/session-host-ingress.test.mjs": "9b26f959c22a039ebfa8f0acdfc3fbca2e26d084",
-      "docs/ROADMAP.md": "9f9bba3dd8781a7452f3fbcd84f78704b62e3ce9"
+      "docs/ROADMAP.md": "31e5b4f52d6193481a9407db541ab1a9853e9bbc"
     },
     "source_snapshot": {
       "head": "4874dd61597d1ca70e28f6b622dbb7b1f1f2c355",
