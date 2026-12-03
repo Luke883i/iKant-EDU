@@ -548,9 +548,9 @@
     ],
     "bindings": {
       "README.md": "c9e304bcb2243f26fecfe9b78e8b89c56828bbb4",
-      "AGENTS.md": "0d1247f807e33faf00e068b4848a2d9d87227422",
-      "docs/COGNITIVE_RESPONSIBILITIES.md": "c428a5d63364286659c5a8b78e8c30fc9c54fab2",
-      "docs/MCP_FIRST_DEVELOPER.md": "b4986eb88d820ae9f1ed7af0922032c9a8ad0651",
+      "AGENTS.md": "8adaee560260446050faff3e36e2be447d010701",
+      "docs/COGNITIVE_RESPONSIBILITIES.md": "febaa1e8ae354991a6131ce7056dc12cd540195a",
+      "docs/MCP_FIRST_DEVELOPER.md": "d87b64377459ae27cf6149f3363755c51d012b46",
       "contracts/adaptive-convergence-qualification.json": "65f536717305a8746cc56e3d4c465fc92badf890",
       "contracts/adaptive-local-adoption.json": "247f2fad4669baea73b9c674bb892bf5792f8671",
       "contracts/adaptive-recurrent-learning.json": "0446147f6c397ae9303612f50aaa10771ff60c6e",
@@ -570,7 +570,13 @@
       "src/core.mjs": "f96acdae2fa6444687f07a4786ae0af64e09b3c9",
       "test/adaptive-local-adoption.test.mjs": "6acde878670e7c745a00e4b0de336fcbf0ad0ee5",
       "test/adaptive-recurrent-learning.test.mjs": "fa42f9d02d71bbe99142317e0f04b25d919bf8ba",
-      "test/cognitive-foundations.test.mjs": "dd46e67533ce764cbeb40439ded6b8fd68194547"
+      "test/cognitive-foundations.test.mjs": "dd46e67533ce764cbeb40439ded6b8fd68194547",
+      "src/session-chat.mjs": "7ff95f6cf4e8c2ee63d62ad3673fc73cd9087391",
+      "src/store.mjs": "8f9a2c573f83de1a21935a9b54ac57626e2dcadd",
+      "test/e2e.test.mjs": "b585e9d7a10e63e43e8e91469d85b3c4cbc8803a",
+      "test/pr3-session-chat.test.mjs": "945a83a39531c519eef1785382b5685c21f2c3d3",
+      "test/session-transaction-recovery.test.mjs": "ee61a78a37d64845295c3af5e13e01f0c2b56616",
+      "test/session-host-ingress.test.mjs": "9b26f959c22a039ebfa8f0acdfc3fbca2e26d084"
     },
     "source_snapshot": {
       "head": "4874dd61597d1ca70e28f6b622dbb7b1f1f2c355",
@@ -655,6 +661,21 @@
       "Installed Host relay, independent readers and external acceptance"
     ],
     "proof_ceiling": "Blob pins catch unreviewed changes, not source truth or reviewed semantic equivalence. Coordinated arbitrary prose and repinning still require independent review.",
-    "rollback": "Revert this documentation successor and its provenance transitions, restore prior roadmap and regenerate census; no product state or runtime rollback needed."
+    "rollback": "Revert this documentation successor and its provenance transitions, restore prior roadmap and regenerate census; no product state or runtime rollback needed.",
+    "reader_boundaries": {
+      "scope": "SOURCE_NAVIGATION_NOT_TELEMETRY",
+      "external": "BLOCKED_EXTERNAL",
+      "source": "docs/COGNITIVE_RESPONSIBILITIES.md#follow-one-turn-from-purpose-to-accepted-state",
+      "oracle": "test/documentation-reticulum.test.mjs",
+      "necessary": [
+        "H01_CONDITIONAL_TURN_OWNERS",
+        "H02_STATE_AUTHORITY_AND_DELIVERY_BOUNDARIES",
+        "H03_HISTORICAL_CONSUMER_COMPATIBILITY",
+        "H04_POSITIVE_NEGATIVE_AND_NEUTRAL_CONTROLS",
+        "H05_INDEPENDENT_READER_TRANSFER"
+      ],
+      "acceptance": "SOURCE AND TARGET_RUNTIME AND EXTERNAL",
+      "reader_study": "NOT_RUN"
+    }
   }
 }

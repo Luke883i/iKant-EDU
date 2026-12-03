@@ -225,7 +225,7 @@ const SEMANTIC_ROWS=[
  ]
 ];
 const SEMANTIC_PROJECTIONS=["README.md","AGENTS.md","docs/COGNITIVE_RESPONSIBILITIES.md","docs/MCP_FIRST_DEVELOPER.md"];
-const SEMANTIC_EXTRA=["ontology.json","docs/INDEX.md","docs/DOCUMENTATION_REGISTER.md","project/PROMPT.md","docs/FOCUS_SHADOW_ASSURANCE.md","docs/SELF_LENS_FOCUS_EXPERIMENT.md","docs/S2APLUS_COMPETITIVE_EVALUATION.md","docs/S2_NEUROSCIENCE_TRANSLATION.md","docs/DIARIO_EPISTEMIC_SUPERIORITY.md"];
+const SEMANTIC_EXTRA=["ontology.json","docs/INDEX.md","docs/DOCUMENTATION_REGISTER.md","project/PROMPT.md","docs/FOCUS_SHADOW_ASSURANCE.md","docs/SELF_LENS_FOCUS_EXPERIMENT.md","docs/S2APLUS_COMPETITIVE_EVALUATION.md","docs/S2_NEUROSCIENCE_TRANSLATION.md","docs/DIARIO_EPISTEMIC_SUPERIORITY.md","src/session-chat.mjs","src/store.mjs","test/e2e.test.mjs","test/pr3-session-chat.test.mjs","test/session-transaction-recovery.test.mjs","test/session-host-ingress.test.mjs"];
 
 const SEMANTIC_CONTRACT='contracts/documentation-reader-dod.json';
 const semanticBlob=b=>semanticHash('sha1').update('blob '+b.length+'\0').update(b).digest('hex');
@@ -327,4 +327,134 @@ test('DOC semantic governance: physical source lesions and neutral contract seri
  try{put(main,JSON.stringify(JSON.parse(oldC)));assert.deepEqual(inspect(),[]);console.log('SEMANTIC_PHYSICAL PRESERVED equivalent contract serialization within semantic oracle');}finally{put(main,oldC);}
  assert.deepEqual(inspect(),[]);
  }finally{rmSync(dir,{recursive:true,force:true});}
+});
+
+// Selected source-navigation properties; not a natural-language truth oracle.
+const TURN_NAVIGATION_CASES=[
+ [
+  "intent",
+  "Can a request authorize an action?",
+  "Inferred intent grants no material-action authority",
+  "src/core.mjs",
+  "test/e2e.test.mjs",
+  "GOLD g_intent negative: inferred plan never grants authority",
+  "permissions:{material_action:false,external_execution:false}"
+ ],
+ [
+  "sources",
+  "Do two copies of a source prove a fact?",
+  "Repetition is not independent corroboration",
+  "src/core.mjs",
+  "test/e2e.test.mjs",
+  "FRONTIER epistemology: repeated memory does not create independent evidence",
+  "independent_supports:new Set(c.supports.map(e=>familyKey(e))).size"
+ ],
+ [
+  "proposal",
+  "Has an answer already changed stored state?",
+  "A proposal is not a committed write",
+  "src/core.mjs",
+  "test/e2e.test.mjs",
+  "RECEIPT: actual local turn ties request, answer, state and constitution without invented platform authority",
+  "durable_write:'NOT_ATTESTED_BY_CORE'"
+ ],
+ [
+  "precommit",
+  "What blocks an invalid candidate?",
+  "An invalid candidate must not write state",
+  "src/session-chat.mjs",
+  "test/pr3-session-chat.test.mjs",
+  "PR3 LOCAL negative: unrenderable provider reply cannot write state",
+  "LOCAL_PRECOMMIT_RECEIPT_FAILURE"
+ ],
+ [
+  "retention",
+  "Will a correction survive restart?",
+  "ephemeral state is not restart evidence",
+  "src/store.mjs",
+  "test/session-transaction-recovery.test.mjs",
+  "Recovery in-memory SQLite cannot attest persistence across restart",
+  "const persisted=this.commit"
+ ],
+ [
+  "retry",
+  "Can a lost answer be safely repeated?",
+  "never infer non-application or automatically retry",
+  "src/store.mjs",
+  "test/session-transaction-recovery.test.mjs",
+  "Recovery ephemeral: exact scope and request, no provider replay, no fresh absence proof",
+  "evidence:'NO_COMMIT_WITNESS',delivery:'NOT_ATTESTED',automatic_retry:false"
+ ],
+ [
+  "delivery",
+  "Did the user receive a correct answer?",
+  "postcommit failure does not prove rollback",
+  "src/session-chat.mjs",
+  "test/session-host-ingress.test.mjs",
+  "F3 unknown post-attempt state is distinct from a provably unattempted event",
+  "LOCAL_POSTCOMMIT_RECEIPT_FAILURE"
+ ]
+];
+function inspectTurnNavigation(d,cases){
+ const errors=[],fail=(ok,code)=>{if(!ok)errors.push(code);};
+ const mp="docs/COGNITIVE_RESPONSIBILITIES.md",doc=d[mp],start=doc.indexOf("## Follow one turn: from purpose to accepted state"),end=doc.indexOf("\n## ",start+3);
+ const lines=doc.slice(start,end<0?undefined:end).split("\n").filter(l=>l.startsWith("| ")&&!l.startsWith("| Reader question")&&!l.startsWith("| ---"));
+ fail(start>=0&&lines.length===cases.length,"TURN_COVERAGE");
+ for(const [id,q,limit,owner,oracle,witness,anchor] of cases){
+  const row=lines.find(l=>l.replace(/\s+/g," ").startsWith("| "+q+" |"))??"";
+  fail(row.includes(limit)&&row.includes("../"+owner+")")&&row.includes("../"+oracle+")"),"TURN_CLAIM:"+id);
+  fail(d[owner].includes(anchor)&&d[oracle].includes("test('"+witness+"'"),"TURN_SOURCE:"+id);
+ }
+ const sc=d["src/session-chat.mjs"],st=d["src/store.mjs"],core=d["src/core.mjs"];
+ const turn=sc.split("async function turn(input,advanced=false){")[1]??"";
+ const ordered=(s,needles)=>{let from=-1;for(const n of needles){const i=s.indexOf(n,from+1);if(i<0)return false;from=i;}return true;};
+ fail(ordered(turn,["await vault.transact","LOCAL_PRECOMMIT_RECEIPT_FAILURE","projectOneShellVisual({frame:prelim","return {...proposed,archive:","if(result.noWrite===true)","LOCAL_POSTCOMMIT_RECEIPT_FAILURE","originalAnswer:result.result.answer"]),"TURN_BARRIER_ORDER");
+ fail(ordered(st.split("async transact(principal,session,operation")[1]??"",["const outcome=await operation(state)","if(outcome.noWrite===true)","const persisted=this.commit"]),"TURN_SINGLE_WRITER");
+ fail(sc.includes("a.persist && (!allowDurable||!vault.db)")&&sc.includes("a.shareMemory===true&&!allowProviderMemory")&&sc.includes("a.shareMedia===true&&!allowProviderMedia"),"TURN_DISTINCT_GRANTS");
+ fail(core.includes("next=cloneState(base,principal,session)")&&core.includes("return {state:next,result};"),"TURN_PROPOSAL");
+ fail(st.includes("status:'INDETERMINATE'")&&st.includes("MATCHED_VALIDATED_REQUEST_LEDGER")&&st.includes("automatic_retry:false"),"TURN_RETRY");
+ fail(d["AGENTS.md"].includes("A broken mutation baseline is not a killed mutant")&&d["AGENTS.md"].includes("an independently specified counterexample"),"TURN_MAINTENANCE");
+ fail(d["docs/MCP_FIRST_DEVELOPER.md"].includes("Record runner, command, exit, oracle, surviving counterexample and exact revision"),"TURN_EVIDENCE");
+ const b=JSON.parse(d["contracts/documentation-reader-dod.json"]).semantic_governance.reader_boundaries;
+ fail(b?.scope==="SOURCE_NAVIGATION_NOT_TELEMETRY"&&b?.external==="BLOCKED_EXTERNAL"&&b?.reader_study==="NOT_RUN"&&b?.acceptance==="SOURCE AND TARGET_RUNTIME AND EXTERNAL"&&JSON.stringify(b?.necessary)===JSON.stringify(["H01_CONDITIONAL_TURN_OWNERS","H02_STATE_AUTHORITY_AND_DELIVERY_BOUNDARIES","H03_HISTORICAL_CONSUMER_COMPATIBILITY","H04_POSITIVE_NEGATIVE_AND_NEUTRAL_CONTROLS","H05_INDEPENDENT_READER_TRANSFER"]),"TURN_EXTERNAL_AND");
+ return errors;
+}
+function turnMutations(d,cases){
+ const mp="docs/COGNITIVE_RESPONSIBILITIES.md",cp="contracts/documentation-reader-dod.json",sc="src/session-chat.mjs",st="src/store.mjs";
+ const out=cases.flatMap(([id,q,limit,owner,oracle,witness,anchor])=>[
+  {id:"false_claim_"+id,path:mp,after:d[mp].replace(limit,"This boundary grants unconditional authority"),expected:"TURN_CLAIM:"+id,repin:true},
+  {id:"source_lesion_"+id,path:owner,after:d[owner].replace(anchor,"/* removed source witness */"),expected:"TURN_SOURCE:"+id}
+ ]);
+ const pre="LOCAL_PRECOMMIT_RECEIPT_FAILURE",post="LOCAL_POSTCOMMIT_RECEIPT_FAILURE";
+ out.push({id:"swap_barriers",path:sc,after:d[sc].replace(pre,"TEMP_BARRIER").replace(post,pre).replace("TEMP_BARRIER",post),expected:"TURN_BARRIER_ORDER"});
+ out.push({id:"wrong_writer",path:st,after:d[st].replace("const persisted=this.commit","const persisted=anotherWriter.commit"),expected:"TURN_SINGLE_WRITER"});
+ out.push({id:"provider_grant",path:sc,after:d[sc].replace("a.shareMemory===true&&!allowProviderMemory","false"),expected:"TURN_DISTINCT_GRANTS"});
+ out.push({id:"maintenance",path:"AGENTS.md",after:d["AGENTS.md"].replace("A broken mutation baseline is not a killed mutant","Count broken baselines as kills"),expected:"TURN_MAINTENANCE"});
+ out.push({id:"evidence",path:"docs/MCP_FIRST_DEVELOPER.md",after:d["docs/MCP_FIRST_DEVELOPER.md"].replace("Record runner, command, exit, oracle, surviving counterexample and exact revision","Record a green badge"),expected:"TURN_EVIDENCE"});
+ out.push({id:"false_reader_pass",path:cp,after:d[cp].replace('"reader_study": "NOT_RUN"','"reader_study": "PASS_GLOBAL"'),expected:"TURN_EXTERNAL_AND"});
+ return out;
+}
+
+test('DOC turn navigation: conditional ownership, false claim and source lesions, neutral wording control',()=>{
+ const paths=[SEMANTIC_CONTRACT,'docs/COGNITIVE_RESPONSIBILITIES.md','AGENTS.md','docs/MCP_FIRST_DEVELOPER.md',...new Set(TURN_NAVIGATION_CASES.flatMap(r=>[r[3],r[4]]))];
+ const d=Object.fromEntries(paths.map(p=>[p,read(ROOT,p)]));
+ assert.deepEqual(inspectTurnNavigation(d,TURN_NAVIGATION_CASES),[]);
+ const folder=mkdtempSync(join(tmpdir(),'ikant-turn-navigation-'));
+ try{
+  for(const m of turnMutations(d,TURN_NAVIGATION_CASES)){
+   assert.notEqual(m.after,d[m.path],m.id);
+   const p=join(folder,m.path);mkdirSync(dirname(p),{recursive:true});writeFileSync(p,m.after);
+   const altered={...d,[m.path]:readFileSync(p,'utf8')};
+   if(m.repin){
+    const c=JSON.parse(d[SEMANTIC_CONTRACT]);c.semantic_governance.bindings[m.path]=semanticBlob(Buffer.from(altered[m.path]));
+    const cp=join(folder,SEMANTIC_CONTRACT);mkdirSync(dirname(cp),{recursive:true});writeFileSync(cp,JSON.stringify(c));altered[SEMANTIC_CONTRACT]=readFileSync(cp,'utf8');
+   }
+   assert.ok(inspectTurnNavigation(altered,TURN_NAVIGATION_CASES).includes(m.expected),'SURVIVOR '+m.id);
+   console.log('TURN_NAVIGATION_PHYSICAL KILLED '+m.id);
+  }
+  const mp='docs/COGNITIVE_RESPONSIBILITIES.md',neutral=d[mp].replace('Can a request authorize','Can  a request authorize');
+  assert.notEqual(neutral,d[mp]);assert.deepEqual(inspectTurnNavigation({...d,[mp]:neutral},TURN_NAVIGATION_CASES),[]);
+  // Neutral in this scoped property oracle, not permission to bypass whole-file reconciliation.
+  assert.deepEqual(inspectTurnNavigation(d,TURN_NAVIGATION_CASES),[]);
+ }finally{rmSync(folder,{recursive:true,force:true});}
 });

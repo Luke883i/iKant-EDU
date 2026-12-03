@@ -119,6 +119,27 @@ This model does not demonstrate general intelligence, consciousness, sector comp
 These checks attest only their declared source contracts. They do not prove
 external epistemic superiority, independent human acceptance or deployment.
 
+## Follow one turn: from purpose to accepted state
+
+Read this as a logical route through the **Session Chat** implementation, not a trace of a particular execution. The person defines the purpose and judges the result; the Host relays an authorized request; iKant governs a bounded software decision; a replaceable language provider can offer candidate wording. MCP is an alternative access route, not another actor in this local turn.
+
+| Reader question | Mechanism and condition | Boundary and counterexample | Source / named test owner |
+| --- | --- | --- | --- |
+| Can a request authorize an action? | Interpret text and context before selecting a control. | Inferred intent grants no material-action authority; an imperative is not consent. | [Core](../src/core.mjs) / [intent denial](../test/e2e.test.mjs) |
+| Do two copies of a source prove a fact? | Retrieve scoped, attributed evidence, including conflicting claims. | Repetition is not independent corroboration; a duplicate must not increase independent support. | [Core](../src/core.mjs) / [source independence](../test/e2e.test.mjs) |
+| Has an answer already changed stored state? | The core clones input state and returns a candidate state, result and local receipt. | A proposal is not a committed write; a core receipt cannot attest durable storage. | [Core](../src/core.mjs) / [receipt integrity](../test/e2e.test.mjs) |
+| What blocks an invalid candidate? | Session Chat verifies the receipt and preflights the projection inside the transaction before acceptance. | An invalid candidate must not write state; the provider is not the writer. | [Session Chat](../src/session-chat.mjs) / [precommit rejection](../test/pr3-session-chat.test.mjs) |
+| Will a correction survive restart? | StateVault accepts scoped state; durable Session Chat requires user opt-in, operator enablement and a database. | Remembering, provider sharing and durable persistence are separate grants; ephemeral state is not restart evidence. | [Writer](../src/store.mjs) / [recovery](../test/session-transaction-recovery.test.mjs) |
+| Can a lost answer be safely repeated? | Read-only reconciliation checks the scoped request ledger and fingerprint. | A missing or busy witness is indeterminate; never infer non-application or automatically retry. | [Writer](../src/store.mjs) / [reconciliation](../test/session-transaction-recovery.test.mjs) |
+| Did the user receive a correct answer? | Session Chat verifies the accepted result after the transaction and projects the original answer. | Postcommit integrity is neither native delivery nor external truth; postcommit failure does not prove rollback. | [Session Chat](../src/session-chat.mjs) / [post-attempt uncertainty](../test/session-host-ingress.test.mjs) |
+
+**Read the flow without a diagram.** Load the authorized session; interpret and retrieve; compose and select a bounded control; optionally obtain candidate language; return a proposed state and result; verify the receipt and preflight its projection; accept through the existing writer; verify again before projecting the original answer. On a lost response, reconcile before deciding what to do. Branches depend on permissions and configuration. See [session response assurance](SESSION_RESPONSE_ASSURANCE.md) for precise failure stages and [operator trust boundary](LOCAL_GOVERNANCE_TRUST_BOUNDARY.md) for a distinct opt-in signed policy.
+
+**Predict before inspecting the source.** Should a repeated request advance the sequence, a copied source add independent support, or persuasive provider wording authorize an external action? No, under the respective matching-request, same-source and authority conditions. A missing request witness is not proof of absence. These are checkable software questions, not measured reader learning.
+
+**Read at the needed depth.** Start with the question and boundary, then inspect the mechanism and named test. A neuroscience reading may compare functional roles, not biological mechanisms; a business reading must compare actual user outcomes and total cost, not count faculties; a philosophical reading separates attributed belief, justified software admission and world truth. The same evidence and authority ceiling must survive every compression. Independent prediction and unaided transfer tasks, not link counts, are needed to measure reader understanding.
+
+
 ## Current capability map
 
 This map complements the [canonical 17-responsibility inventory](REFERENCE_GOLD_ATLAS.md); the stable claim identifiers below describe selected longitudinal behaviors, not additional Gold or autonomous agents. The [reader contract](../contracts/documentation-reader-dod.json) binds their implementations, tests, evidence and exact reviewed sources. A test name is not a runtime receipt. The adaptive controller is local research, not a product default or general cross-domain intelligence.

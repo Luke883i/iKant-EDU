@@ -3631,35 +3631,35 @@
         "path": "AGENTS.md",
         "baseline_blob_sha": null,
         "previous_active_blob_sha": "271559aba181d0dfa61b611d6b3c27a30751d1e7",
-        "allowed_blob_sha": "0d1247f807e33faf00e068b4848a2d9d87227422",
+        "allowed_blob_sha": "8adaee560260446050faff3e36e2be447d010701",
         "reason": "Bind bidirectional semantic maintenance, numeric provenance, bulk disposition, reader routes and actor obligations."
       },
       {
         "path": "docs/COGNITIVE_RESPONSIBILITIES.md",
         "baseline_blob_sha": null,
         "previous_active_blob_sha": "3dcfa87f576ef26fa397337a5b7f65c47c6e4c2b",
-        "allowed_blob_sha": "c428a5d63364286659c5a8b78e8c30fc9c54fab2",
+        "allowed_blob_sha": "febaa1e8ae354991a6131ce7056dc12cd540195a",
         "reason": "Add selected bilingual controlled capability projection and shared reader routes; preserve original body."
       },
       {
         "path": "docs/MCP_FIRST_DEVELOPER.md",
         "baseline_blob_sha": "606c6c8db5fe34603d09fcbe17b7eb269a3327e0",
         "previous_active_blob_sha": "606c6c8db5fe34603d09fcbe17b7eb269a3327e0",
-        "allowed_blob_sha": "b4986eb88d820ae9f1ed7af0922032c9a8ad0651",
+        "allowed_blob_sha": "d87b64377459ae27cf6149f3363755c51d012b46",
         "reason": "Remove stale replicated count; refer to exhaustive existing register oracle."
       },
       {
         "path": "contracts/documentation-reader-dod.json",
         "baseline_blob_sha": "1f3b002850623a6ffd7561f7c8c90b96d4bb216a",
         "previous_active_blob_sha": "663a35c4e8d803482e198102701ff42c40b44da1",
-        "allowed_blob_sha": "3948f853c6a2556e3d92edff01ce68157a7a5a42",
+        "allowed_blob_sha": "57593e8e345d60443c0285c05f05e9dc4c14b21c",
         "reason": "Extend existing contract; preserve old keys and obligations; source and projection pins, eight local claims, backward AND."
       },
       {
         "path": "test/documentation-reticulum.test.mjs",
         "baseline_blob_sha": "c46fa40ac5eebe66f51a3e52d7901b77f1cc6648",
         "previous_active_blob_sha": "c00f9365f41b89ee00b177ea4f696f5458fe42ee",
-        "allowed_blob_sha": "85a19ea562587d4fd22722d4ff29e3b750fe036d",
+        "allowed_blob_sha": "ca6a4745d0e406ea105253ec25f290975351abb6",
         "reason": "Preserve inherited test source; add actual historical count, selected reticulum and physical mutations."
       },
       {
