@@ -1,0 +1,357 @@
+{
+  "schema": "ikant-adaptive-convergence-qualification/1",
+  "logic": "SOURCE AND TARGET_RUNTIME AND EXTERNAL",
+  "base": "3a44bb2b683860920a7b08323b6f8e1de078a181",
+  "base_tree": "4293fd6893b4e529bb68437d2d0a11e91b0f8964",
+  "scope": "BOUNDED_ATTRIBUTED_DEPENDENCY_CRITERION_REVISION_AND_CONTEXTUAL_POLICY_STUDY_NO_PRODUCT_ADMISSION",
+  "authority": 0,
+  "global_acceptance": false,
+  "external": "BLOCKED_EXTERNAL",
+  "abstract_dod": "Learn and revise strategy validity conditions, recover them, transfer to distinct cognitive tasks, improve actual responses at justified cost, stop or replan from repeated evidence.",
+  "engineering_dod": "All E01–E13 local leaves must hold jointly at exact candidate. E14 is independently required for global acceptance; no compensation or premature promotion. Existing 5.E exit requirements are not narrowed.",
+  "phase_crosswalk": {
+    "5.E.1": {
+      "leaves": [
+        "E01",
+        "E02",
+        "E03",
+        "E04"
+      ],
+      "status": "INHERITED_PR99_PASS_SCOPED_SUCCESSOR_PENDING"
+    },
+    "5.E.2": {
+      "leaves": [
+        "E05",
+        "E06"
+      ],
+      "status": "INHERITED_PR99_PASS_SCOPED_SUCCESSOR_PENDING"
+    },
+    "5.E.3": {
+      "leaves": [
+        "E07"
+      ],
+      "status": "PARTIAL_NATIVE_PENDING_REHABILITATION_OPEN"
+    },
+    "5.E.4": {
+      "leaves": [
+        "E08"
+      ],
+      "status": "PARTIAL_DOMAIN_OPEN"
+    },
+    "5.E.5": {
+      "leaves": [
+        "E09",
+        "E10"
+      ],
+      "status": "PARTIAL_NATIVE_PENDING"
+    },
+    "5.E.6": {
+      "leaves": [
+        "E11",
+        "E12",
+        "E13",
+        "E14"
+      ],
+      "status": "OPEN"
+    }
+  },
+  "leaves": [
+    {
+      "id": "E01",
+      "kind": "SOURCE_AND_TARGET_RUNTIME",
+      "needs": [],
+      "positive": "Preserve actual PR95–99 derivation, admission and recurrent memory; rerun historical tests on the successor.",
+      "oracle": "Exact PR99 final CI and immutable source pins; successor native rerun required.",
+      "status": "INHERITED_PASS_SCOPED_SUCCESSOR_PENDING"
+    },
+    {
+      "id": "E02",
+      "kind": "TARGET_RUNTIME",
+      "needs": [
+        "E01"
+      ],
+      "positive": "Retain context-specific knowledge from precommitted proof requirement and exact answer budget; preserve requirement even when no residual path exists.",
+      "oracle": "Inherited context tests and new grounded round before/after withdrawal.",
+      "status": "INHERITED_PASS_SCOPED_SUCCESSOR_PENDING"
+    },
+    {
+      "id": "E03",
+      "kind": "TARGET_RUNTIME",
+      "needs": [
+        "E02"
+      ],
+      "positive": "Preserve causal contextual choice against coarse veto on matched state and request.",
+      "oracle": "Inherited PR99 and candidate six-task five-arm study.",
+      "status": "INHERITED_PASS_SCOPED_SUCCESSOR_PENDING"
+    },
+    {
+      "id": "E04",
+      "kind": "TARGET_RUNTIME",
+      "needs": [
+        "E03"
+      ],
+      "positive": "Retain cross-context semantic veto; never bypass it via economy or criterion revision.",
+      "oracle": "Inherited global veto tests and stop policy negative; candidate native rerun.",
+      "status": "INHERITED_PASS_SCOPED_SUCCESSOR_PENDING"
+    },
+    {
+      "id": "E05",
+      "kind": "TARGET_RUNTIME",
+      "needs": [
+        "E01",
+        "E02",
+        "E03",
+        "E04"
+      ],
+      "positive": "Recover exact scoped knowledge and state from operator checkpoint in new process, without restoring grant.",
+      "oracle": "Inherited separate Node process test; successor checkpoint restore study.",
+      "status": "INHERITED_PASS_SCOPED_SUCCESSOR_PENDING"
+    },
+    {
+      "id": "E06",
+      "kind": "SOURCE_AND_TARGET_RUNTIME",
+      "needs": [
+        "E05"
+      ],
+      "positive": "Bind checkpoint to current source, exact scope and separately trusted digest; reject incompatible historical checkpoints, stale grants and altered state.",
+      "oracle": "Inherited four physical checkpoint lesions; no automatic migration of earlier source-bound checkpoints.",
+      "status": "INHERITED_PASS_SCOPED_SUCCESSOR_PENDING"
+    },
+    {
+      "id": "E07",
+      "kind": "TARGET_RUNTIME",
+      "needs": [
+        "E03",
+        "E04",
+        "E06"
+      ],
+      "positive": "Revise semantic expected outcomes from attributed evidence before actual execution, retain external requirements; recover from obsolete strategy judgments only with justified independent evidence.",
+      "oracle": "New deriveGroundedTask and grounded round with live state binding; finite independent BFS check. Rehabilitation and self-derived evaluation objectives still absent.",
+      "status": "PARTIAL_NATIVE_PENDING"
+    },
+    {
+      "id": "E08",
+      "kind": "TARGET_RUNTIME",
+      "needs": [
+        "E07"
+      ],
+      "positive": "Transfer to genuinely distinct held-out cognitive domains and task families, not graph relabeling.",
+      "oracle": "Candidate chains, cycles, forks, shared dependencies and bilingual forms remain one dependency grammar; no genuinely different domain support.",
+      "status": "PARTIAL_DOMAIN_OPEN"
+    },
+    {
+      "id": "E09",
+      "kind": "TARGET_RUNTIME",
+      "needs": [
+        "E03",
+        "E08"
+      ],
+      "positive": "Compare against fixed off, fixed on, coarse veto, contextual and economical policy on matched state and tasks, and simple semantic alternatives.",
+      "oracle": "Candidate six-task five-arm native study; independent BFS is a criterion oracle, not full answer-producing comparator; domain-independent alternatives remain open.",
+      "status": "PARTIAL_NATIVE_PENDING"
+    },
+    {
+      "id": "E10",
+      "kind": "TARGET_RUNTIME",
+      "needs": [
+        "E09"
+      ],
+      "positive": "Measure end-to-end computational and resource economy including qualification, comparison and checkpoint; preserve answer and state while skipping redundant comparators.",
+      "oracle": "Candidate study records wall/CPU, opens, comparator count, checkpoint size and export/recovery time. Fixed arms may be cheaper; full resource/independent multi-domain campaign absent.",
+      "status": "PARTIAL_NATIVE_PENDING"
+    },
+    {
+      "id": "E11",
+      "kind": "TARGET_RUNTIME",
+      "needs": [
+        "E01",
+        "E02",
+        "E03",
+        "E04",
+        "E05",
+        "E06",
+        "E07",
+        "E08",
+        "E09",
+        "E10"
+      ],
+      "positive": "Demonstrate end-to-end convergence with justified scoped stop or replan; no unresolved degradation or regression.",
+      "oracle": "Candidate stop policy requires verified replay, all plans complete, no unsafe rules, last four accepted outcomes, two repeated proof and concise contexts on one rule. Isolated policy probes pass; integrated native and broader convergence remain open.",
+      "status": "OPEN"
+    },
+    {
+      "id": "E12",
+      "kind": "TARGET_RUNTIME",
+      "needs": [
+        "E11"
+      ],
+      "positive": "Falsify integrated convergence physically and preserve historical native suite; no extra authority or state migration.",
+      "oracle": "Prepared ten new physical lesions plus sixteen inherited and three equivalent controls; native execution not yet run on this candidate. Finite source variants separately observed.",
+      "status": "PENDING_AUTHENTIC_NATIVE"
+    },
+    {
+      "id": "E13",
+      "kind": "SOURCE_AND_TARGET_RUNTIME",
+      "needs": [
+        "E12"
+      ],
+      "positive": "Bind exact candidate objects, historical roadmap epochs, fresh PR94 trace, generated census and authentic CI. Never promote open 5.E.",
+      "oracle": "Manual candidate source transitions and trace; no authentic local checkout, native CI and census pending.",
+      "status": "PENDING_AUTHENTIC_NATIVE"
+    },
+    {
+      "id": "E14",
+      "kind": "EXTERNAL",
+      "needs": [
+        "E13"
+      ],
+      "positive": "Independent natural-task usefulness, evaluation and storage authenticity, actual host integration and productive/global acceptance.",
+      "oracle": "Independent reviewers, host and service owners, K1.REVIEW and W4/W5.",
+      "status": "BLOCKED_EXTERNAL"
+    }
+  ],
+  "blobs": {
+    "assets/branding/ikant-oneshell.png": "cc6fa4eeb31ae76c4db35d8a571799c355014a1a",
+    "ontology.json": "d95e07312293bd8c35d6d73274ccc359e93234e5",
+    "scripts/adaptive-strategy-synthesis.mjs": "c40cf290aee0750aac62f623c2e82fcf0f575bee",
+    "src/cognitive-backlog.mjs": "061213c98db52200b6b36d13a8e8dab40f7623ca",
+    "src/core.mjs": "f96acdae2fa6444687f07a4786ae0af64e09b3c9",
+    "src/decision-control-admission.mjs": "74e09913f838a8adf5d627a16e02d6ef4119f719",
+    "src/faculties.mjs": "bec837f37a702cab9d3764337defbc48fdd5776c",
+    "src/focus-trust-policy.mjs": "613df8beee52d3a7180b938b0ac705721dc29f97",
+    "src/governed-session.mjs": "8116a256d0f4c5133df8c4ab112b7e79e415d674",
+    "src/k3-release-candidate.mjs": "e74113bb76f2d252e37d6605ccab5b38e780e4a1",
+    "src/m2-identity.mjs": "47a1ccd5504e5f62fb932c5b593c020cd0cef46b",
+    "src/m2-loopback.mjs": "0c006208dc3e834be10f044185a14a3d10cdca4a",
+    "src/m2-workos-identity.mjs": "002f17b1ef3835d4e4d42b39b4a348544eabac6e",
+    "src/oneshell-visual.mjs": "1549a2369793d25166d36e51d002bb20fb9ab213",
+    "src/oneshell.mjs": "77fd1d1c629cd8cd6a750603b594d0349f5bff8c",
+    "src/openai-responses.mjs": "e95f1e73079c8ee506a82a4635c595d7052f16ab",
+    "src/paired-llm.mjs": "3988b9424ec367057731998538de0a6ca4f92ec2",
+    "src/render-ingress.mjs": "8ab60fa8011e741186d12cfe222e251a405c98bf",
+    "src/server.mjs": "b67952c8187915b9ca746ac566cd14f25273b4dc",
+    "src/session-bootstrap.mjs": "3994c555e910d3c62d600d799e111398ab49d297",
+    "src/session-chat.mjs": "7ff95f6cf4e8c2ee63d62ad3673fc73cd9087391",
+    "src/shared-ux-projection.mjs": "8a7144d0c06f324f99683e3a834455e50ee1baba",
+    "src/store.mjs": "8f9a2c573f83de1a21935a9b54ac57626e2dcadd",
+    "src/witness-fence.mjs": "db7a4f2d441a326a2c67b1c1ce6ac1b0875a1c2b",
+    "contracts/cognitive-foundations-qualification.json": "c0fabb7b217b4ef7cb63ffbbe321e7a6a9d29816",
+    "contracts/adaptive-strategy-synthesis.json": "e984698f607fde6b495bbf59a2907edb1c89f25a",
+    "contracts/adaptive-strategy-qualification.json": "e44c4747890fb0ab83cd9d1804296bd5b8f97a3b",
+    "contracts/adaptive-utility-measurement.json": "5b8b009dd90e2743ab2121c3ab42d382e6ed90cc",
+    "test/cognitive-foundations.test.mjs": "dd46e67533ce764cbeb40439ded6b8fd68194547",
+    "test/adaptive-strategy-synthesis.test.mjs": "90c1ce7ca0fe4b87b0f755952f7b7d2ba510adfe",
+    "test/adaptive-strategy.test.mjs": "a1484c01c57453fc42be73b8ebdeec2aa0f9e99b",
+    "scripts/adaptive-local-adoption.mjs": "2892d2a2ad7e9c2398f47080649ebe2bc5ce1170",
+    "test/adaptive-local-adoption.test.mjs": "6acde878670e7c745a00e4b0de336fcbf0ad0ee5",
+    "contracts/adaptive-local-adoption.json": "247f2fad4669baea73b9c674bb892bf5792f8671",
+    "scripts/adaptive-recurrent-learning.mjs": "ecf6f6a30087a62f1ae8ae0e1d6172803610bcd2",
+    "test/adaptive-recurrent-learning.test.mjs": "5fa5549105f90c15e70649b161cbfbf7443aeaf5",
+    "contracts/adaptive-recurrent-learning.json": "0446147f6c397ae9303612f50aaa10771ff60c6e",
+    "contracts/adaptive-contextual-learning.json": "a3a8cdd2c5184863aeb779e2662a32832ac1d049"
+  },
+  "historical_successor": {
+    "base": "3a44bb2b683860920a7b08323b6f8e1de078a181",
+    "contract": "a3a8cdd2c5184863aeb779e2662a32832ac1d049",
+    "files": {
+      "scripts/adaptive-recurrent-learning.mjs": {
+        "before": "901a510d2231c83185ccdeb993081d64600b0feb",
+        "after": "ecf6f6a30087a62f1ae8ae0e1d6172803610bcd2",
+        "recovered_experiment": "ddc74baad624865d3c4179290c32009d798ccd1e"
+      },
+      "test/adaptive-recurrent-learning.test.mjs": {
+        "before": "c290181d348d7a8f96736411aa39d8f6809143a8",
+        "after": "5fa5549105f90c15e70649b161cbfbf7443aeaf5",
+        "recovered_experiment": "5b181f9d7e8cd2a46fe808a142cf27fcc3a197e2"
+      }
+    },
+    "policy": "Historical PR98/99 contracts immutable; verify exact historical blobs via Git and current successor pins; rerun inherited tests."
+  },
+  "baseline_ci": {
+    "merge_pr": 99,
+    "main": "3a44bb2b683860920a7b08323b6f8e1de078a181",
+    "candidate": "ca58c749cf8af555a727617250e5a5e21299b39d",
+    "product_run": 47098662373,
+    "workflow_success": 16,
+    "check_success": 118,
+    "check_skipped": 17,
+    "check_failure": 0
+  },
+  "observed_source_probes": {
+    "scope": "ISOLATED_V8_FUNCTIONS_SYNTHETIC_STATE_JSON_DIGEST_STUB_AND_STUBBED_REPLAY_NOT_TARGET_NATIVE",
+    "syntax": "V8_PARSE_PASS_AFTER_ESM_SYNTAX_SUBSTITUTION",
+    "reference": {
+      "cases_per_variant": 16384,
+      "original_mismatches": 0,
+      "withdrawal_lesion_mismatches": 8832,
+      "ambiguous_lesion_mismatches": 128,
+      "budget_lesion_mismatches": 16256,
+      "neutral_mismatches": 0,
+      "first_round_ambiguous_survivor": true,
+      "first_round_cases": 8192,
+      "correction": "Add source assignment where only direct a→z support belongs to withdrawn family; residual equal shortest paths become observable."
+    },
+    "stop": {
+      "cases": 8,
+      "original_mismatches": 0,
+      "lesions_detected": 4,
+      "neutral_preserved": 1,
+      "lesions": [
+        "ignore veto",
+        "ignore accepted",
+        "ignore unfinished",
+        "ignore replay"
+      ]
+    },
+    "limitations": "Source substitutions in isolated functions; not physical file mutations, native receipts or target runtime executions. Reference hash replaced by JSON serialization; stop policy uses stubbed replay predicate."
+  },
+  "native_candidate_plan": {
+    "command": "node --test test/adaptive-recurrent-learning.test.mjs",
+    "status": "NOT_RUN",
+    "historical_native_cases": 8,
+    "additional_cases": 5,
+    "physical_new_planned": 10,
+    "physical_historical_planned": 16,
+    "neutral_planned": 3,
+    "expected_study": {
+      "tasks": 6,
+      "arms": [
+        "fixed-off",
+        "fixed-on",
+        "coarse",
+        "contextual",
+        "economical"
+      ],
+      "expected_accepted": [
+        3,
+        3,
+        3,
+        5,
+        5
+      ],
+      "expected_contextual_comparators": 6,
+      "expected_economical_comparators": 4,
+      "expected_equal_answer_state": true
+    },
+    "oracle_note": "Expected labels and counts are candidate assertions, not observed measurements. Full CI will execute exact candidate; report failures and survivors rather than changing thresholds.",
+    "cora_engine": "NOT_RUN"
+  },
+  "operator_api": {
+    "grounded": "await host.startRound({profile,training,heldout,grounded:{spec,asOf}}) with contextual:true and an explicit attributed seed; exactly one precommitted task, no supplied expected outcome",
+    "spec": "text, requestId, language, proofRequired, maxAnswerBytes",
+    "economy": "createRecurrentLocalLearning({principal,session,state,contextual:true,economy:true})",
+    "stop": "assessScopedConvergence(host.snapshot()) gives STOP_SCOPED or REPLAN, authority zero. Recommendation only, not a grant or forced termination."
+  },
+  "limits": [
+    "Grounded reference supports only positive fresh attributed named dependency graphs; any noncanonical claim or contradiction blocks, ambiguous required shortest proof blocks. No open-domain or independently verified truth claim.",
+    "Grounded round computes expected labels before execution, rechecks actual preturn state and preserves proof requirement and budget. Offline replay verifies recorded consistency and state binding, not independent derivation from a complete historical state.",
+    "Criterion revision after source withdrawal is demonstrated by candidate matched native hosts on old/new attributed states; no new writer, no strategy rehabilitation or self-derived task objectives.",
+    "Checkpoint version is tied to exact controller bytes. Earlier PR99 checkpoints require their pinned original code; no migration or silent authority transfer. Existing default mode remains unchanged.",
+    "Economy skips only already suspended or globally vetoed contexts; skipped comparator is explicitly labelled and replay checks same native baseline result, not a fabricated second run. Wall/CPU measurements are environment-dependent; no general advantage over fixed policies asserted.",
+    "Scoped stop rule checks repeated accepted tail, no unsafe, completed plans and two contexts; fixed sample threshold is a conservative recommendation, not mathematical convergence or product readiness.",
+    "Native runner unavailable locally (GitHub DNS failure). Candidate tests, physical source campaigns, roadmap --prepare and generated census not run in local environment. Manual packet awaits authentic PR CI.",
+    "Distinct graph topologies and two languages are not genuinely distinct semantic domains; adaptive selector remains revision-request only. E08.2 and broad E09/E10/E11 remain open."
+  ],
+  "status": "PARTIAL_5E_SUCCESSOR_SOURCE_PROBES_PASS_NATIVE_PENDING",
+  "rollback": "Close worker, retain or discard private checkpoint by operator choice, revert controller/test successor, qualification and canonical successor; restore predecessor trace and regenerate census. No production state migration. Historical checkpoints require exact original controller."
+}

@@ -1,14 +1,14 @@
 {
   "schema": "ikant-roadmap-reconciliation/1",
-  "base_head": "652dcc46b93a0644c301ed7dac63c0489126651e",
-  "benchmark_blob": "f6c646e33467493fbc22adb0265a0eec65947360",
-  "candidate_blob": "490e6aab7e3db58d94963d1927e39899f172e101",
+  "base_head": "3a44bb2b683860920a7b08323b6f8e1de078a181",
+  "benchmark_blob": "490e6aab7e3db58d94963d1927e39899f172e101",
+  "candidate_blob": "a8d4b61dd0fa8ae6082c8846d875ec4f84cc4d50",
   "source_status": "SESSION_PROPOSAL_REPORTED",
-  "origin": "Owner requests complete 5.E. Current reversible slice addresses context-sensitive validity and operator checkpoint recovery; unresolved criterion revision, domain generalization, economy and integrated convergence stay open.",
+  "origin": "Owner requests closure of 5.E. Refalsification rejects equating graph topology transfer with semantic inter-domain transfer; recover abandoned PR99 experiments and bind criterion revision, economical veto and conservative local stopping. Full convergence remains unresolved.",
   "authority": "PROPOSAL_ONLY_NO_APPROVAL",
   "relay": "REQUIRED_NOT_ATTESTED",
   "selected": "ADAPTIVE_CONVERGENCE",
-  "next_action": "Verify exact final native CI and census; keep 5.E open and derive next unresolved criterion-revision/domain/economy slice. No automatic external admission.",
+  "next_action": "Verify exact final native candidate tests and census; then address strategy rehabilitation and genuinely distinct semantic domains, full resource comparison and integrated convergence before any 5.E promotion.",
   "session": {
     "global": [
       {
@@ -61,7 +61,7 @@
       },
       {
         "id": "ADAPTIVE_ADMISSION",
-        "status": "PARTIAL_CONTEXT_AND_CHECKPOINT_LOCAL_FINAL_CI_PENDING"
+        "status": "PARTIAL_METACOGNITIVE_CONVERGENCE_SOURCE_PROBES_NATIVE_PENDING"
       },
       {
         "id": "ARCHITECTURAL_CONTRACTION",
@@ -492,7 +492,6 @@
       "$.roadmap_alignment.convergence.anchor.merge_pr",
       "$.roadmap_alignment.convergence.anchor.native_candidate",
       "$.roadmap_alignment.convergence.anchor.native_run",
-      "$.roadmap_alignment.convergence.next",
       "$.roadmap_alignment.convergence.route"
     ]
   },
@@ -500,245 +499,240 @@
     {
       "id": "DIFF:GLOBAL:K0",
       "action": "KEEP_GAP",
-      "reason": "The session proposes a scoped 5.E context and recovery slice; omitted global and historical fields retain their canonical AND obligations and external boundaries.",
-      "evidence": "contracts/adaptive-contextual-learning.json; PR98 authentic product run 47092663884; exact historical source transitions",
+      "reason": "The session proposes a scoped 5.E successor. Omitted global and historical fields retain their canonical AND obligations and external boundaries. No new closure inferred from a green historical PR.",
+      "evidence": "contracts/adaptive-convergence-qualification.json; PR99 authentic product run 47098662373; exact historical source transitions",
       "next_action": "Re-evaluate after authentic exact-candidate CI; preserve all remaining convergence and external leaves."
     },
     {
       "id": "DIFF:GLOBAL:K1",
       "action": "KEEP_GAP",
-      "reason": "The session proposes a scoped 5.E context and recovery slice; omitted global and historical fields retain their canonical AND obligations and external boundaries.",
-      "evidence": "contracts/adaptive-contextual-learning.json; PR98 authentic product run 47092663884; exact historical source transitions",
+      "reason": "The session proposes a scoped 5.E successor. Omitted global and historical fields retain their canonical AND obligations and external boundaries. No new closure inferred from a green historical PR.",
+      "evidence": "contracts/adaptive-convergence-qualification.json; PR99 authentic product run 47098662373; exact historical source transitions",
       "next_action": "Re-evaluate after authentic exact-candidate CI; preserve all remaining convergence and external leaves."
     },
     {
       "id": "DIFF:GLOBAL:K2",
       "action": "KEEP_GAP",
-      "reason": "The session proposes a scoped 5.E context and recovery slice; omitted global and historical fields retain their canonical AND obligations and external boundaries.",
-      "evidence": "contracts/adaptive-contextual-learning.json; PR98 authentic product run 47092663884; exact historical source transitions",
+      "reason": "The session proposes a scoped 5.E successor. Omitted global and historical fields retain their canonical AND obligations and external boundaries. No new closure inferred from a green historical PR.",
+      "evidence": "contracts/adaptive-convergence-qualification.json; PR99 authentic product run 47098662373; exact historical source transitions",
       "next_action": "Re-evaluate after authentic exact-candidate CI; preserve all remaining convergence and external leaves."
     },
     {
       "id": "DIFF:GLOBAL:K3",
       "action": "KEEP_GAP",
-      "reason": "The session proposes a scoped 5.E context and recovery slice; omitted global and historical fields retain their canonical AND obligations and external boundaries.",
-      "evidence": "contracts/adaptive-contextual-learning.json; PR98 authentic product run 47092663884; exact historical source transitions",
+      "reason": "The session proposes a scoped 5.E successor. Omitted global and historical fields retain their canonical AND obligations and external boundaries. No new closure inferred from a green historical PR.",
+      "evidence": "contracts/adaptive-convergence-qualification.json; PR99 authentic product run 47098662373; exact historical source transitions",
       "next_action": "Re-evaluate after authentic exact-candidate CI; preserve all remaining convergence and external leaves."
     },
     {
       "id": "DIFF:GLOBAL:K4",
       "action": "KEEP_GAP",
-      "reason": "The session proposes a scoped 5.E context and recovery slice; omitted global and historical fields retain their canonical AND obligations and external boundaries.",
-      "evidence": "contracts/adaptive-contextual-learning.json; PR98 authentic product run 47092663884; exact historical source transitions",
+      "reason": "The session proposes a scoped 5.E successor. Omitted global and historical fields retain their canonical AND obligations and external boundaries. No new closure inferred from a green historical PR.",
+      "evidence": "contracts/adaptive-convergence-qualification.json; PR99 authentic product run 47098662373; exact historical source transitions",
       "next_action": "Re-evaluate after authentic exact-candidate CI; preserve all remaining convergence and external leaves."
     },
     {
       "id": "DIFF:GLOBAL:K5",
       "action": "KEEP_GAP",
-      "reason": "The session proposes a scoped 5.E context and recovery slice; omitted global and historical fields retain their canonical AND obligations and external boundaries.",
-      "evidence": "contracts/adaptive-contextual-learning.json; PR98 authentic product run 47092663884; exact historical source transitions",
+      "reason": "The session proposes a scoped 5.E successor. Omitted global and historical fields retain their canonical AND obligations and external boundaries. No new closure inferred from a green historical PR.",
+      "evidence": "contracts/adaptive-convergence-qualification.json; PR99 authentic product run 47098662373; exact historical source transitions",
       "next_action": "Re-evaluate after authentic exact-candidate CI; preserve all remaining convergence and external leaves."
     },
     {
       "id": "DIFF:LOCAL:ADAPTIVE_ADMISSION",
       "action": "KEEP_GAP",
-      "reason": "The session proposes a scoped 5.E context and recovery slice; omitted global and historical fields retain their canonical AND obligations and external boundaries.",
-      "evidence": "contracts/adaptive-contextual-learning.json; PR98 authentic product run 47092663884; exact historical source transitions",
+      "reason": "The session proposes a scoped 5.E successor. Omitted global and historical fields retain their canonical AND obligations and external boundaries. No new closure inferred from a green historical PR.",
+      "evidence": "contracts/adaptive-convergence-qualification.json; PR99 authentic product run 47098662373; exact historical source transitions",
       "next_action": "Re-evaluate after authentic exact-candidate CI; preserve all remaining convergence and external leaves."
     },
     {
       "id": "DIFF:LOCAL:ARCHITECTURAL_CONTRACTION",
       "action": "KEEP_GAP",
-      "reason": "The session proposes a scoped 5.E context and recovery slice; omitted global and historical fields retain their canonical AND obligations and external boundaries.",
-      "evidence": "contracts/adaptive-contextual-learning.json; PR98 authentic product run 47092663884; exact historical source transitions",
+      "reason": "The session proposes a scoped 5.E successor. Omitted global and historical fields retain their canonical AND obligations and external boundaries. No new closure inferred from a green historical PR.",
+      "evidence": "contracts/adaptive-convergence-qualification.json; PR99 authentic product run 47098662373; exact historical source transitions",
       "next_action": "Re-evaluate after authentic exact-candidate CI; preserve all remaining convergence and external leaves."
     },
     {
       "id": "DIFF:LOCAL:COGNITIVE_CONTINUITY",
       "action": "KEEP_GAP",
-      "reason": "The session proposes a scoped 5.E context and recovery slice; omitted global and historical fields retain their canonical AND obligations and external boundaries.",
-      "evidence": "contracts/adaptive-contextual-learning.json; PR98 authentic product run 47092663884; exact historical source transitions",
+      "reason": "The session proposes a scoped 5.E successor. Omitted global and historical fields retain their canonical AND obligations and external boundaries. No new closure inferred from a green historical PR.",
+      "evidence": "contracts/adaptive-convergence-qualification.json; PR99 authentic product run 47098662373; exact historical source transitions",
       "next_action": "Re-evaluate after authentic exact-candidate CI; preserve all remaining convergence and external leaves."
     },
     {
       "id": "DIFF:LOCAL:COGNITIVE_UTILITY",
       "action": "KEEP_GAP",
-      "reason": "The session proposes a scoped 5.E context and recovery slice; omitted global and historical fields retain their canonical AND obligations and external boundaries.",
-      "evidence": "contracts/adaptive-contextual-learning.json; PR98 authentic product run 47092663884; exact historical source transitions",
+      "reason": "The session proposes a scoped 5.E successor. Omitted global and historical fields retain their canonical AND obligations and external boundaries. No new closure inferred from a green historical PR.",
+      "evidence": "contracts/adaptive-convergence-qualification.json; PR99 authentic product run 47098662373; exact historical source transitions",
       "next_action": "Re-evaluate after authentic exact-candidate CI; preserve all remaining convergence and external leaves."
     },
     {
       "id": "DIFF:LOCAL:DIALOGUE_ABSTRACTION",
       "action": "KEEP_GAP",
-      "reason": "The session proposes a scoped 5.E context and recovery slice; omitted global and historical fields retain their canonical AND obligations and external boundaries.",
-      "evidence": "contracts/adaptive-contextual-learning.json; PR98 authentic product run 47092663884; exact historical source transitions",
+      "reason": "The session proposes a scoped 5.E successor. Omitted global and historical fields retain their canonical AND obligations and external boundaries. No new closure inferred from a green historical PR.",
+      "evidence": "contracts/adaptive-convergence-qualification.json; PR99 authentic product run 47098662373; exact historical source transitions",
       "next_action": "Re-evaluate after authentic exact-candidate CI; preserve all remaining convergence and external leaves."
     },
     {
       "id": "DIFF:LOCAL:EPISTEMIC_REVISION",
       "action": "KEEP_GAP",
-      "reason": "The session proposes a scoped 5.E context and recovery slice; omitted global and historical fields retain their canonical AND obligations and external boundaries.",
-      "evidence": "contracts/adaptive-contextual-learning.json; PR98 authentic product run 47092663884; exact historical source transitions",
+      "reason": "The session proposes a scoped 5.E successor. Omitted global and historical fields retain their canonical AND obligations and external boundaries. No new closure inferred from a green historical PR.",
+      "evidence": "contracts/adaptive-convergence-qualification.json; PR99 authentic product run 47098662373; exact historical source transitions",
       "next_action": "Re-evaluate after authentic exact-candidate CI; preserve all remaining convergence and external leaves."
     },
     {
       "id": "DIFF:LOCAL:OPERATIONAL_DELIVERY",
       "action": "KEEP_GAP",
-      "reason": "The session proposes a scoped 5.E context and recovery slice; omitted global and historical fields retain their canonical AND obligations and external boundaries.",
-      "evidence": "contracts/adaptive-contextual-learning.json; PR98 authentic product run 47092663884; exact historical source transitions",
+      "reason": "The session proposes a scoped 5.E successor. Omitted global and historical fields retain their canonical AND obligations and external boundaries. No new closure inferred from a green historical PR.",
+      "evidence": "contracts/adaptive-convergence-qualification.json; PR99 authentic product run 47098662373; exact historical source transitions",
       "next_action": "Re-evaluate after authentic exact-candidate CI; preserve all remaining convergence and external leaves."
     },
     {
       "id": "DIFF:RETICULUM:GLOBAL_STOP",
       "action": "KEEP_GAP",
-      "reason": "The session proposes a scoped 5.E context and recovery slice; omitted global and historical fields retain their canonical AND obligations and external boundaries.",
-      "evidence": "contracts/adaptive-contextual-learning.json; PR98 authentic product run 47092663884; exact historical source transitions",
+      "reason": "The session proposes a scoped 5.E successor. Omitted global and historical fields retain their canonical AND obligations and external boundaries. No new closure inferred from a green historical PR.",
+      "evidence": "contracts/adaptive-convergence-qualification.json; PR99 authentic product run 47098662373; exact historical source transitions",
       "next_action": "Re-evaluate after authentic exact-candidate CI; preserve all remaining convergence and external leaves."
     },
     {
       "id": "REPO_ONLY:RETICULUM:AUDIT4",
       "action": "KEEP_GAP",
-      "reason": "The session proposes a scoped 5.E context and recovery slice; omitted global and historical fields retain their canonical AND obligations and external boundaries.",
-      "evidence": "contracts/adaptive-contextual-learning.json; PR98 authentic product run 47092663884; exact historical source transitions",
+      "reason": "The session proposes a scoped 5.E successor. Omitted global and historical fields retain their canonical AND obligations and external boundaries. No new closure inferred from a green historical PR.",
+      "evidence": "contracts/adaptive-convergence-qualification.json; PR99 authentic product run 47098662373; exact historical source transitions",
       "next_action": "Re-evaluate after authentic exact-candidate CI; preserve all remaining convergence and external leaves."
     },
     {
       "id": "REPO_ONLY:RETICULUM:LOCAL_DEFERRED",
       "action": "KEEP_GAP",
-      "reason": "The session proposes a scoped 5.E context and recovery slice; omitted global and historical fields retain their canonical AND obligations and external boundaries.",
-      "evidence": "contracts/adaptive-contextual-learning.json; PR98 authentic product run 47092663884; exact historical source transitions",
+      "reason": "The session proposes a scoped 5.E successor. Omitted global and historical fields retain their canonical AND obligations and external boundaries. No new closure inferred from a green historical PR.",
+      "evidence": "contracts/adaptive-convergence-qualification.json; PR99 authentic product run 47098662373; exact historical source transitions",
       "next_action": "Re-evaluate after authentic exact-candidate CI; preserve all remaining convergence and external leaves."
     },
     {
       "id": "REPO_ONLY:RETICULUM:SOURCE_ORACLES",
       "action": "KEEP_GAP",
-      "reason": "The session proposes a scoped 5.E context and recovery slice; omitted global and historical fields retain their canonical AND obligations and external boundaries.",
-      "evidence": "contracts/adaptive-contextual-learning.json; PR98 authentic product run 47092663884; exact historical source transitions",
+      "reason": "The session proposes a scoped 5.E successor. Omitted global and historical fields retain their canonical AND obligations and external boundaries. No new closure inferred from a green historical PR.",
+      "evidence": "contracts/adaptive-convergence-qualification.json; PR99 authentic product run 47098662373; exact historical source transitions",
       "next_action": "Re-evaluate after authentic exact-candidate CI; preserve all remaining convergence and external leaves."
     },
     {
       "id": "REPO_ONLY:RETICULUM:TYPED_AND",
       "action": "KEEP_GAP",
-      "reason": "The session proposes a scoped 5.E context and recovery slice; omitted global and historical fields retain their canonical AND obligations and external boundaries.",
-      "evidence": "contracts/adaptive-contextual-learning.json; PR98 authentic product run 47092663884; exact historical source transitions",
+      "reason": "The session proposes a scoped 5.E successor. Omitted global and historical fields retain their canonical AND obligations and external boundaries. No new closure inferred from a green historical PR.",
+      "evidence": "contracts/adaptive-convergence-qualification.json; PR99 authentic product run 47098662373; exact historical source transitions",
       "next_action": "Re-evaluate after authentic exact-candidate CI; preserve all remaining convergence and external leaves."
     }
   ],
   "source_decisions": [
     {
       "path": "$.roadmap_alignment.convergence.anchor.main_head",
-      "reason": "Record authentic PR98 native recurrence qualification, advance to 5.E while preserving its unresolved criterion, domain, economy and convergence AND leaves.",
-      "evidence": "contracts/adaptive-contextual-learning.json; PR98 product run 47092663884; local exact-source context and checkpoint witnesses"
+      "reason": "Record authentic PR99 native qualification; preserve 5.E selection and unmet strategic revision, semantic domain, economy and convergence AND leaves.",
+      "evidence": "contracts/adaptive-convergence-qualification.json; PR99 product run 47098662373; observed isolated V8 reference and stopping policy probes"
     },
     {
       "path": "$.roadmap_alignment.convergence.anchor.main_tree",
-      "reason": "Record authentic PR98 native recurrence qualification, advance to 5.E while preserving its unresolved criterion, domain, economy and convergence AND leaves.",
-      "evidence": "contracts/adaptive-contextual-learning.json; PR98 product run 47092663884; local exact-source context and checkpoint witnesses"
+      "reason": "Record authentic PR99 native qualification; preserve 5.E selection and unmet strategic revision, semantic domain, economy and convergence AND leaves.",
+      "evidence": "contracts/adaptive-convergence-qualification.json; PR99 product run 47098662373; observed isolated V8 reference and stopping policy probes"
     },
     {
       "path": "$.roadmap_alignment.convergence.anchor.merge_pr",
-      "reason": "Record authentic PR98 native recurrence qualification, advance to 5.E while preserving its unresolved criterion, domain, economy and convergence AND leaves.",
-      "evidence": "contracts/adaptive-contextual-learning.json; PR98 product run 47092663884; local exact-source context and checkpoint witnesses"
+      "reason": "Record authentic PR99 native qualification; preserve 5.E selection and unmet strategic revision, semantic domain, economy and convergence AND leaves.",
+      "evidence": "contracts/adaptive-convergence-qualification.json; PR99 product run 47098662373; observed isolated V8 reference and stopping policy probes"
     },
     {
       "path": "$.roadmap_alignment.convergence.anchor.native_candidate",
-      "reason": "Record authentic PR98 native recurrence qualification, advance to 5.E while preserving its unresolved criterion, domain, economy and convergence AND leaves.",
-      "evidence": "contracts/adaptive-contextual-learning.json; PR98 product run 47092663884; local exact-source context and checkpoint witnesses"
+      "reason": "Record authentic PR99 native qualification; preserve 5.E selection and unmet strategic revision, semantic domain, economy and convergence AND leaves.",
+      "evidence": "contracts/adaptive-convergence-qualification.json; PR99 product run 47098662373; observed isolated V8 reference and stopping policy probes"
     },
     {
       "path": "$.roadmap_alignment.convergence.anchor.native_run",
-      "reason": "Record authentic PR98 native recurrence qualification, advance to 5.E while preserving its unresolved criterion, domain, economy and convergence AND leaves.",
-      "evidence": "contracts/adaptive-contextual-learning.json; PR98 product run 47092663884; local exact-source context and checkpoint witnesses"
-    },
-    {
-      "path": "$.roadmap_alignment.convergence.next",
-      "reason": "Record authentic PR98 native recurrence qualification, advance to 5.E while preserving its unresolved criterion, domain, economy and convergence AND leaves.",
-      "evidence": "contracts/adaptive-contextual-learning.json; PR98 product run 47092663884; local exact-source context and checkpoint witnesses"
+      "reason": "Record authentic PR99 native qualification; preserve 5.E selection and unmet strategic revision, semantic domain, economy and convergence AND leaves.",
+      "evidence": "contracts/adaptive-convergence-qualification.json; PR99 product run 47098662373; observed isolated V8 reference and stopping policy probes"
     },
     {
       "path": "$.roadmap_alignment.convergence.route",
-      "reason": "Record authentic PR98 native recurrence qualification, advance to 5.E while preserving its unresolved criterion, domain, economy and convergence AND leaves.",
-      "evidence": "contracts/adaptive-contextual-learning.json; PR98 product run 47092663884; local exact-source context and checkpoint witnesses"
+      "reason": "Record authentic PR99 native qualification; preserve 5.E selection and unmet strategic revision, semantic domain, economy and convergence AND leaves.",
+      "evidence": "contracts/adaptive-convergence-qualification.json; PR99 product run 47098662373; observed isolated V8 reference and stopping policy probes"
     }
   ],
   "convergence_trace": {
     "schema": "ikant-roadmap-convergence-trace/1",
-    "base_head": "652dcc46b93a0644c301ed7dac63c0489126651e",
-    "previous_packet": "4c9e2e9cbd0be3dabc5e32e792646a105a765c8b",
+    "base_head": "3a44bb2b683860920a7b08323b6f8e1de078a181",
+    "previous_packet": "8831cb2e6b8daee0166827a8bd719a565f5e709d",
     "changes": [
       {
-        "path": "contracts/adaptive-contextual-learning.json",
+        "path": "contracts/adaptive-convergence-qualification.json",
         "before": null,
-        "after": "100644 blob a3a8cdd2c5184863aeb779e2662a32832ac1d049"
+        "after": "100644 blob 65f536717305a8746cc56e3d4c465fc92badf890"
       },
       {
         "path": "contracts/canonical-roadmap.json",
-        "before": "100644 blob f6c646e33467493fbc22adb0265a0eec65947360",
-        "after": "100644 blob 490e6aab7e3db58d94963d1927e39899f172e101"
+        "before": "100644 blob 490e6aab7e3db58d94963d1927e39899f172e101",
+        "after": "100644 blob a8d4b61dd0fa8ae6082c8846d875ec4f84cc4d50"
       },
       {
         "path": "contracts/repository-simplification-decisions.json",
-        "before": "100644 blob ac752f44c420333001b59910b308efe752c5f6a6",
-        "after": "100644 blob 2bdccb02482f354959a3bd48145f0136590bed73"
+        "before": "100644 blob 2bdccb02482f354959a3bd48145f0136590bed73",
+        "after": "100644 blob aae477676fbd2fc55d95b3a414499a4657f532f5"
       },
       {
         "path": "docs/ROADMAP.md",
-        "before": "100644 blob 9346f900009ef3b59c7d17bc807444dca06eaf82",
-        "after": "100644 blob d957bba31f15783b1dc8febc45416886e8a62f37"
+        "before": "100644 blob d957bba31f15783b1dc8febc45416886e8a62f37",
+        "after": "100644 blob 175a83af592a8bb8cb28deacf7e79c1bc6743e11"
       },
       {
         "path": "scripts/adaptive-recurrent-learning.mjs",
-        "before": "100644 blob 68a3ddfbd69d0aacea1995bcb4c266d6d69d790e",
-        "after": "100644 blob 901a510d2231c83185ccdeb993081d64600b0feb"
+        "before": "100644 blob 901a510d2231c83185ccdeb993081d64600b0feb",
+        "after": "100644 blob ecf6f6a30087a62f1ae8ae0e1d6172803610bcd2"
       },
       {
         "path": "test/adaptive-recurrent-learning.test.mjs",
-        "before": "100644 blob a5f33ed89e4a1e96905b55151628b0748972f387",
-        "after": "100644 blob c290181d348d7a8f96736411aa39d8f6809143a8"
+        "before": "100644 blob c290181d348d7a8f96736411aa39d8f6809143a8",
+        "after": "100644 blob 5fa5549105f90c15e70649b161cbfbf7443aeaf5"
       },
       {
         "path": "test/repository-simplification-contract.test.mjs",
-        "before": "100644 blob 6b6684b55af9d5cb202445c3d6c96461744ca6da",
-        "after": "100644 blob 592f73142d77857da27be559993bfe40e4431c3c"
+        "before": "100644 blob 592f73142d77857da27be559993bfe40e4431c3c",
+        "after": "100644 blob b9a9734a47ca25a7e1c0f49058779ed0a253d78b"
       }
     ],
-    "before_next": "ADAPTIVE_RECURRENCE",
+    "before_next": "ADAPTIVE_CONVERGENCE",
     "after_next": "ADAPTIVE_CONVERGENCE",
-    "decision": "ADVANCE",
-    "intent": "Advance merged recurrence to contextual strategy learning and recoverable knowledge, qualify the smallest reusable slice of 5.E without claiming full convergence.",
-    "before_assessment": "PR98 merged and 16/16 native workflows green. Its coarse rule veto loses useful contexts, and host memory cannot recover after process restart; evaluation criteria, new domains and full economy remain open.",
-    "after_assessment": "Eight local native tests passed on exact reconstructed 24 runtime pin bytes, seven new plus nine historical physical lesions killed, two equivalent controls preserved. Same-seed contextual transfer beats coarse veto on a distinct residual topology; concise context uses baseline. Private disk checkpoint recovers in another Node process without granting authority. 5.E remains proposed; criterion revision, inter-domain generalization, full costs and authentic final CI/census are not closed.",
-    "next_action": "Verify exact final native CI/census; then derive and qualify the next missing criterion revision, distinct domain and resource economy leaves before claiming convergence.",
-    "rollback": "Close local host, operator retains or discards private checkpoint; revert existing controller/test successor, additive contract and canonical successor; restore predecessor trace and regenerate census. No production state migration.",
+    "decision": "KEEP",
+    "intent": "Refalsify 5.E and recover metacognitive criterion revision, bounded policy economy and conservative stopping in existing recurrent controller, without prematurely closing inter-domain and integrated convergence.",
+    "before_assessment": "PR99 merged and 16/16 native workflows green. Context and checkpoint recovery qualify within named dependency models, but the prior criterion/economy experiments were never committed. The selector only admits revision requests; genuinely distinct semantic domains and strategic rehabilitation are open.",
+    "after_assessment": "Candidate source and tests materialized from recovered blobs and hardened live grounding/replay and scoped stop. Isolated V8 function probes: 16384 synthetic graph cases agree with independent BFS labels, three reference lesions differ and equivalent preserved after extending corpus; eight stopping-policy probes with mocked replay detect four variants. Native runtime, physical file mutation campaign, roadmap prepare and final census not executed locally due unavailable authentic Git checkout. E07–E10 partial, E11 open; no premature advance.",
+    "next_action": "Run authentic candidate native CI, verify final census and scope; address strategic rehabilitation and genuinely distinct cognitive domains with resource-matched comparators before integrated convergence promotion.",
+    "rollback": "Close local host and retain/discard private checkpoint by operator choice; revert controller/test successor, qualification and canonical successor; restore predecessor trace and regenerate census. Historical source-bound checkpoints require original controller; no production migration.",
     "falsifiers": [
       {
-        "hypothesis": "Context-specific knowledge preserves useful selection after output-budget degradation elsewhere.",
-        "counterexample": "Collapse context key into coarse veto, accept mixed context, assume benefit for unknown budget.",
-        "oracle": "Contextual learning distinguishes proof and concise tasks; exact same-seed coarse contrast and collapse lesion",
+        "hypothesis": "Bounded grounded reference derives correct residual labels without weakening operator requirements.",
+        "counterexample": "Ignore family withdrawal, admit an ambiguous shortest path or overwrite answer-byte budget.",
+        "oracle": "16384 synthetic configurations against separate BFS; withdrawal 8832, ambiguity 128, budget 16256 divergences; equivalent 0. Isolated function substitutions only, not native physical campaign.",
         "status": "PASS_SCOPED"
       },
       {
-        "hypothesis": "Semantic nonconformance cannot be bypassed by switching context.",
-        "counterexample": "Ignore semantic veto or claim applicability in another context after nonconformance.",
-        "oracle": "Contextual semantic failure test with deliberately invalid expected path; semantic and cross-context veto lesions",
+        "hypothesis": "A local stop recommendation requires replay, no veto, complete plans and repeated accepted outcomes in two contexts.",
+        "counterexample": "Ignore replay, semantic veto, rejected outcome or unfinished plan.",
+        "oracle": "Eight isolated policy probes with stubbed replay; four variants detected and neutral preserved; no native receipt claim.",
         "status": "PASS_SCOPED"
       },
       {
-        "hypothesis": "Checkpoint recovers scoped memory and cognitive state without restoring any prior grant.",
-        "counterexample": "Wrong digest, foreign scope, changed state or missing memory; old grant or reused heldout text after restart.",
-        "oracle": "Contextual checkpoint test, separate Node process and four physical checkpoint lesions",
-        "status": "PASS_SCOPED"
-      },
-      {
-        "hypothesis": "Entire adaptive cycle generalizes to genuinely distinct domains and improves full resource economics.",
-        "counterexample": "Renamed graph cases or output bytes alone treated as independent generalization or compute economy.",
-        "oracle": "E07–E11 remain open or partial; full domain, criterion and cost campaigns not run",
+        "hypothesis": "Native grounded round binds current attributed state, economical veto preserves answers and state, integrated five-arm study yields bounded causal benefit.",
+        "counterexample": "Replay rehashed incorrect state witness, skip comparator on selected turn, invent savings or stop with incomplete plan.",
+        "oracle": "Prepared native tests and ten new physical lesions; target-native command not run on exact candidate.",
         "status": "NOT_RUN"
       },
       {
-        "hypothesis": "Exact final authentic candidate preserves all historic source and native oracles.",
+        "hypothesis": "Entire adaptive cycle generalizes to genuinely distinct semantic domains and improves full resource economics.",
+        "counterexample": "Treat changed graph topology or bilingual grammar as a new semantic domain, or treat byte count as total resource economy.",
+        "oracle": "E07–E11 remain partial/open; no such qualification executed.",
+        "status": "NOT_RUN"
+      },
+      {
+        "hypothesis": "Exact final authentic candidate preserves every historical oracle and governance obligation.",
         "counterexample": "Frozen source drift, stale census or failing authentic native CI.",
-        "oracle": "Product Integrity, historical source transitions and roadmap alignment",
+        "oracle": "Product Integrity, historical Git source transitions and roadmap alignment; candidate final CI pending.",
         "status": "NOT_RUN"
       }
     ],

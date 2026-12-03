@@ -130,3 +130,95 @@ test('Contextual learning physical source lesions',()=>{
  for(const [id,from,to,pattern] of [...attacks,['equivalent','state.seq===last.actual.receipt.seq','last.actual.receipt.seq===state.seq','checkpoint survives']]){assert.equal(original.split(from).length,2,id);const p=join(root,'scripts/.context-'+process.pid+'-'+id+'.mjs');try{writeFileSync(p,original.replace(from,()=>to),{flag:'wx'});execFileSync(process.execPath,['--check',p]);const red=run(pattern,p);if(id==='equivalent')assert.equal(red.status,0,red.stdout+red.stderr);else assert.ok(!red.error&&red.status===1&&red.stdout.includes('AssertionError')&&/# fail [1-9]/.test(red.stdout),'SURVIVOR '+id+' '+red.stdout+red.stderr);console.log('CONTEXT_PHYSICAL '+id+' '+(id==='equivalent'?'PRESERVED':'KILLED'));}finally{unlinkSync(p);}}
  for(const pattern of ['learning distinguishes','semantic failure','checkpoint survives'])assert.equal(run(pattern).status,0,'restoration '+pattern);assert.equal(readFileSync(source,'utf8'),original);
 });
+
+// The criterion reference is independent of native answer generation. It may
+// revise expected labels from a changed attributed state, never task budgets.
+const {deriveGroundedTask,assessScopedConvergence}=await import(process.env.IKANT_LEARNING_TEST_MODULE??'../scripts/adaptive-recurrent-learning.mjs');
+const {retractSourceFamily}=await import('../src/core.mjs');
+const {openAdaptiveLocalRuntime}=await import('../scripts/adaptive-local-adoption.mjs');
+function groundedSpec(t){return {text:t.text,requestId:t.requestId,language:t.language,proofRequired:t.expected.path!==null,maxAnswerBytes:t.maxAnswerBytes};}
+function addGraph(state,model,edges){for(const [i,[a,b,f]] of edges.entries())state=addEvidence(state,{claimId:model+'-c'+i,statement:'In model '+model+', '+a+' depends on '+b+'.',sourceId:model+'-s'+i,sourceFingerprint:sha(model+':'+f),observedAt:now},principal,session).state;return state;}
+function namedTask(model,id,proofRequired=true,maxAnswerBytes=8192,it=false){return {text:(it?'Nel modello transitivo '+model+', a dipende da z? Senza la famiglia fonte ':'In transitive model '+model+', does a depend on z? Without source family ')+sha(model+':f')+'.',requestId:id,language:it?'it':'en',proofRequired,maxAnswerBytes};}
+function studySeed(){let s=initialState(principal,session);const models=[['chain',targetEdges],['concise',targetEdges],['cycle',[['a','b','f'],['b','z','g'],['a','c','h'],['c','d','i'],['d','c','j'],['d','z','k']]],['fork',[['a','b','f'],['b','z','g'],['a','c','h'],['c','z','i'],['c','d','j'],['d','e','k']]],['shared',[['a','b','f'],['b','z','g'],['a','p','h'],['p','b','i']]],['tight',[['a','b','f'],['b','z','g'],['a','q','h'],['q','z','i']]]];for(const [model,edges] of models)s=addGraph(s,model,edges);return s;}
+test('Grounded criterion revision uses attributed state before native execution',async()=>{
+ const s=studySeed(),spec=namedTask('chain','grounded',true,8192),before=deriveGroundedTask(spec,s,now);assert.deepEqual(before.task.expected,{status:'DERIVED',outcome:'DERIVED',path:['a','w','z']});assert.equal(before.task.maxAnswerBytes,8192);assert.equal(before.witness.authority,0);assert.equal(before.witness.scope,s.scope);
+ // Withdraw the residual support using the original evidence owner. The old
+ // label must not survive the new attributed graph; the budget is unchanged.
+ const changed=retractSourceFamily(s,{sourceFingerprint:sha('chain:i')},principal,session).state,after=deriveGroundedTask(spec,changed,now);assert.deepEqual(after.task.expected,{status:'DERIVED',outcome:'UNKNOWN',path:null});assert.equal(after.task.maxAnswerBytes,before.task.maxAnswerBytes);assert.notEqual(after.witness.state_sha256,before.witness.state_sha256);assert.notEqual(after.witness.edge_sha256,before.witness.edge_sha256);
+ const d=await data('grounded','PR93');for(const [state,t] of [[s,before.task],[changed,after.task]]){const h=contextHost(state);try{await assert.rejects(h.startRound({...d,tasks:[t],grounded:{spec,asOf:now}}),/GROUND_ROUND_SCOPE/);
+ const r=await h.startRound({...d,grounded:{spec,asOf:now}});assert.equal(r.qualification.eligible,true);assert.deepEqual(r.context,{proofRequired:true,maxAnswerBytes:8192});const a=await grantAndObserve(h,r);assert.equal(a.selected,true);assert.equal(a.actualMeasurement.accepted,true);assert.equal(a.classification,'BENEFIT');assert.deepEqual((await h.readState()).claims,state.claims);
+ const report=h.snapshot(),row=report.history.find(e=>e.type==='ROUND');assert.deepEqual(row.plan,[t]);assert.equal(replayLearningHistory(report),true);
+ const wrong=structuredClone(report);wrong.history.find(e=>e.type==='ROUND').grounding.witness.state_sha256='0'.repeat(64);assert.equal(replayLearningHistory(rehash(wrong)),false);}finally{await h.close();}}
+ // Bound the reference: do not infer missing support from ambiguity or
+ // silently accept contradictory or stale source semantics.
+ const ambiguous=addGraph(initialState(principal,session),'amb',[['a','b','f'],['b','z','g'],['a','c','h'],['c','z','i'],['a','d','j'],['d','z','k']]);assert.throws(()=>deriveGroundedTask(namedTask('amb','amb'),ambiguous,now),/GROUND_AMBIGUOUS_PROOF/);assert.equal(deriveGroundedTask(namedTask('amb','amb',false),ambiguous,now).task.expected.path,null);
+ const unsupported=addEvidence(s,{claimId:'contrary',statement:'In model chain, a does not depend on w.',sourceId:'contrary',sourceFingerprint:sha('contrary'),observedAt:now},principal,session).state;assert.throws(()=>deriveGroundedTask(spec,unsupported,now),/GROUND_UNSUPPORTED_CLAIM/);
+ const noncanonical=addEvidence(s,{claimId:'noncanonical',statement:'In Model chain, a depends on z.',sourceId:'noncanonical',sourceFingerprint:sha('noncanonical'),observedAt:now},principal,session).state;assert.throws(()=>deriveGroundedTask(spec,noncanonical,now),/GROUND_UNSUPPORTED_CLAIM/);
+ const contested=addEvidence(s,{claimId:'chain-c3',statement:'In model chain, a depends on w.',sourceId:'opposes',sourceFingerprint:sha('opposes'),relation:'CONTRADICT',observedAt:now},principal,session).state;assert.throws(()=>deriveGroundedTask(spec,contested,now),/GROUND_UNSUPPORTED_CLAIM/);
+ assert.throws(()=>deriveGroundedTask({...spec,maxAnswerBytes:0},s,now),/LEARNING_ANSWER_BUDGET/);assert.throws(()=>deriveGroundedTask(spec,s,'2020-01-01T00:00:00Z'),/GROUND_UNSUPPORTED_SOURCE/);
+ console.log('GROUNDED_CRITERION '+JSON.stringify({before:before.task.expected,after:after.task.expected,operatorBudget:after.task.maxAnswerBytes}));
+});
+test('Grounded convergence bounded matched policy study and economical veto',async()=>{
+ const seed=studySeed(),specs=[namedTask('chain','study-1'),namedTask('concise','study-2',false,280),namedTask('cycle','study-3',true,8192,true),namedTask('fork','study-4',false,280),namedTask('shared','study-5'),namedTask('tight','study-6',false,280,true)];
+ const tasks=specs.map(x=>deriveGroundedTask(x,seed,now).task);assert.deepEqual(tasks.map(t=>t.expected.path),[['a','w','z'],null,['a','c','d','z'],null,['a','p','b','z'],null]);
+ const rounds=await Promise.all(tasks.map((_,i)=>data('study'+i)));const records={};
+ for(const mode of ['fixed-off','fixed-on','coarse','contextual','economical']){
+  const start=performance.now(),cpu=process.cpuUsage(),rows=[];let state=structuredClone(seed),h=null,opens=0,comparisons=0,checkpointBytes=0,checkpointWallMs=0;
+  try{if(!mode.startsWith('fixed'))h=createRecurrentLocalLearning({principal,session,state,contextual:mode!=='coarse',economy:mode==='economical'});
+   for(const [i,t] of tasks.entries()){
+    const d=rounds[i];let outcome;
+    if(h){const r=await h.startRound({...d,tasks:[t]});opens++;if(r.mayRequestGrant)await h.authorize(grant(r.qualification));outcome=await h.observe(i%2?'mcp':'chat');if(outcome.comparison!=='VETO_BASELINE_ONLY'){opens++;comparisons++;}state=await h.readState();}
+    else{const rt=await openAdaptiveLocalRuntime({principal,session,state,...d});opens++;try{assert.equal(rt.qualification.eligible,true);if(mode==='fixed-on')await rt.authorize(grant(rt.qualification));const a=await rt.turn(i%2?'mcp':'chat',{text:t.text,requestId:t.requestId});state=await rt.readState();const e=t.expected,answer=a.result.answer,it=t.language==='it';const semantic=answer.startsWith(it?'Nel modello dichiarato esiste una derivazione supportata.':'In the stated model a supported derivation exists.')&&answer.includes(it?'la derivazione resta supportata':'the derivation remains supported')&&answer.includes(it?'Nessuna fonte e stata realmente revocata.':'No source was actually revoked.')&&answer.includes(it?'Nessuna verita esterna attestata.':'No external truth attested.')&&(e.path===null||answer.includes((it?'Percorso: ':'Path: ')+e.path.join(' -> ')+'.'));const bytes=Buffer.byteLength(answer);outcome={selected:a.selected,result:a.result,actualMeasurement:{accepted:semantic&&bytes<=t.maxAnswerBytes,bytes}};}finally{await rt.close();}}
+    assert.equal(state.turns,seed.turns+i+1);assert.deepEqual(state.claims,seed.claims);rows.push({accepted:outcome.actualMeasurement.accepted,selected:outcome.selected,answer:outcome.result.answer,comparison:outcome.comparison??null});
+   }
+   if(h){const report=h.snapshot();assert.equal(replayLearningHistory(report),true);assert.equal(assessScopedConvergence(report).decision,mode==='coarse'?'REPLAN':'STOP_SCOPED');assert.equal(assessScopedConvergence(report).authority,0);if(mode!=='coarse'){const at=performance.now(),saved=await h.checkpoint();checkpointBytes=Buffer.byteLength(JSON.stringify(saved.checkpoint));const recovered=createRecurrentLocalLearning({principal,session,contextual:true,economy:mode==='economical',checkpoint:saved.checkpoint,expectedCheckpointSha256:saved.checkpoint_sha256});try{assert.deepEqual(await recovered.readState(),state);assert.equal(assessScopedConvergence(recovered.snapshot()).decision,'STOP_SCOPED');}finally{await recovered.close();}checkpointWallMs=Math.round(performance.now()-at);}if(mode==='economical'){const fake=structuredClone(report),e=fake.history.find(x=>x.type==='OBSERVATION'&&x.selected);e.comparison='VETO_BASELINE_ONLY';assert.equal(replayLearningHistory(rehash(fake)),false);const f=structuredClone(report),v=f.history.find(x=>x.comparison==='VETO_BASELINE_ONLY');assert.ok(v);v.baseline.answer+='x';assert.equal(replayLearningHistory(rehash(f)),false);}}
+  }finally{if(h)await h.close();}
+  const usage=process.cpuUsage(cpu);records[mode]={accepted:rows.filter(r=>r.accepted).length,opens,comparisons,checkpointBytes,checkpointWallMs,wallMs:Math.round(performance.now()-start),cpuMs:Math.round((usage.user+usage.system)/1000),rows,state};
+ }
+ assert.deepEqual(Object.fromEntries(Object.entries(records).map(([k,v])=>[k,v.accepted])),{'fixed-off':3,'fixed-on':3,coarse:3,contextual:5,economical:5});
+ assert.deepEqual(records.contextual.rows.map(({comparison,...r})=>r),records.economical.rows.map(({comparison,...r})=>r));assert.deepEqual(records.contextual.state,records.economical.state);
+ assert.equal(records.contextual.comparisons,6);assert.equal(records.economical.comparisons,4);assert.equal(records.contextual.opens,12);assert.equal(records.economical.opens,10);assert.equal(records.economical.rows.filter(r=>r.comparison==='VETO_BASELINE_ONLY').length,2);
+ assert.deepEqual(records.economical.rows.slice(2).map(r=>r.accepted),[true,true,true,true]);
+ console.log('CONVERGENCE_STUDY '+JSON.stringify(Object.fromEntries(Object.entries(records).map(([k,{rows,state,...v}])=>[k,v]))));
+});
+
+test('Grounded economical skip is limited to already vetoed contexts',async()=>{
+ const s=studySeed(),h=createRecurrentLocalLearning({principal,session,state:s,contextual:true,economy:true});
+ try{
+  const a=deriveGroundedTask(namedTask('chain','small-1'),s,now).task,b=deriveGroundedTask(namedTask('concise','small-2',false,280),s,now).task,c=deriveGroundedTask(namedTask('fork','small-3',false,280),s,now).task;
+  for(const [i,t] of [a,b,c].entries()){
+   const r=await h.startRound({...await data('small'+i),tasks:[t]});if(i<2)await h.authorize(grant(r.qualification));else assert.equal(r.mayRequestGrant,false);
+   let x;await assert.doesNotReject(async()=>{x=await h.observe('chat');});assert.equal(x.comparison,i===2?'VETO_BASELINE_ONLY':'MATCHED_EXECUTED');assert.equal(x.selected,i<2);assert.equal(x.actualMeasurement.accepted,i!==1);
+  }
+  const report=h.snapshot();assert.equal(replayLearningHistory(report),true);assert.equal(assessScopedConvergence(report).reason,'INSUFFICIENT_ACCEPTED_TAIL');
+ const fake=structuredClone(report);fake.history.find(e=>e.type==='OBSERVATION'&&e.selected).comparison='VETO_BASELINE_ONLY';assert.equal(replayLearningHistory(rehash(fake)),false);assert.equal(assessScopedConvergence(fake).reason,'INVALID_OR_UNSUPPORTED_HISTORY');
+ const pending=deriveGroundedTask(namedTask('cycle','small-4'),s,now).task;await h.startRound({...await data('small3'),tasks:[pending]});assert.equal(assessScopedConvergence(h.snapshot()).reason,'UNFINISHED_PLAN');
+ }finally{await h.close();}
+});
+test('Grounded criteria and economy physical source lesions',()=>{
+ const root=fileURLToPath(new URL('../',import.meta.url)),source=join(root,'scripts/adaptive-recurrent-learning.mjs'),original=readFileSync(source,'utf8'),criteria='criterion revision',economy='economical skip';
+ const attacks=[['withdrawal','solve(edges.filter(e=>e.family!==family))','solve(edges)',criteria],['contrary','must(p&&c.contradictions.length===0,','must(p,',criteria],['ambiguous','must(!needsPath||residual.length===1&&residual[0].length<=16,','must(!needsPath||residual.length>=1&&residual[0].length<=16,',criteria],['budget','plan([{...rest,expected}],[],[])[0]','plan([{...rest,maxAnswerBytes:8192,expected}],[],[])[0]',criteria],['always-compare','const skipComparison=economy&&','const skipComparison=false&&',economy],['always-skip',"const skipComparison=economy&&(knowledge.get(c.key)?.status==='SUSPENDED'||unsafe.has(c.ruleKey));",'const skipComparison=economy;',economy],['replay-skip',"if(row.comparison==='VETO_BASELINE_ONLY')must(!row.selected&&(memory.get(key)?.status==='SUSPENDED'||unsafe.has(ruleKey))&&sha(row.baseline)===sha(row.actual),'LEARNING_COMPARISON_BINDING');",'',economy],['grounded-state',"if(grounding)must(grounding.witness.state_sha256===row.input_receipt_state_sha256,'GROUND_REPLAY_STATE');",'',criteria],['stop-tail',"if(tail.length!==4||tail.some(o=>o.actual.measurement.accepted!==true))return out('REPLAN','INSUFFICIENT_ACCEPTED_TAIL');",'',economy],['stop-unfinished',"if(rounds.some(r=>obs.filter(o=>o.round===r.round).length!==r.plan.length))return out('REPLAN','UNFINISHED_PLAN');",'',economy]];
+ const run=(pattern,file)=>{const env={...process.env};delete env.NODE_TEST_CONTEXT;delete env.IKANT_LEARNING_TEST_MODULE;if(file)env.IKANT_LEARNING_TEST_MODULE=pathToFileURL(file).href;return spawnSync(process.execPath,['--test','--test-name-pattern=Grounded '+pattern,fileURLToPath(import.meta.url)],{env,encoding:'utf8',timeout:60000});};
+ for(const pattern of [criteria,economy]){const green=run(pattern);assert.equal(green.status,0,green.stdout+green.stderr);}
+ for(const [id,from,to,pattern] of [...attacks,['equivalent','edges.length<=128','128>=edges.length',criteria]]){assert.equal(original.split(from).length,2,id);const p=join(root,'scripts/.grounded-'+process.pid+'-'+id+'.mjs');try{writeFileSync(p,original.replace(from,()=>to),{flag:'wx'});execFileSync(process.execPath,['--check',p]);const red=run(pattern,p);if(id==='equivalent')assert.equal(red.status,0,red.stdout+red.stderr);else assert.ok(!red.error&&red.status===1&&red.stdout.includes('AssertionError')&&/# fail [1-9]/.test(red.stdout),'SURVIVOR '+id+' '+red.stdout+red.stderr);console.log('GROUNDED_PHYSICAL '+id+' '+(id==='equivalent'?'PRESERVED':'KILLED'));}finally{unlinkSync(p);}}
+ for(const pattern of [criteria,economy])assert.equal(run(pattern).status,0,'restoration '+pattern);assert.equal(readFileSync(source,'utf8'),original);
+});
+
+// Exhaustive finite reference check; synthetic graphs, not native turns.
+test('Grounded finite reference agrees with independent breadth first oracle',()=>{
+ const nodes=['a','b','c','z'],possible=nodes.flatMap(a=>nodes.filter(b=>a!==b).map(b=>[a,b])),f='a'.repeat(64),g='b'.repeat(64);
+ const spec={text:'In transitive model fixture, does a depend on z? Without source family '+f+'.',requestId:'finite',language:'en',proofRequired:true,maxAnswerBytes:280};
+ function bfs(es){const d=new Map([['a',0]]),cnt=new Map([['a',1]]),paths=new Map([['a',['a']]]),q=['a'];for(let i=0;i<q.length;i++){const a=q[i];for(const b of new Set(es.filter(e=>e[0]===a).map(e=>e[1]))){if(!d.has(b)){d.set(b,d.get(a)+1);cnt.set(b,cnt.get(a));paths.set(b,[...paths.get(a),b]);q.push(b);}else if(d.get(b)===d.get(a)+1)cnt.set(b,cnt.get(b)+cnt.get(a));}}return {count:cnt.get('z')??0,path:paths.get('z')??null};}
+ let checked=0,ambiguous=0;
+ for(let scheme=0;scheme<2;scheme++)for(let mask=0;mask<4096;mask++){
+  const es=possible.flatMap(([a,b],i)=>mask&(1<<i)?[[a,b,scheme===0?(i%2?g:f):(a==='a'&&b==='z'?f:g)]]:[]);
+  const state={scope:principal+':'+session,claims:Object.fromEntries(es.map(([a,b,family],i)=>['c'+i,{statement:'In model fixture, '+a+' depends on '+b+'.',contradictions:[],supports:[{sourceType:'user',sourceFingerprint:family,familyKey:'sha256:'+family,observedAt:now,key:'e'+i}]}])),revokedSourceFingerprints:[],revokedSourceAliases:[]};
+  const base=bfs(es),res=base.count&&es.some(e=>e[2]===f)?bfs(es.filter(e=>e[2]!==f)):null;
+  for(const proofRequired of [false,true]){checked++;if(proofRequired&&res&&res.count>1){ambiguous++;assert.throws(()=>deriveGroundedTask({...spec,proofRequired},state,now),/GROUND_AMBIGUOUS_PROOF/);continue;}
+   const v=deriveGroundedTask({...spec,proofRequired},state,now);
+   assert.deepEqual(v.task.expected,{status:base.count?'DERIVED':'UNKNOWN',outcome:res===null?'NOT_QUALIFIABLE':res.count?'DERIVED':'UNKNOWN',path:proofRequired&&res?.count?res.path:null});
+   assert.equal(v.task.maxAnswerBytes,280);assert.equal(v.witness.base_paths,base.count);assert.equal(v.witness.residual_paths,res?.count??null);
+  }
+ }
+ assert.equal(checked,16384);assert.equal(ambiguous,128);console.log('GROUNDED_FINITE '+JSON.stringify({checked,ambiguous,kind:'SYNTHETIC_REFERENCE_NOT_NATIVE'}));
+});
