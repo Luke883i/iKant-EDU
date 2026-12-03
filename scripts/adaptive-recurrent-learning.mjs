@@ -138,6 +138,16 @@ export function createRecurrentLocalLearning({principal,session,state,contextual
   readState:()=>serial(async()=>current?current.runtime.readState():structuredClone(seed)),
   snapshot:()=>snapshot(),
   checkpoint:()=>serial(async()=>{await guard();must(contextual,'LEARNING_CHECKPOINT_MODE');const report=snapshot(),state=current?await current.runtime.readState():structuredClone(seed);must(replayLearningHistory(report)&&checkpointBound(report,state),'LEARNING_CHECKPOINT_STATE');const checkpoint={schema:'ikant-contextual-learning-checkpoint/1',source:own,adoption:pin,report,state};return structuredClone({checkpoint,checkpoint_sha256:sha(checkpoint)});}),
+  // Consume the existing recommendation without transferring a grant.
+  settle:()=>serial(async()=>{
+   await guard();must(contextual&&current&&current.index===current.planned.length,'LEARNING_SETTLEMENT_SCOPE');
+   const report=snapshot(),state=await current.runtime.readState();
+   must(replayLearningHistory(report)&&checkpointBound(report,state),'LEARNING_SETTLEMENT_STATE');
+   const assessment=assessScopedConvergence(report);
+   const checkpoint={schema:'ikant-contextual-learning-checkpoint/1',source:own,adoption:pin,report,state};
+   seed=structuredClone(state);await stop();
+   return structuredClone({status:'SETTLED',assessment,checkpoint,checkpoint_sha256:sha(checkpoint),authority:0,external:'BLOCKED_EXTERNAL'});
+  }),
   revoke:()=>serial(async()=>{must(current,'LEARNING_NO_ROUND');try{if(current.probe)await current.probe.revoke();}finally{await current.runtime.revoke();}return {status:'REVOKED',authority:0};}),
   close:()=>serial(async()=>{try{await stop();}finally{closed=true;}})
  });

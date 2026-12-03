@@ -382,3 +382,57 @@ test('Economy physical lesions distinguish skipped work from forged comparison',
  for(const [id,path,from,to,pattern,expected] of attacks){const source=readFileSync(path,'utf8');assert.equal(source.split(from).length,2,id);const mutant=join(root,'scripts/.economy-'+process.pid+'-'+id+'.mjs');try{writeFileSync(mutant,source.replace(from,()=>to),{flag:'wx'});execFileSync(process.execPath,['--check',mutant]);const env={...process.env};delete env.NODE_TEST_CONTEXT;delete env.IKANT_LEARNING_TEST_MODULE;delete env.IKANT_ECONOMY_ADOPTION_MODULE;env[path===controller?'IKANT_LEARNING_TEST_MODULE':'IKANT_ECONOMY_ADOPTION_MODULE']=pathToFileURL(mutant).href;const r=spawnSync(process.execPath,['--test','--test-name-pattern=Economy '+pattern,fileURLToPath(import.meta.url)],{env,encoding:'utf8',timeout:60000});assert.ok(!r.error,id);if(expected){assert.equal(r.status,1,id+' survived');assert.match(r.stdout,expected,id+' wrong failure');}else assert.equal(r.status,0,r.stdout+r.stderr);console.log('ECONOMY_PHYSICAL '+id+' '+(expected?'KILLED':'PRESERVED'));}finally{unlinkSync(mutant);}}
  assert.equal(readFileSync(controller,'utf8'),original);assert.equal(readFileSync(adapter,'utf8'),adapterOriginal);
 });
+
+// 5.E.6: consume the existing stop/replan oracle on real workers.
+async function assertSettled(h,expected,qualification){
+ const state=await h.readState(),report=h.snapshot(),before=await h.checkpoint(),s=await h.settle();
+ assert.equal(s.status,'SETTLED');assert.equal(s.assessment.decision,expected,'settlement decision');
+ assert.deepEqual(s.assessment,assessScopedConvergence(report));assert.equal(s.authority,0);assert.equal(s.external,'BLOCKED_EXTERNAL');
+ assert.deepEqual(s.checkpoint,before.checkpoint);assert.equal(s.checkpoint_sha256,before.checkpoint_sha256);
+ assert.deepEqual(h.snapshot(),report);assert.deepEqual(await h.readState(),state,'settlement state continuity');
+ await assert.rejects(h.observe('chat'),/LEARNING_NO_PLANNED_TASK/);
+ await assert.rejects(h.authorize(grant(qualification)),/LEARNING_SUSPENDED/);
+ await assert.rejects(h.settle(),/LEARNING_SETTLEMENT_SCOPE/,'settlement must retire worker');
+ return s;
+}
+test('Settlement native convergence: replan, restore, stop and explicit fresh round',async()=>{
+ const initial=addGraph(studySeed(),'novel',targetEdges),specs=[namedTask('chain','settle-1'),namedTask('concise','settle-2',false,280),namedTask('cycle','settle-3',true,8192,true),namedTask('fork','settle-4',false,280),namedTask('shared','settle-5'),namedTask('tight','settle-6',false,280,true)];
+ let h=createRecurrentLocalLearning({principal,session,state:initial,contextual:true,economy:true}),last;
+ try{
+  for(const [i,spec] of specs.entries()){
+   const r=await h.startRound({...await data('settle'+i),grounded:{spec,asOf:now}});last=r.qualification;
+   if(r.mayRequestGrant)await h.authorize(grant(last));const x=await h.observe(i%2?'mcp':'chat');assert.equal(x.actualMeasurement.accepted,i!==1);
+   if(i===1){const s=await assertSettled(h,'REPLAN',last);await h.close();h=createRecurrentLocalLearning({principal,session,contextual:true,economy:true,checkpoint:s.checkpoint,expectedCheckpointSha256:s.checkpoint_sha256});await assert.rejects(h.authorize(grant(last)),/LEARNING_SUSPENDED/);assert.deepEqual(await h.readState(),s.checkpoint.state);}
+  }
+  const stopped=await assertSettled(h,'STOP_SCOPED',last);assert.equal(stopped.checkpoint.state.turns,initial.turns+6);assert.deepEqual(stopped.checkpoint.state.claims,initial.claims);
+  await h.close();h=createRecurrentLocalLearning({principal,session,contextual:true,economy:true,checkpoint:stopped.checkpoint,expectedCheckpointSha256:stopped.checkpoint_sha256});
+  await assert.rejects(h.authorize(grant(last)),/LEARNING_SUSPENDED/);assert.equal(assessScopedConvergence(h.snapshot()).decision,'STOP_SCOPED');
+  const r=await h.startRound({...await data('settlefresh'),grounded:{spec:namedTask('novel','settle-7'),asOf:now}});
+  await assert.rejects(h.authorize(grant(last)),/ADOPTION_GRANT_REJECTED/);const next=await h.observe('mcp');assert.equal(next.selected,false);assert.equal(next.actualMeasurement.accepted,false);
+  const replan=await assertSettled(h,'REPLAN',r.qualification);assert.equal(replan.checkpoint.state.turns,initial.turns+7);assert.equal(replayLearningHistory(replan.checkpoint.report),true);
+  console.log('SETTLEMENT_NATIVE REPLAN -> restore -> STOP_SCOPED -> fresh ungranted REPLAN; 7 observations');
+ }finally{await h.close();}
+});
+test('Settlement native scope: incomplete plan cannot settle; semantic veto survives restore',async()=>{
+ const h=createRecurrentLocalLearning({principal,session,state:seed(),contextual:true,economy:true});
+ try{
+  const a=task(0,'settle-incomplete'),b=task(1,'settle-rest');const q=await h.startRound({...await data('settlepartial'),tasks:[a,b]});
+  await h.authorize(grant(q.qualification));await h.observe('chat');const before=await h.readState(),report=h.snapshot();
+  await assert.rejects(h.settle(),/LEARNING_SETTLEMENT_SCOPE/,'unfinished plan must not settle');assert.deepEqual(await h.readState(),before);assert.deepEqual(h.snapshot(),report);
+  await h.observe('mcp');await assertSettled(h,'REPLAN',q.qualification);
+ }finally{await h.close();}
+ const v=createRecurrentLocalLearning({principal,session,state:rehabSeed(),contextual:true,economy:true});
+ try{
+  const t=deriveGroundedTask(namedTask('wrong','settle-veto'),await v.readState(),now).task;t.expected.path=['a','z'];
+  const r=await v.startRound({...await data('settleveto'),tasks:[t]});const x=await grantAndObserve(v,r);assert.equal(x.globalBlocked,true);assert.equal(x.actualMeasurement.semantic,false);
+  const s=await assertSettled(v,'REPLAN',r.qualification);assert.equal(s.assessment.reason,'SEMANTIC_VETO');
+  const restored=createRecurrentLocalLearning({principal,session,contextual:true,economy:true,checkpoint:s.checkpoint,expectedCheckpointSha256:s.checkpoint_sha256});
+  try{const q=await restored.startRound({...await data('settleblocked'),grounded:{spec:namedTask('other','settleblocked'),asOf:now}});assert.equal(q.globalBlocked,true);assert.equal(q.mayRequestGrant,false);await assert.rejects(restored.authorize(grant(q.qualification)),/LEARNING_SUSPENDED/);const b=await restored.observe('chat');assert.equal(b.selected,false);assert.equal(b.comparison,'VETO_BASELINE_ONLY');assert.equal((await assertSettled(restored,'REPLAN',q.qualification)).assessment.reason,'SEMANTIC_VETO');}finally{await restored.close();}
+ }finally{await v.close();}
+});
+test('Settlement physical lesions distinguish stop from a report-only recommendation',()=>{
+ const root=fileURLToPath(new URL('../',import.meta.url)),source=join(root,'scripts/adaptive-recurrent-learning.mjs'),original=readFileSync(source,'utf8');
+ const attacks=[['unfinished',"current.index===current.planned.length,'LEARNING_SETTLEMENT_SCOPE'","true,'LEARNING_SETTLEMENT_SCOPE'",'scope',/unfinished plan must not settle/],['retire','seed=structuredClone(state);await stop();','seed=structuredClone(state);','convergence',/settlement must retire worker|Missing expected rejection/],['continuity','seed=structuredClone(state);await stop();','await stop();','convergence',/settlement state continuity/],['false-stop','const assessment=assessScopedConvergence(report);',"const assessment={...assessScopedConvergence(report),decision:'STOP_SCOPED'};",'scope',/settlement decision/],['neutral',"current.index===current.planned.length,'LEARNING_SETTLEMENT_SCOPE'","current.planned.length===current.index,'LEARNING_SETTLEMENT_SCOPE'",'scope',null]];
+ for(const [id,from,to,pattern,expected] of attacks){assert.equal(original.split(from).length,2,id);const p=join(root,'scripts/.settlement-'+process.pid+'-'+id+'.mjs');try{writeFileSync(p,original.replace(from,()=>to),{flag:'wx'});execFileSync(process.execPath,['--check',p]);const env={...process.env};delete env.NODE_TEST_CONTEXT;env.IKANT_LEARNING_TEST_MODULE=pathToFileURL(p).href;const r=spawnSync(process.execPath,['--test','--test-name-pattern=Settlement native '+pattern,fileURLToPath(import.meta.url)],{env,encoding:'utf8',timeout:60000});assert.ok(!r.error,id);if(expected){assert.equal(r.status,1,id+' survived');assert.match(r.stdout,expected,id+' wrong failure');}else assert.equal(r.status,0,r.stdout+r.stderr);console.log('SETTLEMENT_PHYSICAL '+id+' '+(expected?'KILLED':'PRESERVED'));}finally{unlinkSync(p);}}
+ assert.equal(readFileSync(source,'utf8'),original);
+});

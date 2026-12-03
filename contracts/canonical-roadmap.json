@@ -1229,11 +1229,11 @@
       "schema": "ikant-roadmap-convergence/1",
       "scope": "LOCAL_ENGINEERING_ROUTE_NOT_GLOBAL_ACCEPTANCE",
       "anchor": {
-        "main_head": "a86feb58f737ae391e7dce8c174a366691a8ae0a",
-        "main_tree": "ef1c65c824698e5650a3d9d810bd9d9eec72b172",
-        "native_candidate": "237330976b621a11aa82dc016b99261ed6af724b",
-        "native_run": 47196033082,
-        "merge_pr": 104
+        "main_head": "e355520807d3db552503710385c15b76090614b3",
+        "main_tree": "1ab169450eba987e433d015e72389c135aa5f7e2",
+        "native_candidate": "0f6b97deb8041672491421b8e01858185ab975b3",
+        "native_run": 47202801309,
+        "merge_pr": 105
       },
       "next": "ADAPTIVE_CONVERGENCE",
       "local_phase": "ADAPTIVE_ADMISSION",
@@ -1308,7 +1308,7 @@
           "phase": "5.E",
           "title": "Generalizzazione e convergenza del ciclo",
           "status": "PROPOSED",
-          "exit": "AND: PR99-101 qualified bounded contextual recovery, criterion revision, five-arm comparison, veto economy and reassessment in one dependency grammar; no permission. PR103 documentary reference PASS_SCOPED. PR104 merged with 20/20 final candidate workflow runs green on identical main tree; 5.E.4 PARTIAL, typed adaptive transfer I07 and independent value I08 remain open. 5.E.5 PARTIAL: opt-in economical controller retains actual matched comparisons but eliminates duplicate strategy synthesis and held-out qualification in the never-granted comparator. Native whole-worker parity, cost and physical oracles in test/adaptive-recurrent-learning.test.mjs; final CI pending. Full marginal faculty economy, broader domains and integrated convergence remain open. KEEP ADAPTIVE_CONVERGENCE; no productive admission."
+          "exit": "AND: PR99-101 qualified bounded contextual recovery, criterion revision, five-arm comparison, veto economy and reassessment in one dependency grammar; no permission. PR103 documentary reference PASS_SCOPED. PR104 merged: 5.E.4 PARTIAL, typed adaptive transfer I07 and independent value I08 remain open. PR105 merged with 20/20 final candidate workflow runs green on identical main tree: 5.E.5 PARTIAL, comparator economy qualified within local scope; integral faculty economy C08 and independent value C09 remain open. 5.E.6 PARTIAL: existing replayed STOP_SCOPED or REPLAN recommendation now supports explicit local settlement, worker retirement and exact checkpoint continuity, with fresh authorized round required for new selection. Native scope, semantic veto and physical oracles in test/adaptive-recurrent-learning.test.mjs; candidate CI pending. Integrated generalization, full economy and independent convergence remain open. KEEP ADAPTIVE_CONVERGENCE; no productive admission."
         },
         {
           "id": "ARCHITECTURAL_CONTRACTION",
@@ -1409,7 +1409,7 @@
         "authority": 0,
         "global_acceptance": false,
         "external": "BLOCKED_EXTERNAL",
-        "status": "PARTIAL_LOCAL_EVIDENCE_CANDIDATE_CI_PENDING",
+        "status": "MERGED_SCOPED_INTEGRAL_ECONOMY_OPEN",
         "abstract_dod": "Perform only cognitive responsibilities with necessary or measured marginal value; preserve answer quality, provenance, authority, causal evidence and rollback while minimizing total observed resource cost including selection, qualification, replay and storage.",
         "engineering_dod": "MATCHED_ANSWER_AND_STATE AND OMIT_REDUNDANT_WORK AND RETAIN_NECESSARY_COMPARISONS AND AUTHORITY_DENIAL AND REAL_RESOURCE_COST AND PHYSICAL_FALSIFICATION AND EXACT_SOURCE_CI AND INTEGRAL_ECONOMY AND INDEPENDENT_VALUE",
         "scope": "LOCAL_OPT_IN_ADAPTIVE_COMPARATOR_ONLY",
@@ -1481,7 +1481,7 @@
             "id": "C07",
             "owner": "contracts/repository-simplification-decisions.json",
             "obligation": "Exact historical and active blobs, consumer checks, final authentic CI and rollback.",
-            "status": "CANDIDATE_CI_PENDING"
+            "status": "CANDIDATE_20_OF_20_CI_PASS_MAIN_CI_PENDING"
           },
           {
             "id": "C08",
@@ -1505,6 +1505,96 @@
         ],
         "next": "KEEP ADAPTIVE_CONVERGENCE: close 5.E.4 typed adaptive transfer and measure marginal faculty and joint-selector costs for 5.E.5 before integrated convergence.",
         "rollback": "Set economy=false to restore full comparator qualification; source rollback by reverting candidate and regenerating census. Checkpoints remain tied to exact controller bytes; no state migration or new grant."
+      },
+      "settlement_qualification": {
+        "schema": "ikant-adaptive-settlement-qualification/1",
+        "phase": "5.E.6",
+        "authority": 0,
+        "global_acceptance": false,
+        "external": "BLOCKED_EXTERNAL",
+        "status": "PARTIAL_LOCAL_EVIDENCE_CANDIDATE_CI_PENDING",
+        "abstract_dod": "Converge only from replayable, attributable actual cognitive outcomes with justified stopping or replanning, retire unnecessary workers and grants, preserve the state and negative evidence, and require fresh explicit authorization for further selection; never confuse bounded convergence with global acceptance.",
+        "engineering_dod": "REPLAYED_DECISION AND COMPLETE_CURRENT_PLAN AND EXACT_STATE_CONTINUITY AND WORKER_RETIREMENT AND FRESH_AUTHORIZATION AND VETO_PRESERVATION AND PHYSICAL_FALSIFICATION AND EXACT_SOURCE_CI AND INTEGRAL_CONVERGENCE AND INDEPENDENT_VALUE",
+        "scope": "LOCAL_CONTEXTUAL_CONTROLLER_EXPLICIT_SETTLEMENT_ONLY",
+        "historical_crosswalk": [
+          "E11",
+          "E12",
+          "E13",
+          "E14"
+        ],
+        "oracle": "test/adaptive-recurrent-learning.test.mjs",
+        "local_tree": "1ab169450eba987e433d015e72389c135aa5f7e2",
+        "local_evidence": {
+          "tests": 3,
+          "native_observations": 11,
+          "physical_killed": 4,
+          "neutral_preserved": 1,
+          "node": "22.16.0"
+        },
+        "leaves": [
+          {
+            "id": "S01",
+            "owner": "scripts/adaptive-recurrent-learning.mjs",
+            "obligation": "Consume existing replayed assessment; stop only on accepted repeated proof and concise outcomes, otherwise replan without new authority.",
+            "status": "LOCAL_TREE_PASS_SCOPED"
+          },
+          {
+            "id": "S02",
+            "owner": "scripts/adaptive-recurrent-learning.mjs",
+            "obligation": "Settle only after current plan completes with checkpoint bound to actual receipt and state; incomplete plan stays intact.",
+            "status": "LOCAL_TREE_PASS_SCOPED"
+          },
+          {
+            "id": "S03",
+            "owner": "scripts/adaptive-recurrent-learning.mjs",
+            "obligation": "Preserve exact state, report and checkpoint digest while retiring runtime and probe via existing stop; repeated settlement and old grant denied.",
+            "status": "LOCAL_TREE_PASS_SCOPED"
+          },
+          {
+            "id": "S04",
+            "owner": "test/adaptive-recurrent-learning.test.mjs",
+            "obligation": "Actual seven-turn trajectory REPLAN, restore, STOP_SCOPED, fresh ungranted REPLAN; no history or authorization silently carried to a new worker.",
+            "status": "LOCAL_TREE_PASS_SCOPED"
+          },
+          {
+            "id": "S05",
+            "owner": "test/adaptive-recurrent-learning.test.mjs",
+            "obligation": "Global semantic veto survives retirement, checkpoint restoration and next context; actual baseline-only economical comparison remains available.",
+            "status": "LOCAL_TREE_PASS_SCOPED"
+          },
+          {
+            "id": "S06",
+            "owner": "test/adaptive-recurrent-learning.test.mjs",
+            "obligation": "Four physical lesions rejected by semantic oracles, equivalent neutral preserved; original source bytes unchanged.",
+            "status": "LOCAL_TREE_PASS_SCOPED"
+          },
+          {
+            "id": "S07",
+            "owner": "contracts/repository-simplification-decisions.json",
+            "obligation": "Historical and active source pins, exact candidate native CI, consumer checks and rollback.",
+            "status": "CANDIDATE_CI_PENDING"
+          },
+          {
+            "id": "S08",
+            "owner": "contracts/adaptive-convergence-qualification.json",
+            "obligation": "Integrated E11-E13 convergence across completed interdomain I07 and full economy C08; no universal stop guarantee or automatic plan generation.",
+            "status": "OPEN"
+          },
+          {
+            "id": "S09",
+            "owner": "K5.VALUE",
+            "obligation": "Independent equal-information value, actual host integration and external acceptance E14, I08 and C09.",
+            "status": "BLOCKED_EXTERNAL"
+          }
+        ],
+        "limits": [
+          "One bounded dependency grammar and finite authored tasks, not mathematical convergence or proof of general intelligence.",
+          "Settlement requires completed current plan; an unfinished historical plan still blocks STOP_SCOPED. No automatic abandonment or plan generation.",
+          "Checkpoint is source-version-bound local evidence, not signed authorization or independent truth.",
+          "Explicit operator invocation required; existing non-settled behavior remains unchanged. 5.E.4 and 5.E.5 AND leaves remain open."
+        ],
+        "next": "KEEP ADAPTIVE_CONVERGENCE: qualify exact candidate CI, then close I07 and C08 with integrated held-out convergence and independent controls; only then reassess full 5.E.",
+        "rollback": "Do not invoke settle to retain existing lifecycle; revert candidate and regenerate census for source rollback. Existing checkpoint version pin remains mandatory."
       }
     }
   }

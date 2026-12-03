@@ -1,14 +1,14 @@
 {
   "schema": "ikant-roadmap-reconciliation/1",
-  "base_head": "a86feb58f737ae391e7dce8c174a366691a8ae0a",
-  "benchmark_blob": "b6017fb5805d028f430050e65c3ed2dd42c45aa7",
-  "candidate_blob": "d455c686d30d77152e65865930e96fbb878e61d3",
+  "base_head": "e355520807d3db552503710385c15b76090614b3",
+  "benchmark_blob": "d455c686d30d77152e65865930e96fbb878e61d3",
+  "candidate_blob": "5d0b18c6423b3d38c9244c71e385e9e88f9aa8fd",
   "source_status": "SESSION_PROPOSAL_REPORTED",
-  "origin": "Owner selects 5.E.5 after authentic PR104 merge; 5.E.4 remains partial. Partial session projection preserves actual priorities, not private chat synchronization.",
+  "origin": "Owner selects 5.E.6 after authentic PR105 merge; 5.E.4 and 5.E.5 remain partial. Partial session projection preserves actual priorities, not private chat synchronization.",
   "authority": "PROPOSAL_ONLY_NO_APPROVAL",
   "relay": "REQUIRED_NOT_ATTESTED",
-  "selected": "COGNITIVE_ECONOMY",
-  "next_action": "KEEP ADAPTIVE_CONVERGENCE: qualify exact candidate CI; close 5.E.4 typed adaptive transfer and measure marginal faculty and joint-selector costs for 5.E.5 before integrated convergence.",
+  "selected": "COGNITIVE_SETTLEMENT",
+  "next_action": "KEEP ADAPTIVE_CONVERGENCE: qualify exact candidate CI, close typed adaptive transfer I07 and full marginal economy C08, then re-evaluate integrated E11-E14 convergence and independent acceptance.",
   "session": {
     "global": [
       {
@@ -61,7 +61,7 @@
       },
       {
         "id": "ADAPTIVE_ADMISSION",
-        "status": "PARTIAL_PR104_MERGED_INTERDOMAIN_OPEN_ECONOMY_COMPARATOR_CANDIDATE"
+        "status": "PARTIAL_PR105_MERGED_INTERDOMAIN_AND_ECONOMY_OPEN_SETTLEMENT_CANDIDATE"
       },
       {
         "id": "DOCUMENTATION_GOVERNANCE",
@@ -91,11 +91,21 @@
       {
         "id": "COGNITIVE_ECONOMY",
         "title": "5.E.5 total cognitive economy",
-        "status": "PARTIAL_LOCAL_EVIDENCE_CANDIDATE_CI_PENDING",
+        "status": "MERGED_SCOPED_INTEGRAL_ECONOMY_OPEN",
         "needs": [
           "INTERDOMAIN_TRANSFER"
         ],
         "positive": "Separate authorized reversible comparator economy slice; retain actual matched answers and measure entire local resource cost. Full faculty economy and I07 remain open."
+      },
+      {
+        "id": "COGNITIVE_SETTLEMENT",
+        "title": "5.E.6 explicit stop and replan settlement",
+        "status": "PARTIAL_LOCAL_EVIDENCE_CANDIDATE_CI_PENDING",
+        "needs": [
+          "INTERDOMAIN_TRANSFER",
+          "COGNITIVE_ECONOMY"
+        ],
+        "positive": "Consume replayed bounded stop or replan recommendation, retire workers, preserve checkpoint and veto, require fresh explicit grant. I07 and C08 remain open."
       },
       {
         "id": "ARCHITECTURAL_CONTRACTION",
@@ -104,7 +114,8 @@
           "DOCUMENTATION_GOVERNANCE",
           "DOCUMENTARY_COGNITION",
           "INTERDOMAIN_TRANSFER",
-          "COGNITIVE_ECONOMY"
+          "COGNITIVE_ECONOMY",
+          "COGNITIVE_SETTLEMENT"
         ]
       },
       {
@@ -266,6 +277,10 @@
       },
       {
         "id": "SESSION_ONLY:LOCAL:COGNITIVE_ECONOMY",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:LOCAL:COGNITIVE_SETTLEMENT",
         "fields": []
       },
       {
@@ -491,6 +506,10 @@
         "fields": []
       },
       {
+        "id": "SESSION_ONLY:LOCAL:COGNITIVE_SETTLEMENT",
+        "fields": []
+      },
+      {
         "id": "DIFF:LOCAL:COGNITIVE_UTILITY",
         "fields": [
           "covers",
@@ -564,10 +583,10 @@
       "$.roadmap_alignment.convergence.anchor.merge_pr",
       "$.roadmap_alignment.convergence.anchor.native_candidate",
       "$.roadmap_alignment.convergence.anchor.native_run",
-      "$.roadmap_alignment.convergence.economy_qualification",
-      "$.roadmap_alignment.convergence.interdomain_qualification.leaves",
-      "$.roadmap_alignment.convergence.interdomain_qualification.status",
-      "$.roadmap_alignment.convergence.route"
+      "$.roadmap_alignment.convergence.economy_qualification.leaves",
+      "$.roadmap_alignment.convergence.economy_qualification.status",
+      "$.roadmap_alignment.convergence.route",
+      "$.roadmap_alignment.convergence.settlement_qualification"
     ]
   },
   "dispositions": [
@@ -575,265 +594,266 @@
       "id": "DIFF:GLOBAL:K0",
       "action": "KEEP_GAP",
       "reason": "The actual partial session proposal does not reproduce the full canonical owner, historical gate or crosswalk; retain both explicitly.",
-      "evidence": "PR104 exact merge tree and 20/20 candidate CI; local economical comparator and canonical convergence overlay."
+      "evidence": "PR105 exact merge tree and 20/20 candidate CI; local explicit settlement and canonical convergence overlay."
     },
     {
       "id": "DIFF:GLOBAL:K1",
       "action": "KEEP_GAP",
       "reason": "The actual partial session proposal does not reproduce the full canonical owner, historical gate or crosswalk; retain both explicitly.",
-      "evidence": "PR104 exact merge tree and 20/20 candidate CI; local economical comparator and canonical convergence overlay."
+      "evidence": "PR105 exact merge tree and 20/20 candidate CI; local explicit settlement and canonical convergence overlay."
     },
     {
       "id": "DIFF:GLOBAL:K2",
       "action": "KEEP_GAP",
       "reason": "The actual partial session proposal does not reproduce the full canonical owner, historical gate or crosswalk; retain both explicitly.",
-      "evidence": "PR104 exact merge tree and 20/20 candidate CI; local economical comparator and canonical convergence overlay."
+      "evidence": "PR105 exact merge tree and 20/20 candidate CI; local explicit settlement and canonical convergence overlay."
     },
     {
       "id": "DIFF:GLOBAL:K3",
       "action": "KEEP_GAP",
       "reason": "The actual partial session proposal does not reproduce the full canonical owner, historical gate or crosswalk; retain both explicitly.",
-      "evidence": "PR104 exact merge tree and 20/20 candidate CI; local economical comparator and canonical convergence overlay."
+      "evidence": "PR105 exact merge tree and 20/20 candidate CI; local explicit settlement and canonical convergence overlay."
     },
     {
       "id": "DIFF:GLOBAL:K4",
       "action": "KEEP_GAP",
       "reason": "The actual partial session proposal does not reproduce the full canonical owner, historical gate or crosswalk; retain both explicitly.",
-      "evidence": "PR104 exact merge tree and 20/20 candidate CI; local economical comparator and canonical convergence overlay."
+      "evidence": "PR105 exact merge tree and 20/20 candidate CI; local explicit settlement and canonical convergence overlay."
     },
     {
       "id": "DIFF:GLOBAL:K5",
       "action": "KEEP_GAP",
       "reason": "The actual partial session proposal does not reproduce the full canonical owner, historical gate or crosswalk; retain both explicitly.",
-      "evidence": "PR104 exact merge tree and 20/20 candidate CI; local economical comparator and canonical convergence overlay."
+      "evidence": "PR105 exact merge tree and 20/20 candidate CI; local explicit settlement and canonical convergence overlay."
     },
     {
       "id": "DIFF:LOCAL:ADAPTIVE_ADMISSION",
       "action": "KEEP_GAP",
       "reason": "The actual partial session proposal does not reproduce the full canonical owner, historical gate or crosswalk; retain both explicitly.",
-      "evidence": "PR104 exact merge tree and 20/20 candidate CI; local economical comparator and canonical convergence overlay."
+      "evidence": "PR105 exact merge tree and 20/20 candidate CI; local explicit settlement and canonical convergence overlay."
     },
     {
       "id": "DIFF:LOCAL:ARCHITECTURAL_CONTRACTION",
       "action": "KEEP_GAP",
       "reason": "The actual partial session proposal does not reproduce the full canonical owner, historical gate or crosswalk; retain both explicitly.",
-      "evidence": "PR104 exact merge tree and 20/20 candidate CI; local economical comparator and canonical convergence overlay."
+      "evidence": "PR105 exact merge tree and 20/20 candidate CI; local explicit settlement and canonical convergence overlay."
     },
     {
       "id": "DIFF:LOCAL:COGNITIVE_CONTINUITY",
       "action": "KEEP_GAP",
       "reason": "The actual partial session proposal does not reproduce the full canonical owner, historical gate or crosswalk; retain both explicitly.",
-      "evidence": "PR104 exact merge tree and 20/20 candidate CI; local economical comparator and canonical convergence overlay."
+      "evidence": "PR105 exact merge tree and 20/20 candidate CI; local explicit settlement and canonical convergence overlay."
     },
     {
       "id": "DIFF:LOCAL:COGNITIVE_UTILITY",
       "action": "KEEP_GAP",
       "reason": "The actual partial session proposal does not reproduce the full canonical owner, historical gate or crosswalk; retain both explicitly.",
-      "evidence": "PR104 exact merge tree and 20/20 candidate CI; local economical comparator and canonical convergence overlay."
+      "evidence": "PR105 exact merge tree and 20/20 candidate CI; local explicit settlement and canonical convergence overlay."
     },
     {
       "id": "DIFF:LOCAL:DIALOGUE_ABSTRACTION",
       "action": "KEEP_GAP",
       "reason": "The actual partial session proposal does not reproduce the full canonical owner, historical gate or crosswalk; retain both explicitly.",
-      "evidence": "PR104 exact merge tree and 20/20 candidate CI; local economical comparator and canonical convergence overlay."
+      "evidence": "PR105 exact merge tree and 20/20 candidate CI; local explicit settlement and canonical convergence overlay."
     },
     {
       "id": "DIFF:LOCAL:EPISTEMIC_REVISION",
       "action": "KEEP_GAP",
       "reason": "The actual partial session proposal does not reproduce the full canonical owner, historical gate or crosswalk; retain both explicitly.",
-      "evidence": "PR104 exact merge tree and 20/20 candidate CI; local economical comparator and canonical convergence overlay."
+      "evidence": "PR105 exact merge tree and 20/20 candidate CI; local explicit settlement and canonical convergence overlay."
     },
     {
       "id": "DIFF:LOCAL:OPERATIONAL_DELIVERY",
       "action": "KEEP_GAP",
       "reason": "The actual partial session proposal does not reproduce the full canonical owner, historical gate or crosswalk; retain both explicitly.",
-      "evidence": "PR104 exact merge tree and 20/20 candidate CI; local economical comparator and canonical convergence overlay."
+      "evidence": "PR105 exact merge tree and 20/20 candidate CI; local explicit settlement and canonical convergence overlay."
     },
     {
       "id": "DIFF:RETICULUM:GLOBAL_STOP",
       "action": "KEEP_GAP",
       "reason": "The actual partial session proposal does not reproduce the full canonical owner, historical gate or crosswalk; retain both explicitly.",
-      "evidence": "PR104 exact merge tree and 20/20 candidate CI; local economical comparator and canonical convergence overlay."
+      "evidence": "PR105 exact merge tree and 20/20 candidate CI; local explicit settlement and canonical convergence overlay."
     },
     {
       "id": "REPO_ONLY:RETICULUM:AUDIT4",
       "action": "KEEP_GAP",
       "reason": "The actual partial session proposal does not reproduce the full canonical owner, historical gate or crosswalk; retain both explicitly.",
-      "evidence": "PR104 exact merge tree and 20/20 candidate CI; local economical comparator and canonical convergence overlay."
+      "evidence": "PR105 exact merge tree and 20/20 candidate CI; local explicit settlement and canonical convergence overlay."
     },
     {
       "id": "REPO_ONLY:RETICULUM:LOCAL_DEFERRED",
       "action": "KEEP_GAP",
       "reason": "The actual partial session proposal does not reproduce the full canonical owner, historical gate or crosswalk; retain both explicitly.",
-      "evidence": "PR104 exact merge tree and 20/20 candidate CI; local economical comparator and canonical convergence overlay."
+      "evidence": "PR105 exact merge tree and 20/20 candidate CI; local explicit settlement and canonical convergence overlay."
     },
     {
       "id": "REPO_ONLY:RETICULUM:SOURCE_ORACLES",
       "action": "KEEP_GAP",
       "reason": "The actual partial session proposal does not reproduce the full canonical owner, historical gate or crosswalk; retain both explicitly.",
-      "evidence": "PR104 exact merge tree and 20/20 candidate CI; local economical comparator and canonical convergence overlay."
+      "evidence": "PR105 exact merge tree and 20/20 candidate CI; local explicit settlement and canonical convergence overlay."
     },
     {
       "id": "REPO_ONLY:RETICULUM:TYPED_AND",
       "action": "KEEP_GAP",
       "reason": "The actual partial session proposal does not reproduce the full canonical owner, historical gate or crosswalk; retain both explicitly.",
-      "evidence": "PR104 exact merge tree and 20/20 candidate CI; local economical comparator and canonical convergence overlay."
+      "evidence": "PR105 exact merge tree and 20/20 candidate CI; local explicit settlement and canonical convergence overlay."
     },
     {
       "id": "SESSION_ONLY:LOCAL:COGNITIVE_ECONOMY",
       "action": "KEEP_GAP",
       "reason": "The actual partial session proposal does not reproduce the full canonical owner, historical gate or crosswalk; retain both explicitly.",
-      "evidence": "PR104 exact merge tree and 20/20 candidate CI; local economical comparator and canonical convergence overlay."
+      "evidence": "PR105 exact merge tree and 20/20 candidate CI; local explicit settlement and canonical convergence overlay."
+    },
+    {
+      "id": "SESSION_ONLY:LOCAL:COGNITIVE_SETTLEMENT",
+      "action": "KEEP_GAP",
+      "reason": "The actual partial session proposal does not reproduce the full canonical owner, historical gate or crosswalk; retain both explicitly.",
+      "evidence": "PR105 exact merge tree and 20/20 candidate CI; local explicit settlement and canonical convergence overlay."
     },
     {
       "id": "SESSION_ONLY:LOCAL:DOCUMENTARY_COGNITION",
       "action": "KEEP_GAP",
       "reason": "The actual partial session proposal does not reproduce the full canonical owner, historical gate or crosswalk; retain both explicitly.",
-      "evidence": "PR104 exact merge tree and 20/20 candidate CI; local economical comparator and canonical convergence overlay."
+      "evidence": "PR105 exact merge tree and 20/20 candidate CI; local explicit settlement and canonical convergence overlay."
     },
     {
       "id": "SESSION_ONLY:LOCAL:DOCUMENTATION_GOVERNANCE",
       "action": "KEEP_GAP",
       "reason": "The actual partial session proposal does not reproduce the full canonical owner, historical gate or crosswalk; retain both explicitly.",
-      "evidence": "PR104 exact merge tree and 20/20 candidate CI; local economical comparator and canonical convergence overlay."
+      "evidence": "PR105 exact merge tree and 20/20 candidate CI; local explicit settlement and canonical convergence overlay."
     },
     {
       "id": "SESSION_ONLY:LOCAL:INTERDOMAIN_TRANSFER",
       "action": "KEEP_GAP",
       "reason": "The actual partial session proposal does not reproduce the full canonical owner, historical gate or crosswalk; retain both explicitly.",
-      "evidence": "PR104 exact merge tree and 20/20 candidate CI; local economical comparator and canonical convergence overlay."
+      "evidence": "PR105 exact merge tree and 20/20 candidate CI; local explicit settlement and canonical convergence overlay."
     }
   ],
   "source_decisions": [
     {
       "path": "$.roadmap_alignment.convergence.anchor.main_head",
-      "reason": "Reconcile PR104 merged evidence and retain open interdomain and full resource economy obligations; qualify a reversible local comparator economy slice.",
-      "evidence": "PR104 20/20 candidate CI, 3/4 main CI at initial readback; three local economy tests, ten paired actual answers, three physical mutants and neutral restoration."
+      "reason": "Reconcile PR105 merged evidence and retain open interdomain and full resource economy obligations; qualify a reversible local settlement slice.",
+      "evidence": "PR105 20/20 candidate CI, 3/4 main CI at initial readback; three local settlement tests, eleven observations, four physical mutants and neutral restoration."
     },
     {
       "path": "$.roadmap_alignment.convergence.anchor.main_tree",
-      "reason": "Reconcile PR104 merged evidence and retain open interdomain and full resource economy obligations; qualify a reversible local comparator economy slice.",
-      "evidence": "PR104 20/20 candidate CI, 3/4 main CI at initial readback; three local economy tests, ten paired actual answers, three physical mutants and neutral restoration."
+      "reason": "Reconcile PR105 merged evidence and retain open interdomain and full resource economy obligations; qualify a reversible local settlement slice.",
+      "evidence": "PR105 20/20 candidate CI, 3/4 main CI at initial readback; three local settlement tests, eleven observations, four physical mutants and neutral restoration."
     },
     {
       "path": "$.roadmap_alignment.convergence.anchor.merge_pr",
-      "reason": "Reconcile PR104 merged evidence and retain open interdomain and full resource economy obligations; qualify a reversible local comparator economy slice.",
-      "evidence": "PR104 20/20 candidate CI, 3/4 main CI at initial readback; three local economy tests, ten paired actual answers, three physical mutants and neutral restoration."
+      "reason": "Reconcile PR105 merged evidence and retain open interdomain and full resource economy obligations; qualify a reversible local settlement slice.",
+      "evidence": "PR105 20/20 candidate CI, 3/4 main CI at initial readback; three local settlement tests, eleven observations, four physical mutants and neutral restoration."
     },
     {
       "path": "$.roadmap_alignment.convergence.anchor.native_candidate",
-      "reason": "Reconcile PR104 merged evidence and retain open interdomain and full resource economy obligations; qualify a reversible local comparator economy slice.",
-      "evidence": "PR104 20/20 candidate CI, 3/4 main CI at initial readback; three local economy tests, ten paired actual answers, three physical mutants and neutral restoration."
+      "reason": "Reconcile PR105 merged evidence and retain open interdomain and full resource economy obligations; qualify a reversible local settlement slice.",
+      "evidence": "PR105 20/20 candidate CI, 3/4 main CI at initial readback; three local settlement tests, eleven observations, four physical mutants and neutral restoration."
     },
     {
       "path": "$.roadmap_alignment.convergence.anchor.native_run",
-      "reason": "Reconcile PR104 merged evidence and retain open interdomain and full resource economy obligations; qualify a reversible local comparator economy slice.",
-      "evidence": "PR104 20/20 candidate CI, 3/4 main CI at initial readback; three local economy tests, ten paired actual answers, three physical mutants and neutral restoration."
+      "reason": "Reconcile PR105 merged evidence and retain open interdomain and full resource economy obligations; qualify a reversible local settlement slice.",
+      "evidence": "PR105 20/20 candidate CI, 3/4 main CI at initial readback; three local settlement tests, eleven observations, four physical mutants and neutral restoration."
     },
     {
-      "path": "$.roadmap_alignment.convergence.economy_qualification",
-      "reason": "Reconcile PR104 merged evidence and retain open interdomain and full resource economy obligations; qualify a reversible local comparator economy slice.",
-      "evidence": "PR104 20/20 candidate CI, 3/4 main CI at initial readback; three local economy tests, ten paired actual answers, three physical mutants and neutral restoration."
+      "path": "$.roadmap_alignment.convergence.economy_qualification.leaves",
+      "reason": "Reconcile PR105 merged evidence and retain open interdomain and full resource economy obligations; qualify a reversible local settlement slice.",
+      "evidence": "PR105 20/20 candidate CI, 3/4 main CI at initial readback; three local settlement tests, eleven observations, four physical mutants and neutral restoration."
     },
     {
-      "path": "$.roadmap_alignment.convergence.interdomain_qualification.leaves",
-      "reason": "Reconcile PR104 merged evidence and retain open interdomain and full resource economy obligations; qualify a reversible local comparator economy slice.",
-      "evidence": "PR104 20/20 candidate CI, 3/4 main CI at initial readback; three local economy tests, ten paired actual answers, three physical mutants and neutral restoration."
-    },
-    {
-      "path": "$.roadmap_alignment.convergence.interdomain_qualification.status",
-      "reason": "Reconcile PR104 merged evidence and retain open interdomain and full resource economy obligations; qualify a reversible local comparator economy slice.",
-      "evidence": "PR104 20/20 candidate CI, 3/4 main CI at initial readback; three local economy tests, ten paired actual answers, three physical mutants and neutral restoration."
+      "path": "$.roadmap_alignment.convergence.economy_qualification.status",
+      "reason": "Reconcile PR105 merged evidence and retain open interdomain and full resource economy obligations; qualify a reversible local settlement slice.",
+      "evidence": "PR105 20/20 candidate CI, 3/4 main CI at initial readback; three local settlement tests, eleven observations, four physical mutants and neutral restoration."
     },
     {
       "path": "$.roadmap_alignment.convergence.route",
-      "reason": "Reconcile PR104 merged evidence and retain open interdomain and full resource economy obligations; qualify a reversible local comparator economy slice.",
-      "evidence": "PR104 20/20 candidate CI, 3/4 main CI at initial readback; three local economy tests, ten paired actual answers, three physical mutants and neutral restoration."
+      "reason": "Reconcile PR105 merged evidence and retain open interdomain and full resource economy obligations; qualify a reversible local settlement slice.",
+      "evidence": "PR105 20/20 candidate CI, 3/4 main CI at initial readback; three local settlement tests, eleven observations, four physical mutants and neutral restoration."
+    },
+    {
+      "path": "$.roadmap_alignment.convergence.settlement_qualification",
+      "reason": "Reconcile PR105 merged evidence and retain open interdomain and full resource economy obligations; qualify a reversible local settlement slice.",
+      "evidence": "PR105 20/20 candidate CI, 3/4 main CI at initial readback; three local settlement tests, eleven observations, four physical mutants and neutral restoration."
     }
   ],
   "convergence_trace": {
     "schema": "ikant-roadmap-convergence-trace/1",
-    "base_head": "a86feb58f737ae391e7dce8c174a366691a8ae0a",
-    "previous_packet": "742e067766d03ff865b23339862837ef8c997064",
+    "base_head": "e355520807d3db552503710385c15b76090614b3",
+    "previous_packet": "f3c3c41b207ceaa85aa7fcf04655d2b17907877e",
     "before_next": "ADAPTIVE_CONVERGENCE",
     "changes": [
       {
         "path": "contracts/canonical-roadmap.json",
-        "before": "100644 blob b6017fb5805d028f430050e65c3ed2dd42c45aa7",
-        "after": "100644 blob d455c686d30d77152e65865930e96fbb878e61d3"
+        "before": "100644 blob d455c686d30d77152e65865930e96fbb878e61d3",
+        "after": "100644 blob 5d0b18c6423b3d38c9244c71e385e9e88f9aa8fd"
       },
       {
         "path": "contracts/documentation-reader-dod.json",
-        "before": "100644 blob 25f18c2b0c730e151c844595198101376f267971",
-        "after": "100644 blob bcc1ec1e1004aac6c69e82c810e85df39ba1965f"
+        "before": "100644 blob bcc1ec1e1004aac6c69e82c810e85df39ba1965f",
+        "after": "100644 blob 44d5b23f3d1425ff2203271affb2e245c95b5110"
       },
       {
         "path": "contracts/repository-simplification-decisions.json",
-        "before": "100644 blob 19427b1746fc7166f8bb06570da7e02a68123e4a",
-        "after": "100644 blob d812c078e1fb46ffcf347d142a838b21a8c76ed3"
+        "before": "100644 blob d812c078e1fb46ffcf347d142a838b21a8c76ed3",
+        "after": "100644 blob 2f31bf66652a0c28ad520d8c8d4ff7feed597c01"
       },
       {
         "path": "docs/ROADMAP.md",
-        "before": "100644 blob 31e5b4f52d6193481a9407db541ab1a9853e9bbc",
-        "after": "100644 blob 52ea22f1410e21038acf572b64bbe577a29c43c3"
-      },
-      {
-        "path": "scripts/adaptive-local-adoption.mjs",
-        "before": "100644 blob 4309483af7d3dce1bb6a83d488a8bdaf6487f634",
-        "after": "100644 blob c9f4c7cb833b240903860e7a7c6d24d02cbe6322"
+        "before": "100644 blob 52ea22f1410e21038acf572b64bbe577a29c43c3",
+        "after": "100644 blob 905f1974645aa4e057e348ca230c3ac52d7366b2"
       },
       {
         "path": "scripts/adaptive-recurrent-learning.mjs",
-        "before": "100644 blob cf906efe535f855ef3cdb25acaff5ee2dc5ef8b4",
-        "after": "100644 blob a030910c8804036c40d8f9265c4d46cff275ef44"
+        "before": "100644 blob a030910c8804036c40d8f9265c4d46cff275ef44",
+        "after": "100644 blob 040ff1897bef3332273630bf18d5c126cce125e8"
       },
       {
         "path": "test/adaptive-recurrent-learning.test.mjs",
-        "before": "100644 blob fa42f9d02d71bbe99142317e0f04b25d919bf8ba",
-        "after": "100644 blob 5fddaf601ce0c7317d255887d81ca2c737506a23"
+        "before": "100644 blob 5fddaf601ce0c7317d255887d81ca2c737506a23",
+        "after": "100644 blob 7efa62589a086096368fcc1836a920f36481a922"
       },
       {
         "path": "test/repository-simplification-contract.test.mjs",
-        "before": "100644 blob f60cd0e1b374ffda989970944dca726cc2ac54a9",
-        "after": "100644 blob 9f2ca7be28f267e40f65f4124064701c6a88f4d9"
+        "before": "100644 blob 9f2ca7be28f267e40f65f4124064701c6a88f4d9",
+        "after": "100644 blob 19c895d095341316d06c100650acfbf697c45060"
       }
     ],
     "after_next": "ADAPTIVE_CONVERGENCE",
     "decision": "KEEP",
-    "intent": "Remove duplicate comparator qualification without skipping the actual matched control or granting permission. Owner selects 5.E.5 as a separate reversible slice while 5.E.4 remains open.",
-    "before_assessment": "PR104 merged on exact candidate tree, 20/20 candidate workflow runs green; 3/4 main CI at first readback. The adaptive controller still admits one dependency grammar; economy previously skipped only vetoed comparisons and repeated full synthesis/qualification in ungranted comparator workers.",
-    "after_assessment": "Exact local baseline tree ef1c65c824698e5650a3d9d810bd9d9eec72b172 matches authentic main. Three new native tests pass: six direct and four controller paired actual answers, clock-invariant receipt fields and state equal; both surface owners verify full receipts. Three physical lesions killed, neutral preserved. Whole controller CPU 2970217 to 1761614 us and wall 2444.204 to 1455.355 ms in this isolated run; checkpoint 86246 to 86586 bytes. Five selected provenance and three documentation tests pass. Initial adaptive regression 28/29: the new comparator-label guard masked the historical veto mutation. Coherent forged label and worker fields restore that independent oracle; five targeted tests including the historical physical campaign and all three economy tests pass. Complete successor regression pending CI. No src change. No full resource economy or independent utility claim; exact candidate CI pending.",
-    "next_action": "KEEP ADAPTIVE_CONVERGENCE: qualify exact candidate CI; close 5.E.4 typed adaptive transfer and measure marginal faculty and joint-selector costs for 5.E.5 before integrated convergence.",
-    "rollback": "Set economy=false to restore previous full qualification; revert candidate and regenerate census for source rollback. Old checkpoints require their exact controller version.",
+    "intent": "Make a replayed local stop or replan recommendation an explicit reversible settlement of the existing controller. Owner selects 5.E.6 while 5.E.4 and 5.E.5 remain partial.",
+    "before_assessment": "PR105 merged on exact candidate tree, 20/20 candidate workflow runs green; 3/4 main CI at initial readback. The existing assessScopedConvergence is a recommendation, not an operation retiring grants and workers.",
+    "after_assessment": "Local baseline tree 1ab169450eba987e433d015e72389c135aa5f7e2 equals authentic main. Two native settlement tests and one physical campaign pass; eleven observations across three trajectories, REPLAN then restore then STOP_SCOPED then new ungranted REPLAN; incomplete plan denied; semantic veto survives restore. Four source lesions killed, neutral preserved. Five selected static provenance tests pass; one authentic base history check blocked. Documentary suite 14/15; one authentic historical Git object unavailable. Canonical and census checks pass. No src change. Full successor CI, typed adaptive transfer, integral economy and independent convergence remain open.",
+    "next_action": "KEEP ADAPTIVE_CONVERGENCE: qualify exact candidate CI, close typed adaptive transfer I07 and full marginal economy C08, then re-evaluate integrated E11-E14 convergence and independent acceptance.",
+    "rollback": "Do not invoke settle to preserve the previous lifecycle; revert candidate and regenerate census for source rollback. Existing checkpoint version pin remains mandatory.",
     "falsifiers": [
       {
-        "hypothesis": "An ungranted comparator must repeat strategy synthesis and held-out qualification to produce the baseline answer.",
-        "counterexample": "A baseline-only worker without a corpus cannot authorize yet runs the same native baseline profile and delivers identical actual answers and state.",
-        "oracle": "Economy baseline-only worker and controller tests; 10 matched turns and 15 held-out pairs omitted per matched comparator.",
+        "hypothesis": "A stop recommendation alone retires the actual worker and grants.",
+        "counterexample": "Existing assessment is pure; settlement must close worker and preserve checkpoint and state before reopening.",
+        "oracle": "Settlement native convergence: seven actual observations, three settlement decisions, denied reuse and state continuity.",
         "status": "REFUTED"
       },
       {
-        "hypothesis": "The optimization may skip an actual selected or ungranted matched comparison.",
-        "counterexample": "Both modes execute and compare actual control and selected/unselected turns; prior veto is the only no-worker path.",
-        "oracle": "Economy controller test and existing grounded matched policy study; checkpoint replay and state equality.",
+        "hypothesis": "Incomplete plans can be settled without losing evidence.",
+        "counterexample": "A two-task round after only one observation has a valid checkpoint but is not complete.",
+        "oracle": "Settlement native scope; incomplete plan must not settle, state and journal unchanged, remaining task then executed.",
         "status": "REFUTED"
       },
       {
-        "hypothesis": "The comparison worker provenance can be forged after rehashing a report.",
-        "counterexample": "An executed comparator relabelled NONE is rejected; the replay guard lesion survives only without the oracle.",
-        "oracle": "Economy physical lesions: repeated qualification, unnecessary search and forged comparison provenance killed; neutral preserved.",
+        "hypothesis": "A settled checkpoint may restore a prior grant or clear a global semantic veto.",
+        "counterexample": "A restored host denies old grant and a new context remains blocked; economical baseline still executes.",
+        "oracle": "Native scope and convergence tests; explicit ungranted fresh round, semantic veto and VETO_BASELINE_ONLY.",
         "status": "REFUTED"
       },
       {
-        "hypothesis": "Fewer abstract work units alone prove net cost advantage.",
-        "counterexample": "Real CPU and wall including full lifecycle are measured; storage increases by 340 bytes in the controller sample. General compute and provider cost remain open.",
-        "oracle": "Process CPU, performance elapsed and serialized checkpoint size; no universal timing threshold.",
+        "hypothesis": "A false stop, missing retirement or missing state continuity could pass the new tests.",
+        "counterexample": "Four physical source changes challenge incomplete scope, worker retirement, continuity and false stop.",
+        "oracle": "Four named lesions killed, neutral preserved, original bytes unchanged.",
         "status": "REFUTED"
       },
       {
-        "hypothesis": "The local economical comparator closes 5.E.4 or integral economy and independent product value.",
-        "counterexample": "Typed adaptive transfer, faculty interactions, independent equal-information controls and real provider costs remain open.",
-        "oracle": "Canonical I07/I08 and C08/C09; independent W4/W5 not run.",
+        "hypothesis": "Bounded settlement proves full integrated convergence or independent utility.",
+        "counterexample": "I07 and C08 remain open; the stop oracle covers finite authored dependency tasks only; external outcome and value absent.",
+        "oracle": "Canonical S08/S09, I07/I08, C08/C09; independent W4/W5 not run.",
         "status": "BLOCKED_EXTERNAL"
       }
     ],
