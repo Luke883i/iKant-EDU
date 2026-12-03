@@ -1,14 +1,14 @@
 {
   "schema": "ikant-roadmap-reconciliation/1",
-  "base_head": "7b9afc4cdce8e1ce4d4d319920b5301a15f94570",
-  "benchmark_blob": "4a8f5eaadbd49f91d8dd05fd2c691b5f6b9f9416",
+  "base_head": "9ebd20170f9213e50467bd3d84c46035c1f1d801",
+  "benchmark_blob": "ccd2d37dc87b29efc5c34159f84361f95574ee18",
   "candidate_blob": "ccd2d37dc87b29efc5c34159f84361f95574ee18",
   "source_status": "SESSION_PROPOSAL_REPORTED",
-  "origin": "Owner authorizes canonization of the corrected post-PR93 roadmap and continuous per-PR convergence governance.",
+  "origin": "Owner authorizes 5.B.2 after PR94 merged; bounded strategy synthesis with actual local observations and unchanged PR92 qualification.",
   "authority": "PROPOSAL_ONLY_NO_APPROVAL",
   "relay": "REQUIRED_NOT_ATTESTED",
-  "selected": "ROADMAP_GOVERNANCE",
-  "next_action": "After this governance slice, derive and falsify a concrete improving cognitive strategy; do not broaden measurement without evidence of leverage.",
+  "selected": "ADAPTIVE_STRATEGY_IMPROVEMENT",
+  "next_action": "Keep 5.B.2 until exact candidate native CI and census pass; assess independent utility and authorization before any selective admission.",
   "session": {
     "global": [
       {
@@ -61,7 +61,7 @@
       },
       {
         "id": "ADAPTIVE_ADMISSION",
-        "status": "PROPOSED_EVIDENCE_DRIVEN_STRATEGY_IMPROVEMENT"
+        "status": "LOCAL_BOUNDED_SYNTHESIS_PASS_AUTHENTIC_CI_PENDING"
       },
       {
         "id": "ARCHITECTURAL_CONTRACTION",
@@ -486,228 +486,190 @@
         ]
       }
     ],
-    "source_changes": [
-      "$.roadmap_alignment.convergence"
-    ]
+    "source_changes": []
   },
   "dispositions": [
     {
       "id": "DIFF:GLOBAL:K0",
       "action": "KEEP_GAP",
-      "reason": "Session proposes bounded local work; incomplete or differently scoped session summary cannot close canonical dependencies.",
-      "evidence": "contracts/adaptive-strategy-qualification.json; canonical benchmark unchanged",
-      "next_action": "Review canonical conditions and exact candidate evidence before changing the benchmark."
+      "reason": "Retain the explicit incomplete session-to-benchmark comparison; bounded observed strategy synthesis does not close independent or inherited gates.",
+      "evidence": "contracts/adaptive-strategy-synthesis.json; canonical benchmark unchanged",
+      "next_action": "Re-evaluate after authentic CI and independent evidence; no global or productive promotion."
     },
     {
       "id": "DIFF:GLOBAL:K1",
       "action": "KEEP_GAP",
-      "reason": "Session proposes bounded local work; incomplete or differently scoped session summary cannot close canonical dependencies.",
-      "evidence": "contracts/adaptive-strategy-qualification.json; canonical benchmark unchanged",
-      "next_action": "Review canonical conditions and exact candidate evidence before changing the benchmark."
+      "reason": "Retain the explicit incomplete session-to-benchmark comparison; bounded observed strategy synthesis does not close independent or inherited gates.",
+      "evidence": "contracts/adaptive-strategy-synthesis.json; canonical benchmark unchanged",
+      "next_action": "Re-evaluate after authentic CI and independent evidence; no global or productive promotion."
     },
     {
       "id": "DIFF:GLOBAL:K2",
       "action": "KEEP_GAP",
-      "reason": "Session proposes bounded local work; incomplete or differently scoped session summary cannot close canonical dependencies.",
-      "evidence": "contracts/adaptive-strategy-qualification.json; canonical benchmark unchanged",
-      "next_action": "Review canonical conditions and exact candidate evidence before changing the benchmark."
+      "reason": "Retain the explicit incomplete session-to-benchmark comparison; bounded observed strategy synthesis does not close independent or inherited gates.",
+      "evidence": "contracts/adaptive-strategy-synthesis.json; canonical benchmark unchanged",
+      "next_action": "Re-evaluate after authentic CI and independent evidence; no global or productive promotion."
     },
     {
       "id": "DIFF:GLOBAL:K3",
       "action": "KEEP_GAP",
-      "reason": "Session proposes bounded local work; incomplete or differently scoped session summary cannot close canonical dependencies.",
-      "evidence": "contracts/adaptive-strategy-qualification.json; canonical benchmark unchanged",
-      "next_action": "Review canonical conditions and exact candidate evidence before changing the benchmark."
+      "reason": "Retain the explicit incomplete session-to-benchmark comparison; bounded observed strategy synthesis does not close independent or inherited gates.",
+      "evidence": "contracts/adaptive-strategy-synthesis.json; canonical benchmark unchanged",
+      "next_action": "Re-evaluate after authentic CI and independent evidence; no global or productive promotion."
     },
     {
       "id": "DIFF:GLOBAL:K4",
       "action": "KEEP_GAP",
-      "reason": "Session proposes bounded local work; incomplete or differently scoped session summary cannot close canonical dependencies.",
-      "evidence": "contracts/adaptive-strategy-qualification.json; canonical benchmark unchanged",
-      "next_action": "Review canonical conditions and exact candidate evidence before changing the benchmark."
+      "reason": "Retain the explicit incomplete session-to-benchmark comparison; bounded observed strategy synthesis does not close independent or inherited gates.",
+      "evidence": "contracts/adaptive-strategy-synthesis.json; canonical benchmark unchanged",
+      "next_action": "Re-evaluate after authentic CI and independent evidence; no global or productive promotion."
     },
     {
       "id": "DIFF:GLOBAL:K5",
       "action": "KEEP_GAP",
-      "reason": "Session proposes bounded local work; incomplete or differently scoped session summary cannot close canonical dependencies.",
-      "evidence": "contracts/adaptive-strategy-qualification.json; canonical benchmark unchanged",
-      "next_action": "Review canonical conditions and exact candidate evidence before changing the benchmark."
+      "reason": "Retain the explicit incomplete session-to-benchmark comparison; bounded observed strategy synthesis does not close independent or inherited gates.",
+      "evidence": "contracts/adaptive-strategy-synthesis.json; canonical benchmark unchanged",
+      "next_action": "Re-evaluate after authentic CI and independent evidence; no global or productive promotion."
     },
     {
       "id": "DIFF:LOCAL:ADAPTIVE_ADMISSION",
       "action": "KEEP_GAP",
-      "reason": "Session proposes bounded local work; incomplete or differently scoped session summary cannot close canonical dependencies.",
-      "evidence": "contracts/adaptive-strategy-qualification.json; canonical benchmark unchanged",
-      "next_action": "Review canonical conditions and exact candidate evidence before changing the benchmark."
+      "reason": "Retain the explicit incomplete session-to-benchmark comparison; bounded observed strategy synthesis does not close independent or inherited gates.",
+      "evidence": "contracts/adaptive-strategy-synthesis.json; canonical benchmark unchanged",
+      "next_action": "Re-evaluate after authentic CI and independent evidence; no global or productive promotion."
     },
     {
       "id": "DIFF:LOCAL:ARCHITECTURAL_CONTRACTION",
       "action": "KEEP_GAP",
-      "reason": "Session proposes bounded local work; incomplete or differently scoped session summary cannot close canonical dependencies.",
-      "evidence": "contracts/adaptive-strategy-qualification.json; canonical benchmark unchanged",
-      "next_action": "Review canonical conditions and exact candidate evidence before changing the benchmark."
+      "reason": "Retain the explicit incomplete session-to-benchmark comparison; bounded observed strategy synthesis does not close independent or inherited gates.",
+      "evidence": "contracts/adaptive-strategy-synthesis.json; canonical benchmark unchanged",
+      "next_action": "Re-evaluate after authentic CI and independent evidence; no global or productive promotion."
     },
     {
       "id": "DIFF:LOCAL:COGNITIVE_CONTINUITY",
       "action": "KEEP_GAP",
-      "reason": "Session proposes bounded local work; incomplete or differently scoped session summary cannot close canonical dependencies.",
-      "evidence": "contracts/adaptive-strategy-qualification.json; canonical benchmark unchanged",
-      "next_action": "Review canonical conditions and exact candidate evidence before changing the benchmark."
+      "reason": "Retain the explicit incomplete session-to-benchmark comparison; bounded observed strategy synthesis does not close independent or inherited gates.",
+      "evidence": "contracts/adaptive-strategy-synthesis.json; canonical benchmark unchanged",
+      "next_action": "Re-evaluate after authentic CI and independent evidence; no global or productive promotion."
     },
     {
       "id": "DIFF:LOCAL:COGNITIVE_UTILITY",
       "action": "KEEP_GAP",
-      "reason": "Session proposes bounded local work; incomplete or differently scoped session summary cannot close canonical dependencies.",
-      "evidence": "contracts/adaptive-strategy-qualification.json; canonical benchmark unchanged",
-      "next_action": "Review canonical conditions and exact candidate evidence before changing the benchmark."
+      "reason": "Retain the explicit incomplete session-to-benchmark comparison; bounded observed strategy synthesis does not close independent or inherited gates.",
+      "evidence": "contracts/adaptive-strategy-synthesis.json; canonical benchmark unchanged",
+      "next_action": "Re-evaluate after authentic CI and independent evidence; no global or productive promotion."
     },
     {
       "id": "DIFF:LOCAL:DIALOGUE_ABSTRACTION",
       "action": "KEEP_GAP",
-      "reason": "Session proposes bounded local work; incomplete or differently scoped session summary cannot close canonical dependencies.",
-      "evidence": "contracts/adaptive-strategy-qualification.json; canonical benchmark unchanged",
-      "next_action": "Review canonical conditions and exact candidate evidence before changing the benchmark."
+      "reason": "Retain the explicit incomplete session-to-benchmark comparison; bounded observed strategy synthesis does not close independent or inherited gates.",
+      "evidence": "contracts/adaptive-strategy-synthesis.json; canonical benchmark unchanged",
+      "next_action": "Re-evaluate after authentic CI and independent evidence; no global or productive promotion."
     },
     {
       "id": "DIFF:LOCAL:EPISTEMIC_REVISION",
       "action": "KEEP_GAP",
-      "reason": "Session proposes bounded local work; incomplete or differently scoped session summary cannot close canonical dependencies.",
-      "evidence": "contracts/adaptive-strategy-qualification.json; canonical benchmark unchanged",
-      "next_action": "Review canonical conditions and exact candidate evidence before changing the benchmark."
+      "reason": "Retain the explicit incomplete session-to-benchmark comparison; bounded observed strategy synthesis does not close independent or inherited gates.",
+      "evidence": "contracts/adaptive-strategy-synthesis.json; canonical benchmark unchanged",
+      "next_action": "Re-evaluate after authentic CI and independent evidence; no global or productive promotion."
     },
     {
       "id": "DIFF:LOCAL:OPERATIONAL_DELIVERY",
       "action": "KEEP_GAP",
-      "reason": "Session proposes bounded local work; incomplete or differently scoped session summary cannot close canonical dependencies.",
-      "evidence": "contracts/adaptive-strategy-qualification.json; canonical benchmark unchanged",
-      "next_action": "Review canonical conditions and exact candidate evidence before changing the benchmark."
+      "reason": "Retain the explicit incomplete session-to-benchmark comparison; bounded observed strategy synthesis does not close independent or inherited gates.",
+      "evidence": "contracts/adaptive-strategy-synthesis.json; canonical benchmark unchanged",
+      "next_action": "Re-evaluate after authentic CI and independent evidence; no global or productive promotion."
     },
     {
       "id": "DIFF:RETICULUM:GLOBAL_STOP",
       "action": "KEEP_GAP",
-      "reason": "Session proposes bounded local work; incomplete or differently scoped session summary cannot close canonical dependencies.",
-      "evidence": "contracts/adaptive-strategy-qualification.json; canonical benchmark unchanged",
-      "next_action": "Review canonical conditions and exact candidate evidence before changing the benchmark."
+      "reason": "Retain the explicit incomplete session-to-benchmark comparison; bounded observed strategy synthesis does not close independent or inherited gates.",
+      "evidence": "contracts/adaptive-strategy-synthesis.json; canonical benchmark unchanged",
+      "next_action": "Re-evaluate after authentic CI and independent evidence; no global or productive promotion."
     },
     {
       "id": "REPO_ONLY:RETICULUM:AUDIT4",
       "action": "KEEP_GAP",
-      "reason": "Session proposes bounded local work; incomplete or differently scoped session summary cannot close canonical dependencies.",
-      "evidence": "contracts/adaptive-strategy-qualification.json; canonical benchmark unchanged",
-      "next_action": "Review canonical conditions and exact candidate evidence before changing the benchmark."
+      "reason": "Retain the explicit incomplete session-to-benchmark comparison; bounded observed strategy synthesis does not close independent or inherited gates.",
+      "evidence": "contracts/adaptive-strategy-synthesis.json; canonical benchmark unchanged",
+      "next_action": "Re-evaluate after authentic CI and independent evidence; no global or productive promotion."
     },
     {
       "id": "REPO_ONLY:RETICULUM:LOCAL_DEFERRED",
       "action": "KEEP_GAP",
-      "reason": "Session proposes bounded local work; incomplete or differently scoped session summary cannot close canonical dependencies.",
-      "evidence": "contracts/adaptive-strategy-qualification.json; canonical benchmark unchanged",
-      "next_action": "Review canonical conditions and exact candidate evidence before changing the benchmark."
+      "reason": "Retain the explicit incomplete session-to-benchmark comparison; bounded observed strategy synthesis does not close independent or inherited gates.",
+      "evidence": "contracts/adaptive-strategy-synthesis.json; canonical benchmark unchanged",
+      "next_action": "Re-evaluate after authentic CI and independent evidence; no global or productive promotion."
     },
     {
       "id": "REPO_ONLY:RETICULUM:SOURCE_ORACLES",
       "action": "KEEP_GAP",
-      "reason": "Session proposes bounded local work; incomplete or differently scoped session summary cannot close canonical dependencies.",
-      "evidence": "contracts/adaptive-strategy-qualification.json; canonical benchmark unchanged",
-      "next_action": "Review canonical conditions and exact candidate evidence before changing the benchmark."
+      "reason": "Retain the explicit incomplete session-to-benchmark comparison; bounded observed strategy synthesis does not close independent or inherited gates.",
+      "evidence": "contracts/adaptive-strategy-synthesis.json; canonical benchmark unchanged",
+      "next_action": "Re-evaluate after authentic CI and independent evidence; no global or productive promotion."
     },
     {
       "id": "REPO_ONLY:RETICULUM:TYPED_AND",
       "action": "KEEP_GAP",
-      "reason": "Session proposes bounded local work; incomplete or differently scoped session summary cannot close canonical dependencies.",
-      "evidence": "contracts/adaptive-strategy-qualification.json; canonical benchmark unchanged",
-      "next_action": "Review canonical conditions and exact candidate evidence before changing the benchmark."
+      "reason": "Retain the explicit incomplete session-to-benchmark comparison; bounded observed strategy synthesis does not close independent or inherited gates.",
+      "evidence": "contracts/adaptive-strategy-synthesis.json; canonical benchmark unchanged",
+      "next_action": "Re-evaluate after authentic CI and independent evidence; no global or productive promotion."
     }
   ],
-  "source_decisions": [
-    {
-      "path": "$.roadmap_alignment.convergence",
-      "reason": "PR92 and PR93 establish bounded local review and measurement, not independent utility. Canonize the corrected vertical route without closing inherited gates.",
-      "evidence": "contracts/adaptive-strategy-qualification.json; contracts/adaptive-utility-measurement.json; PR93 native CI 46972179227"
-    }
-  ],
+  "source_decisions": [],
   "convergence_trace": {
     "schema": "ikant-roadmap-convergence-trace/1",
-    "base_head": "7b9afc4cdce8e1ce4d4d319920b5301a15f94570",
-    "previous_packet": "ac0f8af5411c4ea18180110a594e3e422c943763",
+    "base_head": "9ebd20170f9213e50467bd3d84c46035c1f1d801",
+    "previous_packet": "883bc940d0ba85155fc5c92e38864d074aac5f55",
     "changes": [
       {
-        "path": ".github/workflows/recurrent-integral.yml",
-        "before": "100644 blob 6f9caf4f72e2c039685c132b666df91b7a4e041c",
-        "after": "100644 blob 918df9b27aca098a4b32f39d747c5e0e1d2d89bd"
+        "path": "contracts/adaptive-strategy-synthesis.json",
+        "before": null,
+        "after": "100644 blob e984698f607fde6b495bbf59a2907edb1c89f25a"
       },
       {
-        "path": "AGENTS.md",
-        "before": "100644 blob 7ea445be1d2e101cd6e0a746b51c7358489685d8",
-        "after": "100644 blob 271559aba181d0dfa61b611d6b3c27a30751d1e7"
+        "path": "scripts/adaptive-strategy-synthesis.mjs",
+        "before": null,
+        "after": "100644 blob c40cf290aee0750aac62f623c2e82fcf0f575bee"
       },
       {
-        "path": "contracts/canonical-roadmap.json",
-        "before": "100644 blob 4a8f5eaadbd49f91d8dd05fd2c691b5f6b9f9416",
-        "after": "100644 blob ccd2d37dc87b29efc5c34159f84361f95574ee18"
-      },
-      {
-        "path": "contracts/repository-simplification-decisions.json",
-        "before": "100644 blob e0e4023116bcad17b0e13f21e2a6ac5396da4992",
-        "after": "100644 blob bbb821ba02fc797bc2f833c42adea1befe227154"
-      },
-      {
-        "path": "docs/ROADMAP.md",
-        "before": "100644 blob 866d1006fb32132371f3ffdcb68f47e6f3c0a8ca",
-        "after": "100644 blob 190b85b8986a587c642455271fd37e13567d46a6"
-      },
-      {
-        "path": "scripts/recurrent-integral-completion.mjs",
-        "before": "100644 blob d5a893fd155a1655f25ebe475630340b64888e27",
-        "after": "100644 blob 8626cf1dc202ee3ba6e3e51e899a760c63160300"
-      },
-      {
-        "path": "scripts/roadmap-alignment.mjs",
-        "before": "100644 blob 793a9fe05585f3cfeb2021166e6353cf02e447f7",
-        "after": "100644 blob 274d3826b246fcb09351b7c2ee299c09b4e5a4a5"
-      },
-      {
-        "path": "test/repository-simplification-contract.test.mjs",
-        "before": "100644 blob ed91e327d33f8b6558bd55e28f7dcf3d98a6090d",
-        "after": "100644 blob 7dca807da8fbf9621a2608d059ffc7f012833e2c"
-      },
-      {
-        "path": "test/roadmap-alignment.test.mjs",
-        "before": "100644 blob 8b2c956be9d5e5c6c76438ef3ef10ac975bd13dd",
-        "after": "100644 blob d4059b6f3fd855089e3c7c662c3b4eb57ad3a60f"
+        "path": "test/adaptive-strategy-synthesis.test.mjs",
+        "before": null,
+        "after": "100644 blob 90c1ce7ca0fe4b87b0f755952f7b7d2ba510adfe"
       }
     ],
-    "before_next": "DIALOGUE_ABSTRACTION",
+    "before_next": "ADAPTIVE_STRATEGY_IMPROVEMENT",
     "after_next": "ADAPTIVE_STRATEGY_IMPROVEMENT",
-    "decision": "REPLAN",
-    "intent": "Canonize the corrected vertical cognitive roadmap and require a fresh trace on every candidate PR.",
-    "before_assessment": "Canonical local next was stale; PR93 showed semantic omission had no net benefit and no independent qualification.",
-    "after_assessment": "Governance candidate preserves global AND gates; initial roadmap CI passed, historical frozen checks require exact historical replay rather than current mutable roadmap pins; final native CI pending.",
-    "next_action": "Identify actual cognitive insufficiency, derive an executable alternative, compare on held-out tasks and reject or replan if no benefit.",
-    "rollback": "Revert governance successor and regenerate census; retain prior packets in authentic Git history.",
+    "decision": "KEEP",
+    "intent": "Demonstrate bounded evidence-driven cognitive strategy synthesis before selective admission.",
+    "before_assessment": "PR93 semantic omission had no net benefit; the corrected PR94 roadmap requires a concrete improving executable strategy rather than broad measurements.",
+    "after_assessment": "Local exact-core reconstruction measured two different derived control policies, 18 and 9 positive epistemic gain cases out of 24 each; seven physical lesions killed. Keep canonical next pending authentic native CI, independent utility and operator review.",
+    "next_action": "Run target-native full CI and final census; reassess scope and independent utility before choosing selective admission.",
+    "rollback": "Revert additive module, tests and contract; restore prior reconciliation and regenerate census; no production state migration.",
     "falsifiers": [
       {
-        "hypothesis": "Every candidate needs an updated trace bound to changed objects.",
-        "counterexample": "Change a tracked object or reuse the predecessor packet after an edit.",
-        "oracle": "TRACE_CHANGED_OBJECTS / TRACE_STALE_PREDECESSOR",
-        "status": "NOT_RUN"
+        "hypothesis": "Actual observed deficits cause selection of a concrete rule, not a preselected improvement.",
+        "counterexample": "No deficit, disabled execution intervention or broader tie-break policy.",
+        "oracle": "Synthesis real deficits and physical no-deficit/intervention/scope lesions",
+        "status": "PASS_SCOPED"
       },
       {
-        "hypothesis": "The canonical next slice follows the corrected vertical route.",
-        "counterexample": "Select a later proposed stage before a concrete strategy shows measured benefit.",
-        "oracle": "CONVERGENCE_NEXT",
-        "status": "NOT_RUN"
+        "hypothesis": "Distinct held-out tasks can validate a frozen strategy without score injection.",
+        "counterexample": "Reuse development task, forge a strategy or corrupt actual answer wording.",
+        "oracle": "Synthesis frozen rule and physical overlap/forgery/answer lesions",
+        "status": "PASS_SCOPED"
       },
       {
-        "hypothesis": "Local passing CI cannot establish external acceptance.",
-        "counterexample": "Declare authority or close independent product gates using local source evidence.",
-        "oracle": "TRACE_AUTHORITY / CONVERGENCE_EXTERNAL",
-        "status": "NOT_RUN"
+        "hypothesis": "Positive utility must pass the unmodified PR92 qualification policy.",
+        "counterexample": "Wrong expected residual proof or unsupported regression; force positive qualification.",
+        "oracle": "Synthesis physical gate lesion and negative holdout",
+        "status": "PASS_SCOPED"
       },
       {
-        "hypothesis": "Historical cognitive receipts remain exact while governance evolves.",
-        "counterexample": "Replaying historical checks against changed living roadmap bytes refutes the original pin.",
-        "oracle": "CRI_COMPLETION_PIN and inherited utility pins",
-        "status": "REFUTED"
+        "hypothesis": "Authentic complete candidate preserves all native consumers and source commitments.",
+        "counterexample": "Global CI regression, mismatched changed-object trace or stale census.",
+        "oracle": "Existing Product Integrity and roadmap alignment jobs",
+        "status": "NOT_RUN"
       }
     ],
     "external": "BLOCKED_EXTERNAL",
