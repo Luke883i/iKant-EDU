@@ -171,7 +171,7 @@ test('Grounded convergence bounded matched policy study and economical veto',asy
     else{const rt=await openAdaptiveLocalRuntime({principal,session,state,...d});opens++;try{assert.equal(rt.qualification.eligible,true);if(mode==='fixed-on')await rt.authorize(grant(rt.qualification));const a=await rt.turn(i%2?'mcp':'chat',{text:t.text,requestId:t.requestId});state=await rt.readState();const e=t.expected,answer=a.result.answer,it=t.language==='it';const semantic=answer.startsWith(it?'Nel modello dichiarato esiste una derivazione supportata.':'In the stated model a supported derivation exists.')&&answer.includes(it?'la derivazione resta supportata':'the derivation remains supported')&&answer.includes(it?'Nessuna fonte e stata realmente revocata.':'No source was actually revoked.')&&answer.includes(it?'Nessuna verita esterna attestata.':'No external truth attested.')&&(e.path===null||answer.includes((it?'Percorso: ':'Path: ')+e.path.join(' -> ')+'.'));const bytes=Buffer.byteLength(answer);outcome={selected:a.selected,result:a.result,actualMeasurement:{accepted:semantic&&bytes<=t.maxAnswerBytes,bytes}};}finally{await rt.close();}}
     assert.equal(state.turns,seed.turns+i+1);assert.deepEqual(state.claims,seed.claims);rows.push({accepted:outcome.actualMeasurement.accepted,selected:outcome.selected,answer:outcome.result.answer,comparison:outcome.comparison??null});
    }
-   if(h){const report=h.snapshot();assert.equal(replayLearningHistory(report),true);assert.equal(assessScopedConvergence(report).decision,mode==='coarse'?'REPLAN':'STOP_SCOPED');assert.equal(assessScopedConvergence(report).authority,0);if(mode!=='coarse'){const at=performance.now(),saved=await h.checkpoint();checkpointBytes=Buffer.byteLength(JSON.stringify(saved.checkpoint));const recovered=createRecurrentLocalLearning({principal,session,contextual:true,economy:mode==='economical',checkpoint:saved.checkpoint,expectedCheckpointSha256:saved.checkpoint_sha256});try{assert.deepEqual(await recovered.readState(),state);assert.equal(assessScopedConvergence(recovered.snapshot()).decision,'STOP_SCOPED');}finally{await recovered.close();}checkpointWallMs=Math.round(performance.now()-at);}if(mode==='economical'){const fake=structuredClone(report),e=fake.history.find(x=>x.type==='OBSERVATION'&&x.selected);e.comparison='VETO_BASELINE_ONLY';assert.equal(replayLearningHistory(rehash(fake)),false);const f=structuredClone(report),v=f.history.find(x=>x.comparison==='VETO_BASELINE_ONLY');assert.ok(v);v.baseline.answer+='x';assert.equal(replayLearningHistory(rehash(f)),false);}}
+   if(h){const report=h.snapshot();assert.equal(replayLearningHistory(report),true);assert.equal(assessScopedConvergence(report).decision,mode==='coarse'?'REPLAN':'STOP_SCOPED');assert.equal(assessScopedConvergence(report).authority,0);if(mode!=='coarse'){const at=performance.now(),saved=await h.checkpoint();checkpointBytes=Buffer.byteLength(JSON.stringify(saved.checkpoint));const recovered=createRecurrentLocalLearning({principal,session,contextual:true,economy:mode==='economical',checkpoint:saved.checkpoint,expectedCheckpointSha256:saved.checkpoint_sha256});try{assert.deepEqual(await recovered.readState(),state);assert.equal(assessScopedConvergence(recovered.snapshot()).decision,'STOP_SCOPED');}finally{await recovered.close();}checkpointWallMs=Math.round(performance.now()-at);}if(mode==='economical'){const fake=structuredClone(report),e=fake.history.find(x=>x.type==='OBSERVATION'&&x.selected);e.comparison='VETO_BASELINE_ONLY';e.comparison_worker='NONE';assert.equal(replayLearningHistory(rehash(fake)),false);const f=structuredClone(report),v=f.history.find(x=>x.comparison==='VETO_BASELINE_ONLY');assert.ok(v);v.baseline.answer+='x';assert.equal(replayLearningHistory(rehash(f)),false);}}
   }finally{if(h)await h.close();}
   const usage=process.cpuUsage(cpu);records[mode]={accepted:rows.filter(r=>r.accepted).length,opens,comparisons,checkpointBytes,checkpointWallMs,wallMs:Math.round(performance.now()-start),cpuMs:Math.round((usage.user+usage.system)/1000),rows,state};
  }
@@ -191,7 +191,7 @@ test('Grounded economical skip is limited to already vetoed contexts',async()=>{
    let x;await assert.doesNotReject(async()=>{x=await h.observe('chat');});assert.equal(x.comparison,i===2?'VETO_BASELINE_ONLY':'MATCHED_EXECUTED');assert.equal(x.selected,i<2);assert.equal(x.actualMeasurement.accepted,i!==1);
   }
   const report=h.snapshot();assert.equal(replayLearningHistory(report),true);assert.equal(assessScopedConvergence(report).reason,'INSUFFICIENT_ACCEPTED_TAIL');
- const fake=structuredClone(report);fake.history.find(e=>e.type==='OBSERVATION'&&e.selected).comparison='VETO_BASELINE_ONLY';assert.equal(replayLearningHistory(rehash(fake)),false);assert.equal(assessScopedConvergence(fake).reason,'INVALID_OR_UNSUPPORTED_HISTORY');
+ const fake=structuredClone(report);const forged=fake.history.find(e=>e.type==='OBSERVATION'&&e.selected);forged.comparison='VETO_BASELINE_ONLY';forged.comparison_worker='NONE';assert.equal(replayLearningHistory(rehash(fake)),false);assert.equal(assessScopedConvergence(fake).reason,'INVALID_OR_UNSUPPORTED_HISTORY');
  const pending=deriveGroundedTask(namedTask('cycle','small-4'),s,now).task;await h.startRound({...await data('small3'),tasks:[pending]});assert.equal(assessScopedConvergence(h.snapshot()).reason,'UNFINISHED_PLAN');
  }finally{await h.close();}
 });
@@ -302,4 +302,83 @@ test('Reassessment native selector refuses to generalize beyond revision grammar
  try{b=await openAdaptiveLocalRuntime({principal,session,state,...d});assert.equal(a.qualification.eligible,true);await a.authorize(grant(a.qualification));
  for(const [i,text] of ['Which evidence is contested?','What did I ask you before?'].entries()){const input={text,requestId:'domain-boundary-'+i},surface=i?'mcp':'chat',x=await a.turn(surface,input),y=await b.turn(surface,input);assert.equal(x.selected,false);assert.equal(y.selected,false);assert.equal(x.result.answer,y.result.answer);assert.deepEqual(await a.readState(),await b.readState());}
  }finally{await a.close();if(b)await b.close();}
+});
+
+// 5.E.5: actual whole-worker economy, not simulated cost weights. The
+// ungranted comparison still executes the same owned runtime and receipts.
+const economyAdapter=async()=>import(process.env.IKANT_ECONOMY_ADOPTION_MODULE??'../scripts/adaptive-local-adoption.mjs');
+const costSince=(cpu,at)=>{const u=process.cpuUsage(cpu);return {cpu_us:u.user+u.system,wall_ms:Math.round((performance.now()-at)*1000)/1000};};
+// Separate live workers have distinct as_of clocks. Both owners verify their
+// full receipts before and after commit; compare every clock-invariant field.
+function economyReceipt(result,text,state){
+ const {integration_sha256,public_projection_sha256,...stable}=result.receipt;
+ assert.match(integration_sha256,/^[a-f0-9]{64}$/);assert.match(public_projection_sha256,/^[a-f0-9]{64}$/);
+ assert.equal(stable.request_sha256,sha(text));assert.equal(stable.answer_sha256,sha(result.answer));
+ assert.equal(stable.state_sha256,sha(JSON.stringify(state,(k,v)=>v&&!Array.isArray(v)&&typeof v==='object'?Object.fromEntries(Object.keys(v).sort().map(p=>[p,v[p]])):v)));
+ return stable;
+}
+async function economyBaselineStudy(){
+ const api=await economyAdapter(),records=[];
+ for(const [i,profile] of ['PR93','REVISION_ONLY'].entries()){
+  const d=await data('economydirect'+i,profile),initial=seed(),arms={};
+  for(const light of i?[true,false]:[false,true]){
+   const start=performance.now(),cpu=process.cpuUsage();let rt;const rows=[];
+   try{
+    await assert.doesNotReject(async()=>{rt=await api.openAdaptiveLocalRuntime({principal,session,state:initial,...(light?{profile,baselineOnly:true}:d)});});
+    const q=rt.qualification;assert.equal(q.eligible,!light);assert.equal(q.pairs,light?0:15);assert.equal(q.baseline_only,light?true:undefined);
+    if(light){assert.equal(q.rule,null);assert.equal(q.gains,0);await assert.rejects(rt.authorize(grant(q)),/ADOPTION_GRANT_REJECTED/);}
+    for(const [j,t] of [task(0,'econ-a'),task(1,'econ-b',null,8192,true),task(2,'econ-c')].entries()){
+     const input={text:t.text,requestId:t.requestId},x=await rt.turn(j%2?'mcp':'chat',input);assert.equal(x.selected,false);assert.equal(x.status,'BASELINE');
+     assert.equal(x.result.receipt.external_truth,'NOT_ATTESTED');assert.equal(x.result.receipt.provider_invoked,false);assert.deepEqual(x.result.permissions,{material_action:false,external_execution:false});
+     assert.equal(x.result.persistence.durable,false);assert.deepEqual((await rt.readState()).claims,initial.claims);
+     const observed=await rt.readState();rows.push({answer:x.result.answer,receipt:economyReceipt(x.result,t.text,observed),mode:observed.last.mode,permissions:x.result.permissions});
+     const before=await rt.readState();assert.equal((await rt.turn(j%2?'chat':'mcp',input)).status,'ALREADY_APPLIED');assert.deepEqual(await rt.readState(),before);
+    }
+    arms[light?'light':'full']={rows,state:await rt.readState(),pairs:q.pairs};
+   }finally{if(rt)await rt.close();}
+   Object.assign(arms[light?'light':'full'],costSince(cpu,start));
+  }
+  assert.deepEqual(arms.light.rows,arms.full.rows,'same delivered answers, modes and clock-invariant receipt fields');assert.deepEqual(arms.light.state,arms.full.state,'same complete state');
+  records.push({profile,full:{pairs:arms.full.pairs,cpu_us:arms.full.cpu_us,wall_ms:arms.full.wall_ms},light:{pairs:arms.light.pairs,cpu_us:arms.light.cpu_us,wall_ms:arms.light.wall_ms},matched:arms.light.rows.length});
+ }
+ await assert.rejects(api.openAdaptiveLocalRuntime({principal,session,baselineOnly:'true'}),/ADOPTION_BASELINE_SCOPE/);
+ await assert.rejects(api.openAdaptiveLocalRuntime({principal,session,baselineOnly:true,training:[]}),/ADOPTION_BASELINE_SCOPE/);
+ await assert.rejects(api.openAdaptiveLocalRuntime({principal,session,baselineOnly:true,heldout:[]}),/ADOPTION_BASELINE_SCOPE/);
+ return records;
+}
+test('Economy baseline-only worker preserves actual answers and denies grants',async()=>{
+ const records=await economyBaselineStudy();assert.equal(records.reduce((n,x)=>n+x.matched,0),6);console.log('ECONOMY_BASELINE '+JSON.stringify(records));
+});
+test('Economy controller preserves selected and ungranted actual answers, comparison and replay',async()=>{
+ const records=[];
+ for(const [i,profile] of ['PR93','REVISION_ONLY'].entries()){
+  const initial=seed(),d=await data('economycontroller'+i,profile),tasks=[task(0,'control-a'),task(1,'control-b')],arms={};
+  for(const economy of i?[true,false]:[false,true]){
+   const cpu=process.cpuUsage(),at=performance.now(),h=createRecurrentLocalLearning({principal,session,state:initial,contextual:true,economy});
+   try{
+    const q=await h.startRound({...d,tasks});assert.equal(q.qualification.eligible,true);const a=await h.observe('chat'),stateA=await h.readState();assert.equal(a.selected,false);
+    await h.authorize(grant(q.qualification));const b=await h.observe('mcp'),stateB=await h.readState();assert.equal(b.selected,true);assert.equal(b.actualMeasurement.accepted,true);
+    for(const x of [a,b]){assert.equal(x.comparison_worker,economy?'BASELINE_ONLY_NO_QUALIFICATION':undefined);if(economy)assert.equal(x.comparison,'MATCHED_EXECUTED');}
+    const journal=h.snapshot();assert.equal(replayLearningHistory(journal),true);
+    if(economy){const tampered=structuredClone(journal);tampered.history.find(e=>e.type==='OBSERVATION').comparison_worker='NONE';assert.equal(replayLearningHistory(rehash(tampered)),false,'forged comparator provenance');}
+    const saved=await h.checkpoint(),restored=createRecurrentLocalLearning({principal,session,contextual:true,economy,checkpoint:saved.checkpoint,expectedCheckpointSha256:saved.checkpoint_sha256});try{assert.deepEqual(await restored.readState(),await h.readState());}finally{await restored.close();}
+    arms[economy?'light':'full']={rows:[a,b].map((x,j)=>({answer:x.result.answer,receipt:economyReceipt(x.result,tasks[j].text,[stateA,stateB][j]),selected:x.selected,classification:x.classification,baseline:x.baselineMeasurement,actual:x.actualMeasurement,learned:x.learned})),state:await h.readState(),bytes:Buffer.byteLength(JSON.stringify(saved.checkpoint)),comparisons:journal.history.filter(x=>x.type==='OBSERVATION').length};
+   }finally{await h.close();}
+   Object.assign(arms[economy?'light':'full'],costSince(cpu,at));
+  }
+  assert.deepEqual(arms.light.rows,arms.full.rows);assert.deepEqual(arms.light.state,arms.full.state);assert.equal(arms.light.comparisons,2);assert.equal(arms.full.comparisons,2);
+  records.push({profile,full:{cpu_us:arms.full.cpu_us,wall_ms:arms.full.wall_ms,bytes:arms.full.bytes},light:{cpu_us:arms.light.cpu_us,wall_ms:arms.light.wall_ms,bytes:arms.light.bytes},comparisons:2});
+ }
+ console.log('ECONOMY_CONTROLLER '+JSON.stringify(records));
+});
+test('Economy physical lesions distinguish skipped work from forged comparison',()=>{
+ const root=fileURLToPath(new URL('../',import.meta.url)),controller=join(root,'scripts/adaptive-recurrent-learning.mjs'),adapter=join(root,'scripts/adaptive-local-adoption.mjs'),original=readFileSync(controller,'utf8'),adapterOriginal=readFileSync(adapter,'utf8');
+ const attacks=[
+  ['repeat-qualification',controller,"economy?{baselineOnly:true}:{training:c.training,heldout:c.heldout}","false?{baselineOnly:true}:{training:c.training,heldout:c.heldout}",'controller preserves',/LEARNING_BASELINE_QUALIFICATION/],
+  ['replay-worker',controller,"   if(row.comparison_worker!==undefined)must(contextual&&((row.comparison==='MATCHED_EXECUTED'&&row.comparison_worker==='BASELINE_ONLY_NO_QUALIFICATION')||(row.comparison==='VETO_BASELINE_ONLY'&&row.comparison_worker==='NONE')),'LEARNING_COMPARATOR_MODE');",'', 'controller preserves',/forged comparator provenance/],
+  ['unnecessary-search',adapter,'baselineOnly?null:await synthesizeStrategy(training,profile)','await synthesizeStrategy(training,profile)','baseline-only worker',/TASK_BUDGET/],
+  ['neutral',controller,'baseline.qualification.pairs===0','0===baseline.qualification.pairs','controller preserves',null]
+ ];
+ for(const [id,path,from,to,pattern,expected] of attacks){const source=readFileSync(path,'utf8');assert.equal(source.split(from).length,2,id);const mutant=join(root,'scripts/.economy-'+process.pid+'-'+id+'.mjs');try{writeFileSync(mutant,source.replace(from,()=>to),{flag:'wx'});execFileSync(process.execPath,['--check',mutant]);const env={...process.env};delete env.NODE_TEST_CONTEXT;delete env.IKANT_LEARNING_TEST_MODULE;delete env.IKANT_ECONOMY_ADOPTION_MODULE;env[path===controller?'IKANT_LEARNING_TEST_MODULE':'IKANT_ECONOMY_ADOPTION_MODULE']=pathToFileURL(mutant).href;const r=spawnSync(process.execPath,['--test','--test-name-pattern=Economy '+pattern,fileURLToPath(import.meta.url)],{env,encoding:'utf8',timeout:60000});assert.ok(!r.error,id);if(expected){assert.equal(r.status,1,id+' survived');assert.match(r.stdout,expected,id+' wrong failure');}else assert.equal(r.status,0,r.stdout+r.stderr);console.log('ECONOMY_PHYSICAL '+id+' '+(expected?'KILLED':'PRESERVED'));}finally{unlinkSync(mutant);}}
+ assert.equal(readFileSync(controller,'utf8'),original);assert.equal(readFileSync(adapter,'utf8'),adapterOriginal);
 });

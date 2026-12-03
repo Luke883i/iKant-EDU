@@ -41,9 +41,11 @@ const name=/^[A-Za-z0-9_-]{1,90}$/u;
 const revision=/^(?:In transitive model [a-z0-9_-]{1,40}, does [a-z0-9_-]{1,40} depend on [a-z0-9_-]{1,40}\? Without source family|Nel modello transitivo [a-z0-9_-]{1,40}, [a-z0-9_-]{1,40} dipende da [a-z0-9_-]{1,40}\? Senza la famiglia fonte) [a-f0-9]{64}\.$/u;
 const fields=(x,keys)=>x&&Object.getPrototypeOf(x)===Object.prototype&&Object.keys(x).sort().join('|')===keys.slice().sort().join('|');
 // Only the trusted local host receives this API. No wire endpoint exposes a grant.
-export async function openAdaptiveLocalRuntime({principal,session,profile='PR93',state,training,heldout}={}){
+export async function openAdaptiveLocalRuntime({principal,session,profile='PR93',state,training,heldout,baselineOnly=false}={}){
  must(typeof principal==='string'&&typeof session==='string'&&name.test(principal)&&name.test(session)&&Object.hasOwn(profiles,profile),'LOCAL_SCOPE_OR_PROFILE');
- const worker=new Worker(new URL(import.meta.url),{workerData:{kind:'LOCAL_ADAPTIVE_WORKER',principal,session,profile,state,training,heldout},env:settings(profile),execArgv:[]});
+ // An ungranted comparator needs the exact baseline profile, not a second strategy search.
+ must(typeof baselineOnly==='boolean'&&(!baselineOnly||training===undefined&&heldout===undefined),'ADOPTION_BASELINE_SCOPE');
+ const worker=new Worker(new URL(import.meta.url),{workerData:{kind:'LOCAL_ADAPTIVE_WORKER',principal,session,profile,state,training,heldout,baselineOnly},env:settings(profile),execArgv:[]});
  let pending,closed=false;
  const fail=e=>{closed=true;if(pending){pending.reject(e);pending=null;}};
  worker.on('error',fail);worker.on('exit',()=>fail(Error('LOCAL_WORKER_CLOSED')));
@@ -55,14 +57,15 @@ export async function openAdaptiveLocalRuntime({principal,session,profile='PR93'
 }
 async function workerMain(){
  verifySources();
- const {principal,session,profile,state,training,heldout}=workerData,scope=principal+':'+session;
+ const {principal,session,profile,state,training,heldout,baselineOnly}=workerData,scope=principal+':'+session;
  const [{synthesizeStrategy,qualifySynthesizedStrategy},{StateVault},{createSessionChatRuntime},{createMcpRuntime},{validateState,initialState}]=await Promise.all([
   import('./adaptive-strategy-synthesis.mjs'),import('../src/store.mjs'),import('../src/session-chat.mjs'),import('../src/server.mjs'),import('../src/core.mjs')]);
- const d=await synthesizeStrategy(training,profile),rule=d.strategy;
+ must(typeof baselineOnly==='boolean'&&(!baselineOnly||training===undefined&&heldout===undefined),'ADOPTION_BASELINE_SCOPE');
+ const d=baselineOnly?null:await synthesizeStrategy(training,profile),rule=d?.strategy??null;
  const study=rule?await qualifySynthesizedStrategy(rule,heldout):null;
  const eligible=study?.qualification.eligible===true&&rule.selector==='REVISION_REQUEST'&&rule.enable.length===1&&profiles[profile][rule.enable[0]]==='OFF'&&heldout.every(t=>revision.test(t.text)===(t.expected.outcome!==null))&&study.pairs.every(p=>p.alternative.score.correct===true&&p.row.qB>=p.row.qA&&p.row.epiB>=p.row.epiA&&sha(p.baseline.settings)===sha(settings(profile))&&sha(p.alternative.settings)===sha(settings(profile,p.expected.outcome===null?[]:rule.enable)));
  // The report itself is retained only inside the worker. A digest is not a signature.
- const qualification={schema:'ikant-local-adaptive-qualification/1',scope,profile,eligible:!!eligible,rule:rule??null,qualification_sha256:sha([randomBytes(32).toString('hex'),scope,profile,pins,adapterSha,state??null,study]),pairs:study?.pairs.length??0,gains:study?.pairs.filter(p=>p.row.epiB>p.row.epiA).length??0,authority:0,external:'BLOCKED_EXTERNAL'};
+ const qualification={schema:'ikant-local-adaptive-qualification/1',scope,profile,...(baselineOnly?{baseline_only:true}:{}),eligible:!!eligible,rule:rule??null,qualification_sha256:sha([randomBytes(32).toString('hex'),scope,profile,pins,adapterSha,state??null,study]),pairs:study?.pairs.length??0,gains:study?.pairs.filter(p=>p.row.epiB>p.row.epiA).length??0,authority:0,external:'BLOCKED_EXTERNAL'};
  const vault=new StateVault();const seed=state??initialState(principal,session);validateState(seed,principal,session);if(seed.seq>0)vault.commit(principal,session,seed,{durable:false,eventType:'LOCAL_ADAPTIVE_SEED'});else must(sha(seed)===sha(initialState(principal,session)),'INVALID_EMPTY_SEED');
  const chat=createSessionChatRuntime({vault,principal}),mcp=createMcpRuntime({vault,principal});
  let grant=null,issued=false,busy=false,sourceBlocked=false;
@@ -72,6 +75,7 @@ async function workerMain(){
   must(!sourceBlocked,'ADOPTION_SOURCE_BLOCKED');
   try{verifySources();}catch(e){grant=null;issued=true;sourceBlocked=true;throw e;}
   if(op==='authorize'){
+   must(!baselineOnly,'ADOPTION_GRANT_REJECTED');
    must(eligible&&!issued&&fields(data,['ack','scope','qualification_sha256','ttlMs','maxTurns'])&&data.ack==='LOCAL_OPERATOR_ADOPT_QUALIFIED_STRATEGY'&&data.scope===scope&&data.qualification_sha256===qualification.qualification_sha256&&Number.isSafeInteger(data.ttlMs)&&data.ttlMs>=1&&data.ttlMs<=600000&&Number.isSafeInteger(data.maxTurns)&&data.maxTurns>=1&&data.maxTurns<=64,'ADOPTION_GRANT_REJECTED');
    issued=true;grant={deadline:performance.now()+data.ttlMs,remaining:data.maxTurns};return {status:'AUTHORIZED_LOCAL_ONLY',authority:0};
   }

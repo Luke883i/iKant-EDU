@@ -3901,5 +3901,54 @@
         "reason": "Exact 5.E.4 qualification successor; preserve prior source epochs and no new authority."
       }
     ]
+  },
+  "economy_source_transitions": {
+    "schema": "ikant-economy-source-transitions/1",
+    "source_base_sha": "a86feb58f737ae391e7dce8c174a366691a8ae0a",
+    "external_release": "BLOCKED_EXTERNAL",
+    "files": [
+      {
+        "path": "contracts/canonical-roadmap.json",
+        "baseline_blob_sha": "5b8709bddd113421674c6600afc518d12249f963",
+        "previous_active_blob_sha": "b6017fb5805d028f430050e65c3ed2dd42c45aa7",
+        "allowed_blob_sha": "d455c686d30d77152e65865930e96fbb878e61d3",
+        "reason": "Exact 5.E.5 economical comparator successor; preserve historical epochs and no new authority."
+      },
+      {
+        "path": "docs/ROADMAP.md",
+        "baseline_blob_sha": "9a456b577a442d2d8b3952cc2c345dc790c0ea27",
+        "previous_active_blob_sha": "31e5b4f52d6193481a9407db541ab1a9853e9bbc",
+        "allowed_blob_sha": "52ea22f1410e21038acf572b64bbe577a29c43c3",
+        "reason": "Exact 5.E.5 economical comparator successor; preserve historical epochs and no new authority."
+      },
+      {
+        "path": "contracts/documentation-reader-dod.json",
+        "baseline_blob_sha": "1f3b002850623a6ffd7561f7c8c90b96d4bb216a",
+        "previous_active_blob_sha": "25f18c2b0c730e151c844595198101376f267971",
+        "allowed_blob_sha": "bcc1ec1e1004aac6c69e82c810e85df39ba1965f",
+        "reason": "Exact 5.E.5 economical comparator successor; preserve historical epochs and no new authority."
+      },
+      {
+        "path": "scripts/adaptive-local-adoption.mjs",
+        "baseline_blob_sha": null,
+        "previous_active_blob_sha": "4309483af7d3dce1bb6a83d488a8bdaf6487f634",
+        "allowed_blob_sha": "c9f4c7cb833b240903860e7a7c6d24d02cbe6322",
+        "reason": "Exact 5.E.5 economical comparator successor; preserve historical epochs and no new authority."
+      },
+      {
+        "path": "scripts/adaptive-recurrent-learning.mjs",
+        "baseline_blob_sha": null,
+        "previous_active_blob_sha": "cf906efe535f855ef3cdb25acaff5ee2dc5ef8b4",
+        "allowed_blob_sha": "a030910c8804036c40d8f9265c4d46cff275ef44",
+        "reason": "Exact 5.E.5 economical comparator successor; preserve historical epochs and no new authority."
+      },
+      {
+        "path": "test/adaptive-recurrent-learning.test.mjs",
+        "baseline_blob_sha": null,
+        "previous_active_blob_sha": "fa42f9d02d71bbe99142317e0f04b25d919bf8ba",
+        "allowed_blob_sha": "5fddaf601ce0c7317d255887d81ca2c737506a23",
+        "reason": "Exact 5.E.5 economical comparator successor; preserve historical epochs and no new authority."
+      }
+    ]
   }
 }
