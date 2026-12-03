@@ -2,19 +2,19 @@
 
 **Make the governance of generated answers inspectable, contestable and corrigible.**
 
-**A fluent AI answer is not necessarily a justified one.** Imagine a bank auditor finding a document that contradicts an earlier conclusion. iKant gives the software a way to record attributed evidence, retain the conflict and decide whether to answer, verify or abstain on a later turn. This is **epistemic-semantic governance** of a local **admission boundary**: control over which answer the system permits, not visibility inside the language model.
+**A fluent AI answer is not necessarily a justified one.** A bank auditor may find evidence contradicting an earlier conclusion. iKant records attributed evidence, preserves conflicts and governs whether to answer, verify or abstain. This is **epistemic-semantic governance** of a local **admission boundary**, not visibility into the language model.
 
 ## Two black boxes, one bounded advance
 
-**The neural black box remains.** iKant does not expose model weights, latent representations, microscopic causal pathways or faithful internal reasoning; it leaves **internal representations opaque**. A verbal explanation cannot prove neural causality.
+**The neural black box remains.** iKant does not expose model weights, latent representations, microscopic causal pathways or faithful internal reasoning; it keeps internal representations opaque. Verbal explanations do not prove neural causality.
 
-**The admission black box can shrink.** A replaceable LLM supplies language; a Node core checks attributed sources, contradictions, permitted memory and conditions for revision. Code, tests and scoped receipts make some admission and state-change rules inspectable. Contested sources are not facts. **Local auditability is more than a log, but less than complete semantic explainability.**
+**The admission black box can shrink.** A replaceable LLM supplies language; a Node core checks attributed sources, contradictions, permitted memory and revision. Code, tests and scoped receipts expose some admission and state-change rules. Contested sources are not facts; local auditability is more than logging, less than complete semantic explainability.
 
 ## The value proposition — and its price
 
-Compared with the **same unwrapped LLM** on the same requests, iKant makes a **qualified claim of local epistemic-semantic superiority** where executable admission rules, provenance, refusals and revision boundaries matter. This is a structural advantage over an otherwise ungoverned model call, **not** a claim that iKant is generally smarter, more truthful or uniquely capable. Another system with equivalent orchestration and enforcement could achieve similar benefits.
+Compared with the **same unwrapped LLM** on the same requests, iKant makes a **qualified claim of local epistemic-semantic superiority** for executable admission rules, provenance, refusal and revision, not general intelligence or truthfulness. Another system with equivalent orchestration and enforcement could achieve similar benefits.
 
-The testable hypothesis is **fewer unjustified admissions and more reconstructible challenges at a known cost**. Control incurs latency, compute, audit storage, maintenance and false refusals; it can reduce flexibility. A net benefit has **not** been measured independently. An **independent evaluation** must pair the same model and inputs, compare with a competent memory/RAG baseline, count unsupported claims, missed conflicts, false refusals and costs; then ablate each control. Local tests do **not** certify external truth or answer quality.
+The testable hypothesis is **fewer unjustified admissions and more reconstructible challenges at a known cost**. Control incurs latency, compute, audit storage, maintenance and false refusals; flexibility may decrease. A net benefit has **not** been measured independently. An **independent evaluation** must pair the same model and inputs, compare with competent memory/RAG, measure unsupported claims, missed conflicts, false refusals and costs; then ablate each control. Local tests do not certify truth or answer quality.
 
 ## Product, software, repository
 
@@ -43,15 +43,15 @@ flowchart LR
     R -. "later permitted turn" .-> C
 ```
 
-**Read without the diagram:** attributed information enters bounded checks; an optional model generates words; iKant's local rules govern the decision and record a trace. **Example:** a bank control seems verified; a later source disputes it. iKant can preserve the discrepancy, apply a source-bound `CognitiveDelta`, and choose **VERIFY** next time. A same-state ablation can test whether the revision changed that choice; it cannot prove the source true.
+**Read without the diagram:** attributed information enters bounded checks; the optional model supplies words; local rules govern the decision and record a trace. Disputed bank evidence can trigger a source-bound `CognitiveDelta` and **VERIFY**; same-state ablation tests the decision effect, not source truth.
 
-**Three levels of assurance:** **SOURCE** — rules and owners can be inspected; **TARGET_RUNTIME** — named tests and mutations pass on a pinned SHA; **EXTERNAL** — real-world benefit and regulated use require independent review. A correction can affect later choices **without retraining the LLM**: bounded adaptation, not neural learning. [Cognitive model and source map](docs/COGNITIVE_RESPONSIBILITIES.md); [regulated-sector scenarios](docs/INDUSTRIAL_ASSURANCE.md).
+A correction can affect later choices **without retraining the LLM**: bounded adaptation, not neural learning. The assurance levels below distinguish source, runtime and independent evidence. [Cognitive model and source map](docs/COGNITIVE_RESPONSIBILITIES.md); [regulated-sector scenarios](docs/INDUSTRIAL_ASSURANCE.md).
 
 The 17 Gold in [`ontology.json`](ontology.json) are **functional responsibilities**, not autonomous minds. Host, language provider and Node core have distinct authority.
 
 ## How iKant changes a later choice
 
-A memory alone is not evidence of learning. iKant's bounded cognitive cycle connects **five different software operations**:
+Memory alone is not learning. The bounded cycle has five operations:
 
 | Step | Everyday meaning | Source-owned operation |
 | --- | --- | --- |
@@ -61,13 +61,11 @@ A memory alone is not evidence of learning. iKant's bounded cognitive cycle conn
 | **4. Revise** | Apply a permitted, claim-bound change to operational state. | `deriveCognitiveDelta`, `applyCognitiveDelta` |
 | **5. Test the effect** | Ask whether the next local decision differs *with vs. without* that revision. | `evaluateCognitiveDeltaAblation` |
 
-**Audit example:** a report initially supports a bank's ICT control. Another file later challenges that source. The system can retain both records, flag the conflict and decide to verify rather than issue an unqualified conclusion. An auditor must still authenticate the original files and decide whether the control truly passes. **A reported outcome may be false**, and narrow claim matching does not imply general human-like understanding. This is state-based adaptation, not a neural-weight update. [See the owner-level cognitive explanation](docs/COGNITIVE_RESPONSIBILITIES.md).
+**Audit example:** a later source disputes an ICT control. Both records remain attributed; iKant can flag the conflict and request verification. The auditor authenticates the files and decides. **A reported outcome may be false**; narrow matching is not general understanding. This is state-based adaptation, not a neural-weight update. [See the owner-level cognitive explanation](docs/COGNITIVE_RESPONSIBILITIES.md).
 
-**Research candidate — not enabled:** a [read-only SelfLens and causal-focus experiment](docs/SELF_LENS_FOCUS_EXPERIMENT.md) measures whether contradictions from unrelated cases drive excessive verification. It does **not** change live decisions or grant authority; scientific benefit remains unmeasured.
+**Local research — not product admission.** [SelfLens](docs/SELF_LENS_FOCUS_EXPERIMENT.md), [focus shadow](docs/FOCUS_SHADOW_ASSURANCE.md) and [competitive evaluation](docs/S2APLUS_COMPETITIVE_EVALUATION.md) preserve earlier synthetic comparisons and physical falsifiers in their specialist owners; none establishes production benefit.
 
-**Slice 2A research:** a [signed focus-ticket shadow study](docs/FOCUS_SHADOW_ASSURANCE.md) compares 100,000 synthetic multi-layer scenarios and 20 physical mutants against the current core and a simple signed baseline. **No production focus authorization or cognitive benefit is asserted.**
-
-**S2A+ comparison:** [an annotated, reproducible competitive trial](docs/S2APLUS_COMPETITIVE_EVALUATION.md) challenges SelfLens against a cheaper deterministic filter over one million synthetic variations. **The experimental focus is not activated; external semantic and ChatGPT benefit remain unverified.**
+The local research controller tests qualified strategy adoption, contextual recurrence, criterion revision, economical vetoes and isolated reassessment. Reopened eligibility is not permission. See the [current capability map](docs/COGNITIVE_RESPONSIBILITIES.md#current-capability-map) for owners, tests and scope. The dependency grammar does not establish generalization across cognitive domains; current qualification belongs to the [roadmap](docs/ROADMAP.md).
 
 ## What is guaranteed — and what is not
 
@@ -77,7 +75,7 @@ A memory alone is not evidence of learning. iKant's bounded cognitive cycle conn
 | **TARGET_RUNTIME** | Named tests, physical mutations and GitHub checks can demonstrate those local rules on an **exact commit SHA**. | A passing suite is neither a third-party audit nor a production guarantee. |
 | **EXTERNAL** | A future independent study can determine whether outcomes improve relative to the same LLM and a capable RAG/memory system, including latency and false refusals. | **NOT_ATTESTED** until independent results and appropriate sector approvals exist. |
 
-A local cryptographic hash can connect particular bytes and a receipt under its stated trust assumptions; it cannot authenticate a bank's assertion, prove that a neural explanation is faithful, or sign off a regulated workflow. **No automatic approval, bank audit opinion, medical decision, procurement award or deployed ChatGPT integration is implied.**
+A local hash binds bytes and a receipt under stated trust assumptions, not bank claims, neural causality or regulated sign-off. **No automatic approval, bank audit opinion, medical decision, procurement award or deployed ChatGPT integration is implied.**
 
 ## Where the mechanism might help
 
@@ -87,15 +85,15 @@ A local cryptographic hash can connect particular bytes and a receipt under its 
 | **Healthcare document governance** | Is this procedure based on current guidance? | Superseded documents, reported revisions and missing source authority. |
 | **Public procurement review** | Which submitted file supports this requirement? | Missing annexes and unsupported completeness conclusions. |
 
-These are **test scenarios, not validated installations**. [Sector risk, positive/negative oracles and external gates](docs/INDUSTRIAL_ASSURANCE.md) and [the same-model experimental protocol](docs/V6_SAME_LLM_COORDINATION.md) specify what must be checked before stronger claims are made.
+These are **test scenarios, not validated installations**. See [sector risks and oracles](docs/INDUSTRIAL_ASSURANCE.md) and [same-model evaluation](docs/V6_SAME_LLM_COORDINATION.md).
 
 ## MCP staging on Render Free
 
-**Operator-reported staging; live operation not independently attested:** [iKant-EDU MCP staging](https://ikant-edu-mcp-staging.onrender.com/) has been deployed by the service owner. The [Render Blueprint](render.yaml) specifies Frankfurt, a **Free** web service and manual deployment. This URL alone does **not** prove which Git SHA is running, OAuth consent, or a connected ChatGPT MCP tool.
+**Operator-reported staging; live operation not independently attested:** [iKant-EDU MCP staging](https://ikant-edu-mcp-staging.onrender.com/) is operator-reported deployed. The [Render Blueprint](render.yaml) specifies Frankfurt, Free and manual deployment. The URL proves neither live SHA, OAuth consent nor ChatGPT connection.
 
-**First-request cold start:** Render Free spins down after about **15 minutes without inbound traffic**; the next request wakes it, usually taking about **one minute**. A first MCP call may **time out or fail while waking**. Check `/healthz` and retry a new request only after the service becomes ready; retry does not guarantee success. Render Free also loses ephemeral local filesystem changes on spin-down/restart, so cross-restart state and replay are **not guaranteed**. [Render Free limitations](https://render.com/docs/free).
+**First-request cold start:** Render Free may spin down after about 15 idle minutes, wake in about one minute and time out. Check `/healthz`; retry only after readiness, without guaranteed success. Ephemeral storage can disappear on restart: cross-restart state and replay are not guaranteed. [Render Free limitations](https://render.com/docs/free).
 
-**Cold start is not a security gate:** the iKant ingress defaults to **`sealed`**; `/healthz` may return 200 while `/mcp` intentionally returns **503 `MCP_NOT_ADMITTED`**. Waiting will not unlock it. Actual `gated` use requires independently verified OAuth, consent, client tests and operator authorization. See the [Render runbook](docs/MCP_RENDER_GATES.md), [K3 acceptance](docs/K3_POST44_RENDER_PILOT.md) and [K4 plugin boundary](docs/K4_CHATGPT_PLUGIN_PROJECT_PARITY.md).
+**Cold start is not a security gate:** default **`sealed`** ingress can return 200 at `/healthz` and 503 `MCP_NOT_ADMITTED` at `/mcp`; waiting cannot unlock it. `gated` use requires independently verified OAuth, consent, client tests and operator authorization. [Render runbook](docs/MCP_RENDER_GATES.md), [K3 acceptance](docs/K3_POST44_RENDER_PILOT.md), [K4 plugin boundary](docs/K4_CHATGPT_PLUGIN_PROJECT_PARITY.md).
 
 ## Run the actual software
 
@@ -114,11 +112,11 @@ Local session input:
 {"text":"Which evidence is contested?","requestId":"example-001","session":"local"}
 ```
 
-Without a language provider, the fallback is narrow. **Two ChatGPT routes share the core, not their installation:** [Project](project/INSTALL_SESSION_CHAT.md) requires [ChatGPT Project instructions](project/PROMPT.md), a verified manual ZIP and an authorized Node runner; [MCP plugin](docs/K4_CHATGPT_PLUGIN_PROJECT_PARITY.md) requires a separately deployed, authenticated server. The [bidirectional Host-language bridge](docs/EDU_HOST_LANGUAGE_BRIDGE.md) is **not** automatically connected to ChatGPT. Install every Project Source separately. Local [M1 parity](docs/M1_TURN_PARITY.md) does not prove native ChatGPT UX.
+Without a provider, fallback is narrow. **Two ChatGPT routes share the core, not installation:** [Project](project/INSTALL_SESSION_CHAT.md) needs [Project instructions](project/PROMPT.md), verified manual ZIP and authorized Node; [MCP plugin](docs/K4_CHATGPT_PLUGIN_PROJECT_PARITY.md) needs authenticated deployment. The [bidirectional Host-language bridge](docs/EDU_HOST_LANGUAGE_BRIDGE.md) is **not** automatically connected to ChatGPT. Install each Project Source separately. [Local M1 parity](docs/M1_TURN_PARITY.md) does not prove native ChatGPT UX.
 
 ## Evidence, limitations and further reading
 
-Local receipts establish scoped admission, refusal and state, **not** independent truth, neural causality or product benefit. An accepted response is **not automatically *correct***. Consciousness, durable autobiographical memory, native ChatGPT dispatch and independently measured value remain unestablished.
+Local receipts establish scoped admission, refusal and state, **not** truth, neural causality or product benefit. An accepted response is **not automatically *correct***. Consciousness, durable autobiographical memory, native ChatGPT dispatch and independently measured value remain unestablished.
 
 | Question | Authoritative place |
 | --- | --- |

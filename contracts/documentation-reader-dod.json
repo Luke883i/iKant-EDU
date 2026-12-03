@@ -337,5 +337,324 @@
     },
     "current_result": "BLOCKED_EXTERNAL",
     "note": "External accuracy, net improvement, industry conformance, deployments and human-reader acceptance have not been independently measured. The original 13 leaves remain unchanged."
+  },
+  "semantic_governance": {
+    "schema": "ikant-semantic-documentation-governance/1",
+    "scope": "SELECTED_SOURCE_RETICULUM_NOT_FULL_DOCUMENTATION_ACCEPTANCE",
+    "authority": 0,
+    "external": "BLOCKED_EXTERNAL",
+    "abstract_dod": "A reader can move from value and product through responsibility and implementation to runtime evidence and operation; an engineer can move backward from every changed owner to its affected claims and consumers. Preserve historical knowledge without competing normative owners; minimize mandatory reading, not the archive.",
+    "logic": "SOURCE AND TARGET_RUNTIME AND EXTERNAL",
+    "levels": [
+      "VALUE",
+      "PRODUCT",
+      "RESPONSIBILITY",
+      "IMPLEMENTATION",
+      "RUNTIME_EVIDENCE",
+      "OPERATIONS"
+    ],
+    "roles": {
+      "HOST": [
+        "REPORT_OBSERVED_SCOPE",
+        "RELAY_SHARED_PROJECTIONS",
+        "NO_INSTALLATION_OR_EXECUTION_CLAIM"
+      ],
+      "CODING_AGENT": [
+        "RECONCILE_CLAIM_TO_OWNER",
+        "RECONCILE_OWNER_TO_CLAIM",
+        "UPDATE_PINS_OR_RECORD_GAP",
+        "RUN_NATIVE_ORACLES"
+      ],
+      "CORA": [
+        "BACKWARD_AND",
+        "FALSIFY",
+        "REPORT_UNRESOLVED"
+      ]
+    },
+    "leaves": [
+      {
+        "id": "G01",
+        "layer": "SOURCE",
+        "positive": "Exhaustive tracked Markdown inventory; actual baseline classification and source pins",
+        "oracle": "Existing register oracle plus historical Git census",
+        "status": "REQUIRES_SHA_PINNED_NATIVE_PROOF"
+      },
+      {
+        "id": "G02",
+        "layer": "SOURCE",
+        "positive": "Bounded README compression; preserve links, tested guarantees, historical evidence and explicit proposition dispositions",
+        "oracle": "Original and candidate objects, reader oracle; independent losslessness remains external",
+        "status": "REQUIRES_SHA_PINNED_NATIVE_PROOF"
+      },
+      {
+        "id": "G03",
+        "layer": "SOURCE",
+        "positive": "Eight current longitudinal claims with owner, symbol, positive native test, evidence and bilingual scope; canonical Gold remains 17",
+        "oracle": "Controlled independent claim/effect oracle and reverse coverage; scoped only",
+        "status": "REQUIRES_SHA_PINNED_NATIVE_PROOF"
+      },
+      {
+        "id": "G04",
+        "layer": "SOURCE",
+        "positive": "Derive quantities from source; remove obsolete duplicated live count; preserve historical measurement scope",
+        "oracle": "Gold from ontology, count from tracked inventory, old/new README word measurement",
+        "status": "REQUIRES_SHA_PINNED_NATIVE_PROOF"
+      },
+      {
+        "id": "G05",
+        "layer": "SOURCE",
+        "positive": "Host, coding agent and CORA reconcile changes in both directions; unknown consumer blocks removal",
+        "oracle": "AGENTS and selected source/projection blob bindings; external relay not attested",
+        "status": "REQUIRES_SHA_PINNED_NATIVE_PROOF"
+      },
+      {
+        "id": "G06",
+        "layer": "TARGET_RUNTIME",
+        "positive": "Actual positive native documentation checks, physical source/projection lesions and neutral semantic control",
+        "oracle": "test/documentation-reticulum.test.mjs; exact SHA native CI required",
+        "status": "REQUIRES_SHA_PINNED_NATIVE_PROOF"
+      },
+      {
+        "id": "G07",
+        "layer": "TARGET_RUNTIME",
+        "positive": "All inherited oracles and transitions preserved; exact reconciliation, census and full native CI",
+        "oracle": "Existing Product Integrity, roadmap and source history tests; no runtime owner change",
+        "status": "REQUIRES_SHA_PINNED_NATIVE_PROOF"
+      },
+      {
+        "id": "G08",
+        "layer": "EXTERNAL",
+        "positive": "Independent reader, semantic losslessness, full proposition audit and actual host/owner acceptance",
+        "oracle": "Independent reviewers and service/host owner; no automatic approval",
+        "status": "BLOCKED_EXTERNAL"
+      }
+    ],
+    "claims": [
+      {
+        "id": "DIALOGUE",
+        "value": "Use attributed dialogue knowledge across turns",
+        "value_it": "Riutilizzare conoscenza attribuita fra turni",
+        "owner": "src/core.mjs",
+        "symbols": [
+          "acquireDialogueKnowledge",
+          "answerDialogueKnowledge"
+        ],
+        "oracle": "test/cognitive-foundations.test.mjs",
+        "witness": "Foundations longitudinal AND witness",
+        "evidence": "contracts/cognitive-foundations-qualification.json",
+        "scope": "BOUNDED_LOCAL",
+        "effect": "ATTRIBUTED_DIALOGUE_REUSE"
+      },
+      {
+        "id": "REVISION",
+        "value": "Preserve conflicts and selective revision in attributed dependency dialogue",
+        "value_it": "Preservare conflitti e revisione selettiva nel dialogo sulle dipendenze",
+        "owner": "src/core.mjs",
+        "symbols": [
+          "addEvidence",
+          "answerDialogueKnowledge"
+        ],
+        "oracle": "test/cognitive-foundations.test.mjs",
+        "witness": "Foundations longitudinal AND witness",
+        "evidence": "contracts/cognitive-foundations-qualification.json",
+        "scope": "BOUNDED_LOCAL",
+        "effect": "SELECTIVE_CONFLICT_REVISION"
+      },
+      {
+        "id": "ADOPTION",
+        "value": "Select a qualified strategy only with an explicit local grant",
+        "value_it": "Selezionare una strategia qualificata solo con concessione locale esplicita",
+        "owner": "scripts/adaptive-local-adoption.mjs",
+        "symbols": [
+          "openAdaptiveLocalRuntime"
+        ],
+        "oracle": "test/adaptive-local-adoption.test.mjs",
+        "witness": "Adoption lifecycle actual local surfaces, grant, scope, retry and revocation",
+        "evidence": "contracts/adaptive-local-adoption.json",
+        "scope": "LOCAL_RESEARCH_NO_PRODUCT_ADMISSION",
+        "effect": "EXPLICIT_LOCAL_GRANT"
+      },
+      {
+        "id": "RECURRENCE",
+        "value": "Retain strategy observations and a contextual veto",
+        "value_it": "Conservare osservazioni strategiche e veto contestuale",
+        "owner": "scripts/adaptive-recurrent-learning.mjs",
+        "symbols": [
+          "createRecurrentLocalLearning"
+        ],
+        "oracle": "test/adaptive-recurrent-learning.test.mjs",
+        "witness": "Learning recurrent causal memory, degradation and selective future veto",
+        "evidence": "contracts/adaptive-recurrent-learning.json",
+        "scope": "LOCAL_RESEARCH_NO_PRODUCT_ADMISSION",
+        "effect": "CONTEXTUAL_VETO_HISTORY"
+      },
+      {
+        "id": "CRITERION",
+        "value": "Derive an expected criterion from attributed state before the trial",
+        "value_it": "Derivare il criterio atteso dallo stato attribuito prima della prova",
+        "owner": "scripts/adaptive-recurrent-learning.mjs",
+        "symbols": [
+          "deriveGroundedTask"
+        ],
+        "oracle": "test/adaptive-recurrent-learning.test.mjs",
+        "witness": "Grounded criterion revision uses attributed state before native execution",
+        "evidence": "contracts/adaptive-convergence-qualification.json",
+        "scope": "LOCAL_RESEARCH_NO_PRODUCT_ADMISSION",
+        "effect": "PRECOMMITTED_ATTRIBUTED_CRITERION"
+      },
+      {
+        "id": "ECONOMY",
+        "value": "Skip a redundant comparator only in an already vetoed context",
+        "value_it": "Omettere un comparatore ridondante solo in un contesto già vietato",
+        "owner": "scripts/adaptive-recurrent-learning.mjs",
+        "symbols": [
+          "createRecurrentLocalLearning"
+        ],
+        "oracle": "test/adaptive-recurrent-learning.test.mjs",
+        "witness": "Grounded economical skip is limited to already vetoed contexts",
+        "evidence": "contracts/adaptive-convergence-qualification.json",
+        "scope": "LOCAL_RESEARCH_NO_PRODUCT_ADMISSION",
+        "effect": "VETO_LIMITED_ECONOMY"
+      },
+      {
+        "id": "CONVERGENCE",
+        "value": "Assess bounded stop or replan; not general convergence",
+        "value_it": "Valutare arresto o ripianificazione circoscritti, non convergenza generale",
+        "owner": "scripts/adaptive-recurrent-learning.mjs",
+        "symbols": [
+          "assessScopedConvergence"
+        ],
+        "oracle": "test/adaptive-recurrent-learning.test.mjs",
+        "witness": "Grounded convergence bounded matched policy study and economical veto",
+        "evidence": "contracts/adaptive-convergence-qualification.json",
+        "scope": "LOCAL_RESEARCH_NO_PRODUCT_ADMISSION",
+        "effect": "SCOPED_STOP_OR_REPLAN"
+      },
+      {
+        "id": "REASSESSMENT",
+        "value": "Rehearse a suspended rule in isolation; reopen eligibility, never permission",
+        "value_it": "Rivalutare una regola sospesa in isolamento; riaprire l’eleggibilità, mai il permesso",
+        "owner": "scripts/adaptive-recurrent-learning.mjs",
+        "symbols": [
+          "reduceReassessment",
+          "createRecurrentLocalLearning"
+        ],
+        "oracle": "test/adaptive-recurrent-learning.test.mjs",
+        "witness": "Reassessment native shadow rehabilitates only after fresh strict gains",
+        "evidence": "contracts/adaptive-strategy-reassessment.json",
+        "scope": "LOCAL_RESEARCH_NO_PRODUCT_ADMISSION",
+        "effect": "ELIGIBILITY_ONLY_NEVER_PERMISSION"
+      }
+    ],
+    "bindings": {
+      "README.md": "5fd34ac26bf8501e86e4f10f1ed31a13da0fe652",
+      "AGENTS.md": "0d1247f807e33faf00e068b4848a2d9d87227422",
+      "docs/COGNITIVE_RESPONSIBILITIES.md": "c428a5d63364286659c5a8b78e8c30fc9c54fab2",
+      "docs/MCP_FIRST_DEVELOPER.md": "b4986eb88d820ae9f1ed7af0922032c9a8ad0651",
+      "contracts/adaptive-convergence-qualification.json": "65f536717305a8746cc56e3d4c465fc92badf890",
+      "contracts/adaptive-local-adoption.json": "247f2fad4669baea73b9c674bb892bf5792f8671",
+      "contracts/adaptive-recurrent-learning.json": "0446147f6c397ae9303612f50aaa10771ff60c6e",
+      "contracts/adaptive-strategy-reassessment.json": "984799fdde1192180180d3b3f145eee6960f8cb2",
+      "contracts/cognitive-foundations-qualification.json": "c0fabb7b217b4ef7cb63ffbbe321e7a6a9d29816",
+      "docs/DIARIO_EPISTEMIC_SUPERIORITY.md": "b41fd4e57a876776ada1550bbbf25501a6f0dd2c",
+      "docs/DOCUMENTATION_REGISTER.md": "ccfd29ebab05ee4b9cf984ca54cc49d8f3965e91",
+      "docs/FOCUS_SHADOW_ASSURANCE.md": "f4f5f5907f2234b40817ef90d535f4278f381904",
+      "docs/INDEX.md": "3a71294a814f53dfe5690fff0a05998214f6f50e",
+      "docs/S2APLUS_COMPETITIVE_EVALUATION.md": "0d927979fea734e9bd3ca4dd4856429478464946",
+      "docs/S2_NEUROSCIENCE_TRANSLATION.md": "bae7420acdc7295b8c48bebab60bfe79900c34a0",
+      "docs/SELF_LENS_FOCUS_EXPERIMENT.md": "d38b3e1a1e740ffc4082497d8dda0d5008b280e6",
+      "ontology.json": "d95e07312293bd8c35d6d73274ccc359e93234e5",
+      "project/PROMPT.md": "cae9fe4eb9495c493e9a3b0df2bc8a10dd935763",
+      "scripts/adaptive-local-adoption.mjs": "2892d2a2ad7e9c2398f47080649ebe2bc5ce1170",
+      "scripts/adaptive-recurrent-learning.mjs": "9bc5d2f3914a33a83246dc8db773a0863d9c3187",
+      "src/core.mjs": "f96acdae2fa6444687f07a4786ae0af64e09b3c9",
+      "test/adaptive-local-adoption.test.mjs": "6acde878670e7c745a00e4b0de336fcbf0ad0ee5",
+      "test/adaptive-recurrent-learning.test.mjs": "fa42f9d02d71bbe99142317e0f04b25d919bf8ba",
+      "test/cognitive-foundations.test.mjs": "dd46e67533ce764cbeb40439ded6b8fd68194547"
+    },
+    "source_snapshot": {
+      "head": "4874dd61597d1ca70e28f6b622dbb7b1f1f2c355",
+      "tree": "0b076bb7f797edb8c337e61ed92ad29c1ee20e10",
+      "scope": "HISTORICAL_MERGED_BASE_NOT_LIVE_COUNT",
+      "tracked_blobs": 502,
+      "markdown_count": 62,
+      "contracts_count": 88,
+      "gold_count": 17,
+      "readme_words": 1729,
+      "source_scan": "62 Markdown blob IDs read back; relative inline link path candidates resolved in tracked tree; not full heading, external, prose or dynamic-consumer validation"
+    },
+    "compression": {
+      "original_readme_blob": "c50ff0d796eb242fd23ecd67bdaa82fdfa5aec77",
+      "candidate_readme_blob": "5fd34ac26bf8501e86e4f10f1ed31a13da0fe652",
+      "max_words_exclusive": 1500,
+      "baseline_unique_link_destinations": 38,
+      "policy": "SCOPED_EDITORIAL_TARGET_NOT_GLOBAL_SEMANTIC_MINIMUM"
+    },
+    "bulk_dispositions": [
+      {
+        "id": "README-PRODUCT",
+        "action": "COMPRESS",
+        "owner": "README.md",
+        "propositions": "A fluent AI answer; two black boxes; same-model value and cost; causal example; assurance levels; audit example; local hash; accepted response; five-step lead; sector scenarios",
+        "disposition": "Meaning retained in root and owner-level cognitive/industry explanation; all prior destinations preserved."
+      },
+      {
+        "id": "README-OPERATIONS",
+        "action": "COMPRESS",
+        "owner": "README.md",
+        "propositions": "Operator-reported staging; cold start; sealed ingress; local provider and two ChatGPT routes",
+        "disposition": "Keep reported status, actual security ceiling, ephemeral storage and both installation routes; no live claim."
+      },
+      {
+        "id": "HIST-FOCUS",
+        "action": "ABSORB_WITH_OWNER",
+        "owner": "docs/FOCUS_SHADOW_ASSURANCE.md",
+        "propositions": "100,000 synthetic cases and 20 physical mutants",
+        "disposition": "Preserve exact specialist source and experimental limits; no production authorization."
+      },
+      {
+        "id": "HIST-COMPETITIVE",
+        "action": "ABSORB_WITH_OWNER",
+        "owner": "docs/S2APLUS_COMPETITIVE_EVALUATION.md",
+        "propositions": "One million gate comparisons and deterministic filter",
+        "disposition": "Preserve exact specialist source and scope; not independent answer-quality validation."
+      },
+      {
+        "id": "HIST-SELFLENS",
+        "action": "ABSORB_WITH_OWNER",
+        "owner": "docs/SELF_LENS_FOCUS_EXPERIMENT.md",
+        "propositions": "Read-only relevance and causal-focus hypothesis",
+        "disposition": "Preserve exact specialist source and no live decision change from that experiment."
+      },
+      {
+        "id": "MD-COUNT",
+        "action": "QUALIFY",
+        "owner": "docs/MCP_FIRST_DEVELOPER.md",
+        "propositions": "45 Markdown documents",
+        "disposition": "Actual merged baseline contains 62; remove fixed duplicated live count and defer to exhaustive register oracle."
+      },
+      {
+        "id": "RECENT-STRATEGY",
+        "action": "QUALIFY",
+        "owner": "docs/COGNITIVE_RESPONSIBILITIES.md",
+        "propositions": "Longitudinal and adaptive capabilities",
+        "disposition": "Eight bounded bilingual rows; existing 17 Gold inventory remains authoritative; no productive admission."
+      },
+      {
+        "id": "ALL-OTHER-CONSUMERS",
+        "action": "UNKNOWN_CONSUMER",
+        "owner": null,
+        "propositions": "All unreviewed propositions and dynamic/external consumers",
+        "disposition": "No bulk deletion, no archive move, no global semantic losslessness claim."
+      }
+    ],
+    "open_gaps": [
+      "Full proposition-level audit and semantic owner review outside eight selected claims",
+      "General code comprehension and consumer closure across every owner",
+      "Native candidate CI, full inherited suite and current census",
+      "Installed Host relay, independent readers and external acceptance"
+    ],
+    "proof_ceiling": "Blob pins catch unreviewed changes, not source truth or reviewed semantic equivalence. Coordinated arbitrary prose and repinning still require independent review.",
+    "rollback": "Revert this documentation successor and its provenance transitions, restore prior roadmap and regenerate census; no product state or runtime rollback needed."
   }
 }

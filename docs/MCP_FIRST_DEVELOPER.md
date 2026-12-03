@@ -2,7 +2,7 @@
 
 # First developer: iKant-EDU in 15 minutes (measurement target, not a proven result)
 
-This is a **local** software smoke test, not ChatGPT installation and not proof of cognitive benefit. Source changes are gated by GitHub commit/tree and native tests, not by the prompt. The canonical navigation is [`README.md`](../README.md), [documentation index](INDEX.md), and the [merged PR1–46 architecture history](DEVELOPMENT_TRAJECTORY.md). All 45 Markdown documents are classified in the [register](DOCUMENTATION_REGISTER.md); historical PR dossiers are not fresh release decisions.
+This is a **local** software smoke test, not ChatGPT installation and not proof of cognitive benefit. Source changes are gated by GitHub commit/tree and native tests, not by the prompt. The canonical navigation is [`README.md`](../README.md), [documentation index](INDEX.md), and the [merged PR1–46 architecture history](DEVELOPMENT_TRAJECTORY.md). All tracked Markdown documents are classified in the [register](DOCUMENTATION_REGISTER.md); the inventory is verified by `test/documentation-reticulum.test.mjs`; historical PR dossiers are not fresh release decisions.
 
 ## Start with the right three objects
 
