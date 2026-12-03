@@ -1229,13 +1229,13 @@
       "schema": "ikant-roadmap-convergence/1",
       "scope": "LOCAL_ENGINEERING_ROUTE_NOT_GLOBAL_ACCEPTANCE",
       "anchor": {
-        "main_head": "7b9afc4cdce8e1ce4d4d319920b5301a15f94570",
-        "main_tree": "8c3e68106fb7f92de0ce1bc202a177bf8df4316c",
-        "native_candidate": "f8f26c5cb6ec70b1925ae123b40d41130eaa10b5",
-        "native_run": 46972179227,
-        "merge_pr": 93
+        "main_head": "b117f7548baf0c6ad70f16fda314059b7e09db34",
+        "main_tree": "32a6d0bbc26b5e6904b5d78912584a7567f92686",
+        "native_candidate": "ed75dd412b9047a9efb472213edc1e5c13000257",
+        "native_run": 47070460185,
+        "merge_pr": 95
       },
-      "next": "ADAPTIVE_STRATEGY_IMPROVEMENT",
+      "next": "ADAPTIVE_SELECTION",
       "local_phase": "ADAPTIVE_ADMISSION",
       "global_first_open": "K1.REVIEW",
       "policy": "REVALIDATE_EVERY_PR_AND_HEAD_CHANGE_NO_FIXED_PR_COUNT",
@@ -1244,29 +1244,29 @@
           "id": "DIALOGUE_ABSTRACTION",
           "phase": "1",
           "title": "Astrazione semantica",
-          "status": "LOCAL_IMPLEMENTATION_PARTIAL",
-          "exit": "Natural-dialogue extraction exists; independent and broader held-out qualification remains open."
+          "status": "PASS_SCOPED",
+          "exit": "Bounded bilingual named-model acquisition and rejection qualified locally by cognitive-foundations-qualification.json; final native CI required; open-domain evidence remains open."
         },
         {
           "id": "COGNITIVE_CONTINUITY",
           "phase": "2",
           "title": "Continuità cognitiva",
-          "status": "LOCAL_IMPLEMENTATION_PARTIAL",
-          "exit": "Attributed reuse exists; wider cross-context generalization remains open."
+          "status": "PASS_SCOPED",
+          "exit": "Bounded attributed longitudinal reuse, composition and isolation locally qualified; final native CI required; broader generalization remains open."
         },
         {
           "id": "EPISTEMIC_REVISION",
           "phase": "3",
           "title": "Revisione epistemica ricorrente",
-          "status": "LOCAL_IMPLEMENTATION_PARTIAL",
-          "exit": "Bounded counterfactual revision exists; independent outcomes remain open."
+          "status": "PASS_SCOPED",
+          "exit": "Bounded contradiction, selective revocation and hypothetical residual proofs locally qualified; final native CI required; independent outcomes remain open."
         },
         {
           "id": "COGNITIVE_UTILITY",
           "phase": "4",
           "title": "Diagnosi dell’utilità cognitiva",
-          "status": "LOCAL_IMPLEMENTATION_PARTIAL",
-          "exit": "PR91 diagnoses effects, not independent benefit."
+          "status": "PASS_SCOPED",
+          "exit": "Bounded actual answers match transitive reference and improve over direct lookup, 32/76 gains and no losses; final native CI required; independent benefit and full cost remain open."
         },
         {
           "id": "ADAPTIVE_HYPOTHESES",
@@ -1286,15 +1286,15 @@
           "id": "ADAPTIVE_STRATEGY_IMPROVEMENT",
           "phase": "5.B.2",
           "title": "Derivazione e qualificazione di una strategia realmente migliorativa",
-          "status": "PROPOSED",
-          "exit": "Diagnose actual failure; compare executable alternatives on held-out tasks; positive benefit or replan; never lower thresholds."
+          "status": "PASS_SCOPED",
+          "exit": "PR95 merged and 16/16 native workflows green; two bounded offline control policies qualified, not independent utility or productive admission."
         },
         {
           "id": "ADAPTIVE_SELECTION",
           "phase": "5.C",
           "title": "Adozione selettiva e reversibile",
           "status": "PROPOSED",
-          "exit": "Require qualified benefit, explicit operator authorization, safety and rollback."
+          "exit": "Only after foundations final CI and re-evaluation: require qualified scope, explicit operator authorization, safety and rollback; independent utility and productive admission remain blocked."
         },
         {
           "id": "ADAPTIVE_RECURRENCE",

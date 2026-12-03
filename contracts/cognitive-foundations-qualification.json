@@ -1,0 +1,311 @@
+{
+  "schema": "ikant-cognitive-foundations-qualification/1",
+  "logic": "SOURCE AND TARGET_RUNTIME AND EXTERNAL",
+  "base": "b117f7548baf0c6ad70f16fda314059b7e09db34",
+  "base_tree": "32a6d0bbc26b5e6904b5d78912584a7567f92686",
+  "authority": 0,
+  "global_acceptance": false,
+  "external": "BLOCKED_EXTERNAL",
+  "scope": "LOCAL_BOUNDED_NAMED_ATTRIBUTED_DEPENDENCY_MODELS_EN_IT_NO_PRODUCT_ADMISSION",
+  "abstract_dod": "Acquire, compose, retain and revise attributed knowledge to deliver evidence-proportional, reproducibly better bounded answers before adaptive adoption.",
+  "engineering_dod": "All local SOURCE and TARGET_RUNTIME leaves must pass on final candidate; independent EXTERNAL leaves remain necessary for global acceptance and productive admission. No local status can waive an external leaf.",
+  "phase_leaves": {
+    "DIALOGUE_ABSTRACTION": [
+      "S1",
+      "A1",
+      "A2",
+      "T2",
+      "F1",
+      "G1"
+    ],
+    "COGNITIVE_CONTINUITY": [
+      "S1",
+      "A1",
+      "A2",
+      "C1",
+      "C2",
+      "C3",
+      "T1",
+      "T2",
+      "F1",
+      "G1"
+    ],
+    "EPISTEMIC_REVISION": [
+      "S1",
+      "C2",
+      "C3",
+      "R1",
+      "R2",
+      "R3",
+      "T1",
+      "T2",
+      "F1",
+      "G1"
+    ],
+    "COGNITIVE_UTILITY": [
+      "S1",
+      "A2",
+      "C2",
+      "C3",
+      "R3",
+      "U1",
+      "U2",
+      "U3",
+      "T1",
+      "T2",
+      "F1",
+      "G1"
+    ]
+  },
+  "leaves": [
+    {
+      "id": "S1",
+      "kind": "SOURCE",
+      "needs": [],
+      "positive": "Exact post-PR95 baseline, pinned inherited contracts, tests and runtime; preserve historical roadmap epochs.",
+      "oracle": "Source hash checks and historical successor oracles; final candidate CI.",
+      "status": "PENDING_AUTHENTIC_NATIVE"
+    },
+    {
+      "id": "A1",
+      "kind": "TARGET_RUNTIME",
+      "needs": [
+        "S1"
+      ],
+      "positive": "Consented acquisition from bounded bilingual paraphrases into attributed claims.",
+      "oracle": "New longitudinal witness; dialogue knowledge and triangle native tests.",
+      "status": "PASS_SCOPED_LOCAL"
+    },
+    {
+      "id": "A2",
+      "kind": "TARGET_RUNTIME",
+      "needs": [
+        "A1"
+      ],
+      "positive": "Reject ambiguous multi-clause partial write, missing consent, quoted/hypothetical and unsupported utterances.",
+      "oracle": "New consent/atomic rejection; physical consent lesion; inherited dialogue knowledge negative boundaries.",
+      "status": "PASS_SCOPED_LOCAL"
+    },
+    {
+      "id": "C1",
+      "kind": "TARGET_RUNTIME",
+      "needs": [
+        "A1",
+        "A2"
+      ],
+      "positive": "Reuse prior acquired evidence in subsequent actual answers; check immutable input and turn receipts.",
+      "oracle": "New longitudinal witness; inherited longitudinal and episodic access tests.",
+      "status": "PASS_SCOPED_LOCAL"
+    },
+    {
+      "id": "C2",
+      "kind": "TARGET_RUNTIME",
+      "needs": [
+        "C1"
+      ],
+      "positive": "Compose 2- and 3-edge paths, alternate paths, attributed source use; reject unsupported results.",
+      "oracle": "New actual answer and independent simple-path oracle; inherited six bounded causal directions.",
+      "status": "PASS_SCOPED_LOCAL"
+    },
+    {
+      "id": "C3",
+      "kind": "TARGET_RUNTIME",
+      "needs": [
+        "C1"
+      ],
+      "positive": "Reject foreign named model; preserve scoped memory and source identity.",
+      "oracle": "New scope lesion; inherited source/episodic isolation and local surface tests.",
+      "status": "PASS_SCOPED_LOCAL"
+    },
+    {
+      "id": "R1",
+      "kind": "TARGET_RUNTIME",
+      "needs": [
+        "C2"
+      ],
+      "positive": "Contradictory premises change actual conclusions; clean alternative wins.",
+      "oracle": "New contrary-edge lesion; inherited revision and knowledge triangle.",
+      "status": "PASS_SCOPED_LOCAL"
+    },
+    {
+      "id": "R2",
+      "kind": "TARGET_RUNTIME",
+      "needs": [
+        "R1",
+        "C3"
+      ],
+      "positive": "Actual selective source-family withdrawal changes later answers and prevents replay while retaining unrelated support.",
+      "oracle": "New longitudinal witness; inherited stale/alias/revocation tests.",
+      "status": "PASS_SCOPED_LOCAL"
+    },
+    {
+      "id": "R3",
+      "kind": "TARGET_RUNTIME",
+      "needs": [
+        "R2"
+      ],
+      "positive": "Counterfactual withdrawal predicts residual supported or unknown conclusion without real claim mutation; explicit alternate path.",
+      "oracle": "New hypothetical lesion; inherited 128 labelled cases and proof-bound tests.",
+      "status": "PASS_SCOPED_LOCAL"
+    },
+    {
+      "id": "U1",
+      "kind": "TARGET_RUNTIME",
+      "needs": [
+        "A2",
+        "C2",
+        "C3",
+        "R3"
+      ],
+      "positive": "Observe actual answer status versus same-evidence direct lookup and independently enumerated transitive reference; demonstrate positive bounded marginal value without asserting superiority over transitive solver.",
+      "oracle": "New 76 comparisons, 32 gains, 0 losses versus direct lookup; all 76 match reference.",
+      "status": "PASS_SCOPED_LOCAL"
+    },
+    {
+      "id": "U2",
+      "kind": "TARGET_RUNTIME",
+      "needs": [
+        "U1"
+      ],
+      "positive": "No false derivation or unjustified refusal on the labelled corpus; VERIFY for unknown/contested; preserve external-truth disclosure.",
+      "oracle": "New witness plus inherited utility and adaptive score negative oracles; not statistical calibration.",
+      "status": "PASS_SCOPED_LOCAL"
+    },
+    {
+      "id": "U3",
+      "kind": "TARGET_RUNTIME",
+      "needs": [
+        "U1",
+        "R3"
+      ],
+      "positive": "Report exact turn and extra-proof units, no provider and no new solver in production; preserve historical bounded computation; no CPU/token economy assertion.",
+      "oracle": "New 148 turns and 8 hypothetical extra proofs; inherited revision budgets and triangle comparisons.",
+      "status": "PASS_SCOPED_LOCAL"
+    },
+    {
+      "id": "T1",
+      "kind": "TARGET_RUNTIME",
+      "needs": [
+        "A2",
+        "C3",
+        "R3",
+        "U2",
+        "U3"
+      ],
+      "positive": "One longitudinal AND witness joins acquisition, continuity, composition, revision, answer scoring on the same state chain.",
+      "oracle": "New 8 trajectories in 4 authored graph families, two languages.",
+      "status": "PASS_SCOPED_LOCAL"
+    },
+    {
+      "id": "T2",
+      "kind": "TARGET_RUNTIME",
+      "needs": [
+        "T1"
+      ],
+      "positive": "Keep verified receipts and authority zero; preserve local Session Chat/MCP parity, writer, and rollback through inherited exact native suites.",
+      "oracle": "New receipt checks for all 148 turns; inherited dialogue/revision/surface CI; final candidate rerun.",
+      "status": "PENDING_AUTHENTIC_NATIVE"
+    },
+    {
+      "id": "F1",
+      "kind": "TARGET_RUNTIME",
+      "needs": [
+        "T1"
+      ],
+      "positive": "Kill five actual core lesions with distinct witnesses; preserve neutral rewrite and exact original bytes; retain previous physical campaigns.",
+      "oracle": "New physical source lesions test, 5/5 killed and neutral 1/1; native final rerun.",
+      "status": "PASS_SCOPED_LOCAL"
+    },
+    {
+      "id": "G1",
+      "kind": "SOURCE_AND_TARGET_RUNTIME",
+      "needs": [
+        "S1",
+        "T2",
+        "F1"
+      ],
+      "positive": "Canonical candidate route and exact trace bind actual changes and require final native CI/census; no admission before qualified review.",
+      "oracle": "Existing roadmap alignment and source-transition checker; candidate CI.",
+      "status": "PENDING_AUTHENTIC_NATIVE"
+    },
+    {
+      "id": "E1",
+      "kind": "EXTERNAL",
+      "needs": [
+        "G1"
+      ],
+      "positive": "Independent natural-task, same-LLM/RAG and blinded W4/W5 utility, broader linguistic and domain generalization, cost, operator/reviewer approval.",
+      "oracle": "Independent reviewers, actual host and service owners.",
+      "status": "BLOCKED_EXTERNAL"
+    }
+  ],
+  "blobs": {
+    "src/core.mjs": "f96acdae2fa6444687f07a4786ae0af64e09b3c9",
+    "src/decision-control-admission.mjs": "74e09913f838a8adf5d627a16e02d6ef4119f719",
+    "src/faculties.mjs": "bec837f37a702cab9d3764337defbc48fdd5776c",
+    "src/focus-trust-policy.mjs": "613df8beee52d3a7180b938b0ac705721dc29f97",
+    "src/session-bootstrap.mjs": "3994c555e910d3c62d600d799e111398ab49d297",
+    "ontology.json": "d95e07312293bd8c35d6d73274ccc359e93234e5",
+    "contracts/dialogue-knowledge.json": "c162803080ee9afa674bbc2ec8dafcb5fe4198ac",
+    "test/dialogue-knowledge.test.mjs": "0fd05659060d11ba3a519c21a8dcc3c04bcbe94b",
+    "contracts/knowledge-triangle.json": "b8af16fc09aff7a639ba79cc2f0e7e53fd1ecadf",
+    "scripts/knowledge-triangle-factorial.mjs": "359376c476853f5fe8f57b4d89629b68b91db71a",
+    "test/knowledge-triangle.test.mjs": "090de84560fb5ccbbfdb3f9b14429df6c771d107",
+    "contracts/counterfactual-epistemic-revision-qualification.json": "4bab5e931036bcbc3c25068e2436e3cc71bf4fc5",
+    "test/counterfactual-epistemic-revision.test.mjs": "4ad0c8fdd6abbece5756eb778d932ea54320e7f0",
+    "contracts/cognitive-utility-integration.json": "dc8ca1c28a05aff890918c242129dff0a8b6223a",
+    "test/cognitive-utility.test.mjs": "7069c9f21a234aa19d26299074f1599f9cbde5e8",
+    "contracts/adaptive-utility-measurement.json": "5b8b009dd90e2743ab2121c3ab42d382e6ed90cc",
+    "test/adaptive-utility-measurement.test.mjs": "eb91c6f36667ccf9174fd76b1c5e933be0fb7ea9",
+    "contracts/adaptive-strategy-synthesis.json": "e984698f607fde6b495bbf59a2907edb1c89f25a",
+    "test/adaptive-strategy-synthesis.test.mjs": "90c1ce7ca0fe4b87b0f755952f7b7d2ba510adfe",
+    "test/cognitive-foundations.test.mjs": "dd46e67533ce764cbeb40439ded6b8fd68194547"
+  },
+  "prior_ci": {
+    "head": "ed75dd412b9047a9efb472213edc1e5c13000257",
+    "merged_main": "b117f7548baf0c6ad70f16fda314059b7e09db34",
+    "workflow_success": 16,
+    "check_success": 118,
+    "check_skipped": 17,
+    "check_failure": 0,
+    "runs": {
+      "product": 47070460185,
+      "dialogue": 47070460255,
+      "revision": 47070460242,
+      "triangle": 47070460268,
+      "utility": 47070459886,
+      "surface": 47070460167
+    }
+  },
+  "local_evidence": {
+    "scope": "RECONSTRUCTED_TARGET_SOURCE_EXACT_DIRECT_RUNTIME_BLOBS_NOT_AUTHENTIC_GIT_CHECKOUT",
+    "node": "22.16.0",
+    "command": "node --test test/cognitive-foundations.test.mjs",
+    "exit": 0,
+    "tests_passed": 2,
+    "tests_failed": 0,
+    "trajectories": 8,
+    "authored_graph_families": 4,
+    "turns": 148,
+    "comparisons": 76,
+    "reference_agreement": 76,
+    "direct_lookup_gains": 32,
+    "direct_lookup_losses": 0,
+    "hypothetical_extra_proofs": 8,
+    "physical_mutants_killed": 5,
+    "physical_survivors": 0,
+    "neutral_preserved": 1,
+    "final_native_ci": "PENDING",
+    "cora_engine": "NOT_RUN"
+  },
+  "limits": [
+    "Four authored named-model topologies, bilingual variants; not independent natural tasks, open-domain abstraction, statistical calibration, or general intelligence.",
+    "Simple direct-edge lookup omits transitivity; comparison establishes local composition value, not superiority over simple transitive graph search. The latter is a correctness reference, not a production alternative.",
+    "Full-turn and extra-proof counts are not CPU, latency, token or economic costs.",
+    "Historical surface, revocation, wider counterfactual and causal witnesses are inherited from exact preserved sources; final candidate rerun required.",
+    "No new runtime module or change to core, gate, writer, provider or admission; actual product use remains blocked."
+  ],
+  "status": "LOCAL_SCOPED_PASS_AUTHENTIC_NATIVE_CI_PENDING",
+  "promotion": "PASS_SCOPED in candidate route denotes named local domain only, conditional upon final candidate native CI and census. Independent W4/W5 and all external obligations remain open. No automatic 5.C adoption.",
+  "rollback": "Revert qualification contract, integrated test and canonical successor; restore predecessor trace and regenerate census. No migration."
+}
