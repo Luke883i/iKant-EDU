@@ -714,7 +714,7 @@
       {
         "path": "test/repository-simplification-contract.test.mjs",
         "before": "100644 blob 2a651e6506e5b67e601ad948133658941d7e0f5c",
-        "after": "100644 blob 6b8915f86fd2c24e851d3392da8829b25db07091"
+        "after": "100644 blob 06278512b23d86f46a0f7c132d39d18f0a7e1ba0"
       }
     ],
     "before_next": "ADAPTIVE_CONVERGENCE",
@@ -722,7 +722,7 @@
     "decision": "KEEP",
     "intent": "Consolidate documentation and engineering governance before dedicated contraction; preserve source responsibilities, evidence history and all existing AND gates.",
     "before_assessment": "PR101 merged; twenty observed runs succeeded. All 62 Markdown blob IDs read back on the exact tree; no missing relative inline link path candidate observed; register complete, 88 contracts, 17 Gold. Developer guide still replicates obsolete count 45; recent controller absent from human-facing owner map. Pre-PR fixture had a false-free-prose survivor.",
-    "after_assessment": "Eight bilingual controlled claims, 24 source/projection bindings, exact historical transitions and role obligations materialized in existing owners. README 1729 to 1484 whitespace tokens; all 38 original distinct link destinations preserved. The pre-PR hybrid test rerun observed 21 killed and one neutral; free-prose survivor reproduced. Successor native suite and new physical tests are pending, not local runtime proof. Independent full proposition/readability and host acceptance remain open.",
+    "after_assessment": "Eight bilingual controlled claims, 24 source/projection bindings, exact historical transitions and role obligations materialized in existing owners. README 1729 to 1484 whitespace tokens; all 38 original distinct link destinations preserved. The pre-PR hybrid test rerun observed 21 killed and one neutral; free-prose survivor reproduced. Successor native suite and new physical tests are pending, not local runtime proof. Independent full proposition/readability and host acceptance remain open. Initial native source-consumer jobs reported the historical PR101 route phrase assertion; the successor now verifies that original prerequisite against the authentic merged baseline, and verifies the live canonical contract and open acceptance gates. Exact successor CI remains pending.",
     "next_action": "Run exact candidate native oracles and census, resolve any failures without weakening inherited tests; request independent semantic review, retain 5.E remaining AND leaves.",
     "rollback": "Revert documentation successor commits, restore previous canonical roadmap and exact source transitions, regenerate the architecture census and reconciliation for the reverted HEAD. No product state, permissions or runtime changes.",
     "falsifiers": [
@@ -755,6 +755,12 @@
         "counterexample": "A new reader infers consciousness, independent truth or product permission from a local receipt; host only has prompt text.",
         "oracle": "Independent human/host and owner acceptance; no observed external study or installation.",
         "status": "BLOCKED_EXTERNAL"
+      },
+      {
+        "hypothesis": "An inherited historical roadmap phrase must remain literal in every future live roadmap even after its candidate exists.",
+        "counterexample": "Materialize the requested documentation candidate with an explicit open gate and run the inherited PR101 source transition oracle.",
+        "oracle": "Initial candidate CI diagnostics from Functional Access, Memory Ranking, Surface Unification and Proposition Composition named Strategy reassessment successor binds epochs and preserves unresolved closure; live assertion required the obsolete literal wording. Historical baseline and current owner/AND now verified separately; successor CI pending.",
+        "status": "REFUTED"
       }
     ],
     "external": "BLOCKED_EXTERNAL",
