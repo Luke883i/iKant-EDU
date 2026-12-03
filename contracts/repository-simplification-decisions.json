@@ -3675,6 +3675,13 @@
         "previous_active_blob_sha": "484251e5cff38c8a98f7905bacfec0ab3a06a1c2",
         "allowed_blob_sha": "efac6397465d11b76ca462bf5907d10f0f4b7681",
         "reason": "Project only the changed canonical convergence route text."
+      },
+      {
+        "path": "scripts/canonical-roadmap-mutants.mjs",
+        "baseline_blob_sha": "4fee066cf871880a3b13d6c232722454e65cc153",
+        "previous_active_blob_sha": "4fee066cf871880a3b13d6c232722454e65cc153",
+        "allowed_blob_sha": "7346c1f760ea81b8adba0d71cde31839c3479a74",
+        "reason": "Remove all equivalent navigation routes in negative mutation; removal of only one of multiple valid links is not navigation loss."
       }
     ]
   }
