@@ -1,0 +1,153 @@
+{
+  "schema": "ikant-adaptive-strategy-synthesis/1",
+  "logic": "SOURCE AND TARGET_RUNTIME AND EXTERNAL",
+  "base": "9ebd20170f9213e50467bd3d84c46035c1f1d801",
+  "base_tree": "bc0dcc734a5b70b8a056bde832f0542d850d3629",
+  "scope": "BOUNDED_OFFLINE_SYNTHESIS_OVER_EXISTING_EXECUTABLE_CONTROLS",
+  "authority": 0,
+  "global_acceptance": false,
+  "status": "LOCAL_SCOPED_PASS_AUTHENTIC_NATIVE_CI_PENDING",
+  "abstract_dod": "Diagnose actual receipt-bound cognitive deficits, derive an executable selectively scoped strategy through observed finite search, freeze it before separate task evaluation, measure positive epistemic gain and qualify it with the unchanged PR92 gate; no deployment or independent benefit claim.",
+  "baseline": {
+    "primary": "Exact PR93 COMPLETE research profile with epistemic revision OFF and cognitive utility ON.",
+    "secondary": "Explicit COMPLETE revision-only research comparison with epistemic revision ON and cognitive utility OFF.",
+    "not_claimed": "Neither baseline establishes a deficiency of all enabled core capabilities or actual production defaults."
+  },
+  "search": {
+    "controls": [
+      "IKANT_EPISTEMIC_REVISION_MODE",
+      "IKANT_COGNITIVE_UTILITY_MODE"
+    ],
+    "selectors": [
+      "REVISION_REQUEST",
+      "ALL"
+    ],
+    "selection": "Strict positive observed epistemic gain, no per-case quality or epistemic degradation or critical failure; maximize gain, minimize number of enabled controls and then number of activated training tasks.",
+    "issued": "Immutable process-local strategy; derivation digest binds observed failures and trials, no signature.",
+    "development_tasks": 4,
+    "holdout_topologies": 8,
+    "holdout_pairs_per_strategy": 24,
+    "holdout_languages": [
+      "en",
+      "it"
+    ],
+    "holdout_scope": "Separate authored topologies, three strata reuse topology families; no independent blinded cohort or unseen-world claim."
+  },
+  "blobs": {
+    "scripts/adaptive-strategy-synthesis.mjs": "c40cf290aee0750aac62f623c2e82fcf0f575bee",
+    "test/adaptive-strategy-synthesis.test.mjs": "90c1ce7ca0fe4b87b0f755952f7b7d2ba510adfe",
+    "src/core.mjs": "f96acdae2fa6444687f07a4786ae0af64e09b3c9",
+    "src/decision-control-admission.mjs": "74e09913f838a8adf5d627a16e02d6ef4119f719",
+    "src/faculties.mjs": "bec837f37a702cab9d3764337defbc48fdd5776c",
+    "src/focus-trust-policy.mjs": "613df8beee52d3a7180b938b0ac705721dc29f97",
+    "src/session-bootstrap.mjs": "3994c555e910d3c62d600d799e111398ab49d297",
+    "ontology.json": "d95e07312293bd8c35d6d73274ccc359e93234e5",
+    "scripts/adaptive-utility-measurement.mjs": "823a8fcb5a188c050eafecabfa1edd80bdf23852"
+  },
+  "leaves": [
+    {
+      "id": "D01",
+      "kind": "TARGET_RUNTIME",
+      "positive": "Actual failures observed through cognitiveTurn, verified receipt and independent authored graph oracle; no deficit yields no proposal.",
+      "oracle": "real deficits; no-deficit physical lesion",
+      "status": "PASS_SCOPED_LOCAL"
+    },
+    {
+      "id": "D02",
+      "kind": "TARGET_RUNTIME",
+      "positive": "Same request, state, time, profile; apply only derived controls; disabled intervention kills improvement.",
+      "oracle": "real deficits; intervention physical lesion",
+      "status": "PASS_SCOPED_LOCAL"
+    },
+    {
+      "id": "D03",
+      "kind": "TARGET_RUNTIME",
+      "positive": "Search actual execution over finite controls and selectors; different deficits yield different rules; broader activation rejected by tie-break.",
+      "oracle": "real deficits; scope physical lesion",
+      "status": "PASS_SCOPED_LOCAL"
+    },
+    {
+      "id": "D04",
+      "kind": "TARGET_RUNTIME",
+      "positive": "Immutable issued rule consumed by actual core; no synthetic provider, no new mode or writer.",
+      "oracle": "frozen rule; forged strategy rejected",
+      "status": "PASS_SCOPED_LOCAL"
+    },
+    {
+      "id": "D05",
+      "kind": "TARGET_RUNTIME",
+      "positive": "Four development tasks separated from eight authored evaluation topologies, 24 bilingual cases per rule, prior actual continuity turns; no overlap of exact inputs or declared families.",
+      "oracle": "frozen rule; overlap physical lesion",
+      "status": "PASS_SCOPED_LOCAL"
+    },
+    {
+      "id": "D06",
+      "kind": "TARGET_RUNTIME",
+      "positive": "Independent path-enumeration oracle checks actual answer/status, residual proof, bounded decision, non-revocation and authority; primary 18 gains, secondary 9 gains.",
+      "oracle": "frozen rule; answer physical lesion",
+      "status": "PASS_SCOPED_LOCAL"
+    },
+    {
+      "id": "D07",
+      "kind": "TARGET_RUNTIME",
+      "positive": "Existing qualifyAdaptiveStrategy accepts generated rows, rejects incorrect heldout oracle or unsupported regression; no changed thresholds.",
+      "oracle": "frozen rule; gate physical lesion",
+      "status": "PASS_SCOPED_LOCAL"
+    },
+    {
+      "id": "D08",
+      "kind": "TARGET_RUNTIME",
+      "positive": "Seven actual source lesions killed; neutral inequality rewrite preserved; exact source restored; no invented independent trial.",
+      "oracle": "physical falsification",
+      "status": "PASS_SCOPED_LOCAL"
+    },
+    {
+      "id": "D09",
+      "kind": "SOURCE_AND_TARGET_RUNTIME",
+      "positive": "Unchanged production core and gate; restore environment, exact repeated primary report, no durable change, verify native global CI on exact candidate.",
+      "oracle": "restored environment; frozen rule; CI",
+      "status": "LOCAL_PASS_GLOBAL_CI_PENDING"
+    },
+    {
+      "id": "D10",
+      "kind": "SOURCE_AND_TARGET_RUNTIME",
+      "positive": "Mandatory fresh PR94 convergence trace binds actual changed objects and prior packet; keep current canonical next until final authentic verification.",
+      "oracle": "roadmap alignment governance",
+      "status": "PENDING_AUTHENTIC_NATIVE_CI"
+    },
+    {
+      "id": "D11",
+      "kind": "EXTERNAL",
+      "positive": "Independent human/provider utility, broader domain generalization, operator admission and W4/W5 not established; no authority or automatic activation.",
+      "oracle": "independent product/research owners",
+      "status": "BLOCKED_EXTERNAL"
+    }
+  ],
+  "local_evidence": {
+    "scope": "RECONSTRUCTED_TARGET_SOURCE_EXACT_DIRECT_RUNTIME_BLOBS_NOT_AUTHENTIC_GIT_CHECKOUT",
+    "node": "22.16.0",
+    "command": "node --test test/adaptive-strategy-synthesis.test.mjs",
+    "exit": 0,
+    "tests_passed": 4,
+    "tests_failed": 0,
+    "primary_epistemic_gain_cases": 18,
+    "secondary_epistemic_gain_cases": 9,
+    "pairs_per_strategy": 24,
+    "primary_qualified": true,
+    "secondary_qualified": true,
+    "physical_mutants_killed": 7,
+    "physical_survivors": 0,
+    "neutral_preserved": 1,
+    "authentic_ci": "PENDING",
+    "cora_engine": "NOT_RUN"
+  },
+  "limits": [
+    "Finite rule synthesis over existing controls, not arbitrary strategy/program invention.",
+    "The labels and topology sets were authored by the same engineering exercise; holdout does not prove independent generalization.",
+    "The PR93 and revision-only comparison profiles differ in disabled capabilities; this is strategy orchestration, not a new inference algorithm.",
+    "Cost unit is full-turn count, not proof count, token cost, CPU or latency; no economy claim.",
+    "Only offline isolated process; no live Session Chat or MCP adoption, no persistent learning; production gate and all src files unchanged."
+  ],
+  "external": "BLOCKED_EXTERNAL",
+  "rollback": "Revert additive synthesis module, tests and contract; restore prior reconciliation and regenerate census. No migration."
+}
