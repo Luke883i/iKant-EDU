@@ -1229,11 +1229,11 @@
       "schema": "ikant-roadmap-convergence/1",
       "scope": "LOCAL_ENGINEERING_ROUTE_NOT_GLOBAL_ACCEPTANCE",
       "anchor": {
-        "main_head": "3a44bb2b683860920a7b08323b6f8e1de078a181",
-        "main_tree": "4293fd6893b4e529bb68437d2d0a11e91b0f8964",
-        "native_candidate": "ca58c749cf8af555a727617250e5a5e21299b39d",
-        "native_run": 47098662373,
-        "merge_pr": 99
+        "main_head": "633673c531ab09c06d6113df3038e789f18a0657",
+        "main_tree": "e60e472b634aa5c4b0b5f83228354246316bcbf5",
+        "native_candidate": "82b5ac0ea958381cf85ebf8408a9a3289349670b",
+        "native_run": 47111171547,
+        "merge_pr": 100
       },
       "next": "ADAPTIVE_CONVERGENCE",
       "local_phase": "ADAPTIVE_ADMISSION",
@@ -1308,14 +1308,14 @@
           "phase": "5.E",
           "title": "Generalizzazione e convergenza del ciclo",
           "status": "PROPOSED",
-          "exit": "AND: PR99 16/16 native workflows green qualifies bounded contextual validity and operator checkpoint recovery (5.E.1–2). Candidate metacognitive criterion revision, structural transfer, matched policy economy and scoped stop/replan in adaptive-convergence-qualification.json await native CI; strategic rehabilitation, distinct semantic domains, full resource economy and integrated convergence remain open. No productive admission."
+          "exit": "AND: PR99 and PR100 native CI 16/16 green qualify bounded contextual recovery, attributed criterion revision, five-arm policy comparison, veto economy and scoped stop/replan in one dependency grammar. Candidate shadow reassessment in adaptive-strategy-reassessment.json awaits exact native CI; genuinely distinct semantic domains, full resource economy and integrated convergence remain open. No productive admission."
         },
         {
           "id": "ARCHITECTURAL_CONTRACTION",
           "phase": "6",
           "title": "Contrazione architetturale",
           "status": "CONTINUOUS",
-          "exit": "Reduce proven redundancy without loss of capabilities, history or consumer behavior."
+          "exit": "Continuous obligation; before a dedicated contraction slice, qualify the owner-requested canonical documentation and bidirectional engineering-governance PR following the strategy-reassessment candidate. Reconcile product, software, runtime, quantitative claims, human/engineering projections and direct code comprehension before safely reducing proven redundancy. No documentation PR implemented here."
         },
         {
           "id": "OPERATIONAL_DELIVERY",
