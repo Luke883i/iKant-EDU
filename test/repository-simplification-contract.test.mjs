@@ -998,7 +998,10 @@ test('Strategy reassessment successor binds epochs and preserves unresolved clos
  for(const [path,sha] of Object.entries(p.blobs))assert.equal(gitBlob(readFileSync(join(ROOT,path))),sha,path);
  const seen=new Set();for(const x of p.leaves){assert.ok(!seen.has(x.id)&&x.needs.every(y=>seen.has(y)),x.id);seen.add(x.id);}
  assert.equal(seen.size,12);assert.equal(p.leaves.find(x=>x.id==='R10').status,'OPEN');assert.equal(p.leaves.find(x=>x.id==='R11').status,'OPEN');
- const route=JSON.parse(read('contracts/canonical-roadmap.json')).roadmap_alignment.convergence;assert.equal(route.next,'ADAPTIVE_CONVERGENCE');assert.equal(route.route.find(x=>x.id==='ADAPTIVE_CONVERGENCE').status,'PROPOSED');assert.match(route.route.find(x=>x.id==='ARCHITECTURAL_CONTRACTION').exit,/canonical documentation and bidirectional engineering-governance PR/);assert.equal(route.global_first_open,'K1.REVIEW');
+ const route=JSON.parse(read('contracts/canonical-roadmap.json')).roadmap_alignment.convergence;assert.equal(route.next,'ADAPTIVE_CONVERGENCE');assert.equal(route.route.find(x=>x.id==='ADAPTIVE_CONVERGENCE').status,'PROPOSED');const priorRoadmap=spawnSync('git',['show','4874dd61597d1ca70e28f6b622dbb7b1f1f2c355:contracts/canonical-roadmap.json'],{cwd:ROOT,encoding:'utf8'});assert.equal(priorRoadmap.status,0);
+ const priorRoute=JSON.parse(priorRoadmap.stdout).roadmap_alignment.convergence;assert.match(priorRoute.route.find(x=>x.id==='ARCHITECTURAL_CONTRACTION').exit,/canonical documentation and bidirectional engineering-governance PR/);
+ const contraction=route.route.find(x=>x.id==='ARCHITECTURAL_CONTRACTION');assert.equal(contraction.status,'CONTINUOUS');assert.match(contraction.exit,/documentation-reader-dod\.json/);assert.match(contraction.exit,/no contraction authorized/);
+ const reader=JSON.parse(read('contracts/documentation-reader-dod.json'));assert.equal(reader.current_result,'BLOCKED_EXTERNAL');assert.equal(reader.semantic_governance.logic,'SOURCE AND TARGET_RUNTIME AND EXTERNAL');assert.equal(reader.semantic_governance.external,'BLOCKED_EXTERNAL');assert.equal(route.global_first_open,'K1.REVIEW');
  assert.equal(p.observed_source_probes.cases,6561);assert.equal(p.observed_source_probes.original_mismatches,0);assert.equal(p.native_candidate_plan.status,'NOT_RUN');
 });
 
