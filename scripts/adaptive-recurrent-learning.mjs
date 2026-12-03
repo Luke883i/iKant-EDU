@@ -50,8 +50,8 @@ function reduce(previous,a,b){
 const initialKnowledge=()=>({positive:0,negative:0,neutral:0,neutralTail:0,status:'UNOBSERVED'});
 // The only authority is the existing PR97 grant. Memory can veto, never grant.
 // A single trusted local process retains history across successive worker rounds.
-export function createRecurrentLocalLearning({principal,session,state,contextual=false,checkpoint=null,expectedCheckpointSha256=null}={}){
- must(typeof contextual==='boolean','LEARNING_CONTEXT_MODE');
+export function createRecurrentLocalLearning({principal,session,state,contextual=false,checkpoint=null,expectedCheckpointSha256=null,economy=false}={}){
+ must(typeof contextual==='boolean'&&typeof economy==='boolean'&&(!economy||contextual),'LEARNING_CONTEXT_MODE');
  let current=null,seed=structuredClone(state),busy=false,closed=false,round=0,tail='0'.repeat(64),sourceBlocked=false;
  const knowledge=new Map(),history=[],used=new Set(),priorTasks=new Set(),corpus=new Set(),priorEvaluation=new Set(),unsafe=new Set();
  // The operator owns storage and the separately trusted digest. Restore only
@@ -69,30 +69,33 @@ export function createRecurrentLocalLearning({principal,session,state,contextual
  async function stop(){if(current){const rt=current.runtime;current=null;try{await rt.revoke();}finally{await rt.close();}}}
  async function guard(){must(!sourceBlocked,'LEARNING_SOURCE_BLOCKED');try{sources();}catch(e){sourceBlocked=true;await stop();throw e;}}
  return Object.freeze({
-  startRound:({profile='PR93',training,heldout,tasks}={})=>serial(async()=>{
-   await guard();must(round<8&&history.length<=238,'LEARNING_ROUND_BUDGET');const frozen=structuredClone({training,heldout}),planned=plan(tasks,frozen.training,frozen.heldout),context=contextual?contextFor(planned):null;if(contextual)must(frozen.training.length>=2&&frozen.training.length<=120&&frozen.heldout.length>=15&&frozen.heldout.length<=120,'LEARNING_CORPUS_BUDGET');must(planned.every(t=>!used.has(t.requestId)&&!priorTasks.has(t.text)&&!corpus.has(t.text)),'LEARNING_REPLAY');
+  startRound:({profile='PR93',training,heldout,tasks,grounded=null}={})=>serial(async()=>{
+   await guard();must(round<8&&history.length<=238,'LEARNING_ROUND_BUDGET');
+   let grounding=null;if(grounded!==null){must(contextual&&tasks===undefined&&fields(grounded,['spec','asOf']),'GROUND_ROUND_SCOPE');const frozenGround=structuredClone(grounded),pre=current?await current.runtime.readState():seed;const derived=deriveGroundedTask(frozenGround.spec,pre,frozenGround.asOf);grounding={...frozenGround,...derived};tasks=[derived.task];}
+   const frozen=structuredClone({training,heldout}),planned=plan(tasks,frozen.training,frozen.heldout),context=contextual?(grounding?{proofRequired:grounding.spec.proofRequired,maxAnswerBytes:grounding.spec.maxAnswerBytes}:contextFor(planned)):null;if(contextual)must(frozen.training.length>=2&&frozen.training.length<=120&&frozen.heldout.length>=15&&frozen.heldout.length<=120,'LEARNING_CORPUS_BUDGET');must(planned.every(t=>!used.has(t.requestId)&&!priorTasks.has(t.text)&&!corpus.has(t.text)),'LEARNING_REPLAY');
    must([...frozen.training,...frozen.heldout].every(t=>!priorTasks.has(t.text))&&frozen.heldout.every(t=>!priorEvaluation.has(t.text)&&!corpus.has(t.text)),'LEARNING_PRIOR_EVIDENCE_OVERLAP');
    if(current){seed=await current.runtime.readState();await stop();}
    const runtime=await openAdaptiveLocalRuntime({principal,session,profile,state:seed,...frozen});
-   const q=runtime.qualification,ruleKey=keyOf(q),key=contextual?contextualKey(ruleKey,context):ruleKey;for(const t of planned)priorTasks.add(t.text);for(const t of [...frozen.training,...frozen.heldout])corpus.add(t.text);for(const t of frozen.heldout)priorEvaluation.add(t.text);round++;current={runtime,profile,...frozen,planned,key,index:0};current.ruleKey=ruleKey;
+   const q=runtime.qualification,ruleKey=keyOf(q),key=contextual?contextualKey(ruleKey,context):ruleKey;for(const t of planned)priorTasks.add(t.text);for(const t of [...frozen.training,...frozen.heldout])corpus.add(t.text);for(const t of frozen.heldout)priorEvaluation.add(t.text);round++;current={runtime,profile,...frozen,planned,key,index:0};current.ruleKey=ruleKey;current.grounding=grounding;
    const learned=key?knowledge.get(key)??initialKnowledge():initialKnowledge();
-   append({type:'ROUND',round,key,profile,qualification:q.qualification_sha256,eligible:q.eligible,plan:planned,plan_sha256:sha(planned),learned,...(contextual?{rule:q.rule,ruleKey,context,globalBlocked:unsafe.has(ruleKey),trainingTexts:frozen.training.map(t=>t.text),evaluationTexts:frozen.heldout.map(t=>t.text)}:{})});
+   append({type:'ROUND',round,key,profile,qualification:q.qualification_sha256,eligible:q.eligible,plan:planned,plan_sha256:sha(planned),learned,...(contextual?{rule:q.rule,ruleKey,context,globalBlocked:unsafe.has(ruleKey),trainingTexts:frozen.training.map(t=>t.text),evaluationTexts:frozen.heldout.map(t=>t.text),...(grounding?{grounding}:{})}:{})});
    return structuredClone({qualification:q,learned,mayRequestGrant:q.eligible&&learned.status!=='SUSPENDED'&&!unsafe.has(ruleKey),...(contextual?{context,globalBlocked:unsafe.has(ruleKey)}:{}),authority:0});
   }),
   authorize:grant=>serial(async()=>{await guard();must(current&&current.key&&knowledge.get(current.key)?.status!=='SUSPENDED'&&!unsafe.has(current.ruleKey),'LEARNING_SUSPENDED');return current.runtime.authorize(grant);}),
   observe:(surface='mcp')=>serial(async()=>{
    await guard();must(current&&current.index<current.planned.length&&history.length<255,'LEARNING_NO_PLANNED_TASK');
    const c=current,t=c.planned[c.index],input={text:t.text,requestId:t.requestId};must(!used.has(t.requestId),'LEARNING_REPLAY');
-   const before=await c.runtime.readState();must(!before.requestKeys.some(x=>x.id===t.requestId),'LEARNING_REPLAY');
+   const before=await c.runtime.readState();must(!before.requestKeys.some(x=>x.id===t.requestId),'LEARNING_REPLAY');if(c.grounding){const derived=deriveGroundedTask(c.grounding.spec,before,c.grounding.asOf);must(sha(derived.task)===sha(t)&&sha(derived.witness)===sha(c.grounding.witness),'GROUND_STATE_CHANGED');}
    // Comparator uses the original native runtime, same state and request, no grant.
-   let baseline,a,b;try{baseline=await openAdaptiveLocalRuntime({principal,session,profile:c.profile,state:before,training:c.training,heldout:c.heldout});must(sha(await baseline.readState())===sha(before),'LEARNING_MATCHED_STATE');a=await baseline.turn(surface,input);must(a.selected===false,'LEARNING_BASELINE');b=await c.runtime.turn(surface,input);}catch(e){await c.runtime.revoke();throw e;}finally{if(baseline)await baseline.close();}
+   const skipComparison=economy&&(knowledge.get(c.key)?.status==='SUSPENDED'||unsafe.has(c.ruleKey));
+   let baseline,a,b;try{if(skipComparison){b=await c.runtime.turn(surface,input);must(!b.selected,'LEARNING_VETO_BASELINE');a=b;}else{baseline=await openAdaptiveLocalRuntime({principal,session,profile:c.profile,state:before,training:c.training,heldout:c.heldout});must(sha(await baseline.readState())===sha(before),'LEARNING_MATCHED_STATE');a=await baseline.turn(surface,input);must(a.selected===false,'LEARNING_BASELINE');b=await c.runtime.turn(surface,input);}}catch(e){await c.runtime.revoke();throw e;}finally{if(baseline)await baseline.close();}
    used.add(t.requestId);c.index++;
    try{
     const after=await c.runtime.readState();must(after.seq===before.seq+1&&a.result.receipt.seq===after.seq&&b.result.receipt.seq===after.seq,'LEARNING_MATCHED_TURN');
     const am=measure(t,a),bm=measure(t,b),previous=c.key?knowledge.get(c.key)??initialKnowledge():initialKnowledge();
     let next=previous,classification='BASELINE_ONLY';if(b.selected){must(c.key,'LEARNING_UNBOUND_SELECTION');({knowledge:next,classification}=reduce(previous,am,bm));knowledge.set(c.key,next);if(contextual&&!bm.semantic)unsafe.add(c.ruleKey);if(next.status==='SUSPENDED')await c.runtime.revoke();}
-    append({type:'OBSERVATION',round,key:c.key,qualification:c.runtime.qualification.qualification_sha256,task:t,input_state_sha256:sha(before),...(contextual?{input_receipt_state_sha256:stateDigest(before)}:{}),input_seq:before.seq,surface,selected:b.selected,baseline:{answer:a.result.answer,receipt:a.result.receipt,permissions:a.result.permissions,persistence:{durable:a.result.persistence.durable},measurement:am},actual:{answer:b.result.answer,receipt:b.result.receipt,permissions:b.result.permissions,persistence:{durable:b.result.persistence.durable},measurement:bm},classification,learned:next,...(contextual?{globalBlocked:unsafe.has(c.ruleKey)}:{})});
-    return structuredClone({selected:b.selected,classification,learned:next,result:b.result,baselineMeasurement:am,actualMeasurement:bm,...(contextual?{globalBlocked:unsafe.has(c.ruleKey)}:{}),authority:0});
+    append({type:'OBSERVATION',round,key:c.key,qualification:c.runtime.qualification.qualification_sha256,task:t,input_state_sha256:sha(before),...(contextual?{input_receipt_state_sha256:stateDigest(before),...(economy?{comparison:skipComparison?'VETO_BASELINE_ONLY':'MATCHED_EXECUTED'}:{})}:{}),input_seq:before.seq,surface,selected:b.selected,baseline:{answer:a.result.answer,receipt:a.result.receipt,permissions:a.result.permissions,persistence:{durable:a.result.persistence.durable},measurement:am},actual:{answer:b.result.answer,receipt:b.result.receipt,permissions:b.result.permissions,persistence:{durable:b.result.persistence.durable},measurement:bm},classification,learned:next,...(contextual?{globalBlocked:unsafe.has(c.ruleKey)}:{})});
+    return structuredClone({selected:b.selected,classification,learned:next,result:b.result,baselineMeasurement:am,actualMeasurement:bm,...(economy?{comparison:skipComparison?'VETO_BASELINE_ONLY':'MATCHED_EXECUTED'}:{}),...(contextual?{globalBlocked:unsafe.has(c.ruleKey)}:{}),authority:0});
    }catch(e){await c.runtime.revoke();throw e;}
   }),
   readState:()=>serial(async()=>current?current.runtime.readState():structuredClone(seed)),
@@ -108,10 +111,10 @@ export function replayLearningHistory(report){
  try{
   const contextual=report?.schema==='ikant-local-strategy-learning/2';
   must((contextual||report?.schema==='ikant-local-strategy-learning/1')&&report.authority===0&&report.external==='BLOCKED_EXTERNAL'&&Array.isArray(report.history)&&report.history.length<=256,'LEARNING_HISTORY');
-  let tail='0'.repeat(64),round=0,key=null,qualification=null,planned=[],index=0;const memory=new Map(),used=new Set(),unsafe=new Set(),priorTasks=new Set(),corpus=new Set(),priorEvaluation=new Set();let ruleKey=null,eligible=false,last=null;
+  let tail='0'.repeat(64),round=0,key=null,qualification=null,planned=[],index=0;const memory=new Map(),used=new Set(),unsafe=new Set(),priorTasks=new Set(),corpus=new Set(),priorEvaluation=new Set();let ruleKey=null,eligible=false,last=null,grounding=null;
   for(const event of report.history){const {digest,...row}=event;must(row.previous===tail&&sha(row)===digest,'LEARNING_HISTORY_DIGEST');tail=digest;
    if(row.type==='ROUND'){must(row.round===round+1,'LEARNING_ROUND_ORDER');round=row.round;key=row.key;qualification=row.qualification;planned=row.plan;index=0;must(Array.isArray(planned)&&sha(planned)===row.plan_sha256,'LEARNING_PLAN_DIGEST');must(sha(row.learned)===sha(memory.get(key)??initialKnowledge()),'LEARNING_PRIOR');eligible=row.eligible;
-    if(contextual){ruleKey=keyOf({profile:row.profile,rule:row.rule});const context=contextFor(planned);must(sha(context)===sha(row.context)&&row.ruleKey===ruleKey&&key===contextualKey(ruleKey,context)&&row.globalBlocked===unsafe.has(ruleKey)&&typeof eligible==='boolean'&&(!eligible||ruleKey!==null)&&round<=8,'LEARNING_CONTEXT_BINDING');
+    if(contextual){ruleKey=keyOf({profile:row.profile,rule:row.rule});grounding=row.grounding??null;if(grounding)must(validGrounding(grounding,planned,report.scope),'GROUND_REPLAY_BINDING');const context=grounding?{proofRequired:grounding.spec.proofRequired,maxAnswerBytes:grounding.spec.maxAnswerBytes}:contextFor(planned);must(sha(context)===sha(row.context)&&row.ruleKey===ruleKey&&key===contextualKey(ruleKey,context)&&row.globalBlocked===unsafe.has(ruleKey)&&typeof eligible==='boolean'&&(!eligible||ruleKey!==null)&&round<=8,'LEARNING_CONTEXT_BINDING');
      must(Array.isArray(row.trainingTexts)&&row.trainingTexts.length>=2&&row.trainingTexts.length<=120&&Array.isArray(row.evaluationTexts)&&row.evaluationTexts.length>=15&&row.evaluationTexts.length<=120&&[...row.trainingTexts,...row.evaluationTexts].every(t=>typeof t==='string'&&!priorTasks.has(t))&&row.evaluationTexts.every(t=>!priorEvaluation.has(t)&&!corpus.has(t)),'LEARNING_CORPUS_REPLAY');
      plan(planned,row.trainingTexts.map(text=>({text})),row.evaluationTexts.map(text=>({text})));must(planned.every(t=>!used.has(t.requestId)&&!priorTasks.has(t.text)&&!corpus.has(t.text)),'LEARNING_PLAN_REPLAY');
      for(const t of planned)priorTasks.add(t.text);for(const t of [...row.trainingTexts,...row.evaluationTexts])corpus.add(t);for(const t of row.evaluationTexts)priorEvaluation.add(t);
@@ -121,11 +124,62 @@ export function replayLearningHistory(report){
    // Recompute actual answer measurements from recorded native receipts. This
    // checks internal consistency only, not a trusted signature or state replay.
    const arm=x=>({result:{answer:x.answer,receipt:x.receipt,permissions:x.permissions,persistence:x.persistence}});
-   if(contextual){must(/^[a-f0-9]{64}$/.test(row.input_receipt_state_sha256)&&(!last||last.actual.receipt.state_sha256===row.input_receipt_state_sha256&&last.actual.receipt.seq===row.input_seq),'LEARNING_STATE_CHAIN');last=row;}
+   if(contextual){if(grounding)must(grounding.witness.state_sha256===row.input_receipt_state_sha256,'GROUND_REPLAY_STATE');must(/^[a-f0-9]{64}$/.test(row.input_receipt_state_sha256)&&(!last||last.actual.receipt.state_sha256===row.input_receipt_state_sha256&&last.actual.receipt.seq===row.input_seq),'LEARNING_STATE_CHAIN');last=row;}
    const a=measure(row.task,arm(row.baseline)),b=measure(row.task,arm(row.actual));must(sha(a)===sha(row.baseline.measurement)&&sha(b)===sha(row.actual.measurement),'LEARNING_MEASUREMENT');
+   if(row.comparison!==undefined){must(contextual&&['MATCHED_EXECUTED','VETO_BASELINE_ONLY'].includes(row.comparison),'LEARNING_COMPARISON_MODE');if(row.comparison==='VETO_BASELINE_ONLY')must(!row.selected&&(memory.get(key)?.status==='SUSPENDED'||unsafe.has(ruleKey))&&sha(row.baseline)===sha(row.actual),'LEARNING_COMPARISON_BINDING');}
    let expected=memory.get(key)??initialKnowledge(),classification='BASELINE_ONLY';if(row.selected){must(key&&eligible===true&&expected.status!=='SUSPENDED'&&!unsafe.has(ruleKey),'LEARNING_HISTORY_SELECTION');({knowledge:expected,classification}=reduce(expected,a,b));memory.set(key,expected);if(contextual&&!b.semantic)unsafe.add(ruleKey);}
    must(classification===row.classification&&sha(expected)===sha(row.learned),'LEARNING_REDUCTION');if(contextual)must(row.globalBlocked===unsafe.has(ruleKey),'LEARNING_CONTEXT_SAFETY');
   }
   return tail===report.tail&&round===report.round&&sha(Object.fromEntries(memory))===sha(report.knowledge)&&(!contextual||sha([...unsafe])===sha(report.unsafe));
  }catch{return false;}
+}
+
+// Independent bounded reference for precommit criteria, never for native answers.
+// Only positive, fresh, attributed dependency graphs are supported here. An
+// unsupported graph, ambiguous shortest proof or exhausted budget is a blocker,
+// not an invitation to relax the operator's proof or answer-size requirements.
+export function deriveGroundedTask(spec,state,asOf){
+ must(fields(spec,['text','requestId','language','proofRequired','maxAnswerBytes'])&&typeof spec.proofRequired==='boolean'&&typeof spec.text==='string'&&grammar.test(spec.text),'GROUND_SPEC');
+ const m=/^(?:In transitive model ([a-z0-9_-]+), does ([a-z0-9_-]+) depend on ([a-z0-9_-]+)\? Without source family|Nel modello transitivo ([a-z0-9_-]+), ([a-z0-9_-]+) dipende da ([a-z0-9_-]+)\? Senza la famiglia fonte) ([a-f0-9]{64})\.$/u.exec(spec.text);
+ const model=m[1]??m[4],from=m[2]??m[5],to=m[3]??m[6],family=m[7],time=Date.parse(asOf);
+ must(Number.isFinite(time)&&typeof asOf==='string'&&state&&typeof state.scope==='string'&&state.claims&&typeof state.claims==='object'&&from!==to&&Array.isArray(state.revokedSourceFingerprints??[])&&Array.isArray(state.revokedSourceAliases??[]),'GROUND_STATE');
+ const edges=[];
+ for(const c of Object.values(state.claims)){
+  const p=/^In model ([a-z0-9_-]+), ([a-z0-9_-]+) depends on ([a-z0-9_-]+)\.$/u.exec(c.statement);
+  must(p&&c.contradictions.length===0,'GROUND_UNSUPPORTED_CLAIM');
+  if(p[1]!==model)continue;
+  for(const e of c.supports){must(e.sourceType==='user'&&/^[a-f0-9]{64}$/.test(e.sourceFingerprint??'')&&e.familyKey==='sha256:'+e.sourceFingerprint&&(e.expiresAt==null)&&(e.observedAt==null||Number.isFinite(Date.parse(e.observedAt))&&Date.parse(e.observedAt)<=time)&&!(state.revokedSourceFingerprints??[]).includes(e.sourceFingerprint)&&!(state.revokedSourceAliases??[]).includes(e.key),'GROUND_UNSUPPORTED_SOURCE');edges.push({a:p[2],b:p[3],family:e.sourceFingerprint});}
+ }
+ must(edges.length<=128&&(state.revokedSourceFingerprints??[]).length<256&&(state.revokedSourceAliases??[]).length<384,'GROUND_BUDGET');
+ // Independent exhaustive simple-path enumeration, not the native BFS.
+ function solve(es){let best=[],limit=0;function visit(path){must(++limit<=4096,'GROUND_SEARCH_BUDGET');if(path.at(-1)===to){if(!best.length||path.length<best[0].length)best=[path];else if(path.length===best[0].length)best.push(path);return;}if(best.length&&path.length>=best[0].length)return;const next=new Set(es.filter(e=>e.a===path.at(-1)).map(e=>e.b));for(const b of next)if(!path.includes(b))visit([...path,b]);}visit([from]);return best;}
+ const base=solve(edges),residual=base.length&&edges.some(e=>e.family===family)?solve(edges.filter(e=>e.family!==family)):null;
+ const outcome=residual===null?'NOT_QUALIFIABLE':residual.length?'DERIVED':'UNKNOWN';
+ const needsPath=spec.proofRequired&&outcome==='DERIVED';must(!needsPath||residual.length===1&&residual[0].length<=16,'GROUND_AMBIGUOUS_PROOF');
+ const expected={status:base.length?'DERIVED':'UNKNOWN',outcome,path:needsPath?residual[0]:null};
+ const {proofRequired,...rest}=spec,task=plan([{...rest,expected}],[],[])[0];
+ return {task,witness:{schema:'ikant-grounded-criterion/1',scope:state.scope,state_sha256:stateDigest(state),as_of:asOf,edge_sha256:sha(edges),base_paths:base.length,residual_paths:residual?.length??null,proofRequired,authority:0,external:'BLOCKED_EXTERNAL'}};
+}
+
+function validGrounding(g,planned,scope){
+ const w=g?.witness,t=planned[0],p=g?.spec;
+ return fields(g,['spec','asOf','task','witness'])&&fields(p,['text','requestId','language','proofRequired','maxAnswerBytes'])&&planned.length===1&&sha(g.task)===sha(t)&&p.text===t.text&&p.requestId===t.requestId&&p.language===t.language&&p.maxAnswerBytes===t.maxAnswerBytes&&typeof p.proofRequired==='boolean'&&w?.schema==='ikant-grounded-criterion/1'&&w.scope===scope&&w.as_of===g.asOf&&w.proofRequired===p.proofRequired&&w.authority===0&&w.external==='BLOCKED_EXTERNAL'&&/^[a-f0-9]{64}$/.test(w.state_sha256)&&/^[a-f0-9]{64}$/.test(w.edge_sha256)&&Number.isSafeInteger(w.base_paths)&&w.base_paths>=0&&(w.residual_paths===null||Number.isSafeInteger(w.residual_paths)&&w.residual_paths>=0)&&t.expected.status===(w.base_paths?'DERIVED':'UNKNOWN')&&t.expected.outcome===(w.residual_paths===null?'NOT_QUALIFIABLE':w.residual_paths?'DERIVED':'UNKNOWN')&&(t.expected.path!==null)===(p.proofRequired&&w.residual_paths>0);
+}
+// A conservative local stopping recommendation, never an authorization.
+// No tail averaging: each required context needs repeated accepted outcomes.
+export function assessScopedConvergence(report){
+ const out=(decision,reason)=>({decision,reason,authority:0,external:'BLOCKED_EXTERNAL'});
+ if(!replayLearningHistory(report)||report.schema!=='ikant-local-strategy-learning/2')return out('REPLAN','INVALID_OR_UNSUPPORTED_HISTORY');
+ if(report.unsafe.length)return out('REPLAN','SEMANTIC_VETO');
+ const rounds=report.history.filter(e=>e.type==='ROUND'),obs=report.history.filter(e=>e.type==='OBSERVATION');
+ if(rounds.some(r=>obs.filter(o=>o.round===r.round).length!==r.plan.length))return out('REPLAN','UNFINISHED_PLAN');
+ const tail=obs.slice(-4);
+ if(tail.length!==4||tail.some(o=>o.actual.measurement.accepted!==true))return out('REPLAN','INSUFFICIENT_ACCEPTED_TAIL');
+ const group=new Map(),ruleKeys=new Set();
+ for(const o of tail){const r=rounds.find(r=>r.round===o.round);ruleKeys.add(r.ruleKey);const k=r.key,v=group.get(k)??{count:0,kind:r.context.proofRequired?'PROOF':'CONCISE'};
+  const valid=v.kind==='PROOF'?o.selected&&o.classification==='BENEFIT'&&o.learned.status==='RETAIN':!o.selected&&o.classification==='BASELINE_ONLY'&&o.learned.status==='SUSPENDED';
+  if(!valid||!k)return out('REPLAN','CONTEXT_NOT_STABLE');v.count++;group.set(k,v);
+ }
+ if(ruleKeys.size!==1||group.size!==2||[...group.values()].some(v=>v.count!==2)||new Set([...group.values()].map(v=>v.kind)).size!==2)return out('REPLAN','CONTEXT_COVERAGE');
+ return out('STOP_SCOPED','REPEATED_ACCEPTED_PROOF_AND_CONCISE_OUTCOMES');
 }

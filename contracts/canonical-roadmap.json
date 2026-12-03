@@ -1229,11 +1229,11 @@
       "schema": "ikant-roadmap-convergence/1",
       "scope": "LOCAL_ENGINEERING_ROUTE_NOT_GLOBAL_ACCEPTANCE",
       "anchor": {
-        "main_head": "652dcc46b93a0644c301ed7dac63c0489126651e",
-        "main_tree": "2421fc8bc63529fef97b8657447db7140c059595",
-        "native_candidate": "666747759362b39113987729146bd41110694f7e",
-        "native_run": 47092663884,
-        "merge_pr": 98
+        "main_head": "3a44bb2b683860920a7b08323b6f8e1de078a181",
+        "main_tree": "4293fd6893b4e529bb68437d2d0a11e91b0f8964",
+        "native_candidate": "ca58c749cf8af555a727617250e5a5e21299b39d",
+        "native_run": 47098662373,
+        "merge_pr": 99
       },
       "next": "ADAPTIVE_CONVERGENCE",
       "local_phase": "ADAPTIVE_ADMISSION",
@@ -1308,7 +1308,7 @@
           "phase": "5.E",
           "title": "Generalizzazione e convergenza del ciclo",
           "status": "PROPOSED",
-          "exit": "AND: context-sensitive validity and safe checkpoint recovery, recurrent strategy and evaluation-criterion revision, distinct held-out domains, measured economy against simple baselines, integrated convergence and non-regression. Context and checkpoint candidate evidence in adaptive-contextual-learning.json; final native CI and remaining leaves required; no productive admission."
+          "exit": "AND: PR99 16/16 native workflows green qualifies bounded contextual validity and operator checkpoint recovery (5.E.1–2). Candidate metacognitive criterion revision, structural transfer, matched policy economy and scoped stop/replan in adaptive-convergence-qualification.json await native CI; strategic rehabilitation, distinct semantic domains, full resource economy and integrated convergence remain open. No productive admission."
         },
         {
           "id": "ARCHITECTURAL_CONTRACTION",
