@@ -3551,5 +3551,26 @@
         "reason": "Record authentic PR97 adoption and PR96 foundation CI, advance local recurrence while retaining historical roadmap epochs and external gates."
       }
     ]
+  },
+  "adaptive_contextual_source_transitions": {
+    "schema": "ikant-adaptive-contextual-source-transitions/1",
+    "source_base_sha": "652dcc46b93a0644c301ed7dac63c0489126651e",
+    "external_release": "BLOCKED_EXTERNAL",
+    "files": [
+      {
+        "path": "contracts/canonical-roadmap.json",
+        "baseline_blob_sha": "5b8709bddd113421674c6600afc518d12249f963",
+        "previous_active_blob_sha": "f6c646e33467493fbc22adb0265a0eec65947360",
+        "allowed_blob_sha": "490e6aab7e3db58d94963d1927e39899f172e101",
+        "reason": "Record authentic PR98 native recurrence qualification and advance to contextual learning and convergence; retain historic epochs and unresolved AND leaves."
+      },
+      {
+        "path": "docs/ROADMAP.md",
+        "baseline_blob_sha": "9a456b577a442d2d8b3952cc2c345dc790c0ea27",
+        "previous_active_blob_sha": "9346f900009ef3b59c7d17bc807444dca06eaf82",
+        "allowed_blob_sha": "d957bba31f15783b1dc8febc45416886e8a62f37",
+        "reason": "Record authentic PR98 native recurrence qualification and advance to contextual learning and convergence; retain historic epochs and unresolved AND leaves."
+      }
+    ]
   }
 }
