@@ -24,7 +24,7 @@ const changes=[
  ['w5_false_render_dependency',contract,c=>{c.stages[5].scientific_note='W5 requires Render';return c;},'W5_FALSE_RENDER_DEPENDENCY'],
  ['obsolete_roadmap_reactivated',archive,c=>{c.roadmap_authority='LIVE';return c;},'COMPETING_ACTIVE_ROADMAP'],
  ['generated_doc_drift','docs/ROADMAP.md',x=>x+'\nWRONG_STALE_OUTPUT\n','GENERATED_DOC_DRIFT'],
- ['readme_link_removed','README.md',x=>x.replace('docs/ROADMAP.md','docs/DEPRECATED.md'),'CANONICAL_LINK_MISSING'],
+ ['readme_link_removed','README.md',x=>x.replaceAll('docs/ROADMAP.md','docs/DEPRECATED.md'),'CANONICAL_LINK_MISSING'],
  ['first_open_forged',contract,c=>{c.plan_semantics.first_open='K3';return c;},'FIRST_UNRESOLVED_DRIFT'],
  ['rollback_removed',contract,c=>{c.stages[1].rollback='';return c;},'MISSING_GATE'],
  ['w5_missing',contract,c=>{c.stages[5].covers=c.stages[5].covers.filter(x=>x!=='W5_SAME_LLM');return c;},'MISSING_CROSSWALK'],

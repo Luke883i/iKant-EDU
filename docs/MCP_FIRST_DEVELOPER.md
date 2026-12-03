@@ -2,7 +2,7 @@
 
 # First developer: iKant-EDU in 15 minutes (measurement target, not a proven result)
 
-This is a **local** software smoke test, not ChatGPT installation and not proof of cognitive benefit. Source changes are gated by GitHub commit/tree and native tests, not by the prompt. The canonical navigation is [`README.md`](../README.md), [documentation index](INDEX.md), and the [merged PR1–46 architecture history](DEVELOPMENT_TRAJECTORY.md). All 45 Markdown documents are classified in the [register](DOCUMENTATION_REGISTER.md); historical PR dossiers are not fresh release decisions.
+This is a **local** software smoke test, not ChatGPT installation and not proof of cognitive benefit. Source changes are gated by GitHub commit/tree and native tests, not by the prompt. The canonical navigation is [`README.md`](../README.md), [documentation index](INDEX.md), and the [merged PR1–46 architecture history](DEVELOPMENT_TRAJECTORY.md). All tracked Markdown documents are classified in the [register](DOCUMENTATION_REGISTER.md); the inventory is verified by `test/documentation-reticulum.test.mjs`; historical PR dossiers are not fresh release decisions.
 
 ## Start with the right three objects
 
@@ -54,3 +54,11 @@ The **legacy** protocol constant is `2025-06-18`; the **modern M2 loopback** dec
 ## New developer benchmark protocol (external)
 
 Two independent developers who have not worked on this project follow only the README and this page. Record starting time, time to successful local verified `A`, errors encountered, number of files consulted, tool calls, questions asked and whether each developer can correctly distinguish (a) core receipt (b) remote deployment (c) ChatGPT installation. Target is **median <=15 minutes, zero critical false authority claims**, but the baseline is **NOT_RUN** until actual external participants complete the trial. Supplement with static metrics from `scripts/mcp-release-audit.mjs`; static checks are not human comprehension.
+
+## From a requested change to evidence
+
+A product outcome is not a source or runtime receipt. Begin with the actor, observable result, forbidden effect, state/restart behavior and acceptable cost. For example, a correction must remain contestable in the authorized session; a matched duplicate request must not create another write. Follow [the turn's mechanisms and counterexamples](COGNITIVE_RESPONSIBILITIES.md#follow-one-turn-from-purpose-to-accepted-state) to locate the source owner and native test.
+
+Before changing an owner, pin BASE and HEAD, inspect callers, readers, writers and historical tests, then choose a reversible slice. Read back blob, tree and commit; record the exact tested SHA. Record runner, command, exit, oracle, surviving counterexample and exact revision. Distinguish finite in-memory models, physical source mutations, native execution and human outcomes. A green check closes only its own gate. A digest identifies bytes; verified signatures require a trusted identity, policy and subject. Build artifacts, dependency inventory, provenance, independent review and deployed smoke/recovery evidence are separate obligations where applicable. Do not infer branch protection, release authority or certified compliance from repository content.
+
+For the next maintainer, record what must stay true, how to disprove it, what remains unknown and rollback. A prompt or ZIP alone cannot execute Node; an external coding agent needs the actual task packet and independently granted tools. The developer benchmark above remains external: assisted execution does not establish unaided comprehension or transfer.

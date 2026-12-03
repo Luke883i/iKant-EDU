@@ -3614,5 +3614,75 @@
         "reason": "Record authentic PR100 native qualification; preserve 5.E and remaining local AND obligations, add scoped strategy reassessment and owner-requested documentation prerequisite before dedicated contraction."
       }
     ]
+  },
+  "documentation_governance_source_transitions": {
+    "schema": "ikant-documentation-governance-source-transitions/1",
+    "source_base_sha": "4874dd61597d1ca70e28f6b622dbb7b1f1f2c355",
+    "external_release": "BLOCKED_EXTERNAL",
+    "files": [
+      {
+        "path": "README.md",
+        "baseline_blob_sha": "f3ac418e82cbf205a6d5e011cfc9ae5f2787629b",
+        "previous_active_blob_sha": "c50ff0d796eb242fd23ecd67bdaa82fdfa5aec77",
+        "allowed_blob_sha": "c9e304bcb2243f26fecfe9b78e8b89c56828bbb4",
+        "reason": "Compress landing narrative, preserve all original links and disclose local research boundary."
+      },
+      {
+        "path": "AGENTS.md",
+        "baseline_blob_sha": null,
+        "previous_active_blob_sha": "271559aba181d0dfa61b611d6b3c27a30751d1e7",
+        "allowed_blob_sha": "8adaee560260446050faff3e36e2be447d010701",
+        "reason": "Bind bidirectional semantic maintenance, numeric provenance, bulk disposition, reader routes and actor obligations."
+      },
+      {
+        "path": "docs/COGNITIVE_RESPONSIBILITIES.md",
+        "baseline_blob_sha": null,
+        "previous_active_blob_sha": "3dcfa87f576ef26fa397337a5b7f65c47c6e4c2b",
+        "allowed_blob_sha": "febaa1e8ae354991a6131ce7056dc12cd540195a",
+        "reason": "Add selected bilingual controlled capability projection and shared reader routes; preserve original body."
+      },
+      {
+        "path": "docs/MCP_FIRST_DEVELOPER.md",
+        "baseline_blob_sha": "606c6c8db5fe34603d09fcbe17b7eb269a3327e0",
+        "previous_active_blob_sha": "606c6c8db5fe34603d09fcbe17b7eb269a3327e0",
+        "allowed_blob_sha": "d87b64377459ae27cf6149f3363755c51d012b46",
+        "reason": "Remove stale replicated count; refer to exhaustive existing register oracle."
+      },
+      {
+        "path": "contracts/documentation-reader-dod.json",
+        "baseline_blob_sha": "1f3b002850623a6ffd7561f7c8c90b96d4bb216a",
+        "previous_active_blob_sha": "663a35c4e8d803482e198102701ff42c40b44da1",
+        "allowed_blob_sha": "57593e8e345d60443c0285c05f05e9dc4c14b21c",
+        "reason": "Extend existing contract; preserve old keys and obligations; source and projection pins, eight local claims, backward AND."
+      },
+      {
+        "path": "test/documentation-reticulum.test.mjs",
+        "baseline_blob_sha": "c46fa40ac5eebe66f51a3e52d7901b77f1cc6648",
+        "previous_active_blob_sha": "c00f9365f41b89ee00b177ea4f696f5458fe42ee",
+        "allowed_blob_sha": "ca6a4745d0e406ea105253ec25f290975351abb6",
+        "reason": "Preserve inherited test source; add actual historical count, selected reticulum and physical mutations."
+      },
+      {
+        "path": "contracts/canonical-roadmap.json",
+        "baseline_blob_sha": "5b8709bddd113421674c6600afc518d12249f963",
+        "previous_active_blob_sha": "39e339ca83e4ae7c2f3ffab523464a5f9fb1a322",
+        "allowed_blob_sha": "4f03b8a2b8501f980d47191538fd0eac3c9175d9",
+        "reason": "Record observed merged PR101 qualification and documentation successor; keep 5.E and global AND open."
+      },
+      {
+        "path": "docs/ROADMAP.md",
+        "baseline_blob_sha": "9a456b577a442d2d8b3952cc2c345dc790c0ea27",
+        "previous_active_blob_sha": "484251e5cff38c8a98f7905bacfec0ab3a06a1c2",
+        "allowed_blob_sha": "efac6397465d11b76ca462bf5907d10f0f4b7681",
+        "reason": "Project only the changed canonical convergence route text."
+      },
+      {
+        "path": "scripts/canonical-roadmap-mutants.mjs",
+        "baseline_blob_sha": "4fee066cf871880a3b13d6c232722454e65cc153",
+        "previous_active_blob_sha": "4fee066cf871880a3b13d6c232722454e65cc153",
+        "allowed_blob_sha": "7346c1f760ea81b8adba0d71cde31839c3479a74",
+        "reason": "Remove all equivalent navigation routes in negative mutation; removal of only one of multiple valid links is not navigation loss."
+      }
+    ]
   }
 }
