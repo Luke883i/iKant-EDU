@@ -89,9 +89,9 @@ These are **test scenarios, not validated installations**. See [sector risks and
 
 ## MCP staging on Render Free
 
-**Operator-reported staging; live operation not independently attested:** [iKant-EDU MCP staging](https://ikant-edu-mcp-staging.onrender.com/) is operator-reported deployed. The [Render Blueprint](render.yaml) specifies Frankfurt, Free and manual deployment. The URL proves neither live SHA, OAuth consent nor ChatGPT connection.
+**Operator-reported staging; live operation not independently attested:** [iKant-EDU MCP staging](https://ikant-edu-mcp-staging.onrender.com/) is operator-reported deployed. The [Render Blueprint](render.yaml) specifies Frankfurt, Free and manual deployment. This URL does **not** prove which Git SHA is running, OAuth consent or ChatGPT connection.
 
-**First-request cold start:** Render Free may spin down after about 15 idle minutes, wake in about one minute and time out. Check `/healthz`; retry only after readiness, without guaranteed success. Ephemeral storage can disappear on restart: cross-restart state and replay are not guaranteed. [Render Free limitations](https://render.com/docs/free).
+**First-request cold start:** Render Free may spin down after about 15 minutes without inbound traffic; waking takes about one minute. A first MCP call may time out. Check `/healthz`; retry only after readiness, without guaranteed success. Ephemeral storage can disappear on restart: cross-restart state and replay are **not guaranteed**. [Render Free limitations](https://render.com/docs/free).
 
 **Cold start is not a security gate:** default **`sealed`** ingress can return 200 at `/healthz` and 503 `MCP_NOT_ADMITTED` at `/mcp`; waiting cannot unlock it. `gated` use requires independently verified OAuth, consent, client tests and operator authorization. [Render runbook](docs/MCP_RENDER_GATES.md), [K3 acceptance](docs/K3_POST44_RENDER_PILOT.md), [K4 plugin boundary](docs/K4_CHATGPT_PLUGIN_PROJECT_PARITY.md).
 
