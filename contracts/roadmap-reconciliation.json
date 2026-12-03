@@ -674,7 +674,7 @@
       {
         "path": "README.md",
         "before": "100644 blob c50ff0d796eb242fd23ecd67bdaa82fdfa5aec77",
-        "after": "100644 blob 5fd34ac26bf8501e86e4f10f1ed31a13da0fe652"
+        "after": "100644 blob 2d040158c4ad0e1624fde648db99a509a4ee3f89"
       },
       {
         "path": "contracts/canonical-roadmap.json",
@@ -684,12 +684,12 @@
       {
         "path": "contracts/documentation-reader-dod.json",
         "before": "100644 blob 663a35c4e8d803482e198102701ff42c40b44da1",
-        "after": "100644 blob a765c81d77ce61e2666d9c5d1dffb8842274c32e"
+        "after": "100644 blob 6558c855403ddbd0ffd6ff4e3dd680858d5f4a20"
       },
       {
         "path": "contracts/repository-simplification-decisions.json",
         "before": "100644 blob eb5da9716bc4aac76ec9205e655b863ed23961c7",
-        "after": "100644 blob d480d0d304e00e4573b2a79fcbfc6a324a85997c"
+        "after": "100644 blob 7389f4dc445e7cfcbb353ece13ad18c9e8ad6d6a"
       },
       {
         "path": "docs/COGNITIVE_RESPONSIBILITIES.md",
@@ -714,7 +714,7 @@
       {
         "path": "test/repository-simplification-contract.test.mjs",
         "before": "100644 blob 2a651e6506e5b67e601ad948133658941d7e0f5c",
-        "after": "100644 blob 06278512b23d86f46a0f7c132d39d18f0a7e1ba0"
+        "after": "100644 blob 085f83395d7467724af7b384fa306051cb3ee3dd"
       }
     ],
     "before_next": "ADAPTIVE_CONVERGENCE",
@@ -722,7 +722,7 @@
     "decision": "KEEP",
     "intent": "Consolidate documentation and engineering governance before dedicated contraction; preserve source responsibilities, evidence history and all existing AND gates.",
     "before_assessment": "PR101 merged; twenty observed runs succeeded. All 62 Markdown blob IDs read back on the exact tree; no missing relative inline link path candidate observed; register complete, 88 contracts, 17 Gold. Developer guide still replicates obsolete count 45; recent controller absent from human-facing owner map. Pre-PR fixture had a false-free-prose survivor.",
-    "after_assessment": "Eight bilingual controlled claims, 24 source/projection bindings, exact historical transitions and role obligations materialized in existing owners. README 1729 to 1484 whitespace tokens; all 38 original distinct link destinations preserved. The pre-PR hybrid test rerun observed 21 killed and one neutral; free-prose survivor reproduced. Successor native suite and new physical tests are pending, not local runtime proof. Independent full proposition/readability and host acceptance remain open. Initial native source-consumer jobs reported the historical PR101 route phrase assertion; the successor now verifies that original prerequisite against the authentic merged baseline, and verifies the live canonical contract and open acceptance gates. Exact successor CI remains pending.",
+    "after_assessment": "Eight bilingual controlled claims, 24 source/projection bindings, exact historical transitions and role obligations materialized in existing owners. README 1729 to 1484 whitespace tokens; all 38 original distinct link destinations preserved. The pre-PR hybrid test rerun observed 21 killed and one neutral; free-prose survivor reproduced. Successor native suite and new physical tests are pending, not local runtime proof. Independent full proposition/readability and host acceptance remain open. Initial native source-consumer jobs reported the historical PR101 route phrase assertion; the successor now verifies that original prerequisite against the authentic merged baseline, and verifies the live canonical contract and open acceptance gates. Exact successor CI remains pending. Exact candidate caed0fced5aa4a6307cc5644378d03d7819c25b6: 18/20 workflow runs succeeded; two Product Integrity Verification jobs failed the same inherited README link-label assertion, making the prompt mutation baseline invalid. Restore the explicit canonical ChatGPT Project instructions label; preserve every link destination, all original native oracles and the 1500-word ceiling. Direct source contrast checks pass all 19 assertions, the original prompt mutant is rejected; native rerun remains pending. Rebind the four changed objects and refresh census from CI.",
     "next_action": "Run exact candidate native oracles and census, resolve any failures without weakening inherited tests; request independent semantic review, retain 5.E remaining AND leaves.",
     "rollback": "Revert documentation successor commits, restore previous canonical roadmap and exact source transitions, regenerate the architecture census and reconciliation for the reverted HEAD. No product state, permissions or runtime changes.",
     "falsifiers": [
@@ -760,6 +760,12 @@
         "hypothesis": "An inherited historical roadmap phrase must remain literal in every future live roadmap even after its candidate exists.",
         "counterexample": "Materialize the requested documentation candidate with an explicit open gate and run the inherited PR101 source transition oracle.",
         "oracle": "Initial candidate CI diagnostics from Functional Access, Memory Ranking, Surface Unification and Proposition Composition named Strategy reassessment successor binds epochs and preserves unresolved closure; live assertion required the obsolete literal wording. Historical baseline and current owner/AND now verified separately; successor CI pending.",
+        "status": "REFUTED"
+      },
+      {
+        "hypothesis": "Renaming the canonical ChatGPT Project instructions link without changing its destination preserves all inherited reader and prompt oracles.",
+        "counterexample": "Both Product Integrity jobs reject the shortened label and the prompt physical mutation has an invalid baseline.",
+        "oracle": "Exact CI diagnostics on caed0fced5aa4a6307cc5644378d03d7819c25b6 and direct re-evaluation of 19 source predicates: original 18/19, restored 19/19, mutated prompt 18/19. Native execution on successor pending.",
         "status": "REFUTED"
       }
     ],

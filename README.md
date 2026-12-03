@@ -112,7 +112,7 @@ Local session input:
 {"text":"Which evidence is contested?","requestId":"example-001","session":"local"}
 ```
 
-Without a provider, fallback is narrow. **Two ChatGPT routes share the core, not installation:** [Project](project/INSTALL_SESSION_CHAT.md) needs [Project instructions](project/PROMPT.md), verified manual ZIP and authorized Node; [MCP plugin](docs/K4_CHATGPT_PLUGIN_PROJECT_PARITY.md) needs authenticated deployment. The [bidirectional Host-language bridge](docs/EDU_HOST_LANGUAGE_BRIDGE.md) is **not** automatically connected to ChatGPT. Install each Project Source separately. [Local M1 parity](docs/M1_TURN_PARITY.md) does not prove native ChatGPT UX.
+Without a provider, fallback is narrow. **Two ChatGPT routes share the core, not installation:** [Project](project/INSTALL_SESSION_CHAT.md) needs [ChatGPT Project instructions](project/PROMPT.md), verified manual ZIP and authorized Node; [MCP plugin](docs/K4_CHATGPT_PLUGIN_PROJECT_PARITY.md) needs authenticated deployment. The [bidirectional Host-language bridge](docs/EDU_HOST_LANGUAGE_BRIDGE.md) is **not** automatically connected to ChatGPT. Install each Project Source separately. [Local M1 parity](docs/M1_TURN_PARITY.md) does not prove native ChatGPT UX.
 
 ## Evidence, limitations and further reading
 

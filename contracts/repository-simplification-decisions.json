@@ -3624,7 +3624,7 @@
         "path": "README.md",
         "baseline_blob_sha": "f3ac418e82cbf205a6d5e011cfc9ae5f2787629b",
         "previous_active_blob_sha": "c50ff0d796eb242fd23ecd67bdaa82fdfa5aec77",
-        "allowed_blob_sha": "5fd34ac26bf8501e86e4f10f1ed31a13da0fe652",
+        "allowed_blob_sha": "2d040158c4ad0e1624fde648db99a509a4ee3f89",
         "reason": "Compress landing narrative, preserve all original links and disclose local research boundary."
       },
       {
@@ -3652,7 +3652,7 @@
         "path": "contracts/documentation-reader-dod.json",
         "baseline_blob_sha": "1f3b002850623a6ffd7561f7c8c90b96d4bb216a",
         "previous_active_blob_sha": "663a35c4e8d803482e198102701ff42c40b44da1",
-        "allowed_blob_sha": "a765c81d77ce61e2666d9c5d1dffb8842274c32e",
+        "allowed_blob_sha": "6558c855403ddbd0ffd6ff4e3dd680858d5f4a20",
         "reason": "Extend existing contract; preserve old keys and obligations; source and projection pins, eight local claims, backward AND."
       },
       {
