@@ -3950,5 +3950,47 @@
         "reason": "Exact 5.E.5 economical comparator successor; preserve historical epochs and no new authority."
       }
     ]
+  },
+  "settlement_source_transitions": {
+    "schema": "ikant-settlement-source-transitions/1",
+    "source_base_sha": "e355520807d3db552503710385c15b76090614b3",
+    "external_release": "BLOCKED_EXTERNAL",
+    "files": [
+      {
+        "path": "contracts/canonical-roadmap.json",
+        "baseline_blob_sha": "5b8709bddd113421674c6600afc518d12249f963",
+        "previous_active_blob_sha": "d455c686d30d77152e65865930e96fbb878e61d3",
+        "allowed_blob_sha": "5d0b18c6423b3d38c9244c71e385e9e88f9aa8fd",
+        "reason": "Exact 5.E.6 explicit settlement successor; preserve historical epochs and no new authority."
+      },
+      {
+        "path": "docs/ROADMAP.md",
+        "baseline_blob_sha": "9a456b577a442d2d8b3952cc2c345dc790c0ea27",
+        "previous_active_blob_sha": "52ea22f1410e21038acf572b64bbe577a29c43c3",
+        "allowed_blob_sha": "905f1974645aa4e057e348ca230c3ac52d7366b2",
+        "reason": "Exact 5.E.6 explicit settlement successor; preserve historical epochs and no new authority."
+      },
+      {
+        "path": "contracts/documentation-reader-dod.json",
+        "baseline_blob_sha": "1f3b002850623a6ffd7561f7c8c90b96d4bb216a",
+        "previous_active_blob_sha": "bcc1ec1e1004aac6c69e82c810e85df39ba1965f",
+        "allowed_blob_sha": "44d5b23f3d1425ff2203271affb2e245c95b5110",
+        "reason": "Exact 5.E.6 explicit settlement successor; preserve historical epochs and no new authority."
+      },
+      {
+        "path": "scripts/adaptive-recurrent-learning.mjs",
+        "baseline_blob_sha": null,
+        "previous_active_blob_sha": "a030910c8804036c40d8f9265c4d46cff275ef44",
+        "allowed_blob_sha": "040ff1897bef3332273630bf18d5c126cce125e8",
+        "reason": "Exact 5.E.6 explicit settlement successor; preserve historical epochs and no new authority."
+      },
+      {
+        "path": "test/adaptive-recurrent-learning.test.mjs",
+        "baseline_blob_sha": null,
+        "previous_active_blob_sha": "5fddaf601ce0c7317d255887d81ca2c737506a23",
+        "allowed_blob_sha": "7efa62589a086096368fcc1836a920f36481a922",
+        "reason": "Exact 5.E.6 explicit settlement successor; preserve historical epochs and no new authority."
+      }
+    ]
   }
 }

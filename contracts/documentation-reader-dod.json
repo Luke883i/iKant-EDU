@@ -566,10 +566,10 @@
       "ontology.json": "d95e07312293bd8c35d6d73274ccc359e93234e5",
       "project/PROMPT.md": "cae9fe4eb9495c493e9a3b0df2bc8a10dd935763",
       "scripts/adaptive-local-adoption.mjs": "c9f4c7cb833b240903860e7a7c6d24d02cbe6322",
-      "scripts/adaptive-recurrent-learning.mjs": "a030910c8804036c40d8f9265c4d46cff275ef44",
+      "scripts/adaptive-recurrent-learning.mjs": "040ff1897bef3332273630bf18d5c126cce125e8",
       "src/core.mjs": "be1961ab4050ec8cc2fe3a7ecfa1979de4f2fb75",
       "test/adaptive-local-adoption.test.mjs": "6acde878670e7c745a00e4b0de336fcbf0ad0ee5",
-      "test/adaptive-recurrent-learning.test.mjs": "5fddaf601ce0c7317d255887d81ca2c737506a23",
+      "test/adaptive-recurrent-learning.test.mjs": "7efa62589a086096368fcc1836a920f36481a922",
       "test/cognitive-foundations.test.mjs": "dd46e67533ce764cbeb40439ded6b8fd68194547",
       "src/session-chat.mjs": "7ff95f6cf4e8c2ee63d62ad3673fc73cd9087391",
       "src/store.mjs": "8f9a2c573f83de1a21935a9b54ac57626e2dcadd",
@@ -577,7 +577,7 @@
       "test/pr3-session-chat.test.mjs": "945a83a39531c519eef1785382b5685c21f2c3d3",
       "test/session-transaction-recovery.test.mjs": "ee61a78a37d64845295c3af5e13e01f0c2b56616",
       "test/session-host-ingress.test.mjs": "9b26f959c22a039ebfa8f0acdfc3fbca2e26d084",
-      "docs/ROADMAP.md": "52ea22f1410e21038acf572b64bbe577a29c43c3"
+      "docs/ROADMAP.md": "905f1974645aa4e057e348ca230c3ac52d7366b2"
     },
     "source_snapshot": {
       "head": "4874dd61597d1ca70e28f6b622dbb7b1f1f2c355",
