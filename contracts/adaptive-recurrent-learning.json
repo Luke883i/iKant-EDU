@@ -1,0 +1,286 @@
+{
+  "schema": "ikant-local-recurrent-strategy-learning/1",
+  "logic": "SOURCE AND TARGET_RUNTIME AND EXTERNAL",
+  "base": "ebf5b0fe99270e873356df3310a778c4c22dc2a8",
+  "base_tree": "2aaf1342dd85ec54e2d05c740d153ad5e848df03",
+  "scope": "BOUNDED_LOCAL_OPERATOR_HOST_LIFETIME_RECURRENT_ADOPTION_OUTCOMES_NO_PRODUCT_ADMISSION",
+  "authority": 0,
+  "global_acceptance": false,
+  "external": "BLOCKED_EXTERNAL",
+  "abstract_dod": "Learn from actual adopted cognitive strategy outcomes; retain useful strategies, suspend degrading or repeatedly neutral strategies and causally change later choices without new authority.",
+  "engineering_dod": "D01-D13 must hold jointly at exact candidate in the declared local domain; D14 remains necessary for global and productive acceptance. No aggregate substitution.",
+  "leaves": [
+    {
+      "id": "D01",
+      "kind": "SOURCE_AND_TARGET_RUNTIME",
+      "needs": [],
+      "positive": "Re-execute unchanged PR95/97 derivation, paired qualification and local admission through existing pinned worker; no new cognitive engine or grant.",
+      "oracle": "Learning recurrent causal; original adoption source pin; inherited PR97 suite",
+      "status": "PASS_SCOPED_LOCAL"
+    },
+    {
+      "id": "D02",
+      "kind": "TARGET_RUNTIME",
+      "needs": [
+        "D01"
+      ],
+      "positive": "Precommit bounded bilingual task, expected outcome/path and answer-byte budget before execution. Measure actual native answer and receipt, not supplied score. Reject overlap, mutable labels and duplicate requests.",
+      "oracle": "Learning precommitted plan; precommit/unselected/fresh lesions",
+      "status": "PASS_SCOPED_LOCAL"
+    },
+    {
+      "id": "D03",
+      "kind": "TARGET_RUNTIME",
+      "needs": [
+        "D01",
+        "D02"
+      ],
+      "positive": "Use isolated ungranted comparator via same original runtime and byte-identical initial state and request; only actual selected arm advances live state; compare semantic acceptance and measured answer bytes.",
+      "oracle": "Learning recurrent causal matched state checks; existing PR97 receipts",
+      "status": "PASS_SCOPED_LOCAL"
+    },
+    {
+      "id": "D04",
+      "kind": "TARGET_RUNTIME",
+      "needs": [
+        "D02",
+        "D03"
+      ],
+      "positive": "Reduce actual observations to rule-keyed positive, negative, neutral and tail counts; distinguish BENEFIT, DEGRADATION_OR_UNSAFE, NO_NET_BENEFIT and BASELINE_ONLY.",
+      "oracle": "Learning recurrent causal/neutral tail; budget and unselected lesions",
+      "status": "PASS_SCOPED_LOCAL"
+    },
+    {
+      "id": "D05",
+      "kind": "TARGET_RUNTIME",
+      "needs": [
+        "D04"
+      ],
+      "positive": "Keep knowledge and history across fresh worker rounds in the same trusted local host, carry native cognitive state forward and replay exported report offline. No restart persistence claim.",
+      "oracle": "Four rounds and exact state carry; forget lesion; replay",
+      "status": "PASS_SCOPED_LOCAL"
+    },
+    {
+      "id": "D06",
+      "kind": "TARGET_RUNTIME",
+      "needs": [
+        "D02",
+        "D05"
+      ],
+      "positive": "Requalify through PR92/95/97 at each new round; require new exact heldout texts and exclude prior observed texts, without treating renamed families as independent domains.",
+      "oracle": "Learning recurrent causal and precommitted plan; fresh lesion",
+      "status": "PASS_SCOPED_LOCAL"
+    },
+    {
+      "id": "D07",
+      "kind": "TARGET_RUNTIME",
+      "needs": [
+        "D04",
+        "D06"
+      ],
+      "positive": "Negative selected outcome or two consecutive selected no-gain outcomes revoke existing grant immediately; no new grant for same suspended rule during this host lifetime.",
+      "oracle": "Actual concise-task degradation, neutral tail; revoke/veto/neutral lesions",
+      "status": "PASS_SCOPED_LOCAL"
+    },
+    {
+      "id": "D08",
+      "kind": "TARGET_RUNTIME",
+      "needs": [
+        "D05",
+        "D07"
+      ],
+      "positive": "Matched subsequent native turn in fresh host without memory selects rule and fails precommitted concise task; learned host vetoes and passes same task. Same initial state and request; another profile can qualify and be separately authorized.",
+      "oracle": "Learning recurrent causal and selective future veto; forget/veto lesions",
+      "status": "PASS_SCOPED_LOCAL"
+    },
+    {
+      "id": "D09",
+      "kind": "TARGET_RUNTIME",
+      "needs": [
+        "D04",
+        "D07"
+      ],
+      "positive": "Distinguish unobserved, retain and suspended; no new knowledge from baseline-only turn, no claimed gain for two accepted arms, no automatic grant from past success.",
+      "oracle": "Neutral tail, no grant and recurrent causal tests; unselected lesion",
+      "status": "PASS_SCOPED_LOCAL"
+    },
+    {
+      "id": "D10",
+      "kind": "SOURCE_AND_TARGET_RUNTIME",
+      "needs": [
+        "D02",
+        "D04",
+        "D05"
+      ],
+      "positive": "Record full precommitted task sequence, matched input digest/seq, native answers, receipts, permissions, byte measurements and learned transitions in chained report. Recompute plan/measure/reduction; reject tampering even with rehashed invalid transitions. Offline report is not trusted proof or a grant.",
+      "oracle": "Learning replay and forged-record tests; replay/precommit lesions",
+      "status": "PASS_SCOPED_LOCAL"
+    },
+    {
+      "id": "D11",
+      "kind": "TARGET_RUNTIME",
+      "needs": [
+        "D01",
+        "D03",
+        "D07",
+        "D10"
+      ],
+      "positive": "One existing live StateVault per worker; comparator isolated and discarded. No extra live turn or durable write, preserve claims/episodes and prior grant checks; close/revoke or fail closed; source pin and local serialization.",
+      "oracle": "Learning recurrent causal, no grant, unchanged PR97 source tests; final native CI",
+      "status": "PASS_SCOPED_LOCAL"
+    },
+    {
+      "id": "D12",
+      "kind": "TARGET_RUNTIME",
+      "needs": [
+        "D07",
+        "D08",
+        "D09",
+        "D10",
+        "D11"
+      ],
+      "positive": "Nine physical controller lesions fail named native assertions, one equivalent mutation preserved, source restored; all new tests green and inherited native CI required.",
+      "oracle": "Learning physical source lesions: 9 killed, 0 survivors, 1 equivalent",
+      "status": "PASS_SCOPED_LOCAL"
+    },
+    {
+      "id": "D13",
+      "kind": "SOURCE_AND_TARGET_RUNTIME",
+      "needs": [
+        "D01",
+        "D11",
+        "D12"
+      ],
+      "positive": "Bind exact candidate objects, historical roadmap epochs and fresh PR94 trace; reconcile PR97 CI and keep 5.D as next until final authentic native CI/census.",
+      "oracle": "Product Integrity and roadmap alignment; candidate census",
+      "status": "PENDING_AUTHENTIC_NATIVE"
+    },
+    {
+      "id": "D14",
+      "kind": "EXTERNAL",
+      "needs": [
+        "D13"
+      ],
+      "positive": "Independent natural tasks, same-resource utility, broader context, process-restart durability, security review and authenticated product admission remain separate. No claim of global acceptance.",
+      "oracle": "Independent reviewers, actual host and service owners, inherited K1.REVIEW and W4/W5",
+      "status": "BLOCKED_EXTERNAL"
+    }
+  ],
+  "blobs": {
+    "assets/branding/ikant-oneshell.png": "cc6fa4eeb31ae76c4db35d8a571799c355014a1a",
+    "ontology.json": "d95e07312293bd8c35d6d73274ccc359e93234e5",
+    "scripts/adaptive-strategy-synthesis.mjs": "c40cf290aee0750aac62f623c2e82fcf0f575bee",
+    "src/cognitive-backlog.mjs": "061213c98db52200b6b36d13a8e8dab40f7623ca",
+    "src/core.mjs": "f96acdae2fa6444687f07a4786ae0af64e09b3c9",
+    "src/decision-control-admission.mjs": "74e09913f838a8adf5d627a16e02d6ef4119f719",
+    "src/faculties.mjs": "bec837f37a702cab9d3764337defbc48fdd5776c",
+    "src/focus-trust-policy.mjs": "613df8beee52d3a7180b938b0ac705721dc29f97",
+    "src/governed-session.mjs": "8116a256d0f4c5133df8c4ab112b7e79e415d674",
+    "src/k3-release-candidate.mjs": "e74113bb76f2d252e37d6605ccab5b38e780e4a1",
+    "src/m2-identity.mjs": "47a1ccd5504e5f62fb932c5b593c020cd0cef46b",
+    "src/m2-loopback.mjs": "0c006208dc3e834be10f044185a14a3d10cdca4a",
+    "src/m2-workos-identity.mjs": "002f17b1ef3835d4e4d42b39b4a348544eabac6e",
+    "src/oneshell-visual.mjs": "1549a2369793d25166d36e51d002bb20fb9ab213",
+    "src/oneshell.mjs": "77fd1d1c629cd8cd6a750603b594d0349f5bff8c",
+    "src/openai-responses.mjs": "e95f1e73079c8ee506a82a4635c595d7052f16ab",
+    "src/paired-llm.mjs": "3988b9424ec367057731998538de0a6ca4f92ec2",
+    "src/render-ingress.mjs": "8ab60fa8011e741186d12cfe222e251a405c98bf",
+    "src/server.mjs": "b67952c8187915b9ca746ac566cd14f25273b4dc",
+    "src/session-bootstrap.mjs": "3994c555e910d3c62d600d799e111398ab49d297",
+    "src/session-chat.mjs": "7ff95f6cf4e8c2ee63d62ad3673fc73cd9087391",
+    "src/shared-ux-projection.mjs": "8a7144d0c06f324f99683e3a834455e50ee1baba",
+    "src/store.mjs": "8f9a2c573f83de1a21935a9b54ac57626e2dcadd",
+    "src/witness-fence.mjs": "db7a4f2d441a326a2c67b1c1ce6ac1b0875a1c2b",
+    "contracts/cognitive-foundations-qualification.json": "c0fabb7b217b4ef7cb63ffbbe321e7a6a9d29816",
+    "contracts/adaptive-strategy-synthesis.json": "e984698f607fde6b495bbf59a2907edb1c89f25a",
+    "contracts/adaptive-strategy-qualification.json": "e44c4747890fb0ab83cd9d1804296bd5b8f97a3b",
+    "contracts/adaptive-utility-measurement.json": "5b8b009dd90e2743ab2121c3ab42d382e6ed90cc",
+    "test/cognitive-foundations.test.mjs": "dd46e67533ce764cbeb40439ded6b8fd68194547",
+    "test/adaptive-strategy-synthesis.test.mjs": "90c1ce7ca0fe4b87b0f755952f7b7d2ba510adfe",
+    "test/adaptive-strategy.test.mjs": "a1484c01c57453fc42be73b8ebdeec2aa0f9e99b",
+    "scripts/adaptive-local-adoption.mjs": "2892d2a2ad7e9c2398f47080649ebe2bc5ce1170",
+    "test/adaptive-local-adoption.test.mjs": "6acde878670e7c745a00e4b0de336fcbf0ad0ee5",
+    "contracts/adaptive-local-adoption.json": "247f2fad4669baea73b9c674bb892bf5792f8671",
+    "scripts/adaptive-recurrent-learning.mjs": "68a3ddfbd69d0aacea1995bcb4c266d6d69d790e",
+    "test/adaptive-recurrent-learning.test.mjs": "a5f33ed89e4a1e96905b55151628b0748972f387"
+  },
+  "baseline_ci": {
+    "merge_pr": 97,
+    "main": "ebf5b0fe99270e873356df3310a778c4c22dc2a8",
+    "candidate": "e57d6772657ee146d710297d6e54825b3acdd720",
+    "product_run": 47086016368,
+    "workflow_success": 16,
+    "check_success": 118,
+    "check_skipped": 17,
+    "check_failure": 0
+  },
+  "policy": {
+    "strategy_identity": "sha256(profile,selector,enable); scope fixed by trusted local host",
+    "positive": "selected accepted and baseline not accepted -> RETAIN unless suspended",
+    "negative": "selected not accepted -> SUSPENDED and revoke even when baseline also fails",
+    "neutral": "both accepted -> no net benefit; two consecutive neutral selected outcomes suspend",
+    "baseline_only": "no learning from unselected turns",
+    "future": "same suspended strategy cannot be granted again within host lifetime even if fresh PR92 qualification positive; different profile requires new explicit PR97 grant",
+    "observations": "One actual selected/baseline pair per precommitted task; comparator reuses full PR97 worker and is discarded; only actual live turn retained."
+  },
+  "operator_api": {
+    "module": "scripts/adaptive-recurrent-learning.mjs",
+    "create": "createRecurrentLocalLearning({principal,session,state})",
+    "start": "await host.startRound({profile,training,heldout,tasks})",
+    "task": "{text,requestId,language,expected:{status,outcome,path},maxAnswerBytes}",
+    "authorize": "await host.authorize(explicit PR97 grant)",
+    "observe": "await host.observe('chat' or 'mcp')",
+    "snapshot": "host.snapshot()",
+    "replay": "replayLearningHistory(report) checks consistency, not independent truth or trusted runtime attestation; cannot authorize or import live state",
+    "close": "await host.close()"
+  },
+  "local_evidence": {
+    "scope": "RECONSTRUCTED_TARGET_SOURCE_WITH_PINNED_PR97_RUNTIME_NOT_AUTHENTIC_GIT_CHECKOUT",
+    "node": "22.16.0",
+    "command": "node --test test/adaptive-recurrent-learning.test.mjs",
+    "native_summary": {
+      "tests": 4,
+      "pass": 4,
+      "fail": 0,
+      "skipped": 0,
+      "duration_ms": 40927.103214
+    },
+    "main_rounds": 4,
+    "main_live_observations": 5,
+    "main_positive_selected": 2,
+    "main_negative_selected": 1,
+    "main_baseline_only": 2,
+    "baseline_answer_bytes": 213,
+    "selected_answer_bytes": 373,
+    "precommitted_limit_bytes": 280,
+    "matched_later_veto": "LEARNED_BASELINE_ACCEPTED_FRESH_HOST_SELECTED_REJECTED",
+    "neutral_test_selected_neutral": 2,
+    "neutral_test_following_baseline_only": 1,
+    "physical_mutants_killed": 9,
+    "physical_survivors": 0,
+    "neutral_preserved": 1,
+    "attacks": [
+      "forget knowledge",
+      "remove future veto",
+      "ignore immediate revoke",
+      "ignore answer byte budget",
+      "delay neutral suspension",
+      "learn from unselected",
+      "skip replay reduction",
+      "mutable precommit",
+      "reuse prior evaluation text"
+    ],
+    "final_ci": "PENDING",
+    "cora_engine": "NOT_RUN"
+  },
+  "limits": [
+    "Local learning is memory within a trusted host process across worker recreation; not durable learning across host process restart. Exported report is inspectable/replayable, not imported into authority.",
+    "Authored deterministic task oracles, repeated bounded graph families and bilingual forms, not independently labelled natural tasks or unseen-domain generalization. Exact text separation is not semantic independence.",
+    "The strategy key is coarse: suspend the whole rule within this scope, even if some future tasks might benefit. No claim of optimal contextual adaptation or automatic new strategy discovery.",
+    "Comparator requalifies an isolated worker on every observation; answer bytes are measured resource/output size, not actual CPU, wall-time, proof, token or economic efficiency.",
+    "Receipt hashes and chain replay check internal consistency; no signature, trusted filesystem sandbox, full native state replay, independent feedback or external truth. Snapshots contain task/answer data and must remain local unless explicitly authorized.",
+    "No production core, writer, wire API, default runtime, provider or grant change; no automatic adoption. Global acceptance remains blocked."
+  ],
+  "status": "LOCAL_SCOPED_PASS_AUTHENTIC_NATIVE_CI_PENDING",
+  "rollback": "Revoke and close host; revert additive learning controller/test/contract and exact roadmap successor; restore predecessor trace and regenerate census. No durable state migration."
+}

@@ -1229,13 +1229,13 @@
       "schema": "ikant-roadmap-convergence/1",
       "scope": "LOCAL_ENGINEERING_ROUTE_NOT_GLOBAL_ACCEPTANCE",
       "anchor": {
-        "main_head": "b117f7548baf0c6ad70f16fda314059b7e09db34",
-        "main_tree": "32a6d0bbc26b5e6904b5d78912584a7567f92686",
-        "native_candidate": "ed75dd412b9047a9efb472213edc1e5c13000257",
-        "native_run": 47070460185,
-        "merge_pr": 95
+        "main_head": "ebf5b0fe99270e873356df3310a778c4c22dc2a8",
+        "main_tree": "2aaf1342dd85ec54e2d05c740d153ad5e848df03",
+        "native_candidate": "e57d6772657ee146d710297d6e54825b3acdd720",
+        "native_run": 47086016368,
+        "merge_pr": 97
       },
-      "next": "ADAPTIVE_SELECTION",
+      "next": "ADAPTIVE_RECURRENCE",
       "local_phase": "ADAPTIVE_ADMISSION",
       "global_first_open": "K1.REVIEW",
       "policy": "REVALIDATE_EVERY_PR_AND_HEAD_CHANGE_NO_FIXED_PR_COUNT",
@@ -1245,28 +1245,28 @@
           "phase": "1",
           "title": "Astrazione semantica",
           "status": "PASS_SCOPED",
-          "exit": "Bounded bilingual named-model acquisition and rejection qualified locally by cognitive-foundations-qualification.json; final native CI required; open-domain evidence remains open."
+          "exit": "Bounded bilingual named-model acquisition and rejection qualified locally by cognitive-foundations-qualification.json; PR96 final native CI 16/16 green; open-domain evidence remains open."
         },
         {
           "id": "COGNITIVE_CONTINUITY",
           "phase": "2",
           "title": "Continuità cognitiva",
           "status": "PASS_SCOPED",
-          "exit": "Bounded attributed longitudinal reuse, composition and isolation locally qualified; final native CI required; broader generalization remains open."
+          "exit": "Bounded attributed longitudinal reuse, composition and isolation locally qualified; PR96 final native CI 16/16 green; broader generalization remains open."
         },
         {
           "id": "EPISTEMIC_REVISION",
           "phase": "3",
           "title": "Revisione epistemica ricorrente",
           "status": "PASS_SCOPED",
-          "exit": "Bounded contradiction, selective revocation and hypothetical residual proofs locally qualified; final native CI required; independent outcomes remain open."
+          "exit": "Bounded contradiction, selective revocation and hypothetical residual proofs locally qualified; PR96 final native CI 16/16 green; independent outcomes remain open."
         },
         {
           "id": "COGNITIVE_UTILITY",
           "phase": "4",
           "title": "Diagnosi dell’utilità cognitiva",
           "status": "PASS_SCOPED",
-          "exit": "Bounded actual answers match transitive reference and improve over direct lookup, 32/76 gains and no losses; final native CI required; independent benefit and full cost remain open."
+          "exit": "Bounded actual answers match transitive reference and improve over direct lookup, 32/76 gains and no losses; PR96 final native CI 16/16 green; independent benefit and full cost remain open."
         },
         {
           "id": "ADAPTIVE_HYPOTHESES",
@@ -1293,15 +1293,15 @@
           "id": "ADAPTIVE_SELECTION",
           "phase": "5.C",
           "title": "Adozione selettiva e reversibile",
-          "status": "PROPOSED",
-          "exit": "Only after foundations final CI and re-evaluation: require qualified scope, explicit operator authorization, safety and rollback; independent utility and productive admission remain blocked."
+          "status": "PASS_SCOPED",
+          "exit": "PR97 merged and 16/16 native workflows green; explicit ephemeral local operator adoption, rollback and same-seed surface parity; productive admission remains blocked."
         },
         {
           "id": "ADAPTIVE_RECURRENCE",
           "phase": "5.D",
           "title": "Apprendimento cognitivo ricorrente",
           "status": "PROPOSED",
-          "exit": "Consume observed outcomes, revoke degrading strategies and preserve history."
+          "exit": "Consume actual adopted outcomes and same-state baseline; retain or suspend a strategy across fresh worker rounds, preserve history and causal next selection. Candidate native CI required; process restart durability and independent utility remain open."
         },
         {
           "id": "ADAPTIVE_CONVERGENCE",
