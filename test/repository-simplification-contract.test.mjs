@@ -940,6 +940,16 @@ test('Cognitive utility exact source successors retain prior pins and reject for
 
 test('Convergence governance exact successor refuses forged source and authority',()=>{const c=load();assert.deepEqual(validate(c),[]);const fake=structuredClone(c);fake.roadmap_convergence_source_transitions.files[0].allowed_blob_sha='0'.repeat(40);assert.ok(validate(fake).includes('CONVERGENCE_SOURCE_DRIFT:contracts/canonical-roadmap.json'));const grant=structuredClone(c);grant.roadmap_convergence_source_transitions.external_release='AUTHORIZED';assert.ok(validate(grant).includes('CONVERGENCE_TRANSITION_SCHEMA'));});
 
+// Historical qualification is evidence about its source epoch, not a ban on exact successors.
+function verifyNavigationHistoricalPin(c,path,sha){
+ const transition=c.documentation_navigation_source_transitions;
+ const row=transition.files.find(x=>x.path===path);
+ if(!row){assert.equal(gitBlob(readFileSync(join(ROOT,path))),sha,path);return;}
+ assert.equal(row.previous_active_blob_sha,sha,'HISTORICAL_NAVIGATION_PIN:'+path);
+ const original=spawnSync('git',['show',transition.source_base_sha+':'+path],{cwd:ROOT});
+ assert.equal(original.status,0,path);assert.equal(gitBlob(original.stdout),sha,path);
+ assert.equal(gitBlob(readFileSync(join(ROOT,path))),row.allowed_blob_sha,'CURRENT_NAVIGATION_PIN:'+path);
+}
 test('Foundations qualification source, dependency closure and scoped route remain bound',()=>{
  const c=load();assert.deepEqual(validate(c),[]);
  const fake=structuredClone(c);fake.foundation_qualification_source_transitions.files[0].allowed_blob_sha='0'.repeat(40);assert.ok(validate(fake).includes('FOUNDATIONS_SOURCE_DRIFT:contracts/canonical-roadmap.json'));
@@ -947,7 +957,7 @@ test('Foundations qualification source, dependency closure and scoped route rema
  const p=JSON.parse(read('contracts/cognitive-foundations-qualification.json'));
  assert.equal(gitBlob(readFileSync(join(ROOT,'contracts/cognitive-foundations-qualification.json'))),'c0fabb7b217b4ef7cb63ffbbe321e7a6a9d29816');
  assert.equal(p.logic,'SOURCE AND TARGET_RUNTIME AND EXTERNAL');assert.equal(p.authority,0);assert.equal(p.global_acceptance,false);assert.equal(p.external,'BLOCKED_EXTERNAL');
- for(const [path,sha] of Object.entries(p.blobs))assert.equal(gitBlob(readFileSync(join(ROOT,path))),sha,path);
+ for(const [path,sha] of Object.entries(p.blobs))verifyNavigationHistoricalPin(c,path,sha);
  const seen=new Set();for(const x of p.leaves){assert.ok(!seen.has(x.id)&&x.needs.every(y=>seen.has(y)),x.id);seen.add(x.id);}
  assert.equal(seen.size,17);assert.equal(p.leaves.find(x=>x.id==='E1').status,'BLOCKED_EXTERNAL');
  const historical=spawnSync('git',['show','ebf5b0fe99270e873356df3310a778c4c22dc2a8:contracts/canonical-roadmap.json'],{cwd:ROOT});assert.equal(historical.status,0);assert.equal(gitBlob(historical.stdout),'c699d7dcb26ed6de8e04091faf847d8676852334');
@@ -968,7 +978,7 @@ test('Adaptive recurrence roadmap successor preserves exact prior qualification 
  const p=JSON.parse(read('contracts/adaptive-recurrent-learning.json'));
  assert.equal(gitBlob(readFileSync(join(ROOT,'contracts/adaptive-recurrent-learning.json'))),'0446147f6c397ae9303612f50aaa10771ff60c6e');
  assert.equal(p.logic,'SOURCE AND TARGET_RUNTIME AND EXTERNAL');assert.equal(p.authority,0);assert.equal(p.external,'BLOCKED_EXTERNAL');
- for(const [path,sha] of Object.entries(p.blobs)){if(['scripts/adaptive-recurrent-learning.mjs','test/adaptive-recurrent-learning.test.mjs'].includes(path)){const original=spawnSync('git',['show','652dcc46b93a0644c301ed7dac63c0489126651e:'+path],{cwd:ROOT});assert.equal(original.status,0,path);assert.equal(gitBlob(original.stdout),sha,path);}else assert.equal(gitBlob(readFileSync(join(ROOT,path))),sha,path);}
+ for(const [path,sha] of Object.entries(p.blobs)){if(['scripts/adaptive-recurrent-learning.mjs','test/adaptive-recurrent-learning.test.mjs'].includes(path)){const original=spawnSync('git',['show','652dcc46b93a0644c301ed7dac63c0489126651e:'+path],{cwd:ROOT});assert.equal(original.status,0,path);assert.equal(gitBlob(original.stdout),sha,path);}else verifyNavigationHistoricalPin(c,path,sha);}
 
  const seen=new Set();for(const x of p.leaves){assert.ok(!seen.has(x.id)&&x.needs.every(y=>seen.has(y)),x.id);seen.add(x.id);}
  assert.equal(seen.size,14);assert.equal(p.leaves.find(x=>x.id==='D14').status,'BLOCKED_EXTERNAL');
@@ -980,7 +990,7 @@ test('Contextual learning successor binds historical epochs and refuses prematur
  const grant=structuredClone(c);grant.adaptive_contextual_source_transitions.external_release='AUTHORIZED';assert.ok(validate(grant).includes('ADAPTIVE_CONTEXTUAL_TRANSITION_SCHEMA'));
  const p=JSON.parse(read('contracts/adaptive-contextual-learning.json'));assert.equal(gitBlob(readFileSync(join(ROOT,'contracts/adaptive-contextual-learning.json'))),'a3a8cdd2c5184863aeb779e2662a32832ac1d049');
  assert.equal(p.logic,'SOURCE AND TARGET_RUNTIME AND EXTERNAL');assert.equal(p.authority,0);assert.equal(p.global_acceptance,false);assert.equal(p.external,'BLOCKED_EXTERNAL');
- for(const [path,sha] of Object.entries(p.blobs)){if(['scripts/adaptive-recurrent-learning.mjs','test/adaptive-recurrent-learning.test.mjs'].includes(path)){const original=spawnSync('git',['show','3a44bb2b683860920a7b08323b6f8e1de078a181:'+path],{cwd:ROOT});assert.equal(original.status,0,path);assert.equal(gitBlob(original.stdout),sha,path);}else assert.equal(gitBlob(readFileSync(join(ROOT,path))),sha,path);}
+ for(const [path,sha] of Object.entries(p.blobs)){if(['scripts/adaptive-recurrent-learning.mjs','test/adaptive-recurrent-learning.test.mjs'].includes(path)){const original=spawnSync('git',['show','3a44bb2b683860920a7b08323b6f8e1de078a181:'+path],{cwd:ROOT});assert.equal(original.status,0,path);assert.equal(gitBlob(original.stdout),sha,path);}else verifyNavigationHistoricalPin(c,path,sha);}
  const seen=new Set();for(const x of p.leaves){assert.ok(!seen.has(x.id)&&x.needs.every(y=>seen.has(y)),x.id);seen.add(x.id);}
  assert.equal(seen.size,14);assert.equal(p.leaves.find(x=>x.id==='E11').status,'OPEN');assert.equal(p.leaves.find(x=>x.id==='E14').status,'BLOCKED_EXTERNAL');
  const route=JSON.parse(read('contracts/canonical-roadmap.json')).roadmap_alignment.convergence;assert.equal(route.next,'ADAPTIVE_CONVERGENCE');assert.equal(route.route.find(x=>x.id==='ADAPTIVE_RECURRENCE').status,'PASS_SCOPED');assert.equal(route.route.find(x=>x.id==='ADAPTIVE_CONVERGENCE').status,'PROPOSED');assert.equal(route.global_first_open,'K1.REVIEW');
@@ -993,7 +1003,7 @@ test('Metacognitive convergence successor keeps unresolved AND leaves explicit',
  const grant=structuredClone(c);grant.adaptive_convergence_source_transitions.external_release='AUTHORIZED';assert.ok(validate(grant).includes('ADAPTIVE_CONVERGENCE_TRANSITION_SCHEMA'));
  const p=JSON.parse(read('contracts/adaptive-convergence-qualification.json'));assert.equal(gitBlob(readFileSync(join(ROOT,'contracts/adaptive-convergence-qualification.json'))),'65f536717305a8746cc56e3d4c465fc92badf890');
  assert.equal(p.logic,'SOURCE AND TARGET_RUNTIME AND EXTERNAL');assert.equal(p.authority,0);assert.equal(p.global_acceptance,false);assert.equal(p.external,'BLOCKED_EXTERNAL');
- for(const [path,sha] of Object.entries(p.blobs)){if(['scripts/adaptive-recurrent-learning.mjs','test/adaptive-recurrent-learning.test.mjs'].includes(path)){const original=spawnSync('git',['show','633673c531ab09c06d6113df3038e789f18a0657:'+path],{cwd:ROOT});assert.equal(original.status,0,path);assert.equal(gitBlob(original.stdout),sha,path);}else assert.equal(gitBlob(readFileSync(join(ROOT,path))),sha,path);}
+ for(const [path,sha] of Object.entries(p.blobs)){if(['scripts/adaptive-recurrent-learning.mjs','test/adaptive-recurrent-learning.test.mjs'].includes(path)){const original=spawnSync('git',['show','633673c531ab09c06d6113df3038e789f18a0657:'+path],{cwd:ROOT});assert.equal(original.status,0,path);assert.equal(gitBlob(original.stdout),sha,path);}else verifyNavigationHistoricalPin(c,path,sha);}
  const seen=new Set();for(const x of p.leaves){assert.ok(!seen.has(x.id)&&x.needs.every(y=>seen.has(y)),x.id);seen.add(x.id);}
  assert.equal(seen.size,14);assert.equal(p.leaves.find(x=>x.id==='E08').status,'PARTIAL_DOMAIN_OPEN');assert.equal(p.leaves.find(x=>x.id==='E11').status,'OPEN');assert.equal(p.leaves.find(x=>x.id==='E14').status,'BLOCKED_EXTERNAL');
  const route=JSON.parse(read('contracts/canonical-roadmap.json')).roadmap_alignment.convergence;assert.equal(route.next,'ADAPTIVE_CONVERGENCE');assert.equal(route.route.find(x=>x.id==='ADAPTIVE_CONVERGENCE').status,'PROPOSED');assert.equal(route.global_first_open,'K1.REVIEW');
@@ -1006,7 +1016,7 @@ test('Strategy reassessment successor binds epochs and preserves unresolved clos
  const grant=structuredClone(c);grant.adaptive_reassessment_source_transitions.external_release='AUTHORIZED';assert.ok(validate(grant).includes('ADAPTIVE_REASSESSMENT_TRANSITION_SCHEMA'));
  const p=JSON.parse(read('contracts/adaptive-strategy-reassessment.json'));assert.equal(gitBlob(readFileSync(join(ROOT,'contracts/adaptive-strategy-reassessment.json'))),'984799fdde1192180180d3b3f145eee6960f8cb2');
  assert.equal(p.logic,'SOURCE AND TARGET_RUNTIME AND EXTERNAL');assert.equal(p.authority,0);assert.equal(p.global_acceptance,false);assert.equal(p.external,'BLOCKED_EXTERNAL');
- for(const [path,sha] of Object.entries(p.blobs))assert.equal(gitBlob(readFileSync(join(ROOT,path))),sha,path);
+ for(const [path,sha] of Object.entries(p.blobs))verifyNavigationHistoricalPin(c,path,sha);
  const seen=new Set();for(const x of p.leaves){assert.ok(!seen.has(x.id)&&x.needs.every(y=>seen.has(y)),x.id);seen.add(x.id);}
  assert.equal(seen.size,12);assert.equal(p.leaves.find(x=>x.id==='R10').status,'OPEN');assert.equal(p.leaves.find(x=>x.id==='R11').status,'OPEN');
  const route=JSON.parse(read('contracts/canonical-roadmap.json')).roadmap_alignment.convergence;assert.equal(route.next,'ADAPTIVE_CONVERGENCE');assert.equal(route.route.find(x=>x.id==='ADAPTIVE_CONVERGENCE').status,'PROPOSED');const priorRoadmap=spawnSync('git',['show','4874dd61597d1ca70e28f6b622dbb7b1f1f2c355:contracts/canonical-roadmap.json'],{cwd:ROOT,encoding:'utf8'});assert.equal(priorRoadmap.status,0);

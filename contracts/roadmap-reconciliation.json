@@ -768,7 +768,7 @@
       {
         "path": "test/repository-simplification-contract.test.mjs",
         "before": "100644 blob bd40fefe921adc9e387b8074b848b2a4cb05505c",
-        "after": "100644 blob 63109393604e1de944d9619be514f59b0090095a"
+        "after": "100644 blob 0eda9c391e78c36f2c2a9de06966a682af058084"
       }
     ],
     "before_next": "ADAPTIVE_CONVERGENCE",
@@ -809,6 +809,12 @@
         "counterexample": "An internally consistent wrong document or unchanged human outcome.",
         "oracle": "Independent source trust, readers, deployment and W4/W5 remain open; no human study or actual external service.",
         "status": "BLOCKED_EXTERNAL"
+      },
+      {
+        "hypothesis": "Historical qualification pins must always equal current working tree bytes.",
+        "counterexample": "Initial native CI rejected a changed core under a historical qualification check despite the exact authorized successor.",
+        "oracle": "Verify historical bytes at pinned source base and current bytes at exact successor separately; rerun native qualification. No prior result rewritten.",
+        "status": "NOT_RUN"
       }
     ],
     "external": "BLOCKED_EXTERNAL",
