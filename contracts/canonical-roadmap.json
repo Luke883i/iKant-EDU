@@ -1229,13 +1229,13 @@
       "schema": "ikant-roadmap-convergence/1",
       "scope": "LOCAL_ENGINEERING_ROUTE_NOT_GLOBAL_ACCEPTANCE",
       "anchor": {
-        "main_head": "ebf5b0fe99270e873356df3310a778c4c22dc2a8",
-        "main_tree": "2aaf1342dd85ec54e2d05c740d153ad5e848df03",
-        "native_candidate": "e57d6772657ee146d710297d6e54825b3acdd720",
-        "native_run": 47086016368,
-        "merge_pr": 97
+        "main_head": "652dcc46b93a0644c301ed7dac63c0489126651e",
+        "main_tree": "2421fc8bc63529fef97b8657447db7140c059595",
+        "native_candidate": "666747759362b39113987729146bd41110694f7e",
+        "native_run": 47092663884,
+        "merge_pr": 98
       },
-      "next": "ADAPTIVE_RECURRENCE",
+      "next": "ADAPTIVE_CONVERGENCE",
       "local_phase": "ADAPTIVE_ADMISSION",
       "global_first_open": "K1.REVIEW",
       "policy": "REVALIDATE_EVERY_PR_AND_HEAD_CHANGE_NO_FIXED_PR_COUNT",
@@ -1300,15 +1300,15 @@
           "id": "ADAPTIVE_RECURRENCE",
           "phase": "5.D",
           "title": "Apprendimento cognitivo ricorrente",
-          "status": "PROPOSED",
-          "exit": "Consume actual adopted outcomes and same-state baseline; retain or suspend a strategy across fresh worker rounds, preserve history and causal next selection. Candidate native CI required; process restart durability and independent utility remain open."
+          "status": "PASS_SCOPED",
+          "exit": "PR98 merged and 16/16 native workflows green; actual paired outcomes, causal future veto and history across worker rounds qualified within the host lifetime; independent utility remains open."
         },
         {
           "id": "ADAPTIVE_CONVERGENCE",
           "phase": "5.E",
           "title": "Generalizzazione e convergenza del ciclo",
           "status": "PROPOSED",
-          "exit": "End-to-end causal cycle, held-out domains, compare against simple baselines."
+          "exit": "AND: context-sensitive validity and safe checkpoint recovery, recurrent strategy and evaluation-criterion revision, distinct held-out domains, measured economy against simple baselines, integrated convergence and non-regression. Context and checkpoint candidate evidence in adaptive-contextual-learning.json; final native CI and remaining leaves required; no productive admission."
         },
         {
           "id": "ARCHITECTURAL_CONTRACTION",

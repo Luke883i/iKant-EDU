@@ -2,7 +2,7 @@
 
 ## Roadmap convergente di sviluppo locale
 
-**Priorità concreta:** ADAPTIVE_RECURRENCE · fase ADAPTIVE_ADMISSION. I contratti di fase sotto restano obblighi di qualificazione aperti; la rotta seguente guida il lavoro locale senza chiudere gli AND globali.
+**Priorità concreta:** ADAPTIVE_CONVERGENCE · fase ADAPTIVE_ADMISSION. I contratti di fase sotto restano obblighi di qualificazione aperti; la rotta seguente guida il lavoro locale senza chiudere gli AND globali.
 
 | Fase | Capacità | Stato | Uscita / evidenza |
 | --- | --- | --- | --- |
@@ -14,8 +14,8 @@
 | 5.B.1 | Misurazione comparativa effettiva | PASS_SCOPED | PR93 actual paired graph turns; semantic omission NO_NET_BENEFIT. |
 | 5.B.2 | Derivazione e qualificazione di una strategia realmente migliorativa | PASS_SCOPED | PR95 merged and 16/16 native workflows green; two bounded offline control policies qualified, not independent utility or productive admission. |
 | 5.C | Adozione selettiva e reversibile | PASS_SCOPED | PR97 merged and 16/16 native workflows green; explicit ephemeral local operator adoption, rollback and same-seed surface parity; productive admission remains blocked. |
-| 5.D | Apprendimento cognitivo ricorrente | PROPOSED | Consume actual adopted outcomes and same-state baseline; retain or suspend a strategy across fresh worker rounds, preserve history and causal next selection. Candidate native CI required; process restart durability and independent utility remain open. |
-| 5.E | Generalizzazione e convergenza del ciclo | PROPOSED | End-to-end causal cycle, held-out domains, compare against simple baselines. |
+| 5.D | Apprendimento cognitivo ricorrente | PASS_SCOPED | PR98 merged and 16/16 native workflows green; actual paired outcomes, causal future veto and history across worker rounds qualified within the host lifetime; independent utility remains open. |
+| 5.E | Generalizzazione e convergenza del ciclo | PROPOSED | AND: context-sensitive validity and safe checkpoint recovery, recurrent strategy and evaluation-criterion revision, distinct held-out domains, measured economy against simple baselines, integrated convergence and non-regression. Context and checkpoint candidate evidence in adaptive-contextual-learning.json; final native CI and remaining leaves required; no productive admission. |
 | 6 | Contrazione architetturale | CONTINUOUS | Reduce proven redundancy without loss of capabilities, history or consumer behavior. |
 | 7 | Qualificazione globale del prodotto | BLOCKED_EXTERNAL | Preserve K0–K5 AND, independent W4/W5, identity, release and actual host acceptance. |
 

@@ -1,0 +1,316 @@
+{
+  "schema": "ikant-adaptive-contextual-learning/1",
+  "logic": "SOURCE AND TARGET_RUNTIME AND EXTERNAL",
+  "base": "652dcc46b93a0644c301ed7dac63c0489126651e",
+  "base_tree": "2421fc8bc63529fef97b8657447db7140c059595",
+  "scope": "BOUNDED_OPT_IN_CONTEXT_AND_OPERATOR_CHECKPOINT_RECOVERY_NAMED_DEPENDENCY_MODELS_NO_PRODUCT_ADMISSION",
+  "authority": 0,
+  "global_acceptance": false,
+  "external": "BLOCKED_EXTERNAL",
+  "abstract_dod": "Learn conditions of validity of cognitive strategies, recover and revise the knowledge, transfer it to distinct problems, and improve responses with bounded cost and preserved prior capabilities.",
+  "engineering_dod": "All E01-E13 local SOURCE and TARGET_RUNTIME leaves must hold jointly at exact candidate to qualify 5.E. E14 remains necessary for productive/global acceptance; never average open AND leaves.",
+  "phase_crosswalk": {
+    "5.E.1": {
+      "leaves": [
+        "E01",
+        "E02",
+        "E03",
+        "E04"
+      ],
+      "status": "PASS_SCOPED_LOCAL_FINAL_CI_PENDING"
+    },
+    "5.E.2": {
+      "leaves": [
+        "E05",
+        "E06"
+      ],
+      "status": "PASS_SCOPED_LOCAL_FINAL_CI_PENDING"
+    },
+    "5.E.3": {
+      "leaves": [
+        "E07"
+      ],
+      "status": "PARTIAL_LOCAL"
+    },
+    "5.E.4": {
+      "leaves": [
+        "E08"
+      ],
+      "status": "PARTIAL_LOCAL"
+    },
+    "5.E.5": {
+      "leaves": [
+        "E09",
+        "E10"
+      ],
+      "status": "PARTIAL_LOCAL"
+    },
+    "5.E.6": {
+      "leaves": [
+        "E11",
+        "E12",
+        "E13",
+        "E14"
+      ],
+      "status": "OPEN"
+    }
+  },
+  "leaves": [
+    {
+      "id": "E01",
+      "kind": "SOURCE_AND_TARGET_RUNTIME",
+      "needs": [],
+      "positive": "Retain exact PR98 contract and historical source, use original PR95 synthesis, PR92 gate and PR97 runtime; re-exercise PR98 oracles against successor.",
+      "oracle": "24 verified runtime pins, old four tests, nine physical lesions, final candidate CI pending.",
+      "status": "PASS_SCOPED_LOCAL"
+    },
+    {
+      "id": "E02",
+      "kind": "TARGET_RUNTIME",
+      "needs": [
+        "E01"
+      ],
+      "positive": "Represent task applicability from precommitted proof requirement and exact answer-byte budget, independently of model identity, language or outcome label; do not infer unknown-context benefit.",
+      "oracle": "Contextual learning distinguishes; mixed context rejected; unseen budget UNOBSERVED; context-key lesion.",
+      "status": "PASS_SCOPED_LOCAL"
+    },
+    {
+      "id": "E03",
+      "kind": "TARGET_RUNTIME",
+      "needs": [
+        "E02"
+      ],
+      "positive": "After same rule is beneficial in one requirement context and degraded by answer budget in another, learn distinct knowledge and exercise new matched actual turn; preserve fresh PR97 grant.",
+      "oracle": "Two actual native hosts from same seed, coarse vs contextual; proof accepted only by contextual, later concise task accepted by baseline.",
+      "status": "PASS_SCOPED_LOCAL"
+    },
+    {
+      "id": "E04",
+      "kind": "TARGET_RUNTIME",
+      "needs": [
+        "E03"
+      ],
+      "positive": "A semantic nonconformance to precommitted oracle blocks the same rule across every context, not merely the current key. Revoke using PR97, no new authority.",
+      "oracle": "Contextual semantic failure test uses deliberately wrong expected path to exercise fail-closed boundary; semantic and cross-context veto lesions; replay detects forged flag.",
+      "status": "PASS_SCOPED_LOCAL"
+    },
+    {
+      "id": "E05",
+      "kind": "TARGET_RUNTIME",
+      "needs": [
+        "E01",
+        "E02",
+        "E03",
+        "E04"
+      ],
+      "positive": "Export contextual checkpoint, close original host and recover exact cognitive state, context counts, global veto set and prior observation/corpus knowledge in separate Node process from operator-owned disk file. No extra production writer.",
+      "oracle": "Contextual checkpoint test; proof retained and concise suspended after recovery, prior heldout overlap rejected.",
+      "status": "PASS_SCOPED_LOCAL"
+    },
+    {
+      "id": "E06",
+      "kind": "SOURCE_AND_TARGET_RUNTIME",
+      "needs": [
+        "E05"
+      ],
+      "positive": "Bind checkpoint to current source, exact scope, independently supplied trusted digest and replayed latest state receipt; reject wrong digest, foreign scope and modified state even if rehashed. Never restore grant; require fresh native qualification and operator grant.",
+      "oracle": "Checkpoint negative assertions and four physical checkpoint lesions; original grant rejected after recovery.",
+      "status": "PASS_SCOPED_LOCAL"
+    },
+    {
+      "id": "E07",
+      "kind": "TARGET_RUNTIME",
+      "needs": [
+        "E03",
+        "E04",
+        "E06"
+      ],
+      "positive": "Revise strategy and evaluation criteria recurrently from new evidence, with independently checkable guards and recovery from obsolete judgments.",
+      "oracle": "Fresh requalification and contextual outcome revision exercised; no derivation or revision of evaluation criteria and no rehabilitation of suspended rule.",
+      "status": "PARTIAL_LOCAL"
+    },
+    {
+      "id": "E08",
+      "kind": "TARGET_RUNTIME",
+      "needs": [
+        "E07"
+      ],
+      "positive": "Transfer learned strategy to genuinely distinct held-out problem domains and task families, not just renamed graph instances or language variants.",
+      "oracle": "Transfer on distinct three-edge residual path and Italian query observed within same named dependency grammar; cross-domain and semantic independence unproved.",
+      "status": "PARTIAL_LOCAL"
+    },
+    {
+      "id": "E09",
+      "kind": "TARGET_RUNTIME",
+      "needs": [
+        "E03",
+        "E08"
+      ],
+      "positive": "Compare against fixed no-adoption, fixed adoption, coarse veto and simple semantic alternatives on matched independent problem sequences.",
+      "oracle": "Actual matched coarse-veto and ungranted comparator witnesses in bounded tasks; full multi-arm campaign and new-domain simple solver comparisons absent.",
+      "status": "PARTIAL_LOCAL"
+    },
+    {
+      "id": "E10",
+      "kind": "TARGET_RUNTIME",
+      "needs": [
+        "E09"
+      ],
+      "positive": "Measure full end-to-end computational and resource economy including synthesis, qualification, checkpoint and comparator overhead, not only answer-byte length.",
+      "oracle": "Actual answer byte criterion from PR98 reused; full latency/CPU/token/resource campaign absent.",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "E11",
+      "kind": "TARGET_RUNTIME",
+      "needs": [
+        "E01",
+        "E02",
+        "E03",
+        "E04",
+        "E05",
+        "E06",
+        "E07",
+        "E08",
+        "E09",
+        "E10"
+      ],
+      "positive": "Demonstrate repeated end-to-end cycle convergence and justified stop/replan, no unresolved degradation and preserve previously qualified capabilities.",
+      "oracle": "Context/restart local witnesses and old recurrent suite pass; convergence AND remains open.",
+      "status": "OPEN"
+    },
+    {
+      "id": "E12",
+      "kind": "TARGET_RUNTIME",
+      "needs": [
+        "E11"
+      ],
+      "positive": "Falsify all integrated convergence obligations physically and preserve historical native suite; no invalid authority or state migration.",
+      "oracle": "New seven and historical nine physical lesions killed, two equivalent mutations preserved; full E11 falsification and final native CI outstanding.",
+      "status": "PARTIAL_LOCAL"
+    },
+    {
+      "id": "E13",
+      "kind": "SOURCE_AND_TARGET_RUNTIME",
+      "needs": [
+        "E12"
+      ],
+      "positive": "Bind exact candidate objects, historical roadmap epochs, fresh PR94 trace, generated census and full authentic native CI, with 5.E not promoted until all local leaves hold.",
+      "oracle": "Candidate trace and source transitions prepared; authentic Git runner not locally available, full candidate CI pending.",
+      "status": "PENDING_AUTHENTIC_NATIVE"
+    },
+    {
+      "id": "E14",
+      "kind": "EXTERNAL",
+      "needs": [
+        "E13"
+      ],
+      "positive": "Independent natural-task usefulness, externally authenticated evaluation and operator/storage security, actual host integration and productive/global acceptance.",
+      "oracle": "Independent reviewers, actual host and service owners, K1.REVIEW and W4/W5.",
+      "status": "BLOCKED_EXTERNAL"
+    }
+  ],
+  "blobs": {
+    "assets/branding/ikant-oneshell.png": "cc6fa4eeb31ae76c4db35d8a571799c355014a1a",
+    "ontology.json": "d95e07312293bd8c35d6d73274ccc359e93234e5",
+    "scripts/adaptive-strategy-synthesis.mjs": "c40cf290aee0750aac62f623c2e82fcf0f575bee",
+    "src/cognitive-backlog.mjs": "061213c98db52200b6b36d13a8e8dab40f7623ca",
+    "src/core.mjs": "f96acdae2fa6444687f07a4786ae0af64e09b3c9",
+    "src/decision-control-admission.mjs": "74e09913f838a8adf5d627a16e02d6ef4119f719",
+    "src/faculties.mjs": "bec837f37a702cab9d3764337defbc48fdd5776c",
+    "src/focus-trust-policy.mjs": "613df8beee52d3a7180b938b0ac705721dc29f97",
+    "src/governed-session.mjs": "8116a256d0f4c5133df8c4ab112b7e79e415d674",
+    "src/k3-release-candidate.mjs": "e74113bb76f2d252e37d6605ccab5b38e780e4a1",
+    "src/m2-identity.mjs": "47a1ccd5504e5f62fb932c5b593c020cd0cef46b",
+    "src/m2-loopback.mjs": "0c006208dc3e834be10f044185a14a3d10cdca4a",
+    "src/m2-workos-identity.mjs": "002f17b1ef3835d4e4d42b39b4a348544eabac6e",
+    "src/oneshell-visual.mjs": "1549a2369793d25166d36e51d002bb20fb9ab213",
+    "src/oneshell.mjs": "77fd1d1c629cd8cd6a750603b594d0349f5bff8c",
+    "src/openai-responses.mjs": "e95f1e73079c8ee506a82a4635c595d7052f16ab",
+    "src/paired-llm.mjs": "3988b9424ec367057731998538de0a6ca4f92ec2",
+    "src/render-ingress.mjs": "8ab60fa8011e741186d12cfe222e251a405c98bf",
+    "src/server.mjs": "b67952c8187915b9ca746ac566cd14f25273b4dc",
+    "src/session-bootstrap.mjs": "3994c555e910d3c62d600d799e111398ab49d297",
+    "src/session-chat.mjs": "7ff95f6cf4e8c2ee63d62ad3673fc73cd9087391",
+    "src/shared-ux-projection.mjs": "8a7144d0c06f324f99683e3a834455e50ee1baba",
+    "src/store.mjs": "8f9a2c573f83de1a21935a9b54ac57626e2dcadd",
+    "src/witness-fence.mjs": "db7a4f2d441a326a2c67b1c1ce6ac1b0875a1c2b",
+    "contracts/cognitive-foundations-qualification.json": "c0fabb7b217b4ef7cb63ffbbe321e7a6a9d29816",
+    "contracts/adaptive-strategy-synthesis.json": "e984698f607fde6b495bbf59a2907edb1c89f25a",
+    "contracts/adaptive-strategy-qualification.json": "e44c4747890fb0ab83cd9d1804296bd5b8f97a3b",
+    "contracts/adaptive-utility-measurement.json": "5b8b009dd90e2743ab2121c3ab42d382e6ed90cc",
+    "test/cognitive-foundations.test.mjs": "dd46e67533ce764cbeb40439ded6b8fd68194547",
+    "test/adaptive-strategy-synthesis.test.mjs": "90c1ce7ca0fe4b87b0f755952f7b7d2ba510adfe",
+    "test/adaptive-strategy.test.mjs": "a1484c01c57453fc42be73b8ebdeec2aa0f9e99b",
+    "scripts/adaptive-local-adoption.mjs": "2892d2a2ad7e9c2398f47080649ebe2bc5ce1170",
+    "test/adaptive-local-adoption.test.mjs": "6acde878670e7c745a00e4b0de336fcbf0ad0ee5",
+    "contracts/adaptive-local-adoption.json": "247f2fad4669baea73b9c674bb892bf5792f8671",
+    "scripts/adaptive-recurrent-learning.mjs": "901a510d2231c83185ccdeb993081d64600b0feb",
+    "test/adaptive-recurrent-learning.test.mjs": "c290181d348d7a8f96736411aa39d8f6809143a8",
+    "contracts/adaptive-recurrent-learning.json": "0446147f6c397ae9303612f50aaa10771ff60c6e"
+  },
+  "historical_successor": {
+    "base": "652dcc46b93a0644c301ed7dac63c0489126651e",
+    "contract": "0446147f6c397ae9303612f50aaa10771ff60c6e",
+    "files": {
+      "scripts/adaptive-recurrent-learning.mjs": {
+        "before": "68a3ddfbd69d0aacea1995bcb4c266d6d69d790e",
+        "after": "901a510d2231c83185ccdeb993081d64600b0feb"
+      },
+      "test/adaptive-recurrent-learning.test.mjs": {
+        "before": "a5f33ed89e4a1e96905b55151628b0748972f387",
+        "after": "c290181d348d7a8f96736411aa39d8f6809143a8"
+      }
+    },
+    "policy": "Verify original PR98 blobs in historical Git tree, current successor blobs against this contract; rerun original test cases on successor."
+  },
+  "baseline_ci": {
+    "merge_pr": 98,
+    "main": "652dcc46b93a0644c301ed7dac63c0489126651e",
+    "candidate": "666747759362b39113987729146bd41110694f7e",
+    "product_run": 47092663884,
+    "workflow_success": 16,
+    "check_success": 118,
+    "check_skipped": 17,
+    "check_failure": 0
+  },
+  "local_evidence": {
+    "scope": "RECONSTRUCTED_TARGET_SOURCE_WITH_24_EXACT_RUNTIME_PIN_BYTES_AND_PR98_PREIMAGES_NOT_AUTHENTIC_GIT_CHECKOUT",
+    "node": "22.16.0",
+    "command": "node --test test/adaptive-recurrent-learning.test.mjs",
+    "exit": 0,
+    "tests_passed": 8,
+    "tests_failed": 0,
+    "duration_ms": 88271.016168,
+    "original_tests_passed": 4,
+    "new_tests_passed": 4,
+    "historical_physical_killed": 9,
+    "new_physical_killed": 7,
+    "physical_survivors": 0,
+    "neutral_preserved": 2,
+    "local_runtime_pin_count": 24,
+    "context_transfer": "SAME_SEED_CONTEXTUAL_ACCEPTED_COARSE_REJECTED_ITALIAN_DIFFERENT_GRAPH_TOPOLOGY",
+    "concise": "SUSPENDED_CONTEXT_BASELINE_ACCEPTED",
+    "unseen": "UNOBSERVED",
+    "checkpoint": "OPERATOR_FILE_RECOVERED_IN_NEW_NODE_PROCESS_FRESH_GRANT_REQUIRED",
+    "authentic_ci": "PENDING",
+    "cora_engine": "NOT_RUN"
+  },
+  "operator_api": {
+    "module": "scripts/adaptive-recurrent-learning.mjs",
+    "create": "createRecurrentLocalLearning({principal,session,state,contextual:true})",
+    "save": "await host.checkpoint() returns {checkpoint,checkpoint_sha256}; trusted local operator owns storage, separate trusted digest, privacy and latest-version policy",
+    "restore": "createRecurrentLocalLearning({principal,session,contextual:true,checkpoint,expectedCheckpointSha256})",
+    "boundary": "Restore never restores a worker or grant; new round must be freshly qualified and explicitly authorized. Checkpoint contains task/answer/state data and must remain local unless explicitly authorized."
+  },
+  "limits": [
+    "Context is exactly (proofRequired,maxAnswerBytes) from operator-precommitted task requirements; no automatic feature discovery or interpolation, no mixed-context rounds, no rule rehabilitation.",
+    "Global semantic veto is fail-closed against a supplied oracle; the negative fixture intentionally supplies a wrong expected path. It is not proof of independent semantic truth.",
+    "Local recovery test closes host, writes operator-owned private temp file, starts separate Node process, checks same state and context history, rejects stale grant. Not automatic crash-consistent storage, fsync, authenticated checkpoint provenance, anti-rollback against stale separately trusted digest, or multi-device persistence.",
+    "Replay checks internal consistency, not a signature, external truth or full native state replay. Trusted local operator must preserve latest digest independently; hostile host or filesystem owner is outside scope.",
+    "Different graph topology and language remain one bounded named dependency domain. No independent new-domain transfer, automatic criterion revision, full comparator/economy campaign or proven convergence.",
+    "No new production core module, writer, provider, wire schema or grant. Existing default coarse policy retained; context mode is opt-in. No production admission."
+  ],
+  "status": "PARTIAL_5E_CONTEXT_AND_CHECKPOINT_LOCAL_PASS_FINAL_CI_PENDING",
+  "rollback": "Close local host and retain or discard private checkpoint by operator choice; revert existing controller/test successor and additive contract, canonical successor and trace; regenerate census. No production state migration. Historical v1 reports remain inspectable."
+}
