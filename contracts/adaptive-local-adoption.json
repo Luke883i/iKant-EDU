@@ -1,0 +1,256 @@
+{
+  "schema": "ikant-local-adaptive-adoption/1",
+  "logic": "SOURCE AND TARGET_RUNTIME AND EXTERNAL",
+  "base": "8e447e2961c4ba58b63725408abd7206cbe052e4",
+  "base_tree": "e110f3546f8069d0d873eef635057570bf27a259",
+  "scope": "EXPLICIT_OPT_IN_EPHEMERAL_LOCAL_OPERATOR_WORKER_OVER_EXISTING_NATIVE_SURFACES",
+  "authority": 0,
+  "global_acceptance": false,
+  "external": "BLOCKED_EXTERNAL",
+  "abstract_dod": "Select an actually derived and freshly qualified improving strategy only within its qualified context and explicit bounded local operator permission; execute it through the existing cognitive runtime and return to the baseline when its conditions cease.",
+  "engineering_dod": "All local C01-C12 SOURCE and TARGET_RUNTIME leaves must hold jointly at exact candidate HEAD. C13 remains required for productive/global acceptance. No bypass or promotion by aggregate score.",
+  "leaves": [
+    {
+      "id": "C01",
+      "kind": "SOURCE_AND_TARGET_RUNTIME",
+      "needs": [],
+      "positive": "Re-execute exact PR95 synthesis in an isolated worker from development tasks, not caller-proposed scores or a serialized candidate.",
+      "oracle": "Adoption lifecycle; second qualified; negative qualification",
+      "status": "PASS_SCOPED_LOCAL"
+    },
+    {
+      "id": "C02",
+      "kind": "TARGET_RUNTIME",
+      "needs": [
+        "C01"
+      ],
+      "positive": "Fresh distinct heldout execution uses unchanged PR92 gate plus strict per-case correctness and quality/epistemic nondegradation; no proposal/no benefit cannot authorize.",
+      "oracle": "15 actual pairs per profile; primary 12 gains, secondary 6; negative label, overlap and gate mutation",
+      "status": "PASS_SCOPED_LOCAL"
+    },
+    {
+      "id": "C03",
+      "kind": "TARGET_RUNTIME",
+      "needs": [
+        "C02"
+      ],
+      "positive": "Default baseline until a trusted local operator explicitly acknowledges exact instance/scope/qualification digest, TTL and turn budget. No wire grant, no implied production authority.",
+      "oracle": "Lifecycle malformed grant tests, grant/digest/gate lesions",
+      "status": "PASS_SCOPED_LOCAL"
+    },
+    {
+      "id": "C04",
+      "kind": "TARGET_RUNTIME",
+      "needs": [
+        "C02",
+        "C03"
+      ],
+      "positive": "Only qualified REVISION_REQUEST selector, single missing control, exact baseline settings and bounded canonical bilingual grammar; no advanced requests, provider or persistence.",
+      "oracle": "Lifecycle ordinary request and Italian selected; scope lesion",
+      "status": "PASS_SCOPED_LOCAL"
+    },
+    {
+      "id": "C05",
+      "kind": "TARGET_RUNTIME",
+      "needs": [
+        "C04"
+      ],
+      "positive": "Actual existing runtime turn consumes selected profile; same seed/request comparison changes actual answer, revision witness and no source revocation; no synthetic provider.",
+      "oracle": "Same seed causal contrast; two qualified profiles",
+      "status": "PASS_SCOPED_LOCAL"
+    },
+    {
+      "id": "C06",
+      "kind": "TARGET_RUNTIME",
+      "needs": [
+        "C04",
+        "C05"
+      ],
+      "positive": "Nonmatching, ungranted, expired, exhausted or revoked requests use the baseline profile; actual ordinary answer parity, no parent environment drift.",
+      "oracle": "Lifecycle, second qualified; expiry/budget lesions",
+      "status": "PASS_SCOPED_LOCAL"
+    },
+    {
+      "id": "C07",
+      "kind": "TARGET_RUNTIME",
+      "needs": [
+        "C03",
+        "C05",
+        "C06"
+      ],
+      "positive": "Revocation is terminal for current worker grant, expiry/budget deactivate selection, error revokes without automatic retry, close discards ephemeral worker; no state reset needed.",
+      "oracle": "Lifecycle, second qualified, failed turn; revocation/sticky/error-revoke lesions",
+      "status": "PASS_SCOPED_LOCAL"
+    },
+    {
+      "id": "C08",
+      "kind": "SOURCE_AND_TARGET_RUNTIME",
+      "needs": [
+        "C01",
+        "C03"
+      ],
+      "positive": "Check all 24 pinned target runtime objects before import and before authorization/turn, bind adapter bytes and fresh nonce in instance digest; source drift permanently blocks further execution even after restoration; reject grant reuse across instances.",
+      "oracle": "Source drift, same-profile stale grant, wrong digest; drift/digest lesions",
+      "status": "PASS_SCOPED_LOCAL"
+    },
+    {
+      "id": "C09",
+      "kind": "TARGET_RUNTIME",
+      "needs": [
+        "C05",
+        "C07"
+      ],
+      "positive": "One existing ephemeral StateVault per worker and one native turn per request; serialized access, retry returns no second answer/write, conflicting retry fails, preserve claims/episodes/tombstones/forecasts/deltas/tasks; never automatically retry.",
+      "oracle": "Lifecycle parallel/retry and state readback; failed turn; same seed",
+      "status": "PASS_SCOPED_LOCAL"
+    },
+    {
+      "id": "C10",
+      "kind": "TARGET_RUNTIME",
+      "needs": [
+        "C05",
+        "C09"
+      ],
+      "positive": "Session Chat and MCP original native runtime constructors share one vault; same seed/request selected arms have identical answer, answer hash, request hash, state hash and state bytes; each surface verifies its own receipt. Time-dependent receipt fields are not claimed byte-identical.",
+      "oracle": "Same seed causal contrast and cross-surface state parity; lifecycle",
+      "status": "PASS_SCOPED_LOCAL"
+    },
+    {
+      "id": "C11",
+      "kind": "TARGET_RUNTIME",
+      "needs": [
+        "C03",
+        "C04",
+        "C06",
+        "C07",
+        "C08",
+        "C09",
+        "C10"
+      ],
+      "positive": "Ten physical source lesions must cause the named positive/negative native witness to fail with assertion, equivalent rewrite survives, restored source passes.",
+      "oracle": "Adoption physical source lesions; 10 killed, 0 survivors, 1 neutral preserved",
+      "status": "PASS_SCOPED_LOCAL"
+    },
+    {
+      "id": "C12",
+      "kind": "SOURCE_AND_TARGET_RUNTIME",
+      "needs": [
+        "C01",
+        "C08",
+        "C10",
+        "C11"
+      ],
+      "positive": "Exact candidate object inventory, fresh PR94 trace, inherited PR96 evidence, full authentic native CI/census; keep canonical 5.C until final check and re-evaluation.",
+      "oracle": "Existing roadmap alignment and product CI; candidate final census",
+      "status": "PENDING_AUTHENTIC_NATIVE"
+    },
+    {
+      "id": "C13",
+      "kind": "EXTERNAL",
+      "needs": [
+        "C12"
+      ],
+      "positive": "Independent natural-task same-resource utility, broader generalization, actual host integration and authenticated operator/product admission; none granted by local ack or self-hash.",
+      "oracle": "Independent reviewers, actual host and service owners, inherited K1.REVIEW and W4/W5",
+      "status": "BLOCKED_EXTERNAL"
+    }
+  ],
+  "blobs": {
+    "assets/branding/ikant-oneshell.png": "cc6fa4eeb31ae76c4db35d8a571799c355014a1a",
+    "ontology.json": "d95e07312293bd8c35d6d73274ccc359e93234e5",
+    "scripts/adaptive-strategy-synthesis.mjs": "c40cf290aee0750aac62f623c2e82fcf0f575bee",
+    "src/cognitive-backlog.mjs": "061213c98db52200b6b36d13a8e8dab40f7623ca",
+    "src/core.mjs": "f96acdae2fa6444687f07a4786ae0af64e09b3c9",
+    "src/decision-control-admission.mjs": "74e09913f838a8adf5d627a16e02d6ef4119f719",
+    "src/faculties.mjs": "bec837f37a702cab9d3764337defbc48fdd5776c",
+    "src/focus-trust-policy.mjs": "613df8beee52d3a7180b938b0ac705721dc29f97",
+    "src/governed-session.mjs": "8116a256d0f4c5133df8c4ab112b7e79e415d674",
+    "src/k3-release-candidate.mjs": "e74113bb76f2d252e37d6605ccab5b38e780e4a1",
+    "src/m2-identity.mjs": "47a1ccd5504e5f62fb932c5b593c020cd0cef46b",
+    "src/m2-loopback.mjs": "0c006208dc3e834be10f044185a14a3d10cdca4a",
+    "src/m2-workos-identity.mjs": "002f17b1ef3835d4e4d42b39b4a348544eabac6e",
+    "src/oneshell-visual.mjs": "1549a2369793d25166d36e51d002bb20fb9ab213",
+    "src/oneshell.mjs": "77fd1d1c629cd8cd6a750603b594d0349f5bff8c",
+    "src/openai-responses.mjs": "e95f1e73079c8ee506a82a4635c595d7052f16ab",
+    "src/paired-llm.mjs": "3988b9424ec367057731998538de0a6ca4f92ec2",
+    "src/render-ingress.mjs": "8ab60fa8011e741186d12cfe222e251a405c98bf",
+    "src/server.mjs": "b67952c8187915b9ca746ac566cd14f25273b4dc",
+    "src/session-bootstrap.mjs": "3994c555e910d3c62d600d799e111398ab49d297",
+    "src/session-chat.mjs": "7ff95f6cf4e8c2ee63d62ad3673fc73cd9087391",
+    "src/shared-ux-projection.mjs": "8a7144d0c06f324f99683e3a834455e50ee1baba",
+    "src/store.mjs": "8f9a2c573f83de1a21935a9b54ac57626e2dcadd",
+    "src/witness-fence.mjs": "db7a4f2d441a326a2c67b1c1ce6ac1b0875a1c2b",
+    "contracts/cognitive-foundations-qualification.json": "c0fabb7b217b4ef7cb63ffbbe321e7a6a9d29816",
+    "contracts/adaptive-strategy-synthesis.json": "e984698f607fde6b495bbf59a2907edb1c89f25a",
+    "contracts/adaptive-strategy-qualification.json": "e44c4747890fb0ab83cd9d1804296bd5b8f97a3b",
+    "contracts/adaptive-utility-measurement.json": "5b8b009dd90e2743ab2121c3ab42d382e6ed90cc",
+    "test/cognitive-foundations.test.mjs": "dd46e67533ce764cbeb40439ded6b8fd68194547",
+    "test/adaptive-strategy-synthesis.test.mjs": "90c1ce7ca0fe4b87b0f755952f7b7d2ba510adfe",
+    "test/adaptive-strategy.test.mjs": "a1484c01c57453fc42be73b8ebdeec2aa0f9e99b",
+    "scripts/adaptive-local-adoption.mjs": "2892d2a2ad7e9c2398f47080649ebe2bc5ce1170",
+    "test/adaptive-local-adoption.test.mjs": "6acde878670e7c745a00e4b0de336fcbf0ad0ee5"
+  },
+  "baseline_ci": {
+    "merge_pr": 96,
+    "main": "8e447e2961c4ba58b63725408abd7206cbe052e4",
+    "candidate": "052c0534118b16699c783c25293843eeada2e19e",
+    "product_run": 47078758858,
+    "workflow_success": 16,
+    "check_success": 118,
+    "check_skipped": 17,
+    "check_failure": 0
+  },
+  "operator_api": {
+    "module": "scripts/adaptive-local-adoption.mjs",
+    "open": "await openAdaptiveLocalRuntime({principal,session,profile,state,training,heldout})",
+    "qualification": "runtime.qualification (summary; actual study retained inside worker)",
+    "authorize": "await runtime.authorize({ack:'LOCAL_OPERATOR_ADOPT_QUALIFIED_STRATEGY',scope:runtime.qualification.scope,qualification_sha256:runtime.qualification.qualification_sha256,ttlMs:600000,maxTurns:8})",
+    "turn": "await runtime.turn('chat' or 'mcp',{text,requestId})",
+    "revoke": "await runtime.revoke()",
+    "inspect": "await runtime.readState()",
+    "close": "await runtime.close()",
+    "boundary": "Only trusted local operator code may invoke this API; training/heldout use the existing PR95 task contract. This is not a wire protocol, deployment, independently authenticated consent or production authority. Do not copy the example acknowledgment into a user-facing permission path."
+  },
+  "local_evidence": {
+    "scope": "RECONSTRUCTED_TARGET_SOURCE_WITH_ALL_24_RUNTIME_PIN_BYTES_VERIFIED_NOT_AUTHENTIC_GIT_CHECKOUT",
+    "node": "22.16.0",
+    "command": "node --test test/adaptive-local-adoption.test.mjs",
+    "exit": 0,
+    "tests_passed": 7,
+    "tests_failed": 0,
+    "development_cases": 4,
+    "holdout_pairs_per_profile": 15,
+    "holdout_actual_prior_turns": 5,
+    "primary_epistemic_gain_cases": 12,
+    "secondary_epistemic_gain_cases": 6,
+    "profiles_qualified": 2,
+    "physical_mutants_killed": 10,
+    "physical_survivors": 0,
+    "neutral_preserved": 1,
+    "physical_attacks": [
+      "implicit grant",
+      "scope bypass",
+      "budget bypass",
+      "revocation bypass",
+      "wrong qualification digest",
+      "negative qualification acceptance",
+      "expiry bypass",
+      "source drift bypass",
+      "sticky reauthorization",
+      "error revocation bypass"
+    ],
+    "same_seed_cross_surface_answer_and_state_parity": true,
+    "authentic_ci": "PENDING",
+    "cora_engine": "NOT_RUN"
+  },
+  "limits": [
+    "Actual existing local core/Session Chat/MCP runtimes, not the normal CLI, live MCP transport or ChatGPT native integration. New host explicitly creates an isolated ephemeral worker; no default runtime behavior changed.",
+    "Profiles intentionally disable one existing capability; improvement is against those qualified baselines, not against all capabilities enabled or product defaults.",
+    "Five authored evaluation topologies repeated over three strata and bilingual forms, not independent cohorts. No independent usefulness or arbitrary new program invention.",
+    "Local operator ack is a declaration, not a human signature, authentication or secure sandbox against the trusted host; source hash checks do not protect against a hostile concurrent filesystem owner or arbitrary local code injection.",
+    "Proof/cost scoring uses existing full-turn counts; worker setup, source pin checks, CPU, latency and token economy not qualified.",
+    "No durable strategy memory, persistence, real provider or remote grant; 5.D remains open. Same-seed surface parity does not require byte-identical timestamps or full receipts of distinct executions."
+  ],
+  "status": "LOCAL_SCOPED_PASS_AUTHENTIC_NATIVE_CI_PENDING",
+  "rollback": "Revoke and close worker, or revert additive local host, test and contract and regenerate trace/census. No durable state migration; ordinary native runtime remains unchanged."
+}
