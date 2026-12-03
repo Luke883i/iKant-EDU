@@ -25,7 +25,7 @@ const pins={
  'src/paired-llm.mjs':'3988b9424ec367057731998538de0a6ca4f92ec2',
  'src/render-ingress.mjs':'8ab60fa8011e741186d12cfe222e251a405c98bf',
  'src/server.mjs':'50dfab5d5acbd9fc5ec6dcf029f69eb3edc007ff',
- 'src/session-bootstrap.mjs':'2180ebf0adcc2f3029b9526e67b375830c7546ee',
+ 'src/session-bootstrap.mjs':'782e2dfa65793238c34907db46d56ebd0b64194e',
  'src/session-chat.mjs':'7ff95f6cf4e8c2ee63d62ad3673fc73cd9087391',
  'src/shared-ux-projection.mjs':'8a7144d0c06f324f99683e3a834455e50ee1baba',
  'src/store.mjs':'8f9a2c573f83de1a21935a9b54ac57626e2dcadd',

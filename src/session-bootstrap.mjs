@@ -106,6 +106,7 @@ export function configureQualifiedCognition(env=process.env){
  if(env.IKANT_COGNITION_MODE==='COMPLETE'){
   env.IKANT_EPISTEMIC_REVISION_MODE??='ON';
   env.IKANT_COGNITIVE_UTILITY_MODE??='ON';
+  env.IKANT_ADAPTIVE_STRATEGY_MODE??='SHADOW';
  }
 }
 export async function runBootstrap(argv=process.argv.slice(2),{output=process.stdout,input=process.stdin,directory=root}={}){

@@ -11,6 +11,7 @@ import {reviewCognitiveTurnStrategies} from '../scripts/adaptive-strategy-review
 import {StateVault} from '../src/store.mjs';
 import {createSessionChatRuntime} from '../src/session-chat.mjs';
 import {createMcpRuntime} from '../src/server.mjs';
+import {configureQualifiedCognition} from '../src/session-bootstrap.mjs';
 
 const strata=['knowledge','decision','continuity'];
 const facets=['SOCIAL','PLANNING','SEMANTIC','LEARNING','RELATIONS','GRAPH','RETICULUM'];
@@ -175,4 +176,29 @@ test('Adaptive source: scoped contract binds candidate, retained owners and auth
   if(latest){assert.equal(latest.previous_active_blob_sha,active,path);assert.equal(execFileSync('git',['rev-parse',integrated.source_base_sha+':'+path],{cwd:root,encoding:'utf8'}).trim(),active,path);}
   assert.equal(execFileSync('git',['hash-object',path],{cwd:root,encoding:'utf8'}).trim(),latest?.allowed_blob_sha??active,'SOURCE_DRIFT:'+path);
  }
+});
+
+async function integratedShadowWitness(configure=configureQualifiedCognition){
+ const principal='adaptive',session='integrated',claim='Ordinary Case Beta has an attestation',text='Explain '+claim;
+ let state=core.initialState(principal,session);
+ state=core.addEvidence(state,{claimId:'beta',statement:claim,sourceId:'beta-source',sourceType:'document',relation:'SUPPORT'},principal,session).state;
+ state=core.addEvidence(state,{claimId:'alpha',statement:'Unrelated contested operational case',sourceId:'alpha-source',sourceType:'document',relation:'CONTRADICT'},principal,session).state;
+ const restore=env({IKANT_COGNITION_MODE:null,IKANT_EPISTEMIC_REVISION_MODE:null,IKANT_COGNITIVE_UTILITY_MODE:null,IKANT_ADAPTIVE_STRATEGY_MODE:null,IKANT_FOCUS_MODE:'SHADOW',IKANT_COMPOSITION_MODE:null,IKANT_DIALOGUE_KNOWLEDGE_MODE:null});
+ const args={text,principal,session,state,now:NOW,requestId:'same'};
+ try{configure();assert.equal(process.env.IKANT_ADAPTIVE_STRATEGY_MODE,'SHADOW');const before=structuredClone(state),start=policy.readAdaptiveStrategyActivity().focusReviews;
+ const actual=await core.cognitiveTurn(args);assert.equal(policy.readAdaptiveStrategyActivity().focusReviews,start+1);assert.equal(actual.result.central_coherence.schema,'ikant-edu-central-coherence/2');assert.equal(core.verifyLocalTurnReceipt({...actual,text,principal,session}),true);assert.deepEqual(actual.result.permissions,{material_action:false,external_execution:false});
+ process.env.IKANT_ADAPTIVE_STRATEGY_MODE='OFF';configure();const off=await core.cognitiveTurn(args);assert.equal(policy.readAdaptiveStrategyActivity().focusReviews,start+1);assert.deepEqual(actual,off);assert.deepEqual(state,before);
+ }finally{restore();}
+
+}
+test('Integrated activation: qualified default consumes a real adaptive shadow review without authority',()=>integratedShadowWitness());
+test('Integrated activation: physical default and rollback lesions',async()=>{
+ const source=new URL('../src/session-bootstrap.mjs',import.meta.url),original=readFileSync(source,'utf8'),dir=mkdtempSync(join(tmpdir(),'ikant-shadow-default-'));
+ try{await integratedShadowWitness();const anchor="env.IKANT_ADAPTIVE_STRATEGY_MODE??='SHADOW';";assert.equal(original.split(anchor).length,2);
+ for(const [id,replacement] of [['missing',''],['override',"env.IKANT_ADAPTIVE_STRATEGY_MODE='SHADOW';"],['neutral',"if(env.IKANT_ADAPTIVE_STRATEGY_MODE==null)env.IKANT_ADAPTIVE_STRATEGY_MODE='SHADOW';"]]){
+  const path=join(dir,id+'.mjs');writeFileSync(path,original.replace(anchor,replacement));const api=await import(pathToFileURL(path).href);
+  if(id==='neutral')await integratedShadowWitness(api.configureQualifiedCognition);else await assert.rejects(()=>integratedShadowWitness(api.configureQualifiedCognition),e=>e.code==='ERR_ASSERTION',id+' survived');
+ }
+ }finally{rmSync(dir,{recursive:true,force:true});}
+ assert.equal(readFileSync(source,'utf8'),original);
 });

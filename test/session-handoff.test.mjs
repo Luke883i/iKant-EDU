@@ -441,9 +441,9 @@ test('5.E.7 verified local profile and documentary turn from extracted ZIP',()=>
  }finally{rmSync(d,{recursive:true,force:true});}
 });
 test('5.E.7 local profile preserves explicit rollback and grants',()=>{
- const env={};configureQualifiedCognition(env);assert.deepEqual(env,{IKANT_COGNITION_MODE:'COMPLETE',IKANT_EPISTEMIC_REVISION_MODE:'ON',IKANT_COGNITIVE_UTILITY_MODE:'ON'});
+ const env={};configureQualifiedCognition(env);assert.deepEqual(env,{IKANT_COGNITION_MODE:'COMPLETE',IKANT_EPISTEMIC_REVISION_MODE:'ON',IKANT_COGNITIVE_UTILITY_MODE:'ON',IKANT_ADAPTIVE_STRATEGY_MODE:'SHADOW'});
  for(const mode of ['LEGACY','ADAPTIVE','invalid']){const old={IKANT_COGNITION_MODE:mode,IKANT_SESSION_ALLOW_DURABLE:'0'};const current={...old};configureQualifiedCognition(current);assert.deepEqual(current,old);}
- const off={IKANT_COGNITION_MODE:'COMPLETE',IKANT_EPISTEMIC_REVISION_MODE:'OFF',IKANT_COGNITIVE_UTILITY_MODE:'invalid',IKANT_COMPOSITION_MODE:'OFF',IKANT_FOCUS_MODE:'OFF'};const current={...off};configureQualifiedCognition(current);assert.deepEqual(current,off);
+ const off={IKANT_COGNITION_MODE:'COMPLETE',IKANT_EPISTEMIC_REVISION_MODE:'OFF',IKANT_COGNITIVE_UTILITY_MODE:'invalid',IKANT_ADAPTIVE_STRATEGY_MODE:'OFF',IKANT_COMPOSITION_MODE:'OFF',IKANT_FOCUS_MODE:'OFF'};const current={...off};configureQualifiedCognition(current);assert.deepEqual(current,off);
 });
 test('5.E.7 stdio qualified ingress observes actual core diagnostic and explicit rollback',()=>{
  const env={...process.env,IKANT_DB:'',IKANT_LLM_ENDPOINT:'',IKANT_LLM_TOKEN:'',IKANT_ALLOW_PERSIST:'0'};

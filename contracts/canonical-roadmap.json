@@ -1308,7 +1308,7 @@
           "phase": "5.E",
           "title": "Generalizzazione e convergenza del ciclo",
           "status": "PROPOSED",
-          "exit": "AND: PR99-101 contextual recovery and reassessment in one dependency grammar; PR103 documentary reference PASS_SCOPED. PR104 interdomain I07/I08 open; PR105 comparator economy C08/C09 open; PR106 merged with 20/20 candidate workflows green, explicit settlement S08/S09 open. 5.E.7 PARTIAL: verified local bootstrap and stdio activate COMPLETE, bounded revision and utility when unset; handoff includes five locked documentary runtime data files, current prompt and guide. Ordinary core and local worker owners remain distinct; merged cognitive features must be traceable and conditionally executable without new authority, but full PR-by-PR behavior coverage and adaptive core adoption are not established. I07/C08/S08 remain open, external blocked. KEEP ADAPTIVE_CONVERGENCE."
+          "exit": "AND: PR99-101 contextual recovery and reassessment in one dependency grammar; PR103 documentary reference PASS_SCOPED. PR104 interdomain I07/I08 open; PR105 comparator economy C08/C09 open; PR106 merged with 20/20 candidate workflows green, explicit settlement S08/S09 open. 5.E.7 PARTIAL: verified local bootstrap and stdio activate COMPLETE, bounded revision, utility and read-only adaptive SHADOW review when unset; handoff includes five locked documentary runtime data files, current prompt and guide. Ordinary core and local worker owners remain distinct; merged cognitive features must be traceable and conditionally executable without new authority, but thirteen selected historical contract/overlay crosswalks are traced, but full PR-by-PR behavior coverage and adaptive core adoption are not established. I07/C08/S08 remain open, external blocked. KEEP ADAPTIVE_CONVERGENCE."
         },
         {
           "id": "ARCHITECTURAL_CONTRACTION",
@@ -1572,7 +1572,7 @@
             "id": "S07",
             "owner": "contracts/repository-simplification-decisions.json",
             "obligation": "Historical and active source pins, exact candidate native CI, consumer checks and rollback.",
-            "status": "CANDIDATE_20_OF_20_CI_PASS_MAIN_CI_PENDING"
+            "status": "CANDIDATE_20_OF_20_CI_PASS_MAIN_4_OF_4_CI_PASS"
           },
           {
             "id": "S08",
@@ -1786,7 +1786,8 @@
           "defaults": {
             "IKANT_COGNITION_MODE": "COMPLETE",
             "IKANT_EPISTEMIC_REVISION_MODE": "ON",
-            "IKANT_COGNITIVE_UTILITY_MODE": "ON"
+            "IKANT_COGNITIVE_UTILITY_MODE": "ON",
+            "IKANT_ADAPTIVE_STRATEGY_MODE": "SHADOW"
           },
           "unchanged": [
             "DIRECT_LIBRARY",
@@ -1817,7 +1818,7 @@
           {
             "id": "A02",
             "owner": "src/session-bootstrap.mjs",
-            "obligation": "Activate qualified local COMPLETE, revision and utility through actual verified bootstrap and stdio; explicit off and legacy preserved.",
+            "obligation": "Activate qualified local COMPLETE, revision and utility through actual verified bootstrap and stdio; explicit off and legacy preserved. Default adaptive shadow review consumes a real scoped alternative without changing answer, receipt or state.",
             "status": "LOCAL_TREE_PASS_SCOPED"
           },
           {
@@ -1879,10 +1880,334 @@
           "Title inventory is not exhaustive semantic property coverage.",
           "No automatic grant, experimental controller adoption, typed adaptive transfer, integral economy, universal convergence or independent utility claim.",
           "Default change scoped to verified bootstrap and local stdio; direct APIs and HTTP retain existing behavior.",
-          "Local exact-tree checkout uses synthetic ancestry; authentic final CI required."
+          "Local exact-tree checkout uses synthetic ancestry; authentic final CI required.",
+          "Thirteen selected merged cognitive PR contracts and overlays now have explicit leaf-ID, owner, symbol, oracle and route crosswalks. This does not establish one-to-one causal property coverage of all 100 merges or ordinary-core adoption of local experiments."
         ],
         "next": "KEEP ADAPTIVE_CONVERGENCE; qualify exact candidate CI, complete per-PR semantic audit and I07 C08 S08, then integrate only qualified controller behavior into the shared core and re-evaluate prompt and manual handoff.",
-        "rollback": "Explicit LEGACY and relevant OFF switches restore earlier profile; revert candidate and regenerate census for source rollback. Existing checkpoint version pins remain mandatory."
+        "rollback": "Explicit LEGACY and relevant OFF switches restore earlier profile; revert candidate and regenerate census for source rollback. Existing checkpoint version pins remain mandatory.",
+        "adaptive_behavior_crosswalk": {
+          "scope": "NINE_HISTORICAL_CONTRACTS_AND_FOUR_LIVE_OVERLAYS_NOT_COMPLETE_BEHAVIOR_AUDIT",
+          "rows": [
+            {
+              "pr": 92,
+              "contract": "contracts/adaptive-strategy-qualification.json",
+              "selector": "leaves",
+              "leaf_ids": [
+                "5.1",
+                "5.2",
+                "5.3",
+                "5.4",
+                "5.5",
+                "5.6",
+                "5.7",
+                "5.8",
+                "5.9",
+                "5.10"
+              ],
+              "owner": "src/decision-control-admission.mjs",
+              "symbol": "selectCoreControl",
+              "oracle": "test/adaptive-strategy.test.mjs",
+              "route": "CORE_SHADOW_DEFAULT_SCOPED",
+              "property": "Observe a relevant alternative without selecting it; supplied study scores remain review-only."
+            },
+            {
+              "pr": 93,
+              "contract": "contracts/adaptive-utility-measurement.json",
+              "selector": "leaves",
+              "leaf_ids": [
+                "U1",
+                "U2",
+                "U3",
+                "U4",
+                "U5",
+                "U6",
+                "U7",
+                "U8",
+                "U9",
+                "U10"
+              ],
+              "owner": "scripts/adaptive-utility-measurement.mjs",
+              "symbol": "measureAdaptiveUtility",
+              "oracle": "test/adaptive-utility-measurement.test.mjs",
+              "route": "LOCAL_EXPERIMENT",
+              "property": "Measure actual matched turns with an independent fixed graph oracle; no live selection."
+            },
+            {
+              "pr": 95,
+              "contract": "contracts/adaptive-strategy-synthesis.json",
+              "selector": "leaves",
+              "leaf_ids": [
+                "D01",
+                "D02",
+                "D03",
+                "D04",
+                "D05",
+                "D06",
+                "D07",
+                "D08",
+                "D09",
+                "D10",
+                "D11"
+              ],
+              "owner": "scripts/adaptive-strategy-synthesis.mjs",
+              "symbol": "synthesizeStrategy",
+              "oracle": "test/adaptive-strategy-synthesis.test.mjs",
+              "route": "LOCAL_EXPERIMENT",
+              "property": "Derive and qualify finite executable strategy from observed deficits; no automatic grant."
+            },
+            {
+              "pr": 96,
+              "contract": "contracts/cognitive-foundations-qualification.json",
+              "selector": "leaves",
+              "leaf_ids": [
+                "S1",
+                "A1",
+                "A2",
+                "C1",
+                "C2",
+                "C3",
+                "R1",
+                "R2",
+                "R3",
+                "U1",
+                "U2",
+                "U3",
+                "T1",
+                "T2",
+                "F1",
+                "G1",
+                "E1"
+              ],
+              "owner": "src/core.mjs",
+              "symbol": "cognitiveTurn",
+              "oracle": "test/cognitive-foundations.test.mjs",
+              "route": "CORE_QUALIFICATION",
+              "property": "Qualification of existing longitudinal and compositional behavior; not a new cognitive operator."
+            },
+            {
+              "pr": 97,
+              "contract": "contracts/adaptive-local-adoption.json",
+              "selector": "leaves",
+              "leaf_ids": [
+                "C01",
+                "C02",
+                "C03",
+                "C04",
+                "C05",
+                "C06",
+                "C07",
+                "C08",
+                "C09",
+                "C10",
+                "C11",
+                "C12",
+                "C13"
+              ],
+              "owner": "scripts/adaptive-local-adoption.mjs",
+              "symbol": "openAdaptiveLocalRuntime",
+              "oracle": "test/adaptive-local-adoption.test.mjs",
+              "route": "LOCAL_OPERATOR_ONLY",
+              "property": "Fresh instance-bound qualification and explicit expiring grant select bounded revision."
+            },
+            {
+              "pr": 98,
+              "contract": "contracts/adaptive-recurrent-learning.json",
+              "selector": "leaves",
+              "leaf_ids": [
+                "D01",
+                "D02",
+                "D03",
+                "D04",
+                "D05",
+                "D06",
+                "D07",
+                "D08",
+                "D09",
+                "D10",
+                "D11",
+                "D12",
+                "D13",
+                "D14"
+              ],
+              "owner": "scripts/adaptive-recurrent-learning.mjs",
+              "symbol": "createRecurrentLocalLearning",
+              "oracle": "test/adaptive-recurrent-learning.test.mjs",
+              "route": "LOCAL_OPERATOR_ONLY",
+              "property": "Actual matched outcomes retain or suspend a strategy; veto dominates."
+            },
+            {
+              "pr": 99,
+              "contract": "contracts/adaptive-contextual-learning.json",
+              "selector": "leaves",
+              "leaf_ids": [
+                "E01",
+                "E02",
+                "E03",
+                "E04",
+                "E05",
+                "E06",
+                "E07",
+                "E08",
+                "E09",
+                "E10",
+                "E11",
+                "E12",
+                "E13",
+                "E14"
+              ],
+              "owner": "scripts/adaptive-recurrent-learning.mjs",
+              "symbol": "replayLearningHistory",
+              "oracle": "test/adaptive-recurrent-learning.test.mjs",
+              "route": "LOCAL_OPERATOR_ONLY",
+              "property": "Contextual proof and budget knowledge, checkpoint recovery without grant."
+            },
+            {
+              "pr": 100,
+              "contract": "contracts/adaptive-convergence-qualification.json",
+              "selector": "leaves",
+              "leaf_ids": [
+                "E01",
+                "E02",
+                "E03",
+                "E04",
+                "E05",
+                "E06",
+                "E07",
+                "E08",
+                "E09",
+                "E10",
+                "E11",
+                "E12",
+                "E13",
+                "E14"
+              ],
+              "owner": "scripts/adaptive-recurrent-learning.mjs",
+              "symbol": "deriveGroundedTask",
+              "oracle": "test/adaptive-recurrent-learning.test.mjs",
+              "route": "LOCAL_OPERATOR_ONLY",
+              "property": "Grounded criteria, economical veto and conservative convergence recommendation."
+            },
+            {
+              "pr": 101,
+              "contract": "contracts/adaptive-strategy-reassessment.json",
+              "selector": "leaves",
+              "leaf_ids": [
+                "R01",
+                "R02",
+                "R03",
+                "R04",
+                "R05",
+                "R06",
+                "R07",
+                "R08",
+                "R09",
+                "R10",
+                "R11",
+                "R12"
+              ],
+              "owner": "scripts/adaptive-recurrent-learning.mjs",
+              "symbol": "reduceReassessment",
+              "oracle": "test/adaptive-recurrent-learning.test.mjs",
+              "route": "LOCAL_OPERATOR_ONLY",
+              "property": "Three fresh strict gains rehabilitate eligibility, not permission; global veto persists."
+            },
+            {
+              "pr": 103,
+              "contract": "contracts/documentation-reader-dod.json",
+              "selector": "semantic_governance.runtime_navigation.oracles",
+              "leaf_ids": [
+                "N01",
+                "N02",
+                "N03",
+                "N04",
+                "N05"
+              ],
+              "owner": "src/core.mjs",
+              "symbol": "navigateRepositoryDocumentation",
+              "oracle": "test/documentation-reticulum.test.mjs",
+              "route": "CORE_REFERENCE_DEFAULT_SCOPED",
+              "property": "Bounded actual attributed documentation retrieval; locked handoff data."
+            },
+            {
+              "pr": 104,
+              "contract": "contracts/canonical-roadmap.json",
+              "selector": "roadmap_alignment.convergence.interdomain_qualification.leaves",
+              "leaf_ids": [
+                "I01",
+                "I02",
+                "I03",
+                "I04",
+                "I05",
+                "I06",
+                "I07",
+                "I08"
+              ],
+              "owner": "src/core.mjs",
+              "symbol": "cognitiveTurn",
+              "oracle": "test/interdomain-transfer.test.mjs",
+              "route": "CORE_PARTIAL_QUALIFICATION",
+              "property": "Finite shared-concept transfer; typed adaptive transfer still open."
+            },
+            {
+              "pr": 105,
+              "contract": "contracts/canonical-roadmap.json",
+              "selector": "roadmap_alignment.convergence.economy_qualification.leaves",
+              "leaf_ids": [
+                "C01",
+                "C02",
+                "C03",
+                "C04",
+                "C05",
+                "C06",
+                "C07",
+                "C08",
+                "C09"
+              ],
+              "owner": "scripts/adaptive-local-adoption.mjs",
+              "symbol": "openAdaptiveLocalRuntime",
+              "oracle": "test/adaptive-recurrent-learning.test.mjs",
+              "route": "LOCAL_OPERATOR_ONLY",
+              "property": "Avoid redundant comparator qualification, preserve actual causal comparison."
+            },
+            {
+              "pr": 106,
+              "contract": "contracts/canonical-roadmap.json",
+              "selector": "roadmap_alignment.convergence.settlement_qualification.leaves",
+              "leaf_ids": [
+                "S01",
+                "S02",
+                "S03",
+                "S04",
+                "S05",
+                "S06",
+                "S07",
+                "S08",
+                "S09"
+              ],
+              "owner": "scripts/adaptive-recurrent-learning.mjs",
+              "symbol": "createRecurrentLocalLearning",
+              "oracle": "test/adaptive-recurrent-learning.test.mjs",
+              "route": "LOCAL_OPERATOR_ONLY",
+              "property": "Explicit settlement retires worker, retains state and requires fresh grant."
+            }
+          ]
+        },
+        "followup_evidence": {
+          "prior_candidate": "142a628749e8d6442105b1a79f60d4c1710064f5",
+          "prior_workflows": {
+            "success": 18,
+            "failure": 3
+          },
+          "local_observed": {
+            "focused_adaptive_and_source_tests": 9,
+            "activation_physical_negative_killed": 2,
+            "neutral_preserved": 1,
+            "reflection_successor_negative_cases": 5,
+            "contract_crosswalk_rows": 13,
+            "contract_leaf_references": 146
+          },
+          "limits": "Original seed historical replay requires authentic Git history; local successor assertions pass. CI failures in full suite may include further issues. No core source change, no productive adaptive grant. All unresolved AND leaves retained."
+        }
       }
     }
   }

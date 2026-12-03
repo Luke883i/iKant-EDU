@@ -23,7 +23,7 @@ Discover GitHub/files and authorized Node >=22.13; prompt grants none. **NEGATIV
 
 Run `node src/session-bootstrap.mjs --probe`; prefer `--host-language <HEAD> <absolute/source-lock.json>`, fallback `--host-ingress`; `--run` supported. Dispatch EVERY EDU turn; check A. NO MCP; NO NATIVE CHATGPT HOOK; X1 BLOCKED_EXTERNAL. Keep process; SQLite needs both grants + `persist:true`.
 
-**Qualified local profile:** `IKANT_COGNITION_MODE=COMPLETE`, revision/utility ON by default in verified bootstrap and local stdio MCP; composition/dialogue inherit ON. Explicit OFF/LEGACY rollback. Feedback stays consented; five documentary files are locked. Adaptive synthesis, recurrent worker grants, rehearsal, economy and settlement remain local experimental operator APIs; never claim ordinary-core adoption.
+**Qualified local profile:** `IKANT_COGNITION_MODE=COMPLETE`, revision/utility ON by default in verified bootstrap and local stdio MCP; composition/dialogue ON; adaptive SHADOW review, no selection. OFF/LEGACY rollback. Feedback consented; five locked documentary files. Synthesis, recurrent grants, rehearsal, economy and settlement remain experimental local APIs, not ordinary-core adoption.
 
 **Capability routing.** K2 lane: use verified `project/INSTALL_SESSION_CHAT.md` for `k2_command`; only a human-requested command, no OneShell A. Same guide: `capability`, opt-in `advanced_turn`, reconciliation and scoped model dialogue. Commands no A; separate turn.
 
