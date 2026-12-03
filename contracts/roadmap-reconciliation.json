@@ -1,14 +1,14 @@
 {
   "schema": "ikant-roadmap-reconciliation/1",
-  "base_head": "633673c531ab09c06d6113df3038e789f18a0657",
-  "benchmark_blob": "a8d4b61dd0fa8ae6082c8846d875ec4f84cc4d50",
-  "candidate_blob": "39e339ca83e4ae7c2f3ffab523464a5f9fb1a322",
+  "base_head": "4874dd61597d1ca70e28f6b622dbb7b1f1f2c355",
+  "benchmark_blob": "39e339ca83e4ae7c2f3ffab523464a5f9fb1a322",
+  "candidate_blob": "4f03b8a2b8501f980d47191538fd0eac3c9175d9",
   "source_status": "SESSION_PROPOSAL_REPORTED",
-  "origin": "Owner requests PR101 after merged PR100; refalsify 5.E and qualify correction of obsolete strategy judgments. Preserve distinct-domain and full economy AND leaves; schedule the requested documentation/governance prerequisite before dedicated contraction, without implementing it.",
+  "origin": "Owner requests consolidation, refalsification and a real semantic documentation/governance PR after merged PR101 and before dedicated architectural contraction. This packet carries only the explicit partial planning facts, not private conversation or proof of its relay.",
   "authority": "PROPOSAL_ONLY_NO_APPROVAL",
   "relay": "REQUIRED_NOT_ATTESTED",
-  "selected": "ADAPTIVE_CONVERGENCE",
-  "next_action": "Verify exact final native candidate tests and census; next owner-requested documentation/governance qualification before dedicated contraction. Keep independent distinct-domain and full economy/convergence leaves open.",
+  "selected": "DOCUMENTATION_GOVERNANCE",
+  "next_action": "Qualify the exact candidate native documentation oracles, full CI and architecture census; audit remaining propositions and consumer/readability gaps before dedicated contraction; retain unresolved 5.E and K1.REVIEW.",
   "session": {
     "global": [
       {
@@ -61,11 +61,21 @@
       },
       {
         "id": "ADAPTIVE_ADMISSION",
-        "status": "PARTIAL_STRATEGY_REASSESSMENT_SOURCE_PROBES_NATIVE_PENDING"
+        "status": "PARTIAL_REASSESSMENT_PR101_NATIVE_GREEN_DISTINCT_DOMAIN_ECONOMY_CONVERGENCE_OPEN"
+      },
+      {
+        "id": "DOCUMENTATION_GOVERNANCE",
+        "title": "Canonical semantic documentation and bidirectional engineering governance",
+        "status": "PROPOSED_SOURCE_CANDIDATE",
+        "scope": "SOURCE_AND_TARGET_RUNTIME_AND_EXTERNAL",
+        "positive": "Qualify the six abstraction levels, eight selected capabilities, historical numeric claims, current source bindings and actor obligations before dedicated contraction."
       },
       {
         "id": "ARCHITECTURAL_CONTRACTION",
-        "status": "PROPOSED_CONTINUOUS"
+        "status": "PROPOSED_CONTINUOUS",
+        "needs": [
+          "DOCUMENTATION_GOVERNANCE"
+        ]
       },
       {
         "id": "OPERATIONAL_DELIVERY",
@@ -251,6 +261,10 @@
           "status",
           "title"
         ]
+      },
+      {
+        "id": "SESSION_ONLY:LOCAL:DOCUMENTATION_GOVERNANCE",
+        "fields": []
       },
       {
         "id": "DIFF:LOCAL:EPISTEMIC_REVISION",
@@ -459,6 +473,10 @@
         ]
       },
       {
+        "id": "SESSION_ONLY:LOCAL:DOCUMENTATION_GOVERNANCE",
+        "fields": []
+      },
+      {
         "id": "DIFF:LOCAL:EPISTEMIC_REVISION",
         "fields": [
           "covers",
@@ -498,242 +516,245 @@
   "dispositions": [
     {
       "id": "DIFF:GLOBAL:K0",
-      "action": "KEEP_GAP",
-      "reason": "The session proposes a scoped 5.E reassessment successor and records the documentation prerequisite. Omitted global and historical fields retain their canonical AND obligations and external boundaries.",
-      "evidence": "contracts/adaptive-strategy-reassessment.json; PR100 authentic product run 47111171547; exact historical source transitions",
-      "next_action": "Re-evaluate after authentic exact-candidate CI; preserve all remaining distinct-domain, convergence and external leaves."
+      "action": "UPDATE_SESSION",
+      "reason": "The session supplies a partial status projection; relay the exact canonical owner, oracles and dependencies without treating the chat or baseline as independent verification.",
+      "evidence": "contracts/canonical-roadmap.json current candidate; canonical comparator source"
     },
     {
       "id": "DIFF:GLOBAL:K1",
-      "action": "KEEP_GAP",
-      "reason": "The session proposes a scoped 5.E reassessment successor and records the documentation prerequisite. Omitted global and historical fields retain their canonical AND obligations and external boundaries.",
-      "evidence": "contracts/adaptive-strategy-reassessment.json; PR100 authentic product run 47111171547; exact historical source transitions",
-      "next_action": "Re-evaluate after authentic exact-candidate CI; preserve all remaining distinct-domain, convergence and external leaves."
+      "action": "UPDATE_SESSION",
+      "reason": "The session supplies a partial status projection; relay the exact canonical owner, oracles and dependencies without treating the chat or baseline as independent verification.",
+      "evidence": "contracts/canonical-roadmap.json current candidate; canonical comparator source"
     },
     {
       "id": "DIFF:GLOBAL:K2",
-      "action": "KEEP_GAP",
-      "reason": "The session proposes a scoped 5.E reassessment successor and records the documentation prerequisite. Omitted global and historical fields retain their canonical AND obligations and external boundaries.",
-      "evidence": "contracts/adaptive-strategy-reassessment.json; PR100 authentic product run 47111171547; exact historical source transitions",
-      "next_action": "Re-evaluate after authentic exact-candidate CI; preserve all remaining distinct-domain, convergence and external leaves."
+      "action": "UPDATE_SESSION",
+      "reason": "The session supplies a partial status projection; relay the exact canonical owner, oracles and dependencies without treating the chat or baseline as independent verification.",
+      "evidence": "contracts/canonical-roadmap.json current candidate; canonical comparator source"
     },
     {
       "id": "DIFF:GLOBAL:K3",
-      "action": "KEEP_GAP",
-      "reason": "The session proposes a scoped 5.E reassessment successor and records the documentation prerequisite. Omitted global and historical fields retain their canonical AND obligations and external boundaries.",
-      "evidence": "contracts/adaptive-strategy-reassessment.json; PR100 authentic product run 47111171547; exact historical source transitions",
-      "next_action": "Re-evaluate after authentic exact-candidate CI; preserve all remaining distinct-domain, convergence and external leaves."
+      "action": "UPDATE_SESSION",
+      "reason": "The session supplies a partial status projection; relay the exact canonical owner, oracles and dependencies without treating the chat or baseline as independent verification.",
+      "evidence": "contracts/canonical-roadmap.json current candidate; canonical comparator source"
     },
     {
       "id": "DIFF:GLOBAL:K4",
-      "action": "KEEP_GAP",
-      "reason": "The session proposes a scoped 5.E reassessment successor and records the documentation prerequisite. Omitted global and historical fields retain their canonical AND obligations and external boundaries.",
-      "evidence": "contracts/adaptive-strategy-reassessment.json; PR100 authentic product run 47111171547; exact historical source transitions",
-      "next_action": "Re-evaluate after authentic exact-candidate CI; preserve all remaining distinct-domain, convergence and external leaves."
+      "action": "UPDATE_SESSION",
+      "reason": "The session supplies a partial status projection; relay the exact canonical owner, oracles and dependencies without treating the chat or baseline as independent verification.",
+      "evidence": "contracts/canonical-roadmap.json current candidate; canonical comparator source"
     },
     {
       "id": "DIFF:GLOBAL:K5",
-      "action": "KEEP_GAP",
-      "reason": "The session proposes a scoped 5.E reassessment successor and records the documentation prerequisite. Omitted global and historical fields retain their canonical AND obligations and external boundaries.",
-      "evidence": "contracts/adaptive-strategy-reassessment.json; PR100 authentic product run 47111171547; exact historical source transitions",
-      "next_action": "Re-evaluate after authentic exact-candidate CI; preserve all remaining distinct-domain, convergence and external leaves."
+      "action": "UPDATE_SESSION",
+      "reason": "The session supplies a partial status projection; relay the exact canonical owner, oracles and dependencies without treating the chat or baseline as independent verification.",
+      "evidence": "contracts/canonical-roadmap.json current candidate; canonical comparator source"
     },
     {
       "id": "DIFF:LOCAL:ADAPTIVE_ADMISSION",
-      "action": "KEEP_GAP",
-      "reason": "The session proposes a scoped 5.E reassessment successor and records the documentation prerequisite. Omitted global and historical fields retain their canonical AND obligations and external boundaries.",
-      "evidence": "contracts/adaptive-strategy-reassessment.json; PR100 authentic product run 47111171547; exact historical source transitions",
-      "next_action": "Re-evaluate after authentic exact-candidate CI; preserve all remaining distinct-domain, convergence and external leaves."
+      "action": "UPDATE_SESSION",
+      "reason": "The session supplies a partial status projection; relay the exact canonical owner, oracles and dependencies without treating the chat or baseline as independent verification.",
+      "evidence": "contracts/canonical-roadmap.json current candidate; canonical comparator source"
     },
     {
       "id": "DIFF:LOCAL:ARCHITECTURAL_CONTRACTION",
-      "action": "KEEP_GAP",
-      "reason": "The session proposes a scoped 5.E reassessment successor and records the documentation prerequisite. Omitted global and historical fields retain their canonical AND obligations and external boundaries.",
-      "evidence": "contracts/adaptive-strategy-reassessment.json; PR100 authentic product run 47111171547; exact historical source transitions",
-      "next_action": "Re-evaluate after authentic exact-candidate CI; preserve all remaining distinct-domain, convergence and external leaves."
+      "action": "UPDATE_SESSION",
+      "reason": "The session supplies a partial status projection; relay the exact canonical owner, oracles and dependencies without treating the chat or baseline as independent verification.",
+      "evidence": "contracts/canonical-roadmap.json current candidate; canonical comparator source"
     },
     {
       "id": "DIFF:LOCAL:COGNITIVE_CONTINUITY",
-      "action": "KEEP_GAP",
-      "reason": "The session proposes a scoped 5.E reassessment successor and records the documentation prerequisite. Omitted global and historical fields retain their canonical AND obligations and external boundaries.",
-      "evidence": "contracts/adaptive-strategy-reassessment.json; PR100 authentic product run 47111171547; exact historical source transitions",
-      "next_action": "Re-evaluate after authentic exact-candidate CI; preserve all remaining distinct-domain, convergence and external leaves."
+      "action": "UPDATE_SESSION",
+      "reason": "The session supplies a partial status projection; relay the exact canonical owner, oracles and dependencies without treating the chat or baseline as independent verification.",
+      "evidence": "contracts/canonical-roadmap.json current candidate; canonical comparator source"
     },
     {
       "id": "DIFF:LOCAL:COGNITIVE_UTILITY",
-      "action": "KEEP_GAP",
-      "reason": "The session proposes a scoped 5.E reassessment successor and records the documentation prerequisite. Omitted global and historical fields retain their canonical AND obligations and external boundaries.",
-      "evidence": "contracts/adaptive-strategy-reassessment.json; PR100 authentic product run 47111171547; exact historical source transitions",
-      "next_action": "Re-evaluate after authentic exact-candidate CI; preserve all remaining distinct-domain, convergence and external leaves."
+      "action": "UPDATE_SESSION",
+      "reason": "The session supplies a partial status projection; relay the exact canonical owner, oracles and dependencies without treating the chat or baseline as independent verification.",
+      "evidence": "contracts/canonical-roadmap.json current candidate; canonical comparator source"
     },
     {
       "id": "DIFF:LOCAL:DIALOGUE_ABSTRACTION",
-      "action": "KEEP_GAP",
-      "reason": "The session proposes a scoped 5.E reassessment successor and records the documentation prerequisite. Omitted global and historical fields retain their canonical AND obligations and external boundaries.",
-      "evidence": "contracts/adaptive-strategy-reassessment.json; PR100 authentic product run 47111171547; exact historical source transitions",
-      "next_action": "Re-evaluate after authentic exact-candidate CI; preserve all remaining distinct-domain, convergence and external leaves."
+      "action": "UPDATE_SESSION",
+      "reason": "The session supplies a partial status projection; relay the exact canonical owner, oracles and dependencies without treating the chat or baseline as independent verification.",
+      "evidence": "contracts/canonical-roadmap.json current candidate; canonical comparator source"
     },
     {
       "id": "DIFF:LOCAL:EPISTEMIC_REVISION",
-      "action": "KEEP_GAP",
-      "reason": "The session proposes a scoped 5.E reassessment successor and records the documentation prerequisite. Omitted global and historical fields retain their canonical AND obligations and external boundaries.",
-      "evidence": "contracts/adaptive-strategy-reassessment.json; PR100 authentic product run 47111171547; exact historical source transitions",
-      "next_action": "Re-evaluate after authentic exact-candidate CI; preserve all remaining distinct-domain, convergence and external leaves."
+      "action": "UPDATE_SESSION",
+      "reason": "The session supplies a partial status projection; relay the exact canonical owner, oracles and dependencies without treating the chat or baseline as independent verification.",
+      "evidence": "contracts/canonical-roadmap.json current candidate; canonical comparator source"
     },
     {
       "id": "DIFF:LOCAL:OPERATIONAL_DELIVERY",
-      "action": "KEEP_GAP",
-      "reason": "The session proposes a scoped 5.E reassessment successor and records the documentation prerequisite. Omitted global and historical fields retain their canonical AND obligations and external boundaries.",
-      "evidence": "contracts/adaptive-strategy-reassessment.json; PR100 authentic product run 47111171547; exact historical source transitions",
-      "next_action": "Re-evaluate after authentic exact-candidate CI; preserve all remaining distinct-domain, convergence and external leaves."
+      "action": "UPDATE_SESSION",
+      "reason": "The session supplies a partial status projection; relay the exact canonical owner, oracles and dependencies without treating the chat or baseline as independent verification.",
+      "evidence": "contracts/canonical-roadmap.json current candidate; canonical comparator source"
     },
     {
       "id": "DIFF:RETICULUM:GLOBAL_STOP",
-      "action": "KEEP_GAP",
-      "reason": "The session proposes a scoped 5.E reassessment successor and records the documentation prerequisite. Omitted global and historical fields retain their canonical AND obligations and external boundaries.",
-      "evidence": "contracts/adaptive-strategy-reassessment.json; PR100 authentic product run 47111171547; exact historical source transitions",
-      "next_action": "Re-evaluate after authentic exact-candidate CI; preserve all remaining distinct-domain, convergence and external leaves."
+      "action": "UPDATE_SESSION",
+      "reason": "The session supplies a partial status projection; relay the exact canonical owner, oracles and dependencies without treating the chat or baseline as independent verification.",
+      "evidence": "contracts/canonical-roadmap.json current candidate; canonical comparator source"
     },
     {
       "id": "REPO_ONLY:RETICULUM:AUDIT4",
-      "action": "KEEP_GAP",
-      "reason": "The session proposes a scoped 5.E reassessment successor and records the documentation prerequisite. Omitted global and historical fields retain their canonical AND obligations and external boundaries.",
-      "evidence": "contracts/adaptive-strategy-reassessment.json; PR100 authentic product run 47111171547; exact historical source transitions",
-      "next_action": "Re-evaluate after authentic exact-candidate CI; preserve all remaining distinct-domain, convergence and external leaves."
+      "action": "UPDATE_SESSION",
+      "reason": "The session supplies a partial status projection; relay the exact canonical owner, oracles and dependencies without treating the chat or baseline as independent verification.",
+      "evidence": "contracts/canonical-roadmap.json current candidate; canonical comparator source"
     },
     {
       "id": "REPO_ONLY:RETICULUM:LOCAL_DEFERRED",
-      "action": "KEEP_GAP",
-      "reason": "The session proposes a scoped 5.E reassessment successor and records the documentation prerequisite. Omitted global and historical fields retain their canonical AND obligations and external boundaries.",
-      "evidence": "contracts/adaptive-strategy-reassessment.json; PR100 authentic product run 47111171547; exact historical source transitions",
-      "next_action": "Re-evaluate after authentic exact-candidate CI; preserve all remaining distinct-domain, convergence and external leaves."
+      "action": "UPDATE_SESSION",
+      "reason": "The session supplies a partial status projection; relay the exact canonical owner, oracles and dependencies without treating the chat or baseline as independent verification.",
+      "evidence": "contracts/canonical-roadmap.json current candidate; canonical comparator source"
     },
     {
       "id": "REPO_ONLY:RETICULUM:SOURCE_ORACLES",
-      "action": "KEEP_GAP",
-      "reason": "The session proposes a scoped 5.E reassessment successor and records the documentation prerequisite. Omitted global and historical fields retain their canonical AND obligations and external boundaries.",
-      "evidence": "contracts/adaptive-strategy-reassessment.json; PR100 authentic product run 47111171547; exact historical source transitions",
-      "next_action": "Re-evaluate after authentic exact-candidate CI; preserve all remaining distinct-domain, convergence and external leaves."
+      "action": "UPDATE_SESSION",
+      "reason": "The session supplies a partial status projection; relay the exact canonical owner, oracles and dependencies without treating the chat or baseline as independent verification.",
+      "evidence": "contracts/canonical-roadmap.json current candidate; canonical comparator source"
     },
     {
       "id": "REPO_ONLY:RETICULUM:TYPED_AND",
+      "action": "UPDATE_SESSION",
+      "reason": "The session supplies a partial status projection; relay the exact canonical owner, oracles and dependencies without treating the chat or baseline as independent verification.",
+      "evidence": "contracts/canonical-roadmap.json current candidate; canonical comparator source"
+    },
+    {
+      "id": "SESSION_ONLY:LOCAL:DOCUMENTATION_GOVERNANCE",
       "action": "KEEP_GAP",
-      "reason": "The session proposes a scoped 5.E reassessment successor and records the documentation prerequisite. Omitted global and historical fields retain their canonical AND obligations and external boundaries.",
-      "evidence": "contracts/adaptive-strategy-reassessment.json; PR100 authentic product run 47111171547; exact historical source transitions",
-      "next_action": "Re-evaluate after authentic exact-candidate CI; preserve all remaining distinct-domain, convergence and external leaves."
+      "reason": "Documentation is a cross-cutting prerequisite recorded in canonical phase 6, not a second roadmap phase or a promotion of 5.E. Preserve this distinction until owner review.",
+      "evidence": "contracts/documentation-reader-dod.json#semantic_governance and canonical route phase 6"
     }
   ],
   "source_decisions": [
     {
       "path": "$.roadmap_alignment.convergence.anchor.main_head",
-      "reason": "Record authentic PR100 native qualification; preserve 5.E selection and unmet domain, full economy and convergence AND leaves; owner-requested documentation governance before dedicated contraction.",
-      "evidence": "contracts/adaptive-strategy-reassessment.json; PR100 product run 47111171547; isolated V8 reassessment reduction probes; explicit owner planning request"
+      "reason": "Advance convergence observation to the authentic merged PR101 main and successful exact candidate native run; do not promote independent acceptance.",
+      "evidence": "PR101 merged 4874dd61597d1ca70e28f6b622dbb7b1f1f2c355; final candidate 3b3a399db3a090952c5bd51be3dd5f4c627e7f03, 20/20 observed workflow runs success; documentation contract candidate"
     },
     {
       "path": "$.roadmap_alignment.convergence.anchor.main_tree",
-      "reason": "Record authentic PR100 native qualification; preserve 5.E selection and unmet domain, full economy and convergence AND leaves; owner-requested documentation governance before dedicated contraction.",
-      "evidence": "contracts/adaptive-strategy-reassessment.json; PR100 product run 47111171547; isolated V8 reassessment reduction probes; explicit owner planning request"
+      "reason": "Advance convergence observation to the authentic merged PR101 main and successful exact candidate native run; do not promote independent acceptance.",
+      "evidence": "PR101 merged 4874dd61597d1ca70e28f6b622dbb7b1f1f2c355; final candidate 3b3a399db3a090952c5bd51be3dd5f4c627e7f03, 20/20 observed workflow runs success; documentation contract candidate"
     },
     {
       "path": "$.roadmap_alignment.convergence.anchor.merge_pr",
-      "reason": "Record authentic PR100 native qualification; preserve 5.E selection and unmet domain, full economy and convergence AND leaves; owner-requested documentation governance before dedicated contraction.",
-      "evidence": "contracts/adaptive-strategy-reassessment.json; PR100 product run 47111171547; isolated V8 reassessment reduction probes; explicit owner planning request"
+      "reason": "Advance convergence observation to the authentic merged PR101 main and successful exact candidate native run; do not promote independent acceptance.",
+      "evidence": "PR101 merged 4874dd61597d1ca70e28f6b622dbb7b1f1f2c355; final candidate 3b3a399db3a090952c5bd51be3dd5f4c627e7f03, 20/20 observed workflow runs success; documentation contract candidate"
     },
     {
       "path": "$.roadmap_alignment.convergence.anchor.native_candidate",
-      "reason": "Record authentic PR100 native qualification; preserve 5.E selection and unmet domain, full economy and convergence AND leaves; owner-requested documentation governance before dedicated contraction.",
-      "evidence": "contracts/adaptive-strategy-reassessment.json; PR100 product run 47111171547; isolated V8 reassessment reduction probes; explicit owner planning request"
+      "reason": "Advance convergence observation to the authentic merged PR101 main and successful exact candidate native run; do not promote independent acceptance.",
+      "evidence": "PR101 merged 4874dd61597d1ca70e28f6b622dbb7b1f1f2c355; final candidate 3b3a399db3a090952c5bd51be3dd5f4c627e7f03, 20/20 observed workflow runs success; documentation contract candidate"
     },
     {
       "path": "$.roadmap_alignment.convergence.anchor.native_run",
-      "reason": "Record authentic PR100 native qualification; preserve 5.E selection and unmet domain, full economy and convergence AND leaves; owner-requested documentation governance before dedicated contraction.",
-      "evidence": "contracts/adaptive-strategy-reassessment.json; PR100 product run 47111171547; isolated V8 reassessment reduction probes; explicit owner planning request"
+      "reason": "Advance convergence observation to the authentic merged PR101 main and successful exact candidate native run; do not promote independent acceptance.",
+      "evidence": "PR101 merged 4874dd61597d1ca70e28f6b622dbb7b1f1f2c355; final candidate 3b3a399db3a090952c5bd51be3dd5f4c627e7f03, 20/20 observed workflow runs success; documentation contract candidate"
     },
     {
       "path": "$.roadmap_alignment.convergence.route",
-      "reason": "Record authentic PR100 native qualification; preserve 5.E selection and unmet domain, full economy and convergence AND leaves; owner-requested documentation governance before dedicated contraction.",
-      "evidence": "contracts/adaptive-strategy-reassessment.json; PR100 product run 47111171547; isolated V8 reassessment reduction probes; explicit owner planning request"
+      "reason": "Record PR101 scoped qualification and the documentation/governance candidate prerequisite, retaining all open 5.E and external gates.",
+      "evidence": "PR101 merged 4874dd61597d1ca70e28f6b622dbb7b1f1f2c355; final candidate 3b3a399db3a090952c5bd51be3dd5f4c627e7f03, 20/20 observed workflow runs success; documentation contract candidate"
     }
   ],
   "convergence_trace": {
     "schema": "ikant-roadmap-convergence-trace/1",
-    "base_head": "633673c531ab09c06d6113df3038e789f18a0657",
-    "previous_packet": "f82602b0bbeb6f7ff0d8c883cde007504a33d4e8",
+    "base_head": "4874dd61597d1ca70e28f6b622dbb7b1f1f2c355",
+    "previous_packet": "f9c71603a8ca4c3b28ed69f6693c77fdaf32f62d",
     "changes": [
       {
-        "path": "contracts/adaptive-strategy-reassessment.json",
-        "before": null,
-        "after": "100644 blob 984799fdde1192180180d3b3f145eee6960f8cb2"
+        "path": "AGENTS.md",
+        "before": "100644 blob 271559aba181d0dfa61b611d6b3c27a30751d1e7",
+        "after": "100644 blob 0d1247f807e33faf00e068b4848a2d9d87227422"
+      },
+      {
+        "path": "README.md",
+        "before": "100644 blob c50ff0d796eb242fd23ecd67bdaa82fdfa5aec77",
+        "after": "100644 blob 5fd34ac26bf8501e86e4f10f1ed31a13da0fe652"
       },
       {
         "path": "contracts/canonical-roadmap.json",
-        "before": "100644 blob a8d4b61dd0fa8ae6082c8846d875ec4f84cc4d50",
-        "after": "100644 blob 39e339ca83e4ae7c2f3ffab523464a5f9fb1a322"
+        "before": "100644 blob 39e339ca83e4ae7c2f3ffab523464a5f9fb1a322",
+        "after": "100644 blob 4f03b8a2b8501f980d47191538fd0eac3c9175d9"
+      },
+      {
+        "path": "contracts/documentation-reader-dod.json",
+        "before": "100644 blob 663a35c4e8d803482e198102701ff42c40b44da1",
+        "after": "100644 blob a765c81d77ce61e2666d9c5d1dffb8842274c32e"
       },
       {
         "path": "contracts/repository-simplification-decisions.json",
-        "before": "100644 blob aae477676fbd2fc55d95b3a414499a4657f532f5",
-        "after": "100644 blob eb5da9716bc4aac76ec9205e655b863ed23961c7"
+        "before": "100644 blob eb5da9716bc4aac76ec9205e655b863ed23961c7",
+        "after": "100644 blob d480d0d304e00e4573b2a79fcbfc6a324a85997c"
+      },
+      {
+        "path": "docs/COGNITIVE_RESPONSIBILITIES.md",
+        "before": "100644 blob 3dcfa87f576ef26fa397337a5b7f65c47c6e4c2b",
+        "after": "100644 blob c428a5d63364286659c5a8b78e8c30fc9c54fab2"
+      },
+      {
+        "path": "docs/MCP_FIRST_DEVELOPER.md",
+        "before": "100644 blob 606c6c8db5fe34603d09fcbe17b7eb269a3327e0",
+        "after": "100644 blob b4986eb88d820ae9f1ed7af0922032c9a8ad0651"
       },
       {
         "path": "docs/ROADMAP.md",
-        "before": "100644 blob 175a83af592a8bb8cb28deacf7e79c1bc6743e11",
-        "after": "100644 blob 484251e5cff38c8a98f7905bacfec0ab3a06a1c2"
+        "before": "100644 blob 484251e5cff38c8a98f7905bacfec0ab3a06a1c2",
+        "after": "100644 blob efac6397465d11b76ca462bf5907d10f0f4b7681"
       },
       {
-        "path": "scripts/adaptive-recurrent-learning.mjs",
-        "before": "100644 blob ecf6f6a30087a62f1ae8ae0e1d6172803610bcd2",
-        "after": "100644 blob 9bc5d2f3914a33a83246dc8db773a0863d9c3187"
-      },
-      {
-        "path": "test/adaptive-recurrent-learning.test.mjs",
-        "before": "100644 blob 5fa5549105f90c15e70649b161cbfbf7443aeaf5",
-        "after": "100644 blob fa42f9d02d71bbe99142317e0f04b25d919bf8ba"
+        "path": "test/documentation-reticulum.test.mjs",
+        "before": "100644 blob c00f9365f41b89ee00b177ea4f696f5458fe42ee",
+        "after": "100644 blob 85a19ea562587d4fd22722d4ff29e3b750fe036d"
       },
       {
         "path": "test/repository-simplification-contract.test.mjs",
-        "before": "100644 blob b9a9734a47ca25a7e1c0f49058779ed0a253d78b",
-        "after": "100644 blob 2a651e6506e5b67e601ad948133658941d7e0f5c"
+        "before": "100644 blob 2a651e6506e5b67e601ad948133658941d7e0f5c",
+        "after": "100644 blob 6b8915f86fd2c24e851d3392da8829b25db07091"
       }
     ],
     "before_next": "ADAPTIVE_CONVERGENCE",
     "after_next": "ADAPTIVE_CONVERGENCE",
     "decision": "KEEP",
-    "intent": "Refalsify merged PR100, qualify scoped shadow reassessment of suspended contextual strategies without granting authority, and retain distinct semantic domain and resource obligations; documentation prerequisite before dedicated contraction.",
-    "before_assessment": "PR100 merged 16/16 native workflows green; full target-native test suite and npm run falsify succeeded. Contextual selection, grounded criteria, bounded five-arm comparison and stopping hold within the named dependency grammar; suspension remains irreversible and no distinct semantic domain admission exists.",
-    "after_assessment": "Candidate implements explicitly granted shadow workers, grounded evidence freshness, separate primary baseline delivery, three consecutive strict gains, replay and incomplete-rehearsal veto. Isolated reducer on 6561 sequences agrees with separate policy oracle, five altered variants diverge and equivalent preserved. 35 physical lesion anchors verified; exact native campaign not executed locally due GitHub DNS failure. Distinct domain and full economy/convergence remain open. Record documentation prerequisite before dedicated contraction; no documentation implementation.",
-    "next_action": "Verify exact native CI/census; qualify the owner-requested documentation/governance slice before dedicated contraction, and retain the unresolved E08–E11 AND leaves for further engineering.",
-    "rollback": "Close workers; operator retains/discards private checkpoints. Revert controller/test successor, qualification and canonical successor; restore predecessor trace and regenerate census. Historical source-bound checkpoints require original controller; no production migration.",
+    "intent": "Consolidate documentation and engineering governance before dedicated contraction; preserve source responsibilities, evidence history and all existing AND gates.",
+    "before_assessment": "PR101 merged; twenty observed runs succeeded. All 62 Markdown blob IDs read back on the exact tree; no missing relative inline link path candidate observed; register complete, 88 contracts, 17 Gold. Developer guide still replicates obsolete count 45; recent controller absent from human-facing owner map. Pre-PR fixture had a false-free-prose survivor.",
+    "after_assessment": "Eight bilingual controlled claims, 24 source/projection bindings, exact historical transitions and role obligations materialized in existing owners. README 1729 to 1484 whitespace tokens; all 38 original distinct link destinations preserved. The pre-PR hybrid test rerun observed 21 killed and one neutral; free-prose survivor reproduced. Successor native suite and new physical tests are pending, not local runtime proof. Independent full proposition/readability and host acceptance remain open.",
+    "next_action": "Run exact candidate native oracles and census, resolve any failures without weakening inherited tests; request independent semantic review, retain 5.E remaining AND leaves.",
+    "rollback": "Revert documentation successor commits, restore previous canonical roadmap and exact source transitions, regenerate the architecture census and reconciliation for the reverted HEAD. No product state, permissions or runtime changes.",
     "falsifiers": [
       {
-        "hypothesis": "Repeated fresh strict gains may revise a contextual veto without losing negative history or bypassing global semantic veto.",
-        "counterexample": "Release after one gain, count a neutral as gain, fail to reset, ignore unsafe evidence or global veto.",
-        "oracle": "6561 isolated finite reducer sequences; five defective variants diverge and equivalent preserved; exact duplicate digest rejected. Not native.",
+        "hypothesis": "Root compression can retain original destinations and tested guarantees while clarifying local research.",
+        "counterexample": "Remove a specialist destination or misstate the staging or independent evaluation boundary.",
+        "oracle": "Actual baseline and candidate blob comparison: 38/38 unique original link destinations retained; 1729 to 1484 tokens. Semantic owner review remains external.",
         "status": "PASS_SCOPED"
       },
       {
-        "hypothesis": "Reassessment is a separate explicitly granted shadow run and never a primary adoption or concealed trial.",
-        "counterexample": "Reuse primary qualification, skip explicit grant, deliver shadow answer, reuse graph in another language, abandon probe then try again, forge recorded probe qualification.",
-        "oracle": "Prepared native trajectory and nine physical lesions; all 35 anchors checked, native suite not run on exact candidate.",
-        "status": "NOT_RUN"
-      },
-      {
-        "hypothesis": "Graph-qualified rule generalizes to a genuinely distinct semantic domain.",
-        "counterexample": "The exact revision-request selector excludes conflict and recall queries.",
-        "oracle": "Source selector scope reviewed; prepared native negative witness; no positive distinct-domain qualification.",
+        "hypothesis": "Prior pre-PR equality-only narrative qualification would establish all semantic truth.",
+        "counterexample": "Append a false free-prose statement outside its controlled table.",
+        "oracle": "Rerun of uploaded hybrid local_test.py reproduced the known free-narrative survivor; no claim of general semantic equivalence.",
         "status": "REFUTED"
       },
       {
-        "hypothesis": "Entire adaptive cycle has full resource economy and integrated convergence across distinct domains.",
-        "counterexample": "Treat fixed bounded five-arm graph study and additional shadow worker costs as general resource superiority.",
-        "oracle": "R10–R11 and E08–E11 remain open; no such qualification executed.",
+        "hypothesis": "The new reticulum detects unreviewed source and prose drift, forged controlled translations, premature promotion and omitted bindings.",
+        "counterexample": "Edit code without changing function name; add false prose; rewrite both controlled row and contract with repinning; lose a leaf or grant authority.",
+        "oracle": "Prepared native 25 physical mutant cases, source/projection digest and independent controlled row oracle; exact target native execution pending.",
         "status": "NOT_RUN"
       },
       {
-        "hypothesis": "Exact final authentic candidate preserves every historical oracle and governance obligation.",
-        "counterexample": "Frozen source drift, stale census or failing authentic native CI.",
-        "oracle": "Product Integrity, historical Git source transitions and roadmap alignment; candidate final CI pending.",
+        "hypothesis": "Historical source transitions and inherited target-native tests remain intact.",
+        "counterexample": "Forge original or successor Git bytes, delete inherited test or preserve stale census.",
+        "oracle": "Explicit eight before/after source transitions, exact original reader contract keys preserved, native full suite and regenerated census required.",
         "status": "NOT_RUN"
+      },
+      {
+        "hypothesis": "All reader audiences understand identical meaning and actual Host source is updated.",
+        "counterexample": "A new reader infers consciousness, independent truth or product permission from a local receipt; host only has prompt text.",
+        "oracle": "Independent human/host and owner acceptance; no observed external study or installation.",
+        "status": "BLOCKED_EXTERNAL"
       }
     ],
     "external": "BLOCKED_EXTERNAL",
