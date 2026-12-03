@@ -76,7 +76,7 @@
   "historical_oracle_blob": "a7336de0f3b20919a0c184d53eb3f625146e223b",
   "authorized_successor": {
     "src/session-chat.mjs": "7ff95f6cf4e8c2ee63d62ad3673fc73cd9087391",
-    "src/core.mjs": "f96acdae2fa6444687f07a4786ae0af64e09b3c9"
+    "src/core.mjs": "be1961ab4050ec8cc2fe3a7ecfa1979de4f2fb75"
   },
   "oracle_transition": {
     "base": "b14c1f8ec87eb8ace5af3ff57638dfc881c5d7c7",
@@ -130,5 +130,12 @@
     "previous_core_blob": "2a7205d3c2742bdf4546db04c0327fb8890cfcc0",
     "active_core_blob": "f96acdae2fa6444687f07a4786ae0af64e09b3c9",
     "scope": "Exact source successor; preserve inherited parity, consent, rollback and historical oracles."
+  },
+  "documentation_navigation_successor": {
+    "base": "9e82609f8c7a60e8e5712415169b9a57914ebd6a",
+    "previous_contract_blob": "c37b0d045f2acae643afb84e6681a814a2f65043",
+    "previous_core_blob": "f96acdae2fa6444687f07a4786ae0af64e09b3c9",
+    "active_core_blob": "be1961ab4050ec8cc2fe3a7ecfa1979de4f2fb75",
+    "scope": "Exact local read-only reference successor; original behavior and historical evidence retained; no independent approval."
   }
 }

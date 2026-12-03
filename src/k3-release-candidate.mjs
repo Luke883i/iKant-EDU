@@ -14,7 +14,7 @@ import {createPinnedEdDsaVerifier} from './m2-identity.mjs';
 const sha256=bytes=>createHash('sha256').update(bytes).digest('hex');
 const hex40=/^[0-9a-f]{40}$/;
 const pathIsSafe=path=>typeof path==='string'&&
- /^(?:src|project|assets)\/[A-Za-z0-9_.\/-]+$|^(?:ontology\.json|package\.json|package-lock\.json)$/.test(path)&&
+ (/^(?:src|project|assets)\/[A-Za-z0-9_.\/-]+$|^(?:ontology\.json|package\.json|package-lock\.json)$/.test(path)||['README.md','docs/COGNITIVE_RESPONSIBILITIES.md','docs/MCP_FIRST_DEVELOPER.md','docs/ROADMAP.md','contracts/documentation-reader-dod.json'].includes(path))&&
  !path.split('/').some(part=>part===''||part==='.'||part==='..');
 const fail=reason=>{throw new Error('K3_RELEASE_'+reason);};
 const exactKeys=(value,keys)=>value&&typeof value==='object'&&!Array.isArray(value)&&
@@ -41,7 +41,7 @@ export function verifyPinnedCandidate({root,expectedHead,expectedTree}={}){
  if(!Array.isArray(files)||files.length<15||files.length>128||
     new Set(files.map(f=>f.path)).size!==files.length||
     !['src/k3-release-candidate.mjs','src/m2-loopback.mjs','src/m2-identity.mjs',
-      'src/store.mjs','src/core.mjs','package.json','ontology.json'].every(p=>files.some(f=>f.path===p)))
+      'src/store.mjs','src/core.mjs','package.json','ontology.json','README.md','docs/COGNITIVE_RESPONSIBILITIES.md','docs/MCP_FIRST_DEVELOPER.md','docs/ROADMAP.md','contracts/documentation-reader-dod.json'].every(p=>files.some(f=>f.path===p)))
   fail('SOURCE_INVENTORY');
  for(const f of files){
   if(!pathIsSafe(f.path)||!/^[0-9a-f]{64}$/.test(f.sha256??'')||

@@ -1,5 +1,6 @@
 import { createHash } from 'node:crypto';
-import { readFileSync } from 'node:fs';
+import { readFileSync, lstatSync, realpathSync } from 'node:fs';
+import { resolve, sep } from 'node:path';
 import {selectCoreControl} from './decision-control-admission.mjs';
 import {readOperatorTrustWitnesses, readOperatorFocusContext, deploymentMode} from './focus-trust-policy.mjs';
 import { fileURLToPath } from 'node:url';
@@ -1827,6 +1828,124 @@ export function isStructuredVoice(value){
  };
  return check(value)&&check(shadow);
 }
+
+// The repository's selected public documentation is a read-only reference, not
+// an instruction source, a new memory writer, or independently verified truth.
+// The optional root is a trusted local test seam, never a request parameter.
+const DOCUMENT_ROUTES=Object.freeze({
+ product:'README.md',model:'docs/COGNITIVE_RESPONSIBILITIES.md',
+ developer:'docs/MCP_FIRST_DEVELOPER.md',roadmap:'docs/ROADMAP.md'
+});
+const DOCUMENT_ALIASES=Object.freeze({prodotto:'product',modello:'model',sviluppo:'developer',
+ turno:'model#follow-one-turn-from-purpose-to-accepted-state',
+ turn:'model#follow-one-turn-from-purpose-to-accepted-state',
+ capacita:'model#current-capability-map',capabilities:'model#current-capability-map',
+ limiti:'product#evidence-limitations-and-further-reading',limits:'product#evidence-limitations-and-further-reading'});
+const DOCUMENT_LIMIT=262144;
+function documentationBytes(root,path){
+ const absolute=resolve(root,path);
+ // No request path, symlink or network resolution; packaged files may be absent.
+ if(!absolute.startsWith(root+sep)||realpathSync(absolute)!==absolute)throw Error('DOCUMENT_PATH');
+ const stat=lstatSync(absolute);
+ if(!stat.isFile()||stat.size>DOCUMENT_LIMIT)throw Error('DOCUMENT_SIZE');
+ const bytes=readFileSync(absolute);
+ if(bytes.length>DOCUMENT_LIMIT)throw Error('DOCUMENT_SIZE');
+ return bytes;
+}
+function documentationPlain(s){
+ return s.replace(/\[([^\]\n]+)\]\([^)]+\)/g,'$1').replace(/[\x60*]/g,'').replace(/__/g,'')
+  .replace(/[<>]/g,'').replace(/[\p{Cc}\p{Cf}\p{Cs}\p{Zl}\p{Zp}]/gu,' ').replace(/\s+/g,' ').trim();
+}
+function documentationSections(text){
+ const sections=[];let current=null,fence=null;
+ for(const line of text.split(/\r?\n/)){
+  const mark=/^\s*(\x60{3,}|~{3,})/.exec(line)?.[1];
+  if(mark){if(!fence)fence=mark[0];else if(fence===mark[0])fence=null;continue;}
+  if(fence)continue;
+  const heading=/^## (.+)$/.exec(line);
+  if(heading){
+   const title=documentationPlain(heading[1]),slug=title.toLowerCase().normalize('NFD').replace(/\p{M}/gu,'').replace(/[^\p{L}\p{N}\s-]/gu,'').trim().replace(/\s+/g,'-').replace(/-+/g,'-');
+   current={title,slug,lines:[]};sections.push(current);
+  }else if(current)current.lines.push(line);
+ }
+ return sections;
+}
+export function navigateRepositoryDocumentation(text,{root=fileURLToPath(new URL('../',import.meta.url))}={}){
+ if(typeof text!=='string')return null;
+ const request=/^(?:consulta\s+)?(documentazione ikant|ikant documentation)(?:\s*:\s*([\s\S]*))?$/iu.exec(text.trim());
+ const question=request?null:/^(secondo la documentazione di ikant|according to ikant(?:'s)? documentation),\s*([^?\n]{1,240})\?$/iu.exec(text.trim());
+ if(!request&&!question)return null;
+ const it=(request??question)[1].toLowerCase().startsWith('documentazione')||!!question&&question[1].toLowerCase().startsWith('secondo');
+ const command=it?'documentazione iKant':'iKant documentation';
+ const menu=it?'Percorsi: product (prodotto), model (modello), developer (sviluppo), roadmap; oppure turno, capacita, limiti e gli ID delle capacità.':'Routes: product, model, developer, roadmap; or turn, capabilities, limits and capability IDs.';
+ const unknown=it?'Percorso documentale non riconosciuto. ':'Unknown documentation route. ';
+ const unavailable=it?'Documentazione locale non disponibile o non riconciliata; non posso attestare il contenuto. ':'Local documentation unavailable or unreconciled; I cannot attest its content. ';
+ const scope=it?'Riferimento documentale locale, non prova del runtime, della verità esterna o di un permesso. ':'Local documentation reference, not runtime proof, external truth or permission. ';
+ const normalize=s=>s.toLowerCase().normalize('NFD').replace(/\p{M}/gu,'');
+ const raw=normalize((request?.[2]??question?.[2]??'').trim());
+ if(!raw)return menu+' '+(it?'Esempio: ':'Example: ')+command+': turn.';
+ if(!question&&(raw.length>120||!/^[a-z0-9 -]+(?:#[a-z0-9-]+)?$/.test(raw)))return unknown+menu;
+ let selector=Object.hasOwn(DOCUMENT_ALIASES,raw)?DOCUMENT_ALIASES[raw]:raw;
+ const safe=value=>value.length<=3000&&isStructuredVoice(value)?value:unavailable+menu;
+ try{
+  const actualRoot=realpathSync(root);
+  const contract=JSON.parse(documentationBytes(actualRoot,'contracts/documentation-reader-dod.json').toString('utf8')).semantic_governance;
+  const route=contract?.runtime_navigation;
+  if(contract?.schema!=='ikant-semantic-documentation-governance/1'||contract.authority!==0||contract.external!=='BLOCKED_EXTERNAL'||
+     route?.schema!=='ikant-local-document-navigation/1'||route.authority!==0||route.external!=='BLOCKED_EXTERNAL'||route.global_acceptance!==false||
+     JSON.stringify(route.paths)!==JSON.stringify(Object.values(DOCUMENT_ROUTES))||route.max_file_bytes!==DOCUMENT_LIMIT||route.max_answer_utf16!==3000)throw Error('DOCUMENT_CONTRACT');
+  const claims=contract.claims;
+  if(!Array.isArray(claims)||!claims.length||claims.length>32||
+     claims.some(c=>typeof c?.id!=='string'||!/^[A-Z][A-Z0-9_]{0,39}$/.test(c.id))||
+     new Set(claims.map(c=>c.id)).size!==claims.length)throw Error('DOCUMENT_CLAIM_INDEX');
+  // A natural question must explicitly request documentary grounding. Rank
+  // distinct lexical overlaps of the existing bilingual values; never guess a tie.
+  if(question){
+   const terms=s=>new Set(normalize(s).match(/[a-z]{5,}/g)??[]);
+   const query=terms(raw),ranked=claims.map(c=>({id:c.id,score:[...terms(it?c.value_it:c.value)].filter(x=>query.has(x)).length})).sort((a,b)=>b.score-a.score);
+   if(ranked[0].score<2||ranked[0].score===(ranked[1]?.score??0))return unknown+menu;
+   selector=ranked[0].id.toLowerCase();
+  }
+  const claim=claims.find(c=>c.id.toLowerCase()===selector)??null;
+  const [id,heading]=claim?['model','current-capability-map']:selector.split('#');
+  if(!Object.hasOwn(DOCUMENT_ROUTES,id))return unknown+menu;
+  const path=DOCUMENT_ROUTES[id];
+  const bytes=documentationBytes(actualRoot,path);
+  const blob=createHash('sha1').update('blob '+bytes.length+'\0').update(bytes).digest('hex');
+  if(contract.bindings?.[path]!==blob)throw Error('DOCUMENT_PIN');
+  const sections=documentationSections(new TextDecoder('utf-8',{fatal:true}).decode(bytes));
+  const reference=path+(heading?'#'+heading:'')+'; SHA-256 '+sha(bytes)+'. ';
+  if(!sections.length||sections.length>64||sections.some(x=>!x.slug||x.slug.length>120||x.title.length>180||!/^[a-z0-9-]+$/.test(x.slug))||
+     new Set(sections.map(x=>x.slug)).size!==sections.length)throw Error('DOCUMENT_INDEX');
+  const index=sections.map(x=>x.slug).join(', ');
+  if(!heading)return safe(scope+reference+(it?'Sezioni: ':'Sections: ')+index+'. '+(it?'Apri con ':'Open with ')+command+': '+id+'#'+(sections[0]?.slug??'section')+'.');
+  const matches=sections.filter(x=>x.slug===heading);
+  if(matches.length!==1)return safe(unknown+scope+reference+(it?'Sezioni: ':'Sections: ')+index+'.');
+  const section=matches[0];
+  let excerpt='';
+  if(claim){
+   const rows=section.lines.filter(l=>l.startsWith('| '+String.fromCharCode(96)+claim.id+String.fromCharCode(96)+' |'));
+   if(rows.length!==1)throw Error('DOCUMENT_CLAIM');
+   const rawColumns=rows[0].split('|').slice(1,-1).map(x=>x.trim());
+   const cols=rawColumns.map(documentationPlain);
+   if(cols.length!==7||cols[0]!==claim.id||cols[1]!==claim.value||cols[2]!==claim.value_it||
+      cols[3]!==claim.owner||cols[4]!==claim.scope||
+      rawColumns[5]!=='[contract](../'+claim.evidence+')'||rawColumns[6]!=='[oracle](../'+claim.oracle+')'||
+      !/^(?:src|scripts)\/[a-z0-9-]+\.mjs$/.test(claim.owner)||!/^contracts\/[a-z0-9-]+\.json$/.test(claim.evidence)||!/^test\/[a-z0-9-]+\.test\.mjs$/.test(claim.oracle))throw Error('DOCUMENT_CLAIM_DRIFT');
+   excerpt=(it?cols[2]:cols[1])+'; '+(it?'proprietario: ':'owner: ')+cols[3]+'; '+(it?'ambito: ':'scope: ')+cols[4]+'. '+(it?'Contratto: ':'Contract: ')+claim.evidence+'; '+(it?'oracolo: ':'oracle: ')+claim.oracle+'.';
+  }else{
+   // Use whole, bounded prose paragraphs, never truncate a negation or execute markup.
+   const paragraphs=section.lines.join('\n').split(/\n\s*\n/).map(x=>x.trim())
+    .filter(x=>x&&x.length<=1000&&!/[<>]/.test(x)&&!/^(?:\||>|[-*+]\s|\d+\.\s|#|!|<!--)/.test(x));
+   excerpt=paragraphs.slice(0,2).map(documentationPlain).join(' ');
+   if(!excerpt)excerpt=it?'Nessun paragrafo breve estraibile; consulta la sezione originale.':'No bounded prose paragraph; consult the original section.';
+   if(id==='model'&&heading==='current-capability-map')excerpt+=' '+(it?'Capacità interrogabili: ':'Queryable capabilities: ')+claims.map(c=>c.id.toLowerCase()).join(', ')+'.';
+  }
+  const answer=scope+reference+section.title+'. '+(it&&!claim?'Estratto in lingua originale: ':'')+excerpt+' '+(it?'Altre sezioni: ':'Other sections: ')+command+': '+id+'.';
+  return safe(answer);
+ }catch{return unavailable+menu;}
+}
+
 export async function cognitiveTurn({text,state=null,principal='local',session='default',remember=false,provider=null,shareMemoryWithProvider=false,requestId=null,now=new Date().toISOString(),feedback=null,ablateReticulum=false,ablateCognitiveDelta=false,requestFingerprint=null,media=null,shareMediaWithProvider=false,ablateFaculties={},allowReflectiveRepair=false,decisionFocus=null}={}) {
   const msg=ensureText(text),base=state??initialState(principal,session),next=cloneState(base,principal,session);
   if(requestId!==null){
@@ -1862,12 +1981,14 @@ export async function cognitiveTurn({text,state=null,principal='local',session='
   }
   // A separate operator opt-in, plus the established composition switch and
   // explicit remember consent. No external authority or additional writer.
-  const dialogueEnabled=dialogueKnowledgeEnabled();
+  // Documentary reference queries are not assertions to learn or revise.
+  const documentationAnswer=process.env.IKANT_DOCUMENTATION_MODE!=='OFF'&&!perception.present&&feedback===null?navigateRepositoryDocumentation(msg):null;
+  const dialogueEnabled=documentationAnswer===null&&dialogueKnowledgeEnabled();
   const dialogueLearned=dialogueEnabled&&!perception.present&&feedback===null?
     acquireDialogueKnowledge(next,msg,{principal,session,now,remember}):null;
   if(dialogueLearned)Object.assign(next,dialogueLearned.state);
   const cognitionMode=cognitionExperimentMode();
-  const coherent=process.env.IKANT_COGNITION_MODE!=='LEGACY'&&(cognitionMode!=='LEGACY'||dialogueEnabled);
+  const coherent=documentationAnswer===null&&process.env.IKANT_COGNITION_MODE!=='LEGACY'&&(cognitionMode!=='LEGACY'||dialogueEnabled);
   const revisionScope=cognitionMode==='COMPLETE'&&dialogueEnabled&&process.env.IKANT_EPISTEMIC_REVISION_MODE==='ON'&&remember!==true?{principal,session,witness:process.env.IKANT_COGNITIVE_UTILITY_MODE==='ON'}:null;
   const scoped=coherent&&!perception.present&&feedback===null?scopedDialogueDecision(msg,next,now,false,dialogueEnabled,revisionScope):null;
   const epistemicProjection=scoped?.projection??null;
@@ -1936,7 +2057,7 @@ export async function cognitiveTurn({text,state=null,principal='local',session='
     'Conoscenze registrate come dichiarazioni attribuite. Fonte: user:'+dialogueLearned.sourceId+'. Nessuna verita esterna attestata.':
     'Knowledge recorded as attributed statements. Source: user:'+dialogueLearned.sourceId+'. No external truth attested.'):null;
   const modelAnswer=perception.present||feedback!==null?null:
-    acquiredAnswer??(coherent?scoped?.answer??null:(dialogueEnabled?answerDialogueKnowledge(next,msg,now):null))??dialogueCompositionAnswer(msg,next,now);
+    acquiredAnswer??(coherent?scoped?.answer??null:(dialogueEnabled?answerDialogueKnowledge(next,msg,now):null))??documentationAnswer??dialogueCompositionAnswer(msg,next,now);
   const reply=resolveTurnResponse({
     msg,fallback:modelAnswer??fallback,provider:modelAnswer===null?provider:null,intent,plan,attention,claims,reflection,regulationPre,
     allowReflectiveRepair,shareMemoryWithProvider,shareMediaWithProvider

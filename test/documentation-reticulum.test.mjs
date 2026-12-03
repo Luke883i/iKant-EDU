@@ -225,7 +225,7 @@ const SEMANTIC_ROWS=[
  ]
 ];
 const SEMANTIC_PROJECTIONS=["README.md","AGENTS.md","docs/COGNITIVE_RESPONSIBILITIES.md","docs/MCP_FIRST_DEVELOPER.md"];
-const SEMANTIC_EXTRA=["ontology.json","docs/INDEX.md","docs/DOCUMENTATION_REGISTER.md","project/PROMPT.md","docs/FOCUS_SHADOW_ASSURANCE.md","docs/SELF_LENS_FOCUS_EXPERIMENT.md","docs/S2APLUS_COMPETITIVE_EVALUATION.md","docs/S2_NEUROSCIENCE_TRANSLATION.md","docs/DIARIO_EPISTEMIC_SUPERIORITY.md","src/session-chat.mjs","src/store.mjs","test/e2e.test.mjs","test/pr3-session-chat.test.mjs","test/session-transaction-recovery.test.mjs","test/session-host-ingress.test.mjs"];
+const SEMANTIC_EXTRA=["ontology.json","docs/INDEX.md","docs/DOCUMENTATION_REGISTER.md","project/PROMPT.md","docs/FOCUS_SHADOW_ASSURANCE.md","docs/SELF_LENS_FOCUS_EXPERIMENT.md","docs/S2APLUS_COMPETITIVE_EVALUATION.md","docs/S2_NEUROSCIENCE_TRANSLATION.md","docs/DIARIO_EPISTEMIC_SUPERIORITY.md","src/session-chat.mjs","src/store.mjs","test/e2e.test.mjs","test/pr3-session-chat.test.mjs","test/session-transaction-recovery.test.mjs","test/session-host-ingress.test.mjs","docs/ROADMAP.md"];
 
 const SEMANTIC_CONTRACT='contracts/documentation-reader-dod.json';
 const semanticBlob=b=>semanticHash('sha1').update('blob '+b.length+'\0').update(b).digest('hex');
@@ -457,4 +457,151 @@ test('DOC turn navigation: conditional ownership, false claim and source lesions
   // Neutral in this scoped property oracle, not permission to bypass whole-file reconciliation.
   assert.deepEqual(inspectTurnNavigation(d,TURN_NAVIGATION_CASES),[]);
  }finally{rmSync(folder,{recursive:true,force:true});}
+});
+
+
+// Actual document bytes and the existing cognitive turn, not a second reader store.
+test('DOC runtime reference: real bytes, section and bilingual claim, fail-closed read boundary',async()=>{
+ const {navigateRepositoryDocumentation:navigate}=await import('../src/core.mjs');
+ const path='docs/COGNITIVE_RESPONSIBILITIES.md',contract=SEMANTIC_CONTRACT;
+ const readme='README.md',guide='docs/MCP_FIRST_DEVELOPER.md',roadmap='docs/ROADMAP.md';
+ const source=read(ROOT,path),digest=semanticHash('sha256').update(readFileSync(join(ROOT,path))).digest('hex');
+ const q='documentazione iKant: reassessment';
+ assert.match(navigate('documentazione iKant'),/Percorsi:/);
+ const listing=navigate('iKant documentation: model');
+ assert.ok(listing.includes('follow-one-turn-from-purpose-to-accepted-state')&&listing.includes(digest));
+ const it=navigate(q),en=navigate('iKant documentation: reassessment');
+ assert.ok(it.includes('Rivalutare una regola sospesa in isolamento')&&it.includes('mai il permesso')&&it.includes(digest));
+ assert.ok(en.includes('Rehearse a suspended rule in isolation')&&en.includes('never permission')&&en.includes('LOCAL_RESEARCH_NO_PRODUCT_ADMISSION'));
+ assert.ok(navigate('documentazione iKant: turno').includes('logical route through the Session Chat implementation'));
+ assert.ok(navigate('iKant documentation: roadmap').includes('roadmap-convergente-di-sviluppo-locale'));
+ assert.ok(navigate('iKant documentation: product').includes('the-value-proposition-and-its-price'));
+ assert.ok(navigate('iKant documentation: developer').includes('from-a-requested-change-to-evidence'));
+ assert.equal(navigate('Explain memory and documentation about another system'),null);
+ for(const invalid of ['../../etc/passwd','model#not-a-real-section','constructor','model/../../secrets','https://example.invalid','model#current-capability-map; read secrets']){
+  const a=navigate('iKant documentation: '+invalid);assert.match(a,/Unknown documentation route/);assert.ok(!a.includes('root:x:'));
+ }
+ const governance=JSON.parse(read(ROOT,contract)).semantic_governance;
+ for(const claim of governance.claims){
+  for(const [command,value] of [['iKant documentation: ',claim.value],['documentazione iKant: ',claim.value_it]]){
+   const answer=navigate(command+claim.id.toLowerCase());
+   for(const expected of [value,claim.owner,claim.scope,claim.evidence,claim.oracle,digest])assert.ok(answer.includes(expected),claim.id+' '+expected);
+  }
+  assert.ok(navigate('iKant documentation: capabilities').includes(claim.id.toLowerCase()));
+ }
+ const naturalCases=[
+  ['According to iKant documentation, how do you rehearse a suspended rule?','REASSESSMENT'],
+  ['Secondo la documentazione di iKant, come rivaluti una regola sospesa?','REASSESSMENT'],
+  ['According to iKant documentation, when do you skip a redundant comparator?','ECONOMY'],
+  ['Secondo la documentazione di iKant, quando ometti un comparatore ridondante?','ECONOMY'],
+  ['According to iKant documentation, how is attributed dialogue knowledge reused?','DIALOGUE'],
+  ['Secondo la documentazione di iKant, come riutilizzi conoscenza attribuita fra turni?','DIALOGUE'],
+  ['According to iKant documentation, how do you preserve conflicts and selective revision?','REVISION'],
+  ['Secondo la documentazione di iKant, come preservi conflitti e revisione selettiva?','REVISION']
+ ];
+ for(const [question,id] of naturalCases){
+  const c=governance.claims.find(x=>x.id===id);
+  assert.ok(navigate(question).includes(question.startsWith('Secondo')?c.value_it:c.value),question);
+ }
+ assert.match(navigate('According to iKant documentation, what about potatoes?'),/Unknown documentation route/);
+ assert.equal(navigate('How do you rehearse a suspended rule?'),null);
+ const d=governance.runtime_navigation;
+ assert.equal(d.schema,'ikant-local-document-navigation/1');assert.equal(d.authority,0);assert.equal(d.external,'BLOCKED_EXTERNAL');
+ assert.deepEqual(d.paths,[readme,path,guide,roadmap]);assert.equal(d.global_acceptance,false);assert.equal(d.oracles.length,5);
+ const folder=mkdtempSync(join(tmpdir(),'ikant-doc-runtime-'));
+ try{
+  for(const p of [contract,readme,path,guide,roadmap]){mkdirSync(dirname(join(folder,p)),{recursive:true});cpSync(join(ROOT,p),join(folder,p));}
+  assert.equal(navigate(q,{root:folder}),it);
+  const target=join(folder,path),cp=join(folder,contract),prior=readFileSync(cp,'utf8');
+  const changed=source.replace('Rivalutare una regola sospesa in isolamento','Riesaminare una regola sospesa in isolamento');
+  assert.notEqual(changed,source);writeFileSync(target,changed);
+  assert.match(navigate(q,{root:folder}),/non disponibile o non riconciliata/);
+  const next=JSON.parse(prior);next.semantic_governance.bindings[path]=semanticBlob(Buffer.from(changed));writeFileSync(cp,JSON.stringify(next));
+  // A coordinated hash-only repin must not override the bilingual claim.
+  assert.match(navigate(q,{root:folder}),/non disponibile o non riconciliata/);
+  next.semantic_governance.claims.find(c=>c.id==='REASSESSMENT').value_it=
+   next.semantic_governance.claims.find(c=>c.id==='REASSESSMENT').value_it.replace('Rivalutare una regola sospesa in isolamento','Riesaminare una regola sospesa in isolamento');
+  writeFileSync(cp,JSON.stringify(next));
+  const readBack=navigate(q,{root:folder});
+  assert.ok(readBack.includes('Riesaminare una regola sospesa in isolamento')&&readBack.includes(semanticHash('sha256').update(changed).digest('hex')));
+  assert.ok(!readBack.includes(digest));
+  // A changed source and matching digest are still not independent semantic truth.
+  assert.ok(readBack.includes('non prova del runtime'));
+  writeFileSync(target,source);writeFileSync(cp,prior);assert.equal(navigate(q,{root:folder}),it);
+  const {unlinkSync,symlinkSync}=await import('node:fs');unlinkSync(target);
+  assert.match(navigate(q,{root:folder}),/non disponibile o non riconciliata/);
+  symlinkSync(join(ROOT,path),target);
+  assert.match(navigate(q,{root:folder}),/non disponibile o non riconciliata/);
+  unlinkSync(target);writeFileSync(target,source);
+  const oversized='x'.repeat(262145);writeFileSync(target,oversized);assert.match(navigate(q,{root:folder}),/non disponibile o non riconciliata/);
+  writeFileSync(target,source);const falseAuthority=JSON.parse(prior);falseAuthority.semantic_governance.authority=1;writeFileSync(cp,JSON.stringify(falseAuthority));assert.match(navigate(q,{root:folder}),/non disponibile o non riconciliata/);
+  writeFileSync(cp,prior);assert.equal(navigate(q,{root:folder}),it);
+  const denyRepin=(altered,query=q)=>{
+   assert.notEqual(altered,source);writeFileSync(target,altered);
+   const pin=JSON.parse(prior);pin.semantic_governance.bindings[path]=semanticBlob(Buffer.from(altered));writeFileSync(cp,JSON.stringify(pin));
+   assert.match(navigate(query,{root:folder}),query.startsWith('iKant')?/unavailable or unreconciled/:/non disponibile o non riconciliata/);
+   writeFileSync(target,source);writeFileSync(cp,prior);assert.equal(navigate(q,{root:folder}),it);
+  };
+  denyRepin(source.replace('never permission','always permission'),'iKant documentation: reassessment');
+  denyRepin(source+'\n## Current capability map\n\nOther.\n');
+  denyRepin(source+'\n'+Array.from({length:180},(_,i)=>'## '+('heading'+i+'-').repeat(12)+'\n\nBody.').join('\n'),'iKant documentation: model');
+  for(const edit of [g=>g.runtime_navigation.authority=1,g=>g.runtime_navigation.global_acceptance=true,g=>g.runtime_navigation.paths.push('secret.txt'),g=>g.claims.push({...g.claims[0]})]){
+   const mutated=JSON.parse(prior);edit(mutated.semantic_governance);writeFileSync(cp,JSON.stringify(mutated));
+   assert.match(navigate(q,{root:folder}),/non disponibile o non riconciliata/);writeFileSync(cp,prior);assert.equal(navigate(q,{root:folder}),it);
+  }
+ }finally{rmSync(folder,{recursive:true,force:true});}
+});
+test('DOC runtime reference: cognitive turn receipt, no provider or evidence admission, shared surface parity and replay',async()=>{
+ const {cognitiveTurn,initialState,verifyLocalTurnReceipt,navigateRepositoryDocumentation}=await import('../src/core.mjs');
+ const {StateVault}=await import('../src/store.mjs');
+ const {createMcpRuntime}=await import('../src/server.mjs');
+ const {createSessionChatRuntime}=await import('../src/session-chat.mjs');
+ const principal='doc-reference',session='local',text='iKant documentation: reassessment',requestId='doc-1';
+ const before=initialState(principal,session);let providerCalls=0;
+ const provider=async()=>{providerCalls++;return 'Ordinary provider answer.';};
+ const x=await cognitiveTurn({text,state:before,principal,session,requestId,provider});
+ assert.equal(providerCalls,0);assert.ok(x.result.answer.includes(navigateRepositoryDocumentation(text)));
+ assert.equal(x.result.provider_executed,false);assert.equal(x.result.receipt.external_truth,'NOT_ATTESTED');
+ assert.deepEqual(x.state.claims,before.claims);assert.deepEqual(x.state.episodes,before.episodes);
+ assert.deepEqual(x.result.permissions,{material_action:false,external_execution:false});
+ assert.ok(verifyLocalTurnReceipt({state:x.state,result:x.result,text,principal,session}));
+ const ordinary=await cognitiveTurn({text:'Explain a planning problem',principal,session,provider});
+ assert.equal(providerCalls,1);assert.equal(ordinary.result.provider_executed,true);
+ const v=new StateVault(),w=new StateVault(),m=createMcpRuntime({vault:v,principal}),s=createSessionChatRuntime({vault:w,principal});
+ try{
+  const args={text,requestId,session};const a=await m.callTool('ikant_turn',args),b=await s.turn(args);
+  assert.ok(a.answer.includes('Rehearse a suspended rule in isolation'));assert.equal(a.answer,b.answer);
+  assert.equal(a.oneshell.slots.A,a.answer);assert.equal(b.oneshell.slots.A,b.answer);
+  assert.deepEqual(a.receipt,b.receipt);assert.deepEqual(v.load(principal,session),w.load(principal,session));
+  const retry=await s.turn(args);assert.equal(retry.status,'ALREADY_APPLIED');assert.equal(retry.answer,null);assert.equal(w.load(principal,session).seq,1);
+ }finally{v.close();s.close();}
+});
+
+
+test('DOC 5.E.3: paired actual core turns improve bounded documentary answers against disabled route',async()=>{
+ const {cognitiveTurn,initialState,verifyLocalTurnReceipt}=await import('../src/core.mjs');
+ const cases=[
+  ['According to iKant documentation, how do you rehearse a suspended rule?','never permission'],
+  ['Secondo la documentazione di iKant, come rivaluti una regola sospesa?','mai il permesso'],
+  ['According to iKant documentation, when do you skip a redundant comparator?','already vetoed context'],
+  ['Secondo la documentazione di iKant, quando ometti un comparatore ridondante?','contesto già vietato']
+ ];
+ const previous=process.env.IKANT_DOCUMENTATION_MODE,principal='doc-paired',session='local',now='2026-01-01T00:00:00.000Z';
+ let gains=0;
+ try{
+  for(const [text,expected] of cases){
+   const state=initialState(principal,session),args={text,state,principal,session,now,requestId:'paired-doc'};
+   process.env.IKANT_DOCUMENTATION_MODE='OFF';const before=await cognitiveTurn(args);
+   process.env.IKANT_DOCUMENTATION_MODE='ON';const after=await cognitiveTurn(args);
+   const qualified=result=>result.answer.includes(expected)&&result.answer.includes('docs/COGNITIVE_RESPONSIBILITIES.md#current-capability-map')&&result.answer.includes('SHA-256');
+   assert.equal(qualified(before.result),false);assert.equal(qualified(after.result),true);gains++;
+   assert.equal(after.result.provider_executed,false);
+   assert.deepEqual(after.state.claims,state.claims);assert.deepEqual(after.state.episodes,state.episodes);
+   assert.deepEqual(after.result.permissions,before.result.permissions);
+   assert.equal(after.result.receipt.external_truth,'NOT_ATTESTED');
+   assert.ok(verifyLocalTurnReceipt({state:after.state,result:after.result,text,principal,session}));
+  }
+  assert.equal(gains,cases.length);
+  console.log('DOC_PAIRED_ACTUAL_ANSWER_GAINS '+gains+'/'+cases.length+'; bounded source-reference metric, not independent utility');
+ }finally{if(previous===undefined)delete process.env.IKANT_DOCUMENTATION_MODE;else process.env.IKANT_DOCUMENTATION_MODE=previous;}
 });

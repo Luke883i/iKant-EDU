@@ -3684,5 +3684,152 @@
         "reason": "Remove all equivalent navigation routes in negative mutation; removal of only one of multiple valid links is not navigation loss."
       }
     ]
+  },
+  "documentation_navigation_source_transitions": {
+    "schema": "ikant-documentation-navigation-source-transitions/1",
+    "source_base_sha": "9e82609f8c7a60e8e5712415169b9a57914ebd6a",
+    "external_release": "BLOCKED_EXTERNAL",
+    "files": [
+      {
+        "path": "src/core.mjs",
+        "baseline_blob_sha": "5d9c39fc64a8e68df87a972f8c1b698bc98043d3",
+        "previous_active_blob_sha": "f96acdae2fa6444687f07a4786ae0af64e09b3c9",
+        "allowed_blob_sha": "be1961ab4050ec8cc2fe3a7ecfa1979de4f2fb75",
+        "reason": "Add bounded source-owned documentary retrieval and reversible answer consumer; no second writer or provider."
+      },
+      {
+        "path": "docs/COGNITIVE_RESPONSIBILITIES.md",
+        "baseline_blob_sha": null,
+        "previous_active_blob_sha": "febaa1e8ae354991a6131ce7056dc12cd540195a",
+        "allowed_blob_sha": "2545aa48cbe7119f9248ee2c4506cc331067ba3a",
+        "reason": "Reconcile human projection, runtime access, limits and canonical roadmap."
+      },
+      {
+        "path": "docs/MCP_FIRST_DEVELOPER.md",
+        "baseline_blob_sha": "606c6c8db5fe34603d09fcbe17b7eb269a3327e0",
+        "previous_active_blob_sha": "d87b64377459ae27cf6149f3363755c51d012b46",
+        "allowed_blob_sha": "c72d3a36a97e5a66e1b83f7f9a09590994f4d3dd",
+        "reason": "Reconcile human projection, runtime access, limits and canonical roadmap."
+      },
+      {
+        "path": "AGENTS.md",
+        "baseline_blob_sha": null,
+        "previous_active_blob_sha": "8adaee560260446050faff3e36e2be447d010701",
+        "allowed_blob_sha": "019e6512e97846811410949e6260c2ab06ef4cab",
+        "reason": "Reconcile human projection, runtime access, limits and canonical roadmap."
+      },
+      {
+        "path": "contracts/canonical-roadmap.json",
+        "baseline_blob_sha": "5b8709bddd113421674c6600afc518d12249f963",
+        "previous_active_blob_sha": "4f03b8a2b8501f980d47191538fd0eac3c9175d9",
+        "allowed_blob_sha": "fac607c8fa5641f37b4ec734c1f503f0928747f3",
+        "reason": "Reconcile active source consumers while preserving exact historical proof epochs and authority."
+      },
+      {
+        "path": "docs/ROADMAP.md",
+        "baseline_blob_sha": "9a456b577a442d2d8b3952cc2c345dc790c0ea27",
+        "previous_active_blob_sha": "efac6397465d11b76ca462bf5907d10f0f4b7681",
+        "allowed_blob_sha": "9f9bba3dd8781a7452f3fbcd84f78704b62e3ce9",
+        "reason": "Reconcile human projection, runtime access, limits and canonical roadmap."
+      },
+      {
+        "path": "scripts/k1-build.mjs",
+        "baseline_blob_sha": "e0c7bf0294a15358af1512b953639992c32135b1",
+        "previous_active_blob_sha": "e0c7bf0294a15358af1512b953639992c32135b1",
+        "allowed_blob_sha": "83a244fc62dc06fdf6a817243c0765b04849bbb0",
+        "reason": "Include only selected canonical reference files in reproducible runtime inventory and verify extracted capability."
+      },
+      {
+        "path": "scripts/k1-verify-build.mjs",
+        "baseline_blob_sha": "e56333e5710171aefa2429170c8b75b34bb7d0e9",
+        "previous_active_blob_sha": "e56333e5710171aefa2429170c8b75b34bb7d0e9",
+        "allowed_blob_sha": "db5be6d7741c63dfd49ac51bf7d79eb110ad5eaa",
+        "reason": "Include only selected canonical reference files in reproducible runtime inventory and verify extracted capability."
+      },
+      {
+        "path": "src/k3-release-candidate.mjs",
+        "baseline_blob_sha": "e74113bb76f2d252e37d6605ccab5b38e780e4a1",
+        "previous_active_blob_sha": "e74113bb76f2d252e37d6605ccab5b38e780e4a1",
+        "allowed_blob_sha": "38595d06e889cd6572dd3396dfb27770d67a9f43",
+        "reason": "Include only selected canonical reference files in reproducible runtime inventory and verify extracted capability."
+      },
+      {
+        "path": "test/k1-build.test.mjs",
+        "baseline_blob_sha": "d91568f327a135ab66575aea51a1c5753e1697b7",
+        "previous_active_blob_sha": "d91568f327a135ab66575aea51a1c5753e1697b7",
+        "allowed_blob_sha": "b85e2810a0ed48b098785ef0348747068c4665e6",
+        "reason": "Include only selected canonical reference files in reproducible runtime inventory and verify extracted capability."
+      },
+      {
+        "path": "src/cognitive-backlog.mjs",
+        "baseline_blob_sha": "59f28900a594336979bb104b1faad8d34230c9da",
+        "previous_active_blob_sha": "061213c98db52200b6b36d13a8e8dab40f7623ca",
+        "allowed_blob_sha": "bacd8d1f81687da1110dc7d0fe86a8224472ddd2",
+        "reason": "Reconcile active source consumers while preserving exact historical proof epochs and authority."
+      },
+      {
+        "path": "scripts/adaptive-local-adoption.mjs",
+        "baseline_blob_sha": null,
+        "previous_active_blob_sha": "2892d2a2ad7e9c2398f47080649ebe2bc5ce1170",
+        "allowed_blob_sha": "4309483af7d3dce1bb6a83d488a8bdaf6487f634",
+        "reason": "Reconcile active source consumers while preserving exact historical proof epochs and authority."
+      },
+      {
+        "path": "scripts/decision-control-contract-check.mjs",
+        "baseline_blob_sha": null,
+        "previous_active_blob_sha": "fead7f71438a43c05dec575730a9a2cbc9b07217",
+        "allowed_blob_sha": "245f79015ceb6310d748c238327d90263fda1f2e",
+        "reason": "Reconcile active source consumers while preserving exact historical proof epochs and authority."
+      },
+      {
+        "path": "test/decision-control-contract.test.mjs",
+        "baseline_blob_sha": null,
+        "previous_active_blob_sha": "131c96cea47c40d66e6626cf1905374ea0885b09",
+        "allowed_blob_sha": "3e773d0685b1518ecec6c1b59102e76170cd8361",
+        "reason": "Reconcile active source consumers while preserving exact historical proof epochs and authority."
+      },
+      {
+        "path": "test/adaptive-strategy.test.mjs",
+        "baseline_blob_sha": null,
+        "previous_active_blob_sha": "a1484c01c57453fc42be73b8ebdeec2aa0f9e99b",
+        "allowed_blob_sha": "8f6dd2ebe5da55eeea10df5d46102aa78bfb9cf8",
+        "reason": "Reconcile active source consumers while preserving exact historical proof epochs and authority."
+      },
+      {
+        "path": "contracts/functional-access.json",
+        "baseline_blob_sha": null,
+        "previous_active_blob_sha": "dfd1dd6b08e689ee6b487dba9822ac55363f9215",
+        "allowed_blob_sha": "2822802a3d5f601e8cec18f2ea0ae75f7550866b",
+        "reason": "Reconcile active source consumers while preserving exact historical proof epochs and authority."
+      },
+      {
+        "path": "contracts/surface-unification.json",
+        "baseline_blob_sha": null,
+        "previous_active_blob_sha": "c37b0d045f2acae643afb84e6681a814a2f65043",
+        "allowed_blob_sha": "cc32562496689436d2b3f67c1969cdfac507673c",
+        "reason": "Reconcile active source consumers while preserving exact historical proof epochs and authority."
+      },
+      {
+        "path": "contracts/knowledge-triangle.json",
+        "baseline_blob_sha": null,
+        "previous_active_blob_sha": "b8af16fc09aff7a639ba79cc2f0e7e53fd1ecadf",
+        "allowed_blob_sha": "4a85da3b89ba85344ebcf44ba9646a1fc267ee06",
+        "reason": "Reconcile active source consumers while preserving exact historical proof epochs and authority."
+      },
+      {
+        "path": "contracts/documentation-reader-dod.json",
+        "baseline_blob_sha": "1f3b002850623a6ffd7561f7c8c90b96d4bb216a",
+        "previous_active_blob_sha": "57593e8e345d60443c0285c05f05e9dc4c14b21c",
+        "allowed_blob_sha": "2736f0c53af7a93a89b199baefa25df1c8f49a61",
+        "reason": "Reuse reader contract and native oracles for actual query, paired answers, physical lesions and parity."
+      },
+      {
+        "path": "test/documentation-reticulum.test.mjs",
+        "baseline_blob_sha": "c46fa40ac5eebe66f51a3e52d7901b77f1cc6648",
+        "previous_active_blob_sha": "ca6a4745d0e406ea105253ec25f290975351abb6",
+        "allowed_blob_sha": "5f1a66a0ffd001b997c70e130a20fa24615e467b",
+        "reason": "Reuse reader contract and native oracles for actual query, paired answers, physical lesions and parity."
+      }
+    ]
   }
 }
