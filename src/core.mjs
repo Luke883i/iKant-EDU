@@ -1604,12 +1604,25 @@ function resolveDialogueReference(parsed,state,now,replay){
 }
 // Explicit bounded source-family hypothesis; the initial proof is reused. The
 // shadow transition never reaches StateVault and its tombstones are discarded.
+// Local experimental shared admission syntax; this is not a grant or an oracle.
+export function parseAdaptiveRevisionRequest(text){
+ if(typeof text!=='string')return null;
+ const m=revisionRequest(text);if(!m)return null;
+ const [,query,family]=m,en=modelQueryEn.exec(query),it=en?null:modelQueryIt.exec(query);
+ if(!en&&!it)return null;
+ const model=(en??it)[1],from=(en??it)[en?3:2],to=(en??it)[en?4:3];
+ const suffix=en?' Without source family ':' Senza la famiglia fonte ';
+ const modifier=en?.[2]??'';
+ const canonical=en?`In transitive model ${model}${modifier}, does ${from} depend on ${to}?`:`Nel modello transitivo ${model}, ${from} dipende da ${to}?`;
+ if(!/^[a-z0-9_-]{1,40}$/u.test(model)||dialogueEntity(from)!==from||dialogueEntity(to)!==to||from===to||text!==canonical+suffix+family+'.')return null;
+ return {model,from,to,family,language:en?'en':'it',relation:modifier===' with parts'?'PART_OF':modifier===' with constraints'?'CONSTRAINS':'DEPENDS_ON'};
+}
 function scopedDialogueDecision(text,state,now,replay=false,allowNatural=true,revisionScope=null){
  if(revisionScope){
   const match=revisionRequest(text);
   if(match){
    const [,query,fingerprint]=match,en=modelQueryEn.exec(query),it=en?null:modelQueryIt.exec(query);
-   if(!en&&!it||en?.[2])return null;
+   if(!en&&!it)return null;
    const base=dialogueCompositionAnswer(query,state,now,true,replay);
    if(!base)return null;
    const active=new Set(activeMemoryEpisodes(state).map(e=>e.id));

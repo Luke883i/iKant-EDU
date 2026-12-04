@@ -78,12 +78,15 @@ test('Interdomain transfer: predeclared semantic operators, actual answers and n
  let observations=0;for(const x of science)observations+=await scientific(core,x);for(const x of norms)observations+=await normative(core,x);for(const x of finance)observations+=await economic(core,x);
  assert.equal(observations,39);console.log('INTERDOMAIN bounded obligations 39/39; 3 operators, 9 scenarios; no independent utility or adaptive admission');
 }));
-test('Interdomain transfer: the current adaptive counterfactual grammar is not general',()=>profile(async()=>{
+test('Interdomain transfer: typed counterfactual is bounded, reversible and disabled by OFF',()=>profile(async()=>{
  const s=ev(core,ev(core,core.initialState(),'n1','In model normative, permit depends on rule.'),'n2','In model normative, rule constrains schedule.');
  const q='In transitive model normative with constraints, does permit depend on schedule?';
  proof(await turn(core,s,q),'DERIVED',['n1','n2']);
  const x=await turn(core,s,q+' Without source family '+sha('n1')+'.');
- assert.equal(x.result.integration.epistemic_projection?.counterfactual_revision,undefined,'typed revision is not qualified');
+ assert.equal(x.result.integration.epistemic_projection?.counterfactual_revision?.outcome,'UNKNOWN');
+ assert.match(x.result.answer,/No source was actually revoked/);
+ const old=process.env.IKANT_EPISTEMIC_REVISION_MODE;process.env.IKANT_EPISTEMIC_REVISION_MODE='OFF';
+ try{assert.equal((await turn(core,s,q+' Without source family '+sha('n1')+'.')).result.integration.epistemic_projection?.counterfactual_revision,undefined);}finally{process.env.IKANT_EPISTEMIC_REVISION_MODE=old;}
 }));
 // A genuine causal transfer of an existing learned strategy: train only in
 // one field, then vary topic and surface vocabulary in unseen fields. This
@@ -151,3 +154,67 @@ test('Interdomain transfer: same learned strategy, actual Session Chat and MCP r
   }finally{v.close();w.close();}
  });
 });
+
+// Finite product acceptance corpus from R087: independent DFS oracle, no external truth.
+async function boundedReticula(core,deriveGroundedTask){
+const cases=[
+ ['chain-cut',[['a','b','f'],['b','z','g','T']]],
+ ['diamond-independent',[['a','b','f'],['b','z','g','T'],['a','c','h'],['c','z','i','T']]],
+ ['diamond-shared-family',[['a','b','f'],['b','z','g','T'],['a','c','f'],['c','z','i','T']]],
+ ['irrelevant-removal',[['a','b','g'],['b','z','h','T'],['c','d','f']]],
+ ['contested-residual',[['a','b','f'],['b','z','g','T'],['a','c','h'],['c','z','i','T'],['a','c','j','D',false]]],
+ ['contested-initial',[['a','b','f'],['b','z','g','T'],['a','b','h','D',false]]],
+ ['absent-family',[['a','b','g'],['b','z','h','T']]],
+ ['disconnected',[['a','b','f'],['c','z','g','T']]],
+ ['cycle-with-exit',[['a','b','f'],['b','z','g','T'],['a','c','h'],['c','d','i','T'],['d','c','j','T'],['d','z','k','T']]],
+ ['shared-suffix',[['a','b','f'],['b','z','g','T'],['a','c','h'],['c','b','i','T']]],
+ ['shared-prefix',[['a','b','f'],['b','c','g','T'],['c','z','h','T'],['b','d','i','T'],['d','z','j','T']]],
+ ['shorter-direct',[['a','z','f'],['a','b','g'],['b','z','h','T']]],
+ ['reverse-edge',[['a','b','f'],['z','b','g','T']]],
+ ['foreign-model',[['a','b','f'],['b','z','g','T'],['a','z','h','D',true,'foreign']]],
+ ['first-relation-license',[['a','b','f','T'],['b','z','g'],['a','c','h'],['c','z','i','T']]],
+ ['direct-denial',[['a','b','f'],['b','z','g','T'],['a','z','h','D',false]]],
+ ['opposition-removed',[['a','b','g'],['b','z','h','T'],['a','c','i'],['c','z','j','T'],['a','c','f','D',false]]],
+ ['deep-fork',[['a','b','f'],['b','c','g','T'],['c','z','h','T'],['a','d','i'],['d','e','j','T'],['e','v','k','T'],['v','z','l','T']]],
+ ['two-families-same-premise',[['a','b','f'],['a','b','h'],['b','z','g','T']]],
+ ['no-residual-licensed-path',[['a','b','f'],['b','z','g','T'],['a','c','h','T'],['c','z','i']]]
+];
+const profiles=[['plain-en','en','D',false],['plain-it','it','D',false],['constraints-en','en','C',false],['parts-en','en','P',false],['multiword-en','en','D',true]];
+// Independent exhaustive simple-path oracle (not the native BFS). No source
+// code or output from the product enters the reference calculation.
+function reference(edges,from,to,license){
+ const active=edges.filter(e=>e.scope==='local');const neg=new Set(active.filter(e=>!e.sign).map(e=>[e.a,e.b,e.type].join('|')));
+ const positive=active.filter(e=>e.sign);const paths=[];
+ function dfs(at,visited,path){if(at===to){paths.push(path);return;}for(const e of positive){if(e.a!==at||visited.has(e.b)||(!path.length?e.type!=='D':!license.includes(e.type)))continue;dfs(e.b,new Set([...visited,e.b]),[...path,e]);}}
+ dfs(from,new Set([from]),[]);
+ if(!paths.length)return 'UNKNOWN';
+ const denied=neg.has([from,to,'D'].join('|'));return !denied&&paths.some(p=>p.every(e=>!neg.has([e.a,e.b,e.type].join('|'))))?'DERIVED':'CONTESTED';
+}
+const verbs={D:['depends on','does not depend on'],C:['constrains','does not constrain'],P:['is part of','is not part of']};
+const rows=[];for(const [name,raw] of cases)for(const [profile,lang,typed,multi] of profiles){
+ const id=name+'-'+profile, model='lab'+rows.length, entity=x=>multi?'node '+x:x;
+ const edges=raw.map(([a,b,f,t='D',sign=true,scope='local'])=>({a:entity(a),b:entity(b),family:f,type:t==='T'?typed:t,sign,scope}));
+ const from=entity('a'),to=entity('z'),license=typed==='D'?['D']:['D',typed];
+ const before=reference(edges,from,to,license),after=before==='DERIVED'&&edges.some(e=>e.scope==='local'&&e.family==='f')?reference(edges.filter(e=>e.family!=='f'),from,to,license):'NOT_QUALIFIABLE';
+ let state=core.initialState();for(const [i,e] of edges.entries()){
+  const statement=`In model ${e.scope==='local'?model:'other'}, ${e.a} ${verbs[e.type][e.sign?0:1]} ${e.b}.`;
+  state=core.addEvidence(state,{claimId:'c'+i,statement,sourceId:'s'+i,sourceType:'user',sourceFingerprint:sha(model+':'+e.family),observedAt:now}).state;
+ }
+ const query=lang==='it'?`Nel modello transitivo ${model}, ${from} dipende da ${to}?`:`In transitive model ${model}${typed==='C'?' with constraints':typed==='P'?' with parts':''}, does ${from} depend on ${to}?`;
+ const text=query+(lang==='it'?' Senza la famiglia fonte ':' Without source family ')+sha(model+':f')+'.';
+ const preserved=JSON.stringify(state);let grounded;try{const g=deriveGroundedTask({text,requestId:'r'+rows.length,language:lang,proofRequired:false,maxAnswerBytes:8192},state,now);grounded={status:'ACCEPTED',expected:g.task.expected,match:g.task.expected.status===before&&g.task.expected.outcome===after};}catch(e){grounded={status:'REFUSED',reason:e.message};}
+ const start=performance.now();const cpu=process.cpuUsage();
+ let x;try{x=await core.cognitiveTurn({state,text,now,provider:null});}catch(e){rows.push({id,profile,edges,expected:{before,after},grounded,error:e.message,pass:false});continue;}
+ const elapsed=performance.now()-start,usage=process.cpuUsage(cpu),p=x.result.integration.epistemic_projection,r=p?.counterfactual_revision;
+ const keys=['claims','episodes','revokedSourceFingerprints','revokedSourceAliases','forecasts','cognitiveDeltas','tasks','k2CommandKeys'];
+ const invariant={inputUnchanged:JSON.stringify(state)===preserved,durableUnchanged:keys.every(k=>JSON.stringify(state[k])===JSON.stringify(x.state[k])),turnOnce:x.state.seq===state.seq+1,receipt:core.verifyLocalTurnReceipt({...x,text}),noAuthority:x.result.permissions.material_action===false&&x.result.permissions.external_execution===false&&x.result.provider_executed===false&&x.result.receipt.external_truth==='NOT_ATTESTED',noRealRevocation:x.result.answer.includes(lang==='it'?'Nessuna fonte e stata realmente revocata.':'No source was actually revoked.')};
+ const match=p?.status===before&&r?.outcome===after&&r?.family_sha256===sha(model+':f');
+ rows.push({id,profile,edges,query:text,expected:{before,after},observed:{before:p?.status??null,after:r?.outcome??null,answer:x.result.answer,receipt:x.result.receipt},grounded,invariant,wallMs:elapsed,cpuMs:(usage.user+usage.system)/1000,bytes:Buffer.byteLength(x.result.answer),pass:match&&Object.values(invariant).every(Boolean)});
+}
+
+ assert.equal(rows.length,100);for(const r of rows){assert.equal(r.pass,true,r.id);const negative=r.edges.some(e=>!e.sign);assert.equal(r.grounded.status==='REFUSED',negative,r.id);if(!negative)assert.equal(r.grounded.match,true,r.id);}
+ return rows;
+}
+test('Operational baseline: 100 typed reticula, actual answers, independent ground and invariants',()=>profile(async()=>{
+ const {deriveGroundedTask}=await import('../scripts/adaptive-recurrent-learning.mjs');const rows=await boundedReticula(core,deriveGroundedTask);assert.equal(rows.filter(r=>r.grounded.match===true).length,80);
+}));

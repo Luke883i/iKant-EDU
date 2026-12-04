@@ -36,6 +36,9 @@ function activeCompletionPin(path,value){
  const row=t.files.find(x=>x.path===path);
  if(!row)return value;
  must(t.source_base_sha==='9e82609f8c7a60e8e5712415169b9a57914ebd6a'&&t.external_release==='BLOCKED_EXTERNAL'&&row.previous_active_blob_sha===value&&git('rev-parse',t.source_base_sha+':'+path)===value,'HISTORICAL_PIN_'+path);
+ const latest=json('contracts/repository-simplification-decisions.json').runtime_consolidation_source_transitions;
+ const successor=latest?.files.find(x=>x.path===path);
+ if(successor){must(latest.source_base_sha==='395c4a807e15a895cc16ed2b5cd49356bb06d528'&&latest.external_release==='BLOCKED_EXTERNAL'&&successor.previous_active_blob_sha===row.allowed_blob_sha&&git('rev-parse',latest.source_base_sha+':'+path)===row.allowed_blob_sha,'RUNTIME_SUCCESSOR_'+path);return successor.allowed_blob_sha;}
  return row.allowed_blob_sha;
 }
 export const protocolDigest=p=>sha(JSON.stringify(stable(p)));
