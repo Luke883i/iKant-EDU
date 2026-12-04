@@ -2,7 +2,17 @@
 
 ## Roadmap convergente di sviluppo locale
 
-**Priorità concreta:** ADAPTIVE_CONVERGENCE · prossima slice derivata `5.E.7.a`; gruppo storico `ADAPTIVE_ADMISSION`; gate globale `K1.REVIEW`. I contratti di fase sotto restano obblighi di qualificazione aperti; la rotta seguente guida il lavoro locale senza chiudere gli AND globali.
+**Prossimo lavoro locale non distruttivo:** `6.A` (solo audit consumatori; candidata, CI nativa e review necessarie). **Accettazione storica ancora aperta:** `5.E.7.a`. Nessuna cancellazione, grant o promozione.
+
+- Shared cognitiveTurn delivers bounded typed and ordinary revision with attributed evidence, stable receipt, no new writer or provider.
+- Ordinary verified ingress preserves COMPLETE, local adaptive review and explicit OFF; operator grants remain separate, not product authorization.
+- Finite native behavior and physical negative oracles, exact source and handoff, parity, rollback and voting CI on candidate SHA.
+- Existing economic and settlement experiments remain reproducible, not independent benefit or automatic ordinary admission.
+- 6.A consumer audit is read-only; each 6.B absorption must prove own behavioral/causal parity and unknown consumer closure; 7.A requires independent acceptance.
+
+**Residui:** A01, R09, A03, A07, I07, A08, C08, A09, S08, A05, A10.
+
+**Priorità storica di qualificazione:** ADAPTIVE_CONVERGENCE · prossima slice derivata `5.E.7.a`; gruppo storico `ADAPTIVE_ADMISSION`; gate globale `K1.REVIEW`. I contratti di fase sotto restano obblighi di qualificazione aperti; la rotta seguente guida il lavoro locale senza chiudere gli AND globali.
 
 | Fase | Capacità | Stato | Uscita / evidenza |
 | --- | --- | --- | --- |

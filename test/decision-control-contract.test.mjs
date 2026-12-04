@@ -25,7 +25,7 @@ test('DECISION-CONTRACT actual Git blob IDs pin the unchanged core and sole Stat
  assert.equal(execFileSync('git',['rev-parse',a.source_lock.dialogue_core_successor_base+':src/core.mjs'],{cwd:root,encoding:'utf8'}).trim(),a.source_lock.active_ranked_core_blob);
  for(const [path,sha] of [['src/core.mjs',a.source_lock.active_cognitive_utility_core_blob],['src/store.mjs',a.source_lock.active_state_vault_blob]]){
   const actual=execFileSync('git',['hash-object',path],{cwd:root,encoding:'utf8'}).trim();
-  if(path==='src/core.mjs'){assert.equal(execFileSync('git',['rev-parse','9e82609f8c7a60e8e5712415169b9a57914ebd6a:src/core.mjs'],{cwd:root,encoding:'utf8'}).trim(),sha);assert.equal(actual,'be1961ab4050ec8cc2fe3a7ecfa1979de4f2fb75','CORE_OR_WRITER_BLOB_CHANGED:'+path);}else assert.equal(actual,sha,'CORE_OR_WRITER_BLOB_CHANGED:'+path);
+  if(path==='src/core.mjs'){assert.equal(execFileSync('git',['rev-parse','9e82609f8c7a60e8e5712415169b9a57914ebd6a:src/core.mjs'],{cwd:root,encoding:'utf8'}).trim(),sha);assert.equal(actual,'9bc336ecad246b5b796473b8ca111f0d11aad192','CORE_OR_WRITER_BLOB_CHANGED:'+path);}else assert.equal(actual,sha,'CORE_OR_WRITER_BLOB_CHANGED:'+path);
  }
 });
 test('DECISION-CONTRACT real focused counterfactual cannot change cognitiveTurn',async()=>{

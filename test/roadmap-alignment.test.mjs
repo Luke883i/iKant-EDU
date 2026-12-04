@@ -4,7 +4,7 @@ import {readFileSync,writeFileSync,mkdtempSync,rmSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {spawnSync} from 'node:child_process';
-import {benchmark,calculateGaps,validateAlignment,buildReport,verifyPacket,referenceInventory,liveNext,changedObjects,verifyConvergenceTrace} from '../scripts/roadmap-alignment.mjs';
+import {benchmark,calculateGaps,validateAlignment,buildReport,verifyPacket,referenceInventory,liveNext,operationalNext,changedObjects,verifyConvergenceTrace} from '../scripts/roadmap-alignment.mjs';
 const root=new URL('../',import.meta.url),read=p=>readFileSync(new URL(p,root),'utf8');
 const candidate=JSON.parse(read('contracts/canonical-roadmap.json'));
 const packet=JSON.parse(read('contracts/roadmap-reconciliation.json'));
@@ -176,4 +176,10 @@ test('Current detailed route cannot close wave by status-only promotion',()=>{
  const groups=[u.integration_qualification.leaves,u.integration_qualification.semantic_audit.leaves,u.interdomain_qualification.leaves,u.economy_qualification.leaves,u.settlement_qualification.leaves];
  for(const rows of groups)for(const leaf of rows){leaf.status='OPEN';assert.throws(()=>liveNext(y),/DETAIL_OPEN_LEAF/);leaf.status='PASS_SCOPED';}
  assert.equal(liveNext(y),'6.A');
+});
+
+test('Bounded contraction entry is read-only, preserves every historical gate and rejects promotion',()=>{
+ assert.equal(liveNext(candidate),'5.E.7.a');assert.equal(operationalNext(candidate),'6.A');
+ for(const edit of [o=>o.allow_deletion=true,o=>o.external='AUTHORIZED',o=>o.authority=1,o=>o.work_next='6.B',o=>o.residual.pop(),o=>o.status='PASS_SCOPED']){const c=structuredClone(candidate);edit(c.roadmap_alignment.convergence.operational_exit);assert.throws(()=>operationalNext(c),/OPERATIONAL_ENTRY/);assert.ok(validateAlignment(c).some(e=>e.startsWith('OPERATIONAL_ENTRY')));}
+ const c=structuredClone(candidate);delete c.roadmap_alignment.convergence.operational_exit;assert.equal(operationalNext(c),'5.E.7.a');
 });

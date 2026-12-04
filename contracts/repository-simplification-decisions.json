@@ -4293,5 +4293,159 @@
         "reason": "Preserve exact historical pin and resolve the verified handoff successor; no weakening of acceptance or runtime change."
       }
     ]
+  },
+  "runtime_consolidation_source_transitions": {
+    "schema": "ikant-runtime-consolidation-source-transitions/1",
+    "source_base_sha": "395c4a807e15a895cc16ed2b5cd49356bb06d528",
+    "external_release": "BLOCKED_EXTERNAL",
+    "files": [
+      {
+        "path": ".github/workflows/recurrent-integral.yml",
+        "baseline_blob_sha": null,
+        "previous_active_blob_sha": "79c2c32b1f017deee51cf47d9959dcdf296a7b31",
+        "allowed_blob_sha": "8323f14c72969317e72e03e59674d12b2ff16c5c",
+        "reason": "Bounded runtime consolidation or exact active assurance successor; historical source and external limits retained."
+      },
+      {
+        "path": "contracts/canonical-roadmap.json",
+        "baseline_blob_sha": "5b8709bddd113421674c6600afc518d12249f963",
+        "previous_active_blob_sha": "5e5552c4acb7efd608de1d07b48248d23d66a980",
+        "allowed_blob_sha": "acf964a1c7f1fdd3460fba89a9719f59933f204a",
+        "reason": "Bounded runtime consolidation or exact active assurance successor; historical source and external limits retained."
+      },
+      {
+        "path": "contracts/documentation-reader-dod.json",
+        "baseline_blob_sha": "1f3b002850623a6ffd7561f7c8c90b96d4bb216a",
+        "previous_active_blob_sha": "57b5dc92fd753d4f12a97dad57e6942d1b27b53e",
+        "allowed_blob_sha": "3ce097d9ae95107061d8646e8d43d6b32bf77024",
+        "reason": "Bounded runtime consolidation or exact active assurance successor; historical source and external limits retained."
+      },
+      {
+        "path": "contracts/functional-access.json",
+        "baseline_blob_sha": null,
+        "previous_active_blob_sha": "2822802a3d5f601e8cec18f2ea0ae75f7550866b",
+        "allowed_blob_sha": "0e54bc4d766a95ac590055c47fe6a39b2de2872d",
+        "reason": "Bounded runtime consolidation or exact active assurance successor; historical source and external limits retained."
+      },
+      {
+        "path": "contracts/knowledge-triangle.json",
+        "baseline_blob_sha": null,
+        "previous_active_blob_sha": "4a85da3b89ba85344ebcf44ba9646a1fc267ee06",
+        "allowed_blob_sha": "fe043be07f8aa90b5a56bb058473572fd856d806",
+        "reason": "Bounded runtime consolidation or exact active assurance successor; historical source and external limits retained."
+      },
+      {
+        "path": "contracts/surface-unification.json",
+        "baseline_blob_sha": null,
+        "previous_active_blob_sha": "cc32562496689436d2b3f67c1969cdfac507673c",
+        "allowed_blob_sha": "4a396ba2c82a498d3f1e9bab3bd0ad9559eef9d3",
+        "reason": "Bounded runtime consolidation or exact active assurance successor; historical source and external limits retained."
+      },
+      {
+        "path": "docs/ROADMAP.md",
+        "baseline_blob_sha": "9a456b577a442d2d8b3952cc2c345dc790c0ea27",
+        "previous_active_blob_sha": "2cbf76c3ace11419c32a6a752d3845f9781c3bf2",
+        "allowed_blob_sha": "96cee3a8de01389159dd95f55a20068ce4d4495b",
+        "reason": "Bounded runtime consolidation or exact active assurance successor; historical source and external limits retained."
+      },
+      {
+        "path": "scripts/adaptive-local-adoption.mjs",
+        "baseline_blob_sha": null,
+        "previous_active_blob_sha": "aaccf4888a277bbbfb4bcf29f63d4e769517543b",
+        "allowed_blob_sha": "b932b18a6d9595ebb8f98574b7100cdc15d82c5b",
+        "reason": "Bounded runtime consolidation or exact active assurance successor; historical source and external limits retained."
+      },
+      {
+        "path": "scripts/adaptive-recurrent-learning.mjs",
+        "baseline_blob_sha": null,
+        "previous_active_blob_sha": "5990130246a69df69a26a2b9e3433629eb609a16",
+        "allowed_blob_sha": "cfe29c3008d05488d2b670254d341a02173795f9",
+        "reason": "Bounded runtime consolidation or exact active assurance successor; historical source and external limits retained."
+      },
+      {
+        "path": "scripts/decision-control-contract-check.mjs",
+        "baseline_blob_sha": null,
+        "previous_active_blob_sha": "245f79015ceb6310d748c238327d90263fda1f2e",
+        "allowed_blob_sha": "d9f21c0d18ea7c90ed09f35bceaae957cec13c70",
+        "reason": "Bounded runtime consolidation or exact active assurance successor; historical source and external limits retained."
+      },
+      {
+        "path": "scripts/recurrent-integral-completion.mjs",
+        "baseline_blob_sha": null,
+        "previous_active_blob_sha": "3a6d9795765b26e5f6ecd516d0db5e1860fad397",
+        "allowed_blob_sha": "69a949ccbdb8d9f409dbb6f3a7c9e31a37e5a7b4",
+        "reason": "Bounded runtime consolidation or exact active assurance successor; historical source and external limits retained."
+      },
+      {
+        "path": "scripts/roadmap-alignment.mjs",
+        "baseline_blob_sha": null,
+        "previous_active_blob_sha": "d9c19d50dcd37e2a6597528c4f2c21dde071364c",
+        "allowed_blob_sha": "128f916721e4991ff6040dc326b2ed5816106fa3",
+        "reason": "Bounded runtime consolidation or exact active assurance successor; historical source and external limits retained."
+      },
+      {
+        "path": "src/cognitive-backlog.mjs",
+        "baseline_blob_sha": "59f28900a594336979bb104b1faad8d34230c9da",
+        "previous_active_blob_sha": "bacd8d1f81687da1110dc7d0fe86a8224472ddd2",
+        "allowed_blob_sha": "1d746592479e14bf745e11d4bc8f49bf5db28064",
+        "reason": "Bounded runtime consolidation or exact active assurance successor; historical source and external limits retained."
+      },
+      {
+        "path": "src/core.mjs",
+        "baseline_blob_sha": "5d9c39fc64a8e68df87a972f8c1b698bc98043d3",
+        "previous_active_blob_sha": "be1961ab4050ec8cc2fe3a7ecfa1979de4f2fb75",
+        "allowed_blob_sha": "9bc336ecad246b5b796473b8ca111f0d11aad192",
+        "reason": "Bounded runtime consolidation or exact active assurance successor; historical source and external limits retained."
+      },
+      {
+        "path": "test/adaptive-local-adoption.test.mjs",
+        "baseline_blob_sha": null,
+        "previous_active_blob_sha": "6acde878670e7c745a00e4b0de336fcbf0ad0ee5",
+        "allowed_blob_sha": "cd315c651c96a5da0950b04d935a047fd95102b6",
+        "reason": "Bounded runtime consolidation or exact active assurance successor; historical source and external limits retained."
+      },
+      {
+        "path": "test/adaptive-strategy.test.mjs",
+        "baseline_blob_sha": null,
+        "previous_active_blob_sha": "44154939168ea60a9407edc2278b3b9ba9808109",
+        "allowed_blob_sha": "008bcc1bf831098256b27062e75e6610fb29672d",
+        "reason": "Bounded runtime consolidation or exact active assurance successor; historical source and external limits retained."
+      },
+      {
+        "path": "test/adaptive-utility-measurement.test.mjs",
+        "baseline_blob_sha": null,
+        "previous_active_blob_sha": "3ca63f195a9b217891ff2e42d0b679f377d12b20",
+        "allowed_blob_sha": "9bd550af8f83b94f96cb7f525d9413b3b581aea6",
+        "reason": "Bounded runtime consolidation or exact active assurance successor; historical source and external limits retained."
+      },
+      {
+        "path": "test/counterfactual-epistemic-revision.test.mjs",
+        "baseline_blob_sha": null,
+        "previous_active_blob_sha": "eca34b7282ce073d8c796f46b4abacd08a0e77e2",
+        "allowed_blob_sha": "28accc35c49a0d31604b61550d17b2074e462004",
+        "reason": "Preserve unsupported syntax rejection; typed counterfactual now has positive native and unchanged-state controls."
+      },
+      {
+        "path": "test/decision-control-contract.test.mjs",
+        "baseline_blob_sha": null,
+        "previous_active_blob_sha": "3e773d0685b1518ecec6c1b59102e76170cd8361",
+        "allowed_blob_sha": "c0e7774323f5e25d75d3d2ee70b9bec8ac2a5e61",
+        "reason": "Bounded runtime consolidation or exact active assurance successor; historical source and external limits retained."
+      },
+      {
+        "path": "test/interdomain-transfer.test.mjs",
+        "baseline_blob_sha": null,
+        "previous_active_blob_sha": "99f660b9162a53ea19b9b21c61b15af93d2dbc12",
+        "allowed_blob_sha": "178667c2a82a01084229e3f0594af48a3812597f",
+        "reason": "Bounded runtime consolidation or exact active assurance successor; historical source and external limits retained."
+      },
+      {
+        "path": "test/roadmap-alignment.test.mjs",
+        "baseline_blob_sha": null,
+        "previous_active_blob_sha": "a33a6e0891b780393fd3731b504fc630abc32af3",
+        "allowed_blob_sha": "88bd9fb86f0eb72df6266a039a75da8d1c320646",
+        "reason": "Bounded runtime consolidation or exact active assurance successor; historical source and external limits retained."
+      }
+    ]
   }
 }

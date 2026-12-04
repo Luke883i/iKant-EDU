@@ -84,7 +84,11 @@ test('Revision native: explicit admission, freshness, foreign family, revocation
   try{const x=await core.cognitiveTurn({state:f.state,text:f.text,now:NOW});assert.equal(revision(x),undefined);assert.equal(core.verifyLocalTurnReceipt({...x,text:f.text}),true);}finally{if(old===undefined)delete process.env[key];else process.env[key]=old;}
  }
  const opt=await core.cognitiveTurn({state:f.state,text:f.text,now:NOW,remember:true});assert.equal(revision(opt),undefined);
- for(const text of [f.text.replace('Without source family','Perhaps without source family'),f.text.replace('transitive model lab0','transitive model lab0 with parts'),f.text+' extra'])assert.equal(revision(await core.cognitiveTurn({state:f.state,text,now:NOW})),undefined);
+ for(const text of [f.text.replace('Without source family','Perhaps without source family'),f.text.replace('transitive model lab0','transitive model lab0 with unsupported relations'),f.text+' extra'])assert.equal(revision(await core.cognitiveTurn({state:f.state,text,now:NOW})),undefined);
+ for(const modifier of [' with parts',' with constraints']){
+  const text=f.text.replace('transitive model lab0','transitive model lab0'+modifier);
+  await run({...f,text});
+ }
  process.env[keys[3]]='OFF';assert.equal(core.verifyLocalTurnReceipt({...initial,text:f.text}),true,'replay is versioned, not current flag');
 }));
 test('Revision surfaces: actual session-chat and MCP, one writer, retry, verified logo',async t=>{

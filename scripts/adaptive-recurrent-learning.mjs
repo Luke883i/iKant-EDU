@@ -2,6 +2,7 @@
 import {createHash} from 'node:crypto';
 import {readFileSync} from 'node:fs';
 import {openAdaptiveLocalRuntime} from './adaptive-local-adoption.mjs';
+import {parseAdaptiveRevisionRequest} from '../src/core.mjs';
 const sha=x=>createHash('sha256').update(JSON.stringify(x)).digest('hex');
 const bytesSha=x=>createHash('sha256').update(x).digest('hex');
 // Match the existing core receipt's stable serialization; no second state format.
@@ -9,13 +10,12 @@ const stateDigest=x=>bytesSha(JSON.stringify(x,(k,v)=>v&&!Array.isArray(v)&&type
 const lastObservation=r=>r.history.findLast(e=>e.type==='OBSERVATION');
 const checkpointBound=(report,state)=>{const last=lastObservation(report);return !!last&&state?.scope===report.scope&&state.seq===last.actual.receipt.seq&&stateDigest(state)===last.actual.receipt.state_sha256;};
 const must=(v,e)=>{if(!v)throw Error(e);};
-const pin='aaccf4888a277bbbfb4bcf29f63d4e769517543b';
+const pin='b932b18a6d9595ebb8f98574b7100cdc15d82c5b';
 const own=bytesSha(readFileSync(new URL(import.meta.url)));
 function sources(){must(bytesSha(readFileSync(new URL(import.meta.url)))===own,'LEARNING_SOURCE_DRIFT');const b=readFileSync(new URL('./adaptive-local-adoption.mjs',import.meta.url));must(createHash('sha1').update('blob '+b.length+'\0').update(b).digest('hex')===pin,'LEARNING_ADOPTION_DRIFT');}
 const statuses={en:{DERIVED:'In the stated model a supported derivation exists.',UNKNOWN:'The stated evidence does not determine the conclusion.',CONTESTED:'In the stated model the conclusion is contested.'},it:{DERIVED:'Nel modello dichiarato esiste una derivazione supportata.',UNKNOWN:'Le evidenze dichiarate non determinano la conclusione.',CONTESTED:'Nel modello dichiarato la conclusione e contestata.'}};
 const outcomes={en:{DERIVED:'the derivation remains supported',UNKNOWN:'this does not mean falsity',CONTESTED:'the conclusion is contested',NOT_QUALIFIABLE:'cannot be qualified'},it:{DERIVED:'la derivazione resta supportata',UNKNOWN:'questo non significa falsita',CONTESTED:'la conclusione risulta contestata',NOT_QUALIFIABLE:'non e qualificabile'}};
 const fields=(x,keys)=>x&&Object.getPrototypeOf(x)===Object.prototype&&Object.keys(x).sort().join('|')===keys.slice().sort().join('|');
-const grammar=/^(?:In transitive model [a-z0-9_-]{1,40}, does [a-z0-9_-]{1,40} depend on [a-z0-9_-]{1,40}\? Without source family|Nel modello transitivo [a-z0-9_-]{1,40}, [a-z0-9_-]{1,40} dipende da [a-z0-9_-]{1,40}\? Senza la famiglia fonte) [a-f0-9]{64}\.$/u;
 const keyOf=q=>q.rule?sha([q.profile,q.rule.selector,q.rule.enable]):null;
 // Exact, precommitted requirements, not model names or answer labels. No
 // interpolation to unseen budgets and no transfer of authority across contexts.
@@ -25,9 +25,9 @@ const contextualKey=(ruleKey,context)=>ruleKey?sha([ruleKey,context]):null;
 function plan(tasks,training,heldout){
  must(Array.isArray(tasks)&&tasks.length>0&&tasks.length<=16&&Array.isArray(training)&&Array.isArray(heldout),'LEARNING_PLAN_BUDGET');
  const seen=new Set(),texts=new Set(),excluded=new Set([...training,...heldout].map(t=>t.text));
- for(const t of tasks){must(fields(t,['text','requestId','language','expected','maxAnswerBytes'])&&typeof t.text==='string'&&grammar.test(t.text)&&typeof t.requestId==='string'&&/^[A-Za-z0-9_-]{1,90}$/.test(t.requestId)&&!seen.has(t.requestId)&&!excluded.has(t.text)&&!texts.has(t.text),'LEARNING_PLAN_SCOPE');seen.add(t.requestId);texts.add(t.text);
+ for(const t of tasks){must(fields(t,['text','requestId','language','expected','maxAnswerBytes'])&&typeof t.text==='string'&&parseAdaptiveRevisionRequest(t.text)&&typeof t.requestId==='string'&&/^[A-Za-z0-9_-]{1,90}$/.test(t.requestId)&&!seen.has(t.requestId)&&!excluded.has(t.text)&&!texts.has(t.text),'LEARNING_PLAN_SCOPE');seen.add(t.requestId);texts.add(t.text);
   must(Object.hasOwn(statuses,t.language)&&(t.language==='it')===t.text.startsWith('Nel ')&&fields(t.expected,['status','outcome','path'])&&Object.hasOwn(statuses[t.language],t.expected.status)&&Object.hasOwn(outcomes[t.language],t.expected.outcome),'LEARNING_ORACLE');
-  must(t.expected.path===null||(['DERIVED','CONTESTED'].includes(t.expected.outcome)&&Array.isArray(t.expected.path)&&t.expected.path.length>=2&&t.expected.path.length<=16&&t.expected.path.every(x=>typeof x==='string'&&/^[a-z0-9_-]{1,40}$/.test(x))),'LEARNING_PATH');
+  must(t.expected.path===null||(['DERIVED','CONTESTED'].includes(t.expected.outcome)&&Array.isArray(t.expected.path)&&t.expected.path.length>=2&&t.expected.path.length<=16&&t.expected.path.every(x=>typeof x==='string'&&x.length<=80&&/^[a-z][a-z0-9-]*(?: [a-z][a-z0-9-]*){0,3}$/.test(x))),'LEARNING_PATH');
   must(Number.isSafeInteger(t.maxAnswerBytes)&&t.maxAnswerBytes>=1&&t.maxAnswerBytes<=8192,'LEARNING_ANSWER_BUDGET');
  }
  return structuredClone(tasks);
@@ -196,20 +196,20 @@ export function replayLearningHistory(report){
 // unsupported graph, ambiguous shortest proof or exhausted budget is a blocker,
 // not an invitation to relax the operator's proof or answer-size requirements.
 export function deriveGroundedTask(spec,state,asOf){
- must(fields(spec,['text','requestId','language','proofRequired','maxAnswerBytes'])&&typeof spec.proofRequired==='boolean'&&typeof spec.text==='string'&&grammar.test(spec.text),'GROUND_SPEC');
- const m=/^(?:In transitive model ([a-z0-9_-]+), does ([a-z0-9_-]+) depend on ([a-z0-9_-]+)\? Without source family|Nel modello transitivo ([a-z0-9_-]+), ([a-z0-9_-]+) dipende da ([a-z0-9_-]+)\? Senza la famiglia fonte) ([a-f0-9]{64})\.$/u.exec(spec.text);
- const model=m[1]??m[4],from=m[2]??m[5],to=m[3]??m[6],family=m[7],time=Date.parse(asOf);
+ must(fields(spec,['text','requestId','language','proofRequired','maxAnswerBytes'])&&typeof spec.proofRequired==='boolean'&&typeof spec.text==='string'&&parseAdaptiveRevisionRequest(spec.text),'GROUND_SPEC');
+ const {model,from,to,family,language,relation}=parseAdaptiveRevisionRequest(spec.text),time=Date.parse(asOf);
+ must(language===spec.language,'GROUND_SPEC');
  must(Number.isFinite(time)&&typeof asOf==='string'&&state&&typeof state.scope==='string'&&state.claims&&typeof state.claims==='object'&&from!==to&&Array.isArray(state.revokedSourceFingerprints??[])&&Array.isArray(state.revokedSourceAliases??[]),'GROUND_STATE');
  const edges=[];
  for(const c of Object.values(state.claims)){
-  const p=/^In model ([a-z0-9_-]+), ([a-z0-9_-]+) depends on ([a-z0-9_-]+)\.$/u.exec(c.statement);
+  const p=/^In model ([a-z0-9_-]+), ([a-z][a-z0-9-]*(?: [a-z][a-z0-9-]*){0,3}) (depends on|constrains|is part of) ([a-z][a-z0-9-]*(?: [a-z][a-z0-9-]*){0,3})\.$/u.exec(c.statement);
   must(p&&c.contradictions.length===0,'GROUND_UNSUPPORTED_CLAIM');
   if(p[1]!==model)continue;
-  for(const e of c.supports){must(e.sourceType==='user'&&/^[a-f0-9]{64}$/.test(e.sourceFingerprint??'')&&e.familyKey==='sha256:'+e.sourceFingerprint&&(e.expiresAt==null)&&(e.observedAt==null||Number.isFinite(Date.parse(e.observedAt))&&Date.parse(e.observedAt)<=time)&&!(state.revokedSourceFingerprints??[]).includes(e.sourceFingerprint)&&!(state.revokedSourceAliases??[]).includes(e.key),'GROUND_UNSUPPORTED_SOURCE');edges.push({a:p[2],b:p[3],family:e.sourceFingerprint});}
+  for(const e of c.supports){must(e.sourceType==='user'&&/^[a-f0-9]{64}$/.test(e.sourceFingerprint??'')&&e.familyKey==='sha256:'+e.sourceFingerprint&&(e.expiresAt==null)&&(e.observedAt==null||Number.isFinite(Date.parse(e.observedAt))&&Date.parse(e.observedAt)<=time)&&!(state.revokedSourceFingerprints??[]).includes(e.sourceFingerprint)&&!(state.revokedSourceAliases??[]).includes(e.key),'GROUND_UNSUPPORTED_SOURCE');edges.push({a:p[2],b:p[4],relation:({'depends on':'DEPENDS_ON','constrains':'CONSTRAINS','is part of':'PART_OF'})[p[3]],family:e.sourceFingerprint});}
  }
  must(edges.length<=128&&(state.revokedSourceFingerprints??[]).length<256&&(state.revokedSourceAliases??[]).length<384,'GROUND_BUDGET');
  // Independent exhaustive simple-path enumeration, not the native BFS.
- function solve(es){let best=[],limit=0;function visit(path){must(++limit<=4096,'GROUND_SEARCH_BUDGET');if(path.at(-1)===to){if(!best.length||path.length<best[0].length)best=[path];else if(path.length===best[0].length)best.push(path);return;}if(best.length&&path.length>=best[0].length)return;const next=new Set(es.filter(e=>e.a===path.at(-1)).map(e=>e.b));for(const b of next)if(!path.includes(b))visit([...path,b]);}visit([from]);return best;}
+ function solve(es){let best=[],limit=0;function visit(path){must(++limit<=4096,'GROUND_SEARCH_BUDGET');if(path.at(-1)===to){if(!best.length||path.length<best[0].length)best=[path];else if(path.length===best[0].length)best.push(path);return;}if(best.length&&path.length>=best[0].length)return;const next=new Set(es.filter(e=>e.a===path.at(-1)&&(path.length===1?e.relation==='DEPENDS_ON':['DEPENDS_ON',relation].includes(e.relation))).map(e=>e.b));for(const b of next)if(!path.includes(b))visit([...path,b]);}visit([from]);return best;}
  const base=solve(edges),residual=base.length&&edges.some(e=>e.family===family)?solve(edges.filter(e=>e.family!==family)):null;
  const outcome=residual===null?'NOT_QUALIFIABLE':residual.length?'DERIVED':'UNKNOWN';
  const needsPath=spec.proofRequired&&outcome==='DERIVED';must(!needsPath||residual.length===1&&residual[0].length<=16,'GROUND_AMBIGUOUS_PROOF');

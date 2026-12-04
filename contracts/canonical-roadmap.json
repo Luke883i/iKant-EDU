@@ -2987,6 +2987,38 @@
           ],
           "rollback": "Revert audit-only candidate and regenerate census; no runtime state migration or new permission."
         }
+      },
+      "operational_exit": {
+        "schema": "ikant-bounded-contraction-entry/1",
+        "status": "CANDIDATE_NATIVE_CI_REQUIRED",
+        "base": "395c4a807e15a895cc16ed2b5cd49356bb06d528",
+        "scope": "LOCAL_BOUNDED_BASELINE_NOT_GLOBAL_ACCEPTANCE",
+        "work_next": "6.A",
+        "historical_next": "5.E.7.a",
+        "authority": 0,
+        "external": "BLOCKED_EXTERNAL",
+        "allow_deletion": false,
+        "criteria": [
+          "Shared cognitiveTurn delivers bounded typed and ordinary revision with attributed evidence, stable receipt, no new writer or provider.",
+          "Ordinary verified ingress preserves COMPLETE, local adaptive review and explicit OFF; operator grants remain separate, not product authorization.",
+          "Finite native behavior and physical negative oracles, exact source and handoff, parity, rollback and voting CI on candidate SHA.",
+          "Existing economic and settlement experiments remain reproducible, not independent benefit or automatic ordinary admission.",
+          "6.A consumer audit is read-only; each 6.B absorption must prove own behavioral/causal parity and unknown consumer closure; 7.A requires independent acceptance."
+        ],
+        "residual": [
+          "A01",
+          "R09",
+          "A03",
+          "A07",
+          "I07",
+          "A08",
+          "C08",
+          "A09",
+          "S08",
+          "A05",
+          "A10"
+        ],
+        "rule": "Do not mark historical leaves PASS or advance acceptance by declaration. A safe, non-destructive consumer audit may be prepared without exhaustive historical coverage. Merge and 6.B require independent review of actual native results."
       }
     }
   }

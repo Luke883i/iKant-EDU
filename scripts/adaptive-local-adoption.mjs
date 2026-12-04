@@ -9,8 +9,8 @@ const pins={
  'assets/branding/ikant-oneshell.png':'cc6fa4eeb31ae76c4db35d8a571799c355014a1a',
  'ontology.json':'d95e07312293bd8c35d6d73274ccc359e93234e5',
  'scripts/adaptive-strategy-synthesis.mjs':'c40cf290aee0750aac62f623c2e82fcf0f575bee',
- 'src/cognitive-backlog.mjs':'bacd8d1f81687da1110dc7d0fe86a8224472ddd2',
- 'src/core.mjs':'be1961ab4050ec8cc2fe3a7ecfa1979de4f2fb75',
+ 'src/cognitive-backlog.mjs':'1d746592479e14bf745e11d4bc8f49bf5db28064',
+ 'src/core.mjs':'9bc336ecad246b5b796473b8ca111f0d11aad192',
  'src/decision-control-admission.mjs':'74e09913f838a8adf5d627a16e02d6ef4119f719',
  'src/faculties.mjs':'bec837f37a702cab9d3764337defbc48fdd5776c',
  'src/focus-trust-policy.mjs':'613df8beee52d3a7180b938b0ac705721dc29f97',
@@ -38,7 +38,6 @@ const controls=['IKANT_EPISTEMIC_REVISION_MODE','IKANT_COGNITIVE_UTILITY_MODE'];
 const profiles={PR93:['OFF','ON'],REVISION_ONLY:['ON','OFF']};
 const settings=(profile,enable=[])=>({...common,...Object.fromEntries(controls.map((k,i)=>[k,enable.includes(i)?'ON':profiles[profile][i]]))});
 const name=/^[A-Za-z0-9_-]{1,90}$/u;
-const revision=/^(?:In transitive model [a-z0-9_-]{1,40}, does [a-z0-9_-]{1,40} depend on [a-z0-9_-]{1,40}\? Without source family|Nel modello transitivo [a-z0-9_-]{1,40}, [a-z0-9_-]{1,40} dipende da [a-z0-9_-]{1,40}\? Senza la famiglia fonte) [a-f0-9]{64}\.$/u;
 const fields=(x,keys)=>x&&Object.getPrototypeOf(x)===Object.prototype&&Object.keys(x).sort().join('|')===keys.slice().sort().join('|');
 // Only the trusted local host receives this API. No wire endpoint exposes a grant.
 export async function openAdaptiveLocalRuntime({principal,session,profile='PR93',state,training,heldout,baselineOnly=false}={}){
@@ -58,12 +57,12 @@ export async function openAdaptiveLocalRuntime({principal,session,profile='PR93'
 async function workerMain(){
  verifySources();
  const {principal,session,profile,state,training,heldout,baselineOnly}=workerData,scope=principal+':'+session;
- const [{synthesizeStrategy,qualifySynthesizedStrategy},{StateVault},{createSessionChatRuntime},{createMcpRuntime},{validateState,initialState}]=await Promise.all([
+ const [{synthesizeStrategy,qualifySynthesizedStrategy},{StateVault},{createSessionChatRuntime},{createMcpRuntime},{validateState,initialState,parseAdaptiveRevisionRequest}]=await Promise.all([
   import('./adaptive-strategy-synthesis.mjs'),import('../src/store.mjs'),import('../src/session-chat.mjs'),import('../src/server.mjs'),import('../src/core.mjs')]);
  must(typeof baselineOnly==='boolean'&&(!baselineOnly||training===undefined&&heldout===undefined),'ADOPTION_BASELINE_SCOPE');
  const d=baselineOnly?null:await synthesizeStrategy(training,profile),rule=d?.strategy??null;
  const study=rule?await qualifySynthesizedStrategy(rule,heldout):null;
- const eligible=study?.qualification.eligible===true&&rule.selector==='REVISION_REQUEST'&&rule.enable.length===1&&profiles[profile][rule.enable[0]]==='OFF'&&heldout.every(t=>revision.test(t.text)===(t.expected.outcome!==null))&&study.pairs.every(p=>p.alternative.score.correct===true&&p.row.qB>=p.row.qA&&p.row.epiB>=p.row.epiA&&sha(p.baseline.settings)===sha(settings(profile))&&sha(p.alternative.settings)===sha(settings(profile,p.expected.outcome===null?[]:rule.enable)));
+ const eligible=study?.qualification.eligible===true&&rule.selector==='REVISION_REQUEST'&&rule.enable.length===1&&profiles[profile][rule.enable[0]]==='OFF'&&heldout.every(t=>!!parseAdaptiveRevisionRequest(t.text)===(t.expected.outcome!==null))&&study.pairs.every(p=>p.alternative.score.correct===true&&p.row.qB>=p.row.qA&&p.row.epiB>=p.row.epiA&&sha(p.baseline.settings)===sha(settings(profile))&&sha(p.alternative.settings)===sha(settings(profile,p.expected.outcome===null?[]:rule.enable)));
  // The report itself is retained only inside the worker. A digest is not a signature.
  const qualification={schema:'ikant-local-adaptive-qualification/1',scope,profile,...(baselineOnly?{baseline_only:true}:{}),eligible:!!eligible,rule:rule??null,qualification_sha256:sha([randomBytes(32).toString('hex'),scope,profile,pins,adapterSha,state??null,study]),pairs:study?.pairs.length??0,gains:study?.pairs.filter(p=>p.row.epiB>p.row.epiA).length??0,authority:0,external:'BLOCKED_EXTERNAL'};
  const vault=new StateVault();const seed=state??initialState(principal,session);validateState(seed,principal,session);if(seed.seq>0)vault.commit(principal,session,seed,{durable:false,eventType:'LOCAL_ADAPTIVE_SEED'});else must(sha(seed)===sha(initialState(principal,session)),'INVALID_EMPTY_SEED');
@@ -81,7 +80,7 @@ async function workerMain(){
   }
   must(op==='turn'&&fields(data,['surface','input'])&&['chat','mcp'].includes(data.surface)&&fields(data.input,['text','requestId'])&&typeof data.input.text==='string'&&data.input.text.length<=4096&&data.input.text.trim()&&typeof data.input.requestId==='string'&&name.test(data.input.requestId),'ADOPTION_TURN_SCOPE');
   const {surface,input}=data,before=vault.load(principal,session),retry=before.requestKeys.some(x=>x.id===input.requestId);
-  const selected=!!(grant&&grant.remaining>0&&performance.now()<grant.deadline&&!retry&&revision.test(input.text));
+  const selected=!!(grant&&grant.remaining>0&&performance.now()<grant.deadline&&!retry&&parseAdaptiveRevisionRequest(input.text));
   const env=settings(profile,selected?rule.enable:[]);Object.assign(process.env,env);
   try{
    const args={...input,session,persist:false},result=await (surface==='chat'?chat.turn(args):mcp.callTool('ikant_turn',args));
