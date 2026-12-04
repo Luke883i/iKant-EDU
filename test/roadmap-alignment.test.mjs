@@ -110,13 +110,15 @@ test('Convergence physical checker lesions reject stale trace and changed object
 // Fixture: acceptance dependencies, independent of the live selection result.
 function detailFixture(){
  const nodes=[['5.E.7.a'],['5.E.7.b','5.E.7.a'],['5.E.7.c','5.E.7.b'],['5.E.7.d','5.E.7.b','5.E.7.c'],['5.E.7.e','5.E.7.a','5.E.7.b','5.E.7.c','5.E.7.d'],['6.A','5.E.7.e'],['6.B','6.A'],['6.C','6.B'],['6.D','6.C'],['7.A','6.C','6.D'],['7.B','7.A']].map(([id,...needs],i)=>({id,needs,status:i===0?'PARTIAL':id.startsWith('7.')?'BLOCKED_EXTERNAL':'OPEN'}));
- return {roadmap_alignment:{convergence:{local_phase:'ADAPTIVE_ADMISSION',integration_qualification:{semantic_audit:{replan:{nodes}}}}}};
+ const passed=ids=>ids.map(id=>({id,status:'PASS_SCOPED'}));
+ return {roadmap_alignment:{convergence:{local_phase:'ADAPTIVE_ADMISSION',integration_qualification:{leaves:passed(['A01','A02','A03','A04','A05','A06','A07','A08','A09','A10']),semantic_audit:{leaves:passed(['R09']),replan:{nodes}}},interdomain_qualification:{leaves:passed(['I07'])},economy_qualification:{leaves:passed(['C08'])},settlement_qualification:{leaves:passed(['S08'])}}}};
 }
 function detailChecks(select){
  const c=detailFixture(),nodes=c.roadmap_alignment.convergence.integration_qualification.semantic_audit.replan.nodes;
  assert.equal(select(c),'5.E.7.a');
  for(let i=0;i<9;i++){assert.equal(select(c),nodes[i].id);nodes[i].status='PASS_SCOPED';}
  assert.equal(select(c),null,'External is not a local next step');
+ const statusOnly=detailFixture(),v=statusOnly.roadmap_alignment.convergence;for(const n of v.integration_qualification.semantic_audit.replan.nodes.slice(0,5))n.status='PASS_SCOPED';v.integration_qualification.leaves.find(l=>l.id==='A01').status='OPEN';assert.throws(()=>select(statusOnly),/DETAIL_OPEN_LEAF:5.E.7.a:A01/);
  for(const [edit,error] of [
   [n=>n[0].needs=['5.E.7.b'],/DETAIL_CYCLE/],
   [n=>n[1].needs=[],/DETAIL_AND/],
@@ -142,7 +144,8 @@ test('Detailed roadmap physical selector lesions are killed by behavior, not has
  ["must(!visiting.has(id),'DETAIL_CYCLE:'+id);",'if(visiting.has(id))return;'],
  ["must(!/^7\\./.test(n.id)||n.status==='BLOCKED_EXTERNAL','DETAIL_EXTERNAL:'+n.id);",''],
  ["for(const n of nodes)must(n.status!=='PASS_SCOPED'||ready(n),'DETAIL_PREMATURE_PASS:'+n.id);",''],
- ["&&ready(n))?.id??null;",')?.id??null;']
+ ["&&ready(n))?.id??null;",')?.id??null;'],
+ ["for(const leaf of ids)must(['PASS_SCOPED','LOCAL_TREE_PASS_SCOPED'].includes(leaves.get(leaf)?.status),'DETAIL_OPEN_LEAF:'+id+':'+leaf);",'']
  ];
  for(const [i,[anchor,replacement]] of lesions.entries()){
   assert.equal(source.split(anchor).length,2,anchor);
@@ -159,4 +162,18 @@ test('Current detailed route and rendered view distinguish live next from histor
  assert.equal(a.global_first_open,'K1.REVIEW');
  const d=read('docs/ROADMAP.md');assert.ok(d.includes('prossima slice derivata \x60'+next+'\x60'));assert.ok(d.includes('gruppo storico \x60'+a.local_phase+'\x60'));assert.ok(d.includes('Crosswalk storico e riconciliazione bidirezionale'));
  assert.equal(benchmark(candidate).reticulum.find(x=>x.id==='CONVERGENCE_DETAIL').next,next);
+});
+
+test('Current detailed route cannot close wave by status-only promotion',()=>{
+ const x=structuredClone(candidate),v=x.roadmap_alignment.convergence,q=v.integration_qualification;
+ for(const n of q.semantic_audit.replan.nodes.slice(0,5))n.status='PASS_SCOPED';
+ assert.throws(()=>liveNext(x),/DETAIL_OPEN_LEAF:5.E.7.a:A01/);
+ assert.ok(validateAlignment(x).includes('DETAIL_OPEN_LEAF:5.E.7.a:A01'));
+ // A fully declared scoped fixture is a structural control, not runtime proof.
+ const y=detailFixture(),u=y.roadmap_alignment.convergence;
+ for(const n of u.integration_qualification.semantic_audit.replan.nodes.slice(0,5))n.status='PASS_SCOPED';
+ assert.equal(liveNext(y),'6.A');
+ const groups=[u.integration_qualification.leaves,u.integration_qualification.semantic_audit.leaves,u.interdomain_qualification.leaves,u.economy_qualification.leaves,u.settlement_qualification.leaves];
+ for(const rows of groups)for(const leaf of rows){leaf.status='OPEN';assert.throws(()=>liveNext(y),/DETAIL_OPEN_LEAF/);leaf.status='PASS_SCOPED';}
+ assert.equal(liveNext(y),'6.A');
 });

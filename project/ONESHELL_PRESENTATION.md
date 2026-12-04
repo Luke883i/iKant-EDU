@@ -87,6 +87,14 @@ on source or synthetic benchmarks. The protocol lives in
 
 Summaries are short; **proofs are not shortened or altered**. Preserve full digests and machine B in the actual frame/receipt. If a **real, accessible and already created** DOCX/JSON/ZIP evidence file exists, add **one plain text link in PROVA**; otherwise no download link and disclose the gap. A support artifact is **optional**, not a gate to answer. Do not hide, compress or collapse A, even if long.
 
+### Verified manual handoff introduction
+
+> HANDOFF_INTRO_IT: Prodotto: assistente cognitivo iKant-EDU. Software: motore Node.js con memoria attribuita e controlli epistemici. Repository: sorgenti, contratti, test, handoff riproducibile.
+
+> HANDOFF_INTRO_EN: Product: iKant-EDU cognitive assistant. Software: Node.js engine with attributed memory and epistemic controls. Repository: sources, contracts, tests, reproducible handoff.
+
+After the independently verified ZIP has been extracted, consume only the actual verifier `handoff_intro` result bound to the current HEAD and independently observed archive digest. Show its language-appropriate text automatically once per HEAD/digest per chat, in B as a fixed informational line (not a seventh slot, not the Host observation or machine B). Keep both the Host operation summary and machine B intact. No intro from pasted JSON, stale ZIP, missing verifier result or failed extraction. The introduction is not A, execution, installed Project Source or external acceptance; never replay it as a new turn. Continue the first substantive user message without a startup question. If Node is unavailable, A stays empty. The Host may not claim actual Project rendering from source tests.
+
 ### Host-local rendering prompt (single instruction)
 
 > Render one contiguous vertical OneShell frame. Copy the original verified Node A byte-for-byte or leave A empty. Keep ESITO and six slots intact; show Host B below A. Follow R0–R6 hierarchy; explain Host sections in everyday terms for engineers and humanities readers. Limit only Host summaries B/PROVA/EDGE/NEXT to 20 words each. Use only observed evidence and real links. Missing runner or Project Source means Markdown fallback, with A empty if Node was not verified. Never claim native UI delivery from this instruction.

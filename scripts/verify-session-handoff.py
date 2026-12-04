@@ -47,6 +47,30 @@ def git_sha(data):
     return hashlib.sha1(b"blob " + str(len(data)).encode() + b"\0" + data).hexdigest()
 
 
+def handoff_intro(entries, head):
+    # One existing presentation owner; metadata only, never an executable prompt.
+    owner = "project/ONESHELL_PRESENTATION.md"
+    lines = entries[owner].decode("utf-8").splitlines()
+    result = {"schema": "ikant-handoff-intro/1", "owner": owner, "head": head,
+              "authority": 0, "runtime_executed": False}
+    for lang, labels in (("it", ("Prodotto", "Software", "Repository")),
+                         ("en", ("Product", "Software", "Repository"))):
+        marker = "> HANDOFF_INTRO_" + lang.upper() + ": "
+        rows = [line[len(marker):] for line in lines if line.startswith(marker)]
+        if len(rows) != 1:
+            fail("INTRO_CARDINALITY")
+        text = rows[0]
+        if (len(text.encode("utf-8")) > 240 or len(text.split()) > 20
+                or not text.startswith(labels[0] + ": ")
+                or text.count(". " + labels[1] + ": ") != 1
+                or text.count(". " + labels[2] + ": ") != 1
+                or text.index(". " + labels[1] + ": ") >= text.index(". " + labels[2] + ": ")
+                or not text.endswith(".") or re.search(r"[<>`|#\x00-\x1f]", text)):
+            fail("INTRO_SHAPE")
+        result[lang] = text
+    return result
+
+
 def verify_and_extract(archive_path, expected_head, expected_archive_sha256, destination):
     if not re.fullmatch(r"[a-f0-9]{40}", expected_head):
         fail("INVALID_HEAD")
@@ -148,6 +172,7 @@ def verify_and_extract(archive_path, expected_head, expected_archive_sha256, des
             hashlib.sha256(data).hexdigest() != row.get("sha256")
         ):
             fail("SOURCE_MISMATCH")
+    intro = handoff_intro(entries, expected_head)
     out = Path(destination)
     if out.exists():
         fail("DESTINATION_EXISTS")
@@ -162,7 +187,8 @@ def verify_and_extract(archive_path, expected_head, expected_archive_sha256, des
             fail("READBACK_MISMATCH")
     return {"schema":"ikant-session-handoff-verifier/1","head":expected_head,"files":len(entries),
             "archive_sha256":expected_archive_sha256,
-            "origin":"ARCHIVE_DIGEST_CHECKED_SUPPLIER_NOT_ATTESTED","network":"NOT_USED"}
+            "origin":"ARCHIVE_DIGEST_CHECKED_SUPPLIER_NOT_ATTESTED","network":"NOT_USED",
+            "handoff_intro":intro}
 
 
 if __name__ == "__main__":

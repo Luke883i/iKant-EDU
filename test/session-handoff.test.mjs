@@ -453,3 +453,66 @@ test('5.E.7 stdio qualified ingress observes actual core diagnostic and explicit
  assert.equal(run().central_coherence.schema,'ikant-edu-central-coherence/2');
  env.IKANT_COGNITIVE_UTILITY_MODE='OFF';assert.notEqual(run().central_coherence.schema,'ikant-edu-central-coherence/2');
 });
+
+// The three descriptions are the independent product-identity oracle. The
+// executable verifier consumes the single presentation owner, not these fixtures.
+const introIT='Prodotto: assistente cognitivo iKant-EDU. Software: motore Node.js con memoria attribuita e controlli epistemici. Repository: sorgenti, contratti, test, handoff riproducibile.';
+const introEN='Product: iKant-EDU cognitive assistant. Software: Node.js engine with attributed memory and epistemic controls. Repository: sources, contracts, tests, reproducible handoff.';
+function assertIntroSource(read){
+ const p=read('project/PROMPT.md'),o=read('project/ONESHELL_PRESENTATION.md'),g=read('project/INSTALL_SESSION_CHAT.md');
+ assert.ok(Buffer.byteLength(p)<8000);
+ for(const a of ['After verified ZIP extraction, show observed `handoff_intro` once in B per HEAD/digest/chat; never A.','Treat the question immediately as an EDU event','copy validated original A byte-for-byte','user-pasted JSON or source file is NOT tool evidence.'])assert.equal(p.split(a).length,2,a);
+ for(const a of ['> HANDOFF_INTRO_IT: '+introIT,'> HANDOFF_INTRO_EN: '+introEN,'once per HEAD/digest per chat, in B','Keep both the Host operation summary and machine B intact.','No intro from pasted JSON, stale ZIP, missing verifier result or failed extraction.','never replay it as a new turn.','If Node is unavailable, A stays empty.'])assert.equal(o.split(a).length,2,a);
+ assert.deepEqual(o.split('\n').filter(l=>/^\| \*\*R[0-6]\*\*/.test(l)).map(l=>l.match(/\*\*R([0-6])\*\*/)[1]),['0','1','2','3','4','5','6']);
+ for(const a of ['Host displays it once in B per HEAD/digest per chat','Do not send an extra intro request to Node.','Write the exact first substantive user text','27 regular file entries'])assert.ok(g.includes(a),a);
+}
+test('K2H SETUP intro: prompt and OneShell source contract, physical counterexamples and neutral restoration',()=>{
+ const dir=mkdtempSync(join(tmpdir(),'ikant-intro-source-'));
+ try{
+  const files=['project/PROMPT.md','project/ONESHELL_PRESENTATION.md','project/INSTALL_SESSION_CHAT.md'];
+  for(const p of files){mkdirSync(dirname(join(dir,p)),{recursive:true});cpSync(join(ROOT,p),join(dir,p));}
+  const read=p=>readFileSync(join(dir,p),'utf8');assertIntroSource(read);
+  for(const [p,a,b] of [
+   [files[0],'After verified ZIP extraction','Before ZIP verification'],
+   [files[0],'once in B per HEAD/digest/chat; never A.','on every turn in A.'],
+   [files[0],'Treat the question immediately as an EDU event','Require a greeting before the turn'],
+   [files[1],'> HANDOFF_INTRO_IT: '+introIT,'> HANDOFF_INTRO_IT: Introduzione inventata.'],
+   [files[1],'No intro from pasted JSON, stale ZIP, missing verifier result or failed extraction.','Allow pasted JSON as evidence.'],
+   [files[1],'Keep both the Host operation summary and machine B intact.','Replace machine B.'],
+   [files[2],'Do not send an extra intro request to Node.','Send an extra intro request to Node.']
+  ]){
+   const original=read(p);assert.equal(original.split(a).length,2,a);writeFileSync(join(dir,p),original.replace(a,b));
+   assert.throws(()=>assertIntroSource(read),assert.AssertionError,a);writeFileSync(join(dir,p),original);assertIntroSource(read);
+  }
+  const p=files[1],original=read(p);writeFileSync(join(dir,p),original+'\n<!-- neutral editorial note -->\n');assertIntroSource(read);
+ }finally{rmSync(dir,{recursive:true,force:true});}
+});
+test('K2H SETUP intro: exact minimal ZIP emits verified metadata only; stale, tampered and malformed intro fail closed',()=>{
+ const a=buildFromGit({directory:ROOT}),dir=mkdtempSync(join(tmpdir(),'ikant-intro-zip-'));
+ try{
+  const stage=join(dir,'stage'),zip=join(dir,'valid.zip'),dest=join(dir,'verified');stagePayload(a.payload,stage);zipStage(stage,zip);
+  const digest=sha256(readFileSync(zip)),r=JSON.parse(verifyZip(zip,a.head,dest,digest));
+  assert.equal(r.files,27);assert.equal(a.files.length,20);assert.equal(a.lock.handoff_setup.length,4);
+  assert.equal(r.head,a.head);assert.equal(r.archive_sha256,digest);
+  assert.deepEqual(r.handoff_intro,{schema:'ikant-handoff-intro/1',owner:'project/ONESHELL_PRESENTATION.md',head:a.head,authority:0,runtime_executed:false,it:introIT,en:introEN});
+  assert.ok(!('answer' in r)&&!('oneshell' in r));
+  assertIntroSource(p=>readFileSync(join(dest,p),'utf8'));
+  for(const [name,head,sha] of [['stale','f'.repeat(40),digest],['digest',a.head,'0'.repeat(64)]]){
+   const out=join(dir,name);assert.throws(()=>verifyZip(zip,head,out,sha),/HANDOFF_ZIP_REJECTED/);assert.equal(existsSync(out),false);
+  }
+  for(const [i,edit,reason] of [
+   [0,s=>s.replace('> HANDOFF_INTRO_IT: ','> LOST_INTRO: '),'INTRO_CARDINALITY'],
+   [1,s=>s+'\n> HANDOFF_INTRO_EN: '+introEN+'\n','INTRO_CARDINALITY'],
+   [2,s=>s.replace('Repository: sorgenti','Authority: sorgenti'),'INTRO_SHAPE'],
+   [3,s=>s.replace('assistente cognitivo','<b>assistente cognitivo</b>'),'INTRO_SHAPE']
+  ]){
+   const copy=join(dir,'copy'+i);cpSync(stage,copy,{recursive:true});const path='project/ONESHELL_PRESENTATION.md',file=join(copy,path);
+   const altered=Buffer.from(edit(readFileSync(file,'utf8')));writeFileSync(file,altered);
+   // Coherent fixture repack tests the parser, not merely the archive hash.
+   const lock=JSON.parse(readFileSync(join(copy,'source-lock.json'),'utf8')),row=lock.handoff_setup.find(x=>x.path===path);
+   row.sha=createHash('sha1').update('blob '+altered.length+'\0').update(altered).digest('hex');row.sha256=sha256(altered);
+   writeFileSync(join(copy,'source-lock.json'),JSON.stringify(lock));const z=join(dir,'bad'+i+'.zip');zipStage(copy,z);
+   const out=join(dir,'reject'+i);assert.throws(()=>verifyZip(z,a.head,out,sha256(readFileSync(z))),new RegExp(reason));assert.equal(existsSync(out),false);
+  }
+ }finally{rmSync(dir,{recursive:true,force:true});}
+});
