@@ -106,3 +106,57 @@ test('Convergence physical checker lesions reject stale trace and changed object
  for(const [anchor,mutate,error] of attacks){const x=structuredClone(t);mutate(x);writeFileSync(harness,'import {verifyConvergenceTrace} from "./check.mjs";try{verifyConvergenceTrace('+JSON.stringify(x)+','+JSON.stringify(identity)+','+JSON.stringify(candidate)+');process.exitCode=1}catch(e){if(e.message!=='+JSON.stringify(error)+')process.exitCode=2;}');writeFileSync(file,source);assert.equal(run().status,0);assert.equal(source.split(anchor).length,2);writeFileSync(file,source.replace(anchor,''));assert.equal(run().status,1);writeFileSync(file,source);assert.equal(run().status,0);}
  }finally{rmSync(dir,{recursive:true,force:true});}
 });
+
+// Fixture: acceptance dependencies, independent of the live selection result.
+function detailFixture(){
+ const nodes=[['5.E.7.a'],['5.E.7.b','5.E.7.a'],['5.E.7.c','5.E.7.b'],['5.E.7.d','5.E.7.b','5.E.7.c'],['5.E.7.e','5.E.7.a','5.E.7.b','5.E.7.c','5.E.7.d'],['6.A','5.E.7.e'],['6.B','6.A'],['6.C','6.B'],['6.D','6.C'],['7.A','6.C','6.D'],['7.B','7.A']].map(([id,...needs],i)=>({id,needs,status:i===0?'PARTIAL':id.startsWith('7.')?'BLOCKED_EXTERNAL':'OPEN'}));
+ return {roadmap_alignment:{convergence:{local_phase:'ADAPTIVE_ADMISSION',integration_qualification:{semantic_audit:{replan:{nodes}}}}}};
+}
+function detailChecks(select){
+ const c=detailFixture(),nodes=c.roadmap_alignment.convergence.integration_qualification.semantic_audit.replan.nodes;
+ assert.equal(select(c),'5.E.7.a');
+ for(let i=0;i<9;i++){assert.equal(select(c),nodes[i].id);nodes[i].status='PASS_SCOPED';}
+ assert.equal(select(c),null,'External is not a local next step');
+ for(const [edit,error] of [
+  [n=>n[0].needs=['5.E.7.b'],/DETAIL_CYCLE/],
+  [n=>n[1].needs=[],/DETAIL_AND/],
+  [n=>n[1].status='PASS_SCOPED',/DETAIL_PREMATURE_PASS/],
+  [n=>n[0].needs=['missing'],/DETAIL_NODE/],
+  [n=>n.push(n[0]),/DUPLICATE_OR_INVALID_ID/],
+  [n=>n[9].status='OPEN',/DETAIL_EXTERNAL/],
+  [n=>n[0].status='UNKNOWN',/DETAIL_NODE/],
+  [n=>n.pop(),/DETAIL_AND/]
+ ]){const x=detailFixture();edit(x.roadmap_alignment.convergence.integration_qualification.semantic_audit.replan.nodes);assert.throws(()=>select(x),error);}
+ const malformed=detailFixture();delete malformed.roadmap_alignment.convergence.integration_qualification.semantic_audit.replan.nodes;assert.throws(()=>select(malformed),/DETAIL_ROUTE_MISSING/);
+ const reordered=detailFixture();reordered.roadmap_alignment.convergence.integration_qualification.semantic_audit.replan.nodes.reverse();assert.equal(select(reordered),'5.E.7.a');
+ const neutral=detailFixture();neutral.roadmap_alignment.convergence.local_phase='HISTORICAL_ONLY';assert.equal(select(neutral),'5.E.7.a');
+ assert.equal(select({roadmap_alignment:{convergence:{local_phase:'HISTORICAL_ONLY'}}}),'HISTORICAL_ONLY');
+}
+test('Detailed roadmap chooses only dependency-ready local work and never external acceptance',()=>detailChecks(liveNext));
+test('Detailed roadmap physical selector lesions are killed by behavior, not hashes',async()=>{
+ const dir=mkdtempSync(join(tmpdir(),'ikant-detail-'));try{
+ const file=join(dir,'selector.mjs'),source=read('scripts/roadmap-alignment.mjs');
+ const lesions=[
+ ['if(detailedRoute(c))return detailedNext(c);',''],
+ ["for(const [id,...deps] of gates)must(by.has(id)&&deps.every(d=>by.has(d)&&by.get(id).needs?.includes(d)),'DETAIL_AND:'+id);",''],
+ ["must(!visiting.has(id),'DETAIL_CYCLE:'+id);",'if(visiting.has(id))return;'],
+ ["must(!/^7\\./.test(n.id)||n.status==='BLOCKED_EXTERNAL','DETAIL_EXTERNAL:'+n.id);",''],
+ ["for(const n of nodes)must(n.status!=='PASS_SCOPED'||ready(n),'DETAIL_PREMATURE_PASS:'+n.id);",''],
+ ["&&ready(n))?.id??null;",')?.id??null;']
+ ];
+ for(const [i,[anchor,replacement]] of lesions.entries()){
+  assert.equal(source.split(anchor).length,2,anchor);
+  writeFileSync(file,source.replace(anchor,replacement));
+  const mutated=await import(new URL('file://'+file+'?mutant='+i).href);
+  assert.throws(()=>detailChecks(mutated.liveNext),assert.AssertionError,'survived '+i);
+ }
+ writeFileSync(file,source+'\n// neutral\n');detailChecks((await import(new URL('file://'+file+'?neutral=1').href)).liveNext);
+ }finally{rmSync(dir,{recursive:true,force:true});}
+});
+test('Current detailed route and rendered view distinguish live next from historical group',()=>{
+ const next=liveNext(candidate),a=candidate.roadmap_alignment.convergence;
+ assert.equal(next,'5.E.7.a');
+ assert.equal(a.global_first_open,'K1.REVIEW');
+ const d=read('docs/ROADMAP.md');assert.ok(d.includes('prossima slice derivata \x60'+next+'\x60'));assert.ok(d.includes('gruppo storico \x60'+a.local_phase+'\x60'));assert.ok(d.includes('Crosswalk storico e riconciliazione bidirezionale'));
+ assert.equal(benchmark(candidate).reticulum.find(x=>x.id==='CONVERGENCE_DETAIL').next,next);
+});

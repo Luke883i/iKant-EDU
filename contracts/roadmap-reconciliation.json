@@ -1,395 +1,71 @@
 {
   "schema": "ikant-roadmap-reconciliation/1",
-  "base_head": "5e93748bb7df72ad139a44421c35497981d42a7f",
-  "benchmark_blob": "bb853849c612d630a70e361ec195a82757c29ff7",
+  "base_head": "65841e251dea440f481915f8956d447b2f93b2d5",
+  "benchmark_blob": "5e5552c4acb7efd608de1d07b48248d23d66a980",
   "candidate_blob": "5e5552c4acb7efd608de1d07b48248d23d66a980",
   "source_status": "SESSION_PROPOSAL_REPORTED",
-  "origin": "Owner selects 5.E.7.a after PR107 and explicitly requests recent 30 merge audit, reuse/recycle and complete roadmap. Proposed internal order is a partial session projection, not private chat synchronization.",
+  "origin": "Authorized intermediate engineering hardening proposal, normalized only for the selected local intervention; missing global and detailed fields remain explicit.",
   "authority": "PROPOSAL_ONLY_NO_APPROVAL",
   "relay": "REQUIRED_NOT_ATTESTED",
-  "selected": "5.E.7.a",
-  "next_action": "KEEP ADAPTIVE_CONVERGENCE / 5.E.7.a: qualify exact candidate source and native CI; complete older 71 and per-behavior coverage before typed absorption. Final A11 binds post-contraction product.",
+  "selected": "HARDENING_ROADMAP_PROJECTION",
+  "next_action": "KEEP 5.E.7.a; qualify current projection and source successor, then return to exhaustive behavioral reconciliation.",
   "session": {
-    "global": [
-      {
-        "id": "K0",
-        "status": "PASS_SCOPED"
-      },
-      {
-        "id": "K1",
-        "status": "OPEN"
-      },
-      {
-        "id": "K2",
-        "status": "BLOCKED_EXTERNAL"
-      },
-      {
-        "id": "K3",
-        "status": "NOT_DEPLOYED"
-      },
-      {
-        "id": "K4",
-        "status": "NOT_CONNECTED"
-      },
-      {
-        "id": "K5",
-        "status": "BLOCKED_EXTERNAL"
-      }
-    ],
+    "global": [],
     "reticulum": [
       {
-        "id": "GLOBAL_STOP",
-        "first": "K1.REVIEW"
+        "id": "CONVERGENCE_DETAIL",
+        "next": "5.E.7.a"
       }
     ],
     "local": [
       {
-        "id": "DIALOGUE_ABSTRACTION",
-        "status": "PASS_SCOPED_AUTHENTIC_PR96_CI"
-      },
-      {
-        "id": "COGNITIVE_CONTINUITY",
-        "status": "PASS_SCOPED_AUTHENTIC_PR96_CI"
-      },
-      {
-        "id": "EPISTEMIC_REVISION",
-        "status": "PASS_SCOPED_AUTHENTIC_PR96_CI"
-      },
-      {
-        "id": "COGNITIVE_UTILITY",
-        "status": "PASS_SCOPED_AUTHENTIC_PR96_CI"
-      },
-      {
-        "id": "ADAPTIVE_ADMISSION",
-        "status": "PARTIAL_PR107_MERGED_RECENT_SOURCE_AUDIT_WIP"
-      },
-      {
-        "id": "DOCUMENTATION_GOVERNANCE",
-        "title": "Canonical semantic documentation and bidirectional engineering governance",
-        "status": "MERGED_PR102_20_OF_20_CANDIDATE_CI_SCOPE_ONLY",
-        "scope": "SOURCE_AND_TARGET_RUNTIME_AND_EXTERNAL",
-        "positive": "Qualify the six abstraction levels, eight selected capabilities, historical numeric claims, current source bindings and actor obligations before dedicated contraction."
-      },
-      {
-        "id": "DOCUMENTARY_COGNITION",
-        "status": "MERGED_PR103_21_OF_21_CANDIDATE_4_OF_4_MAIN_CI_SCOPE_ONLY",
-        "title": "5.E.3 bounded cognitive access to canonical documentation",
-        "needs": [
-          "DOCUMENTATION_GOVERNANCE"
-        ],
-        "positive": "Read selected actual Markdown, retrieve a unique bilingual claim from an explicit natural reference question, verify source limits, improve paired answers, preserve shared receipt and distribution."
-      },
-      {
-        "id": "INTERDOMAIN_TRANSFER",
-        "title": "5.E.4 transfer across distinct inference structures",
-        "status": "MERGED_SCOPED_ADAPTIVE_TRANSFER_OPEN",
-        "needs": [
-          "DOCUMENTARY_COGNITION"
-        ],
-        "positive": "Predeclared native operators, same-state causal learned transfer, negative scope, local surface parity and physical lesions; typed adaptive transfer and independent utility remain open."
-      },
-      {
-        "id": "COGNITIVE_ECONOMY",
-        "title": "5.E.5 total cognitive economy",
-        "status": "MERGED_SCOPED_INTEGRAL_ECONOMY_OPEN",
-        "needs": [
-          "INTERDOMAIN_TRANSFER"
-        ],
-        "positive": "Separate authorized reversible comparator economy slice; retain actual matched answers and measure entire local resource cost. Full faculty economy and I07 remain open."
-      },
-      {
-        "id": "COGNITIVE_SETTLEMENT",
-        "title": "5.E.6 explicit stop and replan settlement",
-        "status": "MERGED_SCOPED_INTEGRATED_CONVERGENCE_OPEN",
-        "needs": [
-          "INTERDOMAIN_TRANSFER",
-          "COGNITIVE_ECONOMY"
-        ],
-        "positive": "Consume replayed bounded stop or replan recommendation, retire workers, preserve checkpoint and veto, require fresh explicit grant. I07 and C08 remain open."
-      },
-      {
-        "id": "COGNITIVE_INTEGRATION",
-        "title": "5.E.7 integrated cognitive activation and manual handoff",
-        "status": "MERGED_PR107_21_OF_21_CANDIDATE_4_OF_4_MAIN_CI_PARTIAL",
-        "needs": [
-          "COGNITIVE_SETTLEMENT",
-          "INTERDOMAIN_TRANSFER",
-          "COGNITIVE_ECONOMY"
-        ],
-        "positive": "Activate qualified local cognitive defaults, deliver verified documentary bytes and align prompt and guide; audit every merged cognitive behavior and close I07/C08/S08 before full acceptance."
-      },
-      {
-        "id": "5.E.7.a",
-        "title": "Exhaustive merged property inventory and source-to-consumer crosswalk; complete older 71 and per-leaf causal coverage.",
-        "status": "PARTIAL",
-        "needs": [],
-        "covers": [
-          "A01",
-          "A03",
-          "R01-R09"
-        ],
-        "scope": "PROPOSED_INTERNAL_SUBROUTE_NOT_SECOND_CANONICAL_BENCHMARK"
-      },
-      {
-        "id": "5.E.7.b",
-        "title": "Absorb qualified adaptive functions in shared core; typed transfer, grant and actual answer oracles.",
-        "status": "OPEN",
-        "needs": [
-          "5.E.7.a"
-        ],
-        "covers": [
-          "A03",
-          "A07",
-          "I07"
-        ],
-        "scope": "PROPOSED_INTERNAL_SUBROUTE_NOT_SECOND_CANONICAL_BENCHMARK"
-      },
-      {
-        "id": "5.E.7.c",
-        "title": "Marginal and joint faculty value and measured whole-selector cost across held-out tasks.",
-        "status": "OPEN",
-        "needs": [
-          "5.E.7.b"
-        ],
-        "covers": [
-          "A08",
-          "C08"
-        ],
-        "scope": "PROPOSED_INTERNAL_SUBROUTE_NOT_SECOND_CANONICAL_BENCHMARK"
-      },
-      {
-        "id": "5.E.7.d",
-        "title": "Integrated longitudinal convergence, explicit safe stop, replan and recovery.",
-        "status": "OPEN",
-        "needs": [
-          "5.E.7.b",
-          "5.E.7.c"
-        ],
-        "covers": [
-          "A09",
-          "S08"
-        ],
-        "scope": "PROPOSED_INTERNAL_SUBROUTE_NOT_SECOND_CANONICAL_BENCHMARK"
-      },
-      {
-        "id": "5.E.7.e",
-        "title": "Freeze qualified behavioral baseline, prompt, manual handoff and full native regression.",
-        "status": "OPEN",
-        "needs": [
-          "5.E.7.a",
-          "5.E.7.b",
-          "5.E.7.c",
-          "5.E.7.d"
-        ],
-        "covers": [
-          "A02",
-          "A04",
-          "A05",
-          "A06",
-          "A10"
-        ],
-        "scope": "PROPOSED_INTERNAL_SUBROUTE_NOT_SECOND_CANONICAL_BENCHMARK"
-      },
-      {
-        "id": "ARCHITECTURAL_CONTRACTION",
-        "status": "PROPOSED_CONTINUOUS_AND_DEDICATED_AFTER_BASELINE",
-        "needs": [
-          "DOCUMENTATION_GOVERNANCE",
-          "DOCUMENTARY_COGNITION",
-          "INTERDOMAIN_TRANSFER",
-          "COGNITIVE_ECONOMY",
-          "COGNITIVE_SETTLEMENT",
-          "COGNITIVE_INTEGRATION",
-          "5.E.7.e"
-        ]
-      },
-      {
-        "id": "6.A",
-        "title": "Audit actual consumers, unknown edges and safe contraction candidates.",
-        "status": "OPEN",
-        "needs": [
-          "5.E.7.e"
-        ],
-        "covers": [
-          "ARCHITECTURAL_CONTRACTION"
-        ],
-        "scope": "PROPOSED_INTERNAL_SUBROUTE_NOT_SECOND_CANONICAL_BENCHMARK"
-      },
-      {
-        "id": "6.B",
-        "title": "Contract by absorption, preserve necessary owners, historical evidence and interfaces.",
-        "status": "OPEN",
-        "needs": [
-          "6.A"
-        ],
-        "covers": [
-          "ARCHITECTURAL_CONTRACTION"
-        ],
-        "scope": "PROPOSED_INTERNAL_SUBROUTE_NOT_SECOND_CANONICAL_BENCHMARK"
-      },
-      {
-        "id": "6.C",
-        "title": "Mechanically prove behavioral and causal parity on contracted successor and rollback.",
-        "status": "OPEN",
-        "needs": [
-          "6.B"
-        ],
-        "covers": [
-          "ARCHITECTURAL_CONTRACTION",
-          "A10"
-        ],
-        "scope": "PROPOSED_INTERNAL_SUBROUTE_NOT_SECOND_CANONICAL_BENCHMARK"
-      },
-      {
-        "id": "6.D",
-        "title": "Regenerate, verify and execute final prompt and manual handoff; CI on exact contracted SHA.",
-        "status": "OPEN",
-        "needs": [
-          "6.C"
-        ],
-        "covers": [
-          "A04",
-          "A05",
-          "A06",
-          "A10"
-        ],
-        "scope": "PROPOSED_INTERNAL_SUBROUTE_NOT_SECOND_CANONICAL_BENCHMARK"
-      },
-      {
-        "id": "7.A",
-        "title": "Independent value and acceptance on final contracted product; prior review can prepare but cannot accept successor.",
-        "status": "BLOCKED_EXTERNAL",
-        "needs": [
-          "6.C",
-          "6.D"
-        ],
-        "covers": [
-          "A11",
-          "I08",
-          "C09",
-          "S09"
-        ],
-        "scope": "PROPOSED_INTERNAL_SUBROUTE_NOT_SECOND_CANONICAL_BENCHMARK"
-      },
-      {
-        "id": "7.B",
-        "title": "Preserve all independent K0-K5 AND gates, actual host and production acceptance.",
-        "status": "BLOCKED_EXTERNAL",
-        "needs": [
-          "7.A"
-        ],
-        "covers": [
-          "K0-K5"
-        ],
-        "scope": "PROPOSED_INTERNAL_SUBROUTE_NOT_SECOND_CANONICAL_BENCHMARK"
-      },
-      {
-        "id": "OPERATIONAL_DELIVERY",
-        "status": "BLOCKED_EXTERNAL",
-        "needs": [
-          "6.C",
-          "6.D",
-          "7.A"
-        ]
+        "id": "HARDENING_ROADMAP_PROJECTION",
+        "title": "Hardening intermedio della governance",
+        "positive": "Derive the next dependency-ready local slice, distinguish historic and current plans, preserve exact prior source and external gates.",
+        "negative": "Reject missing dependencies, cycles, duplicate nodes, premature acceptance and fallback to historical group.",
+        "status": "PROPOSED"
       }
     ]
   },
   "report": {
     "base_gaps": [
       {
-        "id": "DIFF:GLOBAL:K0",
-        "fields": [
-          "covers",
-          "needs",
-          "negative",
-          "oracle",
-          "owner",
-          "positive",
-          "rollback",
-          "scope",
-          "title"
-        ]
+        "id": "REPO_ONLY:GLOBAL:K0",
+        "fields": []
       },
       {
-        "id": "DIFF:GLOBAL:K1",
-        "fields": [
-          "covers",
-          "needs",
-          "negative",
-          "oracle",
-          "owner",
-          "positive",
-          "rollback",
-          "scope",
-          "title"
-        ]
+        "id": "REPO_ONLY:GLOBAL:K1",
+        "fields": []
       },
       {
-        "id": "DIFF:GLOBAL:K2",
-        "fields": [
-          "covers",
-          "needs",
-          "negative",
-          "oracle",
-          "owner",
-          "positive",
-          "rollback",
-          "scope",
-          "title"
-        ]
+        "id": "REPO_ONLY:GLOBAL:K2",
+        "fields": []
       },
       {
-        "id": "DIFF:GLOBAL:K3",
-        "fields": [
-          "covers",
-          "needs",
-          "negative",
-          "oracle",
-          "owner",
-          "positive",
-          "rollback",
-          "scope",
-          "title"
-        ]
+        "id": "REPO_ONLY:GLOBAL:K3",
+        "fields": []
       },
       {
-        "id": "DIFF:GLOBAL:K4",
-        "fields": [
-          "covers",
-          "needs",
-          "negative",
-          "oracle",
-          "owner",
-          "positive",
-          "rollback",
-          "scope",
-          "title"
-        ]
+        "id": "REPO_ONLY:GLOBAL:K4",
+        "fields": []
       },
       {
-        "id": "DIFF:GLOBAL:K5",
-        "fields": [
-          "covers",
-          "needs",
-          "negative",
-          "oracle",
-          "owner",
-          "positive",
-          "rollback",
-          "scope",
-          "title"
-        ]
+        "id": "REPO_ONLY:GLOBAL:K5",
+        "fields": []
       },
       {
         "id": "REPO_ONLY:RETICULUM:AUDIT4",
         "fields": []
       },
       {
-        "id": "DIFF:RETICULUM:GLOBAL_STOP",
+        "id": "DIFF:RETICULUM:CONVERGENCE_DETAIL",
         "fields": [
-          "semantics",
-          "stop"
+          "nodes"
         ]
+      },
+      {
+        "id": "REPO_ONLY:RETICULUM:GLOBAL_STOP",
+        "fields": []
       },
       {
         "id": "REPO_ONLY:RETICULUM:LOCAL_DEFERRED",
@@ -404,266 +80,76 @@
         "fields": []
       },
       {
-        "id": "SESSION_ONLY:LOCAL:5.E.7.a",
+        "id": "REPO_ONLY:LOCAL:ADAPTIVE_ADMISSION",
         "fields": []
       },
       {
-        "id": "SESSION_ONLY:LOCAL:5.E.7.b",
+        "id": "REPO_ONLY:LOCAL:ARCHITECTURAL_CONTRACTION",
         "fields": []
       },
       {
-        "id": "SESSION_ONLY:LOCAL:5.E.7.c",
+        "id": "REPO_ONLY:LOCAL:COGNITIVE_CONTINUITY",
         "fields": []
       },
       {
-        "id": "SESSION_ONLY:LOCAL:5.E.7.d",
+        "id": "REPO_ONLY:LOCAL:COGNITIVE_UTILITY",
         "fields": []
       },
       {
-        "id": "SESSION_ONLY:LOCAL:5.E.7.e",
+        "id": "REPO_ONLY:LOCAL:DIALOGUE_ABSTRACTION",
         "fields": []
       },
       {
-        "id": "SESSION_ONLY:LOCAL:6.A",
+        "id": "REPO_ONLY:LOCAL:EPISTEMIC_REVISION",
         "fields": []
       },
       {
-        "id": "SESSION_ONLY:LOCAL:6.B",
+        "id": "SESSION_ONLY:LOCAL:HARDENING_ROADMAP_PROJECTION",
         "fields": []
       },
       {
-        "id": "SESSION_ONLY:LOCAL:6.C",
+        "id": "REPO_ONLY:LOCAL:OPERATIONAL_DELIVERY",
         "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:LOCAL:6.D",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:LOCAL:7.A",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:LOCAL:7.B",
-        "fields": []
-      },
-      {
-        "id": "DIFF:LOCAL:ADAPTIVE_ADMISSION",
-        "fields": [
-          "covers",
-          "needs",
-          "negative",
-          "owner",
-          "positive",
-          "rollback",
-          "scope",
-          "status",
-          "title"
-        ]
-      },
-      {
-        "id": "DIFF:LOCAL:ARCHITECTURAL_CONTRACTION",
-        "fields": [
-          "covers",
-          "needs",
-          "negative",
-          "owner",
-          "positive",
-          "rollback",
-          "scope",
-          "status",
-          "title"
-        ]
-      },
-      {
-        "id": "DIFF:LOCAL:COGNITIVE_CONTINUITY",
-        "fields": [
-          "covers",
-          "needs",
-          "negative",
-          "owner",
-          "positive",
-          "rollback",
-          "scope",
-          "status",
-          "title"
-        ]
-      },
-      {
-        "id": "SESSION_ONLY:LOCAL:COGNITIVE_ECONOMY",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:LOCAL:COGNITIVE_INTEGRATION",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:LOCAL:COGNITIVE_SETTLEMENT",
-        "fields": []
-      },
-      {
-        "id": "DIFF:LOCAL:COGNITIVE_UTILITY",
-        "fields": [
-          "covers",
-          "needs",
-          "negative",
-          "owner",
-          "positive",
-          "rollback",
-          "scope",
-          "status",
-          "title"
-        ]
-      },
-      {
-        "id": "DIFF:LOCAL:DIALOGUE_ABSTRACTION",
-        "fields": [
-          "covers",
-          "needs",
-          "negative",
-          "owner",
-          "positive",
-          "rollback",
-          "scope",
-          "status",
-          "title"
-        ]
-      },
-      {
-        "id": "SESSION_ONLY:LOCAL:DOCUMENTARY_COGNITION",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:LOCAL:DOCUMENTATION_GOVERNANCE",
-        "fields": []
-      },
-      {
-        "id": "DIFF:LOCAL:EPISTEMIC_REVISION",
-        "fields": [
-          "covers",
-          "needs",
-          "negative",
-          "owner",
-          "positive",
-          "rollback",
-          "scope",
-          "status",
-          "title"
-        ]
-      },
-      {
-        "id": "SESSION_ONLY:LOCAL:INTERDOMAIN_TRANSFER",
-        "fields": []
-      },
-      {
-        "id": "DIFF:LOCAL:OPERATIONAL_DELIVERY",
-        "fields": [
-          "covers",
-          "needs",
-          "negative",
-          "owner",
-          "positive",
-          "rollback",
-          "scope",
-          "title"
-        ]
       }
     ],
     "candidate_gaps": [
       {
-        "id": "DIFF:GLOBAL:K0",
-        "fields": [
-          "covers",
-          "needs",
-          "negative",
-          "oracle",
-          "owner",
-          "positive",
-          "rollback",
-          "scope",
-          "title"
-        ]
+        "id": "REPO_ONLY:GLOBAL:K0",
+        "fields": []
       },
       {
-        "id": "DIFF:GLOBAL:K1",
-        "fields": [
-          "covers",
-          "needs",
-          "negative",
-          "oracle",
-          "owner",
-          "positive",
-          "rollback",
-          "scope",
-          "title"
-        ]
+        "id": "REPO_ONLY:GLOBAL:K1",
+        "fields": []
       },
       {
-        "id": "DIFF:GLOBAL:K2",
-        "fields": [
-          "covers",
-          "needs",
-          "negative",
-          "oracle",
-          "owner",
-          "positive",
-          "rollback",
-          "scope",
-          "title"
-        ]
+        "id": "REPO_ONLY:GLOBAL:K2",
+        "fields": []
       },
       {
-        "id": "DIFF:GLOBAL:K3",
-        "fields": [
-          "covers",
-          "needs",
-          "negative",
-          "oracle",
-          "owner",
-          "positive",
-          "rollback",
-          "scope",
-          "title"
-        ]
+        "id": "REPO_ONLY:GLOBAL:K3",
+        "fields": []
       },
       {
-        "id": "DIFF:GLOBAL:K4",
-        "fields": [
-          "covers",
-          "needs",
-          "negative",
-          "oracle",
-          "owner",
-          "positive",
-          "rollback",
-          "scope",
-          "title"
-        ]
+        "id": "REPO_ONLY:GLOBAL:K4",
+        "fields": []
       },
       {
-        "id": "DIFF:GLOBAL:K5",
-        "fields": [
-          "covers",
-          "needs",
-          "negative",
-          "oracle",
-          "owner",
-          "positive",
-          "rollback",
-          "scope",
-          "title"
-        ]
+        "id": "REPO_ONLY:GLOBAL:K5",
+        "fields": []
       },
       {
         "id": "REPO_ONLY:RETICULUM:AUDIT4",
         "fields": []
       },
       {
-        "id": "DIFF:RETICULUM:GLOBAL_STOP",
+        "id": "DIFF:RETICULUM:CONVERGENCE_DETAIL",
         "fields": [
-          "semantics",
-          "stop"
+          "nodes"
         ]
+      },
+      {
+        "id": "REPO_ONLY:RETICULUM:GLOBAL_STOP",
+        "fields": []
       },
       {
         "id": "REPO_ONLY:RETICULUM:LOCAL_DEFERRED",
@@ -678,531 +164,234 @@
         "fields": []
       },
       {
-        "id": "SESSION_ONLY:LOCAL:5.E.7.a",
+        "id": "REPO_ONLY:LOCAL:ADAPTIVE_ADMISSION",
         "fields": []
       },
       {
-        "id": "SESSION_ONLY:LOCAL:5.E.7.b",
+        "id": "REPO_ONLY:LOCAL:ARCHITECTURAL_CONTRACTION",
         "fields": []
       },
       {
-        "id": "SESSION_ONLY:LOCAL:5.E.7.c",
+        "id": "REPO_ONLY:LOCAL:COGNITIVE_CONTINUITY",
         "fields": []
       },
       {
-        "id": "SESSION_ONLY:LOCAL:5.E.7.d",
+        "id": "REPO_ONLY:LOCAL:COGNITIVE_UTILITY",
         "fields": []
       },
       {
-        "id": "SESSION_ONLY:LOCAL:5.E.7.e",
+        "id": "REPO_ONLY:LOCAL:DIALOGUE_ABSTRACTION",
         "fields": []
       },
       {
-        "id": "SESSION_ONLY:LOCAL:6.A",
+        "id": "REPO_ONLY:LOCAL:EPISTEMIC_REVISION",
         "fields": []
       },
       {
-        "id": "SESSION_ONLY:LOCAL:6.B",
+        "id": "SESSION_ONLY:LOCAL:HARDENING_ROADMAP_PROJECTION",
         "fields": []
       },
       {
-        "id": "SESSION_ONLY:LOCAL:6.C",
+        "id": "REPO_ONLY:LOCAL:OPERATIONAL_DELIVERY",
         "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:LOCAL:6.D",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:LOCAL:7.A",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:LOCAL:7.B",
-        "fields": []
-      },
-      {
-        "id": "DIFF:LOCAL:ADAPTIVE_ADMISSION",
-        "fields": [
-          "covers",
-          "needs",
-          "negative",
-          "owner",
-          "positive",
-          "rollback",
-          "scope",
-          "status",
-          "title"
-        ]
-      },
-      {
-        "id": "DIFF:LOCAL:ARCHITECTURAL_CONTRACTION",
-        "fields": [
-          "covers",
-          "needs",
-          "negative",
-          "owner",
-          "positive",
-          "rollback",
-          "scope",
-          "status",
-          "title"
-        ]
-      },
-      {
-        "id": "DIFF:LOCAL:COGNITIVE_CONTINUITY",
-        "fields": [
-          "covers",
-          "needs",
-          "negative",
-          "owner",
-          "positive",
-          "rollback",
-          "scope",
-          "status",
-          "title"
-        ]
-      },
-      {
-        "id": "SESSION_ONLY:LOCAL:COGNITIVE_ECONOMY",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:LOCAL:COGNITIVE_INTEGRATION",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:LOCAL:COGNITIVE_SETTLEMENT",
-        "fields": []
-      },
-      {
-        "id": "DIFF:LOCAL:COGNITIVE_UTILITY",
-        "fields": [
-          "covers",
-          "needs",
-          "negative",
-          "owner",
-          "positive",
-          "rollback",
-          "scope",
-          "status",
-          "title"
-        ]
-      },
-      {
-        "id": "DIFF:LOCAL:DIALOGUE_ABSTRACTION",
-        "fields": [
-          "covers",
-          "needs",
-          "negative",
-          "owner",
-          "positive",
-          "rollback",
-          "scope",
-          "status",
-          "title"
-        ]
-      },
-      {
-        "id": "SESSION_ONLY:LOCAL:DOCUMENTARY_COGNITION",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:LOCAL:DOCUMENTATION_GOVERNANCE",
-        "fields": []
-      },
-      {
-        "id": "DIFF:LOCAL:EPISTEMIC_REVISION",
-        "fields": [
-          "covers",
-          "needs",
-          "negative",
-          "owner",
-          "positive",
-          "rollback",
-          "scope",
-          "status",
-          "title"
-        ]
-      },
-      {
-        "id": "SESSION_ONLY:LOCAL:INTERDOMAIN_TRANSFER",
-        "fields": []
-      },
-      {
-        "id": "DIFF:LOCAL:OPERATIONAL_DELIVERY",
-        "fields": [
-          "covers",
-          "needs",
-          "negative",
-          "owner",
-          "positive",
-          "rollback",
-          "scope",
-          "title"
-        ]
       }
     ],
-    "source_changes": [
-      "$.roadmap_alignment.convergence.anchor.main_head",
-      "$.roadmap_alignment.convergence.anchor.main_tree",
-      "$.roadmap_alignment.convergence.anchor.merge_pr",
-      "$.roadmap_alignment.convergence.anchor.native_candidate",
-      "$.roadmap_alignment.convergence.anchor.native_run",
-      "$.roadmap_alignment.convergence.integration_qualification.leaves",
-      "$.roadmap_alignment.convergence.integration_qualification.semantic_audit",
-      "$.roadmap_alignment.convergence.integration_qualification.status",
-      "$.roadmap_alignment.convergence.route"
-    ]
+    "source_changes": []
   },
   "dispositions": [
     {
-      "id": "DIFF:GLOBAL:K0",
+      "id": "DIFF:RETICULUM:CONVERGENCE_DETAIL",
       "action": "KEEP_GAP",
-      "reason": "The partial session subroute does not reproduce the full canonical historical owner, crosswalk and gate; preserve both explicitly.",
-      "evidence": "Actual PR107 main CI and recent 30 source audit; internal replan subordinate to macro route."
+      "reason": "The session proposes a scoped intermediate repair, not a replacement of the full inherited canonical benchmark; retain the unreported or additional row as an explicit gap.",
+      "evidence": "Exact main 65841e251dea440f481915f8956d447b2f93b2d5 and candidate projection source; canonical JSON unchanged."
     },
     {
-      "id": "DIFF:GLOBAL:K1",
+      "id": "REPO_ONLY:GLOBAL:K0",
       "action": "KEEP_GAP",
-      "reason": "The partial session subroute does not reproduce the full canonical historical owner, crosswalk and gate; preserve both explicitly.",
-      "evidence": "Actual PR107 main CI and recent 30 source audit; internal replan subordinate to macro route."
+      "reason": "The session proposes a scoped intermediate repair, not a replacement of the full inherited canonical benchmark; retain the unreported or additional row as an explicit gap.",
+      "evidence": "Exact main 65841e251dea440f481915f8956d447b2f93b2d5 and candidate projection source; canonical JSON unchanged."
     },
     {
-      "id": "DIFF:GLOBAL:K2",
+      "id": "REPO_ONLY:GLOBAL:K1",
       "action": "KEEP_GAP",
-      "reason": "The partial session subroute does not reproduce the full canonical historical owner, crosswalk and gate; preserve both explicitly.",
-      "evidence": "Actual PR107 main CI and recent 30 source audit; internal replan subordinate to macro route."
+      "reason": "The session proposes a scoped intermediate repair, not a replacement of the full inherited canonical benchmark; retain the unreported or additional row as an explicit gap.",
+      "evidence": "Exact main 65841e251dea440f481915f8956d447b2f93b2d5 and candidate projection source; canonical JSON unchanged."
     },
     {
-      "id": "DIFF:GLOBAL:K3",
+      "id": "REPO_ONLY:GLOBAL:K2",
       "action": "KEEP_GAP",
-      "reason": "The partial session subroute does not reproduce the full canonical historical owner, crosswalk and gate; preserve both explicitly.",
-      "evidence": "Actual PR107 main CI and recent 30 source audit; internal replan subordinate to macro route."
+      "reason": "The session proposes a scoped intermediate repair, not a replacement of the full inherited canonical benchmark; retain the unreported or additional row as an explicit gap.",
+      "evidence": "Exact main 65841e251dea440f481915f8956d447b2f93b2d5 and candidate projection source; canonical JSON unchanged."
     },
     {
-      "id": "DIFF:GLOBAL:K4",
+      "id": "REPO_ONLY:GLOBAL:K3",
       "action": "KEEP_GAP",
-      "reason": "The partial session subroute does not reproduce the full canonical historical owner, crosswalk and gate; preserve both explicitly.",
-      "evidence": "Actual PR107 main CI and recent 30 source audit; internal replan subordinate to macro route."
+      "reason": "The session proposes a scoped intermediate repair, not a replacement of the full inherited canonical benchmark; retain the unreported or additional row as an explicit gap.",
+      "evidence": "Exact main 65841e251dea440f481915f8956d447b2f93b2d5 and candidate projection source; canonical JSON unchanged."
     },
     {
-      "id": "DIFF:GLOBAL:K5",
+      "id": "REPO_ONLY:GLOBAL:K4",
       "action": "KEEP_GAP",
-      "reason": "The partial session subroute does not reproduce the full canonical historical owner, crosswalk and gate; preserve both explicitly.",
-      "evidence": "Actual PR107 main CI and recent 30 source audit; internal replan subordinate to macro route."
+      "reason": "The session proposes a scoped intermediate repair, not a replacement of the full inherited canonical benchmark; retain the unreported or additional row as an explicit gap.",
+      "evidence": "Exact main 65841e251dea440f481915f8956d447b2f93b2d5 and candidate projection source; canonical JSON unchanged."
     },
     {
-      "id": "DIFF:LOCAL:ADAPTIVE_ADMISSION",
+      "id": "REPO_ONLY:GLOBAL:K5",
       "action": "KEEP_GAP",
-      "reason": "The partial session subroute does not reproduce the full canonical historical owner, crosswalk and gate; preserve both explicitly.",
-      "evidence": "Actual PR107 main CI and recent 30 source audit; internal replan subordinate to macro route."
+      "reason": "The session proposes a scoped intermediate repair, not a replacement of the full inherited canonical benchmark; retain the unreported or additional row as an explicit gap.",
+      "evidence": "Exact main 65841e251dea440f481915f8956d447b2f93b2d5 and candidate projection source; canonical JSON unchanged."
     },
     {
-      "id": "DIFF:LOCAL:ARCHITECTURAL_CONTRACTION",
+      "id": "REPO_ONLY:LOCAL:ADAPTIVE_ADMISSION",
       "action": "KEEP_GAP",
-      "reason": "The partial session subroute does not reproduce the full canonical historical owner, crosswalk and gate; preserve both explicitly.",
-      "evidence": "Actual PR107 main CI and recent 30 source audit; internal replan subordinate to macro route."
+      "reason": "The session proposes a scoped intermediate repair, not a replacement of the full inherited canonical benchmark; retain the unreported or additional row as an explicit gap.",
+      "evidence": "Exact main 65841e251dea440f481915f8956d447b2f93b2d5 and candidate projection source; canonical JSON unchanged."
     },
     {
-      "id": "DIFF:LOCAL:COGNITIVE_CONTINUITY",
+      "id": "REPO_ONLY:LOCAL:ARCHITECTURAL_CONTRACTION",
       "action": "KEEP_GAP",
-      "reason": "The partial session subroute does not reproduce the full canonical historical owner, crosswalk and gate; preserve both explicitly.",
-      "evidence": "Actual PR107 main CI and recent 30 source audit; internal replan subordinate to macro route."
+      "reason": "The session proposes a scoped intermediate repair, not a replacement of the full inherited canonical benchmark; retain the unreported or additional row as an explicit gap.",
+      "evidence": "Exact main 65841e251dea440f481915f8956d447b2f93b2d5 and candidate projection source; canonical JSON unchanged."
     },
     {
-      "id": "DIFF:LOCAL:COGNITIVE_UTILITY",
+      "id": "REPO_ONLY:LOCAL:COGNITIVE_CONTINUITY",
       "action": "KEEP_GAP",
-      "reason": "The partial session subroute does not reproduce the full canonical historical owner, crosswalk and gate; preserve both explicitly.",
-      "evidence": "Actual PR107 main CI and recent 30 source audit; internal replan subordinate to macro route."
+      "reason": "The session proposes a scoped intermediate repair, not a replacement of the full inherited canonical benchmark; retain the unreported or additional row as an explicit gap.",
+      "evidence": "Exact main 65841e251dea440f481915f8956d447b2f93b2d5 and candidate projection source; canonical JSON unchanged."
     },
     {
-      "id": "DIFF:LOCAL:DIALOGUE_ABSTRACTION",
+      "id": "REPO_ONLY:LOCAL:COGNITIVE_UTILITY",
       "action": "KEEP_GAP",
-      "reason": "The partial session subroute does not reproduce the full canonical historical owner, crosswalk and gate; preserve both explicitly.",
-      "evidence": "Actual PR107 main CI and recent 30 source audit; internal replan subordinate to macro route."
+      "reason": "The session proposes a scoped intermediate repair, not a replacement of the full inherited canonical benchmark; retain the unreported or additional row as an explicit gap.",
+      "evidence": "Exact main 65841e251dea440f481915f8956d447b2f93b2d5 and candidate projection source; canonical JSON unchanged."
     },
     {
-      "id": "DIFF:LOCAL:EPISTEMIC_REVISION",
+      "id": "REPO_ONLY:LOCAL:DIALOGUE_ABSTRACTION",
       "action": "KEEP_GAP",
-      "reason": "The partial session subroute does not reproduce the full canonical historical owner, crosswalk and gate; preserve both explicitly.",
-      "evidence": "Actual PR107 main CI and recent 30 source audit; internal replan subordinate to macro route."
+      "reason": "The session proposes a scoped intermediate repair, not a replacement of the full inherited canonical benchmark; retain the unreported or additional row as an explicit gap.",
+      "evidence": "Exact main 65841e251dea440f481915f8956d447b2f93b2d5 and candidate projection source; canonical JSON unchanged."
     },
     {
-      "id": "DIFF:LOCAL:OPERATIONAL_DELIVERY",
+      "id": "REPO_ONLY:LOCAL:EPISTEMIC_REVISION",
       "action": "KEEP_GAP",
-      "reason": "The partial session subroute does not reproduce the full canonical historical owner, crosswalk and gate; preserve both explicitly.",
-      "evidence": "Actual PR107 main CI and recent 30 source audit; internal replan subordinate to macro route."
+      "reason": "The session proposes a scoped intermediate repair, not a replacement of the full inherited canonical benchmark; retain the unreported or additional row as an explicit gap.",
+      "evidence": "Exact main 65841e251dea440f481915f8956d447b2f93b2d5 and candidate projection source; canonical JSON unchanged."
     },
     {
-      "id": "DIFF:RETICULUM:GLOBAL_STOP",
+      "id": "REPO_ONLY:LOCAL:OPERATIONAL_DELIVERY",
       "action": "KEEP_GAP",
-      "reason": "The partial session subroute does not reproduce the full canonical historical owner, crosswalk and gate; preserve both explicitly.",
-      "evidence": "Actual PR107 main CI and recent 30 source audit; internal replan subordinate to macro route."
+      "reason": "The session proposes a scoped intermediate repair, not a replacement of the full inherited canonical benchmark; retain the unreported or additional row as an explicit gap.",
+      "evidence": "Exact main 65841e251dea440f481915f8956d447b2f93b2d5 and candidate projection source; canonical JSON unchanged."
     },
     {
       "id": "REPO_ONLY:RETICULUM:AUDIT4",
       "action": "KEEP_GAP",
-      "reason": "The partial session subroute does not reproduce the full canonical historical owner, crosswalk and gate; preserve both explicitly.",
-      "evidence": "Actual PR107 main CI and recent 30 source audit; internal replan subordinate to macro route."
+      "reason": "The session proposes a scoped intermediate repair, not a replacement of the full inherited canonical benchmark; retain the unreported or additional row as an explicit gap.",
+      "evidence": "Exact main 65841e251dea440f481915f8956d447b2f93b2d5 and candidate projection source; canonical JSON unchanged."
+    },
+    {
+      "id": "REPO_ONLY:RETICULUM:GLOBAL_STOP",
+      "action": "KEEP_GAP",
+      "reason": "The session proposes a scoped intermediate repair, not a replacement of the full inherited canonical benchmark; retain the unreported or additional row as an explicit gap.",
+      "evidence": "Exact main 65841e251dea440f481915f8956d447b2f93b2d5 and candidate projection source; canonical JSON unchanged."
     },
     {
       "id": "REPO_ONLY:RETICULUM:LOCAL_DEFERRED",
       "action": "KEEP_GAP",
-      "reason": "The partial session subroute does not reproduce the full canonical historical owner, crosswalk and gate; preserve both explicitly.",
-      "evidence": "Actual PR107 main CI and recent 30 source audit; internal replan subordinate to macro route."
+      "reason": "The session proposes a scoped intermediate repair, not a replacement of the full inherited canonical benchmark; retain the unreported or additional row as an explicit gap.",
+      "evidence": "Exact main 65841e251dea440f481915f8956d447b2f93b2d5 and candidate projection source; canonical JSON unchanged."
     },
     {
       "id": "REPO_ONLY:RETICULUM:SOURCE_ORACLES",
       "action": "KEEP_GAP",
-      "reason": "The partial session subroute does not reproduce the full canonical historical owner, crosswalk and gate; preserve both explicitly.",
-      "evidence": "Actual PR107 main CI and recent 30 source audit; internal replan subordinate to macro route."
+      "reason": "The session proposes a scoped intermediate repair, not a replacement of the full inherited canonical benchmark; retain the unreported or additional row as an explicit gap.",
+      "evidence": "Exact main 65841e251dea440f481915f8956d447b2f93b2d5 and candidate projection source; canonical JSON unchanged."
     },
     {
       "id": "REPO_ONLY:RETICULUM:TYPED_AND",
       "action": "KEEP_GAP",
-      "reason": "The partial session subroute does not reproduce the full canonical historical owner, crosswalk and gate; preserve both explicitly.",
-      "evidence": "Actual PR107 main CI and recent 30 source audit; internal replan subordinate to macro route."
+      "reason": "The session proposes a scoped intermediate repair, not a replacement of the full inherited canonical benchmark; retain the unreported or additional row as an explicit gap.",
+      "evidence": "Exact main 65841e251dea440f481915f8956d447b2f93b2d5 and candidate projection source; canonical JSON unchanged."
     },
     {
-      "id": "SESSION_ONLY:LOCAL:5.E.7.a",
+      "id": "SESSION_ONLY:LOCAL:HARDENING_ROADMAP_PROJECTION",
       "action": "KEEP_GAP",
-      "reason": "The partial session subroute does not reproduce the full canonical historical owner, crosswalk and gate; preserve both explicitly.",
-      "evidence": "Actual PR107 main CI and recent 30 source audit; internal replan subordinate to macro route."
-    },
-    {
-      "id": "SESSION_ONLY:LOCAL:5.E.7.b",
-      "action": "KEEP_GAP",
-      "reason": "The partial session subroute does not reproduce the full canonical historical owner, crosswalk and gate; preserve both explicitly.",
-      "evidence": "Actual PR107 main CI and recent 30 source audit; internal replan subordinate to macro route."
-    },
-    {
-      "id": "SESSION_ONLY:LOCAL:5.E.7.c",
-      "action": "KEEP_GAP",
-      "reason": "The partial session subroute does not reproduce the full canonical historical owner, crosswalk and gate; preserve both explicitly.",
-      "evidence": "Actual PR107 main CI and recent 30 source audit; internal replan subordinate to macro route."
-    },
-    {
-      "id": "SESSION_ONLY:LOCAL:5.E.7.d",
-      "action": "KEEP_GAP",
-      "reason": "The partial session subroute does not reproduce the full canonical historical owner, crosswalk and gate; preserve both explicitly.",
-      "evidence": "Actual PR107 main CI and recent 30 source audit; internal replan subordinate to macro route."
-    },
-    {
-      "id": "SESSION_ONLY:LOCAL:5.E.7.e",
-      "action": "KEEP_GAP",
-      "reason": "The partial session subroute does not reproduce the full canonical historical owner, crosswalk and gate; preserve both explicitly.",
-      "evidence": "Actual PR107 main CI and recent 30 source audit; internal replan subordinate to macro route."
-    },
-    {
-      "id": "SESSION_ONLY:LOCAL:6.A",
-      "action": "KEEP_GAP",
-      "reason": "The partial session subroute does not reproduce the full canonical historical owner, crosswalk and gate; preserve both explicitly.",
-      "evidence": "Actual PR107 main CI and recent 30 source audit; internal replan subordinate to macro route."
-    },
-    {
-      "id": "SESSION_ONLY:LOCAL:6.B",
-      "action": "KEEP_GAP",
-      "reason": "The partial session subroute does not reproduce the full canonical historical owner, crosswalk and gate; preserve both explicitly.",
-      "evidence": "Actual PR107 main CI and recent 30 source audit; internal replan subordinate to macro route."
-    },
-    {
-      "id": "SESSION_ONLY:LOCAL:6.C",
-      "action": "KEEP_GAP",
-      "reason": "The partial session subroute does not reproduce the full canonical historical owner, crosswalk and gate; preserve both explicitly.",
-      "evidence": "Actual PR107 main CI and recent 30 source audit; internal replan subordinate to macro route."
-    },
-    {
-      "id": "SESSION_ONLY:LOCAL:6.D",
-      "action": "KEEP_GAP",
-      "reason": "The partial session subroute does not reproduce the full canonical historical owner, crosswalk and gate; preserve both explicitly.",
-      "evidence": "Actual PR107 main CI and recent 30 source audit; internal replan subordinate to macro route."
-    },
-    {
-      "id": "SESSION_ONLY:LOCAL:7.A",
-      "action": "KEEP_GAP",
-      "reason": "The partial session subroute does not reproduce the full canonical historical owner, crosswalk and gate; preserve both explicitly.",
-      "evidence": "Actual PR107 main CI and recent 30 source audit; internal replan subordinate to macro route."
-    },
-    {
-      "id": "SESSION_ONLY:LOCAL:7.B",
-      "action": "KEEP_GAP",
-      "reason": "The partial session subroute does not reproduce the full canonical historical owner, crosswalk and gate; preserve both explicitly.",
-      "evidence": "Actual PR107 main CI and recent 30 source audit; internal replan subordinate to macro route."
-    },
-    {
-      "id": "SESSION_ONLY:LOCAL:COGNITIVE_ECONOMY",
-      "action": "KEEP_GAP",
-      "reason": "The partial session subroute does not reproduce the full canonical historical owner, crosswalk and gate; preserve both explicitly.",
-      "evidence": "Actual PR107 main CI and recent 30 source audit; internal replan subordinate to macro route."
-    },
-    {
-      "id": "SESSION_ONLY:LOCAL:COGNITIVE_INTEGRATION",
-      "action": "KEEP_GAP",
-      "reason": "The partial session subroute does not reproduce the full canonical historical owner, crosswalk and gate; preserve both explicitly.",
-      "evidence": "Actual PR107 main CI and recent 30 source audit; internal replan subordinate to macro route."
-    },
-    {
-      "id": "SESSION_ONLY:LOCAL:COGNITIVE_SETTLEMENT",
-      "action": "KEEP_GAP",
-      "reason": "The partial session subroute does not reproduce the full canonical historical owner, crosswalk and gate; preserve both explicitly.",
-      "evidence": "Actual PR107 main CI and recent 30 source audit; internal replan subordinate to macro route."
-    },
-    {
-      "id": "SESSION_ONLY:LOCAL:DOCUMENTARY_COGNITION",
-      "action": "KEEP_GAP",
-      "reason": "The partial session subroute does not reproduce the full canonical historical owner, crosswalk and gate; preserve both explicitly.",
-      "evidence": "Actual PR107 main CI and recent 30 source audit; internal replan subordinate to macro route."
-    },
-    {
-      "id": "SESSION_ONLY:LOCAL:DOCUMENTATION_GOVERNANCE",
-      "action": "KEEP_GAP",
-      "reason": "The partial session subroute does not reproduce the full canonical historical owner, crosswalk and gate; preserve both explicitly.",
-      "evidence": "Actual PR107 main CI and recent 30 source audit; internal replan subordinate to macro route."
-    },
-    {
-      "id": "SESSION_ONLY:LOCAL:INTERDOMAIN_TRANSFER",
-      "action": "KEEP_GAP",
-      "reason": "The partial session subroute does not reproduce the full canonical historical owner, crosswalk and gate; preserve both explicitly.",
-      "evidence": "Actual PR107 main CI and recent 30 source audit; internal replan subordinate to macro route."
+      "reason": "The session proposes a scoped intermediate repair, not a replacement of the full inherited canonical benchmark; retain the unreported or additional row as an explicit gap.",
+      "evidence": "Exact main 65841e251dea440f481915f8956d447b2f93b2d5 and candidate projection source; canonical JSON unchanged."
     }
   ],
-  "source_decisions": [
-    {
-      "path": "$.roadmap_alignment.convergence.anchor.main_head",
-      "reason": "Reconcile exact PR107 merge evidence, retain open behavior coverage and explicitly order absorption, parity, contraction and final independent acceptance.",
-      "evidence": "PR107 candidate 21/21 main 4/4; 30 merge diffs and 93 source anchors; 186 finite structural perturbations."
-    },
-    {
-      "path": "$.roadmap_alignment.convergence.anchor.main_tree",
-      "reason": "Reconcile exact PR107 merge evidence, retain open behavior coverage and explicitly order absorption, parity, contraction and final independent acceptance.",
-      "evidence": "PR107 candidate 21/21 main 4/4; 30 merge diffs and 93 source anchors; 186 finite structural perturbations."
-    },
-    {
-      "path": "$.roadmap_alignment.convergence.anchor.merge_pr",
-      "reason": "Reconcile exact PR107 merge evidence, retain open behavior coverage and explicitly order absorption, parity, contraction and final independent acceptance.",
-      "evidence": "PR107 candidate 21/21 main 4/4; 30 merge diffs and 93 source anchors; 186 finite structural perturbations."
-    },
-    {
-      "path": "$.roadmap_alignment.convergence.anchor.native_candidate",
-      "reason": "Reconcile exact PR107 merge evidence, retain open behavior coverage and explicitly order absorption, parity, contraction and final independent acceptance.",
-      "evidence": "PR107 candidate 21/21 main 4/4; 30 merge diffs and 93 source anchors; 186 finite structural perturbations."
-    },
-    {
-      "path": "$.roadmap_alignment.convergence.anchor.native_run",
-      "reason": "Reconcile exact PR107 merge evidence, retain open behavior coverage and explicitly order absorption, parity, contraction and final independent acceptance.",
-      "evidence": "PR107 candidate 21/21 main 4/4; 30 merge diffs and 93 source anchors; 186 finite structural perturbations."
-    },
-    {
-      "path": "$.roadmap_alignment.convergence.integration_qualification.leaves",
-      "reason": "Reconcile exact PR107 merge evidence, retain open behavior coverage and explicitly order absorption, parity, contraction and final independent acceptance.",
-      "evidence": "PR107 candidate 21/21 main 4/4; 30 merge diffs and 93 source anchors; 186 finite structural perturbations."
-    },
-    {
-      "path": "$.roadmap_alignment.convergence.integration_qualification.semantic_audit",
-      "reason": "Reconcile exact PR107 merge evidence, retain open behavior coverage and explicitly order absorption, parity, contraction and final independent acceptance.",
-      "evidence": "PR107 candidate 21/21 main 4/4; 30 merge diffs and 93 source anchors; 186 finite structural perturbations."
-    },
-    {
-      "path": "$.roadmap_alignment.convergence.integration_qualification.status",
-      "reason": "Reconcile exact PR107 merge evidence, retain open behavior coverage and explicitly order absorption, parity, contraction and final independent acceptance.",
-      "evidence": "PR107 candidate 21/21 main 4/4; 30 merge diffs and 93 source anchors; 186 finite structural perturbations."
-    },
-    {
-      "path": "$.roadmap_alignment.convergence.route",
-      "reason": "Reconcile exact PR107 merge evidence, retain open behavior coverage and explicitly order absorption, parity, contraction and final independent acceptance.",
-      "evidence": "PR107 candidate 21/21 main 4/4; 30 merge diffs and 93 source anchors; 186 finite structural perturbations."
-    }
-  ],
+  "source_decisions": [],
   "convergence_trace": {
     "schema": "ikant-roadmap-convergence-trace/1",
-    "base_head": "5e93748bb7df72ad139a44421c35497981d42a7f",
-    "previous_packet": "b4900e04576168abc14bcde0f8baef0cfd8e4359",
+    "base_head": "65841e251dea440f481915f8956d447b2f93b2d5",
+    "previous_packet": "607bebd5d07108b4e6c03e540caf68e8f08110ae",
     "before_next": "ADAPTIVE_CONVERGENCE",
-    "changes": [
-      {
-        "path": "contracts/canonical-roadmap.json",
-        "before": "100644 blob bb853849c612d630a70e361ec195a82757c29ff7",
-        "after": "100644 blob 5e5552c4acb7efd608de1d07b48248d23d66a980"
-      },
-      {
-        "path": "contracts/documentation-reader-dod.json",
-        "before": "100644 blob 0bf70f582187fcf9e69d56ea0834e226660bdc9c",
-        "after": "100644 blob 9cfce0bbbf90228768241f95f48303837d1edccf"
-      },
-      {
-        "path": "contracts/repository-simplification-decisions.json",
-        "before": "100644 blob 3ad82664bb6cae8f5eea97cbadade06140bc82c0",
-        "after": "100644 blob db3167435de6e86315303effac368d332ada670e"
-      },
-      {
-        "path": "docs/ROADMAP.md",
-        "before": "100644 blob 5fbce4cf0318bcf24ebe59b3cdbc6f783b6e6035",
-        "after": "100644 blob 278701034e988fb5df4968bf6d4e72005e4d3b98"
-      },
-      {
-        "path": "test/architecture-census.test.mjs",
-        "before": "100644 blob b5ed9be85f31417485fb4a6712758cf05eb45b24",
-        "after": "100644 blob d8c4b8ce0155bdb744139a470f28845ac9424af4"
-      },
-      {
-        "path": "test/repository-simplification-contract.test.mjs",
-        "before": "100644 blob 5ddcc431ef34f2c7079a7afb8f1b53f2d037d6a8",
-        "after": "100644 blob 4b46be116b806c603fa471ede1c8bfff1f3ed3ab"
-      }
-    ],
     "after_next": "ADAPTIVE_CONVERGENCE",
     "decision": "KEEP",
-    "intent": "Owner requires 5.E.7.a, audit recent 30 merged PRs for reuse and recycle, retain I07 C08 S08 and place dedicated contraction before final A11. Internal replan does not change macro next.",
-    "before_assessment": "PR107 exact merged candidate tree, 21/21 candidate and 4/4 main workflow runs green. Prior crosswalk 13 PRs, 100 prior merged titles; no complete behavior coverage or ordinary adaptive adoption.",
-    "after_assessment": "Observed 101 merged PR identities, six unmerged excluded. Read 30 consecutive first-parent merge deltas with 388 changed-file occurrences, and checked 93 source/consumer/oracle anchors in 37 exact-base files. Candidate pure structural validator executed in Code Mode: 186/186 finite negative contract perturbations rejected, neutral key-order control passes. This is not target-native Git replay or physical source mutation. The candidate adds no runtime change. 71 older PRs and per-behavior coverage remain open. Local direct clone DNS unavailable; authentic native CI, source epoch replay and generated architecture receipt refresh pending. Existing census receipt is historical until regenerated. The existing native census oracle remains voting and now reports the compact expected receipt on mismatch; no workflow or permission change. The historical receipt must be refreshed from the authentic candidate runner, not guessed. Follow-up: exact original PR108 SHA 388b93455f1c43dd28c33a8cbe30ecfef8a01481 has 12/19 successful workflow runs, 7 failures: two full-native suites identify stale census, five workflow failures involve historical/native consumers. The ranking workflow reports the reassessment successor oracle. The predecessor contraction wording check is reproduced against the candidate route and kept at exact PR107; the current oracle checks the structured 5.E.7.e -> 6.A-D -> A11 gate and no authority. The isolated Node harness for the two added helper functions passes, eight negative input probes reject, five physical helper lesions fail with assertion and five restorations pass; this is not full target-native execution. GitHub API readback of 928 reachable commit records resolves the complete first-parent path of 102 commits including root, 101 merge identities, with four chain/coverage attacks rejected by the new helper on those actual records. Added native full-history and older 71 raw source-delta inventory test on the existing source contract owner, without promoting semantic coverage. Native full history and new census on successor remain pending; old digest is intentionally not transplanted. No canonical route, runtime, permission or workflow change in this repair.",
-    "next_action": "KEEP ADAPTIVE_CONVERGENCE / 5.E.7.a: replay native successor CI, regenerate its exact census receipt, complete older per-property semantic and causal audit before typed absorption.",
-    "rollback": "Revert audit-only candidate and regenerate architecture census; preserve prior source epochs and all runtime state/permissions.",
+    "intent": "Hardening H1-H6: one current dependency-ready local route, preserve historical source and external AND, no cognitive change or deletion.",
+    "before_assessment": "Main PR108 all four workflows green; current detailed graph begins 5.E.7.a but liveNext projects ADAPTIVE_ADMISSION. 101 earlier merge identities and 71 older semantic families remain open; V3 is not in main.",
+    "after_assessment": "The selector now derives dependency-ready local work from the existing graph; generated view labels historic group and crosswalk. Six physical code lesions were detected by an isolated native Node test using the exact candidate selector blob b1b1757dcc69ce41d205d8e2e55dffe20c1dd55e after adding an adversarial reordered graph to kill the initially surviving readiness lesion. Neutral comment preserved. No production module, ontology, canonical contract, workflow, dependency or authority changed; authentic full suite, exact rendered view, transition and census still pending CI. This repair does not close A01/A03 or perform cognitive threshold tuning or deletion. Follow-up: independent local rendering of the projected route reproduces the exact published roadmap blob; eight existing comparator tests pass on the explicit projection fixture. Initial authentic comparator and physical counterexample job passes, but the committed trace omitted the changes array; independently replayed changedObjects reports TRACE_CHANGED_OBJECTS. Restore the exact six entries from authenticated trees, without changing the verifier.",
+    "next_action": "Reconcile exact successor CI and census; return to 5.E.7.a with current projection, then integrate only qualified capabilities.",
+    "rollback": "Revert this PR including its projection bindings and reconciliation packet; restore previous source, regenerate exact census, preserve all history and external gates.",
     "falsifiers": [
       {
-        "hypothesis": "Recent 30 merge history can be represented by titles without exact changes.",
-        "counterexample": "Actual merge commits, first-parent chain, trees and changed-file lists are read from GitHub; 388 changed-file occurrences across 30 merges.",
-        "oracle": "5.E.7.a authentic recent 30 merges and source-to-consumer anchors; connector source readback, native Git replay pending.",
+        "hypothesis": "Historical local group is sufficient as the live next step.",
+        "counterexample": "Actual graph requires 5.E.7.a while historical local_phase is ADAPTIVE_ADMISSION; mutate the selector to return the historical phase.",
+        "oracle": "Isolated Node detailChecks on exact selector blob; lesion detected.",
         "status": "REFUTED"
       },
       {
-        "hypothesis": "All merged cognitive property families operate as ordinary core strategies.",
-        "counterexample": "Seven operator PRs, two research PRs and two historical studies are separate from ordinary core; SHADOW is observation, not selection.",
-        "oracle": "93 actual source anchors, historical contract and route crosswalk; native causal coverage remains open.",
+        "hypothesis": "The canonical array order is sufficient without readiness checks.",
+        "counterexample": "Reverse the graph node order without altering dependencies; the root must remain the next eligible node.",
+        "oracle": "Independent reordered fixture kills readiness lesion; original succeeds.",
         "status": "REFUTED"
       },
       {
-        "hypothesis": "Coverage omission or false route promotion can pass the recent audit shape.",
-        "counterexample": "186 finite candidate validator perturbations across every row and final dependency/authority controls; no selected negative survived.",
-        "oracle": "Actual pure recentAuditErrors function; neutral key order preserved; target-native test pending.",
+        "hypothesis": "The selector can omit the AND guard, cycle check, promotion check or external boundary.",
+        "counterexample": "Physical deletion of individual guards and tests of missing dependencies, cycle, premature pass and external promotion.",
+        "oracle": "Six total physical selector lesions detected and one neutral comment preserved; isolated scope.",
         "status": "REFUTED"
       },
       {
-        "hypothesis": "Independent final acceptance can precede contraction and final product parity.",
-        "counterexample": "Missing 6.C or 6.D dependencies violates the explicit final A11 AND gate.",
-        "oracle": "Candidate audit shape validator rejects bypass; independent review may prepare earlier.",
-        "status": "REFUTED"
-      },
-      {
-        "hypothesis": "Recent 30 property-family audit closes all historical cognitive behavior coverage.",
-        "counterexample": "71 older PRs and complete per-property causal coverage not established; no A01 A03 or adaptive promotion.",
-        "oracle": "R09 OPEN and A01/A03/A07 inherited open; no deletion by static non-use.",
+        "hypothesis": "The complete successor is qualified on authentic target history.",
+        "counterexample": "Full source transition and generated projection require authentic native execution.",
+        "oracle": "Existing voting CI, source epoch and exact census receipt; pending.",
         "status": "NOT_RUN"
-      },
-      {
-        "hypothesis": "Historical contraction assertions must require frozen wording in all later roadmap projections.",
-        "counterexample": "Exact PR108 route intentionally introduces ordered phase 6 gates and omits the old wording; old lexical check rejects this successor.",
-        "oracle": "Read exact historical PR107 route and check existing requirements there; separate structured current dependency and authority oracle, isolated negative and physical helper probes.",
-        "status": "REFUTED"
-      },
-      {
-        "hypothesis": "The declared 101 merge inventory is complete without validating the full first-parent chain.",
-        "counterexample": "Drop the root, alter a parent, duplicate a PR identity or duplicate an object in actual API-derived chain.",
-        "oracle": "Full lineage helper rejects all four altered actual record sequences; native Git replay and older raw deltas pending.",
-        "status": "REFUTED"
       }
     ],
     "external": "BLOCKED_EXTERNAL",
-    "attestation": "HOST_REPORTED_NOT_INDEPENDENTLY_ATTESTED"
+    "attestation": "HOST_REPORTED_NOT_INDEPENDENTLY_ATTESTED",
+    "changes": [
+      {
+        "path": "contracts/documentation-reader-dod.json",
+        "before": "100644 blob 9cfce0bbbf90228768241f95f48303837d1edccf",
+        "after": "100644 blob 3c318ef673388fa31c0f95d40c55f643c4a983ce"
+      },
+      {
+        "path": "contracts/repository-simplification-decisions.json",
+        "before": "100644 blob db3167435de6e86315303effac368d332ada670e",
+        "after": "100644 blob ed4857ac937a70ade522b64ccf917838f56da75f"
+      },
+      {
+        "path": "docs/ROADMAP.md",
+        "before": "100644 blob 278701034e988fb5df4968bf6d4e72005e4d3b98",
+        "after": "100644 blob 2cbf76c3ace11419c32a6a752d3845f9781c3bf2"
+      },
+      {
+        "path": "scripts/roadmap-alignment.mjs",
+        "before": "100644 blob 274d3826b246fcb09351b7c2ee299c09b4e5a4a5",
+        "after": "100644 blob b1b1757dcc69ce41d205d8e2e55dffe20c1dd55e"
+      },
+      {
+        "path": "test/repository-simplification-contract.test.mjs",
+        "before": "100644 blob 4b46be116b806c603fa471ede1c8bfff1f3ed3ab",
+        "after": "100644 blob a579f3330e0487ac7f1dccb679b0d236fb5c6c3d"
+      },
+      {
+        "path": "test/roadmap-alignment.test.mjs",
+        "before": "100644 blob d4059b6f3fd855089e3c7c662c3b4eb57ad3a60f",
+        "after": "100644 blob 91aa79ff8485379a555cb77e3b5ab4136d7d0ef4"
+      }
+    ]
   }
 }
