@@ -24,7 +24,7 @@ const pins={
  'src/openai-responses.mjs':'e95f1e73079c8ee506a82a4635c595d7052f16ab',
  'src/paired-llm.mjs':'3988b9424ec367057731998538de0a6ca4f92ec2',
  'src/render-ingress.mjs':'8ab60fa8011e741186d12cfe222e251a405c98bf',
- 'src/server.mjs':'50dfab5d5acbd9fc5ec6dcf029f69eb3edc007ff',
+ 'src/server.mjs':'df26d6665275dd1ee4c04ff03d0f0399c6aa83ae',
  'src/session-bootstrap.mjs':'782e2dfa65793238c34907db46d56ebd0b64194e',
  'src/session-chat.mjs':'7ff95f6cf4e8c2ee63d62ad3673fc73cd9087391',
  'src/shared-ux-projection.mjs':'8a7144d0c06f324f99683e3a834455e50ee1baba',

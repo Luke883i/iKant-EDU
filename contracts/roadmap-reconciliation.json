@@ -2,7 +2,7 @@
   "schema": "ikant-roadmap-reconciliation/1",
   "base_head": "a56d9d41ede240543447bb9792e5c7af6c23f253",
   "benchmark_blob": "5d0b18c6423b3d38c9244c71e385e9e88f9aa8fd",
-  "candidate_blob": "906f23a3ac02def62396470c1effb7685b7731d7",
+  "candidate_blob": "bb853849c612d630a70e361ec195a82757c29ff7",
   "source_status": "SESSION_PROPOSAL_REPORTED",
   "origin": "Owner selects 5.E.7 after authentic PR106 merge; all merged cognitive behavior, prompt and manual handoff requested. Partial session projection preserves actual priorities, not private chat synchronization.",
   "authority": "PROPOSAL_ONLY_NO_APPROVAL",
@@ -828,42 +828,42 @@
       {
         "path": "contracts/canonical-roadmap.json",
         "before": "100644 blob 5d0b18c6423b3d38c9244c71e385e9e88f9aa8fd",
-        "after": "100644 blob 906f23a3ac02def62396470c1effb7685b7731d7"
+        "after": "100644 blob bb853849c612d630a70e361ec195a82757c29ff7"
       },
       {
         "path": "contracts/documentation-reader-dod.json",
         "before": "100644 blob 44d5b23f3d1425ff2203271affb2e245c95b5110",
-        "after": "100644 blob 09cc698ab0c7511f7dc0b815875054f0fe8904ff"
+        "after": "100644 blob 36e4ce429b0f3b6ec510cbc870854e0a828453e3"
       },
       {
         "path": "contracts/repository-simplification-decisions.json",
         "before": "100644 blob 2f31bf66652a0c28ad520d8c8d4ff7feed597c01",
-        "after": "100644 blob 7396182bc097e0c2ef58aaf32a42db541a0b59e1"
+        "after": "100644 blob 1f39bc0402da6c6ba2d8f5578e18dd90fcbcf00f"
       },
       {
         "path": "docs/ROADMAP.md",
         "before": "100644 blob 905f1974645aa4e057e348ca230c3ac52d7366b2",
-        "after": "100644 blob 9806fbc4f3bbee27192beaf2370983a5c8563963"
+        "after": "100644 blob 5fbce4cf0318bcf24ebe59b3cdbc6f783b6e6035"
       },
       {
         "path": "project/INSTALL_SESSION_CHAT.md",
         "before": "100644 blob d944f59b6e0fcc37732873c0da2cd43693bb8509",
-        "after": "100644 blob 5d5907b60e067e133db75a381bb0e1a5307422db"
+        "after": "100644 blob 991dc1e9965d5d416f35f11350ccaf3143bf552e"
       },
       {
         "path": "project/PROMPT.md",
         "before": "100644 blob cae9fe4eb9495c493e9a3b0df2bc8a10dd935763",
-        "after": "100644 blob 259f87ba65d273eed1e43f844ce30c25e7fc01ab"
+        "after": "100644 blob 45f25b444d387413d94d88fec0d71697d283693d"
       },
       {
         "path": "scripts/adaptive-local-adoption.mjs",
         "before": "100644 blob c9f4c7cb833b240903860e7a7c6d24d02cbe6322",
-        "after": "100644 blob 1630c17439ebcacebb2564c22e7909d868df6bf5"
+        "after": "100644 blob aaccf4888a277bbbfb4bcf29f63d4e769517543b"
       },
       {
         "path": "scripts/adaptive-recurrent-learning.mjs",
         "before": "100644 blob 040ff1897bef3332273630bf18d5c126cce125e8",
-        "after": "100644 blob eeaad4cd529e8f0b3ec1c85c0c5524054cbe24ff"
+        "after": "100644 blob 5990130246a69df69a26a2b9e3433629eb609a16"
       },
       {
         "path": "scripts/build-session-handoff.mjs",
@@ -883,7 +883,7 @@
       {
         "path": "src/server.mjs",
         "before": "100644 blob b67952c8187915b9ca746ac566cd14f25273b4dc",
-        "after": "100644 blob 50dfab5d5acbd9fc5ec6dcf029f69eb3edc007ff"
+        "after": "100644 blob df26d6665275dd1ee4c04ff03d0f0399c6aa83ae"
       },
       {
         "path": "src/session-bootstrap.mjs",
@@ -916,6 +916,11 @@
         "after": "100644 blob eca34b7282ce073d8c796f46b4abacd08a0e77e2"
       },
       {
+        "path": "test/e2e.test.mjs",
+        "before": "100644 blob b585e9d7a10e63e43e8e91469d85b3c4cbc8803a",
+        "after": "100644 blob 64d32d943449527947e17aa2a0d25c4698642588"
+      },
+      {
         "path": "test/recurrent-reflection.test.mjs",
         "before": "100644 blob 909a598f2e130472ad6ab32bf2a4d61f93e973b9",
         "after": "100644 blob 0025e30da1737226879657dfb556dbb9dd6b5c5e"
@@ -923,7 +928,7 @@
       {
         "path": "test/repository-simplification-contract.test.mjs",
         "before": "100644 blob 19c895d095341316d06c100650acfbf697c45060",
-        "after": "100644 blob 5115b64c7a5da7a3d1873783bd673adc772de261"
+        "after": "100644 blob 46c76d91b767c66a5629d6bab250a5f1aeae4bcf"
       },
       {
         "path": "test/session-handoff.test.mjs",
@@ -935,7 +940,7 @@
     "decision": "KEEP",
     "intent": "Owner requests every merged cognitive capability active when applicable in shared core, complete Project prompt and manual handoff. Qualify missing local default activation and documentary dependency delivery first; retain unclosed adaptive research gates.",
     "before_assessment": "PR106 merged on exact candidate tree, 20/20 candidate workflows green, 3/4 main CI at initial readback. Local revision and utility required extra flags; the manual bundle omitted five documentary sources consumed by core.",
-    "after_assessment": "Local exact base tree e831169f81477ce1dc331509838f452a41c9edac. Seven focused native tests passed. Extracted verified ZIP executes documentary turn and revision without manual profile flags, rejects five separate tampered files, neutral restoration passes; actual stdio returns diagnostic v2 and OFF reverts. Regression 172/189 passed, 16 failures require unavailable authentic Git history, one prompt delegation regression fixed and its test passed on successor. 100 merged PR titles screened, not complete behavior audit. Direct library and HTTP defaults unchanged; experimental adaptive controllers remain operator-only. No complete integration or independent value claim. Follow-up: PR106 main 4/4 successful; first PR107 candidate 18/21 workflows successful, one revision job and two full-product suites failed. The revision seed historically compared PR88 reflection test to current bytes; separate historical Git predecessor and active successor, with five independent negative transition cases. Activate existing read-only adaptive shadow review by default in qualified local COMPLETE; actual turn changes the observation counter, never delivered answer, receipt, state or authority. Nine selected native/policy tests pass; two additional physical default/override lesions killed and neutral preserved. Thirteen selected merged contract/overlay crosswalks trace 146 leaf references to current owner, symbol, oracle and route; full property audit and I07 C08 S08 remain open. No automatic strategy selection, no core source change. Authentic historical seed and full successor CI not yet run locally.",
+    "after_assessment": "Local exact base tree e831169f81477ce1dc331509838f452a41c9edac. Seven focused native tests passed. Extracted verified ZIP executes documentary turn and revision without manual profile flags, rejects five separate tampered files, neutral restoration passes; actual stdio returns diagnostic v2 and OFF reverts. Regression 172/189 passed, 16 failures require unavailable authentic Git history, one prompt delegation regression fixed and its test passed on successor. 100 merged PR titles screened, not complete behavior audit. Direct library and HTTP defaults unchanged; experimental adaptive controllers remain operator-only. No complete integration or independent value claim. Follow-up: PR106 main 4/4 successful; first PR107 candidate 18/21 workflows successful, one revision job and two full-product suites failed. The revision seed historically compared PR88 reflection test to current bytes; separate historical Git predecessor and active successor, with five independent negative transition cases. Activate existing read-only adaptive shadow review by default in qualified local COMPLETE; actual turn changes the observation counter, never delivered answer, receipt, state or authority. Nine selected native/policy tests pass; two additional physical default/override lesions killed and neutral preserved. Thirteen selected merged contract/overlay crosswalks trace 146 leaf references to current owner, symbol, oracle and route; full property audit and I07 C08 S08 remain open. No automatic strategy selection, no core source change. Authentic historical seed and full successor CI not yet run locally. Follow-up 2: HEAD 431891f9392c1b0c608629077c51fe62fae6fcf7 recorded 19 successful workflows and two failed full-native suites; both report HTTP/stdio answer divergence. Reproduced on exact relevant source/test bytes in an older archive, then aligned the loopback HTTP CLI with the existing qualified local initializer. Original parity oracle now drives two real CLI processes with default and explicit LEGACY profiles, retaining answer, permission and 17 Gold assertions. Two targeted native tests pass; removal of HTTP initializer is killed. Partial archive regression 193/199, six missing authentic Git HEAD failures; not a full candidate checkout. Census must be regenerated by authentic CI and exact successor native CI remains pending. I07 C08 S08 and per-behavior audit remain open.",
     "next_action": "KEEP ADAPTIVE_CONVERGENCE: qualify exact candidate CI, complete per-PR semantic audit and I07 C08 S08, then integrate qualified adaptive behaviors into shared core and re-evaluate prompt and manual handoff.",
     "rollback": "Set LEGACY and relevant OFF switches; revert candidate and regenerate census for source rollback. Existing checkpoint version pins remain mandatory.",
     "falsifiers": [
@@ -979,6 +984,12 @@
         "hypothesis": "Qualified local complete profile already observes adaptive strategy alternatives without a flag.",
         "counterexample": "An actual contested state with unique relevant claim produces a shadow alternative only when the adaptive review is enabled.",
         "oracle": "Integrated activation native actual turn, counter increment and exact OFF parity; two physical config lesions and neutral control.",
+        "status": "REFUTED"
+      },
+      {
+        "hypothesis": "Qualified local MCP stdio and HTTP CLIs deliver the same answer when configuration is absent.",
+        "counterexample": "Both authentic CI full-native suites fail the historical wire parity assertion; local replay shows the missing epistemic qualification sentence on HTTP.",
+        "oracle": "test/e2e.test.mjs HARDEN HTTP parity; two real processes in default and LEGACY modes, exact answer and hash, diagnostic schema, unchanged permissions; missing HTTP initializer source lesion fails.",
         "status": "REFUTED"
       }
     ],

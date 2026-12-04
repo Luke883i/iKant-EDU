@@ -4009,49 +4009,49 @@
         "path": "contracts/canonical-roadmap.json",
         "baseline_blob_sha": "5b8709bddd113421674c6600afc518d12249f963",
         "previous_active_blob_sha": "5d0b18c6423b3d38c9244c71e385e9e88f9aa8fd",
-        "allowed_blob_sha": "906f23a3ac02def62396470c1effb7685b7731d7",
+        "allowed_blob_sha": "bb853849c612d630a70e361ec195a82757c29ff7",
         "reason": "Exact 5.E.7 local activation and verified handoff successor; preserve prior source epochs and no new authority."
       },
       {
         "path": "contracts/documentation-reader-dod.json",
         "baseline_blob_sha": "1f3b002850623a6ffd7561f7c8c90b96d4bb216a",
         "previous_active_blob_sha": "44d5b23f3d1425ff2203271affb2e245c95b5110",
-        "allowed_blob_sha": "09cc698ab0c7511f7dc0b815875054f0fe8904ff",
+        "allowed_blob_sha": "36e4ce429b0f3b6ec510cbc870854e0a828453e3",
         "reason": "Exact 5.E.7 local activation and verified handoff successor; preserve prior source epochs and no new authority."
       },
       {
         "path": "docs/ROADMAP.md",
         "baseline_blob_sha": "9a456b577a442d2d8b3952cc2c345dc790c0ea27",
         "previous_active_blob_sha": "905f1974645aa4e057e348ca230c3ac52d7366b2",
-        "allowed_blob_sha": "9806fbc4f3bbee27192beaf2370983a5c8563963",
+        "allowed_blob_sha": "5fbce4cf0318bcf24ebe59b3cdbc6f783b6e6035",
         "reason": "Exact 5.E.7 local activation and verified handoff successor; preserve prior source epochs and no new authority."
       },
       {
         "path": "project/INSTALL_SESSION_CHAT.md",
         "baseline_blob_sha": "f669f490c692591fb4af97da50513a2ba5af8cd3",
         "previous_active_blob_sha": "d944f59b6e0fcc37732873c0da2cd43693bb8509",
-        "allowed_blob_sha": "5d5907b60e067e133db75a381bb0e1a5307422db",
+        "allowed_blob_sha": "991dc1e9965d5d416f35f11350ccaf3143bf552e",
         "reason": "Exact 5.E.7 local activation and verified handoff successor; preserve prior source epochs and no new authority."
       },
       {
         "path": "project/PROMPT.md",
         "baseline_blob_sha": "31707ebf44ea52d27b8f5e1bcc044c7b08ea79bf",
         "previous_active_blob_sha": "cae9fe4eb9495c493e9a3b0df2bc8a10dd935763",
-        "allowed_blob_sha": "259f87ba65d273eed1e43f844ce30c25e7fc01ab",
+        "allowed_blob_sha": "45f25b444d387413d94d88fec0d71697d283693d",
         "reason": "Exact 5.E.7 local activation and verified handoff successor; preserve prior source epochs and no new authority."
       },
       {
         "path": "scripts/adaptive-local-adoption.mjs",
         "baseline_blob_sha": null,
         "previous_active_blob_sha": "c9f4c7cb833b240903860e7a7c6d24d02cbe6322",
-        "allowed_blob_sha": "1630c17439ebcacebb2564c22e7909d868df6bf5",
+        "allowed_blob_sha": "aaccf4888a277bbbfb4bcf29f63d4e769517543b",
         "reason": "Exact 5.E.7 local activation and verified handoff successor; preserve prior source epochs and no new authority."
       },
       {
         "path": "scripts/adaptive-recurrent-learning.mjs",
         "baseline_blob_sha": null,
         "previous_active_blob_sha": "040ff1897bef3332273630bf18d5c126cce125e8",
-        "allowed_blob_sha": "eeaad4cd529e8f0b3ec1c85c0c5524054cbe24ff",
+        "allowed_blob_sha": "5990130246a69df69a26a2b9e3433629eb609a16",
         "reason": "Exact 5.E.7 local activation and verified handoff successor; preserve prior source epochs and no new authority."
       },
       {
@@ -4079,7 +4079,7 @@
         "path": "src/server.mjs",
         "baseline_blob_sha": "b0e59d906471579330ada79aa0e1d1e4d859d804",
         "previous_active_blob_sha": "b67952c8187915b9ca746ac566cd14f25273b4dc",
-        "allowed_blob_sha": "50dfab5d5acbd9fc5ec6dcf029f69eb3edc007ff",
+        "allowed_blob_sha": "df26d6665275dd1ee4c04ff03d0f0399c6aa83ae",
         "reason": "Exact 5.E.7 local activation and verified handoff successor; preserve prior source epochs and no new authority."
       },
       {
@@ -4137,6 +4137,13 @@
         "previous_active_blob_sha": "42006ca7576c5460af1ae3768ca55735c10db9e5",
         "allowed_blob_sha": "82fae184162832a58485d575109e2cc7d61d0f6d",
         "reason": "Preserve historical revision seed and check exact current successor independently."
+      },
+      {
+        "path": "test/e2e.test.mjs",
+        "baseline_blob_sha": "5fe13a1baf5b3f4341de0387d3e22fb3b4c2516a",
+        "previous_active_blob_sha": "b585e9d7a10e63e43e8e91469d85b3c4cbc8803a",
+        "allowed_blob_sha": "64d32d943449527947e17aa2a0d25c4698642588",
+        "reason": "Preserve native HTTP/stdio parity through two real CLI processes and explicit LEGACY control."
       }
     ]
   }

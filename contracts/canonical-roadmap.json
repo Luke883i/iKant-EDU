@@ -1308,7 +1308,7 @@
           "phase": "5.E",
           "title": "Generalizzazione e convergenza del ciclo",
           "status": "PROPOSED",
-          "exit": "AND: PR99-101 contextual recovery and reassessment in one dependency grammar; PR103 documentary reference PASS_SCOPED. PR104 interdomain I07/I08 open; PR105 comparator economy C08/C09 open; PR106 merged with 20/20 candidate workflows green, explicit settlement S08/S09 open. 5.E.7 PARTIAL: verified local bootstrap and stdio activate COMPLETE, bounded revision, utility and read-only adaptive SHADOW review when unset; handoff includes five locked documentary runtime data files, current prompt and guide. Ordinary core and local worker owners remain distinct; merged cognitive features must be traceable and conditionally executable without new authority, but thirteen selected historical contract/overlay crosswalks are traced, but full PR-by-PR behavior coverage and adaptive core adoption are not established. I07/C08/S08 remain open, external blocked. KEEP ADAPTIVE_CONVERGENCE."
+          "exit": "AND: PR99-101 contextual recovery and reassessment in one dependency grammar; PR103 documentary reference PASS_SCOPED. PR104 interdomain I07/I08 open; PR105 comparator economy C08/C09 open; PR106 merged with 20/20 candidate workflows green, explicit settlement S08/S09 open. 5.E.7 PARTIAL: verified local bootstrap and both local MCP CLI transports activate COMPLETE, bounded revision, utility and read-only adaptive SHADOW review when unset; handoff includes five locked documentary runtime data files, current prompt and guide. Ordinary core and local worker owners remain distinct; merged cognitive features must be traceable and conditionally executable without new authority, thirteen selected historical contract/overlay crosswalks are traced, but full PR-by-PR behavior coverage and adaptive core adoption are not established. I07/C08/S08 remain open, external blocked. KEEP ADAPTIVE_CONVERGENCE."
         },
         {
           "id": "ARCHITECTURAL_CONTRACTION",
@@ -1781,7 +1781,8 @@
         "profile": {
           "routes": [
             "VERIFIED_SESSION_BOOTSTRAP",
-            "LOCAL_STDIO_MCP"
+            "LOCAL_STDIO_MCP",
+            "LOCAL_HTTP_MCP_CLI"
           ],
           "defaults": {
             "IKANT_COGNITION_MODE": "COMPLETE",
@@ -1791,7 +1792,6 @@
           },
           "unchanged": [
             "DIRECT_LIBRARY",
-            "HTTP_MCP",
             "EXPLICIT_OFF_OR_LEGACY",
             "SIGNED_CANARY",
             "PROVIDER",
@@ -1818,7 +1818,7 @@
           {
             "id": "A02",
             "owner": "src/session-bootstrap.mjs",
-            "obligation": "Activate qualified local COMPLETE, revision and utility through actual verified bootstrap and stdio; explicit off and legacy preserved. Default adaptive shadow review consumes a real scoped alternative without changing answer, receipt or state.",
+            "obligation": "Activate qualified local COMPLETE, revision and utility through actual verified bootstrap and stdio; explicit off and legacy preserved. Default adaptive shadow review consumes a real scoped alternative without changing answer, receipt or state. Both real MCP CLI transports share the profile initializer; explicit LEGACY retains parity.",
             "status": "LOCAL_TREE_PASS_SCOPED"
           },
           {
@@ -1879,7 +1879,7 @@
         "limits": [
           "Title inventory is not exhaustive semantic property coverage.",
           "No automatic grant, experimental controller adoption, typed adaptive transfer, integral economy, universal convergence or independent utility claim.",
-          "Default change scoped to verified bootstrap and local stdio; direct APIs and HTTP retain existing behavior.",
+          "Default change scoped to verified bootstrap and local MCP CLI (stdio and loopback HTTP); direct library APIs and grants retain their behavior.",
           "Local exact-tree checkout uses synthetic ancestry; authentic final CI required.",
           "Thirteen selected merged cognitive PR contracts and overlays now have explicit leaf-ID, owner, symbol, oracle and route crosswalks. This does not establish one-to-one causal property coverage of all 100 merges or ordinary-core adoption of local experiments."
         ],
@@ -2207,6 +2207,27 @@
             "contract_leaf_references": 146
           },
           "limits": "Original seed historical replay requires authentic Git history; local successor assertions pass. CI failures in full suite may include further issues. No core source change, no productive adaptive grant. All unresolved AND leaves retained."
+        },
+        "transport_parity": {
+          "prior_candidate": "431891f9392c1b0c608629077c51fe62fae6fcf7",
+          "prior_workflows": {
+            "success": 19,
+            "failure": 2
+          },
+          "native_failure": "HARDEN HTTP parity: independent wire clients agree on MCP tools and integrated 17 Gold",
+          "correction": "One profile initializer at both CLI ingresses; direct library behavior unchanged.",
+          "oracle": "test/e2e.test.mjs",
+          "local_observed": {
+            "focused_tests_pass": 2,
+            "default_and_legacy_real_cli_parity": true,
+            "physical_missing_http_initializer_killed": 1,
+            "partial_snapshot_regression": {
+              "passed": 193,
+              "failed_missing_git_head": 6
+            }
+          },
+          "scope": "EXACT_RUNTIME_AND_ORACLE_BLOBS_FROM_REMOTE_ON_OLDER_ARCHIVE_NOT_FULL_CANDIDATE",
+          "external": "BLOCKED_EXTERNAL"
         }
       }
     }
