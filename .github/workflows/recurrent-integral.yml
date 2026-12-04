@@ -138,7 +138,12 @@ jobs:
             if(row){a.equal(row.previous_active_blob_sha,sha,path);a.equal(cp.execFileSync('git',['rev-parse',navigation.source_base_sha+':'+path],{encoding:'utf8'}).trim(),sha,path);}
             const active=row?.allowed_blob_sha??sha,integrated=require('./contracts/repository-simplification-decisions.json').integrated_activation_source_transitions,latest=integrated.files.find(x=>x.path===path);
             if(latest){a.equal(latest.previous_active_blob_sha,active,path);a.equal(cp.execFileSync('git',['rev-parse',integrated.source_base_sha+':'+path],{encoding:'utf8'}).trim(),active,path);}
-            a.equal(cp.execFileSync('git',['hash-object',path],{encoding:'utf8'}).trim(),latest?.allowed_blob_sha??active,path);
+            const prior=latest?.allowed_blob_sha??active;
+            const handoff=require('./contracts/repository-simplification-decisions.json').verified_handoff_source_transitions;
+            a.equal(handoff.source_base_sha,'e3cc3bcadcc81fa0a49765c28bb21ba71a2c60a6');a.equal(handoff.external_release,'BLOCKED_EXTERNAL');
+            const successor=handoff.files.find(x=>x.path===path);
+            if(successor){a.equal(successor.previous_active_blob_sha,prior,path);a.equal(cp.execFileSync('git',['rev-parse',handoff.source_base_sha+':'+path],{encoding:'utf8'}).trim(),prior,path);}
+            a.equal(cp.execFileSync('git',['hash-object',path],{encoding:'utf8'}).trim(),successor?.allowed_blob_sha??prior,path);
           }
           for(const row of require('./contracts/repository-simplification-decisions.json').cognitive_utility_source_transitions.files)a.equal(cp.execFileSync('git',['rev-parse',u.base+':'+row.path],{encoding:'utf8'}).trim(),row.previous_active_blob_sha,row.path);
           a.match(require('node:fs').readFileSync('project/INSTALL_SESSION_CHAT.md','utf8'),/IKANT_COGNITIVE_UTILITY_MODE=ON/);
