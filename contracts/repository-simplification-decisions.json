@@ -4037,7 +4037,7 @@
         "path": "project/PROMPT.md",
         "baseline_blob_sha": "31707ebf44ea52d27b8f5e1bcc044c7b08ea79bf",
         "previous_active_blob_sha": "cae9fe4eb9495c493e9a3b0df2bc8a10dd935763",
-        "allowed_blob_sha": "540337010e094842a35d844266b9c6e6c157460b",
+        "allowed_blob_sha": "49d27b13c604602f3be30874978b82195fd6f077",
         "reason": "Exact 5.E.7 local activation and verified handoff successor; preserve prior source epochs and no new authority."
       },
       {
