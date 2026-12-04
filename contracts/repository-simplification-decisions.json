@@ -4419,6 +4419,13 @@
         "reason": "Bounded runtime consolidation or exact active assurance successor; historical source and external limits retained."
       },
       {
+        "path": "test/counterfactual-epistemic-revision.test.mjs",
+        "baseline_blob_sha": null,
+        "previous_active_blob_sha": "eca34b7282ce073d8c796f46b4abacd08a0e77e2",
+        "allowed_blob_sha": "28accc35c49a0d31604b61550d17b2074e462004",
+        "reason": "Preserve unsupported syntax rejection; typed counterfactual now has positive native and unchanged-state controls."
+      },
+      {
         "path": "test/decision-control-contract.test.mjs",
         "baseline_blob_sha": null,
         "previous_active_blob_sha": "3e773d0685b1518ecec6c1b59102e76170cd8361",

@@ -379,7 +379,7 @@
       {
         "path": "contracts/repository-simplification-decisions.json",
         "before": "100644 blob df115be031803f3f45223b30627b85a6676b228d",
-        "after": "100644 blob 4e6845f86057b93cb32c105f715422b9cb3a3350"
+        "after": "100644 blob babbd38fc60c7300f0c8f90a182f4dadb20b2719"
       },
       {
         "path": "contracts/surface-unification.json",
@@ -442,6 +442,11 @@
         "after": "100644 blob 9bd550af8f83b94f96cb7f525d9413b3b581aea6"
       },
       {
+        "path": "test/counterfactual-epistemic-revision.test.mjs",
+        "before": "100644 blob eca34b7282ce073d8c796f46b4abacd08a0e77e2",
+        "after": "100644 blob 28accc35c49a0d31604b61550d17b2074e462004"
+      },
+      {
         "path": "test/decision-control-contract.test.mjs",
         "before": "100644 blob 3e773d0685b1518ecec6c1b59102e76170cd8361",
         "after": "100644 blob c0e7774323f5e25d75d3d2ee70b9bec8ac2a5e61"
@@ -454,7 +459,7 @@
       {
         "path": "test/repository-simplification-contract.test.mjs",
         "before": "100644 blob 88db8e152341606fe1d7d4cc98f88125452a1c17",
-        "after": "100644 blob 1cbf5b2813aa937a6de9445de5ef78ec90b10087"
+        "after": "100644 blob 49f74c29bfec8b42ea4298b18768f439682dc601"
       },
       {
         "path": "test/roadmap-alignment.test.mjs",
@@ -466,7 +471,7 @@
     "decision": "KEEP",
     "intent": "Bound the implementation baseline; reuse cognitive owners and preserve evidence, permissions and external acceptance.",
     "before_assessment": "PR110 merged, exact candidate tree and 21/21 prior candidate workflow results; typed counterfactual absent and historical coverage incomplete.",
-    "after_assessment": "Shared core typed revision and shared adaptive parser are implemented. Local selected native 7/7 including 100 reticula and work-entry rejection controls; broader native and authentic history replay required. No historical leaf promoted; 6.A read-only work proposed.",
+    "after_assessment": "Shared core typed revision and shared adaptive parser are implemented. Local selected native 7/7 including 100 reticula and work-entry rejection controls; broader native and authentic history replay required. No historical leaf promoted; 6.A read-only work proposed. Follow-up e75689c1df65: GitHub CI failures identify native revision admission and stale physical source consumers. Native revision now verifies typed positive controls and rejects unsupported syntax; 11/11 physical revision lesions killed, count instrumentation and restoration pass. SIMPLIFY 01/02/02B/06 checks consume exact runtime successor epoch, without changing historical objects or allowing arbitrary source. Local simplification suite 39/57 passed, 18 require missing authentic Git objects. No core modification in this repair; full candidate CI pending.",
     "next_action": "Qualify exact SHA in native CI; then 6.A audit, no deletion; per-owner causal and consumer closure before 6.B.",
     "rollback": "Revert candidate source, active bindings and roadmap together; preserve existing StateVault schema and all historic epochs.",
     "falsifiers": [
@@ -487,6 +492,12 @@
         "counterexample": "Replay source transitions and full voting workflow on exact successor.",
         "oracle": "GitHub Actions native CI",
         "status": "NOT_RUN"
+      },
+      {
+        "hypothesis": "Runtime successor preserves native revision admission and exact-byte physical checks.",
+        "counterexample": "Unsupported relation syntax, source mutation, consent or revision lesion; retain original historical pins and restore physical preimage.",
+        "oracle": "Revision native/physical; SIMPLIFY 01/02/02B/06 native source oracles",
+        "status": "PASS_SCOPED"
       }
     ],
     "external": "BLOCKED_EXTERNAL",
