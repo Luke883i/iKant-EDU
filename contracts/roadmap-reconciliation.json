@@ -459,7 +459,7 @@
       {
         "path": "test/repository-simplification-contract.test.mjs",
         "before": "100644 blob 88db8e152341606fe1d7d4cc98f88125452a1c17",
-        "after": "100644 blob 49f74c29bfec8b42ea4298b18768f439682dc601"
+        "after": "100644 blob 3b61e245f9c776f221cd4f8d49418f5dd5b22231"
       },
       {
         "path": "test/roadmap-alignment.test.mjs",
@@ -471,7 +471,7 @@
     "decision": "KEEP",
     "intent": "Bound the implementation baseline; reuse cognitive owners and preserve evidence, permissions and external acceptance.",
     "before_assessment": "PR110 merged, exact candidate tree and 21/21 prior candidate workflow results; typed counterfactual absent and historical coverage incomplete.",
-    "after_assessment": "Shared core typed revision and shared adaptive parser are implemented. Local selected native 7/7 including 100 reticula and work-entry rejection controls; broader native and authentic history replay required. No historical leaf promoted; 6.A read-only work proposed. Follow-up e75689c1df65: GitHub CI failures identify native revision admission and stale physical source consumers. Native revision now verifies typed positive controls and rejects unsupported syntax; 11/11 physical revision lesions killed, count instrumentation and restoration pass. SIMPLIFY 01/02/02B/06 checks consume exact runtime successor epoch, without changing historical objects or allowing arbitrary source. Local simplification suite 39/57 passed, 18 require missing authentic Git objects. No core modification in this repair; full candidate CI pending.",
+    "after_assessment": "Shared core typed revision and shared adaptive parser are implemented. Local selected native 7/7 including 100 reticula and work-entry rejection controls; broader native and authentic history replay required. No historical leaf promoted; 6.A read-only work proposed. Follow-up e75689c1df65: GitHub CI failures identify native revision admission and stale physical source consumers. Native revision now verifies typed positive controls and rejects unsupported syntax; 11/11 physical revision lesions killed, count instrumentation and restoration pass. SIMPLIFY 01/02/02B/06 checks consume exact runtime successor epoch, without changing historical objects or allowing arbitrary source. Local simplification suite 39/57 passed, 18 require missing authentic Git objects. No core modification in this repair; full candidate CI pending. Follow-up e4dec687491b: authentic recurrent integral CI restored. Multiple source-consumer workflows now expose the direct historical pin for test/adaptive-local-adoption.test.mjs, shared by four adaptive contracts. Authentic main readback confirms 6acde878670e7c745a00e4b0de336fcbf0ad0ee5; the candidate is cd315c651c96a5da0950b04d935a047fd95102b6. Resolve this exact runtime successor in the existing historical pin helper; six local SIMPLIFY oracles pass, four pin projections agree, full authentic historical replay pending. No runtime or authority change.",
     "next_action": "Qualify exact SHA in native CI; then 6.A audit, no deletion; per-owner causal and consumer closure before 6.B.",
     "rollback": "Revert candidate source, active bindings and roadmap together; preserve existing StateVault schema and all historic epochs.",
     "falsifiers": [
@@ -497,6 +497,12 @@
         "hypothesis": "Runtime successor preserves native revision admission and exact-byte physical checks.",
         "counterexample": "Unsupported relation syntax, source mutation, consent or revision lesion; retain original historical pins and restore physical preimage.",
         "oracle": "Revision native/physical; SIMPLIFY 01/02/02B/06 native source oracles",
+        "status": "PASS_SCOPED"
+      },
+      {
+        "hypothesis": "Unchanged historical adaptive pin must bind the exact current successor without rewriting history.",
+        "counterexample": "Direct comparison of historical adaptive-local-adoption test blob with intentionally changed current blob fails for four contracts.",
+        "oracle": "verifyNavigationHistoricalPin and four inherited adaptive historical contracts; exact predecessor readback",
         "status": "PASS_SCOPED"
       }
     ],
