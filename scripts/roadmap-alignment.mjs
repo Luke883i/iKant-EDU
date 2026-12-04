@@ -29,6 +29,22 @@ function detailedNext(c){
  for(const n of nodes)visit(n.id);
  const ready=n=>n.needs.every(d=>by.get(d).status==='PASS_SCOPED');
  for(const n of nodes)must(n.status!=='PASS_SCOPED'||ready(n),'DETAIL_PREMATURE_PASS:'+n.id);
+ // A closed route node must also reconcile its existing AND leaves. This
+ // checks declared local scope, not the authenticity of runtime evidence.
+ const v=c.roadmap_alignment.convergence,q=v.integration_qualification;
+ const cut=[
+  ['5.E.7.a',[[q.leaves,['A01']],[q.semantic_audit.leaves,['R09']]]],
+  ['5.E.7.b',[[q.leaves,['A03','A07']],[v.interdomain_qualification?.leaves,['I07']]]],
+  ['5.E.7.c',[[q.leaves,['A08']],[v.economy_qualification?.leaves,['C08']]]],
+  ['5.E.7.d',[[q.leaves,['A09']],[v.settlement_qualification?.leaves,['S08']]]],
+  ['5.E.7.e',[[q.leaves,['A02','A04','A05','A06','A10']]]]
+ ];
+ for(const [id,groups] of cut)if(by.get(id).status==='PASS_SCOPED'){
+  for(const [rows,ids] of groups){
+   const leaves=records(rows,'DETAIL_LEAVES:'+id);
+   for(const leaf of ids)must(['PASS_SCOPED','LOCAL_TREE_PASS_SCOPED'].includes(leaves.get(leaf)?.status),'DETAIL_OPEN_LEAF:'+id+':'+leaf);
+  }
+ }
  return nodes.find(n=>['OPEN','PARTIAL','PROPOSED'].includes(n.status)&&ready(n))?.id??null;
 }
 export function liveNext(c){if(detailedRoute(c))return detailedNext(c);if(c.roadmap_alignment?.convergence)return c.roadmap_alignment.convergence.local_phase;const rows=c.roadmap_alignment?.local_order;if(!Array.isArray(rows))return c.functional_delivery?.local_order?.[0]?.id??null;return rows.find(x=>x.status==="PROPOSED"&&x.needs.length===0)?.id??null;}
