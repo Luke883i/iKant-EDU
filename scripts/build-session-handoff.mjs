@@ -7,7 +7,7 @@ import {execFileSync} from 'node:child_process';
 import {readFileSync,writeFileSync,mkdirSync,existsSync} from 'node:fs';
 import {resolve,join,dirname,posix} from 'node:path';
 import {fileURLToPath} from 'node:url';
-import {SOURCE_FILES} from '../src/session-bootstrap.mjs';
+import {SOURCE_FILES,DOCUMENT_DATA_FILES} from '../src/session-bootstrap.mjs';
 import {ONESHELL_BRAND} from '../src/oneshell-visual.mjs';
 
 const ROOT=resolve(fileURLToPath(new URL('..',import.meta.url)));
@@ -96,7 +96,7 @@ export function scanRefs(source,path){
  }).filter(Boolean);
 }
 export function dependencyClosure(read){
- const seen=new Set(),pending=['src/session-bootstrap.mjs'];
+ const seen=new Set(),pending=['src/session-bootstrap.mjs',...DOCUMENT_DATA_FILES];
  while(pending.length){
   const file=pending.pop();
   if(seen.has(file))continue;

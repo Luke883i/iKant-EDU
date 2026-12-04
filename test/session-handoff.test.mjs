@@ -1,11 +1,11 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {execFileSync,spawn} from 'node:child_process';
+import {execFileSync,spawn,spawnSync} from 'node:child_process';
 import {mkdtempSync,mkdirSync,rmSync,cpSync,readFileSync,writeFileSync,readdirSync,existsSync} from 'node:fs';
 import {join,dirname,resolve} from 'node:path';
 import {createHash} from 'node:crypto';
 import {tmpdir} from 'node:os';
-import {SOURCE_FILES} from '../src/session-bootstrap.mjs';
+import {SOURCE_FILES,DOCUMENT_DATA_FILES,configureQualifiedCognition} from '../src/session-bootstrap.mjs';
 import {buildFromGit,stagePayload,dependencyClosure,scanRefs,verifiedArtifactLink,BRAND_PATH,SETUP_FILES} from '../scripts/build-session-handoff.mjs';
 
 const ROOT=resolve(new URL('../',import.meta.url).pathname);
@@ -36,7 +36,7 @@ function verifyZip(archive,head,destination,expectedDigest=sha256(readFileSync(a
 test('HANDOFF graph: actual transitive runtime closure and ontology asset, no MCP',()=>{
  const read=p=>readFileSync(join(ROOT,p));
  const graph=dependencyClosure(read);
- assert.equal(SOURCE_FILES.length,15);
+ assert.equal(SOURCE_FILES.length,20);
  assert.ok(graph.includes('src/openai-responses.mjs'));
  assert.deepEqual(graph,[...SOURCE_FILES.filter(x=>x!=='package.json'),BRAND_PATH].sort());
  assert.ok(graph.includes(BRAND_PATH));
@@ -57,7 +57,7 @@ test('HANDOFF stage: deterministic Git payload includes runtime and verified Pro
  const dir=mkdtempSync(join(tmpdir(),'ikant-handoff-stage-'));
  try{
   const out=join(dir,'runtime');assert.equal(stagePayload(a.payload,out).files,SOURCE_FILES.length+SETUP_FILES.length+3);
-  assert.deepEqual(readdirSync(out).sort(),['assets','ontology.json','package.json','project','scripts','source-lock.json','src']);
+  assert.deepEqual(readdirSync(out).sort(),['README.md','assets','contracts','docs','ontology.json','package.json','project','scripts','source-lock.json','src']);
   for(const [path,bytes] of a.payload)assert.deepEqual(readFileSync(join(out,path)),bytes);
   assert.throws(()=>stagePayload(a.payload,out),/ALREADY_EXISTS/);
  }finally{rmSync(dir,{recursive:true,force:true})}
@@ -420,4 +420,36 @@ test('K2H ZIP: actual verified handoff runs K2.1->K2.4 in same Node ingress with
   assert.equal(lines[6].status,'NO_VERIFIED_OWNER_ANSWER');
   assert.equal(lines[6].oneshell.slots.A,'');
  }finally{rmSync(dir,{recursive:true,force:true})}
+});
+
+// The production handoff must deliver the same read-only sources the core consults.
+test('5.E.7 verified local profile and documentary turn from extracted ZIP',()=>{
+ const d=mkdtempSync(join(tmpdir(),'ikant-integrated-handoff-'));
+ try{const a=buildFromGit(),stage=join(d,'stage'),zip=join(d,'handoff.zip'),dest=join(d,'verified');
+  assert.deepEqual(DOCUMENT_DATA_FILES,['README.md','docs/COGNITIVE_RESPONSIBILITIES.md','docs/MCP_FIRST_DEVELOPER.md','docs/ROADMAP.md','contracts/documentation-reader-dod.json']);
+  for(const path of DOCUMENT_DATA_FILES){assert.ok(a.lock.blobs.some(x=>x.path===path),path);assert.ok(a.payload.has(path),path);}
+  stagePayload(a.payload,stage);zipStage(stage,zip);verifyZip(zip,a.head,dest);
+  const env={...process.env,IKANT_SESSION_PROVIDER_ENABLED:'0',IKANT_DIARY_AUTO_ENABLED:'0',IKANT_LLM_ENDPOINT:'',IKANT_LLM_TOKEN:''};
+  for(const k of ['IKANT_COGNITION_MODE','IKANT_EPISTEMIC_REVISION_MODE','IKANT_COGNITIVE_UTILITY_MODE','IKANT_COMPOSITION_MODE','IKANT_DIALOGUE_KNOWLEDGE_MODE','IKANT_DOCUMENTATION_MODE'])delete env[k];
+  const q={text:'According to iKant documentation, how do you rehearse a suspended rule?',requestId:'integrated',session:'integrated'};
+  const run=()=>spawnSync(process.execPath,['src/session-bootstrap.mjs','--run',a.head,join(dest,'source-lock.json')],{cwd:dest,env,input:JSON.stringify(q)+'\n',encoding:'utf8',timeout:15000,maxBuffer:2**21});
+  const r=run();assert.equal(r.status,0,r.stderr);const x=r.stdout.trim().split('\n').map(JSON.parse).at(-1);
+  assert.equal(x.status,'PASS_SCOPED');assert.match(x.answer,/Rehearse a suspended rule in isolation/);assert.match(x.answer,/SHA-256/);assert.equal(x.answer,x.oneshell.slots.A);assert.equal(x.receipt.provider_invoked,false);assert.equal(x.receipt.external_truth,'NOT_ATTESTED');
+  for(const path of DOCUMENT_DATA_FILES){const f=join(dest,path),bytes=readFileSync(f);writeFileSync(f,Buffer.concat([bytes,Buffer.from('\nchanged')]));const bad=run();assert.equal(bad.status,1,path);assert.match(bad.stderr,/SOURCE_LOCK_BLOB_MISMATCH/,path);writeFileSync(f,bytes);}
+  assert.equal(run().status,0,'neutral restoration');
+  env.IKANT_DOCUMENTATION_MODE='OFF';const off=run();assert.equal(off.status,0,off.stderr);assert.doesNotMatch(off.stdout.trim().split('\n').map(JSON.parse).at(-1).answer,/Rehearse a suspended rule in isolation/);
+ }finally{rmSync(d,{recursive:true,force:true});}
+});
+test('5.E.7 local profile preserves explicit rollback and grants',()=>{
+ const env={};configureQualifiedCognition(env);assert.deepEqual(env,{IKANT_COGNITION_MODE:'COMPLETE',IKANT_EPISTEMIC_REVISION_MODE:'ON',IKANT_COGNITIVE_UTILITY_MODE:'ON',IKANT_ADAPTIVE_STRATEGY_MODE:'SHADOW'});
+ for(const mode of ['LEGACY','ADAPTIVE','invalid']){const old={IKANT_COGNITION_MODE:mode,IKANT_SESSION_ALLOW_DURABLE:'0'};const current={...old};configureQualifiedCognition(current);assert.deepEqual(current,old);}
+ const off={IKANT_COGNITION_MODE:'COMPLETE',IKANT_EPISTEMIC_REVISION_MODE:'OFF',IKANT_COGNITIVE_UTILITY_MODE:'invalid',IKANT_ADAPTIVE_STRATEGY_MODE:'OFF',IKANT_COMPOSITION_MODE:'OFF',IKANT_FOCUS_MODE:'OFF'};const current={...off};configureQualifiedCognition(current);assert.deepEqual(current,off);
+});
+test('5.E.7 stdio qualified ingress observes actual core diagnostic and explicit rollback',()=>{
+ const env={...process.env,IKANT_DB:'',IKANT_LLM_ENDPOINT:'',IKANT_LLM_TOKEN:'',IKANT_ALLOW_PERSIST:'0'};
+ delete env.IKANT_DB;for(const k of ['IKANT_COGNITION_MODE','IKANT_EPISTEMIC_REVISION_MODE','IKANT_COGNITIVE_UTILITY_MODE','IKANT_COMPOSITION_MODE','IKANT_DIALOGUE_KNOWLEDGE_MODE'])delete env[k];
+ const q={jsonrpc:'2.0',id:1,method:'tools/call',params:{name:'ikant_turn',arguments:{text:'Explain the cost of a scientific assay.',requestId:'integrated-mcp',session:'integrated'}}};
+ const run=()=>{const r=spawnSync(process.execPath,['src/server.mjs','stdio'],{cwd:ROOT,env,input:JSON.stringify(q)+'\n',encoding:'utf8',timeout:15000,maxBuffer:2**21});assert.equal(r.status,0,r.stderr);const x=JSON.parse(r.stdout).result.structuredContent;assert.equal(x.answer,x.oneshell.slots.A);assert.deepEqual(x.permissions,{material_action:false,external_execution:false});assert.equal(x.receipt.provider_invoked,false);assert.equal(x.receipt.external_truth,'NOT_ATTESTED');return x;};
+ assert.equal(run().central_coherence.schema,'ikant-edu-central-coherence/2');
+ env.IKANT_COGNITIVE_UTILITY_MODE='OFF';assert.notEqual(run().central_coherence.schema,'ikant-edu-central-coherence/2');
 });

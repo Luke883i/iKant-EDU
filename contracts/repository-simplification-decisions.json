@@ -3992,5 +3992,159 @@
         "reason": "Exact 5.E.6 explicit settlement successor; preserve historical epochs and no new authority."
       }
     ]
+  },
+  "integrated_activation_source_transitions": {
+    "schema": "ikant-integrated-activation-source-transitions/1",
+    "source_base_sha": "a56d9d41ede240543447bb9792e5c7af6c23f253",
+    "external_release": "BLOCKED_EXTERNAL",
+    "files": [
+      {
+        "path": ".github/workflows/recurrent-integral.yml",
+        "baseline_blob_sha": null,
+        "previous_active_blob_sha": "f22e6c8e6f1356e78a0263c979c4a017fe51b8ba",
+        "allowed_blob_sha": "e1c6cbb6886eed7361b6e5584f0c1daa459e3f01",
+        "reason": "Exact 5.E.7 local activation and verified handoff successor; preserve prior source epochs and no new authority."
+      },
+      {
+        "path": "contracts/canonical-roadmap.json",
+        "baseline_blob_sha": "5b8709bddd113421674c6600afc518d12249f963",
+        "previous_active_blob_sha": "5d0b18c6423b3d38c9244c71e385e9e88f9aa8fd",
+        "allowed_blob_sha": "bb853849c612d630a70e361ec195a82757c29ff7",
+        "reason": "Exact 5.E.7 local activation and verified handoff successor; preserve prior source epochs and no new authority."
+      },
+      {
+        "path": "contracts/documentation-reader-dod.json",
+        "baseline_blob_sha": "1f3b002850623a6ffd7561f7c8c90b96d4bb216a",
+        "previous_active_blob_sha": "44d5b23f3d1425ff2203271affb2e245c95b5110",
+        "allowed_blob_sha": "0bf70f582187fcf9e69d56ea0834e226660bdc9c",
+        "reason": "Exact 5.E.7 local activation and verified handoff successor; preserve prior source epochs and no new authority."
+      },
+      {
+        "path": "docs/ROADMAP.md",
+        "baseline_blob_sha": "9a456b577a442d2d8b3952cc2c345dc790c0ea27",
+        "previous_active_blob_sha": "905f1974645aa4e057e348ca230c3ac52d7366b2",
+        "allowed_blob_sha": "5fbce4cf0318bcf24ebe59b3cdbc6f783b6e6035",
+        "reason": "Exact 5.E.7 local activation and verified handoff successor; preserve prior source epochs and no new authority."
+      },
+      {
+        "path": "project/INSTALL_SESSION_CHAT.md",
+        "baseline_blob_sha": "f669f490c692591fb4af97da50513a2ba5af8cd3",
+        "previous_active_blob_sha": "d944f59b6e0fcc37732873c0da2cd43693bb8509",
+        "allowed_blob_sha": "991dc1e9965d5d416f35f11350ccaf3143bf552e",
+        "reason": "Exact 5.E.7 local activation and verified handoff successor; preserve prior source epochs and no new authority."
+      },
+      {
+        "path": "project/PROMPT.md",
+        "baseline_blob_sha": "31707ebf44ea52d27b8f5e1bcc044c7b08ea79bf",
+        "previous_active_blob_sha": "cae9fe4eb9495c493e9a3b0df2bc8a10dd935763",
+        "allowed_blob_sha": "49d27b13c604602f3be30874978b82195fd6f077",
+        "reason": "Exact 5.E.7 local activation and verified handoff successor; preserve prior source epochs and no new authority."
+      },
+      {
+        "path": "scripts/adaptive-local-adoption.mjs",
+        "baseline_blob_sha": null,
+        "previous_active_blob_sha": "c9f4c7cb833b240903860e7a7c6d24d02cbe6322",
+        "allowed_blob_sha": "aaccf4888a277bbbfb4bcf29f63d4e769517543b",
+        "reason": "Exact 5.E.7 local activation and verified handoff successor; preserve prior source epochs and no new authority."
+      },
+      {
+        "path": "scripts/adaptive-recurrent-learning.mjs",
+        "baseline_blob_sha": null,
+        "previous_active_blob_sha": "040ff1897bef3332273630bf18d5c126cce125e8",
+        "allowed_blob_sha": "5990130246a69df69a26a2b9e3433629eb609a16",
+        "reason": "Exact 5.E.7 local activation and verified handoff successor; preserve prior source epochs and no new authority."
+      },
+      {
+        "path": "scripts/build-session-handoff.mjs",
+        "baseline_blob_sha": "155ec0771acb0af4a95b07719c9832bab015a208",
+        "previous_active_blob_sha": "155ec0771acb0af4a95b07719c9832bab015a208",
+        "allowed_blob_sha": "58fbb9495cd4e9c3d068c802282281d8c3bb2a82",
+        "reason": "Exact 5.E.7 local activation and verified handoff successor; preserve prior source epochs and no new authority."
+      },
+      {
+        "path": "scripts/k2-handoff-contract-check.mjs",
+        "baseline_blob_sha": "d45143d551f8c4e79829e70b9199e6d0f5f059c7",
+        "previous_active_blob_sha": "9dc8bafd41bb876fb7e5d48004ca629f1878d86b",
+        "allowed_blob_sha": "19dcca15c359987ea8bd6d8ca214ffaab59fafa6",
+        "reason": "Exact 5.E.7 local activation and verified handoff successor; preserve prior source epochs and no new authority."
+      },
+      {
+        "path": "scripts/verify-session-handoff.py",
+        "baseline_blob_sha": "ee10acea9c963adaa0055768b3ddcbdda1bba000",
+        "previous_active_blob_sha": "ee10acea9c963adaa0055768b3ddcbdda1bba000",
+        "allowed_blob_sha": "914d3378b7d86d6b49b9e9f36e91c5dee8adbd66",
+        "reason": "Exact 5.E.7 local activation and verified handoff successor; preserve prior source epochs and no new authority."
+      },
+      {
+        "path": "src/server.mjs",
+        "baseline_blob_sha": "b0e59d906471579330ada79aa0e1d1e4d859d804",
+        "previous_active_blob_sha": "b67952c8187915b9ca746ac566cd14f25273b4dc",
+        "allowed_blob_sha": "df26d6665275dd1ee4c04ff03d0f0399c6aa83ae",
+        "reason": "Exact 5.E.7 local activation and verified handoff successor; preserve prior source epochs and no new authority."
+      },
+      {
+        "path": "src/session-bootstrap.mjs",
+        "baseline_blob_sha": "cb374bf6059b90f5e2605fb732097f3f04bc1b03",
+        "previous_active_blob_sha": "3994c555e910d3c62d600d799e111398ab49d297",
+        "allowed_blob_sha": "782e2dfa65793238c34907db46d56ebd0b64194e",
+        "reason": "Exact 5.E.7 local activation and verified handoff successor; preserve prior source epochs and no new authority."
+      },
+      {
+        "path": "test/adaptive-strategy.test.mjs",
+        "baseline_blob_sha": null,
+        "previous_active_blob_sha": "8f6dd2ebe5da55eeea10df5d46102aa78bfb9cf8",
+        "allowed_blob_sha": "03a058e046eb4402b80a9fcc628ed78bdb8a3b4c",
+        "reason": "Exact 5.E.7 local activation and verified handoff successor; preserve prior source epochs and no new authority."
+      },
+      {
+        "path": "test/adaptive-utility-measurement.test.mjs",
+        "baseline_blob_sha": null,
+        "previous_active_blob_sha": "2c1a8fb482bb22bc0b3509359c52e79b1f4fe369",
+        "allowed_blob_sha": "f2ddd1e953fb5df382dae91ac0810a21bfce25cf",
+        "reason": "Exact 5.E.7 local activation and verified handoff successor; preserve prior source epochs and no new authority."
+      },
+      {
+        "path": "test/central-self-handoff-coherence.test.mjs",
+        "baseline_blob_sha": null,
+        "previous_active_blob_sha": "90a0c7f7c6ee2d80d769fb04181b05b911cbfa7f",
+        "allowed_blob_sha": "92f2ba1759487276d3848ace9c4a4e23544eba9c",
+        "reason": "Exact 5.E.7 local activation and verified handoff successor; preserve prior source epochs and no new authority."
+      },
+      {
+        "path": "test/counterfactual-epistemic-revision.test.mjs",
+        "baseline_blob_sha": null,
+        "previous_active_blob_sha": "4ad0c8fdd6abbece5756eb778d932ea54320e7f0",
+        "allowed_blob_sha": "eca34b7282ce073d8c796f46b4abacd08a0e77e2",
+        "reason": "Exact 5.E.7 local activation and verified handoff successor; preserve prior source epochs and no new authority."
+      },
+      {
+        "path": "test/recurrent-reflection.test.mjs",
+        "baseline_blob_sha": null,
+        "previous_active_blob_sha": "909a598f2e130472ad6ab32bf2a4d61f93e973b9",
+        "allowed_blob_sha": "0025e30da1737226879657dfb556dbb9dd6b5c5e",
+        "reason": "Exact 5.E.7 local activation and verified handoff successor; preserve prior source epochs and no new authority."
+      },
+      {
+        "path": "test/session-handoff.test.mjs",
+        "baseline_blob_sha": "7a9b68967206c26ccc4d9d1c714d1b5d30169df6",
+        "previous_active_blob_sha": "68e3f16c512772025a13de187d60b13e816d96de",
+        "allowed_blob_sha": "b566e7ba53cbb202ab3c647960cee8c56c6adbfb",
+        "reason": "Exact 5.E.7 local activation and verified handoff successor; preserve prior source epochs and no new authority."
+      },
+      {
+        "path": "test/counterfactual-epistemic-revision-seed.test.mjs",
+        "baseline_blob_sha": null,
+        "previous_active_blob_sha": "42006ca7576c5460af1ae3768ca55735c10db9e5",
+        "allowed_blob_sha": "82fae184162832a58485d575109e2cc7d61d0f6d",
+        "reason": "Preserve historical revision seed and check exact current successor independently."
+      },
+      {
+        "path": "test/e2e.test.mjs",
+        "baseline_blob_sha": "5fe13a1baf5b3f4341de0387d3e22fb3b4c2516a",
+        "previous_active_blob_sha": "b585e9d7a10e63e43e8e91469d85b3c4cbc8803a",
+        "allowed_blob_sha": "64d32d943449527947e17aa2a0d25c4698642588",
+        "reason": "Preserve native HTTP/stdio parity through two real CLI processes and explicit LEGACY control."
+      }
+    ]
   }
 }

@@ -29,12 +29,12 @@ function validate(x){
  const fail=(ok,code)=>{if(!ok)errors.push(code);};
  const c=x.contract,gate=c.integration_coherence_acceptance??{},p=x.provenance;
  const transition=p.production_admission_source_transition?.files?.filter(v=>v.path==='project/INSTALL_SESSION_CHAT.md')??[];
- fail(x.runtime.length===15&&new Set(x.runtime).size===15&&
+ fail(x.runtime.length===20&&new Set(x.runtime).size===20&&
   x.runtime.includes('src/focus-trust-policy.mjs')&&x.runtime.includes('src/decision-control-admission.mjs'), 'RUNTIME_CLOSURE');
  fail(x.setup.length===4&&x.setup.includes('project/PROMPT.md')&&x.setup.includes('project/INSTALL_SESSION_CHAT.md'),'PROJECT_SETUP');
- fail(x.runtime.length+x.setup.length+3===22&&VERIFIER_PATH==='scripts/verify-session-handoff.py'&&BRAND_PATH.startsWith('assets/'),'HANDOFF_ENTRY_COUNT');
- fail(x.guide.includes('**15 pinned Node/runtime dependency files**')&&!x.guide.includes('**13 pinned Node/runtime dependency files**'),'GUIDE_SOURCE_COUNT');
- fail(x.guide.includes('(**22 regular file entries**)')&&!x.guide.includes('(**20 regular file entries**)'),'GUIDE_ZIP_COUNT');
+ fail(x.runtime.length+x.setup.length+3===27&&VERIFIER_PATH==='scripts/verify-session-handoff.py'&&BRAND_PATH.startsWith('assets/'),'HANDOFF_ENTRY_COUNT');
+ fail(x.guide.includes('**20 pinned Node/runtime dependency files**')&&!x.guide.includes('**13 pinned Node/runtime dependency files**'),'GUIDE_SOURCE_COUNT');
+ fail(x.guide.includes('(**27 regular file entries**)')&&!x.guide.includes('(**20 regular file entries**)'),'GUIDE_ZIP_COUNT');
  const successor=p.surface_unification_source_transitions?.files?.filter(v=>v.path==='project/INSTALL_SESSION_CHAT.md')??[];
  const active=p.functional_access_source_transitions?.files?.filter(v=>v.path==='project/INSTALL_SESSION_CHAT.md')??[];
  const adoption=p.dialogue_composition_source_transitions?.files?.filter(v=>v.path==='project/INSTALL_SESSION_CHAT.md')??[];
@@ -45,7 +45,7 @@ function validate(x){
   successor.length===1&&successor[0].previous_active_blob_sha===transition[0].allowed_blob_sha&&
   successor[0].baseline_blob_sha===transition[0].baseline_blob_sha&&
   successor[0].allowed_blob_sha==='2505a444786919d69913c77698216a0b046b0e93'&&
-  active.length===1&&active[0].previous_active_blob_sha===successor[0].allowed_blob_sha&&active[0].baseline_blob_sha===successor[0].baseline_blob_sha&&active[0].allowed_blob_sha==='0f87d28e0ce78a02a2e1d26d4f28c630c0b2662f'&&adoption.length===1&&adoption[0].previous_active_blob_sha===active[0].allowed_blob_sha&&adoption[0].baseline_blob_sha===active[0].baseline_blob_sha&&adoption[0].allowed_blob_sha==='e1bb9e42455bb02d6973d1e3f0684ce5e0067ec2'&&recurrent.length===1&&recurrent[0].previous_active_blob_sha===adoption[0].allowed_blob_sha&&recurrent[0].baseline_blob_sha===adoption[0].baseline_blob_sha&&recurrent[0].allowed_blob_sha==='2057fc016078050c8dc35cde56b5c45fcaf04991'&&revision.length===1&&revision[0].previous_active_blob_sha===recurrent[0].allowed_blob_sha&&revision[0].baseline_blob_sha===recurrent[0].baseline_blob_sha&&revision[0].allowed_blob_sha==='11201a075a3dafc1a4917249f0946923f5f2f330'&&utility.length===1&&utility[0].previous_active_blob_sha===revision[0].allowed_blob_sha&&utility[0].baseline_blob_sha===revision[0].baseline_blob_sha&&utility[0].allowed_blob_sha==='d944f59b6e0fcc37732873c0da2cd43693bb8509'&&utility[0].allowed_blob_sha===x.guideBlob&&p.cognitive_utility_source_transitions.external_release==='BLOCKED_EXTERNAL'&&p.counterfactual_revision_source_transitions.external_release==='BLOCKED_EXTERNAL'&&p.recurrent_reflection_source_transitions.external_release==='BLOCKED_EXTERNAL'&&p.dialogue_composition_source_transitions.external_release==='BLOCKED_EXTERNAL'&&p.functional_access_source_transitions.external_release==='BLOCKED_EXTERNAL'&&
+  active.length===1&&active[0].previous_active_blob_sha===successor[0].allowed_blob_sha&&active[0].baseline_blob_sha===successor[0].baseline_blob_sha&&active[0].allowed_blob_sha==='0f87d28e0ce78a02a2e1d26d4f28c630c0b2662f'&&adoption.length===1&&adoption[0].previous_active_blob_sha===active[0].allowed_blob_sha&&adoption[0].baseline_blob_sha===active[0].baseline_blob_sha&&adoption[0].allowed_blob_sha==='e1bb9e42455bb02d6973d1e3f0684ce5e0067ec2'&&recurrent.length===1&&recurrent[0].previous_active_blob_sha===adoption[0].allowed_blob_sha&&recurrent[0].baseline_blob_sha===adoption[0].baseline_blob_sha&&recurrent[0].allowed_blob_sha==='2057fc016078050c8dc35cde56b5c45fcaf04991'&&revision.length===1&&revision[0].previous_active_blob_sha===recurrent[0].allowed_blob_sha&&revision[0].baseline_blob_sha===recurrent[0].baseline_blob_sha&&revision[0].allowed_blob_sha==='11201a075a3dafc1a4917249f0946923f5f2f330'&&utility.length===1&&utility[0].previous_active_blob_sha===revision[0].allowed_blob_sha&&utility[0].baseline_blob_sha===revision[0].baseline_blob_sha&&utility[0].allowed_blob_sha==='d944f59b6e0fcc37732873c0da2cd43693bb8509'&&p.integrated_activation_source_transitions.files.some(r=>r.path==='project/INSTALL_SESSION_CHAT.md'&&r.previous_active_blob_sha===utility[0].allowed_blob_sha&&r.allowed_blob_sha===x.guideBlob)&&p.cognitive_utility_source_transitions.external_release==='BLOCKED_EXTERNAL'&&p.counterfactual_revision_source_transitions.external_release==='BLOCKED_EXTERNAL'&&p.recurrent_reflection_source_transitions.external_release==='BLOCKED_EXTERNAL'&&p.dialogue_composition_source_transitions.external_release==='BLOCKED_EXTERNAL'&&p.functional_access_source_transitions.external_release==='BLOCKED_EXTERNAL'&&
   p.surface_unification_source_transitions.external_release==='BLOCKED_EXTERNAL'&&
   transition[0].previous_allowed_blob_sha==='e4dc4c50154f7b96d4e3cf82d8ca0436a25718b2'&&
   transition[0].baseline_blob_sha==='f669f490c692591fb4af97da50513a2ba5af8cd3','PINNED_SOURCE_TRANSITION');
@@ -81,13 +81,13 @@ function validate(x){
 test('Central-self source coherence: real core, signed trust, adapter, handoff and bounded claim',()=>{
  const x=snapshot();
  assert.deepEqual(validate(x),[]);
- assert.equal(x.runtime.length,15);
+ assert.equal(x.runtime.length,20);
 });
 
 test('Central-self coherence falsification: adversarial contract, handoff and authority mutations',()=>{
  const attacks=[
-  [x=>{x.guide=x.guide.replace('**15 pinned Node/runtime dependency files**','**13 pinned Node/runtime dependency files**');},'GUIDE_SOURCE_COUNT'],
-  [x=>{x.guide=x.guide.replace('(**22 regular file entries**)','(**20 regular file entries**)');},'GUIDE_ZIP_COUNT'],
+  [x=>{x.guide=x.guide.replace('**20 pinned Node/runtime dependency files**','**13 pinned Node/runtime dependency files**');},'GUIDE_SOURCE_COUNT'],
+  [x=>{x.guide=x.guide.replace('(**27 regular file entries**)','(**20 regular file entries**)');},'GUIDE_ZIP_COUNT'],
   [x=>{x.runtime=x.runtime.filter(v=>v!=='src/focus-trust-policy.mjs');},'RUNTIME_CLOSURE'],
   [x=>{x.setup=x.setup.filter(v=>v!=='project/PROMPT.md');},'PROJECT_SETUP'],
   [x=>{x.document=x.document.replace('# iKant functional central-self integration — PR65 assurance','# Pre-PR65 — old draft');},'CURRENT_DOCUMENT_STATUS'],

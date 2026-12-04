@@ -1322,16 +1322,29 @@ async function wirePost(port,token,message,headers={}){
 const rpc=(id,method,params)=>({jsonrpc:'2.0',id,method,...(params?{params}:{})});
 const tool=(id,name,args)=>rpc(id,'tools/call',{name,arguments:args});
 
-test('HARDEN HTTP parity: independent wire clients agree on MCP tools and integrated 17 Gold',async()=>{
-  const key='w'.repeat(42);const {server}=runHttp({token:key,port:0});
-  const child=spawn(process.execPath,['src/server.mjs','stdio'],{cwd:new URL('..',import.meta.url).pathname,stdio:['pipe','pipe','pipe']});
+test('HARDEN HTTP parity: independent wire clients agree on MCP tools and integrated 17 Gold', {timeout:30000}, async()=>{
+ for(const legacy of [false,true]){
+  const key='w'.repeat(42),cwd=new URL('..',import.meta.url).pathname;
+  const env={...process.env,IKANT_DB:'',IKANT_LLM_ENDPOINT:'',IKANT_LLM_TOKEN:'',IKANT_MCP_TOKEN:key,IKANT_PORT:'0',IKANT_HOST:'127.0.0.1'};
+  for(const name of ['IKANT_COGNITION_MODE','IKANT_EPISTEMIC_REVISION_MODE','IKANT_COGNITIVE_UTILITY_MODE','IKANT_ADAPTIVE_STRATEGY_MODE','IKANT_COMPOSITION_MODE','IKANT_DIALOGUE_KNOWLEDGE_MODE','IKANT_HTTP_IDENTITIES_JSON'])delete env[name];
+  if(legacy)env.IKANT_COGNITION_MODE='LEGACY';
+  const server=spawn(process.execPath,['src/server.mjs','http'],{cwd,env,stdio:['ignore','pipe','pipe']});
+  const child=spawn(process.execPath,['src/server.mjs','stdio'],{cwd,env,stdio:['pipe','pipe','pipe']});
+  const exit=new Promise((resolve,reject)=>{child.once('close',code=>code===0?resolve():reject(new Error(`stdio exit ${code}`)));child.once('error',reject);});exit.catch(()=>{});
+  const serverExit=new Promise(resolve=>server.once('close',resolve));
+  const ready=new Promise((resolve,reject)=>{
+    const timer=setTimeout(()=>reject(new Error('HTTP parity startup timeout')),10000);
+    const done=(error,port)=>{clearTimeout(timer);error?reject(error):resolve(port);};
+    server.once('error',done);server.once('close',code=>done(new Error(`HTTP exit ${code}`)));
+    createInterface({input:server.stderr}).on('line',line=>{const match=/iKant HTTP MCP ready on 127\.0\.0\.1:(\d+) /.exec(line);if(match)done(null,Number(match[1]));});
+  });
   const lines=[];const stdout=createInterface({input:child.stdout});stdout.on('line',line=>lines.push(JSON.parse(line)));
   try{
-    if(!server.listening)await new Promise(resolve=>server.once('listening',resolve));const port=server.address().port;
+    const port=await ready;
     const frames=[rpc(1,'initialize',{protocolVersion:MCP_PROTOCOL_VERSION}),rpc(2,'tools/list'),tool(3,'ikant_turn',{text:'Decido con colleghi e clienti, quali rischi?',requestId:'m1-mcp-wire'}),rpc(4,'resources/read',{uri:'ikant://ontology'})];
     for(const m of frames)child.stdin.write(JSON.stringify(m)+'\n');child.stdin.end();
     const web=[];for(const m of frames){const r=await wirePost(port,key,m);assert.equal(r.status,200);web.push(r.body);}
-    await new Promise((resolve,reject)=>{child.once('close',code=>code===0?resolve():reject(new Error(`stdio exit ${code}`)));child.once('error',reject)});
+    await exit;
     assert.equal(lines.length,frames.length);
     assert.deepEqual(lines[0].result.serverInfo,web[0].result.serverInfo);
     assert.deepEqual(lines[1].result.tools,web[1].result.tools);
@@ -1345,11 +1358,19 @@ test('HARDEN HTTP parity: independent wire clients agree on MCP tools and integr
     assert.equal(stdioShell.slots.A,lines[2].result.structuredContent.answer);
     assert.equal(httpShell.slots.A,web[2].result.structuredContent.answer);
     assert.equal(stdioShell.slots.A,httpShell.slots.A);
+    const a=lines[2].result.structuredContent,b=web[2].result.structuredContent;
+    assert.deepEqual(a.permissions,b.permissions);
+    assert.deepEqual(a.permissions,{material_action:false,external_execution:false});
+    assert.equal(a.receipt.answer_sha256,b.receipt.answer_sha256);
+    assert.equal(a.central_coherence?.schema,b.central_coherence?.schema);
+    if(legacy)assert.notEqual(a.central_coherence?.schema,'ikant-edu-central-coherence/2');
+    else assert.equal(a.central_coherence?.schema,'ikant-edu-central-coherence/2');
     assert.equal(stdioShell.native_chat_delivery,'NOT_ATTESTED');
     assert.equal(httpShell.native_chat_delivery,'NOT_ATTESTED');
     assert.equal(JSON.parse(lines[3].result.contents[0].text).gold.length,17);
     assert.deepEqual(lines[3].result.contents,web[3].result.contents);
-  }finally{child.kill();await new Promise(resolve=>server.close(resolve));}
+  }finally{child.kill();server.kill();await exit.catch(()=>{});await serverExit;}
+ }
 });
 
 test('HARDEN HTTP operator gates: stdio and HTTP reject client-derived privileges',async()=>{

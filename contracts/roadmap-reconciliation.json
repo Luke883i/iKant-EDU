@@ -1,14 +1,14 @@
 {
   "schema": "ikant-roadmap-reconciliation/1",
-  "base_head": "e355520807d3db552503710385c15b76090614b3",
-  "benchmark_blob": "d455c686d30d77152e65865930e96fbb878e61d3",
-  "candidate_blob": "5d0b18c6423b3d38c9244c71e385e9e88f9aa8fd",
+  "base_head": "a56d9d41ede240543447bb9792e5c7af6c23f253",
+  "benchmark_blob": "5d0b18c6423b3d38c9244c71e385e9e88f9aa8fd",
+  "candidate_blob": "bb853849c612d630a70e361ec195a82757c29ff7",
   "source_status": "SESSION_PROPOSAL_REPORTED",
-  "origin": "Owner selects 5.E.6 after authentic PR105 merge; 5.E.4 and 5.E.5 remain partial. Partial session projection preserves actual priorities, not private chat synchronization.",
+  "origin": "Owner selects 5.E.7 after authentic PR106 merge; all merged cognitive behavior, prompt and manual handoff requested. Partial session projection preserves actual priorities, not private chat synchronization.",
   "authority": "PROPOSAL_ONLY_NO_APPROVAL",
   "relay": "REQUIRED_NOT_ATTESTED",
-  "selected": "COGNITIVE_SETTLEMENT",
-  "next_action": "KEEP ADAPTIVE_CONVERGENCE: qualify exact candidate CI, close typed adaptive transfer I07 and full marginal economy C08, then re-evaluate integrated E11-E14 convergence and independent acceptance.",
+  "selected": "COGNITIVE_INTEGRATION",
+  "next_action": "KEEP ADAPTIVE_CONVERGENCE: qualify exact candidate CI, complete per-PR semantic audit and I07 C08 S08, then integrate qualified adaptive behaviors into shared core and re-evaluate prompt and manual handoff.",
   "session": {
     "global": [
       {
@@ -61,7 +61,7 @@
       },
       {
         "id": "ADAPTIVE_ADMISSION",
-        "status": "PARTIAL_PR105_MERGED_INTERDOMAIN_AND_ECONOMY_OPEN_SETTLEMENT_CANDIDATE"
+        "status": "PARTIAL_PR106_MERGED_INTEGRATION_CANDIDATE"
       },
       {
         "id": "DOCUMENTATION_GOVERNANCE",
@@ -100,12 +100,23 @@
       {
         "id": "COGNITIVE_SETTLEMENT",
         "title": "5.E.6 explicit stop and replan settlement",
-        "status": "PARTIAL_LOCAL_EVIDENCE_CANDIDATE_CI_PENDING",
+        "status": "MERGED_SCOPED_INTEGRATED_CONVERGENCE_OPEN",
         "needs": [
           "INTERDOMAIN_TRANSFER",
           "COGNITIVE_ECONOMY"
         ],
         "positive": "Consume replayed bounded stop or replan recommendation, retire workers, preserve checkpoint and veto, require fresh explicit grant. I07 and C08 remain open."
+      },
+      {
+        "id": "COGNITIVE_INTEGRATION",
+        "title": "5.E.7 integrated cognitive activation and manual handoff",
+        "status": "PARTIAL_LOCAL_EVIDENCE_CANDIDATE_CI_PENDING",
+        "needs": [
+          "COGNITIVE_SETTLEMENT",
+          "INTERDOMAIN_TRANSFER",
+          "COGNITIVE_ECONOMY"
+        ],
+        "positive": "Activate qualified local cognitive defaults, deliver verified documentary bytes and align prompt and guide; audit every merged cognitive behavior and close I07/C08/S08 before full acceptance."
       },
       {
         "id": "ARCHITECTURAL_CONTRACTION",
@@ -115,7 +126,8 @@
           "DOCUMENTARY_COGNITION",
           "INTERDOMAIN_TRANSFER",
           "COGNITIVE_ECONOMY",
-          "COGNITIVE_SETTLEMENT"
+          "COGNITIVE_SETTLEMENT",
+          "COGNITIVE_INTEGRATION"
         ]
       },
       {
@@ -277,6 +289,10 @@
       },
       {
         "id": "SESSION_ONLY:LOCAL:COGNITIVE_ECONOMY",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:LOCAL:COGNITIVE_INTEGRATION",
         "fields": []
       },
       {
@@ -506,6 +522,10 @@
         "fields": []
       },
       {
+        "id": "SESSION_ONLY:LOCAL:COGNITIVE_INTEGRATION",
+        "fields": []
+      },
+      {
         "id": "SESSION_ONLY:LOCAL:COGNITIVE_SETTLEMENT",
         "fields": []
       },
@@ -584,9 +604,11 @@
       "$.roadmap_alignment.convergence.anchor.native_candidate",
       "$.roadmap_alignment.convergence.anchor.native_run",
       "$.roadmap_alignment.convergence.economy_qualification.leaves",
-      "$.roadmap_alignment.convergence.economy_qualification.status",
+      "$.roadmap_alignment.convergence.integration_qualification",
+      "$.roadmap_alignment.convergence.interdomain_qualification.leaves",
       "$.roadmap_alignment.convergence.route",
-      "$.roadmap_alignment.convergence.settlement_qualification"
+      "$.roadmap_alignment.convergence.settlement_qualification.leaves",
+      "$.roadmap_alignment.convergence.settlement_qualification.status"
     ]
   },
   "dispositions": [
@@ -594,267 +616,399 @@
       "id": "DIFF:GLOBAL:K0",
       "action": "KEEP_GAP",
       "reason": "The actual partial session proposal does not reproduce the full canonical owner, historical gate or crosswalk; retain both explicitly.",
-      "evidence": "PR105 exact merge tree and 20/20 candidate CI; local explicit settlement and canonical convergence overlay."
+      "evidence": "PR106 exact merge tree and 4/4 main CI; PR107 initial 18/21 CI; scoped default shadow and historical successor probes."
     },
     {
       "id": "DIFF:GLOBAL:K1",
       "action": "KEEP_GAP",
       "reason": "The actual partial session proposal does not reproduce the full canonical owner, historical gate or crosswalk; retain both explicitly.",
-      "evidence": "PR105 exact merge tree and 20/20 candidate CI; local explicit settlement and canonical convergence overlay."
+      "evidence": "PR106 exact merge tree and 4/4 main CI; PR107 initial 18/21 CI; scoped default shadow and historical successor probes."
     },
     {
       "id": "DIFF:GLOBAL:K2",
       "action": "KEEP_GAP",
       "reason": "The actual partial session proposal does not reproduce the full canonical owner, historical gate or crosswalk; retain both explicitly.",
-      "evidence": "PR105 exact merge tree and 20/20 candidate CI; local explicit settlement and canonical convergence overlay."
+      "evidence": "PR106 exact merge tree and 4/4 main CI; PR107 initial 18/21 CI; scoped default shadow and historical successor probes."
     },
     {
       "id": "DIFF:GLOBAL:K3",
       "action": "KEEP_GAP",
       "reason": "The actual partial session proposal does not reproduce the full canonical owner, historical gate or crosswalk; retain both explicitly.",
-      "evidence": "PR105 exact merge tree and 20/20 candidate CI; local explicit settlement and canonical convergence overlay."
+      "evidence": "PR106 exact merge tree and 4/4 main CI; PR107 initial 18/21 CI; scoped default shadow and historical successor probes."
     },
     {
       "id": "DIFF:GLOBAL:K4",
       "action": "KEEP_GAP",
       "reason": "The actual partial session proposal does not reproduce the full canonical owner, historical gate or crosswalk; retain both explicitly.",
-      "evidence": "PR105 exact merge tree and 20/20 candidate CI; local explicit settlement and canonical convergence overlay."
+      "evidence": "PR106 exact merge tree and 4/4 main CI; PR107 initial 18/21 CI; scoped default shadow and historical successor probes."
     },
     {
       "id": "DIFF:GLOBAL:K5",
       "action": "KEEP_GAP",
       "reason": "The actual partial session proposal does not reproduce the full canonical owner, historical gate or crosswalk; retain both explicitly.",
-      "evidence": "PR105 exact merge tree and 20/20 candidate CI; local explicit settlement and canonical convergence overlay."
+      "evidence": "PR106 exact merge tree and 4/4 main CI; PR107 initial 18/21 CI; scoped default shadow and historical successor probes."
     },
     {
       "id": "DIFF:LOCAL:ADAPTIVE_ADMISSION",
       "action": "KEEP_GAP",
       "reason": "The actual partial session proposal does not reproduce the full canonical owner, historical gate or crosswalk; retain both explicitly.",
-      "evidence": "PR105 exact merge tree and 20/20 candidate CI; local explicit settlement and canonical convergence overlay."
+      "evidence": "PR106 exact merge tree and 4/4 main CI; PR107 initial 18/21 CI; scoped default shadow and historical successor probes."
     },
     {
       "id": "DIFF:LOCAL:ARCHITECTURAL_CONTRACTION",
       "action": "KEEP_GAP",
       "reason": "The actual partial session proposal does not reproduce the full canonical owner, historical gate or crosswalk; retain both explicitly.",
-      "evidence": "PR105 exact merge tree and 20/20 candidate CI; local explicit settlement and canonical convergence overlay."
+      "evidence": "PR106 exact merge tree and 4/4 main CI; PR107 initial 18/21 CI; scoped default shadow and historical successor probes."
     },
     {
       "id": "DIFF:LOCAL:COGNITIVE_CONTINUITY",
       "action": "KEEP_GAP",
       "reason": "The actual partial session proposal does not reproduce the full canonical owner, historical gate or crosswalk; retain both explicitly.",
-      "evidence": "PR105 exact merge tree and 20/20 candidate CI; local explicit settlement and canonical convergence overlay."
+      "evidence": "PR106 exact merge tree and 4/4 main CI; PR107 initial 18/21 CI; scoped default shadow and historical successor probes."
     },
     {
       "id": "DIFF:LOCAL:COGNITIVE_UTILITY",
       "action": "KEEP_GAP",
       "reason": "The actual partial session proposal does not reproduce the full canonical owner, historical gate or crosswalk; retain both explicitly.",
-      "evidence": "PR105 exact merge tree and 20/20 candidate CI; local explicit settlement and canonical convergence overlay."
+      "evidence": "PR106 exact merge tree and 4/4 main CI; PR107 initial 18/21 CI; scoped default shadow and historical successor probes."
     },
     {
       "id": "DIFF:LOCAL:DIALOGUE_ABSTRACTION",
       "action": "KEEP_GAP",
       "reason": "The actual partial session proposal does not reproduce the full canonical owner, historical gate or crosswalk; retain both explicitly.",
-      "evidence": "PR105 exact merge tree and 20/20 candidate CI; local explicit settlement and canonical convergence overlay."
+      "evidence": "PR106 exact merge tree and 4/4 main CI; PR107 initial 18/21 CI; scoped default shadow and historical successor probes."
     },
     {
       "id": "DIFF:LOCAL:EPISTEMIC_REVISION",
       "action": "KEEP_GAP",
       "reason": "The actual partial session proposal does not reproduce the full canonical owner, historical gate or crosswalk; retain both explicitly.",
-      "evidence": "PR105 exact merge tree and 20/20 candidate CI; local explicit settlement and canonical convergence overlay."
+      "evidence": "PR106 exact merge tree and 4/4 main CI; PR107 initial 18/21 CI; scoped default shadow and historical successor probes."
     },
     {
       "id": "DIFF:LOCAL:OPERATIONAL_DELIVERY",
       "action": "KEEP_GAP",
       "reason": "The actual partial session proposal does not reproduce the full canonical owner, historical gate or crosswalk; retain both explicitly.",
-      "evidence": "PR105 exact merge tree and 20/20 candidate CI; local explicit settlement and canonical convergence overlay."
+      "evidence": "PR106 exact merge tree and 4/4 main CI; PR107 initial 18/21 CI; scoped default shadow and historical successor probes."
     },
     {
       "id": "DIFF:RETICULUM:GLOBAL_STOP",
       "action": "KEEP_GAP",
       "reason": "The actual partial session proposal does not reproduce the full canonical owner, historical gate or crosswalk; retain both explicitly.",
-      "evidence": "PR105 exact merge tree and 20/20 candidate CI; local explicit settlement and canonical convergence overlay."
+      "evidence": "PR106 exact merge tree and 4/4 main CI; PR107 initial 18/21 CI; scoped default shadow and historical successor probes."
     },
     {
       "id": "REPO_ONLY:RETICULUM:AUDIT4",
       "action": "KEEP_GAP",
       "reason": "The actual partial session proposal does not reproduce the full canonical owner, historical gate or crosswalk; retain both explicitly.",
-      "evidence": "PR105 exact merge tree and 20/20 candidate CI; local explicit settlement and canonical convergence overlay."
+      "evidence": "PR106 exact merge tree and 4/4 main CI; PR107 initial 18/21 CI; scoped default shadow and historical successor probes."
     },
     {
       "id": "REPO_ONLY:RETICULUM:LOCAL_DEFERRED",
       "action": "KEEP_GAP",
       "reason": "The actual partial session proposal does not reproduce the full canonical owner, historical gate or crosswalk; retain both explicitly.",
-      "evidence": "PR105 exact merge tree and 20/20 candidate CI; local explicit settlement and canonical convergence overlay."
+      "evidence": "PR106 exact merge tree and 4/4 main CI; PR107 initial 18/21 CI; scoped default shadow and historical successor probes."
     },
     {
       "id": "REPO_ONLY:RETICULUM:SOURCE_ORACLES",
       "action": "KEEP_GAP",
       "reason": "The actual partial session proposal does not reproduce the full canonical owner, historical gate or crosswalk; retain both explicitly.",
-      "evidence": "PR105 exact merge tree and 20/20 candidate CI; local explicit settlement and canonical convergence overlay."
+      "evidence": "PR106 exact merge tree and 4/4 main CI; PR107 initial 18/21 CI; scoped default shadow and historical successor probes."
     },
     {
       "id": "REPO_ONLY:RETICULUM:TYPED_AND",
       "action": "KEEP_GAP",
       "reason": "The actual partial session proposal does not reproduce the full canonical owner, historical gate or crosswalk; retain both explicitly.",
-      "evidence": "PR105 exact merge tree and 20/20 candidate CI; local explicit settlement and canonical convergence overlay."
+      "evidence": "PR106 exact merge tree and 4/4 main CI; PR107 initial 18/21 CI; scoped default shadow and historical successor probes."
     },
     {
       "id": "SESSION_ONLY:LOCAL:COGNITIVE_ECONOMY",
       "action": "KEEP_GAP",
       "reason": "The actual partial session proposal does not reproduce the full canonical owner, historical gate or crosswalk; retain both explicitly.",
-      "evidence": "PR105 exact merge tree and 20/20 candidate CI; local explicit settlement and canonical convergence overlay."
+      "evidence": "PR106 exact merge tree and 4/4 main CI; PR107 initial 18/21 CI; scoped default shadow and historical successor probes."
+    },
+    {
+      "id": "SESSION_ONLY:LOCAL:COGNITIVE_INTEGRATION",
+      "action": "KEEP_GAP",
+      "reason": "The actual partial session proposal does not reproduce the full canonical owner, historical gate or crosswalk; retain both explicitly.",
+      "evidence": "PR106 exact merge tree and 4/4 main CI; PR107 initial 18/21 CI; scoped default shadow and historical successor probes."
     },
     {
       "id": "SESSION_ONLY:LOCAL:COGNITIVE_SETTLEMENT",
       "action": "KEEP_GAP",
       "reason": "The actual partial session proposal does not reproduce the full canonical owner, historical gate or crosswalk; retain both explicitly.",
-      "evidence": "PR105 exact merge tree and 20/20 candidate CI; local explicit settlement and canonical convergence overlay."
+      "evidence": "PR106 exact merge tree and 4/4 main CI; PR107 initial 18/21 CI; scoped default shadow and historical successor probes."
     },
     {
       "id": "SESSION_ONLY:LOCAL:DOCUMENTARY_COGNITION",
       "action": "KEEP_GAP",
       "reason": "The actual partial session proposal does not reproduce the full canonical owner, historical gate or crosswalk; retain both explicitly.",
-      "evidence": "PR105 exact merge tree and 20/20 candidate CI; local explicit settlement and canonical convergence overlay."
+      "evidence": "PR106 exact merge tree and 4/4 main CI; PR107 initial 18/21 CI; scoped default shadow and historical successor probes."
     },
     {
       "id": "SESSION_ONLY:LOCAL:DOCUMENTATION_GOVERNANCE",
       "action": "KEEP_GAP",
       "reason": "The actual partial session proposal does not reproduce the full canonical owner, historical gate or crosswalk; retain both explicitly.",
-      "evidence": "PR105 exact merge tree and 20/20 candidate CI; local explicit settlement and canonical convergence overlay."
+      "evidence": "PR106 exact merge tree and 4/4 main CI; PR107 initial 18/21 CI; scoped default shadow and historical successor probes."
     },
     {
       "id": "SESSION_ONLY:LOCAL:INTERDOMAIN_TRANSFER",
       "action": "KEEP_GAP",
       "reason": "The actual partial session proposal does not reproduce the full canonical owner, historical gate or crosswalk; retain both explicitly.",
-      "evidence": "PR105 exact merge tree and 20/20 candidate CI; local explicit settlement and canonical convergence overlay."
+      "evidence": "PR106 exact merge tree and 4/4 main CI; PR107 initial 18/21 CI; scoped default shadow and historical successor probes."
     }
   ],
   "source_decisions": [
     {
       "path": "$.roadmap_alignment.convergence.anchor.main_head",
-      "reason": "Reconcile PR105 merged evidence and retain open interdomain and full resource economy obligations; qualify a reversible local settlement slice.",
-      "evidence": "PR105 20/20 candidate CI, 3/4 main CI at initial readback; three local settlement tests, eleven observations, four physical mutants and neutral restoration."
+      "reason": "Preserve open local and external obligations while reconciling actual source evidence, adaptive shadow activation and contract-level audit.",
+      "evidence": "13 selected contract/overlay crosswalks, 146 leaf references; 9 focused tests and two physical default lesions; prior CI 18 success, 3 failure."
     },
     {
       "path": "$.roadmap_alignment.convergence.anchor.main_tree",
-      "reason": "Reconcile PR105 merged evidence and retain open interdomain and full resource economy obligations; qualify a reversible local settlement slice.",
-      "evidence": "PR105 20/20 candidate CI, 3/4 main CI at initial readback; three local settlement tests, eleven observations, four physical mutants and neutral restoration."
+      "reason": "Preserve open local and external obligations while reconciling actual source evidence, adaptive shadow activation and contract-level audit.",
+      "evidence": "13 selected contract/overlay crosswalks, 146 leaf references; 9 focused tests and two physical default lesions; prior CI 18 success, 3 failure."
     },
     {
       "path": "$.roadmap_alignment.convergence.anchor.merge_pr",
-      "reason": "Reconcile PR105 merged evidence and retain open interdomain and full resource economy obligations; qualify a reversible local settlement slice.",
-      "evidence": "PR105 20/20 candidate CI, 3/4 main CI at initial readback; three local settlement tests, eleven observations, four physical mutants and neutral restoration."
+      "reason": "Preserve open local and external obligations while reconciling actual source evidence, adaptive shadow activation and contract-level audit.",
+      "evidence": "13 selected contract/overlay crosswalks, 146 leaf references; 9 focused tests and two physical default lesions; prior CI 18 success, 3 failure."
     },
     {
       "path": "$.roadmap_alignment.convergence.anchor.native_candidate",
-      "reason": "Reconcile PR105 merged evidence and retain open interdomain and full resource economy obligations; qualify a reversible local settlement slice.",
-      "evidence": "PR105 20/20 candidate CI, 3/4 main CI at initial readback; three local settlement tests, eleven observations, four physical mutants and neutral restoration."
+      "reason": "Preserve open local and external obligations while reconciling actual source evidence, adaptive shadow activation and contract-level audit.",
+      "evidence": "13 selected contract/overlay crosswalks, 146 leaf references; 9 focused tests and two physical default lesions; prior CI 18 success, 3 failure."
     },
     {
       "path": "$.roadmap_alignment.convergence.anchor.native_run",
-      "reason": "Reconcile PR105 merged evidence and retain open interdomain and full resource economy obligations; qualify a reversible local settlement slice.",
-      "evidence": "PR105 20/20 candidate CI, 3/4 main CI at initial readback; three local settlement tests, eleven observations, four physical mutants and neutral restoration."
+      "reason": "Preserve open local and external obligations while reconciling actual source evidence, adaptive shadow activation and contract-level audit.",
+      "evidence": "13 selected contract/overlay crosswalks, 146 leaf references; 9 focused tests and two physical default lesions; prior CI 18 success, 3 failure."
     },
     {
       "path": "$.roadmap_alignment.convergence.economy_qualification.leaves",
-      "reason": "Reconcile PR105 merged evidence and retain open interdomain and full resource economy obligations; qualify a reversible local settlement slice.",
-      "evidence": "PR105 20/20 candidate CI, 3/4 main CI at initial readback; three local settlement tests, eleven observations, four physical mutants and neutral restoration."
+      "reason": "Preserve open local and external obligations while reconciling actual source evidence, adaptive shadow activation and contract-level audit.",
+      "evidence": "13 selected contract/overlay crosswalks, 146 leaf references; 9 focused tests and two physical default lesions; prior CI 18 success, 3 failure."
     },
     {
-      "path": "$.roadmap_alignment.convergence.economy_qualification.status",
-      "reason": "Reconcile PR105 merged evidence and retain open interdomain and full resource economy obligations; qualify a reversible local settlement slice.",
-      "evidence": "PR105 20/20 candidate CI, 3/4 main CI at initial readback; three local settlement tests, eleven observations, four physical mutants and neutral restoration."
+      "path": "$.roadmap_alignment.convergence.integration_qualification",
+      "reason": "Preserve open local and external obligations while reconciling actual source evidence, adaptive shadow activation and contract-level audit.",
+      "evidence": "13 selected contract/overlay crosswalks, 146 leaf references; 9 focused tests and two physical default lesions; prior CI 18 success, 3 failure."
+    },
+    {
+      "path": "$.roadmap_alignment.convergence.interdomain_qualification.leaves",
+      "reason": "Preserve open local and external obligations while reconciling actual source evidence, adaptive shadow activation and contract-level audit.",
+      "evidence": "13 selected contract/overlay crosswalks, 146 leaf references; 9 focused tests and two physical default lesions; prior CI 18 success, 3 failure."
     },
     {
       "path": "$.roadmap_alignment.convergence.route",
-      "reason": "Reconcile PR105 merged evidence and retain open interdomain and full resource economy obligations; qualify a reversible local settlement slice.",
-      "evidence": "PR105 20/20 candidate CI, 3/4 main CI at initial readback; three local settlement tests, eleven observations, four physical mutants and neutral restoration."
+      "reason": "Preserve open local and external obligations while reconciling actual source evidence, adaptive shadow activation and contract-level audit.",
+      "evidence": "13 selected contract/overlay crosswalks, 146 leaf references; 9 focused tests and two physical default lesions; prior CI 18 success, 3 failure."
     },
     {
-      "path": "$.roadmap_alignment.convergence.settlement_qualification",
-      "reason": "Reconcile PR105 merged evidence and retain open interdomain and full resource economy obligations; qualify a reversible local settlement slice.",
-      "evidence": "PR105 20/20 candidate CI, 3/4 main CI at initial readback; three local settlement tests, eleven observations, four physical mutants and neutral restoration."
+      "path": "$.roadmap_alignment.convergence.settlement_qualification.leaves",
+      "reason": "Preserve open local and external obligations while reconciling actual source evidence, adaptive shadow activation and contract-level audit.",
+      "evidence": "13 selected contract/overlay crosswalks, 146 leaf references; 9 focused tests and two physical default lesions; prior CI 18 success, 3 failure."
+    },
+    {
+      "path": "$.roadmap_alignment.convergence.settlement_qualification.status",
+      "reason": "Preserve open local and external obligations while reconciling actual source evidence, adaptive shadow activation and contract-level audit.",
+      "evidence": "13 selected contract/overlay crosswalks, 146 leaf references; 9 focused tests and two physical default lesions; prior CI 18 success, 3 failure."
     }
   ],
   "convergence_trace": {
     "schema": "ikant-roadmap-convergence-trace/1",
-    "base_head": "e355520807d3db552503710385c15b76090614b3",
-    "previous_packet": "f3c3c41b207ceaa85aa7fcf04655d2b17907877e",
+    "base_head": "a56d9d41ede240543447bb9792e5c7af6c23f253",
+    "previous_packet": "be0af6d59c632ddee0ecde4c03ca46123e7218b8",
     "before_next": "ADAPTIVE_CONVERGENCE",
     "changes": [
       {
+        "path": ".github/workflows/recurrent-integral.yml",
+        "before": "100644 blob f22e6c8e6f1356e78a0263c979c4a017fe51b8ba",
+        "after": "100644 blob e1c6cbb6886eed7361b6e5584f0c1daa459e3f01"
+      },
+      {
         "path": "contracts/canonical-roadmap.json",
-        "before": "100644 blob d455c686d30d77152e65865930e96fbb878e61d3",
-        "after": "100644 blob 5d0b18c6423b3d38c9244c71e385e9e88f9aa8fd"
+        "before": "100644 blob 5d0b18c6423b3d38c9244c71e385e9e88f9aa8fd",
+        "after": "100644 blob bb853849c612d630a70e361ec195a82757c29ff7"
       },
       {
         "path": "contracts/documentation-reader-dod.json",
-        "before": "100644 blob bcc1ec1e1004aac6c69e82c810e85df39ba1965f",
-        "after": "100644 blob 44d5b23f3d1425ff2203271affb2e245c95b5110"
+        "before": "100644 blob 44d5b23f3d1425ff2203271affb2e245c95b5110",
+        "after": "100644 blob 0bf70f582187fcf9e69d56ea0834e226660bdc9c"
       },
       {
         "path": "contracts/repository-simplification-decisions.json",
-        "before": "100644 blob d812c078e1fb46ffcf347d142a838b21a8c76ed3",
-        "after": "100644 blob 2f31bf66652a0c28ad520d8c8d4ff7feed597c01"
+        "before": "100644 blob 2f31bf66652a0c28ad520d8c8d4ff7feed597c01",
+        "after": "100644 blob 3ad82664bb6cae8f5eea97cbadade06140bc82c0"
       },
       {
         "path": "docs/ROADMAP.md",
-        "before": "100644 blob 52ea22f1410e21038acf572b64bbe577a29c43c3",
-        "after": "100644 blob 905f1974645aa4e057e348ca230c3ac52d7366b2"
+        "before": "100644 blob 905f1974645aa4e057e348ca230c3ac52d7366b2",
+        "after": "100644 blob 5fbce4cf0318bcf24ebe59b3cdbc6f783b6e6035"
+      },
+      {
+        "path": "project/INSTALL_SESSION_CHAT.md",
+        "before": "100644 blob d944f59b6e0fcc37732873c0da2cd43693bb8509",
+        "after": "100644 blob 991dc1e9965d5d416f35f11350ccaf3143bf552e"
+      },
+      {
+        "path": "project/PROMPT.md",
+        "before": "100644 blob cae9fe4eb9495c493e9a3b0df2bc8a10dd935763",
+        "after": "100644 blob 49d27b13c604602f3be30874978b82195fd6f077"
+      },
+      {
+        "path": "scripts/adaptive-local-adoption.mjs",
+        "before": "100644 blob c9f4c7cb833b240903860e7a7c6d24d02cbe6322",
+        "after": "100644 blob aaccf4888a277bbbfb4bcf29f63d4e769517543b"
       },
       {
         "path": "scripts/adaptive-recurrent-learning.mjs",
-        "before": "100644 blob a030910c8804036c40d8f9265c4d46cff275ef44",
-        "after": "100644 blob 040ff1897bef3332273630bf18d5c126cce125e8"
+        "before": "100644 blob 040ff1897bef3332273630bf18d5c126cce125e8",
+        "after": "100644 blob 5990130246a69df69a26a2b9e3433629eb609a16"
       },
       {
-        "path": "test/adaptive-recurrent-learning.test.mjs",
-        "before": "100644 blob 5fddaf601ce0c7317d255887d81ca2c737506a23",
-        "after": "100644 blob 7efa62589a086096368fcc1836a920f36481a922"
+        "path": "scripts/build-session-handoff.mjs",
+        "before": "100644 blob 155ec0771acb0af4a95b07719c9832bab015a208",
+        "after": "100644 blob 58fbb9495cd4e9c3d068c802282281d8c3bb2a82"
+      },
+      {
+        "path": "scripts/k2-handoff-contract-check.mjs",
+        "before": "100644 blob 9dc8bafd41bb876fb7e5d48004ca629f1878d86b",
+        "after": "100644 blob 19dcca15c359987ea8bd6d8ca214ffaab59fafa6"
+      },
+      {
+        "path": "scripts/verify-session-handoff.py",
+        "before": "100644 blob ee10acea9c963adaa0055768b3ddcbdda1bba000",
+        "after": "100644 blob 914d3378b7d86d6b49b9e9f36e91c5dee8adbd66"
+      },
+      {
+        "path": "src/server.mjs",
+        "before": "100644 blob b67952c8187915b9ca746ac566cd14f25273b4dc",
+        "after": "100644 blob df26d6665275dd1ee4c04ff03d0f0399c6aa83ae"
+      },
+      {
+        "path": "src/session-bootstrap.mjs",
+        "before": "100644 blob 3994c555e910d3c62d600d799e111398ab49d297",
+        "after": "100644 blob 782e2dfa65793238c34907db46d56ebd0b64194e"
+      },
+      {
+        "path": "test/adaptive-strategy.test.mjs",
+        "before": "100644 blob 8f6dd2ebe5da55eeea10df5d46102aa78bfb9cf8",
+        "after": "100644 blob 03a058e046eb4402b80a9fcc628ed78bdb8a3b4c"
+      },
+      {
+        "path": "test/adaptive-utility-measurement.test.mjs",
+        "before": "100644 blob 2c1a8fb482bb22bc0b3509359c52e79b1f4fe369",
+        "after": "100644 blob f2ddd1e953fb5df382dae91ac0810a21bfce25cf"
+      },
+      {
+        "path": "test/central-self-handoff-coherence.test.mjs",
+        "before": "100644 blob 90a0c7f7c6ee2d80d769fb04181b05b911cbfa7f",
+        "after": "100644 blob 92f2ba1759487276d3848ace9c4a4e23544eba9c"
+      },
+      {
+        "path": "test/counterfactual-epistemic-revision-seed.test.mjs",
+        "before": "100644 blob 42006ca7576c5460af1ae3768ca55735c10db9e5",
+        "after": "100644 blob 82fae184162832a58485d575109e2cc7d61d0f6d"
+      },
+      {
+        "path": "test/counterfactual-epistemic-revision.test.mjs",
+        "before": "100644 blob 4ad0c8fdd6abbece5756eb778d932ea54320e7f0",
+        "after": "100644 blob eca34b7282ce073d8c796f46b4abacd08a0e77e2"
+      },
+      {
+        "path": "test/e2e.test.mjs",
+        "before": "100644 blob b585e9d7a10e63e43e8e91469d85b3c4cbc8803a",
+        "after": "100644 blob 64d32d943449527947e17aa2a0d25c4698642588"
+      },
+      {
+        "path": "test/recurrent-reflection.test.mjs",
+        "before": "100644 blob 909a598f2e130472ad6ab32bf2a4d61f93e973b9",
+        "after": "100644 blob 0025e30da1737226879657dfb556dbb9dd6b5c5e"
       },
       {
         "path": "test/repository-simplification-contract.test.mjs",
-        "before": "100644 blob 9f2ca7be28f267e40f65f4124064701c6a88f4d9",
-        "after": "100644 blob 19c895d095341316d06c100650acfbf697c45060"
+        "before": "100644 blob 19c895d095341316d06c100650acfbf697c45060",
+        "after": "100644 blob 5ddcc431ef34f2c7079a7afb8f1b53f2d037d6a8"
+      },
+      {
+        "path": "test/session-handoff.test.mjs",
+        "before": "100644 blob 68e3f16c512772025a13de187d60b13e816d96de",
+        "after": "100644 blob b566e7ba53cbb202ab3c647960cee8c56c6adbfb"
       }
     ],
     "after_next": "ADAPTIVE_CONVERGENCE",
     "decision": "KEEP",
-    "intent": "Make a replayed local stop or replan recommendation an explicit reversible settlement of the existing controller. Owner selects 5.E.6 while 5.E.4 and 5.E.5 remain partial.",
-    "before_assessment": "PR105 merged on exact candidate tree, 20/20 candidate workflow runs green; 3/4 main CI at initial readback. The existing assessScopedConvergence is a recommendation, not an operation retiring grants and workers.",
-    "after_assessment": "Local baseline tree 1ab169450eba987e433d015e72389c135aa5f7e2 equals authentic main. Two native settlement tests and one physical campaign pass; eleven observations across three trajectories, REPLAN then restore then STOP_SCOPED then new ungranted REPLAN; incomplete plan denied; semantic veto survives restore. Four source lesions killed, neutral preserved. Five selected static provenance tests pass; one authentic base history check blocked. Documentary suite 14/15; one authentic historical Git object unavailable. Canonical and census checks pass. No src change. Full successor CI, typed adaptive transfer, integral economy and independent convergence remain open.",
-    "next_action": "KEEP ADAPTIVE_CONVERGENCE: qualify exact candidate CI, close typed adaptive transfer I07 and full marginal economy C08, then re-evaluate integrated E11-E14 convergence and independent acceptance.",
-    "rollback": "Do not invoke settle to preserve the previous lifecycle; revert candidate and regenerate census for source rollback. Existing checkpoint version pin remains mandatory.",
+    "intent": "Owner requests every merged cognitive capability active when applicable in shared core, complete Project prompt and manual handoff. Qualify missing local default activation and documentary dependency delivery first; retain unclosed adaptive research gates.",
+    "before_assessment": "PR106 merged on exact candidate tree, 20/20 candidate workflows green, 3/4 main CI at initial readback. Local revision and utility required extra flags; the manual bundle omitted five documentary sources consumed by core.",
+    "after_assessment": "Local exact base tree e831169f81477ce1dc331509838f452a41c9edac. Seven focused native tests passed. Extracted verified ZIP executes documentary turn and revision without manual profile flags, rejects five separate tampered files, neutral restoration passes; actual stdio returns diagnostic v2 and OFF reverts. Regression 172/189 passed, 16 failures require unavailable authentic Git history, one prompt delegation regression fixed and its test passed on successor. 100 merged PR titles screened, not complete behavior audit. Direct library and HTTP defaults unchanged; experimental adaptive controllers remain operator-only. No complete integration or independent value claim. Follow-up: PR106 main 4/4 successful; first PR107 candidate 18/21 workflows successful, one revision job and two full-product suites failed. The revision seed historically compared PR88 reflection test to current bytes; separate historical Git predecessor and active successor, with five independent negative transition cases. Activate existing read-only adaptive shadow review by default in qualified local COMPLETE; actual turn changes the observation counter, never delivered answer, receipt, state or authority. Nine selected native/policy tests pass; two additional physical default/override lesions killed and neutral preserved. Thirteen selected merged contract/overlay crosswalks trace 146 leaf references to current owner, symbol, oracle and route; full property audit and I07 C08 S08 remain open. No automatic strategy selection, no core source change. Authentic historical seed and full successor CI not yet run locally. Follow-up 2: HEAD 431891f9392c1b0c608629077c51fe62fae6fcf7 recorded 19 successful workflows and two failed full-native suites; both report HTTP/stdio answer divergence. Reproduced on exact relevant source/test bytes in an older archive, then aligned the loopback HTTP CLI with the existing qualified local initializer. Original parity oracle now drives two real CLI processes with default and explicit LEGACY profiles, retaining answer, permission and 17 Gold assertions. Two targeted native tests pass; removal of HTTP initializer is killed. Partial archive regression 193/199, six missing authentic Git HEAD failures; not a full candidate checkout. Census must be regenerated by authentic CI and exact successor native CI remains pending. I07 C08 S08 and per-behavior audit remain open. Follow-up 3: authentic CI on b2665d457e36b5a4529287f027633ca2a0a0dead reports 19/21 workflow successes; both full-product suites identify HARDEN PROJECT algorithm and pr1_host_prompt_claim INVALID_BASELINE_ORACLE. Restore the original explicit natural-language algorithm statement, preserving the existing no-execution and no-authority meaning and the 8000-byte limit (7994 UTF-8 bytes). Exact remote prompt and e2e/falsify blobs verified locally on the older archive: original native prompt oracle failed, restored prompt plus both HTTP parity/gates tests pass 3/3; two physical prompt lesions killed by their original unmodified oracle. Local e2e 191/197; six failures in Git-history-dependent engineering tests on the archive with no authentic HEAD. No new runtime or permission change. Preserve all prior unresolved AND leaves. Authentic census and full exact successor CI still required. Follow-up 4: additional local replay of authentic test/pr3-contract.test.mjs identifies the lost contiguous graphical frame obligation in the compressed prompt. Restore it, keep K2 human-requested wording and compress the experimental-API distinction without promoting authority. Final local prompt 7999 bytes; 36 selected prompt, UI, handoff and boundary tests pass in the older archive, original two prompt physical lesions killed. Exact authentic CI still required; census changes with source bytes. No change to canonical next or external gates. Follow-up 5: exact active source readback on e5b42a0cce129e6e50fcdbe966dcf540b691043e detects a transitive pin left stale by prompt correction: reader contract current blob 0bf70f582187fcf9e69d56ea0834e226660bdc9c, integration transition and its independent expected map still reference 36e4ce429b0f3b6ec510cbc870854e0a828453e3. Reconcile this exact successor in both owners, preserving historical base. Authentic runner reports matching census from reciprocal and recurrent jobs for the preceding candidate; new source bytes require a fresh receipt. Full exact successor CI pending.",
+    "next_action": "KEEP ADAPTIVE_CONVERGENCE: qualify exact candidate CI, complete per-PR semantic audit and I07 C08 S08, then integrate qualified adaptive behaviors into shared core and re-evaluate prompt and manual handoff.",
+    "rollback": "Set LEGACY and relevant OFF switches; revert candidate and regenerate census for source rollback. Existing checkpoint version pins remain mandatory.",
     "falsifiers": [
       {
-        "hypothesis": "A stop recommendation alone retires the actual worker and grants.",
-        "counterexample": "Existing assessment is pure; settlement must close worker and preserve checkpoint and state before reopening.",
-        "oracle": "Settlement native convergence: seven actual observations, three settlement decisions, denied reuse and state continuity.",
+        "hypothesis": "Merged documentary capability is fully distributed in the manual ZIP.",
+        "counterexample": "The old source list lacks five files consumed by the core documentary reader.",
+        "oracle": "Actual extracted ZIP documentary turn and revision; five separate file mutations rejected, restoration and OFF verified.",
         "status": "REFUTED"
       },
       {
-        "hypothesis": "Incomplete plans can be settled without losing evidence.",
-        "counterexample": "A two-task round after only one observation has a valid checkpoint but is not complete.",
-        "oracle": "Settlement native scope; incomplete plan must not settle, state and journal unchanged, remaining task then executed.",
+        "hypothesis": "Qualified local revision and utility require manual flag selection.",
+        "counterexample": "Verified bootstrap and stdio set defaults only when absent.",
+        "oracle": "Native revision handoff and stdio diagnostic v2; explicit OFF and LEGACY preserved; no permission change.",
         "status": "REFUTED"
       },
       {
-        "hypothesis": "A settled checkpoint may restore a prior grant or clear a global semantic veto.",
-        "counterexample": "A restored host denies old grant and a new context remains blocked; economical baseline still executes.",
-        "oracle": "Native scope and convergence tests; explicit ungranted fresh round, semantic veto and VETO_BASELINE_ONLY.",
+        "hypothesis": "Prompt compression preserves every required routing statement.",
+        "counterexample": "Host chooses HOW disappeared in the initial candidate.",
+        "oracle": "PR5 HOST PROMPT regression failed, statement restored at 7998 bytes, targeted test passed.",
         "status": "REFUTED"
       },
       {
-        "hypothesis": "A false stop, missing retirement or missing state continuity could pass the new tests.",
-        "counterexample": "Four physical source changes challenge incomplete scope, worker retirement, continuity and false stop.",
-        "oracle": "Four named lesions killed, neutral preserved, original bytes unchanged.",
+        "hypothesis": "A complete merged title inventory proves every cognitive feature operates in the core.",
+        "counterexample": "Adaptive controllers remain operator-only and I07 C08 S08 unclosed.",
+        "oracle": "100 titles grouped, exact local activation contract keeps A01 A07 A08 A09 open.",
         "status": "REFUTED"
       },
       {
-        "hypothesis": "Bounded settlement proves full integrated convergence or independent utility.",
-        "counterexample": "I07 and C08 remain open; the stop oracle covers finite authored dependency tasks only; external outcome and value absent.",
-        "oracle": "Canonical S08/S09, I07/I08, C08/C09; independent W4/W5 not run.",
+        "hypothesis": "Local verified handoff and defaults establish independent benefit and actual installed Project acceptance.",
+        "counterexample": "Independent owners and actual ChatGPT host readback absent.",
+        "oracle": "A11, I08 C09 S09 K1.REVIEW remain external.",
         "status": "BLOCKED_EXTERNAL"
+      },
+      {
+        "hypothesis": "A historical seed requires the current reflection test to preserve the same bytes forever.",
+        "counterexample": "PR107 adds five runtime documents to the handoff; old reflection test must remain pinned to its own Git epoch, current test to the exact successor.",
+        "oracle": "Seed historical source lookup and five negative current transition cases; authentic original history remains CI obligation.",
+        "status": "REFUTED"
+      },
+      {
+        "hypothesis": "Qualified local complete profile already observes adaptive strategy alternatives without a flag.",
+        "counterexample": "An actual contested state with unique relevant claim produces a shadow alternative only when the adaptive review is enabled.",
+        "oracle": "Integrated activation native actual turn, counter increment and exact OFF parity; two physical config lesions and neutral control.",
+        "status": "REFUTED"
+      },
+      {
+        "hypothesis": "Qualified local MCP stdio and HTTP CLIs deliver the same answer when configuration is absent.",
+        "counterexample": "Both authentic CI full-native suites fail the historical wire parity assertion; local replay shows the missing epistemic qualification sentence on HTTP.",
+        "oracle": "test/e2e.test.mjs HARDEN HTTP parity; two real processes in default and LEGACY modes, exact answer and hash, diagnostic schema, unchanged permissions; missing HTTP initializer source lesion fails.",
+        "status": "REFUTED"
+      },
+      {
+        "hypothesis": "Prompt compression retained the explicit conceptual algorithm boundary required by the original consumer.",
+        "counterexample": "Both authentic full-product CI runs report HARDEN PROJECT algorithm failure and invalid physical mutation baseline.",
+        "oracle": "Original e2e test fails on exact predecessor prompt; restored natural-language algorithm wording passes, and original physical pr1_host_prompt_claim and pr1_host_prompt_admission mutants both fail with valid positive baselines. 7994 UTF-8 bytes.",
+        "status": "REFUTED"
+      },
+      {
+        "hypothesis": "Restoring the natural-language algorithm statement also fully restores the presentation contract.",
+        "counterexample": "The original H4.3/H4.4 test fails on the previous prompt because it omits actively rendering one contiguous graphical frame.",
+        "oracle": "Restore the explicit presentation obligation and preserve K2 admission phrase; existing H4.3/H4.4 and 36 selected tests pass, two original prompt mutations killed, 7999 bytes below limit.",
+        "status": "REFUTED"
+      },
+      {
+        "hypothesis": "A prompt-only correction has no transitive source consumers beyond its own binding.",
+        "counterexample": "Actual reader contract blob differs from the active integrated source epoch's pin.",
+        "oracle": "Read actual remote reader blob, update exact active transition and test's expected map; original historical predecessor remains pinned. Final native source oracles pending.",
+        "status": "REFUTED"
       }
     ],
     "external": "BLOCKED_EXTERNAL",

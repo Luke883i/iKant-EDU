@@ -11,7 +11,13 @@ import {tmpdir} from 'node:os';
 import {fileURLToPath} from 'node:url';
 // Delay loading the cognitive core until after source verification.
 
+// Bounded read-only documentary data consumed by cognitiveTurn; not executable instructions.
+export const DOCUMENT_DATA_FILES=Object.freeze([
+ 'README.md','docs/COGNITIVE_RESPONSIBILITIES.md','docs/MCP_FIRST_DEVELOPER.md',
+ 'docs/ROADMAP.md','contracts/documentation-reader-dod.json'
+]);
 export const SOURCE_FILES=Object.freeze([
+ ...DOCUMENT_DATA_FILES,
  'ontology.json','package.json','src/core.mjs','src/faculties.mjs',
  'src/oneshell.mjs','src/oneshell-visual.mjs','src/openai-responses.mjs','src/session-chat.mjs',
  'src/session-bootstrap.mjs','src/store.mjs','src/witness-fence.mjs','src/cognitive-backlog.mjs',
@@ -93,6 +99,16 @@ export function verifyLocalSource({directory=root,expectedHead,sourceLock=null}=
  LOCAL_RECEIPTS.add(receipt);
  return receipt;
 }
+// Local qualified ingress only. Explicit switches (including invalid values)
+// retain their existing fail-closed meaning; never configure grants or effects.
+export function configureQualifiedCognition(env=process.env){
+ env.IKANT_COGNITION_MODE??='COMPLETE';
+ if(env.IKANT_COGNITION_MODE==='COMPLETE'){
+  env.IKANT_EPISTEMIC_REVISION_MODE??='ON';
+  env.IKANT_COGNITIVE_UTILITY_MODE??='ON';
+  env.IKANT_ADAPTIVE_STRATEGY_MODE??='SHADOW';
+ }
+}
 export async function runBootstrap(argv=process.argv.slice(2),{output=process.stdout,input=process.stdin,directory=root}={}){
  const [action,head,manifestPath]=argv;
  if(action==='--probe'){
@@ -111,6 +127,7 @@ export async function runBootstrap(argv=process.argv.slice(2),{output=process.st
  // Prevent a caller-controlled environment from contradicting the verified local source.
  if(process.env.IKANT_RUNNING_SOURCE_HEAD&&process.env.IKANT_RUNNING_SOURCE_HEAD!==head)fail('RUNNING_SOURCE_HEAD_MISMATCH');
  process.env.IKANT_RUNNING_SOURCE_HEAD=head;
+ configureQualifiedCognition();
  // Only after the complete source readback may the local cognitive runner start.
  output.write(JSON.stringify(receipt)+'\n');
  const {runLocalSessionLines,runHostIngressLines,runHostLanguageLines}=await import('./session-chat.mjs');
