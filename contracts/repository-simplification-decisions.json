@@ -4212,7 +4212,7 @@
         "path": "project/PROMPT.md",
         "baseline_blob_sha": "31707ebf44ea52d27b8f5e1bcc044c7b08ea79bf",
         "previous_active_blob_sha": "49d27b13c604602f3be30874978b82195fd6f077",
-        "allowed_blob_sha": "c805438a86cb21390c669df1ea8f2648680b3495",
+        "allowed_blob_sha": "b67937013b5c5fb4a7bbb94aa15f040afa6ac1b8",
         "reason": "Verified setup and introduction metadata only; preserve inherited source epoch, first EDU turn and six slots, no authority or writer."
       },
       {
@@ -4254,7 +4254,7 @@
         "path": "contracts/documentation-reader-dod.json",
         "baseline_blob_sha": "1f3b002850623a6ffd7561f7c8c90b96d4bb216a",
         "previous_active_blob_sha": "3c318ef673388fa31c0f95d40c55f643c4a983ce",
-        "allowed_blob_sha": "56ac7857cc42c4ffa288917d4c90acf2cd0192c3",
+        "allowed_blob_sha": "57b5dc92fd753d4f12a97dad57e6942d1b27b53e",
         "reason": "Verified setup and introduction metadata only; preserve inherited source epoch, first EDU turn and six slots, no authority or writer."
       },
       {

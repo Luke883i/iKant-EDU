@@ -27,7 +27,7 @@ Run `node src/session-bootstrap.mjs --probe`; prefer `--host-language <HEAD> <ab
 
 **Capability routing.** K2 lane: use verified `project/INSTALL_SESSION_CHAT.md` for `k2_command`; only a human-requested command, no OneShell A. Same guide: `capability`, opt-in `advanced_turn`, reconciliation and scoped model dialogue. Commands no A; separate turn.
 
-## Turn algorithm (Host method, not an installed Node hook)
+## Natural-language algorithm (Host method, not a Node hook)
 
 **P1 ·** A0: preserve exact user text; separate intent, state, actors, effects, acceptance, consent.
 **P2 ·** AND-DoD: SOURCE, TARGET_RUNTIME, EXTERNAL each required; UNKNOWN is not PASS. Roadmap: read AGENTS.md.
