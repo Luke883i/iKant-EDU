@@ -1229,11 +1229,11 @@
       "schema": "ikant-roadmap-convergence/1",
       "scope": "LOCAL_ENGINEERING_ROUTE_NOT_GLOBAL_ACCEPTANCE",
       "anchor": {
-        "main_head": "a56d9d41ede240543447bb9792e5c7af6c23f253",
-        "main_tree": "e831169f81477ce1dc331509838f452a41c9edac",
-        "native_candidate": "5d981cda0c0a87ad9c7075ab59fe16c86d78858a",
-        "native_run": 47207597237,
-        "merge_pr": 106
+        "main_head": "5e93748bb7df72ad139a44421c35497981d42a7f",
+        "main_tree": "24cb34d5bd3cef555aaa4d833efc8ceab230d996",
+        "native_candidate": "3fcb948e9d9cd245f140b4b431d04c1836e01e99",
+        "native_run": 47295050842,
+        "merge_pr": 107
       },
       "next": "ADAPTIVE_CONVERGENCE",
       "local_phase": "ADAPTIVE_ADMISSION",
@@ -1308,21 +1308,21 @@
           "phase": "5.E",
           "title": "Generalizzazione e convergenza del ciclo",
           "status": "PROPOSED",
-          "exit": "AND: PR99-101 contextual recovery and reassessment in one dependency grammar; PR103 documentary reference PASS_SCOPED. PR104 interdomain I07/I08 open; PR105 comparator economy C08/C09 open; PR106 merged with 20/20 candidate workflows green, explicit settlement S08/S09 open. 5.E.7 PARTIAL: verified local bootstrap and both local MCP CLI transports activate COMPLETE, bounded revision, utility and read-only adaptive SHADOW review when unset; handoff includes five locked documentary runtime data files, current prompt and guide. Ordinary core and local worker owners remain distinct; merged cognitive features must be traceable and conditionally executable without new authority, thirteen selected historical contract/overlay crosswalks are traced, but full PR-by-PR behavior coverage and adaptive core adoption are not established. I07/C08/S08 remain open, external blocked. KEEP ADAPTIVE_CONVERGENCE."
+          "exit": "AND: 5.E.1-3 PASS_SCOPED (PR99-103). 5.E.4 PARTIAL (I07/I08), 5.E.5 PARTIAL (C08/C09), 5.E.6 PARTIAL (S08/S09). PR107 merged, 21/21 candidate and 4/4 main workflows green. 5.E.7.a NEXT: recent 30 source/property-family audit, 71 older and per-behavior coverage open; .b absorbs I07/A03/A07; .c C08/A08; .d S08/A09; .e freezes qualified baseline, prompt, handoff and CI. KEEP ADAPTIVE_CONVERGENCE. Reuse now, no research promotion or grant."
         },
         {
           "id": "ARCHITECTURAL_CONTRACTION",
           "phase": "6",
           "title": "Contrazione architetturale",
           "status": "CONTINUOUS",
-          "exit": "Continuous obligation; PR102 merged with 20/20 final candidate workflow runs green for canonical semantic documentation and bidirectional governance (documentation-reader-dod.json). PR103 qualified bounded runtime reference and distribution. Full proposition audit, direct code comprehension, consumer closure and independent reader/owner acceptance remain open. Study source-transition consumer consolidation without deleting historical pins; no contraction authorized."
+          "exit": "Continuous reuse during 5.E.7; dedicated 6.A consumer audit after 5.E.7.e, 6.B absorption, 6.C causal and behavioral parity, 6.D final prompt, handoff and exact-SHA native CI. Preserve all historical objects; unknown consumers block deletion. Final A11 binds contracted successor, not pre-contraction baseline."
         },
         {
           "id": "OPERATIONAL_DELIVERY",
           "phase": "7",
           "title": "Qualificazione globale del prodotto",
           "status": "BLOCKED_EXTERNAL",
-          "exit": "Preserve K0–K5 AND, independent W4/W5, identity, release and actual host acceptance."
+          "exit": "7.A final independent A11/I08/C09/S09 after 6.C and 6.D; safe independent review and preparation may begin earlier, K1.REVIEW remains first global open. 7.B preserves all K0-K5 AND, W4/W5, identity, release and actual host acceptance."
         }
       ],
       "interdomain_qualification": {
@@ -1602,7 +1602,7 @@
         "authority": 0,
         "global_acceptance": false,
         "external": "BLOCKED_EXTERNAL",
-        "status": "PARTIAL_LOCAL_EVIDENCE_CANDIDATE_CI_PENDING",
+        "status": "MERGED_SCOPED_SEMANTIC_AUDIT_OPEN",
         "abstract_dod": "Every cognitive behavior introduced by any merged PR is accounted for by its current source owner, reachable in the shared core under its qualified preconditions, causally consumed in real turns when applicable, and independently falsifiable; no lost capability, duplicate engine, blanket grant or research promotion. Full Project prompt and one verified manual handoff reproduce that exact contract.",
         "engineering_dod": "EXHAUSTIVE_MERGED_BEHAVIOR_CROSSWALK AND QUALIFIED_CORE_ACTIVATION AND EXPLICIT_EFFECT_BOUNDARIES AND VERIFIED_HANDOFF AND PROMPT_PARITY AND PHYSICAL_FALSIFICATION AND INTERDOMAIN_TRANSFER AND MARGINAL_ECONOMY AND INTEGRATED_CONVERGENCE AND EXACT_SOURCE_CI AND EXTERNAL_VALUE",
         "merge_inventory": {
@@ -1867,7 +1867,7 @@
             "id": "A10",
             "owner": "contracts/repository-simplification-decisions.json",
             "obligation": "Authentic source epoch and final native CI, positive and negative consumer proofs, rollback without rewriting history.",
-            "status": "CANDIDATE_CI_PENDING"
+            "status": "PR107_CANDIDATE_21_OF_21_MAIN_4_OF_4_CI_PASS_SUCCESSOR_PENDING"
           },
           {
             "id": "A11",
@@ -2228,6 +2228,764 @@
           },
           "scope": "EXACT_RUNTIME_AND_ORACLE_BLOBS_FROM_REMOTE_ON_OLDER_ARCHIVE_NOT_FULL_CANDIDATE",
           "external": "BLOCKED_EXTERNAL"
+        },
+        "semantic_audit": {
+          "schema": "ikant-recent-merged-cognitive-audit/1",
+          "phase": "5.E.7.a",
+          "base": "5e93748bb7df72ad139a44421c35497981d42a7f",
+          "tree": "24cb34d5bd3cef555aaa4d833efc8ceab230d996",
+          "authority": 0,
+          "external": "BLOCKED_EXTERNAL",
+          "status": "PARTIAL_RECENT_30_SOURCE_AUDIT_CANDIDATE_CI_PENDING",
+          "scope": "RECENT_30_AUTHENTIC_MERGE_DELTAS_AND_PROPERTY_FAMILIES_NOT_EXHAUSTIVE_BEHAVIOR_AUDIT",
+          "merged_inventory": {
+            "total": 101,
+            "previous_title_inventory_ref": "integration_qualification.merge_inventory",
+            "additional_pr": 107,
+            "excluded_unmerged": [
+              52,
+              53,
+              54,
+              55,
+              80,
+              90
+            ],
+            "older_unreconciled": 71
+          },
+          "first_parent_before": "a74471585bfd1448d412c1b94845279ccdbe0300",
+          "rows": [
+            {
+              "pr": 76,
+              "merge": "a54353c19c338aa7d0b78b08abc7380f084eeeb5",
+              "tree": "be24a6c14c2ae521ca71e32915bcc0a11b819973",
+              "changed_paths": 12,
+              "historical_contract": "contracts/memory-ranking.json",
+              "owner": "src/core.mjs",
+              "owner_token": "function retrieveGraph(",
+              "consumer": "src/core.mjs",
+              "consumer_token": "const memory=retrieveGraph(",
+              "oracle": "test/memory-ranking.test.mjs",
+              "oracle_token": "Ranking turn: existing core consumes order",
+              "route": "CORE",
+              "property": "Reorder relevant known episodes, preserve membership, scores and unknown slots.",
+              "reuse": "KEEP_CORE",
+              "limit": "No global ranking or independent utility."
+            },
+            {
+              "pr": 77,
+              "merge": "7adc3dc26f9fd9ac5a4df334593e78dbb7f83bea",
+              "tree": "cad2409d04ae6c39abd64c1699bc57de54337b96",
+              "changed_paths": 8,
+              "historical_contract": "contracts/proposition-composition.json",
+              "owner": "src/faculties.mjs",
+              "owner_token": "function compareBoundedPropositions(",
+              "consumer": "src/core.mjs",
+              "consumer_token": "const relation=compareBoundedPropositions(query,statement)",
+              "oracle": "test/proposition-composition.test.mjs",
+              "oracle_token": "Composition runtime: real memory, focus, revision",
+              "route": "CORE",
+              "property": "Bounded compositional equivalence and polarity feed actual retrieval and revision.",
+              "reuse": "KEEP_CORE",
+              "limit": "No unrestricted language equivalence."
+            },
+            {
+              "pr": 78,
+              "merge": "b14c1f8ec87eb8ace5af3ff57638dfc881c5d7c7",
+              "tree": "181019f771dca38322f374bbc1d40c14a943246a",
+              "changed_paths": 10,
+              "historical_contract": "contracts/surface-unification.json",
+              "owner": "src/session-chat.mjs",
+              "owner_token": "function createSessionChatRuntime(",
+              "consumer": "src/server.mjs",
+              "consumer_token": "const localK2=allowLocalK2===true?createSessionChatRuntime(",
+              "oracle": "test/surface-unification.test.mjs",
+              "oracle_token": "Surface K2: independent JSON-RPC and session-chat cycles",
+              "route": "GATED_SURFACE",
+              "property": "Same scoped K2 operation on both transports, shared state and retry.",
+              "reuse": "KEEP_SHARED_INGRESS",
+              "limit": "Operator gate remains explicit."
+            },
+            {
+              "pr": 79,
+              "merge": "671c50d1e2923a843f75e9cf8b5b8ccd6eca324c",
+              "tree": "e98390e6dda40eb2720bc9905b8afaba6624d8fc",
+              "changed_paths": 17,
+              "historical_contract": "contracts/functional-access.json",
+              "owner": "src/session-chat.mjs",
+              "owner_token": "function createSessionChatRuntime(",
+              "consumer": "src/server.mjs",
+              "consumer_token": "advancedArguments",
+              "oracle": "test/functional-access.test.mjs",
+              "oracle_token": "Access advanced: media and attributed feedback use actual core",
+              "route": "GATED_SURFACE",
+              "property": "Read/preview and authorized advanced feedback/media use original owners.",
+              "reuse": "KEEP_SHARED_INGRESS",
+              "limit": "No implied feedback, persistence or sharing permission."
+            },
+            {
+              "pr": 81,
+              "merge": "16cdf7e21b32972fab172f96560a983e16d544b9",
+              "tree": "1763fda872ba732de842299987f53d2e692412cf",
+              "changed_paths": 7,
+              "historical_contract": "contracts/compositional-epistemic.json",
+              "owner": "research/compositional-epistemic.mjs",
+              "owner_token": "function compileModel(",
+              "consumer": "test/compositional-epistemic.test.mjs",
+              "consumer_token": "compileModel(",
+              "oracle": "test/compositional-epistemic.test.mjs",
+              "oracle_token": "Integrated paired trajectory ledger",
+              "route": "HISTORICAL_STUDY",
+              "property": "Finite composition and withdrawal study; PR82 adopts bounded productive subset.",
+              "reuse": "RECYCLE_ORACLE",
+              "limit": "Do not import the independent research engine."
+            },
+            {
+              "pr": 82,
+              "merge": "19a2247f5cc8094068661d17484806c7e415b6fb",
+              "tree": "c934f95dde86a1a87dec66ab5d7b7f6c9b364aa5",
+              "changed_paths": 20,
+              "historical_contract": "contracts/dialogue-composition-adoption.json",
+              "owner": "src/core.mjs",
+              "owner_token": "function dialogueCompositionAnswer(",
+              "consumer": "src/core.mjs",
+              "consumer_token": "??dialogueCompositionAnswer(msg,next,now)",
+              "oracle": "test/dialogue-composition-adoption.test.mjs",
+              "oracle_token": "Adoption trajectories actual paired final answers",
+              "route": "CORE",
+              "property": "Adopt bounded named transitive inference with isolation, negation and rollback.",
+              "reuse": "KEEP_CORE",
+              "limit": "License and scope required."
+            },
+            {
+              "pr": 83,
+              "merge": "a1de0c22ef591d4710f3684240ddef902046ba39",
+              "tree": "a701817249fc7a04c32f05c4a329312086e18088",
+              "changed_paths": 17,
+              "historical_contract": "contracts/roadmap-reconciliation.json",
+              "owner": "scripts/roadmap-alignment.mjs",
+              "owner_token": "function calculateGaps(",
+              "consumer": "scripts/roadmap-alignment.mjs",
+              "consumer_token": "base_gaps:calculateGaps(",
+              "oracle": "test/roadmap-alignment.test.mjs",
+              "oracle_token": "Roadmap governance: both directions",
+              "route": "GOVERNANCE",
+              "property": "Compare session and canonical roadmap, report conflicts and dispositions.",
+              "reuse": "CONSOLIDATE_GOVERNANCE",
+              "limit": "No private chat synchronization or runtime authority."
+            },
+            {
+              "pr": 84,
+              "merge": "7523774dac35d007602c4cd0a7d692b4df76bb21",
+              "tree": "07f0df9b64273e084d4e97fe032b05fc7ac74d1d",
+              "changed_paths": 15,
+              "historical_contract": "contracts/dialogue-knowledge.json",
+              "owner": "src/core.mjs",
+              "owner_token": "function acquireDialogueKnowledge(",
+              "consumer": "src/core.mjs",
+              "consumer_token": "acquireDialogueKnowledge(next,msg,",
+              "oracle": "test/dialogue-knowledge.test.mjs",
+              "oracle_token": "Dialogue knowledge longitudinal actual answers",
+              "route": "CORE",
+              "property": "Acquire attributed bounded named knowledge and use it across turns.",
+              "reuse": "KEEP_CORE",
+              "limit": "Explicit consent and source attribution retained."
+            },
+            {
+              "pr": 85,
+              "merge": "a22433a1749662c31e218ddf0bd6109edcbf7242",
+              "tree": "0a1b9415d6d0d308c36a40e88a39aac2c518e756",
+              "changed_paths": 21,
+              "historical_contract": "contracts/complete-cognition.json",
+              "owner": "src/core.mjs",
+              "owner_token": "function integrateCognitiveFrame(",
+              "consumer": "src/core.mjs",
+              "consumer_token": "const {frame,memory,claims}=integrateCognitiveFrame(input)",
+              "oracle": "test/complete-cognition.test.mjs",
+              "oracle_token": "Complete cognition: joint obligations reach the actual compiler",
+              "route": "CORE",
+              "property": "One joint frame feeds actual decision, evidence and response; optional repair bounded.",
+              "reuse": "KEEP_CORE",
+              "limit": "Full same-resource faculty value not established."
+            },
+            {
+              "pr": 86,
+              "merge": "a497c4d45e4c25f71f635d663a4d9026aa2edfe2",
+              "tree": "33fbf0a938e663e7dd0bf3824610b85d45c56d60",
+              "changed_paths": 7,
+              "historical_contract": "contracts/recurrent-integral-cognition.json",
+              "owner": "scripts/complete-cognition-evaluation.mjs",
+              "owner_token": "function evaluateCompleteCognition(",
+              "consumer": "test/recurrent-integral.test.mjs",
+              "consumer_token": "evaluateCompleteCognition(",
+              "oracle": "test/recurrent-integral.test.mjs",
+              "oracle_token": "Evaluator: two noninferior steps do not imply direct noninferiority",
+              "route": "HISTORICAL_STUDY",
+              "property": "Reciprocity and longitudinal noninferiority requirements; preserve direct comparisons.",
+              "reuse": "RECYCLE_ORACLE",
+              "limit": "Research evaluator is not a productive decision engine."
+            },
+            {
+              "pr": 87,
+              "merge": "c0c7f80a9629aeed9ce9cf989550029b22b6798b",
+              "tree": "b33a05bc51a8ce5e70e1e187f90fa7e0cad0ca2c",
+              "changed_paths": 19,
+              "historical_contract": "contracts/knowledge-triangle.json",
+              "owner": "src/core.mjs",
+              "owner_token": "function scopedMemoryEpisodes(",
+              "consumer": "src/core.mjs",
+              "consumer_token": "scopedMemoryEpisodes(live,query)",
+              "oracle": "test/knowledge-triangle.test.mjs",
+              "oracle_token": "Triangle: revocation of a memory source changes actual proof",
+              "route": "CORE",
+              "property": "Attributed abstraction, epistemology and memory interact with selective revocation.",
+              "reuse": "KEEP_CORE",
+              "limit": "No revival of revoked evidence; independent interaction value open."
+            },
+            {
+              "pr": 88,
+              "merge": "220763f0860d4e75422291bb6ad2563639e6079e",
+              "tree": "8fd864c1b94ec8662aeac94931ed49f0294707e2",
+              "changed_paths": 23,
+              "historical_contract": "contracts/recurrent-reflection.json",
+              "owner": "src/core.mjs",
+              "owner_token": "function recurrentReflection(",
+              "consumer": "src/core.mjs",
+              "consumer_token": "const reflection=recurrentReflection(intent,next,plan.integration)",
+              "oracle": "test/recurrent-reflection.test.mjs",
+              "oracle_token": "Recurrent native: context-bound revision changes later reflection",
+              "route": "CORE",
+              "property": "Attributed error feedback changes later reflection and response for relevant context.",
+              "reuse": "KEEP_CORE",
+              "limit": "Feedback is not external truth."
+            },
+            {
+              "pr": 89,
+              "merge": "614c6e7a415cbefbed3fddb05790ac05bd1265f3",
+              "tree": "d1f8b3c6534ff2ca9a47a7f4e50a3f18802a0020",
+              "changed_paths": 22,
+              "historical_contract": "contracts/counterfactual-epistemic-revision-qualification.json",
+              "owner": "src/core.mjs",
+              "owner_token": "function scopedDialogueDecision(",
+              "consumer": "src/core.mjs",
+              "consumer_token": "scopedDialogueDecision(msg,next,now,false,dialogueEnabled,revisionScope)",
+              "oracle": "test/counterfactual-epistemic-revision.test.mjs",
+              "oracle_token": "Revision native: 128 independently labelled bilingual proof families",
+              "route": "CORE",
+              "property": "Compute bounded hypothetical residual proof without changing real evidence.",
+              "reuse": "KEEP_CORE",
+              "limit": "Typed adaptive transfer remains open."
+            },
+            {
+              "pr": 91,
+              "merge": "8e1cb896430ba6645d5fa06dfeaa5691910bd830",
+              "tree": "69ac90671a025367065f62482e80c45287a670b0",
+              "changed_paths": 20,
+              "historical_contract": "contracts/cognitive-utility-integration.json",
+              "owner": "src/core.mjs",
+              "owner_token": "function evaluateCentralCoherence(",
+              "consumer": "src/core.mjs",
+              "consumer_token": "const centralCoherence=evaluateCentralCoherence(input,control,",
+              "oracle": "test/counterfactual-epistemic-revision.test.mjs",
+              "oracle_token": "Gold native: multidimensional same-state diagnosis",
+              "route": "CORE",
+              "property": "Same-state diagnostic v2 and bounded residual explanation; no added permission.",
+              "reuse": "KEEP_CORE",
+              "limit": "Diagnostic effects are not measured independent benefits."
+            },
+            {
+              "pr": 92,
+              "merge": "ac8cd127c77f4d1c9d827446ffe5cc5bb45118f6",
+              "tree": "f021bbdd12017a35d2ef6f09bc1ece371ca1218e",
+              "changed_paths": 6,
+              "historical_contract": "contracts/adaptive-strategy-qualification.json",
+              "owner": "src/decision-control-admission.mjs",
+              "owner_token": "function selectCoreControl(",
+              "consumer": "src/core.mjs",
+              "consumer_token": "const control=selectCoreControl(",
+              "oracle": "test/adaptive-strategy.test.mjs",
+              "oracle_token": "Integrated activation: qualified default consumes a real adaptive shadow review",
+              "route": "CORE_SHADOW",
+              "property": "Observe a scoped strategy alternative in ordinary qualified profile.",
+              "reuse": "KEEP_CORE",
+              "limit": "SHADOW does not select or change the answer."
+            },
+            {
+              "pr": 93,
+              "merge": "7b9afc4cdce8e1ce4d4d319920b5301a15f94570",
+              "tree": "8c3e68106fb7f92de0ce1bc202a177bf8df4316c",
+              "changed_paths": 5,
+              "historical_contract": "contracts/adaptive-utility-measurement.json",
+              "owner": "scripts/adaptive-utility-measurement.mjs",
+              "owner_token": "function measureAdaptiveUtility(",
+              "consumer": "test/adaptive-utility-measurement.test.mjs",
+              "consumer_token": "measureAdaptiveUtility(",
+              "oracle": "test/adaptive-utility-measurement.test.mjs",
+              "oracle_token": "Observed utility: actual paired graph turns",
+              "route": "LOCAL_EXPERIMENT",
+              "property": "Measure actual paired outcomes with fixed reference graph.",
+              "reuse": "RECYCLE_ORACLE",
+              "limit": "No ordinary-core strategy admission."
+            },
+            {
+              "pr": 94,
+              "merge": "9ebd20170f9213e50467bd3d84c46035c1f1d801",
+              "tree": "bc0dcc734a5b70b8a056bde832f0542d850d3629",
+              "changed_paths": 11,
+              "historical_contract": "contracts/roadmap-reconciliation.json",
+              "owner": "scripts/roadmap-alignment.mjs",
+              "owner_token": "function verifyConvergenceTrace(",
+              "consumer": "scripts/roadmap-alignment.mjs",
+              "consumer_token": "verifyConvergenceTrace(p.convergence_trace,",
+              "oracle": "test/roadmap-alignment.test.mjs",
+              "oracle_token": "Convergence trace: exact changed objects",
+              "route": "GOVERNANCE",
+              "property": "Bind each proposed decision to exact Git predecessor, changed objects and falsifiers.",
+              "reuse": "CONSOLIDATE_GOVERNANCE",
+              "limit": "No implied approval."
+            },
+            {
+              "pr": 95,
+              "merge": "b117f7548baf0c6ad70f16fda314059b7e09db34",
+              "tree": "32a6d0bbc26b5e6904b5d78912584a7567f92686",
+              "changed_paths": 5,
+              "historical_contract": "contracts/adaptive-strategy-synthesis.json",
+              "owner": "scripts/adaptive-strategy-synthesis.mjs",
+              "owner_token": "function synthesizeStrategy(",
+              "consumer": "scripts/adaptive-local-adoption.mjs",
+              "consumer_token": "await synthesizeStrategy(training,profile)",
+              "oracle": "test/adaptive-strategy-synthesis.test.mjs",
+              "oracle_token": "Synthesis: real deficits select different executable controls",
+              "route": "LOCAL_EXPERIMENT",
+              "property": "Derive and qualify finite executable strategy from observed deficits.",
+              "reuse": "ABSORB_CANDIDATE",
+              "limit": "Retain held-out qualification and explicit admission; do not promote now."
+            },
+            {
+              "pr": 96,
+              "merge": "8e447e2961c4ba58b63725408abd7206cbe052e4",
+              "tree": "e110f3546f8069d0d873eef635057570bf27a259",
+              "changed_paths": 8,
+              "historical_contract": "contracts/cognitive-foundations-qualification.json",
+              "owner": "src/core.mjs",
+              "owner_token": "function cognitiveTurn(",
+              "consumer": "test/cognitive-foundations.test.mjs",
+              "consumer_token": "cognitiveTurn(",
+              "oracle": "test/cognitive-foundations.test.mjs",
+              "oracle_token": "Foundations longitudinal AND witness",
+              "route": "CORE_QUALIFICATION",
+              "property": "Longitudinal abstraction, continuity and revision of existing core qualified.",
+              "reuse": "RECYCLE_ORACLE",
+              "limit": "Test-only qualification, not a new cognitive operator."
+            },
+            {
+              "pr": 97,
+              "merge": "ebf5b0fe99270e873356df3310a778c4c22dc2a8",
+              "tree": "2aaf1342dd85ec54e2d05c740d153ad5e848df03",
+              "changed_paths": 5,
+              "historical_contract": "contracts/adaptive-local-adoption.json",
+              "owner": "scripts/adaptive-local-adoption.mjs",
+              "owner_token": "function openAdaptiveLocalRuntime(",
+              "consumer": "scripts/adaptive-recurrent-learning.mjs",
+              "consumer_token": "await openAdaptiveLocalRuntime(",
+              "oracle": "test/adaptive-local-adoption.test.mjs",
+              "oracle_token": "Adoption lifecycle actual local surfaces",
+              "route": "LOCAL_OPERATOR",
+              "property": "Instance-bound qualification, explicit expiring grant and reversible selection.",
+              "reuse": "ABSORB_CANDIDATE",
+              "limit": "No transfer of grant to ordinary core."
+            },
+            {
+              "pr": 98,
+              "merge": "652dcc46b93a0644c301ed7dac63c0489126651e",
+              "tree": "2421fc8bc63529fef97b8657447db7140c059595",
+              "changed_paths": 9,
+              "historical_contract": "contracts/adaptive-recurrent-learning.json",
+              "owner": "scripts/adaptive-recurrent-learning.mjs",
+              "owner_token": "function createRecurrentLocalLearning(",
+              "consumer": "test/adaptive-recurrent-learning.test.mjs",
+              "consumer_token": "createRecurrentLocalLearning(",
+              "oracle": "test/adaptive-recurrent-learning.test.mjs",
+              "oracle_token": "Learning recurrent causal memory",
+              "route": "LOCAL_OPERATOR",
+              "property": "Retain or suspend strategy using actual matched outcomes; veto dominates.",
+              "reuse": "ABSORB_CANDIDATE",
+              "limit": "Host-lifetime local controller, not core adoption."
+            },
+            {
+              "pr": 99,
+              "merge": "3a44bb2b683860920a7b08323b6f8e1de078a181",
+              "tree": "4293fd6893b4e529bb68437d2d0a11e91b0f8964",
+              "changed_paths": 9,
+              "historical_contract": "contracts/adaptive-contextual-learning.json",
+              "owner": "scripts/adaptive-recurrent-learning.mjs",
+              "owner_token": "function replayLearningHistory(",
+              "consumer": "scripts/adaptive-recurrent-learning.mjs",
+              "consumer_token": "replayLearningHistory(report)&&checkpointBound",
+              "oracle": "test/adaptive-recurrent-learning.test.mjs",
+              "oracle_token": "Contextual checkpoint survives a new Node process",
+              "route": "LOCAL_OPERATOR",
+              "property": "Contextual knowledge and replayed recovery without inherited grant.",
+              "reuse": "ABSORB_CANDIDATE",
+              "limit": "Preserve receipt and scope binding."
+            },
+            {
+              "pr": 100,
+              "merge": "633673c531ab09c06d6113df3038e789f18a0657",
+              "tree": "e60e472b634aa5c4b0b5f83228354246316bcbf5",
+              "changed_paths": 9,
+              "historical_contract": "contracts/adaptive-convergence-qualification.json",
+              "owner": "scripts/adaptive-recurrent-learning.mjs",
+              "owner_token": "function deriveGroundedTask(",
+              "consumer": "scripts/adaptive-recurrent-learning.mjs",
+              "consumer_token": "const derived=deriveGroundedTask(",
+              "oracle": "test/adaptive-recurrent-learning.test.mjs",
+              "oracle_token": "Grounded criterion revision uses attributed state",
+              "route": "LOCAL_OPERATOR",
+              "property": "Ground criterion in attributed evidence, scoped stop recommendation and economical veto.",
+              "reuse": "ABSORB_CANDIDATE",
+              "limit": "One dependency grammar and finite plan."
+            },
+            {
+              "pr": 101,
+              "merge": "4874dd61597d1ca70e28f6b622dbb7b1f1f2c355",
+              "tree": "0b076bb7f797edb8c337e61ed92ad29c1ee20e10",
+              "changed_paths": 9,
+              "historical_contract": "contracts/adaptive-strategy-reassessment.json",
+              "owner": "scripts/adaptive-recurrent-learning.mjs",
+              "owner_token": "function reduceReassessment(",
+              "consumer": "scripts/adaptive-recurrent-learning.mjs",
+              "consumer_token": "const revised=reduceReassessment(",
+              "oracle": "test/adaptive-recurrent-learning.test.mjs",
+              "oracle_token": "Reassessment native shadow rehabilitates",
+              "route": "LOCAL_OPERATOR",
+              "property": "Three fresh gains recover eligibility in isolation; global veto persists.",
+              "reuse": "ABSORB_CANDIDATE",
+              "limit": "Eligibility is not permission."
+            },
+            {
+              "pr": 102,
+              "merge": "9e82609f8c7a60e8e5712415169b9a57914ebd6a",
+              "tree": "55ee38fbe8df7506183c6bce33a57f71b97b0c43",
+              "changed_paths": 13,
+              "historical_contract": "contracts/documentation-reader-dod.json",
+              "owner": "contracts/documentation-reader-dod.json",
+              "owner_token": "\"semantic_governance\"",
+              "consumer": "test/documentation-reticulum.test.mjs",
+              "consumer_token": "semantic_governance",
+              "oracle": "test/documentation-reticulum.test.mjs",
+              "oracle_token": "DOC semantic governance: scoped bilingual claims",
+              "route": "GOVERNANCE",
+              "property": "Reconcile source/projection quantities, readers and exact owners.",
+              "reuse": "CONSOLIDATE_GOVERNANCE",
+              "limit": "Independent reader review and complete proposition audit still open."
+            },
+            {
+              "pr": 103,
+              "merge": "97f99a6a137eb9ebc8b0cfdd51299040c21deb69",
+              "tree": "52e8fd1ba5610ffcc0e5af24b12cb502c4048e06",
+              "changed_paths": 29,
+              "historical_contract": "contracts/documentation-reader-dod.json",
+              "owner": "src/core.mjs",
+              "owner_token": "function navigateRepositoryDocumentation(",
+              "consumer": "src/core.mjs",
+              "consumer_token": "?navigateRepositoryDocumentation(msg):null",
+              "oracle": "test/documentation-reticulum.test.mjs",
+              "oracle_token": "DOC 5.E.3: paired actual core turns",
+              "route": "CORE",
+              "property": "Consult bounded actual attributed repository document bytes; no new truth admission.",
+              "reuse": "KEEP_CORE",
+              "limit": "Explicit reference scope, source lock and abstention."
+            },
+            {
+              "pr": 104,
+              "merge": "a86feb58f737ae391e7dce8c174a366691a8ae0a",
+              "tree": "ef1c65c824698e5650a3d9d810bd9d9eec72b172",
+              "changed_paths": 8,
+              "historical_contract": "contracts/canonical-roadmap.json",
+              "owner": "src/core.mjs",
+              "owner_token": "function recurrentReflection(",
+              "consumer": "src/core.mjs",
+              "consumer_token": "const reflection=recurrentReflection(intent,next,plan.integration)",
+              "oracle": "test/interdomain-transfer.test.mjs",
+              "oracle_token": "Interdomain transfer: prior attributed errors change actual later answers",
+              "route": "CORE_PARTIAL",
+              "property": "Finite cross-domain learned caution and distinct inference operators.",
+              "reuse": "RECYCLE_ORACLE",
+              "limit": "I07 typed adaptive grammar and independent value open."
+            },
+            {
+              "pr": 105,
+              "merge": "e355520807d3db552503710385c15b76090614b3",
+              "tree": "1ab169450eba987e433d015e72389c135aa5f7e2",
+              "changed_paths": 10,
+              "historical_contract": "contracts/canonical-roadmap.json",
+              "owner": "scripts/adaptive-local-adoption.mjs",
+              "owner_token": "baselineOnly=false",
+              "consumer": "scripts/adaptive-recurrent-learning.mjs",
+              "consumer_token": "baselineOnly:true",
+              "oracle": "test/adaptive-recurrent-learning.test.mjs",
+              "oracle_token": "Economy controller preserves selected and ungranted actual answers",
+              "route": "LOCAL_OPERATOR",
+              "property": "Omit duplicate qualification of never-granted comparator, retain actual matched control.",
+              "reuse": "ABSORB_CANDIDATE",
+              "limit": "C08 total faculty and selector economy open."
+            },
+            {
+              "pr": 106,
+              "merge": "a56d9d41ede240543447bb9792e5c7af6c23f253",
+              "tree": "e831169f81477ce1dc331509838f452a41c9edac",
+              "changed_paths": 9,
+              "historical_contract": "contracts/canonical-roadmap.json",
+              "owner": "scripts/adaptive-recurrent-learning.mjs",
+              "owner_token": "settle:()=>serial",
+              "consumer": "test/adaptive-recurrent-learning.test.mjs",
+              "consumer_token": "h.settle()",
+              "oracle": "test/adaptive-recurrent-learning.test.mjs",
+              "oracle_token": "Settlement native convergence: replan, restore, stop",
+              "route": "LOCAL_OPERATOR",
+              "property": "Consume scoped stop/replan, retire worker, preserve state and negative evidence.",
+              "reuse": "ABSORB_CANDIDATE",
+              "limit": "S08 integrated convergence and autonomous planning open."
+            },
+            {
+              "pr": 107,
+              "merge": "5e93748bb7df72ad139a44421c35497981d42a7f",
+              "tree": "24cb34d5bd3cef555aaa4d833efc8ceab230d996",
+              "changed_paths": 25,
+              "historical_contract": "contracts/canonical-roadmap.json",
+              "owner": "src/session-bootstrap.mjs",
+              "owner_token": "function configureQualifiedCognition(",
+              "consumer": "src/server.mjs",
+              "consumer_token": "configureQualifiedCognition();",
+              "oracle": "test/session-handoff.test.mjs",
+              "oracle_token": "5.E.7 verified local profile and documentary turn",
+              "route": "GATED_INGRESS",
+              "property": "Verified bootstrap and both local MCP CLIs activate qualified cognition; locked handoff delivers documentary sources.",
+              "reuse": "KEEP_SHARED_INGRESS",
+              "limit": "No direct API default change, full ordinary-core adaptive adoption or installed host attestation."
+            }
+          ],
+          "additional_witnesses": [
+            {
+              "pr": 107,
+              "owner": "src/session-bootstrap.mjs",
+              "owner_token": "DOCUMENT_DATA_FILES",
+              "consumer": "scripts/build-session-handoff.mjs",
+              "consumer_token": "...DOCUMENT_DATA_FILES",
+              "oracle": "test/session-handoff.test.mjs",
+              "oracle_token": "5.E.7 verified local profile and documentary turn"
+            }
+          ],
+          "leaves": [
+            {
+              "id": "R01",
+              "status": "SOURCE_PASS_SCOPED",
+              "obligation": "101 merged PR identities screened; recent 30 exact first-parent merge/tree and delta counts; six unmerged excluded."
+            },
+            {
+              "id": "R02",
+              "status": "SOURCE_PASS_SCOPED",
+              "obligation": "Recent 30 merge file inventories and contract/property families reconciled at pinned base; not exhaustive leaf-by-leaf proof."
+            },
+            {
+              "id": "R03",
+              "status": "CANDIDATE_SOURCE_ORACLE_PENDING_CI",
+              "obligation": "Each recent property has a named current owner, lexical consumer, native oracle and historical contract; replay actual Git source anchors."
+            },
+            {
+              "id": "R04",
+              "status": "SOURCE_PASS_SCOPED",
+              "obligation": "Discriminate core, shadow, gated, historical, local research, operator and governance routes; no automatic promotion."
+            },
+            {
+              "id": "R05",
+              "status": "PROPOSED_NO_DELETE",
+              "obligation": "Retain existing owners, recycle oracles, and propose qualified absorption or governance consolidation; no deletion by static non-use."
+            },
+            {
+              "id": "R06",
+              "status": "CANDIDATE_SOURCE_ORACLE_PENDING_CI",
+              "obligation": "Reject missing, duplicate, wrong owner, missing anchor, false promotion, authority and premature external qualification; neutral property order preserved."
+            },
+            {
+              "id": "R07",
+              "status": "CANDIDATE_ROADMAP_PENDING_CI",
+              "obligation": "Explicit absorption of I07/C08/S08, technical baseline before phase 6, post-contraction parity and handoff before final A11; early external review allowed."
+            },
+            {
+              "id": "R08",
+              "status": "CANDIDATE_CI_PENDING",
+              "obligation": "Exact source successor, native CI and rollback, preserve all historical objects and existing owner behavior."
+            },
+            {
+              "id": "R09",
+              "status": "OPEN",
+              "obligation": "71 older PRs and exhaustive per-behavior causal coverage for all merged PRs remain; no A01 or A03 closure."
+            }
+          ],
+          "reuse_rules": {
+            "KEEP_CORE": "Reuse the current shared cognitiveTurn and faculties; no new cognitive engine.",
+            "KEEP_SHARED_INGRESS": "Retain shared writer and permission gates; no duplicate adapters.",
+            "RECYCLE_ORACLE": "Retain historical and independent tests as references, never import a second engine by default.",
+            "ABSORB_CANDIDATE": "Extract or reuse pure existing strategies only after typed transfer, causal outcomes, explicit grants, cost and rollback.",
+            "CONSOLIDATE_GOVERNANCE": "Centralize repeated transition/roadmap validation only with exact historical and consumer parity; no history deletion."
+          },
+          "replan": {
+            "next": "5.E.7.a",
+            "macro_next": "ADAPTIVE_CONVERGENCE",
+            "decision": "KEEP_MACRO_REPLAN_INTERNAL",
+            "nodes": [
+              {
+                "id": "5.E.7.a",
+                "needs": [],
+                "covers": [
+                  "A01",
+                  "A03",
+                  "R01-R09"
+                ],
+                "status": "PARTIAL",
+                "exit": "Exhaustive merged property inventory and source-to-consumer crosswalk; complete older 71 and per-leaf causal coverage."
+              },
+              {
+                "id": "5.E.7.b",
+                "needs": [
+                  "5.E.7.a"
+                ],
+                "covers": [
+                  "A03",
+                  "A07",
+                  "I07"
+                ],
+                "status": "OPEN",
+                "exit": "Absorb qualified adaptive functions in shared core; typed transfer, grant and actual answer oracles."
+              },
+              {
+                "id": "5.E.7.c",
+                "needs": [
+                  "5.E.7.b"
+                ],
+                "covers": [
+                  "A08",
+                  "C08"
+                ],
+                "status": "OPEN",
+                "exit": "Marginal and joint faculty value and measured whole-selector cost across held-out tasks."
+              },
+              {
+                "id": "5.E.7.d",
+                "needs": [
+                  "5.E.7.b",
+                  "5.E.7.c"
+                ],
+                "covers": [
+                  "A09",
+                  "S08"
+                ],
+                "status": "OPEN",
+                "exit": "Integrated longitudinal convergence, explicit safe stop, replan and recovery."
+              },
+              {
+                "id": "5.E.7.e",
+                "needs": [
+                  "5.E.7.a",
+                  "5.E.7.b",
+                  "5.E.7.c",
+                  "5.E.7.d"
+                ],
+                "covers": [
+                  "A02",
+                  "A04",
+                  "A05",
+                  "A06",
+                  "A10"
+                ],
+                "status": "OPEN",
+                "exit": "Freeze qualified behavioral baseline, prompt, manual handoff and full native regression."
+              },
+              {
+                "id": "6.A",
+                "needs": [
+                  "5.E.7.e"
+                ],
+                "covers": [
+                  "ARCHITECTURAL_CONTRACTION"
+                ],
+                "status": "OPEN",
+                "exit": "Audit actual consumers, unknown edges and safe contraction candidates."
+              },
+              {
+                "id": "6.B",
+                "needs": [
+                  "6.A"
+                ],
+                "covers": [
+                  "ARCHITECTURAL_CONTRACTION"
+                ],
+                "status": "OPEN",
+                "exit": "Contract by absorption, preserve necessary owners, historical evidence and interfaces."
+              },
+              {
+                "id": "6.C",
+                "needs": [
+                  "6.B"
+                ],
+                "covers": [
+                  "ARCHITECTURAL_CONTRACTION",
+                  "A10"
+                ],
+                "status": "OPEN",
+                "exit": "Mechanically prove behavioral and causal parity on contracted successor and rollback."
+              },
+              {
+                "id": "6.D",
+                "needs": [
+                  "6.C"
+                ],
+                "covers": [
+                  "A04",
+                  "A05",
+                  "A06",
+                  "A10"
+                ],
+                "status": "OPEN",
+                "exit": "Regenerate, verify and execute final prompt and manual handoff; CI on exact contracted SHA."
+              },
+              {
+                "id": "7.A",
+                "needs": [
+                  "6.C",
+                  "6.D"
+                ],
+                "covers": [
+                  "A11",
+                  "I08",
+                  "C09",
+                  "S09"
+                ],
+                "status": "BLOCKED_EXTERNAL",
+                "exit": "Independent value and acceptance on final contracted product; prior review can prepare but cannot accept successor."
+              },
+              {
+                "id": "7.B",
+                "needs": [
+                  "7.A"
+                ],
+                "covers": [
+                  "K0-K5"
+                ],
+                "status": "BLOCKED_EXTERNAL",
+                "exit": "Preserve all independent K0-K5 AND gates, actual host and production acceptance."
+              }
+            ],
+            "external_preparation": "K1.REVIEW remains the first global open gate; independent review and safe preparation may begin earlier; final A11 must bind the post-contraction SHA.",
+            "rule": "Reuse/absorption is continuous during 5.E.7. Dedicated contraction precedes final A11; no fixed PR count."
+          },
+          "limits": [
+            "Source and route classification, not new runtime execution or independent acceptance.",
+            "Recent 30 first-parent merge commits audited at property-family level; 71 older PRs and per-behavior coverage open.",
+            "Historical research and operator-only routes remain separate; no grant, core change, archival or deletion."
+          ],
+          "rollback": "Revert audit-only candidate and regenerate census; no runtime state migration or new permission."
         }
       }
     }
