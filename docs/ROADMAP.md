@@ -2,7 +2,7 @@
 
 ## Roadmap convergente di sviluppo locale
 
-**Priorità concreta:** ADAPTIVE_CONVERGENCE · fase ADAPTIVE_ADMISSION. I contratti di fase sotto restano obblighi di qualificazione aperti; la rotta seguente guida il lavoro locale senza chiudere gli AND globali.
+**Priorità concreta:** ADAPTIVE_CONVERGENCE · prossima slice derivata `5.E.7.a`; gruppo storico `ADAPTIVE_ADMISSION`; gate globale `K1.REVIEW`. I contratti di fase sotto restano obblighi di qualificazione aperti; la rotta seguente guida il lavoro locale senza chiudere gli AND globali.
 
 | Fase | Capacità | Stato | Uscita / evidenza |
 | --- | --- | --- | --- |
@@ -21,15 +21,15 @@
 
 **Traccia obbligatoria per ogni PR:** aggiornare la riconciliazione anche senza modifica del piano; dichiarare prima/dopo, controesempi, esito, rollback e prossima azione. Il gate verifica BASE, predecessore e inventario delle modifiche effettive, non il ragionamento privato o un’autorizzazione esterna.
 
-## Priorità operative attuali e riconciliazione bidirezionale
+## Crosswalk storico e riconciliazione bidirezionale
 
 **Benchmark versionato, non infallibile.** Fonte unica: `contracts/canonical-roadmap.json`; contestazioni e revisioni mediante evidenza, confronto e PR autorizzata. Gli overlay successivi sono baselines e oracoli storici, non prossime slice concorrenti. Il gate globale `K1.REVIEW` e gli AND esterni non sono chiusi dalla realizzazione locale.
 
-**Ancora:** merge PR82 `19a2247f5cc8094068661d17484806c7e415b6fb`; tree `c934f95dde86a1a87dec66ab5d7b7f6c9b364aa5`. Prova di adozione sul candidato `0adc9c5054a6785b0916421cae876d9a03c1b98d`, run 46768102557; non attestazione esterna.
+**Ancora del crosswalk storico:** merge PR82 `19a2247f5cc8094068661d17484806c7e415b6fb`; tree `c934f95dde86a1a87dec66ab5d7b7f6c9b364aa5`. Prova di adozione sul candidato `0adc9c5054a6785b0916421cae876d9a03c1b98d`, run 46768102557; non attestazione esterna.
 
 **Obiettivo:** Acquire, compose, reuse and revise attributable knowledge from natural dialogue; demonstrate actual answer utility, safety and operational continuity without new authority or unjustified complexity.
 
-**Prossima slice locale proposta:** `ADAPTIVE_ADMISSION`. Ordine di lavoro, non numero fisso di PR; preparazione indipendente ammessa senza saltare i gate.
+Il crosswalk seguente conserva responsabilità e oracoli storici, non una seconda sequenza operativa.
 
 | Slice | Dipendenze | Owner | Uscita necessaria | Falsificatore |
 | --- | --- | --- | --- | --- |
