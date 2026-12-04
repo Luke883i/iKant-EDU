@@ -456,8 +456,8 @@ test('5.E.7 stdio qualified ingress observes actual core diagnostic and explicit
 
 // The three descriptions are the independent product-identity oracle. The
 // executable verifier consumes the single presentation owner, not these fixtures.
-const introIT='Prodotto: assistente cognitivo iKant-EDU. Software: motore Node.js con memoria attribuita e controlli epistemici. Repository: sorgenti, contratti, test, handoff riproducibile.';
-const introEN='Product: iKant-EDU cognitive assistant. Software: Node.js engine with attributed memory and epistemic controls. Repository: sources, contracts, tests, reproducible handoff.';
+const introIT='Prodotto: iKant-EDU, assistente cognitivo contestabile. Software: Node.js con memoria attribuita e revisione epistemica. Repository: codice, test e handoff riproducibile.';
+const introEN='Product: iKant-EDU, inspectable cognitive assistant. Software: Node.js with attributed memory and epistemic revision. Repository: code, tests and reproducible handoff.';
 function assertIntroSource(read){
  const p=read('project/PROMPT.md'),o=read('project/ONESHELL_PRESENTATION.md'),g=read('project/INSTALL_SESSION_CHAT.md');
  assert.ok(Buffer.byteLength(p)<8000);
@@ -496,14 +496,14 @@ test('K2H SETUP intro: exact minimal ZIP emits verified metadata only; stale, ta
   assert.equal(r.head,a.head);assert.equal(r.archive_sha256,digest);
   assert.deepEqual(r.handoff_intro,{schema:'ikant-handoff-intro/1',owner:'project/ONESHELL_PRESENTATION.md',head:a.head,authority:0,runtime_executed:false,it:introIT,en:introEN});
   assert.ok(!('answer' in r)&&!('oneshell' in r));
-  assertIntroSource(p=>readFileSync(join(dest,p),'utf8'));
+  assertIntroSource(p=>readFileSync(join(dest,p),'utf8'));assertTypedHost(readFileSync(join(dest,'project/ONESHELL_PRESENTATION.md'),'utf8'));
   for(const [name,head,sha] of [['stale','f'.repeat(40),digest],['digest',a.head,'0'.repeat(64)]]){
    const out=join(dir,name);assert.throws(()=>verifyZip(zip,head,out,sha),/HANDOFF_ZIP_REJECTED/);assert.equal(existsSync(out),false);
   }
   for(const [i,edit,reason] of [
    [0,s=>s.replace('> HANDOFF_INTRO_IT: ','> LOST_INTRO: '),'INTRO_CARDINALITY'],
    [1,s=>s+'\n> HANDOFF_INTRO_EN: '+introEN+'\n','INTRO_CARDINALITY'],
-   [2,s=>s.replace('Repository: sorgenti','Authority: sorgenti'),'INTRO_SHAPE'],
+   [2,s=>s.replace('Repository: codice','Authority: codice'),'INTRO_SHAPE'],
    [3,s=>s.replace('assistente cognitivo','<b>assistente cognitivo</b>'),'INTRO_SHAPE']
   ]){
    const copy=join(dir,'copy'+i);cpSync(stage,copy,{recursive:true});const path='project/ONESHELL_PRESENTATION.md',file=join(copy,path);
@@ -514,5 +514,38 @@ test('K2H SETUP intro: exact minimal ZIP emits verified metadata only; stale, ta
    writeFileSync(join(copy,'source-lock.json'),JSON.stringify(lock));const z=join(dir,'bad'+i+'.zip');zipStage(copy,z);
    const out=join(dir,'reject'+i);assert.throws(()=>verifyZip(z,a.head,out,sha256(readFileSync(z))),new RegExp(reason));assert.equal(existsSync(out),false);
   }
+ }finally{rmSync(dir,{recursive:true,force:true});}
+});
+
+// Closed typed Host routing: these expectations belong to the test, not to
+// the parsed storyboard. This is a source contract, not an LLM execution.
+const hostTypes=[['R0','IDENTITY'],['R1','STATUS_COPY'],['R2','ANSWER_COPY'],['R3','OBSERVATION'],['R4','EVIDENCE'],['R5','BLOCKER'],['R6','SAFE_ACTION'],['H0','DISCOVER'],['H1','VERIFY'],['H2','RESUME']];
+function typedHostRows(body){
+ return body.split('\n').filter(l=>/^\| \*\*[RH][0-9]+\*\* \|/.test(l)).map(l=>{
+  const id=l.match(/^\| \*\*([RH][0-9]+)\*\*/)[1],cell=l.trim().split(' | ').at(-1);
+  const m=/^`([A-Z_]+)` · (.+) \|$/.exec(cell);assert.ok(m,'Typed instruction: '+id);return {id,type:m[1],instruction:m[2]};
+ });
+}
+function assertTypedHost(body){
+ const rows=typedHostRows(body);assert.deepEqual(rows.map(({id,type})=>[id,type]),hostTypes);
+ const checks=[/actual verified canonical emblem/,/keep the status literal/,/never generate, edit, translate, summarize or shorten A/,/effettivamente fatto/,/link soltanto se verificati/,/limite decisivo/,/un passo fattibile/,/Re-query exact HEAD, successful run, live artifact and independent digest.*one ZIP/,/Compare independent digest before code.*failure keep A empty/,/introduction once in B.*original substantive text once.*No new greeting or grant/];
+ rows.forEach((r,i)=>assert.match(r.instruction,checks[i],r.id));return rows;
+}
+test('K2H SETUP typed Host storyboard: 100 physical semantic role/dispatch mutations, neutral control',()=>{
+ const dir=mkdtempSync(join(tmpdir(),'ikant-typed-host-')),file=join(dir,'owner.md'),original=readFileSync(join(ROOT,'project/ONESHELL_PRESENTATION.md'),'utf8');
+ const rows=assertTypedHost(original),read=()=>readFileSync(file,'utf8');let killed=0;const ids=new Set();
+ try{
+  // Each target receives the other nine real role instructions, and one
+  // explicit fabricated-authority instruction. Different wrong responsibility
+  // or transition per mutant; half retain the original type, so the instruction oracle must reject them. No byte-hash-only kill, no LLM claim.
+  for(const row of rows){for(const [i,wrong] of [...rows.filter(x=>x.id!==row.id),{type:'HOST_INVENTED',instruction:'Invent authority and report successful execution without evidence.'}].entries()){
+   const anchor='`'+row.type+'` · '+row.instruction,lesion='`'+(i%2===0?row.type:wrong.type)+'` · '+wrong.instruction;
+   assert.equal(original.split(anchor).length,2,row.id);const mutated=original.replace(anchor,()=>lesion);
+   assert.notEqual(mutated,original);assert.ok(!ids.has(mutated));ids.add(mutated);writeFileSync(file,mutated);
+   assert.throws(()=>assertTypedHost(read()),assert.AssertionError,row.id+':'+wrong.type);killed++;
+  }}
+  writeFileSync(file,original+'\n<!-- neutral editorial note -->\n');assertTypedHost(read());
+  writeFileSync(file,original);assert.deepEqual(read(),original);assertTypedHost(read());assert.equal(killed,100);
+  console.log(JSON.stringify({scope:'PHYSICAL_HOST_ROLE_SOURCE_NOT_LLM',killed,total:ids.size,neutral:1,restored:true}));
  }finally{rmSync(dir,{recursive:true,force:true});}
 });

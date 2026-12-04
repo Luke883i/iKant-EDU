@@ -1,52 +1,27 @@
 {
   "schema": "ikant-roadmap-reconciliation/1",
-  "base_head": "395c4a807e15a895cc16ed2b5cd49356bb06d528",
-  "benchmark_blob": "5e5552c4acb7efd608de1d07b48248d23d66a980",
+  "base_head": "0468f34756d6b9c6e75c5ab8abca0da381914c87",
+  "benchmark_blob": "acf964a1c7f1fdd3460fba89a9719f59933f204a",
   "candidate_blob": "acf964a1c7f1fdd3460fba89a9719f59933f204a",
   "source_status": "SESSION_PROPOSAL_REPORTED",
-  "origin": "User requests a finite operational exit from 5.E.7.x and safe contraction, preserving unresolved science and authority.",
+  "origin": "User requests final pre-contraction bootstrap and OneShell UX fine-tuning after PR111, not another cognitive expansion.",
   "authority": "PROPOSAL_ONLY_NO_APPROVAL",
   "relay": "REQUIRED_NOT_ATTESTED",
-  "selected": "BOUNDED_RUNTIME_EXIT",
-  "next_action": "Qualify exact candidate in native CI, then independently review before read-only 6.A consumer audit.",
+  "selected": "BOOTSTRAP_PRESENTATION_FINE_TUNING",
+  "next_action": "Qualify exact candidate in native CI and human Project field test; keep 6.A non-destructive consumer audit as next operational work.",
   "session": {
     "global": [],
     "reticulum": [
       {
         "id": "OPERATIONAL_ENTRY",
-        "next": "6.A",
-        "scope": {
-          "schema": "ikant-bounded-contraction-entry/1",
-          "status": "CANDIDATE_NATIVE_CI_REQUIRED",
-          "base": "395c4a807e15a895cc16ed2b5cd49356bb06d528",
-          "scope": "LOCAL_BOUNDED_BASELINE_NOT_GLOBAL_ACCEPTANCE",
-          "work_next": "6.A",
-          "historical_next": "5.E.7.a",
-          "authority": 0,
-          "external": "BLOCKED_EXTERNAL",
-          "allow_deletion": false,
-          "criteria": [
-            "Shared cognitiveTurn delivers bounded typed and ordinary revision with attributed evidence, stable receipt, no new writer or provider.",
-            "Ordinary verified ingress preserves COMPLETE, local adaptive review and explicit OFF; operator grants remain separate, not product authorization.",
-            "Finite native behavior and physical negative oracles, exact source and handoff, parity, rollback and voting CI on candidate SHA.",
-            "Existing economic and settlement experiments remain reproducible, not independent benefit or automatic ordinary admission.",
-            "6.A consumer audit is read-only; each 6.B absorption must prove own behavioral/causal parity and unknown consumer closure; 7.A requires independent acceptance."
-          ],
-          "residual": [
-            "A01",
-            "R09",
-            "A03",
-            "A07",
-            "I07",
-            "A08",
-            "C08",
-            "A09",
-            "S08",
-            "A05",
-            "A10"
-          ],
-          "rule": "Do not mark historical leaves PASS or advance acceptance by declaration. A safe, non-destructive consumer audit may be prepared without exhaustive historical coverage. Merge and 6.B require independent review of actual native results."
-        }
+        "next": "6.A"
+      },
+      {
+        "id": "BOOTSTRAP_UX",
+        "scope": "Pre-contraction presentation and single-ZIP bootstrap fine-tuning; no cognitive runtime change, no external acceptance.",
+        "positive": "Typed R0-R6 and H0-H2, finite physical source mutations and real local ZIP/Node smoke test.",
+        "negative": "Reject false authority, incorrect role, forged proof and stale or malformed ZIP.",
+        "next": "6.A read-only consumer audit after CI and review."
       }
     ],
     "local": []
@@ -82,6 +57,10 @@
         "fields": []
       },
       {
+        "id": "SESSION_ONLY:RETICULUM:BOOTSTRAP_UX",
+        "fields": []
+      },
+      {
         "id": "REPO_ONLY:RETICULUM:CONVERGENCE_DETAIL",
         "fields": []
       },
@@ -94,8 +73,10 @@
         "fields": []
       },
       {
-        "id": "SESSION_ONLY:RETICULUM:OPERATIONAL_ENTRY",
-        "fields": []
+        "id": "DIFF:RETICULUM:OPERATIONAL_ENTRY",
+        "fields": [
+          "scope"
+        ]
       },
       {
         "id": "REPO_ONLY:RETICULUM:SOURCE_ORACLES",
@@ -164,6 +145,10 @@
         "fields": []
       },
       {
+        "id": "SESSION_ONLY:RETICULUM:BOOTSTRAP_UX",
+        "fields": []
+      },
+      {
         "id": "REPO_ONLY:RETICULUM:CONVERGENCE_DETAIL",
         "fields": []
       },
@@ -174,6 +159,12 @@
       {
         "id": "REPO_ONLY:RETICULUM:LOCAL_DEFERRED",
         "fields": []
+      },
+      {
+        "id": "DIFF:RETICULUM:OPERATIONAL_ENTRY",
+        "fields": [
+          "scope"
+        ]
       },
       {
         "id": "REPO_ONLY:RETICULUM:SOURCE_ORACLES",
@@ -212,298 +203,230 @@
         "fields": []
       }
     ],
-    "source_changes": [
-      "$.roadmap_alignment.convergence.operational_exit"
-    ]
+    "source_changes": []
   },
   "dispositions": [
     {
+      "id": "DIFF:RETICULUM:OPERATIONAL_ENTRY",
+      "action": "KEEP_GAP",
+      "reason": "Preserve the complete canonical benchmark; session proposal addresses only the current bootstrap slice.",
+      "evidence": "Unchanged canonical roadmap and bounded source/target-native presentation tests; external Project review required."
+    },
+    {
       "id": "REPO_ONLY:GLOBAL:K0",
       "action": "KEEP_GAP",
-      "reason": "Historical and global obligations remain unchanged; session scope is bounded runtime consolidation and non-destructive consumer audit.",
-      "evidence": "Canonical operational_exit and original historical AND graph; candidate native CI and independent review required."
+      "reason": "Preserve the complete canonical benchmark; session proposal addresses only the current bootstrap slice.",
+      "evidence": "Unchanged canonical roadmap and bounded source/target-native presentation tests; external Project review required."
     },
     {
       "id": "REPO_ONLY:GLOBAL:K1",
       "action": "KEEP_GAP",
-      "reason": "Historical and global obligations remain unchanged; session scope is bounded runtime consolidation and non-destructive consumer audit.",
-      "evidence": "Canonical operational_exit and original historical AND graph; candidate native CI and independent review required."
+      "reason": "Preserve the complete canonical benchmark; session proposal addresses only the current bootstrap slice.",
+      "evidence": "Unchanged canonical roadmap and bounded source/target-native presentation tests; external Project review required."
     },
     {
       "id": "REPO_ONLY:GLOBAL:K2",
       "action": "KEEP_GAP",
-      "reason": "Historical and global obligations remain unchanged; session scope is bounded runtime consolidation and non-destructive consumer audit.",
-      "evidence": "Canonical operational_exit and original historical AND graph; candidate native CI and independent review required."
+      "reason": "Preserve the complete canonical benchmark; session proposal addresses only the current bootstrap slice.",
+      "evidence": "Unchanged canonical roadmap and bounded source/target-native presentation tests; external Project review required."
     },
     {
       "id": "REPO_ONLY:GLOBAL:K3",
       "action": "KEEP_GAP",
-      "reason": "Historical and global obligations remain unchanged; session scope is bounded runtime consolidation and non-destructive consumer audit.",
-      "evidence": "Canonical operational_exit and original historical AND graph; candidate native CI and independent review required."
+      "reason": "Preserve the complete canonical benchmark; session proposal addresses only the current bootstrap slice.",
+      "evidence": "Unchanged canonical roadmap and bounded source/target-native presentation tests; external Project review required."
     },
     {
       "id": "REPO_ONLY:GLOBAL:K4",
       "action": "KEEP_GAP",
-      "reason": "Historical and global obligations remain unchanged; session scope is bounded runtime consolidation and non-destructive consumer audit.",
-      "evidence": "Canonical operational_exit and original historical AND graph; candidate native CI and independent review required."
+      "reason": "Preserve the complete canonical benchmark; session proposal addresses only the current bootstrap slice.",
+      "evidence": "Unchanged canonical roadmap and bounded source/target-native presentation tests; external Project review required."
     },
     {
       "id": "REPO_ONLY:GLOBAL:K5",
       "action": "KEEP_GAP",
-      "reason": "Historical and global obligations remain unchanged; session scope is bounded runtime consolidation and non-destructive consumer audit.",
-      "evidence": "Canonical operational_exit and original historical AND graph; candidate native CI and independent review required."
+      "reason": "Preserve the complete canonical benchmark; session proposal addresses only the current bootstrap slice.",
+      "evidence": "Unchanged canonical roadmap and bounded source/target-native presentation tests; external Project review required."
     },
     {
       "id": "REPO_ONLY:LOCAL:ADAPTIVE_ADMISSION",
       "action": "KEEP_GAP",
-      "reason": "Historical and global obligations remain unchanged; session scope is bounded runtime consolidation and non-destructive consumer audit.",
-      "evidence": "Canonical operational_exit and original historical AND graph; candidate native CI and independent review required."
+      "reason": "Preserve the complete canonical benchmark; session proposal addresses only the current bootstrap slice.",
+      "evidence": "Unchanged canonical roadmap and bounded source/target-native presentation tests; external Project review required."
     },
     {
       "id": "REPO_ONLY:LOCAL:ARCHITECTURAL_CONTRACTION",
       "action": "KEEP_GAP",
-      "reason": "Historical and global obligations remain unchanged; session scope is bounded runtime consolidation and non-destructive consumer audit.",
-      "evidence": "Canonical operational_exit and original historical AND graph; candidate native CI and independent review required."
+      "reason": "Preserve the complete canonical benchmark; session proposal addresses only the current bootstrap slice.",
+      "evidence": "Unchanged canonical roadmap and bounded source/target-native presentation tests; external Project review required."
     },
     {
       "id": "REPO_ONLY:LOCAL:COGNITIVE_CONTINUITY",
       "action": "KEEP_GAP",
-      "reason": "Historical and global obligations remain unchanged; session scope is bounded runtime consolidation and non-destructive consumer audit.",
-      "evidence": "Canonical operational_exit and original historical AND graph; candidate native CI and independent review required."
+      "reason": "Preserve the complete canonical benchmark; session proposal addresses only the current bootstrap slice.",
+      "evidence": "Unchanged canonical roadmap and bounded source/target-native presentation tests; external Project review required."
     },
     {
       "id": "REPO_ONLY:LOCAL:COGNITIVE_UTILITY",
       "action": "KEEP_GAP",
-      "reason": "Historical and global obligations remain unchanged; session scope is bounded runtime consolidation and non-destructive consumer audit.",
-      "evidence": "Canonical operational_exit and original historical AND graph; candidate native CI and independent review required."
+      "reason": "Preserve the complete canonical benchmark; session proposal addresses only the current bootstrap slice.",
+      "evidence": "Unchanged canonical roadmap and bounded source/target-native presentation tests; external Project review required."
     },
     {
       "id": "REPO_ONLY:LOCAL:DIALOGUE_ABSTRACTION",
       "action": "KEEP_GAP",
-      "reason": "Historical and global obligations remain unchanged; session scope is bounded runtime consolidation and non-destructive consumer audit.",
-      "evidence": "Canonical operational_exit and original historical AND graph; candidate native CI and independent review required."
+      "reason": "Preserve the complete canonical benchmark; session proposal addresses only the current bootstrap slice.",
+      "evidence": "Unchanged canonical roadmap and bounded source/target-native presentation tests; external Project review required."
     },
     {
       "id": "REPO_ONLY:LOCAL:EPISTEMIC_REVISION",
       "action": "KEEP_GAP",
-      "reason": "Historical and global obligations remain unchanged; session scope is bounded runtime consolidation and non-destructive consumer audit.",
-      "evidence": "Canonical operational_exit and original historical AND graph; candidate native CI and independent review required."
+      "reason": "Preserve the complete canonical benchmark; session proposal addresses only the current bootstrap slice.",
+      "evidence": "Unchanged canonical roadmap and bounded source/target-native presentation tests; external Project review required."
     },
     {
       "id": "REPO_ONLY:LOCAL:OPERATIONAL_DELIVERY",
       "action": "KEEP_GAP",
-      "reason": "Historical and global obligations remain unchanged; session scope is bounded runtime consolidation and non-destructive consumer audit.",
-      "evidence": "Canonical operational_exit and original historical AND graph; candidate native CI and independent review required."
+      "reason": "Preserve the complete canonical benchmark; session proposal addresses only the current bootstrap slice.",
+      "evidence": "Unchanged canonical roadmap and bounded source/target-native presentation tests; external Project review required."
     },
     {
       "id": "REPO_ONLY:RETICULUM:AUDIT4",
       "action": "KEEP_GAP",
-      "reason": "Historical and global obligations remain unchanged; session scope is bounded runtime consolidation and non-destructive consumer audit.",
-      "evidence": "Canonical operational_exit and original historical AND graph; candidate native CI and independent review required."
+      "reason": "Preserve the complete canonical benchmark; session proposal addresses only the current bootstrap slice.",
+      "evidence": "Unchanged canonical roadmap and bounded source/target-native presentation tests; external Project review required."
     },
     {
       "id": "REPO_ONLY:RETICULUM:CONVERGENCE_DETAIL",
       "action": "KEEP_GAP",
-      "reason": "Historical and global obligations remain unchanged; session scope is bounded runtime consolidation and non-destructive consumer audit.",
-      "evidence": "Canonical operational_exit and original historical AND graph; candidate native CI and independent review required."
+      "reason": "Preserve the complete canonical benchmark; session proposal addresses only the current bootstrap slice.",
+      "evidence": "Unchanged canonical roadmap and bounded source/target-native presentation tests; external Project review required."
     },
     {
       "id": "REPO_ONLY:RETICULUM:GLOBAL_STOP",
       "action": "KEEP_GAP",
-      "reason": "Historical and global obligations remain unchanged; session scope is bounded runtime consolidation and non-destructive consumer audit.",
-      "evidence": "Canonical operational_exit and original historical AND graph; candidate native CI and independent review required."
+      "reason": "Preserve the complete canonical benchmark; session proposal addresses only the current bootstrap slice.",
+      "evidence": "Unchanged canonical roadmap and bounded source/target-native presentation tests; external Project review required."
     },
     {
       "id": "REPO_ONLY:RETICULUM:LOCAL_DEFERRED",
       "action": "KEEP_GAP",
-      "reason": "Historical and global obligations remain unchanged; session scope is bounded runtime consolidation and non-destructive consumer audit.",
-      "evidence": "Canonical operational_exit and original historical AND graph; candidate native CI and independent review required."
+      "reason": "Preserve the complete canonical benchmark; session proposal addresses only the current bootstrap slice.",
+      "evidence": "Unchanged canonical roadmap and bounded source/target-native presentation tests; external Project review required."
     },
     {
       "id": "REPO_ONLY:RETICULUM:SOURCE_ORACLES",
       "action": "KEEP_GAP",
-      "reason": "Historical and global obligations remain unchanged; session scope is bounded runtime consolidation and non-destructive consumer audit.",
-      "evidence": "Canonical operational_exit and original historical AND graph; candidate native CI and independent review required."
+      "reason": "Preserve the complete canonical benchmark; session proposal addresses only the current bootstrap slice.",
+      "evidence": "Unchanged canonical roadmap and bounded source/target-native presentation tests; external Project review required."
     },
     {
       "id": "REPO_ONLY:RETICULUM:TYPED_AND",
       "action": "KEEP_GAP",
-      "reason": "Historical and global obligations remain unchanged; session scope is bounded runtime consolidation and non-destructive consumer audit.",
-      "evidence": "Canonical operational_exit and original historical AND graph; candidate native CI and independent review required."
+      "reason": "Preserve the complete canonical benchmark; session proposal addresses only the current bootstrap slice.",
+      "evidence": "Unchanged canonical roadmap and bounded source/target-native presentation tests; external Project review required."
     },
     {
-      "id": "SESSION_ONLY:RETICULUM:OPERATIONAL_ENTRY",
-      "action": "UPDATE_REPOSITORY",
-      "reason": "Add the bounded work entry without promoting any historical acceptance leaf.",
-      "evidence": "Canonical operational_exit and original historical AND graph; candidate native CI and independent review required."
+      "id": "SESSION_ONLY:RETICULUM:BOOTSTRAP_UX",
+      "action": "KEEP_GAP",
+      "reason": "This scoped slice is a one-off preparation, not a new canonical phase or gate.",
+      "evidence": "Unchanged canonical roadmap and bounded source/target-native presentation tests; external Project review required."
     }
   ],
-  "source_decisions": [
-    {
-      "path": "$.roadmap_alignment.convergence.operational_exit",
-      "reason": "Explicitly separate safe engineering work from historical cognitive acceptance.",
-      "evidence": "Core typed revision, finite 100 case native behavior matrix and scope guard negative oracles."
-    }
-  ],
+  "source_decisions": [],
   "convergence_trace": {
     "schema": "ikant-roadmap-convergence-trace/1",
-    "base_head": "395c4a807e15a895cc16ed2b5cd49356bb06d528",
-    "previous_packet": "2290321678ac38ebfa8547460d43f631a0e5a459",
+    "base_head": "0468f34756d6b9c6e75c5ab8abca0da381914c87",
+    "previous_packet": "1a39c47332e8f345d3378ac5a6d8a636ca89220e",
     "before_next": "ADAPTIVE_CONVERGENCE",
     "changes": [
       {
         "path": ".github/workflows/recurrent-integral.yml",
-        "before": "100644 blob 79c2c32b1f017deee51cf47d9959dcdf296a7b31",
-        "after": "100644 blob 8323f14c72969317e72e03e59674d12b2ff16c5c"
-      },
-      {
-        "path": "contracts/canonical-roadmap.json",
-        "before": "100644 blob 5e5552c4acb7efd608de1d07b48248d23d66a980",
-        "after": "100644 blob acf964a1c7f1fdd3460fba89a9719f59933f204a"
+        "before": "100644 blob 8323f14c72969317e72e03e59674d12b2ff16c5c",
+        "after": "100644 blob 70548bef55d80fb5fc1b3c8d8d4032f998f8d0f4"
       },
       {
         "path": "contracts/documentation-reader-dod.json",
-        "before": "100644 blob 57b5dc92fd753d4f12a97dad57e6942d1b27b53e",
-        "after": "100644 blob 3ce097d9ae95107061d8646e8d43d6b32bf77024"
-      },
-      {
-        "path": "contracts/functional-access.json",
-        "before": "100644 blob 2822802a3d5f601e8cec18f2ea0ae75f7550866b",
-        "after": "100644 blob 0e54bc4d766a95ac590055c47fe6a39b2de2872d"
-      },
-      {
-        "path": "contracts/knowledge-triangle.json",
-        "before": "100644 blob 4a85da3b89ba85344ebcf44ba9646a1fc267ee06",
-        "after": "100644 blob fe043be07f8aa90b5a56bb058473572fd856d806"
+        "before": "100644 blob 3ce097d9ae95107061d8646e8d43d6b32bf77024",
+        "after": "100644 blob 6cf56f41430876692bc5f920af5c7c198df5d0e6"
       },
       {
         "path": "contracts/repository-simplification-decisions.json",
-        "before": "100644 blob df115be031803f3f45223b30627b85a6676b228d",
-        "after": "100644 blob babbd38fc60c7300f0c8f90a182f4dadb20b2719"
+        "before": "100644 blob babbd38fc60c7300f0c8f90a182f4dadb20b2719",
+        "after": "100644 blob 500c74d7c564388193aab3a202eccfad626539ae"
       },
       {
-        "path": "contracts/surface-unification.json",
-        "before": "100644 blob cc32562496689436d2b3f67c1969cdfac507673c",
-        "after": "100644 blob 4a396ba2c82a498d3f1e9bab3bd0ad9559eef9d3"
+        "path": "project/INSTALL_SESSION_CHAT.md",
+        "before": "100644 blob 0ee245e8924794a9122c52ee7ad755d38b4375ec",
+        "after": "100644 blob a8a5dda30718a0bdad0a456a753243cf383393e2"
       },
       {
-        "path": "docs/ROADMAP.md",
-        "before": "100644 blob 2cbf76c3ace11419c32a6a752d3845f9781c3bf2",
-        "after": "100644 blob 96cee3a8de01389159dd95f55a20068ce4d4495b"
+        "path": "project/ONESHELL_PRESENTATION.md",
+        "before": "100644 blob f307b984a67ff570ee01e98031be0fee41e49d85",
+        "after": "100644 blob c481aa0f4b4356ec3c56c1767534e9208bccbcf8"
       },
       {
-        "path": "scripts/adaptive-local-adoption.mjs",
-        "before": "100644 blob aaccf4888a277bbbfb4bcf29f63d4e769517543b",
-        "after": "100644 blob b932b18a6d9595ebb8f98574b7100cdc15d82c5b"
-      },
-      {
-        "path": "scripts/adaptive-recurrent-learning.mjs",
-        "before": "100644 blob 5990130246a69df69a26a2b9e3433629eb609a16",
-        "after": "100644 blob cfe29c3008d05488d2b670254d341a02173795f9"
-      },
-      {
-        "path": "scripts/decision-control-contract-check.mjs",
-        "before": "100644 blob 245f79015ceb6310d748c238327d90263fda1f2e",
-        "after": "100644 blob d9f21c0d18ea7c90ed09f35bceaae957cec13c70"
-      },
-      {
-        "path": "scripts/recurrent-integral-completion.mjs",
-        "before": "100644 blob 3a6d9795765b26e5f6ecd516d0db5e1860fad397",
-        "after": "100644 blob 69a949ccbdb8d9f409dbb6f3a7c9e31a37e5a7b4"
-      },
-      {
-        "path": "scripts/roadmap-alignment.mjs",
-        "before": "100644 blob d9c19d50dcd37e2a6597528c4f2c21dde071364c",
-        "after": "100644 blob 128f916721e4991ff6040dc326b2ed5816106fa3"
-      },
-      {
-        "path": "src/cognitive-backlog.mjs",
-        "before": "100644 blob bacd8d1f81687da1110dc7d0fe86a8224472ddd2",
-        "after": "100644 blob 1d746592479e14bf745e11d4bc8f49bf5db28064"
-      },
-      {
-        "path": "src/core.mjs",
-        "before": "100644 blob be1961ab4050ec8cc2fe3a7ecfa1979de4f2fb75",
-        "after": "100644 blob 9bc336ecad246b5b796473b8ca111f0d11aad192"
-      },
-      {
-        "path": "test/adaptive-local-adoption.test.mjs",
-        "before": "100644 blob 6acde878670e7c745a00e4b0de336fcbf0ad0ee5",
-        "after": "100644 blob cd315c651c96a5da0950b04d935a047fd95102b6"
+        "path": "project/PROMPT.md",
+        "before": "100644 blob b67937013b5c5fb4a7bbb94aa15f040afa6ac1b8",
+        "after": "100644 blob 61a9b03a2a3f6e8b15c7c564a2622a032c677cc9"
       },
       {
         "path": "test/adaptive-strategy.test.mjs",
-        "before": "100644 blob 44154939168ea60a9407edc2278b3b9ba9808109",
-        "after": "100644 blob 008bcc1bf831098256b27062e75e6610fb29672d"
+        "before": "100644 blob 008bcc1bf831098256b27062e75e6610fb29672d",
+        "after": "100644 blob 7a9be45d2edd0809c18d9ea24070a1769e1e2381"
       },
       {
         "path": "test/adaptive-utility-measurement.test.mjs",
-        "before": "100644 blob 3ca63f195a9b217891ff2e42d0b679f377d12b20",
-        "after": "100644 blob 9bd550af8f83b94f96cb7f525d9413b3b581aea6"
+        "before": "100644 blob 9bd550af8f83b94f96cb7f525d9413b3b581aea6",
+        "after": "100644 blob 51b4617547f4be8c1a05d4327571fd955bb65b99"
       },
       {
-        "path": "test/counterfactual-epistemic-revision.test.mjs",
-        "before": "100644 blob eca34b7282ce073d8c796f46b4abacd08a0e77e2",
-        "after": "100644 blob 28accc35c49a0d31604b61550d17b2074e462004"
-      },
-      {
-        "path": "test/decision-control-contract.test.mjs",
-        "before": "100644 blob 3e773d0685b1518ecec6c1b59102e76170cd8361",
-        "after": "100644 blob c0e7774323f5e25d75d3d2ee70b9bec8ac2a5e61"
-      },
-      {
-        "path": "test/interdomain-transfer.test.mjs",
-        "before": "100644 blob 99f660b9162a53ea19b9b21c61b15af93d2dbc12",
-        "after": "100644 blob 178667c2a82a01084229e3f0594af48a3812597f"
+        "path": "test/central-self-handoff-coherence.test.mjs",
+        "before": "100644 blob 40e49397d347ec2b665109d6bbab3d3f9766874c",
+        "after": "100644 blob 84a8cacc0bd1b9576ac6fa3fb3663bb8dda40d2c"
       },
       {
         "path": "test/repository-simplification-contract.test.mjs",
-        "before": "100644 blob 88db8e152341606fe1d7d4cc98f88125452a1c17",
-        "after": "100644 blob 3b61e245f9c776f221cd4f8d49418f5dd5b22231"
+        "before": "100644 blob 3b61e245f9c776f221cd4f8d49418f5dd5b22231",
+        "after": "100644 blob a5e48c5cc212342543d817888be00cedc052d363"
       },
       {
-        "path": "test/roadmap-alignment.test.mjs",
-        "before": "100644 blob a33a6e0891b780393fd3731b504fc630abc32af3",
-        "after": "100644 blob 88bd9fb86f0eb72df6266a039a75da8d1c320646"
+        "path": "test/session-handoff.test.mjs",
+        "before": "100644 blob 85de323e5ef261e3097b3919617ed64d763bfbf8",
+        "after": "100644 blob 06d85464261d0ae240f1419b2edb3612699367df"
       }
     ],
     "after_next": "ADAPTIVE_CONVERGENCE",
     "decision": "KEEP",
-    "intent": "Bound the implementation baseline; reuse cognitive owners and preserve evidence, permissions and external acceptance.",
-    "before_assessment": "PR110 merged, exact candidate tree and 21/21 prior candidate workflow results; typed counterfactual absent and historical coverage incomplete.",
-    "after_assessment": "Shared core typed revision and shared adaptive parser are implemented. Local selected native 7/7 including 100 reticula and work-entry rejection controls; broader native and authentic history replay required. No historical leaf promoted; 6.A read-only work proposed. Follow-up e75689c1df65: GitHub CI failures identify native revision admission and stale physical source consumers. Native revision now verifies typed positive controls and rejects unsupported syntax; 11/11 physical revision lesions killed, count instrumentation and restoration pass. SIMPLIFY 01/02/02B/06 checks consume exact runtime successor epoch, without changing historical objects or allowing arbitrary source. Local simplification suite 39/57 passed, 18 require missing authentic Git objects. No core modification in this repair; full candidate CI pending. Follow-up e4dec687491b: authentic recurrent integral CI restored. Multiple source-consumer workflows now expose the direct historical pin for test/adaptive-local-adoption.test.mjs, shared by four adaptive contracts. Authentic main readback confirms 6acde878670e7c745a00e4b0de336fcbf0ad0ee5; the candidate is cd315c651c96a5da0950b04d935a047fd95102b6. Resolve this exact runtime successor in the existing historical pin helper; six local SIMPLIFY oracles pass, four pin projections agree, full authentic historical replay pending. No runtime or authority change.",
-    "next_action": "Qualify exact SHA in native CI; then 6.A audit, no deletion; per-owner causal and consumer closure before 6.B.",
-    "rollback": "Revert candidate source, active bindings and roadmap together; preserve existing StateVault schema and all historic epochs.",
+    "intent": "Remove boot ambiguity and make the Host presentation hierarchy explicit without changing cognitive runtime or introducing another owner.",
+    "before_assessment": "PR111 merged; authenticated main tree equals prior candidate. Existing OneShell rows and install guide were verified but boot stage choice and typed micro-prompts were not explicit.",
+    "after_assessment": "Local exact-tree reconstruction: existing presentation owner now has seven typed rows and three ordered boot states, updated bilingual verifier introduction, one-ZIP closure, 100/100 physical role/instruction source counterexamples rejected, neutral edit preserved. Selected inherited presentation, source-integrity and ZIP/Node tests pass; authentic Git history and native candidate CI still required. No claim of real ChatGPT Project compliance or measured human UX gain.",
+    "next_action": "Qualify voting CI on candidate SHA and independently observe real installed Project rendering; continue 6.A read-only audit without an additional phase.",
+    "rollback": "Revert this slice as one commit, restoring three setup files, exact source pins, native tests and generated receipt; regenerate the current HEAD handoff. No state migration.",
     "falsifiers": [
       {
-        "hypothesis": "Typed revision preserves attributed behavior and does not change durable evidence.",
-        "counterexample": "Remove relation licensing or source withdrawal; compare independent graph path and actual state/receipt.",
-        "oracle": "test/interdomain-transfer.test.mjs finite 100 cases and OFF control",
+        "hypothesis": "Typed row and boot micro-prompts preserve source-level responsibility and route separation.",
+        "counterexample": "Swap ten distinct responsibilities or substitute instruction while retaining type; 100 actual temporary source changes.",
+        "oracle": "K2H SETUP typed Host storyboard: 100 physical semantic role/dispatch mutations, neutral control",
         "status": "PASS_SCOPED"
       },
       {
-        "hypothesis": "Bounded entry cannot grant authority or close historical leaves.",
-        "counterexample": "Try deletion, 6.B, authority, removed residual, external grant and status promotion.",
-        "oracle": "test/roadmap-alignment.test.mjs bounded entry rejection",
+        "hypothesis": "The independently verified single archive delivers new metadata and original local Node answer without extra turn.",
+        "counterexample": "Stale HEAD, bad digest, missing or malformed intro, repeated request ID.",
+        "oracle": "K2H SETUP intro and Revision handoff native tests",
         "status": "PASS_SCOPED"
       },
       {
-        "hypothesis": "Historical pins and native full suite remain valid on authentic checkout.",
-        "counterexample": "Replay source transitions and full voting workflow on exact successor.",
-        "oracle": "GitHub Actions native CI",
-        "status": "NOT_RUN"
-      },
-      {
-        "hypothesis": "Runtime successor preserves native revision admission and exact-byte physical checks.",
-        "counterexample": "Unsupported relation syntax, source mutation, consent or revision lesion; retain original historical pins and restore physical preimage.",
-        "oracle": "Revision native/physical; SIMPLIFY 01/02/02B/06 native source oracles",
+        "hypothesis": "Prior exact-source epochs remain immutable, with every affected consumer bound to exact new bytes.",
+        "counterexample": "Mutated source pin, unmodified object drift, permission or missing row.",
+        "oracle": "SIMPLIFY 01/02/02B/06 and Bootstrap presentation successor; authentic historical replay pending",
         "status": "PASS_SCOPED"
       },
       {
-        "hypothesis": "Unchanged historical adaptive pin must bind the exact current successor without rewriting history.",
-        "counterexample": "Direct comparison of historical adaptive-local-adoption test blob with intentionally changed current blob fails for four contracts.",
-        "oracle": "verifyNavigationHistoricalPin and four inherited adaptive historical contracts; exact predecessor readback",
-        "status": "PASS_SCOPED"
+        "hypothesis": "Real ChatGPT follows installed prompt and graphical storyboard with no extra user friction.",
+        "counterexample": "Actual first question lost, extra ZIP requested, altered A or unavailable logo in real Project.",
+        "oracle": "Independent installed Project desktop/mobile and first-turn witness",
+        "status": "BLOCKED_EXTERNAL"
       }
     ],
     "external": "BLOCKED_EXTERNAL",
