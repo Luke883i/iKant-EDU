@@ -4016,7 +4016,7 @@
         "path": "contracts/documentation-reader-dod.json",
         "baseline_blob_sha": "1f3b002850623a6ffd7561f7c8c90b96d4bb216a",
         "previous_active_blob_sha": "44d5b23f3d1425ff2203271affb2e245c95b5110",
-        "allowed_blob_sha": "36e4ce429b0f3b6ec510cbc870854e0a828453e3",
+        "allowed_blob_sha": "0bf70f582187fcf9e69d56ea0834e226660bdc9c",
         "reason": "Exact 5.E.7 local activation and verified handoff successor; preserve prior source epochs and no new authority."
       },
       {
