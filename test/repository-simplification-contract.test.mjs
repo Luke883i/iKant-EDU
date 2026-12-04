@@ -1076,7 +1076,9 @@ test('Strategy reassessment successor binds epochs and preserves unresolved clos
  assert.equal(seen.size,12);assert.equal(p.leaves.find(x=>x.id==='R10').status,'OPEN');assert.equal(p.leaves.find(x=>x.id==='R11').status,'OPEN');
  const route=JSON.parse(read('contracts/canonical-roadmap.json')).roadmap_alignment.convergence;assert.equal(route.next,'ADAPTIVE_CONVERGENCE');assert.equal(route.route.find(x=>x.id==='ADAPTIVE_CONVERGENCE').status,'PROPOSED');const priorRoadmap=spawnSync('git',['show','4874dd61597d1ca70e28f6b622dbb7b1f1f2c355:contracts/canonical-roadmap.json'],{cwd:ROOT,encoding:'utf8'});assert.equal(priorRoadmap.status,0);
  const priorRoute=JSON.parse(priorRoadmap.stdout).roadmap_alignment.convergence;assert.match(priorRoute.route.find(x=>x.id==='ARCHITECTURAL_CONTRACTION').exit,/canonical documentation and bidirectional engineering-governance PR/);
- const contraction=route.route.find(x=>x.id==='ARCHITECTURAL_CONTRACTION');assert.equal(contraction.status,'CONTINUOUS');assert.match(contraction.exit,/documentation-reader-dod\.json/);assert.match(contraction.exit,/no contraction authorized/);
+ const activationRoute=JSON.parse(auditGit('show','5e93748bb7df72ad139a44421c35497981d42a7f:contracts/canonical-roadmap.json')).roadmap_alignment.convergence;
+ const audit=route.integration_qualification.semantic_audit;assert.deepEqual(historicalContractionErrors(activationRoute,route,audit),[]);
+ for(const edit of [a=>a.authority=1,a=>a.replan.nodes.find(x=>x.id==='7.A').needs=['6.C'],a=>a.replan.nodes.find(x=>x.id==='7.A').status='PASS_SCOPED',a=>a.limits=[]]){const bad=structuredClone(audit);edit(bad);assert.ok(historicalContractionErrors(activationRoute,route,bad).length);}
  const reader=JSON.parse(read('contracts/documentation-reader-dod.json'));assert.equal(reader.current_result,'BLOCKED_EXTERNAL');assert.equal(reader.semantic_governance.logic,'SOURCE AND TARGET_RUNTIME AND EXTERNAL');assert.equal(reader.semantic_governance.external,'BLOCKED_EXTERNAL');assert.equal(route.global_first_open,'K1.REVIEW');
  assert.equal(p.observed_source_probes.cases,6561);assert.equal(p.observed_source_probes.original_mismatches,0);assert.equal(p.native_candidate_plan.status,'NOT_RUN');
 });
@@ -1247,4 +1249,52 @@ test('5.E.7.a audit rejects false coverage, route promotion and contraction bypa
  const attacks=[[x=>x.rows.pop(),'AUDIT_COVERAGE'],[x=>x.rows.push(x.rows[0]),'AUDIT_COVERAGE'],[x=>x.rows.find(r=>r.pr===97).route='CORE','AUDIT_ROUTE:97'],[x=>x.rows.find(r=>r.pr===81).reuse='KEEP_CORE','AUDIT_ROUTE:81'],[x=>x.authority=1,'AUDIT_AUTHORITY_OR_SCOPE'],[x=>x.merged_inventory.older_unreconciled=0,'AUDIT_INVENTORY'],[x=>x.leaves.find(l=>l.id==='R09').status='PASS_SCOPED','AUDIT_OPEN'],[x=>x.replan.nodes.find(n=>n.id==='7.A').needs=['5.E.7.e'],'AUDIT_DEPENDENCY:7.A:6.C'],[x=>x.replan.nodes.find(n=>n.id==='7.A').status='PASS_SCOPED','AUDIT_FINAL_BOUNDARY'],[x=>x.additional_witnesses.pop(),'AUDIT_HANDOFF']];
  for(const [edit,expected] of attacks){const bad=structuredClone(a);edit(bad);assert.ok(recentAuditErrors(bad).includes(expected),expected);}
  assert.deepEqual(recentAuditErrors(Object.fromEntries(Object.entries(a).reverse())),[],'neutral key order');
+});
+
+function fullMergeHistoryErrors(records,expected,base){
+ const errors=[],ids=[],seen=new Set();
+ if(!Array.isArray(records)||!records.length||records[0]?.[0]!==base)return ['AUDIT_HISTORY_HEAD'];
+ for(let i=0;i<records.length;i++){
+  const [sha,parentText,subject]=records[i],parents=parentText?parentText.split(' '):[];
+  if(!/^[a-f0-9]{40}$/.test(sha)||seen.has(sha)||parents.some(p=>!/^[a-f0-9]{40}$/.test(p))||new Set(parents).size!==parents.length)errors.push('AUDIT_HISTORY_OBJECT');
+  seen.add(sha);
+  if(i===records.length-1){if(parents.length!==0)errors.push('AUDIT_HISTORY_ROOT');continue;}
+  if(parents.length!==2||parents[0]!==records[i+1][0])errors.push('AUDIT_HISTORY_CHAIN');
+  const m=/^Merge pull request #(\d+) from /.exec(subject);if(!m)errors.push('AUDIT_HISTORY_SUBJECT');else ids.push(Number(m[1]));
+ }
+ if(new Set(ids).size!==ids.length||JSON.stringify([...ids].sort((a,b)=>a-b))!==JSON.stringify([...expected].sort((a,b)=>a-b)))errors.push('AUDIT_HISTORY_COVERAGE');
+ return [...new Set(errors)];
+}
+function historicalContractionErrors(previous,current,audit){
+ const old=previous.route.find(x=>x.id==='ARCHITECTURAL_CONTRACTION'),now=current.route.find(x=>x.id==='ARCHITECTURAL_CONTRACTION'),nodes=new Map(audit.replan.nodes.map(x=>[x.id,x])),errors=[];
+ if(old?.status!=='CONTINUOUS'||!/documentation-reader-dod\.json/.test(old.exit)||!/no contraction authorized/.test(old.exit))errors.push('HISTORICAL_CONTRACTION');
+ if(now?.status!=='CONTINUOUS'||audit.authority!==0||audit.external!=='BLOCKED_EXTERNAL'||!audit.limits.some(x=>x.includes('no grant, core change, archival or deletion')))errors.push('CURRENT_CONTRACTION_AUTHORITY');
+ for(const [id,dep] of [['6.A','5.E.7.e'],['6.B','6.A'],['6.C','6.B'],['6.D','6.C'],['7.A','6.C'],['7.A','6.D']])if(!nodes.get(id)?.needs.includes(dep))errors.push('CURRENT_CONTRACTION_ORDER:'+id+':'+dep);
+ if(nodes.get('7.A')?.status!=='BLOCKED_EXTERNAL'||nodes.get('7.B')?.status!=='BLOCKED_EXTERNAL')errors.push('CURRENT_CONTRACTION_ACCEPTANCE');
+ return errors;
+}
+test('5.E.7.a complete first-parent lineage and older source delta inventory without semantic promotion',()=>{
+ const q=JSON.parse(read('contracts/canonical-roadmap.json')).roadmap_alignment.convergence.integration_qualification,a=q.semantic_audit;
+ assert.equal(auditGit('rev-parse','--is-shallow-repository').trim(),'false','AUTHENTIC_HISTORY_REQUIRED');
+ const records=auditGit('log','--first-parent','--format=%H%x00%P%x00%s',a.base).trimEnd().split('\n').map(l=>l.split('\0'));
+ const expected=[...q.merge_inventory.groups.flatMap(x=>x.prs),107];
+ assert.deepEqual(fullMergeHistoryErrors(records,expected,a.base),[]);assert.equal(records.length,102);
+ assert.deepEqual(records.slice(0,30).map(x=>x[0]),a.rows.map(r=>r.merge).reverse());
+ for(const edit of [x=>x.pop(),x=>x[0][1]=x[2][0]+' '+x[0][1].split(' ')[1],x=>x[1][2]=x[0][2],x=>x[1][0]=x[0][0]]){const bad=structuredClone(records);edit(bad);assert.ok(fullMergeHistoryErrors(bad,expected,a.base).length);}
+ const older=records.slice(30,-1);assert.equal(older.length,71);
+ const current=new Map(auditGit('ls-tree','-r','-z',a.base).split('\0').filter(Boolean).map(row=>{const i=row.indexOf('\t');return [row.slice(i+1),row.slice(0,i)];}));
+ const counts={olderMerges:older.length,transitions:0,sameBlobAtBase:0,successorReview:0,absentAtBase:0};
+ for(const [sha,parents] of older){
+  const delta=auditGit('diff-tree','--no-commit-id','-r','--raw','--no-abbrev','--no-renames','-z',parents.split(' ')[0],sha).split('\0').filter(Boolean);
+  assert.ok(delta.length>0&&delta.length%2===0,'AUDIT_DELTA:'+sha);const paths=new Set();
+  for(let i=0;i<delta.length;i+=2){
+   const m=/^:(\d{6}) (\d{6}) ([0-9a-f]{40}) ([0-9a-f]{40}) ([ADMT])$/.exec(delta[i]),path=delta[i+1];
+   assert.ok(m&&!paths.has(path),'AUDIT_DELTA_RECORD:'+sha+':'+path);paths.add(path);counts.transitions++;
+   const atBase=current.get(path);
+   if(!atBase)counts.absentAtBase++;else if(atBase.endsWith(' '+m[4]))counts.sameBlobAtBase++;else counts.successorReview++;
+  }
+ }
+ assert.equal(counts.transitions,counts.sameBlobAtBase+counts.successorReview+counts.absentAtBase);assert.ok(counts.transitions>older.length);
+ assert.equal(a.leaves.find(x=>x.id==='R09').status,'OPEN');assert.equal(q.leaves.find(x=>x.id==='A01').status,'OPEN');assert.equal(q.leaves.find(x=>x.id==='A03').status,'PARTIAL');
+ console.log('SEMANTIC_LINEAGE_OLDER_SOURCE_ONLY '+JSON.stringify(counts));
 });
