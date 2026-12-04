@@ -330,7 +330,7 @@
     "decision": "KEEP",
     "intent": "D6 verified handoff, prompt and OneShell continuity, minimal canonical introduction; D7 reject false wave promotion. Preserve D1-D5 and external obligations.",
     "before_assessment": "PR109 candidate 20/20 green; seven V3 preimages match main, but cognitive integration and exhaustive historical semantic coverage remain open. The former selector allowed 6.A if all five node statuses changed while necessary leaves remained open.",
-    "after_assessment": "Exact tested prompt, storyboard, guide, verifier and handoff-test blobs match remote candidate. Node 22.16 local reconstructed snapshot: 40/40 selected inherited prompt and Host contract tests, 7/7 selected handoff native tests, including extraction and original Node turn/retry. Seven physical setup-file lesions, four coherently repacked archive perturbations and stale/digest negatives rejected. One initial prompt regression restored. Extracted candidate selector V8 on actual canonical data rejects status-only promotion and 14 individually opened required leaves; complete declared fixture advances, not proof of actual cognition. Native history, exact successor CI and census pending; no productive core change or A01/A03/A07/A08/A09 closure. Host installation and independent review remain external. Follow-up: authentic Conversation Handoff Package build and downloaded verification succeeded on 52ad725; Recurrent Integral Cognition Assurance failed its exact successor contract check. Reconciled all 17 nonhistorical utility pins against authenticated predecessor and candidate trees, preserved old epoch checks, added the exact verified-handoff successor check in the existing workflow. Native replay of the correction pending. Architecture receipt reported by native runner 47376847488 is refreshed; successor rerun remains required.",
+    "after_assessment": "Exact tested prompt, storyboard, guide, verifier and handoff-test blobs match remote candidate. Node 22.16 local reconstructed snapshot: 40/40 selected inherited prompt and Host contract tests, 7/7 selected handoff native tests, including extraction and original Node turn/retry. Seven physical setup-file lesions, four coherently repacked archive perturbations and stale/digest negatives rejected. One initial prompt regression restored. Extracted candidate selector V8 on actual canonical data rejects status-only promotion and 14 individually opened required leaves; complete declared fixture advances, not proof of actual cognition. Native history, exact successor CI and census pending; no productive core change or A01/A03/A07/A08/A09 closure. Host installation and independent review remain external. Follow-up: authentic Conversation Handoff Package build and downloaded verification succeeded on 52ad725; Recurrent Integral Cognition Assurance failed its exact successor contract check. Reconciled all 17 nonhistorical utility pins against authenticated predecessor and candidate trees, preserved old epoch checks, added the exact verified-handoff successor check in the existing workflow. Native replay of the correction pending. Architecture receipt reported by native runner 47376847488 is refreshed; successor rerun remains required. Follow-up: 5050efa authentic recurrent assurance succeeds; other assurance workflows expose two unbound historical recurrent-workflow transitions and stale adaptive source pins. Exact current-tree projection of the inherited 315-object source validator returned two drift errors before, zero after the explicit successor binding. Projection is not native execution. Preserve all old hashes, require exact predecessor readback in both adaptive source oracles. Full native replay pending; no claim of cognitive-wave closure.",
     "next_action": "Qualify this exact candidate in authentic CI, then continue D1-D5 with V3 selective integration; do not mark the wave or 6.A complete by status edits.",
     "rollback": "Revert this PR including source transitions and packet, regenerate census, use previous exact source and its matching ZIP. No state migration or grants.",
     "changes": [
@@ -347,7 +347,7 @@
       {
         "path": "contracts/repository-simplification-decisions.json",
         "before": "100644 blob ed4857ac937a70ade522b64ccf917838f56da75f",
-        "after": "100644 blob 7f649208eaa100447aa32d6a9deebb513c5726cf"
+        "after": "100644 blob b2e399b3508d83ffdcbfea0700d1486411a9c972"
       },
       {
         "path": "project/INSTALL_SESSION_CHAT.md",
@@ -375,6 +375,16 @@
         "after": "100644 blob 76b2ca0ac7611fae3d7a68ee79598678b5d6c79b"
       },
       {
+        "path": "test/adaptive-strategy.test.mjs",
+        "before": "100644 blob 03a058e046eb4402b80a9fcc628ed78bdb8a3b4c",
+        "after": "100644 blob 44154939168ea60a9407edc2278b3b9ba9808109"
+      },
+      {
+        "path": "test/adaptive-utility-measurement.test.mjs",
+        "before": "100644 blob f2ddd1e953fb5df382dae91ac0810a21bfce25cf",
+        "after": "100644 blob 3ca63f195a9b217891ff2e42d0b679f377d12b20"
+      },
+      {
         "path": "test/central-self-handoff-coherence.test.mjs",
         "before": "100644 blob 92f2ba1759487276d3848ace9c4a4e23544eba9c",
         "after": "100644 blob 40e49397d347ec2b665109d6bbab3d3f9766874c"
@@ -382,7 +392,7 @@
       {
         "path": "test/repository-simplification-contract.test.mjs",
         "before": "100644 blob a579f3330e0487ac7f1dccb679b0d236fb5c6c3d",
-        "after": "100644 blob 0748ac8686ab6cf2987bc330baef9380bd54f819"
+        "after": "100644 blob fc35f954ca05040335e529d5f1a04e5bed364d61"
       },
       {
         "path": "test/roadmap-alignment.test.mjs",

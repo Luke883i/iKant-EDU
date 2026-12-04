@@ -174,7 +174,11 @@ test('Adaptive source: scoped contract binds candidate, retained owners and auth
   if(row){assert.equal(row.previous_active_blob_sha,sha,'HISTORICAL_PIN_DRIFT:'+path);assert.equal(execFileSync('git',['rev-parse',successor.source_base_sha+':'+path],{cwd:root,encoding:'utf8'}).trim(),sha,'HISTORICAL_SOURCE_DRIFT:'+path);}
   const active=row?.allowed_blob_sha??sha,latest=integrated.files.find(x=>x.path===path);
   if(latest){assert.equal(latest.previous_active_blob_sha,active,path);assert.equal(execFileSync('git',['rev-parse',integrated.source_base_sha+':'+path],{cwd:root,encoding:'utf8'}).trim(),active,path);}
-  assert.equal(execFileSync('git',['hash-object',path],{cwd:root,encoding:'utf8'}).trim(),latest?.allowed_blob_sha??active,'SOURCE_DRIFT:'+path);
+  const prior=latest?.allowed_blob_sha??active,handoff=transitions.verified_handoff_source_transitions;
+  assert.equal(handoff.source_base_sha,'e3cc3bcadcc81fa0a49765c28bb21ba71a2c60a6');assert.equal(handoff.external_release,'BLOCKED_EXTERNAL');
+  const current=handoff.files.find(x=>x.path===path);
+  if(current){assert.equal(current.previous_active_blob_sha,prior,path);assert.equal(execFileSync('git',['rev-parse',handoff.source_base_sha+':'+path],{cwd:root,encoding:'utf8'}).trim(),prior,path);}
+  assert.equal(execFileSync('git',['hash-object',path],{cwd:root,encoding:'utf8'}).trim(),current?.allowed_blob_sha??prior,'SOURCE_DRIFT:'+path);
  }
 });
 

@@ -4270,6 +4270,27 @@
         "previous_active_blob_sha": "91aa79ff8485379a555cb77e3b5ab4136d7d0ef4",
         "allowed_blob_sha": "a33a6e0891b780393fd3731b504fc630abc32af3",
         "reason": "Reject closing a dependency-ready route while its declared necessary cognitive leaves remain open; no acceptance promotion."
+      },
+      {
+        "path": "test/adaptive-strategy.test.mjs",
+        "baseline_blob_sha": null,
+        "previous_active_blob_sha": "03a058e046eb4402b80a9fcc628ed78bdb8a3b4c",
+        "allowed_blob_sha": "44154939168ea60a9407edc2278b3b9ba9808109",
+        "reason": "Preserve exact historical pin and resolve the verified handoff successor; no weakening of acceptance or runtime change."
+      },
+      {
+        "path": "test/adaptive-utility-measurement.test.mjs",
+        "baseline_blob_sha": null,
+        "previous_active_blob_sha": "f2ddd1e953fb5df382dae91ac0810a21bfce25cf",
+        "allowed_blob_sha": "3ca63f195a9b217891ff2e42d0b679f377d12b20",
+        "reason": "Preserve exact historical pin and resolve the verified handoff successor; no weakening of acceptance or runtime change."
+      },
+      {
+        "path": ".github/workflows/recurrent-integral.yml",
+        "baseline_blob_sha": null,
+        "previous_active_blob_sha": "e1c6cbb6886eed7361b6e5584f0c1daa459e3f01",
+        "allowed_blob_sha": "79c2c32b1f017deee51cf47d9959dcdf296a7b31",
+        "reason": "Preserve exact historical pin and resolve the verified handoff successor; no weakening of acceptance or runtime change."
       }
     ]
   }
