@@ -4146,5 +4146,40 @@
         "reason": "Preserve native HTTP/stdio parity through two real CLI processes and explicit LEGACY control."
       }
     ]
+  },
+  "semantic_audit_source_transitions": {
+    "schema": "ikant-semantic-audit-source-transitions/1",
+    "source_base_sha": "5e93748bb7df72ad139a44421c35497981d42a7f",
+    "external_release": "BLOCKED_EXTERNAL",
+    "files": [
+      {
+        "path": "contracts/canonical-roadmap.json",
+        "baseline_blob_sha": "5b8709bddd113421674c6600afc518d12249f963",
+        "previous_active_blob_sha": "bb853849c612d630a70e361ec195a82757c29ff7",
+        "allowed_blob_sha": "5e5552c4acb7efd608de1d07b48248d23d66a980",
+        "reason": "Exact 5.E.7.a source audit and roadmap successor; retain PR107 and all prior source epochs, no runtime grant."
+      },
+      {
+        "path": "docs/ROADMAP.md",
+        "baseline_blob_sha": "9a456b577a442d2d8b3952cc2c345dc790c0ea27",
+        "previous_active_blob_sha": "5fbce4cf0318bcf24ebe59b3cdbc6f783b6e6035",
+        "allowed_blob_sha": "278701034e988fb5df4968bf6d4e72005e4d3b98",
+        "reason": "Exact 5.E.7.a source audit and roadmap successor; retain PR107 and all prior source epochs, no runtime grant."
+      },
+      {
+        "path": "contracts/documentation-reader-dod.json",
+        "baseline_blob_sha": "1f3b002850623a6ffd7561f7c8c90b96d4bb216a",
+        "previous_active_blob_sha": "0bf70f582187fcf9e69d56ea0834e226660bdc9c",
+        "allowed_blob_sha": "9cfce0bbbf90228768241f95f48303837d1edccf",
+        "reason": "Exact 5.E.7.a source audit and roadmap successor; retain PR107 and all prior source epochs, no runtime grant."
+      },
+      {
+        "path": "test/architecture-census.test.mjs",
+        "baseline_blob_sha": "b5ed9be85f31417485fb4a6712758cf05eb45b24",
+        "previous_active_blob_sha": "b5ed9be85f31417485fb4a6712758cf05eb45b24",
+        "allowed_blob_sha": "d8c4b8ce0155bdb744139a470f28845ac9424af4",
+        "reason": "Preserve voting exact census equality; expose compact expected receipt from authorized native runner when stale, without approval or test bypass."
+      }
+    ]
   }
 }

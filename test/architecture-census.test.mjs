@@ -3,14 +3,14 @@ import assert from 'node:assert/strict';
 import {readFileSync,writeFileSync,mkdtempSync,mkdirSync,rmSync} from 'node:fs';
 import {join,dirname} from 'node:path';
 import {tmpdir} from 'node:os';
-import {buildArchitectureCensus,buildMigrationStrategy,snapshot,checkSnapshots,trackedFiles,ROOT,CENSUS_PATH,STRATEGY_PATH} from '../scripts/architecture-census.mjs';
+import {buildArchitectureCensus,buildMigrationStrategy,snapshot,checkSnapshots,receipt,trackedFiles,ROOT,CENSUS_PATH,STRATEGY_PATH} from '../scripts/architecture-census.mjs';
 
 function fake(files){
  const data=Object.fromEntries(Object.entries(files).map(([k,v])=>[k,Buffer.from(v)]));
  return {paths:Object.keys(data),read:p=>{if(!(p in data))throw Error('missing '+p);return data[p];}};
 }
 test('ARCH DoD I0: exhaustive tracked-file census, one decision for each object, stable generated snapshots',()=>{
- const r=checkSnapshots();assert.equal(r.status,'PASS_SCOPED',JSON.stringify(r.differences));
+ const r=checkSnapshots();if(r.status!=='PASS_SCOPED'){const v=receipt(r.census,r.strategy);assert.fail('CENSUS_EXPECTED:'+ [v.files,v.phase_names,v.edges,v.named_symbols,v.dynamic_unknowns].join(',')+':'+v.census_sha256+':'+v.strategy_sha256);}
  const {census,strategy}=r;
  const tracked=trackedFiles();
  assert.equal(census.objects.length,tracked.length);
