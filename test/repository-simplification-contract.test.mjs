@@ -1337,3 +1337,74 @@ test('Verified manual handoff successor preserves PR109 source history and uncha
  assert.equal(auditGit('rev-parse',t.source_base_sha+':src').trim(),auditGit('rev-parse','HEAD:src').trim());
  for(const edit of [x=>x.external_release='AUTHORIZED',x=>x.files.pop(),x=>x.files[0].allowed_blob_sha='0'.repeat(40)]){const bad=structuredClone(c);edit(bad.verified_handoff_source_transitions);assert.ok(validate(bad).some(e=>e.startsWith('HANDOFF_')));}
 });
+
+// A01/R09 continuation: property witnesses for older control PRs, not an
+// exhaustive behavioral inventory. Preserve the historical counterexamples.
+const controlEpoch='e7c62eaf5c99fd979900c3436d8a8121704daadb';
+const controlCrosswalk=[
+ [60,'13e2e9ce51666ed53d877fbc3ba6c4035f50adec','6251de66447d21236fa1f1f328ab97588b9c6cdf','PURE_STUDY',[
+  ['src/core.mjs','8cb21c176d4e8d2c349b0b9b5ccf5a9196167faa','be1961ab4050ec8cc2fe3a7ecfa1979de4f2fb75','export function deriveSelfLens(','export function evaluateFocusGateHypothesis('],
+  ['scripts/self-lens-focus-benchmark.mjs','48d6c6132f83284b048984336d898d77e8744c4f','48d6c6132f83284b048984336d898d77e8744c4f','evaluateFocusGateHypothesis(input'],
+  ['test/self-lens-focus.test.mjs','76a9579e874756f2af45190f7dadafff2845152c','76a9579e874756f2af45190f7dadafff2845152c','FOCUS-D1 existing single-writer state is unchanged','FOCUS-D2 same-state cross-case interference','FOCUS-D3 relevant contradiction','FOCUS-D4 ambiguity','FOCUS-D5 stale local binding','FOCUS-D6 global hazard']]],
+ [61,'cf5245a1c0eba265ca9e86401050bd730ebaef2f','17ba950f2df66892a6facfc5cf67fa01b48c02a2','SIGNED_LAB_ONLY',[
+  ['scripts/focus-shadow-ticket.mjs','ab568e5dc42868e0fe35a2b13f9aa3aa9111078e','ab568e5dc42868e0fe35a2b13f9aa3aa9111078e','export function examineShadowTicket(','export function compareShadowFocus('],
+  ['test/focus-shadow-ticket.test.mjs','0b4e24e72f1d9660498f877c19ef6492633d321a','0b4e24e72f1d9660498f877c19ef6492633d321a','FOCUS2A-D1 signed shadow focus','FOCUS2A-D2 signature invalidity','FOCUS2A-D3 identity','FOCUS2A-D4 expiry','FOCUS2A-D5 revocation and replay','FOCUS2A-D6 changed request/state','FOCUS2A-D7 paraphrases','FOCUS2A-D8 material actions','FOCUS2A-D9 strict schema','FOCUS2A-D10 independently encoded signed bytes','FOCUS2A-D11 25 scenarios']]],
+ [62,'e8316316a8510891d97bb8a65aa26ee6c5d06d5a','8ec47cc637b270ff76efcacdd6ed6d592019c89d','ADVERSE_COMPARATOR_RETAINED',[
+  ['scripts/s2aplus-compare.mjs','e898d126850877cc23b7211c56d934f27d173616','e898d126850877cc23b7211c56d934f27d173616','export function compareTriplet('],
+  ['scripts/s2aplus-transaction-ledger.mjs','b72e7cc9192b242706876f51b340ec64f7f55c03','b72e7cc9192b242706876f51b340ec64f7f55c03','export function createStudyReplayLedger('],
+  ['test/s2aplus-compare.test.mjs','fb9b34f5084abbfe65e3ee15ecef8371c80191c3','fb9b34f5084abbfe65e3ee15ecef8371c80191c3','S2APLUS-D2 same state and request','S2APLUS-D3 C does not dominate B+','S2APLUS-D4 signed test key','S2APLUS-D5 forged signature','S2APLUS-D6 mismatched study subject','S2APLUS-D7 revoked and replayed','S2APLUS-D8 conditional questions','S2APLUS-D9 small balanced benchmark','S2APLUS-D10 all available alternative modes','S2APLUS-D11 no claim reference','S2APLUS-D12 direct supported exact claim','S2APLUS-D13 relevant contradiction','S2APLUS-D14 stale attributed source','S2APLUS-D15 original real-gate comparator']]],
+ [63,'8c4d86ec26e5938da3a91b02b77b6847d0869d49','44abafa53c4cd1cd8b5b61cc9418f56cd6ccc7bd','ACTUAL_GATE_NOT_SYNTHETIC_UTILITY',[
+  ['scripts/decision-relevance-gate.mjs','655e10134032e0cc53e8d11f3377bbf56e0e4e60','655e10134032e0cc53e8d11f3377bbf56e0e4e60','export function inspectDecisionRelevance(','production_enabled:false'],
+  ['scripts/decision-relevance-perturbations.mjs','04aa923e4ce6fadc53e5982a613176b9f5af4ff0','04aa923e4ce6fadc53e5982a613176b9f5af4ff0','export function vectorIndex(','export function makeScenario('],
+  ['test/decision-relevance-gate.test.mjs','99a380b74154d74ea097972a1d9ad9cb1d030979','99a380b74154d74ea097972a1d9ad9cb1d030979','DECISION_RELEVANCE_GATE reads the unchanged real local gates',"assert.equal(o.production_enabled,false)","assert.equal(o.cognitive_utility_winner,'NOT_ATTESTED')"]]],
+ [64,'fb6a9b6b5d813976199f5d47d0cb8464fa337ccc','ef4fdb41217774879b9eddf28eeaff1c6f34976b','CONTRACT_NOT_ADMISSION',[
+  ['contracts/decision-control-admission.json','89d19159fd99c7b295376273e7d5c1932c8cff9f','9198019abc8b38fd485639725972c5d4d55b8190','"runtime_owner"','src/store.mjs::StateVault'],
+  ['scripts/decision-control-contract-check.mjs','a8b4bd423b2aa265b49b1c1acfcd7a6533ed9c44','245f79015ceb6310d748c238327d90263fda1f2e','export function inspectContracts(','ACTUAL_CORE_OWNER'],
+  ['test/decision-control-contract.test.mjs','83fab70f76ad3d589d1a27f5b855e8689fdfde17','3e773d0685b1518ecec6c1b59102e76170cd8361','DECISION-CONTRACT real focused counterfactual cannot change cognitiveTurn','assert.equal(hypothetical.permission_granted,false)']]],
+ [65,'4f81199e40f3dd727e1c204ece6f44cc648e33a4','22e2f997ce976d786cde7ecd91c361ef41fb68ef','SHADOW_AND_SIGNED_LOCAL_CANARY_ONLY',[
+  ['src/core.mjs','199a30f5ee54368c49d9fefba3be9181f6458124','be1961ab4050ec8cc2fe3a7ecfa1979de4f2fb75','const control=selectCoreControl('],
+  ['src/decision-control-admission.mjs','ef28799b8616e0c9dc8f7d6587b1739db141e6ee','74e09913f838a8adf5d627a16e02d6ef4119f719','export function selectCoreControl('],
+  ['src/focus-trust-policy.mjs','613df8beee52d3a7180b938b0ac705721dc29f97','613df8beee52d3a7180b938b0ac705721dc29f97','export function inspectFocusAuthorization(','export function createNonceReservation('],
+  ['src/store.mjs','ca9e82ce85bfe7f451c803bc6a63620d09c2b524','8f9a2c573f83de1a21935a9b54ac57626e2dcadd','export class StateVault'],
+  ['test/central-focus-runtime.test.mjs','0a2df1b8f4ae894c8f953dacf1824e367be3fab3','0a2df1b8f4ae894c8f953dacf1824e367be3fab3','real core OFF and SHADOW preserve complete observable state','real core canary changes decision only with signed operator file','real core rejects unpinned operator context'],
+  ['test/central-self-active-default.test.mjs','4a5054882e8402312798165fb60bfe5b4b2421bb','4a5054882e8402312798165fb60bfe5b4b2421bb','default: central SelfLens ON','default: exact contextual claim','OFF is an explicit rollback','CANARY setting alone cannot change a real decision']]]
+];
+function controlWitnessErrors(rows,source,epoch=null){
+ const errors=[];
+ for(const [pr,merge,tree,scope,paths] of rows)for(const [path,historical,baseline,...tokens] of paths){
+  const body=source(path,merge);const id=pr+':'+path;
+  if(typeof body!=='string'){errors.push('CONTROL_MISSING:'+id);continue;}
+  if(epoch!==null&&gitBlob(body)!==(epoch==='MERGE'?historical:baseline))errors.push('CONTROL_BLOB:'+id);
+  for(const token of tokens)if(!body.includes(token))errors.push('CONTROL_ANCHOR:'+id+':'+token);
+ }
+ return errors;
+}
+test('A01 control crosswalk preserves live source and adverse oracle; physical counterexamples',()=>{
+ assert.deepEqual(controlCrosswalk.map(r=>r[0]),[60,61,62,63,64,65]);
+ assert.equal(controlCrosswalk.reduce((n,r)=>n+r[4].length,0),20);
+ assert.equal(controlCrosswalk.flatMap(r=>r[4]).filter(([,a,b])=>a===b).length,13);
+ assert.deepEqual(controlWitnessErrors(controlCrosswalk,read),[]);
+ // The pinned candidate is a historical epoch, not a forever-frozen core.
+ const row=controlCrosswalk[2],path='test/s2aplus-compare.test.mjs',original=read(path),dir=mkdtempSync(join(tmpdir(),'ikant-control-witness-'));
+ try{
+  const file=join(dir,'oracle.mjs');writeFileSync(file,original);
+  const source=p=>p===path?readFileSync(file,'utf8'):read(p);
+  assert.deepEqual(controlWitnessErrors([row],source,'BASELINE'),[]);
+  writeFileSync(file,original.replace('S2APLUS-D3 C does not dominate B+','S2APLUS-D3 C dominates B+'));
+  const errors=controlWitnessErrors([row],source,'BASELINE');
+  assert.ok(errors.some(e=>e.startsWith('CONTROL_ANCHOR:62:')));assert.ok(errors.some(e=>e.startsWith('CONTROL_BLOB:62:')));
+  writeFileSync(file,original+'\n// neutral current-source annotation\n');
+  assert.deepEqual(controlWitnessErrors([row],source),[]);
+  writeFileSync(file,original);assert.deepEqual(controlWitnessErrors([row],source,'BASELINE'),[]);
+ }finally{rmSync(dir,{recursive:true,force:true});}
+});
+test('A01 control crosswalk replays authentic older merge and qualified candidate objects',()=>{
+ const road=JSON.parse(read('contracts/canonical-roadmap.json')),q=road.roadmap_alignment.convergence.integration_qualification,a=q.semantic_audit;
+ const older=new Set(auditGit('rev-list','--first-parent','--skip=30',a.base).trim().split('\n'));
+ assert.equal(auditGit('rev-parse',controlEpoch+'^{tree}').trim(),'bcdec4055199509038c3b32943e06f3fdc71cc8b');
+ for(const [pr,merge,tree] of controlCrosswalk){assert.ok(older.has(merge));assert.equal(auditGit('rev-parse',merge+'^{tree}').trim(),tree);assert.match(auditGit('show','-s','--format=%s',merge),new RegExp('^Merge pull request #'+pr+' from '));}
+ assert.deepEqual(controlWitnessErrors(controlCrosswalk,(p,merge)=>auditGit('show',merge+':'+p),'MERGE'),[]);
+ assert.deepEqual(controlWitnessErrors(controlCrosswalk,p=>auditGit('show',controlEpoch+':'+p),'BASELINE'),[]);
+ // Family witnesses are not complete coverage or authorization.
+ assert.equal(a.leaves.find(x=>x.id==='R09').status,'OPEN');assert.equal(q.leaves.find(x=>x.id==='A01').status,'OPEN');
+});
