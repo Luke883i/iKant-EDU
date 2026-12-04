@@ -1148,15 +1148,15 @@
       {
         "path": "test/repository-simplification-contract.test.mjs",
         "before": "100644 blob 5ddcc431ef34f2c7079a7afb8f1b53f2d037d6a8",
-        "after": "100644 blob 66f436e8fdcd8673c07e9ec1a8d9b794c7b42583"
+        "after": "100644 blob 4b46be116b806c603fa471ede1c8bfff1f3ed3ab"
       }
     ],
     "after_next": "ADAPTIVE_CONVERGENCE",
     "decision": "KEEP",
     "intent": "Owner requires 5.E.7.a, audit recent 30 merged PRs for reuse and recycle, retain I07 C08 S08 and place dedicated contraction before final A11. Internal replan does not change macro next.",
     "before_assessment": "PR107 exact merged candidate tree, 21/21 candidate and 4/4 main workflow runs green. Prior crosswalk 13 PRs, 100 prior merged titles; no complete behavior coverage or ordinary adaptive adoption.",
-    "after_assessment": "Observed 101 merged PR identities, six unmerged excluded. Read 30 consecutive first-parent merge deltas with 388 changed-file occurrences, and checked 93 source/consumer/oracle anchors in 37 exact-base files. Candidate pure structural validator executed in Code Mode: 186/186 finite negative contract perturbations rejected, neutral key-order control passes. This is not target-native Git replay or physical source mutation. The candidate adds no runtime change. 71 older PRs and per-behavior coverage remain open. Local direct clone DNS unavailable; authentic native CI, source epoch replay and generated architecture receipt refresh pending. Existing census receipt is historical until regenerated. The existing native census oracle remains voting and now reports the compact expected receipt on mismatch; no workflow or permission change. The historical receipt must be refreshed from the authentic candidate runner, not guessed.",
-    "next_action": "KEEP ADAPTIVE_CONVERGENCE / 5.E.7.a: qualify exact candidate source and native CI; complete older 71 and per-behavior coverage before typed absorption. Final A11 binds post-contraction product.",
+    "after_assessment": "Observed 101 merged PR identities, six unmerged excluded. Read 30 consecutive first-parent merge deltas with 388 changed-file occurrences, and checked 93 source/consumer/oracle anchors in 37 exact-base files. Candidate pure structural validator executed in Code Mode: 186/186 finite negative contract perturbations rejected, neutral key-order control passes. This is not target-native Git replay or physical source mutation. The candidate adds no runtime change. 71 older PRs and per-behavior coverage remain open. Local direct clone DNS unavailable; authentic native CI, source epoch replay and generated architecture receipt refresh pending. Existing census receipt is historical until regenerated. The existing native census oracle remains voting and now reports the compact expected receipt on mismatch; no workflow or permission change. The historical receipt must be refreshed from the authentic candidate runner, not guessed. Follow-up: exact original PR108 SHA 388b93455f1c43dd28c33a8cbe30ecfef8a01481 has 12/19 successful workflow runs, 7 failures: two full-native suites identify stale census, five workflow failures involve historical/native consumers. The ranking workflow reports the reassessment successor oracle. The predecessor contraction wording check is reproduced against the candidate route and kept at exact PR107; the current oracle checks the structured 5.E.7.e -> 6.A-D -> A11 gate and no authority. The isolated Node harness for the two added helper functions passes, eight negative input probes reject, five physical helper lesions fail with assertion and five restorations pass; this is not full target-native execution. GitHub API readback of 928 reachable commit records resolves the complete first-parent path of 102 commits including root, 101 merge identities, with four chain/coverage attacks rejected by the new helper on those actual records. Added native full-history and older 71 raw source-delta inventory test on the existing source contract owner, without promoting semantic coverage. Native full history and new census on successor remain pending; old digest is intentionally not transplanted. No canonical route, runtime, permission or workflow change in this repair.",
+    "next_action": "KEEP ADAPTIVE_CONVERGENCE / 5.E.7.a: replay native successor CI, regenerate its exact census receipt, complete older per-property semantic and causal audit before typed absorption.",
     "rollback": "Revert audit-only candidate and regenerate architecture census; preserve prior source epochs and all runtime state/permissions.",
     "falsifiers": [
       {
@@ -1188,6 +1188,18 @@
         "counterexample": "71 older PRs and complete per-property causal coverage not established; no A01 A03 or adaptive promotion.",
         "oracle": "R09 OPEN and A01/A03/A07 inherited open; no deletion by static non-use.",
         "status": "NOT_RUN"
+      },
+      {
+        "hypothesis": "Historical contraction assertions must require frozen wording in all later roadmap projections.",
+        "counterexample": "Exact PR108 route intentionally introduces ordered phase 6 gates and omits the old wording; old lexical check rejects this successor.",
+        "oracle": "Read exact historical PR107 route and check existing requirements there; separate structured current dependency and authority oracle, isolated negative and physical helper probes.",
+        "status": "REFUTED"
+      },
+      {
+        "hypothesis": "The declared 101 merge inventory is complete without validating the full first-parent chain.",
+        "counterexample": "Drop the root, alter a parent, duplicate a PR identity or duplicate an object in actual API-derived chain.",
+        "oracle": "Full lineage helper rejects all four altered actual record sequences; native Git replay and older raw deltas pending.",
+        "status": "REFUTED"
       }
     ],
     "external": "BLOCKED_EXTERNAL",
