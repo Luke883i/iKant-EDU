@@ -1,14 +1,14 @@
 {
   "schema": "ikant-roadmap-reconciliation/1",
-  "base_head": "0468f34756d6b9c6e75c5ab8abca0da381914c87",
+  "base_head": "f23e4fef39ef19f4eb2d8801cc3630466da4dfb0",
   "benchmark_blob": "acf964a1c7f1fdd3460fba89a9719f59933f204a",
   "candidate_blob": "acf964a1c7f1fdd3460fba89a9719f59933f204a",
   "source_status": "SESSION_PROPOSAL_REPORTED",
-  "origin": "User requests final pre-contraction bootstrap and OneShell UX fine-tuning after PR111, not another cognitive expansion.",
+  "origin": "User requests actual PR materialization of the integrated OneShell, prompt, diary and Atlas contract after PR112.",
   "authority": "PROPOSAL_ONLY_NO_APPROVAL",
   "relay": "REQUIRED_NOT_ATTESTED",
-  "selected": "BOOTSTRAP_PRESENTATION_FINE_TUNING",
-  "next_action": "Qualify exact candidate in native CI and human Project field test; keep 6.A non-destructive consumer audit as next operational work.",
+  "selected": "UNIFIED_EXPERIENCE",
+  "next_action": "Qualify exact candidate on native CI and independent installed Project; then 6.A read-only consumer audit.",
   "session": {
     "global": [],
     "reticulum": [
@@ -17,10 +17,10 @@
         "next": "6.A"
       },
       {
-        "id": "BOOTSTRAP_UX",
-        "scope": "Pre-contraction presentation and single-ZIP bootstrap fine-tuning; no cognitive runtime change, no external acceptance.",
-        "positive": "Typed R0-R6 and H0-H2, finite physical source mutations and real local ZIP/Node smoke test.",
-        "negative": "Reject false authority, incorrect role, forged proof and stale or malformed ZIP.",
+        "id": "UNIFIED_EXPERIENCE",
+        "scope": "Verified onboarding, inspectable private diary, living Atlas; no cognitive core expansion.",
+        "positive": "First authorized direct and relay turns, default diary, verified Atlas and intact A.",
+        "negative": "No fabricated consent, duplicate or unverified download; refuse tampered source and artifact.",
         "next": "6.A read-only consumer audit after CI and review."
       }
     ],
@@ -57,10 +57,6 @@
         "fields": []
       },
       {
-        "id": "SESSION_ONLY:RETICULUM:BOOTSTRAP_UX",
-        "fields": []
-      },
-      {
         "id": "REPO_ONLY:RETICULUM:CONVERGENCE_DETAIL",
         "fields": []
       },
@@ -84,6 +80,10 @@
       },
       {
         "id": "REPO_ONLY:RETICULUM:TYPED_AND",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:RETICULUM:UNIFIED_EXPERIENCE",
         "fields": []
       },
       {
@@ -145,10 +145,6 @@
         "fields": []
       },
       {
-        "id": "SESSION_ONLY:RETICULUM:BOOTSTRAP_UX",
-        "fields": []
-      },
-      {
         "id": "REPO_ONLY:RETICULUM:CONVERGENCE_DETAIL",
         "fields": []
       },
@@ -172,6 +168,10 @@
       },
       {
         "id": "REPO_ONLY:RETICULUM:TYPED_AND",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:RETICULUM:UNIFIED_EXPERIENCE",
         "fields": []
       },
       {
@@ -209,223 +209,297 @@
     {
       "id": "DIFF:RETICULUM:OPERATIONAL_ENTRY",
       "action": "KEEP_GAP",
-      "reason": "Preserve the complete canonical benchmark; session proposal addresses only the current bootstrap slice.",
-      "evidence": "Unchanged canonical roadmap and bounded source/target-native presentation tests; external Project review required."
+      "reason": "Preserve the complete canonical benchmark; session proposal addresses only integrated UX.",
+      "evidence": "Exact base tree reconstruction and bounded native tests; historical gates and independent Project review remain."
     },
     {
       "id": "REPO_ONLY:GLOBAL:K0",
       "action": "KEEP_GAP",
-      "reason": "Preserve the complete canonical benchmark; session proposal addresses only the current bootstrap slice.",
-      "evidence": "Unchanged canonical roadmap and bounded source/target-native presentation tests; external Project review required."
+      "reason": "Preserve the complete canonical benchmark; session proposal addresses only integrated UX.",
+      "evidence": "Exact base tree reconstruction and bounded native tests; historical gates and independent Project review remain."
     },
     {
       "id": "REPO_ONLY:GLOBAL:K1",
       "action": "KEEP_GAP",
-      "reason": "Preserve the complete canonical benchmark; session proposal addresses only the current bootstrap slice.",
-      "evidence": "Unchanged canonical roadmap and bounded source/target-native presentation tests; external Project review required."
+      "reason": "Preserve the complete canonical benchmark; session proposal addresses only integrated UX.",
+      "evidence": "Exact base tree reconstruction and bounded native tests; historical gates and independent Project review remain."
     },
     {
       "id": "REPO_ONLY:GLOBAL:K2",
       "action": "KEEP_GAP",
-      "reason": "Preserve the complete canonical benchmark; session proposal addresses only the current bootstrap slice.",
-      "evidence": "Unchanged canonical roadmap and bounded source/target-native presentation tests; external Project review required."
+      "reason": "Preserve the complete canonical benchmark; session proposal addresses only integrated UX.",
+      "evidence": "Exact base tree reconstruction and bounded native tests; historical gates and independent Project review remain."
     },
     {
       "id": "REPO_ONLY:GLOBAL:K3",
       "action": "KEEP_GAP",
-      "reason": "Preserve the complete canonical benchmark; session proposal addresses only the current bootstrap slice.",
-      "evidence": "Unchanged canonical roadmap and bounded source/target-native presentation tests; external Project review required."
+      "reason": "Preserve the complete canonical benchmark; session proposal addresses only integrated UX.",
+      "evidence": "Exact base tree reconstruction and bounded native tests; historical gates and independent Project review remain."
     },
     {
       "id": "REPO_ONLY:GLOBAL:K4",
       "action": "KEEP_GAP",
-      "reason": "Preserve the complete canonical benchmark; session proposal addresses only the current bootstrap slice.",
-      "evidence": "Unchanged canonical roadmap and bounded source/target-native presentation tests; external Project review required."
+      "reason": "Preserve the complete canonical benchmark; session proposal addresses only integrated UX.",
+      "evidence": "Exact base tree reconstruction and bounded native tests; historical gates and independent Project review remain."
     },
     {
       "id": "REPO_ONLY:GLOBAL:K5",
       "action": "KEEP_GAP",
-      "reason": "Preserve the complete canonical benchmark; session proposal addresses only the current bootstrap slice.",
-      "evidence": "Unchanged canonical roadmap and bounded source/target-native presentation tests; external Project review required."
+      "reason": "Preserve the complete canonical benchmark; session proposal addresses only integrated UX.",
+      "evidence": "Exact base tree reconstruction and bounded native tests; historical gates and independent Project review remain."
     },
     {
       "id": "REPO_ONLY:LOCAL:ADAPTIVE_ADMISSION",
       "action": "KEEP_GAP",
-      "reason": "Preserve the complete canonical benchmark; session proposal addresses only the current bootstrap slice.",
-      "evidence": "Unchanged canonical roadmap and bounded source/target-native presentation tests; external Project review required."
+      "reason": "Preserve the complete canonical benchmark; session proposal addresses only integrated UX.",
+      "evidence": "Exact base tree reconstruction and bounded native tests; historical gates and independent Project review remain."
     },
     {
       "id": "REPO_ONLY:LOCAL:ARCHITECTURAL_CONTRACTION",
       "action": "KEEP_GAP",
-      "reason": "Preserve the complete canonical benchmark; session proposal addresses only the current bootstrap slice.",
-      "evidence": "Unchanged canonical roadmap and bounded source/target-native presentation tests; external Project review required."
+      "reason": "Preserve the complete canonical benchmark; session proposal addresses only integrated UX.",
+      "evidence": "Exact base tree reconstruction and bounded native tests; historical gates and independent Project review remain."
     },
     {
       "id": "REPO_ONLY:LOCAL:COGNITIVE_CONTINUITY",
       "action": "KEEP_GAP",
-      "reason": "Preserve the complete canonical benchmark; session proposal addresses only the current bootstrap slice.",
-      "evidence": "Unchanged canonical roadmap and bounded source/target-native presentation tests; external Project review required."
+      "reason": "Preserve the complete canonical benchmark; session proposal addresses only integrated UX.",
+      "evidence": "Exact base tree reconstruction and bounded native tests; historical gates and independent Project review remain."
     },
     {
       "id": "REPO_ONLY:LOCAL:COGNITIVE_UTILITY",
       "action": "KEEP_GAP",
-      "reason": "Preserve the complete canonical benchmark; session proposal addresses only the current bootstrap slice.",
-      "evidence": "Unchanged canonical roadmap and bounded source/target-native presentation tests; external Project review required."
+      "reason": "Preserve the complete canonical benchmark; session proposal addresses only integrated UX.",
+      "evidence": "Exact base tree reconstruction and bounded native tests; historical gates and independent Project review remain."
     },
     {
       "id": "REPO_ONLY:LOCAL:DIALOGUE_ABSTRACTION",
       "action": "KEEP_GAP",
-      "reason": "Preserve the complete canonical benchmark; session proposal addresses only the current bootstrap slice.",
-      "evidence": "Unchanged canonical roadmap and bounded source/target-native presentation tests; external Project review required."
+      "reason": "Preserve the complete canonical benchmark; session proposal addresses only integrated UX.",
+      "evidence": "Exact base tree reconstruction and bounded native tests; historical gates and independent Project review remain."
     },
     {
       "id": "REPO_ONLY:LOCAL:EPISTEMIC_REVISION",
       "action": "KEEP_GAP",
-      "reason": "Preserve the complete canonical benchmark; session proposal addresses only the current bootstrap slice.",
-      "evidence": "Unchanged canonical roadmap and bounded source/target-native presentation tests; external Project review required."
+      "reason": "Preserve the complete canonical benchmark; session proposal addresses only integrated UX.",
+      "evidence": "Exact base tree reconstruction and bounded native tests; historical gates and independent Project review remain."
     },
     {
       "id": "REPO_ONLY:LOCAL:OPERATIONAL_DELIVERY",
       "action": "KEEP_GAP",
-      "reason": "Preserve the complete canonical benchmark; session proposal addresses only the current bootstrap slice.",
-      "evidence": "Unchanged canonical roadmap and bounded source/target-native presentation tests; external Project review required."
+      "reason": "Preserve the complete canonical benchmark; session proposal addresses only integrated UX.",
+      "evidence": "Exact base tree reconstruction and bounded native tests; historical gates and independent Project review remain."
     },
     {
       "id": "REPO_ONLY:RETICULUM:AUDIT4",
       "action": "KEEP_GAP",
-      "reason": "Preserve the complete canonical benchmark; session proposal addresses only the current bootstrap slice.",
-      "evidence": "Unchanged canonical roadmap and bounded source/target-native presentation tests; external Project review required."
+      "reason": "Preserve the complete canonical benchmark; session proposal addresses only integrated UX.",
+      "evidence": "Exact base tree reconstruction and bounded native tests; historical gates and independent Project review remain."
     },
     {
       "id": "REPO_ONLY:RETICULUM:CONVERGENCE_DETAIL",
       "action": "KEEP_GAP",
-      "reason": "Preserve the complete canonical benchmark; session proposal addresses only the current bootstrap slice.",
-      "evidence": "Unchanged canonical roadmap and bounded source/target-native presentation tests; external Project review required."
+      "reason": "Preserve the complete canonical benchmark; session proposal addresses only integrated UX.",
+      "evidence": "Exact base tree reconstruction and bounded native tests; historical gates and independent Project review remain."
     },
     {
       "id": "REPO_ONLY:RETICULUM:GLOBAL_STOP",
       "action": "KEEP_GAP",
-      "reason": "Preserve the complete canonical benchmark; session proposal addresses only the current bootstrap slice.",
-      "evidence": "Unchanged canonical roadmap and bounded source/target-native presentation tests; external Project review required."
+      "reason": "Preserve the complete canonical benchmark; session proposal addresses only integrated UX.",
+      "evidence": "Exact base tree reconstruction and bounded native tests; historical gates and independent Project review remain."
     },
     {
       "id": "REPO_ONLY:RETICULUM:LOCAL_DEFERRED",
       "action": "KEEP_GAP",
-      "reason": "Preserve the complete canonical benchmark; session proposal addresses only the current bootstrap slice.",
-      "evidence": "Unchanged canonical roadmap and bounded source/target-native presentation tests; external Project review required."
+      "reason": "Preserve the complete canonical benchmark; session proposal addresses only integrated UX.",
+      "evidence": "Exact base tree reconstruction and bounded native tests; historical gates and independent Project review remain."
     },
     {
       "id": "REPO_ONLY:RETICULUM:SOURCE_ORACLES",
       "action": "KEEP_GAP",
-      "reason": "Preserve the complete canonical benchmark; session proposal addresses only the current bootstrap slice.",
-      "evidence": "Unchanged canonical roadmap and bounded source/target-native presentation tests; external Project review required."
+      "reason": "Preserve the complete canonical benchmark; session proposal addresses only integrated UX.",
+      "evidence": "Exact base tree reconstruction and bounded native tests; historical gates and independent Project review remain."
     },
     {
       "id": "REPO_ONLY:RETICULUM:TYPED_AND",
       "action": "KEEP_GAP",
-      "reason": "Preserve the complete canonical benchmark; session proposal addresses only the current bootstrap slice.",
-      "evidence": "Unchanged canonical roadmap and bounded source/target-native presentation tests; external Project review required."
+      "reason": "Preserve the complete canonical benchmark; session proposal addresses only integrated UX.",
+      "evidence": "Exact base tree reconstruction and bounded native tests; historical gates and independent Project review remain."
     },
     {
-      "id": "SESSION_ONLY:RETICULUM:BOOTSTRAP_UX",
+      "id": "SESSION_ONLY:RETICULUM:UNIFIED_EXPERIENCE",
       "action": "KEEP_GAP",
-      "reason": "This scoped slice is a one-off preparation, not a new canonical phase or gate.",
-      "evidence": "Unchanged canonical roadmap and bounded source/target-native presentation tests; external Project review required."
+      "reason": "One-off preparation, not a new canonical phase or gate.",
+      "evidence": "Exact base tree reconstruction and bounded native tests; historical gates and independent Project review remain."
     }
   ],
   "source_decisions": [],
   "convergence_trace": {
     "schema": "ikant-roadmap-convergence-trace/1",
-    "base_head": "0468f34756d6b9c6e75c5ab8abca0da381914c87",
-    "previous_packet": "1a39c47332e8f345d3378ac5a6d8a636ca89220e",
+    "base_head": "f23e4fef39ef19f4eb2d8801cc3630466da4dfb0",
+    "previous_packet": "a07f2a74fa70e1ac2f0711d1d1c8ecb05eccaa44",
     "before_next": "ADAPTIVE_CONVERGENCE",
     "changes": [
       {
         "path": ".github/workflows/recurrent-integral.yml",
-        "before": "100644 blob 8323f14c72969317e72e03e59674d12b2ff16c5c",
-        "after": "100644 blob 70548bef55d80fb5fc1b3c8d8d4032f998f8d0f4"
+        "before": "100644 blob 70548bef55d80fb5fc1b3c8d8d4032f998f8d0f4",
+        "after": "100644 blob 31577f97911167747056fcc3b41798574c7dc923"
+      },
+      {
+        "path": "assets/cognitive-backlog-template.html",
+        "before": "100644 blob 69fc92c11978f58329f91be80a05c2cded1d18f4",
+        "after": "100644 blob 05912aaed2cbcc22b8495aab6da27634a6983554"
+      },
+      {
+        "path": "contracts/cognitive-backlog-v3-dod.json",
+        "before": "100644 blob cc53a68cee933c3a6dbe852b96c007a3f1632561",
+        "after": "100644 blob cdd97963f9f508bd40c212b673154991814b05f9"
       },
       {
         "path": "contracts/documentation-reader-dod.json",
-        "before": "100644 blob 3ce097d9ae95107061d8646e8d43d6b32bf77024",
-        "after": "100644 blob 6cf56f41430876692bc5f920af5c7c198df5d0e6"
+        "before": "100644 blob 6cf56f41430876692bc5f920af5c7c198df5d0e6",
+        "after": "100644 blob 531e2bed9710b4f1c354615b265dc18ecad2c24d"
       },
       {
         "path": "contracts/repository-simplification-decisions.json",
-        "before": "100644 blob babbd38fc60c7300f0c8f90a182f4dadb20b2719",
-        "after": "100644 blob 500c74d7c564388193aab3a202eccfad626539ae"
+        "before": "100644 blob 500c74d7c564388193aab3a202eccfad626539ae",
+        "after": "100644 blob b8f5a9c92ccd14948002de29617e6cea22722b36"
+      },
+      {
+        "path": "contracts/surface-unification.json",
+        "before": "100644 blob 4a396ba2c82a498d3f1e9bab3bd0ad9559eef9d3",
+        "after": "100644 blob ac775ef074702fa9e423736fce31d8d40aee1b91"
+      },
+      {
+        "path": "docs/ATLAS-iKant-EDU-CORA.pptx",
+        "before": null,
+        "after": "100644 blob f0e119f2ccabbd7af3fafd7d040d629fdc05505c"
+      },
+      {
+        "path": "project/COGNITIVE_BACKLOG_PRESENTATION.md",
+        "before": "100644 blob ab7af3826c6a126fb38ecb827da3aa72f67975d6",
+        "after": "100644 blob bcc55b605941fab618b0a310c4829d2cf5cfce22"
       },
       {
         "path": "project/INSTALL_SESSION_CHAT.md",
-        "before": "100644 blob 0ee245e8924794a9122c52ee7ad755d38b4375ec",
-        "after": "100644 blob a8a5dda30718a0bdad0a456a753243cf383393e2"
+        "before": "100644 blob a8a5dda30718a0bdad0a456a753243cf383393e2",
+        "after": "100644 blob d2ed46fae0ff37f7dd4faa5bdb122de963dabacd"
       },
       {
         "path": "project/ONESHELL_PRESENTATION.md",
-        "before": "100644 blob f307b984a67ff570ee01e98031be0fee41e49d85",
-        "after": "100644 blob c481aa0f4b4356ec3c56c1767534e9208bccbcf8"
+        "before": "100644 blob c481aa0f4b4356ec3c56c1767534e9208bccbcf8",
+        "after": "100644 blob b1803eb42313d730441293e477249d8a340b7670"
       },
       {
         "path": "project/PROMPT.md",
-        "before": "100644 blob b67937013b5c5fb4a7bbb94aa15f040afa6ac1b8",
-        "after": "100644 blob 61a9b03a2a3f6e8b15c7c564a2622a032c677cc9"
+        "before": "100644 blob 61a9b03a2a3f6e8b15c7c564a2622a032c677cc9",
+        "after": "100644 blob a5ad630ea556d4a4abfad691b0b910f454db7e54"
+      },
+      {
+        "path": "scripts/adaptive-local-adoption.mjs",
+        "before": "100644 blob b932b18a6d9595ebb8f98574b7100cdc15d82c5b",
+        "after": "100644 blob 082e842e1d11b1516fe945d71072aaa0ec49049c"
+      },
+      {
+        "path": "scripts/adaptive-recurrent-learning.mjs",
+        "before": "100644 blob cfe29c3008d05488d2b670254d341a02173795f9",
+        "after": "100644 blob 5f51373291a59f10a89a84a78fc8cac726574244"
+      },
+      {
+        "path": "scripts/build-session-handoff.mjs",
+        "before": "100644 blob 58fbb9495cd4e9c3d068c802282281d8c3bb2a82",
+        "after": "100644 blob ea0307bcdc21b3c46a7043a550fe77d1e40184b8"
+      },
+      {
+        "path": "scripts/cognitive-backlog-mutants.py",
+        "before": "100644 blob 3e94a6d30975bb74bcef90d478ed12f6b1ff56db",
+        "after": "100644 blob b64776b71104c50bdf41749461e89307cb589864"
+      },
+      {
+        "path": "scripts/cognitive-diary-auto-mutants.py",
+        "before": "100644 blob 2090cda2dc3b6838f3efcb8a1a64d3f0bebc69da",
+        "after": "100644 blob a0460a755949f33d26aa7a82744a6543df412e22"
+      },
+      {
+        "path": "src/cognitive-backlog.mjs",
+        "before": "100644 blob 1d746592479e14bf745e11d4bc8f49bf5db28064",
+        "after": "100644 blob 034594bc99436904b4420823f51dbe457381c318"
+      },
+      {
+        "path": "src/session-bootstrap.mjs",
+        "before": "100644 blob 782e2dfa65793238c34907db46d56ebd0b64194e",
+        "after": "100644 blob de9b7fbeacdae34d16a6d41e2b6bec05768597ed"
+      },
+      {
+        "path": "src/session-chat.mjs",
+        "before": "100644 blob 7ff95f6cf4e8c2ee63d62ad3673fc73cd9087391",
+        "after": "100644 blob 96622d86d96389daeec16040cbc92bf0afb7dbb8"
       },
       {
         "path": "test/adaptive-strategy.test.mjs",
-        "before": "100644 blob 008bcc1bf831098256b27062e75e6610fb29672d",
-        "after": "100644 blob 7a9be45d2edd0809c18d9ea24070a1769e1e2381"
+        "before": "100644 blob 7a9be45d2edd0809c18d9ea24070a1769e1e2381",
+        "after": "100644 blob 1461c6afb630a039c4fcc5916afbf94dd65523f3"
       },
       {
         "path": "test/adaptive-utility-measurement.test.mjs",
-        "before": "100644 blob 9bd550af8f83b94f96cb7f525d9413b3b581aea6",
-        "after": "100644 blob 51b4617547f4be8c1a05d4327571fd955bb65b99"
+        "before": "100644 blob 51b4617547f4be8c1a05d4327571fd955bb65b99",
+        "after": "100644 blob 8ab976a968aed470f0cedc7f8458785d096086e2"
       },
       {
         "path": "test/central-self-handoff-coherence.test.mjs",
-        "before": "100644 blob 40e49397d347ec2b665109d6bbab3d3f9766874c",
-        "after": "100644 blob 84a8cacc0bd1b9576ac6fa3fb3663bb8dda40d2c"
+        "before": "100644 blob 84a8cacc0bd1b9576ac6fa3fb3663bb8dda40d2c",
+        "after": "100644 blob fc516de036f29361ccbf6b28cd6be0bd49b58393"
+      },
+      {
+        "path": "test/cognitive-backlog-v3.test.mjs",
+        "before": "100644 blob bbafdeef80de277270b5326d71fb4dccd8b1451d",
+        "after": "100644 blob d0923205ee65a4bd554cbe1bc7babe1e4eba5269"
+      },
+      {
+        "path": "test/diary-postturn-delivery.test.mjs",
+        "before": "100644 blob 69899f7511857f6a923933d86293ea833d6370ba",
+        "after": "100644 blob dd015c0327919dc8993d726f784853a96d2e210f"
+      },
+      {
+        "path": "test/handoff-link-live-contract.test.mjs",
+        "before": "100644 blob 68cf36e9a2a8bc782d7be4d847a1dd6b0f964de4",
+        "after": "100644 blob f168eb77c30f33a3259fc180f04d6b991ad14fec"
       },
       {
         "path": "test/repository-simplification-contract.test.mjs",
-        "before": "100644 blob 3b61e245f9c776f221cd4f8d49418f5dd5b22231",
-        "after": "100644 blob a5e48c5cc212342543d817888be00cedc052d363"
+        "before": "100644 blob a5e48c5cc212342543d817888be00cedc052d363",
+        "after": "100644 blob 9c72b14f733e1200da6c037e31abeda3fa6d9757"
       },
       {
         "path": "test/session-handoff.test.mjs",
-        "before": "100644 blob 85de323e5ef261e3097b3919617ed64d763bfbf8",
-        "after": "100644 blob 06d85464261d0ae240f1419b2edb3612699367df"
+        "before": "100644 blob 06d85464261d0ae240f1419b2edb3612699367df",
+        "after": "100644 blob d525a6fe9306e8bfcc469dc738edf62d12cf1132"
       }
     ],
     "after_next": "ADAPTIVE_CONVERGENCE",
     "decision": "KEEP",
-    "intent": "Remove boot ambiguity and make the Host presentation hierarchy explicit without changing cognitive runtime or introducing another owner.",
-    "before_assessment": "PR111 merged; authenticated main tree equals prior candidate. Existing OneShell rows and install guide were verified but boot stage choice and typed micro-prompts were not explicit.",
-    "after_assessment": "Local exact-tree reconstruction: existing presentation owner now has seven typed rows and three ordered boot states, updated bilingual verifier introduction, one-ZIP closure, 100/100 physical role/instruction source counterexamples rejected, neutral edit preserved. Selected inherited presentation, source-integrity and ZIP/Node tests pass; authentic Git history and native candidate CI still required. No claim of real ChatGPT Project compliance or measured human UX gain.",
-    "next_action": "Qualify voting CI on candidate SHA and independently observe real installed Project rendering; continue 6.A read-only audit without an additional phase.",
-    "rollback": "Revert this slice as one commit, restoring three setup files, exact source pins, native tests and generated receipt; regenerate the current HEAD handoff. No state migration.",
+    "intent": "Integrate verified onboarding, inspectable private diary and versioned Atlas without a new core or writer.",
+    "before_assessment": "PR112 merged. Exact base tree reconstructed; diary omitted direct or nonconsecutive sequence turns.",
+    "after_assessment": "Candidate source bytes and Atlas transferred; 31 native diary and Host-language tests passed on exact tree; source epoch validator and predecessor test pass. Full historical replay and candidate CI pending. External delivery not attested.",
+    "next_action": "Qualify exact candidate on native CI and independent installed Project; then 6.A read-only consumer audit.",
+    "rollback": "Revert the candidate commit chain and regenerate the verified handoff from restored HEAD; no state migration.",
     "falsifiers": [
       {
-        "hypothesis": "Typed row and boot micro-prompts preserve source-level responsibility and route separation.",
-        "counterexample": "Swap ten distinct responsibilities or substitute instruction while retaining type; 100 actual temporary source changes.",
-        "oracle": "K2H SETUP typed Host storyboard: 100 physical semantic role/dispatch mutations, neutral control",
+        "hypothesis": "Accepted direct and relay turns can produce private bounded observations.",
+        "counterexample": "Nonconsecutive state sequence, cross-session consent or forged prior observation.",
+        "oracle": "Native diary and session Host-language tests: 31 passed.",
         "status": "PASS_SCOPED"
       },
       {
-        "hypothesis": "The independently verified single archive delivers new metadata and original local Node answer without extra turn.",
-        "counterexample": "Stale HEAD, bad digest, missing or malformed intro, repeated request ID.",
-        "oracle": "K2H SETUP intro and Revision handoff native tests",
+        "hypothesis": "Every altered source is bound to an exact predecessor and active successor.",
+        "counterexample": "Wrong source pin, missing row, promoted external authority.",
+        "oracle": "SIMPLIFY 01 and Unified experience predecessor tests: 2 passed.",
         "status": "PASS_SCOPED"
       },
       {
-        "hypothesis": "Prior exact-source epochs remain immutable, with every affected consumer bound to exact new bytes.",
-        "counterexample": "Mutated source pin, unmodified object drift, permission or missing row.",
-        "oracle": "SIMPLIFY 01/02/02B/06 and Bootstrap presentation successor; authentic historical replay pending",
-        "status": "PASS_SCOPED"
-      },
-      {
-        "hypothesis": "Real ChatGPT follows installed prompt and graphical storyboard with no extra user friction.",
-        "counterexample": "Actual first question lost, extra ZIP requested, altered A or unavailable logo in real Project.",
-        "oracle": "Independent installed Project desktop/mobile and first-turn witness",
+        "hypothesis": "Actual installed Project delivers the exact Atlas link and private diary.",
+        "counterexample": "Unavailable attachment, wrong Atlas or altered original answer.",
+        "oracle": "Independent installed Project witness",
         "status": "BLOCKED_EXTERNAL"
       }
     ],
