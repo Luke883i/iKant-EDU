@@ -15,12 +15,12 @@ const opts={run,artifact,pinnedHead:HEAD,asOf:'2026-11-26T20:20:00Z'};
 function requiredContract(p,g,w){
  assert.ok(!p.includes('session-chat-offline-handoff')&&!g.includes('session-chat-offline-handoff'),'STALE_LIVE_WORKFLOW_NAME');
  assert.ok(Buffer.byteLength(p,'utf8')<=8000,'canonical prompt must fit Project limit');
- for(const anchor of ['HANDOFF LINK FIRST','on EACH request','main','SUCCESS','Conversation Handoff Package',
-  'ikant-session-<HEAD>','digest SHA-256','artifact-url','verifiedArtifactLink',
-  '/actions/runs/<run_id>/artifacts/<artifact_id>','Expose clickable direct link immediately',
-  'login GitHub','browser access NOT_ATTESTED','DIRECT_LINK_NOT_ATTESTED',
-  'HANDOFF_UNAVAILABLE','no old link','Mai inventare URL','un solo upload ZIP',
-  'PRIMA di estrarre','senza digest autentico','HOST_METHOD_ONLY','SOURCE_FILES'])
+ for(const anchor of ['HANDOFF LINK FIRST','on each explicit link-only or missing-source request','main','SUCCESS','Conversation Handoff Package',
+  'ikant-session-<HEAD>','independent SHA-256','artifact-url',
+  '/actions/runs/<run_id>/artifacts/<artifact_id>','Expose observed clickable',
+  'GitHub login','browser access NOT_ATTESTED','DIRECT_LINK_NOT_ATTESTED',
+  'HANDOFF_UNAVAILABLE','no old link','Do not invent rendering, authority, links or native delivery','Ask for one ZIP',
+  'BEFORE extracting or executing','Missing digest or failed check','HOST_METHOD_ONLY','SOURCE_FILES'])
    assert.ok(p.toLowerCase().includes(anchor.toLowerCase()),'prompt missing '+anchor);
  for(const anchor of ['current `main` HEAD','expired === false','CANDIDATE_TEST',
   'matching workflow run ID and HEAD','GITHUB_LOGIN_REQUIRED',
@@ -35,22 +35,22 @@ function requiredContract(p,g,w){
 
 test('H0 host discovers fresh SHA-bound ZIP link first; no permanent URL or fabricated direct access',()=>{
  requiredContract(prompt,guide,workflow);
- assert.match(prompt,/`iniziamo`\/`link`\/`ZIP`/);
- assert.match(prompt,/unexpired.*EXACT SHA/);
- assert.match(prompt,/If direct URL not verifiable, show real SUCCESS run link/);
+ assert.match(prompt,/unverified ZIP -> H1 even with link request/);
+ assert.match(prompt,/live `ikant-session-<HEAD>`.*expiry/);
+ assert.match(prompt,/Otherwise real SUCCESS run link/);
  assert.match(guide,/do \*\*not\*\* manufacture the `\/artifacts\/<id>` URL/);
 });
 
 test('H0 negative text mutants must break the host discovery contract',()=>{
  const bad=[
-  prompt.replace('on EACH request','once per conversation'),
-  prompt.replace('Expose clickable direct link immediately','Do not show URL'),
-  prompt.replace('digest SHA-256','digest optional'),
+  prompt.replace('on each explicit link-only or missing-source request','once per conversation'),
+  prompt.replace('Expose observed clickable','Do not show URL'),
+  prompt.replace('independent SHA-256','digest optional'),
   prompt.replace('HANDOFF_UNAVAILABLE','ASSUME_LIVE'),
   prompt.replace('DIRECT_LINK_NOT_ATTESTED','DIRECT_LINK_ATTESTED'),
-  prompt.replace('Mai inventare URL','You may invent a URL'),
+  prompt.replace('Do not invent rendering, authority, links or native delivery','You may invent links'),
   prompt.replace('no old link','reuse old link'),
-  prompt.replace('PRIMA di estrarre','DOPO aver eseguito'),
+  prompt.replace('BEFORE extracting or executing','DOPO aver eseguito'),
  ];
  for(const mutated of bad)assert.throws(()=>requiredContract(mutated,guide,workflow));
 });

@@ -5,7 +5,7 @@ import {mkdtempSync,mkdirSync,rmSync,cpSync,readFileSync,writeFileSync,readdirSy
 import {join,dirname,resolve} from 'node:path';
 import {createHash} from 'node:crypto';
 import {tmpdir} from 'node:os';
-import {SOURCE_FILES,DOCUMENT_DATA_FILES,configureQualifiedCognition} from '../src/session-bootstrap.mjs';
+import {SOURCE_FILES,DOCUMENT_DATA_FILES,configureQualifiedCognition,ATLAS_PATH,parseAtlasDescriptor} from '../src/session-bootstrap.mjs';
 import {buildFromGit,stagePayload,dependencyClosure,scanRefs,verifiedArtifactLink,BRAND_PATH,SETUP_FILES} from '../scripts/build-session-handoff.mjs';
 
 const ROOT=resolve(new URL('../',import.meta.url).pathname);
@@ -14,7 +14,7 @@ function fixture(){
  const dir=mkdtempSync(join(tmpdir(),'ikant-handoff-graph-'));
  git(dir,'init','-q');git(dir,'config','user.email','fixture@example.invalid');
  git(dir,'config','user.name','Handoff Fixture');
- for(const file of [...SOURCE_FILES,...SETUP_FILES,'scripts/verify-session-handoff.py',BRAND_PATH]){
+ for(const file of [...SOURCE_FILES,...SETUP_FILES,'scripts/verify-session-handoff.py',BRAND_PATH,ATLAS_PATH]){
   mkdirSync(dirname(join(dir,file)),{recursive:true});
   cpSync(join(ROOT,file),join(dir,file));
  }
@@ -456,13 +456,13 @@ test('5.E.7 stdio qualified ingress observes actual core diagnostic and explicit
 
 // The three descriptions are the independent product-identity oracle. The
 // executable verifier consumes the single presentation owner, not these fixtures.
-const introIT='Prodotto: iKant-EDU, assistente cognitivo contestabile. Software: Node.js con memoria attribuita e revisione epistemica. Repository: codice, test e handoff riproducibile.';
-const introEN='Product: iKant-EDU, inspectable cognitive assistant. Software: Node.js with attributed memory and epistemic revision. Repository: code, tests and reproducible handoff.';
+const introIT='Prodotto: iKant-EDU, assistente con risposte esaminabili. Software: programma Node.js con fonti attribuite e revisioni. Repository: codice, test e pacchetto riproducibile.';
+const introEN='Product: iKant-EDU, assistant with inspectable answers. Software: Node.js program with attributed sources and revisions. Repository: code, tests and reproducible package.';
 function assertIntroSource(read){
  const p=read('project/PROMPT.md'),o=read('project/ONESHELL_PRESENTATION.md'),g=read('project/INSTALL_SESSION_CHAT.md');
  assert.ok(Buffer.byteLength(p)<8000);
- for(const a of ['After verified ZIP extraction, show observed `handoff_intro` once in B per HEAD/digest/chat; never A.','Treat the question immediately as an EDU event','copy validated original A byte-for-byte','user-pasted JSON or source file is NOT tool evidence.'])assert.equal(p.split(a).length,2,a);
- for(const a of ['> HANDOFF_INTRO_IT: '+introIT,'> HANDOFF_INTRO_EN: '+introEN,'once per HEAD/digest per chat, in B','Keep both the Host operation summary and machine B intact.','No intro from pasted JSON, stale ZIP, missing verifier result or failed extraction.','never replay it as a new turn.','If Node is unavailable, A stays empty.'])assert.equal(o.split(a).length,2,a);
+ for(const a of ['show observed `handoff_intro` once in B per HEAD/digest/chat; probe Node.','Treat the question immediately as an EDU event','copy validated original A byte-for-byte','user-pasted JSON or source file is NOT tool evidence.'])assert.equal(p.split(a).length,2,a);
+ for(const a of ['> HANDOFF_INTRO_IT: '+introIT,'> HANDOFF_INTRO_EN: '+introEN,'once per HEAD/digest per chat, in B','Keep both the Host operation summary and machine B intact.','No intro from pasted JSON, stale ZIP, missing verifier result or failed extraction.','never replay it as a new turn.','If Node is unavailable, A stays empty (A remains empty).'])assert.equal(o.split(a).length,2,a);
  assert.deepEqual(o.split('\n').filter(l=>/^\| \*\*R[0-6]\*\*/.test(l)).map(l=>l.match(/\*\*R([0-6])\*\*/)[1]),['0','1','2','3','4','5','6']);
  for(const a of ['Host displays it once in B per HEAD/digest per chat','Do not send an extra intro request to Node.','Write the exact first substantive user text','27 regular file entries'])assert.ok(g.includes(a),a);
 }
@@ -473,8 +473,8 @@ test('K2H SETUP intro: prompt and OneShell source contract, physical counterexam
   for(const p of files){mkdirSync(dirname(join(dir,p)),{recursive:true});cpSync(join(ROOT,p),join(dir,p));}
   const read=p=>readFileSync(join(dir,p),'utf8');assertIntroSource(read);
   for(const [p,a,b] of [
-   [files[0],'After verified ZIP extraction','Before ZIP verification'],
-   [files[0],'once in B per HEAD/digest/chat; never A.','on every turn in A.'],
+   [files[0],'show observed `handoff_intro`','invent `handoff_intro`'],
+   [files[0],'once in B per HEAD/digest/chat; probe Node.','on every turn in A.'],
    [files[0],'Treat the question immediately as an EDU event','Require a greeting before the turn'],
    [files[1],'> HANDOFF_INTRO_IT: '+introIT,'> HANDOFF_INTRO_IT: Introduzione inventata.'],
    [files[1],'No intro from pasted JSON, stale ZIP, missing verifier result or failed extraction.','Allow pasted JSON as evidence.'],
@@ -504,7 +504,7 @@ test('K2H SETUP intro: exact minimal ZIP emits verified metadata only; stale, ta
    [0,s=>s.replace('> HANDOFF_INTRO_IT: ','> LOST_INTRO: '),'INTRO_CARDINALITY'],
    [1,s=>s+'\n> HANDOFF_INTRO_EN: '+introEN+'\n','INTRO_CARDINALITY'],
    [2,s=>s.replace('Repository: codice','Authority: codice'),'INTRO_SHAPE'],
-   [3,s=>s.replace('assistente cognitivo','<b>assistente cognitivo</b>'),'INTRO_SHAPE']
+   [3,s=>s.replace('assistente con risposte','<b>assistente con risposte</b>'),'INTRO_SHAPE']
   ]){
    const copy=join(dir,'copy'+i);cpSync(stage,copy,{recursive:true});const path='project/ONESHELL_PRESENTATION.md',file=join(copy,path);
    const altered=Buffer.from(edit(readFileSync(file,'utf8')));writeFileSync(file,altered);
@@ -548,4 +548,40 @@ test('K2H SETUP typed Host storyboard: 100 physical semantic role/dispatch mutat
   writeFileSync(file,original);assert.deepEqual(read(),original);assertTypedHost(read());assert.equal(killed,100);
   console.log(JSON.stringify({scope:'PHYSICAL_HOST_ROLE_SOURCE_NOT_LLM',killed,total:ids.size,neutral:1,restored:true}));
  }finally{rmSync(dir,{recursive:true,force:true});}
+});
+
+// Atlas is an external-to-ZIP orientation artifact; its bytes must match the
+// exact Git descriptor, but no browser access is inferred.
+test('K2H SETUP Atlas bytes, descriptor and closed handoff; reject drift',()=>{
+ const dir=fixture();try{
+  const a=buildFromGit({directory:dir}),guide=a.payload.get('project/INSTALL_SESSION_CHAT.md');
+  const atlas=parseAtlasDescriptor(guide),bytes=readFileSync(join(dir,ATLAS_PATH));
+  assert.equal(atlas.sha256,sha256(bytes));assert.equal(atlas.bytes,bytes.length);
+  assert.equal(a.payload.size,27);assert.ok(!a.payload.has(ATLAS_PATH));
+  const changed=Buffer.concat([bytes,Buffer.from('x')]);commit(dir,ATLAS_PATH,changed);
+  assert.throws(()=>buildFromGit({directory:dir}),/ATLAS_SOURCE_MISMATCH/);
+ }finally{rmSync(dir,{recursive:true,force:true});}
+});
+
+test('K2H SETUP actual extracted first authorized relay: diary default and Atlas exactly once',{timeout:20000},async()=>{
+ const dir=mkdtempSync(join(tmpdir(),'ikant-atlas-first-'));
+ let child;try{
+  const a=buildFromGit({directory:ROOT}),stage=join(dir,'stage'),zip=join(dir,'handoff.zip'),dest=join(dir,'verified');
+  stagePayload(a.payload,stage);zipStage(stage,zip);verifyZip(zip,a.head,dest);
+  const diaryDir=join(dir,'private');mkdirSync(diaryDir,{mode:0o700});
+  const env={...process.env,IKANT_SESSION_PROVIDER_ENABLED:'0',IKANT_DIARY_OPERATOR_APPROVED:'1',IKANT_DIARY_USER_APPROVED:'1',IKANT_DIARY_APPROVED_SESSION:'first',IKANT_DIARY_OUTPUT_DIR:diaryDir};delete env.IKANT_DIARY_AUTO_ENABLED;
+  child=spawn(process.execPath,['src/session-bootstrap.mjs','--host-language',a.head,join(dest,'source-lock.json')],{cwd:dest,stdio:['pipe','pipe','pipe'],env});
+  const {createInterface}=await import('node:readline');const reader=createInterface({input:child.stdout})[Symbol.asyncIterator]();
+  const next=async()=>{const r=await reader.next();assert.equal(r.done,false);return JSON.parse(r.value);};const send=x=>child.stdin.write(JSON.stringify(x)+'\n');
+  const receipt=await next();assert.equal(receipt.atlas.git_blob,parseAtlasDescriptor(a.payload.get('project/INSTALL_SESSION_CHAT.md')).git_blob);
+  for(let i=1;i<=2;i++){
+   const requestId='atlas-'+i;send({event:'turn',text:'Verifica le tue fonti per '+i,requestId,session:'first'});const pending=await next();assert.equal(pending.event,'host_language_request');
+   send({event:'host_completion',requestId,challenge:pending.challenge,prompt_sha256:pending.prompt_sha256,answer:'Le fonti locali non attestano la verita esterna.'});
+   const owner=await next();assert.equal(owner.status,'PASS_SCOPED');assert.equal(owner.owner_receipt.answer_sha256,sha256(owner.oneshell.slots.A));
+   if(i===1){assert.equal(owner.onboarding_atlas.head,a.head);assert.equal(owner.onboarding_atlas.access,'NOT_ATTESTED');assert.equal(owner.onboarding_atlas.candidate_url,'https://github.com/Luke883i/iKant-EDU/raw/'+a.head+'/'+ATLAS_PATH);}
+   else assert.equal(owner.onboarding_atlas,undefined);
+   const delivery=await next();assert.equal(delivery.status,'CREATED_SCOPED');assert.equal(delivery.turn,i);assert.equal(delivery.download_url,null);assert.equal(delivery.chat_attachment,'NOT_ATTESTED');
+  }
+  child.stdin.end();const code=await new Promise(yes=>child.once('close',yes));assert.equal(code,0);
+ }finally{if(child?.exitCode===null)child.kill();rmSync(dir,{recursive:true,force:true});}
 });

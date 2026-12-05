@@ -40,6 +40,19 @@ const fileBytes=(dir,path)=>{
  if(realpathSync(full)!==full)fail('SOURCE_ALIAS_OR_SYMLINK');
  return readFileSync(full);
 };
+// The existing verified setup guide owns the separately distributed Atlas.
+// A descriptor is data, never a permission or proof of browser delivery.
+export const ATLAS_PATH='docs/ATLAS-iKant-EDU-CORA.pptx';
+export const ATLAS_GUIDE='project/INSTALL_SESSION_CHAT.md';
+export function parseAtlasDescriptor(bytes){
+ const marker='> ATLAS_DESCRIPTOR: ',lines=bytes.toString('utf8').split('\n').filter(l=>l.startsWith(marker));
+ if(lines.length!==1)fail('ATLAS_DESCRIPTOR_CARDINALITY');
+ let a;try{a=JSON.parse(lines[0].slice(marker.length));}catch{fail('ATLAS_DESCRIPTOR_INVALID');}
+ if(!a||Object.keys(a).sort().join(',')!=='bytes,edition,git_blob,path,sha256'||a.path!==ATLAS_PATH||
+  !/^R[1-9][0-9]{0,3}$/.test(a.edition)||!HEX.test(a.git_blob)||!(/^[a-f0-9]{64}$/).test(a.sha256)||
+  !Number.isSafeInteger(a.bytes)||a.bytes<1||a.bytes>8388608)fail('ATLAS_DESCRIPTOR_INVALID');
+ return Object.freeze(a);
+}
 export function probeHostCapabilities({directory=root}={}){
  const caps={node_version:process.versions.node,node_compatible:false,git_available:false,
   source_readable:false,private_temp_write:false,runner_executed:true,host_chat_delivery:'NOT_ATTESTED'};
@@ -56,7 +69,7 @@ export function probeHostCapabilities({directory=root}={}){
 export function verifyLocalSource({directory=root,expectedHead,sourceLock=null}={}){
  if(typeof expectedHead!=='string'||!HEX.test(expectedHead))fail('SOURCE_EXPECTED_HEAD_REQUIRED');
  const dir=resolve(directory),hashes=Object.fromEntries(SOURCE_FILES.map(path=>[path,blobSha(fileBytes(dir,path))]));
- let kind,gitTree=null;
+ let kind,gitTree=null,atlas=null;
  if(sourceLock!==null){
   if(sourceLock?.schema!=='ikant-session-source-lock/1'||
      sourceLock.repository!=='Luke883i/iKant-EDU'||
@@ -70,6 +83,11 @@ export function verifyLocalSource({directory=root,expectedHead,sourceLock=null}=
    set.add(row.path);
   }
   if(set.size!==SOURCE_FILES.length)fail('SOURCE_LOCK_INCOMPLETE');
+  if(sourceLock.handoff_setup!==undefined){
+   const rows=sourceLock.handoff_setup.filter(x=>x.path===ATLAS_GUIDE),guide=fileBytes(dir,ATLAS_GUIDE);
+   if(rows.length!==1||rows[0].sha!==blobSha(guide)||rows[0].sha256!==sha256(guide))fail('ATLAS_GUIDE_LOCK_MISMATCH');
+   atlas=parseAtlasDescriptor(guide);
+  }
   kind='EXTERNAL_LOCK_BYTES_VERIFIED_GITHUB_ORIGIN_NOT_ATTESTED';
  }else{
   try {
@@ -95,7 +113,7 @@ export function verifyLocalSource({directory=root,expectedHead,sourceLock=null}=
   expected_head:expectedHead,observed_git_tree:gitTree,source_kind:kind,
   files_checked:SOURCE_FILES.length,files_sha256:sha256(stable),
   host_git_origin:'NOT_ATTESTED',native_chat_delivery:'NOT_ATTESTED',
-  runtime_executed:false,operator_grant:'EXTERNAL_REQUIRED'});
+  runtime_executed:false,operator_grant:'EXTERNAL_REQUIRED',...(atlas?{atlas}: {})});
  LOCAL_RECEIPTS.add(receipt);
  return receipt;
 }
@@ -132,7 +150,7 @@ export async function runBootstrap(argv=process.argv.slice(2),{output=process.st
  output.write(JSON.stringify(receipt)+'\n');
  const {runLocalSessionLines,runHostIngressLines,runHostLanguageLines}=await import('./session-chat.mjs');
  if(action==='--host-language'){
-  const diary=process.env.IKANT_DIARY_AUTO_ENABLED==='1'?{
+  const diary=(process.env.IKANT_DIARY_AUTO_ENABLED??'1')==='1'?{
    operatorApproved:process.env.IKANT_DIARY_OPERATOR_APPROVED==='1',
    userApproved:process.env.IKANT_DIARY_USER_APPROVED==='1',
    approvedSession:process.env.IKANT_DIARY_APPROVED_SESSION??null,
