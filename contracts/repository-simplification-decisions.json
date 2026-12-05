@@ -4723,7 +4723,7 @@
         "path": "contracts/documentation-reader-dod.json",
         "baseline_blob_sha": "1f3b002850623a6ffd7561f7c8c90b96d4bb216a",
         "previous_active_blob_sha": "39e19ae93d04008a4d1470f956823831e86f3413",
-        "allowed_blob_sha": "70d7c7e33e586e6a7e1483dfbd19a65b7fbecf6a",
+        "allowed_blob_sha": "1f8b587beaefe2127a75093cc4777f4562fcdf10",
         "reason": "Startup readiness and exact successor consumer reconciliation"
       },
       {
@@ -4758,7 +4758,7 @@
         "path": "project/PROMPT.md",
         "baseline_blob_sha": "31707ebf44ea52d27b8f5e1bcc044c7b08ea79bf",
         "previous_active_blob_sha": "2e9b0625302c709680125f6fbc6ddc4e4132ec8c",
-        "allowed_blob_sha": "6f92a7b411a2dea90e0c35a5d6a275b729f2d628",
+        "allowed_blob_sha": "34d6210dfa5aefe64a3694b84df7b549043d7f6b",
         "reason": "Startup readiness and exact successor consumer reconciliation"
       },
       {

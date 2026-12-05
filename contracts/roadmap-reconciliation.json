@@ -343,7 +343,7 @@
     "decision": "KEEP",
     "intent": "Correct the four reported onboarding regressions without new cognitive state or owner.",
     "before_assessment": "PR113 merged; two user-observed accepted turns lacked private diary due to OPERATOR_PERMISSION_REQUIRED. Atlas appeared only after first turn.",
-    "after_assessment": "Local exact shallow base tree; 44 native/source-contract tests, six extracted-handoff tests, two source transition tests pass. No installed Project witness.",
+    "after_assessment": "Original PR114 CI refuted explicit ingress owner; restored --host-ingress without diary bypass. Scoped native regression and startup mutations pass; full CI and installed Project remain open.",
     "next_action": "Qualify authentic candidate CI and installed Project; then resume 6.A read-only consumer audit.",
     "rollback": "Revert candidate commits and regenerate verified handoff from restored HEAD; no state migration.",
     "falsifiers": [
@@ -388,12 +388,12 @@
       {
         "path": "contracts/documentation-reader-dod.json",
         "before": "100644 blob 39e19ae93d04008a4d1470f956823831e86f3413",
-        "after": "100644 blob 70d7c7e33e586e6a7e1483dfbd19a65b7fbecf6a"
+        "after": "100644 blob 1f8b587beaefe2127a75093cc4777f4562fcdf10"
       },
       {
         "path": "contracts/repository-simplification-decisions.json",
         "before": "100644 blob 4260a1ff716e8fca457922fb95287ddbb11b2920",
-        "after": "100644 blob b344a9971e18c846b5c44be9df7552b09df2df0a"
+        "after": "100644 blob 2d880c6aed94656088ee3be544813574c9b2c48f"
       },
       {
         "path": "contracts/surface-unification.json",
@@ -418,7 +418,7 @@
       {
         "path": "project/PROMPT.md",
         "before": "100644 blob 2e9b0625302c709680125f6fbc6ddc4e4132ec8c",
-        "after": "100644 blob 6f92a7b411a2dea90e0c35a5d6a275b729f2d628"
+        "after": "100644 blob 34d6210dfa5aefe64a3694b84df7b549043d7f6b"
       },
       {
         "path": "scripts/adaptive-local-adoption.mjs",
@@ -483,7 +483,7 @@
       {
         "path": "test/repository-simplification-contract.test.mjs",
         "before": "100644 blob 28fed0edd861a454ad719eed2c138473f77b2219",
-        "after": "100644 blob a2d83e8f01f5b8baae36982595f534f07e5fc132"
+        "after": "100644 blob 516403610d1652ba0ecc51466ecc71c89be70b50"
       },
       {
         "path": "test/session-handoff.test.mjs",
