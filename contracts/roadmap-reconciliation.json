@@ -353,22 +353,22 @@
       {
         "path": "contracts/cognitive-backlog-v3-dod.json",
         "before": "100644 blob cc53a68cee933c3a6dbe852b96c007a3f1632561",
-        "after": "100644 blob cdd97963f9f508bd40c212b673154991814b05f9"
+        "after": "100644 blob beda46ed13c1a0f7b5f4eee1292188b73828befa"
       },
       {
         "path": "contracts/documentation-reader-dod.json",
         "before": "100644 blob 6cf56f41430876692bc5f920af5c7c198df5d0e6",
-        "after": "100644 blob 531e2bed9710b4f1c354615b265dc18ecad2c24d"
+        "after": "100644 blob edd9a552d2856c8582ccad81c1af9439b5afe35a"
       },
       {
         "path": "contracts/repository-simplification-decisions.json",
         "before": "100644 blob 500c74d7c564388193aab3a202eccfad626539ae",
-        "after": "100644 blob b8f5a9c92ccd14948002de29617e6cea22722b36"
+        "after": "100644 blob 18dc41f7b3a24126ee02c77077cd37a947755659"
       },
       {
         "path": "contracts/surface-unification.json",
         "before": "100644 blob 4a396ba2c82a498d3f1e9bab3bd0ad9559eef9d3",
-        "after": "100644 blob ac775ef074702fa9e423736fce31d8d40aee1b91"
+        "after": "100644 blob 9275ca1dc026d2af817d6df0f66a48d52a1ca024"
       },
       {
         "path": "docs/ATLAS-iKant-EDU-CORA.pptx",
@@ -378,32 +378,32 @@
       {
         "path": "project/COGNITIVE_BACKLOG_PRESENTATION.md",
         "before": "100644 blob ab7af3826c6a126fb38ecb827da3aa72f67975d6",
-        "after": "100644 blob bcc55b605941fab618b0a310c4829d2cf5cfce22"
+        "after": "100644 blob 669ff1e07073c13134d2191079851553b1b545c3"
       },
       {
         "path": "project/INSTALL_SESSION_CHAT.md",
         "before": "100644 blob a8a5dda30718a0bdad0a456a753243cf383393e2",
-        "after": "100644 blob d2ed46fae0ff37f7dd4faa5bdb122de963dabacd"
+        "after": "100644 blob 8c616127736353d47ef66e98f4e0c983e3c8f0e2"
       },
       {
         "path": "project/ONESHELL_PRESENTATION.md",
         "before": "100644 blob c481aa0f4b4356ec3c56c1767534e9208bccbcf8",
-        "after": "100644 blob b1803eb42313d730441293e477249d8a340b7670"
+        "after": "100644 blob 0b49282744d5e61831a7bb33ea2c73f4b136f9ab"
       },
       {
         "path": "project/PROMPT.md",
         "before": "100644 blob 61a9b03a2a3f6e8b15c7c564a2622a032c677cc9",
-        "after": "100644 blob a5ad630ea556d4a4abfad691b0b910f454db7e54"
+        "after": "100644 blob 7d2237e47fbdb3359c9ce47efc47730dc8168244"
       },
       {
         "path": "scripts/adaptive-local-adoption.mjs",
         "before": "100644 blob b932b18a6d9595ebb8f98574b7100cdc15d82c5b",
-        "after": "100644 blob 082e842e1d11b1516fe945d71072aaa0ec49049c"
+        "after": "100644 blob 6de8420ef9ef7de9efe50bad0db124e1866812c9"
       },
       {
         "path": "scripts/adaptive-recurrent-learning.mjs",
         "before": "100644 blob cfe29c3008d05488d2b670254d341a02173795f9",
-        "after": "100644 blob 5f51373291a59f10a89a84a78fc8cac726574244"
+        "after": "100644 blob f6f41f9f496e28bddbd358ea8c326023ad777faa"
       },
       {
         "path": "scripts/build-session-handoff.mjs",
@@ -423,7 +423,7 @@
       {
         "path": "src/cognitive-backlog.mjs",
         "before": "100644 blob 1d746592479e14bf745e11d4bc8f49bf5db28064",
-        "after": "100644 blob 034594bc99436904b4420823f51dbe457381c318"
+        "after": "100644 blob 1ff06c47809ca3c580b3db9a595a9920c9b2c552"
       },
       {
         "path": "src/session-bootstrap.mjs",
@@ -433,7 +433,7 @@
       {
         "path": "src/session-chat.mjs",
         "before": "100644 blob 7ff95f6cf4e8c2ee63d62ad3673fc73cd9087391",
-        "after": "100644 blob 96622d86d96389daeec16040cbc92bf0afb7dbb8"
+        "after": "100644 blob 4626739c201defa41ffd2d53e52ef183a4db31e1"
       },
       {
         "path": "test/adaptive-strategy.test.mjs",
@@ -458,7 +458,7 @@
       {
         "path": "test/diary-postturn-delivery.test.mjs",
         "before": "100644 blob 69899f7511857f6a923933d86293ea833d6370ba",
-        "after": "100644 blob dd015c0327919dc8993d726f784853a96d2e210f"
+        "after": "100644 blob d4d9ceab2b45b229091c16370668ee6a51f29403"
       },
       {
         "path": "test/handoff-link-live-contract.test.mjs",
@@ -468,19 +468,19 @@
       {
         "path": "test/repository-simplification-contract.test.mjs",
         "before": "100644 blob a5e48c5cc212342543d817888be00cedc052d363",
-        "after": "100644 blob 9c72b14f733e1200da6c037e31abeda3fa6d9757"
+        "after": "100644 blob d394080b79206628b0c42df0f0021650506af6ca"
       },
       {
         "path": "test/session-handoff.test.mjs",
         "before": "100644 blob 06d85464261d0ae240f1419b2edb3612699367df",
-        "after": "100644 blob d525a6fe9306e8bfcc469dc738edf62d12cf1132"
+        "after": "100644 blob e01340938094c11ae8462a6b1099e0da83f16369"
       }
     ],
     "after_next": "ADAPTIVE_CONVERGENCE",
     "decision": "KEEP",
     "intent": "Integrate verified onboarding, inspectable private diary and versioned Atlas without a new core or writer.",
     "before_assessment": "PR112 merged. Exact base tree reconstructed; diary omitted direct or nonconsecutive sequence turns.",
-    "after_assessment": "Candidate source bytes and Atlas transferred; 31 native diary and Host-language tests passed on exact tree; source epoch validator and predecessor test pass. Full historical replay and candidate CI pending. External delivery not attested.",
+    "after_assessment": "Original candidate CI completed 17 success and 4 failures. Exact candidate tree reconstructed; inherited prompt and OneShell obligations restored, native diary integrity bound to original observation and full report replay. Local selected tests and physical falsification required; final authentic CI and external witness pending.",
     "next_action": "Qualify exact candidate on native CI and independent installed Project; then 6.A read-only consumer audit.",
     "rollback": "Revert the candidate commit chain and regenerate the verified handoff from restored HEAD; no state migration.",
     "falsifiers": [
@@ -501,6 +501,24 @@
         "counterexample": "Unavailable attachment, wrong Atlas or altered original answer.",
         "oracle": "Independent installed Project witness",
         "status": "BLOCKED_EXTERNAL"
+      },
+      {
+        "hypothesis": "Restored first substantive EDU and mandatory R0 preserve historical source and handoff oracles.",
+        "counterexample": "Remove first-turn invariant or mandatory logo instruction; baseline oracle must reject.",
+        "oracle": "GOLD g_edu, PR3, Revision handoff; physical g_edu1 and g_edu2 killed.",
+        "status": "PASS_SCOPED"
+      },
+      {
+        "hypothesis": "Automatic private diary attachment requires observed native observation and full original event reconstruction.",
+        "counterexample": "Alter counts or method, strip observation from HTML and rehash, downgrade original event to trace-only.",
+        "oracle": "DoD FALSIFY native diary postturn delivery and successor tests.",
+        "status": "PASS_SCOPED"
+      },
+      {
+        "hypothesis": "Qualified relay covers direct and linguistic turns, while old fallback protocols keep their output contract.",
+        "counterexample": "Unsupported fallback claims automatic diary or repeats an accepted turn.",
+        "oracle": "K2H SETUP actual extracted first authorized relay and fallback control.",
+        "status": "PASS_SCOPED"
       }
     ],
     "external": "BLOCKED_EXTERNAL",
