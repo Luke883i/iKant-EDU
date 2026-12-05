@@ -1,5 +1,5 @@
 export {buildCognitiveBacklog,renderCognitiveBacklog,createCognitiveBacklogFile} from './cognitive-backlog.mjs';
-import {createCognitiveDiaryDelivery,diaryObservation} from './cognitive-backlog.mjs';
+import {createCognitiveDiaryDelivery,diaryObservation,checkCognitiveDiaryReadiness} from './cognitive-backlog.mjs';
 /**
  * Session-chat local runner (JSON lines). Distinct from MCP.
  * A Project prompt NEVER starts this process. A separately authorized
@@ -487,7 +487,7 @@ export async function runHostIngressLines(input=process.stdin,output=process.std
  * stdout ikant-edu-session-host-ingress/1 (A only from verified Node turn)
  */
 export async function runHostLanguageLines(input=process.stdin,output=process.stdout,
- {sourceReceipt=null,replyTimeoutMs=90000,diary=null}={}){
+ {sourceReceipt=null,replyTimeoutMs=90000,diary=null,requireDiary=false}={}){
  if(!isLocalSourceReceipt(sourceReceipt))throw new TypeError('HOST_PORT_SOURCE_RECEIPT_REQUIRED');
  if(!Number.isSafeInteger(replyTimeoutMs)||replyTimeoutMs<20||replyTimeoutMs>120000)
   throw new TypeError('HOST_BRIDGE_TIMEOUT_INVALID');
@@ -581,6 +581,10 @@ export async function runHostLanguageLines(input=process.stdin,output=process.st
     if(active)throw new Error('HOST_BRIDGE_BUSY');
     const {event,...inputTurn}=e;
     const a=event==='advanced_turn'?advancedArguments(inputTurn):argumentsFor(inputTurn); // retain existing request, session and consent rules
+    if(requireDiary&&!diaryRevoked){
+     const readiness=checkCognitiveDiaryReadiness(diary??{},a.session);
+     if(readiness.status!=='READY_SCOPED'){emit(hostIngressBlank('DIARY_PREFLIGHT_'+readiness.reason));continue;}
+    }
     active={a,task:null,hostRequest:null,attemptId:randomBytes(12).toString('hex'),completionObservation:null};
     const task=(event==='advanced_turn'?runtime.advancedTurn(inputTurn):runtime.turn(a)).then(raw=>{
      const accepted=raw.status==='PASS_SCOPED'?

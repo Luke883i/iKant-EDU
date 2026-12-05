@@ -22,7 +22,7 @@ function source(){
   blobs:SOURCE_FILES.map(path=>({path,sha:blob(readFileSync(join(ROOT,path)))}))};
  return verifyLocalSource({directory:ROOT,expectedHead:HEAD,sourceLock:lock});
 }
-function start(diary){
+function start(diary,requireDiary=false){
  const input=new PassThrough(),out=new PassThrough(),queue=[],waiters=[];
  createInterface({input:out}).on('line',line=>{
   const value=JSON.parse(line);if(waiters.length)waiters.shift()(value);else queue.push(value);
@@ -31,7 +31,7 @@ function start(diary){
   const id=setTimeout(()=>reject(new Error('DIARY_NO_EVENT')),4000);
   waiters.push(x=>{clearTimeout(id);resolve(x)});
  });
- const task=runHostLanguageLines(input,out,{sourceReceipt:source(),diary});
+ const task=runHostLanguageLines(input,out,{sourceReceipt:source(),diary,requireDiary});
  return {send:x=>input.write(JSON.stringify(x)+'\n'),next,
   close:async()=>{input.end();await task;}};
 }
@@ -202,4 +202,25 @@ test('DoD successor: relay, K2 sequence gap, direct response, redaction, prior i
   port.send({event:'diary_revoke',session:'unit',ack:'CALLER_REVOKES_PRIVATE_DIARY'});assert.equal((await port.next()).event,'diary_revoked');
   const revoked=await accepted(port,'after-revocation');assert.equal(revoked.delivery.reason,'DIARY_REVOKED');assert.equal(revoked.ownerOutput.diary_observation,undefined);assert.equal(readdirSync(dir).length,3);
  }finally{await port.close();for(const k of Object.keys(process.env))if(!(k in oldEnv))delete process.env[k];Object.assign(process.env,oldEnv);rmSync(dir,{recursive:true,force:true});}
+});
+
+// Same process, original request ID, no provider or state write before readiness.
+test('DoD PREFLIGHT: required private diary blocks unauthorized or unsafe new turns before provider, recovers once',async()=>{
+ const dir=mkdtempSync(join(tmpdir(),'ikant-required-diary-'));
+ const good={operatorApproved:true,userApproved:true,approvedSession:'unit',outputDirectory:dir};
+ const send=(port,session='unit')=>port.send({event:'turn',text:'Verifica le tue fonti per readiness',requestId:'readiness',session});
+ const blocked=(row,reason)=>{assert.equal(row.status,'NO_VERIFIED_OWNER_ANSWER');assert.equal(row.owner_status,'DIARY_PREFLIGHT_'+reason);assert.equal(row.oneshell.slots.A,'');assert.equal(row.new_turn,false);assert.equal(row.state_effect,'NO_NEW_WRITE_ATTESTED');};
+ try{
+  for(const [options,session,reason] of [[{...good,operatorApproved:false},'unit','OPERATOR_PERMISSION_REQUIRED'],[{...good,userApproved:false},'unit','EXPLICIT_USER_APPROVAL_REQUIRED'],[good,'foreign','CONSENT_SESSION_SCOPE_MISMATCH'],[{...good,outputDirectory:join(dir,'missing')},'unit','PRIVATE_OUTPUT_DIRECTORY_UNAVAILABLE']]){
+   const port=start(options,true);try{send(port,session);blocked(await port.next(),reason);}finally{await port.close();}
+   assert.deepEqual(readdirSync(dir),[]);
+  }
+  const port=start(good,true);try{
+   chmodSync(dir,0o755);send(port);blocked(await port.next(),'PRIVATE_OUTPUT_DIRECTORY_PERMISSIONS_REQUIRED');
+   chmodSync(dir,0o700);const first=await accepted(port,'readiness');assert.equal(first.ownerOutput.owner_receipt.turn,1);assert.equal(first.delivery.status,'CREATED_SCOPED');assert.equal(handoff(first).status,'PRIVATE_FILE_READY_FOR_HOST_ATTACHMENT');
+   chmodSync(dir,0o500);port.send({event:'turn',text:'Next question',requestId:'next',session:'unit'});blocked(await port.next(),'PRIVATE_OUTPUT_DIRECTORY_PERMISSIONS_REQUIRED');
+   chmodSync(dir,0o700);port.send({event:'diary_revoke',session:'unit',ack:'CALLER_REVOKES_PRIVATE_DIARY'});assert.equal((await port.next()).event,'diary_revoked');
+   const next=await accepted(port,'revoked');assert.equal(next.ownerOutput.owner_receipt.turn,2);assert.equal(next.delivery.reason,'DIARY_REVOKED');assert.equal(readdirSync(dir).length,1);
+  }finally{await port.close();}
+ }finally{chmodSync(dir,0o700);rmSync(dir,{recursive:true,force:true});}
 });

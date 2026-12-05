@@ -574,6 +574,7 @@ test('K2H SETUP actual extracted first authorized relay: diary default and Atlas
   const {createInterface}=await import('node:readline');const reader=createInterface({input:child.stdout})[Symbol.asyncIterator]();
   const next=async()=>{const r=await reader.next();assert.equal(r.done,false);return JSON.parse(r.value);};const send=x=>child.stdin.write(JSON.stringify(x)+'\n');
   const receipt=await next();assert.equal(receipt.atlas.git_blob,parseAtlasDescriptor(a.payload.get('project/INSTALL_SESSION_CHAT.md')).git_blob);
+  assert.equal(receipt.diary_preflight.status,'READY_SCOPED');assert.equal(receipt.diary_preflight.session,'first');assert.equal(receipt.runtime_executed,false);
   for(let i=1;i<=2;i++){
    const requestId='atlas-'+i;send({event:'turn',text:'Verifica le tue fonti per '+i,requestId,session:'first'});const pending=await next();assert.equal(pending.event,'host_language_request');
    send({event:'host_completion',requestId,challenge:pending.challenge,prompt_sha256:pending.prompt_sha256,answer:'Le fonti locali non attestano la verita esterna.'});
@@ -583,6 +584,15 @@ test('K2H SETUP actual extracted first authorized relay: diary default and Atlas
    const delivery=await next();assert.equal(delivery.status,'CREATED_SCOPED');assert.equal(delivery.turn,i);assert.equal(delivery.download_url,null);assert.equal(delivery.chat_attachment,'NOT_ATTESTED');
   }
   child.stdin.end();const code=await new Promise(yes=>child.once('close',yes));assert.equal(code,0);
+  // Actual verified archive with missing operator grant must not admit a turn.
+  const args=['src/session-bootstrap.mjs','--host-language',a.head,join(dest,'source-lock.json')];
+  const input=JSON.stringify({event:'turn',text:'Chi sei?',requestId:'denied',session:'first'})+'\n';
+  const denied=spawnSync(process.execPath,args,{cwd:dest,env:{...env,IKANT_DIARY_OPERATOR_APPROVED:'0'},encoding:'utf8',timeout:15000,input});
+  assert.equal(denied.status,0,denied.stderr);const rows=denied.stdout.trim().split('\n').map(JSON.parse);
+  assert.equal(rows.length,2);assert.equal(rows[0].diary_preflight.status,'BLOCKED');assert.equal(rows[0].diary_preflight.reason,'OPERATOR_PERMISSION_REQUIRED');
+  assert.equal(rows[1].owner_status,'DIARY_PREFLIGHT_OPERATOR_PERMISSION_REQUIRED');assert.equal(rows[1].oneshell.slots.A,'');assert.equal(rows[1].new_turn,false);assert.equal(rows[1].state_effect,'NO_NEW_WRITE_ATTESTED');
+  const invalid=spawnSync(process.execPath,args,{cwd:dest,env:{...env,IKANT_DIARY_AUTO_ENABLED:''},encoding:'utf8',timeout:15000,input});assert.notEqual(invalid.status,0);assert.match(invalid.stderr,/DIARY_AUTO_SWITCH_INVALID/);
+  const optOut=spawnSync(process.execPath,args,{cwd:dest,env:{...env,IKANT_DIARY_AUTO_ENABLED:'0'},encoding:'utf8',timeout:15000,input:''});assert.equal(optOut.status,0,optOut.stderr);assert.equal(JSON.parse(optOut.stdout.trim()).diary_preflight.status,'EXPLICIT_OPT_OUT');
   // The two older protocols deliberately retain their output contract. They are
   // not alternative automatic diary/Atlas paths; never replay an accepted turn.
   for(const route of ['--run','--host-ingress']){
