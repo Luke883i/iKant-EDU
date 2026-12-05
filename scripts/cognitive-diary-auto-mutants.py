@@ -19,7 +19,7 @@ MUTANTS=[
  ('disable_post_turn','src/session-chat.mjs','if(diaryAfterAccepted){','if(false&&diaryAfterAccepted){'),
  ('bypass_human_consent','src/cognitive-backlog.mjs',"if(!userApproved)return failDelivery('EXPLICIT_USER_APPROVAL_REQUIRED');","if(false&&!userApproved)return failDelivery('EXPLICIT_USER_APPROVAL_REQUIRED');"),
  ('bypass_operator_consent','src/cognitive-backlog.mjs',"if(!operatorApproved)return failDelivery('OPERATOR_PERMISSION_REQUIRED');","if(false&&!operatorApproved)return failDelivery('OPERATOR_PERMISSION_REQUIRED');"),
- ('cross_session_leak','src/cognitive-backlog.mjs',"if(hostLanguageRequest?.session!==approvedSession)","if(false&&hostLanguageRequest?.session!==approvedSession)"),
+ ('cross_session_leak','src/cognitive-backlog.mjs',"if((ownerOutput?.diary_observation?.session??hostLanguageRequest?.session)!==approvedSession)","if(false&&(ownerOutput?.diary_observation?.session??hostLanguageRequest?.session)!==approvedSession)"),
  ('unredact_answer','src/cognitive-backlog.mjs','createCognitiveBacklogFile({evidence,expectedHead,output});','createCognitiveBacklogFile({evidence,expectedHead,output,includeAnswers:true});'),
  ('forget_prior_turn','src/cognitive-backlog.mjs','const evidence=prior&&prior.turn===turn-1','const evidence=false&&prior&&prior.turn===turn-1'),
  ('invent_chat_link','src/cognitive-backlog.mjs','download_url:null,\n    authorization:','download_url:"https://example.invalid/forged",\n    authorization:'),
