@@ -358,12 +358,12 @@
       {
         "path": "contracts/documentation-reader-dod.json",
         "before": "100644 blob 6cf56f41430876692bc5f920af5c7c198df5d0e6",
-        "after": "100644 blob edd9a552d2856c8582ccad81c1af9439b5afe35a"
+        "after": "100644 blob 39e19ae93d04008a4d1470f956823831e86f3413"
       },
       {
         "path": "contracts/repository-simplification-decisions.json",
         "before": "100644 blob 500c74d7c564388193aab3a202eccfad626539ae",
-        "after": "100644 blob 18dc41f7b3a24126ee02c77077cd37a947755659"
+        "after": "100644 blob 4260a1ff716e8fca457922fb95287ddbb11b2920"
       },
       {
         "path": "contracts/surface-unification.json",
@@ -388,12 +388,12 @@
       {
         "path": "project/ONESHELL_PRESENTATION.md",
         "before": "100644 blob c481aa0f4b4356ec3c56c1767534e9208bccbcf8",
-        "after": "100644 blob 0b49282744d5e61831a7bb33ea2c73f4b136f9ab"
+        "after": "100644 blob 296cfd91d921c0b680907dde2adf00b0621df058"
       },
       {
         "path": "project/PROMPT.md",
         "before": "100644 blob 61a9b03a2a3f6e8b15c7c564a2622a032c677cc9",
-        "after": "100644 blob 7d2237e47fbdb3359c9ce47efc47730dc8168244"
+        "after": "100644 blob 2e9b0625302c709680125f6fbc6ddc4e4132ec8c"
       },
       {
         "path": "scripts/adaptive-local-adoption.mjs",
@@ -468,7 +468,7 @@
       {
         "path": "test/repository-simplification-contract.test.mjs",
         "before": "100644 blob a5e48c5cc212342543d817888be00cedc052d363",
-        "after": "100644 blob d394080b79206628b0c42df0f0021650506af6ca"
+        "after": "100644 blob 28fed0edd861a454ad719eed2c138473f77b2219"
       },
       {
         "path": "test/session-handoff.test.mjs",
@@ -480,7 +480,7 @@
     "decision": "KEEP",
     "intent": "Integrate verified onboarding, inspectable private diary and versioned Atlas without a new core or writer.",
     "before_assessment": "PR112 merged. Exact base tree reconstructed; diary omitted direct or nonconsecutive sequence turns.",
-    "after_assessment": "Original candidate CI completed 17 success and 4 failures. Exact candidate tree reconstructed; inherited prompt and OneShell obligations restored, native diary integrity bound to original observation and full report replay. Local selected tests and physical falsification required; final authentic CI and external witness pending.",
+    "after_assessment": "Prior PR113 head 1a38d7717ce681d124cf880b3003e7eb4f477483 completed 19 successful and two failing Product Integrity runs; roadmap and other voting workflows passed. Reproduced R0 contract failure (missing canonical image filename and placement) and restored original image/Host/audience obligations without changing runtime or oracles. Local source presentation suite 36/36; final authentic CI and external witness pending.",
     "next_action": "Qualify exact candidate on native CI and independent installed Project; then 6.A read-only consumer audit.",
     "rollback": "Revert the candidate commit chain and regenerate the verified handoff from restored HEAD; no state migration.",
     "falsifiers": [
@@ -518,6 +518,12 @@
         "hypothesis": "Qualified relay covers direct and linguistic turns, while old fallback protocols keep their output contract.",
         "counterexample": "Unsupported fallback claims automatic diary or repeats an accepted turn.",
         "oracle": "K2H SETUP actual extracted first authorized relay and fallback control.",
+        "status": "PASS_SCOPED"
+      },
+      {
+        "hypothesis": "Canonical image and audience presentation survive compression without changing A or runtime.",
+        "counterexample": "Remove filename, image Project Source, renderer, digest, mandatory no-run header or truth boundary; inherited R0 positive and physical counterexamples must reject.",
+        "oracle": "node --test test/oneshell-r0-project-source.test.mjs test/oneshell-presentation-owner.test.mjs test/oneshell-voice-audience.test.mjs test/pr3-contract.test.mjs test/handoff-link-live-contract.test.mjs test/edu-host-contract.test.mjs (36/36).",
         "status": "PASS_SCOPED"
       }
     ],
