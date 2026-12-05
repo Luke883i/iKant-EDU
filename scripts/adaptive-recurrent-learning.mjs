@@ -10,7 +10,7 @@ const stateDigest=x=>bytesSha(JSON.stringify(x,(k,v)=>v&&!Array.isArray(v)&&type
 const lastObservation=r=>r.history.findLast(e=>e.type==='OBSERVATION');
 const checkpointBound=(report,state)=>{const last=lastObservation(report);return !!last&&state?.scope===report.scope&&state.seq===last.actual.receipt.seq&&stateDigest(state)===last.actual.receipt.state_sha256;};
 const must=(v,e)=>{if(!v)throw Error(e);};
-const pin='b932b18a6d9595ebb8f98574b7100cdc15d82c5b';
+const pin='6de8420ef9ef7de9efe50bad0db124e1866812c9';
 const own=bytesSha(readFileSync(new URL(import.meta.url)));
 function sources(){must(bytesSha(readFileSync(new URL(import.meta.url)))===own,'LEARNING_SOURCE_DRIFT');const b=readFileSync(new URL('./adaptive-local-adoption.mjs',import.meta.url));must(createHash('sha1').update('blob '+b.length+'\0').update(b).digest('hex')===pin,'LEARNING_ADOPTION_DRIFT');}
 const statuses={en:{DERIVED:'In the stated model a supported derivation exists.',UNKNOWN:'The stated evidence does not determine the conclusion.',CONTESTED:'In the stated model the conclusion is contested.'},it:{DERIVED:'Nel modello dichiarato esiste una derivazione supportata.',UNKNOWN:'Le evidenze dichiarate non determinano la conclusione.',CONTESTED:'Nel modello dichiarato la conclusione e contestata.'}};

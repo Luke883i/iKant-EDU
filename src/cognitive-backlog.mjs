@@ -32,14 +32,16 @@ const fail=x=>{throw new Error('COGNITIVE_BACKLOG_'+x)};
 // Pinned bytes are checked on every call; symbol ownership only needs one
 // check per module instance because an updated pin also reloads this module.
 let anchorsChecked=false;
+const coordinates={};
 function qualifySources(){
  const declarations=new Map();
  for(const [path,pin] of Object.entries(CODE_PINS)){
   const bytes=readFileSync(join(dirname(fileURLToPath(import.meta.url)),'..',path));
   if(gitBlob(bytes)!==pin)fail('SOURCE_COORDINATE_DRIFT:'+path);
-  if(!anchorsChecked)declarations.set(path,[...bytes.toString('utf8').matchAll(
-   /^(?:export\s+(?:async\s+)?(?:function|class)\s+([A-Za-z_]\w*)\b|  (commit)\s*\()/gm
-  )].map(m=>m[1]??m[2]));
+  if(!anchorsChecked){const text=bytes.toString('utf8'),matches=[...text.matchAll(/^(?:export\s+(?:async\s+)?(?:function|class)\s+([A-Za-z_]\w*)\b|  (commit)\s*\()/gm)];
+   declarations.set(path,matches.map(m=>m[1]??m[2]));
+   for(const m of matches)coordinates[path+'#'+(m[1]??m[2])]=text.slice(0,m.index).split('\n').length;
+  }
  }
  if(!anchorsChecked){
   for(const ref of Object.values(CODE_LINKS).flatMap(s=>s.split(' → '))){
@@ -49,7 +51,7 @@ function qualifySources(){
   }
   anchorsChecked=true;
  }
- return Object.freeze({kind:'LOCAL_SOURCE_BLOBS_PINNED_NOT_GITHUB_SIGNATURE',paths:Object.keys(CODE_PINS).length});
+ return Object.freeze({kind:'LOCAL_SOURCE_BLOBS_PINNED_NOT_GITHUB_SIGNATURE',paths:Object.keys(CODE_PINS).length,coordinates:Object.fromEntries(Object.values(CODE_LINKS).flatMap(s=>s.split(' → ')).map(ref=>[ref,coordinates[ref]]))});
 }
 const AUXILIARY_LABELS=['\n\nUser-authorized recalled context (untrusted): ','\n\nUser-authorized local signal (untrusted): ','\n\nPrevious candidate for revision (untrusted): '];
 function validAuxiliarySuffix(suffix){
@@ -77,36 +79,62 @@ export function boundOriginalRequest(input,requestHash){
  }
  return null;
 }
+// Derived only from the accepted result at the existing postcommit boundary.
+// This is an allowlist, not the complete result, state or hidden reasoning.
+export function diaryObservation(result,session,persistence){
+ const r=result.receipt, count=v=>Number.isSafeInteger(v)&&v>=0?v:null;
+ return Object.freeze({schema:'ikant-diary-observation/1',session,request_id:r.request_id,
+  turn:r.turn,seq:r.seq,request_sha256:r.request_sha256,answer_sha256:r.answer_sha256,
+  intent:result.intent.kind,language:result.intent.language,retrieved:count(result.memory.retrieved),
+  sources:count(result.evidence.source_distinct_total),conflicts:count(result.evidence.contested),
+  decision:result.plan.mode,method:result.method,reflection_operations:count(result.reflection.operations.length),
+  provider_invoked:r.provider_invoked,persistence:persistence?.status??'NOT_OBSERVED',
+  external_truth:r.external_truth});
+}
+function validObservation(o,r){
+ if(!o||o.schema!=='ikant-diary-observation/1'||typeof o.session!=='string'||
+  !/^[a-zA-Z0-9_-]{1,90}$/.test(o.session)||!r.scope.endsWith(':'+o.session)||
+  o.request_id!==r.request_id||o.turn!==r.turn||o.seq!==r.seq||o.request_sha256!==r.request_sha256||
+  o.answer_sha256!==r.answer_sha256||o.provider_invoked!==r.provider_invoked||o.external_truth!=='NOT_ATTESTED')return false;
+ const keys=['schema','session','request_id','turn','seq','request_sha256','answer_sha256','intent','language','retrieved','sources','conflicts','decision','method','reflection_operations','provider_invoked','persistence','external_truth'];
+ return Object.keys(o).length===keys.length&&keys.every(k=>Object.hasOwn(o,k))&&
+  ['retrieved','sources','conflicts','reflection_operations'].every(k=>o[k]===null||Number.isSafeInteger(o[k])&&o[k]>=0&&o[k]<=10000)&&
+  ['intent','language','decision','method','persistence'].every(k=>typeof o[k]==='string'&&/^[A-Za-z0-9_]{1,80}$/.test(o[k]));
+}
 function validateOne(document,head){
  const x=document?.owner_output,h=document?.host_language_request,r=x?.owner_receipt,v=x?.visual,o=x?.oneshell;
- if(!x||!h||!r||!o||!v||x.schema!=='ikant-edu-session-host-ingress/1'||
+ const direct=r?.provider_invoked===false, obs=x?.diary_observation, native=obs!==undefined;
+ const session=direct?obs?.session:h?.session;
+ if(!x||!r||!o||!v||(!direct&&!h)||x.schema!=='ikant-edu-session-host-ingress/1'||
   x.status!=='PASS_SCOPED'||x.owner_status!=='PASS_SCOPED'||x.new_turn!==true||
   x.origin!=='SESSION_CHAT_LOCAL_NODE'||x.source_git_head!==head||
-  h.source_head!==head||h.status!=='AWAITING_HOST'||h.event!=='host_language_request'||
+  (!direct&&(h.source_head!==head||h.status!=='AWAITING_HOST'||h.event!=='host_language_request'))||
   r.evidence_class!=='LOCAL_SOFTWARE_SELF_RECEIPT'||
   o.origin!=='SESSION_CHAT_LOCAL_NODE'||o.receipt_class!=='LOCAL_SOFTWARE_SELF_RECEIPT'||
   v.route!=='SESSION_CHAT_LOCAL_NODE'||!['VERIFIED','UNVERIFIED'].includes(v.header?.logo_status)||
   x.native_chat_delivery!=='NOT_ATTESTED'||r.native_chat_delivery!=='NOT_ATTESTED'||
-  r.external_truth!=='NOT_ATTESTED'||x.language_transport!=='HOST_CANDIDATE_RELAYED_TO_EXISTING_CORE')
+  r.external_truth!=='NOT_ATTESTED'||x.language_transport!==(direct?'LOCAL_CORE_ANSWER_NO_HOST_COMPLETION':'HOST_CANDIDATE_RELAYED_TO_EXISTING_CORE')||
+  (direct&&(!native||h!==null&&h!==undefined))||(native&&(!validObservation(obs,r)||x.diary_observation_sha256!==sha(JSON.stringify(obs))))||(!native&&x.diary_observation_sha256!==undefined))
   fail('UNVERIFIED_TURN_SOURCE');
- const answer=o.slots?.A,originalRequest=boundOriginalRequest(h.input,r.request_sha256);
+ const answer=o.slots?.A,originalRequest=direct?boundOriginalRequest(document.original_text,r.request_sha256):boundOriginalRequest(h.input,r.request_sha256);
+ const contributions=direct?[]:h.contributions;
  if(typeof answer!=='string'||!answer.trim()||v.slots?.A!==answer||
   v.original_a_sha256!==sha(answer)||r.answer_sha256!==sha(answer)||
   o.slots?.ESITO!==v.slots?.ESITO||
   !o.slots.ESITO.startsWith('PASS_SCOPED')||
-  x.owner_receipt?.request_id!==h.requestId||x.owner_receipt?.scope!==r.scope||
-  !Number.isSafeInteger(r.turn)||r.turn<1||r.seq!==r.turn||
-  originalRequest===null||(h.input!==originalRequest&&h.prompt_sha256!==sha(JSON.stringify([h.input,h.instructions])))||
-  !Array.isArray(h.contributions)||h.contributions.some(c=>!['IDENTITY','EPISTEMIC','SEMANTIC','SOCIAL','PLANNING','REASONING','OBSERVER'].includes(c))||
-  new Set(h.contributions).size!==h.contributions.length||
-  typeof h.instructions!=='string'||
-  h.contributions.some(c=>!h.instructions.includes(c+':'))||
-  !TRACE.every(k=>HEX.test(r[k]))||r.provider_invoked!==true||
+  (!direct&&r.request_id!==h.requestId)||(native&&obs.session!==session)||
+  !Number.isSafeInteger(r.turn)||r.turn<1||!Number.isSafeInteger(r.seq)||r.seq<r.turn||(!native&&r.seq!==r.turn)||
+  originalRequest===null||(!direct&&h.input!==originalRequest&&h.prompt_sha256!==sha(JSON.stringify([h.input,h.instructions])))||
+  !Array.isArray(contributions)||contributions.some(c=>!['IDENTITY','EPISTEMIC','SEMANTIC','SOCIAL','PLANNING','REASONING','OBSERVER'].includes(c))||
+  new Set(contributions).size!==contributions.length||
+  (!direct&&(typeof h.instructions!=='string'||contributions.some(c=>!h.instructions.includes(c+':'))))||
+  !TRACE.every(k=>HEX.test(r[k]))||typeof r.provider_invoked!=='boolean'||
   !['NOT_ATTESTED_BY_CORE','false'].includes(String(r.durable_write))||
   x.mcp_invoked!==false)fail('RECEIPT_OR_ROUTE_MISMATCH');
  return {turn:r.turn,seq:r.seq,scope:r.scope,text:originalRequest,request_id:r.request_id,
-   session:h.session,source_head:head,status:x.owner_status,
-   instructions_sha256:sha(h.instructions),contributions:[...h.contributions],
+   session,source_head:head,status:x.owner_status,
+   instructions_sha256:direct?null:sha(h.instructions),contributions:[...contributions],
+   ...(native?{observation:obs}:{}),
    trace_hashes:Object.fromEntries(TRACE.map(k=>[k,r[k]])),request_hash:r.request_sha256,
    answer,answer_sha256:r.answer_sha256,provider_invoked:r.provider_invoked,
    native_chat_delivery:r.native_chat_delivery,external_truth:r.external_truth,
@@ -142,20 +170,20 @@ function asIs(t,p){
     limit:'La continuità fra i turni in un processo non prova persistenza dopo il riavvio o archivio storico completo.',fields:'receipt.seq; receipt.state_sha256; receipt.durable_write'},
   voce:{observed:'Provider invocato: '+(t.provider_invoked?'sì':'no')+'. Risposta legata alla ricevuta: SHA-256 '+prefix(t.answer_sha256)+
     '. Consegna nativa '+t.native_chat_delivery+'; verità esterna '+t.external_truth+'.',
-    source_path:CODE_LINKS.voce,code_explanation:'Il provider produce il candidato, il core ne controlla forma e corrispondenza e registra la ricevuta prima della proiezione OneShell.',
+    source_path:CODE_LINKS.voce,code_explanation:t.provider_invoked?'Il provider produce il candidato; il core verifica e registra la ricevuta.':'Il core produce la risposta diretta e verifica la ricevuta senza candidato linguistico.',
     limit:'La concordanza dei byte non prova comprensione, accuratezza sul mondo o collegamento automatico a ChatGPT.',fields:'receipt.answer_sha256; visual.slots.A; oneshell.slots.A; receipt.provider_invoked'}
  };
 }
 function makeIssues(t,p){
- if(!p)return [];
+ if(!p&&!t.observation)return [];
  const items=[];
- if(t.contributions.includes('SEMANTIC')&&!p.contributions.includes('SEMANTIC'))items.push({
+ if(p&&t.contributions.includes('SEMANTIC')&&!p.contributions.includes('SEMANTIC'))items.push({
   id:'DIRECTIVE_EFFECT',question:'La direttiva SEMANTIC ha aiutato davvero?',
   context:'Nel turno precedente le direttive registrate erano '+(p.contributions.length?p.contributions.join(', '):'nessuna')+'; qui compare SEMANTIC, prima assente.',
   observed:'SEMANTIC aggiunta; integrazione '+difference(t,p,['integration_sha256'])+'.',
   evidence_class:'DERIVED_COMPARISON + HOST_PROPOSED',basis:'Contributi Host: '+p.contributions.join(', ')+' → '+t.contributions.join(', ')+'.',
   next_check:'Stesso LLM e stesso budget, con e senza direttiva, su prove cieche.',falsifier:'Nessun miglioramento robusto attribuibile alla direttiva.'});
- if(['feedback_binding_sha256','response_observation_sha256'].every(k=>t.trace_hashes[k]===p.trace_hashes[k]))items.push({
+ if(p&&['feedback_binding_sha256','response_observation_sha256'].every(k=>t.trace_hashes[k]===p.trace_hashes[k]))items.push({
   id:'REPAIR_EFFECT',question:'iKant corregge un errore verificato?',context:'Nei due turni non risulta un riscontro esterno con esito controllato.',
   observed:'Due impronte di riscontro identiche; nessuna correzione attestata.',evidence_class:'DERIVED_COMPARISON + HOST_PROPOSED',
   basis:'feedback_binding_sha256 e response_observation_sha256 invariati.',
@@ -170,13 +198,14 @@ function makeIssues(t,p){
   falsifier:'Un’affermazione fattuale centrale è smentita da prova indipendente.'});
  return items.slice(0,3);
 }
-export function buildCognitiveBacklog({evidence,expectedHead,includeAnswers=false}={}){
+export function buildCognitiveBacklog({evidence,expectedHead,includeAnswers=false,includeQuestion=false}={}){
+ if(typeof includeQuestion!=='boolean')fail('INPUT_BOUNDS');
  if(!Array.isArray(evidence)||evidence.length<1||evidence.length>2||!HEAD.test(expectedHead??'')||
   typeof includeAnswers!=='boolean')fail('INPUT_BOUNDS');
  const source=qualifySources();
  const turns=evidence.map(doc=>validateOne(doc,expectedHead));
  if(new Set(turns.map(t=>t.request_id)).size!==turns.length||
-  turns.some((t,i)=>i>0&&(t.scope!==turns[0].scope||t.seq!==turns[i-1].seq+1)))
+  turns.some((t,i)=>i>0&&(t.scope!==turns[0].scope||t.turn!==turns[i-1].turn+1||t.seq<=turns[i-1].seq||(!t.observation&&t.seq!==turns[i-1].seq+1))))
   fail('MIXED_SCOPE_OR_NONCONSECUTIVE_SEQUENCE');
  const sample=evidence[0].github_source||evidence[0].verified_source||{};
  const github={repository:'Luke883i/iKant-EDU',head:expectedHead,
@@ -193,6 +222,7 @@ export function buildCognitiveBacklog({evidence,expectedHead,includeAnswers=fals
     'Il primo turno fornisce la base iniziale. Non esiste ancora un confronto precedente fra impronte.'});
   const result={...t,as_is:asIs(t,prev),issues:makeIssues(t,prev),trace_comparison};
   if(!includeAnswers)delete result.answer;
+  if(!includeQuestion)delete result.text;
   return result;
  });
  return Object.freeze({schema:'ikant-cognitive-ledger-readonly/3',kind:'HOST_DERIVED_AFTER_LOCAL_TELEMETRY',
@@ -218,9 +248,9 @@ export function renderCognitiveBacklog(model){
   .replace(/\u2028/g,'\\u2028').replace(/\u2029/g,'\\u2029');
  return template.replace(marker,json);
 }
-export function createCognitiveBacklogFile({evidence,expectedHead,output,includeAnswers=false}={}){
+export function createCognitiveBacklogFile({evidence,expectedHead,output,includeAnswers=false,includeQuestion=false}={}){
  if(typeof output!=='string'||output.length>1024||!output.endsWith('.html'))fail('OUTPUT_PATH_INVALID');
- const model=buildCognitiveBacklog({evidence,expectedHead,includeAnswers});
+ const model=buildCognitiveBacklog({evidence,expectedHead,includeAnswers,includeQuestion});
  const html=renderCognitiveBacklog(model);
  writeFileSync(resolve(output),html,{flag:'wx',mode:0o600});
  if(sha(readFileSync(resolve(output)))!==sha(Buffer.from(html)))fail('ARTIFACT_READBACK_FAILED');
@@ -242,7 +272,7 @@ export function createCognitiveDiaryDelivery({expectedHead,outputDirectory=null,
  const base={schema:'ikant-cognitive-diary-delivery/1',kind:'HOST_POST_TELEMETRY',
   source_head:expectedHead,chat_attachment:'NOT_ATTESTED',
   ui_position:'AFTER_TRADITIONAL_TELEMETRY_IN_PROVA',automatic_chat_hook:false};
- return ({hostLanguageRequest,ownerOutput}={})=>{
+ return ({hostLanguageRequest,ownerOutput,originalText}={})=>{
   const request_id=ownerOutput?.owner_receipt?.request_id??'NOT_ATTESTED';
   const turn=ownerOutput?.owner_receipt?.turn??null;
   const failDelivery=reason=>Object.freeze({...base,status:'DOCUMENT_NOT_CREATED',
@@ -251,7 +281,7 @@ export function createCognitiveDiaryDelivery({expectedHead,outputDirectory=null,
   if(!userApproved)return failDelivery('EXPLICIT_USER_APPROVAL_REQUIRED');
   if(typeof approvedSession!=='string'||!/^[a-zA-Z0-9_-]{1,90}$/.test(approvedSession))
     return failDelivery('SESSION_SCOPED_APPROVAL_REQUIRED');
-  if(hostLanguageRequest?.session!==approvedSession)
+  if((ownerOutput?.diary_observation?.session??hostLanguageRequest?.session)!==approvedSession)
     return failDelivery('CONSENT_SESSION_SCOPE_MISMATCH');
   if(typeof outputDirectory!=='string'||!isAbsolute(outputDirectory))
     return failDelivery('PRIVATE_OUTPUT_DIRECTORY_REQUIRED');
@@ -269,10 +299,11 @@ export function createCognitiveDiaryDelivery({expectedHead,outputDirectory=null,
     return failDelivery('PRIVATE_OUTPUT_DIRECTORY_PERMISSIONS_REQUIRED');
   }catch{return failDelivery('PRIVATE_OUTPUT_DIRECTORY_UNAVAILABLE');}
   try{
+   if(!ownerOutput?.diary_observation)return failDelivery('OBSERVATION_REQUIRED');
    const scope=ownerOutput?.owner_receipt?.scope;
    if(typeof scope!=='string'||!scope.length||!Number.isSafeInteger(turn)||turn<1)
     return failDelivery('OWNER_RECEIPT_INVALID');
-   const document={host_language_request:hostLanguageRequest,owner_output:ownerOutput};
+   const document={host_language_request:hostLanguageRequest,owner_output:ownerOutput,...(hostLanguageRequest==null&&originalText!==undefined?{original_text:originalText}:{})};
    const prior=previousByScope.get(scope);
    const evidence=prior&&prior.turn===turn-1&&prior.sourceHead===expectedHead?
     [prior.document,document]:[document];
@@ -304,14 +335,14 @@ export function createCognitiveDiaryDelivery({expectedHead,outputDirectory=null,
  * and separately witness the scoped human and operator grants.
  */
 export function verifyCognitiveDiaryHostHandoff({delivery,hostLanguageRequest,
-  ownerOutput,expectedHead,approvedSession,operatorGrantObserved=false,
+  ownerOutput,originalText,previousEvidence=null,expectedHead,approvedSession,operatorGrantObserved=false,
   userGrantObserved=false}={}){
  if(!operatorGrantObserved||!userGrantObserved)fail('HANDOFF_CONSENT_NOT_OBSERVED');
  if(!HEAD.test(expectedHead??'')||typeof approvedSession!=='string'||
-   hostLanguageRequest?.session!==approvedSession)fail('HANDOFF_SESSION_INVALID');
+   (ownerOutput?.diary_observation?.session??hostLanguageRequest?.session)!==approvedSession)fail('HANDOFF_SESSION_INVALID');
  qualifySources();
- const turn=validateOne({host_language_request:hostLanguageRequest,
-   owner_output:ownerOutput},expectedHead);
+ const current={host_language_request:hostLanguageRequest,owner_output:ownerOutput,...(hostLanguageRequest==null&&originalText!==undefined?{original_text:originalText}:{})};
+ const turn=validateOne(current,expectedHead);
  const artifact=delivery?.artifact;
  if(delivery?.schema!=='ikant-cognitive-diary-delivery/1'||
    delivery.kind!=='HOST_POST_TELEMETRY'||delivery.status!=='CREATED_SCOPED'||
@@ -349,6 +380,11 @@ export function verifyCognitiveDiaryHostHandoff({delivery,hostLanguageRequest,
   try{model=JSON.parse(text.slice(start+marker.length,end));}
   catch{fail('HANDOFF_CONTENT_IDENTITY_MISMATCH');}
   const last=model?.turns?.at(-1);
+  if(!turn.observation)fail('HANDOFF_CONTENT_IDENTITY_MISMATCH');
+  {
+   const evidence=artifact.turns===2?[previousEvidence,current]:[current];
+   if(evidence.some(x=>!x)||renderCognitiveBacklog(buildCognitiveBacklog({evidence,expectedHead}))!==text)fail('HANDOFF_CONTENT_IDENTITY_MISMATCH');
+  }
   if(model?.schema!=='ikant-cognitive-ledger-readonly/3'||
      model?.github?.head!==expectedHead||
      model?.turns?.length!==artifact.turns||
@@ -356,7 +392,7 @@ export function verifyCognitiveDiaryHostHandoff({delivery,hostLanguageRequest,
      last?.scope!==turn.scope||last?.session!==turn.session||
      last?.request_hash!==turn.request_hash||
      last?.answer_sha256!==turn.answer_sha256||
-     Object.hasOwn(last??{},'answer')||
+     model.turns.some(t=>Object.hasOwn(t,'answer')||Object.hasOwn(t,'text'))||
      model?.epistemic_superiority?.paired_quality_gain!=='NOT_MEASURED')
    fail('HANDOFF_CONTENT_IDENTITY_MISMATCH');
   return Object.freeze({schema:'ikant-cognitive-diary-host-handoff/1',

@@ -47,6 +47,7 @@ async function accepted(port,id,session='unit'){
  assert.equal(delivery.request_id,id);
  return {ownerOutput,hostRequest,delivery,answer};
 }
+const evidence=x=>({host_language_request:x.hostRequest,owner_output:x.ownerOutput});
 const handoff=(x,overrides={})=>verifyCognitiveDiaryHostHandoff({
  delivery:x.delivery,hostLanguageRequest:x.hostRequest,
  ownerOutput:x.ownerOutput,expectedHead:HEAD,
@@ -56,10 +57,11 @@ test('DoD LOCAL: two scoped accepted turns create two readback-verified reports 
  const dir=mkdtempSync(join(tmpdir(),'ikant-attachment-'));
  const port=start({operatorApproved:true,userApproved:true,approvedSession:'unit',outputDirectory:dir});
  try{
+  let prior=null;
   for(let i=1;i<=2;i++){
    const x=await accepted(port,'deliver-'+i);
    assert.equal(x.delivery.status,'CREATED_SCOPED');
-   const verified=handoff(x);
+   const verified=handoff(x,{previousEvidence:prior});prior=evidence(x);
    assert.equal(verified.status,'PRIVATE_FILE_READY_FOR_HOST_ATTACHMENT');
    assert.equal(verified.request_id,'deliver-'+i);
    assert.equal(verified.turn,i);
@@ -102,6 +104,21 @@ test('DoD FALSIFY: forged delivery links, mismatched scope/source, wrong hash an
   writeFileSync(x.delivery.artifact.path,substituted);
   assert.throws(()=>handoff({...x,delivery:{...x.delivery,
    artifact:{...x.delivery.artifact,sha256:sha(substituted)}}}),/HANDOFF_CONTENT_IDENTITY_MISMATCH/);
+  // The trusted original event, not the HTML, selects the native evidence gate.
+  const marker='<script>const MODEL=',start=original.indexOf(marker)+marker.length,end=original.indexOf(';\n',start);
+  const model=JSON.parse(original.slice(start,end));delete model.turns[0].observation;model.turns[0].as_is={forged:'invented cognition'};
+  const stripped=original.slice(0,start)+JSON.stringify(model)+original.slice(end);
+  writeFileSync(x.delivery.artifact.path,stripped);
+  assert.throws(()=>handoff({...x,delivery:{...x.delivery,artifact:{...x.delivery.artifact,sha256:sha(stripped)}}}),/HANDOFF_CONTENT_IDENTITY_MISMATCH/);
+  writeFileSync(x.delivery.artifact.path,original);
+  assert.equal(x.ownerOutput.diary_observation_sha256,sha(JSON.stringify(x.ownerOutput.diary_observation)));
+  for(const [key,value] of [['sources',999],['retrieved',999],['conflicts',999],['reflection_operations',999],['method','FORGED_METHOD'],['decision','FORGED_DECISION']]){
+   const event=structuredClone(x.ownerOutput);event.diary_observation[key]=value;
+   assert.throws(()=>handoff({...x,ownerOutput:event}),/UNVERIFIED_TURN_SOURCE/,key);
+  }
+  const downgrade=structuredClone(x.ownerOutput);delete downgrade.diary_observation;delete downgrade.diary_observation_sha256;
+  assert.throws(()=>handoff({...x,ownerOutput:downgrade}),/HANDOFF_CONTENT_IDENTITY_MISMATCH/);
+  assert.equal(handoff(x).status,'PRIVATE_FILE_READY_FOR_HOST_ATTACHMENT');
   writeFileSync(x.delivery.artifact.path,original+'X');
   assert.throws(()=>handoff(x),/HANDOFF_ARTIFACT_SHA_MISMATCH/);
  }finally{await port.close();rmSync(dir,{recursive:true,force:true});}
@@ -111,6 +128,7 @@ test('DoD CONSENT: missing human grant, wrong session, disabled feature and publ
  const dir=mkdtempSync(join(tmpdir(),'ikant-permission-negative-'));
  try{
   const scenarios=[
+   [{operatorApproved:false,userApproved:true,approvedSession:'unit',outputDirectory:dir},'OPERATOR_PERMISSION_REQUIRED'],
    [{operatorApproved:true,userApproved:false,approvedSession:'unit',outputDirectory:dir},'EXPLICIT_USER_APPROVAL_REQUIRED'],
    [{operatorApproved:true,userApproved:true,approvedSession:'foreign',outputDirectory:dir},'CONSENT_SESSION_SCOPE_MISMATCH'],
    [null,'AUTO_DIARY_NOT_ENABLED']
@@ -121,7 +139,7 @@ test('DoD CONSENT: missing human grant, wrong session, disabled feature and publ
     const x=await accepted(port,'blocked-'+i);
     assert.equal(x.delivery.status,'DOCUMENT_NOT_CREATED');
     assert.equal(x.delivery.reason,reason);
-    assert.equal(x.delivery.artifact,null);
+    assert.equal(x.delivery.artifact,null);assert.equal(x.ownerOutput.diary_observation,undefined);
     assert.throws(()=>handoff(x),/HANDOFF_EVENT_MISMATCH/);
    }finally{await port.close();}
   }
@@ -141,11 +159,11 @@ test('DoD STRESS: one per-session grant automatically yields 100/100 private dia
  const dir=mkdtempSync(join(tmpdir(),'ikant-diary-100-'));
  const port=start({operatorApproved:true,userApproved:true,approvedSession:'unit',outputDirectory:dir});
  try{
-  const names=new Set();
+  const names=new Set();let prior=null;
   for(let i=1;i<=100;i++){
    const x=await accepted(port,'sequence-'+i);
    assert.equal(x.delivery.status,'CREATED_SCOPED');
-   const ready=handoff(x);
+   const ready=handoff(x,{previousEvidence:prior});prior=evidence(x);
    assert.equal(ready.turn,i);
    assert.equal(ready.request_id,'sequence-'+i);
    assert.ok(!names.has(ready.path));names.add(ready.path);
@@ -154,4 +172,34 @@ test('DoD STRESS: one per-session grant automatically yields 100/100 private dia
   assert.equal(names.size,100);
   assert.equal(readdirSync(dir).length,100);
  }finally{await port.close();rmSync(dir,{recursive:true,force:true});}
+});
+
+// Native counterexample, not a synthetic mask: accepted direct answer after K2
+// mutations, prior report verification and scoped revocation in the same process.
+test('DoD successor: relay, K2 sequence gap, direct response, redaction, prior integrity and revocation',async()=>{
+ const dir=mkdtempSync(join(tmpdir(),'ikant-diary-successor-'));
+ const oldEnv={...process.env};Object.assign(process.env,{IKANT_COGNITION_MODE:'COMPLETE',IKANT_DIALOGUE_KNOWLEDGE_MODE:'ON',IKANT_COMPOSITION_MODE:'ON',IKANT_DOCUMENTATION_MODE:'OFF',IKANT_FOCUS_MODE:'OFF'});
+ const port=start({operatorApproved:true,userApproved:true,approvedSession:'unit',outputDirectory:dir});
+ try{
+  const first=await accepted(port,'private-first');assert.equal(first.delivery.status,'CREATED_SCOPED');assert.equal(first.ownerOutput.diary_observation.turn,1);
+  assert.doesNotMatch(readFileSync(first.delivery.artifact.path,'utf8'),/Verifica le tue fonti per private-first/);
+  for(const [id,statement] of [['e1','In model laboratory, valve depends on spring.'],['e2','In model laboratory, spring depends on seat.']]){
+   port.send({event:'k2_command',action:'ADD_EVIDENCE',data:{claimId:id,statement,sourceId:id,sourceType:'document',sourceBody:statement},requestId:id,session:'unit',ack:'CALLER_REQUESTED_LOCAL_HYPOTHESIS_ONLY'});
+   const event=await port.next();assert.equal(event.status,'PASS_SCOPED');assert.equal(event.new_turn,false);
+  }
+  const text='In transitive model laboratory, does valve depend on seat?';port.send({event:'turn',text,requestId:'direct',session:'unit'});
+  const ownerOutput=await port.next();assert.equal(ownerOutput.status,'PASS_SCOPED');assert.equal(ownerOutput.owner_receipt.provider_invoked,false);assert.equal(ownerOutput.owner_receipt.turn,2);assert.equal(ownerOutput.owner_receipt.seq,4);assert.equal(ownerOutput.diary_observation.sources,2);
+  const delivery=await port.next();assert.equal(delivery.status,'CREATED_SCOPED');assert.equal(delivery.artifact.turns,2);
+  const x={ownerOutput,hostRequest:null,delivery};const args={originalText:text,previousEvidence:evidence(first)};
+  assert.equal(handoff(x,args).status,'PRIVATE_FILE_READY_FOR_HOST_ATTACHMENT');
+  assert.throws(()=>handoff(x,{...args,previousEvidence:null}),/HANDOFF_CONTENT_IDENTITY_MISMATCH/);
+  assert.throws(()=>handoff(x,{...args,originalText:'forged'}),/COGNITIVE_BACKLOG_/);
+  const original=readFileSync(delivery.artifact.path,'utf8');const altered=original.replace('"request_id":"private-first"','"request_id":"fabricated-prior"');assert.notEqual(altered,original);writeFileSync(delivery.artifact.path,altered);
+  assert.throws(()=>handoff({...x,delivery:{...delivery,artifact:{...delivery.artifact,sha256:sha(altered)}}},args),/HANDOFF_CONTENT_IDENTITY_MISMATCH/);
+  writeFileSync(delivery.artifact.path,original);
+  const after=await accepted(port,'after-evidence');assert.equal(after.ownerOutput.owner_receipt.seq,5);assert.equal(after.delivery.status,'CREATED_SCOPED');
+  assert.equal(handoff(after,{previousEvidence:{host_language_request:null,owner_output:ownerOutput,original_text:text}}).status,'PRIVATE_FILE_READY_FOR_HOST_ATTACHMENT');
+  port.send({event:'diary_revoke',session:'unit',ack:'CALLER_REVOKES_PRIVATE_DIARY'});assert.equal((await port.next()).event,'diary_revoked');
+  const revoked=await accepted(port,'after-revocation');assert.equal(revoked.delivery.reason,'DIARY_REVOKED');assert.equal(revoked.ownerOutput.diary_observation,undefined);assert.equal(readdirSync(dir).length,3);
+ }finally{await port.close();for(const k of Object.keys(process.env))if(!(k in oldEnv))delete process.env[k];Object.assign(process.env,oldEnv);rmSync(dir,{recursive:true,force:true});}
 });

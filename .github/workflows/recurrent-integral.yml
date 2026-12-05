@@ -147,7 +147,9 @@ jobs:
             if(activeRow){a.equal(epoch.source_base_sha,'395c4a807e15a895cc16ed2b5cd49356bb06d528');a.equal(epoch.external_release,'BLOCKED_EXTERNAL');a.equal(activeRow.previous_active_blob_sha,previous,path);a.equal(cp.execFileSync('git',['rev-parse',epoch.source_base_sha+':'+path],{encoding:'utf8'}).trim(),previous,path);}
             const runtimeActive=activeRow?.allowed_blob_sha??previous,boot=require('./contracts/repository-simplification-decisions.json').bootstrap_presentation_source_transitions,bootRow=boot.files.find(x=>x.path===path);
             if(bootRow){a.equal(boot.source_base_sha,'0468f34756d6b9c6e75c5ab8abca0da381914c87');a.equal(boot.external_release,'BLOCKED_EXTERNAL');a.equal(bootRow.previous_active_blob_sha,runtimeActive,path);a.equal(cp.execFileSync('git',['rev-parse',boot.source_base_sha+':'+path],{encoding:'utf8'}).trim(),runtimeActive,path);}
-            a.equal(cp.execFileSync('git',['hash-object',path],{encoding:'utf8'}).trim(),bootRow?.allowed_blob_sha??runtimeActive,path);
+            const bootActive=bootRow?.allowed_blob_sha??runtimeActive,unified=require('./contracts/repository-simplification-decisions.json').unified_experience_source_transitions,unifiedRow=unified.files.find(x=>x.path===path);
+            if(unifiedRow){a.equal(unified.source_base_sha,'f23e4fef39ef19f4eb2d8801cc3630466da4dfb0');a.equal(unified.external_release,'BLOCKED_EXTERNAL');a.equal(unifiedRow.previous_active_blob_sha,bootActive,path);a.equal(cp.execFileSync('git',['rev-parse',unified.source_base_sha+':'+path],{encoding:'utf8'}).trim(),bootActive,path);}
+            a.equal(cp.execFileSync('git',['hash-object',path],{encoding:'utf8'}).trim(),unifiedRow?.allowed_blob_sha??bootActive,path);
           }
           for(const row of require('./contracts/repository-simplification-decisions.json').cognitive_utility_source_transitions.files)a.equal(cp.execFileSync('git',['rev-parse',u.base+':'+row.path],{encoding:'utf8'}).trim(),row.previous_active_blob_sha,row.path);
           a.match(require('node:fs').readFileSync('project/INSTALL_SESSION_CHAT.md','utf8'),/IKANT_COGNITIVE_UTILITY_MODE=ON/);

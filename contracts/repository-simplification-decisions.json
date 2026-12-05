@@ -4517,5 +4517,187 @@
         "reason": "Typed Host presentation, single-ZIP bootstrap or exact consumer successor; no runtime owner or authority change."
       }
     ]
+  },
+  "unified_experience_source_transitions": {
+    "schema": "ikant-unified-experience-source-transitions/1",
+    "source_base_sha": "f23e4fef39ef19f4eb2d8801cc3630466da4dfb0",
+    "external_release": "BLOCKED_EXTERNAL",
+    "files": [
+      {
+        "path": ".github/workflows/recurrent-integral.yml",
+        "baseline_blob_sha": null,
+        "previous_active_blob_sha": "70548bef55d80fb5fc1b3c8d8d4032f998f8d0f4",
+        "allowed_blob_sha": "31577f97911167747056fcc3b41798574c7dc923",
+        "reason": "Verified onboarding, local diary and versioned Atlas or exact consumer successor; historical evidence retained."
+      },
+      {
+        "path": "assets/cognitive-backlog-template.html",
+        "baseline_blob_sha": "69fc92c11978f58329f91be80a05c2cded1d18f4",
+        "previous_active_blob_sha": "69fc92c11978f58329f91be80a05c2cded1d18f4",
+        "allowed_blob_sha": "05912aaed2cbcc22b8495aab6da27634a6983554",
+        "reason": "Verified onboarding, local diary and versioned Atlas or exact consumer successor; historical evidence retained."
+      },
+      {
+        "path": "contracts/cognitive-backlog-v3-dod.json",
+        "baseline_blob_sha": "cc53a68cee933c3a6dbe852b96c007a3f1632561",
+        "previous_active_blob_sha": "cc53a68cee933c3a6dbe852b96c007a3f1632561",
+        "allowed_blob_sha": "beda46ed13c1a0f7b5f4eee1292188b73828befa",
+        "reason": "Verified onboarding, local diary and versioned Atlas or exact consumer successor; historical evidence retained."
+      },
+      {
+        "path": "contracts/documentation-reader-dod.json",
+        "baseline_blob_sha": "1f3b002850623a6ffd7561f7c8c90b96d4bb216a",
+        "previous_active_blob_sha": "6cf56f41430876692bc5f920af5c7c198df5d0e6",
+        "allowed_blob_sha": "39e19ae93d04008a4d1470f956823831e86f3413",
+        "reason": "Verified onboarding, local diary and versioned Atlas or exact consumer successor; historical evidence retained."
+      },
+      {
+        "path": "contracts/surface-unification.json",
+        "baseline_blob_sha": null,
+        "previous_active_blob_sha": "4a396ba2c82a498d3f1e9bab3bd0ad9559eef9d3",
+        "allowed_blob_sha": "9275ca1dc026d2af817d6df0f66a48d52a1ca024",
+        "reason": "Verified onboarding, local diary and versioned Atlas or exact consumer successor; historical evidence retained."
+      },
+      {
+        "path": "docs/ATLAS-iKant-EDU-CORA.pptx",
+        "baseline_blob_sha": null,
+        "previous_active_blob_sha": null,
+        "allowed_blob_sha": "f0e119f2ccabbd7af3fafd7d040d629fdc05505c",
+        "reason": "Verified onboarding, local diary and versioned Atlas or exact consumer successor; historical evidence retained."
+      },
+      {
+        "path": "project/COGNITIVE_BACKLOG_PRESENTATION.md",
+        "baseline_blob_sha": "ab7af3826c6a126fb38ecb827da3aa72f67975d6",
+        "previous_active_blob_sha": "ab7af3826c6a126fb38ecb827da3aa72f67975d6",
+        "allowed_blob_sha": "669ff1e07073c13134d2191079851553b1b545c3",
+        "reason": "Verified onboarding, local diary and versioned Atlas or exact consumer successor; historical evidence retained."
+      },
+      {
+        "path": "project/INSTALL_SESSION_CHAT.md",
+        "baseline_blob_sha": "f669f490c692591fb4af97da50513a2ba5af8cd3",
+        "previous_active_blob_sha": "a8a5dda30718a0bdad0a456a753243cf383393e2",
+        "allowed_blob_sha": "8c616127736353d47ef66e98f4e0c983e3c8f0e2",
+        "reason": "Verified onboarding, local diary and versioned Atlas or exact consumer successor; historical evidence retained."
+      },
+      {
+        "path": "project/ONESHELL_PRESENTATION.md",
+        "baseline_blob_sha": "ef56b9099340031e412a060e0d0c13bd7a0caeef",
+        "previous_active_blob_sha": "c481aa0f4b4356ec3c56c1767534e9208bccbcf8",
+        "allowed_blob_sha": "296cfd91d921c0b680907dde2adf00b0621df058",
+        "reason": "Verified onboarding, local diary and versioned Atlas or exact consumer successor; historical evidence retained."
+      },
+      {
+        "path": "project/PROMPT.md",
+        "baseline_blob_sha": "31707ebf44ea52d27b8f5e1bcc044c7b08ea79bf",
+        "previous_active_blob_sha": "61a9b03a2a3f6e8b15c7c564a2622a032c677cc9",
+        "allowed_blob_sha": "2e9b0625302c709680125f6fbc6ddc4e4132ec8c",
+        "reason": "Verified onboarding, local diary and versioned Atlas or exact consumer successor; historical evidence retained."
+      },
+      {
+        "path": "scripts/adaptive-local-adoption.mjs",
+        "baseline_blob_sha": null,
+        "previous_active_blob_sha": "b932b18a6d9595ebb8f98574b7100cdc15d82c5b",
+        "allowed_blob_sha": "6de8420ef9ef7de9efe50bad0db124e1866812c9",
+        "reason": "Verified onboarding, local diary and versioned Atlas or exact consumer successor; historical evidence retained."
+      },
+      {
+        "path": "scripts/adaptive-recurrent-learning.mjs",
+        "baseline_blob_sha": null,
+        "previous_active_blob_sha": "cfe29c3008d05488d2b670254d341a02173795f9",
+        "allowed_blob_sha": "f6f41f9f496e28bddbd358ea8c326023ad777faa",
+        "reason": "Verified onboarding, local diary and versioned Atlas or exact consumer successor; historical evidence retained."
+      },
+      {
+        "path": "scripts/build-session-handoff.mjs",
+        "baseline_blob_sha": "155ec0771acb0af4a95b07719c9832bab015a208",
+        "previous_active_blob_sha": "58fbb9495cd4e9c3d068c802282281d8c3bb2a82",
+        "allowed_blob_sha": "ea0307bcdc21b3c46a7043a550fe77d1e40184b8",
+        "reason": "Verified onboarding, local diary and versioned Atlas or exact consumer successor; historical evidence retained."
+      },
+      {
+        "path": "scripts/cognitive-backlog-mutants.py",
+        "baseline_blob_sha": "3e94a6d30975bb74bcef90d478ed12f6b1ff56db",
+        "previous_active_blob_sha": "3e94a6d30975bb74bcef90d478ed12f6b1ff56db",
+        "allowed_blob_sha": "b64776b71104c50bdf41749461e89307cb589864",
+        "reason": "Verified onboarding, local diary and versioned Atlas or exact consumer successor; historical evidence retained."
+      },
+      {
+        "path": "scripts/cognitive-diary-auto-mutants.py",
+        "baseline_blob_sha": "2090cda2dc3b6838f3efcb8a1a64d3f0bebc69da",
+        "previous_active_blob_sha": "2090cda2dc3b6838f3efcb8a1a64d3f0bebc69da",
+        "allowed_blob_sha": "a0460a755949f33d26aa7a82744a6543df412e22",
+        "reason": "Verified onboarding, local diary and versioned Atlas or exact consumer successor; historical evidence retained."
+      },
+      {
+        "path": "src/cognitive-backlog.mjs",
+        "baseline_blob_sha": "59f28900a594336979bb104b1faad8d34230c9da",
+        "previous_active_blob_sha": "1d746592479e14bf745e11d4bc8f49bf5db28064",
+        "allowed_blob_sha": "1ff06c47809ca3c580b3db9a595a9920c9b2c552",
+        "reason": "Verified onboarding, local diary and versioned Atlas or exact consumer successor; historical evidence retained."
+      },
+      {
+        "path": "src/session-bootstrap.mjs",
+        "baseline_blob_sha": "cb374bf6059b90f5e2605fb732097f3f04bc1b03",
+        "previous_active_blob_sha": "782e2dfa65793238c34907db46d56ebd0b64194e",
+        "allowed_blob_sha": "de9b7fbeacdae34d16a6d41e2b6bec05768597ed",
+        "reason": "Verified onboarding, local diary and versioned Atlas or exact consumer successor; historical evidence retained."
+      },
+      {
+        "path": "src/session-chat.mjs",
+        "baseline_blob_sha": "12f239be120081d45cd9b2a20b583538c1473b88",
+        "previous_active_blob_sha": "7ff95f6cf4e8c2ee63d62ad3673fc73cd9087391",
+        "allowed_blob_sha": "4626739c201defa41ffd2d53e52ef183a4db31e1",
+        "reason": "Verified onboarding, local diary and versioned Atlas or exact consumer successor; historical evidence retained."
+      },
+      {
+        "path": "test/adaptive-strategy.test.mjs",
+        "baseline_blob_sha": null,
+        "previous_active_blob_sha": "7a9be45d2edd0809c18d9ea24070a1769e1e2381",
+        "allowed_blob_sha": "1461c6afb630a039c4fcc5916afbf94dd65523f3",
+        "reason": "Verified onboarding, local diary and versioned Atlas or exact consumer successor; historical evidence retained."
+      },
+      {
+        "path": "test/adaptive-utility-measurement.test.mjs",
+        "baseline_blob_sha": null,
+        "previous_active_blob_sha": "51b4617547f4be8c1a05d4327571fd955bb65b99",
+        "allowed_blob_sha": "8ab976a968aed470f0cedc7f8458785d096086e2",
+        "reason": "Verified onboarding, local diary and versioned Atlas or exact consumer successor; historical evidence retained."
+      },
+      {
+        "path": "test/central-self-handoff-coherence.test.mjs",
+        "baseline_blob_sha": null,
+        "previous_active_blob_sha": "84a8cacc0bd1b9576ac6fa3fb3663bb8dda40d2c",
+        "allowed_blob_sha": "fc516de036f29361ccbf6b28cd6be0bd49b58393",
+        "reason": "Verified onboarding, local diary and versioned Atlas or exact consumer successor; historical evidence retained."
+      },
+      {
+        "path": "test/cognitive-backlog-v3.test.mjs",
+        "baseline_blob_sha": "bbafdeef80de277270b5326d71fb4dccd8b1451d",
+        "previous_active_blob_sha": "bbafdeef80de277270b5326d71fb4dccd8b1451d",
+        "allowed_blob_sha": "d0923205ee65a4bd554cbe1bc7babe1e4eba5269",
+        "reason": "Verified onboarding, local diary and versioned Atlas or exact consumer successor; historical evidence retained."
+      },
+      {
+        "path": "test/diary-postturn-delivery.test.mjs",
+        "baseline_blob_sha": "69899f7511857f6a923933d86293ea833d6370ba",
+        "previous_active_blob_sha": "69899f7511857f6a923933d86293ea833d6370ba",
+        "allowed_blob_sha": "d4d9ceab2b45b229091c16370668ee6a51f29403",
+        "reason": "Verified onboarding, local diary and versioned Atlas or exact consumer successor; historical evidence retained."
+      },
+      {
+        "path": "test/handoff-link-live-contract.test.mjs",
+        "baseline_blob_sha": "68cf36e9a2a8bc782d7be4d847a1dd6b0f964de4",
+        "previous_active_blob_sha": "68cf36e9a2a8bc782d7be4d847a1dd6b0f964de4",
+        "allowed_blob_sha": "f168eb77c30f33a3259fc180f04d6b991ad14fec",
+        "reason": "Verified onboarding, local diary and versioned Atlas or exact consumer successor; historical evidence retained."
+      },
+      {
+        "path": "test/session-handoff.test.mjs",
+        "baseline_blob_sha": "7a9b68967206c26ccc4d9d1c714d1b5d30169df6",
+        "previous_active_blob_sha": "06d85464261d0ae240f1419b2edb3612699367df",
+        "allowed_blob_sha": "e01340938094c11ae8462a6b1099e0da83f16369",
+        "reason": "Verified onboarding, local diary and versioned Atlas or exact consumer successor; historical evidence retained."
+      }
+    ]
   }
 }

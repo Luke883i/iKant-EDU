@@ -7,7 +7,7 @@ import {execFileSync} from 'node:child_process';
 import {readFileSync,writeFileSync,mkdirSync,existsSync} from 'node:fs';
 import {resolve,join,dirname,posix} from 'node:path';
 import {fileURLToPath} from 'node:url';
-import {SOURCE_FILES,DOCUMENT_DATA_FILES} from '../src/session-bootstrap.mjs';
+import {SOURCE_FILES,DOCUMENT_DATA_FILES,ATLAS_PATH,ATLAS_GUIDE,parseAtlasDescriptor} from '../src/session-bootstrap.mjs';
 import {ONESHELL_BRAND} from '../src/oneshell-visual.mjs';
 
 const ROOT=resolve(fileURLToPath(new URL('..',import.meta.url)));
@@ -26,7 +26,7 @@ const pathOK=p=>typeof p==='string'&&/^[A-Za-z0-9_./-]+$/.test(p)&&
 const die=s=>{throw new Error(s)};
 const hash=(alg,b)=>createHash(alg).update(b).digest('hex');
 const blobSha=b=>createHash('sha1').update('blob '+b.length+'\0').update(b).digest('hex');
-const git=(cwd,args)=>execFileSync('git',args,{cwd,timeout:8000,maxBuffer:1048576,stdio:['ignore','pipe','pipe']});
+const git=(cwd,args)=>execFileSync('git',args,{cwd,timeout:8000,maxBuffer:8388608,stdio:['ignore','pipe','pipe']});
 /** Conservative lexer: strip comments without erasing executable imports.
  * Invalid or unsupported template dependencies fail closed; not an ECMAScript parser.
  */
@@ -178,18 +178,18 @@ export function buildFromGit({directory=ROOT}={}){
  const cwd=resolve(directory),head=git(cwd,['rev-parse','HEAD']).toString('utf8').trim();
  if(!REG_SHA.test(head))die('SOURCE_HEAD_INVALID');
  const tree=git(cwd,['rev-parse','HEAD^{tree}']).toString('utf8').trim();
- const read=p=>{
+ const read=(p,limit=MAX_FILE)=>{
   if(!pathOK(p))die('SOURCE_PATH_INVALID');
   const raw=git(cwd,['ls-tree','HEAD','--',p]).toString('utf8').trim();
   const match=/^100644 blob ([0-9a-f]{40})\t(.+)$/.exec(raw);
   if(!match||match[2]!==p)die('SOURCE_NOT_REGULAR_GIT_BLOB:'+p);
   const bytes=git(cwd,['show','HEAD:'+p]);
-  if(bytes.length>MAX_FILE||blobSha(bytes)!==match[1])
+  if(bytes.length>limit||blobSha(bytes)!==match[1])
     die('SOURCE_BLOB_MISMATCH:'+p);
   return bytes;
  };
  const files=verifyGraph(read);
- const dirty=git(cwd,['status','--porcelain','--untracked-files=no','--',...files,...SETUP_FILES,VERIFIER_PATH,BRAND_PATH]).toString('utf8').trim();
+ const dirty=git(cwd,['status','--porcelain','--untracked-files=no','--',...files,...SETUP_FILES,VERIFIER_PATH,BRAND_PATH,ATLAS_PATH]).toString('utf8').trim();
  if(dirty)die('SOURCE_TRACKED_DIRTY');
  const blobs=files.map(path=>{
   const bytes=read(path);
@@ -206,6 +206,8 @@ export function buildFromGit({directory=ROOT}={}){
   title:ONESHELL_BRAND.title,alt:ONESHELL_BRAND.logo_alt,
   media_type:ONESHELL_BRAND.media_type,width:ONESHELL_BRAND.width,height:ONESHELL_BRAND.height
  };
+ const atlas=parseAtlasDescriptor(read(ATLAS_GUIDE)),atlasBytes=read(ATLAS_PATH,8388608);
+ if(atlas.bytes!==atlasBytes.length||atlas.git_blob!==blobSha(atlasBytes)||atlas.sha256!==hash('sha256',atlasBytes)||atlasBytes.subarray(0,4).toString('hex')!=='504b0304')die('ATLAS_SOURCE_MISMATCH');
  const verifierBytes=read(VERIFIER_PATH);
  const handoff_verifier={path:VERIFIER_PATH,sha:blobSha(verifierBytes),sha256:hash('sha256',verifierBytes)};
  const setup=SETUP_FILES.map(path=>({path,sha:blobSha(read(path)),sha256:hash('sha256',read(path))}));

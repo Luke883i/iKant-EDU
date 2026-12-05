@@ -65,7 +65,7 @@ test('V3 privacy, output readback and strict no-overwrite',()=>{
   assert.throws(()=>createCognitiveBacklogFile({evidence:clean(),expectedHead:head,output}),/EEXIST/);
   const plus=renderCognitiveBacklog(run(clean(),{includeAnswers:true}));
   assert.match(plus,/Risposta verificabile e prudente/);
-  const unsafe=renderCognitiveBacklog(run([turn(1,'</script><img src=x onerror=alert(1)>')]));
+  const unsafe=renderCognitiveBacklog(run([turn(1,'</script><img src=x onerror=alert(1)>')],{includeQuestion:true}));
   assert.doesNotMatch(unsafe,/<img src=x onerror=alert\(1\)>/);
   assert.match(unsafe,/\\u003c/);
   assert.match(unsafe,/render\(MODEL.turns.length-1\)/);
@@ -137,4 +137,15 @@ test('V3 scientific contract fail-closed before independent paired qualification
  assert.equal(c.epistemic_superiority_qualification.acceptance,'NOT_SATISFIED');
  assert.equal(c.epistemic_superiority_qualification.grades.comparative_answer_quality.status,'NOT_MEASURED');
  assert.match(c.post_turn_delivery.metrics.disabled_auto_turn_disposition,/AUTO_DIARY_NOT_ENABLED/);
+});
+
+// Execute the actual embedded renderer using a deliberately small DOM double.
+// This is an executable JS/initial-selection oracle, not browser certification.
+test('Diary renderer opens the current observation, including a one-turn baseline',async()=>{
+ const {runInNewContext}=await import('node:vm');
+ const make=()=>({children:[],textContent:'',hidden:false,append(...x){this.children.push(...x)},replaceChildren(...x){this.children=x},setAttribute(){},addEventListener(){}});
+ for(const docs of [[turn(1)],clean()]){
+  const html=renderCognitiveBacklog(run(docs));const source=html.split('<script>')[1].split('</script>')[0];const nodes=new Map();const document={getElementById(id){if(!nodes.has(id))nodes.set(id,make());return nodes.get(id)},createElement(){return make()}};
+  runInNewContext(source,{document});assert.match(nodes.get('current').textContent,new RegExp('^Turno '+docs.length+' '));assert.equal(nodes.get('rows').children.length,6);assert.equal(nodes.get('turn1').hidden,docs.length===1);
+ }
 });
