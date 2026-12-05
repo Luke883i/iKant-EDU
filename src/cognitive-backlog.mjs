@@ -114,7 +114,7 @@ function validateOne(document,head){
   v.route!=='SESSION_CHAT_LOCAL_NODE'||!['VERIFIED','UNVERIFIED'].includes(v.header?.logo_status)||
   x.native_chat_delivery!=='NOT_ATTESTED'||r.native_chat_delivery!=='NOT_ATTESTED'||
   r.external_truth!=='NOT_ATTESTED'||x.language_transport!==(direct?'LOCAL_CORE_ANSWER_NO_HOST_COMPLETION':'HOST_CANDIDATE_RELAYED_TO_EXISTING_CORE')||
-  (direct&&(!native||h!==null&&h!==undefined))||(native&&!validObservation(obs,r)))
+  (direct&&(!native||h!==null&&h!==undefined))||(native&&(!validObservation(obs,r)||x.diary_observation_sha256!==sha(JSON.stringify(obs))))||(!native&&x.diary_observation_sha256!==undefined))
   fail('UNVERIFIED_TURN_SOURCE');
  const answer=o.slots?.A,originalRequest=direct?boundOriginalRequest(document.original_text,r.request_sha256):boundOriginalRequest(h.input,r.request_sha256);
  const contributions=direct?[]:h.contributions;
@@ -299,6 +299,7 @@ export function createCognitiveDiaryDelivery({expectedHead,outputDirectory=null,
     return failDelivery('PRIVATE_OUTPUT_DIRECTORY_PERMISSIONS_REQUIRED');
   }catch{return failDelivery('PRIVATE_OUTPUT_DIRECTORY_UNAVAILABLE');}
   try{
+   if(!ownerOutput?.diary_observation)return failDelivery('OBSERVATION_REQUIRED');
    const scope=ownerOutput?.owner_receipt?.scope;
    if(typeof scope!=='string'||!scope.length||!Number.isSafeInteger(turn)||turn<1)
     return failDelivery('OWNER_RECEIPT_INVALID');
@@ -379,7 +380,8 @@ export function verifyCognitiveDiaryHostHandoff({delivery,hostLanguageRequest,
   try{model=JSON.parse(text.slice(start+marker.length,end));}
   catch{fail('HANDOFF_CONTENT_IDENTITY_MISMATCH');}
   const last=model?.turns?.at(-1);
-  if(last?.observation){
+  if(!turn.observation)fail('HANDOFF_CONTENT_IDENTITY_MISMATCH');
+  {
    const evidence=artifact.turns===2?[previousEvidence,current]:[current];
    if(evidence.some(x=>!x)||renderCognitiveBacklog(buildCognitiveBacklog({evidence,expectedHead}))!==text)fail('HANDOFF_CONTENT_IDENTITY_MISMATCH');
   }

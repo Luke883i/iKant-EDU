@@ -583,5 +583,13 @@ test('K2H SETUP actual extracted first authorized relay: diary default and Atlas
    const delivery=await next();assert.equal(delivery.status,'CREATED_SCOPED');assert.equal(delivery.turn,i);assert.equal(delivery.download_url,null);assert.equal(delivery.chat_attachment,'NOT_ATTESTED');
   }
   child.stdin.end();const code=await new Promise(yes=>child.once('close',yes));assert.equal(code,0);
+  // The two older protocols deliberately retain their output contract. They are
+  // not alternative automatic diary/Atlas paths; never replay an accepted turn.
+  for(const route of ['--run','--host-ingress']){
+   const result=spawnSync(process.execPath,['src/session-bootstrap.mjs',route,a.head,join(dest,'source-lock.json')],{cwd:dest,env,encoding:'utf8',timeout:15000,input:JSON.stringify({text:'Chi sei?',requestId:'fallback',session:'first'})+'\n'});
+   assert.equal(result.status,0,result.stderr);const events=result.stdout.trim().split('\n').map(JSON.parse);
+   assert.equal(events.length,2,route);assert.equal(events[1].status,'PASS_SCOPED');assert.ok(events[1].oneshell.slots.A);assert.equal(events[1].onboarding_atlas,undefined);assert.equal(events[1].diary_observation,undefined);
+  }
+
  }finally{if(child?.exitCode===null)child.kill();rmSync(dir,{recursive:true,force:true});}
 });

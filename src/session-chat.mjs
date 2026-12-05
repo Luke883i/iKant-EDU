@@ -587,7 +587,7 @@ export async function runHostLanguageLines(input=process.stdin,output=process.st
        hostIngressAccepted(raw,a.text,sourceReceipt):hostIngressBlank('ALREADY_APPLIED');
      if(accepted.status==='PASS_SCOPED'){
        const original={...accepted,language_transport:raw.receipt.provider_invoked?'HOST_CANDIDATE_RELAYED_TO_EXISTING_CORE':'LOCAL_CORE_ANSWER_NO_HOST_COMPLETION',
-       host_identity:'NOT_ATTESTED_BY_NODE',...(active.observation?{diary_observation:active.observation}:{})};
+       host_identity:'NOT_ATTESTED_BY_NODE',...(active.observation?{diary_observation:active.observation,diary_observation_sha256:sha(JSON.stringify(active.observation))}:{})};
        if(sourceReceipt.atlas&&!atlasIntroduced.has(a.session)&&atlasIntroduced.size<256){
         atlasIntroduced.add(a.session);
         original.onboarding_atlas=Object.freeze({...sourceReceipt.atlas,head:sourceReceipt.expected_head,

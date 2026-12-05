@@ -104,6 +104,21 @@ test('DoD FALSIFY: forged delivery links, mismatched scope/source, wrong hash an
   writeFileSync(x.delivery.artifact.path,substituted);
   assert.throws(()=>handoff({...x,delivery:{...x.delivery,
    artifact:{...x.delivery.artifact,sha256:sha(substituted)}}}),/HANDOFF_CONTENT_IDENTITY_MISMATCH/);
+  // The trusted original event, not the HTML, selects the native evidence gate.
+  const marker='<script>const MODEL=',start=original.indexOf(marker)+marker.length,end=original.indexOf(';\n',start);
+  const model=JSON.parse(original.slice(start,end));delete model.turns[0].observation;model.turns[0].as_is={forged:'invented cognition'};
+  const stripped=original.slice(0,start)+JSON.stringify(model)+original.slice(end);
+  writeFileSync(x.delivery.artifact.path,stripped);
+  assert.throws(()=>handoff({...x,delivery:{...x.delivery,artifact:{...x.delivery.artifact,sha256:sha(stripped)}}}),/HANDOFF_CONTENT_IDENTITY_MISMATCH/);
+  writeFileSync(x.delivery.artifact.path,original);
+  assert.equal(x.ownerOutput.diary_observation_sha256,sha(JSON.stringify(x.ownerOutput.diary_observation)));
+  for(const [key,value] of [['sources',999],['retrieved',999],['conflicts',999],['reflection_operations',999],['method','FORGED_METHOD'],['decision','FORGED_DECISION']]){
+   const event=structuredClone(x.ownerOutput);event.diary_observation[key]=value;
+   assert.throws(()=>handoff({...x,ownerOutput:event}),/UNVERIFIED_TURN_SOURCE/,key);
+  }
+  const downgrade=structuredClone(x.ownerOutput);delete downgrade.diary_observation;delete downgrade.diary_observation_sha256;
+  assert.throws(()=>handoff({...x,ownerOutput:downgrade}),/HANDOFF_CONTENT_IDENTITY_MISMATCH/);
+  assert.equal(handoff(x).status,'PRIVATE_FILE_READY_FOR_HOST_ATTACHMENT');
   writeFileSync(x.delivery.artifact.path,original+'X');
   assert.throws(()=>handoff(x),/HANDOFF_ARTIFACT_SHA_MISMATCH/);
  }finally{await port.close();rmSync(dir,{recursive:true,force:true});}
