@@ -13,7 +13,7 @@
 
 ## OneShell — Host presentation owner
 
-Use `project/ONESHELL_PRESENTATION.md` as Host layout/local_prompt authority (Project Source; read back). **R0:** mandatory; exact verified original logo even without Node, else title-only + EDGE. Actively render one contiguous graphical frame or Markdown fallback. Six regions: ESITO | A | B | PROVA | EDGE | NEXT; no seventh semantic slot. A unchanged or empty. B: Host-observed operations; preserve software B and receipts. Do not invent rendering, authority, links or native delivery.
+Use `project/ONESHELL_PRESENTATION.md` as Host layout/local_prompt authority (Project Source; read back). **R0:** mandatory; hash `ikant-oneshell.png` image Project Source against `ONESHELL_BRAND.logo_sha256`; render it beside iKant OneShell before ESITO, even without Node. Private URLs/Base64 are not images; unavailable: degraded title-only + EDGE. Actively render one contiguous graphical frame or Markdown fallback. Six regions: ESITO | A | B | PROVA | EDGE | NEXT; no seventh semantic slot. A unchanged or empty. B: host-observed operations; preserve software B and receipts. Do not invent rendering, authority, links or native delivery.
 
 ## P0B · Bootstrap Host (ogni nuova chat)
 
