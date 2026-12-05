@@ -2,6 +2,8 @@
 
 **Scope:** read-only, private projection of an accepted Session Chat turn. Authority=0. The existing core produces the result, StateVault alone accepts cognitive state, and the caller verifies before publishing. The diary never computes another answer, invents a thought, infers quality from a hash, grants an effect or becomes a memory writer. It is not a trace of a language model's hidden reasoning.
 
+Native automatic delivery requires the original observation and its local SHA-256; verify the entire report from the original one or two accepted events, not from claims inside the HTML. This is integrity of the observed event, not an issuer signature. Legacy trace-only reports remain manual and are not automatic Host attachment evidence.
+
 ## First view
 
 One responsive column, native sans-serif, body 16 px, support 14–15 px, line-height 1.5, 4.5:1 contrast target; keyboard-operable native details, no tracking, remote script or decorative KPI. Name the absolute turn and number of available observations separately. First turn = baseline, not improvement. Show actual route, decision, main evidence and decisive limit in plain language. Technical term in parentheses only when useful. Preserve original evidence separately; never paraphrase OneShell A or invent an attachment.
