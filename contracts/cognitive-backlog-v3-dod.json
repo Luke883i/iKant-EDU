@@ -293,5 +293,24 @@
       "independent verified scores and confidence intervals"
     ],
     "acceptance": "NOT_SATISFIED"
+  },
+  "observation_successor": {
+    "schema": "ikant-diary-observation-successor/1",
+    "historical_contract": "Retain V3 original evidence; six editorial dimensions replace three-column layout without a new cognitive owner.",
+    "activation": "Default configured on the qualified host-language path; actual scoped operator/user approval and private directory remain mandatory. Explicit OFF and scoped process-local revocation.",
+    "privacy": "Default excludes question and answer; no new state writer or provider.",
+    "continuity": "Consecutive conversational turn and strictly increasing state sequence; K2 operations may intervene.",
+    "routes": [
+      "HOST_CANDIDATE_RELAYED_TO_EXISTING_CORE",
+      "LOCAL_CORE_ANSWER_NO_HOST_COMPLETION"
+    ],
+    "oracles": [
+      "test/diary-postturn-delivery.test.mjs",
+      "test/cognitive-backlog-v3.test.mjs",
+      "test/session-handoff.test.mjs"
+    ],
+    "external": "BLOCKED_EXTERNAL",
+    "acceptance": "SOURCE AND TARGET_RUNTIME AND EXTERNAL",
+    "status": "CANDIDATE_REQUIRES_AUTHENTIC_GIT_CI_AND_EXTERNAL_REVIEW"
   }
 }

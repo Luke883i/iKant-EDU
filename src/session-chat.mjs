@@ -1,5 +1,5 @@
 export {buildCognitiveBacklog,renderCognitiveBacklog,createCognitiveBacklogFile} from './cognitive-backlog.mjs';
-import {createCognitiveDiaryDelivery} from './cognitive-backlog.mjs';
+import {createCognitiveDiaryDelivery,diaryObservation} from './cognitive-backlog.mjs';
 /**
  * Session-chat local runner (JSON lines). Distinct from MCP.
  * A Project prompt NEVER starts this process. A separately authorized
@@ -174,7 +174,7 @@ export async function authorizedBacklogExport(a,{vault,principal,allowExport=fal
  if(typeof exportAuthorizer!=='function'||await exportAuthorizer({principal,session,purpose:'EXPORT_OWN_RECORDED_BACKLOG'})!==true)throw Error('EXPORT_TRUSTED_USER_APPROVAL_REQUIRED');
  return vault.exportBacklog(principal,session,{approved:true});
 }
-export function createSessionChatRuntime({vault=new StateVault(),principal='session-chat-local',provider=null,allowDurable=false,sourceReceipt=null,allowReflectiveRepair=false,compactHostFrame=false,readerHtml=false,allowAdvanced=false,allowFeedback=false,allowProviderMemory=false,allowProviderMedia=false,allowExport=false,exportAuthorizer=null}={}){
+export function createSessionChatRuntime({vault=new StateVault(),principal='session-chat-local',provider=null,allowDurable=false,sourceReceipt=null,allowReflectiveRepair=false,compactHostFrame=false,readerHtml=false,allowAdvanced=false,allowFeedback=false,allowProviderMemory=false,allowProviderMedia=false,allowExport=false,exportAuthorizer=null,observeDiary=null}={}){
  if(typeof principal!=='string'||!SESSION.test(principal))throw new TypeError('LOCAL_PRINCIPAL_INVALID');
  if(typeof readerHtml!=='boolean')throw new TypeError('LOCAL_READER_OPT_IN_INVALID');
  const fingerprint=a=>commonTextFingerprint(a);
@@ -255,6 +255,8 @@ export function createSessionChatRuntime({vault=new StateVault(),principal='sess
   const proof={state:result.state,result:result.result,text:a.text,media:a.media??null,principal,session:a.session};
   if(!verifyLocalTurnReceipt(proof))throw new Error('LOCAL_POSTCOMMIT_RECEIPT_FAILURE');
   const frame=sessionChatOneShell({...proof,persistence:result.persistence,sourceReceipt:observedSource,compactHostFrame});
+  // Read-only, bounded observer, after the existing postcommit receipt check.
+  if(observeDiary)try{observeDiary(diaryObservation(result.result,a.session,result.persistence));}catch{/* diary cannot revoke an accepted answer */}
   const visual=projectOneShellVisual({frame,route:'SESSION_CHAT_LOCAL_NODE',originalAnswer:result.result.answer});
   // Operator opt-in only; the ordinary JSONL turn and schema are unchanged.
   const reader=readerHtml?renderOneShellReaderHtml({projection:visual,ownerEvidence:proof}):null;
@@ -338,7 +340,7 @@ const HOST_DIAGNOSTIC_STAGES=Object.freeze({
  HOST_BRIDGE_BUSY:'HOST_TRANSPORT',
  OPENAI_PROVIDER_OUTPUT_TOO_LONG:'EXTERNAL_PROVIDER_VALIDATION'
 });
-function configuredLocalRuntime(sourceReceipt,{providerOverride=null,compactHostFrame=false,readerHtml=false}={}){
+function configuredLocalRuntime(sourceReceipt,{providerOverride=null,compactHostFrame=false,readerHtml=false,observeDiary=null}={}){
  if(providerOverride!==null && process.env.IKANT_SESSION_PROVIDER_ENABLED==='1')
   throw new Error('HOST_BRIDGE_PROVIDER_CONFLICT');
  const operatorAllowed=process.env.IKANT_SESSION_ALLOW_DURABLE==='1';
@@ -348,7 +350,7 @@ function configuredLocalRuntime(sourceReceipt,{providerOverride=null,compactHost
    throw new Error('LOCAL_DURABILITY_OPERATOR_CONFIGURATION_INVALID');
  return createSessionChatRuntime({
   vault:new StateVault({dbPath:operatorAllowed?dbPath:null}),
-  allowDurable:operatorAllowed,sourceReceipt,compactHostFrame,readerHtml,
+  allowDurable:operatorAllowed,sourceReceipt,compactHostFrame,readerHtml,observeDiary,
   allowAdvanced:process.env.IKANT_SESSION_ALLOW_ADVANCED==='1',allowFeedback:process.env.IKANT_SESSION_ALLOW_FEEDBACK==='1',
   allowProviderMemory:process.env.IKANT_SESSION_ALLOW_PROVIDER_MEMORY==='1',allowProviderMedia:process.env.IKANT_SESSION_ALLOW_PROVIDER_MEDIA==='1',
   provider:providerOverride??(process.env.IKANT_SESSION_PROVIDER_ENABLED==='1'?
@@ -489,9 +491,10 @@ export async function runHostLanguageLines(input=process.stdin,output=process.st
  if(!isLocalSourceReceipt(sourceReceipt))throw new TypeError('HOST_PORT_SOURCE_RECEIPT_REQUIRED');
  if(!Number.isSafeInteger(replyTimeoutMs)||replyTimeoutMs<20||replyTimeoutMs>120000)
   throw new TypeError('HOST_BRIDGE_TIMEOUT_INVALID');
- const diaryAfterAccepted=diary===null?null:createCognitiveDiaryDelivery({
+ let diaryAfterAccepted=diary===null?null:createCognitiveDiaryDelivery({
   ...diary,expectedHead:sourceReceipt.expected_head});
- let active=null,pending=null;
+ let active=null,pending=null,diaryRevoked=false;
+ const atlasIntroduced=new Set();
  // A process-local keyed digest binds observations without publishing text or key.
  // It is neither a durable commit witness nor an issuer signature.
  const completionSecret=randomBytes(32);
@@ -525,7 +528,7 @@ export async function runHostLanguageLines(input=process.stdin,output=process.st
    emit(envelope);
   });
  };
- const runtime=configuredLocalRuntime(sourceReceipt,{providerOverride:hostProvider,compactHostFrame:true});
+ const runtime=configuredLocalRuntime(sourceReceipt,{providerOverride:hostProvider,compactHostFrame:true,observeDiary:o=>{if(active&&diaryAfterAccepted&&diary.operatorApproved===true&&diary.userApproved===true&&diary.approvedSession===o.session)active.observation=o;}});
  const lines=createInterface({input,crlfDelay:Infinity});
  try{
   for await(const line of lines){
@@ -565,6 +568,10 @@ export async function runHostLanguageLines(input=process.stdin,output=process.st
      if(active)throw new Error('HOST_BRIDGE_BUSY');
      emit(await runtime.capability(e));continue;
     }
+    if(e.event==='diary_revoke'){
+     if(active||!diaryAfterAccepted||typeof e.session!=='string'||e.session!==diary?.approvedSession||e.ack!=='CALLER_REVOKES_PRIVATE_DIARY'||Object.keys(e).length!==3)throw new Error('DIARY_REVOCATION_INVALID');
+     diaryAfterAccepted=null;diaryRevoked=true;emit({event:'diary_revoked',session:e.session,new_turn:false});continue;
+    }
     if(e.event==='k2_command'){
      if(active)throw new Error('HOST_BRIDGE_BUSY');
      emit(await runtime.command(e));
@@ -580,13 +587,19 @@ export async function runHostLanguageLines(input=process.stdin,output=process.st
        hostIngressAccepted(raw,a.text,sourceReceipt):hostIngressBlank('ALREADY_APPLIED');
      if(accepted.status==='PASS_SCOPED'){
        const original={...accepted,language_transport:raw.receipt.provider_invoked?'HOST_CANDIDATE_RELAYED_TO_EXISTING_CORE':'LOCAL_CORE_ANSWER_NO_HOST_COMPLETION',
-       host_identity:'NOT_ATTESTED_BY_NODE'};
+       host_identity:'NOT_ATTESTED_BY_NODE',...(active.observation?{diary_observation:active.observation}:{})};
+       if(sourceReceipt.atlas&&!atlasIntroduced.has(a.session)&&atlasIntroduced.size<256){
+        atlasIntroduced.add(a.session);
+        original.onboarding_atlas=Object.freeze({...sourceReceipt.atlas,head:sourceReceipt.expected_head,
+         candidate_url:'https://github.com/Luke883i/iKant-EDU/raw/'+sourceReceipt.expected_head+'/'+sourceReceipt.atlas.path,
+         access:'NOT_ATTESTED',kind:'VERSIONED_ORIENTATION_NOT_TURN_EVIDENCE'});
+       }
        // Original iKant answer and traditional telemetry are emitted first.
        emit(original);
        if(diaryAfterAccepted){
         // A is already published; diary errors cannot revoke or impersonate it.
         let item;
-        try{item=diaryAfterAccepted({hostLanguageRequest:active.hostRequest,ownerOutput:original});}
+        try{item=diaryAfterAccepted({hostLanguageRequest:active.hostRequest,ownerOutput:original,originalText:a.text});}
         catch{item={schema:'ikant-cognitive-diary-delivery/1',kind:'HOST_POST_TELEMETRY',
          status:'DOCUMENT_NOT_CREATED',reason:'POST_TURN_DIARY_FAILURE',
          source_head:sourceReceipt.expected_head,request_id:a.requestId,
@@ -597,7 +610,7 @@ export async function runHostLanguageLines(input=process.stdin,output=process.st
        }else{
         // Report a non-creation disposition without implying consent or writes.
         emit({schema:'ikant-cognitive-diary-delivery/1',kind:'HOST_POST_TELEMETRY',
-         status:'DOCUMENT_NOT_CREATED',reason:'AUTO_DIARY_NOT_ENABLED',
+         status:'DOCUMENT_NOT_CREATED',reason:diaryRevoked?'DIARY_REVOKED':'AUTO_DIARY_NOT_ENABLED',
          source_head:sourceReceipt.expected_head,request_id:a.requestId,
          turn:original.owner_receipt?.turn??null,artifact:null,download_url:null,
          chat_attachment:'NOT_ATTESTED',automatic_chat_hook:false,
