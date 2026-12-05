@@ -314,5 +314,16 @@
     "external": "BLOCKED_EXTERNAL",
     "acceptance": "SOURCE AND TARGET_RUNTIME AND EXTERNAL",
     "status": "CANDIDATE_REQUIRES_AUTHENTIC_GIT_CI_AND_EXTERNAL_REVIEW"
+  },
+  "startup_readiness": {
+    "schema": "ikant-diary-startup-readiness/1",
+    "scope": "Complete verified handoff --host-language; direct and relay turns",
+    "required": "Unless explicit opt-out or scoped revocation, actual private readiness must be READY_SCOPED before each new turn. Missing grant or unsafe directory blocks before provider or state write. No automatic fallback or replay. Unexpected postcommit failure preserves A and reports delivery gap.",
+    "oracles": [
+      "test/diary-postturn-delivery.test.mjs",
+      "test/diary-postturn-mutation.test.mjs",
+      "test/session-handoff.test.mjs"
+    ],
+    "external": "BLOCKED_EXTERNAL"
   }
 }

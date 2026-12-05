@@ -3,7 +3,7 @@
  * requested private HTML artifact, never StateVault or the OneShell voice.
  */
 import {createHash} from 'node:crypto';
-import {readFileSync,writeFileSync,lstatSync,realpathSync} from 'node:fs';
+import {readFileSync,writeFileSync,lstatSync,realpathSync,accessSync,constants} from 'node:fs';
 import {resolve,dirname,join,isAbsolute} from 'node:path';
 import {fileURLToPath} from 'node:url';
 const sha=b=>createHash('sha256').update(b).digest('hex');
@@ -259,6 +259,27 @@ export function createCognitiveBacklogFile({evidence,expectedHead,output,include
    native_chat_delivery:'NOT_ATTESTED',external_truth:'NOT_ATTESTED',
    content_scope:includeAnswers?'FULL_ANSWERS_EXPLICITLY_INCLUDED':'ANSWERS_REDACTED'});
 }
+// Shared admission before dispatch and again before any private file write.
+// A boolean is a caller claim, not independent consent or a Host grant.
+export function checkCognitiveDiaryReadiness({operatorApproved=false,userApproved=false,approvedSession=null,outputDirectory=null}={},session){
+ const blocked=reason=>Object.freeze({status:'BLOCKED',reason});
+ if(operatorApproved!==true)return blocked('OPERATOR_PERMISSION_REQUIRED');
+ if(userApproved!==true)return blocked('EXPLICIT_USER_APPROVAL_REQUIRED');
+ if(typeof approvedSession!=='string'||!/^[a-zA-Z0-9_-]{1,90}$/.test(approvedSession))return blocked('SESSION_SCOPED_APPROVAL_REQUIRED');
+ if(session!==approvedSession)return blocked('CONSENT_SESSION_SCOPE_MISMATCH');
+ if(typeof outputDirectory!=='string'||!isAbsolute(outputDirectory))return blocked('PRIVATE_OUTPUT_DIRECTORY_REQUIRED');
+ try{
+  const st=lstatSync(outputDirectory);
+  if(!st.isDirectory()||st.isSymbolicLink())return blocked('PRIVATE_OUTPUT_DIRECTORY_UNTRUSTED');
+  const directory=realpathSync(outputDirectory);
+  if(directory!==resolve(outputDirectory))return blocked('PRIVATE_OUTPUT_DIRECTORY_ALIAS');
+  const rootStat=lstatSync(directory);
+  if((rootStat.mode&0o777)!==0o700||(typeof process.getuid==='function'&&rootStat.uid!==process.getuid()))return blocked('PRIVATE_OUTPUT_DIRECTORY_PERMISSIONS_REQUIRED');
+  accessSync(directory,constants.R_OK|constants.W_OK|constants.X_OK);
+ }catch{return blocked('PRIVATE_OUTPUT_DIRECTORY_UNAVAILABLE');}
+ try{qualifySources();}catch{return blocked('DIARY_SOURCE_NOT_VERIFIED');}
+ return Object.freeze({status:'READY_SCOPED',reason:null,session,authorization:'CALLER_CLAIMS_NOT_INDEPENDENTLY_ATTESTED'});
+}
 /**
  * Automatically prepare one private, source-checked diary after each accepted
  * Host-language owner turn, when a separately authorized dispatcher is enabled.
@@ -277,27 +298,9 @@ export function createCognitiveDiaryDelivery({expectedHead,outputDirectory=null,
   const turn=ownerOutput?.owner_receipt?.turn??null;
   const failDelivery=reason=>Object.freeze({...base,status:'DOCUMENT_NOT_CREATED',
     reason,request_id,turn,artifact:null,download_url:null});
-  if(!operatorApproved)return failDelivery('OPERATOR_PERMISSION_REQUIRED');
-  if(!userApproved)return failDelivery('EXPLICIT_USER_APPROVAL_REQUIRED');
-  if(typeof approvedSession!=='string'||!/^[a-zA-Z0-9_-]{1,90}$/.test(approvedSession))
-    return failDelivery('SESSION_SCOPED_APPROVAL_REQUIRED');
-  if((ownerOutput?.diary_observation?.session??hostLanguageRequest?.session)!==approvedSession)
-    return failDelivery('CONSENT_SESSION_SCOPE_MISMATCH');
-  if(typeof outputDirectory!=='string'||!isAbsolute(outputDirectory))
-    return failDelivery('PRIVATE_OUTPUT_DIRECTORY_REQUIRED');
-  let directory;
-  try{
-   if(!lstatSync(outputDirectory).isDirectory()||lstatSync(outputDirectory).isSymbolicLink())
-    return failDelivery('PRIVATE_OUTPUT_DIRECTORY_UNTRUSTED');
-   directory=realpathSync(outputDirectory);
-   if(directory!==resolve(outputDirectory))return failDelivery('PRIVATE_OUTPUT_DIRECTORY_ALIAS');
-   // The document may contain user questions. Reject group/world-traversable
-   // directories even though each newly created HTML file is mode 0600.
-   const rootStat=lstatSync(directory);
-   if((rootStat.mode&0o077)!==0||
-      (typeof process.getuid==='function'&&rootStat.uid!==process.getuid()))
-    return failDelivery('PRIVATE_OUTPUT_DIRECTORY_PERMISSIONS_REQUIRED');
-  }catch{return failDelivery('PRIVATE_OUTPUT_DIRECTORY_UNAVAILABLE');}
+  const readiness=checkCognitiveDiaryReadiness({operatorApproved,userApproved,approvedSession,outputDirectory},ownerOutput?.diary_observation?.session??hostLanguageRequest?.session);
+  if(readiness.status!=='READY_SCOPED')return failDelivery(readiness.reason);
+  const directory=resolve(outputDirectory);
   try{
    if(!ownerOutput?.diary_observation)return failDelivery('OBSERVATION_REQUIRED');
    const scope=ownerOutput?.owner_receipt?.scope;

@@ -147,18 +147,26 @@ export async function runBootstrap(argv=process.argv.slice(2),{output=process.st
  process.env.IKANT_RUNNING_SOURCE_HEAD=head;
  configureQualifiedCognition();
  // Only after the complete source readback may the local cognitive runner start.
- output.write(JSON.stringify(receipt)+'\n');
  const {runLocalSessionLines,runHostIngressLines,runHostLanguageLines}=await import('./session-chat.mjs');
  if(action==='--host-language'){
-  const diary=(process.env.IKANT_DIARY_AUTO_ENABLED??'1')==='1'?{
+  const diarySwitch=process.env.IKANT_DIARY_AUTO_ENABLED??'1';
+  const qualified=receipt.atlas!==undefined;
+  if(qualified&&!['0','1'].includes(diarySwitch))fail('DIARY_AUTO_SWITCH_INVALID');
+  const diary=diarySwitch==='1'?{
    operatorApproved:process.env.IKANT_DIARY_OPERATOR_APPROVED==='1',
    userApproved:process.env.IKANT_DIARY_USER_APPROVED==='1',
    approvedSession:process.env.IKANT_DIARY_APPROVED_SESSION??null,
    outputDirectory:process.env.IKANT_DIARY_OUTPUT_DIR??null}:null;
-  await runHostLanguageLines(input,output,{sourceReceipt:receipt,diary});
+  const requireDiary=qualified&&diarySwitch==='1';
+  const {checkCognitiveDiaryReadiness}=await import('./cognitive-backlog.mjs');
+  const diary_preflight=qualified?(requireDiary?checkCognitiveDiaryReadiness(diary,diary.approvedSession):{status:'EXPLICIT_OPT_OUT',reason:null}):null;
+  output.write(JSON.stringify(diary_preflight?{...receipt,diary_preflight}:receipt)+'\n');
+  await runHostLanguageLines(input,output,{sourceReceipt:receipt,diary,requireDiary});
+ }else{
+  output.write(JSON.stringify(receipt)+'\n');
+  if(action==='--host-ingress')await runHostIngressLines(input,output,{sourceReceipt:receipt});
+  else await runLocalSessionLines(input,output,{sourceReceipt:receipt});
  }
- else if(action==='--host-ingress')await runHostIngressLines(input,output,{sourceReceipt:receipt});
- else await runLocalSessionLines(input,output,{sourceReceipt:receipt});
 }
 if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url))
  runBootstrap().catch(e=>{process.stderr.write('BOOTSTRAP_BLOCKED: '+e.message+'\n');process.exitCode=1;});

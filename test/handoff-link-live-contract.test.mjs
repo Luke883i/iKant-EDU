@@ -1,6 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {readFileSync} from 'node:fs';
+import {readFileSync,writeFileSync,mkdtempSync,rmSync} from 'node:fs';
+import {join} from 'node:path';
+import {tmpdir} from 'node:os';
 import {verifiedArtifactLink} from '../scripts/build-session-handoff.mjs';
 
 const read=path=>readFileSync(new URL('../'+path,import.meta.url),'utf8');
@@ -78,4 +80,21 @@ test('H0 stale, forged, missing, or drifted GitHub artifact metadata fails close
   {...opts,artifact:{...artifact,id:null}},
  ];
  for(const row of bad)assert.throws(()=>verifiedArtifactLink(row),/ARTIFACT_METADATA_NOT_VERIFIED/);
+});
+
+// Source presentation oracle, not a live LLM or browser execution.
+test('H0 startup-only orientation: Atlas before upload, actual ZIP name and non-answer label; physical controls',()=>{
+ const owner=read('project/ONESHELL_PRESENTATION.md');
+ const check=(p,o,g)=>{
+  requiredContract(p,g,workflow);
+  assert.match(p,/initial startup-only \(iniziamo\).*H0/);assert.match(p,/Show Atlas per guide in B.*ZIP name immediately in NEXT/);
+  assert.match(o,/n\/a - Core Runtime iKant non ancora attivo.*actual A=""/);
+  assert.match(o,/H0 immediately on startup-only.*BEFORE ZIP upload/);assert.match(o,/matching descriptor path, blob and size/);assert.match(o,/once per HEAD\/chat/);
+  assert.match(o,/Atlas in B before upload/);assert.match(g,/show the exact artifact name plus `\.zip` and its verified direct login-gated link/);
+  assert.match(p,/diary_preflight\.status=READY_SCOPED/);assert.match(p,/no fallback bypass/);assert.match(o,/label Host research separately/);
+ };
+ check(prompt,owner,guide);
+ const dir=mkdtempSync(join(tmpdir(),'ikant-startup-lesions-')),path=join(dir,'candidate.md');
+ const lesions=[[0,'initial startup-only (iniziamo)','dispatch greeting'],[0,'ZIP name immediately in NEXT','omit ZIP name'],[0,'Show Atlas per guide in B','Hide Atlas'],[1,'n/a - Core Runtime iKant non ancora attivo',''],[1,'BEFORE ZIP upload','AFTER runtime'],[1,'matching descriptor path, blob and size','any URL'],[1,'once per HEAD/chat','every turn'],[2,'exact artifact name plus `.zip`','generic ZIP'],[0,'diary_preflight.status=READY_SCOPED','ignore readiness'],[0,'no fallback bypass','fallback bypass allowed'],[1,'label Host research separately','merge Host research into runtime evidence']];
+ try{const source=[prompt,owner,guide];for(const [i,needle,wrong] of lesions){assert.ok(source[i].includes(needle),needle);const trial=[...source];writeFileSync(path,source[i].replace(needle,wrong));trial[i]=readFileSync(path,'utf8');assert.throws(()=>check(...trial),undefined,needle);}writeFileSync(path,owner+'\n<!-- neutral -->\n');check(prompt,readFileSync(path,'utf8'),guide);writeFileSync(path,owner);assert.equal(readFileSync(path,'utf8'),owner);check(prompt,owner,guide);console.log(JSON.stringify({scope:'PHYSICAL_STARTUP_SOURCE_NOT_LLM',killed:lesions.length,total:lesions.length,neutral:1}));}finally{rmSync(dir,{recursive:true,force:true});}
 });

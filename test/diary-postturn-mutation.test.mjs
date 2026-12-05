@@ -10,9 +10,11 @@ const root=dirname(dirname(fileURLToPath(import.meta.url)));
 const lesions=[
  {name:'digest mismatch must be rejected',needle:'sha(bytes)!==artifact.sha256',mutant:'false',expected:/Missing expected exception|HANDOFF_ARTIFACT_SHA_MISMATCH/},
  {name:'Host grants cannot be skipped',needle:'!operatorGrantObserved||!userGrantObserved',mutant:'false',expected:/Missing expected exception|HANDOFF_CONSENT_NOT_OBSERVED/},
- {name:'private directory is mandatory',needle:'(rootStat.mode&0o077)!==0',mutant:'false',expected:/PRIVATE_OUTPUT_DIRECTORY_PERMISSIONS_REQUIRED|Expected values to be strictly equal/}
+ {name:'private directory is mandatory',needle:'(rootStat.mode&0o777)!==0o700',mutant:'false',expected:/PRIVATE_OUTPUT_DIRECTORY_PERMISSIONS_REQUIRED|Expected values to be strictly equal/},
+ {name:'required readiness cannot be bypassed',path:'src/session-chat.mjs',needle:'if(requireDiary&&!diaryRevoked){',mutant:'if(false&&requireDiary&&!diaryRevoked){',pattern:'DoD PREFLIGHT',expected:/NO_VERIFIED_OWNER_ANSWER|Expected values to be strictly equal/},
+ {name:'blocked readiness cannot dispatch',path:'src/session-chat.mjs',needle:"if(readiness.status!=='READY_SCOPED'){emit(hostIngressBlank('DIARY_PREFLIGHT_'+readiness.reason));continue;}",mutant:'void readiness;',pattern:'DoD PREFLIGHT',expected:/NO_VERIFIED_OWNER_ANSWER|Expected values to be strictly equal/}
 ];
-test('physical source mutations kill attachment SHA, consent and directory guards with real Node turns',{timeout:25000},()=>{
+test('physical source mutations kill attachment SHA, consent and directory guards with real Node turns',{timeout:40000},()=>{
  for(const lesion of lesions){
   const dir=mkdtempSync(join(tmpdir(),'ikant-diary-lesion-'));
   try{
@@ -21,13 +23,13 @@ test('physical source mutations kill attachment SHA, consent and directory guard
    }
    mkdirSync(join(dir,'test'),{recursive:true});
    cpSync(join(root,'test','diary-postturn-delivery.test.mjs'),join(dir,'test','diary-postturn-delivery.test.mjs'));
-   const target=join(dir,'src','cognitive-backlog.mjs'),original=readFileSync(target,'utf8');
+   const target=join(dir,lesion.path??'src/cognitive-backlog.mjs'),original=readFileSync(target,'utf8');
    assert.equal(original.split(lesion.needle).length-1,1,'mutation must hit exactly once: '+lesion.name);
    writeFileSync(target,original.replace(lesion.needle,lesion.mutant));
    // Remove Node's nested test flag, otherwise the subprocess silently skips
    // the tests and a live mutation appears to survive for the wrong reason.
    const env={...process.env};delete env.NODE_TEST_CONTEXT;
-   const child=spawnSync(process.execPath,['--test','test/diary-postturn-delivery.test.mjs'],
+   const child=spawnSync(process.execPath,['--test',...(lesion.pattern?['--test-name-pattern='+lesion.pattern]:[]),'test/diary-postturn-delivery.test.mjs'],
     {cwd:dir,encoding:'utf8',timeout:8000,env});
    const report=child.stdout+'\n'+child.stderr;
    assert.notEqual(child.status,0,'SURVIVING_MUTANT '+lesion.name);
