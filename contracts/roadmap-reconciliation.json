@@ -1,14 +1,14 @@
 {
   "schema": "ikant-roadmap-reconciliation/1",
-  "base_head": "a064788f18d8dfd04980220c4436a7900d35395d",
+  "base_head": "a6720c45173ab56e671f49d7069e0e395c819a4d",
   "benchmark_blob": "acf964a1c7f1fdd3460fba89a9719f59933f204a",
   "candidate_blob": "acf964a1c7f1fdd3460fba89a9719f59933f204a",
   "source_status": "NO_SESSION_ROADMAP",
-  "origin": "Isolated user-requested diary lifecycle and template repair; no complete session roadmap supplied.",
+  "origin": "Isolated progressive bootstrap pre-PR transplant requested by user; no complete session roadmap supplied.",
   "authority": "PROPOSAL_ONLY_NO_APPROVAL",
   "relay": "REQUIRED_NOT_ATTESTED",
-  "selected": "PRIVATE_DIARY_SINGLE_CONSENT",
-  "next_action": "Qualify exact candidate in native CI, regenerate census if needed, independently verify installed Host delivery; canonical convergence unchanged.",
+  "selected": "PROGRESSIVE_SESSION_CHAT_BOOTSTRAP",
+  "next_action": "Qualify exact candidate-native ZIP/relay and inherited CI, recompute census, separately observe installed Project field acceptance; preserve canonical route.",
   "session": null,
   "report": {
     "base_gaps": [
@@ -30,149 +30,109 @@
       "id": "SESSION_UNAVAILABLE",
       "action": "KEEP_GAP",
       "reason": "No complete session roadmap was provided; preserve canonical plan and report the gap.",
-      "evidence": "Isolated scoped request; complete private session roadmap not available."
+      "evidence": "Scoped user request and pre-PR contract; no complete private session roadmap available."
     }
   ],
   "source_decisions": [],
   "convergence_trace": {
     "schema": "ikant-roadmap-convergence-trace/1",
-    "base_head": "a064788f18d8dfd04980220c4436a7900d35395d",
-    "previous_packet": "c063b471f5eb70b271f7bcf6973e8114fba2ce38",
+    "base_head": "a6720c45173ab56e671f49d7069e0e395c819a4d",
+    "previous_packet": "a1781cc6da9ab5c2911a753e631535c6fa05b3f2",
     "before_next": "ADAPTIVE_CONVERGENCE",
     "changes": [
       {
         "path": ".github/workflows/recurrent-integral.yml",
-        "before": "100644 blob b8b136c22e035475bd0fe8231d47be5e60a582e1",
-        "after": "100644 blob 84b5a601c745ceef5d71539b80ea461d882e3e85"
-      },
-      {
-        "path": "assets/cognitive-backlog-template.html",
-        "before": "100644 blob 05912aaed2cbcc22b8495aab6da27634a6983554",
-        "after": "100644 blob b3b59417408be7e06555e708e72ccb27d4f29586"
-      },
-      {
-        "path": "contracts/cognitive-backlog-v3-dod.json",
-        "before": "100644 blob 1ff5e83b9314cd3ed7aacb31e9cccf14d1842fba",
-        "after": "100644 blob bfc87806696de486a2fad9883e4ff7833c97544f"
+        "before": "100644 blob 84b5a601c745ceef5d71539b80ea461d882e3e85",
+        "after": "100644 blob c9898f3b1e4d6bfcf42967ee9c2717280ba1f9cb"
       },
       {
         "path": "contracts/documentation-reader-dod.json",
-        "before": "100644 blob a3687d53300dd8c10572f7582ca21b5a9641ec3b",
-        "after": "100644 blob f21b3e7a6d1395db4ecae7a5e432edefa5fb2a31"
+        "before": "100644 blob f21b3e7a6d1395db4ecae7a5e432edefa5fb2a31",
+        "after": "100644 blob 7c3fc2cf6ec19d87300517e7544de77269d30a52"
       },
       {
         "path": "contracts/repository-simplification-decisions.json",
-        "before": "100644 blob 07c5df51687ad296062b2a8eb76429ceb1a4624b",
-        "after": "100644 blob c34146612e1cb807b959221c20c316903e52e49c"
-      },
-      {
-        "path": "contracts/surface-unification.json",
-        "before": "100644 blob ef088429f11ca06fda16ff67b943816fc7988152",
-        "after": "100644 blob a533ed3beb2ae09e243550c29c24e1c5f8d290bc"
-      },
-      {
-        "path": "project/COGNITIVE_BACKLOG_PRESENTATION.md",
-        "before": "100644 blob 2c1e1c71e01cf88b0f2dcaf7346dad99f95b5581",
-        "after": "100644 blob 45e61e3a331bc1173c082a0646895952848efa8f"
+        "before": "100644 blob c34146612e1cb807b959221c20c316903e52e49c",
+        "after": "100644 blob c757682c6952c309ec7714c8dc7bfec97c5b64f4"
       },
       {
         "path": "project/INSTALL_SESSION_CHAT.md",
-        "before": "100644 blob cd9ac7829db39d46cd96cdce18fe9763c16b8b6c",
-        "after": "100644 blob f52c2dcdb05c30d8fc0810a10fea3ae405a3c9cf"
+        "before": "100644 blob f52c2dcdb05c30d8fc0810a10fea3ae405a3c9cf",
+        "after": "100644 blob 2f0f95a6d61d2876ed60a3dc47985a847c84dba7"
+      },
+      {
+        "path": "project/ONESHELL_PRESENTATION.md",
+        "before": "100644 blob cf56c9e37301027430245e46cd317764283952b8",
+        "after": "100644 blob 70c94f19e47179d9149f77b87ce77d82397a56a0"
       },
       {
         "path": "project/PROMPT.md",
-        "before": "100644 blob 1fa97ea4e709934b5ea9d2a883c3514b82440750",
-        "after": "100644 blob fc861d1f736e507fbe29a09c6997ed25f0371f26"
-      },
-      {
-        "path": "scripts/adaptive-local-adoption.mjs",
-        "before": "100644 blob a19460e87977054ecd017327f1dedb487deb7bcf",
-        "after": "100644 blob 9498862be0b72642a4b98b85962f8f419d219bbc"
-      },
-      {
-        "path": "scripts/adaptive-recurrent-learning.mjs",
-        "before": "100644 blob 57db8eedc5ed3dc253c50e759df823a049cc46a5",
-        "after": "100644 blob 1b95db96834e5e4bd100d050c62b7ca42f72ad05"
-      },
-      {
-        "path": "src/cognitive-backlog.mjs",
-        "before": "100644 blob 4c0dfafebc300cfab834390eb68fd51bbf840a9c",
-        "after": "100644 blob 76efed6deb42fe52b05ad67f22e8fb56b99a6b8c"
-      },
-      {
-        "path": "src/session-bootstrap.mjs",
-        "before": "100644 blob bf6252c806e03ae871daff86deff6f7f7902429c",
-        "after": "100644 blob ff53d43df8c9323b9711362a481e27ef37d21e06"
-      },
-      {
-        "path": "src/session-chat.mjs",
-        "before": "100644 blob 68376c9c1b57848b24734ce6617ac380b9bd9331",
-        "after": "100644 blob 61925f5d42e2b26cefe10d195a3b03a9cdac1dc7"
+        "before": "100644 blob fc861d1f736e507fbe29a09c6997ed25f0371f26",
+        "after": "100644 blob b84a735ea7222fb495ce5c5b8691235954b8c872"
       },
       {
         "path": "test/adaptive-strategy.test.mjs",
-        "before": "100644 blob 457474d08205cc81099fa217b19b133e856d6994",
-        "after": "100644 blob 9fee84470c1900c5da4fc68366ecd292418f3d1d"
+        "before": "100644 blob 9fee84470c1900c5da4fc68366ecd292418f3d1d",
+        "after": "100644 blob 6fbe255b6a5a5ffc65e1b358e185358a07bf3293"
       },
       {
         "path": "test/adaptive-utility-measurement.test.mjs",
-        "before": "100644 blob 88b3440e4147b53b399a07e66aab66228e9c84f4",
-        "after": "100644 blob 8d60665e349f76f1d7c502475e4497d3e8b2a8a6"
+        "before": "100644 blob 8d60665e349f76f1d7c502475e4497d3e8b2a8a6",
+        "after": "100644 blob 2942b2c069249f8dae4b09e0d454796563122147"
       },
       {
         "path": "test/central-self-handoff-coherence.test.mjs",
-        "before": "100644 blob 616034fcce762313fcc446722b024769ca3cb43f",
-        "after": "100644 blob 6b0ca46854a463c80fb36437367a3bb309619209"
+        "before": "100644 blob 6b0ca46854a463c80fb36437367a3bb309619209",
+        "after": "100644 blob e446d599481b2d4a1e3632a95bcfc8adba835761"
       },
       {
-        "path": "test/diary-single-consent.test.mjs",
+        "path": "test/progressive-bootstrap.test.mjs",
         "before": null,
-        "after": "100644 blob 548eda6980a6a2578668e39667933d9ff287e3ec"
+        "after": "100644 blob 14b92de2f9ce0e7b76ce652bd4dbc8a02d6d70e6"
       },
       {
         "path": "test/repository-simplification-contract.test.mjs",
-        "before": "100644 blob b5e9b12cc370cdeed6d41bd01762ad9d4ce034ed",
-        "after": "100644 blob 5eb4c60b3d23bd24a154a4fd7f68581b3f4f4972"
+        "before": "100644 blob 5eb4c60b3d23bd24a154a4fd7f68581b3f4f4972",
+        "after": "100644 blob 55bcc0fa666d4562df0567d1816866de002d4ae5"
       }
     ],
     "after_next": "ADAPTIVE_CONVERGENCE",
     "decision": "KEEP",
-    "intent": "Reduce private diary user interaction to a single explicit consent where existing Host tool authority is sufficient; retain privacy and improve canonical evidence view.",
-    "before_assessment": "Current bootstrap cannot enable a diary in an opted-out live process and the Host confused an existing tool capability grant with a separate user approval.",
-    "after_assessment": "Prior scoped local candidate tests and physical mutants reported PASS; exact candidate CI refuted inherited prompt invariants and historical source consumers. Restored required prompt tokens below 8000 bytes and extended exact successor chain without removing historical checks. Native rerun and refreshed census pending.",
-    "next_action": "Check candidate-native CI, regenerate the architecture census and test independently witnessed Host delivery before resuming the unchanged canonical route.",
-    "rollback": "Revert this scoped successor and restore matched setup/handoff; never silently restart an ephemeral process or replay accepted turns.",
+    "intent": "Reduce human steps to one verified ZIP transfer and one necessary consent while retaining actual session-chat Node runtime and original first voice. No HTML frontend or native dispatcher installed.",
+    "before_assessment": "Merged PR116 has successful post-merge workflows; pre-PR found ambiguity about startup-only vs ready, relay vs direct envelope, unknown diary consent, and retention of original question. Browser prototype was synthetic, not a ChatGPT UI.",
+    "after_assessment": "Transplanted and refined three existing source owners; same production runtime and writer. Re-ran the prior decision model locally on 69,120 combinations, five tests and 20 physical mutants; corrected lost process priority even without local source. Candidate adds native exact Git ZIP and JSONL test, plus source and model falsifiers, not yet run on candidate HEAD.",
+    "next_action": "Run full exact candidate workflows, recompute census from authenticated checkout, repair any genuine regression; installed Project readback and native field delivery remain separate.",
+    "rollback": "Revert scoped successor and matching source consumers, restore Project settings separately, never replay or silently restart.",
     "falsifiers": [
       {
-        "hypothesis": "One consent enables future reports without a cognitive turn or restart.",
-        "counterexample": "Foreign session, forged operator field, missing operator, bypassed opt-out or failed revocation.",
-        "oracle": "test/diary-single-consent.test.mjs; six isolated physical mutants",
-        "status": "PASS_SCOPED"
-      },
-      {
-        "hypothesis": "The canonical report retains private redaction, provenance and static summary.",
-        "counterexample": "Question/answer leakage, absent summary, wrong readback or invented quality improvement.",
-        "oracle": "test/diary-single-consent.test.mjs",
-        "status": "PASS_SCOPED"
-      },
-      {
-        "hypothesis": "Exact final candidate satisfies inherited source governance, native CI and census.",
-        "counterexample": "Unreconciled source consumers or stale generated census receipt.",
-        "oracle": "Product Integrity Verification; repository simplification; architecture census",
-        "status": "REFUTED"
-      },
-      {
-        "hypothesis": "Installed Host delivers report to the user on one approval.",
-        "counterexample": "Actual tool permission or attachment support is absent, user cannot open file.",
-        "oracle": "Independent installed Project witness",
-        "status": "BLOCKED_EXTERNAL"
-      },
-      {
-        "hypothesis": "Restored prompt and exact successor consumers repair observed native failures.",
-        "counterexample": "Any historical source mismatch, weakened prompt negative test or stale architecture census persists.",
-        "oracle": "Product Integrity, Recurrent Integral and Functional Access workflows on repaired HEAD",
+        "hypothesis": "OneShell progressive design needs no HTML, new dispatcher, or runtime dependency.",
+        "counterexample": "Host must open prototype, start extra frontend, or cannot proceed using real links/chat input fallback.",
+        "oracle": "test/progressive-bootstrap.test.mjs source owner test; independent installed Project field witness",
         "status": "NOT_RUN"
+      },
+      {
+        "hypothesis": "Startup decisions preserve source, exact pending question and consent; no automatic replay.",
+        "counterexample": "Lost ephemeral process masquerades as fresh source, unknown consent treated as opt-out, stale ZIP, overwritten question, synthetic A.",
+        "oracle": "Refined local model 69,120 states and 20 isolated physical mutants; candidate test extends model",
+        "status": "PASS_SCOPED"
+      },
+      {
+        "hypothesis": "Exact authenticated source ZIP can be extracted and run offline with one consent fixture and two original A/diary receipts in one process.",
+        "counterexample": "Wrong digest executes, wrong protocol/receipt or altered A, duplicate report, hidden state restart.",
+        "oracle": "test/progressive-bootstrap.test.mjs native exact Git ZIP test and inherited native suite",
+        "status": "NOT_RUN"
+      },
+      {
+        "hypothesis": "Exact historical source chain and census are intact.",
+        "counterexample": "Any stale pin, unreconciled consumer or census mismatch.",
+        "oracle": "Product Integrity, Recurrent Integral and Functional Access workflows",
+        "status": "NOT_RUN"
+      },
+      {
+        "hypothesis": "Installed ChatGPT Project actually performs authorized one-ZIP journey and displays real first A and accessible diary.",
+        "counterexample": "Tool permission, installed sources, user click, native rendering or continuity not witnessed.",
+        "oracle": "Independent human field test",
+        "status": "BLOCKED_EXTERNAL"
       }
     ],
     "external": "BLOCKED_EXTERNAL",
