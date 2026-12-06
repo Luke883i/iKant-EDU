@@ -67,9 +67,9 @@ test('HANDOFF preview: candidate branch experiments must be explicitly labelled,
  assert.ok(guide.includes('never production/merged'));
 });
 
-test('HANDOFF feature PR: ZIP workflow triggers on real feature branch push',()=>{
+test('HANDOFF candidate PR: ZIP workflow triggers on feature and fix branch push',()=>{
  const workflow=readFileSync(new URL('../.github/workflows/session-handoff.yml',import.meta.url),'utf8');
- assert.match(workflow,/branches: \[main, 'prepr\/\*\*', 'feat\/\*\*'\]/);
+ assert.match(workflow,/branches: \[main, 'prepr\/\*\*', 'feat\/\*\*', 'fix\/\*\*'\]/);
  assert.match(workflow,/outputs\.artifact-url/);
  assert.match(workflow,/outputs\.artifact-digest/);
 });
