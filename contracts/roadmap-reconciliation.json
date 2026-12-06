@@ -1,14 +1,14 @@
 {
   "schema": "ikant-roadmap-reconciliation/1",
-  "base_head": "4ecd016a35673c9f980b555dfe7625930ba0516d",
+  "base_head": "a064788f18d8dfd04980220c4436a7900d35395d",
   "benchmark_blob": "acf964a1c7f1fdd3460fba89a9719f59933f204a",
   "candidate_blob": "acf964a1c7f1fdd3460fba89a9719f59933f204a",
   "source_status": "NO_SESSION_ROADMAP",
-  "origin": "Post-PR114 user-reported first-response handoff, diary authorization and Host disclosure regressions; no complete session roadmap supplied.",
+  "origin": "Isolated user-requested diary lifecycle and template repair; no complete session roadmap supplied.",
   "authority": "PROPOSAL_ONLY_NO_APPROVAL",
   "relay": "REQUIRED_NOT_ATTESTED",
-  "selected": "HOST_EXPERIENCE_HARDENING",
-  "next_action": "Qualify exact candidate CI and independently test installed Project, then resume unchanged canonical convergence route.",
+  "selected": "PRIVATE_DIARY_SINGLE_CONSENT",
+  "next_action": "Qualify exact candidate in native CI, regenerate census if needed, independently verify installed Host delivery; canonical convergence unchanged.",
   "session": null,
   "report": {
     "base_gaps": [
@@ -30,129 +30,123 @@
       "id": "SESSION_UNAVAILABLE",
       "action": "KEEP_GAP",
       "reason": "No complete session roadmap was provided; preserve canonical plan and report the gap.",
-      "evidence": "User request is an isolated Host experience repair."
+      "evidence": "Isolated scoped request; complete private session roadmap not available."
     }
   ],
   "source_decisions": [],
   "convergence_trace": {
     "schema": "ikant-roadmap-convergence-trace/1",
-    "base_head": "4ecd016a35673c9f980b555dfe7625930ba0516d",
-    "previous_packet": "57f127e4b48965483be751ec3a761aac6baae641",
+    "base_head": "a064788f18d8dfd04980220c4436a7900d35395d",
+    "previous_packet": "c063b471f5eb70b271f7bcf6973e8114fba2ce38",
     "before_next": "ADAPTIVE_CONVERGENCE",
     "changes": [
       {
-        "path": ".github/workflows/recurrent-integral.yml",
-        "before": "100644 blob e063f767ede41f0761e4e1f4d15a1b5972abf1cc",
-        "after": "100644 blob b8b136c22e035475bd0fe8231d47be5e60a582e1"
+        "path": "assets/cognitive-backlog-template.html",
+        "before": "100644 blob 05912aaed2cbcc22b8495aab6da27634a6983554",
+        "after": "100644 blob b3b59417408be7e06555e708e72ccb27d4f29586"
       },
       {
-        "path": ".github/workflows/session-handoff.yml",
-        "before": "100644 blob 35e05cdd69b59bdb9af85e170d6eb4ac669dc88c",
-        "after": "100644 blob b57ec4a0b6b5d12f09db85c74d5b1d3846240a0b"
+        "path": "contracts/cognitive-backlog-v3-dod.json",
+        "before": "100644 blob 1ff5e83b9314cd3ed7aacb31e9cccf14d1842fba",
+        "after": "100644 blob bfc87806696de486a2fad9883e4ff7833c97544f"
       },
       {
         "path": "contracts/documentation-reader-dod.json",
-        "before": "100644 blob 1f8b587beaefe2127a75093cc4777f4562fcdf10",
-        "after": "100644 blob a3687d53300dd8c10572f7582ca21b5a9641ec3b"
+        "before": "100644 blob a3687d53300dd8c10572f7582ca21b5a9641ec3b",
+        "after": "100644 blob 4bce52a1724224fad105f89d020be709f630aa82"
       },
       {
         "path": "contracts/repository-simplification-decisions.json",
-        "before": "100644 blob 2d880c6aed94656088ee3be544813574c9b2c48f",
-        "after": "100644 blob 07c5df51687ad296062b2a8eb76429ceb1a4624b"
+        "before": "100644 blob 07c5df51687ad296062b2a8eb76429ceb1a4624b",
+        "after": "100644 blob 5aa401c897357112c46e98f64685b3e5ecc45836"
+      },
+      {
+        "path": "contracts/surface-unification.json",
+        "before": "100644 blob ef088429f11ca06fda16ff67b943816fc7988152",
+        "after": "100644 blob a533ed3beb2ae09e243550c29c24e1c5f8d290bc"
+      },
+      {
+        "path": "project/COGNITIVE_BACKLOG_PRESENTATION.md",
+        "before": "100644 blob 2c1e1c71e01cf88b0f2dcaf7346dad99f95b5581",
+        "after": "100644 blob 45e61e3a331bc1173c082a0646895952848efa8f"
       },
       {
         "path": "project/INSTALL_SESSION_CHAT.md",
-        "before": "100644 blob 76823ff068b5d224cf6d9d68ff93fd96d1e12dda",
-        "after": "100644 blob cd9ac7829db39d46cd96cdce18fe9763c16b8b6c"
-      },
-      {
-        "path": "project/ONESHELL_PRESENTATION.md",
-        "before": "100644 blob 2cd859a9b5c8c7eb3d9fac35c8ee99ac83f7e38c",
-        "after": "100644 blob cf56c9e37301027430245e46cd317764283952b8"
+        "before": "100644 blob cd9ac7829db39d46cd96cdce18fe9763c16b8b6c",
+        "after": "100644 blob f52c2dcdb05c30d8fc0810a10fea3ae405a3c9cf"
       },
       {
         "path": "project/PROMPT.md",
-        "before": "100644 blob 34d6210dfa5aefe64a3694b84df7b549043d7f6b",
-        "after": "100644 blob 1fa97ea4e709934b5ea9d2a883c3514b82440750"
+        "before": "100644 blob 1fa97ea4e709934b5ea9d2a883c3514b82440750",
+        "after": "100644 blob 5467265ac5649018460090e750b6728ff69a3265"
       },
       {
-        "path": "scripts/verify-delivered-session.mjs",
-        "before": "100644 blob 5c6b822a479f3b030341a795a88e054cce059def",
-        "after": "100644 blob 1b9188f2ad30338d5934508fee369f15e2b0c52e"
+        "path": "scripts/adaptive-local-adoption.mjs",
+        "before": "100644 blob a19460e87977054ecd017327f1dedb487deb7bcf",
+        "after": "100644 blob 9498862be0b72642a4b98b85962f8f419d219bbc"
       },
       {
-        "path": "test/adaptive-strategy.test.mjs",
-        "before": "100644 blob aa9e0036691143c3afee5f8ff8c51468d49db862",
-        "after": "100644 blob 457474d08205cc81099fa217b19b133e856d6994"
+        "path": "scripts/adaptive-recurrent-learning.mjs",
+        "before": "100644 blob 57db8eedc5ed3dc253c50e759df823a049cc46a5",
+        "after": "100644 blob 1b95db96834e5e4bd100d050c62b7ca42f72ad05"
       },
       {
-        "path": "test/adaptive-utility-measurement.test.mjs",
-        "before": "100644 blob 3d9e18302b6a68b635a511642ab5758162f69158",
-        "after": "100644 blob 88b3440e4147b53b399a07e66aab66228e9c84f4"
+        "path": "src/cognitive-backlog.mjs",
+        "before": "100644 blob 4c0dfafebc300cfab834390eb68fd51bbf840a9c",
+        "after": "100644 blob 76efed6deb42fe52b05ad67f22e8fb56b99a6b8c"
       },
       {
-        "path": "test/central-self-handoff-coherence.test.mjs",
-        "before": "100644 blob 393d6ac8942d75a6960e80646068cb4bda6f653c",
-        "after": "100644 blob 616034fcce762313fcc446722b024769ca3cb43f"
+        "path": "src/session-bootstrap.mjs",
+        "before": "100644 blob bf6252c806e03ae871daff86deff6f7f7902429c",
+        "after": "100644 blob ff53d43df8c9323b9711362a481e27ef37d21e06"
       },
       {
-        "path": "test/handoff-link-live-contract.test.mjs",
-        "before": "100644 blob c693c8806532dadf68a851059f85475d087f5c03",
-        "after": "100644 blob 586019d9c23f4c12d0a67d6106a76f628e380922"
+        "path": "src/session-chat.mjs",
+        "before": "100644 blob 68376c9c1b57848b24734ce6617ac380b9bd9331",
+        "after": "100644 blob 61925f5d42e2b26cefe10d195a3b03a9cdac1dc7"
       },
       {
-        "path": "test/pr3-contract.test.mjs",
-        "before": "100644 blob 896a3103c359e81b4656a4eb5f26888d9c2c3a5d",
-        "after": "100644 blob ea8932a5c346fc2ce213d032b884c8710b35ab65"
-      },
-      {
-        "path": "test/product-delivery.test.mjs",
-        "before": "100644 blob 363d42be8039bc0a892feb8ea48873693340f6ab",
-        "after": "100644 blob acff2672624fdcca9296360b216f87d5ecdc4152"
+        "path": "test/diary-single-consent.test.mjs",
+        "before": null,
+        "after": "100644 blob 548eda6980a6a2578668e39667933d9ff287e3ec"
       },
       {
         "path": "test/repository-simplification-contract.test.mjs",
-        "before": "100644 blob 516403610d1652ba0ecc51466ecc71c89be70b50",
-        "after": "100644 blob b5e9b12cc370cdeed6d41bd01762ad9d4ce034ed"
+        "before": "100644 blob b5e9b12cc370cdeed6d41bd01762ad9d4ce034ed",
+        "after": "100644 blob e399ec241ca4b0fc825aad69382467fb84365c44"
       }
     ],
     "after_next": "ADAPTIVE_CONVERGENCE",
     "decision": "KEEP",
-    "intent": "Resolve first-response ZIP delivery and private diary readiness with compact, provenance-separated Host presentation.",
-    "before_assessment": "PR114 merged; live artifact metadata exists but the reported Host did not surface the direct link; diary setup burden and verbose Host presentation remain.",
-    "after_assessment": "Initial PR115 scoped tests passed; the remote CI refuted inherited Adaptive source pins. Candidate fixes both consumers and enables fix-branch handoff builds. Local received ZIP oracle verifies the qualified diary, denial and replay; exact historical and external acceptance remain open.",
-    "next_action": "Qualify exact candidate CI and independently test installed Project, then resume unchanged canonical convergence route.",
-    "rollback": "Revert candidate commits, regenerate the handoff, restore matching Project sources; no cognitive state migration.",
+    "intent": "Reduce private diary user interaction to a single explicit consent where existing Host tool authority is sufficient; retain privacy and improve canonical evidence view.",
+    "before_assessment": "Current bootstrap cannot enable a diary in an opted-out live process and the Host confused an existing tool capability grant with a separate user approval.",
+    "after_assessment": "Three local candidate runtime tests passed, six physical mutants killed; exact runtime and test Git blobs match the local patch. Full checkout CI and independent installed Host delivery are not yet attested.",
+    "next_action": "Check candidate-native CI, regenerate the architecture census and test independently witnessed Host delivery before resuming the unchanged canonical route.",
+    "rollback": "Revert this scoped successor and restore matched setup/handoff; never silently restart an ephemeral process or replay accepted turns.",
     "falsifiers": [
       {
-        "hypothesis": "Host resolves current authenticated artifact before the first H0 response.",
-        "counterexample": "Missing or stale metadata, no summary, mismatched digest, or asking for a second link request.",
-        "oracle": "test/handoff-link-live-contract.test.mjs",
+        "hypothesis": "One consent enables future reports without a cognitive turn or restart.",
+        "counterexample": "Foreign session, forged operator field, missing operator, bypassed opt-out or failed revocation.",
+        "oracle": "test/diary-single-consent.test.mjs; six isolated physical mutants",
         "status": "PASS_SCOPED"
       },
       {
-        "hypothesis": "Host configures private diary automatically only within real operator and user grants.",
-        "counterexample": "Upload alone, assumed operator approval, repeated consent, revocation or extra text scope.",
-        "oracle": "test/diary-postturn-delivery.test.mjs; test/session-chat-readiness.test.mjs",
+        "hypothesis": "The canonical report retains private redaction, provenance and static summary.",
+        "counterexample": "Question/answer leakage, absent summary, wrong readback or invented quality improvement.",
+        "oracle": "test/diary-single-consent.test.mjs",
         "status": "PASS_SCOPED"
       },
       {
-        "hypothesis": "Compact Host disclosure preserves core evidence, separate provenance and the real DOCX fallback.",
-        "counterexample": "Invented link, mixed core/Host evidence, deferred document or hidden A and EDGE.",
-        "oracle": "test/handoff-link-live-contract.test.mjs; test/oneshell-presentation-owner.test.mjs",
-        "status": "PASS_SCOPED"
+        "hypothesis": "Exact final candidate satisfies inherited source governance, native CI and census.",
+        "counterexample": "Unreconciled source consumers or stale generated census receipt.",
+        "oracle": "Product Integrity Verification; repository simplification; architecture census",
+        "status": "NOT_RUN"
       },
       {
-        "hypothesis": "Installed Project actually displays direct link and delivers private diary and Host DOCX.",
-        "counterexample": "Missing connector, real grant or file delivery, stale installed Project or inaccessible client controls.",
+        "hypothesis": "Installed Host delivers report to the user on one approval.",
+        "counterexample": "Actual tool permission or attachment support is absent, user cannot open file.",
         "oracle": "Independent installed Project witness",
         "status": "BLOCKED_EXTERNAL"
-      },
-      {
-        "hypothesis": "Exact fix-branch handoff package admits only a granted qualified diary turn and preserves inherited source identity.",
-        "counterexample": "Missing operator grant, duplicate request, forged ZIP or unresolved active successor.",
-        "oracle": "test/product-delivery.test.mjs; test/pr3-contract.test.mjs; test/adaptive-strategy.test.mjs; test/adaptive-utility-measurement.test.mjs",
-        "status": "PASS_SCOPED"
       }
     ],
     "external": "BLOCKED_EXTERNAL",
