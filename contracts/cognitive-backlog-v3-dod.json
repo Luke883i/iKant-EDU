@@ -325,5 +325,96 @@
       "test/session-handoff.test.mjs"
     ],
     "external": "BLOCKED_EXTERNAL"
+  },
+  "single_consent_successor": {
+    "schema": "ikant-diary-single-consent/1",
+    "scope": "LOCAL_QUALIFIED_HOST_LANGUAGE_NOT_NATIVE_HOOK",
+    "abstract_dod": "One explicit user approval per active grant epoch is the only reader action for the default private diary, provided the Host already has independently observed authority to create and deliver it to the same conversation. No new cognitive writer, no implicit permissions, no native ChatGPT hook.",
+    "leaves": [
+      {
+        "id": "D1",
+        "layer": "SOURCE",
+        "positive": "Existing guide resolves real tool-scope operator authorization and orchestrates preparation; no extra consent, no false grants.",
+        "negative": "Writable directory, prompt, user JSON or a generic tool name cannot create authority.",
+        "status": "SOURCE_CANDIDATE"
+      },
+      {
+        "id": "D2",
+        "layer": "TARGET_RUNTIME",
+        "positive": "Prepared live process enables diary on one trusted Host event without restart or cognitive turn.",
+        "negative": "Foreign session, extra operator field, missing operator, already active/busy or wrong acknowledgement cannot enable.",
+        "oracle": "test/diary-single-consent.test.mjs"
+      },
+      {
+        "id": "D3",
+        "layer": "TARGET_RUNTIME",
+        "positive": "Two consecutive accepted turns yield two exact private readback-ready diaries; revocation blocks later reports; explicit reapproval starts prospective baseline.",
+        "negative": "No retroactive report, no new state writer, no replay, no exposed question or answer.",
+        "oracle": "test/diary-single-consent.test.mjs; inherited diary-postturn-delivery.test.mjs"
+      },
+      {
+        "id": "D4",
+        "layer": "TARGET_RUNTIME",
+        "positive": "Static first view and interactive view use same validated model; current turn, method, source/conflict/review counts, persistence, limits, comparison and next falsifier.",
+        "negative": "Unknown is not zero; no fabricated improvement, no hidden reasoning, no new proof from HTML.",
+        "oracle": "test/diary-single-consent.test.mjs; inherited cognitive-backlog-v3.test.mjs"
+      },
+      {
+        "id": "D5",
+        "layer": "TARGET_RUNTIME",
+        "positive": "Native bootstrap carries prebound operator scope while opted out, and exact candidate passes inherited tests and handoff.",
+        "negative": "A forged operator or dropped opt-out/activation/prebinding fails; source lock cannot be bypassed.",
+        "oracle": "test/diary-single-consent.test.mjs; exact-head CI"
+      },
+      {
+        "id": "D6",
+        "layer": "EXTERNAL",
+        "positive": "Installed Project with actual scoped tool authorization consumes both original events and delivers readable verified HTML in PROVA after one user consent, no further reader action.",
+        "negative": "Absent grant or attachment support is reported without fake delivery; independent user click is required.",
+        "status": "BLOCKED_EXTERNAL"
+      }
+    ],
+    "local_evidence": {
+      "base": "a064788f18d8dfd04980220c4436a7900d35395d",
+      "scope": "VERIFIED_BASE_ZIP_WITH_LOCALLY_PATCHED_RUNTIME_AND_SYNTHETIC_TURN_CONTENT_NOT_EXACT_GIT_CHECKOUT",
+      "native_tests": "3/3",
+      "physical_mutants": [
+        [
+          "src/session-chat.mjs",
+          "const next={...diary,userApproved:true};",
+          "const next={...diary,operatorApproved:true,userApproved:true};"
+        ],
+        [
+          "src/session-chat.mjs",
+          "checkCognitiveDiaryReadiness(next,e.session)",
+          "checkCognitiveDiaryReadiness(next,next.approvedSession)"
+        ],
+        [
+          "src/session-chat.mjs",
+          "!diaryInitiallyEnabled||diary===null?null:",
+          "diary===null?null:"
+        ],
+        [
+          "src/session-chat.mjs",
+          "diaryAfterAccepted=null;diaryRevoked=true;",
+          "diaryRevoked=true;"
+        ],
+        [
+          "src/cognitive-backlog.mjs",
+          "template.replace(summaryMarker,()=>summary).replace(marker,()=>json)",
+          "template.replace(marker,()=>json)"
+        ],
+        [
+          "src/session-bootstrap.mjs",
+          "(diarySwitch==='1'||process.env.IKANT_DIARY_OPERATOR_APPROVED==='1')?{",
+          "diarySwitch==='1'?{"
+        ]
+      ],
+      "mutants_killed": 6,
+      "mutation_oracle": "In an isolated copy replace the exact old text with new text once; node --test test/diary-single-consent.test.mjs must fail; restore original bytes after each mutant.",
+      "full_ci": "NOT_RUN_AT_LOCAL_SCOPE",
+      "external": "BLOCKED_EXTERNAL"
+    },
+    "rollback": "Revert this successor, restore matching setup and handoff; do not replay, migrate or silently restart a live ephemeral session."
   }
 }

@@ -220,7 +220,11 @@ export function buildCognitiveBacklog({evidence,expectedHead,includeAnswers=fals
    summary:prev?'Fra i due turni '+changed.length+' / '+TRACE.length+
     ' impronte sono diverse. Questo non dimostra un miglioramento cognitivo.':
     'Il primo turno fornisce la base iniziale. Non esiste ancora un confronto precedente fra impronte.'});
-  const result={...t,as_is:asIs(t,prev),issues:makeIssues(t,prev),trace_comparison};
+  const o=t.observation,count=v=>Number.isSafeInteger(v)?String(v):'non osservato';
+  const first_view=[`Turno ${t.turn}; sequenza ${t.seq}. ${t.provider_invoked?'Candidato linguistico ammesso dal core.':'Risposta diretta del core.'}`,
+   o?`Decisione: ${o.decision}; metodo: ${o.method}. Fonti attribuite: ${count(o.sources)}; conflitti: ${count(o.conflicts)}; controlli di riesame: ${count(o.reflection_operations)}. Persistenza: ${o.persistence}.`:'Telemetria semantica non osservata; disponibili solo le impronte.',
+   trace_comparison.summary,'Verità esterna e qualità indipendente non attestate.'].join(' ');
+  const result={...t,first_view,as_is:asIs(t,prev),issues:makeIssues(t,prev),trace_comparison};
   if(!includeAnswers)delete result.answer;
   if(!includeQuestion)delete result.text;
   return result;
@@ -246,7 +250,10 @@ export function renderCognitiveBacklog(model){
  if(template.split(marker).length!==2||template.includes('project-chat-20261126'))fail('TEMPLATE_UNSAFE');
  const json=JSON.stringify(model).replace(/</g,'\\u003c').replace(/>/g,'\\u003e').replace(/&/g,'\\u0026')
   .replace(/\u2028/g,'\\u2028').replace(/\u2029/g,'\\u2029');
- return template.replace(marker,json);
+ const summaryMarker='__IKANT_BACKLOG_SUMMARY_HTML__';
+ if(template.split(summaryMarker).length!==2)fail('TEMPLATE_UNSAFE');
+ const summary=String(model.turns.at(-1)?.first_view??'Osservazione non disponibile.').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ return template.replace(summaryMarker,()=>summary).replace(marker,()=>json);
 }
 export function createCognitiveBacklogFile({evidence,expectedHead,output,includeAnswers=false,includeQuestion=false}={}){
  if(typeof output!=='string'||output.length>1024||!output.endsWith('.html'))fail('OUTPUT_PATH_INVALID');

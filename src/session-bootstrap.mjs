@@ -152,7 +152,7 @@ export async function runBootstrap(argv=process.argv.slice(2),{output=process.st
   const diarySwitch=process.env.IKANT_DIARY_AUTO_ENABLED??'1';
   const qualified=receipt.atlas!==undefined;
   if(qualified&&!['0','1'].includes(diarySwitch))fail('DIARY_AUTO_SWITCH_INVALID');
-  const diary=diarySwitch==='1'?{
+  const diary=(diarySwitch==='1'||process.env.IKANT_DIARY_OPERATOR_APPROVED==='1')?{
    operatorApproved:process.env.IKANT_DIARY_OPERATOR_APPROVED==='1',
    userApproved:process.env.IKANT_DIARY_USER_APPROVED==='1',
    approvedSession:process.env.IKANT_DIARY_APPROVED_SESSION??null,
@@ -161,7 +161,7 @@ export async function runBootstrap(argv=process.argv.slice(2),{output=process.st
   const {checkCognitiveDiaryReadiness}=await import('./cognitive-backlog.mjs');
   const diary_preflight=qualified?(requireDiary?checkCognitiveDiaryReadiness(diary,diary.approvedSession):{status:'EXPLICIT_OPT_OUT',reason:null}):null;
   output.write(JSON.stringify(diary_preflight?{...receipt,diary_preflight}:receipt)+'\n');
-  await runHostLanguageLines(input,output,{sourceReceipt:receipt,diary,requireDiary});
+  await runHostLanguageLines(input,output,{sourceReceipt:receipt,diary,requireDiary,diaryInitiallyEnabled:diarySwitch==='1'});
  }else{
   output.write(JSON.stringify(receipt)+'\n');
   if(action==='--host-ingress')await runHostIngressLines(input,output,{sourceReceipt:receipt});
