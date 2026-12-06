@@ -156,7 +156,10 @@ jobs:
             const experienceActive=experienceRow?.allowed_blob_sha??startupActive,single=require('./contracts/repository-simplification-decisions.json').diary_single_consent_source_transitions,singleRow=single.files.find(x=>x.path===path);
             a.equal(single.source_base_sha,'a064788f18d8dfd04980220c4436a7900d35395d');a.equal(single.external_release,'BLOCKED_EXTERNAL');
             if(singleRow){a.equal(singleRow.previous_active_blob_sha,experienceActive,path);a.equal(cp.execFileSync('git',['rev-parse',single.source_base_sha+':'+path],{encoding:'utf8'}).trim(),experienceActive,path);}
-            a.equal(cp.execFileSync('git',['hash-object',path],{encoding:'utf8'}).trim(),singleRow?.allowed_blob_sha??experienceActive,path);
+            const singleActive=singleRow?.allowed_blob_sha??experienceActive,progressive=require('./contracts/repository-simplification-decisions.json').progressive_bootstrap_source_transitions,progressiveRow=progressive.files.find(x=>x.path===path);
+            a.equal(progressive.source_base_sha,'a6720c45173ab56e671f49d7069e0e395c819a4d');a.equal(progressive.external_release,'BLOCKED_EXTERNAL');
+            if(progressiveRow){a.equal(progressiveRow.previous_active_blob_sha,singleActive,path);a.equal(cp.execFileSync('git',['rev-parse',progressive.source_base_sha+':'+path],{encoding:'utf8'}).trim(),singleActive,path);}
+            a.equal(cp.execFileSync('git',['hash-object',path],{encoding:'utf8'}).trim(),progressiveRow?.allowed_blob_sha??singleActive,path);
           }
           for(const row of require('./contracts/repository-simplification-decisions.json').cognitive_utility_source_transitions.files)a.equal(cp.execFileSync('git',['rev-parse',u.base+':'+row.path],{encoding:'utf8'}).trim(),row.previous_active_blob_sha,row.path);
           a.match(require('node:fs').readFileSync('project/INSTALL_SESSION_CHAT.md','utf8'),/IKANT_COGNITIVE_UTILITY_MODE=ON/);

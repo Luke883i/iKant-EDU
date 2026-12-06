@@ -34,7 +34,10 @@ test('Observed utility: exact source and historical locks',()=>{
   const experienceActive=experienceRow?.allowed_blob_sha??startupActive,single=transitions.diary_single_consent_source_transitions,singleRow=single.files.find(x=>x.path===path);
   assert.equal(single.source_base_sha,'a064788f18d8dfd04980220c4436a7900d35395d');assert.equal(single.external_release,'BLOCKED_EXTERNAL');
   if(singleRow){assert.equal(singleRow.previous_active_blob_sha,experienceActive,path);assert.equal(execFileSync('git',['rev-parse',single.source_base_sha+':'+path],{encoding:'utf8'}).trim(),experienceActive,path);}
-  assert.equal(execFileSync('git',['hash-object',path],{encoding:'utf8'}).trim(),singleRow?.allowed_blob_sha??experienceActive,path);
+  const singleActive=singleRow?.allowed_blob_sha??experienceActive,progressive=transitions.progressive_bootstrap_source_transitions,progressiveRow=progressive.files.find(x=>x.path===path);
+  assert.equal(progressive.source_base_sha,'a6720c45173ab56e671f49d7069e0e395c819a4d');assert.equal(progressive.external_release,'BLOCKED_EXTERNAL');
+  if(progressiveRow){assert.equal(progressiveRow.previous_active_blob_sha,singleActive,path);assert.equal(execFileSync('git',['rev-parse',progressive.source_base_sha+':'+path],{encoding:'utf8'}).trim(),singleActive,path);}
+  assert.equal(execFileSync('git',['hash-object',path],{encoding:'utf8'}).trim(),progressiveRow?.allowed_blob_sha??singleActive,path);
  }
  assert.equal(contract.authority,0);assert.equal(contract.external,'BLOCKED_EXTERNAL');
 });

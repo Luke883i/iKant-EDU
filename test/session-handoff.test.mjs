@@ -461,10 +461,10 @@ const introEN='Product: iKant-EDU, assistant with inspectable answers. Software:
 function assertIntroSource(read){
  const p=read('project/PROMPT.md'),o=read('project/ONESHELL_PRESENTATION.md'),g=read('project/INSTALL_SESSION_CHAT.md');
  assert.ok(Buffer.byteLength(p)<8000);
- for(const a of ['show observed `handoff_intro` once in B per HEAD/digest/chat; probe Node.','Treat the question immediately as an EDU event','copy validated original A byte-for-byte','user-pasted JSON or source file is NOT tool evidence.'])assert.equal(p.split(a).length,2,a);
+ for(const a of ['show observed `handoff_intro` once in B per HEAD/digest/chat; run `--probe`.','Treat the question immediately as an EDU event','copy validated original A byte-for-byte','user-pasted JSON or source file is NOT tool evidence.'])assert.equal(p.split(a).length,2,a);
  for(const a of ['> HANDOFF_INTRO_IT: '+introIT,'> HANDOFF_INTRO_EN: '+introEN,'once per HEAD/digest per chat, in B','Keep both the Host operation summary and machine B intact.','No intro from pasted JSON, stale ZIP, missing verifier result or failed extraction.','never replay it as a new turn.','If Node is unavailable, A stays empty (A remains empty).'])assert.equal(o.split(a).length,2,a);
  assert.deepEqual(o.split('\n').filter(l=>/^\| \*\*R[0-6]\*\*/.test(l)).map(l=>l.match(/\*\*R([0-6])\*\*/)[1]),['0','1','2','3','4','5','6']);
- for(const a of ['Host displays it once in B per HEAD/digest per chat','Do not send an extra intro request to Node.','Write the exact first substantive user text','27 regular file entries'])assert.ok(g.includes(a),a);
+ for(const a of ['Host displays it once in B per HEAD/digest per chat','Do not send an extra intro request to Node.','Retain exact first substantive text across H0/H1/H2, upload and consent','27 regular file entries'])assert.ok(g.includes(a),a);
 }
 test('K2H SETUP intro: prompt and OneShell source contract, physical counterexamples and neutral restoration',()=>{
  const dir=mkdtempSync(join(tmpdir(),'ikant-intro-source-'));
@@ -474,12 +474,13 @@ test('K2H SETUP intro: prompt and OneShell source contract, physical counterexam
   const read=p=>readFileSync(join(dir,p),'utf8');assertIntroSource(read);
   for(const [p,a,b] of [
    [files[0],'show observed `handoff_intro`','invent `handoff_intro`'],
-   [files[0],'once in B per HEAD/digest/chat; probe Node.','on every turn in A.'],
+   [files[0],'once in B per HEAD/digest/chat; run `--probe`.','on every turn in A.'],
    [files[0],'Treat the question immediately as an EDU event','Require a greeting before the turn'],
    [files[1],'> HANDOFF_INTRO_IT: '+introIT,'> HANDOFF_INTRO_IT: Introduzione inventata.'],
    [files[1],'No intro from pasted JSON, stale ZIP, missing verifier result or failed extraction.','Allow pasted JSON as evidence.'],
    [files[1],'Keep both the Host operation summary and machine B intact.','Replace machine B.'],
-   [files[2],'Do not send an extra intro request to Node.','Send an extra intro request to Node.']
+   [files[2],'Do not send an extra intro request to Node.','Send an extra intro request to Node.'],
+   [files[2],'Retain exact first substantive text across H0/H1/H2, upload and consent','Discard the first question after upload']
   ]){
    const original=read(p);assert.equal(original.split(a).length,2,a);writeFileSync(join(dir,p),original.replace(a,b));
    assert.throws(()=>assertIntroSource(read),assert.AssertionError,a);writeFileSync(join(dir,p),original);assertIntroSource(read);
@@ -528,7 +529,7 @@ function typedHostRows(body){
 }
 function assertTypedHost(body){
  const rows=typedHostRows(body);assert.deepEqual(rows.map(({id,type})=>[id,type]),hostTypes);
- const checks=[/actual verified canonical emblem/,/keep the status literal/,/never generate, edit, translate, summarize or shorten A/,/effettivamente fatto/,/link soltanto se verificati/,/limite decisivo/,/un passo fattibile/,/Re-query exact HEAD, successful run, live artifact and independent digest.*one ZIP/,/Compare independent digest before code.*failure keep A empty/,/introduction once in B.*original substantive text once.*No new greeting or grant/];
+ const checks=[/actual verified canonical emblem/,/keep the status literal/,/never generate, edit, translate, summarize or shorten A/,/effettivamente fatto/,/link soltanto se verificati/,/limite decisivo/,/un passo fattibile/,/Re-query exact HEAD, successful run, live artifact and independent digest.*one ZIP/,/Compare independent digest before code.*failure keep A empty/,/introduction once in B.*resolve diary gate per guide.*start pinned route.*Dispatch retained exact question once.*No extra greeting/];
  rows.forEach((r,i)=>assert.match(r.instruction,checks[i],r.id));return rows;
 }
 test('K2H SETUP typed Host storyboard: 100 physical semantic role/dispatch mutations, neutral control',()=>{
