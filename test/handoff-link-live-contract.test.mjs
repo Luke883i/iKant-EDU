@@ -98,3 +98,29 @@ test('H0 startup-only orientation: Atlas before upload, actual ZIP name and non-
  const lesions=[[0,'initial startup-only (iniziamo)','dispatch greeting'],[0,'ZIP name immediately in NEXT','omit ZIP name'],[0,'Show Atlas per guide in B','Hide Atlas'],[1,'n/a - Core Runtime iKant non ancora attivo',''],[1,'BEFORE ZIP upload','AFTER runtime'],[1,'matching descriptor path, blob and size','any URL'],[1,'once per HEAD/chat','every turn'],[2,'exact artifact name plus `.zip`','generic ZIP'],[0,'diary_preflight.status=READY_SCOPED','ignore readiness'],[0,'no fallback bypass','fallback bypass allowed'],[1,'label Host research separately','merge Host research into runtime evidence']];
  try{const source=[prompt,owner,guide];for(const [i,needle,wrong] of lesions){assert.ok(source[i].includes(needle),needle);const trial=[...source];writeFileSync(path,source[i].replace(needle,wrong));trial[i]=readFileSync(path,'utf8');assert.throws(()=>check(...trial),undefined,needle);}writeFileSync(path,owner+'\n<!-- neutral -->\n');check(prompt,readFileSync(path,'utf8'),guide);writeFileSync(path,owner);assert.equal(readFileSync(path,'utf8'),owner);check(prompt,owner,guide);console.log(JSON.stringify({scope:'PHYSICAL_STARTUP_SOURCE_NOT_LLM',killed:lesions.length,total:lesions.length,neutral:1}));}finally{rmSync(dir,{recursive:true,force:true});}
 });
+
+// Host policy oracle, not a native ChatGPT hook or an independent permission witness.
+test('Host first-response discovery, default-on scoped diary and lossless disclosure survive physical lesions',()=>{
+ const owner=read('project/ONESHELL_PRESENTATION.md');
+ const rules=[
+  [0,'Query run artifacts per guide','Skip artifact discovery'],
+  [1,'GET `/repos/Luke883i/iKant-EDU/actions/runs/<run_id>/artifacts`','GET `/repos/Luke883i/iKant-EDU/actions/runs/<run_id>`'],
+  [1,'missing summary output or unavailable local Node is not a reason to fall back','missing summary output permits fallback'],
+  [1,'no link-only follow-up required','request a second message'],
+  [1,'or the equivalent complete checks in step 2a','only local Node may derive the URL'],
+  [1,'explicit human instruction to enable the private diary for the current session','upload alone'],
+  [1,'Independently observe actual operator authorization','Assume operator authorization'],
+  [1,'the Host itself configures all diary variables','reader configures variables'],
+  [1,'never ask the reader to set an environment variable or repeat valid consent','ask reader to repeat consent'],
+  [1,'Never infer extra text scope, persistence or sharing','Infer durable permission'],
+  [2,'**Core runtime**','**All proof**'],
+  [2,'**Host locale**','**Core proof**'],
+  [2,'create one actual DOCX in the same response','offer a report later'],
+  [2,'actual link under Host locale','invent a link'],
+  [2,'otherwise a compact ordinary table','otherwise simulate a table control'],
+  [2,'Never hide, compress or collapse A, EDGE or NEXT','collapse A and EDGE'],
+ ];
+ const source=[prompt,guide,owner];const check=ss=>{for(const [i,needle] of rules)assert.ok(ss[i].includes(needle),needle);};check(source);
+ const dir=mkdtempSync(join(tmpdir(),'ikant-host-disclosure-')),path=join(dir,'owner.md');
+ try{for(const [i,needle,wrong] of rules){const trial=[...source];writeFileSync(path,source[i].replace(needle,wrong));trial[i]=readFileSync(path,'utf8');assert.throws(()=>check(trial),undefined,needle);}writeFileSync(path,owner+'\n<!-- neutral -->\n');check([prompt,guide,readFileSync(path,'utf8')]);}finally{rmSync(dir,{recursive:true,force:true});}
+});

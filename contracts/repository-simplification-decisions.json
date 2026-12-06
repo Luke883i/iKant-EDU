@@ -4853,5 +4853,54 @@
         "reason": "Startup readiness and exact successor consumer reconciliation"
       }
     ]
+  },
+  "host_experience_source_transitions": {
+    "schema": "ikant-host-experience-source-transitions/1",
+    "source_base_sha": "4ecd016a35673c9f980b555dfe7625930ba0516d",
+    "external_release": "BLOCKED_EXTERNAL",
+    "files": [
+      {
+        "path": "contracts/documentation-reader-dod.json",
+        "baseline_blob_sha": "1f3b002850623a6ffd7561f7c8c90b96d4bb216a",
+        "previous_active_blob_sha": "1f8b587beaefe2127a75093cc4777f4562fcdf10",
+        "allowed_blob_sha": "a3687d53300dd8c10572f7582ca21b5a9641ec3b",
+        "reason": "Host first-response discovery, scoped diary or lossless disclosure successor"
+      },
+      {
+        "path": "project/INSTALL_SESSION_CHAT.md",
+        "baseline_blob_sha": "f669f490c692591fb4af97da50513a2ba5af8cd3",
+        "previous_active_blob_sha": "76823ff068b5d224cf6d9d68ff93fd96d1e12dda",
+        "allowed_blob_sha": "cd9ac7829db39d46cd96cdce18fe9763c16b8b6c",
+        "reason": "Host first-response discovery, scoped diary or lossless disclosure successor"
+      },
+      {
+        "path": "project/ONESHELL_PRESENTATION.md",
+        "baseline_blob_sha": "ef56b9099340031e412a060e0d0c13bd7a0caeef",
+        "previous_active_blob_sha": "2cd859a9b5c8c7eb3d9fac35c8ee99ac83f7e38c",
+        "allowed_blob_sha": "cf56c9e37301027430245e46cd317764283952b8",
+        "reason": "Host first-response discovery, scoped diary or lossless disclosure successor"
+      },
+      {
+        "path": "project/PROMPT.md",
+        "baseline_blob_sha": "31707ebf44ea52d27b8f5e1bcc044c7b08ea79bf",
+        "previous_active_blob_sha": "34d6210dfa5aefe64a3694b84df7b549043d7f6b",
+        "allowed_blob_sha": "1fa97ea4e709934b5ea9d2a883c3514b82440750",
+        "reason": "Host first-response discovery, scoped diary or lossless disclosure successor"
+      },
+      {
+        "path": "test/central-self-handoff-coherence.test.mjs",
+        "baseline_blob_sha": null,
+        "previous_active_blob_sha": "393d6ac8942d75a6960e80646068cb4bda6f653c",
+        "allowed_blob_sha": "616034fcce762313fcc446722b024769ca3cb43f",
+        "reason": "Host first-response discovery, scoped diary or lossless disclosure successor"
+      },
+      {
+        "path": "test/handoff-link-live-contract.test.mjs",
+        "baseline_blob_sha": "68cf36e9a2a8bc782d7be4d847a1dd6b0f964de4",
+        "previous_active_blob_sha": "c693c8806532dadf68a851059f85475d087f5c03",
+        "allowed_blob_sha": "586019d9c23f4c12d0a67d6106a76f628e380922",
+        "reason": "Host first-response discovery, scoped diary or lossless disclosure successor"
+      }
+    ]
   }
 }
