@@ -4951,5 +4951,131 @@
         "reason": "Qualify exact candidate handoff and preserve inherited source identity"
       }
     ]
+  },
+  "diary_single_consent_source_transitions": {
+    "schema": "ikant-diary-single-consent-source-transitions/1",
+    "source_base_sha": "a064788f18d8dfd04980220c4436a7900d35395d",
+    "external_release": "BLOCKED_EXTERNAL",
+    "files": [
+      {
+        "path": ".github/workflows/recurrent-integral.yml",
+        "baseline_blob_sha": null,
+        "previous_active_blob_sha": "b8b136c22e035475bd0fe8231d47be5e60a582e1",
+        "allowed_blob_sha": "84b5a601c745ceef5d71539b80ea461d882e3e85",
+        "reason": "Extend exact source-transition consumer through single-consent successor; keep inherited voting oracle and historical predecessor."
+      },
+      {
+        "path": "assets/cognitive-backlog-template.html",
+        "baseline_blob_sha": "69fc92c11978f58329f91be80a05c2cded1d18f4",
+        "previous_active_blob_sha": "05912aaed2cbcc22b8495aab6da27634a6983554",
+        "allowed_blob_sha": "b3b59417408be7e06555e708e72ccb27d4f29586",
+        "reason": "Scoped diary authorization, canonical presentation, native oracle or exact active source-consumer reconciliation; historical evidence retained."
+      },
+      {
+        "path": "contracts/cognitive-backlog-v3-dod.json",
+        "baseline_blob_sha": "cc53a68cee933c3a6dbe852b96c007a3f1632561",
+        "previous_active_blob_sha": "1ff5e83b9314cd3ed7aacb31e9cccf14d1842fba",
+        "allowed_blob_sha": "bfc87806696de486a2fad9883e4ff7833c97544f",
+        "reason": "Scoped diary authorization, canonical presentation, native oracle or exact active source-consumer reconciliation; historical evidence retained."
+      },
+      {
+        "path": "contracts/documentation-reader-dod.json",
+        "baseline_blob_sha": "1f3b002850623a6ffd7561f7c8c90b96d4bb216a",
+        "previous_active_blob_sha": "a3687d53300dd8c10572f7582ca21b5a9641ec3b",
+        "allowed_blob_sha": "f21b3e7a6d1395db4ecae7a5e432edefa5fb2a31",
+        "reason": "Scoped diary authorization, canonical presentation, native oracle or exact active source-consumer reconciliation; historical evidence retained."
+      },
+      {
+        "path": "contracts/surface-unification.json",
+        "baseline_blob_sha": null,
+        "previous_active_blob_sha": "ef088429f11ca06fda16ff67b943816fc7988152",
+        "allowed_blob_sha": "a533ed3beb2ae09e243550c29c24e1c5f8d290bc",
+        "reason": "Scoped diary authorization, canonical presentation, native oracle or exact active source-consumer reconciliation; historical evidence retained."
+      },
+      {
+        "path": "project/COGNITIVE_BACKLOG_PRESENTATION.md",
+        "baseline_blob_sha": "ab7af3826c6a126fb38ecb827da3aa72f67975d6",
+        "previous_active_blob_sha": "2c1e1c71e01cf88b0f2dcaf7346dad99f95b5581",
+        "allowed_blob_sha": "45e61e3a331bc1173c082a0646895952848efa8f",
+        "reason": "Scoped diary authorization, canonical presentation, native oracle or exact active source-consumer reconciliation; historical evidence retained."
+      },
+      {
+        "path": "project/INSTALL_SESSION_CHAT.md",
+        "baseline_blob_sha": "f669f490c692591fb4af97da50513a2ba5af8cd3",
+        "previous_active_blob_sha": "cd9ac7829db39d46cd96cdce18fe9763c16b8b6c",
+        "allowed_blob_sha": "f52c2dcdb05c30d8fc0810a10fea3ae405a3c9cf",
+        "reason": "Scoped diary authorization, canonical presentation, native oracle or exact active source-consumer reconciliation; historical evidence retained."
+      },
+      {
+        "path": "project/PROMPT.md",
+        "baseline_blob_sha": "31707ebf44ea52d27b8f5e1bcc044c7b08ea79bf",
+        "previous_active_blob_sha": "1fa97ea4e709934b5ea9d2a883c3514b82440750",
+        "allowed_blob_sha": "fc861d1f736e507fbe29a09c6997ed25f0371f26",
+        "reason": "Scoped diary authorization, canonical presentation, native oracle or exact active source-consumer reconciliation; historical evidence retained."
+      },
+      {
+        "path": "scripts/adaptive-local-adoption.mjs",
+        "baseline_blob_sha": null,
+        "previous_active_blob_sha": "a19460e87977054ecd017327f1dedb487deb7bcf",
+        "allowed_blob_sha": "9498862be0b72642a4b98b85962f8f419d219bbc",
+        "reason": "Scoped diary authorization, canonical presentation, native oracle or exact active source-consumer reconciliation; historical evidence retained."
+      },
+      {
+        "path": "scripts/adaptive-recurrent-learning.mjs",
+        "baseline_blob_sha": null,
+        "previous_active_blob_sha": "57db8eedc5ed3dc253c50e759df823a049cc46a5",
+        "allowed_blob_sha": "1b95db96834e5e4bd100d050c62b7ca42f72ad05",
+        "reason": "Scoped diary authorization, canonical presentation, native oracle or exact active source-consumer reconciliation; historical evidence retained."
+      },
+      {
+        "path": "src/cognitive-backlog.mjs",
+        "baseline_blob_sha": "59f28900a594336979bb104b1faad8d34230c9da",
+        "previous_active_blob_sha": "4c0dfafebc300cfab834390eb68fd51bbf840a9c",
+        "allowed_blob_sha": "76efed6deb42fe52b05ad67f22e8fb56b99a6b8c",
+        "reason": "Scoped diary authorization, canonical presentation, native oracle or exact active source-consumer reconciliation; historical evidence retained."
+      },
+      {
+        "path": "src/session-bootstrap.mjs",
+        "baseline_blob_sha": "cb374bf6059b90f5e2605fb732097f3f04bc1b03",
+        "previous_active_blob_sha": "bf6252c806e03ae871daff86deff6f7f7902429c",
+        "allowed_blob_sha": "ff53d43df8c9323b9711362a481e27ef37d21e06",
+        "reason": "Scoped diary authorization, canonical presentation, native oracle or exact active source-consumer reconciliation; historical evidence retained."
+      },
+      {
+        "path": "src/session-chat.mjs",
+        "baseline_blob_sha": "12f239be120081d45cd9b2a20b583538c1473b88",
+        "previous_active_blob_sha": "68376c9c1b57848b24734ce6617ac380b9bd9331",
+        "allowed_blob_sha": "61925f5d42e2b26cefe10d195a3b03a9cdac1dc7",
+        "reason": "Scoped diary authorization, canonical presentation, native oracle or exact active source-consumer reconciliation; historical evidence retained."
+      },
+      {
+        "path": "test/adaptive-strategy.test.mjs",
+        "baseline_blob_sha": null,
+        "previous_active_blob_sha": "457474d08205cc81099fa217b19b133e856d6994",
+        "allowed_blob_sha": "9fee84470c1900c5da4fc68366ecd292418f3d1d",
+        "reason": "Extend exact source-transition consumer through single-consent successor; keep inherited voting oracle and historical predecessor."
+      },
+      {
+        "path": "test/adaptive-utility-measurement.test.mjs",
+        "baseline_blob_sha": null,
+        "previous_active_blob_sha": "88b3440e4147b53b399a07e66aab66228e9c84f4",
+        "allowed_blob_sha": "8d60665e349f76f1d7c502475e4497d3e8b2a8a6",
+        "reason": "Extend exact source-transition consumer through single-consent successor; keep inherited voting oracle and historical predecessor."
+      },
+      {
+        "path": "test/central-self-handoff-coherence.test.mjs",
+        "baseline_blob_sha": null,
+        "previous_active_blob_sha": "616034fcce762313fcc446722b024769ca3cb43f",
+        "allowed_blob_sha": "6b0ca46854a463c80fb36437367a3bb309619209",
+        "reason": "Extend exact source-transition consumer through single-consent successor; keep inherited voting oracle and historical predecessor."
+      },
+      {
+        "path": "test/diary-single-consent.test.mjs",
+        "baseline_blob_sha": null,
+        "previous_active_blob_sha": null,
+        "allowed_blob_sha": "548eda6980a6a2578668e39667933d9ff287e3ec",
+        "reason": "Scoped diary authorization, canonical presentation, native oracle or exact active source-consumer reconciliation; historical evidence retained."
+      }
+    ]
   }
 }

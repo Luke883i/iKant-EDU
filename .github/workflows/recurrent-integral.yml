@@ -153,7 +153,10 @@ jobs:
             if(startupRow){a.equal(startup.source_base_sha,'b7fb2711973419c7a42efcf825734f05cecda48e');a.equal(startup.external_release,'BLOCKED_EXTERNAL');a.equal(startupRow.previous_active_blob_sha,unifiedActive,path);a.equal(cp.execFileSync('git',['rev-parse',startup.source_base_sha+':'+path],{encoding:'utf8'}).trim(),unifiedActive,path);}
             const startupActive=startupRow?.allowed_blob_sha??unifiedActive,experience=require('./contracts/repository-simplification-decisions.json').host_experience_source_transitions,experienceRow=experience.files.find(x=>x.path===path);
             if(experienceRow){a.equal(experience.source_base_sha,'4ecd016a35673c9f980b555dfe7625930ba0516d');a.equal(experience.external_release,'BLOCKED_EXTERNAL');a.equal(experienceRow.previous_active_blob_sha,startupActive,path);a.equal(cp.execFileSync('git',['rev-parse',experience.source_base_sha+':'+path],{encoding:'utf8'}).trim(),startupActive,path);}
-            a.equal(cp.execFileSync('git',['hash-object',path],{encoding:'utf8'}).trim(),experienceRow?.allowed_blob_sha??startupActive,path);
+            const experienceActive=experienceRow?.allowed_blob_sha??startupActive,single=require('./contracts/repository-simplification-decisions.json').diary_single_consent_source_transitions,singleRow=single.files.find(x=>x.path===path);
+            a.equal(single.source_base_sha,'a064788f18d8dfd04980220c4436a7900d35395d');a.equal(single.external_release,'BLOCKED_EXTERNAL');
+            if(singleRow){a.equal(singleRow.previous_active_blob_sha,experienceActive,path);a.equal(cp.execFileSync('git',['rev-parse',single.source_base_sha+':'+path],{encoding:'utf8'}).trim(),experienceActive,path);}
+            a.equal(cp.execFileSync('git',['hash-object',path],{encoding:'utf8'}).trim(),singleRow?.allowed_blob_sha??experienceActive,path);
           }
           for(const row of require('./contracts/repository-simplification-decisions.json').cognitive_utility_source_transitions.files)a.equal(cp.execFileSync('git',['rev-parse',u.base+':'+row.path],{encoding:'utf8'}).trim(),row.previous_active_blob_sha,row.path);
           a.match(require('node:fs').readFileSync('project/INSTALL_SESSION_CHAT.md','utf8'),/IKANT_COGNITIVE_UTILITY_MODE=ON/);

@@ -1,0 +1,69 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
+import {PassThrough} from 'node:stream';
+import {spawn} from 'node:child_process';
+import {createInterface} from 'node:readline';
+import {readFileSync,writeFileSync,mkdtempSync,rmSync,readdirSync,statSync} from 'node:fs';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
+import {fileURLToPath} from 'node:url';
+import {SOURCE_FILES,verifyLocalSource} from '../src/session-bootstrap.mjs';
+import {runHostLanguageLines} from '../src/session-chat.mjs';
+import {verifyCognitiveDiaryHostHandoff} from '../src/cognitive-backlog.mjs';
+const root=fileURLToPath(new URL('../',import.meta.url)),head='a'.repeat(40),session='single-consent';
+const blob=b=>createHash('sha1').update('blob '+b.length+'\0').update(b).digest('hex');
+const lock={schema:'ikant-session-source-lock/1',repository:'Luke883i/iKant-EDU',head,blobs:SOURCE_FILES.map(path=>({path,sha:blob(readFileSync(join(root,path)))}))};
+function start(diary){
+ const input=new PassThrough(),output=new PassThrough(),lines=createInterface({input:output})[Symbol.asyncIterator]();
+ const task=runHostLanguageLines(input,output,{sourceReceipt:verifyLocalSource({directory:root,expectedHead:head,sourceLock:lock}),diary,diaryInitiallyEnabled:false});
+ return {send:x=>input.write(JSON.stringify(x)+'\n'),next:async()=>JSON.parse((await lines.next()).value),close:async()=>{input.end();await task;output.end();}};
+}
+const enable={event:'diary_enable',session,ack:'CALLER_APPROVES_PRIVATE_DIARY'};
+async function turn(port,id){
+ const text='Verifica le tue fonti per '+id,answer='Le fonti locali non attestano la verità esterna.';
+ port.send({event:'turn',text,requestId:id,session});
+ const h=await port.next();assert.equal(h.event,'host_language_request');
+ port.send({event:'host_completion',requestId:id,challenge:h.challenge,prompt_sha256:h.prompt_sha256,answer});
+ const x=await port.next(),d=await port.next();assert.equal(x.status,'PASS_SCOPED');assert.equal(x.oneshell.slots.A,answer);
+ return {x,d,h,text,answer};
+}
+test('one witnessed approval enables private diary without restarting; revoke and fresh approval are prospective', {timeout:15000},async()=>{
+ const dir=mkdtempSync(join(tmpdir(),'diary-single-')),port=start({operatorApproved:true,userApproved:false,approvedSession:session,outputDirectory:dir});
+ try{
+  const before=await turn(port,'before');assert.equal(before.d.reason,'AUTO_DIARY_NOT_ENABLED');assert.deepEqual(readdirSync(dir),[]);
+  port.send({...enable,operatorApproved:true});assert.equal((await port.next()).owner_status,'DIARY_ACTIVATION_INVALID');
+  port.send({...enable,session:'other'});assert.equal((await port.next()).reason,'CONSENT_SESSION_SCOPE_MISMATCH');
+  port.send(enable);const ready=await port.next();assert.equal(ready.event,'diary_enabled');assert.equal(ready.status,'READY_SCOPED');assert.equal(ready.new_turn,false);
+  let previousEvidence=null;
+  for(const id of ['one','two']){
+   const {x,d,h,text,answer}=await turn(port,id);assert.equal(d.status,'CREATED_SCOPED');assert.equal(x.owner_receipt.turn,id==='one'?2:3);
+   const v=verifyCognitiveDiaryHostHandoff({delivery:d,hostLanguageRequest:h,ownerOutput:x,expectedHead:head,approvedSession:session,operatorGrantObserved:true,userGrantObserved:true,previousEvidence});
+   assert.equal(v.status,'PRIVATE_FILE_READY_FOR_HOST_ATTACHMENT');assert.equal(v.download_url,null);assert.equal(statSync(v.path).mode&0o777,0o600);
+   const html=readFileSync(v.path,'utf8');assert.ok(!html.includes(text)&&!html.includes(answer));assert.match(html,/<p id="core-flow">Turno [23]; sequenza [23]/);assert.match(html,/Fonti attribuite:/);assert.match(html,/Verità esterna e qualità indipendente non attestate/);assert.doesNotMatch(html,/__IKANT_BACKLOG_SUMMARY_HTML__/);
+   previousEvidence={host_language_request:h,owner_output:x};
+  }
+  port.send({event:'diary_revoke',session,ack:'CALLER_REVOKES_PRIVATE_DIARY'});assert.equal((await port.next()).event,'diary_revoked');
+  assert.equal((await turn(port,'revoked')).d.reason,'DIARY_REVOKED');assert.equal(readdirSync(dir).length,2);
+  port.send(enable);assert.equal((await port.next()).event,'diary_enabled');const after=await turn(port,'after');assert.equal(after.d.status,'CREATED_SCOPED');assert.equal(after.d.artifact.turns,1);assert.equal(after.x.owner_receipt.turn,5);
+ }finally{await port.close();rmSync(dir,{recursive:true,force:true});}
+});
+test('approval cannot create operator permission or change the prebound output scope', {timeout:15000},async()=>{
+ const dir=mkdtempSync(join(tmpdir(),'diary-denied-')),port=start({operatorApproved:false,userApproved:false,approvedSession:session,outputDirectory:dir});
+ try{port.send(enable);const denied=await port.next();assert.equal(denied.event,'diary_enable_blocked');assert.equal(denied.reason,'OPERATOR_PERMISSION_REQUIRED');assert.equal(denied.new_turn,false);assert.deepEqual(readdirSync(dir),[]);}
+ finally{await port.close();rmSync(dir,{recursive:true,force:true});}
+});
+
+test('real bootstrap carries prebound operator scope through opt-out; activation is not a turn', {timeout:15000},async()=>{
+ const dir=mkdtempSync(join(tmpdir(),'diary-bootstrap-')),reports=mkdtempSync(join(tmpdir(),'diary-reports-'));
+ const guide='project/INSTALL_SESSION_CHAT.md',bytes=readFileSync(join(root,guide));
+ const manifest=join(dir,'source-lock.json');writeFileSync(manifest,JSON.stringify({...lock,handoff_setup:[{path:guide,sha:blob(bytes),sha256:createHash('sha256').update(bytes).digest('hex')}]}));
+ const child=spawn(process.execPath,['src/session-bootstrap.mjs','--host-language',head,manifest],{cwd:root,env:{...process.env,IKANT_RUNNING_SOURCE_HEAD:'',IKANT_DIARY_AUTO_ENABLED:'0',IKANT_DIARY_OPERATOR_APPROVED:'1',IKANT_DIARY_USER_APPROVED:'0',IKANT_DIARY_APPROVED_SESSION:session,IKANT_DIARY_OUTPUT_DIR:reports},stdio:['pipe','pipe','pipe']});
+ const lines=createInterface({input:child.stdout})[Symbol.asyncIterator]();
+ const port={send:x=>child.stdin.write(JSON.stringify(x)+'\n'),next:async()=>JSON.parse((await lines.next()).value)};
+ try{
+  const boot=await port.next();assert.equal(boot.status,'PASS_SCOPED');assert.equal(boot.diary_preflight.status,'EXPLICIT_OPT_OUT');
+  port.send(enable);assert.equal((await port.next()).event,'diary_enabled');
+  const first=await turn(port,'boot-first');assert.equal(first.x.owner_receipt.turn,1);assert.equal(first.d.status,'CREATED_SCOPED');assert.equal(readdirSync(reports).length,1);
+ }finally{child.stdin.end();await new Promise(resolve=>{if(child.exitCode!==null)resolve();else child.once('close',resolve);});rmSync(dir,{recursive:true,force:true});rmSync(reports,{recursive:true,force:true});}
+});
