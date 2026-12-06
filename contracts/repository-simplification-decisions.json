@@ -5077,5 +5077,141 @@
         "reason": "Scoped diary authorization, canonical presentation, native oracle or exact active source-consumer reconciliation; historical evidence retained."
       }
     ]
+  },
+  "progressive_bootstrap_source_transitions": {
+    "schema": "ikant-progressive-bootstrap-source-transitions/1",
+    "source_base_sha": "a6720c45173ab56e671f49d7069e0e395c819a4d",
+    "external_release": "BLOCKED_EXTERNAL",
+    "files": [
+      {
+        "path": ".github/workflows/recurrent-integral.yml",
+        "baseline_blob_sha": null,
+        "previous_active_blob_sha": "84b5a601c745ceef5d71539b80ea461d882e3e85",
+        "allowed_blob_sha": "c9898f3b1e4d6bfcf42967ee9c2717280ba1f9cb",
+        "reason": "Progressive offline session-chat startup, exact first voice or inherited source consumer reconciliation; no new runtime or UI authority."
+      },
+      {
+        "path": "contracts/documentation-reader-dod.json",
+        "baseline_blob_sha": "1f3b002850623a6ffd7561f7c8c90b96d4bb216a",
+        "previous_active_blob_sha": "f21b3e7a6d1395db4ecae7a5e432edefa5fb2a31",
+        "allowed_blob_sha": "7c3fc2cf6ec19d87300517e7544de77269d30a52",
+        "reason": "Progressive offline session-chat startup, exact first voice or inherited source consumer reconciliation; no new runtime or UI authority."
+      },
+      {
+        "path": "project/INSTALL_SESSION_CHAT.md",
+        "baseline_blob_sha": "f669f490c692591fb4af97da50513a2ba5af8cd3",
+        "previous_active_blob_sha": "f52c2dcdb05c30d8fc0810a10fea3ae405a3c9cf",
+        "allowed_blob_sha": "2f0f95a6d61d2876ed60a3dc47985a847c84dba7",
+        "reason": "Progressive offline session-chat startup, exact first voice or inherited source consumer reconciliation; no new runtime or UI authority."
+      },
+      {
+        "path": "project/ONESHELL_PRESENTATION.md",
+        "baseline_blob_sha": "ef56b9099340031e412a060e0d0c13bd7a0caeef",
+        "previous_active_blob_sha": "cf56c9e37301027430245e46cd317764283952b8",
+        "allowed_blob_sha": "70c94f19e47179d9149f77b87ce77d82397a56a0",
+        "reason": "Progressive offline session-chat startup, exact first voice or inherited source consumer reconciliation; no new runtime or UI authority."
+      },
+      {
+        "path": "project/PROMPT.md",
+        "baseline_blob_sha": "31707ebf44ea52d27b8f5e1bcc044c7b08ea79bf",
+        "previous_active_blob_sha": "fc861d1f736e507fbe29a09c6997ed25f0371f26",
+        "allowed_blob_sha": "b84a735ea7222fb495ce5c5b8691235954b8c872",
+        "reason": "Progressive offline session-chat startup, exact first voice or inherited source consumer reconciliation; no new runtime or UI authority."
+      },
+      {
+        "path": "test/adaptive-strategy.test.mjs",
+        "baseline_blob_sha": null,
+        "previous_active_blob_sha": "9fee84470c1900c5da4fc68366ecd292418f3d1d",
+        "allowed_blob_sha": "6fbe255b6a5a5ffc65e1b358e185358a07bf3293",
+        "reason": "Progressive offline session-chat startup, exact first voice or inherited source consumer reconciliation; no new runtime or UI authority."
+      },
+      {
+        "path": "test/adaptive-utility-measurement.test.mjs",
+        "baseline_blob_sha": null,
+        "previous_active_blob_sha": "8d60665e349f76f1d7c502475e4497d3e8b2a8a6",
+        "allowed_blob_sha": "2942b2c069249f8dae4b09e0d454796563122147",
+        "reason": "Progressive offline session-chat startup, exact first voice or inherited source consumer reconciliation; no new runtime or UI authority."
+      },
+      {
+        "path": "test/central-self-handoff-coherence.test.mjs",
+        "baseline_blob_sha": null,
+        "previous_active_blob_sha": "6b0ca46854a463c80fb36437367a3bb309619209",
+        "allowed_blob_sha": "e446d599481b2d4a1e3632a95bcfc8adba835761",
+        "reason": "Progressive offline session-chat startup, exact first voice or inherited source consumer reconciliation; no new runtime or UI authority."
+      },
+      {
+        "path": "test/progressive-bootstrap.test.mjs",
+        "baseline_blob_sha": null,
+        "previous_active_blob_sha": null,
+        "allowed_blob_sha": "14b92de2f9ce0e7b76ce652bd4dbc8a02d6d70e6",
+        "reason": "Progressive offline session-chat startup, exact first voice or inherited source consumer reconciliation; no new runtime or UI authority."
+      }
+    ],
+    "operational_dod": "From a substantive message to first original A, require at most one manual ZIP transfer and one necessary scoped diary decision. Host executes authorized steps in the session-chat container and presents native OneShell or Markdown fallback without depending on HTML, DOM, or custom widget installation. Preserve original evidence and fail closed.",
+    "leaves": [
+      {
+        "id": "D1",
+        "scope": "SOURCE",
+        "condition": "Fresh pinned HEAD, authenticated run/artifact ID, expiry and independent digest; one ZIP, no stale link or silent pin switch.",
+        "oracle": "test/handoff-link-live-contract.test.mjs; test/progressive-bootstrap.test.mjs"
+      },
+      {
+        "id": "D2",
+        "scope": "TARGET_RUNTIME",
+        "condition": "Exact Git ZIP, independent expected archive digest in test fixture, private verified local extraction, real probe and source receipt before code/turn.",
+        "oracle": "test/progressive-bootstrap.test.mjs; inherited test/session-handoff.test.mjs"
+      },
+      {
+        "id": "D3",
+        "scope": "TARGET_RUNTIME",
+        "condition": "One scoped diary decision; unknown not opt-out; operator permission separate; no turn or report before consent.",
+        "oracle": "test/progressive-bootstrap.test.mjs; test/diary-single-consent.test.mjs"
+      },
+      {
+        "id": "D4",
+        "scope": "TARGET_RUNTIME",
+        "condition": "Retain exact question across upload and consent; use correct relay/direct schema and original request/session.",
+        "oracle": "test/progressive-bootstrap.test.mjs; test/session-host-language.test.mjs"
+      },
+      {
+        "id": "D5",
+        "scope": "TARGET_RUNTIME",
+        "condition": "A only after admitted original owner proof; literal ESITO; both output shapes and postcommit delivery kept separate.",
+        "oracle": "test/progressive-bootstrap.test.mjs; inherited owner/projection oracles"
+      },
+      {
+        "id": "D6",
+        "scope": "SOURCE",
+        "condition": "One native Host stack or Markdown, six regions, real link/consent action or ordinary chat fallback, no HTML required.",
+        "oracle": "test/progressive-bootstrap.test.mjs; installed UI remains EXTERNAL"
+      },
+      {
+        "id": "D7",
+        "scope": "TARGET_RUNTIME",
+        "condition": "Same ID on uncertainty, duplicate blank A, process loss not continuity, two genuine turns same process.",
+        "oracle": "test/progressive-bootstrap.test.mjs; inherited reconciliation"
+      },
+      {
+        "id": "D8",
+        "scope": "TARGET_RUNTIME",
+        "condition": "Exact historical transitions, complete native CI, census and handoff.",
+        "oracle": "voting workflows and exact source census"
+      },
+      {
+        "id": "D9",
+        "scope": "EXTERNAL",
+        "condition": "Human field witness of installed Project sources, real container/dispatcher, first A, user accessible private diary, continuity and mobile/desktop.",
+        "status": "BLOCKED_EXTERNAL"
+      }
+    ],
+    "model_local": {
+      "scope": "SYNTHETIC_PREPR_MODEL_NOT_PRODUCT_RUNTIME",
+      "states": 69120,
+      "tests_passed": 5,
+      "mutants_killed": 20,
+      "mutants_total": 20
+    },
+    "runtime": "CANDIDATE_CI_NOT_RUN_AT_AUTHORING",
+    "rollback": "Revert scoped successor and matching source consumers; separately restore installed Project instructions/Sources. Never replay a committed turn or silently restart an ephemeral process."
   }
 }
