@@ -53,7 +53,7 @@
       {
         "path": "contracts/repository-simplification-decisions.json",
         "before": "100644 blob c34146612e1cb807b959221c20c316903e52e49c",
-        "after": "100644 blob c757682c6952c309ec7714c8dc7bfec97c5b64f4"
+        "after": "100644 blob 0a4ca2c0b516a9bc98e7d7273ffb6a63e719c789"
       },
       {
         "path": "project/INSTALL_SESSION_CHAT.md",
@@ -93,14 +93,19 @@
       {
         "path": "test/repository-simplification-contract.test.mjs",
         "before": "100644 blob 5eb4c60b3d23bd24a154a4fd7f68581b3f4f4972",
-        "after": "100644 blob 55bcc0fa666d4562df0567d1816866de002d4ae5"
+        "after": "100644 blob 77be7d9b191695c7567eff6973dfdbc05ef91f70"
+      },
+      {
+        "path": "test/session-handoff.test.mjs",
+        "before": "100644 blob 570af2b2699d4574a88fb0b3d4afe0ae88d8b127",
+        "after": "100644 blob 2a9c23b8837bfaa228b44ea2f09612c2f07a40b7"
       }
     ],
     "after_next": "ADAPTIVE_CONVERGENCE",
     "decision": "KEEP",
     "intent": "Reduce human steps to one verified ZIP transfer and one necessary consent while retaining actual session-chat Node runtime and original first voice. No HTML frontend or native dispatcher installed.",
     "before_assessment": "Merged PR116 has successful post-merge workflows; pre-PR found ambiguity about startup-only vs ready, relay vs direct envelope, unknown diary consent, and retention of original question. Browser prototype was synthetic, not a ChatGPT UI.",
-    "after_assessment": "Transplanted and refined three existing source owners; same production runtime and writer. Re-ran the prior decision model locally on 69,120 combinations, five tests and 20 physical mutants; corrected lost process priority even without local source. Candidate adds native exact Git ZIP and JSONL test, plus source and model falsifiers, not yet run on candidate HEAD.",
+    "after_assessment": "Transplanted and refined three existing source owners; same production runtime and writer. Re-ran the prior decision model locally on 69,120 combinations, five tests and 20 physical mutants; corrected lost process priority even without local source. Candidate adds native exact Git ZIP and JSONL test, plus source and model falsifiers, not yet run on candidate HEAD. First CI refuted stale K2H source anchors in the product delivery and handoff gates. Reconciled all four anchors and added a retained-question physical counterexample; rerun required.",
     "next_action": "Run full exact candidate workflows, recompute census from authenticated checkout, repair any genuine regression; installed Project readback and native field delivery remain separate.",
     "rollback": "Revert scoped successor and matching source consumers, restore Project settings separately, never replay or silently restart.",
     "falsifiers": [
@@ -133,6 +138,12 @@
         "counterexample": "Tool permission, installed sources, user click, native rendering or continuity not witnessed.",
         "oracle": "Independent human field test",
         "status": "BLOCKED_EXTERNAL"
+      },
+      {
+        "hypothesis": "Inherited K2H intro and typed Host oracles accept the actual progressive sources without weakening authority boundaries.",
+        "counterexample": "Old probe/first-turn wording or a removed retained-question requirement fails the source gate.",
+        "oracle": "Product Delivery Assurance and Conversation Handoff Package K2H SETUP, including original physical mutants and new retention counterexample",
+        "status": "NOT_RUN"
       }
     ],
     "external": "BLOCKED_EXTERNAL",
