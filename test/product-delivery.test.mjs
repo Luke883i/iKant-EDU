@@ -54,15 +54,16 @@ import {execFileSync} from 'node:child_process';
 import {buildFromGit,stagePayload} from '../scripts/build-session-handoff.mjs';
 import {verifyDeliveredSession} from '../scripts/verify-delivered-session.mjs';
 const sha=bytes=>createHash('sha256').update(bytes).digest('hex');
-test('Delivery recipient: exact downloaded payload and coherent forged setup are discriminated',()=>{
+test('Delivery recipient: exact downloaded payload and coherent forged setup are discriminated',async()=>{
  const d=mkdtempSync(join(tmpdir(),'ikant-recipient-test-'));
  try{
   const {head,payload}=buildFromGit(),stage=join(d,'stage');
   stagePayload(payload,stage);
   const zip=(name)=>{const file=join(d,name+'.zip');execFileSync('python3',['scripts/test-handoff-zip.py',stage,file,'valid']);return {archive:file,head,digest:sha(readFileSync(file))};};
-  const positive=zip('original'),report=verifyDeliveredSession(positive);
+  const positive=zip('original'),report=await verifyDeliveredSession(positive);
   assert.equal(report.turns,2);assert.equal(report.native_chat,'NOT_ATTESTED');
-  assert.throws(()=>verifyDeliveredSession({...positive,digest:'0'.repeat(64)}),/ARCHIVE_DIGEST_MISMATCH/);
+  assert.deepEqual(report.qualified,{status:'PASS_SCOPED',turns:1,duplicate_transitions:0,missing_operator_denied:true,private_diary:'READBACK_VERIFIED',native_chat:'NOT_ATTESTED'});
+  await assert.rejects(verifyDeliveredSession({...positive,digest:'0'.repeat(64)}),/ARCHIVE_DIGEST_MISMATCH/);
   const lock=JSON.parse(readFileSync(join(stage,'source-lock.json'),'utf8'));
   const entry=lock.handoff_setup.find(x=>x.path==='project/PROMPT.md');
   const bytes=Buffer.concat([readFileSync(join(stage,entry.path)),Buffer.from('\nForged instruction fixture\n')]);
@@ -73,7 +74,7 @@ test('Delivery recipient: exact downloaded payload and coherent forged setup are
   // The self-consistent ZIP and digest pass the supplier-agnostic verifier;
   // the recipient independently holding the Git tree must refuse the change.
   const forged=zip('forged');
-  assert.throws(()=>verifyDeliveredSession(forged),/DELIVERED_GIT_BYTES_MISMATCH/);
+  await assert.rejects(verifyDeliveredSession(forged),/DELIVERED_GIT_BYTES_MISMATCH/);
  }finally{rmSync(d,{recursive:true,force:true});}
 });
 

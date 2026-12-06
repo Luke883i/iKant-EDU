@@ -46,6 +46,11 @@
         "after": "100644 blob b8b136c22e035475bd0fe8231d47be5e60a582e1"
       },
       {
+        "path": ".github/workflows/session-handoff.yml",
+        "before": "100644 blob 35e05cdd69b59bdb9af85e170d6eb4ac669dc88c",
+        "after": "100644 blob b57ec4a0b6b5d12f09db85c74d5b1d3846240a0b"
+      },
+      {
         "path": "contracts/documentation-reader-dod.json",
         "before": "100644 blob 1f8b587beaefe2127a75093cc4777f4562fcdf10",
         "after": "100644 blob a3687d53300dd8c10572f7582ca21b5a9641ec3b"
@@ -53,7 +58,7 @@
       {
         "path": "contracts/repository-simplification-decisions.json",
         "before": "100644 blob 2d880c6aed94656088ee3be544813574c9b2c48f",
-        "after": "100644 blob 0e3ddfb9be48a2298f2f984415377e191a871231"
+        "after": "100644 blob 07c5df51687ad296062b2a8eb76429ceb1a4624b"
       },
       {
         "path": "project/INSTALL_SESSION_CHAT.md",
@@ -71,6 +76,21 @@
         "after": "100644 blob 1fa97ea4e709934b5ea9d2a883c3514b82440750"
       },
       {
+        "path": "scripts/verify-delivered-session.mjs",
+        "before": "100644 blob 5c6b822a479f3b030341a795a88e054cce059def",
+        "after": "100644 blob 1b9188f2ad30338d5934508fee369f15e2b0c52e"
+      },
+      {
+        "path": "test/adaptive-strategy.test.mjs",
+        "before": "100644 blob aa9e0036691143c3afee5f8ff8c51468d49db862",
+        "after": "100644 blob 457474d08205cc81099fa217b19b133e856d6994"
+      },
+      {
+        "path": "test/adaptive-utility-measurement.test.mjs",
+        "before": "100644 blob 3d9e18302b6a68b635a511642ab5758162f69158",
+        "after": "100644 blob 88b3440e4147b53b399a07e66aab66228e9c84f4"
+      },
+      {
         "path": "test/central-self-handoff-coherence.test.mjs",
         "before": "100644 blob 393d6ac8942d75a6960e80646068cb4bda6f653c",
         "after": "100644 blob 616034fcce762313fcc446722b024769ca3cb43f"
@@ -81,16 +101,26 @@
         "after": "100644 blob 586019d9c23f4c12d0a67d6106a76f628e380922"
       },
       {
+        "path": "test/pr3-contract.test.mjs",
+        "before": "100644 blob 896a3103c359e81b4656a4eb5f26888d9c2c3a5d",
+        "after": "100644 blob ea8932a5c346fc2ce213d032b884c8710b35ab65"
+      },
+      {
+        "path": "test/product-delivery.test.mjs",
+        "before": "100644 blob 363d42be8039bc0a892feb8ea48873693340f6ab",
+        "after": "100644 blob acff2672624fdcca9296360b216f87d5ecdc4152"
+      },
+      {
         "path": "test/repository-simplification-contract.test.mjs",
         "before": "100644 blob 516403610d1652ba0ecc51466ecc71c89be70b50",
-        "after": "100644 blob 01e52c682ee4c3e08e45869899a834d9b1514b72"
+        "after": "100644 blob b5e9b12cc370cdeed6d41bd01762ad9d4ce034ed"
       }
     ],
     "after_next": "ADAPTIVE_CONVERGENCE",
     "decision": "KEEP",
     "intent": "Resolve first-response ZIP delivery and private diary readiness with compact, provenance-separated Host presentation.",
     "before_assessment": "PR114 merged; live artifact metadata exists but the reported Host did not surface the direct link; diary setup burden and verbose Host presentation remain.",
-    "after_assessment": "Exact main tree reconstructed offline. Scoped source and native tests 46/46 and exact active-pin tests 3/3 pass. Historical ancestry and installed Project remain unverified.",
+    "after_assessment": "Initial PR115 scoped tests passed; the remote CI refuted inherited Adaptive source pins. Candidate fixes both consumers and enables fix-branch handoff builds. Local received ZIP oracle verifies the qualified diary, denial and replay; exact historical and external acceptance remain open.",
     "next_action": "Qualify exact candidate CI and independently test installed Project, then resume unchanged canonical convergence route.",
     "rollback": "Revert candidate commits, regenerate the handoff, restore matching Project sources; no cognitive state migration.",
     "falsifiers": [
@@ -117,6 +147,12 @@
         "counterexample": "Missing connector, real grant or file delivery, stale installed Project or inaccessible client controls.",
         "oracle": "Independent installed Project witness",
         "status": "BLOCKED_EXTERNAL"
+      },
+      {
+        "hypothesis": "Exact fix-branch handoff package admits only a granted qualified diary turn and preserves inherited source identity.",
+        "counterexample": "Missing operator grant, duplicate request, forged ZIP or unresolved active successor.",
+        "oracle": "test/product-delivery.test.mjs; test/pr3-contract.test.mjs; test/adaptive-strategy.test.mjs; test/adaptive-utility-measurement.test.mjs",
+        "status": "PASS_SCOPED"
       }
     ],
     "external": "BLOCKED_EXTERNAL",

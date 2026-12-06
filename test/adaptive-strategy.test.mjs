@@ -186,7 +186,9 @@ test('Adaptive source: scoped contract binds candidate, retained owners and auth
   if(unifiedRow){assert.equal(unified.source_base_sha,'f23e4fef39ef19f4eb2d8801cc3630466da4dfb0');assert.equal(unified.external_release,'BLOCKED_EXTERNAL');assert.equal(unifiedRow.previous_active_blob_sha,bootActive,path);assert.equal(execFileSync('git',['rev-parse',unified.source_base_sha+':'+path],{cwd:root,encoding:'utf8'}).trim(),bootActive,path);}
   const unifiedActive=unifiedRow?.allowed_blob_sha??bootActive,startup=transitions.startup_readiness_source_transitions,startupRow=startup.files.find(x=>x.path===path);
   if(startupRow){assert.equal(startup.source_base_sha,'b7fb2711973419c7a42efcf825734f05cecda48e');assert.equal(startup.external_release,'BLOCKED_EXTERNAL');assert.equal(startupRow.previous_active_blob_sha,unifiedActive,path);assert.equal(execFileSync('git',['rev-parse',startup.source_base_sha+':'+path],{cwd:root,encoding:'utf8'}).trim(),unifiedActive,path);}
-  assert.equal(execFileSync('git',['hash-object',path],{cwd:root,encoding:'utf8'}).trim(),startupRow?.allowed_blob_sha??unifiedActive,'SOURCE_DRIFT:'+path);
+  const startupActive=startupRow?.allowed_blob_sha??unifiedActive,experience=transitions.host_experience_source_transitions,experienceRow=experience.files.find(x=>x.path===path);
+  if(experienceRow){assert.equal(experience.source_base_sha,'4ecd016a35673c9f980b555dfe7625930ba0516d');assert.equal(experience.external_release,'BLOCKED_EXTERNAL');assert.equal(experienceRow.previous_active_blob_sha,startupActive,path);assert.equal(execFileSync('git',['rev-parse',experience.source_base_sha+':'+path],{cwd:root,encoding:'utf8'}).trim(),startupActive,path);}
+  assert.equal(execFileSync('git',['hash-object',path],{cwd:root,encoding:'utf8'}).trim(),experienceRow?.allowed_blob_sha??startupActive,'SOURCE_DRIFT:'+path);
  }
 });
 

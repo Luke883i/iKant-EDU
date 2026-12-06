@@ -1,13 +1,42 @@
 // Read received ZIP bytes, not a reconstruction; use the checked-out verifier.
-import {readFileSync,mkdtempSync,rmSync} from 'node:fs';
+import {readFileSync,mkdtempSync,rmSync,mkdirSync,readdirSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join,resolve,dirname} from 'node:path';
 import {fileURLToPath,pathToFileURL} from 'node:url';
-import {execFileSync,spawnSync} from 'node:child_process';
+import {execFileSync,spawnSync,spawn} from 'node:child_process';
 import assert from 'node:assert/strict';
 import {buildFromGit} from './build-session-handoff.mjs';
 const ROOT=resolve(dirname(fileURLToPath(import.meta.url)),'..');
-export function verifyDeliveredSession({archive,head,digest}){
+// Exercise the actual received Host-language route with test-only scoped grants.
+// This witness creates no user approval, durable memory or native UI claim.
+async function verifyQualifiedDiary(dest,head,dir){
+ const output=join(dir,'diary');mkdirSync(output,{mode:0o700});
+ const args=['src/session-bootstrap.mjs','--host-language',head,join(dest,'source-lock.json')];
+ const env={PATH:process.env.PATH??'',IKANT_SESSION_PROVIDER_ENABLED:'0',IKANT_DIARY_OPERATOR_APPROVED:'1',IKANT_DIARY_USER_APPROVED:'1',IKANT_DIARY_APPROVED_SESSION:'delivery',IKANT_DIARY_OUTPUT_DIR:output};
+ const request={event:'turn',text:'Verifica le tue fonti per il pacchetto ricevuto',requestId:'qualified1',session:'delivery'};
+ const denied=spawnSync(process.execPath,args,{cwd:dest,env:{...env,IKANT_DIARY_OPERATOR_APPROVED:'0'},encoding:'utf8',input:JSON.stringify(request)+'\n',timeout:15000});
+ assert.equal(denied.status,0,denied.stderr);const rows=denied.stdout.trim().split('\n').map(JSON.parse);
+ assert.equal(rows[0].diary_preflight.reason,'OPERATOR_PERMISSION_REQUIRED');assert.equal(rows[1].new_turn,false);assert.equal(rows[1].oneshell.slots.A,'');assert.equal(readdirSync(output).length,0);
+ const child=spawn(process.execPath,args,{cwd:dest,env,stdio:['pipe','pipe','pipe'],timeout:20000});
+ const {createInterface}=await import('node:readline');const reader=createInterface({input:child.stdout})[Symbol.asyncIterator]();
+ const closed=new Promise((yes,no)=>{child.once('error',no);child.once('close',yes);});
+ const next=async()=>{const r=await reader.next();assert.equal(r.done,false,'DELIVERED_QUALIFIED_EVENT_MISSING');return JSON.parse(r.value);};
+ const send=x=>child.stdin.write(JSON.stringify(x)+'\n');
+ try{
+  const boot=await next();assert.equal(boot.expected_head,head);assert.equal(boot.diary_preflight.status,'READY_SCOPED');assert.equal(boot.diary_preflight.session,'delivery');
+  send(request);const pending=await next();assert.equal(pending.event,'host_language_request');
+  const answer='Le fonti locali non attestano la verita esterna.';
+  send({event:'host_completion',requestId:request.requestId,challenge:pending.challenge,prompt_sha256:pending.prompt_sha256,answer});
+  const owner=await next();assert.equal(owner.status,'PASS_SCOPED');assert.equal(owner.oneshell.slots.A,answer);assert.equal(owner.visual.slots.A,answer);assert.equal(owner.onboarding_atlas.head,head);
+  const delivery=await next();const {verifyCognitiveDiaryHostHandoff}=await import(pathToFileURL(join(dest,'src/cognitive-backlog.mjs')));
+  const receipt=verifyCognitiveDiaryHostHandoff({delivery,hostLanguageRequest:pending,ownerOutput:owner,expectedHead:head,approvedSession:'delivery',operatorGrantObserved:true,userGrantObserved:true});
+  assert.equal(receipt.status,'PRIVATE_FILE_READY_FOR_HOST_ATTACHMENT');assert.equal(receipt.chat_attachment,'NOT_ATTESTED');assert.equal(readdirSync(output).length,1);
+  send(request);const retry=await next();assert.equal(retry.owner_status,'ALREADY_APPLIED');assert.equal(retry.oneshell.slots.A,'');assert.equal(readdirSync(output).length,1);
+  child.stdin.end();assert.equal(await closed,0);
+  return {status:'PASS_SCOPED',turns:1,duplicate_transitions:0,missing_operator_denied:true,private_diary:'READBACK_VERIFIED',native_chat:'NOT_ATTESTED'};
+ }finally{if(child.exitCode===null)child.kill();await closed.catch(()=>{});}
+}
+export async function verifyDeliveredSession({archive,head,digest}){
  const expected=buildFromGit({directory:ROOT});
  assert.equal(head,expected.head,'DELIVERED_HEAD_MISMATCH');
  const dir=mkdtempSync(join(tmpdir(),'ikant-delivered-session-')),dest=join(dir,'verified');
@@ -35,12 +64,13 @@ export function verifyDeliveredSession({archive,head,digest}){
   }
   assert.equal(lines[3].status,'NO_VERIFIED_OWNER_ANSWER');
   assert.equal(lines[3].oneshell.slots.A,'');
+  const qualified=await verifyQualifiedDiary(dest,head,dir);
   return {schema:'ikant-delivered-session-verification/1',head,archive_sha256:digest,files:verified.files,
-   turns:2,duplicate_transitions:0,delivery:'CI_RECEIVED_BYTES_LOCAL_NODE_ONLY',native_chat:'NOT_ATTESTED'};
+   turns:2,duplicate_transitions:0,qualified,delivery:'CI_RECEIVED_BYTES_LOCAL_NODE_ONLY',native_chat:'NOT_ATTESTED'};
  }finally{rmSync(dir,{recursive:true,force:true});}
 }
 if(process.argv[1]&&pathToFileURL(resolve(process.argv[1])).href===import.meta.url){
  const [archive,head,digest]=process.argv.slice(2);
  if(process.argv.length!==5)throw Error('USAGE: ZIP HEAD SHA256');
- console.log(JSON.stringify(verifyDeliveredSession({archive,head,digest})));
+ console.log(JSON.stringify(await verifyDeliveredSession({archive,head,digest})));
 }

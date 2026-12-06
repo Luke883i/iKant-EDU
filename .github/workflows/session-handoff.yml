@@ -1,7 +1,7 @@
 name: Conversation Handoff Package
 on:
   push:
-    branches: [main, 'prepr/**', 'feat/**']
+    branches: [main, 'prepr/**', 'feat/**', 'fix/**']
   workflow_dispatch:
   # GitHub scheduled runs use the default branch; this is a best-effort refresh,
   # not a guaranteed clock, public permanent URL or automatic ChatGPT install.
