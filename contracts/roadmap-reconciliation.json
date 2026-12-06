@@ -41,6 +41,11 @@
     "before_next": "ADAPTIVE_CONVERGENCE",
     "changes": [
       {
+        "path": ".github/workflows/recurrent-integral.yml",
+        "before": "100644 blob b8b136c22e035475bd0fe8231d47be5e60a582e1",
+        "after": "100644 blob 84b5a601c745ceef5d71539b80ea461d882e3e85"
+      },
+      {
         "path": "assets/cognitive-backlog-template.html",
         "before": "100644 blob 05912aaed2cbcc22b8495aab6da27634a6983554",
         "after": "100644 blob b3b59417408be7e06555e708e72ccb27d4f29586"
@@ -53,12 +58,12 @@
       {
         "path": "contracts/documentation-reader-dod.json",
         "before": "100644 blob a3687d53300dd8c10572f7582ca21b5a9641ec3b",
-        "after": "100644 blob 4bce52a1724224fad105f89d020be709f630aa82"
+        "after": "100644 blob f21b3e7a6d1395db4ecae7a5e432edefa5fb2a31"
       },
       {
         "path": "contracts/repository-simplification-decisions.json",
         "before": "100644 blob 07c5df51687ad296062b2a8eb76429ceb1a4624b",
-        "after": "100644 blob 5aa401c897357112c46e98f64685b3e5ecc45836"
+        "after": "100644 blob c34146612e1cb807b959221c20c316903e52e49c"
       },
       {
         "path": "contracts/surface-unification.json",
@@ -78,7 +83,7 @@
       {
         "path": "project/PROMPT.md",
         "before": "100644 blob 1fa97ea4e709934b5ea9d2a883c3514b82440750",
-        "after": "100644 blob 5467265ac5649018460090e750b6728ff69a3265"
+        "after": "100644 blob fc861d1f736e507fbe29a09c6997ed25f0371f26"
       },
       {
         "path": "scripts/adaptive-local-adoption.mjs",
@@ -106,6 +111,21 @@
         "after": "100644 blob 61925f5d42e2b26cefe10d195a3b03a9cdac1dc7"
       },
       {
+        "path": "test/adaptive-strategy.test.mjs",
+        "before": "100644 blob 457474d08205cc81099fa217b19b133e856d6994",
+        "after": "100644 blob 9fee84470c1900c5da4fc68366ecd292418f3d1d"
+      },
+      {
+        "path": "test/adaptive-utility-measurement.test.mjs",
+        "before": "100644 blob 88b3440e4147b53b399a07e66aab66228e9c84f4",
+        "after": "100644 blob 8d60665e349f76f1d7c502475e4497d3e8b2a8a6"
+      },
+      {
+        "path": "test/central-self-handoff-coherence.test.mjs",
+        "before": "100644 blob 616034fcce762313fcc446722b024769ca3cb43f",
+        "after": "100644 blob 6b0ca46854a463c80fb36437367a3bb309619209"
+      },
+      {
         "path": "test/diary-single-consent.test.mjs",
         "before": null,
         "after": "100644 blob 548eda6980a6a2578668e39667933d9ff287e3ec"
@@ -113,14 +133,14 @@
       {
         "path": "test/repository-simplification-contract.test.mjs",
         "before": "100644 blob b5e9b12cc370cdeed6d41bd01762ad9d4ce034ed",
-        "after": "100644 blob e399ec241ca4b0fc825aad69382467fb84365c44"
+        "after": "100644 blob 5eb4c60b3d23bd24a154a4fd7f68581b3f4f4972"
       }
     ],
     "after_next": "ADAPTIVE_CONVERGENCE",
     "decision": "KEEP",
     "intent": "Reduce private diary user interaction to a single explicit consent where existing Host tool authority is sufficient; retain privacy and improve canonical evidence view.",
     "before_assessment": "Current bootstrap cannot enable a diary in an opted-out live process and the Host confused an existing tool capability grant with a separate user approval.",
-    "after_assessment": "Three local candidate runtime tests passed, six physical mutants killed; exact runtime and test Git blobs match the local patch. Full checkout CI and independent installed Host delivery are not yet attested.",
+    "after_assessment": "Prior scoped local candidate tests and physical mutants reported PASS; exact candidate CI refuted inherited prompt invariants and historical source consumers. Restored required prompt tokens below 8000 bytes and extended exact successor chain without removing historical checks. Native rerun and refreshed census pending.",
     "next_action": "Check candidate-native CI, regenerate the architecture census and test independently witnessed Host delivery before resuming the unchanged canonical route.",
     "rollback": "Revert this scoped successor and restore matched setup/handoff; never silently restart an ephemeral process or replay accepted turns.",
     "falsifiers": [
@@ -140,13 +160,19 @@
         "hypothesis": "Exact final candidate satisfies inherited source governance, native CI and census.",
         "counterexample": "Unreconciled source consumers or stale generated census receipt.",
         "oracle": "Product Integrity Verification; repository simplification; architecture census",
-        "status": "NOT_RUN"
+        "status": "REFUTED"
       },
       {
         "hypothesis": "Installed Host delivers report to the user on one approval.",
         "counterexample": "Actual tool permission or attachment support is absent, user cannot open file.",
         "oracle": "Independent installed Project witness",
         "status": "BLOCKED_EXTERNAL"
+      },
+      {
+        "hypothesis": "Restored prompt and exact successor consumers repair observed native failures.",
+        "counterexample": "Any historical source mismatch, weakened prompt negative test or stale architecture census persists.",
+        "oracle": "Product Integrity, Recurrent Integral and Functional Access workflows on repaired HEAD",
+        "status": "NOT_RUN"
       }
     ],
     "external": "BLOCKED_EXTERNAL",
