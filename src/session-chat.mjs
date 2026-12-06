@@ -323,7 +323,7 @@ export const safeHostErrorCode=err=>{
   'UNATTESTED_FIRST_PERSON_IDENTITY_OR_ACTION_CLAIM','OPENAI_PROVIDER_OUTPUT_TOO_LONG',
   'HOST_BRIDGE_TIMEOUT','HOST_BRIDGE_CHANNEL_CLOSED','HOST_BRIDGE_COMPLETION_MISMATCH',
   'HOST_BRIDGE_INPUT_TOO_LARGE','HOST_BRIDGE_EVENT_INVALID','HOST_BRIDGE_EVENT_UNKNOWN',
-  'HOST_BRIDGE_BUSY','HOST_BRIDGE_ANSWER_TOO_LONG','HOST_BRIDGE_PROVIDER_STATE_INVALID']);
+  'HOST_BRIDGE_BUSY','HOST_BRIDGE_ANSWER_TOO_LONG','HOST_BRIDGE_PROVIDER_STATE_INVALID','DIARY_ACTIVATION_INVALID']);
  return allow.has(code)?code:'LOCAL_SESSION_FAILURE';
 };
 const safeError=safeHostErrorCode;
@@ -487,11 +487,11 @@ export async function runHostIngressLines(input=process.stdin,output=process.std
  * stdout ikant-edu-session-host-ingress/1 (A only from verified Node turn)
  */
 export async function runHostLanguageLines(input=process.stdin,output=process.stdout,
- {sourceReceipt=null,replyTimeoutMs=90000,diary=null,requireDiary=false}={}){
+ {sourceReceipt=null,replyTimeoutMs=90000,diary=null,requireDiary=false,diaryInitiallyEnabled=diary!==null}={}){
  if(!isLocalSourceReceipt(sourceReceipt))throw new TypeError('HOST_PORT_SOURCE_RECEIPT_REQUIRED');
  if(!Number.isSafeInteger(replyTimeoutMs)||replyTimeoutMs<20||replyTimeoutMs>120000)
   throw new TypeError('HOST_BRIDGE_TIMEOUT_INVALID');
- let diaryAfterAccepted=diary===null?null:createCognitiveDiaryDelivery({
+ let diaryAfterAccepted=!diaryInitiallyEnabled||diary===null?null:createCognitiveDiaryDelivery({
   ...diary,expectedHead:sourceReceipt.expected_head});
  let active=null,pending=null,diaryRevoked=false;
  const atlasIntroduced=new Set();
@@ -567,6 +567,18 @@ export async function runHostLanguageLines(input=process.stdin,output=process.st
     if(e.event==='capability'){
      if(active)throw new Error('HOST_BRIDGE_BUSY');
      emit(await runtime.capability(e));continue;
+    }
+    if(e.event==='diary_enable'){
+     // Only the trusted Host may relay a fresh witnessed user approval.
+     // The event cannot supply or expand the operator grant or directory.
+     if(active||diaryAfterAccepted&&diary.userApproved===true||Object.keys(e).length!==3||
+       typeof e.session!=='string'||e.ack!=='CALLER_APPROVES_PRIVATE_DIARY')throw new Error('DIARY_ACTIVATION_INVALID');
+     const next={...diary,userApproved:true};
+     const readiness=checkCognitiveDiaryReadiness(next,e.session);
+     if(readiness.status!=='READY_SCOPED'){emit({event:'diary_enable_blocked',...readiness,new_turn:false});continue;}
+     diary=next;requireDiary=true;diaryRevoked=false;
+     diaryAfterAccepted=createCognitiveDiaryDelivery({...diary,expectedHead:sourceReceipt.expected_head});
+     emit({event:'diary_enabled',...readiness,new_turn:false});continue;
     }
     if(e.event==='diary_revoke'){
      if(active||!diaryAfterAccepted||typeof e.session!=='string'||e.session!==diary?.approvedSession||e.ack!=='CALLER_REVOKES_PRIVATE_DIARY'||Object.keys(e).length!==3)throw new Error('DIARY_REVOCATION_INVALID');
