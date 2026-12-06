@@ -5145,6 +5145,13 @@
         "previous_active_blob_sha": null,
         "allowed_blob_sha": "14b92de2f9ce0e7b76ce652bd4dbc8a02d6d70e6",
         "reason": "Progressive offline session-chat startup, exact first voice or inherited source consumer reconciliation; no new runtime or UI authority."
+      },
+      {
+        "path": "test/session-handoff.test.mjs",
+        "baseline_blob_sha": "7a9b68967206c26ccc4d9d1c714d1b5d30169df6",
+        "previous_active_blob_sha": "570af2b2699d4574a88fb0b3d4afe0ae88d8b127",
+        "allowed_blob_sha": "2a9c23b8837bfaa228b44ea2f09612c2f07a40b7",
+        "reason": "Reconcile inherited K2H source oracles with stricter retained-question, actual probe and diary-gated H2 wording; retain physical mutant campaign."
       }
     ],
     "operational_dod": "From a substantive message to first original A, require at most one manual ZIP transfer and one necessary scoped diary decision. Host executes authorized steps in the session-chat container and presents native OneShell or Markdown fallback without depending on HTML, DOM, or custom widget installation. Preserve original evidence and fail closed.",
