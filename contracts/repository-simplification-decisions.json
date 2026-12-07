@@ -5372,6 +5372,27 @@
         "previous_active_blob_sha": "2a9c23b8837bfaa228b44ea2f09612c2f07a40b7",
         "allowed_blob_sha": "039595fcb5e2525d2209359895ca7a4826f95a6b",
         "reason": "Exact manual handoff and OneShell OS/1 document, packaging or inherited consumer reconciliation; no runtime or host authority."
+      },
+      {
+        "path": ".github/workflows/recurrent-integral.yml",
+        "baseline_blob_sha": null,
+        "previous_active_blob_sha": "c9898f3b1e4d6bfcf42967ee9c2717280ba1f9cb",
+        "allowed_blob_sha": "5f3813f4c2a1934e09c4c994da595c4536646878",
+        "reason": "PR118 CI: extend inherited exact successor consumer through OneShell epoch; retain history, scope and authority."
+      },
+      {
+        "path": "test/adaptive-strategy.test.mjs",
+        "baseline_blob_sha": null,
+        "previous_active_blob_sha": "6fbe255b6a5a5ffc65e1b358e185358a07bf3293",
+        "allowed_blob_sha": "28b1d71922979679e4b678d695d9a17965f44d5c",
+        "reason": "PR118 CI: extend inherited exact successor consumer through OneShell epoch; retain history, scope and authority."
+      },
+      {
+        "path": "test/adaptive-utility-measurement.test.mjs",
+        "baseline_blob_sha": null,
+        "previous_active_blob_sha": "2942b2c069249f8dae4b09e0d454796563122147",
+        "allowed_blob_sha": "68842b0e1aa9a745cbf735c5143242690b8d5bd7",
+        "reason": "PR118 CI: extend inherited exact successor consumer through OneShell epoch; retain history, scope and authority."
       }
     ],
     "rollback": "Revert scoped successor and matching package/consumer changes together; restore prior installed sources only as an explicit user action."
