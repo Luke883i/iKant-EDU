@@ -75,12 +75,18 @@ test('GOLD g_counterfactual negative: local lesion cannot promote CONTROL',async
   assert.equal(r.result.counterfactual.paired_real_world_control,'UNAVAILABLE');
   assert.ok(!['CONTROL','FUNCTIONALLY_CONSCIOUS'].includes(r.result.counterfactual.level));
 });
-test('GOLD g_decompose: complex decision is split into bounded steps',()=>{
-  let i=understandIntent('Devo decidere se studiare o lavorare');
+test('GOLD g_decompose: complex decision is split into bounded steps',async()=>{
+  const q='Devo decidere se studiare o lavorare',i=understandIntent(q),now='2026-12-01T10:00:00Z';
   assert.equal(decomposeIntent(i).length,3);assert.equal(decomposeIntent(i,{ablate:true}).length,1);
+  const local=await turn(q,fresh(),{now});assert.equal(local.result.plan.decomposition.length,3);
+  assert.match(local.result.answer,/identificare alternative e vincoli effettivi/i);assert.match(local.result.answer,/valutare evidenze, conseguenze e impatto umano/i);assert.match(local.result.answer,/scelta provvisoria/i);
+  let wire;const provided=await turn(q,fresh(),{now,provider:async p=>{wire=structuredClone(p);return 'Candidate from local fixture';}});
+  assert.equal(wire.steps.length,3);assert.deepEqual(wire.steps,local.result.plan.decomposition);
+  for(const r of [local,provided]){assert.equal(verifyLocalTurnReceipt({...r,text:q}),true);assert.equal(r.result.permissions.material_action,false);assert.equal(r.result.evidence.verified_external,0);}
 });
-test('GOLD g_decompose negative: simple question stays one step',()=>{
-  assert.equal(decomposeIntent(understandIntent('Quanto fa?')).length,1);
+test('GOLD g_decompose negative: simple question stays one step',async()=>{
+  const q='Quanto fa?';assert.equal(decomposeIntent(understandIntent(q)).length,1);
+  const r=await turn(q,fresh(),{now:'2026-12-01T10:00:00Z'});assert.equal(r.result.plan.decomposition.length,1);assert.doesNotMatch(r.result.answer,/Per procedere, conviene/);assert.equal(verifyLocalTurnReceipt({...r,text:q}),true);
 });
 test('GOLD g_evidence: recurrence of same source cannot increase distinct support',()=>{
   let s=fresh();

@@ -10,6 +10,12 @@
     "existing_state_vault_blob": "ca9e82ce85bfe7f451c803bc6a63620d09c2b524",
     "active_state_vault_blob": "8f9a2c573f83de1a21935a9b54ac57626e2dcadd",
     "state_vault_successor_base": "2e2073e423cbb4db4fa0ea49eca68c7bf8c3ebb6",
+    "durable_export_successor": {
+      "base": "6a5020cf7e8f25a67c856be89d8d6ee9e7ac0d7a",
+      "previous": "8f9a2c573f83de1a21935a9b54ac57626e2dcadd",
+      "active": "2825ca69f1930c342f7a7c526df98a7d45f68e32",
+      "external": "BLOCKED_EXTERNAL"
+    },
     "research_history": [
       {
         "pull_request": 60,
@@ -73,7 +79,13 @@
     "active_counterfactual_revision_core_blob": "2a7205d3c2742bdf4546db04c0327fb8890cfcc0",
     "counterfactual_revision_successor_base": "220763f0860d4e75422291bb6ad2563639e6079e",
     "active_cognitive_utility_core_blob": "f96acdae2fa6444687f07a4786ae0af64e09b3c9",
-    "cognitive_utility_successor_base": "614c6e7a415cbefbed3fddb05790ac05bd1265f3"
+    "cognitive_utility_successor_base": "614c6e7a415cbefbed3fddb05790ac05bd1265f3",
+    "compact_proof_successor": {
+      "base": "5691c318f93ca48e48ac8543111d91680c01be18",
+      "previous": "9bc336ecad246b5b796473b8ca111f0d11aad192",
+      "active": "d08123039a5a51acfd9c6c7117c02140204d76b4",
+      "external": "BLOCKED_EXTERNAL"
+    }
   },
   "runtime_owner": {
     "turn": "src/core.mjs::cognitiveTurn",

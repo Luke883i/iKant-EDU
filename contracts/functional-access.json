@@ -5,7 +5,7 @@
   "base_tree": "181019f771dca38322f374bbc1d40c14a943246a",
   "oracle_blob": "8951bd3e6022bed7a8f45960c5aa065a64d11601",
   "unchanged_blobs": {
-    "src/core.mjs": "9bc336ecad246b5b796473b8ca111f0d11aad192",
+    "src/core.mjs": "d08123039a5a51acfd9c6c7117c02140204d76b4",
     "src/faculties.mjs": "bec837f37a702cab9d3764337defbc48fdd5776c"
   },
   "abstract_dod": "Authorized existing cognitive operations are accessible through one common local contract without a second writer, with source-bound handoff and explicit unsupported or external boundaries.",

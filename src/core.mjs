@@ -1499,7 +1499,7 @@ function dialogueCompositionAnswer(msg,state,now,structured=false,replay=false,u
   const value=text.length<=proofBudget?text:labels.UNKNOWN+(it?' Nessuna verita esterna attestata.':' No external truth attested.');
   if(!structured)return value;
   const supports=[...new Set(proof.map(e=>e.family))].sort(),opposes=[...new Set(contrary.map(e=>e.family))].sort();
-  return {answer:value,...(structured==='WITNESS'?{proof_path:proof.map(e=>e.a).concat(proof.length?[proof.at(-1).b]:[])}:{}),projection:{schema:'ikant-turn-epistemic-projection/1',status,model,as_of:now,
+  return {answer:value,...(structured==='WITNESS'?{proof_path:proof.map(e=>e.a).concat(proof.length?[proof.at(-1).b]:[]),proof_sources:[...new Set(proof.map(e=>e.source))].sort(),contrary_sources:[...new Set(contrary.map(e=>e.source))].sort()}:{}),projection:{schema:'ikant-turn-epistemic-projection/1',status,model,as_of:now,
     query_sha256:sha(msg),proof_answer_sha256:sha(value),answer_sha256:sha(value),support_count:supports.length,contrary_count:opposes.length,stale_count:new Set(stale.map(e=>e.family)).size,
     source_count:new Set([...supports,...opposes]).size,authority:0,external_truth:false}};
  };
@@ -1578,7 +1578,7 @@ function validEpistemicProjection(p){
 function validCounterfactualRevision(p){
  const c=p.counterfactual_revision;
  return !!c&&Object.keys(c).sort().join('|')==='authority|external_truth|extra_proofs|family_sha256|outcome|schema'&&
-  (c.schema==='ikant-counterfactual-epistemic-revision/1'||c.schema==='ikant-counterfactual-epistemic-revision/2'&&['DERIVED','CONTESTED'].includes(c.outcome))&&SOURCE_FINGERPRINT.test(c.family_sha256)&&
+  (c.schema==='ikant-counterfactual-epistemic-revision/1'||['ikant-counterfactual-epistemic-revision/2','ikant-counterfactual-epistemic-revision/3'].includes(c.schema)&&['DERIVED','CONTESTED'].includes(c.outcome))&&SOURCE_FINGERPRINT.test(c.family_sha256)&&
   ['DERIVED','UNKNOWN','CONTESTED','NOT_QUALIFIABLE'].includes(c.outcome)&&c.authority===0&&c.external_truth===false&&
   c.extra_proofs===(c.outcome==='NOT_QUALIFIABLE'?0:1)&&(c.extra_proofs===0||p.status==='DERIVED');
 }
@@ -1640,10 +1640,13 @@ function scopedDialogueDecision(text,state,now,replay=false,allowNatural=true,re
    const outcome=after??'NOT_QUALIFIABLE';
    const notes=it?{DERIVED:'Senza la famiglia fonte, la derivazione resta supportata.',UNKNOWN:'Senza la famiglia fonte, il supporto non e stabilito; questo non significa falsita.',CONTESTED:'Senza la famiglia fonte, la conclusione risulta contestata; il supporto non e stabilito.',NOT_QUALIFIABLE:'La verifica controfattuale non e qualificabile con queste evidenze.'}:{DERIVED:'Without the source family, the derivation remains supported.',UNKNOWN:'Without the source family, support is not established; this does not mean falsity.',CONTESTED:'Without the source family, the conclusion is contested; clean support is not established.',NOT_QUALIFIABLE:'The counterfactual cannot be qualified with this evidence.'};
    const ordinary=base.answer+' '+notes[outcome]+(it?' Nessuna fonte e stata realmente revocata.':' No source was actually revoked.');
-   const witness=revisionScope.witness&&residual&&['DERIVED','CONTESTED'].includes(outcome)?(it?' Prova ipotetica: ':' Hypothetical proof: ')+residual.answer+(it?' Percorso: ':' Path: ')+residual.proof_path.join(' -> ')+'.':'';
+   const compact=revisionScope.witness&&revisionScope.compact===true&&residual&&['DERIVED','CONTESTED'].includes(outcome);
+   // Same attributed residual evidence; status is already explicit in notes.
+   const compactWitness=compact?(it?' Fonti residue attribuite: ':' Residual sources: ')+residual.proof_sources.join(', ')+'.'+(residual.contrary_sources.length?(it?' Fonti contrarie: ':' Contrary sources: ')+residual.contrary_sources.join(', ')+'.':'')+(it?' Percorso: ':' Path: ')+residual.proof_path.join(' -> ')+'.':'';
+   const witness=revisionScope.witness&&residual&&['DERIVED','CONTESTED'].includes(outcome)?(compact?compactWitness:(it?' Prova ipotetica: ':' Hypothetical proof: ')+residual.answer+(it?' Percorso: ':' Path: ')+residual.proof_path.join(' -> ')+'.'):'';
    const include=!!witness&&ordinary.length+witness.length<=MAX_IKANT_RESPONSE_UTF16-1600;
    const answer=ordinary+(include?witness:'');
-   const counterfactual_revision={schema:include?'ikant-counterfactual-epistemic-revision/2':'ikant-counterfactual-epistemic-revision/1',family_sha256:fingerprint,outcome,extra_proofs:after===null?0:1,authority:0,external_truth:false};
+   const counterfactual_revision={schema:include?(compact?'ikant-counterfactual-epistemic-revision/3':'ikant-counterfactual-epistemic-revision/2'):'ikant-counterfactual-epistemic-revision/1',family_sha256:fingerprint,outcome,extra_proofs:after===null?0:1,authority:0,external_truth:false};
    return {answer,projection:{...base.projection,query_sha256:sha(text),proof_answer_sha256:sha(answer),answer_sha256:sha(answer),counterfactual_revision}};
   }
  }
@@ -2002,7 +2005,7 @@ export async function cognitiveTurn({text,state=null,principal='local',session='
   if(dialogueLearned)Object.assign(next,dialogueLearned.state);
   const cognitionMode=cognitionExperimentMode();
   const coherent=documentationAnswer===null&&process.env.IKANT_COGNITION_MODE!=='LEGACY'&&(cognitionMode!=='LEGACY'||dialogueEnabled);
-  const revisionScope=cognitionMode==='COMPLETE'&&dialogueEnabled&&process.env.IKANT_EPISTEMIC_REVISION_MODE==='ON'&&remember!==true?{principal,session,witness:process.env.IKANT_COGNITIVE_UTILITY_MODE==='ON'}:null;
+  const revisionScope=cognitionMode==='COMPLETE'&&dialogueEnabled&&process.env.IKANT_EPISTEMIC_REVISION_MODE==='ON'&&remember!==true?{principal,session,witness:process.env.IKANT_COGNITIVE_UTILITY_MODE==='ON',compact:true}:null;
   const scoped=coherent&&!perception.present&&feedback===null?scopedDialogueDecision(msg,next,now,false,dialogueEnabled,revisionScope):null;
   const epistemicProjection=scoped?.projection??null;
   const attention=retrieveGraph(next,epistemicProjection?.counterfactual_revision?revisionRequest(intent.original)?.[1]??intent.original:intent.original);
@@ -2104,7 +2107,7 @@ export function verifyLocalTurnReceipt({state,result,text,media=null,principal='
   if (!validateCognitiveIntegration(result?.integration) || !validateCentralCoherence(result?.central_coherence))return false;
   const p=result.integration.epistemic_projection;
   if(p){
-   const revisionScope=p.counterfactual_revision?{principal,session,witness:p.counterfactual_revision.schema==='ikant-counterfactual-epistemic-revision/2'}:null;
+   const revisionScope=p.counterfactual_revision?{principal,session,witness:['ikant-counterfactual-epistemic-revision/2','ikant-counterfactual-epistemic-revision/3'].includes(p.counterfactual_revision.schema),compact:p.counterfactual_revision.schema==='ikant-counterfactual-epistemic-revision/3'}:null;
    if(revisionScope&&(result.provider_executed!==false||result.memory?.opt_in_requested!==false||result.integration.cognition_policy?.mode!=='COMPLETE'))return false;
    const replay=scopedDialogueDecision(ensureText(text),state,p.as_of,true,true,revisionScope);
    if(!replay)return false;

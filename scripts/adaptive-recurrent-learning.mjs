@@ -10,7 +10,7 @@ const stateDigest=x=>bytesSha(JSON.stringify(x,(k,v)=>v&&!Array.isArray(v)&&type
 const lastObservation=r=>r.history.findLast(e=>e.type==='OBSERVATION');
 const checkpointBound=(report,state)=>{const last=lastObservation(report);return !!last&&state?.scope===report.scope&&state.seq===last.actual.receipt.seq&&stateDigest(state)===last.actual.receipt.state_sha256;};
 const must=(v,e)=>{if(!v)throw Error(e);};
-const pin='c22d9b7cc7736f980c2388a1d382d7e28fe2c4c1';
+const pin='af2eb206a02d3669886960b6b29d0655d0f1a2f8';
 const own=bytesSha(readFileSync(new URL(import.meta.url)));
 function sources(){must(bytesSha(readFileSync(new URL(import.meta.url)))===own,'LEARNING_SOURCE_DRIFT');const b=readFileSync(new URL('./adaptive-local-adoption.mjs',import.meta.url));must(createHash('sha1').update('blob '+b.length+'\0').update(b).digest('hex')===pin,'LEARNING_ADOPTION_DRIFT');}
 const statuses={en:{DERIVED:'In the stated model a supported derivation exists.',UNKNOWN:'The stated evidence does not determine the conclusion.',CONTESTED:'In the stated model the conclusion is contested.'},it:{DERIVED:'Nel modello dichiarato esiste una derivazione supportata.',UNKNOWN:'Le evidenze dichiarate non determinano la conclusione.',CONTESTED:'Nel modello dichiarato la conclusione e contestata.'}};
@@ -208,14 +208,25 @@ export function deriveGroundedTask(spec,state,asOf){
   for(const e of c.supports){must(e.sourceType==='user'&&/^[a-f0-9]{64}$/.test(e.sourceFingerprint??'')&&e.familyKey==='sha256:'+e.sourceFingerprint&&(e.expiresAt==null)&&(e.observedAt==null||Number.isFinite(Date.parse(e.observedAt))&&Date.parse(e.observedAt)<=time)&&!(state.revokedSourceFingerprints??[]).includes(e.sourceFingerprint)&&!(state.revokedSourceAliases??[]).includes(e.key),'GROUND_UNSUPPORTED_SOURCE');edges.push({a:p[2],b:p[4],relation:({'depends on':'DEPENDS_ON','constrains':'CONSTRAINS','is part of':'PART_OF'})[p[3]],family:e.sourceFingerprint});}
  }
  must(edges.length<=128&&(state.revokedSourceFingerprints??[]).length<256&&(state.revokedSourceAliases??[]).length<384,'GROUND_BUDGET');
- // Independent exhaustive simple-path enumeration, not the native BFS.
- function solve(es){let best=[],limit=0;function visit(path){must(++limit<=4096,'GROUND_SEARCH_BUDGET');if(path.at(-1)===to){if(!best.length||path.length<best[0].length)best=[path];else if(path.length===best[0].length)best.push(path);return;}if(best.length&&path.length>=best[0].length)return;const next=new Set(es.filter(e=>e.a===path.at(-1)&&(path.length===1?e.relation==='DEPENDS_ON':['DEPENDS_ON',relation].includes(e.relation))).map(e=>e.b));for(const b of next)if(!path.includes(b))visit([...path,b]);}visit([from]);return best;}
- const base=solve(edges),residual=base.length&&edges.some(e=>e.family===family)?solve(edges.filter(e=>e.family!==family)):null;
- const outcome=residual===null?'NOT_QUALIFIABLE':residual.length?'DERIVED':'UNKNOWN';
- const needsPath=spec.proofRequired&&outcome==='DERIVED';must(!needsPath||residual.length===1&&residual[0].length<=16,'GROUND_AMBIGUOUS_PROOF');
- const expected={status:base.length?'DERIVED':'UNKNOWN',outcome,path:needsPath?residual[0]:null};
+ // Count shortest vertex paths, not all simple paths. Parallel supports do
+ // not multiply a vertex path. Distances form an acyclic counting order;
+ // first-hop licensing and the exact ambiguity witness remain unchanged.
+ function solve(es){
+  const adj=new Map();for(const e of es){if(e.a===from?e.relation!=='DEPENDS_ON':!['DEPENDS_ON',relation].includes(e.relation))continue;let next=adj.get(e.a);if(!next){next=new Set();adj.set(e.a,next);}next.add(e.b);}
+  const q=[from],dist=new Map([[from,0]]),count=new Map([[from,1n]]),parent=new Map();
+  for(let i=0;i<q.length;i++){const a=q[i],d=dist.get(a);if(dist.has(to)&&d>=dist.get(to))break;
+   for(const b of adj.get(a)??[]){if(!dist.has(b)){dist.set(b,d+1);count.set(b,count.get(a));parent.set(b,a);q.push(b);}else if(dist.get(b)===d+1)count.set(b,count.get(b)+count.get(a));}
+  }
+  const n=count.get(to)??0n;must(n<=4096n,'GROUND_SEARCH_BUDGET');
+  let path=null;if(n===1n){path=[to];while(path[0]!==from)path.unshift(parent.get(path[0]));}
+  return {count:Number(n),path};
+ }
+ const base=solve(edges),residual=base.count&&edges.some(e=>e.family===family)?solve(edges.filter(e=>e.family!==family)):null;
+ const outcome=residual===null?'NOT_QUALIFIABLE':residual.count?'DERIVED':'UNKNOWN';
+ const needsPath=spec.proofRequired&&outcome==='DERIVED';must(!needsPath||residual.count===1&&residual.path.length<=16,'GROUND_AMBIGUOUS_PROOF');
+ const expected={status:base.count?'DERIVED':'UNKNOWN',outcome,path:needsPath?residual.path:null};
  const {proofRequired,...rest}=spec,task=plan([{...rest,expected}],[],[])[0];
- return {task,witness:{schema:'ikant-grounded-criterion/1',scope:state.scope,state_sha256:stateDigest(state),as_of:asOf,edge_sha256:sha(edges),base_paths:base.length,residual_paths:residual?.length??null,proofRequired,authority:0,external:'BLOCKED_EXTERNAL'}};
+ return {task,witness:{schema:'ikant-grounded-criterion/1',scope:state.scope,state_sha256:stateDigest(state),as_of:asOf,edge_sha256:sha(edges),base_paths:base.count,residual_paths:residual?.count??null,proofRequired,authority:0,external:'BLOCKED_EXTERNAL'}};
 }
 
 function validGrounding(g,planned,scope){

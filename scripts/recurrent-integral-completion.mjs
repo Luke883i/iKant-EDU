@@ -38,8 +38,11 @@ function activeCompletionPin(path,value){
  must(t.source_base_sha==='9e82609f8c7a60e8e5712415169b9a57914ebd6a'&&t.external_release==='BLOCKED_EXTERNAL'&&row.previous_active_blob_sha===value&&git('rev-parse',t.source_base_sha+':'+path)===value,'HISTORICAL_PIN_'+path);
  const latest=json('contracts/repository-simplification-decisions.json').runtime_consolidation_source_transitions;
  const successor=latest?.files.find(x=>x.path===path);
- if(successor){must(latest.source_base_sha==='395c4a807e15a895cc16ed2b5cd49356bb06d528'&&latest.external_release==='BLOCKED_EXTERNAL'&&successor.previous_active_blob_sha===row.allowed_blob_sha&&git('rev-parse',latest.source_base_sha+':'+path)===row.allowed_blob_sha,'RUNTIME_SUCCESSOR_'+path);return successor.allowed_blob_sha;}
- return row.allowed_blob_sha;
+ let active=row.allowed_blob_sha;
+ if(successor){must(latest.source_base_sha==='395c4a807e15a895cc16ed2b5cd49356bb06d528'&&latest.external_release==='BLOCKED_EXTERNAL'&&successor.previous_active_blob_sha===row.allowed_blob_sha&&git('rev-parse',latest.source_base_sha+':'+path)===row.allowed_blob_sha,'RUNTIME_SUCCESSOR_'+path);active=successor.allowed_blob_sha;}
+ const q=json('contracts/repository-simplification-decisions.json').durable_export_source_transitions;const next=q?.files.find(x=>x.path===path);
+ if(next){must(q.source_base_sha==='eb5c64a4317c0e8f5d89cd960f5813a5e3633bd7'&&q.external_release==='BLOCKED_EXTERNAL'&&next.previous_active_blob_sha===active&&git('rev-parse',q.source_base_sha+':'+path)===active,'CURRENT_SUCCESSOR_'+path);active=next.allowed_blob_sha;}
+ return active;
 }
 export const protocolDigest=p=>sha(JSON.stringify(stable(p)));
 export function verifyCompletionContract(c=loadCompletion()){

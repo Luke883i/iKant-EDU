@@ -172,8 +172,8 @@ test('Gold native: bilingual residual proof and historical receipt continuity',(
  for(const it of [false,true])for(let n=0;n<4;n++)for(const row of cases){
   const f=fixture(row,n,it);delete process.env[keys[5]];const prior=await run(f);process.env[keys[5]]='ON';const x=await run(f);
   assert.deepEqual(x.state,prior.state);assert.deepEqual(x.result.central_coherence.bounded_computation,prior.result.central_coherence.bounded_computation);
-  const marker=it?' Prova ipotetica: ':' Hypothetical proof: ',show=['DERIVED','CONTESTED'].includes(f.outcome);
-  assert.equal(revision(x).schema,'ikant-counterfactual-epistemic-revision/'+(show?'2':'1'));
+  const marker=it?' Fonti residue attribuite: ':' Residual sources: ',show=['DERIVED','CONTESTED'].includes(f.outcome);
+  assert.equal(revision(x).schema,'ikant-counterfactual-epistemic-revision/'+(show?'3':'1'));
   assert.equal(x.result.answer.includes(marker),show);
   if(show){const residual=x.result.answer.split(marker)[1];const support=f.id==='irrelevant'?['s0','s1']:['s2','s3'];for(const id of support)assert.ok(residual.includes(':'+id));assert.ok(!residual.includes(':'+(f.id==='irrelevant'?'s2':'s0')));if(f.outcome==='CONTESTED')assert.ok(residual.includes(':s4'));assert.ok(residual.includes('a'+n+' -> '+(f.id==='irrelevant'?'b':'c')+n+' -> z'+n));}
   else assert.equal(x.result.answer,prior.result.answer);
@@ -211,10 +211,10 @@ test('Gold physical: reuse existing lesion and proof counts, reject new adversar
  ['preablated-forged','d.nonmode_effects=preablated||!comparable?[]:',"d.nonmode_effects=preablated?['RELATIONS']:!comparable?[]:"],
  ['preablated-equivalent','d.nonmode_effects=preablated||!comparable?[]:','d.nonmode_effects=!comparable?[]:'],
  ['admission',"utilityDiagnostic:cognitionMode==='COMPLETE'&&process.env.IKANT_COGNITIVE_UTILITY_MODE==='ON'",'utilityDiagnostic:true'],
- ['wrong-witness','+residual.answer+','+base.answer+'],
- ['wrong-path',"residual.proof_path.join(' -> ')","'invented'"],
+ ['wrong-witness',"+residual.proof_sources.join(', ')+","+'user:wrong'+"],
+ ['wrong-path',"+residual.proof_path.join(' -> ')+'.':'';","+'invented'+'.':'';"],
  ['omit-witness',"const answer=ordinary+(include?witness:'');","const answer=ordinary;"],
- ['replay-witness',"witness:p.counterfactual_revision.schema==='ikant-counterfactual-epistemic-revision/2'","witness:false"],
+ ['replay-witness',"witness:['ikant-counterfactual-epistemic-revision/2','ikant-counterfactual-epistemic-revision/3'].includes(p.counterfactual_revision.schema)","witness:false"],
  ['instrument','function dialogueCompositionAnswer(msg,state,now,structured=false,replay=false,unresolvedReference=false){','function dialogueCompositionAnswer(msg,state,now,structured=false,replay=false,unresolvedReference=false){ globalThis.__ikantRevisionProofCalls=(globalThis.__ikantRevisionProofCalls??0)+1;']
  ];
  function launch(variant,count=false){const env={...process.env};delete env.NODE_TEST_CONTEXT;delete env.IKANT_REVISION_TEST_CORE;delete env.IKANT_REVISION_COUNT;if(variant)env.IKANT_REVISION_TEST_CORE=pathToFileURL(variant).href;if(count)env.IKANT_REVISION_COUNT='1';return spawnSync(process.execPath,['--test','--test-name-pattern=^Gold native',fileURLToPath(import.meta.url)],{cwd:ROOT,encoding:'utf8',timeout:90000,maxBuffer:2**21,env});}
@@ -244,4 +244,26 @@ test('Gold native: bounded residual proof never overflows or creates an extra pr
  }
  const query='In transitive model lab, does start depend on end?',f={state,text:request(query,family),principal:'local',session:'default',fingerprint:family,before:'DERIVED',outcome:'DERIVED',it:false};
  const prior=await run(f);process.env[keys[5]]='ON';const x=await run(f);assert.equal(revision(x).schema,'ikant-counterfactual-epistemic-revision/1');assert.equal(x.result.answer,prior.result.answer);assert.deepEqual(x.state,prior.state);
+}));
+
+// The predecessor is a Git witness, not a reconstruction from the new formatter.
+test('Compact residual proof: native predecessor replay, scored consumer, no new authority',()=>profile(async()=>{
+ const p=join(ROOT,'src','.compact-predecessor-'+process.pid+'.mjs');
+ const {scoreSynthesisTurn}=await import('../scripts/adaptive-strategy-synthesis.mjs');
+ const prior=execFileSync('git',['show','5691c318f93ca48e48ac8543111d91680c01be18:src/core.mjs'],{cwd:ROOT});
+ try{writeFileSync(p,prior,{flag:'wx'});const old=await import(pathToFileURL(p));
+  for(const it of [false,true])for(const row of cases){
+   const f=fixture(row,7,it),args={state:f.state,text:f.text,principal:f.principal,session:f.session,now:NOW,remember:false};
+   process.env[keys[5]]='OFF';const v1=await old.cognitiveTurn(args);
+   process.env[keys[5]]='ON';const v2=await old.cognitiveTurn(args),v3=await run(f);
+   const proof=['DERIVED','CONTESTED'].includes(f.outcome),expected={status:f.before,outcome:f.outcome,path:proof?['a7',f.id==='irrelevant'?'b7':'c7','z7']:null};
+   const criterion={language:it?'it':'en',expected};
+   assert.deepEqual(v3.state,v2.state);assert.deepEqual(v3.result.permissions,v2.result.permissions);
+   assert.equal(core.verifyLocalTurnReceipt({...v1,text:f.text}),true);assert.equal(core.verifyLocalTurnReceipt({...v2,text:f.text}),true);
+   assert.equal(scoreSynthesisTurn(criterion,v2).correct,true);assert.equal(scoreSynthesisTurn(criterion,v3).correct,true);
+   if(proof){assert.equal(revision(v2).schema,'ikant-counterfactual-epistemic-revision/2');assert.equal(revision(v3).schema,'ikant-counterfactual-epistemic-revision/3');assert.ok(Buffer.byteLength(v3.result.answer)<Buffer.byteLength(v2.result.answer));
+    const forged=structuredClone(v3);revision(forged).schema=revision(v2).schema;assert.equal(core.verifyLocalTurnReceipt({...forged,text:f.text}),false);
+   }else assert.deepEqual(v3,v2);
+  }
+ }finally{unlinkSync(p);}
 }));

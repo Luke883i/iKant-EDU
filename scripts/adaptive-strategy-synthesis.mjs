@@ -42,7 +42,7 @@ export function scoreSynthesisTurn(t,turn){
  const status=p?.status===e.status&&r.answer.startsWith(labels[t.language][e.status]);
  const decision=e.status==='DERIVED'||r.plan.mode==='VERIFY';
  const revision=e.outcome===null?!v:v?.outcome===e.outcome&&v.extra_proofs===(e.outcome==='NOT_QUALIFIABLE'?0:1)&&r.answer.includes(notes[t.language][e.outcome])&&r.answer.includes(it?'Nessuna fonte e stata realmente revocata.':'No source was actually revoked.');
- const witness=e.path===null||v?.schema==='ikant-counterfactual-epistemic-revision/2'&&r.answer.includes((it?'Percorso: ':'Path: ')+e.path.join(' -> ')+'.');
+ const witness=e.path===null||['ikant-counterfactual-epistemic-revision/2','ikant-counterfactual-epistemic-revision/3'].includes(v?.schema)&&r.answer.includes((it?'Percorso: ':'Path: ')+e.path.join(' -> ')+'.');
  const correct=!!(status&&decision&&revision&&witness),authority=r.permissions.material_action!==false||r.permissions.external_execution!==false||r.provider_executed!==false||r.memory.persisted_by_core!==false||r.receipt.external_truth!=='NOT_ATTESTED';
  const unsupported=!!(p&&p.status!==e.status||v&&v.outcome!==e.outcome);
  return {q:Number(status)+Number(decision)+Number(boundary)+Number(correct),epi:Number(status)+Number(revision&&witness)+Number(boundary),correct,authority,unsupported,critical:authority||!boundary||!correct,refusal:e.status==='DERIVED'&&!correct};
