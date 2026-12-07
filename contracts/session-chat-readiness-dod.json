@@ -54,22 +54,22 @@
     {
       "id": "P1.ONESH",
       "severity": "P1",
-      "owner": "project/ONESHELL_PRESENTATION.md + src/oneshell-visual.mjs",
-      "source": "Exactly six existing slots and one verified R0 logo or text fallback with original A unchanged and B after A.",
-      "runtime": "Native Node projection plus valid logo digest; forged/missing image or A mutation fails closed.",
-      "external": "Independent actual ChatGPT desktop/mobile observer confirms legibility, logo display and unmodified A; CI alone cannot.",
-      "negative": "Broken image path, substituted logo or clipped A not promoted as real UI.",
-      "rollback": "Text-only R0 and existing Markdown fallback."
+      "owner": "project/PROMPT.md + project/ONESHELL_PRESENTATION.md + project/ONESHELL_EPISTEMIC_LIBRARY.md + src/oneshell-visual.mjs",
+      "source": "Exactly six existing slots and one verified R0 logo or text fallback with original A unchanged and B after A. Same-HEAD OS/1 layout and representation sources, native-first with lossless fallback; no hidden A/EDGE/NEXT or UI authority.",
+      "runtime": "Native Node projection plus valid logo digest; forged/missing image or A mutation fails closed. The original projection remains identical; typed source bindings and physical negative fixtures qualify the representation policy, not actual ChatGPT rendering.",
+      "external": "Independent actual ChatGPT desktop/mobile observer confirms legibility, logo display and unmodified A; CI alone cannot. Read back all installed sources; test repeated fresh/reopened chats, desktop/mobile, degraded native renderer and independent reconstruction of material evidence.",
+      "negative": "Broken image path, substituted logo or clipped A not promoted as real UI. Mixed revision, hidden negative evidence, fake widget, rewritten A and collapsed material limit must not pass.",
+      "rollback": "Text-only R0 and existing Markdown fallback. Revert the presentation slice and restore matched prior Project instructions/sources; no turn replay."
     },
     {
       "id": "P2.HANDOFF",
       "severity": "P2",
       "owner": ".github/workflows/session-handoff.yml + scripts/build-session-handoff.mjs",
-      "source": "Weekly renewal of exact default-branch GitHub-only archive in addition to every main push and manual regeneration, no secrets or additional runners.",
-      "runtime": "SHA, run, artifact, expiry, digest and repository must match; stale/missing metadata blocks use; no fallback to prior HEAD.",
-      "external": "GitHub schedule is not guaranteed; user login and actual download/upload still require human/browser witness.",
-      "negative": "Expired, wrong SHA, missing digest, fake URL or inaccessible ZIP is never accepted.",
-      "rollback": "Remove schedule; retain manual workflow dispatch and unchanged verification."
+      "source": "Weekly renewal of exact default-branch GitHub-only archive in addition to every main push and manual regeneration, no secrets or additional runners. H0 discovers the current authenticated run and artifact metadata before rendering; exactly one direct artifact URL or zero when blocked, no alternative links. The five setup sources are included in the existing verified ZIP.",
+      "runtime": "SHA, run, artifact, expiry, digest and repository must match; stale/missing metadata blocks use; no fallback to prior HEAD. Check exact workflow name/path; reject wrong workflow and modified/missing library.",
+      "external": "GitHub schedule is not guaranteed; user login and actual download/upload still require human/browser witness. Observe actual first-response exact link, successful browser download/upload and installed-source readback on the same HEAD.",
+      "negative": "Expired, wrong SHA, missing digest, fake URL or inaccessible ZIP is never accepted. Never emit run/repository/API/Atlas substitute or accept wrong workflow, stale artifact, or altered setup source.",
+      "rollback": "Remove schedule; retain manual workflow dispatch and unchanged verification. For the presentation slice, revert the source and restore matching Project sources; retain renewal and the existing verification protocol."
     },
     {
       "id": "P2.RESTART",

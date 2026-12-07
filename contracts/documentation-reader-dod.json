@@ -557,14 +557,14 @@
       "contracts/adaptive-strategy-reassessment.json": "984799fdde1192180180d3b3f145eee6960f8cb2",
       "contracts/cognitive-foundations-qualification.json": "c0fabb7b217b4ef7cb63ffbbe321e7a6a9d29816",
       "docs/DIARIO_EPISTEMIC_SUPERIORITY.md": "b41fd4e57a876776ada1550bbbf25501a6f0dd2c",
-      "docs/DOCUMENTATION_REGISTER.md": "ccfd29ebab05ee4b9cf984ca54cc49d8f3965e91",
+      "docs/DOCUMENTATION_REGISTER.md": "dcbd0371a1a8fbac67ea40a6887d623d89a14352",
       "docs/FOCUS_SHADOW_ASSURANCE.md": "f4f5f5907f2234b40817ef90d535f4278f381904",
       "docs/INDEX.md": "3a71294a814f53dfe5690fff0a05998214f6f50e",
       "docs/S2APLUS_COMPETITIVE_EVALUATION.md": "0d927979fea734e9bd3ca4dd4856429478464946",
       "docs/S2_NEUROSCIENCE_TRANSLATION.md": "bae7420acdc7295b8c48bebab60bfe79900c34a0",
       "docs/SELF_LENS_FOCUS_EXPERIMENT.md": "d38b3e1a1e740ffc4082497d8dda0d5008b280e6",
       "ontology.json": "d95e07312293bd8c35d6d73274ccc359e93234e5",
-      "project/PROMPT.md": "b84a735ea7222fb495ce5c5b8691235954b8c872",
+      "project/PROMPT.md": "d04ec9a7aafcbf0ca9083de03b730a2ebf170943",
       "scripts/adaptive-local-adoption.mjs": "9498862be0b72642a4b98b85962f8f419d219bbc",
       "scripts/adaptive-recurrent-learning.mjs": "1b95db96834e5e4bd100d050c62b7ca42f72ad05",
       "src/core.mjs": "9bc336ecad246b5b796473b8ca111f0d11aad192",
@@ -577,7 +577,10 @@
       "test/pr3-session-chat.test.mjs": "945a83a39531c519eef1785382b5685c21f2c3d3",
       "test/session-transaction-recovery.test.mjs": "ee61a78a37d64845295c3af5e13e01f0c2b56616",
       "test/session-host-ingress.test.mjs": "9b26f959c22a039ebfa8f0acdfc3fbca2e26d084",
-      "docs/ROADMAP.md": "96cee3a8de01389159dd95f55a20068ce4d4495b"
+      "docs/ROADMAP.md": "96cee3a8de01389159dd95f55a20068ce4d4495b",
+      "project/ONESHELL_PRESENTATION.md": "aadbb545f58ceaec702bff04bf592f12606970ac",
+      "project/ONESHELL_EPISTEMIC_LIBRARY.md": "89e18bf81cae8d1e03bddeaedb1b1bbfd124b7e3",
+      "project/INSTALL_SESSION_CHAT.md": "8fe4a97fc5666bef9cdeb89873909b77b46372f3"
     },
     "source_snapshot": {
       "head": "4874dd61597d1ca70e28f6b622dbb7b1f1f2c355",

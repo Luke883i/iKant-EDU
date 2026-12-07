@@ -20,7 +20,7 @@ VERIFIER_PATH = "scripts/verify-session-handoff.py"
 BRAND_PATH = "assets/branding/ikant-oneshell.png"
 BRAND_TITLE = "iKant OneShell"
 SETUP_FILES = {
-    "project/PROMPT.md", "project/ONESHELL_PRESENTATION.md",
+    "project/PROMPT.md", "project/ONESHELL_PRESENTATION.md", "project/ONESHELL_EPISTEMIC_LIBRARY.md",
     "project/COGNITIVE_BACKLOG_PRESENTATION.md", "project/INSTALL_SESSION_CHAT.md",
 }
 

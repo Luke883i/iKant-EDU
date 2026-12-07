@@ -16,7 +16,7 @@ export const VERIFIER_PATH='scripts/verify-session-handoff.py';
 export const BRAND_PATH=ONESHELL_BRAND.logo_path;
 // Installation materials are verified as data, never executed as runtime owners.
 export const SETUP_FILES=Object.freeze([
- 'project/PROMPT.md','project/ONESHELL_PRESENTATION.md',
+ 'project/PROMPT.md','project/ONESHELL_PRESENTATION.md','project/ONESHELL_EPISTEMIC_LIBRARY.md',
  'project/COGNITIVE_BACKLOG_PRESENTATION.md','project/INSTALL_SESSION_CHAT.md'
 ]);
 const REG_SHA=/^[a-f0-9]{40}$/;
@@ -159,6 +159,7 @@ export function verifiedArtifactLink({run,artifact,pinnedHead,asOf=new Date().to
  if(typeof pinnedHead!=='string'||!REG_SHA.test(pinnedHead)||
    !Number.isFinite(Date.parse(asOf))||!safeId(run?.id)||!safeId(artifact?.id)||
    run.repository?.full_name!==REPOSITORY||
+   run.name!=='Conversation Handoff Package'||run.path!=='.github/workflows/session-handoff.yml'||
    run.head_sha!==pinnedHead||run.status!=='completed'||run.conclusion!=='success'||
    artifact.name!=='ikant-session-'+pinnedHead||
    artifact.workflow_run?.id!==run.id||

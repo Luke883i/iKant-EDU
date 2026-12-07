@@ -41,14 +41,14 @@ export function verifyK2H(c=json('contracts/k2-handoff-closure-dod.json'),roadma
   for(const i of g.needs??[])if(!c.intermediate?.some(x=>x.id===i))failures.push('K2H_UNOWNED_GLOBAL_LEAF:'+i);
  failures.push(...verifyLocalDeliveryOverlay(roadmap));
  const guide=read('project/INSTALL_SESSION_CHAT.md'),prompt=read('project/PROMPT.md');
- if(!guide.includes('27 regular file entries')||!guide.includes('20 pinned Node/runtime dependency files')||guide.includes('(**20 regular file entries**)')||!guide.includes('project/PROMPT.md')||
+ if(!guide.includes('28 regular file entries')||!guide.includes('20 pinned Node/runtime dependency files')||guide.includes('(**20 regular file entries**)')||!guide.includes('project/PROMPT.md')||
     !guide.includes('k2_command')||!guide.includes('not a native chat interception'))
   failures.push('K2H_GUIDANCE_OBSOLETE');
  if(!prompt.includes('K2 lane: use verified')||!prompt.includes('no OneShell A')||
    !prompt.includes('only a human-requested command'))
   failures.push('K2H_PROMPT_DISPATCH_GAP');
  const build=read('scripts/build-session-handoff.mjs'),verify=read('scripts/verify-session-handoff.py');
- for(const p of ['project/PROMPT.md','project/ONESHELL_PRESENTATION.md','project/COGNITIVE_BACKLOG_PRESENTATION.md','project/INSTALL_SESSION_CHAT.md']){
+ for(const p of ['project/PROMPT.md','project/ONESHELL_PRESENTATION.md','project/ONESHELL_EPISTEMIC_LIBRARY.md','project/COGNITIVE_BACKLOG_PRESENTATION.md','project/INSTALL_SESSION_CHAT.md']){
   if(!build.includes("'"+p+"'")||!verify.includes('"'+p+'"'))
    failures.push('K2H_SETUP_MISSING:'+p);
  }

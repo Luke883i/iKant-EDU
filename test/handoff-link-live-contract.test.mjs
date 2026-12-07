@@ -10,7 +10,7 @@ const prompt=read('project/PROMPT.md');
 const guide=read('project/INSTALL_SESSION_CHAT.md');
 const workflow=read('.github/workflows/session-handoff.yml');
 const HEAD='a'.repeat(40),REPO='Luke883i/iKant-EDU';
-const run={id:45882400136,repository:{full_name:REPO},head_sha:HEAD,status:'completed',conclusion:'success'};
+const run={id:45882400136,name:'Conversation Handoff Package',path:'.github/workflows/session-handoff.yml',repository:{full_name:REPO},head_sha:HEAD,status:'completed',conclusion:'success'};
 const artifact={id:400001,name:`ikant-session-${HEAD}`,expired:false,expires_at:'2026-12-11T00:00:00Z',digest:'sha256:'+'e'.repeat(64),workflow_run:{id:run.id,head_sha:HEAD}};
 const opts={run,artifact,pinnedHead:HEAD,asOf:'2026-11-26T20:20:00Z'};
 
@@ -21,13 +21,13 @@ function requiredContract(p,g,w){
   'ikant-session-<HEAD>','independent SHA-256','artifact-url',
   '/actions/runs/<run_id>/artifacts/<artifact_id>','Expose observed clickable',
   'GitHub login','browser access NOT_ATTESTED','DIRECT_LINK_NOT_ATTESTED',
-  'HANDOFF_UNAVAILABLE','no old link','Do not invent rendering, authority, links or native delivery','Ask for one ZIP',
+  'HANDOFF_UNAVAILABLE','H0 ONLY ONE LINK: exact artifact; never run, repo, API or Atlas URL','no old link','Do not invent rendering, authority, links or native delivery','Ask for one ZIP',
   'BEFORE extracting or executing','Missing digest or failed check','HOST_METHOD_ONLY','SOURCE_FILES'])
    assert.ok(p.toLowerCase().includes(anchor.toLowerCase()),'prompt missing '+anchor);
  for(const anchor of ['current `main` HEAD','expired === false','CANDIDATE_TEST',
   'matching workflow run ID and HEAD','GITHUB_LOGIN_REQUIRED',
   'DIRECT_LINK_NOT_ATTESTED','HANDOFF_UNAVAILABLE','before any uploaded code runs',
-  'https://github.com/Luke883i/iKant-EDU/actions/runs/<real_run_id>'])
+  'H0 admits exactly one verified artifact link or none'])
    assert.ok(g.includes(anchor),'guide missing '+anchor);
  assert.match(w,/retention-days:\s*14/);
  assert.match(w,/outputs\.artifact-url/);
@@ -39,7 +39,8 @@ test('H0 host discovers fresh SHA-bound ZIP link first; no permanent URL or fabr
  requiredContract(prompt,guide,workflow);
  assert.match(prompt,/unverified ZIP -> H1 even with link request/);
  assert.match(prompt,/live `ikant-session-<HEAD>`.*expiry/);
- assert.match(prompt,/Otherwise real SUCCESS run link/);
+ assert.match(prompt,/H0 ONLY ONE LINK: exact artifact; never run, repo, API or Atlas URL/);
+ assert.match(guide,/show \*\*zero links\*\*/);
  assert.match(guide,/do \*\*not\*\* manufacture the `\/artifacts\/<id>` URL/);
 });
 
@@ -52,6 +53,7 @@ test('H0 negative text mutants must break the host discovery contract',()=>{
   prompt.replace('DIRECT_LINK_NOT_ATTESTED','DIRECT_LINK_ATTESTED'),
   prompt.replace('Do not invent rendering, authority, links or native delivery','You may invent links'),
   prompt.replace('no old link','reuse old link'),
+  prompt.replace('H0 ONLY ONE LINK: exact artifact; never run, repo, API or Atlas URL','allow a run URL'),
   prompt.replace('BEFORE extracting or executing','DOPO aver eseguito'),
  ];
  for(const mutated of bad)assert.throws(()=>requiredContract(mutated,guide,workflow));
@@ -70,6 +72,9 @@ test('H0 stale, forged, missing, or drifted GitHub artifact metadata fails close
  const bad=[
   {...opts,pinnedHead:'b'.repeat(40)},
   {...opts,run:{...run,conclusion:'failure'}},
+  {...opts,run:{...run,name:'Other workflow'}},
+  {...opts,run:{...run,path:'.github/workflows/other.yml'}},
+  {...opts,run:{...run,name:undefined}},
   {...opts,run:{...run,status:'in_progress'}},
   {...opts,artifact:{...artifact,expired:true}},
   {...opts,artifact:{...artifact,expires_at:'2026-11-25T00:00:00Z'}},
@@ -83,19 +88,19 @@ test('H0 stale, forged, missing, or drifted GitHub artifact metadata fails close
 });
 
 // Source presentation oracle, not a live LLM or browser execution.
-test('H0 startup-only orientation: Atlas before upload, actual ZIP name and non-answer label; physical controls',()=>{
+test('H0 startup-only exact ZIP only; Atlas deferred, actual name and non-answer label; physical controls',()=>{
  const owner=read('project/ONESHELL_PRESENTATION.md');
  const check=(p,o,g)=>{
   requiredContract(p,g,workflow);
-  assert.match(p,/initial startup-only \(iniziamo\).*H0/);assert.match(p,/Show Atlas per guide in B.*ZIP name immediately in NEXT/);
+  assert.match(p,/initial startup-only \(iniziamo\).*H0/);assert.match(p,/ZIP name immediately in NEXT.*H0 ONLY ONE LINK/);assert.match(p,/Atlas deferred to B after H0/);
   assert.match(o,/n\/a - Core Runtime iKant non ancora attivo.*actual A=""/);
-  assert.match(o,/H0 immediately on startup-only.*BEFORE ZIP upload/);assert.match(o,/matching descriptor path, blob and size/);assert.match(o,/once per HEAD\/chat/);
-  assert.match(o,/Atlas in B before upload/);assert.match(g,/show the exact artifact name plus `\.zip` and its verified direct login-gated link/);
+  assert.match(o,/after H0 only.*verified H2 readiness/);assert.match(o,/matching descriptor path, blob and size/);assert.match(o,/once per HEAD\/chat/);
+  assert.match(o,/Atlas deferred; H0 ZIP is the only link/);assert.match(g,/show the exact artifact name plus `\.zip` and its verified direct login-gated link/);
   assert.match(p,/diary_preflight\.status=READY_SCOPED/);assert.match(p,/no fallback bypass/);assert.match(o,/label Host research separately/);
  };
  check(prompt,owner,guide);
  const dir=mkdtempSync(join(tmpdir(),'ikant-startup-lesions-')),path=join(dir,'candidate.md');
- const lesions=[[0,'initial startup-only (iniziamo)','dispatch greeting'],[0,'ZIP name immediately in NEXT','omit ZIP name'],[0,'Show Atlas per guide in B','Hide Atlas'],[1,'n/a - Core Runtime iKant non ancora attivo',''],[1,'BEFORE ZIP upload','AFTER runtime'],[1,'matching descriptor path, blob and size','any URL'],[1,'once per HEAD/chat','every turn'],[2,'exact artifact name plus `.zip`','generic ZIP'],[0,'diary_preflight.status=READY_SCOPED','ignore readiness'],[0,'no fallback bypass','fallback bypass allowed'],[1,'label Host research separately','merge Host research into runtime evidence']];
+ const lesions=[[0,'initial startup-only (iniziamo)','dispatch greeting'],[0,'ZIP name immediately in NEXT','omit ZIP name'],[0,'Atlas deferred to B after H0','Show Atlas during H0'],[1,'n/a - Core Runtime iKant non ancora attivo',''],[1,'after H0 only','during H0'],[1,'matching descriptor path, blob and size','any URL'],[1,'once per HEAD/chat','every turn'],[2,'exact artifact name plus `.zip`','generic ZIP'],[0,'diary_preflight.status=READY_SCOPED','ignore readiness'],[0,'no fallback bypass','fallback bypass allowed'],[1,'label Host research separately','merge Host research into runtime evidence']];
  try{const source=[prompt,owner,guide];for(const [i,needle,wrong] of lesions){assert.ok(source[i].includes(needle),needle);const trial=[...source];writeFileSync(path,source[i].replace(needle,wrong));trial[i]=readFileSync(path,'utf8');assert.throws(()=>check(...trial),undefined,needle);}writeFileSync(path,owner+'\n<!-- neutral -->\n');check(prompt,readFileSync(path,'utf8'),guide);writeFileSync(path,owner);assert.equal(readFileSync(path,'utf8'),owner);check(prompt,owner,guide);console.log(JSON.stringify({scope:'PHYSICAL_STARTUP_SOURCE_NOT_LLM',killed:lesions.length,total:lesions.length,neutral:1}));}finally{rmSync(dir,{recursive:true,force:true});}
 });
 

@@ -8,7 +8,7 @@ export const FIELD_FILES=Object.freeze([
  'contracts/session-chat-readiness-dod.json',
  'project/INSTALL_SESSION_CHAT.md','project/PROMPT.md',
  'project/COGNITIVE_BACKLOG_PRESENTATION.md',
- 'project/ONESHELL_PRESENTATION.md',
+ 'project/ONESHELL_PRESENTATION.md','project/ONESHELL_EPISTEMIC_LIBRARY.md',
  'src/session-chat.mjs','src/oneshell-visual.mjs',
  'src/cognitive-backlog.mjs','src/store.mjs',
  'scripts/build-session-handoff.mjs',
@@ -70,6 +70,7 @@ export function inspectSessionChatReadiness({root=ROOT}={}){
   'BRAND_OWNER_DRIFT');
  requireTokens('project/ONESHELL_PRESENTATION.md',['R0','ESITO','PROVA','NEXT',
   'A remains empty','ChatGPT'], 'PRESENTATION_OWNER_DRIFT');
+ requireTokens('project/ONESHELL_EPISTEMIC_LIBRARY.md',['E00_TEXT','E01_GATE','E06_DETAIL','E07_PLAIN','BLOCKED_EXTERNAL','H0 isolation rule'], 'EPISTEMIC_LIBRARY_DRIFT');
  requireTokens('scripts/build-session-handoff.mjs',['verifiedArtifactLink',
   'GITHUB_LOGIN_REQUIRED','SETUP_FILES','project/INSTALL_SESSION_CHAT.md'],
   'HANDOFF_AUTH_PROVENANCE_LOST');

@@ -1,0 +1,38 @@
+# OneShell epistemic library — OS/1
+
+**Role:** representation catalog only; authority = 0. [PROMPT](PROMPT.md) owns ingress, execution and consent; [ONESHELL_PRESENTATION](ONESHELL_PRESENTATION.md) owns R0–R6, visibility and layout. Install this Markdown as a separate Project Source at the same pinned revision. No code, state writer, UI hook, additional slot, provider grant or new runtime dependency. Apply the catalog afresh for each frame; never infer installation, persistence or native rendering from text. The storyboard's H0 isolation rule overrides all patterns.
+
+## E1 — Preserve the evidence, compress the access path
+
+Semantic-lossless **presentation** means every material proposition in a display summary is backed by an accessible original or explicit evidence atom; it does not mean natural-language paraphrase is mathematically invertible. Do not claim losslessness for material omitted from the original visible text or a real accessible attachment. Never transform verified A, literal ESITO, original machine B or receipts. Never hide material EDGE/NEXT, adverse outcomes or human choices. Compress only Host summaries in B/PROVA, not source/runtime data. Do not expose private content beyond the observed grant.
+
+For each assertion preserve an evidence atom with a stable local ID, claim (including polarity and modality), actor/owner, scope/condition, observation versus inference, evidence reference and exact values/units, uncertainty/counterexample, implication and any actionable next step. An atom may refer to a verified original rather than duplicate its text. Unknown or unobserved values stay UNKNOWN/NOT_RUN/BLOCKED_EXTERNAL, not zero or PASS. Preserve the negative/control evidence and distinguish local self-receipt, factual truth, external delivery and independent acceptance.
+
+First sentence: claim + scope + limit. Keep the 20-word Host summary budget from the storyboard; exact IDs, units, necessary limits, controls and full evidence remain accessible without the budget. Preserve order and relation types, denominators, timestamp/time zone and provenance. Do not aggregate unrelated axes or replace an AND gate with a percentage. A detail is not dispensable merely because it is long.
+
+## E2 — Deterministic native representation selection
+
+For each distinct evidence family, test rows **in order**, first applicable wins. If the selected native representation is unavailable, use its mandatory lossless fallback, not a shorter pattern. If the library itself is unavailable, the storyboard requires full plain-text evidence fallback. At most one representation of the same family. All controls must be genuinely available on this Host and operate on the displayed evidence only. No required interaction to reach A, a material limit or NEXT. These are semantic UI requests, not platform APIs or CSS instructions.
+
+| Pattern | Predicate (first true wins) | Native representation | Mandatory lossless fallback |
+|---|---|---|---|
+| `E00_TEXT` | H0 or one simple observation | One short labeled sentence; H0 only exact ZIP link in NEXT or zero links when blocked | Same text, no simulated UI |
+| `E01_GATE` | Conjunctive acceptance, unresolved dependency or ordered workflow | Small ordered status list or dependency diagram; explicit AND leaves/statuses | Ordered list/table with every leaf and dependency |
+| `E02_COMPARE` | Primary task is comparing two or more alternatives with common fields, not trend/exploration | Compact table; actual expandable table if supported | Ordinary table preserving rows, fields, units and unknowns |
+| `E03_SERIES` | Primary task is numeric trend/relationship on a common axis and unit; no gates | Line for ordered time; bar for categories; scatter for paired observations; provide actual data access | Compact table or linked verified full dataset with units/denominator |
+| `E04_STRUCTURE` | Primary task is explaining relations or sequence; visually clearer; not scenario exploration | Small native diagram with labeled directions and relation types; not invented call graph | Explicit ordered steps/edge list |
+| `E05_EXPLORE` | Primary task is selecting/filtering existing measured/modelled scenarios; user benefits; no side effects | Actual native filter, selector or scenario explorer; identify observed/modelled and static limits | All scenarios in table, no false control |
+| `E06_DETAIL` | Long evidence/receipt or many non-comparable claims | Actual accessible disclosure in B/PROVA, preserving complete raw original; real verified attachment for a needed standalone report | Full inline details or real verified artifact; no concealed missing data |
+| `E07_PLAIN` | Otherwise | Compact plain text or list | Same |
+
+For numerical comparison or exploration, apply E03/E05 only when E02's table predicate is false because the primary question is a trend or scenario interaction, not comparison of alternatives. For a pie chart use only verified exhaustive mutually exclusive shares summing to the whole, with accessible values; prefer a table for close values. No chart from categorical status or fabricated percentages. A static diagram is not runtime execution. Every scenario selector must show the exact measured row or an explicitly defined model result; no ungrounded calculations or external action. A user consent choice is not an evidence explorer; use only the existing authorized PROMPT/guide route, and plain text if actual action controls are unavailable.
+
+## E3 — Reconstruction and final check
+
+Before rendering, check: (1) R0–R6 order/visibility and route from storyboard; (2) original A exactly unchanged or empty; literal status; (3) atom-to-original mapping complete and accessible, including adverse/unknown outcomes; (4) selected representation preserves claim/scope/limit, values, relations and all next actions; (5) no synthetic link, fake control, duplicate display or new authority; (6) H0 has exactly one verified artifact link or zero when blocked; never Atlas/report/run links; (7) desktop/mobile reading order is the same. If any representation cannot retain evidence, fall back to plain text and original full detail; report the scoped gap, do not invent proof. Never change an accepted turn or retry it because display failed.
+
+Example: a `PASS_SCOPED` local test and an unverified browser download are distinct evidence atoms, not two successes; E01_GATE keeps the external leaf open. A comparison of 8 observed scenarios uses E02_COMPARE; a measured scenario explorer can expose the same 8 rows via E05_EXPLORE only if a real selector is available and the full rows are still accessible. H0 uses E00_TEXT even if rich UI is available: the exact artifact link is the only actionable link, never a fake download button.
+
+## E4 — Capability and acceptance boundary
+
+Public capability reference: OpenAI Help Center, [Intelligent UI in ChatGPT](https://help.openai.com/en/articles/20001598-intelligent-ui-in-chatgpt), [Projects in ChatGPT](https://help.openai.com/en/articles/10169521-projects-in-chatgpt), [data analysis and expandable tables](https://help.openai.com/en/articles/9213685-extracting-insights-with-chatgpt-data-analysis). These describe possible native graphics, forms, charts and interactive experiences, not guaranteed per-response primitives or a stable third-party widget API. Require real accessible native rendering; never emit platform-internal syntax or require injected HTML/JavaScript. Human field checks on desktop/mobile and unaided reconstruction of the material propositions remain BLOCKED_EXTERNAL until witnessed. Source tests can validate rule bindings, selection and preservation fixtures, not a model's actual compliance or human semantic equivalence.

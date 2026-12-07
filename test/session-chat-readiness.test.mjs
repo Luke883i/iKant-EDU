@@ -83,7 +83,7 @@ test('K4E FIVE 02: OneShell canonical logo bytes, exactly six unchanged regions'
 });
 test('K4E FIVE 03: only exact-HEAD unexpired authenticated ZIP link, never forged public access',()=>{
  const head='a'.repeat(40),repo='Luke883i/iKant-EDU';
- const run={id:45882400136,repository:{full_name:repo},head_sha:head,
+ const run={id:45882400136,name:'Conversation Handoff Package',path:'.github/workflows/session-handoff.yml',repository:{full_name:repo},head_sha:head,
    status:'completed',conclusion:'success'};
  const artifact={id:400001,name:'ikant-session-'+head,expired:false,
   expires_at:'2026-12-11T00:00:00Z',digest:'sha256:'+'e'.repeat(64),
