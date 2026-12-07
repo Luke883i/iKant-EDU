@@ -5393,6 +5393,13 @@
         "previous_active_blob_sha": "2942b2c069249f8dae4b09e0d454796563122147",
         "allowed_blob_sha": "68842b0e1aa9a745cbf735c5143242690b8d5bd7",
         "reason": "PR118 CI: extend inherited exact successor consumer through OneShell epoch; retain history, scope and authority."
+      },
+      {
+        "path": "test/counterfactual-epistemic-revision-seed.test.mjs",
+        "baseline_blob_sha": null,
+        "previous_active_blob_sha": "82fae184162832a58485d575109e2cc7d61d0f6d",
+        "allowed_blob_sha": "ad3a11bb5bd42b257367090fb08944a4bdfd54da",
+        "reason": "PR118 CI: preserve the counterfactual seed historical reflection lock and verify its exact OneShell successor."
       }
     ],
     "rollback": "Revert scoped successor and matching package/consumer changes together; restore prior installed sources only as an explicit user action."
