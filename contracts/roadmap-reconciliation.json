@@ -506,12 +506,12 @@
       {
         "path": "contracts/documentation-reader-dod.json",
         "before": "100644 blob 7c3fc2cf6ec19d87300517e7544de77269d30a52",
-        "after": "100644 blob 4e4b85d81b29b07d9606b503da533c985adf72ff"
+        "after": "100644 blob d4b841138ddd473f59adc690f18e099fbebc6535"
       },
       {
         "path": "contracts/repository-simplification-decisions.json",
         "before": "100644 blob 0a4ca2c0b516a9bc98e7d7273ffb6a63e719c789",
-        "after": "100644 blob 2a56813846d7b018c3d2878707b3729c9234086c"
+        "after": "100644 blob 31ce83a875a6fea8fef1f9a98918e4fe52b905b6"
       },
       {
         "path": "contracts/session-chat-readiness-dod.json",
@@ -541,7 +541,7 @@
       {
         "path": "project/PROMPT.md",
         "before": "100644 blob b84a735ea7222fb495ce5c5b8691235954b8c872",
-        "after": "100644 blob d04ec9a7aafcbf0ca9083de03b730a2ebf170943"
+        "after": "100644 blob 863fc68c443fa5735f871ab6262fee122ceb33e7"
       },
       {
         "path": "scripts/build-session-handoff.mjs",
@@ -616,7 +616,7 @@
       {
         "path": "test/repository-simplification-contract.test.mjs",
         "before": "100644 blob 77be7d9b191695c7567eff6973dfdbc05ef91f70",
-        "after": "100644 blob 6d16e31da82d7656d7268b30a0325cf3e90c8941"
+        "after": "100644 blob bb37e012daeadb73ee316da2097b0b91fc199a02"
       },
       {
         "path": "test/session-chat-readiness.test.mjs",
@@ -633,7 +633,7 @@
     "decision": "KEEP",
     "intent": "Qualify exact manual ZIP and stable three-owner OneShell contract without changing the cognitive runtime.",
     "before_assessment": "PR118 CI: 18/21 workflow runs passed; native full suite and recurrent exact successor failed because two inherited consumers stopped at progressive bootstrap.",
-    "after_assessment": "Extend all three inherited pin consumers to the exact OneShell successor. Reproduced both CI failures; exact workflow gate, both adaptive pin tests and 64 provenance tests pass. Physical document drift and forged predecessor each rejected by both failing oracles; restoration passes. Full new-HEAD CI and actual Host acceptance remain open. Subsequent seed replay exposed three failures due to the historical reflection pin; retained the exact historical blob and extended the active lock, with all three seed tests passing.",
+    "after_assessment": "Extend all three inherited pin consumers to the exact OneShell successor. Reproduced both CI failures; exact workflow gate, both adaptive pin tests and 64 provenance tests pass. Physical document drift and forged predecessor each rejected by both failing oracles; restoration passes. Full new-HEAD CI and actual Host acceptance remain open. Subsequent seed replay exposed three failures due to the historical reflection pin; retained the exact historical blob and extended the active lock, with all three seed tests passing. PR118 second corrected HEAD: 19/21 workflow runs passed; both Product Integrity runs failed on the missing Host chooses HOW clause. Both native prompt oracles reproduce the omission; restore the original 18-byte boundary and repin only the unmerged OneShell candidate and its reader binding. Both targeted tests pass. Cross-consumer sweep additionally reproduced three PR3 handoff failures: single ZIP, independent digest and labelled pre-PR test clauses. Restore inherited bilingual anchors while retaining exact-link-only rules; 7996-byte prompt and 40 native contract tests passed. No historical test or baseline pin weakened.",
     "next_action": "Re-run complete PR118 CI on the corrected tree and independently qualify actual installed Host; preserve canonical local and global gates.",
     "rollback": "Revert scoped OS/1 commits and matching generated receipts together; restore prior Project sources explicitly without replaying turns.",
     "falsifiers": [
@@ -665,6 +665,18 @@
         "hypothesis": "Historical seed reflection lock and current OneShell lock are independent obligations.",
         "counterexample": "Forge the historical or active successor, remove or duplicate the current row, or grant external authority.",
         "oracle": "test/counterfactual-epistemic-revision-seed.test.mjs",
+        "status": "PASS_SCOPED"
+      },
+      {
+        "hypothesis": "The Host chooses HOW boundary must survive prompt compression.",
+        "counterexample": "Remove the exact inherited Host chooses HOW clause while leaving the runtime untouched.",
+        "oracle": "test/edu-host-contract.test.mjs and test/session-host-ingress.test.mjs",
+        "status": "PASS_SCOPED"
+      },
+      {
+        "hypothesis": "Compression preserves inherited offline and candidate handoff limits alongside OS/1.",
+        "counterexample": "Omit the single ZIP, digest or labelled pre-PR test clauses, as on previous HEAD.",
+        "oracle": "test/pr3-contract.test.mjs; test/handoff-link-live-contract.test.mjs",
         "status": "PASS_SCOPED"
       }
     ],
