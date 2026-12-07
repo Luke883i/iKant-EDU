@@ -76,7 +76,7 @@ test('F2 Host B is a separate self-reported projection without mutating original
  assert.equal(host.display_b_provenance,'HOST_SELF_REPORTED_NOT_INDEPENDENTLY_ATTESTED');
  assert.equal(host.native_ui_attested,false);
  assert.match(host.markdown_fallback_utf8,/Ho letto la ricevuta/);
- assert.doesNotMatch(host.markdown_fallback_utf8,/SOFTWARE_LOCAL_NODE_SUMMARY/);
+ assert.match(host.markdown_fallback_utf8,/B software originale.*SOFTWARE\\_LOCAL\\_NODE\\_SUMMARY/);
  assert.throws(()=>projectHostObservedVisual({projection:{...machine},hostObservation:'forged'}),/PROJECTION_INVALID/);
  assert.throws(()=>projectHostObservedVisual({projection:machine,hostObservation:''}),/PROJECTION_INVALID/);
 });
@@ -117,12 +117,12 @@ test('BRAND positive: canonical user logo verified; precisely one image and titl
   assert.equal(p.header.image_background,'LIGHT_SOLID_FOR_DARK_LOGO');
   assert.equal(p.machine_order.length,6);
   assert.ok(!p.machine_order.includes('HEADER'));
-  assert.match(md,/^!\[Logo iKant\]\(data:image\/png;base64,[A-Za-z0-9+/=]+\) - \*\*iKant OneShell\*\*/);
+  assert.match(md,/^\*\*iKant OneShell\*\* \(logo verificato; dimensione non controllabile in Markdown\)/);
   assert.equal(sha(Buffer.from(p.header.logo_data_uri.split(',')[1],'base64')),ONESHELL_BRAND.logo_sha256);
   assert.doesNotMatch(md,/\(assets\/branding\/ikant-oneshell\.png\)/);
   assert.equal(p.header.native_delivery,'NOT_ATTESTED');
   assert.ok(md.indexOf('iKant OneShell')<md.indexOf('**ESITO**'));
-  assert.equal(md.split('![Logo iKant]').length-1,1);
+  assert.equal(md.split('![Logo iKant]').length-1,0);
   assert.equal(md.split('**iKant OneShell**').length-1,1);
  }
 });
@@ -143,6 +143,6 @@ test('BRAND negative: wrong or missing PNG cannot be claimed as a verified logo'
  assert.equal(host.original_a_sha256,sha('iKant original'));
  assert.equal(host.machine_slots.A,'iKant original');
  assert.equal(host.display_slots.A,'iKant original');
- assert.equal(host.markdown_fallback_utf8.split('![Logo iKant]').length-1,1);
+ assert.equal(host.markdown_fallback_utf8.split('![Logo iKant]').length-1,0);
  assert.equal(host.native_ui_attested,false);
 });

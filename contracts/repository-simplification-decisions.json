@@ -5403,5 +5403,111 @@
       }
     ],
     "rollback": "Revert scoped successor and matching package/consumer changes together; restore prior installed sources only as an explicit user action."
+  },
+  "oneshell_continuity_source_transitions": {
+    "schema": "ikant-oneshell-continuity-source-transitions/1",
+    "source_base_sha": "5691c318f93ca48e48ac8543111d91680c01be18",
+    "external_release": "BLOCKED_EXTERNAL",
+    "files": [
+      {
+        "path": ".github/workflows/recurrent-integral.yml",
+        "baseline_blob_sha": null,
+        "previous_active_blob_sha": "5f3813f4c2a1934e09c4c994da595c4536646878",
+        "allowed_blob_sha": "5377bab3030759a79ada65fb204694cdbca7330c",
+        "reason": "OS/1.2 scoped presentation runtime, exact current consumer or oracle successor; no external authority."
+      },
+      {
+        "path": "contracts/documentation-reader-dod.json",
+        "baseline_blob_sha": "1f3b002850623a6ffd7561f7c8c90b96d4bb216a",
+        "previous_active_blob_sha": "d4b841138ddd473f59adc690f18e099fbebc6535",
+        "allowed_blob_sha": "fd78722ee165a29f9c29ae52a7c1ccdfeb0a4a15",
+        "reason": "OS/1.2 scoped presentation runtime, exact current consumer or oracle successor; no external authority."
+      },
+      {
+        "path": "project/ONESHELL_EPISTEMIC_LIBRARY.md",
+        "baseline_blob_sha": null,
+        "previous_active_blob_sha": "89e18bf81cae8d1e03bddeaedb1b1bbfd124b7e3",
+        "allowed_blob_sha": "d13d7f70cdd9db1a0e8b37939c18cbc515542f39",
+        "reason": "OS/1.2 scoped presentation runtime, exact current consumer or oracle successor; no external authority."
+      },
+      {
+        "path": "project/ONESHELL_PRESENTATION.md",
+        "baseline_blob_sha": "ef56b9099340031e412a060e0d0c13bd7a0caeef",
+        "previous_active_blob_sha": "aadbb545f58ceaec702bff04bf592f12606970ac",
+        "allowed_blob_sha": "18eab8bd62c24eac2da69627dbe064c233a50937",
+        "reason": "OS/1.2 scoped presentation runtime, exact current consumer or oracle successor; no external authority."
+      },
+      {
+        "path": "scripts/adaptive-local-adoption.mjs",
+        "baseline_blob_sha": null,
+        "previous_active_blob_sha": "9498862be0b72642a4b98b85962f8f419d219bbc",
+        "allowed_blob_sha": "c22d9b7cc7736f980c2388a1d382d7e28fe2c4c1",
+        "reason": "OS/1.2 scoped presentation runtime, exact current consumer or oracle successor; no external authority."
+      },
+      {
+        "path": "scripts/adaptive-recurrent-learning.mjs",
+        "baseline_blob_sha": null,
+        "previous_active_blob_sha": "1b95db96834e5e4bd100d050c62b7ca42f72ad05",
+        "allowed_blob_sha": "9ffbbb51387dca3a2b849a1a8f50262518c07ee5",
+        "reason": "OS/1.2 scoped presentation runtime, exact current consumer or oracle successor; no external authority."
+      },
+      {
+        "path": "src/oneshell-visual.mjs",
+        "baseline_blob_sha": "1549a2369793d25166d36e51d002bb20fb9ab213",
+        "previous_active_blob_sha": "1549a2369793d25166d36e51d002bb20fb9ab213",
+        "allowed_blob_sha": "c708fbc73544a32c73840ab3ab01bba2273db326",
+        "reason": "OS/1.2 scoped presentation runtime, exact current consumer or oracle successor; no external authority."
+      },
+      {
+        "path": "test/adaptive-strategy.test.mjs",
+        "baseline_blob_sha": null,
+        "previous_active_blob_sha": "28b1d71922979679e4b678d695d9a17965f44d5c",
+        "allowed_blob_sha": "1897ff1694c3e7474ae81598f78ab7f70f896afb",
+        "reason": "OS/1.2 scoped presentation runtime, exact current consumer or oracle successor; no external authority."
+      },
+      {
+        "path": "test/adaptive-utility-measurement.test.mjs",
+        "baseline_blob_sha": null,
+        "previous_active_blob_sha": "68842b0e1aa9a745cbf735c5143242690b8d5bd7",
+        "allowed_blob_sha": "7b1c3b383372073e7a284c32712d2da32fa9d287",
+        "reason": "OS/1.2 scoped presentation runtime, exact current consumer or oracle successor; no external authority."
+      },
+      {
+        "path": "test/w4-guided-reader.test.mjs",
+        "baseline_blob_sha": "c88a1c04cbee0952b873bff403e4f070accbb1a3",
+        "previous_active_blob_sha": "c88a1c04cbee0952b873bff403e4f070accbb1a3",
+        "allowed_blob_sha": "d3355f415fd256f56b9d959d5b262cf099ceb526",
+        "reason": "OS/1.2 scoped presentation runtime, exact current consumer or oracle successor; no external authority."
+      },
+      {
+        "path": "test/pr3-visual.test.mjs",
+        "baseline_blob_sha": "f0966c2f147768a95e134f07b7603c3b4c1e7052",
+        "previous_active_blob_sha": "f0966c2f147768a95e134f07b7603c3b4c1e7052",
+        "allowed_blob_sha": "58e1d96aca61e302b695212ed58cfb43ebbd655c",
+        "reason": "OS/1.2 scoped presentation runtime, exact current consumer or oracle successor; no external authority."
+      },
+      {
+        "path": "test/session-handoff.test.mjs",
+        "baseline_blob_sha": "7a9b68967206c26ccc4d9d1c714d1b5d30169df6",
+        "previous_active_blob_sha": "039595fcb5e2525d2209359895ca7a4826f95a6b",
+        "allowed_blob_sha": "f926aaa6472325856b49ca7b08c5583d548c5fa0",
+        "reason": "OS/1.2 scoped presentation runtime, exact current consumer or oracle successor; no external authority."
+      },
+      {
+        "path": "test/oneshell-voice-audience.test.mjs",
+        "baseline_blob_sha": "139b18049c16dc650d196e502719b50b15cd3e66",
+        "previous_active_blob_sha": "89edc3a4a0dcafe21edef44240dd8ddeef0e07b2",
+        "allowed_blob_sha": "5405470ce61898f76267d9ebcc79ea5b9de6637c",
+        "reason": "OS/1.2 scoped presentation runtime, exact current consumer or oracle successor; no external authority."
+      },
+      {
+        "path": "test/counterfactual-epistemic-revision.test.mjs",
+        "baseline_blob_sha": null,
+        "previous_active_blob_sha": "e5070bb6b3de6a886811019f7d72fb016db88c90",
+        "allowed_blob_sha": "8b5d01a614eb84834fe0e9a7ce967451d7ad982d",
+        "reason": "OS/1.2 scoped presentation runtime, exact current consumer or oracle successor; no external authority."
+      }
+    ],
+    "rollback": "Revert scoped OS/1.2 owner and exact consumer changes together; restore prior Project sources explicitly without replaying turns."
   }
 }

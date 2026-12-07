@@ -1,683 +1,151 @@
 {
   "schema": "ikant-roadmap-reconciliation/1",
-  "base_head": "6a5020cf7e8f25a67c856be89d8d6ee9e7ac0d7a",
-  "benchmark_blob": "acf964a1c7f1fdd3460fba89a9719f59933f204a",
+  "base_head": "5691c318f93ca48e48ac8543111d91680c01be18",
+  "benchmark_blob": "740b5e90e348200d228ae031b55cdab79c9a7f3f",
   "candidate_blob": "740b5e90e348200d228ae031b55cdab79c9a7f3f",
-  "source_status": "SESSION_PROPOSAL_REPORTED",
-  "origin": "User requested final qualification of OneShell OS/1 exact handoff and presentation candidate; session proposal contains only its six explicitly scoped leaves, not a copied canonical roadmap.",
+  "source_status": "NO_SESSION_ROADMAP",
+  "origin": "User requested OneShell continuity runtime qualification; no complete structured session roadmap supplied.",
   "authority": "PROPOSAL_ONLY_NO_APPROVAL",
   "relay": "REQUIRED_NOT_ATTESTED",
-  "selected": "ONESHELL_EXACT_HANDOFF",
-  "next_action": "Run full native CI and independent installed Project field witness; preserve canonical local and global gates.",
-  "session": {
-    "global": [],
-    "reticulum": [],
-    "local": [
-      {
-        "id": "OS1_D1",
-        "title": "Exact manual handoff",
-        "owner": "project/PROMPT.md",
-        "scope": "SOURCE",
-        "positive": "test/handoff-link-live-contract.test.mjs",
-        "negative": "wrong HEAD, expired or missing artifact must yield zero substitute links",
-        "needs": [],
-        "status": "PROPOSED",
-        "rollback": "Revert scoped OS/1 sources, packaging and successor together; no state reset.",
-        "covers": []
-      },
-      {
-        "id": "OS1_D2",
-        "title": "Canonical OneShell frame",
-        "owner": "project/ONESHELL_PRESENTATION.md",
-        "scope": "SOURCE",
-        "positive": "test/oneshell-presentation-owner.test.mjs",
-        "negative": "missing frame order, original A alteration or invented authority",
-        "needs": [],
-        "status": "PROPOSED",
-        "rollback": "Revert scoped OS/1 sources, packaging and successor together; no state reset.",
-        "covers": []
-      },
-      {
-        "id": "OS1_D3",
-        "title": "Lossless epistemic representations",
-        "owner": "project/ONESHELL_EPISTEMIC_LIBRARY.md",
-        "scope": "SOURCE",
-        "positive": "test/oneshell-presentation-owner.test.mjs",
-        "negative": "omitted uncertainty or original evidence, unsupported control",
-        "needs": [],
-        "status": "PROPOSED",
-        "rollback": "Revert scoped OS/1 sources, packaging and successor together; no state reset.",
-        "covers": []
-      },
-      {
-        "id": "OS1_D4",
-        "title": "Same-revision handoff",
-        "owner": "scripts/build-session-handoff.mjs",
-        "scope": "TARGET_RUNTIME",
-        "positive": "test/session-handoff.test.mjs",
-        "negative": "missing or changed setup file must fail",
-        "needs": [],
-        "status": "PROPOSED",
-        "rollback": "Revert scoped OS/1 sources, packaging and successor together; no state reset.",
-        "covers": []
-      },
-      {
-        "id": "OS1_D5",
-        "title": "No regression and exact source history",
-        "owner": "contracts/repository-simplification-decisions.json",
-        "scope": "SOURCE + TARGET_RUNTIME",
-        "positive": "test/repository-simplification-contract.test.mjs",
-        "negative": "forged epoch, missing source transition or unchanged runtime violated",
-        "needs": [],
-        "status": "PROPOSED",
-        "rollback": "Revert scoped OS/1 sources, packaging and successor together; no state reset.",
-        "covers": []
-      },
-      {
-        "id": "OS1_D6",
-        "title": "Actual installed Host behavior",
-        "owner": "Installed ChatGPT Project",
-        "scope": "EXTERNAL",
-        "positive": "Human desktop/mobile field witness",
-        "negative": "wrong link or missing evidence/changed A in real host",
-        "needs": [
-          "OS1_D1",
-          "OS1_D2",
-          "OS1_D3",
-          "OS1_D4",
-          "OS1_D5"
-        ],
-        "status": "BLOCKED_EXTERNAL",
-        "rollback": "Revert scoped OS/1 sources, packaging and successor together; no state reset.",
-        "covers": []
-      }
-    ]
-  },
+  "selected": "ONESHELL_CONTINUITY",
+  "next_action": "Qualify bounded presentation and independently observe actual Host rendering.",
+  "session": null,
   "report": {
     "base_gaps": [
       {
-        "id": "REPO_ONLY:GLOBAL:K0",
-        "fields": []
-      },
-      {
-        "id": "REPO_ONLY:GLOBAL:K1",
-        "fields": []
-      },
-      {
-        "id": "REPO_ONLY:GLOBAL:K2",
-        "fields": []
-      },
-      {
-        "id": "REPO_ONLY:GLOBAL:K3",
-        "fields": []
-      },
-      {
-        "id": "REPO_ONLY:GLOBAL:K4",
-        "fields": []
-      },
-      {
-        "id": "REPO_ONLY:GLOBAL:K5",
-        "fields": []
-      },
-      {
-        "id": "REPO_ONLY:RETICULUM:AUDIT4",
-        "fields": []
-      },
-      {
-        "id": "REPO_ONLY:RETICULUM:CONVERGENCE_DETAIL",
-        "fields": []
-      },
-      {
-        "id": "REPO_ONLY:RETICULUM:GLOBAL_STOP",
-        "fields": []
-      },
-      {
-        "id": "REPO_ONLY:RETICULUM:LOCAL_DEFERRED",
-        "fields": []
-      },
-      {
-        "id": "REPO_ONLY:RETICULUM:OPERATIONAL_ENTRY",
-        "fields": []
-      },
-      {
-        "id": "REPO_ONLY:RETICULUM:SOURCE_ORACLES",
-        "fields": []
-      },
-      {
-        "id": "REPO_ONLY:RETICULUM:TYPED_AND",
-        "fields": []
-      },
-      {
-        "id": "REPO_ONLY:LOCAL:ADAPTIVE_ADMISSION",
-        "fields": []
-      },
-      {
-        "id": "REPO_ONLY:LOCAL:ARCHITECTURAL_CONTRACTION",
-        "fields": []
-      },
-      {
-        "id": "REPO_ONLY:LOCAL:COGNITIVE_CONTINUITY",
-        "fields": []
-      },
-      {
-        "id": "REPO_ONLY:LOCAL:COGNITIVE_UTILITY",
-        "fields": []
-      },
-      {
-        "id": "REPO_ONLY:LOCAL:DIALOGUE_ABSTRACTION",
-        "fields": []
-      },
-      {
-        "id": "REPO_ONLY:LOCAL:EPISTEMIC_REVISION",
-        "fields": []
-      },
-      {
-        "id": "REPO_ONLY:LOCAL:OPERATIONAL_DELIVERY",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:LOCAL:OS1_D1",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:LOCAL:OS1_D2",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:LOCAL:OS1_D3",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:LOCAL:OS1_D4",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:LOCAL:OS1_D5",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:LOCAL:OS1_D6",
+        "id": "SESSION_UNAVAILABLE",
         "fields": []
       }
     ],
     "candidate_gaps": [
       {
-        "id": "REPO_ONLY:GLOBAL:K0",
-        "fields": []
-      },
-      {
-        "id": "REPO_ONLY:GLOBAL:K1",
-        "fields": []
-      },
-      {
-        "id": "REPO_ONLY:GLOBAL:K2",
-        "fields": []
-      },
-      {
-        "id": "REPO_ONLY:GLOBAL:K3",
-        "fields": []
-      },
-      {
-        "id": "REPO_ONLY:GLOBAL:K4",
-        "fields": []
-      },
-      {
-        "id": "REPO_ONLY:GLOBAL:K5",
-        "fields": []
-      },
-      {
-        "id": "REPO_ONLY:RETICULUM:AUDIT4",
-        "fields": []
-      },
-      {
-        "id": "REPO_ONLY:RETICULUM:CONVERGENCE_DETAIL",
-        "fields": []
-      },
-      {
-        "id": "REPO_ONLY:RETICULUM:GLOBAL_STOP",
-        "fields": []
-      },
-      {
-        "id": "REPO_ONLY:RETICULUM:LOCAL_DEFERRED",
-        "fields": []
-      },
-      {
-        "id": "REPO_ONLY:RETICULUM:OPERATIONAL_ENTRY",
-        "fields": []
-      },
-      {
-        "id": "REPO_ONLY:RETICULUM:SOURCE_ORACLES",
-        "fields": []
-      },
-      {
-        "id": "REPO_ONLY:RETICULUM:TYPED_AND",
-        "fields": []
-      },
-      {
-        "id": "REPO_ONLY:LOCAL:ADAPTIVE_ADMISSION",
-        "fields": []
-      },
-      {
-        "id": "REPO_ONLY:LOCAL:ARCHITECTURAL_CONTRACTION",
-        "fields": []
-      },
-      {
-        "id": "REPO_ONLY:LOCAL:COGNITIVE_CONTINUITY",
-        "fields": []
-      },
-      {
-        "id": "REPO_ONLY:LOCAL:COGNITIVE_UTILITY",
-        "fields": []
-      },
-      {
-        "id": "REPO_ONLY:LOCAL:DIALOGUE_ABSTRACTION",
-        "fields": []
-      },
-      {
-        "id": "REPO_ONLY:LOCAL:EPISTEMIC_REVISION",
-        "fields": []
-      },
-      {
-        "id": "REPO_ONLY:LOCAL:OPERATIONAL_DELIVERY",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:LOCAL:OS1_D1",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:LOCAL:OS1_D2",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:LOCAL:OS1_D3",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:LOCAL:OS1_D4",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:LOCAL:OS1_D5",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:LOCAL:OS1_D6",
+        "id": "SESSION_UNAVAILABLE",
         "fields": []
       }
     ],
-    "source_changes": [
-      "$.roadmap_alignment.convergence.integration_qualification.handoff.entries",
-      "$.roadmap_alignment.convergence.integration_qualification.handoff.setup",
-      "$.roadmap_alignment.convergence.integration_qualification.leaves"
-    ]
+    "source_changes": []
   },
   "dispositions": [
     {
-      "id": "REPO_ONLY:GLOBAL:K0",
+      "id": "SESSION_UNAVAILABLE",
       "action": "KEEP_GAP",
-      "reason": "Scoped corrective session proposal is not the full canonical roadmap; retain this named difference without asserting resolution.",
-      "evidence": "OS/1 D1-D6 and native canonical snapshot; no global acceptance claimed."
-    },
-    {
-      "id": "REPO_ONLY:GLOBAL:K1",
-      "action": "KEEP_GAP",
-      "reason": "Scoped corrective session proposal is not the full canonical roadmap; retain this named difference without asserting resolution.",
-      "evidence": "OS/1 D1-D6 and native canonical snapshot; no global acceptance claimed."
-    },
-    {
-      "id": "REPO_ONLY:GLOBAL:K2",
-      "action": "KEEP_GAP",
-      "reason": "Scoped corrective session proposal is not the full canonical roadmap; retain this named difference without asserting resolution.",
-      "evidence": "OS/1 D1-D6 and native canonical snapshot; no global acceptance claimed."
-    },
-    {
-      "id": "REPO_ONLY:GLOBAL:K3",
-      "action": "KEEP_GAP",
-      "reason": "Scoped corrective session proposal is not the full canonical roadmap; retain this named difference without asserting resolution.",
-      "evidence": "OS/1 D1-D6 and native canonical snapshot; no global acceptance claimed."
-    },
-    {
-      "id": "REPO_ONLY:GLOBAL:K4",
-      "action": "KEEP_GAP",
-      "reason": "Scoped corrective session proposal is not the full canonical roadmap; retain this named difference without asserting resolution.",
-      "evidence": "OS/1 D1-D6 and native canonical snapshot; no global acceptance claimed."
-    },
-    {
-      "id": "REPO_ONLY:GLOBAL:K5",
-      "action": "KEEP_GAP",
-      "reason": "Scoped corrective session proposal is not the full canonical roadmap; retain this named difference without asserting resolution.",
-      "evidence": "OS/1 D1-D6 and native canonical snapshot; no global acceptance claimed."
-    },
-    {
-      "id": "REPO_ONLY:LOCAL:ADAPTIVE_ADMISSION",
-      "action": "KEEP_GAP",
-      "reason": "Scoped corrective session proposal is not the full canonical roadmap; retain this named difference without asserting resolution.",
-      "evidence": "OS/1 D1-D6 and native canonical snapshot; no global acceptance claimed."
-    },
-    {
-      "id": "REPO_ONLY:LOCAL:ARCHITECTURAL_CONTRACTION",
-      "action": "KEEP_GAP",
-      "reason": "Scoped corrective session proposal is not the full canonical roadmap; retain this named difference without asserting resolution.",
-      "evidence": "OS/1 D1-D6 and native canonical snapshot; no global acceptance claimed."
-    },
-    {
-      "id": "REPO_ONLY:LOCAL:COGNITIVE_CONTINUITY",
-      "action": "KEEP_GAP",
-      "reason": "Scoped corrective session proposal is not the full canonical roadmap; retain this named difference without asserting resolution.",
-      "evidence": "OS/1 D1-D6 and native canonical snapshot; no global acceptance claimed."
-    },
-    {
-      "id": "REPO_ONLY:LOCAL:COGNITIVE_UTILITY",
-      "action": "KEEP_GAP",
-      "reason": "Scoped corrective session proposal is not the full canonical roadmap; retain this named difference without asserting resolution.",
-      "evidence": "OS/1 D1-D6 and native canonical snapshot; no global acceptance claimed."
-    },
-    {
-      "id": "REPO_ONLY:LOCAL:DIALOGUE_ABSTRACTION",
-      "action": "KEEP_GAP",
-      "reason": "Scoped corrective session proposal is not the full canonical roadmap; retain this named difference without asserting resolution.",
-      "evidence": "OS/1 D1-D6 and native canonical snapshot; no global acceptance claimed."
-    },
-    {
-      "id": "REPO_ONLY:LOCAL:EPISTEMIC_REVISION",
-      "action": "KEEP_GAP",
-      "reason": "Scoped corrective session proposal is not the full canonical roadmap; retain this named difference without asserting resolution.",
-      "evidence": "OS/1 D1-D6 and native canonical snapshot; no global acceptance claimed."
-    },
-    {
-      "id": "REPO_ONLY:LOCAL:OPERATIONAL_DELIVERY",
-      "action": "KEEP_GAP",
-      "reason": "Scoped corrective session proposal is not the full canonical roadmap; retain this named difference without asserting resolution.",
-      "evidence": "OS/1 D1-D6 and native canonical snapshot; no global acceptance claimed."
-    },
-    {
-      "id": "REPO_ONLY:RETICULUM:AUDIT4",
-      "action": "KEEP_GAP",
-      "reason": "Scoped corrective session proposal is not the full canonical roadmap; retain this named difference without asserting resolution.",
-      "evidence": "OS/1 D1-D6 and native canonical snapshot; no global acceptance claimed."
-    },
-    {
-      "id": "REPO_ONLY:RETICULUM:CONVERGENCE_DETAIL",
-      "action": "KEEP_GAP",
-      "reason": "Scoped corrective session proposal is not the full canonical roadmap; retain this named difference without asserting resolution.",
-      "evidence": "OS/1 D1-D6 and native canonical snapshot; no global acceptance claimed."
-    },
-    {
-      "id": "REPO_ONLY:RETICULUM:GLOBAL_STOP",
-      "action": "KEEP_GAP",
-      "reason": "Scoped corrective session proposal is not the full canonical roadmap; retain this named difference without asserting resolution.",
-      "evidence": "OS/1 D1-D6 and native canonical snapshot; no global acceptance claimed."
-    },
-    {
-      "id": "REPO_ONLY:RETICULUM:LOCAL_DEFERRED",
-      "action": "KEEP_GAP",
-      "reason": "Scoped corrective session proposal is not the full canonical roadmap; retain this named difference without asserting resolution.",
-      "evidence": "OS/1 D1-D6 and native canonical snapshot; no global acceptance claimed."
-    },
-    {
-      "id": "REPO_ONLY:RETICULUM:OPERATIONAL_ENTRY",
-      "action": "KEEP_GAP",
-      "reason": "Scoped corrective session proposal is not the full canonical roadmap; retain this named difference without asserting resolution.",
-      "evidence": "OS/1 D1-D6 and native canonical snapshot; no global acceptance claimed."
-    },
-    {
-      "id": "REPO_ONLY:RETICULUM:SOURCE_ORACLES",
-      "action": "KEEP_GAP",
-      "reason": "Scoped corrective session proposal is not the full canonical roadmap; retain this named difference without asserting resolution.",
-      "evidence": "OS/1 D1-D6 and native canonical snapshot; no global acceptance claimed."
-    },
-    {
-      "id": "REPO_ONLY:RETICULUM:TYPED_AND",
-      "action": "KEEP_GAP",
-      "reason": "Scoped corrective session proposal is not the full canonical roadmap; retain this named difference without asserting resolution.",
-      "evidence": "OS/1 D1-D6 and native canonical snapshot; no global acceptance claimed."
-    },
-    {
-      "id": "SESSION_ONLY:LOCAL:OS1_D1",
-      "action": "KEEP_GAP",
-      "reason": "Scoped corrective session proposal is not the full canonical roadmap; retain this named difference without asserting resolution.",
-      "evidence": "OS/1 D1-D6 and native canonical snapshot; no global acceptance claimed."
-    },
-    {
-      "id": "SESSION_ONLY:LOCAL:OS1_D2",
-      "action": "KEEP_GAP",
-      "reason": "Scoped corrective session proposal is not the full canonical roadmap; retain this named difference without asserting resolution.",
-      "evidence": "OS/1 D1-D6 and native canonical snapshot; no global acceptance claimed."
-    },
-    {
-      "id": "SESSION_ONLY:LOCAL:OS1_D3",
-      "action": "KEEP_GAP",
-      "reason": "Scoped corrective session proposal is not the full canonical roadmap; retain this named difference without asserting resolution.",
-      "evidence": "OS/1 D1-D6 and native canonical snapshot; no global acceptance claimed."
-    },
-    {
-      "id": "SESSION_ONLY:LOCAL:OS1_D4",
-      "action": "KEEP_GAP",
-      "reason": "Scoped corrective session proposal is not the full canonical roadmap; retain this named difference without asserting resolution.",
-      "evidence": "OS/1 D1-D6 and native canonical snapshot; no global acceptance claimed."
-    },
-    {
-      "id": "SESSION_ONLY:LOCAL:OS1_D5",
-      "action": "KEEP_GAP",
-      "reason": "Scoped corrective session proposal is not the full canonical roadmap; retain this named difference without asserting resolution.",
-      "evidence": "OS/1 D1-D6 and native canonical snapshot; no global acceptance claimed."
-    },
-    {
-      "id": "SESSION_ONLY:LOCAL:OS1_D6",
-      "action": "KEEP_GAP",
-      "reason": "Scoped corrective session proposal is not the full canonical roadmap; retain this named difference without asserting resolution.",
-      "evidence": "OS/1 D1-D6 and native canonical snapshot; no global acceptance claimed."
+      "reason": "No complete structured session roadmap supplied; canonical order remains unchanged.",
+      "evidence": "Pinned main 5691c318f93ca48e48ac8543111d91680c01be18 and user-scoped presentation repair."
     }
   ],
-  "source_decisions": [
-    {
-      "path": "$.roadmap_alignment.convergence.integration_qualification.handoff.entries",
-      "reason": "Correct A04 active handoff inventory from four to five setup documents and 27 to 28 entries; no gate promotion or reordered roadmap.",
-      "evidence": "SETUP_FILES, actual archive payload, Python verifier and native K2H SETUP missing/altered library tests."
-    },
-    {
-      "path": "$.roadmap_alignment.convergence.integration_qualification.handoff.setup",
-      "reason": "Correct A04 active handoff inventory from four to five setup documents and 27 to 28 entries; no gate promotion or reordered roadmap.",
-      "evidence": "SETUP_FILES, actual archive payload, Python verifier and native K2H SETUP missing/altered library tests."
-    },
-    {
-      "path": "$.roadmap_alignment.convergence.integration_qualification.leaves",
-      "reason": "Correct A04 active handoff inventory from four to five setup documents and 27 to 28 entries; no gate promotion or reordered roadmap.",
-      "evidence": "SETUP_FILES, actual archive payload, Python verifier and native K2H SETUP missing/altered library tests."
-    }
-  ],
+  "source_decisions": [],
   "convergence_trace": {
     "schema": "ikant-roadmap-convergence-trace/1",
-    "base_head": "6a5020cf7e8f25a67c856be89d8d6ee9e7ac0d7a",
-    "previous_packet": "37b3ad456f9b80992d057b07c88721ecd7b5f037",
+    "base_head": "5691c318f93ca48e48ac8543111d91680c01be18",
+    "previous_packet": "0824545cd108b08adaf781483b948f5fb464cd6c",
     "before_next": "ADAPTIVE_CONVERGENCE",
     "changes": [
       {
         "path": ".github/workflows/recurrent-integral.yml",
-        "before": "100644 blob c9898f3b1e4d6bfcf42967ee9c2717280ba1f9cb",
-        "after": "100644 blob 5f3813f4c2a1934e09c4c994da595c4536646878"
-      },
-      {
-        "path": "contracts/canonical-roadmap.json",
-        "before": "100644 blob acf964a1c7f1fdd3460fba89a9719f59933f204a",
-        "after": "100644 blob 740b5e90e348200d228ae031b55cdab79c9a7f3f"
+        "before": "100644 blob 5f3813f4c2a1934e09c4c994da595c4536646878",
+        "after": "100644 blob 5377bab3030759a79ada65fb204694cdbca7330c"
       },
       {
         "path": "contracts/documentation-reader-dod.json",
-        "before": "100644 blob 7c3fc2cf6ec19d87300517e7544de77269d30a52",
-        "after": "100644 blob d4b841138ddd473f59adc690f18e099fbebc6535"
+        "before": "100644 blob d4b841138ddd473f59adc690f18e099fbebc6535",
+        "after": "100644 blob fd78722ee165a29f9c29ae52a7c1ccdfeb0a4a15"
       },
       {
         "path": "contracts/repository-simplification-decisions.json",
-        "before": "100644 blob 0a4ca2c0b516a9bc98e7d7273ffb6a63e719c789",
-        "after": "100644 blob 31ce83a875a6fea8fef1f9a98918e4fe52b905b6"
-      },
-      {
-        "path": "contracts/session-chat-readiness-dod.json",
-        "before": "100644 blob abe15a208d6f9124ca80fca681d0487bdc5320fb",
-        "after": "100644 blob c0edcb1c2d97f0748345792b221977c9585735fc"
-      },
-      {
-        "path": "docs/DOCUMENTATION_REGISTER.md",
-        "before": "100644 blob ccfd29ebab05ee4b9cf984ca54cc49d8f3965e91",
-        "after": "100644 blob dcbd0371a1a8fbac67ea40a6887d623d89a14352"
-      },
-      {
-        "path": "project/INSTALL_SESSION_CHAT.md",
-        "before": "100644 blob 2f0f95a6d61d2876ed60a3dc47985a847c84dba7",
-        "after": "100644 blob 8fe4a97fc5666bef9cdeb89873909b77b46372f3"
+        "before": "100644 blob 31ce83a875a6fea8fef1f9a98918e4fe52b905b6",
+        "after": "100644 blob 297b9d9545f8a4684c6c238aec4aecf336956c95"
       },
       {
         "path": "project/ONESHELL_EPISTEMIC_LIBRARY.md",
-        "before": null,
-        "after": "100644 blob 89e18bf81cae8d1e03bddeaedb1b1bbfd124b7e3"
+        "before": "100644 blob 89e18bf81cae8d1e03bddeaedb1b1bbfd124b7e3",
+        "after": "100644 blob d13d7f70cdd9db1a0e8b37939c18cbc515542f39"
       },
       {
         "path": "project/ONESHELL_PRESENTATION.md",
-        "before": "100644 blob 70c94f19e47179d9149f77b87ce77d82397a56a0",
-        "after": "100644 blob aadbb545f58ceaec702bff04bf592f12606970ac"
+        "before": "100644 blob aadbb545f58ceaec702bff04bf592f12606970ac",
+        "after": "100644 blob 18eab8bd62c24eac2da69627dbe064c233a50937"
       },
       {
-        "path": "project/PROMPT.md",
-        "before": "100644 blob b84a735ea7222fb495ce5c5b8691235954b8c872",
-        "after": "100644 blob 863fc68c443fa5735f871ab6262fee122ceb33e7"
+        "path": "scripts/adaptive-local-adoption.mjs",
+        "before": "100644 blob 9498862be0b72642a4b98b85962f8f419d219bbc",
+        "after": "100644 blob c22d9b7cc7736f980c2388a1d382d7e28fe2c4c1"
       },
       {
-        "path": "scripts/build-session-handoff.mjs",
-        "before": "100644 blob ea0307bcdc21b3c46a7043a550fe77d1e40184b8",
-        "after": "100644 blob dd1aba12508569f149f6f770be3f848e5f281cd9"
+        "path": "scripts/adaptive-recurrent-learning.mjs",
+        "before": "100644 blob 1b95db96834e5e4bd100d050c62b7ca42f72ad05",
+        "after": "100644 blob 9ffbbb51387dca3a2b849a1a8f50262518c07ee5"
       },
       {
-        "path": "scripts/k2-handoff-contract-check.mjs",
-        "before": "100644 blob 19dcca15c359987ea8bd6d8ca214ffaab59fafa6",
-        "after": "100644 blob 06f5d992280882be70e022a27f37ac9e964f3cdb"
-      },
-      {
-        "path": "scripts/session-chat-readiness.mjs",
-        "before": "100644 blob b9b342db148c20e98b71aa8362f6d3be3c1c4afb",
-        "after": "100644 blob 9be2e14d937237ceb5a541dd6438dd81192f370b"
-      },
-      {
-        "path": "scripts/verify-session-handoff.py",
-        "before": "100644 blob 76b2ca0ac7611fae3d7a68ee79598678b5d6c79b",
-        "after": "100644 blob 98077205efc6d5268a585e1a79ecb8fc1654efe5"
+        "path": "src/oneshell-visual.mjs",
+        "before": "100644 blob 1549a2369793d25166d36e51d002bb20fb9ab213",
+        "after": "100644 blob c708fbc73544a32c73840ab3ab01bba2273db326"
       },
       {
         "path": "test/adaptive-strategy.test.mjs",
-        "before": "100644 blob 6fbe255b6a5a5ffc65e1b358e185358a07bf3293",
-        "after": "100644 blob 28b1d71922979679e4b678d695d9a17965f44d5c"
+        "before": "100644 blob 28b1d71922979679e4b678d695d9a17965f44d5c",
+        "after": "100644 blob 1897ff1694c3e7474ae81598f78ab7f70f896afb"
       },
       {
         "path": "test/adaptive-utility-measurement.test.mjs",
-        "before": "100644 blob 2942b2c069249f8dae4b09e0d454796563122147",
-        "after": "100644 blob 68842b0e1aa9a745cbf735c5143242690b8d5bd7"
-      },
-      {
-        "path": "test/central-self-handoff-coherence.test.mjs",
-        "before": "100644 blob e446d599481b2d4a1e3632a95bcfc8adba835761",
-        "after": "100644 blob d863b87a22841c65bbf3be44d129f6c975063310"
-      },
-      {
-        "path": "test/counterfactual-epistemic-revision-seed.test.mjs",
-        "before": "100644 blob 82fae184162832a58485d575109e2cc7d61d0f6d",
-        "after": "100644 blob ad3a11bb5bd42b257367090fb08944a4bdfd54da"
+        "before": "100644 blob 68842b0e1aa9a745cbf735c5143242690b8d5bd7",
+        "after": "100644 blob 7b1c3b383372073e7a284c32712d2da32fa9d287"
       },
       {
         "path": "test/counterfactual-epistemic-revision.test.mjs",
-        "before": "100644 blob 28accc35c49a0d31604b61550d17b2074e462004",
-        "after": "100644 blob e5070bb6b3de6a886811019f7d72fb016db88c90"
+        "before": "100644 blob e5070bb6b3de6a886811019f7d72fb016db88c90",
+        "after": "100644 blob 8b5d01a614eb84834fe0e9a7ce967451d7ad982d"
       },
       {
-        "path": "test/documentation-reticulum.test.mjs",
-        "before": "100644 blob 5f1a66a0ffd001b997c70e130a20fa24615e467b",
-        "after": "100644 blob e1671b274991b5eb1a4bbc93d202a4b0b927efdd"
+        "path": "test/oneshell-voice-audience.test.mjs",
+        "before": "100644 blob 89edc3a4a0dcafe21edef44240dd8ddeef0e07b2",
+        "after": "100644 blob 5405470ce61898f76267d9ebcc79ea5b9de6637c"
       },
       {
-        "path": "test/handoff-link-live-contract.test.mjs",
-        "before": "100644 blob 586019d9c23f4c12d0a67d6106a76f628e380922",
-        "after": "100644 blob a13c906d97fb5275809fcc2d06f67f1a4e44f652"
-      },
-      {
-        "path": "test/oneshell-presentation-owner.test.mjs",
-        "before": "100644 blob 71665228a3e0ccfb5e3e22dc9b939c77a1a311fc",
-        "after": "100644 blob 147072cb014f2dca2d90b8cb841f015f682cb4f1"
-      },
-      {
-        "path": "test/progressive-bootstrap.test.mjs",
-        "before": "100644 blob 14b92de2f9ce0e7b76ce652bd4dbc8a02d6d70e6",
-        "after": "100644 blob 96d535e50f707f3ba62194b021300405716f572d"
-      },
-      {
-        "path": "test/recurrent-reflection.test.mjs",
-        "before": "100644 blob 0025e30da1737226879657dfb556dbb9dd6b5c5e",
-        "after": "100644 blob 38c562aa4645dce78fd064d4a42116726b5f4393"
+        "path": "test/pr3-visual.test.mjs",
+        "before": "100644 blob f0966c2f147768a95e134f07b7603c3b4c1e7052",
+        "after": "100644 blob 58e1d96aca61e302b695212ed58cfb43ebbd655c"
       },
       {
         "path": "test/repository-simplification-contract.test.mjs",
-        "before": "100644 blob 77be7d9b191695c7567eff6973dfdbc05ef91f70",
-        "after": "100644 blob bb37e012daeadb73ee316da2097b0b91fc199a02"
-      },
-      {
-        "path": "test/session-chat-readiness.test.mjs",
-        "before": "100644 blob fb14e0a95066bdc457b5f7f3b6248a929e83f073",
-        "after": "100644 blob 3fe1e934cd932b37ba739715870494da823b6ec4"
+        "before": "100644 blob bb37e012daeadb73ee316da2097b0b91fc199a02",
+        "after": "100644 blob 41c76b997651774ff2d2e151fe432800a48cc580"
       },
       {
         "path": "test/session-handoff.test.mjs",
-        "before": "100644 blob 2a9c23b8837bfaa228b44ea2f09612c2f07a40b7",
-        "after": "100644 blob 039595fcb5e2525d2209359895ca7a4826f95a6b"
+        "before": "100644 blob 039595fcb5e2525d2209359895ca7a4826f95a6b",
+        "after": "100644 blob f926aaa6472325856b49ca7b08c5583d548c5fa0"
+      },
+      {
+        "path": "test/w4-guided-reader.test.mjs",
+        "before": "100644 blob c88a1c04cbee0952b873bff403e4f070accbb1a3",
+        "after": "100644 blob d3355f415fd256f56b9d959d5b262cf099ceb526"
       }
     ],
     "after_next": "ADAPTIVE_CONVERGENCE",
     "decision": "KEEP",
-    "intent": "Qualify exact manual ZIP and stable three-owner OneShell contract without changing the cognitive runtime.",
-    "before_assessment": "PR118 CI: 18/21 workflow runs passed; native full suite and recurrent exact successor failed because two inherited consumers stopped at progressive bootstrap.",
-    "after_assessment": "Extend all three inherited pin consumers to the exact OneShell successor. Reproduced both CI failures; exact workflow gate, both adaptive pin tests and 64 provenance tests pass. Physical document drift and forged predecessor each rejected by both failing oracles; restoration passes. Full new-HEAD CI and actual Host acceptance remain open. Subsequent seed replay exposed three failures due to the historical reflection pin; retained the exact historical blob and extended the active lock, with all three seed tests passing. PR118 second corrected HEAD: 19/21 workflow runs passed; both Product Integrity runs failed on the missing Host chooses HOW clause. Both native prompt oracles reproduce the omission; restore the original 18-byte boundary and repin only the unmerged OneShell candidate and its reader binding. Both targeted tests pass. Cross-consumer sweep additionally reproduced three PR3 handoff failures: single ZIP, independent digest and labelled pre-PR test clauses. Restore inherited bilingual anchors while retaining exact-link-only rules; 7996-byte prompt and 40 native contract tests passed. No historical test or baseline pin weakened.",
-    "next_action": "Re-run complete PR118 CI on the corrected tree and independently qualify actual installed Host; preserve canonical local and global gates.",
-    "rollback": "Revert scoped OS/1 commits and matching generated receipts together; restore prior Project sources explicitly without replaying turns.",
+    "intent": "Strengthen OneShell continuity through the existing presentation owner without changing cognition or authority.",
+    "before_assessment": "OS/1.1 laboratory found uncontrolled logo geometry, per-family display growth, and continuity ambiguity; actual local Markdown also omitted machine B in observed overlays.",
+    "after_assessment": "Bounded local reader, title-only fallback, exact named digest disclosure and immutable machine evidence implemented. Native source and runtime qualification required on final tree; external Host remains blocked.",
+    "next_action": "Run target-native regression and independent installed Host field witness; retain the canonical local and global gates.",
+    "rollback": "Revert scoped OS/1.2 presentation and consumer changes together; restore prior Project sources explicitly without replaying turns.",
     "falsifiers": [
       {
-        "hypothesis": "Historical successor must retain old exact source identities and reject forged lineage.",
-        "counterexample": "Alter expected new or old blob, remove transition, or grant external release.",
+        "hypothesis": "Local representation preserves exact original A and all adverse and machine evidence.",
+        "counterexample": "Alter digest reconstruction, remove original B or produce an unconstrained logo.",
+        "oracle": "test/w4-guided-reader.test.mjs and test/pr3-visual.test.mjs",
+        "status": "PASS_SCOPED"
+      },
+      {
+        "hypothesis": "Historical merged OS/1 remains immutable and active successor is exact.",
+        "counterexample": "Forge predecessor or omit current exact source binding.",
         "oracle": "test/repository-simplification-contract.test.mjs",
         "status": "PASS_SCOPED"
       },
       {
-        "hypothesis": "Exact H0 link and native presentation rules must reject removed or contradictory clauses.",
-        "counterexample": "Allow workflow URL, conceal uncertainty or fabricate controls.",
-        "oracle": "test/oneshell-presentation-owner.test.mjs; test/handoff-link-live-contract.test.mjs",
-        "status": "PASS_SCOPED"
-      },
-      {
-        "hypothesis": "Installed ChatGPT obeys canonical native frame and exact link on actual devices.",
-        "counterexample": "Wrong link, fabricated control, missing evidence or changed A.",
-        "oracle": "Independent desktop/mobile field witness",
+        "hypothesis": "Host graphical continuity is witnessed across sessions and viewports.",
+        "counterexample": "Native host changes logo size or hides material evidence.",
+        "oracle": "Independent installed ChatGPT field observation",
         "status": "BLOCKED_EXTERNAL"
-      },
-      {
-        "hypothesis": "Inherited exact-pin oracles must consume the OneShell successor without accepting drift.",
-        "counterexample": "Physically alter the presentation or forge predecessor hashes, then restore exact bytes.",
-        "oracle": "test/adaptive-strategy.test.mjs and recurrent-integral.yml exact successor gate",
-        "status": "PASS_SCOPED"
-      },
-      {
-        "hypothesis": "Historical seed reflection lock and current OneShell lock are independent obligations.",
-        "counterexample": "Forge the historical or active successor, remove or duplicate the current row, or grant external authority.",
-        "oracle": "test/counterfactual-epistemic-revision-seed.test.mjs",
-        "status": "PASS_SCOPED"
-      },
-      {
-        "hypothesis": "The Host chooses HOW boundary must survive prompt compression.",
-        "counterexample": "Remove the exact inherited Host chooses HOW clause while leaving the runtime untouched.",
-        "oracle": "test/edu-host-contract.test.mjs and test/session-host-ingress.test.mjs",
-        "status": "PASS_SCOPED"
-      },
-      {
-        "hypothesis": "Compression preserves inherited offline and candidate handoff limits alongside OS/1.",
-        "counterexample": "Omit the single ZIP, digest or labelled pre-PR test clauses, as on previous HEAD.",
-        "oracle": "test/pr3-contract.test.mjs; test/handoff-link-live-contract.test.mjs",
-        "status": "PASS_SCOPED"
       }
     ],
     "external": "BLOCKED_EXTERNAL",

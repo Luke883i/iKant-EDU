@@ -64,9 +64,9 @@ const fence=s=>{
  const f=mark.repeat(Math.max(3,0,...runs.map(n=>n+1)));
  return f+'text\n'+s+(s.endsWith('\n')?'':'\n')+f;
 };
-function verticalMarkdown(slots,route,header){
+function verticalMarkdown(slots,route,header,originalSoftwareB=null){
  const identity=header.logo_status==='VERIFIED'&&header.logo_data_uri
-  ?'!['+ONESHELL_BRAND.logo_alt+']('+header.logo_data_uri+') - **'+ONESHELL_BRAND.title+'**'
+  ?'**'+ONESHELL_BRAND.title+'** (logo verificato; dimensione non controllabile in Markdown)'
   :'**'+ONESHELL_BRAND.title+'** (logo non verificato)';
  const markdown=[
    identity,
@@ -76,6 +76,7 @@ function verticalMarkdown(slots,route,header){
    ...(slots.A===''?[]:[fence(slots.A)]),
    '### B · Origine ed esecuzione',
    md(slots.B),
+   ...(originalSoftwareB===null?[]:['**B software originale** · '+md(originalSoftwareB)]),
    '### PROVA · Evidenze',
    md(slots.PROVA),
    '---',
@@ -101,6 +102,10 @@ export const HOST_VISUAL_RENDER_PLAN=Object.freeze({
  PROVA:'FULL_NO_CLAIM_OF_EXTERNAL_SIGNATURE',
  EDGE:'FIRST_OPEN_AND_LEAF',NEXT:'ONE_SAFE_STEP',
  appearance:'NEUTRAL_ACCESSIBLE_NO_FAKE_LOGO_OR_STATUS_BADGE',
+ composition:Object.freeze({version:'OS/1.2',logo_box_css_px:28,logo_fit:'CONTAIN',
+  max_rich_elements:1,h0_rich_elements:0,support_summary_rows_target:3,
+  continuity:'RECOMPOSE_FROM_CURRENT_VERIFIED_INPUT_NO_INHERITED_WIDGET_STATE',
+  overflow:'PRESERVE_MATERIAL_CONTENT_INLINE',host_rendering:'BLOCKED_EXTERNAL'}),
  native_ui_attested:false,host_delivery_attested:false,executable:false
 });
 export const VISUAL_CONTRACT=Object.freeze({
@@ -140,7 +145,7 @@ export function projectOneShellVisual({frame,route,originalAnswer=null}={}){
  * Software frame B remains immutable; no native UI claim or extra cognitive owner.
  */
 export function projectHostObservedVisual({projection,hostObservation}={}){
- if(!VALID_VIEWS.has(projection)||typeof hostObservation!=='string'||
+ if(!VALID_VIEWS.has(projection)||!projection.slots||typeof hostObservation!=='string'||
     !hostObservation.trim()||hostObservation.length>4096)
     throw new TypeError('HOST_OBSERVATION_OR_PROJECTION_INVALID');
  const display={...projection.slots,
@@ -148,7 +153,7 @@ export function projectHostObservedVisual({projection,hostObservation}={}){
  const text=renderOneShell(display);
  if(parseOneShell(text).A!==projection.slots.A)
     throw new TypeError('HOST_CANNOT_REWRITE_OWNER_A');
- const markdown=verticalMarkdown(display,projection.route,projection.header);
+ const markdown=verticalMarkdown(display,projection.route,projection.header,projection.slots.B);
  const observed=Object.freeze({
    schema:'ikant-edu-host-observed-visual/1',
    route:projection.route,source_projection:projection,
@@ -164,9 +169,18 @@ export function projectHostObservedVisual({projection,hostObservation}={}){
  VALID_VIEWS.add(observed);
  return observed;
 }
+// Compress only exact named digest assignments, not arbitrary prose or adverse facts.
+// The unmodified original remains in one accessible disclosure. Never truncate.
+function compactProof(value){
+ if(value.includes('[digest '))return value; // ambiguous pre-existing marker: lossless inline fallback
+ let n=0;
+ const summary=value.replace(/(^|[;\s])((?:request|answer|state|constitution)_sha256=[a-f0-9]{64}|source_head_local=[a-f0-9]{40})(?=$|[;\s.])/gu,
+  (_,prefix,field)=>prefix+field.slice(0,field.indexOf('=')+1)+'[digest '+(++n)+']');
+ return summary.length<value.length?summary:value;
+}
 /** An optional, self-contained, accessible reader of an already-verified projection.
  * This is presentation only: never an execution oracle, Host authority, or new slot.
- * Full B and PROVA remain available through native keyboard-accessible details.
+ * Full B is visible; compacted PROVA retains one keyboard-accessible disclosure.
  */
 export function renderOneShellReaderHtml({projection,locale='it',ownerEvidence=null}={}){
  if(!VALID_VIEWS.has(projection)||!['it','en'].includes(locale))
@@ -189,7 +203,7 @@ export function renderOneShellReaderHtml({projection,locale='it',ownerEvidence=n
  const labels=locale==='it'?{
   status:'ESITO · Stato',answer:'A · Risposta',origin:'B · Origine',
   proof:'PROVA · Evidenze',edge:'EDGE · Limite',next:'NEXT · Prossimo passo',
-  originOpen:'Leggi chi ha eseguito il turno',proofOpen:'Consulta le prove complete',
+  originOpen:'B software originale',proofOpen:'Consulta le prove complete',
   note:slots.A?(receiptRevalidated?
     'Ricevuta software locale rivalidata sui dati forniti; non è firmata e non prova esecuzione ChatGPT o verità.':
     'Cornice coerente; ricevuta del core non rivalidata da questa vista. Esecuzione e verità non attestate.'):
@@ -198,25 +212,29 @@ export function renderOneShellReaderHtml({projection,locale='it',ownerEvidence=n
  }:{
   status:'ESITO · Status',answer:'A · Answer',origin:'B · Origin',
   proof:'PROVA · Evidence',edge:'EDGE · Limitation',next:'NEXT · Next step',
-  originOpen:'Read execution details',proofOpen:'Read complete evidence',
+  originOpen:'Original software B',proofOpen:'Read complete evidence',
   note:slots.A?(receiptRevalidated?
     'Local self-receipt revalidated against supplied turn data; not signed, not proof of ChatGPT execution or truth.':
     'Frame is consistent; this reader has not revalidated the original core receipt. Execution and truth are not attested.'):
     'No verified software answer is available in this session.',
   title:'iKant · focused reading'
  };
+ const logoSize=HOST_VISUAL_RENDER_PLAN.composition.logo_box_css_px;
  const logo=projection.header.logo_status==='VERIFIED'&&
    projection.header.logo_data_uri?.startsWith('data:image/png;base64,')
-  ?`<img width="36" height="36" alt="${esc(projection.header.logo_alt)}" src="${projection.header.logo_data_uri}">`:'';
+  ?`<img width="${logoSize}" height="${logoSize}" alt="${esc(projection.header.logo_alt)}" src="${projection.header.logo_data_uri}">`:'';
  const section=(id,title,content,cls='')=>
    `<section class="slot ${cls}" aria-labelledby="${id}"><h2 id="${id}">${title}</h2>${content}</section>`;
- const detail=(id,title,open,value)=>section(id,title,
-   `<details><summary>${open}</summary><p class="raw">${esc(value)}</p></details>`,'technical');
+ const machineB=projection.machine_slots?.B;
+ const proofSummary=compactProof(slots.PROVA);
+ const proofDetail=proofSummary===slots.PROVA?'':
+   `<details><summary>${labels.proofOpen}</summary><p class="raw">${esc(slots.PROVA)}</p></details>`;
  const body=[
   section('status',labels.status,`<p class="status">${esc(slots.ESITO)}</p><p class="hint">${labels.note}</p>`),
   section('answer',labels.answer,slots.A?`<p class="answer">${esc(slots.A)}</p>`:'','primary'),
-  detail('origin',labels.origin,labels.originOpen,slots.B),
-  detail('proof',labels.proof,labels.proofOpen,slots.PROVA),
+  section('origin',labels.origin,`<p class="raw">${esc(slots.B)}</p>`+
+    (machineB!==undefined?`<p class="raw"><strong>${labels.originOpen}</strong>: ${esc(machineB)}</p>`:''),'technical'),
+  section('proof',labels.proof,`<p class="raw">${esc(proofSummary)}</p>`+proofDetail,'technical'),
   section('edge',labels.edge,`<p class="raw">${esc(slots.EDGE)}</p>`),
   section('next',labels.next,`<p class="raw">${esc(slots.NEXT)}</p>`,'next')
  ].join('\n');
@@ -224,19 +242,20 @@ export function renderOneShellReaderHtml({projection,locale='it',ownerEvidence=n
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
 <title>${labels.title}</title><style>
-:root{color-scheme:light; font-family:system-ui,-apple-system,sans-serif;line-height:1.55;color:#202936;background:#f7f8fa}
-*{box-sizing:border-box}body{margin:0}main{max-width:760px;margin:0 auto;padding:18px 16px 48px}
-header{display:flex;align-items:center;gap:12px;margin-bottom:12px}header strong{font-size:1.12rem}
-.frame{background:white;border:1px solid #d9dde3;border-radius:14px;overflow:hidden}
-.slot{padding:16px 20px;border-top:1px solid #e3e6ea}.slot:first-child{border-top:0}
-h2{font-size:.84rem;letter-spacing:.015em;margin:0 0 7px;color:#39485d}
-p{margin:0}.status{font-weight:650;overflow-wrap:anywhere}.hint{font-size:.88rem;color:#425267;margin-top:6px}
-.primary{background:#fff}.answer{font-size:1.19rem;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere}
-.raw{white-space:pre-wrap;overflow-wrap:anywhere}details summary{cursor:pointer;color:#124876;font-weight:600;padding:4px 0}
-details .raw{font-size:.88rem;margin-top:10px;border-left:3px solid #d4dae2;padding-left:12px}
-.next{background:#f1f5f8}
-:focus-visible{outline:3px solid #145b91;outline-offset:4px}@media(max-width:360px){main{padding:8px}.slot{padding:14px}.answer{font-size:1.06rem}}
-@media print{body{background:white}.frame{border:1px solid #999}}
+:root{color-scheme:light dark;font-family:system-ui,-apple-system,sans-serif;line-height:1.5;color:CanvasText;background:Canvas}
+*{box-sizing:border-box}body{margin:0}main{max-width:760px;margin:0 auto;padding:12px 12px 24px}
+header{display:flex;align-items:center;gap:8px;margin-bottom:8px}header strong{font-size:1.125rem}
+header img{width:${logoSize}px;height:${logoSize}px;object-fit:contain;flex:0 0 ${logoSize}px;background:#fff;border-radius:4px}
+.frame{border:1px solid color-mix(in srgb,CanvasText 20%,Canvas);border-radius:8px}
+.slot{padding:8px 12px;border-top:1px solid color-mix(in srgb,CanvasText 16%,Canvas)}.slot:first-child{border-top:0}
+h2{font-size:.75rem;letter-spacing:.015em;margin:0 0 4px;color:CanvasText}
+p{margin:0}.status{font-weight:650;overflow-wrap:anywhere}.hint{font-size:.8125rem;margin-top:4px}
+.answer{font-size:1rem;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}
+.raw{font-size:.8125rem;white-space:pre-wrap;overflow-wrap:anywhere}.raw+.raw{margin-top:4px}
+details summary{cursor:pointer;font-size:.8125rem;font-weight:600;padding:4px 0}
+details .raw{margin-top:4px;border-left:2px solid color-mix(in srgb,CanvasText 20%,Canvas);padding-left:8px}
+:focus-visible{outline:2px solid currentColor;outline-offset:3px}@media(max-width:360px){main{padding:8px}.slot{padding:8px}}
+@media print{body{background:white;color:black}.frame{border:1px solid #999}}
 </style></head><body><main><header>${logo}<strong>iKant OneShell</strong></header>
 <div class="frame" role="group" aria-label="OneShell">${body}</div></main></body></html>\n`;
 }

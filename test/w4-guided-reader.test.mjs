@@ -31,8 +31,11 @@ test('W4 full Node answer and complete B/PROVA remain unchanged, no seventh slot
  for(const k of ONE_SHELL_KEYS)assert.ok(html.includes(esc(projection.slots[k])),k);
  const actual=[...html.matchAll(/<section class="slot [^"]*" aria-labelledby="([a-z]+)"/g)].map(x=>x[1]);
  assert.deepEqual(actual,sections);
- assert.equal((html.match(/<details>/g)||[]).length,2);
- assert.equal((html.match(/<summary>/g)||[]).length,2);
+ assert.equal((html.match(/<details>/g)||[]).length,1); // OS/1.2: one evidence disclosure, B stays visible
+ assert.equal((html.match(/<summary>/g)||[]).length,1);
+ assert.match(html,/<img width="28" height="28"/);
+ assert.ok(html.includes('request_sha256=[digest 1]'));
+ assert.match(html,/<details><summary>Consulta le prove complete<\/summary>/);
  assert.ok(html.indexOf('id="answer"')<html.indexOf('id="proof"'));
  assert.equal((html.match(/class="answer"/g)||[]).length,1);
  assert.match(html,/aria-labelledby="answer"/);
@@ -90,4 +93,39 @@ test('W4 locales change only interface labels, never the software voice',async()
  assert.match(english,/>Read complete evidence</);
  assert.match(italian,/>Consulta le prove complete</);
  assert.match(english,/No verified software answer|not revalidated/);
+});
+
+// Actual reader output, independent expected strings; no proxy policy score.
+test('OS/1.2 stable geometry, visible adverse facts, exact digest reconstruction and one disclosure',()=>{
+ const hash='ab'.repeat(32),head='cd'.repeat(20);
+ const raw=`answer_sha256=${hash}; answer_sha256=${hash}; source_head_local=${head}; UNKNOWN, not zero; BLOCKED_EXTERNAL.`;
+ const frame={origin:'SESSION_CHAT_LOCAL_NODE',receipt_class:'LOCAL_SOFTWARE_SELF_RECEIPT',native_chat_delivery:'NOT_ATTESTED',slots:{ESITO:'PASS_SCOPED',A:'Risposta esatta.',B:'SOFTWARE: adverse observation',PROVA:raw,EDGE:'Review missing.',NEXT:'Verify.'}};
+ const make=f=>projectOneShellVisual({frame:f,route:'SESSION_CHAT_LOCAL_NODE',originalAnswer:f.slots.A});
+ const p=make(frame),other=make({...frame,slots:{...frame.slots,A:'Un altro turno.'}});
+ const host=projectHostObservedVisual({projection:p,hostObservation:'Host observation: NOT_RUN.'});
+ const plan=p.host_render_plan.composition;
+ assert.equal(plan.version,'OS/1.2');assert.equal(plan.logo_box_css_px,28);assert.equal(plan.max_rich_elements,1);
+ assert.equal(plan.h0_rich_elements,0);assert.equal(plan.continuity,'RECOMPOSE_FROM_CURRENT_VERIFIED_INPUT_NO_INHERITED_WIDGET_STATE');
+ assert.ok(Object.isFrozen(plan));assert.deepEqual(other.host_render_plan,p.host_render_plan);assert.deepEqual(host.host_render_plan,p.host_render_plan);
+ assert.match(host.markdown_fallback_utf8,/B software originale.*SOFTWARE: adverse observation/);
+ assert.match(host.markdown_fallback_utf8,/^\*\*iKant OneShell\*\* \(logo verificato/);
+ assert.doesNotMatch(host.markdown_fallback_utf8,/data:image|!\[Logo iKant\]/);
+ const html=renderOneShellReaderHtml({projection:host});
+ const visible=html.replace(/<details>.*?<\/details>/gs,'');
+ assert.match(visible,/<img width="28" height="28"/);assert.match(visible,/object-fit:contain;flex:0 0 28px/);
+ assert.ok(visible.includes('answer_sha256=[digest 1]; answer_sha256=[digest 2]; source_head_local=[digest 3]; UNKNOWN, not zero; BLOCKED_EXTERNAL.'));
+ assert.ok(visible.includes('SOFTWARE: adverse observation'));assert.ok(visible.includes('Host observation: NOT_RUN.'));
+ assert.ok(visible.includes('Review missing.'));assert.ok(visible.includes('Verify.'));
+ assert.ok(!visible.includes(hash));assert.ok(html.includes('<p class="raw">'+raw+'</p></details>'));
+ assert.equal((html.match(/<details>/g)||[]).length,1);
+ assert.equal(p.slots.PROVA,raw);assert.equal(host.machine_slots.B,frame.slots.B);assert.equal(host.original_a_sha256,p.original_a_sha256);
+ assert.equal(host.native_ui_attested,false);assert.equal(host.host_delivery_attested,false);
+ assert.throws(()=>projectHostObservedVisual({projection:host,hostObservation:'stale second projection'}),/HOST_OBSERVATION_OR_PROJECTION_INVALID/);
+ for(const proof of [`answer_sha256=${hash}; existing [digest 1]`, 'UNKNOWN: unstructured evidence',`answer_sha256=${hash}x; malformed`]){
+  const h=renderOneShellReaderHtml({projection:make({...frame,slots:{...frame.slots,PROVA:proof}})});
+  assert.ok(h.includes(esc(proof)));assert.doesNotMatch(h,/<details>/);
+ }
+ const noRun=projectOneShellVisual({frame:hostMethodOnlyFrame(),route:'HOST_METHOD_ONLY'});
+ assert.deepEqual(noRun.host_render_plan,p.host_render_plan);
+ assert.equal(noRun.slots.A,'');assert.equal((renderOneShellReaderHtml({projection:noRun}).match(/<details>/g)||[]).length,0);
 });
