@@ -1,3 +1,4 @@
+import {readFileSync} from 'node:fs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
@@ -96,7 +97,7 @@ test('W4 locales change only interface labels, never the software voice',async()
 });
 
 // Actual reader output, independent expected strings; no proxy policy score.
-test('OS/1.2 stable geometry, visible adverse facts, exact digest reconstruction and one disclosure',()=>{
+test('OS/1.3 stable geometry, visible adverse facts, exact digest reconstruction and one disclosure',()=>{
  const hash='ab'.repeat(32),head='cd'.repeat(20);
  const raw=`answer_sha256=${hash}; answer_sha256=${hash}; source_head_local=${head}; UNKNOWN, not zero; BLOCKED_EXTERNAL.`;
  const frame={origin:'SESSION_CHAT_LOCAL_NODE',receipt_class:'LOCAL_SOFTWARE_SELF_RECEIPT',native_chat_delivery:'NOT_ATTESTED',slots:{ESITO:'PASS_SCOPED',A:'Risposta esatta.',B:'SOFTWARE: adverse observation',PROVA:raw,EDGE:'Review missing.',NEXT:'Verify.'}};
@@ -104,7 +105,7 @@ test('OS/1.2 stable geometry, visible adverse facts, exact digest reconstruction
  const p=make(frame),other=make({...frame,slots:{...frame.slots,A:'Un altro turno.'}});
  const host=projectHostObservedVisual({projection:p,hostObservation:'Host observation: NOT_RUN.'});
  const plan=p.host_render_plan.composition;
- assert.equal(plan.version,'OS/1.2');assert.equal(plan.logo_box_css_px,28);assert.equal(plan.max_rich_elements,1);
+ assert.equal(plan.version,'OS/1.3');assert.equal(plan.logo_box_css_px,28);assert.equal(plan.max_rich_elements,1);
  assert.equal(plan.h0_rich_elements,0);assert.equal(plan.continuity,'RECOMPOSE_FROM_CURRENT_VERIFIED_INPUT_NO_INHERITED_WIDGET_STATE');
  assert.ok(Object.isFrozen(plan));assert.deepEqual(other.host_render_plan,p.host_render_plan);assert.deepEqual(host.host_render_plan,p.host_render_plan);
  assert.match(host.markdown_fallback_utf8,/B software originale.*SOFTWARE: adverse observation/);
@@ -128,4 +129,34 @@ test('OS/1.2 stable geometry, visible adverse facts, exact digest reconstruction
  const noRun=projectOneShellVisual({frame:hostMethodOnlyFrame(),route:'HOST_METHOD_ONLY'});
  assert.deepEqual(noRun.host_render_plan,p.host_render_plan);
  assert.equal(noRun.slots.A,'');assert.equal((renderOneShellReaderHtml({projection:noRun}).match(/<details>/g)||[]).length,0);
+});
+
+test('OS/1.3 exact duplicate B keeps two sources and generalized digest occurrences, not paraphrase',async()=>{
+ const {projection,frame}=await testFrame();
+ const host=projectHostObservedVisual({projection,hostObservation:projection.slots.B});
+ const html=renderOneShellReaderHtml({projection:host});
+ assert.equal(html.split(esc(frame.slots.B)).length-1,1);
+ assert.equal(host.machine_slots.B,frame.slots.B);assert.match(html,/provenienze distinte/);assert.match(host.markdown_fallback_utf8,/provenienze distinte/);
+ const distinct=projectHostObservedVisual({projection,hostObservation:projection.slots.B+' Not the same scope.'});
+ assert.equal(renderOneShellReaderHtml({projection:distinct}).split(esc(frame.slots.B)).length-1,2);
+ const digest='ad'.repeat(32),proof=`integration_sha256=${digest}; central_coherence_sha256=${digest}; feedback_binding_sha256=${digest}; future_field_sha256=${digest}; UNKNOWN; NOT_ATTESTED.`;
+ const p=projectOneShellVisual({frame:{...frame,text:undefined,slots:{...frame.slots,PROVA:proof}},route:projection.route,originalAnswer:frame.slots.A});
+ const compact=renderOneShellReaderHtml({projection:p});
+ assert.equal((compact.match(/<details>/g)||[]).length,1);assert.ok(compact.includes(esc(proof)));
+ const visible=compact.split('<details>')[0];assert.ok(!visible.includes(digest));assert.match(visible,/future_field_sha256=\[digest 4\]; UNKNOWN; NOT_ATTESTED/);
+ assert.equal(p.host_render_plan.composition.logo_policy,'VERIFIED_COMPACT_INLINE_PREFERRED_EXACT_PIXELS_NOT_GATE');
+ assert.equal(p.host_render_plan.composition.action_budget,'AUTHORIZED_OPERATIONS_NOT_EPISTEMIC_ELEMENTS');
+});
+
+test('OS/1.3 source rules preserve native approximate branding, in-flow receipt and operational priority',()=>{
+ const presentation=readFileSync(new URL('../project/ONESHELL_PRESENTATION.md',import.meta.url),'utf8');
+ const library=readFileSync(new URL('../project/ONESHELL_EPISTEMIC_LIBRARY.md',import.meta.url),'utf8');
+ const guide=readFileSync(new URL('../project/INSTALL_SESSION_CHAT.md',import.meta.url),'utf8');
+ assert.match(presentation,/If exact size is unavailable but a real compact inline image is available, show the verified emblem/);
+ assert.match(presentation,/Only if no verified compact inline rendering is available use title-only/);
+ assert.doesNotMatch(presentation,/If the Host cannot request this bounded inline size, use title-only/);
+ assert.match(library,/never a popover, overlay or nested scroll/);
+ assert.match(library,/outside the epistemic budget/);assert.match(library,/H0 still forbids other controls\/links/);
+ assert.match(guide,/explicit request to activate\/revoke the diary is a control request before ordinary EDU dispatch/);
+ assert.match(guide,/no replay, fake click, extra turn or restart/);
 });

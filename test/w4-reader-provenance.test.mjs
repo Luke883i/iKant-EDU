@@ -102,3 +102,19 @@ test('W4 real JSONL runner accepts explicit operator env only, with no implicit 
  assert.equal(now.oneshell.slots.A,now.answer);
  assert.equal(digest(now.answer),now.receipt.answer_sha256);
 });
+
+test('OS/1.3 typed receipt has every original field/value and rejects mismatched or ambiguous frame binding',async()=>{
+ const {ownerEvidence,projection,result}=await makeTurn();
+ const html=renderOneShellReaderHtml({projection,ownerEvidence});
+ assert.equal((html.match(/<details>/g)||[]).length,1);
+ const unescape=s=>s.replaceAll('&quot;','"').replaceAll('&#39;',"'").replaceAll('&lt;','<').replaceAll('&gt;','>').replaceAll('&amp;','&');
+ const actual=Object.fromEntries([...html.matchAll(/<tr><th scope="row">([^<]*)<\/th><td>([^<]*)<\/td><\/tr>/g)].map(x=>[unescape(x[1]),JSON.parse(unescape(x[2]))]));
+ assert.deepEqual(actual,result.receipt);
+ assert.match(html.split('<details>')[0],/4 impronte \(richiesta, risposta, stato, costituzione\)/);
+ assert.ok(!html.split('<details>')[0].includes(result.receipt.integration_sha256));
+ assert.ok(html.indexOf('</details>')<html.indexOf('id="edge"'));
+ for(const proof of ['FAKE RECEIPT',projection.slots.PROVA+'; request_sha256='+'0'.repeat(64),projection.slots.PROVA.replace(result.receipt.state_sha256,'0'.repeat(64))]){
+  const p=projectOneShellVisual({frame:{origin:projection.route,native_chat_delivery:'NOT_ATTESTED',receipt_class:'LOCAL_SOFTWARE_SELF_RECEIPT',slots:{...projection.slots,PROVA:proof}},route:projection.route,originalAnswer:result.answer});
+  assert.throws(()=>renderOneShellReaderHtml({projection:p,ownerEvidence}),/READER_OWNER_RECEIPT_INVALID/);
+ }
+});

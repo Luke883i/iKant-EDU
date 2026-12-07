@@ -64,6 +64,9 @@ const fence=s=>{
  const f=mark.repeat(Math.max(3,0,...runs.map(n=>n+1)));
  return f+'text\n'+s+(s.endsWith('\n')?'':'\n')+f;
 };
+const HOST_B_PREFIX='HOST ChatGPT (self-reported; no native attestation): ';
+// Equality of payload is not equality of provenance. Both origins remain explicit.
+const sameB=(host,machine)=>typeof machine==='string'&&host===HOST_B_PREFIX+machine;
 function verticalMarkdown(slots,route,header,originalSoftwareB=null){
  const identity=header.logo_status==='VERIFIED'&&header.logo_data_uri
   ?'**'+ONESHELL_BRAND.title+'** (logo verificato; dimensione non controllabile in Markdown)'
@@ -76,7 +79,7 @@ function verticalMarkdown(slots,route,header,originalSoftwareB=null){
    ...(slots.A===''?[]:[fence(slots.A)]),
    '### B · Origine ed esecuzione',
    md(slots.B),
-   ...(originalSoftwareB===null?[]:['**B software originale** · '+md(originalSoftwareB)]),
+   ...(originalSoftwareB===null?[]:[sameB(slots.B,originalSoftwareB)?'**B software originale** · identico al testo Host sopra (provenienze distinte).':'**B software originale** · '+md(originalSoftwareB)]),
    '### PROVA · Evidenze',
    md(slots.PROVA),
    '---',
@@ -102,7 +105,10 @@ export const HOST_VISUAL_RENDER_PLAN=Object.freeze({
  PROVA:'FULL_NO_CLAIM_OF_EXTERNAL_SIGNATURE',
  EDGE:'FIRST_OPEN_AND_LEAF',NEXT:'ONE_SAFE_STEP',
  appearance:'NEUTRAL_ACCESSIBLE_NO_FAKE_LOGO_OR_STATUS_BADGE',
- composition:Object.freeze({version:'OS/1.2',logo_box_css_px:28,logo_fit:'CONTAIN',
+ composition:Object.freeze({version:'OS/1.3',logo_box_css_px:28,logo_fit:'CONTAIN',
+  logo_policy:'VERIFIED_COMPACT_INLINE_PREFERRED_EXACT_PIXELS_NOT_GATE',
+  receipt_detail:'IN_FLOW_NO_OVERLAY_OR_NESTED_SCROLL',
+  action_budget:'AUTHORIZED_OPERATIONS_NOT_EPISTEMIC_ELEMENTS',
   max_rich_elements:1,h0_rich_elements:0,support_summary_rows_target:3,
   continuity:'RECOMPOSE_FROM_CURRENT_VERIFIED_INPUT_NO_INHERITED_WIDGET_STATE',
   overflow:'PRESERVE_MATERIAL_CONTENT_INLINE',host_rendering:'BLOCKED_EXTERNAL'}),
@@ -149,7 +155,7 @@ export function projectHostObservedVisual({projection,hostObservation}={}){
     !hostObservation.trim()||hostObservation.length>4096)
     throw new TypeError('HOST_OBSERVATION_OR_PROJECTION_INVALID');
  const display={...projection.slots,
-   B:'HOST ChatGPT (self-reported; no native attestation): '+hostObservation};
+   B:HOST_B_PREFIX+hostObservation};
  const text=renderOneShell(display);
  if(parseOneShell(text).A!==projection.slots.A)
     throw new TypeError('HOST_CANNOT_REWRITE_OWNER_A');
@@ -174,7 +180,7 @@ export function projectHostObservedVisual({projection,hostObservation}={}){
 function compactProof(value){
  if(value.includes('[digest '))return value; // ambiguous pre-existing marker: lossless inline fallback
  let n=0;
- const summary=value.replace(/(^|[;\s])((?:request|answer|state|constitution)_sha256=[a-f0-9]{64}|source_head_local=[a-f0-9]{40})(?=$|[;\s.])/gu,
+ const summary=value.replace(/(^|[;\s])([a-z][a-z0-9_]*_sha256=[a-f0-9]{64}|source_head_local=[a-f0-9]{40})(?=$|[;\s.])/gu,
   (_,prefix,field)=>prefix+field.slice(0,field.indexOf('=')+1)+'[digest '+(++n)+']');
  return summary.length<value.length?summary:value;
 }
@@ -188,12 +194,17 @@ export function renderOneShellReaderHtml({projection,locale='it',ownerEvidence=n
  // A validated visual frame is NOT evidence that a core turn was executed.
  // Only an explicitly supplied original state/result can revalidate the local
  // self-receipt, and even that is not independent origin or ChatGPT delivery.
- let receiptRevalidated=false;
+ let receiptRevalidated=false,verifiedReceipt=null;
  if(ownerEvidence!==null){
    try{
      const sourceSlots=projection.machine_slots??projection.slots;
+     const receipt=ownerEvidence?.result?.receipt;
+     // Identical answer text can occur on different turns. Bind request/state as well.
+     const fields=[...sourceSlots.PROVA.matchAll(/(?:^|[;\s])([a-z][a-z0-9_]*_sha256)=([a-f0-9]{64})(?=$|[;\s.])/gu)];
      receiptRevalidated=sourceSlots.A===ownerEvidence?.result?.answer&&
-       verifyLocalTurnReceipt(ownerEvidence)===true;
+       verifyLocalTurnReceipt(ownerEvidence)===true&&
+       ['request_sha256','answer_sha256','state_sha256'].every(k=>{const matches=fields.filter(x=>x[1]===k);return matches.length===1&&matches[0][2]===receipt[k];});
+     if(receiptRevalidated)verifiedReceipt=receipt;
    }catch{receiptRevalidated=false;}
    if(!receiptRevalidated)throw new TypeError('READER_OWNER_RECEIPT_INVALID');
  }
@@ -226,14 +237,23 @@ export function renderOneShellReaderHtml({projection,locale='it',ownerEvidence=n
  const section=(id,title,content,cls='')=>
    `<section class="slot ${cls}" aria-labelledby="${id}"><h2 id="${id}">${title}</h2>${content}</section>`;
  const machineB=projection.machine_slots?.B;
- const proofSummary=compactProof(slots.PROVA);
- const proofDetail=proofSummary===slots.PROVA?'':
-   `<details><summary>${labels.proofOpen}</summary><p class="raw">${esc(slots.PROVA)}</p></details>`;
+ // The canonical full Node proof starts with this exact, revalidated four-hash group.
+ // Group only this literal run; arbitrary prose and unknown digest fields keep the ordinal fallback.
+ const digestKeys=['request_sha256','answer_sha256','state_sha256','constitution_sha256'];
+ const group=verifiedReceipt?digestKeys.map(k=>k+'='+verifiedReceipt[k]).join('; '):null;
+ const prefix='Ricevuta software locale: ';
+ const compactGroup=group&&!slots.PROVA.includes('[digest ')&&slots.PROVA.startsWith(prefix+group+'; ')?
+   prefix+(locale==='it'?'4 impronte (richiesta, risposta, stato, costituzione)':'4 digests (request, answer, state, constitution)')+slots.PROVA.slice(prefix.length+group.length):slots.PROVA;
+ const proofSummary=compactProof(compactGroup);
+ // Use actual revalidated structured receipt, never parse an arbitrary Host dump.
+ const receiptRows=verifiedReceipt?`<table class="receipt"><caption>${locale==='it'?'Ricevuta originale (valori JSON)':'Original receipt (JSON values)'}</caption><tbody>${Object.entries(verifiedReceipt).map(([k,v])=>`<tr><th scope="row">${esc(k)}</th><td>${esc(JSON.stringify(v))}</td></tr>`).join('')}</tbody></table>`:'';
+ const proofDetail=proofSummary===slots.PROVA&&!receiptRows?'':
+   `<details><summary>${labels.proofOpen}</summary>${receiptRows}<p class="raw">${esc(slots.PROVA)}</p></details>`;
  const body=[
   section('status',labels.status,`<p class="status">${esc(slots.ESITO)}</p><p class="hint">${labels.note}</p>`),
   section('answer',labels.answer,slots.A?`<p class="answer">${esc(slots.A)}</p>`:'','primary'),
   section('origin',labels.origin,`<p class="raw">${esc(slots.B)}</p>`+
-    (machineB!==undefined?`<p class="raw"><strong>${labels.originOpen}</strong>: ${esc(machineB)}</p>`:''),'technical'),
+    (machineB!==undefined?`<p class="raw"><strong>${labels.originOpen}</strong>: ${sameB(slots.B,machineB)?(locale==='it'?'identico al testo Host sopra; provenienze distinte.':'identical to Host text above; distinct provenance.'):esc(machineB)}</p>`:''),'technical'),
   section('proof',labels.proof,`<p class="raw">${esc(proofSummary)}</p>`+proofDetail,'technical'),
   section('edge',labels.edge,`<p class="raw">${esc(slots.EDGE)}</p>`),
   section('next',labels.next,`<p class="raw">${esc(slots.NEXT)}</p>`,'next')
@@ -254,6 +274,7 @@ p{margin:0}.status{font-weight:650;overflow-wrap:anywhere}.hint{font-size:.8125r
 .raw{font-size:.8125rem;white-space:pre-wrap;overflow-wrap:anywhere}.raw+.raw{margin-top:4px}
 details summary{cursor:pointer;font-size:.8125rem;font-weight:600;padding:4px 0}
 details .raw{margin-top:4px;border-left:2px solid color-mix(in srgb,CanvasText 20%,Canvas);padding-left:8px}
+.receipt{width:100%;table-layout:fixed;border-collapse:collapse;font-size:.75rem;margin-top:8px;text-align:left}.receipt caption{text-align:left;font-weight:600}.receipt th,.receipt td{vertical-align:top;overflow-wrap:anywhere;white-space:pre-wrap;padding:3px 4px;border-bottom:1px solid color-mix(in srgb,CanvasText 16%,Canvas)}.receipt th{width:42%;font-weight:500}.receipt td{font-family:ui-monospace,monospace}
 :focus-visible{outline:2px solid currentColor;outline-offset:3px}@media(max-width:360px){main{padding:8px}.slot{padding:8px}}
 @media print{body{background:white;color:black}.frame{border:1px solid #999}}
 </style></head><body><main><header>${logo}<strong>iKant OneShell</strong></header>
