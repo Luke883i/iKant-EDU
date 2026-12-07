@@ -49,7 +49,11 @@ test('Observed utility: exact source and historical locks',()=>{
   assert.equal(q0.schema,'ikant-durable-export-source-transitions/1');assert.equal(q0.source_base_sha,'eb5c64a4317c0e8f5d89cd960f5813a5e3633bd7');assert.equal(q0.external_release,'BLOCKED_EXTERNAL');
   assert.ok(q0Rows.length<=1,path);const q0Row=q0Rows[0];
   if(q0Row){assert.equal(q0Row.previous_active_blob_sha,priorActive,path);assert.equal(execFileSync('git',['rev-parse',q0.source_base_sha+':'+path],{encoding:'utf8'}).trim(),priorActive,path);}
-  assert.equal(execFileSync('git',['hash-object',path],{encoding:'utf8'}).trim(),q0Row?.allowed_blob_sha??priorActive,path);
+  const q0Active=q0Row?.allowed_blob_sha??priorActive,os13=transitions.oneshell_recovery_source_transitions,recoveryRows=os13.files.filter(x=>x.path===path);
+  assert.equal(os13.schema,'ikant-oneshell-recovery-source-transitions/1');assert.equal(os13.source_base_sha,'5dc811d0359562e5d5f1f69ccec754f20087f192');assert.equal(os13.external_release,'BLOCKED_EXTERNAL');
+  assert.ok(recoveryRows.length<=1,path);const recoveryRow=recoveryRows[0];
+  if(recoveryRow){assert.equal(recoveryRow.previous_active_blob_sha,q0Active,path);assert.equal(execFileSync('git',['rev-parse',os13.source_base_sha+':'+path],{encoding:'utf8'}).trim(),q0Active,path);}
+  assert.equal(execFileSync('git',['hash-object',path],{encoding:'utf8'}).trim(),recoveryRow?.allowed_blob_sha??q0Active,path);
  }
  assert.equal(contract.authority,0);assert.equal(contract.external,'BLOCKED_EXTERNAL');
 });

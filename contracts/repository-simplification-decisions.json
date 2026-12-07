@@ -5678,5 +5678,132 @@
       }
     ],
     "rollback": "Revert the scoped cognitive and durable-export successor together with its exact consumer bindings; no new writer, ontology or authority."
+  },
+  "oneshell_recovery_source_transitions": {
+    "schema": "ikant-oneshell-recovery-source-transitions/1",
+    "source_base_sha": "5dc811d0359562e5d5f1f69ccec754f20087f192",
+    "external_release": "BLOCKED_EXTERNAL",
+    "files": [
+      {
+        "path": ".github/workflows/recurrent-integral.yml",
+        "baseline_blob_sha": null,
+        "previous_active_blob_sha": "d3b4bf475f35776d45df6e8d6becb94855a64e3b",
+        "allowed_blob_sha": "bba720ecd8c226d0e125e0bee544b056e55f5a00",
+        "reason": "OS/1.3 exact recovery successor; preserve PR120 and earlier epochs, no external authority."
+      },
+      {
+        "path": "contracts/documentation-reader-dod.json",
+        "baseline_blob_sha": "1f3b002850623a6ffd7561f7c8c90b96d4bb216a",
+        "previous_active_blob_sha": "9fcae7d65ca151e8b8308143369743c66a0ce030",
+        "allowed_blob_sha": "7df1c11f527c34f3d41269288bdd0a437d3b050d",
+        "reason": "OS/1.3 exact recovery successor; preserve PR120 and earlier epochs, no external authority."
+      },
+      {
+        "path": "contracts/surface-unification.json",
+        "baseline_blob_sha": null,
+        "previous_active_blob_sha": "92ef83c31f5d237efcfdb6220eba505492554377",
+        "allowed_blob_sha": "b84b53e73b5194f033a3363fe26e7b0c12111b42",
+        "reason": "OS/1.3 exact recovery successor; preserve PR120 and earlier epochs, no external authority."
+      },
+      {
+        "path": "project/INSTALL_SESSION_CHAT.md",
+        "baseline_blob_sha": "f669f490c692591fb4af97da50513a2ba5af8cd3",
+        "previous_active_blob_sha": "8fe4a97fc5666bef9cdeb89873909b77b46372f3",
+        "allowed_blob_sha": "4a0c59bd2672957f24e7dceef4382aedd1f0dd6d",
+        "reason": "OS/1.3 exact recovery successor; preserve PR120 and earlier epochs, no external authority."
+      },
+      {
+        "path": "project/ONESHELL_EPISTEMIC_LIBRARY.md",
+        "baseline_blob_sha": null,
+        "previous_active_blob_sha": "d13d7f70cdd9db1a0e8b37939c18cbc515542f39",
+        "allowed_blob_sha": "462a9d38a9cefc1159a3ffee693920b38cbb6d40",
+        "reason": "OS/1.3 exact recovery successor; preserve PR120 and earlier epochs, no external authority."
+      },
+      {
+        "path": "project/ONESHELL_PRESENTATION.md",
+        "baseline_blob_sha": "ef56b9099340031e412a060e0d0c13bd7a0caeef",
+        "previous_active_blob_sha": "18eab8bd62c24eac2da69627dbe064c233a50937",
+        "allowed_blob_sha": "5b7ab7dfa47adb3e20d8029877e71efc28b9c144",
+        "reason": "OS/1.3 exact recovery successor; preserve PR120 and earlier epochs, no external authority."
+      },
+      {
+        "path": "project/PROMPT.md",
+        "baseline_blob_sha": "31707ebf44ea52d27b8f5e1bcc044c7b08ea79bf",
+        "previous_active_blob_sha": "863fc68c443fa5735f871ab6262fee122ceb33e7",
+        "allowed_blob_sha": "2eeeea45d4982851521f4a590482a9178537433b",
+        "reason": "OS/1.3 exact recovery successor; preserve PR120 and earlier epochs, no external authority."
+      },
+      {
+        "path": "scripts/adaptive-local-adoption.mjs",
+        "baseline_blob_sha": null,
+        "previous_active_blob_sha": "af2eb206a02d3669886960b6b29d0655d0f1a2f8",
+        "allowed_blob_sha": "a181dd94ade8d2a2b99fec443b27517979319056",
+        "reason": "OS/1.3 exact recovery successor; preserve PR120 and earlier epochs, no external authority."
+      },
+      {
+        "path": "scripts/adaptive-recurrent-learning.mjs",
+        "baseline_blob_sha": null,
+        "previous_active_blob_sha": "dbf24e5366578e66da6ffa652a557da92bc9f60a",
+        "allowed_blob_sha": "efa57e0e0b3f9c06f22f3ddaa633ff8bf85b9085",
+        "reason": "OS/1.3 exact recovery successor; preserve PR120 and earlier epochs, no external authority."
+      },
+      {
+        "path": "src/oneshell-visual.mjs",
+        "baseline_blob_sha": "1549a2369793d25166d36e51d002bb20fb9ab213",
+        "previous_active_blob_sha": "c708fbc73544a32c73840ab3ab01bba2273db326",
+        "allowed_blob_sha": "0eadb4124470ee2c4f69b8f18c9d28e8d1568d1d",
+        "reason": "OS/1.3 exact recovery successor; preserve PR120 and earlier epochs, no external authority."
+      },
+      {
+        "path": "src/session-chat.mjs",
+        "baseline_blob_sha": "12f239be120081d45cd9b2a20b583538c1473b88",
+        "previous_active_blob_sha": "61925f5d42e2b26cefe10d195a3b03a9cdac1dc7",
+        "allowed_blob_sha": "bfe3f5b9c6e664fe5b052a7918d4a954b1991e59",
+        "reason": "OS/1.3 exact recovery successor; preserve PR120 and earlier epochs, no external authority."
+      },
+      {
+        "path": "test/adaptive-strategy.test.mjs",
+        "baseline_blob_sha": null,
+        "previous_active_blob_sha": "f8017ef424fdd2e72c41c39bcf64aab63a0f61f8",
+        "allowed_blob_sha": "9591485eefff87fc4e9371560fa1662b0bde34b9",
+        "reason": "OS/1.3 exact recovery successor; preserve PR120 and earlier epochs, no external authority."
+      },
+      {
+        "path": "test/adaptive-utility-measurement.test.mjs",
+        "baseline_blob_sha": null,
+        "previous_active_blob_sha": "b25e7cca0fb1e2980e4df148d54faab554daf088",
+        "allowed_blob_sha": "083f2052067cbbb5d25e280e54d328d8778f1d43",
+        "reason": "OS/1.3 exact recovery successor; preserve PR120 and earlier epochs, no external authority."
+      },
+      {
+        "path": "test/central-self-handoff-coherence.test.mjs",
+        "baseline_blob_sha": null,
+        "previous_active_blob_sha": "d863b87a22841c65bbf3be44d129f6c975063310",
+        "allowed_blob_sha": "f9f1db8d5a6371357677e460248b22a377c8eb5e",
+        "reason": "OS/1.3: retain central-self historical guide pins and check the new exact successor, with negative oracles."
+      },
+      {
+        "path": "test/diary-single-consent.test.mjs",
+        "baseline_blob_sha": null,
+        "previous_active_blob_sha": "548eda6980a6a2578668e39667933d9ff287e3ec",
+        "allowed_blob_sha": "fddf3e16ef720cc110d91101ecfd0bce3eb96224",
+        "reason": "OS/1.3 exact recovery successor; preserve PR120 and earlier epochs, no external authority."
+      },
+      {
+        "path": "test/w4-guided-reader.test.mjs",
+        "baseline_blob_sha": "c88a1c04cbee0952b873bff403e4f070accbb1a3",
+        "previous_active_blob_sha": "d3355f415fd256f56b9d959d5b262cf099ceb526",
+        "allowed_blob_sha": "d4a17314e2970c345e29a8d59c03186fc3c27068",
+        "reason": "OS/1.3 exact recovery successor; preserve PR120 and earlier epochs, no external authority."
+      },
+      {
+        "path": "test/w4-reader-provenance.test.mjs",
+        "baseline_blob_sha": "558a01a15a2c4d800a4f768235871bde33764a7b",
+        "previous_active_blob_sha": "558a01a15a2c4d800a4f768235871bde33764a7b",
+        "allowed_blob_sha": "1d98ef527fd07c8842dc3b13e331a056fde28485",
+        "reason": "OS/1.3 exact recovery successor; preserve PR120 and earlier epochs, no external authority."
+      }
+    ],
+    "rollback": "Revert scoped OS/1.3 projection and diary observation together with exact consumers and rebind prior Project sources; no turn replay."
   }
 }

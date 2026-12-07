@@ -1,14 +1,14 @@
 {
   "schema": "ikant-roadmap-reconciliation/1",
-  "base_head": "eb5c64a4317c0e8f5d89cd960f5813a5e3633bd7",
+  "base_head": "5dc811d0359562e5d5f1f69ccec754f20087f192",
   "benchmark_blob": "740b5e90e348200d228ae031b55cdab79c9a7f3f",
   "candidate_blob": "740b5e90e348200d228ae031b55cdab79c9a7f3f",
   "source_status": "NO_SESSION_ROADMAP",
-  "origin": "U0012 authorized PR: rebind the complete U0011 candidate to exact merged PR119, retaining OS/1.2.",
+  "origin": "Authorized OS/1.3 visual and diary recovery, rebased on merged PR120.",
   "authority": "PROPOSAL_ONLY_NO_APPROVAL",
   "relay": "REQUIRED_NOT_ATTESTED",
-  "selected": "U0012_COGNITIVE_DURABLE_TRANSPLANT",
-  "next_action": "Qualify the complete integrated tree with native tests, CI and independent review; preserve canonical local and global gates.",
+  "selected": "ONESHELL_OS13_RECOVERY",
+  "next_action": "Qualify same-tree runtime and CI, then independently witness actual ChatGPT branding, receipt and diary controls.",
   "session": null,
   "report": {
     "base_gaps": [
@@ -30,173 +30,161 @@
       "id": "SESSION_UNAVAILABLE",
       "action": "KEEP_GAP",
       "reason": "No complete structured session roadmap supplied; canonical order unchanged.",
-      "evidence": "Exact source preparation and inventory on merged PR119 and U0012."
+      "evidence": "Exact source preparation and inventory on merged PR120 and the OS/1.3 candidate."
     }
   ],
   "source_decisions": [],
   "convergence_trace": {
     "schema": "ikant-roadmap-convergence-trace/1",
-    "base_head": "eb5c64a4317c0e8f5d89cd960f5813a5e3633bd7",
-    "previous_packet": "48b76ba60b896a7f7d670195c9b8eeb3867cf7dc",
+    "base_head": "5dc811d0359562e5d5f1f69ccec754f20087f192",
+    "previous_packet": "458394157f97be6eb591bf0643c21671df413628",
+    "before_next": "ADAPTIVE_CONVERGENCE",
     "changes": [
       {
         "path": ".github/workflows/recurrent-integral.yml",
-        "before": "100644 blob 5377bab3030759a79ada65fb204694cdbca7330c",
-        "after": "100644 blob d3b4bf475f35776d45df6e8d6becb94855a64e3b"
-      },
-      {
-        "path": "contracts/decision-control-admission.json",
-        "before": "100644 blob 9198019abc8b38fd485639725972c5d4d55b8190",
-        "after": "100644 blob 3ff772ff1d7d90010c3ccf7de6dd47e00f765516"
+        "before": "100644 blob d3b4bf475f35776d45df6e8d6becb94855a64e3b",
+        "after": "100644 blob bba720ecd8c226d0e125e0bee544b056e55f5a00"
       },
       {
         "path": "contracts/documentation-reader-dod.json",
-        "before": "100644 blob fd78722ee165a29f9c29ae52a7c1ccdfeb0a4a15",
-        "after": "100644 blob 9fcae7d65ca151e8b8308143369743c66a0ce030"
-      },
-      {
-        "path": "contracts/functional-access.json",
-        "before": "100644 blob 0e54bc4d766a95ac590055c47fe6a39b2de2872d",
-        "after": "100644 blob d8c67f16c6ca787686539270b7b6a66e6415cbe7"
-      },
-      {
-        "path": "contracts/knowledge-triangle.json",
-        "before": "100644 blob fe043be07f8aa90b5a56bb058473572fd856d806",
-        "after": "100644 blob 6b3e6236ac56db63f2b431653bd55d8c04dd3bc7"
+        "before": "100644 blob 9fcae7d65ca151e8b8308143369743c66a0ce030",
+        "after": "100644 blob 7df1c11f527c34f3d41269288bdd0a437d3b050d"
       },
       {
         "path": "contracts/repository-simplification-decisions.json",
-        "before": "100644 blob 297b9d9545f8a4684c6c238aec4aecf336956c95",
-        "after": "100644 blob c8247c4bc0ae3e6f242abc30cca5d231b9ed5976"
+        "before": "100644 blob c8247c4bc0ae3e6f242abc30cca5d231b9ed5976",
+        "after": "100644 blob d9aa1ffad2a3cdb9e576d07501d4138a47df110f"
       },
       {
         "path": "contracts/surface-unification.json",
-        "before": "100644 blob a533ed3beb2ae09e243550c29c24e1c5f8d290bc",
-        "after": "100644 blob 92ef83c31f5d237efcfdb6220eba505492554377"
+        "before": "100644 blob 92ef83c31f5d237efcfdb6220eba505492554377",
+        "after": "100644 blob b84b53e73b5194f033a3363fe26e7b0c12111b42"
+      },
+      {
+        "path": "project/INSTALL_SESSION_CHAT.md",
+        "before": "100644 blob 8fe4a97fc5666bef9cdeb89873909b77b46372f3",
+        "after": "100644 blob 4a0c59bd2672957f24e7dceef4382aedd1f0dd6d"
+      },
+      {
+        "path": "project/ONESHELL_EPISTEMIC_LIBRARY.md",
+        "before": "100644 blob d13d7f70cdd9db1a0e8b37939c18cbc515542f39",
+        "after": "100644 blob 462a9d38a9cefc1159a3ffee693920b38cbb6d40"
+      },
+      {
+        "path": "project/ONESHELL_PRESENTATION.md",
+        "before": "100644 blob 18eab8bd62c24eac2da69627dbe064c233a50937",
+        "after": "100644 blob 5b7ab7dfa47adb3e20d8029877e71efc28b9c144"
+      },
+      {
+        "path": "project/PROMPT.md",
+        "before": "100644 blob 863fc68c443fa5735f871ab6262fee122ceb33e7",
+        "after": "100644 blob 2eeeea45d4982851521f4a590482a9178537433b"
       },
       {
         "path": "scripts/adaptive-local-adoption.mjs",
-        "before": "100644 blob c22d9b7cc7736f980c2388a1d382d7e28fe2c4c1",
-        "after": "100644 blob af2eb206a02d3669886960b6b29d0655d0f1a2f8"
+        "before": "100644 blob af2eb206a02d3669886960b6b29d0655d0f1a2f8",
+        "after": "100644 blob a181dd94ade8d2a2b99fec443b27517979319056"
       },
       {
         "path": "scripts/adaptive-recurrent-learning.mjs",
-        "before": "100644 blob 9ffbbb51387dca3a2b849a1a8f50262518c07ee5",
-        "after": "100644 blob dbf24e5366578e66da6ffa652a557da92bc9f60a"
+        "before": "100644 blob dbf24e5366578e66da6ffa652a557da92bc9f60a",
+        "after": "100644 blob efa57e0e0b3f9c06f22f3ddaa633ff8bf85b9085"
       },
       {
-        "path": "scripts/adaptive-strategy-synthesis.mjs",
-        "before": "100644 blob c40cf290aee0750aac62f623c2e82fcf0f575bee",
-        "after": "100644 blob 619be943b00358a074b68bd797431f8bd627973e"
+        "path": "src/oneshell-visual.mjs",
+        "before": "100644 blob c708fbc73544a32c73840ab3ab01bba2273db326",
+        "after": "100644 blob 0eadb4124470ee2c4f69b8f18c9d28e8d1568d1d"
       },
       {
-        "path": "scripts/decision-control-contract-check.mjs",
-        "before": "100644 blob d9f21c0d18ea7c90ed09f35bceaae957cec13c70",
-        "after": "100644 blob 5969cc7fbb81f65ca0b8ce3b32f45549214c6080"
-      },
-      {
-        "path": "scripts/recurrent-integral-completion.mjs",
-        "before": "100644 blob 69a949ccbdb8d9f409dbb6f3a7c9e31a37e5a7b4",
-        "after": "100644 blob 9287ebbc9714306e18ae253963f4b5a1fd73e9a5"
-      },
-      {
-        "path": "src/cognitive-backlog.mjs",
-        "before": "100644 blob 76efed6deb42fe52b05ad67f22e8fb56b99a6b8c",
-        "after": "100644 blob cef05540a4b30ca3fcfe1eb071c150bf523abc74"
-      },
-      {
-        "path": "src/core.mjs",
-        "before": "100644 blob 9bc336ecad246b5b796473b8ca111f0d11aad192",
-        "after": "100644 blob d08123039a5a51acfd9c6c7117c02140204d76b4"
-      },
-      {
-        "path": "src/store.mjs",
-        "before": "100644 blob 8f9a2c573f83de1a21935a9b54ac57626e2dcadd",
-        "after": "100644 blob 2825ca69f1930c342f7a7c526df98a7d45f68e32"
-      },
-      {
-        "path": "test/adaptive-recurrent-learning.test.mjs",
-        "before": "100644 blob 7efa62589a086096368fcc1836a920f36481a922",
-        "after": "100644 blob 49d8d05b584a751df9152c3c671bca329d41f64e"
+        "path": "src/session-chat.mjs",
+        "before": "100644 blob 61925f5d42e2b26cefe10d195a3b03a9cdac1dc7",
+        "after": "100644 blob bfe3f5b9c6e664fe5b052a7918d4a954b1991e59"
       },
       {
         "path": "test/adaptive-strategy.test.mjs",
-        "before": "100644 blob 1897ff1694c3e7474ae81598f78ab7f70f896afb",
-        "after": "100644 blob f8017ef424fdd2e72c41c39bcf64aab63a0f61f8"
+        "before": "100644 blob f8017ef424fdd2e72c41c39bcf64aab63a0f61f8",
+        "after": "100644 blob 9591485eefff87fc4e9371560fa1662b0bde34b9"
       },
       {
         "path": "test/adaptive-utility-measurement.test.mjs",
-        "before": "100644 blob 7b1c3b383372073e7a284c32712d2da32fa9d287",
-        "after": "100644 blob b25e7cca0fb1e2980e4df148d54faab554daf088"
+        "before": "100644 blob b25e7cca0fb1e2980e4df148d54faab554daf088",
+        "after": "100644 blob 083f2052067cbbb5d25e280e54d328d8778f1d43"
       },
       {
-        "path": "test/cognitive-foundations.test.mjs",
-        "before": "100644 blob dd46e67533ce764cbeb40439ded6b8fd68194547",
-        "after": "100644 blob 076a0322d490fa8459542e4f20c0348c06ca3d94"
+        "path": "test/central-self-handoff-coherence.test.mjs",
+        "before": "100644 blob d863b87a22841c65bbf3be44d129f6c975063310",
+        "after": "100644 blob f9f1db8d5a6371357677e460248b22a377c8eb5e"
       },
       {
-        "path": "test/counterfactual-epistemic-revision.test.mjs",
-        "before": "100644 blob 8b5d01a614eb84834fe0e9a7ce967451d7ad982d",
-        "after": "100644 blob 1615fdd89053146a3e2d32ef0f8a07faaa63912b"
-      },
-      {
-        "path": "test/decision-control-contract.test.mjs",
-        "before": "100644 blob c0e7774323f5e25d75d3d2ee70b9bec8ac2a5e61",
-        "after": "100644 blob 0368867b6977bf6df7a663b48673ab284aaee93e"
-      },
-      {
-        "path": "test/dialogue-composition-adoption.test.mjs",
-        "before": "100644 blob 57fbe7928f048fe321bd0346e66f372d2cf623c7",
-        "after": "100644 blob fe4e401a94f6f0d328f5459e8fa23bde81cac10e"
-      },
-      {
-        "path": "test/e2e.test.mjs",
-        "before": "100644 blob 64d32d943449527947e17aa2a0d25c4698642588",
-        "after": "100644 blob 81e123d9157cdec8d6149a0136ecdcaa2b72ca91"
-      },
-      {
-        "path": "test/q0-durable-export.test.mjs",
-        "before": null,
-        "after": "100644 blob 15ea18fa93a3208d3aac0ded70fd676b06376d0e"
+        "path": "test/diary-single-consent.test.mjs",
+        "before": "100644 blob 548eda6980a6a2578668e39667933d9ff287e3ec",
+        "after": "100644 blob fddf3e16ef720cc110d91101ecfd0bce3eb96224"
       },
       {
         "path": "test/repository-simplification-contract.test.mjs",
-        "before": "100644 blob 41c76b997651774ff2d2e151fe432800a48cc580",
-        "after": "100644 blob c0e1119069f28f56d524a22e5edac69fe751cafa"
+        "before": "100644 blob c0e1119069f28f56d524a22e5edac69fe751cafa",
+        "after": "100644 blob 682c7575fcf24c5cfcc7bc95217471984780c879"
+      },
+      {
+        "path": "test/w4-guided-reader.test.mjs",
+        "before": "100644 blob d3355f415fd256f56b9d959d5b262cf099ceb526",
+        "after": "100644 blob d4a17314e2970c345e29a8d59c03186fc3c27068"
+      },
+      {
+        "path": "test/w4-reader-provenance.test.mjs",
+        "before": "100644 blob 558a01a15a2c4d800a4f768235871bde33764a7b",
+        "after": "100644 blob 1d98ef527fd07c8842dc3b13e331a056fde28485"
       }
     ],
-    "before_next": "ADAPTIVE_CONVERGENCE",
     "after_next": "ADAPTIVE_CONVERGENCE",
     "decision": "KEEP",
-    "intent": "Transplant coherent durable export, real consumer oracles, bounded exact grounding and versioned compact proof while preserving OS/1.2 and all historical epochs.",
-    "before_assessment": "Authenticated PR119 tree and commit; 1271/1271 native tests on original. Seven source conflicts with U0011.",
-    "after_assessment": "Reconciled exact successor epoch; export, privacy, integrity, concurrency, rollback, grounding and actual surface probes passed. Initial selected run 111/112; utility cwd regression corrected and its test passed. Full final regression required before review.",
-    "next_action": "Qualify the complete integrated tree with native tests, CI and independent review; preserve canonical local and global gates.",
-    "rollback": "Revert scoped successor together with consumer bindings and generated receipts; retain PR119; old export defects return and older verifier cannot read /3 receipts.",
+    "intent": "Recover native compact branding preference, in-flow typed receipts and live scoped diary observation without changing PR120 cognition or state.",
+    "before_assessment": "Authenticated PR120 tree; historical logo policy conflicts with reported Host experience, unstructured receipt and no explicit ready-session diary status query.",
+    "after_assessment": "Visual/diary 51/51; 15 physical lesions detected and restored; 72 local paired viewport checks passed. Initial full native 1280/1281, central-self historic consumer repaired and rerun. Actual Host and 30% support-area target remain open.",
+    "next_action": "Qualify same-tree runtime and CI, then independently witness actual ChatGPT branding, receipt and diary controls.",
+    "rollback": "Revert scoped OS/1.3 changes and exact successor consumers together; rebind previous Project sources, retain PR120; never replay a cognitive turn.",
     "falsifiers": [
       {
-        "hypothesis": "Durable export stays isolated and coherent",
-        "counterexample": "Ephemeral cache, interleaved writer, integrity corruption or missing consent",
-        "oracle": "export-probe, privacy-probe, q0-integrity-probe and q0-concurrent-probe on rebased native checkout",
+        "hypothesis": "Native compact branding must not require exact pixel control.",
+        "counterexample": "Use title-only despite actual verified compact native rendering.",
+        "oracle": "test/w4-guided-reader.test.mjs source-rule oracle; actual Host witness pending",
         "status": "PASS_SCOPED"
       },
       {
-        "hypothesis": "Bounded grounding and exact surface consumer behavior survive rebase",
-        "counterexample": "Dense graph, ambiguity, lost proof attribution or incorrect A/retry",
-        "oracle": "ground-probe and surface-probe; 174 paired comparisons; actual session chat and MCP",
+        "hypothesis": "Original receipt and machine B remain recoverable with distinct provenance.",
+        "counterexample": "Alter request/state digest, collapse unrelated provenance or omit receipt fields.",
+        "oracle": "test/w4-reader-provenance.test.mjs and test/w4-guided-reader.test.mjs",
         "status": "PASS_SCOPED"
       },
       {
-        "hypothesis": "Historical lineage and workflow pin resolution remain active",
-        "counterexample": "Wrong source epoch or consumer binding",
-        "oracle": "Native selected tests and both workflow inline source-pin checks; utility working-directory correction exercised",
+        "hypothesis": "Diary query creates no turn, report, permission or approval.",
+        "counterexample": "Wrong scope, busy transport, malformed grant, permission loss, duplicate enable or revocation.",
+        "oracle": "test/diary-single-consent.test.mjs actual trusted port and bootstrap",
         "status": "PASS_SCOPED"
       },
       {
-        "hypothesis": "Final integrated native regression",
-        "counterexample": "Any native test fails or is incomplete",
-        "oracle": "node --test --test-concurrency=4 test/*.test.mjs on final tree",
+        "hypothesis": "No previous runtime or source regression survives.",
+        "counterexample": "Any native test fails or is incomplete on final tree.",
+        "oracle": "npm test; architecture census; roadmap verification",
         "status": "NOT_RUN"
+      },
+      {
+        "hypothesis": "Real Host interaction and human comprehension are continuous.",
+        "counterexample": "Missing verified logo, overlapping receipt, inert diary or inaccessible original.",
+        "oracle": "Independent installed ChatGPT desktop/mobile field witness",
+        "status": "BLOCKED_EXTERNAL"
+      },
+      {
+        "hypothesis": "The support area must reduce by at least 30 percent on the fixed paired sample.",
+        "counterexample": "Median reduction below 30 percent without hiding any required material content.",
+        "oracle": "72 local Chromium pairs, exact same six Node frames; median 4.59 percent, no generalized claim",
+        "status": "REFUTED"
+      },
+      {
+        "hypothesis": "The historical guide chain must include the exact OS/1.3 successor.",
+        "counterexample": "Missing, unauthorized or forged current guide predecessor.",
+        "oracle": "test/central-self-handoff-coherence.test.mjs, baseline full suite failure reproduced and repaired",
+        "status": "PASS_SCOPED"
       }
     ],
     "external": "BLOCKED_EXTERNAL",

@@ -323,7 +323,7 @@ export const safeHostErrorCode=err=>{
   'UNATTESTED_FIRST_PERSON_IDENTITY_OR_ACTION_CLAIM','OPENAI_PROVIDER_OUTPUT_TOO_LONG',
   'HOST_BRIDGE_TIMEOUT','HOST_BRIDGE_CHANNEL_CLOSED','HOST_BRIDGE_COMPLETION_MISMATCH',
   'HOST_BRIDGE_INPUT_TOO_LARGE','HOST_BRIDGE_EVENT_INVALID','HOST_BRIDGE_EVENT_UNKNOWN',
-  'HOST_BRIDGE_BUSY','HOST_BRIDGE_ANSWER_TOO_LONG','HOST_BRIDGE_PROVIDER_STATE_INVALID','DIARY_ACTIVATION_INVALID']);
+  'HOST_BRIDGE_BUSY','HOST_BRIDGE_ANSWER_TOO_LONG','HOST_BRIDGE_PROVIDER_STATE_INVALID','DIARY_ACTIVATION_INVALID','DIARY_STATUS_INVALID']);
  return allow.has(code)?code:'LOCAL_SESSION_FAILURE';
 };
 const safeError=safeHostErrorCode;
@@ -567,6 +567,18 @@ export async function runHostLanguageLines(input=process.stdin,output=process.st
     if(e.event==='capability'){
      if(active)throw new Error('HOST_BRIDGE_BUSY');
      emit(await runtime.capability(e));continue;
+    }
+    if(e.event==='diary_status'){
+     // Read-only observation of the existing trusted port; never grant or dispatch.
+     if(active)throw new Error('HOST_BRIDGE_BUSY');
+     if(Object.keys(e).length!==2||typeof e.session!=='string'||!/^[a-zA-Z0-9_-]{1,90}$/.test(e.session))throw new Error('DIARY_STATUS_INVALID');
+     const readiness=checkCognitiveDiaryReadiness({...diary,userApproved:true},e.session);
+     const scoped=diary?.approvedSession===e.session,enabled=scoped&&diaryAfterAccepted!==null&&diary.userApproved===true;
+     const ready=readiness.status==='READY_SCOPED';
+     emit({schema:'ikant-cognitive-diary-status/1',event:'diary_status',session:e.session,
+      status:!ready?'BLOCKED':enabled?'ACTIVE':diaryRevoked?'REVOKED':'AVAILABLE',
+      reason:readiness.reason,can_enable:ready&&!enabled,can_revoke:enabled,
+      new_turn:false,authority:0,authorization:'CALLER_CLAIMS_NOT_INDEPENDENTLY_ATTESTED'});continue;
     }
     if(e.event==='diary_enable'){
      // Only the trusted Host may relay a fresh witnessed user approval.

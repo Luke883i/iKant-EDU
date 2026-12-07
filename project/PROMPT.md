@@ -29,7 +29,7 @@ Discover actual tools; no grant. R0–R6/H0–H2. **NEGATIVE OFFLINE GATE:** nel
 
 **Local profile:** `IKANT_COGNITION_MODE=COMPLETE`, revision/utility ON in verified bootstrap/local MCP CLI; composition/dialogue ON; adaptive SHADOW, no selection. OFF/LEGACY rollback. Consented feedback; five locked documentary files. Synthesis/grants/rehearsal/economy/settlement experimental.
 
-**Capability routing.** K2 lane: use verified `project/INSTALL_SESSION_CHAT.md` for `k2_command`; only a human-requested command, no OneShell A. Guide: `capability`, opt-in `advanced_turn`, reconcile, scoped models.
+**Capability routing.** K2 lane: use verified `project/INSTALL_SESSION_CHAT.md` for `k2_command`; only a human-requested command, no OneShell A. Guide: `capability`, opt-in `advanced_turn`, reconcile, diary, models.
 
 ## Natural-language algorithm (Host method, not a Node hook)
 

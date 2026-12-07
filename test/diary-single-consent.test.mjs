@@ -4,7 +4,7 @@ import {createHash} from 'node:crypto';
 import {PassThrough} from 'node:stream';
 import {spawn} from 'node:child_process';
 import {createInterface} from 'node:readline';
-import {readFileSync,writeFileSync,mkdtempSync,rmSync,readdirSync,statSync} from 'node:fs';
+import {readFileSync,writeFileSync,mkdtempSync,rmSync,readdirSync,statSync,chmodSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {fileURLToPath} from 'node:url';
@@ -20,10 +20,15 @@ function start(diary){
  return {send:x=>input.write(JSON.stringify(x)+'\n'),next:async()=>JSON.parse((await lines.next()).value),close:async()=>{input.end();await task;output.end();}};
 }
 const enable={event:'diary_enable',session,ack:'CALLER_APPROVES_PRIVATE_DIARY'};
-async function turn(port,id){
+async function status(port,expected,canEnable,canRevoke,scope=session){
+ port.send({event:'diary_status',session:scope});const x=await port.next();
+ assert.equal(x.schema,'ikant-cognitive-diary-status/1');assert.equal(x.status,expected);assert.equal(x.can_enable,canEnable);assert.equal(x.can_revoke,canRevoke);assert.equal(x.new_turn,false);assert.equal(x.authority,0);return x;
+}
+async function turn(port,id,probeBusy=false){
  const text='Verifica le tue fonti per '+id,answer='Le fonti locali non attestano la verità esterna.';
  port.send({event:'turn',text,requestId:id,session});
  const h=await port.next();assert.equal(h.event,'host_language_request');
+ if(probeBusy){port.send({event:'diary_status',session});assert.equal((await port.next()).owner_status,'HOST_BRIDGE_BUSY');}
  port.send({event:'host_completion',requestId:id,challenge:h.challenge,prompt_sha256:h.prompt_sha256,answer});
  const x=await port.next(),d=await port.next();assert.equal(x.status,'PASS_SCOPED');assert.equal(x.oneshell.slots.A,answer);
  return {x,d,h,text,answer};
@@ -31,10 +36,16 @@ async function turn(port,id){
 test('one witnessed approval enables private diary without restarting; revoke and fresh approval are prospective', {timeout:15000},async()=>{
  const dir=mkdtempSync(join(tmpdir(),'diary-single-')),port=start({operatorApproved:true,userApproved:false,approvedSession:session,outputDirectory:dir});
  try{
-  const before=await turn(port,'before');assert.equal(before.d.reason,'AUTO_DIARY_NOT_ENABLED');assert.deepEqual(readdirSync(dir),[]);
+  await status(port,'AVAILABLE',true,false);assert.deepEqual(readdirSync(dir),[]);
+  assert.equal((await status(port,'BLOCKED',false,false,'other')).reason,'CONSENT_SESSION_SCOPE_MISMATCH');
+  port.send({event:'diary_status',session,operatorApproved:true});assert.equal((await port.next()).owner_status,'DIARY_STATUS_INVALID');
+  const before=await turn(port,'before',true);assert.equal(before.d.reason,'AUTO_DIARY_NOT_ENABLED');assert.deepEqual(readdirSync(dir),[]);
   port.send({...enable,operatorApproved:true});assert.equal((await port.next()).owner_status,'DIARY_ACTIVATION_INVALID');
   port.send({...enable,session:'other'});assert.equal((await port.next()).reason,'CONSENT_SESSION_SCOPE_MISMATCH');
   port.send(enable);const ready=await port.next();assert.equal(ready.event,'diary_enabled');assert.equal(ready.status,'READY_SCOPED');assert.equal(ready.new_turn,false);
+  await status(port,'ACTIVE',false,true);
+  chmodSync(dir,0o755);try{assert.equal((await status(port,'BLOCKED',false,true)).reason,'PRIVATE_OUTPUT_DIRECTORY_PERMISSIONS_REQUIRED');}finally{chmodSync(dir,0o700);}
+  port.send(enable);assert.equal((await port.next()).owner_status,'DIARY_ACTIVATION_INVALID');
   let previousEvidence=null;
   for(const id of ['one','two']){
    const {x,d,h,text,answer}=await turn(port,id);assert.equal(d.status,'CREATED_SCOPED');assert.equal(x.owner_receipt.turn,id==='one'?2:3);
@@ -44,13 +55,14 @@ test('one witnessed approval enables private diary without restarting; revoke an
    previousEvidence={host_language_request:h,owner_output:x};
   }
   port.send({event:'diary_revoke',session,ack:'CALLER_REVOKES_PRIVATE_DIARY'});assert.equal((await port.next()).event,'diary_revoked');
+  await status(port,'REVOKED',true,false);
   assert.equal((await turn(port,'revoked')).d.reason,'DIARY_REVOKED');assert.equal(readdirSync(dir).length,2);
   port.send(enable);assert.equal((await port.next()).event,'diary_enabled');const after=await turn(port,'after');assert.equal(after.d.status,'CREATED_SCOPED');assert.equal(after.d.artifact.turns,1);assert.equal(after.x.owner_receipt.turn,5);
  }finally{await port.close();rmSync(dir,{recursive:true,force:true});}
 });
 test('approval cannot create operator permission or change the prebound output scope', {timeout:15000},async()=>{
  const dir=mkdtempSync(join(tmpdir(),'diary-denied-')),port=start({operatorApproved:false,userApproved:false,approvedSession:session,outputDirectory:dir});
- try{port.send(enable);const denied=await port.next();assert.equal(denied.event,'diary_enable_blocked');assert.equal(denied.reason,'OPERATOR_PERMISSION_REQUIRED');assert.equal(denied.new_turn,false);assert.deepEqual(readdirSync(dir),[]);}
+ try{assert.equal((await status(port,'BLOCKED',false,false)).reason,'OPERATOR_PERMISSION_REQUIRED');port.send(enable);const denied=await port.next();assert.equal(denied.event,'diary_enable_blocked');assert.equal(denied.reason,'OPERATOR_PERMISSION_REQUIRED');assert.equal(denied.new_turn,false);assert.deepEqual(readdirSync(dir),[]);}
  finally{await port.close();rmSync(dir,{recursive:true,force:true});}
 });
 
@@ -63,7 +75,7 @@ test('real bootstrap carries prebound operator scope through opt-out; activation
  const port={send:x=>child.stdin.write(JSON.stringify(x)+'\n'),next:async()=>JSON.parse((await lines.next()).value)};
  try{
   const boot=await port.next();assert.equal(boot.status,'PASS_SCOPED');assert.equal(boot.diary_preflight.status,'EXPLICIT_OPT_OUT');
-  port.send(enable);assert.equal((await port.next()).event,'diary_enabled');
+  await status(port,'AVAILABLE',true,false);port.send(enable);assert.equal((await port.next()).event,'diary_enabled');await status(port,'ACTIVE',false,true);
   const first=await turn(port,'boot-first');assert.equal(first.x.owner_receipt.turn,1);assert.equal(first.d.status,'CREATED_SCOPED');assert.equal(readdirSync(reports).length,1);
  }finally{child.stdin.end();await new Promise(resolve=>{if(child.exitCode!==null)resolve();else child.once('close',resolve);});rmSync(dir,{recursive:true,force:true});rmSync(reports,{recursive:true,force:true});}
 });
