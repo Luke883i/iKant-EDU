@@ -131,7 +131,7 @@ test('Revision historical: merged predecessor receipts and exact disabled behavi
 test('Revision handoff: current authenticated source lock, original local turns and mandatory R0',()=>{
  const d=mkdtempSync(join(tmpdir(),'ikant-revision-handoff-'));
  try{const p=buildFromGit({directory:ROOT}),stage=join(d,'stage'),zip=join(d,'handoff.zip'),dest=join(d,'verified');
- assert.equal(p.files.length,20);assert.equal(p.lock.handoff_setup.length,4);assert.equal(p.payload.size,27);stagePayload(p.payload,stage);
+ assert.equal(p.files.length,20);assert.equal(p.lock.handoff_setup.length,5);assert.equal(p.payload.size,28);stagePayload(p.payload,stage);
  execFileSync('python3',['scripts/test-handoff-zip.py',stage,zip,'valid'],{cwd:ROOT});execFileSync('python3',['scripts/verify-session-handoff.py',zip,p.head,sha(readFileSync(zip)),dest],{cwd:ROOT});
  const prompt=readFileSync(join(dest,'project/PROMPT.md'),'utf8'),owner=readFileSync(join(dest,'project/ONESHELL_PRESENTATION.md'),'utf8'),guide=readFileSync(join(dest,'project/INSTALL_SESSION_CHAT.md'),'utf8');
  assert.ok(Buffer.byteLength(prompt)<8000);assert.match(prompt,/R0:\*\* mandatory/);assert.match(owner,/R0 is mandatory/);assert.match(guide,/R0 is mandatory/);assert.match(guide,/IKANT_EPISTEMIC_REVISION_MODE=ON/);

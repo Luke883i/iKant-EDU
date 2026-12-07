@@ -12,13 +12,19 @@ const blob=p=>{const b=readFileSync(new URL(p,import.meta.url));return createHas
 const ROOT=fileURLToPath(new URL('../',import.meta.url));
 const historical=(head,path)=>execFileSync('git',['rev-parse',head+':'+path],{cwd:ROOT,encoding:'utf8'}).trim();
 const reflectionPath='test/recurrent-reflection.test.mjs';
-function validateReflectionSuccessor(c,transition){
+function validateReflectionSuccessor(c,transition,exact=exactTransition()){
  assert.equal(transition.source_base_sha,'a56d9d41ede240543447bb9792e5c7af6c23f253');assert.equal(transition.external_release,'BLOCKED_EXTERNAL');
  const rows=transition.files.filter(r=>r.path===reflectionPath);assert.equal(rows.length,1);
  assert.equal(rows[0].previous_active_blob_sha,c.predecessor.native_reflection_test_blob);
- assert.equal(rows[0].allowed_blob_sha,blob('./recurrent-reflection.test.mjs'));
+ assert.equal(rows[0].allowed_blob_sha,historical('6a5020cf7e8f25a67c856be89d8d6ee9e7ac0d7a',reflectionPath));
+ assert.equal(exact.schema,'ikant-oneshell-exact-handoff-source-transitions/1');assert.equal(exact.source_base_sha,'6a5020cf7e8f25a67c856be89d8d6ee9e7ac0d7a');assert.equal(exact.external_release,'BLOCKED_EXTERNAL');
+ const active=exact.files.filter(r=>r.path===reflectionPath);assert.equal(active.length,1);
+ assert.equal(active[0].previous_active_blob_sha,rows[0].allowed_blob_sha);assert.equal(active[0].previous_active_blob_sha,historical(exact.source_base_sha,reflectionPath));
+ assert.equal(active[0].allowed_blob_sha,blob('./recurrent-reflection.test.mjs'));
 }
-const transition=()=>read(new URL('../contracts/repository-simplification-decisions.json',import.meta.url)).integrated_activation_source_transitions;
+const transitions=()=>read(new URL('../contracts/repository-simplification-decisions.json',import.meta.url));
+const transition=()=>transitions().integrated_activation_source_transitions;
+const exactTransition=()=>transitions().oneshell_exact_handoff_source_transitions;
 function validate(c){
  assert.equal(c.schema,'ikant-counterfactual-epistemic-revision/1');
  assert.equal(c.status,'DEFERRED_SEED_NOT_IMPLEMENTED');assert.equal(c.logic,'AND');assert.equal(c.authority,0);assert.equal(c.global_acceptance,false);
@@ -45,4 +51,6 @@ test('Counterfactual epistemic revision seed: physical contract mutations reject
 test('Reflection successor: current bytes and historical predecessor are independent obligations',()=>{
  const c=read(file),t=transition();validateReflectionSuccessor(c,t);
  for(const edit of [x=>x.external_release='AUTHORIZED',x=>x.source_base_sha='0'.repeat(40),x=>x.files.find(r=>r.path===reflectionPath).previous_active_blob_sha='0'.repeat(40),x=>x.files.find(r=>r.path===reflectionPath).allowed_blob_sha='0'.repeat(40),x=>x.files.push(x.files.find(r=>r.path===reflectionPath))]){const bad=structuredClone(t);edit(bad);assert.throws(()=>validateReflectionSuccessor(c,bad),assert.AssertionError);}
+ const exact=exactTransition();
+ for(const edit of [x=>x.external_release='AUTHORIZED',x=>x.source_base_sha='0'.repeat(40),x=>x.files.find(r=>r.path===reflectionPath).previous_active_blob_sha='0'.repeat(40),x=>x.files.find(r=>r.path===reflectionPath).allowed_blob_sha='0'.repeat(40),x=>x.files.push(x.files.find(r=>r.path===reflectionPath)),x=>x.files=x.files.filter(r=>r.path!==reflectionPath)]){const bad=structuredClone(exact);edit(bad);assert.throws(()=>validateReflectionSuccessor(c,t,bad),assert.AssertionError);}
 });

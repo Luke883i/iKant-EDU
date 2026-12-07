@@ -155,11 +155,11 @@ test('Recurrent surfaces: actual MCP JSON-RPC and session-chat consume the same 
   }finally{h.close();w.close();}
  });
 });
-test('Recurrent handoff: one verified current ZIP, existing four setup files and actual local profile turn',()=>{
+test('Recurrent handoff: one verified current ZIP, existing five setup files and actual local profile turn',()=>{
  const d=mkdtempSync(join(tmpdir(),'ikant-recurrent-'));
  try{
   const p=buildFromGit(),stage=join(d,'stage'),zip=join(d,'handoff.zip'),dest=join(d,'verified');
-  assert.equal(p.files.length,20);assert.equal(p.payload.size,27);assert.equal(p.lock.handoff_setup.length,4);assert.equal(p.payload.has('src/server.mjs'),false);
+  assert.equal(p.files.length,20);assert.equal(p.payload.size,28);assert.equal(p.lock.handoff_setup.length,5);assert.equal(p.payload.has('src/server.mjs'),false);
   stagePayload(p.payload,stage);
   execFileSync('python3',['scripts/test-handoff-zip.py',stage,zip,'valid'],{cwd:ROOT});
   execFileSync('python3',['scripts/verify-session-handoff.py',zip,p.head,sha(readFileSync(zip)),dest],{cwd:ROOT});

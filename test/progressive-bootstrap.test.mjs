@@ -152,12 +152,12 @@ test('Progressive bootstrap native: exact Git ZIP, private offline install, one 
  const dir=mkdtempSync(join(tmpdir(),'ikant-progressive-native-')),stage=join(dir,'stage'),zip=join(dir,'handoff.zip'),dest=join(dir,'installed'),reports=mkdtempSync(join(dir,'reports-'));
  let child;
  try{
-  const p=buildFromGit({directory:ROOT});assert.equal(p.payload.size,27);stagePayload(p.payload,stage);
+  const p=buildFromGit({directory:ROOT});assert.equal(p.payload.size,28);stagePayload(p.payload,stage);
   execFileSync('python3',['scripts/test-handoff-zip.py',stage,zip,'valid'],{cwd:ROOT,timeout:15000});
   const digest=sha(readFileSync(zip)),bad=join(dir,'rejected');
   assert.throws(()=>execFileSync('python3',['scripts/verify-session-handoff.py',zip,p.head,'0'.repeat(64),bad],{cwd:ROOT,timeout:15000,stdio:'pipe'}));assert.equal(existsSync(bad),false);
   const v=JSON.parse(execFileSync('python3',['scripts/verify-session-handoff.py',zip,p.head,digest,dest],{cwd:ROOT,encoding:'utf8',timeout:15000}));
-  assert.equal(v.head,p.head);assert.equal(v.archive_sha256,digest);assert.equal(v.files,27);assert.equal(v.network,'NOT_USED');assert.ok(v.handoff_intro);
+  assert.equal(v.head,p.head);assert.equal(v.archive_sha256,digest);assert.equal(v.files,28);assert.equal(v.network,'NOT_USED');assert.ok(v.handoff_intro);
   const probe=JSON.parse(execFileSync(process.execPath,['src/session-bootstrap.mjs','--probe'],{cwd:dest,encoding:'utf8',timeout:15000}));
   assert.equal(probe.node_compatible,true);assert.equal(probe.private_temp_write,true);assert.equal(probe.source_readable,true);assert.equal(probe.host_chat_delivery,'NOT_ATTESTED');assert.deepEqual(readdirSync(reports),[]);
   // Consent/permission here are explicit synthetic test fixtures, not a ChatGPT user grant.

@@ -53,6 +53,7 @@
 - [project/PROMPT.md](../project/PROMPT.md) — CANONICAL Host/Project instruction algorithm; not an execution hook.
 - [project/INSTALL_SESSION_CHAT.md](../project/INSTALL_SESSION_CHAT.md) — actual manual ZIP handoff and local Node bootstrap procedure.
 - [project/ONESHELL_PRESENTATION.md](../project/ONESHELL_PRESENTATION.md) — single six-region presentation owner.
+- [project/ONESHELL_EPISTEMIC_LIBRARY.md](../project/ONESHELL_EPISTEMIC_LIBRARY.md) — OS/1 native representation selection and lossless evidence access; no authority or slot ownership.
 - [project/COGNITIVE_BACKLOG_PRESENTATION.md](../project/COGNITIVE_BACKLOG_PRESENTATION.md) — bounded diary and backlog delivery.
 - [docs/EDU_HOST_LANGUAGE_BRIDGE.md](EDU_HOST_LANGUAGE_BRIDGE.md) — authorized local Host-language relay and transport.
 - [docs/EDU_PROJECT_ACCEPTANCE.md](EDU_PROJECT_ACCEPTANCE.md) — K4.E independent real ChatGPT Project field witness.

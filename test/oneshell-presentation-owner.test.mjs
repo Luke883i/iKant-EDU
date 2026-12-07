@@ -1,6 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {readFileSync} from 'node:fs';
+import {readFileSync,writeFileSync,mkdtempSync,rmSync} from 'node:fs';
+import {join} from 'node:path';
+import {tmpdir} from 'node:os';
 import {benchmark,scoreCandidate} from '../scripts/oneshell-alternative-bench.mjs';
 import {projectOneShellVisual,projectHostObservedVisual,hostMethodOnlyFrame,HOST_VISUAL_RENDER_PLAN,ONESHELL_BRAND} from '../src/oneshell-visual.mjs';
 const r=path=>readFileSync(new URL('../'+path,import.meta.url),'utf8');
@@ -94,4 +96,36 @@ test('No automatic Project Source installation or native proof: documentation pr
  assert.match(owner,/BLOCKED_EXTERNAL/);
  assert.match(owner,/GitHub link or prompt reference is \*\*not\*\*/);
  assert.match(owner,/not a claim of native ChatGPT CSS control/i);
+});
+
+// Source-policy oracle. Not a ChatGPT renderer or a proof of LLM compliance.
+test('OS/1 three owners, ordered epistemic representations and fail-closed H0; physical policy counterexamples',()=>{
+ const paths=['project/PROMPT.md','project/ONESHELL_PRESENTATION.md','project/ONESHELL_EPISTEMIC_LIBRARY.md','project/INSTALL_SESSION_CHAT.md'];
+ const source=paths.map(r);
+ const constraints=[
+  [0,'same-HEAD `project/ONESHELL_PRESENTATION.md`'],[0,'`project/ONESHELL_EPISTEMIC_LIBRARY.md` (compression)'],
+  [0,'H0 ONLY ONE LINK: exact artifact; never run, repo, API or Atlas URL'],[0,'both zero links, no old link'],
+  [1,'PROMPT owns route/authority, this file owns placement and visibility, the library owns only evidence representations'],
+  [1,'Native-first, one frame'],[1,'one contiguous graphical frame (not six cards)'],
+  [1,'Never choose a plain Markdown answer merely because Node is absent'],[1,'H0 isolation rule (H0 ONLY ONE LINK)'],
+  [1,'No other clickable link, including Atlas, run URL, repository, API endpoint, documentation or report'],
+  [2,'test rows **in order**, first applicable wins'],[2,'use its mandatory lossless fallback, not a shorter pattern'],
+  [2,'Never transform verified A, literal ESITO, original machine B or receipts'],[2,'Never hide material EDGE/NEXT'],
+  [2,'including polarity and modality'],[2,'uncertainty/counterexample'],[2,'evidence reference and exact values/units'],
+  [2,'never a fake download button'],[2,'or new runtime dependency'],[2,'BLOCKED_EXTERNAL until witnessed'],
+  [3,'exact workflow path `.github/workflows/session-handoff.yml`'],[3,'H0 admits exactly one verified artifact link or none'],
+  [3,'No run/repository/API/Atlas URL, no user-directed artifact hunt'],[3,'Recheck current main and expiry immediately before publishing'],
+  [3,'five separately hashed Project setup documents'],[3,'**28 regular file entries**']
+ ];
+ const ids=['E00_TEXT','E01_GATE','E02_COMPARE','E03_SERIES','E04_STRUCTURE','E05_EXPLORE','E06_DETAIL','E07_PLAIN'];
+ const check=ss=>{for(const [i,t] of constraints)assert.ok(ss[i].includes(t),paths[i]+': '+t);assert.deepEqual([...ss[2].matchAll(/^\| `([A-Z0-9_]+)` \|/gm)].map(m=>m[1]),ids);assert.ok(Buffer.byteLength(ss[0])<=8000);};
+ check(source);
+ const dir=mkdtempSync(join(tmpdir(),'ikant-os1-policy-')),file=join(dir,'source.md');let killed=0;
+ try{
+  for(const [i,t] of constraints){const trial=[...source];writeFileSync(file,source[i].replace(t,'REMOVED OR CONTRADICTED'));trial[i]=readFileSync(file,'utf8');assert.throws(()=>check(trial),assert.AssertionError);killed++;}
+  const trial=[...source];writeFileSync(file,source[2].replace('| `E02_COMPARE` |','| `E99_DUPLICATE` |'));trial[2]=readFileSync(file,'utf8');assert.throws(()=>check(trial),assert.AssertionError);killed++;
+  writeFileSync(file,source[2]+'\n<!-- neutral editorial note -->\n');check([source[0],source[1],readFileSync(file,'utf8'),source[3]]);
+  writeFileSync(file,source[2]);check([source[0],source[1],readFileSync(file,'utf8'),source[3]]);
+  console.log('OS1_POLICY_SOURCE_MUTANTS='+killed+'/'+(constraints.length+1));
+ }finally{rmSync(dir,{recursive:true,force:true});}
 });
