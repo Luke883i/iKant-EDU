@@ -41,7 +41,11 @@ test('Observed utility: exact source and historical locks',()=>{
   assert.equal(exact.schema,'ikant-oneshell-exact-handoff-source-transitions/1');assert.equal(exact.source_base_sha,'6a5020cf7e8f25a67c856be89d8d6ee9e7ac0d7a');assert.equal(exact.external_release,'BLOCKED_EXTERNAL');
   assert.ok(exactRows.length<=1,path);const exactRow=exactRows[0];
   if(exactRow){assert.equal(exactRow.previous_active_blob_sha,progressiveActive,path);assert.equal(execFileSync('git',['rev-parse',exact.source_base_sha+':'+path],{encoding:'utf8'}).trim(),progressiveActive,path);}
-  assert.equal(execFileSync('git',['hash-object',path],{encoding:'utf8'}).trim(),exactRow?.allowed_blob_sha??progressiveActive,path);
+  const exactActive=exactRow?.allowed_blob_sha??progressiveActive,continuity=transitions.oneshell_continuity_source_transitions,continuityRows=continuity.files.filter(x=>x.path===path);
+  assert.equal(continuity.schema,'ikant-oneshell-continuity-source-transitions/1');assert.equal(continuity.source_base_sha,'5691c318f93ca48e48ac8543111d91680c01be18');assert.equal(continuity.external_release,'BLOCKED_EXTERNAL');
+  assert.ok(continuityRows.length<=1,path);const continuityRow=continuityRows[0];
+  if(continuityRow){assert.equal(continuityRow.previous_active_blob_sha,exactActive,path);assert.equal(execFileSync('git',['rev-parse',continuity.source_base_sha+':'+path],{encoding:'utf8'}).trim(),exactActive,path);}
+  assert.equal(execFileSync('git',['hash-object',path],{encoding:'utf8'}).trim(),continuityRow?.allowed_blob_sha??exactActive,path);
  }
  assert.equal(contract.authority,0);assert.equal(contract.external,'BLOCKED_EXTERNAL');
 });

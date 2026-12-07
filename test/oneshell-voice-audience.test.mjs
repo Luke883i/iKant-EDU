@@ -22,7 +22,7 @@ test('Logo: exact repository bytes are self-contained in read-only OneShell head
  assert.equal(h.header.logo_status,'VERIFIED');
  assert.ok(h.header.logo_data_uri.startsWith('data:image/png;base64,'));
  assert.deepEqual(Buffer.from(h.header.logo_data_uri.slice('data:image/png;base64,'.length),'base64'),png);
- assert.equal(h.markdown_fallback_utf8.split('![Logo iKant]').length-1,1);
+ assert.equal(h.markdown_fallback_utf8.split('![Logo iKant]').length-1,0);
  assert.doesNotMatch(h.markdown_fallback_utf8,/\]\(assets\/branding\/ikant-oneshell\.png\)/);
  assert.equal(h.native_ui_attested,false);
  assert.equal(h.host_delivery_attested,false);

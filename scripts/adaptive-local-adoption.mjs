@@ -19,7 +19,7 @@ const pins={
  'src/m2-identity.mjs':'47a1ccd5504e5f62fb932c5b593c020cd0cef46b',
  'src/m2-loopback.mjs':'0c006208dc3e834be10f044185a14a3d10cdca4a',
  'src/m2-workos-identity.mjs':'002f17b1ef3835d4e4d42b39b4a348544eabac6e',
- 'src/oneshell-visual.mjs':'1549a2369793d25166d36e51d002bb20fb9ab213',
+ 'src/oneshell-visual.mjs':'c708fbc73544a32c73840ab3ab01bba2273db326',
  'src/oneshell.mjs':'77fd1d1c629cd8cd6a750603b594d0349f5bff8c',
  'src/openai-responses.mjs':'e95f1e73079c8ee506a82a4635c595d7052f16ab',
  'src/paired-llm.mjs':'3988b9424ec367057731998538de0a6ca4f92ec2',
