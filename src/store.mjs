@@ -272,20 +272,30 @@ export class StateVault {
     const scope=sessionKey(principal,session);
     if(!this.db)return {schema:'ikant-edu-backlog-export/1',scope,complete:false,recorded:false,
       gaps:[{reason:'EPHEMERAL_HISTORY_NOT_RECORDED'}],events:[],state:null,receipt:'NOT_DURABLE'};
-    const proof=this.audit(principal,session);
-    const rows=this.db.prepare('SELECT seq,event_type,state_digest,event_hash,archive_digest FROM events WHERE scope=? ORDER BY seq').all(scope);
-    const events=[],gaps=[];
-    for(const e of rows){
-      const a=e.archive_digest===null?null:this.db.prepare('SELECT payload FROM turn_archive WHERE scope=? AND seq=?').get(scope,e.seq);
-      const record=a?JSON.parse(a.payload):null;
-      if(e.event_type==='TURN'&&!record)gaps.push({seq:e.seq,reason:'HISTORICAL_OR_NON_ARCHIVED_TURN_CONTENT_UNAVAILABLE'});
-      events.push({seq:e.seq,type:e.event_type,state_digest:e.state_digest,event_hash:e.event_hash,
-        archive_digest:e.archive_digest,record});
-    }
-    const state=this.load(principal,session);
-    return {schema:'ikant-edu-backlog-export/1',scope,complete:gaps.length===0,recorded:true,
-      events,state,gaps,proof,retention:'ALL_RECORDED_DURABLE_EVENTS_ONLY',
-      secure_backup_erasure:'NOT_ATTESTED',native_chat_delivery:'NOT_ATTESTED'};
+    this.db.exec('BEGIN');
+    try{
+      const proof=this.audit(principal,session);
+      const rows=this.db.prepare('SELECT seq,event_type,state_digest,event_hash,archive_digest FROM events WHERE scope=? ORDER BY seq').all(scope);
+      const events=[],gaps=[];
+      for(const e of rows){
+        const a=e.archive_digest===null?null:this.db.prepare('SELECT payload FROM turn_archive WHERE scope=? AND seq=?').get(scope,e.seq);
+        const record=a?JSON.parse(a.payload):null;
+        if(e.event_type==='TURN'&&!record)gaps.push({seq:e.seq,reason:'HISTORICAL_OR_NON_ARCHIVED_TURN_CONTENT_UNAVAILABLE'});
+        events.push({seq:e.seq,type:e.event_type,state_digest:e.state_digest,event_hash:e.event_hash,
+          archive_digest:e.archive_digest,record});
+      }
+      const row=this.db.prepare('SELECT seq,digest,state FROM sessions WHERE scope=?').get(scope);
+      let state=initialState(principal,session);
+      if(row){
+        if(hash(row.state)!==row.digest)throw new Error('STATE_INTEGRITY_FAILURE');
+        state=JSON.parse(row.state);
+        if(state.seq!==row.seq)throw new Error('STATE_SEQ_CONFLICT');
+        validateState(state,principal,session);
+      }
+      return {schema:'ikant-edu-backlog-export/1',scope,complete:gaps.length===0,recorded:true,
+        events,state,gaps,proof,retention:'ALL_RECORDED_DURABLE_EVENTS_ONLY',
+        secure_backup_erasure:'NOT_ATTESTED',native_chat_delivery:'NOT_ATTESTED'};
+    }finally{this.db.exec('ROLLBACK');}
   }
   deleteSession(principal,session,{approved=false}={}){
     if(approved!==true)throw new Error('SESSION_DELETE_REQUIRES_APPROVAL');

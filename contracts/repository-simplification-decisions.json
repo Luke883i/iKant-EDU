@@ -5509,5 +5509,174 @@
       }
     ],
     "rollback": "Revert scoped OS/1.2 owner and exact consumer changes together; restore prior Project sources explicitly without replaying turns."
+  },
+  "durable_export_source_transitions": {
+    "schema": "ikant-durable-export-source-transitions/1",
+    "source_base_sha": "eb5c64a4317c0e8f5d89cd960f5813a5e3633bd7",
+    "external_release": "BLOCKED_EXTERNAL",
+    "files": [
+      {
+        "path": ".github/workflows/recurrent-integral.yml",
+        "baseline_blob_sha": null,
+        "previous_active_blob_sha": "5377bab3030759a79ada65fb204694cdbca7330c",
+        "allowed_blob_sha": "d3b4bf475f35776d45df6e8d6becb94855a64e3b",
+        "reason": "Exact U0011 cognitive and durable-export successor rebased on PR119; preserve earlier source epochs and deny external authority."
+      },
+      {
+        "path": "contracts/decision-control-admission.json",
+        "baseline_blob_sha": null,
+        "previous_active_blob_sha": "9198019abc8b38fd485639725972c5d4d55b8190",
+        "allowed_blob_sha": "3ff772ff1d7d90010c3ccf7de6dd47e00f765516",
+        "reason": "Exact U0011 cognitive and durable-export successor rebased on PR119; preserve earlier source epochs and deny external authority."
+      },
+      {
+        "path": "contracts/documentation-reader-dod.json",
+        "baseline_blob_sha": "1f3b002850623a6ffd7561f7c8c90b96d4bb216a",
+        "previous_active_blob_sha": "fd78722ee165a29f9c29ae52a7c1ccdfeb0a4a15",
+        "allowed_blob_sha": "9fcae7d65ca151e8b8308143369743c66a0ce030",
+        "reason": "Exact U0011 cognitive and durable-export successor rebased on PR119; preserve earlier source epochs and deny external authority."
+      },
+      {
+        "path": "contracts/functional-access.json",
+        "baseline_blob_sha": null,
+        "previous_active_blob_sha": "0e54bc4d766a95ac590055c47fe6a39b2de2872d",
+        "reason": "Exact U0011 cognitive and durable-export successor rebased on PR119; preserve earlier source epochs and deny external authority.",
+        "allowed_blob_sha": "d8c67f16c6ca787686539270b7b6a66e6415cbe7"
+      },
+      {
+        "path": "contracts/knowledge-triangle.json",
+        "baseline_blob_sha": null,
+        "previous_active_blob_sha": "fe043be07f8aa90b5a56bb058473572fd856d806",
+        "reason": "Exact U0011 cognitive and durable-export successor rebased on PR119; preserve earlier source epochs and deny external authority.",
+        "allowed_blob_sha": "6b3e6236ac56db63f2b431653bd55d8c04dd3bc7"
+      },
+      {
+        "path": "contracts/surface-unification.json",
+        "baseline_blob_sha": null,
+        "previous_active_blob_sha": "a533ed3beb2ae09e243550c29c24e1c5f8d290bc",
+        "reason": "Exact U0011 cognitive and durable-export successor rebased on PR119; preserve earlier source epochs and deny external authority.",
+        "allowed_blob_sha": "92ef83c31f5d237efcfdb6220eba505492554377"
+      },
+      {
+        "path": "scripts/adaptive-local-adoption.mjs",
+        "baseline_blob_sha": null,
+        "previous_active_blob_sha": "c22d9b7cc7736f980c2388a1d382d7e28fe2c4c1",
+        "allowed_blob_sha": "af2eb206a02d3669886960b6b29d0655d0f1a2f8",
+        "reason": "Exact U0011 cognitive and durable-export successor rebased on PR119; preserve earlier source epochs and deny external authority."
+      },
+      {
+        "path": "scripts/adaptive-recurrent-learning.mjs",
+        "baseline_blob_sha": null,
+        "previous_active_blob_sha": "9ffbbb51387dca3a2b849a1a8f50262518c07ee5",
+        "allowed_blob_sha": "dbf24e5366578e66da6ffa652a557da92bc9f60a",
+        "reason": "Exact U0011 cognitive and durable-export successor rebased on PR119; preserve earlier source epochs and deny external authority."
+      },
+      {
+        "path": "scripts/adaptive-strategy-synthesis.mjs",
+        "baseline_blob_sha": null,
+        "previous_active_blob_sha": "c40cf290aee0750aac62f623c2e82fcf0f575bee",
+        "reason": "Exact U0011 cognitive and durable-export successor rebased on PR119; preserve earlier source epochs and deny external authority.",
+        "allowed_blob_sha": "619be943b00358a074b68bd797431f8bd627973e"
+      },
+      {
+        "path": "scripts/decision-control-contract-check.mjs",
+        "baseline_blob_sha": null,
+        "previous_active_blob_sha": "d9f21c0d18ea7c90ed09f35bceaae957cec13c70",
+        "allowed_blob_sha": "5969cc7fbb81f65ca0b8ce3b32f45549214c6080",
+        "reason": "Exact U0011 cognitive and durable-export successor rebased on PR119; preserve earlier source epochs and deny external authority."
+      },
+      {
+        "path": "scripts/recurrent-integral-completion.mjs",
+        "baseline_blob_sha": null,
+        "previous_active_blob_sha": "69a949ccbdb8d9f409dbb6f3a7c9e31a37e5a7b4",
+        "reason": "Exact U0011 cognitive and durable-export successor rebased on PR119; preserve earlier source epochs and deny external authority.",
+        "allowed_blob_sha": "9287ebbc9714306e18ae253963f4b5a1fd73e9a5"
+      },
+      {
+        "path": "src/cognitive-backlog.mjs",
+        "baseline_blob_sha": "59f28900a594336979bb104b1faad8d34230c9da",
+        "previous_active_blob_sha": "76efed6deb42fe52b05ad67f22e8fb56b99a6b8c",
+        "allowed_blob_sha": "cef05540a4b30ca3fcfe1eb071c150bf523abc74",
+        "reason": "Exact U0011 cognitive and durable-export successor rebased on PR119; preserve earlier source epochs and deny external authority."
+      },
+      {
+        "path": "src/core.mjs",
+        "baseline_blob_sha": "5d9c39fc64a8e68df87a972f8c1b698bc98043d3",
+        "previous_active_blob_sha": "9bc336ecad246b5b796473b8ca111f0d11aad192",
+        "reason": "Exact U0011 cognitive and durable-export successor rebased on PR119; preserve earlier source epochs and deny external authority.",
+        "allowed_blob_sha": "d08123039a5a51acfd9c6c7117c02140204d76b4"
+      },
+      {
+        "path": "src/store.mjs",
+        "baseline_blob_sha": "ca9e82ce85bfe7f451c803bc6a63620d09c2b524",
+        "previous_active_blob_sha": "8f9a2c573f83de1a21935a9b54ac57626e2dcadd",
+        "allowed_blob_sha": "2825ca69f1930c342f7a7c526df98a7d45f68e32",
+        "reason": "Exact U0011 cognitive and durable-export successor rebased on PR119; preserve earlier source epochs and deny external authority."
+      },
+      {
+        "path": "test/adaptive-recurrent-learning.test.mjs",
+        "baseline_blob_sha": null,
+        "previous_active_blob_sha": "7efa62589a086096368fcc1836a920f36481a922",
+        "reason": "Exact U0011 cognitive and durable-export successor rebased on PR119; preserve earlier source epochs and deny external authority.",
+        "allowed_blob_sha": "49d8d05b584a751df9152c3c671bca329d41f64e"
+      },
+      {
+        "path": "test/adaptive-strategy.test.mjs",
+        "baseline_blob_sha": null,
+        "previous_active_blob_sha": "1897ff1694c3e7474ae81598f78ab7f70f896afb",
+        "allowed_blob_sha": "f8017ef424fdd2e72c41c39bcf64aab63a0f61f8",
+        "reason": "Exact U0011 cognitive and durable-export successor rebased on PR119; preserve earlier source epochs and deny external authority."
+      },
+      {
+        "path": "test/adaptive-utility-measurement.test.mjs",
+        "baseline_blob_sha": null,
+        "previous_active_blob_sha": "7b1c3b383372073e7a284c32712d2da32fa9d287",
+        "allowed_blob_sha": "b25e7cca0fb1e2980e4df148d54faab554daf088",
+        "reason": "Exact U0011 cognitive and durable-export successor rebased on PR119; preserve earlier source epochs and deny external authority."
+      },
+      {
+        "path": "test/cognitive-foundations.test.mjs",
+        "baseline_blob_sha": null,
+        "previous_active_blob_sha": "dd46e67533ce764cbeb40439ded6b8fd68194547",
+        "allowed_blob_sha": "076a0322d490fa8459542e4f20c0348c06ca3d94",
+        "reason": "Exact U0011 cognitive and durable-export successor rebased on PR119; preserve earlier source epochs and deny external authority."
+      },
+      {
+        "path": "test/counterfactual-epistemic-revision.test.mjs",
+        "baseline_blob_sha": null,
+        "previous_active_blob_sha": "8b5d01a614eb84834fe0e9a7ce967451d7ad982d",
+        "reason": "Exact U0011 cognitive and durable-export successor rebased on PR119; preserve earlier source epochs and deny external authority.",
+        "allowed_blob_sha": "1615fdd89053146a3e2d32ef0f8a07faaa63912b"
+      },
+      {
+        "path": "test/decision-control-contract.test.mjs",
+        "baseline_blob_sha": null,
+        "previous_active_blob_sha": "c0e7774323f5e25d75d3d2ee70b9bec8ac2a5e61",
+        "allowed_blob_sha": "0368867b6977bf6df7a663b48673ab284aaee93e",
+        "reason": "Exact U0011 cognitive and durable-export successor rebased on PR119; preserve earlier source epochs and deny external authority."
+      },
+      {
+        "path": "test/dialogue-composition-adoption.test.mjs",
+        "baseline_blob_sha": null,
+        "previous_active_blob_sha": "57fbe7928f048fe321bd0346e66f372d2cf623c7",
+        "allowed_blob_sha": "fe4e401a94f6f0d328f5459e8fa23bde81cac10e",
+        "reason": "Exact U0011 cognitive and durable-export successor rebased on PR119; preserve earlier source epochs and deny external authority."
+      },
+      {
+        "path": "test/e2e.test.mjs",
+        "baseline_blob_sha": "5fe13a1baf5b3f4341de0387d3e22fb3b4c2516a",
+        "previous_active_blob_sha": "64d32d943449527947e17aa2a0d25c4698642588",
+        "allowed_blob_sha": "81e123d9157cdec8d6149a0136ecdcaa2b72ca91",
+        "reason": "Exact U0011 cognitive and durable-export successor rebased on PR119; preserve earlier source epochs and deny external authority."
+      },
+      {
+        "path": "test/q0-durable-export.test.mjs",
+        "baseline_blob_sha": null,
+        "previous_active_blob_sha": null,
+        "allowed_blob_sha": "15ea18fa93a3208d3aac0ded70fd676b06376d0e",
+        "reason": "Exact U0011 cognitive and durable-export successor rebased on PR119; preserve earlier source epochs and deny external authority."
+      }
+    ],
+    "rollback": "Revert the scoped cognitive and durable-export successor together with its exact consumer bindings; no new writer, ontology or authority."
   }
 }

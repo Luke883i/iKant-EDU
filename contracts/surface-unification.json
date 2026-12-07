@@ -76,7 +76,7 @@
   "historical_oracle_blob": "a7336de0f3b20919a0c184d53eb3f625146e223b",
   "authorized_successor": {
     "src/session-chat.mjs": "61925f5d42e2b26cefe10d195a3b03a9cdac1dc7",
-    "src/core.mjs": "9bc336ecad246b5b796473b8ca111f0d11aad192"
+    "src/core.mjs": "d08123039a5a51acfd9c6c7117c02140204d76b4"
   },
   "oracle_transition": {
     "base": "b14c1f8ec87eb8ace5af3ff57638dfc881c5d7c7",
