@@ -486,3 +486,23 @@ test('Qualified recurrence admits only distinct pertinent actual-turn value',asy
   await assert.rejects(h.authorize({}),/LEARNING_SUSPENDED/);
  }finally{await h.close();}
 });
+
+// The active product profile is a stronger comparator than a deliberately
+// reduced research profile. Local eligibility must not imply product benefit.
+test('Qualified recurrence contrasts the actual default native product profile',async()=>{
+ const [{configureQualifiedCognition},{StateVault},{createSessionChatRuntime},{createMcpRuntime}]=await Promise.all([import('../src/session-bootstrap.mjs'),import('../src/store.mjs'),import('../src/session-chat.mjs'),import('../src/server.mjs')]);
+ const state=addGraph(initialState(principal,session),'fullbaseline',alternate),spec=namedTask('fullbaseline','fullbaseline'),t=deriveGroundedTask(spec,state,now,true).task;
+ const input={text:t.text,requestId:t.requestId},h=createRecurrentLocalLearning({principal,session,state,contextual:true,qualified:true});
+ const keys=['IKANT_COGNITION_MODE','IKANT_COMPOSITION_MODE','IKANT_DIALOGUE_KNOWLEDGE_MODE','IKANT_EPISTEMIC_REVISION_MODE','IKANT_COGNITIVE_UTILITY_MODE','IKANT_ADAPTIVE_STRATEGY_MODE','IKANT_FOCUS_MODE'],saved=Object.fromEntries(keys.map(k=>[k,process.env[k]]));
+ try{
+  const r=await h.startRound({...await data('fullbaseline-study'),grounded:{spec,asOf:now},qualifiedRequests:[t.requestId]});await h.authorize(grant(r.qualification));
+  const proof='In the stated model a supported derivation exists. Attributed sources: user:fullbaseline-s0, user:fullbaseline-s1. No external truth attested. Without the source family, the derivation remains supported. No source was actually revoked. Residual sources: user:fullbaseline-s2, user:fullbaseline-s3. Path: a -> c -> z.';
+  const at=Date.now(),criterion={schema:'lab-worker-criterion/1',scope:principal+':'+session,profile:'REVISION_ONLY',surface:'chat',input_sha256:digest([state,input]),expected:t.expected,answers:[proof],language:'en',stratum:'knowledge',mandatory:[],maxAnswerBytes:t.maxAnswerBytes,time:{notBefore:at,notAfter:at+30000,maxElapsedMs:30000}};
+  const observed=await h.observe('chat',{criterion,pin:digest(criterion)});assert.equal(observed.classification,'BENEFIT');assert.equal(observed.result.answer,proof);
+  for(const k of keys)delete process.env[k];configureQualifiedCognition();
+  assert.equal(process.env.IKANT_COGNITIVE_UTILITY_MODE,'ON');assert.equal(process.env.IKANT_EPISTEMIC_REVISION_MODE,'ON');assert.equal(process.env.IKANT_ADAPTIVE_STRATEGY_MODE,'SHADOW');
+  async function ordinary(surface){const vault=new StateVault();try{vault.commit(principal,session,structuredClone(state),{durable:false,eventType:'LOCAL_ADAPTIVE_SEED'});const args={...input,session,persist:false},result=await (surface==='chat'?createSessionChatRuntime({vault,principal}).turn(args):createMcpRuntime({vault,principal}).callTool('ikant_turn',args));const after=vault.load(principal,session);assert.equal(after.seq,state.seq+1);assert.deepEqual(after.claims,state.claims);assert.deepEqual(result.permissions,{material_action:false,external_execution:false});assert.equal(result.receipt.provider_invoked,false);return result;}finally{vault.close();}}
+  for(const surface of ['chat','mcp']){const result=await ordinary(surface);assert.equal(result.answer,proof);assert.equal(result.receipt.answer_sha256,observed.result.receipt.answer_sha256);}
+  process.env.IKANT_COGNITIVE_UTILITY_MODE='OFF';const reduced=await ordinary('chat');assert.equal(reduced.answer,h.snapshot().history.at(-1).baseline.answer);assert.notEqual(reduced.answer,proof);
+ }finally{for(const k of keys){if(saved[k]===undefined)delete process.env[k];else process.env[k]=saved[k];}await h.close();}
+});

@@ -8,7 +8,7 @@
   "authority": "PROPOSAL_ONLY_NO_APPROVAL",
   "relay": "REQUIRED_NOT_ATTESTED",
   "selected": "ADAPTIVE_CONVERGENCE",
-  "next_action": "Verify exact-tree native CI, generated census and historical pins; then qualify ordinary EDU/MCP consumer without bypassing grants.",
+  "next_action": "Verify full-history native CI; qualify incremental benefit against the full ordinary product profile before any authorized product adoption.",
   "session": null,
   "report": {
     "base_gaps": [
@@ -43,17 +43,17 @@
       {
         "path": "contracts/documentation-reader-dod.json",
         "before": "100644 blob 9c5c635e4e116f4065c6678ffd87902794f37e69",
-        "after": "100644 blob 5b96d43628b9168cff4b26be2e4fe2bbc78ab983"
+        "after": "100644 blob 02ad21f4a7bf7b4609b8a0fb91193ef465034c5f"
       },
       {
         "path": "contracts/repository-simplification-decisions.json",
         "before": "100644 blob bd268d7f439f77f74cae71f0a7260536c71b92f8",
-        "after": "100644 blob 64f8a9339c039825e047c387ed6ca939a115717c"
+        "after": "100644 blob 8cc52eceb6c5cd31ce9195b684051bc784599f22"
       },
       {
         "path": "docs/COGNITIVE_RESPONSIBILITIES.md",
         "before": "100644 blob 2545aa48cbe7119f9248ee2c4506cc331067ba3a",
-        "after": "100644 blob 69f13a5edc6a919095ddc12ad2bd77cb9b643cb8"
+        "after": "100644 blob fc642a498b43a9899b7876122a1a386a914c20da"
       },
       {
         "path": "scripts/adaptive-local-adoption.mjs",
@@ -68,20 +68,20 @@
       {
         "path": "test/adaptive-recurrent-learning.test.mjs",
         "before": "100644 blob 49d8d05b584a751df9152c3c671bca329d41f64e",
-        "after": "100644 blob 42e5b0c63ba04d7294a25baf2215ea5e36949f3f"
+        "after": "100644 blob e7a32971054d871dc82bd1f755a670d556a23a27"
       },
       {
         "path": "test/repository-simplification-contract.test.mjs",
         "before": "100644 blob b8c6cc18540722ced29871dd2b0fd950c97d3a42",
-        "after": "100644 blob 79ba262822007927bb36e41d4b70393c88ee7bf0"
+        "after": "100644 blob 1d5bee05c3fd5c85d85c37c5936ba0414c722f50"
       }
     ],
     "after_next": "ADAPTIVE_CONVERGENCE",
     "decision": "KEEP",
     "intent": "Make the previously shadow-only qualified actual-turn value control recurrent learning within the existing local controller.",
     "before_assessment": "The native laboratory refuted cosmetic novelty and expired-criterion credit. Candidate branch 947ee4e fails source census and roadmap CI; other independent obligations remain open.",
-    "after_assessment": "Exact two-owner candidate and eight-round native oracle materialized. Exact historical successor epoch and reader binding reconciled; full-history native check and census regeneration remain required. Ordinary EDU/MCP and independent value not admitted.",
-    "next_action": "Verify exact-tree native CI, generated census and historical pins; then qualify ordinary EDU/MCP consumer without bypassing grants.",
+    "after_assessment": "The exact two-owner local transplant passes native alias and fresh downstream scenarios. The ordinary qualified ingress already enables both controls; the matched local Chat/MCP oracle returns the same proof, and utility OFF removes it. Product superiority is not demonstrated; no automatic activation or external acceptance.",
+    "next_action": "Verify full-history native CI; qualify incremental benefit against the full ordinary product profile before any authorized product adoption.",
     "rollback": "Revert scoped runtime, native oracle, historical successor and reader binding together; preserve predecessor checkpoint bytes and deny silent downgrade or grant transfer.",
     "falsifiers": [
       {
@@ -107,6 +107,12 @@
         "counterexample": "A local qualified worker result is treated as an ordinary EDU/MCP or external acceptance.",
         "oracle": "Independent consumer and operator witness pending.",
         "status": "BLOCKED_EXTERNAL"
+      },
+      {
+        "hypothesis": "A benefit against the reduced research profile establishes an incremental benefit over the actual ordinary product profile.",
+        "counterexample": "The qualified ordinary ingress enables both controls and returns the same proof without the recurrent learner.",
+        "oracle": "Qualified recurrence contrasts the actual default native product profile: matched Chat/MCP and explicit utility OFF negative control.",
+        "status": "REFUTED"
       }
     ],
     "external": "BLOCKED_EXTERNAL",
