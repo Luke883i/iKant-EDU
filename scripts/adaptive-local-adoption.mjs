@@ -7,7 +7,7 @@ import {performance} from 'node:perf_hooks';
 const sha=x=>createHash('sha256').update(JSON.stringify(x)).digest('hex');
 const pins={
  'assets/branding/ikant-oneshell.png':'cc6fa4eeb31ae76c4db35d8a571799c355014a1a',
- 'ontology.json':'d95e07312293bd8c35d6d73274ccc359e93234e5',
+ 'ontology.json':'bb7875afde05a6f61e167dd9bcd198fa3227e9c7',
  'scripts/adaptive-strategy-synthesis.mjs':'619be943b00358a074b68bd797431f8bd627973e',
  'src/cognitive-backlog.mjs':'8e105c397bc4bcfc5514a6629d3f5babe5d4134e',
  'src/core.mjs':'43724c995fd0c2e2f818592f0a90920685eedbbe',

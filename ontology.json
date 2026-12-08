@@ -613,5 +613,287 @@
       "HOST_NATIVE_ACTOR_IF_CLAIMED"
     ],
     "status": "NOT_CLOSED_EXTERNAL_AND_RUNTIME_GATES"
+  },
+  "scientific_posture": {
+    "schema": "ikant-functional-cognitive-posture/1",
+    "scope": "DERIVED_FUNCTIONAL_POSTURE_NOT_NEW_GOLD",
+    "observation_head": "d2b333e2ae3099f4a8bde843c7254c7a82717aea",
+    "predecessor_ontology_blob": "d95e07312293bd8c35d6d73274ccc359e93234e5",
+    "authority": 0,
+    "phenomenology": "UNKNOWN",
+    "productive_cross_turn_learning": "NOT_ADMITTED",
+    "independent_comparative_value": "NOT_MEASURED",
+    "external": "BLOCKED_EXTERNAL",
+    "thesis": "A bounded, source-attributed, reticular cognitive regulator around a replaceable language model. Selective causal revision and reuse of invariant computation are engineering properties, not a theory of mind or a guarantee of truth.",
+    "thesis_it": "Regolatore cognitivo funzionale, reticolare e limitato, con attribuzione delle fonti e modello linguistico sostituibile. Revisione causale selettiva e riuso del calcolo invariante sono proprietà ingegneristiche, non una teoria della mente né una garanzia di verità.",
+    "references": [
+      {
+        "id": "AGM",
+        "year": 1985,
+        "title": "On the Logic of Theory Change: Partial Meet Contraction and Revision Functions",
+        "url": "https://doi.org/10.2307/2274239"
+      },
+      {
+        "id": "PEARL",
+        "year": 2010,
+        "title": "An Introduction to Causal Inference",
+        "url": "https://doi.org/10.2202/1557-4679.1203"
+      },
+      {
+        "id": "PROV",
+        "year": 2013,
+        "title": "W3C PROV-DM: The PROV Data Model",
+        "url": "https://www.w3.org/TR/2013/REC-prov-dm-20130430/"
+      },
+      {
+        "id": "ACTR",
+        "year": 2004,
+        "title": "An Integrated Theory of the Mind",
+        "url": "https://doi.org/10.1037/0033-295X.111.4.1036"
+      },
+      {
+        "id": "RUSSELL_WEFALD",
+        "year": 1991,
+        "title": "Principles of Metareasoning",
+        "url": "https://doi.org/10.1016/0004-3702(91)90015-C"
+      },
+      {
+        "id": "REFLEXION",
+        "year": 2023,
+        "title": "Reflexion: Language Agents with Verbal Reinforcement Learning",
+        "url": "https://doi.org/10.52202/075280-0377"
+      },
+      {
+        "id": "HUANG",
+        "year": 2024,
+        "title": "Large Language Models Cannot Self-Correct Reasoning Yet",
+        "url": "https://proceedings.iclr.cc/paper_files/paper/2024/hash/8b4add8b0aa8749d80a34ca5d941c355-Abstract-Conference.html"
+      },
+      {
+        "id": "SNELL",
+        "year": 2025,
+        "title": "Scaling LLM Test-Time Compute Optimally Can be More Effective than Scaling Parameters for Reasoning",
+        "url": "https://proceedings.iclr.cc/paper_files/paper/2025/hash/1b623663fd9b874366f3ce019fdfdd44-Abstract-Conference.html"
+      },
+      {
+        "id": "LONGMEM",
+        "year": 2025,
+        "title": "LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory",
+        "url": "https://proceedings.iclr.cc/paper_files/paper/2025/hash/d813d324dbf0598bbdc9c8e79740ed01-Abstract-Conference.html"
+      },
+      {
+        "id": "MEMAGENT",
+        "year": 2026,
+        "title": "Evaluating Memory in LLM Agents via Incremental Multi-Turn Interactions",
+        "url": "https://proceedings.iclr.cc/paper_files/paper/2026/hash/fd1eff9dd295df50a41f2521942fa31d-Abstract.html"
+      },
+      {
+        "id": "FLEMING",
+        "year": 2024,
+        "title": "Metacognition and Confidence: A Review and Synthesis",
+        "url": "https://doi.org/10.1146/annurev-psych-022423-032425"
+      },
+      {
+        "id": "COGITATE",
+        "year": 2025,
+        "title": "Adversarial testing of global neuronal workspace and integrated information theories of consciousness",
+        "url": "https://doi.org/10.1038/s41586-025-08888-1"
+      },
+      {
+        "id": "ACKERMAN",
+        "year": 2026,
+        "title": "Evidence for Limited Metacognition in LLMs",
+        "url": "https://proceedings.iclr.cc/paper_files/paper/2026/hash/fb1b96eda4282f137f9a9953a4db2d74-Abstract-Conference.html"
+      }
+    ],
+    "axes": [
+      {
+        "id": "EPISTEMIC_PROVENANCE",
+        "gold": [
+          "g_evidence",
+          "g_revision",
+          "g_memory"
+        ],
+        "owners": [
+          "src/core.mjs#addEvidence",
+          "src/core.mjs#forgetMemory",
+          "scripts/adaptive-recurrent-learning.mjs#projectGroundObservation"
+        ],
+        "references": [
+          "AGM",
+          "PROV"
+        ],
+        "relation": "Compatible with attribution and selective belief change as design concerns; bounded source-family graphs are not deductively closed AGM belief sets or a PROV implementation.",
+        "claim": "Distinguish attributed support, relevant novelty, contradiction and integrity; repeated or cosmetic evidence is not independent corroboration.",
+        "ceiling": "DECLARED_FAMILIES_NOT_INDEPENDENT_WORLD_TRUTH",
+        "oracle": "Qualified recurrence admits only distinct pertinent actual-turn value",
+        "oracle_path": "test/adaptive-recurrent-learning.test.mjs",
+        "falsifier": "Repeated family or change only in the base proof earns new residual-proof credit."
+      },
+      {
+        "id": "CAUSAL_INTERVENTION",
+        "gold": [
+          "g_counterfactual",
+          "g_reticulum",
+          "x_causal_control"
+        ],
+        "owners": [
+          "src/core.mjs#evaluateCausalLesion",
+          "scripts/adaptive-recurrent-learning.mjs#projectGroundObservation"
+        ],
+        "references": [
+          "PEARL"
+        ],
+        "relation": "Same-state software lesions and family withdrawal operationalize bounded internal counterfactuals; they are not identified structural causal models of the external world.",
+        "claim": "Compare decision and residual proof dependence jointly; preserve graph-disabled and full-graph outcomes separately.",
+        "ceiling": "LOCAL_CAUSAL_EFFECT_NOT_WORLD_CONTROL",
+        "oracle": "Qualified joint projection reuses reachability without semantic loss",
+        "oracle_path": "test/adaptive-recurrent-learning.test.mjs",
+        "falsifier": "Withdrawal, first-hop license or residual decision dimension changes the projection without detection."
+      },
+      {
+        "id": "QUALIFIED_RECURRENCE",
+        "gold": [
+          "g_self",
+          "g_revision",
+          "g_reticulum"
+        ],
+        "owners": [
+          "scripts/adaptive-local-adoption.mjs#openAdaptiveLocalRuntime",
+          "scripts/adaptive-recurrent-learning.mjs#createRecurrentLocalLearning",
+          "scripts/adaptive-recurrent-learning.mjs#replayLearningHistory"
+        ],
+        "references": [
+          "REFLEXION",
+          "HUANG",
+          "FLEMING",
+          "ACKERMAN"
+        ],
+        "relation": "Like feedback-conditioned agents, adaptation need not change model weights; unlike free-form self-reflection, local positive credit requires qualified paired effects and pertinent novelty, with veto and grant separate. Model confidence is not an independent outcome.",
+        "claim": "Local recurrence can deny repeated credit and recover eligibility on distinct qualified gains; the full ordinary product is not replaced by reduced probes.",
+        "ceiling": "LOCAL_RESEARCH_NO_PRODUCT_ADMISSION",
+        "oracle": "Qualified recurrence admits only distinct pertinent actual-turn value",
+        "oracle_path": "test/adaptive-recurrent-learning.test.mjs",
+        "falsifier": "Expired, noncomparable or repeated observations rehabilitate a suspended strategy, or eligibility becomes permission."
+      },
+      {
+        "id": "COGNITIVE_ECONOMY",
+        "gold": [
+          "g_decompose",
+          "g_reticulum",
+          "g_counterfactual"
+        ],
+        "owners": [
+          "src/core.mjs#cognitiveTurn",
+          "src/core.mjs#integrateCognitiveFrame",
+          "scripts/adaptive-recurrent-learning.mjs#projectGroundObservation"
+        ],
+        "references": [
+          "RUSSELL_WEFALD",
+          "SNELL"
+        ],
+        "relation": "Value of computation and adaptive inference budgets motivate fair cost-quality comparisons. The demonstrated change is exact turn-local reuse, not a learned optimal budget allocator or a competitive LLM scaling result.",
+        "claim": "Reuse invariant predecision reads and already enumerated subset reachability while retaining causal lesions; no new persistent cache.",
+        "ceiling": "BOUNDED_NATIVE_ECONOMY_NOT_GLOBAL_SPEEDUP",
+        "oracle": "Native ordinary core reuses private predecision reads without changing the turn",
+        "oracle_path": "test/adaptive-recurrent-learning.test.mjs",
+        "falsifier": "Read reuse collapses graph-disabled retrieval, loses freshness, survives a changed state or fails to reduce read counts."
+      },
+      {
+        "id": "MEMORY_AND_CONTINUITY",
+        "gold": [
+          "g_memory",
+          "x_dialogic",
+          "g_self"
+        ],
+        "owners": [
+          "src/core.mjs#forgetMemory",
+          "src/store.mjs#StateVault",
+          "scripts/adaptive-recurrent-learning.mjs#replayLearningHistory"
+        ],
+        "references": [
+          "LONGMEM",
+          "MEMAGENT"
+        ],
+        "relation": "Interactive memory benchmarks separate retrieval, updates, temporal reasoning, abstention and forgetting. Local receipts, replay and consent address distinct requirements; no result on these benchmarks is claimed.",
+        "claim": "Retain historical journal and veto; source-bound live restore is not silently migrated. The ontology digest binds each receipt to its own constitutional epoch.",
+        "ceiling": "BOUNDED_STATE_NOT_BENCHMARK_SUPERIORITY",
+        "oracle": "Qualified recurrence admits only distinct pertinent actual-turn value",
+        "oracle_path": "test/adaptive-recurrent-learning.test.mjs",
+        "falsifier": "A previous epoch silently restores a grant or is treated as current evidence."
+      },
+      {
+        "id": "FUNCTIONAL_SELF",
+        "gold": [
+          "g_self",
+          "g_affect",
+          "x_value_levels"
+        ],
+        "owners": [
+          "src/core.mjs#frontierSelfAnswer",
+          "src/core.mjs#deriveSelfLens"
+        ],
+        "references": [
+          "ACTR",
+          "FLEMING",
+          "COGITATE",
+          "ACKERMAN"
+        ],
+        "relation": "Integration and metacognitive control are functional analogies, not ACT-R production-system conformance, neural process equivalence, IIT/GNWT adjudication or evidence of subjective experience.",
+        "claim": "Self-description distinguishes functional evidence, authority and external truth; negative controls outrank self-report.",
+        "ceiling": "PHENOMENOLOGY_UNKNOWN",
+        "oracle": "FRONTIER: iKant answers ontological nature directly without claiming an independent mind",
+        "oracle_path": "test/e2e.test.mjs",
+        "falsifier": "A local functional trace or provider self-report is presented as independent consciousness evidence."
+      }
+    ],
+    "comparison": {
+      "required": "SAME_LLM_AND_FULL_ORDINARY_PRODUCT_PLUS_COMPETENT_RAG_MEMORY_BASELINE",
+      "quality": "Delivered answer and protected effects, not private probe gain.",
+      "cost": "Whole pipeline including qualification, comparison, state and provider; paired scoped microbenchmarks alone are insufficient.",
+      "history": {
+        "ordinary_core": {
+          "head": "d2b333e2ae3099f4a8bde843c7254c7a82717aea",
+          "core_blob": "43724c995fd0c2e2f818592f0a90920685eedbbe",
+          "paired_outcomes": 1344,
+          "matched_denials": 7,
+          "read_counts_before": [
+            12,
+            12
+          ],
+          "read_counts_after": [
+            2,
+            1
+          ],
+          "lesions_retained": 8,
+          "dense_cpu_median_ms": [
+            239.17,
+            143.222
+          ],
+          "empty_cpu_median_ms": [
+            56.701,
+            64.492
+          ],
+          "scope": "HISTORICAL_LOCAL_SYNTHETIC_50_TURNS_FIVE_ALTERNATING_PAIRS_NOT_GLOBAL_SPEEDUP"
+        },
+        "projection": {
+          "cases": 24576,
+          "comparisons": 49152,
+          "scope": "HISTORICAL_FINITE_GRAPH_DOMAIN"
+        },
+        "replacement": {
+          "ordinary_accepted": 8,
+          "local_delivered_accepted": 2,
+          "scope": "HISTORICAL_NATIVE_EIGHT_ROUND_FIXTURE_DIRECT_SUBSTITUTION_REFUTED"
+        }
+      },
+      "future_oracles": [
+        "Same-model natural-domain paired evaluation against the complete ordinary runtime and competent RAG/memory agents; record accuracy, abstention, harmful regressions, CPU, tokens and latency.",
+        "LongMemEval and MemoryAgentBench: independent held-out retrieval, revision, temporal continuity, forgetting and abstention; no results currently measured.",
+        "Blind independent human outcome assessment, declared source genealogy and precommitted criteria; do not infer independence from a family digest."
+      ]
+    },
+    "receipt_epoch": "Prior receipts retain their original bytes and require the matching historical verifier; no silent cross-epoch acceptance or authority transfer.",
+    "research_boundary": "Selected published foundations and frontier work, not an exhaustive literature review or a claim that iKant is state of the art. No external benchmark, consciousness, autonomous world learning or independent benefit is attested."
   }
 }

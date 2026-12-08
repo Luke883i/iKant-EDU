@@ -5893,15 +5893,15 @@
         "path": "scripts/adaptive-local-adoption.mjs",
         "baseline_blob_sha": null,
         "previous_active_blob_sha": "a181dd94ade8d2a2b99fec443b27517979319056",
-        "allowed_blob_sha": "51479205b26ed703561d59dba1d6af1d206834f0",
-        "reason": "Qualify actual postcommit native worker and bind exact core/backlog successors; no grant added."
+        "allowed_blob_sha": "4f0b7cda44df33ee78021e6692dfcb0d7c0ac71f",
+        "reason": "Qualify actual postcommit native worker and bind exact core/backlog successors; no grant added. Rebind exact ontology/adoption successor; no new grant."
       },
       {
         "path": "scripts/adaptive-recurrent-learning.mjs",
         "baseline_blob_sha": null,
         "previous_active_blob_sha": "efa57e0e0b3f9c06f22f3ddaa633ff8bf85b9085",
-        "allowed_blob_sha": "1fad1b189ea9a594cf4ad1afdaa4e7636943f094",
-        "reason": "Retain qualified recurrence and exact historical migration; bind exact adoption successor."
+        "allowed_blob_sha": "6949040ef6e4fb8e1c64e99e83fabdb934b3f133",
+        "reason": "Retain qualified recurrence and exact historical migration; bind exact adoption successor. Rebind exact ontology/adoption successor; no new grant."
       },
       {
         "path": "test/adaptive-recurrent-learning.test.mjs",
@@ -5914,15 +5914,15 @@
         "path": "docs/COGNITIVE_RESPONSIBILITIES.md",
         "baseline_blob_sha": null,
         "previous_active_blob_sha": "2545aa48cbe7119f9248ee2c4506cc331067ba3a",
-        "allowed_blob_sha": "1634e9cdb4f469664f10e8802953a426ee02d88c",
-        "reason": "Document local recurrence boundary and bounded ordinary core economy."
+        "allowed_blob_sha": "42b31f3274b6c9c0837b15af446ec8e64797dab7",
+        "reason": "Document local recurrence boundary and bounded ordinary core economy. Reconcile active scientific posture and source links without promoting local evidence."
       },
       {
         "path": "contracts/documentation-reader-dod.json",
         "baseline_blob_sha": "1f3b002850623a6ffd7561f7c8c90b96d4bb216a",
         "previous_active_blob_sha": "9c5c635e4e116f4065c6678ffd87902794f37e69",
-        "allowed_blob_sha": "ffaf7e21b89f7c04cb96ae21cd97cca206ed6e33",
-        "reason": "Rebind semantic reader claims to exact source successors."
+        "allowed_blob_sha": "9153ae848febf01faf58254a5097b8db0578e232",
+        "reason": "Rebind semantic reader claims to exact source successors. Reconcile active scientific posture and source links without promoting local evidence."
       },
       {
         "path": "src/core.mjs",
@@ -6007,6 +6007,48 @@
         "previous_active_blob_sha": "1615fdd89053146a3e2d32ef0f8a07faaa63912b",
         "allowed_blob_sha": "52a2f3eab9c0c5a8ebd1bf92d1c6513a45530940",
         "reason": "Retarget historical physical scope lesion to the extracted query expression; native negative oracle still kills all eleven mutations."
+      },
+      {
+        "path": "ontology.json",
+        "baseline_blob_sha": "d95e07312293bd8c35d6d73274ccc359e93234e5",
+        "previous_active_blob_sha": "d95e07312293bd8c35d6d73274ccc359e93234e5",
+        "allowed_blob_sha": "bb7875afde05a6f61e167dd9bcd198fa3227e9c7",
+        "reason": "Append scientific posture without changing inherited Gold or authority; retain explicit constitution epoch."
+      },
+      {
+        "path": "README.md",
+        "baseline_blob_sha": "f3ac418e82cbf205a6d5e011cfc9ae5f2787629b",
+        "previous_active_blob_sha": "c9e304bcb2243f26fecfe9b78e8b89c56828bbb4",
+        "allowed_blob_sha": "dd60ef7dc7dcf3725794c014015d79c1cf30327b",
+        "reason": "Reconcile active scientific posture and source links without promoting local evidence."
+      },
+      {
+        "path": "docs/INDEX.md",
+        "baseline_blob_sha": "70aa34af990aaac519454267b6588abbda9eb2df",
+        "previous_active_blob_sha": "3a71294a814f53dfe5690fff0a05998214f6f50e",
+        "allowed_blob_sha": "282a35ce962da1932d70cebb849c49a5eee9ca4a",
+        "reason": "Reconcile active scientific posture and source links without promoting local evidence."
+      },
+      {
+        "path": "docs/DOCUMENTATION_REGISTER.md",
+        "baseline_blob_sha": "c77f08748da51c89bfb101435a1636bd444ffae3",
+        "previous_active_blob_sha": "dcbd0371a1a8fbac67ea40a6887d623d89a14352",
+        "allowed_blob_sha": "e50ca164b5cb3692ff488f3f60fd04d0c8d8b336",
+        "reason": "Reconcile active scientific posture and source links without promoting local evidence."
+      },
+      {
+        "path": "docs/MCP_FIRST_DEVELOPER.md",
+        "baseline_blob_sha": "606c6c8db5fe34603d09fcbe17b7eb269a3327e0",
+        "previous_active_blob_sha": "c72d3a36a97e5a66e1b83f7f9a09590994f4d3dd",
+        "allowed_blob_sha": "b6d24397e68c4451612569c42fff7031df5ac918",
+        "reason": "Reconcile active scientific posture and source links without promoting local evidence."
+      },
+      {
+        "path": "test/cognitive-documentation-contract.test.mjs",
+        "baseline_blob_sha": null,
+        "previous_active_blob_sha": "31a7891216cebfba6cd0800a0ab84ee316c9717f",
+        "allowed_blob_sha": "0010901aa51e4b933a9bfbc5fe17ff52cffbacdb",
+        "reason": "Add scoped posture, physical mutation, MCP exposure and historical constitution oracles."
       }
     ],
     "rollback": "Revert the exact candidate and its consumer bindings together; preserve historical checkpoint bytes and deny silent downgrade or grant transfer."

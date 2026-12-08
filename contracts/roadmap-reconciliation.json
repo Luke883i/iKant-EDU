@@ -46,9 +46,14 @@
         "after": "100644 blob c2ef514d9e13df91dbf75f80876855a010599e9c"
       },
       {
+        "path": "README.md",
+        "before": "100644 blob c9e304bcb2243f26fecfe9b78e8b89c56828bbb4",
+        "after": "100644 blob dd60ef7dc7dcf3725794c014015d79c1cf30327b"
+      },
+      {
         "path": "contracts/documentation-reader-dod.json",
         "before": "100644 blob 9c5c635e4e116f4065c6678ffd87902794f37e69",
-        "after": "100644 blob ffaf7e21b89f7c04cb96ae21cd97cca206ed6e33"
+        "after": "100644 blob 9153ae848febf01faf58254a5097b8db0578e232"
       },
       {
         "path": "contracts/functional-access.json",
@@ -63,7 +68,7 @@
       {
         "path": "contracts/repository-simplification-decisions.json",
         "before": "100644 blob bd268d7f439f77f74cae71f0a7260536c71b92f8",
-        "after": "100644 blob a4cad74e13578bdea4b38136e401db95321c2e55"
+        "after": "100644 blob 390d84b7f1fe746c8f37240236d3e0f966eac6d0"
       },
       {
         "path": "contracts/surface-unification.json",
@@ -73,17 +78,37 @@
       {
         "path": "docs/COGNITIVE_RESPONSIBILITIES.md",
         "before": "100644 blob 2545aa48cbe7119f9248ee2c4506cc331067ba3a",
-        "after": "100644 blob 1634e9cdb4f469664f10e8802953a426ee02d88c"
+        "after": "100644 blob 42b31f3274b6c9c0837b15af446ec8e64797dab7"
+      },
+      {
+        "path": "docs/DOCUMENTATION_REGISTER.md",
+        "before": "100644 blob dcbd0371a1a8fbac67ea40a6887d623d89a14352",
+        "after": "100644 blob e50ca164b5cb3692ff488f3f60fd04d0c8d8b336"
+      },
+      {
+        "path": "docs/INDEX.md",
+        "before": "100644 blob 3a71294a814f53dfe5690fff0a05998214f6f50e",
+        "after": "100644 blob 282a35ce962da1932d70cebb849c49a5eee9ca4a"
+      },
+      {
+        "path": "docs/MCP_FIRST_DEVELOPER.md",
+        "before": "100644 blob c72d3a36a97e5a66e1b83f7f9a09590994f4d3dd",
+        "after": "100644 blob b6d24397e68c4451612569c42fff7031df5ac918"
+      },
+      {
+        "path": "ontology.json",
+        "before": "100644 blob d95e07312293bd8c35d6d73274ccc359e93234e5",
+        "after": "100644 blob bb7875afde05a6f61e167dd9bcd198fa3227e9c7"
       },
       {
         "path": "scripts/adaptive-local-adoption.mjs",
         "before": "100644 blob a181dd94ade8d2a2b99fec443b27517979319056",
-        "after": "100644 blob 51479205b26ed703561d59dba1d6af1d206834f0"
+        "after": "100644 blob 4f0b7cda44df33ee78021e6692dfcb0d7c0ac71f"
       },
       {
         "path": "scripts/adaptive-recurrent-learning.mjs",
         "before": "100644 blob efa57e0e0b3f9c06f22f3ddaa633ff8bf85b9085",
-        "after": "100644 blob 1fad1b189ea9a594cf4ad1afdaa4e7636943f094"
+        "after": "100644 blob 6949040ef6e4fb8e1c64e99e83fabdb934b3f133"
       },
       {
         "path": "scripts/decision-control-contract-check.mjs",
@@ -121,6 +146,11 @@
         "after": "100644 blob f76e24c9dfc881a15ca065d17bb69693c2bf1c15"
       },
       {
+        "path": "test/cognitive-documentation-contract.test.mjs",
+        "before": "100644 blob 31a7891216cebfba6cd0800a0ab84ee316c9717f",
+        "after": "100644 blob 0010901aa51e4b933a9bfbc5fe17ff52cffbacdb"
+      },
+      {
         "path": "test/counterfactual-epistemic-revision.test.mjs",
         "before": "100644 blob 1615fdd89053146a3e2d32ef0f8a07faaa63912b",
         "after": "100644 blob 52a2f3eab9c0c5a8ebd1bf92d1c6513a45530940"
@@ -133,15 +163,15 @@
       {
         "path": "test/repository-simplification-contract.test.mjs",
         "before": "100644 blob b8c6cc18540722ced29871dd2b0fd950c97d3a42",
-        "after": "100644 blob 1bcf0734cec934d4717e6de61e9d5de9ce64d1c3"
+        "after": "100644 blob a147d025bcb5f436390a017a4d82f46753f8ec82"
       }
     ],
     "after_next": "ADAPTIVE_CONVERGENCE",
     "decision": "KEEP",
     "intent": "Retain qualified local recurrence and reduce redundant synchronous predecision reads in the ordinary core, without changing answers, state, receipts, causal lesions or authority.",
     "before_assessment": "Prior qualified local transplant was green on 116 checks with 16 skipped. Direct productive substitution remains refuted.",
-    "after_assessment": "The exact two-owner local transplant passes native alias and fresh downstream scenarios. The ordinary qualified ingress already enables both controls; the matched local Chat/MCP oracle returns the same proof, and utility OFF removes it. Product superiority is not demonstrated; no automatic activation or external acceptance. Joint family reachability is now reused within the finite projection; 24576 cases match the prior exact projection and the independent matrix decision oracle, four physical semantic lesions killed and an equivalent rewrite preserved. Prior draft reports replay read-only; exact-source live restore remains denied. Full-profile productive advantage still not demonstrated. Matched eight-round native oracle now checks the full ordinary profile at every turn; all six ungranted probe deliveries omit the requested proof while the ordinary profile preserves it. Two separate six-turn trajectories also refute direct replacement, with full-profile 6/6 vs local delivered 3/6 and higher learner total pipeline CPU in each bounded fixture. Keep ordinary ingress unchanged; do not activate the learner as a substitute. Canonical node remains ADAPTIVE_CONVERGENCE (KEEP); the local productive-adoption hypothesis is refuted and must be replanned without changing the canonical benchmark. Ordinary-core scoped increment: 1344 paired complete native outcomes including seven matched denials; dense fixture read counts 12/12 to 2/1, all eight lesion evaluations retained. Physical graph, freshness, lifetime and economy falsifiers detected; equivalent guard reorder retained. Dense benchmark CPU improvement is scoped, empty-input CPU improvement not established. Authentic-history candidate CI and census pending. Cross-turn productive learning and comprehensive independent superiority remain open. The first remote revision job exposed a stale physical selector; locally reproduced and retargeted scope mutation to the extracted query, with all eleven native lesions killed and original source restored.",
-    "next_action": "Verify exact-history CI and regenerated census for bounded ordinary-core economy. Keep ordinary full-profile ingress, require separate causal proof of productive cross-turn learning and independent superiority.",
+    "after_assessment": "The exact two-owner local transplant passes native alias and fresh downstream scenarios. The ordinary qualified ingress already enables both controls; the matched local Chat/MCP oracle returns the same proof, and utility OFF removes it. Product superiority is not demonstrated; no automatic activation or external acceptance. Joint family reachability is now reused within the finite projection; 24576 cases match the prior exact projection and the independent matrix decision oracle, four physical semantic lesions killed and an equivalent rewrite preserved. Prior draft reports replay read-only; exact-source live restore remains denied. Full-profile productive advantage still not demonstrated. Matched eight-round native oracle now checks the full ordinary profile at every turn; all six ungranted probe deliveries omit the requested proof while the ordinary profile preserves it. Two separate six-turn trajectories also refute direct replacement, with full-profile 6/6 vs local delivered 3/6 and higher learner total pipeline CPU in each bounded fixture. Keep ordinary ingress unchanged; do not activate the learner as a substitute. Canonical node remains ADAPTIVE_CONVERGENCE (KEEP); the local productive-adoption hypothesis is refuted and must be replanned without changing the canonical benchmark. Ordinary-core scoped increment: 1344 paired complete native outcomes including seven matched denials; dense fixture read counts 12/12 to 2/1, all eight lesion evaluations retained. Physical graph, freshness, lifetime and economy falsifiers detected; equivalent guard reorder retained. Dense benchmark CPU improvement is scoped, empty-input CPU improvement not established. Authentic-history candidate CI and census pending. Cross-turn productive learning and comprehensive independent superiority remain open. The first remote revision job exposed a stale physical selector; locally reproduced and retargeted scope mutation to the extracted query, with all eleven native lesions killed and original source restored. Scientific posture reconciliation appends six functional axes and primary research references to the ontology while preserving historical Gold, declared limits and authority. Static source screen covers the observed 508-path inventory; dynamic and deployed consumer closure remains open. Constitution epoch, exposure, pin checks and physical posture falsifiers require exact-successor native execution.",
+    "next_action": "Verify exact-successor native CI, constitution epoch, exposed posture, and regenerated architecture census. Keep ordinary full-profile ingress and independent productive convergence as separate gates.",
     "rollback": "Revert the ordinary core and exact dependent source bindings together; preserve historical checkpoints and all prior authority boundaries.",
     "falsifiers": [
       {
@@ -191,6 +221,12 @@
         "counterexample": "Collapsed graph ablation, lost freshness, retained bundle after mutation, or bypassed reuse.",
         "oracle": "Native ordinary core reuses private predecision reads without changing the turn; paired complete outcomes and four physical falsifiers.",
         "status": "PASS_SCOPED"
+      },
+      {
+        "hypothesis": "Scientific posture can be appended without rewriting Gold, escalating authority or silently accepting historical receipts under a new constitution.",
+        "counterexample": "Scientific overclaim, lost source reference, granted authority, altered inherited ontology, stale active binding or cross-epoch receipt acceptance survives.",
+        "oracle": "Native cognitive documentation posture, physical mutation, MCP exposure, historical constitution and repository simplification tests.",
+        "status": "NOT_RUN"
       }
     ],
     "external": "BLOCKED_EXTERNAL",
