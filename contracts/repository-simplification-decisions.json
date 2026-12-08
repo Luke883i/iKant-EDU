@@ -6000,6 +6000,13 @@
         "previous_active_blob_sha": "296fd49c6c4aaf8d03fa8b444e39c5fd7ca526d8",
         "allowed_blob_sha": "c2ef514d9e13df91dbf75f80876855a010599e9c",
         "reason": "Verify current exact qualified successor in existing workflow."
+      },
+      {
+        "path": "test/counterfactual-epistemic-revision.test.mjs",
+        "baseline_blob_sha": null,
+        "previous_active_blob_sha": "1615fdd89053146a3e2d32ef0f8a07faaa63912b",
+        "allowed_blob_sha": "52a2f3eab9c0c5a8ebd1bf92d1c6513a45530940",
+        "reason": "Retarget historical physical scope lesion to the extracted query expression; native negative oracle still kills all eleven mutations."
       }
     ],
     "rollback": "Revert the exact candidate and its consumer bindings together; preserve historical checkpoint bytes and deny silent downgrade or grant transfer."

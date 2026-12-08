@@ -63,7 +63,7 @@
       {
         "path": "contracts/repository-simplification-decisions.json",
         "before": "100644 blob bd268d7f439f77f74cae71f0a7260536c71b92f8",
-        "after": "100644 blob 175ed8b5ba17d5daafddc36a33afc3a6b608c1b2"
+        "after": "100644 blob a4cad74e13578bdea4b38136e401db95321c2e55"
       },
       {
         "path": "contracts/surface-unification.json",
@@ -121,6 +121,11 @@
         "after": "100644 blob f76e24c9dfc881a15ca065d17bb69693c2bf1c15"
       },
       {
+        "path": "test/counterfactual-epistemic-revision.test.mjs",
+        "before": "100644 blob 1615fdd89053146a3e2d32ef0f8a07faaa63912b",
+        "after": "100644 blob 52a2f3eab9c0c5a8ebd1bf92d1c6513a45530940"
+      },
+      {
         "path": "test/decision-control-contract.test.mjs",
         "before": "100644 blob 0368867b6977bf6df7a663b48673ab284aaee93e",
         "after": "100644 blob f5275d6b57a601def0d9cf1e7ce5c990a8b7d8ba"
@@ -128,14 +133,14 @@
       {
         "path": "test/repository-simplification-contract.test.mjs",
         "before": "100644 blob b8c6cc18540722ced29871dd2b0fd950c97d3a42",
-        "after": "100644 blob 890ee7b38811d392d24926b752586411b1f15940"
+        "after": "100644 blob 1bcf0734cec934d4717e6de61e9d5de9ce64d1c3"
       }
     ],
     "after_next": "ADAPTIVE_CONVERGENCE",
     "decision": "KEEP",
     "intent": "Retain qualified local recurrence and reduce redundant synchronous predecision reads in the ordinary core, without changing answers, state, receipts, causal lesions or authority.",
     "before_assessment": "Prior qualified local transplant was green on 116 checks with 16 skipped. Direct productive substitution remains refuted.",
-    "after_assessment": "The exact two-owner local transplant passes native alias and fresh downstream scenarios. The ordinary qualified ingress already enables both controls; the matched local Chat/MCP oracle returns the same proof, and utility OFF removes it. Product superiority is not demonstrated; no automatic activation or external acceptance. Joint family reachability is now reused within the finite projection; 24576 cases match the prior exact projection and the independent matrix decision oracle, four physical semantic lesions killed and an equivalent rewrite preserved. Prior draft reports replay read-only; exact-source live restore remains denied. Full-profile productive advantage still not demonstrated. Matched eight-round native oracle now checks the full ordinary profile at every turn; all six ungranted probe deliveries omit the requested proof while the ordinary profile preserves it. Two separate six-turn trajectories also refute direct replacement, with full-profile 6/6 vs local delivered 3/6 and higher learner total pipeline CPU in each bounded fixture. Keep ordinary ingress unchanged; do not activate the learner as a substitute. Canonical node remains ADAPTIVE_CONVERGENCE (KEEP); the local productive-adoption hypothesis is refuted and must be replanned without changing the canonical benchmark. Ordinary-core scoped increment: 1344 paired complete native outcomes including seven matched denials; dense fixture read counts 12/12 to 2/1, all eight lesion evaluations retained. Physical graph, freshness, lifetime and economy falsifiers detected; equivalent guard reorder retained. Dense benchmark CPU improvement is scoped, empty-input CPU improvement not established. Authentic-history candidate CI and census pending. Cross-turn productive learning and comprehensive independent superiority remain open.",
+    "after_assessment": "The exact two-owner local transplant passes native alias and fresh downstream scenarios. The ordinary qualified ingress already enables both controls; the matched local Chat/MCP oracle returns the same proof, and utility OFF removes it. Product superiority is not demonstrated; no automatic activation or external acceptance. Joint family reachability is now reused within the finite projection; 24576 cases match the prior exact projection and the independent matrix decision oracle, four physical semantic lesions killed and an equivalent rewrite preserved. Prior draft reports replay read-only; exact-source live restore remains denied. Full-profile productive advantage still not demonstrated. Matched eight-round native oracle now checks the full ordinary profile at every turn; all six ungranted probe deliveries omit the requested proof while the ordinary profile preserves it. Two separate six-turn trajectories also refute direct replacement, with full-profile 6/6 vs local delivered 3/6 and higher learner total pipeline CPU in each bounded fixture. Keep ordinary ingress unchanged; do not activate the learner as a substitute. Canonical node remains ADAPTIVE_CONVERGENCE (KEEP); the local productive-adoption hypothesis is refuted and must be replanned without changing the canonical benchmark. Ordinary-core scoped increment: 1344 paired complete native outcomes including seven matched denials; dense fixture read counts 12/12 to 2/1, all eight lesion evaluations retained. Physical graph, freshness, lifetime and economy falsifiers detected; equivalent guard reorder retained. Dense benchmark CPU improvement is scoped, empty-input CPU improvement not established. Authentic-history candidate CI and census pending. Cross-turn productive learning and comprehensive independent superiority remain open. The first remote revision job exposed a stale physical selector; locally reproduced and retargeted scope mutation to the extracted query, with all eleven native lesions killed and original source restored.",
     "next_action": "Verify exact-history CI and regenerated census for bounded ordinary-core economy. Keep ordinary full-profile ingress, require separate causal proof of productive cross-turn learning and independent superiority.",
     "rollback": "Revert the ordinary core and exact dependent source bindings together; preserve historical checkpoints and all prior authority boundaries.",
     "falsifiers": [
