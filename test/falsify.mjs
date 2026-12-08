@@ -130,7 +130,7 @@ const mutations=[
  ['sqlite_no_ephemeral_promotion','src/store.mjs',"if(durable && this.ephemeralBranches.has(scope))",'if(false&&durable && this.ephemeralBranches.has(scope))','M1 R8'],
  ['ontology_gold_id','ontology.json','"id": "g_affect"','"id": "g_ghost"','ONTOLOGY: all 17 Gold'],
  ['ontology_gate','ontology.json','"requires_acceptance": false','"requires_acceptance": true','ARCHITECTURE: single ontology'],
- ['ontology_actor','ontology.json','"phenomenology": "UNKNOWN"','"phenomenology": "CONSCIOUS"','ARCHITECTURE: single ontology'],
+ ['ontology_actor','ontology.json','\n  "phenomenology": "UNKNOWN",','\n  "phenomenology": "CONSCIOUS",','ARCHITECTURE: single ontology'],
  ['r8_semantic_zero','src/faculties.mjs',"if(!x.size||!y.size)return 0;","if(!x.size||!y.size)return 1;",'R8 SEMANTIC negative:'],
  ['r8_semantic_disable','src/faculties.mjs',"concepts.push(concept)","void concept",'R8 SEMANTIC:'],
  ['r8_semantic_consumer','src/core.mjs',"similarity>0?{...h","similarity>2?{...h",'R8 SEMANTIC:'],

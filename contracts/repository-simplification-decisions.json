@@ -6056,6 +6056,13 @@
         "previous_active_blob_sha": "9c915c2f323ae21df2f9594b779b26d2729c3e76",
         "allowed_blob_sha": "3fddc8d2d835a743dd6f4fe7121e0bdd2d7a2c60",
         "reason": "PR123 constitution epoch: preserve all sixteen historical W2 digests via the exact authorized comparison projection, verify every current receipt and reject a historical constitution on the active receipt."
+      },
+      {
+        "path": "test/falsify.mjs",
+        "baseline_blob_sha": "d0e18097f44044bfe6bc89b20b75548eab8965d0",
+        "previous_active_blob_sha": "e894ea00f29e8122a3843ea62a3519588b20ed4b",
+        "allowed_blob_sha": "a9e0673298126568a8fd230f8921197b768f9c45",
+        "reason": "Disambiguate the historical ontology_actor mutation to the top-level constitution, not the derived scientific posture. Preserve the same physical change, named oracle, and fail-closed ambiguity check."
       }
     ],
     "rollback": "Revert the exact candidate and its consumer bindings together; preserve historical checkpoint bytes and deny silent downgrade or grant transfer."
