@@ -214,7 +214,11 @@ test('Adaptive source: scoped contract binds candidate, retained owners and auth
   assert.equal(os14.schema,'ikant-oneshell-host-first-source-transitions/1');assert.equal(os14.source_base_sha,'9c88043cf67dc6d78f19345ec3813f2cf0106781');assert.equal(os14.external_release,'BLOCKED_EXTERNAL');
   assert.ok(hostRows.length<=1,path);const hostRow=hostRows[0];
   if(hostRow){assert.equal(hostRow.previous_active_blob_sha,recoveryActive,path);assert.equal(execFileSync('git',['rev-parse',os14.source_base_sha+':'+path],{cwd:root,encoding:'utf8'}).trim(),recoveryActive,path);}
-  assert.equal(execFileSync('git',['hash-object',path],{cwd:root,encoding:'utf8'}).trim(),hostRow?.allowed_blob_sha??recoveryActive,'SOURCE_DRIFT:'+path);
+  const hostActive=hostRow?.allowed_blob_sha??recoveryActive,qualified=transitions.qualified_cognitive_value_source_transitions,qualifiedRows=qualified.files.filter(x=>x.path===path);
+  assert.equal(qualified.schema,'ikant-qualified-cognitive-value-source-transitions/1');assert.equal(qualified.source_base_sha,'2299a055d64be5c975485f67874cad0281b415ef');assert.equal(qualified.external_release,'BLOCKED_EXTERNAL');
+  assert.ok(qualifiedRows.length<=1,path);const qualifiedRow=qualifiedRows[0];
+  if(qualifiedRow){assert.equal(qualifiedRow.previous_active_blob_sha,hostActive,path);assert.equal(execFileSync('git',['rev-parse',qualified.source_base_sha+':'+path],{cwd:root,encoding:'utf8'}).trim(),hostActive,path);}
+  assert.equal(execFileSync('git',['hash-object',path],{cwd:root,encoding:'utf8'}).trim(),qualifiedRow?.allowed_blob_sha??hostActive,'SOURCE_DRIFT:'+path);
  }
 });
 

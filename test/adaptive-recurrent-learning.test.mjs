@@ -554,3 +554,36 @@ test('Qualified joint projection physical residual and relevance lesions',()=>{
  for(const [id,from,to] of attacks){assert.equal(original.split(from).length,2,id);const p=join(root,'scripts/.qualified-projection-'+process.pid+'-'+id+'.mjs');try{writeFileSync(p,original.replace(from,()=>to),{flag:'wx'});execFileSync(process.execPath,['--check',p]);const r=run(p);if(id==='equivalent')assert.equal(r.status,0,r.stdout+r.stderr);else assert.ok(!r.error&&r.status===1&&r.stdout.includes('AssertionError')&&/# fail [1-9]/.test(r.stdout),'SURVIVOR '+id+' '+r.stdout+r.stderr);console.log('QUALIFIED_PROJECTION_PHYSICAL '+id+' '+(id==='equivalent'?'PRESERVED':'KILLED'));}finally{unlinkSync(p);}}
  assert.equal(readFileSync(source,'utf8'),original);
 });
+
+// Full ordinary product, not a deliberately reduced adaptive worker profile.
+// Compare the exact predecessor and preserve all eight real causal lesions.
+test('Native ordinary core reuses private predecision reads without changing the turn',async()=>{
+ const [{configureQualifiedCognition},{makeFixture},{root:fixture,mutation}]=await Promise.all([import('../src/session-bootstrap.mjs'),import('../scripts/semantic-mutation-campaigns.mjs'),import('../scripts/semantic-study-protocol.mjs')]);
+ const root=fileURLToPath(new URL('../',import.meta.url)),source=readFileSync(join(root,'src/core.mjs'),'utf8'),base='2299a055d64be5c975485f67874cad0281b415ef';
+ assert.equal(execFileSync('git',['rev-parse',base+':src/core.mjs'],{cwd:root,encoding:'utf8'}).trim(),'d08123039a5a51acfd9c6c7117c02140204d76b4');
+ const predecessor=execFileSync('git',['show',base+':src/core.mjs'],{cwd:root,encoding:'utf8'});
+ const files=[],keys=['IKANT_COGNITION_MODE','IKANT_COMPOSITION_MODE','IKANT_DIALOGUE_KNOWLEDGE_MODE','IKANT_EPISTEMIC_REVISION_MODE','IKANT_COGNITIVE_UTILITY_MODE','IKANT_ADAPTIVE_STRATEGY_MODE','IKANT_FOCUS_MODE'],saved=Object.fromEntries(keys.map(k=>[k,process.env[k]]));
+ const load=async(text,tag)=>{const path=join(root,'src/.ordinary-predecision-'+process.pid+'-'+tag+'.mjs');writeFileSync(path,text,{flag:'wx'});files.push(path);return import(pathToFileURL(path).href);};
+ const instrument=(text,tag)=>{for(const [name,anchor] of [['retrieve','export function retrieveGraph(state,query,{ablateGraph=false,limit=4}={}) {'],['claims','function turnClaimSummary(state,now,p){']]){assert.equal(text.split(anchor).length,2);text=text.replace(anchor,anchor+'globalThis.__ikantReads_'+tag+'_'+name+'=(globalThis.__ikantReads_'+tag+'_'+name+'??0)+1;');}return text;};
+ const reset=tag=>{for(const n of ['retrieve','claims'])globalThis['__ikantReads_'+tag+'_'+n]=0;};
+ const counts=tag=>['retrieve','claims'].map(n=>globalThis['__ikantReads_'+tag+'_'+n]);
+ const safeRun=async(owner,input)=>{try{return {out:await owner.cognitiveTurn(input)}}catch(e){return {error:e.name+':'+e.message}}};
+ try{
+  for(const k of keys)delete process.env[k];configureQualifiedCognition();
+  const a=await load(predecessor,'prior'),b=await load(source,'current');
+  const fixed='2026-11-30T12:00:00.000Z';let cases=0;
+  for(let i=0;i<72;i++)for(const kind of ['retrieval','decision','revision'])for(const v of [0,23]){const r=fixture(i),state=makeFixture(kind,r),text=mutation(r,v).query,input={state,text,principal:'science',session:'one',now:fixed,requestId:'paired-'+i+'-'+kind+'-'+v};const before=digest(state),x=await safeRun(a,input),y=await safeRun(b,input);assert.deepEqual(y,x);assert.equal(digest(state),before);if(y.out)assert.equal(b.verifyLocalTurnReceipt({...y.out,text,principal:'science',session:'one'}),true);cases++;}
+  assert.equal(cases,432);
+  const P='economy',S='one',at='2026-12-03T08:00:00.000Z';let state=a.initialState(P,S);state=a.recordMemory(state,{id:'direct',text:'alpha'},P,S).state;state=a.recordMemory(state,{id:'linked',text:'zebra',supports:['direct']},P,S).state;state=a.addEvidence(state,{claimId:'stale',statement:'A stale attributed claim',sourceId:'first',sourceType:'document',observedAt:'2026-11-29T08:00:00.000Z',expiresAt:'2026-12-02T08:00:00.000Z'},P,S).state;
+  const inputs=[{state,text:'Recall alpha',principal:P,session:S,now:at},{state,text:'Explain alpha',principal:P,session:S,now:at,remember:true}];
+  assert.notDeepEqual(a.retrieveGraph(state,'Recall alpha'),a.retrieveGraph(state,'Recall alpha',{ablateGraph:true}));
+  const opts=x=>({state:x.state,intent:a.understandIntent('Explain alpha'),psyche:x.state.psyche,now:at});
+  const old=await load(instrument(predecessor,'old'),'old');reset('old');const oldTurn=await old.cognitiveTurn(inputs[0]);const oldReads=counts('old');assert.ok(oldReads.every(n=>n>2));
+  async function qualify(text,tag){const owner=await load(instrument(text,tag),tag),errors=[];for(const input of inputs){reset(tag);const x=await a.cognitiveTurn(input),y=await owner.cognitiveTurn(input);if(digest(y)!==digest(x))errors.push('TURN_PARITY');if(counts(tag)[0]!==2||counts(tag)[1]!==1)errors.push('READ_COUNT');if(input.remember&&digest(a.integrateCognitiveFrame(opts(x)))!==digest(owner.integrateCognitiveFrame(opts(y))))errors.push('STALE_RETURNED_STATE');}return [...new Set(errors)];}
+  assert.deepEqual(await qualify(source,'positive'),[]);assert.equal(oldTurn.result.central_coherence.bounded_computation.observed_lesion_evaluations,8);
+  const lesions=[['graph','(ablatedMemory??=retrieveGraph(next,retrievalQuery,{ablateGraph:true}))','attention','TURN_PARITY'],['expiry','reads?reads.claims:turnClaimSummary','reads?{...reads.claims,stale:0}:turnClaimSummary','TURN_PARITY'],['lifetime','PREDECISION_READS.delete(next);','// lesion: retain stale read bundle','STALE_RETURNED_STATE'],['economy','const reads=cached&&cached.query===query&&cached.now===now&&cached.projection===epistemicProjection?cached:null;','const reads=null;','READ_COUNT'],['equivalent','cached&&cached.query===query&&cached.now===now&&cached.projection===epistemicProjection?cached:null','cached&&cached.projection===epistemicProjection&&cached.now===now&&cached.query===query?cached:null',null]];
+  for(const [tag,from,to,oracle] of lesions){assert.equal(source.split(from).length,2,tag);const errors=await qualify(source.replace(from,to),tag);if(oracle)assert.ok(errors.includes(oracle),tag+':'+errors);else assert.deepEqual(errors,[]);}
+  assert.equal(readFileSync(join(root,'src/core.mjs'),'utf8'),source);
+  console.log('ORDINARY_PREDECISION '+JSON.stringify({cases,prior_reads:oldReads,active_reads:[2,1],physical_semantic_killed:3,physical_economy_killed:1,equivalent_preserved:1,authority:0}));
+ }finally{for(const path of files)unlinkSync(path);for(const k of keys){if(saved[k]===undefined)delete process.env[k];else process.env[k]=saved[k];}for(const tag of ['old','positive','graph','expiry','lifetime','economy','equivalent'])for(const n of ['retrieve','claims'])delete globalThis['__ikantReads_'+tag+'_'+n];}
+});
