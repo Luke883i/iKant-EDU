@@ -6066,5 +6066,69 @@
       }
     ],
     "rollback": "Revert the exact candidate and its consumer bindings together; preserve historical checkpoint bytes and deny silent downgrade or grant transfer."
+  },
+  "oneshell_composition_source_transitions": {
+    "schema": "ikant-oneshell-composition-source-transitions/1",
+    "source_base_sha": "a4549e050aca55c3ee508561b1de910785fc0688",
+    "external_release": "BLOCKED_EXTERNAL",
+    "files": [
+      {
+        "path": ".github/workflows/recurrent-integral.yml",
+        "baseline_blob_sha": null,
+        "previous_active_blob_sha": "c2ef514d9e13df91dbf75f80876855a010599e9c",
+        "allowed_blob_sha": "e55e6699f7673d81e2eb27158422f873a900aed1",
+        "reason": "OS/1.5 exact active consumer successor after qualified cognitive value; all historical obligations retained."
+      },
+      {
+        "path": "contracts/documentation-reader-dod.json",
+        "baseline_blob_sha": "1f3b002850623a6ffd7561f7c8c90b96d4bb216a",
+        "previous_active_blob_sha": "9153ae848febf01faf58254a5097b8db0578e232",
+        "allowed_blob_sha": "042028ad45040ab8eeca39438ffe6fc56dc60093",
+        "reason": "OS/1.5 exact active consumer successor after qualified cognitive value; all historical obligations retained."
+      },
+      {
+        "path": "project/ONESHELL_EPISTEMIC_LIBRARY.md",
+        "baseline_blob_sha": null,
+        "previous_active_blob_sha": "909c75277a141018a9b56d7c931e792c12176d89",
+        "allowed_blob_sha": "b9568aac6592ceabab6c5930a5886f56c0a2d4a0",
+        "reason": "OS/1.5 structural composition and accessible evidence; independent Host acceptance remains open."
+      },
+      {
+        "path": "project/ONESHELL_PRESENTATION.md",
+        "baseline_blob_sha": "ef56b9099340031e412a060e0d0c13bd7a0caeef",
+        "previous_active_blob_sha": "a3757329d1f1a1718759bd1659ee38b28ea3cdb6",
+        "allowed_blob_sha": "f6840508c34e6a0f6725d8dbae7540d71f3c5563",
+        "reason": "OS/1.5 structural composition and accessible evidence; independent Host acceptance remains open."
+      },
+      {
+        "path": "project/PROMPT.md",
+        "baseline_blob_sha": "31707ebf44ea52d27b8f5e1bcc044c7b08ea79bf",
+        "previous_active_blob_sha": "091da57af4eb1175a354e0e7c4b85b37e0fa3885",
+        "allowed_blob_sha": "be92cb1b94536d1ccfbc3d4762ecf1a52bb4b9b2",
+        "reason": "OS/1.5 structural composition and accessible evidence; independent Host acceptance remains open."
+      },
+      {
+        "path": "test/adaptive-strategy.test.mjs",
+        "baseline_blob_sha": null,
+        "previous_active_blob_sha": "00fa1d8a385ed7daf23598541d7e89d19201779a",
+        "allowed_blob_sha": "ea053b08fcc434da80c6cfd3ab646f2cc8c57cd6",
+        "reason": "OS/1.5 exact active consumer successor after qualified cognitive value; all historical obligations retained."
+      },
+      {
+        "path": "test/adaptive-utility-measurement.test.mjs",
+        "baseline_blob_sha": null,
+        "previous_active_blob_sha": "f76e24c9dfc881a15ca065d17bb69693c2bf1c15",
+        "allowed_blob_sha": "7350a5689c4666bc01c311aec434be3038de55bd",
+        "reason": "OS/1.5 exact active consumer successor after qualified cognitive value; all historical obligations retained."
+      },
+      {
+        "path": "test/handoff-link-live-contract.test.mjs",
+        "baseline_blob_sha": "68cf36e9a2a8bc782d7be4d847a1dd6b0f964de4",
+        "previous_active_blob_sha": "ab5b23b4f4e5968ad9a284d34b2568c89642bc29",
+        "allowed_blob_sha": "def1538ec9122589d123561af16132a8bcae09ff",
+        "reason": "OS/1.5 exact active consumer successor after qualified cognitive value; all historical obligations retained."
+      }
+    ],
+    "rollback": "Revert scoped OS/1.5 owner and verifier changes together; restore prior Project sources explicitly; never replay a turn."
   }
 }

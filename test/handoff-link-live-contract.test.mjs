@@ -278,3 +278,17 @@ for(let mask=0;mask<2**defects.length;mask++){
 }
 assert.equal(count,16777216);assert.equal(selectCases,65536);assert.equal(links,512);console.log(JSON.stringify({metadataMasks:16384,selectCases,projectionCases:count,links,routeCounts,scope:'FINITE_MODEL_NOT_HOST_EXECUTION'}));
 });
+
+// OS/1.5 positive structural contract. These physical source lesions do not attest the Host renderer.
+test('OS/1.5 composition is independent of evidence capability and preserves operational authority',()=>{
+ const files=['project/PROMPT.md','project/ONESHELL_PRESENTATION.md','project/ONESHELL_EPISTEMIC_LIBRARY.md'];
+ const anchors=[["R2-01",0,"L1 fallback; no proof gate."],["R2-02",1,"**Render sequence:** compose L2 in L1's frame, then select B/PROVA evidence by library E2; keep authorized operations available."],["R2-03",1,"Priority (PROMPT owns dispatch): use P0B's observed-state precedence"],["R2-04",1,"never select a new route, bypass permission or switch/restart a session to repair display"],["R2-05",1,"Use one sentence per B/PROVA/EDGE/NEXT summary (20 words target, never a truncation)"],["R2-06",2,"use this catalog only from verified current library bytes"],["R2-07",2,"otherwise full plain-text evidence under L1, without forcing a structural downgrade"],["R2-08",2,"A verified library may still serve a trusted safe scaffold when layout-source identity is unresolved; never claim candidate conformance"],["R2-09",2,"at most one rich native epistemic element (zero in H0)"],["R2-10",2,"A necessary standalone report link under L3 is delivery, not a second embedded element"],["R2-11",2,"if its preview is the primary evidence view it uses the one budget"],["R2-12",2,"a supported accessible disclosure containing full originals is a reading path, not an epistemic decision or filter"],["R2-13",2,"if reachability is uncertain use complete inline detail or a verified accessible artifact"],["R2-14",2,"Unavailable library triggers E2's owner gate"]];
+ const original=files.map(read);
+ const check=values=>{assert.ok(Buffer.byteLength(values[0])<8000);for(const [id,i,phrase] of anchors)assert.ok(values[i].includes(phrase),id);};
+ check(original);
+ const dir=mkdtempSync(join(tmpdir(),'ikant-os15-policy-')),path=join(dir,'owner.md');
+ try{for(const [id,i,phrase] of anchors){const trial=[...original];assert.ok(trial[i].includes(phrase));writeFileSync(path,trial[i].replaceAll(phrase,'WRONG OR OMITTED RESPONSIBILITY'));trial[i]=readFileSync(path,'utf8');assert.throws(()=>check(trial),e=>e instanceof assert.AssertionError&&e.message===id,id);writeFileSync(path,original[i]);trial[i]=readFileSync(path,'utf8');check(trial);assert.equal(trial[i],original[i]);}
+ const neutral=[...original];writeFileSync(path,original[1]+'\n<!-- neutral editorial note -->\n');neutral[1]=readFileSync(path,'utf8');check(neutral);
+ console.log(JSON.stringify({scope:'OS15_SOURCE_NOT_HOST',killed:anchors.length,restored:anchors.length,neutral:1}));
+ }finally{rmSync(dir,{recursive:true,force:true});}
+});
