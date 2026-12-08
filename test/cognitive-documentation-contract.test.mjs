@@ -121,3 +121,74 @@ test('EPI physical mutations: explicit counterexamples fail; neutral restoration
   }
  }finally{rmSync(dir,{recursive:true,force:true});}
 });
+
+
+// A derived scientific posture is descriptive, not a new Gold, grant or
+// evidence of independent cognitive superiority. Validate real owners/oracles.
+const postureCeilings=new Map([
+ ['EPISTEMIC_PROVENANCE','DECLARED_FAMILIES_NOT_INDEPENDENT_WORLD_TRUTH'],
+ ['CAUSAL_INTERVENTION','LOCAL_CAUSAL_EFFECT_NOT_WORLD_CONTROL'],
+ ['QUALIFIED_RECURRENCE','LOCAL_RESEARCH_NO_PRODUCT_ADMISSION'],
+ ['COGNITIVE_ECONOMY','BOUNDED_NATIVE_ECONOMY_NOT_GLOBAL_SPEEDUP'],
+ ['MEMORY_AND_CONTINUITY','BOUNDED_STATE_NOT_BENCHMARK_SUPERIORITY'],
+ ['FUNCTIONAL_SELF','PHENOMENOLOGY_UNKNOWN']
+]);
+export function inspectScientificPosture(o){
+ const p=o?.scientific_posture,errors=[],check=(x,e)=>{if(!x)errors.push(e);};
+ if(!p)return ['POSTURE_MISSING'];
+ check(o.gold?.length===17&&new Set(o.gold.map(x=>x.id)).size===17&&o.identity==='iKant'&&o.one_writer===true&&o.persistence_opt_in===true&&o.authority===0&&o.phenomenology==='UNKNOWN','CONSTITUTION_BOUNDARY');
+ check(p.schema==='ikant-functional-cognitive-posture/1'&&p.scope==='DERIVED_FUNCTIONAL_POSTURE_NOT_NEW_GOLD'&&p.authority===0&&p.phenomenology==='UNKNOWN'&&p.productive_cross_turn_learning==='NOT_ADMITTED'&&p.independent_comparative_value==='NOT_MEASURED'&&p.external==='BLOCKED_EXTERNAL','POSTURE_PROMOTION');
+ check(p.observation_head==='d2b333e2ae3099f4a8bde843c7254c7a82717aea'&&p.predecessor_ontology_blob==='d95e07312293bd8c35d6d73274ccc359e93234e5','POSTURE_EPOCH');
+ const refs=p.references??[],refIds=new Set(refs.map(r=>r.id)),gold=new Set(o.gold?.map(g=>g.id));
+ check(refIds.size===13&&refs.length===13&&['AGM','PEARL','PROV','ACTR','RUSSELL_WEFALD','REFLEXION','HUANG','SNELL','LONGMEM','MEMAGENT','FLEMING','COGITATE','ACKERMAN'].every(x=>refIds.has(x))&&refs.every(x=>Number.isSafeInteger(x.year)&&x.title&&/^https:\/\//.test(x.url)),'POSTURE_LITERATURE');
+ const axes=p.axes??[];check(axes.length===postureCeilings.size&&new Set(axes.map(x=>x.id)).size===axes.length,'POSTURE_AXIS_SET');
+ for(const a of axes){
+  check(postureCeilings.get(a.id)===a.ceiling&&a.relation&&a.claim&&a.falsifier&&a.gold?.length&&a.gold.every(x=>gold.has(x))&&a.references?.length&&a.references.every(x=>refIds.has(x)),'POSTURE_AXIS:'+a.id);
+  for(const owner of a.owners??[]){const [path,symbol]=owner.split('#');check(/^(?:src|scripts)\/[a-z0-9-]+\.mjs$/.test(path)&&/^[A-Za-z][A-Za-z0-9]*$/.test(symbol??'')&&existsSync(join(ROOT,path))&&new RegExp('(?:function|class)\\s+'+symbol+'\\b').test(read(path)),'POSTURE_OWNER:'+owner);}
+  check(a.owners?.length>0,'POSTURE_OWNER_SET:'+a.id);
+  check(/^test\/[a-z0-9-]+\.test\.mjs$/.test(a.oracle_path??'')&&existsSync(join(ROOT,a.oracle_path))&&read(a.oracle_path).includes("test('"+a.oracle+"'"),'POSTURE_ORACLE:'+a.id);
+ }
+ const c=p.comparison,h=c?.history;
+ check(c?.required==='SAME_LLM_AND_FULL_ORDINARY_PRODUCT_PLUS_COMPETENT_RAG_MEMORY_BASELINE'&&c.future_oracles?.length>=3&&h?.replacement?.ordinary_accepted===8&&h.replacement.local_delivered_accepted===2&&h.replacement.scope==='HISTORICAL_NATIVE_EIGHT_ROUND_FIXTURE_DIRECT_SUBSTITUTION_REFUTED','POSTURE_COMPARATOR');
+ check(h?.ordinary_core?.head===p.observation_head&&h.ordinary_core.lesions_retained===8&&h.ordinary_core.scope.endsWith('NOT_GLOBAL_SPEEDUP')&&h.ordinary_core.empty_cpu_median_ms[1]>h.ordinary_core.empty_cpu_median_ms[0]&&h.ordinary_core.read_counts_after.join(',')==='2,1','POSTURE_ECONOMY_CEILING');
+ return unique(errors);
+}
+test('PR123 scientific posture binds bounded cognitive claims to existing owners and real oracles',()=>{
+ assert.deepEqual(inspectScientificPosture(JSON.parse(read('ontology.json'))),[]);
+});
+test('PR123 scientific posture physical negative source and neutral restoration',()=>{
+ const bytes=read('ontology.json'),dir=mkdtempSync(join(tmpdir(),'ikant-posture-')),path=join(dir,'ontology.json');
+ const mutants=[
+  ['POSTURE_PROMOTION',o=>o.scientific_posture.productive_cross_turn_learning='ADMITTED'],
+  ['POSTURE_PROMOTION',o=>o.scientific_posture.independent_comparative_value='PASS_GLOBAL'],
+  ['POSTURE_PROMOTION',o=>o.scientific_posture.phenomenology='PROVEN'],
+  ['POSTURE_LITERATURE',o=>o.scientific_posture.references.pop()],
+  ['POSTURE_AXIS_SET',o=>o.scientific_posture.axes.pop()],
+  ['POSTURE_OWNER:src/core.mjs#nonexistent',o=>o.scientific_posture.axes[0].owners[0]='src/core.mjs#nonexistent'],
+  ['POSTURE_ORACLE:EPISTEMIC_PROVENANCE',o=>o.scientific_posture.axes[0].oracle='nonexistent'],
+  ['POSTURE_COMPARATOR',o=>o.scientific_posture.comparison.history.replacement.local_delivered_accepted=8],
+  ['POSTURE_ECONOMY_CEILING',o=>o.scientific_posture.comparison.history.ordinary_core.scope='GLOBAL_SPEEDUP'],
+  ['CONSTITUTION_BOUNDARY',o=>o.gold.pop()]
+ ];
+ try{for(const [oracle,mutate] of mutants){const j=JSON.parse(bytes);mutate(j);writeFileSync(path,JSON.stringify(j));assert.ok(inspectScientificPosture(JSON.parse(readFileSync(path,'utf8'))).includes(oracle),'SURVIVOR '+oracle);writeFileSync(path,bytes);assert.deepEqual(inspectScientificPosture(JSON.parse(readFileSync(path,'utf8'))),[]);}}
+ finally{rmSync(dir,{recursive:true,force:true});}
+});
+test('PR123 posture is exposed by MCP and existing read-only documentation route',async()=>{
+ const [{createMcpRuntime},{StateVault},{cognitiveTurn,ONTOLOGY,CONSTITUTION_SHA256},{createHash}]=await Promise.all([import('../src/server.mjs'),import('../src/store.mjs'),import('../src/core.mjs'),import('node:crypto')]);
+ const m=createMcpRuntime({vault:new StateVault()});
+ try{const r=await m.handle({jsonrpc:'2.0',id:1,method:'resources/read',params:{uri:'ikant://ontology'}});const actual=JSON.parse(r.result.contents[0].text);assert.deepEqual(actual,ONTOLOGY);assert.deepEqual(inspectScientificPosture(actual),[]);assert.equal(CONSTITUTION_SHA256,createHash('sha256').update(read('ontology.json')).digest('hex'));
+ const result=await cognitiveTurn({text:'iKant documentation: model#scientific-posture',now:'2026-12-08T10:00:00.000Z'});assert.match(result.result.answer,/COGNITIVE_RESPONSIBILITIES\.md#scientific-posture/);assert.match(result.result.answer,/not an autonomous mind/);assert.match(result.result.answer,/reduced learner/);assert.equal(result.result.provider_executed,false);assert.equal(result.result.receipt.constitution_sha256,CONSTITUTION_SHA256);assert.deepEqual(result.result.permissions,{material_action:false,external_execution:false});
+ }finally{m.vault.close();}
+});
+test('PR123 constitution successor preserves historical Gold and receipt epoch',async()=>{
+ const [{execFileSync},{cpSync},{pathToFileURL},{createHash},current]=await Promise.all([import('node:child_process'),import('node:fs'),import('node:url'),import('node:crypto'),import('../src/core.mjs')]);
+ const active=JSON.parse(read('ontology.json')),p=active.scientific_posture,old=execFileSync('git',['show',p.observation_head+':ontology.json'],{cwd:ROOT});
+ const oldBlob=createHash('sha1').update('blob '+old.length+'\0').update(old).digest('hex');assert.equal(oldBlob,p.predecessor_ontology_blob);
+ const {scientific_posture,...preserved}=active;assert.deepEqual(preserved,JSON.parse(old));
+ const dir=mkdtempSync(join(tmpdir(),'ikant-constitution-epoch-'));
+ try{cpSync(join(ROOT,'src'),join(dir,'src'),{recursive:true});writeFileSync(join(dir,'ontology.json'),old);const prior=await import(pathToFileURL(join(dir,'src/core.mjs')).href);
+ const text='Explain alpha',now='2026-12-08T10:00:00.000Z',x=await prior.cognitiveTurn({text,now}),y=await current.cognitiveTurn({text,now});
+ assert.equal(x.result.answer,y.result.answer);assert.deepEqual(x.state,y.state);assert.deepEqual(x.result.permissions,y.result.permissions);
+ assert.notEqual(prior.CONSTITUTION_SHA256,current.CONSTITUTION_SHA256);assert.equal(prior.verifyLocalTurnReceipt({...x,text}),true);assert.equal(current.verifyLocalTurnReceipt({...y,text}),true);assert.equal(current.verifyLocalTurnReceipt({...x,text}),false);
+ }finally{rmSync(dir,{recursive:true,force:true});}
+});

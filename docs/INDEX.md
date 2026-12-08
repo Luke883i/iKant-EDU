@@ -41,7 +41,7 @@ This index uses the four [Diátaxis](https://diataxis.fr/start-here/) needs—**
 ## Explanation — claims, ontology and boundaries
 
 - [Epistemic-semantic claim boundaries in the root introduction](../README.md)
-- [Cognition explained for humanists and engineers](COGNITIVE_RESPONSIBILITIES.md) — diagrams, functional source map, evidence limitations.
+- [Cognition explained for humanists and engineers](COGNITIVE_RESPONSIBILITIES.md) — diagrams, functional source map, evidence limitations; [scientific posture](COGNITIVE_RESPONSIBILITIES.md#scientific-posture) contrasts current bounded capabilities with published research.
 - [Industrial assurance scenarios](INDUSTRIAL_ASSURANCE.md) — banking ICT audit, healthcare governance, public procurement; proposal, not sector approval.
 - [Cognitive integration and revisions](S2_COGNITIVE_INTEGRATION.md)
 - [Experimental read-only SelfLens and same-state focus gates](SELF_LENS_FOCUS_EXPERIMENT.md) — **no production decision change**, [AND-DoD](../contracts/self-lens-focus-dod.json), mutations, benchmark and external acceptance conditions.

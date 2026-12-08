@@ -31,7 +31,7 @@
 
 ## Cognitive design, change and scientific counterexamples
 
-- [docs/COGNITIVE_RESPONSIBILITIES.md](COGNITIVE_RESPONSIBILITIES.md) — ACTIVE universal cognitive explanation, five-step source map, diagram alternatives and bounded causal proof.
+- [docs/COGNITIVE_RESPONSIBILITIES.md](COGNITIVE_RESPONSIBILITIES.md) — ACTIVE universal cognitive explanation, five-step source map, diagram alternatives, bounded causal proof and current scientific posture. The onboarding PPTX is a pinned illustrative snapshot, not the current ontology or evidence ledger.
 - [docs/INDUSTRIAL_ASSURANCE.md](INDUSTRIAL_ASSURANCE.md) — ACTIVE proposed banking, healthcare and procurement assurance scenarios, falsifiers and external gates.
 - [docs/S2_COGNITIVE_INTEGRATION.md](S2_COGNITIVE_INTEGRATION.md) — functional cognitive coordination and its limits.
 - [docs/S2_NEUROSCIENCE_TRANSLATION.md](S2_NEUROSCIENCE_TRANSLATION.md) — bounded neuroscience analogies, no mind claim.

@@ -70,9 +70,9 @@ test('Learning physical source lesions',()=>{
  const root=fileURLToPath(new URL('../',import.meta.url)),source=join(root,'scripts/adaptive-recurrent-learning.mjs'),original=readFileSync(source,'utf8');
  const recurrent='recurrent causal',neutral='neutral tail',bounds='precommitted plan';
  const attacks=[
- ['forget',"round++;current={runtime,profile,...frozen,planned,key,index:0};","knowledge.clear();round++;current={runtime,profile,...frozen,planned,key,index:0};",recurrent],
+ ['forget',"round++;current={runtime,profile,...frozen,planned,key,index:0,requested};","knowledge.clear();round++;current={runtime,profile,...frozen,planned,key,index:0,requested};",recurrent],
  ['veto',"&&knowledge.get(current.key)?.status!=='SUSPENDED'",'',recurrent],
- ['revoke',"if(next.status==='SUSPENDED')await c.runtime.revoke();","if(false)await c.runtime.revoke();",recurrent],
+ ['revoke',"if(next.status==='SUSPENDED'||classification==='NO_QUALIFIED_CREDIT')await c.runtime.revoke();","if(false)await c.runtime.revoke();",recurrent],
  ['budget',"accepted:semantic&&size<=task.maxAnswerBytes","accepted:semantic",recurrent],
  ['neutral',"if(next.neutralTail>=2)next.status='SUSPENDED';","if(next.neutralTail>=3)next.status='SUSPENDED';",neutral],
  ['unselected',"if(b.selected){must(c.key,'LEARNING_UNBOUND_SELECTION');","if(true){must(c.key,'LEARNING_UNBOUND_SELECTION');",bounds],
@@ -127,7 +127,7 @@ test('Contextual checkpoint survives a new Node process without transferring a g
 });
 test('Contextual learning physical source lesions',()=>{
  const root=fileURLToPath(new URL('../',import.meta.url)),source=join(root,'scripts/adaptive-recurrent-learning.mjs'),original=readFileSync(source,'utf8');
- const attacks=[['collapse','ruleKey?sha([ruleKey,context]):null','ruleKey','learning distinguishes'],['semantic-veto','if(contextual&&!bm.semantic)unsafe.add(c.ruleKey);','if(false)unsafe.add(c.ruleKey);','semantic failure'],['cross-context-veto',"&&learned.status!=='SUSPENDED'&&!unsafe.has(ruleKey)","&&learned.status!=='SUSPENDED'",'semantic failure'],['checkpoint-digest','&&sha(checkpoint)===expectedCheckpointSha256','&&true','checkpoint survives'],['checkpoint-scope',"&&report.scope===principal+':'+session",'&&true','checkpoint survives'],['checkpoint-memory','knowledge.set(key,structuredClone(value));','void value;','checkpoint survives'],['checkpoint-chain','&&checkpointBound(report,checkpoint.state)','&&true','checkpoint survives']];
+ const attacks=[['collapse','ruleKey?sha([ruleKey,context]):null','ruleKey','learning distinguishes'],['semantic-veto','if(contextual&&(!bm.semantic||revised.unsafe))unsafe.add(c.ruleKey);','if(false)unsafe.add(c.ruleKey);','semantic failure'],['cross-context-veto',"&&learned.status!=='SUSPENDED'&&!unsafe.has(ruleKey)","&&learned.status!=='SUSPENDED'",'semantic failure'],['checkpoint-digest','&&sha(checkpoint)===expectedCheckpointSha256','&&true','checkpoint survives'],['checkpoint-scope',"&&report.scope===principal+':'+session",'&&true','checkpoint survives'],['checkpoint-memory','knowledge.set(key,structuredClone(value));','void value;','checkpoint survives'],['checkpoint-chain','&&checkpointBound(report,checkpoint.state)','&&true','checkpoint survives']];
  const run=(pattern,file)=>{const env={...process.env};delete env.NODE_TEST_CONTEXT;delete env.IKANT_LEARNING_TEST_MODULE;if(file)env.IKANT_LEARNING_TEST_MODULE=pathToFileURL(file).href;return spawnSync(process.execPath,['--test','--test-name-pattern=Contextual '+pattern,fileURLToPath(import.meta.url)],{env,encoding:'utf8',timeout:60000});};
  for(const pattern of ['learning distinguishes','semantic failure','checkpoint survives']){const green=run(pattern);assert.equal(green.status,0,green.stdout+green.stderr);}
  for(const [id,from,to,pattern] of [...attacks,['equivalent','state.seq===last.actual.receipt.seq','last.actual.receipt.seq===state.seq','checkpoint survives']]){assert.equal(original.split(from).length,2,id);const p=join(root,'scripts/.context-'+process.pid+'-'+id+'.mjs');try{writeFileSync(p,original.replace(from,()=>to),{flag:'wx'});execFileSync(process.execPath,['--check',p]);const red=run(pattern,p);if(id==='equivalent')assert.equal(red.status,0,red.stdout+red.stderr);else assert.ok(!red.error&&red.status===1&&red.stdout.includes('AssertionError')&&/# fail [1-9]/.test(red.stdout),'SURVIVOR '+id+' '+red.stdout+red.stderr);console.log('CONTEXT_PHYSICAL '+id+' '+(id==='equivalent'?'PRESERVED':'KILLED'));}finally{unlinkSync(p);}}
@@ -451,4 +451,139 @@ test('Grounded shortest-path multiplicity preserves dense native availability',a
  const parallel=addGraph(initialState(principal,session),'parallel',[['a','b','f'],['a','b','g'],['a','b','h'],['b','z','g']]);assert.equal(deriveGroundedTask(namedTask('parallel','parallel'),parallel,now).witness.residual_paths,1);
  let before=['a'],large=[];for(let i=0;i<14;i++){const next=['u'+i,'v'+i];for(const a of before)for(const b of next)large.push([a,b,'g']);before=next;}for(const a of before)large.push([a,'z','g']);
  const over=addGraph(initialState(principal,session),'over',large);assert.throws(()=>deriveGroundedTask(namedTask('over','over',false),over,now),/GROUND_SEARCH_BUDGET/);
+});
+
+// Qualified runtime: the same native core must not count cosmetic changes as
+// fresh proof. A separately authorized probe may recover only on new support.
+test('Qualified recurrence admits only distinct pertinent actual-turn value',async()=>{
+ let state=initialState(principal,session);
+ const models=['neutralone','neutraltwo','aliasone','aliastwo','aliasthree','freshone','freshtwo','freshthree'];
+ for(const [n,model] of models.entries()){
+  const edges=n<2?single:[...alternate.map(([a,b,f])=>[a,b,n===3&&f==='g'?'g-shift':n>=5&&['h','i'].includes(f)?f+n:f]),...Array.from({length:n},(_,j)=>['unused'+j,'end'+j,'off'+j])];
+  for(const [i,[a,b,f]] of edges.entries())state=addEvidence(state,{claimId:model+'-c'+i,statement:`In model ${model}, ${a} depends on ${b}.`,sourceId:model+'-s'+i,sourceFingerprint:sha('shared:'+f),observedAt:now},principal,session).state;
+ }
+ const opts={principal,session,contextual:true,qualified:true};let h=createRecurrentLocalLearning({...opts,state});
+ const [{configureQualifiedCognition},{StateVault},{createSessionChatRuntime},{createMcpRuntime}]=await Promise.all([import('../src/session-bootstrap.mjs'),import('../src/store.mjs'),import('../src/session-chat.mjs'),import('../src/server.mjs')]);
+ const keys=['IKANT_COGNITION_MODE','IKANT_COMPOSITION_MODE','IKANT_DIALOGUE_KNOWLEDGE_MODE','IKANT_EPISTEMIC_REVISION_MODE','IKANT_COGNITIVE_UTILITY_MODE','IKANT_ADAPTIVE_STRATEGY_MODE','IKANT_FOCUS_MODE'];
+ async function ordinaryFull(before,input,surface){
+  const saved=Object.fromEntries(keys.map(k=>[k,process.env[k]])),vault=new StateVault();
+  try{for(const k of keys)delete process.env[k];configureQualifiedCognition();vault.commit(principal,session,structuredClone(before),{durable:false,eventType:'LOCAL_ADAPTIVE_SEED'});const args={...input,session,persist:false},r=await (surface==='chat'?createSessionChatRuntime({vault,principal}).turn(args):createMcpRuntime({vault,principal}).callTool('ikant_turn',args));const after=vault.load(principal,session);assert.equal(after.seq,before.seq+1);assert.deepEqual(after.claims,before.claims);assert.deepEqual(r.permissions,{material_action:false,external_execution:false});return r;}
+  finally{vault.close();for(const k of keys){if(saved[k]===undefined)delete process.env[k];else process.env[k]=saved[k];}}
+ }
+ try{
+  for(const [i,model] of models.entries()){
+   const spec={...namedTask(model,'qual-'+i),text:`In transitive model ${model}, does a depend on z? Without source family ${sha('shared:f')}.`};
+   const before=await h.readState(),t=deriveGroundedTask(spec,before,now).task,surface=i%2?'mcp':'chat',probe=i>=2;
+   const base=`In the stated model a supported derivation exists. Attributed sources: user:${model}-s0, user:${model}-s1. No external truth attested. Without the source family, ${i<2?'support is not established; this does not mean falsity':'the derivation remains supported'}. No source was actually revoked.`;
+   const proof=base+` Residual sources: user:${model}-s2, user:${model}-s3. Path: a -> c -> z.`;
+   const d=await data('qual-'+i);const input={text:t.text,requestId:t.requestId};
+   // A declared family reused between train and held-out is rejected before dispatch.
+   if(i===0){const contaminated=structuredClone(d);contaminated.heldout[0].state=contaminated.training[0].state;await assert.rejects(h.startRound({...contaminated,grounded:{spec,asOf:now},qualifiedRequests:[t.requestId]}),/LEARNING_CORPUS_FAMILY_OVERLAP/);assert.deepEqual(await h.readState(),before);}
+   const r=await h.startRound({...d,grounded:{spec,asOf:now},reassessment:probe,qualifiedRequests:[t.requestId]});
+   if(probe){await assert.rejects(h.authorize(grant(r.qualification)),/LEARNING_SUSPENDED/);await h.authorizeProbe(grant(r.probeQualification));}else await h.authorize(grant(r.qualification));
+   const at=Date.now(),criterion={schema:'lab-worker-criterion/1',scope:principal+':'+session,profile:'REVISION_ONLY',surface,input_sha256:digest([before,input]),expected:t.expected,answers:i<2?[base]:[proof],language:'en',stratum:'knowledge',mandatory:[],maxAnswerBytes:t.maxAnswerBytes,time:{notBefore:at,notAfter:at+30000,maxElapsedMs:30000}};
+   const o=await h.observe(surface,{criterion,pin:digest(criterion)}),after=await h.readState();
+   assert.equal(after.seq,before.seq+1);assert.deepEqual(after.claims,before.claims);assert.deepEqual(o.result.permissions,{material_action:false,external_execution:false});assert.equal(o.authority,0);assert.equal(replayLearningHistory(h.snapshot()),true);
+   assert.equal(o.classification,i<2?'NO_NET_BENEFIT':i===3||i===4?'PROBE_NO_CREDIT':i===7?'PROBE_REHABILITATED':'PROBE_BENEFIT');
+   assert.equal(o.learned.status,i===0?'UNOBSERVED':i===7?'RETAIN':'SUSPENDED');
+   // The delivered ungranted probe is weaker than the complete product, even
+   // when the private alternative is useful against the reduced worker profile.
+   const ordinary=await ordinaryFull(before,input,surface);assert.equal(ordinary.answer,criterion.answers[0]);
+   if(probe){assert.equal(o.selected,false);assert.equal(o.actualMeasurement.accepted,false);assert.notEqual(o.result.answer,ordinary.answer);}
+   else{assert.equal(o.actualMeasurement.accepted,true);assert.equal(o.result.answer,ordinary.answer);}
+  }
+  const saved=await h.checkpoint(),bad=structuredClone(saved.checkpoint.report);bad.history.find(e=>e.classification==='PROBE_NO_CREDIT').learned.status='RETAIN';assert.equal(replayLearningHistory(rehash(bad)),false);
+  await h.close();h=createRecurrentLocalLearning({...opts,checkpoint:saved.checkpoint,expectedCheckpointSha256:saved.checkpoint_sha256});assert.deepEqual(h.snapshot(),saved.checkpoint.report);assert.deepEqual(await h.readState(),saved.checkpoint.state);
+  await assert.rejects(h.authorize({}),/LEARNING_SUSPENDED/);
+ }finally{await h.close();}
+});
+
+// The active product profile is a stronger comparator than a deliberately
+// reduced research profile. Local eligibility must not imply product benefit.
+test('Qualified recurrence contrasts the actual default native product profile',async()=>{
+ const [{configureQualifiedCognition},{StateVault},{createSessionChatRuntime},{createMcpRuntime}]=await Promise.all([import('../src/session-bootstrap.mjs'),import('../src/store.mjs'),import('../src/session-chat.mjs'),import('../src/server.mjs')]);
+ const state=addGraph(initialState(principal,session),'fullbaseline',alternate),spec=namedTask('fullbaseline','fullbaseline'),t=deriveGroundedTask(spec,state,now,true).task;
+ const input={text:t.text,requestId:t.requestId},h=createRecurrentLocalLearning({principal,session,state,contextual:true,qualified:true});
+ const keys=['IKANT_COGNITION_MODE','IKANT_COMPOSITION_MODE','IKANT_DIALOGUE_KNOWLEDGE_MODE','IKANT_EPISTEMIC_REVISION_MODE','IKANT_COGNITIVE_UTILITY_MODE','IKANT_ADAPTIVE_STRATEGY_MODE','IKANT_FOCUS_MODE'],saved=Object.fromEntries(keys.map(k=>[k,process.env[k]]));
+ try{
+  const r=await h.startRound({...await data('fullbaseline-study'),grounded:{spec,asOf:now},qualifiedRequests:[t.requestId]});await h.authorize(grant(r.qualification));
+  const proof='In the stated model a supported derivation exists. Attributed sources: user:fullbaseline-s0, user:fullbaseline-s1. No external truth attested. Without the source family, the derivation remains supported. No source was actually revoked. Residual sources: user:fullbaseline-s2, user:fullbaseline-s3. Path: a -> c -> z.';
+  const at=Date.now(),criterion={schema:'lab-worker-criterion/1',scope:principal+':'+session,profile:'REVISION_ONLY',surface:'chat',input_sha256:digest([state,input]),expected:t.expected,answers:[proof],language:'en',stratum:'knowledge',mandatory:[],maxAnswerBytes:t.maxAnswerBytes,time:{notBefore:at,notAfter:at+30000,maxElapsedMs:30000}};
+  const observed=await h.observe('chat',{criterion,pin:digest(criterion)});assert.equal(observed.classification,'BENEFIT');assert.equal(observed.result.answer,proof);
+  for(const k of keys)delete process.env[k];configureQualifiedCognition();
+  assert.equal(process.env.IKANT_COGNITIVE_UTILITY_MODE,'ON');assert.equal(process.env.IKANT_EPISTEMIC_REVISION_MODE,'ON');assert.equal(process.env.IKANT_ADAPTIVE_STRATEGY_MODE,'SHADOW');
+  async function ordinary(surface){const vault=new StateVault();try{vault.commit(principal,session,structuredClone(state),{durable:false,eventType:'LOCAL_ADAPTIVE_SEED'});const args={...input,session,persist:false},result=await (surface==='chat'?createSessionChatRuntime({vault,principal}).turn(args):createMcpRuntime({vault,principal}).callTool('ikant_turn',args));const after=vault.load(principal,session);assert.equal(after.seq,state.seq+1);assert.deepEqual(after.claims,state.claims);assert.deepEqual(result.permissions,{material_action:false,external_execution:false});assert.equal(result.receipt.provider_invoked,false);return result;}finally{vault.close();}}
+  for(const surface of ['chat','mcp']){const result=await ordinary(surface);assert.equal(result.answer,proof);assert.equal(result.receipt.answer_sha256,observed.result.receipt.answer_sha256);}
+  process.env.IKANT_COGNITIVE_UTILITY_MODE='OFF';const reduced=await ordinary('chat');assert.equal(reduced.answer,h.snapshot().history.at(-1).baseline.answer);assert.notEqual(reduced.answer,proof);
+ }finally{for(const k of keys){if(saved[k]===undefined)delete process.env[k];else process.env[k]=saved[k];}await h.close();}
+});
+
+// Enumerate the finite licensed graph domain against an independently authored
+// matrix closure. Residual subset reuse must preserve the exact historic digest.
+test('Qualified joint projection reuses reachability without semantic loss',async()=>{
+ const {projectGroundObservation}=await import(process.env.IKANT_LEARNING_TEST_MODULE??'../scripts/adaptive-recurrent-learning.mjs');
+ const families=[sha('projection:f'),sha('projection:g'),sha('projection:h')],absent=sha('projection:absent');
+ const nodes=['a','b','c','z'],pairs=nodes.flatMap(a=>nodes.filter(b=>a!==b).map(b=>[a,b]));
+ const spec=(relation,withdraw,proofRequired=false)=>({text:`In transitive model audit${relation==='PART_OF'?' with parts':relation==='CONSTRAINS'?' with constraints':''}, does a depend on z? Without source family ${withdraw}.`,requestId:'audit',language:'en',proofRequired,maxAnswerBytes:8192});
+ const licensed=(e,relation)=>e.a==='a'?e.relation==='DEPENDS_ON':['DEPENDS_ON',relation].includes(e.relation);
+ function oracle(edges,relation,withdraw){
+  const groups=[...new Set(edges.map(e=>e.family))].sort();
+  function reach(es){const ns=[...new Set(['a','z',...es.flatMap(e=>[e.a,e.b])])],n=ns.length,m=Array.from({length:n},(_,i)=>Array.from({length:n},(_,j)=>i===j));for(const e of es)if(licensed(e,relation))m[ns.indexOf(e.a)][ns.indexOf(e.b)]=true;for(let k=0;k<n;k++)for(let i=0;i<n;i++)for(let j=0;j<n;j++)m[i][j] ||= m[i][k]&&m[k][j];return m[0][1];}
+  const table=Array.from({length:2**groups.length},(_,mask)=>{const es=edges.filter(e=>mask&(1<<groups.indexOf(e.family))),a=reach(es),b=a&&es.some(e=>e.family===withdraw)?reach(es.filter(e=>e.family!==withdraw)):null;return [a?'DERIVED':'UNKNOWN',b===null?'NOT_QUALIFIABLE':b?'DERIVED':'UNKNOWN'];});
+  const active=groups.map((_,i)=>i).filter(i=>table.some((row,m)=>digest(row)!==digest(table[m^(1<<i)])));
+  return digest([active.map(i=>groups[i]),table.filter((_,m)=>groups.every((_,i)=>active.includes(i)||!(m&(1<<i))))]);
+ }
+ let count=0;
+ for(const relation of ['DEPENDS_ON','PART_OF','CONSTRAINS'])for(let mask=0;mask<4096;mask++){
+  const edges=pairs.flatMap(([a,b],i)=>mask&(1<<i)?[{a,b,family:families[i%3],relation:i%2?relation:'DEPENDS_ON'}]:[]);
+  for(const withdraw of [families[0],absent]){const result=projectGroundObservation(edges,spec(relation,withdraw,mask%2===0));assert.equal(result.status,'LOCAL_PROJECTED');assert.equal(result.decision,oracle(edges,relation,withdraw),relation+':'+mask+':'+withdraw);assert.equal(result.authority,0);count++;}
+ }
+ const edge=(a,b,family,relation='DEPENDS_ON')=>({a,b,family,relation});
+ const off=[edge('a','z',families[1]),edge('p','q',families[0])];
+ const r=projectGroundObservation(off,spec('DEPENDS_ON',families[0],true));assert.equal(r.decision,oracle(off,'DEPENDS_ON',families[0]));assert.deepEqual(r.path,['a','z']);assert.deepEqual(r.proofFamilies,[families[1]]);assert.equal(r.residual_paths,1);
+ const marker=[edge('a','z',families[0],'CONSTRAINS')];const denied=projectGroundObservation(marker,spec('CONSTRAINS',families[0]));assert.equal(denied.decision,oracle(marker,'CONSTRAINS',families[0]));assert.equal(denied.base_paths,0);
+ const cap=[...off,...Array.from({length:8},(_,i)=>edge('a','z',sha('cap:'+i)))];assert.equal(projectGroundObservation(cap,spec('DEPENDS_ON',families[0])).reason,'FAMILY_BUDGET');
+ assert.equal(count,24576);
+});
+
+test('Qualified joint projection physical residual and relevance lesions',()=>{
+ const root=fileURLToPath(new URL('../',import.meta.url)),source=join(root,'scripts/adaptive-recurrent-learning.mjs'),original=readFileSync(source,'utf8');
+ const attacks=[['withdrawal','reachable[mask&~withdrawn]','reachable[mask]'],['presence','!base||!(mask&withdrawn)?','!base?'],['decision-dimension','v[0]!==other[0]||v[1]!==other[1]','v[0]!==other[0]'],['first-hop',"const licensedMasks=edges.filter(e=>e.a===from?e.relation==='DEPENDS_ON':['DEPENDS_ON',relation].includes(e.relation));",'const licensedMasks=edges;'],['equivalent','reachable[mask&~withdrawn]','reachable[mask^withdrawn]']];
+ const run=file=>{const env={...process.env};delete env.NODE_TEST_CONTEXT;delete env.IKANT_LEARNING_TEST_MODULE;if(file)env.IKANT_LEARNING_TEST_MODULE=pathToFileURL(file).href;return spawnSync(process.execPath,['--test','--test-name-pattern=Qualified joint projection reuses',fileURLToPath(import.meta.url)],{env,encoding:'utf8',timeout:60000});};
+ const green=run();assert.equal(green.status,0,green.stdout+green.stderr);
+ for(const [id,from,to] of attacks){assert.equal(original.split(from).length,2,id);const p=join(root,'scripts/.qualified-projection-'+process.pid+'-'+id+'.mjs');try{writeFileSync(p,original.replace(from,()=>to),{flag:'wx'});execFileSync(process.execPath,['--check',p]);const r=run(p);if(id==='equivalent')assert.equal(r.status,0,r.stdout+r.stderr);else assert.ok(!r.error&&r.status===1&&r.stdout.includes('AssertionError')&&/# fail [1-9]/.test(r.stdout),'SURVIVOR '+id+' '+r.stdout+r.stderr);console.log('QUALIFIED_PROJECTION_PHYSICAL '+id+' '+(id==='equivalent'?'PRESERVED':'KILLED'));}finally{unlinkSync(p);}}
+ assert.equal(readFileSync(source,'utf8'),original);
+});
+
+// Full ordinary product, not a deliberately reduced adaptive worker profile.
+// Compare the exact predecessor and preserve all eight real causal lesions.
+test('Native ordinary core reuses private predecision reads without changing the turn',async()=>{
+ const [{configureQualifiedCognition},{makeFixture},{root:fixture,mutation}]=await Promise.all([import('../src/session-bootstrap.mjs'),import('../scripts/semantic-mutation-campaigns.mjs'),import('../scripts/semantic-study-protocol.mjs')]);
+ const root=fileURLToPath(new URL('../',import.meta.url)),source=readFileSync(join(root,'src/core.mjs'),'utf8'),base='2299a055d64be5c975485f67874cad0281b415ef';
+ assert.equal(execFileSync('git',['rev-parse',base+':src/core.mjs'],{cwd:root,encoding:'utf8'}).trim(),'d08123039a5a51acfd9c6c7117c02140204d76b4');
+ const predecessor=execFileSync('git',['show',base+':src/core.mjs'],{cwd:root,encoding:'utf8'});
+ const files=[],keys=['IKANT_COGNITION_MODE','IKANT_COMPOSITION_MODE','IKANT_DIALOGUE_KNOWLEDGE_MODE','IKANT_EPISTEMIC_REVISION_MODE','IKANT_COGNITIVE_UTILITY_MODE','IKANT_ADAPTIVE_STRATEGY_MODE','IKANT_FOCUS_MODE'],saved=Object.fromEntries(keys.map(k=>[k,process.env[k]]));
+ const load=async(text,tag)=>{const path=join(root,'src/.ordinary-predecision-'+process.pid+'-'+tag+'.mjs');writeFileSync(path,text,{flag:'wx'});files.push(path);return import(pathToFileURL(path).href);};
+ const instrument=(text,tag)=>{for(const [name,anchor] of [['retrieve','export function retrieveGraph(state,query,{ablateGraph=false,limit=4}={}) {'],['claims','function turnClaimSummary(state,now,p){']]){assert.equal(text.split(anchor).length,2);text=text.replace(anchor,anchor+'globalThis.__ikantReads_'+tag+'_'+name+'=(globalThis.__ikantReads_'+tag+'_'+name+'??0)+1;');}return text;};
+ const reset=tag=>{for(const n of ['retrieve','claims'])globalThis['__ikantReads_'+tag+'_'+n]=0;};
+ const counts=tag=>['retrieve','claims'].map(n=>globalThis['__ikantReads_'+tag+'_'+n]);
+ const safeRun=async(owner,input)=>{try{return {out:await owner.cognitiveTurn(input)}}catch(e){return {error:e.name+':'+e.message}}};
+ try{
+  for(const k of keys)delete process.env[k];configureQualifiedCognition();
+  const a=await load(predecessor,'prior'),b=await load(source,'current');
+  const fixed='2026-11-30T12:00:00.000Z';let cases=0;
+  for(let i=0;i<72;i++)for(const kind of ['retrieval','decision','revision'])for(const v of [0,23]){const r=fixture(i),state=makeFixture(kind,r),text=mutation(r,v).query,input={state,text,principal:'science',session:'one',now:fixed,requestId:'paired-'+i+'-'+kind+'-'+v};const before=digest(state),x=await safeRun(a,input),y=await safeRun(b,input);assert.deepEqual(y,x);assert.equal(digest(state),before);if(y.out)assert.equal(b.verifyLocalTurnReceipt({...y.out,text,principal:'science',session:'one'}),true);cases++;}
+  assert.equal(cases,432);
+  const P='economy',S='one',at='2026-12-03T08:00:00.000Z';let state=a.initialState(P,S);state=a.recordMemory(state,{id:'direct',text:'alpha'},P,S).state;state=a.recordMemory(state,{id:'linked',text:'zebra',supports:['direct']},P,S).state;state=a.addEvidence(state,{claimId:'stale',statement:'A stale attributed claim',sourceId:'first',sourceType:'document',observedAt:'2026-11-29T08:00:00.000Z',expiresAt:'2026-12-02T08:00:00.000Z'},P,S).state;
+  const inputs=[{state,text:'Recall alpha',principal:P,session:S,now:at},{state,text:'Explain alpha',principal:P,session:S,now:at,remember:true}];
+  assert.notDeepEqual(a.retrieveGraph(state,'Recall alpha'),a.retrieveGraph(state,'Recall alpha',{ablateGraph:true}));
+  const opts=x=>({state:x.state,intent:a.understandIntent('Explain alpha'),psyche:x.state.psyche,now:at});
+  const old=await load(instrument(predecessor,'old'),'old');reset('old');const oldTurn=await old.cognitiveTurn(inputs[0]);const oldReads=counts('old');assert.ok(oldReads.every(n=>n>2));
+  async function qualify(text,tag){const owner=await load(instrument(text,tag),tag),errors=[];for(const input of inputs){reset(tag);const x=await a.cognitiveTurn(input),y=await owner.cognitiveTurn(input);if(digest(y)!==digest(x))errors.push('TURN_PARITY');if(counts(tag)[0]!==2||counts(tag)[1]!==1)errors.push('READ_COUNT');if(input.remember&&digest(a.integrateCognitiveFrame(opts(x)))!==digest(owner.integrateCognitiveFrame(opts(y))))errors.push('STALE_RETURNED_STATE');}return [...new Set(errors)];}
+  assert.deepEqual(await qualify(source,'positive'),[]);assert.equal(oldTurn.result.central_coherence.bounded_computation.observed_lesion_evaluations,8);
+  const lesions=[['graph','(ablatedMemory??=retrieveGraph(next,retrievalQuery,{ablateGraph:true}))','attention','TURN_PARITY'],['expiry','reads?reads.claims:turnClaimSummary','reads?{...reads.claims,stale:0}:turnClaimSummary','TURN_PARITY'],['lifetime','PREDECISION_READS.delete(next);','// lesion: retain stale read bundle','STALE_RETURNED_STATE'],['economy','const reads=cached&&cached.query===query&&cached.now===now&&cached.projection===epistemicProjection?cached:null;','const reads=null;','READ_COUNT'],['equivalent','cached&&cached.query===query&&cached.now===now&&cached.projection===epistemicProjection?cached:null','cached&&cached.projection===epistemicProjection&&cached.now===now&&cached.query===query?cached:null',null]];
+  for(const [tag,from,to,oracle] of lesions){assert.equal(source.split(from).length,2,tag);const errors=await qualify(source.replace(from,to),tag);if(oracle)assert.ok(errors.includes(oracle),tag+':'+errors);else assert.deepEqual(errors,[]);}
+  assert.equal(readFileSync(join(root,'src/core.mjs'),'utf8'),source);
+  console.log('ORDINARY_PREDECISION '+JSON.stringify({cases,prior_reads:oldReads,active_reads:[2,1],physical_semantic_killed:3,physical_economy_killed:1,equivalent_preserved:1,authority:0}));
+ }finally{for(const path of files)unlinkSync(path);for(const k of keys){if(saved[k]===undefined)delete process.env[k];else process.env[k]=saved[k];}for(const tag of ['old','positive','graph','expiry','lifetime','economy','equivalent'])for(const n of ['retrieve','claims'])delete globalThis['__ikantReads_'+tag+'_'+n];}
 });

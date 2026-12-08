@@ -155,7 +155,7 @@ test('Revision physical: native positive preimage, 11 isolated lesions, count in
  ['replay','state,p.as_of,true,true,revisionScope);','state,p.as_of,true,true,null);'],
  ['provider','provider:modelAnswer===null?provider:null,intent','provider,intent'],
  ['consent','&&remember!==true?{principal,session', '?{principal,session'],
- ['scope','epistemicProjection?.counterfactual_revision?revisionRequest(intent.original)?.[1]??intent.original:intent.original,{ablateGraph}', 'intent.original,{ablateGraph}']
+ ['scope','const query=epistemicProjection?.counterfactual_revision?revisionRequest(intent.original)?.[1]??intent.original:intent.original;', 'const query=intent.original;']
  ];
  function launch(variant,count=false){const env={...process.env};delete env.NODE_TEST_CONTEXT;delete env.IKANT_REVISION_TEST_CORE;delete env.IKANT_REVISION_COUNT;if(variant)env.IKANT_REVISION_TEST_CORE=pathToFileURL(variant).href;if(count)env.IKANT_REVISION_COUNT='1';return spawnSync(process.execPath,['--test','--test-name-pattern=^Revision native',fileURLToPath(import.meta.url)],{cwd:ROOT,encoding:'utf8',timeout:90000,maxBuffer:2**21,env});}
  const pre=launch();assert.equal(pre.status,0,pre.stdout+pre.stderr);assert.match(pre.stdout,/# pass 2/);

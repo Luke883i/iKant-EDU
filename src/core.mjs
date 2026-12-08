@@ -808,12 +808,18 @@ export function deriveSelfLens(state,{principal='local',session='default',now=ne
     phenomenology:'UNKNOWN'});
 }
 
+// Weak identity of the private cloned state, only during synchronous predecision.
+// Public callers cannot supply a read bundle; no state or authority is persisted.
+const PREDECISION_READS=new WeakMap();
 // One causal integration plane, not a second planner, writer, memory or source of authority.
 // The facets below are public, bounded, privacy-preserving control observations.
 export function integrateCognitiveFrame({state,intent,psyche,now,ablateGraph=false,perception=null,ablateFaculties={},epistemicProjection=null,epistemicAnswer=null,cognitionMode='LEGACY'}={}) {
   if (!state || !intent || !psyche) throw new TypeError('cognitive frame requires actual inputs');
-  const memory=retrieveGraph(state,epistemicProjection?.counterfactual_revision?revisionRequest(intent.original)?.[1]??intent.original:intent.original,{ablateGraph});
-  const claims=turnClaimSummary(state,now??new Date().toISOString(),epistemicProjection);
+  const query=epistemicProjection?.counterfactual_revision?revisionRequest(intent.original)?.[1]??intent.original:intent.original;
+  const cached=PREDECISION_READS.get(state);
+  const reads=cached&&cached.query===query&&cached.now===now&&cached.projection===epistemicProjection?cached:null;
+  const memory=reads?reads.memory(ablateGraph):retrieveGraph(state,query,{ablateGraph});
+  const claims=reads?reads.claims:turnClaimSummary(state,now??new Date().toISOString(),epistemicProjection);
   const error=clamp(state.self.prediction_error);
   const semantic=semanticConcepts(intent.original,{ablate:ablateFaculties.semantic===true});
   const social=inferSocialContext(intent.original,{ablate:ablateFaculties.social===true});
@@ -2008,9 +2014,15 @@ export async function cognitiveTurn({text,state=null,principal='local',session='
   const revisionScope=cognitionMode==='COMPLETE'&&dialogueEnabled&&process.env.IKANT_EPISTEMIC_REVISION_MODE==='ON'&&remember!==true?{principal,session,witness:process.env.IKANT_COGNITIVE_UTILITY_MODE==='ON',compact:true}:null;
   const scoped=coherent&&!perception.present&&feedback===null?scopedDialogueDecision(msg,next,now,false,dialogueEnabled,revisionScope):null;
   const epistemicProjection=scoped?.projection??null;
-  const attention=retrieveGraph(next,epistemicProjection?.counterfactual_revision?revisionRequest(intent.original)?.[1]??intent.original:intent.original);
+  const retrievalQuery=epistemicProjection?.counterfactual_revision?revisionRequest(intent.original)?.[1]??intent.original:intent.original;
+  const attention=retrieveGraph(next,retrievalQuery);
   const claims=turnClaimSummary(next,now,epistemicProjection);
   const input={state:next,intent,psyche,now,perception,epistemicProjection,epistemicAnswer:scoped?.answer??null,cognitionMode:scoped&&cognitionMode==='LEGACY'?'COMPLETE':cognitionMode};
+  // All predecision lesions observe the same private state, time and projection.
+  // Graph ablation has its own lazy result, distinct from ordinary attention.
+  let ablatedMemory;
+  PREDECISION_READS.set(next,{query:retrievalQuery,now,projection:epistemicProjection,claims,
+    memory:ablateGraph=>ablateGraph?(ablatedMemory??=retrieveGraph(next,retrievalQuery,{ablateGraph:true})):attention});
   const baselineControl=evaluateCausalLesion(input,{ablateReticulum,ablateFaculties,ablateCognitiveDelta});
   // Central self-projection is ON by default. A unique EXACT claim mention may
   // select a read-only shadow hypothesis, but never a permission. Chat/MCP do
@@ -2041,6 +2053,7 @@ export async function cognitiveTurn({text,state=null,principal='local',session='
   const centralCoherence=evaluateCentralCoherence(input,control,{ablateReticulum,ablateFaculties,ablateCognitiveDelta,baselineControl,utilityDiagnostic:cognitionMode==='COMPLETE'&&process.env.IKANT_COGNITIVE_UTILITY_MODE==='ON'});
   if(!validateCentralCoherence(centralCoherence))throw new Error('CENTRAL_COHERENCE_INVALID');
   const plan={...control,decomposition:decomposeIntent(intent),counterfactual:counterfactual(input,control,{ablateReticulum,ablateFaculties,ablateCognitiveDelta})};
+  PREDECISION_READS.delete(next);
   // The lesion is computed before reporting the decision-level consumer effect.
   plan.integration={...plan.integration,decision_effect:plan.counterfactual.level,
     real_world_control:'UNAVAILABLE'};

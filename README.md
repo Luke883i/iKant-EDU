@@ -65,7 +65,7 @@ Memory alone is not learning. The bounded cycle has five operations:
 
 **Local research — not product admission.** [SelfLens](docs/SELF_LENS_FOCUS_EXPERIMENT.md), [focus shadow](docs/FOCUS_SHADOW_ASSURANCE.md) and [competitive evaluation](docs/S2APLUS_COMPETITIVE_EVALUATION.md) preserve earlier synthetic comparisons and physical falsifiers in their specialist owners; none establishes production benefit.
 
-The local research controller tests qualified strategy adoption, contextual recurrence, criterion revision, economical vetoes and isolated reassessment. Reopened eligibility is not permission. See the [current capability map](docs/COGNITIVE_RESPONSIBILITIES.md#current-capability-map) for owners, tests and scope. The dependency grammar does not establish generalization across cognitive domains; current qualification belongs to the [roadmap](docs/ROADMAP.md).
+Local research covers qualified adoption, recurrence, criterion revision, economical vetoes and isolated reassessment; eligibility is not permission. Ordinary-core read reuse preserves capabilities; reduced probes cannot replace it. [Current capability map](docs/COGNITIVE_RESPONSIBILITIES.md#current-capability-map), [scientific posture](docs/COGNITIVE_RESPONSIBILITIES.md#scientific-posture), [roadmap](docs/ROADMAP.md): cross-domain qualification remains open.
 
 ## What is guaranteed — and what is not
 
