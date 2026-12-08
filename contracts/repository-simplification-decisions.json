@@ -6083,14 +6083,14 @@
         "path": "contracts/documentation-reader-dod.json",
         "baseline_blob_sha": "1f3b002850623a6ffd7561f7c8c90b96d4bb216a",
         "previous_active_blob_sha": "9153ae848febf01faf58254a5097b8db0578e232",
-        "allowed_blob_sha": "042028ad45040ab8eeca39438ffe6fc56dc60093",
+        "allowed_blob_sha": "5fe7e1039f2384cd872323cdcafc8b27d0b56ded",
         "reason": "OS/1.5 exact active consumer successor after qualified cognitive value; all historical obligations retained."
       },
       {
         "path": "project/ONESHELL_EPISTEMIC_LIBRARY.md",
         "baseline_blob_sha": null,
         "previous_active_blob_sha": "909c75277a141018a9b56d7c931e792c12176d89",
-        "allowed_blob_sha": "b9568aac6592ceabab6c5930a5886f56c0a2d4a0",
+        "allowed_blob_sha": "0d64f4bcee0d06f0ac43f5d7acf35d3a26483a41",
         "reason": "OS/1.5 structural composition and accessible evidence; independent Host acceptance remains open."
       },
       {

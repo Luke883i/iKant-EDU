@@ -1,6 +1,6 @@
 # OneShell epistemic library — OS/1.5 candidate
 
-**Role:** representation catalog only; authority = 0. [PROMPT](PROMPT.md) owns ingress, execution and consent; [ONESHELL_PRESENTATION](ONESHELL_PRESENTATION.md) owns R0–R6, visibility and layout. Install as separate Project Source; verify bytes per L1. No code, state writer, UI hook, additional slot, provider grant or new runtime dependency. Apply afresh each turn; H0 isolation overrides all patterns.
+**Role:** representation catalog only; authority = 0. [PROMPT](PROMPT.md) owns ingress, execution and consent; [ONESHELL_PRESENTATION](ONESHELL_PRESENTATION.md) owns R0–R6, visibility and layout. Install as separate Project Source; verify bytes per L1. No code, state writer, UI hook, additional slot, provider grant or new runtime dependency. Apply afresh each turn; The storyboard's H0 isolation rule overrides all patterns.
 
 ## E1 — Preserve the evidence, compress the access path
 

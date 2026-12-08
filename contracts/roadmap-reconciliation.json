@@ -48,17 +48,17 @@
       {
         "path": "contracts/documentation-reader-dod.json",
         "before": "100644 blob 9153ae848febf01faf58254a5097b8db0578e232",
-        "after": "100644 blob 042028ad45040ab8eeca39438ffe6fc56dc60093"
+        "after": "100644 blob 5fe7e1039f2384cd872323cdcafc8b27d0b56ded"
       },
       {
         "path": "contracts/repository-simplification-decisions.json",
         "before": "100644 blob 385e02004d0080a706da998d005067ce191aaba9",
-        "after": "100644 blob 5ca318cdf396c2d60b62e2605a73b74e72aba067"
+        "after": "100644 blob 9108ac4b36fc13a9c2816881df5ed53cc80b0ccc"
       },
       {
         "path": "project/ONESHELL_EPISTEMIC_LIBRARY.md",
         "before": "100644 blob 909c75277a141018a9b56d7c931e792c12176d89",
-        "after": "100644 blob b9568aac6592ceabab6c5930a5886f56c0a2d4a0"
+        "after": "100644 blob 0d64f4bcee0d06f0ac43f5d7acf35d3a26483a41"
       },
       {
         "path": "project/ONESHELL_PRESENTATION.md",
@@ -88,14 +88,14 @@
       {
         "path": "test/repository-simplification-contract.test.mjs",
         "before": "100644 blob 54bde734fb9935badf96716088eeedcf9a03b62e",
-        "after": "100644 blob 62439cebdc4386ba2fb18de111e21bfe519f0be2"
+        "after": "100644 blob 83d9910367fcca47da8493cafd2810776959c90d"
       }
     ],
     "after_next": "ADAPTIVE_CONVERGENCE",
     "decision": "KEEP",
     "intent": "Restore the positive framed Host composition while preserving PR123 cognitive behavior, learned checkpoint bindings, consent and immutable turn receipts.",
     "before_assessment": "PR122 merged; user observed loss of the native frame. PR123 added exact adaptive adoption and recurrent checkpoint provenance, making a local reader mutation non-minimal.",
-    "after_assessment": "Three exact contracted OS/1.5 owner blobs and source falsifiers transferred. Eight successors follow PR123; all protected runtime and checkpoint owner bytes unchanged. Scoped native tests passed on partial checkout; full-history CI and actual Host witness remain required.",
+    "after_assessment": "Three exact contracted OS/1.5 owner blobs and source falsifiers transferred. Eight successors follow PR123; all protected runtime and checkpoint owner bytes unchanged. Scoped native tests passed on partial checkout; full-history CI and actual Host witness remain required. Final-head CI 48105291916 and 48105282011 independently exposed K4E FIVE 00 / EPISTEMIC_LIBRARY_DRIFT. The canonical H0 isolation rule reference was restored in the library; the unmerged OS/1.5 successor pins were refreshed without changing previous epochs or weakening the readiness checker.",
     "next_action": "Qualify exact candidate on full-history PR CI, regenerate deterministic census, and obtain independent matched ChatGPT render observations.",
     "rollback": "Revert source and generated receipt changes together to exact BASE; explicitly restore prior Project sources without replaying a turn.",
     "falsifiers": [
@@ -128,6 +128,12 @@
         "counterexample": "Missing border/brand, stale turn witness, inaccessible original, wrong link or duplicate dispatch.",
         "oracle": "Independent matched Host field trials, none executed.",
         "status": "BLOCKED_EXTERNAL"
+      },
+      {
+        "hypothesis": "The contracted epistemic library preserves the canonical H0 isolation rule consumed by session-chat readiness.",
+        "counterexample": "Remove the exact canonical H0 isolation rule reference while keeping the rest of the library intact.",
+        "oracle": "scripts/session-chat-readiness.mjs K4E FIVE 00: original PR124 REFUTED EPISTEMIC_LIBRARY_DRIFT; corrected local source PASS_SCOPED. Full final CI required.",
+        "status": "PASS_SCOPED"
       }
     ],
     "external": "BLOCKED_EXTERNAL",
