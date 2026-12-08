@@ -6049,6 +6049,13 @@
         "previous_active_blob_sha": "31a7891216cebfba6cd0800a0ab84ee316c9717f",
         "allowed_blob_sha": "0010901aa51e4b933a9bfbc5fe17ff52cffbacdb",
         "reason": "Add scoped posture, physical mutation, MCP exposure and historical constitution oracles."
+      },
+      {
+        "path": "test/w2-bounded-fallback.test.mjs",
+        "baseline_blob_sha": "82553fd247c3b97ed1d16ead9d27cd111fd553ec",
+        "previous_active_blob_sha": "9c915c2f323ae21df2f9594b779b26d2729c3e76",
+        "allowed_blob_sha": "3fddc8d2d835a743dd6f4fe7121e0bdd2d7a2c60",
+        "reason": "PR123 constitution epoch: preserve all sixteen historical W2 digests via the exact authorized comparison projection, verify every current receipt and reject a historical constitution on the active receipt."
       }
     ],
     "rollback": "Revert the exact candidate and its consumer bindings together; preserve historical checkpoint bytes and deny silent downgrade or grant transfer."

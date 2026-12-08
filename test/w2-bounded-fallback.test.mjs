@@ -1,9 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
-import {cognitiveTurn,initialState,addEvidence,verifyLocalTurnReceipt} from '../src/core.mjs';
+import {cognitiveTurn,initialState,addEvidence,verifyLocalTurnReceipt,CONSTITUTION_SHA256} from '../src/core.mjs';
 import {execFileSync,spawnSync} from 'node:child_process';
-import {mkdtempSync,rmSync} from 'node:fs';
+import {mkdtempSync,rmSync,readFileSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {pathToFileURL} from 'node:url';
@@ -31,6 +31,19 @@ const GOLDEN=Object.freeze({
 test('W2 bounded fallback: 16 original semantic/state/prompt goldens remain intact under additive K1 receipt field',async()=>{
 const now='2026-01-01T00:00:00.000Z';
 const digest=x=>createHash('sha256').update(JSON.stringify(x)).digest('hex');
+// The W2 semantic digest retains the historical constitution, not a forged
+// current receipt. PR123 appends a separately verified descriptive posture.
+const historicalOntology=execFileSync('git',['show','48fc7f79efa8b85c1b827ec08aa358d9bc2a09a8:ontology.json']);
+const activeOntology=readFileSync(new URL('../ontology.json',import.meta.url));
+const blob=b=>createHash('sha1').update('blob '+b.length+'\0').update(b).digest('hex');
+const historicalConstitution=createHash('sha256').update(historicalOntology).digest('hex');
+assert.equal(blob(historicalOntology),'d95e07312293bd8c35d6d73274ccc359e93234e5');
+assert.equal(blob(activeOntology),'bb7875afde05a6f61e167dd9bcd198fa3227e9c7');
+assert.equal(CONSTITUTION_SHA256,createHash('sha256').update(activeOntology).digest('hex'));
+assert.notEqual(CONSTITUTION_SHA256,historicalConstitution);
+const {scientific_posture,...preserved}=JSON.parse(activeOntology);
+assert.equal(scientific_posture.predecessor_ontology_blob,blob(historicalOntology));
+assert.deepEqual(preserved,JSON.parse(historicalOntology));
 const evidence={};
 const principal='w2_oracle';
 async function probe(id,text,{provider=null,remember=false,state=null,feedback=null,allowReflectiveRepair=false,shareMemoryWithProvider=false,ablateReticulum=false,ablateFaculties={},media=null}={}){
@@ -40,10 +53,16 @@ async function probe(id,text,{provider=null,remember=false,state=null,feedback=n
  const input={text,state,principal,session,requestId:'req_'+id.replace(/[^a-zA-Z0-9_]/g,'_'),now,remember,provider:handler,feedback,allowReflectiveRepair,shareMemoryWithProvider,ablateReticulum,ablateFaculties,media};
  const out=await cognitiveTurn(input);
  // Historic W2 golden binds the ORIGINAL public schema. K1a adds exactly one
- // local receipt field; test old semantics with only that additive field
- // stripped, and separately require its new 64-hex full public digest.
+ // local receipt field. Verify the complete current receipt before comparing
+ // the old schema and explicitly bound historical constitution.
  assert.match(out.result.receipt.public_projection_sha256,/^[a-f0-9]{64}$/);
+ assert.equal(out.result.receipt.constitution_sha256,CONSTITUTION_SHA256);
+ assert.equal(verifyLocalTurnReceipt({...out,text,media,principal,session}),true);
+ const stale=structuredClone(out.result);stale.receipt.constitution_sha256=historicalConstitution;
+ assert.equal(verifyLocalTurnReceipt({...out,result:stale,text,media,principal,session}),false,'historical constitution cannot authenticate the active receipt');
  const legacyShape=structuredClone(out.result);
+ // Normalize only this authorized epoch field in the comparison copy.
+ legacyShape.receipt.constitution_sha256=historicalConstitution;
  // The only intended prompt evolution is the explicitly verified voice policy.
  // Project to the historical W2 prompt for the unchanged state/result oracle.
  const historicalCalls=calls.map(p=>{
