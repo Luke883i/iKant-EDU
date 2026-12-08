@@ -43,17 +43,17 @@
       {
         "path": "contracts/documentation-reader-dod.json",
         "before": "100644 blob 9c5c635e4e116f4065c6678ffd87902794f37e69",
-        "after": "100644 blob 02ad21f4a7bf7b4609b8a0fb91193ef465034c5f"
+        "after": "100644 blob 264ead7d1e3c593e632b1258dd18178cc7bb13b5"
       },
       {
         "path": "contracts/repository-simplification-decisions.json",
         "before": "100644 blob bd268d7f439f77f74cae71f0a7260536c71b92f8",
-        "after": "100644 blob 8cc52eceb6c5cd31ce9195b684051bc784599f22"
+        "after": "100644 blob f4547ee5bed2250aaa24c253fa54fca9cbc94eea"
       },
       {
         "path": "docs/COGNITIVE_RESPONSIBILITIES.md",
         "before": "100644 blob 2545aa48cbe7119f9248ee2c4506cc331067ba3a",
-        "after": "100644 blob fc642a498b43a9899b7876122a1a386a914c20da"
+        "after": "100644 blob 4760cf871b0888ca0744723ad24f693029140c75"
       },
       {
         "path": "scripts/adaptive-local-adoption.mjs",
@@ -63,24 +63,24 @@
       {
         "path": "scripts/adaptive-recurrent-learning.mjs",
         "before": "100644 blob efa57e0e0b3f9c06f22f3ddaa633ff8bf85b9085",
-        "after": "100644 blob 26944ccbf28eafca8f4e2581f9093ef258726263"
+        "after": "100644 blob f83a16f58279df7ad2f0e022d2f1d03da32ab5ab"
       },
       {
         "path": "test/adaptive-recurrent-learning.test.mjs",
         "before": "100644 blob 49d8d05b584a751df9152c3c671bca329d41f64e",
-        "after": "100644 blob e7a32971054d871dc82bd1f755a670d556a23a27"
+        "after": "100644 blob ca0b82663debc89d6180b548c73dd8dcef01a279"
       },
       {
         "path": "test/repository-simplification-contract.test.mjs",
         "before": "100644 blob b8c6cc18540722ced29871dd2b0fd950c97d3a42",
-        "after": "100644 blob 1d5bee05c3fd5c85d85c37c5936ba0414c722f50"
+        "after": "100644 blob 48ede5d6ed0e8bee46672e6ec9e4f04a0dc51259"
       }
     ],
     "after_next": "ADAPTIVE_CONVERGENCE",
     "decision": "KEEP",
     "intent": "Make the previously shadow-only qualified actual-turn value control recurrent learning within the existing local controller.",
     "before_assessment": "The native laboratory refuted cosmetic novelty and expired-criterion credit. Candidate branch 947ee4e fails source census and roadmap CI; other independent obligations remain open.",
-    "after_assessment": "The exact two-owner local transplant passes native alias and fresh downstream scenarios. The ordinary qualified ingress already enables both controls; the matched local Chat/MCP oracle returns the same proof, and utility OFF removes it. Product superiority is not demonstrated; no automatic activation or external acceptance.",
+    "after_assessment": "The exact two-owner local transplant passes native alias and fresh downstream scenarios. The ordinary qualified ingress already enables both controls; the matched local Chat/MCP oracle returns the same proof, and utility OFF removes it. Product superiority is not demonstrated; no automatic activation or external acceptance. Joint family reachability is now reused within the finite projection; 24576 cases match the prior exact projection and the independent matrix decision oracle, four physical semantic lesions killed and an equivalent rewrite preserved. Prior draft reports replay read-only; exact-source live restore remains denied. Full-profile productive advantage still not demonstrated.",
     "next_action": "Verify full-history native CI; qualify incremental benefit against the full ordinary product profile before any authorized product adoption.",
     "rollback": "Revert scoped runtime, native oracle, historical successor and reader binding together; preserve predecessor checkpoint bytes and deny silent downgrade or grant transfer.",
     "falsifiers": [
@@ -113,6 +113,12 @@
         "counterexample": "The qualified ordinary ingress enables both controls and returns the same proof without the recurrent learner.",
         "oracle": "Qualified recurrence contrasts the actual default native product profile: matched Chat/MCP and explicit utility OFF negative control.",
         "status": "REFUTED"
+      },
+      {
+        "hypothesis": "Residual reachability need not be recomputed after source-family withdrawal because the corresponding subset is already enumerated.",
+        "counterexample": "Incorrect withdrawal mask, missing family presence, lost residual dimension or unlicensed first-hop marker changes the decision signature.",
+        "oracle": "Qualified joint projection reuses reachability without semantic loss; physical residual and relevance lesions; prior exact-source paired projection and independent matrix closure.",
+        "status": "PASS_SCOPED"
       }
     ],
     "external": "BLOCKED_EXTERNAL",

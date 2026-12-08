@@ -332,13 +332,14 @@ export function projectGroundObservation(edges,spec){
  if(groups.length>8)return {status:'ABSTAIN',reason:'FAMILY_BUDGET',authority:0,independence:'NOT_ATTESTED'};
  const solve=es=>shortestGrounded(es,from,to,relation);
  try{
-  const table=[];for(let mask=0;mask<2**groups.length;mask++){
-   const es=edges.filter(e=>mask&(1<<groups.indexOf(e.family)));
-   const reach=xs=>closure(from,xs.filter(e=>e.a===from?e.relation==='DEPENDS_ON':['DEPENDS_ON',relation].includes(e.relation))).has(to);
-   const base=reach(es),residual=base&&es.some(e=>e.family===family)?reach(es.filter(e=>e.family!==family)):null;
-   table.push([base?'DERIVED':'UNKNOWN',residual===null?'NOT_QUALIFIABLE':residual?'DERIVED':'UNKNOWN']);
-  }
-  const active=groups.map((_,i)=>i).filter(i=>table.some((v,m)=>sha(v)!==sha(table[m^(1<<i)])));
+  // Every residual is a base reachability result for an already enumerated
+  // subset. Reuse that result; neither re-solve nor hash the two finite labels.
+  const bits=new Map(groups.map((f,i)=>[f,1<<i])),withdrawn=bits.get(family)??0;
+  const licensedMasks=edges.filter(e=>e.a===from?e.relation==='DEPENDS_ON':['DEPENDS_ON',relation].includes(e.relation));
+  const reachable=Array.from({length:2**groups.length},(_,mask)=>closure(from,licensedMasks.filter(e=>mask&bits.get(e.family))).has(to));
+  const table=reachable.map((base,mask)=>[base?'DERIVED':'UNKNOWN',
+   !base||!(mask&withdrawn)?'NOT_QUALIFIABLE':reachable[mask&~withdrawn]?'DERIVED':'UNKNOWN']);
+  const active=groups.map((_,i)=>i).filter(i=>table.some((v,m)=>{const other=table[m^(1<<i)];return v[0]!==other[0]||v[1]!==other[1];}));
   const decision=sha([active.map(i=>groups[i]),table.filter((_,m)=>groups.every((_,i)=>active.includes(i)||!(m&(1<<i))))]);
   const base=solve(edges),residual=base.count&&edges.some(e=>e.family===family)?solve(edges.filter(({family:origin})=>origin!==family)):null;
   const path=residual?.path??null;

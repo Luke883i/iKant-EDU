@@ -506,3 +506,40 @@ test('Qualified recurrence contrasts the actual default native product profile',
   process.env.IKANT_COGNITIVE_UTILITY_MODE='OFF';const reduced=await ordinary('chat');assert.equal(reduced.answer,h.snapshot().history.at(-1).baseline.answer);assert.notEqual(reduced.answer,proof);
  }finally{for(const k of keys){if(saved[k]===undefined)delete process.env[k];else process.env[k]=saved[k];}await h.close();}
 });
+
+// Enumerate the finite licensed graph domain against an independently authored
+// matrix closure. Residual subset reuse must preserve the exact historic digest.
+test('Qualified joint projection reuses reachability without semantic loss',async()=>{
+ const {projectGroundObservation}=await import(process.env.IKANT_LEARNING_TEST_MODULE??'../scripts/adaptive-recurrent-learning.mjs');
+ const families=[sha('projection:f'),sha('projection:g'),sha('projection:h')],absent=sha('projection:absent');
+ const nodes=['a','b','c','z'],pairs=nodes.flatMap(a=>nodes.filter(b=>a!==b).map(b=>[a,b]));
+ const spec=(relation,withdraw,proofRequired=false)=>({text:`In transitive model audit${relation==='PART_OF'?' with parts':relation==='CONSTRAINS'?' with constraints':''}, does a depend on z? Without source family ${withdraw}.`,requestId:'audit',language:'en',proofRequired,maxAnswerBytes:8192});
+ const licensed=(e,relation)=>e.a==='a'?e.relation==='DEPENDS_ON':['DEPENDS_ON',relation].includes(e.relation);
+ function oracle(edges,relation,withdraw){
+  const groups=[...new Set(edges.map(e=>e.family))].sort();
+  function reach(es){const ns=[...new Set(['a','z',...es.flatMap(e=>[e.a,e.b])])],n=ns.length,m=Array.from({length:n},(_,i)=>Array.from({length:n},(_,j)=>i===j));for(const e of es)if(licensed(e,relation))m[ns.indexOf(e.a)][ns.indexOf(e.b)]=true;for(let k=0;k<n;k++)for(let i=0;i<n;i++)for(let j=0;j<n;j++)m[i][j] ||= m[i][k]&&m[k][j];return m[0][1];}
+  const table=Array.from({length:2**groups.length},(_,mask)=>{const es=edges.filter(e=>mask&(1<<groups.indexOf(e.family))),a=reach(es),b=a&&es.some(e=>e.family===withdraw)?reach(es.filter(e=>e.family!==withdraw)):null;return [a?'DERIVED':'UNKNOWN',b===null?'NOT_QUALIFIABLE':b?'DERIVED':'UNKNOWN'];});
+  const active=groups.map((_,i)=>i).filter(i=>table.some((row,m)=>digest(row)!==digest(table[m^(1<<i)])));
+  return digest([active.map(i=>groups[i]),table.filter((_,m)=>groups.every((_,i)=>active.includes(i)||!(m&(1<<i))))]);
+ }
+ let count=0;
+ for(const relation of ['DEPENDS_ON','PART_OF','CONSTRAINS'])for(let mask=0;mask<4096;mask++){
+  const edges=pairs.flatMap(([a,b],i)=>mask&(1<<i)?[{a,b,family:families[i%3],relation:i%2?relation:'DEPENDS_ON'}]:[]);
+  for(const withdraw of [families[0],absent]){const result=projectGroundObservation(edges,spec(relation,withdraw,mask%2===0));assert.equal(result.status,'LOCAL_PROJECTED');assert.equal(result.decision,oracle(edges,relation,withdraw),relation+':'+mask+':'+withdraw);assert.equal(result.authority,0);count++;}
+ }
+ const edge=(a,b,family,relation='DEPENDS_ON')=>({a,b,family,relation});
+ const off=[edge('a','z',families[1]),edge('p','q',families[0])];
+ const r=projectGroundObservation(off,spec('DEPENDS_ON',families[0],true));assert.equal(r.decision,oracle(off,'DEPENDS_ON',families[0]));assert.deepEqual(r.path,['a','z']);assert.deepEqual(r.proofFamilies,[families[1]]);assert.equal(r.residual_paths,1);
+ const marker=[edge('a','z',families[0],'CONSTRAINS')];const denied=projectGroundObservation(marker,spec('CONSTRAINS',families[0]));assert.equal(denied.decision,oracle(marker,'CONSTRAINS',families[0]));assert.equal(denied.base_paths,0);
+ const cap=[...off,...Array.from({length:8},(_,i)=>edge('a','z',sha('cap:'+i)))];assert.equal(projectGroundObservation(cap,spec('DEPENDS_ON',families[0])).reason,'FAMILY_BUDGET');
+ assert.equal(count,24576);
+});
+
+test('Qualified joint projection physical residual and relevance lesions',()=>{
+ const root=fileURLToPath(new URL('../',import.meta.url)),source=join(root,'scripts/adaptive-recurrent-learning.mjs'),original=readFileSync(source,'utf8');
+ const attacks=[['withdrawal','reachable[mask&~withdrawn]','reachable[mask]'],['presence','!base||!(mask&withdrawn)?','!base?'],['decision-dimension','v[0]!==other[0]||v[1]!==other[1]','v[0]!==other[0]'],['first-hop',"const licensedMasks=edges.filter(e=>e.a===from?e.relation==='DEPENDS_ON':['DEPENDS_ON',relation].includes(e.relation));",'const licensedMasks=edges;'],['equivalent','reachable[mask&~withdrawn]','reachable[mask^withdrawn]']];
+ const run=file=>{const env={...process.env};delete env.NODE_TEST_CONTEXT;delete env.IKANT_LEARNING_TEST_MODULE;if(file)env.IKANT_LEARNING_TEST_MODULE=pathToFileURL(file).href;return spawnSync(process.execPath,['--test','--test-name-pattern=Qualified joint projection reuses',fileURLToPath(import.meta.url)],{env,encoding:'utf8',timeout:60000});};
+ const green=run();assert.equal(green.status,0,green.stdout+green.stderr);
+ for(const [id,from,to] of attacks){assert.equal(original.split(from).length,2,id);const p=join(root,'scripts/.qualified-projection-'+process.pid+'-'+id+'.mjs');try{writeFileSync(p,original.replace(from,()=>to),{flag:'wx'});execFileSync(process.execPath,['--check',p]);const r=run(p);if(id==='equivalent')assert.equal(r.status,0,r.stdout+r.stderr);else assert.ok(!r.error&&r.status===1&&r.stdout.includes('AssertionError')&&/# fail [1-9]/.test(r.stdout),'SURVIVOR '+id+' '+r.stdout+r.stderr);console.log('QUALIFIED_PROJECTION_PHYSICAL '+id+' '+(id==='equivalent'?'PRESERVED':'KILLED'));}finally{unlinkSync(p);}}
+ assert.equal(readFileSync(source,'utf8'),original);
+});
