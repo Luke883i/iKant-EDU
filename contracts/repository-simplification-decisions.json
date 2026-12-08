@@ -5907,21 +5907,21 @@
         "path": "test/adaptive-recurrent-learning.test.mjs",
         "baseline_blob_sha": null,
         "previous_active_blob_sha": "49d8d05b584a751df9152c3c671bca329d41f64e",
-        "allowed_blob_sha": "ca0b82663debc89d6180b548c73dd8dcef01a279",
+        "allowed_blob_sha": "4cf272ea4e75d5e7faf2d4081d946fb2d017e755",
         "reason": "Native eight-round qualified recurrence oracle; historical lesion selectors retained with actual intended effect."
       },
       {
         "path": "docs/COGNITIVE_RESPONSIBILITIES.md",
         "baseline_blob_sha": null,
         "previous_active_blob_sha": "2545aa48cbe7119f9248ee2c4506cc331067ba3a",
-        "allowed_blob_sha": "4760cf871b0888ca0744723ad24f693029140c75",
+        "allowed_blob_sha": "5fe68cc36b2b0b95dce1186551ded21b714022c1",
         "reason": "Document the explicit qualified local route and the still-open ordinary product adoption boundary."
       },
       {
         "path": "contracts/documentation-reader-dod.json",
         "baseline_blob_sha": "1f3b002850623a6ffd7561f7c8c90b96d4bb216a",
         "previous_active_blob_sha": "9c5c635e4e116f4065c6678ffd87902794f37e69",
-        "allowed_blob_sha": "264ead7d1e3c593e632b1258dd18178cc7bb13b5",
+        "allowed_blob_sha": "f8b54a8e0dd84cd4fe500f2f911f7450fcff3eab",
         "reason": "Rebind the existing semantic reader claims and bilingual projection to the exact successors, without promoting external acceptance."
       }
     ],

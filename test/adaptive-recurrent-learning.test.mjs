@@ -463,6 +463,13 @@ test('Qualified recurrence admits only distinct pertinent actual-turn value',asy
   for(const [i,[a,b,f]] of edges.entries())state=addEvidence(state,{claimId:model+'-c'+i,statement:`In model ${model}, ${a} depends on ${b}.`,sourceId:model+'-s'+i,sourceFingerprint:sha('shared:'+f),observedAt:now},principal,session).state;
  }
  const opts={principal,session,contextual:true,qualified:true};let h=createRecurrentLocalLearning({...opts,state});
+ const [{configureQualifiedCognition},{StateVault},{createSessionChatRuntime},{createMcpRuntime}]=await Promise.all([import('../src/session-bootstrap.mjs'),import('../src/store.mjs'),import('../src/session-chat.mjs'),import('../src/server.mjs')]);
+ const keys=['IKANT_COGNITION_MODE','IKANT_COMPOSITION_MODE','IKANT_DIALOGUE_KNOWLEDGE_MODE','IKANT_EPISTEMIC_REVISION_MODE','IKANT_COGNITIVE_UTILITY_MODE','IKANT_ADAPTIVE_STRATEGY_MODE','IKANT_FOCUS_MODE'];
+ async function ordinaryFull(before,input,surface){
+  const saved=Object.fromEntries(keys.map(k=>[k,process.env[k]])),vault=new StateVault();
+  try{for(const k of keys)delete process.env[k];configureQualifiedCognition();vault.commit(principal,session,structuredClone(before),{durable:false,eventType:'LOCAL_ADAPTIVE_SEED'});const args={...input,session,persist:false},r=await (surface==='chat'?createSessionChatRuntime({vault,principal}).turn(args):createMcpRuntime({vault,principal}).callTool('ikant_turn',args));const after=vault.load(principal,session);assert.equal(after.seq,before.seq+1);assert.deepEqual(after.claims,before.claims);assert.deepEqual(r.permissions,{material_action:false,external_execution:false});return r;}
+  finally{vault.close();for(const k of keys){if(saved[k]===undefined)delete process.env[k];else process.env[k]=saved[k];}}
+ }
  try{
   for(const [i,model] of models.entries()){
    const spec={...namedTask(model,'qual-'+i),text:`In transitive model ${model}, does a depend on z? Without source family ${sha('shared:f')}.`};
@@ -479,7 +486,11 @@ test('Qualified recurrence admits only distinct pertinent actual-turn value',asy
    assert.equal(after.seq,before.seq+1);assert.deepEqual(after.claims,before.claims);assert.deepEqual(o.result.permissions,{material_action:false,external_execution:false});assert.equal(o.authority,0);assert.equal(replayLearningHistory(h.snapshot()),true);
    assert.equal(o.classification,i<2?'NO_NET_BENEFIT':i===3||i===4?'PROBE_NO_CREDIT':i===7?'PROBE_REHABILITATED':'PROBE_BENEFIT');
    assert.equal(o.learned.status,i===0?'UNOBSERVED':i===7?'RETAIN':'SUSPENDED');
-   if(probe)assert.equal(o.selected,false);
+   // The delivered ungranted probe is weaker than the complete product, even
+   // when the private alternative is useful against the reduced worker profile.
+   const ordinary=await ordinaryFull(before,input,surface);assert.equal(ordinary.answer,criterion.answers[0]);
+   if(probe){assert.equal(o.selected,false);assert.equal(o.actualMeasurement.accepted,false);assert.notEqual(o.result.answer,ordinary.answer);}
+   else{assert.equal(o.actualMeasurement.accepted,true);assert.equal(o.result.answer,ordinary.answer);}
   }
   const saved=await h.checkpoint(),bad=structuredClone(saved.checkpoint.report);bad.history.find(e=>e.classification==='PROBE_NO_CREDIT').learned.status='RETAIN';assert.equal(replayLearningHistory(rehash(bad)),false);
   await h.close();h=createRecurrentLocalLearning({...opts,checkpoint:saved.checkpoint,expectedCheckpointSha256:saved.checkpoint_sha256});assert.deepEqual(h.snapshot(),saved.checkpoint.report);assert.deepEqual(await h.readState(),saved.checkpoint.state);

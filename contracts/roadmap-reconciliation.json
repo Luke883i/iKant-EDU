@@ -8,7 +8,7 @@
   "authority": "PROPOSAL_ONLY_NO_APPROVAL",
   "relay": "REQUIRED_NOT_ATTESTED",
   "selected": "ADAPTIVE_CONVERGENCE",
-  "next_action": "Verify full-history native CI; qualify incremental benefit against the full ordinary product profile before any authorized product adoption.",
+  "next_action": "Verify full-history native CI for the local repair. Replan productive adoption against the complete ordinary profile: no substitution until independently qualified incremental quality or total economy is demonstrated.",
   "session": null,
   "report": {
     "base_gaps": [
@@ -43,17 +43,17 @@
       {
         "path": "contracts/documentation-reader-dod.json",
         "before": "100644 blob 9c5c635e4e116f4065c6678ffd87902794f37e69",
-        "after": "100644 blob 264ead7d1e3c593e632b1258dd18178cc7bb13b5"
+        "after": "100644 blob f8b54a8e0dd84cd4fe500f2f911f7450fcff3eab"
       },
       {
         "path": "contracts/repository-simplification-decisions.json",
         "before": "100644 blob bd268d7f439f77f74cae71f0a7260536c71b92f8",
-        "after": "100644 blob f4547ee5bed2250aaa24c253fa54fca9cbc94eea"
+        "after": "100644 blob 7a9cbb43c2e832bdecbc21c3448742e6d467de36"
       },
       {
         "path": "docs/COGNITIVE_RESPONSIBILITIES.md",
         "before": "100644 blob 2545aa48cbe7119f9248ee2c4506cc331067ba3a",
-        "after": "100644 blob 4760cf871b0888ca0744723ad24f693029140c75"
+        "after": "100644 blob 5fe68cc36b2b0b95dce1186551ded21b714022c1"
       },
       {
         "path": "scripts/adaptive-local-adoption.mjs",
@@ -68,20 +68,20 @@
       {
         "path": "test/adaptive-recurrent-learning.test.mjs",
         "before": "100644 blob 49d8d05b584a751df9152c3c671bca329d41f64e",
-        "after": "100644 blob ca0b82663debc89d6180b548c73dd8dcef01a279"
+        "after": "100644 blob 4cf272ea4e75d5e7faf2d4081d946fb2d017e755"
       },
       {
         "path": "test/repository-simplification-contract.test.mjs",
         "before": "100644 blob b8c6cc18540722ced29871dd2b0fd950c97d3a42",
-        "after": "100644 blob 48ede5d6ed0e8bee46672e6ec9e4f04a0dc51259"
+        "after": "100644 blob 3b27e4fb8d09c4ee25a09a9d61f04341841e504f"
       }
     ],
     "after_next": "ADAPTIVE_CONVERGENCE",
-    "decision": "KEEP",
+    "decision": "REPLAN",
     "intent": "Make the previously shadow-only qualified actual-turn value control recurrent learning within the existing local controller.",
     "before_assessment": "The native laboratory refuted cosmetic novelty and expired-criterion credit. Candidate branch 947ee4e fails source census and roadmap CI; other independent obligations remain open.",
-    "after_assessment": "The exact two-owner local transplant passes native alias and fresh downstream scenarios. The ordinary qualified ingress already enables both controls; the matched local Chat/MCP oracle returns the same proof, and utility OFF removes it. Product superiority is not demonstrated; no automatic activation or external acceptance. Joint family reachability is now reused within the finite projection; 24576 cases match the prior exact projection and the independent matrix decision oracle, four physical semantic lesions killed and an equivalent rewrite preserved. Prior draft reports replay read-only; exact-source live restore remains denied. Full-profile productive advantage still not demonstrated.",
-    "next_action": "Verify full-history native CI; qualify incremental benefit against the full ordinary product profile before any authorized product adoption.",
+    "after_assessment": "The exact two-owner local transplant passes native alias and fresh downstream scenarios. The ordinary qualified ingress already enables both controls; the matched local Chat/MCP oracle returns the same proof, and utility OFF removes it. Product superiority is not demonstrated; no automatic activation or external acceptance. Joint family reachability is now reused within the finite projection; 24576 cases match the prior exact projection and the independent matrix decision oracle, four physical semantic lesions killed and an equivalent rewrite preserved. Prior draft reports replay read-only; exact-source live restore remains denied. Full-profile productive advantage still not demonstrated. Matched eight-round native oracle now checks the full ordinary profile at every turn; all six ungranted probe deliveries omit the requested proof while the ordinary profile preserves it. Two separate six-turn trajectories also refute direct replacement, with full-profile 6/6 vs local delivered 3/6 and higher learner total pipeline CPU in each bounded fixture. Keep ordinary ingress unchanged; do not activate the learner as a substitute.",
+    "next_action": "Verify full-history native CI for the local repair. Replan productive adoption against the complete ordinary profile: no substitution until independently qualified incremental quality or total economy is demonstrated.",
     "rollback": "Revert scoped runtime, native oracle, historical successor and reader binding together; preserve predecessor checkpoint bytes and deny silent downgrade or grant transfer.",
     "falsifiers": [
       {
@@ -119,6 +119,12 @@
         "counterexample": "Incorrect withdrawal mask, missing family presence, lost residual dimension or unlicensed first-hop marker changes the decision signature.",
         "oracle": "Qualified joint projection reuses reachability without semantic loss; physical residual and relevance lesions; prior exact-source paired projection and independent matrix closure.",
         "status": "PASS_SCOPED"
+      },
+      {
+        "hypothesis": "The qualified learner can replace the full ordinary runtime while preserving delivered answer quality and economy.",
+        "counterexample": "During suspended local probes the ungranted delivered reduced baseline lacks the residual proof that the complete product delivers.",
+        "oracle": "Qualified recurrence admits only distinct pertinent actual-turn value, matched ordinary Chat/MCP on each of eight rounds; separate six-turn alias and fresh trajectories including synthesis and replay overhead.",
+        "status": "REFUTED"
       }
     ],
     "external": "BLOCKED_EXTERNAL",

@@ -549,7 +549,7 @@
     "bindings": {
       "README.md": "c9e304bcb2243f26fecfe9b78e8b89c56828bbb4",
       "AGENTS.md": "019e6512e97846811410949e6260c2ab06ef4cab",
-      "docs/COGNITIVE_RESPONSIBILITIES.md": "4760cf871b0888ca0744723ad24f693029140c75",
+      "docs/COGNITIVE_RESPONSIBILITIES.md": "5fe68cc36b2b0b95dce1186551ded21b714022c1",
       "docs/MCP_FIRST_DEVELOPER.md": "c72d3a36a97e5a66e1b83f7f9a09590994f4d3dd",
       "contracts/adaptive-convergence-qualification.json": "65f536717305a8746cc56e3d4c465fc92badf890",
       "contracts/adaptive-local-adoption.json": "247f2fad4669baea73b9c674bb892bf5792f8671",
@@ -569,7 +569,7 @@
       "scripts/adaptive-recurrent-learning.mjs": "f83a16f58279df7ad2f0e022d2f1d03da32ab5ab",
       "src/core.mjs": "d08123039a5a51acfd9c6c7117c02140204d76b4",
       "test/adaptive-local-adoption.test.mjs": "cd315c651c96a5da0950b04d935a047fd95102b6",
-      "test/adaptive-recurrent-learning.test.mjs": "ca0b82663debc89d6180b548c73dd8dcef01a279",
+      "test/adaptive-recurrent-learning.test.mjs": "4cf272ea4e75d5e7faf2d4081d946fb2d017e755",
       "test/cognitive-foundations.test.mjs": "076a0322d490fa8459542e4f20c0348c06ca3d94",
       "src/session-chat.mjs": "bfe3f5b9c6e664fe5b052a7918d4a954b1991e59",
       "src/store.mjs": "2825ca69f1930c342f7a7c526df98a7d45f68e32",
