@@ -210,7 +210,11 @@ test('Adaptive source: scoped contract binds candidate, retained owners and auth
   assert.equal(os13.schema,'ikant-oneshell-recovery-source-transitions/1');assert.equal(os13.source_base_sha,'5dc811d0359562e5d5f1f69ccec754f20087f192');assert.equal(os13.external_release,'BLOCKED_EXTERNAL');
   assert.ok(recoveryRows.length<=1,path);const recoveryRow=recoveryRows[0];
   if(recoveryRow){assert.equal(recoveryRow.previous_active_blob_sha,q0Active,path);assert.equal(execFileSync('git',['rev-parse',os13.source_base_sha+':'+path],{cwd:root,encoding:'utf8'}).trim(),q0Active,path);}
-  assert.equal(execFileSync('git',['hash-object',path],{cwd:root,encoding:'utf8'}).trim(),recoveryRow?.allowed_blob_sha??q0Active,'SOURCE_DRIFT:'+path);
+  const recoveryActive=recoveryRow?.allowed_blob_sha??q0Active,os14=transitions.oneshell_host_first_source_transitions,hostRows=os14.files.filter(x=>x.path===path);
+  assert.equal(os14.schema,'ikant-oneshell-host-first-source-transitions/1');assert.equal(os14.source_base_sha,'9c88043cf67dc6d78f19345ec3813f2cf0106781');assert.equal(os14.external_release,'BLOCKED_EXTERNAL');
+  assert.ok(hostRows.length<=1,path);const hostRow=hostRows[0];
+  if(hostRow){assert.equal(hostRow.previous_active_blob_sha,recoveryActive,path);assert.equal(execFileSync('git',['rev-parse',os14.source_base_sha+':'+path],{cwd:root,encoding:'utf8'}).trim(),recoveryActive,path);}
+  assert.equal(execFileSync('git',['hash-object',path],{cwd:root,encoding:'utf8'}).trim(),hostRow?.allowed_blob_sha??recoveryActive,'SOURCE_DRIFT:'+path);
  }
 });
 

@@ -5805,5 +5805,83 @@
       }
     ],
     "rollback": "Revert scoped OS/1.3 projection and diary observation together with exact consumers and rebind prior Project sources; no turn replay."
+  },
+  "oneshell_host_first_source_transitions": {
+    "schema": "ikant-oneshell-host-first-source-transitions/1",
+    "source_base_sha": "9c88043cf67dc6d78f19345ec3813f2cf0106781",
+    "external_release": "BLOCKED_EXTERNAL",
+    "files": [
+      {
+        "path": ".github/workflows/recurrent-integral.yml",
+        "baseline_blob_sha": null,
+        "previous_active_blob_sha": "bba720ecd8c226d0e125e0bee544b056e55f5a00",
+        "allowed_blob_sha": "296fd49c6c4aaf8d03fa8b444e39c5fd7ca526d8",
+        "reason": "OS/1.4 exact historical consumer successor; preserve earlier gates and verify current source identity."
+      },
+      {
+        "path": "contracts/documentation-reader-dod.json",
+        "baseline_blob_sha": "1f3b002850623a6ffd7561f7c8c90b96d4bb216a",
+        "previous_active_blob_sha": "7df1c11f527c34f3d41269288bdd0a437d3b050d",
+        "allowed_blob_sha": "9c5c635e4e116f4065c6678ffd87902794f37e69",
+        "reason": "OS/1.4 Host-first exact successor; preserve all historical epochs; no native Host acceptance claim."
+      },
+      {
+        "path": "project/INSTALL_SESSION_CHAT.md",
+        "baseline_blob_sha": "f669f490c692591fb4af97da50513a2ba5af8cd3",
+        "previous_active_blob_sha": "4a0c59bd2672957f24e7dceef4382aedd1f0dd6d",
+        "allowed_blob_sha": "90f93fd1338b1a771faf198c60ae46c414a15d32",
+        "reason": "OS/1.4 Host-first exact successor; preserve all historical epochs; no native Host acceptance claim."
+      },
+      {
+        "path": "project/ONESHELL_EPISTEMIC_LIBRARY.md",
+        "baseline_blob_sha": null,
+        "previous_active_blob_sha": "462a9d38a9cefc1159a3ffee693920b38cbb6d40",
+        "allowed_blob_sha": "909c75277a141018a9b56d7c931e792c12176d89",
+        "reason": "OS/1.4 Host-first exact successor; preserve all historical epochs; no native Host acceptance claim."
+      },
+      {
+        "path": "project/ONESHELL_PRESENTATION.md",
+        "baseline_blob_sha": "ef56b9099340031e412a060e0d0c13bd7a0caeef",
+        "previous_active_blob_sha": "5b7ab7dfa47adb3e20d8029877e71efc28b9c144",
+        "allowed_blob_sha": "a3757329d1f1a1718759bd1659ee38b28ea3cdb6",
+        "reason": "OS/1.4 Host-first exact successor; preserve all historical epochs; no native Host acceptance claim."
+      },
+      {
+        "path": "project/PROMPT.md",
+        "baseline_blob_sha": "31707ebf44ea52d27b8f5e1bcc044c7b08ea79bf",
+        "previous_active_blob_sha": "2eeeea45d4982851521f4a590482a9178537433b",
+        "allowed_blob_sha": "091da57af4eb1175a354e0e7c4b85b37e0fa3885",
+        "reason": "OS/1.4 Host-first exact successor; preserve all historical epochs; no native Host acceptance claim."
+      },
+      {
+        "path": "test/adaptive-strategy.test.mjs",
+        "baseline_blob_sha": null,
+        "previous_active_blob_sha": "9591485eefff87fc4e9371560fa1662b0bde34b9",
+        "allowed_blob_sha": "70322761541368704891819c35bb7a8896dba84c",
+        "reason": "OS/1.4 exact historical consumer successor; preserve earlier gates and verify current source identity."
+      },
+      {
+        "path": "test/adaptive-utility-measurement.test.mjs",
+        "baseline_blob_sha": null,
+        "previous_active_blob_sha": "083f2052067cbbb5d25e280e54d328d8778f1d43",
+        "allowed_blob_sha": "cb7bce8f9f39d6118e1ebba83d399bba2c0dbea9",
+        "reason": "OS/1.4 exact historical consumer successor; preserve earlier gates and verify current source identity."
+      },
+      {
+        "path": "test/central-self-handoff-coherence.test.mjs",
+        "baseline_blob_sha": null,
+        "previous_active_blob_sha": "f9f1db8d5a6371357677e460248b22a377c8eb5e",
+        "allowed_blob_sha": "4a28cef7f25ded9b63d9875a936b843c0dee24e5",
+        "reason": "OS/1.4 Host-first exact successor; preserve all historical epochs; no native Host acceptance claim."
+      },
+      {
+        "path": "test/handoff-link-live-contract.test.mjs",
+        "baseline_blob_sha": "68cf36e9a2a8bc782d7be4d847a1dd6b0f964de4",
+        "previous_active_blob_sha": "a13c906d97fb5275809fcc2d06f67f1a4e44f652",
+        "allowed_blob_sha": "ab5b23b4f4e5968ad9a284d34b2568c89642bc29",
+        "reason": "OS/1.4 Host-first exact successor; preserve all historical epochs; no native Host acceptance claim."
+      }
+    ],
+    "rollback": "Revert scoped OS/1.4 document and verifier successor changes; restore prior Project sources explicitly, never replay a turn."
   }
 }
