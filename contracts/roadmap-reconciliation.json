@@ -1,14 +1,14 @@
 {
   "schema": "ikant-roadmap-reconciliation/1",
-  "base_head": "2299a055d64be5c975485f67874cad0281b415ef",
+  "base_head": "a4549e050aca55c3ee508561b1de910785fc0688",
   "benchmark_blob": "740b5e90e348200d228ae031b55cdab79c9a7f3f",
   "candidate_blob": "740b5e90e348200d228ae031b55cdab79c9a7f3f",
   "source_status": "NO_SESSION_ROADMAP",
-  "origin": "Authorized CORA cognitive runtime transplant; current conversation provides a bounded slice, not a complete structured session roadmap. Preserve canonical benchmark.",
+  "origin": "Authorized OS/1.5 laboratory transplant rebased on merged PR123; no complete structured session roadmap supplied; actual native Host observation remains unavailable.",
   "authority": "PROPOSAL_ONLY_NO_APPROVAL",
   "relay": "REQUIRED_NOT_ATTESTED",
-  "selected": "ADAPTIVE_CONVERGENCE",
-  "next_action": "Verify exact-history CI and regenerated census for bounded ordinary-core economy. Keep ordinary full-profile ingress, require separate causal proof of productive cross-turn learning and independent superiority.",
+  "selected": "ONESHELL_OS15_COMPOSITION_CONSUMER_CLOSURE",
+  "next_action": "Qualify exact candidate on full-history PR CI, regenerate deterministic census, and obtain independent matched ChatGPT render observations.",
   "session": null,
   "report": {
     "base_gaps": [
@@ -29,225 +29,110 @@
     {
       "id": "SESSION_UNAVAILABLE",
       "action": "KEEP_GAP",
-      "reason": "The current task supplies a scoped cognitive transplant, not the complete machine-readable global/reticulum/local proposal.",
-      "evidence": "Canonical benchmark unchanged; exact base and candidate tree readbacks."
+      "reason": "No complete structured session roadmap was supplied; the canonical roadmap and historical gates are preserved.",
+      "evidence": "Exact GitHub BASE tree, source successor bindings, and scoped local native tests."
     }
   ],
   "source_decisions": [],
   "convergence_trace": {
     "schema": "ikant-roadmap-convergence-trace/1",
-    "base_head": "2299a055d64be5c975485f67874cad0281b415ef",
-    "previous_packet": "e40b84f331724a666ddb8cc601a70494eef99061",
+    "base_head": "a4549e050aca55c3ee508561b1de910785fc0688",
+    "previous_packet": "3e13cb234f8a1582c5b0a084b75fad0b63e7e1b2",
     "before_next": "ADAPTIVE_CONVERGENCE",
     "changes": [
       {
         "path": ".github/workflows/recurrent-integral.yml",
-        "before": "100644 blob 296fd49c6c4aaf8d03fa8b444e39c5fd7ca526d8",
-        "after": "100644 blob c2ef514d9e13df91dbf75f80876855a010599e9c"
-      },
-      {
-        "path": "README.md",
-        "before": "100644 blob c9e304bcb2243f26fecfe9b78e8b89c56828bbb4",
-        "after": "100644 blob dd60ef7dc7dcf3725794c014015d79c1cf30327b"
+        "before": "100644 blob c2ef514d9e13df91dbf75f80876855a010599e9c",
+        "after": "100644 blob e55e6699f7673d81e2eb27158422f873a900aed1"
       },
       {
         "path": "contracts/documentation-reader-dod.json",
-        "before": "100644 blob 9c5c635e4e116f4065c6678ffd87902794f37e69",
-        "after": "100644 blob 9153ae848febf01faf58254a5097b8db0578e232"
-      },
-      {
-        "path": "contracts/functional-access.json",
-        "before": "100644 blob d8c67f16c6ca787686539270b7b6a66e6415cbe7",
-        "after": "100644 blob d7ae625276b66633199c40c6291d2179c6145235"
-      },
-      {
-        "path": "contracts/knowledge-triangle.json",
-        "before": "100644 blob 6b3e6236ac56db63f2b431653bd55d8c04dd3bc7",
-        "after": "100644 blob 22644ef473bc68d69dcaf1cf2deca6071479b5c3"
+        "before": "100644 blob 9153ae848febf01faf58254a5097b8db0578e232",
+        "after": "100644 blob 5fe7e1039f2384cd872323cdcafc8b27d0b56ded"
       },
       {
         "path": "contracts/repository-simplification-decisions.json",
-        "before": "100644 blob bd268d7f439f77f74cae71f0a7260536c71b92f8",
-        "after": "100644 blob 385e02004d0080a706da998d005067ce191aaba9"
+        "before": "100644 blob 385e02004d0080a706da998d005067ce191aaba9",
+        "after": "100644 blob 9108ac4b36fc13a9c2816881df5ed53cc80b0ccc"
       },
       {
-        "path": "contracts/surface-unification.json",
-        "before": "100644 blob b84b53e73b5194f033a3363fe26e7b0c12111b42",
-        "after": "100644 blob e3caa25d8892b110afe59d574f3ec97d515f4e4c"
+        "path": "project/ONESHELL_EPISTEMIC_LIBRARY.md",
+        "before": "100644 blob 909c75277a141018a9b56d7c931e792c12176d89",
+        "after": "100644 blob 0d64f4bcee0d06f0ac43f5d7acf35d3a26483a41"
       },
       {
-        "path": "docs/COGNITIVE_RESPONSIBILITIES.md",
-        "before": "100644 blob 2545aa48cbe7119f9248ee2c4506cc331067ba3a",
-        "after": "100644 blob 42b31f3274b6c9c0837b15af446ec8e64797dab7"
+        "path": "project/ONESHELL_PRESENTATION.md",
+        "before": "100644 blob a3757329d1f1a1718759bd1659ee38b28ea3cdb6",
+        "after": "100644 blob f6840508c34e6a0f6725d8dbae7540d71f3c5563"
       },
       {
-        "path": "docs/DOCUMENTATION_REGISTER.md",
-        "before": "100644 blob dcbd0371a1a8fbac67ea40a6887d623d89a14352",
-        "after": "100644 blob e50ca164b5cb3692ff488f3f60fd04d0c8d8b336"
-      },
-      {
-        "path": "docs/INDEX.md",
-        "before": "100644 blob 3a71294a814f53dfe5690fff0a05998214f6f50e",
-        "after": "100644 blob 282a35ce962da1932d70cebb849c49a5eee9ca4a"
-      },
-      {
-        "path": "docs/MCP_FIRST_DEVELOPER.md",
-        "before": "100644 blob c72d3a36a97e5a66e1b83f7f9a09590994f4d3dd",
-        "after": "100644 blob b6d24397e68c4451612569c42fff7031df5ac918"
-      },
-      {
-        "path": "ontology.json",
-        "before": "100644 blob d95e07312293bd8c35d6d73274ccc359e93234e5",
-        "after": "100644 blob bb7875afde05a6f61e167dd9bcd198fa3227e9c7"
-      },
-      {
-        "path": "scripts/adaptive-local-adoption.mjs",
-        "before": "100644 blob a181dd94ade8d2a2b99fec443b27517979319056",
-        "after": "100644 blob 4f0b7cda44df33ee78021e6692dfcb0d7c0ac71f"
-      },
-      {
-        "path": "scripts/adaptive-recurrent-learning.mjs",
-        "before": "100644 blob efa57e0e0b3f9c06f22f3ddaa633ff8bf85b9085",
-        "after": "100644 blob 6949040ef6e4fb8e1c64e99e83fabdb934b3f133"
-      },
-      {
-        "path": "scripts/decision-control-contract-check.mjs",
-        "before": "100644 blob 5969cc7fbb81f65ca0b8ce3b32f45549214c6080",
-        "after": "100644 blob 11fb0b44787070c2b099d6dd5c094e963f1ad765"
-      },
-      {
-        "path": "scripts/recurrent-integral-completion.mjs",
-        "before": "100644 blob 9287ebbc9714306e18ae253963f4b5a1fd73e9a5",
-        "after": "100644 blob b23d6aa279087995a7e3fcabc6a9c9d6de4d4caf"
-      },
-      {
-        "path": "src/cognitive-backlog.mjs",
-        "before": "100644 blob cef05540a4b30ca3fcfe1eb071c150bf523abc74",
-        "after": "100644 blob 8e105c397bc4bcfc5514a6629d3f5babe5d4134e"
-      },
-      {
-        "path": "src/core.mjs",
-        "before": "100644 blob d08123039a5a51acfd9c6c7117c02140204d76b4",
-        "after": "100644 blob 43724c995fd0c2e2f818592f0a90920685eedbbe"
-      },
-      {
-        "path": "test/adaptive-recurrent-learning.test.mjs",
-        "before": "100644 blob 49d8d05b584a751df9152c3c671bca329d41f64e",
-        "after": "100644 blob 503849c437f896047875bbd442f462e2769fabe5"
+        "path": "project/PROMPT.md",
+        "before": "100644 blob 091da57af4eb1175a354e0e7c4b85b37e0fa3885",
+        "after": "100644 blob be92cb1b94536d1ccfbc3d4762ecf1a52bb4b9b2"
       },
       {
         "path": "test/adaptive-strategy.test.mjs",
-        "before": "100644 blob 70322761541368704891819c35bb7a8896dba84c",
-        "after": "100644 blob 00fa1d8a385ed7daf23598541d7e89d19201779a"
+        "before": "100644 blob 00fa1d8a385ed7daf23598541d7e89d19201779a",
+        "after": "100644 blob ea053b08fcc434da80c6cfd3ab646f2cc8c57cd6"
       },
       {
         "path": "test/adaptive-utility-measurement.test.mjs",
-        "before": "100644 blob cb7bce8f9f39d6118e1ebba83d399bba2c0dbea9",
-        "after": "100644 blob f76e24c9dfc881a15ca065d17bb69693c2bf1c15"
+        "before": "100644 blob f76e24c9dfc881a15ca065d17bb69693c2bf1c15",
+        "after": "100644 blob 7350a5689c4666bc01c311aec434be3038de55bd"
       },
       {
-        "path": "test/cognitive-documentation-contract.test.mjs",
-        "before": "100644 blob 31a7891216cebfba6cd0800a0ab84ee316c9717f",
-        "after": "100644 blob 0010901aa51e4b933a9bfbc5fe17ff52cffbacdb"
-      },
-      {
-        "path": "test/counterfactual-epistemic-revision.test.mjs",
-        "before": "100644 blob 1615fdd89053146a3e2d32ef0f8a07faaa63912b",
-        "after": "100644 blob 52a2f3eab9c0c5a8ebd1bf92d1c6513a45530940"
-      },
-      {
-        "path": "test/decision-control-contract.test.mjs",
-        "before": "100644 blob 0368867b6977bf6df7a663b48673ab284aaee93e",
-        "after": "100644 blob f5275d6b57a601def0d9cf1e7ce5c990a8b7d8ba"
-      },
-      {
-        "path": "test/falsify.mjs",
-        "before": "100644 blob e894ea00f29e8122a3843ea62a3519588b20ed4b",
-        "after": "100644 blob a9e0673298126568a8fd230f8921197b768f9c45"
+        "path": "test/handoff-link-live-contract.test.mjs",
+        "before": "100644 blob ab5b23b4f4e5968ad9a284d34b2568c89642bc29",
+        "after": "100644 blob def1538ec9122589d123561af16132a8bcae09ff"
       },
       {
         "path": "test/repository-simplification-contract.test.mjs",
-        "before": "100644 blob b8c6cc18540722ced29871dd2b0fd950c97d3a42",
-        "after": "100644 blob 54bde734fb9935badf96716088eeedcf9a03b62e"
-      },
-      {
-        "path": "test/w2-bounded-fallback.test.mjs",
-        "before": "100644 blob 9c915c2f323ae21df2f9594b779b26d2729c3e76",
-        "after": "100644 blob 3fddc8d2d835a743dd6f4fe7121e0bdd2d7a2c60"
+        "before": "100644 blob 54bde734fb9935badf96716088eeedcf9a03b62e",
+        "after": "100644 blob 83d9910367fcca47da8493cafd2810776959c90d"
       }
     ],
     "after_next": "ADAPTIVE_CONVERGENCE",
     "decision": "KEEP",
-    "intent": "Retain qualified local recurrence and reduce redundant synchronous predecision reads in the ordinary core, without changing answers, state, receipts, causal lesions or authority.",
-    "before_assessment": "Prior qualified local transplant was green on 116 checks with 16 skipped. Direct productive substitution remains refuted.",
-    "after_assessment": "The exact two-owner local transplant passes native alias and fresh downstream scenarios. The ordinary qualified ingress already enables both controls; the matched local Chat/MCP oracle returns the same proof, and utility OFF removes it. Product superiority is not demonstrated; no automatic activation or external acceptance. Joint family reachability is now reused within the finite projection; 24576 cases match the prior exact projection and the independent matrix decision oracle, four physical semantic lesions killed and an equivalent rewrite preserved. Prior draft reports replay read-only; exact-source live restore remains denied. Full-profile productive advantage still not demonstrated. Matched eight-round native oracle now checks the full ordinary profile at every turn; all six ungranted probe deliveries omit the requested proof while the ordinary profile preserves it. Two separate six-turn trajectories also refute direct replacement, with full-profile 6/6 vs local delivered 3/6 and higher learner total pipeline CPU in each bounded fixture. Keep ordinary ingress unchanged; do not activate the learner as a substitute. Canonical node remains ADAPTIVE_CONVERGENCE (KEEP); the local productive-adoption hypothesis is refuted and must be replanned without changing the canonical benchmark. Ordinary-core scoped increment: 1344 paired complete native outcomes including seven matched denials; dense fixture read counts 12/12 to 2/1, all eight lesion evaluations retained. Physical graph, freshness, lifetime and economy falsifiers detected; equivalent guard reorder retained. Dense benchmark CPU improvement is scoped, empty-input CPU improvement not established. Authentic-history candidate CI and census pending. Cross-turn productive learning and comprehensive independent superiority remain open. The first remote revision job exposed a stale physical selector; locally reproduced and retargeted scope mutation to the extracted query, with all eleven native lesions killed and original source restored. Scientific posture reconciliation appends six functional axes and primary research references to the ontology while preserving historical Gold, declared limits and authority. Static source screen covers the observed 508-path inventory; dynamic and deployed consumer closure remains open. Constitution epoch, exposure, pin checks and physical posture falsifiers require exact-successor native execution. Exact PR123 core and ontology blobs reconstructed on an authentic PR120 history: original W2 failed with the same digest observed on GitHub (6ca8806a4a7426d4a53e5899dc2d09bb76ad74407169ed13607d3fd473b290b8). The W2 oracle now checks each current receipt and rejects the historical constitution, then normalizes only the authorized comparison-copy constitution; all sixteen unchanged W2 goldens and the two denial tests pass locally. Both physical lesions (remove active constitution verification; omit historical projection) fail with their predicted assertion; restoration passes. Full exact-HEAD CI and generated census remain pending. Intermediate native qualification succeeded (17 Gold, 38 named Gold tests, 108 native tests in eight groups and five physical mutants); the generated census was reconciled on the next commit, whose full native suite passed in both Product Integrity runs before subsequent voting steps. The historical ontology_actor physical selector became ambiguous after the derived scientific posture was appended. The exact successor of test/falsify.mjs targets only the top-level constitutional declaration; the same named native architecture oracle killed the physical mutant locally on the exact core and ontology, without changing production or relaxing fail-closed ambiguity checks. New full CI and census remain pending.",
-    "next_action": "Regenerate exact source census from the authentic diagnostic runner and complete all voting native and physical gates. Keep productive recurrence and independent value blocked.",
-    "rollback": "Revert the ordinary core and exact dependent source bindings together; preserve historical checkpoints and all prior authority boundaries.",
+    "intent": "Restore the positive framed Host composition while preserving PR123 cognitive behavior, learned checkpoint bindings, consent and immutable turn receipts.",
+    "before_assessment": "PR122 merged; user observed loss of the native frame. PR123 added exact adaptive adoption and recurrent checkpoint provenance, making a local reader mutation non-minimal.",
+    "after_assessment": "Three exact contracted OS/1.5 owner blobs and source falsifiers transferred. Eight successors follow PR123; all protected runtime and checkpoint owner bytes unchanged. Scoped native tests passed on partial checkout; full-history CI and actual Host witness remain required. Final-head CI 48105291916 and 48105282011 independently exposed K4E FIVE 00 / EPISTEMIC_LIBRARY_DRIFT. The canonical H0 isolation rule reference was restored in the library; the unmerged OS/1.5 successor pins were refreshed without changing previous epochs or weakening the readiness checker.",
+    "next_action": "Qualify exact candidate on full-history PR CI, regenerate deterministic census, and obtain independent matched ChatGPT render observations.",
+    "rollback": "Revert source and generated receipt changes together to exact BASE; explicitly restore prior Project sources without replaying a turn.",
     "falsifiers": [
       {
-        "hypothesis": "Repeated cosmetic graph changes must not rehabilitate a suspended strategy.",
-        "counterexample": "Three same-family aliases or changes solely in the base proof produce a false gain.",
-        "oracle": "Prior native three-controller comparison and qualified recurrence eight-round oracle; full-tree retest pending.",
+        "hypothesis": "OneShell requires a positive structural frame independently of rich evidence.",
+        "counterexample": "No epistemic widget or absent renderer observation suppresses the requested boundary.",
+        "oracle": "Exact transferred owner anchors and test/handoff-link-live-contract.test.mjs source lesions; actual Host witness pending.",
         "status": "PASS_SCOPED"
       },
       {
-        "hypothesis": "Legitimate distinct residual proof gains can restore eligibility, never permission.",
-        "counterexample": "Three genuinely distinct pertinent families fail to restore eligibility or transfer a grant.",
-        "oracle": "Prior native fresh-probe and downstream turn comparisons, explicit grant and restore witnesses.",
+        "hypothesis": "A change to the local reader can be treated as an isolated Host presentation fix.",
+        "counterexample": "PR123 adaptive adoption pins the exact visual owner and recurrent checkpoints bind the adapter and learning source.",
+        "oracle": "Remote source readback of scripts/adaptive-local-adoption.mjs and scripts/adaptive-recurrent-learning.mjs; local six physical renderer lesions.",
+        "status": "REFUTED"
+      },
+      {
+        "hypothesis": "The selected slice preserves PR123 cognitive and checkpoint behavior.",
+        "counterexample": "A protected owner blob or historical epoch changes, or a full native test fails.",
+        "oracle": "Remote tree parity for every src/scripts/assets object; exact successor and historical native tests, CI pending.",
         "status": "PASS_SCOPED"
       },
       {
-        "hypothesis": "Historical source transitions and native regression suite remain valid on the exact candidate.",
-        "counterexample": "Unexpected blob drift, forged epoch, stale generated census or stale roadmap packet survives.",
-        "oracle": "Full-history repository simplification, documentation, architecture census and roadmap CI.",
+        "hypothesis": "The full historical voting suite is green on the final candidate.",
+        "counterexample": "Missing history, stale census or any native historical failure.",
+        "oracle": "Full-depth CI on authentic PR base/head; no exclusion.",
         "status": "NOT_RUN"
       },
       {
-        "hypothesis": "Ordinary product admission and independent natural value remain subject to separate proof.",
-        "counterexample": "A local qualified worker result is treated as an ordinary EDU/MCP or external acceptance.",
-        "oracle": "Independent consumer and operator witness pending.",
+        "hypothesis": "Actual ChatGPT renders the canonical frame and retains complete accessible evidence.",
+        "counterexample": "Missing border/brand, stale turn witness, inaccessible original, wrong link or duplicate dispatch.",
+        "oracle": "Independent matched Host field trials, none executed.",
         "status": "BLOCKED_EXTERNAL"
       },
       {
-        "hypothesis": "A benefit against the reduced research profile establishes an incremental benefit over the actual ordinary product profile.",
-        "counterexample": "The qualified ordinary ingress enables both controls and returns the same proof without the recurrent learner.",
-        "oracle": "Qualified recurrence contrasts the actual default native product profile: matched Chat/MCP and explicit utility OFF negative control.",
-        "status": "REFUTED"
-      },
-      {
-        "hypothesis": "Residual reachability need not be recomputed after source-family withdrawal because the corresponding subset is already enumerated.",
-        "counterexample": "Incorrect withdrawal mask, missing family presence, lost residual dimension or unlicensed first-hop marker changes the decision signature.",
-        "oracle": "Qualified joint projection reuses reachability without semantic loss; physical residual and relevance lesions; prior exact-source paired projection and independent matrix closure.",
-        "status": "PASS_SCOPED"
-      },
-      {
-        "hypothesis": "The qualified learner can replace the full ordinary runtime while preserving delivered answer quality and economy.",
-        "counterexample": "During suspended local probes the ungranted delivered reduced baseline lacks the residual proof that the complete product delivers.",
-        "oracle": "Qualified recurrence admits only distinct pertinent actual-turn value, matched ordinary Chat/MCP on each of eight rounds; separate six-turn alias and fresh trajectories including synthesis and replay overhead.",
-        "status": "REFUTED"
-      },
-      {
-        "hypothesis": "Private turn-local reuse removes duplicate predecision reads without changing the full ordinary turn.",
-        "counterexample": "Collapsed graph ablation, lost freshness, retained bundle after mutation, or bypassed reuse.",
-        "oracle": "Native ordinary core reuses private predecision reads without changing the turn; paired complete outcomes and four physical falsifiers.",
-        "status": "PASS_SCOPED"
-      },
-      {
-        "hypothesis": "Scientific posture can be appended without rewriting Gold, escalating authority or silently accepting historical receipts under a new constitution.",
-        "counterexample": "Scientific overclaim, lost source reference, granted authority, altered inherited ontology, stale active binding or cross-epoch receipt acceptance survives.",
-        "oracle": "Native cognitive documentation posture, physical mutation, MCP exposure, historical constitution and repository simplification tests.",
-        "status": "NOT_RUN"
-      },
-      {
-        "hypothesis": "An additive constitutional epoch must preserve all original W2 semantics and reject cross-epoch receipt acceptance.",
-        "counterexample": "Omitting the historical comparison projection reproduces the exact golden mismatch; removing the live constitution check admits a stale receipt.",
-        "oracle": "Locally executed W2 3/3 tests, all 16 original hashes preserved, two physical lesions detected and restored on exact core/ontology blobs; full candidate CI pending.",
-        "status": "PASS_SCOPED"
-      },
-      {
-        "hypothesis": "Derived posture must not make the historical constitutional actor mutation ambiguous or exempt it.",
-        "counterexample": "Two identical phenomenology fields cause the old selector to fail before physical mutation.",
-        "oracle": "MUTANT_START=101 MUTANT_END=102 node test/falsify.mjs on exact core and ontology: one real mutation killed by unchanged ARCHITECTURE oracle, original baseline and source preserved.",
+        "hypothesis": "The contracted epistemic library preserves the canonical H0 isolation rule consumed by session-chat readiness.",
+        "counterexample": "Remove the exact canonical H0 isolation rule reference while keeping the rest of the library intact.",
+        "oracle": "scripts/session-chat-readiness.mjs K4E FIVE 00: original PR124 REFUTED EPISTEMIC_LIBRARY_DRIFT; corrected local source PASS_SCOPED. Full final CI required.",
         "status": "PASS_SCOPED"
       }
     ],

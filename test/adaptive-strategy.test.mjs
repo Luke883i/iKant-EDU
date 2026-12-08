@@ -218,7 +218,11 @@ test('Adaptive source: scoped contract binds candidate, retained owners and auth
   assert.equal(qualified.schema,'ikant-qualified-cognitive-value-source-transitions/1');assert.equal(qualified.source_base_sha,'2299a055d64be5c975485f67874cad0281b415ef');assert.equal(qualified.external_release,'BLOCKED_EXTERNAL');
   assert.ok(qualifiedRows.length<=1,path);const qualifiedRow=qualifiedRows[0];
   if(qualifiedRow){assert.equal(qualifiedRow.previous_active_blob_sha,hostActive,path);assert.equal(execFileSync('git',['rev-parse',qualified.source_base_sha+':'+path],{cwd:root,encoding:'utf8'}).trim(),hostActive,path);}
-  assert.equal(execFileSync('git',['hash-object',path],{cwd:root,encoding:'utf8'}).trim(),qualifiedRow?.allowed_blob_sha??hostActive,'SOURCE_DRIFT:'+path);
+  const qualifiedActive=qualifiedRow?.allowed_blob_sha??hostActive,os15=transitions.oneshell_composition_source_transitions,compositionRows=os15.files.filter(x=>x.path===path);
+  assert.equal(os15.schema,'ikant-oneshell-composition-source-transitions/1');assert.equal(os15.source_base_sha,'a4549e050aca55c3ee508561b1de910785fc0688');assert.equal(os15.external_release,'BLOCKED_EXTERNAL');
+  assert.ok(compositionRows.length<=1,path);const compositionRow=compositionRows[0];
+  if(compositionRow){assert.equal(compositionRow.previous_active_blob_sha,qualifiedActive,path);assert.equal(execFileSync('git',['rev-parse',os15.source_base_sha+':'+path],{cwd:root,encoding:'utf8'}).trim(),qualifiedActive,path);}
+  assert.equal(execFileSync('git',['hash-object',path],{cwd:root,encoding:'utf8'}).trim(),compositionRow?.allowed_blob_sha??qualifiedActive,'SOURCE_DRIFT:'+path);
  }
 });
 
