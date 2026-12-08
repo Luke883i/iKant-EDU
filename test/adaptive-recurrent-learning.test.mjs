@@ -70,9 +70,9 @@ test('Learning physical source lesions',()=>{
  const root=fileURLToPath(new URL('../',import.meta.url)),source=join(root,'scripts/adaptive-recurrent-learning.mjs'),original=readFileSync(source,'utf8');
  const recurrent='recurrent causal',neutral='neutral tail',bounds='precommitted plan';
  const attacks=[
- ['forget',"round++;current={runtime,profile,...frozen,planned,key,index:0};","knowledge.clear();round++;current={runtime,profile,...frozen,planned,key,index:0};",recurrent],
+ ['forget',"round++;current={runtime,profile,...frozen,planned,key,index:0,requested};","knowledge.clear();round++;current={runtime,profile,...frozen,planned,key,index:0,requested};",recurrent],
  ['veto',"&&knowledge.get(current.key)?.status!=='SUSPENDED'",'',recurrent],
- ['revoke',"if(next.status==='SUSPENDED')await c.runtime.revoke();","if(false)await c.runtime.revoke();",recurrent],
+ ['revoke',"if(next.status==='SUSPENDED'||classification==='NO_QUALIFIED_CREDIT')await c.runtime.revoke();","if(false)await c.runtime.revoke();",recurrent],
  ['budget',"accepted:semantic&&size<=task.maxAnswerBytes","accepted:semantic",recurrent],
  ['neutral',"if(next.neutralTail>=2)next.status='SUSPENDED';","if(next.neutralTail>=3)next.status='SUSPENDED';",neutral],
  ['unselected',"if(b.selected){must(c.key,'LEARNING_UNBOUND_SELECTION');","if(true){must(c.key,'LEARNING_UNBOUND_SELECTION');",bounds],
@@ -127,7 +127,7 @@ test('Contextual checkpoint survives a new Node process without transferring a g
 });
 test('Contextual learning physical source lesions',()=>{
  const root=fileURLToPath(new URL('../',import.meta.url)),source=join(root,'scripts/adaptive-recurrent-learning.mjs'),original=readFileSync(source,'utf8');
- const attacks=[['collapse','ruleKey?sha([ruleKey,context]):null','ruleKey','learning distinguishes'],['semantic-veto','if(contextual&&!bm.semantic)unsafe.add(c.ruleKey);','if(false)unsafe.add(c.ruleKey);','semantic failure'],['cross-context-veto',"&&learned.status!=='SUSPENDED'&&!unsafe.has(ruleKey)","&&learned.status!=='SUSPENDED'",'semantic failure'],['checkpoint-digest','&&sha(checkpoint)===expectedCheckpointSha256','&&true','checkpoint survives'],['checkpoint-scope',"&&report.scope===principal+':'+session",'&&true','checkpoint survives'],['checkpoint-memory','knowledge.set(key,structuredClone(value));','void value;','checkpoint survives'],['checkpoint-chain','&&checkpointBound(report,checkpoint.state)','&&true','checkpoint survives']];
+ const attacks=[['collapse','ruleKey?sha([ruleKey,context]):null','ruleKey','learning distinguishes'],['semantic-veto','if(contextual&&(!bm.semantic||revised.unsafe))unsafe.add(c.ruleKey);','if(false)unsafe.add(c.ruleKey);','semantic failure'],['cross-context-veto',"&&learned.status!=='SUSPENDED'&&!unsafe.has(ruleKey)","&&learned.status!=='SUSPENDED'",'semantic failure'],['checkpoint-digest','&&sha(checkpoint)===expectedCheckpointSha256','&&true','checkpoint survives'],['checkpoint-scope',"&&report.scope===principal+':'+session",'&&true','checkpoint survives'],['checkpoint-memory','knowledge.set(key,structuredClone(value));','void value;','checkpoint survives'],['checkpoint-chain','&&checkpointBound(report,checkpoint.state)','&&true','checkpoint survives']];
  const run=(pattern,file)=>{const env={...process.env};delete env.NODE_TEST_CONTEXT;delete env.IKANT_LEARNING_TEST_MODULE;if(file)env.IKANT_LEARNING_TEST_MODULE=pathToFileURL(file).href;return spawnSync(process.execPath,['--test','--test-name-pattern=Contextual '+pattern,fileURLToPath(import.meta.url)],{env,encoding:'utf8',timeout:60000});};
  for(const pattern of ['learning distinguishes','semantic failure','checkpoint survives']){const green=run(pattern);assert.equal(green.status,0,green.stdout+green.stderr);}
  for(const [id,from,to,pattern] of [...attacks,['equivalent','state.seq===last.actual.receipt.seq','last.actual.receipt.seq===state.seq','checkpoint survives']]){assert.equal(original.split(from).length,2,id);const p=join(root,'scripts/.context-'+process.pid+'-'+id+'.mjs');try{writeFileSync(p,original.replace(from,()=>to),{flag:'wx'});execFileSync(process.execPath,['--check',p]);const red=run(pattern,p);if(id==='equivalent')assert.equal(red.status,0,red.stdout+red.stderr);else assert.ok(!red.error&&red.status===1&&red.stdout.includes('AssertionError')&&/# fail [1-9]/.test(red.stdout),'SURVIVOR '+id+' '+red.stdout+red.stderr);console.log('CONTEXT_PHYSICAL '+id+' '+(id==='equivalent'?'PRESERVED':'KILLED'));}finally{unlinkSync(p);}}
@@ -451,4 +451,38 @@ test('Grounded shortest-path multiplicity preserves dense native availability',a
  const parallel=addGraph(initialState(principal,session),'parallel',[['a','b','f'],['a','b','g'],['a','b','h'],['b','z','g']]);assert.equal(deriveGroundedTask(namedTask('parallel','parallel'),parallel,now).witness.residual_paths,1);
  let before=['a'],large=[];for(let i=0;i<14;i++){const next=['u'+i,'v'+i];for(const a of before)for(const b of next)large.push([a,b,'g']);before=next;}for(const a of before)large.push([a,'z','g']);
  const over=addGraph(initialState(principal,session),'over',large);assert.throws(()=>deriveGroundedTask(namedTask('over','over',false),over,now),/GROUND_SEARCH_BUDGET/);
+});
+
+// Qualified runtime: the same native core must not count cosmetic changes as
+// fresh proof. A separately authorized probe may recover only on new support.
+test('Qualified recurrence admits only distinct pertinent actual-turn value',async()=>{
+ let state=initialState(principal,session);
+ const models=['neutralone','neutraltwo','aliasone','aliastwo','aliasthree','freshone','freshtwo','freshthree'];
+ for(const [n,model] of models.entries()){
+  const edges=n<2?single:[...alternate.map(([a,b,f])=>[a,b,n===3&&f==='g'?'g-shift':n>=5&&['h','i'].includes(f)?f+n:f]),...Array.from({length:n},(_,j)=>['unused'+j,'end'+j,'off'+j])];
+  for(const [i,[a,b,f]] of edges.entries())state=addEvidence(state,{claimId:model+'-c'+i,statement:`In model ${model}, ${a} depends on ${b}.`,sourceId:model+'-s'+i,sourceFingerprint:sha('shared:'+f),observedAt:now},principal,session).state;
+ }
+ const opts={principal,session,contextual:true,qualified:true};let h=createRecurrentLocalLearning({...opts,state});
+ try{
+  for(const [i,model] of models.entries()){
+   const spec={...namedTask(model,'qual-'+i),text:`In transitive model ${model}, does a depend on z? Without source family ${sha('shared:f')}.`};
+   const before=await h.readState(),t=deriveGroundedTask(spec,before,now).task,surface=i%2?'mcp':'chat',probe=i>=2;
+   const base=`In the stated model a supported derivation exists. Attributed sources: user:${model}-s0, user:${model}-s1. No external truth attested. Without the source family, ${i<2?'support is not established; this does not mean falsity':'the derivation remains supported'}. No source was actually revoked.`;
+   const proof=base+` Residual sources: user:${model}-s2, user:${model}-s3. Path: a -> c -> z.`;
+   const d=await data('qual-'+i);const input={text:t.text,requestId:t.requestId};
+   // A declared family reused between train and held-out is rejected before dispatch.
+   if(i===0){const contaminated=structuredClone(d);contaminated.heldout[0].state=contaminated.training[0].state;await assert.rejects(h.startRound({...contaminated,grounded:{spec,asOf:now},qualifiedRequests:[t.requestId]}),/LEARNING_CORPUS_FAMILY_OVERLAP/);assert.deepEqual(await h.readState(),before);}
+   const r=await h.startRound({...d,grounded:{spec,asOf:now},reassessment:probe,qualifiedRequests:[t.requestId]});
+   if(probe){await assert.rejects(h.authorize(grant(r.qualification)),/LEARNING_SUSPENDED/);await h.authorizeProbe(grant(r.probeQualification));}else await h.authorize(grant(r.qualification));
+   const at=Date.now(),criterion={schema:'lab-worker-criterion/1',scope:principal+':'+session,profile:'REVISION_ONLY',surface,input_sha256:digest([before,input]),expected:t.expected,answers:i<2?[base]:[proof],language:'en',stratum:'knowledge',mandatory:[],maxAnswerBytes:t.maxAnswerBytes,time:{notBefore:at,notAfter:at+30000,maxElapsedMs:30000}};
+   const o=await h.observe(surface,{criterion,pin:digest(criterion)}),after=await h.readState();
+   assert.equal(after.seq,before.seq+1);assert.deepEqual(after.claims,before.claims);assert.deepEqual(o.result.permissions,{material_action:false,external_execution:false});assert.equal(o.authority,0);assert.equal(replayLearningHistory(h.snapshot()),true);
+   assert.equal(o.classification,i<2?'NO_NET_BENEFIT':i===3||i===4?'PROBE_NO_CREDIT':i===7?'PROBE_REHABILITATED':'PROBE_BENEFIT');
+   assert.equal(o.learned.status,i===0?'UNOBSERVED':i===7?'RETAIN':'SUSPENDED');
+   if(probe)assert.equal(o.selected,false);
+  }
+  const saved=await h.checkpoint(),bad=structuredClone(saved.checkpoint.report);bad.history.find(e=>e.classification==='PROBE_NO_CREDIT').learned.status='RETAIN';assert.equal(replayLearningHistory(rehash(bad)),false);
+  await h.close();h=createRecurrentLocalLearning({...opts,checkpoint:saved.checkpoint,expectedCheckpointSha256:saved.checkpoint_sha256});assert.deepEqual(h.snapshot(),saved.checkpoint.report);assert.deepEqual(await h.readState(),saved.checkpoint.state);
+  await assert.rejects(h.authorize({}),/LEARNING_SUSPENDED/);
+ }finally{await h.close();}
 });
