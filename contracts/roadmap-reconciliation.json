@@ -1,14 +1,14 @@
 {
   "schema": "ikant-roadmap-reconciliation/1",
-  "base_head": "9c88043cf67dc6d78f19345ec3813f2cf0106781",
+  "base_head": "2299a055d64be5c975485f67874cad0281b415ef",
   "benchmark_blob": "740b5e90e348200d228ae031b55cdab79c9a7f3f",
   "candidate_blob": "740b5e90e348200d228ae031b55cdab79c9a7f3f",
   "source_status": "NO_SESSION_ROADMAP",
-  "origin": "Authorized OS/1.4 Host-first transplant of both qualified laboratory rounds; native history gate deferred to full-history PR CI.",
+  "origin": "Authorized CORA cognitive runtime transplant; current conversation provides a bounded slice, not a complete structured session roadmap. Preserve canonical benchmark.",
   "authority": "PROPOSAL_ONLY_NO_APPROVAL",
   "relay": "REQUIRED_NOT_ATTESTED",
-  "selected": "ONESHELL_OS14_HOST_FIRST",
-  "next_action": "Verify full-history voting PR CI on exact candidate; independently witness Host H0, branding, upload and ready-session operation.",
+  "selected": "ADAPTIVE_CONVERGENCE",
+  "next_action": "Verify exact-tree native CI, generated census and historical pins; then qualify ordinary EDU/MCP consumer without bypassing grants.",
   "session": null,
   "report": {
     "base_gaps": [
@@ -29,108 +29,83 @@
     {
       "id": "SESSION_UNAVAILABLE",
       "action": "KEEP_GAP",
-      "reason": "No complete structured session roadmap supplied; canonical order is not modified.",
-      "evidence": "Exact source and roadmap inventory, pinned merged PR121 and local candidate."
+      "reason": "The current task supplies a scoped cognitive transplant, not the complete machine-readable global/reticulum/local proposal.",
+      "evidence": "Canonical benchmark unchanged; exact base and candidate tree readbacks."
     }
   ],
   "source_decisions": [],
   "convergence_trace": {
     "schema": "ikant-roadmap-convergence-trace/1",
-    "base_head": "9c88043cf67dc6d78f19345ec3813f2cf0106781",
-    "previous_packet": "542b33632555ab2e0e75e021404c1d3e2eed6320",
+    "base_head": "2299a055d64be5c975485f67874cad0281b415ef",
+    "previous_packet": "e40b84f331724a666ddb8cc601a70494eef99061",
     "before_next": "ADAPTIVE_CONVERGENCE",
     "changes": [
       {
-        "path": ".github/workflows/recurrent-integral.yml",
-        "before": "100644 blob bba720ecd8c226d0e125e0bee544b056e55f5a00",
-        "after": "100644 blob 296fd49c6c4aaf8d03fa8b444e39c5fd7ca526d8"
-      },
-      {
         "path": "contracts/documentation-reader-dod.json",
-        "before": "100644 blob 7df1c11f527c34f3d41269288bdd0a437d3b050d",
-        "after": "100644 blob 9c5c635e4e116f4065c6678ffd87902794f37e69"
+        "before": "100644 blob 9c5c635e4e116f4065c6678ffd87902794f37e69",
+        "after": "100644 blob 5b96d43628b9168cff4b26be2e4fe2bbc78ab983"
       },
       {
         "path": "contracts/repository-simplification-decisions.json",
-        "before": "100644 blob d9aa1ffad2a3cdb9e576d07501d4138a47df110f",
-        "after": "100644 blob bd268d7f439f77f74cae71f0a7260536c71b92f8"
+        "before": "100644 blob bd268d7f439f77f74cae71f0a7260536c71b92f8",
+        "after": "100644 blob 64f8a9339c039825e047c387ed6ca939a115717c"
       },
       {
-        "path": "project/INSTALL_SESSION_CHAT.md",
-        "before": "100644 blob 4a0c59bd2672957f24e7dceef4382aedd1f0dd6d",
-        "after": "100644 blob 90f93fd1338b1a771faf198c60ae46c414a15d32"
+        "path": "docs/COGNITIVE_RESPONSIBILITIES.md",
+        "before": "100644 blob 2545aa48cbe7119f9248ee2c4506cc331067ba3a",
+        "after": "100644 blob 69f13a5edc6a919095ddc12ad2bd77cb9b643cb8"
       },
       {
-        "path": "project/ONESHELL_EPISTEMIC_LIBRARY.md",
-        "before": "100644 blob 462a9d38a9cefc1159a3ffee693920b38cbb6d40",
-        "after": "100644 blob 909c75277a141018a9b56d7c931e792c12176d89"
+        "path": "scripts/adaptive-local-adoption.mjs",
+        "before": "100644 blob a181dd94ade8d2a2b99fec443b27517979319056",
+        "after": "100644 blob b100a003dda84f939f0cb8ae260d10e862f47a7f"
       },
       {
-        "path": "project/ONESHELL_PRESENTATION.md",
-        "before": "100644 blob 5b7ab7dfa47adb3e20d8029877e71efc28b9c144",
-        "after": "100644 blob a3757329d1f1a1718759bd1659ee38b28ea3cdb6"
+        "path": "scripts/adaptive-recurrent-learning.mjs",
+        "before": "100644 blob efa57e0e0b3f9c06f22f3ddaa633ff8bf85b9085",
+        "after": "100644 blob 26944ccbf28eafca8f4e2581f9093ef258726263"
       },
       {
-        "path": "project/PROMPT.md",
-        "before": "100644 blob 2eeeea45d4982851521f4a590482a9178537433b",
-        "after": "100644 blob 091da57af4eb1175a354e0e7c4b85b37e0fa3885"
-      },
-      {
-        "path": "test/adaptive-strategy.test.mjs",
-        "before": "100644 blob 9591485eefff87fc4e9371560fa1662b0bde34b9",
-        "after": "100644 blob 70322761541368704891819c35bb7a8896dba84c"
-      },
-      {
-        "path": "test/adaptive-utility-measurement.test.mjs",
-        "before": "100644 blob 083f2052067cbbb5d25e280e54d328d8778f1d43",
-        "after": "100644 blob cb7bce8f9f39d6118e1ebba83d399bba2c0dbea9"
-      },
-      {
-        "path": "test/central-self-handoff-coherence.test.mjs",
-        "before": "100644 blob f9f1db8d5a6371357677e460248b22a377c8eb5e",
-        "after": "100644 blob 4a28cef7f25ded9b63d9875a936b843c0dee24e5"
-      },
-      {
-        "path": "test/handoff-link-live-contract.test.mjs",
-        "before": "100644 blob a13c906d97fb5275809fcc2d06f67f1a4e44f652",
-        "after": "100644 blob ab5b23b4f4e5968ad9a284d34b2568c89642bc29"
+        "path": "test/adaptive-recurrent-learning.test.mjs",
+        "before": "100644 blob 49d8d05b584a751df9152c3c671bca329d41f64e",
+        "after": "100644 blob 42e5b0c63ba04d7294a25baf2215ea5e36949f3f"
       },
       {
         "path": "test/repository-simplification-contract.test.mjs",
-        "before": "100644 blob 682c7575fcf24c5cfcc7bc95217471984780c879",
-        "after": "100644 blob b8c6cc18540722ced29871dd2b0fd950c97d3a42"
+        "before": "100644 blob b8c6cc18540722ced29871dd2b0fd950c97d3a42",
+        "after": "100644 blob 79ba262822007927bb36e41d4b70393c88ee7bf0"
       }
     ],
     "after_next": "ADAPTIVE_CONVERGENCE",
     "decision": "KEEP",
-    "intent": "Recover exact manual handoff and stable Host representation without changing runtime or consent.",
-    "before_assessment": "Two Host counterexamples after merged PR121; actual handoff metadata and canonical image present; Host failed to derive link or render brand.",
-    "after_assessment": "Integrated exact successor pins and executable finite reference oracles; additional partial enumeration and explicit empty URL falsifiers resolved. Full-history native CI and actual Host witness still required.",
-    "next_action": "Verify full-history voting PR CI on exact candidate; independently witness Host H0, branding, upload and ready-session operation.",
-    "rollback": "Revert scoped documents, exact successor tests and generated bindings together; restore prior Project sources explicitly; no turn replay.",
+    "intent": "Make the previously shadow-only qualified actual-turn value control recurrent learning within the existing local controller.",
+    "before_assessment": "The native laboratory refuted cosmetic novelty and expired-criterion credit. Candidate branch 947ee4e fails source census and roadmap CI; other independent obligations remain open.",
+    "after_assessment": "Exact two-owner candidate and eight-round native oracle materialized. Exact historical successor epoch and reader binding reconciled; full-history native check and census regeneration remain required. Ordinary EDU/MCP and independent value not admitted.",
+    "next_action": "Verify exact-tree native CI, generated census and historical pins; then qualify ordinary EDU/MCP consumer without bypassing grants.",
+    "rollback": "Revert scoped runtime, native oracle, historical successor and reader binding together; preserve predecessor checkpoint bytes and deny silent downgrade or grant transfer.",
     "falsifiers": [
       {
-        "hypothesis": "Valid complete metadata mandates the exact link independently of display.",
-        "counterexample": "Missing returned browser URL, unknown renderer, or unverified browser login suppresses link.",
-        "oracle": "Native verifiedArtifactLink and finite H0 laboratory model; actual Host witness pending.",
+        "hypothesis": "Repeated cosmetic graph changes must not rehabilitate a suspended strategy.",
+        "counterexample": "Three same-family aliases or changes solely in the base proof produce a false gain.",
+        "oracle": "Prior native three-controller comparison and qualified recurrence eight-round oracle; full-tree retest pending.",
         "status": "PASS_SCOPED"
       },
       {
-        "hypothesis": "Selection must reject incomplete and conflicting candidate enumeration.",
-        "counterexample": "A partial route contradicts a complete absence claim; an explicitly empty URL is supplied.",
-        "oracle": "Native test-only selection reference model and source lesion oracles; no Host execution claim.",
+        "hypothesis": "Legitimate distinct residual proof gains can restore eligibility, never permission.",
+        "counterexample": "Three genuinely distinct pertinent families fail to restore eligibility or transfer a grant.",
+        "oracle": "Prior native fresh-probe and downstream turn comparisons, explicit grant and restore witnesses.",
         "status": "PASS_SCOPED"
       },
       {
-        "hypothesis": "Prior runtime and historical source responsibilities remain unchanged.",
-        "counterexample": "Any native test fails or is incomplete on final tree.",
-        "oracle": "npm test, census and exact successor native oracles.",
+        "hypothesis": "Historical source transitions and native regression suite remain valid on the exact candidate.",
+        "counterexample": "Unexpected blob drift, forged epoch, stale generated census or stale roadmap packet survives.",
+        "oracle": "Full-history repository simplification, documentation, architecture census and roadmap CI.",
         "status": "NOT_RUN"
       },
       {
-        "hypothesis": "Actual Host can render verified compact identity and deliver the exact link.",
-        "counterexample": "Missing logo, missing link, divergent H0 layout or blocked activation.",
-        "oracle": "Independent installed ChatGPT desktop/mobile field witness.",
+        "hypothesis": "Ordinary product admission and independent natural value remain subject to separate proof.",
+        "counterexample": "A local qualified worker result is treated as an ordinary EDU/MCP or external acceptance.",
+        "oracle": "Independent consumer and operator witness pending.",
         "status": "BLOCKED_EXTERNAL"
       }
     ],
