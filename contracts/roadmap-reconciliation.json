@@ -68,7 +68,7 @@
       {
         "path": "contracts/repository-simplification-decisions.json",
         "before": "100644 blob bd268d7f439f77f74cae71f0a7260536c71b92f8",
-        "after": "100644 blob 390d84b7f1fe746c8f37240236d3e0f966eac6d0"
+        "after": "100644 blob 72a7b97f5850b0ffb080cd26040f997cae106136"
       },
       {
         "path": "contracts/surface-unification.json",
@@ -163,15 +163,20 @@
       {
         "path": "test/repository-simplification-contract.test.mjs",
         "before": "100644 blob b8c6cc18540722ced29871dd2b0fd950c97d3a42",
-        "after": "100644 blob a147d025bcb5f436390a017a4d82f46753f8ec82"
+        "after": "100644 blob 6c6aba865255c4fa545a04e3bbb5b87479f8ae76"
+      },
+      {
+        "path": "test/w2-bounded-fallback.test.mjs",
+        "before": "100644 blob 9c915c2f323ae21df2f9594b779b26d2729c3e76",
+        "after": "100644 blob 3fddc8d2d835a743dd6f4fe7121e0bdd2d7a2c60"
       }
     ],
     "after_next": "ADAPTIVE_CONVERGENCE",
     "decision": "KEEP",
     "intent": "Retain qualified local recurrence and reduce redundant synchronous predecision reads in the ordinary core, without changing answers, state, receipts, causal lesions or authority.",
     "before_assessment": "Prior qualified local transplant was green on 116 checks with 16 skipped. Direct productive substitution remains refuted.",
-    "after_assessment": "The exact two-owner local transplant passes native alias and fresh downstream scenarios. The ordinary qualified ingress already enables both controls; the matched local Chat/MCP oracle returns the same proof, and utility OFF removes it. Product superiority is not demonstrated; no automatic activation or external acceptance. Joint family reachability is now reused within the finite projection; 24576 cases match the prior exact projection and the independent matrix decision oracle, four physical semantic lesions killed and an equivalent rewrite preserved. Prior draft reports replay read-only; exact-source live restore remains denied. Full-profile productive advantage still not demonstrated. Matched eight-round native oracle now checks the full ordinary profile at every turn; all six ungranted probe deliveries omit the requested proof while the ordinary profile preserves it. Two separate six-turn trajectories also refute direct replacement, with full-profile 6/6 vs local delivered 3/6 and higher learner total pipeline CPU in each bounded fixture. Keep ordinary ingress unchanged; do not activate the learner as a substitute. Canonical node remains ADAPTIVE_CONVERGENCE (KEEP); the local productive-adoption hypothesis is refuted and must be replanned without changing the canonical benchmark. Ordinary-core scoped increment: 1344 paired complete native outcomes including seven matched denials; dense fixture read counts 12/12 to 2/1, all eight lesion evaluations retained. Physical graph, freshness, lifetime and economy falsifiers detected; equivalent guard reorder retained. Dense benchmark CPU improvement is scoped, empty-input CPU improvement not established. Authentic-history candidate CI and census pending. Cross-turn productive learning and comprehensive independent superiority remain open. The first remote revision job exposed a stale physical selector; locally reproduced and retargeted scope mutation to the extracted query, with all eleven native lesions killed and original source restored. Scientific posture reconciliation appends six functional axes and primary research references to the ontology while preserving historical Gold, declared limits and authority. Static source screen covers the observed 508-path inventory; dynamic and deployed consumer closure remains open. Constitution epoch, exposure, pin checks and physical posture falsifiers require exact-successor native execution.",
-    "next_action": "Verify exact-successor native CI, constitution epoch, exposed posture, and regenerated architecture census. Keep ordinary full-profile ingress and independent productive convergence as separate gates.",
+    "after_assessment": "The exact two-owner local transplant passes native alias and fresh downstream scenarios. The ordinary qualified ingress already enables both controls; the matched local Chat/MCP oracle returns the same proof, and utility OFF removes it. Product superiority is not demonstrated; no automatic activation or external acceptance. Joint family reachability is now reused within the finite projection; 24576 cases match the prior exact projection and the independent matrix decision oracle, four physical semantic lesions killed and an equivalent rewrite preserved. Prior draft reports replay read-only; exact-source live restore remains denied. Full-profile productive advantage still not demonstrated. Matched eight-round native oracle now checks the full ordinary profile at every turn; all six ungranted probe deliveries omit the requested proof while the ordinary profile preserves it. Two separate six-turn trajectories also refute direct replacement, with full-profile 6/6 vs local delivered 3/6 and higher learner total pipeline CPU in each bounded fixture. Keep ordinary ingress unchanged; do not activate the learner as a substitute. Canonical node remains ADAPTIVE_CONVERGENCE (KEEP); the local productive-adoption hypothesis is refuted and must be replanned without changing the canonical benchmark. Ordinary-core scoped increment: 1344 paired complete native outcomes including seven matched denials; dense fixture read counts 12/12 to 2/1, all eight lesion evaluations retained. Physical graph, freshness, lifetime and economy falsifiers detected; equivalent guard reorder retained. Dense benchmark CPU improvement is scoped, empty-input CPU improvement not established. Authentic-history candidate CI and census pending. Cross-turn productive learning and comprehensive independent superiority remain open. The first remote revision job exposed a stale physical selector; locally reproduced and retargeted scope mutation to the extracted query, with all eleven native lesions killed and original source restored. Scientific posture reconciliation appends six functional axes and primary research references to the ontology while preserving historical Gold, declared limits and authority. Static source screen covers the observed 508-path inventory; dynamic and deployed consumer closure remains open. Constitution epoch, exposure, pin checks and physical posture falsifiers require exact-successor native execution. Exact PR123 core and ontology blobs reconstructed on an authentic PR120 history: original W2 failed with the same digest observed on GitHub (6ca8806a4a7426d4a53e5899dc2d09bb76ad74407169ed13607d3fd473b290b8). The W2 oracle now checks each current receipt and rejects the historical constitution, then normalizes only the authorized comparison-copy constitution; all sixteen unchanged W2 goldens and the two denial tests pass locally. Both physical lesions (remove active constitution verification; omit historical projection) fail with their predicted assertion; restoration passes. Full exact-HEAD CI and generated census remain pending.",
+    "next_action": "Rerun exact PR123 HEAD full native and qualification gates, regenerate the architecture census from the authentic runner, then qualify remaining scientific posture consumers and independent productive benefit; no automatic release.",
     "rollback": "Revert the ordinary core and exact dependent source bindings together; preserve historical checkpoints and all prior authority boundaries.",
     "falsifiers": [
       {
@@ -227,6 +232,12 @@
         "counterexample": "Scientific overclaim, lost source reference, granted authority, altered inherited ontology, stale active binding or cross-epoch receipt acceptance survives.",
         "oracle": "Native cognitive documentation posture, physical mutation, MCP exposure, historical constitution and repository simplification tests.",
         "status": "NOT_RUN"
+      },
+      {
+        "hypothesis": "An additive constitutional epoch must preserve all original W2 semantics and reject cross-epoch receipt acceptance.",
+        "counterexample": "Omitting the historical comparison projection reproduces the exact golden mismatch; removing the live constitution check admits a stale receipt.",
+        "oracle": "Locally executed W2 3/3 tests, all 16 original hashes preserved, two physical lesions detected and restored on exact core/ontology blobs; full candidate CI pending.",
+        "status": "PASS_SCOPED"
       }
     ],
     "external": "BLOCKED_EXTERNAL",
