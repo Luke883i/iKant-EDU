@@ -142,7 +142,7 @@ Read this as a logical route through the **Session Chat** implementation, not a 
 
 ## Current capability map
 
-This map complements the [canonical 17-responsibility inventory](REFERENCE_GOLD_ATLAS.md); the stable claim identifiers below describe selected longitudinal behaviors, not additional Gold or autonomous agents. The [reader contract](../contracts/documentation-reader-dod.json) binds their implementations, tests, evidence and exact reviewed sources. A test name is not a runtime receipt. The adaptive controller is local research, not a product default or general cross-domain intelligence.
+This map complements the [canonical 17-responsibility inventory](REFERENCE_GOLD_ATLAS.md); the stable claim identifiers below describe selected longitudinal behaviors, not additional Gold or autonomous agents. The [reader contract](../contracts/documentation-reader-dod.json) binds their implementations, tests, evidence and exact reviewed sources. A test name is not a runtime receipt. The adaptive controller is local research, not a product default or general cross-domain intelligence. Explicit `qualified:true` with contextual recurrence admits only comparable, qualified actual-turn effects and fresh pertinent support, not cosmetic graph changes. It preserves delivered answers, veto history and explicit grant boundaries; migration is separately authorized and bound to the exact predecessor checkpoint. / La ricorrenza locale qualificata apprende soltanto da effetti effettivi comparabili e supporto pertinente nuovo; conserva risposta, veti e concessioni esplicite. Non è attiva nei turni ordinari EDU/MCP.
 
 | Claim | Observable value (EN) | Valore osservabile (IT) | Source owner | Scope | Evidence | Native oracle |
 | --- | --- | --- | --- | --- | --- | --- |

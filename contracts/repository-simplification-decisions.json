@@ -5883,5 +5883,48 @@
       }
     ],
     "rollback": "Revert scoped OS/1.4 document and verifier successor changes; restore prior Project sources explicitly, never replay a turn."
+  },
+  "qualified_cognitive_value_source_transitions": {
+    "schema": "ikant-qualified-cognitive-value-source-transitions/1",
+    "source_base_sha": "2299a055d64be5c975485f67874cad0281b415ef",
+    "external_release": "BLOCKED_EXTERNAL",
+    "files": [
+      {
+        "path": "scripts/adaptive-local-adoption.mjs",
+        "baseline_blob_sha": null,
+        "previous_active_blob_sha": "a181dd94ade8d2a2b99fec443b27517979319056",
+        "allowed_blob_sha": "b100a003dda84f939f0cb8ae260d10e862f47a7f",
+        "reason": "Qualify the actual postcommit native worker result; no grant or public product route added."
+      },
+      {
+        "path": "scripts/adaptive-recurrent-learning.mjs",
+        "baseline_blob_sha": null,
+        "previous_active_blob_sha": "efa57e0e0b3f9c06f22f3ddaa633ff8bf85b9085",
+        "allowed_blob_sha": "26944ccbf28eafca8f4e2581f9093ef258726263",
+        "reason": "Use pertinent joint proof/decision novelty, qualified recurrence and explicit predecessor checkpoint migration; preserve historical veto and consent."
+      },
+      {
+        "path": "test/adaptive-recurrent-learning.test.mjs",
+        "baseline_blob_sha": null,
+        "previous_active_blob_sha": "49d8d05b584a751df9152c3c671bca329d41f64e",
+        "allowed_blob_sha": "42e5b0c63ba04d7294a25baf2215ea5e36949f3f",
+        "reason": "Native eight-round qualified recurrence oracle; historical lesion selectors retained with actual intended effect."
+      },
+      {
+        "path": "docs/COGNITIVE_RESPONSIBILITIES.md",
+        "baseline_blob_sha": null,
+        "previous_active_blob_sha": "2545aa48cbe7119f9248ee2c4506cc331067ba3a",
+        "allowed_blob_sha": "69f13a5edc6a919095ddc12ad2bd77cb9b643cb8",
+        "reason": "Document the explicit qualified local route and the still-open ordinary product adoption boundary."
+      },
+      {
+        "path": "contracts/documentation-reader-dod.json",
+        "baseline_blob_sha": "1f3b002850623a6ffd7561f7c8c90b96d4bb216a",
+        "previous_active_blob_sha": "9c5c635e4e116f4065c6678ffd87902794f37e69",
+        "allowed_blob_sha": "5b96d43628b9168cff4b26be2e4fe2bbc78ab983",
+        "reason": "Rebind the existing semantic reader claims and bilingual projection to the exact successors, without promoting external acceptance."
+      }
+    ],
+    "rollback": "Revert the exact candidate and its consumer bindings together; preserve historical checkpoint bytes and deny silent downgrade or grant transfer."
   }
 }
