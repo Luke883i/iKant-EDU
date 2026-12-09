@@ -200,7 +200,10 @@ jobs:
             const methodPrior=governanceRow?.allowed_blob_sha??governancePrior,method=require('./contracts/repository-simplification-decisions.json').method_effect_source_transitions,methodRows=method.files.filter(x=>x.path===path);
             a.equal(method.schema,'ikant-method-effect-source-transitions/1');a.equal(method.source_base_sha,'a4220342d9d841fa7c08e45fa7521c7a49772e0d');a.equal(method.external_release,'BLOCKED_EXTERNAL');a.ok(methodRows.length<=1,path);const methodRow=methodRows[0];
             if(methodRow){a.equal(methodRow.previous_active_blob_sha,methodPrior,path);a.equal(cp.execFileSync('git',['rev-parse',method.source_base_sha+':'+path],{encoding:'utf8'}).trim(),methodPrior,path);}
-            a.equal(cp.execFileSync('git',['hash-object',path],{encoding:'utf8'}).trim(),methodRow?.allowed_blob_sha??methodPrior,path);
+            const classPrior=methodRow?.allowed_blob_sha??methodPrior,classes=require('./contracts/repository-simplification-decisions.json').deductive_class_source_transitions,classRows=classes.files.filter(x=>x.path===path);
+            a.equal(classes.schema,'ikant-deductive-class-source-transitions/1');a.equal(classes.source_base_sha,'e3ccecaeaff898038b86e8e1bad54494a9c4cc21');a.equal(classes.external_release,'BLOCKED_EXTERNAL');a.ok(classRows.length<=1,path);const classRow=classRows[0];
+            if(classRow){a.equal(classRow.previous_active_blob_sha,classPrior,path);a.equal(cp.execFileSync('git',['rev-parse',classes.source_base_sha+':'+path],{encoding:'utf8'}).trim(),classPrior,path);}
+            a.equal(cp.execFileSync('git',['hash-object',path],{encoding:'utf8'}).trim(),classRow?.allowed_blob_sha??classPrior,path);
           }
           for(const row of require('./contracts/repository-simplification-decisions.json').cognitive_utility_source_transitions.files)a.equal(cp.execFileSync('git',['rev-parse',u.base+':'+row.path],{encoding:'utf8'}).trim(),row.previous_active_blob_sha,row.path);
           a.match(require('node:fs').readFileSync('project/INSTALL_SESSION_CHAT.md','utf8'),/IKANT_COGNITIVE_UTILITY_MODE=ON/);

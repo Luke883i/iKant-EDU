@@ -41,7 +41,15 @@ export function expressionDisposition(text,style='WARM_PRECISE'){
   if(style==='CAREFUL_ATTENTION'||/\b(?:paura|ansia|panico|panic|afraid|distress|suicid\w*|self[- ]harm|overwhelmed|grieving|grief|in lutto|sopraffatt[oa]|disperat[oa]|non ce la faccio|cannot cope|can't cope|can’t cope)\b/u.test(t))return 'CARE';
   return style==='WARM_PRECISE'&&critiqueRequestLanguage(text)!==null?'CRITIQUE':'NEUTRAL';
 }
-const nounStem = x => reflectiveWord(x).replace(/(?:i|e|o|a)$/u,'');
+// Match only the bounded asserted gender/number forms, not bare stems.
+// Unknown inflections abstain: e.g. porti/porta and porte/porto are distinct.
+function boundedClassMatch(plural,singular,quantifier,article){
+  const p=reflectiveWord(plural),s=reflectiveWord(singular),feminine=quantifier==='tutte';
+  if((article==='una')!==feminine)return false;
+  if(p===s)return true;
+  const ending=s.at(-1),suffix=feminine?(ending==='a'?'e':ending==='e'?'i':null):(['o','e'].includes(ending)?'i':null);
+  return suffix!==null&&p===s.slice(0,-1)+suffix;
+}
 // Only derive a singular form when the bounded grammar can justify it.
 // An unfamiliar plural must not become a fabricated Italian word.
 function singularPredicate(word){
@@ -55,10 +63,11 @@ function singularPredicate(word){
 // A conclusion request is optional; unknown continuations abstain.
 function boundedDeduction(text){
   const current=text.normalize('NFC').trim();
-  const pair=/^(?:tutti|tutte)\s+(?:(?:i|le|gli)\s+)?([\p{L}]+)\s+sono\s+([\p{L}]+)\s*[.;]\s*([\p{Lu}][\p{L}]+)\s+(?:è|e')\s+un[ao]?\s+([\p{L}]+)(?:\s+e\s+un[ao]?\s+([\p{L}]+))?(?:\s*[.;]\s*|$)([\s\S]*)$/u.exec(current.replace(/^[Tt]utt[ie]/u,m=>m.toLowerCase()));
-  if(!pair||![pair[4],pair[5]].filter(Boolean).some(word=>nounStem(pair[1])===nounStem(word)))return null;
-  if(pair[6]&&!/^(?:che cosa|cosa|quale conclusione|quale conseguenza(?: logica)?)\s+(?:(?:puoi\s+)?dedu\p{L}*|(?:si\s+)?infer\p{L}*|(?:ne )?segue(?: necessariamente)?)\s*\?$/iu.test(pair[6]))return null;
-  const universe=[null,pair[1],pair[2]],individual=[null,pair[3],pair[4]];
+  const pair=/^(tutti|tutte)\s+(?:(i|le|gli)\s+)?([\p{L}]+)\s+sono\s+([\p{L}]+)\s*[.;]\s*([\p{Lu}][\p{L}]+)\s+(?:è|e')\s+(un[ao]?)\s+([\p{L}]+)(?:\s+e\s+(un[ao]?)\s+([\p{L}]+))?(?:\s*[.;]\s*|$)([\s\S]*)$/u.exec(current.replace(/^[Tt]utt[ie]/u,m=>m.toLowerCase()));
+  if(!pair||(pair[2]&&(pair[2]==='le')!==(pair[1]==='tutte')))return null;
+  if(!boundedClassMatch(pair[3],pair[7],pair[1],pair[6])&&!(pair[9]&&boundedClassMatch(pair[3],pair[9],pair[1],pair[8])))return null;
+  if(pair[10]&&!/^(?:che cosa|cosa|quale conclusione|quale conseguenza(?: logica)?)\s+(?:(?:puoi\s+)?dedu\p{L}*|(?:si\s+)?infer\p{L}*|(?:ne )?segue(?: necessariamente)?)\s*\?$/iu.test(pair[10]))return null;
+  const universe=[null,pair[3],pair[4]],individual=[null,pair[5],pair[7]];
   const predicate=singularPredicate(universe[2]);
   if(!predicate)return null;
   return {kind:'DEDUCTION_FROM_USER_PREMISES',subject:individual[1],predicate:predicate.word,article:predicate.article,

@@ -1,14 +1,14 @@
 {
   "schema": "ikant-roadmap-reconciliation/1",
-  "base_head": "a4220342d9d841fa7c08e45fa7521c7a49772e0d",
-  "benchmark_blob": "fa866acfcb5b3ddbdc316faca9467422206975b9",
+  "base_head": "e3ccecaeaff898038b86e8e1bad54494a9c4cc21",
+  "benchmark_blob": "1b85f2084a78ff4e7caa8848ac7d75aa8e521314",
   "candidate_blob": "1b85f2084a78ff4e7caa8848ac7d75aa8e521314",
   "source_status": "SESSION_PROPOSAL_REPORTED",
-  "origin": "User-authorized next F05 slice, continuing the earlier candidate; only explicitly discussed statuses and global first-open are transcribed.",
+  "origin": "User-authorized F05 hardening after authentic PR129 merge. Closure requires all inherited AND obligations; no historical or external gate waived.",
   "authority": "PROPOSAL_ONLY_NO_APPROVAL",
   "relay": "REQUIRED_NOT_ATTESTED",
-  "selected": "F04 reviewed exit and F05.02 bounded method with explicit source epoch",
-  "next_action": "Qualify exact candidate on authentic native CI, then continue F05.01 causal inventory; F05.03-06 and independent acceptance remain open.",
+  "selected": "F05 bounded deduction hardening and exact ordered method continuity",
+  "next_action": "Qualify exact final PR130 CI and request owner review of scoped development stop; carry all canonical residuals unchanged and allow only read-only F06 preparation.",
   "session": {
     "global": [],
     "reticulum": [
@@ -116,10 +116,10 @@
       {
         "id": "DIFF:LOCAL:F04",
         "fields": [
+          "closure",
           "covers",
           "exit",
           "needs",
-          "status",
           "title"
         ]
       },
@@ -279,390 +279,439 @@
         ]
       }
     ],
-    "source_changes": [
-      "$.roadmap_alignment.convergence.active_route.phases"
-    ]
+    "source_changes": []
   },
   "dispositions": [
     {
       "id": "DIFF:LOCAL:F04",
       "action": "KEEP_GAP",
-      "reason": "Untranscribed session details remain gaps; canonical obligations are not removed.",
-      "evidence": "Prior F05 candidate and exact merged PR128 source."
+      "reason": "The session proposal is partial; canonical obligations remain unchanged until qualified evidence.",
+      "evidence": "Exact merged PR129 and bounded native semantic laboratory."
     },
     {
       "id": "DIFF:LOCAL:F05",
       "action": "KEEP_GAP",
-      "reason": "Untranscribed session details remain gaps; canonical obligations are not removed.",
-      "evidence": "Prior F05 candidate and exact merged PR128 source."
+      "reason": "The session proposal is partial; canonical obligations remain unchanged until qualified evidence.",
+      "evidence": "Exact merged PR129 and bounded native semantic laboratory."
     },
     {
       "id": "DIFF:LOCAL:F06",
       "action": "KEEP_GAP",
-      "reason": "Untranscribed session details remain gaps; canonical obligations are not removed.",
-      "evidence": "Prior F05 candidate and exact merged PR128 source."
+      "reason": "The session proposal is partial; canonical obligations remain unchanged until qualified evidence.",
+      "evidence": "Exact merged PR129 and bounded native semantic laboratory."
     },
     {
       "id": "DIFF:LOCAL:F07",
       "action": "KEEP_GAP",
-      "reason": "Untranscribed session details remain gaps; canonical obligations are not removed.",
-      "evidence": "Prior F05 candidate and exact merged PR128 source."
+      "reason": "The session proposal is partial; canonical obligations remain unchanged until qualified evidence.",
+      "evidence": "Exact merged PR129 and bounded native semantic laboratory."
     },
     {
       "id": "DIFF:LOCAL:F08",
       "action": "KEEP_GAP",
-      "reason": "Untranscribed session details remain gaps; canonical obligations are not removed.",
-      "evidence": "Prior F05 candidate and exact merged PR128 source."
+      "reason": "The session proposal is partial; canonical obligations remain unchanged until qualified evidence.",
+      "evidence": "Exact merged PR129 and bounded native semantic laboratory."
     },
     {
       "id": "DIFF:RETICULUM:GLOBAL_STOP",
       "action": "KEEP_GAP",
-      "reason": "Untranscribed session details remain gaps; canonical obligations are not removed.",
-      "evidence": "Prior F05 candidate and exact merged PR128 source."
+      "reason": "The session proposal is partial; canonical obligations remain unchanged until qualified evidence.",
+      "evidence": "Exact merged PR129 and bounded native semantic laboratory."
     },
     {
       "id": "REPO_ONLY:GLOBAL:K0",
       "action": "KEEP_GAP",
-      "reason": "Untranscribed session details remain gaps; canonical obligations are not removed.",
-      "evidence": "Prior F05 candidate and exact merged PR128 source."
+      "reason": "The session proposal is partial; canonical obligations remain unchanged until qualified evidence.",
+      "evidence": "Exact merged PR129 and bounded native semantic laboratory."
     },
     {
       "id": "REPO_ONLY:GLOBAL:K1",
       "action": "KEEP_GAP",
-      "reason": "Untranscribed session details remain gaps; canonical obligations are not removed.",
-      "evidence": "Prior F05 candidate and exact merged PR128 source."
+      "reason": "The session proposal is partial; canonical obligations remain unchanged until qualified evidence.",
+      "evidence": "Exact merged PR129 and bounded native semantic laboratory."
     },
     {
       "id": "REPO_ONLY:GLOBAL:K2",
       "action": "KEEP_GAP",
-      "reason": "Untranscribed session details remain gaps; canonical obligations are not removed.",
-      "evidence": "Prior F05 candidate and exact merged PR128 source."
+      "reason": "The session proposal is partial; canonical obligations remain unchanged until qualified evidence.",
+      "evidence": "Exact merged PR129 and bounded native semantic laboratory."
     },
     {
       "id": "REPO_ONLY:GLOBAL:K3",
       "action": "KEEP_GAP",
-      "reason": "Untranscribed session details remain gaps; canonical obligations are not removed.",
-      "evidence": "Prior F05 candidate and exact merged PR128 source."
+      "reason": "The session proposal is partial; canonical obligations remain unchanged until qualified evidence.",
+      "evidence": "Exact merged PR129 and bounded native semantic laboratory."
     },
     {
       "id": "REPO_ONLY:GLOBAL:K4",
       "action": "KEEP_GAP",
-      "reason": "Untranscribed session details remain gaps; canonical obligations are not removed.",
-      "evidence": "Prior F05 candidate and exact merged PR128 source."
+      "reason": "The session proposal is partial; canonical obligations remain unchanged until qualified evidence.",
+      "evidence": "Exact merged PR129 and bounded native semantic laboratory."
     },
     {
       "id": "REPO_ONLY:GLOBAL:K5",
       "action": "KEEP_GAP",
-      "reason": "Untranscribed session details remain gaps; canonical obligations are not removed.",
-      "evidence": "Prior F05 candidate and exact merged PR128 source."
+      "reason": "The session proposal is partial; canonical obligations remain unchanged until qualified evidence.",
+      "evidence": "Exact merged PR129 and bounded native semantic laboratory."
     },
     {
       "id": "REPO_ONLY:LOCAL:F00",
       "action": "KEEP_GAP",
-      "reason": "Untranscribed session details remain gaps; canonical obligations are not removed.",
-      "evidence": "Prior F05 candidate and exact merged PR128 source."
+      "reason": "The session proposal is partial; canonical obligations remain unchanged until qualified evidence.",
+      "evidence": "Exact merged PR129 and bounded native semantic laboratory."
     },
     {
       "id": "REPO_ONLY:LOCAL:F01",
       "action": "KEEP_GAP",
-      "reason": "Untranscribed session details remain gaps; canonical obligations are not removed.",
-      "evidence": "Prior F05 candidate and exact merged PR128 source."
+      "reason": "The session proposal is partial; canonical obligations remain unchanged until qualified evidence.",
+      "evidence": "Exact merged PR129 and bounded native semantic laboratory."
     },
     {
       "id": "REPO_ONLY:LOCAL:F02",
       "action": "KEEP_GAP",
-      "reason": "Untranscribed session details remain gaps; canonical obligations are not removed.",
-      "evidence": "Prior F05 candidate and exact merged PR128 source."
+      "reason": "The session proposal is partial; canonical obligations remain unchanged until qualified evidence.",
+      "evidence": "Exact merged PR129 and bounded native semantic laboratory."
     },
     {
       "id": "REPO_ONLY:LOCAL:F03",
       "action": "KEEP_GAP",
-      "reason": "Untranscribed session details remain gaps; canonical obligations are not removed.",
-      "evidence": "Prior F05 candidate and exact merged PR128 source."
+      "reason": "The session proposal is partial; canonical obligations remain unchanged until qualified evidence.",
+      "evidence": "Exact merged PR129 and bounded native semantic laboratory."
     },
     {
       "id": "REPO_ONLY:RETICULUM:AUDIT4",
       "action": "KEEP_GAP",
-      "reason": "Untranscribed session details remain gaps; canonical obligations are not removed.",
-      "evidence": "Prior F05 candidate and exact merged PR128 source."
+      "reason": "The session proposal is partial; canonical obligations remain unchanged until qualified evidence.",
+      "evidence": "Exact merged PR129 and bounded native semantic laboratory."
     },
     {
       "id": "REPO_ONLY:RETICULUM:CONVERGENCE_DETAIL",
       "action": "KEEP_GAP",
-      "reason": "Untranscribed session details remain gaps; canonical obligations are not removed.",
-      "evidence": "Prior F05 candidate and exact merged PR128 source."
+      "reason": "The session proposal is partial; canonical obligations remain unchanged until qualified evidence.",
+      "evidence": "Exact merged PR129 and bounded native semantic laboratory."
     },
     {
       "id": "REPO_ONLY:RETICULUM:LOCAL_DEFERRED",
       "action": "KEEP_GAP",
-      "reason": "Untranscribed session details remain gaps; canonical obligations are not removed.",
-      "evidence": "Prior F05 candidate and exact merged PR128 source."
+      "reason": "The session proposal is partial; canonical obligations remain unchanged until qualified evidence.",
+      "evidence": "Exact merged PR129 and bounded native semantic laboratory."
     },
     {
       "id": "REPO_ONLY:RETICULUM:OPERATIONAL_ENTRY",
       "action": "KEEP_GAP",
-      "reason": "Untranscribed session details remain gaps; canonical obligations are not removed.",
-      "evidence": "Prior F05 candidate and exact merged PR128 source."
+      "reason": "The session proposal is partial; canonical obligations remain unchanged until qualified evidence.",
+      "evidence": "Exact merged PR129 and bounded native semantic laboratory."
     },
     {
       "id": "REPO_ONLY:RETICULUM:SOURCE_ORACLES",
       "action": "KEEP_GAP",
-      "reason": "Untranscribed session details remain gaps; canonical obligations are not removed.",
-      "evidence": "Prior F05 candidate and exact merged PR128 source."
+      "reason": "The session proposal is partial; canonical obligations remain unchanged until qualified evidence.",
+      "evidence": "Exact merged PR129 and bounded native semantic laboratory."
     },
     {
       "id": "REPO_ONLY:RETICULUM:TYPED_AND",
       "action": "KEEP_GAP",
-      "reason": "Untranscribed session details remain gaps; canonical obligations are not removed.",
-      "evidence": "Prior F05 candidate and exact merged PR128 source."
+      "reason": "The session proposal is partial; canonical obligations remain unchanged until qualified evidence.",
+      "evidence": "Exact merged PR129 and bounded native semantic laboratory."
     }
   ],
-  "source_decisions": [
-    {
-      "path": "$.roadmap_alignment.convergence.active_route.phases",
-      "reason": "Bind reviewed F04 closure to the exact merged candidate and select F05 without closing inherited acceptance.",
-      "evidence": "PR128 merge a4220342; candidate 239bd855; native run 48323416197."
-    }
-  ],
+  "source_decisions": [],
   "convergence_trace": {
     "schema": "ikant-roadmap-convergence-trace/1",
-    "base_head": "a4220342d9d841fa7c08e45fa7521c7a49772e0d",
-    "previous_packet": "8e099f17787e26a40323ce2a76afa1771a1bfae9",
-    "before_next": "F04",
+    "base_head": "e3ccecaeaff898038b86e8e1bad54494a9c4cc21",
+    "previous_packet": "6ebce2426c2704577d660a4dcf4e240ea2474df8",
+    "before_next": "F05",
+    "after_next": "F05",
+    "decision": "KEEP",
     "changes": [
       {
         "path": ".github/workflows/recurrent-integral.yml",
-        "before": "100644 blob 4e23d18b4e89d3fdea7f1af0e2547a289b59cc07",
-        "after": "100644 blob ee8624caeac01d2c84980825948d42fb741c298d"
-      },
-      {
-        "path": "AGENTS.md",
-        "before": "100644 blob 007a12ae2a893b9e150b06842c06e91c68d08379",
-        "after": "100644 blob fe5b205c2428e1c0a8b817ca9cb6474078dc4ab4"
-      },
-      {
-        "path": "contracts/canonical-roadmap.json",
-        "before": "100644 blob fa866acfcb5b3ddbdc316faca9467422206975b9",
-        "after": "100644 blob 1b85f2084a78ff4e7caa8848ac7d75aa8e521314"
+        "before": "100644 blob ee8624caeac01d2c84980825948d42fb741c298d",
+        "after": "100644 blob 58cb9069d1a2db58a3bd8d7c6efb6645e494492e"
       },
       {
         "path": "contracts/documentation-reader-dod.json",
-        "before": "100644 blob fdf66edeefb92c4e0b6c6771869912be04858ca6",
-        "after": "100644 blob be356251d21f2f082d6fab8469dabc2db4145e3f"
-      },
-      {
-        "path": "contracts/knowledge-triangle.json",
-        "before": "100644 blob a2bb86410c99f37b2026fe3473cd4b80bd23e113",
-        "after": "100644 blob d65e554f711f30d43211ba1b6201ad4efcaee3e8"
+        "before": "100644 blob be356251d21f2f082d6fab8469dabc2db4145e3f",
+        "after": "100644 blob 061ac786f26c53f602c068bba1041e32c0a08294"
       },
       {
         "path": "contracts/repository-simplification-decisions.json",
-        "before": "100644 blob f993d83031e277805aef9f3a7af420fb0962a37c",
-        "after": "100644 blob 606b8b6f08c9101205acd7f66a353f30f5df91c8"
+        "before": "100644 blob 606b8b6f08c9101205acd7f66a353f30f5df91c8",
+        "after": "100644 blob cfd1e0cd6776a7f77fd9146ce04a44b982ee6ed4"
       },
       {
         "path": "docs/COGNITIVE_RESPONSIBILITIES.md",
-        "before": "100644 blob 13ee8ace2e7173743bdb13a09ee5ec9f1cd25f1f",
-        "after": "100644 blob 9a78d1dc8097a3b6d60af3151dc1e8b800ac6886"
-      },
-      {
-        "path": "docs/ROADMAP.md",
-        "before": "100644 blob e570e2b318e53f4d79cce8aa58a3f420e72a70ba",
-        "after": "100644 blob f724c522bb6f81b48a8c4b9d3dd476067b3d90a2"
+        "before": "100644 blob 9a78d1dc8097a3b6d60af3151dc1e8b800ac6886",
+        "after": "100644 blob 844f3d55664579f83d674bc83fbd7dd8ba9dcd5e"
       },
       {
         "path": "scripts/adaptive-local-adoption.mjs",
-        "before": "100644 blob ffcf9da06da1844794586faf98967ceffb9b7c69",
-        "after": "100644 blob 3ff1112a2d092c3d6ef0ebf3e5ab5b4c79e617f2"
+        "before": "100644 blob 3ff1112a2d092c3d6ef0ebf3e5ab5b4c79e617f2",
+        "after": "100644 blob 657812f64b8705163b34583f11cf782db5d7543a"
       },
       {
         "path": "scripts/adaptive-recurrent-learning.mjs",
-        "before": "100644 blob 5ece82f2b412f5238649bbb688c63064676512fb",
-        "after": "100644 blob ceb9d1903da2089fe419cf825b765482614360a3"
+        "before": "100644 blob ceb9d1903da2089fe419cf825b765482614360a3",
+        "after": "100644 blob 799fb37c42e931765a865a518f6ddc0c4c2bd02c"
       },
       {
-        "path": "scripts/canonical-roadmap-mutants.mjs",
-        "before": "100644 blob 7860cc19c5ec5a99eef6758e4af036cc9686746d",
-        "after": "100644 blob d852773b1748ec2a09ddb7bc78e407edf2845776"
+        "path": "scripts/f05-contraction-baseline.mjs",
+        "before": null,
+        "after": "100644 blob b8340e0f0bbfae94cf3e419428e9ef10ae2dd399"
       },
       {
-        "path": "scripts/decision-control-contract-check.mjs",
-        "before": "100644 blob 6a2044bef42e406b1a0d1de332b1d021754d0c49",
-        "after": "100644 blob 23d047c368ec878e797d655c1e07140a18e4fe11"
+        "path": "scripts/f05-longitudinal-lab.mjs",
+        "before": null,
+        "after": "100644 blob 16039a1927e334c21c314f934b44e265d5b87bf8"
       },
       {
-        "path": "scripts/recurrent-integral-completion.mjs",
-        "before": "100644 blob 6c6e0957d34d179b0f1e33bc8dca917ea973476f",
-        "after": "100644 blob 81ddc5f082ed1018100d7e91cba3c4f86d1382f5"
-      },
-      {
-        "path": "scripts/roadmap-alignment.mjs",
-        "before": "100644 blob f8536fd6dc7ad3d5ff1b402f594ea46ff3871add",
-        "after": "100644 blob 8974ecc1601393fdb286fb28cce683581baf7525"
+        "path": "scripts/semantic-method-campaign.mjs",
+        "before": null,
+        "after": "100644 blob fea291aebb33781d1439adbc2c8c61f8c8d8efaf"
       },
       {
         "path": "src/cognitive-backlog.mjs",
-        "before": "100644 blob 59576a39279d7c862ac77069d3c8eafe4f8edbde",
-        "after": "100644 blob 44247eec4a1ec8a2348589119acc82c2bf1d9c32"
-      },
-      {
-        "path": "src/core.mjs",
-        "before": "100644 blob 555deef20ad39c606d59c05eb9f3e32391e1b7c9",
-        "after": "100644 blob 9c36652c24e30b373039dba74a9dc36714de30e6"
+        "before": "100644 blob 44247eec4a1ec8a2348589119acc82c2bf1d9c32",
+        "after": "100644 blob 21bbe9ce692a40506ee317ca7f524ace6119ae8b"
       },
       {
         "path": "src/faculties.mjs",
-        "before": "100644 blob 92cc2746cabe00ca63a63a416311d8c215191bed",
-        "after": "100644 blob 85e48418e2c87d88b1e7340f8a42ac9386ae9f65"
+        "before": "100644 blob 85e48418e2c87d88b1e7340f8a42ac9386ae9f65",
+        "after": "100644 blob bb1ffdef6d3c9709afda0e689bb9a823f8a6e070"
       },
       {
         "path": "test/adaptive-recurrent-learning.test.mjs",
-        "before": "100644 blob 60a798e38c68a377eb6a274ac0da36cbc6b5d9c0",
-        "after": "100644 blob 4996b101377bdce6a640bb6e892bf252bbe01523"
+        "before": "100644 blob 4996b101377bdce6a640bb6e892bf252bbe01523",
+        "after": "100644 blob 28c398cf40b6a9b0ede9eb8fa088728b9f8f20e0"
       },
       {
         "path": "test/adaptive-strategy.test.mjs",
-        "before": "100644 blob 4926e46f62c6df79b01c92d19918fb15c5c7ff54",
-        "after": "100644 blob 506457dc092218e6deb94b694ff5c7da02bc48a4"
+        "before": "100644 blob 506457dc092218e6deb94b694ff5c7da02bc48a4",
+        "after": "100644 blob 98fab05f835066d44dea49b790ed96360895e66e"
       },
       {
         "path": "test/adaptive-utility-measurement.test.mjs",
-        "before": "100644 blob ced9eb0c7e72aba80ba083f3ef13a3005d70c098",
-        "after": "100644 blob facd213bd194e1ffb144bc53ebc5855789be6cb7"
+        "before": "100644 blob facd213bd194e1ffb144bc53ebc5855789be6cb7",
+        "after": "100644 blob a040f3464eb36581782f7bc8bfc90e933edc84fd"
       },
       {
-        "path": "test/canonical-roadmap.test.mjs",
-        "before": "100644 blob 7972cdd9ff6dbb085439378b7c22d0b930a8954b",
-        "after": "100644 blob 5fb7cfdd4f1c3be12647d9bba8f8330f27ceccff"
+        "path": "test/constitutional-integrity.test.mjs",
+        "before": "100644 blob 9a2778fd9fa10f5f68bde9ea806080a9657f0ee8",
+        "after": "100644 blob 6aa99db437fd4552ae9320df22df514d2fa75778"
       },
       {
-        "path": "test/complete-cognition.test.mjs",
-        "before": "100644 blob 478095c4c420f5b954695faea4e310a226a705dc",
-        "after": "100644 blob e0bfa7d5b238ec9614f287a88af461ac8f00410d"
-      },
-      {
-        "path": "test/decision-control-contract.test.mjs",
-        "before": "100644 blob 52a700002c67a9b92412260be366b133aef51a51",
-        "after": "100644 blob d55aa7db123dee79cdbf8f9ebb7884e342fb8de4"
-      },
-      {
-        "path": "test/documentation-reticulum.test.mjs",
-        "before": "100644 blob d756a78612af80a23ae5c7d86edab548adc3a818",
-        "after": "100644 blob db53df27bd781f092e8857f563b65fcb31d12587"
+        "path": "test/f05-longitudinal-lab.test.mjs",
+        "before": null,
+        "after": "100644 blob 803479fabb9ef5c9857e012279ed6be6d65904c6"
       },
       {
         "path": "test/falsify.mjs",
-        "before": "100644 blob 9038b547f383fd715a3000e1c51e13c2b2bdf127",
-        "after": "100644 blob 0539f1ad104127de1a35bc4c1296c19f3e6d7d3d"
+        "before": "100644 blob 0539f1ad104127de1a35bc4c1296c19f3e6d7d3d",
+        "after": "100644 blob 2b14d88e1213642e1236996f47b07b85668238a1"
       },
       {
         "path": "test/functional-access.test.mjs",
-        "before": "100644 blob 5781cb36c51f8fb671ed0e813030c6ae5ffe8263",
-        "after": "100644 blob e7548c0014165305213e97c34ae6db17c8ddc28d"
+        "before": "100644 blob e7548c0014165305213e97c34ae6db17c8ddc28d",
+        "after": "100644 blob f35d97c0f8eb96f595fbda8e2d9a0c83307c17ff"
       },
       {
         "path": "test/repository-simplification-contract.test.mjs",
-        "before": "100644 blob fb3d5b52b93e997b0391351e13c4eca84c94f030",
-        "after": "100644 blob 95bc7a007a22f6309aaf4e10380b49e51384cd85"
-      },
-      {
-        "path": "test/roadmap-alignment.test.mjs",
-        "before": "100644 blob 1eae8ddf23954fd2c7a939721ff1e2e3e0a29f7a",
-        "after": "100644 blob ab680807cf19985ee588d2f5cbd5bafb4ffdab56"
-      },
-      {
-        "path": "test/roadmap-continuation.test.mjs",
-        "before": "100644 blob 16dfef69313892423be2c5f5bfa2d95a6b158767",
-        "after": "100644 blob 78b19466fbc5d7078c2c7452ae6faefc8fb55716"
+        "before": "100644 blob 95bc7a007a22f6309aaf4e10380b49e51384cd85",
+        "after": "100644 blob 0210cdb4fe1c68c6afd8e80e831dfe7f141b5b36"
       },
       {
         "path": "test/surface-unification.test.mjs",
-        "before": "100644 blob 25addbaf4c37e97cb466b91a390bd802cac4ce18",
-        "after": "100644 blob 848e7572e44ede3e171140346ae3bd7773f21f28"
+        "before": "100644 blob 848e7572e44ede3e171140346ae3bd7773f21f28",
+        "after": "100644 blob a04527cf293f0061f3cf257ce4341ec10df7ff66"
       }
     ],
-    "after_next": "F05",
-    "decision": "ADVANCE",
-    "intent": "Close the reviewed F04 governance phase and qualify a bounded method effect and explicit source epoch without promoting unqualified learning.",
-    "before_assessment": "F04 merged with successful CI; detached arithmetic candidate failed SOURCE_DRIFT on changed core.",
-    "after_assessment": "Exact local fixture: mixed-model grounding and finite epoch settlement repaired; integrated typed recurrent policy improves budget fit over COMPLETE but loses to fixed requirement-aware policy; exact predecessor COMPLETE arithmetic comparison avoids provider calls with answer/state parity. Historical inventory, exhaustive causal coverage, integral economy and final successor assurance remain open.",
-    "next_action": "Qualify exact candidate on authentic native CI, then continue F05.01 causal inventory; F05.03-06 and independent acceptance remain open.",
-    "rollback": "Revert candidate source changes together; quiesce local workers and restore only matching predecessor checkpoints. Never restore revoked authority.",
+    "intent": "Hardening after merged PR129: eliminate concrete class-identity false support, preserve native consumer and epoch continuity, and retain every F05 AND.",
+    "before_assessment": "Merged PR129 exact candidate all 21 workflows succeeded. Native 10M campaign exposed 400000 false deductions in two templates and two defects of the arithmetic generator.",
+    "after_assessment": "Corrected generator and bounded class owner: 10M scoped primitive matches; actual turn and physical class oracles pass locally; exact predecessor runtime byte fixture migrates credit/veto. Full authentic checkout CI, causal history, net adaptive benefit and whole-pipeline cost remain open. Follow-on: 10,000,000 native procedural transitions and 1,000,000 shifted holdout transitions with zero mirror divergences, each followed by 84 native receipt-verified turns on two repeated semantic contexts. Simulated loss at verification cost .4: latent-context native .35705 vs best unconditional fixed .4; shifted holdout .374447 vs fixed .4 and simpler history mean .33122. Stable, drift and corrupted feedback counterexamples retained. No actual provider verification or independent truth/cost measurement. Frozen 80 typed-graph matched pairs (160 turns): 48 exact answers survive utility OFF, 32 lose required proof, all state digests equal; two physical lesions fail, neutral passes, reproducible output digest da108e0519a1b5c27d3dcb6efdea719a819e3b1fe59cf384d9705b40d3919104. Native quick and frozen-oracle tests pass in exact selected-source fixture, authentic CI pending. No global contraction or F05 closure. User-authorized engineering stop candidate: finite scoped delivery DoD and eleven exact canonical residual dispositions, no full F05 acceptance or deletion. Previous 19/21 workflow result failed solely the stale census; authentic recomputation bound in prior commit. Native 2/2 lab tests replayed on verified selected source; new stop contract rejects false closure, stale pins, hidden residuals and authority. Exact final CI and owner review still required. Exact new test blob 803479fabb9ef5c9857e012279ed6be6d65904c6 replayed locally: 3/3 native tests pass, fifteen record lesions rejected and neutral preserved. Local fixture uses the exact canonical blob and a reconstructed projection of the stop record, not full authentic Git checkout. Authentic architecture recomputation in run 48370281965 yields 513 files, 4376 edges, 57 unresolved dynamic dependencies. Final voting CI remains required.",
+    "next_action": "Qualify exact final PR130 CI and request owner review of scoped development stop; carry all canonical residuals unchanged and allow only read-only F06 preparation.",
+    "rollback": "Revert exact source transition as a unit; quiesce local workers and restore only a matching checkpoint without reinstating revoked grants.",
     "falsifiers": [
       {
-        "hypothesis": "A new method may silently inherit obsolete positive credit or grant.",
-        "counterexample": "Nonempty positive credit and veto predecessor checkpoint, forged state or checkpoint and old grant.",
+        "hypothesis": "Bare class stem equality is enough to justify an asserted deduction.",
+        "counterexample": "Porti versus porta and porte versus porto are different classes; the old native method issued false support.",
+        "oracle": "test/constitutional-integrity.test.mjs; scripts/semantic-method-campaign.mjs",
+        "status": "REFUTED"
+      },
+      {
+        "hypothesis": "A successor may reuse prior positive qualification or migrate a method epoch out of order.",
+        "counterexample": "Actual predecessor checkpoint with nonempty positive credit and veto; wrong digest, stale grant, duplicate and reversed event fail closed.",
         "oracle": "test/adaptive-recurrent-learning.test.mjs",
         "status": "REFUTED"
       },
       {
-        "hypothesis": "Bounded arithmetic effect requires provider generation.",
-        "counterexample": "Canonical answer without provider; unsupported syntax abstains from bounded method.",
-        "oracle": "test/complete-cognition.test.mjs",
+        "hypothesis": "Passing parameterized primitives establishes F05 closure and whole cognitive superiority.",
+        "counterexample": "Inherited fixed policy 6/6 vs recurrent 5/6 and unqualified external cost; causal historical coverage remains incomplete.",
+        "oracle": "test/adaptive-recurrent-learning.test.mjs and contracts/canonical-roadmap.json",
         "status": "REFUTED"
       },
       {
-        "hypothesis": "Source update can silently replace historical provenance.",
-        "counterexample": "Forged source transition, duplicate row, incorrect previous blob and invented external authorization.",
-        "oracle": "test/repository-simplification-contract.test.mjs",
+        "hypothesis": "Accumulated attributed procedural feedback universally dominates fixed checking and simpler history-aware strategies.",
+        "counterexample": "10M native update and caution transitions with simulated verification loss and 1M shifted holdout: contextual benefit at cost .4 is conditional; drift and corrupted feedback defeat it; simple smoothed frequency outperforms native in latent holdout. Same-history native turn notes disappear on learning ablation. No evidence that requesting recheck actually corrects errors.",
+        "oracle": "scripts/f05-longitudinal-lab.mjs; test/f05-longitudinal-lab.test.mjs",
         "status": "REFUTED"
       },
       {
-        "hypothesis": "Exact fixture results alone establish authentic history and full native qualification.",
-        "counterexample": "Fixture lacks historical Git objects; full exact SHA CI and historical proof required.",
-        "oracle": "scripts/roadmap-alignment.mjs --verify",
-        "status": "NOT_RUN"
-      },
-      {
-        "hypothesis": "The original method epoch is consumed by every inherited verifier.",
-        "counterexample": "PR129 runs 48340856510 and 48340840866 failed on stale adaptive pins and frontier_direct anchor.",
-        "oracle": "test/adaptive-strategy.test.mjs; test/adaptive-utility-measurement.test.mjs; test/falsify.mjs",
+        "hypothesis": "Utility can be disabled globally without losing epistemic duties.",
+        "counterexample": "80 paired typed graph cases, state digest parity in all, exact answer parity 48, 32 required residual proofs lost with utility OFF. Physical proof suppression and model-scope lesions rejected; neutral preserves frozen digest.",
+        "oracle": "scripts/f05-contraction-baseline.mjs; test/f05-longitudinal-lab.test.mjs",
         "status": "REFUTED"
       },
       {
-        "hypothesis": "A migrated qualified checkpoint can safely retain the previous stop recommendation.",
-        "counterexample": "Six native predecessor observations reach STOP_SCOPED; migration resets credit but originally retained STOP_SCOPED. Fresh observations are required.",
-        "oracle": "test/adaptive-recurrent-learning.test.mjs F05 settlement requires fresh observations after method epoch",
-        "status": "REFUTED"
-      },
-      {
-        "hypothesis": "Typed transfer of a locally qualified strategy is necessarily incremental product value.",
-        "counterexample": "Two held-out typed graphs: selected local proof equals COMPLETE, while the reduced profile misses the proof; worker lifecycle cost is measured.",
-        "oracle": "test/adaptive-recurrent-learning.test.mjs F05 typed transfer contrasts granted local adaptation with ordinary COMPLETE",
-        "status": "REFUTED"
-      },
-      {
-        "hypothesis": "Individual faculty effects are necessarily additive and every diagnostic changes the delivered answer.",
-        "counterexample": "342 native turns across eight controllable axes and 28 pairs: semantic/learning and semantic/relations overlap; socialImpact and reticulum have no answer effect in these tasks; physical semantic ablation bypass fails and neutral survives.",
-        "oracle": "test/complete-cognition.test.mjs F05 C08 bounded answer-level marginal and pairwise faculty cost",
-        "status": "REFUTED"
-      },
-      {
-        "hypothesis": "Unrelated model contradictions justify rejection of a grounded target task.",
-        "counterexample": "A clean target proof is rejected in a mixed state by the previous all-claims gate; corrected scope preserves the actual COMPLETE answer in 12 matched pairs and retains target and unscoped vetoes.",
-        "oracle": "test/adaptive-recurrent-learning.test.mjs F05 mixed-model transfer; F05 scope transfer across typed graphs; F05 scoped grounding physical boundary lesions",
-        "status": "REFUTED"
-      },
-      {
-        "hypothesis": "A replan recommendation after an epoch is actionable even when no new round can be admitted.",
-        "counterexample": "Six predecessor rounds and two new qualified observations exhaust the finite budget. The previous reason incorrectly matched the seven-round state; the shared budget predicate distinguishes exhaustion without allowing a ninth round.",
-        "oracle": "test/adaptive-recurrent-learning.test.mjs F05 settlement requires fresh observations; F05 settlement epoch boundary physical falsifier",
-        "status": "REFUTED"
-      },
-      {
-        "hypothesis": "Recurrent typed transfer has incremental value over any simple non-learning policy with the same task information.",
-        "counterexample": "Six matched typed tasks: COMPLETE 3/6, recurrent 5/6, fixed requirement-aware policy 6/6 with lower observed lifecycle CPU. Recurrent STOP_SCOPED does not establish net superiority.",
-        "oracle": "test/adaptive-recurrent-learning.test.mjs F05 integrated typed convergence against COMPLETE with fixed answer budgets",
-        "status": "REFUTED"
-      },
-      {
-        "hypothesis": "The bounded arithmetic method still requires the predecessor COMPLETE provider call to preserve the same answer and state.",
-        "counterexample": "32 matched bilingual cases with independently authored arithmetic witness, competent stub and identical state digests: predecessor COMPLETE calls provider 32 times; successor zero. Warmed CPU timing varies.",
-        "oracle": "test/complete-cognition.test.mjs F05 exact predecessor COMPLETE matched method outcome and cost",
+        "hypothesis": "An engineering development stop permits marking unresolved scientific obligations PASS or granting deletion.",
+        "counterexample": "Explicit candidate scope leaves every canonical AND and status unchanged; fifteen negative packet mutations exercise forged closure, missing residual, stale source, proof loss and authority.",
+        "oracle": "test/f05-longitudinal-lab.test.mjs F05 scoped delivery stop retains scientific AND and refuses false authority",
         "status": "REFUTED"
       }
     ],
     "external": "BLOCKED_EXTERNAL",
     "attestation": "HOST_REPORTED_NOT_INDEPENDENTLY_ATTESTED"
+  },
+  "f05_development_stop": {
+    "schema": "ikant-f05-development-stop/1",
+    "scope": "SCOPED_DEVELOPMENT_DELIVERY_ONLY",
+    "status": "STOP_CANDIDATE",
+    "canonical_f05": "OPEN",
+    "canonical_next": "F05",
+    "permitted_next": "F06_READ_ONLY_PREPARATION",
+    "authority": 0,
+    "external": "BLOCKED_EXTERNAL",
+    "release": "NOT_AUTHORIZED",
+    "adaptive_admission": "NOT_AUTHORIZED",
+    "deletion": "NOT_AUTHORIZED",
+    "merge": "OWNER_REVIEW_REQUIRED",
+    "ci": "EXACT_FINAL_HEAD_ALL_REQUIRED_WORKFLOWS_SUCCESS_NOT_SELF_ATTESTED",
+    "source_base": "e3ccecaeaff898038b86e8e1bad54494a9c4cc21",
+    "pins": {
+      "contracts/canonical-roadmap.json": "1b85f2084a78ff4e7caa8848ac7d75aa8e521314",
+      "src/core.mjs": "9c36652c24e30b373039dba74a9dc36714de30e6",
+      "src/faculties.mjs": "bb1ffdef6d3c9709afda0e689bb9a823f8a6e070",
+      "scripts/adaptive-recurrent-learning.mjs": "799fb37c42e931765a865a518f6ddc0c4c2bd02c",
+      "scripts/f05-longitudinal-lab.mjs": "16039a1927e334c21c314f934b44e265d5b87bf8",
+      "scripts/f05-contraction-baseline.mjs": "b8340e0f0bbfae94cf3e419428e9ef10ae2dd399"
+    },
+    "baseline": {
+      "pairs": 80,
+      "turns": 160,
+      "exact_answers": 48,
+      "required_proofs_lost_if_disabled": 32,
+      "state_matches": 80,
+      "digest": "da108e0519a1b5c27d3dcb6efdea719a819e3b1fe59cf384d9705b40d3919104",
+      "negative_lesions": 2,
+      "neutral_controls": 1
+    },
+    "historical_campaign": {
+      "scope": "NATIVE_TRANSITIONS_SIMULATED_LOSS_NOT_INDEPENDENT_UTILITY",
+      "transitions": 10000000,
+      "holdout": 1000000,
+      "mirror_mismatches": 0,
+      "native_turns": 168,
+      "bundle_sha256": "66f7eea1c31db0b5f247e4467816852c3feb18c3777a20e42f2c0ed71dc983f8",
+      "holdout_sha256": "8725d331fa078db088db2edb4866e1729747d47d545a7971e8900aa5337842bc",
+      "baseline_sha256": "5365a2142a4c72102a5693422a6dba1054e6bcfe54dce2edf724264820e9d852",
+      "disposition": "NO_ADAPTIVE_PROMOTION"
+    },
+    "criteria": [
+      {
+        "id": "D1",
+        "criterion": "Exact base and active source pins; no regression of inherited native source/consumer and rollback checks."
+      },
+      {
+        "id": "D2",
+        "criterion": "Bounded method hardening and attributed learning smoke tests, actual native receipts, no material or external authority."
+      },
+      {
+        "id": "D3",
+        "criterion": "Frozen typed baseline: 80 pairs, 160 native turns, exact state parity, 48 identical answers, 32 protected proof losses detected."
+      },
+      {
+        "id": "D4",
+        "criterion": "Both physical contraction lesions killed and neutral digest preserved; retain negative competitive results, no production admission."
+      },
+      {
+        "id": "D5",
+        "criterion": "All eleven canonical residual gates preserve exact status, owner and a condition for reopening; unknown consumers block deletion."
+      },
+      {
+        "id": "D6",
+        "criterion": "Observe all required workflows on final exact PR head completed successfully; no self-reported CI and no substitution of prior results."
+      },
+      {
+        "id": "D7",
+        "criterion": "Owner accepts the bounded development stop; F06 read-only preparation only, canonical full F05 AND unchanged."
+      }
+    ],
+    "residuals": [
+      {
+        "id": "A01",
+        "status": "OPEN",
+        "owner": "contracts/canonical-roadmap.json",
+        "reopen": "Before removal or absorption of any historically qualified behavior, complete its source-to-consumer causal crosswalk."
+      },
+      {
+        "id": "R09",
+        "status": "OPEN",
+        "owner": "contracts/canonical-roadmap.json",
+        "reopen": "Before claiming exhaustive audit or deleting a historical owner, resolve its original proof and per-behavior causal coverage; 71 older PRs remain."
+      },
+      {
+        "id": "A03",
+        "status": "PARTIAL",
+        "owner": "src/core.mjs",
+        "reopen": "Before productive use of any experimental adaptive capability, demonstrate its effect on ordinary delivered answers and state under existing grants."
+      },
+      {
+        "id": "A07",
+        "status": "OPEN",
+        "owner": "scripts/adaptive-recurrent-learning.mjs",
+        "reopen": "Before promotion, establish incremental transfer against competent fixed and simpler history-aware policies with identical input information."
+      },
+      {
+        "id": "I07",
+        "status": "OPEN_REFUTED_CURRENT_SCOPE",
+        "owner": "scripts/adaptive-recurrent-learning.mjs",
+        "reopen": "Require held-out matched interdomain outcomes and actual lifecycle cost; preserve the fixed-policy and corrupted-feedback counterexamples."
+      },
+      {
+        "id": "A08",
+        "status": "OPEN",
+        "owner": "src/core.mjs",
+        "reopen": "Before removing a responsibility, measure its marginal and joint answer effect and full selector overhead, including non-target duties."
+      },
+      {
+        "id": "C08",
+        "status": "OPEN",
+        "owner": "src/core.mjs",
+        "reopen": "Require actual quality and total-cost evidence across held-out domains; simulated verification cost does not discharge this gate."
+      },
+      {
+        "id": "A09",
+        "status": "OPEN",
+        "owner": "contracts/adaptive-convergence-qualification.json",
+        "reopen": "Before claiming integrated convergence, demonstrate qualified retirement, replan, recovery and fresh explicit authorization after source change."
+      },
+      {
+        "id": "S08",
+        "status": "OPEN",
+        "owner": "contracts/adaptive-convergence-qualification.json",
+        "reopen": "Require completed I07 and C08 and integrated longitudinal proof; no universal stop or automatic plan claim."
+      },
+      {
+        "id": "A05",
+        "status": "PARTIAL",
+        "owner": "project/PROMPT.md",
+        "reopen": "Before claiming installed Host parity, obtain exact current prompt/manual consumer and Project readback."
+      },
+      {
+        "id": "A10",
+        "status": "PR107_CANDIDATE_21_OF_21_MAIN_4_OF_4_CI_PASS_SUCCESSOR_PENDING",
+        "owner": "contracts/repository-simplification-decisions.json",
+        "reopen": "Before claiming complete native baseline and successor qualification, bind exact reviewed source, native CI, consumer proofs and rollback."
+      }
+    ]
   }
 }

@@ -867,3 +867,42 @@ test('F05 integrated typed convergence against COMPLETE with fixed answer budget
   const next=await h.startRound({...await data('budgettypedfresh'),grounded:{spec:cases[6].spec,asOf:now}});await assert.rejects(h.authorize(grant(last)),/ADOPTION_GRANT_REJECTED/);const fresh=await h.observe('chat');assert.equal(fresh.selected,false);assert.equal((await assertSettled(h,'REPLAN',next.qualification)).assessment.reason,'INSUFFICIENT_ACCEPTED_TAIL');
  }finally{if(ordinary)await ordinary.close();await h.close();}
 });
+
+test('F05 class source migration preserves an actual predecessor checkpoint',async()=>{
+ const root=fileURLToPath(new URL('../',import.meta.url)), parent='e3ccecaeaff898038b86e8e1bad54494a9c4cc21';
+ const work=mkdtempSync(join(tmpdir(),'ikant-method-epoch-'));
+ try{
+  execFileSync('git',['worktree','add','--detach',work,parent],{cwd:root,stdio:'ignore'});
+  const prior=await import(pathToFileURL(join(work,'scripts/adaptive-recurrent-learning.mjs')).href);
+  const old=prior.createRecurrentLocalLearning({principal,session,state:addGraph(seed(),'methodproof',alternate),contextual:true,qualified:true});let saved,oldGrant;
+  try{
+   const before=await old.readState(),spec=namedTask('methodproof','method-proof'),t=prior.deriveGroundedTask(spec,before,now,true).task;
+   const r=await old.startRound({...await data('methodepochprior'),grounded:{spec,asOf:now},qualifiedRequests:[t.requestId]});oldGrant=grant(r.qualification);await old.authorize(oldGrant);
+   const proof='In the stated model a supported derivation exists. Attributed sources: user:methodproof-s0, user:methodproof-s1. No external truth attested. Without the source family, the derivation remains supported. No source was actually revoked. Residual sources: user:methodproof-s2, user:methodproof-s3. Path: a -> c -> z.';
+   const at=Date.now(),criterion={schema:'lab-worker-criterion/1',scope:principal+':'+session,profile:'REVISION_ONLY',surface:'chat',input_sha256:digest([before,{text:t.text,requestId:t.requestId}]),expected:t.expected,answers:[proof],language:'en',stratum:'knowledge',mandatory:[],maxAnswerBytes:t.maxAnswerBytes,time:{notBefore:at,notAfter:at+30000,maxElapsedMs:30000}};
+   const good=await old.observe('chat',{criterion,pin:digest(criterion)});assert.equal(good.classification,'BENEFIT');assert.equal(good.learned.positive,1);
+   const badRound=await old.startRound({...await data('methodepochbad'),tasks:[task(0,'first',['a','z'])]});await old.authorize(grant(badRound.qualification));const bad=await old.observe('mcp');assert.equal(bad.actualMeasurement.semantic,false);assert.equal(bad.globalBlocked,true);saved=await old.checkpoint();
+  }finally{await old.close();}
+  assert.ok(saved.checkpoint.report.unsafe.length>0);assert.ok(Object.values(saved.checkpoint.report.knowledge).some(k=>k.positive>0));
+  const checkpoint=saved.checkpoint;assert.equal(checkpoint.source,'4fb96ea6ad1f79e8730999a3e4f9a2a4f362b7fbf108688f9e8169036dfe2f5e');assert.equal(checkpoint.adoption,'3ff1112a2d092c3d6ef0ebf3e5ab5b4c79e617f2');
+  const opts={principal,session,contextual:true,qualified:true,checkpoint,expectedCheckpointSha256:saved.checkpoint_sha256};
+  assert.throws(()=>createRecurrentLocalLearning(opts),/LEARNING_CHECKPOINT_BINDING/);
+  const current=checkpoint.report.history.findLast(e=>e.type==='OBSERVATION').actual.receipt.state_sha256;
+  const migration={...opts,migrateMethod:true,expectedCurrentStateSha256:current};
+  assert.throws(()=>createRecurrentLocalLearning({...migration,expectedCurrentStateSha256:'0'.repeat(64)}),/LEARNING_METHOD_CURRENT_STATE/);
+  assert.throws(()=>createRecurrentLocalLearning({...migration,expectedCheckpointSha256:'0'.repeat(64)}),/LEARNING_CHECKPOINT_BINDING/);
+  assert.throws(()=>createRecurrentLocalLearning({...migration,migrateAttribution:true}),/LEARNING_ATTRIBUTION_MIGRATION_MODE/);
+  assert.throws(()=>createRecurrentLocalLearning({...migration,session:'foreign'}),/LEARNING_CHECKPOINT_REPLAY/);
+  const q=createRecurrentLocalLearning(migration);
+  try{
+   const r=q.snapshot();assert.equal(r.history.at(-1).type,'METHOD_EPOCH');assert.deepEqual(r.history.slice(0,-1),checkpoint.report.history);assert.deepEqual(await q.readState(),checkpoint.state);assert.deepEqual(r.unsafe,checkpoint.report.unsafe);assert.ok(Object.values(r.knowledge).every(k=>k.positive===0));assert.equal(r.authority,0);assert.equal(replayLearningHistory(r),true);await assert.rejects(q.authorize({}),/LEARNING_SUSPENDED/);
+   for(const mutate of [x=>x.source='0'.repeat(64),x=>x.state_sha256='0'.repeat(64),x=>x.adoption='0'.repeat(40),x=>x.round=0]){const f=structuredClone(r);mutate(f.history.at(-1));assert.equal(replayLearningHistory(rehash(f)),false);}
+   const duplicate=structuredClone(r);duplicate.history.push(structuredClone(duplicate.history.at(-1)));assert.equal(replayLearningHistory(rehash(duplicate)),false);
+   const reversed=structuredClone(r);reversed.history.push({...structuredClone(reversed.history.at(-1)),source:'9158cf29af3431f90614486e3b3eab635f2280df8e7def4d1b4b3b3f8668a1b5',adoption:'ffcf9da06da1844794586faf98967ceffb9b7c69'});assert.equal(replayLearningHistory(rehash(reversed)),false);
+   const newer=await q.checkpoint();const restored=createRecurrentLocalLearning({principal,session,contextual:true,qualified:true,checkpoint:newer.checkpoint,expectedCheckpointSha256:newer.checkpoint_sha256});
+   try{assert.deepEqual(restored.snapshot(),r);}finally{await restored.close();}
+   const fresh=await q.startRound({...await data('methodepochnew'),tasks:[task(1,'second')]});assert.equal(fresh.globalBlocked,true);await assert.rejects(q.authorize(oldGrant),/LEARNING_SUSPENDED/);assert.equal((await q.observe('chat')).selected,false);assert.equal(replayLearningHistory(q.snapshot()),true);
+  }finally{await q.close();}
+ }finally{spawnSync('git',['worktree','remove','--force',work],{cwd:root,stdio:'ignore'});rmSync(work,{recursive:true,force:true});}
+});
+
