@@ -6676,5 +6676,194 @@
         "reason": "Exact F04 governance successor: stable operational route, historical gates retained, source-bound projection or native oracle."
       }
     ]
+  },
+  "method_effect_source_transitions": {
+    "schema": "ikant-method-effect-source-transitions/1",
+    "source_base_sha": "a4220342d9d841fa7c08e45fa7521c7a49772e0d",
+    "external_release": "BLOCKED_EXTERNAL",
+    "files": [
+      {
+        "path": ".github/workflows/recurrent-integral.yml",
+        "baseline_blob_sha": null,
+        "previous_active_blob_sha": "4e23d18b4e89d3fdea7f1af0e2547a289b59cc07",
+        "allowed_blob_sha": "ee8624caeac01d2c84980825948d42fb741c298d",
+        "reason": "Bounded method effect, exact epoch transition, inherited governance and consumer qualification; no new authority."
+      },
+      {
+        "path": "AGENTS.md",
+        "baseline_blob_sha": null,
+        "previous_active_blob_sha": "007a12ae2a893b9e150b06842c06e91c68d08379",
+        "allowed_blob_sha": "fe5b205c2428e1c0a8b817ca9cb6474078dc4ab4",
+        "reason": "Bounded method effect, exact epoch transition, inherited governance and consumer qualification; no new authority."
+      },
+      {
+        "path": "contracts/canonical-roadmap.json",
+        "baseline_blob_sha": "5b8709bddd113421674c6600afc518d12249f963",
+        "previous_active_blob_sha": "fa866acfcb5b3ddbdc316faca9467422206975b9",
+        "allowed_blob_sha": "1b85f2084a78ff4e7caa8848ac7d75aa8e521314",
+        "reason": "Bounded method effect, exact epoch transition, inherited governance and consumer qualification; no new authority."
+      },
+      {
+        "path": "contracts/documentation-reader-dod.json",
+        "baseline_blob_sha": "1f3b002850623a6ffd7561f7c8c90b96d4bb216a",
+        "previous_active_blob_sha": "fdf66edeefb92c4e0b6c6771869912be04858ca6",
+        "allowed_blob_sha": "6018f91c1706437b651c377f2c6f3c76934e6e99",
+        "reason": "Bounded method effect, exact epoch transition, inherited governance and consumer qualification; no new authority."
+      },
+      {
+        "path": "contracts/knowledge-triangle.json",
+        "baseline_blob_sha": null,
+        "previous_active_blob_sha": "a2bb86410c99f37b2026fe3473cd4b80bd23e113",
+        "allowed_blob_sha": "d65e554f711f30d43211ba1b6201ad4efcaee3e8",
+        "reason": "Bounded method effect, exact epoch transition, inherited governance and consumer qualification; no new authority."
+      },
+      {
+        "path": "docs/COGNITIVE_RESPONSIBILITIES.md",
+        "baseline_blob_sha": null,
+        "previous_active_blob_sha": "13ee8ace2e7173743bdb13a09ee5ec9f1cd25f1f",
+        "allowed_blob_sha": "f5f7b904e182ccd1224c7a6e95c68461276e3067",
+        "reason": "Bounded method effect, exact epoch transition, inherited governance and consumer qualification; no new authority."
+      },
+      {
+        "path": "docs/ROADMAP.md",
+        "baseline_blob_sha": "9a456b577a442d2d8b3952cc2c345dc790c0ea27",
+        "previous_active_blob_sha": "e570e2b318e53f4d79cce8aa58a3f420e72a70ba",
+        "allowed_blob_sha": "f724c522bb6f81b48a8c4b9d3dd476067b3d90a2",
+        "reason": "Bounded method effect, exact epoch transition, inherited governance and consumer qualification; no new authority."
+      },
+      {
+        "path": "scripts/adaptive-local-adoption.mjs",
+        "baseline_blob_sha": null,
+        "previous_active_blob_sha": "ffcf9da06da1844794586faf98967ceffb9b7c69",
+        "allowed_blob_sha": "3ff1112a2d092c3d6ef0ebf3e5ab5b4c79e617f2",
+        "reason": "Bounded method effect, exact epoch transition, inherited governance and consumer qualification; no new authority."
+      },
+      {
+        "path": "scripts/adaptive-recurrent-learning.mjs",
+        "baseline_blob_sha": null,
+        "previous_active_blob_sha": "5ece82f2b412f5238649bbb688c63064676512fb",
+        "allowed_blob_sha": "62006ace86f04cc214a67fb88ead9227087afcc7",
+        "reason": "Bounded method effect, exact epoch transition, inherited governance and consumer qualification; no new authority."
+      },
+      {
+        "path": "scripts/canonical-roadmap-mutants.mjs",
+        "baseline_blob_sha": "4fee066cf871880a3b13d6c232722454e65cc153",
+        "previous_active_blob_sha": "7860cc19c5ec5a99eef6758e4af036cc9686746d",
+        "allowed_blob_sha": "d852773b1748ec2a09ddb7bc78e407edf2845776",
+        "reason": "Bounded method effect, exact epoch transition, inherited governance and consumer qualification; no new authority."
+      },
+      {
+        "path": "scripts/decision-control-contract-check.mjs",
+        "baseline_blob_sha": null,
+        "previous_active_blob_sha": "6a2044bef42e406b1a0d1de332b1d021754d0c49",
+        "allowed_blob_sha": "23d047c368ec878e797d655c1e07140a18e4fe11",
+        "reason": "Bounded method effect, exact epoch transition, inherited governance and consumer qualification; no new authority."
+      },
+      {
+        "path": "scripts/recurrent-integral-completion.mjs",
+        "baseline_blob_sha": null,
+        "previous_active_blob_sha": "6c6e0957d34d179b0f1e33bc8dca917ea973476f",
+        "allowed_blob_sha": "81ddc5f082ed1018100d7e91cba3c4f86d1382f5",
+        "reason": "Bounded method effect, exact epoch transition, inherited governance and consumer qualification; no new authority."
+      },
+      {
+        "path": "scripts/roadmap-alignment.mjs",
+        "baseline_blob_sha": null,
+        "previous_active_blob_sha": "f8536fd6dc7ad3d5ff1b402f594ea46ff3871add",
+        "allowed_blob_sha": "8974ecc1601393fdb286fb28cce683581baf7525",
+        "reason": "Bounded method effect, exact epoch transition, inherited governance and consumer qualification; no new authority."
+      },
+      {
+        "path": "src/cognitive-backlog.mjs",
+        "baseline_blob_sha": "59f28900a594336979bb104b1faad8d34230c9da",
+        "previous_active_blob_sha": "59576a39279d7c862ac77069d3c8eafe4f8edbde",
+        "allowed_blob_sha": "44247eec4a1ec8a2348589119acc82c2bf1d9c32",
+        "reason": "Bounded method effect, exact epoch transition, inherited governance and consumer qualification; no new authority."
+      },
+      {
+        "path": "src/core.mjs",
+        "baseline_blob_sha": "5d9c39fc64a8e68df87a972f8c1b698bc98043d3",
+        "previous_active_blob_sha": "555deef20ad39c606d59c05eb9f3e32391e1b7c9",
+        "allowed_blob_sha": "9c36652c24e30b373039dba74a9dc36714de30e6",
+        "reason": "Bounded method effect, exact epoch transition, inherited governance and consumer qualification; no new authority."
+      },
+      {
+        "path": "src/faculties.mjs",
+        "baseline_blob_sha": "053ae91ff40a344292fa84f72ff174b7ccf40da6",
+        "previous_active_blob_sha": "92cc2746cabe00ca63a63a416311d8c215191bed",
+        "allowed_blob_sha": "85e48418e2c87d88b1e7340f8a42ac9386ae9f65",
+        "reason": "Bounded method effect, exact epoch transition, inherited governance and consumer qualification; no new authority."
+      },
+      {
+        "path": "test/adaptive-recurrent-learning.test.mjs",
+        "baseline_blob_sha": null,
+        "previous_active_blob_sha": "60a798e38c68a377eb6a274ac0da36cbc6b5d9c0",
+        "allowed_blob_sha": "2a3ed10093bb5200e0e1b39c113da71ff046d474",
+        "reason": "Bounded method effect, exact epoch transition, inherited governance and consumer qualification; no new authority."
+      },
+      {
+        "path": "test/canonical-roadmap.test.mjs",
+        "baseline_blob_sha": "08fb4972cd7adb084aa9680c38210aad8134c200",
+        "previous_active_blob_sha": "7972cdd9ff6dbb085439378b7c22d0b930a8954b",
+        "allowed_blob_sha": "5fb7cfdd4f1c3be12647d9bba8f8330f27ceccff",
+        "reason": "Bounded method effect, exact epoch transition, inherited governance and consumer qualification; no new authority."
+      },
+      {
+        "path": "test/complete-cognition.test.mjs",
+        "baseline_blob_sha": null,
+        "previous_active_blob_sha": "478095c4c420f5b954695faea4e310a226a705dc",
+        "allowed_blob_sha": "58d942518f44a9a53dd734b40a0601dd013e0dbb",
+        "reason": "Bounded method effect, exact epoch transition, inherited governance and consumer qualification; no new authority."
+      },
+      {
+        "path": "test/decision-control-contract.test.mjs",
+        "baseline_blob_sha": null,
+        "previous_active_blob_sha": "52a700002c67a9b92412260be366b133aef51a51",
+        "allowed_blob_sha": "d55aa7db123dee79cdbf8f9ebb7884e342fb8de4",
+        "reason": "Bounded method effect, exact epoch transition, inherited governance and consumer qualification; no new authority."
+      },
+      {
+        "path": "test/documentation-reticulum.test.mjs",
+        "baseline_blob_sha": "c46fa40ac5eebe66f51a3e52d7901b77f1cc6648",
+        "previous_active_blob_sha": "d756a78612af80a23ae5c7d86edab548adc3a818",
+        "allowed_blob_sha": "db53df27bd781f092e8857f563b65fcb31d12587",
+        "reason": "Bounded method effect, exact epoch transition, inherited governance and consumer qualification; no new authority."
+      },
+      {
+        "path": "test/functional-access.test.mjs",
+        "baseline_blob_sha": null,
+        "previous_active_blob_sha": "5781cb36c51f8fb671ed0e813030c6ae5ffe8263",
+        "allowed_blob_sha": "e7548c0014165305213e97c34ae6db17c8ddc28d",
+        "reason": "Bounded method effect, exact epoch transition, inherited governance and consumer qualification; no new authority."
+      },
+      {
+        "path": "test/repository-simplification-contract.test.mjs",
+        "baseline_blob_sha": null,
+        "previous_active_blob_sha": "fb3d5b52b93e997b0391351e13c4eca84c94f030",
+        "allowed_blob_sha": "fc93028a65f0cf76fa9c64fbbeed8b339ad2b627",
+        "reason": "Bounded method effect, exact epoch transition, inherited governance and consumer qualification; no new authority."
+      },
+      {
+        "path": "test/roadmap-alignment.test.mjs",
+        "baseline_blob_sha": null,
+        "previous_active_blob_sha": "1eae8ddf23954fd2c7a939721ff1e2e3e0a29f7a",
+        "allowed_blob_sha": "ab680807cf19985ee588d2f5cbd5bafb4ffdab56",
+        "reason": "Bounded method effect, exact epoch transition, inherited governance and consumer qualification; no new authority."
+      },
+      {
+        "path": "test/roadmap-continuation.test.mjs",
+        "baseline_blob_sha": "f0414609501bedc829dc913d1e04894f687002ba",
+        "previous_active_blob_sha": "16dfef69313892423be2c5f5bfa2d95a6b158767",
+        "allowed_blob_sha": "78b19466fbc5d7078c2c7452ae6faefc8fb55716",
+        "reason": "Bounded method effect, exact epoch transition, inherited governance and consumer qualification; no new authority."
+      },
+      {
+        "path": "test/surface-unification.test.mjs",
+        "baseline_blob_sha": null,
+        "previous_active_blob_sha": "25addbaf4c37e97cb466b91a390bd802cac4ce18",
+        "allowed_blob_sha": "848e7572e44ede3e171140346ae3bd7773f21f28",
+        "reason": "Bounded method effect, exact epoch transition, inherited governance and consumer qualification; no new authority."
+      }
+    ]
   }
 }

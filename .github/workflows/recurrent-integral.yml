@@ -197,7 +197,10 @@ jobs:
             const governancePrior=selfRow?.allowed_blob_sha??selfPrior,governance=require('./contracts/repository-simplification-decisions.json').unified_governance_source_transitions,governanceRows=governance.files.filter(x=>x.path===path);
             a.equal(governance.schema,'ikant-unified-governance-source-transitions/1');a.equal(governance.source_base_sha,'c6c56fdc6ba239c96f1c33f10703f6506ef529ad');a.equal(governance.external_release,'BLOCKED_EXTERNAL');a.ok(governanceRows.length<=1,path);const governanceRow=governanceRows[0];
             if(governanceRow){a.equal(governanceRow.previous_active_blob_sha,governancePrior,path);a.equal(cp.execFileSync('git',['rev-parse',governance.source_base_sha+':'+path],{encoding:'utf8'}).trim(),governancePrior,path);}
-            a.equal(cp.execFileSync('git',['hash-object',path],{encoding:'utf8'}).trim(),governanceRow?.allowed_blob_sha??governancePrior,path);
+            const methodPrior=governanceRow?.allowed_blob_sha??governancePrior,method=require('./contracts/repository-simplification-decisions.json').method_effect_source_transitions,methodRows=method.files.filter(x=>x.path===path);
+            a.equal(method.schema,'ikant-method-effect-source-transitions/1');a.equal(method.source_base_sha,'a4220342d9d841fa7c08e45fa7521c7a49772e0d');a.equal(method.external_release,'BLOCKED_EXTERNAL');a.ok(methodRows.length<=1,path);const methodRow=methodRows[0];
+            if(methodRow){a.equal(methodRow.previous_active_blob_sha,methodPrior,path);a.equal(cp.execFileSync('git',['rev-parse',method.source_base_sha+':'+path],{encoding:'utf8'}).trim(),methodPrior,path);}
+            a.equal(cp.execFileSync('git',['hash-object',path],{encoding:'utf8'}).trim(),methodRow?.allowed_blob_sha??methodPrior,path);
           }
           for(const row of require('./contracts/repository-simplification-decisions.json').cognitive_utility_source_transitions.files)a.equal(cp.execFileSync('git',['rev-parse',u.base+':'+row.path],{encoding:'utf8'}).trim(),row.previous_active_blob_sha,row.path);
           a.match(require('node:fs').readFileSync('project/INSTALL_SESSION_CHAT.md','utf8'),/IKANT_COGNITIVE_UTILITY_MODE=ON/);

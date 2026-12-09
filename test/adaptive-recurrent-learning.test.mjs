@@ -646,3 +646,50 @@ test('Experimental self source migration preserves an actual predecessor checkpo
   }finally{await q.close();}
  }finally{spawnSync('git',['worktree','remove','--force',work],{cwd:root,stdio:'ignore'});rmSync(work,{recursive:true,force:true});}
 });
+
+test('F05 method source migration preserves an actual predecessor checkpoint',async()=>{
+ const root=fileURLToPath(new URL('../',import.meta.url)), parent='a4220342d9d841fa7c08e45fa7521c7a49772e0d';
+ const work=mkdtempSync(join(tmpdir(),'ikant-method-epoch-'));
+ try{
+  execFileSync('git',['worktree','add','--detach',work,parent],{cwd:root,stdio:'ignore'});
+  const prior=await import(pathToFileURL(join(work,'scripts/adaptive-recurrent-learning.mjs')).href);
+  const old=prior.createRecurrentLocalLearning({principal,session,state:addGraph(seed(),'methodproof',alternate),contextual:true,qualified:true});let saved,oldGrant;
+  try{
+   const before=await old.readState(),spec=namedTask('methodproof','method-proof'),t=prior.deriveGroundedTask(spec,before,now,true).task;
+   const r=await old.startRound({...await data('methodepochprior'),grounded:{spec,asOf:now},qualifiedRequests:[t.requestId]});oldGrant=grant(r.qualification);await old.authorize(oldGrant);
+   const proof='In the stated model a supported derivation exists. Attributed sources: user:methodproof-s0, user:methodproof-s1. No external truth attested. Without the source family, the derivation remains supported. No source was actually revoked. Residual sources: user:methodproof-s2, user:methodproof-s3. Path: a -> c -> z.';
+   const at=Date.now(),criterion={schema:'lab-worker-criterion/1',scope:principal+':'+session,profile:'REVISION_ONLY',surface:'chat',input_sha256:digest([before,{text:t.text,requestId:t.requestId}]),expected:t.expected,answers:[proof],language:'en',stratum:'knowledge',mandatory:[],maxAnswerBytes:t.maxAnswerBytes,time:{notBefore:at,notAfter:at+30000,maxElapsedMs:30000}};
+   const good=await old.observe('chat',{criterion,pin:digest(criterion)});assert.equal(good.classification,'BENEFIT');assert.equal(good.learned.positive,1);
+   const badRound=await old.startRound({...await data('methodepochbad'),tasks:[task(0,'first',['a','z'])]});await old.authorize(grant(badRound.qualification));const bad=await old.observe('mcp');assert.equal(bad.actualMeasurement.semantic,false);assert.equal(bad.globalBlocked,true);saved=await old.checkpoint();
+  }finally{await old.close();}
+  assert.ok(saved.checkpoint.report.unsafe.length>0);assert.ok(Object.values(saved.checkpoint.report.knowledge).some(k=>k.positive>0));
+  const checkpoint=saved.checkpoint;assert.equal(checkpoint.source,'9158cf29af3431f90614486e3b3eab635f2280df8e7def4d1b4b3b3f8668a1b5');assert.equal(checkpoint.adoption,'ffcf9da06da1844794586faf98967ceffb9b7c69');
+  const opts={principal,session,contextual:true,qualified:true,checkpoint,expectedCheckpointSha256:saved.checkpoint_sha256};
+  assert.throws(()=>createRecurrentLocalLearning(opts),/LEARNING_CHECKPOINT_BINDING/);
+  const current=checkpoint.report.history.findLast(e=>e.type==='OBSERVATION').actual.receipt.state_sha256;
+  const migration={...opts,migrateMethod:true,expectedCurrentStateSha256:current};
+  assert.throws(()=>createRecurrentLocalLearning({...migration,expectedCurrentStateSha256:'0'.repeat(64)}),/LEARNING_METHOD_CURRENT_STATE/);
+  assert.throws(()=>createRecurrentLocalLearning({...migration,expectedCheckpointSha256:'0'.repeat(64)}),/LEARNING_CHECKPOINT_BINDING/);
+  assert.throws(()=>createRecurrentLocalLearning({...migration,migrateAttribution:true}),/LEARNING_ATTRIBUTION_MIGRATION_MODE/);
+  assert.throws(()=>createRecurrentLocalLearning({...migration,session:'foreign'}),/LEARNING_CHECKPOINT_REPLAY/);
+  const q=createRecurrentLocalLearning(migration);
+  try{
+   const r=q.snapshot();assert.equal(r.history.at(-1).type,'METHOD_EPOCH');assert.deepEqual(r.history.slice(0,-1),checkpoint.report.history);assert.deepEqual(await q.readState(),checkpoint.state);assert.deepEqual(r.unsafe,checkpoint.report.unsafe);assert.ok(Object.values(r.knowledge).every(k=>k.positive===0));assert.equal(r.authority,0);assert.equal(replayLearningHistory(r),true);await assert.rejects(q.authorize({}),/LEARNING_SUSPENDED/);
+   for(const mutate of [x=>x.source='0'.repeat(64),x=>x.state_sha256='0'.repeat(64),x=>x.adoption='0'.repeat(40),x=>x.round=0]){const f=structuredClone(r);mutate(f.history.at(-1));assert.equal(replayLearningHistory(rehash(f)),false);}
+   const duplicate=structuredClone(r);duplicate.history.push(structuredClone(duplicate.history.at(-1)));assert.equal(replayLearningHistory(rehash(duplicate)),false);
+   const newer=await q.checkpoint();const restored=createRecurrentLocalLearning({principal,session,contextual:true,qualified:true,checkpoint:newer.checkpoint,expectedCheckpointSha256:newer.checkpoint_sha256});
+   try{assert.deepEqual(restored.snapshot(),r);}finally{await restored.close();}
+   const fresh=await q.startRound({...await data('methodepochnew'),tasks:[task(1,'second')]});assert.equal(fresh.globalBlocked,true);await assert.rejects(q.authorize(oldGrant),/LEARNING_SUSPENDED/);assert.equal((await q.observe('chat')).selected,false);assert.equal(replayLearningHistory(q.snapshot()),true);
+  }finally{await q.close();}
+ }finally{spawnSync('git',['worktree','remove','--force',work],{cwd:root,stdio:'ignore'});rmSync(work,{recursive:true,force:true});}
+});
+
+// Physical source lesions, with a green neutral control; the child uses the
+// exact predecessor checkout and an actually nonempty credit/veto history.
+test('F05 method epoch physical falsifiers and neutral control',()=>{
+ const root=fileURLToPath(new URL('../',import.meta.url)),source=readFileSync(join(root,'scripts/adaptive-recurrent-learning.mjs'),'utf8');
+ const edits=[['reset',"if(method){requalifyMemory(knowledge);append(","if(method){append("],['veto','for(const key of report.unsafe)unsafe.add(key);','for(const key of report.unsafe)void key;'],['current-state',"stateDigest(checkpoint.state)===expectedCurrentStateSha256,'LEARNING_METHOD_CURRENT_STATE'","true,'LEARNING_METHOD_CURRENT_STATE'"],['neutral','// Local recurrent strategy controller.','// Local recurrent strategy controller (neutral control).']];
+ for(const [tag,from,to] of edits){assert.equal(source.split(from).length,2,tag);const path=join(root,'scripts','.method-epoch-'+process.pid+'-'+tag+'.mjs');writeFileSync(path,source.replace(from,to),{flag:'wx'});try{
+  const env={...process.env,IKANT_LEARNING_TEST_MODULE:pathToFileURL(path).href};delete env.NODE_TEST_CONTEXT;const child=spawnSync(process.execPath,['--test','--test-name-pattern=^F05 method source migration',fileURLToPath(import.meta.url)],{cwd:root,env,encoding:'utf8',timeout:60000});assert.equal(child.error,undefined,tag);assert.match(child.stdout,/F05 method source migration/);assert.equal(child.status,tag==='neutral'?0:1,tag+' '+child.stdout+' '+child.stderr);if(tag!=='neutral')assert.match(child.stdout,/AssertionError|LEARNING_HISTORY/);console.log('METHOD_EPOCH_PHYSICAL '+tag+' '+(tag==='neutral'?'PRESERVED':'KILLED'));
+ }finally{unlinkSync(path);}}
+});
