@@ -461,7 +461,7 @@
       {
         "path": "contracts/repository-simplification-decisions.json",
         "before": "100644 blob 9108ac4b36fc13a9c2816881df5ed53cc80b0ccc",
-        "after": "100644 blob e36c8927e37be56eeb79f2a59916a15bd65d0c85"
+        "after": "100644 blob 43946f856f1ea0f82739f911289bfc54b1878d65"
       },
       {
         "path": "docs/COGNITIVE_RESPONSIBILITIES.md",
@@ -487,6 +487,11 @@
         "path": "scripts/decision-control-contract-check.mjs",
         "before": "100644 blob 11fb0b44787070c2b099d6dd5c094e963f1ad765",
         "after": "100644 blob a3d98dc7b16699fba4a22445316de368bdddcd3b"
+      },
+      {
+        "path": "scripts/m1-parity-mutants.mjs",
+        "before": "100644 blob ebcbc25347c67de18fee0c634a7dec0d2d735781",
+        "after": "100644 blob 026672d9042936ee466b187f9d3223f4118201ac"
       },
       {
         "path": "src/cognitive-backlog.mjs",
@@ -546,7 +551,7 @@
       {
         "path": "test/repository-simplification-contract.test.mjs",
         "before": "100644 blob 83d9910367fcca47da8493cafd2810776959c90d",
-        "after": "100644 blob e7566109f8417fadf2077f09ca807c3c308372c2"
+        "after": "100644 blob 8e2672b7078475bcebb9583aa64d0807c0d519c7"
       },
       {
         "path": "test/session-transaction-recovery.test.mjs",
@@ -568,7 +573,7 @@
     "decision": "KEEP",
     "intent": "Prevent stale state resurrection and unsupported premise promotion using existing owners.",
     "before_assessment": "PR124 had a green native suite but reproduced ABA and controlled grammar false support.",
-    "after_assessment": "Constitutional runtime unchanged; voting stale-writer lesion rebound to the actual predecessor guard and three constitutional source lesions verified. Inherited gates and independent acceptance remain open.",
+    "after_assessment": "Constitutional runtime unchanged; active stale-writer, revocation, stale-read and premise falsifiers are voting, and the M1 R7 durable refresh lesion is rebound to the active read boundary. Inherited gates and independent acceptance remain open.",
     "next_action": "Complete candidate native verification and independent review, then qualify attributable cognitive experience if accepted.",
     "rollback": "Quiesce all writers; forward-safe recovery preserves revocation metadata. Never restore revoked data or permit old writers on a migrated database.",
     "falsifiers": [
@@ -613,6 +618,12 @@
         "counterexample": "Disable each active guard separately, preserving original sources in isolated copies.",
         "oracle": "test/falsify.mjs constitutional_generation, constitutional_cache, constitutional_premises",
         "status": "PASS_SCOPED"
+      },
+      {
+        "hypothesis": "The M1 R7 durable-refresh physical lesion still targets the active implementation.",
+        "counterexample": "The historical refresh call was replaced by a generation-aware load; its mutation anchor vanished.",
+        "oracle": "node scripts/m1-parity-mutants.mjs; 10 KILLED + 1 INVALID_MUTANT_ANCHOR before; 11 KILLED after",
+        "status": "REFUTED"
       }
     ],
     "external": "BLOCKED_EXTERNAL",
