@@ -1,5 +1,5 @@
 import {readFileSync,writeFileSync} from 'node:fs';
-import {validateAlignment,renderAlignment,liveNext} from './roadmap-alignment.mjs';
+import {validateAlignment,renderAlignment,liveNext,operationalNext} from './roadmap-alignment.mjs';
 import {resolve,dirname} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {verifyContinuationContract,replayContinuation,renderContinuationPolicy,verifyLocalWorkPolicy,replayLocalWork,renderLocalWorkPolicy} from './roadmap-continuation.mjs';
@@ -439,6 +439,6 @@ if(process.argv[1]===fileURLToPath(import.meta.url)){
   const errors=verifyCanonicalFiles(root);
   if(errors.length){console.error('ROADMAP_REFUTED '+errors.join(','));process.exitCode=1;}
   else {const c=read('contracts/canonical-roadmap.json'),a=read('contracts/audit4-reflection2-source.json');const local=replayLocalWork(c,a);
-   console.log(JSON.stringify({schema:'ikant-edu-roadmap-check/1',canonical:'contracts/canonical-roadmap.json',six_stages:6,first_open:'K1',local_next:liveNext(c),historical_local_next:c.k3_render_readiness?.next_external_step??c.k4_dual_surface?.first_next_slice??(c.k3_hardening?.status==='MERGED_PASS_SCOPED'?c.k3_hardening.next_local_slice:local.final.next_step.slice),status:'PASS_SCOPED_SOURCE_ONLY',external:'BLOCKED_EXTERNAL'}));}
+   console.log(JSON.stringify({schema:'ikant-edu-roadmap-check/1',canonical:'contracts/canonical-roadmap.json',six_stages:6,first_open:'K1',local_next:operationalNext(c),historical_detail_next:liveNext(c),historical_local_next:c.k3_render_readiness?.next_external_step??c.k4_dual_surface?.first_next_slice??(c.k3_hardening?.status==='MERGED_PASS_SCOPED'?c.k3_hardening.next_local_slice:local.final.next_step.slice),status:'PASS_SCOPED_SOURCE_ONLY',external:'BLOCKED_EXTERNAL'}));}
  }catch(e){console.error('ROADMAP_REFUTED '+String(e?.message??e));process.exitCode=1;}
 }

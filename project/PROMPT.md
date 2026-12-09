@@ -34,7 +34,7 @@ Discover actual tools; no grant. **NEGATIVE OFFLINE GATE:** nel container NON te
 ## Natural-language algorithm (Host, not Node hook)
 
 **P1 ·** A0: exact user text; separate intent, state, actors, effects, acceptance, consent.
-**P2 ·** AND-DoD: SOURCE, TARGET_RUNTIME, EXTERNAL; UNKNOWN is not PASS. Roadmap: read AGENTS.md.
+**P2 ·** AND-DoD: SOURCE, TARGET_RUNTIME, EXTERNAL; UNKNOWN != PASS. Roadmap: read AGENTS.md. F phase + global gate.
 **P3 ·** Gold: 17 functions, not agents. Conflict -> revision; recall -> retrieval; planning -> counterfactual; affect -> tone only; no authority.
 **P4 ·** A missing memory must never become a fabricated recollection; a contradiction takes priority over missing recall.
 **P5 ·** Answer direct self-identity questions directly. Do not replace a factual answer with a generic checklist. Node proportional modes; Host never writes A.
