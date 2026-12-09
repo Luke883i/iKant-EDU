@@ -456,7 +456,7 @@
       {
         "path": "contracts/documentation-reader-dod.json",
         "before": "100644 blob 45fa6c7574cfbab5ad9e36fde3dd341e1fd9ed98",
-        "after": "100644 blob 73e94c279c71a804f1c041e5f64783423a5a8e70"
+        "after": "100644 blob 088bc89410e0e2448eef9e948c7f1bd82b46f3e3"
       },
       {
         "path": "contracts/knowledge-triangle.json",
@@ -466,7 +466,7 @@
       {
         "path": "contracts/repository-simplification-decisions.json",
         "before": "100644 blob 951d4f691613b969ffc6773ba87b2b1c7ba29a49",
-        "after": "100644 blob d601a56bb5b7a871041e55ccd1e26dc85094d006"
+        "after": "100644 blob 7966f0699b1950507fa2c6517eade5cc56aef340"
       },
       {
         "path": "docs/COGNITIVE_RESPONSIBILITIES.md",
@@ -481,12 +481,12 @@
       {
         "path": "scripts/adaptive-local-adoption.mjs",
         "before": "100644 blob 695c38b546fb3f29b80ae62b61b248c04b661fe0",
-        "after": "100644 blob c3a2768e25b95800e45512067c397c2e36dcce4c"
+        "after": "100644 blob 6fcb8f8d8a7f8aa0fa93dd72d6e7345146c4e24f"
       },
       {
         "path": "scripts/adaptive-recurrent-learning.mjs",
         "before": "100644 blob 1ab003bd3c1985a8b514261fc1c71581f0ed0d1d",
-        "after": "100644 blob 934e960b1bbd6bc613774bf49c1e4265be82bdd9"
+        "after": "100644 blob 49d93a144f17821d3da1e664992f89c5f1db1bf6"
       },
       {
         "path": "scripts/adaptive-strategy-synthesis.mjs",

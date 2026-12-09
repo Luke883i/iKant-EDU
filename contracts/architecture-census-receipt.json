@@ -6,7 +6,7 @@
   "edges": 4344,
   "named_symbols": 1585,
   "dynamic_unknowns": 55,
-  "census_sha256": "19e0b97da21e487cc38f14f126175afa498853d248b48d640ff12ffdbddc1db1",
+  "census_sha256": "ed23601ad2f5a8eb57e689d6f51adb1f10e55d6929420a0d32fca575bc9e4240",
   "strategy_sha256": "2e1d03dd700e81a5817426cdca43f284f95e8586bcdd7176a140feff3c1a7762",
   "generation": "node scripts/architecture-census.mjs --check; ARCH_CENSUS_OUTPUT_DIR=/private/output node scripts/architecture-census.mjs --check",
   "external": "BLOCKED_EXTERNAL"
