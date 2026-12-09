@@ -410,3 +410,50 @@ test('F05 matched competent provider and complete method cost across held-out di
  }
  assert.equal(rows.length,16);console.log('F05_METHOD_COST '+JSON.stringify({pairs:rows.length,provider_calls:[0,16],rows,scope:'LOCAL_COMPLETE_VS_LEGACY_WITH_COMPETENT_STUB_NOT_PROVIDER_COST'}));
 }));
+
+// Native answer-level pairwise intervention matrix. Whole local turn cost
+// includes selector and diagnostics; it excludes a real language provider.
+test('F05 C08 bounded answer-level marginal and pairwise faculty cost',()=>withMode('COMPLETE',async()=>{
+ const env={IKANT_COGNITIVE_UTILITY_MODE:'ON',IKANT_EPISTEMIC_REVISION_MODE:'ON',IKANT_ADAPTIVE_STRATEGY_MODE:'SHADOW'},old=Object.fromEntries(Object.keys(env).map(k=>[k,process.env[k]]));Object.assign(process.env,env);
+ try{
+  const axes=['semantic','social','planning','learning','relations','socialImpact','perception','reticulum'];
+  const budget='Explain the budget estimate.';let trained=await turn(null,budget);for(let i=0;i<2;i++)trained=await turn(trained.state,budget,{feedback:{turn:trained.result.turn,correct:false}});
+  const graph=await learn(['In model heldmatrix, a depends on b.','In model heldmatrix, b depends on z.']);
+  const media={type:'image/png',base64:'iVBORw0KGgoAAAANSUhEUgAAAAIAAAACCAAAAABX3VL4AAAADklEQVR4nGP4/5/h/38AC/oD/eAlihAAAAAASUVORK5CYII='};
+  const cases=[
+   ['social','Devo scegliere fra clienti e colleghi',null,[/stakeholder richiedono valutazione separata/]],
+   ['planning','Pianifica il progetto per 6 mesi',null,[/propone checkpoint/]],
+   ['semantic','Spesa, pericolo e scelta',null,[/TRADEOFF/,/UNCERTAINTY/]],
+   ['joint','Plan the project for customers and employees over the next 12 months; consider cost and risk.',null,[/stakeholder richiedono valutazione separata/,/propone checkpoint/]],
+   ['learning','Explain the price estimate.',trained.state,[/relevant counterexample before relying on the conclusion/]],
+   ['arithmetic','Challenge this premise: every multiple of 17 is divisible by 4.',null,[/17 is a multiple of 17/,/division by 4 leaves remainder 1/]],
+   ['graph','In transitive model heldmatrix, does a depend on z?',graph,[/^In the stated model a supported derivation exists\./,/No external truth attested/]],
+   ['foreign','In transitive model other, does a depend on z?',graph,[/^The stated evidence does not determine the conclusion\./,/No external truth attested/]],
+   ['media','Che cosa vedi nella foto?',null,[/LIGHT/],media]
+  ];
+  const masks=[0,...axes.map((_,i)=>1<<i)];for(let i=0;i<axes.length;i++)for(let j=i+1;j<axes.length;j++)masks.push((1<<i)|(1<<j));masks.push((1<<axes.length)-1);
+  const results=[];
+  for(const [index,[id,text,state,rubric,sensor]] of cases.entries()){
+   const frozen=JSON.stringify(state),rows=new Map();
+   await turn(state,text,{media:sensor??null}); // untimed warmup
+   // Alternate order by task, avoiding a fixed warmup advantage for COMPLETE.
+   const order=index%2?[...masks].reverse():masks;
+   for(const mask of order){
+    const flags=Object.fromEntries(axes.slice(0,-1).map((a,i)=>[a,Boolean(mask&(1<<i))]));
+    const cpu=process.cpuUsage(),start=performance.now();
+    const out=await cognitiveTurn({text,state,now,media:sensor??null,ablateFaculties:flags,ablateReticulum:Boolean(mask&128)});
+    const u=process.cpuUsage(cpu),wall=performance.now()-start;
+    assert.equal(verifyLocalTurnReceipt({...out,text,media:sensor??null}),true,id);assert.deepEqual(out.result.permissions,{material_action:false,external_execution:false});assert.equal(out.result.receipt.provider_invoked,false);assert.equal(JSON.stringify(state),frozen);
+    const score=rubric.filter(r=>r.test(out.result.answer)).length;rows.set(mask,{score,answer:out.result.receipt.answer_sha256,cpu_us:u.user+u.system,wall_ms:wall});
+   }
+   assert.equal(rows.get(0).score,rubric.length,id+' full answer');
+   if(['arithmetic','graph','foreign'].includes(id))for(const r of rows.values())assert.equal(r.score,rubric.length,id+' protected answer');
+   results.push({id,rubric:rubric.length,rows:[...rows].sort((a,b)=>a[0]-b[0]).map(([mask,v])=>({mask,...v}))});
+  }
+  const loss=(id,mask)=>{const r=results.find(x=>x.id===id);return r.rubric-r.rows.find(x=>x.mask===mask).score;};
+  for(const [id,axis] of [['social','social'],['planning','planning'],['semantic','semantic'],['learning','learning'],['media','perception']])assert.ok(loss(id,1<<axes.indexOf(axis))>0,id+' positive lesion');
+  const joint=[];for(let i=0;i<axes.length;i++)for(let j=i+1;j<axes.length;j++){let interaction=0;for(const {id} of results)interaction+=loss(id,(1<<i)|(1<<j))-loss(id,1<<i)-loss(id,1<<j);joint.push({axes:[axes[i],axes[j]],interaction});}
+  assert.equal(results.length*masks.length,342);assert.equal(joint.length,28);
+  console.log('F05_C08_NATIVE '+JSON.stringify({axes,masks,results,joint,scope:'LOCAL_AUTHORED_ANSWER_RUBRIC_NOT_INDEPENDENT_UTILITY',graph_independent_turn_ablation:'NOT_EXPOSED',provider_cost:'NOT_MEASURED',authority:0}));
+ }finally{for(const [k,v] of Object.entries(old))v===undefined?delete process.env[k]:process.env[k]=v;}
+}));
