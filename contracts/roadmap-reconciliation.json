@@ -449,6 +449,11 @@
     "before_next": "ADAPTIVE_CONVERGENCE",
     "changes": [
       {
+        "path": ".github/workflows/recurrent-integral.yml",
+        "before": "100644 blob e55e6699f7673d81e2eb27158422f873a900aed1",
+        "after": "100644 blob 506f0bc73df55f6b0b2e94090b7961585223caad"
+      },
+      {
         "path": "contracts/documentation-reader-dod.json",
         "before": "100644 blob 5fe7e1039f2384cd872323cdcafc8b27d0b56ded",
         "after": "100644 blob 16ecbacd4f518c7131e6372f30ac270e29ef833f"
@@ -456,7 +461,7 @@
       {
         "path": "contracts/repository-simplification-decisions.json",
         "before": "100644 blob 9108ac4b36fc13a9c2816881df5ed53cc80b0ccc",
-        "after": "100644 blob 63b2b3f5a57a042c805a473fe9ef9563e04dd592"
+        "after": "100644 blob 9521b69535be27f282faedf85b74bf9666260ce1"
       },
       {
         "path": "docs/COGNITIVE_RESPONSIBILITIES.md",
@@ -536,7 +541,7 @@
       {
         "path": "test/repository-simplification-contract.test.mjs",
         "before": "100644 blob 83d9910367fcca47da8493cafd2810776959c90d",
-        "after": "100644 blob 48f954d0abc5cd530cfde74bcd8a163d1f42ed52"
+        "after": "100644 blob f15ad3307677feff3dea8ef7b14e0a3e280ec783"
       },
       {
         "path": "test/session-transaction-recovery.test.mjs",
