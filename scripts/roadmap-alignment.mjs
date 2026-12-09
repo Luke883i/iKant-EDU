@@ -58,7 +58,9 @@ export function historicalOperationalNext(c){
 // F04 migration: historical acceptance dependencies are never erased by navigation.
 // This version does not accept a self-declared F04 completion; a subsequent
 // reviewed source transition must bind actual native and merge evidence.
-export function operationalNext(c,verifyClosure=null){
+const F04_MERGE_WITNESS=Object.freeze({"schema":"ikant-phase-closure-witness/1","phase":"F04","authority":0,"external":"BLOCKED_EXTERNAL","source":"c6c56fdc6ba239c96f1c33f10703f6506ef529ad","candidate":"239bd8555b7b71178f2bfde48625d871b67736a8","merge":"a4220342d9d841fa7c08e45fa7521c7a49772e0d","tree":"32a3419c546cc53ee92cfd6aeaf81b89aea772f9","native_run":48323416197});
+function reviewedClosure(w,p){return p.id==='F04'&&equal(w,F04_MERGE_WITNESS);}
+export function operationalNext(c,verifyClosure=reviewedClosure){
  const historical=historicalOperationalNext(c),r=c.roadmap_alignment?.convergence?.active_route;
  if(!r){must(c.roadmap_alignment?.schema!=='ikant-roadmap-alignment/2','ACTIVE_ROUTE_MISSING');return historical;}
  must(r.schema==='ikant-operational-phase-route/1'&&r.scope==='DEVELOPMENT_GOVERNANCE_ONLY'&&r.authority===0&&r.external==='BLOCKED_EXTERNAL'&&r.release==='NOT_AUTHORIZED'&&/^[a-f0-9]{40}$/.test(r.base)&&r.qualification==='F04_CANDIDATE_NATIVE_CI_AND_SUCCESSOR_REVIEW_REQUIRED'&&r.base==='c6c56fdc6ba239c96f1c33f10703f6506ef529ad','ACTIVE_ROUTE_SCOPE');
@@ -168,6 +170,8 @@ if(process.argv[1]===fileURLToPath(import.meta.url)){
  try{
   const args=process.argv.slice(2),c=readJSON(resolve(ROOT,CANONICAL)),head=git('rev-parse','HEAD');
   const errors=validateAlignment(c);must(!errors.length,errors.join(','));
+  const closed=c.roadmap_alignment?.convergence?.active_route?.phases[4]?.closure;
+  if(closed){must(git('rev-parse',closed.merge+'^{tree}')===closed.tree&&git('rev-parse',closed.candidate+'^{tree}')===closed.tree&&git('rev-parse',closed.merge+'^1')===closed.source&&git('rev-parse',closed.merge+'^2')===closed.candidate,'F04_MERGE_TREE_BINDING');git('merge-base','--is-ancestor',closed.merge,head);}
   const anchor=c.roadmap_alignment.anchor;must(git('rev-parse',anchor.main_head+'^{tree}')===anchor.main_tree,'ANCHOR_TREE_MISMATCH');
   git('merge-base','--is-ancestor',anchor.main_head,head);
   if(args[0]==='--snapshot'){console.log(JSON.stringify({head,benchmark_blob:git('hash-object',CANONICAL),plan:benchmark(c),next_local:operationalNext(c),historical_next:liveNext(c),global_first_open:c.refactor_hypothesis.current_first_open,authority:'PROPOSAL_ONLY'},null,2));}

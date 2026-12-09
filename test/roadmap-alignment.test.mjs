@@ -179,13 +179,13 @@ test('Current detailed route cannot close wave by status-only promotion',()=>{
 });
 
 test('Bounded contraction entry is read-only, preserves every historical gate and rejects promotion',()=>{
- assert.equal(liveNext(candidate),'5.E.7.a');assert.equal(historicalOperationalNext(candidate),'6.A');assert.equal(operationalNext(candidate),'F04');
+ assert.equal(liveNext(candidate),'5.E.7.a');assert.equal(historicalOperationalNext(candidate),'6.A');assert.equal(operationalNext(candidate),'F05');
  for(const edit of [o=>o.allow_deletion=true,o=>o.external='AUTHORIZED',o=>o.authority=1,o=>o.work_next='6.B',o=>o.residual.pop(),o=>o.status='PASS_SCOPED']){const c=structuredClone(candidate);edit(c.roadmap_alignment.convergence.operational_exit);assert.throws(()=>historicalOperationalNext(c),/OPERATIONAL_ENTRY/);assert.ok(validateAlignment(c).some(e=>e.startsWith('OPERATIONAL_ENTRY')));}
- const c=structuredClone(candidate);delete c.roadmap_alignment.convergence.operational_exit;assert.equal(historicalOperationalNext(c),'5.E.7.a');assert.equal(operationalNext(c),'F04');
+ const c=structuredClone(candidate);delete c.roadmap_alignment.convergence.operational_exit;assert.equal(historicalOperationalNext(c),'5.E.7.a');assert.equal(operationalNext(c),'F05');
 });
 
 test('F04 active route is singular, scope-bound and cannot self-promote',()=>{
- assert.equal(operationalNext(candidate),'F04');
+ assert.equal(operationalNext(candidate),'F05');
  assert.equal(liveNext(candidate),'5.E.7.a');
  assert.equal(benchmark(candidate).local.length,9);
  assert.deepEqual(benchmark(candidate).local.map(p=>p.id),Array.from({length:9},(_,i)=>'F0'+i));
@@ -194,7 +194,7 @@ test('F04 active route is singular, scope-bound and cannot self-promote',()=>{
   [r=>r.phases[5].id='F04',/ACTIVE_PHASE_BINDING/],
   [r=>r.phases[6].needs=[],/ACTIVE_PHASE_BINDING/],
   [r=>r.phases[5].covers.pop(),/ACTIVE_PHASE_BINDING/],
-  [r=>r.phases[4].status='MERGED_PASS_SCOPED',/ACTIVE_UNVERIFIED_CLOSURE/],
+  [r=>r.phases[4].closure.merge='0'.repeat(40),/ACTIVE_UNVERIFIED_CLOSURE/],
   [r=>r.phases[7].status='PROPOSED',/ACTIVE_UNVERIFIED_CLOSURE/],
   [r=>r.external='PASS',/ACTIVE_ROUTE_SCOPE/],
   [r=>r.subphases.pop(),/ACTIVE_SUBPHASE_CROSSWALK/]
@@ -203,7 +203,7 @@ test('F04 active route is singular, scope-bound and cannot self-promote',()=>{
   assert.throws(()=>operationalNext(c),error);
   assert.ok(validateAlignment(c).some(e=>error.test(e)));
  }
- const d=read('docs/ROADMAP.md');assert.match(d,/Fase operativa corrente:.*F04/);assert.match(d,/Gate globale indipendente:.*K1.REVIEW/);
+ const d=read('docs/ROADMAP.md');assert.match(d,/Fase operativa corrente:.*F05/);assert.match(d,/Gate globale indipendente:.*K1.REVIEW/);
  assert.ok(d.indexOf('Fase operativa corrente')<d.indexOf('Rotta storica di qualificazione'));
 });
 
@@ -225,4 +225,11 @@ test('F04 completion requires an independently supplied verifier; a scoped fixtu
 test('F04 static direct consumers are classified and unexpected executable consumers remain unknown',()=>{
  const paths=['src/core.mjs','scripts/roadmap-alignment.mjs','src/unknown.mjs','docs/ROADMAP.md','test/new.test.mjs'];const texts=['docs/ROADMAP.md','operationalNext(c)','operationalNext(c)','active_route','operationalNext(c)'];
  const result=referenceInventory(candidate,paths,p=>Buffer.from(texts[paths.indexOf(p)]));assert.deepEqual(result.unknown_active_consumers,['src/unknown.mjs']);assert.equal(result.operational_consumers.length,5);assert.equal(result.operational_consumers.find(x=>x.path==='src/core.mjs').role,'DOCUMENT_READ_ONLY_CONSUMER');
+});
+
+test('Observed F04 witness is exact, local only, and rejects altered identities',()=>{
+ const c=structuredClone(candidate),p=c.roadmap_alignment.convergence.active_route.phases[4];
+ assert.equal(operationalNext(c),'F05');assert.equal(liveNext(c),'5.E.7.a');
+ for(const field of ['source','candidate','merge','tree','native_run','external','authority']){const f=structuredClone(c);f.roadmap_alignment.convergence.active_route.phases[4].closure[field]=null;assert.throws(()=>operationalNext(f),/ACTIVE_UNVERIFIED_CLOSURE/);}
+ const f=structuredClone(c);delete f.roadmap_alignment.convergence.active_route.phases[4].closure;assert.throws(()=>operationalNext(f),/ACTIVE_UNVERIFIED_CLOSURE/);
 });

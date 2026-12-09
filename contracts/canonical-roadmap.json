@@ -3077,14 +3077,25 @@
           {
             "id": "F04",
             "title": "Governance unificata",
-            "status": "PROPOSED",
+            "status": "MERGED_PASS_SCOPED",
             "needs": [
               "F03"
             ],
             "covers": [
               "D1-D7"
             ],
-            "exit": "Inventario, selezione unica, proiezioni, pin, falsificatori e CI esatta; review del successore."
+            "exit": "Inventario, selezione unica, proiezioni, pin, falsificatori e CI esatta; review del successore.",
+            "closure": {
+              "schema": "ikant-phase-closure-witness/1",
+              "phase": "F04",
+              "authority": 0,
+              "external": "BLOCKED_EXTERNAL",
+              "source": "c6c56fdc6ba239c96f1c33f10703f6506ef529ad",
+              "candidate": "239bd8555b7b71178f2bfde48625d871b67736a8",
+              "merge": "a4220342d9d841fa7c08e45fa7521c7a49772e0d",
+              "tree": "32a3419c546cc53ee92cfd6aeaf81b89aea772f9",
+              "native_run": 48323416197
+            }
           },
           {
             "id": "F05",
