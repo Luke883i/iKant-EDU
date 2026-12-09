@@ -6630,7 +6630,7 @@
         "path": "scripts/roadmap-alignment.mjs",
         "baseline_blob_sha": null,
         "previous_active_blob_sha": "128f916721e4991ff6040dc326b2ed5816106fa3",
-        "allowed_blob_sha": "c19d016a72ecf266e4c6dbd39de7a52edb24403a",
+        "allowed_blob_sha": "f8536fd6dc7ad3d5ff1b402f594ea46ff3871add",
         "reason": "Exact F04 governance successor: stable operational route, historical gates retained, source-bound projection or native oracle."
       },
       {

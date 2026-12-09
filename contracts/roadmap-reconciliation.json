@@ -679,7 +679,7 @@
       {
         "path": "contracts/repository-simplification-decisions.json",
         "before": "100644 blob 1953d7ca2f81b09818882a5d0b08d7ea1b9b0ea9",
-        "after": "100644 blob c82fb0269472493d475821ff4a974d5f13af555b"
+        "after": "100644 blob f993d83031e277805aef9f3a7af420fb0962a37c"
       },
       {
         "path": "docs/DEVELOPMENT_TRAJECTORY.md",
@@ -714,7 +714,7 @@
       {
         "path": "scripts/roadmap-alignment.mjs",
         "before": "100644 blob 128f916721e4991ff6040dc326b2ed5816106fa3",
-        "after": "100644 blob c19d016a72ecf266e4c6dbd39de7a52edb24403a"
+        "after": "100644 blob f8536fd6dc7ad3d5ff1b402f594ea46ff3871add"
       },
       {
         "path": "scripts/roadmap-continuation.mjs",
@@ -784,6 +784,12 @@
         "counterexample": "An unexpected executable references the selector or the two native surfaces diverge in source-bound roadmap delivery.",
         "oracle": "scripts/roadmap-alignment.mjs --inventory; test/documentation-reticulum.test.mjs",
         "status": "NOT_RUN"
+      },
+      {
+        "hypothesis": "The direct document consumer census is closed.",
+        "counterexample": "The K3 release candidate source manifest independently consumes the roadmap document; classify it as integrity, not selection.",
+        "oracle": "src/k3-release-candidate.mjs source inventory; GitHub run 48322616009",
+        "status": "REFUTED"
       }
     ],
     "external": "BLOCKED_EXTERNAL",
