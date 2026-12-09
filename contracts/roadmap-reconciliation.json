@@ -451,12 +451,12 @@
       {
         "path": "contracts/documentation-reader-dod.json",
         "before": "100644 blob 5fe7e1039f2384cd872323cdcafc8b27d0b56ded",
-        "after": "100644 blob d9a30f7e9c2cc0752d62b4a93417c9bcd344de82"
+        "after": "100644 blob 16ecbacd4f518c7131e6372f30ac270e29ef833f"
       },
       {
         "path": "contracts/repository-simplification-decisions.json",
         "before": "100644 blob 9108ac4b36fc13a9c2816881df5ed53cc80b0ccc",
-        "after": "100644 blob ca86fbfd4a037128291e39edbf3346a47f518962"
+        "after": "100644 blob 63b2b3f5a57a042c805a473fe9ef9563e04dd592"
       },
       {
         "path": "docs/COGNITIVE_RESPONSIBILITIES.md",
@@ -471,12 +471,12 @@
       {
         "path": "scripts/adaptive-local-adoption.mjs",
         "before": "100644 blob 4f0b7cda44df33ee78021e6692dfcb0d7c0ac71f",
-        "after": "100644 blob a5f933fc096609142d5fd6ff9de64162d7ade6b1"
+        "after": "100644 blob 1a7e99720933ea04dd5c1b1970f3371b75038654"
       },
       {
         "path": "scripts/adaptive-recurrent-learning.mjs",
         "before": "100644 blob 6949040ef6e4fb8e1c64e99e83fabdb934b3f133",
-        "after": "100644 blob 8667db8b1a55046dc38c191222c1178388e3cc5c"
+        "after": "100644 blob ed3a22c04e55e99658e3dae641df48bb8c633278"
       },
       {
         "path": "scripts/decision-control-contract-check.mjs",
@@ -486,12 +486,12 @@
       {
         "path": "src/cognitive-backlog.mjs",
         "before": "100644 blob 8e105c397bc4bcfc5514a6629d3f5babe5d4134e",
-        "after": "100644 blob 94569317fe3d102fd3693095f211458876293ade"
+        "after": "100644 blob c317eafe4281e58a8e1b57b1f70b4b4ec1380342"
       },
       {
         "path": "src/faculties.mjs",
         "before": "100644 blob bec837f37a702cab9d3764337defbc48fdd5776c",
-        "after": "100644 blob 0efcaf64313258657ac3878b14487ff8558d7fbd"
+        "after": "100644 blob a39f96bf44e7f8144b0f43278a161d012f48da6b"
       },
       {
         "path": "src/store.mjs",
@@ -511,7 +511,7 @@
       {
         "path": "test/constitutional-integrity.test.mjs",
         "before": null,
-        "after": "100644 blob 448d4736d9031f6ebf59db1c5b8f49952f85a683"
+        "after": "100644 blob 9a2778fd9fa10f5f68bde9ea806080a9657f0ee8"
       },
       {
         "path": "test/decision-control-contract.test.mjs",
@@ -558,7 +558,7 @@
     "decision": "KEEP",
     "intent": "Prevent stale state resurrection and unsupported premise promotion using existing owners.",
     "before_assessment": "PR124 had a green native suite but reproduced ABA and controlled grammar false support.",
-    "after_assessment": "Scoped runtime, mutation, historical epoch, signed orphan recovery and grammar controls pass after refinement. Full exact candidate suite and external checks remain separately required.",
+    "after_assessment": "Scoped runtime, physical lesions, signed recovery, and 240 inherited controlled premise cases pass after preserving asserted conjunctions and historical conclusion queries. Full exact candidate suite and external checks remain separately required.",
     "next_action": "Complete candidate native verification and independent review, then qualify attributable cognitive experience if accepted.",
     "rollback": "Quiesce all writers; forward-safe recovery preserves revocation metadata. Never restore revoked data or permit old writers on a migrated database.",
     "falsifiers": [
@@ -584,6 +584,12 @@
         "hypothesis": "Constitutional fencing preserves signed recovery after restart",
         "counterexample": "Signed orphan on fresh StateVault cache and postcommit replay",
         "oracle": "test/sovereignty-engineering.test.mjs S3 R1-R4",
+        "status": "PASS_SCOPED"
+      },
+      {
+        "hypothesis": "Bounded deduction preserves previously valid asserted conjunctions and questions",
+        "counterexample": "Phase minus3 rejected 16 valid assertions or conjunctions despite passing native suite",
+        "oracle": "B1 72, phase minus3 96, phase0 72 controlled cases",
         "status": "PASS_SCOPED"
       }
     ],

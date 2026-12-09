@@ -34,9 +34,9 @@ function singularPredicate(word){
 // A conclusion request is optional; unknown continuations abstain.
 function boundedDeduction(text){
   const current=text.normalize('NFC').trim();
-  const pair=/^(?:tutti|tutte)\s+(?:(?:i|le|gli)\s+)?([\p{L}]+)\s+sono\s+([\p{L}]+)\s*[.;]\s*([\p{Lu}][\p{L}]+)\s+(?:è|e')\s+un[ao]?\s+([\p{L}]+)(?:\s*[.;]\s*|$)([\s\S]*)$/u.exec(current.replace(/^[Tt]utt[ie]/u,m=>m.toLowerCase()));
-  if(!pair||nounStem(pair[1])!==nounStem(pair[4]))return null;
-  if(pair[5]&&!/^(?:che cosa|cosa|quale conclusione|quale conseguenza(?: logica)?)\s+(?:(?:puoi\s+)?dedu\p{L}*|(?:si\s+)?infer\p{L}*|segue|ne segue)\s*\?$/iu.test(pair[5]))return null;
+  const pair=/^(?:tutti|tutte)\s+(?:(?:i|le|gli)\s+)?([\p{L}]+)\s+sono\s+([\p{L}]+)\s*[.;]\s*([\p{Lu}][\p{L}]+)\s+(?:è|e')\s+un[ao]?\s+([\p{L}]+)(?:\s+e\s+un[ao]?\s+([\p{L}]+))?(?:\s*[.;]\s*|$)([\s\S]*)$/u.exec(current.replace(/^[Tt]utt[ie]/u,m=>m.toLowerCase()));
+  if(!pair||![pair[4],pair[5]].filter(Boolean).some(word=>nounStem(pair[1])===nounStem(word)))return null;
+  if(pair[6]&&!/^(?:che cosa|cosa|quale conclusione|quale conseguenza(?: logica)?)\s+(?:(?:puoi\s+)?dedu\p{L}*|(?:si\s+)?infer\p{L}*|(?:ne )?segue(?: necessariamente)?)\s*\?$/iu.test(pair[6]))return null;
   const universe=[null,pair[1],pair[2]],individual=[null,pair[3],pair[4]];
   const predicate=singularPredicate(universe[2]);
   if(!predicate)return null;

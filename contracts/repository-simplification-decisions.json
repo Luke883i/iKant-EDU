@@ -6140,7 +6140,7 @@
         "path": "contracts/documentation-reader-dod.json",
         "baseline_blob_sha": "1f3b002850623a6ffd7561f7c8c90b96d4bb216a",
         "previous_active_blob_sha": "5fe7e1039f2384cd872323cdcafc8b27d0b56ded",
-        "allowed_blob_sha": "d9a30f7e9c2cc0752d62b4a93417c9bcd344de82",
+        "allowed_blob_sha": "16ecbacd4f518c7131e6372f30ac270e29ef833f",
         "reason": "Bounded constitutional successor and exact dependent source qualification."
       },
       {
@@ -6161,14 +6161,14 @@
         "path": "scripts/adaptive-local-adoption.mjs",
         "baseline_blob_sha": null,
         "previous_active_blob_sha": "4f0b7cda44df33ee78021e6692dfcb0d7c0ac71f",
-        "allowed_blob_sha": "a5f933fc096609142d5fd6ff9de64162d7ade6b1",
+        "allowed_blob_sha": "1a7e99720933ea04dd5c1b1970f3371b75038654",
         "reason": "Bounded constitutional successor and exact dependent source qualification."
       },
       {
         "path": "scripts/adaptive-recurrent-learning.mjs",
         "baseline_blob_sha": null,
         "previous_active_blob_sha": "6949040ef6e4fb8e1c64e99e83fabdb934b3f133",
-        "allowed_blob_sha": "8667db8b1a55046dc38c191222c1178388e3cc5c",
+        "allowed_blob_sha": "ed3a22c04e55e99658e3dae641df48bb8c633278",
         "reason": "Bounded constitutional successor and exact dependent source qualification."
       },
       {
@@ -6182,14 +6182,14 @@
         "path": "src/cognitive-backlog.mjs",
         "baseline_blob_sha": "59f28900a594336979bb104b1faad8d34230c9da",
         "previous_active_blob_sha": "8e105c397bc4bcfc5514a6629d3f5babe5d4134e",
-        "allowed_blob_sha": "94569317fe3d102fd3693095f211458876293ade",
+        "allowed_blob_sha": "c317eafe4281e58a8e1b57b1f70b4b4ec1380342",
         "reason": "Bounded constitutional successor and exact dependent source qualification."
       },
       {
         "path": "src/faculties.mjs",
         "baseline_blob_sha": "053ae91ff40a344292fa84f72ff174b7ccf40da6",
         "previous_active_blob_sha": "bec837f37a702cab9d3764337defbc48fdd5776c",
-        "allowed_blob_sha": "0efcaf64313258657ac3878b14487ff8558d7fbd",
+        "allowed_blob_sha": "a39f96bf44e7f8144b0f43278a161d012f48da6b",
         "reason": "Bounded constitutional successor and exact dependent source qualification."
       },
       {
@@ -6217,7 +6217,7 @@
         "path": "test/constitutional-integrity.test.mjs",
         "baseline_blob_sha": null,
         "previous_active_blob_sha": null,
-        "allowed_blob_sha": "448d4736d9031f6ebf59db1c5b8f49952f85a683",
+        "allowed_blob_sha": "9a2778fd9fa10f5f68bde9ea806080a9657f0ee8",
         "reason": "Bounded constitutional successor and exact dependent source qualification."
       },
       {
