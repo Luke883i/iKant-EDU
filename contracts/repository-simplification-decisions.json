@@ -6378,7 +6378,7 @@
         "path": "contracts/documentation-reader-dod.json",
         "baseline_blob_sha": "1f3b002850623a6ffd7561f7c8c90b96d4bb216a",
         "previous_active_blob_sha": "45fa6c7574cfbab5ad9e36fde3dd341e1fd9ed98",
-        "allowed_blob_sha": "73e94c279c71a804f1c041e5f64783423a5a8e70",
+        "allowed_blob_sha": "088bc89410e0e2448eef9e948c7f1bd82b46f3e3",
         "reason": "Exact source successor for bounded experimental self, checkpoint continuity, native decision or voice qualification and inherited assurance."
       },
       {
@@ -6406,14 +6406,14 @@
         "path": "scripts/adaptive-local-adoption.mjs",
         "baseline_blob_sha": null,
         "previous_active_blob_sha": "695c38b546fb3f29b80ae62b61b248c04b661fe0",
-        "allowed_blob_sha": "c3a2768e25b95800e45512067c397c2e36dcce4c",
+        "allowed_blob_sha": "6fcb8f8d8a7f8aa0fa93dd72d6e7345146c4e24f",
         "reason": "Exact source successor for bounded experimental self, checkpoint continuity, native decision or voice qualification and inherited assurance."
       },
       {
         "path": "scripts/adaptive-recurrent-learning.mjs",
         "baseline_blob_sha": null,
         "previous_active_blob_sha": "1ab003bd3c1985a8b514261fc1c71581f0ed0d1d",
-        "allowed_blob_sha": "934e960b1bbd6bc613774bf49c1e4265be82bdd9",
+        "allowed_blob_sha": "49d93a144f17821d3da1e664992f89c5f1db1bf6",
         "reason": "Exact source successor for bounded experimental self, checkpoint continuity, native decision or voice qualification and inherited assurance."
       },
       {
@@ -6441,7 +6441,7 @@
         "path": "src/cognitive-backlog.mjs",
         "baseline_blob_sha": "59f28900a594336979bb104b1faad8d34230c9da",
         "previous_active_blob_sha": "c317eafe4281e58a8e1b57b1f70b4b4ec1380342",
-        "allowed_blob_sha": "3ded2f6f62f109869a92e22a32cafa1b1d28cc44",
+        "allowed_blob_sha": "a0cf45265e2a4dfd2e5a07bc2401287f3f274381",
         "reason": "Exact source successor for bounded experimental self, checkpoint continuity, native decision or voice qualification and inherited assurance."
       },
       {
@@ -6455,7 +6455,7 @@
         "path": "src/openai-responses.mjs",
         "baseline_blob_sha": "8b6b580f760c5fbb39cb13cb71802a6b48416c12",
         "previous_active_blob_sha": "e95f1e73079c8ee506a82a4635c595d7052f16ab",
-        "allowed_blob_sha": "632a74506e29433636252998be0c8896d1aea083",
+        "allowed_blob_sha": "36f79a09dcc12c7d990798a11e081f40dd454f40",
         "reason": "Exact source successor for bounded experimental self, checkpoint continuity, native decision or voice qualification and inherited assurance."
       },
       {
@@ -6470,6 +6470,20 @@
         "baseline_blob_sha": null,
         "previous_active_blob_sha": "cfb1a81ed27a8a86874171944c82a0011b02ace6",
         "allowed_blob_sha": "64e6813bf2fa3f93057f37e3218be45e906a0daf",
+        "reason": "Exact source successor for bounded experimental self, checkpoint continuity, native decision or voice qualification and inherited assurance."
+      },
+      {
+        "path": "test/adaptive-strategy.test.mjs",
+        "baseline_blob_sha": null,
+        "previous_active_blob_sha": "438da118ffbd21f51e38d9a43991a69629b49cde",
+        "allowed_blob_sha": "4926e46f62c6df79b01c92d19918fb15c5c7ff54",
+        "reason": "Exact source successor for bounded experimental self, checkpoint continuity, native decision or voice qualification and inherited assurance."
+      },
+      {
+        "path": "test/adaptive-utility-measurement.test.mjs",
+        "baseline_blob_sha": null,
+        "previous_active_blob_sha": "53401ba67a6921d7b2d812539527b47bae876221",
+        "allowed_blob_sha": "ced9eb0c7e72aba80ba083f3ef13a3005d70c098",
         "reason": "Exact source successor for bounded experimental self, checkpoint continuity, native decision or voice qualification and inherited assurance."
       },
       {
@@ -6504,7 +6518,7 @@
         "path": "test/repository-simplification-contract.test.mjs",
         "baseline_blob_sha": null,
         "previous_active_blob_sha": "6f4d08103901644d8f6004feff0969de91c36570",
-        "allowed_blob_sha": "9d0bd7b125f2c5522f659bc3f958725d68322ab9",
+        "allowed_blob_sha": "09cb79039b1fcafda60f3b86f9ffaa4ab23ae95a",
         "reason": "Exact source successor for bounded experimental self, checkpoint continuity, native decision or voice qualification and inherited assurance."
       },
       {
@@ -6512,6 +6526,13 @@
         "baseline_blob_sha": null,
         "previous_active_blob_sha": "23313e0091bdeb10d9e6b2455ddcffe32ce2ecde",
         "allowed_blob_sha": "25addbaf4c37e97cb466b91a390bd802cac4ce18",
+        "reason": "Exact source successor for bounded experimental self, checkpoint continuity, native decision or voice qualification and inherited assurance."
+      },
+      {
+        "path": "test/w2-bounded-fallback.test.mjs",
+        "baseline_blob_sha": "82553fd247c3b97ed1d16ead9d27cd111fd553ec",
+        "previous_active_blob_sha": "b2e74bf767c0c660a68b16c33ddcd7dda2b2609a",
+        "allowed_blob_sha": "e7e7aa49574a7f424c289ebb288702e08d12bb09",
         "reason": "Exact source successor for bounded experimental self, checkpoint continuity, native decision or voice qualification and inherited assurance."
       }
     ]

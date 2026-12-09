@@ -11,7 +11,7 @@ const stateDigest=x=>bytesSha(JSON.stringify(x,(k,v)=>v&&!Array.isArray(v)&&type
 const lastObservation=r=>r.history.findLast(e=>e.type==='OBSERVATION');
 const checkpointBound=(report,state)=>{const last=lastObservation(report);return !!last&&state?.scope===report.scope&&state.seq===last.actual.receipt.seq&&stateDigest(state)===last.actual.receipt.state_sha256;};
 const must=(v,e)=>{if(!v)throw Error(e);};
-const pin='c3a2768e25b95800e45512067c397c2e36dcce4c';
+const pin='6fcb8f8d8a7f8aa0fa93dd72d6e7345146c4e24f';
 const attributionPredecessor={source:'2527b33428cfc132564ce7777e7ef338ed3074ac908badcf6ef0afa9431e8260',adoption:'695c38b546fb3f29b80ae62b61b248c04b661fe0'};
 const COHORT_POLICY='BOUNDED_PROBLEM_V1';
 const own=bytesSha(readFileSync(new URL(import.meta.url)));

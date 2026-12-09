@@ -224,7 +224,8 @@ test('Adaptive source: scoped contract binds candidate, retained owners and auth
   if(compositionRow){assert.equal(compositionRow.previous_active_blob_sha,qualifiedActive,path);assert.equal(execFileSync('git',['rev-parse',os15.source_base_sha+':'+path],{cwd:root,encoding:'utf8'}).trim(),qualifiedActive,path);}
   const constitutionalPrevious=compositionRow?.allowed_blob_sha??qualifiedActive,constitutionalEpoch=transitions.constitutional_integrity_source_transitions,constitutionalRow=constitutionalEpoch.files.find(x=>x.path===path);
   assert.equal(constitutionalEpoch.source_base_sha,'6d876c9f1ecbc19eae2a19791a73e8be1c7baaac');assert.equal(constitutionalEpoch.external_release,'BLOCKED_EXTERNAL');if(constitutionalRow){assert.equal(constitutionalRow.previous_active_blob_sha,constitutionalPrevious,path);assert.equal(execFileSync('git',['rev-parse',constitutionalEpoch.source_base_sha+':'+path],{cwd:root,encoding:'utf8'}).trim(),constitutionalPrevious,path);}
-  assert.equal(execFileSync('git',['hash-object',path],{cwd:root,encoding:'utf8'}).trim(),constitutionalRow?.allowed_blob_sha??constitutionalPrevious,'SOURCE_DRIFT:'+path);
+  const priorSelf=constitutionalRow?.allowed_blob_sha??constitutionalPrevious,selfEpoch=transitions.experimental_self_source_transitions,selfRow=selfEpoch.files.find(x=>x.path===path);assert.equal(selfEpoch.source_base_sha,'e615f0f276755a0283d3a08364c299d88697d945');assert.equal(selfEpoch.external_release,'BLOCKED_EXTERNAL');if(selfRow){assert.equal(selfRow.previous_active_blob_sha,priorSelf,path);assert.equal(execFileSync('git',['rev-parse',selfEpoch.source_base_sha+':'+path],{encoding:'utf8'}).trim(),priorSelf,path);}
+  assert.equal(execFileSync('git',['hash-object',path],{cwd:root,encoding:'utf8'}).trim(),selfRow?.allowed_blob_sha??priorSelf,'SOURCE_DRIFT:'+path);
  }
 });
 

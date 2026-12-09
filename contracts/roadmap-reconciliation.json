@@ -466,7 +466,7 @@
       {
         "path": "contracts/repository-simplification-decisions.json",
         "before": "100644 blob 951d4f691613b969ffc6773ba87b2b1c7ba29a49",
-        "after": "100644 blob d7f17701c3fa86d44a55f523089c4a7c4b0dd728"
+        "after": "100644 blob d601a56bb5b7a871041e55ccd1e26dc85094d006"
       },
       {
         "path": "docs/COGNITIVE_RESPONSIBILITIES.md",
@@ -506,7 +506,7 @@
       {
         "path": "src/cognitive-backlog.mjs",
         "before": "100644 blob c317eafe4281e58a8e1b57b1f70b4b4ec1380342",
-        "after": "100644 blob 3ded2f6f62f109869a92e22a32cafa1b1d28cc44"
+        "after": "100644 blob a0cf45265e2a4dfd2e5a07bc2401287f3f274381"
       },
       {
         "path": "src/core.mjs",
@@ -516,7 +516,7 @@
       {
         "path": "src/openai-responses.mjs",
         "before": "100644 blob e95f1e73079c8ee506a82a4635c595d7052f16ab",
-        "after": "100644 blob 632a74506e29433636252998be0c8896d1aea083"
+        "after": "100644 blob 36f79a09dcc12c7d990798a11e081f40dd454f40"
       },
       {
         "path": "test/adaptive-recurrent-learning.test.mjs",
@@ -527,6 +527,16 @@
         "path": "test/adaptive-strategy-synthesis.test.mjs",
         "before": "100644 blob cfb1a81ed27a8a86874171944c82a0011b02ace6",
         "after": "100644 blob 64e6813bf2fa3f93057f37e3218be45e906a0daf"
+      },
+      {
+        "path": "test/adaptive-strategy.test.mjs",
+        "before": "100644 blob 438da118ffbd21f51e38d9a43991a69629b49cde",
+        "after": "100644 blob 4926e46f62c6df79b01c92d19918fb15c5c7ff54"
+      },
+      {
+        "path": "test/adaptive-utility-measurement.test.mjs",
+        "before": "100644 blob 53401ba67a6921d7b2d812539527b47bae876221",
+        "after": "100644 blob ced9eb0c7e72aba80ba083f3ef13a3005d70c098"
       },
       {
         "path": "test/complete-cognition.test.mjs",
@@ -551,12 +561,17 @@
       {
         "path": "test/repository-simplification-contract.test.mjs",
         "before": "100644 blob 6f4d08103901644d8f6004feff0969de91c36570",
-        "after": "100644 blob 9d0bd7b125f2c5522f659bc3f958725d68322ab9"
+        "after": "100644 blob 09cb79039b1fcafda60f3b86f9ffaa4ab23ae95a"
       },
       {
         "path": "test/surface-unification.test.mjs",
         "before": "100644 blob 23313e0091bdeb10d9e6b2455ddcffe32ce2ecde",
         "after": "100644 blob 25addbaf4c37e97cb466b91a390bd802cac4ce18"
+      },
+      {
+        "path": "test/w2-bounded-fallback.test.mjs",
+        "before": "100644 blob b2e74bf767c0c660a68b16c33ddcd7dda2b2609a",
+        "after": "100644 blob e7e7aa49574a7f424c289ebb288702e08d12bb09"
       }
     ],
     "after_next": "ADAPTIVE_CONVERGENCE",
