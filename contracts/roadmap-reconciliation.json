@@ -1,163 +1,42 @@
 {
   "schema": "ikant-roadmap-reconciliation/1",
-  "base_head": "c6c56fdc6ba239c96f1c33f10703f6506ef529ad",
-  "benchmark_blob": "740b5e90e348200d228ae031b55cdab79c9a7f3f",
-  "candidate_blob": "fa866acfcb5b3ddbdc316faca9467422206975b9",
+  "base_head": "a4220342d9d841fa7c08e45fa7521c7a49772e0d",
+  "benchmark_blob": "fa866acfcb5b3ddbdc316faca9467422206975b9",
+  "candidate_blob": "1b85f2084a78ff4e7caa8848ac7d75aa8e521314",
   "source_status": "SESSION_PROPOSAL_REPORTED",
-  "origin": "Authorized F04 candidate bundle: actual proposed F phases and separately declared inherited global gate and typed leaves; missing session fields remain explicit.",
+  "origin": "User-authorized next F05 slice, continuing the earlier candidate; only explicitly discussed statuses and global first-open are transcribed.",
   "authority": "PROPOSAL_ONLY_NO_APPROVAL",
   "relay": "REQUIRED_NOT_ATTESTED",
-  "selected": "F04",
-  "next_action": "Run exact candidate native assurance and require reviewed successor before F05; preserve independent global gate.",
+  "selected": "F04 reviewed exit and F05.02 bounded method with explicit source epoch",
+  "next_action": "Qualify exact candidate on authentic native CI, then continue F05.01 causal inventory; F05.03-06 and independent acceptance remain open.",
   "session": {
     "global": [],
     "reticulum": [
       {
         "id": "GLOBAL_STOP",
         "first": "K1.REVIEW"
-      },
-      {
-        "id": "TYPED_AND",
-        "ids": [
-          "K1.REVIEW:S",
-          "K1.REVIEW:T",
-          "K1.REVIEW:E",
-          "K2.LINEAGE:S",
-          "K2.LINEAGE:T",
-          "K2.LINEAGE:E",
-          "K2.PRECOMMIT:S",
-          "K2.PRECOMMIT:T",
-          "K2.PRECOMMIT:E",
-          "K2.DELTA:S",
-          "K2.DELTA:T",
-          "K2.DELTA:E",
-          "K2.CONSUMER:S",
-          "K2.CONSUMER:T",
-          "K2.CONSUMER:E",
-          "K3.STAGING:S",
-          "K3.STAGING:T",
-          "K3.STAGING:E",
-          "K4.CHATGPT:S",
-          "K4.CHATGPT:T",
-          "K4.CHATGPT:E",
-          "K5.VALUE:S",
-          "K5.VALUE:T",
-          "K5.VALUE:E"
-        ]
       }
     ],
     "local": [
       {
-        "id": "F00",
-        "title": "Fondamenti scientifici",
-        "status": "LOCAL_PROGRAM_COMPLETE",
-        "needs": [],
-        "covers": [
-          "000-010"
-        ]
-      },
-      {
-        "id": "F01",
-        "title": "Integrita costituzionale",
-        "status": "MERGED_PASS_SCOPED",
-        "needs": [
-          "F00"
-        ],
-        "covers": [
-          "PR125"
-        ]
-      },
-      {
-        "id": "F02",
-        "title": "Esperienza attribuibile",
-        "status": "MERGED_PASS_SCOPED",
-        "needs": [
-          "F01"
-        ],
-        "covers": [
-          "PR126"
-        ]
-      },
-      {
-        "id": "F03",
-        "title": "Io sperimentale",
-        "status": "MERGED_PASS_SCOPED",
-        "needs": [
-          "F02"
-        ],
-        "covers": [
-          "PR127"
-        ]
-      },
-      {
         "id": "F04",
-        "title": "Governance unificata",
-        "status": "PROPOSED",
-        "needs": [
-          "F03"
-        ],
-        "covers": [
-          "D1-D7"
-        ]
+        "status": "MERGED_PASS_SCOPED"
       },
       {
         "id": "F05",
-        "title": "Effettivita cognitiva",
-        "status": "OPEN",
-        "needs": [
-          "F04"
-        ],
-        "covers": [
-          "5.E.7.a",
-          "5.E.7.b",
-          "5.E.7.c",
-          "5.E.7.d",
-          "5.E.7.e",
-          "I07",
-          "C08",
-          "S08"
-        ]
+        "status": "OPEN"
       },
       {
         "id": "F06",
-        "title": "Contrazione",
-        "status": "OPEN",
-        "needs": [
-          "F05"
-        ],
-        "covers": [
-          "6.A",
-          "6.B",
-          "6.C",
-          "6.D"
-        ]
+        "status": "OPEN"
       },
       {
         "id": "F07",
-        "title": "Qualificazione indipendente",
-        "status": "BLOCKED_EXTERNAL",
-        "needs": [
-          "F06"
-        ],
-        "covers": [
-          "7.A",
-          "A11",
-          "I08",
-          "C09",
-          "S09"
-        ]
+        "status": "BLOCKED_EXTERNAL"
       },
       {
         "id": "F08",
-        "title": "Consolidamento prodotto",
-        "status": "BLOCKED_EXTERNAL",
-        "needs": [
-          "F07"
-        ],
-        "covers": [
-          "7.B",
-          "K0-K5"
-        ]
+        "status": "BLOCKED_EXTERNAL"
       }
     ]
   },
@@ -215,74 +94,70 @@
         "fields": []
       },
       {
-        "id": "DIFF:RETICULUM:TYPED_AND",
+        "id": "REPO_ONLY:RETICULUM:TYPED_AND",
+        "fields": []
+      },
+      {
+        "id": "REPO_ONLY:LOCAL:F00",
+        "fields": []
+      },
+      {
+        "id": "REPO_ONLY:LOCAL:F01",
+        "fields": []
+      },
+      {
+        "id": "REPO_ONLY:LOCAL:F02",
+        "fields": []
+      },
+      {
+        "id": "REPO_ONLY:LOCAL:F03",
+        "fields": []
+      },
+      {
+        "id": "DIFF:LOCAL:F04",
         "fields": [
-          "closure"
+          "covers",
+          "exit",
+          "needs",
+          "status",
+          "title"
         ]
       },
       {
-        "id": "REPO_ONLY:LOCAL:ADAPTIVE_ADMISSION",
-        "fields": []
+        "id": "DIFF:LOCAL:F05",
+        "fields": [
+          "covers",
+          "exit",
+          "needs",
+          "title"
+        ]
       },
       {
-        "id": "REPO_ONLY:LOCAL:ARCHITECTURAL_CONTRACTION",
-        "fields": []
+        "id": "DIFF:LOCAL:F06",
+        "fields": [
+          "covers",
+          "exit",
+          "needs",
+          "title"
+        ]
       },
       {
-        "id": "REPO_ONLY:LOCAL:COGNITIVE_CONTINUITY",
-        "fields": []
+        "id": "DIFF:LOCAL:F07",
+        "fields": [
+          "covers",
+          "exit",
+          "needs",
+          "title"
+        ]
       },
       {
-        "id": "REPO_ONLY:LOCAL:COGNITIVE_UTILITY",
-        "fields": []
-      },
-      {
-        "id": "REPO_ONLY:LOCAL:DIALOGUE_ABSTRACTION",
-        "fields": []
-      },
-      {
-        "id": "REPO_ONLY:LOCAL:EPISTEMIC_REVISION",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:LOCAL:F00",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:LOCAL:F01",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:LOCAL:F02",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:LOCAL:F03",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:LOCAL:F04",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:LOCAL:F05",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:LOCAL:F06",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:LOCAL:F07",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:LOCAL:F08",
-        "fields": []
-      },
-      {
-        "id": "REPO_ONLY:LOCAL:OPERATIONAL_DELIVERY",
-        "fields": []
+        "id": "DIFF:LOCAL:F08",
+        "fields": [
+          "covers",
+          "exit",
+          "needs",
+          "title"
+        ]
       }
     ],
     "candidate_gaps": [
@@ -338,458 +213,390 @@
         "fields": []
       },
       {
-        "id": "DIFF:RETICULUM:TYPED_AND",
-        "fields": [
-          "closure"
-        ]
+        "id": "REPO_ONLY:RETICULUM:TYPED_AND",
+        "fields": []
       },
       {
-        "id": "DIFF:LOCAL:F00",
-        "fields": [
-          "exit"
-        ]
+        "id": "REPO_ONLY:LOCAL:F00",
+        "fields": []
       },
       {
-        "id": "DIFF:LOCAL:F01",
-        "fields": [
-          "exit"
-        ]
+        "id": "REPO_ONLY:LOCAL:F01",
+        "fields": []
       },
       {
-        "id": "DIFF:LOCAL:F02",
-        "fields": [
-          "exit"
-        ]
+        "id": "REPO_ONLY:LOCAL:F02",
+        "fields": []
       },
       {
-        "id": "DIFF:LOCAL:F03",
-        "fields": [
-          "exit"
-        ]
+        "id": "REPO_ONLY:LOCAL:F03",
+        "fields": []
       },
       {
         "id": "DIFF:LOCAL:F04",
         "fields": [
-          "exit"
+          "closure",
+          "covers",
+          "exit",
+          "needs",
+          "title"
         ]
       },
       {
         "id": "DIFF:LOCAL:F05",
         "fields": [
-          "exit"
+          "covers",
+          "exit",
+          "needs",
+          "title"
         ]
       },
       {
         "id": "DIFF:LOCAL:F06",
         "fields": [
-          "exit"
+          "covers",
+          "exit",
+          "needs",
+          "title"
         ]
       },
       {
         "id": "DIFF:LOCAL:F07",
         "fields": [
-          "exit"
+          "covers",
+          "exit",
+          "needs",
+          "title"
         ]
       },
       {
         "id": "DIFF:LOCAL:F08",
         "fields": [
-          "exit"
+          "covers",
+          "exit",
+          "needs",
+          "title"
         ]
       }
     ],
     "source_changes": [
-      "$.roadmap_alignment.convergence.active_route",
-      "$.roadmap_alignment.schema"
+      "$.roadmap_alignment.convergence.active_route.phases"
     ]
   },
   "dispositions": [
     {
-      "id": "DIFF:LOCAL:F00",
-      "action": "KEEP_GAP",
-      "reason": "Session proposal is intentionally incomplete; retain canonical obligations and required review without fabricated agreement.",
-      "evidence": "F04 bundle proposal and canonical exact source"
-    },
-    {
-      "id": "DIFF:LOCAL:F01",
-      "action": "KEEP_GAP",
-      "reason": "Session proposal is intentionally incomplete; retain canonical obligations and required review without fabricated agreement.",
-      "evidence": "F04 bundle proposal and canonical exact source"
-    },
-    {
-      "id": "DIFF:LOCAL:F02",
-      "action": "KEEP_GAP",
-      "reason": "Session proposal is intentionally incomplete; retain canonical obligations and required review without fabricated agreement.",
-      "evidence": "F04 bundle proposal and canonical exact source"
-    },
-    {
-      "id": "DIFF:LOCAL:F03",
-      "action": "KEEP_GAP",
-      "reason": "Session proposal is intentionally incomplete; retain canonical obligations and required review without fabricated agreement.",
-      "evidence": "F04 bundle proposal and canonical exact source"
-    },
-    {
       "id": "DIFF:LOCAL:F04",
       "action": "KEEP_GAP",
-      "reason": "Session proposal is intentionally incomplete; retain canonical obligations and required review without fabricated agreement.",
-      "evidence": "F04 bundle proposal and canonical exact source"
+      "reason": "Untranscribed session details remain gaps; canonical obligations are not removed.",
+      "evidence": "Prior F05 candidate and exact merged PR128 source."
     },
     {
       "id": "DIFF:LOCAL:F05",
       "action": "KEEP_GAP",
-      "reason": "Session proposal is intentionally incomplete; retain canonical obligations and required review without fabricated agreement.",
-      "evidence": "F04 bundle proposal and canonical exact source"
+      "reason": "Untranscribed session details remain gaps; canonical obligations are not removed.",
+      "evidence": "Prior F05 candidate and exact merged PR128 source."
     },
     {
       "id": "DIFF:LOCAL:F06",
       "action": "KEEP_GAP",
-      "reason": "Session proposal is intentionally incomplete; retain canonical obligations and required review without fabricated agreement.",
-      "evidence": "F04 bundle proposal and canonical exact source"
+      "reason": "Untranscribed session details remain gaps; canonical obligations are not removed.",
+      "evidence": "Prior F05 candidate and exact merged PR128 source."
     },
     {
       "id": "DIFF:LOCAL:F07",
       "action": "KEEP_GAP",
-      "reason": "Session proposal is intentionally incomplete; retain canonical obligations and required review without fabricated agreement.",
-      "evidence": "F04 bundle proposal and canonical exact source"
+      "reason": "Untranscribed session details remain gaps; canonical obligations are not removed.",
+      "evidence": "Prior F05 candidate and exact merged PR128 source."
     },
     {
       "id": "DIFF:LOCAL:F08",
       "action": "KEEP_GAP",
-      "reason": "Session proposal is intentionally incomplete; retain canonical obligations and required review without fabricated agreement.",
-      "evidence": "F04 bundle proposal and canonical exact source"
+      "reason": "Untranscribed session details remain gaps; canonical obligations are not removed.",
+      "evidence": "Prior F05 candidate and exact merged PR128 source."
     },
     {
       "id": "DIFF:RETICULUM:GLOBAL_STOP",
       "action": "KEEP_GAP",
-      "reason": "Session proposal is intentionally incomplete; retain canonical obligations and required review without fabricated agreement.",
-      "evidence": "F04 bundle proposal and canonical exact source"
-    },
-    {
-      "id": "DIFF:RETICULUM:TYPED_AND",
-      "action": "KEEP_GAP",
-      "reason": "Session proposal is intentionally incomplete; retain canonical obligations and required review without fabricated agreement.",
-      "evidence": "F04 bundle proposal and canonical exact source"
+      "reason": "Untranscribed session details remain gaps; canonical obligations are not removed.",
+      "evidence": "Prior F05 candidate and exact merged PR128 source."
     },
     {
       "id": "REPO_ONLY:GLOBAL:K0",
       "action": "KEEP_GAP",
-      "reason": "Session proposal is intentionally incomplete; retain canonical obligations and required review without fabricated agreement.",
-      "evidence": "F04 bundle proposal and canonical exact source"
+      "reason": "Untranscribed session details remain gaps; canonical obligations are not removed.",
+      "evidence": "Prior F05 candidate and exact merged PR128 source."
     },
     {
       "id": "REPO_ONLY:GLOBAL:K1",
       "action": "KEEP_GAP",
-      "reason": "Session proposal is intentionally incomplete; retain canonical obligations and required review without fabricated agreement.",
-      "evidence": "F04 bundle proposal and canonical exact source"
+      "reason": "Untranscribed session details remain gaps; canonical obligations are not removed.",
+      "evidence": "Prior F05 candidate and exact merged PR128 source."
     },
     {
       "id": "REPO_ONLY:GLOBAL:K2",
       "action": "KEEP_GAP",
-      "reason": "Session proposal is intentionally incomplete; retain canonical obligations and required review without fabricated agreement.",
-      "evidence": "F04 bundle proposal and canonical exact source"
+      "reason": "Untranscribed session details remain gaps; canonical obligations are not removed.",
+      "evidence": "Prior F05 candidate and exact merged PR128 source."
     },
     {
       "id": "REPO_ONLY:GLOBAL:K3",
       "action": "KEEP_GAP",
-      "reason": "Session proposal is intentionally incomplete; retain canonical obligations and required review without fabricated agreement.",
-      "evidence": "F04 bundle proposal and canonical exact source"
+      "reason": "Untranscribed session details remain gaps; canonical obligations are not removed.",
+      "evidence": "Prior F05 candidate and exact merged PR128 source."
     },
     {
       "id": "REPO_ONLY:GLOBAL:K4",
       "action": "KEEP_GAP",
-      "reason": "Session proposal is intentionally incomplete; retain canonical obligations and required review without fabricated agreement.",
-      "evidence": "F04 bundle proposal and canonical exact source"
+      "reason": "Untranscribed session details remain gaps; canonical obligations are not removed.",
+      "evidence": "Prior F05 candidate and exact merged PR128 source."
     },
     {
       "id": "REPO_ONLY:GLOBAL:K5",
       "action": "KEEP_GAP",
-      "reason": "Session proposal is intentionally incomplete; retain canonical obligations and required review without fabricated agreement.",
-      "evidence": "F04 bundle proposal and canonical exact source"
+      "reason": "Untranscribed session details remain gaps; canonical obligations are not removed.",
+      "evidence": "Prior F05 candidate and exact merged PR128 source."
     },
     {
-      "id": "REPO_ONLY:LOCAL:ADAPTIVE_ADMISSION",
-      "action": "UPDATE_REPOSITORY",
-      "reason": "The authorized F phase route replaces the historical operational ordering while retaining acceptance evidence.",
-      "evidence": "F04 bundle proposal and canonical exact source"
+      "id": "REPO_ONLY:LOCAL:F00",
+      "action": "KEEP_GAP",
+      "reason": "Untranscribed session details remain gaps; canonical obligations are not removed.",
+      "evidence": "Prior F05 candidate and exact merged PR128 source."
     },
     {
-      "id": "REPO_ONLY:LOCAL:ARCHITECTURAL_CONTRACTION",
-      "action": "UPDATE_REPOSITORY",
-      "reason": "The authorized F phase route replaces the historical operational ordering while retaining acceptance evidence.",
-      "evidence": "F04 bundle proposal and canonical exact source"
+      "id": "REPO_ONLY:LOCAL:F01",
+      "action": "KEEP_GAP",
+      "reason": "Untranscribed session details remain gaps; canonical obligations are not removed.",
+      "evidence": "Prior F05 candidate and exact merged PR128 source."
     },
     {
-      "id": "REPO_ONLY:LOCAL:COGNITIVE_CONTINUITY",
-      "action": "UPDATE_REPOSITORY",
-      "reason": "The authorized F phase route replaces the historical operational ordering while retaining acceptance evidence.",
-      "evidence": "F04 bundle proposal and canonical exact source"
+      "id": "REPO_ONLY:LOCAL:F02",
+      "action": "KEEP_GAP",
+      "reason": "Untranscribed session details remain gaps; canonical obligations are not removed.",
+      "evidence": "Prior F05 candidate and exact merged PR128 source."
     },
     {
-      "id": "REPO_ONLY:LOCAL:COGNITIVE_UTILITY",
-      "action": "UPDATE_REPOSITORY",
-      "reason": "The authorized F phase route replaces the historical operational ordering while retaining acceptance evidence.",
-      "evidence": "F04 bundle proposal and canonical exact source"
-    },
-    {
-      "id": "REPO_ONLY:LOCAL:DIALOGUE_ABSTRACTION",
-      "action": "UPDATE_REPOSITORY",
-      "reason": "The authorized F phase route replaces the historical operational ordering while retaining acceptance evidence.",
-      "evidence": "F04 bundle proposal and canonical exact source"
-    },
-    {
-      "id": "REPO_ONLY:LOCAL:EPISTEMIC_REVISION",
-      "action": "UPDATE_REPOSITORY",
-      "reason": "The authorized F phase route replaces the historical operational ordering while retaining acceptance evidence.",
-      "evidence": "F04 bundle proposal and canonical exact source"
-    },
-    {
-      "id": "REPO_ONLY:LOCAL:OPERATIONAL_DELIVERY",
-      "action": "UPDATE_REPOSITORY",
-      "reason": "The authorized F phase route replaces the historical operational ordering while retaining acceptance evidence.",
-      "evidence": "F04 bundle proposal and canonical exact source"
+      "id": "REPO_ONLY:LOCAL:F03",
+      "action": "KEEP_GAP",
+      "reason": "Untranscribed session details remain gaps; canonical obligations are not removed.",
+      "evidence": "Prior F05 candidate and exact merged PR128 source."
     },
     {
       "id": "REPO_ONLY:RETICULUM:AUDIT4",
       "action": "KEEP_GAP",
-      "reason": "Session proposal is intentionally incomplete; retain canonical obligations and required review without fabricated agreement.",
-      "evidence": "F04 bundle proposal and canonical exact source"
+      "reason": "Untranscribed session details remain gaps; canonical obligations are not removed.",
+      "evidence": "Prior F05 candidate and exact merged PR128 source."
     },
     {
       "id": "REPO_ONLY:RETICULUM:CONVERGENCE_DETAIL",
       "action": "KEEP_GAP",
-      "reason": "Session proposal is intentionally incomplete; retain canonical obligations and required review without fabricated agreement.",
-      "evidence": "F04 bundle proposal and canonical exact source"
+      "reason": "Untranscribed session details remain gaps; canonical obligations are not removed.",
+      "evidence": "Prior F05 candidate and exact merged PR128 source."
     },
     {
       "id": "REPO_ONLY:RETICULUM:LOCAL_DEFERRED",
       "action": "KEEP_GAP",
-      "reason": "Session proposal is intentionally incomplete; retain canonical obligations and required review without fabricated agreement.",
-      "evidence": "F04 bundle proposal and canonical exact source"
+      "reason": "Untranscribed session details remain gaps; canonical obligations are not removed.",
+      "evidence": "Prior F05 candidate and exact merged PR128 source."
     },
     {
       "id": "REPO_ONLY:RETICULUM:OPERATIONAL_ENTRY",
       "action": "KEEP_GAP",
-      "reason": "Session proposal is intentionally incomplete; retain canonical obligations and required review without fabricated agreement.",
-      "evidence": "F04 bundle proposal and canonical exact source"
+      "reason": "Untranscribed session details remain gaps; canonical obligations are not removed.",
+      "evidence": "Prior F05 candidate and exact merged PR128 source."
     },
     {
       "id": "REPO_ONLY:RETICULUM:SOURCE_ORACLES",
       "action": "KEEP_GAP",
-      "reason": "Session proposal is intentionally incomplete; retain canonical obligations and required review without fabricated agreement.",
-      "evidence": "F04 bundle proposal and canonical exact source"
+      "reason": "Untranscribed session details remain gaps; canonical obligations are not removed.",
+      "evidence": "Prior F05 candidate and exact merged PR128 source."
     },
     {
-      "id": "SESSION_ONLY:LOCAL:F00",
-      "action": "UPDATE_REPOSITORY",
-      "reason": "The authorized F phase route replaces the historical operational ordering while retaining acceptance evidence.",
-      "evidence": "F04 bundle proposal and canonical exact source"
-    },
-    {
-      "id": "SESSION_ONLY:LOCAL:F01",
-      "action": "UPDATE_REPOSITORY",
-      "reason": "The authorized F phase route replaces the historical operational ordering while retaining acceptance evidence.",
-      "evidence": "F04 bundle proposal and canonical exact source"
-    },
-    {
-      "id": "SESSION_ONLY:LOCAL:F02",
-      "action": "UPDATE_REPOSITORY",
-      "reason": "The authorized F phase route replaces the historical operational ordering while retaining acceptance evidence.",
-      "evidence": "F04 bundle proposal and canonical exact source"
-    },
-    {
-      "id": "SESSION_ONLY:LOCAL:F03",
-      "action": "UPDATE_REPOSITORY",
-      "reason": "The authorized F phase route replaces the historical operational ordering while retaining acceptance evidence.",
-      "evidence": "F04 bundle proposal and canonical exact source"
-    },
-    {
-      "id": "SESSION_ONLY:LOCAL:F04",
-      "action": "UPDATE_REPOSITORY",
-      "reason": "The authorized F phase route replaces the historical operational ordering while retaining acceptance evidence.",
-      "evidence": "F04 bundle proposal and canonical exact source"
-    },
-    {
-      "id": "SESSION_ONLY:LOCAL:F05",
-      "action": "UPDATE_REPOSITORY",
-      "reason": "The authorized F phase route replaces the historical operational ordering while retaining acceptance evidence.",
-      "evidence": "F04 bundle proposal and canonical exact source"
-    },
-    {
-      "id": "SESSION_ONLY:LOCAL:F06",
-      "action": "UPDATE_REPOSITORY",
-      "reason": "The authorized F phase route replaces the historical operational ordering while retaining acceptance evidence.",
-      "evidence": "F04 bundle proposal and canonical exact source"
-    },
-    {
-      "id": "SESSION_ONLY:LOCAL:F07",
-      "action": "UPDATE_REPOSITORY",
-      "reason": "The authorized F phase route replaces the historical operational ordering while retaining acceptance evidence.",
-      "evidence": "F04 bundle proposal and canonical exact source"
-    },
-    {
-      "id": "SESSION_ONLY:LOCAL:F08",
-      "action": "UPDATE_REPOSITORY",
-      "reason": "The authorized F phase route replaces the historical operational ordering while retaining acceptance evidence.",
-      "evidence": "F04 bundle proposal and canonical exact source"
+      "id": "REPO_ONLY:RETICULUM:TYPED_AND",
+      "action": "KEEP_GAP",
+      "reason": "Untranscribed session details remain gaps; canonical obligations are not removed.",
+      "evidence": "Prior F05 candidate and exact merged PR128 source."
     }
   ],
   "source_decisions": [
     {
-      "path": "$.roadmap_alignment.convergence.active_route",
-      "reason": "Adopt the selected A04-N01 phase route without rewriting historical acceptance dependencies.",
-      "evidence": "F04 candidate-route.json and 100-design campaign; native qualification pending."
-    },
-    {
-      "path": "$.roadmap_alignment.schema",
-      "reason": "Version the active route requirement so omission fails closed instead of reverting silently to historical navigation.",
-      "evidence": "F04 deletion and false closure native test; execution pending."
+      "path": "$.roadmap_alignment.convergence.active_route.phases",
+      "reason": "Bind reviewed F04 closure to the exact merged candidate and select F05 without closing inherited acceptance.",
+      "evidence": "PR128 merge a4220342; candidate 239bd855; native run 48323416197."
     }
   ],
   "convergence_trace": {
     "schema": "ikant-roadmap-convergence-trace/1",
-    "base_head": "c6c56fdc6ba239c96f1c33f10703f6506ef529ad",
-    "previous_packet": "f8af6d54ae134c36b3809dad4e0f38e49f905224",
-    "before_next": "ADAPTIVE_CONVERGENCE",
+    "base_head": "a4220342d9d841fa7c08e45fa7521c7a49772e0d",
+    "previous_packet": "8e099f17787e26a40323ce2a76afa1771a1bfae9",
+    "before_next": "F04",
     "changes": [
       {
         "path": ".github/workflows/recurrent-integral.yml",
-        "before": "100644 blob 8d0610814df8925e53dd16a41c094ff2cef0b1fc",
-        "after": "100644 blob 4e23d18b4e89d3fdea7f1af0e2547a289b59cc07"
+        "before": "100644 blob 4e23d18b4e89d3fdea7f1af0e2547a289b59cc07",
+        "after": "100644 blob ee8624caeac01d2c84980825948d42fb741c298d"
       },
       {
         "path": "AGENTS.md",
-        "before": "100644 blob 019e6512e97846811410949e6260c2ab06ef4cab",
-        "after": "100644 blob 007a12ae2a893b9e150b06842c06e91c68d08379"
-      },
-      {
-        "path": "README.md",
-        "before": "100644 blob dd60ef7dc7dcf3725794c014015d79c1cf30327b",
-        "after": "100644 blob 1cda6c5a992d29e5bb6c389775c594e00c894f8b"
+        "before": "100644 blob 007a12ae2a893b9e150b06842c06e91c68d08379",
+        "after": "100644 blob fe5b205c2428e1c0a8b817ca9cb6474078dc4ab4"
       },
       {
         "path": "contracts/canonical-roadmap.json",
-        "before": "100644 blob 740b5e90e348200d228ae031b55cdab79c9a7f3f",
-        "after": "100644 blob fa866acfcb5b3ddbdc316faca9467422206975b9"
+        "before": "100644 blob fa866acfcb5b3ddbdc316faca9467422206975b9",
+        "after": "100644 blob 1b85f2084a78ff4e7caa8848ac7d75aa8e521314"
       },
       {
         "path": "contracts/documentation-reader-dod.json",
-        "before": "100644 blob e98fd89c0ca656f9d4210b83aec69cbf8079aea6",
-        "after": "100644 blob fdf66edeefb92c4e0b6c6771869912be04858ca6"
+        "before": "100644 blob fdf66edeefb92c4e0b6c6771869912be04858ca6",
+        "after": "100644 blob 6018f91c1706437b651c377f2c6f3c76934e6e99"
+      },
+      {
+        "path": "contracts/knowledge-triangle.json",
+        "before": "100644 blob a2bb86410c99f37b2026fe3473cd4b80bd23e113",
+        "after": "100644 blob d65e554f711f30d43211ba1b6201ad4efcaee3e8"
       },
       {
         "path": "contracts/repository-simplification-decisions.json",
-        "before": "100644 blob 1953d7ca2f81b09818882a5d0b08d7ea1b9b0ea9",
-        "after": "100644 blob f993d83031e277805aef9f3a7af420fb0962a37c"
+        "before": "100644 blob f993d83031e277805aef9f3a7af420fb0962a37c",
+        "after": "100644 blob 6716803fc74a774b4b0ad574cdba2b91880c2b4b"
       },
       {
-        "path": "docs/DEVELOPMENT_TRAJECTORY.md",
-        "before": "100644 blob 83c1e3b3b2efd4b5e29a53d1ddf21c081ee5c5b3",
-        "after": "100644 blob 34916b458aef5264551a42ee90e8831ba7435049"
-      },
-      {
-        "path": "docs/DOCUMENTATION_REGISTER.md",
-        "before": "100644 blob e50ca164b5cb3692ff488f3f60fd04d0c8d8b336",
-        "after": "100644 blob 24cd99efa5389d537bef17a763699bd8f88ac199"
-      },
-      {
-        "path": "docs/INDEX.md",
-        "before": "100644 blob 282a35ce962da1932d70cebb849c49a5eee9ca4a",
-        "after": "100644 blob 62b5fd567781db6a94e3e7570aa277131e079f45"
+        "path": "docs/COGNITIVE_RESPONSIBILITIES.md",
+        "before": "100644 blob 13ee8ace2e7173743bdb13a09ee5ec9f1cd25f1f",
+        "after": "100644 blob f5f7b904e182ccd1224c7a6e95c68461276e3067"
       },
       {
         "path": "docs/ROADMAP.md",
-        "before": "100644 blob 96cee3a8de01389159dd95f55a20068ce4d4495b",
-        "after": "100644 blob e570e2b318e53f4d79cce8aa58a3f420e72a70ba"
+        "before": "100644 blob e570e2b318e53f4d79cce8aa58a3f420e72a70ba",
+        "after": "100644 blob f724c522bb6f81b48a8c4b9d3dd476067b3d90a2"
       },
       {
-        "path": "scripts/canonical-roadmap-check.mjs",
-        "before": "100644 blob 10d288131bd24ffb2ac2ecb91a331bc4a9b40eac",
-        "after": "100644 blob 10e2170102a7c47b73fab144655f55d82ce1789f"
+        "path": "scripts/adaptive-local-adoption.mjs",
+        "before": "100644 blob ffcf9da06da1844794586faf98967ceffb9b7c69",
+        "after": "100644 blob 3ff1112a2d092c3d6ef0ebf3e5ab5b4c79e617f2"
+      },
+      {
+        "path": "scripts/adaptive-recurrent-learning.mjs",
+        "before": "100644 blob 5ece82f2b412f5238649bbb688c63064676512fb",
+        "after": "100644 blob 62006ace86f04cc214a67fb88ead9227087afcc7"
       },
       {
         "path": "scripts/canonical-roadmap-mutants.mjs",
-        "before": "100644 blob 7346c1f760ea81b8adba0d71cde31839c3479a74",
-        "after": "100644 blob 7860cc19c5ec5a99eef6758e4af036cc9686746d"
+        "before": "100644 blob 7860cc19c5ec5a99eef6758e4af036cc9686746d",
+        "after": "100644 blob d852773b1748ec2a09ddb7bc78e407edf2845776"
+      },
+      {
+        "path": "scripts/decision-control-contract-check.mjs",
+        "before": "100644 blob 6a2044bef42e406b1a0d1de332b1d021754d0c49",
+        "after": "100644 blob 23d047c368ec878e797d655c1e07140a18e4fe11"
+      },
+      {
+        "path": "scripts/recurrent-integral-completion.mjs",
+        "before": "100644 blob 6c6e0957d34d179b0f1e33bc8dca917ea973476f",
+        "after": "100644 blob 81ddc5f082ed1018100d7e91cba3c4f86d1382f5"
       },
       {
         "path": "scripts/roadmap-alignment.mjs",
-        "before": "100644 blob 128f916721e4991ff6040dc326b2ed5816106fa3",
-        "after": "100644 blob f8536fd6dc7ad3d5ff1b402f594ea46ff3871add"
+        "before": "100644 blob f8536fd6dc7ad3d5ff1b402f594ea46ff3871add",
+        "after": "100644 blob 8974ecc1601393fdb286fb28cce683581baf7525"
       },
       {
-        "path": "scripts/roadmap-continuation.mjs",
-        "before": "100644 blob 7df9ef83b58a203d53f0b32dc71fa4f1a979154b",
-        "after": "100644 blob 1afb2746c747df06b0d5332e69d1c82176a1746b"
+        "path": "src/cognitive-backlog.mjs",
+        "before": "100644 blob 59576a39279d7c862ac77069d3c8eafe4f8edbde",
+        "after": "100644 blob 44247eec4a1ec8a2348589119acc82c2bf1d9c32"
+      },
+      {
+        "path": "src/core.mjs",
+        "before": "100644 blob 555deef20ad39c606d59c05eb9f3e32391e1b7c9",
+        "after": "100644 blob 9c36652c24e30b373039dba74a9dc36714de30e6"
+      },
+      {
+        "path": "src/faculties.mjs",
+        "before": "100644 blob 92cc2746cabe00ca63a63a416311d8c215191bed",
+        "after": "100644 blob 85e48418e2c87d88b1e7340f8a42ac9386ae9f65"
+      },
+      {
+        "path": "test/adaptive-recurrent-learning.test.mjs",
+        "before": "100644 blob 60a798e38c68a377eb6a274ac0da36cbc6b5d9c0",
+        "after": "100644 blob 2a3ed10093bb5200e0e1b39c113da71ff046d474"
       },
       {
         "path": "test/canonical-roadmap.test.mjs",
-        "before": "100644 blob 08fb4972cd7adb084aa9680c38210aad8134c200",
-        "after": "100644 blob 7972cdd9ff6dbb085439378b7c22d0b930a8954b"
+        "before": "100644 blob 7972cdd9ff6dbb085439378b7c22d0b930a8954b",
+        "after": "100644 blob 5fb7cfdd4f1c3be12647d9bba8f8330f27ceccff"
+      },
+      {
+        "path": "test/complete-cognition.test.mjs",
+        "before": "100644 blob 478095c4c420f5b954695faea4e310a226a705dc",
+        "after": "100644 blob 58d942518f44a9a53dd734b40a0601dd013e0dbb"
+      },
+      {
+        "path": "test/decision-control-contract.test.mjs",
+        "before": "100644 blob 52a700002c67a9b92412260be366b133aef51a51",
+        "after": "100644 blob d55aa7db123dee79cdbf8f9ebb7884e342fb8de4"
       },
       {
         "path": "test/documentation-reticulum.test.mjs",
-        "before": "100644 blob e1671b274991b5eb1a4bbc93d202a4b0b927efdd",
-        "after": "100644 blob d756a78612af80a23ae5c7d86edab548adc3a818"
+        "before": "100644 blob d756a78612af80a23ae5c7d86edab548adc3a818",
+        "after": "100644 blob db53df27bd781f092e8857f563b65fcb31d12587"
+      },
+      {
+        "path": "test/functional-access.test.mjs",
+        "before": "100644 blob 5781cb36c51f8fb671ed0e813030c6ae5ffe8263",
+        "after": "100644 blob e7548c0014165305213e97c34ae6db17c8ddc28d"
       },
       {
         "path": "test/repository-simplification-contract.test.mjs",
-        "before": "100644 blob 7b29a064c40f45fff8066d07250e58fe7b1441f6",
-        "after": "100644 blob fb3d5b52b93e997b0391351e13c4eca84c94f030"
+        "before": "100644 blob fb3d5b52b93e997b0391351e13c4eca84c94f030",
+        "after": "100644 blob fc93028a65f0cf76fa9c64fbbeed8b339ad2b627"
       },
       {
         "path": "test/roadmap-alignment.test.mjs",
-        "before": "100644 blob 88bd9fb86f0eb72df6266a039a75da8d1c320646",
-        "after": "100644 blob 1eae8ddf23954fd2c7a939721ff1e2e3e0a29f7a"
+        "before": "100644 blob 1eae8ddf23954fd2c7a939721ff1e2e3e0a29f7a",
+        "after": "100644 blob ab680807cf19985ee588d2f5cbd5bafb4ffdab56"
       },
       {
         "path": "test/roadmap-continuation.test.mjs",
-        "before": "100644 blob f0414609501bedc829dc913d1e04894f687002ba",
-        "after": "100644 blob 16dfef69313892423be2c5f5bfa2d95a6b158767"
+        "before": "100644 blob 16dfef69313892423be2c5f5bfa2d95a6b158767",
+        "after": "100644 blob 78b19466fbc5d7078c2c7452ae6faefc8fb55716"
+      },
+      {
+        "path": "test/surface-unification.test.mjs",
+        "before": "100644 blob 25addbaf4c37e97cb466b91a390bd802cac4ce18",
+        "after": "100644 blob 848e7572e44ede3e171140346ae3bd7773f21f28"
       }
     ],
-    "after_next": "F04",
-    "decision": "REPLAN",
-    "intent": "Unify active governance while preserving inherited source and acceptance obligations.",
-    "before_assessment": "Historical route and operational audit selector diverge from the agreed cognitive roadmap.",
-    "after_assessment": "One canonical F route is implemented; exact successor CI and external review remain pending.",
-    "next_action": "Qualify the exact candidate and review the successor before moving to F05.",
-    "rollback": "Revert this PR only; preserve all historical records and runtime state.",
+    "after_next": "F05",
+    "decision": "ADVANCE",
+    "intent": "Close the reviewed F04 governance phase and qualify a bounded method effect and explicit source epoch without promoting unqualified learning.",
+    "before_assessment": "F04 merged with successful CI; detached arithmetic candidate failed SOURCE_DRIFT on changed core.",
+    "after_assessment": "Local exact-tree fixture: method and explicit migration exercised; history retained, positive credit reset, veto retained, neutral control survives. Authentic historical checkout CI pending.",
+    "next_action": "Qualify exact candidate on authentic native CI, then continue F05.01 causal inventory; F05.03-06 and independent acceptance remain open.",
+    "rollback": "Revert candidate source changes together; quiesce local workers and restore only matching predecessor checkpoints. Never restore revoked authority.",
     "falsifiers": [
       {
-        "hypothesis": "The new route is singular and cannot promote unqualified work.",
-        "counterexample": "Duplicate phase IDs, missing crosswalk and early closure or external waiver.",
-        "oracle": "test/roadmap-alignment.test.mjs and scripts/canonical-roadmap-mutants.mjs",
-        "status": "PASS_SCOPED"
-      },
-      {
-        "hypothesis": "Every inherited workflow can consume the exact F04 successor.",
-        "counterexample": "Historical recurrent workflow originally rejected the new active source pin.",
-        "oracle": "GitHub Actions 48320550992; exact successor gate extended; rerun required",
+        "hypothesis": "A new method may silently inherit obsolete positive credit or grant.",
+        "counterexample": "Nonempty positive credit and veto predecessor checkpoint, forged state or checkpoint and old grant.",
+        "oracle": "test/adaptive-recurrent-learning.test.mjs",
         "status": "REFUTED"
       },
       {
-        "hypothesis": "An operational selector can advance without a reviewed completion witness.",
-        "counterexample": "Remove the active route or forge completion, then check a trusted fixture and retained historical dependencies.",
-        "oracle": "test/roadmap-alignment.test.mjs and scripts/canonical-roadmap-mutants.mjs",
+        "hypothesis": "Bounded arithmetic effect requires provider generation.",
+        "counterexample": "Canonical answer without provider; unsupported syntax abstains from bounded method.",
+        "oracle": "test/complete-cognition.test.mjs",
+        "status": "REFUTED"
+      },
+      {
+        "hypothesis": "Source update can silently replace historical provenance.",
+        "counterexample": "Forged source transition, duplicate row, incorrect previous blob and invented external authorization.",
+        "oracle": "test/repository-simplification-contract.test.mjs",
+        "status": "REFUTED"
+      },
+      {
+        "hypothesis": "Exact fixture results alone establish authentic history and full native qualification.",
+        "counterexample": "Fixture lacks historical Git objects; full exact SHA CI and historical proof required.",
+        "oracle": "scripts/roadmap-alignment.mjs --verify",
         "status": "NOT_RUN"
-      },
-      {
-        "hypothesis": "The prompt requires direct phase wording changes.",
-        "counterexample": "Native adaptive source pin and physical Host prompt oracle fail; existing AGENTS delegation suffices.",
-        "oracle": "GitHub Actions 48320551145; exact original prompt restored",
-        "status": "REFUTED"
-      },
-      {
-        "hypothesis": "Every direct operational consumer is identified and both product surfaces read the generated plan.",
-        "counterexample": "An unexpected executable references the selector or the two native surfaces diverge in source-bound roadmap delivery.",
-        "oracle": "scripts/roadmap-alignment.mjs --inventory; test/documentation-reticulum.test.mjs",
-        "status": "NOT_RUN"
-      },
-      {
-        "hypothesis": "The direct document consumer census is closed.",
-        "counterexample": "The K3 release candidate source manifest independently consumes the roadmap document; classify it as integrity, not selection.",
-        "oracle": "src/k3-release-candidate.mjs source inventory; GitHub run 48322616009",
-        "status": "REFUTED"
       }
     ],
     "external": "BLOCKED_EXTERNAL",
