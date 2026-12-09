@@ -455,6 +455,16 @@
         "after": "100644 blob 799fb37c42e931765a865a518f6ddc0c4c2bd02c"
       },
       {
+        "path": "scripts/f05-contraction-baseline.mjs",
+        "before": null,
+        "after": "100644 blob b8340e0f0bbfae94cf3e419428e9ef10ae2dd399"
+      },
+      {
+        "path": "scripts/f05-longitudinal-lab.mjs",
+        "before": null,
+        "after": "100644 blob 16039a1927e334c21c314f934b44e265d5b87bf8"
+      },
+      {
         "path": "scripts/semantic-method-campaign.mjs",
         "before": null,
         "after": "100644 blob fea291aebb33781d1439adbc2c8c61f8c8d8efaf"
@@ -490,6 +500,11 @@
         "after": "100644 blob 6aa99db437fd4552ae9320df22df514d2fa75778"
       },
       {
+        "path": "test/f05-longitudinal-lab.test.mjs",
+        "before": null,
+        "after": "100644 blob 15b1d7d6b1603b3ec6f6ff7419b5238cf5c96466"
+      },
+      {
         "path": "test/falsify.mjs",
         "before": "100644 blob 0539f1ad104127de1a35bc4c1296c19f3e6d7d3d",
         "after": "100644 blob 2b14d88e1213642e1236996f47b07b85668238a1"
@@ -512,7 +527,7 @@
     ],
     "intent": "Hardening after merged PR129: eliminate concrete class-identity false support, preserve native consumer and epoch continuity, and retain every F05 AND.",
     "before_assessment": "Merged PR129 exact candidate all 21 workflows succeeded. Native 10M campaign exposed 400000 false deductions in two templates and two defects of the arithmetic generator.",
-    "after_assessment": "Corrected generator and bounded class owner: 10M scoped primitive matches; actual turn and physical class oracles pass locally; exact predecessor runtime byte fixture migrates credit/veto. Full authentic checkout CI, causal history, net adaptive benefit and whole-pipeline cost remain open.",
+    "after_assessment": "Corrected generator and bounded class owner: 10M scoped primitive matches; actual turn and physical class oracles pass locally; exact predecessor runtime byte fixture migrates credit/veto. Full authentic checkout CI, causal history, net adaptive benefit and whole-pipeline cost remain open. Follow-on: 10,000,000 native procedural transitions and 1,000,000 shifted holdout transitions with zero mirror divergences, each followed by 84 native receipt-verified turns on two repeated semantic contexts. Simulated loss at verification cost .4: latent-context native .35705 vs best unconditional fixed .4; shifted holdout .374447 vs fixed .4 and simpler history mean .33122. Stable, drift and corrupted feedback counterexamples retained. No actual provider verification or independent truth/cost measurement. Frozen 80 typed-graph matched pairs (160 turns): 48 exact answers survive utility OFF, 32 lose required proof, all state digests equal; two physical lesions fail, neutral passes, reproducible output digest da108e0519a1b5c27d3dcb6efdea719a819e3b1fe59cf384d9705b40d3919104. Native quick and frozen-oracle tests pass in exact selected-source fixture, authentic CI pending. No global contraction or F05 closure.",
     "next_action": "Qualify exact successor CI and complete F05.01, I07, C08, S08 and baseline before any F06 deletion.",
     "rollback": "Revert exact source transition as a unit; quiesce local workers and restore only a matching checkpoint without reinstating revoked grants.",
     "falsifiers": [
@@ -532,6 +547,18 @@
         "hypothesis": "Passing parameterized primitives establishes F05 closure and whole cognitive superiority.",
         "counterexample": "Inherited fixed policy 6/6 vs recurrent 5/6 and unqualified external cost; causal historical coverage remains incomplete.",
         "oracle": "test/adaptive-recurrent-learning.test.mjs and contracts/canonical-roadmap.json",
+        "status": "REFUTED"
+      },
+      {
+        "hypothesis": "Accumulated attributed procedural feedback universally dominates fixed checking and simpler history-aware strategies.",
+        "counterexample": "10M native update and caution transitions with simulated verification loss and 1M shifted holdout: contextual benefit at cost .4 is conditional; drift and corrupted feedback defeat it; simple smoothed frequency outperforms native in latent holdout. Same-history native turn notes disappear on learning ablation. No evidence that requesting recheck actually corrects errors.",
+        "oracle": "scripts/f05-longitudinal-lab.mjs; test/f05-longitudinal-lab.test.mjs",
+        "status": "REFUTED"
+      },
+      {
+        "hypothesis": "Utility can be disabled globally without losing epistemic duties.",
+        "counterexample": "80 paired typed graph cases, state digest parity in all, exact answer parity 48, 32 required residual proofs lost with utility OFF. Physical proof suppression and model-scope lesions rejected; neutral preserves frozen digest.",
+        "oracle": "scripts/f05-contraction-baseline.mjs; test/f05-longitudinal-lab.test.mjs",
         "status": "REFUTED"
       }
     ],
