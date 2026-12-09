@@ -618,3 +618,31 @@ test('Attribution migration binds the exact predecessor and preserves historical
   const forged=structuredClone(q.snapshot()),round=forged.history.find(e=>e.type==='ROUND'&&e.round===2);round.evaluationTexts[0]=round.trainingTexts[0];assert.equal(replayLearningHistory(rehash(forged)),false);
  }finally{await q.close();}
 });
+
+test('Experimental self source migration preserves an actual predecessor checkpoint',async()=>{
+ const root=fileURLToPath(new URL('../',import.meta.url)), parent='d450c40ccbd5377a4b22c6b436525fdfc5827cc8';
+ const work=mkdtempSync(join(tmpdir(),'ikant-self-epoch-'));
+ try{
+  execFileSync('git',['worktree','add','--detach',work,parent],{cwd:root,stdio:'ignore'});
+  const prior=await import(pathToFileURL(join(work,'scripts/adaptive-recurrent-learning.mjs')).href);
+  const old=prior.createRecurrentLocalLearning({principal,session,state:seed(),contextual:true,qualified:true});let saved;
+  try{await old.startRound({...await data('selfepochprior'),tasks:[task(0,'first')]});await old.observe('mcp');saved=await old.checkpoint();}finally{await old.close();}
+  const checkpoint=saved.checkpoint;assert.equal(checkpoint.source,'e9787708652f282eead0ddf7037d3d37dde35e495b073e44f1a7715611e69a0b');assert.equal(checkpoint.adoption,'6fcb8f8d8a7f8aa0fa93dd72d6e7345146c4e24f');
+  const opts={principal,session,contextual:true,qualified:true,checkpoint,expectedCheckpointSha256:saved.checkpoint_sha256};
+  assert.throws(()=>createRecurrentLocalLearning(opts),/LEARNING_CHECKPOINT_BINDING/);
+  const current=checkpoint.report.history.findLast(e=>e.type==='OBSERVATION').actual.receipt.state_sha256;
+  const migration={...opts,migrateSelf:true,expectedCurrentStateSha256:current};
+  assert.throws(()=>createRecurrentLocalLearning({...migration,expectedCurrentStateSha256:'0'.repeat(64)}),/LEARNING_SELF_CURRENT_STATE/);
+  assert.throws(()=>createRecurrentLocalLearning({...migration,expectedCheckpointSha256:'0'.repeat(64)}),/LEARNING_CHECKPOINT_BINDING/);
+  assert.throws(()=>createRecurrentLocalLearning({...migration,migrateAttribution:true}),/LEARNING_ATTRIBUTION_MIGRATION_MODE/);
+  assert.throws(()=>createRecurrentLocalLearning({...migration,session:'foreign'}),/LEARNING_CHECKPOINT_REPLAY/);
+  const q=createRecurrentLocalLearning(migration);
+  try{
+   const r=q.snapshot();assert.equal(r.history.at(-1).type,'SELF_EPOCH');assert.deepEqual(r.history.slice(0,-1),checkpoint.report.history);assert.deepEqual(await q.readState(),checkpoint.state);assert.deepEqual(r.unsafe,checkpoint.report.unsafe);assert.ok(Object.values(r.knowledge).every(k=>k.positive===0));assert.equal(r.authority,0);assert.equal(replayLearningHistory(r),true);await assert.rejects(q.authorize({}),/LEARNING_SUSPENDED/);
+   for(const mutate of [x=>x.source='0'.repeat(64),x=>x.state_sha256='0'.repeat(64),x=>x.adoption='0'.repeat(40)]){const f=structuredClone(r);mutate(f.history.at(-1));assert.equal(replayLearningHistory(rehash(f)),false);}
+   const newer=await q.checkpoint();const restored=createRecurrentLocalLearning({principal,session,contextual:true,qualified:true,checkpoint:newer.checkpoint,expectedCheckpointSha256:newer.checkpoint_sha256});
+   try{assert.deepEqual(restored.snapshot(),r);}finally{await restored.close();}
+   await q.startRound({...await data('selfepochnew'),tasks:[task(1,'second')]});await q.observe('chat');assert.equal(replayLearningHistory(q.snapshot()),true);
+  }finally{await q.close();}
+ }finally{spawnSync('git',['worktree','remove','--force',work],{cwd:root,stdio:'ignore'});rmSync(work,{recursive:true,force:true});}
+});

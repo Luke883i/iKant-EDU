@@ -456,37 +456,37 @@
       {
         "path": "contracts/documentation-reader-dod.json",
         "before": "100644 blob 45fa6c7574cfbab5ad9e36fde3dd341e1fd9ed98",
-        "after": "100644 blob 088bc89410e0e2448eef9e948c7f1bd82b46f3e3"
+        "after": "100644 blob e98fd89c0ca656f9d4210b83aec69cbf8079aea6"
       },
       {
         "path": "contracts/knowledge-triangle.json",
         "before": "100644 blob 22644ef473bc68d69dcaf1cf2deca6071479b5c3",
-        "after": "100644 blob 685bada1be1c003ab76e03ff38016736e0c73243"
+        "after": "100644 blob a2bb86410c99f37b2026fe3473cd4b80bd23e113"
       },
       {
         "path": "contracts/repository-simplification-decisions.json",
         "before": "100644 blob 951d4f691613b969ffc6773ba87b2b1c7ba29a49",
-        "after": "100644 blob 39f427456930c8ed97dc1717dd673a08675b074b"
+        "after": "100644 blob 1953d7ca2f81b09818882a5d0b08d7ea1b9b0ea9"
       },
       {
         "path": "docs/COGNITIVE_RESPONSIBILITIES.md",
         "before": "100644 blob c5c22061ec9ad5b1dda6108f5a3453328b5c4876",
-        "after": "100644 blob 41cb3dc3e39318fd551dba8f81cad20a58721bec"
+        "after": "100644 blob 13ee8ace2e7173743bdb13a09ee5ec9f1cd25f1f"
       },
       {
         "path": "ontology.json",
         "before": "100644 blob 2d919e60cdf0c344ada6382cf82ed9aa13a76887",
-        "after": "100644 blob 7db770e001d5faf930a0b5534148cdc38134d1b2"
+        "after": "100644 blob bce115479b4762f36de641eba686718f3a350756"
       },
       {
         "path": "scripts/adaptive-local-adoption.mjs",
         "before": "100644 blob 695c38b546fb3f29b80ae62b61b248c04b661fe0",
-        "after": "100644 blob 6fcb8f8d8a7f8aa0fa93dd72d6e7345146c4e24f"
+        "after": "100644 blob ffcf9da06da1844794586faf98967ceffb9b7c69"
       },
       {
         "path": "scripts/adaptive-recurrent-learning.mjs",
         "before": "100644 blob 1ab003bd3c1985a8b514261fc1c71581f0ed0d1d",
-        "after": "100644 blob 49d93a144f17821d3da1e664992f89c5f1db1bf6"
+        "after": "100644 blob 5ece82f2b412f5238649bbb688c63064676512fb"
       },
       {
         "path": "scripts/adaptive-strategy-synthesis.mjs",
@@ -506,22 +506,27 @@
       {
         "path": "src/cognitive-backlog.mjs",
         "before": "100644 blob c317eafe4281e58a8e1b57b1f70b4b4ec1380342",
-        "after": "100644 blob a0cf45265e2a4dfd2e5a07bc2401287f3f274381"
+        "after": "100644 blob 59576a39279d7c862ac77069d3c8eafe4f8edbde"
       },
       {
         "path": "src/core.mjs",
         "before": "100644 blob 43724c995fd0c2e2f818592f0a90920685eedbbe",
-        "after": "100644 blob a5a1b8c55341d382da8ac2037f8ee1226ecd3429"
+        "after": "100644 blob 555deef20ad39c606d59c05eb9f3e32391e1b7c9"
+      },
+      {
+        "path": "src/faculties.mjs",
+        "before": "100644 blob a39f96bf44e7f8144b0f43278a161d012f48da6b",
+        "after": "100644 blob 92cc2746cabe00ca63a63a416311d8c215191bed"
       },
       {
         "path": "src/openai-responses.mjs",
         "before": "100644 blob e95f1e73079c8ee506a82a4635c595d7052f16ab",
-        "after": "100644 blob 36f79a09dcc12c7d990798a11e081f40dd454f40"
+        "after": "100644 blob 31b54a0287e5825bc1435968c477cda6b5c72e61"
       },
       {
         "path": "test/adaptive-recurrent-learning.test.mjs",
         "before": "100644 blob 503849c437f896047875bbd442f462e2769fabe5",
-        "after": "100644 blob efea63237326155dbe3e62e3654c4df313990cc4"
+        "after": "100644 blob 60a798e38c68a377eb6a274ac0da36cbc6b5d9c0"
       },
       {
         "path": "test/adaptive-strategy-synthesis.test.mjs",
@@ -541,7 +546,7 @@
       {
         "path": "test/complete-cognition.test.mjs",
         "before": "100644 blob 27e4c12f298e8478f776c14b4cae31e8009a37d1",
-        "after": "100644 blob 543609fbc33cb1b8cc58981666bebaca42a9bfb4"
+        "after": "100644 blob 478095c4c420f5b954695faea4e310a226a705dc"
       },
       {
         "path": "test/decision-control-contract.test.mjs",
@@ -561,7 +566,7 @@
       {
         "path": "test/repository-simplification-contract.test.mjs",
         "before": "100644 blob 6f4d08103901644d8f6004feff0969de91c36570",
-        "after": "100644 blob 09cb79039b1fcafda60f3b86f9ffaa4ab23ae95a"
+        "after": "100644 blob 7b29a064c40f45fff8066d07250e58fe7b1441f6"
       },
       {
         "path": "test/surface-unification.test.mjs",
@@ -576,10 +581,10 @@
     ],
     "after_next": "ADAPTIVE_CONVERGENCE",
     "decision": "KEEP",
-    "intent": "Qualify experimental continuity, selective cognition and bounded expressive self in existing owners.",
-    "before_assessment": "Unversioned worker change rejected previous checkpoint; ADAPTIVE lost revision; exhaustive regulation and non-adoptable provider repairs spent work.",
-    "after_assessment": "Versioned local migration, exact factored regulator and bounded provider stopping; external gain and authority remain unqualified.",
-    "next_action": "Qualify checkpoint migration, exact optional computation, delivered expression and independent benefit before further admission.",
+    "intent": "Integrate bounded context-sensitive self and the exact prior experimental-self checkpoint into existing owners; preserve every historical gate.",
+    "before_assessment": "Prior experimental self used unconditional provider critical direction and did not recognize all bounded requests; its source-bound checkpoint cannot silently cross a new epoch.",
+    "after_assessment": "Candidate selects existing critical method and proportional expression; explicit self migration is implemented. Full source and target-native qualification of this new tree is pending.",
+    "next_action": "Run authentic full-history native migration, paired surface and protected-control checks, reconcile generated census, then independently qualify benefit.",
     "rollback": "Preserve revocation and prior journal; no automatic grant transfer; retain historical source replay.",
     "falsifiers": [
       {
@@ -599,6 +604,18 @@
         "counterexample": "Unadoptable provider output and false arithmetic",
         "oracle": "test/complete-cognition.test.mjs",
         "status": "PASS_SCOPED"
+      },
+      {
+        "hypothesis": "Exact predecessor self checkpoint resumes only through explicit binding and retained veto history",
+        "counterexample": "Foreign state, altered predecessor digest, mixed migration flags and forged epoch",
+        "oracle": "test/adaptive-recurrent-learning.test.mjs",
+        "status": "NOT_RUN"
+      },
+      {
+        "hypothesis": "Contextual critique and care preserve the protected cognitive projection",
+        "counterexample": "Negation, quotation, redirected translation and boundary pressure",
+        "oracle": "test/complete-cognition.test.mjs",
+        "status": "NOT_RUN"
       }
     ],
     "external": "BLOCKED_EXTERNAL",

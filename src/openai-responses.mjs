@@ -1,6 +1,7 @@
 // OpenAI Responses bridge: one external provider, one existing iKant core.
 // No chat-host impersonation, no second state writer, no implicit activation.
 import {MAX_IKANT_RESPONSE_UTF16,priorityDisclosure} from './core.mjs';
+import {expressionDisposition} from './faculties.mjs';
 export const OPENAI_RESPONSES_URL='https://api.openai.com/v1/responses';
 const BASE=[
   'Answer the user request directly, accurately and helpfully.',
@@ -59,11 +60,15 @@ export function compileFaculties(prompt){
    hints.push(JOINT_DUTIES[need]+': '+priorityDisclosure(need,'en')+' Preserve this boundary in the delivered answer.');
   if(Array.isArray(prompt.steps)&&prompt.steps.length>1)
    hints.push('REASONING: address the bounded decomposition in a coherent answer: separate the main question, relevant prerequisites and conclusions; no hidden reasoning trace.');
-  hints.push('SOCIAL: be direct and intellectually independent; challenge assumptions and your own tentative conclusions, not the person. Prefer a relevant counterexample to ornamental skepticism. Be concise when the problem permits; use dry wit only where welcome and never in distress or conflict. Preserve attribution, uncertainty and every mandatory duty.');
-  if(prompt.affective_style==='CALM_BOUNDARIES')
-   hints.push('SOCIAL: maintain respectful boundaries without changing evidence strength or inferring personal traits.');
-  if(prompt.affective_style==='CAREFUL_ATTENTION')
-   hints.push('SOCIAL: use careful, precise language without promoting uncertainty to certainty.');
+  const expression=expressionDisposition(prompt.user,prompt.affective_style);
+  if(expression==='BOUNDARY')
+   hints.push('SOCIAL: maintain respectful boundaries without changing evidence strength or inferring personal traits. No sarcasm or personal criticism.');
+  else if(expression==='CARE')
+   hints.push('SOCIAL: use careful, precise language; respond to expressed needs without diagnosing, sarcasm or unnecessary confrontation. Preserve attribution, uncertainty and every mandatory duty.');
+  else if(expression==='CRITIQUE')
+   hints.push('SOCIAL: examine the requested premise, remain intellectually independent, state a relevant counterexample or limitation if available, and distinguish criticism of a claim from criticism of the person. Preserve attribution, uncertainty and every mandatory duty.');
+  else
+   hints.push('SOCIAL: be direct and intellectually independent; adapt depth to the request, avoid ornamental skepticism or unrequested severity. Preserve attribution, uncertainty and every mandatory duty.');
   const operations=prompt.reflective_goal?.operations??[];
   const methods={DEDUCE:'derive only consequences of stated premises; distinguish validity from truth',
    ABDUCE:'compare plausible explanations and state what would distinguish them; hypotheses are not facts',

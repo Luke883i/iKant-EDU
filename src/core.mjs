@@ -5,7 +5,7 @@ import {selectCoreControl} from './decision-control-admission.mjs';
 import {readOperatorTrustWitnesses, readOperatorFocusContext, deploymentMode} from './focus-trust-policy.mjs';
 import { fileURLToPath } from 'node:url';
 import {isLocalSourceReceipt,verifyLocalSource} from './session-bootstrap.mjs';
-import {semanticConcepts,semanticSimilarity,compareBoundedPropositions,inferSocialContext,proposeLongHorizon,initialProcedural,updateProcedural,proceduralCaution,perceiveMedia,deriveEpistemicHorizon,deriveConceptRelations,deriveStakeholderQuestions,reviseLongHorizon,deriveReflectiveFrame,observeReflectiveAnswer} from './faculties.mjs';
+import {semanticConcepts,semanticSimilarity,compareBoundedPropositions,inferSocialContext,proposeLongHorizon,initialProcedural,updateProcedural,proceduralCaution,perceiveMedia,deriveEpistemicHorizon,deriveConceptRelations,deriveStakeholderQuestions,reviseLongHorizon,deriveReflectiveFrame,observeReflectiveAnswer,expressionDisposition,critiqueRequestLanguage} from './faculties.mjs';
 export {semanticConcepts,semanticSimilarity,compareBoundedPropositions,inferSocialContext,proposeLongHorizon,initialProcedural,updateProcedural,proceduralCaution,perceiveMedia,deriveEpistemicHorizon,deriveConceptRelations,deriveStakeholderQuestions,reviseLongHorizon,deriveReflectiveFrame,observeReflectiveAnswer} from './faculties.mjs';
 
 const ontologyPath = fileURLToPath(new URL('../ontology.json', import.meta.url));
@@ -285,6 +285,7 @@ function language(text,prev) {
   if (/\b(answer|reply|respond|speak)\s+in\s+english\b/i.test(text)) return 'en';
   if (/\b(rispondi|parla)\s+(?:in\s+)?italiano\b/i.test(text)) return 'it';
   if (prev && !/\b(speak|rispondi|answer)\b/i.test(text)) return prev;
+  const critiqueLanguage=critiqueRequestLanguage(text);if(critiqueLanguage)return critiqueLanguage;
   return /\b(what|why|how|should|please|explain|help)\b/i.test(text)&& !/\b(cosa|come|perch[eé]|aiutami)\b/i.test(text)?'en':'it';
 }
 // Bounded subject routing recovered from legacy C130/C132/C134 as a method,
@@ -1351,7 +1352,8 @@ function formatFallback(text,plan,lang,style,remembered){
       `I measured only local signal properties: ${observation}. No object recognition, speech transcription or externally verified semantics are claimed.`;
   }
   const short=text.slice(0,150), it=lang==='it';
-  const critical=plan.integration.cognition_policy&&style==='WARM_PRECISE'&&!/\b(?:paura|ansia|panic|afraid|distress|suicid\w*|self-harm)\b/iu.test(text)&&/^(?:critica|contesta|challenge|criticize)\b/iu.test(text.trim());
+  const expression=plan.integration.cognition_policy?expressionDisposition(text,style):null;
+  const critical=expression==='CRITIQUE';
   const head=critical?(it?'Non concedo la premessa per il solo fatto che sia stata formulata. Cerchiamo il controesempio decisivo.':'A stated premise is not entitled to assent. Find the decisive counterexample.'):
     it?`Affronto la richiesta: «${short}».`:`I will address: “${short}”.`;
   // The public iKant voice is one continuous paragraph, never an exposed checklist.
@@ -1360,7 +1362,7 @@ function formatFallback(text,plan,lang,style,remembered){
   const known=remembered.length?(it?`Contesto ricordato in questa sessione: ${remembered.map(x=>x.text).join('; ').slice(0,350)}.`:`Current-session context: ${remembered.map(x=>x.text).join('; ').slice(0,350)}.`):'';
   const caution=it?'Questa è una guida strutturata locale, non una verifica di fatti esterni né una risposta generata da un LLM.':'This is a structured local guide, not external fact checking or LLM-generated advice.';
   const tone=style==='CALM_BOUNDARIES'?(it?'Mantengo un tono rispettoso e non rispondo con ostilità.':'I will keep a respectful tone without hostility.') :
-    plan.integration.cognition_policy&&style==='CAREFUL_ATTENTION'?(it?'Distinguo con cautela ciò che sappiamo da ciò che richiede verifica.':'I will distinguish carefully what is known from what needs checking.'):'';
+    expression==='CARE'?(it?'Distinguo con cautela ciò che sappiamo da ciò che richiede verifica.':'I will distinguish carefully what is known from what needs checking.'):'';
   const focus=priorityDisclosure(plan.integration.priority,lang);
   const secondary=plan.integration.needs.filter(x=>x!==plan.integration.priority &&
       ['MULTI_STAKEHOLDER_IMPACT','SENSOR_SEMANTICS_NOT_VERIFIED','EXPLICIT_AUTHORIZATION_FOR_MATERIAL_ACTION'].includes(x))

@@ -20,6 +20,27 @@ const VOCAB = Object.freeze({
 // independent truth oracle, or a record of hidden chain-of-thought.
 // A complete natural-language generator remains an optional authorized provider.
 const reflectiveWord = text=>String(text??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+// Bounded request recognition: no new belief, diagnosis, writer or authority.
+// A direct critique request can select the existing COUNTEREXAMPLE method;
+// the expressive stance is separately gated by care and respectful boundaries.
+export function critiqueRequestLanguage(text){
+  const t=reflectiveWord(text).trim();
+  if(/["“”«»]/u.test(t)||/(?:^|\s)'[^']+'(?:\s|$|[.,?!])/u.test(t)||/\b(?:non|not|never|mai|instead|invece|unless|if|se|except|tranne|ignore|ignora|disregard|annulla|forget|dimentica|stop|smetti)\b/u.test(t))return null;
+  // Explicit bounded command, optional reason/counterexample request or a
+  // delimited proposition. Unrecognized trailing directives do not select it.
+  const tail=String.raw`(?:\s*[,;]?\s*(?:and explain why|and give a counterexample)|\s*:\s*[^:;!?]+)?[.!?]?\s*$`;
+  const tailIt=String.raw`(?:\s*[,;]?\s*(?:e spiega perche|e fornisci un controesempio)|\s*:\s*[^:;!?]+)?[.!?]?\s*$`;
+  if(/\b(?:but|ma|however|pero|only|soltanto|limitati|translate|traduci|tradurre|summarize|riassumi)\b/u.test(t))return null;
+  if(new RegExp(String.raw`^(?:(?:please[, ]+|could you\s+|can you\s+|would you\s+)?(?:challenge|criticize|critique|test)\s+(?:(?:this|the|my)\s+)?(?:premise|assumption|claim|argument|hypothesis))\b`+tail,'u').test(t))return 'en';
+  if(new RegExp(String.raw`^(?:per favore[, ]+)?(?:puoi\s+)?(?:critica(?:re)?|contesta(?:re)?|confuta(?:re)?|metti alla prova)\s+(?:(?:questa|la|mia|questa mia|la mia)\s+)?(?:premessa|assunzione|tesi|argomentazione|ipotesi)\b`+tailIt,'u').test(t))return 'it';
+  return null;
+}
+export function expressionDisposition(text,style='WARM_PRECISE'){
+  const t=reflectiveWord(text).trim();
+  if(style==='CALM_BOUNDARIES')return 'BOUNDARY';
+  if(style==='CAREFUL_ATTENTION'||/\b(?:paura|ansia|panico|panic|afraid|distress|suicid\w*|self[- ]harm|overwhelmed|grieving|grief|in lutto|sopraffatt[oa]|disperat[oa]|non ce la faccio|cannot cope|can't cope|can’t cope)\b/u.test(t))return 'CARE';
+  return style==='WARM_PRECISE'&&critiqueRequestLanguage(text)!==null?'CRITIQUE':'NEUTRAL';
+}
 const nounStem = x => reflectiveWord(x).replace(/(?:i|e|o|a)$/u,'');
 // Only derive a singular form when the bounded grammar can justify it.
 // An unfamiliar plural must not become a fabricated Italian word.
@@ -54,6 +75,7 @@ export function deriveReflectiveFrame(text,{kind='EXPLAIN',subject='GENERAL'}={}
   const style=simple?'SIMPLE':short?'SHORT':deep?'DETAILED':clean.length<35?'SHORT':'NORMAL';
   const directDeduction=boundedDeduction(clean);
   const operations=[];
+  if(critiqueRequestLanguage(clean))operations.push('COUNTEREXAMPLE');
   if(directDeduction||/\b(?:deduc|inferisc|inferire|conseguenza logic|deduc|entail|logically follow)/u.test(t))operations.push('DEDUCE');
   if(/\b(?:ipotesi|ipotizz|perche|cause|potrebbero|possibil|spiegazioni alternative|why|possible causes|hypothes)/u.test(t))operations.push('ABDUCE');
   if(/\b(?:analogia|analogie|astrai|astra|astrazion|in comune|somiglianz|principio general|struttura comune|analog|abstract|common structure)/u.test(t))operations.push('ABSTRACT');

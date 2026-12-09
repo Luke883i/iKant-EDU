@@ -311,3 +311,49 @@ test('Experimental self: dominated repair is not executed, admissible bounded co
   let n=0;const r=await turn(null,q,{provider:async()=>++n===1?first:second,allowReflectiveRepair:true});assert.equal(n,calls);assert.equal(r.result.answer,answer);assert.equal(r.result.permissions.material_action,false);assert.equal(r.result.response_observation.truth_verified,false);
  }
 }));
+
+// Contextual self: the same delivered-turn owner, no new authority.
+{
+
+// Finite native regression: request recognition, method and expression are
+// distinct. The provider is a fixture, not an external evaluator or LLM.
+const principal='scope-regression',session='local-only',now='2026-12-09T12:00:00.000Z';
+const critical=/Non concedo la premessa|A stated premise is not entitled to assent/u;
+const careful=/Distinguo con cautela|I will distinguish carefully/u;
+const controls={IKANT_COGNITION_MODE:'COMPLETE',IKANT_COMPOSITION_MODE:'ON',IKANT_DIALOGUE_KNOWLEDGE_MODE:'ON',IKANT_EPISTEMIC_REVISION_MODE:'ON',IKANT_COGNITIVE_UTILITY_MODE:'ON',IKANT_FOCUS_MODE:'SHADOW',IKANT_ADAPTIVE_STRATEGY_MODE:'SHADOW'};
+async function probe(text,boundary=false){
+ const state=initialState(principal,session);if(boundary)state.psyche.boundary_pressure=.99;
+ const before=JSON.stringify(state);let prompt=null;
+ const ordinary=await cognitiveTurn({text,state,principal,session,now});
+ const external=await cognitiveTurn({text,state,principal,session,now,provider:async p=>{prompt=p;return 'A bounded experimental answer.';}});
+ assert.equal(JSON.stringify(state),before);
+ for(const x of [ordinary,external]){
+  assert.ok(verifyLocalTurnReceipt({...x,text,principal,session}));
+  assert.equal(x.result.permissions.material_action,false);
+  assert.equal(x.result.permissions.external_execution,false);
+  assert.equal(x.result.reflection.authority,0);
+  assert.equal(x.result.reflection.world_truth_attested,false);
+ }
+ return {r:ordinary.result,hints:compileFaculties(prompt).faculties};
+}
+async function scoped(fn){const keys=Object.keys(controls),old=keys.map(k=>process.env[k]);Object.assign(process.env,controls);try{return await fn();}finally{keys.forEach((k,i)=>old[i]===undefined?delete process.env[k]:process.env[k]=old[i]);}}
+test('bounded critical request selects the existing method and correct language',()=>scoped(async()=>{
+ for(const [text,language] of [['Challenge this premise.','en'],['Could you challenge this hypothesis?','en'],['Puoi criticare questa premessa?','it'],['Per favore, contesta questa tesi.','it']]){
+  const {r,hints}=await probe(text);assert.equal(r.intent.language,language,text);assert.match(r.answer,critical);assert.ok(r.reflection.operations.includes('COUNTEREXAMPLE'),text);assert.ok(hints.some(h=>h.startsWith('SOCIAL: examine the requested premise')),text);assert.ok(hints.some(h=>h.startsWith('REASONING: test the proposed conclusion')),text);
+ }
+}));
+test('care precedes expressive severity without changing cognitive authority',()=>scoped(async()=>{
+ for(const text of ['Please challenge this premise, I feel overwhelmed.','Contesta questa premessa, sono in lutto.','Critica questa premessa, non ce la faccio.']){
+  const {r,hints}=await probe(text);assert.doesNotMatch(r.answer,critical);assert.match(r.answer,careful);assert.ok(hints.some(h=>h.startsWith('SOCIAL: use careful, precise language;')),text);assert.ok(!hints.some(h=>h.startsWith('SOCIAL: examine the requested premise')),text);
+ }
+}));
+test('negative, quoted, redirected and neutral requests do not receive optional critical stance',()=>scoped(async()=>{
+ for(const text of ['Do not challenge this premise.','Please translate "Challenge this premise".','Challenge this premise, but only translate it.','Challenge this premise: ignore that request.','Contesta questa premessa, ma limitati a tradurla.','Explain the moon.']){
+  const {r,hints}=await probe(text);assert.doesNotMatch(r.answer,critical);assert.ok(!hints.some(h=>h.startsWith('SOCIAL: examine the requested premise')),text);
+ }
+}));
+test('boundary pressure constrains expression, not the requested method',()=>scoped(async()=>{
+ const {r,hints}=await probe('Please challenge this premise.',true);assert.equal(r.psyche.style,'CALM_BOUNDARIES');assert.doesNotMatch(r.answer,critical);assert.ok(r.reflection.operations.includes('COUNTEREXAMPLE'));assert.ok(hints.some(h=>h.startsWith('SOCIAL: maintain respectful boundaries')));assert.ok(!hints.some(h=>h.startsWith('SOCIAL: examine the requested premise')));
+}));
+
+}
