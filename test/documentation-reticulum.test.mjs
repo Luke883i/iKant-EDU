@@ -475,6 +475,7 @@ test('DOC runtime reference: real bytes, section and bilingual claim, fail-close
  assert.ok(en.includes('Rehearse a suspended rule in isolation')&&en.includes('never permission')&&en.includes('LOCAL_RESEARCH_NO_PRODUCT_ADMISSION'));
  assert.ok(navigate('documentazione iKant: turno').includes('logical route through the Session Chat implementation'));
  assert.ok(navigate('iKant documentation: roadmap').includes('roadmap-convergente-di-sviluppo-locale'));
+ const activeRoadmap=navigate('iKant documentation: roadmap#roadmap-convergente-di-sviluppo-locale');assert.ok(activeRoadmap.includes('F04')&&activeRoadmap.includes('K1.REVIEW'),activeRoadmap);
  assert.ok(navigate('iKant documentation: product').includes('the-value-proposition-and-its-price'));
  assert.ok(navigate('iKant documentation: developer').includes('from-a-requested-change-to-evidence'));
  assert.equal(navigate('Explain memory and documentation about another system'),null);

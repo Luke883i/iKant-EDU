@@ -94,3 +94,7 @@ test('CORA ITERATION RED: every slice re-falsifies all AND leaves and follows ne
  assert.equal(r.continuation?.fixed_pr_count,false);
  assert.equal(r.continuation?.no_progress,'BLOCK_AND_REPLAN');
 });
+
+test('F04 keeps the inherited global AND and one generated active roadmap',()=>{
+ const c=load();assert.equal(c.refactor_hypothesis.global_leaf_ids.length,24);assert.equal(c.roadmap_alignment.convergence.active_route.phases.length,9);assert.match(renderCanonicalRoadmap(c),/Fase operativa corrente:.*F04/);assert.match(renderCanonicalRoadmap(c),/Gate globale indipendente:.*K1.REVIEW/);
+});

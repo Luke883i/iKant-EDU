@@ -4,7 +4,7 @@ import {readFileSync,writeFileSync,mkdtempSync,rmSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {spawnSync} from 'node:child_process';
-import {benchmark,calculateGaps,validateAlignment,buildReport,verifyPacket,referenceInventory,liveNext,operationalNext,changedObjects,verifyConvergenceTrace} from '../scripts/roadmap-alignment.mjs';
+import {benchmark,calculateGaps,validateAlignment,buildReport,verifyPacket,referenceInventory,liveNext,operationalNext,historicalOperationalNext,changedObjects,verifyConvergenceTrace} from '../scripts/roadmap-alignment.mjs';
 const root=new URL('../',import.meta.url),read=p=>readFileSync(new URL(p,root),'utf8');
 const candidate=JSON.parse(read('contracts/canonical-roadmap.json'));
 const packet=JSON.parse(read('contracts/roadmap-reconciliation.json'));
@@ -89,7 +89,7 @@ test('Convergence trace: exact changed objects, predecessor, next and falsifiers
  const changes=changedObjects(baseObjects,headObjects);
  assert.deepEqual(changes,[{path:'gone',before:'100644 blob b',after:null},{path:'new',before:null,after:'100644 blob c'},{path:'src/a.mjs',before:'100644 blob a',after:'100755 blob a'}]);
  const identity={base_head:'a'.repeat(40),previous_packet:'b'.repeat(40),before_next:'DIALOGUE_ABSTRACTION',changes};
- const t={schema:'ikant-roadmap-convergence-trace/1',...identity,after_next:candidate.roadmap_alignment.convergence.next,decision:'REPLAN',intent:'Keep the actual evidence-bound development route.',before_assessment:'Previous roadmap is stale relative to merged evidence.',after_assessment:'Next candidate addresses actual cognitive insufficiency.',next_action:'Run an actual comparison of a derived strategy.',rollback:'Revert only the governance candidate and retain history.',falsifiers:[{hypothesis:'A reused packet is acceptable.',counterexample:'Change a tracked object without changing trace.',oracle:'TRACE_CHANGED_OBJECTS',status:'NOT_RUN'}],external:'BLOCKED_EXTERNAL',attestation:'HOST_REPORTED_NOT_INDEPENDENTLY_ATTESTED'};
+ const t={schema:'ikant-roadmap-convergence-trace/1',...identity,after_next:operationalNext(candidate),decision:'REPLAN',intent:'Keep the actual evidence-bound development route.',before_assessment:'Previous roadmap is stale relative to merged evidence.',after_assessment:'Next candidate addresses actual cognitive insufficiency.',next_action:'Run an actual comparison of a derived strategy.',rollback:'Revert only the governance candidate and retain history.',falsifiers:[{hypothesis:'A reused packet is acceptable.',counterexample:'Change a tracked object without changing trace.',oracle:'TRACE_CHANGED_OBJECTS',status:'NOT_RUN'}],external:'BLOCKED_EXTERNAL',attestation:'HOST_REPORTED_NOT_INDEPENDENTLY_ATTESTED'};
  assert.equal(verifyConvergenceTrace(t,identity,candidate),true);
  for(const [mutate,error] of [[x=>delete x.schema,'TRACE_REQUIRED'],[x=>x.previous_packet='0'.repeat(40),'TRACE_STALE_PREDECESSOR'],[x=>x.base_head='0'.repeat(40),'TRACE_STALE_PREDECESSOR'],[x=>x.changes.pop(),'TRACE_CHANGED_OBJECTS'],[x=>x.after_next='FORGED','TRACE_NEXT'],[x=>x.decision='KEEP','TRACE_DECISION_MISMATCH'],[x=>x.falsifiers=[],'TRACE_FALSIFIERS'],[x=>x.external='AUTHORIZED','TRACE_AUTHORITY']]){
   const m=structuredClone(t);mutate(m);assert.throws(()=>verifyConvergenceTrace(m,identity,candidate),new RegExp(error));
@@ -100,7 +100,7 @@ test('Convergence physical checker lesions reject stale trace and changed object
  const dir=mkdtempSync(join(tmpdir(),'ikant-convergence-'));try{
  const source=read('scripts/roadmap-alignment.mjs'),file=join(dir,'check.mjs'),harness=join(dir,'harness.mjs');
  const identity={base_head:'a'.repeat(40),previous_packet:'b'.repeat(40),before_next:'DIALOGUE_ABSTRACTION',changes:[]};
- const t={schema:'ikant-roadmap-convergence-trace/1',...identity,after_next:candidate.roadmap_alignment.convergence.next,decision:'REPLAN',intent:'Keep the actual evidence-bound development route.',before_assessment:'Previous roadmap is stale relative to merged evidence.',after_assessment:'Next candidate addresses actual cognitive insufficiency.',next_action:'Run an actual comparison of a derived strategy.',rollback:'Revert only the governance candidate and retain history.',falsifiers:[{hypothesis:'A reused packet is acceptable.',counterexample:'Change a tracked object without changing trace.',oracle:'TRACE_CHANGED_OBJECTS',status:'NOT_RUN'}],external:'BLOCKED_EXTERNAL',attestation:'HOST_REPORTED_NOT_INDEPENDENTLY_ATTESTED'};
+ const t={schema:'ikant-roadmap-convergence-trace/1',...identity,after_next:operationalNext(candidate),decision:'REPLAN',intent:'Keep the actual evidence-bound development route.',before_assessment:'Previous roadmap is stale relative to merged evidence.',after_assessment:'Next candidate addresses actual cognitive insufficiency.',next_action:'Run an actual comparison of a derived strategy.',rollback:'Revert only the governance candidate and retain history.',falsifiers:[{hypothesis:'A reused packet is acceptable.',counterexample:'Change a tracked object without changing trace.',oracle:'TRACE_CHANGED_OBJECTS',status:'NOT_RUN'}],external:'BLOCKED_EXTERNAL',attestation:'HOST_REPORTED_NOT_INDEPENDENTLY_ATTESTED'};
  const attacks=[['must(equal(t.changes,identity.changes),"TRACE_CHANGED_OBJECTS");',x=>x.changes.push({path:'x'}),'TRACE_CHANGED_OBJECTS'],['must(t.base_head===identity.base_head&&t.previous_packet===identity.previous_packet,"TRACE_STALE_PREDECESSOR");',x=>x.previous_packet='0'.repeat(40),'TRACE_STALE_PREDECESSOR']];
  const run=()=>spawnSync(process.execPath,[harness],{encoding:'utf8',timeout:10000});
  for(const [anchor,mutate,error] of attacks){const x=structuredClone(t);mutate(x);writeFileSync(harness,'import {verifyConvergenceTrace} from "./check.mjs";try{verifyConvergenceTrace('+JSON.stringify(x)+','+JSON.stringify(identity)+','+JSON.stringify(candidate)+');process.exitCode=1}catch(e){if(e.message!=='+JSON.stringify(error)+')process.exitCode=2;}');writeFileSync(file,source);assert.equal(run().status,0);assert.equal(source.split(anchor).length,2);writeFileSync(file,source.replace(anchor,''));assert.equal(run().status,1);writeFileSync(file,source);assert.equal(run().status,0);}
@@ -179,7 +179,30 @@ test('Current detailed route cannot close wave by status-only promotion',()=>{
 });
 
 test('Bounded contraction entry is read-only, preserves every historical gate and rejects promotion',()=>{
- assert.equal(liveNext(candidate),'5.E.7.a');assert.equal(operationalNext(candidate),'6.A');
- for(const edit of [o=>o.allow_deletion=true,o=>o.external='AUTHORIZED',o=>o.authority=1,o=>o.work_next='6.B',o=>o.residual.pop(),o=>o.status='PASS_SCOPED']){const c=structuredClone(candidate);edit(c.roadmap_alignment.convergence.operational_exit);assert.throws(()=>operationalNext(c),/OPERATIONAL_ENTRY/);assert.ok(validateAlignment(c).some(e=>e.startsWith('OPERATIONAL_ENTRY')));}
- const c=structuredClone(candidate);delete c.roadmap_alignment.convergence.operational_exit;assert.equal(operationalNext(c),'5.E.7.a');
+ assert.equal(liveNext(candidate),'5.E.7.a');assert.equal(historicalOperationalNext(candidate),'6.A');assert.equal(operationalNext(candidate),'F04');
+ for(const edit of [o=>o.allow_deletion=true,o=>o.external='AUTHORIZED',o=>o.authority=1,o=>o.work_next='6.B',o=>o.residual.pop(),o=>o.status='PASS_SCOPED']){const c=structuredClone(candidate);edit(c.roadmap_alignment.convergence.operational_exit);assert.throws(()=>historicalOperationalNext(c),/OPERATIONAL_ENTRY/);assert.ok(validateAlignment(c).some(e=>e.startsWith('OPERATIONAL_ENTRY')));}
+ const c=structuredClone(candidate);delete c.roadmap_alignment.convergence.operational_exit;assert.equal(historicalOperationalNext(c),'5.E.7.a');assert.equal(operationalNext(c),'F04');
+});
+
+test('F04 active route is singular, scope-bound and cannot self-promote',()=>{
+ assert.equal(operationalNext(candidate),'F04');
+ assert.equal(liveNext(candidate),'5.E.7.a');
+ assert.equal(benchmark(candidate).local.length,9);
+ assert.deepEqual(benchmark(candidate).local.map(p=>p.id),Array.from({length:9},(_,i)=>'F0'+i));
+ for(const [edit,error] of [
+  [r=>r.phases.pop(),/ACTIVE_PHASE_COUNT/],
+  [r=>r.phases[5].id='F04',/ACTIVE_PHASE_BINDING/],
+  [r=>r.phases[6].needs=[],/ACTIVE_PHASE_BINDING/],
+  [r=>r.phases[5].covers.pop(),/ACTIVE_PHASE_BINDING/],
+  [r=>r.phases[4].status='MERGED_PASS_SCOPED',/ACTIVE_UNVERIFIED_CLOSURE/],
+  [r=>r.phases[7].status='PROPOSED',/ACTIVE_UNVERIFIED_CLOSURE/],
+  [r=>r.external='PASS',/ACTIVE_ROUTE_SCOPE/],
+  [r=>r.subphases.pop(),/ACTIVE_SUBPHASE_CROSSWALK/]
+ ]){
+  const c=structuredClone(candidate);edit(c.roadmap_alignment.convergence.active_route);
+  assert.throws(()=>operationalNext(c),error);
+  assert.ok(validateAlignment(c).some(e=>error.test(e)));
+ }
+ const d=read('docs/ROADMAP.md');assert.match(d,/Fase operativa corrente:.*F04/);assert.match(d,/Gate globale indipendente:.*K1.REVIEW/);
+ assert.ok(d.indexOf('Fase operativa corrente')<d.indexOf('Rotta storica di qualificazione'));
 });

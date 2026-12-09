@@ -119,3 +119,7 @@ test('LOCAL_FIRST RED: defer unowned external gates without granting global PASS
  assert.ok(r.local_work_policy?.deferred_audit_ids.includes('X08'));
  assert.ok(r.local_work_policy?.local_order.includes('K2.CONSUMER'));
 });
+
+test('F04 operational selection is independent of historical global replay',async()=>{
+ const {operationalNext}=await import('../scripts/roadmap-alignment.mjs');const c=canonical();assert.equal(operationalNext(c),'F04');assert.equal(c.refactor_hypothesis.current_first_open,'K1.REVIEW');
+});
