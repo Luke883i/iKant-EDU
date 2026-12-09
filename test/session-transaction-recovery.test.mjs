@@ -65,7 +65,8 @@ test('Recovery durable: independent readers, stale caches, consent, corruption a
   await writer.turn(request(true));
   const recovered=reader.reconcile(query(request(true)));
   result(recovered,'APPLIED','SQLITE_VERIFIED_READBACK');assert.equal(recovered.turn,1);
-  assert.equal(reader.vault.load(principal,'recovery').seq,0,'RECONCILIATION_MUST_NOT_WRITE_CACHE');
+  assert.equal(reader.vault.cache.get(principal+':recovery').seq,0,'RECONCILIATION_MUST_NOT_WRITE_CACHE');
+  assert.equal(reader.vault.load(principal,'recovery').seq,1,'ORDINARY_READ_REFRESHES_DURABLE_HEAD');
   result(reader.reconcile(query(request(false))),'INDETERMINATE','NO_COMMIT_WITNESS');
   result(reader.reconcile(query({...request(true),session:'other'})),'INDETERMINATE','NO_COMMIT_WITNESS');
   const foreign=createSessionChatRuntime({vault:new StateVault({dbPath}),principal:'foreign-owner',allowDurable:true});

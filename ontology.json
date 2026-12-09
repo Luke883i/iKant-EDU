@@ -894,6 +894,16 @@
       ]
     },
     "receipt_epoch": "Prior receipts retain their original bytes and require the matching historical verifier; no silent cross-epoch acceptance or authority transfer.",
-    "research_boundary": "Selected published foundations and frontier work, not an exhaustive literature review or a claim that iKant is state of the art. No external benchmark, consciousness, autonomous world learning or independent benefit is attested."
+    "research_boundary": "Selected published foundations and frontier work, not an exhaustive literature review or a claim that iKant is state of the art. No external benchmark, consciousness, autonomous world learning or independent benefit is attested.",
+    "constitutional_integrity": {
+      "scope": "LOCAL_BOUNDED_RUNTIME",
+      "predecessor_ontology_blob": "bb7875afde05a6f61e167dd9bcd198fa3227e9c7",
+      "state_owner": "src/store.mjs",
+      "premise_owner": "src/faculties.mjs",
+      "generation": "Revocation fences stale durable and ephemeral transactions; hashed scope metadata is retained. All writers must use the current schema and protocol.",
+      "deduction": "Only the bounded asserted two-clause grammar licenses the native syllogism; unsupported forms abstain. Not general natural-language entailment.",
+      "authority": 0,
+      "external": "BLOCKED_EXTERNAL"
+    }
   }
 }

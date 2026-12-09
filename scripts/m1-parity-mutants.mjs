@@ -13,7 +13,7 @@ const CASES=[
  ['mcp_persist_archive_lost','src/server.mjs','archive:a.remember===true||a.persist===true?', 'archive:a.remember===true?', 'M1 R4'],
  ['mcp_operator_consent_disabled','src/server.mjs','if(a.persist===true && (!allowPersistentWrites||!vault.db))','if(a.persist===true && false)', 'M1 R5'],
  ['mcp_mixed_persist_memory_guard','src/server.mjs',"if(a.persist===true&&a.remember===true)","if(false)",'M1 R4'],
- ['durable_refresh_bypassed','src/store.mjs','if(durable)this.refreshDurableSnapshot(principal,session);','if(false&&durable)this.refreshDurableSnapshot(principal,session);','M1 R7'],
+ ['durable_refresh_bypassed','src/store.mjs','if(!this.db)return copy(this.cache.get(scope));','if(true)return copy(this.cache.get(scope));','M1 R7'],
  ['ephemeral_fork_not_tracked','src/store.mjs','if(this.db && !durable)this.ephemeralBranches.add(scope);','if(false&&this.db && !durable)this.ephemeralBranches.add(scope);','M1 R8'],
  ['direct_writer_fork_guard_off','src/store.mjs','if(durable && this.ephemeralBranches.has(scope))','if(false&&durable && this.ephemeralBranches.has(scope))','M1 R8']
 ];

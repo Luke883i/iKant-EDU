@@ -6130,5 +6130,173 @@
       }
     ],
     "rollback": "Revert scoped OS/1.5 owner and verifier changes together; restore prior Project sources explicitly; never replay a turn."
+  },
+  "constitutional_integrity_source_transitions": {
+    "schema": "ikant-constitutional-integrity-source-transitions/1",
+    "source_base_sha": "6d876c9f1ecbc19eae2a19791a73e8be1c7baaac",
+    "external_release": "BLOCKED_EXTERNAL",
+    "files": [
+      {
+        "path": ".github/workflows/recurrent-integral.yml",
+        "baseline_blob_sha": null,
+        "previous_active_blob_sha": "e55e6699f7673d81e2eb27158422f873a900aed1",
+        "allowed_blob_sha": "506f0bc73df55f6b0b2e94090b7961585223caad",
+        "reason": "Preserve historical source pins and qualify constitutional successor in CI."
+      },
+      {
+        "path": "contracts/documentation-reader-dod.json",
+        "baseline_blob_sha": "1f3b002850623a6ffd7561f7c8c90b96d4bb216a",
+        "previous_active_blob_sha": "5fe7e1039f2384cd872323cdcafc8b27d0b56ded",
+        "allowed_blob_sha": "16ecbacd4f518c7131e6372f30ac270e29ef833f",
+        "reason": "Bounded constitutional successor and exact dependent source qualification."
+      },
+      {
+        "path": "docs/COGNITIVE_RESPONSIBILITIES.md",
+        "baseline_blob_sha": null,
+        "previous_active_blob_sha": "42b31f3274b6c9c0837b15af446ec8e64797dab7",
+        "allowed_blob_sha": "58eb85ac4400e1ee60ba0860a8ecc4490d6c22a3",
+        "reason": "Bounded constitutional successor and exact dependent source qualification."
+      },
+      {
+        "path": "ontology.json",
+        "baseline_blob_sha": "d95e07312293bd8c35d6d73274ccc359e93234e5",
+        "previous_active_blob_sha": "bb7875afde05a6f61e167dd9bcd198fa3227e9c7",
+        "allowed_blob_sha": "2d919e60cdf0c344ada6382cf82ed9aa13a76887",
+        "reason": "Bounded constitutional successor and exact dependent source qualification."
+      },
+      {
+        "path": "scripts/adaptive-local-adoption.mjs",
+        "baseline_blob_sha": null,
+        "previous_active_blob_sha": "4f0b7cda44df33ee78021e6692dfcb0d7c0ac71f",
+        "allowed_blob_sha": "1a7e99720933ea04dd5c1b1970f3371b75038654",
+        "reason": "Bounded constitutional successor and exact dependent source qualification."
+      },
+      {
+        "path": "scripts/adaptive-recurrent-learning.mjs",
+        "baseline_blob_sha": null,
+        "previous_active_blob_sha": "6949040ef6e4fb8e1c64e99e83fabdb934b3f133",
+        "allowed_blob_sha": "ed3a22c04e55e99658e3dae641df48bb8c633278",
+        "reason": "Bounded constitutional successor and exact dependent source qualification."
+      },
+      {
+        "path": "scripts/decision-control-contract-check.mjs",
+        "baseline_blob_sha": null,
+        "previous_active_blob_sha": "11fb0b44787070c2b099d6dd5c094e963f1ad765",
+        "allowed_blob_sha": "a3d98dc7b16699fba4a22445316de368bdddcd3b",
+        "reason": "Bounded constitutional successor and exact dependent source qualification."
+      },
+      {
+        "path": "scripts/m1-parity-mutants.mjs",
+        "baseline_blob_sha": "ebcbc25347c67de18fee0c634a7dec0d2d735781",
+        "previous_active_blob_sha": "ebcbc25347c67de18fee0c634a7dec0d2d735781",
+        "allowed_blob_sha": "026672d9042936ee466b187f9d3223f4118201ac",
+        "reason": "Rebind the durable refresh lesion to the active read boundary; preserve the M1 R7 cross-adapter exactly-once oracle."
+      },
+      {
+        "path": "src/cognitive-backlog.mjs",
+        "baseline_blob_sha": "59f28900a594336979bb104b1faad8d34230c9da",
+        "previous_active_blob_sha": "8e105c397bc4bcfc5514a6629d3f5babe5d4134e",
+        "allowed_blob_sha": "c317eafe4281e58a8e1b57b1f70b4b4ec1380342",
+        "reason": "Bounded constitutional successor and exact dependent source qualification."
+      },
+      {
+        "path": "src/faculties.mjs",
+        "baseline_blob_sha": "053ae91ff40a344292fa84f72ff174b7ccf40da6",
+        "previous_active_blob_sha": "bec837f37a702cab9d3764337defbc48fdd5776c",
+        "allowed_blob_sha": "a39f96bf44e7f8144b0f43278a161d012f48da6b",
+        "reason": "Bounded constitutional successor and exact dependent source qualification."
+      },
+      {
+        "path": "src/store.mjs",
+        "baseline_blob_sha": "ca9e82ce85bfe7f451c803bc6a63620d09c2b524",
+        "previous_active_blob_sha": "2825ca69f1930c342f7a7c526df98a7d45f68e32",
+        "allowed_blob_sha": "8d21c1618aad066324126a09a1305348705d1389",
+        "reason": "Bounded constitutional successor and exact dependent source qualification."
+      },
+      {
+        "path": "test/adaptive-strategy.test.mjs",
+        "baseline_blob_sha": null,
+        "previous_active_blob_sha": "ea053b08fcc434da80c6cfd3ab646f2cc8c57cd6",
+        "allowed_blob_sha": "438da118ffbd21f51e38d9a43991a69629b49cde",
+        "reason": "Bounded constitutional successor and exact dependent source qualification."
+      },
+      {
+        "path": "test/adaptive-utility-measurement.test.mjs",
+        "baseline_blob_sha": null,
+        "previous_active_blob_sha": "7350a5689c4666bc01c311aec434be3038de55bd",
+        "allowed_blob_sha": "53401ba67a6921d7b2d812539527b47bae876221",
+        "reason": "Preserve historical utility qualification and exact active successor."
+      },
+      {
+        "path": "test/constitutional-integrity.test.mjs",
+        "baseline_blob_sha": null,
+        "previous_active_blob_sha": null,
+        "allowed_blob_sha": "9a2778fd9fa10f5f68bde9ea806080a9657f0ee8",
+        "reason": "Bounded constitutional successor and exact dependent source qualification."
+      },
+      {
+        "path": "test/decision-control-contract.test.mjs",
+        "baseline_blob_sha": null,
+        "previous_active_blob_sha": "f5275d6b57a601def0d9cf1e7ce5c990a8b7d8ba",
+        "allowed_blob_sha": "4b4cf9528d44924df59da29ab540c9283cfe4253",
+        "reason": "Bounded constitutional successor and exact dependent source qualification."
+      },
+      {
+        "path": "test/dialogue-composition-adoption.test.mjs",
+        "baseline_blob_sha": null,
+        "previous_active_blob_sha": "fe4e401a94f6f0d328f5459e8fa23bde81cac10e",
+        "allowed_blob_sha": "f279b5b73d7d82d71aa616a4610747f23a3fe944",
+        "reason": "Bounded constitutional successor and exact dependent source qualification."
+      },
+      {
+        "path": "test/e2e.test.mjs",
+        "baseline_blob_sha": "5fe13a1baf5b3f4341de0387d3e22fb3b4c2516a",
+        "previous_active_blob_sha": "81e123d9157cdec8d6149a0136ecdcaa2b72ca91",
+        "allowed_blob_sha": "bc05dde730eb6fb1163dc5e23107ac5b4b0fb0d3",
+        "reason": "Bounded constitutional successor and exact dependent source qualification."
+      },
+      {
+        "path": "test/falsify.mjs",
+        "baseline_blob_sha": "d0e18097f44044bfe6bc89b20b75548eab8965d0",
+        "previous_active_blob_sha": "a9e0673298126568a8fd230f8921197b768f9c45",
+        "allowed_blob_sha": "9038b547f383fd715a3000e1c51e13c2b2bdf127",
+        "reason": "Rebind stale-writer lesion to the active predecessor check; add three constitutional native physical falsifiers to the existing voting campaign."
+      },
+      {
+        "path": "test/functional-access.test.mjs",
+        "baseline_blob_sha": null,
+        "previous_active_blob_sha": "8951bd3e6022bed7a8f45960c5aa065a64d11601",
+        "allowed_blob_sha": "c5e457a6a14a7b0f220c8df8fbe66f13992f18b0",
+        "reason": "Bounded constitutional successor and exact dependent source qualification."
+      },
+      {
+        "path": "test/repository-simplification-contract.test.mjs",
+        "baseline_blob_sha": null,
+        "previous_active_blob_sha": "83d9910367fcca47da8493cafd2810776959c90d",
+        "allowed_blob_sha": "8e2672b7078475bcebb9583aa64d0807c0d519c7",
+        "reason": "Bounded constitutional successor and exact dependent source qualification."
+      },
+      {
+        "path": "test/session-transaction-recovery.test.mjs",
+        "baseline_blob_sha": null,
+        "previous_active_blob_sha": "ee61a78a37d64845295c3af5e13e01f0c2b56616",
+        "allowed_blob_sha": "82420fe2325158d3e8015ee6751810b281588009",
+        "reason": "Bounded constitutional successor and exact dependent source qualification."
+      },
+      {
+        "path": "test/surface-unification.test.mjs",
+        "baseline_blob_sha": null,
+        "previous_active_blob_sha": "62665daf20eca17e2148b1e9fd352645e3d12744",
+        "allowed_blob_sha": "23313e0091bdeb10d9e6b2455ddcffe32ce2ecde",
+        "reason": "Bounded constitutional successor and exact dependent source qualification."
+      },
+      {
+        "path": "test/w2-bounded-fallback.test.mjs",
+        "baseline_blob_sha": "82553fd247c3b97ed1d16ead9d27cd111fd553ec",
+        "previous_active_blob_sha": "3fddc8d2d835a743dd6f4fe7121e0bdd2d7a2c60",
+        "allowed_blob_sha": "b2e74bf767c0c660a68b16c33ddcd7dda2b2609a",
+        "reason": "Bounded constitutional successor and exact dependent source qualification."
+      }
+    ]
   }
 }

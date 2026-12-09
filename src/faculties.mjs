@@ -29,20 +29,15 @@ function singularPredicate(word){
   if(known[w])return {word:known[w][0],article:known[w][1]};
   return null;
 }
-function stripQuotedPremises(text){
-  return text.replace(/\u00ab[^\u00bb]*\u00bb|\u201c[^\u201d]*\u201d|"[^"\n]*"|'[^'\n]*'/gu,' ');
-}
+// Deliberately bounded asserted-clause grammar: no extraction from embedded,
+// interrogative, quoted, conditional, disjunctive or later corrected text.
+// A conclusion request is optional; unknown continuations abstain.
 function boundedDeduction(text){
-  const current=stripQuotedPremises(text);
-  const universe=/\b(?:tutti|tutte)\s+(?:i|le|gli)?\s*([\p{L}]+)\s+sono\s+([\p{L}]+)/iu.exec(current);
-  const individual=/\b([\p{Lu}][\p{L}]+)\s+(?:\u00e8|e')\s+un[ao]?\s+([\p{L}]+)/u.exec(current);
-  if(!universe||!individual||nounStem(universe[1])!==nounStem(individual[2]))return null;
-  const clause=current.slice(0,universe.index).split(/[.!?;\n]/u).at(-1);
-  if(/\b(?:non|not|nessun[oa]?|mai)\b/iu.test(clause))return null;
-  // A subsequent explicit topic switch invalidates the assumption that the
-  // syllogism is the main task: never hijack the final user question.
-  const tail=current.slice(individual.index+individual[0].length);
-  if(/\b(?:ora|adesso|invece|piuttosto|now|instead)\b[^.!?\n]{0,60}\b(?:dimmi|spieg\w*|descriv\w*|tell|explain|describe)\b/iu.test(tail))return null;
+  const current=text.normalize('NFC').trim();
+  const pair=/^(?:tutti|tutte)\s+(?:(?:i|le|gli)\s+)?([\p{L}]+)\s+sono\s+([\p{L}]+)\s*[.;]\s*([\p{Lu}][\p{L}]+)\s+(?:è|e')\s+un[ao]?\s+([\p{L}]+)(?:\s+e\s+un[ao]?\s+([\p{L}]+))?(?:\s*[.;]\s*|$)([\s\S]*)$/u.exec(current.replace(/^[Tt]utt[ie]/u,m=>m.toLowerCase()));
+  if(!pair||![pair[4],pair[5]].filter(Boolean).some(word=>nounStem(pair[1])===nounStem(word)))return null;
+  if(pair[6]&&!/^(?:che cosa|cosa|quale conclusione|quale conseguenza(?: logica)?)\s+(?:(?:puoi\s+)?dedu\p{L}*|(?:si\s+)?infer\p{L}*|(?:ne )?segue(?: necessariamente)?)\s*\?$/iu.test(pair[6]))return null;
+  const universe=[null,pair[1],pair[2]],individual=[null,pair[3],pair[4]];
   const predicate=singularPredicate(universe[2]);
   if(!predicate)return null;
   return {kind:'DEDUCTION_FROM_USER_PREMISES',subject:individual[1],predicate:predicate.word,article:predicate.article,

@@ -27,10 +27,12 @@ const commands=[
 const rpc=(r,name,args)=>r.handle({jsonrpc:'2.0',id:1,method:'tools/call',params:{name,arguments:args}});
 const call=async(r,a)=>{const x=await rpc(r,'ikant_k2',a);assert.ok(!x.error,JSON.stringify(x.error));return x.result.structuredContent;};
 test('Surface frozen: exact oracle and historical owners',()=>{
- assert.equal(git('hash-object','test/surface-unification.test.mjs'),c.oracle_blob);
+ const epoch=JSON.parse(readFileSync(new URL('../contracts/repository-simplification-decisions.json',import.meta.url))).constitutional_integrity_source_transitions;
+ const pin=(path,previous)=>{const row=epoch.files.find(x=>x.path===path);if(!row)return previous;assert.equal(row.previous_active_blob_sha,previous);assert.equal(git('rev-parse',epoch.source_base_sha+':'+path),previous);return row.allowed_blob_sha;};
+ assert.equal(git('hash-object','test/surface-unification.test.mjs'),pin('test/surface-unification.test.mjs',c.oracle_blob));
  for(const [path,sha] of Object.entries(c.unchanged_blobs)){
   assert.equal(git('rev-parse',c.base+':'+path),sha);
-  assert.equal(git('hash-object',path),c.authorized_successor?.[path]??sha);
+  assert.equal(git('hash-object',path),pin(path,c.authorized_successor?.[path]??sha));
  }
  assert.equal(c.external,'BLOCKED_EXTERNAL');assert.equal(c.next,'4.4-fork:B');
 });
