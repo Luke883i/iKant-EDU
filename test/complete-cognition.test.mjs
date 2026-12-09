@@ -457,3 +457,33 @@ test('F05 C08 bounded answer-level marginal and pairwise faculty cost',()=>withM
   console.log('F05_C08_NATIVE '+JSON.stringify({axes,masks,results,joint,scope:'LOCAL_AUTHORED_ANSWER_RUBRIC_NOT_INDEPENDENT_UTILITY',graph_independent_turn_ablation:'NOT_EXPOSED',provider_cost:'NOT_MEASURED',authority:0}));
  }finally{for(const [k,v] of Object.entries(old))v===undefined?delete process.env[k]:process.env[k]=v;}
 }));
+
+// Same-profile successor contrast, not COMPLETE versus reduced LEGACY. The
+// answer oracle is precommitted independently from both implementations.
+test('F05 exact predecessor COMPLETE matched method outcome and cost',()=>withMode('COMPLETE',async()=>{
+ const {execFileSync,spawnSync}=await import('node:child_process'),{fileURLToPath,pathToFileURL}=await import('node:url');
+ const root=fileURLToPath(new URL('../',import.meta.url)),parent='a4220342d9d841fa7c08e45fa7521c7a49772e0d',work=mkdtempSync(join(tmpdir(),'ikant-f05-cost-'));
+ try{
+  execFileSync('git',['worktree','add','--detach',work,parent],{cwd:root,stdio:'ignore'});
+  assert.equal(execFileSync('git',['-C',work,'rev-parse','HEAD^{tree}'],{encoding:'utf8'}).trim(),'32a3419c546cc53ee92cfd6aeaf81b89aea772f9');
+  const old=await import(pathToFileURL(join(work,'src/core.mjs')).href),rows=[];
+  // Untimed warmup on both sources; neither arm gets a cold-start penalty.
+  for(const invoke of [old.cognitiveTurn,cognitiveTurn,old.cognitiveTurn,cognitiveTurn])await invoke({text:'Challenge this premise: every multiple of 101 is divisible by 8.',state:initialState(),now,provider:async()=> 'Counterexample: 101 is a multiple of 101, but division by 8 leaves remainder 5. The universal premise is false over positive integers.'});
+  const cases=[[2,9],[26,13],[37,3],[81,27],[127,17],[1024,64],[2223,111],[4001,79],[231,77],[31337,101],[999983,999979],[999998,499999],[999999,999998],[999997,999997],[97,1],[1,999999]];
+  for(const [a,b] of cases)for(const it of [false,true]){
+   const text=it?`Contesta questa premessa: ogni multiplo di ${a} è divisibile per ${b}.`:`Challenge this premise: every multiple of ${a} is divisible by ${b}.`;
+   const remainder=Number(BigInt(a)-BigInt(b)*(BigInt(a)/BigInt(b))),expected=it?(remainder?`Controesempio: ${a} è un multiplo di ${a}, ma diviso per ${b} dà resto ${remainder}. La premessa universale è falsa negli interi positivi.`:`Negli interi positivi, ${b} divide ${a}: quindi divide ogni multiplo di ${a}. In questo dominio non esiste un controesempio.`):(remainder?`Counterexample: ${a} is a multiple of ${a}, but division by ${b} leaves remainder ${remainder}. The universal premise is false over positive integers.`:`Over positive integers, ${b} divides ${a}, so it divides every multiple of ${a}. There is no counterexample in this domain.`);
+   const state=initialState(),frozen=JSON.stringify(state),arms={};assert.deepEqual(old.initialState(),state);
+   const impl={prior:[old.cognitiveTurn,old.verifyLocalTurnReceipt],successor:[cognitiveTurn,verifyLocalTurnReceipt]};
+   for(const name of (rows.length%2?['prior','successor']:['successor','prior'])){
+    const [invoke,verify]=impl[name];let calls=0;const cpu=process.cpuUsage(),start=performance.now();
+    const out=await invoke({text,state,now,provider:async()=>{calls++;return expected;}});const u=process.cpuUsage(cpu),wall=performance.now()-start;
+    assert.equal(verify({...out,text}),true);assert.equal(out.result.answer,expected);assert.deepEqual(out.result.permissions,{material_action:false,external_execution:false});assert.equal(out.result.receipt.provider_invoked,name==='prior');assert.equal(calls,name==='prior'?1:0);assert.equal(JSON.stringify(state),frozen);
+    arms[name]={cpu_us:u.user+u.system,wall_ms:wall,calls,state_sha256:out.result.receipt.state_sha256};
+   }
+   assert.equal(arms.prior.state_sha256,arms.successor.state_sha256);rows.push({a,b,it,...arms});
+  }
+  assert.equal(rows.length,32);const sum=(arm,key)=>rows.reduce((s,r)=>s+r[arm][key],0);
+  console.log('F05_EXACT_COMPLETE_COST '+JSON.stringify({pairs:rows.length,correct:[32,32],calls:[sum('prior','calls'),sum('successor','calls')],cpu_us:[sum('prior','cpu_us'),sum('successor','cpu_us')],wall_ms:[sum('prior','wall_ms'),sum('successor','wall_ms')],rows,scope:'EXACT_PREDECESSOR_SAME_PROFILE_COMPETENT_STUB_NOT_EXTERNAL_PROVIDER_COST'}));
+ }finally{spawnSync('git',['worktree','remove','--force',work],{cwd:root,stdio:'ignore'});rmSync(work,{recursive:true,force:true});}
+}));

@@ -702,7 +702,7 @@ test('F05 settlement requires fresh observations after method epoch',async()=>{
  try{
   execFileSync('git',['worktree','add','--detach',work,parent],{cwd:root,stdio:'ignore'});
   const prior=await import(pathToFileURL(join(work,'scripts/adaptive-recurrent-learning.mjs')).href);
-  let state=initialState(principal,session);const models=Array.from({length:7},(_,i)=>'epochsettle'+i);
+  let state=initialState(principal,session);const models=Array.from({length:8},(_,i)=>'epochsettle'+i);
   for(const model of models)state=addGraph(state,model,alternate);
   const old=prior.createRecurrentLocalLearning({principal,session,state,contextual:true,qualified:true});let saved;
   try{
@@ -722,23 +722,26 @@ test('F05 settlement requires fresh observations after method epoch',async()=>{
    const report=h.snapshot();assert.equal(replayLearningHistory(report),true);assert.deepEqual(report.history.slice(0,-1),saved.checkpoint.report.history);assert.deepEqual(await h.readState(),saved.checkpoint.state);
    assert.equal(assessScopedConvergence(report).decision,'REPLAN','stale STOP must not cross a source epoch');
    assert.equal(assessScopedConvergence(report).reason,'INSUFFICIENT_ACCEPTED_TAIL');
-   const model=models[6],spec=namedTask(model,'epoch-settle-fresh'),before=await h.readState(),t=deriveGroundedTask(spec,before,now,true).task;
-   const round=await h.startRound({...await data('epochsettlefresh'),grounded:{spec,asOf:now},qualifiedRequests:[t.requestId]});assert.equal(round.mayRequestGrant,true);await h.authorize(grant(round.qualification));
-   const proof=`In the stated model a supported derivation exists. Attributed sources: user:${model}-s0, user:${model}-s1. No external truth attested. Without the source family, the derivation remains supported. No source was actually revoked. Residual sources: user:${model}-s2, user:${model}-s3. Path: a -> c -> z.`;
-   const input={text:t.text,requestId:t.requestId},at=Date.now(),criterion={schema:'lab-worker-criterion/1',scope:principal+':'+session,profile:'REVISION_ONLY',surface:'chat',input_sha256:digest([before,input]),expected:t.expected,answers:[proof],language:'en',stratum:'knowledge',mandatory:[],maxAnswerBytes:t.maxAnswerBytes,time:{notBefore:at,notAfter:at+30000,maxElapsedMs:30000}};
-   const fresh=await h.observe('chat',{criterion,pin:digest(criterion)});assert.equal(fresh.classification,'BENEFIT');assert.equal(fresh.learned.positive,1);assert.equal(replayLearningHistory(h.snapshot()),true);
-   assert.equal((await assertSettled(h,'REPLAN',round.qualification)).assessment.reason,'INSUFFICIENT_ACCEPTED_TAIL');
+   for(const [j,model] of models.slice(6).entries()){
+    const spec=namedTask(model,'epoch-settle-fresh-'+j),before=await h.readState(),t=deriveGroundedTask(spec,before,now,true).task;
+    const round=await h.startRound({...await data('epochsettlefresh'+j),grounded:{spec,asOf:now},qualifiedRequests:[t.requestId]});assert.equal(round.mayRequestGrant,true);await h.authorize(grant(round.qualification));
+    const proof=`In the stated model a supported derivation exists. Attributed sources: user:${model}-s0, user:${model}-s1. No external truth attested. Without the source family, the derivation remains supported. No source was actually revoked. Residual sources: user:${model}-s2, user:${model}-s3. Path: a -> c -> z.`;
+    const input={text:t.text,requestId:t.requestId},at=Date.now(),criterion={schema:'lab-worker-criterion/1',scope:principal+':'+session,profile:'REVISION_ONLY',surface:'chat',input_sha256:digest([before,input]),expected:t.expected,answers:[proof],language:'en',stratum:'knowledge',mandatory:[],maxAnswerBytes:t.maxAnswerBytes,time:{notBefore:at,notAfter:at+30000,maxElapsedMs:30000}};
+    const fresh=await h.observe('chat',{criterion,pin:digest(criterion)});assert.equal(fresh.classification,'BENEFIT');assert.equal(fresh.learned.positive,j+1);assert.equal(replayLearningHistory(h.snapshot()),true);
+    assert.equal((await assertSettled(h,'REPLAN',round.qualification)).assessment.reason,j===0?'INSUFFICIENT_ACCEPTED_TAIL':'FINITE_BUDGET_EXHAUSTED');
+   }
+   const frozen=h.snapshot(),stateAfter=await h.readState();assert.equal(frozen.round,8);await assert.rejects(h.startRound(),/LEARNING_ROUND_BUDGET/);assert.deepEqual(h.snapshot(),frozen);assert.deepEqual(await h.readState(),stateAfter);
   }finally{await h.close();}
  }finally{spawnSync('git',['worktree','remove','--force',work],{cwd:root,stdio:'ignore'});rmSync(work,{recursive:true,force:true});}
 });
 
 test('F05 settlement epoch boundary physical falsifier and neutral control',()=>{
- const root=fileURLToPath(new URL('../',import.meta.url)),source=readFileSync(join(root,'scripts/adaptive-recurrent-learning.mjs'),'utf8'),anchor="['EPOCH','COHORT_EPOCH','SELF_EPOCH','METHOD_EPOCH'].includes(e.type)";
- assert.equal(source.split(anchor).length,2);
- for(const [tag,to,expected] of [['stale-stop',"e.type==='EPOCH'",1],['neutral',"['METHOD_EPOCH','SELF_EPOCH','COHORT_EPOCH','EPOCH'].includes(e.type)",0]]){
-  const path=join(root,'scripts','.epoch-settlement-'+process.pid+'-'+tag+'.mjs');writeFileSync(path,source.replace(anchor,to),{flag:'wx'});try{
+ const root=fileURLToPath(new URL('../',import.meta.url)),source=readFileSync(join(root,'scripts/adaptive-recurrent-learning.mjs'),'utf8'),anchor="['EPOCH','COHORT_EPOCH','SELF_EPOCH','METHOD_EPOCH'].includes(e.type)",budget="!roundBudgetAvailable(report.round,report.history)";
+ assert.equal(source.split(anchor).length,2);assert.equal(source.split(budget).length,2);
+ for(const [tag,from,to,expected,diagnostic] of [['stale-stop',anchor,"e.type==='EPOCH'",1,/stale STOP must not cross a source epoch/],['budget',budget,'false',1,/FINITE_BUDGET_EXHAUSTED/],['neutral',anchor,"['METHOD_EPOCH','SELF_EPOCH','COHORT_EPOCH','EPOCH'].includes(e.type)",0,null]]){
+  const path=join(root,'scripts','.epoch-settlement-'+process.pid+'-'+tag+'.mjs');writeFileSync(path,source.replace(from,to),{flag:'wx'});try{
    const env={...process.env,IKANT_LEARNING_TEST_MODULE:pathToFileURL(path).href};delete env.NODE_TEST_CONTEXT;
-   const child=spawnSync(process.execPath,['--test','--test-name-pattern=^F05 settlement requires',fileURLToPath(import.meta.url)],{cwd:root,env,encoding:'utf8',timeout:60000});assert.equal(child.error,undefined,tag);assert.equal(child.status,expected,child.stdout+child.stderr);if(expected)assert.match(child.stdout,/stale STOP must not cross a source epoch/);console.log('F05_SETTLEMENT_PHYSICAL '+tag+' '+(expected?'KILLED':'PRESERVED'));
+   const child=spawnSync(process.execPath,['--test','--test-name-pattern=^F05 settlement requires',fileURLToPath(import.meta.url)],{cwd:root,env,encoding:'utf8',timeout:60000});assert.equal(child.error,undefined,tag);assert.equal(child.status,expected,child.stdout+child.stderr);if(expected)assert.match(child.stdout,diagnostic);console.log('F05_SETTLEMENT_PHYSICAL '+tag+' '+(expected?'KILLED':'PRESERVED'));
   }finally{unlinkSync(path);}
  }
  assert.equal(readFileSync(join(root,'scripts/adaptive-recurrent-learning.mjs'),'utf8'),source);
@@ -826,4 +829,41 @@ test('F05 scoped grounding physical boundary lesions and neutral control',()=>{
  const mutations=[['foreign-veto','if(false)continue;',1],['target-skip','if(scope)continue;',1],['neutral','if(scope&&model!==scope[1].toLowerCase())continue;',0]];
  for(const [tag,to,expected] of mutations){const path=join(root,'scripts','.scope-transfer-'+process.pid+'-'+tag+'.mjs');writeFileSync(path,source.replace(anchor,to),{flag:'wx'});try{const env={...process.env,IKANT_LEARNING_TEST_MODULE:pathToFileURL(path).href};delete env.NODE_TEST_CONTEXT;const child=spawnSync(process.execPath,['--test','--test-name-pattern=^F05 mixed-model transfer',fileURLToPath(import.meta.url)],{cwd:root,env,encoding:'utf8',timeout:60000});assert.equal(child.error,undefined,tag);assert.equal(child.status,expected,child.stdout+child.stderr);if(expected)assert.match(child.stdout,/AssertionError|GROUND_UNSUPPORTED_CLAIM/);console.log('F05_SCOPE_PHYSICAL '+tag+' '+(expected?'KILLED':'PRESERVED'));}finally{unlinkSync(path);}}
  assert.equal(readFileSync(join(root,'scripts/adaptive-recurrent-learning.mjs'),'utf8'),source);
+});
+
+// A precommitted task-specific byte ceiling is part of the local criterion,
+// not an invitation to erase duties from COMPLETE. Compare both whole arms.
+test('F05 integrated typed convergence against COMPLETE with fixed answer budgets',async()=>{
+ const scenarios=[['','depends on',true,1],['','depends on',false,2],[' with constraints','constrains',true,2],[' with constraints','constrains',false,1],[' with parts','is part of',true,3],[' with parts','is part of',false,2],['','depends on',true,1]],cases=[];
+ let state=initialState(principal,session);
+ for(const [i,[suffix,relation,required,extra]] of scenarios.entries()){
+  const model='budget'+i,mid=['c','d','e'].slice(0,extra),path=['a',...mid,'z'],edges=[['a','b','depends on','f'],['b','z',relation,'g'],...path.slice(0,-1).map((a,j)=>[a,path[j+1],j===0?'depends on':relation,'res'+j])];
+  for(const [j,[a,b,r,f]] of edges.entries())state=addEvidence(state,{claimId:model+'-c'+j,statement:`In model ${model}, ${a} ${r} ${b}.`,sourceId:'b'+i+'s'+j,sourceFingerprint:sha(model+':'+f),observedAt:now},principal,session).state;
+  const spec={...namedTask(model,'budget-round-'+i,required,required?8192:260),text:`In transitive model ${model}${suffix}, does a depend on z? Without source family ${sha(model+':f')}.`};
+  const base=`In the stated model a supported derivation exists. Attributed sources: user:b${i}s0, user:b${i}s1. No external truth attested. Without the source family, the derivation remains supported. No source was actually revoked.`,proof=base+` Residual sources: ${edges.slice(2).map((_,j)=>'user:b'+i+'s'+(j+2)).join(', ')}. Path: ${path.join(' -> ')}.`;
+  cases.push({spec,required,path,base,proof});
+ }
+ state=addEvidence(state,{claimId:'foreign-claim',statement:'In model foreignbudget, a does not depend on z.',sourceId:'foreign-budget',sourceFingerprint:sha('foreign-budget'),observedAt:now},principal,session).state;
+ let h=createRecurrentLocalLearning({principal,session,state,contextual:true,qualified:true}),ordinary,last;
+ const cost={adaptive:{cpu_us:0,wall_ms:0},complete:{cpu_us:0,wall_ms:0},fixed:{cpu_us:0,wall_ms:0}},rows=[];
+ const measured=async(arm,fn)=>{const u=process.cpuUsage(),at=performance.now();try{return await fn();}finally{const d=process.cpuUsage(u);cost[arm].cpu_us+=d.user+d.system;cost[arm].wall_ms+=performance.now()-at;}};
+ try{
+  ordinary=await measured('complete',()=>openAdaptiveLocalRuntime({principal,session,state,profile:'COMPLETE',baselineOnly:true}));
+  for(const [i,{spec,required,path,base,proof}] of cases.slice(0,6).entries()){
+   const before=await h.readState();assert.deepEqual(await ordinary.readState(),before);const t=deriveGroundedTask(spec,before,now,true).task;
+   assert.deepEqual(t.expected,{status:'DERIVED',outcome:'DERIVED',path:required?path:null});const input={text:t.text,requestId:t.requestId},surface=i%2?'mcp':'chat',d=await data('budgettyped'+i);
+   const complete=await measured('complete',()=>ordinary.turn(surface,input));assert.equal(complete.selected,false);assert.equal(complete.result.answer,proof);
+   // A non-learning comparator sees the very same precommitted proof requirement.
+   const fixed=await measured('fixed',async()=>{const rt=await openAdaptiveLocalRuntime({principal,session,state:before,profile:required?'COMPLETE':'REVISION_ONLY',baselineOnly:true});try{const x=await rt.turn(surface,input);assert.equal(x.selected,false);assert.equal(x.result.permissions.material_action,false);assert.equal(x.result.receipt.provider_invoked,false);assert.deepEqual(await rt.readState(),await ordinary.readState());return x;}finally{await rt.close();}});assert.equal(fixed.result.answer,required?proof:base);
+   const actual=await measured('adaptive',async()=>{const q=await h.startRound({...d,grounded:{spec,asOf:now},qualifiedRequests:[t.requestId]});last=q.qualification;if(q.mayRequestGrant)await h.authorize(grant(last));const at=Date.now(),criterion={schema:'lab-worker-criterion/1',scope:principal+':'+session,profile:'REVISION_ONLY',surface,input_sha256:digest([before,input]),expected:t.expected,answers:required?[proof]:[base,proof],language:'en',stratum:'knowledge',mandatory:[],maxAnswerBytes:t.maxAnswerBytes,time:{notBefore:at,notAfter:at+30000,maxElapsedMs:30000}};return h.observe(surface,{criterion,pin:digest(criterion)});});
+   assert.ok([base,proof].includes(actual.result.answer));assert.equal(actual.actualMeasurement.semantic,true);assert.equal(actual.result.permissions.material_action,false);assert.equal(actual.result.receipt.provider_invoked,false);assert.deepEqual((await h.readState()).claims,state.claims);assert.deepEqual(await ordinary.readState(),await h.readState());
+   rows.push({required,complete:Buffer.byteLength(complete.result.answer)<=spec.maxAnswerBytes,adaptive:actual.actualMeasurement.accepted,fixed:Buffer.byteLength(fixed.result.answer)<=spec.maxAnswerBytes,completeBytes:Buffer.byteLength(complete.result.answer),adaptiveBytes:Buffer.byteLength(actual.result.answer),fixedBytes:Buffer.byteLength(fixed.result.answer),selected:actual.selected,classification:actual.classification});
+  }
+  assert.deepEqual(rows.map(x=>x.complete),[true,false,true,false,true,false]);assert.deepEqual(rows.map(x=>x.adaptive),[true,false,true,true,true,true]);assert.deepEqual(rows.map(x=>x.fixed),[true,true,true,true,true,true]);
+  assert.equal(assessScopedConvergence(h.snapshot()).decision,'STOP_SCOPED');assert.equal(replayLearningHistory(h.snapshot()),true);
+  const saved=await measured('adaptive',()=>assertSettled(h,'STOP_SCOPED',last));await measured('adaptive',()=>h.close());await measured('complete',()=>ordinary.close());ordinary=null;
+  console.log('F05_TYPED_CONVERGENCE '+JSON.stringify({rows,cost,scope:'LOCAL_CRITERION_WITH_PRECOMMITTED_BYTE_BUDGET_NOT_PRODUCT_ADMISSION',independence:'NOT_ATTESTED',authority:0}));
+  h=createRecurrentLocalLearning({principal,session,contextual:true,qualified:true,checkpoint:saved.checkpoint,expectedCheckpointSha256:saved.checkpoint_sha256});await assert.rejects(h.authorize(grant(last)),/LEARNING_SUSPENDED/);assert.deepEqual(await h.readState(),saved.checkpoint.state);
+  const next=await h.startRound({...await data('budgettypedfresh'),grounded:{spec:cases[6].spec,asOf:now}});await assert.rejects(h.authorize(grant(last)),/ADOPTION_GRANT_REJECTED/);const fresh=await h.observe('chat');assert.equal(fresh.selected,false);assert.equal((await assertSettled(h,'REPLAN',next.qualification)).assessment.reason,'INSUFFICIENT_ACCEPTED_TAIL');
+ }finally{if(ordinary)await ordinary.close();await h.close();}
 });

@@ -11,6 +11,7 @@ const stateDigest=x=>bytesSha(JSON.stringify(x,(k,v)=>v&&!Array.isArray(v)&&type
 const lastObservation=r=>r.history.findLast(e=>e.type==='OBSERVATION');
 const checkpointBound=(report,state)=>{const last=lastObservation(report);return !!last&&state?.scope===report.scope&&state.seq===last.actual.receipt.seq&&stateDigest(state)===last.actual.receipt.state_sha256;};
 const must=(v,e)=>{if(!v)throw Error(e);};
+const roundBudgetAvailable=(round,history)=>round<8&&history.length<=238;
 const pin='3ff1112a2d092c3d6ef0ebf3e5ab5b4c79e617f2';
 const methodPredecessor={source:'9158cf29af3431f90614486e3b3eab635f2280df8e7def4d1b4b3b3f8668a1b5',adoption:'ffcf9da06da1844794586faf98967ceffb9b7c69'};
 const attributionPredecessor={source:'2527b33428cfc132564ce7777e7ef338ed3074ac908badcf6ef0afa9431e8260',adoption:'695c38b546fb3f29b80ae62b61b248c04b661fe0'};
@@ -208,7 +209,7 @@ export function createRecurrentLocalLearning({principal,session,state,contextual
  async function guard(){must(!sourceBlocked,'LEARNING_SOURCE_BLOCKED');try{sources();}catch(e){sourceBlocked=true;await stop();throw e;}}
  return Object.freeze({
   startRound:({profile='PR93',training,heldout,tasks,grounded=null,reassessment=false,qualifiedRequests=[]}={})=>serial(async()=>{
-   await guard();must(round<8&&history.length<=238,'LEARNING_ROUND_BUDGET');
+   await guard();must(roundBudgetAvailable(round,history),'LEARNING_ROUND_BUDGET');
    must(typeof reassessment==='boolean'&&(!reassessment||contextual&&grounded!==null),'REASSESSMENT_MODE');
    let grounding=null;if(grounded!==null){must(contextual&&tasks===undefined&&fields(grounded,['spec','asOf']),'GROUND_ROUND_SCOPE');const frozenGround=structuredClone(grounded),pre=current?await current.runtime.readState():seed;const derived=deriveGroundedTask(frozenGround.spec,pre,frozenGround.asOf,qualified);grounding={...frozenGround,...derived};tasks=[derived.task];}
    const frozen=structuredClone({training,heldout}),planned=plan(tasks,frozen.training,frozen.heldout),context=contextual?(grounding?{proofRequired:grounding.spec.proofRequired,maxAnswerBytes:grounding.spec.maxAnswerBytes}:contextFor(planned)):null;if(contextual)must(frozen.training.length>=2&&frozen.training.length<=120&&frozen.heldout.length>=15&&frozen.heldout.length<=120,'LEARNING_CORPUS_BUDGET');must(planned.every(t=>!used.has(t.requestId)&&!priorTasks.has(t.text)&&!corpus.has(t.text)),'LEARNING_REPLAY');
@@ -418,7 +419,7 @@ function validGrounding(g,planned,scope,qualified=false){
 // A conservative local stopping recommendation, never an authorization.
 // No tail averaging: each required context needs repeated accepted outcomes.
 export function assessScopedConvergence(report){
- const out=(decision,reason)=>({decision,reason,authority:0,external:'BLOCKED_EXTERNAL'});
+ const out=(decision,reason)=>({decision,reason:decision==='REPLAN'&&['INSUFFICIENT_ACCEPTED_TAIL','CONTEXT_NOT_STABLE','CONTEXT_COVERAGE'].includes(reason)&&!roundBudgetAvailable(report.round,report.history)?'FINITE_BUDGET_EXHAUSTED':reason,authority:0,external:'BLOCKED_EXTERNAL'});
  if(!replayLearningHistory(report)||!['ikant-local-strategy-learning/2',QUALIFIED_SCHEMA].includes(report.schema))return out('REPLAN','INVALID_OR_UNSUPPORTED_HISTORY');
  if(report.unsafe.length)return out('REPLAN','SEMANTIC_VETO');
  const active=report.history.slice(report.history.findLastIndex(e=>['EPOCH','COHORT_EPOCH','SELF_EPOCH','METHOD_EPOCH'].includes(e.type))+1);

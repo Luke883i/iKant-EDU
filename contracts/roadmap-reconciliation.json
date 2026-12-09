@@ -448,7 +448,7 @@
       {
         "path": "contracts/documentation-reader-dod.json",
         "before": "100644 blob fdf66edeefb92c4e0b6c6771869912be04858ca6",
-        "after": "100644 blob ffb19de7b2ba84c9058f7116de0f4e7ede821528"
+        "after": "100644 blob be356251d21f2f082d6fab8469dabc2db4145e3f"
       },
       {
         "path": "contracts/knowledge-triangle.json",
@@ -458,12 +458,12 @@
       {
         "path": "contracts/repository-simplification-decisions.json",
         "before": "100644 blob f993d83031e277805aef9f3a7af420fb0962a37c",
-        "after": "100644 blob c4a1ed61d3bbcac18a4fec37e525b0a7d0f343c1"
+        "after": "100644 blob 606b8b6f08c9101205acd7f66a353f30f5df91c8"
       },
       {
         "path": "docs/COGNITIVE_RESPONSIBILITIES.md",
         "before": "100644 blob 13ee8ace2e7173743bdb13a09ee5ec9f1cd25f1f",
-        "after": "100644 blob 0d77eca70db00919af304e642b76bace0a9131a7"
+        "after": "100644 blob 9a78d1dc8097a3b6d60af3151dc1e8b800ac6886"
       },
       {
         "path": "docs/ROADMAP.md",
@@ -478,7 +478,7 @@
       {
         "path": "scripts/adaptive-recurrent-learning.mjs",
         "before": "100644 blob 5ece82f2b412f5238649bbb688c63064676512fb",
-        "after": "100644 blob 139177b4941f6be989e2e0ab8071e423abc26fb2"
+        "after": "100644 blob ceb9d1903da2089fe419cf825b765482614360a3"
       },
       {
         "path": "scripts/canonical-roadmap-mutants.mjs",
@@ -518,7 +518,7 @@
       {
         "path": "test/adaptive-recurrent-learning.test.mjs",
         "before": "100644 blob 60a798e38c68a377eb6a274ac0da36cbc6b5d9c0",
-        "after": "100644 blob f0e50594fede49d16298c342c9c533e664721869"
+        "after": "100644 blob 4996b101377bdce6a640bb6e892bf252bbe01523"
       },
       {
         "path": "test/adaptive-strategy.test.mjs",
@@ -538,7 +538,7 @@
       {
         "path": "test/complete-cognition.test.mjs",
         "before": "100644 blob 478095c4c420f5b954695faea4e310a226a705dc",
-        "after": "100644 blob 0a7991963cda1a19ae2884ab2babdcf4fe3b5758"
+        "after": "100644 blob e0bfa7d5b238ec9614f287a88af461ac8f00410d"
       },
       {
         "path": "test/decision-control-contract.test.mjs",
@@ -585,7 +585,7 @@
     "decision": "ADVANCE",
     "intent": "Close the reviewed F04 governance phase and qualify a bounded method effect and explicit source epoch without promoting unqualified learning.",
     "before_assessment": "F04 merged with successful CI; detached arithmetic candidate failed SOURCE_DRIFT on changed core.",
-    "after_assessment": "Exact local fixture: epoch-local stop repaired; typed local transfer ties COMPLETE; mixed-model false research veto corrected and physically falsified. Historical 122-merge inventory added for authentic CI. Native answer-level pairwise cost matrix is scoped; exhaustive causal coverage, integral economy and final successor assurance remain open.",
+    "after_assessment": "Exact local fixture: mixed-model grounding and finite epoch settlement repaired; integrated typed recurrent policy improves budget fit over COMPLETE but loses to fixed requirement-aware policy; exact predecessor COMPLETE arithmetic comparison avoids provider calls with answer/state parity. Historical inventory, exhaustive causal coverage, integral economy and final successor assurance remain open.",
     "next_action": "Qualify exact candidate on authentic native CI, then continue F05.01 causal inventory; F05.03-06 and independent acceptance remain open.",
     "rollback": "Revert candidate source changes together; quiesce local workers and restore only matching predecessor checkpoints. Never restore revoked authority.",
     "falsifiers": [
@@ -641,6 +641,24 @@
         "hypothesis": "Unrelated model contradictions justify rejection of a grounded target task.",
         "counterexample": "A clean target proof is rejected in a mixed state by the previous all-claims gate; corrected scope preserves the actual COMPLETE answer in 12 matched pairs and retains target and unscoped vetoes.",
         "oracle": "test/adaptive-recurrent-learning.test.mjs F05 mixed-model transfer; F05 scope transfer across typed graphs; F05 scoped grounding physical boundary lesions",
+        "status": "REFUTED"
+      },
+      {
+        "hypothesis": "A replan recommendation after an epoch is actionable even when no new round can be admitted.",
+        "counterexample": "Six predecessor rounds and two new qualified observations exhaust the finite budget. The previous reason incorrectly matched the seven-round state; the shared budget predicate distinguishes exhaustion without allowing a ninth round.",
+        "oracle": "test/adaptive-recurrent-learning.test.mjs F05 settlement requires fresh observations; F05 settlement epoch boundary physical falsifier",
+        "status": "REFUTED"
+      },
+      {
+        "hypothesis": "Recurrent typed transfer has incremental value over any simple non-learning policy with the same task information.",
+        "counterexample": "Six matched typed tasks: COMPLETE 3/6, recurrent 5/6, fixed requirement-aware policy 6/6 with lower observed lifecycle CPU. Recurrent STOP_SCOPED does not establish net superiority.",
+        "oracle": "test/adaptive-recurrent-learning.test.mjs F05 integrated typed convergence against COMPLETE with fixed answer budgets",
+        "status": "REFUTED"
+      },
+      {
+        "hypothesis": "The bounded arithmetic method still requires the predecessor COMPLETE provider call to preserve the same answer and state.",
+        "counterexample": "32 matched bilingual cases with independently authored arithmetic witness, competent stub and identical state digests: predecessor COMPLETE calls provider 32 times; successor zero. Warmed CPU timing varies.",
+        "oracle": "test/complete-cognition.test.mjs F05 exact predecessor COMPLETE matched method outcome and cost",
         "status": "REFUTED"
       }
     ],
