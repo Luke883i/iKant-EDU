@@ -5,7 +5,7 @@ import {selectCoreControl} from './decision-control-admission.mjs';
 import {readOperatorTrustWitnesses, readOperatorFocusContext, deploymentMode} from './focus-trust-policy.mjs';
 import { fileURLToPath } from 'node:url';
 import {isLocalSourceReceipt,verifyLocalSource} from './session-bootstrap.mjs';
-import {semanticConcepts,semanticSimilarity,compareBoundedPropositions,inferSocialContext,proposeLongHorizon,initialProcedural,updateProcedural,proceduralCaution,perceiveMedia,deriveEpistemicHorizon,deriveConceptRelations,deriveStakeholderQuestions,reviseLongHorizon,deriveReflectiveFrame,observeReflectiveAnswer,expressionDisposition,critiqueRequestLanguage} from './faculties.mjs';
+import {semanticConcepts,semanticSimilarity,compareBoundedPropositions,inferSocialContext,proposeLongHorizon,initialProcedural,updateProcedural,proceduralCaution,perceiveMedia,deriveEpistemicHorizon,deriveConceptRelations,deriveStakeholderQuestions,reviseLongHorizon,deriveReflectiveFrame,observeReflectiveAnswer,expressionDisposition,critiqueRequestLanguage,boundedCounterexample} from './faculties.mjs';
 export {semanticConcepts,semanticSimilarity,compareBoundedPropositions,inferSocialContext,proposeLongHorizon,initialProcedural,updateProcedural,proceduralCaution,perceiveMedia,deriveEpistemicHorizon,deriveConceptRelations,deriveStakeholderQuestions,reviseLongHorizon,deriveReflectiveFrame,observeReflectiveAnswer} from './faculties.mjs';
 
 const ontologyPath = fileURLToPath(new URL('../ontology.json', import.meta.url));
@@ -1682,6 +1682,8 @@ function turnClaimSummary(state,now,p){
 // truth classifier. Transfer only to a recorded matching semantic context.
 function recurrentReflection(intent,state,frame,active=!!frame?.cognition_policy){
  const r=deriveReflectiveFrame(intent.original,{kind:intent.kind,subject:intent.subject_scope});
+ const arithmetic=active&&r.operations.includes('COUNTEREXAMPLE')?boundedCounterexample(intent.original):null;
+ if(arithmetic)r.counterexample=arithmetic;
  const matching=frame?.faculties?.semantic?.concepts?.some(c=>(state?.procedural?.context_losses?.[intent.kind+':'+c]??0)>=1.5);
  if(!active||!frame?.faculties?.procedural?.caution||!matching||r.operations.length>=3||
     r.operations.includes('COUNTEREXAMPLE')||r.deferred_operations.includes('COUNTEREXAMPLE'))return r;
@@ -1742,7 +1744,13 @@ function deriveBoundedFallback({msg,intent,plan,psyche,attention,perception,refl
    const formalAnswer=formal?(intent.language==='en'?
      `${formal.subject} is a ${formal.predicate}, if your stated premises hold. This deduction does not verify those premises independently.`:
      `${formal.subject} è ${formal.article??'un'} ${formal.predicate}, se valgono le premesse che hai indicato. La deduzione non verifica autonomamente quelle premesse.`):null;
-   const directBoundaryAnswer=perception.present?null:(formalAnswer??frontierSelfAnswer(msg,intent.language,intent.subject_scope,next));
+   const arithmetic=plan.integration.cognition_policy&&reflection.operations.includes('COUNTEREXAMPLE')?reflection.counterexample:null;
+   const arithmeticAnswer=arithmetic?(intent.language==='it'?(arithmetic.witness!==null?
+     `Controesempio: ${arithmetic.witness} è un multiplo di ${arithmetic.a}, ma diviso per ${arithmetic.b} dà resto ${arithmetic.remainder}. La premessa universale è falsa negli interi positivi.`:
+     `Negli interi positivi, ${arithmetic.b} divide ${arithmetic.a}: quindi divide ogni multiplo di ${arithmetic.a}. In questo dominio non esiste un controesempio.`):
+     (arithmetic.witness!==null?`Counterexample: ${arithmetic.witness} is a multiple of ${arithmetic.a}, but division by ${arithmetic.b} leaves remainder ${arithmetic.remainder}. The universal premise is false over positive integers.`:
+     `Over positive integers, ${arithmetic.b} divides ${arithmetic.a}, so it divides every multiple of ${arithmetic.a}. There is no counterexample in this domain.`)):null;
+   const directBoundaryAnswer=perception.present?null:(formalAnswer??arithmeticAnswer??frontierSelfAnswer(msg,intent.language,intent.subject_scope,next));
    const priorityNote=[priorityDisclosure(plan.integration.priority,intent.language),
      ...plan.integration.needs.filter(x=>x!==plan.integration.priority &&
        ['MULTI_STAKEHOLDER_IMPACT','EXPLICIT_AUTHORIZATION_FOR_MATERIAL_ACTION','SENSOR_SEMANTICS_NOT_VERIFIED'].includes(x))
@@ -2091,7 +2099,7 @@ export async function cognitiveTurn({text,state=null,principal='local',session='
     'Conoscenze registrate come dichiarazioni attribuite. Fonte: user:'+dialogueLearned.sourceId+'. Nessuna verita esterna attestata.':
     'Knowledge recorded as attributed statements. Source: user:'+dialogueLearned.sourceId+'. No external truth attested.'):null;
   const modelAnswer=perception.present||feedback!==null?null:
-    acquiredAnswer??(coherent?scoped?.answer??null:(dialogueEnabled?answerDialogueKnowledge(next,msg,now):null))??documentationAnswer??dialogueCompositionAnswer(msg,next,now);
+    acquiredAnswer??(coherent?scoped?.answer??null:(dialogueEnabled?answerDialogueKnowledge(next,msg,now):null))??documentationAnswer??dialogueCompositionAnswer(msg,next,now)??(reflection.counterexample&&plan.integration.cognition_policy?fallback:null);
   const reply=resolveTurnResponse({
     msg,fallback:modelAnswer??fallback,provider:modelAnswer===null?provider:null,intent,plan,attention,claims,reflection,regulationPre,
     allowReflectiveRepair,shareMemoryWithProvider,shareMediaWithProvider

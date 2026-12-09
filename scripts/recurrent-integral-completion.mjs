@@ -46,6 +46,8 @@ function activeCompletionPin(path,value){
  if(current){must(qualified.source_base_sha==='2299a055d64be5c975485f67874cad0281b415ef'&&qualified.external_release==='BLOCKED_EXTERNAL'&&current.previous_active_blob_sha===active&&git('rev-parse',qualified.source_base_sha+':'+path)===active,'QUALIFIED_SUCCESSOR_'+path);active=current.allowed_blob_sha;}
  const self=json('contracts/repository-simplification-decisions.json').experimental_self_source_transitions;const newest=self?.files.find(x=>x.path===path);
  if(newest){must(self.source_base_sha==='e615f0f276755a0283d3a08364c299d88697d945'&&self.external_release==='BLOCKED_EXTERNAL'&&newest.previous_active_blob_sha===active&&git('rev-parse',self.source_base_sha+':'+path)===active,'EXPERIMENTAL_SELF_SUCCESSOR_'+path);active=newest.allowed_blob_sha;}
+ const method=json('contracts/repository-simplification-decisions.json').method_effect_source_transitions;const effect=method?.files.find(x=>x.path===path);
+ if(effect){must(method.source_base_sha==='a4220342d9d841fa7c08e45fa7521c7a49772e0d'&&method.external_release==='BLOCKED_EXTERNAL'&&effect.previous_active_blob_sha===active&&git('rev-parse',method.source_base_sha+':'+path)===active,'METHOD_SUCCESSOR_'+path);active=effect.allowed_blob_sha;}
  return active;
 }
 export const protocolDigest=p=>sha(JSON.stringify(stable(p)));

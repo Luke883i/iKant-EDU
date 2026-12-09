@@ -2,7 +2,7 @@
 
 ## Roadmap convergente di sviluppo locale
 
-**Fase operativa corrente:** `F04`. **Gate globale indipendente:** `K1.REVIEW`. F04 resta candidata fino alla qualificazione del successore; F05 non e ancora attiva. Nessun grant, cancellazione o promozione.
+**Fase operativa corrente:** `F05`. **Gate globale indipendente:** `K1.REVIEW`. F05 resta candidata fino alla qualificazione del successore; F06 non e ancora attiva. Nessun grant, cancellazione o promozione.
 
 | Fase | Capacita | Stato | Uscita / evidenza |
 | --- | --- | --- | --- |
@@ -10,7 +10,7 @@
 | F01 | Integrita costituzionale | MERGED_PASS_SCOPED | Integrita locale qualificata; PR125 merged. |
 | F02 | Esperienza attribuibile | MERGED_PASS_SCOPED | Esperienza locale attribuibile; PR126 merged. |
 | F03 | Io sperimentale | MERGED_PASS_SCOPED | Identita funzionale circoscritta; PR127 merged. |
-| F04 | Governance unificata | PROPOSED | Inventario, selezione unica, proiezioni, pin, falsificatori e CI esatta; review del successore. |
+| F04 | Governance unificata | MERGED_PASS_SCOPED | Inventario, selezione unica, proiezioni, pin, falsificatori e CI esatta; review del successore. |
 | F05 | Effettivita cognitiva | OPEN | Audit storico, risultati verificabili, trasferimento, economia, ricorrenza e baseline. |
 | F06 | Contrazione | OPEN | Audit consumatori, assorbimento, parita causale, handoff; nessuna cancellazione con consumer ignoto. |
 | F07 | Qualificazione indipendente | BLOCKED_EXTERNAL | Valore indipendente sul successore contratto; nessuna auto-approvazione. |

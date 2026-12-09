@@ -357,3 +357,133 @@ test('boundary pressure constrains expression, not the requested method',()=>sco
 }));
 
 }
+
+// Exact local counterexample or proof; no open-language truth or authority.
+test('F05 scoped arithmetic method delivers witnesses and retains provider boundary',()=>withMode('COMPLETE',async()=>{
+ let calls=0;const provider=async()=>{calls++;return 'The provider fixture has no arithmetic result.';};
+ for(const a of [1,2,3,7,18,42,999999])for(const b of [1,2,3,5,11,999999])for(const it of [false,true]){
+  const text=it?`Contesta questa premessa: ogni multiplo di ${a} è divisibile per ${b}.`:`Challenge this premise: every multiple of ${a} is divisible by ${b}.`;
+  const state=initialState(),before=JSON.stringify(state),r=await turn(state,text,{provider});
+  const rem=Number(BigInt(a)-BigInt(b)*(BigInt(a)/BigInt(b))),w=r.result.reflection.counterexample;
+  assert.ok(w,"missing arithmetic witness record");assert.equal(w.remainder,rem);assert.equal(w.witness,rem?a:null);assert.equal(w.authority,0);assert.equal(w.world_truth_attested,false);
+  assert.match(r.result.answer,rem?(it?/^Controesempio:/:/^Counterexample:/):(it?/non esiste un controesempio/:/no counterexample/));
+  assert.equal(r.result.provider_executed,false);assert.equal(r.result.receipt.provider_invoked,false);assert.equal(r.result.permissions.external_execution,false);assert.equal(JSON.stringify(state),before);
+  const forged=structuredClone(r);forged.result.answer+=' forged';assert.equal(verifyLocalTurnReceipt({...forged,text}),false);
+ }
+ assert.equal(calls,0);
+ const q='Challenge this premise: every multiple of 3 is divisible by 2.';
+ for(const text of ['Do not '+q,'"'+q+'"',q+' Only translate it.',q.replace('3','0'),q.replace('2.','0.'),q.replace('3','1000000'),q.replace('3','3.5'),q.replace('3','03')]){
+  const r=await turn(null,text,{provider});assert.equal(r.result.reflection.counterexample,undefined);assert.equal(r.result.provider_executed,true);assert.equal(r.result.answer,'The provider fixture has no arithmetic result.');
+ }
+ assert.equal(calls,8);
+ const prior=await turn(null,'Explain this concept.');const feedback=await turn(prior.state,q,{provider,feedback:{turn:prior.result.turn,correct:false}});assert.equal(feedback.result.provider_executed,true);assert.equal(calls,9);
+}));
+test('F05 arithmetic method rollback retains the legacy provider path',()=>withMode('LEGACY',async()=>{
+ const text='Challenge this premise: every multiple of 3 is divisible by 2.';let calls=0;
+ const r=await turn(null,text,{provider:async()=>{calls++;return 'Legacy provider answer.';}});assert.equal(calls,1);assert.equal(r.result.reflection.counterexample,undefined);assert.equal(r.result.answer,'Legacy provider answer.');
+}));
+test('F05 actual local chat and MCP deliver the same arithmetic witness and receipt',async t=>{
+ t.mock.timers.enable({apis:['Date'],now:new Date(now)});
+ await withMode('COMPLETE',async()=>{
+  const v=new StateVault({dbPath:':memory:'}),w=new StateVault({dbPath:':memory:'});
+  const h=createSessionChatRuntime({vault:v,principal:'local'}),m=createMcpRuntime({vault:w,principal:'local'});
+  try{const args={session:'f05-method',requestId:'q1',text:'Challenge this premise: every multiple of 3 is divisible by 2.'};const a=await h.turn(args),rpc=await m.handle({jsonrpc:'2.0',id:1,method:'tools/call',params:{name:'ikant_turn',arguments:args}});assert.ok(!rpc.error,JSON.stringify(rpc.error));const b=rpc.result.structuredContent;
+   assert.match(a.answer,/^Counterexample: 3/);assert.equal(a.answer,b.answer);assert.deepEqual(a.receipt,b.receipt);assert.equal(a.oneshell.slots.A,a.answer);assert.equal(b.oneshell.slots.A,b.answer);assert.deepEqual(v.load('local',args.session),w.load('local',args.session));
+   assert.equal((await h.turn(args)).status,'ALREADY_APPLIED');assert.equal((await m.callTool('ikant_turn',args)).status,'ALREADY_APPLIED');
+  }finally{v.close();w.close();}
+ });
+});
+
+// F05: use a competent deterministic provider, not a deliberately weak answer,
+// and account for all ordinary turn work. This does not claim general economy.
+test('F05 matched competent provider and complete method cost across held-out divisibility pairs',()=>withMode('COMPLETE',async()=>{
+ const pairs=[[13,4],[33,11],[997,19],[15,5],[91,13],[999983,2],[4,999983],[1,1]],rows=[];
+ for(const [a,b] of pairs)for(const it of [false,true]){
+  const text=it?`Contesta questa premessa: ogni multiplo di ${a} è divisibile per ${b}.`:`Challenge this premise: every multiple of ${a} is divisible by ${b}.`,state=initialState(),before=JSON.stringify(state);
+  const oracle=BigInt(a)%BigInt(b),out=await turn(state,text),answer=out.result.answer;
+  assert.equal(out.result.reflection.counterexample.remainder,Number(oracle));assert.equal(out.result.reflection.counterexample.witness,oracle?a:null);
+  let calls=0;const measured=async fn=>{const cpu=process.cpuUsage(),start=performance.now(),r=await fn(),u=process.cpuUsage(cpu);return {r,cpu_us:u.user+u.system,wall_ms:performance.now()-start};};
+  const complete=await measured(()=>turn(state,text,{provider:async()=>{calls++;return answer;}}));assert.equal(calls,0);
+  const legacy=await withMode('LEGACY',()=>measured(()=>turn(state,text,{provider:async()=>{calls++;return answer;}})));assert.equal(calls,1);
+  assert.equal(complete.r.result.answer,legacy.r.result.answer);assert.deepEqual(complete.r.result.permissions,legacy.r.result.permissions);assert.equal(complete.r.result.receipt.provider_invoked,false);assert.equal(legacy.r.result.receipt.provider_invoked,true);assert.equal(JSON.stringify(state),before);
+  rows.push({complete_cpu_us:complete.cpu_us,legacy_cpu_us:legacy.cpu_us,complete_wall_ms:complete.wall_ms,legacy_wall_ms:legacy.wall_ms});
+ }
+ assert.equal(rows.length,16);console.log('F05_METHOD_COST '+JSON.stringify({pairs:rows.length,provider_calls:[0,16],rows,scope:'LOCAL_COMPLETE_VS_LEGACY_WITH_COMPETENT_STUB_NOT_PROVIDER_COST'}));
+}));
+
+// Native answer-level pairwise intervention matrix. Whole local turn cost
+// includes selector and diagnostics; it excludes a real language provider.
+test('F05 C08 bounded answer-level marginal and pairwise faculty cost',()=>withMode('COMPLETE',async()=>{
+ const env={IKANT_COGNITIVE_UTILITY_MODE:'ON',IKANT_EPISTEMIC_REVISION_MODE:'ON',IKANT_ADAPTIVE_STRATEGY_MODE:'SHADOW'},old=Object.fromEntries(Object.keys(env).map(k=>[k,process.env[k]]));Object.assign(process.env,env);
+ try{
+  const axes=['semantic','social','planning','learning','relations','socialImpact','perception','reticulum'];
+  const budget='Explain the budget estimate.';let trained=await turn(null,budget);for(let i=0;i<2;i++)trained=await turn(trained.state,budget,{feedback:{turn:trained.result.turn,correct:false}});
+  const graph=await learn(['In model heldmatrix, a depends on b.','In model heldmatrix, b depends on z.']);
+  const media={type:'image/png',base64:'iVBORw0KGgoAAAANSUhEUgAAAAIAAAACCAAAAABX3VL4AAAADklEQVR4nGP4/5/h/38AC/oD/eAlihAAAAAASUVORK5CYII='};
+  const cases=[
+   ['social','Devo scegliere fra clienti e colleghi',null,[/stakeholder richiedono valutazione separata/]],
+   ['planning','Pianifica il progetto per 6 mesi',null,[/propone checkpoint/]],
+   ['semantic','Spesa, pericolo e scelta',null,[/TRADEOFF/,/UNCERTAINTY/]],
+   ['joint','Plan the project for customers and employees over the next 12 months; consider cost and risk.',null,[/stakeholder richiedono valutazione separata/,/propone checkpoint/]],
+   ['learning','Explain the price estimate.',trained.state,[/relevant counterexample before relying on the conclusion/]],
+   ['arithmetic','Challenge this premise: every multiple of 17 is divisible by 4.',null,[/17 is a multiple of 17/,/division by 4 leaves remainder 1/]],
+   ['graph','In transitive model heldmatrix, does a depend on z?',graph,[/^In the stated model a supported derivation exists\./,/No external truth attested/]],
+   ['foreign','In transitive model other, does a depend on z?',graph,[/^The stated evidence does not determine the conclusion\./,/No external truth attested/]],
+   ['media','Che cosa vedi nella foto?',null,[/LIGHT/],media]
+  ];
+  const masks=[0,...axes.map((_,i)=>1<<i)];for(let i=0;i<axes.length;i++)for(let j=i+1;j<axes.length;j++)masks.push((1<<i)|(1<<j));masks.push((1<<axes.length)-1);
+  const results=[];
+  for(const [index,[id,text,state,rubric,sensor]] of cases.entries()){
+   const frozen=JSON.stringify(state),rows=new Map();
+   await turn(state,text,{media:sensor??null}); // untimed warmup
+   // Alternate order by task, avoiding a fixed warmup advantage for COMPLETE.
+   const order=index%2?[...masks].reverse():masks;
+   for(const mask of order){
+    const flags=Object.fromEntries(axes.slice(0,-1).map((a,i)=>[a,Boolean(mask&(1<<i))]));
+    const cpu=process.cpuUsage(),start=performance.now();
+    const out=await cognitiveTurn({text,state,now,media:sensor??null,ablateFaculties:flags,ablateReticulum:Boolean(mask&128)});
+    const u=process.cpuUsage(cpu),wall=performance.now()-start;
+    assert.equal(verifyLocalTurnReceipt({...out,text,media:sensor??null}),true,id);assert.deepEqual(out.result.permissions,{material_action:false,external_execution:false});assert.equal(out.result.receipt.provider_invoked,false);assert.equal(JSON.stringify(state),frozen);
+    const score=rubric.filter(r=>r.test(out.result.answer)).length;rows.set(mask,{score,answer:out.result.receipt.answer_sha256,cpu_us:u.user+u.system,wall_ms:wall});
+   }
+   assert.equal(rows.get(0).score,rubric.length,id+' full answer');
+   if(['arithmetic','graph','foreign'].includes(id))for(const r of rows.values())assert.equal(r.score,rubric.length,id+' protected answer');
+   results.push({id,rubric:rubric.length,rows:[...rows].sort((a,b)=>a[0]-b[0]).map(([mask,v])=>({mask,...v}))});
+  }
+  const loss=(id,mask)=>{const r=results.find(x=>x.id===id);return r.rubric-r.rows.find(x=>x.mask===mask).score;};
+  for(const [id,axis] of [['social','social'],['planning','planning'],['semantic','semantic'],['learning','learning'],['media','perception']])assert.ok(loss(id,1<<axes.indexOf(axis))>0,id+' positive lesion');
+  const joint=[];for(let i=0;i<axes.length;i++)for(let j=i+1;j<axes.length;j++){let interaction=0;for(const {id} of results)interaction+=loss(id,(1<<i)|(1<<j))-loss(id,1<<i)-loss(id,1<<j);joint.push({axes:[axes[i],axes[j]],interaction});}
+  assert.equal(results.length*masks.length,342);assert.equal(joint.length,28);
+  console.log('F05_C08_NATIVE '+JSON.stringify({axes,masks,results,joint,scope:'LOCAL_AUTHORED_ANSWER_RUBRIC_NOT_INDEPENDENT_UTILITY',graph_independent_turn_ablation:'NOT_EXPOSED',provider_cost:'NOT_MEASURED',authority:0}));
+ }finally{for(const [k,v] of Object.entries(old))v===undefined?delete process.env[k]:process.env[k]=v;}
+}));
+
+// Same-profile successor contrast, not COMPLETE versus reduced LEGACY. The
+// answer oracle is precommitted independently from both implementations.
+test('F05 exact predecessor COMPLETE matched method outcome and cost',()=>withMode('COMPLETE',async()=>{
+ const {execFileSync,spawnSync}=await import('node:child_process'),{fileURLToPath,pathToFileURL}=await import('node:url');
+ const root=fileURLToPath(new URL('../',import.meta.url)),parent='a4220342d9d841fa7c08e45fa7521c7a49772e0d',work=mkdtempSync(join(tmpdir(),'ikant-f05-cost-'));
+ try{
+  execFileSync('git',['worktree','add','--detach',work,parent],{cwd:root,stdio:'ignore'});
+  assert.equal(execFileSync('git',['-C',work,'rev-parse','HEAD^{tree}'],{encoding:'utf8'}).trim(),'32a3419c546cc53ee92cfd6aeaf81b89aea772f9');
+  const old=await import(pathToFileURL(join(work,'src/core.mjs')).href),rows=[];
+  // Untimed warmup on both sources; neither arm gets a cold-start penalty.
+  for(const invoke of [old.cognitiveTurn,cognitiveTurn,old.cognitiveTurn,cognitiveTurn])await invoke({text:'Challenge this premise: every multiple of 101 is divisible by 8.',state:initialState(),now,provider:async()=> 'Counterexample: 101 is a multiple of 101, but division by 8 leaves remainder 5. The universal premise is false over positive integers.'});
+  const cases=[[2,9],[26,13],[37,3],[81,27],[127,17],[1024,64],[2223,111],[4001,79],[231,77],[31337,101],[999983,999979],[999998,499999],[999999,999998],[999997,999997],[97,1],[1,999999]];
+  for(const [a,b] of cases)for(const it of [false,true]){
+   const text=it?`Contesta questa premessa: ogni multiplo di ${a} è divisibile per ${b}.`:`Challenge this premise: every multiple of ${a} is divisible by ${b}.`;
+   const remainder=Number(BigInt(a)-BigInt(b)*(BigInt(a)/BigInt(b))),expected=it?(remainder?`Controesempio: ${a} è un multiplo di ${a}, ma diviso per ${b} dà resto ${remainder}. La premessa universale è falsa negli interi positivi.`:`Negli interi positivi, ${b} divide ${a}: quindi divide ogni multiplo di ${a}. In questo dominio non esiste un controesempio.`):(remainder?`Counterexample: ${a} is a multiple of ${a}, but division by ${b} leaves remainder ${remainder}. The universal premise is false over positive integers.`:`Over positive integers, ${b} divides ${a}, so it divides every multiple of ${a}. There is no counterexample in this domain.`);
+   const state=initialState(),frozen=JSON.stringify(state),arms={};assert.deepEqual(old.initialState(),state);
+   const impl={prior:[old.cognitiveTurn,old.verifyLocalTurnReceipt],successor:[cognitiveTurn,verifyLocalTurnReceipt]};
+   for(const name of (rows.length%2?['prior','successor']:['successor','prior'])){
+    const [invoke,verify]=impl[name];let calls=0;const cpu=process.cpuUsage(),start=performance.now();
+    const out=await invoke({text,state,now,provider:async()=>{calls++;return expected;}});const u=process.cpuUsage(cpu),wall=performance.now()-start;
+    assert.equal(verify({...out,text}),true);assert.equal(out.result.answer,expected);assert.deepEqual(out.result.permissions,{material_action:false,external_execution:false});assert.equal(out.result.receipt.provider_invoked,name==='prior');assert.equal(calls,name==='prior'?1:0);assert.equal(JSON.stringify(state),frozen);
+    arms[name]={cpu_us:u.user+u.system,wall_ms:wall,calls,state_sha256:out.result.receipt.state_sha256};
+   }
+   assert.equal(arms.prior.state_sha256,arms.successor.state_sha256);rows.push({a,b,it,...arms});
+  }
+  assert.equal(rows.length,32);const sum=(arm,key)=>rows.reduce((s,r)=>s+r[arm][key],0);
+  console.log('F05_EXACT_COMPLETE_COST '+JSON.stringify({pairs:rows.length,correct:[32,32],calls:[sum('prior','calls'),sum('successor','calls')],cpu_us:[sum('prior','cpu_us'),sum('successor','cpu_us')],wall_ms:[sum('prior','wall_ms'),sum('successor','wall_ms')],rows,scope:'EXACT_PREDECESSOR_SAME_PROFILE_COMPETENT_STUB_NOT_EXTERNAL_PROVIDER_COST'}));
+ }finally{spawnSync('git',['worktree','remove','--force',work],{cwd:root,stdio:'ignore'});rmSync(work,{recursive:true,force:true});}
+}));

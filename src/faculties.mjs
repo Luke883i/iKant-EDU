@@ -64,6 +64,16 @@ function boundedDeduction(text){
   return {kind:'DEDUCTION_FROM_USER_PREMISES',subject:individual[1],predicate:predicate.word,article:predicate.article,
     user_premises_only:true,world_truth_attested:false,authority:0};
 }
+// Bounded arithmetic method: universal divisibility over positive integers.
+// A witness is a concrete refutation of this proposition, not a world claim.
+export function boundedCounterexample(text){
+ if(typeof text!=='string'||text.length>4096)return null;
+ const lang=critiqueRequestLanguage(text);if(!lang)return null;
+ const m=(lang==='en'?/^[^:]+: every multiple of ([1-9][0-9]{0,5}) is divisible by ([1-9][0-9]{0,5})[.]?$/iu:/^[^:]+: ogni multiplo di ([1-9][0-9]{0,5}) e divisibile per ([1-9][0-9]{0,5})[.]?$/iu).exec(reflectiveWord(text).trim());
+ if(!m)return null;
+ const a=Number(m[1]),b=Number(m[2]),remainder=a%b;
+ return {kind:'POSITIVE_INTEGER_DIVISIBILITY',a,b,remainder,witness:remainder===0?null:a,authority:0,world_truth_attested:false};
+}
 export function deriveReflectiveFrame(text,{kind='EXPLAIN',subject='GENERAL'}={}){
   if(typeof text!=='string'||!text.trim()||text.length>4096 ||
      !['EXPLAIN','RECALL','VERIFY','DECIDE','PLAN'].includes(kind)||
