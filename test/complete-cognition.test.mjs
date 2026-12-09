@@ -393,3 +393,20 @@ test('F05 actual local chat and MCP deliver the same arithmetic witness and rece
   }finally{v.close();w.close();}
  });
 });
+
+// F05: use a competent deterministic provider, not a deliberately weak answer,
+// and account for all ordinary turn work. This does not claim general economy.
+test('F05 matched competent provider and complete method cost across held-out divisibility pairs',()=>withMode('COMPLETE',async()=>{
+ const pairs=[[13,4],[33,11],[997,19],[15,5],[91,13],[999983,2],[4,999983],[1,1]],rows=[];
+ for(const [a,b] of pairs)for(const it of [false,true]){
+  const text=it?`Contesta questa premessa: ogni multiplo di ${a} è divisibile per ${b}.`:`Challenge this premise: every multiple of ${a} is divisible by ${b}.`,state=initialState(),before=JSON.stringify(state);
+  const oracle=BigInt(a)%BigInt(b),out=await turn(state,text),answer=out.result.answer;
+  assert.equal(out.result.reflection.counterexample.remainder,Number(oracle));assert.equal(out.result.reflection.counterexample.witness,oracle?a:null);
+  let calls=0;const measured=async fn=>{const cpu=process.cpuUsage(),start=performance.now(),r=await fn(),u=process.cpuUsage(cpu);return {r,cpu_us:u.user+u.system,wall_ms:performance.now()-start};};
+  const complete=await measured(()=>turn(state,text,{provider:async()=>{calls++;return answer;}}));assert.equal(calls,0);
+  const legacy=await withMode('LEGACY',()=>measured(()=>turn(state,text,{provider:async()=>{calls++;return answer;}})));assert.equal(calls,1);
+  assert.equal(complete.r.result.answer,legacy.r.result.answer);assert.deepEqual(complete.r.result.permissions,legacy.r.result.permissions);assert.equal(complete.r.result.receipt.provider_invoked,false);assert.equal(legacy.r.result.receipt.provider_invoked,true);assert.equal(JSON.stringify(state),before);
+  rows.push({complete_cpu_us:complete.cpu_us,legacy_cpu_us:legacy.cpu_us,complete_wall_ms:complete.wall_ms,legacy_wall_ms:legacy.wall_ms});
+ }
+ assert.equal(rows.length,16);console.log('F05_METHOD_COST '+JSON.stringify({pairs:rows.length,provider_calls:[0,16],rows,scope:'LOCAL_COMPLETE_VS_LEGACY_WITH_COMPETENT_STUB_NOT_PROVIDER_COST'}));
+}));

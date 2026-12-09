@@ -458,7 +458,7 @@
       {
         "path": "contracts/repository-simplification-decisions.json",
         "before": "100644 blob f993d83031e277805aef9f3a7af420fb0962a37c",
-        "after": "100644 blob 6716803fc74a774b4b0ad574cdba2b91880c2b4b"
+        "after": "100644 blob 5d0bba0700ef4895a30a9d89d311ba573703584c"
       },
       {
         "path": "docs/COGNITIVE_RESPONSIBILITIES.md",
@@ -521,6 +521,16 @@
         "after": "100644 blob 2a3ed10093bb5200e0e1b39c113da71ff046d474"
       },
       {
+        "path": "test/adaptive-strategy.test.mjs",
+        "before": "100644 blob 4926e46f62c6df79b01c92d19918fb15c5c7ff54",
+        "after": "100644 blob 506457dc092218e6deb94b694ff5c7da02bc48a4"
+      },
+      {
+        "path": "test/adaptive-utility-measurement.test.mjs",
+        "before": "100644 blob ced9eb0c7e72aba80ba083f3ef13a3005d70c098",
+        "after": "100644 blob facd213bd194e1ffb144bc53ebc5855789be6cb7"
+      },
+      {
         "path": "test/canonical-roadmap.test.mjs",
         "before": "100644 blob 7972cdd9ff6dbb085439378b7c22d0b930a8954b",
         "after": "100644 blob 5fb7cfdd4f1c3be12647d9bba8f8330f27ceccff"
@@ -528,7 +538,7 @@
       {
         "path": "test/complete-cognition.test.mjs",
         "before": "100644 blob 478095c4c420f5b954695faea4e310a226a705dc",
-        "after": "100644 blob 58d942518f44a9a53dd734b40a0601dd013e0dbb"
+        "after": "100644 blob ba22ae12de181f810580f67cdb3b434ff98696b7"
       },
       {
         "path": "test/decision-control-contract.test.mjs",
@@ -541,6 +551,11 @@
         "after": "100644 blob db53df27bd781f092e8857f563b65fcb31d12587"
       },
       {
+        "path": "test/falsify.mjs",
+        "before": "100644 blob 9038b547f383fd715a3000e1c51e13c2b2bdf127",
+        "after": "100644 blob 0539f1ad104127de1a35bc4c1296c19f3e6d7d3d"
+      },
+      {
         "path": "test/functional-access.test.mjs",
         "before": "100644 blob 5781cb36c51f8fb671ed0e813030c6ae5ffe8263",
         "after": "100644 blob e7548c0014165305213e97c34ae6db17c8ddc28d"
@@ -548,7 +563,7 @@
       {
         "path": "test/repository-simplification-contract.test.mjs",
         "before": "100644 blob fb3d5b52b93e997b0391351e13c4eca84c94f030",
-        "after": "100644 blob fc93028a65f0cf76fa9c64fbbeed8b339ad2b627"
+        "after": "100644 blob ae583ad0371e717a9a3c6df38635951f2fc81660"
       },
       {
         "path": "test/roadmap-alignment.test.mjs",
@@ -597,6 +612,12 @@
         "counterexample": "Fixture lacks historical Git objects; full exact SHA CI and historical proof required.",
         "oracle": "scripts/roadmap-alignment.mjs --verify",
         "status": "NOT_RUN"
+      },
+      {
+        "hypothesis": "The original method epoch is consumed by every inherited verifier.",
+        "counterexample": "PR129 runs 48340856510 and 48340840866 failed on stale adaptive pins and frontier_direct anchor.",
+        "oracle": "test/adaptive-strategy.test.mjs; test/adaptive-utility-measurement.test.mjs; test/falsify.mjs",
+        "status": "REFUTED"
       }
     ],
     "external": "BLOCKED_EXTERNAL",

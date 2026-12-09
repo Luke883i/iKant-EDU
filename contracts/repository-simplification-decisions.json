@@ -6802,6 +6802,20 @@
         "reason": "Bounded method effect, exact epoch transition, inherited governance and consumer qualification; no new authority."
       },
       {
+        "path": "test/adaptive-strategy.test.mjs",
+        "baseline_blob_sha": null,
+        "previous_active_blob_sha": "4926e46f62c6df79b01c92d19918fb15c5c7ff54",
+        "allowed_blob_sha": "506457dc092218e6deb94b694ff5c7da02bc48a4",
+        "reason": "F05 exact successor oracle repair; retain inherited physical and historical checks."
+      },
+      {
+        "path": "test/adaptive-utility-measurement.test.mjs",
+        "baseline_blob_sha": null,
+        "previous_active_blob_sha": "ced9eb0c7e72aba80ba083f3ef13a3005d70c098",
+        "allowed_blob_sha": "facd213bd194e1ffb144bc53ebc5855789be6cb7",
+        "reason": "F05 exact successor oracle repair; retain inherited physical and historical checks."
+      },
+      {
         "path": "test/canonical-roadmap.test.mjs",
         "baseline_blob_sha": "08fb4972cd7adb084aa9680c38210aad8134c200",
         "previous_active_blob_sha": "7972cdd9ff6dbb085439378b7c22d0b930a8954b",
@@ -6812,7 +6826,7 @@
         "path": "test/complete-cognition.test.mjs",
         "baseline_blob_sha": null,
         "previous_active_blob_sha": "478095c4c420f5b954695faea4e310a226a705dc",
-        "allowed_blob_sha": "58d942518f44a9a53dd734b40a0601dd013e0dbb",
+        "allowed_blob_sha": "ba22ae12de181f810580f67cdb3b434ff98696b7",
         "reason": "Bounded method effect, exact epoch transition, inherited governance and consumer qualification; no new authority."
       },
       {
@@ -6830,6 +6844,13 @@
         "reason": "Bounded method effect, exact epoch transition, inherited governance and consumer qualification; no new authority."
       },
       {
+        "path": "test/falsify.mjs",
+        "baseline_blob_sha": "d0e18097f44044bfe6bc89b20b75548eab8965d0",
+        "previous_active_blob_sha": "9038b547f383fd715a3000e1c51e13c2b2bdf127",
+        "allowed_blob_sha": "0539f1ad104127de1a35bc4c1296c19f3e6d7d3d",
+        "reason": "F05 exact successor oracle repair; retain inherited physical and historical checks."
+      },
+      {
         "path": "test/functional-access.test.mjs",
         "baseline_blob_sha": null,
         "previous_active_blob_sha": "5781cb36c51f8fb671ed0e813030c6ae5ffe8263",
@@ -6840,7 +6861,7 @@
         "path": "test/repository-simplification-contract.test.mjs",
         "baseline_blob_sha": null,
         "previous_active_blob_sha": "fb3d5b52b93e997b0391351e13c4eca84c94f030",
-        "allowed_blob_sha": "fc93028a65f0cf76fa9c64fbbeed8b339ad2b627",
+        "allowed_blob_sha": "ae583ad0371e717a9a3c6df38635951f2fc81660",
         "reason": "Bounded method effect, exact epoch transition, inherited governance and consumer qualification; no new authority."
       },
       {

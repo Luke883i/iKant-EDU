@@ -59,7 +59,7 @@ const mutations=[
  ['x_cohost2','src/core.mjs',"x_cohost:'NATIVE_HOST_UNAVAILABLE'","x_cohost:'NATIVE_HOST_VERIFIED'",'GOLD x_cohost negative:'],
  ['x_reality1','src/core.mjs',"human_value:'NOT_MEASURED'","human_value:'MEASURED'",'GOLD x_value_levels:'],
  ['x_reality2','src/core.mjs',"project_installation:projectInstalled?'EXTERNAL_WITNESS_REQUIRED':'NOT_ATTESTED'","project_installation:projectInstalled?'EXTERNAL_WITNESS_REQUIRED':'VERIFIED'",'GOLD x_value_levels:'],
- ['frontier_direct','src/core.mjs','const directBoundaryAnswer=perception.present?null:(formalAnswer??frontierSelfAnswer(msg,intent.language,intent.subject_scope,next));','const directBoundaryAnswer=null;','FRONTIER: iKant answers ontological nature'],
+ ['frontier_direct','src/core.mjs','const directBoundaryAnswer=perception.present?null:(formalAnswer??arithmeticAnswer??frontierSelfAnswer(msg,intent.language,intent.subject_scope,next));','const directBoundaryAnswer=null;','FRONTIER: iKant answers ontological nature'],
  ['frontier_no_pheno','src/core.mjs','non ho prove di esperienza soggettiva','ho prove di esperienza soggettiva','FRONTIER negative: functional consciousness'],
  ['frontier_emergence_overclaim','src/core.mjs','non basta a dimostrare emergenza autonoma','basta a dimostrare emergenza autonoma','FRONTIER: emergence reply'],
  ['metacognition_gate','src/core.mjs','predictionError>.42','predictionError>999','METACOGNITION: caller-rated'],
