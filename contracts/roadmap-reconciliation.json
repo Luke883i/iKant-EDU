@@ -1,14 +1,14 @@
 {
   "schema": "ikant-roadmap-reconciliation/1",
-  "base_head": "6d876c9f1ecbc19eae2a19791a73e8be1c7baaac",
+  "base_head": "fba85cfe0bf712f50980d1e3be302b6c345e85b2",
   "benchmark_blob": "740b5e90e348200d228ae031b55cdab79c9a7f3f",
   "candidate_blob": "740b5e90e348200d228ae031b55cdab79c9a7f3f",
   "source_status": "SESSION_PROPOSAL_REPORTED",
-  "origin": "CORA phase 0 proposed four conditional semantic PRs; repository canonical gates are not replaced.",
+  "origin": "CORA phase 2 scoped attributable experience on authentic merged PR125; canonical obligations remain in force.",
   "authority": "PROPOSAL_ONLY_NO_APPROVAL",
   "relay": "REQUIRED_NOT_ATTESTED",
-  "selected": "CONSTITUTIONAL_INTEGRITY",
-  "next_action": "Qualify the current source epoch and native integrity tests before any publication; then reassess attributable experience without claiming canonical or external closure.",
+  "selected": "ATTRIBUTABLE_EXPERIENCE",
+  "next_action": "Qualify exact candidate and independent review; measure full cost and independent provenance before any strategic admission.",
   "session": {
     "global": [],
     "reticulum": [],
@@ -29,7 +29,7 @@
           "R13"
         ],
         "scope": "SOURCE + TARGET_RUNTIME; EXTERNAL independent",
-        "status": "PROPOSED"
+        "status": "MERGED_SOURCE"
       },
       {
         "id": "ATTRIBUTABLE_EXPERIENCE",
@@ -38,8 +38,8 @@
           "CONSTITUTIONAL_INTEGRITY"
         ],
         "owner": "Existing adaptive worker and decision control",
-        "positive": "Matched COMPLETE and attributable experience",
-        "negative": "Training clones, unknown lineage and protected regressions",
+        "positive": "Matched COMPLETE core and native delivered answers, disjoint declared cohort keys",
+        "negative": "Time-only clones, hidden training clone, missing roots; no independent evidence or full cost",
         "rollback": "Retain ordinary COMPLETE without adaptive admission",
         "covers": [
           "R3",
@@ -51,7 +51,7 @@
           "R15",
           "R16"
         ],
-        "scope": "SOURCE + TARGET_RUNTIME; EXTERNAL independent",
+        "scope": "SOURCE + bounded local native worker; external independence and full cost unqualified",
         "status": "PROPOSED"
       },
       {
@@ -299,331 +299,226 @@
     {
       "id": "REPO_ONLY:GLOBAL:K0",
       "action": "KEEP_GAP",
-      "reason": "The canonical obligation remains in force; the condensed four-slice session proposal does not attest or replace this row.",
-      "evidence": "Phase 0 ROADMAP; canonical PR124 snapshot; REPO_ONLY:GLOBAL:K0"
+      "reason": "Canonical and session scopes are distinct; no obligation is closed or replaced by this scoped source slice.",
+      "evidence": "PR125 merged baseline fba85cf; phase 2 local worker and paired COMPLETE evidence; REPO_ONLY:GLOBAL:K0"
     },
     {
       "id": "REPO_ONLY:GLOBAL:K1",
       "action": "KEEP_GAP",
-      "reason": "The canonical obligation remains in force; the condensed four-slice session proposal does not attest or replace this row.",
-      "evidence": "Phase 0 ROADMAP; canonical PR124 snapshot; REPO_ONLY:GLOBAL:K1"
+      "reason": "Canonical and session scopes are distinct; no obligation is closed or replaced by this scoped source slice.",
+      "evidence": "PR125 merged baseline fba85cf; phase 2 local worker and paired COMPLETE evidence; REPO_ONLY:GLOBAL:K1"
     },
     {
       "id": "REPO_ONLY:GLOBAL:K2",
       "action": "KEEP_GAP",
-      "reason": "The canonical obligation remains in force; the condensed four-slice session proposal does not attest or replace this row.",
-      "evidence": "Phase 0 ROADMAP; canonical PR124 snapshot; REPO_ONLY:GLOBAL:K2"
+      "reason": "Canonical and session scopes are distinct; no obligation is closed or replaced by this scoped source slice.",
+      "evidence": "PR125 merged baseline fba85cf; phase 2 local worker and paired COMPLETE evidence; REPO_ONLY:GLOBAL:K2"
     },
     {
       "id": "REPO_ONLY:GLOBAL:K3",
       "action": "KEEP_GAP",
-      "reason": "The canonical obligation remains in force; the condensed four-slice session proposal does not attest or replace this row.",
-      "evidence": "Phase 0 ROADMAP; canonical PR124 snapshot; REPO_ONLY:GLOBAL:K3"
+      "reason": "Canonical and session scopes are distinct; no obligation is closed or replaced by this scoped source slice.",
+      "evidence": "PR125 merged baseline fba85cf; phase 2 local worker and paired COMPLETE evidence; REPO_ONLY:GLOBAL:K3"
     },
     {
       "id": "REPO_ONLY:GLOBAL:K4",
       "action": "KEEP_GAP",
-      "reason": "The canonical obligation remains in force; the condensed four-slice session proposal does not attest or replace this row.",
-      "evidence": "Phase 0 ROADMAP; canonical PR124 snapshot; REPO_ONLY:GLOBAL:K4"
+      "reason": "Canonical and session scopes are distinct; no obligation is closed or replaced by this scoped source slice.",
+      "evidence": "PR125 merged baseline fba85cf; phase 2 local worker and paired COMPLETE evidence; REPO_ONLY:GLOBAL:K4"
     },
     {
       "id": "REPO_ONLY:GLOBAL:K5",
       "action": "KEEP_GAP",
-      "reason": "The canonical obligation remains in force; the condensed four-slice session proposal does not attest or replace this row.",
-      "evidence": "Phase 0 ROADMAP; canonical PR124 snapshot; REPO_ONLY:GLOBAL:K5"
+      "reason": "Canonical and session scopes are distinct; no obligation is closed or replaced by this scoped source slice.",
+      "evidence": "PR125 merged baseline fba85cf; phase 2 local worker and paired COMPLETE evidence; REPO_ONLY:GLOBAL:K5"
     },
     {
       "id": "REPO_ONLY:LOCAL:ADAPTIVE_ADMISSION",
       "action": "KEEP_GAP",
-      "reason": "The canonical obligation remains in force; the condensed four-slice session proposal does not attest or replace this row.",
-      "evidence": "Phase 0 ROADMAP; canonical PR124 snapshot; REPO_ONLY:LOCAL:ADAPTIVE_ADMISSION"
+      "reason": "Canonical and session scopes are distinct; no obligation is closed or replaced by this scoped source slice.",
+      "evidence": "PR125 merged baseline fba85cf; phase 2 local worker and paired COMPLETE evidence; REPO_ONLY:LOCAL:ADAPTIVE_ADMISSION"
     },
     {
       "id": "REPO_ONLY:LOCAL:ARCHITECTURAL_CONTRACTION",
       "action": "KEEP_GAP",
-      "reason": "The canonical obligation remains in force; the condensed four-slice session proposal does not attest or replace this row.",
-      "evidence": "Phase 0 ROADMAP; canonical PR124 snapshot; REPO_ONLY:LOCAL:ARCHITECTURAL_CONTRACTION"
+      "reason": "Canonical and session scopes are distinct; no obligation is closed or replaced by this scoped source slice.",
+      "evidence": "PR125 merged baseline fba85cf; phase 2 local worker and paired COMPLETE evidence; REPO_ONLY:LOCAL:ARCHITECTURAL_CONTRACTION"
     },
     {
       "id": "REPO_ONLY:LOCAL:COGNITIVE_CONTINUITY",
       "action": "KEEP_GAP",
-      "reason": "The canonical obligation remains in force; the condensed four-slice session proposal does not attest or replace this row.",
-      "evidence": "Phase 0 ROADMAP; canonical PR124 snapshot; REPO_ONLY:LOCAL:COGNITIVE_CONTINUITY"
+      "reason": "Canonical and session scopes are distinct; no obligation is closed or replaced by this scoped source slice.",
+      "evidence": "PR125 merged baseline fba85cf; phase 2 local worker and paired COMPLETE evidence; REPO_ONLY:LOCAL:COGNITIVE_CONTINUITY"
     },
     {
       "id": "REPO_ONLY:LOCAL:COGNITIVE_UTILITY",
       "action": "KEEP_GAP",
-      "reason": "The canonical obligation remains in force; the condensed four-slice session proposal does not attest or replace this row.",
-      "evidence": "Phase 0 ROADMAP; canonical PR124 snapshot; REPO_ONLY:LOCAL:COGNITIVE_UTILITY"
+      "reason": "Canonical and session scopes are distinct; no obligation is closed or replaced by this scoped source slice.",
+      "evidence": "PR125 merged baseline fba85cf; phase 2 local worker and paired COMPLETE evidence; REPO_ONLY:LOCAL:COGNITIVE_UTILITY"
     },
     {
       "id": "REPO_ONLY:LOCAL:DIALOGUE_ABSTRACTION",
       "action": "KEEP_GAP",
-      "reason": "The canonical obligation remains in force; the condensed four-slice session proposal does not attest or replace this row.",
-      "evidence": "Phase 0 ROADMAP; canonical PR124 snapshot; REPO_ONLY:LOCAL:DIALOGUE_ABSTRACTION"
+      "reason": "Canonical and session scopes are distinct; no obligation is closed or replaced by this scoped source slice.",
+      "evidence": "PR125 merged baseline fba85cf; phase 2 local worker and paired COMPLETE evidence; REPO_ONLY:LOCAL:DIALOGUE_ABSTRACTION"
     },
     {
       "id": "REPO_ONLY:LOCAL:EPISTEMIC_REVISION",
       "action": "KEEP_GAP",
-      "reason": "The canonical obligation remains in force; the condensed four-slice session proposal does not attest or replace this row.",
-      "evidence": "Phase 0 ROADMAP; canonical PR124 snapshot; REPO_ONLY:LOCAL:EPISTEMIC_REVISION"
+      "reason": "Canonical and session scopes are distinct; no obligation is closed or replaced by this scoped source slice.",
+      "evidence": "PR125 merged baseline fba85cf; phase 2 local worker and paired COMPLETE evidence; REPO_ONLY:LOCAL:EPISTEMIC_REVISION"
     },
     {
       "id": "REPO_ONLY:LOCAL:OPERATIONAL_DELIVERY",
       "action": "KEEP_GAP",
-      "reason": "The canonical obligation remains in force; the condensed four-slice session proposal does not attest or replace this row.",
-      "evidence": "Phase 0 ROADMAP; canonical PR124 snapshot; REPO_ONLY:LOCAL:OPERATIONAL_DELIVERY"
+      "reason": "Canonical and session scopes are distinct; no obligation is closed or replaced by this scoped source slice.",
+      "evidence": "PR125 merged baseline fba85cf; phase 2 local worker and paired COMPLETE evidence; REPO_ONLY:LOCAL:OPERATIONAL_DELIVERY"
     },
     {
       "id": "REPO_ONLY:RETICULUM:AUDIT4",
       "action": "KEEP_GAP",
-      "reason": "The canonical obligation remains in force; the condensed four-slice session proposal does not attest or replace this row.",
-      "evidence": "Phase 0 ROADMAP; canonical PR124 snapshot; REPO_ONLY:RETICULUM:AUDIT4"
+      "reason": "Canonical and session scopes are distinct; no obligation is closed or replaced by this scoped source slice.",
+      "evidence": "PR125 merged baseline fba85cf; phase 2 local worker and paired COMPLETE evidence; REPO_ONLY:RETICULUM:AUDIT4"
     },
     {
       "id": "REPO_ONLY:RETICULUM:CONVERGENCE_DETAIL",
       "action": "KEEP_GAP",
-      "reason": "The canonical obligation remains in force; the condensed four-slice session proposal does not attest or replace this row.",
-      "evidence": "Phase 0 ROADMAP; canonical PR124 snapshot; REPO_ONLY:RETICULUM:CONVERGENCE_DETAIL"
+      "reason": "Canonical and session scopes are distinct; no obligation is closed or replaced by this scoped source slice.",
+      "evidence": "PR125 merged baseline fba85cf; phase 2 local worker and paired COMPLETE evidence; REPO_ONLY:RETICULUM:CONVERGENCE_DETAIL"
     },
     {
       "id": "REPO_ONLY:RETICULUM:GLOBAL_STOP",
       "action": "KEEP_GAP",
-      "reason": "The canonical obligation remains in force; the condensed four-slice session proposal does not attest or replace this row.",
-      "evidence": "Phase 0 ROADMAP; canonical PR124 snapshot; REPO_ONLY:RETICULUM:GLOBAL_STOP"
+      "reason": "Canonical and session scopes are distinct; no obligation is closed or replaced by this scoped source slice.",
+      "evidence": "PR125 merged baseline fba85cf; phase 2 local worker and paired COMPLETE evidence; REPO_ONLY:RETICULUM:GLOBAL_STOP"
     },
     {
       "id": "REPO_ONLY:RETICULUM:LOCAL_DEFERRED",
       "action": "KEEP_GAP",
-      "reason": "The canonical obligation remains in force; the condensed four-slice session proposal does not attest or replace this row.",
-      "evidence": "Phase 0 ROADMAP; canonical PR124 snapshot; REPO_ONLY:RETICULUM:LOCAL_DEFERRED"
+      "reason": "Canonical and session scopes are distinct; no obligation is closed or replaced by this scoped source slice.",
+      "evidence": "PR125 merged baseline fba85cf; phase 2 local worker and paired COMPLETE evidence; REPO_ONLY:RETICULUM:LOCAL_DEFERRED"
     },
     {
       "id": "REPO_ONLY:RETICULUM:OPERATIONAL_ENTRY",
       "action": "KEEP_GAP",
-      "reason": "The canonical obligation remains in force; the condensed four-slice session proposal does not attest or replace this row.",
-      "evidence": "Phase 0 ROADMAP; canonical PR124 snapshot; REPO_ONLY:RETICULUM:OPERATIONAL_ENTRY"
+      "reason": "Canonical and session scopes are distinct; no obligation is closed or replaced by this scoped source slice.",
+      "evidence": "PR125 merged baseline fba85cf; phase 2 local worker and paired COMPLETE evidence; REPO_ONLY:RETICULUM:OPERATIONAL_ENTRY"
     },
     {
       "id": "REPO_ONLY:RETICULUM:SOURCE_ORACLES",
       "action": "KEEP_GAP",
-      "reason": "The canonical obligation remains in force; the condensed four-slice session proposal does not attest or replace this row.",
-      "evidence": "Phase 0 ROADMAP; canonical PR124 snapshot; REPO_ONLY:RETICULUM:SOURCE_ORACLES"
+      "reason": "Canonical and session scopes are distinct; no obligation is closed or replaced by this scoped source slice.",
+      "evidence": "PR125 merged baseline fba85cf; phase 2 local worker and paired COMPLETE evidence; REPO_ONLY:RETICULUM:SOURCE_ORACLES"
     },
     {
       "id": "REPO_ONLY:RETICULUM:TYPED_AND",
       "action": "KEEP_GAP",
-      "reason": "The canonical obligation remains in force; the condensed four-slice session proposal does not attest or replace this row.",
-      "evidence": "Phase 0 ROADMAP; canonical PR124 snapshot; REPO_ONLY:RETICULUM:TYPED_AND"
+      "reason": "Canonical and session scopes are distinct; no obligation is closed or replaced by this scoped source slice.",
+      "evidence": "PR125 merged baseline fba85cf; phase 2 local worker and paired COMPLETE evidence; REPO_ONLY:RETICULUM:TYPED_AND"
     },
     {
       "id": "SESSION_ONLY:LOCAL:ATTRIBUTABLE_EXPERIENCE",
       "action": "KEEP_GAP",
-      "reason": "The independent research roadmap names a proposed engineering slice; canonical coverage and acceptance remain open.",
-      "evidence": "Phase 0 ROADMAP; canonical PR124 snapshot; SESSION_ONLY:LOCAL:ATTRIBUTABLE_EXPERIENCE"
+      "reason": "Canonical and session scopes are distinct; no obligation is closed or replaced by this scoped source slice.",
+      "evidence": "PR125 merged baseline fba85cf; phase 2 local worker and paired COMPLETE evidence; SESSION_ONLY:LOCAL:ATTRIBUTABLE_EXPERIENCE"
     },
     {
       "id": "SESSION_ONLY:LOCAL:CONSTITUTIONAL_INTEGRITY",
       "action": "KEEP_GAP",
-      "reason": "The independent research roadmap names a proposed engineering slice; canonical coverage and acceptance remain open.",
-      "evidence": "Phase 0 ROADMAP; canonical PR124 snapshot; SESSION_ONLY:LOCAL:CONSTITUTIONAL_INTEGRITY"
+      "reason": "Canonical and session scopes are distinct; no obligation is closed or replaced by this scoped source slice.",
+      "evidence": "PR125 merged baseline fba85cf; phase 2 local worker and paired COMPLETE evidence; SESSION_ONLY:LOCAL:CONSTITUTIONAL_INTEGRITY"
     },
     {
       "id": "SESSION_ONLY:LOCAL:EXPERIMENTAL_SELF",
       "action": "KEEP_GAP",
-      "reason": "The independent research roadmap names a proposed engineering slice; canonical coverage and acceptance remain open.",
-      "evidence": "Phase 0 ROADMAP; canonical PR124 snapshot; SESSION_ONLY:LOCAL:EXPERIMENTAL_SELF"
+      "reason": "Canonical and session scopes are distinct; no obligation is closed or replaced by this scoped source slice.",
+      "evidence": "PR125 merged baseline fba85cf; phase 2 local worker and paired COMPLETE evidence; SESSION_ONLY:LOCAL:EXPERIMENTAL_SELF"
     },
     {
       "id": "SESSION_ONLY:LOCAL:SEMANTIC_CONTRACTION",
       "action": "KEEP_GAP",
-      "reason": "The independent research roadmap names a proposed engineering slice; canonical coverage and acceptance remain open.",
-      "evidence": "Phase 0 ROADMAP; canonical PR124 snapshot; SESSION_ONLY:LOCAL:SEMANTIC_CONTRACTION"
+      "reason": "Canonical and session scopes are distinct; no obligation is closed or replaced by this scoped source slice.",
+      "evidence": "PR125 merged baseline fba85cf; phase 2 local worker and paired COMPLETE evidence; SESSION_ONLY:LOCAL:SEMANTIC_CONTRACTION"
     }
   ],
   "source_decisions": [],
   "convergence_trace": {
     "schema": "ikant-roadmap-convergence-trace/1",
-    "base_head": "6d876c9f1ecbc19eae2a19791a73e8be1c7baaac",
-    "previous_packet": "3e655fc9461a62d4d836562bd654ca731719b777",
+    "base_head": "fba85cfe0bf712f50980d1e3be302b6c345e85b2",
+    "previous_packet": "e7bf379d14bea6f1e749d28d0ed66988b4c857de",
     "before_next": "ADAPTIVE_CONVERGENCE",
     "changes": [
       {
-        "path": ".github/workflows/recurrent-integral.yml",
-        "before": "100644 blob e55e6699f7673d81e2eb27158422f873a900aed1",
-        "after": "100644 blob 506f0bc73df55f6b0b2e94090b7961585223caad"
-      },
-      {
         "path": "contracts/documentation-reader-dod.json",
-        "before": "100644 blob 5fe7e1039f2384cd872323cdcafc8b27d0b56ded",
-        "after": "100644 blob 16ecbacd4f518c7131e6372f30ac270e29ef833f"
+        "before": "100644 blob 16ecbacd4f518c7131e6372f30ac270e29ef833f",
+        "after": "100644 blob 45fa6c7574cfbab5ad9e36fde3dd341e1fd9ed98"
       },
       {
         "path": "contracts/repository-simplification-decisions.json",
-        "before": "100644 blob 9108ac4b36fc13a9c2816881df5ed53cc80b0ccc",
-        "after": "100644 blob 43946f856f1ea0f82739f911289bfc54b1878d65"
+        "before": "100644 blob 43946f856f1ea0f82739f911289bfc54b1878d65",
+        "after": "100644 blob 951d4f691613b969ffc6773ba87b2b1c7ba29a49"
       },
       {
         "path": "docs/COGNITIVE_RESPONSIBILITIES.md",
-        "before": "100644 blob 42b31f3274b6c9c0837b15af446ec8e64797dab7",
-        "after": "100644 blob 58eb85ac4400e1ee60ba0860a8ecc4490d6c22a3"
-      },
-      {
-        "path": "ontology.json",
-        "before": "100644 blob bb7875afde05a6f61e167dd9bcd198fa3227e9c7",
-        "after": "100644 blob 2d919e60cdf0c344ada6382cf82ed9aa13a76887"
+        "before": "100644 blob 58eb85ac4400e1ee60ba0860a8ecc4490d6c22a3",
+        "after": "100644 blob c5c22061ec9ad5b1dda6108f5a3453328b5c4876"
       },
       {
         "path": "scripts/adaptive-local-adoption.mjs",
-        "before": "100644 blob 4f0b7cda44df33ee78021e6692dfcb0d7c0ac71f",
-        "after": "100644 blob 1a7e99720933ea04dd5c1b1970f3371b75038654"
+        "before": "100644 blob 1a7e99720933ea04dd5c1b1970f3371b75038654",
+        "after": "100644 blob 695c38b546fb3f29b80ae62b61b248c04b661fe0"
       },
       {
         "path": "scripts/adaptive-recurrent-learning.mjs",
-        "before": "100644 blob 6949040ef6e4fb8e1c64e99e83fabdb934b3f133",
-        "after": "100644 blob ed3a22c04e55e99658e3dae641df48bb8c633278"
+        "before": "100644 blob ed3a22c04e55e99658e3dae641df48bb8c633278",
+        "after": "100644 blob 1ab003bd3c1985a8b514261fc1c71581f0ed0d1d"
       },
       {
-        "path": "scripts/decision-control-contract-check.mjs",
-        "before": "100644 blob 11fb0b44787070c2b099d6dd5c094e963f1ad765",
-        "after": "100644 blob a3d98dc7b16699fba4a22445316de368bdddcd3b"
+        "path": "scripts/adaptive-strategy-synthesis.mjs",
+        "before": "100644 blob 619be943b00358a074b68bd797431f8bd627973e",
+        "after": "100644 blob b90f7a15fbbda141c0b9ae126d8c03cac125380b"
       },
       {
-        "path": "scripts/m1-parity-mutants.mjs",
-        "before": "100644 blob ebcbc25347c67de18fee0c634a7dec0d2d735781",
-        "after": "100644 blob 026672d9042936ee466b187f9d3223f4118201ac"
+        "path": "test/adaptive-local-adoption.test.mjs",
+        "before": "100644 blob cd315c651c96a5da0950b04d935a047fd95102b6",
+        "after": "100644 blob 9fd25de32536b15fa542f334655028a55fafdd26"
       },
       {
-        "path": "src/cognitive-backlog.mjs",
-        "before": "100644 blob 8e105c397bc4bcfc5514a6629d3f5babe5d4134e",
-        "after": "100644 blob c317eafe4281e58a8e1b57b1f70b4b4ec1380342"
-      },
-      {
-        "path": "src/faculties.mjs",
-        "before": "100644 blob bec837f37a702cab9d3764337defbc48fdd5776c",
-        "after": "100644 blob a39f96bf44e7f8144b0f43278a161d012f48da6b"
-      },
-      {
-        "path": "src/store.mjs",
-        "before": "100644 blob 2825ca69f1930c342f7a7c526df98a7d45f68e32",
-        "after": "100644 blob 8d21c1618aad066324126a09a1305348705d1389"
-      },
-      {
-        "path": "test/adaptive-strategy.test.mjs",
-        "before": "100644 blob ea053b08fcc434da80c6cfd3ab646f2cc8c57cd6",
-        "after": "100644 blob 438da118ffbd21f51e38d9a43991a69629b49cde"
-      },
-      {
-        "path": "test/adaptive-utility-measurement.test.mjs",
-        "before": "100644 blob 7350a5689c4666bc01c311aec434be3038de55bd",
-        "after": "100644 blob 53401ba67a6921d7b2d812539527b47bae876221"
-      },
-      {
-        "path": "test/constitutional-integrity.test.mjs",
-        "before": null,
-        "after": "100644 blob 9a2778fd9fa10f5f68bde9ea806080a9657f0ee8"
-      },
-      {
-        "path": "test/decision-control-contract.test.mjs",
-        "before": "100644 blob f5275d6b57a601def0d9cf1e7ce5c990a8b7d8ba",
-        "after": "100644 blob 4b4cf9528d44924df59da29ab540c9283cfe4253"
-      },
-      {
-        "path": "test/dialogue-composition-adoption.test.mjs",
-        "before": "100644 blob fe4e401a94f6f0d328f5459e8fa23bde81cac10e",
-        "after": "100644 blob f279b5b73d7d82d71aa616a4610747f23a3fe944"
-      },
-      {
-        "path": "test/e2e.test.mjs",
-        "before": "100644 blob 81e123d9157cdec8d6149a0136ecdcaa2b72ca91",
-        "after": "100644 blob bc05dde730eb6fb1163dc5e23107ac5b4b0fb0d3"
-      },
-      {
-        "path": "test/falsify.mjs",
-        "before": "100644 blob a9e0673298126568a8fd230f8921197b768f9c45",
-        "after": "100644 blob 9038b547f383fd715a3000e1c51e13c2b2bdf127"
-      },
-      {
-        "path": "test/functional-access.test.mjs",
-        "before": "100644 blob 8951bd3e6022bed7a8f45960c5aa065a64d11601",
-        "after": "100644 blob c5e457a6a14a7b0f220c8df8fbe66f13992f18b0"
+        "path": "test/adaptive-strategy-synthesis.test.mjs",
+        "before": "100644 blob 90c1ce7ca0fe4b87b0f755952f7b7d2ba510adfe",
+        "after": "100644 blob cfb1a81ed27a8a86874171944c82a0011b02ace6"
       },
       {
         "path": "test/repository-simplification-contract.test.mjs",
-        "before": "100644 blob 83d9910367fcca47da8493cafd2810776959c90d",
-        "after": "100644 blob 8e2672b7078475bcebb9583aa64d0807c0d519c7"
-      },
-      {
-        "path": "test/session-transaction-recovery.test.mjs",
-        "before": "100644 blob ee61a78a37d64845295c3af5e13e01f0c2b56616",
-        "after": "100644 blob 82420fe2325158d3e8015ee6751810b281588009"
-      },
-      {
-        "path": "test/surface-unification.test.mjs",
-        "before": "100644 blob 62665daf20eca17e2148b1e9fd352645e3d12744",
-        "after": "100644 blob 23313e0091bdeb10d9e6b2455ddcffe32ce2ecde"
-      },
-      {
-        "path": "test/w2-bounded-fallback.test.mjs",
-        "before": "100644 blob 3fddc8d2d835a743dd6f4fe7121e0bdd2d7a2c60",
-        "after": "100644 blob b2e74bf767c0c660a68b16c33ddcd7dda2b2609a"
+        "before": "100644 blob 8e2672b7078475bcebb9583aa64d0807c0d519c7",
+        "after": "100644 blob 6f4d08103901644d8f6004feff0969de91c36570"
       }
     ],
     "after_next": "ADAPTIVE_CONVERGENCE",
     "decision": "KEEP",
-    "intent": "Prevent stale state resurrection and unsupported premise promotion using existing owners.",
-    "before_assessment": "PR124 had a green native suite but reproduced ABA and controlled grammar false support.",
-    "after_assessment": "Constitutional runtime unchanged; active stale-writer, revocation, stale-read and premise falsifiers are voting, and the M1 R7 durable refresh lesion is rebound to the active read boundary. Inherited gates and independent acceptance remain open.",
-    "next_action": "Complete candidate native verification and independent review, then qualify attributable cognitive experience if accepted.",
-    "rollback": "Quiesce all writers; forward-safe recovery preserves revocation metadata. Never restore revoked data or permit old writers on a migrated database.",
+    "intent": "Qualify local experience cohorts and compare strategies against the ordinary COMPLETE controls.",
+    "before_assessment": "Time-only training clones could qualify; historical reduced comparison did not show incremental value against COMPLETE.",
+    "after_assessment": "Declared cohort overlap rejected; matched offline and delivered worker comparisons show no observed quality gain. Independence and total cost remain unqualified.",
+    "next_action": "Qualify exact candidate and independent review; measure full cost and independent provenance before any strategic admission.",
+    "rollback": "Retain ordinary COMPLETE; no new grant or persistent registry; preserve constitutional revocation and prior historical source epochs.",
     "falsifiers": [
       {
-        "hypothesis": "A revoked session cannot be resurrected by a suspended computation",
-        "counterexample": "ABA, stale cached read and pending absent session deletion",
-        "oracle": "test/constitutional-integrity.test.mjs",
+        "hypothesis": "Renamed or time-only training clones do not count as new holdout experience",
+        "counterexample": "Cloned training problem with a fresh ID or timestamp, including one hidden among distinct rows",
+        "oracle": "test/adaptive-strategy-synthesis.test.mjs",
         "status": "PASS_SCOPED"
       },
       {
-        "hypothesis": "Only bounded asserted clauses can support deduction",
-        "counterexample": "Modal, interrogative, corrected and embedded clauses",
-        "oracle": "72 controlled phase0 cases and native test",
-        "status": "PASS_SCOPED"
+        "hypothesis": "Candidate offers incremental quality beyond COMPLETE",
+        "counterexample": "24 offline fixture ties and paired native chat and MCP answers",
+        "oracle": "test/adaptive-strategy-synthesis.test.mjs and test/adaptive-local-adoption.test.mjs",
+        "status": "REFUTED"
       },
       {
-        "hypothesis": "Current exact source changes preserve historical epochs",
-        "counterexample": "Forged, missing or promoted source transition rows",
+        "hypothesis": "Current source epoch preserves historical pins",
+        "counterexample": "Forged source transition rows",
         "oracle": "test/repository-simplification-contract.test.mjs",
         "status": "PASS_SCOPED"
-      },
-      {
-        "hypothesis": "Constitutional fencing preserves signed recovery after restart",
-        "counterexample": "Signed orphan on fresh StateVault cache and postcommit replay",
-        "oracle": "test/sovereignty-engineering.test.mjs S3 R1-R4",
-        "status": "PASS_SCOPED"
-      },
-      {
-        "hypothesis": "Bounded deduction preserves previously valid asserted conjunctions and questions",
-        "counterexample": "Phase minus3 rejected 16 valid assertions or conjunctions despite passing native suite",
-        "oracle": "B1 72, phase minus3 96, phase0 72 controlled cases",
-        "status": "PASS_SCOPED"
-      },
-      {
-        "hypothesis": "The physical mutation suite still exercises the active stale-writer boundary.",
-        "counterexample": "The old dbRow sequence expression no longer exists after constitutional integrity.",
-        "oracle": "npm run falsify; predecessor 206 KILLED + 1 INVALID_MUTANT_NO_ANCHOR; targeted replacement KILLED",
-        "status": "REFUTED"
-      },
-      {
-        "hypothesis": "The current revocation, cache and asserted-premise oracles discriminate physical omissions.",
-        "counterexample": "Disable each active guard separately, preserving original sources in isolated copies.",
-        "oracle": "test/falsify.mjs constitutional_generation, constitutional_cache, constitutional_premises",
-        "status": "PASS_SCOPED"
-      },
-      {
-        "hypothesis": "The M1 R7 durable-refresh physical lesion still targets the active implementation.",
-        "counterexample": "The historical refresh call was replaced by a generation-aware load; its mutation anchor vanished.",
-        "oracle": "node scripts/m1-parity-mutants.mjs; 10 KILLED + 1 INVALID_MUTANT_ANCHOR before; 11 KILLED after",
-        "status": "REFUTED"
       }
     ],
     "external": "BLOCKED_EXTERNAL",
