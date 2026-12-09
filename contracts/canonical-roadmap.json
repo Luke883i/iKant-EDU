@@ -1064,7 +1064,7 @@
     "fixed_pr_count": false
   },
   "roadmap_alignment": {
-    "schema": "ikant-roadmap-alignment/1",
+    "schema": "ikant-roadmap-alignment/2",
     "authority": "CANONICAL_BENCHMARK_NOT_INFALLIBLE",
     "anchor": {
       "main_head": "19a2247f5cc8094068661d17484806c7e415b6fb",

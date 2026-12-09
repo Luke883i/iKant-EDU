@@ -6574,7 +6574,7 @@
         "path": "contracts/canonical-roadmap.json",
         "baseline_blob_sha": "5b8709bddd113421674c6600afc518d12249f963",
         "previous_active_blob_sha": "740b5e90e348200d228ae031b55cdab79c9a7f3f",
-        "allowed_blob_sha": "e1040dab04e091234b6733d1fbc07a860ab76329",
+        "allowed_blob_sha": "fa866acfcb5b3ddbdc316faca9467422206975b9",
         "reason": "Exact F04 governance successor: stable operational route, historical gates retained, source-bound projection or native oracle."
       },
       {
@@ -6630,14 +6630,14 @@
         "path": "scripts/canonical-roadmap-mutants.mjs",
         "baseline_blob_sha": "4fee066cf871880a3b13d6c232722454e65cc153",
         "previous_active_blob_sha": "7346c1f760ea81b8adba0d71cde31839c3479a74",
-        "allowed_blob_sha": "d380459507511b17bdd2754eefc49b583ff9a462",
+        "allowed_blob_sha": "7860cc19c5ec5a99eef6758e4af036cc9686746d",
         "reason": "Exact F04 governance successor: stable operational route, historical gates retained, source-bound projection or native oracle."
       },
       {
         "path": "scripts/roadmap-alignment.mjs",
         "baseline_blob_sha": null,
         "previous_active_blob_sha": "128f916721e4991ff6040dc326b2ed5816106fa3",
-        "allowed_blob_sha": "b3365284761e2bda666a85397e74cfae4921c1f1",
+        "allowed_blob_sha": "a40e558ce95c8d8bc696d266cf0850ad93bbbb6b",
         "reason": "Exact F04 governance successor: stable operational route, historical gates retained, source-bound projection or native oracle."
       },
       {
@@ -6672,7 +6672,7 @@
         "path": "test/roadmap-alignment.test.mjs",
         "baseline_blob_sha": null,
         "previous_active_blob_sha": "88bd9fb86f0eb72df6266a039a75da8d1c320646",
-        "allowed_blob_sha": "7b14f0a6bdeec749dcaa19bec1a4c2162a68e800",
+        "allowed_blob_sha": "bf08f0c5f31f412afd6d3bca738307e230b61c79",
         "reason": "Exact F04 governance successor: stable operational route, historical gates retained, source-bound projection or native oracle."
       },
       {

@@ -15,6 +15,7 @@ const files=[contract,archive,'contracts/mcp-release-roadmap-r10.json',
   'contracts/audit4-reflection2-source.json',
   'README.md','docs/INDEX.md','docs/ROADMAP.md'];
 const changes=[
+ ['active_route_removed',contract,c=>{delete c.roadmap_alignment.convergence.active_route;return c;},'ACTIVE_ROUTE_MISSING'],
  ['active_duplicate',contract,c=>{c.roadmap_alignment.convergence.active_route.phases[5].id='F04';return c;},'ACTIVE_PHASE_BINDING'],
  ['active_early_close',contract,c=>{c.roadmap_alignment.convergence.active_route.phases[4].status='MERGED_PASS_SCOPED';return c;},'ACTIVE_UNVERIFIED_CLOSURE'],
  ['active_crosswalk_loss',contract,c=>{c.roadmap_alignment.convergence.active_route.subphases.pop();return c;},'ACTIVE_SUBPHASE_CROSSWALK'],

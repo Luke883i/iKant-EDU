@@ -206,3 +206,18 @@ test('F04 active route is singular, scope-bound and cannot self-promote',()=>{
  const d=read('docs/ROADMAP.md');assert.match(d,/Fase operativa corrente:.*F04/);assert.match(d,/Gate globale indipendente:.*K1.REVIEW/);
  assert.ok(d.indexOf('Fase operativa corrente')<d.indexOf('Rotta storica di qualificazione'));
 });
+
+test('F04 completion requires an independently supplied verifier; a scoped fixture reaches F05 without closing historic debt',()=>{
+ const c=structuredClone(candidate),p=c.roadmap_alignment.convergence.active_route.phases[4];
+ p.status='MERGED_PASS_SCOPED';
+ p.closure={schema:'ikant-phase-closure-witness/1',phase:'F04',authority:0,external:'BLOCKED_EXTERNAL',source:'1'.repeat(40),candidate:'2'.repeat(40),merge:'3'.repeat(40),tree:'4'.repeat(40),native_run:1};
+ assert.throws(()=>operationalNext(c),/ACTIVE_UNVERIFIED_CLOSURE/);
+ assert.throws(()=>operationalNext(c,()=>false),/ACTIVE_UNVERIFIED_CLOSURE/);
+ const fixtureVerify=w=>w===p.closure; // structural positive only, never actual attestation
+ assert.equal(operationalNext(c,fixtureVerify),'F05');
+ const f=c.roadmap_alignment.convergence.active_route.phases[5];f.status='MERGED_PASS_SCOPED';f.closure={...p.closure,phase:'F05'};
+ assert.throws(()=>operationalNext(c,()=>true),/ACTIVE_INHERITED_OPEN/);
+ const missing=structuredClone(candidate);delete missing.roadmap_alignment.convergence.active_route;
+ assert.throws(()=>operationalNext(missing),/ACTIVE_ROUTE_MISSING/);
+ assert.ok(validateAlignment(missing).includes('ACTIVE_ROUTE_MISSING'));
+});

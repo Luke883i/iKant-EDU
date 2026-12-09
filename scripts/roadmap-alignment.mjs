@@ -51,30 +51,38 @@ export function liveNext(c){if(detailedRoute(c))return detailedNext(c);if(c.road
 export function historicalOperationalNext(c){
  const strict=liveNext(c),o=c.roadmap_alignment?.convergence?.operational_exit;
  if(!o)return strict;
- must(o.schema==='ikant-bounded-contraction-entry/1'&&o.status==='CANDIDATE_NATIVE_CI_REQUIRED'&&o.scope==='LOCAL_BOUNDED_BASELINE_NOT_GLOBAL_ACCEPTANCE'&&o.authority===0&&o.external==='BLOCKED_EXTERNAL'&&o.allow_deletion===false&&o.work_next==='6.A'&&o.historical_next===strict&&/^[a-f0-9]{40}$/.test(o.base),'OPERATIONAL_ENTRY_SCOPE');
+ must(o.schema==='ikant-bounded-contraction-entry/1'&&o.status==='CANDIDATE_NATIVE_CI_REQUIRED'&&o.scope==='LOCAL_BOUNDED_BASELINE_NOT_GLOBAL_ACCEPTANCE'&&o.authority===0&&o.external==='BLOCKED_EXTERNAL'&&o.allow_deletion===false&&o.work_next==='6.A'&&o.historical_next===(c.roadmap_alignment?.convergence?.active_route?'5.E.7.a':strict)&&/^[a-f0-9]{40}$/.test(o.base),'OPERATIONAL_ENTRY_SCOPE');
  must(equal(o.residual,['A01','R09','A03','A07','I07','A08','C08','A09','S08','A05','A10'])&&Array.isArray(o.criteria)&&o.criteria.length===5&&o.criteria.every(s=>typeof s==='string'&&s.length>30),'OPERATIONAL_ENTRY_RESIDUAL');
  return o.work_next;
 }
 // F04 migration: historical acceptance dependencies are never erased by navigation.
 // This version does not accept a self-declared F04 completion; a subsequent
 // reviewed source transition must bind actual native and merge evidence.
-export function operationalNext(c){
+export function operationalNext(c,verifyClosure=null){
  const historical=historicalOperationalNext(c),r=c.roadmap_alignment?.convergence?.active_route;
- if(!r)return historical;
- must(r.schema==='ikant-operational-phase-route/1'&&r.scope==='DEVELOPMENT_GOVERNANCE_ONLY'&&r.authority===0&&r.external==='BLOCKED_EXTERNAL'&&r.release==='NOT_AUTHORIZED'&&/^[a-f0-9]{40}$/.test(r.base)&&r.qualification==='F04_CANDIDATE_NATIVE_CI_AND_SUCCESSOR_REVIEW_REQUIRED','ACTIVE_ROUTE_SCOPE');
+ if(!r){must(c.roadmap_alignment?.schema!=='ikant-roadmap-alignment/2','ACTIVE_ROUTE_MISSING');return historical;}
+ must(r.schema==='ikant-operational-phase-route/1'&&r.scope==='DEVELOPMENT_GOVERNANCE_ONLY'&&r.authority===0&&r.external==='BLOCKED_EXTERNAL'&&r.release==='NOT_AUTHORIZED'&&/^[a-f0-9]{40}$/.test(r.base)&&r.qualification==='F04_CANDIDATE_NATIVE_CI_AND_SUCCESSOR_REVIEW_REQUIRED'&&r.base==='c6c56fdc6ba239c96f1c33f10703f6506ef529ad','ACTIVE_ROUTE_SCOPE');
  const expected=[["000-010"],["PR125"],["PR126"],["PR127"],["D1-D7"],["5.E.7.a","5.E.7.b","5.E.7.c","5.E.7.d","5.E.7.e","I07","C08","S08"],["6.A","6.B","6.C","6.D"],["7.A","A11","I08","C09","S09"],["7.B","K0-K5"]],statuses=['LOCAL_PROGRAM_COMPLETE','MERGED_PASS_SCOPED','MERGED_PASS_SCOPED','MERGED_PASS_SCOPED','PROPOSED','OPEN','OPEN','BLOCKED_EXTERNAL','BLOCKED_EXTERNAL'];
  must(Array.isArray(r.phases)&&r.phases.length===expected.length,'ACTIVE_PHASE_COUNT');
+ const completed=new Set(),nodes=detailedRoute(c)?.replan?.nodes??[];
  for(const [i,p] of r.phases.entries()){
   must(p.id==='F0'+i&&equal(p.needs,i?['F0'+(i-1)]:[])&&equal(p.covers,expected[i])&&typeof p.title==='string'&&p.title.length>3&&typeof p.exit==='string'&&p.exit.length>20,'ACTIVE_PHASE_BINDING');
-  must(p.status===statuses[i],'ACTIVE_UNVERIFIED_CLOSURE');
+  if(p.status!==statuses[i]){
+   const w=p.closure,sha=/^[a-f0-9]{40}$/;
+   must(i>=4&&i<=6&&p.status==='MERGED_PASS_SCOPED'&&w?.schema==='ikant-phase-closure-witness/1'&&w.phase===p.id&&w.authority===0&&w.external==='BLOCKED_EXTERNAL'&&sha.test(w.source??'')&&sha.test(w.candidate??'')&&sha.test(w.merge??'')&&sha.test(w.tree??'')&&Number.isSafeInteger(w.native_run)&&w.native_run>0&&typeof verifyClosure==='function'&&verifyClosure(w,p)===true,'ACTIVE_UNVERIFIED_CLOSURE');
+   const required=i===5?['5.E.7.a','5.E.7.b','5.E.7.c','5.E.7.d','5.E.7.e']:i===6?['6.A','6.B','6.C','6.D']:[];
+   must(required.every(id=>nodes.find(n=>n.id===id)?.status==='PASS_SCOPED'),'ACTIVE_INHERITED_OPEN');
+  }else must(p.closure===undefined,'ACTIVE_UNVERIFIED_CLOSURE');
+  if(['LOCAL_PROGRAM_COMPLETE','MERGED_PASS_SCOPED'].includes(p.status)){must(p.needs.every(d=>completed.has(d)),'ACTIVE_PREMATURE_CLOSURE');completed.add(p.id);}
  }
  must(equal(r.subphases,[{"id":"F05.01","ref":"5.E.7.a"},{"id":"F05.02","ref":"VERIFIABLE_METHOD_EFFECT"},{"id":"F05.03","ref":"5.E.7.b"},{"id":"F05.04","ref":"5.E.7.c"},{"id":"F05.05","ref":"5.E.7.d"},{"id":"F05.06","ref":"5.E.7.e"},{"id":"F06.01","ref":"6.A"},{"id":"F06.02","ref":"6.B"},{"id":"F06.03","ref":"6.C"},{"id":"F06.04","ref":"6.D"},{"id":"F07.01","ref":"7.A"},{"id":"F08.01","ref":"7.B"}]),'ACTIVE_SUBPHASE_CROSSWALK');
  must(c.refactor_hypothesis.current_first_open==='K1.REVIEW'&&c.stop.external_acceptance==='BLOCKED_EXTERNAL'&&c.stop.release==='NOT_AUTHORIZED','ACTIVE_GLOBAL_GATE');
- return r.phases.find(p=>p.status==='PROPOSED'&&p.needs.every(d=>['LOCAL_PROGRAM_COMPLETE','MERGED_PASS_SCOPED'].includes(r.phases.find(x=>x.id===d)?.status)))?.id??null;
+ return r.phases.find(p=>['PROPOSED','OPEN'].includes(p.status)&&p.needs.every(d=>completed.has(d)))?.id??null;
 }
 export function renderActiveRoute(c){
  const r=c.roadmap_alignment?.convergence?.active_route;if(!r)return '';
- return '## Roadmap convergente di sviluppo locale\n\n**Fase operativa corrente:** `'+operationalNext(c)+'`. **Gate globale indipendente:** `'+c.refactor_hypothesis.current_first_open+'`. F04 resta candidata fino alla qualificazione del successore; F05 non e ancora attiva. Nessun grant, cancellazione o promozione.\n\n| Fase | Capacita | Stato | Uscita / evidenza |\n| --- | --- | --- | --- |\n'+r.phases.map(p=>'| '+p.id+' | '+p.title+' | '+p.status+' | '+p.exit+' |').join('\n')+'\n\n**Crosswalk delle sottoslice:** '+r.subphases.map(p=>p.id+' = '+p.ref).join('; ')+'. Gli AND e gli ID storici restano vincolanti; non sono una seconda rotta attiva.\n\n';
+ const next=operationalNext(c),following=r.phases[r.phases.findIndex(p=>p.id===next)+1]?.id??'NONE';
+ return '## Roadmap convergente di sviluppo locale\n\n**Fase operativa corrente:** `'+operationalNext(c)+'`. **Gate globale indipendente:** `'+c.refactor_hypothesis.current_first_open+'`. '+next+' resta candidata fino alla qualificazione del successore; '+following+' non e ancora attiva. Nessun grant, cancellazione o promozione.\n\n| Fase | Capacita | Stato | Uscita / evidenza |\n| --- | --- | --- | --- |\n'+r.phases.map(p=>'| '+p.id+' | '+p.title+' | '+p.status+' | '+p.exit+' |').join('\n')+'\n\n**Crosswalk delle sottoslice:** '+r.subphases.map(p=>p.id+' = '+p.ref).join('; ')+'. Gli AND e gli ID storici restano vincolanti; non sono una seconda rotta attiva.\n\n';
 }
 export function benchmark(c){return {global:c.stages.map(x=>({id:x.id,title:x.title,needs:x.needs,status:x.status,owner:x.actor,scope:x.scope,positive:x.positive,negative:x.negative,oracle:x.oracle,rollback:x.rollback,covers:x.covers})),reticulum:[
 {id:"GLOBAL_STOP",first:c.refactor_hypothesis.current_first_open,stop:c.stop,semantics:c.plan_semantics},
@@ -87,7 +95,7 @@ export function benchmark(c){return {global:c.stages.map(x=>({id:x.id,title:x.ti
 ],local:c.roadmap_alignment?.convergence?.active_route?.phases??c.roadmap_alignment?.local_order??c.functional_delivery.local_order.map(x=>({id:x.id,title:x.title,positive:x.exit,status:c.functional_delivery.status}))};}
 export function calculateGaps(c,session){if(session===null)return [{id:"SESSION_UNAVAILABLE",fields:[]}];const expected=benchmark(c),out=[];must(session&&typeof session==="object"&&Object.keys(session).sort().join(",")==="global,local,reticulum","SESSION_PLAN_SHAPE");for(const group of ["global","reticulum","local"]){const tag=group.toUpperCase(),a=records(expected[group],tag),b=records(session[group],tag);for(const id of [...new Set([...a.keys(),...b.keys()])].sort()){if(!b.has(id))out.push({id:"REPO_ONLY:"+tag+":"+id,fields:[]});else if(!a.has(id))out.push({id:"SESSION_ONLY:"+tag+":"+id,fields:[]});else{const x=a.get(id),y=b.get(id),fields=[...new Set([...Object.keys(x),...Object.keys(y)])].sort().filter(k=>!equal(x[k],y[k]));if(fields.length)out.push({id:"DIFF:"+tag+":"+id,fields});}}const common=[...a.keys()].filter(k=>b.has(k));if(!equal(common,[...b.keys()].filter(k=>a.has(k))))out.push({id:"ORDER:"+tag,fields:["order"]});}return out;}
 export function sourceChanges(a,b,path="$"){if(equal(a,b))return [];if(a&&b&&typeof a==="object"&&typeof b==="object"&&!Array.isArray(a)&&!Array.isArray(b)){return [...new Set([...Object.keys(a),...Object.keys(b)])].sort().flatMap(k=>sourceChanges(a[k],b[k],path+"."+k));}return [path];}
-export function validateAlignment(c){const p=c?.roadmap_alignment,errors=[];const need=(ok,e)=>{if(!ok)errors.push(e);};need(p?.schema==="ikant-roadmap-alignment/1"&&p?.authority==="CANONICAL_BENCHMARK_NOT_INFALLIBLE","ALIGNMENT_AUTHORITY");if(!p)return errors;
+export function validateAlignment(c){const p=c?.roadmap_alignment,errors=[];const need=(ok,e)=>{if(!ok)errors.push(e);};need(["ikant-roadmap-alignment/1","ikant-roadmap-alignment/2"].includes(p?.schema)&&p?.authority==="CANONICAL_BENCHMARK_NOT_INFALLIBLE","ALIGNMENT_AUTHORITY");if(!p)return errors;
  need(equal(p.policy,REQUIRED_POLICY),"ALIGNMENT_POLICY");need(p.global_first_open===c.refactor_hypothesis?.current_first_open&&p.legacy_local_orders==="HISTORICAL_ORACLES_NOT_LIVE_NEXT","ALIGNMENT_FIRST_OPEN");
  need(/^[a-f0-9]{40}$/.test(p.anchor?.main_head??"")&&/^[a-f0-9]{40}$/.test(p.anchor?.main_tree??"")&&/^[a-f0-9]{40}$/.test(p.anchor?.native_candidate??"")&&Number.isSafeInteger(p.anchor?.native_run)&&Number.isSafeInteger(p.anchor?.merge_pr)&&p.anchor?.scope==="MERGED_SOURCE_AND_PRIOR_CANDIDATE_EVIDENCE_NOT_FINAL_EXTERNAL_ACCEPTANCE","ALIGNMENT_ANCHOR");
  need(typeof p.goal==="string"&&p.goal.length>60,"ALIGNMENT_GOAL");const seen=new Set(),covered=new Set(),oldIds=c.functional_delivery?.local_order?.map(x=>x.id)??[],stages=c.stages??[],validRefs=new Set([...oldIds,...stages.map(x=>x.id)]);

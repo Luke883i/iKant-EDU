@@ -2,7 +2,7 @@
   "schema": "ikant-roadmap-reconciliation/1",
   "base_head": "c6c56fdc6ba239c96f1c33f10703f6506ef529ad",
   "benchmark_blob": "740b5e90e348200d228ae031b55cdab79c9a7f3f",
-  "candidate_blob": "e1040dab04e091234b6733d1fbc07a860ab76329",
+  "candidate_blob": "fa866acfcb5b3ddbdc316faca9467422206975b9",
   "source_status": "SESSION_PROPOSAL_REPORTED",
   "origin": "Authorized F04 candidate bundle: actual proposed F phases and separately declared inherited global gate and typed leaves; missing session fields remain explicit.",
   "authority": "PROPOSAL_ONLY_NO_APPROVAL",
@@ -399,7 +399,8 @@
       }
     ],
     "source_changes": [
-      "$.roadmap_alignment.convergence.active_route"
+      "$.roadmap_alignment.convergence.active_route",
+      "$.roadmap_alignment.schema"
     ]
   },
   "dispositions": [
@@ -637,6 +638,11 @@
       "path": "$.roadmap_alignment.convergence.active_route",
       "reason": "Adopt the selected A04-N01 phase route without rewriting historical acceptance dependencies.",
       "evidence": "F04 candidate-route.json and 100-design campaign; native qualification pending."
+    },
+    {
+      "path": "$.roadmap_alignment.schema",
+      "reason": "Version the active route requirement so omission fails closed instead of reverting silently to historical navigation.",
+      "evidence": "F04 deletion and false closure native test; execution pending."
     }
   ],
   "convergence_trace": {
@@ -663,7 +669,7 @@
       {
         "path": "contracts/canonical-roadmap.json",
         "before": "100644 blob 740b5e90e348200d228ae031b55cdab79c9a7f3f",
-        "after": "100644 blob e1040dab04e091234b6733d1fbc07a860ab76329"
+        "after": "100644 blob fa866acfcb5b3ddbdc316faca9467422206975b9"
       },
       {
         "path": "contracts/documentation-reader-dod.json",
@@ -673,7 +679,7 @@
       {
         "path": "contracts/repository-simplification-decisions.json",
         "before": "100644 blob 1953d7ca2f81b09818882a5d0b08d7ea1b9b0ea9",
-        "after": "100644 blob cad906eb18906d79f7b090c691594434a58c8dce"
+        "after": "100644 blob 65a0b8673c11a9a97f528de0b82bb8fae976e1c4"
       },
       {
         "path": "docs/DEVELOPMENT_TRAJECTORY.md",
@@ -708,12 +714,12 @@
       {
         "path": "scripts/canonical-roadmap-mutants.mjs",
         "before": "100644 blob 7346c1f760ea81b8adba0d71cde31839c3479a74",
-        "after": "100644 blob d380459507511b17bdd2754eefc49b583ff9a462"
+        "after": "100644 blob 7860cc19c5ec5a99eef6758e4af036cc9686746d"
       },
       {
         "path": "scripts/roadmap-alignment.mjs",
         "before": "100644 blob 128f916721e4991ff6040dc326b2ed5816106fa3",
-        "after": "100644 blob b3365284761e2bda666a85397e74cfae4921c1f1"
+        "after": "100644 blob a40e558ce95c8d8bc696d266cf0850ad93bbbb6b"
       },
       {
         "path": "scripts/roadmap-continuation.mjs",
@@ -738,7 +744,7 @@
       {
         "path": "test/roadmap-alignment.test.mjs",
         "before": "100644 blob 88bd9fb86f0eb72df6266a039a75da8d1c320646",
-        "after": "100644 blob 7b14f0a6bdeec749dcaa19bec1a4c2162a68e800"
+        "after": "100644 blob bf08f0c5f31f412afd6d3bca738307e230b61c79"
       },
       {
         "path": "test/roadmap-continuation.test.mjs",
@@ -765,6 +771,12 @@
         "counterexample": "Historical recurrent workflow originally rejected the new active source pin.",
         "oracle": "GitHub Actions 48320550992; exact successor gate extended; rerun required",
         "status": "REFUTED"
+      },
+      {
+        "hypothesis": "An operational selector can advance without a reviewed completion witness.",
+        "counterexample": "Remove the active route or forge completion, then check a trusted fixture and retained historical dependencies.",
+        "oracle": "test/roadmap-alignment.test.mjs and scripts/canonical-roadmap-mutants.mjs",
+        "status": "NOT_RUN"
       }
     ],
     "external": "BLOCKED_EXTERNAL",
