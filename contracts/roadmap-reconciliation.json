@@ -674,12 +674,12 @@
       {
         "path": "contracts/documentation-reader-dod.json",
         "before": "100644 blob e98fd89c0ca656f9d4210b83aec69cbf8079aea6",
-        "after": "100644 blob 7e7ad2c043b26ba2d370776c4ff518a7f69b44be"
+        "after": "100644 blob fdf66edeefb92c4e0b6c6771869912be04858ca6"
       },
       {
         "path": "contracts/repository-simplification-decisions.json",
         "before": "100644 blob 1953d7ca2f81b09818882a5d0b08d7ea1b9b0ea9",
-        "after": "100644 blob 65a0b8673c11a9a97f528de0b82bb8fae976e1c4"
+        "after": "100644 blob 7b880b55be557f3cc9973bc2e10d009391fa51cb"
       },
       {
         "path": "docs/DEVELOPMENT_TRAJECTORY.md",
@@ -700,11 +700,6 @@
         "path": "docs/ROADMAP.md",
         "before": "100644 blob 96cee3a8de01389159dd95f55a20068ce4d4495b",
         "after": "100644 blob e570e2b318e53f4d79cce8aa58a3f420e72a70ba"
-      },
-      {
-        "path": "project/PROMPT.md",
-        "before": "100644 blob be92cb1b94536d1ccfbc3d4762ecf1a52bb4b9b2",
-        "after": "100644 blob 4801e6c20932a999390228e4f5e5f6561dabfa0f"
       },
       {
         "path": "scripts/canonical-roadmap-check.mjs",
@@ -739,7 +734,7 @@
       {
         "path": "test/repository-simplification-contract.test.mjs",
         "before": "100644 blob 7b29a064c40f45fff8066d07250e58fe7b1441f6",
-        "after": "100644 blob ec705a184aaf9e1b6cdb43a3353a18b5f3860c2d"
+        "after": "100644 blob fb3d5b52b93e997b0391351e13c4eca84c94f030"
       },
       {
         "path": "test/roadmap-alignment.test.mjs",
@@ -777,6 +772,12 @@
         "counterexample": "Remove the active route or forge completion, then check a trusted fixture and retained historical dependencies.",
         "oracle": "test/roadmap-alignment.test.mjs and scripts/canonical-roadmap-mutants.mjs",
         "status": "NOT_RUN"
+      },
+      {
+        "hypothesis": "The prompt requires direct phase wording changes.",
+        "counterexample": "Native adaptive source pin and physical Host prompt oracle fail; existing AGENTS delegation suffices.",
+        "oracle": "GitHub Actions 48320551145; exact original prompt restored",
+        "status": "REFUTED"
       }
     ],
     "external": "BLOCKED_EXTERNAL",

@@ -6581,7 +6581,7 @@
         "path": "contracts/documentation-reader-dod.json",
         "baseline_blob_sha": "1f3b002850623a6ffd7561f7c8c90b96d4bb216a",
         "previous_active_blob_sha": "e98fd89c0ca656f9d4210b83aec69cbf8079aea6",
-        "allowed_blob_sha": "7e7ad2c043b26ba2d370776c4ff518a7f69b44be",
+        "allowed_blob_sha": "fdf66edeefb92c4e0b6c6771869912be04858ca6",
         "reason": "Exact F04 governance successor: stable operational route, historical gates retained, source-bound projection or native oracle."
       },
       {
@@ -6610,13 +6610,6 @@
         "baseline_blob_sha": "9a456b577a442d2d8b3952cc2c345dc790c0ea27",
         "previous_active_blob_sha": "96cee3a8de01389159dd95f55a20068ce4d4495b",
         "allowed_blob_sha": "e570e2b318e53f4d79cce8aa58a3f420e72a70ba",
-        "reason": "Exact F04 governance successor: stable operational route, historical gates retained, source-bound projection or native oracle."
-      },
-      {
-        "path": "project/PROMPT.md",
-        "baseline_blob_sha": "31707ebf44ea52d27b8f5e1bcc044c7b08ea79bf",
-        "previous_active_blob_sha": "be92cb1b94536d1ccfbc3d4762ecf1a52bb4b9b2",
-        "allowed_blob_sha": "4801e6c20932a999390228e4f5e5f6561dabfa0f",
         "reason": "Exact F04 governance successor: stable operational route, historical gates retained, source-bound projection or native oracle."
       },
       {
@@ -6665,7 +6658,7 @@
         "path": "test/repository-simplification-contract.test.mjs",
         "baseline_blob_sha": null,
         "previous_active_blob_sha": "7b29a064c40f45fff8066d07250e58fe7b1441f6",
-        "allowed_blob_sha": "ec705a184aaf9e1b6cdb43a3353a18b5f3860c2d",
+        "allowed_blob_sha": "fb3d5b52b93e997b0391351e13c4eca84c94f030",
         "reason": "Exact F04 governance successor: stable operational route, historical gates retained, source-bound projection or native oracle."
       },
       {
