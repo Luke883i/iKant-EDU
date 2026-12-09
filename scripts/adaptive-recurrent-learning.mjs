@@ -417,7 +417,7 @@ export function assessScopedConvergence(report){
  const out=(decision,reason)=>({decision,reason,authority:0,external:'BLOCKED_EXTERNAL'});
  if(!replayLearningHistory(report)||!['ikant-local-strategy-learning/2',QUALIFIED_SCHEMA].includes(report.schema))return out('REPLAN','INVALID_OR_UNSUPPORTED_HISTORY');
  if(report.unsafe.length)return out('REPLAN','SEMANTIC_VETO');
- const active=report.history.slice(report.history.findLastIndex(e=>e.type==='EPOCH')+1);
+ const active=report.history.slice(report.history.findLastIndex(e=>['EPOCH','COHORT_EPOCH','SELF_EPOCH','METHOD_EPOCH'].includes(e.type))+1);
  const rounds=active.filter(e=>e.type==='ROUND'),obs=active.filter(e=>e.type==='OBSERVATION');
  if(rounds.some(r=>obs.filter(o=>o.round===r.round).length!==r.plan.length))return out('REPLAN','UNFINISHED_PLAN');
  const tail=obs.slice(-4);

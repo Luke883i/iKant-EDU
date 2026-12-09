@@ -6707,7 +6707,7 @@
         "path": "contracts/documentation-reader-dod.json",
         "baseline_blob_sha": "1f3b002850623a6ffd7561f7c8c90b96d4bb216a",
         "previous_active_blob_sha": "fdf66edeefb92c4e0b6c6771869912be04858ca6",
-        "allowed_blob_sha": "6018f91c1706437b651c377f2c6f3c76934e6e99",
+        "allowed_blob_sha": "056b9ecaf868ddd66738e7471e084f30f4f303a9",
         "reason": "Bounded method effect, exact epoch transition, inherited governance and consumer qualification; no new authority."
       },
       {
@@ -6721,7 +6721,7 @@
         "path": "docs/COGNITIVE_RESPONSIBILITIES.md",
         "baseline_blob_sha": null,
         "previous_active_blob_sha": "13ee8ace2e7173743bdb13a09ee5ec9f1cd25f1f",
-        "allowed_blob_sha": "f5f7b904e182ccd1224c7a6e95c68461276e3067",
+        "allowed_blob_sha": "7dd89d023ded55746e3b164ef22316dca32b1462",
         "reason": "Bounded method effect, exact epoch transition, inherited governance and consumer qualification; no new authority."
       },
       {
@@ -6742,7 +6742,7 @@
         "path": "scripts/adaptive-recurrent-learning.mjs",
         "baseline_blob_sha": null,
         "previous_active_blob_sha": "5ece82f2b412f5238649bbb688c63064676512fb",
-        "allowed_blob_sha": "62006ace86f04cc214a67fb88ead9227087afcc7",
+        "allowed_blob_sha": "ee9157e280a873417990d70f5fb644758bd40966",
         "reason": "Bounded method effect, exact epoch transition, inherited governance and consumer qualification; no new authority."
       },
       {
@@ -6798,7 +6798,7 @@
         "path": "test/adaptive-recurrent-learning.test.mjs",
         "baseline_blob_sha": null,
         "previous_active_blob_sha": "60a798e38c68a377eb6a274ac0da36cbc6b5d9c0",
-        "allowed_blob_sha": "2a3ed10093bb5200e0e1b39c113da71ff046d474",
+        "allowed_blob_sha": "de777e2a0deb34cf75dba835da29472bdec25f20",
         "reason": "Bounded method effect, exact epoch transition, inherited governance and consumer qualification; no new authority."
       },
       {
@@ -6861,7 +6861,7 @@
         "path": "test/repository-simplification-contract.test.mjs",
         "baseline_blob_sha": null,
         "previous_active_blob_sha": "fb3d5b52b93e997b0391351e13c4eca84c94f030",
-        "allowed_blob_sha": "ae583ad0371e717a9a3c6df38635951f2fc81660",
+        "allowed_blob_sha": "95bc7a007a22f6309aaf4e10380b49e51384cd85",
         "reason": "Bounded method effect, exact epoch transition, inherited governance and consumer qualification; no new authority."
       },
       {

@@ -4,10 +4,10 @@
   "files": 509,
   "phase_names": 185,
   "edges": 4363,
-  "named_symbols": 1598,
+  "named_symbols": 1599,
   "dynamic_unknowns": 55,
-  "census_sha256": "78e891f93ab162f140fbf44173b9a825d56bd87666ab26f0ae403c8a0c312f25",
-  "strategy_sha256": "313e5b3897aa27e91e3e04a17f46b4ced73d0f56cf12f306c81ee07d2940e4b6",
+  "census_sha256": "ecf3df8870cd235ad9e60451fc07fcae48e31518313dc8612901b34462ef6b01",
+  "strategy_sha256": "55328ddb2da107b4f51b7e7e8863aa020b224340780cae1103f0320ec97519c1",
   "generation": "node scripts/architecture-census.mjs --check; ARCH_CENSUS_OUTPUT_DIR=/private/output node scripts/architecture-census.mjs --check",
   "external": "BLOCKED_EXTERNAL"
 }

@@ -448,7 +448,7 @@
       {
         "path": "contracts/documentation-reader-dod.json",
         "before": "100644 blob fdf66edeefb92c4e0b6c6771869912be04858ca6",
-        "after": "100644 blob 6018f91c1706437b651c377f2c6f3c76934e6e99"
+        "after": "100644 blob 056b9ecaf868ddd66738e7471e084f30f4f303a9"
       },
       {
         "path": "contracts/knowledge-triangle.json",
@@ -458,12 +458,12 @@
       {
         "path": "contracts/repository-simplification-decisions.json",
         "before": "100644 blob f993d83031e277805aef9f3a7af420fb0962a37c",
-        "after": "100644 blob 5d0bba0700ef4895a30a9d89d311ba573703584c"
+        "after": "100644 blob e75ae765898fdeb93b3c5c3a174d14ced9cab998"
       },
       {
         "path": "docs/COGNITIVE_RESPONSIBILITIES.md",
         "before": "100644 blob 13ee8ace2e7173743bdb13a09ee5ec9f1cd25f1f",
-        "after": "100644 blob f5f7b904e182ccd1224c7a6e95c68461276e3067"
+        "after": "100644 blob 7dd89d023ded55746e3b164ef22316dca32b1462"
       },
       {
         "path": "docs/ROADMAP.md",
@@ -478,7 +478,7 @@
       {
         "path": "scripts/adaptive-recurrent-learning.mjs",
         "before": "100644 blob 5ece82f2b412f5238649bbb688c63064676512fb",
-        "after": "100644 blob 62006ace86f04cc214a67fb88ead9227087afcc7"
+        "after": "100644 blob ee9157e280a873417990d70f5fb644758bd40966"
       },
       {
         "path": "scripts/canonical-roadmap-mutants.mjs",
@@ -518,7 +518,7 @@
       {
         "path": "test/adaptive-recurrent-learning.test.mjs",
         "before": "100644 blob 60a798e38c68a377eb6a274ac0da36cbc6b5d9c0",
-        "after": "100644 blob 2a3ed10093bb5200e0e1b39c113da71ff046d474"
+        "after": "100644 blob de777e2a0deb34cf75dba835da29472bdec25f20"
       },
       {
         "path": "test/adaptive-strategy.test.mjs",
@@ -563,7 +563,7 @@
       {
         "path": "test/repository-simplification-contract.test.mjs",
         "before": "100644 blob fb3d5b52b93e997b0391351e13c4eca84c94f030",
-        "after": "100644 blob ae583ad0371e717a9a3c6df38635951f2fc81660"
+        "after": "100644 blob 95bc7a007a22f6309aaf4e10380b49e51384cd85"
       },
       {
         "path": "test/roadmap-alignment.test.mjs",
@@ -585,7 +585,7 @@
     "decision": "ADVANCE",
     "intent": "Close the reviewed F04 governance phase and qualify a bounded method effect and explicit source epoch without promoting unqualified learning.",
     "before_assessment": "F04 merged with successful CI; detached arithmetic candidate failed SOURCE_DRIFT on changed core.",
-    "after_assessment": "Local exact-tree fixture: method and explicit migration exercised; history retained, positive credit reset, veto retained, neutral control survives. Authentic historical checkout CI pending.",
+    "after_assessment": "Exact local fixture: epoch-local stop repaired; typed local transfer ties COMPLETE. Historical 122-merge inventory added for authentic CI; causal coverage, integral economy and final successor assurance remain open.",
     "next_action": "Qualify exact candidate on authentic native CI, then continue F05.01 causal inventory; F05.03-06 and independent acceptance remain open.",
     "rollback": "Revert candidate source changes together; quiesce local workers and restore only matching predecessor checkpoints. Never restore revoked authority.",
     "falsifiers": [
@@ -617,6 +617,18 @@
         "hypothesis": "The original method epoch is consumed by every inherited verifier.",
         "counterexample": "PR129 runs 48340856510 and 48340840866 failed on stale adaptive pins and frontier_direct anchor.",
         "oracle": "test/adaptive-strategy.test.mjs; test/adaptive-utility-measurement.test.mjs; test/falsify.mjs",
+        "status": "REFUTED"
+      },
+      {
+        "hypothesis": "A migrated qualified checkpoint can safely retain the previous stop recommendation.",
+        "counterexample": "Six native predecessor observations reach STOP_SCOPED; migration resets credit but originally retained STOP_SCOPED. Fresh observations are required.",
+        "oracle": "test/adaptive-recurrent-learning.test.mjs F05 settlement requires fresh observations after method epoch",
+        "status": "REFUTED"
+      },
+      {
+        "hypothesis": "Typed transfer of a locally qualified strategy is necessarily incremental product value.",
+        "counterexample": "Two held-out typed graphs: selected local proof equals COMPLETE, while the reduced profile misses the proof; worker lifecycle cost is measured.",
+        "oracle": "test/adaptive-recurrent-learning.test.mjs F05 typed transfer contrasts granted local adaptation with ordinary COMPLETE",
         "status": "REFUTED"
       }
     ],

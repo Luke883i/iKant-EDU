@@ -1646,3 +1646,19 @@ test('F04 source successor is exact and cannot waive independent release',()=>{
  for(const path of ['src/store.mjs','src/session-chat.mjs','src/server.mjs','src/decision-control-admission.mjs','ontology.json'])assert.equal(gitBlob(readFileSync(join(ROOT,path))),auditGit('rev-parse',t.source_base_sha+':'+path).trim(),path);
  assert.deepEqual(validate(m),[]);
  });
+
+// Extend the frozen PR107 lineage through the exact merged F04 base. Path
+// dispositions are evidence of source history, never causal proof by fiat.
+test('F05 historical inventory covers all merged first-parent successors without promoting causal debt',()=>{
+ const road=JSON.parse(read('contracts/canonical-roadmap.json')),q=road.roadmap_alignment.convergence.integration_qualification,base='a4220342d9d841fa7c08e45fa7521c7a49772e0d';
+ const successors=['65841e251dea440f481915f8956d447b2f93b2d5','e3cc3bcadcc81fa0a49765c28bb21ba71a2c60a6','395c4a807e15a895cc16ed2b5cd49356bb06d528','0468f34756d6b9c6e75c5ab8abca0da381914c87','f23e4fef39ef19f4eb2d8801cc3630466da4dfb0','b7fb2711973419c7a42efcf825734f05cecda48e','4ecd016a35673c9f980b555dfe7625930ba0516d','a064788f18d8dfd04980220c4436a7900d35395d','a6720c45173ab56e671f49d7069e0e395c819a4d','6a5020cf7e8f25a67c856be89d8d6ee9e7ac0d7a','5691c318f93ca48e48ac8543111d91680c01be18','eb5c64a4317c0e8f5d89cd960f5813a5e3633bd7','5dc811d0359562e5d5f1f69ccec754f20087f192','9c88043cf67dc6d78f19345ec3813f2cf0106781','2299a055d64be5c975485f67874cad0281b415ef','a4549e050aca55c3ee508561b1de910785fc0688','6d876c9f1ecbc19eae2a19791a73e8be1c7baaac','fba85cfe0bf712f50980d1e3be302b6c345e85b2','e615f0f276755a0283d3a08364c299d88697d945','c6c56fdc6ba239c96f1c33f10703f6506ef529ad',base];
+ const records=auditGit('log','--first-parent','--format=%H%x00%P%x00%s',base).trimEnd().split('\n').map(l=>l.split('\0')),expected=[...q.merge_inventory.groups.flatMap(x=>x.prs),107,...Array.from({length:21},(_,i)=>108+i)];
+ assert.deepEqual(fullMergeHistoryErrors(records,expected,base),[]);assert.equal(records.length,123);assert.deepEqual(records.slice(0,21).map(r=>r[0]),[...successors].reverse());assert.equal(records[21][0],q.semantic_audit.base);
+ const current=new Map(auditGit('ls-tree','-r','-z',base).split('\0').filter(Boolean).map(row=>{const i=row.indexOf('\t');return [row.slice(i+1),row.slice(0,i)];})),counts={merges:0,transitions:0,sameBlob:0,successorReview:0,absent:0};
+ for(const [sha,parents] of records.slice(0,-1)){
+  const delta=auditGit('diff-tree','--no-commit-id','-r','--raw','--no-abbrev','--no-renames','-z',parents.split(' ')[0],sha).split('\0').filter(Boolean);assert.ok(delta.length>0&&delta.length%2===0,sha);const paths=new Set();counts.merges++;
+  for(let i=0;i<delta.length;i+=2){const m=/^:(\d{6}) (\d{6}) ([0-9a-f]{40}) ([0-9a-f]{40}) ([ADMT])$/.exec(delta[i]),path=delta[i+1];assert.ok(m&&!paths.has(path),sha+':'+path);paths.add(path);counts.transitions++;const active=current.get(path);if(!active)counts.absent++;else if(active.endsWith(' '+m[4]))counts.sameBlob++;else counts.successorReview++;}
+ }
+ assert.equal(counts.merges,122);assert.equal(counts.transitions,counts.sameBlob+counts.successorReview+counts.absent);assert.equal(q.leaves.find(x=>x.id==='A01').status,'OPEN');assert.equal(q.semantic_audit.leaves.find(x=>x.id==='R09').status,'OPEN');
+ console.log('F05_HISTORY_SOURCE_ONLY '+JSON.stringify(counts));
+});
