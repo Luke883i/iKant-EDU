@@ -357,3 +357,39 @@ test('boundary pressure constrains expression, not the requested method',()=>sco
 }));
 
 }
+
+// Exact local counterexample or proof; no open-language truth or authority.
+test('F05 scoped arithmetic method delivers witnesses and retains provider boundary',()=>withMode('COMPLETE',async()=>{
+ let calls=0;const provider=async()=>{calls++;return 'The provider fixture has no arithmetic result.';};
+ for(const a of [1,2,3,7,18,42,999999])for(const b of [1,2,3,5,11,999999])for(const it of [false,true]){
+  const text=it?`Contesta questa premessa: ogni multiplo di ${a} è divisibile per ${b}.`:`Challenge this premise: every multiple of ${a} is divisible by ${b}.`;
+  const state=initialState(),before=JSON.stringify(state),r=await turn(state,text,{provider});
+  const rem=Number(BigInt(a)-BigInt(b)*(BigInt(a)/BigInt(b))),w=r.result.reflection.counterexample;
+  assert.ok(w,"missing arithmetic witness record");assert.equal(w.remainder,rem);assert.equal(w.witness,rem?a:null);assert.equal(w.authority,0);assert.equal(w.world_truth_attested,false);
+  assert.match(r.result.answer,rem?(it?/^Controesempio:/:/^Counterexample:/):(it?/non esiste un controesempio/:/no counterexample/));
+  assert.equal(r.result.provider_executed,false);assert.equal(r.result.receipt.provider_invoked,false);assert.equal(r.result.permissions.external_execution,false);assert.equal(JSON.stringify(state),before);
+  const forged=structuredClone(r);forged.result.answer+=' forged';assert.equal(verifyLocalTurnReceipt({...forged,text}),false);
+ }
+ assert.equal(calls,0);
+ const q='Challenge this premise: every multiple of 3 is divisible by 2.';
+ for(const text of ['Do not '+q,'"'+q+'"',q+' Only translate it.',q.replace('3','0'),q.replace('2.','0.'),q.replace('3','1000000'),q.replace('3','3.5'),q.replace('3','03')]){
+  const r=await turn(null,text,{provider});assert.equal(r.result.reflection.counterexample,undefined);assert.equal(r.result.provider_executed,true);assert.equal(r.result.answer,'The provider fixture has no arithmetic result.');
+ }
+ assert.equal(calls,8);
+ const prior=await turn(null,'Explain this concept.');const feedback=await turn(prior.state,q,{provider,feedback:{turn:prior.result.turn,correct:false}});assert.equal(feedback.result.provider_executed,true);assert.equal(calls,9);
+}));
+test('F05 arithmetic method rollback retains the legacy provider path',()=>withMode('LEGACY',async()=>{
+ const text='Challenge this premise: every multiple of 3 is divisible by 2.';let calls=0;
+ const r=await turn(null,text,{provider:async()=>{calls++;return 'Legacy provider answer.';}});assert.equal(calls,1);assert.equal(r.result.reflection.counterexample,undefined);assert.equal(r.result.answer,'Legacy provider answer.');
+}));
+test('F05 actual local chat and MCP deliver the same arithmetic witness and receipt',async t=>{
+ t.mock.timers.enable({apis:['Date'],now:new Date(now)});
+ await withMode('COMPLETE',async()=>{
+  const v=new StateVault({dbPath:':memory:'}),w=new StateVault({dbPath:':memory:'});
+  const h=createSessionChatRuntime({vault:v,principal:'local'}),m=createMcpRuntime({vault:w,principal:'local'});
+  try{const args={session:'f05-method',requestId:'q1',text:'Challenge this premise: every multiple of 3 is divisible by 2.'};const a=await h.turn(args),rpc=await m.handle({jsonrpc:'2.0',id:1,method:'tools/call',params:{name:'ikant_turn',arguments:args}});assert.ok(!rpc.error,JSON.stringify(rpc.error));const b=rpc.result.structuredContent;
+   assert.match(a.answer,/^Counterexample: 3/);assert.equal(a.answer,b.answer);assert.deepEqual(a.receipt,b.receipt);assert.equal(a.oneshell.slots.A,a.answer);assert.equal(b.oneshell.slots.A,b.answer);assert.deepEqual(v.load('local',args.session),w.load('local',args.session));
+   assert.equal((await h.turn(args)).status,'ALREADY_APPLIED');assert.equal((await m.callTool('ikant_turn',args)).status,'ALREADY_APPLIED');
+  }finally{v.close();w.close();}
+ });
+});
