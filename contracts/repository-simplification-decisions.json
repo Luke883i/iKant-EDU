@@ -6186,6 +6186,13 @@
         "reason": "Bounded constitutional successor and exact dependent source qualification."
       },
       {
+        "path": "scripts/m1-parity-mutants.mjs",
+        "baseline_blob_sha": "ebcbc25347c67de18fee0c634a7dec0d2d735781",
+        "previous_active_blob_sha": "ebcbc25347c67de18fee0c634a7dec0d2d735781",
+        "allowed_blob_sha": "026672d9042936ee466b187f9d3223f4118201ac",
+        "reason": "Rebind the durable refresh lesion to the active read boundary; preserve the M1 R7 cross-adapter exactly-once oracle."
+      },
+      {
         "path": "src/cognitive-backlog.mjs",
         "baseline_blob_sha": "59f28900a594336979bb104b1faad8d34230c9da",
         "previous_active_blob_sha": "8e105c397bc4bcfc5514a6629d3f5babe5d4134e",
@@ -6266,7 +6273,7 @@
         "path": "test/repository-simplification-contract.test.mjs",
         "baseline_blob_sha": null,
         "previous_active_blob_sha": "83d9910367fcca47da8493cafd2810776959c90d",
-        "allowed_blob_sha": "e7566109f8417fadf2077f09ca807c3c308372c2",
+        "allowed_blob_sha": "8e2672b7078475bcebb9583aa64d0807c0d519c7",
         "reason": "Bounded constitutional successor and exact dependent source qualification."
       },
       {
