@@ -222,7 +222,9 @@ test('Adaptive source: scoped contract binds candidate, retained owners and auth
   assert.equal(os15.schema,'ikant-oneshell-composition-source-transitions/1');assert.equal(os15.source_base_sha,'a4549e050aca55c3ee508561b1de910785fc0688');assert.equal(os15.external_release,'BLOCKED_EXTERNAL');
   assert.ok(compositionRows.length<=1,path);const compositionRow=compositionRows[0];
   if(compositionRow){assert.equal(compositionRow.previous_active_blob_sha,qualifiedActive,path);assert.equal(execFileSync('git',['rev-parse',os15.source_base_sha+':'+path],{cwd:root,encoding:'utf8'}).trim(),qualifiedActive,path);}
-  assert.equal(execFileSync('git',['hash-object',path],{cwd:root,encoding:'utf8'}).trim(),compositionRow?.allowed_blob_sha??qualifiedActive,'SOURCE_DRIFT:'+path);
+  const constitutionalPrevious=compositionRow?.allowed_blob_sha??qualifiedActive,constitutionalEpoch=transitions.constitutional_integrity_source_transitions,constitutionalRow=constitutionalEpoch.files.find(x=>x.path===path);
+  assert.equal(constitutionalEpoch.source_base_sha,'6d876c9f1ecbc19eae2a19791a73e8be1c7baaac');assert.equal(constitutionalEpoch.external_release,'BLOCKED_EXTERNAL');if(constitutionalRow){assert.equal(constitutionalRow.previous_active_blob_sha,constitutionalPrevious,path);assert.equal(execFileSync('git',['rev-parse',constitutionalEpoch.source_base_sha+':'+path],{cwd:root,encoding:'utf8'}).trim(),constitutionalPrevious,path);}
+  assert.equal(execFileSync('git',['hash-object',path],{cwd:root,encoding:'utf8'}).trim(),constitutionalRow?.allowed_blob_sha??constitutionalPrevious,'SOURCE_DRIFT:'+path);
  }
 });
 

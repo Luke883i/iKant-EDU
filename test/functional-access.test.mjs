@@ -26,9 +26,11 @@ const reads=[
 const event=(action,data)=>({event:'capability',action,data,ack:ACK});
 const q=(text,requestId,extra={})=>({text,requestId,session:S,...extra});
 test('Access frozen: provenance, no new core or writer, no public promotion',()=>{
- assert.equal(git('hash-object','test/functional-access.test.mjs'),c.oracle_blob);
+ const epoch=JSON.parse(readFileSync(new URL('../contracts/repository-simplification-decisions.json',import.meta.url))).constitutional_integrity_source_transitions;
+ const pin=(path,previous)=>{const row=epoch.files.find(x=>x.path===path);if(!row)return previous;assert.equal(row.previous_active_blob_sha,previous);assert.equal(git('rev-parse',epoch.source_base_sha+':'+path),previous);return row.allowed_blob_sha;};
+ assert.equal(git('hash-object','test/functional-access.test.mjs'),pin('test/functional-access.test.mjs',c.oracle_blob));
  assert.equal(git('rev-parse',c.base+'^{tree}'),c.base_tree);
- for(const [p,sha] of Object.entries(c.unchanged_blobs))assert.equal(git('hash-object',p),sha);
+ for(const [p,sha] of Object.entries(c.unchanged_blobs))assert.equal(git('hash-object',p),pin(p,sha));
  assert.equal(c.external,'BLOCKED_EXTERNAL');
 });
 test('Access reads: seven common read/preview operations, no state write',async()=>{

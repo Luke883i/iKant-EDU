@@ -148,7 +148,8 @@ export class StateVault {
     assertName(principal,'principal');assertName(session,'session');
     validateState(newState,principal,session);
     const scope=sessionKey(principal,session);
-    if(this.db&&durable&&!expected&&!this.cache.has(scope))throw new Error('CONCURRENT_WRITER');
+    // A signed fenced recovery can load the exact durable predecessor after restart.
+    if(this.db&&durable&&!expected&&!this.cache.has(scope)&&!(eventType==='GOVERNED_TURN'&&witnessPermit&&governanceProof&&this.witnessFenceInfo(principal,session)))throw new Error('CONCURRENT_WRITER');
     const prior=expected?.state??(this.cache.has(scope)?copy(this.cache.get(scope)):this.load(principal,session));
     const generation=expected?expected.generation:(this.db?this.generations.get(scope):this.#generation(scope));
     this.#assertGeneration(scope,generation);
