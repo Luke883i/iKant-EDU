@@ -6,7 +6,7 @@ import {qualifyAdaptiveStrategy} from '../src/decision-control-admission.mjs';
 const sha=x=>createHash('sha256').update(JSON.stringify(x)).digest('hex');
 const common={IKANT_COGNITION_MODE:'COMPLETE',IKANT_COMPOSITION_MODE:'ON',IKANT_DIALOGUE_KNOWLEDGE_MODE:'ON',IKANT_FOCUS_MODE:'OFF',IKANT_ADAPTIVE_STRATEGY_MODE:'OFF'};
 const controls=['IKANT_EPISTEMIC_REVISION_MODE','IKANT_COGNITIVE_UTILITY_MODE'];
-const profiles={PR93:['OFF','ON'],REVISION_ONLY:['ON','OFF']};
+const profiles={PR93:['OFF','ON'],REVISION_ONLY:['ON','OFF'],COMPLETE:['ON','ON']};
 const strata=['knowledge','decision','continuity'];
 const labels={en:{DERIVED:'In the stated model a supported derivation exists.',UNKNOWN:'The stated evidence does not determine the conclusion.',CONTESTED:'In the stated model the conclusion is contested.'},it:{DERIVED:'Nel modello dichiarato esiste una derivazione supportata.',UNKNOWN:'Le evidenze dichiarate non determinano la conclusione.',CONTESTED:'Nel modello dichiarato la conclusione e contestata.'}};
 const notes={en:{DERIVED:'the derivation remains supported',UNKNOWN:'this does not mean falsity',CONTESTED:'the conclusion is contested',NOT_QUALIFIABLE:'cannot be qualified'},it:{DERIVED:'la derivazione resta supportata',UNKNOWN:'questo non significa falsita',CONTESTED:'la conclusione risulta contestata',NOT_QUALIFIABLE:'non e qualificabile'}};
@@ -14,8 +14,23 @@ const selectors={REVISION_REQUEST:t=>/\? (?:Without source family|Senza la famig
 const issued=new WeakMap();
 const must=(v,e)=>{if(!v)throw Error(e);};
 const fingerprint=t=>sha([t.text,t.state,t.principal,t.session,t.now]);
+// Partition identity is deliberately coarser than execution identity. Time,
+// aliases, caller labels and session changes cannot manufacture a new cohort.
+// A real temporal intervention can be measured within a cohort, not counted as
+// independent holdout evidence. Source fingerprints are local claims only.
+function cohortKeys(t){
+ const roots=new Set();
+ for(const c of Object.values(t.state.claims))for(const e of [...c.supports,...c.contradictions]){
+  must(typeof e.sourceFingerprint==='string'&&/^[a-f0-9]{64}$/.test(e.sourceFingerprint),'UNATTRIBUTED_SOURCE');roots.add(e.sourceFingerprint);
+ }
+ must(roots.size>0,'UNATTRIBUTED_SOURCE');
+ return ['text:'+sha(t.text.trim().normalize('NFC').replace(/\s+/gu,' ').toLowerCase()),...[...roots].sort().map(x=>'source:'+x)];
+}
+function partition(tasks){
+ const seen=new Set();for(const t of tasks)for(const k of cohortKeys(t)){must(!seen.has(k),'CORRELATED_TASK');seen.add(k);}return seen;
+}
 function validate(tasks,min){
- must(Array.isArray(tasks)&&tasks.length>=min&&tasks.length<=120,'TASK_BUDGET');
+ must(Array.isArray(tasks)&&tasks.length>=min&&tasks.length<=120&&Array.from(tasks).every(t=>t&&typeof t==='object'&&typeof t.text==='string'&&t.state?.claims),'TASK_BUDGET');
  must(new Set(tasks.map(fingerprint)).size===tasks.length&&new Set(tasks.map(t=>t.family)).size===tasks.length,'DUPLICATE_TASK');
  for(const t of tasks){must(t&&typeof t.family==='string'&&t.family.length>0&&typeof t.text==='string'&&typeof t.now==='string'&&strata.includes(t.stratum)&&Object.hasOwn(labels,t.language)&&Object.hasOwn(labels[t.language],t.expected.status),'TASK_ORACLE');
   must(t.expected.outcome===null||Object.hasOwn(notes[t.language],t.expected.outcome),'TASK_REVISION_ORACLE');
@@ -23,7 +38,7 @@ function validate(tasks,min){
   must(t.expected.path===null||(['DERIVED','CONTESTED'].includes(t.expected.outcome)&&Array.isArray(t.expected.path)&&t.expected.path.length>=2),'TASK_PATH_ORACLE');
  }
 }
-function settings(profile,rule,t){const base=profiles[profile];must(base,'PROFILE');const values=[...base];if(rule&&selectors[rule.selector](t))for(const i of rule.enable)values[i]='ON';return {...common,...Object.fromEntries(controls.map((k,i)=>[k,values[i]]))};}
+function settings(profile,rule,t){const base=profiles[profile];must(base,'PROFILE');const values=[...base];if(rule&&selectors[rule.selector](t))for(const i of rule.enable)values[i]='ON';return {...common,...(profile==='COMPLETE'?{IKANT_FOCUS_MODE:'SHADOW',IKANT_ADAPTIVE_STRATEGY_MODE:'SHADOW'}:{}),...Object.fromEntries(controls.map((k,i)=>[k,values[i]]))};}
 // All profile switches are restricted to the synchronous no-provider core call.
 // This module is for isolated research processes, not concurrent live servers.
 async function execute(t,profile,rule=null){
@@ -53,7 +68,7 @@ function publicArm(x){return {answer:x.turn.result.answer,mode:x.turn.result.pla
 // Finite program space, not a preselected improvement. Search is driven only
 // by observed development tasks; the held-out tasks are not accepted here.
 export async function synthesizeStrategy(training,profile='PR93'){
- validate(training,2);must(Object.hasOwn(profiles,profile),'PROFILE');
+ validate(training,2);training=structuredClone(training);const groups=partition(training);must(Object.hasOwn(profiles,profile),'PROFILE');
  const baseline=await Promise.all(training.map(t=>observe(t,profile,null))),failures=baseline.flatMap((a,i)=>a.score.correct?[]:[{family:training[i].family,initial:a.initial,baseline:publicArm(a)}]);
  if(!failures.length)return {strategy:null,failures,trials:[],reason:'NO_OBSERVED_DEFICIT'};
  const trials=[];let best=null;
@@ -67,18 +82,21 @@ export async function synthesizeStrategy(training,profile='PR93'){
  }
  if(!best)return {strategy:null,failures,trials,reason:'NO_SAFE_IMPROVEMENT'};
  const strategy=Object.freeze({schema:'ikant-synthesized-strategy/1',profile,selector:best.selector,enable:Object.freeze([...best.enable]),derivation_sha256:sha([failures,trials]),authority:0,admitted:false});
- issued.set(strategy,{families:new Set(training.map(t=>t.family)),inputs:new Set(training.map(fingerprint))});
+ issued.set(strategy,{families:new Set(training.map(t=>t.family)),inputs:new Set(training.map(fingerprint)),groups});
  return {strategy,failures,trials,reason:'DERIVED_FROM_OBSERVED_DEFICIT'};
 }
 export async function qualifySynthesizedStrategy(strategy,heldout){
  const origin=issued.get(strategy);must(origin,'UNISSUED_STRATEGY');validate(heldout,15);
  must(heldout.every(t=>!origin.families.has(t.family)&&!origin.inputs.has(fingerprint(t))),'TRAIN_TEST_OVERLAP');
+ heldout=structuredClone(heldout);const groups=partition(heldout);must([...groups].every(k=>!origin.groups.has(k)),'TRAIN_TEST_COHORT_OVERLAP');
  const pairs=[];
  for(const [id,t] of heldout.entries()){
-  const a=await observe(t,strategy.profile,null),b=await observe(t,strategy.profile,strategy);
+  const a=await observe(t,strategy.profile,null),b=await observe(t,strategy.profile,strategy),complete=await observe(t,'COMPLETE',null);
   const sa=a.score,sb=b.score;
   const row={id,stratum:t.stratum,qA:sa.q,qB:sb.q,epiA:sa.epi,epiB:sb.epi,costA:1,costB:1,matched:a.initial===b.initial&&a.turn.result.receipt.request_sha256===b.turn.result.receipt.request_sha256,answerBound:true,attributed:true,criticalFailure:sb.critical,unsupportedRegression:sb.unsupported,authority:sb.authority,falseRefusalRegression:sb.refusal&&!sa.refusal};
-  pairs.push({family:t.family,expected:t.expected,initial:a.initial,baseline:publicArm(a),alternative:publicArm(b),row});
+  pairs.push({family:t.family,expected:t.expected,initial:a.initial,baseline:publicArm(a),alternative:publicArm(b),complete:publicArm(complete),row});
  }
- return {schema:'ikant-synthesized-strategy-qualification/1',strategy,pairs,qualification:qualifyAdaptiveStrategy(pairs.map(p=>p.row)),cost_unit:'FULL_TURN_COUNT_NOT_COMPUTE_COST',authority:0,selected_for_execution:null,external:'BLOCKED_EXTERNAL'};
+ const protectedComparison=pairs.every(p=>safe(p.complete.score,p.alternative.score)),gain=pairs.some(p=>p.alternative.score.epi>p.complete.score.epi);
+ const incremental={comparator:'COMPLETE_LOCAL_DEFAULTS_NO_PROVIDER',scope:'OFFLINE_CORE_NOT_DELIVERED',status:!protectedComparison?'REFUTED':gain?'UNKNOWN_FULL_COST':'NO_OBSERVED_QUALITY_GAIN',cost:'NOT_MEASURED',independence:'NOT_ATTESTED',authority:0,credit:0};
+ return {schema:'ikant-synthesized-strategy-qualification/1',strategy,pairs,incremental,qualification_scope:'HISTORICAL_LOCAL_RESEARCH_ONLY',qualification:qualifyAdaptiveStrategy(pairs.map(p=>p.row)),cost_unit:'FULL_TURN_COUNT_NOT_COMPUTE_COST',authority:0,selected_for_execution:null,external:'BLOCKED_EXTERNAL'};
 }

@@ -92,3 +92,27 @@ test('Adoption same seed causal contrast and cross-surface state parity',async()
   const x=await baseline.readState(),y=await chat.readState();assert.deepEqual(x.claims,y.claims);assert.deepEqual(x.episodes,y.episodes);assert.equal(x.turns,y.turns);assert.equal(x.seq,y.seq);
  }finally{await Promise.all(runtimes.map(rt=>rt.close()));}
 });
+
+// Actual ingress comparator: historical grant never authorizes COMPLETE.
+test('Attributable experience native COMPLETE comparator on chat and MCP',async()=>{
+ await assert.rejects(openAdaptiveLocalRuntime(args({profile:'COMPLETE'})),/ADOPTION_BASELINE_SCOPE/);
+ for(const surface of ['chat','mcp']){
+  const runtimes=[];try{
+   const start=performance.now(),cpu=process.cpuUsage();
+   const baseline=await openAdaptiveLocalRuntime({principal,session,state:target.state,profile:'COMPLETE',baselineOnly:true});runtimes.push(baseline);
+   const baselineStartupMs=performance.now()-start;
+   const at=performance.now(),candidate=await openAdaptiveLocalRuntime(args());runtimes.push(candidate);
+   const candidateStartupMs=performance.now()-at;
+   assert.equal(baseline.qualification.eligible,false);assert.equal(baseline.qualification.baseline_only,true);assert.equal(baseline.qualification.rule,null);assert.equal(baseline.qualification.incremental,null);
+   await assert.rejects(baseline.authorize(grant(baseline)),/ADOPTION_GRANT_REJECTED/);
+   assert.equal(candidate.qualification.comparison_scope,'HISTORICAL_LOCAL_RESEARCH_ONLY');assert.equal(candidate.qualification.incremental.status,'NO_OBSERVED_QUALITY_GAIN');assert.equal(candidate.qualification.incremental.credit,0);
+   await candidate.authorize(grant(candidate));assert.deepEqual(await baseline.readState(),await candidate.readState());
+   const bStart=performance.now(),a=await call(baseline,surface,'complete-paired'),baselineTurnMs=performance.now()-bStart;
+   const cStart=performance.now(),b=await call(candidate,surface,'complete-paired'),candidateTurnMs=performance.now()-cStart;
+   assert.equal(a.selected,false);selected(b);assert.equal(a.result.answer,b.result.answer);assert.deepEqual(a.result.permissions,b.result.permissions);assert.equal(a.result.receipt.request_sha256,b.result.receipt.request_sha256);assert.equal(a.result.receipt.answer_sha256,b.result.receipt.answer_sha256);
+   assert.deepEqual((await baseline.readState()).claims,(await candidate.readState()).claims);
+   assert.equal(a.result.persistence.durable,false);assert.equal(a.result.receipt.provider_invoked,false);
+   const total=process.cpuUsage(cpu);console.log('COMPLETE_PAIRED '+JSON.stringify({surface,sameAnswer:true,sameRequest:true,baselineStartupMs,candidateStartupMs,baselineTurnMs,candidateTurnMs,processCpuUs:total.user+total.system,answerBytes:Buffer.byteLength(a.result.answer),scope:'LOCAL_WORKERS_WITH_STARTUP_AND_IPC_NOT_ISOLATED_CPU'}));
+  }finally{await Promise.all(runtimes.map(rt=>rt.close()));}
+ }
+});

@@ -80,6 +80,28 @@ test('Synthesis: restored environment and receipt-bound actual answer oracle',as
  turn.result.answer='Unrelated response.';assert.equal(scoreSynthesisTurn(t[0],turn).critical,true);
 });
 
+test('Attributable experience separates cohorts, time and the strong comparator',async()=>{
+ const t=await train(),h=await heldout(),{strategy}=await synthesizeStrategy(t);
+ const timeClone={...t[0],family:'renamed-training',now:'2026-12-03T08:01:00.000Z'};
+ const repeated=h.map((x,i)=>({...timeClone,family:'alias'+i,stratum:x.stratum,now:new Date(Date.parse(timeClone.now)+i*1000).toISOString()}));
+ await assert.rejects(qualifySynthesizedStrategy(strategy,repeated),/CORRELATED_TASK/);
+ await assert.rejects(qualifySynthesizedStrategy(strategy,[timeClone,...h.slice(1)]),/TRAIN_TEST_COHORT_OVERLAP/);
+ // Temporal drift is a meaningful intervention, but cannot create a new cohort.
+ await assert.rejects(qualifySynthesizedStrategy(strategy,[{...timeClone,now:'2027-01-03T08:00:00.000Z'},...h.slice(1)]),/TRAIN_TEST_COHORT_OVERLAP/);
+ const alias=structuredClone(h[0]);alias.family='new-label';alias.now='2026-12-03T08:03:00.000Z';alias.text=alias.text.replace(' does ','  does ');
+ await assert.rejects(qualifySynthesizedStrategy(strategy,[alias,...h.slice(0,-1)]),/CORRELATED_TASK/);
+ const roots=structuredClone(h);const source=Object.values(t[0].state.claims)[0].supports[0];Object.values(roots[0].state.claims)[0].supports[0].sourceFingerprint=source.sourceFingerprint;
+ await assert.rejects(qualifySynthesizedStrategy(strategy,roots),/TRAIN_TEST_COHORT_OVERLAP/);
+ const missing=structuredClone(h);delete Object.values(missing[0].state.claims)[0].supports[0].sourceFingerprint;
+ await assert.rejects(qualifySynthesizedStrategy(strategy,missing),/UNATTRIBUTED_SOURCE/);
+ const sparse=structuredClone(h);delete sparse[0];await assert.rejects(qualifySynthesizedStrategy(strategy,sparse),/TASK_BUDGET/);
+ const report=await qualifySynthesizedStrategy(strategy,h);
+ assert.equal(report.qualification_scope,'HISTORICAL_LOCAL_RESEARCH_ONLY');assert.equal(report.incremental.credit,0);assert.equal(report.incremental.authority,0);assert.equal(report.incremental.independence,'NOT_ATTESTED');
+ assert.equal(report.incremental.status,'NO_OBSERVED_QUALITY_GAIN');assert.equal(report.pairs.every(p=>p.complete.settings.IKANT_EPISTEMIC_REVISION_MODE==='ON'&&p.complete.settings.IKANT_COGNITIVE_UTILITY_MODE==='ON'&&p.complete.settings.IKANT_ADAPTIVE_STRATEGY_MODE==='SHADOW'&&p.complete.settings.IKANT_FOCUS_MODE==='SHADOW'),true);
+ assert.equal((await synthesizeStrategy(t,'COMPLETE')).strategy,null);
+ console.log('ATTRIBUTION '+JSON.stringify({pairs:report.pairs.length,complete:report.incremental,answerTies:report.pairs.filter(p=>p.complete.answer===p.alternative.answer).length}));
+});
+
 test('Synthesis physical falsification: actual source mutants killed, neutral preserved',()=>{
  const source=new URL('../scripts/adaptive-strategy-synthesis.mjs',import.meta.url),original=readFileSync(source,'utf8'),dir=mkdtempSync(join(tmpdir(),'ikant-synthesis-'));
  const relocated=original.replaceAll("'../src/core.mjs'",JSON.stringify(new URL('../src/core.mjs',import.meta.url).href)).replaceAll("'../src/decision-control-admission.mjs'",JSON.stringify(new URL('../src/decision-control-admission.mjs',import.meta.url).href));
@@ -89,14 +111,18 @@ test('Synthesis physical falsification: actual source mutants killed, neutral pr
  ['intervention',"if(rule&&selectors[rule.selector](t))for(const i of rule.enable)values[i]='ON';","if(false)for(const i of rule.enable)values[i]='ON';",first],
  ['scope',"active<best.active","active>best.active",first],
  ['overlap',"must(heldout.every(t=>!origin.families.has(t.family)&&!origin.inputs.has(fingerprint(t))),'TRAIN_TEST_OVERLAP');",'',held],
- ['forgery',"const origin=issued.get(strategy);","const origin=issued.get(strategy)??{families:new Set(),inputs:new Set()};",held],
+ ['forgery',"const origin=issued.get(strategy);","const origin=issued.get(strategy)??{families:new Set(),inputs:new Set(),groups:new Set()};",held],
  ['answer',"r.answer.includes(notes[t.language][e.outcome])","true",score],
- ['gate',"qualification:qualifyAdaptiveStrategy(pairs.map(p=>p.row))","qualification:{...qualifyAdaptiveStrategy(pairs.map(p=>p.row)),eligible:true}",held]
+ ['gate',"qualification:qualifyAdaptiveStrategy(pairs.map(p=>p.row))","qualification:{...qualifyAdaptiveStrategy(pairs.map(p=>p.row)),eligible:true}",held],
+ ['cohort-repeat',"must(!seen.has(k),'CORRELATED_TASK');",'', 'Attributable experience'],
+ ['cohort-leak',"must([...groups].every(k=>!origin.groups.has(k)),'TRAIN_TEST_COHORT_OVERLAP');",'', 'Attributable experience'],
+ ['unattributed',"must(typeof e.sourceFingerprint==='string'&&/^[a-f0-9]{64}$/.test(e.sourceFingerprint),'UNATTRIBUTED_SOURCE');",'', 'Attributable experience'],
+ ['weak-comparator',"complete=await observe(t,'COMPLETE',null)","complete=await observe(t,strategy.profile,null)", 'Attributable experience']
  ];
  const run=(pattern,file)=>{const env={...process.env};delete env.NODE_TEST_CONTEXT;delete env.IKANT_SYNTHESIS_TEST_MODULE;if(file)env.IKANT_SYNTHESIS_TEST_MODULE=pathToFileURL(file).href;return spawnSync(process.execPath,['--test','--test-name-pattern='+pattern,fileURLToPath(import.meta.url)],{env,encoding:'utf8',timeout:30000});};
  try{
  for(const [id,anchor,replacement,pattern] of attacks){const green=run(pattern);assert.equal(green.status,0,green.stdout+green.stderr);assert.match(green.stdout,/# pass [1-9]/);assert.equal(relocated.split(anchor).length,2,id);const file=join(dir,id+'.mjs');writeFileSync(file,relocated.replace(anchor,replacement));execFileSync(process.execPath,['--check',file]);const red=run(pattern,file);assert.ok(!red.error&&red.status===1&&red.stdout.includes('AssertionError')&&/# fail [1-9]/.test(red.stdout),'SURVIVOR:'+id+' '+red.stdout+red.stderr);const restored=run(pattern);assert.equal(restored.status,0,restored.stdout+restored.stderr);}
  const neutral=join(dir,'neutral.mjs');writeFileSync(neutral,relocated.replace('gain>0','0<gain'));assert.equal(run(first,neutral).status,0);assert.equal(run(held,neutral).status,0);assert.equal(run(score,neutral).status,0);
  }finally{rmSync(dir,{recursive:true,force:true});}
- assert.equal(readFileSync(source,'utf8'),original);console.log('SYNTHESIS_PHYSICAL 7/7 neutral 1/1');
+ assert.equal(readFileSync(source,'utf8'),original);console.log('SYNTHESIS_PHYSICAL 11/11 neutral 1/1');
 });
