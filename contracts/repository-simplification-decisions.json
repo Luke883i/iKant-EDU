@@ -6298,5 +6298,68 @@
         "reason": "Bounded constitutional successor and exact dependent source qualification."
       }
     ]
+  },
+  "attributable_experience_source_transitions": {
+    "schema": "ikant-attributable-experience-source-transitions/1",
+    "source_base_sha": "fba85cfe0bf712f50980d1e3be302b6c345e85b2",
+    "external_release": "BLOCKED_EXTERNAL",
+    "files": [
+      {
+        "path": "contracts/documentation-reader-dod.json",
+        "baseline_blob_sha": "1f3b002850623a6ffd7561f7c8c90b96d4bb216a",
+        "previous_active_blob_sha": "16ecbacd4f518c7131e6372f30ac270e29ef833f",
+        "allowed_blob_sha": "45fa6c7574cfbab5ad9e36fde3dd341e1fd9ed98",
+        "reason": "Bind reviewed attribution and comparator sources without changing semantic responsibility count."
+      },
+      {
+        "path": "docs/COGNITIVE_RESPONSIBILITIES.md",
+        "baseline_blob_sha": null,
+        "previous_active_blob_sha": "58eb85ac4400e1ee60ba0860a8ecc4490d6c22a3",
+        "allowed_blob_sha": "c5c22061ec9ad5b1dda6108f5a3453328b5c4876",
+        "reason": "Describe bounded cohorts, COMPLETE, local review and unknown independence and costs."
+      },
+      {
+        "path": "scripts/adaptive-local-adoption.mjs",
+        "baseline_blob_sha": null,
+        "previous_active_blob_sha": "1a7e99720933ea04dd5c1b1970f3371b75038654",
+        "allowed_blob_sha": "695c38b546fb3f29b80ae62b61b248c04b661fe0",
+        "reason": "Expose explicit ungranted COMPLETE and historical scope; bind exact synthesis successor."
+      },
+      {
+        "path": "scripts/adaptive-recurrent-learning.mjs",
+        "baseline_blob_sha": null,
+        "previous_active_blob_sha": "ed3a22c04e55e99658e3dae641df48bb8c633278",
+        "allowed_blob_sha": "1ab003bd3c1985a8b514261fc1c71581f0ed0d1d",
+        "reason": "Bind exact current adoption source without migrating historical journal authority."
+      },
+      {
+        "path": "scripts/adaptive-strategy-synthesis.mjs",
+        "baseline_blob_sha": null,
+        "previous_active_blob_sha": "619be943b00358a074b68bd797431f8bd627973e",
+        "allowed_blob_sha": "b90f7a15fbbda141c0b9ae126d8c03cac125380b",
+        "reason": "Reject correlated cohort and training leakage, retain historical comparison and add COMPLETE quality contrast."
+      },
+      {
+        "path": "test/adaptive-local-adoption.test.mjs",
+        "baseline_blob_sha": null,
+        "previous_active_blob_sha": "cd315c651c96a5da0950b04d935a047fd95102b6",
+        "allowed_blob_sha": "9fd25de32536b15fa542f334655028a55fafdd26",
+        "reason": "Native paired COMPLETE through chat and MCP with no grant, measured local dispatch and startup."
+      },
+      {
+        "path": "test/adaptive-strategy-synthesis.test.mjs",
+        "baseline_blob_sha": null,
+        "previous_active_blob_sha": "90c1ce7ca0fe4b87b0f755952f7b7d2ba510adfe",
+        "allowed_blob_sha": "cfb1a81ed27a8a86874171944c82a0011b02ace6",
+        "reason": "Exercise cohort boundaries, COMPLETE, physical counterexamples and neutral controls."
+      },
+      {
+        "path": "test/repository-simplification-contract.test.mjs",
+        "baseline_blob_sha": null,
+        "previous_active_blob_sha": "8e2672b7078475bcebb9583aa64d0807c0d519c7",
+        "allowed_blob_sha": "6f4d08103901644d8f6004feff0969de91c36570",
+        "reason": "Validate exact successor and preserve historical merged manifest."
+      }
+    ]
   }
 }

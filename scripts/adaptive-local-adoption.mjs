@@ -8,7 +8,7 @@ const sha=x=>createHash('sha256').update(JSON.stringify(x)).digest('hex');
 const pins={
  'assets/branding/ikant-oneshell.png':'cc6fa4eeb31ae76c4db35d8a571799c355014a1a',
  'ontology.json':'2d919e60cdf0c344ada6382cf82ed9aa13a76887',
- 'scripts/adaptive-strategy-synthesis.mjs':'619be943b00358a074b68bd797431f8bd627973e',
+ 'scripts/adaptive-strategy-synthesis.mjs':'b90f7a15fbbda141c0b9ae126d8c03cac125380b',
  'src/cognitive-backlog.mjs':'c317eafe4281e58a8e1b57b1f70b4b4ec1380342',
  'src/core.mjs':'43724c995fd0c2e2f818592f0a90920685eedbbe',
  'src/decision-control-admission.mjs':'74e09913f838a8adf5d627a16e02d6ef4119f719',
@@ -35,8 +35,8 @@ const adapterSha=createHash('sha256').update(readFileSync(new URL(import.meta.ur
 function verifySources(){must(createHash('sha256').update(readFileSync(new URL(import.meta.url))).digest('hex')===adapterSha,'ADOPTION_ADAPTER_DRIFT');for(const [p,expected] of Object.entries(pins)){const b=readFileSync(new URL('../'+p,import.meta.url));must(createHash('sha1').update('blob '+b.length+'\0').update(b).digest('hex')===expected,'SOURCE_DRIFT:'+p);}}
 const common={IKANT_COGNITION_MODE:'COMPLETE',IKANT_COMPOSITION_MODE:'ON',IKANT_DIALOGUE_KNOWLEDGE_MODE:'ON',IKANT_FOCUS_MODE:'OFF',IKANT_ADAPTIVE_STRATEGY_MODE:'OFF'};
 const controls=['IKANT_EPISTEMIC_REVISION_MODE','IKANT_COGNITIVE_UTILITY_MODE'];
-const profiles={PR93:['OFF','ON'],REVISION_ONLY:['ON','OFF']};
-const settings=(profile,enable=[])=>({...common,...Object.fromEntries(controls.map((k,i)=>[k,enable.includes(i)?'ON':profiles[profile][i]]))});
+const profiles={PR93:['OFF','ON'],REVISION_ONLY:['ON','OFF'],COMPLETE:['ON','ON']};
+const settings=(profile,enable=[])=>({...common,...(profile==='COMPLETE'?{IKANT_FOCUS_MODE:'SHADOW',IKANT_ADAPTIVE_STRATEGY_MODE:'SHADOW'}:{}),...Object.fromEntries(controls.map((k,i)=>[k,enable.includes(i)?'ON':profiles[profile][i]]))});
 const name=/^[A-Za-z0-9_-]{1,90}$/u;
 const fields=(x,keys)=>x&&Object.getPrototypeOf(x)===Object.prototype&&Object.keys(x).sort().join('|')===keys.slice().sort().join('|');
 // One postcommit observation, no change to public Chat/MCP.
@@ -79,7 +79,7 @@ export function scoreWorkerObservation({criterion:c,pin,before,after,initial,tur
 export async function openAdaptiveLocalRuntime({principal,session,profile='PR93',state,training,heldout,baselineOnly=false}={}){
  must(typeof principal==='string'&&typeof session==='string'&&name.test(principal)&&name.test(session)&&Object.hasOwn(profiles,profile),'LOCAL_SCOPE_OR_PROFILE');
  // An ungranted comparator needs the exact baseline profile, not a second strategy search.
- must(typeof baselineOnly==='boolean'&&(!baselineOnly||training===undefined&&heldout===undefined),'ADOPTION_BASELINE_SCOPE');
+ must(typeof baselineOnly==='boolean'&&(!baselineOnly||training===undefined&&heldout===undefined)&&(profile!=='COMPLETE'||baselineOnly),'ADOPTION_BASELINE_SCOPE');
  const worker=new Worker(new URL(import.meta.url),{workerData:{kind:'LOCAL_ADAPTIVE_WORKER',principal,session,profile,state,training,heldout,baselineOnly},env:settings(profile),execArgv:[]});
  let pending,closed=false;
  const fail=e=>{closed=true;if(pending){pending.reject(e);pending=null;}};
@@ -95,12 +95,12 @@ async function workerMain(){
  const {principal,session,profile,state,training,heldout,baselineOnly}=workerData,scope=principal+':'+session;
  const [{synthesizeStrategy,qualifySynthesizedStrategy,scoreSynthesisTurn},{StateVault},{createSessionChatRuntime},{createMcpRuntime},{validateState,initialState,parseAdaptiveRevisionRequest,verifyLocalTurnReceipt,commonTextFingerprint,assessFreshness}]=await Promise.all([
   import('./adaptive-strategy-synthesis.mjs'),import('../src/store.mjs'),import('../src/session-chat.mjs'),import('../src/server.mjs'),import('../src/core.mjs')]);
- must(typeof baselineOnly==='boolean'&&(!baselineOnly||training===undefined&&heldout===undefined),'ADOPTION_BASELINE_SCOPE');
+ must(typeof baselineOnly==='boolean'&&(!baselineOnly||training===undefined&&heldout===undefined)&&(profile!=='COMPLETE'||baselineOnly),'ADOPTION_BASELINE_SCOPE');
  const d=baselineOnly?null:await synthesizeStrategy(training,profile),rule=d?.strategy??null;
  const study=rule?await qualifySynthesizedStrategy(rule,heldout):null;
  const eligible=study?.qualification.eligible===true&&rule.selector==='REVISION_REQUEST'&&rule.enable.length===1&&profiles[profile][rule.enable[0]]==='OFF'&&heldout.every(t=>!!parseAdaptiveRevisionRequest(t.text)===(t.expected.outcome!==null))&&study.pairs.every(p=>p.alternative.score.correct===true&&p.row.qB>=p.row.qA&&p.row.epiB>=p.row.epiA&&sha(p.baseline.settings)===sha(settings(profile))&&sha(p.alternative.settings)===sha(settings(profile,p.expected.outcome===null?[]:rule.enable)));
  // The report itself is retained only inside the worker. A digest is not a signature.
- const qualification={schema:'ikant-local-adaptive-qualification/1',scope,profile,...(baselineOnly?{baseline_only:true}:{}),eligible:!!eligible,rule:rule??null,qualification_sha256:sha([randomBytes(32).toString('hex'),scope,profile,pins,adapterSha,state??null,study]),pairs:study?.pairs.length??0,gains:study?.pairs.filter(p=>p.row.epiB>p.row.epiA).length??0,authority:0,external:'BLOCKED_EXTERNAL'};
+ const qualification={schema:'ikant-local-adaptive-qualification/1',scope,profile,...(baselineOnly?{baseline_only:true}:{}),eligible:!!eligible,comparison_scope:baselineOnly?'UNGRANTED_BASELINE':'HISTORICAL_LOCAL_RESEARCH_ONLY',incremental:study?.incremental??null,rule:rule??null,qualification_sha256:sha([randomBytes(32).toString('hex'),scope,profile,pins,adapterSha,state??null,study]),pairs:study?.pairs.length??0,gains:study?.pairs.filter(p=>p.row.epiB>p.row.epiA).length??0,authority:0,external:'BLOCKED_EXTERNAL'};
  let captured=null,operations=0,captureEnabled=false;
  class ObservedVault extends StateVault{
   async transact(p,s,op,options){
