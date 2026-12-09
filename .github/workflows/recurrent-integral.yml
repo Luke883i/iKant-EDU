@@ -191,10 +191,10 @@ jobs:
             a.equal(constitutional.schema,'ikant-constitutional-integrity-source-transitions/1');a.equal(constitutional.source_base_sha,'6d876c9f1ecbc19eae2a19791a73e8be1c7baaac');a.equal(constitutional.external_release,'BLOCKED_EXTERNAL');
             a.ok(constitutionalRows.length<=1,path);const constitutionalRow=constitutionalRows[0];
             if(constitutionalRow){a.equal(constitutionalRow.previous_active_blob_sha,constitutionalPrevious,path);a.equal(cp.execFileSync('git',['rev-parse',constitutional.source_base_sha+':'+path],{encoding:'utf8'}).trim(),constitutionalPrevious,path);}
-            const prior=constitutionalRow?.allowed_blob_sha??constitutionalPrevious,self=require('./contracts/repository-simplification-decisions.json').experimental_self_source_transitions,selfRows=self.files.filter(x=>x.path===path);
+            const selfPrior=constitutionalRow?.allowed_blob_sha??constitutionalPrevious,self=require('./contracts/repository-simplification-decisions.json').experimental_self_source_transitions,selfRows=self.files.filter(x=>x.path===path);
             a.equal(self.schema,'ikant-experimental-self-source-transitions/1');a.equal(self.source_base_sha,'e615f0f276755a0283d3a08364c299d88697d945');a.equal(self.external_release,'BLOCKED_EXTERNAL');a.ok(selfRows.length<=1,path);const selfRow=selfRows[0];
-            if(selfRow){a.equal(selfRow.previous_active_blob_sha,prior,path);a.equal(cp.execFileSync('git',['rev-parse',self.source_base_sha+':'+path],{encoding:'utf8'}).trim(),prior,path);}
-            a.equal(cp.execFileSync('git',['hash-object',path],{encoding:'utf8'}).trim(),selfRow?.allowed_blob_sha??prior,path);
+            if(selfRow){a.equal(selfRow.previous_active_blob_sha,selfPrior,path);a.equal(cp.execFileSync('git',['rev-parse',self.source_base_sha+':'+path],{encoding:'utf8'}).trim(),selfPrior,path);}
+            a.equal(cp.execFileSync('git',['hash-object',path],{encoding:'utf8'}).trim(),selfRow?.allowed_blob_sha??selfPrior,path);
           }
           for(const row of require('./contracts/repository-simplification-decisions.json').cognitive_utility_source_transitions.files)a.equal(cp.execFileSync('git',['rev-parse',u.base+':'+row.path],{encoding:'utf8'}).trim(),row.previous_active_blob_sha,row.path);
           a.match(require('node:fs').readFileSync('project/INSTALL_SESSION_CHAT.md','utf8'),/IKANT_COGNITIVE_UTILITY_MODE=ON/);

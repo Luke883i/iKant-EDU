@@ -6371,7 +6371,7 @@
         "path": ".github/workflows/recurrent-integral.yml",
         "baseline_blob_sha": null,
         "previous_active_blob_sha": "506f0bc73df55f6b0b2e94090b7961585223caad",
-        "allowed_blob_sha": "dd7981450495219aff5776a9dbea94d2190373a5",
+        "allowed_blob_sha": "8d0610814df8925e53dd16a41c094ff2cef0b1fc",
         "reason": "Exact source successor for bounded experimental self, checkpoint continuity, native decision or voice qualification and inherited assurance."
       },
       {
