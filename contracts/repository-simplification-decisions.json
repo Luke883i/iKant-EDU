@@ -6249,6 +6249,13 @@
         "reason": "Bounded constitutional successor and exact dependent source qualification."
       },
       {
+        "path": "test/falsify.mjs",
+        "baseline_blob_sha": "d0e18097f44044bfe6bc89b20b75548eab8965d0",
+        "previous_active_blob_sha": "a9e0673298126568a8fd230f8921197b768f9c45",
+        "allowed_blob_sha": "9038b547f383fd715a3000e1c51e13c2b2bdf127",
+        "reason": "Rebind stale-writer lesion to the active predecessor check; add three constitutional native physical falsifiers to the existing voting campaign."
+      },
+      {
         "path": "test/functional-access.test.mjs",
         "baseline_blob_sha": null,
         "previous_active_blob_sha": "8951bd3e6022bed7a8f45960c5aa065a64d11601",
@@ -6259,7 +6266,7 @@
         "path": "test/repository-simplification-contract.test.mjs",
         "baseline_blob_sha": null,
         "previous_active_blob_sha": "83d9910367fcca47da8493cafd2810776959c90d",
-        "allowed_blob_sha": "f15ad3307677feff3dea8ef7b14e0a3e280ec783",
+        "allowed_blob_sha": "e7566109f8417fadf2077f09ca807c3c308372c2",
         "reason": "Bounded constitutional successor and exact dependent source qualification."
       },
       {

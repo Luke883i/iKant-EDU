@@ -109,7 +109,7 @@ const mutations=[
  ['mcp_http_accept','src/server.mjs',"!accept.includes('text/event-stream')","false",'MCP: local HTTP auth'],
  ['mcp_http_version','src/server.mjs','if(version && version!==MCP_PROTOCOL_VERSION)','if(false && version!==MCP_PROTOCOL_VERSION)','MCP: local HTTP auth'],
  ['mcp_http_method_header','src/server.mjs',"req.headers['mcp-method']!==obj.method","false",'MCP: local HTTP auth'],
- ['store_stale_writer','src/store.mjs','dbRow && dbRow.seq>prior.seq','dbRow && dbRow.seq< -1','STORE: stale concurrent writer'],
+ ['store_stale_writer','src/store.mjs','(dbRow?dbRow.seq!==prior.seq||dbRow.digest!==hash(canon(prior)):prior.seq!==0)','false','STORE: stale concurrent writer'],
  ['memory_capacity_protect_recent','src/core.mjs','!recentProtected.has(e.id)','true','MEMORY capacity negative:'],
  ['memory_capacity_protect_claim','src/core.mjs','!claimed.has(e.id)','true','MEMORY: a referenced episode'],
  ['session_bounded','src/store.mjs','this.cache.size>=256','this.cache.size>=999999','SESSION capacity:'],
@@ -242,14 +242,19 @@ const mutations=[
  ['edu_host_social_single','src/openai-responses.mjs',"else if(stakeholders.length===1 && Array.isArray(f.r9_social_review) && f.r9_social_review.includes(stakeholders[0]))","else if(false)",'EDU P0: real core single-stakeholder'],
  ['edu_host_compact','src/session-chat.mjs',"providerOverride:hostProvider,compactHostFrame:true","providerOverride:hostProvider,compactHostFrame:false",'EDU P0: source-verified Host linguistic relay'],
 
-
+ // Constitutional successor: retain the historical stale-writer oracle and
+ // vote separately on revocation, stale reads and non-assertive continuation.
+ ['constitutional_generation','src/store.mjs',"if(this.#generation(scope)!==generation)throw new Error('SESSION_GENERATION_REVOKED');","if(false)throw new Error('SESSION_GENERATION_REVOKED');",'Constitutional integrity: deletion invalidates cached MCP'],
+ ['constitutional_cache','src/store.mjs',"if(!this.db)return copy(this.cache.get(scope));","if(true)return copy(this.cache.get(scope));",'Constitutional integrity: deletion invalidates cached MCP'],
+ ['constitutional_premises','src/faculties.mjs','if(pair[6]&&!/','if(false&&pair[6]&&!/','Constitutional integrity: bounded asserted premises'],
 ];
 function run(args,cwd,timeout=6500){return spawnSync(process.execPath,args,{cwd,encoding:'utf8',timeout,maxBuffer:1024*1024});}
 const temp=mkdtempSync(join(tmpdir(),'ikant-physical-mutants-'));
-const oracleNames=[...readFileSync(join(root,tests),'utf8').matchAll(/^test\('([^'\n]+)'/gm)].map(x=>x[1]);
+const oracleNames=[...readFileSync(join(root,tests),'utf8').matchAll(/^\s*test\('([^'\n]+)'/gm)].map(x=>x[1]);
 let results=[];try{
   for(const [id,path,before,after,oracle] of mutations.slice(Number(process.env.MUTANT_START??0),process.env.MUTANT_END?Number(process.env.MUTANT_END):undefined)){
-    const selectedTest=id==='sqlite_no_ephemeral_promotion'?'test/m1-parity.test.mjs':
+    const selectedTest=id.startsWith('constitutional_')?'test/constitutional-integrity.test.mjs':
+      id==='sqlite_no_ephemeral_promotion'?'test/m1-parity.test.mjs':
       id.startsWith('edu_host_')?'test/session-host-language.test.mjs':
       id.startsWith('v6_')?'test/v6-provider.test.mjs':
       id.startsWith('vsc30_')?'checks/v5-review-30-frozen.test.mjs':
@@ -259,7 +264,7 @@ let results=[];try{
       id.startsWith('pr3_lock_')?'test/pr3-source-lock.test.mjs':
       id.startsWith('pr3_cont_')?'test/pr3-continuity.test.mjs':tests;
     const expectedNames=selectedTest===tests?oracleNames:
-      [...readFileSync(join(root,selectedTest),'utf8').matchAll(/^test\('([^'\n]+)'/gm)].map(x=>x[1]);
+      [...readFileSync(join(root,selectedTest),'utf8').matchAll(/^\s*test\('([^'\n]+)'/gm)].map(x=>x[1]);
     if(!expectedNames.some(n=>n.includes(oracle))){results.push({id,outcome:'INVALID_ORACLE_NOT_MATCHED',oracle});continue;}
     const folder=join(temp,id);
     for(const dir of ['src','test','project','contracts','.github','scripts','assets','checks','docs'])cpSync(join(root,dir),join(folder,dir),{recursive:true});
