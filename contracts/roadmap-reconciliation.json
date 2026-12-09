@@ -679,7 +679,7 @@
       {
         "path": "contracts/repository-simplification-decisions.json",
         "before": "100644 blob 1953d7ca2f81b09818882a5d0b08d7ea1b9b0ea9",
-        "after": "100644 blob 7b880b55be557f3cc9973bc2e10d009391fa51cb"
+        "after": "100644 blob c82fb0269472493d475821ff4a974d5f13af555b"
       },
       {
         "path": "docs/DEVELOPMENT_TRAJECTORY.md",
@@ -714,7 +714,7 @@
       {
         "path": "scripts/roadmap-alignment.mjs",
         "before": "100644 blob 128f916721e4991ff6040dc326b2ed5816106fa3",
-        "after": "100644 blob a40e558ce95c8d8bc696d266cf0850ad93bbbb6b"
+        "after": "100644 blob c19d016a72ecf266e4c6dbd39de7a52edb24403a"
       },
       {
         "path": "scripts/roadmap-continuation.mjs",
@@ -729,7 +729,7 @@
       {
         "path": "test/documentation-reticulum.test.mjs",
         "before": "100644 blob e1671b274991b5eb1a4bbc93d202a4b0b927efdd",
-        "after": "100644 blob 73fcdd2e58a9db35d908b3f152bf35ca178e8b57"
+        "after": "100644 blob d756a78612af80a23ae5c7d86edab548adc3a818"
       },
       {
         "path": "test/repository-simplification-contract.test.mjs",
@@ -739,7 +739,7 @@
       {
         "path": "test/roadmap-alignment.test.mjs",
         "before": "100644 blob 88bd9fb86f0eb72df6266a039a75da8d1c320646",
-        "after": "100644 blob bf08f0c5f31f412afd6d3bca738307e230b61c79"
+        "after": "100644 blob 1eae8ddf23954fd2c7a939721ff1e2e3e0a29f7a"
       },
       {
         "path": "test/roadmap-continuation.test.mjs",
@@ -778,6 +778,12 @@
         "counterexample": "Native adaptive source pin and physical Host prompt oracle fail; existing AGENTS delegation suffices.",
         "oracle": "GitHub Actions 48320551145; exact original prompt restored",
         "status": "REFUTED"
+      },
+      {
+        "hypothesis": "Every direct operational consumer is identified and both product surfaces read the generated plan.",
+        "counterexample": "An unexpected executable references the selector or the two native surfaces diverge in source-bound roadmap delivery.",
+        "oracle": "scripts/roadmap-alignment.mjs --inventory; test/documentation-reticulum.test.mjs",
+        "status": "NOT_RUN"
       }
     ],
     "external": "BLOCKED_EXTERNAL",

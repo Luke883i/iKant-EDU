@@ -121,14 +121,23 @@ export function referenceInventory(c,paths,read){
  function references(v){if(typeof v==='string'&&/^(?:contracts|docs|scripts|test|project)\/[A-Za-z0-9_.\/-]+\.(?:json|md|mjs|py)$/.test(v)&&!explicit.has(v))explicit.set(v,'CANONICAL_LINK_CANDIDATE');else if(v&&typeof v==='object')for(const x of Object.values(v))references(x);}
  references(c);
  const rx=/roadmap|reticul(?:um|ar|o|are)|\bK[0-5](?:\.[A-Z0-9]+)?\b|AUDIT4|local_work_policy|functional_delivery|product_delivery|first_open|next_unresolved|roadmap_alignment/i;
- const candidates=[],binary=[];
+ const candidates=[],binary=[],operational_consumers=[];
+ const direct=/\b(?:operationalNext|historicalOperationalNext|liveNext|renderActiveRoute|renderCanonicalRoadmap|renderConvergence|renderAlignment|active_route)\b/g;
+ const liveOwners=new Map([['contracts/canonical-roadmap.json','NORMATIVE_SOURCE'],['scripts/roadmap-alignment.mjs','SELECTOR_OWNER'],['scripts/canonical-roadmap-check.mjs','GENERATED_PROJECTION'],['scripts/roadmap-continuation.mjs','HISTORICAL_REPLAY_AND_ACTIVE_CLI'],['scripts/canonical-roadmap-mutants.mjs','PHYSICAL_ORACLE'],['contracts/roadmap-reconciliation.json','RECONCILIATION_EVIDENCE'],['contracts/repository-simplification-decisions.json','SOURCE_TRANSITION_EVIDENCE'],['src/core.mjs','DOCUMENT_READ_ONLY_CONSUMER'],['src/session-bootstrap.mjs','DOCUMENT_HANDOFF_CONSUMER'],['.github/workflows/ci.yml','NATIVE_CLI_CONSUMER']]);
  for(const p of [...all].sort()){
   const data=read(p);let content;try{content=new TextDecoder('utf-8',{fatal:true}).decode(data);}catch{binary.push(p);continue;}
   if(content.includes('\0')){binary.push(p);continue;}
+  const markers=[...new Set(content.match(direct)??[])].sort();
+  if(p.startsWith('src/')&&content.includes('docs/ROADMAP.md'))markers.push('DOCUMENT_ROUTE');
+  if(p.startsWith('.github/')&&/roadmap-alignment\.mjs|canonical-roadmap-check\.mjs|roadmap-continuation\.mjs/.test(content))markers.push('GOVERNANCE_CLI');
+  if(markers.length){
+   const role=liveOwners.get(p)??(p.startsWith('test/')?'NATIVE_ORACLE':/\.md$/.test(p)?'DOCUMENT_REFERENCE':'UNKNOWN_ACTIVE_CONSUMER');
+   operational_consumers.push({path:p,role,markers});
+  }
   const lines=content.split('\n').flatMap((line,i)=>rx.test(line)?[i+1]:[]);
   if(explicit.has(p)||rx.test(p)||lines.length)candidates.push({path:p,role:explicit.get(p)??(p.startsWith('archive/')?'HISTORICAL_CANDIDATE':'REVIEW_REQUIRED_SOURCE_CANDIDATE'),lines});
  }
- return {schema:'ikant-roadmap-reference-inventory/1',scope:'ALL_TRACKED_PATHS_STATIC_CANDIDATES_NOT_SEMANTIC_COMPLETENESS',tracked:all.size,text:all.size-binary.length,binary,candidates,missing_explicit:[...explicit].filter(([p])=>!all.has(p)).map(([path,role])=>({path,role})),unknown:'Dynamic consumers, indirect semantic references and external chat require human inspection.'};
+ return {schema:'ikant-roadmap-reference-inventory/1',scope:'ALL_TRACKED_PATHS_STATIC_CANDIDATES_NOT_SEMANTIC_COMPLETENESS',tracked:all.size,text:all.size-binary.length,binary,candidates,operational_consumers,unknown_active_consumers:operational_consumers.filter(x=>x.role==='UNKNOWN_ACTIVE_CONSUMER').map(x=>x.path),missing_explicit:[...explicit].filter(([p])=>!all.has(p)).map(([path,role])=>({path,role})),unknown:'Dynamic consumers, indirect semantic references and external chat require human inspection.'};
 }
 const git=(...args)=>execFileSync('git',args,{cwd:ROOT,encoding:'utf8',maxBuffer:24*1024*1024}).trim();
 const readJSON=p=>JSON.parse(readFileSync(p,'utf8'));
@@ -162,7 +171,7 @@ if(process.argv[1]===fileURLToPath(import.meta.url)){
   const anchor=c.roadmap_alignment.anchor;must(git('rev-parse',anchor.main_head+'^{tree}')===anchor.main_tree,'ANCHOR_TREE_MISMATCH');
   git('merge-base','--is-ancestor',anchor.main_head,head);
   if(args[0]==='--snapshot'){console.log(JSON.stringify({head,benchmark_blob:git('hash-object',CANONICAL),plan:benchmark(c),next_local:operationalNext(c),historical_next:liveNext(c),global_first_open:c.refactor_hypothesis.current_first_open,authority:'PROPOSAL_ONLY'},null,2));}
-  else if(args[0]==='--inventory'){const paths=git('ls-files','-z').split('\0').filter(Boolean);console.log(JSON.stringify({...referenceInventory(c,paths,p=>readFileSync(resolve(ROOT,p))),head},null,2));}
+  else if(args[0]==='--inventory'){const paths=git('ls-files','-z').split('\0').filter(Boolean),inventory=referenceInventory(c,paths,p=>readFileSync(resolve(ROOT,p)));if(c.roadmap_alignment?.schema==='ikant-roadmap-alignment/2')must(inventory.unknown_active_consumers.length===0,'ACTIVE_CONSUMER_UNKNOWN:'+inventory.unknown_active_consumers.join(','));console.log(JSON.stringify({...inventory,head},null,2));}
   else if(args[0]==='--prepare'||args[0]==='--verify'){
    const preparing=args[0]==='--prepare';const p=preparing?null:readJSON(resolve(ROOT,PACKET));const baseHead=preparing?args[1]:p.base_head;
    must(/^[a-f0-9]{40}$/.test(baseHead??''),'BASE_SHA_REQUIRED');const required=args.find(x=>x.startsWith('--base='))?.slice(7);if(required!==undefined)must(required===baseHead,'STALE_BASE');

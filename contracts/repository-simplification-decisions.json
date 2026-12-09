@@ -6630,7 +6630,7 @@
         "path": "scripts/roadmap-alignment.mjs",
         "baseline_blob_sha": null,
         "previous_active_blob_sha": "128f916721e4991ff6040dc326b2ed5816106fa3",
-        "allowed_blob_sha": "a40e558ce95c8d8bc696d266cf0850ad93bbbb6b",
+        "allowed_blob_sha": "c19d016a72ecf266e4c6dbd39de7a52edb24403a",
         "reason": "Exact F04 governance successor: stable operational route, historical gates retained, source-bound projection or native oracle."
       },
       {
@@ -6651,7 +6651,7 @@
         "path": "test/documentation-reticulum.test.mjs",
         "baseline_blob_sha": "c46fa40ac5eebe66f51a3e52d7901b77f1cc6648",
         "previous_active_blob_sha": "e1671b274991b5eb1a4bbc93d202a4b0b927efdd",
-        "allowed_blob_sha": "73fcdd2e58a9db35d908b3f152bf35ca178e8b57",
+        "allowed_blob_sha": "d756a78612af80a23ae5c7d86edab548adc3a818",
         "reason": "Exact F04 governance successor: stable operational route, historical gates retained, source-bound projection or native oracle."
       },
       {
@@ -6665,7 +6665,7 @@
         "path": "test/roadmap-alignment.test.mjs",
         "baseline_blob_sha": null,
         "previous_active_blob_sha": "88bd9fb86f0eb72df6266a039a75da8d1c320646",
-        "allowed_blob_sha": "bf08f0c5f31f412afd6d3bca738307e230b61c79",
+        "allowed_blob_sha": "1eae8ddf23954fd2c7a939721ff1e2e3e0a29f7a",
         "reason": "Exact F04 governance successor: stable operational route, historical gates retained, source-bound projection or native oracle."
       },
       {

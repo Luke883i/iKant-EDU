@@ -221,3 +221,8 @@ test('F04 completion requires an independently supplied verifier; a scoped fixtu
  assert.throws(()=>operationalNext(missing),/ACTIVE_ROUTE_MISSING/);
  assert.ok(validateAlignment(missing).includes('ACTIVE_ROUTE_MISSING'));
 });
+
+test('F04 static direct consumers are classified and unexpected executable consumers remain unknown',()=>{
+ const paths=['src/core.mjs','scripts/roadmap-alignment.mjs','src/unknown.mjs','docs/ROADMAP.md','test/new.test.mjs'];const texts=['docs/ROADMAP.md','operationalNext(c)','operationalNext(c)','active_route','operationalNext(c)'];
+ const result=referenceInventory(candidate,paths,p=>Buffer.from(texts[paths.indexOf(p)]));assert.deepEqual(result.unknown_active_consumers,['src/unknown.mjs']);assert.equal(result.operational_consumers.length,5);assert.equal(result.operational_consumers.find(x=>x.path==='src/core.mjs').role,'DOCUMENT_READ_ONLY_CONSUMER');
+});
