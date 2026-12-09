@@ -35,8 +35,8 @@ function oracle(edges){
  walk(['a']);const clean=paths.filter(p=>!negative.has('a>z')&&p.slice(1).every((x,i)=>!negative.has(p[i]+'>'+x)));
  return clean.length?{status:'DERIVED',path:clean[0]}:paths.length?{status:'CONTESTED',path:paths[0]}:{status:'UNKNOWN',path:null};
 }
-async function fixture(row,family,stratum,it=false){
- const model=family.toLowerCase(),fingerprint=f=>sha(model+':'+f);let state=initialState(principal,session);
+async function fixture(row,family,stratum,it=false,rootEpoch=''){
+ const model=family.toLowerCase(),fingerprint=f=>sha(model+':'+f+rootEpoch);let state=initialState(principal,session);
  for(const [i,[a,b,f,relation]] of row.edges.entries())state=addEvidence(state,{claimId:'c'+a+b,statement:'In model '+model+', '+a+' depends on '+b+'.',sourceId:'s'+i,sourceFingerprint:fingerprint(f),observedAt:now,relation:relation??'SUPPORT'},principal,session).state;
  const base=oracle(row.edges);let outcome=null,path=null;
  if(row.remove){if(base.status!=='DERIVED'||!row.edges.some(e=>e[2]===row.remove))outcome='NOT_QUALIFIABLE';else{const after=oracle(row.edges.filter(e=>e[2]!==row.remove));outcome=after.status;path=after.path;}}
@@ -102,6 +102,20 @@ test('Attributable experience separates cohorts, time and the strong comparator'
  console.log('ATTRIBUTION '+JSON.stringify({pairs:report.pairs.length,complete:report.incremental,answerTies:report.pairs.filter(p=>p.complete.answer===p.alternative.answer).length}));
 });
 
+test('Cohort identity separates a bounded problem from its intervention and execution',async()=>{
+ const t=await train(),h=await heldout(),{strategy}=await synthesizeStrategy(t);
+ const clone=async(row,model,rootEpoch,it=false)=>({...await fixture(row,model,'knowledge',it,rootEpoch),family:'alias-'+model+rootEpoch});
+ const rekeyTrain=await clone(development[0],'train0','-rekey');
+ const rekeyHold=await clone(evaluation[1],'held0x1','-rekey',true);
+ const untranslated=await clone(development[0],'train0','-translated',true);
+ const bare=await clone({...development[0],remove:undefined},'train0','-bare');
+ await assert.rejects(qualifySynthesizedStrategy(strategy,[rekeyTrain,...h.slice(1)]),/TRAIN_TEST_COHORT_OVERLAP/);
+ await assert.rejects(qualifySynthesizedStrategy(strategy,[rekeyHold,...h.slice(1)]),/CORRELATED_TASK/);
+ await assert.rejects(qualifySynthesizedStrategy(strategy,[untranslated,...h.slice(1)]),/TRAIN_TEST_COHORT_OVERLAP/);
+ await assert.rejects(qualifySynthesizedStrategy(strategy,[bare,...h.slice(1)]),/TRAIN_TEST_COHORT_OVERLAP/);
+ const control=await qualifySynthesizedStrategy(strategy,h);assert.equal(control.pairs.length,24);assert.equal(control.incremental.credit,0);
+});
+
 test('Synthesis physical falsification: actual source mutants killed, neutral preserved',()=>{
  const source=new URL('../scripts/adaptive-strategy-synthesis.mjs',import.meta.url),original=readFileSync(source,'utf8'),dir=mkdtempSync(join(tmpdir(),'ikant-synthesis-'));
  const relocated=original.replaceAll("'../src/core.mjs'",JSON.stringify(new URL('../src/core.mjs',import.meta.url).href)).replaceAll("'../src/decision-control-admission.mjs'",JSON.stringify(new URL('../src/decision-control-admission.mjs',import.meta.url).href));
@@ -117,12 +131,13 @@ test('Synthesis physical falsification: actual source mutants killed, neutral pr
  ['cohort-repeat',"must(!seen.has(k),'CORRELATED_TASK');",'', 'Attributable experience'],
  ['cohort-leak',"must([...groups].every(k=>!origin.groups.has(k)),'TRAIN_TEST_COHORT_OVERLAP');",'', 'Attributable experience'],
  ['unattributed',"must(typeof e.sourceFingerprint==='string'&&/^[a-f0-9]{64}$/.test(e.sourceFingerprint),'UNATTRIBUTED_SOURCE');",'', 'Attributable experience'],
- ['weak-comparator',"complete=await observe(t,'COMPLETE',null)","complete=await observe(t,strategy.profile,null)", 'Attributable experience']
+ ['weak-comparator',"complete=await observe(t,'COMPLETE',null)","complete=await observe(t,strategy.profile,null)", 'Attributable experience'],
+ ['intervention-identity',"'text:'+questionKey(t.text)","'text:'+sha(t.text.trim().normalize('NFC').replace(/\\s+/gu,' ').toLowerCase())",'Cohort identity']
  ];
  const run=(pattern,file)=>{const env={...process.env};delete env.NODE_TEST_CONTEXT;delete env.IKANT_SYNTHESIS_TEST_MODULE;if(file)env.IKANT_SYNTHESIS_TEST_MODULE=pathToFileURL(file).href;return spawnSync(process.execPath,['--test','--test-name-pattern='+pattern,fileURLToPath(import.meta.url)],{env,encoding:'utf8',timeout:30000});};
  try{
  for(const [id,anchor,replacement,pattern] of attacks){const green=run(pattern);assert.equal(green.status,0,green.stdout+green.stderr);assert.match(green.stdout,/# pass [1-9]/);assert.equal(relocated.split(anchor).length,2,id);const file=join(dir,id+'.mjs');writeFileSync(file,relocated.replace(anchor,replacement));execFileSync(process.execPath,['--check',file]);const red=run(pattern,file);assert.ok(!red.error&&red.status===1&&red.stdout.includes('AssertionError')&&/# fail [1-9]/.test(red.stdout),'SURVIVOR:'+id+' '+red.stdout+red.stderr);const restored=run(pattern);assert.equal(restored.status,0,restored.stdout+restored.stderr);}
  const neutral=join(dir,'neutral.mjs');writeFileSync(neutral,relocated.replace('gain>0','0<gain'));assert.equal(run(first,neutral).status,0);assert.equal(run(held,neutral).status,0);assert.equal(run(score,neutral).status,0);
  }finally{rmSync(dir,{recursive:true,force:true});}
- assert.equal(readFileSync(source,'utf8'),original);console.log('SYNTHESIS_PHYSICAL 11/11 neutral 1/1');
+ assert.equal(readFileSync(source,'utf8'),original);console.log('SYNTHESIS_PHYSICAL 12/12 neutral 1/1');
 });

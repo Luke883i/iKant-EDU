@@ -1,7 +1,7 @@
 // Bounded offline strategy synthesis over existing core controls. No writer,
 // provider, new core mode or production admission. Labels are local task oracles.
 import {createHash} from 'node:crypto';
-import {cognitiveTurn,verifyLocalTurnReceipt} from '../src/core.mjs';
+import {cognitiveTurn,verifyLocalTurnReceipt,parseAdaptiveRevisionRequest} from '../src/core.mjs';
 import {qualifyAdaptiveStrategy} from '../src/decision-control-admission.mjs';
 const sha=x=>createHash('sha256').update(JSON.stringify(x)).digest('hex');
 const common={IKANT_COGNITION_MODE:'COMPLETE',IKANT_COMPOSITION_MODE:'ON',IKANT_DIALOGUE_KNOWLEDGE_MODE:'ON',IKANT_FOCUS_MODE:'OFF',IKANT_ADAPTIVE_STRATEGY_MODE:'OFF'};
@@ -18,13 +18,21 @@ const fingerprint=t=>sha([t.text,t.state,t.principal,t.session,t.now]);
 // aliases, caller labels and session changes cannot manufacture a new cohort.
 // A real temporal intervention can be measured within a cohort, not counted as
 // independent holdout evidence. Source fingerprints are local claims only.
+// The intervention is not the problem identity. Reuse the native bounded
+// grammar (including its relation) for revision and ordinary model queries.
+// This does not claim general paraphrase or provenance equivalence.
+export function questionKey(text){
+ const query=text.trim().normalize('NFC').replace(/\s+/gu,' ');
+ const problem=parseAdaptiveRevisionRequest(query)??[' Without source family ',' Senza la famiglia fonte '].map(s=>parseAdaptiveRevisionRequest(query+s+'0'.repeat(64)+'.')).find(Boolean);
+ return problem?sha([problem.model,problem.from,problem.to,problem.relation]):sha(query.toLowerCase());
+}
 function cohortKeys(t){
  const roots=new Set();
  for(const c of Object.values(t.state.claims))for(const e of [...c.supports,...c.contradictions]){
   must(typeof e.sourceFingerprint==='string'&&/^[a-f0-9]{64}$/.test(e.sourceFingerprint),'UNATTRIBUTED_SOURCE');roots.add(e.sourceFingerprint);
  }
  must(roots.size>0,'UNATTRIBUTED_SOURCE');
- return ['text:'+sha(t.text.trim().normalize('NFC').replace(/\s+/gu,' ').toLowerCase()),...[...roots].sort().map(x=>'source:'+x)];
+ return ['text:'+questionKey(t.text),...[...roots].sort().map(x=>'source:'+x)];
 }
 function partition(tasks){
  const seen=new Set();for(const t of tasks)for(const k of cohortKeys(t)){must(!seen.has(k),'CORRELATED_TASK');seen.add(k);}return seen;

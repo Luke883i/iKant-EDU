@@ -3,6 +3,7 @@ import {createHash} from 'node:crypto';
 import {readFileSync} from 'node:fs';
 import {openAdaptiveLocalRuntime,canonicalAttributedAnswer} from './adaptive-local-adoption.mjs';
 import {parseAdaptiveRevisionRequest} from '../src/core.mjs';
+import {questionKey} from './adaptive-strategy-synthesis.mjs';
 const sha=x=>createHash('sha256').update(JSON.stringify(x)).digest('hex');
 const bytesSha=x=>createHash('sha256').update(x).digest('hex');
 // Match the existing core receipt's stable serialization; no second state format.
@@ -10,7 +11,10 @@ const stateDigest=x=>bytesSha(JSON.stringify(x,(k,v)=>v&&!Array.isArray(v)&&type
 const lastObservation=r=>r.history.findLast(e=>e.type==='OBSERVATION');
 const checkpointBound=(report,state)=>{const last=lastObservation(report);return !!last&&state?.scope===report.scope&&state.seq===last.actual.receipt.seq&&stateDigest(state)===last.actual.receipt.state_sha256;};
 const must=(v,e)=>{if(!v)throw Error(e);};
-const pin='695c38b546fb3f29b80ae62b61b248c04b661fe0';
+const pin='ffcf9da06da1844794586faf98967ceffb9b7c69';
+const attributionPredecessor={source:'2527b33428cfc132564ce7777e7ef338ed3074ac908badcf6ef0afa9431e8260',adoption:'695c38b546fb3f29b80ae62b61b248c04b661fe0'};
+const selfPredecessor={source:'e9787708652f282eead0ddf7037d3d37dde35e495b073e44f1a7715611e69a0b',adoption:'6fcb8f8d8a7f8aa0fa93dd72d6e7345146c4e24f'};
+const COHORT_POLICY='BOUNDED_PROBLEM_V1';
 const own=bytesSha(readFileSync(new URL(import.meta.url)));
 function sources(){must(bytesSha(readFileSync(new URL(import.meta.url)))===own,'LEARNING_SOURCE_DRIFT');const b=readFileSync(new URL('./adaptive-local-adoption.mjs',import.meta.url));must(createHash('sha1').update('blob '+b.length+'\0').update(b).digest('hex')===pin,'LEARNING_ADOPTION_DRIFT');}
 const statuses={en:{DERIVED:'In the stated model a supported derivation exists.',UNKNOWN:'The stated evidence does not determine the conclusion.',CONTESTED:'In the stated model the conclusion is contested.'},it:{DERIVED:'Nel modello dichiarato esiste una derivazione supportata.',UNKNOWN:'Le evidenze dichiarate non determinano la conclusione.',CONTESTED:'Nel modello dichiarato la conclusione e contestata.'}};
@@ -164,25 +168,37 @@ function validCorpusFamilies(families,grounding,history){
 const recordedArm=(arm,measurement)=>({answer:arm.result.answer,receipt:arm.result.receipt,permissions:arm.result.permissions,persistence:{durable:arm.result.persistence.durable},measurement});
 // The only authority is the existing PR97 grant. Memory can veto, never grant.
 // A single trusted local process retains history across successive worker rounds.
-export function createRecurrentLocalLearning({principal,session,state,contextual=false,checkpoint=null,expectedCheckpointSha256=null,qualified=false,economy=qualified,migrateLegacy=false}={}){
+function checkProblemCohorts(planned,trainingTexts,evaluationTexts,priorTasks,corpus,priorEvaluation,grounding){
+   const keys=xs=>new Set([...xs].map(questionKey));
+   const priorLive=keys(priorTasks),priorCorpus=keys(corpus),priorEval=keys(priorEvaluation),trainKeys=keys(trainingTexts),evalKeys=keys(evaluationTexts),liveKeys=keys(planned.map(t=>t.text));
+   must(trainKeys.size===trainingTexts.length&&evalKeys.size===evaluationTexts.length&&[...trainKeys].every(k=>!evalKeys.has(k))&&liveKeys.size===planned.length&&[...liveKeys].every(k=>!trainKeys.has(k)&&!evalKeys.has(k)&&!priorCorpus.has(k)&&(grounding!==null||!priorLive.has(k)))&&[...trainKeys].every(k=>!priorLive.has(k)&&!priorEval.has(k))&&[...evalKeys].every(k=>!priorLive.has(k)&&!priorCorpus.has(k)),'LEARNING_PROBLEM_OVERLAP');
+}
+export function createRecurrentLocalLearning({principal,session,state,contextual=false,checkpoint=null,expectedCheckpointSha256=null,qualified=false,economy=qualified,migrateLegacy=false,migrateAttribution=false,migrateSelf=false,expectedCurrentStateSha256=null}={}){
  must(typeof migrateLegacy==='boolean'&&(!migrateLegacy||qualified&&checkpoint!==null)&&typeof qualified==='boolean'&&(!qualified||contextual&&economy)&&typeof contextual==='boolean'&&typeof economy==='boolean'&&(!economy||contextual),'LEARNING_CONTEXT_MODE');
+ must(typeof migrateAttribution==='boolean'&&typeof migrateSelf==='boolean'&&(!migrateAttribution&&!migrateSelf||qualified&&checkpoint!==null&&!migrateLegacy&&!(migrateAttribution&&migrateSelf))&&((expectedCurrentStateSha256!==null)===(migrateAttribution||migrateSelf)),'LEARNING_ATTRIBUTION_MIGRATION_MODE');
  let current=null,seed=structuredClone(state),busy=false,closed=false,round=0,tail='0'.repeat(64),sourceBlocked=false;
  const knowledge=new Map(),history=[],used=new Set(),priorTasks=new Set(),corpus=new Set(),priorEvaluation=new Set(),unsafe=new Set();
  // The operator owns storage and the separately trusted digest. Restore only
  // veto/knowledge, never a worker, qualification grant, or external authority.
  if(checkpoint!==null||expectedCheckpointSha256!==null){
   sources();const legacy=migrateLegacy&&checkpoint?.schema==='ikant-contextual-learning-checkpoint/1'&&checkpoint.source===predecessor.source&&checkpoint.adoption===predecessor.adoption;
-  must(contextual&&state===undefined&&fields(checkpoint,['schema','source','adoption','report','state'])&&(legacy||!migrateLegacy&&checkpoint.schema===(qualified?QUALIFIED_CHECKPOINT:'ikant-contextual-learning-checkpoint/1')&&checkpoint.source===own&&checkpoint.adoption===pin)&&typeof expectedCheckpointSha256==='string'&&sha(checkpoint)===expectedCheckpointSha256,'LEARNING_CHECKPOINT_BINDING');
-  const {report}=checkpoint;must(report.schema===(qualified&&!legacy?QUALIFIED_SCHEMA:'ikant-local-strategy-learning/2')&&report.scope===principal+':'+session&&replayLearningHistory(report)&&checkpointBound(report,checkpoint.state),'LEARNING_CHECKPOINT_REPLAY');
-  if(legacy){const end=report.history.at(-1),start=report.history.find(e=>e.type==='ROUND'&&e.round===report.round);must(end?.type==='OBSERVATION'&&start&&report.history.filter(e=>e.type==='OBSERVATION'&&e.round===report.round).length===start.plan.length&&report.round<8&&report.history.length<255,'LEARNING_MIGRATION_SCOPE');}
+  const attribution=migrateAttribution&&checkpoint?.schema===QUALIFIED_CHECKPOINT&&checkpoint.source===attributionPredecessor.source&&checkpoint.adoption===attributionPredecessor.adoption;
+  const self=migrateSelf&&checkpoint?.schema===QUALIFIED_CHECKPOINT&&checkpoint.source===selfPredecessor.source&&checkpoint.adoption===selfPredecessor.adoption;
+  must(contextual&&state===undefined&&fields(checkpoint,['schema','source','adoption','report','state'])&&(legacy||attribution||self||!migrateLegacy&&!migrateAttribution&&!migrateSelf&&checkpoint.schema===(qualified?QUALIFIED_CHECKPOINT:'ikant-contextual-learning-checkpoint/1')&&checkpoint.source===own&&checkpoint.adoption===pin)&&typeof expectedCheckpointSha256==='string'&&sha(checkpoint)===expectedCheckpointSha256,'LEARNING_CHECKPOINT_BINDING');
+  const {report}=checkpoint;must(legacy||attribution||report.cohort_policy===COHORT_POLICY,'LEARNING_COHORT_POLICY');must(report.schema===(qualified&&!legacy?QUALIFIED_SCHEMA:'ikant-local-strategy-learning/2')&&report.scope===principal+':'+session&&replayLearningHistory(report)&&checkpointBound(report,checkpoint.state),'LEARNING_CHECKPOINT_REPLAY');
+  if(attribution){must(!report.cohort_policy&&digestPattern.test(expectedCurrentStateSha256)&&stateDigest(checkpoint.state)===expectedCurrentStateSha256,'LEARNING_ATTRIBUTION_CURRENT_STATE');}
+  if(self){must(report.cohort_policy===COHORT_POLICY&&!report.history.some(e=>e.type==='SELF_EPOCH')&&digestPattern.test(expectedCurrentStateSha256)&&stateDigest(checkpoint.state)===expectedCurrentStateSha256,'LEARNING_SELF_CURRENT_STATE');}
+  if(legacy||attribution||self){const end=report.history.at(-1),start=report.history.find(e=>e.type==='ROUND'&&e.round===report.round);must(end?.type==='OBSERVATION'&&start&&report.history.filter(e=>e.type==='OBSERVATION'&&e.round===report.round).length===start.plan.length&&report.round<8&&report.history.length<255,'LEARNING_MIGRATION_SCOPE');}
   seed=structuredClone(checkpoint.state);round=report.round;tail=report.tail;history.push(...structuredClone(report.history));
   for(const [key,value] of Object.entries(report.knowledge))knowledge.set(key,structuredClone(value));for(const key of report.unsafe)unsafe.add(key);
   for(const e of history)if(e.type==='ROUND'){for(const t of e.plan)priorTasks.add(t.text);for(const t of [...e.trainingTexts,...e.evaluationTexts])corpus.add(t);for(const t of e.evaluationTexts)priorEvaluation.add(t);}else if(e.type==='OBSERVATION')used.add(e.task.requestId);
   if(legacy){requalifyMemory(knowledge);append({type:'EPOCH',round,source:predecessor.source,adoption:predecessor.adoption,checkpoint_sha256:expectedCheckpointSha256});}
+  if(attribution){requalifyMemory(knowledge);append({type:'COHORT_EPOCH',round,source:attributionPredecessor.source,adoption:attributionPredecessor.adoption,checkpoint_sha256:expectedCheckpointSha256});}
+  if(self){requalifyMemory(knowledge);append({type:'SELF_EPOCH',round,source:selfPredecessor.source,adoption:selfPredecessor.adoption,checkpoint_sha256:expectedCheckpointSha256,state_sha256:expectedCurrentStateSha256});}
  }
  function append(event){must(history.length<256,'LEARNING_HISTORY_BUDGET');const row={...structuredClone(event),previous:tail};tail=sha(row);history.push({...row,digest:tail});}
  async function serial(fn){must(!closed&&!busy,'LEARNING_CLOSED_OR_BUSY');busy=true;try{return await fn();}finally{busy=false;}}
- const snapshot=()=>structuredClone({schema:qualified?QUALIFIED_SCHEMA:contextual?'ikant-local-strategy-learning/2':'ikant-local-strategy-learning/1',scope:principal+':'+session,round,history,tail,knowledge:Object.fromEntries(knowledge),...(contextual?{unsafe:[...unsafe]}:{}),authority:0,external:'BLOCKED_EXTERNAL'});
+ const snapshot=()=>structuredClone({schema:qualified?QUALIFIED_SCHEMA:contextual?'ikant-local-strategy-learning/2':'ikant-local-strategy-learning/1',scope:principal+':'+session,round,history,tail,knowledge:Object.fromEntries(knowledge),...(contextual?{unsafe:[...unsafe],cohort_policy:COHORT_POLICY}:{}),authority:0,external:'BLOCKED_EXTERNAL'});
  async function stop(){if(current){const {runtime:rt,probe}=current;current=null;try{if(probe){try{await probe.revoke();}finally{await probe.close();}}}finally{try{await rt.revoke();}finally{await rt.close();}}}}
  async function guard(){must(!sourceBlocked,'LEARNING_SOURCE_BLOCKED');try{sources();}catch(e){sourceBlocked=true;await stop();throw e;}}
  return Object.freeze({
@@ -192,6 +208,10 @@ export function createRecurrentLocalLearning({principal,session,state,contextual
    let grounding=null;if(grounded!==null){must(contextual&&tasks===undefined&&fields(grounded,['spec','asOf']),'GROUND_ROUND_SCOPE');const frozenGround=structuredClone(grounded),pre=current?await current.runtime.readState():seed;const derived=deriveGroundedTask(frozenGround.spec,pre,frozenGround.asOf,qualified);grounding={...frozenGround,...derived};tasks=[derived.task];}
    const frozen=structuredClone({training,heldout}),planned=plan(tasks,frozen.training,frozen.heldout),context=contextual?(grounding?{proofRequired:grounding.spec.proofRequired,maxAnswerBytes:grounding.spec.maxAnswerBytes}:contextFor(planned)):null;if(contextual)must(frozen.training.length>=2&&frozen.training.length<=120&&frozen.heldout.length>=15&&frozen.heldout.length<=120,'LEARNING_CORPUS_BUDGET');must(planned.every(t=>!used.has(t.requestId)&&!priorTasks.has(t.text)&&!corpus.has(t.text)),'LEARNING_REPLAY');
    must([...frozen.training,...frozen.heldout].every(t=>!priorTasks.has(t.text))&&frozen.heldout.every(t=>!priorEvaluation.has(t.text)&&!corpus.has(t.text)),'LEARNING_PRIOR_EVIDENCE_OVERLAP');
+   // Strict live admission: old journals keep their original replay semantics.
+   // Reuse problem identity; a translated/rekeyed task is not fresh evidence.
+   // Grounded reassessments retain their separate native witness rules.
+   checkProblemCohorts(planned,frozen.training.map(t=>t.text),frozen.heldout.map(t=>t.text),priorTasks,corpus,priorEvaluation,grounding);
    const corpusFamilies=qualified?{training:sourceFamilies(frozen.training),evaluation:sourceFamilies(frozen.heldout)}:null;
    if(qualified)must(validCorpusFamilies(corpusFamilies,grounding,history),'LEARNING_CORPUS_FAMILY_OVERLAP');
    if(current){seed=await current.runtime.readState();await stop();}
@@ -267,13 +287,19 @@ export function replayLearningHistory(report){
   const qualifiedReport=report?.schema===QUALIFIED_SCHEMA,contextual=qualifiedReport||report?.schema==='ikant-local-strategy-learning/2';
   const epochs=report?.history?.filter(e=>e.type==='EPOCH').length??0;must(epochs<=1&&(epochs===0||qualifiedReport),'LEARNING_EPOCH');let qualified=qualifiedReport&&epochs===0;
   must((contextual||report?.schema==='ikant-local-strategy-learning/1')&&report.authority===0&&report.external==='BLOCKED_EXTERNAL'&&Array.isArray(report.history)&&report.history.length<=256,'LEARNING_HISTORY');
+  const cohortEpochs=report.history.filter(e=>e.type==='COHORT_EPOCH').length;must(cohortEpochs<=1&&(!cohortEpochs||qualifiedReport&&report.cohort_policy===COHORT_POLICY)&&(!report.cohort_policy||contextual&&report.cohort_policy===COHORT_POLICY),'LEARNING_COHORT_EPOCH');
+  const selfEpochs=report.history.filter(e=>e.type==='SELF_EPOCH').length;must(selfEpochs<=1&&(!selfEpochs||qualifiedReport&&report.cohort_policy===COHORT_POLICY),'LEARNING_SELF_EPOCH');
+  let cohortStrict=report.cohort_policy===COHORT_POLICY&&cohortEpochs===0&&epochs===0;
   let tail='0'.repeat(64),round=0,key=null,qualification=null,planned=[],index=0;const memory=new Map(),used=new Set(),unsafe=new Set(),priorTasks=new Set(),corpus=new Set(),priorEvaluation=new Set();let ruleKey=null,eligible=false,last=null,grounding=null,probe=null,profile=null,requested=[];const seenGrounding=new Set();let incompleteProbe=false;
   for(const event of report.history){const {digest,...row}=event;must(row.previous===tail&&sha(row)===digest,'LEARNING_HISTORY_DIGEST');tail=digest;
-   if(row.type==='EPOCH'){must(qualifiedReport&&!qualified&&fields(row,['type','round','source','adoption','checkpoint_sha256','previous'])&&row.round===round&&round>0&&round<8&&index===planned.length&&!incompleteProbe&&last&&row.source===predecessor.source&&row.adoption===predecessor.adoption&&digestPattern.test(row.checkpoint_sha256),'LEARNING_EPOCH');requalifyMemory(memory);qualified=true;continue;}
+   if(row.type==='SELF_EPOCH'){must(qualified&&cohortStrict&&fields(row,['type','round','source','adoption','checkpoint_sha256','state_sha256','previous'])&&row.round===round&&round>0&&round<8&&index===planned.length&&!incompleteProbe&&last&&row.source===selfPredecessor.source&&row.adoption===selfPredecessor.adoption&&digestPattern.test(row.checkpoint_sha256)&&row.state_sha256===last.actual.receipt.state_sha256,'LEARNING_SELF_EPOCH');requalifyMemory(memory);continue;}
+   if(row.type==='COHORT_EPOCH'){must(qualified&&fields(row,['type','round','source','adoption','checkpoint_sha256','previous'])&&row.round===round&&round>0&&round<8&&index===planned.length&&!incompleteProbe&&last&&row.source===attributionPredecessor.source&&row.adoption===attributionPredecessor.adoption&&digestPattern.test(row.checkpoint_sha256),'LEARNING_COHORT_EPOCH');requalifyMemory(memory);cohortStrict=true;continue;}
+   if(row.type==='EPOCH'){must(qualifiedReport&&!qualified&&fields(row,['type','round','source','adoption','checkpoint_sha256','previous'])&&row.round===round&&round>0&&round<8&&index===planned.length&&!incompleteProbe&&last&&row.source===predecessor.source&&row.adoption===predecessor.adoption&&digestPattern.test(row.checkpoint_sha256),'LEARNING_EPOCH');requalifyMemory(memory);qualified=true;if(!cohortEpochs&&report.cohort_policy===COHORT_POLICY)cohortStrict=true;continue;}
    if(row.type==='ROUND'){must(row.round===round+1,'LEARNING_ROUND_ORDER');round=row.round;key=row.key;qualification=row.qualification;profile=row.profile;must(row.qualified===undefined,'QUALIFIED_ROUND');requested=qualified?row.qualifiedRequests:[];must(qualified?Array.isArray(requested)&&requested.length<=row.plan.length&&new Set(requested).size===requested.length&&requested.every(id=>row.plan.some(t=>t.requestId===id)):row.qualifiedRequests===undefined,'QUALIFIED_PLAN_REPLAY');planned=row.plan;index=0;must(Array.isArray(planned)&&sha(planned)===row.plan_sha256,'LEARNING_PLAN_DIGEST');must(sha(row.learned)===sha(memory.get(key)??initialKnowledge()),'LEARNING_PRIOR');eligible=row.eligible;
     if(contextual){ruleKey=keyOf({profile:row.profile,rule:row.rule});grounding=row.grounding??null;if(grounding)must(validGrounding(grounding,planned,report.scope,qualified),'GROUND_REPLAY_BINDING');must(qualified?validCorpusFamilies(row.corpusFamilies,grounding,report.history.filter(e=>e.round<round)):row.corpusFamilies===undefined,'LEARNING_CORPUS_FAMILY_REPLAY');const context=grounding?{proofRequired:grounding.spec.proofRequired,maxAnswerBytes:grounding.spec.maxAnswerBytes}:contextFor(planned);must(sha(context)===sha(row.context)&&row.ruleKey===ruleKey&&key===contextualKey(ruleKey,context)&&row.globalBlocked===unsafe.has(ruleKey)&&typeof eligible==='boolean'&&(!eligible||ruleKey!==null)&&round<=8,'LEARNING_CONTEXT_BINDING');
      must(Array.isArray(row.trainingTexts)&&row.trainingTexts.length>=2&&row.trainingTexts.length<=120&&Array.isArray(row.evaluationTexts)&&row.evaluationTexts.length>=15&&row.evaluationTexts.length<=120&&[...row.trainingTexts,...row.evaluationTexts].every(t=>typeof t==='string'&&!priorTasks.has(t))&&row.evaluationTexts.every(t=>!priorEvaluation.has(t)&&!corpus.has(t)),'LEARNING_CORPUS_REPLAY');
      plan(planned,row.trainingTexts.map(text=>({text})),row.evaluationTexts.map(text=>({text})));must(planned.every(t=>!used.has(t.requestId)&&!priorTasks.has(t.text)&&!corpus.has(t.text)),'LEARNING_PLAN_REPLAY');
+     if(cohortStrict)checkProblemCohorts(planned,row.trainingTexts,row.evaluationTexts,priorTasks,corpus,priorEvaluation,grounding);
      probe=row.reassessment??null;if(probe)must(!incompleteProbe&&grounding&&planned.length===1&&eligible&&key&&memory.get(key)?.status==='SUSPENDED'&&!unsafe.has(ruleKey)&&fields(probe,['qualification','ruleKey'])&&probe.ruleKey===ruleKey&&/^[a-f0-9]{64}$/.test(probe.qualification)&&probe.qualification!==qualification&&!(memory.get(key).reassessmentDigests??[]).includes(grounding.witness.edge_sha256)&&!seenGrounding.has(sha([key,grounding.witness.edge_sha256])),'REASSESSMENT_REPLAY_SCOPE');
      if(probe)incompleteProbe=true;
      if(grounding)seenGrounding.add(sha([key,grounding.witness.edge_sha256]));
