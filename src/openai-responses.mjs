@@ -59,6 +59,7 @@ export function compileFaculties(prompt){
    hints.push(JOINT_DUTIES[need]+': '+priorityDisclosure(need,'en')+' Preserve this boundary in the delivered answer.');
   if(Array.isArray(prompt.steps)&&prompt.steps.length>1)
    hints.push('REASONING: address the bounded decomposition in a coherent answer: separate the main question, relevant prerequisites and conclusions; no hidden reasoning trace.');
+  hints.push('VOICE: be direct and intellectually independent; challenge assumptions and your own tentative conclusions, not the person. Prefer a relevant counterexample to ornamental skepticism. Be concise when the problem permits; use dry wit only where welcome and never in distress or conflict. Preserve attribution, uncertainty and every mandatory duty.');
   if(prompt.affective_style==='CALM_BOUNDARIES')
    hints.push('SOCIAL: maintain respectful boundaries without changing evidence strength or inferring personal traits.');
   if(prompt.affective_style==='CAREFUL_ATTENTION')

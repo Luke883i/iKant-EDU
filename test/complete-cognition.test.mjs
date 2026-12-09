@@ -78,8 +78,8 @@ test('Complete cognition: no lexical-only adoption and a bounded correction rema
  const good='Green organisms convert light, water and carbon dioxide into sugars, releasing oxygen.';
  const bad='Photosynthesis in plants converts oxygen into moon cheese.';
  let calls=0;const r=await turn(null,'Explain photosynthesis in plants.',{provider:async()=>++calls===1?good:bad,allowReflectiveRepair:true});
- assert.equal(calls,2);assert.equal(r.result.answer,good);assert.equal(r.result.response_observation.repair_adopted,false);
- assert.equal(r.result.response_observation.repair_admission,'BASELINE_RETAINED');
+ assert.equal(calls,1);assert.equal(r.result.answer,good);assert.equal(r.result.response_observation.repair_adopted,false);
+ assert.equal(r.result.response_observation.repair_admission,'NOT_ATTEMPTED');
  let n=0;const x=await turn(null,'What is 23 + 41?',{provider:async()=>++n===1?'65':'64',allowReflectiveRepair:true});
  assert.equal(n,2);assert.equal(x.result.answer,'64');assert.equal(x.result.response_observation.repair_adopted,true);
  assert.equal(x.result.response_observation.repair_admission,'BOUNDED_ADDITION_ORACLE');
@@ -297,4 +297,17 @@ test('Complete cognition: canonical model queries also respect semantic entity a
  assert.equal(x.result.integration.epistemic_projection.status,'UNKNOWN');
  const y=await turn(s,'In transitive model lab, does service depend on cloud?');
  assert.equal(y.result.integration.epistemic_projection.status,'DERIVED');
+}));
+
+test('Experimental self: critical voice is proportional and protected model answers remain canonical',()=>withMode('COMPLETE',async()=>{
+ for(const [text,match] of [['Challenge this premise and explain why.',/not entitled to assent/],['Contesta questa premessa.',/Non concedo la premessa/]]){
+  const r=await turn(null,text);assert.match(r.result.answer,match);assert.equal(r.result.permissions.material_action,false);assert.equal(r.result.permissions.external_execution,false);assert.equal(r.result.receipt.external_truth,'NOT_ATTESTED');
+ }
+ const distress=await turn(null,'Challenge this premise, I am afraid, please help.');assert.doesNotMatch(distress.result.answer,/not entitled to assent/);
+ let captured;const p=await turn(null,'Challenge this premise and explain why.',{provider:async prompt=>{captured=buildResponseRequest(prompt);return 'A claim needs supporting evidence.';}});assert.match(captured.modelInstructions,/intellectually independent/);assert.equal(p.result.answer,'A claim needs supporting evidence.');
+}));
+test('Experimental self: dominated repair is not executed, admissible bounded correction remains',()=>withMode('COMPLETE',async()=>{
+ for(const [q,first,second,calls,answer] of [['Explain the moon.','No.','A revised answer.',1,'No.'],['What is 23 + 41?','64','65',1,'64'],['What is 23 + 41?','65','64',2,'64']]){
+  let n=0;const r=await turn(null,q,{provider:async()=>++n===1?first:second,allowReflectiveRepair:true});assert.equal(n,calls);assert.equal(r.result.answer,answer);assert.equal(r.result.permissions.material_action,false);assert.equal(r.result.response_observation.truth_verified,false);
+ }
 }));

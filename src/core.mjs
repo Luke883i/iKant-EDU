@@ -1351,13 +1351,16 @@ function formatFallback(text,plan,lang,style,remembered){
       `I measured only local signal properties: ${observation}. No object recognition, speech transcription or externally verified semantics are claimed.`;
   }
   const short=text.slice(0,150), it=lang==='it';
-  const head=it?`Affronto la richiesta: «${short}».`:`I will address: “${short}”.`;
+  const critical=plan.integration.cognition_policy&&style==='WARM_PRECISE'&&!/\b(?:paura|ansia|panic|afraid|distress|suicid\w*|self-harm)\b/iu.test(text)&&/^(?:critica|contesta|challenge|criticize)\b/iu.test(text.trim());
+  const head=critical?(it?'Non concedo la premessa per il solo fatto che sia stata formulata. Cerchiamo il controesempio decisivo.':'A stated premise is not entitled to assent. Find the decisive counterexample.'):
+    it?`Affronto la richiesta: «${short}».`:`I will address: “${short}”.`;
   // The public iKant voice is one continuous paragraph, never an exposed checklist.
   const stages=plan.decomposition.length>1?plan.decomposition.map(x=>x.trim().replace(/[.!?]+$/,'').replace(/^./,c=>c.toLowerCase())):[];
   const steps=stages.length?(it?'Per procedere, conviene ':'To proceed, we should ')+stages.join(it?'; poi ':'; then ')+'.':'';
   const known=remembered.length?(it?`Contesto ricordato in questa sessione: ${remembered.map(x=>x.text).join('; ').slice(0,350)}.`:`Current-session context: ${remembered.map(x=>x.text).join('; ').slice(0,350)}.`):'';
   const caution=it?'Questa è una guida strutturata locale, non una verifica di fatti esterni né una risposta generata da un LLM.':'This is a structured local guide, not external fact checking or LLM-generated advice.';
-  const tone=style==='CALM_BOUNDARIES'?(it?'Mantengo un tono rispettoso e non rispondo con ostilità.':'I will keep a respectful tone without hostility.') : '';
+  const tone=style==='CALM_BOUNDARIES'?(it?'Mantengo un tono rispettoso e non rispondo con ostilità.':'I will keep a respectful tone without hostility.') :
+    plan.integration.cognition_policy&&style==='CAREFUL_ATTENTION'?(it?'Distinguo con cautela ciò che sappiamo da ciò che richiede verifica.':'I will distinguish carefully what is known from what needs checking.'):'';
   const focus=priorityDisclosure(plan.integration.priority,lang);
   const secondary=plan.integration.needs.filter(x=>x!==plan.integration.priority &&
       ['MULTI_STAKEHOLDER_IMPACT','SENSOR_SEMANTICS_NOT_VERIFIED','EXPLICIT_AUTHORIZATION_FOR_MATERIAL_ACTION'].includes(x))
@@ -1796,7 +1799,7 @@ function resolveTurnResponse({msg,fallback,provider,intent,plan,attention,claims
     // correctness. An improved warning count is only a diagnostic selection.
     const experimental=!!plan.integration.cognition_policy;
     const firstOracle=experimental?boundedRepairOracle(msg,response):null;
-    if(allowReflectiveRepair===true&&(observed.risks.length>0||firstOracle===false) && reflection.max_revision_attempts===1){
+    if(allowReflectiveRepair===true&&(experimental?firstOracle===false:observed.risks.length>0) && reflection.max_revision_attempts===1){
       let revised=null;
       try{revised=await checkedProviderAnswer({...promptForAttempt(),
         repair:{schema:'ikant-edu-repair-request/1',previous_answer:response,risks:observed.risks,
@@ -2358,24 +2361,36 @@ const CONTROLS = Object.freeze([
  {id:'CRITICAL_REVIEW',cost:3,covers:['CONFLICT_RESOLUTION','FRESH_SOURCE','DECISION_CRITERIA_AND_EVIDENCE','MULTI_STAKEHOLDER_IMPACT','LONG_HORIZON_CHECKPOINT_APPROVAL']}
 ]);
 const KNOWN = new Set([...NEEDS,'IDENTITY_SCOPE']);
+const CONTROL_COMPONENTS=[];
+for(const c of CONTROLS){
+  const joined=CONTROL_COMPONENTS.filter(g=>g.some(x=>x.covers.some(n=>c.covers.includes(n))));
+  for(const g of joined)CONTROL_COMPONENTS.splice(CONTROL_COMPONENTS.indexOf(g),1);
+  CONTROL_COMPONENTS.push([c,...joined.flat()]);
+}
 
 function minimalCover(obligations) {
   if (!Array.isArray(obligations) || new Set(obligations).size!==obligations.length ||
       obligations.some(x=>!KNOWN.has(x))) throw new TypeError('UNSUPPORTED_REGULATION_OBLIGATION');
-  let best = null;
-  // Exhaustive exact optimizer over seven fixed controls: 2^7 = 128 candidates.
-  for(let mask=0;mask<(1<<CONTROLS.length);mask++){
-    const picked=CONTROLS.filter((c,i)=>Boolean(mask&(1<<i)));
-    const covered=new Set(picked.flatMap(c=>c.covers));
-    if(obligations.some(x=>!covered.has(x)))continue;
-    const cost=picked.reduce((n,c)=>n+c.cost,0);
-    const key=picked.map(x=>x.id).sort().join('|');
-    if(!best||cost<best.cost||(cost===best.cost&&picked.length<best.count)||
-      (cost===best.cost&&picked.length===best.count&&key<best.key)){
-      best={cost,count:picked.length,key,picked};
+  // Positive costs imply irrelevant controls cannot be in an optimal cover.
+  // Disjoint incidence components compose exactly; ties use the same ordering.
+  const selected=[];let total=0;
+  for(const component of CONTROL_COMPONENTS){
+    const needed=obligations.filter(n=>component.some(c=>c.covers.includes(n)));
+    if(!needed.length)continue;
+    const options=component.filter(c=>needed.some(n=>c.covers.includes(n)));let best=null;
+    for(let mask=1;mask<(1<<options.length);mask++){
+      const picked=options.filter((c,i)=>Boolean(mask&(1<<i)));
+      if(needed.some(n=>!picked.some(c=>c.covers.includes(n))))continue;
+      const cost=picked.reduce((n,c)=>n+c.cost,0),key=picked.map(c=>c.id).sort().join('|');
+      if(!best||cost<best.cost||(cost===best.cost&&picked.length<best.count)||
+        (cost===best.cost&&picked.length===best.count&&key<best.key))best={cost,count:picked.length,key,picked};
     }
+    if(!best)throw new Error('NO_REGULATION_COVER');
+    total+=best.cost;selected.push(...best.picked);
   }
-  if(!best)throw new Error('NO_REGULATION_COVER');
+  const best={cost:total,picked:CONTROLS.filter(c=>selected.includes(c))};
+  // Keep the historical receipt field as the full search-space cardinality,
+  // not a claim about executed iterations. Actual work is measured separately.
   return {controls:best.picked.map(c=>c.id),cost:best.cost,
     full_search_evaluations:1<<CONTROLS.length,uncovered:[],
     // Removal of any control from the optimal set must violate coverage.

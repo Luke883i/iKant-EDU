@@ -165,3 +165,17 @@ test('R11 rejects swapped claim statuses even when aggregate contested count sta
  assert.equal(validateState(tampered,principal,session),true);
  await assert.rejects(()=>run('Verifica la contraddizione',tampered),/REGULATION_CLAIM_STATUS_MISMATCH/);
 });
+
+test('R11 factored exact minimum cover matches an exhaustive reference over every obligation subset',async()=>{
+ const {readFileSync,writeFileSync,unlinkSync}=await import('node:fs');const {fileURLToPath,pathToFileURL}=await import('node:url');const {join,dirname}=await import('node:path');
+ const dir=dirname(fileURLToPath(new URL('../src/core.mjs',import.meta.url))),path=join(dir,'.cover-test-'+process.pid+'.mjs');
+ const src=readFileSync(join(dir,'core.mjs'),'utf8');writeFileSync(path,src+'\nexport {minimalCover};\n',{flag:'wx'});
+ try{
+ const {minimalCover}=await import(pathToFileURL(path).href);
+ const controls=[['EVIDENCE_AUDIT',2,[0,1,9,11]],['ERROR_RECHECK',2,[2,3]],['DELIBERATION',2,[7,8]],['AUTHORITY_BOUNDARY',1,[10]],['CONTEXT_BOUNDARY',1,[4,5,6]],['IDENTITY_BOUNDARY',1,[12]],['CRITICAL_REVIEW',3,[0,1,9,7,8]]];
+ const names=['CONFLICT_RESOLUTION','FRESH_SOURCE','RECHECK_AFTER_REPORTED_ERROR','PROCEDURAL_POLICY_RECHECK','SENSOR_SEMANTICS_NOT_VERIFIED','MISSING_MEDIA_INPUT','MISSING_RECALL_CONTEXT','MULTI_STAKEHOLDER_IMPACT','LONG_HORIZON_CHECKPOINT_APPROVAL','DECISION_CRITERIA_AND_EVIDENCE','EXPLICIT_AUTHORIZATION_FOR_MATERIAL_ACTION','INDEPENDENT_ORACLE_MISSING','IDENTITY_SCOPE'];
+ const masks=Array.from({length:128},(_,m)=>{const a=controls.filter((_,i)=>m&(1<<i));return {controls:a.map(x=>x[0]),cost:a.reduce((n,x)=>n+x[1],0),coverage:a.reduce((n,x)=>n|x[2].reduce((r,i)=>r|(1<<i),0),0),key:a.map(x=>x[0]).sort().join('|')};}).sort((a,b)=>a.cost-b.cost||a.controls.length-b.controls.length||(a.key<b.key?-1:a.key>b.key?1:0));
+ for(let m=0;m<8192;m++){const expected=masks.find(x=>(x.coverage&m)===m),actual=minimalCover(names.filter((_,i)=>m&(1<<i)));assert.deepEqual(actual.controls,expected.controls);assert.equal(actual.cost,expected.cost);assert.equal(actual.individually_necessary,true);}
+ assert.throws(()=>minimalCover(['UNKNOWN']),/UNSUPPORTED_REGULATION_OBLIGATION/);assert.throws(()=>minimalCover([names[0],names[0]]),/UNSUPPORTED_REGULATION_OBLIGATION/);
+ }finally{unlinkSync(path);}
+});

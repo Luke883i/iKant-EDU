@@ -12,9 +12,9 @@ const now='2026-12-03T08:00:00.000Z',principal='recurrent-local',session='qualif
 const sha=s=>createHash('sha256').update(s).digest('hex');
 const digest=x=>sha(JSON.stringify(x));
 const single=[['a','b','f'],['b','z','g']],alternate=[...single,['a','c','h'],['c','z','i']];
-function fixture(model,edges,outcome,path=null,stratum='knowledge',it=false){
- let state=initialState(principal,session);const f=sha(model+':f');
- for(const [i,[a,b,family]] of edges.entries())state=addEvidence(state,{claimId:'c'+i,statement:'In model '+model+', '+a+' depends on '+b+'.',sourceId:'s'+i,sourceFingerprint:sha(model+':'+family),observedAt:now},principal,session).state;
+function fixture(model,edges,outcome,path=null,stratum='knowledge',it=false,rootEpoch=''){
+ let state=initialState(principal,session);const f=sha(model+':f'+rootEpoch);
+ for(const [i,[a,b,family]] of edges.entries())state=addEvidence(state,{claimId:'c'+i,statement:'In model '+model+', '+a+' depends on '+b+'.',sourceId:'s'+i,sourceFingerprint:sha(model+':'+family+rootEpoch),observedAt:now},principal,session).state;
  const q=it?'Nel modello transitivo '+model+', a dipende da z?':'In transitive model '+model+', does a depend on z?';
  return {family:model,stratum,text:q+(outcome===null?'':(it?' Senza la famiglia fonte ':' Without source family ')+f+'.'),state,principal,session,now,language:it?'it':'en',expected:{status:'DERIVED',outcome,path},q};
 }
@@ -34,6 +34,19 @@ function task(n,id,path=['a','w','z'],maxAnswerBytes=8192,it=false){const f=fixt
 const grant=(q,extra={})=>({ack:'LOCAL_OPERATOR_ADOPT_QUALIFIED_STRATEGY',scope:q.scope,qualification_sha256:q.qualification_sha256,ttlMs:600000,maxTurns:8,...extra});
 function host(state=seed()){return createRecurrentLocalLearning({principal,session,state});}
 const rehash=r=>{let tail='0'.repeat(64);for(const event of r.history){delete event.digest;event.previous=tail;tail=digest(event);event.digest=tail;}r.tail=tail;return r;};
+test('Problem cohorts stay disjoint across local recurrent rounds',async()=>{
+ for(const kind of ['rekey-evaluation','translate-live-task']){
+  const h=createRecurrentLocalLearning({principal,session,state:seed(),contextual:true,qualified:true});
+  try{
+   const first=await data('prior');await h.startRound({...first,tasks:[task(0,'first')]});await h.observe('mcp');
+   const before=h.snapshot(),state=await h.readState(),fresh=await data('fresh');
+   if(kind==='rekey-evaluation')fresh.heldout[0]={...fixture('priorhold0a',[['a','p','f'],['p','q','g'],['q','z','h']],'UNKNOWN',null,'knowledge',true,'-rekey'),family:'rekeyed-prior-holdout'};
+   await assert.rejects(h.startRound({...fresh,tasks:[task(kind==='translate-live-task'?0:1,'second',['a','w','z'],8192,kind==='translate-live-task')]}),/LEARNING_PROBLEM_OVERLAP/);
+   assert.deepEqual(h.snapshot(),before);assert.deepEqual(await h.readState(),state);assert.equal(replayLearningHistory(before),true);
+   await h.startRound({...await data('control'),tasks:[task(2,'control')]});assert.equal(h.snapshot().round,2);
+  }finally{await h.close();}
+ }
+});
 test('Learning recurrent causal memory, degradation and selective future veto',async()=>{
  const h=host(),initial=await h.readState();let contrast;
  try{
@@ -586,4 +599,22 @@ test('Native ordinary core reuses private predecision reads without changing the
   assert.equal(readFileSync(join(root,'src/core.mjs'),'utf8'),source);
   console.log('ORDINARY_PREDECISION '+JSON.stringify({cases,prior_reads:oldReads,active_reads:[2,1],physical_semantic_killed:3,physical_economy_killed:1,equivalent_preserved:1,authority:0}));
  }finally{for(const path of files)unlinkSync(path);for(const k of keys){if(saved[k]===undefined)delete process.env[k];else process.env[k]=saved[k];}for(const tag of ['old','positive','graph','expiry','lifetime','economy','equivalent'])for(const n of ['retrieve','claims'])delete globalThis['__ikantReads_'+tag+'_'+n];}
+});
+
+test('Attribution migration binds the exact predecessor and preserves historical veto scope',async()=>{
+ const h=createRecurrentLocalLearning({principal,session,state:seed(),contextual:true,qualified:true});let saved;
+ try{await h.startRound({...await data('migrationfixture'),tasks:[task(0,'first')]});await h.observe('mcp');saved=await h.checkpoint();}finally{await h.close();}
+ // Simulate the predecessor envelope; the capsule separately replays an actual PR126 checkpoint.
+ const checkpoint=structuredClone(saved.checkpoint);delete checkpoint.report.cohort_policy;checkpoint.source='2527b33428cfc132564ce7777e7ef338ed3074ac908badcf6ef0afa9431e8260';checkpoint.adoption='695c38b546fb3f29b80ae62b61b248c04b661fe0';
+ const opts={principal,session,contextual:true,qualified:true,checkpoint,expectedCheckpointSha256:digest(checkpoint)};
+ assert.throws(()=>createRecurrentLocalLearning(opts),/LEARNING_CHECKPOINT_BINDING/);
+ const migration={...opts,migrateAttribution:true,expectedCurrentStateSha256:checkpoint.report.history.findLast(e=>e.type==='OBSERVATION').actual.receipt.state_sha256};
+ assert.throws(()=>createRecurrentLocalLearning({...migration,expectedCurrentStateSha256:'0'.repeat(64)}),/LEARNING_ATTRIBUTION_CURRENT_STATE/);
+ assert.throws(()=>createRecurrentLocalLearning({...migration,expectedCheckpointSha256:'0'.repeat(64)}),/LEARNING_CHECKPOINT_BINDING/);
+ assert.throws(()=>createRecurrentLocalLearning({...migration,session:'foreign'}),/LEARNING_CHECKPOINT_REPLAY/);
+ const q=createRecurrentLocalLearning(migration);try{
+  const report=q.snapshot();assert.equal(report.history.at(-1).type,'COHORT_EPOCH');assert.deepEqual(report.history.slice(0,-1),checkpoint.report.history);assert.deepEqual(await q.readState(),checkpoint.state);assert.equal(replayLearningHistory(report),true);assert.ok(Object.values(report.knowledge).every(x=>x.positive===0));await assert.rejects(q.authorize({}),/LEARNING_SUSPENDED/);
+  await q.startRound({...await data('migrationnew'),tasks:[task(1,'second')]});await q.observe('chat');assert.equal(replayLearningHistory(q.snapshot()),true);
+  const forged=structuredClone(q.snapshot()),round=forged.history.find(e=>e.type==='ROUND'&&e.round===2);round.evaluationTexts[0]=round.trainingTexts[0];assert.equal(replayLearningHistory(rehash(forged)),false);
+ }finally{await q.close();}
 });

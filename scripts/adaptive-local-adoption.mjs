@@ -7,10 +7,10 @@ import {performance} from 'node:perf_hooks';
 const sha=x=>createHash('sha256').update(JSON.stringify(x)).digest('hex');
 const pins={
  'assets/branding/ikant-oneshell.png':'cc6fa4eeb31ae76c4db35d8a571799c355014a1a',
- 'ontology.json':'2d919e60cdf0c344ada6382cf82ed9aa13a76887',
- 'scripts/adaptive-strategy-synthesis.mjs':'b90f7a15fbbda141c0b9ae126d8c03cac125380b',
- 'src/cognitive-backlog.mjs':'c317eafe4281e58a8e1b57b1f70b4b4ec1380342',
- 'src/core.mjs':'43724c995fd0c2e2f818592f0a90920685eedbbe',
+ 'ontology.json':'7db770e001d5faf930a0b5534148cdc38134d1b2',
+ 'scripts/adaptive-strategy-synthesis.mjs':'2227432ac75341045ec53aa37a36104128b65e00',
+ 'src/cognitive-backlog.mjs':'3ded2f6f62f109869a92e22a32cafa1b1d28cc44',
+ 'src/core.mjs':'a5a1b8c55341d382da8ac2037f8ee1226ecd3429',
  'src/decision-control-admission.mjs':'74e09913f838a8adf5d627a16e02d6ef4119f719',
  'src/faculties.mjs':'a39f96bf44e7f8144b0f43278a161d012f48da6b',
  'src/focus-trust-policy.mjs':'613df8beee52d3a7180b938b0ac705721dc29f97',
@@ -21,7 +21,7 @@ const pins={
  'src/m2-workos-identity.mjs':'002f17b1ef3835d4e4d42b39b4a348544eabac6e',
  'src/oneshell-visual.mjs':'0eadb4124470ee2c4f69b8f18c9d28e8d1568d1d',
  'src/oneshell.mjs':'77fd1d1c629cd8cd6a750603b594d0349f5bff8c',
- 'src/openai-responses.mjs':'e95f1e73079c8ee506a82a4635c595d7052f16ab',
+ 'src/openai-responses.mjs':'632a74506e29433636252998be0c8896d1aea083',
  'src/paired-llm.mjs':'3988b9424ec367057731998538de0a6ca4f92ec2',
  'src/render-ingress.mjs':'8ab60fa8011e741186d12cfe222e251a405c98bf',
  'src/server.mjs':'df26d6665275dd1ee4c04ff03d0f0399c6aa83ae',
