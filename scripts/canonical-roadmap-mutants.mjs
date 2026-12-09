@@ -15,6 +15,11 @@ const files=[contract,archive,'contracts/mcp-release-roadmap-r10.json',
   'contracts/audit4-reflection2-source.json',
   'README.md','docs/INDEX.md','docs/ROADMAP.md'];
 const changes=[
+ ['active_route_removed',contract,c=>{delete c.roadmap_alignment.convergence.active_route;return c;},'ACTIVE_ROUTE_MISSING'],
+ ['active_duplicate',contract,c=>{c.roadmap_alignment.convergence.active_route.phases[5].id='F04';return c;},'ACTIVE_PHASE_BINDING'],
+ ['active_early_close',contract,c=>{c.roadmap_alignment.convergence.active_route.phases[4].status='MERGED_PASS_SCOPED';return c;},'ACTIVE_UNVERIFIED_CLOSURE'],
+ ['active_crosswalk_loss',contract,c=>{c.roadmap_alignment.convergence.active_route.subphases.pop();return c;},'ACTIVE_SUBPHASE_CROSSWALK'],
+ ['active_external_waiver',contract,c=>{c.roadmap_alignment.convergence.active_route.external='PASS';return c;},'ACTIVE_ROUTE_SCOPE'],
  ['stage_removed',contract,c=>{c.stages.pop();return c;},'STAGE_COUNT_DRIFT'],
  ['forward_cycle',contract,c=>{c.stages[3].needs=['K3'];return c;},'NOT_LINEAR'],
  ['fake_authorization_pass',contract,c=>{c.stages[2].status='PASS_SCOPED';return c;},'UNATTESTED_PASS'],

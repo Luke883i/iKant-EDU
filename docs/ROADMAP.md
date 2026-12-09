@@ -2,7 +2,25 @@
 
 ## Roadmap convergente di sviluppo locale
 
-**Prossimo lavoro locale non distruttivo:** `6.A` (solo audit consumatori; candidata, CI nativa e review necessarie). **Accettazione storica ancora aperta:** `5.E.7.a`. Nessuna cancellazione, grant o promozione.
+**Fase operativa corrente:** `F04`. **Gate globale indipendente:** `K1.REVIEW`. F04 resta candidata fino alla qualificazione del successore; F05 non e ancora attiva. Nessun grant, cancellazione o promozione.
+
+| Fase | Capacita | Stato | Uscita / evidenza |
+| --- | --- | --- | --- |
+| F00 | Fondamenti scientifici | LOCAL_PROGRAM_COMPLETE | Laboratorio locale 000-010; non prova indipendente. |
+| F01 | Integrita costituzionale | MERGED_PASS_SCOPED | Integrita locale qualificata; PR125 merged. |
+| F02 | Esperienza attribuibile | MERGED_PASS_SCOPED | Esperienza locale attribuibile; PR126 merged. |
+| F03 | Io sperimentale | MERGED_PASS_SCOPED | Identita funzionale circoscritta; PR127 merged. |
+| F04 | Governance unificata | PROPOSED | Inventario, selezione unica, proiezioni, pin, falsificatori e CI esatta; review del successore. |
+| F05 | Effettivita cognitiva | OPEN | Audit storico, risultati verificabili, trasferimento, economia, ricorrenza e baseline. |
+| F06 | Contrazione | OPEN | Audit consumatori, assorbimento, parita causale, handoff; nessuna cancellazione con consumer ignoto. |
+| F07 | Qualificazione indipendente | BLOCKED_EXTERNAL | Valore indipendente sul successore contratto; nessuna auto-approvazione. |
+| F08 | Consolidamento prodotto | BLOCKED_EXTERNAL | Tutti gli AND K0-K5, identita, superfici e rilascio autorizzato. |
+
+**Crosswalk delle sottoslice:** F05.01 = 5.E.7.a; F05.02 = VERIFIABLE_METHOD_EFFECT; F05.03 = 5.E.7.b; F05.04 = 5.E.7.c; F05.05 = 5.E.7.d; F05.06 = 5.E.7.e; F06.01 = 6.A; F06.02 = 6.B; F06.03 = 6.C; F06.04 = 6.D; F07.01 = 7.A; F08.01 = 7.B. Gli AND e gli ID storici restano vincolanti; non sono una seconda rotta attiva.
+
+## Rotta storica di qualificazione (non operativa)
+
+**Proposta storica di audit non distruttivo:** `6.A` (solo audit consumatori; candidata, CI nativa e review necessarie). **Accettazione storica ancora aperta:** `5.E.7.a`. Nessuna cancellazione, grant o promozione.
 
 - Shared cognitiveTurn delivers bounded typed and ordinary revision with attributed evidence, stable receipt, no new writer or provider.
 - Ordinary verified ingress preserves COMPLETE, local adaptive review and explicit OFF; operator grants remain separate, not product authorization.

@@ -1,6 +1,6 @@
 # Complete Markdown register — iKant-EDU
 
-> **Discovery, not approval or a second execution plan.** This register inventories every repository Markdown file, including historical dossiers and plugin instructions. The short [task-oriented index](INDEX.md) is the entrypoint; the [development trajectory](DEVELOPMENT_TRAJECTORY.md) explains chronology; only [contracts/canonical-roadmap.json](../contracts/canonical-roadmap.json) owns the K0–K5 priority and acceptance states. `HISTORICAL` means evidence at the document's original source SHA, not current implementation status. `GENERATED` files have their own machine owners and must not be hand-edited.
+> **Discovery, not approval or a second execution plan.** This register inventories every repository Markdown file, including historical dossiers and plugin instructions. The short [task-oriented index](INDEX.md) is the entrypoint; the [development trajectory](DEVELOPMENT_TRAJECTORY.md) explains chronology; only [contracts/canonical-roadmap.json](../contracts/canonical-roadmap.json) owns operational F phases and independent K0–K5 acceptance states. `HISTORICAL` means evidence at the document's original source SHA, not current implementation status. `GENERATED` files have their own machine owners and must not be hand-edited.
 
 **Navigation rule:** begin with [README](../README.md) → [index](INDEX.md). Open a specialist document only when the question, owner or test requires it. Every Markdown source appears **once** below; the registry is a link inventory, not a summary of all contracts.
 
@@ -11,7 +11,7 @@
 - [docs/INDEX.md](INDEX.md) — curated routes by reader task; not an independent roadmap.
 - [docs/DEVELOPMENT_TRAJECTORY.md](DEVELOPMENT_TRAJECTORY.md) — dated history, architectural turning points and proof ladder.
 - [docs/DOCUMENTATION_REGISTER.md](DOCUMENTATION_REGISTER.md) — this complete Markdown inventory; discoverability owner.
-- [docs/ROADMAP.md](ROADMAP.md) — GENERATED K0–K5 view; source is contracts/canonical-roadmap.json.
+- [docs/ROADMAP.md](ROADMAP.md) — GENERATED F-phase view with preserved K0–K5 evidence and gates; source is contracts/canonical-roadmap.json.
 
 ## Normative references and assurance
 

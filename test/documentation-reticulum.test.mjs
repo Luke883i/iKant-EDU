@@ -475,6 +475,7 @@ test('DOC runtime reference: real bytes, section and bilingual claim, fail-close
  assert.ok(en.includes('Rehearse a suspended rule in isolation')&&en.includes('never permission')&&en.includes('LOCAL_RESEARCH_NO_PRODUCT_ADMISSION'));
  assert.ok(navigate('documentazione iKant: turno').includes('logical route through the Session Chat implementation'));
  assert.ok(navigate('iKant documentation: roadmap').includes('roadmap-convergente-di-sviluppo-locale'));
+ const activeRoadmap=navigate('iKant documentation: roadmap#roadmap-convergente-di-sviluppo-locale');assert.ok(activeRoadmap.includes('F04')&&activeRoadmap.includes('K1.REVIEW'),activeRoadmap);
  assert.ok(navigate('iKant documentation: product').includes('the-value-proposition-and-its-price'));
  assert.ok(navigate('iKant documentation: developer').includes('from-a-requested-change-to-evidence'));
  assert.equal(navigate('Explain memory and documentation about another system'),null);
@@ -604,4 +605,20 @@ test('DOC 5.E.3: paired actual core turns improve bounded documentary answers ag
   assert.equal(gains,cases.length);
   console.log('DOC_PAIRED_ACTUAL_ANSWER_GAINS '+gains+'/'+cases.length+'; bounded source-reference metric, not independent utility');
  }finally{if(previous===undefined)delete process.env.IKANT_DOCUMENTATION_MODE;else process.env.IKANT_DOCUMENTATION_MODE=previous;}
+});
+
+test('F04 actual native chat and MCP consume the same source-bound operational roadmap',async()=>{
+ const {navigateRepositoryDocumentation}=await import('../src/core.mjs');
+ const {StateVault}=await import('../src/store.mjs');
+ const {createMcpRuntime}=await import('../src/server.mjs');
+ const {createSessionChatRuntime}=await import('../src/session-chat.mjs');
+ const principal='doc-phase-route',session='local',text='iKant documentation: roadmap#roadmap-convergente-di-sviluppo-locale',requestId='f04-native-doc';
+ const expected=navigateRepositoryDocumentation(text);
+ assert.ok(expected.includes('F04')&&expected.includes('K1.REVIEW'));
+ assert.ok(expected.includes(semanticHash('sha256').update(readFileSync(join(ROOT,'docs/ROADMAP.md'))).digest('hex')));
+ const v=new StateVault(),w=new StateVault(),m=createMcpRuntime({vault:v,principal}),chat=createSessionChatRuntime({vault:w,principal});
+ try{
+  const args={text,requestId,session},a=await m.callTool('ikant_turn',args),b=await chat.turn(args);
+  assert.ok(a.answer.includes(expected));assert.equal(a.answer,b.answer);assert.deepEqual(a.receipt,b.receipt);assert.equal(a.oneshell.slots.A,a.answer);assert.equal(b.oneshell.slots.A,b.answer);assert.deepEqual(v.load(principal,session),w.load(principal,session));
+ }finally{v.close();chat.close();}
 });

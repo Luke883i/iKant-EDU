@@ -1,6 +1,6 @@
 # Development trajectory — from an auditable turn to two bounded ChatGPT surfaces
 
-> **Historical explanation, not a second roadmap or a live acceptance claim.** Scope: 24–29 November 2026, merged [PR1–46](https://github.com/Luke883i/iKant-EDU/pulls?q=is%3Apr+is%3Amerged), ending at [main merge `245a2a5`](https://github.com/Luke883i/iKant-EDU/commit/245a2a5dc4665660505dbe4c81c085460bf34417). Each SHA in older dossiers is a **historical baseline**. For work priorities and current status, use only the [canonical K0–K5 contract](../contracts/canonical-roadmap.json) and its [generated view](ROADMAP.md). Merged code does not attest deployment, external identity, ChatGPT installation or value to users.
+> **Historical explanation, not a second roadmap or a live acceptance claim.** Scope: 24–29 November 2026, merged [PR1–46](https://github.com/Luke883i/iKant-EDU/pulls?q=is%3Apr+is%3Amerged), ending at [main merge `245a2a5`](https://github.com/Luke883i/iKant-EDU/commit/245a2a5dc4665660505dbe4c81c085460bf34417). Each SHA in older dossiers is a **historical baseline**. For work priorities and current status, use only the [canonical F-phase route and K0–K5 acceptance contract](../contracts/canonical-roadmap.json) and its [generated view](ROADMAP.md). Merged code does not attest deployment, external identity, ChatGPT installation or value to users.
 
 ## 1. Why this design exists
 
