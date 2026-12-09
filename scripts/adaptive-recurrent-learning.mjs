@@ -389,6 +389,10 @@ export function deriveGroundedTask(spec,state,asOf,qualified=false){
  must(Number.isFinite(time)&&typeof asOf==='string'&&state&&typeof state.scope==='string'&&state.claims&&typeof state.claims==='object'&&from!==to&&Array.isArray(state.revokedSourceFingerprints??[])&&Array.isArray(state.revokedSourceAliases??[]),'GROUND_STATE');
  const edges=[];
  for(const c of Object.values(state.claims)){
+  // Match the native core model jurisdiction before applying the narrower
+  // research grammar. Unknown/unscoped and in-model claims still fail closed.
+  const scope=/^(?:In model|Nel modello) ([a-zA-Z0-9_-]{1,40}), /iu.exec(c.statement);
+  if(scope&&scope[1].toLowerCase()!==model)continue;
   const p=/^In model ([a-z0-9_-]+), ([a-z][a-z0-9-]*(?: [a-z][a-z0-9-]*){0,3}) (depends on|constrains|is part of) ([a-z][a-z0-9-]*(?: [a-z][a-z0-9-]*){0,3})\.$/u.exec(c.statement);
   must(p&&c.contradictions.length===0,'GROUND_UNSUPPORTED_CLAIM');
   if(p[1]!==model)continue;

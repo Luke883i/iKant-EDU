@@ -6707,7 +6707,7 @@
         "path": "contracts/documentation-reader-dod.json",
         "baseline_blob_sha": "1f3b002850623a6ffd7561f7c8c90b96d4bb216a",
         "previous_active_blob_sha": "fdf66edeefb92c4e0b6c6771869912be04858ca6",
-        "allowed_blob_sha": "0ea76a48feedef083589293be76c69e1925c1999",
+        "allowed_blob_sha": "ffb19de7b2ba84c9058f7116de0f4e7ede821528",
         "reason": "Bounded method effect, exact epoch transition, inherited governance and consumer qualification; no new authority."
       },
       {
@@ -6721,7 +6721,7 @@
         "path": "docs/COGNITIVE_RESPONSIBILITIES.md",
         "baseline_blob_sha": null,
         "previous_active_blob_sha": "13ee8ace2e7173743bdb13a09ee5ec9f1cd25f1f",
-        "allowed_blob_sha": "251d514436223206c187a36c8665eb915a188446",
+        "allowed_blob_sha": "0d77eca70db00919af304e642b76bace0a9131a7",
         "reason": "Bounded method effect, exact epoch transition, inherited governance and consumer qualification; no new authority."
       },
       {
@@ -6742,7 +6742,7 @@
         "path": "scripts/adaptive-recurrent-learning.mjs",
         "baseline_blob_sha": null,
         "previous_active_blob_sha": "5ece82f2b412f5238649bbb688c63064676512fb",
-        "allowed_blob_sha": "ee9157e280a873417990d70f5fb644758bd40966",
+        "allowed_blob_sha": "139177b4941f6be989e2e0ab8071e423abc26fb2",
         "reason": "Bounded method effect, exact epoch transition, inherited governance and consumer qualification; no new authority."
       },
       {
@@ -6798,7 +6798,7 @@
         "path": "test/adaptive-recurrent-learning.test.mjs",
         "baseline_blob_sha": null,
         "previous_active_blob_sha": "60a798e38c68a377eb6a274ac0da36cbc6b5d9c0",
-        "allowed_blob_sha": "de777e2a0deb34cf75dba835da29472bdec25f20",
+        "allowed_blob_sha": "f0e50594fede49d16298c342c9c533e664721869",
         "reason": "Bounded method effect, exact epoch transition, inherited governance and consumer qualification; no new authority."
       },
       {

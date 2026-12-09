@@ -770,3 +770,60 @@ test('F05 typed transfer contrasts granted local adaptation with ordinary COMPLE
  }
  assert.equal(rows.length,2);console.log('F05_TYPED_TRANSFER '+JSON.stringify({rows,product_gain:'NO_OBSERVED_QUALITY_GAIN',authority:0,independence:'NOT_ATTESTED'}));
 });
+
+// Model scope is the same jurisdiction used by the ordinary core. Unrelated
+// contradictions must not veto an otherwise supported local research task.
+test('F05 mixed-model transfer preserves scoped grounding and relevant veto',async()=>{
+ const clean=addGraph(initialState(principal,session),'scopeproof',alternate);
+ let mixed=addGraph(clean,'foreignmodel',single);
+ const claim='foreignmodel-c1',statement='In model foreignmodel, b depends on z.';
+ mixed=addEvidence(mixed,{claimId:claim,statement,sourceId:'foreign-opposition',sourceFingerprint:sha('foreign-opposition'),relation:'CONTRADICT',observedAt:now},principal,session).state;
+ mixed=addEvidence(mixed,{claimId:'foreign-neg',statement:'In model foreignmodel, a does not depend on z.',sourceId:'foreign-neg',sourceFingerprint:sha('foreign-neg'),observedAt:now},principal,session).state;
+ const spec=namedTask('scopeproof','mixed-scope'),expected={status:'DERIVED',outcome:'DERIVED',path:['a','c','z']};
+ const isolated=deriveGroundedTask(spec,clean,now,true),grounded=deriveGroundedTask(spec,mixed,now,true);
+ assert.deepEqual(grounded.task.expected,expected);assert.deepEqual(grounded.projection,isolated.projection);assert.notEqual(grounded.witness.state_sha256,isolated.witness.state_sha256);
+ assert.throws(()=>deriveGroundedTask(namedTask('foreignmodel','foreign-veto'),mixed,now,true),/GROUND_UNSUPPORTED_CLAIM/);
+ const relevant=addEvidence(mixed,{claimId:'scopeproof-c1',statement:'In model scopeproof, b depends on z.',sourceId:'relevant-opposition',sourceFingerprint:sha('relevant-opposition'),relation:'CONTRADICT',observedAt:now},principal,session).state;
+ assert.throws(()=>deriveGroundedTask(spec,relevant,now,true),/GROUND_UNSUPPORTED_CLAIM/);
+ const unscoped=addEvidence(mixed,{claimId:'unscoped',statement:'A general assertion.',sourceId:'unscoped',sourceFingerprint:sha('unscoped'),observedAt:now},principal,session).state;
+ assert.throws(()=>deriveGroundedTask(spec,unscoped,now,true),/GROUND_UNSUPPORTED_CLAIM/);
+ const rt=await openAdaptiveLocalRuntime({principal,session,state:mixed,profile:'COMPLETE',baselineOnly:true});
+ const h=createRecurrentLocalLearning({principal,session,state:mixed,contextual:true,qualified:true});
+ try{
+  const ordinary=await rt.turn('chat',{text:spec.text,requestId:spec.requestId});assert.match(ordinary.result.answer,/Path: a -> c -> z\./);
+  const q=await h.startRound({...await data('mixedscope'),grounded:{spec,asOf:now},qualifiedRequests:[spec.requestId]});assert.equal(q.mayRequestGrant,true);await h.authorize(grant(q.qualification));
+  const at=Date.now(),criterion={schema:'lab-worker-criterion/1',scope:principal+':'+session,profile:'REVISION_ONLY',surface:'mcp',input_sha256:digest([mixed,{text:spec.text,requestId:spec.requestId}]),expected,answers:['In the stated model a supported derivation exists. Attributed sources: user:scopeproof-s0, user:scopeproof-s1. No external truth attested. Without the source family, the derivation remains supported. No source was actually revoked. Residual sources: user:scopeproof-s2, user:scopeproof-s3. Path: a -> c -> z.'],language:'en',stratum:'knowledge',mandatory:[],maxAnswerBytes:spec.maxAnswerBytes,time:{notBefore:at,notAfter:at+30000,maxElapsedMs:30000}};
+  const result=await h.observe('mcp',{criterion,pin:digest(criterion)});assert.equal(result.classification,'BENEFIT');assert.equal(result.learned.positive,1);const journal=h.snapshot();const row=journal.history.findLast(e=>e.type==='OBSERVATION');assert.equal(row.actual.receipt.answer_sha256,ordinary.result.receipt.answer_sha256);assert.deepEqual((await h.readState()).claims,mixed.claims);assert.equal(replayLearningHistory(journal),true);
+  assert.equal(assessScopedConvergence(journal).decision,'REPLAN');console.log('F05_MIXED_SCOPE ordinary COMPLETE tie; scoped research admission recovered; relevant veto preserved');
+ }finally{await h.close();await rt.close();}
+});
+
+test('F05 scope transfer across typed graphs and foreign source families',async()=>{
+ const env={IKANT_COGNITION_MODE:'COMPLETE',IKANT_COMPOSITION_MODE:'ON',IKANT_DIALOGUE_KNOWLEDGE_MODE:'ON',IKANT_EPISTEMIC_REVISION_MODE:'ON',IKANT_COGNITIVE_UTILITY_MODE:'ON',IKANT_ADAPTIVE_STRATEGY_MODE:'SHADOW'},old=Object.fromEntries(Object.keys(env).map(k=>[k,process.env[k]]));Object.assign(process.env,env);
+ try{
+  let pairs=0;
+  for(const [suffix,verb] of [['','depends on'],[' with constraints','constrains'],[' with parts','is part of']])for(const perturbation of ['positive-conflict','negative','foreign-case','shared-family']){
+   const model='typed'+pairs,foreign='foreign'+pairs,base=initialState(principal,session);let clean=base;
+   const edges=[['a','b','depends on','f'],['b','z',verb,'g'],['a','c','depends on','h'],['c','d',verb,'i'],['d','z',verb,'j']];
+   for(const [i,[a,b,r,f]] of edges.entries())clean=addEvidence(clean,{claimId:model+'-c'+i,statement:`In model ${model}, ${a} ${r} ${b}.`,sourceId:model+'-s'+i,sourceFingerprint:sha(model+':'+f),observedAt:now},principal,session).state;
+   const sameFamily=perturbation==='shared-family'?sha(model+':f'):sha(foreign+':f');
+   const statement=perturbation==='foreign-case'?`Nel modello ${foreign.toUpperCase()}, a dipende da z.`:perturbation==='negative'?`In model ${foreign}, a does not depend on z.`:`In model ${foreign}, a depends on z.`;
+   let mixed=addEvidence(clean,{claimId:foreign,statement,sourceId:foreign+'-s',sourceFingerprint:sameFamily,observedAt:now},principal,session).state;
+   mixed=addEvidence(mixed,{claimId:foreign,statement,sourceId:foreign+'-opp',sourceFingerprint:sha(foreign+':opp'),relation:'CONTRADICT',observedAt:now},principal,session).state;
+   const spec={...namedTask(model,'scope-pair-'+pairs),text:`In transitive model ${model}${suffix}, does a depend on z? Without source family ${sha(model+':f')}.`};
+   const a=deriveGroundedTask(spec,clean,now,true),b=deriveGroundedTask(spec,mixed,now,true);
+   assert.deepEqual(a.task.expected,{status:'DERIVED',outcome:'DERIVED',path:['a','c','d','z']});assert.deepEqual(a.projection,b.projection);assert.notEqual(a.witness.state_sha256,b.witness.state_sha256);
+   const results=[];
+   for(const state of [clean,mixed]){const before=JSON.stringify(state),r=await cognitiveTurn({text:spec.text,state,principal,session,now});assert.equal(verifyLocalTurnReceipt({...r,text:spec.text,principal,session}),true);assert.match(r.result.answer,/Path: a -> c -> d -> z\./);assert.deepEqual(r.state.claims,state.claims);assert.equal(JSON.stringify(state),before);assert.deepEqual(r.result.permissions,{material_action:false,external_execution:false});assert.equal(r.result.receipt.provider_invoked,false);results.push(r.result.answer);}
+   assert.equal(results[0],results[1]);pairs++;
+  }
+  assert.equal(pairs,12);console.log('F05_SCOPE_TRANSFER '+JSON.stringify({pairs,native_turns:pairs*2,projection_matches:pairs,answer_matches:pairs,independence:'NOT_ATTESTED',authority:0}));
+ }finally{for(const [k,v] of Object.entries(old))v===undefined?delete process.env[k]:process.env[k]=v;}
+});
+
+test('F05 scoped grounding physical boundary lesions and neutral control',()=>{
+ const root=fileURLToPath(new URL('../',import.meta.url)),source=readFileSync(join(root,'scripts/adaptive-recurrent-learning.mjs'),'utf8'),anchor='if(scope&&scope[1].toLowerCase()!==model)continue;';assert.equal(source.split(anchor).length,2);
+ const mutations=[['foreign-veto','if(false)continue;',1],['target-skip','if(scope)continue;',1],['neutral','if(scope&&model!==scope[1].toLowerCase())continue;',0]];
+ for(const [tag,to,expected] of mutations){const path=join(root,'scripts','.scope-transfer-'+process.pid+'-'+tag+'.mjs');writeFileSync(path,source.replace(anchor,to),{flag:'wx'});try{const env={...process.env,IKANT_LEARNING_TEST_MODULE:pathToFileURL(path).href};delete env.NODE_TEST_CONTEXT;const child=spawnSync(process.execPath,['--test','--test-name-pattern=^F05 mixed-model transfer',fileURLToPath(import.meta.url)],{cwd:root,env,encoding:'utf8',timeout:60000});assert.equal(child.error,undefined,tag);assert.equal(child.status,expected,child.stdout+child.stderr);if(expected)assert.match(child.stdout,/AssertionError|GROUND_UNSUPPORTED_CLAIM/);console.log('F05_SCOPE_PHYSICAL '+tag+' '+(expected?'KILLED':'PRESERVED'));}finally{unlinkSync(path);}}
+ assert.equal(readFileSync(join(root,'scripts/adaptive-recurrent-learning.mjs'),'utf8'),source);
+});

@@ -448,7 +448,7 @@
       {
         "path": "contracts/documentation-reader-dod.json",
         "before": "100644 blob fdf66edeefb92c4e0b6c6771869912be04858ca6",
-        "after": "100644 blob 0ea76a48feedef083589293be76c69e1925c1999"
+        "after": "100644 blob ffb19de7b2ba84c9058f7116de0f4e7ede821528"
       },
       {
         "path": "contracts/knowledge-triangle.json",
@@ -458,12 +458,12 @@
       {
         "path": "contracts/repository-simplification-decisions.json",
         "before": "100644 blob f993d83031e277805aef9f3a7af420fb0962a37c",
-        "after": "100644 blob 91e8955828e7f9576539dfcffa61665a0bd3db11"
+        "after": "100644 blob c4a1ed61d3bbcac18a4fec37e525b0a7d0f343c1"
       },
       {
         "path": "docs/COGNITIVE_RESPONSIBILITIES.md",
         "before": "100644 blob 13ee8ace2e7173743bdb13a09ee5ec9f1cd25f1f",
-        "after": "100644 blob 251d514436223206c187a36c8665eb915a188446"
+        "after": "100644 blob 0d77eca70db00919af304e642b76bace0a9131a7"
       },
       {
         "path": "docs/ROADMAP.md",
@@ -478,7 +478,7 @@
       {
         "path": "scripts/adaptive-recurrent-learning.mjs",
         "before": "100644 blob 5ece82f2b412f5238649bbb688c63064676512fb",
-        "after": "100644 blob ee9157e280a873417990d70f5fb644758bd40966"
+        "after": "100644 blob 139177b4941f6be989e2e0ab8071e423abc26fb2"
       },
       {
         "path": "scripts/canonical-roadmap-mutants.mjs",
@@ -518,7 +518,7 @@
       {
         "path": "test/adaptive-recurrent-learning.test.mjs",
         "before": "100644 blob 60a798e38c68a377eb6a274ac0da36cbc6b5d9c0",
-        "after": "100644 blob de777e2a0deb34cf75dba835da29472bdec25f20"
+        "after": "100644 blob f0e50594fede49d16298c342c9c533e664721869"
       },
       {
         "path": "test/adaptive-strategy.test.mjs",
@@ -585,7 +585,7 @@
     "decision": "ADVANCE",
     "intent": "Close the reviewed F04 governance phase and qualify a bounded method effect and explicit source epoch without promoting unqualified learning.",
     "before_assessment": "F04 merged with successful CI; detached arithmetic candidate failed SOURCE_DRIFT on changed core.",
-    "after_assessment": "Exact local fixture: epoch-local stop repaired; typed local transfer ties COMPLETE. Historical 122-merge inventory added for authentic CI. Native answer-level pairwise cost matrix is scoped; exhaustive causal coverage, integral economy and final successor assurance remain open.",
+    "after_assessment": "Exact local fixture: epoch-local stop repaired; typed local transfer ties COMPLETE; mixed-model false research veto corrected and physically falsified. Historical 122-merge inventory added for authentic CI. Native answer-level pairwise cost matrix is scoped; exhaustive causal coverage, integral economy and final successor assurance remain open.",
     "next_action": "Qualify exact candidate on authentic native CI, then continue F05.01 causal inventory; F05.03-06 and independent acceptance remain open.",
     "rollback": "Revert candidate source changes together; quiesce local workers and restore only matching predecessor checkpoints. Never restore revoked authority.",
     "falsifiers": [
@@ -635,6 +635,12 @@
         "hypothesis": "Individual faculty effects are necessarily additive and every diagnostic changes the delivered answer.",
         "counterexample": "342 native turns across eight controllable axes and 28 pairs: semantic/learning and semantic/relations overlap; socialImpact and reticulum have no answer effect in these tasks; physical semantic ablation bypass fails and neutral survives.",
         "oracle": "test/complete-cognition.test.mjs F05 C08 bounded answer-level marginal and pairwise faculty cost",
+        "status": "REFUTED"
+      },
+      {
+        "hypothesis": "Unrelated model contradictions justify rejection of a grounded target task.",
+        "counterexample": "A clean target proof is rejected in a mixed state by the previous all-claims gate; corrected scope preserves the actual COMPLETE answer in 12 matched pairs and retains target and unscoped vetoes.",
+        "oracle": "test/adaptive-recurrent-learning.test.mjs F05 mixed-model transfer; F05 scope transfer across typed graphs; F05 scoped grounding physical boundary lesions",
         "status": "REFUTED"
       }
     ],
