@@ -90,3 +90,15 @@ if(process.argv[2]==='--worker'){
   const text='Tutti i gatti sono mammiferi. Felix è un gatto. Che cosa puoi dedurre?';const x=await cognitiveTurn({text});assert.match(x.result.answer,/Felix.*mammifero/i);assert.equal(verifyLocalTurnReceipt({...x,text}),true);
  });
 }
+// A class stem is not a class identity. Preserve actual asserted deduction,
+// fail closed on ambiguous gender/number, and keep the original receipt boundary.
+test('Constitutional integrity: bounded class identity defeats stem collisions',async()=>{
+ const cases=[['Tutti i porti sono persone. Aldo è una porta.',false],['Tutte le porte sono persone. Aldo è un porto.',false],['Tutti i fogli sono persone. Aldo è una foglia.',false],['Tutti i medici sono persone. Aldo è un medico.',true],['Tutti i gatti sono mammiferi. Felix è un gatto.',true],['Tutte le studentesse sono persone. Bea è una studentessa.',true],['Tutti i medici sono persone. Bea è una docente e un medico.',true],['Tutti i medici sono persone. Aldo è un medico oppure un artista.',false],['Tutti i medici sono persone. Aldo è un medico. Anzi no.',false],['Tutte i porti sono persone. Aldo è una porta.',false],['Tutti i computer sono persone. Aldo è un computer.',true],['Tutti i cantanti sono persone. Aldo è un cantante.',true],['Tutte le cantanti sono persone. Bea è una cantante.',true],['Tutte le porte sono persone. Bea è una porta.',true],['Tutti i porti sono persone. Aldo è un porta.',false],['Tutte le porte sono persone. Bea è una porto.',false]];
+ for(const [text,expected] of cases){const frame=deriveReflectiveFrame(text);assert.equal(frame.conclusion!==null,expected,text);const out=await cognitiveTurn({text});assert.equal(out.result.reflection.conclusion!==null,expected,text);assert.equal(verifyLocalTurnReceipt({...out,text}),true);assert.equal(out.result.permissions.material_action,false);assert.equal(out.result.permissions.external_execution,false);assert.equal(out.result.receipt.external_truth,'NOT_ATTESTED');}
+ // Use the physical pure owner in a temporary directory, not an assertion that
+ // a string substitution by itself proves the negative. Neutral control passes.
+ const {readFileSync,writeFileSync}=await import('node:fs'),{pathToFileURL}=await import('node:url');const source=readFileSync(new URL('../src/faculties.mjs',import.meta.url),'utf8'),dir=mkdtempSync(join(tmpdir(),'ikant-class-lesion-'));
+ try{const variants=[['stem','if((article===\'una\')!==feminine)return false;',"if(p.slice(0,-1)===s.slice(0,-1))return true;",false],['plural','return suffix!==null&&p===s.slice(0,-1)+suffix;',"return p.slice(0,-1)===s.slice(0,-1);",false],['neutral','if(p===s)return true;','if(s===p)return true;',true]];
+ for(const [tag,from,to,pass] of variants){assert.equal(source.split(from).length,2,tag);const file=join(dir,tag+'.mjs');writeFileSync(file,source.replace(from,to));const m=await import(pathToFileURL(file).href);const matched=cases.every(([text,expected])=>(m.deriveReflectiveFrame(text).conclusion!==null)===expected);assert.equal(matched,pass,tag);}
+ }finally{rmSync(dir,{recursive:true,force:true});}
+});

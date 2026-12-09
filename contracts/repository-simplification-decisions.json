@@ -6886,5 +6886,117 @@
         "reason": "Bounded method effect, exact epoch transition, inherited governance and consumer qualification; no new authority."
       }
     ]
+  },
+  "deductive_class_source_transitions": {
+    "schema": "ikant-deductive-class-source-transitions/1",
+    "source_base_sha": "e3ccecaeaff898038b86e8e1bad54494a9c4cc21",
+    "external_release": "BLOCKED_EXTERNAL",
+    "files": [
+      {
+        "path": ".github/workflows/recurrent-integral.yml",
+        "baseline_blob_sha": null,
+        "previous_active_blob_sha": "ee8624caeac01d2c84980825948d42fb741c298d",
+        "allowed_blob_sha": "58cb9069d1a2db58a3bd8d7c6efb6645e494492e",
+        "reason": "Bounded class identity hardening, ordered method epoch continuity and exact inherited consumer oracles; no new authority."
+      },
+      {
+        "path": "contracts/documentation-reader-dod.json",
+        "baseline_blob_sha": "1f3b002850623a6ffd7561f7c8c90b96d4bb216a",
+        "previous_active_blob_sha": "be356251d21f2f082d6fab8469dabc2db4145e3f",
+        "allowed_blob_sha": "061ac786f26c53f602c068bba1041e32c0a08294",
+        "reason": "Bounded class identity hardening, ordered method epoch continuity and exact inherited consumer oracles; no new authority."
+      },
+      {
+        "path": "docs/COGNITIVE_RESPONSIBILITIES.md",
+        "baseline_blob_sha": null,
+        "previous_active_blob_sha": "9a78d1dc8097a3b6d60af3151dc1e8b800ac6886",
+        "allowed_blob_sha": "844f3d55664579f83d674bc83fbd7dd8ba9dcd5e",
+        "reason": "Bounded class identity hardening, ordered method epoch continuity and exact inherited consumer oracles; no new authority."
+      },
+      {
+        "path": "scripts/adaptive-local-adoption.mjs",
+        "baseline_blob_sha": null,
+        "previous_active_blob_sha": "3ff1112a2d092c3d6ef0ebf3e5ab5b4c79e617f2",
+        "allowed_blob_sha": "657812f64b8705163b34583f11cf782db5d7543a",
+        "reason": "Bounded class identity hardening, ordered method epoch continuity and exact inherited consumer oracles; no new authority."
+      },
+      {
+        "path": "scripts/adaptive-recurrent-learning.mjs",
+        "baseline_blob_sha": null,
+        "previous_active_blob_sha": "ceb9d1903da2089fe419cf825b765482614360a3",
+        "allowed_blob_sha": "799fb37c42e931765a865a518f6ddc0c4c2bd02c",
+        "reason": "Bounded class identity hardening, ordered method epoch continuity and exact inherited consumer oracles; no new authority."
+      },
+      {
+        "path": "src/cognitive-backlog.mjs",
+        "baseline_blob_sha": "59f28900a594336979bb104b1faad8d34230c9da",
+        "previous_active_blob_sha": "44247eec4a1ec8a2348589119acc82c2bf1d9c32",
+        "allowed_blob_sha": "21bbe9ce692a40506ee317ca7f524ace6119ae8b",
+        "reason": "Bounded class identity hardening, ordered method epoch continuity and exact inherited consumer oracles; no new authority."
+      },
+      {
+        "path": "src/faculties.mjs",
+        "baseline_blob_sha": "053ae91ff40a344292fa84f72ff174b7ccf40da6",
+        "previous_active_blob_sha": "85e48418e2c87d88b1e7340f8a42ac9386ae9f65",
+        "allowed_blob_sha": "bb1ffdef6d3c9709afda0e689bb9a823f8a6e070",
+        "reason": "Bounded class identity hardening, ordered method epoch continuity and exact inherited consumer oracles; no new authority."
+      },
+      {
+        "path": "test/adaptive-recurrent-learning.test.mjs",
+        "baseline_blob_sha": null,
+        "previous_active_blob_sha": "4996b101377bdce6a640bb6e892bf252bbe01523",
+        "allowed_blob_sha": "28c398cf40b6a9b0ede9eb8fa088728b9f8f20e0",
+        "reason": "Bounded class identity hardening, ordered method epoch continuity and exact inherited consumer oracles; no new authority."
+      },
+      {
+        "path": "test/adaptive-strategy.test.mjs",
+        "baseline_blob_sha": null,
+        "previous_active_blob_sha": "506457dc092218e6deb94b694ff5c7da02bc48a4",
+        "allowed_blob_sha": "98fab05f835066d44dea49b790ed96360895e66e",
+        "reason": "Bounded class identity hardening, ordered method epoch continuity and exact inherited consumer oracles; no new authority."
+      },
+      {
+        "path": "test/adaptive-utility-measurement.test.mjs",
+        "baseline_blob_sha": null,
+        "previous_active_blob_sha": "facd213bd194e1ffb144bc53ebc5855789be6cb7",
+        "allowed_blob_sha": "a040f3464eb36581782f7bc8bfc90e933edc84fd",
+        "reason": "Bounded class identity hardening, ordered method epoch continuity and exact inherited consumer oracles; no new authority."
+      },
+      {
+        "path": "test/constitutional-integrity.test.mjs",
+        "baseline_blob_sha": null,
+        "previous_active_blob_sha": "9a2778fd9fa10f5f68bde9ea806080a9657f0ee8",
+        "allowed_blob_sha": "6aa99db437fd4552ae9320df22df514d2fa75778",
+        "reason": "Bounded class identity hardening, ordered method epoch continuity and exact inherited consumer oracles; no new authority."
+      },
+      {
+        "path": "test/falsify.mjs",
+        "baseline_blob_sha": "d0e18097f44044bfe6bc89b20b75548eab8965d0",
+        "previous_active_blob_sha": "0539f1ad104127de1a35bc4c1296c19f3e6d7d3d",
+        "allowed_blob_sha": "2b14d88e1213642e1236996f47b07b85668238a1",
+        "reason": "Bounded class identity hardening, ordered method epoch continuity and exact inherited consumer oracles; no new authority."
+      },
+      {
+        "path": "test/functional-access.test.mjs",
+        "baseline_blob_sha": null,
+        "previous_active_blob_sha": "e7548c0014165305213e97c34ae6db17c8ddc28d",
+        "allowed_blob_sha": "f35d97c0f8eb96f595fbda8e2d9a0c83307c17ff",
+        "reason": "Bounded class identity hardening, ordered method epoch continuity and exact inherited consumer oracles; no new authority."
+      },
+      {
+        "path": "test/repository-simplification-contract.test.mjs",
+        "baseline_blob_sha": null,
+        "previous_active_blob_sha": "95bc7a007a22f6309aaf4e10380b49e51384cd85",
+        "allowed_blob_sha": "0210cdb4fe1c68c6afd8e80e831dfe7f141b5b36",
+        "reason": "Bounded class identity hardening, ordered method epoch continuity and exact inherited consumer oracles; no new authority."
+      },
+      {
+        "path": "test/surface-unification.test.mjs",
+        "baseline_blob_sha": null,
+        "previous_active_blob_sha": "848e7572e44ede3e171140346ae3bd7773f21f28",
+        "allowed_blob_sha": "a04527cf293f0061f3cf257ce4341ec10df7ff66",
+        "reason": "Bounded class identity hardening, ordered method epoch continuity and exact inherited consumer oracles; no new authority."
+      }
+    ]
   }
 }

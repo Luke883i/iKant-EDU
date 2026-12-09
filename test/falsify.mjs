@@ -246,7 +246,7 @@ const mutations=[
  // vote separately on revocation, stale reads and non-assertive continuation.
  ['constitutional_generation','src/store.mjs',"if(this.#generation(scope)!==generation)throw new Error('SESSION_GENERATION_REVOKED');","if(false)throw new Error('SESSION_GENERATION_REVOKED');",'Constitutional integrity: deletion invalidates cached MCP'],
  ['constitutional_cache','src/store.mjs',"if(!this.db)return copy(this.cache.get(scope));","if(true)return copy(this.cache.get(scope));",'Constitutional integrity: deletion invalidates cached MCP'],
- ['constitutional_premises','src/faculties.mjs','if(pair[6]&&!/','if(false&&pair[6]&&!/','Constitutional integrity: bounded asserted premises'],
+ ['constitutional_premises','src/faculties.mjs','if(pair[10]&&!/','if(false&&pair[10]&&!/','Constitutional integrity: bounded asserted premises'],
 ];
 function run(args,cwd,timeout=6500){return spawnSync(process.execPath,args,{cwd,encoding:'utf8',timeout,maxBuffer:1024*1024});}
 const temp=mkdtempSync(join(tmpdir(),'ikant-physical-mutants-'));
