@@ -1,4 +1,4 @@
-import { createHash } from 'node:crypto';
+import { createHash, randomUUID } from 'node:crypto';
 import { mkdirSync, openSync, closeSync, chmodSync, lstatSync, constants } from 'node:fs';
 import { dirname } from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
@@ -20,7 +20,7 @@ function guardPrivateSQLite(path){
 }
 
 
-// A single transactional state writer; two SQLite tables, no private text in audit events.
+// A single transactional state writer; revocation metadata carries no private text.
 // Raw snapshots may remain in filesystem backups or journaling even after deletion; never claim secure erasure.
 export class StateVault {
   constructor({dbPath=null}={}) {
@@ -28,6 +28,7 @@ export class StateVault {
     this.cache=new Map();
     this.ephemeralBranches=new Set(); // Never promote a privately evolved cache into durable state.
     this.pending=new Map();
+    this.generations=new Map(); // Cached generation, or local cancellation while a turn is pending.
     this.db=null;
     if(dbPath){
       if(dbPath!==':memory:'){mkdirSync(dirname(dbPath),{recursive:true,mode:0o700});guardPrivateSQLite(dbPath);}
@@ -36,6 +37,7 @@ export class StateVault {
         CREATE TABLE IF NOT EXISTS sessions(scope TEXT PRIMARY KEY, seq INTEGER NOT NULL, digest TEXT NOT NULL, state TEXT NOT NULL);
         CREATE TABLE IF NOT EXISTS events(scope TEXT NOT NULL, seq INTEGER NOT NULL, event_type TEXT NOT NULL, state_digest TEXT NOT NULL, prev_hash TEXT NOT NULL, event_hash TEXT NOT NULL, archive_digest TEXT, PRIMARY KEY(scope,seq));
         CREATE TABLE IF NOT EXISTS turn_archive(scope TEXT NOT NULL, seq INTEGER NOT NULL, payload TEXT NOT NULL, digest TEXT NOT NULL, PRIMARY KEY(scope,seq), FOREIGN KEY(scope) REFERENCES sessions(scope) ON DELETE CASCADE);
+        CREATE TABLE IF NOT EXISTS session_revocations(scope_hash TEXT PRIMARY KEY, generation TEXT NOT NULL);
         CREATE TABLE IF NOT EXISTS witness_fences(scope TEXT PRIMARY KEY, witness_public_key TEXT NOT NULL, policy_id TEXT NOT NULL, minimum_revision INTEGER NOT NULL, last_index INTEGER NOT NULL, last_checkpoint_sha256 TEXT NOT NULL, last_state_sha256 TEXT NOT NULL);`);
       // Add an optional metadata digest to older two-table databases without
       // rewriting historical event hashes or treating absent text as recovered.
@@ -43,20 +45,36 @@ export class StateVault {
         this.db.exec('ALTER TABLE events ADD COLUMN archive_digest TEXT');
     }
   }
+  #generation(scope){
+    return this.db?this.db.prepare('SELECT generation FROM session_revocations WHERE scope_hash=?').get(hash('ikant-revocation:'+scope))?.generation??null:this.generations.get(scope)??null;
+  }
+  #assertGeneration(scope,generation){
+    if(this.#generation(scope)!==generation)throw new Error('SESSION_GENERATION_REVOKED');
+  }
   load(principal='local',session='default'){
     assertName(principal,'principal');assertName(session,'session');
     const scope=sessionKey(principal,session);
-    if(this.cache.has(scope))return copy(this.cache.get(scope));
-    if(this.cache.size>=256)throw new Error('SESSION_CAPACITY_REQUIRES_OPERATOR_RECOVERY');
-    let state;
-    if(this.db){const row=this.db.prepare('SELECT seq,digest,state FROM sessions WHERE scope=?').get(scope);
-      if(row){if(hash(row.state)!==row.digest)throw new Error('STATE_INTEGRITY_FAILURE');state=JSON.parse(row.state);if(state.seq!==row.seq)throw new Error('STATE_SEQ_CONFLICT');
-        this.audit(principal,session); // reject journal tampering before returning a durable state
-      }
+    if(this.cache.has(scope)){
+      if(!this.db)return copy(this.cache.get(scope));
+      if(this.generations.get(scope)!==this.#generation(scope)){
+        this.cache.delete(scope);this.ephemeralBranches.delete(scope);this.generations.delete(scope);
+      }else if(this.ephemeralBranches.has(scope))return copy(this.cache.get(scope));
+    }
+    if(!this.cache.has(scope)&&this.cache.size>=256)throw new Error('SESSION_CAPACITY_REQUIRES_OPERATOR_RECOVERY');
+    let state,generation=null;
+    if(this.db){
+      this.db.exec('BEGIN');
+      try{
+        generation=this.#generation(scope);
+        const row=this.db.prepare('SELECT seq,digest,state FROM sessions WHERE scope=?').get(scope);
+        if(row){if(hash(row.state)!==row.digest)throw new Error('STATE_INTEGRITY_FAILURE');state=JSON.parse(row.state);if(state.seq!==row.seq)throw new Error('STATE_SEQ_CONFLICT');}
+        this.audit(principal,session);
+      }finally{this.db.exec('ROLLBACK');}
     }
     state??=initialState(principal,session);
     validateState(state,principal,session);
     this.cache.set(scope,state);
+    if(this.db)this.generations.set(scope,generation);
     return copy(state);
   }
   audit(principal='local',session='default'){
@@ -96,8 +114,9 @@ export class StateVault {
     try{
       if(this.db.prepare('SELECT 1 FROM witness_fences WHERE scope=?').get(scope))
         throw new Error('WRITER_FENCE_ALREADY_ENROLLED');
-      const row=this.db.prepare('SELECT seq FROM sessions WHERE scope=?').get(scope);
-      if(!row||row.seq!==prior.seq)throw new Error('WRITER_FENCE_SOURCE_NOT_DURABLE');
+      this.#assertGeneration(scope,this.generations.get(scope));
+      const row=this.db.prepare('SELECT seq,digest FROM sessions WHERE scope=?').get(scope);
+      if(!row||row.seq!==prior.seq||row.digest!==hash(canon(prior)))throw new Error('WRITER_FENCE_SOURCE_NOT_DURABLE');
       this.db.prepare('INSERT INTO witness_fences(scope,witness_public_key,policy_id,minimum_revision,last_index,last_checkpoint_sha256,last_state_sha256) VALUES(?,?,?,?,?,?,?)')
         .run(scope,trustedWitnessPublicKeyPem,checked.policyId,checked.minimumRevision,
           0,checked.checkpointSha256,checked.stateSha256);
@@ -120,35 +139,19 @@ export class StateVault {
   refreshDurableSnapshot(principal,session){
     if(!this.db)return;
     const scope=sessionKey(principal,session);
+    const state=this.load(principal,session);
     if(this.ephemeralBranches.has(scope))
       throw new Error('EPHEMERAL_STATE_CANNOT_BECOME_DURABLE_START_NEW_SESSION');
-    const cached=this.cache.get(scope);
-    if(!cached)return;
-    const row=this.db.prepare('SELECT seq,digest,state FROM sessions WHERE scope=?').get(scope);
-    if(!row){
-      if(cached.seq!==0)throw new Error('DURABLE_SOURCE_MISSING');
-      return;
-    }
-    if(cached.seq>row.seq)throw new Error('EPHEMERAL_STATE_CANNOT_BECOME_DURABLE_START_NEW_SESSION');
-    if(cached.seq===row.seq){
-      if(hash(canon(cached))!==row.digest)throw new Error('DURABLE_CACHE_HEAD_CONFLICT');
-      this.audit(principal,session);
-      return;
-    }
-    if(hash(row.state)!==row.digest)throw new Error('STATE_INTEGRITY_FAILURE');
-    const fresh=JSON.parse(row.state);
-    if(fresh.seq!==row.seq)throw new Error('STATE_SEQ_CONFLICT');
-    validateState(fresh,principal,session);
-    this.audit(principal,session);
-    const current=this.db.prepare('SELECT seq,digest FROM sessions WHERE scope=?').get(scope);
-    if(current?.seq!==row.seq||current?.digest!==row.digest)
-      throw new Error('DURABLE_REFRESH_RACE');
-    this.cache.set(scope,copy(fresh));
+    return state;
   }
-  commit(principal,session,newState,{durable=false,eventType='TURN',archiveRecord=null,witnessPermit=null,governanceProof=null}={}) {
+  commit(principal,session,newState,{durable=false,eventType='TURN',archiveRecord=null,witnessPermit=null,governanceProof=null,expected=null}={}) {
     assertName(principal,'principal');assertName(session,'session');
     validateState(newState,principal,session);
-    const scope=sessionKey(principal,session),prior=this.load(principal,session);
+    const scope=sessionKey(principal,session);
+    if(this.db&&durable&&!expected&&!this.cache.has(scope))throw new Error('CONCURRENT_WRITER');
+    const prior=expected?.state??(this.cache.has(scope)?copy(this.cache.get(scope)):this.load(principal,session));
+    const generation=expected?expected.generation:(this.db?this.generations.get(scope):this.#generation(scope));
+    this.#assertGeneration(scope,generation);
     if(durable && this.ephemeralBranches.has(scope))
       throw new Error('EPHEMERAL_STATE_CANNOT_BECOME_DURABLE_START_NEW_SESSION');
     if(newState.seq<=prior.seq)throw new Error('NON_MONOTONIC_STATE');
@@ -174,14 +177,18 @@ export class StateVault {
       archiveDigest=hash(archivePayload);
       if(archivePayload.length>30000)throw new Error('TURN_ARCHIVE_TOO_LARGE');
     }
-    const snapshot=this.db.prepare('SELECT seq FROM sessions WHERE scope=?').get(scope);
+    const snapshot=this.db.prepare('SELECT seq,digest FROM sessions WHERE scope=?').get(scope);
     // Refuse to persist a prior opt-out/ephemeral turn or claim by a later opt-in turn.
     if(prior.seq>(snapshot?.seq??0))throw new Error('EPHEMERAL_STATE_CANNOT_BECOME_DURABLE_START_NEW_SESSION');
     // A prior ephemeral chain is not a durable chain. A new durable event begins at the current snapshot version.
     this.db.exec('BEGIN IMMEDIATE');
     try {
-      const dbRow=this.db.prepare('SELECT seq FROM sessions WHERE scope=?').get(scope);
-      if((dbRow?.seq??null)!==(snapshot?.seq??null) || (dbRow && dbRow.seq>prior.seq) || (dbRow && newState.seq<=dbRow.seq))throw new Error('CONCURRENT_WRITER');
+      this.#assertGeneration(scope,generation);
+      const dbRow=this.db.prepare('SELECT seq,digest FROM sessions WHERE scope=?').get(scope);
+      if((dbRow?.seq??null)!==(snapshot?.seq??null)|| (dbRow?.digest??null)!==(snapshot?.digest??null)||
+        (dbRow?dbRow.seq!==prior.seq||dbRow.digest!==hash(canon(prior)):prior.seq!==0))throw new Error('CONCURRENT_WRITER');
+      const currentFence=this.db.prepare('SELECT * FROM witness_fences WHERE scope=?').get(scope);
+      if(canon(currentFence??null)!==canon(fence??null))throw new Error('WRITER_FENCE_CONCURRENT_OR_ROLLBACK');
       const last=this.db.prepare('SELECT event_hash FROM events WHERE scope=? ORDER BY seq DESC LIMIT 1').get(scope);
       const prev=last?.event_hash??'0'.repeat(64);
       const event={scope,seq:newState.seq,type:eventType,digest,prev};
@@ -204,23 +211,28 @@ export class StateVault {
     if(roundtrip.digest!==digest||roundtrip.state!==stateText||roundtrip.seq!==newState.seq)throw new Error('DURABLE_READBACK_FAILED');
     this.audit(principal,session);
     this.cache.set(scope,copy(newState));
+    this.generations.set(scope,generation);
     return {durable:true,status:'SQLITE_READBACK',seq:newState.seq,digest,audit:'HASH_CHAIN_METADATA_ONLY'};
   }
   async transact(principal,session,operation,{durable=false,eventType='TURN'}={}){
     assertName(principal,'principal');assertName(session,'session');
     const key=sessionKey(principal,session), prior=this.pending.get(key)??Promise.resolve();
+    const generation=this.#generation(key);
     let release;const tail=new Promise(resolve=>{release=resolve;});
     this.pending.set(key,tail);
     await prior;
     try{
-      if(durable)this.refreshDurableSnapshot(principal,session);
-      const state=this.load(principal,session);
+      this.#assertGeneration(key,generation);
+      const state=(durable?this.refreshDurableSnapshot(principal,session):null)??this.load(principal,session);
+      this.#assertGeneration(key,generation);
+      const expected={state:copy(state),generation};
       const outcome=await operation(state);
+      this.#assertGeneration(key,generation);
       if(!outcome || !outcome.state)throw new Error('OPERATION_MISSING_STATE');
       if(outcome.noWrite===true){validateState(outcome.state,principal,session);return {...outcome,persistence:{durable:false,status:'READ_ONLY_RECONCILIATION_NO_WRITE',seq:state.seq}};}
-      const persisted=this.commit(principal,session,outcome.state,{durable,eventType,archiveRecord:durable?outcome.archive??null:null,witnessPermit:outcome.witnessPermit??null,governanceProof:outcome.governanceProof??null});
+      const persisted=this.commit(principal,session,outcome.state,{durable,eventType,archiveRecord:durable?outcome.archive??null:null,witnessPermit:outcome.witnessPermit??null,governanceProof:outcome.governanceProof??null,expected});
       return {...outcome,persistence:persisted};
-    }finally{release();if(this.pending.get(key)===tail)this.pending.delete(key);}
+    }finally{release();if(this.pending.get(key)===tail){this.pending.delete(key);if(!this.db)this.generations.delete(key);}}
   }
   // Read-only request reconciliation. A missing ledger entry is never proof
   // of non-application: the process, database, or retained history may be gone.
@@ -245,7 +257,7 @@ export class StateVault {
       // A caller who did not opt into persistence must never inspect a durable cache.
       if(this.db&&!this.ephemeralBranches.has(scope))return unknown('EPHEMERAL_WITNESS_UNAVAILABLE');
       if(!this.cache.has(scope))return unknown('EPHEMERAL_WITNESS_UNAVAILABLE');
-      try{return inspect(copy(this.cache.get(scope)),'PROCESS_LOCAL_STATE');}
+      try{if(this.db&&this.generations.get(scope)!==this.#generation(scope))return unknown('SESSION_GENERATION_REVOKED');return inspect(copy(this.cache.get(scope)),'PROCESS_LOCAL_STATE');}
       catch{return unknown('STATE_READBACK_UNVERIFIED');}
     }
     if(!this.db||this.ephemeralBranches.has(scope))return unknown('DURABLE_WITNESS_UNAVAILABLE');
@@ -299,11 +311,22 @@ export class StateVault {
   }
   deleteSession(principal,session,{approved=false}={}){
     if(approved!==true)throw new Error('SESSION_DELETE_REQUIRES_APPROVAL');
+    assertName(principal,'principal');assertName(session,'session');
     const scope=sessionKey(principal,session);
-    if(this.witnessFenceInfo(principal,session))throw new Error('WRITER_FENCE_DELETION_FORBIDDEN');
+    const generation=randomUUID();
+    if(this.db){
+      this.db.exec('BEGIN IMMEDIATE');
+      try{
+        if(this.witnessFenceInfo(principal,session))throw new Error('WRITER_FENCE_DELETION_FORBIDDEN');
+        this.db.prepare('INSERT INTO session_revocations(scope_hash,generation) VALUES(?,?) ON CONFLICT(scope_hash) DO UPDATE SET generation=excluded.generation').run(hash('ikant-revocation:'+scope),generation);
+        this.db.prepare('DELETE FROM sessions WHERE scope=?').run(scope);
+        this.db.prepare('DELETE FROM events WHERE scope=?').run(scope);
+        this.db.exec('COMMIT');
+      }catch(e){this.db.exec('ROLLBACK');throw e;}
+      try{this.db.exec('PRAGMA wal_checkpoint(TRUNCATE)');}catch{}
+      this.generations.delete(scope);
+    }else if(this.pending.has(scope))this.generations.set(scope,generation);
     this.cache.delete(scope);
-    if(this.db){this.db.exec('BEGIN IMMEDIATE');try{this.db.prepare('DELETE FROM sessions WHERE scope=?').run(scope);this.db.prepare('DELETE FROM events WHERE scope=?').run(scope);this.db.exec('COMMIT');}catch(e){this.db.exec('ROLLBACK');throw e;}
-      try{this.db.exec('PRAGMA wal_checkpoint(TRUNCATE)');}catch{} }
     this.ephemeralBranches.delete(scope);
     return {status:'LOGICAL_DELETE_CONFIRMED',secure_backup_erasure:'NOT_ATTESTED'};
   }
