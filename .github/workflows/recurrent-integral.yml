@@ -187,7 +187,11 @@ jobs:
             a.equal(os15.schema,'ikant-oneshell-composition-source-transitions/1');a.equal(os15.source_base_sha,'a4549e050aca55c3ee508561b1de910785fc0688');a.equal(os15.external_release,'BLOCKED_EXTERNAL');
             a.ok(compositionRows.length<=1,path);const compositionRow=compositionRows[0];
             if(compositionRow){a.equal(compositionRow.previous_active_blob_sha,qualifiedActive,path);a.equal(cp.execFileSync('git',['rev-parse',os15.source_base_sha+':'+path],{encoding:'utf8'}).trim(),qualifiedActive,path);}
-            a.equal(cp.execFileSync('git',['hash-object',path],{encoding:'utf8'}).trim(),compositionRow?.allowed_blob_sha??qualifiedActive,path);
+            const constitutionalPrevious=compositionRow?.allowed_blob_sha??qualifiedActive,constitutional=require('./contracts/repository-simplification-decisions.json').constitutional_integrity_source_transitions,constitutionalRows=constitutional.files.filter(x=>x.path===path);
+            a.equal(constitutional.schema,'ikant-constitutional-integrity-source-transitions/1');a.equal(constitutional.source_base_sha,'6d876c9f1ecbc19eae2a19791a73e8be1c7baaac');a.equal(constitutional.external_release,'BLOCKED_EXTERNAL');
+            a.ok(constitutionalRows.length<=1,path);const constitutionalRow=constitutionalRows[0];
+            if(constitutionalRow){a.equal(constitutionalRow.previous_active_blob_sha,constitutionalPrevious,path);a.equal(cp.execFileSync('git',['rev-parse',constitutional.source_base_sha+':'+path],{encoding:'utf8'}).trim(),constitutionalPrevious,path);}
+            a.equal(cp.execFileSync('git',['hash-object',path],{encoding:'utf8'}).trim(),constitutionalRow?.allowed_blob_sha??constitutionalPrevious,path);
           }
           for(const row of require('./contracts/repository-simplification-decisions.json').cognitive_utility_source_transitions.files)a.equal(cp.execFileSync('git',['rev-parse',u.base+':'+row.path],{encoding:'utf8'}).trim(),row.previous_active_blob_sha,row.path);
           a.match(require('node:fs').readFileSync('project/INSTALL_SESSION_CHAT.md','utf8'),/IKANT_COGNITIVE_UTILITY_MODE=ON/);

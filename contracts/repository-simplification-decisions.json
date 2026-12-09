@@ -6137,6 +6137,13 @@
     "external_release": "BLOCKED_EXTERNAL",
     "files": [
       {
+        "path": ".github/workflows/recurrent-integral.yml",
+        "baseline_blob_sha": null,
+        "previous_active_blob_sha": "e55e6699f7673d81e2eb27158422f873a900aed1",
+        "allowed_blob_sha": "506f0bc73df55f6b0b2e94090b7961585223caad",
+        "reason": "Preserve historical source pins and qualify constitutional successor in CI."
+      },
+      {
         "path": "contracts/documentation-reader-dod.json",
         "baseline_blob_sha": "1f3b002850623a6ffd7561f7c8c90b96d4bb216a",
         "previous_active_blob_sha": "5fe7e1039f2384cd872323cdcafc8b27d0b56ded",
@@ -6252,7 +6259,7 @@
         "path": "test/repository-simplification-contract.test.mjs",
         "baseline_blob_sha": null,
         "previous_active_blob_sha": "83d9910367fcca47da8493cafd2810776959c90d",
-        "allowed_blob_sha": "48f954d0abc5cd530cfde74bcd8a163d1f42ed52",
+        "allowed_blob_sha": "f15ad3307677feff3dea8ef7b14e0a3e280ec783",
         "reason": "Bounded constitutional successor and exact dependent source qualification."
       },
       {
