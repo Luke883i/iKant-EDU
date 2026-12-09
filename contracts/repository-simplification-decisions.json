@@ -6543,5 +6543,138 @@
         "reason": "Exact source successor for bounded experimental self, checkpoint continuity, native decision or voice qualification and inherited assurance."
       }
     ]
+  },
+  "unified_governance_source_transitions": {
+    "schema": "ikant-unified-governance-source-transitions/1",
+    "source_base_sha": "c6c56fdc6ba239c96f1c33f10703f6506ef529ad",
+    "external_release": "BLOCKED_EXTERNAL",
+    "files": [
+      {
+        "path": "AGENTS.md",
+        "baseline_blob_sha": null,
+        "previous_active_blob_sha": "019e6512e97846811410949e6260c2ab06ef4cab",
+        "allowed_blob_sha": "007a12ae2a893b9e150b06842c06e91c68d08379",
+        "reason": "Exact F04 governance successor: stable operational route, historical gates retained, source-bound projection or native oracle."
+      },
+      {
+        "path": "README.md",
+        "baseline_blob_sha": "f3ac418e82cbf205a6d5e011cfc9ae5f2787629b",
+        "previous_active_blob_sha": "dd60ef7dc7dcf3725794c014015d79c1cf30327b",
+        "allowed_blob_sha": "1cda6c5a992d29e5bb6c389775c594e00c894f8b",
+        "reason": "Exact F04 governance successor: stable operational route, historical gates retained, source-bound projection or native oracle."
+      },
+      {
+        "path": "contracts/canonical-roadmap.json",
+        "baseline_blob_sha": "5b8709bddd113421674c6600afc518d12249f963",
+        "previous_active_blob_sha": "740b5e90e348200d228ae031b55cdab79c9a7f3f",
+        "allowed_blob_sha": "e1040dab04e091234b6733d1fbc07a860ab76329",
+        "reason": "Exact F04 governance successor: stable operational route, historical gates retained, source-bound projection or native oracle."
+      },
+      {
+        "path": "contracts/documentation-reader-dod.json",
+        "baseline_blob_sha": "1f3b002850623a6ffd7561f7c8c90b96d4bb216a",
+        "previous_active_blob_sha": "e98fd89c0ca656f9d4210b83aec69cbf8079aea6",
+        "allowed_blob_sha": "7e7ad2c043b26ba2d370776c4ff518a7f69b44be",
+        "reason": "Exact F04 governance successor: stable operational route, historical gates retained, source-bound projection or native oracle."
+      },
+      {
+        "path": "docs/DEVELOPMENT_TRAJECTORY.md",
+        "baseline_blob_sha": "83c1e3b3b2efd4b5e29a53d1ddf21c081ee5c5b3",
+        "previous_active_blob_sha": "83c1e3b3b2efd4b5e29a53d1ddf21c081ee5c5b3",
+        "allowed_blob_sha": "34916b458aef5264551a42ee90e8831ba7435049",
+        "reason": "Exact F04 governance successor: stable operational route, historical gates retained, source-bound projection or native oracle."
+      },
+      {
+        "path": "docs/DOCUMENTATION_REGISTER.md",
+        "baseline_blob_sha": "c77f08748da51c89bfb101435a1636bd444ffae3",
+        "previous_active_blob_sha": "e50ca164b5cb3692ff488f3f60fd04d0c8d8b336",
+        "allowed_blob_sha": "24cd99efa5389d537bef17a763699bd8f88ac199",
+        "reason": "Exact F04 governance successor: stable operational route, historical gates retained, source-bound projection or native oracle."
+      },
+      {
+        "path": "docs/INDEX.md",
+        "baseline_blob_sha": "70aa34af990aaac519454267b6588abbda9eb2df",
+        "previous_active_blob_sha": "282a35ce962da1932d70cebb849c49a5eee9ca4a",
+        "allowed_blob_sha": "62b5fd567781db6a94e3e7570aa277131e079f45",
+        "reason": "Exact F04 governance successor: stable operational route, historical gates retained, source-bound projection or native oracle."
+      },
+      {
+        "path": "docs/ROADMAP.md",
+        "baseline_blob_sha": "9a456b577a442d2d8b3952cc2c345dc790c0ea27",
+        "previous_active_blob_sha": "96cee3a8de01389159dd95f55a20068ce4d4495b",
+        "allowed_blob_sha": "e570e2b318e53f4d79cce8aa58a3f420e72a70ba",
+        "reason": "Exact F04 governance successor: stable operational route, historical gates retained, source-bound projection or native oracle."
+      },
+      {
+        "path": "project/PROMPT.md",
+        "baseline_blob_sha": "31707ebf44ea52d27b8f5e1bcc044c7b08ea79bf",
+        "previous_active_blob_sha": "be92cb1b94536d1ccfbc3d4762ecf1a52bb4b9b2",
+        "allowed_blob_sha": "4801e6c20932a999390228e4f5e5f6561dabfa0f",
+        "reason": "Exact F04 governance successor: stable operational route, historical gates retained, source-bound projection or native oracle."
+      },
+      {
+        "path": "scripts/canonical-roadmap-check.mjs",
+        "baseline_blob_sha": "72e4483a04665cbbad267f7999a8a9ee272c65d1",
+        "previous_active_blob_sha": "10d288131bd24ffb2ac2ecb91a331bc4a9b40eac",
+        "allowed_blob_sha": "10e2170102a7c47b73fab144655f55d82ce1789f",
+        "reason": "Exact F04 governance successor: stable operational route, historical gates retained, source-bound projection or native oracle."
+      },
+      {
+        "path": "scripts/canonical-roadmap-mutants.mjs",
+        "baseline_blob_sha": "4fee066cf871880a3b13d6c232722454e65cc153",
+        "previous_active_blob_sha": "7346c1f760ea81b8adba0d71cde31839c3479a74",
+        "allowed_blob_sha": "d380459507511b17bdd2754eefc49b583ff9a462",
+        "reason": "Exact F04 governance successor: stable operational route, historical gates retained, source-bound projection or native oracle."
+      },
+      {
+        "path": "scripts/roadmap-alignment.mjs",
+        "baseline_blob_sha": null,
+        "previous_active_blob_sha": "128f916721e4991ff6040dc326b2ed5816106fa3",
+        "allowed_blob_sha": "b3365284761e2bda666a85397e74cfae4921c1f1",
+        "reason": "Exact F04 governance successor: stable operational route, historical gates retained, source-bound projection or native oracle."
+      },
+      {
+        "path": "scripts/roadmap-continuation.mjs",
+        "baseline_blob_sha": "18129e4c316a897ae6d4e52dc123f1b88401e554",
+        "previous_active_blob_sha": "7df9ef83b58a203d53f0b32dc71fa4f1a979154b",
+        "allowed_blob_sha": "1afb2746c747df06b0d5332e69d1c82176a1746b",
+        "reason": "Exact F04 governance successor: stable operational route, historical gates retained, source-bound projection or native oracle."
+      },
+      {
+        "path": "test/canonical-roadmap.test.mjs",
+        "baseline_blob_sha": "08fb4972cd7adb084aa9680c38210aad8134c200",
+        "previous_active_blob_sha": "08fb4972cd7adb084aa9680c38210aad8134c200",
+        "allowed_blob_sha": "7972cdd9ff6dbb085439378b7c22d0b930a8954b",
+        "reason": "Exact F04 governance successor: stable operational route, historical gates retained, source-bound projection or native oracle."
+      },
+      {
+        "path": "test/documentation-reticulum.test.mjs",
+        "baseline_blob_sha": "c46fa40ac5eebe66f51a3e52d7901b77f1cc6648",
+        "previous_active_blob_sha": "e1671b274991b5eb1a4bbc93d202a4b0b927efdd",
+        "allowed_blob_sha": "73fcdd2e58a9db35d908b3f152bf35ca178e8b57",
+        "reason": "Exact F04 governance successor: stable operational route, historical gates retained, source-bound projection or native oracle."
+      },
+      {
+        "path": "test/repository-simplification-contract.test.mjs",
+        "baseline_blob_sha": null,
+        "previous_active_blob_sha": "7b29a064c40f45fff8066d07250e58fe7b1441f6",
+        "allowed_blob_sha": "a455b9d58c16e4b677ea0da397d999ea422f21fb",
+        "reason": "Exact F04 governance successor: stable operational route, historical gates retained, source-bound projection or native oracle."
+      },
+      {
+        "path": "test/roadmap-alignment.test.mjs",
+        "baseline_blob_sha": null,
+        "previous_active_blob_sha": "88bd9fb86f0eb72df6266a039a75da8d1c320646",
+        "allowed_blob_sha": "7b14f0a6bdeec749dcaa19bec1a4c2162a68e800",
+        "reason": "Exact F04 governance successor: stable operational route, historical gates retained, source-bound projection or native oracle."
+      },
+      {
+        "path": "test/roadmap-continuation.test.mjs",
+        "baseline_blob_sha": "f0414609501bedc829dc913d1e04894f687002ba",
+        "previous_active_blob_sha": "f0414609501bedc829dc913d1e04894f687002ba",
+        "allowed_blob_sha": "16dfef69313892423be2c5f5bfa2d95a6b158767",
+        "reason": "Exact F04 governance successor: stable operational route, historical gates retained, source-bound projection or native oracle."
+      }
+    ]
   }
 }
