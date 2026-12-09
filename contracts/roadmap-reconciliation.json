@@ -451,7 +451,7 @@
       {
         "path": ".github/workflows/recurrent-integral.yml",
         "before": "100644 blob 506f0bc73df55f6b0b2e94090b7961585223caad",
-        "after": "100644 blob dd7981450495219aff5776a9dbea94d2190373a5"
+        "after": "100644 blob 8d0610814df8925e53dd16a41c094ff2cef0b1fc"
       },
       {
         "path": "contracts/documentation-reader-dod.json",
@@ -466,7 +466,7 @@
       {
         "path": "contracts/repository-simplification-decisions.json",
         "before": "100644 blob 951d4f691613b969ffc6773ba87b2b1c7ba29a49",
-        "after": "100644 blob 7966f0699b1950507fa2c6517eade5cc56aef340"
+        "after": "100644 blob 39f427456930c8ed97dc1717dd673a08675b074b"
       },
       {
         "path": "docs/COGNITIVE_RESPONSIBILITIES.md",
