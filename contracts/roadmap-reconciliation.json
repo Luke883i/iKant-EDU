@@ -461,7 +461,7 @@
       {
         "path": "contracts/repository-simplification-decisions.json",
         "before": "100644 blob 9108ac4b36fc13a9c2816881df5ed53cc80b0ccc",
-        "after": "100644 blob 9521b69535be27f282faedf85b74bf9666260ce1"
+        "after": "100644 blob e36c8927e37be56eeb79f2a59916a15bd65d0c85"
       },
       {
         "path": "docs/COGNITIVE_RESPONSIBILITIES.md",
@@ -534,6 +534,11 @@
         "after": "100644 blob bc05dde730eb6fb1163dc5e23107ac5b4b0fb0d3"
       },
       {
+        "path": "test/falsify.mjs",
+        "before": "100644 blob a9e0673298126568a8fd230f8921197b768f9c45",
+        "after": "100644 blob 9038b547f383fd715a3000e1c51e13c2b2bdf127"
+      },
+      {
         "path": "test/functional-access.test.mjs",
         "before": "100644 blob 8951bd3e6022bed7a8f45960c5aa065a64d11601",
         "after": "100644 blob c5e457a6a14a7b0f220c8df8fbe66f13992f18b0"
@@ -541,7 +546,7 @@
       {
         "path": "test/repository-simplification-contract.test.mjs",
         "before": "100644 blob 83d9910367fcca47da8493cafd2810776959c90d",
-        "after": "100644 blob f15ad3307677feff3dea8ef7b14e0a3e280ec783"
+        "after": "100644 blob e7566109f8417fadf2077f09ca807c3c308372c2"
       },
       {
         "path": "test/session-transaction-recovery.test.mjs",
@@ -563,7 +568,7 @@
     "decision": "KEEP",
     "intent": "Prevent stale state resurrection and unsupported premise promotion using existing owners.",
     "before_assessment": "PR124 had a green native suite but reproduced ABA and controlled grammar false support.",
-    "after_assessment": "Scoped runtime, physical lesions, signed recovery, and 240 inherited controlled premise cases pass after preserving asserted conjunctions and historical conclusion queries. Full exact candidate suite and external checks remain separately required.",
+    "after_assessment": "Constitutional runtime unchanged; voting stale-writer lesion rebound to the actual predecessor guard and three constitutional source lesions verified. Inherited gates and independent acceptance remain open.",
     "next_action": "Complete candidate native verification and independent review, then qualify attributable cognitive experience if accepted.",
     "rollback": "Quiesce all writers; forward-safe recovery preserves revocation metadata. Never restore revoked data or permit old writers on a migrated database.",
     "falsifiers": [
@@ -595,6 +600,18 @@
         "hypothesis": "Bounded deduction preserves previously valid asserted conjunctions and questions",
         "counterexample": "Phase minus3 rejected 16 valid assertions or conjunctions despite passing native suite",
         "oracle": "B1 72, phase minus3 96, phase0 72 controlled cases",
+        "status": "PASS_SCOPED"
+      },
+      {
+        "hypothesis": "The physical mutation suite still exercises the active stale-writer boundary.",
+        "counterexample": "The old dbRow sequence expression no longer exists after constitutional integrity.",
+        "oracle": "npm run falsify; predecessor 206 KILLED + 1 INVALID_MUTANT_NO_ANCHOR; targeted replacement KILLED",
+        "status": "REFUTED"
+      },
+      {
+        "hypothesis": "The current revocation, cache and asserted-premise oracles discriminate physical omissions.",
+        "counterexample": "Disable each active guard separately, preserving original sources in isolated copies.",
+        "oracle": "test/falsify.mjs constitutional_generation, constitutional_cache, constitutional_premises",
         "status": "PASS_SCOPED"
       }
     ],
