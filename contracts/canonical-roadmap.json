@@ -3019,6 +3019,199 @@
           "A10"
         ],
         "rule": "Do not mark historical leaves PASS or advance acceptance by declaration. A safe, non-destructive consumer audit may be prepared without exhaustive historical coverage. Merge and 6.B require independent review of actual native results."
+      },
+      "active_route": {
+        "schema": "ikant-operational-phase-route/1",
+        "scope": "DEVELOPMENT_GOVERNANCE_ONLY",
+        "authority": 0,
+        "base": "c6c56fdc6ba239c96f1c33f10703f6506ef529ad",
+        "external": "BLOCKED_EXTERNAL",
+        "release": "NOT_AUTHORIZED",
+        "phases": [
+          {
+            "id": "F00",
+            "title": "Fondamenti scientifici",
+            "status": "LOCAL_PROGRAM_COMPLETE",
+            "needs": [],
+            "covers": [
+              "000-010"
+            ],
+            "exit": "Laboratorio locale 000-010; non prova indipendente."
+          },
+          {
+            "id": "F01",
+            "title": "Integrita costituzionale",
+            "status": "MERGED_PASS_SCOPED",
+            "needs": [
+              "F00"
+            ],
+            "covers": [
+              "PR125"
+            ],
+            "exit": "Integrita locale qualificata; PR125 merged."
+          },
+          {
+            "id": "F02",
+            "title": "Esperienza attribuibile",
+            "status": "MERGED_PASS_SCOPED",
+            "needs": [
+              "F01"
+            ],
+            "covers": [
+              "PR126"
+            ],
+            "exit": "Esperienza locale attribuibile; PR126 merged."
+          },
+          {
+            "id": "F03",
+            "title": "Io sperimentale",
+            "status": "MERGED_PASS_SCOPED",
+            "needs": [
+              "F02"
+            ],
+            "covers": [
+              "PR127"
+            ],
+            "exit": "Identita funzionale circoscritta; PR127 merged."
+          },
+          {
+            "id": "F04",
+            "title": "Governance unificata",
+            "status": "PROPOSED",
+            "needs": [
+              "F03"
+            ],
+            "covers": [
+              "D1-D7"
+            ],
+            "exit": "Inventario, selezione unica, proiezioni, pin, falsificatori e CI esatta; review del successore."
+          },
+          {
+            "id": "F05",
+            "title": "Effettivita cognitiva",
+            "status": "OPEN",
+            "needs": [
+              "F04"
+            ],
+            "covers": [
+              "5.E.7.a",
+              "5.E.7.b",
+              "5.E.7.c",
+              "5.E.7.d",
+              "5.E.7.e",
+              "I07",
+              "C08",
+              "S08"
+            ],
+            "exit": "Audit storico, risultati verificabili, trasferimento, economia, ricorrenza e baseline."
+          },
+          {
+            "id": "F06",
+            "title": "Contrazione",
+            "status": "OPEN",
+            "needs": [
+              "F05"
+            ],
+            "covers": [
+              "6.A",
+              "6.B",
+              "6.C",
+              "6.D"
+            ],
+            "exit": "Audit consumatori, assorbimento, parita causale, handoff; nessuna cancellazione con consumer ignoto."
+          },
+          {
+            "id": "F07",
+            "title": "Qualificazione indipendente",
+            "status": "BLOCKED_EXTERNAL",
+            "needs": [
+              "F06"
+            ],
+            "covers": [
+              "7.A",
+              "A11",
+              "I08",
+              "C09",
+              "S09"
+            ],
+            "exit": "Valore indipendente sul successore contratto; nessuna auto-approvazione."
+          },
+          {
+            "id": "F08",
+            "title": "Consolidamento prodotto",
+            "status": "BLOCKED_EXTERNAL",
+            "needs": [
+              "F07"
+            ],
+            "covers": [
+              "7.B",
+              "K0-K5"
+            ],
+            "exit": "Tutti gli AND K0-K5, identita, superfici e rilascio autorizzato."
+          }
+        ],
+        "subphases": [
+          {
+            "id": "F05.01",
+            "ref": "5.E.7.a"
+          },
+          {
+            "id": "F05.02",
+            "ref": "VERIFIABLE_METHOD_EFFECT"
+          },
+          {
+            "id": "F05.03",
+            "ref": "5.E.7.b"
+          },
+          {
+            "id": "F05.04",
+            "ref": "5.E.7.c"
+          },
+          {
+            "id": "F05.05",
+            "ref": "5.E.7.d"
+          },
+          {
+            "id": "F05.06",
+            "ref": "5.E.7.e"
+          },
+          {
+            "id": "F06.01",
+            "ref": "6.A"
+          },
+          {
+            "id": "F06.02",
+            "ref": "6.B"
+          },
+          {
+            "id": "F06.03",
+            "ref": "6.C"
+          },
+          {
+            "id": "F06.04",
+            "ref": "6.D"
+          },
+          {
+            "id": "F07.01",
+            "ref": "7.A"
+          },
+          {
+            "id": "F08.01",
+            "ref": "7.B"
+          }
+        ],
+        "qualification": "F04_CANDIDATE_NATIVE_CI_AND_SUCCESSOR_REVIEW_REQUIRED",
+        "design": {
+          "census_run": 48317962908,
+          "tracked": 509,
+          "static_candidates": 265,
+          "focused": 88,
+          "alternatives": 100,
+          "model_checks": 204800,
+          "feasible": 15,
+          "selected": "A04-N01",
+          "scope": "DESIGN_MODEL_NOT_NATIVE_PROOF"
+        }
       }
     }
   }

@@ -3,6 +3,7 @@
 // verifyEvidence is a trust boundary supplied by an independently approved runner;
 // the CLI intentionally never accepts a user-supplied verifier or reported PASS.
 import {readFileSync} from 'node:fs';
+import {operationalNext} from './roadmap-alignment.mjs';
 import {resolve,dirname} from 'node:path';
 import {fileURLToPath} from 'node:url';
 const root=resolve(dirname(fileURLToPath(import.meta.url)),'..');
@@ -141,7 +142,7 @@ if(process.argv[1]===fileURLToPath(import.meta.url)){
   if(report.final.status==='BLOCK_AND_REPLAN')fail('NO_PROGRESS_STOP');
   console.log(JSON.stringify({schema:report.schema,status:report.final.status,policy:report.policy,
    leaves:report.final.typed_total,dod:report.final.audit_dod_total,findings:report.final.audit_findings_total,
-   rounds:report.reports.length,next:report.final.next_step,local_next:c.roadmap_alignment?.local_order?.find(s=>s.status==='PROPOSED'&&s.needs.length===0)?.id??null,historical_local_next:replayLocalWork(c,a).final.next_step.slice,unattested:'NO_VERIFIER_IN_CLI'}));
+   rounds:report.reports.length,next:report.final.next_step,local_next:operationalNext(c),historical_local_next:replayLocalWork(c,a).final.next_step.slice,unattested:'NO_VERIFIER_IN_CLI'}));
  }catch(e){console.error(String(e.message));process.exitCode=1;}
 }
 
