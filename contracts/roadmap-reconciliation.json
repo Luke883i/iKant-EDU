@@ -646,6 +646,11 @@
     "before_next": "ADAPTIVE_CONVERGENCE",
     "changes": [
       {
+        "path": ".github/workflows/recurrent-integral.yml",
+        "before": "100644 blob 8d0610814df8925e53dd16a41c094ff2cef0b1fc",
+        "after": "100644 blob 4e23d18b4e89d3fdea7f1af0e2547a289b59cc07"
+      },
+      {
         "path": "AGENTS.md",
         "before": "100644 blob 019e6512e97846811410949e6260c2ab06ef4cab",
         "after": "100644 blob 007a12ae2a893b9e150b06842c06e91c68d08379"
@@ -668,7 +673,7 @@
       {
         "path": "contracts/repository-simplification-decisions.json",
         "before": "100644 blob 1953d7ca2f81b09818882a5d0b08d7ea1b9b0ea9",
-        "after": "100644 blob 2dbbf9c8b21e23bdfb989677361e09aaf7feaedc"
+        "after": "100644 blob cad906eb18906d79f7b090c691594434a58c8dce"
       },
       {
         "path": "docs/DEVELOPMENT_TRAJECTORY.md",
@@ -728,7 +733,7 @@
       {
         "path": "test/repository-simplification-contract.test.mjs",
         "before": "100644 blob 7b29a064c40f45fff8066d07250e58fe7b1441f6",
-        "after": "100644 blob a455b9d58c16e4b677ea0da397d999ea422f21fb"
+        "after": "100644 blob ec705a184aaf9e1b6cdb43a3353a18b5f3860c2d"
       },
       {
         "path": "test/roadmap-alignment.test.mjs",
@@ -753,7 +758,13 @@
         "hypothesis": "The new route is singular and cannot promote unqualified work.",
         "counterexample": "Duplicate phase IDs, missing crosswalk and early closure or external waiver.",
         "oracle": "test/roadmap-alignment.test.mjs and scripts/canonical-roadmap-mutants.mjs",
-        "status": "NOT_RUN"
+        "status": "PASS_SCOPED"
+      },
+      {
+        "hypothesis": "Every inherited workflow can consume the exact F04 successor.",
+        "counterexample": "Historical recurrent workflow originally rejected the new active source pin.",
+        "oracle": "GitHub Actions 48320550992; exact successor gate extended; rerun required",
+        "status": "REFUTED"
       }
     ],
     "external": "BLOCKED_EXTERNAL",

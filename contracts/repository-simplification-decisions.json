@@ -6550,6 +6550,13 @@
     "external_release": "BLOCKED_EXTERNAL",
     "files": [
       {
+        "path": ".github/workflows/recurrent-integral.yml",
+        "baseline_blob_sha": null,
+        "previous_active_blob_sha": "8d0610814df8925e53dd16a41c094ff2cef0b1fc",
+        "allowed_blob_sha": "4e23d18b4e89d3fdea7f1af0e2547a289b59cc07",
+        "reason": "Extend the exact historical successor chain to the F04 governance source epoch, without weakening any earlier pin."
+      },
+      {
         "path": "AGENTS.md",
         "baseline_blob_sha": null,
         "previous_active_blob_sha": "019e6512e97846811410949e6260c2ab06ef4cab",
@@ -6658,7 +6665,7 @@
         "path": "test/repository-simplification-contract.test.mjs",
         "baseline_blob_sha": null,
         "previous_active_blob_sha": "7b29a064c40f45fff8066d07250e58fe7b1441f6",
-        "allowed_blob_sha": "a455b9d58c16e4b677ea0da397d999ea422f21fb",
+        "allowed_blob_sha": "ec705a184aaf9e1b6cdb43a3353a18b5f3860c2d",
         "reason": "Exact F04 governance successor: stable operational route, historical gates retained, source-bound projection or native oracle."
       },
       {

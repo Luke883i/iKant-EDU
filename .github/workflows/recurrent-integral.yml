@@ -194,7 +194,10 @@ jobs:
             const selfPrior=constitutionalRow?.allowed_blob_sha??constitutionalPrevious,self=require('./contracts/repository-simplification-decisions.json').experimental_self_source_transitions,selfRows=self.files.filter(x=>x.path===path);
             a.equal(self.schema,'ikant-experimental-self-source-transitions/1');a.equal(self.source_base_sha,'e615f0f276755a0283d3a08364c299d88697d945');a.equal(self.external_release,'BLOCKED_EXTERNAL');a.ok(selfRows.length<=1,path);const selfRow=selfRows[0];
             if(selfRow){a.equal(selfRow.previous_active_blob_sha,selfPrior,path);a.equal(cp.execFileSync('git',['rev-parse',self.source_base_sha+':'+path],{encoding:'utf8'}).trim(),selfPrior,path);}
-            a.equal(cp.execFileSync('git',['hash-object',path],{encoding:'utf8'}).trim(),selfRow?.allowed_blob_sha??selfPrior,path);
+            const governancePrior=selfRow?.allowed_blob_sha??selfPrior,governance=require('./contracts/repository-simplification-decisions.json').unified_governance_source_transitions,governanceRows=governance.files.filter(x=>x.path===path);
+            a.equal(governance.schema,'ikant-unified-governance-source-transitions/1');a.equal(governance.source_base_sha,'c6c56fdc6ba239c96f1c33f10703f6506ef529ad');a.equal(governance.external_release,'BLOCKED_EXTERNAL');a.ok(governanceRows.length<=1,path);const governanceRow=governanceRows[0];
+            if(governanceRow){a.equal(governanceRow.previous_active_blob_sha,governancePrior,path);a.equal(cp.execFileSync('git',['rev-parse',governance.source_base_sha+':'+path],{encoding:'utf8'}).trim(),governancePrior,path);}
+            a.equal(cp.execFileSync('git',['hash-object',path],{encoding:'utf8'}).trim(),governanceRow?.allowed_blob_sha??governancePrior,path);
           }
           for(const row of require('./contracts/repository-simplification-decisions.json').cognitive_utility_source_transitions.files)a.equal(cp.execFileSync('git',['rev-parse',u.base+':'+row.path],{encoding:'utf8'}).trim(),row.previous_active_blob_sha,row.path);
           a.match(require('node:fs').readFileSync('project/INSTALL_SESSION_CHAT.md','utf8'),/IKANT_COGNITIVE_UTILITY_MODE=ON/);
