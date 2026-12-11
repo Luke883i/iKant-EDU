@@ -5,7 +5,7 @@ import {selectCoreControl} from './decision-control-admission.mjs';
 import {readOperatorTrustWitnesses, readOperatorFocusContext, deploymentMode} from './focus-trust-policy.mjs';
 import { fileURLToPath } from 'node:url';
 import {isLocalSourceReceipt,verifyLocalSource} from './session-bootstrap.mjs';
-import {semanticConcepts,semanticSimilarity,compareBoundedPropositions,inferSocialContext,proposeLongHorizon,initialProcedural,updateProcedural,proceduralCaution,perceiveMedia,deriveEpistemicHorizon,deriveConceptRelations,deriveStakeholderQuestions,reviseLongHorizon,deriveReflectiveFrame,observeReflectiveAnswer,expressionDisposition,critiqueRequestLanguage,boundedCounterexample} from './faculties.mjs';
+import {semanticConcepts,semanticSimilarity,compareBoundedPropositions,inferSocialContext,proposeLongHorizon,initialProcedural,updateProcedural,proceduralCaution,perceiveMedia,deriveEpistemicHorizon,deriveConceptRelations,deriveStakeholderQuestions,reviseLongHorizon,deriveReflectiveFrame,observeReflectiveAnswer,expressionDisposition,critiqueRequestLanguage,boundedCounterexample,directDivisibilityLanguage} from './faculties.mjs';
 export {semanticConcepts,semanticSimilarity,compareBoundedPropositions,inferSocialContext,proposeLongHorizon,initialProcedural,updateProcedural,proceduralCaution,perceiveMedia,deriveEpistemicHorizon,deriveConceptRelations,deriveStakeholderQuestions,reviseLongHorizon,deriveReflectiveFrame,observeReflectiveAnswer} from './faculties.mjs';
 
 const ontologyPath = fileURLToPath(new URL('../ontology.json', import.meta.url));
@@ -19,6 +19,7 @@ const MAX_REVOKED_SOURCE_ALIASES=512;
 const SOURCE_FINGERPRINT=/^[a-f0-9]{64}$/;
 const assertSourceFingerprint=v=>{if(typeof v!=='string'||!SOURCE_FINGERPRINT.test(v))throw new TypeError('invalid source fingerprint');return v;};
 const familyKey=e=>e.familyKey??e.key;
+const claimStatus=c=>c.contradictions.length>0?'CONTESTED':c.supports.length>0?'SUPPORTED_SOURCE_ATTRIBUTED':'UNKNOWN';
 const sourceStale=(e,nowMs,maxAgeDays=7)=>{
  const observed=e.observedAt===null||e.observedAt===undefined?null:finiteDate(e.observedAt);
  if(observed!==null&&observed>nowMs+60000)return 'STALE_OR_FUTURE_ATTRIBUTED_SOURCE';
@@ -391,7 +392,7 @@ export function addEvidence(state,{claimId,statement,sourceId,sourceType='user',
   if(familyFingerprint!==null)event.familyKey=`sha256:${familyFingerprint}`;
   if(c.history.at(-1)?.operation!==relation || c.history.at(-1)?.source!==key) c.history.push(event);
   c.history=c.history.slice(-128);
-  c.status=c.contradictions.length>0?'CONTESTED':c.supports.length>0?'SUPPORTED_SOURCE_ATTRIBUTED':'UNKNOWN';
+  c.status=claimStatus(c);
   next.claims[claimId]=c;
   retireCognitiveDeltas(next,[claimId]);
   next.seq++;
@@ -554,6 +555,40 @@ export function sourceFamilySummary(state,{now=new Date().toISOString(),maxAgeDa
 // A single existing StateVault transaction may persist this pure state transition.
 // Tombstones prevent another alias from silently restoring a revoked source family.
 // Does not erase physical backups or invalidate an unrecorded real-world source.
+// Shared ordered closure; a derived episode loses support only when all its parents are lost.
+function closeMemoryWithdrawal(episodes,excluded,allLost){
+ let changed=true;
+ while(changed){
+  changed=false;
+  for(const e of episodes)if(!excluded.has(e.id)&&e.supports.length&&allLost(e)){
+   excluded.add(e.id);changed=true;
+  }
+ }
+}
+// Purely local draft mutation; caller owns admission, epochs, and cache policy.
+function withdrawClaimEdges(state,withdrawn,withdrawnHistory,key){
+ const affectedClaims=[];
+ let removedSources=0;
+ for(const [claimId,c] of Object.entries(state.claims)){
+  if(key===undefined&&!c.supports.some(withdrawn)&&!c.contradictions.some(withdrawn))continue;
+  const n=c.supports.length+c.contradictions.length;
+  if(key!==undefined){
+   c.supports=c.supports.filter(e=>familyKey(e)!==key);
+   c.contradictions=c.contradictions.filter(e=>familyKey(e)!==key);
+  }
+  c.supports=c.supports.filter(e=>!withdrawn(e));
+  c.contradictions=c.contradictions.filter(e=>!withdrawn(e));
+  const removed=n-c.supports.length-c.contradictions.length;
+  if(!removed)continue;
+  affectedClaims.push(claimId);removedSources+=removed;
+  if(!c.supports.length&&!c.contradictions.length)delete state.claims[claimId];
+  else{
+   c.status=claimStatus(c);
+   c.history=c.history.filter(e=>!withdrawnHistory(e));
+  }
+ }
+ return {affectedClaims,removedSources};
+}
 export function retractSourceFamily(state,{sourceFingerprint},principal='local',session='default'){
  const next=cloneState(state,principal,session);
  assertSourceFingerprint(sourceFingerprint);
@@ -570,23 +605,8 @@ export function retractSourceFamily(state,{sourceFingerprint},principal='local',
   if(familyKey(e)===key&&!next.revokedSourceAliases.includes(e.key))next.revokedSourceAliases.push(e.key);
  const activeIds=new Set(activeMemoryEpisodes(next).map(e=>e.id));
  const withdrawn=e=>e.sourceType==='memory'&&!activeIds.has(e.sourceId);
- const affectedClaims=[];
- let removedSources=0;
- for(const [claimId,c] of Object.entries(next.claims)){
-  const n=c.supports.length+c.contradictions.length;
-  c.supports=c.supports.filter(e=>familyKey(e)!==key);
-  c.contradictions=c.contradictions.filter(e=>familyKey(e)!==key);
-  c.supports=c.supports.filter(e=>!withdrawn(e));
-  c.contradictions=c.contradictions.filter(e=>!withdrawn(e));
-  const removed=n-c.supports.length-c.contradictions.length;
-  if(!removed)continue;
-  affectedClaims.push(claimId);removedSources+=removed;
-  if(!c.supports.length&&!c.contradictions.length)delete next.claims[claimId];
-  else{
-   c.status=c.contradictions.length?'CONTESTED':c.supports.length?'SUPPORTED_SOURCE_ATTRIBUTED':'UNKNOWN';
-   c.history=c.history.filter(e=>e.familyKey!==key&&!(e.source?.startsWith('memory:')&&!activeIds.has(e.source.slice(7))));
-  }
- }
+ const {affectedClaims,removedSources}=withdrawClaimEdges(next,withdrawn,
+  e=>e.familyKey===key||(e.source?.startsWith('memory:')&&!activeIds.has(e.source.slice(7))),key);
  if(next.revokedSourceAliases.length>MAX_REVOKED_SOURCE_ALIASES)throw new Error('SOURCE_ALIAS_TOMBSTONE_CAPACITY');
  retireCognitiveDeltas(next,affectedClaims);
  // A K2.2 outcome can be attributed to a source that is not itself a claim edge.
@@ -629,23 +649,11 @@ export function forgetMemory(state,id,principal='local',session='default') {
   let next=cloneState(state,principal,session);ensureId(id,'episode');
   if(!next.episodes.some(e=>e.id===id)) return {state:next,removed:[],status:'NOT_FOUND'};
   const deleted=new Set([id]);
-  let changed=true;
-  while(changed){ changed=false;
-    for(const ep of next.episodes){if(!deleted.has(ep.id) && ep.supports.length && ep.supports.every(s=>deleted.has(s))){deleted.add(ep.id);changed=true;}}
-  }
+  closeMemoryWithdrawal(next.episodes,deleted,ep=>ep.supports.every(s=>deleted.has(s)));
   next.episodes=next.episodes.filter(e=>!deleted.has(e.id)).map(e=>({...e,supports:e.supports.filter(s=>!deleted.has(s))}));
   // Remove all private memory-derived support and unsupported claim text. Retain separately corroborated claims.
-  const touchedClaims=[];
-  for(const [claimId,c] of Object.entries(next.claims)){
-    const touched=[...c.supports,...c.contradictions].some(e=>e.sourceType==='memory'&&deleted.has(e.sourceId));
-    if(!touched)continue;
-    touchedClaims.push(claimId);
-    c.supports=c.supports.filter(e=>!(e.sourceType==='memory'&&deleted.has(e.sourceId)));
-    c.contradictions=c.contradictions.filter(e=>!(e.sourceType==='memory'&&deleted.has(e.sourceId)));
-    if(c.supports.length===0&&c.contradictions.length===0)delete next.claims[claimId];
-    else{c.status=c.contradictions.length?'CONTESTED':c.supports.length?'SUPPORTED_SOURCE_ATTRIBUTED':'UNKNOWN';
-      c.history=c.history.filter(e=>!([...deleted].some(id=>e.source===`memory:${id}`)));}
-  }
+  const {affectedClaims:touchedClaims}=withdrawClaimEdges(next,e=>e.sourceType==='memory'&&deleted.has(e.sourceId),
+    e=>typeof e.source==='string'&&e.source.startsWith('memory:')&&deleted.has(e.source.slice(7)));
   retireCognitiveDeltas(next,touchedClaims);
   // A forgotten memory cannot remain in the visible-context cache.
   next.recent=[];
@@ -679,13 +687,7 @@ function activeMemoryEpisodes(state){
   if(!fingerprints.size&&!aliases.size)return episodes;
   const excluded=new Set(episodes.filter(e=>fingerprints.has(sha(e.text))||aliases.has('memory:'+e.id)).map(e=>e.id));
   if(!excluded.size)return episodes;
-  let changed=true;
-  while(changed){
-    changed=false;
-    for(const e of episodes)if(!excluded.has(e.id)&&e.supports.length&&e.supports.every(id=>excluded.has(id))){
-      excluded.add(e.id);changed=true;
-    }
-  }
+  closeMemoryWithdrawal(episodes,excluded,e=>e.supports.every(id=>excluded.has(id)));
   return episodes.filter(e=>!excluded.has(e.id));
 }
 // Only explicit, recognized model scopes may exclude foreign memories.
@@ -1681,8 +1683,14 @@ function turnClaimSummary(state,now,p){
 // Reuse existing attributed procedural memory, not new beliefs or a learned
 // truth classifier. Transfer only to a recorded matching semantic context.
 function recurrentReflection(intent,state,frame,active=!!frame?.cognition_policy){
- const r=deriveReflectiveFrame(intent.original,{kind:intent.kind,subject:intent.subject_scope});
- const arithmetic=active&&r.operations.includes('COUNTEREXAMPLE')?boundedCounterexample(intent.original):null;
+ // Only the simple, scoped, unconflicted arithmetic question gains the route.
+ // Existing explicit critique and recurrent review retain their original semantics.
+ const directArithmetic=active&&intent.directArithmetic===true&&frame?.conflicts===0&&frame?.source_count===0&&
+  frame?.memory_count===0&&!frame?.epistemic_projection&&!frame?.action_requested&&
+  !frame?.faculties?.perception?.present&&frame?.needs?.every(n=>['RECHECK_AFTER_REPORTED_ERROR','PROCEDURAL_POLICY_RECHECK'].includes(n))&&
+  intent.subject_scope==='GENERAL'&&intent.kind==='EXPLAIN';
+ const r=deriveReflectiveFrame(intent.original,{kind:intent.kind,subject:intent.subject_scope,directArithmetic});
+ const arithmetic=active&&r.operations.includes('COUNTEREXAMPLE')?boundedCounterexample(intent.original,{direct:directArithmetic}):null;
  if(arithmetic)r.counterexample=arithmetic;
  const matching=frame?.faculties?.semantic?.concepts?.some(c=>(state?.procedural?.context_losses?.[intent.kind+':'+c]??0)>=1.5);
  if(!active||!frame?.faculties?.procedural?.caution||!matching||r.operations.length>=3||
@@ -2023,6 +2031,7 @@ export async function cognitiveTurn({text,state=null,principal='local',session='
     acquireDialogueKnowledge(next,msg,{principal,session,now,remember}):null;
   if(dialogueLearned)Object.assign(next,dialogueLearned.state);
   const cognitionMode=cognitionExperimentMode();
+  intent.directArithmetic=cognitionMode!=='LEGACY'&&feedback===null&&!perception.present;
   const coherent=documentationAnswer===null&&process.env.IKANT_COGNITION_MODE!=='LEGACY'&&(cognitionMode!=='LEGACY'||dialogueEnabled);
   const revisionScope=cognitionMode==='COMPLETE'&&dialogueEnabled&&process.env.IKANT_EPISTEMIC_REVISION_MODE==='ON'&&remember!==true?{principal,session,witness:process.env.IKANT_COGNITIVE_UTILITY_MODE==='ON',compact:true}:null;
   const scoped=coherent&&!perception.present&&feedback===null?scopedDialogueDecision(msg,next,now,false,dialogueEnabled,revisionScope):null;
@@ -2030,6 +2039,10 @@ export async function cognitiveTurn({text,state=null,principal='local',session='
   const retrievalQuery=epistemicProjection?.counterfactual_revision?revisionRequest(intent.original)?.[1]??intent.original:intent.original;
   const attention=retrieveGraph(next,retrievalQuery);
   const claims=turnClaimSummary(next,now,epistemicProjection);
+  // Preserve established language preferences and all non-target media/feedback/conflict turns.
+  if(intent.directArithmetic&&!next.last?.language&&!epistemicProjection&&!attention.length&&!claims.source_distinct_total&&!claims.contested){
+    const directLanguage=directDivisibilityLanguage(msg);if(directLanguage)intent.language=directLanguage;
+  }
   const input={state:next,intent,psyche,now,perception,epistemicProjection,epistemicAnswer:scoped?.answer??null,cognitionMode:scoped&&cognitionMode==='LEGACY'?'COMPLETE':cognitionMode};
   // All predecision lesions observe the same private state, time and projection.
   // Graph ablation has its own lazy result, distinct from ordinary attention.
@@ -2144,6 +2157,7 @@ export function verifyLocalTurnReceipt({state,result,text,media=null,principal='
   }
   if(result.integration.cognition_policy){
    const actualIntent=understandIntent(ensureText(text),result.intent.language);
+   actualIntent.directArithmetic=result.feedback_binding===null&&!result.integration.faculties.perception.present;
    if(stable(result.plan?.integration)!==stable(result.integration)||stable(result.faculties)!==stable(result.integration.faculties)||
       result.plan?.mode!==result.central_coherence.baseline_mode||state.last?.mode!==result.plan?.mode||
       stable(result.counterfactual)!==stable(result.plan?.counterfactual)||
@@ -2416,7 +2430,7 @@ function conflictEvidence(state){
     if(!c || !Array.isArray(c.supports)||!Array.isArray(c.contradictions)||
       !['SUPPORTED_SOURCE_ATTRIBUTED','CONTESTED','UNKNOWN'].includes(c.status))
       throw new TypeError('REGULATION_MALFORMED_CLAIM');
-    const expected=c.contradictions.length?'CONTESTED':c.supports.length?'SUPPORTED_SOURCE_ATTRIBUTED':'UNKNOWN';
+    const expected=claimStatus(c);
     if(c.status!==expected)throw new TypeError('REGULATION_CLAIM_STATUS_MISMATCH');
     if(c.contradictions.length){
       const sourceKeys=[...c.supports,...c.contradictions].map(x=>x.key);

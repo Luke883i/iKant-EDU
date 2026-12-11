@@ -176,7 +176,7 @@
       "src/decision-control-admission.mjs"
     ],
     "offline_research": [
-      "scripts/recurrent-coordination-evaluation.mjs"
+      "archive/legacy/research/recurrent-coordination-evaluation.mjs"
     ],
     "delivery_order": [
       "AUTHENTICATED_TRUST_BOUNDARY_WITH_FAKE_ISSUER_DENIED",

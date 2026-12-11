@@ -135,7 +135,7 @@
       },
       {
         "id": "SR11",
-        "owner": "scripts/recurrent-coordination-evaluation.mjs",
+        "owner": "archive/legacy/research/recurrent-coordination-evaluation.mjs",
         "oracle": "Multi-turn factorial protocol must separate focus, memory, revision and trivial interaction negative control"
       },
       {

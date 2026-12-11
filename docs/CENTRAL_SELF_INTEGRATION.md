@@ -26,7 +26,7 @@ The human user's question, LLM/provider, RAG document, local claim ID, signed ex
 
 ## PR65 source integration and retained historical overlay
 
-`src/focus-trust-policy.mjs` now implements the candidate operator-controlled cryptographic boundary and separate nonce journal; `src/decision-control-admission.mjs` is imported by the real `cognitiveTurn` and selects default SHADOW, explicit OFF or a cryptographically prequalified canary. The core retains its single causal-decision owner and sole StateVault cognitive writer. `scripts/apply-to-pinned-repo.py` was the initial pre-PR65 migration aid and is **not** a command to rerun on this already integrated branch. The offline `scripts/recurrent-coordination-evaluation.mjs` provides 2×2×2 ablations and a trivial-interaction counterexample; it cannot establish complete cognition or production fitness.
+`src/focus-trust-policy.mjs` now implements the candidate operator-controlled cryptographic boundary and separate nonce journal; `src/decision-control-admission.mjs` is imported by the real `cognitiveTurn` and selects default SHADOW, explicit OFF or a cryptographically prequalified canary. The core retains its single causal-decision owner and sole StateVault cognitive writer. `archive/legacy/research/apply-to-pinned-repo.py` was the initial pre-PR65 migration aid and is **not** a command to rerun on this already integrated branch. The offline `archive/legacy/research/recurrent-coordination-evaluation.mjs` provides 2×2×2 ablations and a trivial-interaction counterexample; it cannot establish complete cognition or production fitness.
 
 **A0 alignment:** actors are authenticated principal, operator, independent rater, existing core and StateVault, client and Host; data are existing claims/forecast/deltas plus untrusted request and separate consent/release; UX is unchanged six-slot OneShell; exclusions are new planner, new state-writer, native UI claim, extra MCP tools; oracle is SOURCE AND TARGET_RUNTIME AND EXTERNAL. Current admission leaves are owned by `contracts/central-self-production-admission.json`; `contracts/prepr65-integration-dod.json` remains historical design evidence.
 
@@ -54,9 +54,9 @@ Offline factorial recurrence evaluation measures synthetic process interactions 
 
 ```sh
 node --test test/*.test.mjs
-node scripts/semantic-adversarial-campaign.mjs --count=1000000 --output=reports/semantic-million.json
+node archive/legacy/research/semantic-adversarial-campaign.mjs --count=1000000 --output=reports/semantic-million.json
 python3 scripts/physical-mutants.py
-node scripts/recurrent-coordination-evaluation.mjs --cases=10000 --output=reports/recurrence-factorial.json
+node archive/legacy/research/recurrent-coordination-evaluation.mjs --cases=10000 --output=reports/recurrence-factorial.json
 # Run only on an actual, authorized checkout at the candidate HEAD:
 node scripts/architecture-census.mjs --check
 # Then inspect the exact HEAD, workflows and current ZIP source-lock before field use.

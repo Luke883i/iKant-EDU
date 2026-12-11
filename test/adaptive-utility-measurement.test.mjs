@@ -1,3 +1,4 @@
+import {loadSourceManifest} from '../scripts/recurrent-integral-completion.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync,writeFileSync,mkdtempSync,rmSync} from 'node:fs';
@@ -5,11 +6,12 @@ import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {pathToFileURL} from 'node:url';
 import {execFileSync} from 'node:child_process';
+import {localMethodTransition} from '../scripts/recurrent-integral-completion.mjs';
 import {measureAdaptiveUtility,scoreObservedTurn} from '../scripts/adaptive-utility-measurement.mjs';
 
 const contract=JSON.parse(readFileSync(new URL('../contracts/adaptive-utility-measurement.json',import.meta.url),'utf8'));
 test('Observed utility: exact source and historical locks',()=>{
- const transitions=JSON.parse(readFileSync(new URL('../contracts/repository-simplification-decisions.json',import.meta.url),'utf8'));
+ const transitions=loadSourceManifest();
  const transition=transitions.documentation_navigation_source_transitions,integrated=transitions.integrated_activation_source_transitions;
  assert.equal(transition.source_base_sha,'9e82609f8c7a60e8e5712415169b9a57914ebd6a');
  for(const [path,sha] of Object.entries(contract.blobs)){
@@ -75,7 +77,9 @@ test('Observed utility: exact source and historical locks',()=>{
   if(methodRow){assert.equal(methodRow.previous_active_blob_sha,methodPrior,path);assert.equal(execFileSync('git',['rev-parse',method.source_base_sha+':'+path],{encoding:'utf8'}).trim(),methodPrior,path);}
   const classPrior=methodRow?.allowed_blob_sha??methodPrior,classes=transitions.deductive_class_source_transitions,classRows=classes.files.filter(x=>x.path===path);assert.equal(classes.source_base_sha,'e3ccecaeaff898038b86e8e1bad54494a9c4cc21');assert.equal(classes.external_release,'BLOCKED_EXTERNAL');assert.ok(classRows.length<=1,path);const classRow=classRows[0];
   if(classRow){assert.equal(classRow.previous_active_blob_sha,classPrior,path);assert.equal(execFileSync('git',['rev-parse',classes.source_base_sha+':'+path],{encoding:'utf8'}).trim(),classPrior,path);}
-  assert.equal(execFileSync('git',['hash-object',path],{encoding:'utf8'}).trim(),classRow?.allowed_blob_sha??classPrior,path);
+  const expected=classRow?.allowed_blob_sha??classPrior, successorRow=localMethodTransition().get(path);
+  if(successorRow)assert.equal(successorRow.previous_active_blob_sha,expected,'LOCAL_PREDECESSOR:'+path);
+  assert.equal(execFileSync('git',['hash-object',path],{encoding:'utf8'}).trim(),successorRow?.allowed_blob_sha??expected,path);
  }
  assert.equal(contract.authority,0);assert.equal(contract.external,'BLOCKED_EXTERNAL');
 });

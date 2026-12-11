@@ -2,6 +2,12 @@
 
 This is a repository instruction for coding agents and session-chat hosts proposing development roadmaps. It is not a second roadmap, a runtime policy, or a grant of permissions. The only versioned benchmark is [contracts/canonical-roadmap.json](contracts/canonical-roadmap.json), with its [generated view](docs/ROADMAP.md). It can be challenged and amended through evidence and an authorized PR; neither a chat nor a prior repository assertion is infallible.
 
+## Start with the change, not the research history
+
+For an ordinary maintenance task, start with the [developer guide](docs/MCP_FIRST_DEVELOPER.md), identify the affected responsibility in [the cognitive architecture](docs/COGNITIVE_RESPONSIBILITIES.md), and find its native positive and negative tests. Current constitutional and runtime obligations are distinct from source-bound historical proof and unqualified research. The [research index](archive/legacy/research/README.md) and [backlog](archive/legacy/research/backlog/README.md) are navigation, not a second authority. Do not consult a historical dossier unless an affected consumer or proof needs it. `archive/` may consume current software; the reverse direction requires a demonstrated protected obligation. Full historical source checks still require the archive and authentic Git. The compact [scientific memory](archive/research/README.md) is a non-authoritative snapshot. Never infer that a runtime-only distribution is sufficient to maintain the repository.
+
+The following reconciliation rules remain mandatory for changed candidates and proposed roadmaps. Use plain-language descriptions before compatibility IDs when explaining a change to a reader. A public release, connected client, independent utility and local source verification are separate outcomes.
+
 ## Mandatory bidirectional reconciliation
 
 1. Before declaring or selecting a roadmap, before/after each slice, after BASE or HEAD changes and before opening/updating a PR, read actual Git ref/tree, canonical source and view, current issues/CI, inherited K0–K5 AND and relevant consumer contracts. Declare TARGET/BASE/HEAD, runner permissions and mode. Never substitute a stale ZIP, remembered plan or PR number for a live reference.

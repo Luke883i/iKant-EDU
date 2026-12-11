@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {runCampaign,vectorAt,reindex,SPACE} from '../scripts/semantic-adversarial-campaign.mjs';
-import {evaluateRecurrentProtocol} from '../scripts/recurrent-coordination-evaluation.mjs';
+import {runCampaign,vectorAt,reindex,SPACE} from './semantic-adversarial-campaign.mjs';
+import {evaluateRecurrentProtocol} from './recurrent-coordination-evaluation.mjs';
 test('semantic vector axes are bijective, each attack changes contextual meaning, synthetic labels explicit',()=>{
  assert.equal(SPACE,1000000);
  for(const i of [0,1,19,20,123,9999,480300,999999]){

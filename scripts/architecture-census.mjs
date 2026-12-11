@@ -3,7 +3,7 @@
  * No runtime execution, repository mutation (except explicit --write), or
  * proof that an external/dynamic consumer does not exist.
  */
-import {readFileSync, writeFileSync, existsSync, mkdirSync} from 'node:fs';
+import {readFileSync, writeFileSync, existsSync, mkdirSync, appendFileSync} from 'node:fs';
 import {execFileSync} from 'node:child_process';
 import {resolve, dirname, extname, basename, posix as pathPosix} from 'node:path';
 import {createHash} from 'node:crypto';
@@ -292,10 +292,15 @@ export function checkSnapshots({root=ROOT,paths=trackedFiles(root),read=(p)=>rea
 }
 if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url)){
  const mode=process.argv[2]??'--check';
- if(!['--write','--check','--summary'].includes(mode)){console.error('USAGE: node scripts/architecture-census.mjs --check|--write|--summary');process.exitCode=2;}
+ const ciOutput=process.argv[3]==='--ci-output';
+ if(!['--write','--check','--summary'].includes(mode)||(process.argv.length>3&&(!ciOutput||mode!=='--write'||process.argv.length!==4||!process.env.GITHUB_OUTPUT))){console.error('USAGE: node scripts/architecture-census.mjs --check|--write [--ci-output]|--summary');process.exitCode=2;}
  else{
   const {census,strategy}=snapshot();
-  if(mode==='--write')writeFileSync(resolve(ROOT,RECEIPT_PATH),json(receipt(census,strategy)));
+  if(mode==='--write'){
+   const r=receipt(census,strategy);
+   writeFileSync(resolve(ROOT,RECEIPT_PATH),json(r));
+   if(ciOutput)appendFileSync(process.env.GITHUB_OUTPUT,'digest='+r.census_sha256+'\nstrategy='+r.strategy_sha256+'\ncounts='+[r.files,r.phase_names,r.edges,r.named_symbols,r.dynamic_unknowns].join('/')+'\n');
+  }
   const outputDir=process.env.ARCH_CENSUS_OUTPUT_DIR;
   if(outputDir){
    const dir=resolve(outputDir);

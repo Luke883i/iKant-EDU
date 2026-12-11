@@ -99,7 +99,7 @@ const mutations=[
  ['mcp_preview','src/session-chat.mjs',"executed:false,authorization:'TRUSTED_USER_ACTION_REQUIRED'","executed:true,authorization:'TRUSTED_USER_ACTION_REQUIRED'",'MCP: side-effect tools'],
  ['provider_tls','src/server.mjs',"url.protocol!=='https:' && !(url.protocol==='http:'","false && url.protocol!=='https:' && !(url.protocol==='http:'",'PROVIDER security:'],
  ['atlas_no_gold','src/core.mjs',"return `<!-- ATLAS:START -->","return `<!-- ATLAS:START -->\\n# EMPTY ATLAS",'ATLAS: generated GitHub'],
- ['memory_claim_forget','src/core.mjs','if(c.supports.length===0&&c.contradictions.length===0)delete next.claims[claimId];','if(false)delete next.claims[claimId];','GOLD g_memory: forgetting a memory'],
+ ['memory_claim_forget','src/core.mjs','if(!c.supports.length&&!c.contradictions.length)delete state.claims[claimId];','if(false)delete state.claims[claimId];','GOLD g_memory: forgetting a memory'],
  ['memory_claim_provenance','src/core.mjs',"if(sourceType==='memory'&&!next.episodes.some(e=>e.id===sourceId))", "if(false&&!next.episodes.some(e=>e.id===sourceId))",'GOLD g_memory negative: forged memory'],
  ['stale_live_evidence','src/core.mjs','nowMs-observed>maxAgeDays*86400000','nowMs-observed>maxAgeDays*86400000*99999','GOLD x_temporal: stale external'],
  ['provider_memory_leak','src/core.mjs','context:shareMemory?attention.map','context:true?attention.map','PROVIDER privacy: opt-in memory'],

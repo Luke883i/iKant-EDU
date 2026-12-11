@@ -37,12 +37,12 @@ runtime witness. Implementation does not certify G7/G8 until actual checks run.
 ## One program for every identified finding
 
 The machine-readable [315-object decision matrix](../contracts/repository-simplification-decisions.json)
-assigns a **disposition to every baseline path** and includes consumer count,
+now projects the immutable historical matrix through `loadSourceManifest()` in `scripts/recurrent-integral-completion.mjs`. The historical matrix assigns a **disposition to every baseline path** and includes consumer count,
 original SHA, suggested business name and a blocking reason. This register
 summarizes the decisions; it does not duplicate the original source objects.
 
 1. **Eight historical documents:** five with only navigation consumers are
-   preserved under `archive/legacy/docs/` and served by compatibility pages.
+   were preserved under `archive/legacy/docs/`; the current compatibility pages now recover the original bytes from the exact historical commit without an active archive checkout.
    Three (`MCP_RELEASE_READINESS`, `MCP_R10_RELEASE_GATE` and
    `PR3_SESSION_CHAT_LOCAL_VISUAL`) remain in place because executable scripts
    or test oracles still consume their original contents.

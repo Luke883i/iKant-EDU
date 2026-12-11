@@ -6,6 +6,7 @@ import {join} from 'node:path';
 import {tmpdir} from 'node:os';
 import {fileURLToPath} from 'node:url';
 import {createHash} from 'node:crypto';
+import {localMethodTransition} from '../scripts/recurrent-integral-completion.mjs';
 const root=fileURLToPath(new URL('../',import.meta.url));
 const sha=x=>createHash('sha256').update(JSON.stringify(x)).digest('hex');
 const expected='da108e0519a1b5c27d3dcb6efdea719a819e3b1fe59cf384d9705b40d3919104';
@@ -49,8 +50,21 @@ function verifyScopedDevelopmentStop(s,c,pins){
 test('F05 scoped delivery stop retains scientific AND and refuses false authority',()=>{
  const read=p=>JSON.parse(readFileSync(join(root,p),'utf8')),c=read('contracts/canonical-roadmap.json'),packet=read('contracts/roadmap-reconciliation.json'),s=packet.f05_development_stop;
  const paths=['contracts/canonical-roadmap.json','src/core.mjs','src/faculties.mjs','scripts/adaptive-recurrent-learning.mjs','scripts/f05-longitudinal-lab.mjs','scripts/f05-contraction-baseline.mjs'];
- const pins=Object.fromEntries(paths.map(p=>{const b=readFileSync(join(root,p));return [p,createHash('sha1').update('blob '+b.length+'\0').update(b).digest('hex')];}));
+ // The stop was recorded at PR130's merged epoch, not at every future HEAD.
+ const epoch='1ece6d3147c53e83e62b5e3df3d4cb603597f0b6';
+ const git=(...args)=>execFileSync('git',['--no-replace-objects',...args],{cwd:root,encoding:'utf8'}).trim();
+ assert.equal(git('rev-parse',epoch+'^{tree}'),'37f1477f650a752537df4c1fdebb8176cd6e3971');
+ const historic=JSON.parse(git('show',epoch+':contracts/roadmap-reconciliation.json')).f05_development_stop;
+ const pins=Object.fromEntries(paths.map(p=>[p,git('rev-parse',epoch+':'+p)]));
+ assert.deepEqual(s,historic,'F05_STOP_HISTORY');
  assert.equal(verifyScopedDevelopmentStop(s,c,pins),true);
+ // Current identity is a distinct AND: validate the complete declared delta,
+ // then compare actual bytes to the resolved successor (or unchanged pin).
+ const transition=localMethodTransition(root);
+ for(const p of paths){const row=transition.get(p),b=readFileSync(join(root,p));
+  if(row)assert.equal(row.previous_active_blob_sha,pins[p],'F05_STOP_PREDECESSOR:'+p);
+  assert.equal(createHash('sha1').update('blob '+b.length+'\0').update(b).digest('hex'),row?row.allowed_blob_sha:pins[p],'F05_STOP_CURRENT:'+p);
+ }
  const edits=[x=>x.status='PASS',x=>x.canonical_f05='MERGED_PASS_SCOPED',x=>x.permitted_next='F06_DELETE',x=>x.ci='ALL_GREEN',x=>x.authority=1,x=>x.deletion='AUTHORIZED',x=>x.adaptive_admission='AUTHORIZED',x=>x.residuals.pop(),x=>x.residuals[0].status='PASS',x=>x.residuals[0].reopen='',x=>x.baseline.required_proofs_lost_if_disabled=0,x=>x.pins['src/core.mjs']='0'.repeat(40),x=>x.historical_campaign.disposition='PROMOTED',x=>x.external='ACCEPTED',x=>x.criteria.pop()];
  for(const edit of edits){const bad=structuredClone(s);edit(bad);assert.throws(()=>verifyScopedDevelopmentStop(bad,c,pins));}
  assert.equal(verifyScopedDevelopmentStop(structuredClone(s),c,pins),true);

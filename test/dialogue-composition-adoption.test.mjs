@@ -1,3 +1,4 @@
+import {loadSourceManifest} from '../scripts/recurrent-integral-completion.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
@@ -42,12 +43,22 @@ test('Adoption source checkout and immutable predecessor',()=>{
  assert.equal(git('rev-parse',BASE+'^{tree}'),c.base_tree);
  execFileSync('git',['merge-base','--is-ancestor',BASE,'HEAD']);
  assert.equal(git('rev-parse',BASE+':contracts/compositional-epistemic.json'),c.pr81.contract);
- assert.equal(git('hash-object','contracts/compositional-epistemic.json'),c.pr81.contract);
+ // PR81 is an immutable historical study, not a required checkout artifact.
+ const historicalStudy=execFileSync('git',['--no-replace-objects','show',BASE+':contracts/compositional-epistemic.json']);
+ assert.equal(createHash('sha1').update('blob '+historicalStudy.length+'\0').update(historicalStudy).digest('hex'),c.pr81.contract);
+ assert.throws(()=>readFileSync('contracts/compositional-epistemic.json'),{code:'ENOENT'});
  assert.equal(git('rev-parse',BASE+':src/store.mjs'),'8f9a2c573f83de1a21935a9b54ac57626e2dcadd');
  assert.equal(git('rev-parse','6a5020cf7e8f25a67c856be89d8d6ee9e7ac0d7a:src/store.mjs'),'8f9a2c573f83de1a21935a9b54ac57626e2dcadd');
- const epoch=JSON.parse(readFileSync(new URL('../contracts/repository-simplification-decisions.json',import.meta.url))).constitutional_integrity_source_transitions,row=epoch.files.find(x=>x.path==='src/store.mjs');
+ const epoch=loadSourceManifest().constitutional_integrity_source_transitions,row=epoch.files.find(x=>x.path==='src/store.mjs');
  assert.equal(row.previous_active_blob_sha,'2825ca69f1930c342f7a7c526df98a7d45f68e32');assert.equal(git('rev-parse',epoch.source_base_sha+':src/store.mjs'),row.previous_active_blob_sha);assert.equal(git('hash-object','src/store.mjs'),row.allowed_blob_sha);
- assert.equal(git('hash-object','package.json'),git('rev-parse',BASE+':package.json'));
+ const originalPackage=execFileSync('git',['show',BASE+':package.json'],{encoding:'utf8'});
+ const currentPackage=readFileSync('package.json','utf8');
+ const aliases=JSON.parse(currentPackage).scripts;
+ assert.equal(aliases['test:current'],"node --test --test-concurrency=2 test/pr3-session-chat.test.mjs test/pr3-continuity.test.mjs test/diary-single-consent.test.mjs test/diary-postturn-delivery.test.mjs test/w4-reader-provenance.test.mjs test/k2-session-handoff.test.mjs test/k2-cognitive-consumer.test.mjs test/k2-cognitive-delta.test.mjs test/k2-lineage.test.mjs test/k2-precommit.test.mjs test/central-self-active-default.test.mjs test/r11-self-regulation.test.mjs test/m1-parity.test.mjs test/m2-loopback.test.mjs test/m2-workos-identity.test.mjs test/render-ingress.test.mjs test/render-oauth-resource.test.mjs test/render-workos-ingress.test.mjs test/k4-plugin-project-shared-ux.test.mjs" );
+ assert.equal(aliases['test:history'],"node --test test/repository-simplification-contract.test.mjs archive/legacy/research/pinned-migration.test.mjs archive/legacy/research/semantic-offline.test.mjs" );
+ assert.equal(currentPackage.replace(/^    "test:(?:current|history)": .*\n/gm,''),originalPackage);
+ // The complete voting suite remains exactly the original test command.
+ assert.equal(aliases.test,JSON.parse(originalPackage).scripts.test);
  assert.equal(TOOLS.length,11);
  assert.ok(Buffer.byteLength(readFileSync('project/PROMPT.md'))<=8000);
 });

@@ -86,7 +86,14 @@ test('R11 actual provider sees sparse consumer and no private stored claim text'
  assert.equal(x.result.provider_executed,true);
  assert.equal(turnValid(q,x),true);
 });
-test('R11 repairs remain only lexical, with no world-truth promotion',async()=>{
+// Exercise the original lexical contract in its own profile, irrespective of
+// the outer test runner's profile. Restore the environment even on failure.
+async function withProfile(mode,fn){
+ const prior=process.env.IKANT_COGNITION_MODE;
+ try{process.env.IKANT_COGNITION_MODE=mode;return await fn();}
+ finally{if(prior===undefined)delete process.env.IKANT_COGNITION_MODE;else process.env.IKANT_COGNITION_MODE=prior;}
+}
+test('R11 repairs remain only lexical, with no world-truth promotion',()=>withProfile('LEGACY',async()=>{
  const q='Spiega il criterio per valutare le alternative.';let calls=0;
  const provider=async()=>++calls===1?'Affronto la richiesta: spiegazione.':'Il criterio esplicito confronta alternative, rischi e prove disponibili.';
  const x=await run(q,base(),{provider,allowReflectiveRepair:true});
@@ -96,7 +103,31 @@ test('R11 repairs remain only lexical, with no world-truth promotion',async()=>{
  assert.equal(x.result.self_regulation.correction.status,'LEXICAL_REVISION_ONLY');
  assert.equal(x.result.self_regulation.correction.semantic_error_corrected_attested,false);
  assert.equal(turnValid(q,x),true);
-});
+}));
+for(const mode of ['COMPLETE','ADAPTIVE'])test('R11 '+mode+' repairs require a bounded oracle, not lexical warnings',()=>withProfile(mode,async()=>{
+ const q='Spiega il criterio per valutare le alternative.';let calls=0;
+ const first='Affronto la richiesta: spiegazione.';
+ const x=await run(q,base(),{provider:async()=>{calls++;return first;},allowReflectiveRepair:true});
+ assert.equal(calls,1);assert.equal(x.result.answer,first);
+ assert.ok(x.result.response_observation.risks.includes('PROMPT_ECHO'));
+ assert.equal(x.result.response_observation.repair_adopted,false);
+ assert.equal(x.result.response_observation.repair_admission,'NOT_ATTEMPTED');
+ assert.equal(x.result.self_regulation.correction.semantic_error_corrected_attested,false);
+ assert.equal(turnValid(q,x),true);
+ const arithmetic='Quanto fa 31 + 33?';calls=0;
+ const repaired=await run(arithmetic,base(),{provider:async()=>++calls===1?'65':'64',allowReflectiveRepair:true});
+ assert.equal(calls,2);assert.equal(repaired.result.answer,'64');
+ assert.equal(repaired.result.response_observation.repair_adopted,true);
+ assert.equal(repaired.result.response_observation.repair_admission,'BOUNDED_ADDITION_ORACLE');
+ assert.equal(repaired.result.self_regulation.correction.status,'BOUNDED_ORACLE_REVISION');
+ assert.equal(repaired.result.self_regulation.correction.semantic_error_corrected_attested,false);
+ assert.equal(turnValid(arithmetic,repaired),true);
+ calls=0;
+ const denied=await run(arithmetic,base(),{provider:async()=>++calls===1?'65':'64',allowReflectiveRepair:false});
+ assert.equal(calls,1);assert.equal(denied.result.answer,'65');
+ assert.equal(denied.result.response_observation.repair_adopted,false);
+ assert.equal(turnValid(arithmetic,denied),true);
+}));
 test('R11 fail-closed: edited self-regulation, forged receipt, false external truth',async()=>{
  const q='Verifica questo fatto.';const x=await run(q,contested());
  for(const mutate of [

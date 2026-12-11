@@ -19,12 +19,11 @@ const VOCAB = Object.freeze({
 // Pure task-bound reflection. This is not a new faculty owner, belief writer,
 // independent truth oracle, or a record of hidden chain-of-thought.
 // A complete natural-language generator remains an optional authorized provider.
-const reflectiveWord = text=>String(text??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 // Bounded request recognition: no new belief, diagnosis, writer or authority.
 // A direct critique request can select the existing COUNTEREXAMPLE method;
 // the expressive stance is separately gated by care and respectful boundaries.
 export function critiqueRequestLanguage(text){
-  const t=reflectiveWord(text).trim();
+  const t=norm(text).trim();
   if(/["“”«»]/u.test(t)||/(?:^|\s)'[^']+'(?:\s|$|[.,?!])/u.test(t)||/\b(?:non|not|never|mai|instead|invece|unless|if|se|except|tranne|ignore|ignora|disregard|annulla|forget|dimentica|stop|smetti)\b/u.test(t))return null;
   // Explicit bounded command, optional reason/counterexample request or a
   // delimited proposition. Unrecognized trailing directives do not select it.
@@ -36,7 +35,7 @@ export function critiqueRequestLanguage(text){
   return null;
 }
 export function expressionDisposition(text,style='WARM_PRECISE'){
-  const t=reflectiveWord(text).trim();
+  const t=norm(text).trim();
   if(style==='CALM_BOUNDARIES')return 'BOUNDARY';
   if(style==='CAREFUL_ATTENTION'||/\b(?:paura|ansia|panico|panic|afraid|distress|suicid\w*|self[- ]harm|overwhelmed|grieving|grief|in lutto|sopraffatt[oa]|disperat[oa]|non ce la faccio|cannot cope|can't cope|can’t cope)\b/u.test(t))return 'CARE';
   return style==='WARM_PRECISE'&&critiqueRequestLanguage(text)!==null?'CRITIQUE':'NEUTRAL';
@@ -44,7 +43,7 @@ export function expressionDisposition(text,style='WARM_PRECISE'){
 // Match only the bounded asserted gender/number forms, not bare stems.
 // Unknown inflections abstain: e.g. porti/porta and porte/porto are distinct.
 function boundedClassMatch(plural,singular,quantifier,article){
-  const p=reflectiveWord(plural),s=reflectiveWord(singular),feminine=quantifier==='tutte';
+  const p=norm(plural),s=norm(singular),feminine=quantifier==='tutte';
   if((article==='una')!==feminine)return false;
   if(p===s)return true;
   const ending=s.at(-1),suffix=feminine?(ending==='a'?'e':ending==='e'?'i':null):(['o','e'].includes(ending)?'i':null);
@@ -53,7 +52,7 @@ function boundedClassMatch(plural,singular,quantifier,article){
 // Only derive a singular form when the bounded grammar can justify it.
 // An unfamiliar plural must not become a fabricated Italian word.
 function singularPredicate(word){
-  const w=reflectiveWord(word);
+  const w=norm(word);
   const known={persone:['persona','una'],animali:['animale','un'],mammiferi:['mammifero','un'],umani:['umano','un'],donne:['donna','una'],uomini:['uomo','un'],cittadini:['cittadino','un'],cittadine:['cittadina','una'],studenti:['studente','uno'],studentesse:['studentessa','una']};
   if(known[w])return {word:known[w][0],article:known[w][1]};
   return null;
@@ -75,26 +74,36 @@ function boundedDeduction(text){
 }
 // Bounded arithmetic method: universal divisibility over positive integers.
 // A witness is a concrete refutation of this proposition, not a world claim.
-export function boundedCounterexample(text){
+// Exact direct question grammar; no inference from embedded or multi-clause text.
+// This is an opt-in route through the same arithmetic owner, not a critique stance.
+function directDivisibility(text){
  if(typeof text!=='string'||text.length>4096)return null;
- const lang=critiqueRequestLanguage(text);if(!lang)return null;
- const m=(lang==='en'?/^[^:]+: every multiple of ([1-9][0-9]{0,5}) is divisible by ([1-9][0-9]{0,5})[.]?$/iu:/^[^:]+: ogni multiplo di ([1-9][0-9]{0,5}) e divisibile per ([1-9][0-9]{0,5})[.]?$/iu).exec(reflectiveWord(text).trim());
+ const t=text.normalize('NFC').trim();
+ const en=/^Is every multiple of ([1-9][0-9]{0,5}) divisible by ([1-9][0-9]{0,5})\?$/iu.exec(t);
+ const it=/^Ogni multiplo di ([1-9][0-9]{0,5}) (?:è|e) divisibile per ([1-9][0-9]{0,5})\?$/iu.exec(t);
+ return en?{language:'en',match:en}:it?{language:'it',match:it}:null;
+}
+export function directDivisibilityLanguage(text){return directDivisibility(text)?.language??null;}
+export function boundedCounterexample(text,{direct=false}={}){
+ if(typeof text!=='string'||text.length>4096)return null;
+ const lang=critiqueRequestLanguage(text);if(!lang&&!direct)return null;
+ const m=lang===null?directDivisibility(text)?.match:(lang==='en'?/^[^:]+: every multiple of ([1-9][0-9]{0,5}) is divisible by ([1-9][0-9]{0,5})[.]?$/iu:/^[^:]+: ogni multiplo di ([1-9][0-9]{0,5}) e divisibile per ([1-9][0-9]{0,5})[.]?$/iu).exec(norm(text).trim());
  if(!m)return null;
  const a=Number(m[1]),b=Number(m[2]),remainder=a%b;
  return {kind:'POSITIVE_INTEGER_DIVISIBILITY',a,b,remainder,witness:remainder===0?null:a,authority:0,world_truth_attested:false};
 }
-export function deriveReflectiveFrame(text,{kind='EXPLAIN',subject='GENERAL'}={}){
+export function deriveReflectiveFrame(text,{kind='EXPLAIN',subject='GENERAL',directArithmetic=false}={}){
   if(typeof text!=='string'||!text.trim()||text.length>4096 ||
      !['EXPLAIN','RECALL','VERIFY','DECIDE','PLAN'].includes(kind)||
      !['GENERAL','HUMAN','SOFTWARE','MIXED'].includes(subject))throw new TypeError('invalid reflective request');
-  const clean=text.trim(),t=reflectiveWord(clean);
+  const clean=text.trim(),t=norm(clean);
   const simple=/(?:\b(?:semplice|facile|bambino|principiante|simple|beginner)\b|in parole povere)/u.test(t);
   const short=/(?:\b(?:breve|brevissimo|sintesi|sintetico|short|brief)\b)/u.test(t);
   const deep=/(?:\b(?:approfondit|dettagliat|completo|esaustiv|deep|detailed|thorough)\w*|passo per passo)/u.test(t);
   const style=simple?'SIMPLE':short?'SHORT':deep?'DETAILED':clean.length<35?'SHORT':'NORMAL';
   const directDeduction=boundedDeduction(clean);
   const operations=[];
-  if(critiqueRequestLanguage(clean))operations.push('COUNTEREXAMPLE');
+  if(critiqueRequestLanguage(clean)||(directArithmetic&&directDivisibilityLanguage(clean)))operations.push('COUNTEREXAMPLE');
   if(directDeduction||/\b(?:deduc|inferisc|inferire|conseguenza logic|deduc|entail|logically follow)/u.test(t))operations.push('DEDUCE');
   if(/\b(?:ipotesi|ipotizz|perche|cause|potrebbero|possibil|spiegazioni alternative|why|possible causes|hypothes)/u.test(t))operations.push('ABDUCE');
   if(/\b(?:analogia|analogie|astrai|astra|astrazion|in comune|somiglianz|principio general|struttura comune|analog|abstract|common structure)/u.test(t))operations.push('ABSTRACT');
@@ -124,8 +133,8 @@ export function deriveReflectiveFrame(text,{kind='EXPLAIN',subject='GENERAL'}={}
 }
 export function observeReflectiveAnswer(question,answer,frame){
   if(typeof question!=='string'||typeof answer!=='string'||frame?.schema!=='ikant-edu-reflective-method/1')throw new TypeError('invalid observed response');
-  const q=reflectiveWord(question).replace(/\s+/g,' ').trim();
-  const a=reflectiveWord(answer).replace(/\s+/g,' ').trim();
+  const q=norm(question).replace(/\s+/g,' ').trim();
+  const a=norm(answer).replace(/\s+/g,' ').trim();
   const echo=a.includes('affronto la richiesta:') || a.startsWith('i will address:') || a===q;
   const nearEmpty=answer.trim().length<20;
   // Token overlap can flag a possible omission, never attest world truth.

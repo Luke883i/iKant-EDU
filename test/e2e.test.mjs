@@ -15,6 +15,9 @@ import {
 } from '../src/core.mjs';
 import { StateVault } from '../src/store.mjs';
 import { MCP_PROTOCOL_VERSION,TOOLS,createMcpRuntime,runHttp,injectedProviderFromEnvironment } from '../src/server.mjs';
+// Concurrent Gold tests create disposable .gold-* modules in src/.
+// Do not copy these transient test inputs into unrelated physical fixtures.
+const productFixtureSource=path=>!/(?:^|[\\/])\.gold-[^\\/]*\.mjs$/.test(path);
 const fresh=(p='local',s='default')=>initialState(p,s);
 const turn=(text,state=fresh(),extra={})=>cognitiveTurn({text,state,...extra});
 const text=(s)=>JSON.stringify(s);
@@ -1594,7 +1597,7 @@ test('P0 atomic turn: unrenderable provider response fails before state commit',
   // weakening the active grammar, and a postcommit failure cannot pass.
   const dir=mkdtempSync(join(tmpdir(),'ikant-oneshell-preflight-'));
   try{
-    cpSync(new URL('../src/',import.meta.url),join(dir,'src'),{recursive:true});
+    cpSync(new URL('../src/',import.meta.url),join(dir,'src'),{recursive:true,filter:productFixtureSource});
     cpSync(new URL('../ontology.json',import.meta.url),join(dir,'ontology.json'));
     cpSync(new URL('../package.json',import.meta.url),join(dir,'package.json'));
     const fixture=join(dir,'src','oneshell.mjs');
@@ -1733,7 +1736,7 @@ test('ENGINEERING FORECAST: three blind prechange predictions killed by actual p
   assert.equal(verifyEngineeringForecast({forecast:f,sourceReceipt:receipt}),true);
   const dir=mkdtempSync(join(tmpdir(),'ikant-physical-forecast-'));
   try {
-   cpSync(new URL('../src/',import.meta.url),join(dir,'src'),{recursive:true});
+   cpSync(new URL('../src/',import.meta.url),join(dir,'src'),{recursive:true,filter:productFixtureSource});
    cpSync(new URL('../ontology.json',import.meta.url),join(dir,'ontology.json'));
    cpSync(new URL('../package.json',import.meta.url),join(dir,'package.json'));
    const path=join(dir,'src','core.mjs');

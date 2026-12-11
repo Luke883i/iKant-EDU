@@ -86,6 +86,7 @@ jobs:
         run: |
           set -o pipefail
           npm test 2>&1 | tee "$RUNNER_TEMP/ikant-native-test.log"
+          node --test archive/legacy/research/pinned-migration.test.mjs archive/legacy/research/semantic-offline.test.mjs
       # Keep the failing test result intact. Expose bounded, actionable TAP details
       # in the GitHub Actions job summary when API log downloads are unavailable.
       # CPU-heavy physical source mutations run sequentially after native tests.

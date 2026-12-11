@@ -1,3 +1,4 @@
+import {loadSourceManifest} from '../scripts/recurrent-integral-completion.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync,writeFileSync,mkdtempSync,rmSync} from 'node:fs';
@@ -22,7 +23,7 @@ function validateReflectionSuccessor(c,transition,exact=exactTransition()){
  assert.equal(active[0].previous_active_blob_sha,rows[0].allowed_blob_sha);assert.equal(active[0].previous_active_blob_sha,historical(exact.source_base_sha,reflectionPath));
  assert.equal(active[0].allowed_blob_sha,blob('./recurrent-reflection.test.mjs'));
 }
-const transitions=()=>read(new URL('../contracts/repository-simplification-decisions.json',import.meta.url));
+const transitions=()=>loadSourceManifest();
 const transition=()=>transitions().integrated_activation_source_transitions;
 const exactTransition=()=>transitions().oneshell_exact_handoff_source_transitions;
 function validate(c){

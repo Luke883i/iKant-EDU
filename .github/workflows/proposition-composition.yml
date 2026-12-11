@@ -93,8 +93,7 @@ jobs:
       - name: Generate census from actual checkout
         id: receipt
         run: |
-          node scripts/architecture-census.mjs --write
-          node --input-type=commonjs -e 'const r=require("./contracts/architecture-census-receipt.json");console.log("digest="+r.census_sha256+"\nstrategy="+r.strategy_sha256+"\ncounts="+[r.files,r.phase_names,r.edges,r.named_symbols,r.dynamic_unknowns].join("/"))' >> "$GITHUB_OUTPUT"
+          node scripts/architecture-census.mjs --write --ci-output
   census-witness:
     needs: census
     name: "Census ${{ needs.census.outputs.counts }} ${{ needs.census.outputs.digest }} ${{ needs.census.outputs.strategy }}"

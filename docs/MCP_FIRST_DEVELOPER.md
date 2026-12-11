@@ -1,34 +1,59 @@
-> **Orientamento:** [Roadmap unica](ROADMAP.md) / [contratto canonico](../contracts/canonical-roadmap.json). Il percorso `src/server.mjs` è legacy 2025-06-18, mentre `src/m2-loopback.mjs` è un gateway separato 2026-07-28, locale, già testato con SDK v2. Il tutorial non autorizza deployment o installazione ChatGPT.
+# First developer: use, understand and maintain iKant-EDU
 
-# First developer: iKant-EDU in 15 minutes (measurement target, not a proven result)
-
-This is a **local** software smoke test, not ChatGPT installation and not proof of cognitive benefit. Source changes are gated by GitHub commit/tree and native tests, not by the prompt. The canonical navigation is [`README.md`](../README.md), [documentation index](INDEX.md), and the [merged PR1–46 architecture history](DEVELOPMENT_TRAJECTORY.md). All tracked Markdown documents are classified in the [register](DOCUMENTATION_REGISTER.md); the inventory is verified by `test/documentation-reticulum.test.mjs`; historical PR dossiers are not fresh release decisions.
+Start here without knowledge of the research history. The 15-minute onboarding goal is a measurement target, not a proven result. The [product README](../README.md) explains the purpose; the [index](INDEX.md) routes questions. All tracked Markdown documents are classified in the [register](DOCUMENTATION_REGISTER.md). The [development history](DEVELOPMENT_TRAJECTORY.md) is optional reading, not an operating instruction. The [development plan](ROADMAP.md) and its [canonical contract](../contracts/canonical-roadmap.json) own open acceptance obligations, not this guide.
 
 ## Start with the right three objects
 
-1. **Product:** a proposed educational way to contest an accepted answer, with explicit provenance limits.
-2. **Software:** one `cognitiveTurn`, `StateVault` writer, optional replaceable provider, local self-issued receipts, multiple adapters.
-3. **Repository:** source, executable tests, 17 declared Gold responsibilities, documentation and history. A passed test is neither a public MCP deployment nor a ChatGPT connection.
+- **Product:** a local way to contest and revise AI-assisted answers, not a guarantee of truth.
+- **Software:** one `cognitiveTurn`, one `StateVault` writer, optional replaceable provider, local self-issued receipts and distinct adapters.
+- **Repository:** source, executable tests, 17 declared Gold responsibilities, documentation and history. Gold is the historical name for functional obligations. A passed test is not ChatGPT installation, client connection or public deployment.
 
 ## Reproduce one verified turn
 
-Requires Node.js **22.13+** (CI/source pin: [`.node-version`](../.node-version), Node 22.22.0), npm and an authorized complete repository checkout. **Do not commit credentials**.
+Requires Node.js **22.13+** (CI/source pin: [`.node-version`](../.node-version), Node 22.22.0). Use an authorized matching source checkout; do not commit credentials. No third-party npm package is declared. Start with the local demo and session (no provider or persistent state is enabled by these commands):
 
 ```sh
-npm ci
-node --test test/mcp-release-gate.test.mjs
-npm run atlas:check
-node scripts/mcp-release-audit.mjs --check
-npm run demo
+node src/server.mjs demo
+node src/session-chat.mjs
 ```
 
-The MCP stdio transport is started via `npm run mcp`. It reads JSON-RPC lines on stdin. For a local JSONL session use `npm run session-chat` and send a line:
+Send a single JSONL line to the session:
 
 ```json
 {"text":"Quali limiti ha una ricevuta software?","requestId":"developer-001","session":"dev"}
 ```
 
-The `reader_html` field is **optional operator opt-in** using `IKANT_SESSION_READER_HTML=1 node src/session-chat.mjs`; it is not installed in ChatGPT. The ordinary result includes an accepted answer and local receipt. `ESITO | A | B | PROVA | EDGE | NEXT` are a presentation contract; `A` must not be populated from an unverified Host guess.
+Inspect the status, receipt and equality of the returned answer and both OneShell A projections. Send the same line again: an already applied request must not create another write or A. If source verification is unavailable, do not claim a verified source identity. The optional `reader_html` field requires operator opt-in (`IKANT_SESSION_READER_HTML=1 node src/session-chat.mjs`). `ESITO | A | B | PROVA | EDGE | NEXT` is the presentation contract; the Host cannot populate A from a guess.
+
+For ChatGPT Project use the separate [verified manual handoff and bootstrap](../project/INSTALL_SESSION_CHAT.md). The MCP stdio interface (`npm run mcp`) reads JSON-RPC on stdin. The two routes share a core, not authority or installation. A local answer and receipt do not establish native ChatGPT delivery.
+
+## Which contract has authority?
+
+Read only the affected obligation before editing. A JSON filename or historical label does not make the entire document a runtime policy.
+
+| Question | Existing authority or evidence |
+| --- | --- |
+| What must iKant preserve? | [Ontology](../ontology.json): functional responsibilities, one writer, opt-in persistence, no autonomous authority |
+| What may an ordinary turn or recovery do? | [Transaction recovery](../contracts/session-transaction-recovery.json), [decision control](../contracts/decision-control-admission.json), and their native consumers; guarded control remains shadow by default |
+| What is the current development plan? | [Canonical roadmap](../contracts/canonical-roadmap.json): the sole plan, not an operator grant |
+| What establishes current source or historical continuity? | [Source transition manifest](../contracts/repository-simplification-decisions.json) and [reader contract](../contracts/documentation-reader-dod.json): independently fixed predecessors, declared successors, local tests and open external conditions |
+| Which claims remain experiments? | [Scientific validation](../contracts/scientific-validation.json), [same-model comparison](../contracts/v6-same-model-dod.json), and [research backlog](../archive/legacy/research/backlog/README.md): not operating authority or product admission |
+
+Mixed contracts can contain a present invariant and historical measurements. Preserve both, but do not infer a live obligation or a new permission from a historical result. The cognitive diary is a product responsibility with its own consent boundary; it is not the research backlog.
+
+## Verification by purpose
+
+| Purpose | Command from the matching repository | Required context |
+| --- | --- | --- |
+| Scoped current runtime assurance | `npm run test:current` | Local source; no development archive required. Not the complete voting suite. |
+| Current cognition, transaction and reader regression | `node --test test/e2e.test.mjs test/pr3-session-chat.test.mjs test/documentation-reticulum.test.mjs` | Full checkout; some reader oracles use authentic historical source |
+| Gold inventory | `npm run atlas:check` | Full checkout with reference Atlas |
+| All default tests and falsification | `npm test` and `npm run falsify` | Full checkout and authentic Git history; not just runtime archive |
+| Historical research oracles (explicit archive replay) | `npm run test:history` (includes source completeness and both archive tests) | Research present; voting CI still runs them |
+| Source completeness and historical transitions | `node --test test/repository-simplification-contract.test.mjs` | Authentic genealogy and all declared files |
+| Build and release audit | `node --test test/mcp-release-gate.test.mjs` and `node scripts/mcp-release-audit.mjs --check` | Full checkout; not deployment |
+
+`npm ci` is the conventional lockfile installation step when authorized; a local smoke test does not require it. The [runtime package integrity guide](K1_ASSURANCE.md) explains deterministic distribution, source witnesses and why a digest is not a trusted signature. Do not treat the absence of Git in a runtime archive as failure of cognition, or an executable archive as a complete maintenance checkout.
 
 ## What to change and who owns it
 
@@ -37,9 +62,9 @@ The `reader_html` field is **optional operator opt-in** using `IKANT_SESSION_REA
 | Cognitive language/plan | `src/core.mjs`, `src/faculties.mjs` | `test/e2e.test.mjs` and W2 golden tests | unchanged receipt/permissions |
 | Memory, replay, consent | `src/store.mjs` + caller adapter | `test/pr3-session-chat.test.mjs` | duplicate request no new A |
 | JSONL endpoint | `src/session-chat.mjs` | `test/w4-reader-provenance.test.mjs` | untrusted client cannot enable opt-in |
-| Legacy 11-tool MCP | `src/server.mjs` | `test/mcp-release-gate.test.mjs` | public bind, false approval rejected |
-| Modern M2 one-tool boundary | `src/m2-loopback.mjs`, `src/m2-identity.mjs`, `src/render-ingress.mjs` | `test/m2-loopback.test.mjs`, `test/render-oauth-resource.test.mjs` | forged bearer, wrong audience or extra tool rejected |
-| Private plugin + shared six-slot parity | `integrations/ikant-cognitive-gateway/`, `src/shared-ux-projection.mjs` | `test/k4-plugin-project-shared-ux.test.mjs`, `test/prepare-ikant-plugin.test.mjs` | replay/forged A cannot create a second answer or installation claim |
+| Local 11-tool MCP (legacy protocol) | `src/server.mjs` | `test/mcp-release-gate.test.mjs` | public bind, false approval rejected |
+| Local single-tool gateway (modern protocol) | `src/m2-loopback.mjs`, `src/m2-identity.mjs`, `src/render-ingress.mjs` | `test/m2-loopback.test.mjs`, `test/render-oauth-resource.test.mjs` | forged bearer, wrong audience or extra tool rejected |
+| Private plugin and shared presentation | `integrations/ikant-cognitive-gateway/`, `src/shared-ux-projection.mjs` | `test/k4-plugin-project-shared-ux.test.mjs`, `test/prepare-ikant-plugin.test.mjs` | replay/forged A cannot create a second answer or installation claim |
 | Six-slot presentation | `src/oneshell.mjs`, `src/oneshell-visual.mjs` | `test/w3-cross-boundary-projection.test.mjs` | fake A/forged frame rejected |
 | Generated Gold Atlas | `src/core.mjs#atlasText` + `docs/REFERENCE_GOLD_ATLAS.md` | `npm run atlas:check` | missing/duplicated marker rejected |
 | Documentation landing | `README.md`, `docs/INDEX.md` | `test/readme-reticular.test.mjs` | stale or broken link rejected |

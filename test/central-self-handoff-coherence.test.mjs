@@ -1,7 +1,9 @@
+import {loadSourceManifest} from '../scripts/recurrent-integral-completion.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
+import {localMethodTransition} from '../scripts/recurrent-integral-completion.mjs';
 import {SOURCE_FILES} from '../src/session-bootstrap.mjs';
 import {SETUP_FILES,VERIFIER_PATH,BRAND_PATH} from '../scripts/build-session-handoff.mjs';
 
@@ -15,7 +17,7 @@ const snapshot=()=>({
  prompt:read('project/PROMPT.md'),
  document:read('docs/CENTRAL_SELF_INTEGRATION.md'),
  contract:json('contracts/central-self-production-admission.json'),
- provenance:json('contracts/repository-simplification-decisions.json'),
+ provenance:loadSourceManifest(),
  core:read('src/core.mjs'),
  trust:read('src/focus-trust-policy.mjs'),
  adapter:read('src/decision-control-admission.mjs'),
@@ -35,6 +37,8 @@ function validate(x){
  fail(x.runtime.length+x.setup.length+3===28&&VERIFIER_PATH==='scripts/verify-session-handoff.py'&&BRAND_PATH.startsWith('assets/'),'HANDOFF_ENTRY_COUNT');
  fail(x.guide.includes('**20 pinned Node/runtime dependency files**')&&!x.guide.includes('**13 pinned Node/runtime dependency files**'),'GUIDE_SOURCE_COUNT');
  fail(x.guide.includes('(**28 regular file entries**)')&&!x.guide.includes('(**20 regular file entries**)'),'GUIDE_ZIP_COUNT');
+ const currentAdvanced=x.guide.split('## Common functional access')[1]?.split('## Scoped model dialogue')[0]??'';
+ fail(currentAdvanced.includes('persist?,remember?')&&currentAdvanced.includes('`advanced_turn` may use `persist:true` without `remember:true`')&&currentAdvanced.includes('It is still forbidden to combine both.')&&currentAdvanced.includes('Explicit user consent to persistence is required.')&&currentAdvanced.includes('separate durable operator grant')&&!x.guide.includes('do not combine advanced events with `persist:true`')&&x.guide.includes('pre-successor archive-only requests with old fingerprints fail closed'),'ADVANCED_PERSIST_CONTRACT');
  const successor=p.surface_unification_source_transitions?.files?.filter(v=>v.path==='project/INSTALL_SESSION_CHAT.md')??[];
  const active=p.functional_access_source_transitions?.files?.filter(v=>v.path==='project/INSTALL_SESSION_CHAT.md')??[];
  const adoption=p.dialogue_composition_source_transitions?.files?.filter(v=>v.path==='project/INSTALL_SESSION_CHAT.md')??[];
@@ -50,7 +54,7 @@ function validate(x){
   transition[0].previous_allowed_blob_sha==='e4dc4c50154f7b96d4e3cf82d8ca0436a25718b2'&&
   transition[0].baseline_blob_sha==='f669f490c692591fb4af97da50513a2ba5af8cd3','PINNED_SOURCE_TRANSITION');
  const hostFirst=p.oneshell_host_first_source_transitions;
- fail(hostFirst?.schema==='ikant-oneshell-host-first-source-transitions/1'&&hostFirst.source_base_sha==='9c88043cf67dc6d78f19345ec3813f2cf0106781'&&hostFirst.external_release==='BLOCKED_EXTERNAL'&&hostFirst.files.filter(r=>r.path==='project/INSTALL_SESSION_CHAT.md').length===1&&hostFirst.files.some(r=>r.path==='project/INSTALL_SESSION_CHAT.md'&&r.previous_active_blob_sha==='4a0c59bd2672957f24e7dceef4382aedd1f0dd6d'&&r.allowed_blob_sha==='90f93fd1338b1a771faf198c60ae46c414a15d32'&&r.allowed_blob_sha===x.guideBlob),'OS14_GUIDE_SUCCESSOR');
+ fail(hostFirst?.schema==='ikant-oneshell-host-first-source-transitions/1'&&hostFirst.source_base_sha==='9c88043cf67dc6d78f19345ec3813f2cf0106781'&&hostFirst.external_release==='BLOCKED_EXTERNAL'&&hostFirst.files.filter(r=>r.path==='project/INSTALL_SESSION_CHAT.md').length===1&&hostFirst.files.some(r=>r.path==='project/INSTALL_SESSION_CHAT.md'&&r.previous_active_blob_sha==='4a0c59bd2672957f24e7dceef4382aedd1f0dd6d'&&r.allowed_blob_sha==='90f93fd1338b1a771faf198c60ae46c414a15d32'&&(localMethodTransition().get('project/INSTALL_SESSION_CHAT.md')?.allowed_blob_sha??r.allowed_blob_sha)===x.guideBlob),'OS14_GUIDE_SUCCESSOR');
  fail(x.document.startsWith('# iKant functional central-self integration — PR65 assurance')&&
    !x.document.includes('**Status: isolated candidate, not an opened PR')&&
    x.document.includes('## Remaining AND-gates: source, target runtime, external'),'CURRENT_DOCUMENT_STATUS');
@@ -88,6 +92,11 @@ test('Central-self source coherence: real core, signed trust, adapter, handoff a
 
 test('Central-self coherence falsification: adversarial contract, handoff and authority mutations',()=>{
  const attacks=[
+  [x=>{x.guide=x.guide.replace('persist?,remember?','remember?');},'ADVANCED_PERSIST_CONTRACT'],
+  [x=>{x.guide=x.guide.replace('It is still forbidden to combine both.','Both may be combined.');},'ADVANCED_PERSIST_CONTRACT'],
+  [x=>{x.guide=x.guide.replace('Explicit user consent to persistence is required.','Upload is consent.');},'ADVANCED_PERSIST_CONTRACT'],
+  [x=>{x.guide+='\ndo not combine advanced events with `persist:true`.\n';},'ADVANCED_PERSIST_CONTRACT'],
+  [x=>{x.guide=x.guide.replace('pre-successor archive-only requests with old fingerprints fail closed','old fingerprints are accepted');},'ADVANCED_PERSIST_CONTRACT'],
   [x=>{x.guide=x.guide.replace('**20 pinned Node/runtime dependency files**','**13 pinned Node/runtime dependency files**');},'GUIDE_SOURCE_COUNT'],
   [x=>{x.guide=x.guide.replace('(**28 regular file entries**)','(**20 regular file entries**)');},'GUIDE_ZIP_COUNT'],
   [x=>{x.runtime=x.runtime.filter(v=>v!=='src/focus-trust-policy.mjs');},'RUNTIME_CLOSURE'],
@@ -124,5 +133,5 @@ test('Central-self coherence falsification: adversarial contract, handoff and au
  ];
  const observed=[];
  for(const [mutate,expect] of attacks){const x=snapshot();mutate(x);const errors=validate(x);assert.ok(errors.includes(expect),'SURVIVING_PHYSICAL_OR_CONTRACT_LESION:'+expect);observed.push(expect);}
- assert.equal(observed.length,33);
+ assert.equal(observed.length,38);
 });
