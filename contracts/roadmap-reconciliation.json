@@ -8,7 +8,7 @@
   "authority": "PROPOSAL_ONLY_NO_APPROVAL",
   "relay": "REQUIRED_NOT_ATTESTED",
   "selected": "ENGINEERING",
-  "next_action": "Finish integrated native checks, publish exact verified tree from authentic main with no missing historical reference, and qualify remote CI.",
+  "next_action": "Finish the source-bound PR131 document integration, verify native consumer checks and publish only exact reviewed tree.",
   "session": {
     "global": [
       {
@@ -725,12 +725,12 @@
       {
         "path": "AGENTS.md",
         "before": "100644 blob fe5b205c2428e1c0a8b817ca9cb6474078dc4ab4",
-        "after": "100644 blob 6b45c62171d81d195df62b50ce9965769a20c475"
+        "after": "100644 blob 20efa910d7aa11e2ea3b2686bc262f73e8d3c248"
       },
       {
         "path": "README.md",
         "before": "100644 blob 1cda6c5a992d29e5bb6c389775c594e00c894f8b",
-        "after": "100644 blob 987b41920a97a85721240771ad281c80d60772e0"
+        "after": "100644 blob c80899db930fb1fbe4eccf71a43eb5b11a7197e9"
       },
       {
         "path": "archive/legacy/research/apply-to-pinned-repo.py",
@@ -805,12 +805,12 @@
       {
         "path": "contracts/documentation-reader-dod.json",
         "before": "100644 blob 061ac786f26c53f602c068bba1041e32c0a08294",
-        "after": "100644 blob 8177775360d25b8f87ec58cf1f051778067c0efa"
+        "after": "100644 blob 0360b2c4b15090d35db26e1a3e24c00497e7e4ec"
       },
       {
         "path": "contracts/repository-simplification-decisions.json",
         "before": "100644 blob cfd1e0cd6776a7f77fd9146ce04a44b982ee6ed4",
-        "after": "100644 blob 5fecf1386cffdcb7281fa237e1f00cadb497f3af"
+        "after": "100644 blob 63b1059ea6f92f35cd45ce5828a0efb99aa8bbeb"
       },
       {
         "path": "docs/CENTRAL_SELF_INTEGRATION.md",
@@ -830,7 +830,17 @@
       {
         "path": "docs/INDEX.md",
         "before": "100644 blob 62b5fd567781db6a94e3e7570aa277131e079f45",
-        "after": "100644 blob 0a9e797c8d26c1b70cb10f376bf4f958481d4424"
+        "after": "100644 blob 2455bb16022484b9d34f39d4f665d3c63bc8abba"
+      },
+      {
+        "path": "docs/INDUSTRIAL_ASSURANCE.md",
+        "before": "100644 blob 66670be784dc2a5d3ebf9308478d06313f427a9f",
+        "after": "100644 blob df941cb11c7b4f8a3eae6188c563f0da39f5ca1b"
+      },
+      {
+        "path": "docs/K1_ASSURANCE.md",
+        "before": "100644 blob 5c6f420d578f754e778f9dbf43b4b330c7353680",
+        "after": "100644 blob 8612730b4b97b6c24aa937c025586cb1880e6f48"
       },
       {
         "path": "docs/K4_CHATGPT_PLUGIN_PROJECT_PARITY.md",
@@ -840,7 +850,7 @@
       {
         "path": "docs/MCP_FIRST_DEVELOPER.md",
         "before": "100644 blob b6d24397e68c4451612569c42fff7031df5ac918",
-        "after": "100644 blob 91b3de6c402ffab04cf5e55fe8343bb4746e9114"
+        "after": "100644 blob 4ac59371081541349ad488e47ff989383b5cdd6c"
       },
       {
         "path": "docs/REPOSITORY_SIMPLIFICATION.md",
@@ -1020,7 +1030,7 @@
       {
         "path": "test/repository-simplification-contract.test.mjs",
         "before": "100644 blob 0210cdb4fe1c68c6afd8e80e831dfe7f141b5b36",
-        "after": "100644 blob adb6bd67196d92fbb9a5549f8186ad4db9c56d59"
+        "after": "100644 blob 10808cc72537811b5560ee16f2681b8918c58ec0"
       },
       {
         "path": "test/roadmap-alignment.test.mjs",
@@ -1057,8 +1067,8 @@
     "decision": "REPLAN",
     "intent": "Qualify operational sufficiency of product, software and repository without scientific promotion.",
     "before_assessment": "F05 historically open; operational engineering work was forced into competing legacy navigation; inherited F05 witness was omitted by a packet rewrite.",
-    "after_assessment": "Engineering route and historical witness preserved. Recursive audit found unqualified client packaging hierarchy; both original client blobs relocated byte-identically, four matched package outputs and local positive and negative consumer tests. Full independent qualification remains open. Remote initial candidate failed H4.2 with SOURCE_TRACKED_DIRTY; engineering physical lesions moved into isolated Git worktrees. Targeted concurrent replay passed; causal attribution to race remains provisional until exact-head CI.",
-    "next_action": "Review remaining recursive object dispositions, publish exact tested client relocation if transport permits and qualify all checks on successor.",
+    "after_assessment": "Engineering route and historical witness preserved. Recursive audit found unqualified client packaging hierarchy; both original client blobs relocated byte-identically, four matched package outputs and local positive and negative consumer tests. Full independent qualification remains open. Remote initial candidate failed H4.2 with SOURCE_TRACKED_DIRTY; engineering physical lesions moved into isolated Git worktrees. Targeted concurrent replay passed; causal attribution to race remains provisional until exact-head CI. PR131 Markdown review found loss of the privileged product narrative and uncovered distribution differences. The README-based local successor preserves 131 structure, current source paths and original historic metrics labelled not attested; 32 native document checks passed. Current K1 inclusion of comparators and client templates documented rather than claiming absent exclusions. Extended history suite caught the retired-root negative control surviving when inserted guide sections changed its insertion boundary. Restored adjacency of Repository map and Verification by purpose, without weakening the inherited oracle.",
+    "next_action": "Qualify the local document successor and integrate only after readback and native CI; further historical document contractions require separate consumer evidence.",
     "rollback": "Revert the engineering candidate to the authentic base; historical witness remains recoverable from that base.",
     "falsifiers": [
       {
@@ -1095,6 +1105,18 @@
         "hypothesis": "Physical source lesions can safely mutate the shared checkout during concurrent native tests.",
         "counterexample": "Remote native H4.2 reported SOURCE_TRACKED_DIRTY, while three historical tests temporarily wrote tracked files.",
         "oracle": "test/repository-simplification-contract.test.mjs and test/session-handoff.test.mjs",
+        "status": "REFUTED"
+      },
+      {
+        "hypothesis": "The previous README projection already preserves the privileged PR131 narrative.",
+        "counterexample": "Missing sovereignty, enterprise epistemic debt, anatomy and workflow navigation; verbatim reuse has retired paths and unavailable historical reference.",
+        "oracle": "Exact PR131 Markdown diff plus test/readme-reticular.test.mjs and test/documentation-reticulum.test.mjs",
+        "status": "REFUTED"
+      },
+      {
+        "hypothesis": "Any placement of new guide sections preserves the root-map oracle.",
+        "counterexample": "Retired-root injection before Verification by purpose escaped the Repository map section after insertion of two headings.",
+        "oracle": "test/repository-simplification-contract.test.mjs Developer root map",
         "status": "REFUTED"
       }
     ],

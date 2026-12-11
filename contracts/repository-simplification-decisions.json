@@ -42,7 +42,7 @@
         },
         "after": {
           "mode": "100644",
-          "sha": "6b45c62171d81d195df62b50ce9965769a20c475"
+          "sha": "20efa910d7aa11e2ea3b2686bc262f73e8d3c248"
         }
       },
       {
@@ -53,7 +53,7 @@
         },
         "after": {
           "mode": "100644",
-          "sha": "987b41920a97a85721240771ad281c80d60772e0"
+          "sha": "c80899db930fb1fbe4eccf71a43eb5b11a7197e9"
         }
       },
       {
@@ -188,7 +188,7 @@
         },
         "after": {
           "mode": "100644",
-          "sha": "8177775360d25b8f87ec58cf1f051778067c0efa"
+          "sha": "0360b2c4b15090d35db26e1a3e24c00497e7e4ec"
         }
       },
       {
@@ -232,7 +232,29 @@
         },
         "after": {
           "mode": "100644",
-          "sha": "0a9e797c8d26c1b70cb10f376bf4f958481d4424"
+          "sha": "2455bb16022484b9d34f39d4f665d3c63bc8abba"
+        }
+      },
+      {
+        "path": "docs/INDUSTRIAL_ASSURANCE.md",
+        "before": {
+          "mode": "100644",
+          "sha": "66670be784dc2a5d3ebf9308478d06313f427a9f"
+        },
+        "after": {
+          "mode": "100644",
+          "sha": "df941cb11c7b4f8a3eae6188c563f0da39f5ca1b"
+        }
+      },
+      {
+        "path": "docs/K1_ASSURANCE.md",
+        "before": {
+          "mode": "100644",
+          "sha": "5c6f420d578f754e778f9dbf43b4b330c7353680"
+        },
+        "after": {
+          "mode": "100644",
+          "sha": "8612730b4b97b6c24aa937c025586cb1880e6f48"
         }
       },
       {
@@ -254,7 +276,7 @@
         },
         "after": {
           "mode": "100644",
-          "sha": "91b3de6c402ffab04cf5e55fe8343bb4746e9114"
+          "sha": "4ac59371081541349ad488e47ff989383b5cdd6c"
         }
       },
       {
@@ -617,7 +639,7 @@
         },
         "after": {
           "mode": "100644",
-          "sha": "adb6bd67196d92fbb9a5549f8186ad4db9c56d59"
+          "sha": "10808cc72537811b5560ee16f2681b8918c58ec0"
         }
       },
       {

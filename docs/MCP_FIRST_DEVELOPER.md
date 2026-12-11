@@ -10,6 +10,20 @@ This is a **local** software smoke test, not ChatGPT installation and not proof 
 2. **Software:** one `cognitiveTurn`, `StateVault` writer, optional replaceable provider, local self-issued receipts, multiple adapters.
 3. **Repository:** source, executable tests, 17 declared Gold responsibilities, documentation and history. A passed test is neither a public MCP deployment nor a ChatGPT connection.
 
+## Maintain the AS-IS
+
+For a single maintainer using CORA, practical value includes understanding a change, locating the owner, reproducing a counterexample and recovering the previous source. These are engineering goals, not an independently measured onboarding or scientific benefit. Use the existing software before adding mechanisms.
+
+| Need today | Use | Boundary |
+| --- | --- | --- |
+| Inspect a governed answer or revision | Local demo or Session Chat; cognitive responsibility map | A receipt verifies a software event, not world truth. |
+| Run the software distribution | K1 runtime package; demo, Session Chat, MCP or local HTTP as authorized | The current K1 inventory includes the V6 and K4 comparator modules; it is not a maintenance checkout. `npm test` rejects an absent suite. Other maintenance commands may lack their inputs. |
+| Use ChatGPT | Separate Project handoff or configured MCP client | Installed Host, OAuth, deployment and real client acceptance require external evidence. |
+| Change a feature | Authentic Git checkout, affected owner, current and negative tests | Keep full voting checks for acceptance. Do not equate an isolated green result with all-green CI. |
+| Reproduce historical evidence | Historical tests, archived sources and original Git ancestors | A successful historical replay is not current product admission. |
+
+**Stop rule:** preserve useful, sufficiently qualified behavior. Acknowledge tolerable limitations and record optional refinements as future work; do not silently retire existing requirements. Fix actual regressions, authority or state violations, false assurance and unmet necessary gates before acceptance. For ordinary maintenance start with the affected native oracle; expand coverage when a consumer or counterexample requires it. Scientific superiority, real Host acceptance and release are separate decisions. The canonical roadmap remains binding; this guide is not a new approval or policy.
+
 ## Reproduce one verified turn
 
 Requires Node.js **22.13+** (CI/source pin: [`.node-version`](../.node-version), Node 22.22.0), npm and an authorized complete repository checkout. **Do not commit credentials**.
@@ -33,7 +47,7 @@ The root separates the running product from the workshop that maintains and qual
 
 | Root item | Why it exists | How to use it |
 | --- | --- | --- |
-| [`src/`](../src/) | The single cognitive software and access adapters; includes research comparators excluded from K1 | Start with the owner map below; run the affected native oracle. |
+| [`src/`](../src/) | The single cognitive software and access adapters; includes research comparators currently packaged by K1 | Start with the owner map below; run the affected native oracle. |
 | [`ontology.json`](../ontology.json) | Functional constitution and authority boundaries | Read before changing cognition, state or permission; do not treat it as an approval. |
 | [`project/`](../project/) | ChatGPT Project instructions, installation and presentation | Follow INSTALL_SESSION_CHAT; verify actual Host installation separately. |
 | [`assets/`](../assets/) | Branding, presentation/export resources and optional client package inputs | The two [plugin inputs](../assets/ikant-cognitive-gateway/) are not a second core; the preparer generates the distribution layout. |
@@ -65,6 +79,59 @@ The root separates the running product from the workshop that maintains and qual
 | Reference and release integrity | `npm run atlas:check`, `node --test test/mcp-release-gate.test.mjs`, `node scripts/mcp-release-audit.mjs --check` | Source and local runtime evidence, not release authority. |
 
 Historical experiments and the pinned pre-PR65 migration aid are in [`archive/legacy/research/`](../archive/legacy/research/); the current test glob still executes their retained oracles. Do not run that migration aid on current main. Archived documents may cite original Git paths. The composition models now live in `test/fixtures/compositional-epistemic/`; historical paths remain in Git evidence, not in the active root. The historical source manifest is recovered from its exact pinned Git blob, not copied into a second active register. Missing history fails closed; ordinary runtime does not read it. The current and history commands are subsets, not independent votes and not substitutes for the full gate. Run the affected tests first, then the full required checks before review.
+
+## Raccordo con CORA
+
+CORA is the complementary development method used with iKant, not a second cognitive runtime. The [separate CORA repository](https://github.com/Luke883i/cora) owns its method and optional CLI; [AGENTS.md](../AGENTS.md) owns the local adoption contract. The canonical roadmap and target-native tests remain iKant's authorities. An agent can help a single non-specialist maintainer navigate this bridge without having to reconstruct every historical experiment.
+
+1. State the observable product outcome and what must never change. Read the actual target BASE, HEAD, CI and affected owner; derive the necessary AND obligations backwards.
+2. Select a reversible slice. Record positive and negative tests, effects, surviving counterexamples and rollback. Run only on an authorized runner; distinguish local source, target execution and external evidence.
+3. Reconcile the existing roadmap packet and source census, read back the real commit, and report ESITO / A / B / PROVA / EDGE / NEXT. A chat instruction does not install CORA-ENGINE or prove execution. The optional CLI must be pinned and actually run before claiming its receipt.
+4. Stop at sufficient engineering adequacy: maintain useful AS-IS, explain limits and optional refinements, correct actual regressions. Independent review, merge, release and operator consent remain separate.
+
+## Which contract has authority?
+
+Read only the affected obligation before editing. A JSON filename or historical label does not make the entire document a runtime policy.
+
+| Question | Existing authority or evidence |
+| --- | --- |
+| What must iKant preserve? | [Ontology](../ontology.json): functional responsibilities, one writer, opt-in persistence, no autonomous authority |
+| What may an ordinary turn or recovery do? | [Transaction recovery](../contracts/session-transaction-recovery.json), [decision control](../contracts/decision-control-admission.json), and their native consumers; guarded control remains shadow by default |
+| What is the current development plan? | [Canonical roadmap](../contracts/canonical-roadmap.json): the sole plan, not an operator grant |
+| What establishes current source or historical continuity? | [Source transition manifest](../contracts/repository-simplification-decisions.json) and [reader contract](../contracts/documentation-reader-dod.json): independently fixed predecessors, declared successors, local tests and open external conditions |
+| Which claims remain experiments? | [Scientific validation](../contracts/scientific-validation.json), [same-model comparison](../contracts/v6-same-model-dod.json), and [research backlog](../archive/research/README.md#reopening-rules): not operating authority or product admission |
+
+Mixed contracts can contain a present invariant and historical measurements. Preserve both, but do not infer a live obligation or a new permission from a historical result. The cognitive diary is a product responsibility with its own consent boundary; it is not the research backlog.
+
+## Continuous integration
+
+The **minimum local entry point**, not a substitute for the voting suite, is `npm run test:current`. Run `npm test` and `npm run falsify` before proposing a change; `npm run test:history` explicitly replays archived witnesses. Build/receipt, deployment and external acceptance remain separate. Use the actual workflow files as execution authority; this table is their role-based navigation, not a second CI configuration.
+
+| Workflow | When it runs | Why it exists / what to inspect |
+| --- | --- | --- |
+| [`ci.yml`](../.github/workflows/ci.yml) | Push + PR | Main voting native suite, roadmap reconciliation, scientific/historical mutants and official SDK; start here for the first failing oracle. |
+| [`product-delivery.yml`](../.github/workflows/product-delivery.yml) | Push + PR | Delivery-specific native AND and physical falsification; not deployment approval. |
+| [`k1-provenance.yml`](../.github/workflows/k1-provenance.yml) | Push + PR | Deterministic build, denials, OIDC signed artifact and independent downloaded verification. |
+| [`session-handoff.yml`](../.github/workflows/session-handoff.yml) | Selected branch pushes, schedule, manual | Offline ZIP build and received artifact verification; actual Host setup is separate. |
+| [`k3-s0-operator-probe.yml`](../.github/workflows/k3-s0-operator-probe.yml) | Manual | Sealed HTTP staging probe; operator-only readiness, no deployment grant. |
+| [`central-cognition.yml`](../.github/workflows/central-cognition.yml) | PR | Native central cognition, duty contrasts and physical lesions; inspect answer changes and witnesses. |
+| [`cognitive-relevance.yml`](../.github/workflows/cognitive-relevance.yml) | PR | Paired decision, memory and revision studies; inspect oracle, shard aggregate and uncertainty. |
+| [`cognitive-utility.yml`](../.github/workflows/cognitive-utility.yml) | PR | Frozen native paired utility and physical falsification; not independent benefit. |
+| [`dialogue-composition-adoption.yml`](../.github/workflows/dialogue-composition-adoption.yml) | PR | Exact predecessor dialogue adoption and answer contrasts; historical bytes matter. |
+| [`dialogue-knowledge.yml`](../.github/workflows/dialogue-knowledge.yml) | PR | Dialogue knowledge assurance and diagnostic witness; inspect knowledge effects. |
+| [`functional-access.yml`](../.github/workflows/functional-access.yml) | PR | Paired local access, actual offline ZIP, authority and historical contracts. |
+| [`knowledge-triangle.yml`](../.github/workflows/knowledge-triangle.yml) | PR | Reciprocal knowledge trajectories, native provenance, finite campaigns and physical lesions. |
+| [`memory-ranking.yml`](../.github/workflows/memory-ranking.yml) | PR | Ranking, membership and ablation boundaries against the pinned predecessor. |
+| [`proposition-composition.yml`](../.github/workflows/proposition-composition.yml) | PR | Frozen proposition composition and runtime/source mutations. |
+| [`recurrent-integral.yml`](../.github/workflows/recurrent-integral.yml) | PR | Recurrent reflection, counterfactual revision, exact successor and historical handoff. |
+| [`surface-unification.yml`](../.github/workflows/surface-unification.yml) | PR | Shared local command, K2 parity, offline ZIP and source/authority boundaries. |
+| [`response-assurance-mutations.yml`](../.github/workflows/response-assurance-mutations.yml) | Path-filtered PR, manual | Response, transaction, semantic, coordination and qualification mutants; read-only diagnostics distinguish failure from proof. |
+| [`compositional-epistemic.yml`](../.github/workflows/compositional-epistemic.yml) | PR | Bounded composition models and physical counterexamples. |
+| [`scientific-validation.yml`](../.github/workflows/scientific-validation.yml) | Path-filtered PR, manual | Protocol oracles, sharded semantic mutation executions, aggregated evidence; synthetic coverage is not general superiority. |
+
+**How to read Actions:** open the PR Checks tab, confirm the exact HEAD SHA and event, then read the failing voting step and its diagnostic witness. A skipped diagnostic is not a passed voting test. Use the existing local command from the YAML to reproduce that counterexample before changing code. Do not retry an identical failure without a new hypothesis.
+
+**Economy, not cosmetic grouping.** The current checkout contains 19 workflow definitions, including [compositional epistemic assurance](../.github/workflows/compositional-epistemic.yml). Keep the voting identities, permissions, triggers, dependencies, artifacts and failure diagnostics unless equivalence and required-check compatibility are demonstrated. Earlier grouping and census-deduplication attempts were rejected by source-transition checks; no workflow is certified redundant.
 
 ## What to change and who owns it
 

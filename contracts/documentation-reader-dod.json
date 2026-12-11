@@ -547,10 +547,10 @@
       }
     ],
     "bindings": {
-      "README.md": "987b41920a97a85721240771ad281c80d60772e0",
-      "AGENTS.md": "6b45c62171d81d195df62b50ce9965769a20c475",
+      "README.md": "c80899db930fb1fbe4eccf71a43eb5b11a7197e9",
+      "AGENTS.md": "20efa910d7aa11e2ea3b2686bc262f73e8d3c248",
       "docs/COGNITIVE_RESPONSIBILITIES.md": "844f3d55664579f83d674bc83fbd7dd8ba9dcd5e",
-      "docs/MCP_FIRST_DEVELOPER.md": "91b3de6c402ffab04cf5e55fe8343bb4746e9114",
+      "docs/MCP_FIRST_DEVELOPER.md": "4ac59371081541349ad488e47ff989383b5cdd6c",
       "contracts/adaptive-convergence-qualification.json": "65f536717305a8746cc56e3d4c465fc92badf890",
       "contracts/adaptive-local-adoption.json": "247f2fad4669baea73b9c674bb892bf5792f8671",
       "contracts/adaptive-recurrent-learning.json": "0446147f6c397ae9303612f50aaa10771ff60c6e",
@@ -559,7 +559,7 @@
       "docs/DIARIO_EPISTEMIC_SUPERIORITY.md": "b41fd4e57a876776ada1550bbbf25501a6f0dd2c",
       "docs/DOCUMENTATION_REGISTER.md": "5fa86d77465605289887e491ddf6b364a6165484",
       "docs/FOCUS_SHADOW_ASSURANCE.md": "f4f5f5907f2234b40817ef90d535f4278f381904",
-      "docs/INDEX.md": "0a9e797c8d26c1b70cb10f376bf4f958481d4424",
+      "docs/INDEX.md": "2455bb16022484b9d34f39d4f665d3c63bc8abba",
       "docs/S2APLUS_COMPETITIVE_EVALUATION.md": "0d927979fea734e9bd3ca4dd4856429478464946",
       "docs/S2_NEUROSCIENCE_TRANSLATION.md": "bae7420acdc7295b8c48bebab60bfe79900c34a0",
       "docs/SELF_LENS_FOCUS_EXPERIMENT.md": "d38b3e1a1e740ffc4082497d8dda0d5008b280e6",
@@ -595,7 +595,7 @@
     },
     "compression": {
       "original_readme_blob": "c50ff0d796eb242fd23ecd67bdaa82fdfa5aec77",
-      "candidate_readme_blob": "987b41920a97a85721240771ad281c80d60772e0",
+      "candidate_readme_blob": "c80899db930fb1fbe4eccf71a43eb5b11a7197e9",
       "max_words_exclusive": 1500,
       "baseline_unique_link_destinations": 38,
       "policy": "SCOPED_EDITORIAL_TARGET_NOT_GLOBAL_SEMANTIC_MINIMUM"
