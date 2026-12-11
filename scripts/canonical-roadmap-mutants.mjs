@@ -15,6 +15,11 @@ const files=[contract,archive,'contracts/mcp-release-roadmap-r10.json',
   'contracts/audit4-reflection2-source.json',
   'README.md','docs/INDEX.md','docs/ROADMAP.md'];
 const changes=[
+ ['engineering_route_removed',contract,c=>{delete c.roadmap_alignment.convergence.active_route.engineering;return c;},'ENGINEERING_ROUTE'],
+ ['engineering_crosswalk_loss',contract,c=>{c.roadmap_alignment.convergence.active_route.engineering[0].covers.pop();return c;},'ENGINEERING_CROSSWALK'],
+ ['engineering_false_pass',contract,c=>{c.roadmap_alignment.convergence.active_route.engineering[0].status='PASS_SCOPED';return c;},'ENGINEERING_UNATTESTED_PROMOTION'],
+ ['engineering_external_bypass',contract,c=>{c.roadmap_alignment.convergence.active_route.engineering[2].status='OPEN';return c;},'ENGINEERING_UNATTESTED_PROMOTION'],
+ ['engineering_competing_route',contract,c=>{c.roadmap_alignment.convergence.active_route.schema='ikant-operational-phase-route/1';return c;},'COMPETING_ENGINEERING_ROUTE'],
  ['active_route_removed',contract,c=>{delete c.roadmap_alignment.convergence.active_route;return c;},'ACTIVE_ROUTE_MISSING'],
  ['active_duplicate',contract,c=>{c.roadmap_alignment.convergence.active_route.phases[5].id='F04';return c;},'ACTIVE_PHASE_BINDING'],
  ['active_early_close',contract,c=>{c.roadmap_alignment.convergence.active_route.phases[4].closure.merge='0'.repeat(40);return c;},'ACTIVE_UNVERIFIED_CLOSURE'],

@@ -129,83 +129,84 @@ jobs:
           a.deepEqual(u.leaves.map(x=>x.id),['S','D','V','R','C','X','A','G','E']);
           a.deepEqual(u.budget,{new_runtime_modules:0,new_executives:0,new_writers:0,new_providers:0,new_persisted_fields:0,extra_full_turns:0,extra_provider_calls:0,extra_lesion_evaluations:0,extra_proofs_beyond_PR89:0,new_workflows:0,new_tracked_files_max:1});
           a.equal(u.activation.default,'OFF');a.equal(u.activation.automatic_admission,false);a.equal(u.deferred_strategy_revision.automatic_admission,false);
-          const navigation=require('./contracts/repository-simplification-decisions.json').documentation_navigation_source_transitions;
+          const {loadSourceManifest,resolveEngineeringPin}=require('./scripts/recurrent-integral-completion.mjs'),manifest=loadSourceManifest();
+          const navigation=manifest.documentation_navigation_source_transitions;
           a.equal(navigation.source_base_sha,'9e82609f8c7a60e8e5712415169b9a57914ebd6a');a.equal(navigation.external_release,'BLOCKED_EXTERNAL');
           for(const [path,sha] of Object.entries(u.pins)){
             const historical=['contracts/canonical-roadmap.json','contracts/repository-simplification-decisions.json','test/repository-simplification-contract.test.mjs'].includes(path);
             if(historical){a.equal(cp.execFileSync('git',['rev-parse','7b9afc4cdce8e1ce4d4d319920b5301a15f94570:'+path],{encoding:'utf8'}).trim(),sha,path);continue;}
             const row=navigation.files.find(x=>x.path===path);
             if(row){a.equal(row.previous_active_blob_sha,sha,path);a.equal(cp.execFileSync('git',['rev-parse',navigation.source_base_sha+':'+path],{encoding:'utf8'}).trim(),sha,path);}
-            const active=row?.allowed_blob_sha??sha,integrated=require('./contracts/repository-simplification-decisions.json').integrated_activation_source_transitions,latest=integrated.files.find(x=>x.path===path);
+            const active=row?.allowed_blob_sha??sha,integrated=manifest.integrated_activation_source_transitions,latest=integrated.files.find(x=>x.path===path);
             if(latest){a.equal(latest.previous_active_blob_sha,active,path);a.equal(cp.execFileSync('git',['rev-parse',integrated.source_base_sha+':'+path],{encoding:'utf8'}).trim(),active,path);}
             const prior=latest?.allowed_blob_sha??active;
-            const handoff=require('./contracts/repository-simplification-decisions.json').verified_handoff_source_transitions;
+            const handoff=manifest.verified_handoff_source_transitions;
             a.equal(handoff.source_base_sha,'e3cc3bcadcc81fa0a49765c28bb21ba71a2c60a6');a.equal(handoff.external_release,'BLOCKED_EXTERNAL');
             const successor=handoff.files.find(x=>x.path===path);
             if(successor){a.equal(successor.previous_active_blob_sha,prior,path);a.equal(cp.execFileSync('git',['rev-parse',handoff.source_base_sha+':'+path],{encoding:'utf8'}).trim(),prior,path);}
-            const previous=successor?.allowed_blob_sha??prior,epoch=require('./contracts/repository-simplification-decisions.json').runtime_consolidation_source_transitions,activeRow=epoch.files.find(x=>x.path===path);
+            const previous=successor?.allowed_blob_sha??prior,epoch=manifest.runtime_consolidation_source_transitions,activeRow=epoch.files.find(x=>x.path===path);
             if(activeRow){a.equal(epoch.source_base_sha,'395c4a807e15a895cc16ed2b5cd49356bb06d528');a.equal(epoch.external_release,'BLOCKED_EXTERNAL');a.equal(activeRow.previous_active_blob_sha,previous,path);a.equal(cp.execFileSync('git',['rev-parse',epoch.source_base_sha+':'+path],{encoding:'utf8'}).trim(),previous,path);}
-            const runtimeActive=activeRow?.allowed_blob_sha??previous,boot=require('./contracts/repository-simplification-decisions.json').bootstrap_presentation_source_transitions,bootRow=boot.files.find(x=>x.path===path);
+            const runtimeActive=activeRow?.allowed_blob_sha??previous,boot=manifest.bootstrap_presentation_source_transitions,bootRow=boot.files.find(x=>x.path===path);
             if(bootRow){a.equal(boot.source_base_sha,'0468f34756d6b9c6e75c5ab8abca0da381914c87');a.equal(boot.external_release,'BLOCKED_EXTERNAL');a.equal(bootRow.previous_active_blob_sha,runtimeActive,path);a.equal(cp.execFileSync('git',['rev-parse',boot.source_base_sha+':'+path],{encoding:'utf8'}).trim(),runtimeActive,path);}
-            const bootActive=bootRow?.allowed_blob_sha??runtimeActive,unified=require('./contracts/repository-simplification-decisions.json').unified_experience_source_transitions,unifiedRow=unified.files.find(x=>x.path===path);
+            const bootActive=bootRow?.allowed_blob_sha??runtimeActive,unified=manifest.unified_experience_source_transitions,unifiedRow=unified.files.find(x=>x.path===path);
             if(unifiedRow){a.equal(unified.source_base_sha,'f23e4fef39ef19f4eb2d8801cc3630466da4dfb0');a.equal(unified.external_release,'BLOCKED_EXTERNAL');a.equal(unifiedRow.previous_active_blob_sha,bootActive,path);a.equal(cp.execFileSync('git',['rev-parse',unified.source_base_sha+':'+path],{encoding:'utf8'}).trim(),bootActive,path);}
-            const unifiedActive=unifiedRow?.allowed_blob_sha??bootActive,startup=require('./contracts/repository-simplification-decisions.json').startup_readiness_source_transitions,startupRow=startup.files.find(x=>x.path===path);
+            const unifiedActive=unifiedRow?.allowed_blob_sha??bootActive,startup=manifest.startup_readiness_source_transitions,startupRow=startup.files.find(x=>x.path===path);
             if(startupRow){a.equal(startup.source_base_sha,'b7fb2711973419c7a42efcf825734f05cecda48e');a.equal(startup.external_release,'BLOCKED_EXTERNAL');a.equal(startupRow.previous_active_blob_sha,unifiedActive,path);a.equal(cp.execFileSync('git',['rev-parse',startup.source_base_sha+':'+path],{encoding:'utf8'}).trim(),unifiedActive,path);}
-            const startupActive=startupRow?.allowed_blob_sha??unifiedActive,experience=require('./contracts/repository-simplification-decisions.json').host_experience_source_transitions,experienceRow=experience.files.find(x=>x.path===path);
+            const startupActive=startupRow?.allowed_blob_sha??unifiedActive,experience=manifest.host_experience_source_transitions,experienceRow=experience.files.find(x=>x.path===path);
             if(experienceRow){a.equal(experience.source_base_sha,'4ecd016a35673c9f980b555dfe7625930ba0516d');a.equal(experience.external_release,'BLOCKED_EXTERNAL');a.equal(experienceRow.previous_active_blob_sha,startupActive,path);a.equal(cp.execFileSync('git',['rev-parse',experience.source_base_sha+':'+path],{encoding:'utf8'}).trim(),startupActive,path);}
-            const experienceActive=experienceRow?.allowed_blob_sha??startupActive,single=require('./contracts/repository-simplification-decisions.json').diary_single_consent_source_transitions,singleRow=single.files.find(x=>x.path===path);
+            const experienceActive=experienceRow?.allowed_blob_sha??startupActive,single=manifest.diary_single_consent_source_transitions,singleRow=single.files.find(x=>x.path===path);
             a.equal(single.source_base_sha,'a064788f18d8dfd04980220c4436a7900d35395d');a.equal(single.external_release,'BLOCKED_EXTERNAL');
             if(singleRow){a.equal(singleRow.previous_active_blob_sha,experienceActive,path);a.equal(cp.execFileSync('git',['rev-parse',single.source_base_sha+':'+path],{encoding:'utf8'}).trim(),experienceActive,path);}
-            const singleActive=singleRow?.allowed_blob_sha??experienceActive,progressive=require('./contracts/repository-simplification-decisions.json').progressive_bootstrap_source_transitions,progressiveRow=progressive.files.find(x=>x.path===path);
+            const singleActive=singleRow?.allowed_blob_sha??experienceActive,progressive=manifest.progressive_bootstrap_source_transitions,progressiveRow=progressive.files.find(x=>x.path===path);
             a.equal(progressive.source_base_sha,'a6720c45173ab56e671f49d7069e0e395c819a4d');a.equal(progressive.external_release,'BLOCKED_EXTERNAL');
             if(progressiveRow){a.equal(progressiveRow.previous_active_blob_sha,singleActive,path);a.equal(cp.execFileSync('git',['rev-parse',progressive.source_base_sha+':'+path],{encoding:'utf8'}).trim(),singleActive,path);}
-            const progressiveActive=progressiveRow?.allowed_blob_sha??singleActive,exact=require('./contracts/repository-simplification-decisions.json').oneshell_exact_handoff_source_transitions,exactRows=exact.files.filter(x=>x.path===path);
+            const progressiveActive=progressiveRow?.allowed_blob_sha??singleActive,exact=manifest.oneshell_exact_handoff_source_transitions,exactRows=exact.files.filter(x=>x.path===path);
             a.equal(exact.schema,'ikant-oneshell-exact-handoff-source-transitions/1');a.equal(exact.source_base_sha,'6a5020cf7e8f25a67c856be89d8d6ee9e7ac0d7a');a.equal(exact.external_release,'BLOCKED_EXTERNAL');
             a.ok(exactRows.length<=1,path);const exactRow=exactRows[0];
             if(exactRow){a.equal(exactRow.previous_active_blob_sha,progressiveActive,path);a.equal(cp.execFileSync('git',['rev-parse',exact.source_base_sha+':'+path],{encoding:'utf8'}).trim(),progressiveActive,path);}
-            const exactActive=exactRow?.allowed_blob_sha??progressiveActive,continuity=require('./contracts/repository-simplification-decisions.json').oneshell_continuity_source_transitions,continuityRows=continuity.files.filter(x=>x.path===path);
+            const exactActive=exactRow?.allowed_blob_sha??progressiveActive,continuity=manifest.oneshell_continuity_source_transitions,continuityRows=continuity.files.filter(x=>x.path===path);
             a.equal(continuity.schema,'ikant-oneshell-continuity-source-transitions/1');a.equal(continuity.source_base_sha,'5691c318f93ca48e48ac8543111d91680c01be18');a.equal(continuity.external_release,'BLOCKED_EXTERNAL');
             a.ok(continuityRows.length<=1,path);const continuityRow=continuityRows[0];
             if(continuityRow){a.equal(continuityRow.previous_active_blob_sha,exactActive,path);a.equal(cp.execFileSync('git',['rev-parse',continuity.source_base_sha+':'+path],{encoding:'utf8'}).trim(),exactActive,path);}
-            const priorActive=continuityRow?.allowed_blob_sha??exactActive,q0=require('./contracts/repository-simplification-decisions.json').durable_export_source_transitions,q0Rows=q0.files.filter(x=>x.path===path);
+            const priorActive=continuityRow?.allowed_blob_sha??exactActive,q0=manifest.durable_export_source_transitions,q0Rows=q0.files.filter(x=>x.path===path);
             a.equal(q0.schema,'ikant-durable-export-source-transitions/1');a.equal(q0.source_base_sha,'eb5c64a4317c0e8f5d89cd960f5813a5e3633bd7');a.equal(q0.external_release,'BLOCKED_EXTERNAL');
             a.ok(q0Rows.length<=1,path);const q0Row=q0Rows[0];
             if(q0Row){a.equal(q0Row.previous_active_blob_sha,priorActive,path);a.equal(cp.execFileSync('git',['rev-parse',q0.source_base_sha+':'+path],{encoding:'utf8'}).trim(),priorActive,path);}
-            const q0Active=q0Row?.allowed_blob_sha??priorActive,os13=require('./contracts/repository-simplification-decisions.json').oneshell_recovery_source_transitions,recoveryRows=os13.files.filter(x=>x.path===path);
+            const q0Active=q0Row?.allowed_blob_sha??priorActive,os13=manifest.oneshell_recovery_source_transitions,recoveryRows=os13.files.filter(x=>x.path===path);
             a.equal(os13.schema,'ikant-oneshell-recovery-source-transitions/1');a.equal(os13.source_base_sha,'5dc811d0359562e5d5f1f69ccec754f20087f192');a.equal(os13.external_release,'BLOCKED_EXTERNAL');
             a.ok(recoveryRows.length<=1,path);const recoveryRow=recoveryRows[0];
             if(recoveryRow){a.equal(recoveryRow.previous_active_blob_sha,q0Active,path);a.equal(cp.execFileSync('git',['rev-parse',os13.source_base_sha+':'+path],{encoding:'utf8'}).trim(),q0Active,path);}
-            const recoveryActive=recoveryRow?.allowed_blob_sha??q0Active,os14=require('./contracts/repository-simplification-decisions.json').oneshell_host_first_source_transitions,hostRows=os14.files.filter(x=>x.path===path);
+            const recoveryActive=recoveryRow?.allowed_blob_sha??q0Active,os14=manifest.oneshell_host_first_source_transitions,hostRows=os14.files.filter(x=>x.path===path);
             a.equal(os14.schema,'ikant-oneshell-host-first-source-transitions/1');a.equal(os14.source_base_sha,'9c88043cf67dc6d78f19345ec3813f2cf0106781');a.equal(os14.external_release,'BLOCKED_EXTERNAL');
             a.ok(hostRows.length<=1,path);const hostRow=hostRows[0];
             if(hostRow){a.equal(hostRow.previous_active_blob_sha,recoveryActive,path);a.equal(cp.execFileSync('git',['rev-parse',os14.source_base_sha+':'+path],{encoding:'utf8'}).trim(),recoveryActive,path);}
-            const hostActive=hostRow?.allowed_blob_sha??recoveryActive,qualified=require('./contracts/repository-simplification-decisions.json').qualified_cognitive_value_source_transitions,qualifiedRows=qualified.files.filter(x=>x.path===path);
+            const hostActive=hostRow?.allowed_blob_sha??recoveryActive,qualified=manifest.qualified_cognitive_value_source_transitions,qualifiedRows=qualified.files.filter(x=>x.path===path);
             a.equal(qualified.schema,'ikant-qualified-cognitive-value-source-transitions/1');a.equal(qualified.source_base_sha,'2299a055d64be5c975485f67874cad0281b415ef');a.equal(qualified.external_release,'BLOCKED_EXTERNAL');
             a.ok(qualifiedRows.length<=1,path);const qualifiedRow=qualifiedRows[0];
             if(qualifiedRow){a.equal(qualifiedRow.previous_active_blob_sha,hostActive,path);a.equal(cp.execFileSync('git',['rev-parse',qualified.source_base_sha+':'+path],{encoding:'utf8'}).trim(),hostActive,path);}
-            const qualifiedActive=qualifiedRow?.allowed_blob_sha??hostActive,os15=require('./contracts/repository-simplification-decisions.json').oneshell_composition_source_transitions,compositionRows=os15.files.filter(x=>x.path===path);
+            const qualifiedActive=qualifiedRow?.allowed_blob_sha??hostActive,os15=manifest.oneshell_composition_source_transitions,compositionRows=os15.files.filter(x=>x.path===path);
             a.equal(os15.schema,'ikant-oneshell-composition-source-transitions/1');a.equal(os15.source_base_sha,'a4549e050aca55c3ee508561b1de910785fc0688');a.equal(os15.external_release,'BLOCKED_EXTERNAL');
             a.ok(compositionRows.length<=1,path);const compositionRow=compositionRows[0];
             if(compositionRow){a.equal(compositionRow.previous_active_blob_sha,qualifiedActive,path);a.equal(cp.execFileSync('git',['rev-parse',os15.source_base_sha+':'+path],{encoding:'utf8'}).trim(),qualifiedActive,path);}
-            const constitutionalPrevious=compositionRow?.allowed_blob_sha??qualifiedActive,constitutional=require('./contracts/repository-simplification-decisions.json').constitutional_integrity_source_transitions,constitutionalRows=constitutional.files.filter(x=>x.path===path);
+            const constitutionalPrevious=compositionRow?.allowed_blob_sha??qualifiedActive,constitutional=manifest.constitutional_integrity_source_transitions,constitutionalRows=constitutional.files.filter(x=>x.path===path);
             a.equal(constitutional.schema,'ikant-constitutional-integrity-source-transitions/1');a.equal(constitutional.source_base_sha,'6d876c9f1ecbc19eae2a19791a73e8be1c7baaac');a.equal(constitutional.external_release,'BLOCKED_EXTERNAL');
             a.ok(constitutionalRows.length<=1,path);const constitutionalRow=constitutionalRows[0];
             if(constitutionalRow){a.equal(constitutionalRow.previous_active_blob_sha,constitutionalPrevious,path);a.equal(cp.execFileSync('git',['rev-parse',constitutional.source_base_sha+':'+path],{encoding:'utf8'}).trim(),constitutionalPrevious,path);}
-            const selfPrior=constitutionalRow?.allowed_blob_sha??constitutionalPrevious,self=require('./contracts/repository-simplification-decisions.json').experimental_self_source_transitions,selfRows=self.files.filter(x=>x.path===path);
+            const selfPrior=constitutionalRow?.allowed_blob_sha??constitutionalPrevious,self=manifest.experimental_self_source_transitions,selfRows=self.files.filter(x=>x.path===path);
             a.equal(self.schema,'ikant-experimental-self-source-transitions/1');a.equal(self.source_base_sha,'e615f0f276755a0283d3a08364c299d88697d945');a.equal(self.external_release,'BLOCKED_EXTERNAL');a.ok(selfRows.length<=1,path);const selfRow=selfRows[0];
             if(selfRow){a.equal(selfRow.previous_active_blob_sha,selfPrior,path);a.equal(cp.execFileSync('git',['rev-parse',self.source_base_sha+':'+path],{encoding:'utf8'}).trim(),selfPrior,path);}
-            const governancePrior=selfRow?.allowed_blob_sha??selfPrior,governance=require('./contracts/repository-simplification-decisions.json').unified_governance_source_transitions,governanceRows=governance.files.filter(x=>x.path===path);
+            const governancePrior=selfRow?.allowed_blob_sha??selfPrior,governance=manifest.unified_governance_source_transitions,governanceRows=governance.files.filter(x=>x.path===path);
             a.equal(governance.schema,'ikant-unified-governance-source-transitions/1');a.equal(governance.source_base_sha,'c6c56fdc6ba239c96f1c33f10703f6506ef529ad');a.equal(governance.external_release,'BLOCKED_EXTERNAL');a.ok(governanceRows.length<=1,path);const governanceRow=governanceRows[0];
             if(governanceRow){a.equal(governanceRow.previous_active_blob_sha,governancePrior,path);a.equal(cp.execFileSync('git',['rev-parse',governance.source_base_sha+':'+path],{encoding:'utf8'}).trim(),governancePrior,path);}
-            const methodPrior=governanceRow?.allowed_blob_sha??governancePrior,method=require('./contracts/repository-simplification-decisions.json').method_effect_source_transitions,methodRows=method.files.filter(x=>x.path===path);
+            const methodPrior=governanceRow?.allowed_blob_sha??governancePrior,method=manifest.method_effect_source_transitions,methodRows=method.files.filter(x=>x.path===path);
             a.equal(method.schema,'ikant-method-effect-source-transitions/1');a.equal(method.source_base_sha,'a4220342d9d841fa7c08e45fa7521c7a49772e0d');a.equal(method.external_release,'BLOCKED_EXTERNAL');a.ok(methodRows.length<=1,path);const methodRow=methodRows[0];
             if(methodRow){a.equal(methodRow.previous_active_blob_sha,methodPrior,path);a.equal(cp.execFileSync('git',['rev-parse',method.source_base_sha+':'+path],{encoding:'utf8'}).trim(),methodPrior,path);}
-            const classPrior=methodRow?.allowed_blob_sha??methodPrior,classes=require('./contracts/repository-simplification-decisions.json').deductive_class_source_transitions,classRows=classes.files.filter(x=>x.path===path);
+            const classPrior=methodRow?.allowed_blob_sha??methodPrior,classes=manifest.deductive_class_source_transitions,classRows=classes.files.filter(x=>x.path===path);
             a.equal(classes.schema,'ikant-deductive-class-source-transitions/1');a.equal(classes.source_base_sha,'e3ccecaeaff898038b86e8e1bad54494a9c4cc21');a.equal(classes.external_release,'BLOCKED_EXTERNAL');a.ok(classRows.length<=1,path);const classRow=classRows[0];
             if(classRow){a.equal(classRow.previous_active_blob_sha,classPrior,path);a.equal(cp.execFileSync('git',['rev-parse',classes.source_base_sha+':'+path],{encoding:'utf8'}).trim(),classPrior,path);}
-            a.equal(cp.execFileSync('git',['hash-object',path],{encoding:'utf8'}).trim(),classRow?.allowed_blob_sha??classPrior,path);
+            a.equal(cp.execFileSync('git',['hash-object',path],{encoding:'utf8'}).trim(),resolveEngineeringPin(manifest,path,classRow?.allowed_blob_sha??classPrior),path);
           }
-          for(const row of require('./contracts/repository-simplification-decisions.json').cognitive_utility_source_transitions.files)a.equal(cp.execFileSync('git',['rev-parse',u.base+':'+row.path],{encoding:'utf8'}).trim(),row.previous_active_blob_sha,row.path);
+          for(const row of manifest.cognitive_utility_source_transitions.files)a.equal(cp.execFileSync('git',['rev-parse',u.base+':'+row.path],{encoding:'utf8'}).trim(),row.previous_active_blob_sha,row.path);
           a.match(require('node:fs').readFileSync('project/INSTALL_SESSION_CHAT.md','utf8'),/IKANT_COGNITIVE_UTILITY_MODE=ON/);
           a.equal(u.archive.head,'30b8dd6115ca59007fe7a862627d22f8c5b7dac2');a.equal(u.archive.tree,'8a34512c0e0dd7964a7b6f7a347ddbe7943ba17c');a.equal(u.archive.ref,'refs/heads/archive/bounded-cognitive-utility-pr90');
           a.equal(cp.execFileSync('git',['rev-parse',c.base+':src/core.mjs'],{encoding:'utf8'}).trim(),c.predecessor.core_blob);

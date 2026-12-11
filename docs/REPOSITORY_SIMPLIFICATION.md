@@ -37,7 +37,7 @@ runtime witness. Implementation does not certify G7/G8 until actual checks run.
 ## One program for every identified finding
 
 The machine-readable [315-object decision matrix](../contracts/repository-simplification-decisions.json)
-assigns a **disposition to every baseline path** and includes consumer count,
+recovers the original immutable matrix from the pinned main Git blob via `loadSourceManifest()` in `scripts/recurrent-integral-completion.mjs`; the active JSON stores the source coordinate and successor delta, not a duplicate historical matrix. The recovered matrix assigns a **disposition to every baseline path** and includes consumer count,
 original SHA, suggested business name and a blocking reason. This register
 summarizes the decisions; it does not duplicate the original source objects.
 

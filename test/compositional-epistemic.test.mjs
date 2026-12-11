@@ -3,8 +3,8 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {execFileSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
-import {roots,reference} from '../research/compositional-epistemic-oracle.mjs';
-import {compileModel,flatModel} from '../research/compositional-epistemic.mjs';
+import {roots,reference} from './fixtures/compositional-epistemic/compositional-epistemic-oracle.mjs';
+import {compileModel,flatModel} from './fixtures/compositional-epistemic/compositional-epistemic.mjs';
 import {cognitiveTurn,verifyLocalTurnReceipt} from '../src/core.mjs';
 const base='671c50d1e2923a843f75e9cf8b5b8ccd6eca324c',freeze='eee6b808ebe7676ad1698a76a0617173e540122c';
 const git=(...args)=>execFileSync('git',args,{encoding:'utf8'}).trim();
@@ -12,7 +12,7 @@ const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
 const contract=JSON.parse(readFileSync('contracts/compositional-epistemic.json','utf8'));
 test('Integrated freeze and minimality',()=>{
  const pins={'contracts/compositional-epistemic.json':'5977947340d0403ab6084d0eed39468bd5ecbf59','research/compositional-epistemic-oracle.mjs':'e27e68dec3dddaffb13a871bd9c311e69e7c75ca'};
- for(const [p,sha] of Object.entries(pins)){assert.equal(git('hash-object',p),sha);assert.equal(git('rev-parse',freeze+':'+p),sha);}
+ for(const [p,sha] of Object.entries(pins)){const live=p.startsWith('research/')?p.replace('research/','test/fixtures/compositional-epistemic/'):p;assert.equal(git('hash-object',live),sha);assert.equal(git('rev-parse',freeze+':'+p),sha);}
  assert.equal(git('rev-parse',base+'^{tree}'),contract.base_tree);
  assert.equal(git('diff','--name-only',base,'16cdf7e21b32972fab172f96560a983e16d544b9','--','src','project','ontology.json','package.json','package-lock.json','scripts/build-session-handoff.mjs'),'');
  assert.equal(contract.archive.head,'23b59a1d8d825f481c1d819b67d7e222f9befa05');

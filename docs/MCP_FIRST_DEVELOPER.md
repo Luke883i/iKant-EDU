@@ -16,9 +16,6 @@ Requires Node.js **22.13+** (CI/source pin: [`.node-version`](../.node-version),
 
 ```sh
 npm ci
-node --test test/mcp-release-gate.test.mjs
-npm run atlas:check
-node scripts/mcp-release-audit.mjs --check
 npm run demo
 ```
 
@@ -29,6 +26,46 @@ The MCP stdio transport is started via `npm run mcp`. It reads JSON-RPC lines on
 ```
 
 The `reader_html` field is **optional operator opt-in** using `IKANT_SESSION_READER_HTML=1 node src/session-chat.mjs`; it is not installed in ChatGPT. The ordinary result includes an accepted answer and local receipt. `ESITO | A | B | PROVA | EDGE | NEXT` are a presentation contract; `A` must not be populated from an unverified Host guess.
+
+## Repository map
+
+The root separates the running product from the workshop that maintains and qualifies it. Open only the relevant owner; the size of the test or contract inventory does not imply a second runtime. Each row explains why the object remains and what to do with it. The list describes tracked root items, not ignored local state or the Git database.
+
+| Root item | Why it exists | How to use it |
+| --- | --- | --- |
+| [`src/`](../src/) | The single cognitive software and access adapters; includes research comparators excluded from K1 | Start with the owner map below; run the affected native oracle. |
+| [`ontology.json`](../ontology.json) | Functional constitution and authority boundaries | Read before changing cognition, state or permission; do not treat it as an approval. |
+| [`project/`](../project/) | ChatGPT Project instructions, installation and presentation | Follow INSTALL_SESSION_CHAT; verify actual Host installation separately. |
+| [`integrations/`](../integrations/) | Optional MCP client/plugin configuration | Use only for the selected client; not a second core. |
+| [`assets/`](../assets/) | Branding and presentation/export resources | Preserve consumers and verify real delivery; do not move by appearance. |
+| [`contracts/`](../contracts/) | Current and historical machine-readable engineering obligations | Read the affected contract and its native consumer; canonical roadmap owns current development order. |
+| [`docs/`](../docs/) | Human reference, generated views and runbooks | Start with INDEX and this guide, not every specialist dossier. |
+| [`scripts/`](../scripts/) | Build, audit, recovery, scientific and mutation tools | Run only the purpose-specific command from a complete checkout. |
+| [`test/`](../test/) | Native positive and negative oracles, including historical replay and experimental fixtures | Start with an affected test; full suite remains a gate. |
+| [`checks/`](../checks/) | Specialist independent corpora and controls with existing path consumers | Follow the named study or CI step; separate from the default test glob. |
+| [`archive/`](../archive/) | Scientific memory and superseded contracts/tools, some needed by historical replay | Use archived documents and exact Git ancestry; not ordinary cognitive input. [Research memory](../archive/research/README.md) is a historical report recovered from PR131; named external archive originals remain unverified. |
+| [`.github/`](../.github/) | GitHub Actions workflow definitions | Use the matching workflow file and actual Actions results. |
+| [`.codex/`](../.codex/) | Optional coding-agent WorkOS MCP configuration | Only the authorized agent/identity setup uses it; no implicit grant. |
+| [`README.md`](../README.md) | Human landing page | Start here; select product use, maintenance or evidence. |
+| [`AGENTS.md`](../AGENTS.md) | Raccordo con CORA: agent governance and reconciliation | Before editing, pin BASE/HEAD, derive obligations and replay evidence. |
+| [`package.json`](../package.json) | Node entry points and maintenance commands | Use npm run to choose a command; runtime archives do not include every maintenance input. |
+| [`package-lock.json`](../package-lock.json) | Reproducible dependency resolution | Use npm ci in the matching authorized checkout. |
+| [`.node-version`](../.node-version) | Runner version pin | Match the CI version before qualifying a successor. |
+| [`render.yaml`](../render.yaml) | Conditional hosting blueprint | Read the sealed staging runbook; this file is not a deployment authorization. |
+| [`.gitignore`](../.gitignore) | Excludes local state, credentials and generated output from Git | Keep secrets and temporary artifacts outside commits. |
+
+## Verification by purpose
+
+| Purpose | Command | Boundary |
+| --- | --- | --- |
+| First local smoke | `npm run demo` | Not a deployment or external evaluation. |
+| Selected current runtime | `npm run test:current` | A scoped fast feedback suite; not complete coverage. |
+| Historical source and research replay | `npm run test:history` | Authentic Git ancestry and the declared history inputs. |
+| Full native gate | `npm test` | Complete checkout; all default native tests remain required. |
+| Physical falsification | `npm run falsify` | Complete checkout; inspect the named negative oracles. |
+| Reference and release integrity | `npm run atlas:check`, `node --test test/mcp-release-gate.test.mjs`, `node scripts/mcp-release-audit.mjs --check` | Source and local runtime evidence, not release authority. |
+
+Historical experiments and the pinned pre-PR65 migration aid are in [`archive/legacy/research/`](../archive/legacy/research/); the current test glob still executes their retained oracles. Do not run that migration aid on current main. Archived documents may cite original Git paths. The composition models now live in `test/fixtures/compositional-epistemic/`; historical paths remain in Git evidence, not in the active root. The historical source manifest is recovered from its exact pinned Git blob, not copied into a second active register. Missing history fails closed; ordinary runtime does not read it. The current and history commands are subsets, not independent votes and not substitutes for the full gate. Run the affected tests first, then the full required checks before review.
 
 ## What to change and who owns it
 

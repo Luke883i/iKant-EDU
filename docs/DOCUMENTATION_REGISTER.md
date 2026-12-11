@@ -86,6 +86,8 @@
 
 - [docs/REPOSITORY_SIMPLIFICATION.md](REPOSITORY_SIMPLIFICATION.md) — current source decision ledger for archival, naming, simplification and external blockers; subordinate to roadmap.
 
+- [archive/research/README.md](../archive/research/README.md) — Non-authoritative research memory transcribed from PR131; original archives are not verified by this successor.
+
 ## Evidence and maintenance
 
 The registry checks **enumeration and local path resolution**, not the trustworthiness of the documents. Add a row whenever a new Markdown file appears, keep one canonical owner per concern, label historical/generated material and keep the reader path short. `npm test` includes the source-physical register omission, duplication and broken-target falsifiers. An external ChatGPT UX check, an OAuth grant or a signed Render deployment must be witnessed independently and can never be inferred from this inventory.

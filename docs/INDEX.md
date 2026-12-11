@@ -19,7 +19,7 @@ This index uses the four [Diátaxis](https://diataxis.fr/start-here/) needs—**
 
 ## Roadmap unica — sola sequenza operativa
 
-- [Roadmap unica generata, fasi F00–F08 e gate indipendenti](ROADMAP.md) — [fonte normativa](../contracts/canonical-roadmap.json); R10/M1/M2 sono dossier storici, non roadmap attive concorrenti.
+- [Roadmap ingegneristica unica, obblighi storici e gate indipendenti](ROADMAP.md) — [fonte normativa](../contracts/canonical-roadmap.json); R10/M1/M2 sono dossier storici, non roadmap attive concorrenti.
 
 - [Assorbimento semantico AUDIT4, 42 DoD / 39 finding, sette riallocazioni](AUDIT4_ABSORPTION.md) — inventario storico e gap subordinati al [contratto canonico](../contracts/canonical-roadmap.json).
 

@@ -3021,7 +3021,7 @@
         "rule": "Do not mark historical leaves PASS or advance acceptance by declaration. A safe, non-destructive consumer audit may be prepared without exhaustive historical coverage. Merge and 6.B require independent review of actual native results."
       },
       "active_route": {
-        "schema": "ikant-operational-phase-route/1",
+        "schema": "ikant-operational-phase-route/2",
         "scope": "DEVELOPMENT_GOVERNANCE_ONLY",
         "authority": 0,
         "base": "c6c56fdc6ba239c96f1c33f10703f6506ef529ad",
@@ -3222,7 +3222,55 @@
           "feasible": 15,
           "selected": "A04-N01",
           "scope": "DESIGN_MODEL_NOT_NATIVE_PROOF"
-        }
+        },
+        "engineering": [
+          {
+            "id": "ENGINEERING",
+            "title": "Operational sufficiency of product, software and repository",
+            "needs": [],
+            "status": "OPEN",
+            "covers": [
+              "F00",
+              "F01",
+              "F02",
+              "F03",
+              "F04",
+              "F05",
+              "F06",
+              "K0"
+            ],
+            "exit": "Preserve qualified behavior and historical obligations; justify active objects, root, owners, documentation and maintenance paths."
+          },
+          {
+            "id": "VERIFY",
+            "title": "Reproducible successor and independent review",
+            "needs": [
+              "ENGINEERING"
+            ],
+            "status": "OPEN",
+            "covers": [
+              "F07",
+              "K1",
+              "K2",
+              "K5"
+            ],
+            "exit": "Run native full and negative oracles, exact-head CI and rollback; independent review and benefit remain separate external gates."
+          },
+          {
+            "id": "OPERATE",
+            "title": "Authorized product operation and delivery",
+            "needs": [
+              "VERIFY"
+            ],
+            "status": "BLOCKED_EXTERNAL",
+            "covers": [
+              "F08",
+              "K3",
+              "K4"
+            ],
+            "exit": "Only separately authorized deployment, real identity and delivery, independent acceptance and ongoing maintenance."
+          }
+        ]
       }
     }
   }

@@ -1,70 +1,185 @@
 {
   "schema": "ikant-roadmap-reconciliation/1",
-  "base_head": "e3ccecaeaff898038b86e8e1bad54494a9c4cc21",
+  "base_head": "1ece6d3147c53e83e62b5e3df3d4cb603597f0b6",
   "benchmark_blob": "1b85f2084a78ff4e7caa8848ac7d75aa8e521314",
-  "candidate_blob": "1b85f2084a78ff4e7caa8848ac7d75aa8e521314",
+  "candidate_blob": "7fb4db69e03fce5749ff1e3f48fc9a3d94bc8a5f",
   "source_status": "SESSION_PROPOSAL_REPORTED",
-  "origin": "User-authorized F05 hardening after authentic PR129 merge. Closure requires all inherited AND obligations; no historical or external gate waived.",
+  "origin": "Operator requested operationally sufficient product, software and repository, preserving evidence and delivering one qualified PR; lab 4 groups that work into three canonical objectives.",
   "authority": "PROPOSAL_ONLY_NO_APPROVAL",
   "relay": "REQUIRED_NOT_ATTESTED",
-  "selected": "F05 bounded deduction hardening and exact ordered method continuity",
-  "next_action": "Qualify exact final PR130 CI and request owner review of scoped development stop; carry all canonical residuals unchanged and allow only read-only F06 preparation.",
+  "selected": "ENGINEERING",
+  "next_action": "Finish integrated native checks, publish exact verified tree from authentic main with no missing historical reference, and qualify remote CI.",
   "session": {
-    "global": [],
+    "global": [
+      {
+        "id": "K0",
+        "status": "PASS_SCOPED"
+      },
+      {
+        "id": "K1",
+        "status": "OPEN"
+      },
+      {
+        "id": "K2",
+        "status": "BLOCKED_EXTERNAL"
+      },
+      {
+        "id": "K3",
+        "status": "NOT_DEPLOYED"
+      },
+      {
+        "id": "K4",
+        "status": "NOT_CONNECTED"
+      },
+      {
+        "id": "K5",
+        "status": "BLOCKED_EXTERNAL"
+      }
+    ],
     "reticulum": [
       {
         "id": "GLOBAL_STOP",
         "first": "K1.REVIEW"
+      },
+      {
+        "id": "TYPED_AND",
+        "closure": "Preserve all inherited noncompensable obligations; no promotion."
       }
     ],
     "local": [
       {
-        "id": "F04",
-        "status": "MERGED_PASS_SCOPED"
+        "id": "ENGINEERING",
+        "title": "Operational sufficiency of product, software and repository",
+        "needs": [],
+        "status": "OPEN",
+        "covers": [
+          "F00",
+          "F01",
+          "F02",
+          "F03",
+          "F04",
+          "F05",
+          "F06",
+          "K0"
+        ],
+        "exit": "Preserve qualified behavior and historical obligations; justify active objects, root, owners, documentation and maintenance paths."
       },
       {
-        "id": "F05",
-        "status": "OPEN"
+        "id": "VERIFY",
+        "title": "Reproducible successor and independent review",
+        "needs": [
+          "ENGINEERING"
+        ],
+        "status": "OPEN",
+        "covers": [
+          "F07",
+          "K1",
+          "K2",
+          "K5"
+        ],
+        "exit": "Run native full and negative oracles, exact-head CI and rollback; independent review and benefit remain separate external gates."
       },
       {
-        "id": "F06",
-        "status": "OPEN"
-      },
-      {
-        "id": "F07",
-        "status": "BLOCKED_EXTERNAL"
-      },
-      {
-        "id": "F08",
-        "status": "BLOCKED_EXTERNAL"
+        "id": "OPERATE",
+        "title": "Authorized product operation and delivery",
+        "needs": [
+          "VERIFY"
+        ],
+        "status": "BLOCKED_EXTERNAL",
+        "covers": [
+          "F08",
+          "K3",
+          "K4"
+        ],
+        "exit": "Only separately authorized deployment, real identity and delivery, independent acceptance and ongoing maintenance."
       }
     ]
   },
   "report": {
     "base_gaps": [
       {
-        "id": "REPO_ONLY:GLOBAL:K0",
-        "fields": []
+        "id": "DIFF:GLOBAL:K0",
+        "fields": [
+          "covers",
+          "needs",
+          "negative",
+          "oracle",
+          "owner",
+          "positive",
+          "rollback",
+          "scope",
+          "title"
+        ]
       },
       {
-        "id": "REPO_ONLY:GLOBAL:K1",
-        "fields": []
+        "id": "DIFF:GLOBAL:K1",
+        "fields": [
+          "covers",
+          "needs",
+          "negative",
+          "oracle",
+          "owner",
+          "positive",
+          "rollback",
+          "scope",
+          "title"
+        ]
       },
       {
-        "id": "REPO_ONLY:GLOBAL:K2",
-        "fields": []
+        "id": "DIFF:GLOBAL:K2",
+        "fields": [
+          "covers",
+          "needs",
+          "negative",
+          "oracle",
+          "owner",
+          "positive",
+          "rollback",
+          "scope",
+          "title"
+        ]
       },
       {
-        "id": "REPO_ONLY:GLOBAL:K3",
-        "fields": []
+        "id": "DIFF:GLOBAL:K3",
+        "fields": [
+          "covers",
+          "needs",
+          "negative",
+          "oracle",
+          "owner",
+          "positive",
+          "rollback",
+          "scope",
+          "title"
+        ]
       },
       {
-        "id": "REPO_ONLY:GLOBAL:K4",
-        "fields": []
+        "id": "DIFF:GLOBAL:K4",
+        "fields": [
+          "covers",
+          "needs",
+          "negative",
+          "oracle",
+          "owner",
+          "positive",
+          "rollback",
+          "scope",
+          "title"
+        ]
       },
       {
-        "id": "REPO_ONLY:GLOBAL:K5",
-        "fields": []
+        "id": "DIFF:GLOBAL:K5",
+        "fields": [
+          "covers",
+          "needs",
+          "negative",
+          "oracle",
+          "owner",
+          "positive",
+          "rollback",
+          "scope",
+          "title"
+        ]
       },
       {
         "id": "REPO_ONLY:RETICULUM:AUDIT4",
@@ -94,7 +209,14 @@
         "fields": []
       },
       {
-        "id": "REPO_ONLY:RETICULUM:TYPED_AND",
+        "id": "DIFF:RETICULUM:TYPED_AND",
+        "fields": [
+          "closure",
+          "ids"
+        ]
+      },
+      {
+        "id": "SESSION_ONLY:LOCAL:ENGINEERING",
         "fields": []
       },
       {
@@ -114,76 +236,118 @@
         "fields": []
       },
       {
-        "id": "DIFF:LOCAL:F04",
-        "fields": [
-          "closure",
-          "covers",
-          "exit",
-          "needs",
-          "title"
-        ]
+        "id": "REPO_ONLY:LOCAL:F04",
+        "fields": []
       },
       {
-        "id": "DIFF:LOCAL:F05",
-        "fields": [
-          "covers",
-          "exit",
-          "needs",
-          "title"
-        ]
+        "id": "REPO_ONLY:LOCAL:F05",
+        "fields": []
       },
       {
-        "id": "DIFF:LOCAL:F06",
-        "fields": [
-          "covers",
-          "exit",
-          "needs",
-          "title"
-        ]
+        "id": "REPO_ONLY:LOCAL:F06",
+        "fields": []
       },
       {
-        "id": "DIFF:LOCAL:F07",
-        "fields": [
-          "covers",
-          "exit",
-          "needs",
-          "title"
-        ]
+        "id": "REPO_ONLY:LOCAL:F07",
+        "fields": []
       },
       {
-        "id": "DIFF:LOCAL:F08",
-        "fields": [
-          "covers",
-          "exit",
-          "needs",
-          "title"
-        ]
+        "id": "REPO_ONLY:LOCAL:F08",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:LOCAL:OPERATE",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:LOCAL:VERIFY",
+        "fields": []
       }
     ],
     "candidate_gaps": [
       {
-        "id": "REPO_ONLY:GLOBAL:K0",
-        "fields": []
+        "id": "DIFF:GLOBAL:K0",
+        "fields": [
+          "covers",
+          "needs",
+          "negative",
+          "oracle",
+          "owner",
+          "positive",
+          "rollback",
+          "scope",
+          "title"
+        ]
       },
       {
-        "id": "REPO_ONLY:GLOBAL:K1",
-        "fields": []
+        "id": "DIFF:GLOBAL:K1",
+        "fields": [
+          "covers",
+          "needs",
+          "negative",
+          "oracle",
+          "owner",
+          "positive",
+          "rollback",
+          "scope",
+          "title"
+        ]
       },
       {
-        "id": "REPO_ONLY:GLOBAL:K2",
-        "fields": []
+        "id": "DIFF:GLOBAL:K2",
+        "fields": [
+          "covers",
+          "needs",
+          "negative",
+          "oracle",
+          "owner",
+          "positive",
+          "rollback",
+          "scope",
+          "title"
+        ]
       },
       {
-        "id": "REPO_ONLY:GLOBAL:K3",
-        "fields": []
+        "id": "DIFF:GLOBAL:K3",
+        "fields": [
+          "covers",
+          "needs",
+          "negative",
+          "oracle",
+          "owner",
+          "positive",
+          "rollback",
+          "scope",
+          "title"
+        ]
       },
       {
-        "id": "REPO_ONLY:GLOBAL:K4",
-        "fields": []
+        "id": "DIFF:GLOBAL:K4",
+        "fields": [
+          "covers",
+          "needs",
+          "negative",
+          "oracle",
+          "owner",
+          "positive",
+          "rollback",
+          "scope",
+          "title"
+        ]
       },
       {
-        "id": "REPO_ONLY:GLOBAL:K5",
-        "fields": []
+        "id": "DIFF:GLOBAL:K5",
+        "fields": [
+          "covers",
+          "needs",
+          "negative",
+          "oracle",
+          "owner",
+          "positive",
+          "rollback",
+          "scope",
+          "title"
+        ]
       },
       {
         "id": "REPO_ONLY:RETICULUM:AUDIT4",
@@ -201,6 +365,10 @@
         ]
       },
       {
+        "id": "REPO_ONLY:RETICULUM:HISTORICAL_F_PHASES",
+        "fields": []
+      },
+      {
         "id": "REPO_ONLY:RETICULUM:LOCAL_DEFERRED",
         "fields": []
       },
@@ -213,364 +381,188 @@
         "fields": []
       },
       {
-        "id": "REPO_ONLY:RETICULUM:TYPED_AND",
-        "fields": []
-      },
-      {
-        "id": "REPO_ONLY:LOCAL:F00",
-        "fields": []
-      },
-      {
-        "id": "REPO_ONLY:LOCAL:F01",
-        "fields": []
-      },
-      {
-        "id": "REPO_ONLY:LOCAL:F02",
-        "fields": []
-      },
-      {
-        "id": "REPO_ONLY:LOCAL:F03",
-        "fields": []
-      },
-      {
-        "id": "DIFF:LOCAL:F04",
+        "id": "DIFF:RETICULUM:TYPED_AND",
         "fields": [
           "closure",
-          "covers",
-          "exit",
-          "needs",
-          "title"
-        ]
-      },
-      {
-        "id": "DIFF:LOCAL:F05",
-        "fields": [
-          "covers",
-          "exit",
-          "needs",
-          "title"
-        ]
-      },
-      {
-        "id": "DIFF:LOCAL:F06",
-        "fields": [
-          "covers",
-          "exit",
-          "needs",
-          "title"
-        ]
-      },
-      {
-        "id": "DIFF:LOCAL:F07",
-        "fields": [
-          "covers",
-          "exit",
-          "needs",
-          "title"
-        ]
-      },
-      {
-        "id": "DIFF:LOCAL:F08",
-        "fields": [
-          "covers",
-          "exit",
-          "needs",
-          "title"
+          "ids"
         ]
       }
     ],
-    "source_changes": []
+    "source_changes": [
+      "$.roadmap_alignment.convergence.active_route.engineering",
+      "$.roadmap_alignment.convergence.active_route.schema"
+    ]
   },
   "dispositions": [
     {
-      "id": "DIFF:LOCAL:F04",
+      "id": "DIFF:GLOBAL:K0",
       "action": "KEEP_GAP",
-      "reason": "The session proposal is partial; canonical obligations remain unchanged until qualified evidence.",
-      "evidence": "Exact merged PR129 and bounded native semantic laboratory."
+      "reason": "Preserve explicit inherited qualification and unresolved external evidence; do not infer closure from structural reconciliation.",
+      "evidence": "Native roadmap selector, frozen witness and physical route falsifiers"
     },
     {
-      "id": "DIFF:LOCAL:F05",
+      "id": "DIFF:GLOBAL:K1",
       "action": "KEEP_GAP",
-      "reason": "The session proposal is partial; canonical obligations remain unchanged until qualified evidence.",
-      "evidence": "Exact merged PR129 and bounded native semantic laboratory."
+      "reason": "Preserve explicit inherited qualification and unresolved external evidence; do not infer closure from structural reconciliation.",
+      "evidence": "Native roadmap selector, frozen witness and physical route falsifiers"
     },
     {
-      "id": "DIFF:LOCAL:F06",
+      "id": "DIFF:GLOBAL:K2",
       "action": "KEEP_GAP",
-      "reason": "The session proposal is partial; canonical obligations remain unchanged until qualified evidence.",
-      "evidence": "Exact merged PR129 and bounded native semantic laboratory."
+      "reason": "Preserve explicit inherited qualification and unresolved external evidence; do not infer closure from structural reconciliation.",
+      "evidence": "Native roadmap selector, frozen witness and physical route falsifiers"
     },
     {
-      "id": "DIFF:LOCAL:F07",
+      "id": "DIFF:GLOBAL:K3",
       "action": "KEEP_GAP",
-      "reason": "The session proposal is partial; canonical obligations remain unchanged until qualified evidence.",
-      "evidence": "Exact merged PR129 and bounded native semantic laboratory."
+      "reason": "Preserve explicit inherited qualification and unresolved external evidence; do not infer closure from structural reconciliation.",
+      "evidence": "Native roadmap selector, frozen witness and physical route falsifiers"
     },
     {
-      "id": "DIFF:LOCAL:F08",
+      "id": "DIFF:GLOBAL:K4",
       "action": "KEEP_GAP",
-      "reason": "The session proposal is partial; canonical obligations remain unchanged until qualified evidence.",
-      "evidence": "Exact merged PR129 and bounded native semantic laboratory."
+      "reason": "Preserve explicit inherited qualification and unresolved external evidence; do not infer closure from structural reconciliation.",
+      "evidence": "Native roadmap selector, frozen witness and physical route falsifiers"
+    },
+    {
+      "id": "DIFF:GLOBAL:K5",
+      "action": "KEEP_GAP",
+      "reason": "Preserve explicit inherited qualification and unresolved external evidence; do not infer closure from structural reconciliation.",
+      "evidence": "Native roadmap selector, frozen witness and physical route falsifiers"
     },
     {
       "id": "DIFF:RETICULUM:GLOBAL_STOP",
       "action": "KEEP_GAP",
-      "reason": "The session proposal is partial; canonical obligations remain unchanged until qualified evidence.",
-      "evidence": "Exact merged PR129 and bounded native semantic laboratory."
+      "reason": "Preserve explicit inherited qualification and unresolved external evidence; do not infer closure from structural reconciliation.",
+      "evidence": "Native roadmap selector, frozen witness and physical route falsifiers"
     },
     {
-      "id": "REPO_ONLY:GLOBAL:K0",
+      "id": "DIFF:RETICULUM:TYPED_AND",
       "action": "KEEP_GAP",
-      "reason": "The session proposal is partial; canonical obligations remain unchanged until qualified evidence.",
-      "evidence": "Exact merged PR129 and bounded native semantic laboratory."
-    },
-    {
-      "id": "REPO_ONLY:GLOBAL:K1",
-      "action": "KEEP_GAP",
-      "reason": "The session proposal is partial; canonical obligations remain unchanged until qualified evidence.",
-      "evidence": "Exact merged PR129 and bounded native semantic laboratory."
-    },
-    {
-      "id": "REPO_ONLY:GLOBAL:K2",
-      "action": "KEEP_GAP",
-      "reason": "The session proposal is partial; canonical obligations remain unchanged until qualified evidence.",
-      "evidence": "Exact merged PR129 and bounded native semantic laboratory."
-    },
-    {
-      "id": "REPO_ONLY:GLOBAL:K3",
-      "action": "KEEP_GAP",
-      "reason": "The session proposal is partial; canonical obligations remain unchanged until qualified evidence.",
-      "evidence": "Exact merged PR129 and bounded native semantic laboratory."
-    },
-    {
-      "id": "REPO_ONLY:GLOBAL:K4",
-      "action": "KEEP_GAP",
-      "reason": "The session proposal is partial; canonical obligations remain unchanged until qualified evidence.",
-      "evidence": "Exact merged PR129 and bounded native semantic laboratory."
-    },
-    {
-      "id": "REPO_ONLY:GLOBAL:K5",
-      "action": "KEEP_GAP",
-      "reason": "The session proposal is partial; canonical obligations remain unchanged until qualified evidence.",
-      "evidence": "Exact merged PR129 and bounded native semantic laboratory."
+      "reason": "Preserve explicit inherited qualification and unresolved external evidence; do not infer closure from structural reconciliation.",
+      "evidence": "Native roadmap selector, frozen witness and physical route falsifiers"
     },
     {
       "id": "REPO_ONLY:LOCAL:F00",
-      "action": "KEEP_GAP",
-      "reason": "The session proposal is partial; canonical obligations remain unchanged until qualified evidence.",
-      "evidence": "Exact merged PR129 and bounded native semantic laboratory."
+      "action": "UPDATE_REPOSITORY",
+      "reason": "Replace historical F selection with the single grouped engineering route while preserving F/K obligations.",
+      "evidence": "Native roadmap selector, frozen witness and physical route falsifiers"
     },
     {
       "id": "REPO_ONLY:LOCAL:F01",
-      "action": "KEEP_GAP",
-      "reason": "The session proposal is partial; canonical obligations remain unchanged until qualified evidence.",
-      "evidence": "Exact merged PR129 and bounded native semantic laboratory."
+      "action": "UPDATE_REPOSITORY",
+      "reason": "Replace historical F selection with the single grouped engineering route while preserving F/K obligations.",
+      "evidence": "Native roadmap selector, frozen witness and physical route falsifiers"
     },
     {
       "id": "REPO_ONLY:LOCAL:F02",
-      "action": "KEEP_GAP",
-      "reason": "The session proposal is partial; canonical obligations remain unchanged until qualified evidence.",
-      "evidence": "Exact merged PR129 and bounded native semantic laboratory."
+      "action": "UPDATE_REPOSITORY",
+      "reason": "Replace historical F selection with the single grouped engineering route while preserving F/K obligations.",
+      "evidence": "Native roadmap selector, frozen witness and physical route falsifiers"
     },
     {
       "id": "REPO_ONLY:LOCAL:F03",
-      "action": "KEEP_GAP",
-      "reason": "The session proposal is partial; canonical obligations remain unchanged until qualified evidence.",
-      "evidence": "Exact merged PR129 and bounded native semantic laboratory."
+      "action": "UPDATE_REPOSITORY",
+      "reason": "Replace historical F selection with the single grouped engineering route while preserving F/K obligations.",
+      "evidence": "Native roadmap selector, frozen witness and physical route falsifiers"
+    },
+    {
+      "id": "REPO_ONLY:LOCAL:F04",
+      "action": "UPDATE_REPOSITORY",
+      "reason": "Replace historical F selection with the single grouped engineering route while preserving F/K obligations.",
+      "evidence": "Native roadmap selector, frozen witness and physical route falsifiers"
+    },
+    {
+      "id": "REPO_ONLY:LOCAL:F05",
+      "action": "UPDATE_REPOSITORY",
+      "reason": "Replace historical F selection with the single grouped engineering route while preserving F/K obligations.",
+      "evidence": "Native roadmap selector, frozen witness and physical route falsifiers"
+    },
+    {
+      "id": "REPO_ONLY:LOCAL:F06",
+      "action": "UPDATE_REPOSITORY",
+      "reason": "Replace historical F selection with the single grouped engineering route while preserving F/K obligations.",
+      "evidence": "Native roadmap selector, frozen witness and physical route falsifiers"
+    },
+    {
+      "id": "REPO_ONLY:LOCAL:F07",
+      "action": "UPDATE_REPOSITORY",
+      "reason": "Replace historical F selection with the single grouped engineering route while preserving F/K obligations.",
+      "evidence": "Native roadmap selector, frozen witness and physical route falsifiers"
+    },
+    {
+      "id": "REPO_ONLY:LOCAL:F08",
+      "action": "UPDATE_REPOSITORY",
+      "reason": "Replace historical F selection with the single grouped engineering route while preserving F/K obligations.",
+      "evidence": "Native roadmap selector, frozen witness and physical route falsifiers"
     },
     {
       "id": "REPO_ONLY:RETICULUM:AUDIT4",
       "action": "KEEP_GAP",
-      "reason": "The session proposal is partial; canonical obligations remain unchanged until qualified evidence.",
-      "evidence": "Exact merged PR129 and bounded native semantic laboratory."
+      "reason": "Preserve explicit inherited qualification and unresolved external evidence; do not infer closure from structural reconciliation.",
+      "evidence": "Native roadmap selector, frozen witness and physical route falsifiers"
     },
     {
       "id": "REPO_ONLY:RETICULUM:CONVERGENCE_DETAIL",
       "action": "KEEP_GAP",
-      "reason": "The session proposal is partial; canonical obligations remain unchanged until qualified evidence.",
-      "evidence": "Exact merged PR129 and bounded native semantic laboratory."
+      "reason": "Preserve explicit inherited qualification and unresolved external evidence; do not infer closure from structural reconciliation.",
+      "evidence": "Native roadmap selector, frozen witness and physical route falsifiers"
+    },
+    {
+      "id": "REPO_ONLY:RETICULUM:HISTORICAL_F_PHASES",
+      "action": "KEEP_GAP",
+      "reason": "Preserve explicit inherited qualification and unresolved external evidence; do not infer closure from structural reconciliation.",
+      "evidence": "Native roadmap selector, frozen witness and physical route falsifiers"
     },
     {
       "id": "REPO_ONLY:RETICULUM:LOCAL_DEFERRED",
       "action": "KEEP_GAP",
-      "reason": "The session proposal is partial; canonical obligations remain unchanged until qualified evidence.",
-      "evidence": "Exact merged PR129 and bounded native semantic laboratory."
+      "reason": "Preserve explicit inherited qualification and unresolved external evidence; do not infer closure from structural reconciliation.",
+      "evidence": "Native roadmap selector, frozen witness and physical route falsifiers"
     },
     {
       "id": "REPO_ONLY:RETICULUM:OPERATIONAL_ENTRY",
       "action": "KEEP_GAP",
-      "reason": "The session proposal is partial; canonical obligations remain unchanged until qualified evidence.",
-      "evidence": "Exact merged PR129 and bounded native semantic laboratory."
+      "reason": "Preserve explicit inherited qualification and unresolved external evidence; do not infer closure from structural reconciliation.",
+      "evidence": "Native roadmap selector, frozen witness and physical route falsifiers"
     },
     {
       "id": "REPO_ONLY:RETICULUM:SOURCE_ORACLES",
       "action": "KEEP_GAP",
-      "reason": "The session proposal is partial; canonical obligations remain unchanged until qualified evidence.",
-      "evidence": "Exact merged PR129 and bounded native semantic laboratory."
+      "reason": "Preserve explicit inherited qualification and unresolved external evidence; do not infer closure from structural reconciliation.",
+      "evidence": "Native roadmap selector, frozen witness and physical route falsifiers"
     },
     {
-      "id": "REPO_ONLY:RETICULUM:TYPED_AND",
-      "action": "KEEP_GAP",
-      "reason": "The session proposal is partial; canonical obligations remain unchanged until qualified evidence.",
-      "evidence": "Exact merged PR129 and bounded native semantic laboratory."
+      "id": "SESSION_ONLY:LOCAL:ENGINEERING",
+      "action": "UPDATE_REPOSITORY",
+      "reason": "Replace historical F selection with the single grouped engineering route while preserving F/K obligations.",
+      "evidence": "Native roadmap selector, frozen witness and physical route falsifiers"
+    },
+    {
+      "id": "SESSION_ONLY:LOCAL:OPERATE",
+      "action": "UPDATE_REPOSITORY",
+      "reason": "Replace historical F selection with the single grouped engineering route while preserving F/K obligations.",
+      "evidence": "Native roadmap selector, frozen witness and physical route falsifiers"
+    },
+    {
+      "id": "SESSION_ONLY:LOCAL:VERIFY",
+      "action": "UPDATE_REPOSITORY",
+      "reason": "Replace historical F selection with the single grouped engineering route while preserving F/K obligations.",
+      "evidence": "Native roadmap selector, frozen witness and physical route falsifiers"
     }
   ],
-  "source_decisions": [],
-  "convergence_trace": {
-    "schema": "ikant-roadmap-convergence-trace/1",
-    "base_head": "e3ccecaeaff898038b86e8e1bad54494a9c4cc21",
-    "previous_packet": "6ebce2426c2704577d660a4dcf4e240ea2474df8",
-    "before_next": "F05",
-    "after_next": "F05",
-    "decision": "KEEP",
-    "changes": [
-      {
-        "path": ".github/workflows/recurrent-integral.yml",
-        "before": "100644 blob ee8624caeac01d2c84980825948d42fb741c298d",
-        "after": "100644 blob 58cb9069d1a2db58a3bd8d7c6efb6645e494492e"
-      },
-      {
-        "path": "contracts/documentation-reader-dod.json",
-        "before": "100644 blob be356251d21f2f082d6fab8469dabc2db4145e3f",
-        "after": "100644 blob 061ac786f26c53f602c068bba1041e32c0a08294"
-      },
-      {
-        "path": "contracts/repository-simplification-decisions.json",
-        "before": "100644 blob 606b8b6f08c9101205acd7f66a353f30f5df91c8",
-        "after": "100644 blob cfd1e0cd6776a7f77fd9146ce04a44b982ee6ed4"
-      },
-      {
-        "path": "docs/COGNITIVE_RESPONSIBILITIES.md",
-        "before": "100644 blob 9a78d1dc8097a3b6d60af3151dc1e8b800ac6886",
-        "after": "100644 blob 844f3d55664579f83d674bc83fbd7dd8ba9dcd5e"
-      },
-      {
-        "path": "scripts/adaptive-local-adoption.mjs",
-        "before": "100644 blob 3ff1112a2d092c3d6ef0ebf3e5ab5b4c79e617f2",
-        "after": "100644 blob 657812f64b8705163b34583f11cf782db5d7543a"
-      },
-      {
-        "path": "scripts/adaptive-recurrent-learning.mjs",
-        "before": "100644 blob ceb9d1903da2089fe419cf825b765482614360a3",
-        "after": "100644 blob 799fb37c42e931765a865a518f6ddc0c4c2bd02c"
-      },
-      {
-        "path": "scripts/f05-contraction-baseline.mjs",
-        "before": null,
-        "after": "100644 blob b8340e0f0bbfae94cf3e419428e9ef10ae2dd399"
-      },
-      {
-        "path": "scripts/f05-longitudinal-lab.mjs",
-        "before": null,
-        "after": "100644 blob 16039a1927e334c21c314f934b44e265d5b87bf8"
-      },
-      {
-        "path": "scripts/semantic-method-campaign.mjs",
-        "before": null,
-        "after": "100644 blob fea291aebb33781d1439adbc2c8c61f8c8d8efaf"
-      },
-      {
-        "path": "src/cognitive-backlog.mjs",
-        "before": "100644 blob 44247eec4a1ec8a2348589119acc82c2bf1d9c32",
-        "after": "100644 blob 21bbe9ce692a40506ee317ca7f524ace6119ae8b"
-      },
-      {
-        "path": "src/faculties.mjs",
-        "before": "100644 blob 85e48418e2c87d88b1e7340f8a42ac9386ae9f65",
-        "after": "100644 blob bb1ffdef6d3c9709afda0e689bb9a823f8a6e070"
-      },
-      {
-        "path": "test/adaptive-recurrent-learning.test.mjs",
-        "before": "100644 blob 4996b101377bdce6a640bb6e892bf252bbe01523",
-        "after": "100644 blob 28c398cf40b6a9b0ede9eb8fa088728b9f8f20e0"
-      },
-      {
-        "path": "test/adaptive-strategy.test.mjs",
-        "before": "100644 blob 506457dc092218e6deb94b694ff5c7da02bc48a4",
-        "after": "100644 blob 98fab05f835066d44dea49b790ed96360895e66e"
-      },
-      {
-        "path": "test/adaptive-utility-measurement.test.mjs",
-        "before": "100644 blob facd213bd194e1ffb144bc53ebc5855789be6cb7",
-        "after": "100644 blob a040f3464eb36581782f7bc8bfc90e933edc84fd"
-      },
-      {
-        "path": "test/constitutional-integrity.test.mjs",
-        "before": "100644 blob 9a2778fd9fa10f5f68bde9ea806080a9657f0ee8",
-        "after": "100644 blob 6aa99db437fd4552ae9320df22df514d2fa75778"
-      },
-      {
-        "path": "test/f05-longitudinal-lab.test.mjs",
-        "before": null,
-        "after": "100644 blob 803479fabb9ef5c9857e012279ed6be6d65904c6"
-      },
-      {
-        "path": "test/falsify.mjs",
-        "before": "100644 blob 0539f1ad104127de1a35bc4c1296c19f3e6d7d3d",
-        "after": "100644 blob 2b14d88e1213642e1236996f47b07b85668238a1"
-      },
-      {
-        "path": "test/functional-access.test.mjs",
-        "before": "100644 blob e7548c0014165305213e97c34ae6db17c8ddc28d",
-        "after": "100644 blob f35d97c0f8eb96f595fbda8e2d9a0c83307c17ff"
-      },
-      {
-        "path": "test/repository-simplification-contract.test.mjs",
-        "before": "100644 blob 95bc7a007a22f6309aaf4e10380b49e51384cd85",
-        "after": "100644 blob 0210cdb4fe1c68c6afd8e80e831dfe7f141b5b36"
-      },
-      {
-        "path": "test/surface-unification.test.mjs",
-        "before": "100644 blob 848e7572e44ede3e171140346ae3bd7773f21f28",
-        "after": "100644 blob a04527cf293f0061f3cf257ce4341ec10df7ff66"
-      }
-    ],
-    "intent": "Hardening after merged PR129: eliminate concrete class-identity false support, preserve native consumer and epoch continuity, and retain every F05 AND.",
-    "before_assessment": "Merged PR129 exact candidate all 21 workflows succeeded. Native 10M campaign exposed 400000 false deductions in two templates and two defects of the arithmetic generator.",
-    "after_assessment": "Corrected generator and bounded class owner: 10M scoped primitive matches; actual turn and physical class oracles pass locally; exact predecessor runtime byte fixture migrates credit/veto. Full authentic checkout CI, causal history, net adaptive benefit and whole-pipeline cost remain open. Follow-on: 10,000,000 native procedural transitions and 1,000,000 shifted holdout transitions with zero mirror divergences, each followed by 84 native receipt-verified turns on two repeated semantic contexts. Simulated loss at verification cost .4: latent-context native .35705 vs best unconditional fixed .4; shifted holdout .374447 vs fixed .4 and simpler history mean .33122. Stable, drift and corrupted feedback counterexamples retained. No actual provider verification or independent truth/cost measurement. Frozen 80 typed-graph matched pairs (160 turns): 48 exact answers survive utility OFF, 32 lose required proof, all state digests equal; two physical lesions fail, neutral passes, reproducible output digest da108e0519a1b5c27d3dcb6efdea719a819e3b1fe59cf384d9705b40d3919104. Native quick and frozen-oracle tests pass in exact selected-source fixture, authentic CI pending. No global contraction or F05 closure. User-authorized engineering stop candidate: finite scoped delivery DoD and eleven exact canonical residual dispositions, no full F05 acceptance or deletion. Previous 19/21 workflow result failed solely the stale census; authentic recomputation bound in prior commit. Native 2/2 lab tests replayed on verified selected source; new stop contract rejects false closure, stale pins, hidden residuals and authority. Exact final CI and owner review still required. Exact new test blob 803479fabb9ef5c9857e012279ed6be6d65904c6 replayed locally: 3/3 native tests pass, fifteen record lesions rejected and neutral preserved. Local fixture uses the exact canonical blob and a reconstructed projection of the stop record, not full authentic Git checkout. Authentic architecture recomputation in run 48370281965 yields 513 files, 4376 edges, 57 unresolved dynamic dependencies. Final voting CI remains required.",
-    "next_action": "Qualify exact final PR130 CI and request owner review of scoped development stop; carry all canonical residuals unchanged and allow only read-only F06 preparation.",
-    "rollback": "Revert exact source transition as a unit; quiesce local workers and restore only a matching checkpoint without reinstating revoked grants.",
-    "falsifiers": [
-      {
-        "hypothesis": "Bare class stem equality is enough to justify an asserted deduction.",
-        "counterexample": "Porti versus porta and porte versus porto are different classes; the old native method issued false support.",
-        "oracle": "test/constitutional-integrity.test.mjs; scripts/semantic-method-campaign.mjs",
-        "status": "REFUTED"
-      },
-      {
-        "hypothesis": "A successor may reuse prior positive qualification or migrate a method epoch out of order.",
-        "counterexample": "Actual predecessor checkpoint with nonempty positive credit and veto; wrong digest, stale grant, duplicate and reversed event fail closed.",
-        "oracle": "test/adaptive-recurrent-learning.test.mjs",
-        "status": "REFUTED"
-      },
-      {
-        "hypothesis": "Passing parameterized primitives establishes F05 closure and whole cognitive superiority.",
-        "counterexample": "Inherited fixed policy 6/6 vs recurrent 5/6 and unqualified external cost; causal historical coverage remains incomplete.",
-        "oracle": "test/adaptive-recurrent-learning.test.mjs and contracts/canonical-roadmap.json",
-        "status": "REFUTED"
-      },
-      {
-        "hypothesis": "Accumulated attributed procedural feedback universally dominates fixed checking and simpler history-aware strategies.",
-        "counterexample": "10M native update and caution transitions with simulated verification loss and 1M shifted holdout: contextual benefit at cost .4 is conditional; drift and corrupted feedback defeat it; simple smoothed frequency outperforms native in latent holdout. Same-history native turn notes disappear on learning ablation. No evidence that requesting recheck actually corrects errors.",
-        "oracle": "scripts/f05-longitudinal-lab.mjs; test/f05-longitudinal-lab.test.mjs",
-        "status": "REFUTED"
-      },
-      {
-        "hypothesis": "Utility can be disabled globally without losing epistemic duties.",
-        "counterexample": "80 paired typed graph cases, state digest parity in all, exact answer parity 48, 32 required residual proofs lost with utility OFF. Physical proof suppression and model-scope lesions rejected; neutral preserves frozen digest.",
-        "oracle": "scripts/f05-contraction-baseline.mjs; test/f05-longitudinal-lab.test.mjs",
-        "status": "REFUTED"
-      },
-      {
-        "hypothesis": "An engineering development stop permits marking unresolved scientific obligations PASS or granting deletion.",
-        "counterexample": "Explicit candidate scope leaves every canonical AND and status unchanged; fifteen negative packet mutations exercise forged closure, missing residual, stale source, proof loss and authority.",
-        "oracle": "test/f05-longitudinal-lab.test.mjs F05 scoped delivery stop retains scientific AND and refuses false authority",
-        "status": "REFUTED"
-      }
-    ],
-    "external": "BLOCKED_EXTERNAL",
-    "attestation": "HOST_REPORTED_NOT_INDEPENDENTLY_ATTESTED"
-  },
+  "source_decisions": [
+    {
+      "path": "$.roadmap_alignment.convergence.active_route.engineering",
+      "reason": "Replace operational F selection with the engineering route; preserve original F phase data and all K acceptance conditions.",
+      "evidence": "Native route tests and physical schema/coverage/promotion lesions; source-bound historical replay"
+    },
+    {
+      "path": "$.roadmap_alignment.convergence.active_route.schema",
+      "reason": "Replace operational F selection with the engineering route; preserve original F phase data and all K acceptance conditions.",
+      "evidence": "Native route tests and physical schema/coverage/promotion lesions; source-bound historical replay"
+    }
+  ],
   "f05_development_stop": {
     "schema": "ikant-f05-development-stop/1",
     "scope": "SCOPED_DEVELOPMENT_DELIVERY_ONLY",
@@ -713,5 +705,338 @@
         "reopen": "Before claiming complete native baseline and successor qualification, bind exact reviewed source, native CI, consumer proofs and rollback."
       }
     ]
+  },
+  "convergence_trace": {
+    "schema": "ikant-roadmap-convergence-trace/1",
+    "base_head": "1ece6d3147c53e83e62b5e3df3d4cb603597f0b6",
+    "previous_packet": "861bb246afd54ba48883dfe72b8a23bb94e2574e",
+    "before_next": "F05",
+    "changes": [
+      {
+        "path": ".github/workflows/compositional-epistemic.yml",
+        "before": "100644 blob 79650f537630eaf754e07079f378bd69ab27deb9",
+        "after": "100644 blob 1aa12c6082fc96c573ff5cd3f95ad6d3d3c625a5"
+      },
+      {
+        "path": ".github/workflows/recurrent-integral.yml",
+        "before": "100644 blob 58cb9069d1a2db58a3bd8d7c6efb6645e494492e",
+        "after": "100644 blob 5436730d8739a05f9a162d2a522ebbe171bf8290"
+      },
+      {
+        "path": "AGENTS.md",
+        "before": "100644 blob fe5b205c2428e1c0a8b817ca9cb6474078dc4ab4",
+        "after": "100644 blob 6b45c62171d81d195df62b50ce9965769a20c475"
+      },
+      {
+        "path": "README.md",
+        "before": "100644 blob 1cda6c5a992d29e5bb6c389775c594e00c894f8b",
+        "after": "100644 blob 987b41920a97a85721240771ad281c80d60772e0"
+      },
+      {
+        "path": "archive/legacy/research/apply-to-pinned-repo.py",
+        "before": null,
+        "after": "100644 blob f50e3fdff5023e1c1a41482106701560bd146101"
+      },
+      {
+        "path": "archive/legacy/research/r11-stress.mjs",
+        "before": null,
+        "after": "100644 blob 2fcc8470eb0e30b15cdb0bc07895641e910e2898"
+      },
+      {
+        "path": "archive/legacy/research/recurrent-coordination-evaluation.mjs",
+        "before": null,
+        "after": "100644 blob 6e8ae08c9e7aa6c249245f2662339e5fb05077c0"
+      },
+      {
+        "path": "archive/legacy/research/semantic-adversarial-campaign.mjs",
+        "before": null,
+        "after": "100644 blob d0d17f45bb5e670877c788f3653802767b9828b9"
+      },
+      {
+        "path": "archive/legacy/research/v4-stress-repro.mjs",
+        "before": null,
+        "after": "100644 blob 0b2ab6eb996632f491d1eabcce644b8928d9b256"
+      },
+      {
+        "path": "archive/research/README.md",
+        "before": null,
+        "after": "100644 blob efbf1a3d70217170ccb34a323df619f132908f29"
+      },
+      {
+        "path": "archive/research/frozen-obligations.json",
+        "before": null,
+        "after": "100644 blob 4e8899da25bf798ac7668ca208a872c0bca01bf0"
+      },
+      {
+        "path": "archive/research/sources.json",
+        "before": null,
+        "after": "100644 blob 63d0ff2870e541b8f72069c23aafcbc131617dcb"
+      },
+      {
+        "path": "contracts/canonical-roadmap.json",
+        "before": "100644 blob 1b85f2084a78ff4e7caa8848ac7d75aa8e521314",
+        "after": "100644 blob 7fb4db69e03fce5749ff1e3f48fc9a3d94bc8a5f"
+      },
+      {
+        "path": "contracts/central-self-production-admission.json",
+        "before": "100644 blob 1d6ca43b96fe1d9f6d2808ba97c0bfd519e28a09",
+        "after": "100644 blob 744da6b42eb59b63cdc051935d746ce15a1b67e7"
+      },
+      {
+        "path": "contracts/cognitive-control-development.json",
+        "before": "100644 blob f3338923ec1952962079392e12e6d397482af97b",
+        "after": "100644 blob 9d3ad64aac5eb79885440e3226b82e8e717a45e1"
+      },
+      {
+        "path": "contracts/decision-control-admission.json",
+        "before": "100644 blob 3ff772ff1d7d90010c3ccf7de6dd47e00f765516",
+        "after": "100644 blob 1cb02d7101307905909eab804384193e5d6eb9a7"
+      },
+      {
+        "path": "contracts/documentation-reader-dod.json",
+        "before": "100644 blob 061ac786f26c53f602c068bba1041e32c0a08294",
+        "after": "100644 blob d775ac47a143ebc9ff2ad8a5de0a3a7e4880f929"
+      },
+      {
+        "path": "contracts/repository-simplification-decisions.json",
+        "before": "100644 blob cfd1e0cd6776a7f77fd9146ce04a44b982ee6ed4",
+        "after": "100644 blob b1605249e41e124ba4f06de88b5e4cce6ee001f6"
+      },
+      {
+        "path": "docs/CENTRAL_SELF_INTEGRATION.md",
+        "before": "100644 blob 1ae5bb2c01133571eb322ee24a0e26f0bcb249b2",
+        "after": "100644 blob 55400f60a12dd9755c97b5d08412e887b4b3b141"
+      },
+      {
+        "path": "docs/DOCUMENTATION_REGISTER.md",
+        "before": "100644 blob 24cd99efa5389d537bef17a763699bd8f88ac199",
+        "after": "100644 blob 3efc1968be5795b6672e6712b5c2f7d3dc7faf3e"
+      },
+      {
+        "path": "docs/INDEX.md",
+        "before": "100644 blob 62b5fd567781db6a94e3e7570aa277131e079f45",
+        "after": "100644 blob 0a9e797c8d26c1b70cb10f376bf4f958481d4424"
+      },
+      {
+        "path": "docs/MCP_FIRST_DEVELOPER.md",
+        "before": "100644 blob b6d24397e68c4451612569c42fff7031df5ac918",
+        "after": "100644 blob 52e1fd92ed158c784bda28b7db63600c4895f1df"
+      },
+      {
+        "path": "docs/REPOSITORY_SIMPLIFICATION.md",
+        "before": "100644 blob 6846f5f047165b016143f826ecd7a3eaae8babd2",
+        "after": "100644 blob bc2947577c49e9dfd355df9b8a5236246250f888"
+      },
+      {
+        "path": "docs/ROADMAP.md",
+        "before": "100644 blob f724c522bb6f81b48a8c4b9d3dd476067b3d90a2",
+        "after": "100644 blob 5d43a62b81d37e710ad563e70808bb2166f562a2"
+      },
+      {
+        "path": "package.json",
+        "before": "100644 blob fd5d956f66754c936eb0896bcfd08fad0a9369d1",
+        "after": "100644 blob 78f37ecd4e4148dd0a1efaccf3c6718a3332143e"
+      },
+      {
+        "path": "research/compositional-epistemic-oracle.mjs",
+        "before": "100644 blob e27e68dec3dddaffb13a871bd9c311e69e7c75ca",
+        "after": null
+      },
+      {
+        "path": "research/compositional-epistemic.mjs",
+        "before": "100644 blob 171c8c54f4ab173f8724939b3c852cee5ba8a5de",
+        "after": null
+      },
+      {
+        "path": "scripts/apply-to-pinned-repo.py",
+        "before": "100644 blob 25ec00342b6a3f132cdaca4c904b038c76a54638",
+        "after": null
+      },
+      {
+        "path": "scripts/canonical-roadmap-mutants.mjs",
+        "before": "100644 blob d852773b1748ec2a09ddb7bc78e407edf2845776",
+        "after": "100644 blob 81402c9aa782f9edab86d7b2cfc1e1e15d8272ee"
+      },
+      {
+        "path": "scripts/decision-control-contract-check.mjs",
+        "before": "100644 blob 23d047c368ec878e797d655c1e07140a18e4fe11",
+        "after": "100644 blob e98287d052dd573c5cd6f9a1a82186871e872d0e"
+      },
+      {
+        "path": "scripts/r11-stress.mjs",
+        "before": "100644 blob 9c8e30cf75fd06c0fa78f3b746bf61f729aaaa58",
+        "after": null
+      },
+      {
+        "path": "scripts/recurrent-coordination-evaluation.mjs",
+        "before": "100644 blob 6e8ae08c9e7aa6c249245f2662339e5fb05077c0",
+        "after": null
+      },
+      {
+        "path": "scripts/recurrent-integral-completion.mjs",
+        "before": "100644 blob 81ddc5f082ed1018100d7e91cba3c4f86d1382f5",
+        "after": "100644 blob 393007c3f4c008c02c77886274a80549e9c90346"
+      },
+      {
+        "path": "scripts/roadmap-alignment.mjs",
+        "before": "100644 blob 8974ecc1601393fdb286fb28cce683581baf7525",
+        "after": "100644 blob 25a1e198e69605359d6ddcd47d55ddec343ed9be"
+      },
+      {
+        "path": "scripts/semantic-adversarial-campaign.mjs",
+        "before": "100644 blob f573ce0715254f56b5d56a99e86dbb932322a6ec",
+        "after": null
+      },
+      {
+        "path": "scripts/v4-stress-repro.mjs",
+        "before": "100644 blob 6e213c58ddc615a928da843242b6ca57f9beede8",
+        "after": null
+      },
+      {
+        "path": "test/adaptive-strategy.test.mjs",
+        "before": "100644 blob 98fab05f835066d44dea49b790ed96360895e66e",
+        "after": "100644 blob 5add9f7e38f4af32cbacf8d89f4e4d05b18810e5"
+      },
+      {
+        "path": "test/adaptive-utility-measurement.test.mjs",
+        "before": "100644 blob a040f3464eb36581782f7bc8bfc90e933edc84fd",
+        "after": "100644 blob 66636126f78ba47d391c2e8583ff997a3d9d6f95"
+      },
+      {
+        "path": "test/canonical-roadmap.test.mjs",
+        "before": "100644 blob 5fb7cfdd4f1c3be12647d9bba8f8330f27ceccff",
+        "after": "100644 blob 36718bd869ee54a3514367fe61c74232173ac5dd"
+      },
+      {
+        "path": "test/central-self-contract.test.mjs",
+        "before": "100644 blob f31315a2506971fa71bc7ed86548266dbac54110",
+        "after": "100644 blob 83cfdf6be0fcf8a8394e53401daa44386ec31899"
+      },
+      {
+        "path": "test/central-self-handoff-coherence.test.mjs",
+        "before": "100644 blob 4a28cef7f25ded9b63d9875a936b843c0dee24e5",
+        "after": "100644 blob d50223f96111f35a7e6a0fdda9aeb6f3cb144929"
+      },
+      {
+        "path": "test/compositional-epistemic.test.mjs",
+        "before": "100644 blob ca42f86fac40673b9d1227a2c0cd44d25fad1622",
+        "after": "100644 blob dd286994f281da74444ffe8dbd6bdd44fd53bf5a"
+      },
+      {
+        "path": "test/counterfactual-epistemic-revision-seed.test.mjs",
+        "before": "100644 blob ad3a11bb5bd42b257367090fb08944a4bdfd54da",
+        "after": "100644 blob 4285d17685ce4a987da7ee134ebe44d5419139ea"
+      },
+      {
+        "path": "test/decision-control-contract.test.mjs",
+        "before": "100644 blob d55aa7db123dee79cdbf8f9ebb7884e342fb8de4",
+        "after": "100644 blob f8707dd033673662688ca594610f2252c07f6378"
+      },
+      {
+        "path": "test/dialogue-composition-adoption.test.mjs",
+        "before": "100644 blob f279b5b73d7d82d71aa616a4610747f23a3fe944",
+        "after": "100644 blob 9c06a9d71d88c04d6b442d7dada8e99c2dd85cc7"
+      },
+      {
+        "path": "test/documentation-reader-dod.test.mjs",
+        "before": "100644 blob b298a4dddb48d3f0c069e42904bd5fe7e647c1c8",
+        "after": "100644 blob c9e3ca953aa761f7f3eeb2837a61b2cfe3794432"
+      },
+      {
+        "path": "test/documentation-reticulum.test.mjs",
+        "before": "100644 blob db53df27bd781f092e8857f563b65fcb31d12587",
+        "after": "100644 blob 195d836822361f0d968798a3e4a15cb720e78af0"
+      },
+      {
+        "path": "test/f05-longitudinal-lab.test.mjs",
+        "before": "100644 blob 803479fabb9ef5c9857e012279ed6be6d65904c6",
+        "after": "100644 blob 4f4dfbb83fd906721de39cda9e41185050c5795a"
+      },
+      {
+        "path": "test/fixtures/compositional-epistemic/compositional-epistemic-oracle.mjs",
+        "before": null,
+        "after": "100644 blob e27e68dec3dddaffb13a871bd9c311e69e7c75ca"
+      },
+      {
+        "path": "test/fixtures/compositional-epistemic/compositional-epistemic.mjs",
+        "before": null,
+        "after": "100644 blob 171c8c54f4ab173f8724939b3c852cee5ba8a5de"
+      },
+      {
+        "path": "test/functional-access.test.mjs",
+        "before": "100644 blob f35d97c0f8eb96f595fbda8e2d9a0c83307c17ff",
+        "after": "100644 blob 6e2e6774f6145842c1a3fc4415ae2901d90699d9"
+      },
+      {
+        "path": "test/repository-simplification-contract.test.mjs",
+        "before": "100644 blob 0210cdb4fe1c68c6afd8e80e831dfe7f141b5b36",
+        "after": "100644 blob 7e092365d22685412d256049679597190653273c"
+      },
+      {
+        "path": "test/roadmap-alignment.test.mjs",
+        "before": "100644 blob ab680807cf19985ee588d2f5cbd5bafb4ffdab56",
+        "after": "100644 blob 3f7d14afe6519bd56bfd1860d20b8459d311379e"
+      },
+      {
+        "path": "test/roadmap-continuation.test.mjs",
+        "before": "100644 blob 78b19466fbc5d7078c2c7452ae6faefc8fb55716",
+        "after": "100644 blob c0b1d26f6e72d532eb553a55f004ca2720391a4a"
+      },
+      {
+        "path": "test/semantic-offline.test.mjs",
+        "before": "100644 blob e4971f9c8057815c37daa6b1f7baa3b6b6c68a94",
+        "after": "100644 blob 69f4078d9109fef41a472f5885b09bbd9c6ded4a"
+      },
+      {
+        "path": "test/surface-unification.test.mjs",
+        "before": "100644 blob a04527cf293f0061f3cf257ce4341ec10df7ff66",
+        "after": "100644 blob 3b63b38a23214566c658d28e86daf4746b22c560"
+      },
+      {
+        "path": "test/v5-prompt-mutant-sensitivity.test.mjs",
+        "before": "100644 blob a1a690304bf00515bc3b5a131723b6857033a080",
+        "after": "100644 blob 58a130cfc042871b7c7eaa525edc6af9c0fb1068"
+      },
+      {
+        "path": "test/w2-bounded-fallback.test.mjs",
+        "before": "100644 blob e7e7aa49574a7f424c289ebb288702e08d12bb09",
+        "after": "100644 blob 883302e250d3fa68e260d99e366f125eed7defbd"
+      }
+    ],
+    "after_next": "ENGINEERING",
+    "decision": "REPLAN",
+    "intent": "Qualify operational sufficiency of product, software and repository without scientific promotion.",
+    "before_assessment": "F05 historically open; operational engineering work was forced into competing legacy navigation; inherited F05 witness was omitted by a packet rewrite.",
+    "after_assessment": "Engineering is the sole current selection, F/K historical conditions preserved and F05 witness restored. Five research tools relocated with exact relative-path transforms, matched bounded reports and original historical tests retained. Full CI remains unqualified.",
+    "next_action": "Finish integrated native checks, publish exact verified tree from authentic main with no missing historical reference, and qualify remote CI.",
+    "rollback": "Revert the engineering candidate to the authentic base; historical witness remains recoverable from that base.",
+    "falsifiers": [
+      {
+        "hypothesis": "Historical F/K obligations may be removed by route migration.",
+        "counterexample": "Omit an inherited phase, crosswalk, or independent gate.",
+        "oracle": "canonical-roadmap-mutants.mjs",
+        "status": "REFUTED"
+      },
+      {
+        "hypothesis": "Regenerated packet always preserves historic witness.",
+        "counterexample": "The prior candidate lacked f05_development_stop.",
+        "oracle": "test/f05-longitudinal-lab.test.mjs",
+        "status": "REFUTED"
+      },
+      {
+        "hypothesis": "New engineering route can falsely self-promote.",
+        "counterexample": "Promote an open row or external row without witness.",
+        "oracle": "canonical-roadmap-mutants.mjs",
+        "status": "REFUTED"
+      },
+      {
+        "hypothesis": "Historical research relocation preserves all existing source consumers.",
+        "counterexample": "SIMPLIFY 02 initially rejected the retired original path; prove exact preserved bytes at destination.",
+        "oracle": "test/repository-simplification-contract.test.mjs",
+        "status": "REFUTED"
+      }
+    ],
+    "external": "BLOCKED_EXTERNAL",
+    "attestation": "HOST_REPORTED_NOT_INDEPENDENTLY_ATTESTED"
   }
 }

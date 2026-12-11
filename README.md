@@ -24,6 +24,24 @@ The testable hypothesis is **fewer unjustified admissions and more reconstructib
 | **Software** | Executable rules and state. | One Node.js core, 17 functional responsibilities, one StateVault writer, optional LLM and receipts. | No truth guarantee. |
 | **Repository** | Source, contracts, history. | Ontology, tests and evidence records. | CI is not deployment. |
 
+## Local quickstart
+
+Requires **Node.js 22.13+** and an authorized local checkout.
+
+```sh
+npm ci
+npm run demo
+npm run session-chat
+```
+
+For maintenance run `npm run test:current`, `npm test` and the [developer/change guide](docs/MCP_FIRST_DEVELOPER.md).
+
+Local session input:
+
+```json
+{"text":"Which evidence is contested?","requestId":"example-001","session":"local"}
+```
+
 ## How a turn is governed
 
 | Same language model, two architectures | What happens |
@@ -96,21 +114,6 @@ These are **test scenarios, not validated installations**. See [sector risks and
 **Cold start is not a security gate:** default **`sealed`** ingress can return 200 at `/healthz` and 503 `MCP_NOT_ADMITTED` at `/mcp`; waiting cannot unlock it. `gated` use requires independently verified OAuth, consent, client tests and operator authorization. [Render runbook](docs/MCP_RENDER_GATES.md), [K3 acceptance](docs/K3_POST44_RENDER_PILOT.md), [K4 plugin boundary](docs/K4_CHATGPT_PLUGIN_PROJECT_PARITY.md).
 
 ## Run the actual software
-
-Requires **Node.js 22.13+** and an authorized local checkout.
-
-```sh
-npm ci
-npm test
-npm run demo
-npm run session-chat
-```
-
-Local session input:
-
-```json
-{"text":"Which evidence is contested?","requestId":"example-001","session":"local"}
-```
 
 Without a provider, fallback is narrow. **Two ChatGPT routes share the core, not installation:** [Project](project/INSTALL_SESSION_CHAT.md) needs [ChatGPT Project instructions](project/PROMPT.md), verified manual ZIP and authorized Node; [MCP plugin](docs/K4_CHATGPT_PLUGIN_PROJECT_PARITY.md) needs authenticated deployment. The [bidirectional Host-language bridge](docs/EDU_HOST_LANGUAGE_BRIDGE.md) is **not** automatically connected to ChatGPT. Install each Project Source separately. [Local M1 parity](docs/M1_TURN_PARITY.md) does not prove native ChatGPT UX.
 

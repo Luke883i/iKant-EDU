@@ -8,7 +8,7 @@ checkout the pinned PR64 commit in a permitted runner and review new owners.
 """
 from pathlib import Path
 import hashlib,sys,subprocess,re,json,argparse
-HERE=Path(__file__).resolve().parents[1]
+HERE=Path(__file__).resolve().parents[3]
 BASE='fb6a9b6b5d813976199f5d47d0cb8464fa337ccc'
 LOCKS={
  'src/core.mjs':'8cb21c176d4e8d2c349b0b9b5ccf5a9196167faa',

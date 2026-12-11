@@ -179,16 +179,16 @@ test('Current detailed route cannot close wave by status-only promotion',()=>{
 });
 
 test('Bounded contraction entry is read-only, preserves every historical gate and rejects promotion',()=>{
- assert.equal(liveNext(candidate),'5.E.7.a');assert.equal(historicalOperationalNext(candidate),'6.A');assert.equal(operationalNext(candidate),'F05');
+ assert.equal(liveNext(candidate),'5.E.7.a');assert.equal(historicalOperationalNext(candidate),'6.A');assert.equal(operationalNext(candidate),'ENGINEERING');
  for(const edit of [o=>o.allow_deletion=true,o=>o.external='AUTHORIZED',o=>o.authority=1,o=>o.work_next='6.B',o=>o.residual.pop(),o=>o.status='PASS_SCOPED']){const c=structuredClone(candidate);edit(c.roadmap_alignment.convergence.operational_exit);assert.throws(()=>historicalOperationalNext(c),/OPERATIONAL_ENTRY/);assert.ok(validateAlignment(c).some(e=>e.startsWith('OPERATIONAL_ENTRY')));}
- const c=structuredClone(candidate);delete c.roadmap_alignment.convergence.operational_exit;assert.equal(historicalOperationalNext(c),'5.E.7.a');assert.equal(operationalNext(c),'F05');
+ const c=structuredClone(candidate);delete c.roadmap_alignment.convergence.operational_exit;assert.equal(historicalOperationalNext(c),'5.E.7.a');assert.equal(operationalNext(c),'ENGINEERING');
 });
 
 test('F04 active route is singular, scope-bound and cannot self-promote',()=>{
- assert.equal(operationalNext(candidate),'F05');
+ assert.equal(operationalNext(candidate),'ENGINEERING');
  assert.equal(liveNext(candidate),'5.E.7.a');
- assert.equal(benchmark(candidate).local.length,9);
- assert.deepEqual(benchmark(candidate).local.map(p=>p.id),Array.from({length:9},(_,i)=>'F0'+i));
+ assert.equal(benchmark(candidate).local.length,3);
+ assert.deepEqual(benchmark(candidate).local.map(p=>p.id),['ENGINEERING','VERIFY','OPERATE']);
  for(const [edit,error] of [
   [r=>r.phases.pop(),/ACTIVE_PHASE_COUNT/],
   [r=>r.phases[5].id='F04',/ACTIVE_PHASE_BINDING/],
@@ -203,7 +203,7 @@ test('F04 active route is singular, scope-bound and cannot self-promote',()=>{
   assert.throws(()=>operationalNext(c),error);
   assert.ok(validateAlignment(c).some(e=>error.test(e)));
  }
- const d=read('docs/ROADMAP.md');assert.match(d,/Fase operativa corrente:.*F05/);assert.match(d,/Gate globale indipendente:.*K1.REVIEW/);
+ const d=read('docs/ROADMAP.md');assert.match(d,/Fase operativa corrente:.*ENGINEERING/);assert.match(d,/Gate globale indipendente:.*K1.REVIEW/);
  assert.ok(d.indexOf('Fase operativa corrente')<d.indexOf('Rotta storica di qualificazione'));
 });
 
@@ -214,7 +214,7 @@ test('F04 completion requires an independently supplied verifier; a scoped fixtu
  assert.throws(()=>operationalNext(c),/ACTIVE_UNVERIFIED_CLOSURE/);
  assert.throws(()=>operationalNext(c,()=>false),/ACTIVE_UNVERIFIED_CLOSURE/);
  const fixtureVerify=w=>w===p.closure; // structural positive only, never actual attestation
- assert.equal(operationalNext(c,fixtureVerify),'F05');
+ assert.equal(operationalNext(c,fixtureVerify),'ENGINEERING');
  const f=c.roadmap_alignment.convergence.active_route.phases[5];f.status='MERGED_PASS_SCOPED';f.closure={...p.closure,phase:'F05'};
  assert.throws(()=>operationalNext(c,()=>true),/ACTIVE_INHERITED_OPEN/);
  const missing=structuredClone(candidate);delete missing.roadmap_alignment.convergence.active_route;
@@ -229,7 +229,19 @@ test('F04 static direct consumers are classified and unexpected executable consu
 
 test('Observed F04 witness is exact, local only, and rejects altered identities',()=>{
  const c=structuredClone(candidate),p=c.roadmap_alignment.convergence.active_route.phases[4];
- assert.equal(operationalNext(c),'F05');assert.equal(liveNext(c),'5.E.7.a');
+ assert.equal(operationalNext(c),'ENGINEERING');assert.equal(liveNext(c),'5.E.7.a');
  for(const field of ['source','candidate','merge','tree','native_run','external','authority']){const f=structuredClone(c);f.roadmap_alignment.convergence.active_route.phases[4].closure[field]=null;assert.throws(()=>operationalNext(f),/ACTIVE_UNVERIFIED_CLOSURE/);}
  const f=structuredClone(c);delete f.roadmap_alignment.convergence.active_route.phases[4].closure;assert.throws(()=>operationalNext(f),/ACTIVE_UNVERIFIED_CLOSURE/);
 });
+
+ test('Engineering route replaces F selection without closing any inherited obligations',()=>{
+  assert.equal(operationalNext(candidate),'ENGINEERING');
+  assert.equal(liveNext(candidate),'5.E.7.a');
+  const r=candidate.roadmap_alignment.convergence.active_route;
+  assert.deepEqual(r.phases.map(p=>p.id),Array.from({length:9},(_,i)=>'F0'+i));
+  assert.equal(r.phases[5].status,'OPEN');assert.equal(r.phases[6].status,'OPEN');
+  assert.equal(candidate.refactor_hypothesis.current_first_open,'K1.REVIEW');
+  for(const [edit,error] of [[r=>delete r.engineering,/ENGINEERING_ROUTE/],[r=>r.engineering.reverse(),/ENGINEERING_ROUTE/],[r=>r.engineering[0].covers.pop(),/ENGINEERING_CROSSWALK/],[r=>r.engineering[0].status='PASS_SCOPED',/ENGINEERING_UNATTESTED_PROMOTION/],[r=>r.engineering[2].status='OPEN',/ENGINEERING_UNATTESTED_PROMOTION/],[r=>r.schema='ikant-operational-phase-route/1',/COMPETING_ENGINEERING_ROUTE/]]){
+   const c=structuredClone(candidate);edit(c.roadmap_alignment.convergence.active_route);assert.throws(()=>operationalNext(c),error);
+  }
+ });

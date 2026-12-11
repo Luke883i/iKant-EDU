@@ -2,21 +2,15 @@
 
 ## Roadmap convergente di sviluppo locale
 
-**Fase operativa corrente:** `F05`. **Gate globale indipendente:** `K1.REVIEW`. F05 resta candidata fino alla qualificazione del successore; F06 non e ancora attiva. Nessun grant, cancellazione o promozione.
+**Fase operativa corrente:** `ENGINEERING`. **Gate globale indipendente:** `K1.REVIEW`. Nessuna promozione scientifica o autorizzazione al rilascio.
 
-| Fase | Capacita | Stato | Uscita / evidenza |
+| Obiettivo | Stato | Uscita necessaria | Obblighi ereditati |
 | --- | --- | --- | --- |
-| F00 | Fondamenti scientifici | LOCAL_PROGRAM_COMPLETE | Laboratorio locale 000-010; non prova indipendente. |
-| F01 | Integrita costituzionale | MERGED_PASS_SCOPED | Integrita locale qualificata; PR125 merged. |
-| F02 | Esperienza attribuibile | MERGED_PASS_SCOPED | Esperienza locale attribuibile; PR126 merged. |
-| F03 | Io sperimentale | MERGED_PASS_SCOPED | Identita funzionale circoscritta; PR127 merged. |
-| F04 | Governance unificata | MERGED_PASS_SCOPED | Inventario, selezione unica, proiezioni, pin, falsificatori e CI esatta; review del successore. |
-| F05 | Effettivita cognitiva | OPEN | Audit storico, risultati verificabili, trasferimento, economia, ricorrenza e baseline. |
-| F06 | Contrazione | OPEN | Audit consumatori, assorbimento, parita causale, handoff; nessuna cancellazione con consumer ignoto. |
-| F07 | Qualificazione indipendente | BLOCKED_EXTERNAL | Valore indipendente sul successore contratto; nessuna auto-approvazione. |
-| F08 | Consolidamento prodotto | BLOCKED_EXTERNAL | Tutti gli AND K0-K5, identita, superfici e rilascio autorizzato. |
+| ENGINEERING | OPEN | Preserve qualified behavior and historical obligations; justify active objects, root, owners, documentation and maintenance paths. | F00, F01, F02, F03, F04, F05, F06, K0 |
+| VERIFY | OPEN | Run native full and negative oracles, exact-head CI and rollback; independent review and benefit remain separate external gates. | F07, K1, K2, K5 |
+| OPERATE | BLOCKED_EXTERNAL | Only separately authorized deployment, real identity and delivery, independent acceptance and ongoing maintenance. | F08, K3, K4 |
 
-**Crosswalk delle sottoslice:** F05.01 = 5.E.7.a; F05.02 = VERIFIABLE_METHOD_EFFECT; F05.03 = 5.E.7.b; F05.04 = 5.E.7.c; F05.05 = 5.E.7.d; F05.06 = 5.E.7.e; F06.01 = 6.A; F06.02 = 6.B; F06.03 = 6.C; F06.04 = 6.D; F07.01 = 7.A; F08.01 = 7.B. Gli AND e gli ID storici restano vincolanti; non sono una seconda rotta attiva.
+F00–F08 e K0–K5 sono evidenze e condizioni storiche, non una seconda rotta operativa. Gli ID, gli stati e gli AND originali sono conservati nel contratto canonico. F05 e F06 restano aperte; nessun gate esterno e’ chiuso.
 
 ## Rotta storica di qualificazione (non operativa)
 
@@ -30,7 +24,7 @@
 
 **Residui:** A01, R09, A03, A07, I07, A08, C08, A09, S08, A05, A10.
 
-**Priorità storica di qualificazione:** ADAPTIVE_CONVERGENCE · prossima slice derivata `5.E.7.a`; gruppo storico `ADAPTIVE_ADMISSION`; gate globale `K1.REVIEW`. I contratti di fase sotto restano obblighi di qualificazione aperti; la rotta seguente guida il lavoro locale senza chiudere gli AND globali.
+**Priorità storica di qualificazione:** ADAPTIVE_CONVERGENCE · prossima slice derivata `5.E.7.a`; gruppo storico `ADAPTIVE_ADMISSION`; gate globale `K1.REVIEW`. I contratti di fase sotto restano obblighi di qualificazione aperti; la rotta storica conserva i relativi AND senza selezionare il lavoro corrente.
 
 | Fase | Capacità | Stato | Uscita / evidenza |
 | --- | --- | --- | --- |

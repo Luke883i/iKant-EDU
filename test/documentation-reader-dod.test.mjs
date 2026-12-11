@@ -84,7 +84,7 @@ export function verifyFirstReader(readme,index,hasLicense=false){
  for(const p of ['## Two black boxes','## The value proposition',
   '## Product, software, repository','## Run the actual software'])
   if(!readme.includes(p))errors.push('DOC_README_MISSING_PRODUCT:'+p);
- if(!/npm ci\s+npm test\s+npm run demo/.test(readme))
+ if(!/npm ci\s+npm run demo\s+npm run session-chat/.test(readme)||!readme.includes('`npm test`')||!readme.includes('`npm run test:current`'))
   errors.push('DOC_NO_REPRODUCIBLE_QUICKSTART');
  if(!readme.includes('[repository owner](https://github.com/Luke883i)')||
     !readme.includes('[issues](https://github.com/Luke883i/iKant-EDU/issues)')||

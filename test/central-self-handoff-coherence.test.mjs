@@ -1,3 +1,4 @@
+import {loadSourceManifest} from '../scripts/recurrent-integral-completion.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
@@ -15,7 +16,7 @@ const snapshot=()=>({
  prompt:read('project/PROMPT.md'),
  document:read('docs/CENTRAL_SELF_INTEGRATION.md'),
  contract:json('contracts/central-self-production-admission.json'),
- provenance:json('contracts/repository-simplification-decisions.json'),
+ provenance:loadSourceManifest(),
  core:read('src/core.mjs'),
  trust:read('src/focus-trust-policy.mjs'),
  adapter:read('src/decision-control-admission.mjs'),
