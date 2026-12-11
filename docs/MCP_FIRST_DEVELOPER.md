@@ -24,6 +24,42 @@ For a single maintainer using CORA, practical value includes understanding a cha
 
 **Stop rule:** preserve useful, sufficiently qualified behavior. Acknowledge tolerable limitations and record optional refinements as future work; do not silently retire existing requirements. Fix actual regressions, authority or state violations, false assurance and unmet necessary gates before acceptance. For ordinary maintenance start with the affected native oracle; expand coverage when a consumer or counterexample requires it. Scientific superiority, real Host acceptance and release are separate decisions. The canonical roadmap remains binding; this guide is not a new approval or policy.
 
+## Repository map
+
+The root separates the running product from the workshop that maintains and qualifies it. Open only the relevant owner; the size of the test or contract inventory does not imply a second runtime. Each row explains why the object remains and what to do with it. The list describes tracked root items, not ignored local state or the Git database.
+
+| Root item | Why it exists | How to use it |
+| --- | --- | --- |
+| [`src/`](../src/) | The single cognitive software and access adapters; includes research comparators excluded from K1 | Start with the owner map below; run the affected native oracle. |
+| [`ontology.json`](../ontology.json) | Functional constitution and authority boundaries | Read before changing cognition, state or permission; do not treat it as an approval. |
+| [`project/`](../project/) | ChatGPT Project instructions, installation and presentation | Follow INSTALL_SESSION_CHAT; verify actual Host installation separately. |
+| [`integrations/`](../integrations/) | Optional MCP client/plugin configuration | Use only for the selected client; not a second core. |
+| [`assets/`](../assets/) | Branding and presentation/export resources | Preserve consumers and verify real delivery; do not move by appearance. |
+| [`contracts/`](../contracts/) | Current and historical machine-readable engineering obligations | Read the affected contract and its native consumer; canonical roadmap owns current development order. |
+| [`docs/`](../docs/) | Human reference, generated views and runbooks | Start with INDEX and this guide, not every specialist dossier. |
+| [`scripts/`](../scripts/) | Build, audit, recovery, scientific and mutation tools | Run only the purpose-specific command from a complete checkout. |
+| [`test/`](../test/) | Native positive and negative oracles, including historical replay | Start with test:current or an affected test; full suite remains a gate. |
+| [`checks/`](../checks/) | Specialist independent corpora and controls with existing path consumers | Follow the named study or CI step; separate from the default test glob. |
+| [`archive/`](../archive/) | Scientific memory and superseded contracts/tools, some needed by historical replay | Use the archive indexes and exact Git ancestry; not ordinary cognitive input. |
+| [`.github/`](../.github/) | GitHub Actions workflow definitions | Use the workflow-by-workflow table below and actual Actions results. |
+| [`.codex/`](../.codex/) | Optional coding-agent WorkOS MCP configuration | Only the authorized agent/identity setup uses it; no implicit grant. |
+| [`README.md`](../README.md) | Human landing page | Start here; select product use, maintenance or evidence. |
+| [`AGENTS.md`](../AGENTS.md) | Raccordo con CORA: agent governance and reconciliation | Before editing, pin BASE/HEAD, derive obligations and replay evidence. |
+| [`package.json`](../package.json) | Node entry points and maintenance commands | Use npm run to choose a command; runtime archives do not include every maintenance input. |
+| [`package-lock.json`](../package-lock.json) | Reproducible dependency resolution | Use npm ci in the matching authorized checkout. |
+| [`.node-version`](../.node-version) | Runner version pin | Match the CI version before qualifying a successor. |
+| [`render.yaml`](../render.yaml) | Conditional hosting blueprint | Read the sealed staging runbook; this file is not a deployment authorization. |
+| [`.gitignore`](../.gitignore) | Excludes local state, credentials and generated output from Git | Keep secrets and temporary artifacts outside commits. |
+
+## Raccordo con CORA
+
+CORA is the complementary development method used with iKant, not a second cognitive runtime. The [separate CORA repository](https://github.com/Luke883i/cora) owns its method and optional CLI; [AGENTS.md](../AGENTS.md) owns the local adoption contract. The canonical roadmap and target-native tests remain iKant's authorities. An agent can help a single non-specialist maintainer navigate this bridge without having to reconstruct every historical experiment.
+
+1. State the observable product outcome and what must never change. Read the actual target BASE, HEAD, CI and affected owner; derive the necessary AND obligations backwards.
+2. Select a reversible slice. Record positive and negative tests, effects, surviving counterexamples and rollback. Run only on an authorized runner; distinguish local source, target execution and external evidence.
+3. Reconcile the existing roadmap packet and source census, read back the real commit, and report ESITO / A / B / PROVA / EDGE / NEXT. A chat instruction does not install CORA-ENGINE or prove execution. The optional CLI must be pinned and actually run before claiming its receipt.
+4. Stop at sufficient engineering adequacy: maintain useful AS-IS, explain limits and optional refinements, correct actual regressions. Independent review, merge, release and operator consent remain separate.
+
 ## Reproduce one verified turn
 
 Requires Node.js **22.13+** (CI/source pin: [`.node-version`](../.node-version), Node 22.22.0). Use an authorized matching source checkout; do not commit credentials. No third-party npm package is declared. Start with the local demo and session (no provider or persistent state is enabled by these commands):
@@ -75,15 +111,32 @@ Mixed contracts can contain a present invariant and historical measurements. Pre
 
 The **minimum local entry point**, not a substitute for the voting suite, is `npm run test:current`. Run `npm test` and `npm run falsify` before proposing a change; `npm run test:history` explicitly replays archived witnesses. Build/receipt, deployment and external acceptance remain separate. Use the actual workflow files as execution authority; this table is their role-based navigation, not a second CI configuration.
 
-| Role | Workflow files under `.github/workflows/` | Trigger / scope |
+| Workflow | When it runs | Why it exists / what to inspect |
 | --- | --- | --- |
-| Product integrity and delivery | `ci.yml`, `product-delivery.yml` | Push and PR; current tests plus inherited historical and scientific gates |
-| Specialized cognitive assurance | `central-cognition.yml`, `cognitive-relevance.yml`, `cognitive-utility.yml`, `dialogue-composition-adoption.yml`, `dialogue-knowledge.yml`, `functional-access.yml`, `knowledge-triangle.yml`, `memory-ranking.yml`, `proposition-composition.yml`, `recurrent-integral.yml`, `surface-unification.yml` | PR; native and synthetic campaigns, mutation witnesses and source inventory |
-| Scientific and response assurance | `scientific-validation.yml`, `response-assurance-mutations.yml` | Path-filtered PR; experimental and safety counterexamples, not independent value |
-| Build provenance and session distribution | `k1-provenance.yml`, `session-handoff.yml` | Push/PR or scheduled/manual handoff as declared; packaging, provenance, received archive verification |
-| Operator staging probe | `k3-s0-operator-probe.yml` | Manual only; no deployment grant |
+| [`ci.yml`](../.github/workflows/ci.yml) | Push + PR | Main voting native suite, roadmap reconciliation, scientific/historical mutants and official SDK; start here for the first failing oracle. |
+| [`product-delivery.yml`](../.github/workflows/product-delivery.yml) | Push + PR | Delivery-specific native AND and physical falsification; not deployment approval. |
+| [`k1-provenance.yml`](../.github/workflows/k1-provenance.yml) | Push + PR | Deterministic build, denials, OIDC signed artifact and independent downloaded verification. |
+| [`session-handoff.yml`](../.github/workflows/session-handoff.yml) | Selected branch pushes, schedule, manual | Offline ZIP build and received artifact verification; actual Host setup is separate. |
+| [`k3-s0-operator-probe.yml`](../.github/workflows/k3-s0-operator-probe.yml) | Manual | Sealed HTTP staging probe; operator-only readiness, no deployment grant. |
+| [`central-cognition.yml`](../.github/workflows/central-cognition.yml) | PR | Native central cognition, duty contrasts and physical lesions; inspect answer changes and witnesses. |
+| [`cognitive-relevance.yml`](../.github/workflows/cognitive-relevance.yml) | PR | Paired decision, memory and revision studies; inspect oracle, shard aggregate and uncertainty. |
+| [`cognitive-utility.yml`](../.github/workflows/cognitive-utility.yml) | PR | Frozen native paired utility and physical falsification; not independent benefit. |
+| [`dialogue-composition-adoption.yml`](../.github/workflows/dialogue-composition-adoption.yml) | PR | Exact predecessor dialogue adoption and answer contrasts; historical bytes matter. |
+| [`dialogue-knowledge.yml`](../.github/workflows/dialogue-knowledge.yml) | PR | Dialogue knowledge assurance and diagnostic witness; inspect knowledge effects. |
+| [`functional-access.yml`](../.github/workflows/functional-access.yml) | PR | Paired local access, actual offline ZIP, authority and historical contracts. |
+| [`knowledge-triangle.yml`](../.github/workflows/knowledge-triangle.yml) | PR | Reciprocal knowledge trajectories, native provenance, finite campaigns and physical lesions. |
+| [`memory-ranking.yml`](../.github/workflows/memory-ranking.yml) | PR | Ranking, membership and ablation boundaries against the pinned predecessor. |
+| [`proposition-composition.yml`](../.github/workflows/proposition-composition.yml) | PR | Frozen proposition composition and runtime/source mutations. |
+| [`recurrent-integral.yml`](../.github/workflows/recurrent-integral.yml) | PR | Recurrent reflection, counterfactual revision, exact successor and historical handoff. |
+| [`surface-unification.yml`](../.github/workflows/surface-unification.yml) | PR | Shared local command, K2 parity, offline ZIP and source/authority boundaries. |
+| [`response-assurance-mutations.yml`](../.github/workflows/response-assurance-mutations.yml) | Path-filtered PR, manual | Response, transaction, semantic, coordination and qualification mutants; read-only diagnostics distinguish failure from proof. |
+| [`scientific-validation.yml`](../.github/workflows/scientific-validation.yml) | Path-filtered PR, manual | Protocol oracles, sharded semantic mutation executions, aggregated evidence; synthetic coverage is not general superiority. |
 
-Measured at `bf5f7b2b2cf8b35945c17ba8bf0361eb7aaf44e2`: 18 workflow files, 89 job definitions (matrix expansions excluded). Eleven PR-only workflows share read-only repository permissions and contain 53 jobs; grouping them into one would yield eight workflow files but still 89 jobs. A physical grouping prototype was rejected by the existing source verifier. A reduction requires explicit source-transition qualification, matching check names, triggers, dependencies, permissions, artifacts, failure propagation and branch protection readback. Do not equate fewer YAML files with fewer obligations or lower execution cost. Required remote checks and independent acceptance are not attested; no voting workflow is disabled by this documentation change.
+**How to read Actions:** open the PR Checks tab, confirm the exact HEAD SHA and event, then read the failing voting step and its diagnostic witness. A skipped diagnostic is not a passed voting test. Use the existing local command from the YAML to reproduce that counterexample before changing code. Do not retry an identical failure without a new hypothesis.
+
+**Economy, not cosmetic grouping.** The current definitions retain 18 workflow files and 89 declared jobs, before matrix expansion. The earlier reference `bf5f7b2b2cf8b35945c17ba8bf0361eb7aaf44e2` measured the same counts. Eleven PR-only workflows share read-only repository permissions and contain 53 jobs; grouping them into one would yield eight workflow files but still 89 jobs. A physical grouping prototype was rejected by the source verifier. Seven specialist workflows repeat an equivalent census body: cognitive relevance, cognitive utility, dialogue composition adoption, functional access, memory ranking, proposition composition and surface unification. Seven local replays produced the same receipt. Removing six census/witness pairs would yield 77 declared jobs, but the prototype failed source-transition qualification. Push and PR also trigger some of the same voting workflows; those executions are distinct events, not automatically interchangeable.
+
+**Disposition:** retain all workflow identities for now, including diagnostic witnesses. Their readable failure summaries are useful to a single maintainer. Consolidate only after matching triggers, dependencies, permissions, artifacts, failure propagation, required check identities and actual cost. The branch-protection readback is unavailable through the current integration; no check is certified redundant or disabled. This navigation is not a second CI configuration or an independent acceptance claim.
 
 ## What to change and who owns it
 

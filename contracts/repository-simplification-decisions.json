@@ -56,11 +56,11 @@
       },
       {
         "path": "AGENTS.md",
-        "allowed_blob_sha": "cacf6d3ee0b222f12e23eb7b307fd89044c38d9a"
+        "allowed_blob_sha": "36387553489b4bb8b0a7f11b34fa89eeb76e46ad"
       },
       {
         "path": "README.md",
-        "allowed_blob_sha": "a2380195a323351c10fdcc3e35ff61933ba74960"
+        "allowed_blob_sha": "d857cd58e02ef289d8a495ee4aa3080549e93ea3"
       },
       {
         "path": "archive/legacy/contracts/m1-linear-roadmap.json",
@@ -172,7 +172,7 @@
       },
       {
         "path": "contracts/documentation-reader-dod.json",
-        "allowed_blob_sha": "71354691562f39692c22ce1d80032d02fb06184d"
+        "allowed_blob_sha": "fef536e67c7344c5a62e8a433d5b8aeee5db2148"
       },
       {
         "path": "contracts/knowledge-triangle.json",
@@ -228,7 +228,7 @@
       },
       {
         "path": "docs/MCP_FIRST_DEVELOPER.md",
-        "allowed_blob_sha": "d89157c5ef294be373347c35bd5ef0874f6f1023"
+        "allowed_blob_sha": "67fa8e22a53dce8a415e150cc14cac3140144683"
       },
       {
         "path": "docs/MCP_R10_RELEASE_GATE.md",
@@ -352,7 +352,7 @@
       },
       {
         "path": "scripts/recurrent-integral-completion.mjs",
-        "allowed_blob_sha": "c1796c340081cbf05433ca62d9d07ecec79e9577"
+        "allowed_blob_sha": "a8b22e9db19a5c80289efee8b9bb5a8c1d876298"
       },
       {
         "path": "scripts/semantic-adversarial-campaign.mjs",
@@ -468,7 +468,7 @@
       },
       {
         "path": "test/readme-reticular.test.mjs",
-        "allowed_blob_sha": "fa226c5bee8faae97c15213c0db27eb81de400c8"
+        "allowed_blob_sha": "06d0592075281d1e10f1183e70d7118590d085d8"
       },
       {
         "path": "test/repository-simplification-contract.test.mjs",

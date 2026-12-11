@@ -1,4 +1,4 @@
-# Agent and CORA development governance
+# Raccordo con CORA — Agent and CORA development governance
 
 This is a repository instruction for coding agents and session-chat hosts proposing development roadmaps. It is not a second roadmap, a runtime policy, or a grant of permissions. The only versioned benchmark is [contracts/canonical-roadmap.json](contracts/canonical-roadmap.json), with its [generated view](docs/ROADMAP.md). It can be challenged and amended through evidence and an authorized PR; neither a chat nor a prior repository assertion is infallible.
 

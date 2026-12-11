@@ -43,10 +43,10 @@ const METHOD_LOCAL_SEPARATE=['contracts/roadmap-reconciliation.json','contracts/
 // 04C.3 ingress binding boundary is an immutable predecessor, not a mutable declaration of today's scope.
 // Derive inherited paths from its authenticated manifest. The independently
 // selected successor paths are the only admissible substantive delta in this bounded ingress source continuity repair.
-const METHOD_LOCAL_PREDECESSOR='651cb268cf22726c87534d978177f97e134f62dd';
-const METHOD_LOCAL_PREDECESSOR_TREE='36ca0a62b5beac9bea510ef21bdf5a75b2004a9c';
-const METHOD_LOCAL_PREDECESSOR_MANIFEST='2bfeb97c04520fe84a002dca852c6fc652094eca';
-const METHOD_LOCAL_SUCCESSOR_FILES=["archive/legacy/contracts/m2-linear-roadmap.json","archive/legacy/contracts/mcp-r10-release-gate.json","archive/legacy/contracts/mcp-release-roadmap-r10.json","contracts/canonical-roadmap.json","contracts/documentation-reader-dod.json","contracts/m2-linear-roadmap.json","contracts/mcp-r10-release-gate.json","contracts/mcp-release-roadmap-r10.json","docs/INDEX.md","docs/M2_SECURITY_PROTOCOL.md","docs/MCP_R10_RELEASE_GATE.md","docs/MCP_RELEASE_READINESS.md","docs/ROADMAP.md","scripts/canonical-roadmap-check.mjs","scripts/canonical-roadmap-mutants.mjs","scripts/m2-contract-check.mjs","scripts/mcp-release-audit.mjs","scripts/mcp-release-mutants.py","scripts/readme-reticular-mutants.py","scripts/recurrent-integral-completion.mjs","test/m2-contract.test.mjs","test/mcp-r10-release-gate.test.mjs","test/mcp-release-gate.test.mjs","test/readme-reticular.test.mjs","test/repository-simplification-contract.test.mjs"];
+const METHOD_LOCAL_PREDECESSOR='b8c49d40ff38a2d45c51aeca15e21cefcc11a28b';
+const METHOD_LOCAL_PREDECESSOR_TREE='0453d3529135210de2c143f9356ebcf6629df797';
+const METHOD_LOCAL_PREDECESSOR_MANIFEST='a1bc2f6e38cd0a1d1a9044ff677cc8abb917309f';
+const METHOD_LOCAL_SUCCESSOR_FILES=["AGENTS.md","README.md","contracts/documentation-reader-dod.json","docs/MCP_FIRST_DEVELOPER.md","scripts/recurrent-integral-completion.mjs","test/readme-reticular.test.mjs"];
 function localScope(at){
  must(at('rev-parse',METHOD_LOCAL_PREDECESSOR+'^{tree}').toString().trim()===METHOD_LOCAL_PREDECESSOR_TREE,'LOCAL_METHOD_PREDECESSOR_TREE');
  const prior=at('show',METHOD_LOCAL_PREDECESSOR+':'+METHOD_LOCAL_MANIFEST);

@@ -4,11 +4,11 @@
   "benchmark_blob": "1b85f2084a78ff4e7caa8848ac7d75aa8e521314",
   "candidate_blob": "e57d3e2a87786807829d9b6e34f767df4a359fcd",
   "source_status": "SESSION_PROPOSAL_REPORTED",
-  "origin": "CORA local T/R/Q laboratory; user asked for concrete convergence and bounded campaigns",
+  "origin": "CORA user-directed repository orientation and workflow rationale after exact remote content transfer",
   "authority": "PROPOSAL_ONLY_NO_APPROVAL",
   "relay": "REQUIRED_NOT_ATTESTED",
-  "selected": "F05 safe preparation: co-locate superseded roadmap contracts without changing their authority",
-  "next_action": "Transfer authentic draft genealogy with authorized Git and run exact required CI. Preserve root and voting checks unless consumer closure supports a change.",
+  "selected": "F05 safe preparation: explain every root item, preserve named Raccordo con CORA, qualify workflow retention",
+  "next_action": "Attach authentic Git ancestry to PR131 and qualify actual CI failures; consolidate only with check identity and consumer proof.",
   "session": {
     "global": [],
     "reticulum": [
@@ -126,6 +126,15 @@
         "canonical_F05": "OPEN",
         "canonical_F06": "OPEN_NOT_ACTIVE",
         "intent": "T/R/Q: authenticate local lineage; remote Git DNS blocked. Preserve root checks and workflow identities until historical and external consumers qualify. Co-locate all superseded roadmap contracts in existing archive, replay native primitive campaigns and required oracles; preserve current product scope."
+      },
+      {
+        "id": "LAB_PR131_ORIENTATION",
+        "scope": "SAFE_PREPARATION",
+        "authority": 0,
+        "next": "QUALIFY_REMOTE_GENEALOGY_AND_REQUIRED_CI",
+        "canonical_F05": "OPEN",
+        "canonical_F06": "OPEN_NOT_ACTIVE",
+        "intent": "Make the repository comprehensible to one maintainer using CORA. Explain every root item and every workflow, preserve the named Raccordo con CORA, retain useful objects where sufficient, no unsupported removal or change to voting identities."
       }
     ],
     "local": [
@@ -197,6 +206,11 @@
       {
         "id": "LABTRQ",
         "title": "Consolidate historical roadmap contracts; qualify authentic transfer, root/CI alternatives and full required proof",
+        "status": "OPEN"
+      },
+      {
+        "id": "LABORIENTATION",
+        "title": "Root navigation, named CORA engineering bridge and per-workflow rationale; retain current check identities until consumer and cost qualification",
         "status": "OPEN"
       }
     ]
@@ -272,6 +286,10 @@
       },
       {
         "id": "SESSION_ONLY:RETICULUM:LAB_PR131_04E_ASIS",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:RETICULUM:LAB_PR131_ORIENTATION",
         "fields": []
       },
       {
@@ -406,6 +424,10 @@
       },
       {
         "id": "SESSION_ONLY:LOCAL:LAB04E",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:LOCAL:LABORIENTATION",
         "fields": []
       },
       {
@@ -486,6 +508,10 @@
         "fields": []
       },
       {
+        "id": "SESSION_ONLY:RETICULUM:LAB_PR131_ORIENTATION",
+        "fields": []
+      },
+      {
         "id": "SESSION_ONLY:RETICULUM:LAB_PR131_REPO_OPTIMIZATION_04CD2",
         "fields": []
       },
@@ -617,6 +643,10 @@
       },
       {
         "id": "SESSION_ONLY:LOCAL:LAB04E",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:LOCAL:LABORIENTATION",
         "fields": []
       },
       {
@@ -816,6 +846,12 @@
       "evidence": "04E actual documentation changes and 28 native documentation tests; remote ancestry still absent."
     },
     {
+      "id": "SESSION_ONLY:LOCAL:LABORIENTATION",
+      "action": "KEEP_GAP",
+      "reason": "User-directed orientation is safe preparation and not canonical phase closure or external acceptance.",
+      "evidence": "Exact tracked root/workflow inventory native oracle and five physical orientation counterexamples; no workflow disabled."
+    },
+    {
       "id": "SESSION_ONLY:LOCAL:LABTRQ",
       "action": "KEEP_GAP",
       "reason": "Laboratory T/R/Q proposal is safe preparation, not canonical or external acceptance.",
@@ -868,6 +904,12 @@
       "action": "KEEP_GAP",
       "reason": "AS-IS documentation and draft transfer are safe preparation, not canonical phase closure or external approval.",
       "evidence": "04E actual documentation changes and 28 native documentation tests; remote ancestry still absent."
+    },
+    {
+      "id": "SESSION_ONLY:RETICULUM:LAB_PR131_ORIENTATION",
+      "action": "KEEP_GAP",
+      "reason": "User-directed orientation is safe preparation and not canonical phase closure or external acceptance.",
+      "evidence": "Exact tracked root/workflow inventory native oracle and five physical orientation counterexamples; no workflow disabled."
     },
     {
       "id": "SESSION_ONLY:RETICULUM:LAB_PR131_REPO_OPTIMIZATION_04CD2",
@@ -966,12 +1008,12 @@
       {
         "path": "AGENTS.md",
         "before": "100644 blob fe5b205c2428e1c0a8b817ca9cb6474078dc4ab4",
-        "after": "100644 blob cacf6d3ee0b222f12e23eb7b307fd89044c38d9a"
+        "after": "100644 blob 36387553489b4bb8b0a7f11b34fa89eeb76e46ad"
       },
       {
         "path": "README.md",
         "before": "100644 blob 1cda6c5a992d29e5bb6c389775c594e00c894f8b",
-        "after": "100644 blob a2380195a323351c10fdcc3e35ff61933ba74960"
+        "after": "100644 blob d857cd58e02ef289d8a495ee4aa3080549e93ea3"
       },
       {
         "path": "archive/legacy/contracts/m1-linear-roadmap.json",
@@ -1111,7 +1153,7 @@
       {
         "path": "contracts/documentation-reader-dod.json",
         "before": "100644 blob 061ac786f26c53f602c068bba1041e32c0a08294",
-        "after": "100644 blob 71354691562f39692c22ce1d80032d02fb06184d"
+        "after": "100644 blob fef536e67c7344c5a62e8a433d5b8aeee5db2148"
       },
       {
         "path": "contracts/knowledge-triangle.json",
@@ -1141,7 +1183,7 @@
       {
         "path": "contracts/repository-simplification-decisions.json",
         "before": "100644 blob cfd1e0cd6776a7f77fd9146ce04a44b982ee6ed4",
-        "after": "100644 blob a1bc2f6e38cd0a1d1a9044ff677cc8abb917309f"
+        "after": "100644 blob 651aeb41012f99a278d2f129d1401b8c9ad8a298"
       },
       {
         "path": "docs/CENTRAL_SELF_INTEGRATION.md",
@@ -1186,7 +1228,7 @@
       {
         "path": "docs/MCP_FIRST_DEVELOPER.md",
         "before": "100644 blob b6d24397e68c4451612569c42fff7031df5ac918",
-        "after": "100644 blob d89157c5ef294be373347c35bd5ef0874f6f1023"
+        "after": "100644 blob 67fa8e22a53dce8a415e150cc14cac3140144683"
       },
       {
         "path": "docs/MCP_R10_RELEASE_GATE.md",
@@ -1341,7 +1383,7 @@
       {
         "path": "scripts/recurrent-integral-completion.mjs",
         "before": "100644 blob 81ddc5f082ed1018100d7e91cba3c4f86d1382f5",
-        "after": "100644 blob c1796c340081cbf05433ca62d9d07ecec79e9577"
+        "after": "100644 blob a8b22e9db19a5c80289efee8b9bb5a8c1d876298"
       },
       {
         "path": "scripts/semantic-adversarial-campaign.mjs",
@@ -1486,7 +1528,7 @@
       {
         "path": "test/readme-reticular.test.mjs",
         "before": "100644 blob 5026e2f63a529b5f19f5522d45f0d5c316301251",
-        "after": "100644 blob fa226c5bee8faae97c15213c0db27eb81de400c8"
+        "after": "100644 blob 06d0592075281d1e10f1183e70d7118590d085d8"
       },
       {
         "path": "test/repository-simplification-contract.test.mjs",
@@ -1521,47 +1563,41 @@
     ],
     "after_next": "F05",
     "decision": "KEEP",
-    "intent": "Qualify T/R/Q toward sufficient engineering adequacy, preserve all historical roadmap bytes and actual check identity, no premature acceptance.",
-    "before_assessment": "The 04E predecessor has local authentic ancestry but the remote review draft lacks its original Git ancestors. Root and CI consolidation require evidence, not quotas.",
-    "after_assessment": "Three historical contracts are relocated with exact Git bytes and 50 targeted native positives. Root checks move refuted by frozen VSC30 oracle; remote transfer blocked by DNS and required-check information. No runtime source change.",
-    "next_action": "Transfer authentic draft genealogy with authorized Git and run exact required CI. Preserve root and voting checks unless consumer closure supports a change.",
-    "rollback": "Return to the exact 04E predecessor on a separate local branch; preserve both complete genealogies and rejected root experiment. Never rewrite remote history.",
+    "intent": "Make the repository comprehensible and maintainable by one non-specialist with CORA; useful and explained retention is an admissible outcome.",
+    "before_assessment": "Remote PR131 contains the exact T/R/Q tree but lacks authentic ancestors. The root is unchanged since earlier PR131 staging; workflow roles were grouped rather than individually explained.",
+    "after_assessment": "The README exposes the map before specialist theory, the guide describes every tracked root item and workflow, and AGENTS explicitly names Raccordo con CORA. Native documentary oracles and physical counterexamples qualify the bounded change. The runtime and workflow bytes are unchanged.",
+    "next_action": "Attach authentic Git ancestry to PR131 and qualify actual CI failures; consolidate only with check identity and consumer proof.",
+    "rollback": "Revert the orientation slice and reconcile pins and generated receipts in an authenticated descendant; preserve remote review history and original laboratory genealogy.",
     "falsifiers": [
       {
-        "hypothesis": "The AS-IS remains navigable, source-bound and calibrated after editing the existing owners.",
-        "counterexample": "A broken link, excessive word budget, stale pin or promotion of external utility would refute it.",
-        "oracle": "28 native tests in readme-reticular, documentation-reticulum and cognitive-documentation-contract",
+        "hypothesis": "Every tracked root item and workflow has a navigable engineering rationale.",
+        "counterexample": "Omit checks or the recurrent workflow row and the native inventory oracle rejects the guide.",
+        "oracle": "Repository orientation test and physical missing-root and missing-workflow probes",
         "status": "PASS_SCOPED"
       },
       {
-        "hypothesis": "The existing remote draft already possesses authentic original candidate ancestry.",
-        "counterexample": "GitHub cannot resolve the original candidate commit, and PR body declares review staging only.",
-        "oracle": "GitHub readback PR131 and original commit fetch HTTP 422.",
+        "hypothesis": "The named CORA engineering bridge retains the authority boundary and does not become a second runtime.",
+        "counterexample": "Rename AGENTS bridge or claim a second runtime; actual native orientation oracle rejects.",
+        "oracle": "Physical hidden-CORA and false-second-runtime probes",
+        "status": "PASS_SCOPED"
+      },
+      {
+        "hypothesis": "The revised landing preserves existing reader and diagram obligations.",
+        "counterexample": "Initial accessible text fallback was omitted and two native EPI tests failed; restored and rerun.",
+        "oracle": "29 native documentation tests on substantive successor",
+        "status": "PASS_SCOPED"
+      },
+      {
+        "hypothesis": "All repeated workflows or diagnostic jobs may be disabled without further verification.",
+        "counterexample": "Earlier 77-job prototype failed source checks and branch-protection readback is forbidden.",
+        "oracle": "T/R/Q CI alternative and actual GitHub branch-protection API 403",
         "status": "REFUTED"
       },
       {
-        "hypothesis": "Grouping independent checks under test preserves all inherited historical byte identities.",
-        "counterexample": "Actual 31-file root relocation prototype failed frozen VSC30 hash comparison.",
-        "oracle": "root-relocation-targeted.log, 18/19 native tests",
+        "hypothesis": "PR131 already possesses the authentic genealogy and complete required CI.",
+        "counterexample": "Remote native successor check failed for missing original ancestor; actual CI includes failures.",
+        "oracle": "Exact remote SHA c84db62 and local native source replay",
         "status": "REFUTED"
-      },
-      {
-        "hypothesis": "Superseded M2 and R10 contracts can retain exact content and authority under the existing archive.",
-        "counterexample": "Uncoordinated path change, old authority, missing history or a corrupted destination must be rejected.",
-        "oracle": "50 targeted native tests; canonical-roadmap-mutants.mjs; exact Git rename pairs",
-        "status": "PASS_SCOPED"
-      },
-      {
-        "hypothesis": "The selected bounded semantic primitives preserve finite oracle agreement on the current source.",
-        "counterexample": "Remainder zero, class matching bypass, polarity collapse physical variants produce 39999/60000/20000 mismatches.",
-        "oracle": "3 x 200000 native primitive calls; separate physical module lesions and recorded outputs",
-        "status": "PASS_SCOPED"
-      },
-      {
-        "hypothesis": "The complete required native suite is already positively qualified on the current laboratory.",
-        "counterexample": "04E full npm test timed out at 240 seconds without final TAP summary.",
-        "oracle": "full-native.log and full-native.exit",
-        "status": "NOT_RUN"
       }
     ],
     "external": "BLOCKED_EXTERNAL",

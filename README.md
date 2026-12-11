@@ -6,9 +6,26 @@
 
 **A fluent AI answer is not necessarily a justified one.** iKant-EDU is experimental cognitive software for epistemic-semantic governance: it makes selected rules for accepting, challenging and revising AI-assisted claims inspectable and testable. It separates evidence, language, the admission boundary and authorized state change.
 
+## Anatomy and size
+
+**For beginners:** start with the machine, then rules, controls and records.
+
+| Open | What is inside — and why |
+| --- | --- |
+| [`src/`](src/) | The running machine: cognition, state, access. |
+| [`ontology.json`](ontology.json), [`contracts/`](contracts/) | Functional identity, rules, engineering evidence. |
+| [`project/`](project/), [`integrations/`](integrations/) | Ways to access iKant; not separate minds. |
+| [`test/`](test/), [`checks/`](checks/) | Tests, falsifiers, specialist evidence. |
+| [`scripts/`](scripts/), [`.github/workflows/`](.github/workflows/) | Build, verify, operate; automate checks. |
+| [`docs/`](docs/), [`assets/`](assets/) | Explanations and supporting assets. |
+| [`archive/`](archive/) | Scientific memory and historical replay; not ordinary runtime input. |
+| Root configuration, `.codex/` | Commands, dependencies, agents, hosting. |
+
+[Every root item explained](docs/MCP_FIRST_DEVELOPER.md#repository-map) · [CI, workflow by workflow](docs/MCP_FIRST_DEVELOPER.md#continuous-integration) · [Raccordo con CORA](docs/MCP_FIRST_DEVELOPER.md#raccordo-con-cora). [Developer guide](docs/MCP_FIRST_DEVELOPER.md) and [register](docs/DOCUMENTATION_REGISTER.md). Historical assurance needs archive and authentic Git. Conventional `main`, no `main/` directory.
+
 ## Two black boxes, one bounded advance
 
-**The neural black box remains.** iKant does not expose model weights, latent representations or faithful internal reasoning; it keeps internal representations opaque. Verbal explanations do not prove neural causality. **The admission black box can shrink.** The local admission rules are inspectable, more than logging, less than complete semantic explainability. The 17 Gold in [ontology.json](ontology.json) are functional responsibilities, not autonomous minds. [Architecture and owner map](docs/COGNITIVE_RESPONSIBILITIES.md).
+**The neural black box remains.** iKant does not expose model weights, latent representations or faithful internal reasoning; it keeps internal representations opaque. Explanations do not prove neural causality. **The admission black box can shrink.** The local admission rules are inspectable, more than logging, less than complete semantic explainability. The 17 Gold in [ontology.json](ontology.json) are functional responsibilities, not autonomous minds. [Architecture and owner map](docs/COGNITIVE_RESPONSIBILITIES.md).
 
 **LLM without external epistemic controls:** question → candidate answer. **LLM governed by iKant:** attributed claims → checks → optional model → local admission → receipt and permitted state change.
 
@@ -40,23 +57,6 @@ Compared with the **same unwrapped LLM** on the same requests, the historical qu
 
 **Practical value:** inspect, test and reverse changes with CORA. [AS-IS maintenance guide](docs/MCP_FIRST_DEVELOPER.md#maintain-the-as-is).
 
-## Anatomy and size
-
-**For beginners:** machine, rules, controls, records.
-
-| Open | What is inside — and why |
-| --- | --- |
-| [`src/`](src/) | The running machine: cognition, state, access. |
-| [`ontology.json`](ontology.json), [`contracts/`](contracts/) | Functional identity, rules, engineering evidence. |
-| [`project/`](project/), [`integrations/`](integrations/) | Ways to access iKant; not separate minds. |
-| [`test/`](test/), [`checks/`](checks/) | Tests, falsifiers, specialist evidence. |
-| [`scripts/`](scripts/), [`.github/workflows/`](.github/workflows/) | Build, verify, operate; automate checks. |
-| [`docs/`](docs/), [`assets/`](assets/) | Explanations and supporting assets. |
-| [`archive/`](archive/) | Scientific memory and historical replay; not ordinary runtime input. |
-| Root configuration, `.codex/` | Commands, dependencies, agents, hosting. |
-
-[Developer guide](docs/MCP_FIRST_DEVELOPER.md) for changes; [register](docs/DOCUMENTATION_REGISTER.md) for specialist reading. Historical assurance requires archive and authentic Git. One repository, conventional `main`, no `main/` directory.
-
 ## Run the actual software
 
 Requires **Node.js 22.13+** and an authorized matching source. No third-party npm dependency is declared. Start locally (ephemeral state, no external provider):
@@ -82,7 +82,7 @@ npm test
 npm run demo
 ```
 
-Current assurance: `npm run test:current`; historical replay: `npm run test:history`. Neither replaces the full voting suite. [CI inventory and minimum local checks](docs/MCP_FIRST_DEVELOPER.md#continuous-integration) distinguish current verification from historical and delivery gates. Follow the [developer/change guide](docs/MCP_FIRST_DEVELOPER.md) for scoped current tests, historical replay, build and rollback.
+Current assurance: `npm run test:current`; historical replay: `npm run test:history`. Neither replaces the full voting suite. [CI inventory and minimum local checks](docs/MCP_FIRST_DEVELOPER.md#continuous-integration) distinguish current verification from historical and delivery gates. See the [developer/change guide](docs/MCP_FIRST_DEVELOPER.md) for scoped current tests, historical replay, build and rollback.
 
 ## Candidate uses
 
@@ -117,7 +117,7 @@ Reference `bf5f7b2b2cf8b35945c17ba8bf0361eb7aaf44e2` (qualified local predecesso
 
 **SOURCE**: inspectable rules, not execution. **TARGET_RUNTIME**: bounded tests and physical falsifiers on an exact commit SHA. **EXTERNAL**: independent utility, sector acceptance, secure portability and deployment are **NOT_ATTESTED**. An accepted response is **not automatically *correct***. Local hashes are not trusted signatures or source truth. No phenomenal consciousness, universal AI superiority or autonomous material authority established. Full test and falsification closure remains a separate gate.
 
-**CORA** ([separate repository](https://github.com/Luke883i/cora)) is the complementary engineering method: derive obligations backwards, falsify alternatives, verify changes and rollback. Neither product's identity is intended to be owned by a particular AI platform; actual substitution and CORA engine execution require their own evidence. CORA is not a second core or mandatory runtime service.
+**Raccordo con CORA.** CORA ([separate repository](https://github.com/Luke883i/cora)) is the complementary engineering method: derive obligations backwards, falsify alternatives, verify changes and rollback. Neither product belongs to a particular AI platform; substitution and CORA engine execution require their own evidence. CORA is not a second core or mandatory runtime service.
 
 ## MCP staging on Render Free
 
@@ -125,7 +125,7 @@ Reference `bf5f7b2b2cf8b35945c17ba8bf0361eb7aaf44e2` (qualified local predecesso
 
 ## Evidence, limitations and further reading
 
-Start with [developer/change guide](docs/MCP_FIRST_DEVELOPER.md), [maintenance](AGENTS.md), [documentation index](docs/INDEX.md) and [OneShell presentation](project/ONESHELL_PRESENTATION.md). Local research — not product admission. [Research memory](archive/research/README.md). Open scientific questions remain open; the archived snapshot is not the active authority. The [historical archive index](archive/legacy/research/README.md) lists explicit recovery and replay paths.
+Start with [developer/change guide](docs/MCP_FIRST_DEVELOPER.md), [maintenance](AGENTS.md), [documentation index](docs/INDEX.md) and [OneShell presentation](project/ONESHELL_PRESENTATION.md). Local research — not product admission. [Research memory](archive/research/README.md). Open scientific questions remain open; the archived snapshot is not the active authority. [Historical archive index](archive/legacy/research/README.md): recovery and replay.
 
 **Help and contributions:** [repository owner](https://github.com/Luke883i), [issues](https://github.com/Luke883i/iKant-EDU/issues). **License:** no `LICENSE` is committed; do not assume permission to redistribute.
 

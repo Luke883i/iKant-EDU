@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import {execFileSync} from 'node:child_process';
 import {readFileSync, existsSync, realpathSync, statSync} from 'node:fs';
 import {fileURLToPath} from 'node:url';
 import {dirname,resolve,normalize,sep,extname} from 'node:path';
@@ -220,4 +221,24 @@ test('S2 calibrated local advantage: structural scope, neural limit, replaceabil
  assert.deepEqual(claim.costs,['latency','compute','audit_storage','maintenance','false_refusals','reduced_flexibility']);
  assert.ok(claim.independent_oracle.includes('Paired same-model'));
  assert.ok(d.leaves.filter(x=>x.id.startsWith('E')).every(x=>x.local_status==='BLOCKED_EXTERNAL'));
+});
+
+// Human navigation is a projection of actual tracked objects, not a new authority.
+test('Repository orientation: exact root and workflow coverage and explicit CORA bridge',()=>{
+ const guide=read('docs/MCP_FIRST_DEVELOPER.md'),root=readme();
+ const tracked=execFileSync('git',['ls-tree','-r','--name-only','HEAD'],{cwd:ROOT,encoding:'utf8'}).trim().split('\n');
+ const dirs=new Set(tracked.filter(p=>p.includes('/')).map(p=>p.split('/')[0]+'/'));
+ const expected=[...dirs,...tracked.filter(p=>!p.includes('/'))].sort();
+ const workflow=tracked.filter(p=>/^\.github\/workflows\/[^/]+\.ya?ml$/.test(p)).sort();
+ const section=(title,next)=>guide.split('## '+title+'\n')[1]?.split('\n## '+next+'\n')[0]??'';
+ const hrefs=s=>[...s.matchAll(/^\| \[[^\]]+\]\(\.\.\/([^)]*)\) \|/gm)].map(m=>m[1]).sort();
+ assert.deepEqual(hrefs(section('Repository map','Raccordo con CORA')),expected);
+ assert.deepEqual(hrefs(section('Continuous integration','What to change and who owns it')),workflow);
+ assert.ok(root.indexOf('## Anatomy and size')<root.indexOf('## Two black boxes'));
+ assert.match(root,/\[Raccordo con CORA\]\(docs\/MCP_FIRST_DEVELOPER\.md#raccordo-con-cora\)/);
+ assert.match(read('AGENTS.md'),/^# Raccordo con CORA/);
+ assert.match(section('Raccordo con CORA','Reproduce one verified turn'),/not a second cognitive runtime/);
+ assert.match(section('Raccordo con CORA','Reproduce one verified turn'),/optional CLI must be pinned and actually run/);
+ assert.match(section('Continuous integration','What to change and who owns it'),/no check is certified redundant or disabled/);
+ assert.deepEqual(allValidLinks(guide,'docs/MCP_FIRST_DEVELOPER.md'),[]);
 });
