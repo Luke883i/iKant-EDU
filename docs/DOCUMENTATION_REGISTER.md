@@ -74,7 +74,7 @@
 - [docs/MCP_RENDER_GATES.md](MCP_RENDER_GATES.md) — current sealed Render staging operator runbook.
 - [docs/K3_POST44_RENDER_PILOT.md](K3_POST44_RENDER_PILOT.md) — post-PR44 source, runtime and external pilot AND gates.
 - [docs/K4_CHATGPT_PLUGIN_PROJECT_PARITY.md](K4_CHATGPT_PLUGIN_PROJECT_PARITY.md) — PR46 private plugin source and scoped UX parity; external open.
-- [integrations/ikant-cognitive-gateway/skills/ikant-cognitive-gateway/SKILL.md](../integrations/ikant-cognitive-gateway/skills/ikant-cognitive-gateway/SKILL.md) — private plugin client instructions; not ChatGPT installation.
+- [assets/ikant-cognitive-gateway/SKILL.md](../assets/ikant-cognitive-gateway/SKILL.md) — private plugin client instructions; not ChatGPT installation.
 
 ## Archived historical dossiers (full preserved source, current-path compatibility)
 

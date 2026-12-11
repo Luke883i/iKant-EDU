@@ -36,8 +36,7 @@ The root separates the running product from the workshop that maintains and qual
 | [`src/`](../src/) | The single cognitive software and access adapters; includes research comparators excluded from K1 | Start with the owner map below; run the affected native oracle. |
 | [`ontology.json`](../ontology.json) | Functional constitution and authority boundaries | Read before changing cognition, state or permission; do not treat it as an approval. |
 | [`project/`](../project/) | ChatGPT Project instructions, installation and presentation | Follow INSTALL_SESSION_CHAT; verify actual Host installation separately. |
-| [`integrations/`](../integrations/) | Optional MCP client/plugin configuration | Use only for the selected client; not a second core. |
-| [`assets/`](../assets/) | Branding and presentation/export resources | Preserve consumers and verify real delivery; do not move by appearance. |
+| [`assets/`](../assets/) | Branding, presentation/export resources and optional client package inputs | The two [plugin inputs](../assets/ikant-cognitive-gateway/) are not a second core; the preparer generates the distribution layout. |
 | [`contracts/`](../contracts/) | Current and historical machine-readable engineering obligations | Read the affected contract and its native consumer; canonical roadmap owns current development order. |
 | [`docs/`](../docs/) | Human reference, generated views and runbooks | Start with INDEX and this guide, not every specialist dossier. |
 | [`scripts/`](../scripts/) | Build, audit, recovery, scientific and mutation tools | Run only the purpose-specific command from a complete checkout. |
@@ -76,7 +75,7 @@ Historical experiments and the pinned pre-PR65 migration aid are in [`archive/le
 | JSONL endpoint | `src/session-chat.mjs` | `test/w4-reader-provenance.test.mjs` | untrusted client cannot enable opt-in |
 | Legacy 11-tool MCP | `src/server.mjs` | `test/mcp-release-gate.test.mjs` | public bind, false approval rejected |
 | Modern M2 one-tool boundary | `src/m2-loopback.mjs`, `src/m2-identity.mjs`, `src/render-ingress.mjs` | `test/m2-loopback.test.mjs`, `test/render-oauth-resource.test.mjs` | forged bearer, wrong audience or extra tool rejected |
-| Private plugin + shared six-slot parity | `integrations/ikant-cognitive-gateway/`, `src/shared-ux-projection.mjs` | `test/k4-plugin-project-shared-ux.test.mjs`, `test/prepare-ikant-plugin.test.mjs` | replay/forged A cannot create a second answer or installation claim |
+| Private plugin + shared six-slot parity | `assets/ikant-cognitive-gateway/`, `src/shared-ux-projection.mjs` | `test/k4-plugin-project-shared-ux.test.mjs`, `test/prepare-ikant-plugin.test.mjs` | replay/forged A cannot create a second answer or installation claim |
 | Six-slot presentation | `src/oneshell.mjs`, `src/oneshell-visual.mjs` | `test/w3-cross-boundary-projection.test.mjs` | fake A/forged frame rejected |
 | Generated Gold Atlas | `src/core.mjs#atlasText` + `docs/REFERENCE_GOLD_ATLAS.md` | `npm run atlas:check` | missing/duplicated marker rejected |
 | Documentation landing | `README.md`, `docs/INDEX.md` | `test/readme-reticular.test.mjs` | stale or broken link rejected |

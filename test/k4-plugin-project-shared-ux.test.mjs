@@ -38,7 +38,7 @@ test('K4 UX source: exactly one M2 tool, independent manual Project handoff stay
  assert.equal(M2_TOOL.name,'ikant_turn');
  const prompt=readFileSync(new URL('../project/PROMPT.md',import.meta.url),'utf8');
  const guide=readFileSync(new URL('../project/INSTALL_SESSION_CHAT.md',import.meta.url),'utf8');
- const plugin=JSON.parse(readFileSync(new URL('../integrations/ikant-cognitive-gateway/plugin.json',import.meta.url)));
+ const plugin=JSON.parse(readFileSync(new URL('../assets/ikant-cognitive-gateway/plugin.json',import.meta.url)));
  assert.match(prompt,/NO NATIVE CHATGPT HOOK/);
  assert.match(guide,/One manual handoff|manual handoff/i);
  assert.equal(plugin.name,'ikant-cognitive-gateway');

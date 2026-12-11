@@ -773,6 +773,16 @@
         "after": "100644 blob 63d0ff2870e541b8f72069c23aafcbc131617dcb"
       },
       {
+        "path": "assets/ikant-cognitive-gateway/SKILL.md",
+        "before": null,
+        "after": "100644 blob 4bcaca08642decde63e35a449910127559dc1a48"
+      },
+      {
+        "path": "assets/ikant-cognitive-gateway/plugin.json",
+        "before": null,
+        "after": "100644 blob 6d40d6553705a40adab36454445a1100153c9adc"
+      },
+      {
         "path": "contracts/canonical-roadmap.json",
         "before": "100644 blob 1b85f2084a78ff4e7caa8848ac7d75aa8e521314",
         "after": "100644 blob 7fb4db69e03fce5749ff1e3f48fc9a3d94bc8a5f"
@@ -795,12 +805,12 @@
       {
         "path": "contracts/documentation-reader-dod.json",
         "before": "100644 blob 061ac786f26c53f602c068bba1041e32c0a08294",
-        "after": "100644 blob d775ac47a143ebc9ff2ad8a5de0a3a7e4880f929"
+        "after": "100644 blob 8177775360d25b8f87ec58cf1f051778067c0efa"
       },
       {
         "path": "contracts/repository-simplification-decisions.json",
         "before": "100644 blob cfd1e0cd6776a7f77fd9146ce04a44b982ee6ed4",
-        "after": "100644 blob b1605249e41e124ba4f06de88b5e4cce6ee001f6"
+        "after": "100644 blob 5fecf1386cffdcb7281fa237e1f00cadb497f3af"
       },
       {
         "path": "docs/CENTRAL_SELF_INTEGRATION.md",
@@ -808,9 +818,14 @@
         "after": "100644 blob 55400f60a12dd9755c97b5d08412e887b4b3b141"
       },
       {
+        "path": "docs/DEVELOPMENT_TRAJECTORY.md",
+        "before": "100644 blob 34916b458aef5264551a42ee90e8831ba7435049",
+        "after": "100644 blob e25b35a5e42e1bdf2e0db979285d57b94e693a3b"
+      },
+      {
         "path": "docs/DOCUMENTATION_REGISTER.md",
         "before": "100644 blob 24cd99efa5389d537bef17a763699bd8f88ac199",
-        "after": "100644 blob 3efc1968be5795b6672e6712b5c2f7d3dc7faf3e"
+        "after": "100644 blob 5fa86d77465605289887e491ddf6b364a6165484"
       },
       {
         "path": "docs/INDEX.md",
@@ -818,9 +833,14 @@
         "after": "100644 blob 0a9e797c8d26c1b70cb10f376bf4f958481d4424"
       },
       {
+        "path": "docs/K4_CHATGPT_PLUGIN_PROJECT_PARITY.md",
+        "before": "100644 blob 20b792900b29988fd752ce91fa1a212e10e531a3",
+        "after": "100644 blob de8ecb2253fb139f9e1513b6bc4457ab12dcd8a3"
+      },
+      {
         "path": "docs/MCP_FIRST_DEVELOPER.md",
         "before": "100644 blob b6d24397e68c4451612569c42fff7031df5ac918",
-        "after": "100644 blob 52e1fd92ed158c784bda28b7db63600c4895f1df"
+        "after": "100644 blob 91b3de6c402ffab04cf5e55fe8343bb4746e9114"
       },
       {
         "path": "docs/REPOSITORY_SIMPLIFICATION.md",
@@ -831,6 +851,16 @@
         "path": "docs/ROADMAP.md",
         "before": "100644 blob f724c522bb6f81b48a8c4b9d3dd476067b3d90a2",
         "after": "100644 blob 5d43a62b81d37e710ad563e70808bb2166f562a2"
+      },
+      {
+        "path": "integrations/ikant-cognitive-gateway/plugin.json",
+        "before": "100644 blob 6d40d6553705a40adab36454445a1100153c9adc",
+        "after": null
+      },
+      {
+        "path": "integrations/ikant-cognitive-gateway/skills/ikant-cognitive-gateway/SKILL.md",
+        "before": "100644 blob 4bcaca08642decde63e35a449910127559dc1a48",
+        "after": null
       },
       {
         "path": "package.json",
@@ -853,6 +883,11 @@
         "after": null
       },
       {
+        "path": "scripts/architecture-census.mjs",
+        "before": "100644 blob d3090c100cc379ca352be07ac1a741fe481e0791",
+        "after": "100644 blob 56e1adeb13a33897fbb7dd34576cf263c77c2e2b"
+      },
+      {
         "path": "scripts/canonical-roadmap-mutants.mjs",
         "before": "100644 blob d852773b1748ec2a09ddb7bc78e407edf2845776",
         "after": "100644 blob 81402c9aa782f9edab86d7b2cfc1e1e15d8272ee"
@@ -861,6 +896,11 @@
         "path": "scripts/decision-control-contract-check.mjs",
         "before": "100644 blob 23d047c368ec878e797d655c1e07140a18e4fe11",
         "after": "100644 blob e98287d052dd573c5cd6f9a1a82186871e872d0e"
+      },
+      {
+        "path": "scripts/prepare-ikant-plugin.mjs",
+        "before": "100644 blob a5f0c3c1083fa146772e3d7584babcaf6250fa0e",
+        "after": "100644 blob 06a0cbda34b7eeb83f34ca6e0bcc4fb606e70c08"
       },
       {
         "path": "scripts/r11-stress.mjs",
@@ -968,9 +1008,19 @@
         "after": "100644 blob 6e2e6774f6145842c1a3fc4415ae2901d90699d9"
       },
       {
+        "path": "test/k4-plugin-project-shared-ux.test.mjs",
+        "before": "100644 blob 540b8719699e45f7e1d5f73bb28baac0efcdb8a1",
+        "after": "100644 blob 9881411682998f323f546c46936708d660d73090"
+      },
+      {
+        "path": "test/prepare-ikant-plugin.test.mjs",
+        "before": "100644 blob 8b6e2fb4b708cf7341d9497d5782b339ad352670",
+        "after": "100644 blob 913a3435309f3d8566fc12972374821976f529bc"
+      },
+      {
         "path": "test/repository-simplification-contract.test.mjs",
         "before": "100644 blob 0210cdb4fe1c68c6afd8e80e831dfe7f141b5b36",
-        "after": "100644 blob 7e092365d22685412d256049679597190653273c"
+        "after": "100644 blob adb6bd67196d92fbb9a5549f8186ad4db9c56d59"
       },
       {
         "path": "test/roadmap-alignment.test.mjs",
@@ -1007,8 +1057,8 @@
     "decision": "REPLAN",
     "intent": "Qualify operational sufficiency of product, software and repository without scientific promotion.",
     "before_assessment": "F05 historically open; operational engineering work was forced into competing legacy navigation; inherited F05 witness was omitted by a packet rewrite.",
-    "after_assessment": "Engineering is the sole current selection, F/K historical conditions preserved and F05 witness restored. Five research tools relocated with exact relative-path transforms, matched bounded reports and original historical tests retained. Full CI remains unqualified.",
-    "next_action": "Finish integrated native checks, publish exact verified tree from authentic main with no missing historical reference, and qualify remote CI.",
+    "after_assessment": "Engineering route and historical witness preserved. Recursive audit found unqualified client packaging hierarchy; both original client blobs relocated byte-identically, four matched package outputs and local positive and negative consumer tests. Full independent qualification remains open. Remote initial candidate failed H4.2 with SOURCE_TRACKED_DIRTY; engineering physical lesions moved into isolated Git worktrees. Targeted concurrent replay passed; causal attribution to race remains provisional until exact-head CI.",
+    "next_action": "Review remaining recursive object dispositions, publish exact tested client relocation if transport permits and qualify all checks on successor.",
     "rollback": "Revert the engineering candidate to the authentic base; historical witness remains recoverable from that base.",
     "falsifiers": [
       {
@@ -1033,6 +1083,18 @@
         "hypothesis": "Historical research relocation preserves all existing source consumers.",
         "counterexample": "SIMPLIFY 02 initially rejected the retired original path; prove exact preserved bytes at destination.",
         "oracle": "test/repository-simplification-contract.test.mjs",
+        "status": "REFUTED"
+      },
+      {
+        "hypothesis": "A complete static inventory proves operational necessity for every directory.",
+        "counterexample": "The two client templates were nested in four source directories; generated layout can remain intact with flat sources.",
+        "oracle": "test/prepare-ikant-plugin.test.mjs and test/repository-simplification-contract.test.mjs",
+        "status": "REFUTED"
+      },
+      {
+        "hypothesis": "Physical source lesions can safely mutate the shared checkout during concurrent native tests.",
+        "counterexample": "Remote native H4.2 reported SOURCE_TRACKED_DIRTY, while three historical tests temporarily wrote tracked files.",
+        "oracle": "test/repository-simplification-contract.test.mjs and test/session-handoff.test.mjs",
         "status": "REFUTED"
       }
     ],

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {mkdtempSync,rmSync,existsSync,readFileSync} from 'node:fs';
+import {mkdtempSync,rmSync,existsSync,readFileSync,mkdirSync,writeFileSync} from 'node:fs';
 import {join} from 'node:path';
 import {tmpdir} from 'node:os';
 import {prepareIkantPlugin,validateMcpEndpoint} from '../scripts/prepare-ikant-plugin.mjs';
@@ -49,5 +49,27 @@ test('PLUGIN P02: authorized operator may generate valid candidate metadata with
    assert.throws(()=>prepareIkantPlugin({endpoint:sample,outputDirectory:out,
     oauthMode:mode,...(mode==='provided'?{clientId:'public-client-1'}:{})}),/OUTPUT_MUST_BE_NEW/);
   }
+ }finally{rmSync(root,{recursive:true,force:true});}
+});
+
+// Distribution layout remains unchanged; source layout is not a second client.
+test('PLUGIN P03: flat source and custom legacy layout produce identical bytes; invalid templates fail closed',()=>{
+ const root=mkdtempSync(join(tmpdir(),'ikant-plugin-layout-'));
+ try{
+  const source=new URL('../assets/ikant-cognitive-gateway/',import.meta.url);
+  const legacy=join(root,'legacy'),skill='skills/ikant-cognitive-gateway/SKILL.md';
+  mkdirSync(join(legacy,'skills','ikant-cognitive-gateway'),{recursive:true});
+  const manifest=readFileSync(new URL('plugin.json',source)),instructions=readFileSync(new URL('SKILL.md',source));
+  writeFileSync(join(legacy,'plugin.json'),manifest);writeFileSync(join(legacy,skill),instructions);
+  const flat=join(root,'flat'),nested=join(root,'nested');
+  const args={endpoint:sample,oauthMode:'dcr'};
+  prepareIkantPlugin({...args,outputDirectory:flat});
+  prepareIkantPlugin({...args,outputDirectory:nested,sourceDirectory:legacy});
+  for(const path of ['plugin.json','mcp.json',skill])assert.deepEqual(readFileSync(join(flat,path)),readFileSync(join(nested,path)),path);
+  assert.deepEqual(readFileSync(join(flat,skill)),instructions);
+  writeFileSync(join(legacy,skill),'invalid skill identity');
+  const rejected=join(root,'rejected');
+  assert.throws(()=>prepareIkantPlugin({...args,outputDirectory:rejected,sourceDirectory:legacy}),/TEMPLATE_IDENTITY_INVALID/);
+  assert.equal(existsSync(rejected),false);
  }finally{rmSync(root,{recursive:true,force:true});}
 });

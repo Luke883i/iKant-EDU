@@ -18,7 +18,7 @@ const gitBlob=bytes=>{const b=Buffer.isBuffer(bytes)?bytes:Buffer.from(bytes);re
 // This is source integrity, not behavioral proof or human approval.
 const ENGINEERING_BASE='1ece6d3147c53e83e62b5e3df3d4cb603597f0b6';
 const ENGINEERING_TREE='37f1477f650a752537df4c1fdebb8176cd6e3971';
-const ENGINEERING_SCOPE=[".github/workflows/compositional-epistemic.yml",".github/workflows/recurrent-integral.yml","AGENTS.md","README.md","archive/legacy/research/apply-to-pinned-repo.py","archive/legacy/research/r11-stress.mjs","archive/legacy/research/recurrent-coordination-evaluation.mjs","archive/legacy/research/semantic-adversarial-campaign.mjs","archive/legacy/research/v4-stress-repro.mjs","archive/research/README.md","archive/research/frozen-obligations.json","archive/research/sources.json","contracts/canonical-roadmap.json","contracts/central-self-production-admission.json","contracts/cognitive-control-development.json","contracts/decision-control-admission.json","contracts/documentation-reader-dod.json","docs/CENTRAL_SELF_INTEGRATION.md","docs/DOCUMENTATION_REGISTER.md","docs/INDEX.md","docs/MCP_FIRST_DEVELOPER.md","docs/REPOSITORY_SIMPLIFICATION.md","docs/ROADMAP.md","package.json","research/compositional-epistemic-oracle.mjs","research/compositional-epistemic.mjs","scripts/apply-to-pinned-repo.py","scripts/canonical-roadmap-mutants.mjs","scripts/decision-control-contract-check.mjs","scripts/r11-stress.mjs","scripts/recurrent-coordination-evaluation.mjs","scripts/recurrent-integral-completion.mjs","scripts/roadmap-alignment.mjs","scripts/semantic-adversarial-campaign.mjs","scripts/v4-stress-repro.mjs","test/adaptive-strategy.test.mjs","test/adaptive-utility-measurement.test.mjs","test/canonical-roadmap.test.mjs","test/central-self-contract.test.mjs","test/central-self-handoff-coherence.test.mjs","test/compositional-epistemic.test.mjs","test/counterfactual-epistemic-revision-seed.test.mjs","test/decision-control-contract.test.mjs","test/dialogue-composition-adoption.test.mjs","test/documentation-reader-dod.test.mjs","test/documentation-reticulum.test.mjs","test/f05-longitudinal-lab.test.mjs","test/fixtures/compositional-epistemic/compositional-epistemic-oracle.mjs","test/fixtures/compositional-epistemic/compositional-epistemic.mjs","test/functional-access.test.mjs","test/repository-simplification-contract.test.mjs","test/roadmap-alignment.test.mjs","test/roadmap-continuation.test.mjs","test/semantic-offline.test.mjs","test/surface-unification.test.mjs","test/v5-prompt-mutant-sensitivity.test.mjs","test/w2-bounded-fallback.test.mjs"];
+const ENGINEERING_SCOPE=[".github/workflows/compositional-epistemic.yml",".github/workflows/recurrent-integral.yml","AGENTS.md","README.md","archive/legacy/research/apply-to-pinned-repo.py","archive/legacy/research/r11-stress.mjs","archive/legacy/research/recurrent-coordination-evaluation.mjs","archive/legacy/research/semantic-adversarial-campaign.mjs","archive/legacy/research/v4-stress-repro.mjs","archive/research/README.md","archive/research/frozen-obligations.json","archive/research/sources.json","assets/ikant-cognitive-gateway/SKILL.md","assets/ikant-cognitive-gateway/plugin.json","contracts/canonical-roadmap.json","contracts/central-self-production-admission.json","contracts/cognitive-control-development.json","contracts/decision-control-admission.json","contracts/documentation-reader-dod.json","docs/CENTRAL_SELF_INTEGRATION.md","docs/DEVELOPMENT_TRAJECTORY.md","docs/DOCUMENTATION_REGISTER.md","docs/INDEX.md","docs/K4_CHATGPT_PLUGIN_PROJECT_PARITY.md","docs/MCP_FIRST_DEVELOPER.md","docs/REPOSITORY_SIMPLIFICATION.md","docs/ROADMAP.md","integrations/ikant-cognitive-gateway/plugin.json","integrations/ikant-cognitive-gateway/skills/ikant-cognitive-gateway/SKILL.md","package.json","research/compositional-epistemic-oracle.mjs","research/compositional-epistemic.mjs","scripts/apply-to-pinned-repo.py","scripts/architecture-census.mjs","scripts/canonical-roadmap-mutants.mjs","scripts/decision-control-contract-check.mjs","scripts/prepare-ikant-plugin.mjs","scripts/r11-stress.mjs","scripts/recurrent-coordination-evaluation.mjs","scripts/recurrent-integral-completion.mjs","scripts/roadmap-alignment.mjs","scripts/semantic-adversarial-campaign.mjs","scripts/v4-stress-repro.mjs","test/adaptive-strategy.test.mjs","test/adaptive-utility-measurement.test.mjs","test/canonical-roadmap.test.mjs","test/central-self-contract.test.mjs","test/central-self-handoff-coherence.test.mjs","test/compositional-epistemic.test.mjs","test/counterfactual-epistemic-revision-seed.test.mjs","test/decision-control-contract.test.mjs","test/dialogue-composition-adoption.test.mjs","test/documentation-reader-dod.test.mjs","test/documentation-reticulum.test.mjs","test/f05-longitudinal-lab.test.mjs","test/fixtures/compositional-epistemic/compositional-epistemic-oracle.mjs","test/fixtures/compositional-epistemic/compositional-epistemic.mjs","test/functional-access.test.mjs","test/k4-plugin-project-shared-ux.test.mjs","test/prepare-ikant-plugin.test.mjs","test/repository-simplification-contract.test.mjs","test/roadmap-alignment.test.mjs","test/roadmap-continuation.test.mjs","test/semantic-offline.test.mjs","test/surface-unification.test.mjs","test/v5-prompt-mutant-sensitivity.test.mjs","test/w2-bounded-fallback.test.mjs"];
 const ENGINEERING_GENERATED=['contracts/roadmap-reconciliation.json','contracts/architecture-census-receipt.json'];
 // Historical tools remain executable at the new location. Only relative-root
 // changes are allowed; neither the experiment nor its historical pin is erased.
@@ -30,19 +30,25 @@ const RESEARCH_RELOCATIONS=new Map([
  ['scripts/v4-stress-repro.mjs',["from '../src/core.mjs'","from '../../../src/core.mjs'"]]
 ]);
 const archivedResearchPath=path=>'archive/legacy/research/'+path.split('/').at(-1);
+const CLIENT_RELOCATIONS=new Map([
+ ['integrations/ikant-cognitive-gateway/plugin.json','assets/ikant-cognitive-gateway/plugin.json'],
+ ['integrations/ikant-cognitive-gateway/skills/ikant-cognitive-gateway/SKILL.md','assets/ikant-cognitive-gateway/SKILL.md']
+]);
 
-function engineeringGit(...args){const r=spawnSync('git',['--no-replace-objects',...args],{cwd:ROOT,encoding:'utf8',maxBuffer:2**24});assert.equal(r.status,0,args.join(' ')+': '+r.stderr);return r.stdout.trimEnd();}
-function engineeringTree(ref){return new Map(engineeringGit('ls-tree','-r','-z',ref).split('\0').filter(Boolean).map(row=>{const i=row.indexOf('\t'),[mode,type,sha]=row.slice(0,i).split(' ');assert.equal(type,'blob');return [row.slice(i+1),{mode,sha}];}));}
-function verifyEngineering(c=load()){
+function engineeringGitAt(root,...args){const r=spawnSync('git',['--no-replace-objects',...args],{cwd:root,encoding:'utf8',maxBuffer:2**24});assert.equal(r.status,0,args.join(' ')+': '+r.stderr);return r.stdout.trimEnd();}
+const engineeringGit=(...args)=>engineeringGitAt(ROOT,...args);
+function engineeringTree(ref,root=ROOT){return new Map(engineeringGitAt(root,'ls-tree','-r','-z',ref).split('\0').filter(Boolean).map(row=>{const i=row.indexOf('\t'),[mode,type,sha]=row.slice(0,i).split(' ');assert.equal(type,'blob');return [row.slice(i+1),{mode,sha}];}));}
+function verifyEngineering(c=load(),root=ROOT){
+ const git=(...args)=>engineeringGitAt(root,...args);
  const {engineering_source_transition:t,...history}=c;
- assert.equal(engineeringGit('rev-parse',ENGINEERING_BASE+'^{tree}'),ENGINEERING_TREE);
- engineeringGit('merge-base','--is-ancestor',ENGINEERING_BASE,'HEAD');
- const prior=engineeringGit('show',ENGINEERING_BASE+':'+MANIFEST);
+ assert.equal(git('rev-parse',ENGINEERING_BASE+'^{tree}'),ENGINEERING_TREE);
+ git('merge-base','--is-ancestor',ENGINEERING_BASE,'HEAD');
+ const prior=git('show',ENGINEERING_BASE+':'+MANIFEST);
  assert.deepEqual(history,JSON.parse(prior),'ENGINEERING_HISTORY_DRIFT');
- assert.equal(gitBlob(readFileSync(join(ROOT,MANIFEST))),engineeringGit('rev-parse','HEAD:'+MANIFEST),'ENGINEERING_MANIFEST_DIRTY');
+ assert.equal(gitBlob(readFileSync(join(root,MANIFEST))),git('rev-parse','HEAD:'+MANIFEST),'ENGINEERING_MANIFEST_DIRTY');
  assert.deepEqual(Object.keys(t).sort(),['authority','external_release','files','schema','source_base_sha','source_base_tree'].sort());
  assert.equal(t.schema,'ikant-engineering-source-transition/1');assert.equal(t.source_base_sha,ENGINEERING_BASE);assert.equal(t.source_base_tree,ENGINEERING_TREE);assert.equal(t.authority,0);assert.equal(t.external_release,'BLOCKED_EXTERNAL');
- const before=engineeringTree(ENGINEERING_BASE),after=engineeringTree('HEAD');
+ const before=engineeringTree(ENGINEERING_BASE,root),after=engineeringTree('HEAD',root);
  const delta=[...new Set([...before.keys(),...after.keys()])].filter(p=>JSON.stringify(before.get(p))!==JSON.stringify(after.get(p))&&!ENGINEERING_GENERATED.includes(p)).sort();
  assert.deepEqual(delta,[...ENGINEERING_SCOPE,MANIFEST].sort(),'ENGINEERING_SCOPE_DRIFT');
  assert.deepEqual(t.files.map(r=>r.path),ENGINEERING_SCOPE,'ENGINEERING_DECLARATION_SCOPE');
@@ -51,18 +57,23 @@ function verifyEngineering(c=load()){
   const old=before.get(row.path)??null,next=after.get(row.path)??null;
   assert.deepEqual(row,{path:row.path,before:old,after:next},'ENGINEERING_PIN:'+row.path);
   assert.notDeepEqual(old,next);
-  const p=join(ROOT,row.path);
+  const p=join(root,row.path);
   if(next){assert.equal(next.mode,'100644');assert.equal(gitBlob(readFileSync(p)),next.sha,'ENGINEERING_WORKTREE:'+row.path);}
   else assert.ok(!existsSync(p),'ENGINEERING_RETIRED_PATH:'+row.path);
   out.set(row.path,row);
  }
  for(const name of ['compositional-epistemic.mjs','compositional-epistemic-oracle.mjs'])assert.deepEqual(before.get('research/'+name),after.get('test/fixtures/compositional-epistemic/'+name),'ENGINEERING_RELOCATION_BYTES:'+name);
+ for(const [path,destination] of CLIENT_RELOCATIONS){
+  assert.ok(!after.has(path),'CLIENT_OLD_PATH_RETAINED:'+path);
+  assert.deepEqual(before.get(path),after.get(destination),'CLIENT_RELOCATION_BYTES:'+path);
+  assert.equal(gitBlob(readFileSync(join(root,destination))),before.get(path).sha,'CLIENT_RELOCATION_WORKTREE:'+path);
+ }
  for(const [path,change] of RESEARCH_RELOCATIONS){
-  const r=spawnSync('git',['--no-replace-objects','show',ENGINEERING_BASE+':'+path],{cwd:ROOT});assert.equal(r.status,0,path);
+  const r=spawnSync('git',['--no-replace-objects','show',ENGINEERING_BASE+':'+path],{cwd:root});assert.equal(r.status,0,path);
   assert.equal(gitBlob(r.stdout),before.get(path).sha);assert.ok(!after.has(path));
   let expected=r.stdout.toString('utf8');if(change){assert.equal(expected.split(change[0]).length,2,path);expected=expected.replace(...change);}
   const destination=archivedResearchPath(path);assert.equal(gitBlob(expected),after.get(destination).sha,'RESEARCH_RELOCATION_BYTES:'+path);
-  assert.deepEqual(readFileSync(join(ROOT,destination)),Buffer.from(expected));
+  assert.deepEqual(readFileSync(join(root,destination)),Buffer.from(expected));
  }
 
  return out;
@@ -493,7 +504,7 @@ function validate(c){
      item.allowed_blob_sha===item.baseline_blob_sha||!item.reason)
    errors.push('STAGING_UNJUSTIFIED_AMENDMENT:'+item.path);
   if(!existsSync(join(ROOT,item.path))||
-     gitBlob(readFileSync(join(ROOT,item.path)))!==item.allowed_blob_sha)
+     gitBlob(readFileSync(join(ROOT,item.path)))!==resolveEngineering(item.path,item.allowed_blob_sha))
    errors.push('STAGING_CURRENT_BLOB_DRIFT:'+item.path);
  }
  for(const path of stagingDisclosurePaths)if(!stageSeen.has(path))
@@ -926,6 +937,12 @@ test('SIMPLIFY 02 physical source check: every unmodified object retains its ori
    assert.equal(gitBlob(readFileSync(target)),resolveEngineering(path,row.allowed_blob_sha),'PR58_DECLARED_BYTES_DRIFT:'+path);
    continue;
   }
+  if(CLIENT_RELOCATIONS.has(path)){
+   assert.equal(engineeringRows.get(path)?.before?.sha,sha,'CLIENT_ORIGINAL_PIN:'+path);
+   assert.equal(engineeringRows.get(path)?.after,null);
+   assert.equal(gitBlob(readFileSync(join(ROOT,CLIENT_RELOCATIONS.get(path)))),sha);
+   continue;
+  }
   if(RESEARCH_RELOCATIONS.has(path)){
    assert.equal(engineeringRows.get(path)?.before?.sha,sha,'RESEARCH_ORIGINAL_PIN:'+path);
    assert.equal(engineeringRows.get(path)?.after,null);assert.ok(existsSync(join(ROOT,archivedResearchPath(path))));
@@ -1327,7 +1344,11 @@ test('Documentation governance exact successor preserves historical source and r
   assert.equal(gitBlob(readFileSync(join(ROOT,row.path))),activeLanguageBlob(c,row.path)??row.allowed_blob_sha,row.path);
  }
  const oldContract=JSON.parse(spawnSync('git',['show',transition.source_base_sha+':contracts/documentation-reader-dod.json'],{cwd:ROOT,encoding:'utf8'}).stdout),newContract=JSON.parse(read('contracts/documentation-reader-dod.json'));
- for(const [key,value] of Object.entries(oldContract))assert.deepEqual(newContract[key],value,'HISTORICAL_DOCUMENT_CONTRACT_DRIFT:'+key);
+ for(const [key,value] of Object.entries(oldContract)){
+  const expected=key==='limits'?{...value,private_plugin:CLIENT_RELOCATIONS.get(value.private_plugin)??value.private_plugin}:value;
+  assert.deepEqual(newContract[key],expected,'HISTORICAL_DOCUMENT_CONTRACT_DRIFT:'+key);
+ }
+ assert.equal(newContract.limits.private_plugin,CLIENT_RELOCATIONS.get(oldContract.limits.private_plugin));
  const oldTest=spawnSync('git',['show',transition.source_base_sha+':test/documentation-reticulum.test.mjs'],{cwd:ROOT,encoding:'utf8'}).stdout;assert.ok(read('test/documentation-reticulum.test.mjs').startsWith(oldTest),'HISTORICAL_DOCUMENT_ORACLE_LOSS');
  const forged=structuredClone(c);forged.documentation_governance_source_transitions.files[0].allowed_blob_sha='0'.repeat(40);
  assert.ok(validate(forged).includes('DOCUMENTATION_SOURCE_DRIFT:README.md'));
@@ -1808,14 +1829,24 @@ test('F05 class hardening preserves authentic PR129 source transitions and rejec
 
 // The legacy source assertions above remain live. Counterexamples exercise the
 // new transition itself, including physical bytes and neutral restoration.
+// Physical source lesions must not race handoff/build tests on the shared checkout.
+function withIsolatedEngineeringWorktree(run){
+ const temporary=mkdtempSync(join(tmpdir(),'ikant-engineering-lesion-')),root=join(temporary,'tree');
+ let added=false;
+ try{engineeringGit('worktree','add','--detach',root,engineeringGit('rev-parse','HEAD'));added=true;return run(root);}
+ finally{if(added)engineeringGit('worktree','remove','--force',root);rmSync(temporary,{recursive:true,force:true});}
+}
 test('Engineering source transition rejects altered declaration and physical drift',()=>{
  const original=load();assert.equal(verifyEngineering(original).size,ENGINEERING_SCOPE.length);
  assert.equal(resolveEngineering('unchanged-unmapped',undefined),undefined);
  for(const mutate of [x=>x.engineering_source_transition.files.pop(),x=>x.engineering_source_transition.files[0].after.sha='0'.repeat(40),x=>x.engineering_source_transition.authority=1,x=>x.objects.pop()]){const bad=structuredClone(original);mutate(bad);assert.throws(()=>verifyEngineering(bad));}
- for(const path of ['README.md','package.json',archivedResearchPath('scripts/r11-stress.mjs')]){
-  const target=join(ROOT,path),bytes=readFileSync(target);
-  try{writeFileSync(target,Buffer.concat([bytes,Buffer.from('\nUNAUTHORIZED_CURRENT_BYTES\n')]));assert.throws(()=>verifyEngineering(),e=>e.message.includes('ENGINEERING_WORKTREE:'+path));}finally{writeFileSync(target,bytes);}
- }
+ withIsolatedEngineeringWorktree(root=>{
+  for(const path of ['README.md','package.json',archivedResearchPath('scripts/r11-stress.mjs'),...CLIENT_RELOCATIONS.values()]){
+   const target=join(root,path),bytes=readFileSync(target);
+   try{writeFileSync(target,Buffer.concat([bytes,Buffer.from('\nUNAUTHORIZED_CURRENT_BYTES\n')]));assert.throws(()=>verifyEngineering(loadSourceManifest(root),root),e=>e.message.includes('ENGINEERING_WORKTREE:'+path));}finally{writeFileSync(target,bytes);}
+  }
+  assert.equal(verifyEngineering(loadSourceManifest(root),root).size,ENGINEERING_SCOPE.length);
+ });
  assert.equal(verifyEngineering().size,ENGINEERING_SCOPE.length);
 });
 
@@ -1846,23 +1877,23 @@ test('Developer root map covers the actual Git root and rejects missing or retir
 });
 
 
-test('Engineering source projection restores exact historical data and rejects physical descriptor drift',()=>{
- const p=join(ROOT,MANIFEST),raw=readFileSync(p),compact=JSON.parse(raw);
- const {engineering_source_transition:successor,...history}=load();
+test('Engineering source projection restores exact historical data and rejects physical descriptor drift',()=>withIsolatedEngineeringWorktree(root=>{
+ const p=join(root,MANIFEST),raw=readFileSync(p),compact=JSON.parse(raw);
+ const {engineering_source_transition:successor,...history}=loadSourceManifest(root);
  assert.deepEqual(history,JSON.parse(engineeringGit('show',ENGINEERING_BASE+':'+MANIFEST)));
  for(const change of [x=>x.history.commit='0'.repeat(40),x=>x.history.tree='0'.repeat(40),x=>x.history.blob='0'.repeat(40),x=>x.engineering_source_transition.authority=1,x=>x.objects=[]]){
   const bad=structuredClone(compact);change(bad);
-  try{writeFileSync(p,JSON.stringify(bad));assert.throws(()=>load(),/CRI_COMPLETION_SOURCE_PROJECTION/);}finally{writeFileSync(p,raw);}
+  try{writeFileSync(p,JSON.stringify(bad));assert.throws(()=>loadSourceManifest(root),/CRI_COMPLETION_SOURCE_PROJECTION/);}finally{writeFileSync(p,raw);}
  }
- assert.deepEqual(readFileSync(p),raw);assert.deepEqual(load().engineering_source_transition,successor);
-});
+ assert.deepEqual(readFileSync(p),raw);assert.deepEqual(loadSourceManifest(root).engineering_source_transition,successor);
+}));
 
- test('Engineering source resolver preserves previous pin, rejects forged successor and restores physical bytes',()=>{
- const m=load(),path='package.json',row=m.engineering_source_transition.files.find(x=>x.path===path),p=join(ROOT,path),bytes=readFileSync(p);
- assert.equal(resolveEngineeringPin(m,path,row.before.sha),row.after.sha);
- assert.equal(resolveEngineeringPin(m,path,'0'.repeat(40)),'0'.repeat(40));
+ test('Engineering source resolver preserves previous pin, rejects forged successor and restores physical bytes',()=>withIsolatedEngineeringWorktree(root=>{
+ const m=loadSourceManifest(root),path='package.json',row=m.engineering_source_transition.files.find(x=>x.path===path),p=join(root,path),bytes=readFileSync(p);
+ assert.equal(resolveEngineeringPin(m,path,row.before.sha,root),row.after.sha);
+ assert.equal(resolveEngineeringPin(m,path,'0'.repeat(40),root),'0'.repeat(40));
  const bad=structuredClone(m);bad.engineering_source_transition.files.find(x=>x.path===path).after.sha='0'.repeat(40);
- assert.throws(()=>resolveEngineeringPin(bad,path,row.before.sha),/ENGINEERING_PIN_SUCCESSOR/);
- try{writeFileSync(p,Buffer.concat([bytes,Buffer.from(' ')]));assert.throws(()=>resolveEngineeringPin(m,path,row.before.sha),/ENGINEERING_PIN_SUCCESSOR/);}finally{writeFileSync(p,bytes);}
- assert.equal(resolveEngineeringPin(m,path,row.before.sha),row.after.sha);
- });
+ assert.throws(()=>resolveEngineeringPin(bad,path,row.before.sha,root),/ENGINEERING_PIN_SUCCESSOR/);
+ try{writeFileSync(p,Buffer.concat([bytes,Buffer.from(' ')]));assert.throws(()=>resolveEngineeringPin(m,path,row.before.sha,root),/ENGINEERING_PIN_SUCCESSOR/);}finally{writeFileSync(p,bytes);}
+ assert.equal(resolveEngineeringPin(m,path,row.before.sha,root),row.after.sha);
+ }));

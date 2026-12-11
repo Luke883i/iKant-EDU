@@ -39,9 +39,11 @@ The service owner reports [public Render Free staging](https://ikant-edu-mcp-sta
 
 ## Implemented minimal infrastructure
 
-- `integrations/ikant-cognitive-gateway/plugin.json`: portable private
+The repository stores two flat, byte-preserved client inputs in `assets/ikant-cognitive-gateway/`; only the generated package uses the required `skills/ikant-cognitive-gateway/SKILL.md` hierarchy. The manual Project remains independent.
+
+- `assets/ikant-cognitive-gateway/plugin.json`: portable private
   candidate manifest, no invented server URL or embedded secrets.
-- `integrations/ikant-cognitive-gateway/skills/ikant-cognitive-gateway/SKILL.md`:
+- `assets/ikant-cognitive-gateway/SKILL.md`:
   turn invocation and fail-closed OneShell delivery rules.
 - `scripts/prepare-ikant-plugin.mjs`: local staging of the existing
   *remote* MCP endpoint into `mcp.json` using an independently supplied
