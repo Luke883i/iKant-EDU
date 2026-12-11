@@ -1,5 +1,5 @@
 // Reproducible structural stress only: synthetic dialogues are not independent semantic evaluation.
-import {cognitiveTurn,verifyLocalTurnReceipt} from '../src/core.mjs';
+import {cognitiveTurn,verifyLocalTurnReceipt} from '../../../src/core.mjs';
 import {openSync,writeSync,closeSync,writeFileSync} from 'node:fs';
 const opts=Object.fromEntries(process.argv.slice(2).filter(x=>x.startsWith('--')).map(x=>x.slice(2).split('=',2)));
 const count=Number(opts.dialogues??100);

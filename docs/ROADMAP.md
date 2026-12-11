@@ -241,10 +241,10 @@ Questa sezione aggiorna la realizzazione K2 del software senza cambiare la basel
 
 ## Fonti archiviate (non roadmap attive)
 
-- `contracts/mcp-r10-release-gate.json` — prova genealogica interna, non fonte attuale degli stati.
-- `contracts/mcp-release-roadmap-r10.json` — prova genealogica interna, non fonte attuale degli stati.
-- `contracts/m1-linear-roadmap.json` — prova genealogica interna, non fonte attuale degli stati.
-- `contracts/m2-linear-roadmap.json` — prova genealogica interna, non fonte attuale degli stati.
+- `archive/legacy/contracts/mcp-r10-release-gate.json` — prova genealogica interna, non fonte attuale degli stati.
+- `archive/legacy/contracts/mcp-release-roadmap-r10.json` — prova genealogica interna, non fonte attuale degli stati.
+- `archive/legacy/contracts/m1-linear-roadmap.json` — prova genealogica interna, non fonte attuale degli stati.
+- `archive/legacy/contracts/m2-linear-roadmap.json` — prova genealogica interna, non fonte attuale degli stati.
 
 **Controlli:** `node scripts/canonical-roadmap-check.mjs --check` e `node scripts/canonical-roadmap-mutants.mjs` dopo checkout autorizzato. `PASS_SCOPED` del checkpoint K0 non significa M1_PRODUCT, M2_GLOBAL, M3, M4, W4, W5 o rilascio.
 

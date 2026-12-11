@@ -6,13 +6,13 @@ from pathlib import Path
 import subprocess, tempfile, shutil, json
 ROOT=Path(__file__).resolve().parents[1]
 CASES=[
- ('root_not_and','contracts/mcp-release-roadmap-r10.json','"GLOBAL_MCP_CONNECTED": [','"GLOBAL_FALSE": [','AND_GATE_DRIFT'),
- ('external_group_removed','contracts/mcp-release-roadmap-r10.json','"EXTERNAL_CONNECTION"\n    ],','"NO_EXTERNAL"\n    ],','AND_GATE_DRIFT'),
- ('external_false_pass','contracts/mcp-release-roadmap-r10.json','"id": "E00",\n      "kind": "EXTERNAL",\n      "owner": "workspace admin",','"id": "E00",\n      "kind": "EXTERNAL",\n      "owner": "",','MISSING_OWNER_OR_ORACLE'),
- ('release_status_forged','contracts/mcp-release-roadmap-r10.json','"positive": "real ChatGPT plugin connected with tool discovery and two-turn evidence",\n      "negative": "ChatGPT instruction alone or URL alone falsely claims connected",\n      "depends_on": [\n        "R07"\n      ],\n      "status": "BLOCKED_EXTERNAL"','"positive": "real ChatGPT plugin connected with tool discovery and two-turn evidence",\n      "negative": "ChatGPT instruction alone or URL alone falsely claims connected",\n      "depends_on": [\n        "R07"\n      ],\n      "status": "PASS_GLOBAL"','FALSE_EXTERNAL_PASS'),
- ('duplicate_node','contracts/mcp-release-roadmap-r10.json','"id": "H",\n      "name": "ChatGPT Host and workspace"','"id": "U",\n      "name": "ChatGPT Host and workspace"','DUPLICATE_GRAPH_NODE'),
- ('dangling_edge','contracts/mcp-release-roadmap-r10.json','"source": "U",\n      "target": "H"','"source": "NOWHERE",\n      "target": "H"','DANGLING_GRAPH_EDGE'),
- ('missing_oracle','contracts/mcp-release-roadmap-r10.json','"positive": "main/tree W4 merge authenticated and clean"','"positive": ""','MISSING_OWNER_OR_ORACLE'),
+ ('root_not_and','archive/legacy/contracts/mcp-release-roadmap-r10.json','"GLOBAL_MCP_CONNECTED": [','"GLOBAL_FALSE": [','AND_GATE_DRIFT'),
+ ('external_group_removed','archive/legacy/contracts/mcp-release-roadmap-r10.json','"EXTERNAL_CONNECTION"\n    ],','"NO_EXTERNAL"\n    ],','AND_GATE_DRIFT'),
+ ('external_false_pass','archive/legacy/contracts/mcp-release-roadmap-r10.json','"id": "E00",\n      "kind": "EXTERNAL",\n      "owner": "workspace admin",','"id": "E00",\n      "kind": "EXTERNAL",\n      "owner": "",','MISSING_OWNER_OR_ORACLE'),
+ ('release_status_forged','archive/legacy/contracts/mcp-release-roadmap-r10.json','"positive": "real ChatGPT plugin connected with tool discovery and two-turn evidence",\n      "negative": "ChatGPT instruction alone or URL alone falsely claims connected",\n      "depends_on": [\n        "R07"\n      ],\n      "status": "BLOCKED_EXTERNAL"','"positive": "real ChatGPT plugin connected with tool discovery and two-turn evidence",\n      "negative": "ChatGPT instruction alone or URL alone falsely claims connected",\n      "depends_on": [\n        "R07"\n      ],\n      "status": "PASS_GLOBAL"','FALSE_EXTERNAL_PASS'),
+ ('duplicate_node','archive/legacy/contracts/mcp-release-roadmap-r10.json','"id": "H",\n      "name": "ChatGPT Host and workspace"','"id": "U",\n      "name": "ChatGPT Host and workspace"','DUPLICATE_GRAPH_NODE'),
+ ('dangling_edge','archive/legacy/contracts/mcp-release-roadmap-r10.json','"source": "U",\n      "target": "H"','"source": "NOWHERE",\n      "target": "H"','DANGLING_GRAPH_EDGE'),
+ ('missing_oracle','archive/legacy/contracts/mcp-release-roadmap-r10.json','"positive": "main/tree W4 merge authenticated and clean"','"positive": ""','MISSING_OWNER_OR_ORACLE'),
  ('wrong_protocol','src/server.mjs',"export const MCP_PROTOCOL_VERSION='2025-06-18'","export const MCP_PROTOCOL_VERSION='2001-01-01'",'PROTOCOL_CHANGE_REQUIRES_REBASE'),
  ('tool_name_missing','src/server.mjs',"name:'ikant_memory_view'","name:'ikant_zombie'",'MISSING_ikant_memory_view'),
  ('no_local_only_guard','src/server.mjs',"if(!['127.0.0.1','::1'].includes(host))throw","if(false)throw",'AUDIT_SOURCE_DRIFT_server_host_loopback_only'),

@@ -60,7 +60,23 @@
       },
       {
         "path": "README.md",
-        "allowed_blob_sha": "826c6129d9a63b3563405f437ba6ee6b0cb031ed"
+        "allowed_blob_sha": "a2380195a323351c10fdcc3e35ff61933ba74960"
+      },
+      {
+        "path": "archive/legacy/contracts/m1-linear-roadmap.json",
+        "allowed_blob_sha": "4167201ded97d743327fd733723514ce8a10d171"
+      },
+      {
+        "path": "archive/legacy/contracts/m2-linear-roadmap.json",
+        "allowed_blob_sha": "c3f34e972efcde52338d4d6738833e546c4fc088"
+      },
+      {
+        "path": "archive/legacy/contracts/mcp-r10-release-gate.json",
+        "allowed_blob_sha": "cae121638808df2164653fe4270722843bf927aa"
+      },
+      {
+        "path": "archive/legacy/contracts/mcp-release-roadmap-r10.json",
+        "allowed_blob_sha": "7263fff8b1e647a8a82f352d814204afb9d62cf3"
       },
       {
         "path": "archive/legacy/docs/P0_ONESHELL_FIELD_GATE.md",
@@ -84,7 +100,7 @@
       },
       {
         "path": "archive/legacy/research/README.md",
-        "allowed_blob_sha": "581adb0932d127d6687479452662c7d1e1de249f"
+        "allowed_blob_sha": "5d2554d670d4a99fedabcf82689880ddee9c1130"
       },
       {
         "path": "archive/legacy/research/apply-to-pinned-repo.py",
@@ -99,6 +115,10 @@
         "allowed_blob_sha": "dc833fa8f2fe10f7d68300cb688d111e4e93722a"
       },
       {
+        "path": "archive/legacy/research/r11-stress.mjs",
+        "allowed_blob_sha": "2fcc8470eb0e30b15cdb0bc07895641e910e2898"
+      },
+      {
         "path": "archive/legacy/research/recurrent-coordination-evaluation.mjs",
         "allowed_blob_sha": "6e8ae08c9e7aa6c249245f2662339e5fb05077c0"
       },
@@ -111,6 +131,10 @@
         "allowed_blob_sha": "2b17fa26019a0de0f5487eafca51eddb3e4a02e2"
       },
       {
+        "path": "archive/legacy/research/v4-stress-repro.mjs",
+        "allowed_blob_sha": "0b2ab6eb996632f491d1eabcce644b8928d9b256"
+      },
+      {
         "path": "archive/research/README.md",
         "allowed_blob_sha": "efbf1a3d70217170ccb34a323df619f132908f29"
       },
@@ -121,6 +145,10 @@
       {
         "path": "archive/research/sources.json",
         "allowed_blob_sha": "63d0ff2870e541b8f72069c23aafcbc131617dcb"
+      },
+      {
+        "path": "contracts/canonical-roadmap.json",
+        "allowed_blob_sha": "e57d3e2a87786807829d9b6e34f767df4a359fcd"
       },
       {
         "path": "contracts/central-self-production-admission.json",
@@ -144,11 +172,27 @@
       },
       {
         "path": "contracts/documentation-reader-dod.json",
-        "allowed_blob_sha": "cdf56612b316de9b8edd952dc42f3d96d8148556"
+        "allowed_blob_sha": "71354691562f39692c22ce1d80032d02fb06184d"
       },
       {
         "path": "contracts/knowledge-triangle.json",
-        "allowed_blob_sha": "423f7a8b801311395bee8cddccbcf1eea26ec9ac"
+        "allowed_blob_sha": "b3e814bab23e4672209f13ec4c8039a31d5bb9f4"
+      },
+      {
+        "path": "contracts/m1-linear-roadmap.json",
+        "allowed_blob_sha": null
+      },
+      {
+        "path": "contracts/m2-linear-roadmap.json",
+        "allowed_blob_sha": null
+      },
+      {
+        "path": "contracts/mcp-r10-release-gate.json",
+        "allowed_blob_sha": null
+      },
+      {
+        "path": "contracts/mcp-release-roadmap-r10.json",
+        "allowed_blob_sha": null
       },
       {
         "path": "docs/CENTRAL_SELF_INTEGRATION.md",
@@ -164,23 +208,35 @@
       },
       {
         "path": "docs/INDEX.md",
-        "allowed_blob_sha": "62348eddaa87187467bc320377cf6ed4287332e4"
+        "allowed_blob_sha": "21e4b2209c7e614238d4adbc1b1a0603fe0ada2a"
       },
       {
         "path": "docs/INDUSTRIAL_ASSURANCE.md",
         "allowed_blob_sha": "df941cb11c7b4f8a3eae6188c563f0da39f5ca1b"
       },
       {
+        "path": "docs/K1_ASSURANCE.md",
+        "allowed_blob_sha": "cc1f4b80cdbeeb4e216aa5515f705db4ab8a7d93"
+      },
+      {
+        "path": "docs/M1_TURN_PARITY.md",
+        "allowed_blob_sha": "793929274bb82995c7e79e12ea72f09bf583181f"
+      },
+      {
+        "path": "docs/M2_SECURITY_PROTOCOL.md",
+        "allowed_blob_sha": "2f824d09932b7c4cdc1800c4265510cc8061deed"
+      },
+      {
         "path": "docs/MCP_FIRST_DEVELOPER.md",
-        "allowed_blob_sha": "120c5954b304aac58d48f98fc4163f5395b79833"
+        "allowed_blob_sha": "d89157c5ef294be373347c35bd5ef0874f6f1023"
       },
       {
         "path": "docs/MCP_R10_RELEASE_GATE.md",
-        "allowed_blob_sha": "5168c3a5c5c674e94fa27237b9328233b02818c9"
+        "allowed_blob_sha": "b597ee64445fd4f6f04932f365f64e5970e5374d"
       },
       {
         "path": "docs/MCP_RELEASE_READINESS.md",
-        "allowed_blob_sha": "3a8e7021cfd58347d22fc83f9b0563d74a9559c1"
+        "allowed_blob_sha": "2355239a6df0755d3def77896c05f582a7e74e04"
       },
       {
         "path": "docs/P0_ONESHELL_FIELD_GATE.md",
@@ -203,6 +259,10 @@
         "allowed_blob_sha": "c535d2938bccb229516641cd400a4709abc3e859"
       },
       {
+        "path": "docs/ROADMAP.md",
+        "allowed_blob_sha": "098ac7e2afa83d4f6d7b241c4684f3fa89b0c162"
+      },
+      {
         "path": "docs/V4_CORA_CONVERGENCE.md",
         "allowed_blob_sha": "79c77f138d2159999b95fc279ce649fc5227b937"
       },
@@ -212,7 +272,7 @@
       },
       {
         "path": "package.json",
-        "allowed_blob_sha": "b83b8d52f09c1a110034c4049d26935e9b7488a9"
+        "allowed_blob_sha": "a7898e83c891d0ecd070739b376132c583d48648"
       },
       {
         "path": "project/INSTALL_SESSION_CHAT.md",
@@ -228,11 +288,11 @@
       },
       {
         "path": "scripts/adaptive-local-adoption.mjs",
-        "allowed_blob_sha": "3825e9d3095e8cc2caad668a291def28ee43cd13"
+        "allowed_blob_sha": "224069f6325a16049ab0b4258d87f761d7e4c69e"
       },
       {
         "path": "scripts/adaptive-recurrent-learning.mjs",
-        "allowed_blob_sha": "5c4dc9b022c95d550379376e9145cff7251e4ed0"
+        "allowed_blob_sha": "93288d95acd174337ac034966f93875974972ce5"
       },
       {
         "path": "scripts/apply-to-pinned-repo.py",
@@ -243,8 +303,48 @@
         "allowed_blob_sha": "b439d3408e90205c5cf853c56d86a51f8baff50b"
       },
       {
+        "path": "scripts/canonical-roadmap-check.mjs",
+        "allowed_blob_sha": "2b3e278978d47cf14c2a91c51eaa761e147a4dbe"
+      },
+      {
+        "path": "scripts/canonical-roadmap-mutants.mjs",
+        "allowed_blob_sha": "a284766b141cec4b341cb62e78cfd83b7232b72f"
+      },
+      {
         "path": "scripts/decision-control-contract-check.mjs",
         "allowed_blob_sha": "2ce804339986f91f4f8592482712174b0660aa89"
+      },
+      {
+        "path": "scripts/k1-build.mjs",
+        "allowed_blob_sha": "2a5de79ea8598092a41570b4c8a3b94aa689d006"
+      },
+      {
+        "path": "scripts/k1-verify-build.mjs",
+        "allowed_blob_sha": "f3005fd87483a31af9354696b241f37451ca14c1"
+      },
+      {
+        "path": "scripts/m1-parity-contract-check.mjs",
+        "allowed_blob_sha": "8b5fc5291d92abd1af95ae99f8ae15b07f992022"
+      },
+      {
+        "path": "scripts/m2-contract-check.mjs",
+        "allowed_blob_sha": "9e5e4594c99c4c8334ba305c97dad3149b86b975"
+      },
+      {
+        "path": "scripts/mcp-release-audit.mjs",
+        "allowed_blob_sha": "7499ea8074abc22283de118a064a4a65cb551127"
+      },
+      {
+        "path": "scripts/mcp-release-mutants.py",
+        "allowed_blob_sha": "f6e8ff2408da03858573be50ba1750825e727db3"
+      },
+      {
+        "path": "scripts/r11-stress.mjs",
+        "allowed_blob_sha": null
+      },
+      {
+        "path": "scripts/readme-reticular-mutants.py",
+        "allowed_blob_sha": "303ab9d45242bb6c75f34d31e7842766c2871906"
       },
       {
         "path": "scripts/recurrent-coordination-evaluation.mjs",
@@ -252,27 +352,39 @@
       },
       {
         "path": "scripts/recurrent-integral-completion.mjs",
-        "allowed_blob_sha": "f7477b19bae151d631e62dd4aa9e3ff0a828c85b"
+        "allowed_blob_sha": "c1796c340081cbf05433ca62d9d07ecec79e9577"
       },
       {
         "path": "scripts/semantic-adversarial-campaign.mjs",
         "allowed_blob_sha": null
       },
       {
+        "path": "scripts/v4-stress-repro.mjs",
+        "allowed_blob_sha": null
+      },
+      {
         "path": "src/cognitive-backlog.mjs",
-        "allowed_blob_sha": "e7901cce27c344b3ae7c9302e507cb4a6e985438"
+        "allowed_blob_sha": "52d3d8153788d60770174ccc886e4577a84a8ef4"
       },
       {
         "path": "src/core.mjs",
-        "allowed_blob_sha": "47a4aab496b790438f5330c10f5e3cdcb78f3039"
+        "allowed_blob_sha": "23f15dcd18f6ef187a520379b713b8e96a7fb770"
       },
       {
         "path": "src/faculties.mjs",
-        "allowed_blob_sha": "7d854ae8cd633f772834e827a31db4f09c69ab12"
+        "allowed_blob_sha": "9244d6ebc08230df599a21ae41041beb04e1b1cc"
+      },
+      {
+        "path": "src/server.mjs",
+        "allowed_blob_sha": "db1a41ea07d1c07f6df43c22f3e687722615ffa8"
+      },
+      {
+        "path": "src/session-bootstrap.mjs",
+        "allowed_blob_sha": "998c401dd33275b61de8407c551c919620ce2612"
       },
       {
         "path": "test/adaptive-recurrent-learning.test.mjs",
-        "allowed_blob_sha": "833d5c5f60b1db573a38567d0ff4c110d52d7ccd"
+        "allowed_blob_sha": "4b890e088d5336ed1514910fe23592441a794759"
       },
       {
         "path": "test/adaptive-strategy.test.mjs",
@@ -283,12 +395,20 @@
         "allowed_blob_sha": "417c46c9b21bcc13bdd7dec6ae92f12d62afaf24"
       },
       {
+        "path": "test/canonical-roadmap.test.mjs",
+        "allowed_blob_sha": "9f946aff6edc9d5ec6a1e2dd1fcfe02f9e324c3e"
+      },
+      {
         "path": "test/central-self-contract.test.mjs",
         "allowed_blob_sha": "7132c50ff8f7f8ab4fc2566ba17b539f45f65160"
       },
       {
         "path": "test/central-self-handoff-coherence.test.mjs",
         "allowed_blob_sha": "050cc839481d6eea2759bbec355c119bfc574cb3"
+      },
+      {
+        "path": "test/complete-cognition.test.mjs",
+        "allowed_blob_sha": "b5b47fe2cd6da9520d9413ba38f7ad55cd8a4438"
       },
       {
         "path": "test/compositional-epistemic.test.mjs",
@@ -304,7 +424,7 @@
       },
       {
         "path": "test/dialogue-composition-adoption.test.mjs",
-        "allowed_blob_sha": "d34fdfe4325653ec63a1a303cb2c67e5ebb33b42"
+        "allowed_blob_sha": "8e81b57381f5b3ede29794c0a3d7120ed8ec8b06"
       },
       {
         "path": "test/e2e.test.mjs",
@@ -323,20 +443,52 @@
         "allowed_blob_sha": "5dd23c57409c6e1fa84c1f473e9eb2ea551dc432"
       },
       {
+        "path": "test/k1-build.test.mjs",
+        "allowed_blob_sha": "4da7a11ba6fdb6cef118adb2c330a1d1b4aaecaf"
+      },
+      {
+        "path": "test/m1-contract.test.mjs",
+        "allowed_blob_sha": "4aa5dbb428797d4a03d1ea96cba128abf3179461"
+      },
+      {
+        "path": "test/m2-contract.test.mjs",
+        "allowed_blob_sha": "250189093248844f476ca2a9d92a348d539199db"
+      },
+      {
+        "path": "test/mcp-r10-release-gate.test.mjs",
+        "allowed_blob_sha": "4a48250c35d4ff076ebc82e8a86bd1fcf34dd668"
+      },
+      {
+        "path": "test/mcp-release-gate.test.mjs",
+        "allowed_blob_sha": "8fe0b3e0bd7596004adf987cda5d5c0a3edcdad9"
+      },
+      {
         "path": "test/r11-self-regulation.test.mjs",
         "allowed_blob_sha": "989fa3b161e0f158c2654aa543695afc714442a9"
       },
       {
+        "path": "test/readme-reticular.test.mjs",
+        "allowed_blob_sha": "fa226c5bee8faae97c15213c0db27eb81de400c8"
+      },
+      {
         "path": "test/repository-simplification-contract.test.mjs",
-        "allowed_blob_sha": "87e669490ec176e1209d1eba1e6fd8d7b0cd2133"
+        "allowed_blob_sha": "ea5e05b00aed511707cec0ffbe4a2802bda49a0e"
       },
       {
         "path": "test/semantic-offline.test.mjs",
         "allowed_blob_sha": null
       },
       {
+        "path": "test/session-handoff.test.mjs",
+        "allowed_blob_sha": "7f947abb8eaa7e0a73e6db19290bd1927c3a78a5"
+      },
+      {
         "path": "test/surface-unification.test.mjs",
         "allowed_blob_sha": "db9c51b6f2911fc4f267fa99051e35da78c47271"
+      },
+      {
+        "path": "test/v5-prompt-mutant-sensitivity.test.mjs",
+        "allowed_blob_sha": "58a130cfc042871b7c7eaa525edc6af9c0fb1068"
       },
       {
         "path": "test/w2-bounded-fallback.test.mjs",

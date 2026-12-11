@@ -7,7 +7,7 @@
   "base": "a497c4d45e4c25f71f635d663a4d9026aa2edfe2",
   "base_tree": "33fbf0a938e663e7dd0bf3824610b85d45c56d60",
   "previous_core_blob": "c9354bf1f1bb0ca9c0f53927ab0236860cd3799d",
-  "candidate_core_blob": "47a4aab496b790438f5330c10f5e3cdcb78f3039",
+  "candidate_core_blob": "23f15dcd18f6ef187a520379b713b8e96a7fb770",
   "predecessors": [
     {
       "path": "contracts/complete-cognition.json",

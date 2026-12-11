@@ -5,8 +5,8 @@
  */
 import {createHash} from 'node:crypto';
 import {execFileSync} from 'node:child_process';
-import {readFileSync,lstatSync,realpathSync,existsSync,accessSync,constants,mkdtempSync,rmSync,writeFileSync} from 'node:fs';
-import {dirname,resolve,join,isAbsolute} from 'node:path';
+import {readFileSync,lstatSync,realpathSync,accessSync,constants,mkdtempSync,rmSync,writeFileSync} from 'node:fs';
+import {resolve,join,isAbsolute} from 'node:path';
 import {tmpdir} from 'node:os';
 import {fileURLToPath} from 'node:url';
 // Delay loading the cognitive core until after source verification.

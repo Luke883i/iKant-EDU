@@ -22,7 +22,7 @@ export function buildRelease({outputDir=arg('out','dist'),expectedHead=arg('expe
  if(expectedTree&&tree!==expectedTree)fail('TREE_DRIFT');
  if(!/^[0-9a-f]{40}$/.test(head)||!/^[0-9a-f]{40}$/.test(tree))fail('NOT_A_GIT_TREE');
  const files=git(['ls-tree','-r','--name-only','-z',head,'--','src','assets','project','ontology.json','package.json','package-lock.json','README.md','docs/COGNITIVE_RESPONSIBILITIES.md','docs/MCP_FIRST_DEVELOPER.md','docs/ROADMAP.md','contracts/documentation-reader-dod.json'])
-  .toString('utf8').split('\0').filter(Boolean).sort();
+  .toString('utf8').split('\0').filter(path=>path&&path!=='src/paired-llm.mjs'&&path!=='src/shared-ux-projection.mjs').sort();
  if(files.length<15||!files.includes('ontology.json')||!files.includes('package-lock.json')||!files.includes('src/core.mjs')||!['README.md','docs/COGNITIVE_RESPONSIBILITIES.md','docs/MCP_FIRST_DEVELOPER.md','docs/ROADMAP.md','contracts/documentation-reader-dod.json'].every(p=>files.includes(p)))fail('FILE_INVENTORY_INCOMPLETE');
  const stage=mkdtempSync(join(tmpdir(),'ikant-k1-build-'));
  try{

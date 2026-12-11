@@ -1740,7 +1740,7 @@ function dialogueKnowledgeEnabled(){
 function boundedRepairOracle(question,answer){
  const m=/^(?:What is|Quanto fa) ([0-9]{1,6}) \+ ([0-9]{1,6})\?$/iu.exec(question);
  if(!m)return null;
- const n=/^([0-9]{1,7})\.?$/u.exec(answer);
+ const n=/^(?:(?:The result is |Il risultato è ))?([0-9]{1,7})\.?$/u.exec(answer);
  return !!n&&Number(n[1])===Number(m[1])+Number(m[2]);
 }
 // Pure, read-only construction of the bounded local answer. No provider, state

@@ -895,3 +895,12 @@ test('Lab 3C2b distinct predecessor branches require the operator binding',async
   const q=createRecurrentLocalLearning(opts);try{assert.deepEqual(q.snapshot().history.slice(0,-1),a.checkpoint.report.history);assert.deepEqual(await q.readState(),a.checkpoint.state);assert.equal(replayLearningHistory(q.snapshot()),true);}finally{await q.close();}
  }finally{spawnSync('git',['worktree','remove','--force',work],{cwd:root,stdio:'ignore'});rmSync(work,{recursive:true,force:true});}
 });
+
+// The last functional checkout before the ingress-only source drift.
+test('04CD ingress successor preserves an actual predecessor checkpoint',()=>verifyMethodMigration({parent:"cd3b4719de23f22e6a1cc65c2a2d78eced30d6aa", source:"6d932cb7b670f774aa039ae276b3987aad9a2d10ac4e478ad8e5bc433db9e7fa", adoption:"3825e9d3095e8cc2caad668a291def28ee43cd13", reverse:true, alien:true}));
+
+// Private binding contraction: authenticate and requalify the actual predecessor.
+test('04CD2 private binding successor preserves an actual predecessor checkpoint',()=>verifyMethodMigration({parent:"3d707ff12e925a6e266c0568847558ad12c47b41", source:"f1cca65723b45b71a74b826f5362943f6fe87743400b83eaf7340555e5de2e3c", adoption:"b02e20714dcfea6a25e3a797950c5612b644f55f", reverse:true, alien:true}));
+
+// Bounded repair successor: authenticate and requalify the actual predecessor.
+test('04CD3 bounded repair successor preserves an actual predecessor checkpoint',()=>verifyMethodMigration({parent:"bd34dd585c60df3a3c999342998a39baa189d58c", source:"1d4f881130659f3c0b5c6d3662c1e2f9b255095c964e6dd9604da57e58b84058", adoption:"161c0c8d2697c08c2c10969764d3791a82229396", reverse:true, alien:true}));

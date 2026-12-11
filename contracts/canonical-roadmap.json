@@ -35,10 +35,10 @@
     "claims": "SOURCE_AND_LOCAL_CI_DO_NOT_PROVE_EXTERNAL_IDENTITY_OR_DEPLOYMENT"
   },
   "archived_roadmaps": [
-    "contracts/mcp-r10-release-gate.json",
-    "contracts/mcp-release-roadmap-r10.json",
-    "contracts/m1-linear-roadmap.json",
-    "contracts/m2-linear-roadmap.json"
+    "archive/legacy/contracts/mcp-r10-release-gate.json",
+    "archive/legacy/contracts/mcp-release-roadmap-r10.json",
+    "archive/legacy/contracts/m1-linear-roadmap.json",
+    "archive/legacy/contracts/m2-linear-roadmap.json"
   ],
   "source_oracles": [
     "contracts/m1-turn-parity.json",

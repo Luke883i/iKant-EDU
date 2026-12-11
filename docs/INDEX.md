@@ -69,7 +69,7 @@ Begin with [the research index](../archive/legacy/research/README.md) and [open 
 - [V5 reviewed-30 evidence ledger](../checks/v5-reviewed-30.json) — assistant-authored assessments, not independent truth.
 - [V6 same-model experiment, proposed not measured](V6_SAME_LLM_COORDINATION.md)
 - [MCP release reticular audit, interfaces and blocked gates](MCP_RELEASE_READINESS.md)
-- [R10 historical release AND-DoD, not current execution roadmap](../contracts/mcp-release-roadmap-r10.json)
+- [R10 historical release AND-DoD, not current execution roadmap](../archive/legacy/contracts/mcp-release-roadmap-r10.json)
 
 ## Reference — inspect the exact contract
 

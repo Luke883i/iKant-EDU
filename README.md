@@ -36,11 +36,30 @@ Compared with the **same unwrapped LLM** on the same requests, the historical qu
 | **Software** | One Node.js cognitive core, one StateVault writer, 17 functional responsibilities, optional language provider, scoped receipts. |
 | **Repository** | The code, constitution, maintenance tools, tests, build and research memory needed to understand and qualify that realization. |
 
-**Cognitive sovereignty.** The functional constitution and authorized state are distinct from the language provider. Session Chat and MCP are access surfaces, not iKant's identity. Provider, host and infrastructure replaceability are design objectives with scoped local evidence, not universal equivalence or secure migration guarantees. The operator retains authority; persistence and effects require authorization. The development archive is not the cognitive diary.
+**Cognitive sovereignty.** Constitution and authorized state are separate from the provider. Session Chat and MCP are access surfaces, not iKant's identity. Replaceability of provider, host and infrastructure has scoped local evidence, not universal equivalence or secure migration guarantees. Persistence and effects require operator authorization. The development archive is not the cognitive diary.
+
+**Practical value:** inspect, test and reverse changes with CORA. [AS-IS maintenance guide](docs/MCP_FIRST_DEVELOPER.md#maintain-the-as-is).
+
+## Anatomy and size
+
+**For beginners:** machine, rules, controls, records.
+
+| Open | What is inside — and why |
+| --- | --- |
+| [`src/`](src/) | The running machine: cognition, state, access. |
+| [`ontology.json`](ontology.json), [`contracts/`](contracts/) | Functional identity, rules, engineering evidence. |
+| [`project/`](project/), [`integrations/`](integrations/) | Ways to access iKant; not separate minds. |
+| [`test/`](test/), [`checks/`](checks/) | Tests, falsifiers, specialist evidence. |
+| [`scripts/`](scripts/), [`.github/workflows/`](.github/workflows/) | Build, verify, operate; automate checks. |
+| [`docs/`](docs/), [`assets/`](assets/) | Explanations and supporting assets. |
+| [`archive/`](archive/) | Scientific memory and historical replay; not ordinary runtime input. |
+| Root configuration, `.codex/` | Commands, dependencies, agents, hosting. |
+
+[Developer guide](docs/MCP_FIRST_DEVELOPER.md) for changes; [register](docs/DOCUMENTATION_REGISTER.md) for specialist reading. Historical assurance requires archive and authentic Git. One repository, conventional `main`, no `main/` directory.
 
 ## Run the actual software
 
-Requires **Node.js 22.13+** and an authorized matching source. No third-party npm dependency is declared. Start locally (ephemeral state, no external provider enabled by these commands):
+Requires **Node.js 22.13+** and an authorized matching source. No third-party npm dependency is declared. Start locally (ephemeral state, no external provider):
 
 ```sh
 npm run demo
@@ -53,9 +72,9 @@ Send one JSON line; repeat its request ID to exercise the replay boundary:
 {"text":"Which evidence is contested?","requestId":"example-001","session":"local"}
 ```
 
-For MCP stdio use `npm run mcp` with a separately configured client. For ChatGPT use the [authorized Project handoff](project/INSTALL_SESSION_CHAT.md) and [ChatGPT Project instructions](project/PROMPT.md); install each Project Source separately. The [Host-language bridge](docs/EDU_HOST_LANGUAGE_BRIDGE.md) is **not** automatically connected to ChatGPT. [MCP integration](docs/K4_CHATGPT_PLUGIN_PROJECT_PARITY.md) requires its own client and deployment evidence. Without a provider, fallback is narrow.
+MCP stdio: `npm run mcp` (separate client configuration). ChatGPT: the [authorized Project handoff](project/INSTALL_SESSION_CHAT.md) and [ChatGPT Project instructions](project/PROMPT.md); install each Project Source separately. The [Host-language bridge](docs/EDU_HOST_LANGUAGE_BRIDGE.md) is **not** automatically connected to ChatGPT. [MCP integration](docs/K4_CHATGPT_PLUGIN_PROJECT_PARITY.md) requires its own client and deployment evidence. Without a provider, fallback is narrow.
 
-For an authorized full maintenance checkout (including historical archive and authentic Git):
+Full maintenance checkout (archive and authentic Git; not the runtime package):
 
 ```sh
 npm ci
@@ -63,7 +82,7 @@ npm test
 npm run demo
 ```
 
-For scoped current runtime assurance use `npm run test:current`; for explicit historical replay use `npm run test:history`. Neither replaces the full voting suite. [CI inventory and minimum local checks](docs/MCP_FIRST_DEVELOPER.md#continuous-integration) distinguish current verification from historical and delivery gates. These are different from first use. Follow the [developer/change guide](docs/MCP_FIRST_DEVELOPER.md) for scoped current tests, historical replay, build and rollback.
+Current assurance: `npm run test:current`; historical replay: `npm run test:history`. Neither replaces the full voting suite. [CI inventory and minimum local checks](docs/MCP_FIRST_DEVELOPER.md#continuous-integration) distinguish current verification from historical and delivery gates. Follow the [developer/change guide](docs/MCP_FIRST_DEVELOPER.md) for scoped current tests, historical replay, build and rollback.
 
 ## Candidate uses
 
@@ -75,11 +94,10 @@ For scoped current runtime assurance use `npm run test:current`; for explicit hi
 
 Memory alone is not learning. **Attribute** (`addEvidence`), **commit** a forecast (`precommitClaimForecast`), **compare** a later attributed outcome (`reconcileClaimOutcome`), **revise** permitted state (`deriveCognitiveDelta` / `applyCognitiveDelta`), **test the effect** against the unmodified state (`evaluateCognitiveDeltaAblation`). A reported outcome may be false. Later choices can change without retraining the LLM: bounded state adaptation, not a neural-weight update. [Current capability map](docs/COGNITIVE_RESPONSIBILITIES.md#current-capability-map).
 
-## Anatomy and size
+<details>
+<summary>Measured anatomy — historical reference</summary>
 
-One repository, conventional `main` branch, no `main/` directory. `src/` implements, `project/` configures access, `contracts/` specifies, `test/` falsifies, `scripts/` builds and verifies, `docs/` explains, `.github/workflows/` runs engineering checks. `archive/` holds research memory and historical replay, not an ordinary runtime input. Full historical assurance still consumes it.
-
-Measured reference `bf5f7b2b2cf8b35945c17ba8bf0361eb7aaf44e2` (qualified local predecessor, not a live size claim). Decimal bytes; overlapping perimeters are not additive. Current logical inventory: `git ls-tree -r -l HEAD`; regenerate the native build and handoff for current distribution sizes. Embedded compressed sizes are snapshot references because the README itself ships in the distribution.
+Reference `bf5f7b2b2cf8b35945c17ba8bf0361eb7aaf44e2` (qualified local predecessor, not a live size claim). Decimal bytes; overlapping perimeters are not additive. Current inventory: `git ls-tree -r -l HEAD`; regenerate the native build and handoff for current distribution sizes. Compressed sizes are historical: README ships in the distribution.
 
 | Perimeter | Files / commits | Logical bytes | Distribution bytes |
 | --- | ---: | ---: | ---: |
@@ -93,6 +111,8 @@ Measured reference `bf5f7b2b2cf8b35945c17ba8bf0361eb7aaf44e2` (qualified local p
 | Full repository | 508 | 5405929 | 2024928 |
 | Git genealogy | 1168 | — | 3701723 |
 
+</details>
+
 ## What is guaranteed — and what is not
 
 **SOURCE**: inspectable rules, not execution. **TARGET_RUNTIME**: bounded tests and physical falsifiers on an exact commit SHA. **EXTERNAL**: independent utility, sector acceptance, secure portability and deployment are **NOT_ATTESTED**. An accepted response is **not automatically *correct***. Local hashes are not trusted signatures or source truth. No phenomenal consciousness, universal AI superiority or autonomous material authority established. Full test and falsification closure remains a separate gate.
@@ -105,7 +125,7 @@ Measured reference `bf5f7b2b2cf8b35945c17ba8bf0361eb7aaf44e2` (qualified local p
 
 ## Evidence, limitations and further reading
 
-Start with [developer/change guide](docs/MCP_FIRST_DEVELOPER.md), [maintenance](AGENTS.md), [documentation index](docs/INDEX.md) and [OneShell presentation](project/ONESHELL_PRESENTATION.md). [Local research — not product admission](archive/research/README.md). Local research — not product admission. Open scientific questions remain open; the archived snapshot is not the active authority. The [historical archive index](archive/legacy/research/README.md) lists explicit recovery and replay paths.
+Start with [developer/change guide](docs/MCP_FIRST_DEVELOPER.md), [maintenance](AGENTS.md), [documentation index](docs/INDEX.md) and [OneShell presentation](project/ONESHELL_PRESENTATION.md). Local research — not product admission. [Research memory](archive/research/README.md). Open scientific questions remain open; the archived snapshot is not the active authority. The [historical archive index](archive/legacy/research/README.md) lists explicit recovery and replay paths.
 
 **Help and contributions:** [repository owner](https://github.com/Luke883i), [issues](https://github.com/Luke883i/iKant-EDU/issues). **License:** no `LICENSE` is committed; do not assume permission to redistribute.
 

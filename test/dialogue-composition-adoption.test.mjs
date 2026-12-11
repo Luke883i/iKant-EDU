@@ -56,9 +56,12 @@ test('Adoption source checkout and immutable predecessor',()=>{
  const aliases=JSON.parse(currentPackage).scripts;
  assert.equal(aliases['test:current'],"node --test --test-concurrency=2 test/pr3-session-chat.test.mjs test/pr3-continuity.test.mjs test/diary-single-consent.test.mjs test/diary-postturn-delivery.test.mjs test/w4-reader-provenance.test.mjs test/k2-session-handoff.test.mjs test/k2-cognitive-consumer.test.mjs test/k2-cognitive-delta.test.mjs test/k2-lineage.test.mjs test/k2-precommit.test.mjs test/central-self-active-default.test.mjs test/r11-self-regulation.test.mjs test/m1-parity.test.mjs test/m2-loopback.test.mjs test/m2-workos-identity.test.mjs test/render-ingress.test.mjs test/render-oauth-resource.test.mjs test/render-workos-ingress.test.mjs test/k4-plugin-project-shared-ux.test.mjs" );
  assert.equal(aliases['test:history'],"node --test test/repository-simplification-contract.test.mjs archive/legacy/research/pinned-migration.test.mjs archive/legacy/research/semantic-offline.test.mjs" );
- assert.equal(currentPackage.replace(/^    "test:(?:current|history)": .*\n/gm,''),originalPackage);
- // The complete voting suite remains exactly the original test command.
- assert.equal(aliases.test,JSON.parse(originalPackage).scripts.test);
+ // Keep the entire historical package except the two explicit aliases and the
+ // fail-closed admission check. The original voting invocation is unchanged.
+ const originalTest=JSON.parse(originalPackage).scripts.test;
+ const guard="node -e \"const fs=require('node:fs');if(!fs.existsSync('test')||!fs.lstatSync('test').isDirectory()||!fs.readdirSync('test',{withFileTypes:true}).some(f=>f.isFile()&&f.name.endsWith('.test.mjs'))){console.error('CHECKOUT_TESTS_REQUIRED');process.exit(1)}\"";
+ assert.equal(aliases.test,guard+' && '+originalTest);
+ assert.equal(currentPackage.replace(/^    "test:(?:current|history)": .*\n/gm,'').replace(JSON.stringify(aliases.test),JSON.stringify(originalTest)),originalPackage);
  assert.equal(TOOLS.length,11);
  assert.ok(Buffer.byteLength(readFileSync('project/PROMPT.md'))<=8000);
 });

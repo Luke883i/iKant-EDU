@@ -322,7 +322,7 @@ function pngPerception(buf) {
   if(expected>100000)throw new TypeError('PNG_PIXEL_LIMIT');
   const data=inflateSync(Buffer.concat(idat),{maxOutputLength:expected+1});
   if(data.length!==expected)throw new TypeError('PNG_PIXEL_DATA_LENGTH');
-  let prev=Buffer.alloc(stride),pos=0,sum=0,sumSq=0,gradient=0,prevLuma=null,previousPixels=null;
+  let prev=Buffer.alloc(stride),pos=0,sum=0,sumSq=0,gradient=0,previousPixels=null;
   for(let y=0;y<h;y++){
     const filter=data[pos++],row=Buffer.alloc(stride);
     if(filter>4)throw new TypeError('PNG_FILTER_INVALID');

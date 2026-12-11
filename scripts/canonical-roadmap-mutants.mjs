@@ -9,9 +9,9 @@ import {spawnSync} from 'node:child_process';
 const root=resolve(dirname(fileURLToPath(import.meta.url)),'..');
 const script=join(root,'scripts/canonical-roadmap-check.mjs');
 const contract='contracts/canonical-roadmap.json';
-const archive='contracts/mcp-r10-release-gate.json';
-const files=[contract,archive,'contracts/mcp-release-roadmap-r10.json',
-  'contracts/m1-linear-roadmap.json','contracts/m2-linear-roadmap.json',
+const archive='archive/legacy/contracts/mcp-r10-release-gate.json';
+const files=[contract,archive,'archive/legacy/contracts/mcp-release-roadmap-r10.json',
+  'archive/legacy/contracts/m1-linear-roadmap.json','archive/legacy/contracts/m2-linear-roadmap.json',
   'contracts/audit4-reflection2-source.json',
   'README.md','docs/INDEX.md','docs/ROADMAP.md'];
 const changes=[

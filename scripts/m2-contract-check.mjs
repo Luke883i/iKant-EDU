@@ -47,7 +47,7 @@ export function verifyM2Roadmap(r,c){
  return failures;
 }
 if(process.argv.includes('--check')||process.argv[1]===fileURLToPath(import.meta.url)){
- const c=read('contracts/m2-security-protocol.json'),r=read('contracts/m2-linear-roadmap.json');
+ const c=read('contracts/m2-security-protocol.json'),r=read('archive/legacy/contracts/m2-linear-roadmap.json');
  const fails=[...verifyM2Graph(c),...verifyM2Roadmap(r,c)];
  if(fails.length){console.error('M2_RETICULUM_REFUTED '+fails.join(','));process.exitCode=1;}
  else console.log(JSON.stringify({schema:'ikant-m2-reticulum-checked/1',leaf_count:c.leaves.length,stages:r.slices.length,status:'PASS_SCOPED_SOURCE_ONLY',external:'BLOCKED_EXTERNAL'}));

@@ -8,7 +8,7 @@ const root=resolve(dirname(fileURLToPath(import.meta.url)),'..');
 const file=path=>readFileSync(resolve(root,path),'utf8');
 const blob=path=>{const data=readFileSync(resolve(root,path));return createHash('sha1').update(`blob ${data.length}\0`).update(data).digest('hex');};
 const code=file('src/server.mjs'),session=file('src/session-chat.mjs');
-const contract=JSON.parse(file('contracts/mcp-release-roadmap-r10.json'));
+const contract=JSON.parse(file('archive/legacy/contracts/mcp-release-roadmap-r10.json'));
 const flags={
  server_host_loopback_only:code.includes("if(!['127.0.0.1','::1'].includes(host))throw"),
  health_behind_bearer:code.indexOf("if(!client){res.writeHead(401")>=0 && code.indexOf("if(!client){res.writeHead(401")<code.indexOf("if(req.url==='/healthz')") && code.includes("if(req.url==='/healthz')"),

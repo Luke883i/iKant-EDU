@@ -176,7 +176,7 @@ test('S2 epistemic-semantic claim states the cost and comparative falsifier',()=
  assert.match(s,/independent.*(evaluation|measurement|assessor)/i);
 });
 test('DOD provenance: merged predecessor observed, candidate and external acceptance never self-certified',()=>{
- const r=contract(),m=JSON.parse(read('contracts/mcp-release-roadmap-r10.json'));
+ const r=contract(),m=JSON.parse(read('archive/legacy/contracts/mcp-release-roadmap-r10.json'));
  assert.equal(r.evidence_reconciliation?.merged_predecessor?.head,'5f76be0e2bc9dd1767facd3b664fb280df7afcc9');
  assert.equal(r.evidence_reconciliation?.merged_predecessor?.ci_scope,'PR22_MERGED_BASELINE_ONLY');
  assert.equal(r.evidence_reconciliation?.new_candidate?.ci,'NOT_ATTESTED_UNTIL_ACTUAL_SHA_RUN');

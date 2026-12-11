@@ -487,3 +487,31 @@ test('F05 exact predecessor COMPLETE matched method outcome and cost',()=>withMo
   console.log('F05_EXACT_COMPLETE_COST '+JSON.stringify({pairs:rows.length,correct:[32,32],calls:[sum('prior','calls'),sum('successor','calls')],cpu_us:[sum('prior','cpu_us'),sum('successor','cpu_us')],wall_ms:[sum('prior','wall_ms'),sum('successor','wall_ms')],rows,scope:'EXACT_PREDECESSOR_SAME_PROFILE_COMPETENT_STUB_NOT_EXTERNAL_PROVIDER_COST'}));
  }finally{spawnSync('git',['worktree','remove','--force',work],{cwd:root,stdio:'ignore'});rmSync(work,{recursive:true,force:true});}
 }));
+
+test('Complete cognition: exact bounded addition prose preserves useful answers without redundant repair',()=>withMode('COMPLETE',async()=>{
+ const cases=[
+  ['What is 27 + 15?',['The result is 42.','43'],true,1,'The result is 42.'],
+  ['Quanto fa 908 + 92?',['Il risultato \u00e8 1000.','1001'],true,1,'Il risultato \u00e8 1000.'],
+  ['What is 27 + 15?',['43','The result is 42.'],true,2,'The result is 42.'],
+  ['Quanto fa 908 + 92?',['1001','Il risultato \u00e8 1000.'],true,2,'Il risultato \u00e8 1000.'],
+  ['What is 999999 + 999999?',['1999997','The result is 1999998.'],true,2,'The result is 1999998.'],
+  ['What is 0 + 0?',['1','The result is 0.'],true,2,'The result is 0.'],
+  ['What is 27 + 15?',['43','The result is 44.'],true,2,'43'],
+  ['What is 27 + 15?',['43','The result is 42. The evidence is independently verified.'],true,2,'43'],
+  ['What is 27 + 15?',['43','It is not the result: 42.'],true,2,'43'],
+  ['What is 27 + 15?',['43','The result is 42.'],false,1,'43'],
+  ['What is 27 + 15? Explain.',['43','The result is 42.'],true,1,'43'],
+  ['Calculate the sum of 27 and 15.',['43','The result is 42.'],true,1,'43'],
+  ['What is 9999999 + 1?',['43','The result is 42.'],true,1,'43'],
+  ['What is 27 + 15?',['43','42'],true,2,'42'],
+ ];
+ for(const [text,answers,allowReflectiveRepair,expectedCalls,answer] of cases){
+  let calls=0;
+  const x=await turn(null,text,{allowReflectiveRepair,provider:async()=>answers[calls++]});
+  assert.equal(calls,expectedCalls,text+' '+answers.join('|'));
+  assert.equal(x.result.answer,answer,text);
+  assert.equal(x.state.seq,1);
+  assert.equal(x.result.response_observation.semantic_correctness_attested,false);
+  assert.equal(x.result.response_observation.repair_adopted,expectedCalls===2&&answer===answers[1]);
+ }
+}));

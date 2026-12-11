@@ -7,7 +7,7 @@
     "node": ">=22.13"
   },
   "scripts": {
-    "test": "node --test test/*.test.mjs",
+    "test": "node -e \"const fs=require('node:fs');if(!fs.existsSync('test')||!fs.lstatSync('test').isDirectory()||!fs.readdirSync('test',{withFileTypes:true}).some(f=>f.isFile()&&f.name.endsWith('.test.mjs'))){console.error('CHECKOUT_TESTS_REQUIRED');process.exit(1)}\" && node --test test/*.test.mjs",
     "test:current": "node --test --test-concurrency=2 test/pr3-session-chat.test.mjs test/pr3-continuity.test.mjs test/diary-single-consent.test.mjs test/diary-postturn-delivery.test.mjs test/w4-reader-provenance.test.mjs test/k2-session-handoff.test.mjs test/k2-cognitive-consumer.test.mjs test/k2-cognitive-delta.test.mjs test/k2-lineage.test.mjs test/k2-precommit.test.mjs test/central-self-active-default.test.mjs test/r11-self-regulation.test.mjs test/m1-parity.test.mjs test/m2-loopback.test.mjs test/m2-workos-identity.test.mjs test/render-ingress.test.mjs test/render-oauth-resource.test.mjs test/render-workos-ingress.test.mjs test/k4-plugin-project-shared-ux.test.mjs",
     "test:history": "node --test test/repository-simplification-contract.test.mjs archive/legacy/research/pinned-migration.test.mjs archive/legacy/research/semantic-offline.test.mjs",
     "falsify": "node test/falsify.mjs",

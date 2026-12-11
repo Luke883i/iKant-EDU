@@ -22,7 +22,7 @@ test('R29 false external PASS, cycle, missing leaf, duplicated owner mapping and
  assert.match(mutate(v=>v.baseline.main_head='0'.repeat(40)),/UNPINNED_SOURCE|SOURCE_CI_EVIDENCE_DRIFT/);
  assert.match(mutate(v=>v.stop.release='AUTHORIZED'),/FALSE_EXTERNAL_AUTHORITY/);
  assert.match(mutate(v=>v.stages[4].scope=''),/INVALID_SCOPE/);
- const forged=structuredClone(old);forged['contracts/m1-linear-roadmap.json'].roadmap_authority='LIVE';
+ const forged=structuredClone(old);forged['archive/legacy/contracts/m1-linear-roadmap.json'].roadmap_authority='LIVE';
  assert.match(verifyCanonicalRoadmap(c,{legacySources:forged}).join(','),/COMPETING_ACTIVE_ROADMAP/);
 });
 

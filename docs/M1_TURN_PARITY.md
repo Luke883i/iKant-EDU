@@ -1,6 +1,6 @@
 # M1 — Same turn, same local admission
 
-This is a **bounded engineering contract**, not proof of a ChatGPT installation or public MCP deployment. Source: [M1 machine DoD](../contracts/m1-turn-parity.json). The [minimal M1 linear roadmap](../contracts/m1-linear-roadmap.json) is a **historical snapshot**; only [canonical K0–K5](../contracts/canonical-roadmap.json) governs current priorities. The [PR46 shared six-slot local projection](K4_CHATGPT_PLUGIN_PROJECT_PARITY.md) adds a **presentation equivalence check**, not full ChatGPT UX parity.
+This is a **bounded engineering contract**, not proof of a ChatGPT installation or public MCP deployment. Source: [M1 machine DoD](../contracts/m1-turn-parity.json). The [minimal M1 linear roadmap](../archive/legacy/contracts/m1-linear-roadmap.json) is a **historical snapshot**; only [canonical K0–K5](../contracts/canonical-roadmap.json) governs current priorities. The [PR46 shared six-slot local projection](K4_CHATGPT_PLUGIN_PROJECT_PARITY.md) adds a **presentation equivalence check**, not full ChatGPT UX parity.
 
 ## Abstract and global DoD
 

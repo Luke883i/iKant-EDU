@@ -4,7 +4,7 @@ import {readFileSync} from 'node:fs';
 import {verifyM1Graph,verifyM1Roadmap} from '../scripts/m1-parity-contract-check.mjs';
 const read=f=>JSON.parse(readFileSync(new URL('../'+f,import.meta.url),'utf8'));
 const original=()=>read('contracts/m1-turn-parity.json');
-const roadmap=()=>read('contracts/m1-linear-roadmap.json');
+const roadmap=()=>read('archive/legacy/contracts/m1-linear-roadmap.json');
 test('M1 G1: complete acyclic 16-leaf AND graph and five-slice linear roadmap with distinct external gate',()=>{
  assert.deepEqual(verifyM1Graph(original()),[]);
  assert.deepEqual(verifyM1Roadmap(roadmap(),original()),[]);

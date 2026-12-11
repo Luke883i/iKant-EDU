@@ -6,7 +6,7 @@ import {resolve} from 'node:path';
 const root=fileURLToPath(new URL('../',import.meta.url));
 const read=p=>JSON.parse(readFileSync(resolve(root,p),'utf8'));
 const contract=read('contracts/m1-turn-parity.json');
-const roadmap=read('contracts/m1-linear-roadmap.json');
+const roadmap=read('archive/legacy/contracts/m1-linear-roadmap.json');
 export function verifyM1Graph(c){
  const failures=[],g=c.gates??{},all=new Map();
  for(const [k,v] of Object.entries(g))all.set(k,v);

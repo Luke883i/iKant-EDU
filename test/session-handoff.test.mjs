@@ -59,6 +59,10 @@ test('HANDOFF stage: deterministic Git payload includes runtime and verified Pro
   const out=join(dir,'runtime');assert.equal(stagePayload(a.payload,out).files,SOURCE_FILES.length+SETUP_FILES.length+3);
   assert.deepEqual(readdirSync(out).sort(),['README.md','assets','contracts','docs','ontology.json','package.json','project','scripts','source-lock.json','src']);
   for(const [path,bytes] of a.payload)assert.deepEqual(readFileSync(join(out,path)),bytes);
+  const testCommand=spawnSync('npm',['--ignore-scripts','test'],{cwd:out,encoding:'utf8',timeout:15000});
+  assert.equal(testCommand.status,1,testCommand.error?.message??testCommand.stdout+testCommand.stderr);
+  assert.match(testCommand.stderr,/CHECKOUT_TESTS_REQUIRED/);
+  assert.doesNotMatch(testCommand.stdout,/TAP version/);
   assert.throws(()=>stagePayload(a.payload,out),/ALREADY_EXISTS/);
  }finally{rmSync(dir,{recursive:true,force:true})}
 });

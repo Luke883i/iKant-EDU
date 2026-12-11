@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {fileURLToPath} from 'node:url';
 import {TOOLS,MCP_PROTOCOL_VERSION,runHttp} from '../src/server.mjs';
-const contract=JSON.parse(readFileSync(new URL('../contracts/mcp-r10-release-gate.json',import.meta.url),'utf8'));
+const contract=JSON.parse(readFileSync(new URL('../archive/legacy/contracts/mcp-r10-release-gate.json',import.meta.url),'utf8'));
 const FROZEN_MCP_TOOLS=Object.freeze(["ikant_turn","ikant_evidence","ikant_export","ikant_memory_view","ikant_forget_preview","ikant_schedule_preview","ikant_due","ikant_perceive","ikant_long_plan","ikant_replan_preview","ikant_status"]);
 const doc=readFileSync(new URL('../docs/MCP_R10_RELEASE_GATE.md',import.meta.url),'utf8');
 test('R10 only true current tool inventory is declared, not 17 Gold',()=>{

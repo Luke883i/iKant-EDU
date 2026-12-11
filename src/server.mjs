@@ -1,18 +1,17 @@
 import { createInterface } from 'node:readline';
 import { createServer } from 'node:http';
 import { readFileSync, writeFileSync } from 'node:fs';
-import { timingSafeEqual, createHash } from 'node:crypto';
+import { timingSafeEqual } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { StateVault } from './store.mjs';
 import {createSessionChatRuntime,readCapability,readStatus,authorizedBacklogExport,advancedArguments,advancedFingerprint} from './session-chat.mjs';
 import {openAIProviderFromEnvironment} from './openai-responses.mjs';
-import {verifyLocalSource,configureQualifiedCognition} from './session-bootstrap.mjs';
+import {configureQualifiedCognition} from './session-bootstrap.mjs';
 import { runtimeOneShell } from './oneshell.mjs';
-import { ONTOLOGY, cognitiveTurn, addEvidence, forgetMemory, addSchedule, dueTasks, goldReality, atlasText, atlasInReference,perceiveMedia,proposeLongHorizon,reviseLongHorizon,verifyLocalTurnReceipt,engineeringSelfModel,engineeringForecast,engineeringReconcile,ENGINEERING_QUESTIONS, commonTextFingerprint,mcpIsSharedTextTurn,M1_ID } from './core.mjs';
+import { ONTOLOGY, cognitiveTurn, addEvidence, forgetMemory, addSchedule, atlasInReference,verifyLocalTurnReceipt,ENGINEERING_QUESTIONS, commonTextFingerprint,mcpIsSharedTextTurn,M1_ID } from './core.mjs';
 
 export const MCP_PROTOCOL_VERSION='2025-06-18';
 const repoAtlas=fileURLToPath(new URL('../docs/REFERENCE_GOLD_ATLAS.md',import.meta.url));
-const SCHEMA={type:'object',properties:{},additionalProperties:false};
 function schema(properties,required=[]){return {type:'object',properties,required,additionalProperties:false};}
 const str=(description)=>({type:'string',description});
 const boolean=(description)=>({type:'boolean',description});

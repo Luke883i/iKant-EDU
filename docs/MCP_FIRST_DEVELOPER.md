@@ -8,6 +8,22 @@ Start here without knowledge of the research history. The 15-minute onboarding g
 - **Software:** one `cognitiveTurn`, one `StateVault` writer, optional replaceable provider, local self-issued receipts and distinct adapters.
 - **Repository:** source, executable tests, 17 declared Gold responsibilities, documentation and history. Gold is the historical name for functional obligations. A passed test is not ChatGPT installation, client connection or public deployment.
 
+## Maintain the AS-IS
+
+For a single maintainer using CORA, practical value includes understanding a change, locating the owner, reproducing a counterexample and recovering the previous source. These are engineering goals, not an independently measured onboarding or scientific benefit. Use the existing software before adding mechanisms.
+
+| Need today | Use | Boundary |
+| --- | --- | --- |
+| Inspect a governed answer or revision | Local demo or Session Chat; cognitive responsibility map | A receipt verifies a software event, not world truth. |
+| Run the software distribution | K1 runtime package; demo, Session Chat, MCP or local HTTP as authorized | The package excludes the V6 and K4 research comparators; it is not a maintenance checkout. `npm test` rejects an absent suite. Other maintenance commands may lack their inputs. |
+| Use ChatGPT | Separate Project handoff or configured MCP client | Installed Host, OAuth, deployment and real client acceptance require external evidence. |
+| Change a feature | Authentic Git checkout, affected owner, current and negative tests | Keep full voting checks for acceptance. Do not equate an isolated green result with all-green CI. |
+| Reproduce historical evidence | Historical tests, archived sources and original Git ancestors | A successful historical replay is not current product admission. |
+
+**Current bounded repair.** The local arithmetic check can recognize exact numeric prose in English or Italian as well as a bare number, for its existing bounded addition route. A consented retry is limited; a wrong or extra assertion does not qualify as a verified repair. See [the native positive and negative oracle](../test/complete-cognition.test.mjs). No general arithmetic, factual accuracy or provider-quality guarantee follows. Without the required authorization, no extra provider retry is granted by this change.
+
+**Stop rule:** preserve useful, sufficiently qualified behavior. Acknowledge tolerable limitations and record optional refinements as future work; do not silently retire existing requirements. Fix actual regressions, authority or state violations, false assurance and unmet necessary gates before acceptance. For ordinary maintenance start with the affected native oracle; expand coverage when a consumer or counterexample requires it. Scientific superiority, real Host acceptance and release are separate decisions. The canonical roadmap remains binding; this guide is not a new approval or policy.
+
 ## Reproduce one verified turn
 
 Requires Node.js **22.13+** (CI/source pin: [`.node-version`](../.node-version), Node 22.22.0). Use an authorized matching source checkout; do not commit credentials. No third-party npm package is declared. Start with the local demo and session (no provider or persistent state is enabled by these commands):

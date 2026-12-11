@@ -1,7 +1,7 @@
 import {loadSourceManifest} from '../scripts/recurrent-integral-completion.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {readFileSync,writeFileSync,mkdtempSync,rmSync,existsSync} from 'node:fs';
+import {readFileSync,writeFileSync,mkdtempSync,rmSync,existsSync,mkdirSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {resolve,dirname,join} from 'node:path';
 import {fileURLToPath} from 'node:url';
@@ -841,6 +841,28 @@ test('CENTRAL-SELF historical consumer source transitions preserve six exact bef
  const invalid=structuredClone(x);invalid.production_canary='APPROVED';
  assert.notEqual(invalid.production_canary,'BLOCKED_EXTERNAL');
 });
+// Scoped historical relocations, independently anchored to the original
+// 315-object baseline. Absence alone is never sufficient: retain exact bytes
+// modulo the one import adaptation, and do not permit duplicate old paths.
+const researchRelocations=new Map([
+ ['scripts/r11-stress.mjs','archive/legacy/research/r11-stress.mjs'],
+ ['scripts/v4-stress-repro.mjs','archive/legacy/research/v4-stress-repro.mjs'],
+ ['contracts/m1-linear-roadmap.json','archive/legacy/contracts/m1-linear-roadmap.json'],
+ ["contracts/m2-linear-roadmap.json","archive/legacy/contracts/m2-linear-roadmap.json"],
+ ["contracts/mcp-r10-release-gate.json","archive/legacy/contracts/mcp-r10-release-gate.json"],
+ ["contracts/mcp-release-roadmap-r10.json","archive/legacy/contracts/mcp-release-roadmap-r10.json"]
+]);
+function assertResearchRelocation(root,path,sha){
+ const destination=researchRelocations.get(path);
+ assert.ok(destination,'UNAUTHORIZED_RESEARCH_RELOCATION:'+path);
+ const original=spawnSync('git',['--no-replace-objects','show','f87bae3d174cb5f6649f70ede563724bf819dcff:'+path],{cwd:ROOT});
+ assert.equal(original.status,0,'RELOCATION_HISTORY:'+path);
+ assert.equal(gitBlob(original.stdout),sha,'RELOCATION_ORIGINAL_BLOB:'+path);
+ assert.equal(existsSync(join(root,path)),false,'RELOCATION_OLD_PATH_PRESENT:'+path);
+ assert.ok(existsSync(join(root,destination)),'RELOCATION_DESTINATION_MISSING:'+destination);
+ const expected=path.endsWith('.mjs')?original.stdout.toString('utf8').replace('../src/core.mjs','../../../src/core.mjs'):original.stdout;
+ assert.equal(gitBlob(readFileSync(join(root,destination))),gitBlob(expected),'RELOCATION_DESTINATION_DRIFT:'+destination);
+}
 test('SIMPLIFY 02 physical source check: every unmodified object retains its original Git blob',()=>{
  const exceptions=[];
  const declared=declaredTransitions(load());
@@ -853,12 +875,35 @@ test('SIMPLIFY 02 physical source check: every unmodified object retains its ori
    assert.equal(gitBlob(readFileSync(target)),currentExpected(path,row.allowed_blob_sha),'PR58_DECLARED_BYTES_DRIFT:'+path);
    continue;
   }
+  if(researchRelocations.has(path)){
+   assertResearchRelocation(ROOT,path,sha);
+   continue;
+  }
   const target=join(ROOT,path);
   assert.ok(existsSync(target),'UNEXPECTED_DELETION:'+path);
   const actual=gitBlob(readFileSync(target));
   if(actual!==currentExpected(path,sha))exceptions.push(path);
  }
  assert.deepEqual(exceptions,[],'UNDECLARED_ORIGINAL_BLOB_DRIFT');
+});
+test('SIMPLIFY 02 relocation oracle rejects lost bytes, missing destination and resurrected source',()=>{
+ const temp=mkdtempSync(join(tmpdir(),'ikant-research-relocation-'));
+ try{
+  for(const [path,destination] of researchRelocations){
+   const sha=rows().get(path)[1],target=join(temp,destination),old=join(temp,path);
+   mkdirSync(dirname(target),{recursive:true});mkdirSync(dirname(old),{recursive:true});
+   const expected=readFileSync(join(ROOT,destination));
+   writeFileSync(target,expected);assertResearchRelocation(temp,path,sha);
+   writeFileSync(target,Buffer.concat([expected,Buffer.from('\n// unauthorized')]));
+   assert.throws(()=>assertResearchRelocation(temp,path,sha),/RELOCATION_DESTINATION_DRIFT/);
+   rmSync(target);assert.throws(()=>assertResearchRelocation(temp,path,sha),/RELOCATION_DESTINATION_MISSING/);
+   writeFileSync(target,expected);writeFileSync(old,expected);
+   assert.throws(()=>assertResearchRelocation(temp,path,sha),/RELOCATION_OLD_PATH_PRESENT/);
+   rmSync(old);assertResearchRelocation(temp,path,sha);
+   assert.throws(()=>assertResearchRelocation(temp,path,'0'.repeat(40)),/RELOCATION_ORIGINAL_BLOB/);
+  }
+  assert.throws(()=>assertResearchRelocation(temp,'src/core.mjs','0'.repeat(40)),/UNAUTHORIZED_RESEARCH_RELOCATION/);
+ }finally{rmSync(temp,{recursive:true,force:true});}
 });
 test('SIMPLIFY 02B actual temporary file mutations refute unauthorized bytes, neutral restoration survives',()=>{
  const temp=mkdtempSync(join(tmpdir(),'ikant-pr58-doc-mutation-'));
@@ -1704,7 +1749,14 @@ test('F04 source successor is exact and cannot waive independent release',()=>{
  test('F05 method effect retains the complete authentic merged PR128 manifest',()=>{
  const m=load(),t=m.method_effect_source_transitions,prior=JSON.parse(auditGit('show',t.source_base_sha+':'+MANIFEST));for(const [k,v] of Object.entries(prior))assert.deepEqual(m[k],v,k);
  for(const row of t.files)assert.equal(auditGit('rev-parse',t.source_base_sha+':'+row.path).trim(),row.previous_active_blob_sha,row.path);
- for(const path of ['src/store.mjs','src/session-chat.mjs','src/server.mjs','src/decision-control-admission.mjs','ontology.json'])assert.equal(gitBlob(readFileSync(join(ROOT,path))),auditGit('rev-parse',t.source_base_sha+':'+path).trim(),path);
+ for(const path of ['src/store.mjs','src/session-chat.mjs','src/server.mjs','src/decision-control-admission.mjs','ontology.json']){
+  const historical=auditGit('rev-parse',t.source_base_sha+':'+path).trim();
+  if(path==='src/server.mjs'){
+   assert.equal(auditGit('rev-parse','cd3b4719de23f22e6a1cc65c2a2d78eced30d6aa:'+path).trim(),historical,path);
+   assert.equal(currentLocal.get(path)?.previous_active_blob_sha,historical,path);
+   assert.equal(gitBlob(readFileSync(join(ROOT,path))),currentExpected(path,historical),path);
+  }else assert.equal(gitBlob(readFileSync(join(ROOT,path))),historical,path);
+ }
  assert.deepEqual(validate(m),[]);
  });
 

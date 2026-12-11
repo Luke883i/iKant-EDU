@@ -403,7 +403,7 @@ export function verifyCanonicalRoadmap(c,{legacySources=null}={}){
  if(c.baseline?.main_head!=='42493b2aebabc6dea0a1fdcd1a50a93171675fd7'||c.baseline?.main_tree!=='e6b13fe1a0381a0f3150e46fcd00828329bce6d0')errors.push('UNPINNED_SOURCE');
  const ci=c.baseline?.postmerge_ci??[];
  if(ci.length!==2||ci.some(r=>r.result!=='SUCCESS'||r.head!==c.baseline.main_head)||!ci.some(r=>r.run_id===46167167538)||!ci.some(r=>r.run_id===46167167609))errors.push('SOURCE_CI_EVIDENCE_DRIFT');
- const legacy=['contracts/mcp-r10-release-gate.json','contracts/mcp-release-roadmap-r10.json','contracts/m1-linear-roadmap.json','contracts/m2-linear-roadmap.json'];
+ const legacy=['archive/legacy/contracts/mcp-r10-release-gate.json','archive/legacy/contracts/mcp-release-roadmap-r10.json','archive/legacy/contracts/m1-linear-roadmap.json','archive/legacy/contracts/m2-linear-roadmap.json'];
  if(JSON.stringify(c.archived_roadmaps)!==JSON.stringify(legacy))errors.push('LEGACY_SOURCE_SET_DRIFT');
  if(legacySources){
   for(const p of legacy){

@@ -40,9 +40,23 @@ const METHOD_LOCAL_MANIFEST='contracts/repository-simplification-decisions.json'
 const METHOD_LOCAL_KEY='local_direct_method_source_transition';
 // These exact artifacts have their own native, non-recursive verification.
 const METHOD_LOCAL_SEPARATE=['contracts/roadmap-reconciliation.json','contracts/architecture-census-receipt.json'];
-const METHOD_LOCAL_FILES=[".github/workflows/ci.yml",".github/workflows/cognitive-relevance.yml",".github/workflows/cognitive-utility.yml",".github/workflows/compositional-epistemic.yml",".github/workflows/dialogue-composition-adoption.yml",".github/workflows/functional-access.yml",".github/workflows/memory-ranking.yml",".github/workflows/proposition-composition.yml",".github/workflows/recurrent-integral.yml",".github/workflows/surface-unification.yml","AGENTS.md","README.md","archive/legacy/docs/P0_ONESHELL_FIELD_GATE.md","archive/legacy/docs/PR15_ONESHELL_VOICE_V2.md","archive/legacy/docs/R12_CORA_COGNITIVE_CONTRACT.md","archive/legacy/docs/V4_CORA_CONVERGENCE.md","archive/legacy/docs/V4_CORA_DOD_EXECUTION.md","archive/legacy/research/README.md","archive/legacy/research/apply-to-pinned-repo.py","archive/legacy/research/backlog/README.md","archive/legacy/research/pinned-migration.test.mjs","archive/legacy/research/recurrent-coordination-evaluation.mjs","archive/legacy/research/semantic-adversarial-campaign.mjs","archive/legacy/research/semantic-offline.test.mjs","archive/research/README.md","archive/research/frozen-obligations.json","archive/research/sources.json","contracts/central-self-production-admission.json","contracts/cognitive-control-development.json","contracts/compositional-epistemic-decision.json","contracts/compositional-epistemic.json","contracts/decision-control-admission.json","contracts/documentation-reader-dod.json","contracts/knowledge-triangle.json","docs/CENTRAL_SELF_INTEGRATION.md","docs/DEVELOPMENT_TRAJECTORY.md","docs/DOCUMENTATION_REGISTER.md","docs/INDEX.md","docs/INDUSTRIAL_ASSURANCE.md","docs/MCP_FIRST_DEVELOPER.md","docs/MCP_R10_RELEASE_GATE.md","docs/MCP_RELEASE_READINESS.md","docs/P0_ONESHELL_FIELD_GATE.md","docs/PR15_ONESHELL_VOICE_V2.md","docs/PR3_SESSION_CHAT_LOCAL_VISUAL.md","docs/R12_CORA_COGNITIVE_CONTRACT.md","docs/REPOSITORY_SIMPLIFICATION.md","docs/V4_CORA_CONVERGENCE.md","docs/V4_CORA_DOD_EXECUTION.md","package.json","project/INSTALL_SESSION_CHAT.md","research/compositional-epistemic-oracle.mjs","research/compositional-epistemic.mjs","scripts/adaptive-local-adoption.mjs","scripts/adaptive-recurrent-learning.mjs","scripts/apply-to-pinned-repo.py","scripts/architecture-census.mjs","scripts/decision-control-contract-check.mjs","scripts/recurrent-coordination-evaluation.mjs","scripts/recurrent-integral-completion.mjs","scripts/semantic-adversarial-campaign.mjs","src/cognitive-backlog.mjs","src/core.mjs","src/faculties.mjs","test/adaptive-recurrent-learning.test.mjs","test/adaptive-strategy.test.mjs","test/adaptive-utility-measurement.test.mjs","test/central-self-contract.test.mjs","test/central-self-handoff-coherence.test.mjs","test/compositional-epistemic.test.mjs","test/counterfactual-epistemic-revision-seed.test.mjs","test/decision-control-contract.test.mjs","test/dialogue-composition-adoption.test.mjs","test/e2e.test.mjs","test/f05-longitudinal-lab.test.mjs","test/falsify.mjs","test/functional-access.test.mjs","test/r11-self-regulation.test.mjs","test/repository-simplification-contract.test.mjs","test/semantic-offline.test.mjs","test/surface-unification.test.mjs","test/w2-bounded-fallback.test.mjs"];
-const METHOD_LOCAL_NEW=["archive/legacy/research/README.md","archive/legacy/research/apply-to-pinned-repo.py","archive/legacy/research/backlog/README.md","archive/legacy/research/pinned-migration.test.mjs","archive/legacy/research/recurrent-coordination-evaluation.mjs","archive/legacy/research/semantic-adversarial-campaign.mjs","archive/legacy/research/semantic-offline.test.mjs","archive/research/README.md","archive/research/frozen-obligations.json","archive/research/sources.json"];
-const METHOD_LOCAL_MOVES=[["scripts/apply-to-pinned-repo.py","archive/legacy/research/apply-to-pinned-repo.py"],["scripts/recurrent-coordination-evaluation.mjs","archive/legacy/research/recurrent-coordination-evaluation.mjs"],["scripts/semantic-adversarial-campaign.mjs","archive/legacy/research/semantic-adversarial-campaign.mjs"]];
+// 04C.3 ingress binding boundary is an immutable predecessor, not a mutable declaration of today's scope.
+// Derive inherited paths from its authenticated manifest. The independently
+// selected successor paths are the only admissible substantive delta in this bounded ingress source continuity repair.
+const METHOD_LOCAL_PREDECESSOR='651cb268cf22726c87534d978177f97e134f62dd';
+const METHOD_LOCAL_PREDECESSOR_TREE='36ca0a62b5beac9bea510ef21bdf5a75b2004a9c';
+const METHOD_LOCAL_PREDECESSOR_MANIFEST='2bfeb97c04520fe84a002dca852c6fc652094eca';
+const METHOD_LOCAL_SUCCESSOR_FILES=["archive/legacy/contracts/m2-linear-roadmap.json","archive/legacy/contracts/mcp-r10-release-gate.json","archive/legacy/contracts/mcp-release-roadmap-r10.json","contracts/canonical-roadmap.json","contracts/documentation-reader-dod.json","contracts/m2-linear-roadmap.json","contracts/mcp-r10-release-gate.json","contracts/mcp-release-roadmap-r10.json","docs/INDEX.md","docs/M2_SECURITY_PROTOCOL.md","docs/MCP_R10_RELEASE_GATE.md","docs/MCP_RELEASE_READINESS.md","docs/ROADMAP.md","scripts/canonical-roadmap-check.mjs","scripts/canonical-roadmap-mutants.mjs","scripts/m2-contract-check.mjs","scripts/mcp-release-audit.mjs","scripts/mcp-release-mutants.py","scripts/readme-reticular-mutants.py","scripts/recurrent-integral-completion.mjs","test/m2-contract.test.mjs","test/mcp-r10-release-gate.test.mjs","test/mcp-release-gate.test.mjs","test/readme-reticular.test.mjs","test/repository-simplification-contract.test.mjs"];
+function localScope(at){
+ must(at('rev-parse',METHOD_LOCAL_PREDECESSOR+'^{tree}').toString().trim()===METHOD_LOCAL_PREDECESSOR_TREE,'LOCAL_METHOD_PREDECESSOR_TREE');
+ const prior=at('show',METHOD_LOCAL_PREDECESSOR+':'+METHOD_LOCAL_MANIFEST);
+ must(blob(prior)===METHOD_LOCAL_PREDECESSOR_MANIFEST,'LOCAL_METHOD_PREDECESSOR_MANIFEST');
+ const frozen=JSON.parse(prior)[METHOD_LOCAL_KEY].files.map(row=>row.path);
+ must(new Set(frozen).size===frozen.length,'LOCAL_METHOD_PREDECESSOR_DUPLICATE');
+ return [...new Set([...frozen,...METHOD_LOCAL_SUCCESSOR_FILES])].sort();
+}
+const METHOD_LOCAL_NEW=["archive/legacy/research/README.md","archive/legacy/research/apply-to-pinned-repo.py","archive/legacy/research/backlog/README.md","archive/legacy/research/pinned-migration.test.mjs","archive/legacy/research/recurrent-coordination-evaluation.mjs","archive/legacy/research/semantic-adversarial-campaign.mjs","archive/legacy/research/semantic-offline.test.mjs","archive/research/README.md","archive/research/frozen-obligations.json","archive/research/sources.json","archive/legacy/research/r11-stress.mjs","archive/legacy/research/v4-stress-repro.mjs","archive/legacy/contracts/m1-linear-roadmap.json","archive/legacy/contracts/m2-linear-roadmap.json","archive/legacy/contracts/mcp-r10-release-gate.json","archive/legacy/contracts/mcp-release-roadmap-r10.json"];
+const METHOD_LOCAL_MOVES=[["scripts/apply-to-pinned-repo.py","archive/legacy/research/apply-to-pinned-repo.py"],["scripts/recurrent-coordination-evaluation.mjs","archive/legacy/research/recurrent-coordination-evaluation.mjs"],["scripts/semantic-adversarial-campaign.mjs","archive/legacy/research/semantic-adversarial-campaign.mjs"],["scripts/r11-stress.mjs","archive/legacy/research/r11-stress.mjs"],["scripts/v4-stress-repro.mjs","archive/legacy/research/v4-stress-repro.mjs"],["contracts/m1-linear-roadmap.json","archive/legacy/contracts/m1-linear-roadmap.json"],["contracts/m2-linear-roadmap.json","archive/legacy/contracts/m2-linear-roadmap.json"],["contracts/mcp-r10-release-gate.json","archive/legacy/contracts/mcp-r10-release-gate.json"],["contracts/mcp-release-roadmap-r10.json","archive/legacy/contracts/mcp-release-roadmap-r10.json"]];
 const METHOD_LOCAL_TEST_MOVE=["test/semantic-offline.test.mjs","archive/legacy/research/semantic-offline.test.mjs"];
 const HISTORY_BLOB='cfd1e0cd6776a7f77fd9146ce04a44b982ee6ed4';
 // Engineering-only projection. Historical evidence is immutable Git, not a second live checkout.
@@ -53,40 +67,51 @@ function treeBlobs(at,ref){
   return [row.slice(i+1),id];
  }));
 }
-export function loadSourceManifest(root=ROOT){
+function loadSourceContext(root){
  const compact=JSON.parse(readFileSync(join(root,METHOD_LOCAL_MANIFEST)));
  must(same(keys(compact),['history','local_direct_method_source_transition','schema'].sort())&&compact.schema==='ikant-source-manifest-projection/2'&&same(compact.history,{commit:METHOD_LOCAL_BASE,tree:METHOD_LOCAL_TREE,blob:HISTORY_BLOB}),'SOURCE_PROJECTION');
  const at=(...args)=>execFileSync('git',['--no-replace-objects',...args],{cwd:root});
  must(at('rev-parse',METHOD_LOCAL_BASE+'^{tree}').toString().trim()===METHOD_LOCAL_TREE,'SOURCE_HISTORY_TREE');
  const raw=at('show',METHOD_LOCAL_BASE+':'+METHOD_LOCAL_MANIFEST);
  must(blob(raw)===HISTORY_BLOB,'SOURCE_HISTORY_BLOB');
- const t=compact[METHOD_LOCAL_KEY];
- must(Array.isArray(t?.files)&&same(t.files.map(row=>row?.path).sort(),METHOD_LOCAL_FILES),'SOURCE_PROJECTION_ROWS');
+ const t=compact[METHOD_LOCAL_KEY],scope=localScope(at);
+ must(Array.isArray(t?.files)&&same(t.files.map(row=>row?.path).sort(),scope),'SOURCE_PROJECTION_ROWS');
  const base=treeBlobs(at,METHOD_LOCAL_TREE);
  const files=t.files.map(row=>{
-  must(same(keys(row),['allowed_blob_sha','path'])&&METHOD_LOCAL_FILES.includes(row.path),'SOURCE_PROJECTION_ROW');
+  must(same(keys(row),['allowed_blob_sha','path'])&&scope.includes(row.path),'SOURCE_PROJECTION_ROW');
   const previous_active_blob_sha=base.get(row.path)??null;
   must(previous_active_blob_sha||METHOD_LOCAL_NEW.includes(row.path),'SOURCE_PROJECTION_PREDECESSOR');
   return {path:row.path,previous_active_blob_sha,allowed_blob_sha:row.allowed_blob_sha};
  });
- return {...JSON.parse(raw),[METHOD_LOCAL_KEY]:{...t,files}};
+ return {manifest:{...JSON.parse(raw),[METHOD_LOCAL_KEY]:{...t,files}},raw,base,scope};
 }
+export function loadSourceManifest(root=ROOT){return loadSourceContext(root).manifest;}
 const METHOD_LOCAL_RETIRED=[".github/workflows/compositional-epistemic.yml","archive/legacy/docs/P0_ONESHELL_FIELD_GATE.md","archive/legacy/docs/PR15_ONESHELL_VOICE_V2.md","archive/legacy/docs/R12_CORA_COGNITIVE_CONTRACT.md","archive/legacy/docs/V4_CORA_CONVERGENCE.md","archive/legacy/docs/V4_CORA_DOD_EXECUTION.md","contracts/compositional-epistemic-decision.json","contracts/compositional-epistemic.json","research/compositional-epistemic-oracle.mjs","research/compositional-epistemic.mjs","test/compositional-epistemic.test.mjs"];
 export function localMethodTransition(root=ROOT){
  const git=(...args)=>execFileSync('git',['--no-replace-objects',...args],{cwd:root,encoding:'utf8'}).trim();
  const read=p=>readFileSync(join(root,p));
- const current=loadSourceManifest(root),prior=JSON.parse(git('show',METHOD_LOCAL_BASE+':'+METHOD_LOCAL_MANIFEST));
+ // Reuse only immutable data within this invocation; never cache live HEAD or working bytes.
+ const {manifest:current,raw,base,scope}=loadSourceContext(root),prior=JSON.parse(raw);
  const { [METHOD_LOCAL_KEY]:t,...history }=current;
  must(same(history,prior),'LOCAL_METHOD_HISTORY');
  must(t?.schema==='ikant-local-direct-method-source-transition/1'&&t.source_base_sha===METHOD_LOCAL_BASE&&t.source_base_tree===METHOD_LOCAL_TREE&&t.scope==='LOCAL_SOURCE_CANDIDATE_NOT_ADMITTED'&&t.external_release==='BLOCKED_EXTERNAL'&&t.authority===0&&t.global_acceptance===false&&same(keys(t),['authority','external_release','files','global_acceptance','schema','scope','source_base_sha','source_base_tree'].sort()),'LOCAL_METHOD_SCOPE');
- must(git('rev-parse',METHOD_LOCAL_BASE+'^{tree}')===METHOD_LOCAL_TREE,'LOCAL_METHOD_BASE_TREE');
  // The complete committed delta is explicit. Never infer approval from HEAD.
- const head=git('rev-parse','HEAD'),active=treeBlobs(git,head),base=treeBlobs(git,METHOD_LOCAL_TREE);
- must(same(git('diff','--no-renames','--name-only',METHOD_LOCAL_BASE,head).split('\n').filter(p=>!METHOD_LOCAL_SEPARATE.includes(p)).sort(),[...METHOD_LOCAL_FILES,METHOD_LOCAL_MANIFEST].sort()),'LOCAL_METHOD_DELTA');
+ const head=git('rev-parse','HEAD'),active=treeBlobs(git,head);
+ for(const predecessor of [METHOD_LOCAL_BASE,METHOD_LOCAL_PREDECESSOR]){
+  const ancestry=spawnSync('git',['--no-replace-objects','merge-base','--is-ancestor',predecessor,head],{cwd:root});
+  must(ancestry.status===0,'LOCAL_METHOD_ANCESTRY_'+predecessor);
+ }
+ must(same(git('diff','--no-renames','--name-only',METHOD_LOCAL_PREDECESSOR,head).split('\n').filter(p=>!METHOD_LOCAL_SEPARATE.includes(p)).sort(),[...METHOD_LOCAL_SUCCESSOR_FILES,METHOD_LOCAL_MANIFEST].sort()),'LOCAL_METHOD_SUCCESSOR_DELTA');
+ for(const path of METHOD_LOCAL_SUCCESSOR_FILES){
+  const pair=METHOD_LOCAL_MOVES.find(([a,b])=>a===path||b===path);
+  if(pair){const [a,b]=pair;must(git('ls-tree',METHOD_LOCAL_PREDECESSOR,a).split(' ')[0]===git('ls-tree',head,b).split(' ')[0],'LOCAL_METHOD_SUCCESSOR_MOVE_MODE_'+b);}
+  else must(git('ls-tree',METHOD_LOCAL_PREDECESSOR,path).split(' ')[0]===git('ls-tree',head,path).split(' ')[0],'LOCAL_METHOD_SUCCESSOR_MODE_'+path);
+ }
+ must(same(git('diff','--no-renames','--name-only',METHOD_LOCAL_BASE,head).split('\n').filter(p=>!METHOD_LOCAL_SEPARATE.includes(p)).sort(),[...scope,METHOD_LOCAL_MANIFEST].sort()),'LOCAL_METHOD_DELTA');
  for(const path of METHOD_LOCAL_SEPARATE)must(blob(read(path))===active.get(path),'LOCAL_METHOD_SEPARATE_DIRTY_'+path);
  // The roadmap trace and deterministic census are verified separately by
  // roadmap-alignment --verify and architecture-census --check, not this pin resolver.
- must(Array.isArray(t.files)&&same(t.files.map(x=>x.path).sort(),METHOD_LOCAL_FILES),'LOCAL_METHOD_FILE_SET');
+ must(Array.isArray(t.files)&&same(t.files.map(x=>x.path).sort(),scope),'LOCAL_METHOD_FILE_SET');
  const map=new Map();
  for(const row of t.files){
   must(same(keys(row),['allowed_blob_sha','path','previous_active_blob_sha'])&&row.allowed_blob_sha!==row.previous_active_blob_sha&&(base.get(row.path)??null)===row.previous_active_blob_sha,'LOCAL_METHOD_PREDECESSOR_'+row.path);
@@ -100,7 +125,7 @@ export function localMethodTransition(root=ROOT){
  for(const [oldPath,newPath] of METHOD_LOCAL_MOVES){
   const expected=base.get(oldPath);
   const original=execFileSync('git',['--no-replace-objects','show',METHOD_LOCAL_BASE+':'+oldPath],{cwd:root,encoding:'utf8'});
-  const adapted=oldPath.endsWith('apply-to-pinned-repo.py')?original.replace('parents[1]','parents[3]'):oldPath.endsWith('semantic-adversarial-campaign.mjs')?original.replace('../src/decision-control-admission.mjs','../../../src/decision-control-admission.mjs'):original;
+  const adapted=oldPath.endsWith('apply-to-pinned-repo.py')?original.replace('parents[1]','parents[3]'):oldPath.endsWith('semantic-adversarial-campaign.mjs')?original.replace('../src/decision-control-admission.mjs','../../../src/decision-control-admission.mjs'):['scripts/r11-stress.mjs','scripts/v4-stress-repro.mjs'].includes(oldPath)?original.replace('../src/core.mjs','../../../src/core.mjs'):original;
   must(expected&&blob(Buffer.from(original))===expected&&blob(Buffer.from(adapted))===active.get(newPath)&&map.get(newPath)?.allowed_blob_sha===active.get(newPath),'LOCAL_METHOD_MOVE_BYTES_'+newPath);
   must(git('ls-tree',METHOD_LOCAL_BASE,oldPath).split(' ')[0]===git('ls-tree',head,newPath).split(' ')[0],'LOCAL_METHOD_MOVE_MODE_'+newPath);
  }

@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {MCP_PROTOCOL_VERSION,TOOLS,createMcpRuntime,runHttp} from '../src/server.mjs';
 import {createSessionChatRuntime} from '../src/session-chat.mjs';
-const c=JSON.parse(readFileSync(new URL('../contracts/mcp-release-roadmap-r10.json',import.meta.url),'utf8'));
+const c=JSON.parse(readFileSync(new URL('../archive/legacy/contracts/mcp-release-roadmap-r10.json',import.meta.url),'utf8'));
 test('MCP R10: root release and human gates are strict AND, not averaged',()=>{
  assert.equal(c.root,'GLOBAL_MCP_CONNECTED');
  assert.deepEqual(c.gates[c.root],['SOURCE','TARGET_RUNTIME','EXTERNAL_CONNECTION']);

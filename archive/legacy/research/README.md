@@ -10,6 +10,9 @@ This area preserves experiments and historical engineering aids. It has no autho
 - [`recurrent-coordination-evaluation.mjs`](recurrent-coordination-evaluation.mjs): synthetic factorial protocol, zero real core turns; no winning policy established.
 - [`semantic-offline.test.mjs`](semantic-offline.test.mjs): all three original experimental tests, with only import locations changed. The existing voting CI job runs both research test files. Product-facing security assertions remain in `test/central-self-contract.test.mjs`.
 
+- [`r11-stress.mjs`](r11-stress.mjs): standalone local control stress; `node archive/legacy/research/r11-stress.mjs 16`. Optional baseline and report paths remain operator supplied. No semantic accuracy or independent witness.
+- [`v4-stress-repro.mjs`](v4-stress-repro.mjs): standalone finite two-turn structural stress; `node archive/legacy/research/v4-stress-repro.mjs --dialogues=20`. No provider or independent semantic evaluation.
+
 ## Research retained at current paths pending consumer separation
 
 Use this index for the research question, not for current execution. The referenced paths remain authoritative only for their own scoped assertions; an experimental result is not a current constitutional rule.

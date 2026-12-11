@@ -4,12 +4,12 @@ import {readFileSync} from 'node:fs';
 import {verifyM2Graph,verifyM2Roadmap} from '../scripts/m2-contract-check.mjs';
 const read=p=>JSON.parse(readFileSync(new URL('../'+p,import.meta.url),'utf8'));
 test('M2 G01: 19-leaf AND graph and linear roadmap are reachable and refuse external promotion',()=>{
- const c=read('contracts/m2-security-protocol.json'),r=read('contracts/m2-linear-roadmap.json');
+ const c=read('contracts/m2-security-protocol.json'),r=read('archive/legacy/contracts/m2-linear-roadmap.json');
  assert.deepEqual(verifyM2Graph(c),[]);
  assert.deepEqual(verifyM2Roadmap(r,c),[]);
 });
 test('M2 G02: source lesions cycle, missing leaf, false external acceptance and roadmap fork are detected',()=>{
- const c=read('contracts/m2-security-protocol.json'),r=read('contracts/m2-linear-roadmap.json');
+ const c=read('contracts/m2-security-protocol.json'),r=read('archive/legacy/contracts/m2-linear-roadmap.json');
  const cycle=structuredClone(c);cycle.gates.PROVENANCE.push('M2_GLOBAL');assert.match(verifyM2Graph(cycle).join(','),/CYCLE:/);
  const missing=structuredClone(c);missing.leaves=missing.leaves.filter(x=>x.id!=='P01');assert.match(verifyM2Graph(missing).join(','),/MISSING_ID:/);
  const fake=structuredClone(c);fake.leaves.find(x=>x.id==='X02').status='PASS_GLOBAL';assert.match(verifyM2Graph(fake).join(','),/EXTERNAL_PROMOTED:/);

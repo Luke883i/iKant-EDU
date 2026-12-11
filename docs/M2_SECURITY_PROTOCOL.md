@@ -12,7 +12,7 @@ A known individual can send a protocol-correct, short, ephemeral text turn and r
 
 `M2_GLOBAL = M2_LOCAL ∧ OFFICIAL_CLIENT ∧ AUTHORITY_EXTERNAL`
 
-[19 leaf machine contract](../contracts/m2-security-protocol.json) · [5-step linear roadmap](../contracts/m2-linear-roadmap.json). Every SOURCE/TARGET leaf requires positive/negative runtime oracles. None can average away a missing EXTERNAL leaf.
+[19 leaf machine contract](../contracts/m2-security-protocol.json) · [5-step linear roadmap](../archive/legacy/contracts/m2-linear-roadmap.json). Every SOURCE/TARGET leaf requires positive/negative runtime oracles. None can average away a missing EXTERNAL leaf.
 
 ## Legacy preserved / modern candidate
 
