@@ -60,7 +60,7 @@
       },
       {
         "path": "README.md",
-        "allowed_blob_sha": "b15de4da1d5c1007700a66eb1abafdfd995ed7da"
+        "allowed_blob_sha": "826c6129d9a63b3563405f437ba6ee6b0cb031ed"
       },
       {
         "path": "archive/legacy/docs/P0_ONESHELL_FIELD_GATE.md",
@@ -144,7 +144,7 @@
       },
       {
         "path": "contracts/documentation-reader-dod.json",
-        "allowed_blob_sha": "da51f459dd9acec5dcfba0035ceb6696f1c59545"
+        "allowed_blob_sha": "cdf56612b316de9b8edd952dc42f3d96d8148556"
       },
       {
         "path": "contracts/knowledge-triangle.json",
@@ -172,7 +172,7 @@
       },
       {
         "path": "docs/MCP_FIRST_DEVELOPER.md",
-        "allowed_blob_sha": "61747c1117436793970879dca371c73f5575d6f9"
+        "allowed_blob_sha": "120c5954b304aac58d48f98fc4163f5395b79833"
       },
       {
         "path": "docs/MCP_R10_RELEASE_GATE.md",

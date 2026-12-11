@@ -710,7 +710,7 @@
       {
         "path": "README.md",
         "before": "100644 blob 1cda6c5a992d29e5bb6c389775c594e00c894f8b",
-        "after": "100644 blob b15de4da1d5c1007700a66eb1abafdfd995ed7da"
+        "after": "100644 blob 826c6129d9a63b3563405f437ba6ee6b0cb031ed"
       },
       {
         "path": "archive/legacy/docs/P0_ONESHELL_FIELD_GATE.md",
@@ -815,7 +815,7 @@
       {
         "path": "contracts/documentation-reader-dod.json",
         "before": "100644 blob 061ac786f26c53f602c068bba1041e32c0a08294",
-        "after": "100644 blob da51f459dd9acec5dcfba0035ceb6696f1c59545"
+        "after": "100644 blob cdf56612b316de9b8edd952dc42f3d96d8148556"
       },
       {
         "path": "contracts/knowledge-triangle.json",
@@ -825,7 +825,7 @@
       {
         "path": "contracts/repository-simplification-decisions.json",
         "before": "100644 blob cfd1e0cd6776a7f77fd9146ce04a44b982ee6ed4",
-        "after": "100644 blob 0c72cfd7a7c1e8f2b779134b49f3d0fac8f2637c"
+        "after": "100644 blob e1318f9fdefb73524350d38329e7381c7b50ff3d"
       },
       {
         "path": "docs/CENTRAL_SELF_INTEGRATION.md",
@@ -855,7 +855,7 @@
       {
         "path": "docs/MCP_FIRST_DEVELOPER.md",
         "before": "100644 blob b6d24397e68c4451612569c42fff7031df5ac918",
-        "after": "100644 blob 61747c1117436793970879dca371c73f5575d6f9"
+        "after": "100644 blob 120c5954b304aac58d48f98fc4163f5395b79833"
       },
       {
         "path": "docs/MCP_R10_RELEASE_GATE.md",
@@ -1071,11 +1071,11 @@
     "schema": "ikant-roadmap-convergence-trace/1",
     "after_next": "F05",
     "decision": "KEEP",
-    "intent": "Repair demonstrated test isolation, profile scope and stale physical mutant; expose scoped current/historical commands without removing voting tests.",
-    "before_assessment": "The v5 candidate had a stale memory mutant, a transient test-copy race, ambiguous profile oracle and historical dependency.",
-    "after_assessment": "Scoped aliases and exact source reconciliation; all native historical assertions retained. Full archive separation and external acceptance remain open.",
-    "next_action": "Run full native and physical campaigns on exact candidate; no global acceptance from local results.",
-    "rollback": "Restore 3344f64654e05831d605314eb1f1e8136582c8b6 or master 6c-r, retain original proofs.",
+    "intent": "Integrate exact main README strengths and document current CI coverage without unqualified removal of source-bound checks.",
+    "before_assessment": "The predecessor passed full local tests but a compact audit example and the original black-box distinctions deserved recovery; CI workflow grouping was not yet qualified.",
+    "after_assessment": "The README and developer guide retain existing authority and limits; a physical grouping of eleven PR-only workflows fails the original source verifier. Keep all check identities until remote protections and transition oracles are qualified.",
+    "next_action": "Preserve the open roadmap and test the exact successor; remote genealogy transfer and required checks remain external gates.",
+    "rollback": "Return to bf5f7b2b2cf8b35945c17ba8bf0361eb7aaf44e2 with its previously qualified suite and original source pins.",
     "falsifiers": [
       {
         "hypothesis": "Removing specialist root links is consumer-compatible",
@@ -1142,6 +1142,18 @@
         "counterexample": "Actual missing archive read causes historical verifier rejection",
         "oracle": "logs/archive-history.log",
         "status": "REFUTED"
+      },
+      {
+        "hypothesis": "Grouping workflow files while preserving job definitions suffices for source qualification",
+        "counterexample": "Eight-workflow prototype retained 89 jobs but original verifier failed on missing cognitive-relevance.yml and repeated check labels remain",
+        "oracle": "Physical consolidation probe; repository-simplification-contract.test.mjs",
+        "status": "REFUTED"
+      },
+      {
+        "hypothesis": "Recovering main narrative necessarily exceeds existing reader compression budget",
+        "counterexample": "1436 words and original reader tests 28/28 after explicit source-pin reconciliation",
+        "oracle": "readme-reticular, documentation-reticulum and mcp-release-gate tests",
+        "status": "PASS_SCOPED"
       }
     ],
     "external": "BLOCKED_EXTERNAL",

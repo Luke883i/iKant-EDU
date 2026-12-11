@@ -8,7 +8,7 @@
 
 ## Two black boxes, one bounded advance
 
-iKant does not expose model weights or neural causality; it keeps internal representations opaque. The local admission rules are inspectable. The 17 Gold in [ontology.json](ontology.json) are functional responsibilities, not autonomous minds. [Architecture and owner map](docs/COGNITIVE_RESPONSIBILITIES.md).
+**The neural black box remains.** iKant does not expose model weights, latent representations or faithful internal reasoning; it keeps internal representations opaque. Verbal explanations do not prove neural causality. **The admission black box can shrink.** The local admission rules are inspectable, more than logging, less than complete semantic explainability. The 17 Gold in [ontology.json](ontology.json) are functional responsibilities, not autonomous minds. [Architecture and owner map](docs/COGNITIVE_RESPONSIBILITIES.md).
 
 **LLM without external epistemic controls:** question → candidate answer. **LLM governed by iKant:** attributed claims → checks → optional model → local admission → receipt and permitted state change.
 
@@ -22,7 +22,7 @@ flowchart LR
     R -. "later permitted turn" .-> C
 ```
 
-Read without the diagram: the core governs the candidate answer and records the local decision, not external truth.
+Read without the diagram: the core governs the candidate answer and records the local decision, not external truth. **Audit example:** a later source disputes an ICT control. Both records remain attributed; iKant can flag the conflict and request verification. The auditor authenticates the files and decides. Same-state ablation tests the decision effect, not source truth.
 
 ## The value proposition — and its price
 
@@ -63,7 +63,7 @@ npm test
 npm run demo
 ```
 
-For scoped current runtime assurance use `npm run test:current`; for explicit historical replay use `npm run test:history`. Neither replaces the full voting suite. These are different from first use. Follow the [developer/change guide](docs/MCP_FIRST_DEVELOPER.md) for scoped current tests, historical replay, build and rollback.
+For scoped current runtime assurance use `npm run test:current`; for explicit historical replay use `npm run test:history`. Neither replaces the full voting suite. [CI inventory and minimum local checks](docs/MCP_FIRST_DEVELOPER.md#continuous-integration) distinguish current verification from historical and delivery gates. These are different from first use. Follow the [developer/change guide](docs/MCP_FIRST_DEVELOPER.md) for scoped current tests, historical replay, build and rollback.
 
 ## Candidate uses
 
@@ -73,25 +73,25 @@ For scoped current runtime assurance use `npm run test:current`; for explicit hi
 
 ## How iKant changes a later choice
 
-Memory alone is not learning. The bounded cycle: `addEvidence` → `precommitClaimForecast` → `reconcileClaimOutcome` → `deriveCognitiveDelta` / `applyCognitiveDelta` → `evaluateCognitiveDeltaAblation`. A reported outcome may be false. Later choices can change without retraining the LLM: bounded state adaptation, not a neural-weight update. [Current capability map](docs/COGNITIVE_RESPONSIBILITIES.md#current-capability-map).
+Memory alone is not learning. **Attribute** (`addEvidence`), **commit** a forecast (`precommitClaimForecast`), **compare** a later attributed outcome (`reconcileClaimOutcome`), **revise** permitted state (`deriveCognitiveDelta` / `applyCognitiveDelta`), **test the effect** against the unmodified state (`evaluateCognitiveDeltaAblation`). A reported outcome may be false. Later choices can change without retraining the LLM: bounded state adaptation, not a neural-weight update. [Current capability map](docs/COGNITIVE_RESPONSIBILITIES.md#current-capability-map).
 
 ## Anatomy and size
 
 One repository, conventional `main` branch, no `main/` directory. `src/` implements, `project/` configures access, `contracts/` specifies, `test/` falsifies, `scripts/` builds and verifies, `docs/` explains, `.github/workflows/` runs engineering checks. `archive/` holds research memory and historical replay, not an ordinary runtime input. Full historical assurance still consumes it.
 
-Measured reference `3344f64654e05831d605314eb1f1e8136582c8b6` (local v5 predecessor, not a live size claim). Decimal bytes; overlapping perimeters are not additive. The current commit's exact logical inventory is `git ls-tree -r -l HEAD`; regenerate the native build and handoff builder for current distribution sizes. Embedded compressed sizes are snapshot references because the README itself is in the distribution.
+Measured reference `bf5f7b2b2cf8b35945c17ba8bf0361eb7aaf44e2` (qualified local predecessor, not a live size claim). Decimal bytes; overlapping perimeters are not additive. Current logical inventory: `git ls-tree -r -l HEAD`; regenerate the native build and handoff for current distribution sizes. Embedded compressed sizes are snapshot references because the README itself ships in the distribution.
 
 | Perimeter | Files / commits | Logical bytes | Distribution bytes |
 | --- | ---: | ---: | ---: |
-| Session Chat | 28 | — | 255706 |
-| Runtime distribution | 36 source + 2 metadata | — | 261960 |
+| Session Chat | 28 | — | 256416 |
+| Runtime distribution | 36 source + 2 metadata | — | 262360 |
 | Runtime software (`src/`) | 21 | 486585 | — |
-| Active repository (outside archive) | 498 | 5348524 | — |
-| Tests (`test/`) | 153 | 1791688 | — |
+| Active repository (outside archive) | 498 | 5355763 | — |
+| Tests (`test/`) | 153 | 1795410 | — |
 | Archive | 10 | 50166 | — |
 | Scientific memory (within archive) | 3 | 23493 | — |
-| Full repository | 508 | 5398690 | 2033397 |
-| Git genealogy | 1164 | — | 3737875 |
+| Full repository | 508 | 5405929 | 2024928 |
+| Git genealogy | 1168 | — | 3701723 |
 
 ## What is guaranteed — and what is not
 

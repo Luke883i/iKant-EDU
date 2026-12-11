@@ -55,6 +55,20 @@ Mixed contracts can contain a present invariant and historical measurements. Pre
 
 `npm ci` is the conventional lockfile installation step when authorized; a local smoke test does not require it. The [runtime package integrity guide](K1_ASSURANCE.md) explains deterministic distribution, source witnesses and why a digest is not a trusted signature. Do not treat the absence of Git in a runtime archive as failure of cognition, or an executable archive as a complete maintenance checkout.
 
+## Continuous integration
+
+The **minimum local entry point**, not a substitute for the voting suite, is `npm run test:current`. Run `npm test` and `npm run falsify` before proposing a change; `npm run test:history` explicitly replays archived witnesses. Build/receipt, deployment and external acceptance remain separate. Use the actual workflow files as execution authority; this table is their role-based navigation, not a second CI configuration.
+
+| Role | Workflow files under `.github/workflows/` | Trigger / scope |
+| --- | --- | --- |
+| Product integrity and delivery | `ci.yml`, `product-delivery.yml` | Push and PR; current tests plus inherited historical and scientific gates |
+| Specialized cognitive assurance | `central-cognition.yml`, `cognitive-relevance.yml`, `cognitive-utility.yml`, `dialogue-composition-adoption.yml`, `dialogue-knowledge.yml`, `functional-access.yml`, `knowledge-triangle.yml`, `memory-ranking.yml`, `proposition-composition.yml`, `recurrent-integral.yml`, `surface-unification.yml` | PR; native and synthetic campaigns, mutation witnesses and source inventory |
+| Scientific and response assurance | `scientific-validation.yml`, `response-assurance-mutations.yml` | Path-filtered PR; experimental and safety counterexamples, not independent value |
+| Build provenance and session distribution | `k1-provenance.yml`, `session-handoff.yml` | Push/PR or scheduled/manual handoff as declared; packaging, provenance, received archive verification |
+| Operator staging probe | `k3-s0-operator-probe.yml` | Manual only; no deployment grant |
+
+Measured at `bf5f7b2b2cf8b35945c17ba8bf0361eb7aaf44e2`: 18 workflow files, 89 job definitions (matrix expansions excluded). Eleven PR-only workflows share read-only repository permissions and contain 53 jobs; grouping them into one would yield eight workflow files but still 89 jobs. A physical grouping prototype was rejected by the existing source verifier. A reduction requires explicit source-transition qualification, matching check names, triggers, dependencies, permissions, artifacts, failure propagation and branch protection readback. Do not equate fewer YAML files with fewer obligations or lower execution cost. Required remote checks and independent acceptance are not attested; no voting workflow is disabled by this documentation change.
+
 ## What to change and who owns it
 
 | Task | Owner source | Regression oracle | Required anti-example |
