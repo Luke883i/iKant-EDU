@@ -24,6 +24,17 @@
         }
       },
       {
+        "path": ".github/workflows/k1-provenance.yml",
+        "before": {
+          "mode": "100644",
+          "sha": "95fe3f9592bbc3de62f0aca232f80f7b103b70e6"
+        },
+        "after": {
+          "mode": "100644",
+          "sha": "3a4fec5593ba10552da530d102e50acd577fecf5"
+        }
+      },
+      {
         "path": ".github/workflows/recurrent-integral.yml",
         "before": {
           "mode": "100644",
@@ -188,7 +199,18 @@
         },
         "after": {
           "mode": "100644",
-          "sha": "7bad36a46631035f9001e1f8471cf544f7a5c44b"
+          "sha": "8069f9db0627db2cb1e5ba77f77af8daae730ef8"
+        }
+      },
+      {
+        "path": "contracts/k1-global-dod.json",
+        "before": {
+          "mode": "100644",
+          "sha": "e70575bff4e5f2f6cf429b69884bea2c8532329b"
+        },
+        "after": {
+          "mode": "100644",
+          "sha": "64f597909c5a63708b365dadac076c0a4712f60a"
         }
       },
       {
@@ -210,7 +232,7 @@
         },
         "after": {
           "mode": "100644",
-          "sha": "060956d40bfa49589c8882f0f81950c166a1b433"
+          "sha": "23ec693525aaccbf9236403291153299252a0681"
         }
       },
       {
@@ -265,7 +287,7 @@
         },
         "after": {
           "mode": "100644",
-          "sha": "8612730b4b97b6c24aa937c025586cb1880e6f48"
+          "sha": "c2b59c9c97bfbdef48aef5445ce6539d407ae630"
         }
       },
       {
@@ -356,6 +378,28 @@
         "after": null
       },
       {
+        "path": "scripts/adaptive-local-adoption.mjs",
+        "before": {
+          "mode": "100644",
+          "sha": "657812f64b8705163b34583f11cf782db5d7543a"
+        },
+        "after": {
+          "mode": "100644",
+          "sha": "393fb76ff80b07111e01280e083ab3ce92f2ec3a"
+        }
+      },
+      {
+        "path": "scripts/adaptive-recurrent-learning.mjs",
+        "before": {
+          "mode": "100644",
+          "sha": "799fb37c42e931765a865a518f6ddc0c4c2bd02c"
+        },
+        "after": {
+          "mode": "100644",
+          "sha": "d0f6ce7301bac3a292f943b8d78400716ab82a11"
+        }
+      },
+      {
         "path": "scripts/apply-to-pinned-repo.py",
         "before": {
           "mode": "100644",
@@ -394,6 +438,28 @@
         "after": {
           "mode": "100644",
           "sha": "e98287d052dd573c5cd6f9a1a82186871e872d0e"
+        }
+      },
+      {
+        "path": "scripts/k1-build.mjs",
+        "before": {
+          "mode": "100644",
+          "sha": "83a244fc62dc06fdf6a817243c0765b04849bbb0"
+        },
+        "after": {
+          "mode": "100644",
+          "sha": "5f53a7b7c3d2af429bff9444f5a6673e43a249a5"
+        }
+      },
+      {
+        "path": "scripts/k1-verify-build.mjs",
+        "before": {
+          "mode": "100644",
+          "sha": "db5be6d7741c63dfd49ac51bf7d79eb110ad5eaa"
+        },
+        "after": {
+          "mode": "100644",
+          "sha": "aeab0b981dafa056743f828dad5c5dee54ac72fc"
         }
       },
       {
@@ -471,6 +537,39 @@
           "sha": "6e213c58ddc615a928da843242b6ca57f9beede8"
         },
         "after": null
+      },
+      {
+        "path": "src/cognitive-backlog.mjs",
+        "before": {
+          "mode": "100644",
+          "sha": "21bbe9ce692a40506ee317ca7f524ace6119ae8b"
+        },
+        "after": {
+          "mode": "100644",
+          "sha": "5efe37f41beac3b5d36663ba94dd059a5b498e16"
+        }
+      },
+      {
+        "path": "src/store.mjs",
+        "before": {
+          "mode": "100644",
+          "sha": "8d21c1618aad066324126a09a1305348705d1389"
+        },
+        "after": {
+          "mode": "100644",
+          "sha": "089acaeb2801fddc2abe755062a1beabe4b72f9b"
+        }
+      },
+      {
+        "path": "test/adaptive-recurrent-learning.test.mjs",
+        "before": {
+          "mode": "100644",
+          "sha": "28c398cf40b6a9b0ede9eb8fa088728b9f8f20e0"
+        },
+        "after": {
+          "mode": "100644",
+          "sha": "71e5361ed031a74f479cfb2fd32dcca08440d961"
+        }
       },
       {
         "path": "test/adaptive-strategy.test.mjs",
@@ -632,6 +731,17 @@
         }
       },
       {
+        "path": "test/k1-build.test.mjs",
+        "before": {
+          "mode": "100644",
+          "sha": "b85e2810a0ed48b098785ef0348747068c4665e6"
+        },
+        "after": {
+          "mode": "100644",
+          "sha": "5abbdbf329f62e2b72fc54085c2f575ace5f2f07"
+        }
+      },
+      {
         "path": "test/k4-plugin-project-shared-ux.test.mjs",
         "before": {
           "mode": "100644",
@@ -654,6 +764,17 @@
         }
       },
       {
+        "path": "test/q0-durable-export.test.mjs",
+        "before": {
+          "mode": "100644",
+          "sha": "15ea18fa93a3208d3aac0ded70fd676b06376d0e"
+        },
+        "after": {
+          "mode": "100644",
+          "sha": "b66932473051d370cda62b7665e80d16124e84dc"
+        }
+      },
+      {
         "path": "test/repository-simplification-contract.test.mjs",
         "before": {
           "mode": "100644",
@@ -661,7 +782,7 @@
         },
         "after": {
           "mode": "100644",
-          "sha": "e415df871110525c2fb3c41e8b9262a5cb80083b"
+          "sha": "3e8fa3b052766b50abcde1e1a08a7f9db5bb9843"
         }
       },
       {

@@ -11,10 +11,10 @@ jobs:
       first_k1_failure: ${{ steps.k1_diag.outputs.first_k1_failure }}
       first_k1_detail: ${{ steps.k1_diag.outputs.first_k1_detail }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           fetch-depth: 0
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: '22'
       - run: npm ci --ignore-scripts
@@ -51,10 +51,10 @@ jobs:
       attestations: write
       artifact-metadata: write
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           fetch-depth: 0
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: '22'
       - run: npm ci --ignore-scripts
@@ -67,7 +67,7 @@ jobs:
           node scripts/k1-verify-build.mjs --out=dist --expected-head="$GITHUB_SHA" --expected-tree="$tree"
           sha256sum dist/ikant-edu-runtime.tar.gz
       - name: Generate trusted Sigstore-backed SLSA v1 provenance
-        uses: actions/attest@v4
+        uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6
         with:
           subject-path: dist/ikant-edu-runtime.tar.gz
       - name: Verify actual signed artifact + signer workflow + source SHA
@@ -100,7 +100,7 @@ jobs:
           fi
           echo 'K1_SIGNED_NEGATIVES_KILLED'
       - name: Publish independently verified candidate (not a release)
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: k1-source-runtime-bundle
           path: |
@@ -120,14 +120,14 @@ jobs:
       actions: read
       attestations: read
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           fetch-depth: 0
           persist-credentials: false
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: '22'
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
         with:
           name: k1-source-runtime-bundle
           path: dist/received

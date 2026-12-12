@@ -868,8 +868,8 @@ test('F05 integrated typed convergence against COMPLETE with fixed answer budget
  }finally{if(ordinary)await ordinary.close();await h.close();}
 });
 
-test('F05 class source migration preserves an actual predecessor checkpoint',async()=>{
- const root=fileURLToPath(new URL('../',import.meta.url)), parent='e3ccecaeaff898038b86e8e1bad54494a9c4cc21';
+async function assertPinnedMethodMigration(parent,expectedSource,expectedAdoption){
+ const root=fileURLToPath(new URL('../',import.meta.url));
  const work=mkdtempSync(join(tmpdir(),'ikant-method-epoch-'));
  try{
   execFileSync('git',['worktree','add','--detach',work,parent],{cwd:root,stdio:'ignore'});
@@ -884,7 +884,7 @@ test('F05 class source migration preserves an actual predecessor checkpoint',asy
    const badRound=await old.startRound({...await data('methodepochbad'),tasks:[task(0,'first',['a','z'])]});await old.authorize(grant(badRound.qualification));const bad=await old.observe('mcp');assert.equal(bad.actualMeasurement.semantic,false);assert.equal(bad.globalBlocked,true);saved=await old.checkpoint();
   }finally{await old.close();}
   assert.ok(saved.checkpoint.report.unsafe.length>0);assert.ok(Object.values(saved.checkpoint.report.knowledge).some(k=>k.positive>0));
-  const checkpoint=saved.checkpoint;assert.equal(checkpoint.source,'4fb96ea6ad1f79e8730999a3e4f9a2a4f362b7fbf108688f9e8169036dfe2f5e');assert.equal(checkpoint.adoption,'3ff1112a2d092c3d6ef0ebf3e5ab5b4c79e617f2');
+  const checkpoint=saved.checkpoint;assert.equal(checkpoint.source,expectedSource);assert.equal(checkpoint.adoption,expectedAdoption);
   const opts={principal,session,contextual:true,qualified:true,checkpoint,expectedCheckpointSha256:saved.checkpoint_sha256};
   assert.throws(()=>createRecurrentLocalLearning(opts),/LEARNING_CHECKPOINT_BINDING/);
   const current=checkpoint.report.history.findLast(e=>e.type==='OBSERVATION').actual.receipt.state_sha256;
@@ -904,5 +904,9 @@ test('F05 class source migration preserves an actual predecessor checkpoint',asy
    const fresh=await q.startRound({...await data('methodepochnew'),tasks:[task(1,'second')]});assert.equal(fresh.globalBlocked,true);await assert.rejects(q.authorize(oldGrant),/LEARNING_SUSPENDED/);assert.equal((await q.observe('chat')).selected,false);assert.equal(replayLearningHistory(q.snapshot()),true);
   }finally{await q.close();}
  }finally{spawnSync('git',['worktree','remove','--force',work],{cwd:root,stdio:'ignore'});rmSync(work,{recursive:true,force:true});}
-});
+}
 
+test('F05 class source migration preserves an actual predecessor checkpoint',()=>assertPinnedMethodMigration('e3ccecaeaff898038b86e8e1bad54494a9c4cc21','4fb96ea6ad1f79e8730999a3e4f9a2a4f362b7fbf108688f9e8169036dfe2f5e','3ff1112a2d092c3d6ef0ebf3e5ab5b4c79e617f2'));
+// Authentic pre-PR134 main has the same adoption/controller and StateVault bytes
+// as the current main. Preserve its checkpoint as an explicit ordered epoch.
+test('T3 withdrawal source migration preserves an actual predecessor checkpoint',()=>assertPinnedMethodMigration('68375e81fe37e2132800da60f6d446dc6c05e39e','34299a7361b092bec65a034f468c05f4c27cb3e596c5885f3a9dcb1282a28941','657812f64b8705163b34583f11cf782db5d7543a'));

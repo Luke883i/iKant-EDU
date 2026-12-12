@@ -1,110 +1,97 @@
 {
   "schema": "ikant-roadmap-reconciliation/1",
-  "base_head": "68375e81fe37e2132800da60f6d446dc6c05e39e",
+  "base_head": "85caaa6e131d4188ddb720e78a7c720d9990b5bd",
   "benchmark_blob": "7fb4db69e03fce5749ff1e3f48fc9a3d94bc8a5f",
   "candidate_blob": "7fb4db69e03fce5749ff1e3f48fc9a3d94bc8a5f",
   "source_status": "SESSION_PROPOSAL_REPORTED",
-  "origin": "Authorized publication of whole-mind laboratory, prospective author-informed predictive readback and pinned academics/ROA/CORA source alignment; no external approval.",
+  "origin": "Local CORA wave 8 lab proposal, separate from canonical benchmark and external acceptance",
   "authority": "PROPOSAL_ONLY_NO_APPROVAL",
   "relay": "REQUIRED_NOT_ATTESTED",
-  "selected": "ENGINEERING: progressive cognitive map, native predictive reader oracles and bounded cross-programme alignment",
-  "next_action": "Qualify exact-head CI and independent reader comprehension; retain F05/F06 and external gates.",
+  "selected": "ENGINEERING: local T1-T3 source reconciliation",
+  "next_action": "Qualify patched runtime T0, run complete native suite, independently review T1-T3 before any PR or production admission.",
   "session": {
     "global": [
       {
-        "id": "K0",
-        "status": "PASS_SCOPED"
-      },
-      {
         "id": "K1",
-        "status": "OPEN"
+        "status": "OPEN",
+        "scope": "SOURCE + TARGET_RUNTIME + EXTERNAL",
+        "reason": "T1/T2 local counterexamples; CI and independent evidence remain required"
       },
       {
-        "id": "K2",
-        "status": "BLOCKED_EXTERNAL"
+        "id": "F05",
+        "status": "OPEN",
+        "reason": "Independent cognitive necessity not demonstrated"
       },
       {
-        "id": "K3",
-        "status": "NOT_DEPLOYED"
-      },
-      {
-        "id": "K4",
-        "status": "NOT_CONNECTED"
-      },
-      {
-        "id": "K5",
-        "status": "BLOCKED_EXTERNAL"
+        "id": "F06",
+        "status": "OPEN",
+        "reason": "Consumer closure not demonstrated"
       }
     ],
     "reticulum": [
       {
-        "id": "GLOBAL_STOP",
-        "first": "K1.REVIEW"
-      },
-      {
-        "id": "TYPED_AND",
-        "closure": "Preserve noncompensable source, target and external obligations; a local stop does not prove general convergence."
-      },
-      {
-        "id": "SCIENTIFIC_RECORD",
-        "scope": "Historical source, bounded local replay and formal identity; no external value or new constitution",
-        "owner": "README.md, docs/COGNITIVE_RESPONSIBILITIES.md and docs/DEVELOPMENT_TRAJECTORY.md",
-        "status": "PASS_SCOPED",
-        "oracles": "Historical counts, F05 witness, negative comparator, observer boundary and formal identity mutation tests",
-        "rollback": "Revert documentary successor and its source receipts"
-      },
-      {
-        "id": "WHOLE_MIND_VIEW",
-        "scope": "Progressive source projection, prospectively frozen reader cases and cross-programme source alignment; no new cognitive owner or external efficacy",
-        "owner": "README.md and docs/COGNITIVE_RESPONSIBILITIES.md",
-        "status": "PASS_SCOPED",
-        "oracles": "26 declared IDs, source anchors, physical map lesions, 12 native predicted outcomes and programme authority/comparator counterexamples",
-        "rollback": "Revert local documentary successor and its source receipts"
+        "id": "LAB_ASSURANCE",
+        "status": "PROPOSED",
+        "scope": "SBOM, NIS2, DORA, GDPR, CRA, AI Act conditional; no external compliance claim",
+        "authority": 0
       }
     ],
     "local": [
       {
-        "id": "ENGINEERING",
-        "status": "OPEN",
-        "needs": [],
-        "scope": "Progressive whole-mind projection, author-informed finite predictive readback and pinned academics/ROA/CORA alignment; runtime and authority unchanged",
-        "owner": "README.md and cognitive responsibilities; existing oracles and source receipts",
-        "oracles": "Native reader/history tests, 12 prospectively frozen observations, physical projection and programme lesions; independent reader task remains open",
-        "rollback": "Revert the local documentation slice and restore exact prior pin and source receipts"
-      },
-      {
-        "id": "VERIFY",
-        "status": "OPEN",
-        "needs": [
-          "ENGINEERING"
-        ],
-        "scope": "Exact successor CI and independent evidence, not self-certification"
-      },
-      {
-        "id": "OPERATE",
+        "id": "T0",
         "status": "BLOCKED_EXTERNAL",
-        "needs": [
-          "VERIFY"
-        ],
-        "scope": "No deployment or merge authority"
+        "owner": "Runtime/release owner",
+        "positive": "Acquire official supported patched Node and validate native suite",
+        "negative": "Reject stale runtime or pin-only drift",
+        "rollback": "Freeze unsafe runtime; restore only qualified supported version"
+      },
+      {
+        "id": "T1",
+        "status": "PROPOSED",
+        "owner": "K1 builder/verifier",
+        "positive": "Native SBOM integrity and dependency denial",
+        "negative": "Reject false SBOM metadata",
+        "rollback": "Revert unshipped build candidate"
+      },
+      {
+        "id": "T2",
+        "status": "PROPOSED",
+        "owner": "K1 CI",
+        "positive": "Pinned actions, correct signer and verifier jobs",
+        "negative": "Reject altered permissions, subject, misplaced signer",
+        "rollback": "Revert unshipped workflow"
+      },
+      {
+        "id": "T3",
+        "status": "PROPOSED",
+        "owner": "StateVault and adaptive/diary consumers",
+        "positive": "Atomic withdrawal and reader invalidation",
+        "negative": "Mixed-version writer leaves stale reader",
+        "rollback": "Freeze all writers; preserve current data and revocation generations"
+      },
+      {
+        "id": "T4",
+        "status": "PROPOSED",
+        "owner": "Existing canonical assurance owners",
+        "positive": "Pinned native and independent evidence, no false promotion",
+        "negative": "Missing or stale AND leaf blocks promotion",
+        "rollback": "Stop promotion, preserve historical proof"
       }
     ]
   },
   "report": {
     "base_gaps": [
       {
-        "id": "DIFF:GLOBAL:K0",
-        "fields": [
-          "covers",
-          "needs",
-          "negative",
-          "oracle",
-          "owner",
-          "positive",
-          "rollback",
-          "scope",
-          "title"
-        ]
+        "id": "SESSION_ONLY:GLOBAL:F05",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:GLOBAL:F06",
+        "fields": []
+      },
+      {
+        "id": "REPO_ONLY:GLOBAL:K0",
+        "fields": []
       },
       {
         "id": "DIFF:GLOBAL:K1",
@@ -115,66 +102,27 @@
           "oracle",
           "owner",
           "positive",
+          "reason",
           "rollback",
           "scope",
           "title"
         ]
       },
       {
-        "id": "DIFF:GLOBAL:K2",
-        "fields": [
-          "covers",
-          "needs",
-          "negative",
-          "oracle",
-          "owner",
-          "positive",
-          "rollback",
-          "scope",
-          "title"
-        ]
+        "id": "REPO_ONLY:GLOBAL:K2",
+        "fields": []
       },
       {
-        "id": "DIFF:GLOBAL:K3",
-        "fields": [
-          "covers",
-          "needs",
-          "negative",
-          "oracle",
-          "owner",
-          "positive",
-          "rollback",
-          "scope",
-          "title"
-        ]
+        "id": "REPO_ONLY:GLOBAL:K3",
+        "fields": []
       },
       {
-        "id": "DIFF:GLOBAL:K4",
-        "fields": [
-          "covers",
-          "needs",
-          "negative",
-          "oracle",
-          "owner",
-          "positive",
-          "rollback",
-          "scope",
-          "title"
-        ]
+        "id": "REPO_ONLY:GLOBAL:K4",
+        "fields": []
       },
       {
-        "id": "DIFF:GLOBAL:K5",
-        "fields": [
-          "covers",
-          "needs",
-          "negative",
-          "oracle",
-          "owner",
-          "positive",
-          "rollback",
-          "scope",
-          "title"
-        ]
+        "id": "REPO_ONLY:GLOBAL:K5",
+        "fields": []
       },
       {
         "id": "REPO_ONLY:RETICULUM:AUDIT4",
@@ -185,14 +133,15 @@
         "fields": []
       },
       {
-        "id": "DIFF:RETICULUM:GLOBAL_STOP",
-        "fields": [
-          "semantics",
-          "stop"
-        ]
+        "id": "REPO_ONLY:RETICULUM:GLOBAL_STOP",
+        "fields": []
       },
       {
         "id": "REPO_ONLY:RETICULUM:HISTORICAL_F_PHASES",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:RETICULUM:LAB_ASSURANCE",
         "fields": []
       },
       {
@@ -204,69 +153,58 @@
         "fields": []
       },
       {
-        "id": "SESSION_ONLY:RETICULUM:SCIENTIFIC_RECORD",
-        "fields": []
-      },
-      {
         "id": "REPO_ONLY:RETICULUM:SOURCE_ORACLES",
         "fields": []
       },
       {
-        "id": "DIFF:RETICULUM:TYPED_AND",
-        "fields": [
-          "closure",
-          "ids"
-        ]
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:WHOLE_MIND_VIEW",
+        "id": "REPO_ONLY:RETICULUM:TYPED_AND",
         "fields": []
       },
       {
-        "id": "DIFF:LOCAL:ENGINEERING",
-        "fields": [
-          "covers",
-          "exit",
-          "oracles",
-          "owner",
-          "rollback",
-          "scope",
-          "title"
-        ]
+        "id": "REPO_ONLY:LOCAL:ENGINEERING",
+        "fields": []
       },
       {
-        "id": "DIFF:LOCAL:OPERATE",
-        "fields": [
-          "covers",
-          "exit",
-          "scope",
-          "title"
-        ]
+        "id": "REPO_ONLY:LOCAL:OPERATE",
+        "fields": []
       },
       {
-        "id": "DIFF:LOCAL:VERIFY",
-        "fields": [
-          "covers",
-          "exit",
-          "scope",
-          "title"
-        ]
+        "id": "SESSION_ONLY:LOCAL:T0",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:LOCAL:T1",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:LOCAL:T2",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:LOCAL:T3",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:LOCAL:T4",
+        "fields": []
+      },
+      {
+        "id": "REPO_ONLY:LOCAL:VERIFY",
+        "fields": []
       }
     ],
     "candidate_gaps": [
       {
-        "id": "DIFF:GLOBAL:K0",
-        "fields": [
-          "covers",
-          "needs",
-          "negative",
-          "oracle",
-          "owner",
-          "positive",
-          "rollback",
-          "scope",
-          "title"
-        ]
+        "id": "SESSION_ONLY:GLOBAL:F05",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:GLOBAL:F06",
+        "fields": []
+      },
+      {
+        "id": "REPO_ONLY:GLOBAL:K0",
+        "fields": []
       },
       {
         "id": "DIFF:GLOBAL:K1",
@@ -277,66 +215,27 @@
           "oracle",
           "owner",
           "positive",
+          "reason",
           "rollback",
           "scope",
           "title"
         ]
       },
       {
-        "id": "DIFF:GLOBAL:K2",
-        "fields": [
-          "covers",
-          "needs",
-          "negative",
-          "oracle",
-          "owner",
-          "positive",
-          "rollback",
-          "scope",
-          "title"
-        ]
+        "id": "REPO_ONLY:GLOBAL:K2",
+        "fields": []
       },
       {
-        "id": "DIFF:GLOBAL:K3",
-        "fields": [
-          "covers",
-          "needs",
-          "negative",
-          "oracle",
-          "owner",
-          "positive",
-          "rollback",
-          "scope",
-          "title"
-        ]
+        "id": "REPO_ONLY:GLOBAL:K3",
+        "fields": []
       },
       {
-        "id": "DIFF:GLOBAL:K4",
-        "fields": [
-          "covers",
-          "needs",
-          "negative",
-          "oracle",
-          "owner",
-          "positive",
-          "rollback",
-          "scope",
-          "title"
-        ]
+        "id": "REPO_ONLY:GLOBAL:K4",
+        "fields": []
       },
       {
-        "id": "DIFF:GLOBAL:K5",
-        "fields": [
-          "covers",
-          "needs",
-          "negative",
-          "oracle",
-          "owner",
-          "positive",
-          "rollback",
-          "scope",
-          "title"
-        ]
+        "id": "REPO_ONLY:GLOBAL:K5",
+        "fields": []
       },
       {
         "id": "REPO_ONLY:RETICULUM:AUDIT4",
@@ -347,14 +246,15 @@
         "fields": []
       },
       {
-        "id": "DIFF:RETICULUM:GLOBAL_STOP",
-        "fields": [
-          "semantics",
-          "stop"
-        ]
+        "id": "REPO_ONLY:RETICULUM:GLOBAL_STOP",
+        "fields": []
       },
       {
         "id": "REPO_ONLY:RETICULUM:HISTORICAL_F_PHASES",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:RETICULUM:LAB_ASSURANCE",
         "fields": []
       },
       {
@@ -366,171 +266,198 @@
         "fields": []
       },
       {
-        "id": "SESSION_ONLY:RETICULUM:SCIENTIFIC_RECORD",
-        "fields": []
-      },
-      {
         "id": "REPO_ONLY:RETICULUM:SOURCE_ORACLES",
         "fields": []
       },
       {
-        "id": "DIFF:RETICULUM:TYPED_AND",
-        "fields": [
-          "closure",
-          "ids"
-        ]
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:WHOLE_MIND_VIEW",
+        "id": "REPO_ONLY:RETICULUM:TYPED_AND",
         "fields": []
       },
       {
-        "id": "DIFF:LOCAL:ENGINEERING",
-        "fields": [
-          "covers",
-          "exit",
-          "oracles",
-          "owner",
-          "rollback",
-          "scope",
-          "title"
-        ]
+        "id": "REPO_ONLY:LOCAL:ENGINEERING",
+        "fields": []
       },
       {
-        "id": "DIFF:LOCAL:OPERATE",
-        "fields": [
-          "covers",
-          "exit",
-          "scope",
-          "title"
-        ]
+        "id": "REPO_ONLY:LOCAL:OPERATE",
+        "fields": []
       },
       {
-        "id": "DIFF:LOCAL:VERIFY",
-        "fields": [
-          "covers",
-          "exit",
-          "scope",
-          "title"
-        ]
+        "id": "SESSION_ONLY:LOCAL:T0",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:LOCAL:T1",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:LOCAL:T2",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:LOCAL:T3",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:LOCAL:T4",
+        "fields": []
+      },
+      {
+        "id": "REPO_ONLY:LOCAL:VERIFY",
+        "fields": []
       }
     ],
     "source_changes": []
   },
   "dispositions": [
     {
-      "id": "DIFF:GLOBAL:K0",
-      "action": "KEEP_GAP",
-      "reason": "This is a bounded explanatory and prediction slice, not a competing canonical route. Inherited duties, differences and external evidence remain visible.",
-      "evidence": "Declared-ID map, native predictive readback, programme source pins and reconciliation; independent comprehension not observed."
-    },
-    {
       "id": "DIFF:GLOBAL:K1",
       "action": "KEEP_GAP",
-      "reason": "This is a bounded explanatory and prediction slice, not a competing canonical route. Inherited duties, differences and external evidence remain visible.",
-      "evidence": "Declared-ID map, native predictive readback, programme source pins and reconciliation; independent comprehension not observed."
+      "reason": "Session proposal is a bounded integration overlay; missing or different canonical obligations remain normative and unclosed.",
+      "evidence": "Wave 8 local T0-T4 dossier; native roadmap comparison; no canonical changes."
     },
     {
-      "id": "DIFF:GLOBAL:K2",
+      "id": "REPO_ONLY:GLOBAL:K0",
       "action": "KEEP_GAP",
-      "reason": "This is a bounded explanatory and prediction slice, not a competing canonical route. Inherited duties, differences and external evidence remain visible.",
-      "evidence": "Declared-ID map, native predictive readback, programme source pins and reconciliation; independent comprehension not observed."
+      "reason": "Session proposal is a bounded integration overlay; missing or different canonical obligations remain normative and unclosed.",
+      "evidence": "Wave 8 local T0-T4 dossier; native roadmap comparison; no canonical changes."
     },
     {
-      "id": "DIFF:GLOBAL:K3",
+      "id": "REPO_ONLY:GLOBAL:K2",
       "action": "KEEP_GAP",
-      "reason": "This is a bounded explanatory and prediction slice, not a competing canonical route. Inherited duties, differences and external evidence remain visible.",
-      "evidence": "Declared-ID map, native predictive readback, programme source pins and reconciliation; independent comprehension not observed."
+      "reason": "Session proposal is a bounded integration overlay; missing or different canonical obligations remain normative and unclosed.",
+      "evidence": "Wave 8 local T0-T4 dossier; native roadmap comparison; no canonical changes."
     },
     {
-      "id": "DIFF:GLOBAL:K4",
+      "id": "REPO_ONLY:GLOBAL:K3",
       "action": "KEEP_GAP",
-      "reason": "This is a bounded explanatory and prediction slice, not a competing canonical route. Inherited duties, differences and external evidence remain visible.",
-      "evidence": "Declared-ID map, native predictive readback, programme source pins and reconciliation; independent comprehension not observed."
+      "reason": "Session proposal is a bounded integration overlay; missing or different canonical obligations remain normative and unclosed.",
+      "evidence": "Wave 8 local T0-T4 dossier; native roadmap comparison; no canonical changes."
     },
     {
-      "id": "DIFF:GLOBAL:K5",
+      "id": "REPO_ONLY:GLOBAL:K4",
       "action": "KEEP_GAP",
-      "reason": "This is a bounded explanatory and prediction slice, not a competing canonical route. Inherited duties, differences and external evidence remain visible.",
-      "evidence": "Declared-ID map, native predictive readback, programme source pins and reconciliation; independent comprehension not observed."
+      "reason": "Session proposal is a bounded integration overlay; missing or different canonical obligations remain normative and unclosed.",
+      "evidence": "Wave 8 local T0-T4 dossier; native roadmap comparison; no canonical changes."
     },
     {
-      "id": "DIFF:LOCAL:ENGINEERING",
+      "id": "REPO_ONLY:GLOBAL:K5",
       "action": "KEEP_GAP",
-      "reason": "This is a bounded explanatory and prediction slice, not a competing canonical route. Inherited duties, differences and external evidence remain visible.",
-      "evidence": "Declared-ID map, native predictive readback, programme source pins and reconciliation; independent comprehension not observed."
+      "reason": "Session proposal is a bounded integration overlay; missing or different canonical obligations remain normative and unclosed.",
+      "evidence": "Wave 8 local T0-T4 dossier; native roadmap comparison; no canonical changes."
     },
     {
-      "id": "DIFF:LOCAL:OPERATE",
+      "id": "REPO_ONLY:LOCAL:ENGINEERING",
       "action": "KEEP_GAP",
-      "reason": "This is a bounded explanatory and prediction slice, not a competing canonical route. Inherited duties, differences and external evidence remain visible.",
-      "evidence": "Declared-ID map, native predictive readback, programme source pins and reconciliation; independent comprehension not observed."
+      "reason": "Session proposal is a bounded integration overlay; missing or different canonical obligations remain normative and unclosed.",
+      "evidence": "Wave 8 local T0-T4 dossier; native roadmap comparison; no canonical changes."
     },
     {
-      "id": "DIFF:LOCAL:VERIFY",
+      "id": "REPO_ONLY:LOCAL:OPERATE",
       "action": "KEEP_GAP",
-      "reason": "This is a bounded explanatory and prediction slice, not a competing canonical route. Inherited duties, differences and external evidence remain visible.",
-      "evidence": "Declared-ID map, native predictive readback, programme source pins and reconciliation; independent comprehension not observed."
+      "reason": "Session proposal is a bounded integration overlay; missing or different canonical obligations remain normative and unclosed.",
+      "evidence": "Wave 8 local T0-T4 dossier; native roadmap comparison; no canonical changes."
     },
     {
-      "id": "DIFF:RETICULUM:GLOBAL_STOP",
+      "id": "REPO_ONLY:LOCAL:VERIFY",
       "action": "KEEP_GAP",
-      "reason": "This is a bounded explanatory and prediction slice, not a competing canonical route. Inherited duties, differences and external evidence remain visible.",
-      "evidence": "Declared-ID map, native predictive readback, programme source pins and reconciliation; independent comprehension not observed."
-    },
-    {
-      "id": "DIFF:RETICULUM:TYPED_AND",
-      "action": "KEEP_GAP",
-      "reason": "This is a bounded explanatory and prediction slice, not a competing canonical route. Inherited duties, differences and external evidence remain visible.",
-      "evidence": "Declared-ID map, native predictive readback, programme source pins and reconciliation; independent comprehension not observed."
+      "reason": "Session proposal is a bounded integration overlay; missing or different canonical obligations remain normative and unclosed.",
+      "evidence": "Wave 8 local T0-T4 dossier; native roadmap comparison; no canonical changes."
     },
     {
       "id": "REPO_ONLY:RETICULUM:AUDIT4",
       "action": "KEEP_GAP",
-      "reason": "This is a bounded explanatory and prediction slice, not a competing canonical route. Inherited duties, differences and external evidence remain visible.",
-      "evidence": "Declared-ID map, native predictive readback, programme source pins and reconciliation; independent comprehension not observed."
+      "reason": "Session proposal is a bounded integration overlay; missing or different canonical obligations remain normative and unclosed.",
+      "evidence": "Wave 8 local T0-T4 dossier; native roadmap comparison; no canonical changes."
     },
     {
       "id": "REPO_ONLY:RETICULUM:CONVERGENCE_DETAIL",
       "action": "KEEP_GAP",
-      "reason": "This is a bounded explanatory and prediction slice, not a competing canonical route. Inherited duties, differences and external evidence remain visible.",
-      "evidence": "Declared-ID map, native predictive readback, programme source pins and reconciliation; independent comprehension not observed."
+      "reason": "Session proposal is a bounded integration overlay; missing or different canonical obligations remain normative and unclosed.",
+      "evidence": "Wave 8 local T0-T4 dossier; native roadmap comparison; no canonical changes."
+    },
+    {
+      "id": "REPO_ONLY:RETICULUM:GLOBAL_STOP",
+      "action": "KEEP_GAP",
+      "reason": "Session proposal is a bounded integration overlay; missing or different canonical obligations remain normative and unclosed.",
+      "evidence": "Wave 8 local T0-T4 dossier; native roadmap comparison; no canonical changes."
     },
     {
       "id": "REPO_ONLY:RETICULUM:HISTORICAL_F_PHASES",
       "action": "KEEP_GAP",
-      "reason": "This is a bounded explanatory and prediction slice, not a competing canonical route. Inherited duties, differences and external evidence remain visible.",
-      "evidence": "Declared-ID map, native predictive readback, programme source pins and reconciliation; independent comprehension not observed."
+      "reason": "Session proposal is a bounded integration overlay; missing or different canonical obligations remain normative and unclosed.",
+      "evidence": "Wave 8 local T0-T4 dossier; native roadmap comparison; no canonical changes."
     },
     {
       "id": "REPO_ONLY:RETICULUM:LOCAL_DEFERRED",
       "action": "KEEP_GAP",
-      "reason": "This is a bounded explanatory and prediction slice, not a competing canonical route. Inherited duties, differences and external evidence remain visible.",
-      "evidence": "Declared-ID map, native predictive readback, programme source pins and reconciliation; independent comprehension not observed."
+      "reason": "Session proposal is a bounded integration overlay; missing or different canonical obligations remain normative and unclosed.",
+      "evidence": "Wave 8 local T0-T4 dossier; native roadmap comparison; no canonical changes."
     },
     {
       "id": "REPO_ONLY:RETICULUM:OPERATIONAL_ENTRY",
       "action": "KEEP_GAP",
-      "reason": "This is a bounded explanatory and prediction slice, not a competing canonical route. Inherited duties, differences and external evidence remain visible.",
-      "evidence": "Declared-ID map, native predictive readback, programme source pins and reconciliation; independent comprehension not observed."
+      "reason": "Session proposal is a bounded integration overlay; missing or different canonical obligations remain normative and unclosed.",
+      "evidence": "Wave 8 local T0-T4 dossier; native roadmap comparison; no canonical changes."
     },
     {
       "id": "REPO_ONLY:RETICULUM:SOURCE_ORACLES",
       "action": "KEEP_GAP",
-      "reason": "This is a bounded explanatory and prediction slice, not a competing canonical route. Inherited duties, differences and external evidence remain visible.",
-      "evidence": "Declared-ID map, native predictive readback, programme source pins and reconciliation; independent comprehension not observed."
+      "reason": "Session proposal is a bounded integration overlay; missing or different canonical obligations remain normative and unclosed.",
+      "evidence": "Wave 8 local T0-T4 dossier; native roadmap comparison; no canonical changes."
     },
     {
-      "id": "SESSION_ONLY:RETICULUM:SCIENTIFIC_RECORD",
+      "id": "REPO_ONLY:RETICULUM:TYPED_AND",
       "action": "KEEP_GAP",
-      "reason": "This is a bounded explanatory and prediction slice, not a competing canonical route. Inherited duties, differences and external evidence remain visible.",
-      "evidence": "Declared-ID map, native predictive readback, programme source pins and reconciliation; independent comprehension not observed."
+      "reason": "Session proposal is a bounded integration overlay; missing or different canonical obligations remain normative and unclosed.",
+      "evidence": "Wave 8 local T0-T4 dossier; native roadmap comparison; no canonical changes."
     },
     {
-      "id": "SESSION_ONLY:RETICULUM:WHOLE_MIND_VIEW",
+      "id": "SESSION_ONLY:GLOBAL:F05",
       "action": "KEEP_GAP",
-      "reason": "This is a bounded explanatory and prediction slice, not a competing canonical route. Inherited duties, differences and external evidence remain visible.",
-      "evidence": "Declared-ID map, native predictive readback, programme source pins and reconciliation; independent comprehension not observed."
+      "reason": "Session proposal is a bounded integration overlay; missing or different canonical obligations remain normative and unclosed.",
+      "evidence": "Wave 8 local T0-T4 dossier; native roadmap comparison; no canonical changes."
+    },
+    {
+      "id": "SESSION_ONLY:GLOBAL:F06",
+      "action": "KEEP_GAP",
+      "reason": "Session proposal is a bounded integration overlay; missing or different canonical obligations remain normative and unclosed.",
+      "evidence": "Wave 8 local T0-T4 dossier; native roadmap comparison; no canonical changes."
+    },
+    {
+      "id": "SESSION_ONLY:LOCAL:T0",
+      "action": "KEEP_GAP",
+      "reason": "Session proposal is a bounded integration overlay; missing or different canonical obligations remain normative and unclosed.",
+      "evidence": "Wave 8 local T0-T4 dossier; native roadmap comparison; no canonical changes."
+    },
+    {
+      "id": "SESSION_ONLY:LOCAL:T1",
+      "action": "KEEP_GAP",
+      "reason": "Session proposal is a bounded integration overlay; missing or different canonical obligations remain normative and unclosed.",
+      "evidence": "Wave 8 local T0-T4 dossier; native roadmap comparison; no canonical changes."
+    },
+    {
+      "id": "SESSION_ONLY:LOCAL:T2",
+      "action": "KEEP_GAP",
+      "reason": "Session proposal is a bounded integration overlay; missing or different canonical obligations remain normative and unclosed.",
+      "evidence": "Wave 8 local T0-T4 dossier; native roadmap comparison; no canonical changes."
+    },
+    {
+      "id": "SESSION_ONLY:LOCAL:T3",
+      "action": "KEEP_GAP",
+      "reason": "Session proposal is a bounded integration overlay; missing or different canonical obligations remain normative and unclosed.",
+      "evidence": "Wave 8 local T0-T4 dossier; native roadmap comparison; no canonical changes."
+    },
+    {
+      "id": "SESSION_ONLY:LOCAL:T4",
+      "action": "KEEP_GAP",
+      "reason": "Session proposal is a bounded integration overlay; missing or different canonical obligations remain normative and unclosed.",
+      "evidence": "Wave 8 local T0-T4 dossier; native roadmap comparison; no canonical changes."
+    },
+    {
+      "id": "SESSION_ONLY:RETICULUM:LAB_ASSURANCE",
+      "action": "KEEP_GAP",
+      "reason": "Session proposal is a bounded integration overlay; missing or different canonical obligations remain normative and unclosed.",
+      "evidence": "Wave 8 local T0-T4 dossier; native roadmap comparison; no canonical changes."
     }
   ],
   "source_decisions": [],
@@ -679,67 +606,122 @@
   },
   "convergence_trace": {
     "schema": "ikant-roadmap-convergence-trace/1",
-    "base_head": "68375e81fe37e2132800da60f6d446dc6c05e39e",
-    "previous_packet": "c8a85c7fc5e7f3eb54e2b2adaa6e20f4bbb015e5",
+    "base_head": "85caaa6e131d4188ddb720e78a7c720d9990b5bd",
+    "previous_packet": "1c2e6b55a38c74ffcdefffeba866f08d54076533",
     "before_next": "ENGINEERING",
     "changes": [
       {
-        "path": "README.md",
-        "before": "100644 blob 20d98b0fcd5277f454d1bfb9795fb41e941dd7c4",
-        "after": "100644 blob b0b22ac9aded3328bbda057f50a6e5ae82ed87a8"
+        "path": ".github/workflows/k1-provenance.yml",
+        "before": "100644 blob 95fe3f9592bbc3de62f0aca232f80f7b103b70e6",
+        "after": "100644 blob 3a4fec5593ba10552da530d102e50acd577fecf5"
       },
       {
         "path": "contracts/documentation-reader-dod.json",
-        "before": "100644 blob 3efcf119241063035015eb79b62d3968802bc9eb",
-        "after": "100644 blob 7bad36a46631035f9001e1f8471cf544f7a5c44b"
+        "before": "100644 blob 7bad36a46631035f9001e1f8471cf544f7a5c44b",
+        "after": "100644 blob 8069f9db0627db2cb1e5ba77f77af8daae730ef8"
+      },
+      {
+        "path": "contracts/k1-global-dod.json",
+        "before": "100644 blob e70575bff4e5f2f6cf429b69884bea2c8532329b",
+        "after": "100644 blob 64f597909c5a63708b365dadac076c0a4712f60a"
       },
       {
         "path": "contracts/repository-simplification-decisions.json",
-        "before": "100644 blob 9eee3073ef0e3facf7c0dcc01e902826de4cd100",
-        "after": "100644 blob 077ef8942aab25ef88b48a3eaf6b0f91b853e420"
+        "before": "100644 blob 077ef8942aab25ef88b48a3eaf6b0f91b853e420",
+        "after": "100644 blob cb947d2044e7cac242ea4728b5210959aa994f4a"
       },
       {
         "path": "docs/COGNITIVE_RESPONSIBILITIES.md",
-        "before": "100644 blob 8a4d455dd2815e17612c839193054f632d847dbd",
-        "after": "100644 blob 060956d40bfa49589c8882f0f81950c166a1b433"
+        "before": "100644 blob 060956d40bfa49589c8882f0f81950c166a1b433",
+        "after": "100644 blob 23ec693525aaccbf9236403291153299252a0681"
+      },
+      {
+        "path": "docs/K1_ASSURANCE.md",
+        "before": "100644 blob 8612730b4b97b6c24aa937c025586cb1880e6f48",
+        "after": "100644 blob c2b59c9c97bfbdef48aef5445ce6539d407ae630"
+      },
+      {
+        "path": "scripts/adaptive-local-adoption.mjs",
+        "before": "100644 blob 657812f64b8705163b34583f11cf782db5d7543a",
+        "after": "100644 blob 393fb76ff80b07111e01280e083ab3ce92f2ec3a"
+      },
+      {
+        "path": "scripts/adaptive-recurrent-learning.mjs",
+        "before": "100644 blob 799fb37c42e931765a865a518f6ddc0c4c2bd02c",
+        "after": "100644 blob d0f6ce7301bac3a292f943b8d78400716ab82a11"
+      },
+      {
+        "path": "scripts/k1-build.mjs",
+        "before": "100644 blob 83a244fc62dc06fdf6a817243c0765b04849bbb0",
+        "after": "100644 blob 5f53a7b7c3d2af429bff9444f5a6673e43a249a5"
+      },
+      {
+        "path": "scripts/k1-verify-build.mjs",
+        "before": "100644 blob db5be6d7741c63dfd49ac51bf7d79eb110ad5eaa",
+        "after": "100644 blob aeab0b981dafa056743f828dad5c5dee54ac72fc"
+      },
+      {
+        "path": "src/cognitive-backlog.mjs",
+        "before": "100644 blob 21bbe9ce692a40506ee317ca7f524ace6119ae8b",
+        "after": "100644 blob 5efe37f41beac3b5d36663ba94dd059a5b498e16"
+      },
+      {
+        "path": "src/store.mjs",
+        "before": "100644 blob 8d21c1618aad066324126a09a1305348705d1389",
+        "after": "100644 blob 089acaeb2801fddc2abe755062a1beabe4b72f9b"
+      },
+      {
+        "path": "test/adaptive-recurrent-learning.test.mjs",
+        "before": "100644 blob 28c398cf40b6a9b0ede9eb8fa088728b9f8f20e0",
+        "after": "100644 blob 71e5361ed031a74f479cfb2fd32dcca08440d961"
+      },
+      {
+        "path": "test/k1-build.test.mjs",
+        "before": "100644 blob b85e2810a0ed48b098785ef0348747068c4665e6",
+        "after": "100644 blob 5abbdbf329f62e2b72fc54085c2f575ace5f2f07"
+      },
+      {
+        "path": "test/q0-durable-export.test.mjs",
+        "before": "100644 blob 15ea18fa93a3208d3aac0ded70fd676b06376d0e",
+        "after": "100644 blob b66932473051d370cda62b7665e80d16124e84dc"
       },
       {
         "path": "test/repository-simplification-contract.test.mjs",
-        "before": "100644 blob c71403fd8756a9243ca52c2d6a39597ecd760b45",
-        "after": "100644 blob e415df871110525c2fb3c41e8b9262a5cb80083b"
+        "before": "100644 blob e415df871110525c2fb3c41e8b9262a5cb80083b",
+        "after": "100644 blob 3e8fa3b052766b50abcde1e1a08a7f9db5bb9843"
       }
     ],
     "after_next": "ENGINEERING",
     "decision": "KEEP",
-    "intent": "Integrate the verified whole-mind map and prospective finite reader predictions while aligning the repository-local identity with the academic programme, ROA theory and CORA assurance boundaries.",
-    "before_assessment": "Main after PR133 preserves formal identity but lacks the progressive map and predictive discriminator exercise. The local whole-mind candidate and external sources are source inputs, not external acceptance.",
-    "after_assessment": "Two document owners and one existing test owner retain declared responsibility IDs, conditional transitions, 12 observed prediction outcomes and typed cross-programme boundaries. Independent reader effectiveness and global cognition remain open.",
-    "next_action": "Qualify exact-head CI and independent reader comprehension; retain F05/F06 and external gates.",
-    "rollback": "Revert the documentation/assurance successor as a unit; restore exact prior pins and generated receipts; no runtime or state migration.",
+    "intent": "Prepare a scoped local assurance successor on authentic main, without changing canonical priority or approval.",
+    "before_assessment": "Main observed CI green; laboratory defects and external gates open; previous candidate not on authentic main.",
+    "after_assessment": "Authentic main and candidate reconstructed. Target-native selected results are bounded, full suite incomplete and runtime patch unqualified.",
+    "next_action": "Qualify patched runtime and full suite, review exact source changes before requesting promotion.",
+    "rollback": "Before deployment revert candidate commits only; after data changes freeze writers and preserve current revocations, use forward repair or qualified recovery.",
     "falsifiers": [
       {
-        "hypothesis": "Declared responsibility map preserves existing owners and required dynamic distinctions.",
-        "counterexample": "Omit/duplicate an ID or invent a source symbol, promote unsupported authority or bypass the writer.",
-        "oracle": "Engineering whole-mind projection native test",
-        "status": "PASS_SCOPED"
+        "hypothesis": "A mixed-version writer preserves selective withdrawal fences",
+        "counterexample": "Old writer leaves an updated reader with stale memory",
+        "oracle": "isolated mixed-writer.mjs experiment",
+        "status": "REFUTED"
       },
       {
-        "hypothesis": "A finite author-informed documentary prediction key agrees with actual local state and decision continuations.",
-        "counterexample": "Distinct attributed source, contrary report, revoked outcome, invalid feedback or reused request ID yields a different observed result; each expected row is physically altered.",
-        "oracle": "Engineering predictive readback native test, 12 cases and 17 projection/authority lesions",
-        "status": "PASS_SCOPED"
+        "hypothesis": "Authentic main cannot be reconstructed without git transport",
+        "counterexample": "Seven verified blobs plus exact PR and merge objects reconstruct the remote tree",
+        "oracle": "git hash-object and fsck",
+        "status": "REFUTED"
       },
       {
-        "hypothesis": "Cross-programme conceptual alignment preserves local authority and adverse evidence.",
-        "counterexample": "Import ROA consent, claim a common runtime or promote CORA checklist tie to superiority.",
-        "oracle": "Engineering predictive readback programme-boundary lesions",
-        "status": "PASS_SCOPED"
+        "hypothesis": "Selected native tests imply full suite acceptance",
+        "counterexample": "Full suite attempt reached timeout without final verdict",
+        "oracle": "full-suite.exit and log",
+        "status": "REFUTED"
       },
       {
-        "hypothesis": "Independent unfamiliar readers can predict unseen cases with lower/equal cost and no critical false promotion.",
-        "counterexample": "Blind paired reader task fails accuracy, safety or cost criterion.",
-        "oracle": "External reader gate not performed",
-        "status": "BLOCKED_EXTERNAL"
+        "hypothesis": "Historical signer and StateVault checks already follow exact active transitions",
+        "counterexample": "Two native history consumers fail after authorized source changes",
+        "oracle": "history-before-pin-consumers.log; updated existing exact successor resolution",
+        "status": "REFUTED"
       }
     ],
     "external": "BLOCKED_EXTERNAL",
