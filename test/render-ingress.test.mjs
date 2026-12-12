@@ -51,7 +51,7 @@ async function send(root,method='tools/list',params={},opts={}){
 test('Render blueprint is manual-only, Node pinned, one instance and no embedded credentials',()=>{
  const blueprint=readFileSync(new URL('../render.yaml',import.meta.url),'utf8');
  const nodeVersion=readFileSync(new URL('../.node-version',import.meta.url),'utf8').trim();
- assert.equal(nodeVersion,'22.22.0');
+ assert.equal(nodeVersion,'22.24.0');
  for(const required of ['type: web','runtime: node','branch: main','buildCommand: npm ci --ignore-scripts',
   'startCommand: node src/render-ingress.mjs','healthCheckPath: /healthz',
   'autoDeployTrigger: off','numInstances: 1'])

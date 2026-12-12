@@ -70,7 +70,7 @@ export function checkRenderContract({rootDir=root}={}){
   if(!blueprint.includes(s))e.push('RENDER_BLUEPRINT_UNSAFE_OR_INCOMPLETE:'+s);
  if(/private.?key|BEGIN PRIVATE|autoDeployTrigger: (?:commit|checksPass)|generateValue:\s*true/i.test(blueprint)||
   blueprint.includes('IKANT_RENDER_MCP_MODE:'))e.push('RENDER_SECRET_OR_AUTOADMIT');
- if(rd('.node-version').trim()!=='22.22.0')e.push('RENDER_NODE_PIN_DRIFT');
+ if(rd('.node-version').trim()!=='22.24.0')e.push('RENDER_NODE_PIN_DRIFT');
  const source=rd('src/render-ingress.mjs');
  for(const [snippet,error] of [
   ["env.IKANT_RENDER_MCP_MODE??'sealed'",'RENDER_SEAL_DEFAULT_MISSING'],

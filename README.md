@@ -71,7 +71,7 @@ Compared with the **same unwrapped LLM** on the same requests, the historical qu
 
 ## Run the actual software
 
-Requires **Node.js 22.13+**; maintenance CI pins [22.22.0](.node-version). Authorized matching source, ephemeral local state, no external provider or third-party npm dependencies:
+Requires **Node.js 22.13+**; maintenance CI pins [22.24.0](.node-version). Authorized matching source, ephemeral local state, no external provider or third-party npm dependencies:
 
 ```sh
 npm ci

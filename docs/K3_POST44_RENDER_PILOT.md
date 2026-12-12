@@ -24,7 +24,7 @@ Every **required** leaf is AND. `RELIABLE_PRODUCT` is deliberately distinct (res
 
 | Group | Leaf IDs | Local or live acceptance metric | Owner |
 | --- | --- | --- | --- |
-| Build/config | P01, P02 | Node 22.22.0, clean install exit 0; Frankfurt/Free, one instance, auto-deploy off | Git/Render source |
+| Build/config | P01, P02 | Node 22.24.0, clean install exit 0; Frankfurt/Free, one instance, auto-deploy off | Git/Render source |
 | Default denial | P03, P04 | local and live: health 200; MCP 503; PRM hidden (404) while sealed | Ingress / Render operator |
 | Discovery/identity | A01, A02, A03 | PRM 200 **only when gated**; unauthenticated MCP 401 with metadata; real external consent/revocation witnessed; false token acceptances = 0 | M2 + real issuer |
 | MCP interoperability | A04 | tool list exactly `['ikant_turn']`; official client and real client traces separately observed | Protocol / workspace |
@@ -36,7 +36,7 @@ Every **required** leaf is AND. `RELIABLE_PRODUCT` is deliberately distinct (res
 
 ## Operator checklist
 
-- [ ] **SOURCE** — pin exact main/PR HEAD and review diff; test `npm ci --ignore-scripts` under Node 22.22.0 and signed artifact on that SHA.
+- [ ] **SOURCE** — pin exact main/PR HEAD and review diff; test `npm ci --ignore-scripts` under Node 22.24.0 and signed artifact on that SHA.
 - [ ] **SOURCE** — review `render.yaml`: `region: frankfurt`, `plan: free`, `autoDeployTrigger: off`, `numInstances: 1`.
 - [ ] **TARGET_RUNTIME** — run `node --test test/render-ingress.test.mjs test/render-oauth-resource.test.mjs`, `node scripts/k3-render-readiness-check.mjs`, and `node scripts/k3-post44-gate.mjs`.
 - [ ] **TARGET_RUNTIME** — run `node scripts/k3-post44-mutants.mjs` and record killed/surviving counterexamples.

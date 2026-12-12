@@ -16,7 +16,7 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-node@v4
         with:
-          node-version: '22'
+          node-version-file: '.node-version'
       - run: npm ci --ignore-scripts
       - name: Product delivery native AND gate
         id: native

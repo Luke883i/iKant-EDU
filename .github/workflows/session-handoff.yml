@@ -23,7 +23,7 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-node@v4
         with:
-          node-version: '22'
+          node-version-file: '.node-version'
       - name: HANDOFF graph, dynamic loaders and future-owner negatives
         run: node --test --test-name-pattern='HANDOFF graph|HANDOFF negative|HANDOFF future' test/session-handoff.test.mjs
       - name: HANDOFF ZIP staging and original Node bootstrap
@@ -82,7 +82,7 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-node@v4
         with:
-          node-version: '22'
+          node-version-file: '.node-version'
       - name: Download exact artifact bytes and check independent metadata
         env:
           GH_TOKEN: ${{ github.token }}

@@ -347,7 +347,7 @@ permission. K3 global remains `NOT_DEPLOYED`; K4.M remains `NOT_CONNECTED`.
 
 1. Review and merge this source-only PR after the repository CI qualifies it. On Render,
    select **New > Blueprint** and connect `Luke883i/iKant-EDU` with root `render.yaml`.
-   The Blueprint describes a **Node 22.22.0 Web Service**, single instance,
+   The Blueprint describes a **Node 22.24.0 Web Service**, single instance,
    `npm ci --ignore-scripts`, `node src/render-ingress.mjs`, `GET /healthz`, and
    **`autoDeployTrigger: off`**. Creating the Blueprint may itself create a live,
    publicly reachable *sealed* service; do not authorize it without an operator decision.
