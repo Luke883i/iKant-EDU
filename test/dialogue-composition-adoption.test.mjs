@@ -47,7 +47,7 @@ test('Adoption source checkout and immutable predecessor',()=>{
  assert.equal(git('rev-parse',BASE+':src/store.mjs'),'8f9a2c573f83de1a21935a9b54ac57626e2dcadd');
  assert.equal(git('rev-parse','6a5020cf7e8f25a67c856be89d8d6ee9e7ac0d7a:src/store.mjs'),'8f9a2c573f83de1a21935a9b54ac57626e2dcadd');
  const epoch=loadSourceManifest().constitutional_integrity_source_transitions,row=epoch.files.find(x=>x.path==='src/store.mjs');
- assert.equal(row.previous_active_blob_sha,'2825ca69f1930c342f7a7c526df98a7d45f68e32');assert.equal(git('rev-parse',epoch.source_base_sha+':src/store.mjs'),row.previous_active_blob_sha);assert.equal(git('hash-object','src/store.mjs'),row.allowed_blob_sha);
+ assert.equal(row.previous_active_blob_sha,'2825ca69f1930c342f7a7c526df98a7d45f68e32');assert.equal(git('rev-parse',epoch.source_base_sha+':src/store.mjs'),row.previous_active_blob_sha);assert.equal(git('hash-object','src/store.mjs'),resolveEngineeringPin(loadSourceManifest(),'src/store.mjs',row.allowed_blob_sha));
  assert.equal(git('hash-object','package.json'),resolveEngineeringPin(loadSourceManifest(),'package.json',git('rev-parse',BASE+':package.json')));
  assert.equal(TOOLS.length,11);
  assert.ok(Buffer.byteLength(readFileSync('project/PROMPT.md'))<=8000);

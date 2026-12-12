@@ -628,7 +628,7 @@
       {
         "path": "contracts/repository-simplification-decisions.json",
         "before": "100644 blob 077ef8942aab25ef88b48a3eaf6b0f91b853e420",
-        "after": "100644 blob cb947d2044e7cac242ea4728b5210959aa994f4a"
+        "after": "100644 blob 970f32507a76d1fa0ff37ecb497136ac46fa2d12"
       },
       {
         "path": "docs/COGNITIVE_RESPONSIBILITIES.md",
@@ -649,6 +649,11 @@
         "path": "scripts/adaptive-recurrent-learning.mjs",
         "before": "100644 blob 799fb37c42e931765a865a518f6ddc0c4c2bd02c",
         "after": "100644 blob d0f6ce7301bac3a292f943b8d78400716ab82a11"
+      },
+      {
+        "path": "scripts/decision-control-contract-check.mjs",
+        "before": "100644 blob e98287d052dd573c5cd6f9a1a82186871e872d0e",
+        "after": "100644 blob 9c0dacd95c652e9f21225c552fae210eacd00358"
       },
       {
         "path": "scripts/k1-build.mjs",
@@ -676,6 +681,16 @@
         "after": "100644 blob 71e5361ed031a74f479cfb2fd32dcca08440d961"
       },
       {
+        "path": "test/decision-control-contract.test.mjs",
+        "before": "100644 blob f8707dd033673662688ca594610f2252c07f6378",
+        "after": "100644 blob aa8fa5bd70f61e0b6d4500fb03179f29b4daa0f5"
+      },
+      {
+        "path": "test/dialogue-composition-adoption.test.mjs",
+        "before": "100644 blob 9c06a9d71d88c04d6b442d7dada8e99c2dd85cc7",
+        "after": "100644 blob 23aece923ed759fcde5dc1bf2471a230d93a9c03"
+      },
+      {
         "path": "test/k1-build.test.mjs",
         "before": "100644 blob b85e2810a0ed48b098785ef0348747068c4665e6",
         "after": "100644 blob 5abbdbf329f62e2b72fc54085c2f575ace5f2f07"
@@ -693,10 +708,10 @@
     ],
     "after_next": "ENGINEERING",
     "decision": "KEEP",
-    "intent": "Prepare a scoped local assurance successor on authentic main, without changing canonical priority or approval.",
+    "intent": "Repair PR135 historical consumers without changing runtime semantics; qualify bootstrap and parity separately.",
     "before_assessment": "Main observed CI green; laboratory defects and external gates open; previous candidate not on authentic main.",
-    "after_assessment": "Authentic main and candidate reconstructed. Target-native selected results are bounded, full suite incomplete and runtime patch unqualified.",
-    "next_action": "Qualify patched runtime and full suite, review exact source changes before requesting promotion.",
+    "after_assessment": "Exact HEAD baseline reproduced StateVault drift in three failing consumers; existing exact successor resolver applied; full CI pending.",
+    "next_action": "Rerun all PR checks; qualify patched runtime and Host acceptance separately.",
     "rollback": "Before deployment revert candidate commits only; after data changes freeze writers and preserve current revocations, use forward repair or qualified recovery.",
     "falsifiers": [
       {
@@ -721,6 +736,12 @@
         "hypothesis": "Historical signer and StateVault checks already follow exact active transitions",
         "counterexample": "Two native history consumers fail after authorized source changes",
         "oracle": "history-before-pin-consumers.log; updated existing exact successor resolution",
+        "status": "REFUTED"
+      },
+      {
+        "hypothesis": "All historical consumers already resolve the StateVault successor",
+        "counterexample": "Decision and dialogue tests fail on exact PR135 HEAD",
+        "oracle": "native decision-control-contract and dialogue-composition-adoption tests",
         "status": "REFUTED"
       }
     ],
