@@ -525,12 +525,12 @@
       {
         "path": "contracts/documentation-reader-dod.json",
         "before": "100644 blob b81a8f9661daf39dab49d1b8e5c11301a9ad3f57",
-        "after": "100644 blob 9a343171e6269cdc4d03d0731b988cd8b97bc759"
+        "after": "100644 blob fe120233011781d1d6514bd4706d02dd2f2fed0f"
       },
       {
         "path": "contracts/repository-simplification-decisions.json",
         "before": "100644 blob 92cd006b1916e027794cf8a13cbbaeef0840dd54",
-        "after": "100644 blob e07b1c1be8c09cd4abfa6f4c66390295c786b113"
+        "after": "100644 blob 1f4bf055c90c09e35a276777a68c5aa88f146c66"
       },
       {
         "path": "contracts/session-chat-a-owner-dod.json",
@@ -550,7 +550,7 @@
       {
         "path": "project/PROMPT.md",
         "before": "100644 blob 4fcf23491d7fcc443a714f0fea79a3479b779c03",
-        "after": "100644 blob bab59eae7ac27d21c6b916096fa71ed616697fcb"
+        "after": "100644 blob 8e5c717c5be1aed4992e1d14847d320993f2be8c"
       },
       {
         "path": "scripts/adaptive-local-adoption.mjs",
@@ -598,6 +598,11 @@
         "after": "100644 blob 5b52e5b658f5325f2313e655944e6f3f5bc8d62b"
       },
       {
+        "path": "test/diary-postturn-mutation.test.mjs",
+        "before": "100644 blob 34ca7a57ca8bf94367b256e3dc1269172035679d",
+        "after": "100644 blob dbb54a0e6f779bc5f0527f51a333d4d1c3c2baca"
+      },
+      {
         "path": "test/diary-single-consent.test.mjs",
         "before": "100644 blob fddf3e16ef720cc110d91101ecfd0bce3eb96224",
         "after": "100644 blob e55654fecc3b5236078343fa58f9e8651c5a3f33"
@@ -620,7 +625,7 @@
       {
         "path": "test/repository-simplification-contract.test.mjs",
         "before": "100644 blob 9a60bf41cba163cef6ad4302550de3b1ebab1ed1",
-        "after": "100644 blob e3321ec0bcd6d330824bea35624875222d4ec782"
+        "after": "100644 blob d2f622cc422b7c72375010217078d8eb50bc1bce"
       },
       {
         "path": "test/session-handoff.test.mjs",
