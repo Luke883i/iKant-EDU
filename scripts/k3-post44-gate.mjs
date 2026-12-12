@@ -58,7 +58,7 @@ export function checkPost44({dir=root}={}){
   if(!y.includes(v))e.push('POST44_BLUEPRINT_DRIFT:'+v);
  if(y.includes('IKANT_RENDER_MCP_MODE')||/private.?key|BEGIN PRIVATE|autoDeployTrigger: commit/i.test(y))
   e.push('POST44_BLUEPRINT_DRIFT:secret_or_auto');
- if(read('.node-version').trim()!=='22.22.0')e.push('POST44_NODE_DRIFT');
+ if(read('.node-version').trim()!=='22.24.0')e.push('POST44_NODE_DRIFT');
  const ingress=read('src/render-ingress.mjs');
  if(!ingress.includes("const METADATA_PATH='/.well-known/oauth-protected-resource'")||
   !ingress.includes("const resourceDiscovery=req.url===METADATA_PATH||req.url===METADATA_PATH+'/mcp'")||

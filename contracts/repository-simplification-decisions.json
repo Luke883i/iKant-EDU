@@ -13,6 +13,17 @@
     "external_release": "BLOCKED_EXTERNAL",
     "files": [
       {
+        "path": ".github/workflows/ci.yml",
+        "before": {
+          "mode": "100644",
+          "sha": "b1ad3f4d637afa359a2dca965f5b7d91bb7c2477"
+        },
+        "after": {
+          "mode": "100644",
+          "sha": "d4a1c1f7e0136ba520794ddd250dd2f4ee877b65"
+        }
+      },
+      {
         "path": ".github/workflows/compositional-epistemic.yml",
         "before": {
           "mode": "100644",
@@ -31,7 +42,18 @@
         },
         "after": {
           "mode": "100644",
-          "sha": "3a4fec5593ba10552da530d102e50acd577fecf5"
+          "sha": "d2d00837b0dd8a6bd112cf14a77b400d73dc8cc3"
+        }
+      },
+      {
+        "path": ".github/workflows/product-delivery.yml",
+        "before": {
+          "mode": "100644",
+          "sha": "b3810381fd65e8c5fff014b541c16d27135f76d8"
+        },
+        "after": {
+          "mode": "100644",
+          "sha": "a0b34b7d9255b47072102bb243910c21ef1137b2"
         }
       },
       {
@@ -43,6 +65,28 @@
         "after": {
           "mode": "100644",
           "sha": "5436730d8739a05f9a162d2a522ebbe171bf8290"
+        }
+      },
+      {
+        "path": ".github/workflows/session-handoff.yml",
+        "before": {
+          "mode": "100644",
+          "sha": "b57ec4a0b6b5d12f09db85c74d5b1d3846240a0b"
+        },
+        "after": {
+          "mode": "100644",
+          "sha": "858be38cfe33338aadf357dcac7e8b9ad08074e2"
+        }
+      },
+      {
+        "path": ".node-version",
+        "before": {
+          "mode": "100644",
+          "sha": "85e502778f623f5950dd0115cb1f9c501d0a76ab"
+        },
+        "after": {
+          "mode": "100644",
+          "sha": "63760dc70940783680cca2a34d3c8fee6e28e11b"
         }
       },
       {
@@ -64,7 +108,7 @@
         },
         "after": {
           "mode": "100644",
-          "sha": "b0b22ac9aded3328bbda057f50a6e5ae82ed87a8"
+          "sha": "be828f33d7643a36ba8a723fb8f09ce80c0b1899"
         }
       },
       {
@@ -199,7 +243,7 @@
         },
         "after": {
           "mode": "100644",
-          "sha": "8069f9db0627db2cb1e5ba77f77af8daae730ef8"
+          "sha": "aea11665b27c6bbae2f6982d89d14c1925124f64"
         }
       },
       {
@@ -211,6 +255,17 @@
         "after": {
           "mode": "100644",
           "sha": "64f597909c5a63708b365dadac076c0a4712f60a"
+        }
+      },
+      {
+        "path": "contracts/k3-post44-minimal-deploy-dod.json",
+        "before": {
+          "mode": "100644",
+          "sha": "6fe61cf67e90f33b26e5d802ea0a199f8abb0416"
+        },
+        "after": {
+          "mode": "100644",
+          "sha": "a4cc2d3d728efae4fe09b351bf752f996f9e1532"
         }
       },
       {
@@ -291,6 +346,17 @@
         }
       },
       {
+        "path": "docs/K3_POST44_RENDER_PILOT.md",
+        "before": {
+          "mode": "100644",
+          "sha": "1ed37c83046cb44dd17ecb09f4306c7b2ad787da"
+        },
+        "after": {
+          "mode": "100644",
+          "sha": "2adeef192b6cc8be0f604c2e438125d81a28e06c"
+        }
+      },
+      {
         "path": "docs/K4_CHATGPT_PLUGIN_PROJECT_PARITY.md",
         "before": {
           "mode": "100644",
@@ -309,7 +375,18 @@
         },
         "after": {
           "mode": "100644",
-          "sha": "54e6db024a9e5ebf6f46ee2003c01ec262e2e3ff"
+          "sha": "c4e367e31a0eb1da311c5a8b8aea5f7a712f87e8"
+        }
+      },
+      {
+        "path": "docs/MCP_RENDER_GATES.md",
+        "before": {
+          "mode": "100644",
+          "sha": "e080a66eed99bede6d9182a437b3a605dc97e0cc"
+        },
+        "after": {
+          "mode": "100644",
+          "sha": "b691d73ec167a5de36915880d8e6d2724a0663c5"
         }
       },
       {
@@ -460,6 +537,39 @@
         "after": {
           "mode": "100644",
           "sha": "aeab0b981dafa056743f828dad5c5dee54ac72fc"
+        }
+      },
+      {
+        "path": "scripts/k3-post44-gate.mjs",
+        "before": {
+          "mode": "100644",
+          "sha": "554be9b296cdf7b9b7921c61ba1ea8b26b7161bb"
+        },
+        "after": {
+          "mode": "100644",
+          "sha": "46ab71dec5f0c76928a2ee72221234a1f814a4c3"
+        }
+      },
+      {
+        "path": "scripts/k3-render-readiness-check.mjs",
+        "before": {
+          "mode": "100644",
+          "sha": "2593c29fee9ef1973dd8d1130f0375b765c119a9"
+        },
+        "after": {
+          "mode": "100644",
+          "sha": "852fb6bd2b26b560d82bc9b70d0a2308205b2e14"
+        }
+      },
+      {
+        "path": "scripts/k3-render-readiness-mutants.mjs",
+        "before": {
+          "mode": "100644",
+          "sha": "9d079659fa9ff0f36474cd9e44e7e5245ba598b9"
+        },
+        "after": {
+          "mode": "100644",
+          "sha": "010ccdc6d4e24ad8b86d382c976f08500292ad3a"
         }
       },
       {
@@ -738,7 +848,7 @@
         },
         "after": {
           "mode": "100644",
-          "sha": "5abbdbf329f62e2b72fc54085c2f575ace5f2f07"
+          "sha": "cfd23f6c6c80a272c80eb6f13b06bd435e203377"
         }
       },
       {
@@ -775,6 +885,17 @@
         }
       },
       {
+        "path": "test/render-ingress.test.mjs",
+        "before": {
+          "mode": "100644",
+          "sha": "1e0d93173665458d0eea46d2d7486246fd27bbc0"
+        },
+        "after": {
+          "mode": "100644",
+          "sha": "802e2de09deea39d72620a5b68ec304de838dba1"
+        }
+      },
+      {
         "path": "test/repository-simplification-contract.test.mjs",
         "before": {
           "mode": "100644",
@@ -782,7 +903,7 @@
         },
         "after": {
           "mode": "100644",
-          "sha": "3e8fa3b052766b50abcde1e1a08a7f9db5bb9843"
+          "sha": "a5a24ea9b07b4ab50838cdfbffb4e9091d8becb2"
         }
       },
       {

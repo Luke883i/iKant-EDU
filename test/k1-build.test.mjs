@@ -88,6 +88,7 @@ test('K1b signing authority is distinct from local builder and impossible to sel
  assert.deepEqual(jobUses(readOnly),[checkout,setup],'K1_READ_ONLY_ACTION_DRIFT');
  assert.deepEqual(jobUses(signing),[checkout,setup,signer,upload],'K1_SIGNING_ACTION_DRIFT');
  assert.deepEqual(jobUses(verification),[checkout,setup,download],'K1_VERIFY_ACTION_DRIFT');
+ for(const x of [readOnly,signing,verification])assert.match(x,/uses: actions\/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020\n        with:\n          node-version-file: '\.node-version'/,'K1_RUNTIME_PIN_DRIFT');
  assert.match(signing,/^          subject-path: dist\/ikant-edu-runtime\.tar\.gz$/m,'K1_ATTESTATION_SUBJECT_DRIFT');
  assert.match(verification,/^    needs: k1-oidc-signed-provenance$/m,'K1_DISTRIBUTION_DEPENDENCY_DRIFT');
  assert.match(signing,/^    if: github\.event_name == 'push'$/m,'K1_PUSH_AUTHORITY_DRIFT');

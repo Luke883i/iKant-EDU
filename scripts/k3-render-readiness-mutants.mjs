@@ -15,7 +15,7 @@ const mutations=[
  {id:'BOUNDED_BODY_DISABLED',file:'src/render-ingress.mjs',from:"if(size>MAX_BODY)throw ERR('BODY_LIMIT')",to:"if(false)throw ERR('BODY_LIMIT')",expected:'RENDER_BODY_CAP_REMOVED'},
  {id:'AUTODEPLOY_ENABLED',file:'render.yaml',from:'autoDeployTrigger: off',to:'autoDeployTrigger: commit',expected:'RENDER_BLUEPRINT_UNSAFE_OR_INCOMPLETE'},
  {id:'TWO_INSTANCES_FORK_STATE',file:'render.yaml',from:'numInstances: 1',to:'numInstances: 2',expected:'RENDER_BLUEPRINT_UNSAFE_OR_INCOMPLETE'},
- {id:'NODE_MAJOR_DRIFT',file:'.node-version',from:'22.22.0',to:'24.22.1',expected:'RENDER_NODE_PIN_DRIFT'},
+ {id:'NODE_MAJOR_DRIFT',file:'.node-version',from:'22.24.0',to:'24.22.1',expected:'RENDER_NODE_PIN_DRIFT'},
  {id:'FALSE_GLOBAL_DEPLOYMENT',file:'contracts/k3-render-deployment-readiness-dod.json',transform:x=>{x.global_k3='DEPLOYED';return x;},expected:'RENDER_FALSE_EXTERNAL_PASS'},
  {id:'FALSE_CANONICAL_REVIEW',file:'contracts/canonical-roadmap.json',transform:x=>{x.k3_render_readiness.external_oauth='PASS';return x;},expected:'RENDER_CANONICAL_OVERLAY_DRIFT'},
  {id:'DROPPED_EXTERNAL_WITNESS',file:'contracts/k3-render-deployment-readiness-dod.json',transform:x=>{x.leaves=x.leaves.filter(y=>y.id!=='X04');return x;},expected:'RENDER_LEAF_GRAPH_DRIFT'},

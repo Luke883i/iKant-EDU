@@ -26,7 +26,7 @@ For a single maintainer using CORA, practical value includes understanding a cha
 
 ## Reproduce one verified turn
 
-Requires Node.js **22.13+** (CI/source pin: [`.node-version`](../.node-version), Node 22.22.0), npm and an authorized complete repository checkout. **Do not commit credentials**.
+Requires Node.js **22.13+** (CI/source pin: [`.node-version`](../.node-version), Node 22.24.0), npm and an authorized complete repository checkout. **Do not commit credentials**.
 
 ```sh
 npm ci

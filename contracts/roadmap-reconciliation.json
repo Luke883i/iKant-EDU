@@ -1,14 +1,14 @@
 {
   "schema": "ikant-roadmap-reconciliation/1",
-  "base_head": "85caaa6e131d4188ddb720e78a7c720d9990b5bd",
+  "base_head": "797c91d2cf2632a647cb44aa7d8a50100c7de2b8",
   "benchmark_blob": "7fb4db69e03fce5749ff1e3f48fc9a3d94bc8a5f",
   "candidate_blob": "7fb4db69e03fce5749ff1e3f48fc9a3d94bc8a5f",
   "source_status": "SESSION_PROPOSAL_REPORTED",
-  "origin": "Local CORA wave 8 lab proposal, separate from canonical benchmark and external acceptance",
+  "origin": "Local M4 T0 candidate from verified cumulative laboratory; no external approval.",
   "authority": "PROPOSAL_ONLY_NO_APPROVAL",
   "relay": "REQUIRED_NOT_ATTESTED",
-  "selected": "ENGINEERING: local T1-T3 source reconciliation",
-  "next_action": "Qualify patched runtime T0, run complete native suite, independently review T1-T3 before any PR or production admission.",
+  "selected": "M4.A runtime maintenance",
+  "next_action": "Qualify source, native tests and independent CI before any promotion; retain Host and research gates.",
   "session": {
     "global": [
       {
@@ -606,156 +606,122 @@
   },
   "convergence_trace": {
     "schema": "ikant-roadmap-convergence-trace/1",
-    "base_head": "85caaa6e131d4188ddb720e78a7c720d9990b5bd",
-    "previous_packet": "1c2e6b55a38c74ffcdefffeba866f08d54076533",
+    "base_head": "797c91d2cf2632a647cb44aa7d8a50100c7de2b8",
+    "previous_packet": "3799a2537eacfce094329e37483e977c3ba5afea",
     "before_next": "ENGINEERING",
     "changes": [
       {
+        "path": ".github/workflows/ci.yml",
+        "before": "100644 blob b1ad3f4d637afa359a2dca965f5b7d91bb7c2477",
+        "after": "100644 blob d4a1c1f7e0136ba520794ddd250dd2f4ee877b65"
+      },
+      {
         "path": ".github/workflows/k1-provenance.yml",
-        "before": "100644 blob 95fe3f9592bbc3de62f0aca232f80f7b103b70e6",
-        "after": "100644 blob 3a4fec5593ba10552da530d102e50acd577fecf5"
+        "before": "100644 blob 3a4fec5593ba10552da530d102e50acd577fecf5",
+        "after": "100644 blob d2d00837b0dd8a6bd112cf14a77b400d73dc8cc3"
+      },
+      {
+        "path": ".github/workflows/product-delivery.yml",
+        "before": "100644 blob b3810381fd65e8c5fff014b541c16d27135f76d8",
+        "after": "100644 blob a0b34b7d9255b47072102bb243910c21ef1137b2"
+      },
+      {
+        "path": ".github/workflows/session-handoff.yml",
+        "before": "100644 blob b57ec4a0b6b5d12f09db85c74d5b1d3846240a0b",
+        "after": "100644 blob 858be38cfe33338aadf357dcac7e8b9ad08074e2"
+      },
+      {
+        "path": ".node-version",
+        "before": "100644 blob 85e502778f623f5950dd0115cb1f9c501d0a76ab",
+        "after": "100644 blob 63760dc70940783680cca2a34d3c8fee6e28e11b"
+      },
+      {
+        "path": "README.md",
+        "before": "100644 blob b0b22ac9aded3328bbda057f50a6e5ae82ed87a8",
+        "after": "100644 blob be828f33d7643a36ba8a723fb8f09ce80c0b1899"
       },
       {
         "path": "contracts/documentation-reader-dod.json",
-        "before": "100644 blob 7bad36a46631035f9001e1f8471cf544f7a5c44b",
-        "after": "100644 blob 8069f9db0627db2cb1e5ba77f77af8daae730ef8"
+        "before": "100644 blob 8069f9db0627db2cb1e5ba77f77af8daae730ef8",
+        "after": "100644 blob aea11665b27c6bbae2f6982d89d14c1925124f64"
       },
       {
-        "path": "contracts/k1-global-dod.json",
-        "before": "100644 blob e70575bff4e5f2f6cf429b69884bea2c8532329b",
-        "after": "100644 blob 64f597909c5a63708b365dadac076c0a4712f60a"
+        "path": "contracts/k3-post44-minimal-deploy-dod.json",
+        "before": "100644 blob 6fe61cf67e90f33b26e5d802ea0a199f8abb0416",
+        "after": "100644 blob a4cc2d3d728efae4fe09b351bf752f996f9e1532"
       },
       {
         "path": "contracts/repository-simplification-decisions.json",
-        "before": "100644 blob 077ef8942aab25ef88b48a3eaf6b0f91b853e420",
-        "after": "100644 blob 504e63a063eb33e06c44e97cdb9240936dbca666"
+        "before": "100644 blob 504e63a063eb33e06c44e97cdb9240936dbca666",
+        "after": "100644 blob 4d0b6cdaf6fdb36b1205d5e55c3cfef1125cd6b2"
       },
       {
-        "path": "docs/COGNITIVE_RESPONSIBILITIES.md",
-        "before": "100644 blob 060956d40bfa49589c8882f0f81950c166a1b433",
-        "after": "100644 blob 23ec693525aaccbf9236403291153299252a0681"
+        "path": "docs/K3_POST44_RENDER_PILOT.md",
+        "before": "100644 blob 1ed37c83046cb44dd17ecb09f4306c7b2ad787da",
+        "after": "100644 blob 2adeef192b6cc8be0f604c2e438125d81a28e06c"
       },
       {
-        "path": "docs/K1_ASSURANCE.md",
-        "before": "100644 blob 8612730b4b97b6c24aa937c025586cb1880e6f48",
-        "after": "100644 blob c2b59c9c97bfbdef48aef5445ce6539d407ae630"
+        "path": "docs/MCP_FIRST_DEVELOPER.md",
+        "before": "100644 blob 54e6db024a9e5ebf6f46ee2003c01ec262e2e3ff",
+        "after": "100644 blob c4e367e31a0eb1da311c5a8b8aea5f7a712f87e8"
       },
       {
-        "path": "scripts/adaptive-local-adoption.mjs",
-        "before": "100644 blob 657812f64b8705163b34583f11cf782db5d7543a",
-        "after": "100644 blob 393fb76ff80b07111e01280e083ab3ce92f2ec3a"
+        "path": "docs/MCP_RENDER_GATES.md",
+        "before": "100644 blob e080a66eed99bede6d9182a437b3a605dc97e0cc",
+        "after": "100644 blob b691d73ec167a5de36915880d8e6d2724a0663c5"
       },
       {
-        "path": "scripts/adaptive-recurrent-learning.mjs",
-        "before": "100644 blob 799fb37c42e931765a865a518f6ddc0c4c2bd02c",
-        "after": "100644 blob d0f6ce7301bac3a292f943b8d78400716ab82a11"
+        "path": "scripts/k3-post44-gate.mjs",
+        "before": "100644 blob 554be9b296cdf7b9b7921c61ba1ea8b26b7161bb",
+        "after": "100644 blob 46ab71dec5f0c76928a2ee72221234a1f814a4c3"
       },
       {
-        "path": "scripts/decision-control-contract-check.mjs",
-        "before": "100644 blob e98287d052dd573c5cd6f9a1a82186871e872d0e",
-        "after": "100644 blob 9c0dacd95c652e9f21225c552fae210eacd00358"
+        "path": "scripts/k3-render-readiness-check.mjs",
+        "before": "100644 blob 2593c29fee9ef1973dd8d1130f0375b765c119a9",
+        "after": "100644 blob 852fb6bd2b26b560d82bc9b70d0a2308205b2e14"
       },
       {
-        "path": "scripts/k1-build.mjs",
-        "before": "100644 blob 83a244fc62dc06fdf6a817243c0765b04849bbb0",
-        "after": "100644 blob 5f53a7b7c3d2af429bff9444f5a6673e43a249a5"
-      },
-      {
-        "path": "scripts/k1-verify-build.mjs",
-        "before": "100644 blob db5be6d7741c63dfd49ac51bf7d79eb110ad5eaa",
-        "after": "100644 blob aeab0b981dafa056743f828dad5c5dee54ac72fc"
-      },
-      {
-        "path": "src/cognitive-backlog.mjs",
-        "before": "100644 blob 21bbe9ce692a40506ee317ca7f524ace6119ae8b",
-        "after": "100644 blob 5efe37f41beac3b5d36663ba94dd059a5b498e16"
-      },
-      {
-        "path": "src/store.mjs",
-        "before": "100644 blob 8d21c1618aad066324126a09a1305348705d1389",
-        "after": "100644 blob 089acaeb2801fddc2abe755062a1beabe4b72f9b"
-      },
-      {
-        "path": "test/adaptive-recurrent-learning.test.mjs",
-        "before": "100644 blob 28c398cf40b6a9b0ede9eb8fa088728b9f8f20e0",
-        "after": "100644 blob 71e5361ed031a74f479cfb2fd32dcca08440d961"
-      },
-      {
-        "path": "test/decision-control-contract.test.mjs",
-        "before": "100644 blob f8707dd033673662688ca594610f2252c07f6378",
-        "after": "100644 blob aa8fa5bd70f61e0b6d4500fb03179f29b4daa0f5"
-      },
-      {
-        "path": "test/dialogue-composition-adoption.test.mjs",
-        "before": "100644 blob 9c06a9d71d88c04d6b442d7dada8e99c2dd85cc7",
-        "after": "100644 blob 23aece923ed759fcde5dc1bf2471a230d93a9c03"
-      },
-      {
-        "path": "test/f05-longitudinal-lab.test.mjs",
-        "before": "100644 blob 4f4dfbb83fd906721de39cda9e41185050c5795a",
-        "after": "100644 blob bdd9694f8a9fc249aa5e1000f7952ce461e4bb2b"
+        "path": "scripts/k3-render-readiness-mutants.mjs",
+        "before": "100644 blob 9d079659fa9ff0f36474cd9e44e7e5245ba598b9",
+        "after": "100644 blob 010ccdc6d4e24ad8b86d382c976f08500292ad3a"
       },
       {
         "path": "test/k1-build.test.mjs",
-        "before": "100644 blob b85e2810a0ed48b098785ef0348747068c4665e6",
-        "after": "100644 blob 5abbdbf329f62e2b72fc54085c2f575ace5f2f07"
+        "before": "100644 blob 5abbdbf329f62e2b72fc54085c2f575ace5f2f07",
+        "after": "100644 blob cfd23f6c6c80a272c80eb6f13b06bd435e203377"
       },
       {
-        "path": "test/q0-durable-export.test.mjs",
-        "before": "100644 blob 15ea18fa93a3208d3aac0ded70fd676b06376d0e",
-        "after": "100644 blob b66932473051d370cda62b7665e80d16124e84dc"
+        "path": "test/render-ingress.test.mjs",
+        "before": "100644 blob 1e0d93173665458d0eea46d2d7486246fd27bbc0",
+        "after": "100644 blob 802e2de09deea39d72620a5b68ec304de838dba1"
       },
       {
         "path": "test/repository-simplification-contract.test.mjs",
-        "before": "100644 blob e415df871110525c2fb3c41e8b9262a5cb80083b",
-        "after": "100644 blob 3e8fa3b052766b50abcde1e1a08a7f9db5bb9843"
+        "before": "100644 blob 3e8fa3b052766b50abcde1e1a08a7f9db5bb9843",
+        "after": "100644 blob a5a24ea9b07b4ab50838cdfbffb4e9091d8becb2"
       }
     ],
     "after_next": "ENGINEERING",
     "decision": "KEEP",
-    "intent": "Repair PR135 historical consumers without changing runtime semantics; qualify bootstrap and parity separately.",
-    "before_assessment": "Main observed CI green; laboratory defects and external gates open; previous candidate not on authentic main.",
-    "after_assessment": "Exact HEAD baseline reproduced StateVault drift in three failing consumers; existing exact successor resolver applied; full CI then exposed the F05 historical controller pin.",
-    "next_action": "Rerun all PR checks; qualify patched runtime and Host acceptance separately.",
-    "rollback": "Before deployment revert candidate commits only; after data changes freeze writers and preserve current revocations, use forward repair or qualified recovery.",
+    "intent": "Qualify security release Node 22.24.0, existing K3 and critical release workflow consumers; preserve research epoch and state authority.",
+    "before_assessment": "Main green on GitHub; old pin 22.22.0 and previous T0 trial census refuted.",
+    "after_assessment": "Signed runtime acquired, critical workflow consumers and active K3 references reconciled; selected K3 and K1 source checks passed. Full native and external qualification remain separate.",
     "falsifiers": [
       {
-        "hypothesis": "A mixed-version writer preserves selective withdrawal fences",
-        "counterexample": "Old writer leaves an updated reader with stale memory",
-        "oracle": "isolated mixed-writer.mjs experiment",
+        "hypothesis": "Updating the runtime pin alone is sufficient",
+        "counterexample": "Prior trial pin-only breaks K3 and Render test",
+        "oracle": "Inherited M2 pin-only counterexample",
         "status": "REFUTED"
       },
       {
-        "hypothesis": "Authentic main cannot be reconstructed without git transport",
-        "counterexample": "Seven verified blobs plus exact PR and merge objects reconstruct the remote tree",
-        "oracle": "git hash-object and fsck",
-        "status": "REFUTED"
-      },
-      {
-        "hypothesis": "Selected native tests imply full suite acceptance",
-        "counterexample": "Full suite attempt reached timeout without final verdict",
-        "oracle": "full-suite.exit and log",
-        "status": "REFUTED"
-      },
-      {
-        "hypothesis": "Historical signer and StateVault checks already follow exact active transitions",
-        "counterexample": "Two native history consumers fail after authorized source changes",
-        "oracle": "history-before-pin-consumers.log; updated existing exact successor resolution",
-        "status": "REFUTED"
-      },
-      {
-        "hypothesis": "All historical consumers already resolve the StateVault successor",
-        "counterexample": "Decision and dialogue tests fail on exact PR135 HEAD",
-        "oracle": "native decision-control-contract and dialogue-composition-adoption tests",
-        "status": "REFUTED"
-      },
-      {
-        "hypothesis": "F05 stop checks already distinguish historical and active controller pins",
-        "counterexample": "Native full-suite diagnostic and local test reject the active controller",
-        "oracle": "F05 scoped delivery stop retains scientific AND and refuses false authority",
-        "status": "REFUTED"
+        "hypothesis": "Native CI on the candidate can be assumed from green main",
+        "counterexample": "No candidate PR or CI observed on GitHub",
+        "oracle": "Exact candidate SHA CI readback",
+        "status": "BLOCKED_EXTERNAL"
       }
     ],
+    "next_action": "Run current, history, full native and mutation campaigns on isolated exact candidate checkouts.",
+    "rollback": "Discard isolated candidate before release; never restore a vulnerable runtime or old writers after actual effects.",
     "external": "BLOCKED_EXTERNAL",
     "attestation": "HOST_REPORTED_NOT_INDEPENDENTLY_ATTESTED"
   }
