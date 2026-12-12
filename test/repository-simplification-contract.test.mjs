@@ -1,4 +1,7 @@
-import {SOURCE_FILES} from '../src/session-bootstrap.mjs';
+import {SOURCE_FILES,configureQualifiedCognition} from '../src/session-bootstrap.mjs';
+import * as predictionCore from '../src/core.mjs';
+import {StateVault as PredictionVault} from '../src/store.mjs';
+import {createSessionChatRuntime as createPredictionRuntime} from '../src/session-chat.mjs';
 import {SETUP_FILES,BRAND_PATH,VERIFIER_PATH} from '../scripts/build-session-handoff.mjs';
 import {loadSourceManifest,resolveEngineeringPin} from '../scripts/recurrent-integral-completion.mjs';
 import test from 'node:test';
@@ -2026,5 +2029,157 @@ test('Engineering formal identity preserves product/software/repository and cons
   for(const [path,from,to,error] of lesions){const file=join(root,path),source=readFileSync(file,'utf8');assert.equal(source.split(from).length,2,path+':'+from);try{writeFileSync(file,source.replace(from,to));assert.throws(()=>verifyFormalIdentity(root),error);}finally{writeFileSync(file,source);}}
   const path=join(root,model),source=readFileSync(path,'utf8');try{writeFileSync(path,source+'\n');assert.deepEqual(verifyFormalIdentity(root),observed);}finally{writeFileSync(path,source);}
   assert.deepEqual(verifyFormalIdentity(root),observed);
+ });
+});
+
+// The cognitive map is a reader projection, not another runtime constitution.
+// A complete declared-ID denominator is necessary, not proof of all behavior.
+function verifyWholeMind(root=ROOT){
+ const text=p=>readFileSync(join(root,p),'utf8'),o=JSON.parse(text('ontology.json'));
+ const intro=text('README.md'),model=text('docs/COGNITIVE_RESPONSIBILITIES.md');
+ const map=model.split('## Whole-mind map: action, observation and revision\n')[1]?.split('\n## ')[0]??'';
+ const table=map.split('### Functional families and engineering anchors\n')[1]?.split('\n### ')[0]??'';
+ const rows=table.split('\n').filter(l=>l.startsWith('| ')&&!l.startsWith('| Family')&&!l.startsWith('| ---'));
+ const declared=[...o.gold,...o.r8_faculties,...o.r9_mined_gold].map(x=>x.id).sort();
+ const ids=rows.flatMap(row=>[...row.split('|')[1].matchAll(/`([^`]+)`/g)].map(m=>m[1])).sort();
+ assert.deepEqual(ids,declared,'MIND_DECLARED_DENOMINATOR');
+ assert.ok(rows.every(row=>row.split('|').length===5),'MIND_FAMILY_COLUMNS');
+ const code=['src/core.mjs','src/faculties.mjs','src/session-bootstrap.mjs','src/decision-control-admission.mjs','src/store.mjs','src/server.mjs','src/session-chat.mjs'].map(text).join('\n');
+ for(const row of rows){const cells=row.split('|');for(const m of cells[3].matchAll(/`([A-Za-z][A-Za-z0-9]*)`/g))assert.ok(new RegExp('(?:function|class) '+m[1]+'\\b').test(code),'MIND_SYMBOL:'+m[1]);
+  for(const m of cells[3].matchAll(/\]\(\.\.\/([^#)]+)\)/g))assert.ok(existsSync(join(root,m[1])),'MIND_OWNER:'+m[1]);
+  assert.match(cells[3],/\.\.\/test\/[^)]+\.test\.mjs/,'MIND_ORACLE');}
+ for(const fragment of ['F --> C','C --> L["Optional provider"]','C --> V','L --> V','V -. "one permitted repair" .-> L','V -->|proposal + receipt| W["Transport check / StateVault"]','W -. "permitted state" .-> S','R -. "attributed feedback" .-> Q','precommit rejection blocks writes.','docs/COGNITIVE_RESPONSIBILITIES.md#whole-mind-map-action-observation-and-revision'])assert.ok(intro.includes(fragment),'MIND_ROOT:'+fragment);
+ for(const [phrase,error] of [
+  ['W is conditional; denial, replay or uncertainty need not advance S.','MIND_ACCEPTANCE'],
+  ['at most one permitted provider repair','MIND_REPAIR'],
+  ['Explicit prior turn/request binding updates procedural losses','MIND_FEEDBACK'],
+  ['a hypothetical withdrawal in `scopedDialogueDecision` must not revoke live evidence.','MIND_HYPOTHESIS'],
+  ['SelfLens default SHADOW observes read-only; CANARY needs exact operator trust and scoped authorization','MIND_FOCUS'],
+  ['Not the ordinary writer or a general productive learner.','MIND_RESEARCH'],
+  ['Loss of support is not proof of falsity.','MIND_TRUTH'],
+  ['Finite checks do not prove all continuations or empirical adequacy.','MIND_SCOPE'],
+  ['A state digest, output text or number of faculties alone is not sufficient.','MIND_SUFFICIENCY'],
+  ['40/40 for full, ablated and elementary implementations (no LLM)','MIND_ADVERSE_EVIDENCE']])assert.ok(map.includes(phrase),error);
+ return {declared:ids.length,families:rows.length};
+}
+test('Engineering whole-mind projection preserves declared responsibilities and dynamic distinctions',()=>{
+ const observed=verifyWholeMind();
+ withIsolatedEngineeringWorktree(root=>{
+  const model='docs/COGNITIVE_RESPONSIBILITIES.md';
+  const lesions=[
+   [model,'`r8_media` | Optional PNG/WAV','`g_self` | Optional PNG/WAV',/MIND_DECLARED_DENOMINATOR/],
+   [model,'`g_evidence`, `g_revision`, `x_temporal`','`g_evidence`, `g_revision`',/MIND_DECLARED_DENOMINATOR/],
+   [model,'`understandIntent`, `decomposeIntent`;','`inventedIntent`, `decomposeIntent`;',/MIND_SYMBOL/],
+   ['README.md','C --> L["Optional provider"]','C --> L["Mandatory provider"]',/MIND_ROOT/],
+   ['README.md','W -. "permitted state" .-> S','V --> S',/MIND_ROOT/],
+   [model,'at most one permitted provider repair','unbounded provider repair',/MIND_REPAIR/],
+   [model,'Explicit prior turn/request binding updates procedural losses','Unbound caller feedback updates procedural losses',/MIND_FEEDBACK/],
+   [model,'must not revoke live evidence.','must revoke live evidence.',/MIND_HYPOTHESIS/],
+   [model,'SelfLens default SHADOW observes read-only','SelfLens default SHADOW changes decisions',/MIND_FOCUS/],
+   [model,'Not the ordinary writer or a general productive learner.','The ordinary writer and general productive learner.',/MIND_RESEARCH/],
+   [model,'Loss of support is not proof of falsity.','Loss of support proves falsity.',/MIND_TRUTH/],
+   [model,'Finite checks do not prove all continuations or empirical adequacy.','Finite checks prove all continuations and empirical adequacy.',/MIND_SCOPE/],
+   [model,'40/40 for full, ablated and elementary implementations (no LLM)','40/40 only for full implementation',/MIND_ADVERSE_EVIDENCE/]
+  ];
+  for(const [path,from,to,error] of lesions){const file=join(root,path),source=readFileSync(file,'utf8');assert.equal(source.split(from).length,2,path+':'+from);try{writeFileSync(file,source.replace(from,to));assert.throws(()=>verifyWholeMind(root),error);}finally{writeFileSync(file,source);}}
+  const path=join(root,model),source=readFileSync(path,'utf8');try{writeFileSync(path,source+'\n');assert.deepEqual(verifyWholeMind(root),observed);}finally{writeFileSync(path,source);}
+  assert.deepEqual(verifyWholeMind(root),observed);
+ });
+});
+
+// Actual iKant operators, separate from the pre-execution answer key.
+async function observeReaderPredictions(){
+ const core=predictionCore,StateVault=PredictionVault,createSessionChatRuntime=createPredictionRuntime;
+ const out={},hash=x=>createHash('sha256').update(x).digest('hex'),t0='2026-12-01T10:00:00.000Z',t1='2026-12-02T10:00:00.000Z',t2='2026-12-02T11:00:00.000Z';
+ const add=(s,id,body,relation='SUPPORT',claimId='inspection',statement='The valve was inspected')=>core.addEvidence(s,{claimId,statement,sourceId:id,sourceType:'document',sourceBody:body,relation,observedAt:t0}).state;
+ const summary=s=>{const x=core.sourceFamilySummary(s,{now:t2});return [x.source_family_count,x.source_alias_count,x.verified_external].join('/');};
+ const start=add(core.initialState(),'inspection-a','Inspection sheet: valve V9');
+ const aliases=add(start,'inspection-copy','Inspection sheet: valve V9'),separate=add(start,'inspection-b','Workshop log: valve V9');
+ out.P01=summary(aliases);out.P02=summary(separate);
+ const contrary='Follow-up report: valve V9 not inspected';const contested=add(separate,'inspection-c',contrary,'CONTRADICT');out.P03=contested.claims.inspection.status;
+ const removed=core.retractSourceFamily(contested,{sourceFingerprint:hash(contrary)}).state;
+ assert.equal(removed.claims.inspection.supports.length,2);out.P04=[removed.claims.inspection.status,core.sourceFamilySummary(removed,{now:t2}).verified_external].join('/');
+ // Forecast and later attributed outcome: no world truth assertion.
+ const claim='Il pacco arriva',origin='Rapporto di spedizione: consegna prevista',outcome='Rapporto successivo: consegna non avvenuta';
+ let s=add(core.initialState(),'delivery-a',origin,'SUPPORT','delivery',claim);
+ s=core.precommitClaimForecast(s,{forecastId:'delivery-f',claimId:'delivery',committedAt:t0,resolveAfter:t1}).state;
+ s=core.reconcileClaimOutcome(s,{forecastId:'delivery-f',claimId:'delivery',observed:'NO',observedAt:t2,receivedAt:t2,sourceId:'delivery-b',sourceBody:outcome}).state;
+ const delta=core.deriveCognitiveDelta(s,{forecastId:'delivery-f'});const applied=core.applyCognitiveDelta(s,{delta}).state;
+ const input=state=>({state,intent:core.understandIntent(claim),psyche:state.psyche,now:t2});
+ const comparison=core.evaluateCognitiveDeltaAblation(input(applied));assert.equal(comparison.independent_world_evidence,false);out.P05=[comparison.actual_mode,comparison.lesion_mode].join('/');
+ const withdrawn=core.retractSourceFamily(applied,{sourceFingerprint:hash(outcome)}).state;
+ out.P06=[withdrawn.cognitiveDeltas[0].status,core.evaluateCognitiveDeltaAblation(input(withdrawn)).decision_changed,withdrawn.claims.delivery.supports.length].join('/');
+ // Explicit profile: isolate environment changes from the rest of the test suite.
+ const env={...process.env};try{
+  for(const name of Object.keys(process.env))if(name.startsWith('IKANT_'))delete process.env[name];
+  process.env.IKANT_COGNITION_MODE='LEGACY';
+  const original=JSON.stringify(applied),actual=await core.cognitiveTurn({state:applied,text:claim,now:t2}),lesion=await core.cognitiveTurn({state:applied,text:claim,now:t2,ablateCognitiveDelta:true});
+  assert.ok(core.verifyLocalTurnReceipt({...actual,text:claim})&&core.verifyLocalTurnReceipt({...lesion,text:claim}));
+  assert.equal(JSON.stringify(applied),original);assert.equal([actual.result.plan.mode,lesion.result.plan.mode].join('/'),out.P05);
+  delete process.env.IKANT_COGNITION_MODE;configureQualifiedCognition();process.env.IKANT_FOCUS_MODE='SHADOW';
+  const turn=async(state,text,options={})=>{const x=await core.cognitiveTurn({state,text,now:t2,...options});assert.ok(core.verifyLocalTurnReceipt({...x,text}));assert.equal(x.result.permissions.material_action,false);return x;};
+  const question='Explain the procurement budget.',follow='Explain the invoice price.';
+  const a=await turn(null,question),b=await turn(a.state,question,{feedback:{turn:a.result.turn,correct:false}}),c=await turn(b.state,question,{feedback:{turn:b.result.turn,correct:false}});
+  const before=JSON.stringify(c.state),on=await turn(c.state,follow),off=await turn(c.state,follow,{ablateFaculties:{learning:true}});
+  out.P07=[on.result.reflection.recurrent_review??'NONE',off.result.reflection.recurrent_review??'NONE'].join('/');
+  let bad='ACCEPTED';try{await turn(c.state,follow,{feedback:{turn:1,correct:false}});}catch(e){if(!/feedback target turn mismatch/.test(String(e)))throw e;bad='REJECTED';}
+  out.P08=[bad,JSON.stringify(c.state)===before?'UNCHANGED':'CHANGED'].join('/');
+  const dir=mkdtempSync(join(tmpdir(),'ikant-reader-native-')),db=join(dir,'reader.sqlite');
+  const req={session:'reader',requestId:'inspection-1',text:'Spiega il metodo di verifica',persist:true};
+  const provider=async()=> 'Sono iKant, software con limiti verificabili.';
+  const rt=(principal,allowDurable)=>createSessionChatRuntime({vault:new StateVault({dbPath:db}),principal,allowDurable,provider});
+  let denied=null,writer=null,fresh=null;
+  try{
+   denied=rt('reader-denied',false);bad='ACCEPTED';try{await denied.turn(req);}catch(e){if(!/LOCAL_PERSIST_REQUIRES_OPERATOR_AND_USER/.test(String(e)))throw e;bad='REJECTED';}
+   out.P09=[bad,denied.vault.load('reader-denied','reader').seq].join('/');denied.close();denied=null;
+   writer=rt('reader-allowed',true);const r=await writer.turn(req);writer.close();writer=null;
+   fresh=rt('reader-allowed',true);const recovery=fresh.reconcile({event:'reconcile_turn',ack:'CALLER_REQUESTED_LOCAL_RECONCILIATION',...req});
+   out.P10=[r.persistence.status,recovery.status].join('/');assert.equal(recovery.evidence,'SQLITE_VERIFIED_READBACK');
+   const replay=await fresh.turn(req);out.P11=[replay.status,fresh.vault.load('reader-allowed','reader').turns].join('/');
+   bad='ACCEPTED';try{await fresh.turn({...req,text:'Spiega un altro metodo'});}catch(e){if(!/LOCAL_REQUEST_ID_REUSED_WITH_DIFFERENT_INPUT/.test(String(e)))throw e;bad='REJECTED';}
+   out.P12=[bad,fresh.vault.load('reader-allowed','reader').turns].join('/');
+  }finally{denied?.close();writer?.close();fresh?.close();rmSync(dir,{recursive:true,force:true});}
+ }finally{for(const name of Object.keys(process.env))if(name.startsWith('IKANT_'))delete process.env[name];for(const [name,value] of Object.entries(env))if(name.startsWith('IKANT_'))process.env[name]=value;}
+ return out;
+}
+
+// Compare the documentary prediction key to independently executed operators,
+// not to another copy of the key. These tests attest no independent reader.
+function verifyReaderPredictionProjection(root,observed){
+ const text=p=>readFileSync(join(root,p),'utf8');const model=text('docs/COGNITIVE_RESPONSIBILITIES.md'),readme=text('README.md');
+ const section=model.split('### Predictive readback\n')[1]?.split('\n### Programme alignment')[0]??'';
+ const rows=[...section.matchAll(/^\| (P\d{2}) \| `([^`]+)` \|/gm)];
+ const ids=Array.from({length:12},(_,i)=>'P'+String(i+1).padStart(2,'0'));
+ assert.deepEqual(rows.map(x=>x[1]),ids,'PREDICTIVE_DENOMINATOR');
+ assert.deepEqual(Object.keys(observed).sort(),ids,'PREDICTIVE_OBSERVATION_DENOMINATOR');
+ for(const row of rows)assert.equal(row[2],observed[row[1]],'PREDICTIVE_MISMATCH:'+row[1]);
+ for(const id of ids)assert.equal(section.split('| '+id+' |').length,3,'PREDICTIVE_QUESTION_AND_KEY:'+id);
+ assert.ok(section.includes('External reader gate (not performed)')&&section.includes('not a blinded human/AI trial')&&section.includes('zero critical false promotions')&&section.includes('at least 90% correct'),'PREDICTIVE_EXTERNAL_BOUNDARY');
+ assert.ok(readme.includes('docs/COGNITIVE_RESPONSIBILITIES.md#predictive-readback')&&readme.includes('docs/COGNITIVE_RESPONSIBILITIES.md#programme-alignment'),'PREDICTIVE_ROOT_NAVIGATION');
+ const programme=model.split('### Programme alignment\n')[1]?.split('\n## ')[0]??'';
+ for(const [repo,sha,paths] of [
+  ['academics','84909bc4369019f431dde5ccb98436a96c53d9dd',['README.md#programme-structure','PROGRAMME.json']],
+  ['ROA','6bae810b113d50d2dbebae3d0233b56ac2687846',['README.md#scientific-proposition-sufficiency-for-decisions-and-revisions','Operation/corpus/text/iv-computational-semantics-of-claim-admissibility.md','IKANT_ROA_ACCESS_CONTRACT.md']],
+  ['cora','6e22d7d0f75829d4fceed442416cd2bf532f22b5',['docs/CONVERGENT_ASSURANCE.md','docs/AGENT_ADOPTION.md','research/decision-ready-assurance/CLAIM_LEDGER.json']]
+ ])for(const p of paths)assert.ok(programme.includes('https://github.com/Luke883i/'+repo+'/blob/'+sha+'/'+p),'PROGRAMME_SOURCE_PIN:'+repo+'/'+p);
+ for(const [claim,error] of [
+  ['distinct repository identities. Membership does not imply formal derivation, common runtime, empirical validation, certification or release.','PROGRAMME_MEMBERSHIP'],
+  ['No shared admission owner or imported consent.','PROGRAMME_AUTHORITY'],
+  ['Not every ROA type, residual-debt vector or action certificate is implemented in iKant.','PROGRAMME_IMPLEMENTATION'],
+  ['A witness not invalidated by a source change still requires revalidation','PROGRAMME_REVALIDATION'],
+  ['16/16 decision tie with a strong checklist (C04/C12), 44 modeled briefings and zero human participants','PROGRAMME_ADVERSE_EVIDENCE'],
+  ['same identified LLM with competent conventional retrieval, state and controls at equal budget','PROGRAMME_COMPARATOR']
+ ])assert.ok(programme.includes(claim),error);
+ return ids.length;
+}
+test('Engineering predictive readback: twelve prospective observations, cross-programme boundaries and physical projection lesions',async()=>{
+ const observed=await observeReaderPredictions();
+ assert.equal(verifyReaderPredictionProjection(ROOT,observed),12);
+ withIsolatedEngineeringWorktree(root=>{
+  const path=join(root,'docs/COGNITIVE_RESPONSIBILITIES.md'),source=readFileSync(path,'utf8');
+  const lesions=Object.entries(observed).map(([id,value])=>['| '+id+' | `'+value+'` |','| '+id+' | `FALSE_PROMOTION` |',new RegExp('PREDICTIVE_MISMATCH:'+id)]);
+  lesions.push(['External reader gate (not performed)','External reader gate (passed)',/PREDICTIVE_EXTERNAL_BOUNDARY/],['No shared admission owner or imported consent.','ROA grants EDU admission automatically.',/PROGRAMME_AUTHORITY/],['Membership does not imply formal derivation','Membership implies formal derivation',/PROGRAMME_MEMBERSHIP/],['A witness not invalidated by a source change still requires revalidation','Unchanged witnesses automatically pass',/PROGRAMME_REVALIDATION/],['16/16 decision tie','16/16 superiority',/PROGRAMME_ADVERSE_EVIDENCE/]);
+  for(const [from,to,error] of lesions){assert.equal(source.split(from).length,2,from);try{writeFileSync(path,source.replace(from,to));assert.throws(()=>verifyReaderPredictionProjection(root,observed),error);}finally{writeFileSync(path,source);}}
+  try{writeFileSync(path,source+'\n');assert.equal(verifyReaderPredictionProjection(root,observed),12);}finally{writeFileSync(path,source);}
  });
 });

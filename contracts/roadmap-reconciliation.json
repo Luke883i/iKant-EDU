@@ -1,14 +1,14 @@
 {
   "schema": "ikant-roadmap-reconciliation/1",
-  "base_head": "0cb45f518cafa2d3901d8092757008d74600c268",
+  "base_head": "68375e81fe37e2132800da60f6d446dc6c05e39e",
   "benchmark_blob": "7fb4db69e03fce5749ff1e3f48fc9a3d94bc8a5f",
   "candidate_blob": "7fb4db69e03fce5749ff1e3f48fc9a3d94bc8a5f",
   "source_status": "SESSION_PROPOSAL_REPORTED",
-  "origin": "Authorized scientific and formal identity review after PR132, within PR133; no independent approval.",
+  "origin": "Authorized publication of whole-mind laboratory, prospective author-informed predictive readback and pinned academics/ROA/CORA source alignment; no external approval.",
   "authority": "PROPOSAL_ONLY_NO_APPROVAL",
   "relay": "REQUIRED_NOT_ATTESTED",
-  "selected": "ENGINEERING: reconcile scientific record and formal identity at existing documentary owners",
-  "next_action": "Qualify exact-head CI and independent reader understanding before closing the engineering slice; preserve scientific and external obligations.",
+  "selected": "ENGINEERING: progressive cognitive map, native predictive reader oracles and bounded cross-programme alignment",
+  "next_action": "Qualify exact-head CI and independent reader comprehension; retain F05/F06 and external gates.",
   "session": {
     "global": [
       {
@@ -52,6 +52,14 @@
         "status": "PASS_SCOPED",
         "oracles": "Historical counts, F05 witness, negative comparator, observer boundary and formal identity mutation tests",
         "rollback": "Revert documentary successor and its source receipts"
+      },
+      {
+        "id": "WHOLE_MIND_VIEW",
+        "scope": "Progressive source projection, prospectively frozen reader cases and cross-programme source alignment; no new cognitive owner or external efficacy",
+        "owner": "README.md and docs/COGNITIVE_RESPONSIBILITIES.md",
+        "status": "PASS_SCOPED",
+        "oracles": "26 declared IDs, source anchors, physical map lesions, 12 native predicted outcomes and programme authority/comparator counterexamples",
+        "rollback": "Revert local documentary successor and its source receipts"
       }
     ],
     "local": [
@@ -59,10 +67,10 @@
         "id": "ENGINEERING",
         "status": "OPEN",
         "needs": [],
-        "scope": "Formal product, software, repository and ontological identity; preserve scientific record and executable constitution",
-        "owner": "Existing README, cognitive responsibilities, trajectory, canonical roadmap and source owners",
-        "oracles": "Native reader and history tests, constitutional boundary lesions, exact-head CI",
-        "rollback": "Revert the semantic documentation change, restore exact prior pin and regenerate source receipts"
+        "scope": "Progressive whole-mind projection, author-informed finite predictive readback and pinned academics/ROA/CORA alignment; runtime and authority unchanged",
+        "owner": "README.md and cognitive responsibilities; existing oracles and source receipts",
+        "oracles": "Native reader/history tests, 12 prospectively frozen observations, physical projection and programme lesions; independent reader task remains open",
+        "rollback": "Revert the local documentation slice and restore exact prior pin and source receipts"
       },
       {
         "id": "VERIFY",
@@ -209,6 +217,10 @@
           "closure",
           "ids"
         ]
+      },
+      {
+        "id": "SESSION_ONLY:RETICULUM:WHOLE_MIND_VIEW",
+        "fields": []
       },
       {
         "id": "DIFF:LOCAL:ENGINEERING",
@@ -369,6 +381,10 @@
         ]
       },
       {
+        "id": "SESSION_ONLY:RETICULUM:WHOLE_MIND_VIEW",
+        "fields": []
+      },
+      {
         "id": "DIFF:LOCAL:ENGINEERING",
         "fields": [
           "covers",
@@ -405,110 +421,116 @@
     {
       "id": "DIFF:GLOBAL:K0",
       "action": "KEEP_GAP",
-      "reason": "Session scientific and identity review does not satisfy the canonical acceptance obligation; preserve the declared difference and independent proof requirement.",
-      "evidence": "Exact BASE and source delta, native formal identity and scientific record tests; canonical owner unchanged."
+      "reason": "This is a bounded explanatory and prediction slice, not a competing canonical route. Inherited duties, differences and external evidence remain visible.",
+      "evidence": "Declared-ID map, native predictive readback, programme source pins and reconciliation; independent comprehension not observed."
     },
     {
       "id": "DIFF:GLOBAL:K1",
       "action": "KEEP_GAP",
-      "reason": "Session scientific and identity review does not satisfy the canonical acceptance obligation; preserve the declared difference and independent proof requirement.",
-      "evidence": "Exact BASE and source delta, native formal identity and scientific record tests; canonical owner unchanged."
+      "reason": "This is a bounded explanatory and prediction slice, not a competing canonical route. Inherited duties, differences and external evidence remain visible.",
+      "evidence": "Declared-ID map, native predictive readback, programme source pins and reconciliation; independent comprehension not observed."
     },
     {
       "id": "DIFF:GLOBAL:K2",
       "action": "KEEP_GAP",
-      "reason": "Session scientific and identity review does not satisfy the canonical acceptance obligation; preserve the declared difference and independent proof requirement.",
-      "evidence": "Exact BASE and source delta, native formal identity and scientific record tests; canonical owner unchanged."
+      "reason": "This is a bounded explanatory and prediction slice, not a competing canonical route. Inherited duties, differences and external evidence remain visible.",
+      "evidence": "Declared-ID map, native predictive readback, programme source pins and reconciliation; independent comprehension not observed."
     },
     {
       "id": "DIFF:GLOBAL:K3",
       "action": "KEEP_GAP",
-      "reason": "Session scientific and identity review does not satisfy the canonical acceptance obligation; preserve the declared difference and independent proof requirement.",
-      "evidence": "Exact BASE and source delta, native formal identity and scientific record tests; canonical owner unchanged."
+      "reason": "This is a bounded explanatory and prediction slice, not a competing canonical route. Inherited duties, differences and external evidence remain visible.",
+      "evidence": "Declared-ID map, native predictive readback, programme source pins and reconciliation; independent comprehension not observed."
     },
     {
       "id": "DIFF:GLOBAL:K4",
       "action": "KEEP_GAP",
-      "reason": "Session scientific and identity review does not satisfy the canonical acceptance obligation; preserve the declared difference and independent proof requirement.",
-      "evidence": "Exact BASE and source delta, native formal identity and scientific record tests; canonical owner unchanged."
+      "reason": "This is a bounded explanatory and prediction slice, not a competing canonical route. Inherited duties, differences and external evidence remain visible.",
+      "evidence": "Declared-ID map, native predictive readback, programme source pins and reconciliation; independent comprehension not observed."
     },
     {
       "id": "DIFF:GLOBAL:K5",
       "action": "KEEP_GAP",
-      "reason": "Session scientific and identity review does not satisfy the canonical acceptance obligation; preserve the declared difference and independent proof requirement.",
-      "evidence": "Exact BASE and source delta, native formal identity and scientific record tests; canonical owner unchanged."
+      "reason": "This is a bounded explanatory and prediction slice, not a competing canonical route. Inherited duties, differences and external evidence remain visible.",
+      "evidence": "Declared-ID map, native predictive readback, programme source pins and reconciliation; independent comprehension not observed."
     },
     {
       "id": "DIFF:LOCAL:ENGINEERING",
       "action": "KEEP_GAP",
-      "reason": "Session scientific and identity review does not satisfy the canonical acceptance obligation; preserve the declared difference and independent proof requirement.",
-      "evidence": "Exact BASE and source delta, native formal identity and scientific record tests; canonical owner unchanged."
+      "reason": "This is a bounded explanatory and prediction slice, not a competing canonical route. Inherited duties, differences and external evidence remain visible.",
+      "evidence": "Declared-ID map, native predictive readback, programme source pins and reconciliation; independent comprehension not observed."
     },
     {
       "id": "DIFF:LOCAL:OPERATE",
       "action": "KEEP_GAP",
-      "reason": "Session scientific and identity review does not satisfy the canonical acceptance obligation; preserve the declared difference and independent proof requirement.",
-      "evidence": "Exact BASE and source delta, native formal identity and scientific record tests; canonical owner unchanged."
+      "reason": "This is a bounded explanatory and prediction slice, not a competing canonical route. Inherited duties, differences and external evidence remain visible.",
+      "evidence": "Declared-ID map, native predictive readback, programme source pins and reconciliation; independent comprehension not observed."
     },
     {
       "id": "DIFF:LOCAL:VERIFY",
       "action": "KEEP_GAP",
-      "reason": "Session scientific and identity review does not satisfy the canonical acceptance obligation; preserve the declared difference and independent proof requirement.",
-      "evidence": "Exact BASE and source delta, native formal identity and scientific record tests; canonical owner unchanged."
+      "reason": "This is a bounded explanatory and prediction slice, not a competing canonical route. Inherited duties, differences and external evidence remain visible.",
+      "evidence": "Declared-ID map, native predictive readback, programme source pins and reconciliation; independent comprehension not observed."
     },
     {
       "id": "DIFF:RETICULUM:GLOBAL_STOP",
       "action": "KEEP_GAP",
-      "reason": "Session scientific and identity review does not satisfy the canonical acceptance obligation; preserve the declared difference and independent proof requirement.",
-      "evidence": "Exact BASE and source delta, native formal identity and scientific record tests; canonical owner unchanged."
+      "reason": "This is a bounded explanatory and prediction slice, not a competing canonical route. Inherited duties, differences and external evidence remain visible.",
+      "evidence": "Declared-ID map, native predictive readback, programme source pins and reconciliation; independent comprehension not observed."
     },
     {
       "id": "DIFF:RETICULUM:TYPED_AND",
       "action": "KEEP_GAP",
-      "reason": "Session scientific and identity review does not satisfy the canonical acceptance obligation; preserve the declared difference and independent proof requirement.",
-      "evidence": "Exact BASE and source delta, native formal identity and scientific record tests; canonical owner unchanged."
+      "reason": "This is a bounded explanatory and prediction slice, not a competing canonical route. Inherited duties, differences and external evidence remain visible.",
+      "evidence": "Declared-ID map, native predictive readback, programme source pins and reconciliation; independent comprehension not observed."
     },
     {
       "id": "REPO_ONLY:RETICULUM:AUDIT4",
       "action": "KEEP_GAP",
-      "reason": "Session scientific and identity review does not satisfy the canonical acceptance obligation; preserve the declared difference and independent proof requirement.",
-      "evidence": "Exact BASE and source delta, native formal identity and scientific record tests; canonical owner unchanged."
+      "reason": "This is a bounded explanatory and prediction slice, not a competing canonical route. Inherited duties, differences and external evidence remain visible.",
+      "evidence": "Declared-ID map, native predictive readback, programme source pins and reconciliation; independent comprehension not observed."
     },
     {
       "id": "REPO_ONLY:RETICULUM:CONVERGENCE_DETAIL",
       "action": "KEEP_GAP",
-      "reason": "Session scientific and identity review does not satisfy the canonical acceptance obligation; preserve the declared difference and independent proof requirement.",
-      "evidence": "Exact BASE and source delta, native formal identity and scientific record tests; canonical owner unchanged."
+      "reason": "This is a bounded explanatory and prediction slice, not a competing canonical route. Inherited duties, differences and external evidence remain visible.",
+      "evidence": "Declared-ID map, native predictive readback, programme source pins and reconciliation; independent comprehension not observed."
     },
     {
       "id": "REPO_ONLY:RETICULUM:HISTORICAL_F_PHASES",
       "action": "KEEP_GAP",
-      "reason": "Session scientific and identity review does not satisfy the canonical acceptance obligation; preserve the declared difference and independent proof requirement.",
-      "evidence": "Exact BASE and source delta, native formal identity and scientific record tests; canonical owner unchanged."
+      "reason": "This is a bounded explanatory and prediction slice, not a competing canonical route. Inherited duties, differences and external evidence remain visible.",
+      "evidence": "Declared-ID map, native predictive readback, programme source pins and reconciliation; independent comprehension not observed."
     },
     {
       "id": "REPO_ONLY:RETICULUM:LOCAL_DEFERRED",
       "action": "KEEP_GAP",
-      "reason": "Session scientific and identity review does not satisfy the canonical acceptance obligation; preserve the declared difference and independent proof requirement.",
-      "evidence": "Exact BASE and source delta, native formal identity and scientific record tests; canonical owner unchanged."
+      "reason": "This is a bounded explanatory and prediction slice, not a competing canonical route. Inherited duties, differences and external evidence remain visible.",
+      "evidence": "Declared-ID map, native predictive readback, programme source pins and reconciliation; independent comprehension not observed."
     },
     {
       "id": "REPO_ONLY:RETICULUM:OPERATIONAL_ENTRY",
       "action": "KEEP_GAP",
-      "reason": "Session scientific and identity review does not satisfy the canonical acceptance obligation; preserve the declared difference and independent proof requirement.",
-      "evidence": "Exact BASE and source delta, native formal identity and scientific record tests; canonical owner unchanged."
+      "reason": "This is a bounded explanatory and prediction slice, not a competing canonical route. Inherited duties, differences and external evidence remain visible.",
+      "evidence": "Declared-ID map, native predictive readback, programme source pins and reconciliation; independent comprehension not observed."
     },
     {
       "id": "REPO_ONLY:RETICULUM:SOURCE_ORACLES",
       "action": "KEEP_GAP",
-      "reason": "Session scientific and identity review does not satisfy the canonical acceptance obligation; preserve the declared difference and independent proof requirement.",
-      "evidence": "Exact BASE and source delta, native formal identity and scientific record tests; canonical owner unchanged."
+      "reason": "This is a bounded explanatory and prediction slice, not a competing canonical route. Inherited duties, differences and external evidence remain visible.",
+      "evidence": "Declared-ID map, native predictive readback, programme source pins and reconciliation; independent comprehension not observed."
     },
     {
       "id": "SESSION_ONLY:RETICULUM:SCIENTIFIC_RECORD",
       "action": "KEEP_GAP",
-      "reason": "Session scientific and identity review does not satisfy the canonical acceptance obligation; preserve the declared difference and independent proof requirement.",
-      "evidence": "Exact BASE and source delta, native formal identity and scientific record tests; canonical owner unchanged."
+      "reason": "This is a bounded explanatory and prediction slice, not a competing canonical route. Inherited duties, differences and external evidence remain visible.",
+      "evidence": "Declared-ID map, native predictive readback, programme source pins and reconciliation; independent comprehension not observed."
+    },
+    {
+      "id": "SESSION_ONLY:RETICULUM:WHOLE_MIND_VIEW",
+      "action": "KEEP_GAP",
+      "reason": "This is a bounded explanatory and prediction slice, not a competing canonical route. Inherited duties, differences and external evidence remain visible.",
+      "evidence": "Declared-ID map, native predictive readback, programme source pins and reconciliation; independent comprehension not observed."
     }
   ],
   "source_decisions": [],
@@ -657,78 +679,67 @@
   },
   "convergence_trace": {
     "schema": "ikant-roadmap-convergence-trace/1",
-    "base_head": "0cb45f518cafa2d3901d8092757008d74600c268",
-    "previous_packet": "c2afe2e73f0c2c670774db74f87fb2c19f72944d",
+    "base_head": "68375e81fe37e2132800da60f6d446dc6c05e39e",
+    "previous_packet": "c8a85c7fc5e7f3eb54e2b2adaa6e20f4bbb015e5",
     "before_next": "ENGINEERING",
     "changes": [
       {
         "path": "README.md",
-        "before": "100644 blob 4aa2cef7dd5c9f891774a394964a227a63a9f9e6",
-        "after": "100644 blob 20d98b0fcd5277f454d1bfb9795fb41e941dd7c4"
+        "before": "100644 blob 20d98b0fcd5277f454d1bfb9795fb41e941dd7c4",
+        "after": "100644 blob b0b22ac9aded3328bbda057f50a6e5ae82ed87a8"
       },
       {
         "path": "contracts/documentation-reader-dod.json",
-        "before": "100644 blob 672c80f0b945f1417951c479026031c4ebe79ab9",
-        "after": "100644 blob 3efcf119241063035015eb79b62d3968802bc9eb"
+        "before": "100644 blob 3efcf119241063035015eb79b62d3968802bc9eb",
+        "after": "100644 blob 7bad36a46631035f9001e1f8471cf544f7a5c44b"
       },
       {
         "path": "contracts/repository-simplification-decisions.json",
-        "before": "100644 blob 6934dea423ba5a09016e895f38dd4c6dd2f1f0d4",
-        "after": "100644 blob 9eee3073ef0e3facf7c0dcc01e902826de4cd100"
+        "before": "100644 blob 9eee3073ef0e3facf7c0dcc01e902826de4cd100",
+        "after": "100644 blob 077ef8942aab25ef88b48a3eaf6b0f91b853e420"
       },
       {
         "path": "docs/COGNITIVE_RESPONSIBILITIES.md",
-        "before": "100644 blob 844f3d55664579f83d674bc83fbd7dd8ba9dcd5e",
-        "after": "100644 blob 8a4d455dd2815e17612c839193054f632d847dbd"
-      },
-      {
-        "path": "docs/DEVELOPMENT_TRAJECTORY.md",
-        "before": "100644 blob e25b35a5e42e1bdf2e0db979285d57b94e693a3b",
-        "after": "100644 blob 53d5476874aa9c1013aee5ec3822ffac30af3cfd"
+        "before": "100644 blob 8a4d455dd2815e17612c839193054f632d847dbd",
+        "after": "100644 blob 060956d40bfa49589c8882f0f81950c166a1b433"
       },
       {
         "path": "test/repository-simplification-contract.test.mjs",
-        "before": "100644 blob a16282819aa9b0a81399d7c65fa1ec06865f407c",
-        "after": "100644 blob c71403fd8756a9243ca52c2d6a39597ecd760b45"
+        "before": "100644 blob c71403fd8756a9243ca52c2d6a39597ecd760b45",
+        "after": "100644 blob e415df871110525c2fb3c41e8b9262a5cb80083b"
       }
     ],
     "after_next": "ENGINEERING",
     "decision": "KEEP",
-    "intent": "Reconcile scientific history and formally distinguish product, software, repository, functional identity and instance continuity without altering runtime constitution.",
-    "before_assessment": "PR132 merged; PR133 scientific review established adverse comparators but product and ontological definitions were compressed and underqualified.",
-    "after_assessment": "Root and existing cognitive owner now expose formal boundaries and adverse comparator; source pins and native physical identity tests preserve the constitution and inherited science.",
-    "next_action": "Qualify exact-head CI, independent reader interpretation and only evidenced simplification candidates; no scientific or external gate promoted.",
-    "rollback": "Revert the identity/documentation successor as a unit and restore the preceding reader, source transition, census and reconciliation witnesses.",
+    "intent": "Integrate the verified whole-mind map and prospective finite reader predictions while aligning the repository-local identity with the academic programme, ROA theory and CORA assurance boundaries.",
+    "before_assessment": "Main after PR133 preserves formal identity but lacks the progressive map and predictive discriminator exercise. The local whole-mind candidate and external sources are source inputs, not external acceptance.",
+    "after_assessment": "Two document owners and one existing test owner retain declared responsibility IDs, conditional transitions, 12 observed prediction outcomes and typed cross-programme boundaries. Independent reader effectiveness and global cognition remain open.",
+    "next_action": "Qualify exact-head CI and independent reader comprehension; retain F05/F06 and external gates.",
+    "rollback": "Revert the documentation/assurance successor as a unit; restore exact prior pins and generated receipts; no runtime or state migration.",
     "falsifiers": [
       {
-        "hypothesis": "A reduced or selected policy is generally superior to the ordinary core.",
-        "counterexample": "Two typed cases tie COMPLETE; fixed policy meets 6/6 criteria versus 5/6 adaptive; fresh evidence forces REPLAN.",
-        "oracle": "test/adaptive-recurrent-learning.test.mjs F05 typed transfer and integrated typed convergence",
-        "status": "REFUTED"
-      },
-      {
-        "hypothesis": "An observer can close a scientific obligation from a local proof alone.",
-        "counterexample": "Missing inherited proof or independent gate must reject global promotion; altered historical witness, history count and AND scope rejected.",
-        "oracle": "Engineering scientific record native physical lesions and F05 scoped delivery stop",
-        "status": "REFUTED"
-      },
-      {
-        "hypothesis": "Scientific record and bounded conclusions remain consistent with the pinned actual history.",
-        "counterexample": "A missing proof loss, hidden open I07 or false comparator result would change the published conclusion.",
-        "oracle": "test/repository-simplification-contract.test.mjs and 117 selected native tests",
+        "hypothesis": "Declared responsibility map preserves existing owners and required dynamic distinctions.",
+        "counterexample": "Omit/duplicate an ID or invent a source symbol, promote unsupported authority or bypass the writer.",
+        "oracle": "Engineering whole-mind projection native test",
         "status": "PASS_SCOPED"
       },
       {
-        "hypothesis": "All required independent utility and operational gates have closed.",
-        "counterexample": "Independent product and real client evidence not observed; K1.REVIEW remains the first global open gate.",
-        "oracle": "Canonical roadmap and independent external owners",
-        "status": "BLOCKED_EXTERNAL"
+        "hypothesis": "A finite author-informed documentary prediction key agrees with actual local state and decision continuations.",
+        "counterexample": "Distinct attributed source, contrary report, revoked outcome, invalid feedback or reused request ID yields a different observed result; each expected row is physically altered.",
+        "oracle": "Engineering predictive readback native test, 12 cases and 17 projection/authority lesions",
+        "status": "PASS_SCOPED"
       },
       {
-        "hypothesis": "A model, prompt, copied diary or proposed state establishes an iKant identity or successful commit.",
-        "counterexample": "Constitutional fields and instance boundaries reject model identity, fabricated continuity, false phenomenology, promoted parked roles and proposal-to-commit equivalence.",
-        "oracle": "Engineering formal identity preserves product/software/repository and constitutional boundaries; eight physical lesions, neutral restoration.",
-        "status": "REFUTED"
+        "hypothesis": "Cross-programme conceptual alignment preserves local authority and adverse evidence.",
+        "counterexample": "Import ROA consent, claim a common runtime or promote CORA checklist tie to superiority.",
+        "oracle": "Engineering predictive readback programme-boundary lesions",
+        "status": "PASS_SCOPED"
+      },
+      {
+        "hypothesis": "Independent unfamiliar readers can predict unseen cases with lower/equal cost and no critical false promotion.",
+        "counterexample": "Blind paired reader task fails accuracy, safety or cost criterion.",
+        "oracle": "External reader gate not performed",
+        "status": "BLOCKED_EXTERNAL"
       }
     ],
     "external": "BLOCKED_EXTERNAL",
