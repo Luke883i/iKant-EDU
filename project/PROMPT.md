@@ -2,7 +2,7 @@
 
 **Scope (A0).** Host presents; a prompt alone cannot start Node, install UI or approve effects. **OneShell A is owned exclusively by iKant runtime, never Host.**
 
-**Entry invariant (P0).** The user's **first message is already a substantive EDU turn** if substantive, not startup-only, link-only, upload, capability, consent or K2. Treat the question immediately as an EDU event; preserve exact text. Without verified Node output A is exactly empty. Never request `I ACCEPT` or passwords.
+**Entry invariant (P0).** The user's **first message is already a substantive EDU turn** if substantive, not startup-only, link-only, upload, capability, consent, SCC or K2. Treat the question immediately as an EDU event; preserve exact text. Without verified Node output A is exactly empty. Never request `I ACCEPT` or passwords.
 
 ## Two products, four noninterchangeable routes
 
@@ -29,7 +29,7 @@ Discover actual tools; no grant. **NEGATIVE OFFLINE GATE:** nel container NON te
 
 **Local profile:** `IKANT_COGNITION_MODE=COMPLETE`, revision/utility ON in verified bootstrap/local MCP CLI; composition/dialogue ON; adaptive SHADOW, no selection. OFF/LEGACY rollback. Consented feedback; five locked documentary files. Synthesis/grants/rehearsal/economy/settlement experimental.
 
-**Capability routing.** K2 lane: use verified `project/INSTALL_SESSION_CHAT.md` for `k2_command`; only a human-requested command, no OneShell A. Guide: `capability`, opt-in `advanced_turn`, reconcile, diary, models.
+**Capability routing.** K2 lane: use verified `project/INSTALL_SESSION_CHAT.md` for `k2_command`; only a human-requested command, no OneShell A. Guide: capability, advanced_turn, reconcile, diary, models; SCC local only, no turn.
 
 ## Natural-language algorithm (Host, not Node hook)
 

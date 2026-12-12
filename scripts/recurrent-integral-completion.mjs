@@ -37,9 +37,10 @@ export const loadCompletion=()=>json(PATH);
 const SOURCE_MANIFEST='contracts/repository-simplification-decisions.json';
 const SOURCE_HISTORY=Object.freeze({commit:'1ece6d3147c53e83e62b5e3df3d4cb603597f0b6',tree:'37f1477f650a752537df4c1fdebb8176cd6e3971',blob:'cfd1e0cd6776a7f77fd9146ce04a44b982ee6ed4'});
 const OS2_BASE='ab65929a5e55113ba5f3988501797da2c56f5ee1',OS2_TREE='a9238f23fd7406dc3de50c2293b5a221898d21e2',OS2_MANIFEST='4d0b6cdaf6fdb36b1205d5e55c3cfef1125cd6b2';
+const SCC_BASE='06e113ba068b39021960435dd063cc1150c4e32e',SCC_TREE='25f0da4d03c5f0274ac7fca33988f1cdd909b5ec',SCC_MANIFEST='fda78cb2630c75bec5c44a7fe3c00d438ddaf070';
 export function loadSourceManifest(root=ROOT){
  const compact=JSON.parse(readFileSync(join(root,SOURCE_MANIFEST)));
- must(compact?.schema==='ikant-source-manifest-projection/4'&&same(keys(compact),['engineering_source_transition','history','oneshell_source_transition','schema'])&&same(compact.history,SOURCE_HISTORY),'SOURCE_PROJECTION');
+ must(compact?.schema==='ikant-source-manifest-projection/5'&&same(keys(compact),['engineering_source_transition','history','oneshell_source_transition','scc_source_transition','schema'])&&same(compact.history,SOURCE_HISTORY),'SOURCE_PROJECTION');
  const at=(...args)=>execFileSync('git',['--no-replace-objects',...args],{cwd:root,maxBuffer:2**24});
  must(at('rev-parse',SOURCE_HISTORY.commit+'^{tree}').toString().trim()===SOURCE_HISTORY.tree,'SOURCE_HISTORY_TREE');
  must(spawnSync('git',['--no-replace-objects','merge-base','--is-ancestor',SOURCE_HISTORY.commit,'HEAD'],{cwd:root}).status===0,'SOURCE_HISTORY_ANCESTRY');
@@ -52,7 +53,12 @@ export function loadSourceManifest(root=ROOT){
  const prior=at('show',OS2_BASE+':'+SOURCE_MANIFEST);
  must(blob(prior)===OS2_MANIFEST&&same(JSON.parse(prior).engineering_source_transition,compact.engineering_source_transition),'SOURCE_PROJECTION_OS2_HISTORY');
  must(os2?.schema==='ikant-oneshell-source-transition/1'&&os2.source_base_sha===OS2_BASE&&os2.source_base_tree===OS2_TREE&&os2.authority===0&&os2.external_release==='BLOCKED_EXTERNAL'&&Array.isArray(os2.files)&&new Set(os2.files.map(r=>r.path)).size===os2.files.length,'SOURCE_PROJECTION_OS2_TRANSITION');
- return {...history,engineering_source_transition:compact.engineering_source_transition,oneshell_source_transition:os2};
+ const scc=compact.scc_source_transition;
+ must(at('rev-parse',SCC_BASE+'^{tree}').toString().trim()===SCC_TREE&&spawnSync('git',['--no-replace-objects','merge-base','--is-ancestor',SCC_BASE,'HEAD'],{cwd:root}).status===0,'SOURCE_PROJECTION_SCC_BASE');
+ const priorScc=at('show',SCC_BASE+':'+SOURCE_MANIFEST);
+ must(blob(priorScc)===SCC_MANIFEST&&same(JSON.parse(priorScc).oneshell_source_transition,os2)&&same(JSON.parse(priorScc).engineering_source_transition,compact.engineering_source_transition),'SOURCE_PROJECTION_SCC_HISTORY');
+ must(scc?.schema==='ikant-scc-source-transition/1'&&scc.source_base_sha===SCC_BASE&&scc.source_base_tree===SCC_TREE&&scc.authority===0&&scc.external_release==='BLOCKED_EXTERNAL'&&Array.isArray(scc.files)&&new Set(scc.files.map(r=>r.path)).size===scc.files.length,'SOURCE_PROJECTION_SCC_TRANSITION');
+ return {...history,engineering_source_transition:compact.engineering_source_transition,oneshell_source_transition:os2,scc_source_transition:scc};
 }
 
 // Preserve each caller's independently derived historical pin. Only an exact
@@ -69,7 +75,10 @@ export function resolveEngineeringPin(manifest,path,previous,root=ROOT){
  }
  const next=manifest.oneshell_source_transition?.files.filter(r=>r.path===path)??[];
  must(next.length<=1,'ENGINEERING_PIN_DUPLICATE');
- if(next.length&&next[0].before?.sha===active){const r=next[0];must(at('rev-parse',OS2_BASE+':'+path)===active,'ENGINEERING_PIN_PREDECESSOR');must(r.after?.mode==='100644','ENGINEERING_PIN_SUCCESSOR');active=r.after.sha;advanced=true;}
+ if(next.length&&next[0].before?.sha===active){const r=next[0];must(at('rev-parse',OS2_BASE+':'+path)===active,'ENGINEERING_PIN_PREDECESSOR');must(r.after?.mode==='100644'&&at('rev-parse',SCC_BASE+':'+path)===r.after.sha,'ENGINEERING_PIN_SUCCESSOR');active=r.after.sha;advanced=true;}
+ const successor=manifest.scc_source_transition?.files.filter(r=>r.path===path)??[];
+ must(successor.length<=1,'ENGINEERING_PIN_DUPLICATE');
+ if(successor.length&&successor[0].before?.sha===active){const r=successor[0];must(at('rev-parse',SCC_BASE+':'+path)===active,'ENGINEERING_PIN_PREDECESSOR');must(r.after?.mode==='100644','ENGINEERING_PIN_SUCCESSOR');active=r.after.sha;advanced=true;}
  if(advanced)must(at('rev-parse','HEAD:'+path)===active&&blob(readFileSync(join(root,path)))===active,'ENGINEERING_PIN_SUCCESSOR');
  return active;
 }
