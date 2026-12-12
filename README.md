@@ -24,29 +24,34 @@
 | Root files | 8 | 63.639 | [Constitution](ontology.json), entry points, configuration. |
 | **Total** | **516** | **5578.564** | Complete tracked repository. |
 
-Snapshot tree `c7a27dbbcc287bd53b84d728ed1d16e6157c059f` (before this table); decimal kB, all Git blobs including hidden files. Excludes Git history, generated output, RAM, compression. Reproduce: `git ls-tree -r -l c7a27dbbcc287bd53b84d728ed1d16e6157c059f`.
+Snapshot tree `c7a27dbbcc287bd53b84d728ed1d16e6157c059f` (before this table); decimal kB, all Git blobs including hidden files; excludes history, output, RAM, compression. Reproduce: `git ls-tree -r -l c7a27dbbcc287bd53b84d728ed1d16e6157c059f`.
 
-**Software:** 21 modules, including the 199.808 kB cognitive core; [module anatomy and distribution boundaries](docs/MCP_FIRST_DEVELOPER.md#software-anatomy).
+**Software:** 21 modules, 199.808 kB cognitive core; [module anatomy and distribution boundaries](docs/MCP_FIRST_DEVELOPER.md#software-anatomy).
 
-[Every root item explained](docs/MCP_FIRST_DEVELOPER.md#repository-map) · [CI, workflow by workflow](docs/MCP_FIRST_DEVELOPER.md#continuous-integration) · [Raccordo con CORA](docs/MCP_FIRST_DEVELOPER.md#raccordo-con-cora). [Developer guide](docs/MCP_FIRST_DEVELOPER.md) and [register](docs/DOCUMENTATION_REGISTER.md). Historical assurance requires archive and authentic Git; `main` is a branch. [Earlier anatomy](https://github.com/Luke883i/iKant-EDU/blob/569d44b2e2c5def3ecdf134bb3b72f4bcda33e0d/README.md): reported measurements, NOT_ATTESTED.
+[Every root item explained](docs/MCP_FIRST_DEVELOPER.md#repository-map) · [CI, workflow by workflow](docs/MCP_FIRST_DEVELOPER.md#continuous-integration) · [Raccordo con CORA](docs/MCP_FIRST_DEVELOPER.md#raccordo-con-cora). [Developer guide](docs/MCP_FIRST_DEVELOPER.md) and [register](docs/DOCUMENTATION_REGISTER.md). Historical assurance requires archive and authentic Git. [Earlier anatomy](https://github.com/Luke883i/iKant-EDU/blob/569d44b2e2c5def3ecdf134bb3b72f4bcda33e0d/README.md): reported measurements, NOT_ATTESTED.
 
 ## Two black boxes, one bounded advance
 
-**The neural black box remains.** iKant does not expose model weights, latent representations, microscopic causal pathways or faithful internal reasoning; it keeps internal representations opaque. Explanations do not prove neural causality. **The admission black box can shrink.** The local admission rules are inspectable, more than logging, less than complete semantic explainability. The 17 Gold in [ontology.json](ontology.json) are functional responsibilities, not autonomous minds. [Architecture and owner map](docs/COGNITIVE_RESPONSIBILITIES.md).
+**The neural black box remains.** iKant does not expose model weights, latent representations, microscopic causal pathways or faithful internal reasoning; it keeps internal representations opaque. Explanations do not prove neural causality. **The admission black box can shrink.** Local admission rules are inspectable, more than logging, less than complete semantic explainability. The 17 Gold in [ontology.json](ontology.json) are functional responsibilities, not autonomous minds. [Architecture and owner map](docs/COGNITIVE_RESPONSIBILITIES.md).
 
-**LLM without external epistemic controls:** question → candidate answer. **LLM governed by iKant:** attributed claims → checks → optional model → local admission → receipt and permitted state change.
+**LLM without external epistemic controls:** question → candidate. **LLM governed by iKant:**
 
 ```mermaid
 flowchart LR
-    Q["Attributed sources and question"] --> C["Core: evidence, memory, constraints"]
-    C --> L["Optional language provider"]
-    L --> D["Local answer / verify / abstain"]
-    C --> D
-    D --> R["Receipt and permitted state"]
-    R -. "later permitted turn" .-> C
+    Q["Request / attributed event"] --> F["Interpret, retrieve, compose"]
+    S["Scoped evidence, memory, self"] --> F
+    F --> C["Integrate, regulate, choose"]
+    C --> L["Optional provider"]
+    C --> V["Admit / observe"]
+    L --> V
+    V -. "one permitted repair" .-> L
+    V -->|proposal + receipt| W["Transport check / StateVault"]
+    W --> R["Accepted response"]
+    W -. "permitted state" .-> S
+    R -. "attributed feedback" .-> Q
 ```
 
-Read without the diagram: contradictory ICT-control evidence remains attributed; iKant requests verification. The auditor authenticates and decides. Same-state ablation tests decision effects, not source truth.
+Read without the diagram: intent, bounded perception, affect, semantic/social reasoning, memory and planning feed self-observation and control; precommit rejection blocks writes. Attributed feedback and revision affect later choices. Conflicts remain attributed; the auditor authenticates and decides. [Whole-mind map: action, observation and revision](docs/COGNITIVE_RESPONSIBILITIES.md#whole-mind-map-action-observation-and-revision). [Prediction cases](docs/COGNITIVE_RESPONSIBILITIES.md#predictive-readback).
 
 ## The value proposition — and its price
 
@@ -57,7 +62,7 @@ Compared with the **same unwrapped LLM** on the same requests, the historical qu
 | Object | Engineering definition |
 | --- | --- |
 | **Product** | An experimental, user-facing cognitive product: attributed inputs and a bounded answer, verification request or refusal, with contestable reasons and scoped receipt. Utility needs independent evaluation. |
-| **Software** | The executable, stateful realization: one Node.js core, 17 functional responsibilities, one StateVault writer, replaceable optional language provider and access adapters; authorized transitions, replay and failure boundaries. |
+| **Software** | Executable realization: one Node.js core, 17 functional responsibilities, one StateVault writer, replaceable optional language provider and access adapters; authorized transitions, replay and failure boundaries. |
 | **Repository** | Versioned engineering system: constitution, source, delivery, native oracles, maintenance and research history; the means to reproduce, challenge, change and recover software, not its live state. |
 
 **Ontological identity.** iKant is an artificial, non-biological, functionally constituted cognitive system, defined by its [constitution](ontology.json) and operative rules, not model, Host or interface; instance continuity requires authorized state lineage. Its functional self and bounded adaptation do not establish subjective experience; phenomenology is UNKNOWN. **Cognitive sovereignty:** Session Chat and MCP expose one core; substitution and migration require proof. Persistence is opt-in; material authority is zero. [Formal identity and instance boundaries](docs/COGNITIVE_RESPONSIBILITIES.md#formal-identity-and-instance-boundaries).
@@ -88,7 +93,7 @@ Current: `npm run test:current`; history: `npm run test:history`. Neither replac
 
 ## Candidate uses
 
-**Bank ICT audit**: challenge duplicated or withdrawn evidence. **Healthcare document governance**: compare superseded guidelines, not diagnose. **Public procurement review**: expose missing annexes, not award contracts. Candidate uses also include financial statement audit, enterprise risk and accounting, highly regulated systems, critical infrastructure, cyber and national security (unclassified documentary review only). [Thirty sector hypotheses, falsifiers and external gates](docs/INDUSTRIAL_ASSURANCE.md). No sector certification, autonomous decision authority or deployed vertical product.
+**Bank ICT audit**: challenge duplicated or withdrawn evidence. **Healthcare document governance**: compare superseded guidelines, not diagnose. **Public procurement review**: identify missing annexes, not award contracts. Also financial statement audit, enterprise risk/accounting, regulated systems, critical infrastructure, cyber and national security (unclassified documentary review only). [Thirty sector hypotheses, falsifiers and external gates](docs/INDUSTRIAL_ASSURANCE.md). No sector certification, autonomous decision authority or deployed vertical product.
 
 **Enterprise epistemic debt.** Unsupported, stale or contested assumptions propagate into estimates, forecasts and controls. Their attributed register is a management-accounting research hypothesis, not an implemented ledger, balance-sheet item, valuation or demonstrated ROI. [Accounting and other candidate pilots](docs/INDUSTRIAL_ASSURANCE.md#enterprise-epistemic-debt). Professionals own authentication, accounting policy and decisions.
 
@@ -104,7 +109,7 @@ Memory alone is not learning. **Attribute** (`addEvidence`), **commit** a foreca
 
 [Development trajectory](docs/DEVELOPMENT_TRAJECTORY.md) through PR132: 125 merged PRs, seven unmerged, 1,090 reachable commits. F05 replay: 80 matched pairs, 160 local turns, 48 identical answers, 32 required proof losses under ablation, 80 state matches. Bounded six-round comparison: COMPLETE 3/6, adaptive 5/6, competent fixed policy 6/6 criteria; fresh evidence reopened the stop.
 
-**Raccordo con CORA.** [CORA](https://github.com/Luke883i/cora) derives AND obligations backwards; an AI observer challenges alternatives, pins Git, replays evidence and revises the plan. Native tests, physical mutations, rollback and separately executed CORA receipts qualify evidence; CORA is not a second core.
+**Raccordo con CORA.** [CORA](https://github.com/Luke883i/cora) derives AND obligations backwards; an AI observer challenges alternatives, pins Git, replays evidence and revises the plan. Native tests, physical mutations, rollback and separately executed CORA receipts qualify evidence; CORA is not a second core. [Programme alignment](docs/COGNITIVE_RESPONSIBILITIES.md#programme-alignment).
 
 **Convergence:** local = scoped oracle closure; intermediate = preserved consumers and inherited duties; global = independent product acceptance AND all required gates. Missing evidence blocks closure; the observer cannot guarantee success, truth or termination. **Open cognition:** transfer, marginal/joint value and cost, qualified recurrence, independent utility and phenomenology. F05/F06 remain open; see [research memory](archive/research/README.md#reopening-rules).
 

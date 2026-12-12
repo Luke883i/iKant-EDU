@@ -25,6 +25,114 @@ A minimal formal reading, **descriptive, not a new executable contract**, is `I 
 
 **Falsifiable identity criterion.** A proposed realization must preserve the applicable constitutional obligations, source and scoped-state provenance, permitted transition and replay semantics, and measured positive and negative consumer behavior. Counterexamples include an extra writer, false provider authority, forged continuity, unsupported truth, lost evidence under ablation or an external capability presented as admitted. Use the existing [native constitution/turn oracles](../test/e2e.test.mjs), [transaction recovery](../test/session-transaction-recovery.test.mjs) and [scientific record](DEVELOPMENT_TRAJECTORY.md); a passing local comparator neither proves all substitutions equivalent nor closes independent acceptance. The repository and CORA are engineering means for challenging this realization, not parts of its cognitive subject or additional runtime authorities.
 
+## Whole-mind map: action, observation and revision
+
+**Reading levels.** The [root diagram](../README.md#two-black-boxes-one-bounded-advance) is the compressed turn; this section expands its dynamic distinctions; the [generated constitutional inventory](REFERENCE_GOLD_ATLAS.md) and [current capability map](#current-capability-map) supply exact responsibilities and longitudinal oracles. These are complementary projections of one core, not modules in a new architecture.
+
+### From state to action
+
+Use the existing identity tuple `I = (C, T, S, G, L, X)`. Inside T distinguish three logical operations, not APIs: `F(S, u, L) -> (candidate, proposal)` (interpret and construct), `V(S, u, candidate, proposal; C, G)` (bounded admission), `W(S, proposal, V; G)` (transport/writer acceptance). F and V interleave: a local policy can constrain generation before a provider is called; an admitted candidate may be observed and repaired before a proposal is committed. W is conditional; denial, replay or uncertainty need not advance S. An actual turn receipt binds the proposed state and result; writer readback and delivery are different observations. [Turn boundaries](#follow-one-turn-from-purpose-to-accepted-state) specify the actual route.
+
+**S is more than chat history.** [`initialState` / `validateState`](../src/core.mjs) distinguish scope/sequence, recent turns and request keys, attributed claims and source families (including conflicts, expiry and revocation tombstones), supported episodes, tasks, bounded psyche, self/workspace/error, calibration and contextual procedural losses, optional forecast/outcome and CognitiveDelta ledgers. A provider sees only the constructed request and permitted sharing; it does not own S. [`StateVault`](../src/store.mjs) is the one writer role, with scope, generation, replay, monotonicity and durable transaction checks. A digest is not a trusted signature or truth witness.
+
+### Functional families and engineering anchors
+
+Every declared `gold` ID (17), `r8_faculties` ID (5) and `r9_mined_gold` ID (4) appears once in the inventory column below; the latter nine refine, not add independent constitutional minds. The families are editorial groupings of overlapping operations. Their paths and test owners are anchors, not assertions that every test executes on every turn. Policies, exact consumer symbols and per-responsibility positive/negative oracles stay in [ontology.json](../ontology.json) and its generated atlas.
+
+| Family / declared IDs | Transform and retained distinction | Existing owner and oracle |
+| --- | --- | --- |
+| Orientation — `g_intent`, `g_decompose`, `r8_semantic`, `r9_composition` | Classify subject, language and intent; decompose; derive finite concepts and relations. Interpretation is not authorization. | [Core](../src/core.mjs): `understandIntent`, `decomposeIntent`; [faculties](../src/faculties.mjs): `semanticConcepts`, `deriveConceptRelations`; [E2E](../test/e2e.test.mjs), [composition](../test/compositional-epistemic.test.mjs). |
+| Interaction — `g_affect`, `x_relational`, `r8_social`, `r9_social` | Functional appraisal changes style/attention; explicit stakeholders add review duties, not source credibility or a personal profile. | Core: `appraiseInteraction`, `relationalStyle`; faculties: `inferSocialContext`, `deriveStakeholderQuestions`; [E2E](../test/e2e.test.mjs). |
+| Perception — `r8_media` | Optional PNG/WAV analysis supplies bounded metadata, not object/speech recognition or an embodied subject. | Faculties: `perceiveMedia`; [E2E](../test/e2e.test.mjs). |
+| Evidence — `g_evidence`, `g_revision`, `x_temporal` | Bind attribution, independent source families, contradictions and freshness; derive restricted propositions; revoke or revise by support. Unknown is not false. | Core: `addEvidence`, `assessFreshness`, `retractSourceFamily`, `dialogueCompositionAnswer`; [lineage](../test/k2-lineage.test.mjs), [dialogue](../test/dialogue-knowledge.test.mjs), [propositions](../test/proposition-composition.test.mjs). |
+| Memory — `g_memory`, `x_synaptic` | Support-aware episodes, relevant graph retrieval and selective forgetting; remembering requires its own consent, deletion of a derived memory is not proven erasure of backups. | Core: `recordMemory`, `retrieveGraph`, `forgetMemory`; [memory ranking](../test/memory-ranking.test.mjs), [E2E](../test/e2e.test.mjs). |
+| Integration — `g_reticulum`, `r8_horizon`, `r9_horizon` | Build needs, priority, attention, bounded horizon and proposed checkpoints from the same state; select a local answer/verify/plan or other bounded mode. A due task is not automatic execution. | Core: `integrateCognitiveFrame`, `evaluateCausalLesion`; faculties: `deriveEpistemicHorizon`, `proposeLongHorizon`; [coordination](../test/cognitive-coordination.test.mjs), [E2E](../test/e2e.test.mjs). |
+| Self and control — `g_self`, `g_counterfactual`, `x_causal_control` | Observe scoped state and declared/consumed links; compare same-state lesions; derive a minimum declared policy-weight cover, not measured compute optimum. STRUCTURAL, DECISION and external CONTROL are different. | Core: `deriveSelfLens`, `evaluateCentralCoherence`, `deriveSelfRegulation`, `evaluateCausalLesion`; [admission](../src/decision-control-admission.mjs): `selectCoreControl`; [self](../test/central-self-active-default.test.mjs), [regulation](../test/r11-self-regulation.test.mjs). |
+| Adaptive revision — `r8_procedural`, `r9_adaptation` | Bind caller feedback to prior turn; adjust contextual caution, calibration and reported error; revise checkpoints only with approval. Attributed experience is not verified world learning. | Core: `cognitiveTurn`; faculties: `updateProcedural`, `proceduralCaution`, `reviseLongHorizon`; [reflection](../test/recurrent-reflection.test.mjs), [E2E](../test/e2e.test.mjs). |
+| Access and realization — `g_edu`, `x_dialogic`, `x_value_levels`, `x_cohost` | First-turn dialogue, scoped continuity, honest capability classification and carrier separation. Native participant lease remains unestablished. | Core: `cognitiveTurn`, `goldReality`; [Session Chat](../src/session-chat.mjs), [MCP](../src/server.mjs), [bootstrap](../src/session-bootstrap.mjs); [parity](../test/m1-parity.test.mjs), [handoff](../test/session-handoff.test.mjs). |
+
+**Three self-representations.** Functional state (`self`, psyche and calibration) and `deriveSelfLens` serve the turn; `frontierSelfAnswer` answers bounded subject-specific identity questions. A distinct read-only engineering view (`engineeringSelfModel`, `engineeringForecast`, `engineeringReconcile`) requires local Git source readback, predicts selected same-state lesions and revises a reported hypothesis, not the software or cognitive state. The [documentation route](#consult-the-documentation-from-the-cognitive-core) exposes pinned Markdown without admitting it as evidence; `iKant documentation: model#whole-mind-map-action-observation-and-revision` opens this map's bounded excerpt. Neither introspection nor a source receipt proves consciousness or independently observes the world.
+
+### Feedback paths: what actually returns, and when
+
+| Path | Trigger -> changed object -> later effect | Necessary negative |
+| --- | --- | --- |
+| Within a turn | `deriveReflectiveFrame` / `observeReflectiveAnswer` inspect candidate; `resolveTurnResponse` may make at most one permitted provider repair. `deriveSelfRegulation` records obligations and observations. | Warning reduction alone is not semantic correction; the bounded experimental repair oracle is not general truth. Rejected provider content does not authorize a write. |
+| Between turns | Accepted state feeds next retrieval, relevance, intent and workspace. Request ledger reconciles an already-applied request without a new turn. | Proposed state, missing witness, fork, revocation and durable/ephemeral grants are not interchangeable. |
+| Attributed feedback | Explicit prior turn/request binding updates procedural losses, calibration and prediction error; a matching context may trigger a later counterexample check. | Wrong target or no grant rejects; caller report is not an independent outcome. |
+| Epistemic revision | Precommit -> attributed outcome -> permitted CognitiveDelta -> next choice, tested with `evaluateCognitiveDeltaAblation`; actual `retractSourceFamily` changes supported claims and retires dependent revisions. | Preserve source identity and original forecast; a hypothetical withdrawal in `scopedDialogueDecision` must not revoke live evidence. Loss of support is not proof of falsity. |
+| Long horizon | `proposeLongHorizon` -> explicit checkpoint observation -> `reviseLongHorizon` preview; approved task records may be polled. | Preview is not scheduling or autonomous material execution. |
+| Research recurrence | [Adaptive controller](../scripts/adaptive-recurrent-learning.mjs) compares actual-turn effects, admits qualified contextual trials, retains vetoes and may stop/replan; [F05 replay](../test/f05-longitudinal-lab.test.mjs). | Not the ordinary writer or a general productive learner. A competent fixed policy can win; fresh evidence reopens a scoped stop. |
+
+**Mode and authority matter.** Direct `cognitiveTurn` without profile selection uses LEGACY; `configureQualifiedCognition` sets COMPLETE defaults at qualified entry points (including verified bootstrap and server stdio/http), with revision/utility enabled and strategy review SHADOW unless overridden. Composition and acquisition have their own conditions; acquiring dialogue knowledge requires explicit remembering. ADAPTIVE may omit an optional observer on uncomplicated explanations, never a mandatory need. SelfLens default SHADOW observes read-only; CANARY needs exact operator trust and scoped authorization; OFF rolls back to baseline. [Control tests](../test/decision-control-contract.test.mjs) and [qualified recurrence](../test/adaptive-recurrent-learning.test.mjs) distinguish the paths.
+
+The provider candidate is not the final answer authority; `verifyLocalTurnReceipt` and preflight guard acceptance, `StateVault` realizes state, and the postcommit projection may still fail. The optional [signed operator/witness route](LOCAL_GOVERNANCE_TRUST_BOUNDARY.md) adds separately enrolled checks in `governed-session.mjs` / `witness-fence.mjs`, not ordinary session semantics. [Diary/backlog](../src/cognitive-backlog.mjs) and [OneShell](../src/oneshell.mjs) observe/project; the diary is not a second learner. External identity, ingress, provider and display adapters remain outside the cognitive state transition; see [software anatomy](MCP_FIRST_DEVELOPER.md#software-anatomy) for all 21 source modules.
+
+### Sufficiency of the representation
+
+The ROA manuscript *Sufficienza informativa e controllo epistemico nelle trasformazioni assistite da intelligenza artificiale*, §§2–3, 5 and 8, motivates this projection, not a new runtime topology. Contract (scope, question, version, horizon), trace (attribution, transformations, state) and rules (admission, grants, residual obligations) are logical distinctions, not extra stores. A summary is adequate only for declared observations Q and continuations W: states it merges must agree on every selected observation after every selected permitted continuation, including whether the continuation is available. Finite checks do not prove all continuations or empirical adequacy.
+
+**Minimal discriminators:** same answer with different source family -> revoke that family; same answer with/without an approved write -> reconcile or restart; same answer with different feedback history -> recheck a matching context; same candidate with different grants -> test admission; same declared graph with a removed functional consumer -> compare state, output and proof. A state digest, output text or number of faculties alone is not sufficient. Compare exact state/result/receipt, support and grant outcomes; use paired controls and a strong simpler comparator. The manuscript reports a finite evidence model with 4, 21 and 27 observational classes at horizons 0, 1 and 2; 39 state-pair distinctions still disappear at horizon two in its separate machine campaign. Its historical arithmetic task yields 40/40 for full, ablated and elementary implementations (no LLM); CORA lexical YAML classification yields 42/72 versus a structured parser's 72/72. These are adverse evidence about necessity and scope, not current runtime measurements or independent replications. See [scientific record](DEVELOPMENT_TRAJECTORY.md) and [research obligations](../archive/research/README.md#reopening-rules). CORA checks engineering transformations outside the turn. Independent utility, transfer, subjective experience and global convergence remain open.
+
+### Predictive readback
+
+Predict the observations before opening the key. These synthetic cases have an author-designed, prospectively frozen key, not a blinded human/AI trial. The [native reader-prediction oracle](../test/repository-simplification-contract.test.mjs) executes them against the core and writer. Where used, the provider is a deterministic fixture, not a live LLM. A rejected operation is distinct from a negative fact.
+
+**Fixed exercise scope.** P01–P04 use fresh attributed document bytes: the support-family summary counts distinct fingerprints and aliases separately; any recorded opposition marks the claim contested, and withdrawing only that opposition restores attributed support if support survives. P05–P06 use direct LEGACY turns with one fresh, unopposed support, a sealed forecast, a distinct attributed mismatch and the exact claim text: the applied delta selects verification rather than the otherwise available answer; withdrawal of its outcome family retires the dependent delta. P07–P08 use qualified COMPLETE with SHADOW focus, no provider and two negative feedbacks in one finite `EXPLAIN:COST` context: an attributed recheck is consumed only in the matching context, absent under the learning lesion. P09–P12 use an injected answer, separate principals, the same SQLite file and a session-local request ledger: both grants permit persistence, fresh durable readback can reconcile, and only an identical payload may replay without a new turn. These are bounded rules of the existing implementation, not general semantic equivalence or learning guarantees.
+
+| Case | Situation and continuation | Predict |
+| --- | --- | --- |
+| P01 | Two copies of an inspection document support a claim. | Families / aliases / externally verified count. |
+| P02 | Two different attributed documents support the claim. | Same three counts. |
+| P03 | Add a distinct contrary inspection report. | Claim status. |
+| P04 | Withdraw only the contrary report from P03. | Status / externally verified count. |
+| P05 | Commit a delivery prediction; reconcile a distinct later non-delivery report; apply the claim-bound delta. Ask about the same claim. | Decision with delta / same-state lesion. |
+| P06 | Withdraw the outcome source from P05, keeping initial support. | Delta status / decision effect remains / support count. |
+| P07 | Two bound negative feedback events on budget explanations precede a new price explanation in that context. | Later recurrent review / same-state learning lesion. |
+| P08 | Give feedback with a stale turn identifier. | Rejection / input state changes? |
+| P09 | Request durable persistence in SQLite without the operator grant. | Rejection / state sequence. |
+| P10 | Repeat the request in a separately authorized scope, with both persistence grants. Reopen SQLite. | Persistence / reconciliation. |
+| P11 | Repeat P10's identical ID and payload. | Replay status / applied turns. |
+| P12 | Reuse that ID with different text. | Rejection / applied turns. |
+
+<details>
+<summary>Expected observations and why</summary>
+
+The key specifies finite observations, not universal answers for all paraphrases, profiles or environments.
+
+| Case | Expected observation | Necessary distinction |
+| --- | --- | --- |
+| P01 | `1/2/0` | Aliases do not create new source families. |
+| P02 | `2/2/0` | Distinct content does not authenticate either issuer. |
+| P03 | `CONTESTED` | Contrary evidence cannot disappear into the number of supports. |
+| P04 | `SUPPORTED_SOURCE_ATTRIBUTED/0` | Revocation removes support or opposition, not world truth. |
+| P05 | `VERIFY/ANSWER` | A matching applied delta can change a later choice without neural retraining. |
+| P06 | `REVERTED/false/1` | Outcome provenance is a dependency outside the claim support list. |
+| P07 | `ATTRIBUTED_CONTEXT_RECHECK/NONE` | Contextual loss and its consumer matter; attribution is not external validation. |
+| P08 | `REJECTED/UNCHANGED` | Feedback must bind to the previous turn. |
+| P09 | `REJECTED/0` | A database and user request are not an operator grant. |
+| P10 | `SQLITE_READBACK/APPLIED` | Observed persistence and fresh readback differ from answer text. |
+| P11 | `ALREADY_APPLIED/1` | The request ledger prevents a second effect. |
+| P12 | `REJECTED/1` | Same ID alone is insufficient: payload binding matters. |
+
+</details>
+
+**External reader gate (not performed):** assign independent readers unfamiliar with the code to the previous README or the progressive view; hide the key, counterbalance equivalent case forms, equalize budget and score exact observations including critical false promotions of truth, permission or persistence. Proposed pilot: at least 90% correct, zero critical false promotions and no loss on a case family; record time and clarification requests. Freeze unseen cases and rubric before recruiting. A tie or a simpler equally predictive view at lower cost defeats a necessity claim. A passing native test does not prove reader understanding, general cognition or comparative utility.
+
+### Programme alignment
+
+[AOSP programme](https://github.com/Luke883i/academics/blob/84909bc4369019f431dde5ccb98436a96c53d9dd/README.md#programme-structure): academics coordinates; ROA supplies theoretical questions; iKant-EDU is the experimental cognitive realization; CORA is the engineering-assurance method and optional CLI. The [programme registry](https://github.com/Luke883i/academics/blob/84909bc4369019f431dde5ccb98436a96c53d9dd/PROGRAMME.json) retains the historical `iKant_EDU` track, while the public map names `iKant-EDU`: distinct repository identities. Membership does not imply formal derivation, common runtime, empirical validation, certification or release.
+
+| Conceptual role | iKant realization and limit |
+| --- | --- |
+| [ROA sufficiency](https://github.com/Luke883i/ROA/blob/6bae810b113d50d2dbebae3d0233b56ac2687846/README.md#scientific-proposition-sufficiency-for-decisions-and-revisions) (RLA/CRC) | Query and continuation contracts delimit what a view preserves. Finite, partial observation is not a universal decider. |
+| [ROA claim admissibility](https://github.com/Luke883i/ROA/blob/6bae810b113d50d2dbebae3d0233b56ac2687846/Operation/corpus/text/iv-computational-semantics-of-claim-admissibility.md) (ECU/ECNN as organizing concepts) | Attribution, scoped candidate evaluation and response/verification/refusal have local consumers; permission and execution remain separate. Not every ROA type, residual-debt vector or action certificate is implemented in iKant. |
+| [ROA access contract](https://github.com/Luke883i/ROA/blob/6bae810b113d50d2dbebae3d0233b56ac2687846/IKANT_ROA_ACCESS_CONTRACT.md) | Its exact acceptance and artifact readback govern ROA's own hosted study route, not EDU first-turn or StateVault. No shared admission owner or imported consent. |
+| [CORA convergence](https://github.com/Luke883i/cora/blob/6e22d7d0f75829d4fceed442416cd2bf532f22b5/docs/CONVERGENT_ASSURANCE.md) | Source, target-native and external evidence qualify engineering changes outside cognitive execution. A witness not invalidated by a source change still requires revalidation; neither candidate imports nor finite modeled masks establish runtime reachability. |
+
+The [CORA adoption contract](https://github.com/Luke883i/cora/blob/6e22d7d0f75829d4fceed442416cd2bf532f22b5/docs/AGENT_ADOPTION.md) separates method, runner, review and release. Its [claim ledger](https://github.com/Luke883i/cora/blob/6e22d7d0f75829d4fceed442416cd2bf532f22b5/research/decision-ready-assurance/CLAIM_LEDGER.json) records a 16/16 decision tie with a strong checklist (C04/C12), 44 modeled briefings and zero human participants (C05/C10), not demonstrated reader understanding. Likewise iKant's finite local proofs do not establish incremental cognitive benefit. The strong primary comparator is the same identified LLM with competent conventional retrieval, state and controls at equal budget, not an isolated LLM alone. These links align concepts and provenance, not runtime authority. Local constitution, writer, oracles and external gates remain authoritative.
+
+
 ## Business-facing interpretation
 
 - **Evidence and memory:** keep source family, provenance, freshness and
@@ -93,20 +201,26 @@ The [root's five-step map](../README.md#how-ikant-changes-a-later-choice) is a s
 
 ### Engineering component and trust view
 
-**Figure 2 — functional data flow.** Text alternative and reading order: an authorized Host supplies a request and untrusted data; the existing Node core evaluates intent, evidence, contradictions, allowed memory and constraints; the optional language provider offers candidate language; the existing core makes the scoped admission decision; `StateVault` handles authorized writes and the turn emits a receipt. Diagram arrows do not authorize deployment, data export or an additional writer.
+**Figure 2 — functional data flow.** Text alternative and reading order: an authorized Host supplies a request, grants and attributed data. Within the existing Node core, orientation, evidence/memory and functional self-regulation supply a bounded policy, not external authorization. The local or optional provider candidate passes bounded checks; one conditional repair may be attempted. The core returns result, proposed state and receipt; the transport verifies and preflights them before the single writer can commit. Postcommit verification precedes projection; rejection or uncertain delivery has its own diagnostic/reconciliation path. Later attributed events can alter the next transition. The read-only diary is not a learner. Arrows are conditional logical dependencies, not a proof of execution or a grant.
 
 ```mermaid
 flowchart TD
-    H["Host: request, grants and attributed data"] --> C["Node cognitive core"]
-    S["Permitted state"] --> C
-    C --> V["Intent, provenance, conflicts, revision conditions"]
-    V --> L["Optional language provider"] --> A["Candidate text"]
-    A --> J["Local admission in core"]
-    V --> J
-    J --> O["Response, verification or refusal"]
-    J --> W["StateVault: sole authorized writer"]
+    H["Host: request, grants, attributed event"] --> F["Intent / perception / composition"]
+    S["Scoped state: sources, episodes, self, losses"] --> F
+    F --> C["Integration: needs, attention, horizon, policy"]
+    S --> M["SelfLens / same-state lesions"] --> C
+    C --> L["Optional provider"] --> V["Admission / response observation"]
+    C --> V
+    V -. "one permitted repair" .-> L
+    V --> P["Result + proposed state + core receipt"]
+    P --> J{"Transport receipt / preflight / grants"}
+    J -->|accepted| W["StateVault: sole writer role"]
+    J -->|rejected| D["Diagnostic: no accepted write"]
     W --> S
-    J --> R["Scoped local receipt"]
+    W --> R["Postcommit verification / original projection"]
+    R -. "read-only" .-> B["Diary / backlog"]
+    R -. "caller feedback / attributed outcome" .-> H
+    W -. "ambiguous delivery" .-> K["Reconcile by scope and request"]
 ```
 
 These are logical architecture views, **not** an executable sequence diagram or proof every route invokes the provider. The Host, core and provider have separate authorities. The core cannot reveal hidden model representations.
