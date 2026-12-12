@@ -20,7 +20,7 @@ const gitBlob=bytes=>{const b=Buffer.isBuffer(bytes)?bytes:Buffer.from(bytes);re
 // This is source integrity, not behavioral proof or human approval.
 const ENGINEERING_BASE='1ece6d3147c53e83e62b5e3df3d4cb603597f0b6';
 const ENGINEERING_TREE='37f1477f650a752537df4c1fdebb8176cd6e3971';
-const ENGINEERING_SCOPE=[".github/workflows/compositional-epistemic.yml",".github/workflows/recurrent-integral.yml","AGENTS.md","README.md","archive/legacy/research/apply-to-pinned-repo.py","archive/legacy/research/r11-stress.mjs","archive/legacy/research/recurrent-coordination-evaluation.mjs","archive/legacy/research/semantic-adversarial-campaign.mjs","archive/legacy/research/v4-stress-repro.mjs","archive/research/README.md","archive/research/frozen-obligations.json","archive/research/sources.json","assets/ikant-cognitive-gateway/SKILL.md","assets/ikant-cognitive-gateway/plugin.json","contracts/canonical-roadmap.json","contracts/central-self-production-admission.json","contracts/cognitive-control-development.json","contracts/decision-control-admission.json","contracts/documentation-reader-dod.json","docs/CENTRAL_SELF_INTEGRATION.md","docs/DEVELOPMENT_TRAJECTORY.md","docs/DOCUMENTATION_REGISTER.md","docs/INDEX.md","docs/INDUSTRIAL_ASSURANCE.md","docs/K1_ASSURANCE.md","docs/K4_CHATGPT_PLUGIN_PROJECT_PARITY.md","docs/MCP_FIRST_DEVELOPER.md","docs/REPOSITORY_SIMPLIFICATION.md","docs/ROADMAP.md","integrations/ikant-cognitive-gateway/plugin.json","integrations/ikant-cognitive-gateway/skills/ikant-cognitive-gateway/SKILL.md","package.json","research/compositional-epistemic-oracle.mjs","research/compositional-epistemic.mjs","scripts/apply-to-pinned-repo.py","scripts/architecture-census.mjs","scripts/canonical-roadmap-mutants.mjs","scripts/decision-control-contract-check.mjs","scripts/prepare-ikant-plugin.mjs","scripts/r11-stress.mjs","scripts/readme-reticular-mutants.py","scripts/recurrent-coordination-evaluation.mjs","scripts/recurrent-integral-completion.mjs","scripts/roadmap-alignment.mjs","scripts/semantic-adversarial-campaign.mjs","scripts/v4-stress-repro.mjs","test/adaptive-strategy.test.mjs","test/adaptive-utility-measurement.test.mjs","test/canonical-roadmap.test.mjs","test/central-self-contract.test.mjs","test/central-self-handoff-coherence.test.mjs","test/compositional-epistemic.test.mjs","test/counterfactual-epistemic-revision-seed.test.mjs","test/decision-control-contract.test.mjs","test/dialogue-composition-adoption.test.mjs","test/documentation-reader-dod.test.mjs","test/documentation-reticulum.test.mjs","test/f05-longitudinal-lab.test.mjs","test/fixtures/compositional-epistemic/compositional-epistemic-oracle.mjs","test/fixtures/compositional-epistemic/compositional-epistemic.mjs","test/functional-access.test.mjs","test/k4-plugin-project-shared-ux.test.mjs","test/prepare-ikant-plugin.test.mjs","test/repository-simplification-contract.test.mjs","test/roadmap-alignment.test.mjs","test/roadmap-continuation.test.mjs","test/semantic-offline.test.mjs","test/surface-unification.test.mjs","test/v5-prompt-mutant-sensitivity.test.mjs","test/w2-bounded-fallback.test.mjs"];
+const ENGINEERING_SCOPE=[".github/workflows/compositional-epistemic.yml",".github/workflows/recurrent-integral.yml","AGENTS.md","README.md","archive/legacy/research/apply-to-pinned-repo.py","archive/legacy/research/r11-stress.mjs","archive/legacy/research/recurrent-coordination-evaluation.mjs","archive/legacy/research/semantic-adversarial-campaign.mjs","archive/legacy/research/v4-stress-repro.mjs","archive/research/README.md","archive/research/frozen-obligations.json","archive/research/sources.json","assets/ikant-cognitive-gateway/SKILL.md","assets/ikant-cognitive-gateway/plugin.json","contracts/canonical-roadmap.json","contracts/central-self-production-admission.json","contracts/cognitive-control-development.json","contracts/decision-control-admission.json","contracts/documentation-reader-dod.json","docs/CENTRAL_SELF_INTEGRATION.md","docs/COGNITIVE_RESPONSIBILITIES.md","docs/DEVELOPMENT_TRAJECTORY.md","docs/DOCUMENTATION_REGISTER.md","docs/INDEX.md","docs/INDUSTRIAL_ASSURANCE.md","docs/K1_ASSURANCE.md","docs/K4_CHATGPT_PLUGIN_PROJECT_PARITY.md","docs/MCP_FIRST_DEVELOPER.md","docs/REPOSITORY_SIMPLIFICATION.md","docs/ROADMAP.md","integrations/ikant-cognitive-gateway/plugin.json","integrations/ikant-cognitive-gateway/skills/ikant-cognitive-gateway/SKILL.md","package.json","research/compositional-epistemic-oracle.mjs","research/compositional-epistemic.mjs","scripts/apply-to-pinned-repo.py","scripts/architecture-census.mjs","scripts/canonical-roadmap-mutants.mjs","scripts/decision-control-contract-check.mjs","scripts/prepare-ikant-plugin.mjs","scripts/r11-stress.mjs","scripts/readme-reticular-mutants.py","scripts/recurrent-coordination-evaluation.mjs","scripts/recurrent-integral-completion.mjs","scripts/roadmap-alignment.mjs","scripts/semantic-adversarial-campaign.mjs","scripts/v4-stress-repro.mjs","test/adaptive-strategy.test.mjs","test/adaptive-utility-measurement.test.mjs","test/canonical-roadmap.test.mjs","test/central-self-contract.test.mjs","test/central-self-handoff-coherence.test.mjs","test/compositional-epistemic.test.mjs","test/counterfactual-epistemic-revision-seed.test.mjs","test/decision-control-contract.test.mjs","test/dialogue-composition-adoption.test.mjs","test/documentation-reader-dod.test.mjs","test/documentation-reticulum.test.mjs","test/f05-longitudinal-lab.test.mjs","test/fixtures/compositional-epistemic/compositional-epistemic-oracle.mjs","test/fixtures/compositional-epistemic/compositional-epistemic.mjs","test/functional-access.test.mjs","test/k4-plugin-project-shared-ux.test.mjs","test/prepare-ikant-plugin.test.mjs","test/repository-simplification-contract.test.mjs","test/roadmap-alignment.test.mjs","test/roadmap-continuation.test.mjs","test/semantic-offline.test.mjs","test/surface-unification.test.mjs","test/v5-prompt-mutant-sensitivity.test.mjs","test/w2-bounded-fallback.test.mjs"];
 const ENGINEERING_GENERATED=['contracts/roadmap-reconciliation.json','contracts/architecture-census-receipt.json'];
 // Historical tools remain executable at the new location. Only relative-root
 // changes are allowed; neither the experiment nor its historical pin is erased.
@@ -1942,5 +1942,89 @@ test('Engineering measured anatomy covers the complete pinned tree and distribut
    ['docs/MCP_FIRST_DEVELOPER.md',s=>s.replace(/\d+ source files \(\d+\.\d{3} kB uncompressed\)/,'999 source files (0.001 kB uncompressed)'),/ANATOMY_K1_PERIMETER/]
   ]){const file=join(root,path),original=readFileSync(file,'utf8'),mutated=change(original);assert.notEqual(mutated,original);try{writeFileSync(file,mutated);assert.throws(()=>verifyMeasuredAnatomy(root),error);}finally{writeFileSync(file,original);}}
   assert.deepEqual(verifyMeasuredAnatomy(root),observed);
+ });
+});
+
+// A historical scientific account must not confuse a merged implementation,
+// a locally replayed counterfactual, and independent cognitive acceptance.
+function verifyScientificRecord(root=ROOT){
+ const git=(...args)=>engineeringGitAt(root,...args);
+ const reference='0cb45f518cafa2d3901d8092757008d74600c268';
+ git('merge-base','--is-ancestor',reference,'HEAD');
+ const intro=readFileSync(join(root,'README.md'),'utf8'),history=readFileSync(join(root,'docs/DEVELOPMENT_TRAJECTORY.md'),'utf8');
+ const section=intro.split('## Scientific record and convergence\n')[1]?.split('\n## ')[0]??'';
+ const prs=[...git('log','--first-parent','--format=%s',reference).matchAll(/^Merge pull request #(\d+) /gm)].map(m=>Number(m[1]));
+ assert.equal(new Set(prs).size,prs.length,'SCIENCE_PR_DUPLICATE');
+ const max=Math.max(...prs),missing=Array.from({length:max},(_,i)=>i+1).filter(n=>!prs.includes(n));
+ const commits=Number(git('rev-list','--count',reference));
+ const number=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,',');
+ const words=['zero','one','two','three','four','five','six','seven','eight','nine'];
+ assert.ok(section.includes(`through PR${max}: ${prs.length} merged PRs, ${words[missing.length]} unmerged, ${number(commits)} reachable commits.`),'SCIENCE_HISTORY_COUNTS');
+ assert.ok(history.includes(`The seven unmerged PRs are ${missing.slice(0,-1).join(', ')} and ${missing.at(-1)}.`),'SCIENCE_HISTORY_OMISSION');
+ const original=JSON.parse(git('show',reference+':archive/research/frozen-obligations.json')).f05_development_stop;
+ const now=JSON.parse(readFileSync(join(root,'contracts/roadmap-reconciliation.json'),'utf8')).f05_development_stop;
+ assert.deepEqual(now,original,'SCIENCE_HISTORICAL_WITNESS');
+ const b=original.baseline;
+ assert.ok(section.includes(`F05 replay: ${b.pairs} matched pairs, ${b.turns} local turns, ${b.exact_answers} identical answers, ${b.required_proofs_lost_if_disabled} required proof losses under ablation, ${b.state_matches} state matches.`),'SCIENCE_CAUSAL_COUNTEREXAMPLE');
+ assert.ok(section.includes('local = scoped oracle closure; intermediate = preserved consumers and inherited duties; global = independent product acceptance AND all required gates.'),'SCIENCE_AND_SCOPE');
+ assert.ok(section.includes('Missing evidence blocks closure; the observer cannot guarantee success, truth or termination.'),'SCIENCE_OBSERVER_BOUNDARY');
+ assert.ok(section.includes('F05/F06 remain open')&&history.includes('I07 remains OPEN_REFUTED_CURRENT_SCOPE')&&history.includes('C08/A08 remain open')&&history.includes('A03/A07/A09/S08 remain open or partial'),'SCIENCE_OPEN_GATES');
+ assert.ok(section.includes('COMPLETE 3/6, adaptive 5/6, competent fixed policy 6/6 criteria; fresh evidence reopened the stop.')&&history.includes('COMPLETE met 3/6 criteria, the adaptive arm 5/6 and the fixed policy 6/6')&&history.includes('fresh evidence forced REPLAN'),'SCIENCE_NEGATIVE_COMPARATOR');
+ assert.ok(history.includes('K1.REVIEW is the first global open gate')&&history.includes('not omniscience, independent scientific judgment, guaranteed termination or automatic global convergence'),'SCIENCE_EXTERNAL_BOUNDARY');
+ return {commits,merged:prs.length,unmerged:missing.length,pairs:b.pairs,proofLosses:b.required_proofs_lost_if_disabled};
+}
+test('Engineering scientific record preserves historical negative results and noncompensating observer limits',()=>{
+ const observed=verifyScientificRecord();
+ withIsolatedEngineeringWorktree(root=>{
+  const mutations=[
+   ['README.md','125 merged PRs','132 merged PRs',/SCIENCE_HISTORY_COUNTS/],
+   ['README.md','32 required proof losses','0 required proof losses',/SCIENCE_CAUSAL_COUNTEREXAMPLE/],
+   ['README.md','independent product acceptance AND all required gates','independent product acceptance OR required gates',/SCIENCE_AND_SCOPE/],
+   ['README.md','the observer cannot guarantee success, truth or termination','the observer guarantees success, truth and termination',/SCIENCE_OBSERVER_BOUNDARY/],
+   ['docs/DEVELOPMENT_TRAJECTORY.md','I07 remains OPEN_REFUTED_CURRENT_SCOPE','I07 has passed',/SCIENCE_OPEN_GATES/],
+   ['docs/DEVELOPMENT_TRAJECTORY.md','the fixed policy 6/6','the fixed policy 0/6',/SCIENCE_NEGATIVE_COMPARATOR/],
+   ['README.md','competent fixed policy 6/6','competent fixed policy 0/6',/SCIENCE_NEGATIVE_COMPARATOR/]
+  ];
+  for(const [path,from,to,error] of mutations){const file=join(root,path),source=readFileSync(file,'utf8');assert.equal(source.split(from).length,2,path+':'+from);try{writeFileSync(file,source.replace(from,to));assert.throws(()=>verifyScientificRecord(root),error);}finally{writeFileSync(file,source);}}
+  assert.deepEqual(verifyScientificRecord(root),observed);
+ });
+});
+
+// A reader-facing identity is a derived description, not a second constitution.
+function verifyFormalIdentity(root=ROOT){
+ const text=p=>readFileSync(join(root,p),'utf8'),o=JSON.parse(text('ontology.json'));
+ const intro=text('README.md').split('## Product, software, repository\n')[1]?.split('\n## ')[0]??'';
+ const model=text('docs/COGNITIVE_RESPONSIBILITIES.md').split('## Formal identity and instance boundaries\n')[1]?.split('\n## ')[0]??'';
+ const required=o.gold.filter(x=>x.policy==='REQUIRED_DESIGN').length,bounded=o.gold.filter(x=>x.policy==='REQUIRED_BOUNDED').length,parked=o.gold.filter(x=>x.policy.startsWith('PARKED_')).length;
+ assert.equal(required+bounded+parked,o.gold.length,'IDENTITY_POLICY_PARTITION');
+ assert.ok(model.includes(`${o.gold.length} constitutional responsibilities include ${required} required-design, ${bounded} required-bounded and ${parked} parked policies`),'IDENTITY_POLICY_SCOPE');
+ assert.ok(o.identity==='iKant'&&o.llm_is_identity===false&&o.one_writer===true&&o.persistence_opt_in===true&&o.authority===0&&o.phenomenology==='UNKNOWN','IDENTITY_CONSTITUTION');
+ assert.ok(o.first_message_is_turn&&!o.requires_acceptance&&!o.requires_selection&&model.includes('without a prior acceptance or selection screen'),'IDENTITY_FIRST_TURN');
+ assert.ok(intro.includes('**Product**')&&intro.includes('answer, verification request or refusal')&&intro.includes('Utility needs independent evaluation.')&&intro.includes('**Software**')&&intro.includes(`${o.gold.length} functional responsibilities, one StateVault writer`)&&intro.includes('**Repository**')&&intro.includes('not its live state'),'IDENTITY_THREE_OBJECTS');
+ assert.ok(intro.includes('phenomenology is '+o.phenomenology)&&intro.includes('material authority is zero')&&intro.includes('not model, Host or interface'),'IDENTITY_ROOT_BOUNDARY');
+ assert.ok(model.includes('Phenomenology remains `'+o.phenomenology+'`')&&model.includes('`llm_is_identity='+o.llm_is_identity+'`')&&model.includes('`authority='+o.authority+'`, one writer, opt-in persistence, separate grants'),'IDENTITY_AUTHORITY');
+ assert.ok(model.includes('`I = (C, T, S, G, L, X)`')&&model.includes('partial, configuration-dependent relation')&&model.includes('A state proposal is not a commit.')&&model.includes('A shared prompt, name, model or copied diary is not proof of instance continuity.'),'IDENTITY_TRANSITION');
+ assert.ok(model.includes('Source attribution and local admission are distinct from externally authenticated truth.')&&model.includes('qualified recurrence is research, not a general productive-learning claim.')&&model.includes('not parts of its cognitive subject or additional runtime authorities.'),'IDENTITY_EVIDENCE');
+ for(const [doc,link] of [[intro,'docs/COGNITIVE_RESPONSIBILITIES.md#formal-identity-and-instance-boundaries'],[model,'../README.md#product-software-repository'],[model,'MCP_FIRST_DEVELOPER.md#software-anatomy'],[model,'../ontology.json'],[model,'../src/core.mjs'],[model,'../src/store.mjs'],[model,'../test/e2e.test.mjs'],[model,'../test/session-transaction-recovery.test.mjs'],[model,'DEVELOPMENT_TRAJECTORY.md']])assert.ok(doc.includes(']('+link+')'),'IDENTITY_NAVIGATION:'+link);
+ assert.ok(text('src/core.mjs').includes('export async function cognitiveTurn(')&&text('src/store.mjs').includes('export class StateVault'),'IDENTITY_IMPLEMENTATION');
+ return {responsibilities:o.gold.length,required,bounded,parked,authority:o.authority,phenomenology:o.phenomenology};
+}
+test('Engineering formal identity preserves product/software/repository and constitutional boundaries',()=>{
+ const observed=verifyFormalIdentity();
+ withIsolatedEngineeringWorktree(root=>{
+  const model='docs/COGNITIVE_RESPONSIBILITIES.md';
+  const lesions=[
+   ['README.md','not its live state','and its live state',/IDENTITY_THREE_OBJECTS/],
+   ['README.md','phenomenology is UNKNOWN','phenomenology is established',/IDENTITY_ROOT_BOUNDARY/],
+   [model,'5 parked policies','5 admitted policies',/IDENTITY_POLICY_SCOPE/],
+   [model,'`llm_is_identity=false`','`llm_is_identity=true`',/IDENTITY_AUTHORITY/],
+   [model,'A state proposal is not a commit.','A state proposal is a commit.',/IDENTITY_TRANSITION/],
+   [model,'is not proof of instance continuity.','is proof of instance continuity.',/IDENTITY_TRANSITION/],
+   [model,'qualified recurrence is research, not a general productive-learning claim.','qualified recurrence proves general learning.',/IDENTITY_EVIDENCE/],
+   [model,'[transaction recovery](../test/session-transaction-recovery.test.mjs)','[transaction recovery](../test/absent.test.mjs)',/IDENTITY_NAVIGATION/]
+  ];
+  for(const [path,from,to,error] of lesions){const file=join(root,path),source=readFileSync(file,'utf8');assert.equal(source.split(from).length,2,path+':'+from);try{writeFileSync(file,source.replace(from,to));assert.throws(()=>verifyFormalIdentity(root),error);}finally{writeFileSync(file,source);}}
+  const path=join(root,model),source=readFileSync(path,'utf8');try{writeFileSync(path,source+'\n');assert.deepEqual(verifyFormalIdentity(root),observed);}finally{writeFileSync(path,source);}
+  assert.deepEqual(verifyFormalIdentity(root),observed);
  });
 });

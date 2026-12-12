@@ -1,14 +1,14 @@
 {
   "schema": "ikant-roadmap-reconciliation/1",
-  "base_head": "1ece6d3147c53e83e62b5e3df3d4cb603597f0b6",
-  "benchmark_blob": "1b85f2084a78ff4e7caa8848ac7d75aa8e521314",
+  "base_head": "0cb45f518cafa2d3901d8092757008d74600c268",
+  "benchmark_blob": "7fb4db69e03fce5749ff1e3f48fc9a3d94bc8a5f",
   "candidate_blob": "7fb4db69e03fce5749ff1e3f48fc9a3d94bc8a5f",
   "source_status": "SESSION_PROPOSAL_REPORTED",
-  "origin": "Operator requested operationally sufficient product, software and repository, preserving evidence and delivering one qualified PR; lab 4 groups that work into three canonical objectives. Operator then requested a quantified anatomy of the preserved repository, software and product, with all native checks restored.",
+  "origin": "Authorized scientific and formal identity review after PR132, within PR133; no independent approval.",
   "authority": "PROPOSAL_ONLY_NO_APPROVAL",
   "relay": "REQUIRED_NOT_ATTESTED",
-  "selected": "ENGINEERING",
-  "next_action": "Qualify the pinned anatomical inventory and the repaired R10 physical source campaign on the exact PR head; preserve all remaining independent gates.",
+  "selected": "ENGINEERING: reconcile scientific record and formal identity at existing documentary owners",
+  "next_action": "Qualify exact-head CI and independent reader understanding before closing the engineering slice; preserve scientific and external obligations.",
   "session": {
     "global": [
       {
@@ -43,55 +43,42 @@
       },
       {
         "id": "TYPED_AND",
-        "closure": "Preserve all inherited noncompensable obligations; no promotion."
+        "closure": "Preserve noncompensable source, target and external obligations; a local stop does not prove general convergence."
+      },
+      {
+        "id": "SCIENTIFIC_RECORD",
+        "scope": "Historical source, bounded local replay and formal identity; no external value or new constitution",
+        "owner": "README.md, docs/COGNITIVE_RESPONSIBILITIES.md and docs/DEVELOPMENT_TRAJECTORY.md",
+        "status": "PASS_SCOPED",
+        "oracles": "Historical counts, F05 witness, negative comparator, observer boundary and formal identity mutation tests",
+        "rollback": "Revert documentary successor and its source receipts"
       }
     ],
     "local": [
       {
         "id": "ENGINEERING",
-        "title": "Operational sufficiency of product, software and repository",
-        "needs": [],
         "status": "OPEN",
-        "covers": [
-          "F00",
-          "F01",
-          "F02",
-          "F03",
-          "F04",
-          "F05",
-          "F06",
-          "K0"
-        ],
-        "exit": "Preserve qualified behavior and historical obligations; justify active objects, root, owners, documentation and maintenance paths."
+        "needs": [],
+        "scope": "Formal product, software, repository and ontological identity; preserve scientific record and executable constitution",
+        "owner": "Existing README, cognitive responsibilities, trajectory, canonical roadmap and source owners",
+        "oracles": "Native reader and history tests, constitutional boundary lesions, exact-head CI",
+        "rollback": "Revert the semantic documentation change, restore exact prior pin and regenerate source receipts"
       },
       {
         "id": "VERIFY",
-        "title": "Reproducible successor and independent review",
+        "status": "OPEN",
         "needs": [
           "ENGINEERING"
         ],
-        "status": "OPEN",
-        "covers": [
-          "F07",
-          "K1",
-          "K2",
-          "K5"
-        ],
-        "exit": "Run native full and negative oracles, exact-head CI and rollback; independent review and benefit remain separate external gates."
+        "scope": "Exact successor CI and independent evidence, not self-certification"
       },
       {
         "id": "OPERATE",
-        "title": "Authorized product operation and delivery",
+        "status": "BLOCKED_EXTERNAL",
         "needs": [
           "VERIFY"
         ],
-        "status": "BLOCKED_EXTERNAL",
-        "covers": [
-          "F08",
-          "K3",
-          "K4"
-        ],
-        "exit": "Only separately authorized deployment, real identity and delivery, independent acceptance and ongoing maintenance."
+        "scope": "No deployment or merge authority"
       }
     ]
   },
@@ -197,11 +184,19 @@
         ]
       },
       {
+        "id": "REPO_ONLY:RETICULUM:HISTORICAL_F_PHASES",
+        "fields": []
+      },
+      {
         "id": "REPO_ONLY:RETICULUM:LOCAL_DEFERRED",
         "fields": []
       },
       {
         "id": "REPO_ONLY:RETICULUM:OPERATIONAL_ENTRY",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:RETICULUM:SCIENTIFIC_RECORD",
         "fields": []
       },
       {
@@ -216,52 +211,34 @@
         ]
       },
       {
-        "id": "SESSION_ONLY:LOCAL:ENGINEERING",
-        "fields": []
+        "id": "DIFF:LOCAL:ENGINEERING",
+        "fields": [
+          "covers",
+          "exit",
+          "oracles",
+          "owner",
+          "rollback",
+          "scope",
+          "title"
+        ]
       },
       {
-        "id": "REPO_ONLY:LOCAL:F00",
-        "fields": []
+        "id": "DIFF:LOCAL:OPERATE",
+        "fields": [
+          "covers",
+          "exit",
+          "scope",
+          "title"
+        ]
       },
       {
-        "id": "REPO_ONLY:LOCAL:F01",
-        "fields": []
-      },
-      {
-        "id": "REPO_ONLY:LOCAL:F02",
-        "fields": []
-      },
-      {
-        "id": "REPO_ONLY:LOCAL:F03",
-        "fields": []
-      },
-      {
-        "id": "REPO_ONLY:LOCAL:F04",
-        "fields": []
-      },
-      {
-        "id": "REPO_ONLY:LOCAL:F05",
-        "fields": []
-      },
-      {
-        "id": "REPO_ONLY:LOCAL:F06",
-        "fields": []
-      },
-      {
-        "id": "REPO_ONLY:LOCAL:F07",
-        "fields": []
-      },
-      {
-        "id": "REPO_ONLY:LOCAL:F08",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:LOCAL:OPERATE",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:LOCAL:VERIFY",
-        "fields": []
+        "id": "DIFF:LOCAL:VERIFY",
+        "fields": [
+          "covers",
+          "exit",
+          "scope",
+          "title"
+        ]
       }
     ],
     "candidate_gaps": [
@@ -377,6 +354,10 @@
         "fields": []
       },
       {
+        "id": "SESSION_ONLY:RETICULUM:SCIENTIFIC_RECORD",
+        "fields": []
+      },
+      {
         "id": "REPO_ONLY:RETICULUM:SOURCE_ORACLES",
         "fields": []
       },
@@ -386,183 +367,151 @@
           "closure",
           "ids"
         ]
+      },
+      {
+        "id": "DIFF:LOCAL:ENGINEERING",
+        "fields": [
+          "covers",
+          "exit",
+          "oracles",
+          "owner",
+          "rollback",
+          "scope",
+          "title"
+        ]
+      },
+      {
+        "id": "DIFF:LOCAL:OPERATE",
+        "fields": [
+          "covers",
+          "exit",
+          "scope",
+          "title"
+        ]
+      },
+      {
+        "id": "DIFF:LOCAL:VERIFY",
+        "fields": [
+          "covers",
+          "exit",
+          "scope",
+          "title"
+        ]
       }
     ],
-    "source_changes": [
-      "$.roadmap_alignment.convergence.active_route.engineering",
-      "$.roadmap_alignment.convergence.active_route.schema"
-    ]
+    "source_changes": []
   },
   "dispositions": [
     {
       "id": "DIFF:GLOBAL:K0",
       "action": "KEEP_GAP",
-      "reason": "Preserve explicit inherited qualification and unresolved external evidence; do not infer closure from structural reconciliation.",
-      "evidence": "Native roadmap selector, frozen witness and physical route falsifiers"
+      "reason": "Session scientific and identity review does not satisfy the canonical acceptance obligation; preserve the declared difference and independent proof requirement.",
+      "evidence": "Exact BASE and source delta, native formal identity and scientific record tests; canonical owner unchanged."
     },
     {
       "id": "DIFF:GLOBAL:K1",
       "action": "KEEP_GAP",
-      "reason": "Preserve explicit inherited qualification and unresolved external evidence; do not infer closure from structural reconciliation.",
-      "evidence": "Native roadmap selector, frozen witness and physical route falsifiers"
+      "reason": "Session scientific and identity review does not satisfy the canonical acceptance obligation; preserve the declared difference and independent proof requirement.",
+      "evidence": "Exact BASE and source delta, native formal identity and scientific record tests; canonical owner unchanged."
     },
     {
       "id": "DIFF:GLOBAL:K2",
       "action": "KEEP_GAP",
-      "reason": "Preserve explicit inherited qualification and unresolved external evidence; do not infer closure from structural reconciliation.",
-      "evidence": "Native roadmap selector, frozen witness and physical route falsifiers"
+      "reason": "Session scientific and identity review does not satisfy the canonical acceptance obligation; preserve the declared difference and independent proof requirement.",
+      "evidence": "Exact BASE and source delta, native formal identity and scientific record tests; canonical owner unchanged."
     },
     {
       "id": "DIFF:GLOBAL:K3",
       "action": "KEEP_GAP",
-      "reason": "Preserve explicit inherited qualification and unresolved external evidence; do not infer closure from structural reconciliation.",
-      "evidence": "Native roadmap selector, frozen witness and physical route falsifiers"
+      "reason": "Session scientific and identity review does not satisfy the canonical acceptance obligation; preserve the declared difference and independent proof requirement.",
+      "evidence": "Exact BASE and source delta, native formal identity and scientific record tests; canonical owner unchanged."
     },
     {
       "id": "DIFF:GLOBAL:K4",
       "action": "KEEP_GAP",
-      "reason": "Preserve explicit inherited qualification and unresolved external evidence; do not infer closure from structural reconciliation.",
-      "evidence": "Native roadmap selector, frozen witness and physical route falsifiers"
+      "reason": "Session scientific and identity review does not satisfy the canonical acceptance obligation; preserve the declared difference and independent proof requirement.",
+      "evidence": "Exact BASE and source delta, native formal identity and scientific record tests; canonical owner unchanged."
     },
     {
       "id": "DIFF:GLOBAL:K5",
       "action": "KEEP_GAP",
-      "reason": "Preserve explicit inherited qualification and unresolved external evidence; do not infer closure from structural reconciliation.",
-      "evidence": "Native roadmap selector, frozen witness and physical route falsifiers"
+      "reason": "Session scientific and identity review does not satisfy the canonical acceptance obligation; preserve the declared difference and independent proof requirement.",
+      "evidence": "Exact BASE and source delta, native formal identity and scientific record tests; canonical owner unchanged."
+    },
+    {
+      "id": "DIFF:LOCAL:ENGINEERING",
+      "action": "KEEP_GAP",
+      "reason": "Session scientific and identity review does not satisfy the canonical acceptance obligation; preserve the declared difference and independent proof requirement.",
+      "evidence": "Exact BASE and source delta, native formal identity and scientific record tests; canonical owner unchanged."
+    },
+    {
+      "id": "DIFF:LOCAL:OPERATE",
+      "action": "KEEP_GAP",
+      "reason": "Session scientific and identity review does not satisfy the canonical acceptance obligation; preserve the declared difference and independent proof requirement.",
+      "evidence": "Exact BASE and source delta, native formal identity and scientific record tests; canonical owner unchanged."
+    },
+    {
+      "id": "DIFF:LOCAL:VERIFY",
+      "action": "KEEP_GAP",
+      "reason": "Session scientific and identity review does not satisfy the canonical acceptance obligation; preserve the declared difference and independent proof requirement.",
+      "evidence": "Exact BASE and source delta, native formal identity and scientific record tests; canonical owner unchanged."
     },
     {
       "id": "DIFF:RETICULUM:GLOBAL_STOP",
       "action": "KEEP_GAP",
-      "reason": "Preserve explicit inherited qualification and unresolved external evidence; do not infer closure from structural reconciliation.",
-      "evidence": "Native roadmap selector, frozen witness and physical route falsifiers"
+      "reason": "Session scientific and identity review does not satisfy the canonical acceptance obligation; preserve the declared difference and independent proof requirement.",
+      "evidence": "Exact BASE and source delta, native formal identity and scientific record tests; canonical owner unchanged."
     },
     {
       "id": "DIFF:RETICULUM:TYPED_AND",
       "action": "KEEP_GAP",
-      "reason": "Preserve explicit inherited qualification and unresolved external evidence; do not infer closure from structural reconciliation.",
-      "evidence": "Native roadmap selector, frozen witness and physical route falsifiers"
-    },
-    {
-      "id": "REPO_ONLY:LOCAL:F00",
-      "action": "UPDATE_REPOSITORY",
-      "reason": "Replace historical F selection with the single grouped engineering route while preserving F/K obligations.",
-      "evidence": "Native roadmap selector, frozen witness and physical route falsifiers"
-    },
-    {
-      "id": "REPO_ONLY:LOCAL:F01",
-      "action": "UPDATE_REPOSITORY",
-      "reason": "Replace historical F selection with the single grouped engineering route while preserving F/K obligations.",
-      "evidence": "Native roadmap selector, frozen witness and physical route falsifiers"
-    },
-    {
-      "id": "REPO_ONLY:LOCAL:F02",
-      "action": "UPDATE_REPOSITORY",
-      "reason": "Replace historical F selection with the single grouped engineering route while preserving F/K obligations.",
-      "evidence": "Native roadmap selector, frozen witness and physical route falsifiers"
-    },
-    {
-      "id": "REPO_ONLY:LOCAL:F03",
-      "action": "UPDATE_REPOSITORY",
-      "reason": "Replace historical F selection with the single grouped engineering route while preserving F/K obligations.",
-      "evidence": "Native roadmap selector, frozen witness and physical route falsifiers"
-    },
-    {
-      "id": "REPO_ONLY:LOCAL:F04",
-      "action": "UPDATE_REPOSITORY",
-      "reason": "Replace historical F selection with the single grouped engineering route while preserving F/K obligations.",
-      "evidence": "Native roadmap selector, frozen witness and physical route falsifiers"
-    },
-    {
-      "id": "REPO_ONLY:LOCAL:F05",
-      "action": "UPDATE_REPOSITORY",
-      "reason": "Replace historical F selection with the single grouped engineering route while preserving F/K obligations.",
-      "evidence": "Native roadmap selector, frozen witness and physical route falsifiers"
-    },
-    {
-      "id": "REPO_ONLY:LOCAL:F06",
-      "action": "UPDATE_REPOSITORY",
-      "reason": "Replace historical F selection with the single grouped engineering route while preserving F/K obligations.",
-      "evidence": "Native roadmap selector, frozen witness and physical route falsifiers"
-    },
-    {
-      "id": "REPO_ONLY:LOCAL:F07",
-      "action": "UPDATE_REPOSITORY",
-      "reason": "Replace historical F selection with the single grouped engineering route while preserving F/K obligations.",
-      "evidence": "Native roadmap selector, frozen witness and physical route falsifiers"
-    },
-    {
-      "id": "REPO_ONLY:LOCAL:F08",
-      "action": "UPDATE_REPOSITORY",
-      "reason": "Replace historical F selection with the single grouped engineering route while preserving F/K obligations.",
-      "evidence": "Native roadmap selector, frozen witness and physical route falsifiers"
+      "reason": "Session scientific and identity review does not satisfy the canonical acceptance obligation; preserve the declared difference and independent proof requirement.",
+      "evidence": "Exact BASE and source delta, native formal identity and scientific record tests; canonical owner unchanged."
     },
     {
       "id": "REPO_ONLY:RETICULUM:AUDIT4",
       "action": "KEEP_GAP",
-      "reason": "Preserve explicit inherited qualification and unresolved external evidence; do not infer closure from structural reconciliation.",
-      "evidence": "Native roadmap selector, frozen witness and physical route falsifiers"
+      "reason": "Session scientific and identity review does not satisfy the canonical acceptance obligation; preserve the declared difference and independent proof requirement.",
+      "evidence": "Exact BASE and source delta, native formal identity and scientific record tests; canonical owner unchanged."
     },
     {
       "id": "REPO_ONLY:RETICULUM:CONVERGENCE_DETAIL",
       "action": "KEEP_GAP",
-      "reason": "Preserve explicit inherited qualification and unresolved external evidence; do not infer closure from structural reconciliation.",
-      "evidence": "Native roadmap selector, frozen witness and physical route falsifiers"
+      "reason": "Session scientific and identity review does not satisfy the canonical acceptance obligation; preserve the declared difference and independent proof requirement.",
+      "evidence": "Exact BASE and source delta, native formal identity and scientific record tests; canonical owner unchanged."
     },
     {
       "id": "REPO_ONLY:RETICULUM:HISTORICAL_F_PHASES",
       "action": "KEEP_GAP",
-      "reason": "Preserve explicit inherited qualification and unresolved external evidence; do not infer closure from structural reconciliation.",
-      "evidence": "Native roadmap selector, frozen witness and physical route falsifiers"
+      "reason": "Session scientific and identity review does not satisfy the canonical acceptance obligation; preserve the declared difference and independent proof requirement.",
+      "evidence": "Exact BASE and source delta, native formal identity and scientific record tests; canonical owner unchanged."
     },
     {
       "id": "REPO_ONLY:RETICULUM:LOCAL_DEFERRED",
       "action": "KEEP_GAP",
-      "reason": "Preserve explicit inherited qualification and unresolved external evidence; do not infer closure from structural reconciliation.",
-      "evidence": "Native roadmap selector, frozen witness and physical route falsifiers"
+      "reason": "Session scientific and identity review does not satisfy the canonical acceptance obligation; preserve the declared difference and independent proof requirement.",
+      "evidence": "Exact BASE and source delta, native formal identity and scientific record tests; canonical owner unchanged."
     },
     {
       "id": "REPO_ONLY:RETICULUM:OPERATIONAL_ENTRY",
       "action": "KEEP_GAP",
-      "reason": "Preserve explicit inherited qualification and unresolved external evidence; do not infer closure from structural reconciliation.",
-      "evidence": "Native roadmap selector, frozen witness and physical route falsifiers"
+      "reason": "Session scientific and identity review does not satisfy the canonical acceptance obligation; preserve the declared difference and independent proof requirement.",
+      "evidence": "Exact BASE and source delta, native formal identity and scientific record tests; canonical owner unchanged."
     },
     {
       "id": "REPO_ONLY:RETICULUM:SOURCE_ORACLES",
       "action": "KEEP_GAP",
-      "reason": "Preserve explicit inherited qualification and unresolved external evidence; do not infer closure from structural reconciliation.",
-      "evidence": "Native roadmap selector, frozen witness and physical route falsifiers"
+      "reason": "Session scientific and identity review does not satisfy the canonical acceptance obligation; preserve the declared difference and independent proof requirement.",
+      "evidence": "Exact BASE and source delta, native formal identity and scientific record tests; canonical owner unchanged."
     },
     {
-      "id": "SESSION_ONLY:LOCAL:ENGINEERING",
-      "action": "UPDATE_REPOSITORY",
-      "reason": "Replace historical F selection with the single grouped engineering route while preserving F/K obligations.",
-      "evidence": "Native roadmap selector, frozen witness and physical route falsifiers"
-    },
-    {
-      "id": "SESSION_ONLY:LOCAL:OPERATE",
-      "action": "UPDATE_REPOSITORY",
-      "reason": "Replace historical F selection with the single grouped engineering route while preserving F/K obligations.",
-      "evidence": "Native roadmap selector, frozen witness and physical route falsifiers"
-    },
-    {
-      "id": "SESSION_ONLY:LOCAL:VERIFY",
-      "action": "UPDATE_REPOSITORY",
-      "reason": "Replace historical F selection with the single grouped engineering route while preserving F/K obligations.",
-      "evidence": "Native roadmap selector, frozen witness and physical route falsifiers"
+      "id": "SESSION_ONLY:RETICULUM:SCIENTIFIC_RECORD",
+      "action": "KEEP_GAP",
+      "reason": "Session scientific and identity review does not satisfy the canonical acceptance obligation; preserve the declared difference and independent proof requirement.",
+      "evidence": "Exact BASE and source delta, native formal identity and scientific record tests; canonical owner unchanged."
     }
   ],
-  "source_decisions": [
-    {
-      "path": "$.roadmap_alignment.convergence.active_route.engineering",
-      "reason": "Replace operational F selection with the engineering route; preserve original F phase data and all K acceptance conditions.",
-      "evidence": "Native route tests and physical schema/coverage/promotion lesions; source-bound historical replay"
-    },
-    {
-      "path": "$.roadmap_alignment.convergence.active_route.schema",
-      "reason": "Replace operational F selection with the engineering route; preserve original F phase data and all K acceptance conditions.",
-      "evidence": "Native route tests and physical schema/coverage/promotion lesions; source-bound historical replay"
-    }
-  ],
+  "source_decisions": [],
   "f05_development_stop": {
     "schema": "ikant-f05-development-stop/1",
     "scope": "SCOPED_DEVELOPMENT_DELIVERY_ONLY",
@@ -708,432 +657,77 @@
   },
   "convergence_trace": {
     "schema": "ikant-roadmap-convergence-trace/1",
-    "base_head": "1ece6d3147c53e83e62b5e3df3d4cb603597f0b6",
-    "previous_packet": "861bb246afd54ba48883dfe72b8a23bb94e2574e",
-    "before_next": "F05",
+    "base_head": "0cb45f518cafa2d3901d8092757008d74600c268",
+    "previous_packet": "c2afe2e73f0c2c670774db74f87fb2c19f72944d",
+    "before_next": "ENGINEERING",
     "changes": [
       {
-        "path": ".github/workflows/compositional-epistemic.yml",
-        "before": "100644 blob 79650f537630eaf754e07079f378bd69ab27deb9",
-        "after": "100644 blob 1aa12c6082fc96c573ff5cd3f95ad6d3d3c625a5"
-      },
-      {
-        "path": ".github/workflows/recurrent-integral.yml",
-        "before": "100644 blob 58cb9069d1a2db58a3bd8d7c6efb6645e494492e",
-        "after": "100644 blob 5436730d8739a05f9a162d2a522ebbe171bf8290"
-      },
-      {
-        "path": "AGENTS.md",
-        "before": "100644 blob fe5b205c2428e1c0a8b817ca9cb6474078dc4ab4",
-        "after": "100644 blob 20efa910d7aa11e2ea3b2686bc262f73e8d3c248"
-      },
-      {
         "path": "README.md",
-        "before": "100644 blob 1cda6c5a992d29e5bb6c389775c594e00c894f8b",
-        "after": "100644 blob 4aa2cef7dd5c9f891774a394964a227a63a9f9e6"
-      },
-      {
-        "path": "archive/legacy/research/apply-to-pinned-repo.py",
-        "before": null,
-        "after": "100644 blob f50e3fdff5023e1c1a41482106701560bd146101"
-      },
-      {
-        "path": "archive/legacy/research/r11-stress.mjs",
-        "before": null,
-        "after": "100644 blob 2fcc8470eb0e30b15cdb0bc07895641e910e2898"
-      },
-      {
-        "path": "archive/legacy/research/recurrent-coordination-evaluation.mjs",
-        "before": null,
-        "after": "100644 blob 6e8ae08c9e7aa6c249245f2662339e5fb05077c0"
-      },
-      {
-        "path": "archive/legacy/research/semantic-adversarial-campaign.mjs",
-        "before": null,
-        "after": "100644 blob d0d17f45bb5e670877c788f3653802767b9828b9"
-      },
-      {
-        "path": "archive/legacy/research/v4-stress-repro.mjs",
-        "before": null,
-        "after": "100644 blob 0b2ab6eb996632f491d1eabcce644b8928d9b256"
-      },
-      {
-        "path": "archive/research/README.md",
-        "before": null,
-        "after": "100644 blob efbf1a3d70217170ccb34a323df619f132908f29"
-      },
-      {
-        "path": "archive/research/frozen-obligations.json",
-        "before": null,
-        "after": "100644 blob 4e8899da25bf798ac7668ca208a872c0bca01bf0"
-      },
-      {
-        "path": "archive/research/sources.json",
-        "before": null,
-        "after": "100644 blob 63d0ff2870e541b8f72069c23aafcbc131617dcb"
-      },
-      {
-        "path": "assets/ikant-cognitive-gateway/SKILL.md",
-        "before": null,
-        "after": "100644 blob 4bcaca08642decde63e35a449910127559dc1a48"
-      },
-      {
-        "path": "assets/ikant-cognitive-gateway/plugin.json",
-        "before": null,
-        "after": "100644 blob 6d40d6553705a40adab36454445a1100153c9adc"
-      },
-      {
-        "path": "contracts/canonical-roadmap.json",
-        "before": "100644 blob 1b85f2084a78ff4e7caa8848ac7d75aa8e521314",
-        "after": "100644 blob 7fb4db69e03fce5749ff1e3f48fc9a3d94bc8a5f"
-      },
-      {
-        "path": "contracts/central-self-production-admission.json",
-        "before": "100644 blob 1d6ca43b96fe1d9f6d2808ba97c0bfd519e28a09",
-        "after": "100644 blob 744da6b42eb59b63cdc051935d746ce15a1b67e7"
-      },
-      {
-        "path": "contracts/cognitive-control-development.json",
-        "before": "100644 blob f3338923ec1952962079392e12e6d397482af97b",
-        "after": "100644 blob 9d3ad64aac5eb79885440e3226b82e8e717a45e1"
-      },
-      {
-        "path": "contracts/decision-control-admission.json",
-        "before": "100644 blob 3ff772ff1d7d90010c3ccf7de6dd47e00f765516",
-        "after": "100644 blob 1cb02d7101307905909eab804384193e5d6eb9a7"
+        "before": "100644 blob 4aa2cef7dd5c9f891774a394964a227a63a9f9e6",
+        "after": "100644 blob 20d98b0fcd5277f454d1bfb9795fb41e941dd7c4"
       },
       {
         "path": "contracts/documentation-reader-dod.json",
-        "before": "100644 blob 061ac786f26c53f602c068bba1041e32c0a08294",
-        "after": "100644 blob 672c80f0b945f1417951c479026031c4ebe79ab9"
+        "before": "100644 blob 672c80f0b945f1417951c479026031c4ebe79ab9",
+        "after": "100644 blob 3efcf119241063035015eb79b62d3968802bc9eb"
       },
       {
         "path": "contracts/repository-simplification-decisions.json",
-        "before": "100644 blob cfd1e0cd6776a7f77fd9146ce04a44b982ee6ed4",
-        "after": "100644 blob 6934dea423ba5a09016e895f38dd4c6dd2f1f0d4"
+        "before": "100644 blob 6934dea423ba5a09016e895f38dd4c6dd2f1f0d4",
+        "after": "100644 blob 9eee3073ef0e3facf7c0dcc01e902826de4cd100"
       },
       {
-        "path": "docs/CENTRAL_SELF_INTEGRATION.md",
-        "before": "100644 blob 1ae5bb2c01133571eb322ee24a0e26f0bcb249b2",
-        "after": "100644 blob 55400f60a12dd9755c97b5d08412e887b4b3b141"
+        "path": "docs/COGNITIVE_RESPONSIBILITIES.md",
+        "before": "100644 blob 844f3d55664579f83d674bc83fbd7dd8ba9dcd5e",
+        "after": "100644 blob 8a4d455dd2815e17612c839193054f632d847dbd"
       },
       {
         "path": "docs/DEVELOPMENT_TRAJECTORY.md",
-        "before": "100644 blob 34916b458aef5264551a42ee90e8831ba7435049",
-        "after": "100644 blob e25b35a5e42e1bdf2e0db979285d57b94e693a3b"
-      },
-      {
-        "path": "docs/DOCUMENTATION_REGISTER.md",
-        "before": "100644 blob 24cd99efa5389d537bef17a763699bd8f88ac199",
-        "after": "100644 blob 5fa86d77465605289887e491ddf6b364a6165484"
-      },
-      {
-        "path": "docs/INDEX.md",
-        "before": "100644 blob 62b5fd567781db6a94e3e7570aa277131e079f45",
-        "after": "100644 blob 2455bb16022484b9d34f39d4f665d3c63bc8abba"
-      },
-      {
-        "path": "docs/INDUSTRIAL_ASSURANCE.md",
-        "before": "100644 blob 66670be784dc2a5d3ebf9308478d06313f427a9f",
-        "after": "100644 blob df941cb11c7b4f8a3eae6188c563f0da39f5ca1b"
-      },
-      {
-        "path": "docs/K1_ASSURANCE.md",
-        "before": "100644 blob 5c6f420d578f754e778f9dbf43b4b330c7353680",
-        "after": "100644 blob 8612730b4b97b6c24aa937c025586cb1880e6f48"
-      },
-      {
-        "path": "docs/K4_CHATGPT_PLUGIN_PROJECT_PARITY.md",
-        "before": "100644 blob 20b792900b29988fd752ce91fa1a212e10e531a3",
-        "after": "100644 blob de8ecb2253fb139f9e1513b6bc4457ab12dcd8a3"
-      },
-      {
-        "path": "docs/MCP_FIRST_DEVELOPER.md",
-        "before": "100644 blob b6d24397e68c4451612569c42fff7031df5ac918",
-        "after": "100644 blob 54e6db024a9e5ebf6f46ee2003c01ec262e2e3ff"
-      },
-      {
-        "path": "docs/REPOSITORY_SIMPLIFICATION.md",
-        "before": "100644 blob 6846f5f047165b016143f826ecd7a3eaae8babd2",
-        "after": "100644 blob bc2947577c49e9dfd355df9b8a5236246250f888"
-      },
-      {
-        "path": "docs/ROADMAP.md",
-        "before": "100644 blob f724c522bb6f81b48a8c4b9d3dd476067b3d90a2",
-        "after": "100644 blob 5d43a62b81d37e710ad563e70808bb2166f562a2"
-      },
-      {
-        "path": "integrations/ikant-cognitive-gateway/plugin.json",
-        "before": "100644 blob 6d40d6553705a40adab36454445a1100153c9adc",
-        "after": null
-      },
-      {
-        "path": "integrations/ikant-cognitive-gateway/skills/ikant-cognitive-gateway/SKILL.md",
-        "before": "100644 blob 4bcaca08642decde63e35a449910127559dc1a48",
-        "after": null
-      },
-      {
-        "path": "package.json",
-        "before": "100644 blob fd5d956f66754c936eb0896bcfd08fad0a9369d1",
-        "after": "100644 blob 78f37ecd4e4148dd0a1efaccf3c6718a3332143e"
-      },
-      {
-        "path": "research/compositional-epistemic-oracle.mjs",
-        "before": "100644 blob e27e68dec3dddaffb13a871bd9c311e69e7c75ca",
-        "after": null
-      },
-      {
-        "path": "research/compositional-epistemic.mjs",
-        "before": "100644 blob 171c8c54f4ab173f8724939b3c852cee5ba8a5de",
-        "after": null
-      },
-      {
-        "path": "scripts/apply-to-pinned-repo.py",
-        "before": "100644 blob 25ec00342b6a3f132cdaca4c904b038c76a54638",
-        "after": null
-      },
-      {
-        "path": "scripts/architecture-census.mjs",
-        "before": "100644 blob d3090c100cc379ca352be07ac1a741fe481e0791",
-        "after": "100644 blob 56e1adeb13a33897fbb7dd34576cf263c77c2e2b"
-      },
-      {
-        "path": "scripts/canonical-roadmap-mutants.mjs",
-        "before": "100644 blob d852773b1748ec2a09ddb7bc78e407edf2845776",
-        "after": "100644 blob 81402c9aa782f9edab86d7b2cfc1e1e15d8272ee"
-      },
-      {
-        "path": "scripts/decision-control-contract-check.mjs",
-        "before": "100644 blob 23d047c368ec878e797d655c1e07140a18e4fe11",
-        "after": "100644 blob e98287d052dd573c5cd6f9a1a82186871e872d0e"
-      },
-      {
-        "path": "scripts/prepare-ikant-plugin.mjs",
-        "before": "100644 blob a5f0c3c1083fa146772e3d7584babcaf6250fa0e",
-        "after": "100644 blob 06a0cbda34b7eeb83f34ca6e0bcc4fb606e70c08"
-      },
-      {
-        "path": "scripts/r11-stress.mjs",
-        "before": "100644 blob 9c8e30cf75fd06c0fa78f3b746bf61f729aaaa58",
-        "after": null
-      },
-      {
-        "path": "scripts/readme-reticular-mutants.py",
-        "before": "100644 blob 40126d9b1228c339e733bdb3436bed179d1fcf09",
-        "after": "100644 blob 3e02814486b0acf4e8c3acd308f80c582206cf22"
-      },
-      {
-        "path": "scripts/recurrent-coordination-evaluation.mjs",
-        "before": "100644 blob 6e8ae08c9e7aa6c249245f2662339e5fb05077c0",
-        "after": null
-      },
-      {
-        "path": "scripts/recurrent-integral-completion.mjs",
-        "before": "100644 blob 81ddc5f082ed1018100d7e91cba3c4f86d1382f5",
-        "after": "100644 blob 393007c3f4c008c02c77886274a80549e9c90346"
-      },
-      {
-        "path": "scripts/roadmap-alignment.mjs",
-        "before": "100644 blob 8974ecc1601393fdb286fb28cce683581baf7525",
-        "after": "100644 blob 25a1e198e69605359d6ddcd47d55ddec343ed9be"
-      },
-      {
-        "path": "scripts/semantic-adversarial-campaign.mjs",
-        "before": "100644 blob f573ce0715254f56b5d56a99e86dbb932322a6ec",
-        "after": null
-      },
-      {
-        "path": "scripts/v4-stress-repro.mjs",
-        "before": "100644 blob 6e213c58ddc615a928da843242b6ca57f9beede8",
-        "after": null
-      },
-      {
-        "path": "test/adaptive-strategy.test.mjs",
-        "before": "100644 blob 98fab05f835066d44dea49b790ed96360895e66e",
-        "after": "100644 blob 5add9f7e38f4af32cbacf8d89f4e4d05b18810e5"
-      },
-      {
-        "path": "test/adaptive-utility-measurement.test.mjs",
-        "before": "100644 blob a040f3464eb36581782f7bc8bfc90e933edc84fd",
-        "after": "100644 blob 66636126f78ba47d391c2e8583ff997a3d9d6f95"
-      },
-      {
-        "path": "test/canonical-roadmap.test.mjs",
-        "before": "100644 blob 5fb7cfdd4f1c3be12647d9bba8f8330f27ceccff",
-        "after": "100644 blob 36718bd869ee54a3514367fe61c74232173ac5dd"
-      },
-      {
-        "path": "test/central-self-contract.test.mjs",
-        "before": "100644 blob f31315a2506971fa71bc7ed86548266dbac54110",
-        "after": "100644 blob 83cfdf6be0fcf8a8394e53401daa44386ec31899"
-      },
-      {
-        "path": "test/central-self-handoff-coherence.test.mjs",
-        "before": "100644 blob 4a28cef7f25ded9b63d9875a936b843c0dee24e5",
-        "after": "100644 blob d50223f96111f35a7e6a0fdda9aeb6f3cb144929"
-      },
-      {
-        "path": "test/compositional-epistemic.test.mjs",
-        "before": "100644 blob ca42f86fac40673b9d1227a2c0cd44d25fad1622",
-        "after": "100644 blob dd286994f281da74444ffe8dbd6bdd44fd53bf5a"
-      },
-      {
-        "path": "test/counterfactual-epistemic-revision-seed.test.mjs",
-        "before": "100644 blob ad3a11bb5bd42b257367090fb08944a4bdfd54da",
-        "after": "100644 blob 4285d17685ce4a987da7ee134ebe44d5419139ea"
-      },
-      {
-        "path": "test/decision-control-contract.test.mjs",
-        "before": "100644 blob d55aa7db123dee79cdbf8f9ebb7884e342fb8de4",
-        "after": "100644 blob f8707dd033673662688ca594610f2252c07f6378"
-      },
-      {
-        "path": "test/dialogue-composition-adoption.test.mjs",
-        "before": "100644 blob f279b5b73d7d82d71aa616a4610747f23a3fe944",
-        "after": "100644 blob 9c06a9d71d88c04d6b442d7dada8e99c2dd85cc7"
-      },
-      {
-        "path": "test/documentation-reader-dod.test.mjs",
-        "before": "100644 blob b298a4dddb48d3f0c069e42904bd5fe7e647c1c8",
-        "after": "100644 blob c9e3ca953aa761f7f3eeb2837a61b2cfe3794432"
-      },
-      {
-        "path": "test/documentation-reticulum.test.mjs",
-        "before": "100644 blob db53df27bd781f092e8857f563b65fcb31d12587",
-        "after": "100644 blob 195d836822361f0d968798a3e4a15cb720e78af0"
-      },
-      {
-        "path": "test/f05-longitudinal-lab.test.mjs",
-        "before": "100644 blob 803479fabb9ef5c9857e012279ed6be6d65904c6",
-        "after": "100644 blob 4f4dfbb83fd906721de39cda9e41185050c5795a"
-      },
-      {
-        "path": "test/fixtures/compositional-epistemic/compositional-epistemic-oracle.mjs",
-        "before": null,
-        "after": "100644 blob e27e68dec3dddaffb13a871bd9c311e69e7c75ca"
-      },
-      {
-        "path": "test/fixtures/compositional-epistemic/compositional-epistemic.mjs",
-        "before": null,
-        "after": "100644 blob 171c8c54f4ab173f8724939b3c852cee5ba8a5de"
-      },
-      {
-        "path": "test/functional-access.test.mjs",
-        "before": "100644 blob f35d97c0f8eb96f595fbda8e2d9a0c83307c17ff",
-        "after": "100644 blob 6e2e6774f6145842c1a3fc4415ae2901d90699d9"
-      },
-      {
-        "path": "test/k4-plugin-project-shared-ux.test.mjs",
-        "before": "100644 blob 540b8719699e45f7e1d5f73bb28baac0efcdb8a1",
-        "after": "100644 blob 9881411682998f323f546c46936708d660d73090"
-      },
-      {
-        "path": "test/prepare-ikant-plugin.test.mjs",
-        "before": "100644 blob 8b6e2fb4b708cf7341d9497d5782b339ad352670",
-        "after": "100644 blob 913a3435309f3d8566fc12972374821976f529bc"
+        "before": "100644 blob e25b35a5e42e1bdf2e0db979285d57b94e693a3b",
+        "after": "100644 blob 53d5476874aa9c1013aee5ec3822ffac30af3cfd"
       },
       {
         "path": "test/repository-simplification-contract.test.mjs",
-        "before": "100644 blob 0210cdb4fe1c68c6afd8e80e831dfe7f141b5b36",
-        "after": "100644 blob a16282819aa9b0a81399d7c65fa1ec06865f407c"
-      },
-      {
-        "path": "test/roadmap-alignment.test.mjs",
-        "before": "100644 blob ab680807cf19985ee588d2f5cbd5bafb4ffdab56",
-        "after": "100644 blob 3f7d14afe6519bd56bfd1860d20b8459d311379e"
-      },
-      {
-        "path": "test/roadmap-continuation.test.mjs",
-        "before": "100644 blob 78b19466fbc5d7078c2c7452ae6faefc8fb55716",
-        "after": "100644 blob c0b1d26f6e72d532eb553a55f004ca2720391a4a"
-      },
-      {
-        "path": "test/semantic-offline.test.mjs",
-        "before": "100644 blob e4971f9c8057815c37daa6b1f7baa3b6b6c68a94",
-        "after": "100644 blob 69f4078d9109fef41a472f5885b09bbd9c6ded4a"
-      },
-      {
-        "path": "test/surface-unification.test.mjs",
-        "before": "100644 blob a04527cf293f0061f3cf257ce4341ec10df7ff66",
-        "after": "100644 blob 3b63b38a23214566c658d28e86daf4746b22c560"
-      },
-      {
-        "path": "test/v5-prompt-mutant-sensitivity.test.mjs",
-        "before": "100644 blob a1a690304bf00515bc3b5a131723b6857033a080",
-        "after": "100644 blob 58a130cfc042871b7c7eaa525edc6af9c0fb1068"
-      },
-      {
-        "path": "test/w2-bounded-fallback.test.mjs",
-        "before": "100644 blob e7e7aa49574a7f424c289ebb288702e08d12bb09",
-        "after": "100644 blob 883302e250d3fa68e260d99e366f125eed7defbd"
+        "before": "100644 blob a16282819aa9b0a81399d7c65fa1ec06865f407c",
+        "after": "100644 blob c71403fd8756a9243ca52c2d6a39597ecd760b45"
       }
     ],
     "after_next": "ENGINEERING",
-    "decision": "REPLAN",
-    "intent": "Qualify operational sufficiency of product, software and repository without scientific promotion.",
-    "before_assessment": "F05 historically open; operational engineering work was forced into competing legacy navigation; inherited F05 witness was omitted by a packet rewrite.",
-    "after_assessment": "Engineering route and historical witness preserved. Recursive audit found unqualified client packaging hierarchy; both original client blobs relocated byte-identically, four matched package outputs and local positive and negative consumer tests. Full independent qualification remains open. Remote initial candidate failed H4.2 with SOURCE_TRACKED_DIRTY; engineering physical lesions moved into isolated Git worktrees. Targeted concurrent replay passed; causal attribution to race remains provisional until exact-head CI. PR131 Markdown review found loss of the privileged product narrative and uncovered distribution differences. The README-based local successor preserves 131 structure, current source paths and original historic metrics labelled not attested; 32 native document checks passed. Current K1 inclusion of comparators and client templates documented rather than claiming absent exclusions. Extended history suite caught the retired-root negative control surviving when inserted guide sections changed its insertion boundary. Restored adjacency of Repository map and Verification by purpose, without weakening the inherited oracle. Quantitative anatomy now partitions the complete predecessor tree, all tracked root groups and all 21 source modules; the historic unavailable measurement is linked as reported only. R10 original physical campaign detected 29 of 37 cases, eight invalid because of a stale title and incomplete scratch perimeter. The full repaired 37-case campaign passed locally, plus the measured anatomy test rejected four isolated physical lesions.",
-    "next_action": "Qualify the pinned anatomical inventory and the repaired R10 physical source campaign on the exact PR head; preserve all remaining independent gates.",
-    "rollback": "Revert the engineering candidate to the authentic base; historical witness remains recoverable from that base.",
+    "decision": "KEEP",
+    "intent": "Reconcile scientific history and formally distinguish product, software, repository, functional identity and instance continuity without altering runtime constitution.",
+    "before_assessment": "PR132 merged; PR133 scientific review established adverse comparators but product and ontological definitions were compressed and underqualified.",
+    "after_assessment": "Root and existing cognitive owner now expose formal boundaries and adverse comparator; source pins and native physical identity tests preserve the constitution and inherited science.",
+    "next_action": "Qualify exact-head CI, independent reader interpretation and only evidenced simplification candidates; no scientific or external gate promoted.",
+    "rollback": "Revert the identity/documentation successor as a unit and restore the preceding reader, source transition, census and reconciliation witnesses.",
     "falsifiers": [
       {
-        "hypothesis": "Historical F/K obligations may be removed by route migration.",
-        "counterexample": "Omit an inherited phase, crosswalk, or independent gate.",
-        "oracle": "canonical-roadmap-mutants.mjs",
+        "hypothesis": "A reduced or selected policy is generally superior to the ordinary core.",
+        "counterexample": "Two typed cases tie COMPLETE; fixed policy meets 6/6 criteria versus 5/6 adaptive; fresh evidence forces REPLAN.",
+        "oracle": "test/adaptive-recurrent-learning.test.mjs F05 typed transfer and integrated typed convergence",
         "status": "REFUTED"
       },
       {
-        "hypothesis": "Regenerated packet always preserves historic witness.",
-        "counterexample": "The prior candidate lacked f05_development_stop.",
-        "oracle": "test/f05-longitudinal-lab.test.mjs",
+        "hypothesis": "An observer can close a scientific obligation from a local proof alone.",
+        "counterexample": "Missing inherited proof or independent gate must reject global promotion; altered historical witness, history count and AND scope rejected.",
+        "oracle": "Engineering scientific record native physical lesions and F05 scoped delivery stop",
         "status": "REFUTED"
       },
       {
-        "hypothesis": "New engineering route can falsely self-promote.",
-        "counterexample": "Promote an open row or external row without witness.",
-        "oracle": "canonical-roadmap-mutants.mjs",
-        "status": "REFUTED"
+        "hypothesis": "Scientific record and bounded conclusions remain consistent with the pinned actual history.",
+        "counterexample": "A missing proof loss, hidden open I07 or false comparator result would change the published conclusion.",
+        "oracle": "test/repository-simplification-contract.test.mjs and 117 selected native tests",
+        "status": "PASS_SCOPED"
       },
       {
-        "hypothesis": "Historical research relocation preserves all existing source consumers.",
-        "counterexample": "SIMPLIFY 02 initially rejected the retired original path; prove exact preserved bytes at destination.",
-        "oracle": "test/repository-simplification-contract.test.mjs",
-        "status": "REFUTED"
+        "hypothesis": "All required independent utility and operational gates have closed.",
+        "counterexample": "Independent product and real client evidence not observed; K1.REVIEW remains the first global open gate.",
+        "oracle": "Canonical roadmap and independent external owners",
+        "status": "BLOCKED_EXTERNAL"
       },
       {
-        "hypothesis": "A complete static inventory proves operational necessity for every directory.",
-        "counterexample": "The two client templates were nested in four source directories; generated layout can remain intact with flat sources.",
-        "oracle": "test/prepare-ikant-plugin.test.mjs and test/repository-simplification-contract.test.mjs",
-        "status": "REFUTED"
-      },
-      {
-        "hypothesis": "Physical source lesions can safely mutate the shared checkout during concurrent native tests.",
-        "counterexample": "Remote native H4.2 reported SOURCE_TRACKED_DIRTY, while three historical tests temporarily wrote tracked files.",
-        "oracle": "test/repository-simplification-contract.test.mjs and test/session-handoff.test.mjs",
-        "status": "REFUTED"
-      },
-      {
-        "hypothesis": "The previous README projection already preserves the privileged PR131 narrative.",
-        "counterexample": "Missing sovereignty, enterprise epistemic debt, anatomy and workflow navigation; verbatim reuse has retired paths and unavailable historical reference.",
-        "oracle": "Exact PR131 Markdown diff plus test/readme-reticular.test.mjs and test/documentation-reticulum.test.mjs",
-        "status": "REFUTED"
-      },
-      {
-        "hypothesis": "Any placement of new guide sections preserves the root-map oracle.",
-        "counterexample": "Retired-root injection before Verification by purpose escaped the Repository map section after insertion of two headings.",
-        "oracle": "test/repository-simplification-contract.test.mjs Developer root map",
-        "status": "REFUTED"
-      },
-      {
-        "hypothesis": "The inherited R10 physical falsifiers remain executable after changing the product narrative.",
-        "counterexample": "Original title no longer exists and scratch copies omit tracked links; eight invalid local cases, remote R10 red.",
-        "oracle": "python3 scripts/readme-reticular-mutants.py",
-        "status": "REFUTED"
-      },
-      {
-        "hypothesis": "A readable repository size table alone proves complete source and distribution coverage.",
-        "counterexample": "Wrong byte count, omitted hidden directory, duplicate software module or wrong distribution source perimeter.",
-        "oracle": "test/repository-simplification-contract.test.mjs Engineering measured anatomy",
+        "hypothesis": "A model, prompt, copied diary or proposed state establishes an iKant identity or successful commit.",
+        "counterexample": "Constitutional fields and instance boundaries reject model identity, fabricated continuity, false phenomenology, promoted parked roles and proposal-to-commit equivalence.",
+        "oracle": "Engineering formal identity preserves product/software/repository and constitutional boundaries; eight physical lesions, neutral restoration.",
         "status": "REFUTED"
       }
     ],

@@ -4,6 +4,27 @@ The product declares **17 functional responsibilities**. These are engineering
 responsibilities and checks, **not** 17 independent minds, autonomous agents,
 proven cognition or separate trainable neural networks.
 
+## Formal identity and instance boundaries
+
+The [root definitions](../README.md#product-software-repository) distinguish product (human-facing outcome), software (executable realization) and repository (versioned engineering system). They are related but neither interchangeable nor independent minds. The [software anatomy](MCP_FIRST_DEVELOPER.md#software-anatomy) identifies the implementation; this section explicates the existing constitution rather than adding a runtime schema or permission.
+
+**Ontological definition.** iKant is a non-biological, artificial, functionally constituted cognitive system: a bounded organization of attributed representations, decision rules, memory, functional self/world modelling and revisable action-selection dispositions. It exists as executable software and, when run, as an instantiated process with scoped state. It is not identical to its source repository, an LLM, its Host, its generated text or any one session. Functional descriptions are operational hypotheses with named oracles, not proof of subjective experience or biological equivalence. Phenomenology remains `UNKNOWN`.
+
+**Engineering definition.** An authorized local invocation realizes the product by taking a request, scoped attributed evidence, state and grants; selecting permitted checks and optional provider language; and returning a bounded answer, verification request or refusal, proposed state and scoped receipt. Ordinary EDU starts with the first question, without a prior acceptance or selection screen; persistence, provider sharing and effects have separate grants. The existing transport and `StateVault` decide acceptance and permitted commit, not the provider. A precommit rejection blocks the write; an ambiguous outcome needs reconciliation, not an assumed rollback or success. An accepted result is not external truth. See [turn boundaries](#follow-one-turn-from-purpose-to-accepted-state) and [operator trust](LOCAL_GOVERNANCE_TRUST_BOUNDARY.md).
+
+A minimal formal reading, **descriptive, not a new executable contract**, is `I = (C, T, S, G, L, X)`: constitution C ([ontology](../ontology.json)); bounded transition relation T ([core](../src/core.mjs) and [faculties](../src/faculties.mjs)); scoped state S ([writer](../src/store.mjs)); explicit grants G; optional language provider L; access and presentation X. A turn maps `(request, S, G, L)` to `(result, proposed S, receipt)` under C and T; transport acceptance is separate. This is a partial, configuration-dependent relation, not a deterministic function of text alone. The receipt binds observed local results, not world truth.
+
+| Distinction | Necessary invariant / counterexample |
+| --- | --- |
+| Identity versus instance | C and the qualified realization define the functional type; scoped principal/session and authorized state lineage distinguish an instance within a deployment. A shared prompt, name, model or copied diary is not proof of instance continuity. |
+| Identity versus carrier | `llm_is_identity=false`; provider, Host, storage and transport substitution need their own equivalence and migration evidence. Carrier replacement does not automatically preserve identity or permissions. |
+| Cognitive organization | The 17 constitutional responsibilities include 11 required-design, 1 required-bounded and 5 parked policies; their declarations do not establish equal activation or empirical value. A research or external capability is not product admission. |
+| Knowledge versus belief | Source attribution and local admission are distinct from externally authenticated truth. Recurrence, self-description and persuasive text are not independent corroboration. |
+| Agency versus authority | Functional self-regulation and bounded proposals are not autonomous material authority: `authority=0`, one writer, opt-in persistence, separate grants. A state proposal is not a commit. |
+| Adaptation versus experience | Permitted evidence-bound changes can alter a later choice without neural retraining; qualified recurrence is research, not a general productive-learning claim. Functional self/world models do not settle phenomenology. |
+
+**Falsifiable identity criterion.** A proposed realization must preserve the applicable constitutional obligations, source and scoped-state provenance, permitted transition and replay semantics, and measured positive and negative consumer behavior. Counterexamples include an extra writer, false provider authority, forged continuity, unsupported truth, lost evidence under ablation or an external capability presented as admitted. Use the existing [native constitution/turn oracles](../test/e2e.test.mjs), [transaction recovery](../test/session-transaction-recovery.test.mjs) and [scientific record](DEVELOPMENT_TRAJECTORY.md); a passing local comparator neither proves all substitutions equivalent nor closes independent acceptance. The repository and CORA are engineering means for challenging this realization, not parts of its cognitive subject or additional runtime authorities.
+
 ## Business-facing interpretation
 
 - **Evidence and memory:** keep source family, provenance, freshness and

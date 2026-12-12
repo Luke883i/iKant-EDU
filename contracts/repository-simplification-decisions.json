@@ -53,7 +53,7 @@
         },
         "after": {
           "mode": "100644",
-          "sha": "4aa2cef7dd5c9f891774a394964a227a63a9f9e6"
+          "sha": "20d98b0fcd5277f454d1bfb9795fb41e941dd7c4"
         }
       },
       {
@@ -188,7 +188,7 @@
         },
         "after": {
           "mode": "100644",
-          "sha": "672c80f0b945f1417951c479026031c4ebe79ab9"
+          "sha": "3efcf119241063035015eb79b62d3968802bc9eb"
         }
       },
       {
@@ -203,6 +203,17 @@
         }
       },
       {
+        "path": "docs/COGNITIVE_RESPONSIBILITIES.md",
+        "before": {
+          "mode": "100644",
+          "sha": "844f3d55664579f83d674bc83fbd7dd8ba9dcd5e"
+        },
+        "after": {
+          "mode": "100644",
+          "sha": "8a4d455dd2815e17612c839193054f632d847dbd"
+        }
+      },
+      {
         "path": "docs/DEVELOPMENT_TRAJECTORY.md",
         "before": {
           "mode": "100644",
@@ -210,7 +221,7 @@
         },
         "after": {
           "mode": "100644",
-          "sha": "e25b35a5e42e1bdf2e0db979285d57b94e693a3b"
+          "sha": "53d5476874aa9c1013aee5ec3822ffac30af3cfd"
         }
       },
       {
@@ -650,7 +661,7 @@
         },
         "after": {
           "mode": "100644",
-          "sha": "a16282819aa9b0a81399d7c65fa1ec06865f407c"
+          "sha": "c71403fd8756a9243ca52c2d6a39597ecd760b45"
         }
       },
       {
