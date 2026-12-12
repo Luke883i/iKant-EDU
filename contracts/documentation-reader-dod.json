@@ -573,7 +573,7 @@
       "test/cognitive-foundations.test.mjs": "076a0322d490fa8459542e4f20c0348c06ca3d94",
       "src/session-chat.mjs": "580f8c1071539e404091e9ab180eb2ea6055e33a",
       "src/store.mjs": "7cd4fb59ceb2ce75132bd6bf89370f2e165eb400",
-      "test/e2e.test.mjs": "bc05dde730eb6fb1163dc5e23107ac5b4b0fb0d3",
+      "test/e2e.test.mjs": "b74e442e38b8aa9e25b0617201dbe20a2dffcbc1",
       "test/pr3-session-chat.test.mjs": "945a83a39531c519eef1785382b5685c21f2c3d3",
       "test/session-transaction-recovery.test.mjs": "82420fe2325158d3e8015ee6751810b281588009",
       "test/session-host-ingress.test.mjs": "9b26f959c22a039ebfa8f0acdfc3fbca2e26d084",
@@ -594,7 +594,7 @@
     },
     "compression": {
       "original_readme_blob": "c50ff0d796eb242fd23ecd67bdaa82fdfa5aec77",
-      "candidate_readme_blob": "be828f33d7643a36ba8a723fb8f09ce80c0b1899",
+      "candidate_readme_blob": "4f2d86998c21cbe66d6016da63a97157b6c94af9",
       "max_words_exclusive": 1500,
       "baseline_unique_link_destinations": 38,
       "policy": "SCOPED_EDITORIAL_TARGET_NOT_GLOBAL_SEMANTIC_MINIMUM"

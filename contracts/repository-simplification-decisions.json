@@ -1339,7 +1339,7 @@
         },
         "after": {
           "mode": "100644",
-          "sha": "3092a3c87676d13385fb93be409e34d26912e792"
+          "sha": "b81a8f9661daf39dab49d1b8e5c11301a9ad3f57"
         }
       },
       {
@@ -1494,6 +1494,17 @@
         }
       },
       {
+        "path": "test/e2e.test.mjs",
+        "before": {
+          "mode": "100644",
+          "sha": "bc05dde730eb6fb1163dc5e23107ac5b4b0fb0d3"
+        },
+        "after": {
+          "mode": "100644",
+          "sha": "b74e442e38b8aa9e25b0617201dbe20a2dffcbc1"
+        }
+      },
+      {
         "path": "test/repository-simplification-contract.test.mjs",
         "before": {
           "mode": "100644",
@@ -1501,7 +1512,7 @@
         },
         "after": {
           "mode": "100644",
-          "sha": "cef976cc6d0ead917f9a68224611a771e70c5614"
+          "sha": "eb07c1261c2787f334512e81b0a4a08337dfa563"
         }
       },
       {
@@ -1510,6 +1521,17 @@
         "after": {
           "mode": "100644",
           "sha": "dec25d07a7b6972935112943f4fdfea934adc866"
+        }
+      },
+      {
+        "path": "test/w1-semantic-links.test.mjs",
+        "before": {
+          "mode": "100644",
+          "sha": "54b129d6197bced6006d9a350dd3e5dd7d78cb19"
+        },
+        "after": {
+          "mode": "100644",
+          "sha": "b5a8e21d1b6dd0ad5afad4a529ad186faf8a60f4"
         }
       }
     ]

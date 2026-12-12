@@ -7,7 +7,7 @@ import {join,resolve} from 'node:path';
 import {fileURLToPath,pathToFileURL} from 'node:url';
 
 const repo=resolve(fileURLToPath(new URL('..',import.meta.url)));
-const names=['core.mjs','faculties.mjs','store.mjs','oneshell.mjs','openai-responses.mjs','cognitive-backlog.mjs'];
+const names=['core.mjs','faculties.mjs','store.mjs','oneshell.mjs','openai-responses.mjs','cognitive-backlog.mjs','session-bootstrap.mjs'];
 const digest=x=>createHash('sha256').update(x).digest('hex');
 const blob=b=>createHash('sha1').update('blob '+b.length+'\0').update(b).digest('hex');
 function evidence(){
