@@ -628,7 +628,7 @@
       {
         "path": "contracts/repository-simplification-decisions.json",
         "before": "100644 blob 077ef8942aab25ef88b48a3eaf6b0f91b853e420",
-        "after": "100644 blob 970f32507a76d1fa0ff37ecb497136ac46fa2d12"
+        "after": "100644 blob 504e63a063eb33e06c44e97cdb9240936dbca666"
       },
       {
         "path": "docs/COGNITIVE_RESPONSIBILITIES.md",
@@ -691,6 +691,11 @@
         "after": "100644 blob 23aece923ed759fcde5dc1bf2471a230d93a9c03"
       },
       {
+        "path": "test/f05-longitudinal-lab.test.mjs",
+        "before": "100644 blob 4f4dfbb83fd906721de39cda9e41185050c5795a",
+        "after": "100644 blob bdd9694f8a9fc249aa5e1000f7952ce461e4bb2b"
+      },
+      {
         "path": "test/k1-build.test.mjs",
         "before": "100644 blob b85e2810a0ed48b098785ef0348747068c4665e6",
         "after": "100644 blob 5abbdbf329f62e2b72fc54085c2f575ace5f2f07"
@@ -710,7 +715,7 @@
     "decision": "KEEP",
     "intent": "Repair PR135 historical consumers without changing runtime semantics; qualify bootstrap and parity separately.",
     "before_assessment": "Main observed CI green; laboratory defects and external gates open; previous candidate not on authentic main.",
-    "after_assessment": "Exact HEAD baseline reproduced StateVault drift in three failing consumers; existing exact successor resolver applied; full CI pending.",
+    "after_assessment": "Exact HEAD baseline reproduced StateVault drift in three failing consumers; existing exact successor resolver applied; full CI then exposed the F05 historical controller pin.",
     "next_action": "Rerun all PR checks; qualify patched runtime and Host acceptance separately.",
     "rollback": "Before deployment revert candidate commits only; after data changes freeze writers and preserve current revocations, use forward repair or qualified recovery.",
     "falsifiers": [
@@ -742,6 +747,12 @@
         "hypothesis": "All historical consumers already resolve the StateVault successor",
         "counterexample": "Decision and dialogue tests fail on exact PR135 HEAD",
         "oracle": "native decision-control-contract and dialogue-composition-adoption tests",
+        "status": "REFUTED"
+      },
+      {
+        "hypothesis": "F05 stop checks already distinguish historical and active controller pins",
+        "counterexample": "Native full-suite diagnostic and local test reject the active controller",
+        "oracle": "F05 scoped delivery stop retains scientific AND and refuses false authority",
         "status": "REFUTED"
       }
     ],
