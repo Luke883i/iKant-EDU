@@ -525,12 +525,12 @@
       {
         "path": "contracts/documentation-reader-dod.json",
         "before": "100644 blob b81a8f9661daf39dab49d1b8e5c11301a9ad3f57",
-        "after": "100644 blob 1b813256f9fe753c91cbe58a7517c19e5e1ce35f"
+        "after": "100644 blob 9a343171e6269cdc4d03d0731b988cd8b97bc759"
       },
       {
         "path": "contracts/repository-simplification-decisions.json",
         "before": "100644 blob 92cd006b1916e027794cf8a13cbbaeef0840dd54",
-        "after": "100644 blob f70250b63f42bca7ac33c81ef1d39edcb78bf507"
+        "after": "100644 blob e07b1c1be8c09cd4abfa6f4c66390295c786b113"
       },
       {
         "path": "contracts/session-chat-a-owner-dod.json",
@@ -540,7 +540,7 @@
       {
         "path": "project/INSTALL_SESSION_CHAT.md",
         "before": "100644 blob 9d5841857a95982f9d6a72aa51376b9ac4466573",
-        "after": "100644 blob b660385a5e1c0352afbd2daba2028816a2efe775"
+        "after": "100644 blob e21c26075f1709c96238db8614797654f0dcf6e1"
       },
       {
         "path": "project/ONESHELL_PRESENTATION.md",
@@ -550,7 +550,7 @@
       {
         "path": "project/PROMPT.md",
         "before": "100644 blob 4fcf23491d7fcc443a714f0fea79a3479b779c03",
-        "after": "100644 blob 3444b082879a8f4b7218a7e704dce0793351e6ef"
+        "after": "100644 blob bab59eae7ac27d21c6b916096fa71ed616697fcb"
       },
       {
         "path": "scripts/adaptive-local-adoption.mjs",
@@ -566,6 +566,11 @@
         "path": "scripts/recurrent-integral-completion.mjs",
         "before": "100644 blob 11021fa92459346fd1f44c04ea3fb0c67a9a4cc9",
         "after": "100644 blob ddaffd29dfdf7e2e8cf6908f7de6f893ec346c8e"
+      },
+      {
+        "path": "scripts/verify-session-handoff.py",
+        "before": "100644 blob c5a29e860e7cbda6f1248801ea167c904d064230",
+        "after": "100644 blob d77c518e92b13fc67294e092464617455fb70d50"
       },
       {
         "path": "src/oneshell-visual.mjs",
@@ -615,12 +620,12 @@
       {
         "path": "test/repository-simplification-contract.test.mjs",
         "before": "100644 blob 9a60bf41cba163cef6ad4302550de3b1ebab1ed1",
-        "after": "100644 blob 4bee1e301e1fd7e440b11c3dadf7385b489dd47e"
+        "after": "100644 blob e3321ec0bcd6d330824bea35624875222d4ec782"
       },
       {
         "path": "test/session-handoff.test.mjs",
         "before": "100644 blob 67dd388d0d42a7d9684fd9a2a483d5c0463feec8",
-        "after": "100644 blob c69b3aa90cbe7c3a143277e0d0951d2c2cd3ffe1"
+        "after": "100644 blob b61a1628280cd5583bb991026ab9354feb171e81"
       },
       {
         "path": "test/session-host-physical.test.mjs",
