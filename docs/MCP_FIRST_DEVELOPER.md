@@ -139,14 +139,14 @@ The measured tree in [Anatomy and size](../README.md#anatomy-and-size) contains 
 
 | Module family | Modules in `src/` | Files | Size (kB) | Responsibility |
 | --- | --- | ---: | ---: | --- |
-| Cognition and policy | `core.mjs`, `faculties.mjs`, `decision-control-admission.mjs`, `focus-trust-policy.mjs`, `cognitive-backlog.mjs` | 5 | 280.841 | Admission, reasoning, bounded revision and evidence controls. |
-| State and transactions | `store.mjs`, `governed-session.mjs`, `witness-fence.mjs` | 3 | 36.830 | Authorized writer, replay, consent, optional witnesses. |
-| Session and presentation | `session-chat.mjs`, `session-bootstrap.mjs`, `oneshell.mjs`, `oneshell-visual.mjs`, `shared-ux-projection.mjs` | 5 | 82.878 | Local session, verified source acquisition, six-slot projection and parity. |
+| Cognition and policy | `core.mjs`, `faculties.mjs`, `decision-control-admission.mjs`, `focus-trust-policy.mjs`, `cognitive-backlog.mjs` | 5 | 287.096 | Admission, reasoning, bounded revision and evidence controls. |
+| State and transactions | `store.mjs`, `governed-session.mjs`, `witness-fence.mjs` | 3 | 48.724 | Authorized writer, replay, consent, optional witnesses. |
+| Session and presentation | `session-chat.mjs`, `session-bootstrap.mjs`, `oneshell.mjs`, `oneshell-visual.mjs`, `shared-ux-projection.mjs` | 5 | 84.674 | Local session, verified source acquisition, six-slot projection and parity. |
 | Transport and identity | `server.mjs`, `m2-loopback.mjs`, `m2-identity.mjs`, `m2-workos-identity.mjs`, `render-ingress.mjs`, `k3-release-candidate.mjs` | 6 | 66.189 | Legacy and modern transport, authentication and release boundaries. |
 | Language and comparison | `openai-responses.mjs`, `paired-llm.mjs` | 2 | 18.183 | Optional language provider and local research comparator; not a second cognitive core. |
-| **Total** | | **21** | **484.921** | Tracked software, not a deployment. |
+| **Total** | | **21** | **504.866** | Tracked software, not a deployment. |
 
-**Distribution is a different perimeter.** At the README snapshot, [K1 builder](../scripts/k1-build.mjs) selects 38 source files (809.589 kB uncompressed) plus two generated manifest/SBOM files. The [Project handoff builder](../scripts/build-session-handoff.mjs) selects 27 tracked inputs (729.565 kB) plus a generated source lock, for 28 ZIP objects; the Atlas is separate. The two inventories overlap. Neither is the complete maintenance checkout. These source measurements exclude archive headers and compression; regenerate the respective builds for exact-HEAD artifact sizes. A package does not prove installation, deployment, independent utility or permission.
+**Distribution is a different perimeter.** At the README snapshot, [K1 builder](../scripts/k1-build.mjs) selects 38 source files (851.449 kB uncompressed) plus two generated manifest/SBOM files. The [Project handoff builder](../scripts/build-session-handoff.mjs) selects 26 tracked inputs (771.555 kB) plus a generated source lock, for 27 ZIP objects; the Atlas is separate. The two inventories overlap. Neither is the complete maintenance checkout. These source measurements exclude archive headers and compression; regenerate the respective builds for exact-HEAD artifact sizes. A package does not prove installation, deployment, independent utility or permission.
 
 The product is the governed answer and permitted revision experienced by the user; the core and its adapters realize that behavior. Research comparators and assurance fixtures are not additional product capabilities.
 
