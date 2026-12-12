@@ -1505,6 +1505,17 @@
         }
       },
       {
+        "path": "test/falsify.mjs",
+        "before": {
+          "mode": "100644",
+          "sha": "2b14d88e1213642e1236996f47b07b85668238a1"
+        },
+        "after": {
+          "mode": "100644",
+          "sha": "d51d611941c729a0d61a582c409b0a88f63b5f02"
+        }
+      },
+      {
         "path": "test/repository-simplification-contract.test.mjs",
         "before": {
           "mode": "100644",
@@ -1512,7 +1523,7 @@
         },
         "after": {
           "mode": "100644",
-          "sha": "eb07c1261c2787f334512e81b0a4a08337dfa563"
+          "sha": "9a60bf41cba163cef6ad4302550de3b1ebab1ed1"
         }
       },
       {
