@@ -4,11 +4,11 @@
   "benchmark_blob": "7fb4db69e03fce5749ff1e3f48fc9a3d94bc8a5f",
   "candidate_blob": "7fb4db69e03fce5749ff1e3f48fc9a3d94bc8a5f",
   "source_status": "SESSION_PROPOSAL_REPORTED",
-  "origin": "Authorized post-PR132 scientific history review and documentary consolidation, 12 December 2026; no independent approval.",
+  "origin": "Authorized scientific and formal identity review after PR132, within PR133; no independent approval.",
   "authority": "PROPOSAL_ONLY_NO_APPROVAL",
   "relay": "REQUIRED_NOT_ATTESTED",
-  "selected": "ENGINEERING: reconcile scientific record, bounded observer convergence, and maintenance opportunities in existing documentation",
-  "next_action": "Review the exact successor CI and scientific claims; qualify only evidenced maintenance candidates and preserve all scientific and external open gates.",
+  "selected": "ENGINEERING: reconcile scientific record and formal identity at existing documentary owners",
+  "next_action": "Qualify exact-head CI and independent reader understanding before closing the engineering slice; preserve scientific and external obligations.",
   "session": {
     "global": [
       {
@@ -47,10 +47,10 @@
       },
       {
         "id": "SCIENTIFIC_RECORD",
-        "scope": "Historical source and renewed local replay, not external value",
-        "owner": "README.md and docs/DEVELOPMENT_TRAJECTORY.md",
+        "scope": "Historical source, bounded local replay and formal identity; no external value or new constitution",
+        "owner": "README.md, docs/COGNITIVE_RESPONSIBILITIES.md and docs/DEVELOPMENT_TRAJECTORY.md",
         "status": "PASS_SCOPED",
-        "oracles": "Historical Git counts, preserved F05 witness, negative comparator and observer boundary; target native selected tests",
+        "oracles": "Historical counts, F05 witness, negative comparator, observer boundary and formal identity mutation tests",
         "rollback": "Revert documentary successor and its source receipts"
       }
     ],
@@ -59,9 +59,9 @@
         "id": "ENGINEERING",
         "status": "OPEN",
         "needs": [],
-        "scope": "Scientific and epistemic organization of the existing product, software and repository",
-        "owner": "Existing README, trajectory, canonical roadmap and source owners",
-        "oracles": "Complete Git genealogy inventory; named native tests and physical document mutations; exact-head CI",
+        "scope": "Formal product, software, repository and ontological identity; preserve scientific record and executable constitution",
+        "owner": "Existing README, cognitive responsibilities, trajectory, canonical roadmap and source owners",
+        "oracles": "Native reader and history tests, constitutional boundary lesions, exact-head CI",
         "rollback": "Revert the semantic documentation change, restore exact prior pin and regenerate source receipts"
       },
       {
@@ -405,110 +405,110 @@
     {
       "id": "DIFF:GLOBAL:K0",
       "action": "KEEP_GAP",
-      "reason": "Session scientific review and canonical acceptance obligations are not equivalent; retain this declared difference without promoting a missing or independent proof.",
-      "evidence": "Exact BASE and source diff, native scientific-record and F05 replays; canonical owner unchanged."
+      "reason": "Session scientific and identity review does not satisfy the canonical acceptance obligation; preserve the declared difference and independent proof requirement.",
+      "evidence": "Exact BASE and source delta, native formal identity and scientific record tests; canonical owner unchanged."
     },
     {
       "id": "DIFF:GLOBAL:K1",
       "action": "KEEP_GAP",
-      "reason": "Session scientific review and canonical acceptance obligations are not equivalent; retain this declared difference without promoting a missing or independent proof.",
-      "evidence": "Exact BASE and source diff, native scientific-record and F05 replays; canonical owner unchanged."
+      "reason": "Session scientific and identity review does not satisfy the canonical acceptance obligation; preserve the declared difference and independent proof requirement.",
+      "evidence": "Exact BASE and source delta, native formal identity and scientific record tests; canonical owner unchanged."
     },
     {
       "id": "DIFF:GLOBAL:K2",
       "action": "KEEP_GAP",
-      "reason": "Session scientific review and canonical acceptance obligations are not equivalent; retain this declared difference without promoting a missing or independent proof.",
-      "evidence": "Exact BASE and source diff, native scientific-record and F05 replays; canonical owner unchanged."
+      "reason": "Session scientific and identity review does not satisfy the canonical acceptance obligation; preserve the declared difference and independent proof requirement.",
+      "evidence": "Exact BASE and source delta, native formal identity and scientific record tests; canonical owner unchanged."
     },
     {
       "id": "DIFF:GLOBAL:K3",
       "action": "KEEP_GAP",
-      "reason": "Session scientific review and canonical acceptance obligations are not equivalent; retain this declared difference without promoting a missing or independent proof.",
-      "evidence": "Exact BASE and source diff, native scientific-record and F05 replays; canonical owner unchanged."
+      "reason": "Session scientific and identity review does not satisfy the canonical acceptance obligation; preserve the declared difference and independent proof requirement.",
+      "evidence": "Exact BASE and source delta, native formal identity and scientific record tests; canonical owner unchanged."
     },
     {
       "id": "DIFF:GLOBAL:K4",
       "action": "KEEP_GAP",
-      "reason": "Session scientific review and canonical acceptance obligations are not equivalent; retain this declared difference without promoting a missing or independent proof.",
-      "evidence": "Exact BASE and source diff, native scientific-record and F05 replays; canonical owner unchanged."
+      "reason": "Session scientific and identity review does not satisfy the canonical acceptance obligation; preserve the declared difference and independent proof requirement.",
+      "evidence": "Exact BASE and source delta, native formal identity and scientific record tests; canonical owner unchanged."
     },
     {
       "id": "DIFF:GLOBAL:K5",
       "action": "KEEP_GAP",
-      "reason": "Session scientific review and canonical acceptance obligations are not equivalent; retain this declared difference without promoting a missing or independent proof.",
-      "evidence": "Exact BASE and source diff, native scientific-record and F05 replays; canonical owner unchanged."
+      "reason": "Session scientific and identity review does not satisfy the canonical acceptance obligation; preserve the declared difference and independent proof requirement.",
+      "evidence": "Exact BASE and source delta, native formal identity and scientific record tests; canonical owner unchanged."
     },
     {
       "id": "DIFF:LOCAL:ENGINEERING",
       "action": "KEEP_GAP",
-      "reason": "Session scientific review and canonical acceptance obligations are not equivalent; retain this declared difference without promoting a missing or independent proof.",
-      "evidence": "Exact BASE and source diff, native scientific-record and F05 replays; canonical owner unchanged."
+      "reason": "Session scientific and identity review does not satisfy the canonical acceptance obligation; preserve the declared difference and independent proof requirement.",
+      "evidence": "Exact BASE and source delta, native formal identity and scientific record tests; canonical owner unchanged."
     },
     {
       "id": "DIFF:LOCAL:OPERATE",
       "action": "KEEP_GAP",
-      "reason": "Session scientific review and canonical acceptance obligations are not equivalent; retain this declared difference without promoting a missing or independent proof.",
-      "evidence": "Exact BASE and source diff, native scientific-record and F05 replays; canonical owner unchanged."
+      "reason": "Session scientific and identity review does not satisfy the canonical acceptance obligation; preserve the declared difference and independent proof requirement.",
+      "evidence": "Exact BASE and source delta, native formal identity and scientific record tests; canonical owner unchanged."
     },
     {
       "id": "DIFF:LOCAL:VERIFY",
       "action": "KEEP_GAP",
-      "reason": "Session scientific review and canonical acceptance obligations are not equivalent; retain this declared difference without promoting a missing or independent proof.",
-      "evidence": "Exact BASE and source diff, native scientific-record and F05 replays; canonical owner unchanged."
+      "reason": "Session scientific and identity review does not satisfy the canonical acceptance obligation; preserve the declared difference and independent proof requirement.",
+      "evidence": "Exact BASE and source delta, native formal identity and scientific record tests; canonical owner unchanged."
     },
     {
       "id": "DIFF:RETICULUM:GLOBAL_STOP",
       "action": "KEEP_GAP",
-      "reason": "Session scientific review and canonical acceptance obligations are not equivalent; retain this declared difference without promoting a missing or independent proof.",
-      "evidence": "Exact BASE and source diff, native scientific-record and F05 replays; canonical owner unchanged."
+      "reason": "Session scientific and identity review does not satisfy the canonical acceptance obligation; preserve the declared difference and independent proof requirement.",
+      "evidence": "Exact BASE and source delta, native formal identity and scientific record tests; canonical owner unchanged."
     },
     {
       "id": "DIFF:RETICULUM:TYPED_AND",
       "action": "KEEP_GAP",
-      "reason": "Session scientific review and canonical acceptance obligations are not equivalent; retain this declared difference without promoting a missing or independent proof.",
-      "evidence": "Exact BASE and source diff, native scientific-record and F05 replays; canonical owner unchanged."
+      "reason": "Session scientific and identity review does not satisfy the canonical acceptance obligation; preserve the declared difference and independent proof requirement.",
+      "evidence": "Exact BASE and source delta, native formal identity and scientific record tests; canonical owner unchanged."
     },
     {
       "id": "REPO_ONLY:RETICULUM:AUDIT4",
       "action": "KEEP_GAP",
-      "reason": "Session scientific review and canonical acceptance obligations are not equivalent; retain this declared difference without promoting a missing or independent proof.",
-      "evidence": "Exact BASE and source diff, native scientific-record and F05 replays; canonical owner unchanged."
+      "reason": "Session scientific and identity review does not satisfy the canonical acceptance obligation; preserve the declared difference and independent proof requirement.",
+      "evidence": "Exact BASE and source delta, native formal identity and scientific record tests; canonical owner unchanged."
     },
     {
       "id": "REPO_ONLY:RETICULUM:CONVERGENCE_DETAIL",
       "action": "KEEP_GAP",
-      "reason": "Session scientific review and canonical acceptance obligations are not equivalent; retain this declared difference without promoting a missing or independent proof.",
-      "evidence": "Exact BASE and source diff, native scientific-record and F05 replays; canonical owner unchanged."
+      "reason": "Session scientific and identity review does not satisfy the canonical acceptance obligation; preserve the declared difference and independent proof requirement.",
+      "evidence": "Exact BASE and source delta, native formal identity and scientific record tests; canonical owner unchanged."
     },
     {
       "id": "REPO_ONLY:RETICULUM:HISTORICAL_F_PHASES",
       "action": "KEEP_GAP",
-      "reason": "Session scientific review and canonical acceptance obligations are not equivalent; retain this declared difference without promoting a missing or independent proof.",
-      "evidence": "Exact BASE and source diff, native scientific-record and F05 replays; canonical owner unchanged."
+      "reason": "Session scientific and identity review does not satisfy the canonical acceptance obligation; preserve the declared difference and independent proof requirement.",
+      "evidence": "Exact BASE and source delta, native formal identity and scientific record tests; canonical owner unchanged."
     },
     {
       "id": "REPO_ONLY:RETICULUM:LOCAL_DEFERRED",
       "action": "KEEP_GAP",
-      "reason": "Session scientific review and canonical acceptance obligations are not equivalent; retain this declared difference without promoting a missing or independent proof.",
-      "evidence": "Exact BASE and source diff, native scientific-record and F05 replays; canonical owner unchanged."
+      "reason": "Session scientific and identity review does not satisfy the canonical acceptance obligation; preserve the declared difference and independent proof requirement.",
+      "evidence": "Exact BASE and source delta, native formal identity and scientific record tests; canonical owner unchanged."
     },
     {
       "id": "REPO_ONLY:RETICULUM:OPERATIONAL_ENTRY",
       "action": "KEEP_GAP",
-      "reason": "Session scientific review and canonical acceptance obligations are not equivalent; retain this declared difference without promoting a missing or independent proof.",
-      "evidence": "Exact BASE and source diff, native scientific-record and F05 replays; canonical owner unchanged."
+      "reason": "Session scientific and identity review does not satisfy the canonical acceptance obligation; preserve the declared difference and independent proof requirement.",
+      "evidence": "Exact BASE and source delta, native formal identity and scientific record tests; canonical owner unchanged."
     },
     {
       "id": "REPO_ONLY:RETICULUM:SOURCE_ORACLES",
       "action": "KEEP_GAP",
-      "reason": "Session scientific review and canonical acceptance obligations are not equivalent; retain this declared difference without promoting a missing or independent proof.",
-      "evidence": "Exact BASE and source diff, native scientific-record and F05 replays; canonical owner unchanged."
+      "reason": "Session scientific and identity review does not satisfy the canonical acceptance obligation; preserve the declared difference and independent proof requirement.",
+      "evidence": "Exact BASE and source delta, native formal identity and scientific record tests; canonical owner unchanged."
     },
     {
       "id": "SESSION_ONLY:RETICULUM:SCIENTIFIC_RECORD",
       "action": "KEEP_GAP",
-      "reason": "Session scientific review and canonical acceptance obligations are not equivalent; retain this declared difference without promoting a missing or independent proof.",
-      "evidence": "Exact BASE and source diff, native scientific-record and F05 replays; canonical owner unchanged."
+      "reason": "Session scientific and identity review does not satisfy the canonical acceptance obligation; preserve the declared difference and independent proof requirement.",
+      "evidence": "Exact BASE and source delta, native formal identity and scientific record tests; canonical owner unchanged."
     }
   ],
   "source_decisions": [],
@@ -664,17 +664,22 @@
       {
         "path": "README.md",
         "before": "100644 blob 4aa2cef7dd5c9f891774a394964a227a63a9f9e6",
-        "after": "100644 blob 6c0739d554e2346605008c8431d734d5be321acc"
+        "after": "100644 blob 20d98b0fcd5277f454d1bfb9795fb41e941dd7c4"
       },
       {
         "path": "contracts/documentation-reader-dod.json",
         "before": "100644 blob 672c80f0b945f1417951c479026031c4ebe79ab9",
-        "after": "100644 blob 12d2ca701c9a7b4733139aeb79c50e5a83e35696"
+        "after": "100644 blob 3efcf119241063035015eb79b62d3968802bc9eb"
       },
       {
         "path": "contracts/repository-simplification-decisions.json",
         "before": "100644 blob 6934dea423ba5a09016e895f38dd4c6dd2f1f0d4",
-        "after": "100644 blob 0da7b0349bdb438a89e2e76f55ad46ed4cc9ef80"
+        "after": "100644 blob 9eee3073ef0e3facf7c0dcc01e902826de4cd100"
+      },
+      {
+        "path": "docs/COGNITIVE_RESPONSIBILITIES.md",
+        "before": "100644 blob 844f3d55664579f83d674bc83fbd7dd8ba9dcd5e",
+        "after": "100644 blob 8a4d455dd2815e17612c839193054f632d847dbd"
       },
       {
         "path": "docs/DEVELOPMENT_TRAJECTORY.md",
@@ -684,16 +689,16 @@
       {
         "path": "test/repository-simplification-contract.test.mjs",
         "before": "100644 blob a16282819aa9b0a81399d7c65fa1ec06865f407c",
-        "after": "100644 blob e88fb322b5c8a8b7d9a18ed7d83b4b7b3fe530d9"
+        "after": "100644 blob c71403fd8756a9243ca52c2d6a39597ecd760b45"
       }
     ],
     "after_next": "ENGINEERING",
     "decision": "KEEP",
-    "intent": "Document the cumulative scientific record, actual negative results, conditional observer convergence and priorities without changing cognition or governance authority.",
-    "before_assessment": "PR132 is merged; the root had no compact scientific record and the historical trajectory ended at PR46; F05 and F06 remain open.",
-    "after_assessment": "The README and historical trajectory are reconciled with exact Git history and bounded native replays; no cognitive or external gate promoted.",
-    "next_action": "Qualify exact-head CI and independent review; explore the existing assurance successor resolver only if the total maintenance cost and native oracles justify it.",
-    "rollback": "Revert the documentary successor, restore prior reader and source-transition pins and regenerate the existing reconciliation and census.",
+    "intent": "Reconcile scientific history and formally distinguish product, software, repository, functional identity and instance continuity without altering runtime constitution.",
+    "before_assessment": "PR132 merged; PR133 scientific review established adverse comparators but product and ontological definitions were compressed and underqualified.",
+    "after_assessment": "Root and existing cognitive owner now expose formal boundaries and adverse comparator; source pins and native physical identity tests preserve the constitution and inherited science.",
+    "next_action": "Qualify exact-head CI, independent reader interpretation and only evidenced simplification candidates; no scientific or external gate promoted.",
+    "rollback": "Revert the identity/documentation successor as a unit and restore the preceding reader, source transition, census and reconciliation witnesses.",
     "falsifiers": [
       {
         "hypothesis": "A reduced or selected policy is generally superior to the ordinary core.",
@@ -718,6 +723,12 @@
         "counterexample": "Independent product and real client evidence not observed; K1.REVIEW remains the first global open gate.",
         "oracle": "Canonical roadmap and independent external owners",
         "status": "BLOCKED_EXTERNAL"
+      },
+      {
+        "hypothesis": "A model, prompt, copied diary or proposed state establishes an iKant identity or successful commit.",
+        "counterexample": "Constitutional fields and instance boundaries reject model identity, fabricated continuity, false phenomenology, promoted parked roles and proposal-to-commit equivalence.",
+        "oracle": "Engineering formal identity preserves product/software/repository and constitutional boundaries; eight physical lesions, neutral restoration.",
+        "status": "REFUTED"
       }
     ],
     "external": "BLOCKED_EXTERNAL",
