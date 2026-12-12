@@ -73,10 +73,10 @@ function verticalMarkdown(slots,route,header,originalSoftwareB=null){
   :'**'+ONESHELL_BRAND.title+'** (logo non verificato)';
  const markdown=[
    identity,
-   '**ESITO** · '+md(slots.ESITO),
-   '---',
    '## A · '+labels[route]+' — risposta',
    ...(slots.A===''?[]:[fence(slots.A)]),
+   '---',
+   '**ESITO** · '+md(slots.ESITO),
    '### B · Origine ed esecuzione',
    md(slots.B),
    ...(originalSoftwareB===null?[]:[sameB(slots.B,originalSoftwareB)?'**B software originale** · identico al testo Host sopra (provenienze distinte).':'**B software originale** · '+md(originalSoftwareB)]),
@@ -98,14 +98,14 @@ export const HOST_VISUAL_RENDER_PLAN=Object.freeze({
  stack_axis:'VERTICAL',columns:1,side_by_side:false,
  desktop:Object.freeze({columns:1,A:'FULL_WIDTH_DOMINANT',B:'FULL_WIDTH_BELOW_A'}),
  mobile:'SIX_VERTICAL_SECTIONS_FULL_WIDTH',
- order:Object.freeze(['ESITO','A','B','PROVA','EDGE','NEXT']),
+ order:Object.freeze(['A','ESITO','B','PROVA','EDGE','NEXT']),
  A:'VERIFIED_OWNER_ANSWER_EXACT_OR_EMPTY_NO_HOST_AUTHORSHIP',
  B:'HOST_OBSERVATIONS_ONLY_SOFTWARE_B_REMAINS_IN_CANONICAL_FRAME',
  original_software_B:'IMMUTABLE_MACHINE_RECEIPT_FIELD',
  PROVA:'FULL_NO_CLAIM_OF_EXTERNAL_SIGNATURE',
  EDGE:'FIRST_OPEN_AND_LEAF',NEXT:'ONE_SAFE_STEP',
  appearance:'NEUTRAL_ACCESSIBLE_NO_FAKE_LOGO_OR_STATUS_BADGE',
- composition:Object.freeze({version:'OS/1.3',logo_box_css_px:28,logo_fit:'CONTAIN',
+ composition:Object.freeze({version:'OS/2.0',logo_box_css_px:28,logo_fit:'CONTAIN',
   logo_policy:'VERIFIED_COMPACT_INLINE_PREFERRED_EXACT_PIXELS_NOT_GATE',
   receipt_detail:'IN_FLOW_NO_OVERLAY_OR_NESTED_SCROLL',
   action_budget:'AUTHORIZED_OPERATIONS_NOT_EPISTEMIC_ELEMENTS',
@@ -250,8 +250,8 @@ export function renderOneShellReaderHtml({projection,locale='it',ownerEvidence=n
  const proofDetail=proofSummary===slots.PROVA&&!receiptRows?'':
    `<details><summary>${labels.proofOpen}</summary>${receiptRows}<p class="raw">${esc(slots.PROVA)}</p></details>`;
  const body=[
-  section('status',labels.status,`<p class="status">${esc(slots.ESITO)}</p><p class="hint">${labels.note}</p>`),
   section('answer',labels.answer,slots.A?`<p class="answer">${esc(slots.A)}</p>`:'','primary'),
+  section('status',labels.status,`<p class="status">${esc(slots.ESITO)}</p><p class="hint">${labels.note}</p>`),
   section('origin',labels.origin,`<p class="raw">${esc(slots.B)}</p>`+
     (machineB!==undefined?`<p class="raw"><strong>${labels.originOpen}</strong>: ${sameB(slots.B,machineB)?(locale==='it'?'identico al testo Host sopra; provenienze distinte.':'identical to Host text above; distinct provenance.'):esc(machineB)}</p>`:''),'technical'),
   section('proof',labels.proof,`<p class="raw">${esc(proofSummary)}</p>`+proofDetail,'technical'),

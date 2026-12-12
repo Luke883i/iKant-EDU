@@ -1,81 +1,47 @@
 {
   "schema": "ikant-roadmap-reconciliation/1",
-  "base_head": "797c91d2cf2632a647cb44aa7d8a50100c7de2b8",
+  "base_head": "ab65929a5e55113ba5f3988501797da2c56f5ee1",
   "benchmark_blob": "7fb4db69e03fce5749ff1e3f48fc9a3d94bc8a5f",
-  "candidate_blob": "7fb4db69e03fce5749ff1e3f48fc9a3d94bc8a5f",
+  "candidate_blob": "1b5c2be77c3924051cc53a9dca250d177874737e",
   "source_status": "SESSION_PROPOSAL_REPORTED",
-  "origin": "Local M4 T0 candidate from verified cumulative laboratory; no external approval.",
+  "origin": "User-authorized OS2.3 migration in isolated local laboratory; M4 parents retained, no approval or external proof.",
   "authority": "PROPOSAL_ONLY_NO_APPROVAL",
   "relay": "REQUIRED_NOT_ATTESTED",
-  "selected": "M4.A runtime maintenance",
-  "next_action": "Qualify source, native tests and independent CI before any promotion; retain Host and research gates.",
+  "selected": "OS2.3 single active presentation owner",
+  "next_action": "Qualify complete target-native campaign and independent ChatGPT Host installation before any promotion.",
   "session": {
     "global": [
       {
         "id": "K1",
         "status": "OPEN",
-        "scope": "SOURCE + TARGET_RUNTIME + EXTERNAL",
-        "reason": "T1/T2 local counterexamples; CI and independent evidence remain required"
+        "reason": "K1.REVIEW independent human acceptance still open"
       },
       {
         "id": "F05",
         "status": "OPEN",
-        "reason": "Independent cognitive necessity not demonstrated"
+        "reason": "Competitive causal cognitive value not established"
       },
       {
         "id": "F06",
         "status": "OPEN",
-        "reason": "Consumer closure not demonstrated"
+        "reason": "Consumer closure and contraction not demonstrated"
       }
     ],
     "reticulum": [
       {
-        "id": "LAB_ASSURANCE",
-        "status": "PROPOSED",
-        "scope": "SBOM, NIS2, DORA, GDPR, CRA, AI Act conditional; no external compliance claim",
-        "authority": 0
+        "id": "M4_CUMULATIVE",
+        "status": "PARTIAL",
+        "scope": "M4.A post-merge qualification; M4.B separate candidate; M4.C external evidence; no new authority"
       }
     ],
     "local": [
       {
-        "id": "T0",
-        "status": "BLOCKED_EXTERNAL",
-        "owner": "Runtime/release owner",
-        "positive": "Acquire official supported patched Node and validate native suite",
-        "negative": "Reject stale runtime or pin-only drift",
-        "rollback": "Freeze unsafe runtime; restore only qualified supported version"
-      },
-      {
-        "id": "T1",
+        "id": "OS2.3",
         "status": "PROPOSED",
-        "owner": "K1 builder/verifier",
-        "positive": "Native SBOM integrity and dependency denial",
-        "negative": "Reject false SBOM metadata",
-        "rollback": "Revert unshipped build candidate"
-      },
-      {
-        "id": "T2",
-        "status": "PROPOSED",
-        "owner": "K1 CI",
-        "positive": "Pinned actions, correct signer and verifier jobs",
-        "negative": "Reject altered permissions, subject, misplaced signer",
-        "rollback": "Revert unshipped workflow"
-      },
-      {
-        "id": "T3",
-        "status": "PROPOSED",
-        "owner": "StateVault and adaptive/diary consumers",
-        "positive": "Atomic withdrawal and reader invalidation",
-        "negative": "Mixed-version writer leaves stale reader",
-        "rollback": "Freeze all writers; preserve current data and revocation generations"
-      },
-      {
-        "id": "T4",
-        "status": "PROPOSED",
-        "owner": "Existing canonical assurance owners",
-        "positive": "Pinned native and independent evidence, no false promotion",
-        "negative": "Missing or stale AND leaf blocks promotion",
-        "rollback": "Stop promotion, preserve historical proof"
+        "owner": "OneShell presentation owner and handoff consumers",
+        "positive": "Native tests preserve machine ABI, exact A and four setup source hashes",
+        "negative": "Reject role swap, profile downgrade and changed source hashes",
+        "rollback": "Restore previous revision and installed source set without redispatch"
       }
     ]
   },
@@ -141,11 +107,11 @@
         "fields": []
       },
       {
-        "id": "SESSION_ONLY:RETICULUM:LAB_ASSURANCE",
+        "id": "REPO_ONLY:RETICULUM:LOCAL_DEFERRED",
         "fields": []
       },
       {
-        "id": "REPO_ONLY:RETICULUM:LOCAL_DEFERRED",
+        "id": "SESSION_ONLY:RETICULUM:M4_CUMULATIVE",
         "fields": []
       },
       {
@@ -169,23 +135,7 @@
         "fields": []
       },
       {
-        "id": "SESSION_ONLY:LOCAL:T0",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:LOCAL:T1",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:LOCAL:T2",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:LOCAL:T3",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:LOCAL:T4",
+        "id": "SESSION_ONLY:LOCAL:OS2.3",
         "fields": []
       },
       {
@@ -254,11 +204,11 @@
         "fields": []
       },
       {
-        "id": "SESSION_ONLY:RETICULUM:LAB_ASSURANCE",
+        "id": "REPO_ONLY:RETICULUM:LOCAL_DEFERRED",
         "fields": []
       },
       {
-        "id": "REPO_ONLY:RETICULUM:LOCAL_DEFERRED",
+        "id": "SESSION_ONLY:RETICULUM:M4_CUMULATIVE",
         "fields": []
       },
       {
@@ -282,23 +232,7 @@
         "fields": []
       },
       {
-        "id": "SESSION_ONLY:LOCAL:T0",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:LOCAL:T1",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:LOCAL:T2",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:LOCAL:T3",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:LOCAL:T4",
+        "id": "SESSION_ONLY:LOCAL:OS2.3",
         "fields": []
       },
       {
@@ -306,161 +240,157 @@
         "fields": []
       }
     ],
-    "source_changes": []
+    "source_changes": [
+      "$.roadmap_alignment.convergence.integration_qualification.handoff.entries",
+      "$.roadmap_alignment.convergence.integration_qualification.handoff.setup",
+      "$.roadmap_alignment.convergence.integration_qualification.leaves"
+    ]
   },
   "dispositions": [
     {
       "id": "DIFF:GLOBAL:K1",
       "action": "KEEP_GAP",
-      "reason": "Session proposal is a bounded integration overlay; missing or different canonical obligations remain normative and unclosed.",
-      "evidence": "Wave 8 local T0-T4 dossier; native roadmap comparison; no canonical changes."
+      "reason": "Session proposal and canonical benchmark remain distinct; no gate promotion from local migration.",
+      "evidence": "OS2.3 native evidence and parent GOLD"
     },
     {
       "id": "REPO_ONLY:GLOBAL:K0",
       "action": "KEEP_GAP",
-      "reason": "Session proposal is a bounded integration overlay; missing or different canonical obligations remain normative and unclosed.",
-      "evidence": "Wave 8 local T0-T4 dossier; native roadmap comparison; no canonical changes."
+      "reason": "Session proposal and canonical benchmark remain distinct; no gate promotion from local migration.",
+      "evidence": "OS2.3 native evidence and parent GOLD"
     },
     {
       "id": "REPO_ONLY:GLOBAL:K2",
       "action": "KEEP_GAP",
-      "reason": "Session proposal is a bounded integration overlay; missing or different canonical obligations remain normative and unclosed.",
-      "evidence": "Wave 8 local T0-T4 dossier; native roadmap comparison; no canonical changes."
+      "reason": "Session proposal and canonical benchmark remain distinct; no gate promotion from local migration.",
+      "evidence": "OS2.3 native evidence and parent GOLD"
     },
     {
       "id": "REPO_ONLY:GLOBAL:K3",
       "action": "KEEP_GAP",
-      "reason": "Session proposal is a bounded integration overlay; missing or different canonical obligations remain normative and unclosed.",
-      "evidence": "Wave 8 local T0-T4 dossier; native roadmap comparison; no canonical changes."
+      "reason": "Session proposal and canonical benchmark remain distinct; no gate promotion from local migration.",
+      "evidence": "OS2.3 native evidence and parent GOLD"
     },
     {
       "id": "REPO_ONLY:GLOBAL:K4",
       "action": "KEEP_GAP",
-      "reason": "Session proposal is a bounded integration overlay; missing or different canonical obligations remain normative and unclosed.",
-      "evidence": "Wave 8 local T0-T4 dossier; native roadmap comparison; no canonical changes."
+      "reason": "Session proposal and canonical benchmark remain distinct; no gate promotion from local migration.",
+      "evidence": "OS2.3 native evidence and parent GOLD"
     },
     {
       "id": "REPO_ONLY:GLOBAL:K5",
       "action": "KEEP_GAP",
-      "reason": "Session proposal is a bounded integration overlay; missing or different canonical obligations remain normative and unclosed.",
-      "evidence": "Wave 8 local T0-T4 dossier; native roadmap comparison; no canonical changes."
+      "reason": "Session proposal and canonical benchmark remain distinct; no gate promotion from local migration.",
+      "evidence": "OS2.3 native evidence and parent GOLD"
     },
     {
       "id": "REPO_ONLY:LOCAL:ENGINEERING",
       "action": "KEEP_GAP",
-      "reason": "Session proposal is a bounded integration overlay; missing or different canonical obligations remain normative and unclosed.",
-      "evidence": "Wave 8 local T0-T4 dossier; native roadmap comparison; no canonical changes."
+      "reason": "Session proposal and canonical benchmark remain distinct; no gate promotion from local migration.",
+      "evidence": "OS2.3 native evidence and parent GOLD"
     },
     {
       "id": "REPO_ONLY:LOCAL:OPERATE",
       "action": "KEEP_GAP",
-      "reason": "Session proposal is a bounded integration overlay; missing or different canonical obligations remain normative and unclosed.",
-      "evidence": "Wave 8 local T0-T4 dossier; native roadmap comparison; no canonical changes."
+      "reason": "Session proposal and canonical benchmark remain distinct; no gate promotion from local migration.",
+      "evidence": "OS2.3 native evidence and parent GOLD"
     },
     {
       "id": "REPO_ONLY:LOCAL:VERIFY",
       "action": "KEEP_GAP",
-      "reason": "Session proposal is a bounded integration overlay; missing or different canonical obligations remain normative and unclosed.",
-      "evidence": "Wave 8 local T0-T4 dossier; native roadmap comparison; no canonical changes."
+      "reason": "Session proposal and canonical benchmark remain distinct; no gate promotion from local migration.",
+      "evidence": "OS2.3 native evidence and parent GOLD"
     },
     {
       "id": "REPO_ONLY:RETICULUM:AUDIT4",
       "action": "KEEP_GAP",
-      "reason": "Session proposal is a bounded integration overlay; missing or different canonical obligations remain normative and unclosed.",
-      "evidence": "Wave 8 local T0-T4 dossier; native roadmap comparison; no canonical changes."
+      "reason": "Session proposal and canonical benchmark remain distinct; no gate promotion from local migration.",
+      "evidence": "OS2.3 native evidence and parent GOLD"
     },
     {
       "id": "REPO_ONLY:RETICULUM:CONVERGENCE_DETAIL",
       "action": "KEEP_GAP",
-      "reason": "Session proposal is a bounded integration overlay; missing or different canonical obligations remain normative and unclosed.",
-      "evidence": "Wave 8 local T0-T4 dossier; native roadmap comparison; no canonical changes."
+      "reason": "Session proposal and canonical benchmark remain distinct; no gate promotion from local migration.",
+      "evidence": "OS2.3 native evidence and parent GOLD"
     },
     {
       "id": "REPO_ONLY:RETICULUM:GLOBAL_STOP",
       "action": "KEEP_GAP",
-      "reason": "Session proposal is a bounded integration overlay; missing or different canonical obligations remain normative and unclosed.",
-      "evidence": "Wave 8 local T0-T4 dossier; native roadmap comparison; no canonical changes."
+      "reason": "Session proposal and canonical benchmark remain distinct; no gate promotion from local migration.",
+      "evidence": "OS2.3 native evidence and parent GOLD"
     },
     {
       "id": "REPO_ONLY:RETICULUM:HISTORICAL_F_PHASES",
       "action": "KEEP_GAP",
-      "reason": "Session proposal is a bounded integration overlay; missing or different canonical obligations remain normative and unclosed.",
-      "evidence": "Wave 8 local T0-T4 dossier; native roadmap comparison; no canonical changes."
+      "reason": "Session proposal and canonical benchmark remain distinct; no gate promotion from local migration.",
+      "evidence": "OS2.3 native evidence and parent GOLD"
     },
     {
       "id": "REPO_ONLY:RETICULUM:LOCAL_DEFERRED",
       "action": "KEEP_GAP",
-      "reason": "Session proposal is a bounded integration overlay; missing or different canonical obligations remain normative and unclosed.",
-      "evidence": "Wave 8 local T0-T4 dossier; native roadmap comparison; no canonical changes."
+      "reason": "Session proposal and canonical benchmark remain distinct; no gate promotion from local migration.",
+      "evidence": "OS2.3 native evidence and parent GOLD"
     },
     {
       "id": "REPO_ONLY:RETICULUM:OPERATIONAL_ENTRY",
       "action": "KEEP_GAP",
-      "reason": "Session proposal is a bounded integration overlay; missing or different canonical obligations remain normative and unclosed.",
-      "evidence": "Wave 8 local T0-T4 dossier; native roadmap comparison; no canonical changes."
+      "reason": "Session proposal and canonical benchmark remain distinct; no gate promotion from local migration.",
+      "evidence": "OS2.3 native evidence and parent GOLD"
     },
     {
       "id": "REPO_ONLY:RETICULUM:SOURCE_ORACLES",
       "action": "KEEP_GAP",
-      "reason": "Session proposal is a bounded integration overlay; missing or different canonical obligations remain normative and unclosed.",
-      "evidence": "Wave 8 local T0-T4 dossier; native roadmap comparison; no canonical changes."
+      "reason": "Session proposal and canonical benchmark remain distinct; no gate promotion from local migration.",
+      "evidence": "OS2.3 native evidence and parent GOLD"
     },
     {
       "id": "REPO_ONLY:RETICULUM:TYPED_AND",
       "action": "KEEP_GAP",
-      "reason": "Session proposal is a bounded integration overlay; missing or different canonical obligations remain normative and unclosed.",
-      "evidence": "Wave 8 local T0-T4 dossier; native roadmap comparison; no canonical changes."
+      "reason": "Session proposal and canonical benchmark remain distinct; no gate promotion from local migration.",
+      "evidence": "OS2.3 native evidence and parent GOLD"
     },
     {
       "id": "SESSION_ONLY:GLOBAL:F05",
       "action": "KEEP_GAP",
-      "reason": "Session proposal is a bounded integration overlay; missing or different canonical obligations remain normative and unclosed.",
-      "evidence": "Wave 8 local T0-T4 dossier; native roadmap comparison; no canonical changes."
+      "reason": "Session proposal and canonical benchmark remain distinct; no gate promotion from local migration.",
+      "evidence": "OS2.3 native evidence and parent GOLD"
     },
     {
       "id": "SESSION_ONLY:GLOBAL:F06",
       "action": "KEEP_GAP",
-      "reason": "Session proposal is a bounded integration overlay; missing or different canonical obligations remain normative and unclosed.",
-      "evidence": "Wave 8 local T0-T4 dossier; native roadmap comparison; no canonical changes."
+      "reason": "Session proposal and canonical benchmark remain distinct; no gate promotion from local migration.",
+      "evidence": "OS2.3 native evidence and parent GOLD"
     },
     {
-      "id": "SESSION_ONLY:LOCAL:T0",
+      "id": "SESSION_ONLY:LOCAL:OS2.3",
       "action": "KEEP_GAP",
-      "reason": "Session proposal is a bounded integration overlay; missing or different canonical obligations remain normative and unclosed.",
-      "evidence": "Wave 8 local T0-T4 dossier; native roadmap comparison; no canonical changes."
+      "reason": "Session proposal and canonical benchmark remain distinct; no gate promotion from local migration.",
+      "evidence": "OS2.3 native evidence and parent GOLD"
     },
     {
-      "id": "SESSION_ONLY:LOCAL:T1",
+      "id": "SESSION_ONLY:RETICULUM:M4_CUMULATIVE",
       "action": "KEEP_GAP",
-      "reason": "Session proposal is a bounded integration overlay; missing or different canonical obligations remain normative and unclosed.",
-      "evidence": "Wave 8 local T0-T4 dossier; native roadmap comparison; no canonical changes."
-    },
-    {
-      "id": "SESSION_ONLY:LOCAL:T2",
-      "action": "KEEP_GAP",
-      "reason": "Session proposal is a bounded integration overlay; missing or different canonical obligations remain normative and unclosed.",
-      "evidence": "Wave 8 local T0-T4 dossier; native roadmap comparison; no canonical changes."
-    },
-    {
-      "id": "SESSION_ONLY:LOCAL:T3",
-      "action": "KEEP_GAP",
-      "reason": "Session proposal is a bounded integration overlay; missing or different canonical obligations remain normative and unclosed.",
-      "evidence": "Wave 8 local T0-T4 dossier; native roadmap comparison; no canonical changes."
-    },
-    {
-      "id": "SESSION_ONLY:LOCAL:T4",
-      "action": "KEEP_GAP",
-      "reason": "Session proposal is a bounded integration overlay; missing or different canonical obligations remain normative and unclosed.",
-      "evidence": "Wave 8 local T0-T4 dossier; native roadmap comparison; no canonical changes."
-    },
-    {
-      "id": "SESSION_ONLY:RETICULUM:LAB_ASSURANCE",
-      "action": "KEEP_GAP",
-      "reason": "Session proposal is a bounded integration overlay; missing or different canonical obligations remain normative and unclosed.",
-      "evidence": "Wave 8 local T0-T4 dossier; native roadmap comparison; no canonical changes."
+      "reason": "Session proposal and canonical benchmark remain distinct; no gate promotion from local migration.",
+      "evidence": "OS2.3 native evidence and parent GOLD"
     }
   ],
-  "source_decisions": [],
+  "source_decisions": [
+    {
+      "path": "$.roadmap_alignment.convergence.integration_qualification.handoff.entries",
+      "reason": "Update only live handoff setup cardinality and entry count for single owner; preserve historic profile and status.",
+      "evidence": "test/session-handoff.test.mjs"
+    },
+    {
+      "path": "$.roadmap_alignment.convergence.integration_qualification.handoff.setup",
+      "reason": "Update only live handoff setup cardinality and entry count for single owner; preserve historic profile and status.",
+      "evidence": "test/session-handoff.test.mjs"
+    },
+    {
+      "path": "$.roadmap_alignment.convergence.integration_qualification.leaves",
+      "reason": "Update only live handoff setup cardinality and entry count for single owner; preserve historic profile and status.",
+      "evidence": "test/session-handoff.test.mjs"
+    }
+  ],
   "f05_development_stop": {
     "schema": "ikant-f05-development-stop/1",
     "scope": "SCOPED_DEVELOPMENT_DELIVERY_ONLY",
@@ -606,122 +536,193 @@
   },
   "convergence_trace": {
     "schema": "ikant-roadmap-convergence-trace/1",
-    "base_head": "797c91d2cf2632a647cb44aa7d8a50100c7de2b8",
-    "previous_packet": "3799a2537eacfce094329e37483e977c3ba5afea",
+    "base_head": "ab65929a5e55113ba5f3988501797da2c56f5ee1",
+    "previous_packet": "1965c40965f3dce8f11fa1b89ae516c744a1d268",
     "before_next": "ENGINEERING",
     "changes": [
       {
-        "path": ".github/workflows/ci.yml",
-        "before": "100644 blob b1ad3f4d637afa359a2dca965f5b7d91bb7c2477",
-        "after": "100644 blob d4a1c1f7e0136ba520794ddd250dd2f4ee877b65"
-      },
-      {
-        "path": ".github/workflows/k1-provenance.yml",
-        "before": "100644 blob 3a4fec5593ba10552da530d102e50acd577fecf5",
-        "after": "100644 blob d2d00837b0dd8a6bd112cf14a77b400d73dc8cc3"
-      },
-      {
-        "path": ".github/workflows/product-delivery.yml",
-        "before": "100644 blob b3810381fd65e8c5fff014b541c16d27135f76d8",
-        "after": "100644 blob a0b34b7d9255b47072102bb243910c21ef1137b2"
-      },
-      {
-        "path": ".github/workflows/session-handoff.yml",
-        "before": "100644 blob b57ec4a0b6b5d12f09db85c74d5b1d3846240a0b",
-        "after": "100644 blob 858be38cfe33338aadf357dcac7e8b9ad08074e2"
-      },
-      {
-        "path": ".node-version",
-        "before": "100644 blob 85e502778f623f5950dd0115cb1f9c501d0a76ab",
-        "after": "100644 blob 63760dc70940783680cca2a34d3c8fee6e28e11b"
-      },
-      {
-        "path": "README.md",
-        "before": "100644 blob b0b22ac9aded3328bbda057f50a6e5ae82ed87a8",
-        "after": "100644 blob be828f33d7643a36ba8a723fb8f09ce80c0b1899"
+        "path": "contracts/canonical-roadmap.json",
+        "before": "100644 blob 7fb4db69e03fce5749ff1e3f48fc9a3d94bc8a5f",
+        "after": "100644 blob 1b5c2be77c3924051cc53a9dca250d177874737e"
       },
       {
         "path": "contracts/documentation-reader-dod.json",
-        "before": "100644 blob 8069f9db0627db2cb1e5ba77f77af8daae730ef8",
-        "after": "100644 blob aea11665b27c6bbae2f6982d89d14c1925124f64"
-      },
-      {
-        "path": "contracts/k3-post44-minimal-deploy-dod.json",
-        "before": "100644 blob 6fe61cf67e90f33b26e5d802ea0a199f8abb0416",
-        "after": "100644 blob a4cc2d3d728efae4fe09b351bf752f996f9e1532"
+        "before": "100644 blob aea11665b27c6bbae2f6982d89d14c1925124f64",
+        "after": "100644 blob b0704c0756e4e73650dd3c6dcc24f6326537a3df"
       },
       {
         "path": "contracts/repository-simplification-decisions.json",
-        "before": "100644 blob 504e63a063eb33e06c44e97cdb9240936dbca666",
-        "after": "100644 blob 4d0b6cdaf6fdb36b1205d5e55c3cfef1125cd6b2"
+        "before": "100644 blob 4d0b6cdaf6fdb36b1205d5e55c3cfef1125cd6b2",
+        "after": "100644 blob fda78cb2630c75bec5c44a7fe3c00d438ddaf070"
       },
       {
-        "path": "docs/K3_POST44_RENDER_PILOT.md",
-        "before": "100644 blob 1ed37c83046cb44dd17ecb09f4306c7b2ad787da",
-        "after": "100644 blob 2adeef192b6cc8be0f604c2e438125d81a28e06c"
+        "path": "contracts/session-chat-readiness-dod.json",
+        "before": "100644 blob c0edcb1c2d97f0748345792b221977c9585735fc",
+        "after": "100644 blob 42b55206b919ede3844f6435b0b8e8ce951d78d4"
       },
       {
-        "path": "docs/MCP_FIRST_DEVELOPER.md",
-        "before": "100644 blob 54e6db024a9e5ebf6f46ee2003c01ec262e2e3ff",
-        "after": "100644 blob c4e367e31a0eb1da311c5a8b8aea5f7a712f87e8"
+        "path": "docs/DOCUMENTATION_REGISTER.md",
+        "before": "100644 blob 5fa86d77465605289887e491ddf6b364a6165484",
+        "after": "100644 blob 1fbcdf806256ddd0d0169e9e57e36ab4897beb43"
       },
       {
-        "path": "docs/MCP_RENDER_GATES.md",
-        "before": "100644 blob e080a66eed99bede6d9182a437b3a605dc97e0cc",
-        "after": "100644 blob b691d73ec167a5de36915880d8e6d2724a0663c5"
+        "path": "project/INSTALL_SESSION_CHAT.md",
+        "before": "100644 blob 90f93fd1338b1a771faf198c60ae46c414a15d32",
+        "after": "100644 blob 17010a3fe99a9ff4f003386ab069f135922d67f0"
       },
       {
-        "path": "scripts/k3-post44-gate.mjs",
-        "before": "100644 blob 554be9b296cdf7b9b7921c61ba1ea8b26b7161bb",
-        "after": "100644 blob 46ab71dec5f0c76928a2ee72221234a1f814a4c3"
+        "path": "project/ONESHELL_EPISTEMIC_LIBRARY.md",
+        "before": "100644 blob 0d64f4bcee0d06f0ac43f5d7acf35d3a26483a41",
+        "after": "100644 blob 78b91cd1eac2b448d71c8d339589b43e3474dfb8"
       },
       {
-        "path": "scripts/k3-render-readiness-check.mjs",
-        "before": "100644 blob 2593c29fee9ef1973dd8d1130f0375b765c119a9",
-        "after": "100644 blob 852fb6bd2b26b560d82bc9b70d0a2308205b2e14"
+        "path": "project/ONESHELL_PRESENTATION.md",
+        "before": "100644 blob f6840508c34e6a0f6725d8dbae7540d71f3c5563",
+        "after": "100644 blob 550acabadcbd03837fff0d91600015eaca0244e4"
       },
       {
-        "path": "scripts/k3-render-readiness-mutants.mjs",
-        "before": "100644 blob 9d079659fa9ff0f36474cd9e44e7e5245ba598b9",
-        "after": "100644 blob 010ccdc6d4e24ad8b86d382c976f08500292ad3a"
+        "path": "project/PROMPT.md",
+        "before": "100644 blob be92cb1b94536d1ccfbc3d4762ecf1a52bb4b9b2",
+        "after": "100644 blob 00be932862d17bf384b4929f670e8e9c6e8ff204"
       },
       {
-        "path": "test/k1-build.test.mjs",
-        "before": "100644 blob 5abbdbf329f62e2b72fc54085c2f575ace5f2f07",
-        "after": "100644 blob cfd23f6c6c80a272c80eb6f13b06bd435e203377"
+        "path": "scripts/adaptive-local-adoption.mjs",
+        "before": "100644 blob 393fb76ff80b07111e01280e083ab3ce92f2ec3a",
+        "after": "100644 blob 036de6e2819106e39256db0b5f3c3a0457478b70"
       },
       {
-        "path": "test/render-ingress.test.mjs",
-        "before": "100644 blob 1e0d93173665458d0eea46d2d7486246fd27bbc0",
-        "after": "100644 blob 802e2de09deea39d72620a5b68ec304de838dba1"
+        "path": "scripts/adaptive-recurrent-learning.mjs",
+        "before": "100644 blob d0f6ce7301bac3a292f943b8d78400716ab82a11",
+        "after": "100644 blob 13918767258132234cba0194680b977aa171baa8"
+      },
+      {
+        "path": "scripts/build-session-handoff.mjs",
+        "before": "100644 blob dd1aba12508569f149f6f770be3f848e5f281cd9",
+        "after": "100644 blob 4ed995af830cbaf2896375cf9591494174690e41"
+      },
+      {
+        "path": "scripts/k2-handoff-contract-check.mjs",
+        "before": "100644 blob 06f5d992280882be70e022a27f37ac9e964f3cdb",
+        "after": "100644 blob 19dcca15c359987ea8bd6d8ca214ffaab59fafa6"
+      },
+      {
+        "path": "scripts/recurrent-integral-completion.mjs",
+        "before": "100644 blob 393007c3f4c008c02c77886274a80549e9c90346",
+        "after": "100644 blob a1f16eccfe182d8a31205cf4ae3d17494346bea6"
+      },
+      {
+        "path": "scripts/session-chat-readiness.mjs",
+        "before": "100644 blob 9be2e14d937237ceb5a541dd6438dd81192f370b",
+        "after": "100644 blob abc7ae6aee159fc8a22a2a22bc6e03cc9e2cbcf5"
+      },
+      {
+        "path": "scripts/verify-session-handoff.py",
+        "before": "100644 blob 98077205efc6d5268a585e1a79ecb8fc1654efe5",
+        "after": "100644 blob c5a29e860e7cbda6f1248801ea167c904d064230"
+      },
+      {
+        "path": "src/oneshell-visual.mjs",
+        "before": "100644 blob 0eadb4124470ee2c4f69b8f18c9d28e8d1568d1d",
+        "after": "100644 blob ab46c26cc5992d04d7c9066de1fbd5cad6538396"
+      },
+      {
+        "path": "test/adaptive-local-adoption.test.mjs",
+        "before": "100644 blob 9fd25de32536b15fa542f334655028a55fafdd26",
+        "after": "100644 blob f33e34346c715ef1d9f8abe69086daa0d3d3b1af"
+      },
+      {
+        "path": "test/adaptive-recurrent-learning.test.mjs",
+        "before": "100644 blob 71e5361ed031a74f479cfb2fd32dcca08440d961",
+        "after": "100644 blob 5b58fe80c5641bc2eed5997f1c1e95946e24fa72"
+      },
+      {
+        "path": "test/central-self-handoff-coherence.test.mjs",
+        "before": "100644 blob d50223f96111f35a7e6a0fdda9aeb6f3cb144929",
+        "after": "100644 blob 27552facb9bae5e4bdbe4283213ae06e3d5052af"
+      },
+      {
+        "path": "test/counterfactual-epistemic-revision-seed.test.mjs",
+        "before": "100644 blob 4285d17685ce4a987da7ee134ebe44d5419139ea",
+        "after": "100644 blob fdc9772d1187ea001ba557f83b4c7fde355ac818"
+      },
+      {
+        "path": "test/counterfactual-epistemic-revision.test.mjs",
+        "before": "100644 blob 52a2f3eab9c0c5a8ebd1bf92d1c6513a45530940",
+        "after": "100644 blob b8f1d26937ec54ec534cf7c6ee0a13edbc7459ff"
+      },
+      {
+        "path": "test/documentation-reticulum.test.mjs",
+        "before": "100644 blob 195d836822361f0d968798a3e4a15cb720e78af0",
+        "after": "100644 blob 7b9ffb00a9b62d2e7eaee829c33a40e067bdeaad"
+      },
+      {
+        "path": "test/handoff-link-live-contract.test.mjs",
+        "before": "100644 blob def1538ec9122589d123561af16132a8bcae09ff",
+        "after": "100644 blob 0146ed7e0647f56ea06a11efe494b12cd735190b"
+      },
+      {
+        "path": "test/oneshell-presentation-owner.test.mjs",
+        "before": "100644 blob 147072cb014f2dca2d90b8cb841f015f682cb4f1",
+        "after": "100644 blob 899c921225c3c2ee83741c689e3892079101767d"
+      },
+      {
+        "path": "test/pr3-visual.test.mjs",
+        "before": "100644 blob 58e1d96aca61e302b695212ed58cfb43ebbd655c",
+        "after": "100644 blob e8dbbf4488829f39f0cc86ef4fac1ae06936fa22"
+      },
+      {
+        "path": "test/progressive-bootstrap.test.mjs",
+        "before": "100644 blob 96d535e50f707f3ba62194b021300405716f572d",
+        "after": "100644 blob 14b92de2f9ce0e7b76ce652bd4dbc8a02d6d70e6"
+      },
+      {
+        "path": "test/recurrent-reflection.test.mjs",
+        "before": "100644 blob 38c562aa4645dce78fd064d4a42116726b5f4393",
+        "after": "100644 blob 9b1cbcd09188071b6ad2c27fef40484028ba2b42"
       },
       {
         "path": "test/repository-simplification-contract.test.mjs",
-        "before": "100644 blob 3e8fa3b052766b50abcde1e1a08a7f9db5bb9843",
-        "after": "100644 blob a5a24ea9b07b4ab50838cdfbffb4e9091d8becb2"
+        "before": "100644 blob a5a24ea9b07b4ab50838cdfbffb4e9091d8becb2",
+        "after": "100644 blob babf82393f8726720a38f5a13588f16669883dad"
+      },
+      {
+        "path": "test/session-handoff.test.mjs",
+        "before": "100644 blob f926aaa6472325856b49ca7b08c5583d548c5fa0",
+        "after": "100644 blob 67dd388d0d42a7d9684fd9a2a483d5c0463feec8"
+      },
+      {
+        "path": "test/w4-guided-reader.test.mjs",
+        "before": "100644 blob d4a17314e2970c345e29a8d59c03186fc3c27068",
+        "after": "100644 blob b2dc6bc83430ba71bd06dba2f1868d90b49b1b07"
       }
     ],
     "after_next": "ENGINEERING",
     "decision": "KEEP",
-    "intent": "Qualify security release Node 22.24.0, existing K3 and critical release workflow consumers; preserve research epoch and state authority.",
-    "before_assessment": "Main green on GitHub; old pin 22.22.0 and previous T0 trial census refuted.",
-    "after_assessment": "Signed runtime acquired, critical workflow consumers and active K3 references reconciled; selected K3 and K1 source checks passed. Full native and external qualification remain separate.",
+    "intent": "Contract OneShell presentation owners, preserve machine ABI and independent acceptance boundaries.",
+    "before_assessment": "P009 local prototype has unresolved native consumer compatibility and two owners.",
+    "after_assessment": "Single active owner with legacy archive compatibility; targeted checks and physical lesions recorded, full native and external qualification remain separate.",
     "falsifiers": [
       {
-        "hypothesis": "Updating the runtime pin alone is sufficient",
-        "counterexample": "Prior trial pin-only breaks K3 and Render test",
-        "oracle": "Inherited M2 pin-only counterexample",
+        "hypothesis": "Only changing the presentation documents is sufficient",
+        "counterexample": "Original P009 candidate fails eleven native checks",
+        "oracle": "Native owner and handoff contract tests",
         "status": "REFUTED"
       },
       {
-        "hypothesis": "Native CI on the candidate can be assumed from green main",
-        "counterexample": "No candidate PR or CI observed on GitHub",
-        "oracle": "Exact candidate SHA CI readback",
+        "hypothesis": "Unknown or downgraded setup profile may be accepted",
+        "counterexample": "Physical archive lock changes without approved setup shape",
+        "oracle": "K2H SETUP native verifier",
+        "status": "PASS_SCOPED"
+      },
+      {
+        "hypothesis": "Local preview proves the native ChatGPT rendering",
+        "counterexample": "No independently witnessed exact-source Host frame",
+        "oracle": "Independent Host installation and field acceptance",
         "status": "BLOCKED_EXTERNAL"
       }
     ],
-    "next_action": "Run current, history, full native and mutation campaigns on isolated exact candidate checkouts.",
-    "rollback": "Discard isolated candidate before release; never restore a vulnerable runtime or old writers after actual effects.",
+    "next_action": "Qualify complete target-native campaign and independent ChatGPT Host installation before any promotion.",
+    "rollback": "Restore post-PR136 source and installed Project resources, without redispatch or state change.",
     "external": "BLOCKED_EXTERNAL",
     "attestation": "HOST_REPORTED_NOT_INDEPENDENTLY_ATTESTED"
   }

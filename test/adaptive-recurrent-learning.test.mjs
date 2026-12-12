@@ -910,3 +910,6 @@ test('F05 class source migration preserves an actual predecessor checkpoint',()=
 // Authentic pre-PR134 main has the same adoption/controller and StateVault bytes
 // as the current main. Preserve its checkpoint as an explicit ordered epoch.
 test('T3 withdrawal source migration preserves an actual predecessor checkpoint',()=>assertPinnedMethodMigration('68375e81fe37e2132800da60f6d446dc6c05e39e','34299a7361b092bec65a034f468c05f4c27cb3e596c5885f3a9dcb1282a28941','657812f64b8705163b34583f11cf782db5d7543a'));
+
+// Presentation-only source successor: preserve the old checkpoint via the existing explicit epoch.
+test('OS2 presentation source migration preserves an actual predecessor checkpoint',()=>assertPinnedMethodMigration('ab65929a5e55113ba5f3988501797da2c56f5ee1','a335b87f1abdb5146236e1f02fd75af1fb8ecd2208636a83c96dd4c4a6dae85e','393fb76ff80b07111e01280e083ab3ce92f2ec3a'));

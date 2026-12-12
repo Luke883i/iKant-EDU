@@ -36,9 +36,10 @@ export const loadCompletion=()=>json(PATH);
 // This is evidence recovery, never a grant or runtime dependency.
 const SOURCE_MANIFEST='contracts/repository-simplification-decisions.json';
 const SOURCE_HISTORY=Object.freeze({commit:'1ece6d3147c53e83e62b5e3df3d4cb603597f0b6',tree:'37f1477f650a752537df4c1fdebb8176cd6e3971',blob:'cfd1e0cd6776a7f77fd9146ce04a44b982ee6ed4'});
+const OS2_BASE='ab65929a5e55113ba5f3988501797da2c56f5ee1',OS2_TREE='a9238f23fd7406dc3de50c2293b5a221898d21e2',OS2_MANIFEST='4d0b6cdaf6fdb36b1205d5e55c3cfef1125cd6b2';
 export function loadSourceManifest(root=ROOT){
  const compact=JSON.parse(readFileSync(join(root,SOURCE_MANIFEST)));
- must(compact?.schema==='ikant-source-manifest-projection/3'&&same(keys(compact),['engineering_source_transition','history','schema'])&&same(compact.history,SOURCE_HISTORY),'SOURCE_PROJECTION');
+ must(compact?.schema==='ikant-source-manifest-projection/4'&&same(keys(compact),['engineering_source_transition','history','oneshell_source_transition','schema'])&&same(compact.history,SOURCE_HISTORY),'SOURCE_PROJECTION');
  const at=(...args)=>execFileSync('git',['--no-replace-objects',...args],{cwd:root,maxBuffer:2**24});
  must(at('rev-parse',SOURCE_HISTORY.commit+'^{tree}').toString().trim()===SOURCE_HISTORY.tree,'SOURCE_HISTORY_TREE');
  must(spawnSync('git',['--no-replace-objects','merge-base','--is-ancestor',SOURCE_HISTORY.commit,'HEAD'],{cwd:root}).status===0,'SOURCE_HISTORY_ANCESTRY');
@@ -46,7 +47,12 @@ export function loadSourceManifest(root=ROOT){
  must(blob(raw)===SOURCE_HISTORY.blob,'SOURCE_HISTORY_BLOB');
  const history=JSON.parse(raw);
  must(!Object.hasOwn(history,'engineering_source_transition')&&compact.engineering_source_transition?.schema==='ikant-engineering-source-transition/1'&&compact.engineering_source_transition.source_base_sha===SOURCE_HISTORY.commit&&compact.engineering_source_transition.source_base_tree===SOURCE_HISTORY.tree&&compact.engineering_source_transition.authority===0&&compact.engineering_source_transition.external_release==='BLOCKED_EXTERNAL','SOURCE_PROJECTION_TRANSITION');
- return {...history,engineering_source_transition:compact.engineering_source_transition};
+ const os2=compact.oneshell_source_transition;
+ must(at('rev-parse',OS2_BASE+'^{tree}').toString().trim()===OS2_TREE&&spawnSync('git',['--no-replace-objects','merge-base','--is-ancestor',OS2_BASE,'HEAD'],{cwd:root}).status===0,'SOURCE_PROJECTION_OS2_BASE');
+ const prior=at('show',OS2_BASE+':'+SOURCE_MANIFEST);
+ must(blob(prior)===OS2_MANIFEST&&same(JSON.parse(prior).engineering_source_transition,compact.engineering_source_transition),'SOURCE_PROJECTION_OS2_HISTORY');
+ must(os2?.schema==='ikant-oneshell-source-transition/1'&&os2.source_base_sha===OS2_BASE&&os2.source_base_tree===OS2_TREE&&os2.authority===0&&os2.external_release==='BLOCKED_EXTERNAL'&&Array.isArray(os2.files)&&new Set(os2.files.map(r=>r.path)).size===os2.files.length,'SOURCE_PROJECTION_OS2_TRANSITION');
+ return {...history,engineering_source_transition:compact.engineering_source_transition,oneshell_source_transition:os2};
 }
 
 // Preserve each caller's independently derived historical pin. Only an exact
@@ -54,11 +60,18 @@ export function loadSourceManifest(root=ROOT){
 export function resolveEngineeringPin(manifest,path,previous,root=ROOT){
  const rows=manifest.engineering_source_transition.files.filter(row=>row.path===path);
  must(rows.length<=1,'ENGINEERING_PIN_DUPLICATE');
- const row=rows[0];if(!row||row.before?.sha!==previous)return previous;
+ const row=rows[0];
  const at=(...args)=>execFileSync('git',['--no-replace-objects',...args],{cwd:root,encoding:'utf8'}).trim();
- must(at('rev-parse',SOURCE_HISTORY.commit+':'+path)===previous,'ENGINEERING_PIN_PREDECESSOR');
- must(row.after?.mode==='100644'&&at('rev-parse','HEAD:'+path)===row.after.sha&&blob(readFileSync(join(root,path)))===row.after.sha,'ENGINEERING_PIN_SUCCESSOR');
- return row.after.sha;
+ let active=previous,advanced=false;
+ if(row&&row.before?.sha===previous){
+  must(at('rev-parse',SOURCE_HISTORY.commit+':'+path)===previous,'ENGINEERING_PIN_PREDECESSOR');
+  must(row.after?.mode==='100644'&&at('rev-parse',(manifest.oneshell_source_transition?OS2_BASE:'HEAD')+':'+path)===row.after.sha,'ENGINEERING_PIN_SUCCESSOR');active=row.after.sha;advanced=true;
+ }
+ const next=manifest.oneshell_source_transition?.files.filter(r=>r.path===path)??[];
+ must(next.length<=1,'ENGINEERING_PIN_DUPLICATE');
+ if(next.length&&next[0].before?.sha===active){const r=next[0];must(at('rev-parse',OS2_BASE+':'+path)===active,'ENGINEERING_PIN_PREDECESSOR');must(r.after?.mode==='100644','ENGINEERING_PIN_SUCCESSOR');active=r.after.sha;advanced=true;}
+ if(advanced)must(at('rev-parse','HEAD:'+path)===active&&blob(readFileSync(join(root,path)))===active,'ENGINEERING_PIN_SUCCESSOR');
+ return active;
 }
 function activeCompletionPin(path,value){
  const manifest=loadSourceManifest();

@@ -1804,8 +1804,8 @@
           "runtime": 20,
           "executable_and_dependencies": 15,
           "read_only_documentary_data": 5,
-          "setup": 5,
-          "entries": 28,
+          "setup": 4,
+          "entries": 27,
           "oracle": "test/session-handoff.test.mjs"
         },
         "leaves": [
@@ -1830,7 +1830,7 @@
           {
             "id": "A04",
             "owner": "scripts/build-session-handoff.mjs",
-            "obligation": "One exact locked ZIP includes all five documentary runtime data dependencies and all five independently hashed setup sources; extract, execute actual core and reject changes to each data/setup file.",
+            "obligation": "One exact locked ZIP includes all five documentary runtime data dependencies and all four independently hashed OS2 setup sources (legacy profile: five); extract, execute actual core and reject changes to each data/setup file.",
             "status": "LOCAL_TREE_PASS_SCOPED"
           },
           {

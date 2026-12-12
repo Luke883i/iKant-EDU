@@ -1,4 +1,4 @@
-import {loadSourceManifest} from '../scripts/recurrent-integral-completion.mjs';
+import {loadSourceManifest,resolveEngineeringPin} from '../scripts/recurrent-integral-completion.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync,writeFileSync,mkdtempSync,rmSync} from 'node:fs';
@@ -21,7 +21,8 @@ function validateReflectionSuccessor(c,transition,exact=exactTransition()){
  assert.equal(exact.schema,'ikant-oneshell-exact-handoff-source-transitions/1');assert.equal(exact.source_base_sha,'6a5020cf7e8f25a67c856be89d8d6ee9e7ac0d7a');assert.equal(exact.external_release,'BLOCKED_EXTERNAL');
  const active=exact.files.filter(r=>r.path===reflectionPath);assert.equal(active.length,1);
  assert.equal(active[0].previous_active_blob_sha,rows[0].allowed_blob_sha);assert.equal(active[0].previous_active_blob_sha,historical(exact.source_base_sha,reflectionPath));
- assert.equal(active[0].allowed_blob_sha,blob('./recurrent-reflection.test.mjs'));
+ assert.equal(active[0].allowed_blob_sha,historical('ab65929a5e55113ba5f3988501797da2c56f5ee1',reflectionPath));
+ assert.equal(resolveEngineeringPin(loadSourceManifest(),reflectionPath,active[0].allowed_blob_sha,ROOT),blob('./recurrent-reflection.test.mjs'));
 }
 const transitions=()=>loadSourceManifest();
 const transition=()=>transitions().integrated_activation_source_transitions;

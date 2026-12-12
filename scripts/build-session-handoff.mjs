@@ -16,7 +16,7 @@ export const VERIFIER_PATH='scripts/verify-session-handoff.py';
 export const BRAND_PATH=ONESHELL_BRAND.logo_path;
 // Installation materials are verified as data, never executed as runtime owners.
 export const SETUP_FILES=Object.freeze([
- 'project/PROMPT.md','project/ONESHELL_PRESENTATION.md','project/ONESHELL_EPISTEMIC_LIBRARY.md',
+ 'project/PROMPT.md','project/ONESHELL_PRESENTATION.md',
  'project/COGNITIVE_BACKLOG_PRESENTATION.md','project/INSTALL_SESSION_CHAT.md'
 ]);
 const REG_SHA=/^[a-f0-9]{40}$/;
@@ -213,7 +213,7 @@ export function buildFromGit({directory=ROOT}={}){
  const handoff_verifier={path:VERIFIER_PATH,sha:blobSha(verifierBytes),sha256:hash('sha256',verifierBytes)};
  const setup=SETUP_FILES.map(path=>({path,sha:blobSha(read(path)),sha256:hash('sha256',read(path))}));
  const lock={schema:'ikant-session-source-lock/1',repository:REPOSITORY,head,tree,
-   blobs,handoff_setup:setup,handoff_verifier,handoff_brand,git_origin:'LOCAL_GIT_OBJECT_READBACK_NOT_SIGNATURE'};
+   blobs,handoff_profile:'OS2_SINGLE_OWNER',handoff_setup:setup,handoff_verifier,handoff_brand,git_origin:'LOCAL_GIT_OBJECT_READBACK_NOT_SIGNATURE'};
  const payload=new Map(files.map(path=>[path,read(path)]));
  for(const path of SETUP_FILES)payload.set(path,read(path));
  payload.set(VERIFIER_PATH,verifierBytes);

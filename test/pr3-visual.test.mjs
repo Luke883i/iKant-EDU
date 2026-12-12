@@ -47,7 +47,7 @@ test('H4.3 graphical Host shell is one read-only frame with a dominant original 
  const layout=projection.host_render_plan;
  assert.equal(layout.enclosure,'SINGLE_CONTIGUOUS_SIX_SLOT_FRAME');
  assert.equal(layout.separate_slot_cards,false);
- assert.deepEqual(layout.order,['ESITO','A','B','PROVA','EDGE','NEXT']);
+ assert.deepEqual(layout.order,['A','ESITO','B','PROVA','EDGE','NEXT']);
  assert.equal(layout.desktop.A,'FULL_WIDTH_DOMINANT');
  assert.equal(layout.desktop.columns,1);
  assert.equal(layout.desktop.B,'FULL_WIDTH_BELOW_A');
@@ -93,7 +93,7 @@ test('F4 vertical OneShell: six ordered full-width sections, no parallel A/B',()
  assert.equal(x.host_render_plan.desktop.A,'FULL_WIDTH_DOMINANT');
  assert.equal(x.host_render_plan.desktop.B,'FULL_WIDTH_BELOW_A');
  assert.equal(x.host_render_plan.mobile,'SIX_VERTICAL_SECTIONS_FULL_WIDTH');
- const order=['**ESITO**','## A ·','### B ·','### PROVA ·','### EDGE ·','### NEXT ·'];
+ const order=['## A ·','**ESITO**','### B ·','### PROVA ·','### EDGE ·','### NEXT ·'];
  const positions=order.map(label=>x.markdown_fallback_utf8.indexOf(label));
  assert.ok(positions.every(y=>y>=0));
  assert.deepEqual(positions,[...positions].sort((a,b)=>a-b));
