@@ -525,12 +525,12 @@
       {
         "path": "contracts/documentation-reader-dod.json",
         "before": "100644 blob b81a8f9661daf39dab49d1b8e5c11301a9ad3f57",
-        "after": "100644 blob 1251683a4af0524d9bf475c70c95ff0d0a08fb30"
+        "after": "100644 blob 7671616d06c9513ee41b14b6e81525e1576262ac"
       },
       {
         "path": "contracts/repository-simplification-decisions.json",
         "before": "100644 blob 92cd006b1916e027794cf8a13cbbaeef0840dd54",
-        "after": "100644 blob d5c05fb0a178cf44328f139cfa88bb690d32b6b4"
+        "after": "100644 blob d72ddcbeae88da8a23590286d54762ef34ae09d3"
       },
       {
         "path": "contracts/session-chat-a-owner-dod.json",
@@ -550,7 +550,7 @@
       {
         "path": "project/PROMPT.md",
         "before": "100644 blob 4fcf23491d7fcc443a714f0fea79a3479b779c03",
-        "after": "100644 blob e6f84df04a50328dddd10b487e77bac1923e9961"
+        "after": "100644 blob 84f2d3c0c36c40c58cc12202f07c7a463cf76d18"
       },
       {
         "path": "scripts/adaptive-local-adoption.mjs",
