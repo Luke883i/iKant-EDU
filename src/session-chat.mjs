@@ -1,5 +1,5 @@
 export {buildCognitiveBacklog,renderCognitiveBacklog,createCognitiveBacklogFile} from './cognitive-backlog.mjs';
-import {createCognitiveDiaryDelivery,diaryObservation,checkCognitiveDiaryReadiness} from './cognitive-backlog.mjs';
+import {createCognitiveDiaryDelivery,diaryObservation,checkCognitiveDiaryReadiness,exportContinuityArchive,moveContinuityArchive} from './cognitive-backlog.mjs';
 /**
  * Session-chat local runner (JSON lines). Distinct from MCP.
  * A Project prompt NEVER starts this process. A separately authorized
@@ -174,7 +174,7 @@ export async function authorizedBacklogExport(a,{vault,principal,allowExport=fal
  if(typeof exportAuthorizer!=='function'||await exportAuthorizer({principal,session,purpose:'EXPORT_OWN_RECORDED_BACKLOG'})!==true)throw Error('EXPORT_TRUSTED_USER_APPROVAL_REQUIRED');
  return vault.exportBacklog(principal,session,{approved:true});
 }
-export function createSessionChatRuntime({vault=new StateVault(),principal='session-chat-local',provider=null,allowDurable=false,sourceReceipt=null,allowReflectiveRepair=false,compactHostFrame=false,readerHtml=false,allowAdvanced=false,allowFeedback=false,allowProviderMemory=false,allowProviderMedia=false,allowExport=false,exportAuthorizer=null,observeDiary=null}={}){
+export function createSessionChatRuntime({vault=new StateVault(),principal='session-chat-local',provider=null,allowDurable=false,sourceReceipt=null,allowReflectiveRepair=false,compactHostFrame=false,readerHtml=false,allowAdvanced=false,allowFeedback=false,allowProviderMemory=false,allowProviderMedia=false,allowExport=false,exportAuthorizer=null,observeDiary=null,continuityAuthorizer=null,allowContinuity=false}={}){
  if(typeof principal!=='string'||!SESSION.test(principal))throw new TypeError('LOCAL_PRINCIPAL_INVALID');
  if(typeof readerHtml!=='boolean')throw new TypeError('LOCAL_READER_OPT_IN_INVALID');
  const fingerprint=a=>commonTextFingerprint(a);
@@ -308,7 +308,22 @@ export function createSessionChatRuntime({vault=new StateVault(),principal='sess
   const projection=input.action==='ikant_status'?readStatus(input.data):input.action==='ikant_export'?await authorizedBacklogExport(input.data,{vault,principal,allowExport,exportAuthorizer}):readCapability(input.action,input.data,{vault,principal});
   return Object.freeze({schema:'ikant-local-capability/1',status:'PASS_SCOPED',action:input.action,projection,new_turn:false,answer:null,oneshell:null,origin:'SESSION_CHAT_LOCAL_NODE',mcp_invoked:false,native_chat_delivery:'NOT_ATTESTED',external_truth:'NOT_ATTESTED'});
  }
- return Object.freeze({turn:input=>turn(input),advancedTurn:input=>turn(input,true),capability,command,reconcile,reconcileAdvanced,exportSession,vault,close(){vault.close();}});
+ // Deliberately absent from all JSONL/Host/MCP dispatchers. A trusted local
+ // caller supplies a secret buffer and a distinct exact-intent authorizer.
+ async function continuity(operation,options={}){
+  if(!allowDurable||!allowExport||!allowContinuity||!vault.db||typeof continuityAuthorizer!=='function')throw Error('SCC_LOCAL_OPERATOR_REQUIRED');
+  if(!options||typeof options!=='object'||Array.isArray(options))throw Error('SCC_LOCAL_ARGUMENT');
+  const allowed={export:['session','password'],move:['session','password','bytes','destination','transferId','allowHistoricalGaps'],reconcile:['session','destination','transferId','snapshotSha256']};
+  if(!Object.hasOwn(allowed,operation)||Object.keys(options).some(k=>!allowed[operation].includes(k)))throw Error('SCC_LOCAL_ARGUMENT');
+  const session=options.session??'default';if(!SESSION.test(session))throw Error('SCC_LOCAL_ARGUMENT');
+  const bound={...options,session,vault,principal,sourceReceipt:observedSource,authorize:continuityAuthorizer};
+  if(operation==='export')return exportContinuityArchive(bound);
+  if(operation==='move')return moveContinuityArchive(bound);
+  if(!observedSource||observedSource.source_kind!=='LOCAL_GIT_TREE_AND_BLOBS_REOPENED'||verifyLocalSource({expectedHead:observedSource.expected_head}).files_sha256!==observedSource.files_sha256)throw Error('SCC_SOURCE_RECEIPT_REQUIRED');
+  if(await continuityAuthorizer(Object.freeze({purpose:'SCC_RECONCILE_LOCAL_MOVE',principal,session,destination:options.destination,transferId:options.transferId,snapshotSha256:options.snapshotSha256}))!==true)throw Error('SCC_TRUSTED_APPROVAL_REQUIRED');
+  return vault.continuityMoveStatus(principal,session,options);
+ }
+ return Object.freeze({turn:input=>turn(input),advancedTurn:input=>turn(input,true),capability,command,reconcile,reconcileAdvanced,exportSession,continuity,vault,close(){vault.close();}});
 }
 export const safeHostErrorCode=err=>{
  const code=String(err?.message??'');

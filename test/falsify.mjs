@@ -91,7 +91,7 @@ const mutations=[
  ['store_digest','src/store.mjs','const stateText=canon(newState),digest=hash(stateText);','const stateText=canon(newState),digest=\'0\'.repeat(64);','STORE: two-table durability'],
  ['store_chain','src/store.mjs','e.event_hash!==hash(canon(data))','false','STORE: corruption'],
  ['store_delete','src/store.mjs','if(approved!==true)throw new Error(\'SESSION_DELETE_REQUIRES_APPROVAL\')','if(false)throw new Error(\'SESSION_DELETE_REQUIRES_APPROVAL\')','STORE: deleteSession'],
- ['store_scope','src/store.mjs',"const scope=sessionKey(principal,session);\n    if(this.cache.has(scope))","const scope='everyone';\n    if(this.cache.has(scope))",'STORE: principal and session isolation'],
+ ['store_scope','src/store.mjs',"const scope=sessionKey(principal,session);\n    this.#assertSccActive(scope);\n    if(this.cache.has(scope))","const scope='everyone';\n    this.#assertSccActive(scope);\n    if(this.cache.has(scope))",'STORE: principal and session isolation'],
  ['mcp_origin','src/server.mjs','if(origin && !allowedOrigins.includes(origin))','if(false && !allowedOrigins.includes(origin))','MCP: local HTTP auth'],
  ['mcp_auth','src/server.mjs','if(safeTokenMatch(req.headers.authorization,`Bearer ${candidate.token}`))','if(true)','MCP: local HTTP auth'],
  ['mcp_tls','src/server.mjs',"if(!['127.0.0.1','::1'].includes(host))","if(false)",'MCP security: remote binding fails closed'],
@@ -124,7 +124,7 @@ const mutations=[
  ['idempotency_capacity','src/core.mjs','(next.requestKeys??[]).length>=MAX_REQUEST_KEYS','false','STATE negative: idempotency capacity'],
  ['idempotency_registry_integrity','src/core.mjs','if (seen.has(r.id) || typeof r.fingerprint', 'if (false && seen.has(r.id) || typeof r.fingerprint','STATE negative: forged duplicate request key'],
  ['sqlite_mode','src/store.mjs','chmodSync(path,0o600)','chmodSync(path,0o644)','STORE private file: SQLite'],
- ['sqlite_symlink','src/store.mjs','!st.isFile()||st.isSymbolicLink()','false','STORE private file: SQLite'],
+ ['sqlite_symlink','src/store.mjs',"if(!st.isFile()||st.isSymbolicLink()||(typeof process.getuid==='function'&&st.uid!==process.getuid()))throw new Error('UNTRUSTED_SQLITE_FILE');","if(typeof process.getuid==='function'&&st.uid!==process.getuid())throw new Error('UNTRUSTED_SQLITE_FILE');",'STORE private file: SQLite'],
  // Historical seq-only lesion is superseded by the tracked-branch commit fence;
  // target its current owner with a real M1 R8 negative test (not a no-op mutant).
  ['sqlite_no_ephemeral_promotion','src/store.mjs',"if(durable && this.ephemeralBranches.has(scope))",'if(false&&durable && this.ephemeralBranches.has(scope))','M1 R8'],

@@ -2,10 +2,11 @@
  * The caller, not iKant, owns publication; the only write is the explicitly
  * requested private HTML artifact, never StateVault or the OneShell voice.
  */
-import {createHash} from 'node:crypto';
+import {createHash,createCipheriv,createDecipheriv,randomBytes,scryptSync,randomUUID} from 'node:crypto';
 import {readFileSync,writeFileSync,lstatSync,realpathSync,accessSync,constants} from 'node:fs';
 import {resolve,dirname,join,isAbsolute} from 'node:path';
 import {fileURLToPath} from 'node:url';
+import {verifyLocalSource,isLocalSourceReceipt} from './session-bootstrap.mjs';
 const sha=b=>createHash('sha256').update(b).digest('hex');
 const gitBlob=b=>createHash('sha1').update('blob '+b.length+'\0').update(b).digest('hex');
 const HEX=/^[0-9a-f]{64}$/;
@@ -17,7 +18,7 @@ const CODE_PINS=Object.freeze({
  'src/core.mjs':'9c36652c24e30b373039dba74a9dc36714de30e6',
  'src/faculties.mjs':'bb1ffdef6d3c9709afda0e689bb9a823f8a6e070',
  'src/openai-responses.mjs':'31b54a0287e5825bc1435968c477cda6b5c72e61',
- 'src/store.mjs':'089acaeb2801fddc2abe755062a1beabe4b72f9b',
+ 'src/store.mjs':'7cd4fb59ceb2ce75132bd6bf89370f2e165eb400',
  'src/oneshell.mjs':'77fd1d1c629cd8cd6a750603b594d0349f5bff8c'
 });
 const CODE_LINKS=Object.freeze({
@@ -428,4 +429,68 @@ if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url)){
   const result=createCognitiveBacklogFile({evidence:docs,output:args[3],expectedHead:args[5],includeAnswers:args.length===7});
   process.stdout.write(JSON.stringify(result)+'\n');
  }catch(e){process.stderr.write(String(e.message)+'\n');process.exitCode=1;}
+}
+
+// SCC transport: authenticated encryption, no cognitive writer or Host secret path.
+const SCC_MAX=8*1024*1024, SCC_MAX_WIRE=12*1024*1024;
+const profile=Object.freeze({format:'ikant-scc/1',cipher:'AES-256-GCM',kdf:'scrypt',N:131072,r:8,p:1});
+const sccFail=()=>{throw Error('SCC_CAPSULE_REJECTED')};
+const encode=b=>b.toString('base64');
+function decode(x,len){if(typeof x!=='string'||x.length>SCC_MAX_WIRE)sccFail();const b=Buffer.from(x,'base64');if(encode(b)!==x||(len!==undefined&&b.length!==len))sccFail();return b;}
+function key(password,salt){if(!Buffer.isBuffer(password)||password.length<12||password.length>1024)sccFail();return scryptSync(password,salt,32,{N:profile.N,r:profile.r,p:profile.p,maxmem:192*1024*1024});}
+const aad=(salt,iv)=>Buffer.from(JSON.stringify({...profile,salt,iv}));
+function sealContinuity(payload,password){
+ const plain=Buffer.from(JSON.stringify(payload));let k;
+ try{if(plain.length>SCC_MAX)sccFail();const salt=randomBytes(16),iv=randomBytes(12);k=key(password,salt);const c=createCipheriv('aes-256-gcm',k,iv,{authTagLength:16});c.setAAD(aad(encode(salt),encode(iv)));const ciphertext=Buffer.concat([c.update(plain),c.final()]);return Buffer.from(JSON.stringify({...profile,salt:encode(salt),iv:encode(iv),ciphertext:encode(ciphertext),tag:encode(c.getAuthTag())}));}finally{plain.fill(0);k?.fill(0);}
+}
+function openContinuity(bytes,password){let k,plain,partial;try{
+ if(!Buffer.isBuffer(bytes)||bytes.length>SCC_MAX_WIRE)sccFail();const x=JSON.parse(bytes.toString('utf8'));
+ if(!x||Object.keys(x).sort().join(',')!==Object.keys({...profile,salt:0,iv:0,ciphertext:0,tag:0}).sort().join(','))sccFail();
+ for(const [a,b] of Object.entries(profile))if(x[a]!==b)sccFail();
+ const salt=decode(x.salt,16),iv=decode(x.iv,12),tag=decode(x.tag,16),ct=decode(x.ciphertext);if(ct.length>SCC_MAX)sccFail();
+ if(!bytes.equals(Buffer.from(JSON.stringify({...profile,salt:x.salt,iv:x.iv,ciphertext:x.ciphertext,tag:x.tag}))))sccFail();
+ k=key(password,salt);const d=createDecipheriv('aes-256-gcm',k,iv,{authTagLength:16});d.setAAD(aad(x.salt,x.iv));d.setAuthTag(tag);partial=d.update(ct);plain=Buffer.concat([partial,d.final()]);
+ return JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(plain));
+ }catch{sccFail();}finally{k?.fill(0);partial?.fill(0);plain?.fill(0);}
+}
+
+const SCC_SCHEMA='ikant-scc-snapshot/1';
+const sccCanonical=x=>JSON.stringify(x,(_k,v)=>v&&typeof v==='object'&&!Array.isArray(v)?Object.fromEntries(Object.keys(v).sort().map(k=>[k,v[k]])):v);
+const sccSnapshotDigest=x=>sha(Buffer.from(sccCanonical(x)));
+function sccSource(sourceReceipt){
+ if(!isLocalSourceReceipt(sourceReceipt)||sourceReceipt.source_kind!=='LOCAL_GIT_TREE_AND_BLOBS_REOPENED')throw Error('SCC_SOURCE_RECEIPT_REQUIRED');
+ const current=verifyLocalSource({expectedHead:sourceReceipt.expected_head});
+ if(current.files_sha256!==sourceReceipt.files_sha256||current.observed_git_tree!==sourceReceipt.observed_git_tree)throw Error('SCC_SOURCE_DRIFT');
+ return current.expected_head;
+}
+async function sccApprove(authorize,intent){
+ if(typeof authorize!=='function'||await authorize(Object.freeze(intent))!==true)throw Error('SCC_TRUSTED_APPROVAL_REQUIRED');
+}
+function sccEnvelope(x){
+ if(!x||Object.keys(x).sort().join(',')!=='schema,snapshot,snapshot_sha256,source_head'||x.schema!==SCC_SCHEMA||!HEAD.test(x.source_head??'')||!x.snapshot||!HEX.test(x.snapshot_sha256??'')||sccSnapshotDigest(x.snapshot)!==x.snapshot_sha256)throw Error('SCC_PAYLOAD_INVALID');
+ const s=x.snapshot;
+ if(Object.keys(s).sort().join(',')!=='archives,audit,events,fence,gaps,generation,row,scope'||!/^[\w-]{1,90}:[\w-]{1,90}$/.test(s.scope??'')||!s.row||s.row.scope!==s.scope||!Number.isSafeInteger(s.row.seq)||!Array.isArray(s.events)||!Array.isArray(s.archives)||!Array.isArray(s.gaps))throw Error('SCC_PAYLOAD_INVALID');
+ return x;
+}
+// Caller is a trusted local application/operator, not a model or JSON event.
+// Consent is bound to the exact snapshot, not inferred from password possession.
+export async function exportContinuityArchive({vault,principal,session,sourceReceipt,password,authorize}={}){
+ const source_head=sccSource(sourceReceipt),snapshot=vault.captureContinuity(principal,session),snapshot_sha256=sccSnapshotDigest(snapshot);
+ await sccApprove(authorize,{purpose:'SCC_EXPORT_HISTORY_INCLUDES_REVOKED_ARCHIVES',principal,session,source_head,snapshot_sha256,seq:snapshot.row.seq,gaps:snapshot.gaps.length,retention:'HISTORICAL_COPY_RETAINED'});
+ if(sccSource(sourceReceipt)!==source_head||sccSnapshotDigest(vault.captureContinuity(principal,session))!==snapshot_sha256)throw Error('SCC_EXPORT_SOURCE_CHANGED');
+ const bytes=sealContinuity({schema:SCC_SCHEMA,source_head,snapshot_sha256,snapshot},password);
+ return {bytes,snapshot_sha256,artifact_sha256:sha(bytes),status:'ENCRYPTED_ARCHIVE',new_turn:false,authority:'NONE'};
+}
+export function inspectContinuityArchive(bytes,password){
+ const x=sccEnvelope(openContinuity(bytes,password));
+ return {...x,status:'READ_ONLY_HISTORICAL_UNVERIFIED_FRESHNESS',authority:'NONE',resume:false};
+}
+export async function moveContinuityArchive({vault,principal,session,sourceReceipt,password,bytes,destination,transferId=randomUUID(),authorize,allowHistoricalGaps=false}={}){
+ const source_head=sccSource(sourceReceipt),x=inspectContinuityArchive(bytes,password);
+ if(x.source_head!==source_head||x.snapshot.scope!==principal+':'+session)throw Error('SCC_SOURCE_OR_SCOPE_MISMATCH');
+ const st=lstatSync(destination);
+ await sccApprove(authorize,{purpose:'SCC_LOCAL_MOVE_RETIRE_SOURCE',principal,session,source_head,snapshot_sha256:x.snapshot_sha256,seq:x.snapshot.row.seq,gaps:x.snapshot.gaps.length,allowHistoricalGaps,destination,destination_device:st.dev,destination_inode:st.ino,transferId,retention:'RETAIN_FROZEN_SOURCE'});
+ const after=lstatSync(destination);
+ if(sccSource(sourceReceipt)!==source_head||st.dev!==after.dev||st.ino!==after.ino)throw Error('SCC_DESTINATION_REPLACED');
+ return vault.moveContinuity(principal,session,{snapshot:x.snapshot,destination,transferId,destinationIdentity:{dev:st.dev,ino:st.ino},allowHistoricalGaps});
 }

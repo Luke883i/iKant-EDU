@@ -1,78 +1,69 @@
 {
   "schema": "ikant-roadmap-reconciliation/1",
-  "base_head": "ab65929a5e55113ba5f3988501797da2c56f5ee1",
-  "benchmark_blob": "7fb4db69e03fce5749ff1e3f48fc9a3d94bc8a5f",
+  "base_head": "06e113ba068b39021960435dd063cc1150c4e32e",
+  "benchmark_blob": "1b5c2be77c3924051cc53a9dca250d177874737e",
   "candidate_blob": "1b5c2be77c3924051cc53a9dca250d177874737e",
   "source_status": "SESSION_PROPOSAL_REPORTED",
-  "origin": "User-authorized OS2.3 migration in isolated local laboratory; M4 parents retained, no approval or external proof.",
+  "origin": "CORA Project SCC.2 user-authorized local transplant; no remote write",
   "authority": "PROPOSAL_ONLY_NO_APPROVAL",
   "relay": "REQUIRED_NOT_ATTESTED",
-  "selected": "OS2.3 single active presentation owner",
-  "next_action": "Qualify complete target-native campaign and independent ChatGPT Host installation before any promotion.",
+  "selected": "SCC.2",
+  "next_action": "Complete native consumer and security qualification before PR; preserve external gates.",
   "session": {
-    "global": [
-      {
-        "id": "K1",
-        "status": "OPEN",
-        "reason": "K1.REVIEW independent human acceptance still open"
-      },
-      {
-        "id": "F05",
-        "status": "OPEN",
-        "reason": "Competitive causal cognitive value not established"
-      },
-      {
-        "id": "F06",
-        "status": "OPEN",
-        "reason": "Consumer closure and contraction not demonstrated"
-      }
-    ],
-    "reticulum": [
-      {
-        "id": "M4_CUMULATIVE",
-        "status": "PARTIAL",
-        "scope": "M4.A post-merge qualification; M4.B separate candidate; M4.C external evidence; no new authority"
-      }
-    ],
+    "global": [],
+    "reticulum": [],
     "local": [
       {
-        "id": "OS2.3",
+        "id": "SCC.0",
+        "title": "Bounded encrypted continuity experiment",
+        "needs": [],
+        "status": "PARTIAL",
+        "owner": "StateVault and local trusted adapter",
+        "scope": "SOURCE + TARGET_RUNTIME, synthetic only",
+        "positive": "Authenticated roundtrip retains exact opted-in durable scope, no new turn until explicit next consent",
+        "negative": "Wrong secret, stale, deleted, cross-scope or modified archive rejected; offline fork and live race refute universal restore",
+        "oracle": "lab/scc0/capsule.test.mjs and native focused group",
+        "rollback": "Discard experimental branch and synthetic DBs; no user state affected"
+      },
+      {
+        "id": "SCC.1",
+        "title": "Threat model and transfer authority",
+        "needs": [
+          "SCC.0"
+        ],
+        "status": "PARTIAL",
+        "owner": "StateVault and existing witness fence, trusted carrier",
+        "scope": "SOURCE + TARGET_RUNTIME + EXTERNAL",
+        "positive": "Local exact scoped transfer retires original writer atomically, historical gaps and revocation preserved, independent witness successor checked, POSIX synthetic secret carrier.",
+        "negative": "Copied authority remains forkable, offline freshness absent; no Host or cryptographic review claim.",
+        "oracle": "SCC1 continuity.test.mjs, tty-final.json, native-final-all.tap and adaptive-pin.tap",
+        "rollback": "No import route enabled before acceptance"
+      },
+      {
+        "id": "SCC.2",
+        "title": "Runtime transplant and consumer reconciliation",
+        "needs": [
+          "SCC.1"
+        ],
         "status": "PROPOSED",
-        "owner": "OneShell presentation owner and handoff consumers",
-        "positive": "Native tests preserve machine ABI, exact A and four setup source hashes",
-        "negative": "Reject role swap, profile downgrade and changed source hashes",
-        "rollback": "Restore previous revision and installed source set without redispatch"
+        "owner": "StateVault, session-chat, existing witness/diary/OneShell owners",
+        "scope": "SOURCE + TARGET_RUNTIME + EXTERNAL",
+        "positive": "Effective trusted authorization at writer, durable opt-in, exact source transition, recovery, native CI and real Host witness.",
+        "negative": "Password in chat, stale restore, copied authority, unsupported epoch, revoked grant or unverified artifact rejected; no self approval.",
+        "oracle": "Pinned target-native positive/negative oracles plus independent secure-carrier and Host observation.",
+        "rollback": "Before integration discard candidate; after active move freeze and reconcile both stores; no automatic older-runtime downgrade."
       }
     ]
   },
   "report": {
     "base_gaps": [
       {
-        "id": "SESSION_ONLY:GLOBAL:F05",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:GLOBAL:F06",
-        "fields": []
-      },
-      {
         "id": "REPO_ONLY:GLOBAL:K0",
         "fields": []
       },
       {
-        "id": "DIFF:GLOBAL:K1",
-        "fields": [
-          "covers",
-          "needs",
-          "negative",
-          "oracle",
-          "owner",
-          "positive",
-          "reason",
-          "rollback",
-          "scope",
-          "title"
-        ]
+        "id": "REPO_ONLY:GLOBAL:K1",
+        "fields": []
       },
       {
         "id": "REPO_ONLY:GLOBAL:K2",
@@ -111,10 +102,6 @@
         "fields": []
       },
       {
-        "id": "SESSION_ONLY:RETICULUM:M4_CUMULATIVE",
-        "fields": []
-      },
-      {
         "id": "REPO_ONLY:RETICULUM:OPERATIONAL_ENTRY",
         "fields": []
       },
@@ -135,7 +122,15 @@
         "fields": []
       },
       {
-        "id": "SESSION_ONLY:LOCAL:OS2.3",
+        "id": "SESSION_ONLY:LOCAL:SCC.0",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:LOCAL:SCC.1",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:LOCAL:SCC.2",
         "fields": []
       },
       {
@@ -145,31 +140,12 @@
     ],
     "candidate_gaps": [
       {
-        "id": "SESSION_ONLY:GLOBAL:F05",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:GLOBAL:F06",
-        "fields": []
-      },
-      {
         "id": "REPO_ONLY:GLOBAL:K0",
         "fields": []
       },
       {
-        "id": "DIFF:GLOBAL:K1",
-        "fields": [
-          "covers",
-          "needs",
-          "negative",
-          "oracle",
-          "owner",
-          "positive",
-          "reason",
-          "rollback",
-          "scope",
-          "title"
-        ]
+        "id": "REPO_ONLY:GLOBAL:K1",
+        "fields": []
       },
       {
         "id": "REPO_ONLY:GLOBAL:K2",
@@ -208,10 +184,6 @@
         "fields": []
       },
       {
-        "id": "SESSION_ONLY:RETICULUM:M4_CUMULATIVE",
-        "fields": []
-      },
-      {
         "id": "REPO_ONLY:RETICULUM:OPERATIONAL_ENTRY",
         "fields": []
       },
@@ -232,7 +204,15 @@
         "fields": []
       },
       {
-        "id": "SESSION_ONLY:LOCAL:OS2.3",
+        "id": "SESSION_ONLY:LOCAL:SCC.0",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:LOCAL:SCC.1",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:LOCAL:SCC.2",
         "fields": []
       },
       {
@@ -240,157 +220,131 @@
         "fields": []
       }
     ],
-    "source_changes": [
-      "$.roadmap_alignment.convergence.integration_qualification.handoff.entries",
-      "$.roadmap_alignment.convergence.integration_qualification.handoff.setup",
-      "$.roadmap_alignment.convergence.integration_qualification.leaves"
-    ]
+    "source_changes": []
   },
   "dispositions": [
     {
-      "id": "DIFF:GLOBAL:K1",
-      "action": "KEEP_GAP",
-      "reason": "Session proposal and canonical benchmark remain distinct; no gate promotion from local migration.",
-      "evidence": "OS2.3 native evidence and parent GOLD"
-    },
-    {
       "id": "REPO_ONLY:GLOBAL:K0",
       "action": "KEEP_GAP",
-      "reason": "Session proposal and canonical benchmark remain distinct; no gate promotion from local migration.",
-      "evidence": "OS2.3 native evidence and parent GOLD"
+      "reason": "Canonical obligation remains distinct from bounded SCC local proposal; no external acceptance or benchmark change.",
+      "evidence": "Canonical comparison and scoped SCC native evidence."
+    },
+    {
+      "id": "REPO_ONLY:GLOBAL:K1",
+      "action": "KEEP_GAP",
+      "reason": "Canonical obligation remains distinct from bounded SCC local proposal; no external acceptance or benchmark change.",
+      "evidence": "Canonical comparison and scoped SCC native evidence."
     },
     {
       "id": "REPO_ONLY:GLOBAL:K2",
       "action": "KEEP_GAP",
-      "reason": "Session proposal and canonical benchmark remain distinct; no gate promotion from local migration.",
-      "evidence": "OS2.3 native evidence and parent GOLD"
+      "reason": "Canonical obligation remains distinct from bounded SCC local proposal; no external acceptance or benchmark change.",
+      "evidence": "Canonical comparison and scoped SCC native evidence."
     },
     {
       "id": "REPO_ONLY:GLOBAL:K3",
       "action": "KEEP_GAP",
-      "reason": "Session proposal and canonical benchmark remain distinct; no gate promotion from local migration.",
-      "evidence": "OS2.3 native evidence and parent GOLD"
+      "reason": "Canonical obligation remains distinct from bounded SCC local proposal; no external acceptance or benchmark change.",
+      "evidence": "Canonical comparison and scoped SCC native evidence."
     },
     {
       "id": "REPO_ONLY:GLOBAL:K4",
       "action": "KEEP_GAP",
-      "reason": "Session proposal and canonical benchmark remain distinct; no gate promotion from local migration.",
-      "evidence": "OS2.3 native evidence and parent GOLD"
+      "reason": "Canonical obligation remains distinct from bounded SCC local proposal; no external acceptance or benchmark change.",
+      "evidence": "Canonical comparison and scoped SCC native evidence."
     },
     {
       "id": "REPO_ONLY:GLOBAL:K5",
       "action": "KEEP_GAP",
-      "reason": "Session proposal and canonical benchmark remain distinct; no gate promotion from local migration.",
-      "evidence": "OS2.3 native evidence and parent GOLD"
+      "reason": "Canonical obligation remains distinct from bounded SCC local proposal; no external acceptance or benchmark change.",
+      "evidence": "Canonical comparison and scoped SCC native evidence."
     },
     {
       "id": "REPO_ONLY:LOCAL:ENGINEERING",
       "action": "KEEP_GAP",
-      "reason": "Session proposal and canonical benchmark remain distinct; no gate promotion from local migration.",
-      "evidence": "OS2.3 native evidence and parent GOLD"
+      "reason": "Canonical obligation remains distinct from bounded SCC local proposal; no external acceptance or benchmark change.",
+      "evidence": "Canonical comparison and scoped SCC native evidence."
     },
     {
       "id": "REPO_ONLY:LOCAL:OPERATE",
       "action": "KEEP_GAP",
-      "reason": "Session proposal and canonical benchmark remain distinct; no gate promotion from local migration.",
-      "evidence": "OS2.3 native evidence and parent GOLD"
+      "reason": "Canonical obligation remains distinct from bounded SCC local proposal; no external acceptance or benchmark change.",
+      "evidence": "Canonical comparison and scoped SCC native evidence."
     },
     {
       "id": "REPO_ONLY:LOCAL:VERIFY",
       "action": "KEEP_GAP",
-      "reason": "Session proposal and canonical benchmark remain distinct; no gate promotion from local migration.",
-      "evidence": "OS2.3 native evidence and parent GOLD"
+      "reason": "Canonical obligation remains distinct from bounded SCC local proposal; no external acceptance or benchmark change.",
+      "evidence": "Canonical comparison and scoped SCC native evidence."
     },
     {
       "id": "REPO_ONLY:RETICULUM:AUDIT4",
       "action": "KEEP_GAP",
-      "reason": "Session proposal and canonical benchmark remain distinct; no gate promotion from local migration.",
-      "evidence": "OS2.3 native evidence and parent GOLD"
+      "reason": "Canonical obligation remains distinct from bounded SCC local proposal; no external acceptance or benchmark change.",
+      "evidence": "Canonical comparison and scoped SCC native evidence."
     },
     {
       "id": "REPO_ONLY:RETICULUM:CONVERGENCE_DETAIL",
       "action": "KEEP_GAP",
-      "reason": "Session proposal and canonical benchmark remain distinct; no gate promotion from local migration.",
-      "evidence": "OS2.3 native evidence and parent GOLD"
+      "reason": "Canonical obligation remains distinct from bounded SCC local proposal; no external acceptance or benchmark change.",
+      "evidence": "Canonical comparison and scoped SCC native evidence."
     },
     {
       "id": "REPO_ONLY:RETICULUM:GLOBAL_STOP",
       "action": "KEEP_GAP",
-      "reason": "Session proposal and canonical benchmark remain distinct; no gate promotion from local migration.",
-      "evidence": "OS2.3 native evidence and parent GOLD"
+      "reason": "Canonical obligation remains distinct from bounded SCC local proposal; no external acceptance or benchmark change.",
+      "evidence": "Canonical comparison and scoped SCC native evidence."
     },
     {
       "id": "REPO_ONLY:RETICULUM:HISTORICAL_F_PHASES",
       "action": "KEEP_GAP",
-      "reason": "Session proposal and canonical benchmark remain distinct; no gate promotion from local migration.",
-      "evidence": "OS2.3 native evidence and parent GOLD"
+      "reason": "Canonical obligation remains distinct from bounded SCC local proposal; no external acceptance or benchmark change.",
+      "evidence": "Canonical comparison and scoped SCC native evidence."
     },
     {
       "id": "REPO_ONLY:RETICULUM:LOCAL_DEFERRED",
       "action": "KEEP_GAP",
-      "reason": "Session proposal and canonical benchmark remain distinct; no gate promotion from local migration.",
-      "evidence": "OS2.3 native evidence and parent GOLD"
+      "reason": "Canonical obligation remains distinct from bounded SCC local proposal; no external acceptance or benchmark change.",
+      "evidence": "Canonical comparison and scoped SCC native evidence."
     },
     {
       "id": "REPO_ONLY:RETICULUM:OPERATIONAL_ENTRY",
       "action": "KEEP_GAP",
-      "reason": "Session proposal and canonical benchmark remain distinct; no gate promotion from local migration.",
-      "evidence": "OS2.3 native evidence and parent GOLD"
+      "reason": "Canonical obligation remains distinct from bounded SCC local proposal; no external acceptance or benchmark change.",
+      "evidence": "Canonical comparison and scoped SCC native evidence."
     },
     {
       "id": "REPO_ONLY:RETICULUM:SOURCE_ORACLES",
       "action": "KEEP_GAP",
-      "reason": "Session proposal and canonical benchmark remain distinct; no gate promotion from local migration.",
-      "evidence": "OS2.3 native evidence and parent GOLD"
+      "reason": "Canonical obligation remains distinct from bounded SCC local proposal; no external acceptance or benchmark change.",
+      "evidence": "Canonical comparison and scoped SCC native evidence."
     },
     {
       "id": "REPO_ONLY:RETICULUM:TYPED_AND",
       "action": "KEEP_GAP",
-      "reason": "Session proposal and canonical benchmark remain distinct; no gate promotion from local migration.",
-      "evidence": "OS2.3 native evidence and parent GOLD"
+      "reason": "Canonical obligation remains distinct from bounded SCC local proposal; no external acceptance or benchmark change.",
+      "evidence": "Canonical comparison and scoped SCC native evidence."
     },
     {
-      "id": "SESSION_ONLY:GLOBAL:F05",
+      "id": "SESSION_ONLY:LOCAL:SCC.0",
       "action": "KEEP_GAP",
-      "reason": "Session proposal and canonical benchmark remain distinct; no gate promotion from local migration.",
-      "evidence": "OS2.3 native evidence and parent GOLD"
+      "reason": "Canonical obligation remains distinct from bounded SCC local proposal; no external acceptance or benchmark change.",
+      "evidence": "Canonical comparison and scoped SCC native evidence."
     },
     {
-      "id": "SESSION_ONLY:GLOBAL:F06",
+      "id": "SESSION_ONLY:LOCAL:SCC.1",
       "action": "KEEP_GAP",
-      "reason": "Session proposal and canonical benchmark remain distinct; no gate promotion from local migration.",
-      "evidence": "OS2.3 native evidence and parent GOLD"
+      "reason": "Canonical obligation remains distinct from bounded SCC local proposal; no external acceptance or benchmark change.",
+      "evidence": "Canonical comparison and scoped SCC native evidence."
     },
     {
-      "id": "SESSION_ONLY:LOCAL:OS2.3",
+      "id": "SESSION_ONLY:LOCAL:SCC.2",
       "action": "KEEP_GAP",
-      "reason": "Session proposal and canonical benchmark remain distinct; no gate promotion from local migration.",
-      "evidence": "OS2.3 native evidence and parent GOLD"
-    },
-    {
-      "id": "SESSION_ONLY:RETICULUM:M4_CUMULATIVE",
-      "action": "KEEP_GAP",
-      "reason": "Session proposal and canonical benchmark remain distinct; no gate promotion from local migration.",
-      "evidence": "OS2.3 native evidence and parent GOLD"
+      "reason": "Canonical obligation remains distinct from bounded SCC local proposal; no external acceptance or benchmark change.",
+      "evidence": "Canonical comparison and scoped SCC native evidence."
     }
   ],
-  "source_decisions": [
-    {
-      "path": "$.roadmap_alignment.convergence.integration_qualification.handoff.entries",
-      "reason": "Update only live handoff setup cardinality and entry count for single owner; preserve historic profile and status.",
-      "evidence": "test/session-handoff.test.mjs"
-    },
-    {
-      "path": "$.roadmap_alignment.convergence.integration_qualification.handoff.setup",
-      "reason": "Update only live handoff setup cardinality and entry count for single owner; preserve historic profile and status.",
-      "evidence": "test/session-handoff.test.mjs"
-    },
-    {
-      "path": "$.roadmap_alignment.convergence.integration_qualification.leaves",
-      "reason": "Update only live handoff setup cardinality and entry count for single owner; preserve historic profile and status.",
-      "evidence": "test/session-handoff.test.mjs"
-    }
-  ],
+  "source_decisions": [],
   "f05_development_stop": {
     "schema": "ikant-f05-development-stop/1",
     "scope": "SCOPED_DEVELOPMENT_DELIVERY_ONLY",
@@ -536,193 +490,148 @@
   },
   "convergence_trace": {
     "schema": "ikant-roadmap-convergence-trace/1",
-    "base_head": "ab65929a5e55113ba5f3988501797da2c56f5ee1",
-    "previous_packet": "1965c40965f3dce8f11fa1b89ae516c744a1d268",
+    "base_head": "06e113ba068b39021960435dd063cc1150c4e32e",
+    "previous_packet": "312bb5b11b7798bcbbe4e7d8a58024935626638c",
     "before_next": "ENGINEERING",
     "changes": [
       {
-        "path": "contracts/canonical-roadmap.json",
-        "before": "100644 blob 7fb4db69e03fce5749ff1e3f48fc9a3d94bc8a5f",
-        "after": "100644 blob 1b5c2be77c3924051cc53a9dca250d177874737e"
+        "path": "README.md",
+        "before": "100644 blob be828f33d7643a36ba8a723fb8f09ce80c0b1899",
+        "after": "100644 blob 4f2d86998c21cbe66d6016da63a97157b6c94af9"
       },
       {
         "path": "contracts/documentation-reader-dod.json",
-        "before": "100644 blob aea11665b27c6bbae2f6982d89d14c1925124f64",
-        "after": "100644 blob b0704c0756e4e73650dd3c6dcc24f6326537a3df"
+        "before": "100644 blob b0704c0756e4e73650dd3c6dcc24f6326537a3df",
+        "after": "100644 blob b81a8f9661daf39dab49d1b8e5c11301a9ad3f57"
       },
       {
         "path": "contracts/repository-simplification-decisions.json",
-        "before": "100644 blob 4d0b6cdaf6fdb36b1205d5e55c3cfef1125cd6b2",
-        "after": "100644 blob fda78cb2630c75bec5c44a7fe3c00d438ddaf070"
+        "before": "100644 blob fda78cb2630c75bec5c44a7fe3c00d438ddaf070",
+        "after": "100644 blob 92cd006b1916e027794cf8a13cbbaeef0840dd54"
       },
       {
-        "path": "contracts/session-chat-readiness-dod.json",
-        "before": "100644 blob c0edcb1c2d97f0748345792b221977c9585735fc",
-        "after": "100644 blob 42b55206b919ede3844f6435b0b8e8ce951d78d4"
-      },
-      {
-        "path": "docs/DOCUMENTATION_REGISTER.md",
-        "before": "100644 blob 5fa86d77465605289887e491ddf6b364a6165484",
-        "after": "100644 blob 1fbcdf806256ddd0d0169e9e57e36ab4897beb43"
+        "path": "docs/MCP_FIRST_DEVELOPER.md",
+        "before": "100644 blob c4e367e31a0eb1da311c5a8b8aea5f7a712f87e8",
+        "after": "100644 blob 5d43707d6cd1bc1b2331bf9d1dee78d23b550aa6"
       },
       {
         "path": "project/INSTALL_SESSION_CHAT.md",
-        "before": "100644 blob 90f93fd1338b1a771faf198c60ae46c414a15d32",
-        "after": "100644 blob 17010a3fe99a9ff4f003386ab069f135922d67f0"
-      },
-      {
-        "path": "project/ONESHELL_EPISTEMIC_LIBRARY.md",
-        "before": "100644 blob 0d64f4bcee0d06f0ac43f5d7acf35d3a26483a41",
-        "after": "100644 blob 78b91cd1eac2b448d71c8d339589b43e3474dfb8"
+        "before": "100644 blob 17010a3fe99a9ff4f003386ab069f135922d67f0",
+        "after": "100644 blob 9d5841857a95982f9d6a72aa51376b9ac4466573"
       },
       {
         "path": "project/ONESHELL_PRESENTATION.md",
-        "before": "100644 blob f6840508c34e6a0f6725d8dbae7540d71f3c5563",
-        "after": "100644 blob 550acabadcbd03837fff0d91600015eaca0244e4"
+        "before": "100644 blob 550acabadcbd03837fff0d91600015eaca0244e4",
+        "after": "100644 blob 2a5638a737c7c344646452a411b1d02e01adf6f6"
       },
       {
         "path": "project/PROMPT.md",
-        "before": "100644 blob be92cb1b94536d1ccfbc3d4762ecf1a52bb4b9b2",
-        "after": "100644 blob 00be932862d17bf384b4929f670e8e9c6e8ff204"
+        "before": "100644 blob 00be932862d17bf384b4929f670e8e9c6e8ff204",
+        "after": "100644 blob 4fcf23491d7fcc443a714f0fea79a3479b779c03"
       },
       {
         "path": "scripts/adaptive-local-adoption.mjs",
-        "before": "100644 blob 393fb76ff80b07111e01280e083ab3ce92f2ec3a",
-        "after": "100644 blob 036de6e2819106e39256db0b5f3c3a0457478b70"
+        "before": "100644 blob 036de6e2819106e39256db0b5f3c3a0457478b70",
+        "after": "100644 blob 4fc8d914458163a4c1024acce349c23f03c6d734"
       },
       {
         "path": "scripts/adaptive-recurrent-learning.mjs",
-        "before": "100644 blob d0f6ce7301bac3a292f943b8d78400716ab82a11",
-        "after": "100644 blob 13918767258132234cba0194680b977aa171baa8"
-      },
-      {
-        "path": "scripts/build-session-handoff.mjs",
-        "before": "100644 blob dd1aba12508569f149f6f770be3f848e5f281cd9",
-        "after": "100644 blob 4ed995af830cbaf2896375cf9591494174690e41"
-      },
-      {
-        "path": "scripts/k2-handoff-contract-check.mjs",
-        "before": "100644 blob 06f5d992280882be70e022a27f37ac9e964f3cdb",
-        "after": "100644 blob 19dcca15c359987ea8bd6d8ca214ffaab59fafa6"
+        "before": "100644 blob 13918767258132234cba0194680b977aa171baa8",
+        "after": "100644 blob bcd8a6531fc56922b00bffdb5c13ab8c66a9edef"
       },
       {
         "path": "scripts/recurrent-integral-completion.mjs",
-        "before": "100644 blob 393007c3f4c008c02c77886274a80549e9c90346",
-        "after": "100644 blob a1f16eccfe182d8a31205cf4ae3d17494346bea6"
+        "before": "100644 blob a1f16eccfe182d8a31205cf4ae3d17494346bea6",
+        "after": "100644 blob 11021fa92459346fd1f44c04ea3fb0c67a9a4cc9"
       },
       {
-        "path": "scripts/session-chat-readiness.mjs",
-        "before": "100644 blob 9be2e14d937237ceb5a541dd6438dd81192f370b",
-        "after": "100644 blob abc7ae6aee159fc8a22a2a22bc6e03cc9e2cbcf5"
+        "path": "scripts/scc-local-operator.mjs",
+        "before": null,
+        "after": "100644 blob ff396ad246f305548bc67068874db7389099d802"
       },
       {
-        "path": "scripts/verify-session-handoff.py",
-        "before": "100644 blob 98077205efc6d5268a585e1a79ecb8fc1654efe5",
-        "after": "100644 blob c5a29e860e7cbda6f1248801ea167c904d064230"
+        "path": "scripts/sovereign-state-reader.mjs",
+        "before": "100644 blob 7371597ed27cce8ce963dbc9805385e46dd48473",
+        "after": "100644 blob 6ff47624ae34acf598f1c8c512a87def0e10b69a"
       },
       {
-        "path": "src/oneshell-visual.mjs",
-        "before": "100644 blob 0eadb4124470ee2c4f69b8f18c9d28e8d1568d1d",
-        "after": "100644 blob ab46c26cc5992d04d7c9066de1fbd5cad6538396"
+        "path": "src/cognitive-backlog.mjs",
+        "before": "100644 blob 5efe37f41beac3b5d36663ba94dd059a5b498e16",
+        "after": "100644 blob 5e037f65ba444dcc764063ddf90a3d8f78d093c7"
       },
       {
-        "path": "test/adaptive-local-adoption.test.mjs",
-        "before": "100644 blob 9fd25de32536b15fa542f334655028a55fafdd26",
-        "after": "100644 blob f33e34346c715ef1d9f8abe69086daa0d3d3b1af"
+        "path": "src/session-chat.mjs",
+        "before": "100644 blob bfe3f5b9c6e664fe5b052a7918d4a954b1991e59",
+        "after": "100644 blob 580f8c1071539e404091e9ab180eb2ea6055e33a"
+      },
+      {
+        "path": "src/store.mjs",
+        "before": "100644 blob 089acaeb2801fddc2abe755062a1beabe4b72f9b",
+        "after": "100644 blob 7cd4fb59ceb2ce75132bd6bf89370f2e165eb400"
       },
       {
         "path": "test/adaptive-recurrent-learning.test.mjs",
-        "before": "100644 blob 71e5361ed031a74f479cfb2fd32dcca08440d961",
-        "after": "100644 blob 5b58fe80c5641bc2eed5997f1c1e95946e24fa72"
+        "before": "100644 blob 5b58fe80c5641bc2eed5997f1c1e95946e24fa72",
+        "after": "100644 blob e5eb0ae161762a499cc5ac210ea92ed8332fd684"
       },
       {
         "path": "test/central-self-handoff-coherence.test.mjs",
-        "before": "100644 blob d50223f96111f35a7e6a0fdda9aeb6f3cb144929",
-        "after": "100644 blob 27552facb9bae5e4bdbe4283213ae06e3d5052af"
+        "before": "100644 blob 27552facb9bae5e4bdbe4283213ae06e3d5052af",
+        "after": "100644 blob df7cc8d4038d369e3c197c07ea3b950ea895d9ce"
       },
       {
-        "path": "test/counterfactual-epistemic-revision-seed.test.mjs",
-        "before": "100644 blob 4285d17685ce4a987da7ee134ebe44d5419139ea",
-        "after": "100644 blob fdc9772d1187ea001ba557f83b4c7fde355ac818"
+        "path": "test/e2e.test.mjs",
+        "before": "100644 blob bc05dde730eb6fb1163dc5e23107ac5b4b0fb0d3",
+        "after": "100644 blob b74e442e38b8aa9e25b0617201dbe20a2dffcbc1"
       },
       {
-        "path": "test/counterfactual-epistemic-revision.test.mjs",
-        "before": "100644 blob 52a2f3eab9c0c5a8ebd1bf92d1c6513a45530940",
-        "after": "100644 blob b8f1d26937ec54ec534cf7c6ee0a13edbc7459ff"
-      },
-      {
-        "path": "test/documentation-reticulum.test.mjs",
-        "before": "100644 blob 195d836822361f0d968798a3e4a15cb720e78af0",
-        "after": "100644 blob 7b9ffb00a9b62d2e7eaee829c33a40e067bdeaad"
-      },
-      {
-        "path": "test/handoff-link-live-contract.test.mjs",
-        "before": "100644 blob def1538ec9122589d123561af16132a8bcae09ff",
-        "after": "100644 blob 0146ed7e0647f56ea06a11efe494b12cd735190b"
-      },
-      {
-        "path": "test/oneshell-presentation-owner.test.mjs",
-        "before": "100644 blob 147072cb014f2dca2d90b8cb841f015f682cb4f1",
-        "after": "100644 blob 899c921225c3c2ee83741c689e3892079101767d"
-      },
-      {
-        "path": "test/pr3-visual.test.mjs",
-        "before": "100644 blob 58e1d96aca61e302b695212ed58cfb43ebbd655c",
-        "after": "100644 blob e8dbbf4488829f39f0cc86ef4fac1ae06936fa22"
-      },
-      {
-        "path": "test/progressive-bootstrap.test.mjs",
-        "before": "100644 blob 96d535e50f707f3ba62194b021300405716f572d",
-        "after": "100644 blob 14b92de2f9ce0e7b76ce652bd4dbc8a02d6d70e6"
-      },
-      {
-        "path": "test/recurrent-reflection.test.mjs",
-        "before": "100644 blob 38c562aa4645dce78fd064d4a42116726b5f4393",
-        "after": "100644 blob 9b1cbcd09188071b6ad2c27fef40484028ba2b42"
+        "path": "test/falsify.mjs",
+        "before": "100644 blob 2b14d88e1213642e1236996f47b07b85668238a1",
+        "after": "100644 blob d51d611941c729a0d61a582c409b0a88f63b5f02"
       },
       {
         "path": "test/repository-simplification-contract.test.mjs",
-        "before": "100644 blob a5a24ea9b07b4ab50838cdfbffb4e9091d8becb2",
-        "after": "100644 blob babf82393f8726720a38f5a13588f16669883dad"
+        "before": "100644 blob babf82393f8726720a38f5a13588f16669883dad",
+        "after": "100644 blob 9a60bf41cba163cef6ad4302550de3b1ebab1ed1"
       },
       {
-        "path": "test/session-handoff.test.mjs",
-        "before": "100644 blob f926aaa6472325856b49ca7b08c5583d548c5fa0",
-        "after": "100644 blob 67dd388d0d42a7d9684fd9a2a483d5c0463feec8"
+        "path": "test/scc-continuity.test.mjs",
+        "before": null,
+        "after": "100644 blob dec25d07a7b6972935112943f4fdfea934adc866"
       },
       {
-        "path": "test/w4-guided-reader.test.mjs",
-        "before": "100644 blob d4a17314e2970c345e29a8d59c03186fc3c27068",
-        "after": "100644 blob b2dc6bc83430ba71bd06dba2f1868d90b49b1b07"
+        "path": "test/w1-semantic-links.test.mjs",
+        "before": "100644 blob 54b129d6197bced6006d9a350dd3e5dd7d78cb19",
+        "after": "100644 blob b5a8e21d1b6dd0ad5afad4a529ad186faf8a60f4"
       }
     ],
     "after_next": "ENGINEERING",
     "decision": "KEEP",
-    "intent": "Contract OneShell presentation owners, preserve machine ABI and independent acceptance boundaries.",
-    "before_assessment": "P009 local prototype has unresolved native consumer compatibility and two owners.",
-    "after_assessment": "Single active owner with legacy archive compatibility; targeted checks and physical lesions recorded, full native and external qualification remain separate.",
+    "intent": "Transplant bounded encrypted local custody and writer transfer into existing native owners.",
+    "before_assessment": "SCC.1 lab has unresolved adaptive source drift and global authority fork.",
+    "after_assessment": "Native exact-source transition and local transfer; independent Host, global authority and retention remain open.",
+    "next_action": "Complete native consumer and security qualification before PR; preserve external gates.",
+    "rollback": "Before active move discard branch; after move freeze both stores and reconcile; never downgrade to older writer.",
     "falsifiers": [
       {
-        "hypothesis": "Only changing the presentation documents is sufficient",
-        "counterexample": "Original P009 candidate fails eleven native checks",
-        "oracle": "Native owner and handoff contract tests",
+        "hypothesis": "Offline capsule grants exclusive continuity",
+        "counterexample": "Cloned authorities may each advance an independent store",
+        "oracle": "Native SCC deliberate fork test",
         "status": "REFUTED"
       },
       {
-        "hypothesis": "Unknown or downgraded setup profile may be accepted",
-        "counterexample": "Physical archive lock changes without approved setup shape",
-        "oracle": "K2H SETUP native verifier",
+        "hypothesis": "Trusted approval can be reused after a source change",
+        "counterexample": "Source advances during approval callback",
+        "oracle": "Native SCC exact digest rejection",
         "status": "PASS_SCOPED"
       },
       {
-        "hypothesis": "Local preview proves the native ChatGPT rendering",
-        "counterexample": "No independently witnessed exact-source Host frame",
-        "oracle": "Independent Host installation and field acceptance",
+        "hypothesis": "Local carrier proves ChatGPT secret entry",
+        "counterexample": "No actual external Host observation",
+        "oracle": "Independent Host acceptance",
         "status": "BLOCKED_EXTERNAL"
       }
     ],
-    "next_action": "Qualify complete target-native campaign and independent ChatGPT Host installation before any promotion.",
-    "rollback": "Restore post-PR136 source and installed Project resources, without redispatch or state change.",
     "external": "BLOCKED_EXTERNAL",
     "attestation": "HOST_REPORTED_NOT_INDEPENDENTLY_ATTESTED"
   }

@@ -652,7 +652,8 @@ test('STRESS: 1200 state transitions preserve scope, non-evidentiary psyche and 
 test('STORE minimality: one writer owns snapshot, metadata and explicit opt-in transcript archive',()=>{
   const v=new StateVault({dbPath:':memory:'});
   const names=v.db.prepare("SELECT name FROM sqlite_master WHERE type='table' ORDER BY name").all().map(x=>x.name);
-  assert.deepEqual(names,['events','session_revocations','sessions','turn_archive','witness_fences']);
+  assert.deepEqual(names,['events','scc_arrivals','scc_retired','session_revocations','sessions','turn_archive','witness_fences']);
+  for(const name of ['scc_arrivals','scc_retired']) {assert.deepEqual(v.db.prepare(`PRAGMA table_info(${name})`).all().map(x=>x.name),['scope','transfer_id','snapshot_sha256']);assert.equal(v.db.prepare(`SELECT COUNT(*) AS n FROM ${name}`).get().n,0);}
   // Fence and revocation metadata are not additional writers or memory stores.
   assert.equal(v.db.prepare('SELECT COUNT(*) AS n FROM session_revocations').get().n,0);
   assert.equal(v.db.prepare('SELECT COUNT(*) AS n FROM witness_fences').get().n,0);
