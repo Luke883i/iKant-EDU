@@ -53,7 +53,7 @@
         },
         "after": {
           "mode": "100644",
-          "sha": "c80899db930fb1fbe4eccf71a43eb5b11a7197e9"
+          "sha": "4aa2cef7dd5c9f891774a394964a227a63a9f9e6"
         }
       },
       {
@@ -188,7 +188,7 @@
         },
         "after": {
           "mode": "100644",
-          "sha": "0360b2c4b15090d35db26e1a3e24c00497e7e4ec"
+          "sha": "672c80f0b945f1417951c479026031c4ebe79ab9"
         }
       },
       {
@@ -276,7 +276,7 @@
         },
         "after": {
           "mode": "100644",
-          "sha": "4ac59371081541349ad488e47ff989383b5cdd6c"
+          "sha": "54e6db024a9e5ebf6f46ee2003c01ec262e2e3ff"
         }
       },
       {
@@ -403,6 +403,17 @@
           "sha": "9c8e30cf75fd06c0fa78f3b746bf61f729aaaa58"
         },
         "after": null
+      },
+      {
+        "path": "scripts/readme-reticular-mutants.py",
+        "before": {
+          "mode": "100644",
+          "sha": "40126d9b1228c339e733bdb3436bed179d1fcf09"
+        },
+        "after": {
+          "mode": "100644",
+          "sha": "3e02814486b0acf4e8c3acd308f80c582206cf22"
+        }
       },
       {
         "path": "scripts/recurrent-coordination-evaluation.mjs",
@@ -639,7 +650,7 @@
         },
         "after": {
           "mode": "100644",
-          "sha": "10808cc72537811b5560ee16f2681b8918c58ec0"
+          "sha": "a16282819aa9b0a81399d7c65fa1ec06865f407c"
         }
       },
       {

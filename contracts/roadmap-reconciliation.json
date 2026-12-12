@@ -4,11 +4,11 @@
   "benchmark_blob": "1b85f2084a78ff4e7caa8848ac7d75aa8e521314",
   "candidate_blob": "7fb4db69e03fce5749ff1e3f48fc9a3d94bc8a5f",
   "source_status": "SESSION_PROPOSAL_REPORTED",
-  "origin": "Operator requested operationally sufficient product, software and repository, preserving evidence and delivering one qualified PR; lab 4 groups that work into three canonical objectives.",
+  "origin": "Operator requested operationally sufficient product, software and repository, preserving evidence and delivering one qualified PR; lab 4 groups that work into three canonical objectives. Operator then requested a quantified anatomy of the preserved repository, software and product, with all native checks restored.",
   "authority": "PROPOSAL_ONLY_NO_APPROVAL",
   "relay": "REQUIRED_NOT_ATTESTED",
   "selected": "ENGINEERING",
-  "next_action": "Finish the source-bound PR131 document integration, verify native consumer checks and publish only exact reviewed tree.",
+  "next_action": "Qualify the pinned anatomical inventory and the repaired R10 physical source campaign on the exact PR head; preserve all remaining independent gates.",
   "session": {
     "global": [
       {
@@ -730,7 +730,7 @@
       {
         "path": "README.md",
         "before": "100644 blob 1cda6c5a992d29e5bb6c389775c594e00c894f8b",
-        "after": "100644 blob c80899db930fb1fbe4eccf71a43eb5b11a7197e9"
+        "after": "100644 blob 4aa2cef7dd5c9f891774a394964a227a63a9f9e6"
       },
       {
         "path": "archive/legacy/research/apply-to-pinned-repo.py",
@@ -805,12 +805,12 @@
       {
         "path": "contracts/documentation-reader-dod.json",
         "before": "100644 blob 061ac786f26c53f602c068bba1041e32c0a08294",
-        "after": "100644 blob 0360b2c4b15090d35db26e1a3e24c00497e7e4ec"
+        "after": "100644 blob 672c80f0b945f1417951c479026031c4ebe79ab9"
       },
       {
         "path": "contracts/repository-simplification-decisions.json",
         "before": "100644 blob cfd1e0cd6776a7f77fd9146ce04a44b982ee6ed4",
-        "after": "100644 blob 63b1059ea6f92f35cd45ce5828a0efb99aa8bbeb"
+        "after": "100644 blob 6934dea423ba5a09016e895f38dd4c6dd2f1f0d4"
       },
       {
         "path": "docs/CENTRAL_SELF_INTEGRATION.md",
@@ -850,7 +850,7 @@
       {
         "path": "docs/MCP_FIRST_DEVELOPER.md",
         "before": "100644 blob b6d24397e68c4451612569c42fff7031df5ac918",
-        "after": "100644 blob 4ac59371081541349ad488e47ff989383b5cdd6c"
+        "after": "100644 blob 54e6db024a9e5ebf6f46ee2003c01ec262e2e3ff"
       },
       {
         "path": "docs/REPOSITORY_SIMPLIFICATION.md",
@@ -916,6 +916,11 @@
         "path": "scripts/r11-stress.mjs",
         "before": "100644 blob 9c8e30cf75fd06c0fa78f3b746bf61f729aaaa58",
         "after": null
+      },
+      {
+        "path": "scripts/readme-reticular-mutants.py",
+        "before": "100644 blob 40126d9b1228c339e733bdb3436bed179d1fcf09",
+        "after": "100644 blob 3e02814486b0acf4e8c3acd308f80c582206cf22"
       },
       {
         "path": "scripts/recurrent-coordination-evaluation.mjs",
@@ -1030,7 +1035,7 @@
       {
         "path": "test/repository-simplification-contract.test.mjs",
         "before": "100644 blob 0210cdb4fe1c68c6afd8e80e831dfe7f141b5b36",
-        "after": "100644 blob 10808cc72537811b5560ee16f2681b8918c58ec0"
+        "after": "100644 blob a16282819aa9b0a81399d7c65fa1ec06865f407c"
       },
       {
         "path": "test/roadmap-alignment.test.mjs",
@@ -1067,8 +1072,8 @@
     "decision": "REPLAN",
     "intent": "Qualify operational sufficiency of product, software and repository without scientific promotion.",
     "before_assessment": "F05 historically open; operational engineering work was forced into competing legacy navigation; inherited F05 witness was omitted by a packet rewrite.",
-    "after_assessment": "Engineering route and historical witness preserved. Recursive audit found unqualified client packaging hierarchy; both original client blobs relocated byte-identically, four matched package outputs and local positive and negative consumer tests. Full independent qualification remains open. Remote initial candidate failed H4.2 with SOURCE_TRACKED_DIRTY; engineering physical lesions moved into isolated Git worktrees. Targeted concurrent replay passed; causal attribution to race remains provisional until exact-head CI. PR131 Markdown review found loss of the privileged product narrative and uncovered distribution differences. The README-based local successor preserves 131 structure, current source paths and original historic metrics labelled not attested; 32 native document checks passed. Current K1 inclusion of comparators and client templates documented rather than claiming absent exclusions. Extended history suite caught the retired-root negative control surviving when inserted guide sections changed its insertion boundary. Restored adjacency of Repository map and Verification by purpose, without weakening the inherited oracle.",
-    "next_action": "Qualify the local document successor and integrate only after readback and native CI; further historical document contractions require separate consumer evidence.",
+    "after_assessment": "Engineering route and historical witness preserved. Recursive audit found unqualified client packaging hierarchy; both original client blobs relocated byte-identically, four matched package outputs and local positive and negative consumer tests. Full independent qualification remains open. Remote initial candidate failed H4.2 with SOURCE_TRACKED_DIRTY; engineering physical lesions moved into isolated Git worktrees. Targeted concurrent replay passed; causal attribution to race remains provisional until exact-head CI. PR131 Markdown review found loss of the privileged product narrative and uncovered distribution differences. The README-based local successor preserves 131 structure, current source paths and original historic metrics labelled not attested; 32 native document checks passed. Current K1 inclusion of comparators and client templates documented rather than claiming absent exclusions. Extended history suite caught the retired-root negative control surviving when inserted guide sections changed its insertion boundary. Restored adjacency of Repository map and Verification by purpose, without weakening the inherited oracle. Quantitative anatomy now partitions the complete predecessor tree, all tracked root groups and all 21 source modules; the historic unavailable measurement is linked as reported only. R10 original physical campaign detected 29 of 37 cases, eight invalid because of a stale title and incomplete scratch perimeter. The full repaired 37-case campaign passed locally, plus the measured anatomy test rejected four isolated physical lesions.",
+    "next_action": "Qualify the pinned anatomical inventory and the repaired R10 physical source campaign on the exact PR head; preserve all remaining independent gates.",
     "rollback": "Revert the engineering candidate to the authentic base; historical witness remains recoverable from that base.",
     "falsifiers": [
       {
@@ -1117,6 +1122,18 @@
         "hypothesis": "Any placement of new guide sections preserves the root-map oracle.",
         "counterexample": "Retired-root injection before Verification by purpose escaped the Repository map section after insertion of two headings.",
         "oracle": "test/repository-simplification-contract.test.mjs Developer root map",
+        "status": "REFUTED"
+      },
+      {
+        "hypothesis": "The inherited R10 physical falsifiers remain executable after changing the product narrative.",
+        "counterexample": "Original title no longer exists and scratch copies omit tracked links; eight invalid local cases, remote R10 red.",
+        "oracle": "python3 scripts/readme-reticular-mutants.py",
+        "status": "REFUTED"
+      },
+      {
+        "hypothesis": "A readable repository size table alone proves complete source and distribution coverage.",
+        "counterexample": "Wrong byte count, omitted hidden directory, duplicate software module or wrong distribution source perimeter.",
+        "oracle": "test/repository-simplification-contract.test.mjs Engineering measured anatomy",
         "status": "REFUTED"
       }
     ],

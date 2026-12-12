@@ -1,3 +1,5 @@
+import {SOURCE_FILES} from '../src/session-bootstrap.mjs';
+import {SETUP_FILES,BRAND_PATH,VERIFIER_PATH} from '../scripts/build-session-handoff.mjs';
 import {loadSourceManifest,resolveEngineeringPin} from '../scripts/recurrent-integral-completion.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -18,7 +20,7 @@ const gitBlob=bytes=>{const b=Buffer.isBuffer(bytes)?bytes:Buffer.from(bytes);re
 // This is source integrity, not behavioral proof or human approval.
 const ENGINEERING_BASE='1ece6d3147c53e83e62b5e3df3d4cb603597f0b6';
 const ENGINEERING_TREE='37f1477f650a752537df4c1fdebb8176cd6e3971';
-const ENGINEERING_SCOPE=[".github/workflows/compositional-epistemic.yml",".github/workflows/recurrent-integral.yml","AGENTS.md","README.md","archive/legacy/research/apply-to-pinned-repo.py","archive/legacy/research/r11-stress.mjs","archive/legacy/research/recurrent-coordination-evaluation.mjs","archive/legacy/research/semantic-adversarial-campaign.mjs","archive/legacy/research/v4-stress-repro.mjs","archive/research/README.md","archive/research/frozen-obligations.json","archive/research/sources.json","assets/ikant-cognitive-gateway/SKILL.md","assets/ikant-cognitive-gateway/plugin.json","contracts/canonical-roadmap.json","contracts/central-self-production-admission.json","contracts/cognitive-control-development.json","contracts/decision-control-admission.json","contracts/documentation-reader-dod.json","docs/CENTRAL_SELF_INTEGRATION.md","docs/DEVELOPMENT_TRAJECTORY.md","docs/DOCUMENTATION_REGISTER.md","docs/INDEX.md","docs/INDUSTRIAL_ASSURANCE.md","docs/K1_ASSURANCE.md","docs/K4_CHATGPT_PLUGIN_PROJECT_PARITY.md","docs/MCP_FIRST_DEVELOPER.md","docs/REPOSITORY_SIMPLIFICATION.md","docs/ROADMAP.md","integrations/ikant-cognitive-gateway/plugin.json","integrations/ikant-cognitive-gateway/skills/ikant-cognitive-gateway/SKILL.md","package.json","research/compositional-epistemic-oracle.mjs","research/compositional-epistemic.mjs","scripts/apply-to-pinned-repo.py","scripts/architecture-census.mjs","scripts/canonical-roadmap-mutants.mjs","scripts/decision-control-contract-check.mjs","scripts/prepare-ikant-plugin.mjs","scripts/r11-stress.mjs","scripts/recurrent-coordination-evaluation.mjs","scripts/recurrent-integral-completion.mjs","scripts/roadmap-alignment.mjs","scripts/semantic-adversarial-campaign.mjs","scripts/v4-stress-repro.mjs","test/adaptive-strategy.test.mjs","test/adaptive-utility-measurement.test.mjs","test/canonical-roadmap.test.mjs","test/central-self-contract.test.mjs","test/central-self-handoff-coherence.test.mjs","test/compositional-epistemic.test.mjs","test/counterfactual-epistemic-revision-seed.test.mjs","test/decision-control-contract.test.mjs","test/dialogue-composition-adoption.test.mjs","test/documentation-reader-dod.test.mjs","test/documentation-reticulum.test.mjs","test/f05-longitudinal-lab.test.mjs","test/fixtures/compositional-epistemic/compositional-epistemic-oracle.mjs","test/fixtures/compositional-epistemic/compositional-epistemic.mjs","test/functional-access.test.mjs","test/k4-plugin-project-shared-ux.test.mjs","test/prepare-ikant-plugin.test.mjs","test/repository-simplification-contract.test.mjs","test/roadmap-alignment.test.mjs","test/roadmap-continuation.test.mjs","test/semantic-offline.test.mjs","test/surface-unification.test.mjs","test/v5-prompt-mutant-sensitivity.test.mjs","test/w2-bounded-fallback.test.mjs"];
+const ENGINEERING_SCOPE=[".github/workflows/compositional-epistemic.yml",".github/workflows/recurrent-integral.yml","AGENTS.md","README.md","archive/legacy/research/apply-to-pinned-repo.py","archive/legacy/research/r11-stress.mjs","archive/legacy/research/recurrent-coordination-evaluation.mjs","archive/legacy/research/semantic-adversarial-campaign.mjs","archive/legacy/research/v4-stress-repro.mjs","archive/research/README.md","archive/research/frozen-obligations.json","archive/research/sources.json","assets/ikant-cognitive-gateway/SKILL.md","assets/ikant-cognitive-gateway/plugin.json","contracts/canonical-roadmap.json","contracts/central-self-production-admission.json","contracts/cognitive-control-development.json","contracts/decision-control-admission.json","contracts/documentation-reader-dod.json","docs/CENTRAL_SELF_INTEGRATION.md","docs/DEVELOPMENT_TRAJECTORY.md","docs/DOCUMENTATION_REGISTER.md","docs/INDEX.md","docs/INDUSTRIAL_ASSURANCE.md","docs/K1_ASSURANCE.md","docs/K4_CHATGPT_PLUGIN_PROJECT_PARITY.md","docs/MCP_FIRST_DEVELOPER.md","docs/REPOSITORY_SIMPLIFICATION.md","docs/ROADMAP.md","integrations/ikant-cognitive-gateway/plugin.json","integrations/ikant-cognitive-gateway/skills/ikant-cognitive-gateway/SKILL.md","package.json","research/compositional-epistemic-oracle.mjs","research/compositional-epistemic.mjs","scripts/apply-to-pinned-repo.py","scripts/architecture-census.mjs","scripts/canonical-roadmap-mutants.mjs","scripts/decision-control-contract-check.mjs","scripts/prepare-ikant-plugin.mjs","scripts/r11-stress.mjs","scripts/readme-reticular-mutants.py","scripts/recurrent-coordination-evaluation.mjs","scripts/recurrent-integral-completion.mjs","scripts/roadmap-alignment.mjs","scripts/semantic-adversarial-campaign.mjs","scripts/v4-stress-repro.mjs","test/adaptive-strategy.test.mjs","test/adaptive-utility-measurement.test.mjs","test/canonical-roadmap.test.mjs","test/central-self-contract.test.mjs","test/central-self-handoff-coherence.test.mjs","test/compositional-epistemic.test.mjs","test/counterfactual-epistemic-revision-seed.test.mjs","test/decision-control-contract.test.mjs","test/dialogue-composition-adoption.test.mjs","test/documentation-reader-dod.test.mjs","test/documentation-reticulum.test.mjs","test/f05-longitudinal-lab.test.mjs","test/fixtures/compositional-epistemic/compositional-epistemic-oracle.mjs","test/fixtures/compositional-epistemic/compositional-epistemic.mjs","test/functional-access.test.mjs","test/k4-plugin-project-shared-ux.test.mjs","test/prepare-ikant-plugin.test.mjs","test/repository-simplification-contract.test.mjs","test/roadmap-alignment.test.mjs","test/roadmap-continuation.test.mjs","test/semantic-offline.test.mjs","test/surface-unification.test.mjs","test/v5-prompt-mutant-sensitivity.test.mjs","test/w2-bounded-fallback.test.mjs"];
 const ENGINEERING_GENERATED=['contracts/roadmap-reconciliation.json','contracts/architecture-census-receipt.json'];
 // Historical tools remain executable at the new location. Only relative-root
 // changes are allowed; neither the experiment nor its historical pin is erased.
@@ -1897,3 +1899,48 @@ test('Engineering source projection restores exact historical data and rejects p
  try{writeFileSync(p,Buffer.concat([bytes,Buffer.from(' ')]));assert.throws(()=>resolveEngineeringPin(m,path,row.before.sha,root),/ENGINEERING_PIN_SUCCESSOR/);}finally{writeFileSync(p,bytes);}
  assert.equal(resolveEngineeringPin(m,path,row.before.sha,root),row.after.sha);
  }));
+
+// The landing page measures one explicitly historical tree, avoiding a live
+// byte-count self-reference (README and its source receipts change on commit).
+// Every path belongs to one root group; module groups must partition src/.
+function verifyMeasuredAnatomy(root=ROOT){
+ const git=(...args)=>engineeringGitAt(root,...args);
+ const intro=readFileSync(join(root,'README.md'),'utf8'),guide=readFileSync(join(root,'docs/MCP_FIRST_DEVELOPER.md'),'utf8');
+ const tree=intro.match(/Snapshot tree `([a-f0-9]{40})` \(before this table\); decimal kB/)?.[1];
+ assert.ok(tree&&git('log','--format=%T','HEAD').split('\n').includes(tree),'ANATOMY_SNAPSHOT_ANCESTRY');
+ const files=new Map(git('ls-tree','-r','-l','-z',tree).split('\0').filter(Boolean).map(row=>{
+  const i=row.indexOf('\t'),[mode,type,sha,size]=row.slice(0,i).trim().split(/\s+/);assert.equal(type,'blob');return [row.slice(i+1),Number(size)];
+ }));
+ assert.deepEqual([...files.keys()].sort(),[...engineeringTree('HEAD',root).keys()].sort(),'ANATOMY_TRACKED_PATHS');
+ const sum=paths=>paths.reduce((a,p)=>a+files.get(p),0),kb=n=>(n/1000).toFixed(3);
+ const groups=new Map();for(const path of files.keys()){const key=path.includes('/')?path.split('/')[0]+'/':'Root files';if(!groups.has(key))groups.set(key,[]);groups.get(key).push(path);}
+ const anatomy=intro.split('## Anatomy and size\n')[1]?.split('\n## ')[0]??'';
+ const rows=[...anatomy.matchAll(/^\| (?:\[`([^`]+)`\]\(([^)]+)\)|(Root files)) \| (\d+) \| (\d+\.\d{3}) \|/gm)];
+ assert.equal(rows.length,groups.size,'ANATOMY_ROOT_COVERAGE');
+ const seen=new Set();for(const [,label,link,rootLabel,count,size] of rows){const key=label??rootLabel;assert.ok(groups.has(key)&&!seen.has(key)&&(!label||label===link),'ANATOMY_ROOT_GROUP:'+key);seen.add(key);assert.equal(Number(count),groups.get(key).length,'ANATOMY_ROOT_COUNT:'+key);assert.equal(size,kb(sum(groups.get(key))),'ANATOMY_ROOT_BYTES:'+key);}
+ assert.ok(anatomy.includes(`| **Total** | **${files.size}** | **${kb(sum([...files.keys()]))}** |`),'ANATOMY_ROOT_TOTAL');
+ assert.ok(anatomy.includes(`${kb(files.get('src/core.mjs'))} kB cognitive core`),'ANATOMY_CORE_BYTES');
+ const software=guide.split('## Software anatomy\n')[1]?.split('\n## ')[0]??'';
+ const moduleRows=[...software.matchAll(/^\| [^|]+ \| (`[^|]+) \| (\d+) \| (\d+\.\d{3}) \|/gm)];
+ const modules=new Set();for(const [,names,count,size] of moduleRows){const paths=[...names.matchAll(/`([^`]+)`/g)].map(m=>'src/'+m[1]);assert.equal(paths.length,Number(count),'ANATOMY_MODULE_COUNT');for(const p of paths){assert.ok(files.has(p)&&!modules.has(p),'ANATOMY_MODULE_DUPLICATE_OR_UNKNOWN:'+p);modules.add(p);}assert.equal(size,kb(sum(paths)),'ANATOMY_MODULE_BYTES');}
+ assert.deepEqual([...modules].sort(),[...files.keys()].filter(p=>p.startsWith('src/')).sort(),'ANATOMY_MODULE_COVERAGE');
+ assert.ok(software.includes(`| **Total** | | **${modules.size}** | **${kb(sum([...modules]))}** |`),'ANATOMY_MODULE_TOTAL');
+ const k1=[...files.keys()].filter(p=>/^(?:src|assets|project)\//.test(p)||['ontology.json','package.json','package-lock.json','README.md','docs/COGNITIVE_RESPONSIBILITIES.md','docs/MCP_FIRST_DEVELOPER.md','docs/ROADMAP.md','contracts/documentation-reader-dod.json'].includes(p));
+ assert.ok(software.includes(`${k1.length} source files (${kb(sum(k1))} kB uncompressed) plus two generated manifest/SBOM files`),'ANATOMY_K1_PERIMETER');
+ const handoff=[...SOURCE_FILES,...SETUP_FILES,BRAND_PATH,VERIFIER_PATH];
+ assert.equal(new Set(handoff).size,handoff.length);assert.ok(handoff.every(p=>files.has(p)));
+ assert.ok(software.includes(`${handoff.length} tracked inputs (${kb(sum(handoff))} kB) plus a generated source lock, for ${handoff.length+1} ZIP objects`),'ANATOMY_HANDOFF_PERIMETER');
+ return {files:files.size,bytes:sum([...files.keys()]),modules:modules.size};
+}
+test('Engineering measured anatomy covers the complete pinned tree and distribution boundaries',()=>{
+ const observed=verifyMeasuredAnatomy();assert.ok(observed.files>0&&observed.modules>0&&observed.bytes>0);
+ withIsolatedEngineeringWorktree(root=>{
+  for(const [path,change,error] of [
+   ['README.md',s=>s.replace(/^(\| \[`src\/`\]\(src\/\) \| \d+ \| )\d+\.\d{3}/m,(_,prefix)=>prefix+'99999.999'),/ANATOMY_ROOT_BYTES/],
+   ['README.md',s=>s.replace(/^\| \[`.codex\/`\].*\n/m,''),/ANATOMY_ROOT_COVERAGE/],
+   ['docs/MCP_FIRST_DEVELOPER.md',s=>s.replace('`faculties.mjs`, `decision-control-admission.mjs`','`core.mjs`, `decision-control-admission.mjs`'),/ANATOMY_MODULE_DUPLICATE_OR_UNKNOWN/],
+   ['docs/MCP_FIRST_DEVELOPER.md',s=>s.replace(/\d+ source files \(\d+\.\d{3} kB uncompressed\)/,'999 source files (0.001 kB uncompressed)'),/ANATOMY_K1_PERIMETER/]
+  ]){const file=join(root,path),original=readFileSync(file,'utf8'),mutated=change(original);assert.notEqual(mutated,original);try{writeFileSync(file,mutated);assert.throws(()=>verifyMeasuredAnatomy(root),error);}finally{writeFileSync(file,original);}}
+  assert.deepEqual(verifyMeasuredAnatomy(root),observed);
+ });
+});

@@ -10,18 +10,27 @@
 
 **For beginners:** machine, rules, controls, records.
 
-| Open | What is inside — and why |
-| --- | --- |
-| [`src/`](src/) | The running machine: cognition, state, access. |
-| [`ontology.json`](ontology.json), [`contracts/`](contracts/) | Functional identity, rules, engineering evidence. |
-| [`project/`](project/), [`assets/ikant-cognitive-gateway/`](assets/ikant-cognitive-gateway/) | Project instructions and optional client inputs; not separate minds. |
-| [`test/`](test/), [`checks/`](checks/) | Tests, falsifiers, specialist evidence. |
-| [`scripts/`](scripts/), [`.github/workflows/`](.github/workflows/) | Build, verify, operate; automate checks. |
-| [`docs/`](docs/), [`assets/`](assets/) | Explanations and supporting assets. |
-| [`archive/`](archive/) | Scientific memory and historical replay; not ordinary runtime input. |
-| Root configuration, `.codex/` | Commands, dependencies, agents, hosting. |
+| Open | Files | Size (kB) | What is inside — and why |
+| --- | ---: | ---: | --- |
+| [`src/`](src/) | 21 | 484.921 | Core, state, access, presentation, comparators. |
+| [`contracts/`](contracts/) | 88 | 1071.736 | Rules, qualification, historical evidence. |
+| [`project/`](project/) | 5 | 104.950 | ChatGPT Project instructions and presentation. |
+| [`assets/`](assets/) | 4 | 12.873 | Branding, export and [client inputs](assets/ikant-cognitive-gateway/). |
+| [`test/`](test/) | 157 | 1891.895 | Native tests and experimental fixtures. |
+| [`checks/`](checks/) | 8 | 131.333 | Specialist oracles and falsifiers. |
+| [`scripts/`](scripts/) | 141 | 898.095 | Build, verify, maintain and recover. |
+| [`.github/`](.github/) | 19 | 144.104 | [CI workflows](.github/workflows/). |
+| [`docs/`](docs/) | 51 | 699.425 | Explanations, runbooks, evidence. |
+| [`archive/`](archive/) | 13 | 75.537 | Scientific memory and historical replay. |
+| [`.codex/`](.codex/) | 1 | 0.056 | Optional agent configuration. |
+| Root files | 8 | 63.639 | [Constitution](ontology.json), entry points, configuration. |
+| **Total** | **516** | **5578.564** | Complete tracked repository. |
 
-[Every root item explained](docs/MCP_FIRST_DEVELOPER.md#repository-map) · [CI, workflow by workflow](docs/MCP_FIRST_DEVELOPER.md#continuous-integration) · [Raccordo con CORA](docs/MCP_FIRST_DEVELOPER.md#raccordo-con-cora). [Developer guide](docs/MCP_FIRST_DEVELOPER.md) and [register](docs/DOCUMENTATION_REGISTER.md). Historical assurance needs archive and authentic Git. Branch `main`, no `main/` directory.
+Snapshot tree `c7a27dbbcc287bd53b84d728ed1d16e6157c059f` (before this table); decimal kB, recursive Git blobs, hidden files included. No Git history, generated output, RAM or compressed size. Reproduce: `git ls-tree -r -l c7a27dbbcc287bd53b84d728ed1d16e6157c059f`.
+
+**Software:** 21 modules include the 199.808 kB cognitive core, state, access and research comparators; [module anatomy and distribution boundaries](docs/MCP_FIRST_DEVELOPER.md#software-anatomy).
+
+[Every root item explained](docs/MCP_FIRST_DEVELOPER.md#repository-map) · [CI, workflow by workflow](docs/MCP_FIRST_DEVELOPER.md#continuous-integration) · [Raccordo con CORA](docs/MCP_FIRST_DEVELOPER.md#raccordo-con-cora). [Developer guide](docs/MCP_FIRST_DEVELOPER.md) and [register](docs/DOCUMENTATION_REGISTER.md). Historical assurance needs archive and authentic Git. Branch `main`, no `main/` directory. [Earlier anatomy](https://github.com/Luke883i/iKant-EDU/blob/569d44b2e2c5def3ecdf134bb3b72f4bcda33e0d/README.md): reported measurements, NOT_ATTESTED.
 
 ## Two black boxes, one bounded advance
 
@@ -90,25 +99,6 @@ Current assurance: `npm run test:current`; historical replay: `npm run test:hist
 ## How iKant changes a later choice
 
 Memory alone is not learning. **Attribute** (`addEvidence`), **commit** a forecast (`precommitClaimForecast`), **compare** a later attributed outcome (`reconcileClaimOutcome`), **revise** permitted state (`deriveCognitiveDelta` / `applyCognitiveDelta`), **test the effect** against the unmodified state (`evaluateCognitiveDeltaAblation`). A reported outcome may be false. Later choices can change without retraining the LLM: bounded state adaptation, not a neural-weight update. [Current capability map](docs/COGNITIVE_RESPONSIBILITIES.md#current-capability-map).
-
-<details>
-<summary>Measured anatomy — historical reference</summary>
-
-PR131 reports reference `bf5f7b2b2cf8b35945c17ba8bf0361eb7aaf44e2`; original commit unavailable in the recovered genealogy, measurements NOT_ATTESTED. Decimal bytes, overlapping perimeters. Current inventory: `git ls-tree -r -l HEAD`; regenerate build/handoff sizes. README ships in the distribution.
-
-| Perimeter | Files / commits | Logical bytes | Distribution bytes |
-| --- | ---: | ---: | ---: |
-| Session Chat | 28 | — | 256416 |
-| Runtime distribution | 36 source + 2 metadata | — | 262360 |
-| Runtime software (`src/`) | 21 | 486585 | — |
-| Active repository (outside archive) | 498 | 5355763 | — |
-| Tests (`test/`) | 153 | 1795410 | — |
-| Archive | 10 | 50166 | — |
-| Scientific memory (within archive) | 3 | 23493 | — |
-| Full repository | 508 | 5405929 | 2024928 |
-| Git genealogy | 1168 | — | 3701723 |
-
-</details>
 
 ## What is guaranteed — and what is not
 
