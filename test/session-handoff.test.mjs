@@ -629,3 +629,11 @@ test('K2H SETUP actual extracted first authorized relay: diary default and Atlas
 
  }finally{if(child?.exitCode===null)child.kill();rmSync(dir,{recursive:true,force:true});}
 });
+
+test('BRAND title remains bound to the exact visual owner, not a forged legacy title',()=>{
+ const dir=mkdtempSync(join(tmpdir(),'ikant-brand-title-'));
+ try{const a=buildFromGit({directory:ROOT}),stage=join(dir,'stage');stagePayload(a.payload,stage);
+  const lock=join(stage,'source-lock.json'),value=JSON.parse(readFileSync(lock,'utf8'));value.handoff_brand.title='iKant OneShell';writeFileSync(lock,JSON.stringify(value));
+  const zip=join(dir,'wrong-title.zip');zipStage(stage,zip);assert.throws(()=>verifyZip(zip,a.head,join(dir,'reject')),/BRAND_ASSET_MISMATCH/);assert.equal(existsSync(join(dir,'reject')),false);
+ }finally{rmSync(dir,{recursive:true,force:true});}
+});

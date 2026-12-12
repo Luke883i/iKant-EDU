@@ -1562,7 +1562,7 @@
         },
         "after": {
           "mode": "100644",
-          "sha": "1b813256f9fe753c91cbe58a7517c19e5e1ce35f"
+          "sha": "9a343171e6269cdc4d03d0731b988cd8b97bc759"
         }
       },
       {
@@ -1584,7 +1584,7 @@
         },
         "after": {
           "mode": "100644",
-          "sha": "b660385a5e1c0352afbd2daba2028816a2efe775"
+          "sha": "e21c26075f1709c96238db8614797654f0dcf6e1"
         }
       },
       {
@@ -1606,7 +1606,7 @@
         },
         "after": {
           "mode": "100644",
-          "sha": "3444b082879a8f4b7218a7e704dce0793351e6ef"
+          "sha": "bab59eae7ac27d21c6b916096fa71ed616697fcb"
         }
       },
       {
@@ -1640,6 +1640,17 @@
         "after": {
           "mode": "100644",
           "sha": "ddaffd29dfdf7e2e8cf6908f7de6f893ec346c8e"
+        }
+      },
+      {
+        "path": "scripts/verify-session-handoff.py",
+        "before": {
+          "mode": "100644",
+          "sha": "c5a29e860e7cbda6f1248801ea167c904d064230"
+        },
+        "after": {
+          "mode": "100644",
+          "sha": "d77c518e92b13fc67294e092464617455fb70d50"
         }
       },
       {
@@ -1749,7 +1760,7 @@
         },
         "after": {
           "mode": "100644",
-          "sha": "4bee1e301e1fd7e440b11c3dadf7385b489dd47e"
+          "sha": "e3321ec0bcd6d330824bea35624875222d4ec782"
         }
       },
       {
@@ -1760,7 +1771,7 @@
         },
         "after": {
           "mode": "100644",
-          "sha": "c69b3aa90cbe7c3a143277e0d0951d2c2cd3ffe1"
+          "sha": "b61a1628280cd5583bb991026ab9354feb171e81"
         }
       },
       {

@@ -18,7 +18,7 @@ MAX_FILE = 262144
 MAX_ENTRIES = 64
 VERIFIER_PATH = "scripts/verify-session-handoff.py"
 BRAND_PATH = "assets/branding/ikant-oneshell.png"
-BRAND_TITLE = "iKant OneShell"
+BRAND_TITLES = {"iKant OneShell", "OneShell v.1.0 - iKant"}
 SETUP_FILES = {
     "project/PROMPT.md", "project/ONESHELL_PRESENTATION.md",
     "project/COGNITIVE_BACKLOG_PRESENTATION.md", "project/INSTALL_SESSION_CHAT.md",
@@ -156,8 +156,13 @@ def verify_and_extract(archive_path, expected_head, expected_archive_sha256, des
         and int.from_bytes(image[16:20], "big") == 192
         and int.from_bytes(image[20:24], "big") == 190
     )
+    # Exact title from the locked native visual owner; preserve historical ZIPs.
+    visual = entries.get("src/oneshell-visual.mjs", b"")
+    brand_block = re.search(rb"export const ONESHELL_BRAND=Object\.freeze\(\{(.*?)\n\}\);", visual, re.S)
+    titles = re.findall(rb"^ title:'([^'\n]+)',", brand_block.group(1), re.M) if brand_block else []
+    title = titles[0].decode("utf-8") if len(titles) == 1 else None
     if (not isinstance(brand, dict) or brand.get("path") != BRAND_PATH
-            or brand.get("title") != BRAND_TITLE
+            or title not in BRAND_TITLES or brand.get("title") != title
             or brand.get("media_type") != "image/png"
             or brand.get("alt") != "Logo iKant"
             or brand.get("width") != 192 or brand.get("height") != 190
