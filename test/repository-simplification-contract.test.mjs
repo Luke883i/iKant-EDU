@@ -1944,3 +1944,47 @@ test('Engineering measured anatomy covers the complete pinned tree and distribut
   assert.deepEqual(verifyMeasuredAnatomy(root),observed);
  });
 });
+
+// A historical scientific account must not confuse a merged implementation,
+// a locally replayed counterfactual, and independent cognitive acceptance.
+function verifyScientificRecord(root=ROOT){
+ const git=(...args)=>engineeringGitAt(root,...args);
+ const reference='0cb45f518cafa2d3901d8092757008d74600c268';
+ git('merge-base','--is-ancestor',reference,'HEAD');
+ const intro=readFileSync(join(root,'README.md'),'utf8'),history=readFileSync(join(root,'docs/DEVELOPMENT_TRAJECTORY.md'),'utf8');
+ const section=intro.split('## Scientific record and convergence\n')[1]?.split('\n## ')[0]??'';
+ const prs=[...git('log','--first-parent','--format=%s',reference).matchAll(/^Merge pull request #(\d+) /gm)].map(m=>Number(m[1]));
+ assert.equal(new Set(prs).size,prs.length,'SCIENCE_PR_DUPLICATE');
+ const max=Math.max(...prs),missing=Array.from({length:max},(_,i)=>i+1).filter(n=>!prs.includes(n));
+ const commits=Number(git('rev-list','--count',reference));
+ const number=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,',');
+ const words=['zero','one','two','three','four','five','six','seven','eight','nine'];
+ assert.ok(section.includes(`through PR${max}: ${prs.length} merged PRs, ${words[missing.length]} unmerged, ${number(commits)} reachable commits.`),'SCIENCE_HISTORY_COUNTS');
+ assert.ok(history.includes(`The seven unmerged PRs are ${missing.slice(0,-1).join(', ')} and ${missing.at(-1)}.`),'SCIENCE_HISTORY_OMISSION');
+ const original=JSON.parse(git('show',reference+':archive/research/frozen-obligations.json')).f05_development_stop;
+ const now=JSON.parse(readFileSync(join(root,'contracts/roadmap-reconciliation.json'),'utf8')).f05_development_stop;
+ assert.deepEqual(now,original,'SCIENCE_HISTORICAL_WITNESS');
+ const b=original.baseline;
+ assert.ok(section.includes(`F05 replay: ${b.pairs} matched pairs, ${b.turns} local turns, ${b.exact_answers} identical answers, ${b.required_proofs_lost_if_disabled} required proof losses under ablation, ${b.state_matches} state matches.`),'SCIENCE_CAUSAL_COUNTEREXAMPLE');
+ assert.ok(section.includes('local = scoped oracle closure; intermediate = preserved consumers and inherited duties; global = independent product acceptance AND all required gates.'),'SCIENCE_AND_SCOPE');
+ assert.ok(section.includes('Missing evidence blocks closure; the observer cannot guarantee success, truth or termination.'),'SCIENCE_OBSERVER_BOUNDARY');
+ assert.ok(section.includes('F05/F06 remain open')&&history.includes('I07 remains OPEN_REFUTED_CURRENT_SCOPE')&&history.includes('C08/A08 remain open')&&history.includes('A03/A07/A09/S08 remain open or partial'),'SCIENCE_OPEN_GATES');
+ assert.ok(history.includes('COMPLETE met 3/6 criteria, the adaptive arm 5/6 and the fixed policy 6/6')&&history.includes('fresh evidence forced REPLAN'),'SCIENCE_NEGATIVE_COMPARATOR');
+ assert.ok(history.includes('K1.REVIEW is the first global open gate')&&history.includes('not omniscience, independent scientific judgment, guaranteed termination or automatic global convergence'),'SCIENCE_EXTERNAL_BOUNDARY');
+ return {commits,merged:prs.length,unmerged:missing.length,pairs:b.pairs,proofLosses:b.required_proofs_lost_if_disabled};
+}
+test('Engineering scientific record preserves historical negative results and noncompensating observer limits',()=>{
+ const observed=verifyScientificRecord();
+ withIsolatedEngineeringWorktree(root=>{
+  const mutations=[
+   ['README.md','125 merged PRs','132 merged PRs',/SCIENCE_HISTORY_COUNTS/],
+   ['README.md','32 required proof losses','0 required proof losses',/SCIENCE_CAUSAL_COUNTEREXAMPLE/],
+   ['README.md','independent product acceptance AND all required gates','independent product acceptance OR required gates',/SCIENCE_AND_SCOPE/],
+   ['README.md','the observer cannot guarantee success, truth or termination','the observer guarantees success, truth and termination',/SCIENCE_OBSERVER_BOUNDARY/],
+   ['docs/DEVELOPMENT_TRAJECTORY.md','I07 remains OPEN_REFUTED_CURRENT_SCOPE','I07 has passed',/SCIENCE_OPEN_GATES/],
+   ['docs/DEVELOPMENT_TRAJECTORY.md','the fixed policy 6/6','the fixed policy 0/6',/SCIENCE_NEGATIVE_COMPARATOR/]
+  ];
+  for(const [path,from,to,error] of mutations){const file=join(root,path),source=readFileSync(file,'utf8');assert.equal(source.split(from).length,2,path+':'+from);try{writeFileSync(file,source.replace(from,to));assert.throws(()=>verifyScientificRecord(root),error);}finally{writeFileSync(file,source);}}
+  assert.deepEqual(verifyScientificRecord(root),observed);
+ });
+});
