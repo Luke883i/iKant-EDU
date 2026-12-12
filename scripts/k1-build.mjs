@@ -40,7 +40,11 @@ export function buildRelease({outputDir=arg('out','dist'),expectedHead=arg('expe
   const pkg=JSON.parse(readFileSync(join(stage,'package.json'),'utf8'));
   // Bounded source contract: a new transitive dependency needs a deliberate
   // new SBOM generator and policy review, never silently omitted.
-  if(lock.lockfileVersion!==3||lock.name!==pkg.name||lock.version!==pkg.version||
+ const dependencyKeys=['dependencies','optionalDependencies','devDependencies','peerDependencies','bundledDependencies','bundleDependencies','workspaces'];
+ const emptyDeclarations=obj=>obj&&typeof obj==='object'&&dependencyKeys.every(k=>obj[k]===undefined||((Array.isArray(obj[k])||obj[k]&&typeof obj[k]==='object')&&Object.keys(obj[k]).length===0));
+ const rootLock=lock.packages?.[''];
+ const zeroNpm=()=>rootLock?.name===pkg.name&&rootLock?.version===pkg.version&&emptyDeclarations(pkg)&&emptyDeclarations(rootLock)&&emptyDeclarations(lock)&&Object.keys(lock.packages).length===1;
+  if(!zeroNpm()||lock.lockfileVersion!==3||lock.name!==pkg.name||lock.version!==pkg.version||
      Object.keys(lock.packages??{}).some(x=>x!=='')||
      Object.keys(pkg.dependencies??{}).length||Object.keys(pkg.optionalDependencies??{}).length)
     fail('LOCK_POLICY_DRIFT');

@@ -90,9 +90,9 @@
       "id": "B_SBOM",
       "layer": "TARGET_RUNTIME",
       "owner": "scripts/k1-build.mjs",
-      "positive": "CycloneDX 1.6 valid root component and exact npm lock inventory including zero external entries if no dependencies",
-      "negative": "Omit package, forge components or drift lock causes rejection",
-      "test": "K1b SBOM",
+      "positive": "Bounded CycloneDX 1.6 generated root component and zero-third-party-npm inventory with matching package and lock roots; no claim about Node, OS or services",
+      "negative": "Omit package, forge components, drift root lock identity or declare dependencies/workspaces outside the zero-NPM profile: rejection",
+      "test": "K1b SBOM; K1b zero-NPM declaration regression",
       "status": "NOT_ATTESTED"
     },
     {
@@ -100,8 +100,8 @@
       "layer": "TARGET_RUNTIME",
       "owner": "scripts/k1-verify-build.mjs",
       "positive": "Independent verifier enumerates every HEAD-owned runtime path via git ls-tree, requires exact ordered set equality with manifest paths and archive entries, then checks archive, sidecars, SBOM, digest, HEAD, TREE and each Git blob.",
-      "negative": "Omit src/faculties.mjs from tar and manifest and recompute every unsigned hash: K1_VERIFY_SOURCE_INVENTORY_MISMATCH. Also reject file tamper, extra entry, wrong commit, sidecar or SBOM.",
-      "test": "K1b independent check",
+      "negative": "Omit src/faculties.mjs from tar and manifest and recompute every unsigned hash: K1_VERIFY_SOURCE_INVENTORY_MISMATCH. Also reject file tamper, extra entry, wrong commit, sidecar or SBOM. Rehashed incoherent root SBOM claims, manifest SBOM link, repository or deployed artifact kind must be rejected.",
+      "test": "K1b independent check; K1b semantic regression",
       "status": "NOT_ATTESTED"
     },
     {
@@ -110,7 +110,7 @@
       "owner": ".github/workflows/k1-provenance.yml",
       "positive": "GitHub OIDC-backed Sigstore signed attestation subject equals artifact SHA on authenticated push",
       "negative": "Unsigned JSON/digest or local self-signature cannot substitute for trusted attestation",
-      "test": "actions/attest@v4",
+      "test": "actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6",
       "status": "NOT_ATTESTED"
     },
     {

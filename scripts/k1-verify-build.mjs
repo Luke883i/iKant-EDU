@@ -2,6 +2,7 @@
 // Independent archive/inventory check. Do NOT interpret local hashes as signatures.
 // Authenticated GitHub/Sigstore attestation MUST be verified separately.
 import {createHash} from 'node:crypto';
+import {isDeepStrictEqual} from 'node:util';
 import {readFileSync} from 'node:fs';
 import {dirname,resolve,join} from 'node:path';
 import {fileURLToPath} from 'node:url';
@@ -73,8 +74,15 @@ export function verifyRelease({directory=opt('out','dist'),expectedHead=opt('exp
  }
  const lock=JSON.parse(entries.get('package-lock.json').toString('utf8')),pkg=JSON.parse(entries.get('package.json').toString('utf8'));
  const purl='pkg:npm/'+pkg.name+'@'+pkg.version;
- if(lock.lockfileVersion!==3||lock.name!==pkg.name||lock.version!==pkg.version||Object.keys(lock.packages??{}).some(k=>k!=='')||
+ const dependencyKeys=['dependencies','optionalDependencies','devDependencies','peerDependencies','bundledDependencies','bundleDependencies','workspaces'];
+ const emptyDeclarations=obj=>obj&&typeof obj==='object'&&dependencyKeys.every(k=>obj[k]===undefined||((Array.isArray(obj[k])||obj[k]&&typeof obj[k]==='object')&&Object.keys(obj[k]).length===0));
+ const rootLock=lock.packages?.[''];
+ const zeroNpm=()=>rootLock?.name===pkg.name&&rootLock?.version===pkg.version&&emptyDeclarations(pkg)&&emptyDeclarations(rootLock)&&emptyDeclarations(lock)&&Object.keys(lock.packages).length===1;
+ if(!zeroNpm()||lock.lockfileVersion!==3||lock.name!==pkg.name||lock.version!==pkg.version||Object.keys(lock.packages??{}).some(k=>k!=='')||
     bom.metadata?.component?.purl!==purl||bom.metadata?.component?.['bom-ref']!==purl||bom.dependencies[0].ref!==purl)err('SBOM_LOCK_MISMATCH');
+ const expectedBom={bomFormat:'CycloneDX',specVersion:'1.6',version:1,metadata:{component:{type:'application','bom-ref':purl,name:pkg.name,version:pkg.version,purl}},components:[],dependencies:[{ref:purl,dependsOn:[]}]};
+ if(!isDeepStrictEqual(bom,expectedBom))err('SBOM_EXACT_CLAIM');
+ if(!isDeepStrictEqual(manifest.sbom,{path:'release/sbom.cdx.json',sha256:sha(sbomBytes)})||manifest.source.repository!=='Luke883i/iKant-EDU'||manifest.artifact_kind!=='DETERMINISTIC_TRACKED_SOURCE_RUNTIME_BUNDLE_NOT_DEPLOYED')err('MANIFEST_SCOPE_BINDING');
  return {status:'PASS_SCOPED_LOCAL_DIGEST_NOT_SIGNATURE',head:expectedHead,tree:expectedTree,sha256:evidence.sha256,files:files.length,third_party_npm_components:0};
 }
 if(process.argv[1]===fileURLToPath(import.meta.url)){

@@ -9,7 +9,7 @@ const pins={
  'assets/branding/ikant-oneshell.png':'cc6fa4eeb31ae76c4db35d8a571799c355014a1a',
  'ontology.json':'bce115479b4762f36de641eba686718f3a350756',
  'scripts/adaptive-strategy-synthesis.mjs':'2227432ac75341045ec53aa37a36104128b65e00',
- 'src/cognitive-backlog.mjs':'21bbe9ce692a40506ee317ca7f524ace6119ae8b',
+ 'src/cognitive-backlog.mjs':'5efe37f41beac3b5d36663ba94dd059a5b498e16',
  'src/core.mjs':'9c36652c24e30b373039dba74a9dc36714de30e6',
  'src/decision-control-admission.mjs':'74e09913f838a8adf5d627a16e02d6ef4119f719',
  'src/faculties.mjs':'bb1ffdef6d3c9709afda0e689bb9a823f8a6e070',
@@ -28,7 +28,7 @@ const pins={
  'src/session-bootstrap.mjs':'ff53d43df8c9323b9711362a481e27ef37d21e06',
  'src/session-chat.mjs':'bfe3f5b9c6e664fe5b052a7918d4a954b1991e59',
  'src/shared-ux-projection.mjs':'8a7144d0c06f324f99683e3a834455e50ee1baba',
- 'src/store.mjs':'8d21c1618aad066324126a09a1305348705d1389',
+ 'src/store.mjs':'089acaeb2801fddc2abe755062a1beabe4b72f9b',
  'src/witness-fence.mjs':'db7a4f2d441a326a2c67b1c1ce6ac1b0875a1c2b'};
 const must=(v,e)=>{if(!v)throw Error(e);};
 const adapterSha=createHash('sha256').update(readFileSync(new URL(import.meta.url))).digest('hex');

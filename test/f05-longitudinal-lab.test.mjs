@@ -1,3 +1,4 @@
+import {loadSourceManifest,resolveEngineeringPin} from '../scripts/recurrent-integral-completion.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {execFileSync,spawnSync} from 'node:child_process';
@@ -51,7 +52,7 @@ test('F05 scoped delivery stop retains scientific AND and refuses false authorit
  const historical=JSON.parse(execFileSync('git',['show','1ece6d3147c53e83e62b5e3df3d4cb603597f0b6:contracts/roadmap-reconciliation.json'],{cwd:root,encoding:'utf8'}));
  assert.deepEqual(s,historical.f05_development_stop);
  const paths=['contracts/canonical-roadmap.json','src/core.mjs','src/faculties.mjs','scripts/adaptive-recurrent-learning.mjs','scripts/f05-longitudinal-lab.mjs','scripts/f05-contraction-baseline.mjs'];
- const pins=Object.fromEntries(paths.map(p=>{const b=p==='contracts/canonical-roadmap.json'?execFileSync('git',['show','1ece6d3147c53e83e62b5e3df3d4cb603597f0b6:'+p],{cwd:root}):readFileSync(join(root,p));return [p,createHash('sha1').update('blob '+b.length+'\0').update(b).digest('hex')];}));
+ const pins=Object.fromEntries(paths.map(p=>{const frozen=p==='contracts/canonical-roadmap.json'||p==='scripts/adaptive-recurrent-learning.mjs';const b=frozen?execFileSync('git',['show','1ece6d3147c53e83e62b5e3df3d4cb603597f0b6:'+p],{cwd:root}):readFileSync(join(root,p));const pin=createHash('sha1').update('blob '+b.length+'\0').update(b).digest('hex');if(p==='scripts/adaptive-recurrent-learning.mjs'){const active=execFileSync('git',['hash-object',p],{cwd:root,encoding:'utf8'}).trim();assert.equal(active,resolveEngineeringPin(loadSourceManifest(root),p,pin,root),'F05_ACTIVE_CONTROLLER_DRIFT');}return [p,pin];}));
  assert.equal(verifyScopedDevelopmentStop(s,c,pins),true);
  const edits=[x=>x.status='PASS',x=>x.canonical_f05='MERGED_PASS_SCOPED',x=>x.permitted_next='F06_DELETE',x=>x.ci='ALL_GREEN',x=>x.authority=1,x=>x.deletion='AUTHORIZED',x=>x.adaptive_admission='AUTHORIZED',x=>x.residuals.pop(),x=>x.residuals[0].status='PASS',x=>x.residuals[0].reopen='',x=>x.baseline.required_proofs_lost_if_disabled=0,x=>x.pins['src/core.mjs']='0'.repeat(40),x=>x.historical_campaign.disposition='PROMOTED',x=>x.external='ACCEPTED',x=>x.criteria.pop()];
  for(const edit of edits){const bad=structuredClone(s);edit(bad);assert.throws(()=>verifyScopedDevelopmentStop(bad,c,pins));}

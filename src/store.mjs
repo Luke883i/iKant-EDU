@@ -165,6 +165,11 @@ export class StateVault {
         prior,next:newState});
     }
     if(!this.db || !durable){if(this.db && !durable)this.ephemeralBranches.add(scope);this.cache.set(scope,copy(newState));return {durable:false,status:'EPHEMERAL_ONLY',seq:newState.seq};}
+    // A committed selective forget or new source-family tombstone fences
+    // cached and pending branches in other processes. Reuse the existing
+    // scope fence; do not rewrite historical archives or imply physical erasure.
+    const newFamilyRevocation=(newState.revokedSourceFingerprints??[]).some(x=>!(prior.revokedSourceFingerprints??[]).includes(x));
+    const nextGeneration=eventType==='FORGET'||newFamilyRevocation?randomUUID():generation;
     const stateText=canon(newState),digest=hash(stateText);
     let archivePayload=null,archiveDigest=null;
     if(archiveRecord!==null){
@@ -206,13 +211,14 @@ export class StateVault {
         if(update.changes!==1)throw new Error('WRITER_FENCE_CONCURRENT_OR_ROLLBACK');
       }
       if(archivePayload!==null)this.db.prepare('INSERT INTO turn_archive(scope,seq,payload,digest) VALUES(?,?,?,?)').run(scope,newState.seq,archivePayload,archiveDigest);
+      if(nextGeneration!==generation)this.db.prepare('INSERT INTO session_revocations(scope_hash,generation) VALUES(?,?) ON CONFLICT(scope_hash) DO UPDATE SET generation=excluded.generation').run(hash('ikant-revocation:'+scope),nextGeneration);
       this.db.exec('COMMIT');
     }catch(err){try{this.db.exec('ROLLBACK');}catch{}throw err;}
     const roundtrip=this.db.prepare('SELECT seq,digest,state FROM sessions WHERE scope=?').get(scope);
     if(roundtrip.digest!==digest||roundtrip.state!==stateText||roundtrip.seq!==newState.seq)throw new Error('DURABLE_READBACK_FAILED');
     this.audit(principal,session);
     this.cache.set(scope,copy(newState));
-    this.generations.set(scope,generation);
+    this.generations.set(scope,nextGeneration);
     return {durable:true,status:'SQLITE_READBACK',seq:newState.seq,digest,audit:'HASH_CHAIN_METADATA_ONLY'};
   }
   async transact(principal,session,operation,{durable=false,eventType='TURN'}={}){
