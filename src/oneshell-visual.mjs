@@ -14,7 +14,7 @@ const VALID_VIEWS=new WeakSet();
  */
 export const ONESHELL_BRAND=Object.freeze({
  schema:'ikant-edu-oneshell-brand/1',
- title:'iKant OneShell',
+ title:'OneShell v.1.0 - iKant',
  logo_path:'assets/branding/ikant-oneshell.png',
  logo_sha256:'8e8942acd7a3673bac453c4bedc50d73564e9c43e43a8995a8f07763bf47c15f',
  source_original_sha256:'3d2fa06557b728e8102553ac62efed0f8adf194bfad01eebed6ca64a385bf7a9',
@@ -56,7 +56,6 @@ function headerForLogo(){
  });
 }
 
-const labels={HOST_METHOD_ONLY:'iKant (nessuna risposta)',SESSION_CHAT_LOCAL_NODE:'iKant · Node locale',LOCAL_MCP_SOFTWARE:'iKant · MCP locale'};
 const md=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replace(/([\\*_{}\[\]()#+.!|~])/gu,'\\$1');
 const fence=s=>{
  const mark=String.fromCharCode(96);
@@ -73,11 +72,10 @@ function verticalMarkdown(slots,route,header,originalSoftwareB=null){
   :'**'+ONESHELL_BRAND.title+'** (logo non verificato)';
  const markdown=[
    identity,
-   '## A · '+labels[route]+' — risposta',
    ...(slots.A===''?[]:[fence(slots.A)]),
    '---',
    '**ESITO** · '+md(slots.ESITO),
-   '### B · Origine ed esecuzione',
+   '### Host/Local Agent',
    md(slots.B),
    ...(originalSoftwareB===null?[]:[sameB(slots.B,originalSoftwareB)?'**B software originale** · identico al testo Host sopra (provenienze distinte).':'**B software originale** · '+md(originalSoftwareB)]),
    '### PROVA · Evidenze',
@@ -212,7 +210,7 @@ export function renderOneShellReaderHtml({projection,locale='it',ownerEvidence=n
  const esc=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;')
    .replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#39;');
  const labels=locale==='it'?{
-  status:'ESITO · Stato',answer:'A · Risposta',origin:'B · Origine',
+  status:'ESITO · Stato',answer:'Risposta iKant',origin:'Host/Local Agent',
   proof:'PROVA · Evidenze',edge:'EDGE · Limite',next:'NEXT · Prossimo passo',
   originOpen:'B software originale',proofOpen:'Consulta le prove complete',
   note:slots.A?(receiptRevalidated?
@@ -221,7 +219,7 @@ export function renderOneShellReaderHtml({projection,locale='it',ownerEvidence=n
     'Nessuna risposta del software verificata in questa sessione.',
   title:'iKant · lettura essenziale'
  }:{
-  status:'ESITO · Status',answer:'A · Answer',origin:'B · Origin',
+  status:'ESITO · Status',answer:'iKant answer',origin:'Host/Local Agent',
   proof:'PROVA · Evidence',edge:'EDGE · Limitation',next:'NEXT · Next step',
   originOpen:'Original software B',proofOpen:'Read complete evidence',
   note:slots.A?(receiptRevalidated?
@@ -235,7 +233,7 @@ export function renderOneShellReaderHtml({projection,locale='it',ownerEvidence=n
    projection.header.logo_data_uri?.startsWith('data:image/png;base64,')
   ?`<img width="${logoSize}" height="${logoSize}" alt="${esc(projection.header.logo_alt)}" src="${projection.header.logo_data_uri}">`:'';
  const section=(id,title,content,cls='')=>
-   `<section class="slot ${cls}" aria-labelledby="${id}"><h2 id="${id}">${title}</h2>${content}</section>`;
+   `<section class="slot ${cls}" aria-labelledby="${id}"><h2 id="${id}"${id==='answer'?' class="sr-only"':''}>${title}</h2>${content}</section>`;
  const machineB=projection.machine_slots?.B;
  // The canonical full Node proof starts with this exact, revalidated four-hash group.
  // Group only this literal run; arbitrary prose and unknown digest fields keep the ordinal fallback.
@@ -269,7 +267,7 @@ header img{width:${logoSize}px;height:${logoSize}px;object-fit:contain;flex:0 0 
 .frame{border:1px solid color-mix(in srgb,CanvasText 20%,Canvas);border-radius:8px}
 .slot{padding:8px 12px;border-top:1px solid color-mix(in srgb,CanvasText 16%,Canvas)}.slot:first-child{border-top:0}
 h2{font-size:.75rem;letter-spacing:.015em;margin:0 0 4px;color:CanvasText}
-p{margin:0}.status{font-weight:650;overflow-wrap:anywhere}.hint{font-size:.8125rem;margin-top:4px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}p{margin:0}.status{font-weight:650;overflow-wrap:anywhere}.hint{font-size:.8125rem;margin-top:4px}
 .answer{font-size:1rem;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}
 .raw{font-size:.8125rem;white-space:pre-wrap;overflow-wrap:anywhere}.raw+.raw{margin-top:4px}
 details summary{cursor:pointer;font-size:.8125rem;font-weight:600;padding:4px 0}
@@ -277,7 +275,7 @@ details .raw{margin-top:4px;border-left:2px solid color-mix(in srgb,CanvasText 2
 .receipt{width:100%;table-layout:fixed;border-collapse:collapse;font-size:.75rem;margin-top:8px;text-align:left}.receipt caption{text-align:left;font-weight:600}.receipt th,.receipt td{vertical-align:top;overflow-wrap:anywhere;white-space:pre-wrap;padding:3px 4px;border-bottom:1px solid color-mix(in srgb,CanvasText 16%,Canvas)}.receipt th{width:42%;font-weight:500}.receipt td{font-family:ui-monospace,monospace}
 :focus-visible{outline:2px solid currentColor;outline-offset:3px}@media(max-width:360px){main{padding:8px}.slot{padding:8px}}
 @media print{body{background:white;color:black}.frame{border:1px solid #999}}
-</style></head><body><main><header>${logo}<strong>iKant OneShell</strong></header>
+</style></head><body><main><header>${logo}<strong>${esc(ONESHELL_BRAND.title)}</strong></header>
 <div class="frame" role="group" aria-label="OneShell">${body}</div></main></body></html>\n`;
 }
 

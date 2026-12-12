@@ -111,10 +111,10 @@ test('BRAND physical: absent optional image in synthetic Node fixture never crea
  try{
   const r=run(dir);
   accepted(r);
-  assert.equal(r.rows[1].visual.header.title,'iKant OneShell');
+  assert.equal(r.rows[1].visual.header.title,'OneShell v.1.0 - iKant');
   assert.equal(r.rows[1].visual.header.logo_status,'UNVERIFIED');
   assert.match(r.rows[1].visual.markdown_fallback_utf8,
-    /^\*\*iKant OneShell\*\* \(logo non verificato\)/);
+    /^\*\*OneShell v\.1\.0 - iKant\*\* \(logo non verificato\)/);
   assert.doesNotMatch(r.rows[1].visual.markdown_fallback_utf8,/!\[Logo iKant\]/);
  }finally{rmSync(dir,{force:true,recursive:true});}
 });

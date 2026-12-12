@@ -128,9 +128,9 @@ test('HANDOFF one-layer offline ZIP: bounded verify -> original source-lock Node
   assert.equal(lines[1].oneshell.slots.A,lines[1].answer);
   assert.equal(lines[1].visual.slots.A,lines[1].answer);
   assert.equal(lines[1].visual.header.logo_status,'VERIFIED');
-  assert.equal(lines[1].visual.header.title,'iKant OneShell');
+  assert.equal(lines[1].visual.header.title,'OneShell v.1.0 - iKant');
   assert.match(lines[1].visual.markdown_fallback_utf8,
-    /^\*\*iKant OneShell\*\* \(logo verificato; dimensione non controllabile in Markdown\)/);
+    /^\*\*OneShell v\.1\.0 - iKant\*\* \(logo verificato; dimensione non controllabile in Markdown\)/);
   const inlineLogo=lines[1].visual.header.logo_data_uri;
   assert.ok(inlineLogo.startsWith('data:image/png;base64,'));
   assert.equal(sha256(Buffer.from(inlineLogo.split(',')[1],'base64')),
@@ -306,7 +306,7 @@ test('BRAND handoff positive: same one ZIP carries Git-pinned image, verifier an
  assert.equal(a.files.length,SOURCE_FILES.length);
  assert.equal(BRAND_PATH,'assets/branding/ikant-oneshell.png');
  assert.equal(brand.path,BRAND_PATH);
- assert.equal(brand.title,'iKant OneShell');
+ assert.equal(brand.title,'OneShell v.1.0 - iKant');
  assert.equal(brand.sha256,sha256(buf));
  assert.deepEqual(buf,readFileSync(join(ROOT,BRAND_PATH)));
  assert.equal(a.payload.size,SOURCE_FILES.length+SETUP_FILES.length+3);

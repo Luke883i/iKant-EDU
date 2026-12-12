@@ -48,7 +48,7 @@ test('W4 HOST_METHOD_ONLY is readable but cannot acquire a fake A or receipt',()
  assert.equal(projection.slots.A,'');
  assert.match(html,/Nessuna risposta del software verificata in questa sessione/);
  assert.doesNotMatch(html,/class="answer"/);
- assert.match(html,/<section class="slot primary" aria-labelledby="answer"><h2 id="answer">A · Risposta<\/h2><\/section>/);
+ assert.match(html,/<section class="slot primary" aria-labelledby="answer"><h2 id="answer" class="sr-only">Risposta iKant<\/h2><\/section>/);
  assert.match(html,/NOT_RUN \| HOST_ONLY \| METHOD_ONLY/);
  assert.match(html,/NESSUNA RICEVUTA RUNTIME/);
  assert.throws(()=>renderOneShellReaderHtml({projection:{...projection}}),/READER_VERIFIED_PROJECTION_REQUIRED/);
@@ -109,7 +109,7 @@ test('OS/1.3 stable geometry, visible adverse facts, exact digest reconstruction
  assert.equal(plan.h0_rich_elements,0);assert.equal(plan.continuity,'RECOMPOSE_FROM_CURRENT_VERIFIED_INPUT_NO_INHERITED_WIDGET_STATE');
  assert.ok(Object.isFrozen(plan));assert.deepEqual(other.host_render_plan,p.host_render_plan);assert.deepEqual(host.host_render_plan,p.host_render_plan);
  assert.match(host.markdown_fallback_utf8,/B software originale.*SOFTWARE: adverse observation/);
- assert.match(host.markdown_fallback_utf8,/^\*\*iKant OneShell\*\* \(logo verificato/);
+ assert.match(host.markdown_fallback_utf8,/^\*\*OneShell v\.1\.0 - iKant\*\* \(logo verificato/);
  assert.doesNotMatch(host.markdown_fallback_utf8,/data:image|!\[Logo iKant\]/);
  const html=renderOneShellReaderHtml({projection:host});
  const visible=html.replace(/<details>.*?<\/details>/gs,'');

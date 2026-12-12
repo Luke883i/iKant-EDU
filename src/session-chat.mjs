@@ -338,7 +338,7 @@ export const safeHostErrorCode=err=>{
   'UNATTESTED_FIRST_PERSON_IDENTITY_OR_ACTION_CLAIM','OPENAI_PROVIDER_OUTPUT_TOO_LONG',
   'HOST_BRIDGE_TIMEOUT','HOST_BRIDGE_CHANNEL_CLOSED','HOST_BRIDGE_COMPLETION_MISMATCH',
   'HOST_BRIDGE_INPUT_TOO_LARGE','HOST_BRIDGE_EVENT_INVALID','HOST_BRIDGE_EVENT_UNKNOWN',
-  'HOST_BRIDGE_BUSY','HOST_BRIDGE_ANSWER_TOO_LONG','HOST_BRIDGE_PROVIDER_STATE_INVALID','DIARY_ACTIVATION_INVALID','DIARY_STATUS_INVALID']);
+  'HOST_BRIDGE_BUSY','HOST_BRIDGE_ANSWER_TOO_LONG','HOST_BRIDGE_PROVIDER_STATE_INVALID','DIARY_ACTIVATION_INVALID','DIARY_STATUS_INVALID','DIARY_OPT_OUT_INVALID']);
  return allow.has(code)?code:'LOCAL_SESSION_FAILURE';
 };
 const safeError=safeHostErrorCode;
@@ -509,6 +509,7 @@ export async function runHostLanguageLines(input=process.stdin,output=process.st
  let diaryAfterAccepted=!diaryInitiallyEnabled||diary===null?null:createCognitiveDiaryDelivery({
   ...diary,expectedHead:sourceReceipt.expected_head});
  let active=null,pending=null,diaryRevoked=false;
+ const diaryOptOut=new Set();
  const atlasIntroduced=new Set();
  // A process-local keyed digest binds observations without publishing text or key.
  // It is neither a durable commit witness nor an issuer signature.
@@ -591,9 +592,15 @@ export async function runHostLanguageLines(input=process.stdin,output=process.st
      const scoped=diary?.approvedSession===e.session,enabled=scoped&&diaryAfterAccepted!==null&&diary.userApproved===true;
      const ready=readiness.status==='READY_SCOPED';
      emit({schema:'ikant-cognitive-diary-status/1',event:'diary_status',session:e.session,
-      status:!ready?'BLOCKED':enabled?'ACTIVE':diaryRevoked?'REVOKED':'AVAILABLE',
+      status:diaryOptOut.has(e.session)?'OPTED_OUT':!ready?'BLOCKED':enabled?'ACTIVE':diaryRevoked?'REVOKED':'AVAILABLE',
       reason:readiness.reason,can_enable:ready&&!enabled,can_revoke:enabled,
       new_turn:false,authority:0,authorization:'CALLER_CLAIMS_NOT_INDEPENDENTLY_ATTESTED'});continue;
+    }
+    if(e.event==='diary_opt_out'){
+     // A fresh user decision may decline the optional diary; this grants no write,
+     // durable state or diary permission. Never use an unavailable operator grant as consent.
+     if(active||Object.keys(e).length!==3||typeof e.session!=='string'||!/^[a-zA-Z0-9_-]{1,90}$/.test(e.session)||e.ack!=='CALLER_REQUESTED_NO_DIARY'||(diaryAfterAccepted&&diary?.userApproved===true&&diary.approvedSession===e.session)||(!diaryOptOut.has(e.session)&&diaryOptOut.size>=256))throw new Error('DIARY_OPT_OUT_INVALID');
+     diaryOptOut.add(e.session);emit({schema:'ikant-cognitive-diary-status/1',event:'diary_opted_out',session:e.session,status:'OPTED_OUT',new_turn:false,authority:0,authorization:'CALLER_CLAIMS_NOT_INDEPENDENTLY_ATTESTED'});continue;
     }
     if(e.event==='diary_enable'){
      // Only the trusted Host may relay a fresh witnessed user approval.
@@ -603,7 +610,7 @@ export async function runHostLanguageLines(input=process.stdin,output=process.st
      const next={...diary,userApproved:true};
      const readiness=checkCognitiveDiaryReadiness(next,e.session);
      if(readiness.status!=='READY_SCOPED'){emit({event:'diary_enable_blocked',...readiness,new_turn:false});continue;}
-     diary=next;requireDiary=true;diaryRevoked=false;
+     diary=next;requireDiary=true;diaryRevoked=false;diaryOptOut.delete(e.session);
      diaryAfterAccepted=createCognitiveDiaryDelivery({...diary,expectedHead:sourceReceipt.expected_head});
      emit({event:'diary_enabled',...readiness,new_turn:false});continue;
     }
@@ -620,7 +627,7 @@ export async function runHostLanguageLines(input=process.stdin,output=process.st
     if(active)throw new Error('HOST_BRIDGE_BUSY');
     const {event,...inputTurn}=e;
     const a=event==='advanced_turn'?advancedArguments(inputTurn):argumentsFor(inputTurn); // retain existing request, session and consent rules
-    if(requireDiary&&!diaryRevoked){
+    if(requireDiary&&!diaryRevoked&&!diaryOptOut.has(a.session)){
      const readiness=checkCognitiveDiaryReadiness(diary??{},a.session);
      if(readiness.status!=='READY_SCOPED'){emit(hostIngressBlank('DIARY_PREFLIGHT_'+readiness.reason));continue;}
     }
@@ -639,7 +646,7 @@ export async function runHostLanguageLines(input=process.stdin,output=process.st
        }
        // Original iKant answer and traditional telemetry are emitted first.
        emit(original);
-       if(diaryAfterAccepted){
+       if(diaryAfterAccepted&&!diaryOptOut.has(a.session)){
         // A is already published; diary errors cannot revoke or impersonate it.
         let item;
         try{item=diaryAfterAccepted({hostLanguageRequest:active.hostRequest,ownerOutput:original,originalText:a.text});}
@@ -653,7 +660,7 @@ export async function runHostLanguageLines(input=process.stdin,output=process.st
        }else{
         // Report a non-creation disposition without implying consent or writes.
         emit({schema:'ikant-cognitive-diary-delivery/1',kind:'HOST_POST_TELEMETRY',
-         status:'DOCUMENT_NOT_CREATED',reason:diaryRevoked?'DIARY_REVOKED':'AUTO_DIARY_NOT_ENABLED',
+         status:'DOCUMENT_NOT_CREATED',reason:diaryOptOut.has(a.session)?'DIARY_EXPLICIT_OPT_OUT':diaryRevoked?'DIARY_REVOKED':'AUTO_DIARY_NOT_ENABLED',
          source_head:sourceReceipt.expected_head,request_id:a.requestId,
          turn:original.owner_receipt?.turn??null,artifact:null,download_url:null,
          chat_attachment:'NOT_ATTESTED',automatic_chat_hook:false,
