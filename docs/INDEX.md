@@ -8,7 +8,7 @@ This index uses the four [Diátaxis](https://diataxis.fr/start-here/) needs—**
 | --- | --- |
 | What is the product, what is it **not**? | [Root README](../README.md) |
 | Why can a correction change a later choice without retraining? | [Five-step cognitive cycle](../README.md#how-ikant-changes-a-later-choice), [source and falsifiers](COGNITIVE_RESPONSIBILITIES.md) |
-| What is actually guaranteed and independently unproven? | [README assurance table](../README.md#what-is-guaranteed--and-what-is-not), [V6 study](V6_SAME_LLM_COORDINATION.md) |
+| What is actually guaranteed and independently unproven? | [README assurance boundary](../README.md#what-is-guaranteed--and-what-is-not), [V6 study](V6_SAME_LLM_COORDINATION.md) |
 | Could a bank auditor or another regulated practitioner use it? | [Proposed sector scenarios](INDUSTRIAL_ASSURANCE.md) — **not a certification or deployment** |
 | How did it evolve and why these boundaries? | [PR1–46 trajectory](DEVELOPMENT_TRAJECTORY.md) — history, not a second roadmap |
 | How do I run or change code? | [First developer](MCP_FIRST_DEVELOPER.md) |
@@ -19,7 +19,7 @@ This index uses the four [Diátaxis](https://diataxis.fr/start-here/) needs—**
 
 ## Roadmap unica — sola sequenza operativa
 
-- [Roadmap unica generata, fasi F00–F08 e gate indipendenti](ROADMAP.md) — [fonte normativa](../contracts/canonical-roadmap.json); R10/M1/M2 sono dossier storici, non roadmap attive concorrenti.
+- [Roadmap ingegneristica unica, obblighi storici e gate indipendenti](ROADMAP.md) — [fonte normativa](../contracts/canonical-roadmap.json); R10/M1/M2 sono dossier storici, non roadmap attive concorrenti.
 
 - [Assorbimento semantico AUDIT4, 42 DoD / 39 finding, sette riallocazioni](AUDIT4_ABSORPTION.md) — inventario storico e gap subordinati al [contratto canonico](../contracts/canonical-roadmap.json).
 
@@ -42,7 +42,7 @@ This index uses the four [Diátaxis](https://diataxis.fr/start-here/) needs—**
 
 - [Epistemic-semantic claim boundaries in the root introduction](../README.md)
 - [Cognition explained for humanists and engineers](COGNITIVE_RESPONSIBILITIES.md) — diagrams, functional source map, evidence limitations; [scientific posture](COGNITIVE_RESPONSIBILITIES.md#scientific-posture) contrasts current bounded capabilities with published research.
-- [Industrial assurance scenarios](INDUSTRIAL_ASSURANCE.md) — banking ICT audit, healthcare governance, public procurement; proposal, not sector approval.
+- [Industrial assurance scenarios](INDUSTRIAL_ASSURANCE.md) — banking ICT audit, healthcare, public procurement, 30 candidate pilots and [enterprise epistemic debt](INDUSTRIAL_ASSURANCE.md#enterprise-epistemic-debt); hypotheses, not sector approval.
 - [Cognitive integration and revisions](S2_COGNITIVE_INTEGRATION.md)
 - [Experimental read-only SelfLens and same-state focus gates](SELF_LENS_FOCUS_EXPERIMENT.md) — **no production decision change**, [AND-DoD](../contracts/self-lens-focus-dod.json), mutations, benchmark and external acceptance conditions.
 - [Slice 2A: signed focus-ticket shadow evaluation](FOCUS_SHADOW_ASSURANCE.md) — 100,000 synthetic cases, 20 physical mutants, simple signed comparator, **no live focus activation**; [formal DoD](../contracts/focus-shadow-dod.json).

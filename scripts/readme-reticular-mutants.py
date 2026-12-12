@@ -13,13 +13,13 @@ CASES=[
  ('atlas_stale_17th','docs/REFERENCE_GOLD_ATLAS.md','| 17 | [`x_value_levels`]','| 17 | [`x_other_gold`]','S1 Gold atlas'),
  ('gold_ontology_removed','ontology.json','"id": "x_value_levels"','"id": "x_missing_gold"','S1 Gold atlas'),
  ('root_atlas_reintroduced','README.md','# iKant-EDU','# iKant-EDU\n<!-- ATLAS:START -->','S2 root owns'),
- ('root_pr_topheading','README.md','## How a turn is governed','## PR999 — latest candidate\n\n## How a turn is governed','S2 root owns'),
+ ('root_pr_topheading','README.md','## Anatomy and size','## PR999 — latest candidate\n\n## Anatomy and size','S2 root owns'),
  ('root_product_missing','README.md','**Product**','**Artifact**','S2 root owns'),
  ('root_says_neural_clear','README.md','internal representations opaque','internal representations transparent','S2 trust boundary'),
  ('native_hook_promoted','README.md','**not** automatically connected to ChatGPT','**is** automatically connected to ChatGPT','S2 trust boundary'),
  ('node_requirement_erased','README.md','Node.js 22.13+','Node.js required','S2 trust boundary'),
  ('project_source_erased','README.md','Project Source','Project Reference','S2 trust boundary'),
- ('broken_readme_link','README.md','[bidirectional Host-language bridge](docs/EDU_HOST_LANGUAGE_BRIDGE.md)','[bidirectional Host-language bridge](docs/NOT_A_REAL_FILE.md)','S3 navigable'),
+ ('broken_readme_link','README.md','[Host-language bridge](docs/EDU_HOST_LANGUAGE_BRIDGE.md)','[Host-language bridge](docs/NOT_A_REAL_FILE.md)','S3 navigable'),
  ('agent_governance_file_deleted','AGENTS.md','__DELETE_FILE__','','S3 navigable'),
  ('render_blueprint_file_deleted','render.yaml','__DELETE_FILE__','','S3 navigable'),
  ('broken_index_link','docs/INDEX.md','../project/PROMPT.md','../project/NO_PROMPT.md','S3 navigable'),
@@ -32,7 +32,7 @@ CASES=[
  ('gate_real_cycle','contracts/readme-reticular-dod.json','"DOD-SOURCE": [','"DOD-SOURCE": ["DOD-GLOBAL",','DOD reticular'),
  ('leaf_self_cycle','contracts/readme-reticular-dod.json','"id": "S00",\n      "description":','"id": "S00",\n      "depends_on": ["S00"],\n      "description":','DOD reticular'),
  ('whitelisted_existing_file_deleted','docs/V5_CORA_SCIENTIFIC_HARDENING.md','__DELETE_FILE__','','S3 navigable'),
- ('valid_file_invalid_heading','README.md','[Gold Atlas](docs/REFERENCE_GOLD_ATLAS.md)','[Gold Atlas](docs/REFERENCE_GOLD_ATLAS.md#heading-does-not-exist)','S3 navigable'),
+ ('valid_file_invalid_heading','README.md','[REFERENCE GOLD ATLAS](docs/REFERENCE_GOLD_ATLAS.md)','[REFERENCE GOLD ATLAS](docs/REFERENCE_GOLD_ATLAS.md#heading-does-not-exist)','S3 navigable'),
  ('predecessor_pr_spoof','contracts/mcp-release-roadmap-r10.json','"readme_status": "MERGED_PR22_SOURCE_SCOPED"','"readme_status": "PREPR_NEVER_MERGED"','DOD provenance'),
  ('external_review_spoof','contracts/readme-reticular-dod.json','"independent_review": "NOT_ATTESTED"','"independent_review": "PASS_GLOBAL"','DOD provenance'),
  ('unfair_baseline','README.md','same unwrapped LLM','different stronger LLM','S2 epistemic-semantic'),
@@ -63,6 +63,10 @@ def run(folder,pattern):
  failed=any(line.startswith('not ok ') and pattern.lower() in line.lower() for line in p.stdout.splitlines())
  return {'code':p.returncode,'appeared':appeared,'failed':failed,'tail':p.stdout[-900:]}
 
+tracked=subprocess.check_output(['git','ls-files','-z'],cwd=ROOT).decode('utf-8').rstrip('\0').split('\0')
+if not tracked or len(set(tracked))!=len(tracked) or any(not p or Path(p).is_absolute() or '..' in Path(p).parts or not (ROOT/p).is_file() or (ROOT/p).is_symlink() for p in tracked):
+ raise SystemExit('INVALID_TRACKED_MUTATION_PERIMETER')
+
 with tempfile.TemporaryDirectory(prefix='ikant-mutants-') as tmp:
  baseline=run(ROOT,'S1 Gold atlas')
  if baseline['code']!=0 or not baseline['appeared']:
@@ -71,10 +75,11 @@ with tempfile.TemporaryDirectory(prefix='ikant-mutants-') as tmp:
  for mutant,target,needle,replacement,oracle in CASES:
   with tempfile.TemporaryDirectory(prefix='ikant-mut-') as run_dir:
    spot=Path(run_dir)
-   for name in ['README.md','AGENTS.md','ontology.json','package.json','render.yaml']:
-    shutil.copy2(ROOT/name,spot/name)
-   for d in ['src','docs','contracts','test','project','checks','assets']:
-    shutil.copytree(ROOT/d,spot/d)
+   # The landing page navigates the complete tracked repository, including
+   # hidden files and historical references. Isolate the same source perimeter.
+   for name in tracked:
+    destination=spot/name;destination.parent.mkdir(parents=True,exist_ok=True)
+    shutil.copy2(ROOT/name,destination)
    base=run(spot,oracle)
    if base['code']!=0 or not base['appeared']:
     outcomes.append({'mutant':mutant,'oracle':oracle,'outcome':'BROKEN_BASELINE','baseline':base});continue

@@ -73,3 +73,46 @@ An auditor is reviewing the statement **"ICT access control X was tested success
 **Recovery and rollback:** stop automatic claims on missing authorization or materially conflicting evidence; request human verification. Any return to a previous state or document version requires an authorized operator and policy-compliant retention of audit evidence. A failed gate does not imply a deployed control. Independent reviewer, release and compliance approvals cannot be provided by the repository or by an LLM.
 
 **Standards and regulations are context, not certification.** ISO/IEC/IEEE 42010:2022 describes architecture-description requirements (https://www.iso.org/standard/74393.html). The EU AI Act 2024/1689 (https://eur-lex.europa.eu/eli/reg/2024/1689/oj) may impose additional obligations depending on intended purpose and risk classification. Applicability, conformity assessment, responsible owner and deployment controls remain external professional decisions.
+
+## Enterprise epistemic debt
+
+An organization may accumulate unsupported, stale or contested assumptions underlying its forecasts, estimates, cost allocation, control assessments and decisions. A shadow management-accounting register could link an assumption, attributed evidence, dependent decisions, review owner, exposure and verified rework. It is not a financial ledger; no monetary value, accounting recognition, savings or ROI is established. Never double count correlated exposure or post a journal entry from an unverified claim. Qualified accounting and audit owners retain decision authority. Compare against an ordinary issue register with matched information, reviewer time and independent outcome assessment before claiming incremental value. The related epistemic-debt literature is not validation of iKant.
+
+## Cross-market pilot matrix
+
+All rows are proposed documentary or governance pilots, not installed sector products or certifications. Each requires a professional owner, matched baseline, evidence authentication, data authorization and an independently evaluated negative case. No classified data or operational security authority is implied.
+
+| Market | Bounded pilot | Falsifier | External acceptance boundary |
+|---|---|---|---|
+| Banking ICT audit | Reconcile access-control attestations and exceptions | Duplicate or withdrawn evidence is accepted | Independent auditor; DORA scope and evidence authentication |
+| Financial statement audit | Challenge supporting documents and contradictory accounts | Fabricated confirmation treated as genuine | Qualified auditor; audit evidence and sampling |
+| Credit risk governance | Review changes to policy assumptions | Unsupported assumption becomes a credit decision | No automated lending or individual scoring |
+| Insurance | Compare policy versions and control exceptions | Superseded clause treated as current | Human claims or compliance reviewer; no automated denial |
+| Asset management | Challenge research assumptions and investment thesis revisions | Rumour becomes an authenticated fact | No trade execution, suitability or return claims |
+| AML compliance | Review synthetic control documentation and escalation rationale | Unverified allegation treated as a finding | No individual risk ranking; authorized compliance officer |
+| Corporate governance | Record competing board assumptions and revisions | Recommendation becomes authorization | Board retains responsibility |
+| Regulatory supervision | Triaging conflicting control documents | Unverified report becomes a binding finding | Competent authority decides |
+| Cybersecurity governance | Review incident hypotheses and remediation evidence | Injected text authorizes a privileged action | No autonomous remediation; security review |
+| Critical infrastructure | Review maintenance evidence and change approvals | Stale safety document treated as current | No control of physical systems; safety qualification |
+| National security | Review unclassified policy and continuity evidence | Unsupported intelligence treated as verified | No classified data, targeting, surveillance or operational deployment; accredited environment required |
+| Defence procurement | Review non-sensitive supplier assurance documents | Missing certification accepted as present | Authorized procurement; no weapons or operational decision automation |
+| Healthcare governance | Compare non-patient guideline versions | Withdrawn guideline supports a conclusion | No diagnosis or treatment; clinical governance review |
+| Pharmaceutical quality | Review deviation and change-control evidence | Unapproved change treated as released | Quality authority; validated GxP process required |
+| Aviation safety management | Review maintenance and safety documentation | Missing inspection evidence accepted | No flight or maintenance authorization; certified process |
+| Energy regulation | Review evidence for policy and continuity controls | Contradictory inspection evidence suppressed | Independent technical review; no grid control |
+| Public procurement | Review completeness of tender documents | Missing annex silently ignored | No automated award or exclusion |
+| Legal research | Compare attributed authorities and legal hypotheses | Overruled authority presented as current | Lawyer verifies primary sources; no legal opinion automation |
+| Scientific research | Track hypotheses, forecasts and revisions | Reported outcome rewrites prior forecast | Independent experimental replication |
+| Education | Challenge assumptions in guided learning | Generated explanation treated as demonstrated truth | Teacher and learner retain judgment |
+| Industrial quality | Review defect reports and corrective-action evidence | Reopened defect treated as closed | Quality engineer authorizes closure |
+| Supply-chain assurance | Compare supplier attestations and dependency assumptions | Same source counted twice as independent | Supplier authentication and procurement approval |
+| AI governance | Review model changes and evidence of controls | New model inherits unearned qualification | Matched requalification; human risk owner |
+| Software engineering | Review changes and causal regression evidence | A passing unit test becomes deployment approval | Maintainer and release owner |
+| Knowledge management | Challenge stale organizational knowledge | Revoked knowledge continues to justify decisions | Authorized retention and source validation |
+| Business continuity | Review recovery assumptions and migration evidence | Successful local restart becomes disaster recovery proof | Real recovery drills and authorized environment |
+| Enterprise management accounting | Register disputed assumptions underlying cost allocations and budgets | Same exposure counted twice or priced without evidence | CFO review; shadow register only |
+| Financial close and consolidation | Trace unresolved evidence behind estimates and reconciliations | Unresolved claim automatically posts a journal entry | No posting authority; accounting policy owner |
+| Internal controls over financial reporting | Map evidence gaps to control owners and remediation | Receipt mistaken for independently authenticated evidence | Independent control testing |
+| FP&A and capital allocation | Compare assumption revisions and expected rework scenarios | Hypothetical loss becomes observed ROI | Controller validates assumptions; no investment execution |
+
+Regulatory context, not certification: [DORA](https://eur-lex.europa.eu/eli/reg/2022/2554/oj), [EU AI Act](https://eur-lex.europa.eu/eli/reg/2024/1689).

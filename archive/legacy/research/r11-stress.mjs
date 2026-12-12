@@ -3,7 +3,7 @@ import {createHash} from 'node:crypto';
 import {writeFileSync} from 'node:fs';
 import {pathToFileURL} from 'node:url';
 import {resolve} from 'node:path';
-import {initialState,addEvidence,cognitiveTurn,verifyLocalTurnReceipt} from '../src/core.mjs';
+import {initialState,addEvidence,cognitiveTurn,verifyLocalTurnReceipt} from '../../../src/core.mjs';
 const N=Math.min(30000,Math.max(1,Number(process.argv[2]??12000)));
 if(!Number.isSafeInteger(N))throw new TypeError('N');
 const baselineDir=process.env.R11_BASE_DIR;

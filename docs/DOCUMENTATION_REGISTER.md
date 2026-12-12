@@ -74,7 +74,7 @@
 - [docs/MCP_RENDER_GATES.md](MCP_RENDER_GATES.md) — current sealed Render staging operator runbook.
 - [docs/K3_POST44_RENDER_PILOT.md](K3_POST44_RENDER_PILOT.md) — post-PR44 source, runtime and external pilot AND gates.
 - [docs/K4_CHATGPT_PLUGIN_PROJECT_PARITY.md](K4_CHATGPT_PLUGIN_PROJECT_PARITY.md) — PR46 private plugin source and scoped UX parity; external open.
-- [integrations/ikant-cognitive-gateway/skills/ikant-cognitive-gateway/SKILL.md](../integrations/ikant-cognitive-gateway/skills/ikant-cognitive-gateway/SKILL.md) — private plugin client instructions; not ChatGPT installation.
+- [assets/ikant-cognitive-gateway/SKILL.md](../assets/ikant-cognitive-gateway/SKILL.md) — private plugin client instructions; not ChatGPT installation.
 
 ## Archived historical dossiers (full preserved source, current-path compatibility)
 
@@ -85,6 +85,8 @@
 - [archive/legacy/docs/V4_CORA_DOD_EXECUTION.md](../archive/legacy/docs/V4_CORA_DOD_EXECUTION.md) — HISTORICAL frozen dossier, preserved with rebased relative links and original Git blob recorded at its former docs path.
 
 - [docs/REPOSITORY_SIMPLIFICATION.md](REPOSITORY_SIMPLIFICATION.md) — current source decision ledger for archival, naming, simplification and external blockers; subordinate to roadmap.
+
+- [archive/research/README.md](../archive/research/README.md) — Non-authoritative research memory transcribed from PR131; original archives are not verified by this successor.
 
 ## Evidence and maintenance
 

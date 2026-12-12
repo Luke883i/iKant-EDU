@@ -199,7 +199,7 @@
       {
         "name": "recurrent-coordination-evaluation",
         "kind": "RESEARCH_RUNNER",
-        "location": "scripts/recurrent-coordination-evaluation.mjs",
+        "location": "archive/legacy/research/recurrent-coordination-evaluation.mjs",
         "effects": "OFFLINE_ONLY"
       }
     ],

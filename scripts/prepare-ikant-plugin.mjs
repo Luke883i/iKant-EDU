@@ -6,7 +6,7 @@ import {existsSync,mkdirSync,writeFileSync,realpathSync,readFileSync} from 'node
 import {resolve,join,dirname,sep} from 'node:path';
 import {fileURLToPath} from 'node:url';
 const ROOT=resolve(fileURLToPath(new URL('..',import.meta.url)));
-const SOURCE=join(ROOT,'integrations','ikant-cognitive-gateway');
+const SOURCE=join(ROOT,'assets','ikant-cognitive-gateway');
 const SRC_SKILL='skills/ikant-cognitive-gateway/SKILL.md';
 const fail=s=>{throw new Error('PLUGIN_CANDIDATE_'+s);};
 
@@ -39,7 +39,8 @@ export function prepareIkantPlugin({endpoint,outputDirectory,oauthMode,clientId=
  const parent=dirname(out);
  if(!existsSync(parent)||realpathSync(parent)!==parent)fail('TRUSTED_OUTPUT_PARENT_REQUIRED');
  const manifest=JSON.parse(awaitRead(join(sourceDirectory,'plugin.json')));
- const skill=awaitRead(join(sourceDirectory,SRC_SKILL));
+ // Preserve the existing custom sourceDirectory package-layout interface.
+ const skill=awaitRead(join(sourceDirectory,sourceDirectory===SOURCE?'SKILL.md':SRC_SKILL));
  if(manifest.name!=='ikant-cognitive-gateway'||!skill.startsWith('---\nname: ikant-cognitive-gateway\n'))
   fail('TEMPLATE_IDENTITY_INVALID');
  const scopes=provider==='workos'?['openid','offline_access']:['ikant:turn'];

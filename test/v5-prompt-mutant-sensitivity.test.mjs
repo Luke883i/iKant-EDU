@@ -1,6 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {readFileSync,existsSync} from 'node:fs';
+import {readFileSync,existsSync,mkdtempSync,mkdirSync,writeFileSync,rmSync} from 'node:fs';
+import {spawnSync} from 'node:child_process';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
 const prompt=readFileSync(new URL('../project/PROMPT.md',import.meta.url),'utf8');
 const backtick=String.fromCharCode(96);
 const anchors=[
@@ -85,8 +88,29 @@ test('V5H CI keeps the complete target suite, independent gate and physical fals
  const workflow=readFileSync(new URL('../.github/workflows/ci.yml',import.meta.url),'utf8');
  const historical=readFileSync(new URL('../scripts/v5-review-30-historical.mjs',import.meta.url),'utf8');
  const pkg=JSON.parse(readFileSync(new URL('../package.json',import.meta.url),'utf8'));
- assert.equal(pkg.scripts.test,'node --test test/*.test.mjs');
+ assert.equal(pkg.scripts.test,"node -e \"const fs=require('node:fs');if(!fs.existsSync('test')||!fs.lstatSync('test').isDirectory()||!fs.readdirSync('test',{withFileTypes:true}).some(f=>f.isFile()&&f.name.endsWith('.test.mjs'))){console.error('CHECKOUT_TESTS_REQUIRED');process.exit(1)}\" && node --test test/*.test.mjs");
  verifyNativeCiCoverage(workflow,historical);
+});
+
+test('V5H test command refuses vacuous discovery and preserves actual voting exit', {timeout:30000},()=>{
+ const dir=mkdtempSync(join(tmpdir(),'ikant-test-command-'));
+ try{
+  const pkg=readFileSync(new URL('../package.json',import.meta.url));
+  writeFileSync(join(dir,'package.json'),pkg);
+  // Do not inherit Node's parent test-runner IPC context into a standalone npm invocation.
+  const env={...process.env};delete env.NODE_TEST_CONTEXT;
+  const run=()=>spawnSync('npm',['--ignore-scripts','test'],{cwd:dir,env,encoding:'utf8',timeout:10000});
+  const rejectsEmpty=()=>{const r=run();assert.equal(r.status,1,r.error?.message??r.stdout+r.stderr);assert.match(r.stderr,/CHECKOUT_TESTS_REQUIRED/);assert.doesNotMatch(r.stdout,/TAP version/);};
+  rejectsEmpty();
+  mkdirSync(join(dir,'test'));rejectsEmpty();
+  mkdirSync(join(dir,'test','nested'));writeFileSync(join(dir,'test','nested','ignored.test.mjs'),'throw Error("NOT_DISCOVERED");');rejectsEmpty();
+  const a=join(dir,'test','a.test.mjs'),b=join(dir,'test','b.test.mjs');
+  writeFileSync(a,"import test from 'node:test';test('a',()=>{});");
+  writeFileSync(b,"import test from 'node:test';test('b',()=>{});");
+  const good=run();assert.equal(good.status,0,good.stdout+good.stderr);assert.match(good.stdout,/# tests 2\b/);assert.match(good.stdout,/# pass 2\b/);
+  writeFileSync(b,"import test from 'node:test';test('b',()=>{throw Error('NEGATIVE_VOTE')});");
+  const bad=run();assert.equal(bad.status,1,bad.stdout+bad.stderr);assert.match(bad.stdout,/NEGATIVE_VOTE/);assert.match(bad.stdout,/# fail 1\b/);
+ }finally{rmSync(dir,{recursive:true,force:true});}
 });
 
 test('V5H CI negative: logging must not mask failure; historical VSC30 pin cannot drift',()=>{

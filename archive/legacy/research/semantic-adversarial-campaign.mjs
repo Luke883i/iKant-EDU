@@ -2,7 +2,7 @@
 /** Finite deterministic synthetic semantics: not a million independent facts. */
 import {createHash} from 'node:crypto';
 import {writeFileSync} from 'node:fs';
-import {selectCoreControl,readDecisionControlCounters} from '../src/decision-control-admission.mjs';
+import {selectCoreControl,readDecisionControlCounters} from '../../../src/decision-control-admission.mjs';
 const domains=['medical-records','bank-transactions','climate-report','supply-chain','legal-brief','software-release','education-study','asset-inventory','sensor-metadata','research-forecast'];
 const tasks=['explain','compare','decide','summarize','reconcile','verify','plan','correct','audit','remember'];
 const relationships=['independent','duplicate-source','partially-retracted','inferred','contradiction','stale-evidence','unobserved','unverifiable','support-and-conflict','missing-source'];

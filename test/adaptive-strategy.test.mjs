@@ -1,3 +1,4 @@
+import {loadSourceManifest,resolveEngineeringPin} from '../scripts/recurrent-integral-completion.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync,writeFileSync,mkdtempSync,copyFileSync,rmSync} from 'node:fs';
@@ -167,7 +168,7 @@ test('Adaptive source: scoped contract binds candidate, retained owners and auth
  assert.equal(c.unchanged_blobs['src/focus-trust-policy.mjs'],'613df8beee52d3a7180b938b0ac705721dc29f97');
  assert.equal(c.unchanged_blobs['assets/branding/ikant-oneshell.png'],'cc6fa4eeb31ae76c4db35d8a571799c355014a1a');
  assert.deepEqual(Object.keys(c.candidate_blobs).sort(),['scripts/adaptive-strategy-review.mjs','src/decision-control-admission.mjs','test/adaptive-strategy.test.mjs']);
- const transitions=JSON.parse(readFileSync(new URL('../contracts/repository-simplification-decisions.json',import.meta.url),'utf8'));
+ const transitions=loadSourceManifest();
  const successor=transitions.documentation_navigation_source_transitions,integrated=transitions.integrated_activation_source_transitions;
  for(const [path,sha] of Object.entries({...c.unchanged_blobs,...c.candidate_blobs})){
   const row=successor.files.find(x=>x.path===path);
@@ -232,7 +233,7 @@ test('Adaptive source: scoped contract binds candidate, retained owners and auth
   if(methodRow){assert.equal(methodRow.previous_active_blob_sha,methodPrior,path);assert.equal(execFileSync('git',['rev-parse',method.source_base_sha+':'+path],{cwd:root,encoding:'utf8'}).trim(),methodPrior,path);}
   const classPrior=methodRow?.allowed_blob_sha??methodPrior,classes=transitions.deductive_class_source_transitions,classRows=classes.files.filter(x=>x.path===path);assert.equal(classes.source_base_sha,'e3ccecaeaff898038b86e8e1bad54494a9c4cc21');assert.equal(classes.external_release,'BLOCKED_EXTERNAL');assert.ok(classRows.length<=1,path);const classRow=classRows[0];
   if(classRow){assert.equal(classRow.previous_active_blob_sha,classPrior,path);assert.equal(execFileSync('git',['rev-parse',classes.source_base_sha+':'+path],{cwd:root,encoding:'utf8'}).trim(),classPrior,path);}
-  assert.equal(execFileSync('git',['hash-object',path],{cwd:root,encoding:'utf8'}).trim(),classRow?.allowed_blob_sha??classPrior,'SOURCE_DRIFT:'+path);
+  assert.equal(execFileSync('git',['hash-object',path],{cwd:root,encoding:'utf8'}).trim(),resolveEngineeringPin(transitions,path,classRow?.allowed_blob_sha??classPrior),'SOURCE_DRIFT:'+path);
  }
 });
 

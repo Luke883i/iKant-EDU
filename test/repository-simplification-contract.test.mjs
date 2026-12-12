@@ -1,3 +1,6 @@
+import {SOURCE_FILES} from '../src/session-bootstrap.mjs';
+import {SETUP_FILES,BRAND_PATH,VERIFIER_PATH} from '../scripts/build-session-handoff.mjs';
+import {loadSourceManifest,resolveEngineeringPin} from '../scripts/recurrent-integral-completion.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync,writeFileSync,mkdtempSync,rmSync,existsSync} from 'node:fs';
@@ -10,8 +13,75 @@ import {spawnSync} from 'node:child_process';
 const ROOT=resolve(dirname(fileURLToPath(import.meta.url)),'..');
 const MANIFEST='contracts/repository-simplification-decisions.json';
 const read=p=>readFileSync(join(ROOT,p),'utf8');
-const load=()=>JSON.parse(read(MANIFEST));
+const load=()=>loadSourceManifest(ROOT);
 const gitBlob=bytes=>{const b=Buffer.isBuffer(bytes)?bytes:Buffer.from(bytes);return createHash('sha1').update(`blob ${b.length}\0`).update(b).digest('hex');};
+// Engineering successor: original historical manifest stays immutable; one
+// bounded current source delta advances only its exact authenticated predecessor.
+// This is source integrity, not behavioral proof or human approval.
+const ENGINEERING_BASE='1ece6d3147c53e83e62b5e3df3d4cb603597f0b6';
+const ENGINEERING_TREE='37f1477f650a752537df4c1fdebb8176cd6e3971';
+const ENGINEERING_SCOPE=[".github/workflows/compositional-epistemic.yml",".github/workflows/recurrent-integral.yml","AGENTS.md","README.md","archive/legacy/research/apply-to-pinned-repo.py","archive/legacy/research/r11-stress.mjs","archive/legacy/research/recurrent-coordination-evaluation.mjs","archive/legacy/research/semantic-adversarial-campaign.mjs","archive/legacy/research/v4-stress-repro.mjs","archive/research/README.md","archive/research/frozen-obligations.json","archive/research/sources.json","assets/ikant-cognitive-gateway/SKILL.md","assets/ikant-cognitive-gateway/plugin.json","contracts/canonical-roadmap.json","contracts/central-self-production-admission.json","contracts/cognitive-control-development.json","contracts/decision-control-admission.json","contracts/documentation-reader-dod.json","docs/CENTRAL_SELF_INTEGRATION.md","docs/DEVELOPMENT_TRAJECTORY.md","docs/DOCUMENTATION_REGISTER.md","docs/INDEX.md","docs/INDUSTRIAL_ASSURANCE.md","docs/K1_ASSURANCE.md","docs/K4_CHATGPT_PLUGIN_PROJECT_PARITY.md","docs/MCP_FIRST_DEVELOPER.md","docs/REPOSITORY_SIMPLIFICATION.md","docs/ROADMAP.md","integrations/ikant-cognitive-gateway/plugin.json","integrations/ikant-cognitive-gateway/skills/ikant-cognitive-gateway/SKILL.md","package.json","research/compositional-epistemic-oracle.mjs","research/compositional-epistemic.mjs","scripts/apply-to-pinned-repo.py","scripts/architecture-census.mjs","scripts/canonical-roadmap-mutants.mjs","scripts/decision-control-contract-check.mjs","scripts/prepare-ikant-plugin.mjs","scripts/r11-stress.mjs","scripts/readme-reticular-mutants.py","scripts/recurrent-coordination-evaluation.mjs","scripts/recurrent-integral-completion.mjs","scripts/roadmap-alignment.mjs","scripts/semantic-adversarial-campaign.mjs","scripts/v4-stress-repro.mjs","test/adaptive-strategy.test.mjs","test/adaptive-utility-measurement.test.mjs","test/canonical-roadmap.test.mjs","test/central-self-contract.test.mjs","test/central-self-handoff-coherence.test.mjs","test/compositional-epistemic.test.mjs","test/counterfactual-epistemic-revision-seed.test.mjs","test/decision-control-contract.test.mjs","test/dialogue-composition-adoption.test.mjs","test/documentation-reader-dod.test.mjs","test/documentation-reticulum.test.mjs","test/f05-longitudinal-lab.test.mjs","test/fixtures/compositional-epistemic/compositional-epistemic-oracle.mjs","test/fixtures/compositional-epistemic/compositional-epistemic.mjs","test/functional-access.test.mjs","test/k4-plugin-project-shared-ux.test.mjs","test/prepare-ikant-plugin.test.mjs","test/repository-simplification-contract.test.mjs","test/roadmap-alignment.test.mjs","test/roadmap-continuation.test.mjs","test/semantic-offline.test.mjs","test/surface-unification.test.mjs","test/v5-prompt-mutant-sensitivity.test.mjs","test/w2-bounded-fallback.test.mjs"];
+const ENGINEERING_GENERATED=['contracts/roadmap-reconciliation.json','contracts/architecture-census-receipt.json'];
+// Historical tools remain executable at the new location. Only relative-root
+// changes are allowed; neither the experiment nor its historical pin is erased.
+const RESEARCH_RELOCATIONS=new Map([
+ ['scripts/apply-to-pinned-repo.py',['HERE=Path(__file__).resolve().parents[1]','HERE=Path(__file__).resolve().parents[3]']],
+ ['scripts/r11-stress.mjs',["from '../src/core.mjs'","from '../../../src/core.mjs'"]],
+ ['scripts/recurrent-coordination-evaluation.mjs',null],
+ ['scripts/semantic-adversarial-campaign.mjs',["from '../src/decision-control-admission.mjs'","from '../../../src/decision-control-admission.mjs'"]],
+ ['scripts/v4-stress-repro.mjs',["from '../src/core.mjs'","from '../../../src/core.mjs'"]]
+]);
+const archivedResearchPath=path=>'archive/legacy/research/'+path.split('/').at(-1);
+const CLIENT_RELOCATIONS=new Map([
+ ['integrations/ikant-cognitive-gateway/plugin.json','assets/ikant-cognitive-gateway/plugin.json'],
+ ['integrations/ikant-cognitive-gateway/skills/ikant-cognitive-gateway/SKILL.md','assets/ikant-cognitive-gateway/SKILL.md']
+]);
+
+function engineeringGitAt(root,...args){const r=spawnSync('git',['--no-replace-objects',...args],{cwd:root,encoding:'utf8',maxBuffer:2**24});assert.equal(r.status,0,args.join(' ')+': '+r.stderr);return r.stdout.trimEnd();}
+const engineeringGit=(...args)=>engineeringGitAt(ROOT,...args);
+function engineeringTree(ref,root=ROOT){return new Map(engineeringGitAt(root,'ls-tree','-r','-z',ref).split('\0').filter(Boolean).map(row=>{const i=row.indexOf('\t'),[mode,type,sha]=row.slice(0,i).split(' ');assert.equal(type,'blob');return [row.slice(i+1),{mode,sha}];}));}
+function verifyEngineering(c=load(),root=ROOT){
+ const git=(...args)=>engineeringGitAt(root,...args);
+ const {engineering_source_transition:t,...history}=c;
+ assert.equal(git('rev-parse',ENGINEERING_BASE+'^{tree}'),ENGINEERING_TREE);
+ git('merge-base','--is-ancestor',ENGINEERING_BASE,'HEAD');
+ const prior=git('show',ENGINEERING_BASE+':'+MANIFEST);
+ assert.deepEqual(history,JSON.parse(prior),'ENGINEERING_HISTORY_DRIFT');
+ assert.equal(gitBlob(readFileSync(join(root,MANIFEST))),git('rev-parse','HEAD:'+MANIFEST),'ENGINEERING_MANIFEST_DIRTY');
+ assert.deepEqual(Object.keys(t).sort(),['authority','external_release','files','schema','source_base_sha','source_base_tree'].sort());
+ assert.equal(t.schema,'ikant-engineering-source-transition/1');assert.equal(t.source_base_sha,ENGINEERING_BASE);assert.equal(t.source_base_tree,ENGINEERING_TREE);assert.equal(t.authority,0);assert.equal(t.external_release,'BLOCKED_EXTERNAL');
+ const before=engineeringTree(ENGINEERING_BASE,root),after=engineeringTree('HEAD',root);
+ const delta=[...new Set([...before.keys(),...after.keys()])].filter(p=>JSON.stringify(before.get(p))!==JSON.stringify(after.get(p))&&!ENGINEERING_GENERATED.includes(p)).sort();
+ assert.deepEqual(delta,[...ENGINEERING_SCOPE,MANIFEST].sort(),'ENGINEERING_SCOPE_DRIFT');
+ assert.deepEqual(t.files.map(r=>r.path),ENGINEERING_SCOPE,'ENGINEERING_DECLARATION_SCOPE');
+ const out=new Map();
+ for(const row of t.files){
+  const old=before.get(row.path)??null,next=after.get(row.path)??null;
+  assert.deepEqual(row,{path:row.path,before:old,after:next},'ENGINEERING_PIN:'+row.path);
+  assert.notDeepEqual(old,next);
+  const p=join(root,row.path);
+  if(next){assert.equal(next.mode,'100644');assert.equal(gitBlob(readFileSync(p)),next.sha,'ENGINEERING_WORKTREE:'+row.path);}
+  else assert.ok(!existsSync(p),'ENGINEERING_RETIRED_PATH:'+row.path);
+  out.set(row.path,row);
+ }
+ for(const name of ['compositional-epistemic.mjs','compositional-epistemic-oracle.mjs'])assert.deepEqual(before.get('research/'+name),after.get('test/fixtures/compositional-epistemic/'+name),'ENGINEERING_RELOCATION_BYTES:'+name);
+ for(const [path,destination] of CLIENT_RELOCATIONS){
+  assert.ok(!after.has(path),'CLIENT_OLD_PATH_RETAINED:'+path);
+  assert.deepEqual(before.get(path),after.get(destination),'CLIENT_RELOCATION_BYTES:'+path);
+  assert.equal(gitBlob(readFileSync(join(root,destination))),before.get(path).sha,'CLIENT_RELOCATION_WORKTREE:'+path);
+ }
+ for(const [path,change] of RESEARCH_RELOCATIONS){
+  const r=spawnSync('git',['--no-replace-objects','show',ENGINEERING_BASE+':'+path],{cwd:root});assert.equal(r.status,0,path);
+  assert.equal(gitBlob(r.stdout),before.get(path).sha);assert.ok(!after.has(path));
+  let expected=r.stdout.toString('utf8');if(change){assert.equal(expected.split(change[0]).length,2,path);expected=expected.replace(...change);}
+  const destination=archivedResearchPath(path);assert.equal(gitBlob(expected),after.get(destination).sha,'RESEARCH_RELOCATION_BYTES:'+path);
+  assert.deepEqual(readFileSync(join(root,destination)),Buffer.from(expected));
+ }
+
+ return out;
+}
+const engineeringRows=verifyEngineering();
+const resolveEngineering=(path,previous)=>{const row=engineeringRows.get(path);return row&&row.before?.sha===previous?row.after?.sha??null:previous;};
 const archived=['P0_ONESHELL_FIELD_GATE.md','PR15_ONESHELL_VOICE_V2.md','R12_CORA_COGNITIVE_CONTRACT.md','V4_CORA_CONVERGENCE.md','V4_CORA_DOD_EXECUTION.md'];
 const business={
  'k2-lineage-check.mjs':'source-provenance-check.mjs',
@@ -76,8 +146,8 @@ function validate(c){
  const declared=new Map(),orig=new Map((c.objects??[]).map(r=>[r[0],r[1]]));
  const classes=c?.deductive_class_source_transitions,classFiles=new Map(),expectedClass=new Map(Object.entries({".github/workflows/recurrent-integral.yml":"ee8624caeac01d2c84980825948d42fb741c298d","contracts/documentation-reader-dod.json":"be356251d21f2f082d6fab8469dabc2db4145e3f","docs/COGNITIVE_RESPONSIBILITIES.md":"9a78d1dc8097a3b6d60af3151dc1e8b800ac6886","scripts/adaptive-local-adoption.mjs":"3ff1112a2d092c3d6ef0ebf3e5ab5b4c79e617f2","scripts/adaptive-recurrent-learning.mjs":"ceb9d1903da2089fe419cf825b765482614360a3","src/cognitive-backlog.mjs":"44247eec4a1ec8a2348589119acc82c2bf1d9c32","src/faculties.mjs":"85e48418e2c87d88b1e7340f8a42ac9386ae9f65","test/adaptive-recurrent-learning.test.mjs":"4996b101377bdce6a640bb6e892bf252bbe01523","test/adaptive-strategy.test.mjs":"506457dc092218e6deb94b694ff5c7da02bc48a4","test/adaptive-utility-measurement.test.mjs":"facd213bd194e1ffb144bc53ebc5855789be6cb7","test/constitutional-integrity.test.mjs":"9a2778fd9fa10f5f68bde9ea806080a9657f0ee8","test/falsify.mjs":"0539f1ad104127de1a35bc4c1296c19f3e6d7d3d","test/functional-access.test.mjs":"e7548c0014165305213e97c34ae6db17c8ddc28d","test/repository-simplification-contract.test.mjs":"95bc7a007a22f6309aaf4e10380b49e51384cd85","test/surface-unification.test.mjs":"848e7572e44ede3e171140346ae3bd7773f21f28"}));
  if(classes?.schema!=='ikant-deductive-class-source-transitions/1'||classes.source_base_sha!=='e3ccecaeaff898038b86e8e1bad54494a9c4cc21'||classes.external_release!=='BLOCKED_EXTERNAL'||!Array.isArray(classes.files)||classes.files.length!==expectedClass.size)errors.push('CLASS_TRANSITION_SCHEMA');
- for(const row of Array.isArray(classes?.files)?classes.files:[]){if(!expectedClass.has(row?.path)||classFiles.has(row.path)||row.previous_active_blob_sha!==expectedClass.get(row.path)||row.baseline_blob_sha!==(orig.get(row.path)??null)||!row.reason||!existsSync(join(ROOT,row.path))||gitBlob(readFileSync(join(ROOT,row.path)))!==row.allowed_blob_sha||row.allowed_blob_sha===row.previous_active_blob_sha)errors.push('CLASS_SOURCE_DRIFT:'+row?.path);classFiles.set(row.path,row);}
- const resolveClass=(path,previous)=>classFiles.get(path)?.previous_active_blob_sha===previous?classFiles.get(path).allowed_blob_sha:previous;
+ for(const row of Array.isArray(classes?.files)?classes.files:[]){if(!expectedClass.has(row?.path)||classFiles.has(row.path)||row.previous_active_blob_sha!==expectedClass.get(row.path)||row.baseline_blob_sha!==(orig.get(row.path)??null)||!row.reason||!existsSync(join(ROOT,row.path))||gitBlob(readFileSync(join(ROOT,row.path)))!==resolveEngineering(row.path,row.allowed_blob_sha)||row.allowed_blob_sha===row.previous_active_blob_sha)errors.push('CLASS_SOURCE_DRIFT:'+row?.path);classFiles.set(row.path,row);}
+ const resolveClass=(path,previous)=>resolveEngineering(path,classFiles.get(path)?.previous_active_blob_sha===previous?classFiles.get(path).allowed_blob_sha:previous);
  const method=c?.method_effect_source_transitions,methodFiles=new Map(),expectedMethod=new Map(Object.entries({".github/workflows/recurrent-integral.yml":"4e23d18b4e89d3fdea7f1af0e2547a289b59cc07","AGENTS.md":"007a12ae2a893b9e150b06842c06e91c68d08379","contracts/canonical-roadmap.json":"fa866acfcb5b3ddbdc316faca9467422206975b9","contracts/documentation-reader-dod.json":"fdf66edeefb92c4e0b6c6771869912be04858ca6","contracts/knowledge-triangle.json":"a2bb86410c99f37b2026fe3473cd4b80bd23e113","docs/COGNITIVE_RESPONSIBILITIES.md":"13ee8ace2e7173743bdb13a09ee5ec9f1cd25f1f","docs/ROADMAP.md":"e570e2b318e53f4d79cce8aa58a3f420e72a70ba","scripts/adaptive-local-adoption.mjs":"ffcf9da06da1844794586faf98967ceffb9b7c69","scripts/adaptive-recurrent-learning.mjs":"5ece82f2b412f5238649bbb688c63064676512fb","scripts/canonical-roadmap-mutants.mjs":"7860cc19c5ec5a99eef6758e4af036cc9686746d","scripts/decision-control-contract-check.mjs":"6a2044bef42e406b1a0d1de332b1d021754d0c49","scripts/recurrent-integral-completion.mjs":"6c6e0957d34d179b0f1e33bc8dca917ea973476f","scripts/roadmap-alignment.mjs":"f8536fd6dc7ad3d5ff1b402f594ea46ff3871add","src/cognitive-backlog.mjs":"59576a39279d7c862ac77069d3c8eafe4f8edbde","src/core.mjs":"555deef20ad39c606d59c05eb9f3e32391e1b7c9","src/faculties.mjs":"92cc2746cabe00ca63a63a416311d8c215191bed","test/adaptive-recurrent-learning.test.mjs":"60a798e38c68a377eb6a274ac0da36cbc6b5d9c0","test/adaptive-strategy.test.mjs":"4926e46f62c6df79b01c92d19918fb15c5c7ff54","test/adaptive-utility-measurement.test.mjs":"ced9eb0c7e72aba80ba083f3ef13a3005d70c098","test/canonical-roadmap.test.mjs":"7972cdd9ff6dbb085439378b7c22d0b930a8954b","test/complete-cognition.test.mjs":"478095c4c420f5b954695faea4e310a226a705dc","test/decision-control-contract.test.mjs":"52a700002c67a9b92412260be366b133aef51a51","test/documentation-reticulum.test.mjs":"d756a78612af80a23ae5c7d86edab548adc3a818","test/falsify.mjs":"9038b547f383fd715a3000e1c51e13c2b2bdf127","test/functional-access.test.mjs":"5781cb36c51f8fb671ed0e813030c6ae5ffe8263","test/repository-simplification-contract.test.mjs":"fb3d5b52b93e997b0391351e13c4eca84c94f030","test/roadmap-alignment.test.mjs":"1eae8ddf23954fd2c7a939721ff1e2e3e0a29f7a","test/roadmap-continuation.test.mjs":"16dfef69313892423be2c5f5bfa2d95a6b158767","test/surface-unification.test.mjs":"25addbaf4c37e97cb466b91a390bd802cac4ce18"}));
  if(method?.schema!=='ikant-method-effect-source-transitions/1'||method.source_base_sha!=='a4220342d9d841fa7c08e45fa7521c7a49772e0d'||method.external_release!=='BLOCKED_EXTERNAL'||!Array.isArray(method.files)||method.files.length!==expectedMethod.size)errors.push('METHOD_TRANSITION_SCHEMA');
  for(const row of Array.isArray(method?.files)?method.files:[]){if(!expectedMethod.has(row?.path)||methodFiles.has(row.path)||row.previous_active_blob_sha!==expectedMethod.get(row.path)||row.baseline_blob_sha!==(orig.get(row.path)??null)||!row.reason||!existsSync(join(ROOT,row.path))||gitBlob(readFileSync(join(ROOT,row.path)))!==resolveClass(row.path,row.allowed_blob_sha)||row.allowed_blob_sha===row.previous_active_blob_sha)errors.push('METHOD_SOURCE_DRIFT:'+row?.path);methodFiles.set(row.path,row);}
@@ -436,7 +506,7 @@ function validate(c){
      item.allowed_blob_sha===item.baseline_blob_sha||!item.reason)
    errors.push('STAGING_UNJUSTIFIED_AMENDMENT:'+item.path);
   if(!existsSync(join(ROOT,item.path))||
-     gitBlob(readFileSync(join(ROOT,item.path)))!==item.allowed_blob_sha)
+     gitBlob(readFileSync(join(ROOT,item.path)))!==resolveEngineering(item.path,item.allowed_blob_sha))
    errors.push('STAGING_CURRENT_BLOB_DRIFT:'+item.path);
  }
  for(const path of stagingDisclosurePaths)if(!stageSeen.has(path))
@@ -734,7 +804,7 @@ function validate(c){
 
  return [...new Set(errors)];
 }
-const activeLanguageBlob=(c,path)=>c.deductive_class_source_transitions?.files.find(x=>x.path===path)?.allowed_blob_sha??c.method_effect_source_transitions?.files.find(x=>x.path===path)?.allowed_blob_sha??c.unified_governance_source_transitions?.files.find(x=>x.path===path)?.allowed_blob_sha??c.experimental_self_source_transitions?.files.find(x=>x.path===path)?.allowed_blob_sha??c.attributable_experience_source_transitions?.files.find(x=>x.path===path)?.allowed_blob_sha??c.constitutional_integrity_source_transitions?.files.find(x=>x.path===path)?.allowed_blob_sha??c.oneshell_composition_source_transitions?.files.find(x=>x.path===path)?.allowed_blob_sha??c.qualified_cognitive_value_source_transitions?.files.find(x=>x.path===path)?.allowed_blob_sha??c.oneshell_host_first_source_transitions?.files.find(x=>x.path===path)?.allowed_blob_sha??c.oneshell_recovery_source_transitions?.files.find(x=>x.path===path)?.allowed_blob_sha??c.durable_export_source_transitions?.files.find(x=>x.path===path)?.allowed_blob_sha??c.oneshell_continuity_source_transitions?.files.find(x=>x.path===path)?.allowed_blob_sha??c.oneshell_exact_handoff_source_transitions?.files.find(x=>x.path===path)?.allowed_blob_sha??c.progressive_bootstrap_source_transitions?.files.find(x=>x.path===path)?.allowed_blob_sha??c.diary_single_consent_source_transitions?.files.find(x=>x.path===path)?.allowed_blob_sha??c.host_experience_source_transitions?.files.find(x=>x.path===path)?.allowed_blob_sha??c.startup_readiness_source_transitions?.files.find(x=>x.path===path)?.allowed_blob_sha??c.unified_experience_source_transitions?.files.find(x=>x.path===path)?.allowed_blob_sha??c.bootstrap_presentation_source_transitions?.files.find(x=>x.path===path)?.allowed_blob_sha??c.runtime_consolidation_source_transitions?.files.find(x=>x.path===path)?.allowed_blob_sha??c.verified_handoff_source_transitions?.files.find(x=>x.path===path)?.allowed_blob_sha??c.roadmap_projection_source_transitions?.files.find(x=>x.path===path)?.allowed_blob_sha??c.semantic_audit_source_transitions?.files.find(x=>x.path===path)?.allowed_blob_sha??c.integrated_activation_source_transitions?.files.find(x=>x.path===path)?.allowed_blob_sha??c.settlement_source_transitions?.files.find(x=>x.path===path)?.allowed_blob_sha??c.economy_source_transitions?.files.find(x=>x.path===path)?.allowed_blob_sha??c.interdomain_qualification_source_transitions?.files.find(x=>x.path===path)?.allowed_blob_sha??c.documentation_navigation_source_transitions.files.find(x=>x.path===path)?.allowed_blob_sha??c.documentation_governance_source_transitions.files.find(x=>x.path===path)?.allowed_blob_sha??c.adaptive_reassessment_source_transitions.files.find(x=>x.path===path)?.allowed_blob_sha??c.adaptive_convergence_source_transitions.files.find(x=>x.path===path)?.allowed_blob_sha??c.adaptive_contextual_source_transitions.files.find(x=>x.path===path)?.allowed_blob_sha??c.adaptive_recurrence_source_transitions.files.find(x=>x.path===path)?.allowed_blob_sha??c.foundation_qualification_source_transitions.files.find(x=>x.path===path)?.allowed_blob_sha??c.roadmap_convergence_source_transitions.files.find(x=>x.path===path)?.allowed_blob_sha??c.cognitive_utility_source_transitions.files.find(x=>x.path===path)?.allowed_blob_sha??c.counterfactual_revision_source_transitions.files.find(x=>x.path===path)?.allowed_blob_sha??c.recurrent_reflection_source_transitions.files.find(x=>x.path===path)?.allowed_blob_sha??
+const historicalLanguageBlob=(c,path)=>c.deductive_class_source_transitions?.files.find(x=>x.path===path)?.allowed_blob_sha??c.method_effect_source_transitions?.files.find(x=>x.path===path)?.allowed_blob_sha??c.unified_governance_source_transitions?.files.find(x=>x.path===path)?.allowed_blob_sha??c.experimental_self_source_transitions?.files.find(x=>x.path===path)?.allowed_blob_sha??c.attributable_experience_source_transitions?.files.find(x=>x.path===path)?.allowed_blob_sha??c.constitutional_integrity_source_transitions?.files.find(x=>x.path===path)?.allowed_blob_sha??c.oneshell_composition_source_transitions?.files.find(x=>x.path===path)?.allowed_blob_sha??c.qualified_cognitive_value_source_transitions?.files.find(x=>x.path===path)?.allowed_blob_sha??c.oneshell_host_first_source_transitions?.files.find(x=>x.path===path)?.allowed_blob_sha??c.oneshell_recovery_source_transitions?.files.find(x=>x.path===path)?.allowed_blob_sha??c.durable_export_source_transitions?.files.find(x=>x.path===path)?.allowed_blob_sha??c.oneshell_continuity_source_transitions?.files.find(x=>x.path===path)?.allowed_blob_sha??c.oneshell_exact_handoff_source_transitions?.files.find(x=>x.path===path)?.allowed_blob_sha??c.progressive_bootstrap_source_transitions?.files.find(x=>x.path===path)?.allowed_blob_sha??c.diary_single_consent_source_transitions?.files.find(x=>x.path===path)?.allowed_blob_sha??c.host_experience_source_transitions?.files.find(x=>x.path===path)?.allowed_blob_sha??c.startup_readiness_source_transitions?.files.find(x=>x.path===path)?.allowed_blob_sha??c.unified_experience_source_transitions?.files.find(x=>x.path===path)?.allowed_blob_sha??c.bootstrap_presentation_source_transitions?.files.find(x=>x.path===path)?.allowed_blob_sha??c.runtime_consolidation_source_transitions?.files.find(x=>x.path===path)?.allowed_blob_sha??c.verified_handoff_source_transitions?.files.find(x=>x.path===path)?.allowed_blob_sha??c.roadmap_projection_source_transitions?.files.find(x=>x.path===path)?.allowed_blob_sha??c.semantic_audit_source_transitions?.files.find(x=>x.path===path)?.allowed_blob_sha??c.integrated_activation_source_transitions?.files.find(x=>x.path===path)?.allowed_blob_sha??c.settlement_source_transitions?.files.find(x=>x.path===path)?.allowed_blob_sha??c.economy_source_transitions?.files.find(x=>x.path===path)?.allowed_blob_sha??c.interdomain_qualification_source_transitions?.files.find(x=>x.path===path)?.allowed_blob_sha??c.documentation_navigation_source_transitions.files.find(x=>x.path===path)?.allowed_blob_sha??c.documentation_governance_source_transitions.files.find(x=>x.path===path)?.allowed_blob_sha??c.adaptive_reassessment_source_transitions.files.find(x=>x.path===path)?.allowed_blob_sha??c.adaptive_convergence_source_transitions.files.find(x=>x.path===path)?.allowed_blob_sha??c.adaptive_contextual_source_transitions.files.find(x=>x.path===path)?.allowed_blob_sha??c.adaptive_recurrence_source_transitions.files.find(x=>x.path===path)?.allowed_blob_sha??c.foundation_qualification_source_transitions.files.find(x=>x.path===path)?.allowed_blob_sha??c.roadmap_convergence_source_transitions.files.find(x=>x.path===path)?.allowed_blob_sha??c.cognitive_utility_source_transitions.files.find(x=>x.path===path)?.allowed_blob_sha??c.counterfactual_revision_source_transitions.files.find(x=>x.path===path)?.allowed_blob_sha??c.recurrent_reflection_source_transitions.files.find(x=>x.path===path)?.allowed_blob_sha??
  c.knowledge_triangle_source_transitions.files.find(x=>x.path===path)?.allowed_blob_sha??
  [...c.complete_cognition_source_transitions.files,...c.complete_cognition_source_transitions.historical_oracles].find(x=>x.path===path)?.allowed_blob_sha??
  [...c.dialogue_knowledge_source_transitions.files,...c.dialogue_knowledge_source_transitions.historical_oracles].find(x=>x.path===path)?.allowed_blob_sha??
@@ -750,6 +820,7 @@ const activeLanguageBlob=(c,path)=>c.deductive_class_source_transitions?.files.f
  c.structured_voice_source_transitions.files.find(x=>x.path===path)?.allowed_blob_sha??
  c.transaction_recovery_source_transitions.files.find(x=>x.path===path)?.allowed_blob_sha??
  c.language_session_source_transitions.files.find(x=>x.path===path)?.allowed_blob_sha;
+const activeLanguageBlob=(c,path)=>resolveEngineering(path,historicalLanguageBlob(c,path));
 const rows=()=>new Map(load().objects.map(r=>[r[0],r]));
 const code=(path)=>load().decision_codes[rows().get(path)?.[2]]?.decision;
 
@@ -787,36 +858,116 @@ test('CENTRAL-SELF historical consumer source transitions preserve six exact bef
  const invalid=structuredClone(x);invalid.production_canary='APPROVED';
  assert.notEqual(invalid.production_canary,'BLOCKED_EXTERNAL');
 });
+// Historical declaration order and last-wins projection are shared; the
+// underlying epoch-specific validators and independent behavioral oracles stay separate.
+const HISTORICAL_DECLARATION_EPOCHS=Object.freeze([
+ 'pr58_verified_document_amendments',
+ 'operator_reported_render_staging_amendments',
+ 'scientific_self_lens_amendments',
+ 'production_admission_source_transition',
+ 'language_session_source_transitions',
+ 'transaction_recovery_source_transitions',
+ 'structured_voice_source_transitions',
+ 'semantic_generalization_source_transitions',
+ 'cognitive_qualification_source_transitions',
+ 'product_delivery_source_transitions',
+ 'memory_ranking_source_transitions',
+ 'proposition_composition_source_transitions',
+ 'surface_unification_source_transitions',
+ 'functional_access_source_transitions',
+ 'dialogue_composition_source_transitions',
+ 'roadmap_alignment_source_transitions',
+ 'dialogue_knowledge_source_transitions',
+ 'complete_cognition_source_transitions',
+ 'knowledge_triangle_source_transitions',
+ 'recurrent_reflection_source_transitions',
+ 'counterfactual_revision_source_transitions',
+ 'cognitive_utility_source_transitions',
+ 'roadmap_convergence_source_transitions',
+ 'foundation_qualification_source_transitions',
+ 'adaptive_recurrence_source_transitions',
+ 'adaptive_contextual_source_transitions',
+ 'adaptive_convergence_source_transitions',
+ 'adaptive_reassessment_source_transitions',
+ 'documentation_governance_source_transitions',
+ 'documentation_navigation_source_transitions',
+ 'interdomain_qualification_source_transitions',
+ 'economy_source_transitions',
+ 'settlement_source_transitions',
+ 'integrated_activation_source_transitions',
+ 'semantic_audit_source_transitions',
+ 'roadmap_projection_source_transitions',
+ 'verified_handoff_source_transitions',
+ 'runtime_consolidation_source_transitions',
+ 'bootstrap_presentation_source_transitions',
+ 'unified_experience_source_transitions',
+ 'startup_readiness_source_transitions',
+ 'host_experience_source_transitions',
+ 'diary_single_consent_source_transitions',
+ 'progressive_bootstrap_source_transitions',
+ 'oneshell_exact_handoff_source_transitions',
+ 'oneshell_continuity_source_transitions',
+ 'durable_export_source_transitions',
+ 'oneshell_recovery_source_transitions',
+ 'oneshell_host_first_source_transitions',
+ 'qualified_cognitive_value_source_transitions',
+ 'oneshell_composition_source_transitions',
+ 'constitutional_integrity_source_transitions',
+ 'attributable_experience_source_transitions',
+ 'experimental_self_source_transitions',
+ 'unified_governance_source_transitions',
+ 'method_effect_source_transitions',
+ 'deductive_class_source_transitions',
+]);
+function historicalDeclarations(manifest,includeEarly=true){
+ const epochs=includeEarly?HISTORICAL_DECLARATION_EPOCHS:HISTORICAL_DECLARATION_EPOCHS.slice(2);
+ const rows=epochs.flatMap(key=>key==='production_admission_source_transition'
+  ?manifest[key].files.filter(row=>row.scope==='HISTORICAL_COMPATIBILITY_CONSUMER')
+  :manifest[key].files);
+ return new Map(rows.map(row=>[row.path,row]));
+}
+
 test('SIMPLIFY 02 physical source check: every unmodified object retains its original Git blob',()=>{
  const exceptions=[];
- const declared=new Map([...load().pr58_verified_document_amendments.files,...load().operator_reported_render_staging_amendments.files,...load().scientific_self_lens_amendments.files,...load().production_admission_source_transition.files.filter(x=>x.scope==='HISTORICAL_COMPATIBILITY_CONSUMER'),...load().language_session_source_transitions.files,...load().transaction_recovery_source_transitions.files,...load().structured_voice_source_transitions.files,...load().semantic_generalization_source_transitions.files,...load().cognitive_qualification_source_transitions.files,...load().product_delivery_source_transitions.files,...load().memory_ranking_source_transitions.files,...load().proposition_composition_source_transitions.files,...load().surface_unification_source_transitions.files,...load().functional_access_source_transitions.files,...load().dialogue_composition_source_transitions.files,...load().roadmap_alignment_source_transitions.files,...load().dialogue_knowledge_source_transitions.files,...load().complete_cognition_source_transitions.files,...load().knowledge_triangle_source_transitions.files,...load().recurrent_reflection_source_transitions.files,...load().counterfactual_revision_source_transitions.files,...load().cognitive_utility_source_transitions.files,...load().roadmap_convergence_source_transitions.files,...load().foundation_qualification_source_transitions.files,...load().adaptive_recurrence_source_transitions.files,...load().adaptive_contextual_source_transitions.files,...load().adaptive_convergence_source_transitions.files,...load().adaptive_reassessment_source_transitions.files,...load().documentation_governance_source_transitions.files,...load().documentation_navigation_source_transitions.files,...load().interdomain_qualification_source_transitions.files,...load().economy_source_transitions.files,...load().settlement_source_transitions.files,...load().integrated_activation_source_transitions.files,...load().semantic_audit_source_transitions.files,...load().roadmap_projection_source_transitions.files,...load().verified_handoff_source_transitions.files,...load().runtime_consolidation_source_transitions.files,...load().bootstrap_presentation_source_transitions.files,...load().unified_experience_source_transitions.files,...load().startup_readiness_source_transitions.files,...load().host_experience_source_transitions.files,...load().diary_single_consent_source_transitions.files,...load().progressive_bootstrap_source_transitions.files,...load().oneshell_exact_handoff_source_transitions.files,...load().oneshell_continuity_source_transitions.files,...load().durable_export_source_transitions.files,...load().oneshell_recovery_source_transitions.files,...load().oneshell_host_first_source_transitions.files,...load().qualified_cognitive_value_source_transitions.files,...load().oneshell_composition_source_transitions.files,...load().constitutional_integrity_source_transitions.files,...load().attributable_experience_source_transitions.files,...load().experimental_self_source_transitions.files,...load().unified_governance_source_transitions.files,...load().method_effect_source_transitions.files,...load().deductive_class_source_transitions.files].map(r=>[r.path,r]));
+ const declared=historicalDeclarations(load());
  for(const [path,sha] of load().objects){
   if(allowedChanged.has(path))continue;
   if(declared.has(path)){
    const row=declared.get(path),target=join(ROOT,path);
    assert.equal(sha,row.baseline_blob_sha,'PR58_OLD_SOURCE_SHA_DRIFT:'+path);
    assert.ok(existsSync(target),'PR58_CHANGED_DOCUMENT_MISSING:'+path);
-   assert.equal(gitBlob(readFileSync(target)),row.allowed_blob_sha,'PR58_DECLARED_BYTES_DRIFT:'+path);
+   assert.equal(gitBlob(readFileSync(target)),resolveEngineering(path,row.allowed_blob_sha),'PR58_DECLARED_BYTES_DRIFT:'+path);
    continue;
+  }
+  if(CLIENT_RELOCATIONS.has(path)){
+   assert.equal(engineeringRows.get(path)?.before?.sha,sha,'CLIENT_ORIGINAL_PIN:'+path);
+   assert.equal(engineeringRows.get(path)?.after,null);
+   assert.equal(gitBlob(readFileSync(join(ROOT,CLIENT_RELOCATIONS.get(path)))),sha);
+   continue;
+  }
+  if(RESEARCH_RELOCATIONS.has(path)){
+   assert.equal(engineeringRows.get(path)?.before?.sha,sha,'RESEARCH_ORIGINAL_PIN:'+path);
+   assert.equal(engineeringRows.get(path)?.after,null);assert.ok(existsSync(join(ROOT,archivedResearchPath(path))));
+   continue; // exact transformed bytes verified by verifyEngineering(), not skipped
   }
   const target=join(ROOT,path);
   assert.ok(existsSync(target),'UNEXPECTED_DELETION:'+path);
   const actual=gitBlob(readFileSync(target));
-  if(actual!==sha)exceptions.push(path);
+  if(actual!==resolveEngineering(path,sha))exceptions.push(path);
  }
  assert.deepEqual(exceptions,[],'UNDECLARED_ORIGINAL_BLOB_DRIFT');
 });
 test('SIMPLIFY 02B actual temporary file mutations refute unauthorized bytes, neutral restoration survives',()=>{
  const temp=mkdtempSync(join(tmpdir(),'ikant-pr58-doc-mutation-'));
  try{
-  for(const item of new Map([...load().pr58_verified_document_amendments.files,...load().operator_reported_render_staging_amendments.files,...load().scientific_self_lens_amendments.files,...load().production_admission_source_transition.files.filter(x=>x.scope==='HISTORICAL_COMPATIBILITY_CONSUMER'),...load().language_session_source_transitions.files,...load().transaction_recovery_source_transitions.files,...load().structured_voice_source_transitions.files,...load().semantic_generalization_source_transitions.files,...load().cognitive_qualification_source_transitions.files,...load().product_delivery_source_transitions.files,...load().memory_ranking_source_transitions.files,...load().proposition_composition_source_transitions.files,...load().surface_unification_source_transitions.files,...load().functional_access_source_transitions.files,...load().dialogue_composition_source_transitions.files,...load().roadmap_alignment_source_transitions.files,...load().dialogue_knowledge_source_transitions.files,...load().complete_cognition_source_transitions.files,...load().knowledge_triangle_source_transitions.files,...load().recurrent_reflection_source_transitions.files,...load().counterfactual_revision_source_transitions.files,...load().cognitive_utility_source_transitions.files,...load().roadmap_convergence_source_transitions.files,...load().foundation_qualification_source_transitions.files,...load().adaptive_recurrence_source_transitions.files,...load().adaptive_contextual_source_transitions.files,...load().adaptive_convergence_source_transitions.files,...load().adaptive_reassessment_source_transitions.files,...load().documentation_governance_source_transitions.files,...load().documentation_navigation_source_transitions.files,...load().interdomain_qualification_source_transitions.files,...load().economy_source_transitions.files,...load().settlement_source_transitions.files,...load().integrated_activation_source_transitions.files,...load().semantic_audit_source_transitions.files,...load().roadmap_projection_source_transitions.files,...load().verified_handoff_source_transitions.files,...load().runtime_consolidation_source_transitions.files,...load().bootstrap_presentation_source_transitions.files,...load().unified_experience_source_transitions.files,...load().startup_readiness_source_transitions.files,...load().host_experience_source_transitions.files,...load().diary_single_consent_source_transitions.files,...load().progressive_bootstrap_source_transitions.files,...load().oneshell_exact_handoff_source_transitions.files,...load().oneshell_continuity_source_transitions.files,...load().durable_export_source_transitions.files,...load().oneshell_recovery_source_transitions.files,...load().oneshell_host_first_source_transitions.files,...load().qualified_cognitive_value_source_transitions.files,...load().oneshell_composition_source_transitions.files,...load().constitutional_integrity_source_transitions.files,...load().attributable_experience_source_transitions.files,...load().experimental_self_source_transitions.files,...load().unified_governance_source_transitions.files,...load().method_effect_source_transitions.files,...load().deductive_class_source_transitions.files].map(row=>[row.path,row])).values()){
+  for(const item of historicalDeclarations(load()).values()){
    const original=readFileSync(join(ROOT,item.path)),target=join(temp,'source.bin');
    writeFileSync(target,original);
-   assert.equal(gitBlob(readFileSync(target)),item.allowed_blob_sha,'DOCUMENT_SOURCE_NOT_PINNED:'+item.path);
+   assert.equal(gitBlob(readFileSync(target)),resolveEngineering(item.path,item.allowed_blob_sha),'DOCUMENT_SOURCE_NOT_PINNED:'+item.path);
    writeFileSync(target,Buffer.concat([original,Buffer.from('UNAUTHORIZED_CHANGE')]));
-   assert.notEqual(gitBlob(readFileSync(target)),item.allowed_blob_sha,'SURVIVING_PHYSICAL_MUTATION:'+item.path);
+   assert.notEqual(gitBlob(readFileSync(target)),resolveEngineering(item.path,item.allowed_blob_sha),'SURVIVING_PHYSICAL_MUTATION:'+item.path);
    writeFileSync(target,original);
-   assert.equal(gitBlob(readFileSync(target)),item.allowed_blob_sha,'NEUTRAL_RESTORATION_FAILED:'+item.path);
+   assert.equal(gitBlob(readFileSync(target)),resolveEngineering(item.path,item.allowed_blob_sha),'NEUTRAL_RESTORATION_FAILED:'+item.path);
   }
  }finally{rmSync(temp,{recursive:true,force:true});}
  const forged=structuredClone(load());
@@ -995,7 +1146,7 @@ test('SIMPLIFY 05 business and legacy CLI output/exit are identical for all four
  }
 });
 test('SIMPLIFY 06 workflow signer and cognitive product boundaries remain byte-identical except exact audited research core',()=>{
- const scientific=new Map([...load().scientific_self_lens_amendments.files,...load().production_admission_source_transition.files.filter(x=>x.scope==='HISTORICAL_COMPATIBILITY_CONSUMER'),...load().language_session_source_transitions.files,...load().transaction_recovery_source_transitions.files,...load().structured_voice_source_transitions.files,...load().semantic_generalization_source_transitions.files,...load().cognitive_qualification_source_transitions.files,...load().product_delivery_source_transitions.files,...load().memory_ranking_source_transitions.files,...load().proposition_composition_source_transitions.files,...load().surface_unification_source_transitions.files,...load().functional_access_source_transitions.files,...load().dialogue_composition_source_transitions.files,...load().roadmap_alignment_source_transitions.files,...load().dialogue_knowledge_source_transitions.files,...load().complete_cognition_source_transitions.files,...load().knowledge_triangle_source_transitions.files,...load().recurrent_reflection_source_transitions.files,...load().counterfactual_revision_source_transitions.files,...load().cognitive_utility_source_transitions.files,...load().roadmap_convergence_source_transitions.files,...load().foundation_qualification_source_transitions.files,...load().adaptive_recurrence_source_transitions.files,...load().adaptive_contextual_source_transitions.files,...load().adaptive_convergence_source_transitions.files,...load().adaptive_reassessment_source_transitions.files,...load().documentation_governance_source_transitions.files,...load().documentation_navigation_source_transitions.files,...load().interdomain_qualification_source_transitions.files,...load().economy_source_transitions.files,...load().settlement_source_transitions.files,...load().integrated_activation_source_transitions.files,...load().semantic_audit_source_transitions.files,...load().roadmap_projection_source_transitions.files,...load().verified_handoff_source_transitions.files,...load().runtime_consolidation_source_transitions.files,...load().bootstrap_presentation_source_transitions.files,...load().unified_experience_source_transitions.files,...load().startup_readiness_source_transitions.files,...load().host_experience_source_transitions.files,...load().diary_single_consent_source_transitions.files,...load().progressive_bootstrap_source_transitions.files,...load().oneshell_exact_handoff_source_transitions.files,...load().oneshell_continuity_source_transitions.files,...load().durable_export_source_transitions.files,...load().oneshell_recovery_source_transitions.files,...load().oneshell_host_first_source_transitions.files,...load().qualified_cognitive_value_source_transitions.files,...load().oneshell_composition_source_transitions.files,...load().constitutional_integrity_source_transitions.files,...load().attributable_experience_source_transitions.files,...load().experimental_self_source_transitions.files,...load().unified_governance_source_transitions.files,...load().method_effect_source_transitions.files,...load().deductive_class_source_transitions.files].map(x=>[x.path,x]));
+ const scientific=historicalDeclarations(load(),false);
  for(const [path,sha] of load().objects){
   if(path.startsWith('src/')||path==='ontology.json'||path.startsWith('.github/workflows/')&&path!=='.github/workflows/ci.yml'){
    if(scientific.has(path)){
@@ -1195,7 +1346,11 @@ test('Documentation governance exact successor preserves historical source and r
   assert.equal(gitBlob(readFileSync(join(ROOT,row.path))),activeLanguageBlob(c,row.path)??row.allowed_blob_sha,row.path);
  }
  const oldContract=JSON.parse(spawnSync('git',['show',transition.source_base_sha+':contracts/documentation-reader-dod.json'],{cwd:ROOT,encoding:'utf8'}).stdout),newContract=JSON.parse(read('contracts/documentation-reader-dod.json'));
- for(const [key,value] of Object.entries(oldContract))assert.deepEqual(newContract[key],value,'HISTORICAL_DOCUMENT_CONTRACT_DRIFT:'+key);
+ for(const [key,value] of Object.entries(oldContract)){
+  const expected=key==='limits'?{...value,private_plugin:CLIENT_RELOCATIONS.get(value.private_plugin)??value.private_plugin}:value;
+  assert.deepEqual(newContract[key],expected,'HISTORICAL_DOCUMENT_CONTRACT_DRIFT:'+key);
+ }
+ assert.equal(newContract.limits.private_plugin,CLIENT_RELOCATIONS.get(oldContract.limits.private_plugin));
  const oldTest=spawnSync('git',['show',transition.source_base_sha+':test/documentation-reticulum.test.mjs'],{cwd:ROOT,encoding:'utf8'}).stdout;assert.ok(read('test/documentation-reticulum.test.mjs').startsWith(oldTest),'HISTORICAL_DOCUMENT_ORACLE_LOSS');
  const forged=structuredClone(c);forged.documentation_governance_source_transitions.files[0].allowed_blob_sha='0'.repeat(40);
  assert.ok(validate(forged).includes('DOCUMENTATION_SOURCE_DRIFT:README.md'));
@@ -1672,4 +1827,120 @@ test('F05 class hardening preserves authentic PR129 source transitions and rejec
  for(const row of t.files)assert.equal(auditGit('rev-parse',t.source_base_sha+':'+row.path).trim(),row.previous_active_blob_sha,row.path);
  assert.deepEqual(validate(m),[]);
  for(const edit of [x=>x.external_release='AUTHORIZED',x=>x.files.pop(),x=>x.files.push(x.files[0]),x=>x.files[0].allowed_blob_sha='0'.repeat(40),x=>x.files[0].previous_active_blob_sha='0'.repeat(40),x=>x.source_base_sha='0'.repeat(40),x=>x.files[0].reason='',x=>x.files=null]){const bad=structuredClone(m);edit(bad.deductive_class_source_transitions);assert.ok(validate(bad).some(e=>e.startsWith('CLASS_')));}
+});
+
+// The legacy source assertions above remain live. Counterexamples exercise the
+// new transition itself, including physical bytes and neutral restoration.
+// Physical source lesions must not race handoff/build tests on the shared checkout.
+function withIsolatedEngineeringWorktree(run){
+ const temporary=mkdtempSync(join(tmpdir(),'ikant-engineering-lesion-')),root=join(temporary,'tree');
+ let added=false;
+ try{engineeringGit('worktree','add','--detach',root,engineeringGit('rev-parse','HEAD'));added=true;return run(root);}
+ finally{if(added)engineeringGit('worktree','remove','--force',root);rmSync(temporary,{recursive:true,force:true});}
+}
+test('Engineering source transition rejects altered declaration and physical drift',()=>{
+ const original=load();assert.equal(verifyEngineering(original).size,ENGINEERING_SCOPE.length);
+ assert.equal(resolveEngineering('unchanged-unmapped',undefined),undefined);
+ for(const mutate of [x=>x.engineering_source_transition.files.pop(),x=>x.engineering_source_transition.files[0].after.sha='0'.repeat(40),x=>x.engineering_source_transition.authority=1,x=>x.objects.pop()]){const bad=structuredClone(original);mutate(bad);assert.throws(()=>verifyEngineering(bad));}
+ withIsolatedEngineeringWorktree(root=>{
+  for(const path of ['README.md','package.json',archivedResearchPath('scripts/r11-stress.mjs'),...CLIENT_RELOCATIONS.values()]){
+   const target=join(root,path),bytes=readFileSync(target);
+   try{writeFileSync(target,Buffer.concat([bytes,Buffer.from('\nUNAUTHORIZED_CURRENT_BYTES\n')]));assert.throws(()=>verifyEngineering(loadSourceManifest(root),root),e=>e.message.includes('ENGINEERING_WORKTREE:'+path));}finally{writeFileSync(target,bytes);}
+  }
+  assert.equal(verifyEngineering(loadSourceManifest(root),root).size,ENGINEERING_SCOPE.length);
+ });
+ assert.equal(verifyEngineering().size,ENGINEERING_SCOPE.length);
+});
+
+// Root navigation is checked against the actual tracked tree, not a copied list.
+// A missing or retired root item is a structural counterexample, not human acceptance.
+function verifyRootNavigation(markdown,tracked){
+ const table=markdown.split('## Repository map\n')[1]?.split('\n## ')[0]??'';
+ const rows=[...table.matchAll(/^\| \[`([^`]+)`\]\(\.\.\/([^)]*)\) \|/gm)];
+ const names=rows.map(r=>r[1].replace(/\/$/,''));
+ assert.equal(new Set(names).size,names.length,'ROOT_MAP_DUPLICATE');
+ assert.deepEqual([...names].sort(),[...tracked].sort(),'ROOT_MAP_COVERAGE');
+ for(const row of rows){assert.equal(row[1],row[2],'ROOT_MAP_PATH');assert.ok(existsSync(join(ROOT,row[2])),'ROOT_MAP_MISSING:'+row[2]);}
+}
+test('Developer root map covers the actual Git root and rejects missing or retired objects',()=>{
+ const doc=read('docs/MCP_FIRST_DEVELOPER.md'),tracked=engineeringGit('ls-tree','--name-only','HEAD').split('\n');
+ verifyRootNavigation(doc,tracked);
+ assert.throws(()=>verifyRootNavigation(doc.replace(/^\| \[`src\/`\].*\n/m,''),tracked),/ROOT_MAP_COVERAGE/);
+ assert.throws(()=>verifyRootNavigation(doc.replace('## Verification by purpose','| [`research/`](../research/) | Retired | Stale |\n\n## Verification by purpose'),tracked),/ROOT_MAP_COVERAGE/);
+ assert.throws(()=>verifyRootNavigation(doc.replace('](../src/) ','](../docs/) '),tracked),/ROOT_MAP_PATH/);
+ const pkg=JSON.parse(read('package.json'));
+ assert.match(pkg.scripts.test,/node --test test\/\*\.test\.mjs$/);
+ for(const command of ['test:current','test:history']){
+  const paths=pkg.scripts[command].split(' ').filter(x=>x.endsWith('.test.mjs'));
+  assert.ok(paths.length>0&&paths.every(x=>existsSync(join(ROOT,x))));
+  assert.equal(new Set(paths).size,paths.length);
+ }
+ assert.match(pkg.scripts['test:history'],/test\/repository-simplification-contract\.test\.mjs/);
+});
+
+
+test('Engineering source projection restores exact historical data and rejects physical descriptor drift',()=>withIsolatedEngineeringWorktree(root=>{
+ const p=join(root,MANIFEST),raw=readFileSync(p),compact=JSON.parse(raw);
+ const {engineering_source_transition:successor,...history}=loadSourceManifest(root);
+ assert.deepEqual(history,JSON.parse(engineeringGit('show',ENGINEERING_BASE+':'+MANIFEST)));
+ for(const change of [x=>x.history.commit='0'.repeat(40),x=>x.history.tree='0'.repeat(40),x=>x.history.blob='0'.repeat(40),x=>x.engineering_source_transition.authority=1,x=>x.objects=[]]){
+  const bad=structuredClone(compact);change(bad);
+  try{writeFileSync(p,JSON.stringify(bad));assert.throws(()=>loadSourceManifest(root),/CRI_COMPLETION_SOURCE_PROJECTION/);}finally{writeFileSync(p,raw);}
+ }
+ assert.deepEqual(readFileSync(p),raw);assert.deepEqual(loadSourceManifest(root).engineering_source_transition,successor);
+}));
+
+ test('Engineering source resolver preserves previous pin, rejects forged successor and restores physical bytes',()=>withIsolatedEngineeringWorktree(root=>{
+ const m=loadSourceManifest(root),path='package.json',row=m.engineering_source_transition.files.find(x=>x.path===path),p=join(root,path),bytes=readFileSync(p);
+ assert.equal(resolveEngineeringPin(m,path,row.before.sha,root),row.after.sha);
+ assert.equal(resolveEngineeringPin(m,path,'0'.repeat(40),root),'0'.repeat(40));
+ const bad=structuredClone(m);bad.engineering_source_transition.files.find(x=>x.path===path).after.sha='0'.repeat(40);
+ assert.throws(()=>resolveEngineeringPin(bad,path,row.before.sha,root),/ENGINEERING_PIN_SUCCESSOR/);
+ try{writeFileSync(p,Buffer.concat([bytes,Buffer.from(' ')]));assert.throws(()=>resolveEngineeringPin(m,path,row.before.sha,root),/ENGINEERING_PIN_SUCCESSOR/);}finally{writeFileSync(p,bytes);}
+ assert.equal(resolveEngineeringPin(m,path,row.before.sha,root),row.after.sha);
+ }));
+
+// The landing page measures one explicitly historical tree, avoiding a live
+// byte-count self-reference (README and its source receipts change on commit).
+// Every path belongs to one root group; module groups must partition src/.
+function verifyMeasuredAnatomy(root=ROOT){
+ const git=(...args)=>engineeringGitAt(root,...args);
+ const intro=readFileSync(join(root,'README.md'),'utf8'),guide=readFileSync(join(root,'docs/MCP_FIRST_DEVELOPER.md'),'utf8');
+ const tree=intro.match(/Snapshot tree `([a-f0-9]{40})` \(before this table\); decimal kB/)?.[1];
+ assert.ok(tree&&git('log','--format=%T','HEAD').split('\n').includes(tree),'ANATOMY_SNAPSHOT_ANCESTRY');
+ const files=new Map(git('ls-tree','-r','-l','-z',tree).split('\0').filter(Boolean).map(row=>{
+  const i=row.indexOf('\t'),[mode,type,sha,size]=row.slice(0,i).trim().split(/\s+/);assert.equal(type,'blob');return [row.slice(i+1),Number(size)];
+ }));
+ assert.deepEqual([...files.keys()].sort(),[...engineeringTree('HEAD',root).keys()].sort(),'ANATOMY_TRACKED_PATHS');
+ const sum=paths=>paths.reduce((a,p)=>a+files.get(p),0),kb=n=>(n/1000).toFixed(3);
+ const groups=new Map();for(const path of files.keys()){const key=path.includes('/')?path.split('/')[0]+'/':'Root files';if(!groups.has(key))groups.set(key,[]);groups.get(key).push(path);}
+ const anatomy=intro.split('## Anatomy and size\n')[1]?.split('\n## ')[0]??'';
+ const rows=[...anatomy.matchAll(/^\| (?:\[`([^`]+)`\]\(([^)]+)\)|(Root files)) \| (\d+) \| (\d+\.\d{3}) \|/gm)];
+ assert.equal(rows.length,groups.size,'ANATOMY_ROOT_COVERAGE');
+ const seen=new Set();for(const [,label,link,rootLabel,count,size] of rows){const key=label??rootLabel;assert.ok(groups.has(key)&&!seen.has(key)&&(!label||label===link),'ANATOMY_ROOT_GROUP:'+key);seen.add(key);assert.equal(Number(count),groups.get(key).length,'ANATOMY_ROOT_COUNT:'+key);assert.equal(size,kb(sum(groups.get(key))),'ANATOMY_ROOT_BYTES:'+key);}
+ assert.ok(anatomy.includes(`| **Total** | **${files.size}** | **${kb(sum([...files.keys()]))}** |`),'ANATOMY_ROOT_TOTAL');
+ assert.ok(anatomy.includes(`${kb(files.get('src/core.mjs'))} kB cognitive core`),'ANATOMY_CORE_BYTES');
+ const software=guide.split('## Software anatomy\n')[1]?.split('\n## ')[0]??'';
+ const moduleRows=[...software.matchAll(/^\| [^|]+ \| (`[^|]+) \| (\d+) \| (\d+\.\d{3}) \|/gm)];
+ const modules=new Set();for(const [,names,count,size] of moduleRows){const paths=[...names.matchAll(/`([^`]+)`/g)].map(m=>'src/'+m[1]);assert.equal(paths.length,Number(count),'ANATOMY_MODULE_COUNT');for(const p of paths){assert.ok(files.has(p)&&!modules.has(p),'ANATOMY_MODULE_DUPLICATE_OR_UNKNOWN:'+p);modules.add(p);}assert.equal(size,kb(sum(paths)),'ANATOMY_MODULE_BYTES');}
+ assert.deepEqual([...modules].sort(),[...files.keys()].filter(p=>p.startsWith('src/')).sort(),'ANATOMY_MODULE_COVERAGE');
+ assert.ok(software.includes(`| **Total** | | **${modules.size}** | **${kb(sum([...modules]))}** |`),'ANATOMY_MODULE_TOTAL');
+ const k1=[...files.keys()].filter(p=>/^(?:src|assets|project)\//.test(p)||['ontology.json','package.json','package-lock.json','README.md','docs/COGNITIVE_RESPONSIBILITIES.md','docs/MCP_FIRST_DEVELOPER.md','docs/ROADMAP.md','contracts/documentation-reader-dod.json'].includes(p));
+ assert.ok(software.includes(`${k1.length} source files (${kb(sum(k1))} kB uncompressed) plus two generated manifest/SBOM files`),'ANATOMY_K1_PERIMETER');
+ const handoff=[...SOURCE_FILES,...SETUP_FILES,BRAND_PATH,VERIFIER_PATH];
+ assert.equal(new Set(handoff).size,handoff.length);assert.ok(handoff.every(p=>files.has(p)));
+ assert.ok(software.includes(`${handoff.length} tracked inputs (${kb(sum(handoff))} kB) plus a generated source lock, for ${handoff.length+1} ZIP objects`),'ANATOMY_HANDOFF_PERIMETER');
+ return {files:files.size,bytes:sum([...files.keys()]),modules:modules.size};
+}
+test('Engineering measured anatomy covers the complete pinned tree and distribution boundaries',()=>{
+ const observed=verifyMeasuredAnatomy();assert.ok(observed.files>0&&observed.modules>0&&observed.bytes>0);
+ withIsolatedEngineeringWorktree(root=>{
+  for(const [path,change,error] of [
+   ['README.md',s=>s.replace(/^(\| \[`src\/`\]\(src\/\) \| \d+ \| )\d+\.\d{3}/m,(_,prefix)=>prefix+'99999.999'),/ANATOMY_ROOT_BYTES/],
+   ['README.md',s=>s.replace(/^\| \[`.codex\/`\].*\n/m,''),/ANATOMY_ROOT_COVERAGE/],
+   ['docs/MCP_FIRST_DEVELOPER.md',s=>s.replace('`faculties.mjs`, `decision-control-admission.mjs`','`core.mjs`, `decision-control-admission.mjs`'),/ANATOMY_MODULE_DUPLICATE_OR_UNKNOWN/],
+   ['docs/MCP_FIRST_DEVELOPER.md',s=>s.replace(/\d+ source files \(\d+\.\d{3} kB uncompressed\)/,'999 source files (0.001 kB uncompressed)'),/ANATOMY_K1_PERIMETER/]
+  ]){const file=join(root,path),original=readFileSync(file,'utf8'),mutated=change(original);assert.notEqual(mutated,original);try{writeFileSync(file,mutated);assert.throws(()=>verifyMeasuredAnatomy(root),error);}finally{writeFileSync(file,original);}}
+  assert.deepEqual(verifyMeasuredAnatomy(root),observed);
+ });
 });

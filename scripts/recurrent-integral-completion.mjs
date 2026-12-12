@@ -31,22 +31,52 @@ const FROZEN={
 };
 const git=(...args)=>execFileSync('git',args,{cwd:ROOT,encoding:'utf8'}).trim();
 export const loadCompletion=()=>json(PATH);
+// Historical source data is already retained in authenticated Git. The live
+// manifest holds only its immutable coordinate and the explicit successor delta.
+// This is evidence recovery, never a grant or runtime dependency.
+const SOURCE_MANIFEST='contracts/repository-simplification-decisions.json';
+const SOURCE_HISTORY=Object.freeze({commit:'1ece6d3147c53e83e62b5e3df3d4cb603597f0b6',tree:'37f1477f650a752537df4c1fdebb8176cd6e3971',blob:'cfd1e0cd6776a7f77fd9146ce04a44b982ee6ed4'});
+export function loadSourceManifest(root=ROOT){
+ const compact=JSON.parse(readFileSync(join(root,SOURCE_MANIFEST)));
+ must(compact?.schema==='ikant-source-manifest-projection/3'&&same(keys(compact),['engineering_source_transition','history','schema'])&&same(compact.history,SOURCE_HISTORY),'SOURCE_PROJECTION');
+ const at=(...args)=>execFileSync('git',['--no-replace-objects',...args],{cwd:root,maxBuffer:2**24});
+ must(at('rev-parse',SOURCE_HISTORY.commit+'^{tree}').toString().trim()===SOURCE_HISTORY.tree,'SOURCE_HISTORY_TREE');
+ must(spawnSync('git',['--no-replace-objects','merge-base','--is-ancestor',SOURCE_HISTORY.commit,'HEAD'],{cwd:root}).status===0,'SOURCE_HISTORY_ANCESTRY');
+ const raw=at('show',SOURCE_HISTORY.commit+':'+SOURCE_MANIFEST);
+ must(blob(raw)===SOURCE_HISTORY.blob,'SOURCE_HISTORY_BLOB');
+ const history=JSON.parse(raw);
+ must(!Object.hasOwn(history,'engineering_source_transition')&&compact.engineering_source_transition?.schema==='ikant-engineering-source-transition/1'&&compact.engineering_source_transition.source_base_sha===SOURCE_HISTORY.commit&&compact.engineering_source_transition.source_base_tree===SOURCE_HISTORY.tree&&compact.engineering_source_transition.authority===0&&compact.engineering_source_transition.external_release==='BLOCKED_EXTERNAL','SOURCE_PROJECTION_TRANSITION');
+ return {...history,engineering_source_transition:compact.engineering_source_transition};
+}
+
+// Preserve each caller's independently derived historical pin. Only an exact
+// committed source transition from that pin may advance it.
+export function resolveEngineeringPin(manifest,path,previous,root=ROOT){
+ const rows=manifest.engineering_source_transition.files.filter(row=>row.path===path);
+ must(rows.length<=1,'ENGINEERING_PIN_DUPLICATE');
+ const row=rows[0];if(!row||row.before?.sha!==previous)return previous;
+ const at=(...args)=>execFileSync('git',['--no-replace-objects',...args],{cwd:root,encoding:'utf8'}).trim();
+ must(at('rev-parse',SOURCE_HISTORY.commit+':'+path)===previous,'ENGINEERING_PIN_PREDECESSOR');
+ must(row.after?.mode==='100644'&&at('rev-parse','HEAD:'+path)===row.after.sha&&blob(readFileSync(join(root,path)))===row.after.sha,'ENGINEERING_PIN_SUCCESSOR');
+ return row.after.sha;
+}
 function activeCompletionPin(path,value){
- const t=json('contracts/repository-simplification-decisions.json').documentation_navigation_source_transitions;
+ const manifest=loadSourceManifest();
+ const t=manifest.documentation_navigation_source_transitions;
  const row=t.files.find(x=>x.path===path);
  if(!row)return value;
  must(t.source_base_sha==='9e82609f8c7a60e8e5712415169b9a57914ebd6a'&&t.external_release==='BLOCKED_EXTERNAL'&&row.previous_active_blob_sha===value&&git('rev-parse',t.source_base_sha+':'+path)===value,'HISTORICAL_PIN_'+path);
- const latest=json('contracts/repository-simplification-decisions.json').runtime_consolidation_source_transitions;
+ const latest=manifest.runtime_consolidation_source_transitions;
  const successor=latest?.files.find(x=>x.path===path);
  let active=row.allowed_blob_sha;
  if(successor){must(latest.source_base_sha==='395c4a807e15a895cc16ed2b5cd49356bb06d528'&&latest.external_release==='BLOCKED_EXTERNAL'&&successor.previous_active_blob_sha===row.allowed_blob_sha&&git('rev-parse',latest.source_base_sha+':'+path)===row.allowed_blob_sha,'RUNTIME_SUCCESSOR_'+path);active=successor.allowed_blob_sha;}
- const q=json('contracts/repository-simplification-decisions.json').durable_export_source_transitions;const next=q?.files.find(x=>x.path===path);
+ const q=manifest.durable_export_source_transitions;const next=q?.files.find(x=>x.path===path);
  if(next){must(q.source_base_sha==='eb5c64a4317c0e8f5d89cd960f5813a5e3633bd7'&&q.external_release==='BLOCKED_EXTERNAL'&&next.previous_active_blob_sha===active&&git('rev-parse',q.source_base_sha+':'+path)===active,'CURRENT_SUCCESSOR_'+path);active=next.allowed_blob_sha;}
- const qualified=json('contracts/repository-simplification-decisions.json').qualified_cognitive_value_source_transitions;const current=qualified?.files.find(x=>x.path===path);
+ const qualified=manifest.qualified_cognitive_value_source_transitions;const current=qualified?.files.find(x=>x.path===path);
  if(current){must(qualified.source_base_sha==='2299a055d64be5c975485f67874cad0281b415ef'&&qualified.external_release==='BLOCKED_EXTERNAL'&&current.previous_active_blob_sha===active&&git('rev-parse',qualified.source_base_sha+':'+path)===active,'QUALIFIED_SUCCESSOR_'+path);active=current.allowed_blob_sha;}
- const self=json('contracts/repository-simplification-decisions.json').experimental_self_source_transitions;const newest=self?.files.find(x=>x.path===path);
+ const self=manifest.experimental_self_source_transitions;const newest=self?.files.find(x=>x.path===path);
  if(newest){must(self.source_base_sha==='e615f0f276755a0283d3a08364c299d88697d945'&&self.external_release==='BLOCKED_EXTERNAL'&&newest.previous_active_blob_sha===active&&git('rev-parse',self.source_base_sha+':'+path)===active,'EXPERIMENTAL_SELF_SUCCESSOR_'+path);active=newest.allowed_blob_sha;}
- const method=json('contracts/repository-simplification-decisions.json').method_effect_source_transitions;const effect=method?.files.find(x=>x.path===path);
+ const method=manifest.method_effect_source_transitions;const effect=method?.files.find(x=>x.path===path);
  if(effect){must(method.source_base_sha==='a4220342d9d841fa7c08e45fa7521c7a49772e0d'&&method.external_release==='BLOCKED_EXTERNAL'&&effect.previous_active_blob_sha===active&&git('rev-parse',method.source_base_sha+':'+path)===active,'METHOD_SUCCESSOR_'+path);active=effect.allowed_blob_sha;}
  return active;
 }

@@ -10,15 +10,26 @@ This is a **local** software smoke test, not ChatGPT installation and not proof 
 2. **Software:** one `cognitiveTurn`, `StateVault` writer, optional replaceable provider, local self-issued receipts, multiple adapters.
 3. **Repository:** source, executable tests, 17 declared Gold responsibilities, documentation and history. A passed test is neither a public MCP deployment nor a ChatGPT connection.
 
+## Maintain the AS-IS
+
+For a single maintainer using CORA, practical value includes understanding a change, locating the owner, reproducing a counterexample and recovering the previous source. These are engineering goals, not an independently measured onboarding or scientific benefit. Use the existing software before adding mechanisms.
+
+| Need today | Use | Boundary |
+| --- | --- | --- |
+| Inspect a governed answer or revision | Local demo or Session Chat; cognitive responsibility map | A receipt verifies a software event, not world truth. |
+| Run the software distribution | K1 runtime package; demo, Session Chat, MCP or local HTTP as authorized | The current K1 inventory includes the V6 and K4 comparator modules; it is not a maintenance checkout. `npm test` rejects an absent suite. Other maintenance commands may lack their inputs. |
+| Use ChatGPT | Separate Project handoff or configured MCP client | Installed Host, OAuth, deployment and real client acceptance require external evidence. |
+| Change a feature | Authentic Git checkout, affected owner, current and negative tests | Keep full voting checks for acceptance. Do not equate an isolated green result with all-green CI. |
+| Reproduce historical evidence | Historical tests, archived sources and original Git ancestors | A successful historical replay is not current product admission. |
+
+**Stop rule:** preserve useful, sufficiently qualified behavior. Acknowledge tolerable limitations and record optional refinements as future work; do not silently retire existing requirements. Fix actual regressions, authority or state violations, false assurance and unmet necessary gates before acceptance. For ordinary maintenance start with the affected native oracle; expand coverage when a consumer or counterexample requires it. Scientific superiority, real Host acceptance and release are separate decisions. The canonical roadmap remains binding; this guide is not a new approval or policy.
+
 ## Reproduce one verified turn
 
 Requires Node.js **22.13+** (CI/source pin: [`.node-version`](../.node-version), Node 22.22.0), npm and an authorized complete repository checkout. **Do not commit credentials**.
 
 ```sh
 npm ci
-node --test test/mcp-release-gate.test.mjs
-npm run atlas:check
-node scripts/mcp-release-audit.mjs --check
 npm run demo
 ```
 
@@ -30,6 +41,115 @@ The MCP stdio transport is started via `npm run mcp`. It reads JSON-RPC lines on
 
 The `reader_html` field is **optional operator opt-in** using `IKANT_SESSION_READER_HTML=1 node src/session-chat.mjs`; it is not installed in ChatGPT. The ordinary result includes an accepted answer and local receipt. `ESITO | A | B | PROVA | EDGE | NEXT` are a presentation contract; `A` must not be populated from an unverified Host guess.
 
+## Repository map
+
+The root separates the running product from the workshop that maintains and qualifies it. Open only the relevant owner; the size of the test or contract inventory does not imply a second runtime. Each row explains why the object remains and what to do with it. The list describes tracked root items, not ignored local state or the Git database.
+
+| Root item | Why it exists | How to use it |
+| --- | --- | --- |
+| [`src/`](../src/) | The single cognitive software and access adapters; includes research comparators currently packaged by K1 | Start with the owner map below; run the affected native oracle. |
+| [`ontology.json`](../ontology.json) | Functional constitution and authority boundaries | Read before changing cognition, state or permission; do not treat it as an approval. |
+| [`project/`](../project/) | ChatGPT Project instructions, installation and presentation | Follow INSTALL_SESSION_CHAT; verify actual Host installation separately. |
+| [`assets/`](../assets/) | Branding, presentation/export resources and optional client package inputs | The two [plugin inputs](../assets/ikant-cognitive-gateway/) are not a second core; the preparer generates the distribution layout. |
+| [`contracts/`](../contracts/) | Current and historical machine-readable engineering obligations | Read the affected contract and its native consumer; canonical roadmap owns current development order. |
+| [`docs/`](../docs/) | Human reference, generated views and runbooks | Start with INDEX and this guide, not every specialist dossier. |
+| [`scripts/`](../scripts/) | Build, audit, recovery, scientific and mutation tools | Run only the purpose-specific command from a complete checkout. |
+| [`test/`](../test/) | Native positive and negative oracles, including historical replay and experimental fixtures | Start with an affected test; full suite remains a gate. |
+| [`checks/`](../checks/) | Specialist independent corpora and controls with existing path consumers | Follow the named study or CI step; separate from the default test glob. |
+| [`archive/`](../archive/) | Scientific memory and superseded contracts/tools, some needed by historical replay | Use archived documents and exact Git ancestry; not ordinary cognitive input. [Research memory](../archive/research/README.md) is a historical report recovered from PR131; named external archive originals remain unverified. |
+| [`.github/`](../.github/) | GitHub Actions workflow definitions | Use the matching workflow file and actual Actions results. |
+| [`.codex/`](../.codex/) | Optional coding-agent WorkOS MCP configuration | Only the authorized agent/identity setup uses it; no implicit grant. |
+| [`README.md`](../README.md) | Human landing page | Start here; select product use, maintenance or evidence. |
+| [`AGENTS.md`](../AGENTS.md) | Raccordo con CORA: agent governance and reconciliation | Before editing, pin BASE/HEAD, derive obligations and replay evidence. |
+| [`package.json`](../package.json) | Node entry points and maintenance commands | Use npm run to choose a command; runtime archives do not include every maintenance input. |
+| [`package-lock.json`](../package-lock.json) | Reproducible dependency resolution | Use npm ci in the matching authorized checkout. |
+| [`.node-version`](../.node-version) | Runner version pin | Match the CI version before qualifying a successor. |
+| [`render.yaml`](../render.yaml) | Conditional hosting blueprint | Read the sealed staging runbook; this file is not a deployment authorization. |
+| [`.gitignore`](../.gitignore) | Excludes local state, credentials and generated output from Git | Keep secrets and temporary artifacts outside commits. |
+
+## Verification by purpose
+
+| Purpose | Command | Boundary |
+| --- | --- | --- |
+| First local smoke | `npm run demo` | Not a deployment or external evaluation. |
+| Selected current runtime | `npm run test:current` | A scoped fast feedback suite; not complete coverage. |
+| Historical source and research replay | `npm run test:history` | Authentic Git ancestry and the declared history inputs. |
+| Full native gate | `npm test` | Complete checkout; all default native tests remain required. |
+| Physical falsification | `npm run falsify` | Complete checkout; inspect the named negative oracles. |
+| Reference and release integrity | `npm run atlas:check`, `node --test test/mcp-release-gate.test.mjs`, `node scripts/mcp-release-audit.mjs --check` | Source and local runtime evidence, not release authority. |
+
+Historical experiments and the pinned pre-PR65 migration aid are in [`archive/legacy/research/`](../archive/legacy/research/); the current test glob still executes their retained oracles. Do not run that migration aid on current main. Archived documents may cite original Git paths. The composition models now live in `test/fixtures/compositional-epistemic/`; historical paths remain in Git evidence, not in the active root. The historical source manifest is recovered from its exact pinned Git blob, not copied into a second active register. Missing history fails closed; ordinary runtime does not read it. The current and history commands are subsets, not independent votes and not substitutes for the full gate. Run the affected tests first, then the full required checks before review.
+
+## Raccordo con CORA
+
+CORA is the complementary development method used with iKant, not a second cognitive runtime. The [separate CORA repository](https://github.com/Luke883i/cora) owns its method and optional CLI; [AGENTS.md](../AGENTS.md) owns the local adoption contract. The canonical roadmap and target-native tests remain iKant's authorities. An agent can help a single non-specialist maintainer navigate this bridge without having to reconstruct every historical experiment.
+
+1. State the observable product outcome and what must never change. Read the actual target BASE, HEAD, CI and affected owner; derive the necessary AND obligations backwards.
+2. Select a reversible slice. Record positive and negative tests, effects, surviving counterexamples and rollback. Run only on an authorized runner; distinguish local source, target execution and external evidence.
+3. Reconcile the existing roadmap packet and source census, read back the real commit, and report ESITO / A / B / PROVA / EDGE / NEXT. A chat instruction does not install CORA-ENGINE or prove execution. The optional CLI must be pinned and actually run before claiming its receipt.
+4. Stop at sufficient engineering adequacy: maintain useful AS-IS, explain limits and optional refinements, correct actual regressions. Independent review, merge, release and operator consent remain separate.
+
+## Which contract has authority?
+
+Read only the affected obligation before editing. A JSON filename or historical label does not make the entire document a runtime policy.
+
+| Question | Existing authority or evidence |
+| --- | --- |
+| What must iKant preserve? | [Ontology](../ontology.json): functional responsibilities, one writer, opt-in persistence, no autonomous authority |
+| What may an ordinary turn or recovery do? | [Transaction recovery](../contracts/session-transaction-recovery.json), [decision control](../contracts/decision-control-admission.json), and their native consumers; guarded control remains shadow by default |
+| What is the current development plan? | [Canonical roadmap](../contracts/canonical-roadmap.json): the sole plan, not an operator grant |
+| What establishes current source or historical continuity? | [Source transition manifest](../contracts/repository-simplification-decisions.json) and [reader contract](../contracts/documentation-reader-dod.json): independently fixed predecessors, declared successors, local tests and open external conditions |
+| Which claims remain experiments? | [Scientific validation](../contracts/scientific-validation.json), [same-model comparison](../contracts/v6-same-model-dod.json), and [research backlog](../archive/research/README.md#reopening-rules): not operating authority or product admission |
+
+Mixed contracts can contain a present invariant and historical measurements. Preserve both, but do not infer a live obligation or a new permission from a historical result. The cognitive diary is a product responsibility with its own consent boundary; it is not the research backlog.
+
+## Continuous integration
+
+The **minimum local entry point**, not a substitute for the voting suite, is `npm run test:current`. Run `npm test` and `npm run falsify` before proposing a change; `npm run test:history` explicitly replays archived witnesses. Build/receipt, deployment and external acceptance remain separate. Use the actual workflow files as execution authority; this table is their role-based navigation, not a second CI configuration.
+
+| Workflow | When it runs | Why it exists / what to inspect |
+| --- | --- | --- |
+| [`ci.yml`](../.github/workflows/ci.yml) | Push + PR | Main voting native suite, roadmap reconciliation, scientific/historical mutants and official SDK; start here for the first failing oracle. |
+| [`product-delivery.yml`](../.github/workflows/product-delivery.yml) | Push + PR | Delivery-specific native AND and physical falsification; not deployment approval. |
+| [`k1-provenance.yml`](../.github/workflows/k1-provenance.yml) | Push + PR | Deterministic build, denials, OIDC signed artifact and independent downloaded verification. |
+| [`session-handoff.yml`](../.github/workflows/session-handoff.yml) | Selected branch pushes, schedule, manual | Offline ZIP build and received artifact verification; actual Host setup is separate. |
+| [`k3-s0-operator-probe.yml`](../.github/workflows/k3-s0-operator-probe.yml) | Manual | Sealed HTTP staging probe; operator-only readiness, no deployment grant. |
+| [`central-cognition.yml`](../.github/workflows/central-cognition.yml) | PR | Native central cognition, duty contrasts and physical lesions; inspect answer changes and witnesses. |
+| [`cognitive-relevance.yml`](../.github/workflows/cognitive-relevance.yml) | PR | Paired decision, memory and revision studies; inspect oracle, shard aggregate and uncertainty. |
+| [`cognitive-utility.yml`](../.github/workflows/cognitive-utility.yml) | PR | Frozen native paired utility and physical falsification; not independent benefit. |
+| [`dialogue-composition-adoption.yml`](../.github/workflows/dialogue-composition-adoption.yml) | PR | Exact predecessor dialogue adoption and answer contrasts; historical bytes matter. |
+| [`dialogue-knowledge.yml`](../.github/workflows/dialogue-knowledge.yml) | PR | Dialogue knowledge assurance and diagnostic witness; inspect knowledge effects. |
+| [`functional-access.yml`](../.github/workflows/functional-access.yml) | PR | Paired local access, actual offline ZIP, authority and historical contracts. |
+| [`knowledge-triangle.yml`](../.github/workflows/knowledge-triangle.yml) | PR | Reciprocal knowledge trajectories, native provenance, finite campaigns and physical lesions. |
+| [`memory-ranking.yml`](../.github/workflows/memory-ranking.yml) | PR | Ranking, membership and ablation boundaries against the pinned predecessor. |
+| [`proposition-composition.yml`](../.github/workflows/proposition-composition.yml) | PR | Frozen proposition composition and runtime/source mutations. |
+| [`recurrent-integral.yml`](../.github/workflows/recurrent-integral.yml) | PR | Recurrent reflection, counterfactual revision, exact successor and historical handoff. |
+| [`surface-unification.yml`](../.github/workflows/surface-unification.yml) | PR | Shared local command, K2 parity, offline ZIP and source/authority boundaries. |
+| [`response-assurance-mutations.yml`](../.github/workflows/response-assurance-mutations.yml) | Path-filtered PR, manual | Response, transaction, semantic, coordination and qualification mutants; read-only diagnostics distinguish failure from proof. |
+| [`compositional-epistemic.yml`](../.github/workflows/compositional-epistemic.yml) | PR | Bounded composition models and physical counterexamples. |
+| [`scientific-validation.yml`](../.github/workflows/scientific-validation.yml) | Path-filtered PR, manual | Protocol oracles, sharded semantic mutation executions, aggregated evidence; synthetic coverage is not general superiority. |
+
+**How to read Actions:** open the PR Checks tab, confirm the exact HEAD SHA and event, then read the failing voting step and its diagnostic witness. A skipped diagnostic is not a passed voting test. Use the existing local command from the YAML to reproduce that counterexample before changing code. Do not retry an identical failure without a new hypothesis.
+
+**Economy, not cosmetic grouping.** The current checkout contains 19 workflow definitions, including [compositional epistemic assurance](../.github/workflows/compositional-epistemic.yml). Keep the voting identities, permissions, triggers, dependencies, artifacts and failure diagnostics unless equivalence and required-check compatibility are demonstrated. Earlier grouping and census-deduplication attempts were rejected by source-transition checks; no workflow is certified redundant.
+
+## Software anatomy
+
+The measured tree in [Anatomy and size](../README.md#anatomy-and-size) contains 21 modules. These disjoint engineering groups classify source ownership, not independent minds or measured execution costs. Each module is listed once; the same module may serve several responsibilities.
+
+| Module family | Modules in `src/` | Files | Size (kB) | Responsibility |
+| --- | --- | ---: | ---: | --- |
+| Cognition and policy | `core.mjs`, `faculties.mjs`, `decision-control-admission.mjs`, `focus-trust-policy.mjs`, `cognitive-backlog.mjs` | 5 | 280.841 | Admission, reasoning, bounded revision and evidence controls. |
+| State and transactions | `store.mjs`, `governed-session.mjs`, `witness-fence.mjs` | 3 | 36.830 | Authorized writer, replay, consent, optional witnesses. |
+| Session and presentation | `session-chat.mjs`, `session-bootstrap.mjs`, `oneshell.mjs`, `oneshell-visual.mjs`, `shared-ux-projection.mjs` | 5 | 82.878 | Local session, verified source acquisition, six-slot projection and parity. |
+| Transport and identity | `server.mjs`, `m2-loopback.mjs`, `m2-identity.mjs`, `m2-workos-identity.mjs`, `render-ingress.mjs`, `k3-release-candidate.mjs` | 6 | 66.189 | Legacy and modern transport, authentication and release boundaries. |
+| Language and comparison | `openai-responses.mjs`, `paired-llm.mjs` | 2 | 18.183 | Optional language provider and local research comparator; not a second cognitive core. |
+| **Total** | | **21** | **484.921** | Tracked software, not a deployment. |
+
+**Distribution is a different perimeter.** At the README snapshot, [K1 builder](../scripts/k1-build.mjs) selects 38 source files (809.589 kB uncompressed) plus two generated manifest/SBOM files. The [Project handoff builder](../scripts/build-session-handoff.mjs) selects 27 tracked inputs (729.565 kB) plus a generated source lock, for 28 ZIP objects; the Atlas is separate. The two inventories overlap. Neither is the complete maintenance checkout. These source measurements exclude archive headers and compression; regenerate the respective builds for exact-HEAD artifact sizes. A package does not prove installation, deployment, independent utility or permission.
+
+The product is the governed answer and permitted revision experienced by the user; the core and its adapters realize that behavior. Research comparators and assurance fixtures are not additional product capabilities.
+
 ## What to change and who owns it
 
 | Task | Owner source | Regression oracle | Required anti-example |
@@ -39,7 +159,7 @@ The `reader_html` field is **optional operator opt-in** using `IKANT_SESSION_REA
 | JSONL endpoint | `src/session-chat.mjs` | `test/w4-reader-provenance.test.mjs` | untrusted client cannot enable opt-in |
 | Legacy 11-tool MCP | `src/server.mjs` | `test/mcp-release-gate.test.mjs` | public bind, false approval rejected |
 | Modern M2 one-tool boundary | `src/m2-loopback.mjs`, `src/m2-identity.mjs`, `src/render-ingress.mjs` | `test/m2-loopback.test.mjs`, `test/render-oauth-resource.test.mjs` | forged bearer, wrong audience or extra tool rejected |
-| Private plugin + shared six-slot parity | `integrations/ikant-cognitive-gateway/`, `src/shared-ux-projection.mjs` | `test/k4-plugin-project-shared-ux.test.mjs`, `test/prepare-ikant-plugin.test.mjs` | replay/forged A cannot create a second answer or installation claim |
+| Private plugin + shared six-slot parity | `assets/ikant-cognitive-gateway/`, `src/shared-ux-projection.mjs` | `test/k4-plugin-project-shared-ux.test.mjs`, `test/prepare-ikant-plugin.test.mjs` | replay/forged A cannot create a second answer or installation claim |
 | Six-slot presentation | `src/oneshell.mjs`, `src/oneshell-visual.mjs` | `test/w3-cross-boundary-projection.test.mjs` | fake A/forged frame rejected |
 | Generated Gold Atlas | `src/core.mjs#atlasText` + `docs/REFERENCE_GOLD_ATLAS.md` | `npm run atlas:check` | missing/duplicated marker rejected |
 | Documentation landing | `README.md`, `docs/INDEX.md` | `test/readme-reticular.test.mjs` | stale or broken link rejected |

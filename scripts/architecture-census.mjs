@@ -21,7 +21,7 @@ const sha256=x=>createHash('sha256').update(x).digest('hex');
 const uniqueSorted=a=>[...new Set(a)].sort();
 const isText=path=>/\.(?:mjs|js|json|md|yml|yaml|toml|py|sh|txt|html|css|svg)$/.test(path)||['README.md','ontology.json','.gitignore','.node-version'].includes(path);
 const isHistorical=path=>path.startsWith('contracts/')||path.startsWith('docs/')||path.startsWith('checks/')||path.startsWith('test/');
-const isExternalBoundary=path=>path.startsWith('src/')||path.startsWith('project/')||path.startsWith('integrations/')||path.startsWith('.github/')||['render.yaml','package.json','package-lock.json'].includes(path);
+const isExternalBoundary=path=>path.startsWith('src/')||path.startsWith('project/')||path.startsWith('assets/ikant-cognitive-gateway/')||path.startsWith('.github/')||['render.yaml','package.json','package-lock.json'].includes(path);
 const family=path=>path.split('/')[0];
 const capturedPhase=path=>{PHASE.lastIndex=0;return uniqueSorted([...basename(path,extname(path)).matchAll(PHASE)].map(x=>x[0].toLowerCase()));};
 

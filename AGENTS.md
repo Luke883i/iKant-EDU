@@ -1,6 +1,12 @@
-# Agent and CORA development governance
+# Raccordo con CORA — Agent and CORA development governance
 
 This is a repository instruction for coding agents and session-chat hosts proposing development roadmaps. It is not a second roadmap, a runtime policy, or a grant of permissions. The only versioned benchmark is [contracts/canonical-roadmap.json](contracts/canonical-roadmap.json), with its [generated view](docs/ROADMAP.md). It can be challenged and amended through evidence and an authorized PR; neither a chat nor a prior repository assertion is infallible.
+
+## Start with the change, not the research history
+
+For an ordinary maintenance task, start with the [developer guide](docs/MCP_FIRST_DEVELOPER.md), identify the affected responsibility in [the cognitive architecture](docs/COGNITIVE_RESPONSIBILITIES.md), and find its native positive and negative tests. Current constitutional and runtime obligations are distinct from source-bound historical proof and unqualified research. The [research memory](archive/research/README.md) and [frozen obligations](archive/research/README.md#reopening-rules) are navigation, not a second authority. Do not consult a historical dossier unless an affected consumer or proof needs it. `archive/` may consume current software; the reverse direction requires a demonstrated protected obligation. Full historical source checks still require the archive and authentic Git. The compact [scientific memory](archive/research/README.md) is a non-authoritative snapshot. Never infer that a runtime-only distribution is sufficient to maintain the repository.
+
+The following reconciliation rules remain mandatory for changed candidates and proposed roadmaps. Use plain-language descriptions before compatibility IDs when explaining a change to a reader. A public release, connected client, independent utility and local source verification are separate outcomes.
 
 ## Mandatory bidirectional reconciliation
 
@@ -11,7 +17,7 @@ This is a repository instruction for coding agents and session-chat hosts propos
 5. In session-chat report the benchmark and exact observed SHA, gaps both ways, dispositions, current local next and separate global next, and any NOT_RUN / BLOCKED_EXTERNAL; carry new evidence back into an authorized repository proposal. Keep conflicting proposals visible and seek owner review. The checker cannot observe private chat or deliver the relay; relay remains REQUIRED_NOT_ATTESTED. CI verifies the committed packet, not its author or actual chat behavior. Do not say an arbitrary agent is technically bound unless its host enforces this instruction.
 6. Apply CORA-METHOD: reverse AND-DoD, smallest reversible slice, target-owned positive/negative oracles, physical falsification, consumer checks, rollback, new-HEAD replay and replan on no progress. CORA-ENGINE only on an authorized pinned runner; otherwise NOT_RUN. No automatic external acceptance, consent, merge, deployment, product state or new runtime authority. External gates remain AND and human/service-owner decisions.
 
-Current operational priority is derived only by `operationalNext()` from `roadmap_alignment.convergence.active_route` in the canonical source. Use stable F00-F08 phase IDs and Fxx.yy subphase IDs; `liveNext()` and older local orders are historical acceptance evidence, not alternative operational selectors. Report the active F phase and separate global gate. F04 has a source-bound merged witness; F05 is the next scoped development phase. Do not close F05 before its inherited AND obligations and native evidence qualify. The generated view is the product's read-only route, not a second plan. Independent safe preparation can proceed without claiming blocked gates are closed. All phases retain their own oracles and acceptance boundaries.
+Current operational priority is derived only by `operationalNext()` from `roadmap_alignment.convergence.active_route` in the canonical source. The v2 engineering route selects maintenance work; F00-F08, Fxx.yy, K0-K5, `liveNext()` and older local orders preserve historical evidence and independent acceptance gates, not competing priorities. Do not close F05/F06 or any K gate without inherited AND obligations and native or independent evidence. The generated view is read-only. Report the operational priority and separate global gate. No fixed PR count or authority follows from selection.
 
 ## Convergence trace — mandatory for every PR and changed candidate
 

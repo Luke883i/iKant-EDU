@@ -96,5 +96,5 @@ test('CORA ITERATION RED: every slice re-falsifies all AND leaves and follows ne
 });
 
 test('F04 keeps the inherited global AND and one generated active roadmap',()=>{
- const c=load();assert.equal(c.refactor_hypothesis.global_leaf_ids.length,24);assert.equal(c.roadmap_alignment.convergence.active_route.phases.length,9);assert.match(renderCanonicalRoadmap(c),/Fase operativa corrente:.*F05/);assert.match(renderCanonicalRoadmap(c),/Gate globale indipendente:.*K1.REVIEW/);
+ const c=load();assert.equal(c.refactor_hypothesis.global_leaf_ids.length,24);assert.equal(c.roadmap_alignment.convergence.active_route.phases.length,9);assert.match(renderCanonicalRoadmap(c),/Fase operativa corrente:.*ENGINEERING/);assert.match(renderCanonicalRoadmap(c),/Gate globale indipendente:.*K1.REVIEW/);
 });
