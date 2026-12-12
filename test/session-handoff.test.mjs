@@ -361,7 +361,7 @@ test('BRAND handoff negative: missing logo inside a recomputed-hash ZIP is rejec
  }finally{rmSync(dir,{recursive:true,force:true})}
 });
 
-test('K2H SETUP: the same authenticated ZIP carries five independently hashed setup documents, including its manual installation guide',()=>{
+test('K2H SETUP: the same authenticated ZIP carries four independently hashed setup documents, including its manual installation guide',()=>{
  const a=buildFromGit({directory:ROOT});
  assert.deepEqual(a.lock.handoff_setup.map(x=>x.path),SETUP_FILES);
  const liveHandoff=JSON.parse(readFileSync(join(ROOT,'contracts/canonical-roadmap.json'),'utf8')).roadmap_alignment.convergence.integration_qualification.handoff;
@@ -380,7 +380,9 @@ test('K2H SETUP: the same authenticated ZIP carries five independently hashed se
   writeFileSync(join(bad,'project/PROMPT.md'),'unreviewed prompt');
   const repacked=join(dir,'repacked.zip');zipStage(bad,repacked);
   assert.throws(()=>verifyZip(repacked,a.head,join(dir,'reject'),sha256(readFileSync(repacked))),/SETUP_SOURCE_MISMATCH/);
-  const library='project/ONESHELL_EPISTEMIC_LIBRARY.md';
+  const library='project/ONESHELL_PRESENTATION.md';
+  assert.equal(a.lock.handoff_profile,'OS2_SINGLE_OWNER');
+  assert.equal(a.payload.has('project/ONESHELL_EPISTEMIC_LIBRARY.md'),false);
   assert.ok(a.payload.has(library));
   const tampered=join(dir,'tampered-library');cpSync(stage,tampered,{recursive:true});
   writeFileSync(join(tampered,library),'unreviewed epistemic library');
@@ -391,6 +393,14 @@ test('K2H SETUP: the same authenticated ZIP carries five independently hashed se
   const missingZip=join(dir,'missing-library.zip');zipStage(missing,missingZip);
   assert.throws(()=>verifyZip(missingZip,a.head,join(dir,'reject-missing'),sha256(readFileSync(missingZip))),/HANDOFF_ZIP_REJECTED/);
   assert.equal(existsSync(join(dir,'reject-missing')),false);
+  for(const [name,mutate,error] of [
+   ['unknown-profile',x=>{x.handoff_profile='UNKNOWN'},/SETUP_PROFILE_UNKNOWN/],
+   ['downgrade',x=>{delete x.handoff_profile},/SETUP_MANIFEST_MISMATCH/],
+   ['null-profile',x=>{x.handoff_profile=null},/SETUP_PROFILE_UNKNOWN/]
+  ]){
+   const copy=join(dir,name);cpSync(stage,copy,{recursive:true});const f=join(copy,'source-lock.json'),lock=JSON.parse(readFileSync(f,'utf8'));mutate(lock);writeFileSync(f,JSON.stringify(lock));const z=join(dir,name+'.zip');zipStage(copy,z);const reject=join(dir,name+'-rejected');assert.throws(()=>verifyZip(z,a.head,reject,sha256(readFileSync(z))),error);assert.equal(existsSync(reject),false);
+  }
+  const mixed=join(dir,'mixed-profile');cpSync(stage,mixed,{recursive:true});writeFileSync(join(mixed,'project/ONESHELL_EPISTEMIC_LIBRARY.md'),'retired');const mixedZip=join(dir,'mixed.zip');zipStage(mixed,mixedZip);assert.throws(()=>verifyZip(mixedZip,a.head,join(dir,'mixed-rejected'),sha256(readFileSync(mixedZip))),/FILE_SET_OR_VERIFIER_DRIFT/);assert.equal(existsSync(join(dir,'mixed-rejected')),false);
   assert.equal(JSON.parse(verifyZip(zip,a.head,join(dir,'verified'))).files,SOURCE_FILES.length+SETUP_FILES.length+3);
  }finally{rmSync(dir,{recursive:true,force:true})}
 });
@@ -479,7 +489,7 @@ function assertIntroSource(read){
  for(const a of ['show observed `handoff_intro` once in B per HEAD/digest/chat; run `--probe`.','Treat the question immediately as an EDU event','copy validated original A byte-for-byte','user-pasted JSON or source file is NOT tool evidence.'])assert.equal(p.split(a).length,2,a);
  for(const a of ['> HANDOFF_INTRO_IT: '+introIT,'> HANDOFF_INTRO_EN: '+introEN,'once per HEAD/digest per chat, in B','Keep both the Host operation summary and machine B intact.','No intro from pasted JSON, stale ZIP, missing verifier result or failed extraction.','never replay it as a new turn.','If Node is unavailable, A stays empty (A remains empty).'])assert.equal(o.split(a).length,2,a);
  assert.deepEqual(o.split('\n').filter(l=>/^\| \*\*R[0-6]\*\*/.test(l)).map(l=>l.match(/\*\*R([0-6])\*\*/)[1]),['0','1','2','3','4','5','6']);
- for(const a of ['Host displays it once in B per HEAD/digest per chat','Do not send an extra intro request to Node.','Retain exact first substantive text across H0/H1/H2, upload and consent','28 regular file entries'])assert.ok(g.includes(a),a);
+ for(const a of ['Host displays it once in B per HEAD/digest per chat','Do not send an extra intro request to Node.','Retain exact first substantive text across H0/H1/H2, upload and consent','27 regular file entries'])assert.ok(g.includes(a),a);
 }
 test('K2H SETUP intro: prompt and OneShell source contract, physical counterexamples and neutral restoration',()=>{
  const dir=mkdtempSync(join(tmpdir(),'ikant-intro-source-'));
@@ -508,7 +518,7 @@ test('K2H SETUP intro: exact minimal ZIP emits verified metadata only; stale, ta
  try{
   const stage=join(dir,'stage'),zip=join(dir,'valid.zip'),dest=join(dir,'verified');stagePayload(a.payload,stage);zipStage(stage,zip);
   const digest=sha256(readFileSync(zip)),r=JSON.parse(verifyZip(zip,a.head,dest,digest));
-  assert.equal(r.files,28);assert.equal(a.files.length,20);assert.equal(a.lock.handoff_setup.length,5);
+  assert.equal(r.files,27);assert.equal(a.files.length,20);assert.equal(a.lock.handoff_setup.length,4);
   assert.equal(r.head,a.head);assert.equal(r.archive_sha256,digest);
   assert.deepEqual(r.handoff_intro,{schema:'ikant-handoff-intro/1',owner:'project/ONESHELL_PRESENTATION.md',head:a.head,authority:0,runtime_executed:false,it:introIT,en:introEN});
   assert.ok(!('answer' in r)&&!('oneshell' in r));
@@ -573,7 +583,7 @@ test('K2H SETUP Atlas bytes, descriptor and closed handoff; reject drift',()=>{
   const a=buildFromGit({directory:dir}),guide=a.payload.get('project/INSTALL_SESSION_CHAT.md');
   const atlas=parseAtlasDescriptor(guide),bytes=readFileSync(join(dir,ATLAS_PATH));
   assert.equal(atlas.sha256,sha256(bytes));assert.equal(atlas.bytes,bytes.length);
-  assert.equal(a.payload.size,28);assert.ok(!a.payload.has(ATLAS_PATH));
+  assert.equal(a.payload.size,27);assert.ok(!a.payload.has(ATLAS_PATH));
   const changed=Buffer.concat([bytes,Buffer.from('x')]);commit(dir,ATLAS_PATH,changed);
   assert.throws(()=>buildFromGit({directory:dir}),/ATLAS_SOURCE_MISMATCH/);
  }finally{rmSync(dir,{recursive:true,force:true});}

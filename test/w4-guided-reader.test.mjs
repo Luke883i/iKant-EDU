@@ -10,7 +10,7 @@ import {hostMethodOnlyFrame,projectOneShellVisual,projectHostObservedVisual,
 const sha=s=>createHash('sha256').update(s).digest('hex');
 const esc=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
  .replaceAll('"','&quot;').replaceAll("'",'&#39;');
-const sections=['status','answer','origin','proof','edge','next'];
+const sections=['answer','status','origin','proof','edge','next'];
 const testFrame=async(text='Spiega la provenienza delle risposte.')=>{
  const principal='w4_reader',session='authentic';
  const {state,result}=await cognitiveTurn({text,principal,session,requestId:'r1',now:'2026-01-02T12:00:00.000Z'});
@@ -105,7 +105,7 @@ test('OS/1.3 stable geometry, visible adverse facts, exact digest reconstruction
  const p=make(frame),other=make({...frame,slots:{...frame.slots,A:'Un altro turno.'}});
  const host=projectHostObservedVisual({projection:p,hostObservation:'Host observation: NOT_RUN.'});
  const plan=p.host_render_plan.composition;
- assert.equal(plan.version,'OS/1.3');assert.equal(plan.logo_box_css_px,28);assert.equal(plan.max_rich_elements,1);
+ assert.equal(plan.version,'OS/2.0');assert.equal(plan.logo_box_css_px,28);assert.equal(plan.max_rich_elements,1);
  assert.equal(plan.h0_rich_elements,0);assert.equal(plan.continuity,'RECOMPOSE_FROM_CURRENT_VERIFIED_INPUT_NO_INHERITED_WIDGET_STATE');
  assert.ok(Object.isFrozen(plan));assert.deepEqual(other.host_render_plan,p.host_render_plan);assert.deepEqual(host.host_render_plan,p.host_render_plan);
  assert.match(host.markdown_fallback_utf8,/B software originale.*SOFTWARE: adverse observation/);
@@ -150,7 +150,7 @@ test('OS/1.3 exact duplicate B keeps two sources and generalized digest occurren
 
 test('OS/1.3 source rules preserve native approximate branding, in-flow receipt and operational priority',()=>{
  const presentation=readFileSync(new URL('../project/ONESHELL_PRESENTATION.md',import.meta.url),'utf8');
- const library=readFileSync(new URL('../project/ONESHELL_EPISTEMIC_LIBRARY.md',import.meta.url),'utf8');
+ const library=presentation;
  const guide=readFileSync(new URL('../project/INSTALL_SESSION_CHAT.md',import.meta.url),'utf8');
  assert.match(presentation,/If exact size is unavailable but a real compact inline image is available, show the verified emblem/);
  assert.match(presentation,/Only if no verified compact inline rendering is available use title-only/);

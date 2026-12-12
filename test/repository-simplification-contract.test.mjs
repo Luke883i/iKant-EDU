@@ -43,9 +43,23 @@ const CLIENT_RELOCATIONS=new Map([
 function engineeringGitAt(root,...args){const r=spawnSync('git',['--no-replace-objects',...args],{cwd:root,encoding:'utf8',maxBuffer:2**24});assert.equal(r.status,0,args.join(' ')+': '+r.stderr);return r.stdout.trimEnd();}
 const engineeringGit=(...args)=>engineeringGitAt(ROOT,...args);
 function engineeringTree(ref,root=ROOT){return new Map(engineeringGitAt(root,'ls-tree','-r','-z',ref).split('\0').filter(Boolean).map(row=>{const i=row.indexOf('\t'),[mode,type,sha]=row.slice(0,i).split(' ');assert.equal(type,'blob');return [row.slice(i+1),{mode,sha}];}));}
+const OS2_BASE='ab65929a5e55113ba5f3988501797da2c56f5ee1',OS2_TREE='a9238f23fd7406dc3de50c2293b5a221898d21e2';
+const OS2_SCOPE=["contracts/canonical-roadmap.json","contracts/documentation-reader-dod.json","contracts/session-chat-readiness-dod.json","docs/DOCUMENTATION_REGISTER.md","project/INSTALL_SESSION_CHAT.md","project/ONESHELL_EPISTEMIC_LIBRARY.md","project/ONESHELL_PRESENTATION.md","project/PROMPT.md","scripts/adaptive-local-adoption.mjs","scripts/adaptive-recurrent-learning.mjs","scripts/build-session-handoff.mjs","scripts/k2-handoff-contract-check.mjs","scripts/recurrent-integral-completion.mjs","scripts/session-chat-readiness.mjs","scripts/verify-session-handoff.py","src/oneshell-visual.mjs","test/adaptive-local-adoption.test.mjs","test/adaptive-recurrent-learning.test.mjs","test/central-self-handoff-coherence.test.mjs","test/counterfactual-epistemic-revision-seed.test.mjs","test/counterfactual-epistemic-revision.test.mjs","test/documentation-reticulum.test.mjs","test/handoff-link-live-contract.test.mjs","test/oneshell-presentation-owner.test.mjs","test/pr3-visual.test.mjs","test/progressive-bootstrap.test.mjs","test/recurrent-reflection.test.mjs","test/repository-simplification-contract.test.mjs","test/session-handoff.test.mjs","test/w4-guided-reader.test.mjs"];
+function verifyOneshellSuccessor(t,root=ROOT){
+ const git=(...args)=>engineeringGitAt(root,...args);
+ assert.equal(git('rev-parse',OS2_BASE+'^{tree}'),OS2_TREE);git('merge-base','--is-ancestor',OS2_BASE,'HEAD');
+ assert.deepEqual(Object.keys(t).sort(),['authority','external_release','files','schema','source_base_sha','source_base_tree'].sort());
+ assert.equal(t.schema,'ikant-oneshell-source-transition/1');assert.equal(t.source_base_sha,OS2_BASE);assert.equal(t.source_base_tree,OS2_TREE);assert.equal(t.authority,0);assert.equal(t.external_release,'BLOCKED_EXTERNAL');
+ const before=engineeringTree(OS2_BASE,root),after=engineeringTree('HEAD',root);
+ const delta=[...new Set([...before.keys(),...after.keys()])].filter(p=>JSON.stringify(before.get(p))!==JSON.stringify(after.get(p))&&!ENGINEERING_GENERATED.includes(p)).sort();
+ assert.deepEqual(delta,[...OS2_SCOPE,MANIFEST].sort(),'OS2_SCOPE_DRIFT');assert.deepEqual(t.files.map(r=>r.path),OS2_SCOPE,'OS2_DECLARATION_SCOPE');
+ for(const row of t.files){assert.deepEqual(row,{path:row.path,before:before.get(row.path),after:after.get(row.path)},'OS2_PIN:'+row.path);assert.equal(row.after.mode,'100644');assert.equal(gitBlob(readFileSync(join(root,row.path))),row.after.sha,'OS2_WORKTREE:'+row.path);}
+ return new Map(t.files.map(row=>[row.path,row]));
+}
 function verifyEngineering(c=load(),root=ROOT){
  const git=(...args)=>engineeringGitAt(root,...args);
- const {engineering_source_transition:t,...history}=c;
+ const {engineering_source_transition:t,oneshell_source_transition:os2,...history}=c;
+ const os2Rows=verifyOneshellSuccessor(os2,root);
  assert.equal(git('rev-parse',ENGINEERING_BASE+'^{tree}'),ENGINEERING_TREE);
  git('merge-base','--is-ancestor',ENGINEERING_BASE,'HEAD');
  const prior=git('show',ENGINEERING_BASE+':'+MANIFEST);
@@ -53,7 +67,7 @@ function verifyEngineering(c=load(),root=ROOT){
  assert.equal(gitBlob(readFileSync(join(root,MANIFEST))),git('rev-parse','HEAD:'+MANIFEST),'ENGINEERING_MANIFEST_DIRTY');
  assert.deepEqual(Object.keys(t).sort(),['authority','external_release','files','schema','source_base_sha','source_base_tree'].sort());
  assert.equal(t.schema,'ikant-engineering-source-transition/1');assert.equal(t.source_base_sha,ENGINEERING_BASE);assert.equal(t.source_base_tree,ENGINEERING_TREE);assert.equal(t.authority,0);assert.equal(t.external_release,'BLOCKED_EXTERNAL');
- const before=engineeringTree(ENGINEERING_BASE,root),after=engineeringTree('HEAD',root);
+ const before=engineeringTree(ENGINEERING_BASE,root),after=engineeringTree(OS2_BASE,root);
  const delta=[...new Set([...before.keys(),...after.keys()])].filter(p=>JSON.stringify(before.get(p))!==JSON.stringify(after.get(p))&&!ENGINEERING_GENERATED.includes(p)).sort();
  assert.deepEqual(delta,[...ENGINEERING_SCOPE,MANIFEST].sort(),'ENGINEERING_SCOPE_DRIFT');
  assert.deepEqual(t.files.map(r=>r.path),ENGINEERING_SCOPE,'ENGINEERING_DECLARATION_SCOPE');
@@ -63,7 +77,7 @@ function verifyEngineering(c=load(),root=ROOT){
   assert.deepEqual(row,{path:row.path,before:old,after:next},'ENGINEERING_PIN:'+row.path);
   assert.notDeepEqual(old,next);
   const p=join(root,row.path);
-  if(next){assert.equal(next.mode,'100644');assert.equal(gitBlob(readFileSync(p)),next.sha,'ENGINEERING_WORKTREE:'+row.path);}
+  if(next){assert.equal(next.mode,'100644');assert.equal(gitBlob(readFileSync(p)),os2Rows.get(row.path)?.after.sha??next.sha,'ENGINEERING_WORKTREE:'+row.path);}
   else assert.ok(!existsSync(p),'ENGINEERING_RETIRED_PATH:'+row.path);
   out.set(row.path,row);
  }
@@ -84,7 +98,8 @@ function verifyEngineering(c=load(),root=ROOT){
  return out;
 }
 const engineeringRows=verifyEngineering();
-const resolveEngineering=(path,previous)=>{const row=engineeringRows.get(path);return row&&row.before?.sha===previous?row.after?.sha??null:previous;};
+const os2Rows=verifyOneshellSuccessor(load().oneshell_source_transition);
+const resolveEngineering=(path,previous)=>{const row=engineeringRows.get(path),active=row&&row.before?.sha===previous?row.after?.sha??null:previous;const next=os2Rows.get(path);return next&&next.before.sha===active?next.after.sha:active;};
 const archived=['P0_ONESHELL_FIELD_GATE.md','PR15_ONESHELL_VOICE_V2.md','R12_CORA_COGNITIVE_CONTRACT.md','V4_CORA_CONVERGENCE.md','V4_CORA_DOD_EXECUTION.md'];
 const business={
  'k2-lineage-check.mjs':'source-provenance-check.mjs',
@@ -1844,7 +1859,7 @@ function withIsolatedEngineeringWorktree(run){
 test('Engineering source transition rejects altered declaration and physical drift',()=>{
  const original=load();assert.equal(verifyEngineering(original).size,ENGINEERING_SCOPE.length);
  assert.equal(resolveEngineering('unchanged-unmapped',undefined),undefined);
- for(const mutate of [x=>x.engineering_source_transition.files.pop(),x=>x.engineering_source_transition.files[0].after.sha='0'.repeat(40),x=>x.engineering_source_transition.authority=1,x=>x.objects.pop()]){const bad=structuredClone(original);mutate(bad);assert.throws(()=>verifyEngineering(bad));}
+ for(const mutate of [x=>x.engineering_source_transition.files.pop(),x=>x.engineering_source_transition.files[0].after.sha='0'.repeat(40),x=>x.engineering_source_transition.authority=1,x=>x.objects.pop(),x=>x.oneshell_source_transition.files.pop(),x=>x.oneshell_source_transition.files[0].after.sha="0".repeat(40)]){const bad=structuredClone(original);mutate(bad);assert.throws(()=>verifyEngineering(bad));}
  withIsolatedEngineeringWorktree(root=>{
   for(const path of ['README.md','package.json','.github/workflows/k1-provenance.yml','src/store.mjs',archivedResearchPath('scripts/r11-stress.mjs'),...CLIENT_RELOCATIONS.values()]){
    const target=join(root,path),bytes=readFileSync(target);
@@ -1884,9 +1899,9 @@ test('Developer root map covers the actual Git root and rejects missing or retir
 
 test('Engineering source projection restores exact historical data and rejects physical descriptor drift',()=>withIsolatedEngineeringWorktree(root=>{
  const p=join(root,MANIFEST),raw=readFileSync(p),compact=JSON.parse(raw);
- const {engineering_source_transition:successor,...history}=loadSourceManifest(root);
+ const {engineering_source_transition:successor,oneshell_source_transition:os2,...history}=loadSourceManifest(root);
  assert.deepEqual(history,JSON.parse(engineeringGit('show',ENGINEERING_BASE+':'+MANIFEST)));
- for(const change of [x=>x.history.commit='0'.repeat(40),x=>x.history.tree='0'.repeat(40),x=>x.history.blob='0'.repeat(40),x=>x.engineering_source_transition.authority=1,x=>x.objects=[]]){
+ for(const change of [x=>x.history.commit='0'.repeat(40),x=>x.history.tree='0'.repeat(40),x=>x.history.blob='0'.repeat(40),x=>x.engineering_source_transition.authority=1,x=>x.objects=[],x=>x.oneshell_source_transition.authority=1]){
   const bad=structuredClone(compact);change(bad);
   try{writeFileSync(p,JSON.stringify(bad));assert.throws(()=>loadSourceManifest(root),/CRI_COMPLETION_SOURCE_PROJECTION/);}finally{writeFileSync(p,raw);}
  }
@@ -1930,7 +1945,7 @@ function verifyMeasuredAnatomy(root=ROOT){
  assert.ok(software.includes(`| **Total** | | **${modules.size}** | **${kb(sum([...modules]))}** |`),'ANATOMY_MODULE_TOTAL');
  const k1=[...files.keys()].filter(p=>/^(?:src|assets|project)\//.test(p)||['ontology.json','package.json','package-lock.json','README.md','docs/COGNITIVE_RESPONSIBILITIES.md','docs/MCP_FIRST_DEVELOPER.md','docs/ROADMAP.md','contracts/documentation-reader-dod.json'].includes(p));
  assert.ok(software.includes(`${k1.length} source files (${kb(sum(k1))} kB uncompressed) plus two generated manifest/SBOM files`),'ANATOMY_K1_PERIMETER');
- const handoff=[...SOURCE_FILES,...SETUP_FILES,BRAND_PATH,VERIFIER_PATH];
+ const handoff=[...SOURCE_FILES,...SETUP_FILES,"project/ONESHELL_EPISTEMIC_LIBRARY.md",BRAND_PATH,VERIFIER_PATH]; // Historical snapshot, not current distribution.
  assert.equal(new Set(handoff).size,handoff.length);assert.ok(handoff.every(p=>files.has(p)));
  assert.ok(software.includes(`${handoff.length} tracked inputs (${kb(sum(handoff))} kB) plus a generated source lock, for ${handoff.length+1} ZIP objects`),'ANATOMY_HANDOFF_PERIMETER');
  return {files:files.size,bytes:sum([...files.keys()]),modules:modules.size};

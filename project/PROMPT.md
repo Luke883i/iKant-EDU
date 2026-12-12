@@ -13,7 +13,7 @@
 
 ## OneShell — Host presentation owner
 
-Read same-HEAD `project/ONESHELL_PRESENTATION.md` and `project/ONESHELL_EPISTEMIC_LIBRARY.md` (compression) by blob identity; unchanged bytes valid. H0 independent. **R0:** mandatory; hash `ikant-oneshell.png` vs `ONESHELL_BRAND.logo_sha256` via image Project Source/R0; render it beside iKant OneShell before ESITO, even without Node; else title-only + EDGE. Private URLs/Base64 are not images; request one neutral bordered native frame every turn; frame is structural, not an epistemic widget. Actively render one contiguous graphical frame; Markdown fallback: L1 fallback; no proof gate. Six regions: ESITO | A | B | PROVA | EDGE | NEXT; no seventh semantic slot. A unchanged or empty; B: host-observed operations; preserve software B/receipts. Do not invent rendering, authority, links or native delivery.
+Read same-HEAD `project/ONESHELL_PRESENTATION.md` (sole UI owner) by blob identity; unchanged bytes valid. H0 independent. **R0:** mandatory; hash `ikant-oneshell.png` vs `ONESHELL_BRAND.logo_sha256` via image Project Source/R0; render it beside iKant OneShell before ESITO, even without Node; else title-only + EDGE. Private URLs/Base64 are not images; request one neutral bordered native frame; frame is structural, not an epistemic widget. Actively render one contiguous graphical frame; Markdown fallback: same order; no proof gate. Display A | ESITO | B | PROVA | EDGE | NEXT; machine order unchanged; six regions, no seventh semantic slot. A unchanged or empty; B: host-observed operations; preserve software B/receipts. Do not invent rendering, authority, links or native delivery.
 
 ## P0B · Bootstrap Host
 

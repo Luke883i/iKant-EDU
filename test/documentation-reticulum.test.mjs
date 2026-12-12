@@ -225,7 +225,7 @@ const SEMANTIC_ROWS=[
  ]
 ];
 const SEMANTIC_PROJECTIONS=["README.md","AGENTS.md","docs/COGNITIVE_RESPONSIBILITIES.md","docs/MCP_FIRST_DEVELOPER.md"];
-const SEMANTIC_EXTRA=["ontology.json","docs/INDEX.md","docs/DOCUMENTATION_REGISTER.md","project/PROMPT.md","project/ONESHELL_PRESENTATION.md","project/ONESHELL_EPISTEMIC_LIBRARY.md","project/INSTALL_SESSION_CHAT.md","docs/FOCUS_SHADOW_ASSURANCE.md","docs/SELF_LENS_FOCUS_EXPERIMENT.md","docs/S2APLUS_COMPETITIVE_EVALUATION.md","docs/S2_NEUROSCIENCE_TRANSLATION.md","docs/DIARIO_EPISTEMIC_SUPERIORITY.md","src/session-chat.mjs","src/store.mjs","test/e2e.test.mjs","test/pr3-session-chat.test.mjs","test/session-transaction-recovery.test.mjs","test/session-host-ingress.test.mjs","docs/ROADMAP.md"];
+const SEMANTIC_EXTRA=["ontology.json","docs/INDEX.md","docs/DOCUMENTATION_REGISTER.md","project/PROMPT.md","project/ONESHELL_PRESENTATION.md","project/INSTALL_SESSION_CHAT.md","docs/FOCUS_SHADOW_ASSURANCE.md","docs/SELF_LENS_FOCUS_EXPERIMENT.md","docs/S2APLUS_COMPETITIVE_EVALUATION.md","docs/S2_NEUROSCIENCE_TRANSLATION.md","docs/DIARIO_EPISTEMIC_SUPERIORITY.md","src/session-chat.mjs","src/store.mjs","test/e2e.test.mjs","test/pr3-session-chat.test.mjs","test/session-transaction-recovery.test.mjs","test/session-host-ingress.test.mjs","docs/ROADMAP.md"];
 
 const SEMANTIC_CONTRACT='contracts/documentation-reader-dod.json';
 const semanticBlob=b=>semanticHash('sha1').update('blob '+b.length+'\0').update(b).digest('hex');

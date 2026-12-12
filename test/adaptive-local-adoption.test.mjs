@@ -73,6 +73,9 @@ test('Adoption source drift permanently blocks selection and new turns',async()=
   const api=await import(pathToFileURL(join(dir,'scripts/adaptive-local-adoption.mjs')).href),p=join(dir,'src/faculties.mjs'),bytes=readFileSync(p);
   const rt=await api.openAdaptiveLocalRuntime(args());try{await rt.authorize(grant(rt));const before=await rt.readState();writeFileSync(p,Buffer.concat([bytes,Buffer.from('\n// drift\n')]));await assert.rejects(call(rt,'chat','drift'),/SOURCE_DRIFT/);assert.deepEqual(await rt.readState(),before);writeFileSync(p,bytes);await assert.rejects(call(rt,'mcp','restored'),/ADOPTION_SOURCE_BLOCKED/);assert.deepEqual(await rt.readState(),before);}finally{await rt.close();}
   writeFileSync(p,Buffer.concat([bytes,Buffer.from('\n// drift\n')]));await assert.rejects(api.openAdaptiveLocalRuntime(args()),/SOURCE_DRIFT/);
+  writeFileSync(p,bytes);const visual=join(dir,'src/oneshell-visual.mjs'),original=readFileSync(visual);
+  const vr=await api.openAdaptiveLocalRuntime(args());try{await vr.authorize(grant(vr));const before=await vr.readState();writeFileSync(visual,Buffer.concat([original,Buffer.from('\n// visual drift\n')]));await assert.rejects(call(vr,'chat','visual-drift'),/SOURCE_DRIFT/);assert.deepEqual(await vr.readState(),before);writeFileSync(visual,original);await assert.rejects(call(vr,'mcp','visual-restored'),/ADOPTION_SOURCE_BLOCKED/);}finally{await vr.close();}
+  const restored=await api.openAdaptiveLocalRuntime(args());await restored.close();
  }finally{rmSync(dir,{recursive:true,force:true});}
 });
 test('Adoption physical source lesions',()=>{

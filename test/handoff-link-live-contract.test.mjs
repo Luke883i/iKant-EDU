@@ -140,7 +140,7 @@ test('OS/1.4 H0 derives a login-gated link without returned URL, renderer, Node 
  assert.throws(()=>verifiedArtifactLink({...opts,artifact:{...observed,digest:null}}),/ARTIFACT_METADATA_NOT_VERIFIED/);
 });
 test('OS/1.4 Host-first source contract: positive action, alternate discovery, independent brand, stable H0 and preservation',()=>{
- const files=['project/PROMPT.md','project/INSTALL_SESSION_CHAT.md','project/ONESHELL_PRESENTATION.md','project/ONESHELL_EPISTEMIC_LIBRARY.md'];
+ const files=['project/PROMPT.md','project/INSTALL_SESSION_CHAT.md','project/ONESHELL_PRESENTATION.md'];
  const source=files.map(read);
  const constraints=[
   [0,'Valid consistent metadata => MUST derive `https://github.com/Luke883i/iKant-EDU/actions/runs/<run_id>/artifacts/<artifact_id>`'],
@@ -161,7 +161,7 @@ test('OS/1.4 Host-first source contract: positive action, alternate discovery, i
   [2,'try remaining authorized routes; never accept invalid bytes'],[2,'R0 must never delay or suppress a verified H0 link'],
   [2,'H0 positive frame (all renderers)'],[2,'if a live session exists keep its pin and show no inactive-core label'],
   [2,'no progress percentages, charts, cards per field, overlays or repeated evidence'],
-  [3,'native structural rows/header are not rich elements'],[3,'Never transform verified A, literal ESITO, original machine B or receipts'],
+  [2,'native structural rows/header are not rich elements'],[2,'Never transform verified A, literal ESITO, original machine B or receipts'],
  ];
  const check=ss=>{for(const [i,t] of constraints)assert.ok(ss[i].includes(t),files[i]+': '+t);assert.ok(Buffer.byteLength(ss[0])<8000);};
  check(source);
@@ -281,8 +281,8 @@ assert.equal(count,16777216);assert.equal(selectCases,65536);assert.equal(links,
 
 // OS/1.5 positive structural contract. These physical source lesions do not attest the Host renderer.
 test('OS/1.5 composition is independent of evidence capability and preserves operational authority',()=>{
- const files=['project/PROMPT.md','project/ONESHELL_PRESENTATION.md','project/ONESHELL_EPISTEMIC_LIBRARY.md'];
- const anchors=[["R2-01",0,"L1 fallback; no proof gate."],["R2-02",1,"**Render sequence:** compose L2 in L1's frame, then select B/PROVA evidence by library E2; keep authorized operations available."],["R2-03",1,"Priority (PROMPT owns dispatch): use P0B's observed-state precedence"],["R2-04",1,"never select a new route, bypass permission or switch/restart a session to repair display"],["R2-05",1,"Use one sentence per B/PROVA/EDGE/NEXT summary (20 words target, never a truncation)"],["R2-06",2,"use this catalog only from verified current library bytes"],["R2-07",2,"otherwise full plain-text evidence under L1, without forcing a structural downgrade"],["R2-08",2,"A verified library may still serve a trusted safe scaffold when layout-source identity is unresolved; never claim candidate conformance"],["R2-09",2,"at most one rich native epistemic element (zero in H0)"],["R2-10",2,"A necessary standalone report link under L3 is delivery, not a second embedded element"],["R2-11",2,"if its preview is the primary evidence view it uses the one budget"],["R2-12",2,"a supported accessible disclosure containing full originals is a reading path, not an epistemic decision or filter"],["R2-13",2,"if reachability is uncertain use complete inline detail or a verified accessible artifact"],["R2-14",2,"Unavailable library triggers E2's owner gate"]];
+ const files=['project/PROMPT.md','project/ONESHELL_PRESENTATION.md'];
+ const anchors=[["R2-01",0,"Markdown fallback: same order; no proof gate."],["R2-02",1,"Compose the frame and ordered slots, then select B/PROVA evidence from the verified catalog; keep authorized operations available."],["R2-03",1,"Priority (PROMPT owns dispatch): use P0B's observed-state precedence"],["R2-04",1,"never select a new route, bypass permission or switch/restart a session to repair display"],["R2-05",1,"Use one sentence per B/PROVA/EDGE/NEXT summary (20 words target, never a truncation)"],["R2-06",1,"use this catalog only from verified current presentation bytes"],["R2-07",1,"full plain originals without forcing a structural downgrade"],["R2-08",1,"use PRESENTATION_SOURCE_GAP: trusted fixed scaffold and full originals"],["R2-09",1,"at most one rich native epistemic element (zero in H0)"],["R2-10",1,"A necessary standalone report link is delivery, not a second embedded element"],["R2-11",1,"if its preview is the primary evidence view it uses the one budget"],["R2-12",1,"a supported accessible disclosure containing full originals is a reading path, not an epistemic decision or filter"],["R2-13",1,"if reachability is uncertain use complete inline detail or a verified accessible artifact"],["R2-14",1,"no candidate-conformance claim"]];
  const original=files.map(read);
  const check=values=>{assert.ok(Buffer.byteLength(values[0])<8000);for(const [id,i,phrase] of anchors)assert.ok(values[i].includes(phrase),id);};
  check(original);

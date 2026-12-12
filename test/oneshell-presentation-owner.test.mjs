@@ -99,33 +99,37 @@ test('No automatic Project Source installation or native proof: documentation pr
 });
 
 // Source-policy oracle. Not a ChatGPT renderer or a proof of LLM compliance.
-test('OS/1 three owners, ordered epistemic representations and fail-closed H0; physical policy counterexamples',()=>{
- const paths=['project/PROMPT.md','project/ONESHELL_PRESENTATION.md','project/ONESHELL_EPISTEMIC_LIBRARY.md','project/INSTALL_SESSION_CHAT.md'];
+test('OS/2 single presentation owner, ordered epistemic representations and fail-closed H0; physical policy counterexamples',()=>{
+ const paths=['project/PROMPT.md','project/ONESHELL_PRESENTATION.md','project/INSTALL_SESSION_CHAT.md'];
  const source=paths.map(r);
+ const retired=r('project/ONESHELL_EPISTEMIC_LIBRARY.md');
+ assert.match(retired,/RETIRED_REFERENCE_ONLY/);assert.match(retired,/do not install/i);assert.ok(Buffer.byteLength(retired)<512);assert.doesNotMatch(retired,/\| U[0-9]|HANDOFF_INTRO_|\*\*R[0-6]\*\*/);
+ assert.match(source[0],/Display A \| ESITO \| B \| PROVA \| EDGE \| NEXT; machine order unchanged/);
+ assert.match(source[1],/A → ESITO → B → PROVA → EDGE → NEXT/);
  const constraints=[
-  [0,'same-HEAD `project/ONESHELL_PRESENTATION.md`'],[0,'`project/ONESHELL_EPISTEMIC_LIBRARY.md` (compression)'],
+  [0,'same-HEAD `project/ONESHELL_PRESENTATION.md`'],[0,'(sole UI owner)'],
   [0,'H0 ONLY ONE LINK: exact artifact; never run, repo, API or Atlas URL'],[0,'both zero links, no old link'],
-  [1,'PROMPT owns route/authority, this file owns placement and visibility, the library owns only evidence representations'],
+  [1,'PROMPT owns route/authority, this file owns placement, visibility and evidence representations'],
   [1,'Native-first, one frame'],[1,'one contiguous graphical frame (not six cards)'],
   [1,'Never choose a plain Markdown answer merely because Node is absent'],[1,'H0 isolation rule (H0 ONLY ONE LINK)'],
   [1,'No other clickable link, including Atlas, run URL, repository, API endpoint, documentation or report'],
-  [2,'test rows **in order**, first applicable wins'],[2,'use its mandatory lossless fallback, not a shorter pattern'],
-  [2,'Never transform verified A, literal ESITO, original machine B or receipts'],[2,'Never hide material EDGE/NEXT'],
-  [2,'including polarity and modality'],[2,'uncertainty/counterexample'],[2,'evidence reference and exact values/units'],
-  [2,'never a fake download button'],[2,'or new runtime dependency'],[2,'BLOCKED_EXTERNAL until witnessed'],
-  [3,'exact workflow path `.github/workflows/session-handoff.yml`'],[3,'H0 admits exactly one verified artifact link or none'],
-  [3,'No run/repository/API/Atlas URL, no user-directed artifact hunt'],[3,'Recheck current main and expiry immediately before publishing'],
-  [3,'five separately hashed Project setup documents'],[3,'**28 regular file entries**']
+  [1,'test rows **in order**, first applicable wins'],[1,'use its mandatory lossless fallback, not a shorter pattern'],
+  [1,'Never transform verified A, literal ESITO, original machine B or receipts'],[1,'Never hide material EDGE/NEXT'],
+  [1,'including polarity and modality'],[1,'uncertainty/counterexample'],[1,'evidence reference and exact values/units'],
+  [1,'never a fake download button'],[1,'or new runtime dependency'],[1,'BLOCKED_EXTERNAL until witnessed'],
+  [2,'exact workflow path `.github/workflows/session-handoff.yml`'],[2,'H0 admits exactly one verified artifact link or none'],
+  [2,'No run/repository/API/Atlas URL, no user-directed artifact hunt'],[2,'Recheck current main and expiry immediately before publishing'],
+  [2,'four separately hashed Project setup documents'],[2,'**27 regular file entries**']
  ];
- const ids=['E00_TEXT','E01_GATE','E02_COMPARE','E03_SERIES','E04_STRUCTURE','E05_EXPLORE','E06_DETAIL','E07_PLAIN'];
- const check=ss=>{for(const [i,t] of constraints)assert.ok(ss[i].includes(t),paths[i]+': '+t);assert.deepEqual([...ss[2].matchAll(/^\| `([A-Z0-9_]+)` \|/gm)].map(m=>m[1]),ids);assert.ok(Buffer.byteLength(ss[0])<=8000);};
+ const ids=['U00 TEXT','U01 GATE','U02 COMPARE','U03 SERIES','U04 STRUCTURE','U05 EXPLORE','U06 DETAIL','U07 PLAIN'];
+ const check=ss=>{for(const [i,t] of constraints)assert.ok(ss[i].includes(t),paths[i]+': '+t);assert.deepEqual([...ss[1].matchAll(/^\| (U[0-7][0-9] [A-Z]+) \|/gm)].map(m=>m[1]),ids);assert.ok(Buffer.byteLength(ss[0])<=8000);};
  check(source);
  const dir=mkdtempSync(join(tmpdir(),'ikant-os1-policy-')),file=join(dir,'source.md');let killed=0;
  try{
-  for(const [i,t] of constraints){const trial=[...source];writeFileSync(file,source[i].replace(t,'REMOVED OR CONTRADICTED'));trial[i]=readFileSync(file,'utf8');assert.throws(()=>check(trial),assert.AssertionError);killed++;}
-  const trial=[...source];writeFileSync(file,source[2].replace('| `E02_COMPARE` |','| `E99_DUPLICATE` |'));trial[2]=readFileSync(file,'utf8');assert.throws(()=>check(trial),assert.AssertionError);killed++;
-  writeFileSync(file,source[2]+'\n<!-- neutral editorial note -->\n');check([source[0],source[1],readFileSync(file,'utf8'),source[3]]);
-  writeFileSync(file,source[2]);check([source[0],source[1],readFileSync(file,'utf8'),source[3]]);
-  console.log('OS1_POLICY_SOURCE_MUTANTS='+killed+'/'+(constraints.length+1));
+  for(const [i,t] of constraints){const trial=[...source];writeFileSync(file,source[i].replaceAll(t,'REMOVED OR CONTRADICTED'));trial[i]=readFileSync(file,'utf8');assert.throws(()=>check(trial),assert.AssertionError,t);killed++;}
+  const trial=[...source];writeFileSync(file,source[1].replace('| U02 COMPARE |','| U99 DUPLICATE |'));trial[1]=readFileSync(file,'utf8');assert.throws(()=>check(trial),assert.AssertionError,'catalog duplicate');killed++;
+  writeFileSync(file,source[1]+'\n<!-- neutral editorial note -->\n');check([source[0],readFileSync(file,'utf8'),source[2]]);
+  writeFileSync(file,source[1]);check([source[0],readFileSync(file,'utf8'),source[2]]);
+  console.log('OS2_POLICY_SOURCE_MUTANTS='+killed+'/'+(constraints.length+1));
  }finally{rmSync(dir,{recursive:true,force:true});}
 });
