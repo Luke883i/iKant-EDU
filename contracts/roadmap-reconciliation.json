@@ -502,12 +502,12 @@
       {
         "path": "contracts/documentation-reader-dod.json",
         "before": "100644 blob b0704c0756e4e73650dd3c6dcc24f6326537a3df",
-        "after": "100644 blob 3092a3c87676d13385fb93be409e34d26912e792"
+        "after": "100644 blob b81a8f9661daf39dab49d1b8e5c11301a9ad3f57"
       },
       {
         "path": "contracts/repository-simplification-decisions.json",
         "before": "100644 blob fda78cb2630c75bec5c44a7fe3c00d438ddaf070",
-        "after": "100644 blob f5b79b3bd20894e6a4256463238b9f755352a346"
+        "after": "100644 blob 830dcf6e0f41bc9315ad67a2e9f160cef6e9ef3f"
       },
       {
         "path": "docs/MCP_FIRST_DEVELOPER.md",
@@ -580,14 +580,24 @@
         "after": "100644 blob df7cc8d4038d369e3c197c07ea3b950ea895d9ce"
       },
       {
+        "path": "test/e2e.test.mjs",
+        "before": "100644 blob bc05dde730eb6fb1163dc5e23107ac5b4b0fb0d3",
+        "after": "100644 blob b74e442e38b8aa9e25b0617201dbe20a2dffcbc1"
+      },
+      {
         "path": "test/repository-simplification-contract.test.mjs",
         "before": "100644 blob babf82393f8726720a38f5a13588f16669883dad",
-        "after": "100644 blob cef976cc6d0ead917f9a68224611a771e70c5614"
+        "after": "100644 blob eb07c1261c2787f334512e81b0a4a08337dfa563"
       },
       {
         "path": "test/scc-continuity.test.mjs",
         "before": null,
         "after": "100644 blob dec25d07a7b6972935112943f4fdfea934adc866"
+      },
+      {
+        "path": "test/w1-semantic-links.test.mjs",
+        "before": "100644 blob 54b129d6197bced6006d9a350dd3e5dd7d78cb19",
+        "after": "100644 blob b5a8e21d1b6dd0ad5afad4a529ad186faf8a60f4"
       }
     ],
     "after_next": "ENGINEERING",
