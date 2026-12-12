@@ -1,9 +1,9 @@
 import { createHash, randomUUID } from 'node:crypto';
-import { mkdirSync, openSync, closeSync, chmodSync, lstatSync, constants } from 'node:fs';
+import { mkdirSync, openSync, closeSync, chmodSync, lstatSync, realpathSync, constants } from 'node:fs';
 import { dirname } from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
 import { initialState, validateState } from './core.mjs';
-import {verifyFenceGenesis,verifyFenceCommit} from './witness-fence.mjs';
+import {verifyFenceGenesis,verifyFenceCommit,governanceHash} from './witness-fence.mjs';
 
 const hash=(x)=>createHash('sha256').update(x).digest('hex');
 const canon=(v)=>JSON.stringify(v, (k,x) => x && !Array.isArray(x) && typeof x==='object' ? Object.keys(x).sort().reduce((o,y)=>(o[y]=x[y],o),{}) : x);
@@ -38,7 +38,12 @@ export class StateVault {
         CREATE TABLE IF NOT EXISTS events(scope TEXT NOT NULL, seq INTEGER NOT NULL, event_type TEXT NOT NULL, state_digest TEXT NOT NULL, prev_hash TEXT NOT NULL, event_hash TEXT NOT NULL, archive_digest TEXT, PRIMARY KEY(scope,seq));
         CREATE TABLE IF NOT EXISTS turn_archive(scope TEXT NOT NULL, seq INTEGER NOT NULL, payload TEXT NOT NULL, digest TEXT NOT NULL, PRIMARY KEY(scope,seq), FOREIGN KEY(scope) REFERENCES sessions(scope) ON DELETE CASCADE);
         CREATE TABLE IF NOT EXISTS session_revocations(scope_hash TEXT PRIMARY KEY, generation TEXT NOT NULL);
-        CREATE TABLE IF NOT EXISTS witness_fences(scope TEXT PRIMARY KEY, witness_public_key TEXT NOT NULL, policy_id TEXT NOT NULL, minimum_revision INTEGER NOT NULL, last_index INTEGER NOT NULL, last_checkpoint_sha256 TEXT NOT NULL, last_state_sha256 TEXT NOT NULL);`);
+        CREATE TABLE IF NOT EXISTS witness_fences(scope TEXT PRIMARY KEY, witness_public_key TEXT NOT NULL, policy_id TEXT NOT NULL, minimum_revision INTEGER NOT NULL, last_index INTEGER NOT NULL, last_checkpoint_sha256 TEXT NOT NULL, last_state_sha256 TEXT NOT NULL);
+        CREATE TABLE IF NOT EXISTS scc_retired(scope TEXT PRIMARY KEY, transfer_id TEXT NOT NULL, snapshot_sha256 TEXT NOT NULL);
+        CREATE TABLE IF NOT EXISTS scc_arrivals(scope TEXT PRIMARY KEY, transfer_id TEXT NOT NULL, snapshot_sha256 TEXT NOT NULL);
+        CREATE TRIGGER IF NOT EXISTS scc_retired_no_insert BEFORE INSERT ON sessions WHEN EXISTS(SELECT 1 FROM scc_retired WHERE scope=NEW.scope) BEGIN SELECT RAISE(ABORT,'SCC_SOURCE_RETIRED'); END;
+        CREATE TRIGGER IF NOT EXISTS scc_retired_no_update BEFORE UPDATE ON sessions WHEN EXISTS(SELECT 1 FROM scc_retired WHERE scope=OLD.scope OR scope=NEW.scope) BEGIN SELECT RAISE(ABORT,'SCC_SOURCE_RETIRED'); END;
+        CREATE TRIGGER IF NOT EXISTS scc_retired_no_delete BEFORE DELETE ON sessions WHEN EXISTS(SELECT 1 FROM scc_retired WHERE scope=OLD.scope) BEGIN SELECT RAISE(ABORT,'SCC_SOURCE_RETIRED'); END;`);
       // Add an optional metadata digest to older two-table databases without
       // rewriting historical event hashes or treating absent text as recovered.
       if(!this.db.prepare('PRAGMA table_info(events)').all().some(c=>c.name==='archive_digest'))
@@ -48,12 +53,17 @@ export class StateVault {
   #generation(scope){
     return this.db?this.db.prepare('SELECT generation FROM session_revocations WHERE scope_hash=?').get(hash('ikant-revocation:'+scope))?.generation??null:this.generations.get(scope)??null;
   }
+  #assertSccActive(scope){
+    if(this.db?.prepare('SELECT 1 FROM scc_retired WHERE scope=?').get(scope))throw Error('SCC_SOURCE_RETIRED');
+  }
   #assertGeneration(scope,generation){
+    this.#assertSccActive(scope);
     if(this.#generation(scope)!==generation)throw new Error('SESSION_GENERATION_REVOKED');
   }
   load(principal='local',session='default'){
     assertName(principal,'principal');assertName(session,'session');
     const scope=sessionKey(principal,session);
+    this.#assertSccActive(scope);
     if(this.cache.has(scope)){
       if(!this.db)return copy(this.cache.get(scope));
       if(this.generations.get(scope)!==this.#generation(scope)){
@@ -316,6 +326,111 @@ export class StateVault {
         secure_backup_erasure:'NOT_ATTESTED',native_chat_delivery:'NOT_ATTESTED'};
     }finally{this.db.exec('ROLLBACK');}
   }
+  // SCC: same-host trusted private SQLite files only. No distributed lease,
+  // no offline activation, no automatic authorization or cross-version migration.
+  #continuityRead(principal,session){
+    const scope=sessionKey(principal,session);
+    this.#assertSccActive(scope);
+    if(this.pending.has(scope)||this.ephemeralBranches.has(scope))throw Error('SCC_SOURCE_BUSY_OR_EPHEMERAL');
+    const row=this.db.prepare('SELECT * FROM sessions WHERE scope=?').get(scope);
+    if(!row||hash(row.state)!==row.digest)throw Error('SCC_SOURCE_NOT_RECORDED');
+    const state=JSON.parse(row.state);validateState(state,principal,session);
+    if(state.seq!==row.seq)throw Error('SCC_SOURCE_SEQ');
+    const audit=this.audit(principal,session);
+    const budget=this.db.prepare('SELECT count(*) n,coalesce(sum(length(CAST(payload AS BLOB))),0) bytes FROM turn_archive WHERE scope=?').get(scope);
+    if(budget.n>4096||budget.bytes>6*1024*1024||Buffer.byteLength(row.state)>1024*1024||audit.events>8192)throw Error('SCC_SNAPSHOT_BUDGET');
+    const events=this.db.prepare('SELECT * FROM events WHERE scope=? ORDER BY seq').all(scope).map(x=>({...x}));
+    const archives=this.db.prepare('SELECT * FROM turn_archive WHERE scope=? ORDER BY seq').all(scope).map(x=>({...x}));
+    const bySeq=new Map(archives.map(a=>[a.seq,a]));
+    const gaps=[];let matched=0;
+    for(const e of events){
+      const a=bySeq.get(e.seq);
+      if(e.archive_digest===null){if(a)throw Error('SCC_ORPHAN_ARCHIVE');if(e.event_type==='TURN')gaps.push(e.seq);continue;}
+      if(!a||e.event_type!=='TURN'||a.digest!==e.archive_digest||hash(a.payload)!==a.digest)throw Error('SCC_ARCHIVE_INTEGRITY');
+      const r=JSON.parse(a.payload);
+      if(r.schema!=='ikant-edu-turn-archive/1'||r.scope!==scope||r.seq!==e.seq||r.receipt?.scope!==scope||r.receipt?.seq!==e.seq||hash(r.text.normalize('NFKC').trim().replace(/\s+/g,' '))!==r.receipt.request_sha256||hash(r.answer)!==r.receipt.answer_sha256)throw Error('SCC_ARCHIVE_RECEIPT');
+      matched++;
+    }
+    if(matched!==archives.length)throw Error('SCC_ORPHAN_ARCHIVE');
+    const fence=this.db.prepare('SELECT * FROM witness_fences WHERE scope=?').get(scope)??null;
+    if(fence&&fence.last_state_sha256!==governanceHash(state))throw Error('SCC_FENCE_STATE_DRIFT');
+    return {scope,row:{...row},events,archives,audit,gaps,generation:this.#generation(scope),fence:fence?{...fence}:null};
+  }
+  captureContinuity(principal,session){
+    assertName(principal,'principal');assertName(session,'session');
+    if(!this.db||this.dbPath===':memory:')throw Error('SCC_DURABLE_ONLY');
+    this.#continuityPrivateFile(this.dbPath);
+    this.db.exec('BEGIN');try{return this.#continuityRead(principal,session);}finally{this.db.exec('ROLLBACK');}
+  }
+  #continuityPrivateFile(path){
+    const st=lstatSync(path),parent=lstatSync(dirname(path));
+    if(!st.isFile()||st.isSymbolicLink()||st.nlink!==1||(st.mode&0o077)||!parent.isDirectory()||parent.isSymbolicLink()||(parent.mode&0o077)||typeof process.getuid!=='function'||st.uid!==process.getuid()||parent.uid!==process.getuid()||realpathSync(path)!==path)throw Error('SCC_PRIVATE_LOCAL_FILE_REQUIRED');
+    return st;
+  }
+  // Read only: exact matching markers on both trusted databases distinguish
+  // committed moves from uncertainty. No permission to repeat a turn.
+  continuityMoveStatus(principal,session,{destination,transferId,snapshotSha256}={}){
+    assertName(principal,'principal');assertName(session,'session');
+    if(!this.db||!this.dbPath||this.dbPath===':memory:')throw Error('SCC_LOCAL_FILES_ONLY');
+    this.#continuityPrivateFile(this.dbPath);this.#continuityPrivateFile(destination);
+    const scope=sessionKey(principal,session),origin=this.db.prepare('SELECT * FROM scc_retired WHERE scope=?').get(scope);
+    const target=new DatabaseSync(destination,{readOnly:true});
+    try{
+      const arrival=target.prepare('SELECT * FROM scc_arrivals WHERE scope=?').get(scope);
+      if(!origin&&!arrival)return {status:'NOT_OBSERVED',new_turn:false,authority:'NONE'};
+      if(!origin||!arrival||canon(origin)!==canon(arrival)||origin.transfer_id!==transferId||origin.snapshot_sha256!==snapshotSha256)throw Error('SCC_MOVE_STATUS_CONFLICT');
+      return {status:'LOCAL_MOVE_COMMITTED',transfer_id:origin.transfer_id,snapshot_sha256:origin.snapshot_sha256,new_turn:false,authority:'NONE',global_exclusivity:'NOT_ATTESTED'};
+    }finally{target.close();}
+  }
+  moveContinuity(principal,session,{snapshot,destination,transferId,allowHistoricalGaps=false}={}){
+    assertName(principal,'principal');assertName(session,'session');
+    const scope=sessionKey(principal,session);
+    if(!this.db||this.dbPath===':memory:'||typeof destination!=='string'||typeof transferId!=='string'||!/^[a-f0-9-]{36}$/.test(transferId))throw Error('SCC_LOCAL_FILES_ONLY');
+    this.#assertSccActive(scope);
+    // Trusted local operator chooses existing private DB; no arbitrary model path.
+    const a=this.#continuityPrivateFile(this.dbPath),b=this.#continuityPrivateFile(destination);
+    if(!a.isFile()||!b.isFile()||a.isSymbolicLink()||b.isSymbolicLink()||a.dev!==b.dev||a.ino===b.ino||(a.mode&0o077)||(b.mode&0o077)||(typeof process.getuid==='function'&&(a.uid!==process.getuid()||b.uid!==process.getuid())))throw Error('SCC_PRIVATE_DISTINCT_LOCAL_FILES_REQUIRED');
+    if(realpathSync(this.dbPath)===realpathSync(destination))throw Error('SCC_SAME_DATABASE');
+    this.db.prepare('ATTACH DATABASE ? AS scc_dest').run(destination);
+    try{
+      // Multi-file atomic commit requires disk-backed rollback journals (no WAL).
+      for(const schema of ['main','scc_dest']){
+        if(this.db.prepare(`PRAGMA ${schema}.journal_mode`).get().journal_mode!=='delete')throw Error('SCC_ROLLBACK_JOURNAL_REQUIRED');
+        this.db.exec(`PRAGMA ${schema}.synchronous=FULL`);
+        if(this.db.prepare(`PRAGMA ${schema}.synchronous`).get().synchronous!==2)throw Error('SCC_SYNC_REQUIRED');
+      }
+      this.db.exec('BEGIN IMMEDIATE');
+      try{
+        // Deny arbitrary destination schema, triggers and views, even in a
+        // private file. The approved destination must be a native store.
+        const schemaRows=name=>this.db.prepare(`SELECT type,name,tbl_name,sql FROM ${name}.sqlite_master WHERE name NOT LIKE 'sqlite_%' ORDER BY name`).all();
+        if(canon(schemaRows('main'))!==canon(schemaRows('scc_dest')))throw Error('SCC_DESTINATION_SCHEMA');
+        const current=this.#continuityPrivateFile(destination);
+        if(current.dev!==b.dev||current.ino!==b.ino)throw Error('SCC_DESTINATION_REPLACED');
+        const live=this.#continuityRead(principal,session);
+        if(canon(live)!==canon(snapshot))throw Error('SCC_FRESHNESS_UNPROVEN');
+        if(live.gaps.length&&allowHistoricalGaps!==true)throw Error('SCC_HISTORY_GAP_APPROVAL_REQUIRED');
+        const scopeHash=hash('ikant-revocation:'+scope);
+        for(const table of ['sessions','events','turn_archive','witness_fences','scc_retired','scc_arrivals'])if(this.db.prepare(`SELECT 1 FROM scc_dest.${table} WHERE scope=?`).get(scope))throw Error('SCC_DESTINATION_NOT_EMPTY');
+        if(this.db.prepare('SELECT 1 FROM scc_dest.session_revocations WHERE scope_hash=?').get(scopeHash))throw Error('SCC_DESTINATION_NOT_EMPTY');
+        for(const table of ['sessions','events','turn_archive','witness_fences']){
+          this.db.prepare(`INSERT INTO scc_dest.${table} SELECT * FROM main.${table} WHERE scope=?`).run(scope);
+          const src=this.db.prepare(`SELECT * FROM main.${table} WHERE scope=? ORDER BY ${['events','turn_archive'].includes(table)?'seq':'scope'}`).all(scope);
+          const dst=this.db.prepare(`SELECT * FROM scc_dest.${table} WHERE scope=? ORDER BY ${['events','turn_archive'].includes(table)?'seq':'scope'}`).all(scope);
+          if(canon(src)!==canon(dst))throw Error('SCC_RESTORE_READBACK');
+        }
+        if(live.generation!==null)this.db.prepare('INSERT INTO scc_dest.session_revocations(scope_hash,generation) VALUES(?,?)').run(scopeHash,live.generation);
+        const gen=this.db.prepare('SELECT generation FROM scc_dest.session_revocations WHERE scope_hash=?').get(scopeHash)?.generation??null;
+        if(gen!==live.generation)throw Error('SCC_RESTORE_REVOCATION');
+        const id=transferId,digest=hash(canon(live));
+        this.db.prepare('INSERT INTO scc_retired(scope,transfer_id,snapshot_sha256) VALUES(?,?,?)').run(scope,id,digest);
+        this.db.prepare('INSERT INTO scc_dest.scc_arrivals(scope,transfer_id,snapshot_sha256) VALUES(?,?,?)').run(scope,id,digest);
+        this.db.exec('COMMIT');
+        this.cache.delete(scope);this.ephemeralBranches.delete(scope);this.generations.delete(scope);
+        return {status:'LOCAL_MOVE_COMMITTED',scope,transfer_id:id,snapshot_sha256:digest,seq:live.row.seq,gaps:live.gaps.length,new_turn:false,answer:null,authority:'NO_GRANTS',global_exclusivity:'NOT_ATTESTED'};
+      }catch(e){try{this.db.exec('ROLLBACK');}catch{}throw e;}
+    }finally{this.db.exec('DETACH DATABASE scc_dest');}
+  }
   deleteSession(principal,session,{approved=false}={}){
     if(approved!==true)throw new Error('SESSION_DELETE_REQUIRES_APPROVAL');
     assertName(principal,'principal');assertName(session,'session');
@@ -324,6 +439,7 @@ export class StateVault {
     if(this.db){
       this.db.exec('BEGIN IMMEDIATE');
       try{
+        this.#assertSccActive(scope);
         if(this.witnessFenceInfo(principal,session))throw new Error('WRITER_FENCE_DELETION_FORBIDDEN');
         this.db.prepare('INSERT INTO session_revocations(scope_hash,generation) VALUES(?,?) ON CONFLICT(scope_hash) DO UPDATE SET generation=excluded.generation').run(hash('ikant-revocation:'+scope),generation);
         this.db.prepare('DELETE FROM sessions WHERE scope=?').run(scope);

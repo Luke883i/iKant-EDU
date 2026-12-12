@@ -19,6 +19,11 @@ export function readIndependentState(dbPath,scope){
    'ORIGIN_DATABASE_REQUIRED');
  const db=new DatabaseSync(resolve(dbPath),{readOnly:true});
  try{
+  db.exec('BEGIN');
+  // Historical databases have no SCC retirement table. A retired origin is
+  // historical only, not a current active-state attestation.
+  if(db.prepare("SELECT 1 FROM sqlite_master WHERE type='table' AND name='scc_retired'").get())
+   deny(!db.prepare('SELECT 1 FROM scc_retired WHERE scope=?').get(scope),'ORIGIN_SCC_RETIRED');
   const row=db.prepare('SELECT seq,digest,state FROM sessions WHERE scope=?').get(scope);
   deny(row&&hash(row.state)===row.digest,'ORIGIN_STATE_MISSING_OR_TAMPERED');
   const state=JSON.parse(row.state);

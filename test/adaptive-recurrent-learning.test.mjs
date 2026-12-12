@@ -913,3 +913,6 @@ test('T3 withdrawal source migration preserves an actual predecessor checkpoint'
 
 // Presentation-only source successor: preserve the old checkpoint via the existing explicit epoch.
 test('OS2 presentation source migration preserves an actual predecessor checkpoint',()=>assertPinnedMethodMigration('ab65929a5e55113ba5f3988501797da2c56f5ee1','a335b87f1abdb5146236e1f02fd75af1fb8ecd2208636a83c96dd4c4a6dae85e','393fb76ff80b07111e01280e083ab3ce92f2ec3a'));
+
+// SCC transport successor: actual historical checkpoint, explicit migration only.
+test('SCC source migration preserves an actual predecessor checkpoint',()=>assertPinnedMethodMigration('06e113ba068b39021960435dd063cc1150c4e32e','a026e6de32ea9897b99694f9d27f5f488fdd75382111ec8349e861e5553defd8','036de6e2819106e39256db0b5f3c3a0457478b70'));
