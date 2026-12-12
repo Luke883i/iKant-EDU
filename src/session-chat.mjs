@@ -319,6 +319,7 @@ export function createSessionChatRuntime({vault=new StateVault(),principal='sess
   const bound={...options,session,vault,principal,sourceReceipt:observedSource,authorize:continuityAuthorizer};
   if(operation==='export')return exportContinuityArchive(bound);
   if(operation==='move')return moveContinuityArchive(bound);
+  if(!observedSource||observedSource.source_kind!=='LOCAL_GIT_TREE_AND_BLOBS_REOPENED'||verifyLocalSource({expectedHead:observedSource.expected_head}).files_sha256!==observedSource.files_sha256)throw Error('SCC_SOURCE_RECEIPT_REQUIRED');
   if(await continuityAuthorizer(Object.freeze({purpose:'SCC_RECONCILE_LOCAL_MOVE',principal,session,destination:options.destination,transferId:options.transferId,snapshotSha256:options.snapshotSha256}))!==true)throw Error('SCC_TRUSTED_APPROVAL_REQUIRED');
   return vault.continuityMoveStatus(principal,session,options);
  }

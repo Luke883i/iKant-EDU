@@ -23,6 +23,7 @@ function guardPrivateSQLite(path){
 // A single transactional state writer; revocation metadata carries no private text.
 // Raw snapshots may remain in filesystem backups or journaling even after deletion; never claim secure erasure.
 export class StateVault {
+  #sccFileIdentity=null;
   constructor({dbPath=null}={}) {
     this.dbPath=dbPath;
     this.cache=new Map();
@@ -33,6 +34,7 @@ export class StateVault {
     if(dbPath){
       if(dbPath!==':memory:'){mkdirSync(dirname(dbPath),{recursive:true,mode:0o700});guardPrivateSQLite(dbPath);}
       this.db=new DatabaseSync(dbPath);
+      if(dbPath!==':memory:'){const st=lstatSync(dbPath);this.#sccFileIdentity={dev:st.dev,ino:st.ino};}
       this.db.exec(`PRAGMA foreign_keys=ON; PRAGMA secure_delete=ON; PRAGMA busy_timeout=1000;
         CREATE TABLE IF NOT EXISTS sessions(scope TEXT PRIMARY KEY, seq INTEGER NOT NULL, digest TEXT NOT NULL, state TEXT NOT NULL);
         CREATE TABLE IF NOT EXISTS events(scope TEXT NOT NULL, seq INTEGER NOT NULL, event_type TEXT NOT NULL, state_digest TEXT NOT NULL, prev_hash TEXT NOT NULL, event_hash TEXT NOT NULL, archive_digest TEXT, PRIMARY KEY(scope,seq));
@@ -332,13 +334,15 @@ export class StateVault {
     const scope=sessionKey(principal,session);
     this.#assertSccActive(scope);
     if(this.pending.has(scope)||this.ephemeralBranches.has(scope))throw Error('SCC_SOURCE_BUSY_OR_EPHEMERAL');
+    const size=this.db.prepare('SELECT length(CAST(state AS BLOB)) bytes FROM sessions WHERE scope=?').get(scope);
+    if(!size||size.bytes>1024*1024)throw Error(size?'SCC_SNAPSHOT_BUDGET':'SCC_SOURCE_NOT_RECORDED');
     const row=this.db.prepare('SELECT * FROM sessions WHERE scope=?').get(scope);
     if(!row||hash(row.state)!==row.digest)throw Error('SCC_SOURCE_NOT_RECORDED');
     const state=JSON.parse(row.state);validateState(state,principal,session);
     if(state.seq!==row.seq)throw Error('SCC_SOURCE_SEQ');
-    const audit=this.audit(principal,session);
     const budget=this.db.prepare('SELECT count(*) n,coalesce(sum(length(CAST(payload AS BLOB))),0) bytes FROM turn_archive WHERE scope=?').get(scope);
-    if(budget.n>4096||budget.bytes>6*1024*1024||Buffer.byteLength(row.state)>1024*1024||audit.events>8192)throw Error('SCC_SNAPSHOT_BUDGET');
+    if(budget.n>4096||budget.bytes>6*1024*1024||this.db.prepare('SELECT count(*) n FROM events WHERE scope=?').get(scope).n>8192)throw Error('SCC_SNAPSHOT_BUDGET');
+    const audit=this.audit(principal,session);
     const events=this.db.prepare('SELECT * FROM events WHERE scope=? ORDER BY seq').all(scope).map(x=>({...x}));
     const archives=this.db.prepare('SELECT * FROM turn_archive WHERE scope=? ORDER BY seq').all(scope).map(x=>({...x}));
     const bySeq=new Map(archives.map(a=>[a.seq,a]));
@@ -365,6 +369,7 @@ export class StateVault {
   #continuityPrivateFile(path){
     const st=lstatSync(path),parent=lstatSync(dirname(path));
     if(!st.isFile()||st.isSymbolicLink()||st.nlink!==1||(st.mode&0o077)||!parent.isDirectory()||parent.isSymbolicLink()||(parent.mode&0o077)||typeof process.getuid!=='function'||st.uid!==process.getuid()||parent.uid!==process.getuid()||realpathSync(path)!==path)throw Error('SCC_PRIVATE_LOCAL_FILE_REQUIRED');
+    if(path===this.dbPath&&(st.dev!==this.#sccFileIdentity?.dev||st.ino!==this.#sccFileIdentity?.ino))throw Error('SCC_SOURCE_REPLACED');
     return st;
   }
   // Read only: exact matching markers on both trusted databases distinguish
@@ -382,13 +387,14 @@ export class StateVault {
       return {status:'LOCAL_MOVE_COMMITTED',transfer_id:origin.transfer_id,snapshot_sha256:origin.snapshot_sha256,new_turn:false,authority:'NONE',global_exclusivity:'NOT_ATTESTED'};
     }finally{target.close();}
   }
-  moveContinuity(principal,session,{snapshot,destination,transferId,allowHistoricalGaps=false}={}){
+  moveContinuity(principal,session,{snapshot,destination,transferId,destinationIdentity,allowHistoricalGaps=false}={}){
     assertName(principal,'principal');assertName(session,'session');
     const scope=sessionKey(principal,session);
     if(!this.db||this.dbPath===':memory:'||typeof destination!=='string'||typeof transferId!=='string'||!/^[a-f0-9-]{36}$/.test(transferId))throw Error('SCC_LOCAL_FILES_ONLY');
     this.#assertSccActive(scope);
     // Trusted local operator chooses existing private DB; no arbitrary model path.
     const a=this.#continuityPrivateFile(this.dbPath),b=this.#continuityPrivateFile(destination);
+    if(!destinationIdentity||destinationIdentity.dev!==b.dev||destinationIdentity.ino!==b.ino)throw Error('SCC_DESTINATION_REPLACED');
     if(!a.isFile()||!b.isFile()||a.isSymbolicLink()||b.isSymbolicLink()||a.dev!==b.dev||a.ino===b.ino||(a.mode&0o077)||(b.mode&0o077)||(typeof process.getuid==='function'&&(a.uid!==process.getuid()||b.uid!==process.getuid())))throw Error('SCC_PRIVATE_DISTINCT_LOCAL_FILES_REQUIRED');
     if(realpathSync(this.dbPath)===realpathSync(destination))throw Error('SCC_SAME_DATABASE');
     this.db.prepare('ATTACH DATABASE ? AS scc_dest').run(destination);
@@ -404,7 +410,10 @@ export class StateVault {
         // Deny arbitrary destination schema, triggers and views, even in a
         // private file. The approved destination must be a native store.
         const schemaRows=name=>this.db.prepare(`SELECT type,name,tbl_name,sql FROM ${name}.sqlite_master WHERE name NOT LIKE 'sqlite_%' ORDER BY name`).all();
-        if(canon(schemaRows('main'))!==canon(schemaRows('scc_dest')))throw Error('SCC_DESTINATION_SCHEMA');
+        const reference=new StateVault({dbPath:':memory:'});
+        let expectedSchema;try{expectedSchema=reference.db.prepare("SELECT type,name,tbl_name,sql FROM sqlite_master WHERE name NOT LIKE 'sqlite_%' ORDER BY name").all();}finally{reference.close();}
+        if(canon(schemaRows('main'))!==canon(expectedSchema)||canon(schemaRows('scc_dest'))!==canon(expectedSchema))throw Error('SCC_DESTINATION_SCHEMA');
+        this.#continuityPrivateFile(this.dbPath);
         const current=this.#continuityPrivateFile(destination);
         if(current.dev!==b.dev||current.ino!==b.ino)throw Error('SCC_DESTINATION_REPLACED');
         const live=this.#continuityRead(principal,session);

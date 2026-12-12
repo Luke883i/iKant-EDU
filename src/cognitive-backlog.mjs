@@ -18,7 +18,7 @@ const CODE_PINS=Object.freeze({
  'src/core.mjs':'9c36652c24e30b373039dba74a9dc36714de30e6',
  'src/faculties.mjs':'bb1ffdef6d3c9709afda0e689bb9a823f8a6e070',
  'src/openai-responses.mjs':'31b54a0287e5825bc1435968c477cda6b5c72e61',
- 'src/store.mjs':'6d07f92fb7a40c519a1627d6afc15e5414ca8cb0',
+ 'src/store.mjs':'7cd4fb59ceb2ce75132bd6bf89370f2e165eb400',
  'src/oneshell.mjs':'77fd1d1c629cd8cd6a750603b594d0349f5bff8c'
 });
 const CODE_LINKS=Object.freeze({
@@ -492,5 +492,5 @@ export async function moveContinuityArchive({vault,principal,session,sourceRecei
  await sccApprove(authorize,{purpose:'SCC_LOCAL_MOVE_RETIRE_SOURCE',principal,session,source_head,snapshot_sha256:x.snapshot_sha256,seq:x.snapshot.row.seq,gaps:x.snapshot.gaps.length,allowHistoricalGaps,destination,destination_device:st.dev,destination_inode:st.ino,transferId,retention:'RETAIN_FROZEN_SOURCE'});
  const after=lstatSync(destination);
  if(sccSource(sourceReceipt)!==source_head||st.dev!==after.dev||st.ino!==after.ino)throw Error('SCC_DESTINATION_REPLACED');
- return vault.moveContinuity(principal,session,{snapshot:x.snapshot,destination,transferId,allowHistoricalGaps});
+ return vault.moveContinuity(principal,session,{snapshot:x.snapshot,destination,transferId,destinationIdentity:{dev:st.dev,ino:st.ino},allowHistoricalGaps});
 }
