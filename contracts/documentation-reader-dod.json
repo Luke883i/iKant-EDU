@@ -547,10 +547,10 @@
       }
     ],
     "bindings": {
-      "README.md": "4f2d86998c21cbe66d6016da63a97157b6c94af9",
+      "README.md": "cf82df3ef3c234f6f65517a45a796bb8f314c713",
       "AGENTS.md": "bc15a165b2912450ee359ff34c7c131675e1f5f8",
       "docs/COGNITIVE_RESPONSIBILITIES.md": "23ec693525aaccbf9236403291153299252a0681",
-      "docs/MCP_FIRST_DEVELOPER.md": "5d43707d6cd1bc1b2331bf9d1dee78d23b550aa6",
+      "docs/MCP_FIRST_DEVELOPER.md": "e0994664b3e3e0a4369ba7838982913a88141964",
       "contracts/adaptive-convergence-qualification.json": "65f536717305a8746cc56e3d4c465fc92badf890",
       "contracts/adaptive-local-adoption.json": "247f2fad4669baea73b9c674bb892bf5792f8671",
       "contracts/adaptive-recurrent-learning.json": "0446147f6c397ae9303612f50aaa10771ff60c6e",
@@ -594,7 +594,7 @@
     },
     "compression": {
       "original_readme_blob": "c50ff0d796eb242fd23ecd67bdaa82fdfa5aec77",
-      "candidate_readme_blob": "4f2d86998c21cbe66d6016da63a97157b6c94af9",
+      "candidate_readme_blob": "cf82df3ef3c234f6f65517a45a796bb8f314c713",
       "max_words_exclusive": 1500,
       "baseline_unique_link_destinations": 38,
       "policy": "SCOPED_EDITORIAL_TARGET_NOT_GLOBAL_SEMANTIC_MINIMUM"

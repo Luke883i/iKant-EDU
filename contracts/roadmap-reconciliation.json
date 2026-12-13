@@ -821,9 +821,14 @@
     "before_next": "ENGINEERING",
     "changes": [
       {
+        "path": "README.md",
+        "before": "100644 blob 4f2d86998c21cbe66d6016da63a97157b6c94af9",
+        "after": "100644 blob cf82df3ef3c234f6f65517a45a796bb8f314c713"
+      },
+      {
         "path": "contracts/documentation-reader-dod.json",
         "before": "100644 blob bc29139659bbac31e3d6ad2077a83b7df099feed",
-        "after": "100644 blob 6beffcd40cddca2796cc45bb8027c9d705872bb0"
+        "after": "100644 blob 2c344baa3feb567fdc055609c40322050b6c1fbb"
       },
       {
         "path": "contracts/knowledge-triangle.json",
@@ -833,7 +838,12 @@
       {
         "path": "contracts/repository-simplification-decisions.json",
         "before": "100644 blob 5bc0a852d0762be748fab39e0e88731a60026549",
-        "after": "100644 blob 1a89e9707722042c5ec42e38cefa97d83391a242"
+        "after": "100644 blob f1e21dfc99de874bd15ec388b6b73d73b2462cf1"
+      },
+      {
+        "path": "docs/MCP_FIRST_DEVELOPER.md",
+        "before": "100644 blob 5d43707d6cd1bc1b2331bf9d1dee78d23b550aa6",
+        "after": "100644 blob e0994664b3e3e0a4369ba7838982913a88141964"
       },
       {
         "path": "scripts/adaptive-local-adoption.mjs",
@@ -896,7 +906,7 @@
     "decision": "REPLAN",
     "intent": "Preserve the user-requested bounded active central IO while reconciling its source succession and actual consumer dependencies.",
     "before_assessment": "PR145 initial head: source successor scope, active adoption and diary pins, historical frontier mutant anchor and reconciliation base were not advanced; native CI 8/20 success.",
-    "after_assessment": "Append exact current delta, bind active owner pins, retain predecessor learning checkpoint with explicit migration, advance historical consumer pin resolution and mutation anchor. Full native and current delivery results are still required.",
+    "after_assessment": "Append exact current delta, bind active owner pins, retain predecessor learning checkpoint with explicit migration, advance historical consumer pin resolution and mutation anchor. Full native and current delivery results are still required. Regenerate measured anatomy and active documentation pins against actual ancestor tree 3f29f87c6781129f498330a64be1b156c7437692; preserve exact path coverage.",
     "next_action": "Retain E2:H4-H6; observe exact successor native CI and recompute the deterministic census from its authentic checkout before qualification.",
     "rollback": "Revert scoped PR145 commits after ordinary review; retain historical checkpoints, prior ledger and state; no automatic replay or new grants.",
     "falsifiers": [
@@ -911,6 +921,12 @@
         "counterexample": "ROOT and IO provider fixtures still admit inadequate answers outside the bounded direct request cases.",
         "oracle": "test/central-io.test.mjs and inherited IO corpus; external provider evaluation remains open.",
         "status": "PASS_SCOPED"
+      },
+      {
+        "hypothesis": "Adding a native oracle preserves measured anatomy without refreshing the measured ancestor inventory.",
+        "counterexample": "Actual 59902d6 native CI reports ANATOMY_TRACKED_PATHS at Engineering measured anatomy; its repository contains 519 rather than 518 paths.",
+        "oracle": "Existing verifyMeasuredAnatomy, exact ancestor tree 3f29f87 and root/module/distribution measurements from blob sizes.",
+        "status": "REFUTED"
       }
     ],
     "external": "BLOCKED_EXTERNAL",
@@ -933,6 +949,9 @@
           "reason": "Changed delivered source and shared Host dependencies require current checkout and consumer requalification; do not infer acceptance from a source pin.",
           "consumer_evidence": "Observed PR145 native CI failures including source drift and delivered recipient; successor source repair is a candidate, no full native or FIELD proof yet.",
           "changed_paths": [
+            "README.md",
+            "contracts/documentation-reader-dod.json",
+            "docs/MCP_FIRST_DEVELOPER.md",
             "src/cognitive-backlog.mjs",
             "src/core.mjs",
             "src/openai-responses.mjs"
@@ -950,6 +969,9 @@
           "reason": "Changed delivered source and shared Host dependencies require current checkout and consumer requalification; do not infer acceptance from a source pin.",
           "consumer_evidence": "Observed PR145 native CI failures including source drift and delivered recipient; successor source repair is a candidate, no full native or FIELD proof yet.",
           "changed_paths": [
+            "README.md",
+            "contracts/documentation-reader-dod.json",
+            "docs/MCP_FIRST_DEVELOPER.md",
             "src/cognitive-backlog.mjs",
             "src/core.mjs",
             "src/openai-responses.mjs"
