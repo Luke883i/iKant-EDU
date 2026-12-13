@@ -8,7 +8,7 @@
   "authority": "PROPOSAL_ONLY_NO_APPROVAL",
   "relay": "REQUIRED_NOT_ATTESTED",
   "selected": "ENGINEERING:E2:H4-H6",
-  "next_action": "Qualify PR145 consumer succession and all native gates; retain E2:H4-H6 and all remaining AND obligations.",
+  "next_action": "Qualify F05 historical/core successor and exact candidate CI; regenerate architecture receipt from authentic runner and retain E2:H4-H6 and remaining AND obligations.",
   "session": {
     "global": [
       {
@@ -838,7 +838,7 @@
       {
         "path": "contracts/repository-simplification-decisions.json",
         "before": "100644 blob 5bc0a852d0762be748fab39e0e88731a60026549",
-        "after": "100644 blob f1e21dfc99de874bd15ec388b6b73d73b2462cf1"
+        "after": "100644 blob 128541d8bf95489c13615f3c0bb35eaf4bac754e"
       },
       {
         "path": "docs/MCP_FIRST_DEVELOPER.md",
@@ -896,6 +896,11 @@
         "after": "100644 blob 6cb738f3fdfc549089c97884aa09fee766721a60"
       },
       {
+        "path": "test/f05-longitudinal-lab.test.mjs",
+        "before": "100644 blob bdd9694f8a9fc249aa5e1000f7952ce461e4bb2b",
+        "after": "100644 blob efad45112fce8a574555db457f3cfee7903f6f09"
+      },
+      {
         "path": "test/falsify.mjs",
         "before": "100644 blob d51d611941c729a0d61a582c409b0a88f63b5f02",
         "after": "100644 blob ee265b48435f58ffca7902dad2be3fac205a2d3a"
@@ -905,9 +910,9 @@
     "after_next": "ENGINEERING",
     "decision": "REPLAN",
     "intent": "Preserve the user-requested bounded active central IO while reconciling its source succession and actual consumer dependencies.",
-    "before_assessment": "PR145 initial head: source successor scope, active adoption and diary pins, historical frontier mutant anchor and reconciliation base were not advanced; native CI 8/20 success.",
-    "after_assessment": "Append exact current delta, bind active owner pins, retain predecessor learning checkpoint with explicit migration, advance historical consumer pin resolution and mutation anchor. Full native and current delivery results are still required. Regenerate measured anatomy and active documentation pins against actual ancestor tree 3f29f87c6781129f498330a64be1b156c7437692; preserve exact path coverage.",
-    "next_action": "Retain E2:H4-H6; observe exact successor native CI and recompute the deterministic census from its authentic checkout before qualification.",
+    "before_assessment": "PR145 HEAD 8413b871e93cdf05910fb82667af2db8149e4c73: 18/20 observed workflow runs succeeded; Product Integrity Verification failed on historical F05 scoped delivery stop pin equality.",
+    "after_assessment": "Candidate preserves historical F05 witness, resolves the active core through the existing engineering successor chain, and reconciles exact source and convergence deltas. New native CI and recomputed census are required; no acceptance is inferred.",
+    "next_action": "Run existing voting CI and independent census diagnostic on the exact new candidate; reconcile the generated receipt from the observed digest, then recheck every required workflow and remaining physical falsifiers.",
     "rollback": "Revert scoped PR145 commits after ordinary review; retain historical checkpoints, prior ledger and state; no automatic replay or new grants.",
     "falsifiers": [
       {
@@ -927,6 +932,12 @@
         "counterexample": "Actual 59902d6 native CI reports ANATOMY_TRACKED_PATHS at Engineering measured anatomy; its repository contains 519 rather than 518 paths.",
         "oracle": "Existing verifyMeasuredAnatomy, exact ancestor tree 3f29f87 and root/module/distribution measurements from blob sizes.",
         "status": "REFUTED"
+      },
+      {
+        "hypothesis": "An unchanged historical F05 core pin can be compared directly to a legitimate new active core without reconciling succession.",
+        "counterexample": "Historical F05 core blob 9c36652c differs from PR145 active blob 08c38036 despite the registered exact successor; observed Product Integrity Verification runs 49150176502 and 49150172213 fail the F05 native equality oracle.",
+        "oracle": "test/f05-longitudinal-lab.test.mjs and existing resolveEngineeringPin, isolated candidate mutation fixture; full target-native replay pending.",
+        "status": "REFUTED"
       }
     ],
     "external": "BLOCKED_EXTERNAL",
@@ -939,7 +950,7 @@
       "alternative": "Keep original core; or review only the bounded IO slice with its exact consumer successors. No new writer or authority.",
       "risk": "Current carrier, actual FIELD, general relevance and provider sufficiency are not closed by local routing tests.",
       "survivors": "H2/H3 trusted journal/channel, H4/H6 consent/attribution, F05/F06, K1.REVIEW and E1-E6 retain original AND obligations.",
-      "stop_or_replan_reason": "Observed failing native source and delivery contracts require reconciliation; no advance or scope reduction.",
+      "stop_or_replan_reason": "Observed F05 native failure requires historical/current pin separation; source changes require authentic checkout census regeneration and full CI. No affected acceptance is promoted.",
       "stalled": false,
       "blocker": "",
       "affected_acceptance": "OPEN",

@@ -2456,6 +2456,17 @@
           }
         },
         {
+          "path": "test/f05-longitudinal-lab.test.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "bdd9694f8a9fc249aa5e1000f7952ce461e4bb2b"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "efad45112fce8a574555db457f3cfee7903f6f09"
+          }
+        },
+        {
           "path": "test/falsify.mjs",
           "before": {
             "mode": "100644",
