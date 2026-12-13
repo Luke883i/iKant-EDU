@@ -840,7 +840,7 @@
       {
         "path": "contracts/repository-simplification-decisions.json",
         "before": "100644 blob 156438f5ccfd304761dd614b5d47aaa23b6f4781",
-        "after": "100644 blob ee00bc8c64fd9a22bf6bfce31452ee1a3b355296"
+        "after": "100644 blob f9265b67bdfb6042e02f34e16ee94ca9b0e18b47"
       },
       {
         "path": "docs/COGNITIVE_RESPONSIBILITIES.md",
@@ -911,6 +911,11 @@
         "path": "test/io-host-hardening.test.mjs",
         "before": null,
         "after": "100644 blob aabadaae0e7f0f7a757f76872c4a20488cb422ce"
+      },
+      {
+        "path": "test/product-delivery.test.mjs",
+        "before": "100644 blob acff2672624fdcca9296360b216f87d5ecdc4152",
+        "after": "100644 blob 71b46a641afd345095172aa58889323be45ea5d6"
       },
       {
         "path": "test/r11-self-regulation.test.mjs",
@@ -1009,6 +1014,12 @@
         "hypothesis": "A second diary turn can be verified without preserving the first turn evidence.",
         "counterexample": "Two-turn artifact requires the previous observed host language request and exact owner output to reproduce the HTML.",
         "oracle": "Actual extracted package diary witness with previousEvidence; verify-delivered-session.mjs",
+        "status": "REFUTED"
+      },
+      {
+        "hypothesis": "The legacy one-qualified-turn report is still the exact consumer contract after bounded IO qualification.",
+        "counterexample": "Product Delivery Assurance run 49163951974 reports recipient oracle 73 failing; its exact deepEqual expects one turn but the expanded verifier reports two and explicit bounded_io_direct.",
+        "oracle": "test/product-delivery.test.mjs requires the strengthened exact report, retains coherent-forgery and digest rejection; voting replay pending.",
         "status": "REFUTED"
       }
     ],

@@ -62,7 +62,7 @@ test('Delivery recipient: exact downloaded payload and coherent forged setup are
   const zip=(name)=>{const file=join(d,name+'.zip');execFileSync('python3',['scripts/test-handoff-zip.py',stage,file,'valid']);return {archive:file,head,digest:sha(readFileSync(file))};};
   const positive=zip('original'),report=await verifyDeliveredSession(positive);
   assert.equal(report.turns,2);assert.equal(report.native_chat,'NOT_ATTESTED');
-  assert.deepEqual(report.qualified,{status:'PASS_SCOPED',turns:1,duplicate_transitions:0,missing_operator_denied:true,private_diary:'READBACK_VERIFIED',native_chat:'NOT_ATTESTED'});
+  assert.deepEqual(report.qualified,{status:'PASS_SCOPED',turns:2,bounded_io_direct:true,duplicate_transitions:0,missing_operator_denied:true,private_diary:'READBACK_VERIFIED',native_chat:'NOT_ATTESTED'});
   await assert.rejects(verifyDeliveredSession({...positive,digest:'0'.repeat(64)}),/ARCHIVE_DIGEST_MISMATCH/);
   const lock=JSON.parse(readFileSync(join(stage,'source-lock.json'),'utf8'));
   const entry=lock.handoff_setup.find(x=>x.path==='project/PROMPT.md');

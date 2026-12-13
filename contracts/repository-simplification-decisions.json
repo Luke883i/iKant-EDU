@@ -2798,6 +2798,17 @@
           }
         },
         {
+          "path": "test/product-delivery.test.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "acff2672624fdcca9296360b216f87d5ecdc4152"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "71b46a641afd345095172aa58889323be45ea5d6"
+          }
+        },
+        {
           "path": "test/r11-self-regulation.test.mjs",
           "before": {
             "mode": "100644",
