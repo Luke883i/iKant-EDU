@@ -225,7 +225,15 @@ export function verifyHostConstitution(h,paths){
 // bootstrap qualification even if their executables stay byte-identical.
 const SURFACES={BOOTSTRAP:['src/session-bootstrap.mjs','src/session-chat.mjs','scripts/session-chat-readiness.mjs'],HANDOFF:['scripts/build-session-handoff.mjs','scripts/verify-session-handoff.py','scripts/k2-handoff-contract-check.mjs','.github/workflows/session-handoff.yml'],PROMPT:['project/PROMPT.md'],ONESHELL:['project/ONESHELL_PRESENTATION.md','src/oneshell-visual.mjs'],INSTALL_GUIDE:['project/INSTALL_SESSION_CHAT.md'],DIARY:['project/COGNITIVE_BACKLOG_PRESENTATION.md','src/cognitive-backlog.mjs','src/store.mjs']};
 const delivered=p=>p.startsWith('src/')||p.startsWith('project/')||['README.md','docs/COGNITIVE_RESPONSIBILITIES.md','docs/MCP_FIRST_DEVELOPER.md','docs/ROADMAP.md','contracts/documentation-reader-dod.json','ontology.json','package.json','assets/cognitive-backlog-template.html','assets/branding/ikant-oneshell.png'].includes(p);
-function knownImpact(name,path){return SURFACES[name].includes(path)||((name==='HANDOFF'||name==='BOOTSTRAP')&&delivered(path))||(['PROMPT','ONESHELL','INSTALL_GUIDE','DIARY'].includes(name)&&path==='contracts/session-chat-a-owner-dod.json')||(['PROMPT','ONESHELL','INSTALL_GUIDE'].includes(name)&&path==='src/session-chat.mjs');}
+// The four setup documents form one coupled Host contract (each is a separate
+// owner, not a separate authority). PROMPT explicitly names OneShell, the guide
+// and diary; the guide binds all four to the same handoff setup lock. A change
+// in any of their known shared owners therefore requires an impact disposition,
+// not an unsupported NO_IMPACT. This is conservative, not dynamic closure.
+const HOST_SETUP_SURFACES=new Set(['PROMPT','ONESHELL','INSTALL_GUIDE','DIARY']);
+const PACKAGE_BOUNDARY=new Set([...SURFACES.BOOTSTRAP,...SURFACES.HANDOFF]);
+const HOST_SETUP_DEPENDENCIES=new Set([...HOST_OWNERS.flat(),...PACKAGE_BOUNDARY,...SURFACES.ONESHELL,...SURFACES.DIARY,'src/oneshell.mjs','assets/branding/ikant-oneshell.png','assets/cognitive-backlog-template.html']);
+function knownImpact(name,path){return SURFACES[name].includes(path)||((name==='HANDOFF'||name==='BOOTSTRAP')&&(delivered(path)||PACKAGE_BOUNDARY.has(path)))||(HOST_SETUP_SURFACES.has(name)&&HOST_SETUP_DEPENDENCIES.has(path));}
 function verifyEnterpriseTrace(t,identity,c){
  const e=enterpriseOf(c),p=t.enterprise;
  must(p&&p.profile===e.profile.id&&p.destination===e.destination&&typeof p.selected_obligation==='string'&&/^(?:E[1-6](?::[A-Z0-9-]+)?|VERIFY|OPERATE)$/.test(p.selected_obligation)&&p.next_obligation===e.next_obligation&&isText(p.alternative)&&isText(p.risk)&&isText(p.survivors)&&isText(p.stop_or_replan_reason),'EC_TRACE_FIELDS');

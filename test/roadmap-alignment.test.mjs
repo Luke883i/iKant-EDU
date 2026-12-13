@@ -287,7 +287,7 @@ test('Host constitution: preserves all findings, invariant meanings, DoDs and ac
 function ecTraceFixture(){
  const changes=[{path:'project/PROMPT.md',before:'100644 blob a',after:'100644 blob b'}];
  const ident={base_head:'a'.repeat(40),previous_packet:'b'.repeat(40),before_next:'ENGINEERING',changes,requireEnterprise:true,verifiedAdvance:false};
- const impacts=Object.fromEntries(['BOOTSTRAP','HANDOFF','PROMPT','ONESHELL','INSTALL_GUIDE','DIARY'].map(name=>[name,{decision:name==='PROMPT'?'UPDATED':['BOOTSTRAP','HANDOFF'].includes(name)?'REQUALIFIED':'NO_IMPACT',changed_paths:['BOOTSTRAP','HANDOFF','PROMPT'].includes(name)?['project/PROMPT.md']:[],reason:'Independent structural test disposition',consumer_evidence:'Fixture known consumer dependencies',oracles:['test named positive and negative oracle']} ]));
+ const impacts=Object.fromEntries(['BOOTSTRAP','HANDOFF','PROMPT','ONESHELL','INSTALL_GUIDE','DIARY'].map(name=>[name,{decision:name==='PROMPT'?'UPDATED':'REQUALIFIED',changed_paths:['project/PROMPT.md'],reason:'Independent structural test disposition',consumer_evidence:'Fixture known consumer dependencies',oracles:['test named positive and negative oracle']} ]));
  const t={schema:'ikant-roadmap-convergence-trace/2',...ident,after_next:'ENGINEERING',decision:'REPLAN',intent:'Keep engineering but replan concrete scope.',before_assessment:'Previous selection missed an observed Host defect.',after_assessment:'Select the Host transaction boundary instead.',next_action:'Reproduce the observed stale journal and completion mismatch.',rollback:'Revert the governance change without touching private state.',falsifiers:[{hypothesis:'Previous sequence is sufficient.',counterexample:'Observed stale pending journal survives turn.',oracle:'independent fixture oracle',status:'REFUTED'}],external:'BLOCKED_EXTERNAL',attestation:'HOST_REPORTED_NOT_INDEPENDENTLY_ATTESTED',enterprise:{profile:ec(candidate).profile.id,destination:ec(candidate).destination,selected_obligation:'E1',next_obligation:ec(candidate).next_obligation,alternative:'Continue the old sequence without a Host gate.',risk:'Host and external actual delivery remain open.',survivors:'Observed Host journal and other unresolved field limits.',stop_or_replan_reason:'Counterexample changes next concrete selection.',stalled:false,blocker:'',affected_acceptance:'OPEN',impacts}};
  return {t,ident};
 }
@@ -296,6 +296,17 @@ test('Enterprise per-PR: same macro replan, exact surface matrix, no false advan
  for(const [edit,error] of [[x=>x.schema='ikant-roadmap-convergence-trace/1','EC_TRACE_DOWNGRADE'],[x=>delete x.enterprise.impacts.DIARY,'EC_IMPACT_SET'],[x=>x.enterprise.impacts.PROMPT.changed_paths=[],'EC_IMPACT_PATHS'],[x=>x.enterprise.impacts.PROMPT.decision='NO_IMPACT','EC_FALSE_NO_IMPACT'],[x=>x.enterprise.impacts.HANDOFF.oracles=[],'EC_MISSING_REQUALIFICATION'],[x=>x.enterprise.impacts.DIARY.decision='UPDATED','EC_FALSE_UPDATE'],[x=>x.falsifiers[0].status='NOT_RUN','EC_REPLAN_WITHOUT_COUNTEREXAMPLE'],[x=>x.decision='ADVANCE','EC_FALSE_ADVANCE'],[x=>x.decision='STOP','EC_STOP_WITHOUT_BLOCKER'],[x=>{x.decision='KEEP';x.enterprise.stalled=true;},'EC_NO_PROGRESS']]){const n=structuredClone(t);edit(n);assert.throws(()=>verifyConvergenceTrace(n,ident,candidate),new RegExp(error));}
  const stopped=structuredClone(t);stopped.decision='STOP';stopped.enterprise.stalled=true;stopped.enterprise.blocker='No new authorized evidence producing action.';assert.equal(verifyConvergenceTrace(stopped,ident,candidate),true);
  const advance=structuredClone(t);advance.decision='ADVANCE';assert.equal(verifyConvergenceTrace(advance,{...ident,verifiedAdvance:true},candidate),true); // trusted fixture, not actual product progress
+});
+test('Enterprise coupled Host setup: a changed Prompt cannot be NO_IMPACT for dependent OneShell, guide or diary',()=>{
+ const {t,ident}=ecTraceFixture();assert.equal(verifyConvergenceTrace(t,ident,candidate),true);
+ for(const name of ['ONESHELL','INSTALL_GUIDE','DIARY']){
+  const n=structuredClone(t);n.enterprise.impacts[name].decision='NO_IMPACT';n.enterprise.impacts[name].changed_paths=[];
+  assert.throws(()=>verifyConvergenceTrace(n,ident,candidate),new RegExp('EC_IMPACT_PATHS:'+name));
+  n.enterprise.impacts[name].changed_paths=['project/PROMPT.md'];assert.throws(()=>verifyConvergenceTrace(n,ident,candidate),new RegExp('EC_FALSE_NO_IMPACT:'+name));
+ }
+ const noImpact=structuredClone(t),changes=[{path:'archive/legacy/unrelated-historical-note.md',before:null,after:'100644 blob x'}];noImpact.changes=changes;
+ for(const row of Object.values(noImpact.enterprise.impacts)){row.decision='NO_IMPACT';row.changed_paths=[];}
+ assert.equal(verifyConvergenceTrace(noImpact,{...ident,changes},candidate),true);
 });
 test('Enterprise actual checker physical lesions: negative guards and neutral source restoration',()=>{
  const dir=mkdtempSync(join(tmpdir(),'ikant-ec-code-'));try{
