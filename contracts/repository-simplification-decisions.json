@@ -1955,7 +1955,7 @@
           },
           "after": {
             "mode": "100644",
-            "sha": "211a75b921f0bcd55556e569a59ffe77fe072a2e"
+            "sha": "42d2a3fdb5f60fc472c58c0cda797b259ca83855"
           }
         },
         {
@@ -1981,6 +1981,28 @@
           }
         },
         {
+          "path": "scripts/adaptive-local-adoption.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "068ce102e19cde550d9a6c7c6b2ed6698930f0a8"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "efee2c6dbf4c92006805186ac348c416ca857097"
+          }
+        },
+        {
+          "path": "scripts/adaptive-recurrent-learning.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "b50ab4afe71595a7e6f3f7420417bdf02da3f2da"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "92b6c0c4d063af6e31fb9bc713d0fb6719aafc9e"
+          }
+        },
+        {
           "path": "scripts/falsify-session-transaction-recovery.mjs",
           "before": {
             "mode": "100644",
@@ -2000,6 +2022,28 @@
           "after": {
             "mode": "100644",
             "sha": "c5545049ff2cadfad7be73e62dc52629525d4356"
+          }
+        },
+        {
+          "path": "test/adaptive-local-adoption.test.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "f33e34346c715ef1d9f8abe69086daa0d3d3b1af"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "3586468b4cf2b148bc2d62e9774349f3aff2ff78"
+          }
+        },
+        {
+          "path": "test/adaptive-recurrent-learning.test.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "c4861a79646ec9286f611704215fa3805dbf92d9"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "b9c2e08059008b06760713c3027c8cb23706faf8"
           }
         },
         {
