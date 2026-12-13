@@ -926,6 +926,8 @@ test('E2 Host recovery source migration preserves an actual predecessor checkpoi
 // H4 scoped revocation successor; preserve the real prior checkpoint explicitly.
 test('E2 Host consent source migration preserves an actual predecessor checkpoint',()=>assertPinnedMethodMigration('491a8c643457a2ccffeca4e1603d00019411bde6','307d19e3eaf32c1103e91e1e193457fe1126017de2d7a2a3271596a1f0c9df4e','efee2c6dbf4c92006805186ac348c416ca857097'));
 
-// Central IO: explicit exact predecessor migration; historical observations survive,
-// but retained rules must be requalified by the existing method epoch policy.
-test('Central IO source migration preserves an actual predecessor checkpoint',()=>assertPinnedMethodMigration('020f52d67f3e4355443659d105ab4176d3806de6','0ec08e34041f12cf33c3d0b8b5bfbcbe6c8f0ae2c981e98252e2683334acbcbc','8b3e97a25b3de7be7d9d23a6340fcb5d65483b59'));
+// E3.0bis receipt-only K2 successor; preserve the real prior checkpoint explicitly.
+test('E3 K2 receipt source migration preserves an actual predecessor checkpoint',()=>assertPinnedMethodMigration('020f52d67f3e4355443659d105ab4176d3806de6','0ec08e34041f12cf33c3d0b8b5bfbcbe6c8f0ae2c981e98252e2683334acbcbc','8b3e97a25b3de7be7d9d23a6340fcb5d65483b59'));
+
+// Central IO: migrate the actual merged K2 predecessor; retain the inherited K2 oracle.
+test('Central IO source migration preserves an actual predecessor checkpoint',()=>assertPinnedMethodMigration('ce9c4ff37ef6bb558026840d73664d838bc31bf8','c8a449fbb94ef08e63ebd922a6dc9c0a0628f4525b7f598524dbba9b270ceeee','9ca419d9e9f50f64eab02c18dfb6ddfa21807e50'));

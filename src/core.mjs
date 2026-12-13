@@ -610,7 +610,7 @@ export function retractSourceFamily(state,{sourceFingerprint},principal='local',
  retireCognitiveDeltas(next,outcomeDependent);
  // Never send revoked claim text from cached context to a later provider turn.
  if(already&&!affectedClaims.length&&!outcomeDependent.length)
-  return {state:next,status:'ALREADY_REVOKED',affectedClaims:[],removedSources:0,
+  return {state:frozen(state),status:'ALREADY_REVOKED',noWrite:true,affectedClaims:[],removedSources:0,
     physical_backup_erasure:'NOT_ATTESTED',evidence_class:'CALLER_ATTRIBUTED_NOT_WORLD_VERIFIED'};
  if(affectedClaims.length||outcomeDependent.length||activeIds.size!==activeMemoryEpisodes(state).length){next.recent=[];next.self.workspace=[];next.last=null;next.procedural=initialProcedural();}
  next.seq++;
