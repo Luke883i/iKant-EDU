@@ -1,14 +1,14 @@
 {
   "schema": "ikant-roadmap-reconciliation/1",
-  "base_head": "65f5a78339b981127a8f83354e796a147ca57e40",
-  "benchmark_blob": "1b5c2be77c3924051cc53a9dca250d177874737e",
+  "base_head": "1de08846f68aa698cc416830877aa158cccda1c8",
+  "benchmark_blob": "f50522ad2b0f113612d43d4243e3c050c344ce74",
   "candidate_blob": "f50522ad2b0f113612d43d4243e3c050c344ce74",
   "source_status": "SESSION_PROPOSAL_REPORTED",
-  "origin": "Authorized reflection 2/2; verified 1bis task packet and authentic main; session proposal preserved separately from canonical benchmark.",
+  "origin": "E2 Host Turn Integrity after PR140: cumulative audit, native local carrier tests, source-bound scope",
   "authority": "PROPOSAL_ONLY_NO_APPROVAL",
   "relay": "REQUIRED_NOT_ATTESTED",
-  "selected": "ENGINEERING:E1",
-  "next_action": "E2:H2-H3: reproduce and repair Host completion correlation and stale journal on supported local path; no replay or scope promotion.",
+  "selected": "ENGINEERING:E2:H2-H3",
+  "next_action": "KEEP E2:H2-H3 pending external authorized carrier journal and trusted-channel witness; local recovery qualified, do not replay.",
   "session": {
     "global": [
       {
@@ -166,7 +166,7 @@
         "needs": [],
         "status": "OPEN",
         "exit": "Bounded supported profile with verified Host contract, security and state integrity, attributable behavior and maintainable justified owners, known limitations and reversible lifecycle. No universal research optimization.",
-        "next": "One governance PR: scoped exit, Host constitution, mandatory per-PR impact; next highest demonstrated Host transaction risk."
+        "next": "E2:H2-H3: local relay correlation and terminal disposition; external journal owner and trusted-channel witness remain open."
       },
       {
         "id": "VERIFY",
@@ -287,8 +287,21 @@
         "fields": []
       },
       {
-        "id": "SESSION_ONLY:RETICULUM:EC_SCOPED_EXIT",
-        "fields": []
+        "id": "DIFF:RETICULUM:EC_SCOPED_EXIT",
+        "fields": [
+          "conditions",
+          "destination",
+          "external",
+          "goal",
+          "host_contract",
+          "next_obligation",
+          "next_work",
+          "profile",
+          "release",
+          "scope_rule",
+          "verification",
+          "witnesses"
+        ]
       },
       {
         "id": "REPO_ONLY:RETICULUM:GLOBAL_STOP",
@@ -530,157 +543,137 @@
         ]
       }
     ],
-    "source_changes": [
-      "$.roadmap_alignment.convergence.active_route.enterprise",
-      "$.roadmap_alignment.convergence.active_route.schema"
-    ]
+    "source_changes": []
   },
   "dispositions": [
     {
       "id": "DIFF:GLOBAL:K0",
       "action": "KEEP_GAP",
-      "reason": "Preserve explicit difference between session proposal and canonical historical or scoped contract; no implied closure.",
-      "evidence": "contracts/canonical-roadmap.json; verified comparison on authentic base and candidate"
+      "reason": "Preserve explicit historical and scoped gap; no new acceptance or scientific promotion.",
+      "evidence": "Native roadmap comparison on exact BASE and candidate; no historical AND waived."
     },
     {
       "id": "DIFF:GLOBAL:K1",
       "action": "KEEP_GAP",
-      "reason": "Preserve explicit difference between session proposal and canonical historical or scoped contract; no implied closure.",
-      "evidence": "contracts/canonical-roadmap.json; verified comparison on authentic base and candidate"
+      "reason": "Preserve explicit historical and scoped gap; no new acceptance or scientific promotion.",
+      "evidence": "Native roadmap comparison on exact BASE and candidate; no historical AND waived."
     },
     {
       "id": "DIFF:GLOBAL:K2",
       "action": "KEEP_GAP",
-      "reason": "Preserve explicit difference between session proposal and canonical historical or scoped contract; no implied closure.",
-      "evidence": "contracts/canonical-roadmap.json; verified comparison on authentic base and candidate"
+      "reason": "Preserve explicit historical and scoped gap; no new acceptance or scientific promotion.",
+      "evidence": "Native roadmap comparison on exact BASE and candidate; no historical AND waived."
     },
     {
       "id": "DIFF:GLOBAL:K3",
       "action": "KEEP_GAP",
-      "reason": "Preserve explicit difference between session proposal and canonical historical or scoped contract; no implied closure.",
-      "evidence": "contracts/canonical-roadmap.json; verified comparison on authentic base and candidate"
+      "reason": "Preserve explicit historical and scoped gap; no new acceptance or scientific promotion.",
+      "evidence": "Native roadmap comparison on exact BASE and candidate; no historical AND waived."
     },
     {
       "id": "DIFF:GLOBAL:K4",
       "action": "KEEP_GAP",
-      "reason": "Preserve explicit difference between session proposal and canonical historical or scoped contract; no implied closure.",
-      "evidence": "contracts/canonical-roadmap.json; verified comparison on authentic base and candidate"
+      "reason": "Preserve explicit historical and scoped gap; no new acceptance or scientific promotion.",
+      "evidence": "Native roadmap comparison on exact BASE and candidate; no historical AND waived."
     },
     {
       "id": "DIFF:GLOBAL:K5",
       "action": "KEEP_GAP",
-      "reason": "Preserve explicit difference between session proposal and canonical historical or scoped contract; no implied closure.",
-      "evidence": "contracts/canonical-roadmap.json; verified comparison on authentic base and candidate"
+      "reason": "Preserve explicit historical and scoped gap; no new acceptance or scientific promotion.",
+      "evidence": "Native roadmap comparison on exact BASE and candidate; no historical AND waived."
     },
     {
       "id": "DIFF:LOCAL:ENGINEERING",
       "action": "KEEP_GAP",
-      "reason": "Preserve explicit difference between session proposal and canonical historical or scoped contract; no implied closure.",
-      "evidence": "contracts/canonical-roadmap.json; verified comparison on authentic base and candidate"
+      "reason": "Preserve explicit historical and scoped gap; no new acceptance or scientific promotion.",
+      "evidence": "Native roadmap comparison on exact BASE and candidate; no historical AND waived."
     },
     {
       "id": "DIFF:LOCAL:OPERATE",
       "action": "KEEP_GAP",
-      "reason": "Preserve explicit difference between session proposal and canonical historical or scoped contract; no implied closure.",
-      "evidence": "contracts/canonical-roadmap.json; verified comparison on authentic base and candidate"
+      "reason": "Preserve explicit historical and scoped gap; no new acceptance or scientific promotion.",
+      "evidence": "Native roadmap comparison on exact BASE and candidate; no historical AND waived."
     },
     {
       "id": "DIFF:LOCAL:VERIFY",
       "action": "KEEP_GAP",
-      "reason": "Preserve explicit difference between session proposal and canonical historical or scoped contract; no implied closure.",
-      "evidence": "contracts/canonical-roadmap.json; verified comparison on authentic base and candidate"
+      "reason": "Preserve explicit historical and scoped gap; no new acceptance or scientific promotion.",
+      "evidence": "Native roadmap comparison on exact BASE and candidate; no historical AND waived."
     },
     {
       "id": "DIFF:RETICULUM:EC_SCOPED_EXIT",
       "action": "KEEP_GAP",
-      "reason": "Preserve explicit difference between session proposal and canonical historical or scoped contract; no implied closure.",
-      "evidence": "contracts/canonical-roadmap.json; verified comparison on authentic base and candidate"
+      "reason": "Preserve explicit historical and scoped gap; no new acceptance or scientific promotion.",
+      "evidence": "Native roadmap comparison on exact BASE and candidate; no historical AND waived."
     },
     {
       "id": "REPO_ONLY:RETICULUM:AUDIT4",
-      "action": "UPDATE_SESSION",
-      "reason": "Historical canonical owner and AND retained; relay to session is required, not independently attested.",
-      "evidence": "contracts/canonical-roadmap.json; verified comparison on authentic base and candidate"
+      "action": "KEEP_GAP",
+      "reason": "Preserve explicit historical and scoped gap; no new acceptance or scientific promotion.",
+      "evidence": "Native roadmap comparison on exact BASE and candidate; no historical AND waived."
     },
     {
       "id": "REPO_ONLY:RETICULUM:CONVERGENCE_DETAIL",
-      "action": "UPDATE_SESSION",
-      "reason": "Historical canonical owner and AND retained; relay to session is required, not independently attested.",
-      "evidence": "contracts/canonical-roadmap.json; verified comparison on authentic base and candidate"
+      "action": "KEEP_GAP",
+      "reason": "Preserve explicit historical and scoped gap; no new acceptance or scientific promotion.",
+      "evidence": "Native roadmap comparison on exact BASE and candidate; no historical AND waived."
     },
     {
       "id": "REPO_ONLY:RETICULUM:GLOBAL_STOP",
-      "action": "UPDATE_SESSION",
-      "reason": "Historical canonical owner and AND retained; relay to session is required, not independently attested.",
-      "evidence": "contracts/canonical-roadmap.json; verified comparison on authentic base and candidate"
+      "action": "KEEP_GAP",
+      "reason": "Preserve explicit historical and scoped gap; no new acceptance or scientific promotion.",
+      "evidence": "Native roadmap comparison on exact BASE and candidate; no historical AND waived."
     },
     {
       "id": "REPO_ONLY:RETICULUM:HISTORICAL_F_PHASES",
-      "action": "UPDATE_SESSION",
-      "reason": "Historical canonical owner and AND retained; relay to session is required, not independently attested.",
-      "evidence": "contracts/canonical-roadmap.json; verified comparison on authentic base and candidate"
+      "action": "KEEP_GAP",
+      "reason": "Preserve explicit historical and scoped gap; no new acceptance or scientific promotion.",
+      "evidence": "Native roadmap comparison on exact BASE and candidate; no historical AND waived."
     },
     {
       "id": "REPO_ONLY:RETICULUM:LOCAL_DEFERRED",
-      "action": "UPDATE_SESSION",
-      "reason": "Historical canonical owner and AND retained; relay to session is required, not independently attested.",
-      "evidence": "contracts/canonical-roadmap.json; verified comparison on authentic base and candidate"
+      "action": "KEEP_GAP",
+      "reason": "Preserve explicit historical and scoped gap; no new acceptance or scientific promotion.",
+      "evidence": "Native roadmap comparison on exact BASE and candidate; no historical AND waived."
     },
     {
       "id": "REPO_ONLY:RETICULUM:OPERATIONAL_ENTRY",
-      "action": "UPDATE_SESSION",
-      "reason": "Historical canonical owner and AND retained; relay to session is required, not independently attested.",
-      "evidence": "contracts/canonical-roadmap.json; verified comparison on authentic base and candidate"
+      "action": "KEEP_GAP",
+      "reason": "Preserve explicit historical and scoped gap; no new acceptance or scientific promotion.",
+      "evidence": "Native roadmap comparison on exact BASE and candidate; no historical AND waived."
     },
     {
       "id": "REPO_ONLY:RETICULUM:SOURCE_ORACLES",
-      "action": "UPDATE_SESSION",
-      "reason": "Historical canonical owner and AND retained; relay to session is required, not independently attested.",
-      "evidence": "contracts/canonical-roadmap.json; verified comparison on authentic base and candidate"
+      "action": "KEEP_GAP",
+      "reason": "Preserve explicit historical and scoped gap; no new acceptance or scientific promotion.",
+      "evidence": "Native roadmap comparison on exact BASE and candidate; no historical AND waived."
     },
     {
       "id": "REPO_ONLY:RETICULUM:TYPED_AND",
-      "action": "UPDATE_SESSION",
-      "reason": "Historical canonical owner and AND retained; relay to session is required, not independently attested.",
-      "evidence": "contracts/canonical-roadmap.json; verified comparison on authentic base and candidate"
-    },
-    {
-      "id": "SESSION_ONLY:RETICULUM:EC_SCOPED_EXIT",
-      "action": "UPDATE_REPOSITORY",
-      "reason": "Canonical scoped exit added; remaining semantic differences are not erased.",
-      "evidence": "contracts/canonical-roadmap.json; verified comparison on authentic base and candidate"
+      "action": "KEEP_GAP",
+      "reason": "Preserve explicit historical and scoped gap; no new acceptance or scientific promotion.",
+      "evidence": "Native roadmap comparison on exact BASE and candidate; no historical AND waived."
     },
     {
       "id": "SESSION_ONLY:RETICULUM:HOST_CONSTITUTION",
       "action": "KEEP_GAP",
-      "reason": "Preserve explicit difference between session proposal and canonical historical or scoped contract; no implied closure.",
-      "evidence": "contracts/canonical-roadmap.json; verified comparison on authentic base and candidate"
+      "reason": "Preserve explicit historical and scoped gap; no new acceptance or scientific promotion.",
+      "evidence": "Native roadmap comparison on exact BASE and candidate; no historical AND waived."
     },
     {
       "id": "SESSION_ONLY:RETICULUM:PER_PR_REFALSIFICATION",
       "action": "KEEP_GAP",
-      "reason": "Preserve explicit difference between session proposal and canonical historical or scoped contract; no implied closure.",
-      "evidence": "contracts/canonical-roadmap.json; verified comparison on authentic base and candidate"
+      "reason": "Preserve explicit historical and scoped gap; no new acceptance or scientific promotion.",
+      "evidence": "Native roadmap comparison on exact BASE and candidate; no historical AND waived."
     },
     {
       "id": "SESSION_ONLY:RETICULUM:SCC_DERIVED",
       "action": "KEEP_GAP",
-      "reason": "Preserve explicit difference between session proposal and canonical historical or scoped contract; no implied closure.",
-      "evidence": "contracts/canonical-roadmap.json; verified comparison on authentic base and candidate"
+      "reason": "Preserve explicit historical and scoped gap; no new acceptance or scientific promotion.",
+      "evidence": "Native roadmap comparison on exact BASE and candidate; no historical AND waived."
     }
   ],
-  "source_decisions": [
-    {
-      "path": "$.roadmap_alignment.convergence.active_route.enterprise",
-      "reason": "Implement the single active route scoped exit with positive evidence criteria; retain historical route and global first-open gate.",
-      "evidence": "Reflection 1bis as-is probes and native roadmap-alignment tests; E1-E6 fixture and negative guards"
-    },
-    {
-      "path": "$.roadmap_alignment.convergence.active_route.schema",
-      "reason": "Implement the single active route scoped exit with positive evidence criteria; retain historical route and global first-open gate.",
-      "evidence": "Reflection 1bis as-is probes and native roadmap-alignment tests; E1-E6 fixture and negative guards"
-    }
-  ],
+  "source_decisions": [],
   "f05_development_stop": {
     "schema": "ikant-f05-development-stop/1",
     "scope": "SCOPED_DEVELOPMENT_DELIVERY_ONLY",
@@ -825,93 +818,87 @@
     ]
   },
   "convergence_trace": {
-    "base_head": "65f5a78339b981127a8f83354e796a147ca57e40",
-    "previous_packet": "fa14778c3bd966c2a1afc113d3a2e4f6ef3b0a6e",
+    "base_head": "1de08846f68aa698cc416830877aa158cccda1c8",
+    "previous_packet": "8f81e0e1ae0ad6d93c1edcbe1cf5e8551f65e8ce",
     "before_next": "ENGINEERING",
     "changes": [
       {
-        "path": "AGENTS.md",
-        "before": "100644 blob 20efa910d7aa11e2ea3b2686bc262f73e8d3c248",
-        "after": "100644 blob bc15a165b2912450ee359ff34c7c131675e1f5f8"
-      },
-      {
-        "path": "contracts/canonical-roadmap.json",
-        "before": "100644 blob 1b5c2be77c3924051cc53a9dca250d177874737e",
-        "after": "100644 blob f50522ad2b0f113612d43d4243e3c050c344ce74"
-      },
-      {
         "path": "contracts/documentation-reader-dod.json",
-        "before": "100644 blob 226b77a2ae8ae733cc941be1081b4f91c0a2995e",
-        "after": "100644 blob 331adb778dda4d48a96bd6e8b058cd4d97c7a798"
+        "before": "100644 blob 331adb778dda4d48a96bd6e8b058cd4d97c7a798",
+        "after": "100644 blob 211a75b921f0bcd55556e569a59ffe77fe072a2e"
       },
       {
         "path": "contracts/repository-simplification-decisions.json",
-        "before": "100644 blob a653b4ab269ff97311a6852cd707002bb86d1d3b",
-        "after": "100644 blob 1239e64dee22b449fb4512570dd2e4a63e7cc839"
+        "before": "100644 blob 1239e64dee22b449fb4512570dd2e4a63e7cc839",
+        "after": "100644 blob 8613e3af5a8eb5b75f82475bca294910acaff2fa"
       },
       {
-        "path": "contracts/session-chat-a-owner-dod.json",
-        "before": "100644 blob c4492709ed677927383882954707539abe99e323",
-        "after": "100644 blob ec4f1469e7948874f3096a229b1575ba49e445b8"
+        "path": "project/INSTALL_SESSION_CHAT.md",
+        "before": "100644 blob e21c26075f1709c96238db8614797654f0dcf6e1",
+        "after": "100644 blob 605db492790a17234d1b1a558e97fdd40a6da4ab"
       },
       {
-        "path": "docs/ROADMAP.md",
-        "before": "100644 blob 5d43a62b81d37e710ad563e70808bb2166f562a2",
-        "after": "100644 blob cc8559a7e1d61c59afddd7aa577c618a8eb99f9a"
+        "path": "project/PROMPT.md",
+        "before": "100644 blob a8045dad9ad3ec5b43262fc6930d165be6d3d1fb",
+        "after": "100644 blob 9ce025f4d384b3c7c1bcc649d009d293e3ed4496"
       },
       {
-        "path": "scripts/recurrent-integral-completion.mjs",
-        "before": "100644 blob ddaffd29dfdf7e2e8cf6908f7de6f893ec346c8e",
-        "after": "100644 blob 693bf98b6557ad53964aadb898fe9a85e1ba2b60"
+        "path": "scripts/falsify-session-transaction-recovery.mjs",
+        "before": "100644 blob 8b7e9382788fd73c254228110293722cb4a35789",
+        "after": "100644 blob 8bfb9f219c89d56cd422456cae50c725427a3fef"
       },
       {
-        "path": "scripts/roadmap-alignment.mjs",
-        "before": "100644 blob 25a1e198e69605359d6ddcd47d55ddec343ed9be",
-        "after": "100644 blob 859c1f073659f9cd9deea00a4d878fc18f1cb89e"
+        "path": "src/session-chat.mjs",
+        "before": "100644 blob f124b1f3261a0a95ae9eedb6df064ca5ddd260a2",
+        "after": "100644 blob c5545049ff2cadfad7be73e62dc52629525d4356"
+      },
+      {
+        "path": "test/diary-single-consent.test.mjs",
+        "before": "100644 blob e55654fecc3b5236078343fa58f9e8651c5a3f33",
+        "after": "100644 blob 076b2bd7c5d4da7e995ff1ee9abc1b78c9f73365"
       },
       {
         "path": "test/repository-simplification-contract.test.mjs",
-        "before": "100644 blob a4e6638eeb42bcf615b6dd6608f85a37b73f43ad",
-        "after": "100644 blob 3da9b63364471954f03b7ce40a853f1ba2cbb0a8"
+        "before": "100644 blob 3da9b63364471954f03b7ce40a853f1ba2cbb0a8",
+        "after": "100644 blob feae891ef109aa7353c1fc13f57ab4c52b7861ce"
       },
       {
-        "path": "test/roadmap-alignment.test.mjs",
-        "before": "100644 blob 3f7d14afe6519bd56bfd1860d20b8459d311379e",
-        "after": "100644 blob d59ccc3ddde8522853f843ca938710287754d213"
+        "path": "test/session-host-language.test.mjs",
+        "before": "100644 blob 0a457c0d687e6c8dac2ac1e0b9aee0350757d2aa",
+        "after": "100644 blob ca0b8156fc67e3afe790cd3ea2729baf2344cbda"
+      },
+      {
+        "path": "test/session-transaction-recovery.test.mjs",
+        "before": "100644 blob 82420fe2325158d3e8015ee6751810b281588009",
+        "after": "100644 blob 66f543568b532a520b94f0b3ec34be52a67d253c"
       }
     ],
     "schema": "ikant-roadmap-convergence-trace/2",
     "after_next": "ENGINEERING",
-    "decision": "REPLAN",
-    "intent": "Make engineering convergence finite and evidence-bound; consolidate Host constitutional obligations and enforce per-PR impact.",
-    "before_assessment": "The v2 active selector cannot express a qualified positive exit; legacy trace conflates unchanged macro phase with KEEP.",
-    "after_assessment": "Scoped exit and in-phase REPLAN are expressible by native fixture; all actual product witness leaves remain open; the shared setup dependency counterexample is rejected.",
-    "next_action": "E2:H2-H3: reproduce and repair Host completion correlation and stale journal on supported local path; no replay or scope promotion.",
-    "rollback": "Before integration discard branch. After integration revert through authorized successor, requalify source pins, docs and handoff; do not roll back StateVault data.",
+    "decision": "KEEP",
+    "intent": "Qualify bounded local Host completion correlation and last observed terminal diary disposition without replay.",
+    "before_assessment": "As-is core rejects malformed completions; relay APPLIED lacks terminal diary disposition; external pending journal owner absent.",
+    "after_assessment": "Native recovery returns same-process observed terminal metadata only for matching APPLIED ledger; mismatches and replay rejected; actual local diary creation and opt-out reconcile with no repeat file or A; external delivery unproved.",
+    "next_action": "KEEP E2:H2-H3 pending external authorized carrier journal and trusted-channel witness; local recovery qualified, do not replay.",
+    "rollback": "Revert scoped relay, Prompt, guide and successor evidence via authorized source successor; do not revert StateVault state or replay an uncertain request.",
     "falsifiers": [
       {
-        "hypothesis": "The v2 selector supports a qualified positive engineering exit",
-        "counterexample": "As-is probes reject all positive state variants with ENGINEERING_UNATTESTED_PROMOTION",
-        "oracle": "1bis as-is probes; actual candidate test/roadmap-alignment.test.mjs",
+        "hypothesis": "Existing relay APPLIED suffices to reconcile terminal disposition",
+        "counterexample": "Native Recovery transport test on BASE lacks host_terminal; assertion fails.",
+        "oracle": "test/session-transaction-recovery.test.mjs as-is-counterexample and refined-full TAP",
         "status": "REFUTED"
       },
       {
-        "hypothesis": "Same macro phase can legitimately represent a new direction in v2 trace",
-        "counterexample": "As-is same-phase REPLAN is rejected as TRACE_DECISION_MISMATCH",
-        "oracle": "1bis as-is probes and candidate v2 trace native oracle",
+        "hypothesis": "Terminal disposition may be read across scopes or removed without consequence",
+        "counterexample": "Physical host_terminal_missing and host_terminal_scope lesions fail native recovery assertions.",
+        "oracle": "scripts/falsify-session-transaction-recovery.mjs 12/12 killed in isolated local clone",
         "status": "REFUTED"
       },
       {
-        "hypothesis": "Existing local Host contract closes all real Host acceptance obligations",
-        "counterexample": "Historical P05 P07 P14 show correlation/journal/checker gaps; current real Host not exercised",
-        "oracle": "Minimized historical audit crosswalk; new field oracle pending",
-        "status": "NOT_RUN"
-      },
-      {
-        "hypothesis": "Changing the Prompt cannot be falsely declared no impact for the coupled OneShell guide and diary owners",
-        "counterexample": "Actual isolated Git delta 5cdd2a8 altered only Prompt; original candidate accepted NO_IMPACT for three dependent surfaces",
-        "oracle": "Native verifyConvergenceTrace on actual isolated Git delta: ACCEPTED_FALSE_NO_IMPACT then EC_IMPACT_PATHS:ONESHELL; refined coupled-setup test",
-        "status": "REFUTED"
+        "hypothesis": "Local channel correlation establishes real external emitter authentication",
+        "counterexample": "Historical P14 coordinated JSON and hashes do not authenticate channel; external dispatcher unavailable.",
+        "oracle": "Host constitution P14 and local completion negatives, real carrier NOT_RUN",
+        "status": "BLOCKED_EXTERNAL"
       }
     ],
     "external": "BLOCKED_EXTERNAL",
@@ -919,99 +906,117 @@
     "enterprise": {
       "profile": "EC-LOCAL-1",
       "destination": "TECHNICAL_ENTERPRISE_CANDIDATE_NOT_RELEASE",
-      "selected_obligation": "E1",
+      "selected_obligation": "E2:H2-H3",
       "next_obligation": "E2:H2-H3",
-      "alternative": "Reject second roadmap, universal scientific prerequisite and self-declared scoped closure.",
-      "risk": "Exact source successor must preserve historical epochs; external field and scope owner approval unresolved.",
-      "survivors": "P05 P07 P14 runtime/field obligation not repaired; independent witness resolver not yet configured.",
-      "stop_or_replan_reason": "As-is roadmap counterexamples require replan; the actual Prompt lesion required shared setup dependency hardening before acceptance.",
+      "alternative": "Do not introduce a durable duplicate journal or external hook; retain bounded metadata in existing relay, separate external recovery.",
+      "risk": "Local observation can disappear on process loss or replacement; no delivery, persistence, or authenticated external emitter claim.",
+      "survivors": "External pending.json owner and actual channel witness not available; full H2/H3 and profile approval remain open.",
+      "stop_or_replan_reason": "Keep selected obligation; local counterexample repaired; external carrier proof not substitutable.",
       "stalled": false,
       "blocker": "",
       "affected_acceptance": "OPEN",
       "impacts": {
         "BOOTSTRAP": {
-          "decision": "UNKNOWN",
-          "reason": "Consumer behavior and external installation are not certified by a source-only governance change; keep affected acceptance open.",
-          "consumer_evidence": "Actual changed paths; existing native owner tests and exact handoff readback required; no installed Host inference.",
+          "decision": "UPDATED",
+          "reason": "Existing relay/setup consumer explicitly updated or requalified; real Host installation remains external.",
+          "consumer_evidence": "Exact source pins and native recovery, delivery and handoff tests; no new writer.",
           "changed_paths": [
             "contracts/documentation-reader-dod.json",
-            "docs/ROADMAP.md"
+            "project/INSTALL_SESSION_CHAT.md",
+            "project/PROMPT.md",
+            "src/session-chat.mjs"
           ],
           "oracles": [
+            "test/session-transaction-recovery.test.mjs",
+            "test/session-host-language.test.mjs",
             "test/session-handoff.test.mjs",
             "test/oneshell-presentation-owner.test.mjs",
-            "test/session-answer-boundary.test.mjs",
             "test/diary-single-consent.test.mjs"
           ]
         },
         "HANDOFF": {
-          "decision": "UNKNOWN",
-          "reason": "Consumer behavior and external installation are not certified by a source-only governance change; keep affected acceptance open.",
-          "consumer_evidence": "Actual changed paths; existing native owner tests and exact handoff readback required; no installed Host inference.",
+          "decision": "REQUALIFIED",
+          "reason": "Existing relay/setup consumer explicitly updated or requalified; real Host installation remains external.",
+          "consumer_evidence": "Exact source pins and native recovery, delivery and handoff tests; no new writer.",
           "changed_paths": [
             "contracts/documentation-reader-dod.json",
-            "docs/ROADMAP.md"
+            "project/INSTALL_SESSION_CHAT.md",
+            "project/PROMPT.md",
+            "src/session-chat.mjs"
           ],
           "oracles": [
+            "test/session-transaction-recovery.test.mjs",
+            "test/session-host-language.test.mjs",
             "test/session-handoff.test.mjs",
             "test/oneshell-presentation-owner.test.mjs",
-            "test/session-answer-boundary.test.mjs",
             "test/diary-single-consent.test.mjs"
           ]
         },
         "PROMPT": {
-          "decision": "UNKNOWN",
-          "reason": "Consumer behavior and external installation are not certified by a source-only governance change; keep affected acceptance open.",
-          "consumer_evidence": "Actual changed paths; existing native owner tests and exact handoff readback required; no installed Host inference.",
+          "decision": "UPDATED",
+          "reason": "Existing relay/setup consumer explicitly updated or requalified; real Host installation remains external.",
+          "consumer_evidence": "Exact source pins and native recovery, delivery and handoff tests; no new writer.",
           "changed_paths": [
-            "contracts/session-chat-a-owner-dod.json"
+            "project/INSTALL_SESSION_CHAT.md",
+            "project/PROMPT.md",
+            "src/session-chat.mjs"
           ],
           "oracles": [
+            "test/session-transaction-recovery.test.mjs",
+            "test/session-host-language.test.mjs",
             "test/session-handoff.test.mjs",
             "test/oneshell-presentation-owner.test.mjs",
-            "test/session-answer-boundary.test.mjs",
             "test/diary-single-consent.test.mjs"
           ]
         },
         "ONESHELL": {
-          "decision": "UNKNOWN",
-          "reason": "Consumer behavior and external installation are not certified by a source-only governance change; keep affected acceptance open.",
-          "consumer_evidence": "Actual changed paths; existing native owner tests and exact handoff readback required; no installed Host inference.",
+          "decision": "REQUALIFIED",
+          "reason": "Existing relay/setup consumer explicitly updated or requalified; real Host installation remains external.",
+          "consumer_evidence": "Exact source pins and native recovery, delivery and handoff tests; no new writer.",
           "changed_paths": [
-            "contracts/session-chat-a-owner-dod.json"
+            "project/INSTALL_SESSION_CHAT.md",
+            "project/PROMPT.md",
+            "src/session-chat.mjs"
           ],
           "oracles": [
+            "test/session-transaction-recovery.test.mjs",
+            "test/session-host-language.test.mjs",
             "test/session-handoff.test.mjs",
             "test/oneshell-presentation-owner.test.mjs",
-            "test/session-answer-boundary.test.mjs",
             "test/diary-single-consent.test.mjs"
           ]
         },
         "INSTALL_GUIDE": {
-          "decision": "UNKNOWN",
-          "reason": "Consumer behavior and external installation are not certified by a source-only governance change; keep affected acceptance open.",
-          "consumer_evidence": "Actual changed paths; existing native owner tests and exact handoff readback required; no installed Host inference.",
+          "decision": "UPDATED",
+          "reason": "Existing relay/setup consumer explicitly updated or requalified; real Host installation remains external.",
+          "consumer_evidence": "Exact source pins and native recovery, delivery and handoff tests; no new writer.",
           "changed_paths": [
-            "contracts/session-chat-a-owner-dod.json"
+            "project/INSTALL_SESSION_CHAT.md",
+            "project/PROMPT.md",
+            "src/session-chat.mjs"
           ],
           "oracles": [
+            "test/session-transaction-recovery.test.mjs",
+            "test/session-host-language.test.mjs",
             "test/session-handoff.test.mjs",
             "test/oneshell-presentation-owner.test.mjs",
-            "test/session-answer-boundary.test.mjs",
             "test/diary-single-consent.test.mjs"
           ]
         },
         "DIARY": {
-          "decision": "UNKNOWN",
-          "reason": "Consumer behavior and external installation are not certified by a source-only governance change; keep affected acceptance open.",
-          "consumer_evidence": "Actual changed paths; existing native owner tests and exact handoff readback required; no installed Host inference.",
+          "decision": "REQUALIFIED",
+          "reason": "Existing relay/setup consumer explicitly updated or requalified; real Host installation remains external.",
+          "consumer_evidence": "Exact source pins and native recovery, delivery and handoff tests; no new writer.",
           "changed_paths": [
-            "contracts/session-chat-a-owner-dod.json"
+            "project/INSTALL_SESSION_CHAT.md",
+            "project/PROMPT.md",
+            "src/session-chat.mjs"
           ],
           "oracles": [
+            "test/session-transaction-recovery.test.mjs",
+            "test/session-host-language.test.mjs",
             "test/session-handoff.test.mjs",
             "test/oneshell-presentation-owner.test.mjs",
-            "test/session-answer-boundary.test.mjs",
             "test/diary-single-consent.test.mjs"
           ]
         }
