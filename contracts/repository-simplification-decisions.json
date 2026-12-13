@@ -2437,6 +2437,17 @@
           }
         },
         {
+          "path": "test/f05-longitudinal-lab.test.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "bdd9694f8a9fc249aa5e1000f7952ce461e4bb2b"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "53eb0dbbf753daee4fa1c196cc8d620620bfa683"
+          }
+        },
+        {
           "path": "test/k2-session-handoff.test.mjs",
           "before": {
             "mode": "100644",
