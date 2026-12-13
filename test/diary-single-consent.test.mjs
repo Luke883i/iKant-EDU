@@ -112,3 +112,40 @@ test('H2 explicit scoped opt-out in the same noninteractive relay without operat
   const r=await port.next();assert.equal(r.status,'APPLIED');assert.equal(r.answer,null);assert.equal(r.new_turn,false);assert.equal(r.host_terminal.diary_reason,'DIARY_EXPLICIT_OPT_OUT');assert.equal(r.host_terminal.delivery,'NOT_ATTESTED');assert.deepEqual(readdirSync(dir),[]);
  }finally{input.end();await task;output.end();rmSync(dir,{recursive:true,force:true});}
 });
+
+// A witnessed revocation is scoped, just as opt-out and approval are.
+test('H4 revocation does not waive another session preflight', {timeout:15000},async()=>{
+ const dir=mkdtempSync(join(tmpdir(),'diary-revocation-scope-'));
+ const input=new PassThrough(),output=new PassThrough(),lines=createInterface({input:output})[Symbol.asyncIterator]();
+ const task=runHostLanguageLines(input,output,{sourceReceipt:verifyLocalSource({directory:root,expectedHead:head,sourceLock:lock}),diary:{operatorApproved:true,userApproved:true,approvedSession:session,outputDirectory:dir},requireDiary:true,diaryInitiallyEnabled:true});
+ const port={send:x=>input.write(JSON.stringify(x)+'\n'),next:async()=>JSON.parse((await lines.next()).value)};
+ const other={event:'turn',text:'Question from another synthetic scope.',requestId:'other-revocation',session:'other'};
+ try{
+  await status(port,'ACTIVE',false,true);
+  port.send(other);assert.equal((await port.next()).owner_status,'DIARY_PREFLIGHT_CONSENT_SESSION_SCOPE_MISMATCH');
+  port.send({event:'diary_revoke',session,ack:'CALLER_REVOKES_PRIVATE_DIARY'});assert.equal((await port.next()).event,'diary_revoked');
+  await status(port,'REVOKED',true,false);
+  port.send(other);const blocked=await port.next();
+  assert.equal(blocked.owner_status,'DIARY_PREFLIGHT_CONSENT_SESSION_SCOPE_MISMATCH','revocation must not waive unrelated preflight; observed '+(blocked.event??blocked.status));
+  assert.equal(blocked.new_turn,false);assert.deepEqual(readdirSync(dir),[]);
+  const own=await turn(port,'revoked-own');assert.equal(own.d.reason,'DIARY_REVOKED');assert.equal(own.x.owner_receipt.turn,1);
+  port.send({event:'diary_opt_out',session:'other',ack:'CALLER_REQUESTED_NO_DIARY'});assert.equal((await port.next()).event,'diary_opted_out');
+  port.send(other);const h=await port.next();assert.equal(h.event,'host_language_request');assert.equal(h.session,'other');
+  port.send({event:'host_completion',requestId:h.requestId,challenge:h.challenge,prompt_sha256:h.prompt_sha256,answer:'Risposta sintetica per la sessione distinta.'});
+  const x=await port.next(),d=await port.next();assert.equal(x.status,'PASS_SCOPED');assert.equal(x.owner_receipt.turn,1);assert.equal(d.reason,'DIARY_EXPLICIT_OPT_OUT');assert.deepEqual(readdirSync(dir),[]);
+ }finally{input.end();await task;output.end();rmSync(dir,{recursive:true,force:true});}
+});
+
+test('H4 optional relay does not attribute another session revocation to this turn', {timeout:15000},async()=>{
+ const dir=mkdtempSync(join(tmpdir(),'diary-revocation-reason-'));
+ const input=new PassThrough(),output=new PassThrough(),lines=createInterface({input:output})[Symbol.asyncIterator]();
+ const task=runHostLanguageLines(input,output,{sourceReceipt:verifyLocalSource({directory:root,expectedHead:head,sourceLock:lock}),diary:{operatorApproved:true,userApproved:true,approvedSession:session,outputDirectory:dir},requireDiary:false,diaryInitiallyEnabled:true});
+ const port={send:x=>input.write(JSON.stringify(x)+'\n'),next:async()=>JSON.parse((await lines.next()).value)};
+ try{
+  port.send({event:'diary_revoke',session,ack:'CALLER_REVOKES_PRIVATE_DIARY'});assert.equal((await port.next()).event,'diary_revoked');
+  port.send({event:'turn',text:'Question from another optional synthetic scope.',requestId:'other-reason',session:'other'});
+  const h=await port.next();assert.equal(h.event,'host_language_request');assert.equal(h.session,'other');
+  port.send({event:'host_completion',requestId:h.requestId,challenge:h.challenge,prompt_sha256:h.prompt_sha256,answer:'Risposta sintetica per la sessione distinta.'});
+  const x=await port.next(),d=await port.next();assert.equal(x.status,'PASS_SCOPED');assert.equal(d.status,'DOCUMENT_NOT_CREATED');assert.equal(d.reason,'AUTO_DIARY_NOT_ENABLED');assert.deepEqual(readdirSync(dir),[]);
+ }finally{input.end();await task;output.end();rmSync(dir,{recursive:true,force:true});}
+});
