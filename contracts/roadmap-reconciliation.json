@@ -825,12 +825,12 @@
       {
         "path": "contracts/documentation-reader-dod.json",
         "before": "100644 blob 331adb778dda4d48a96bd6e8b058cd4d97c7a798",
-        "after": "100644 blob 211a75b921f0bcd55556e569a59ffe77fe072a2e"
+        "after": "100644 blob 42d2a3fdb5f60fc472c58c0cda797b259ca83855"
       },
       {
         "path": "contracts/repository-simplification-decisions.json",
         "before": "100644 blob 1239e64dee22b449fb4512570dd2e4a63e7cc839",
-        "after": "100644 blob 87852e4658702670e9b612c20dfd0335d6788d81"
+        "after": "100644 blob 56b017e49b7f9e6248480dcd1a8ba93a3d27bfac"
       },
       {
         "path": "project/INSTALL_SESSION_CHAT.md",
@@ -843,6 +843,16 @@
         "after": "100644 blob 9ce025f4d384b3c7c1bcc649d009d293e3ed4496"
       },
       {
+        "path": "scripts/adaptive-local-adoption.mjs",
+        "before": "100644 blob 068ce102e19cde550d9a6c7c6b2ed6698930f0a8",
+        "after": "100644 blob efee2c6dbf4c92006805186ac348c416ca857097"
+      },
+      {
+        "path": "scripts/adaptive-recurrent-learning.mjs",
+        "before": "100644 blob b50ab4afe71595a7e6f3f7420417bdf02da3f2da",
+        "after": "100644 blob 92b6c0c4d063af6e31fb9bc713d0fb6719aafc9e"
+      },
+      {
         "path": "scripts/falsify-session-transaction-recovery.mjs",
         "before": "100644 blob 8b7e9382788fd73c254228110293722cb4a35789",
         "after": "100644 blob 8bfb9f219c89d56cd422456cae50c725427a3fef"
@@ -851,6 +861,16 @@
         "path": "src/session-chat.mjs",
         "before": "100644 blob f124b1f3261a0a95ae9eedb6df064ca5ddd260a2",
         "after": "100644 blob c5545049ff2cadfad7be73e62dc52629525d4356"
+      },
+      {
+        "path": "test/adaptive-local-adoption.test.mjs",
+        "before": "100644 blob f33e34346c715ef1d9f8abe69086daa0d3d3b1af",
+        "after": "100644 blob 3586468b4cf2b148bc2d62e9774349f3aff2ff78"
+      },
+      {
+        "path": "test/adaptive-recurrent-learning.test.mjs",
+        "before": "100644 blob c4861a79646ec9286f611704215fa3805dbf92d9",
+        "after": "100644 blob b9c2e08059008b06760713c3027c8cb23706faf8"
       },
       {
         "path": "test/central-self-handoff-coherence.test.mjs",
@@ -883,7 +903,7 @@
     "decision": "KEEP",
     "intent": "Qualify bounded local Host completion correlation and last observed terminal diary disposition without replay.",
     "before_assessment": "As-is core rejects malformed completions; relay APPLIED lacks terminal diary disposition; external pending journal owner absent.",
-    "after_assessment": "Native recovery returns same-process observed terminal metadata only for matching APPLIED ledger; mismatches and replay rejected; actual local diary creation and opt-out reconcile with no repeat file or A; external delivery unproved. Functional Access historical-guide consumer failure reproduced and corrected using exact successor resolver.",
+    "after_assessment": "Native recovery returns same-process observed terminal metadata only for matching APPLIED ledger; mismatches and replay rejected; actual local diary creation and opt-out reconcile with no repeat file or A; external delivery unproved. Functional Access historical-guide consumer failure reproduced and corrected using exact successor resolver. Both final-HEAD Product Integrity runs exposed stale adoption source pin; the native failure and downstream controller pin failure were reproduced, repinned without weakening guards, and predecessor checkpoint explicitly migrated.",
     "next_action": "KEEP E2:H2-H3 pending external authorized carrier journal and trusted-channel witness; local recovery qualified, do not replay.",
     "rollback": "Revert scoped relay, Prompt, guide and successor evidence via authorized source successor; do not revert StateVault state or replay an uncertain request.",
     "falsifiers": [
@@ -910,6 +930,12 @@
         "counterexample": "PR141 Functional Access run 49117464582 and native central-self coherence reject the changed guide with SCC3_GUIDE_SUCCESSOR.",
         "oracle": "test/central-self-handoff-coherence.test.mjs exact historical and active successor, 36 negative cases",
         "status": "REFUTED"
+      },
+      {
+        "hypothesis": "The unchanged adaptive adapter and controller pins remain valid after the relay change",
+        "counterexample": "Product Integrity runs 49117897463 and 49117895816: SOURCE_DRIFT:src/session-chat.mjs; native recurrent causal memory then fails LEARNING_ADOPTION_DRIFT on adapter-only repin.",
+        "oracle": "test/adaptive-local-adoption.test.mjs lifecycle/source drift; test/adaptive-recurrent-learning.test.mjs causal memory and E2 predecessor migration; five focused native tests pass.",
+        "status": "REFUTED"
       }
     ],
     "external": "BLOCKED_EXTERNAL",
@@ -922,7 +948,7 @@
       "alternative": "Do not introduce a durable duplicate journal or external hook; retain bounded metadata in existing relay, separate external recovery.",
       "risk": "Local observation can disappear on process loss or replacement; no delivery, persistence, or authenticated external emitter claim.",
       "survivors": "External pending.json owner and actual channel witness not available; full H2/H3 and profile approval remain open.",
-      "stop_or_replan_reason": "Keep selected obligation; local counterexample repaired; external carrier proof not substitutable.",
+      "stop_or_replan_reason": "KEEP E2:H2-H3; repair only reproduced CI dependency drift with explicit checkpoint epoch; external carrier proof not substitutable.",
       "stalled": false,
       "blocker": "",
       "affected_acceptance": "OPEN",
@@ -930,7 +956,7 @@
         "BOOTSTRAP": {
           "decision": "UPDATED",
           "reason": "Existing relay/setup consumer explicitly updated or requalified; real Host installation remains external.",
-          "consumer_evidence": "Exact source pins and native recovery, delivery and handoff tests; no new writer.",
+          "consumer_evidence": "Exact source pins and native recovery, delivery and handoff tests; no new writer. Adoption and recurrent controller exact pins and reader bindings requalified; relay and setup bytes unchanged by this corrective delta.",
           "changed_paths": [
             "contracts/documentation-reader-dod.json",
             "project/INSTALL_SESSION_CHAT.md",
@@ -948,7 +974,7 @@
         "HANDOFF": {
           "decision": "REQUALIFIED",
           "reason": "Existing relay/setup consumer explicitly updated or requalified; real Host installation remains external.",
-          "consumer_evidence": "Exact source pins and native recovery, delivery and handoff tests; no new writer.",
+          "consumer_evidence": "Exact source pins and native recovery, delivery and handoff tests; no new writer. Adoption and recurrent controller exact pins and reader bindings requalified; relay and setup bytes unchanged by this corrective delta.",
           "changed_paths": [
             "contracts/documentation-reader-dod.json",
             "project/INSTALL_SESSION_CHAT.md",
@@ -966,7 +992,7 @@
         "PROMPT": {
           "decision": "UPDATED",
           "reason": "Existing relay/setup consumer explicitly updated or requalified; real Host installation remains external.",
-          "consumer_evidence": "Exact source pins and native recovery, delivery and handoff tests; no new writer.",
+          "consumer_evidence": "Exact source pins and native recovery, delivery and handoff tests; no new writer. Adoption and recurrent controller exact pins and reader bindings requalified; relay and setup bytes unchanged by this corrective delta.",
           "changed_paths": [
             "project/INSTALL_SESSION_CHAT.md",
             "project/PROMPT.md",
@@ -983,7 +1009,7 @@
         "ONESHELL": {
           "decision": "REQUALIFIED",
           "reason": "Existing relay/setup consumer explicitly updated or requalified; real Host installation remains external.",
-          "consumer_evidence": "Exact source pins and native recovery, delivery and handoff tests; no new writer.",
+          "consumer_evidence": "Exact source pins and native recovery, delivery and handoff tests; no new writer. Adoption and recurrent controller exact pins and reader bindings requalified; relay and setup bytes unchanged by this corrective delta.",
           "changed_paths": [
             "project/INSTALL_SESSION_CHAT.md",
             "project/PROMPT.md",
@@ -1000,7 +1026,7 @@
         "INSTALL_GUIDE": {
           "decision": "UPDATED",
           "reason": "Existing relay/setup consumer explicitly updated or requalified; real Host installation remains external.",
-          "consumer_evidence": "Exact source pins and native recovery, delivery and handoff tests; no new writer.",
+          "consumer_evidence": "Exact source pins and native recovery, delivery and handoff tests; no new writer. Adoption and recurrent controller exact pins and reader bindings requalified; relay and setup bytes unchanged by this corrective delta.",
           "changed_paths": [
             "project/INSTALL_SESSION_CHAT.md",
             "project/PROMPT.md",
@@ -1017,7 +1043,7 @@
         "DIARY": {
           "decision": "REQUALIFIED",
           "reason": "Existing relay/setup consumer explicitly updated or requalified; real Host installation remains external.",
-          "consumer_evidence": "Exact source pins and native recovery, delivery and handoff tests; no new writer.",
+          "consumer_evidence": "Exact source pins and native recovery, delivery and handoff tests; no new writer. Adoption and recurrent controller exact pins and reader bindings requalified; relay and setup bytes unchanged by this corrective delta.",
           "changed_paths": [
             "project/INSTALL_SESSION_CHAT.md",
             "project/PROMPT.md",
