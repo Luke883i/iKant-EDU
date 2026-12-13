@@ -830,7 +830,7 @@
       {
         "path": "contracts/repository-simplification-decisions.json",
         "before": "100644 blob 1239e64dee22b449fb4512570dd2e4a63e7cc839",
-        "after": "100644 blob 8613e3af5a8eb5b75f82475bca294910acaff2fa"
+        "after": "100644 blob 87852e4658702670e9b612c20dfd0335d6788d81"
       },
       {
         "path": "project/INSTALL_SESSION_CHAT.md",
@@ -851,6 +851,11 @@
         "path": "src/session-chat.mjs",
         "before": "100644 blob f124b1f3261a0a95ae9eedb6df064ca5ddd260a2",
         "after": "100644 blob c5545049ff2cadfad7be73e62dc52629525d4356"
+      },
+      {
+        "path": "test/central-self-handoff-coherence.test.mjs",
+        "before": "100644 blob 68f4e77fb76dc9b7f0a6faa7ee3b6ab48424e98e",
+        "after": "100644 blob d0752da77fc8f2ec466cbcbb42b9ea6ee329a58c"
       },
       {
         "path": "test/diary-single-consent.test.mjs",
@@ -878,7 +883,7 @@
     "decision": "KEEP",
     "intent": "Qualify bounded local Host completion correlation and last observed terminal diary disposition without replay.",
     "before_assessment": "As-is core rejects malformed completions; relay APPLIED lacks terminal diary disposition; external pending journal owner absent.",
-    "after_assessment": "Native recovery returns same-process observed terminal metadata only for matching APPLIED ledger; mismatches and replay rejected; actual local diary creation and opt-out reconcile with no repeat file or A; external delivery unproved.",
+    "after_assessment": "Native recovery returns same-process observed terminal metadata only for matching APPLIED ledger; mismatches and replay rejected; actual local diary creation and opt-out reconcile with no repeat file or A; external delivery unproved. Functional Access historical-guide consumer failure reproduced and corrected using exact successor resolver.",
     "next_action": "KEEP E2:H2-H3 pending external authorized carrier journal and trusted-channel witness; local recovery qualified, do not replay.",
     "rollback": "Revert scoped relay, Prompt, guide and successor evidence via authorized source successor; do not revert StateVault state or replay an uncertain request.",
     "falsifiers": [
@@ -899,6 +904,12 @@
         "counterexample": "Historical P14 coordinated JSON and hashes do not authenticate channel; external dispatcher unavailable.",
         "oracle": "Host constitution P14 and local completion negatives, real carrier NOT_RUN",
         "status": "BLOCKED_EXTERNAL"
+      },
+      {
+        "hypothesis": "Historical SCC3 guide is permanently the current guide",
+        "counterexample": "PR141 Functional Access run 49117464582 and native central-self coherence reject the changed guide with SCC3_GUIDE_SUCCESSOR.",
+        "oracle": "test/central-self-handoff-coherence.test.mjs exact historical and active successor, 36 negative cases",
+        "status": "REFUTED"
       }
     ],
     "external": "BLOCKED_EXTERNAL",
