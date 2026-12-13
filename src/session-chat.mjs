@@ -509,6 +509,12 @@ export async function runHostLanguageLines(input=process.stdin,output=process.st
  let diaryAfterAccepted=!diaryInitiallyEnabled||diary===null?null:createCognitiveDiaryDelivery({
   ...diary,expectedHead:sourceReceipt.expected_head});
  let active=null,pending=null,diaryRevoked=false;
+ // One bounded, process-local disposition observation, not a second journal,
+ // durable witness or permission to replay. No A, receipt body or artifact path.
+ let lastTerminal=null;
+ const withTerminal=observation=>Object.freeze({...observation,host_terminal:
+  observation.status==='APPLIED'&&lastTerminal?.request_id===observation.request_id&&
+  lastTerminal.session===observation.session&&lastTerminal.turn===observation.turn?lastTerminal:null});
  const diaryOptOut=new Set();
  const atlasIntroduced=new Set();
  // A process-local keyed digest binds observations without publishing text or key.
@@ -555,7 +561,7 @@ export async function runHostLanguageLines(input=process.stdin,output=process.st
     e=JSON.parse(line);
     if(e?.event==='reconcile_advanced_turn'){
      if(active)throw new Error('HOST_BRIDGE_BUSY');
-     emit(runtime.reconcileAdvanced(e));continue;
+     emit(withTerminal(runtime.reconcileAdvanced(e)));continue;
     }
     if(line.length>24000&&!['capability','advanced_turn'].includes(e?.event))throw new Error('HOST_BRIDGE_INPUT_TOO_LARGE');
     if(!e||typeof e!=='object'||Array.isArray(e))throw new Error('HOST_BRIDGE_EVENT_INVALID');
@@ -578,7 +584,7 @@ export async function runHostLanguageLines(input=process.stdin,output=process.st
     }
     if(e.event==='reconcile_turn'){
      if(active)throw new Error('HOST_BRIDGE_BUSY');
-     emit(runtime.reconcile(e));continue;
+     emit(withTerminal(runtime.reconcile(e)));continue;
     }
     if(e.event==='capability'){
      if(active)throw new Error('HOST_BRIDGE_BUSY');
@@ -646,9 +652,9 @@ export async function runHostLanguageLines(input=process.stdin,output=process.st
        }
        // Original iKant answer and traditional telemetry are emitted first.
        emit(original);
+       let item;
        if(diaryAfterAccepted&&!diaryOptOut.has(a.session)){
         // A is already published; diary errors cannot revoke or impersonate it.
-        let item;
         try{item=diaryAfterAccepted({hostLanguageRequest:active.hostRequest,ownerOutput:original,originalText:a.text});}
         catch{item={schema:'ikant-cognitive-diary-delivery/1',kind:'HOST_POST_TELEMETRY',
          status:'DOCUMENT_NOT_CREATED',reason:'POST_TURN_DIARY_FAILURE',
@@ -656,16 +662,21 @@ export async function runHostLanguageLines(input=process.stdin,output=process.st
          turn:original.owner_receipt?.turn??null,artifact:null,download_url:null,
          chat_attachment:'NOT_ATTESTED',automatic_chat_hook:false,
          ui_position:'AFTER_TRADITIONAL_TELEMETRY_IN_PROVA'};}
-        emit(item);
        }else{
         // Report a non-creation disposition without implying consent or writes.
-        emit({schema:'ikant-cognitive-diary-delivery/1',kind:'HOST_POST_TELEMETRY',
+        item={schema:'ikant-cognitive-diary-delivery/1',kind:'HOST_POST_TELEMETRY',
          status:'DOCUMENT_NOT_CREATED',reason:diaryOptOut.has(a.session)?'DIARY_EXPLICIT_OPT_OUT':diaryRevoked?'DIARY_REVOKED':'AUTO_DIARY_NOT_ENABLED',
          source_head:sourceReceipt.expected_head,request_id:a.requestId,
          turn:original.owner_receipt?.turn??null,artifact:null,download_url:null,
          chat_attachment:'NOT_ATTESTED',automatic_chat_hook:false,
-         ui_position:'AFTER_TRADITIONAL_TELEMETRY_IN_PROVA'});
+         ui_position:'AFTER_TRADITIONAL_TELEMETRY_IN_PROVA'};
        }
+       emit(item);
+       // Record only after both local output operations. This is not a claim
+       // of receipt by the Host, nor of current existence of any diary file.
+       lastTerminal=Object.freeze({status:'LOCAL_DISPOSITION_RECORDED',source_head:sourceReceipt.expected_head,
+        request_id:a.requestId,session:a.session,turn:original.owner_receipt.turn,
+        diary_status:item.status,diary_reason:item.reason,delivery:'NOT_ATTESTED'});
       }else emit(accepted);
     }).catch(err=>emit(hostIngressBlank(errorCode(err),{
      stateEffect:'UNKNOWN_AFTER_RUNTIME_ATTEMPT',completionObservation:active?.completionObservation??null}))).finally(()=>{active=null;});

@@ -20,6 +20,8 @@ const attacks=[
  ['memory_durability',store,"this.dbPath===':memory:'?'SQLITE_PROCESS_LOCAL_READBACK':'SQLITE_VERIFIED_READBACK'","'SQLITE_VERIFIED_READBACK'",'Recovery in-memory SQLite'],
  ['authorization',host,"input.event!=='reconcile_turn'||input.ack!=='CALLER_REQUESTED_LOCAL_RECONCILIATION'","input.event!=='reconcile_turn'",'Recovery ephemeral:'],
  ['transport',host,"if(e.event==='reconcile_turn'){","if(e.event==='reconcile_turn_REMOVED'){",'Recovery transport:'],
+ ['host_terminal_missing',host,"lastTerminal=Object.freeze({status:'LOCAL_DISPOSITION_RECORDED'","lastTerminal=null;void Object.freeze({status:'LOCAL_DISPOSITION_RECORDED'",'Recovery transport:'],
+ ['host_terminal_scope',host,'lastTerminal.session===observation.session&&lastTerminal.turn===observation.turn','lastTerminal.turn===observation.turn','Recovery transport:'],
  ['automatic_retry',store,"turn:prior.turn,state_seq:state.seq,evidence,delivery:'NOT_ATTESTED',automatic_retry:false","turn:prior.turn,state_seq:state.seq,evidence,delivery:'NOT_ATTESTED',automatic_retry:true",'Recovery ephemeral:']
 ];
 const run=(pattern)=>spawnSync(process.execPath,['--test','--test-name-pattern='+pattern,tests],{cwd:root,encoding:'utf8',timeout:45000,maxBuffer:2**20});

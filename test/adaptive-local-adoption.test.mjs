@@ -75,6 +75,9 @@ test('Adoption source drift permanently blocks selection and new turns',async()=
   writeFileSync(p,Buffer.concat([bytes,Buffer.from('\n// drift\n')]));await assert.rejects(api.openAdaptiveLocalRuntime(args()),/SOURCE_DRIFT/);
   writeFileSync(p,bytes);const visual=join(dir,'src/oneshell-visual.mjs'),original=readFileSync(visual);
   const vr=await api.openAdaptiveLocalRuntime(args());try{await vr.authorize(grant(vr));const before=await vr.readState();writeFileSync(visual,Buffer.concat([original,Buffer.from('\n// visual drift\n')]));await assert.rejects(call(vr,'chat','visual-drift'),/SOURCE_DRIFT/);assert.deepEqual(await vr.readState(),before);writeFileSync(visual,original);await assert.rejects(call(vr,'mcp','visual-restored'),/ADOPTION_SOURCE_BLOCKED/);}finally{await vr.close();}
+  const relay=join(dir,'src/session-chat.mjs'),relayBytes=readFileSync(relay);
+  writeFileSync(relay,Buffer.concat([relayBytes,Buffer.from('\n// relay drift\n')]));await assert.rejects(api.openAdaptiveLocalRuntime(args()),/SOURCE_DRIFT:src\/session-chat.mjs/);
+  writeFileSync(relay,relayBytes);
   const restored=await api.openAdaptiveLocalRuntime(args());await restored.close();
  }finally{rmSync(dir,{recursive:true,force:true});}
 });
