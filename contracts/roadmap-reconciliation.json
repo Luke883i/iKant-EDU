@@ -530,7 +530,7 @@
       {
         "path": "contracts/repository-simplification-decisions.json",
         "before": "100644 blob 92cd006b1916e027794cf8a13cbbaeef0840dd54",
-        "after": "100644 blob 383ffc546c001a48ec7768e685aa7b79453d9377"
+        "after": "100644 blob a653b4ab269ff97311a6852cd707002bb86d1d3b"
       },
       {
         "path": "contracts/session-chat-a-owner-dod.json",
@@ -635,7 +635,7 @@
       {
         "path": "test/repository-simplification-contract.test.mjs",
         "before": "100644 blob 9a60bf41cba163cef6ad4302550de3b1ebab1ed1",
-        "after": "100644 blob 29f8bc227883aefa77ac3a7a50fa917268631251"
+        "after": "100644 blob a4e6638eeb42bcf615b6dd6608f85a37b73f43ad"
       },
       {
         "path": "test/session-handoff.test.mjs",
@@ -657,7 +657,7 @@
     "decision": "KEEP",
     "intent": "Repair the reproduced V4 physical falsifier anchor for scoped diary opt-out, preserving runtime, consent and SCC authority.",
     "before_assessment": "Both PR and push Product Integrity workflows failed at V4 diary post-turn physical falsifiers; local exact PR139 reproduces INVALID_MUTATION disable_post_turn anchor count 0.",
-    "after_assessment": "Rebound disable_post_turn to the current complete opt-out guard. Native V4 baseline passes, all 13 mutants killed, R15 10/10; actual Host and corrected voting CI remain unverified.",
+    "after_assessment": "Rebound disable_post_turn to the current complete opt-out guard; V4 13/13, R15 10/10. Reproduced SCC3_SCOPE_DRIFT after the repair and explicitly bound the added mutator and changed native test bytes in the current draft source transition; historical anchors unchanged. Actual Host and voting CI remain unverified.",
     "next_action": "Verify corrected PR139 voting CI and independent actual Host startup; keep isolated SCC restore blocked pending acceptance.",
     "rollback": "Discard isolated candidate; preserve current state, no replay of accepted request or older SCC writer.",
     "falsifiers": [
@@ -683,6 +683,12 @@
         "hypothesis": "PR139 V4 mutation campaign remains executable after scoped opt-out",
         "counterexample": "Exact CI command returns INVALID_MUTATION disable_post_turn anchor count 0 before correction",
         "oracle": "python3 scripts/cognitive-diary-auto-mutants.py before and after; 13/13 killed, positive baseline PASS",
+        "status": "REFUTED"
+      },
+      {
+        "hypothesis": "The V4 repair is compatible with the original SCC3 exact file scope without reconciliation",
+        "counterexample": "Proposition Composition native job fails repository-simplification-contract; exact local oracle reproduces SCC3_SCOPE_DRIFT",
+        "oracle": "node --test test/repository-simplification-contract.test.mjs; explicit additional path and exact before/after pins",
         "status": "REFUTED"
       }
     ],
