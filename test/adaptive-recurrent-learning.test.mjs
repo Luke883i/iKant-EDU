@@ -925,3 +925,7 @@ test('E2 Host recovery source migration preserves an actual predecessor checkpoi
 
 // H4 scoped revocation successor; preserve the real prior checkpoint explicitly.
 test('E2 Host consent source migration preserves an actual predecessor checkpoint',()=>assertPinnedMethodMigration('491a8c643457a2ccffeca4e1603d00019411bde6','307d19e3eaf32c1103e91e1e193457fe1126017de2d7a2a3271596a1f0c9df4e','efee2c6dbf4c92006805186ac348c416ca857097'));
+
+// Central IO: explicit exact predecessor migration; historical observations survive,
+// but retained rules must be requalified by the existing method epoch policy.
+test('Central IO source migration preserves an actual predecessor checkpoint',()=>assertPinnedMethodMigration('020f52d67f3e4355443659d105ab4176d3806de6','0ec08e34041f12cf33c3d0b8b5bfbcbe6c8f0ae2c981e98252e2683334acbcbc','8b3e97a25b3de7be7d9d23a6340fcb5d65483b59'));
