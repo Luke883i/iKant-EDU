@@ -1632,6 +1632,17 @@
         }
       },
       {
+        "path": "scripts/cognitive-diary-auto-mutants.py",
+        "before": {
+          "mode": "100644",
+          "sha": "1bcee37f9f7cbacfcf9184f2c71de66cfc3f8274"
+        },
+        "after": {
+          "mode": "100644",
+          "sha": "f2accd10aa7645bb61bf933b969fdf7000b46ca3"
+        }
+      },
+      {
         "path": "scripts/recurrent-integral-completion.mjs",
         "before": {
           "mode": "100644",
@@ -1782,7 +1793,7 @@
         },
         "after": {
           "mode": "100644",
-          "sha": "29f8bc227883aefa77ac3a7a50fa917268631251"
+          "sha": "a4e6638eeb42bcf615b6dd6608f85a37b73f43ad"
         }
       },
       {
