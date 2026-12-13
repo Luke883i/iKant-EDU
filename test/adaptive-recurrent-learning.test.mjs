@@ -922,3 +922,6 @@ test('SCC3 Host source migration preserves an actual predecessor checkpoint',()=
 
 // PR141 changes only the Host relay; existing controller checkpoints require an explicit source epoch.
 test('E2 Host recovery source migration preserves an actual predecessor checkpoint',()=>assertPinnedMethodMigration('1de08846f68aa698cc416830877aa158cccda1c8','b638bd8de03eb2e0825416e93bd1a235923d7bafb94c1d6da55ebabd06b6ed28','068ce102e19cde550d9a6c7c6b2ed6698930f0a8'));
+
+// H4 scoped revocation successor; preserve the real prior checkpoint explicitly.
+test('E2 Host consent source migration preserves an actual predecessor checkpoint',()=>assertPinnedMethodMigration('491a8c643457a2ccffeca4e1603d00019411bde6','307d19e3eaf32c1103e91e1e193457fe1126017de2d7a2a3271596a1f0c9df4e','efee2c6dbf4c92006805186ac348c416ca857097'));

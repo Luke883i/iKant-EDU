@@ -2177,6 +2177,125 @@
           }
         }
       ]
+    },
+    {
+      "schema": "ikant-source-successor/1",
+      "source_base_sha": "491a8c643457a2ccffeca4e1603d00019411bde6",
+      "source_base_tree": "b1e12b6c2551cf5242370303c1a23e9465a54eab",
+      "authority": 0,
+      "external_release": "BLOCKED_EXTERNAL",
+      "files": [
+        {
+          "path": "contracts/canonical-roadmap.json",
+          "before": {
+            "mode": "100644",
+            "sha": "13877b0f4ecfd2d360dbad00251690c4149b3ccd"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "7a7e34084843493243fdd0fb546cbebe5999aaa1"
+          }
+        },
+        {
+          "path": "contracts/documentation-reader-dod.json",
+          "before": {
+            "mode": "100644",
+            "sha": "8a6466f91debab9866dc5a61ef1e3d10a8242a44"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "bc29139659bbac31e3d6ad2077a83b7df099feed"
+          }
+        },
+        {
+          "path": "docs/ROADMAP.md",
+          "before": {
+            "mode": "100644",
+            "sha": "5c08421ed112a6c95cf98e649fd18deab2990768"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "f66d2c7015bfa7acb43dcb64790b2294216809ea"
+          }
+        },
+        {
+          "path": "project/INSTALL_SESSION_CHAT.md",
+          "before": {
+            "mode": "100644",
+            "sha": "94a165b7c6bf0abc576469f965ca5d1c58db000c"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "e339baab1cd228d51720482476e17120486c65f6"
+          }
+        },
+        {
+          "path": "scripts/adaptive-local-adoption.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "efee2c6dbf4c92006805186ac348c416ca857097"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "8b3e97a25b3de7be7d9d23a6340fcb5d65483b59"
+          }
+        },
+        {
+          "path": "scripts/adaptive-recurrent-learning.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "92b6c0c4d063af6e31fb9bc713d0fb6719aafc9e"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "5416f48fb7f039df744224ee261f985e1f71bb30"
+          }
+        },
+        {
+          "path": "src/session-chat.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "c5545049ff2cadfad7be73e62dc52629525d4356"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "c9db98b8ded3ad097d279280838e7c39804d328d"
+          }
+        },
+        {
+          "path": "test/adaptive-recurrent-learning.test.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "b9c2e08059008b06760713c3027c8cb23706faf8"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "6cdade0223817bcd8759f9571e68d0df368a08dc"
+          }
+        },
+        {
+          "path": "test/diary-postturn-mutation.test.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "dbb54a0e6f779bc5f0527f51a333d4d1c3c2baca"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "f8159b641487a5d475d5efd3e277c0faab1bb303"
+          }
+        },
+        {
+          "path": "test/diary-single-consent.test.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "076b2bd7c5d4da7e995ff1ee9abc1b78c9f73365"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "01b927d11cb7dd7b64da88bb365d7f9e505aa280"
+          }
+        }
+      ]
     }
   ]
 }

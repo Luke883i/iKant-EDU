@@ -633,7 +633,7 @@ export async function runHostLanguageLines(input=process.stdin,output=process.st
     if(active)throw new Error('HOST_BRIDGE_BUSY');
     const {event,...inputTurn}=e;
     const a=event==='advanced_turn'?advancedArguments(inputTurn):argumentsFor(inputTurn); // retain existing request, session and consent rules
-    if(requireDiary&&!diaryRevoked&&!diaryOptOut.has(a.session)){
+    if(requireDiary&&!(diaryRevoked&&diary?.approvedSession===a.session)&&!diaryOptOut.has(a.session)){
      const readiness=checkCognitiveDiaryReadiness(diary??{},a.session);
      if(readiness.status!=='READY_SCOPED'){emit(hostIngressBlank('DIARY_PREFLIGHT_'+readiness.reason));continue;}
     }
@@ -665,7 +665,7 @@ export async function runHostLanguageLines(input=process.stdin,output=process.st
        }else{
         // Report a non-creation disposition without implying consent or writes.
         item={schema:'ikant-cognitive-diary-delivery/1',kind:'HOST_POST_TELEMETRY',
-         status:'DOCUMENT_NOT_CREATED',reason:diaryOptOut.has(a.session)?'DIARY_EXPLICIT_OPT_OUT':diaryRevoked?'DIARY_REVOKED':'AUTO_DIARY_NOT_ENABLED',
+         status:'DOCUMENT_NOT_CREATED',reason:diaryOptOut.has(a.session)?'DIARY_EXPLICIT_OPT_OUT':diaryRevoked&&diary?.approvedSession===a.session?'DIARY_REVOKED':'AUTO_DIARY_NOT_ENABLED',
          source_head:sourceReceipt.expected_head,request_id:a.requestId,
          turn:original.owner_receipt?.turn??null,artifact:null,download_url:null,
          chat_attachment:'NOT_ATTESTED',automatic_chat_hook:false,
