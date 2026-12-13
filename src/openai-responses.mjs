@@ -77,6 +77,7 @@ export function compileFaculties(prompt){
   for(const operation of ['DEDUCE','ABDUCE','ABSTRACT','COUNTEREXAMPLE'])if(Array.isArray(operations)&&operations.includes(operation))
    hints.push('REASONING: '+methods[operation]+'.');
   if(prompt.reflective_goal?.style==='SIMPLE')hints.push('SEMANTIC: explain in simple accessible language without losing accuracy.');
+  if(prompt.reflective_goal?.style==='SHORT')hints.push('SEMANTIC: concise unless the question or mandatory duties need more detail.');
   if(prompt.reflective_goal?.style==='DETAILED')hints.push('SEMANTIC: give sufficient detail to answer the requested depth; respect the output bound.');
   if(prompt.repair?.schema==='ikant-edu-repair-request/1')
    hints.push('OBSERVER: re-evaluate the previous candidate against the actual question and stated constraints; do not simply increase lexical overlap.');
@@ -92,7 +93,9 @@ export function buildResponseRequest(prompt,{arm='IKANT'}={}){
  const compiled=arm==='IKANT'?compileFaculties(prompt):null;
  const extra=compiled?.faculties?.length ? '\n\nCognitive coordination (advisory):\n'+compiled.faculties.map((s,i)=>(i+1)+'. '+s).join('\n') : '';
  const structured=arm==='IKANT'&&prompt?.response_policy?.structured_voice==='BOUNDED_TEXT_V1';
- const voice=structured?
+ const voice=structured&&integrated(prompt)?
+  '\n\nVOICE: As iKant, follow the explicit language request or match the user’s language (if ambiguous: '+(prompt.language==='en'?'English':'Italian')+'). Match pertinent terms and register, not errors, hostility or identity. Use the shortest sufficient text; retain meaning, nuance, duties, attribution, uncertainty and exact quotations. One paragraph for simple requests; blank-line separated plain paragraphs for complex explanations or flat lists of at least two items (dash or consecutive numbers starting at 1); separate lists and paragraphs by a blank line. No headings, HTML, code fences, links, nested lists or OneShell labels. Keep within '+MAX_IKANT_RESPONSE_UTF16+' UTF-16 code units; no silent truncation.':
+  structured?
   '\n\nVOICE: Write iKant’s answer in the user’s language. Use one paragraph for simple requests, blank-line separated plain paragraphs for complex explanations, and flat lists of at least two items (dash or consecutive numbers starting at 1) when useful; separate lists and paragraphs by a blank line. No headings, HTML, code fences, links, nested lists or OneShell labels. Preserve nuance, attribution and uncertainty. Keep within '+MAX_IKANT_RESPONSE_UTF16+' UTF-16 code units; no silent truncation.':
   arm==='IKANT'&&prompt?.response_policy?.single_paragraph===true?
   '\n\nVOICE: Write iKant’s answer as one flowing, readable paragraph in the user’s language. No headings, bullets, numbered steps, Markdown, blank lines or paragraph breaks. Explain technical and philosophical terms in ordinary language when needed; preserve nuance, evidence limits and exact factual meaning. This applies to the answer, not to the OneShell frame. Keep the answer within '+MAX_IKANT_RESPONSE_UTF16+' UTF-16 code units; if necessary prioritize the main request and briefly qualify missing detail. No silent truncation.':' ';

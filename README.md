@@ -10,23 +10,23 @@
 
 | Open | Files | Size (kB) | What is inside — and why |
 | --- | ---: | ---: | --- |
-| [`src/`](src/) | 21 | 504.866 | Core, state, access, presentation, comparators. |
-| [`contracts/`](contracts/) | 88 | 1078.026 | Rules, qualification, historical evidence. |
-| [`project/`](project/) | 5 | 96.767 | ChatGPT Project instructions and presentation. |
+| [`src/`](src/) | 21 | 511.620 | Core, state, access, presentation, comparators. |
+| [`contracts/`](contracts/) | 88 | 1147.856 | Rules, qualification, historical evidence. |
+| [`project/`](project/) | 5 | 101.731 | ChatGPT Project instructions and presentation. |
 | [`assets/`](assets/) | 4 | 12.873 | Branding, export and [client inputs](assets/ikant-cognitive-gateway/). |
-| [`test/`](test/) | 158 | 1964.867 | Native tests and experimental fixtures. |
+| [`test/`](test/) | 159 | 2009.339 | Native tests and experimental fixtures. |
 | [`checks/`](checks/) | 8 | 131.333 | Specialist oracles and falsifiers. |
-| [`scripts/`](scripts/) | 142 | 911.058 | Build, verify, maintain and recover. |
+| [`scripts/`](scripts/) | 142 | 932.883 | Build, verify, maintain and recover. |
 | [`.github/`](.github/) | 19 | 144.590 | [CI workflows](.github/workflows/). |
-| [`docs/`](docs/) | 51 | 741.528 | Explanations, runbooks, evidence. |
+| [`docs/`](docs/) | 51 | 743.798 | Explanations, runbooks, evidence. |
 | [`archive/`](archive/) | 13 | 75.537 | Scientific memory and historical replay. |
 | [`.codex/`](.codex/) | 1 | 0.056 | Optional agent configuration. |
-| Root files | 8 | 64.501 | [Constitution](ontology.json), entry points, configuration. |
-| **Total** | **518** | **5726.002** | Complete tracked repository. |
+| Root files | 8 | 66.725 | [Constitution](ontology.json), entry points, configuration. |
+| **Total** | **519** | **5878.341** | Complete tracked repository. |
 
-Snapshot tree `7526fca58617581b784e075d480dc85b2334b1a7` (before this table); decimal kB, all Git blobs including hidden files; excludes history, output, RAM, compression. Reproduce: `git ls-tree -r -l 7526fca58617581b784e075d480dc85b2334b1a7`.
+Snapshot tree `3f29f87c6781129f498330a64be1b156c7437692` (before this table); decimal kB, all Git blobs including hidden files; excludes history, output, RAM, compression. Reproduce: `git ls-tree -r -l 3f29f87c6781129f498330a64be1b156c7437692`.
 
-**Software:** 21 modules, 199.808 kB cognitive core; [module anatomy and distribution boundaries](docs/MCP_FIRST_DEVELOPER.md#software-anatomy).
+**Software:** 21 modules, 203.690 kB cognitive core; [module anatomy and distribution boundaries](docs/MCP_FIRST_DEVELOPER.md#software-anatomy).
 
 [Every root item explained](docs/MCP_FIRST_DEVELOPER.md#repository-map) · [CI, workflow by workflow](docs/MCP_FIRST_DEVELOPER.md#continuous-integration) · [Raccordo con CORA](docs/MCP_FIRST_DEVELOPER.md#raccordo-con-cora). [Developer guide](docs/MCP_FIRST_DEVELOPER.md) and [register](docs/DOCUMENTATION_REGISTER.md). Historical assurance requires archive and authentic Git. [Earlier anatomy](https://github.com/Luke883i/iKant-EDU/blob/569d44b2e2c5def3ecdf134bb3b72f4bcda33e0d/README.md): reported measurements, NOT_ATTESTED.
 

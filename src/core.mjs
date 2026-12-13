@@ -279,11 +279,24 @@ export function validateState(value, principal, session) {
   return true;
 }
 function cloneState(state, principal,session) { validateState(state,principal,session); return frozen(state); }
+// One bounded grammar shared by language, identity and response routing.
+// A match describes a supported request, not the user's general intention.
+function coordinatedRequest(text){
+  const t=norm(text);
+  if(/^(?:chi sei|cosa sei)[.!?]?$/iu.test(t))return {kind:'IDENTITY',language:'it'};
+  if(/^(?:who are you|what are you)[.!?]?$/iu.test(t))return {kind:'IDENTITY',language:'en'};
+  if(/^(?:per favore,? )?(?:verifica|controlla) (?:il|questo) fatto(?:,? in breve)?[.!?]?$/iu.test(t))return {kind:'VERIFY',language:'it'};
+  if(/^(?:please )?(?:verify|check) (?:this|the) fact(?:,? briefly)?[.!?]?$/iu.test(t))return {kind:'VERIFY',language:'en'};
+  return null;
+}
 function language(text,prev) {
   if (/\b(rispondi|parla|continua)\s+(?:in\s+)?inglese\b/i.test(text)) return 'en';
   if (/\b(answer|reply|respond|speak)\s+in\s+italian\b/i.test(text)) return 'it';
   if (/\b(answer|reply|respond|speak)\s+in\s+english\b/i.test(text)) return 'en';
   if (/\b(rispondi|parla)\s+(?:in\s+)?italiano\b/i.test(text)) return 'it';
+  // Exact current-turn language outranks ambiguous prior-language inference.
+  const direct=cognitionExperimentMode()!=='LEGACY'?coordinatedRequest(text):null;
+  if(direct)return direct.language;
   if (prev && !/\b(speak|rispondi|answer)\b/i.test(text)) return prev;
   const critiqueLanguage=critiqueRequestLanguage(text);if(critiqueLanguage)return critiqueLanguage;
   return /\b(what|why|how|should|please|explain|help)\b/i.test(text)&& !/\b(cosa|come|perch[eé]|aiutami)\b/i.test(text)?'en':'it';
@@ -1253,7 +1266,7 @@ export function validateCentralCoherence(c) {
 }
 // Self-description uses the constitution and actually available local evidence.
 // This is a bounded public answer, not a phenomenological or provider oracle.
-export function frontierSelfAnswer(text,lang='it',subjectScope=null,sessionState=null) {
+export function frontierSelfAnswer(text,lang='it',subjectScope=null,sessionState=null,coordinated=false) {
   const t=norm(text).toLowerCase();
   const scope=subjectScope??classifySubject(text).scope;
   const ontological=/\b(?:ontologic\w*|natura|nature|coscien\w*|conscious\w*|identit\w*|identity|esistenz\w*|existence|chi sono|chi sei|cosa sono io|che cosa sono io|what am i|who am i|confront\w*|compar\w*|differenz\w*|different|versus)\b/iu.test(t);
@@ -1269,7 +1282,7 @@ export function frontierSelfAnswer(text,lang='it',subjectScope=null,sessionState
   if (/^(?:(?:tu|ti)\s+)?ricordi\b|\b(?:cosa|che cosa)\s+(?:ti\s+)?ricordi\b|^do you remember\b|^remember\b/i.test(t) && !/\b(?:capacita|capacità|funziona|come|how|limiti|limit|architettura|ability)\b/i.test(t)) return null;
   const self=/(?:\b(?:tu|tua|tuo|ti|sei|siete|puoi|potresti|ricordi|ikant|vostra|your|you|yourself)\b|\b(?:natura ontologica|ontological nature)\b)/i.test(t);
   const relevant=/\b(?:coscien\w*|consciou\w*|sentien\w*|fenomen\w*|emergen\w*|complessit\w*|ontologic\w*|identit\w*|emozion\w*|vissuta|vissute|soggettivit\w*|autorit\w*|permess\w*|autorizz\w*|native|nativo|chatgpt|mcp|memoria|ricord\w*|forget|memory|llm|provider|sha|tracciabilit\w*|verified|prove|eviden\w*|modello linguistico|dimentic\w*|chi sei|who are you|ikant)\b/i.test(t);
-  if(!self||!relevant)return null;
+  if(!self||(!relevant&&!(coordinated&&coordinatedRequest(t)?.kind==='IDENTITY')))return null;
   const it=lang!=='en';
   // Identity through time is about the mechanism, not a missing autobiographical episode.
   // The only numbers reported come from the actual same-turn state, never Host memory.
@@ -1321,6 +1334,9 @@ export function frontierSelfAnswer(text,lang='it',subjectScope=null,sessionState
   if(/llm|provider|modello linguistico/i.test(t))return it?
     'Sono un sistema software con metodo cognitivo, memoria opzionale e limiti dichiarati. Un modello linguistico e un componente sostituibile, non la mia identita. Questa risposta e generata dal fallback locale, senza attestare una chiamata LLM.':
     'I am software with a cognitive method and declared limits; a language model is replaceable infrastructure, not my identity. This fallback reply does not attest an LLM invocation.';
+  if(coordinated&&coordinatedRequest(t)?.kind==='IDENTITY')return it?
+    'Sono iKant-EDU: software che coordina intenzioni, evidenze, memoria opzionale, valutazioni e obblighi concorrenti. La mia identità funzionale dipende da costituzione e storia attribuibile, non dal modello linguistico. Non sono persona o corpo; coscienza non dimostrata. Ricevute e transizioni locali non attestano beneficio umano, accesso nativo o verità esterna.':
+    'I am iKant-EDU: software coordinating intent, evidence, optional memory, evaluation and concurrent duties. My functional identity rests on constitution and attributable history, not the language model. I am not a person or body; consciousness is unestablished. Local transitions and receipts do not prove human benefit, native access or external truth.';
   if(/ontologic|identit|chi sei|cosa sei|who are you|what are you|(?:semplice|solo) prompt/i.test(t))return it?
     'Sono iKant-EDU: un sistema computazionale funzionale che organizza intenzioni, evidenze, memoria opzionale e valutazioni. La mia identita e una costituzione software, non una persona, un corpo o una coscienza dimostrata. Posso attestare solo transizioni locali eseguite e ricevute interne: valore umano, accesso alla piattaforma e verita esterna richiedono prove indipendenti.':
     'I am iKant-EDU, functional software organizing intentions, evidence, optional memory and evaluation. I am not an independently established person or conscious subject. Local receipts are not proof of platform operation, external truth or human benefit.';
@@ -1750,7 +1766,7 @@ function deriveBoundedFallback({msg,intent,plan,psyche,attention,perception,refl
      `Negli interi positivi, ${arithmetic.b} divide ${arithmetic.a}: quindi divide ogni multiplo di ${arithmetic.a}. In questo dominio non esiste un controesempio.`):
      (arithmetic.witness!==null?`Counterexample: ${arithmetic.witness} is a multiple of ${arithmetic.a}, but division by ${arithmetic.b} leaves remainder ${arithmetic.remainder}. The universal premise is false over positive integers.`:
      `Over positive integers, ${arithmetic.b} divides ${arithmetic.a}, so it divides every multiple of ${arithmetic.a}. There is no counterexample in this domain.`)):null;
-   const directBoundaryAnswer=perception.present?null:(formalAnswer??arithmeticAnswer??frontierSelfAnswer(msg,intent.language,intent.subject_scope,next));
+   const directBoundaryAnswer=perception.present?null:(formalAnswer??arithmeticAnswer??frontierSelfAnswer(msg,intent.language,intent.subject_scope,next,!!plan.integration.cognition_policy));
    const priorityNote=[priorityDisclosure(plan.integration.priority,intent.language),
      ...plan.integration.needs.filter(x=>x!==plan.integration.priority &&
        ['MULTI_STAKEHOLDER_IMPACT','EXPLICIT_AUTHORIZATION_FOR_MATERIAL_ACTION','SENSOR_SEMANTICS_NOT_VERIFIED'].includes(x))
@@ -1763,7 +1779,34 @@ function deriveBoundedFallback({msg,intent,plan,psyche,attention,perception,refl
      (intent.language==='it'?
        'Le fonti attribuite sono in conflitto e la risposta precedente e stata segnalata come errata. Non considero risolto nessuno dei due rilievi: ricontrollo necessario prima di correggere la conclusione. ':
        'Attributed sources conflict and the previous answer was reported as incorrect. Neither is independently resolved; recheck before revising the conclusion. ')+baseFallback:baseFallback;
-  return {fallback,directBoundaryAnswer};
+  // Select a constitution-bound local answer only when the actual integrated
+  // frame makes this narrow request sufficient. No semantic oracle, new state
+  // or authority: other requests retain their existing response route.
+  let coordinatedLocalAnswer=null;
+  const needs=plan.integration.needs, regulation=regulationPre.complexity;
+  const direct=coordinatedRequest(msg);
+  if(plan.integration.cognition_policy&&!perception.present&&!attention.length&&
+     !reflection.conclusion&&!reflection.operations.length&&!reflection.deferred_operations.length&&
+     ['SHORT','SIMPLE'].includes(reflection.style)&&expressionDisposition(msg,relationalStyle(psyche))==='NEUTRAL'){
+    if(intent.subject_scope==='SOFTWARE'&&intent.kind==='EXPLAIN'&&plan.mode==='ANSWER'&&
+       !needs.length&&regulation.obligations.every(n=>n==='IDENTITY_SCOPE')&&
+       direct?.kind==='IDENTITY')
+      coordinatedLocalAnswer=directBoundaryAnswer;
+    if(intent.subject_scope==='GENERAL'&&intent.kind==='VERIFY'&&plan.mode==='VERIFY'&&
+       direct?.kind==='VERIFY'&&
+       regulationPre.recognition.count===1&&regulationPre.recognition.items[0]?.both_sides_present===true&&
+       regulation.obligations.includes('CONFLICT_RESOLUTION')&&
+       regulation.obligations.every(n=>['CONFLICT_RESOLUTION','RECHECK_AFTER_REPORTED_ERROR'].includes(n))){
+      coordinatedLocalAnswer=[intent.language==='it'?'Nel contesto registrato:':'In the recorded context:',
+        priorityDisclosure('CONFLICT_RESOLUTION',intent.language),
+        priorityDisclosure('INDEPENDENT_ORACLE_MISSING',intent.language),
+        intent.language==='it'?'Indica il fatto preciso o una fonte verificabile.':'Specify the fact or a verifiable source.',
+        ...(regulationPre.interaction.joint_reconciliation_required?[intent.language==='it'?
+          'Anche la risposta precedente è stata segnalata come errata; nessuno dei due rilievi è risolto.':
+          'The previous answer was also reported incorrect; neither issue is resolved.']:[])].join(' ');
+    }
+  }
+  return {fallback,directBoundaryAnswer,coordinatedLocalAnswer};
 }
 
 // A bounded provider boundary, not a new authority: the caller controls whether
@@ -2092,14 +2135,14 @@ export async function cognitiveTurn({text,state=null,principal='local',session='
   // from the same scoped state and its already-validated integration frame.
   const regulationPre=deriveSelfRegulation({state:next,integration:plan.integration,intent,feedbackBinding});
   const reflection=recurrentReflection(intent,next,plan.integration);
-  const {fallback,directBoundaryAnswer}=deriveBoundedFallback({
+  const {fallback,directBoundaryAnswer,coordinatedLocalAnswer}=deriveBoundedFallback({
     msg,intent,plan,psyche,attention,perception,reflection,regulationPre,next
   });
   const acquiredAnswer=dialogueLearned?(intent.language==='it'?
     'Conoscenze registrate come dichiarazioni attribuite. Fonte: user:'+dialogueLearned.sourceId+'. Nessuna verita esterna attestata.':
     'Knowledge recorded as attributed statements. Source: user:'+dialogueLearned.sourceId+'. No external truth attested.'):null;
-  const modelAnswer=perception.present||feedback!==null?null:
-    acquiredAnswer??(coherent?scoped?.answer??null:(dialogueEnabled?answerDialogueKnowledge(next,msg,now):null))??documentationAnswer??dialogueCompositionAnswer(msg,next,now)??(reflection.counterexample&&plan.integration.cognition_policy?fallback:null);
+  const modelAnswer=(perception.present||feedback!==null?null:
+    acquiredAnswer??(coherent?scoped?.answer??null:(dialogueEnabled?answerDialogueKnowledge(next,msg,now):null))??documentationAnswer??dialogueCompositionAnswer(msg,next,now)??(reflection.counterexample&&plan.integration.cognition_policy?fallback:null))??coordinatedLocalAnswer;
   const reply=resolveTurnResponse({
     msg,fallback:modelAnswer??fallback,provider:modelAnswer===null?provider:null,intent,plan,attention,claims,reflection,regulationPre,
     allowReflectiveRepair,shareMemoryWithProvider,shareMediaWithProvider

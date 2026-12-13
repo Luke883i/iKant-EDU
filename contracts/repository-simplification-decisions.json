@@ -2459,6 +2459,155 @@
           }
         }
       ]
+    },
+    {
+      "schema": "ikant-source-successor/1",
+      "source_base_sha": "ce9c4ff37ef6bb558026840d73664d838bc31bf8",
+      "source_base_tree": "78715118fce3bcc55f35ff65d78970edbf7a1c0d",
+      "authority": 0,
+      "external_release": "BLOCKED_EXTERNAL",
+      "files": [
+        {
+          "path": "README.md",
+          "before": {
+            "mode": "100644",
+            "sha": "4f2d86998c21cbe66d6016da63a97157b6c94af9"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "cf82df3ef3c234f6f65517a45a796bb8f314c713"
+          }
+        },
+        {
+          "path": "contracts/documentation-reader-dod.json",
+          "before": {
+            "mode": "100644",
+            "sha": "9cc69d4e8f2bdf3f65ec0fb22c513cb28891fed6"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "bb358867947a2aa5602f7652a7d7b54f08dffb7a"
+          }
+        },
+        {
+          "path": "contracts/knowledge-triangle.json",
+          "before": {
+            "mode": "100644",
+            "sha": "31ebad36a9103d8c8b8e2f4d498b13d62838b127"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "d505f086de0c85d3658419a7796c0ee1c24620ef"
+          }
+        },
+        {
+          "path": "docs/MCP_FIRST_DEVELOPER.md",
+          "before": {
+            "mode": "100644",
+            "sha": "5d43707d6cd1bc1b2331bf9d1dee78d23b550aa6"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "e0994664b3e3e0a4369ba7838982913a88141964"
+          }
+        },
+        {
+          "path": "scripts/adaptive-local-adoption.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "9ca419d9e9f50f64eab02c18dfb6ddfa21807e50"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "d285d7f097de92eef69f98c4d45729f747e3aeb1"
+          }
+        },
+        {
+          "path": "scripts/adaptive-recurrent-learning.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "7dad47ae20bde753f229468413f7bc3508a1d61e"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "2d55b9251dbb5f7061292b292f94552552a1a586"
+          }
+        },
+        {
+          "path": "scripts/recurrent-integral-completion.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "5779b45271dc7d16b800cff285a1e3d13e0780a4"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "a3d63d3629649538b98a7b29ee38556a2f39eed8"
+          }
+        },
+        {
+          "path": "src/cognitive-backlog.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "c2b8bcb78e0f699b619122adb562d265ff767335"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "82e8a5e93caf1cb9d346725446f91b33e009fe06"
+          }
+        },
+        {
+          "path": "src/core.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "110ef3d579c5f243487fe927fb9e77b56954cde6"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "2ba8f2ee50b03199bf0b419ac625f3e7a064e1e5"
+          }
+        },
+        {
+          "path": "src/openai-responses.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "31b54a0287e5825bc1435968c477cda6b5c72e61"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "5d7956572e56196f25c3751be288466c80bdd5fc"
+          }
+        },
+        {
+          "path": "test/adaptive-recurrent-learning.test.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "f2c9232e58a8059c3ec01f3af3dde5db9092d8aa"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "c2d9a3ccac47c08f746009e6eb4c755ded8fafb8"
+          }
+        },
+        {
+          "path": "test/central-io.test.mjs",
+          "before": null,
+          "after": {
+            "mode": "100644",
+            "sha": "b4d7f50de5a650c5f24c731db1dce1c29dc8abd0"
+          }
+        },
+        {
+          "path": "test/falsify.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "d51d611941c729a0d61a582c409b0a88f63b5f02"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "ee265b48435f58ffca7902dad2be3fac205a2d3a"
+          }
+        }
+      ]
     }
   ]
 }

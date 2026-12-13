@@ -1,14 +1,14 @@
 {
   "schema": "ikant-roadmap-reconciliation/1",
-  "base_head": "020f52d67f3e4355443659d105ab4176d3806de6",
+  "base_head": "ce9c4ff37ef6bb558026840d73664d838bc31bf8",
   "benchmark_blob": "7a7e34084843493243fdd0fb546cbebe5999aaa1",
   "candidate_blob": "7a7e34084843493243fdd0fb546cbebe5999aaa1",
   "source_status": "SESSION_PROPOSAL_REPORTED",
-  "origin": "E3.0bis authorized bounded K2 revocation and replay maintenance; inherited session proposal, exact source and explicit remaining gaps.",
+  "origin": "Reconcile PR145 bounded central IO with the merged PR144 source; preserve the actual main session proposal, all declared gaps and historical F05 witness.",
   "authority": "PROPOSAL_ONLY_NO_APPROVAL",
   "relay": "REQUIRED_NOT_ATTESTED",
-  "selected": "ENGINEERING:E2:H4-H6:R01",
-  "next_action": "KEEP E2:H4-H6; finish exact-head native qualification and independent witnesses before E3 promotion.",
+  "selected": "ENGINEERING:E2:H4-H6",
+  "next_action": "Qualify the combined central IO and K2 revocation/replay candidate on the new base, regenerate census, retain E2:H4-H6 and K1.REVIEW.",
   "session": {
     "global": [
       {
@@ -818,94 +818,89 @@
     ]
   },
   "convergence_trace": {
-    "base_head": "020f52d67f3e4355443659d105ab4176d3806de6",
-    "previous_packet": "d50c9075cfcf25d9920955fcac82c5fbcc9beda2",
+    "base_head": "ce9c4ff37ef6bb558026840d73664d838bc31bf8",
+    "previous_packet": "7ba596d8ed842cbad136260cb9fb784d924b58ac",
     "before_next": "ENGINEERING",
     "changes": [
       {
+        "path": "README.md",
+        "before": "100644 blob 4f2d86998c21cbe66d6016da63a97157b6c94af9",
+        "after": "100644 blob cf82df3ef3c234f6f65517a45a796bb8f314c713"
+      },
+      {
         "path": "contracts/documentation-reader-dod.json",
-        "before": "100644 blob bc29139659bbac31e3d6ad2077a83b7df099feed",
-        "after": "100644 blob 9cc69d4e8f2bdf3f65ec0fb22c513cb28891fed6"
+        "before": "100644 blob 9cc69d4e8f2bdf3f65ec0fb22c513cb28891fed6",
+        "after": "100644 blob bb358867947a2aa5602f7652a7d7b54f08dffb7a"
       },
       {
         "path": "contracts/knowledge-triangle.json",
-        "before": "100644 blob d65e554f711f30d43211ba1b6201ad4efcaee3e8",
-        "after": "100644 blob 31ebad36a9103d8c8b8e2f4d498b13d62838b127"
+        "before": "100644 blob 31ebad36a9103d8c8b8e2f4d498b13d62838b127",
+        "after": "100644 blob d505f086de0c85d3658419a7796c0ee1c24620ef"
       },
       {
         "path": "contracts/repository-simplification-decisions.json",
-        "before": "100644 blob 5bc0a852d0762be748fab39e0e88731a60026549",
-        "after": "100644 blob 71c2f59d68611300da1d672e570b9789e911a67a"
+        "before": "100644 blob 71c2f59d68611300da1d672e570b9789e911a67a",
+        "after": "100644 blob 156438f5ccfd304761dd614b5d47aaa23b6f4781"
       },
       {
-        "path": "project/INSTALL_SESSION_CHAT.md",
-        "before": "100644 blob e339baab1cd228d51720482476e17120486c65f6",
-        "after": "100644 blob 2e7b1fdf944a27e06ce9481e6ce5b82c98d3f8a7"
+        "path": "docs/MCP_FIRST_DEVELOPER.md",
+        "before": "100644 blob 5d43707d6cd1bc1b2331bf9d1dee78d23b550aa6",
+        "after": "100644 blob e0994664b3e3e0a4369ba7838982913a88141964"
       },
       {
         "path": "scripts/adaptive-local-adoption.mjs",
-        "before": "100644 blob 8b3e97a25b3de7be7d9d23a6340fcb5d65483b59",
-        "after": "100644 blob 9ca419d9e9f50f64eab02c18dfb6ddfa21807e50"
+        "before": "100644 blob 9ca419d9e9f50f64eab02c18dfb6ddfa21807e50",
+        "after": "100644 blob d285d7f097de92eef69f98c4d45729f747e3aeb1"
       },
       {
         "path": "scripts/adaptive-recurrent-learning.mjs",
-        "before": "100644 blob 5416f48fb7f039df744224ee261f985e1f71bb30",
-        "after": "100644 blob 7dad47ae20bde753f229468413f7bc3508a1d61e"
-      },
-      {
-        "path": "scripts/decision-control-contract-check.mjs",
-        "before": "100644 blob 9c0dacd95c652e9f21225c552fae210eacd00358",
-        "after": "100644 blob 2429a199af20f892b3971a5b0da00072ed9d15de"
+        "before": "100644 blob 7dad47ae20bde753f229468413f7bc3508a1d61e",
+        "after": "100644 blob 2d55b9251dbb5f7061292b292f94552552a1a586"
       },
       {
         "path": "scripts/recurrent-integral-completion.mjs",
-        "before": "100644 blob 693bf98b6557ad53964aadb898fe9a85e1ba2b60",
-        "after": "100644 blob 5779b45271dc7d16b800cff285a1e3d13e0780a4"
+        "before": "100644 blob 5779b45271dc7d16b800cff285a1e3d13e0780a4",
+        "after": "100644 blob a3d63d3629649538b98a7b29ee38556a2f39eed8"
       },
       {
         "path": "src/cognitive-backlog.mjs",
-        "before": "100644 blob 5e037f65ba444dcc764063ddf90a3d8f78d093c7",
-        "after": "100644 blob c2b8bcb78e0f699b619122adb562d265ff767335"
+        "before": "100644 blob c2b8bcb78e0f699b619122adb562d265ff767335",
+        "after": "100644 blob 82e8a5e93caf1cb9d346725446f91b33e009fe06"
       },
       {
         "path": "src/core.mjs",
-        "before": "100644 blob 9c36652c24e30b373039dba74a9dc36714de30e6",
-        "after": "100644 blob 110ef3d579c5f243487fe927fb9e77b56954cde6"
+        "before": "100644 blob 110ef3d579c5f243487fe927fb9e77b56954cde6",
+        "after": "100644 blob 2ba8f2ee50b03199bf0b419ac625f3e7a064e1e5"
       },
       {
-        "path": "src/session-chat.mjs",
-        "before": "100644 blob c9db98b8ded3ad097d279280838e7c39804d328d",
-        "after": "100644 blob 836e180785b80b03087b935c3fb3f05b79da8c22"
+        "path": "src/openai-responses.mjs",
+        "before": "100644 blob 31b54a0287e5825bc1435968c477cda6b5c72e61",
+        "after": "100644 blob 5d7956572e56196f25c3751be288466c80bdd5fc"
       },
       {
         "path": "test/adaptive-recurrent-learning.test.mjs",
-        "before": "100644 blob 6cdade0223817bcd8759f9571e68d0df368a08dc",
-        "after": "100644 blob f2c9232e58a8059c3ec01f3af3dde5db9092d8aa"
+        "before": "100644 blob f2c9232e58a8059c3ec01f3af3dde5db9092d8aa",
+        "after": "100644 blob c2d9a3ccac47c08f746009e6eb4c755ded8fafb8"
       },
       {
-        "path": "test/decision-control-contract.test.mjs",
-        "before": "100644 blob aa8fa5bd70f61e0b6d4500fb03179f29b4daa0f5",
-        "after": "100644 blob 6cb738f3fdfc549089c97884aa09fee766721a60"
+        "path": "test/central-io.test.mjs",
+        "before": null,
+        "after": "100644 blob b4d7f50de5a650c5f24c731db1dce1c29dc8abd0"
       },
       {
-        "path": "test/f05-longitudinal-lab.test.mjs",
-        "before": "100644 blob bdd9694f8a9fc249aa5e1000f7952ce461e4bb2b",
-        "after": "100644 blob 53eb0dbbf753daee4fa1c196cc8d620620bfa683"
-      },
-      {
-        "path": "test/k2-session-handoff.test.mjs",
-        "before": "100644 blob cfa13496e5d711197bb0bf4b0b6cc3d7b83ad432",
-        "after": "100644 blob ee97da26d0c5b948d6c4b92760708421f506854a"
+        "path": "test/falsify.mjs",
+        "before": "100644 blob d51d611941c729a0d61a582c409b0a88f63b5f02",
+        "after": "100644 blob ee265b48435f58ffca7902dad2be3fac205a2d3a"
       }
     ],
     "schema": "ikant-roadmap-convergence-trace/2",
     "after_next": "ENGINEERING",
     "decision": "REPLAN",
-    "intent": "Repair reproduced K2 no-op and replay discontinuity without new state schema or authority.",
-    "before_assessment": "A repeated revocation with a new command ID was rejected by the monotonic transaction gate; the first minimal no-write candidate left accepted IDs unbound.",
-    "after_assessment": "Exact changed runtime and native test blobs passed 34 selected local tests; fresh accepted mutating no-ops bind the existing ledger and technical sequence only. Full exact-head CI and source successor review remain open. Exact-head CI on 752bf1334508cd1ea9df9ad10b6a9bb2c424037f exposed stale CRI completion and Decision Control consumers; reuse the existing verified successor resolver without changing K2 runtime, the historical pins, or authority. New exact-head native qualification remains required. Exact HEAD 93cbd76dda0e7babc12e2074c5248a4f733d096c recovered 18 of 20 workflow runs; both Product Integrity runs identify the F05 scoped delivery stop oracle. The frozen F05 core pin must be checked at its historical commit and the active core through the existing authenticated successor resolver, with no change to the frozen witness or native behavioral tests. Full final-head CI remains required.",
-    "next_action": "KEEP E2:H4-H6; finish exact-head native qualification and independent witnesses before E3 promotion.",
-    "rollback": "Revert the scoped source successor and regenerate its source bindings and handoff; preserve StateVault history and never replay uncertain commands.",
+    "intent": "Integrate bounded central IO into merged K2 revocation/replay without weakening either behavior or creating authority.",
+    "before_assessment": "PR144 merged at ce9c4ff37ef6bb558026840d73664d838bc31bf8 while PR145 9692305790d1997def06b1ff0ee088b55c430c90 diverged from the common base; competing source pins and successor ledgers prevent direct merge.",
+    "after_assessment": "Combined core retains the K2 fresh no-op/revocation repair and central IO routing; main carrier and K2 tests retained exactly. Reconciled active pins and actual main checkpoint predecessor, preserved main historical successor prefix and F05 witness. Exact combined native CI and census remain open.",
+    "next_action": "Qualify combined native K2 and central IO tests and inherited CI; reconcile generated census receipt from the authentic new runner; retain canonical E2:H4-H6.",
+    "rollback": "Revert the integration candidate only on the PR branch; keep merged PR144 and historical ledgers, do not replay uncertain commands or restore revoked data.",
     "falsifiers": [
       {
         "hypothesis": "A core no-write disposition alone is sufficient for accepted mutating commands.",
@@ -936,6 +931,36 @@
         "counterexample": "Both Product Integrity runs on 93cbd76 report the F05 scoped delivery stop assertion; its historical core blob is 9c36652 while the registered active core is 110ef3d, and all other F05 oracle pins agree.",
         "oracle": "F05 historical stop equality, live core and controller successor resolution, and original native behavioral and physical counterexamples.",
         "status": "REFUTED"
+      },
+      {
+        "hypothesis": "Changing the cognitive core and compiler requires no successor consumer reconciliation.",
+        "counterexample": "Actual PR145 CI reports CRI_COMPLETION_SUCCESSOR_SCOPE, SOURCE_DRIFT:src/core.mjs and frontier_direct:INVALID_MUTANT_NO_ANCHOR.",
+        "oracle": "Native source contracts, adaptive adoption and recurrent migration, physical frontier oracle and exact delivered ZIP.",
+        "status": "REFUTED"
+      },
+      {
+        "hypothesis": "A locally sufficient central IO answer establishes general semantic sufficiency.",
+        "counterexample": "ROOT and IO provider fixtures still admit inadequate answers outside the bounded direct request cases.",
+        "oracle": "test/central-io.test.mjs and inherited IO corpus; external provider evaluation remains open.",
+        "status": "PASS_SCOPED"
+      },
+      {
+        "hypothesis": "Adding a native oracle preserves measured anatomy without refreshing the measured ancestor inventory.",
+        "counterexample": "Actual 59902d6 native CI reports ANATOMY_TRACKED_PATHS at Engineering measured anatomy; its repository contains 519 rather than 518 paths.",
+        "oracle": "Existing verifyMeasuredAnatomy, exact ancestor tree 3f29f87 and root/module/distribution measurements from blob sizes.",
+        "status": "REFUTED"
+      },
+      {
+        "hypothesis": "An unchanged historical F05 core pin can be compared directly to a legitimate new active core without reconciling succession.",
+        "counterexample": "Historical F05 core blob 9c36652c differs from PR145 active blob 08c38036 despite the registered exact successor; observed Product Integrity Verification runs 49150176502 and 49150172213 fail the F05 native equality oracle.",
+        "oracle": "test/f05-longitudinal-lab.test.mjs and existing resolveEngineeringPin, isolated candidate mutation fixture; full target-native replay pending.",
+        "status": "REFUTED"
+      },
+      {
+        "hypothesis": "An unmodified PR145 tree is sufficient after merging the parallel K2 revocation and replay correction.",
+        "counterexample": "GitHub reports PR145 not mergeable; both branches change the active core pin and source successor packet, and the old PR145 core lacks the merged no-write disposition.",
+        "oracle": "Exact Git readback, both native K2 and central IO oracles, checkpoint migration, source succession and combined voting CI.",
+        "status": "REFUTED"
       }
     ],
     "external": "BLOCKED_EXTERNAL",
@@ -945,128 +970,126 @@
       "destination": "TECHNICAL_ENTERPRISE_CANDIDATE_NOT_RELEASE",
       "selected_obligation": "E2:H4-H6",
       "next_obligation": "E2:H4-H6",
-      "alternative": "Use existing K2 ledger instead of adding a new writer, relaxing StateVault monotonicity or leaving new no-op keys unbound.",
-      "risk": "Technical sequence and finite 256-key ledger advance on fresh accepted mutating commands; no retrospective binding of unrecorded historical IDs.",
-      "survivors": "E1 scope approval, H1/H5 FIELD, H2/H3 external journal and trusted channel, H4 consent/retention, H6 independent attribution and K1.REVIEW remain open.",
-      "stop_or_replan_reason": "Replan within E2 on observed revocation and replay inconsistency; E3 remains discovery only.",
+      "alternative": "Keep main K2 carrier and regression tests unchanged, combine only the independent core changes, reconcile active pins using existing owners.",
+      "risk": "Combined provider routing, K2 replay and actual checkpoint migration need exact new-head native qualification; historical green is not transferable.",
+      "survivors": "All inherited E2:H4-H6, H2/H3 trusted journal/channel, F05/F06, K1.REVIEW and E1-E6 obligations remain.",
+      "stop_or_replan_reason": "Parallel main merge invalidated the old base, requiring exact source succession and native qualification before any acceptance.",
       "stalled": false,
-      "blocker": "Full native successor qualification and independent review remain open.",
+      "blocker": "Combined native CI and census regeneration remain open.",
       "affected_acceptance": "OPEN",
       "impacts": {
         "BOOTSTRAP": {
-          "decision": "UPDATED",
-          "reason": "K2 typed command semantics and source binding changed; no new cognitive writer, public tool or grant.",
-          "consumer_evidence": "34/34 local selected native tests on exact runtime and test blobs; full successor consumer and Host qualification remains open.",
+          "decision": "UNKNOWN",
+          "reason": "Combined source changed relative to merged main; existing runtime and native consumer requalification required.",
+          "consumer_evidence": "Prior PR145 and PR144 evidence is historical and does not attest combined HEAD.",
           "changed_paths": [
+            "README.md",
             "contracts/documentation-reader-dod.json",
-            "project/INSTALL_SESSION_CHAT.md",
+            "docs/MCP_FIRST_DEVELOPER.md",
             "src/cognitive-backlog.mjs",
             "src/core.mjs",
-            "src/session-chat.mjs"
+            "src/openai-responses.mjs"
           ],
           "oracles": [
-            "test/k2-session-handoff.test.mjs",
-            "test/k2-lineage.test.mjs",
-            "test/session-transaction-recovery.test.mjs",
-            "test/session-handoff.test.mjs",
-            "test/diary-single-consent.test.mjs",
-            "test/scc-continuity.test.mjs"
+            "test/central-io.test.mjs",
+            "test/session-host-language.test.mjs",
+            "test/product-delivery.test.mjs",
+            "test/diary-postturn-delivery.test.mjs",
+            "test/adaptive-recurrent-learning.test.mjs",
+            "test/k2-session-handoff.test.mjs"
           ]
         },
         "HANDOFF": {
           "decision": "UNKNOWN",
-          "reason": "K2 typed command semantics and source binding changed; no new cognitive writer, public tool or grant.",
-          "consumer_evidence": "34/34 local selected native tests on exact runtime and test blobs; full successor consumer and Host qualification remains open.",
+          "reason": "Combined source changed relative to merged main; existing runtime and native consumer requalification required.",
+          "consumer_evidence": "Prior PR145 and PR144 evidence is historical and does not attest combined HEAD.",
           "changed_paths": [
+            "README.md",
             "contracts/documentation-reader-dod.json",
-            "project/INSTALL_SESSION_CHAT.md",
+            "docs/MCP_FIRST_DEVELOPER.md",
             "src/cognitive-backlog.mjs",
             "src/core.mjs",
-            "src/session-chat.mjs"
+            "src/openai-responses.mjs"
           ],
           "oracles": [
-            "test/k2-session-handoff.test.mjs",
-            "test/k2-lineage.test.mjs",
-            "test/session-transaction-recovery.test.mjs",
-            "test/session-handoff.test.mjs",
-            "test/diary-single-consent.test.mjs",
-            "test/scc-continuity.test.mjs"
+            "test/central-io.test.mjs",
+            "test/session-host-language.test.mjs",
+            "test/product-delivery.test.mjs",
+            "test/diary-postturn-delivery.test.mjs",
+            "test/adaptive-recurrent-learning.test.mjs",
+            "test/k2-session-handoff.test.mjs"
           ]
         },
         "PROMPT": {
           "decision": "UNKNOWN",
-          "reason": "K2 typed command semantics and source binding changed; no new cognitive writer, public tool or grant.",
-          "consumer_evidence": "34/34 local selected native tests on exact runtime and test blobs; full successor consumer and Host qualification remains open.",
+          "reason": "Combined source changed relative to merged main; existing runtime and native consumer requalification required.",
+          "consumer_evidence": "Prior PR145 and PR144 evidence is historical and does not attest combined HEAD.",
           "changed_paths": [
-            "project/INSTALL_SESSION_CHAT.md",
             "src/cognitive-backlog.mjs",
             "src/core.mjs",
-            "src/session-chat.mjs"
+            "src/openai-responses.mjs"
           ],
           "oracles": [
-            "test/k2-session-handoff.test.mjs",
-            "test/k2-lineage.test.mjs",
-            "test/session-transaction-recovery.test.mjs",
-            "test/session-handoff.test.mjs",
-            "test/diary-single-consent.test.mjs",
-            "test/scc-continuity.test.mjs"
+            "test/central-io.test.mjs",
+            "test/session-host-language.test.mjs",
+            "test/product-delivery.test.mjs",
+            "test/diary-postturn-delivery.test.mjs",
+            "test/adaptive-recurrent-learning.test.mjs",
+            "test/k2-session-handoff.test.mjs"
           ]
         },
         "ONESHELL": {
           "decision": "UNKNOWN",
-          "reason": "K2 typed command semantics and source binding changed; no new cognitive writer, public tool or grant.",
-          "consumer_evidence": "34/34 local selected native tests on exact runtime and test blobs; full successor consumer and Host qualification remains open.",
+          "reason": "Combined source changed relative to merged main; existing runtime and native consumer requalification required.",
+          "consumer_evidence": "Prior PR145 and PR144 evidence is historical and does not attest combined HEAD.",
           "changed_paths": [
-            "project/INSTALL_SESSION_CHAT.md",
             "src/cognitive-backlog.mjs",
             "src/core.mjs",
-            "src/session-chat.mjs"
+            "src/openai-responses.mjs"
           ],
           "oracles": [
-            "test/k2-session-handoff.test.mjs",
-            "test/k2-lineage.test.mjs",
-            "test/session-transaction-recovery.test.mjs",
-            "test/session-handoff.test.mjs",
-            "test/diary-single-consent.test.mjs",
-            "test/scc-continuity.test.mjs"
+            "test/central-io.test.mjs",
+            "test/session-host-language.test.mjs",
+            "test/product-delivery.test.mjs",
+            "test/diary-postturn-delivery.test.mjs",
+            "test/adaptive-recurrent-learning.test.mjs",
+            "test/k2-session-handoff.test.mjs"
           ]
         },
         "INSTALL_GUIDE": {
-          "decision": "UPDATED",
-          "reason": "K2 typed command semantics and source binding changed; no new cognitive writer, public tool or grant.",
-          "consumer_evidence": "34/34 local selected native tests on exact runtime and test blobs; full successor consumer and Host qualification remains open.",
+          "decision": "UNKNOWN",
+          "reason": "Combined source changed relative to merged main; existing runtime and native consumer requalification required.",
+          "consumer_evidence": "Prior PR145 and PR144 evidence is historical and does not attest combined HEAD.",
           "changed_paths": [
-            "project/INSTALL_SESSION_CHAT.md",
             "src/cognitive-backlog.mjs",
             "src/core.mjs",
-            "src/session-chat.mjs"
+            "src/openai-responses.mjs"
           ],
           "oracles": [
-            "test/k2-session-handoff.test.mjs",
-            "test/k2-lineage.test.mjs",
-            "test/session-transaction-recovery.test.mjs",
-            "test/session-handoff.test.mjs",
-            "test/diary-single-consent.test.mjs",
-            "test/scc-continuity.test.mjs"
+            "test/central-io.test.mjs",
+            "test/session-host-language.test.mjs",
+            "test/product-delivery.test.mjs",
+            "test/diary-postturn-delivery.test.mjs",
+            "test/adaptive-recurrent-learning.test.mjs",
+            "test/k2-session-handoff.test.mjs"
           ]
         },
         "DIARY": {
-          "decision": "UPDATED",
-          "reason": "K2 typed command semantics and source binding changed; no new cognitive writer, public tool or grant.",
-          "consumer_evidence": "34/34 local selected native tests on exact runtime and test blobs; full successor consumer and Host qualification remains open.",
+          "decision": "UNKNOWN",
+          "reason": "Combined source changed relative to merged main; existing runtime and native consumer requalification required.",
+          "consumer_evidence": "Prior PR145 and PR144 evidence is historical and does not attest combined HEAD.",
           "changed_paths": [
-            "project/INSTALL_SESSION_CHAT.md",
             "src/cognitive-backlog.mjs",
             "src/core.mjs",
-            "src/session-chat.mjs"
+            "src/openai-responses.mjs"
           ],
           "oracles": [
-            "test/k2-session-handoff.test.mjs",
-            "test/k2-lineage.test.mjs",
-            "test/session-transaction-recovery.test.mjs",
-            "test/session-handoff.test.mjs",
-            "test/diary-single-consent.test.mjs",
-            "test/scc-continuity.test.mjs"
+            "test/central-io.test.mjs",
+            "test/session-host-language.test.mjs",
+            "test/product-delivery.test.mjs",
+            "test/diary-postturn-delivery.test.mjs",
+            "test/adaptive-recurrent-learning.test.mjs",
+            "test/k2-session-handoff.test.mjs"
           ]
         }
       }

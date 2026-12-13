@@ -122,7 +122,7 @@ function activeCompletionPin(path,value){
  const manifest=loadSourceManifest();
  const t=manifest.documentation_navigation_source_transitions;
  const row=t.files.find(x=>x.path===path);
- if(!row)return value;
+ if(!row)return resolveEngineeringPin(manifest,path,value);
  must(t.source_base_sha==='9e82609f8c7a60e8e5712415169b9a57914ebd6a'&&t.external_release==='BLOCKED_EXTERNAL'&&row.previous_active_blob_sha===value&&git('rev-parse',t.source_base_sha+':'+path)===value,'HISTORICAL_PIN_'+path);
  const latest=manifest.runtime_consolidation_source_transitions;
  const successor=latest?.files.find(x=>x.path===path);
