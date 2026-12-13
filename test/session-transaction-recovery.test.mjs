@@ -136,6 +136,30 @@ test('Recovery transport: local and Host ingress dispatch metadata without a new
   assert.equal((await take()).kind,'HOST_POST_TELEMETRY');
   send(query());const recovered=await take();result(recovered,'APPLIED','PROCESS_LOCAL_STATE');
   assert.equal(recovered.turn,accepted.owner_receipt.turn);
+  assert.deepEqual(recovered.host_terminal,{status:'LOCAL_DISPOSITION_RECORDED',source_head:receipt.expected_head,
+   request_id:request().requestId,session:request().session,turn:accepted.owner_receipt.turn,
+   diary_status:'DOCUMENT_NOT_CREATED',diary_reason:'AUTO_DIARY_NOT_ENABLED',delivery:'NOT_ATTESTED'});
+  // An exact state readback is necessary; a matching ID alone is insufficient.
+  for(const wrong of [{...request(),text:'Different request'},{...request(),session:'other'},{...request(),requestId:'missing'}]){
+   send(query(wrong));const observed=await take();result(observed,'INDETERMINATE','NO_COMMIT_WITNESS');assert.equal(observed.host_terminal,null);
+  }
+  send({event:'turn',...request()});const duplicate=await take();assert.equal(duplicate.owner_status,'ALREADY_APPLIED');assert.equal(duplicate.new_turn,false);
+  // The in-process test reader sees stdout before the task finally releases active.
+  await new Promise(resolve=>setImmediate(resolve));
+  const second={...request(),requestId:'recovery-two'};
+  send({event:'turn',...second});let next=await take();
+  if(next.event==='host_language_request'){send({event:'host_completion',requestId:second.requestId,challenge:next.challenge,prompt_sha256:next.prompt_sha256,answer});next=await take();}
+  assert.equal(next.status,'PASS_SCOPED',next.owner_status);assert.equal(next.owner_receipt.turn,2);await take();
+  await new Promise(resolve=>setImmediate(resolve));
+  send(query());const old=await take();result(old,'APPLIED','PROCESS_LOCAL_STATE');assert.equal(old.host_terminal,null);
+  send(query(second));const current=await take();assert.equal(current.host_terminal.request_id,second.requestId);assert.equal(current.host_terminal.turn,2);
+  const foreign={...request(),session:'other'};
+  send({event:'turn',...foreign});let foreignOwner=await take();
+  if(foreignOwner.event==='host_language_request'){send({event:'host_completion',requestId:foreign.requestId,challenge:foreignOwner.challenge,prompt_sha256:foreignOwner.prompt_sha256,answer});foreignOwner=await take();}
+  assert.equal(foreignOwner.status,'PASS_SCOPED');assert.equal(foreignOwner.owner_receipt.turn,1);await take();
+  await new Promise(resolve=>setImmediate(resolve));
+  send(query());const sameIdOtherScope=await take();result(sameIdOtherScope,'APPLIED','PROCESS_LOCAL_STATE');assert.equal(sameIdOtherScope.host_terminal,null);
+  send(query(foreign));assert.equal((await take()).host_terminal.session,'other');
  }finally{input.end();await task;lines.close();}
 });
 

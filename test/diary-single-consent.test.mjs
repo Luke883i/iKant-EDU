@@ -52,6 +52,13 @@ test('one witnessed approval enables private diary without restarting; revoke an
    const v=verifyCognitiveDiaryHostHandoff({delivery:d,hostLanguageRequest:h,ownerOutput:x,expectedHead:head,approvedSession:session,operatorGrantObserved:true,userGrantObserved:true,previousEvidence});
    assert.equal(v.status,'PRIVATE_FILE_READY_FOR_HOST_ATTACHMENT');assert.equal(v.download_url,null);assert.equal(statSync(v.path).mode&0o777,0o600);
    const html=readFileSync(v.path,'utf8');assert.ok(!html.includes(text)&&!html.includes(answer));assert.match(html,/<p id="core-flow">Turno [23]; sequenza [23]/);assert.match(html,/Fonti attribuite:/);assert.match(html,/Verità esterna e qualità indipendente non attestate/);assert.doesNotMatch(html,/__IKANT_BACKLOG_SUMMARY_HTML__/);
+   // Lost Host output is recovered as local disposition metadata only; no file or A replay.
+   const count=readdirSync(dir).length;
+   await new Promise(resolve=>setImmediate(resolve));
+   port.send({event:'reconcile_turn',text,requestId:id,session,ack:'CALLER_REQUESTED_LOCAL_RECONCILIATION'});
+   const r=await port.next();assert.equal(r.status,'APPLIED');assert.equal(r.answer,null);assert.equal(r.new_turn,false);assert.equal(r.automatic_retry,false);
+   assert.deepEqual(r.host_terminal,{status:'LOCAL_DISPOSITION_RECORDED',source_head:head,request_id:id,session,turn:x.owner_receipt.turn,diary_status:'CREATED_SCOPED',diary_reason:null,delivery:'NOT_ATTESTED'});
+   assert.equal(readdirSync(dir).length,count);
    previousEvidence={host_language_request:h,owner_output:x};
   }
   port.send({event:'diary_revoke',session,ack:'CALLER_REVOKES_PRIVATE_DIARY'});assert.equal((await port.next()).event,'diary_revoked');
@@ -100,5 +107,8 @@ test('H2 explicit scoped opt-out in the same noninteractive relay without operat
   port.send(pending);const h=await port.next();assert.equal(h.event,'host_language_request');assert.equal(h.requestId,pending.requestId);
   const answer='Risposta sintetica verificata nel laboratorio.';port.send({event:'host_completion',requestId:h.requestId,challenge:h.challenge,prompt_sha256:h.prompt_sha256,answer});
   const x=await port.next(),d=await port.next();assert.equal(x.status,'PASS_SCOPED');assert.equal(x.owner_receipt.turn,1);assert.equal(x.oneshell.slots.A,answer);assert.equal(d.reason,'DIARY_EXPLICIT_OPT_OUT');assert.deepEqual(readdirSync(dir),[]);
+  await new Promise(resolve=>setImmediate(resolve));
+  port.send({event:'reconcile_turn',text:pending.text,requestId:pending.requestId,session,ack:'CALLER_REQUESTED_LOCAL_RECONCILIATION'});
+  const r=await port.next();assert.equal(r.status,'APPLIED');assert.equal(r.answer,null);assert.equal(r.new_turn,false);assert.equal(r.host_terminal.diary_reason,'DIARY_EXPLICIT_OPT_OUT');assert.equal(r.host_terminal.delivery,'NOT_ATTESTED');assert.deepEqual(readdirSync(dir),[]);
  }finally{input.end();await task;output.end();rmSync(dir,{recursive:true,force:true});}
 });

@@ -1939,6 +1939,114 @@
           }
         }
       ]
+    },
+    {
+      "schema": "ikant-source-successor/1",
+      "source_base_sha": "1de08846f68aa698cc416830877aa158cccda1c8",
+      "source_base_tree": "e9a7dc82596e2f2365b741976296eeebf0b1d01b",
+      "authority": 0,
+      "external_release": "BLOCKED_EXTERNAL",
+      "files": [
+        {
+          "path": "contracts/documentation-reader-dod.json",
+          "before": {
+            "mode": "100644",
+            "sha": "331adb778dda4d48a96bd6e8b058cd4d97c7a798"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "211a75b921f0bcd55556e569a59ffe77fe072a2e"
+          }
+        },
+        {
+          "path": "project/INSTALL_SESSION_CHAT.md",
+          "before": {
+            "mode": "100644",
+            "sha": "e21c26075f1709c96238db8614797654f0dcf6e1"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "605db492790a17234d1b1a558e97fdd40a6da4ab"
+          }
+        },
+        {
+          "path": "project/PROMPT.md",
+          "before": {
+            "mode": "100644",
+            "sha": "a8045dad9ad3ec5b43262fc6930d165be6d3d1fb"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "9ce025f4d384b3c7c1bcc649d009d293e3ed4496"
+          }
+        },
+        {
+          "path": "scripts/falsify-session-transaction-recovery.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "8b7e9382788fd73c254228110293722cb4a35789"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "8bfb9f219c89d56cd422456cae50c725427a3fef"
+          }
+        },
+        {
+          "path": "src/session-chat.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "f124b1f3261a0a95ae9eedb6df064ca5ddd260a2"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "c5545049ff2cadfad7be73e62dc52629525d4356"
+          }
+        },
+        {
+          "path": "test/diary-single-consent.test.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "e55654fecc3b5236078343fa58f9e8651c5a3f33"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "076b2bd7c5d4da7e995ff1ee9abc1b78c9f73365"
+          }
+        },
+        {
+          "path": "test/repository-simplification-contract.test.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "3da9b63364471954f03b7ce40a853f1ba2cbb0a8"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "feae891ef109aa7353c1fc13f57ab4c52b7861ce"
+          }
+        },
+        {
+          "path": "test/session-host-language.test.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "0a457c0d687e6c8dac2ac1e0b9aee0350757d2aa"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "ca0b8156fc67e3afe790cd3ea2729baf2344cbda"
+          }
+        },
+        {
+          "path": "test/session-transaction-recovery.test.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "82420fe2325158d3e8015ee6751810b281588009"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "66f543568b532a520b94f0b3ec34be52a67d253c"
+          }
+        }
+      ]
     }
   ]
 }

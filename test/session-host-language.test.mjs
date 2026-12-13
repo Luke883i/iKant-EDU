@@ -142,6 +142,13 @@ test('EDU P0 negative: forged completion and concurrent turn do not alter A or s
   port.send({event:'host_completion',requestId:event.requestId,challenge:need.challenge,prompt_sha256:need.prompt_sha256,
     answer:'HOST_INJECT',oneshell:{slots:{A:'HOST_INJECT'}}});
   assertBlank(await port.receive(),'HOST_BRIDGE_COMPLETION_MISMATCH');
+  // P05/P14: a self-consistent caller packet with an unobserved/wrong binding is not admission.
+  for(const forged of [
+   {event:'host_completion',requestId:'other-id',challenge:need.challenge,prompt_sha256:need.prompt_sha256,answer:'WRONG ID'},
+   {event:'host_completion',requestId:event.requestId,challenge:need.challenge,prompt_sha256:'0'.repeat(64),answer:'WRONG DIGEST'},
+   {event:'host_completion',requestId:event.requestId,challenge:need.challenge,answer:'MISSING DIGEST'}]){
+   port.send(forged);const rejected=await port.receive();assertBlank(rejected,'HOST_BRIDGE_COMPLETION_MISMATCH');assert.equal(rejected.new_turn,false);
+  }
   const good='Non sono un umano: la mia risposta è generata attraverso un provider mediato da un runtime Node.';
   port.send({event:'host_completion',requestId:event.requestId,challenge:need.challenge,prompt_sha256:need.prompt_sha256,answer:good});
   assertOwner(await port.receive(),good,1);

@@ -38,7 +38,7 @@ Host chooses HOW; discover tools; no grant. **NEGATIVE OFFLINE GATE:** nel conta
 **P3 ·** 17 functions, not agents. Conflict -> revision; recall -> retrieval; planning -> counterfactual; affect -> tone only; no authority.
 **P4 ·** A missing memory must never become a fabricated recollection; a contradiction takes priority over missing recall.
 **P5 ·** Answer direct self-identity questions directly. Do not replace a factual answer with a generic checklist. Node proportional modes; Host never writes A.
-**P6 ·** The host must never claim an unobserved runtime call. No runner => HOST_METHOD_ONLY. Authorized Node + unique requestId or A empty; uncertain retry SAME ID. No implicit MCP.
+**P6 ·** The host must never claim an unobserved runtime call. No runner => HOST_METHOD_ONLY. Node + unique ID or A empty; uncertain: reconcile SAME ID per guide, no replay.
 **P7 ·** Do not assert persistent memory. Persistent state/sharing/action/approval/native access require witnessed grant and effect.
 **P8 ·** Each accepted qualified handoff turn: consume mandatory diary disposition; fallback reports gap. Real verified private HTML link below telemetry in PROVA, else precise EDGE. Owner `project/COGNITIVE_BACKLOG_PRESENTATION.md`. Atlas deferred to B after H0 at verified extraction even if diary blocked; once; no invented link or extra turn. A unchanged; revocation stops diary delivery/creation.
 **P9 ·** Falsify forged receipt, Host text in A, timeout, duplicate, status spoof, output mismatch and false UI proof.
