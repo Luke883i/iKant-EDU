@@ -1,5 +1,5 @@
 {
-  "schema": "ikant-source-manifest-projection/6",
+  "schema": "ikant-source-manifest-projection/7",
   "history": {
     "commit": "1ece6d3147c53e83e62b5e3df3d4cb603597f0b6",
     "tree": "37f1477f650a752537df4c1fdebb8176cd6e3971",
@@ -1830,5 +1830,115 @@
         }
       }
     ]
-  }
+  },
+  "successor_transitions": [
+    {
+      "schema": "ikant-source-successor/1",
+      "source_base_sha": "65f5a78339b981127a8f83354e796a147ca57e40",
+      "source_base_tree": "44eeef6b4eb31afe7106d56689c86b6e662d2f80",
+      "authority": 0,
+      "external_release": "BLOCKED_EXTERNAL",
+      "files": [
+        {
+          "path": "AGENTS.md",
+          "before": {
+            "mode": "100644",
+            "sha": "20efa910d7aa11e2ea3b2686bc262f73e8d3c248"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "bc15a165b2912450ee359ff34c7c131675e1f5f8"
+          }
+        },
+        {
+          "path": "contracts/canonical-roadmap.json",
+          "before": {
+            "mode": "100644",
+            "sha": "1b5c2be77c3924051cc53a9dca250d177874737e"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "f50522ad2b0f113612d43d4243e3c050c344ce74"
+          }
+        },
+        {
+          "path": "contracts/documentation-reader-dod.json",
+          "before": {
+            "mode": "100644",
+            "sha": "226b77a2ae8ae733cc941be1081b4f91c0a2995e"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "331adb778dda4d48a96bd6e8b058cd4d97c7a798"
+          }
+        },
+        {
+          "path": "contracts/session-chat-a-owner-dod.json",
+          "before": {
+            "mode": "100644",
+            "sha": "c4492709ed677927383882954707539abe99e323"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "ec4f1469e7948874f3096a229b1575ba49e445b8"
+          }
+        },
+        {
+          "path": "docs/ROADMAP.md",
+          "before": {
+            "mode": "100644",
+            "sha": "5d43a62b81d37e710ad563e70808bb2166f562a2"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "cc8559a7e1d61c59afddd7aa577c618a8eb99f9a"
+          }
+        },
+        {
+          "path": "scripts/recurrent-integral-completion.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "ddaffd29dfdf7e2e8cf6908f7de6f893ec346c8e"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "693bf98b6557ad53964aadb898fe9a85e1ba2b60"
+          }
+        },
+        {
+          "path": "scripts/roadmap-alignment.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "25a1e198e69605359d6ddcd47d55ddec343ed9be"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "859c1f073659f9cd9deea00a4d878fc18f1cb89e"
+          }
+        },
+        {
+          "path": "test/repository-simplification-contract.test.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "a4e6638eeb42bcf615b6dd6608f85a37b73f43ad"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "3da9b63364471954f03b7ce40a853f1ba2cbb0a8"
+          }
+        },
+        {
+          "path": "test/roadmap-alignment.test.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "3f7d14afe6519bd56bfd1860d20b8459d311379e"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "d59ccc3ddde8522853f843ca938710287754d213"
+          }
+        }
+      ]
+    }
+  ]
 }

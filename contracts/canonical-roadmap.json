@@ -3021,7 +3021,7 @@
         "rule": "Do not mark historical leaves PASS or advance acceptance by declaration. A safe, non-destructive consumer audit may be prepared without exhaustive historical coverage. Merge and 6.B require independent review of actual native results."
       },
       "active_route": {
-        "schema": "ikant-operational-phase-route/2",
+        "schema": "ikant-operational-phase-route/3",
         "scope": "DEVELOPMENT_GOVERNANCE_ONLY",
         "authority": 0,
         "base": "c6c56fdc6ba239c96f1c33f10703f6506ef529ad",
@@ -3270,7 +3270,60 @@
             ],
             "exit": "Only separately authorized deployment, real identity and delivery, independent acceptance and ongoing maintenance."
           }
-        ]
+        ],
+        "enterprise": {
+          "profile": {
+            "id": "EC-LOCAL-1",
+            "state": "PROPOSED_FOR_OWNER_REVIEW",
+            "supported": [
+              "EDU manual verified ZIP/Node path on authorized local runner; synthetic/approved non-sensitive fixtures",
+              "Local MCP parity in existing supported routes",
+              "Existing bounded cognitive turns, consent/opt-out, source lineage, revocation and explicit OFF/rollback",
+              "Existing SCC/1 authenticated inspection and governed local move with source available, synthetic only"
+            ],
+            "excluded": [
+              "Standalone active restore from isolated SCC capsule",
+              "Universal offline single authority or fresh global revocation",
+              "Real user secret handling, production deployment and real-data portability until necessary security/retention gates",
+              "Independent scientific superiority and unrestricted domain cognition"
+            ],
+            "obligations": [
+              {
+                "id": "E1",
+                "criterion": "Frozen explicit scope and users; documented unsupported paths denied; all historical obligations mapped."
+              },
+              {
+                "id": "E2",
+                "criterion": "H1-H6 local behavioral and negative oracles; no in-scope known critical defect; external FIELD explicitly unverified."
+              },
+              {
+                "id": "E3",
+                "criterion": "Authority, consent, data safety, recovery, release boundary, existing SCC local behavior; unsafe unsupported features denied."
+              },
+              {
+                "id": "E4",
+                "criterion": "Finite representative actual turn tasks and failure/abstention criteria, measured lifecycle budget fixed before tests, protected OFF, no requirement for universal comparative superiority."
+              },
+              {
+                "id": "E5",
+                "criterion": "Known active owner and supported consumer inventory, maintainable paths, compatibility; unknown consumers retained, no forced deletion."
+              },
+              {
+                "id": "E6",
+                "criterion": "Exact reviewed scope, reproducible source/build/native evidence, negative controls, rollback and risk disposition."
+              }
+            ],
+            "scope_rule": "No after-the-fact deletion of a failed supported journey. Scope version change requires impact analysis, explicit owner decision and requalification. Historical AND stays open. Production and real FIELD separate."
+          },
+          "destination": "TECHNICAL_ENTERPRISE_CANDIDATE_NOT_RELEASE",
+          "host_contract": "contracts/session-chat-a-owner-dod.json",
+          "next_obligation": "E2:H2-H3",
+          "next_work": "Reproduce and repair actual Host completion correlation and stale journal (P05/P07/P14); preserve exact admitted A and no automatic replay.",
+          "witnesses": [],
+          "verification": null,
+          "external": "BLOCKED_EXTERNAL",
+          "release": "NOT_AUTHORIZED"
+        }
       }
     }
   }

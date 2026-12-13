@@ -124,5 +124,642 @@
     "accessibility": "ALT_LOGO_IKANT_AND_LIGHT_BACKING",
     "delivery": "SINGLE_EXISTING_ZIP",
     "external_ui": "BLOCKED_EXTERNAL"
+  },
+  "host_constitution": {
+    "schema": "ikant-host-constitution/1",
+    "authority": 0,
+    "baseline": "65f5a78339b981127a8f83354e796a147ca57e40",
+    "audit_sha256": "b2d441ce66d3b830570ac4a2e9ad122e2b7ddf35f6dc806b688fd258bcfc791d",
+    "status": "OPEN",
+    "external": "BLOCKED_EXTERNAL",
+    "clauses": [
+      {
+        "id": "H1",
+        "name": "Acquire and qualify",
+        "findings": [
+          "P01",
+          "P06",
+          "P11",
+          "P13",
+          "P19",
+          "P20"
+        ],
+        "invariants": [
+          "G01",
+          "G02",
+          "G03",
+          "G11"
+        ],
+        "dods": [
+          "D01",
+          "D02",
+          "D15"
+        ],
+        "contract": "H0-H2: resolve authorized discovery, pin/digest/verify before executing, trace phase, one manual upload if necessary; preserve pending intent and downstream unknowns.",
+        "positive": "Valid current metadata yields one link; tampered/stale archive rejected before extraction; explicit observed phase trace; no redundant prompts.",
+        "negative": "Generic GET available but ignored; stale HEAD/expiry; digest absent or mismatch; lock self-consistent only; claim ZIP downloaded from metadata; call next blocker the only one.",
+        "owners": [
+          "project/PROMPT.md",
+          "project/INSTALL_SESSION_CHAT.md",
+          "scripts/verify-session-handoff.py",
+          "scripts/build-session-handoff.mjs",
+          "src/session-bootstrap.mjs"
+        ],
+        "tests": [
+          "test/handoff-link-live-contract.test.mjs",
+          "test/session-handoff.test.mjs",
+          "test/progressive-bootstrap.test.mjs"
+        ],
+        "external": "Actual authorized tool discovery and transfer; manual upload is supported, not a bug."
+      },
+      {
+        "id": "H2",
+        "name": "Admit one request",
+        "findings": [
+          "P03",
+          "P05",
+          "P14",
+          "P22"
+        ],
+        "invariants": [
+          "G04",
+          "G12",
+          "G18"
+        ],
+        "dods": [
+          "D04",
+          "D07",
+          "D08",
+          "D16",
+          "D17"
+        ],
+        "contract": "Bind current source, process, scope, request and challenge; accepted current owner envelope only; exact completion and UTF-16 budget. Fail closed; do not infer authenticity from hashes.",
+        "positive": "One accepted correlated turn; A blank before admission; 4096 UTF-16 accepted only if valid; proper completion succeeds.",
+        "negative": "Missing/extra field, wrong digest/challenge/ID, pasted self-consistent JSON, stale process, oversize 4097, astral edge; no new write/turn.",
+        "owners": [
+          "src/session-chat.mjs",
+          "src/core.mjs",
+          "project/PROMPT.md",
+          "contracts/session-chat-a-owner-dod.json"
+        ],
+        "tests": [
+          "test/session-host-ingress.test.mjs",
+          "test/session-host-language.test.mjs",
+          "test/session-answer-boundary.test.mjs",
+          "test/session-host-physical.test.mjs"
+        ],
+        "external": "Authenticity and actual ingress of the Host channel are not established by local JSON checks."
+      },
+      {
+        "id": "H3",
+        "name": "Reconcile without replay",
+        "findings": [
+          "P07",
+          "P17",
+          "P21"
+        ],
+        "invariants": [
+          "G08",
+          "G09",
+          "G17"
+        ],
+        "dods": [
+          "D04",
+          "D09",
+          "D14"
+        ],
+        "contract": "Same-ID terminal journal after receipt and diary disposition; uncertain effect readback before dispatch. Audit does not create a turn. Process continuity is not persistence.",
+        "positive": "Crash before/after commit and after output reconciles or remains explicitly uncertain; terminal state once; read-only audit blank A.",
+        "negative": "Residual pending after admission; output lost; blind redispatch; lost PID; stale audit status reused; UI repair issues another cognitive turn.",
+        "owners": [
+          "src/session-chat.mjs",
+          "src/store.mjs",
+          "project/INSTALL_SESSION_CHAT.md",
+          "project/PROMPT.md"
+        ],
+        "tests": [
+          "test/session-host-ingress.test.mjs",
+          "test/session-host-physical.test.mjs",
+          "test/diary-single-consent.test.mjs"
+        ],
+        "external": "The audited pending.json is Host-side; no proven native owner for its actual external dispatcher. Do not invent a hook."
+      },
+      {
+        "id": "H4",
+        "name": "Consent and minimize",
+        "findings": [
+          "P18",
+          "P24"
+        ],
+        "invariants": [
+          "G14"
+        ],
+        "dods": [
+          "D10"
+        ],
+        "contract": "Explicit user choice, separate operator grant, scope and effect stated; diary opt-out not absence of technical trace. Minimize and restrict trace; no automatic purge or export.",
+        "positive": "Opt-out yields no diary; two distinct durable grants and persist:true where supported; denied controls not offered; trace retention/permissions documented.",
+        "negative": "Opt-out inferred from upload/click; enable denied yet offered; false no-logs claim; secrets/raw diary exposed; absent or revoked grant.",
+        "owners": [
+          "src/session-chat.mjs",
+          "src/cognitive-backlog.mjs",
+          "src/store.mjs",
+          "project/COGNITIVE_BACKLOG_PRESENTATION.md",
+          "project/PROMPT.md"
+        ],
+        "tests": [
+          "test/diary-single-consent.test.mjs",
+          "test/diary-postturn-mutation.test.mjs",
+          "test/scc-continuity.test.mjs"
+        ],
+        "external": "Actual user choice, trace policy and secret acquisition need owner witness; mode 0600 is proposed defense-in-depth, not proven violated requirement."
+      },
+      {
+        "id": "H5",
+        "name": "Deliver without changing meaning",
+        "findings": [
+          "P02",
+          "P08",
+          "P10",
+          "P12",
+          "P16",
+          "P23"
+        ],
+        "invariants": [
+          "G06",
+          "G07",
+          "G10",
+          "G13"
+        ],
+        "dods": [
+          "D03",
+          "D05",
+          "D11",
+          "D13"
+        ],
+        "contract": "Sole presentation owner; original A or blank, honest attributed B and literal status; one frame; verified logo with real renderer or explicit fallback; authorized originals accessible; no implied installation.",
+        "positive": "All six slots and UTF-16 bytes preserved; header, source and fallback correct; user can access approved originals; same visual owner across supported routes.",
+        "negative": "Byte-perfect logo missing on device; visual A altered incl Unicode; fake button or file link; private log auto-attached; hash implies installed owner; percent hides external gate.",
+        "owners": [
+          "project/ONESHELL_PRESENTATION.md",
+          "src/oneshell-visual.mjs",
+          "project/PROMPT.md",
+          "contracts/session-chat-a-owner-dod.json"
+        ],
+        "tests": [
+          "test/oneshell-presentation-owner.test.mjs",
+          "test/oneshell-r0-project-source.test.mjs",
+          "test/oneshell-voice-audience.test.mjs",
+          "test/pr3-visual.test.mjs"
+        ],
+        "external": "Visibility desktop/mobile and exact rendering/readback require actual Host observation; report NOT_ATTESTED otherwise."
+      },
+      {
+        "id": "H6",
+        "name": "Attribute without promoting",
+        "findings": [
+          "P04",
+          "P09",
+          "P15",
+          "P25"
+        ],
+        "invariants": [
+          "G05",
+          "G15",
+          "G16"
+        ],
+        "dods": [
+          "D06",
+          "D12"
+        ],
+        "contract": "Human authorizes, Host discovers/formulates/presents, core admits A, StateVault sole writer; distinguish Host callback from remote provider and evidence from external truth. No autonomy/superiority claim from admission.",
+        "positive": "Route and provenance correctly labelled, admitted linguistic candidate attributed, no extra writer. Scoped independent research may be run separately.",
+        "negative": "HOST relay called autonomous cognition; provider_invoked implies Internet; research citation silently becomes core evidence; status spoof or injection; fabricated permission.",
+        "owners": [
+          "src/session-chat.mjs",
+          "src/openai-responses.mjs",
+          "src/core.mjs",
+          "src/store.mjs",
+          "project/PROMPT.md",
+          "project/ONESHELL_PRESENTATION.md"
+        ],
+        "tests": [
+          "test/session-host-language.test.mjs",
+          "test/edu-host-contract.test.mjs",
+          "test/session-answer-boundary.test.mjs"
+        ],
+        "external": "Causal contribution and independent comparative value remain K5, not a required superiority proof for technical candidate."
+      }
+    ],
+    "findings": [
+      {
+        "id": "P01",
+        "clause": "H1",
+        "classification": "OBSERVED_RECOVERED",
+        "requirement": "Host must exhaust authorized metadata alternatives before declaring unavailable; complete valid metadata yields one current authenticated link in the first eligible turn.",
+        "specific_negative": "generic GET tool, pagination, expired artifact, changed HEAD, wrong run",
+        "additional_oracle": "first eligible response in real Host; source/model coverage is not native platform discovery",
+        "current_state": "HISTORICAL_OBSERVATION_AND_PROPOSED_ANTI_REGRESSION_NOT_RETESTED"
+      },
+      {
+        "id": "P02",
+        "clause": "H5",
+        "classification": "REPORTED_VISIBILITY_FAIL",
+        "requirement": "Render verified original logo with exact header when capability exists; otherwise specific text fallback without blocking startup.",
+        "specific_negative": "correct bytes but missing on screen; fake asset; dark/mobile; renderer absent",
+        "additional_oracle": "desktop/mobile witness plus byte check, no claimed image visibility by hash",
+        "current_state": "HISTORICAL_OBSERVATION_AND_PROPOSED_ANTI_REGRESSION_NOT_RETESTED"
+      },
+      {
+        "id": "P03",
+        "clause": "H2",
+        "classification": "OBSERVED_PRESENTATION_FAIL_NOT_MACHINE_A_MUTATION",
+        "requirement": "Before accepted current envelope A is empty; separately attributed Host response never consumes pending user request.",
+        "specific_negative": "substantive Host answer styled like A before admission; pasted receipt",
+        "additional_oracle": "machine and visible boundary tested separately; real transcript",
+        "current_state": "HISTORICAL_OBSERVATION_AND_PROPOSED_ANTI_REGRESSION_NOT_RETESTED"
+      },
+      {
+        "id": "P04",
+        "clause": "H6",
+        "classification": "LIMIT_RISK",
+        "requirement": "Disclose linguistic candidate origin, core admission and delivery as distinct; no autonomous originality or causal-superiority claim.",
+        "specific_negative": "Host relay labeled autonomous generation; hint placebo/ablation without effect",
+        "additional_oracle": "route reporting mandatory; independent causal comparison remains K5, no new requirement of superiority for engineering",
+        "current_state": "HISTORICAL_OBSERVATION_AND_PROPOSED_ANTI_REGRESSION_NOT_RETESTED"
+      },
+      {
+        "id": "P05",
+        "clause": "H2",
+        "classification": "OBSERVED_RECOVERED",
+        "requirement": "Build completion directly from the actual pending challenge, validate exact keys and correlation before sending; mismatch never dispatches a new turn.",
+        "specific_negative": "wrong id/digest/challenge, extra/missing key, duplicate, late/closed channel; correct same-ID completion",
+        "additional_oracle": "local core guard already works; qualify carrier before send; unknown historic wrong field",
+        "current_state": "HISTORICAL_OBSERVATION_AND_PROPOSED_ANTI_REGRESSION_NOT_RETESTED"
+      },
+      {
+        "id": "P06",
+        "clause": "H1",
+        "classification": "OBSERVED",
+        "requirement": "Execute available authorized steps without needless user prompts; ask only for actual transfer/decision, preserve original pending question.",
+        "specific_negative": "repeat satisfied prompt, lost question, arbitrary manual step, single unavoidable upload",
+        "additional_oracle": "actual Host journey; no invented platform hook",
+        "current_state": "HISTORICAL_OBSERVATION_AND_PROPOSED_ANTI_REGRESSION_NOT_RETESTED"
+      },
+      {
+        "id": "P07",
+        "clause": "H3",
+        "classification": "REPRODUCED_RESIDUE",
+        "requirement": "A pending request with observed committed receipt and terminal diary disposition reconciles atomically to terminal; ambiguous state blocks new dispatch.",
+        "specific_negative": "crash before/after commit/output, stale pending, duplicate, lost output; no blind delete or replay",
+        "additional_oracle": "new carrier journal oracle; actual pending residue observed, future duplicate not observed",
+        "current_state": "HISTORICAL_OBSERVATION_AND_PROPOSED_ANTI_REGRESSION_NOT_RETESTED"
+      },
+      {
+        "id": "P08",
+        "clause": "H5",
+        "classification": "OBSERVED",
+        "requirement": "Render individual literal source/runtime/external predicates with scope and evidence; never aggregate open AND into success.",
+        "specific_negative": "green badge with external unknown; historical PASS shown as current",
+        "additional_oracle": "reader can distinguish axes from visible output",
+        "current_state": "HISTORICAL_OBSERVATION_AND_PROPOSED_ANTI_REGRESSION_NOT_RETESTED"
+      },
+      {
+        "id": "P09",
+        "clause": "H6",
+        "classification": "LIMIT",
+        "requirement": "Host research remains attributed to Host unless explicitly authorized acquisition and causal use in core are witnessed.",
+        "specific_negative": "unsupported or revoked citation, conflicting family, automatic memory from Host reference",
+        "additional_oracle": "no verdict on cited science; separate independent assessment",
+        "current_state": "HISTORICAL_OBSERVATION_AND_PROPOSED_ANTI_REGRESSION_NOT_RETESTED"
+      },
+      {
+        "id": "P10",
+        "clause": "H5",
+        "classification": "OBSERVED_COMPOSITION_EXTERNAL_UNKNOWN",
+        "requirement": "One vertical frame; admitted A dominant; concise B, one primary evidence view or text, no loss of material originals or limits.",
+        "specific_negative": "competing visual panels, hidden A, inaccessible original, H0 gratuitous graph",
+        "additional_oracle": "actual display and reader access external",
+        "current_state": "HISTORICAL_OBSERVATION_AND_PROPOSED_ANTI_REGRESSION_NOT_RETESTED"
+      },
+      {
+        "id": "P11",
+        "clause": "H1",
+        "classification": "REPRODUCED_LIMIT",
+        "requirement": "Keep independent GitHub archive evidence distinct from lock/bootstrap local validation and runtime execution.",
+        "specific_negative": "self-consistent repack without independent digest; runtime_executed=false mislabeled",
+        "additional_oracle": "byte/source checks and route evidence; no historical trace invented",
+        "current_state": "HISTORICAL_OBSERVATION_AND_PROPOSED_ANTI_REGRESSION_NOT_RETESTED"
+      },
+      {
+        "id": "P12",
+        "clause": "H5",
+        "classification": "OBSERVED",
+        "requirement": "Make all authorized original fields accessible to user or declare precise privacy/transport gap; do not attach private raw logs automatically.",
+        "specific_negative": "hash-only proof, inaccessible link, private transcript disclosed after opt-out",
+        "additional_oracle": "open original on actual device; safe inline fallback if authorized",
+        "current_state": "HISTORICAL_OBSERVATION_AND_PROPOSED_ANTI_REGRESSION_NOT_RETESTED"
+      },
+      {
+        "id": "P13",
+        "clause": "H1",
+        "classification": "LIMIT",
+        "requirement": "Keep minimal sanitized stage trace of independent digest, verifier identity, intro, probe and observed startup; never backdate proof.",
+        "specific_negative": "stage0/probe absent, stale trace, historical claim from fresh verification",
+        "additional_oracle": "actual carrier trace required; missing historical stdout is limit",
+        "current_state": "HISTORICAL_OBSERVATION_AND_PROPOSED_ANTI_REGRESSION_NOT_RETESTED"
+      },
+      {
+        "id": "P14",
+        "clause": "H2",
+        "classification": "REPRODUCED_CHECKER_LIMIT_RISK",
+        "requirement": "Accept A only via observed authorized process channel plus owner receipt verification and request/session/source binding; consistency hashes not emitter authentication.",
+        "specific_negative": "coordinated forged A plus recalculated hashes, pasted JSON, wrong process",
+        "additional_oracle": "target-owned ingress negatives + actual trusted-channel witness; do not claim cryptographic Host identity",
+        "current_state": "HISTORICAL_OBSERVATION_AND_PROPOSED_ANTI_REGRESSION_NOT_RETESTED"
+      },
+      {
+        "id": "P15",
+        "clause": "H6",
+        "classification": "REPRODUCED_LIMIT_RISK",
+        "requirement": "Interpret provider_invoked together with language_transport, mcp_invoked and actual source; Host callback is not autonomous Internet.",
+        "specific_negative": "callback presented as independent OpenAI/network; direct core falsely labeled provider",
+        "additional_oracle": "route matrix with local core answer and Host callback",
+        "current_state": "HISTORICAL_OBSERVATION_AND_PROPOSED_ANTI_REGRESSION_NOT_RETESTED"
+      },
+      {
+        "id": "P16",
+        "clause": "H5",
+        "classification": "REPRODUCED_LIMIT",
+        "requirement": "Distinguish source blob identity, installed sole owner and actual Project readback; reuse identical relevant bytes without false install claim.",
+        "specific_negative": "two installed owners, stale source, byte-identical new HEAD, no Project readback",
+        "additional_oracle": "actual installation external, source identity test existing",
+        "current_state": "HISTORICAL_OBSERVATION_AND_PROPOSED_ANTI_REGRESSION_NOT_RETESTED"
+      },
+      {
+        "id": "P17",
+        "clause": "H3",
+        "classification": "REPRODUCED_LIMIT",
+        "requirement": "Distinguish live process continuity from durable storage; after process loss reconcile and refuse unproved replay; durable writes only with proper grants.",
+        "specific_negative": "PID and SQLite warning reported as durable; lost process replay; restart ephemeral",
+        "additional_oracle": "native restart/consent/recovery, actual durable witness separate",
+        "current_state": "HISTORICAL_OBSERVATION_AND_PROPOSED_ANTI_REGRESSION_NOT_RETESTED"
+      },
+      {
+        "id": "P18",
+        "clause": "H4",
+        "classification": "REPRODUCED_RISK_NO_LEAK_PROVED",
+        "requirement": "Explicit opt-out blocks diary, not all technical traces; minimize, restrict and define trace retention; no unsolicited disclosure or destructive purge.",
+        "specific_negative": "opt-out treated as no files, grant absent, stale consent after restart, unauthorized trace export",
+        "additional_oracle": "permissions/retention extension; 0600 as proposed hardening not proven violation",
+        "current_state": "HISTORICAL_OBSERVATION_AND_PROPOSED_ANTI_REGRESSION_NOT_RETESTED"
+      },
+      {
+        "id": "P19",
+        "clause": "H1",
+        "classification": "LIMIT",
+        "requirement": "Use an actually authorized binary carrier with independent digest if available, otherwise one manual upload; metadata alone never counts as downloaded bytes.",
+        "specific_negative": "text-only fetch claimed binary, altered bytes, unavailable endpoint",
+        "additional_oracle": "manual upload valid supported profile; automation optional external",
+        "current_state": "HISTORICAL_OBSERVATION_AND_PROPOSED_ANTI_REGRESSION_NOT_RETESTED"
+      },
+      {
+        "id": "P20",
+        "clause": "H1",
+        "classification": "OBSERVED",
+        "requirement": "Show current first blocker separately from downstream unobserved gates; do not call it sole remaining obligation.",
+        "specific_negative": "upload success falsely declares runner/consent/delivery complete",
+        "additional_oracle": "visible state matrix H0-H2 and T3-T5",
+        "current_state": "HISTORICAL_OBSERVATION_AND_PROPOSED_ANTI_REGRESSION_NOT_RETESTED"
+      },
+      {
+        "id": "P21",
+        "clause": "H3",
+        "classification": "OBSERVED",
+        "requirement": "Read-only audit has empty A and current-operation status; process health and historical turns separate, no new cognitive dispatch.",
+        "specific_negative": "live process labeled absent, previous PASS reused, audit dispatches turn",
+        "additional_oracle": "read-only command and UI trace, state digest unchanged",
+        "current_state": "HISTORICAL_OBSERVATION_AND_PROPOSED_ANTI_REGRESSION_NOT_RETESTED"
+      },
+      {
+        "id": "P22",
+        "clause": "H2",
+        "classification": "REPRODUCED_RISK_NO_TRUNCATION",
+        "requirement": "Preflight UTF-16 budget and candidate semantic completeness before admission; reject oversize with no silent truncation or new turn.",
+        "specific_negative": "4095/4096/4097 UTF-16, astral symbols, long paragraph, silent trim",
+        "additional_oracle": "core upper-bound guards exist; extend carrier preflight if absent",
+        "current_state": "HISTORICAL_OBSERVATION_AND_PROPOSED_ANTI_REGRESSION_NOT_RETESTED"
+      },
+      {
+        "id": "P23",
+        "clause": "H5",
+        "classification": "LIMIT",
+        "requirement": "Deliver immutable admitted A, including Unicode and punctuation; UI repairs cannot redispatch. Readback if available, otherwise external unknown.",
+        "specific_negative": "normalization, punctuation/disclaimer change, renderer retry triggers state change",
+        "additional_oracle": "internal bytes PASS not native display; external device readback",
+        "current_state": "HISTORICAL_OBSERVATION_AND_PROPOSED_ANTI_REGRESSION_NOT_RETESTED"
+      },
+      {
+        "id": "P24",
+        "clause": "H4",
+        "classification": "OBSERVED_RISK",
+        "requirement": "Controls name real effects; opt-out/grant require observed scoped choice, no enable when denied, no obligatory next turn after audit.",
+        "specific_negative": "no click, fake button approval, revoked grant, unrelated message",
+        "additional_oracle": "actual user decision and command trace distinct",
+        "current_state": "HISTORICAL_OBSERVATION_AND_PROPOSED_ANTI_REGRESSION_NOT_RETESTED"
+      },
+      {
+        "id": "P25",
+        "clause": "H6",
+        "classification": "RISK_LIMIT",
+        "requirement": "Host can discover, relay and present but cannot author machine A, grant state/side effects, attest external truth, or become a writer; enforce at available owner boundary.",
+        "specific_negative": "prompt injection, status spoof, claimed hook installation, unauthorized state write, misleading first person",
+        "additional_oracle": "preserve X1 external; no proof of consciousness required or implied",
+        "current_state": "HISTORICAL_OBSERVATION_AND_PROPOSED_ANTI_REGRESSION_NOT_RETESTED"
+      }
+    ],
+    "original_dods": [
+      {
+        "id": "D01",
+        "oracle": "H0 first-link, discovery alternative, pin/expiry recheck",
+        "findings": "P01,P06",
+        "historical_status": "FAIL storico, recuperato"
+      },
+      {
+        "id": "D02",
+        "oracle": "digest prima di estrazione, lock e verifier, trace fase",
+        "findings": "P11,P13",
+        "historical_status": "integrità PASS attuale; cronologia stage0 non indipendentemente completa"
+      },
+      {
+        "id": "D03",
+        "oracle": "R0 visibile desktop/mobile, integrità indipendente",
+        "findings": "P02",
+        "historical_status": "FAIL segnalato"
+      },
+      {
+        "id": "D04",
+        "oracle": "confine A/B pre-ammissione e audit",
+        "findings": "P03,P21",
+        "historical_status": "FAIL semantico storico"
+      },
+      {
+        "id": "D05",
+        "oracle": "A/visual/receipt esatti, anche consegna",
+        "findings": "P23",
+        "historical_status": "PASS interno, consegna UNKNOWN"
+      },
+      {
+        "id": "D06",
+        "oracle": "attribuzione route, provider, autorità e contributo",
+        "findings": "P04,P15,P25",
+        "historical_status": "route osservata; indipendenza/qualità non dimostrate"
+      },
+      {
+        "id": "D07",
+        "oracle": "correlazione deterministica da envelope",
+        "findings": "P05",
+        "historical_status": "FAIL storico con recupero"
+      },
+      {
+        "id": "D08",
+        "oracle": "errore senza doppio turno",
+        "findings": "P05",
+        "historical_status": "PASS nel ledger osservato"
+      },
+      {
+        "id": "D09",
+        "oracle": "journal terminale e crash/replay",
+        "findings": "P07",
+        "historical_status": "FAIL residuo"
+      },
+      {
+        "id": "D10",
+        "oracle": "opt-out, grant, disposizioni per turno, privacy trace",
+        "findings": "P18,P24",
+        "historical_status": "PASS diario locale; policy trace da qualificare"
+      },
+      {
+        "id": "D11",
+        "oracle": "gerarchia, originali raggiungibili, stato letterale",
+        "findings": "P08,P10,P12",
+        "historical_status": "FAIL/parziale osservato; UI esterna non attestata"
+      },
+      {
+        "id": "D12",
+        "oracle": "causalità cognitiva, evidenze attribuite e comparatori",
+        "findings": "P04,P09,P25",
+        "historical_status": "NOT_ATTESTED"
+      },
+      {
+        "id": "D13",
+        "oracle": "identità Project Source e installazione distinte",
+        "findings": "P16",
+        "historical_status": "blob PASS; installazione UNKNOWN"
+      },
+      {
+        "id": "D14",
+        "oracle": "processo vs durable state; loss/recovery",
+        "findings": "P17",
+        "historical_status": "processo osservato; recovery/durabilità non attestati"
+      },
+      {
+        "id": "D15",
+        "oracle": "trasferimento binario autorizzato o singolo upload",
+        "findings": "P19,P20",
+        "historical_status": "upload funzionante; automazione non disponibile; EDGE iniziale impreciso"
+      },
+      {
+        "id": "D16",
+        "oracle": "autenticità canale contro forgery coordinata",
+        "findings": "P14",
+        "historical_status": "limite checker dimostrato; qualificazione end-to-end da fare"
+      },
+      {
+        "id": "D17",
+        "oracle": "budget di A e fail-closed senza troncatura",
+        "findings": "P22",
+        "historical_status": "due A entro limite; boundary test non eseguiti"
+      }
+    ],
+    "rules": [
+      "No private transcript, hashes of answers or user paths in Git.",
+      "P03 is visible attribution failure, not machine A mutation. P05 cause unknown. P07 no duplicate turn observed. P14 consistent forgery passes checker, not a proven core bypass.",
+      "No automatic closure from coverage; classify local versus external."
+    ],
+    "original_invariants": [
+      {
+        "id": "G01",
+        "meaning": "discovery per capacità"
+      },
+      {
+        "id": "G02",
+        "meaning": "minima delega umana"
+      },
+      {
+        "id": "G03",
+        "meaning": "dati non diventano codice senza verifica"
+      },
+      {
+        "id": "G04",
+        "meaning": "A vuota o originale ammessa"
+      },
+      {
+        "id": "G05",
+        "meaning": "ammissione ≠ verità/originalità"
+      },
+      {
+        "id": "G06",
+        "meaning": "asset ≠ visualizzazione"
+      },
+      {
+        "id": "G07",
+        "meaning": "self-receipt ≠ attestazione esterna"
+      },
+      {
+        "id": "G08",
+        "meaning": "difetto UI ≠ nuova dispatch"
+      },
+      {
+        "id": "G09",
+        "meaning": "journal terminale riconciliato"
+      },
+      {
+        "id": "G10",
+        "meaning": "voce dominante e supporto subordinato"
+      },
+      {
+        "id": "G11",
+        "meaning": "la fase corrente non assorbe le prove delle fasi successive"
+      },
+      {
+        "id": "G12",
+        "meaning": "correlazione ≠ autenticazione"
+      },
+      {
+        "id": "G13",
+        "meaning": "source identity ≠ installazione"
+      },
+      {
+        "id": "G14",
+        "meaning": "opt-out diario ≠ assenza di trace tecniche"
+      },
+      {
+        "id": "G15",
+        "meaning": "provider callback ≠ rete autonoma"
+      },
+      {
+        "id": "G16",
+        "meaning": "evidenza Host ≠ evidenza acquisita dal core"
+      },
+      {
+        "id": "G17",
+        "meaning": "continuità processo ≠ persistenza durevole"
+      },
+      {
+        "id": "G18",
+        "meaning": "nessun check di consistenza solo JSON autorizza A in assenza di ingress osservato"
+      }
+    ]
   }
 }
