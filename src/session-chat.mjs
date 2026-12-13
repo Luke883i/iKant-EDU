@@ -204,11 +204,13 @@ export function createSessionChatRuntime({vault=new StateVault(),principal='sess
    }
    if((state.k2CommandKeys??[]).length>=256)throw new Error('K2_COMMAND_LEDGER_CAPACITY');
    const outcome=k2Transition(state,a,principal);
-   if(outcome.noWrite===true)return {...outcome,projection:k2Projection(a.action,outcome),noWrite:true};
-   const next=outcome.state;
+   // A fresh mutating-command key must be bound even if its domain effect is
+   // already satisfied. Only a recorded replay (above) is a transaction no-op.
+   const next=outcome.noWrite===true?structuredClone(state):outcome.state;
+   if(outcome.noWrite===true)next.seq++;
    next.k2CommandKeys??=[];
    next.k2CommandKeys.push({id:a.requestId,fingerprint:fingerprintValue,seq:next.seq});
-   return {...outcome,projection:k2Projection(a.action,outcome)};
+   return {...outcome,state:next,noWrite:false,projection:k2Projection(a.action,outcome)};
   },{durable:a.persist,eventType:'K2_COGNITIVE'});
   return Object.freeze({schema:'ikant-edu-k2-command/1',
    status:result.noWrite?'ALREADY_APPLIED':'PASS_SCOPED',
