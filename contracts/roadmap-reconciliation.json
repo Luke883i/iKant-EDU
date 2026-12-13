@@ -840,7 +840,7 @@
       {
         "path": "contracts/repository-simplification-decisions.json",
         "before": "100644 blob 156438f5ccfd304761dd614b5d47aaa23b6f4781",
-        "after": "100644 blob c2d7b58a3b5717289b26833d813f0437347539a1"
+        "after": "100644 blob ee00bc8c64fd9a22bf6bfce31452ee1a3b355296"
       },
       {
         "path": "docs/COGNITIVE_RESPONSIBILITIES.md",
@@ -875,7 +875,7 @@
       {
         "path": "scripts/verify-delivered-session.mjs",
         "before": "100644 blob 1b9188f2ad30338d5934508fee369f15e2b0c52e",
-        "after": "100644 blob 46868ca7e38442dc98d8372660b58e6ed7994e20"
+        "after": "100644 blob 60d82dec5eba3865465e03fd11b361c96e3ef928"
       },
       {
         "path": "src/cognitive-backlog.mjs",
@@ -923,7 +923,7 @@
     "decision": "REPLAN",
     "intent": "Bounded central IO B/C with setup integrity and exact delivered A; no new grant, writer or provider.",
     "before_assessment": "Current OS2 setup lock admits tampered owner bytes; recall quote boundaries and contrast identity wording admit counterexamples.",
-    "after_assessment": "Local candidate kills 21 adverse physical lesions and preserves the neutral control; 22 bounded IO and four Host hardening oracles, selected profile regressions. Authentic full native CI and received archive still require qualification.",
+    "after_assessment": "Local candidate kills 21 adverse physical lesions and preserves the neutral control; 22 bounded IO and four Host hardening oracles, selected profile regressions. Authentic full native CI and received archive still require qualification. Local extracted candidate archive: 26 source blobs equal remote tree; actual two-turn Node relay, diary readback, duplicate and challenge denial pass. Official received archive remains open.",
     "next_action": "Qualify exact candidate on authentic native CI, regenerate census and verify received handoff; preserve E2:H4-H6 and K1.REVIEW.",
     "rollback": "Revert candidate commits without rolling back merged PR145, historical checkpoints, revocations or existing consent. Reacquire exact previous verified package; never replay an uncertain turn.",
     "falsifiers": [
@@ -1003,6 +1003,12 @@
         "hypothesis": "The bounded direct IO answer establishes general semantic sufficiency.",
         "counterexample": "Delegated provider fixtures can still return insufficient answers to compound or unrestricted verification requests.",
         "oracle": "Preserved provider boundary counterexample in central IO evaluation; real provider and independent relevance remain unqualified.",
+        "status": "REFUTED"
+      },
+      {
+        "hypothesis": "A second diary turn can be verified without preserving the first turn evidence.",
+        "counterexample": "Two-turn artifact requires the previous observed host language request and exact owner output to reproduce the HTML.",
+        "oracle": "Actual extracted package diary witness with previousEvidence; verify-delivered-session.mjs",
         "status": "REFUTED"
       }
     ],

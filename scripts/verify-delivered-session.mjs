@@ -37,9 +37,9 @@ async function verifyQualifiedDiary(dest,head,dir){
   send(direct);const local=await next();
   assert.equal(local.status,'PASS_SCOPED');assert.equal(local.language_transport,'LOCAL_CORE_ANSWER_NO_HOST_COMPLETION');
   assert.equal(local.owner_receipt.provider_invoked,false);assert.equal(local.owner_receipt.turn,2);
-  assert.equal(local.source_git_head,head);assert.ok(local.oneshell.slots.A.trim());assert.equal(local.oneshell.slots.A,local.visual.slots.A);
+  assert.equal(local.source_git_head,head);assert.match(local.oneshell.slots.A,/Indica il fatto preciso/);assert.equal(local.oneshell.slots.A,local.visual.slots.A);
   const localDelivery=await next();
-  const localReceipt=verifyCognitiveDiaryHostHandoff({delivery:localDelivery,hostLanguageRequest:null,originalText:direct.text,ownerOutput:local,expectedHead:head,approvedSession:'delivery',operatorGrantObserved:true,userGrantObserved:true});
+  const localReceipt=verifyCognitiveDiaryHostHandoff({delivery:localDelivery,hostLanguageRequest:null,originalText:direct.text,previousEvidence:{host_language_request:pending,owner_output:owner},ownerOutput:local,expectedHead:head,approvedSession:'delivery',operatorGrantObserved:true,userGrantObserved:true});
   assert.equal(localReceipt.status,'PRIVATE_FILE_READY_FOR_HOST_ATTACHMENT');assert.equal(localReceipt.chat_attachment,'NOT_ATTESTED');
   const filesAfterLocal=readdirSync(output);assert.ok(filesAfterLocal.length>=1);
   send(direct);const directRetry=await next();assert.equal(directRetry.owner_status,'ALREADY_APPLIED');assert.equal(directRetry.oneshell.slots.A,'');assert.deepEqual(readdirSync(output),filesAfterLocal);
