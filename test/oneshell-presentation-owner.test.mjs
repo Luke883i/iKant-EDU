@@ -13,8 +13,8 @@ const rows=owner.split('\n').filter(line=>/^\| \*\*R[0-6]\*\*/.test(line));
 function verifyContract(v){
  for(const s of ['sole **Host presentation','Authority = `0`','src/oneshell.mjs',
   'src/oneshell-visual.mjs','project/PROMPT.md','ChatGPT Project Source',
-  'R0 is **header, not a software slot**','**A · Voce iKant**',
-  '**B · Voce Host**','**PROVA**','**EDGE**','**NEXT**',
+  'R0 is **header, not a software slot**','**Unlabelled A**',
+  '**Host/Local Agent**','**PROVA**','**EDGE**','**NEXT**',
   'SHA-256 readback','20 words','six semantic slots','EXTERNAL'])
   assert.ok(v.includes(s),'required owner semantic: '+s);
  assert.deepEqual(v.split('\n').filter(line=>/^\| \*\*R[0-6]\*\*/.test(line)).map(line=>line.match(/\*\*R([0-6])\*\*/)[1]),['0','1','2','3','4','5','6']);

@@ -11,7 +11,7 @@ const lesions=[
  {name:'digest mismatch must be rejected',needle:'sha(bytes)!==artifact.sha256',mutant:'false',expected:/Missing expected exception|HANDOFF_ARTIFACT_SHA_MISMATCH/},
  {name:'Host grants cannot be skipped',needle:'!operatorGrantObserved||!userGrantObserved',mutant:'false',expected:/Missing expected exception|HANDOFF_CONSENT_NOT_OBSERVED/},
  {name:'private directory is mandatory',needle:'(rootStat.mode&0o777)!==0o700',mutant:'false',expected:/PRIVATE_OUTPUT_DIRECTORY_PERMISSIONS_REQUIRED|Expected values to be strictly equal/},
- {name:'required readiness cannot be bypassed',path:'src/session-chat.mjs',needle:'if(requireDiary&&!diaryRevoked){',mutant:'if(false&&requireDiary&&!diaryRevoked){',pattern:'DoD PREFLIGHT',expected:/NO_VERIFIED_OWNER_ANSWER|Expected values to be strictly equal/},
+ {name:'required readiness cannot be bypassed',path:'src/session-chat.mjs',needle:'if(requireDiary&&!diaryRevoked&&!diaryOptOut.has(a.session)){',mutant:'if(false&&requireDiary&&!diaryRevoked&&!diaryOptOut.has(a.session)){',pattern:'DoD PREFLIGHT',expected:/NO_VERIFIED_OWNER_ANSWER|Expected values to be strictly equal/},
  {name:'blocked readiness cannot dispatch',path:'src/session-chat.mjs',needle:"if(readiness.status!=='READY_SCOPED'){emit(hostIngressBlank('DIARY_PREFLIGHT_'+readiness.reason));continue;}",mutant:'void readiness;',pattern:'DoD PREFLIGHT',expected:/NO_VERIFIED_OWNER_ANSWER|Expected values to be strictly equal/}
 ];
 test('physical source mutations kill attachment SHA, consent and directory guards with real Node turns',{timeout:40000},()=>{

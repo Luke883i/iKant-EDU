@@ -79,3 +79,26 @@ test('real bootstrap carries prebound operator scope through opt-out; activation
   const first=await turn(port,'boot-first');assert.equal(first.x.owner_receipt.turn,1);assert.equal(first.d.status,'CREATED_SCOPED');assert.equal(readdirSync(reports).length,1);
  }finally{child.stdin.end();await new Promise(resolve=>{if(child.exitCode!==null)resolve();else child.once('close',resolve);});rmSync(dir,{recursive:true,force:true});rmSync(reports,{recursive:true,force:true});}
 });
+
+test('H2 explicit scoped opt-out in the same noninteractive relay without operator permission', {timeout:15000},async()=>{
+ const dir=mkdtempSync(join(tmpdir(),'diary-scc3-denied-'));
+ const input=new PassThrough(),output=new PassThrough(),lines=createInterface({input:output})[Symbol.asyncIterator]();
+ const task=runHostLanguageLines(input,output,{sourceReceipt:verifyLocalSource({directory:root,expectedHead:head,sourceLock:lock}),diary:{operatorApproved:false,userApproved:false,approvedSession:session,outputDirectory:dir},requireDiary:true,diaryInitiallyEnabled:true});
+ const port={send:x=>input.write(JSON.stringify(x)+'\n'),next:async()=>JSON.parse((await lines.next()).value)};
+ const event={event:'diary_opt_out',session,ack:'CALLER_REQUESTED_NO_DIARY'};
+ const pending={event:'turn',text:'Exact retained synthetic question.',requestId:'retained',session};
+ try{
+  await status(port,'BLOCKED',false,false);
+  port.send(pending);assert.equal((await port.next()).owner_status,'DIARY_PREFLIGHT_OPERATOR_PERMISSION_REQUIRED');
+  port.send({...event,ack:'unwitnessed'});assert.equal((await port.next()).owner_status,'DIARY_OPT_OUT_INVALID');
+  port.send({...event,persist:true});assert.equal((await port.next()).owner_status,'DIARY_OPT_OUT_INVALID');
+  port.send(event);const ack=await port.next();assert.equal(ack.event,'diary_opted_out');assert.equal(ack.session,session);assert.equal(ack.status,'OPTED_OUT');assert.equal(ack.new_turn,false);
+  await status(port,'OPTED_OUT',false,false);
+  port.send({...pending,session:'other'});assert.equal((await port.next()).owner_status,'DIARY_PREFLIGHT_OPERATOR_PERMISSION_REQUIRED');
+  port.send(enable);assert.equal((await port.next()).reason,'OPERATOR_PERMISSION_REQUIRED');
+  port.send({...pending,persist:true});assert.equal((await port.next()).owner_status,'LOCAL_PERSIST_REQUIRES_OPERATOR_AND_USER');
+  port.send(pending);const h=await port.next();assert.equal(h.event,'host_language_request');assert.equal(h.requestId,pending.requestId);
+  const answer='Risposta sintetica verificata nel laboratorio.';port.send({event:'host_completion',requestId:h.requestId,challenge:h.challenge,prompt_sha256:h.prompt_sha256,answer});
+  const x=await port.next(),d=await port.next();assert.equal(x.status,'PASS_SCOPED');assert.equal(x.owner_receipt.turn,1);assert.equal(x.oneshell.slots.A,answer);assert.equal(d.reason,'DIARY_EXPLICIT_OPT_OUT');assert.deepEqual(readdirSync(dir),[]);
+ }finally{input.end();await task;output.end();rmSync(dir,{recursive:true,force:true});}
+});

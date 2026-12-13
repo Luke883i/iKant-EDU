@@ -916,3 +916,6 @@ test('OS2 presentation source migration preserves an actual predecessor checkpoi
 
 // SCC transport successor: actual historical checkpoint, explicit migration only.
 test('SCC source migration preserves an actual predecessor checkpoint',()=>assertPinnedMethodMigration('06e113ba068b39021960435dd063cc1150c4e32e','a026e6de32ea9897b99694f9d27f5f488fdd75382111ec8349e861e5553defd8','036de6e2819106e39256db0b5f3c3a0457478b70'));
+
+// SCC3 source successor preserves the preceding transport epoch.
+test('SCC3 Host source migration preserves an actual predecessor checkpoint',()=>assertPinnedMethodMigration('57bd056d3edbd133576d9fc321e44aa1f7a8d218','43925c35394f93a179721b572de8404febbd7a3be973d789353e9d4f9e110325','4fc8d914458163a4c1024acce349c23f03c6d734'));

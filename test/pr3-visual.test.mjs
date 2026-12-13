@@ -93,7 +93,7 @@ test('F4 vertical OneShell: six ordered full-width sections, no parallel A/B',()
  assert.equal(x.host_render_plan.desktop.A,'FULL_WIDTH_DOMINANT');
  assert.equal(x.host_render_plan.desktop.B,'FULL_WIDTH_BELOW_A');
  assert.equal(x.host_render_plan.mobile,'SIX_VERTICAL_SECTIONS_FULL_WIDTH');
- const order=['## A ·','**ESITO**','### B ·','### PROVA ·','### EDGE ·','### NEXT ·'];
+ const order=['**OneShell v.1.0 - iKant**','**ESITO**','### Host/Local Agent','### PROVA ·','### EDGE ·','### NEXT ·'];
  const positions=order.map(label=>x.markdown_fallback_utf8.indexOf(label));
  assert.ok(positions.every(y=>y>=0));
  assert.deepEqual(positions,[...positions].sort((a,b)=>a-b));
@@ -112,18 +112,18 @@ test('BRAND positive: canonical user logo verified; precisely one image and titl
   const p=projectOneShellVisual({frame,route:type,
     originalAnswer:type==='HOST_METHOD_ONLY'?null:'iKant original'});
   const md=p.markdown_fallback_utf8;
-  assert.equal(p.header.title,'iKant OneShell');
+  assert.equal(p.header.title,'OneShell v.1.0 - iKant');
   assert.equal(p.header.logo_status,'VERIFIED');
   assert.equal(p.header.image_background,'LIGHT_SOLID_FOR_DARK_LOGO');
   assert.equal(p.machine_order.length,6);
   assert.ok(!p.machine_order.includes('HEADER'));
-  assert.match(md,/^\*\*iKant OneShell\*\* \(logo verificato; dimensione non controllabile in Markdown\)/);
+  assert.match(md,/^\*\*OneShell v\.1\.0 - iKant\*\* \(logo verificato; dimensione non controllabile in Markdown\)/);
   assert.equal(sha(Buffer.from(p.header.logo_data_uri.split(',')[1],'base64')),ONESHELL_BRAND.logo_sha256);
   assert.doesNotMatch(md,/\(assets\/branding\/ikant-oneshell\.png\)/);
   assert.equal(p.header.native_delivery,'NOT_ATTESTED');
-  assert.ok(md.indexOf('iKant OneShell')<md.indexOf('**ESITO**'));
+  assert.ok(md.indexOf('OneShell v.1.0 - iKant')<md.indexOf('**ESITO**'));
   assert.equal(md.split('![Logo iKant]').length-1,0);
-  assert.equal(md.split('**iKant OneShell**').length-1,1);
+  assert.equal(md.split('**OneShell v.1.0 - iKant**').length-1,1);
  }
 });
 test('BRAND negative: wrong or missing PNG cannot be claimed as a verified logo',()=>{

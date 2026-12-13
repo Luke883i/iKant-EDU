@@ -120,10 +120,10 @@ test('BRAND prompt+DoD: exact canonical OneShell header, no seventh slot or unve
     'light patch','R0','R1','R2','R3','R4','R5','R6','six semantic slots'])
   assert.ok(owner.toLowerCase().includes(phrase.toLowerCase()),phrase);
  assert.match(p,/no seventh semantic slot/);
- assert.match(owner,/\*\*A · Voce iKant\*\*/);
- assert.match(owner,/\*\*B · Voce Host\*\*/);
+ assert.match(owner,/\*\*Unlabelled A\*\*/);
+ assert.match(owner,/\*\*Host\/Local Agent\*\*/);
  assert.equal(Buffer.byteLength(p,'utf8')<=8000,true);
- assert.equal(primary.brand_identity.heading,'iKant OneShell');
+ assert.equal(primary.brand_identity.heading,'OneShell v.1.0 - iKant');
  assert.equal(primary.brand_identity.external_ui,'BLOCKED_EXTERNAL');
  assert.equal(primary.nodes.find(x=>x.id==='X3').state,'BLOCKED_EXTERNAL');
  assert.ok(primary.global_and_dod.includes('F5 AND T6 AND X3'));

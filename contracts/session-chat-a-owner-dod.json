@@ -108,7 +108,7 @@
     {
       "id": "X3",
       "scope": "EXTERNAL",
-      "oracle": "Actual ChatGPT Host displays the accessible verified logo on a contrasting backing with exact iKant OneShell title above all six vertical regions.",
+      "oracle": "Actual ChatGPT Host displays the accessible verified logo on a contrasting backing with exact OneShell v.1.0 - iKant title above all six vertical regions.",
       "state": "BLOCKED_EXTERNAL"
     }
   ],
@@ -117,7 +117,7 @@
   "brand_identity": {
     "owner": "src/oneshell-visual.mjs#ONESHELL_BRAND",
     "asset": "assets/branding/ikant-oneshell.png",
-    "heading": "iKant OneShell",
+    "heading": "OneShell v.1.0 - iKant",
     "position": "BEFORE_ESITO_NOT_SEVENTH_SLOT",
     "image_requirement": "SOURCE_VERIFIED_ONLY",
     "no_image_fallback": "TEXT_TITLE_AND_DIAGNOSTIC",

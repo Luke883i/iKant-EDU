@@ -16,7 +16,7 @@ TEST='test/session-host-language.test.mjs'
 MUTANTS=[
  ('drop_owner_output','src/session-chat.mjs','emit(original);','void original;'),
  ('drop_diary_event','src/session-chat.mjs','emit(item);','void item;'),
- ('disable_post_turn','src/session-chat.mjs','if(diaryAfterAccepted){','if(false&&diaryAfterAccepted){'),
+ ('disable_post_turn','src/session-chat.mjs','if(diaryAfterAccepted&&!diaryOptOut.has(a.session)){','if(false&&diaryAfterAccepted&&!diaryOptOut.has(a.session)){'),
  ('bypass_human_consent','src/cognitive-backlog.mjs',"if(userApproved!==true)return blocked('EXPLICIT_USER_APPROVAL_REQUIRED');","if(false&&userApproved!==true)return blocked('EXPLICIT_USER_APPROVAL_REQUIRED');"),
  ('bypass_operator_consent','src/cognitive-backlog.mjs',"if(operatorApproved!==true)return blocked('OPERATOR_PERMISSION_REQUIRED');","if(false&&operatorApproved!==true)return blocked('OPERATOR_PERMISSION_REQUIRED');"),
  ('cross_session_leak','src/cognitive-backlog.mjs',"if(session!==approvedSession)return blocked('CONSENT_SESSION_SCOPE_MISMATCH');","if(false&&session!==approvedSession)return blocked('CONSENT_SESSION_SCOPE_MISMATCH');"),
