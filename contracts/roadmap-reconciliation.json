@@ -1,99 +1,282 @@
 {
   "schema": "ikant-roadmap-reconciliation/1",
-  "base_head": "57bd056d3edbd133576d9fc321e44aa1f7a8d218",
+  "base_head": "65f5a78339b981127a8f83354e796a147ca57e40",
   "benchmark_blob": "1b5c2be77c3924051cc53a9dca250d177874737e",
-  "candidate_blob": "1b5c2be77c3924051cc53a9dca250d177874737e",
+  "candidate_blob": "f50522ad2b0f113612d43d4243e3c050c344ce74",
   "source_status": "SESSION_PROPOSAL_REPORTED",
-  "origin": "CORA Project SCC.3a FIELD acceptance: reproduce and repair exact PR139 CI failure without broadening SCC authority",
+  "origin": "Authorized reflection 2/2; verified 1bis task packet and authentic main; session proposal preserved separately from canonical benchmark.",
   "authority": "PROPOSAL_ONLY_NO_APPROVAL",
   "relay": "REQUIRED_NOT_ATTESTED",
-  "selected": "SCC.3a",
-  "next_action": "Verify corrected PR139 voting CI and independent actual Host startup; keep isolated SCC restore blocked pending acceptance.",
+  "selected": "ENGINEERING:E1",
+  "next_action": "E2:H2-H3: reproduce and repair Host completion correlation and stale journal on supported local path; no replay or scope promotion.",
   "session": {
-    "global": [],
-    "reticulum": [],
+    "global": [
+      {
+        "id": "K0",
+        "status": "PASS_SCOPED",
+        "note": "qualified native baseline only"
+      },
+      {
+        "id": "K1",
+        "status": "OPEN",
+        "note": "K1.REVIEW independent acceptance remains"
+      },
+      {
+        "id": "K2",
+        "status": "BLOCKED_EXTERNAL",
+        "note": "identity and external outcomes not inferred"
+      },
+      {
+        "id": "K3",
+        "status": "NOT_DEPLOYED",
+        "note": "authorized staging, recovery and operations"
+      },
+      {
+        "id": "K4",
+        "status": "NOT_CONNECTED",
+        "note": "EDU and MCP actual delivery remain distinct"
+      },
+      {
+        "id": "K5",
+        "status": "BLOCKED_EXTERNAL",
+        "note": "independent scientific value and onboarding remain open"
+      }
+    ],
+    "reticulum": [
+      {
+        "id": "EC_SCOPED_EXIT",
+        "goal": "bounded engineering candidate, retain every historical AND, prohibit false external acceptance",
+        "profile": "EC-LOCAL-1 PROPOSED",
+        "scope_rule": "scope change requires explicit owner decision, requalification, historical failures retained",
+        "conditions": [
+          "E1",
+          "E2",
+          "E3",
+          "E4",
+          "E5",
+          "E6"
+        ]
+      },
+      {
+        "id": "HOST_CONSTITUTION",
+        "coverage": [
+          "P01",
+          "P02",
+          "P03",
+          "P04",
+          "P05",
+          "P06",
+          "P07",
+          "P08",
+          "P09",
+          "P10",
+          "P11",
+          "P12",
+          "P13",
+          "P14",
+          "P15",
+          "P16",
+          "P17",
+          "P18",
+          "P19",
+          "P20",
+          "P21",
+          "P22",
+          "P23",
+          "P24",
+          "P25"
+        ],
+        "state": "PROPOSED_COVERAGE_NOT_REMEDIATION",
+        "clauses": [
+          "H1",
+          "H2",
+          "H3",
+          "H4",
+          "H5",
+          "H6"
+        ],
+        "invariants": [
+          "G01",
+          "G02",
+          "G03",
+          "G04",
+          "G05",
+          "G06",
+          "G07",
+          "G08",
+          "G09",
+          "G10",
+          "G11",
+          "G12",
+          "G13",
+          "G14",
+          "G15",
+          "G16",
+          "G17",
+          "G18"
+        ],
+        "dods": [
+          "D01",
+          "D02",
+          "D03",
+          "D04",
+          "D05",
+          "D06",
+          "D07",
+          "D08",
+          "D09",
+          "D10",
+          "D11",
+          "D12",
+          "D13",
+          "D14",
+          "D15",
+          "D16",
+          "D17"
+        ]
+      },
+      {
+        "id": "PER_PR_REFALSIFICATION",
+        "trigger": "every PR and new HEAD",
+        "required": [
+          "destination",
+          "scope",
+          "residual",
+          "bootstrap",
+          "handoff",
+          "PROMPT",
+          "OneShell",
+          "guide",
+          "diary",
+          "native regression",
+          "external requalification",
+          "rollback"
+        ],
+        "decision_scope": "macro and concrete work; same-macro replan and advance; stop on no progress"
+      },
+      {
+        "id": "SCC_DERIVED",
+        "status": "UNSUPPORTED_IN_PROPOSED_EC_LOCAL_1_REOPEN_IF_NECESSARY",
+        "goal": "safe derived continuity under fresh authorization; no offline exclusivity"
+      }
+    ],
     "local": [
       {
-        "id": "SCC.0",
-        "title": "Bounded encrypted continuity experiment",
+        "id": "ENGINEERING",
         "needs": [],
-        "status": "PARTIAL",
-        "owner": "StateVault and local trusted adapter",
-        "scope": "SOURCE + TARGET_RUNTIME, synthetic only",
-        "positive": "Authenticated roundtrip retains exact opted-in durable scope, no new turn until explicit next consent",
-        "negative": "Wrong secret, stale, deleted, cross-scope or modified archive rejected; offline fork and live race refute universal restore",
-        "oracle": "lab/scc0/capsule.test.mjs and native focused group",
-        "rollback": "Discard experimental branch and synthetic DBs; no user state affected"
+        "status": "OPEN",
+        "exit": "Bounded supported profile with verified Host contract, security and state integrity, attributable behavior and maintainable justified owners, known limitations and reversible lifecycle. No universal research optimization.",
+        "next": "One governance PR: scoped exit, Host constitution, mandatory per-PR impact; next highest demonstrated Host transaction risk."
       },
       {
-        "id": "SCC.1",
-        "title": "Threat model and transfer authority",
+        "id": "VERIFY",
         "needs": [
-          "SCC.0"
+          "ENGINEERING"
         ],
-        "status": "PARTIAL",
-        "owner": "StateVault and existing witness fence, trusted carrier",
-        "scope": "SOURCE + TARGET_RUNTIME + EXTERNAL",
-        "positive": "Local exact scoped transfer retires original writer atomically, historical gaps and revocation preserved, independent witness successor checked, POSIX synthetic secret carrier.",
-        "negative": "Copied authority remains forkable, offline freshness absent; no Host or cryptographic review claim.",
-        "oracle": "SCC1 continuity.test.mjs, tty-final.json, native-final-all.tap and adaptive-pin.tap",
-        "rollback": "No import route enabled before acceptance"
+        "status": "OPEN",
+        "exit": "Exact-head native and negative evidence plus separately recorded independent review; candidate designation only in bounded local scope, no release"
       },
       {
-        "id": "SCC.2",
-        "title": "Runtime transplant and consumer reconciliation",
+        "id": "OPERATE",
         "needs": [
-          "SCC.1"
+          "VERIFY"
         ],
-        "status": "PROPOSED",
-        "owner": "StateVault, session-chat, existing witness/diary/OneShell owners",
-        "scope": "SOURCE + TARGET_RUNTIME + EXTERNAL",
-        "positive": "Effective trusted authorization at writer, durable opt-in, exact source transition, recovery, native CI and real Host witness.",
-        "negative": "Password in chat, stale restore, copied authority, unsupported epoch, revoked grant or unverified artifact rejected; no self approval.",
-        "oracle": "Pinned target-native positive/negative oracles plus independent secure-carrier and Host observation.",
-        "rollback": "Before integration discard candidate; after active move freeze and reconcile both stores; no automatic older-runtime downgrade."
-      },
-      {
-        "id": "SCC.3",
-        "title": "Post PR138 field bootstrap and scoped continuity UX",
-        "needs": [
-          "SCC.2"
-        ],
-        "status": "PROPOSED",
-        "owner": "session-chat, OneShell and existing SCC operator",
-        "scope": "SOURCE + TARGET_RUNTIME + EXTERNAL",
-        "positive": "Verified noninteractive relay, explicit diary decline, exact human labels and orientation; archive remains distinct from writer authority.",
-        "negative": "Missing operator grant cannot become consent; unsupported rendering or copied authority cannot become live core or exclusive recovery.",
-        "oracle": "Native scoped diary/visual/source tests and real extracted relay; independent ChatGPT and secure-carrier witness required.",
-        "rollback": "Before integration discard candidate; never downgrade active SCC stores or replay a pending turn."
+        "status": "BLOCKED_EXTERNAL",
+        "exit": "Independent authorized EDU/MCP delivery and identity, release, observability, recovery, maintenance, rollback and approval; K obligations retained"
       }
     ]
   },
   "report": {
     "base_gaps": [
       {
-        "id": "REPO_ONLY:GLOBAL:K0",
-        "fields": []
+        "id": "DIFF:GLOBAL:K0",
+        "fields": [
+          "covers",
+          "needs",
+          "negative",
+          "note",
+          "oracle",
+          "owner",
+          "positive",
+          "rollback",
+          "scope",
+          "title"
+        ]
       },
       {
-        "id": "REPO_ONLY:GLOBAL:K1",
-        "fields": []
+        "id": "DIFF:GLOBAL:K1",
+        "fields": [
+          "covers",
+          "needs",
+          "negative",
+          "note",
+          "oracle",
+          "owner",
+          "positive",
+          "rollback",
+          "scope",
+          "title"
+        ]
       },
       {
-        "id": "REPO_ONLY:GLOBAL:K2",
-        "fields": []
+        "id": "DIFF:GLOBAL:K2",
+        "fields": [
+          "covers",
+          "needs",
+          "negative",
+          "note",
+          "oracle",
+          "owner",
+          "positive",
+          "rollback",
+          "scope",
+          "title"
+        ]
       },
       {
-        "id": "REPO_ONLY:GLOBAL:K3",
-        "fields": []
+        "id": "DIFF:GLOBAL:K3",
+        "fields": [
+          "covers",
+          "needs",
+          "negative",
+          "note",
+          "oracle",
+          "owner",
+          "positive",
+          "rollback",
+          "scope",
+          "title"
+        ]
       },
       {
-        "id": "REPO_ONLY:GLOBAL:K4",
-        "fields": []
+        "id": "DIFF:GLOBAL:K4",
+        "fields": [
+          "covers",
+          "needs",
+          "negative",
+          "note",
+          "oracle",
+          "owner",
+          "positive",
+          "rollback",
+          "scope",
+          "title"
+        ]
       },
       {
-        "id": "REPO_ONLY:GLOBAL:K5",
-        "fields": []
+        "id": "DIFF:GLOBAL:K5",
+        "fields": [
+          "covers",
+          "needs",
+          "negative",
+          "note",
+          "oracle",
+          "owner",
+          "positive",
+          "rollback",
+          "scope",
+          "title"
+        ]
       },
       {
         "id": "REPO_ONLY:RETICULUM:AUDIT4",
@@ -101,6 +284,10 @@
       },
       {
         "id": "REPO_ONLY:RETICULUM:CONVERGENCE_DETAIL",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:RETICULUM:EC_SCOPED_EXIT",
         "fields": []
       },
       {
@@ -112,11 +299,23 @@
         "fields": []
       },
       {
+        "id": "SESSION_ONLY:RETICULUM:HOST_CONSTITUTION",
+        "fields": []
+      },
+      {
         "id": "REPO_ONLY:RETICULUM:LOCAL_DEFERRED",
         "fields": []
       },
       {
         "id": "REPO_ONLY:RETICULUM:OPERATIONAL_ENTRY",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:RETICULUM:PER_PR_REFALSIFICATION",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:RETICULUM:SCC_DERIVED",
         "fields": []
       },
       {
@@ -128,58 +327,121 @@
         "fields": []
       },
       {
-        "id": "REPO_ONLY:LOCAL:ENGINEERING",
-        "fields": []
+        "id": "DIFF:LOCAL:ENGINEERING",
+        "fields": [
+          "covers",
+          "exit",
+          "next",
+          "title"
+        ]
       },
       {
-        "id": "REPO_ONLY:LOCAL:OPERATE",
-        "fields": []
+        "id": "DIFF:LOCAL:OPERATE",
+        "fields": [
+          "covers",
+          "exit",
+          "title"
+        ]
       },
       {
-        "id": "SESSION_ONLY:LOCAL:SCC.0",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:LOCAL:SCC.1",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:LOCAL:SCC.2",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:LOCAL:SCC.3",
-        "fields": []
-      },
-      {
-        "id": "REPO_ONLY:LOCAL:VERIFY",
-        "fields": []
+        "id": "DIFF:LOCAL:VERIFY",
+        "fields": [
+          "covers",
+          "exit",
+          "title"
+        ]
       }
     ],
     "candidate_gaps": [
       {
-        "id": "REPO_ONLY:GLOBAL:K0",
-        "fields": []
+        "id": "DIFF:GLOBAL:K0",
+        "fields": [
+          "covers",
+          "needs",
+          "negative",
+          "note",
+          "oracle",
+          "owner",
+          "positive",
+          "rollback",
+          "scope",
+          "title"
+        ]
       },
       {
-        "id": "REPO_ONLY:GLOBAL:K1",
-        "fields": []
+        "id": "DIFF:GLOBAL:K1",
+        "fields": [
+          "covers",
+          "needs",
+          "negative",
+          "note",
+          "oracle",
+          "owner",
+          "positive",
+          "rollback",
+          "scope",
+          "title"
+        ]
       },
       {
-        "id": "REPO_ONLY:GLOBAL:K2",
-        "fields": []
+        "id": "DIFF:GLOBAL:K2",
+        "fields": [
+          "covers",
+          "needs",
+          "negative",
+          "note",
+          "oracle",
+          "owner",
+          "positive",
+          "rollback",
+          "scope",
+          "title"
+        ]
       },
       {
-        "id": "REPO_ONLY:GLOBAL:K3",
-        "fields": []
+        "id": "DIFF:GLOBAL:K3",
+        "fields": [
+          "covers",
+          "needs",
+          "negative",
+          "note",
+          "oracle",
+          "owner",
+          "positive",
+          "rollback",
+          "scope",
+          "title"
+        ]
       },
       {
-        "id": "REPO_ONLY:GLOBAL:K4",
-        "fields": []
+        "id": "DIFF:GLOBAL:K4",
+        "fields": [
+          "covers",
+          "needs",
+          "negative",
+          "note",
+          "oracle",
+          "owner",
+          "positive",
+          "rollback",
+          "scope",
+          "title"
+        ]
       },
       {
-        "id": "REPO_ONLY:GLOBAL:K5",
-        "fields": []
+        "id": "DIFF:GLOBAL:K5",
+        "fields": [
+          "covers",
+          "needs",
+          "negative",
+          "note",
+          "oracle",
+          "owner",
+          "positive",
+          "rollback",
+          "scope",
+          "title"
+        ]
       },
       {
         "id": "REPO_ONLY:RETICULUM:AUDIT4",
@@ -190,11 +452,32 @@
         "fields": []
       },
       {
+        "id": "DIFF:RETICULUM:EC_SCOPED_EXIT",
+        "fields": [
+          "conditions",
+          "destination",
+          "external",
+          "goal",
+          "host_contract",
+          "next_obligation",
+          "next_work",
+          "profile",
+          "release",
+          "scope_rule",
+          "verification",
+          "witnesses"
+        ]
+      },
+      {
         "id": "REPO_ONLY:RETICULUM:GLOBAL_STOP",
         "fields": []
       },
       {
         "id": "REPO_ONLY:RETICULUM:HISTORICAL_F_PHASES",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:RETICULUM:HOST_CONSTITUTION",
         "fields": []
       },
       {
@@ -206,6 +489,14 @@
         "fields": []
       },
       {
+        "id": "SESSION_ONLY:RETICULUM:PER_PR_REFALSIFICATION",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:RETICULUM:SCC_DERIVED",
+        "fields": []
+      },
+      {
         "id": "REPO_ONLY:RETICULUM:SOURCE_ORACLES",
         "fields": []
       },
@@ -214,165 +505,182 @@
         "fields": []
       },
       {
-        "id": "REPO_ONLY:LOCAL:ENGINEERING",
-        "fields": []
+        "id": "DIFF:LOCAL:ENGINEERING",
+        "fields": [
+          "covers",
+          "exit",
+          "next",
+          "title"
+        ]
       },
       {
-        "id": "REPO_ONLY:LOCAL:OPERATE",
-        "fields": []
+        "id": "DIFF:LOCAL:OPERATE",
+        "fields": [
+          "covers",
+          "exit",
+          "title"
+        ]
       },
       {
-        "id": "SESSION_ONLY:LOCAL:SCC.0",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:LOCAL:SCC.1",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:LOCAL:SCC.2",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:LOCAL:SCC.3",
-        "fields": []
-      },
-      {
-        "id": "REPO_ONLY:LOCAL:VERIFY",
-        "fields": []
+        "id": "DIFF:LOCAL:VERIFY",
+        "fields": [
+          "covers",
+          "exit",
+          "title"
+        ]
       }
     ],
-    "source_changes": []
+    "source_changes": [
+      "$.roadmap_alignment.convergence.active_route.enterprise",
+      "$.roadmap_alignment.convergence.active_route.schema"
+    ]
   },
   "dispositions": [
     {
-      "id": "REPO_ONLY:GLOBAL:K0",
+      "id": "DIFF:GLOBAL:K0",
       "action": "KEEP_GAP",
-      "reason": "Canonical and experimental obligations remain distinct; no external or cognitive performance promotion.",
-      "evidence": "Exact baseline and scoped bootstrap/presentation replay; source/target and external gates separately recorded."
+      "reason": "Preserve explicit difference between session proposal and canonical historical or scoped contract; no implied closure.",
+      "evidence": "contracts/canonical-roadmap.json; verified comparison on authentic base and candidate"
     },
     {
-      "id": "REPO_ONLY:GLOBAL:K1",
+      "id": "DIFF:GLOBAL:K1",
       "action": "KEEP_GAP",
-      "reason": "Canonical and experimental obligations remain distinct; no external or cognitive performance promotion.",
-      "evidence": "Exact baseline and scoped bootstrap/presentation replay; source/target and external gates separately recorded."
+      "reason": "Preserve explicit difference between session proposal and canonical historical or scoped contract; no implied closure.",
+      "evidence": "contracts/canonical-roadmap.json; verified comparison on authentic base and candidate"
     },
     {
-      "id": "REPO_ONLY:GLOBAL:K2",
+      "id": "DIFF:GLOBAL:K2",
       "action": "KEEP_GAP",
-      "reason": "Canonical and experimental obligations remain distinct; no external or cognitive performance promotion.",
-      "evidence": "Exact baseline and scoped bootstrap/presentation replay; source/target and external gates separately recorded."
+      "reason": "Preserve explicit difference between session proposal and canonical historical or scoped contract; no implied closure.",
+      "evidence": "contracts/canonical-roadmap.json; verified comparison on authentic base and candidate"
     },
     {
-      "id": "REPO_ONLY:GLOBAL:K3",
+      "id": "DIFF:GLOBAL:K3",
       "action": "KEEP_GAP",
-      "reason": "Canonical and experimental obligations remain distinct; no external or cognitive performance promotion.",
-      "evidence": "Exact baseline and scoped bootstrap/presentation replay; source/target and external gates separately recorded."
+      "reason": "Preserve explicit difference between session proposal and canonical historical or scoped contract; no implied closure.",
+      "evidence": "contracts/canonical-roadmap.json; verified comparison on authentic base and candidate"
     },
     {
-      "id": "REPO_ONLY:GLOBAL:K4",
+      "id": "DIFF:GLOBAL:K4",
       "action": "KEEP_GAP",
-      "reason": "Canonical and experimental obligations remain distinct; no external or cognitive performance promotion.",
-      "evidence": "Exact baseline and scoped bootstrap/presentation replay; source/target and external gates separately recorded."
+      "reason": "Preserve explicit difference between session proposal and canonical historical or scoped contract; no implied closure.",
+      "evidence": "contracts/canonical-roadmap.json; verified comparison on authentic base and candidate"
     },
     {
-      "id": "REPO_ONLY:GLOBAL:K5",
+      "id": "DIFF:GLOBAL:K5",
       "action": "KEEP_GAP",
-      "reason": "Canonical and experimental obligations remain distinct; no external or cognitive performance promotion.",
-      "evidence": "Exact baseline and scoped bootstrap/presentation replay; source/target and external gates separately recorded."
+      "reason": "Preserve explicit difference between session proposal and canonical historical or scoped contract; no implied closure.",
+      "evidence": "contracts/canonical-roadmap.json; verified comparison on authentic base and candidate"
     },
     {
-      "id": "REPO_ONLY:LOCAL:ENGINEERING",
+      "id": "DIFF:LOCAL:ENGINEERING",
       "action": "KEEP_GAP",
-      "reason": "Canonical and experimental obligations remain distinct; no external or cognitive performance promotion.",
-      "evidence": "Exact baseline and scoped bootstrap/presentation replay; source/target and external gates separately recorded."
+      "reason": "Preserve explicit difference between session proposal and canonical historical or scoped contract; no implied closure.",
+      "evidence": "contracts/canonical-roadmap.json; verified comparison on authentic base and candidate"
     },
     {
-      "id": "REPO_ONLY:LOCAL:OPERATE",
+      "id": "DIFF:LOCAL:OPERATE",
       "action": "KEEP_GAP",
-      "reason": "Canonical and experimental obligations remain distinct; no external or cognitive performance promotion.",
-      "evidence": "Exact baseline and scoped bootstrap/presentation replay; source/target and external gates separately recorded."
+      "reason": "Preserve explicit difference between session proposal and canonical historical or scoped contract; no implied closure.",
+      "evidence": "contracts/canonical-roadmap.json; verified comparison on authentic base and candidate"
     },
     {
-      "id": "REPO_ONLY:LOCAL:VERIFY",
+      "id": "DIFF:LOCAL:VERIFY",
       "action": "KEEP_GAP",
-      "reason": "Canonical and experimental obligations remain distinct; no external or cognitive performance promotion.",
-      "evidence": "Exact baseline and scoped bootstrap/presentation replay; source/target and external gates separately recorded."
+      "reason": "Preserve explicit difference between session proposal and canonical historical or scoped contract; no implied closure.",
+      "evidence": "contracts/canonical-roadmap.json; verified comparison on authentic base and candidate"
+    },
+    {
+      "id": "DIFF:RETICULUM:EC_SCOPED_EXIT",
+      "action": "KEEP_GAP",
+      "reason": "Preserve explicit difference between session proposal and canonical historical or scoped contract; no implied closure.",
+      "evidence": "contracts/canonical-roadmap.json; verified comparison on authentic base and candidate"
     },
     {
       "id": "REPO_ONLY:RETICULUM:AUDIT4",
-      "action": "KEEP_GAP",
-      "reason": "Canonical and experimental obligations remain distinct; no external or cognitive performance promotion.",
-      "evidence": "Exact baseline and scoped bootstrap/presentation replay; source/target and external gates separately recorded."
+      "action": "UPDATE_SESSION",
+      "reason": "Historical canonical owner and AND retained; relay to session is required, not independently attested.",
+      "evidence": "contracts/canonical-roadmap.json; verified comparison on authentic base and candidate"
     },
     {
       "id": "REPO_ONLY:RETICULUM:CONVERGENCE_DETAIL",
-      "action": "KEEP_GAP",
-      "reason": "Canonical and experimental obligations remain distinct; no external or cognitive performance promotion.",
-      "evidence": "Exact baseline and scoped bootstrap/presentation replay; source/target and external gates separately recorded."
+      "action": "UPDATE_SESSION",
+      "reason": "Historical canonical owner and AND retained; relay to session is required, not independently attested.",
+      "evidence": "contracts/canonical-roadmap.json; verified comparison on authentic base and candidate"
     },
     {
       "id": "REPO_ONLY:RETICULUM:GLOBAL_STOP",
-      "action": "KEEP_GAP",
-      "reason": "Canonical and experimental obligations remain distinct; no external or cognitive performance promotion.",
-      "evidence": "Exact baseline and scoped bootstrap/presentation replay; source/target and external gates separately recorded."
+      "action": "UPDATE_SESSION",
+      "reason": "Historical canonical owner and AND retained; relay to session is required, not independently attested.",
+      "evidence": "contracts/canonical-roadmap.json; verified comparison on authentic base and candidate"
     },
     {
       "id": "REPO_ONLY:RETICULUM:HISTORICAL_F_PHASES",
-      "action": "KEEP_GAP",
-      "reason": "Canonical and experimental obligations remain distinct; no external or cognitive performance promotion.",
-      "evidence": "Exact baseline and scoped bootstrap/presentation replay; source/target and external gates separately recorded."
+      "action": "UPDATE_SESSION",
+      "reason": "Historical canonical owner and AND retained; relay to session is required, not independently attested.",
+      "evidence": "contracts/canonical-roadmap.json; verified comparison on authentic base and candidate"
     },
     {
       "id": "REPO_ONLY:RETICULUM:LOCAL_DEFERRED",
-      "action": "KEEP_GAP",
-      "reason": "Canonical and experimental obligations remain distinct; no external or cognitive performance promotion.",
-      "evidence": "Exact baseline and scoped bootstrap/presentation replay; source/target and external gates separately recorded."
+      "action": "UPDATE_SESSION",
+      "reason": "Historical canonical owner and AND retained; relay to session is required, not independently attested.",
+      "evidence": "contracts/canonical-roadmap.json; verified comparison on authentic base and candidate"
     },
     {
       "id": "REPO_ONLY:RETICULUM:OPERATIONAL_ENTRY",
-      "action": "KEEP_GAP",
-      "reason": "Canonical and experimental obligations remain distinct; no external or cognitive performance promotion.",
-      "evidence": "Exact baseline and scoped bootstrap/presentation replay; source/target and external gates separately recorded."
+      "action": "UPDATE_SESSION",
+      "reason": "Historical canonical owner and AND retained; relay to session is required, not independently attested.",
+      "evidence": "contracts/canonical-roadmap.json; verified comparison on authentic base and candidate"
     },
     {
       "id": "REPO_ONLY:RETICULUM:SOURCE_ORACLES",
-      "action": "KEEP_GAP",
-      "reason": "Canonical and experimental obligations remain distinct; no external or cognitive performance promotion.",
-      "evidence": "Exact baseline and scoped bootstrap/presentation replay; source/target and external gates separately recorded."
+      "action": "UPDATE_SESSION",
+      "reason": "Historical canonical owner and AND retained; relay to session is required, not independently attested.",
+      "evidence": "contracts/canonical-roadmap.json; verified comparison on authentic base and candidate"
     },
     {
       "id": "REPO_ONLY:RETICULUM:TYPED_AND",
-      "action": "KEEP_GAP",
-      "reason": "Canonical and experimental obligations remain distinct; no external or cognitive performance promotion.",
-      "evidence": "Exact baseline and scoped bootstrap/presentation replay; source/target and external gates separately recorded."
+      "action": "UPDATE_SESSION",
+      "reason": "Historical canonical owner and AND retained; relay to session is required, not independently attested.",
+      "evidence": "contracts/canonical-roadmap.json; verified comparison on authentic base and candidate"
     },
     {
-      "id": "SESSION_ONLY:LOCAL:SCC.0",
-      "action": "KEEP_GAP",
-      "reason": "Canonical and experimental obligations remain distinct; no external or cognitive performance promotion.",
-      "evidence": "Exact baseline and scoped bootstrap/presentation replay; source/target and external gates separately recorded."
+      "id": "SESSION_ONLY:RETICULUM:EC_SCOPED_EXIT",
+      "action": "UPDATE_REPOSITORY",
+      "reason": "Canonical scoped exit added; remaining semantic differences are not erased.",
+      "evidence": "contracts/canonical-roadmap.json; verified comparison on authentic base and candidate"
     },
     {
-      "id": "SESSION_ONLY:LOCAL:SCC.1",
+      "id": "SESSION_ONLY:RETICULUM:HOST_CONSTITUTION",
       "action": "KEEP_GAP",
-      "reason": "Canonical and experimental obligations remain distinct; no external or cognitive performance promotion.",
-      "evidence": "Exact baseline and scoped bootstrap/presentation replay; source/target and external gates separately recorded."
+      "reason": "Preserve explicit difference between session proposal and canonical historical or scoped contract; no implied closure.",
+      "evidence": "contracts/canonical-roadmap.json; verified comparison on authentic base and candidate"
     },
     {
-      "id": "SESSION_ONLY:LOCAL:SCC.2",
+      "id": "SESSION_ONLY:RETICULUM:PER_PR_REFALSIFICATION",
       "action": "KEEP_GAP",
-      "reason": "Canonical and experimental obligations remain distinct; no external or cognitive performance promotion.",
-      "evidence": "Exact baseline and scoped bootstrap/presentation replay; source/target and external gates separately recorded."
+      "reason": "Preserve explicit difference between session proposal and canonical historical or scoped contract; no implied closure.",
+      "evidence": "contracts/canonical-roadmap.json; verified comparison on authentic base and candidate"
     },
     {
-      "id": "SESSION_ONLY:LOCAL:SCC.3",
+      "id": "SESSION_ONLY:RETICULUM:SCC_DERIVED",
       "action": "KEEP_GAP",
-      "reason": "Canonical and experimental obligations remain distinct; no external or cognitive performance promotion.",
-      "evidence": "Exact baseline and scoped bootstrap/presentation replay; source/target and external gates separately recorded."
+      "reason": "Preserve explicit difference between session proposal and canonical historical or scoped contract; no implied closure.",
+      "evidence": "contracts/canonical-roadmap.json; verified comparison on authentic base and candidate"
     }
   ],
-  "source_decisions": [],
+  "source_decisions": [
+    {
+      "path": "$.roadmap_alignment.convergence.active_route.enterprise",
+      "reason": "Implement the single active route scoped exit with positive evidence criteria; retain historical route and global first-open gate.",
+      "evidence": "Reflection 1bis as-is probes and native roadmap-alignment tests; E1-E6 fixture and negative guards"
+    },
+    {
+      "path": "$.roadmap_alignment.convergence.active_route.schema",
+      "reason": "Implement the single active route scoped exit with positive evidence criteria; retain historical route and global first-open gate.",
+      "evidence": "Reflection 1bis as-is probes and native roadmap-alignment tests; E1-E6 fixture and negative guards"
+    }
+  ],
   "f05_development_stop": {
     "schema": "ikant-f05-development-stop/1",
     "scope": "SCOPED_DEVELOPMENT_DELIVERY_ONLY",
@@ -517,182 +825,191 @@
     ]
   },
   "convergence_trace": {
-    "schema": "ikant-roadmap-convergence-trace/1",
-    "base_head": "57bd056d3edbd133576d9fc321e44aa1f7a8d218",
-    "previous_packet": "61fc3c6b721d6fa205e3c664a49f9df81740b573",
+    "base_head": "65f5a78339b981127a8f83354e796a147ca57e40",
+    "previous_packet": "fa14778c3bd966c2a1afc113d3a2e4f6ef3b0a6e",
     "before_next": "ENGINEERING",
     "changes": [
       {
+        "path": "AGENTS.md",
+        "before": "100644 blob 20efa910d7aa11e2ea3b2686bc262f73e8d3c248",
+        "after": "100644 blob bc15a165b2912450ee359ff34c7c131675e1f5f8"
+      },
+      {
+        "path": "contracts/canonical-roadmap.json",
+        "before": "100644 blob 1b5c2be77c3924051cc53a9dca250d177874737e",
+        "after": "100644 blob f50522ad2b0f113612d43d4243e3c050c344ce74"
+      },
+      {
         "path": "contracts/documentation-reader-dod.json",
-        "before": "100644 blob b81a8f9661daf39dab49d1b8e5c11301a9ad3f57",
-        "after": "100644 blob 226b77a2ae8ae733cc941be1081b4f91c0a2995e"
+        "before": "100644 blob 226b77a2ae8ae733cc941be1081b4f91c0a2995e",
+        "after": "100644 blob 331adb778dda4d48a96bd6e8b058cd4d97c7a798"
       },
       {
         "path": "contracts/repository-simplification-decisions.json",
-        "before": "100644 blob 92cd006b1916e027794cf8a13cbbaeef0840dd54",
-        "after": "100644 blob a653b4ab269ff97311a6852cd707002bb86d1d3b"
+        "before": "100644 blob a653b4ab269ff97311a6852cd707002bb86d1d3b",
+        "after": "100644 blob 30cb716c06e203e031cdd7c81897ec4fbc20cf77"
       },
       {
         "path": "contracts/session-chat-a-owner-dod.json",
-        "before": "100644 blob 6b3d6b6c9f7ff263df1097e75d70097760149117",
-        "after": "100644 blob c4492709ed677927383882954707539abe99e323"
+        "before": "100644 blob c4492709ed677927383882954707539abe99e323",
+        "after": "100644 blob ec4f1469e7948874f3096a229b1575ba49e445b8"
       },
       {
-        "path": "project/INSTALL_SESSION_CHAT.md",
-        "before": "100644 blob 9d5841857a95982f9d6a72aa51376b9ac4466573",
-        "after": "100644 blob e21c26075f1709c96238db8614797654f0dcf6e1"
-      },
-      {
-        "path": "project/ONESHELL_PRESENTATION.md",
-        "before": "100644 blob 2a5638a737c7c344646452a411b1d02e01adf6f6",
-        "after": "100644 blob c32651054c8f02a57c91f2d7d96fc2e3aadd4380"
-      },
-      {
-        "path": "project/PROMPT.md",
-        "before": "100644 blob 4fcf23491d7fcc443a714f0fea79a3479b779c03",
-        "after": "100644 blob a8045dad9ad3ec5b43262fc6930d165be6d3d1fb"
-      },
-      {
-        "path": "scripts/adaptive-local-adoption.mjs",
-        "before": "100644 blob 4fc8d914458163a4c1024acce349c23f03c6d734",
-        "after": "100644 blob 068ce102e19cde550d9a6c7c6b2ed6698930f0a8"
-      },
-      {
-        "path": "scripts/adaptive-recurrent-learning.mjs",
-        "before": "100644 blob bcd8a6531fc56922b00bffdb5c13ab8c66a9edef",
-        "after": "100644 blob b50ab4afe71595a7e6f3f7420417bdf02da3f2da"
-      },
-      {
-        "path": "scripts/cognitive-diary-auto-mutants.py",
-        "before": "100644 blob 1bcee37f9f7cbacfcf9184f2c71de66cfc3f8274",
-        "after": "100644 blob f2accd10aa7645bb61bf933b969fdf7000b46ca3"
+        "path": "docs/ROADMAP.md",
+        "before": "100644 blob 5d43a62b81d37e710ad563e70808bb2166f562a2",
+        "after": "100644 blob cc8559a7e1d61c59afddd7aa577c618a8eb99f9a"
       },
       {
         "path": "scripts/recurrent-integral-completion.mjs",
-        "before": "100644 blob 11021fa92459346fd1f44c04ea3fb0c67a9a4cc9",
-        "after": "100644 blob ddaffd29dfdf7e2e8cf6908f7de6f893ec346c8e"
+        "before": "100644 blob ddaffd29dfdf7e2e8cf6908f7de6f893ec346c8e",
+        "after": "100644 blob 693bf98b6557ad53964aadb898fe9a85e1ba2b60"
       },
       {
-        "path": "scripts/verify-session-handoff.py",
-        "before": "100644 blob c5a29e860e7cbda6f1248801ea167c904d064230",
-        "after": "100644 blob d77c518e92b13fc67294e092464617455fb70d50"
-      },
-      {
-        "path": "src/oneshell-visual.mjs",
-        "before": "100644 blob ab46c26cc5992d04d7c9066de1fbd5cad6538396",
-        "after": "100644 blob 6a3654e0f280688f7e26fbe61d02d4b44439147d"
-      },
-      {
-        "path": "src/session-chat.mjs",
-        "before": "100644 blob 580f8c1071539e404091e9ab180eb2ea6055e33a",
-        "after": "100644 blob f124b1f3261a0a95ae9eedb6df064ca5ddd260a2"
-      },
-      {
-        "path": "test/adaptive-recurrent-learning.test.mjs",
-        "before": "100644 blob e5eb0ae161762a499cc5ac210ea92ed8332fd684",
-        "after": "100644 blob c4861a79646ec9286f611704215fa3805dbf92d9"
-      },
-      {
-        "path": "test/central-self-handoff-coherence.test.mjs",
-        "before": "100644 blob df7cc8d4038d369e3c197c07ea3b950ea895d9ce",
-        "after": "100644 blob 68f4e77fb76dc9b7f0a6faa7ee3b6ab48424e98e"
-      },
-      {
-        "path": "test/counterfactual-epistemic-revision.test.mjs",
-        "before": "100644 blob b8f1d26937ec54ec534cf7c6ee0a13edbc7459ff",
-        "after": "100644 blob 5b52e5b658f5325f2313e655944e6f3f5bc8d62b"
-      },
-      {
-        "path": "test/diary-postturn-mutation.test.mjs",
-        "before": "100644 blob 34ca7a57ca8bf94367b256e3dc1269172035679d",
-        "after": "100644 blob dbb54a0e6f779bc5f0527f51a333d4d1c3c2baca"
-      },
-      {
-        "path": "test/diary-single-consent.test.mjs",
-        "before": "100644 blob fddf3e16ef720cc110d91101ecfd0bce3eb96224",
-        "after": "100644 blob e55654fecc3b5236078343fa58f9e8651c5a3f33"
-      },
-      {
-        "path": "test/handoff-link-live-contract.test.mjs",
-        "before": "100644 blob 0146ed7e0647f56ea06a11efe494b12cd735190b",
-        "after": "100644 blob 98c0384c33b5ad1809e2a0cd0e2bcdb8c501f21a"
-      },
-      {
-        "path": "test/oneshell-presentation-owner.test.mjs",
-        "before": "100644 blob 899c921225c3c2ee83741c689e3892079101767d",
-        "after": "100644 blob 08bb28941f8a1e1f223f1c57733bf914e720da5b"
-      },
-      {
-        "path": "test/pr3-contract.test.mjs",
-        "before": "100644 blob ea8932a5c346fc2ce213d032b884c8710b35ab65",
-        "after": "100644 blob 5f4b76e04ee2730789aa61297e1accc5e2db7401"
-      },
-      {
-        "path": "test/pr3-visual.test.mjs",
-        "before": "100644 blob e8dbbf4488829f39f0cc86ef4fac1ae06936fa22",
-        "after": "100644 blob 8c5fa4fadb3b520e059a45118407574b5c3a329f"
+        "path": "scripts/roadmap-alignment.mjs",
+        "before": "100644 blob 25a1e198e69605359d6ddcd47d55ddec343ed9be",
+        "after": "100644 blob bceb5e26e230ef32411e119f0c8a40ae0e3df8f8"
       },
       {
         "path": "test/repository-simplification-contract.test.mjs",
-        "before": "100644 blob 9a60bf41cba163cef6ad4302550de3b1ebab1ed1",
-        "after": "100644 blob a4e6638eeb42bcf615b6dd6608f85a37b73f43ad"
+        "before": "100644 blob a4e6638eeb42bcf615b6dd6608f85a37b73f43ad",
+        "after": "100644 blob 3da9b63364471954f03b7ce40a853f1ba2cbb0a8"
       },
       {
-        "path": "test/session-handoff.test.mjs",
-        "before": "100644 blob 67dd388d0d42a7d9684fd9a2a483d5c0463feec8",
-        "after": "100644 blob b61a1628280cd5583bb991026ab9354feb171e81"
-      },
-      {
-        "path": "test/session-host-physical.test.mjs",
-        "before": "100644 blob 8162738aaa8225dd7356ff3e0f9d033ce0a1a99b",
-        "after": "100644 blob 5eedfe57f336c4f58aa18a314a3951956548a987"
-      },
-      {
-        "path": "test/w4-guided-reader.test.mjs",
-        "before": "100644 blob b2dc6bc83430ba71bd06dba2f1868d90b49b1b07",
-        "after": "100644 blob 3c22f1f08061d8b4c6f364bbcae10cf70e391e4c"
+        "path": "test/roadmap-alignment.test.mjs",
+        "before": "100644 blob 3f7d14afe6519bd56bfd1860d20b8459d311379e",
+        "after": "100644 blob 451c5380cbff87cf0197b989d23b32c59f887c92"
       }
     ],
+    "schema": "ikant-roadmap-convergence-trace/2",
     "after_next": "ENGINEERING",
-    "decision": "KEEP",
-    "intent": "Repair the reproduced V4 physical falsifier anchor for scoped diary opt-out, preserving runtime, consent and SCC authority.",
-    "before_assessment": "Both PR and push Product Integrity workflows failed at V4 diary post-turn physical falsifiers; local exact PR139 reproduces INVALID_MUTATION disable_post_turn anchor count 0.",
-    "after_assessment": "Rebound disable_post_turn to the current complete opt-out guard; V4 13/13, R15 10/10. Reproduced SCC3_SCOPE_DRIFT after the repair and explicitly bound the added mutator and changed native test bytes in the current draft source transition; historical anchors unchanged. Actual Host and voting CI remain unverified.",
-    "next_action": "Verify corrected PR139 voting CI and independent actual Host startup; keep isolated SCC restore blocked pending acceptance.",
-    "rollback": "Discard isolated candidate; preserve current state, no replay of accepted request or older SCC writer.",
+    "decision": "REPLAN",
+    "intent": "Make engineering convergence finite and evidence-bound; consolidate Host constitutional obligations and enforce per-PR impact.",
+    "before_assessment": "The v2 active selector cannot express a qualified positive exit; legacy trace conflates unchanged macro phase with KEEP.",
+    "after_assessment": "Scoped E1-E6 exit and in-phase REPLAN are expressible by native fixture; all actual product witness leaves remain open.",
+    "next_action": "E2:H2-H3: reproduce and repair Host completion correlation and stale journal on supported local path; no replay or scope promotion.",
+    "rollback": "Before integration discard branch. After integration revert through authorized successor, requalify source pins, docs and handoff; do not roll back StateVault data.",
     "falsifiers": [
       {
-        "hypothesis": "Interactive TTY is necessary for Node JSONL relay",
-        "counterexample": "Two correlated native turns on verified extracted package through noninteractive pipes",
-        "oracle": "base-carrier.json",
+        "hypothesis": "The v2 selector supports a qualified positive engineering exit",
+        "counterexample": "As-is probes reject all positive state variants with ENGINEERING_UNATTESTED_PROMOTION",
+        "oracle": "1bis as-is probes; actual candidate test/roadmap-alignment.test.mjs",
         "status": "REFUTED"
       },
       {
-        "hypothesis": "Missing operator approval can be replaced by user approval",
-        "counterexample": "Actual diary enable remains denied without operator grant",
-        "oracle": "base-carrier.json and scoped native diary tests",
+        "hypothesis": "Same macro phase can legitimately represent a new direction in v2 trace",
+        "counterexample": "As-is same-phase REPLAN is rejected as TRACE_DECISION_MISMATCH",
+        "oracle": "1bis as-is probes and candidate v2 trace native oracle",
         "status": "REFUTED"
       },
       {
-        "hypothesis": "Offline capsule establishes exclusive writer authority",
-        "counterexample": "PR138 copied-authority fork",
-        "oracle": "Native SCC test, no new authority",
-        "status": "REFUTED"
-      },
-      {
-        "hypothesis": "PR139 V4 mutation campaign remains executable after scoped opt-out",
-        "counterexample": "Exact CI command returns INVALID_MUTATION disable_post_turn anchor count 0 before correction",
-        "oracle": "python3 scripts/cognitive-diary-auto-mutants.py before and after; 13/13 killed, positive baseline PASS",
-        "status": "REFUTED"
-      },
-      {
-        "hypothesis": "The V4 repair is compatible with the original SCC3 exact file scope without reconciliation",
-        "counterexample": "Proposition Composition native job fails repository-simplification-contract; exact local oracle reproduces SCC3_SCOPE_DRIFT",
-        "oracle": "node --test test/repository-simplification-contract.test.mjs; explicit additional path and exact before/after pins",
-        "status": "REFUTED"
+        "hypothesis": "Existing local Host contract closes all real Host acceptance obligations",
+        "counterexample": "Historical P05 P07 P14 show correlation/journal/checker gaps; current real Host not exercised",
+        "oracle": "Minimized historical audit crosswalk; new field oracle pending",
+        "status": "NOT_RUN"
       }
     ],
     "external": "BLOCKED_EXTERNAL",
-    "attestation": "HOST_REPORTED_NOT_INDEPENDENTLY_ATTESTED"
+    "attestation": "HOST_REPORTED_NOT_INDEPENDENTLY_ATTESTED",
+    "enterprise": {
+      "profile": "EC-LOCAL-1",
+      "destination": "TECHNICAL_ENTERPRISE_CANDIDATE_NOT_RELEASE",
+      "selected_obligation": "E1",
+      "next_obligation": "E2:H2-H3",
+      "alternative": "Reject second roadmap, universal scientific prerequisite and self-declared scoped closure.",
+      "risk": "Exact source successor must preserve historical epochs; external field and scope owner approval unresolved.",
+      "survivors": "P05 P07 P14 runtime/field obligation not repaired; independent witness resolver not yet configured.",
+      "stop_or_replan_reason": "Two native as-is counterexamples require governance replan, not a new macro phase.",
+      "stalled": false,
+      "blocker": "",
+      "affected_acceptance": "OPEN",
+      "impacts": {
+        "BOOTSTRAP": {
+          "decision": "UNKNOWN",
+          "reason": "Consumer behavior and external installation are not certified by a source-only governance change; keep affected acceptance open.",
+          "consumer_evidence": "Actual changed paths; existing native owner tests and exact handoff readback required; no installed Host inference.",
+          "changed_paths": [
+            "contracts/documentation-reader-dod.json",
+            "docs/ROADMAP.md"
+          ],
+          "oracles": [
+            "test/session-handoff.test.mjs",
+            "test/oneshell-presentation-owner.test.mjs",
+            "test/session-answer-boundary.test.mjs",
+            "test/diary-single-consent.test.mjs"
+          ]
+        },
+        "HANDOFF": {
+          "decision": "UNKNOWN",
+          "reason": "Consumer behavior and external installation are not certified by a source-only governance change; keep affected acceptance open.",
+          "consumer_evidence": "Actual changed paths; existing native owner tests and exact handoff readback required; no installed Host inference.",
+          "changed_paths": [
+            "contracts/documentation-reader-dod.json",
+            "docs/ROADMAP.md"
+          ],
+          "oracles": [
+            "test/session-handoff.test.mjs",
+            "test/oneshell-presentation-owner.test.mjs",
+            "test/session-answer-boundary.test.mjs",
+            "test/diary-single-consent.test.mjs"
+          ]
+        },
+        "PROMPT": {
+          "decision": "UNKNOWN",
+          "reason": "Consumer behavior and external installation are not certified by a source-only governance change; keep affected acceptance open.",
+          "consumer_evidence": "Actual changed paths; existing native owner tests and exact handoff readback required; no installed Host inference.",
+          "changed_paths": [
+            "contracts/session-chat-a-owner-dod.json"
+          ],
+          "oracles": [
+            "test/session-handoff.test.mjs",
+            "test/oneshell-presentation-owner.test.mjs",
+            "test/session-answer-boundary.test.mjs",
+            "test/diary-single-consent.test.mjs"
+          ]
+        },
+        "ONESHELL": {
+          "decision": "UNKNOWN",
+          "reason": "Consumer behavior and external installation are not certified by a source-only governance change; keep affected acceptance open.",
+          "consumer_evidence": "Actual changed paths; existing native owner tests and exact handoff readback required; no installed Host inference.",
+          "changed_paths": [
+            "contracts/session-chat-a-owner-dod.json"
+          ],
+          "oracles": [
+            "test/session-handoff.test.mjs",
+            "test/oneshell-presentation-owner.test.mjs",
+            "test/session-answer-boundary.test.mjs",
+            "test/diary-single-consent.test.mjs"
+          ]
+        },
+        "INSTALL_GUIDE": {
+          "decision": "UNKNOWN",
+          "reason": "Consumer behavior and external installation are not certified by a source-only governance change; keep affected acceptance open.",
+          "consumer_evidence": "Actual changed paths; existing native owner tests and exact handoff readback required; no installed Host inference.",
+          "changed_paths": [
+            "contracts/session-chat-a-owner-dod.json"
+          ],
+          "oracles": [
+            "test/session-handoff.test.mjs",
+            "test/oneshell-presentation-owner.test.mjs",
+            "test/session-answer-boundary.test.mjs",
+            "test/diary-single-consent.test.mjs"
+          ]
+        },
+        "DIARY": {
+          "decision": "UNKNOWN",
+          "reason": "Consumer behavior and external installation are not certified by a source-only governance change; keep affected acceptance open.",
+          "consumer_evidence": "Actual changed paths; existing native owner tests and exact handoff readback required; no installed Host inference.",
+          "changed_paths": [
+            "contracts/session-chat-a-owner-dod.json"
+          ],
+          "oracles": [
+            "test/session-handoff.test.mjs",
+            "test/oneshell-presentation-owner.test.mjs",
+            "test/session-answer-boundary.test.mjs",
+            "test/diary-single-consent.test.mjs"
+          ]
+        }
+      }
+    }
   }
 }
