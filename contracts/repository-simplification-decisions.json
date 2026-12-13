@@ -2360,6 +2360,28 @@
           }
         },
         {
+          "path": "scripts/decision-control-contract-check.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "9c0dacd95c652e9f21225c552fae210eacd00358"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "2429a199af20f892b3971a5b0da00072ed9d15de"
+          }
+        },
+        {
+          "path": "scripts/recurrent-integral-completion.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "693bf98b6557ad53964aadb898fe9a85e1ba2b60"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "5779b45271dc7d16b800cff285a1e3d13e0780a4"
+          }
+        },
+        {
           "path": "src/cognitive-backlog.mjs",
           "before": {
             "mode": "100644",
@@ -2401,6 +2423,17 @@
           "after": {
             "mode": "100644",
             "sha": "f2c9232e58a8059c3ec01f3af3dde5db9092d8aa"
+          }
+        },
+        {
+          "path": "test/decision-control-contract.test.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "aa8fa5bd70f61e0b6d4500fb03179f29b4daa0f5"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "6cb738f3fdfc549089c97884aa09fee766721a60"
           }
         },
         {

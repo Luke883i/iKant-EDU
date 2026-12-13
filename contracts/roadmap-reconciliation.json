@@ -835,7 +835,7 @@
       {
         "path": "contracts/repository-simplification-decisions.json",
         "before": "100644 blob 5bc0a852d0762be748fab39e0e88731a60026549",
-        "after": "100644 blob 103de45ca9d2e8bb2f7f03edbec6ab0cef1ca513"
+        "after": "100644 blob 6b0c5fb2074a4ef16d6ffd03bc7ad6943554fcd9"
       },
       {
         "path": "project/INSTALL_SESSION_CHAT.md",
@@ -851,6 +851,16 @@
         "path": "scripts/adaptive-recurrent-learning.mjs",
         "before": "100644 blob 5416f48fb7f039df744224ee261f985e1f71bb30",
         "after": "100644 blob 7dad47ae20bde753f229468413f7bc3508a1d61e"
+      },
+      {
+        "path": "scripts/decision-control-contract-check.mjs",
+        "before": "100644 blob 9c0dacd95c652e9f21225c552fae210eacd00358",
+        "after": "100644 blob 2429a199af20f892b3971a5b0da00072ed9d15de"
+      },
+      {
+        "path": "scripts/recurrent-integral-completion.mjs",
+        "before": "100644 blob 693bf98b6557ad53964aadb898fe9a85e1ba2b60",
+        "after": "100644 blob 5779b45271dc7d16b800cff285a1e3d13e0780a4"
       },
       {
         "path": "src/cognitive-backlog.mjs",
@@ -873,6 +883,11 @@
         "after": "100644 blob f2c9232e58a8059c3ec01f3af3dde5db9092d8aa"
       },
       {
+        "path": "test/decision-control-contract.test.mjs",
+        "before": "100644 blob aa8fa5bd70f61e0b6d4500fb03179f29b4daa0f5",
+        "after": "100644 blob 6cb738f3fdfc549089c97884aa09fee766721a60"
+      },
+      {
         "path": "test/k2-session-handoff.test.mjs",
         "before": "100644 blob cfa13496e5d711197bb0bf4b0b6cc3d7b83ad432",
         "after": "100644 blob ee97da26d0c5b948d6c4b92760708421f506854a"
@@ -883,7 +898,7 @@
     "decision": "REPLAN",
     "intent": "Repair reproduced K2 no-op and replay discontinuity without new state schema or authority.",
     "before_assessment": "A repeated revocation with a new command ID was rejected by the monotonic transaction gate; the first minimal no-write candidate left accepted IDs unbound.",
-    "after_assessment": "Exact changed runtime and native test blobs passed 34 selected local tests; fresh accepted mutating no-ops bind the existing ledger and technical sequence only. Full exact-head CI and source successor review remain open.",
+    "after_assessment": "Exact changed runtime and native test blobs passed 34 selected local tests; fresh accepted mutating no-ops bind the existing ledger and technical sequence only. Full exact-head CI and source successor review remain open. Exact-head CI on 752bf1334508cd1ea9df9ad10b6a9bb2c424037f exposed stale CRI completion and Decision Control consumers; reuse the existing verified successor resolver without changing K2 runtime, the historical pins, or authority. New exact-head native qualification remains required.",
     "next_action": "KEEP E2:H4-H6; finish exact-head native qualification and independent witnesses before E3 promotion.",
     "rollback": "Revert the scoped source successor and regenerate its source bindings and handoff; preserve StateVault history and never replay uncertain commands.",
     "falsifiers": [
@@ -904,6 +919,12 @@
         "counterexample": "Actual authenticated Host installation, independent user consent and external journal remain unobserved.",
         "oracle": "Host constitution H1-H6 external conditions; K1.REVIEW.",
         "status": "BLOCKED_EXTERNAL"
+      },
+      {
+        "hypothesis": "Historical consumer pins can be compared directly to a legitimate later source successor.",
+        "counterexample": "PR144 native Product Integrity reports CRI_COMPLETION_PIN_contracts/knowledge-triangle.json, while Memory Ranking reports the Decision Control source consumer failure; the authentic ledger already binds the updated files.",
+        "oracle": "Native CRI and Decision Control tests; exact historical and current tree bindings remain required.",
+        "status": "REFUTED"
       }
     ],
     "external": "BLOCKED_EXTERNAL",
