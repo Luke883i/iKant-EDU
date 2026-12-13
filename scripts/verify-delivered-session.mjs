@@ -32,8 +32,19 @@ async function verifyQualifiedDiary(dest,head,dir){
   const receipt=verifyCognitiveDiaryHostHandoff({delivery,hostLanguageRequest:pending,ownerOutput:owner,expectedHead:head,approvedSession:'delivery',operatorGrantObserved:true,userGrantObserved:true});
   assert.equal(receipt.status,'PRIVATE_FILE_READY_FOR_HOST_ATTACHMENT');assert.equal(receipt.chat_attachment,'NOT_ATTESTED');assert.equal(readdirSync(output).length,1);
   send(request);const retry=await next();assert.equal(retry.owner_status,'ALREADY_APPLIED');assert.equal(retry.oneshell.slots.A,'');assert.equal(readdirSync(output).length,1);
+  // A bounded IO turn must be admitted by the same received core, without a fabricated Host completion.
+  const direct={event:'turn',text:'Verifica il fatto.',requestId:'qualified2',session:'delivery'};
+  send(direct);const local=await next();
+  assert.equal(local.status,'PASS_SCOPED');assert.equal(local.language_transport,'LOCAL_CORE_ANSWER_NO_HOST_COMPLETION');
+  assert.equal(local.owner_receipt.provider_invoked,false);assert.equal(local.owner_receipt.turn,2);
+  assert.equal(local.source_git_head,head);assert.ok(local.oneshell.slots.A.trim());assert.equal(local.oneshell.slots.A,local.visual.slots.A);
+  const localDelivery=await next();
+  const localReceipt=verifyCognitiveDiaryHostHandoff({delivery:localDelivery,hostLanguageRequest:null,originalText:direct.text,ownerOutput:local,expectedHead:head,approvedSession:'delivery',operatorGrantObserved:true,userGrantObserved:true});
+  assert.equal(localReceipt.status,'PRIVATE_FILE_READY_FOR_HOST_ATTACHMENT');assert.equal(localReceipt.chat_attachment,'NOT_ATTESTED');
+  const filesAfterLocal=readdirSync(output);assert.ok(filesAfterLocal.length>=1);
+  send(direct);const directRetry=await next();assert.equal(directRetry.owner_status,'ALREADY_APPLIED');assert.equal(directRetry.oneshell.slots.A,'');assert.deepEqual(readdirSync(output),filesAfterLocal);
   child.stdin.end();assert.equal(await closed,0);
-  return {status:'PASS_SCOPED',turns:1,duplicate_transitions:0,missing_operator_denied:true,private_diary:'READBACK_VERIFIED',native_chat:'NOT_ATTESTED'};
+  return {status:'PASS_SCOPED',turns:2,bounded_io_direct:true,duplicate_transitions:0,missing_operator_denied:true,private_diary:'READBACK_VERIFIED',native_chat:'NOT_ATTESTED'};
  }finally{if(child.exitCode===null)child.kill();await closed.catch(()=>{});}
 }
 export async function verifyDeliveredSession({archive,head,digest}){

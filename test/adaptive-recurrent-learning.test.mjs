@@ -931,3 +931,6 @@ test('E3 K2 receipt source migration preserves an actual predecessor checkpoint'
 
 // Central IO: migrate the actual merged K2 predecessor; retain the inherited K2 oracle.
 test('Central IO source migration preserves an actual predecessor checkpoint',()=>assertPinnedMethodMigration('ce9c4ff37ef6bb558026840d73664d838bc31bf8','c8a449fbb94ef08e63ebd922a6dc9c0a0628f4525b7f598524dbba9b270ceeee','9ca419d9e9f50f64eab02c18dfb6ddfa21807e50'));
+
+// Bounded IO and verified Host setup successor; preserve the real merged predecessor.
+test('Central IO B/C source migration preserves an actual predecessor checkpoint',()=>assertPinnedMethodMigration('c7105a1db3048d6c823d48c1ac4ca43c0485bc77','3d385ef9b468745947cec35be606198f1e62c07ec1daf934b606c4346de36f58','d285d7f097de92eef69f98c4d45729f747e3aeb1'));
