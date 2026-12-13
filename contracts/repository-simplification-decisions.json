@@ -2102,6 +2102,81 @@
           }
         }
       ]
+    },
+    {
+      "schema": "ikant-source-successor/1",
+      "source_base_sha": "6b36b349c083dad79c7a5ce98fc7a75feed1c75c",
+      "source_base_tree": "63a085612c503962c8a87ed491190512e74be37e",
+      "authority": 0,
+      "external_release": "BLOCKED_EXTERNAL",
+      "files": [
+        {
+          "path": "contracts/canonical-roadmap.json",
+          "before": {
+            "mode": "100644",
+            "sha": "f50522ad2b0f113612d43d4243e3c050c344ce74"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "13877b0f4ecfd2d360dbad00251690c4149b3ccd"
+          }
+        },
+        {
+          "path": "contracts/documentation-reader-dod.json",
+          "before": {
+            "mode": "100644",
+            "sha": "42d2a3fdb5f60fc472c58c0cda797b259ca83855"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "8a6466f91debab9866dc5a61ef1e3d10a8242a44"
+          }
+        },
+        {
+          "path": "docs/ROADMAP.md",
+          "before": {
+            "mode": "100644",
+            "sha": "cc8559a7e1d61c59afddd7aa577c618a8eb99f9a"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "5c08421ed112a6c95cf98e649fd18deab2990768"
+          }
+        },
+        {
+          "path": "project/INSTALL_SESSION_CHAT.md",
+          "before": {
+            "mode": "100644",
+            "sha": "605db492790a17234d1b1a558e97fdd40a6da4ab"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "94a165b7c6bf0abc576469f965ca5d1c58db000c"
+          }
+        },
+        {
+          "path": "scripts/build-session-handoff.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "4ed995af830cbaf2896375cf9591494174690e41"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "3f0c3f5391a2a223efd20cf1daea99308801356e"
+          }
+        },
+        {
+          "path": "test/handoff-link-live-contract.test.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "98c0384c33b5ad1809e2a0cd0e2bcdb8c501f21a"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "fd40fde0cbc25cd72fa658e20d4c659073befe61"
+          }
+        }
+      ]
     }
   ]
 }

@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {readFileSync,writeFileSync,mkdtempSync,rmSync} from 'node:fs';
 import {join} from 'node:path';
 import {tmpdir} from 'node:os';
-import {verifiedArtifactLink} from '../scripts/build-session-handoff.mjs';
+import {verifiedArtifactLink,parseHandoffUtc} from '../scripts/build-session-handoff.mjs';
 
 const read=path=>readFileSync(new URL('../'+path,import.meta.url),'utf8');
 const prompt=read('project/PROMPT.md');
@@ -85,6 +85,24 @@ test('H0 stale, forged, missing, or drifted GitHub artifact metadata fails close
   {...opts,artifact:{...artifact,id:null}},
  ];
  for(const row of bad)assert.throws(()=>verifiedArtifactLink(row),/ARTIFACT_METADATA_NOT_VERIFIED/);
+});
+
+test('H0 metadata receipt rejects coercion and contradictory supplied browser URL',()=>{
+ const url=`https://github.com/${REPO}/actions/runs/${run.id}/artifacts/${artifact.id}`;
+ for(const row of [
+  {...opts,artifact:{...artifact,digest:[artifact.digest]}},
+  {...opts,artifact:{...artifact,expires_at:[artifact.expires_at]}},
+  {...opts,asOf:[opts.asOf]},
+  {...opts,asOf:{toString:null}},
+  {...opts,artifact:{...artifact,expires_at:{toString:null}}},
+  {...opts,asOf:'2026-11-31T20:20:00Z'},
+  {...opts,artifact:{...artifact,expires_at:'2026-11-31T23:59:59Z'}},
+  {...opts,browserUrl:''},{...opts,browserUrl:'https://example.invalid/zip'},
+  {...opts,browserUrl:[url]}
+ ])assert.throws(()=>verifiedArtifactLink(row),/ARTIFACT_METADATA_NOT_VERIFIED/);
+ for(const row of [opts,{...opts,browserUrl:url},{...opts,asOf:'2026-11-26T20:20:00.000Z'}]){
+  const r=verifiedArtifactLink(row);assert.equal(r.artifact_url,url);assert.equal(r.sha256,artifact.digest.slice(7));assert.equal(r.expires_at,artifact.expires_at);assert.equal(r.direct_file_access,'NOT_ATTESTED');
+ }
 });
 
 // Source presentation oracle, not a live LLM or browser execution.
@@ -175,8 +193,7 @@ const order=Object.freeze(['ESITO','A','B','PROVA','EDGE','NEXT']);
 function pinOwners(expected,actual){return expected.length===actual.length&&expected.every((x,i)=>x===actual[i]&&typeof x==='string'&&/^[a-f0-9]{40}$/.test(x))}
 function assess(pair,head,asOf){
  if(!pair?.run||!pair?.artifact)return {state:'DIRECT_LINK_NOT_ATTESTED',link:null};
- try{const receipt=verifiedArtifactLink({run:pair.run,artifact:pair.artifact,pinnedHead:head,asOf});
-  if(pair.browserUrl!=null&&pair.browserUrl!==receipt.artifact_url)return {state:'DIRECT_LINK_NOT_ATTESTED',link:null};
+ try{const receipt=verifiedArtifactLink({run:pair.run,artifact:pair.artifact,pinnedHead:head,asOf,browserUrl:pair.browserUrl});
   return {state:'VERIFIED',link:receipt.artifact_url,receipt};
  }catch{return {state:'UNVERIFIED',link:null}}
 }
@@ -184,15 +201,15 @@ function candidate(p,head,asOf){
  const r=p?.run??{},a=p?.artifact??{};
  // A known disqualifier is a proof of ineligibility; absence is not.
  const contradicted=(x,y)=>x!==undefined&&x!==null&&x!==y;
- if(contradicted(r.repository?.full_name,'Luke883i/iKant-EDU')||contradicted(r.name,'Conversation Handoff Package')||contradicted(r.path,'.github/workflows/session-handoff.yml')||contradicted(r.head_sha,head)||contradicted(r.status,'completed')||contradicted(r.conclusion,'success')||contradicted(a.name,'ikant-session-'+head)||a.expired===true||(Number.isFinite(Date.parse(a.expires_at))&&Date.parse(a.expires_at)<=Date.parse(asOf)))return 'DISQUALIFIED';
- const missing=p.incomplete||!Number.isSafeInteger(r.id)||r.id<=0||!Number.isSafeInteger(a.id)||a.id<=0||r.repository?.full_name===undefined||!r.name||!r.path||!r.head_sha||!r.status||!r.conclusion||!a.name||a.workflow_run?.id!==r.id||a.workflow_run?.head_sha!==head||a.expired!==false||!Number.isFinite(Date.parse(a.expires_at))||!/^sha256:[a-f0-9]{64}$/.test(a.digest??'');
+ if(contradicted(r.repository?.full_name,'Luke883i/iKant-EDU')||contradicted(r.name,'Conversation Handoff Package')||contradicted(r.path,'.github/workflows/session-handoff.yml')||contradicted(r.head_sha,head)||contradicted(r.status,'completed')||contradicted(r.conclusion,'success')||contradicted(a.name,'ikant-session-'+head)||a.expired===true||(Number.isFinite(parseHandoffUtc(a.expires_at))&&parseHandoffUtc(a.expires_at)<=parseHandoffUtc(asOf)))return 'DISQUALIFIED';
+ const missing=p.incomplete||!Number.isSafeInteger(r.id)||r.id<=0||!Number.isSafeInteger(a.id)||a.id<=0||r.repository?.full_name===undefined||!r.name||!r.path||!r.head_sha||!r.status||!r.conclusion||!a.name||a.workflow_run?.id!==r.id||a.workflow_run?.head_sha!==head||a.expired!==false||!Number.isFinite(parseHandoffUtc(a.expires_at))||(typeof a.digest!=='string'||!/^sha256:[a-f0-9]{64}$/.test(a.digest));
  return missing?'INCOMPLETE':'ELIGIBLE';
 }
 function select({primary,alternate,complete,alternateComplete=complete,head,headAfter,asOf,asOfPublish}){
  if(headAfter!==head)return {state:'REDISCOVER',link:null};
  const now=asOfPublish??asOf;
  const unknown={state:'DIRECT_LINK_NOT_ATTESTED',link:null};
- if(!Number.isFinite(Date.parse(now))||typeof head!=='string'||!/^[a-f0-9]{40}$/.test(head))return unknown;
+ if(!Number.isFinite(parseHandoffUtc(now))||typeof head!=='string'||!/^[a-f0-9]{40}$/.test(head))return unknown;
  // Same identity cannot carry contradictory authenticated facts. Ignore absent
  // optional browser URLs, not a supplied contradiction. Validate before filtering.
  const runFields=p=>[p.run?.head_sha,p.run?.name,p.run?.path,p.run?.repository?.full_name,p.run?.status,p.run?.conclusion,p.run?.created_at];
@@ -216,8 +233,8 @@ function select({primary,alternate,complete,alternateComplete=complete,head,head
  if(observed.some(p=>!chosenIds.has(JSON.stringify([p.run?.id,p.artifact?.id]))))return unknown;
  const distinct=[...new Map(pairs.map(p=>[key(p),p])).values()];
  const relevant=distinct.filter(p=>candidate(p,head,now)!=='DISQUALIFIED');
- if(relevant.length>1&&relevant.some(p=>!Number.isFinite(Date.parse(p.run?.created_at))||!Number.isFinite(Date.parse(p.artifact?.created_at))||!Number.isSafeInteger(p.run?.id)||!Number.isSafeInteger(p.artifact?.id)))return unknown;
- const rank=(a,b)=>Date.parse(b.run.created_at)-Date.parse(a.run.created_at)||b.run.id-a.run.id||Date.parse(b.artifact.created_at)-Date.parse(a.artifact.created_at)||b.artifact.id-a.artifact.id;
+ if(relevant.length>1&&relevant.some(p=>!Number.isFinite(parseHandoffUtc(p.run?.created_at))||!Number.isFinite(parseHandoffUtc(p.artifact?.created_at))||!Number.isSafeInteger(p.run?.id)||!Number.isSafeInteger(p.artifact?.id)))return unknown;
+ const rank=(a,b)=>parseHandoffUtc(b.run.created_at)-parseHandoffUtc(a.run.created_at)||b.run.id-a.run.id||parseHandoffUtc(b.artifact.created_at)-parseHandoffUtc(a.artifact.created_at)||b.artifact.id-a.artifact.id;
  for(const p of [...relevant].sort(rank)){if(candidate(p,head,now)==='INCOMPLETE')return unknown;const x=assess(p,head,now);if(x.state==='VERIFIED'){if(observed.some(q=>q.run?.id===p.run.id&&q.artifact?.id===p.artifact.id&&q.browserUrl!=null&&q.browserUrl!==x.link))return unknown;return x;}return unknown;}
  return {state:'HANDOFF_UNAVAILABLE',link:null};
 }
@@ -253,6 +270,7 @@ const cases=[
  ['P08 a single distinct identity needs no ranking',{primary:[noRank],alternate:[noRank]},'VERIFIED',f.expected]
 ];
 cases.push(['F09 partial route contradicts claimed complete absence',{primary:[],alternate:[pair],alternateComplete:false},'DIRECT_LINK_NOT_ATTESTED',null],['F10 partial route supplies unknown distinct identity',{alternate:[older],alternateComplete:false},'DIRECT_LINK_NOT_ATTESTED',null],['F11 explicitly empty browser URL',{primary:[{...pair,browserUrl:''}]},'DIRECT_LINK_NOT_ATTESTED',null]);
+cases.push(['F12 coerced lookup clock cannot prove absence',{primary:[],asOfPublish:[f.asOf]},'DIRECT_LINK_NOT_ATTESTED',null],['F13 coerced expired timestamp cannot prove absence',{primary:[{...pair,artifact:{...pair.artifact,expires_at:['2026-11-25T00:00:00Z']}}]},'DIRECT_LINK_NOT_ATTESTED',null]);
 for(const [id,p,state,link] of cases){const r=select({...selectionOpts,...p});assert.equal(r.state,state,id);assert.equal(r.link,link,id);}
 });
 test('OS/1.4 finite metadata and Host composition matrix (not Host execution)',()=>{

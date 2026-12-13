@@ -1,14 +1,14 @@
 {
   "schema": "ikant-roadmap-reconciliation/1",
-  "base_head": "1de08846f68aa698cc416830877aa158cccda1c8",
+  "base_head": "6b36b349c083dad79c7a5ce98fc7a75feed1c75c",
   "benchmark_blob": "f50522ad2b0f113612d43d4243e3c050c344ce74",
-  "candidate_blob": "f50522ad2b0f113612d43d4243e3c050c344ce74",
+  "candidate_blob": "13877b0f4ecfd2d360dbad00251690c4149b3ccd",
   "source_status": "SESSION_PROPOSAL_REPORTED",
-  "origin": "E2 Host Turn Integrity after PR140: cumulative audit, native local carrier tests, source-bound scope",
+  "origin": "E2 Host Journey Integrity after PR141, user-authorized bounded H1/H5 and preserved H2/H3 witness obligations",
   "authority": "PROPOSAL_ONLY_NO_APPROVAL",
   "relay": "REQUIRED_NOT_ATTESTED",
-  "selected": "ENGINEERING:E2:H2-H3",
-  "next_action": "KEEP E2:H2-H3 pending external authorized carrier journal and trusted-channel witness; local recovery qualified, do not replay.",
+  "selected": "ENGINEERING:E2:H1-H5",
+  "next_action": "KEEP E2:H1-H5 for bounded local qualification and separate external FIELD; do not promote H2/H3 or the Enterprise profile.",
   "session": {
     "global": [
       {
@@ -55,7 +55,9 @@
           "E4",
           "E5",
           "E6"
-        ]
+        ],
+        "next_obligation": "E2:H1-H5",
+        "next_work": "Qualify the supported Host journey from authenticated H0 discovery to original A delivery (H1/H5); reject malformed metadata and preserve H2/H3 external journal and trusted-channel obligations."
       },
       {
         "id": "HOST_CONSTITUTION",
@@ -166,7 +168,7 @@
         "needs": [],
         "status": "OPEN",
         "exit": "Bounded supported profile with verified Host contract, security and state integrity, attributable behavior and maintainable justified owners, known limitations and reversible lifecycle. No universal research optimization.",
-        "next": "E2:H2-H3: local relay correlation and terminal disposition; external journal owner and trusted-channel witness remain open."
+        "next": "E2:H1-H5: authenticated handoff metadata and preserved original delivery; H2/H3 external journal and trusted channel remain open."
       },
       {
         "id": "VERIFY",
@@ -472,8 +474,6 @@
           "external",
           "goal",
           "host_contract",
-          "next_obligation",
-          "next_work",
           "profile",
           "release",
           "scope_rule",
@@ -543,7 +543,10 @@
         ]
       }
     ],
-    "source_changes": []
+    "source_changes": [
+      "$.roadmap_alignment.convergence.active_route.enterprise.next_obligation",
+      "$.roadmap_alignment.convergence.active_route.enterprise.next_work"
+    ]
   },
   "dispositions": [
     {
@@ -673,7 +676,18 @@
       "evidence": "Native roadmap comparison on exact BASE and candidate; no historical AND waived."
     }
   ],
-  "source_decisions": [],
+  "source_decisions": [
+    {
+      "path": "$.roadmap_alignment.convergence.active_route.enterprise.next_obligation",
+      "reason": "PR141 local recovery qualified; malformed authenticated metadata is a reproducible Host journey gap. Replan inside ENGINEERING, retaining external H2/H3 obligations.",
+      "evidence": "PR141 20/20, main 4/4; baseline native H0 negative fails, refined direct typed metadata oracle passes."
+    },
+    {
+      "path": "$.roadmap_alignment.convergence.active_route.enterprise.next_work",
+      "reason": "PR141 local recovery qualified; malformed authenticated metadata is a reproducible Host journey gap. Replan inside ENGINEERING, retaining external H2/H3 obligations.",
+      "evidence": "PR141 20/20, main 4/4; baseline native H0 negative fails, refined direct typed metadata oracle passes."
+    }
+  ],
   "f05_development_stop": {
     "schema": "ikant-f05-development-stop/1",
     "scope": "SCOPED_DEVELOPMENT_DELIVERY_ONLY",
@@ -818,124 +832,66 @@
     ]
   },
   "convergence_trace": {
-    "base_head": "1de08846f68aa698cc416830877aa158cccda1c8",
-    "previous_packet": "8f81e0e1ae0ad6d93c1edcbe1cf5e8551f65e8ce",
+    "base_head": "6b36b349c083dad79c7a5ce98fc7a75feed1c75c",
+    "previous_packet": "2704642488d09a7867c6b80565cb2f05073223bc",
     "before_next": "ENGINEERING",
     "changes": [
       {
+        "path": "contracts/canonical-roadmap.json",
+        "before": "100644 blob f50522ad2b0f113612d43d4243e3c050c344ce74",
+        "after": "100644 blob 13877b0f4ecfd2d360dbad00251690c4149b3ccd"
+      },
+      {
         "path": "contracts/documentation-reader-dod.json",
-        "before": "100644 blob 331adb778dda4d48a96bd6e8b058cd4d97c7a798",
-        "after": "100644 blob 42d2a3fdb5f60fc472c58c0cda797b259ca83855"
+        "before": "100644 blob 42d2a3fdb5f60fc472c58c0cda797b259ca83855",
+        "after": "100644 blob 8a6466f91debab9866dc5a61ef1e3d10a8242a44"
       },
       {
         "path": "contracts/repository-simplification-decisions.json",
-        "before": "100644 blob 1239e64dee22b449fb4512570dd2e4a63e7cc839",
-        "after": "100644 blob 56b017e49b7f9e6248480dcd1a8ba93a3d27bfac"
+        "before": "100644 blob 56b017e49b7f9e6248480dcd1a8ba93a3d27bfac",
+        "after": "100644 blob 8d341038d475daa790679924c173cd8bedca291b"
+      },
+      {
+        "path": "docs/ROADMAP.md",
+        "before": "100644 blob cc8559a7e1d61c59afddd7aa577c618a8eb99f9a",
+        "after": "100644 blob 5c08421ed112a6c95cf98e649fd18deab2990768"
       },
       {
         "path": "project/INSTALL_SESSION_CHAT.md",
-        "before": "100644 blob e21c26075f1709c96238db8614797654f0dcf6e1",
-        "after": "100644 blob 605db492790a17234d1b1a558e97fdd40a6da4ab"
+        "before": "100644 blob 605db492790a17234d1b1a558e97fdd40a6da4ab",
+        "after": "100644 blob 94a165b7c6bf0abc576469f965ca5d1c58db000c"
       },
       {
-        "path": "project/PROMPT.md",
-        "before": "100644 blob a8045dad9ad3ec5b43262fc6930d165be6d3d1fb",
-        "after": "100644 blob 9ce025f4d384b3c7c1bcc649d009d293e3ed4496"
+        "path": "scripts/build-session-handoff.mjs",
+        "before": "100644 blob 4ed995af830cbaf2896375cf9591494174690e41",
+        "after": "100644 blob 3f0c3f5391a2a223efd20cf1daea99308801356e"
       },
       {
-        "path": "scripts/adaptive-local-adoption.mjs",
-        "before": "100644 blob 068ce102e19cde550d9a6c7c6b2ed6698930f0a8",
-        "after": "100644 blob efee2c6dbf4c92006805186ac348c416ca857097"
-      },
-      {
-        "path": "scripts/adaptive-recurrent-learning.mjs",
-        "before": "100644 blob b50ab4afe71595a7e6f3f7420417bdf02da3f2da",
-        "after": "100644 blob 92b6c0c4d063af6e31fb9bc713d0fb6719aafc9e"
-      },
-      {
-        "path": "scripts/falsify-session-transaction-recovery.mjs",
-        "before": "100644 blob 8b7e9382788fd73c254228110293722cb4a35789",
-        "after": "100644 blob 8bfb9f219c89d56cd422456cae50c725427a3fef"
-      },
-      {
-        "path": "src/session-chat.mjs",
-        "before": "100644 blob f124b1f3261a0a95ae9eedb6df064ca5ddd260a2",
-        "after": "100644 blob c5545049ff2cadfad7be73e62dc52629525d4356"
-      },
-      {
-        "path": "test/adaptive-local-adoption.test.mjs",
-        "before": "100644 blob f33e34346c715ef1d9f8abe69086daa0d3d3b1af",
-        "after": "100644 blob 3586468b4cf2b148bc2d62e9774349f3aff2ff78"
-      },
-      {
-        "path": "test/adaptive-recurrent-learning.test.mjs",
-        "before": "100644 blob c4861a79646ec9286f611704215fa3805dbf92d9",
-        "after": "100644 blob b9c2e08059008b06760713c3027c8cb23706faf8"
-      },
-      {
-        "path": "test/central-self-handoff-coherence.test.mjs",
-        "before": "100644 blob 68f4e77fb76dc9b7f0a6faa7ee3b6ab48424e98e",
-        "after": "100644 blob d0752da77fc8f2ec466cbcbb42b9ea6ee329a58c"
-      },
-      {
-        "path": "test/diary-single-consent.test.mjs",
-        "before": "100644 blob e55654fecc3b5236078343fa58f9e8651c5a3f33",
-        "after": "100644 blob 076b2bd7c5d4da7e995ff1ee9abc1b78c9f73365"
-      },
-      {
-        "path": "test/repository-simplification-contract.test.mjs",
-        "before": "100644 blob 3da9b63364471954f03b7ce40a853f1ba2cbb0a8",
-        "after": "100644 blob feae891ef109aa7353c1fc13f57ab4c52b7861ce"
-      },
-      {
-        "path": "test/session-host-language.test.mjs",
-        "before": "100644 blob 0a457c0d687e6c8dac2ac1e0b9aee0350757d2aa",
-        "after": "100644 blob ca0b8156fc67e3afe790cd3ea2729baf2344cbda"
-      },
-      {
-        "path": "test/session-transaction-recovery.test.mjs",
-        "before": "100644 blob 82420fe2325158d3e8015ee6751810b281588009",
-        "after": "100644 blob 66f543568b532a520b94f0b3ec34be52a67d253c"
+        "path": "test/handoff-link-live-contract.test.mjs",
+        "before": "100644 blob 98c0384c33b5ad1809e2a0cd0e2bcdb8c501f21a",
+        "after": "100644 blob fd40fde0cbc25cd72fa658e20d4c659073befe61"
       }
     ],
     "schema": "ikant-roadmap-convergence-trace/2",
     "after_next": "ENGINEERING",
-    "decision": "KEEP",
-    "intent": "Qualify bounded local Host completion correlation and last observed terminal diary disposition without replay.",
-    "before_assessment": "As-is core rejects malformed completions; relay APPLIED lacks terminal diary disposition; external pending journal owner absent.",
-    "after_assessment": "Native recovery returns same-process observed terminal metadata only for matching APPLIED ledger; mismatches and replay rejected; actual local diary creation and opt-out reconcile with no repeat file or A; external delivery unproved. Functional Access historical-guide consumer failure reproduced and corrected using exact successor resolver. Both final-HEAD Product Integrity runs exposed stale adoption source pin; the native failure and downstream controller pin failure were reproduced, repinned without weakening guards, and predecessor checkpoint explicitly migrated.",
-    "next_action": "KEEP E2:H2-H3 pending external authorized carrier journal and trusted-channel witness; local recovery qualified, do not replay.",
-    "rollback": "Revert scoped relay, Prompt, guide and successor evidence via authorized source successor; do not revert StateVault state or replay an uncertain request.",
+    "decision": "REPLAN",
+    "intent": "Qualify H1/H5 Host journey without expanding scope or duplicating runtime or UI owner.",
+    "before_assessment": "PR141 same-process recovery qualified; actual external journal and channel remain open. H0 helper accepted array digest and non-string time or ignored a conflicting supplied browser URL.",
+    "after_assessment": "Strict typed UTC and digest guards plus optional browser URL bind the existing H0 link helper. Local OneShell/answer boundaries unchanged; original renderer, delivery and installation external.",
+    "next_action": "KEEP E2:H1-H5 for bounded local qualification and separate external FIELD; do not promote H2/H3 or the Enterprise profile.",
+    "rollback": "Revert scoped source successor and regenerate roadmap, reader pins and handoff; preserve active session and StateVault, no blind replay.",
     "falsifiers": [
       {
-        "hypothesis": "Existing relay APPLIED suffices to reconcile terminal disposition",
-        "counterexample": "Native Recovery transport test on BASE lacks host_terminal; assertion fails.",
-        "oracle": "test/session-transaction-recovery.test.mjs as-is-counterexample and refined-full TAP",
+        "hypothesis": "Regex and Date.parse suffice for authenticated metadata types.",
+        "counterexample": "Array digest accepted by BASE helper with sha256=[]; array expiry and normalized impossible date accepted; supplied wrong browser URL ignored.",
+        "oracle": "test/handoff-link-live-contract.test.mjs new metadata receipt negatives fail on BASE and pass on candidate; four actual source lesions rejected, neutral restored.",
         "status": "REFUTED"
       },
       {
-        "hypothesis": "Terminal disposition may be read across scopes or removed without consequence",
-        "counterexample": "Physical host_terminal_missing and host_terminal_scope lesions fail native recovery assertions.",
-        "oracle": "scripts/falsify-session-transaction-recovery.mjs 12/12 killed in isolated local clone",
-        "status": "REFUTED"
-      },
-      {
-        "hypothesis": "Local channel correlation establishes real external emitter authentication",
-        "counterexample": "Historical P14 coordinated JSON and hashes do not authenticate channel; external dispatcher unavailable.",
-        "oracle": "Host constitution P14 and local completion negatives, real carrier NOT_RUN",
+        "hypothesis": "A locally verified logo and coherent OneShell imply actual Host delivery.",
+        "counterexample": "Historical P02/P16/P23 device and installation witnesses absent; local projection still declares native delivery NOT_ATTESTED.",
+        "oracle": "test/oneshell-presentation-owner.test.mjs and test/oneshell-r0-project-source.test.mjs preserve local/external distinction; actual device missing.",
         "status": "BLOCKED_EXTERNAL"
-      },
-      {
-        "hypothesis": "Historical SCC3 guide is permanently the current guide",
-        "counterexample": "PR141 Functional Access run 49117464582 and native central-self coherence reject the changed guide with SCC3_GUIDE_SUCCESSOR.",
-        "oracle": "test/central-self-handoff-coherence.test.mjs exact historical and active successor, 36 negative cases",
-        "status": "REFUTED"
-      },
-      {
-        "hypothesis": "The unchanged adaptive adapter and controller pins remain valid after the relay change",
-        "counterexample": "Product Integrity runs 49117897463 and 49117895816: SOURCE_DRIFT:src/session-chat.mjs; native recurrent causal memory then fails LEARNING_ADOPTION_DRIFT on adapter-only repin.",
-        "oracle": "test/adaptive-local-adoption.test.mjs lifecycle/source drift; test/adaptive-recurrent-learning.test.mjs causal memory and E2 predecessor migration; five focused native tests pass.",
-        "status": "REFUTED"
       }
     ],
     "external": "BLOCKED_EXTERNAL",
@@ -943,118 +899,108 @@
     "enterprise": {
       "profile": "EC-LOCAL-1",
       "destination": "TECHNICAL_ENTERPRISE_CANDIDATE_NOT_RELEASE",
-      "selected_obligation": "E2:H2-H3",
-      "next_obligation": "E2:H2-H3",
-      "alternative": "Do not introduce a durable duplicate journal or external hook; retain bounded metadata in existing relay, separate external recovery.",
-      "risk": "Local observation can disappear on process loss or replacement; no delivery, persistence, or authenticated external emitter claim.",
-      "survivors": "External pending.json owner and actual channel witness not available; full H2/H3 and profile approval remain open.",
-      "stop_or_replan_reason": "KEEP E2:H2-H3; repair only reproduced CI dependency drift with explicit checkpoint epoch; external carrier proof not substitutable.",
+      "selected_obligation": "E2:H1-H5",
+      "next_obligation": "E2:H1-H5",
+      "alternative": "Do not build another discovery carrier or change cognitive/visual runtime without demonstrated defect; retain manual authorized ZIP upload.",
+      "risk": "Host interpretation, binary carrier, actual rendering and original access remain unverified; strict UTC expects canonical GitHub timestamps.",
+      "survivors": "H2/H3 actual journal and trusted channel; H1/H5 FIELD and installation; H4/H6, E1 profile approval and K1.REVIEW remain open.",
+      "stop_or_replan_reason": "REPLAN within ENGINEERING on reproduced H0 metadata coercion; no new scientific or external acceptance.",
       "stalled": false,
       "blocker": "",
       "affected_acceptance": "OPEN",
       "impacts": {
         "BOOTSTRAP": {
-          "decision": "UPDATED",
-          "reason": "Existing relay/setup consumer explicitly updated or requalified; real Host installation remains external.",
-          "consumer_evidence": "Exact source pins and native recovery, delivery and handoff tests; no new writer. Adoption and recurrent controller exact pins and reader bindings requalified; relay and setup bytes unchanged by this corrective delta.",
+          "decision": "REQUALIFIED",
+          "reason": "Existing H0 validator and installation guide changed; dependent setup owners retain exact bytes and require requalification.",
+          "consumer_evidence": "Source pins and H0 typed metadata negative tests; existing local OneShell/answer-boundary oracles. No new writer, installation, browser or native delivery claim.",
           "changed_paths": [
             "contracts/documentation-reader-dod.json",
+            "docs/ROADMAP.md",
             "project/INSTALL_SESSION_CHAT.md",
-            "project/PROMPT.md",
-            "src/session-chat.mjs"
+            "scripts/build-session-handoff.mjs"
           ],
           "oracles": [
-            "test/session-transaction-recovery.test.mjs",
-            "test/session-host-language.test.mjs",
-            "test/session-handoff.test.mjs",
+            "test/handoff-link-live-contract.test.mjs",
             "test/oneshell-presentation-owner.test.mjs",
-            "test/diary-single-consent.test.mjs"
+            "test/oneshell-r0-project-source.test.mjs",
+            "test/session-answer-boundary.test.mjs"
           ]
         },
         "HANDOFF": {
-          "decision": "REQUALIFIED",
-          "reason": "Existing relay/setup consumer explicitly updated or requalified; real Host installation remains external.",
-          "consumer_evidence": "Exact source pins and native recovery, delivery and handoff tests; no new writer. Adoption and recurrent controller exact pins and reader bindings requalified; relay and setup bytes unchanged by this corrective delta.",
+          "decision": "UPDATED",
+          "reason": "Existing H0 validator and installation guide changed; dependent setup owners retain exact bytes and require requalification.",
+          "consumer_evidence": "Source pins and H0 typed metadata negative tests; existing local OneShell/answer-boundary oracles. No new writer, installation, browser or native delivery claim.",
           "changed_paths": [
             "contracts/documentation-reader-dod.json",
+            "docs/ROADMAP.md",
             "project/INSTALL_SESSION_CHAT.md",
-            "project/PROMPT.md",
-            "src/session-chat.mjs"
+            "scripts/build-session-handoff.mjs"
           ],
           "oracles": [
-            "test/session-transaction-recovery.test.mjs",
-            "test/session-host-language.test.mjs",
-            "test/session-handoff.test.mjs",
+            "test/handoff-link-live-contract.test.mjs",
             "test/oneshell-presentation-owner.test.mjs",
-            "test/diary-single-consent.test.mjs"
+            "test/oneshell-r0-project-source.test.mjs",
+            "test/session-answer-boundary.test.mjs"
           ]
         },
         "PROMPT": {
-          "decision": "UPDATED",
-          "reason": "Existing relay/setup consumer explicitly updated or requalified; real Host installation remains external.",
-          "consumer_evidence": "Exact source pins and native recovery, delivery and handoff tests; no new writer. Adoption and recurrent controller exact pins and reader bindings requalified; relay and setup bytes unchanged by this corrective delta.",
+          "decision": "REQUALIFIED",
+          "reason": "Existing H0 validator and installation guide changed; dependent setup owners retain exact bytes and require requalification.",
+          "consumer_evidence": "Source pins and H0 typed metadata negative tests; existing local OneShell/answer-boundary oracles. No new writer, installation, browser or native delivery claim.",
           "changed_paths": [
             "project/INSTALL_SESSION_CHAT.md",
-            "project/PROMPT.md",
-            "src/session-chat.mjs"
+            "scripts/build-session-handoff.mjs"
           ],
           "oracles": [
-            "test/session-transaction-recovery.test.mjs",
-            "test/session-host-language.test.mjs",
-            "test/session-handoff.test.mjs",
+            "test/handoff-link-live-contract.test.mjs",
             "test/oneshell-presentation-owner.test.mjs",
-            "test/diary-single-consent.test.mjs"
+            "test/oneshell-r0-project-source.test.mjs",
+            "test/session-answer-boundary.test.mjs"
           ]
         },
         "ONESHELL": {
           "decision": "REQUALIFIED",
-          "reason": "Existing relay/setup consumer explicitly updated or requalified; real Host installation remains external.",
-          "consumer_evidence": "Exact source pins and native recovery, delivery and handoff tests; no new writer. Adoption and recurrent controller exact pins and reader bindings requalified; relay and setup bytes unchanged by this corrective delta.",
+          "reason": "Existing H0 validator and installation guide changed; dependent setup owners retain exact bytes and require requalification.",
+          "consumer_evidence": "Source pins and H0 typed metadata negative tests; existing local OneShell/answer-boundary oracles. No new writer, installation, browser or native delivery claim.",
           "changed_paths": [
             "project/INSTALL_SESSION_CHAT.md",
-            "project/PROMPT.md",
-            "src/session-chat.mjs"
+            "scripts/build-session-handoff.mjs"
           ],
           "oracles": [
-            "test/session-transaction-recovery.test.mjs",
-            "test/session-host-language.test.mjs",
-            "test/session-handoff.test.mjs",
+            "test/handoff-link-live-contract.test.mjs",
             "test/oneshell-presentation-owner.test.mjs",
-            "test/diary-single-consent.test.mjs"
+            "test/oneshell-r0-project-source.test.mjs",
+            "test/session-answer-boundary.test.mjs"
           ]
         },
         "INSTALL_GUIDE": {
           "decision": "UPDATED",
-          "reason": "Existing relay/setup consumer explicitly updated or requalified; real Host installation remains external.",
-          "consumer_evidence": "Exact source pins and native recovery, delivery and handoff tests; no new writer. Adoption and recurrent controller exact pins and reader bindings requalified; relay and setup bytes unchanged by this corrective delta.",
+          "reason": "Existing H0 validator and installation guide changed; dependent setup owners retain exact bytes and require requalification.",
+          "consumer_evidence": "Source pins and H0 typed metadata negative tests; existing local OneShell/answer-boundary oracles. No new writer, installation, browser or native delivery claim.",
           "changed_paths": [
             "project/INSTALL_SESSION_CHAT.md",
-            "project/PROMPT.md",
-            "src/session-chat.mjs"
+            "scripts/build-session-handoff.mjs"
           ],
           "oracles": [
-            "test/session-transaction-recovery.test.mjs",
-            "test/session-host-language.test.mjs",
-            "test/session-handoff.test.mjs",
+            "test/handoff-link-live-contract.test.mjs",
             "test/oneshell-presentation-owner.test.mjs",
-            "test/diary-single-consent.test.mjs"
+            "test/oneshell-r0-project-source.test.mjs",
+            "test/session-answer-boundary.test.mjs"
           ]
         },
         "DIARY": {
           "decision": "REQUALIFIED",
-          "reason": "Existing relay/setup consumer explicitly updated or requalified; real Host installation remains external.",
-          "consumer_evidence": "Exact source pins and native recovery, delivery and handoff tests; no new writer. Adoption and recurrent controller exact pins and reader bindings requalified; relay and setup bytes unchanged by this corrective delta.",
+          "reason": "Existing H0 validator and installation guide changed; dependent setup owners retain exact bytes and require requalification.",
+          "consumer_evidence": "Source pins and H0 typed metadata negative tests; existing local OneShell/answer-boundary oracles. No new writer, installation, browser or native delivery claim.",
           "changed_paths": [
             "project/INSTALL_SESSION_CHAT.md",
-            "project/PROMPT.md",
-            "src/session-chat.mjs"
+            "scripts/build-session-handoff.mjs"
           ],
           "oracles": [
-            "test/session-transaction-recovery.test.mjs",
-            "test/session-host-language.test.mjs",
-            "test/session-handoff.test.mjs",
+            "test/handoff-link-live-contract.test.mjs",
             "test/oneshell-presentation-owner.test.mjs",
-            "test/diary-single-consent.test.mjs"
+            "test/oneshell-r0-project-source.test.mjs",
+            "test/session-answer-boundary.test.mjs"
           ]
         }
       }

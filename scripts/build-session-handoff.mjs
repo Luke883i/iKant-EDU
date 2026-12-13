@@ -153,24 +153,32 @@ function verifyGraph(read){
 /** Read-only artifact URL projection from authenticated GitHub metadata.
  * Result requires GitHub login; does not prove user-browser reachability.
  */
-export function verifiedArtifactLink({run,artifact,pinnedHead,asOf=new Date().toISOString()}={}){
+// GitHub timestamps and the lookup clock are explicit UTC instants, not
+// coerced JSON values or dates that Date.parse silently normalizes.
+export function parseHandoffUtc(x){
+ if(typeof x!=='string'||!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{3})?Z$/.test(x))return NaN;
+ const t=Date.parse(x);return Number.isFinite(t)&&new Date(t).toISOString()===(x.length===20?x.slice(0,-1)+'.000Z':x)?t:NaN;
+}
+export function verifiedArtifactLink({run,artifact,pinnedHead,asOf=new Date().toISOString(),browserUrl=null}={}){
  const safeId=x=>Number.isSafeInteger(x)&&x>0;
- const expiry=Date.parse(artifact?.expires_at??'');
+ const expiry=parseHandoffUtc(artifact?.expires_at),now=parseHandoffUtc(asOf);
  if(typeof pinnedHead!=='string'||!REG_SHA.test(pinnedHead)||
-   !Number.isFinite(Date.parse(asOf))||!safeId(run?.id)||!safeId(artifact?.id)||
+   !Number.isFinite(now)||!safeId(run?.id)||!safeId(artifact?.id)||
    run.repository?.full_name!==REPOSITORY||
    run.name!=='Conversation Handoff Package'||run.path!=='.github/workflows/session-handoff.yml'||
    run.head_sha!==pinnedHead||run.status!=='completed'||run.conclusion!=='success'||
    artifact.name!=='ikant-session-'+pinnedHead||
    artifact.workflow_run?.id!==run.id||
    artifact.workflow_run?.head_sha!==pinnedHead||
-   artifact.expired!==false||!Number.isFinite(expiry)||expiry<=Date.parse(asOf)||
-   !/^sha256:[a-f0-9]{64}$/.test(artifact.digest))
+   artifact.expired!==false||!Number.isFinite(expiry)||expiry<=now||
+   typeof artifact.digest!=='string'||!/^sha256:[a-f0-9]{64}$/.test(artifact.digest))
   die('ARTIFACT_METADATA_NOT_VERIFIED');
+ const url='https://github.com/'+REPOSITORY+'/actions/runs/'+run.id+'/artifacts/'+artifact.id;
+ if(browserUrl!==null&&browserUrl!==url)die('ARTIFACT_METADATA_NOT_VERIFIED');
  return Object.freeze({
   schema:'ikant-edu-handoff-artifact-link/1',
   head:pinnedHead,run_id:run.id,artifact_id:artifact.id,
-  artifact_url:'https://github.com/'+REPOSITORY+'/actions/runs/'+run.id+'/artifacts/'+artifact.id,
+  artifact_url:url,
   sha256:artifact.digest.slice(7),expires_at:artifact.expires_at,
   access:'GITHUB_LOGIN_REQUIRED',direct_file_access:'NOT_ATTESTED'
  });

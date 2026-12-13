@@ -4,7 +4,7 @@
 
 **Fase operativa corrente:** `ENGINEERING`. **Gate globale indipendente:** `K1.REVIEW`. Nessuna promozione scientifica o autorizzazione al rilascio.
 
-**Destinazione:** Enterprise Candidate tecnico, non rilascio. **Perimetro proposto:** `EC-LOCAL-1` (da accettare esplicitamente). **Prossimo lavoro:** E2:H2-H3 — Reproduce and repair actual Host completion correlation and stale journal (P05/P07/P14); preserve exact admitted A and no automatic replay.
+**Destinazione:** Enterprise Candidate tecnico, non rilascio. **Perimetro proposto:** `EC-LOCAL-1` (da accettare esplicitamente). **Prossimo lavoro:** E2:H1-H5 — Qualify the supported Host journey from authenticated H0 discovery to original A delivery (H1/H5); reject malformed metadata and preserve H2/H3 external journal and trusted-channel obligations.
 
 **Supportato nel perimetro da qualificare:** EDU manual verified ZIP/Node path on authorized local runner; synthetic/approved non-sensitive fixtures; Local MCP parity in existing supported routes; Existing bounded cognitive turns, consent/opt-out, source lineage, revocation and explicit OFF/rollback; Existing SCC/1 authenticated inspection and governed local move with source available, synthetic only.
 
