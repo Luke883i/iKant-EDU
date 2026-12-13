@@ -2003,6 +2003,17 @@
           }
         },
         {
+          "path": "test/central-self-handoff-coherence.test.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "68f4e77fb76dc9b7f0a6faa7ee3b6ab48424e98e"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "d0752da77fc8f2ec466cbcbb42b9ea6ee329a58c"
+          }
+        },
+        {
           "path": "test/diary-single-consent.test.mjs",
           "before": {
             "mode": "100644",

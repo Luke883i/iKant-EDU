@@ -1,4 +1,4 @@
-import {loadSourceManifest} from '../scripts/recurrent-integral-completion.mjs';
+import {loadSourceManifest,resolveEngineeringPin,successorRows} from '../scripts/recurrent-integral-completion.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
@@ -55,7 +55,14 @@ function validate(x){
  const os2=p.oneshell_source_transition;
  fail(os2?.source_base_sha==='ab65929a5e55113ba5f3988501797da2c56f5ee1'&&os2.authority===0&&os2.external_release==='BLOCKED_EXTERNAL'&&os2.files.filter(r=>r.path==='project/INSTALL_SESSION_CHAT.md').length===1&&os2.files.some(r=>r.path==='project/INSTALL_SESSION_CHAT.md'&&r.before?.sha===hostFirst?.files.find(x=>x.path===r.path)?.allowed_blob_sha&&r.after?.sha===p.scc_source_transition?.files.find(y=>y.path===r.path)?.before?.sha),'OS2_GUIDE_SUCCESSOR');
  fail(p.scc_source_transition?.source_base_sha==='06e113ba068b39021960435dd063cc1150c4e32e'&&p.scc_source_transition.authority===0&&p.scc_source_transition.external_release==='BLOCKED_EXTERNAL'&&p.scc_source_transition.files.filter(r=>r.path==='project/INSTALL_SESSION_CHAT.md').length===1&&p.scc_source_transition.files.some(r=>r.path==='project/INSTALL_SESSION_CHAT.md'&&r.after?.sha===p.scc3_source_transition?.files.find(y=>y.path===r.path)?.before?.sha),'SCC_GUIDE_SUCCESSOR');
- fail(p.scc3_source_transition?.source_base_sha==='57bd056d3edbd133576d9fc321e44aa1f7a8d218'&&p.scc3_source_transition.authority===0&&p.scc3_source_transition.external_release==='BLOCKED_EXTERNAL'&&p.scc3_source_transition.files.filter(r=>r.path==='project/INSTALL_SESSION_CHAT.md').length===1&&p.scc3_source_transition.files.some(r=>r.path==='project/INSTALL_SESSION_CHAT.md'&&r.after?.sha===x.guideBlob),'SCC3_GUIDE_SUCCESSOR');
+ const guidePath='project/INSTALL_SESSION_CHAT.md',scc3Guide=p.scc3_source_transition?.files?.filter(r=>r.path===guidePath)??[];
+ // SCC3 remains an exact historical epoch; current guide may advance only
+ // through the existing authenticated successor chain and active blob checks.
+ let guidePin=false;
+ try{const latest=successorRows(p).get(guidePath);guidePin=scc3Guide.length===1&&
+  (latest?.after?.sha??scc3Guide[0].after?.sha)===x.guideBlob&&
+  resolveEngineeringPin(p,guidePath,scc3Guide[0].before.sha)===x.guideBlob;}catch{}
+ fail(p.scc3_source_transition?.source_base_sha==='57bd056d3edbd133576d9fc321e44aa1f7a8d218'&&p.scc3_source_transition.authority===0&&p.scc3_source_transition.external_release==='BLOCKED_EXTERNAL'&&guidePin,'SCC3_GUIDE_SUCCESSOR');
  fail(x.document.startsWith('# iKant functional central-self integration — PR65 assurance')&&
    !x.document.includes('**Status: isolated candidate, not an opened PR')&&
    x.document.includes('## Remaining AND-gates: source, target runtime, external'),'CURRENT_DOCUMENT_STATUS');
@@ -125,9 +132,12 @@ test('Central-self coherence falsification: adversarial contract, handoff and au
   [x=>{x.provenance.dialogue_composition_source_transitions.external_release='AUTHORIZED';},'PINNED_SOURCE_TRANSITION'],
   [x=>{x.provenance.oneshell_recovery_source_transitions.external_release='AUTHORIZED';},'PINNED_SOURCE_TRANSITION'],
   [x=>{x.provenance.oneshell_recovery_source_transitions.files.find(v=>v.path==='project/INSTALL_SESSION_CHAT.md').previous_active_blob_sha='0'.repeat(40);},'PINNED_SOURCE_TRANSITION'],
-  [x=>{x.provenance.oneshell_recovery_source_transitions.files.find(v=>v.path==='project/INSTALL_SESSION_CHAT.md').allowed_blob_sha='0'.repeat(40);},'PINNED_SOURCE_TRANSITION']
+  [x=>{x.provenance.oneshell_recovery_source_transitions.files.find(v=>v.path==='project/INSTALL_SESSION_CHAT.md').allowed_blob_sha='0'.repeat(40);},'PINNED_SOURCE_TRANSITION'],
+  [x=>{x.provenance.scc3_source_transition.files.find(v=>v.path==='project/INSTALL_SESSION_CHAT.md').after.sha='0'.repeat(40);},'SCC3_GUIDE_SUCCESSOR'],
+  [x=>{x.provenance.successor_transitions.find(t=>t.files.some(v=>v.path==='project/INSTALL_SESSION_CHAT.md')).files.find(v=>v.path==='project/INSTALL_SESSION_CHAT.md').after.sha='0'.repeat(40);},'SCC3_GUIDE_SUCCESSOR'],
+  [x=>{x.guideBlob='0'.repeat(40);},'SCC3_GUIDE_SUCCESSOR']
  ];
  const observed=[];
  for(const [mutate,expect] of attacks){const x=snapshot();mutate(x);const errors=validate(x);assert.ok(errors.includes(expect),'SURVIVING_PHYSICAL_OR_CONTRACT_LESION:'+expect);observed.push(expect);}
- assert.equal(observed.length,33);
+ assert.equal(observed.length,36);
 });
