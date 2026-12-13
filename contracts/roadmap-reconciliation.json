@@ -847,7 +847,7 @@
       {
         "path": "contracts/repository-simplification-decisions.json",
         "before": "100644 blob a653b4ab269ff97311a6852cd707002bb86d1d3b",
-        "after": "100644 blob 30cb716c06e203e031cdd7c81897ec4fbc20cf77"
+        "after": "100644 blob 1239e64dee22b449fb4512570dd2e4a63e7cc839"
       },
       {
         "path": "contracts/session-chat-a-owner-dod.json",
@@ -867,7 +867,7 @@
       {
         "path": "scripts/roadmap-alignment.mjs",
         "before": "100644 blob 25a1e198e69605359d6ddcd47d55ddec343ed9be",
-        "after": "100644 blob bceb5e26e230ef32411e119f0c8a40ae0e3df8f8"
+        "after": "100644 blob 859c1f073659f9cd9deea00a4d878fc18f1cb89e"
       },
       {
         "path": "test/repository-simplification-contract.test.mjs",
@@ -877,7 +877,7 @@
       {
         "path": "test/roadmap-alignment.test.mjs",
         "before": "100644 blob 3f7d14afe6519bd56bfd1860d20b8459d311379e",
-        "after": "100644 blob 451c5380cbff87cf0197b989d23b32c59f887c92"
+        "after": "100644 blob d59ccc3ddde8522853f843ca938710287754d213"
       }
     ],
     "schema": "ikant-roadmap-convergence-trace/2",
@@ -885,7 +885,7 @@
     "decision": "REPLAN",
     "intent": "Make engineering convergence finite and evidence-bound; consolidate Host constitutional obligations and enforce per-PR impact.",
     "before_assessment": "The v2 active selector cannot express a qualified positive exit; legacy trace conflates unchanged macro phase with KEEP.",
-    "after_assessment": "Scoped E1-E6 exit and in-phase REPLAN are expressible by native fixture; all actual product witness leaves remain open.",
+    "after_assessment": "Scoped exit and in-phase REPLAN are expressible by native fixture; all actual product witness leaves remain open; the shared setup dependency counterexample is rejected.",
     "next_action": "E2:H2-H3: reproduce and repair Host completion correlation and stale journal on supported local path; no replay or scope promotion.",
     "rollback": "Before integration discard branch. After integration revert through authorized successor, requalify source pins, docs and handoff; do not roll back StateVault data.",
     "falsifiers": [
@@ -906,6 +906,12 @@
         "counterexample": "Historical P05 P07 P14 show correlation/journal/checker gaps; current real Host not exercised",
         "oracle": "Minimized historical audit crosswalk; new field oracle pending",
         "status": "NOT_RUN"
+      },
+      {
+        "hypothesis": "Changing the Prompt cannot be falsely declared no impact for the coupled OneShell guide and diary owners",
+        "counterexample": "Actual isolated Git delta 5cdd2a8 altered only Prompt; original candidate accepted NO_IMPACT for three dependent surfaces",
+        "oracle": "Native verifyConvergenceTrace on actual isolated Git delta: ACCEPTED_FALSE_NO_IMPACT then EC_IMPACT_PATHS:ONESHELL; refined coupled-setup test",
+        "status": "REFUTED"
       }
     ],
     "external": "BLOCKED_EXTERNAL",
@@ -918,7 +924,7 @@
       "alternative": "Reject second roadmap, universal scientific prerequisite and self-declared scoped closure.",
       "risk": "Exact source successor must preserve historical epochs; external field and scope owner approval unresolved.",
       "survivors": "P05 P07 P14 runtime/field obligation not repaired; independent witness resolver not yet configured.",
-      "stop_or_replan_reason": "Two native as-is counterexamples require governance replan, not a new macro phase.",
+      "stop_or_replan_reason": "As-is roadmap counterexamples require replan; the actual Prompt lesion required shared setup dependency hardening before acceptance.",
       "stalled": false,
       "blocker": "",
       "affected_acceptance": "OPEN",
