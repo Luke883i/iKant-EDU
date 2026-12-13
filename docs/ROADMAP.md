@@ -4,6 +4,23 @@
 
 **Fase operativa corrente:** `ENGINEERING`. **Gate globale indipendente:** `K1.REVIEW`. Nessuna promozione scientifica o autorizzazione al rilascio.
 
+**Destinazione:** Enterprise Candidate tecnico, non rilascio. **Perimetro proposto:** `EC-LOCAL-1` (da accettare esplicitamente). **Prossimo lavoro:** E2:H2-H3 — Reproduce and repair actual Host completion correlation and stale journal (P05/P07/P14); preserve exact admitted A and no automatic replay.
+
+**Supportato nel perimetro da qualificare:** EDU manual verified ZIP/Node path on authorized local runner; synthetic/approved non-sensitive fixtures; Local MCP parity in existing supported routes; Existing bounded cognitive turns, consent/opt-out, source lineage, revocation and explicit OFF/rollback; Existing SCC/1 authenticated inspection and governed local move with source available, synthetic only.
+
+**Escluso/non qualificato:** Standalone active restore from isolated SCC capsule; Universal offline single authority or fresh global revocation; Real user secret handling, production deployment and real-data portability until necessary security/retention gates; Independent scientific superiority and unrestricted domain cognition.
+
+| AND di uscita ENGINEERING | Evidenza necessaria |
+| --- | --- |
+| E1 | Frozen explicit scope and users; documented unsupported paths denied; all historical obligations mapped. |
+| E2 | H1-H6 local behavioral and negative oracles; no in-scope known critical defect; external FIELD explicitly unverified. |
+| E3 | Authority, consent, data safety, recovery, release boundary, existing SCC local behavior; unsafe unsupported features denied. |
+| E4 | Finite representative actual turn tasks and failure/abstention criteria, measured lifecycle budget fixed before tests, protected OFF, no requirement for universal comparative superiority. |
+| E5 | Known active owner and supported consumer inventory, maintainable paths, compatibility; unknown consumers retained, no forced deletion. |
+| E6 | Exact reviewed scope, reproducible source/build/native evidence, negative controls, rollback and risk disposition. |
+
+Gli obblighi storici restano aperti; sufficienza circoscritta non equivale a superiorità scientifica. Ogni PR verifica impatti su bootstrap, handoff, prompt, OneShell, guida e diario; la costituzione Host è in `contracts/session-chat-a-owner-dod.json`.
+
 | Obiettivo | Stato | Uscita necessaria | Obblighi ereditati |
 | --- | --- | --- | --- |
 | ENGINEERING | OPEN | Preserve qualified behavior and historical obligations; justify active objects, root, owners, documentation and maintenance paths. | F00, F01, F02, F03, F04, F05, F06, K0 |

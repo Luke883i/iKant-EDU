@@ -4,7 +4,8 @@ import {readFileSync,writeFileSync,mkdtempSync,rmSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {spawnSync} from 'node:child_process';
-import {benchmark,calculateGaps,validateAlignment,buildReport,verifyPacket,referenceInventory,liveNext,operationalNext,historicalOperationalNext,changedObjects,verifyConvergenceTrace} from '../scripts/roadmap-alignment.mjs';
+import {createHash} from 'node:crypto';
+import {benchmark,calculateGaps,validateAlignment,buildReport,verifyPacket,referenceInventory,liveNext,operationalNext,historicalOperationalNext,changedObjects,verifyConvergenceTrace,verifyHostConstitution} from '../scripts/roadmap-alignment.mjs';
 const root=new URL('../',import.meta.url),read=p=>readFileSync(new URL(p,root),'utf8');
 const candidate=JSON.parse(read('contracts/canonical-roadmap.json'));
 const packet=JSON.parse(read('contracts/roadmap-reconciliation.json'));
@@ -245,3 +246,77 @@ test('Observed F04 witness is exact, local only, and rejects altered identities'
    const c=structuredClone(candidate);edit(c.roadmap_alignment.convergence.active_route);assert.throws(()=>operationalNext(c),error);
   }
  });
+
+// Enterprise v3: actual selector, never a self-attested product completion.
+// Independent fixture witnesses describe hypothetical trusted readback only.
+const ec=c=>c.roadmap_alignment.convergence.active_route.enterprise;
+const ecRoute=c=>c.roadmap_alignment.convergence.active_route;
+const sortedJSON=x=>JSON.stringify(x,(_,v)=>v&&typeof v==='object'&&!Array.isArray(v)?Object.fromEntries(Object.keys(v).sort().map(k=>[k,v[k]])):v);
+const ecDigest=p=>createHash('sha256').update(sortedJSON(p)).digest('hex');
+function enterpriseFixture(mask=63,verify=false){
+ const c=structuredClone(candidate),e=ec(c),r=ecRoute(c),lookup=new Map(),head='a'.repeat(40),tree='b'.repeat(40),scope_digest=ecDigest(e.profile);
+ const gates=e.profile.obligations.map(x=>x.id);
+ function witness(gate){const receipt_digest=createHash('sha256').update('independent fixture '+gate).digest('hex');const w={gate,head,tree,scope_digest,receipt_digest,positive:'Actual fixture positive oracle',negative:'Actual fixture negative oracle',rollback:'Actual fixture rollback oracle'};lookup.set(receipt_digest,{...w,result:'PASS_SCOPED',scopeAccepted:true,successorQualified:true,positivePassed:true,negativePassed:true,rollbackPassed:true});return w;}
+ e.witnesses=gates.filter((g,i)=>mask&(1<<i)).map(witness);
+ e.verification=verify?witness('VERIFY'):null;
+ r.engineering[0].status=mask===63?'CLOSED_SCOPED':'OPEN';r.engineering[1].status=verify?'CLOSED_SCOPED':'OPEN';
+ e.next_obligation=mask===63?(verify?'OPERATE':'VERIFY'):gates.find((g,i)=>!(mask&(1<<i)));
+ return {c,lookup,resolve:ref=>lookup.get(ref)};
+}
+test('Enterprise: all 64 AND subsets, valid technical candidate, historical gates unchanged',()=>{
+ for(let mask=0;mask<64;mask++){const f=enterpriseFixture(mask);assert.equal(operationalNext(f.c,undefined,f.resolve),mask===63?'VERIFY':'ENGINEERING');}
+ const f=enterpriseFixture(63,true);assert.equal(operationalNext(f.c,undefined,f.resolve),'OPERATE');assert.equal(ecRoute(f.c).engineering[2].status,'BLOCKED_EXTERNAL');assert.equal(f.c.refactor_hypothesis.current_first_open,'K1.REVIEW');assert.equal(ecRoute(f.c).phases[5].status,'OPEN');assert.equal(ecRoute(f.c).phases[6].status,'OPEN');assert.throws(()=>operationalNext(f.c),/EC_UNVERIFIED_WITNESS/);
+});
+test('Enterprise: stale source, altered scope, incomplete or untrusted evidence cannot close',()=>{
+ for(const field of ['head','tree','scope_digest','receipt_digest']){const f=enterpriseFixture();ec(f.c).witnesses[0][field]='0'.repeat(field.endsWith('digest')?64:40);assert.throws(()=>operationalNext(f.c,undefined,f.resolve),/EC_WITNESS_BINDING|EC_UNVERIFIED_WITNESS/);}
+ for(const field of ['scopeAccepted','successorQualified','positivePassed','negativePassed','rollbackPassed']){const f=enterpriseFixture();f.lookup.get(ec(f.c).witnesses[0].receipt_digest)[field]=false;assert.throws(()=>operationalNext(f.c,undefined,f.resolve),/EC_UNVERIFIED_WITNESS/);}
+ const f=enterpriseFixture();assert.throws(()=>operationalNext(f.c,undefined,()=>true),/EC_UNVERIFIED_WITNESS/);ec(f.c).profile.supported.pop();assert.throws(()=>operationalNext(f.c,undefined,f.resolve),/EC_WITNESS_BINDING/);
+ const early=enterpriseFixture(1,true);assert.throws(()=>operationalNext(early.c,undefined,early.resolve),/EC_PREMATURE_VERIFY/);
+ const invalid=structuredClone(candidate);ec(invalid).profile.obligations.pop();assert.throws(()=>operationalNext(invalid),/EC_GATE_SET/);
+});
+test('Enterprise: later PR cannot downgrade or silently narrow approved scope',()=>{
+ const p=fixture(),n=structuredClone(candidate);ecRoute(n).schema='ikant-operational-phase-route/2';delete ecRoute(n).enterprise;assert.throws(()=>verifyPacket(candidate,n,p,identity),/EC_ROUTE_DOWNGRADE/);
+ const narrowed=structuredClone(candidate);ec(narrowed).profile.supported.pop();assert.throws(()=>verifyPacket(candidate,narrowed,p,identity),/EC_SCOPE_CHANGE_REQUIRES_REVIEWED_MIGRATION/);
+});
+const host=JSON.parse(read('contracts/session-chat-a-owner-dod.json')).host_constitution;
+const hostPaths=new Set(host.clauses.flatMap(x=>[...x.owners,...x.tests]));
+test('Host constitution: preserves all findings, invariant meanings, DoDs and actual owner routes without promotion',()=>{
+ assert.equal(verifyHostConstitution(host,hostPaths),true);
+ for(const [edit,error] of [[x=>x.clauses.pop(),'HOST_CLAUSE_SET'],[x=>x.clauses[0].findings.pop(),'HOST_PRIMARY_MAPPING'],[x=>x.clauses[0].owners[0]='src/core.mjs','HOST_OWNER_ORACLE'],[x=>x.clauses[0].negative='','HOST_OWNER_ORACLE'],[x=>x.clauses[0].external='','HOST_OWNER_ORACLE'],[x=>x.clauses[0].invariants.pop(),'HOST_INVARIANT_DOD_COVERAGE'],[x=>x.findings.pop(),'HOST_FINDING_COVERAGE'],[x=>x.findings[2].classification='MACHINE_A_MUTATION','HOST_FINDING_COVERAGE'],[x=>x.findings[6].current_state='PASS_SCOPED','HOST_FINDING_COVERAGE'],[x=>x.original_invariants.pop(),'HOST_HISTORICAL_INVARIANTS'],[x=>x.original_dods.pop(),'HOST_HISTORICAL_DOD'],[x=>x.authority=1,'HOST_CONSTITUTION_SCOPE']]){const n=structuredClone(host);edit(n);assert.throws(()=>verifyHostConstitution(n,hostPaths),new RegExp(error));}
+});
+function ecTraceFixture(){
+ const changes=[{path:'project/PROMPT.md',before:'100644 blob a',after:'100644 blob b'}];
+ const ident={base_head:'a'.repeat(40),previous_packet:'b'.repeat(40),before_next:'ENGINEERING',changes,requireEnterprise:true,verifiedAdvance:false};
+ const impacts=Object.fromEntries(['BOOTSTRAP','HANDOFF','PROMPT','ONESHELL','INSTALL_GUIDE','DIARY'].map(name=>[name,{decision:name==='PROMPT'?'UPDATED':['BOOTSTRAP','HANDOFF'].includes(name)?'REQUALIFIED':'NO_IMPACT',changed_paths:['BOOTSTRAP','HANDOFF','PROMPT'].includes(name)?['project/PROMPT.md']:[],reason:'Independent structural test disposition',consumer_evidence:'Fixture known consumer dependencies',oracles:['test named positive and negative oracle']} ]));
+ const t={schema:'ikant-roadmap-convergence-trace/2',...ident,after_next:'ENGINEERING',decision:'REPLAN',intent:'Keep engineering but replan concrete scope.',before_assessment:'Previous selection missed an observed Host defect.',after_assessment:'Select the Host transaction boundary instead.',next_action:'Reproduce the observed stale journal and completion mismatch.',rollback:'Revert the governance change without touching private state.',falsifiers:[{hypothesis:'Previous sequence is sufficient.',counterexample:'Observed stale pending journal survives turn.',oracle:'independent fixture oracle',status:'REFUTED'}],external:'BLOCKED_EXTERNAL',attestation:'HOST_REPORTED_NOT_INDEPENDENTLY_ATTESTED',enterprise:{profile:ec(candidate).profile.id,destination:ec(candidate).destination,selected_obligation:'E1',next_obligation:ec(candidate).next_obligation,alternative:'Continue the old sequence without a Host gate.',risk:'Host and external actual delivery remain open.',survivors:'Observed Host journal and other unresolved field limits.',stop_or_replan_reason:'Counterexample changes next concrete selection.',stalled:false,blocker:'',affected_acceptance:'OPEN',impacts}};
+ return {t,ident};
+}
+test('Enterprise per-PR: same macro replan, exact surface matrix, no false advance or repeated stall',()=>{
+ const {t,ident}=ecTraceFixture();assert.equal(verifyConvergenceTrace(t,ident,candidate),true);
+ for(const [edit,error] of [[x=>x.schema='ikant-roadmap-convergence-trace/1','EC_TRACE_DOWNGRADE'],[x=>delete x.enterprise.impacts.DIARY,'EC_IMPACT_SET'],[x=>x.enterprise.impacts.PROMPT.changed_paths=[],'EC_IMPACT_PATHS'],[x=>x.enterprise.impacts.PROMPT.decision='NO_IMPACT','EC_FALSE_NO_IMPACT'],[x=>x.enterprise.impacts.HANDOFF.oracles=[],'EC_MISSING_REQUALIFICATION'],[x=>x.enterprise.impacts.DIARY.decision='UPDATED','EC_FALSE_UPDATE'],[x=>x.falsifiers[0].status='NOT_RUN','EC_REPLAN_WITHOUT_COUNTEREXAMPLE'],[x=>x.decision='ADVANCE','EC_FALSE_ADVANCE'],[x=>x.decision='STOP','EC_STOP_WITHOUT_BLOCKER'],[x=>{x.decision='KEEP';x.enterprise.stalled=true;},'EC_NO_PROGRESS']]){const n=structuredClone(t);edit(n);assert.throws(()=>verifyConvergenceTrace(n,ident,candidate),new RegExp(error));}
+ const stopped=structuredClone(t);stopped.decision='STOP';stopped.enterprise.stalled=true;stopped.enterprise.blocker='No new authorized evidence producing action.';assert.equal(verifyConvergenceTrace(stopped,ident,candidate),true);
+ const advance=structuredClone(t);advance.decision='ADVANCE';assert.equal(verifyConvergenceTrace(advance,{...ident,verifiedAdvance:true},candidate),true); // trusted fixture, not actual product progress
+});
+test('Enterprise actual checker physical lesions: negative guards and neutral source restoration',()=>{
+ const dir=mkdtempSync(join(tmpdir(),'ikant-ec-code-'));try{
+ const file=join(dir,'check.mjs'),runner=join(dir,'run.mjs'),source=read('scripts/roadmap-alignment.mjs');
+ const {t,ident}=ecTraceFixture(),badTrace=structuredClone(t);badTrace.enterprise.impacts.PROMPT.decision='NO_IMPACT';
+ const badHost=structuredClone(host);badHost.clauses[0].findings.pop();
+ const fixture=enterpriseFixture();
+ const attacks=[
+ ['EC_FALSE_NO_IMPACT:PROMPT',"if(row.decision==='NO_IMPACT')must(!affected.length,'EC_FALSE_NO_IMPACT:'+name);",'verifyConvergenceTrace('+JSON.stringify(badTrace)+','+JSON.stringify(ident)+','+JSON.stringify(candidate)+')'],
+ ['HOST_PRIMARY_MAPPING',"must(equal(x.findings,HOST_PRIMARY[i]),'HOST_PRIMARY_MAPPING');",'verifyHostConstitution('+JSON.stringify(badHost)+',new Set('+JSON.stringify([...hostPaths])+'))'],
+ ['EC_UNVERIFIED_WITNESS',source.split('\n').find(l=>l.includes("observed.scopeAccepted===true")&&l.includes('EC_UNVERIFIED_WITNESS')).trim(),'operationalNext('+JSON.stringify(fixture.c)+',undefined,()=>null)'],
+ ['EC_ROUTE_DOWNGRADE',"must(candidate.roadmap_alignment?.convergence?.active_route?.schema==='ikant-operational-phase-route/3'&&nextEC,'EC_ROUTE_DOWNGRADE');",null]
+ ];
+ // The first three independent negatives exercise actual functions; for downgrade
+ // the data-level negative above also preserves exact base/candidate packet checks.
+ for(const [expected,anchor,expression] of attacks.filter(x=>x[2])){
+  assert.equal(source.split(anchor).length,2,expected);
+  writeFileSync(runner,'import {verifyHostConstitution,verifyConvergenceTrace,operationalNext} from "./check.mjs";try{'+expression+';process.exitCode=1}catch(e){if(e.message!=='+JSON.stringify(expected)+')process.exitCode=2;}');
+  const run=()=>spawnSync(process.execPath,[runner],{encoding:'utf8',timeout:10000});
+  writeFileSync(file,source);assert.equal(run().status,0,expected);writeFileSync(file,source.replace(anchor,''));assert.equal(run().status,1,expected);writeFileSync(file,source+'\n// neutral equivalent\n');assert.equal(run().status,0,expected);writeFileSync(file,source);assert.equal(run().status,0,expected);
+ }
+ console.log('ENTERPRISE_CHECKER_PHYSICAL 3/3 neutral preserved');
+ }finally{rmSync(dir,{recursive:true,force:true});}
+});

@@ -3,7 +3,7 @@ import * as predictionCore from '../src/core.mjs';
 import {StateVault as PredictionVault} from '../src/store.mjs';
 import {createSessionChatRuntime as createPredictionRuntime} from '../src/session-chat.mjs';
 import {SETUP_FILES,BRAND_PATH,VERIFIER_PATH} from '../scripts/build-session-handoff.mjs';
-import {loadSourceManifest,resolveEngineeringPin} from '../scripts/recurrent-integral-completion.mjs';
+import {loadSourceManifest,resolveEngineeringPin,successorRows} from '../scripts/recurrent-integral-completion.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync,writeFileSync,mkdtempSync,rmSync,existsSync} from 'node:fs';
@@ -49,15 +49,15 @@ const SCC_BASE='06e113ba068b39021960435dd063cc1150c4e32e',SCC_TREE='25f0da4d03c5
 const SCC_SCOPE=["README.md","contracts/documentation-reader-dod.json","docs/MCP_FIRST_DEVELOPER.md","project/INSTALL_SESSION_CHAT.md","project/ONESHELL_PRESENTATION.md","project/PROMPT.md","scripts/adaptive-local-adoption.mjs","scripts/adaptive-recurrent-learning.mjs","scripts/recurrent-integral-completion.mjs","scripts/scc-local-operator.mjs","scripts/sovereign-state-reader.mjs","src/cognitive-backlog.mjs","src/session-chat.mjs","src/store.mjs","test/adaptive-recurrent-learning.test.mjs","test/central-self-handoff-coherence.test.mjs","test/e2e.test.mjs","test/falsify.mjs","test/repository-simplification-contract.test.mjs","test/scc-continuity.test.mjs","test/w1-semantic-links.test.mjs"];
 const SCC3_BASE='57bd056d3edbd133576d9fc321e44aa1f7a8d218',SCC3_TREE='5f38f5ea9cfdfaab41fe612945eb30c5af7ca6c5';
 const SCC3_SCOPE=["contracts/documentation-reader-dod.json","contracts/session-chat-a-owner-dod.json","project/INSTALL_SESSION_CHAT.md","project/ONESHELL_PRESENTATION.md","project/PROMPT.md","scripts/adaptive-local-adoption.mjs","scripts/adaptive-recurrent-learning.mjs","scripts/cognitive-diary-auto-mutants.py","scripts/recurrent-integral-completion.mjs","scripts/verify-session-handoff.py","src/oneshell-visual.mjs","src/session-chat.mjs","test/adaptive-recurrent-learning.test.mjs","test/central-self-handoff-coherence.test.mjs","test/counterfactual-epistemic-revision.test.mjs","test/diary-postturn-mutation.test.mjs","test/diary-single-consent.test.mjs","test/handoff-link-live-contract.test.mjs","test/oneshell-presentation-owner.test.mjs","test/pr3-contract.test.mjs","test/pr3-visual.test.mjs","test/repository-simplification-contract.test.mjs","test/session-handoff.test.mjs","test/session-host-physical.test.mjs","test/w4-guided-reader.test.mjs"];
-function verifyScc3Successor(t,root=ROOT){
+function verifyScc3Successor(t,root=ROOT,activeRows=new Map()){
  const git=(...args)=>engineeringGitAt(root,...args);
  assert.equal(git('rev-parse',SCC3_BASE+'^{tree}'),SCC3_TREE);git('merge-base','--is-ancestor',SCC3_BASE,'HEAD');
  assert.deepEqual(Object.keys(t).sort(),['authority','external_release','files','schema','source_base_sha','source_base_tree'].sort());
  assert.equal(t.schema,'ikant-scc3-source-transition/1');assert.equal(t.source_base_sha,SCC3_BASE);assert.equal(t.source_base_tree,SCC3_TREE);assert.equal(t.authority,0);assert.equal(t.external_release,'BLOCKED_EXTERNAL');
- const before=engineeringTree(SCC3_BASE,root),after=engineeringTree('HEAD',root);
+ const before=engineeringTree(SCC3_BASE,root),after=engineeringTree('65f5a78339b981127a8f83354e796a147ca57e40',root);
  const delta=[...new Set([...before.keys(),...after.keys()])].filter(p=>JSON.stringify(before.get(p))!==JSON.stringify(after.get(p))&&!ENGINEERING_GENERATED.includes(p)).sort();
  assert.deepEqual(delta,[...SCC3_SCOPE,MANIFEST].sort(),'SCC3_SCOPE_DRIFT');assert.deepEqual(t.files.map(r=>r.path),SCC3_SCOPE,'SCC3_DECLARATION_SCOPE');
- for(const row of t.files){assert.deepEqual(row,{path:row.path,before:before.get(row.path)??null,after:after.get(row.path)},'SCC3_PIN:'+row.path);assert.equal(row.after.mode,'100644');assert.equal(gitBlob(readFileSync(join(root,row.path))),row.after.sha,'SCC3_WORKTREE:'+row.path);}
+ for(const row of t.files){assert.deepEqual(row,{path:row.path,before:before.get(row.path)??null,after:after.get(row.path)},'SCC3_PIN:'+row.path);assert.equal(row.after.mode,'100644');assert.equal(gitBlob(readFileSync(join(root,row.path))),activeRows.get(row.path)?.after?.sha??row.after.sha,'SCC3_WORKTREE:'+row.path);}
  return new Map(t.files.map(row=>[row.path,row]));
 }
 function verifySccSuccessor(t,root=ROOT,scc3Rows=new Map()){
@@ -84,8 +84,10 @@ function verifyOneshellSuccessor(t,root=ROOT,sccRows=new Map()){
 }
 function verifyEngineering(c=load(),root=ROOT){
  const git=(...args)=>engineeringGitAt(root,...args);
- const {engineering_source_transition:t,oneshell_source_transition:os2,scc_source_transition:scc,scc3_source_transition:scc3,...history}=c;
- const scc3Rows=verifyScc3Successor(scc3,root),sccRows=verifySccSuccessor(scc,root,scc3Rows),os2Rows=verifyOneshellSuccessor(os2,root,new Map([...sccRows,...scc3Rows]));
+ const {engineering_source_transition:t,oneshell_source_transition:os2,scc_source_transition:scc,scc3_source_transition:scc3,successor_transitions:successors,...history}=c;
+ const activeRows=successorRows(c,root);
+ const scc3Rows=verifyScc3Successor(scc3,root,activeRows),sccRows=verifySccSuccessor(scc,root,new Map([...scc3Rows,...activeRows])),os2Rows=verifyOneshellSuccessor(os2,root,new Map([...sccRows,...scc3Rows,...activeRows]));
+ for(const [path,row] of activeRows){if(row.after)assert.equal(gitBlob(readFileSync(join(root,path))),row.after.sha,'SUCCESSOR_WORKTREE:'+path);else assert.ok(!existsSync(join(root,path)),'SUCCESSOR_RETIRED_PATH:'+path);}
  assert.equal(git('rev-parse',ENGINEERING_BASE+'^{tree}'),ENGINEERING_TREE);
  git('merge-base','--is-ancestor',ENGINEERING_BASE,'HEAD');
  const prior=git('show',ENGINEERING_BASE+':'+MANIFEST);
@@ -103,7 +105,7 @@ function verifyEngineering(c=load(),root=ROOT){
   assert.deepEqual(row,{path:row.path,before:old,after:next},'ENGINEERING_PIN:'+row.path);
   assert.notDeepEqual(old,next);
   const p=join(root,row.path);
-  if(next){assert.equal(next.mode,'100644');assert.equal(gitBlob(readFileSync(p)),scc3Rows.get(row.path)?.after.sha??sccRows.get(row.path)?.after.sha??os2Rows.get(row.path)?.after.sha??next.sha,'ENGINEERING_WORKTREE:'+row.path);}
+  if(next){assert.equal(next.mode,'100644');assert.equal(gitBlob(readFileSync(p)),activeRows.get(row.path)?.after?.sha??scc3Rows.get(row.path)?.after.sha??sccRows.get(row.path)?.after.sha??os2Rows.get(row.path)?.after.sha??next.sha,'ENGINEERING_WORKTREE:'+row.path);}
   else assert.ok(!existsSync(p),'ENGINEERING_RETIRED_PATH:'+row.path);
   out.set(row.path,row);
  }
@@ -124,8 +126,9 @@ function verifyEngineering(c=load(),root=ROOT){
  return out;
 }
 const engineeringRows=verifyEngineering();
-const scc3Rows=verifyScc3Successor(load().scc3_source_transition),sccRows=verifySccSuccessor(load().scc_source_transition,ROOT,scc3Rows),os2Rows=verifyOneshellSuccessor(load().oneshell_source_transition,ROOT,new Map([...sccRows,...scc3Rows]));
-const resolveEngineering=(path,previous)=>{const row=engineeringRows.get(path),active=row&&row.before?.sha===previous?row.after?.sha??null:previous;const next=os2Rows.get(path);const middle=next&&next.before.sha===active?next.after.sha:active;const scc=sccRows.get(path);const nextScc=scc&&scc.before?.sha===middle?scc.after.sha:middle;const latest=scc3Rows.get(path);return latest&&latest.before?.sha===nextScc?latest.after.sha:nextScc;};
+const activeSuccessors=load().successor_transitions,activeRows=successorRows(load());
+const scc3Rows=verifyScc3Successor(load().scc3_source_transition,ROOT,activeRows),sccRows=verifySccSuccessor(load().scc_source_transition,ROOT,new Map([...scc3Rows,...activeRows])),os2Rows=verifyOneshellSuccessor(load().oneshell_source_transition,ROOT,new Map([...sccRows,...scc3Rows,...activeRows]));
+const resolveEngineering=(path,previous)=>{const row=engineeringRows.get(path),active=row&&row.before?.sha===previous?row.after?.sha??null:previous;const next=os2Rows.get(path);const middle=next&&next.before.sha===active?next.after.sha:active;const scc=sccRows.get(path);const nextScc=scc&&scc.before?.sha===middle?scc.after.sha:middle;const latest=scc3Rows.get(path);let current=latest&&latest.before?.sha===nextScc?latest.after.sha:nextScc;for(const t of activeSuccessors){const r=t.files.find(x=>x.path===path);if(r&&r.before?.sha===current)current=r.after?.sha??null;}return current;};
 const archived=['P0_ONESHELL_FIELD_GATE.md','PR15_ONESHELL_VOICE_V2.md','R12_CORA_COGNITIVE_CONTRACT.md','V4_CORA_CONVERGENCE.md','V4_CORA_DOD_EXECUTION.md'];
 const business={
  'k2-lineage-check.mjs':'source-provenance-check.mjs',
@@ -1925,7 +1928,7 @@ test('Developer root map covers the actual Git root and rejects missing or retir
 
 test('Engineering source projection restores exact historical data and rejects physical descriptor drift',()=>withIsolatedEngineeringWorktree(root=>{
  const p=join(root,MANIFEST),raw=readFileSync(p),compact=JSON.parse(raw);
- const {engineering_source_transition:successor,oneshell_source_transition:os2,scc_source_transition:scc,scc3_source_transition:scc3,...history}=loadSourceManifest(root);
+ const {engineering_source_transition:successor,oneshell_source_transition:os2,scc_source_transition:scc,scc3_source_transition:scc3,successor_transitions:successors,...history}=loadSourceManifest(root);
  assert.deepEqual(history,JSON.parse(engineeringGit('show',ENGINEERING_BASE+':'+MANIFEST)));
  for(const change of [x=>x.history.commit='0'.repeat(40),x=>x.history.tree='0'.repeat(40),x=>x.history.blob='0'.repeat(40),x=>x.engineering_source_transition.authority=1,x=>x.objects=[],x=>x.oneshell_source_transition.authority=1,x=>x.scc_source_transition.authority=1,x=>x.scc3_source_transition.authority=1]){
   const bad=structuredClone(compact);change(bad);
@@ -2238,5 +2241,14 @@ test('SCC3 exact source successor preserves historical presentation and rejects 
  assert.equal(resolveEngineeringPin(m,path,row.before.sha,root),row.after.sha);
  for(const edit of [x=>x.scc3_source_transition.files.pop(),x=>x.scc3_source_transition.files[0].after.sha='0'.repeat(40),x=>x.scc3_source_transition.authority=1]){const bad=structuredClone(m);edit(bad);assert.throws(()=>verifyEngineering(bad,root));}
  try{writeFileSync(target,Buffer.concat([bytes,Buffer.from('\n// physical drift\n')]));assert.throws(()=>verifyEngineering(loadSourceManifest(root),root),/SCC3_WORKTREE:src\/oneshell-visual.mjs/);}finally{writeFileSync(target,bytes);}
+ assert.equal(verifyEngineering(loadSourceManifest(root),root).size,ENGINEERING_SCOPE.length);
+}));
+
+test('Enterprise successor retains exact SCC3 history and rejects forged successor or physical byte drift',()=>withIsolatedEngineeringWorktree(root=>{
+ const m=loadSourceManifest(root),steps=m.successor_transitions,step=steps.at(-1),path='scripts/roadmap-alignment.mjs',target=join(root,path),bytes=readFileSync(target),row=step.files.find(r=>r.path===path);
+ assert.equal(steps[0].source_base_sha,'65f5a78339b981127a8f83354e796a147ca57e40');
+ assert.equal(resolveEngineeringPin(m,path,row.before.sha,root),row.after.sha);
+ for(const edit of [x=>x.scc3_source_transition.files[0].after.sha='0'.repeat(40),x=>x.successor_transitions[0].files.pop(),x=>x.successor_transitions[0].files[0].after.sha='0'.repeat(40),x=>x.successor_transitions[0].authority=1]){const bad=structuredClone(m);edit(bad);assert.throws(()=>verifyEngineering(bad,root));}
+ try{writeFileSync(target,Buffer.concat([bytes,Buffer.from('\n// physical successor drift\n')]));assert.throws(()=>verifyEngineering(loadSourceManifest(root),root),/SUCCESSOR_WORKTREE:scripts\/roadmap-alignment.mjs/);}finally{writeFileSync(target,bytes);}
  assert.equal(verifyEngineering(loadSourceManifest(root),root).size,ENGINEERING_SCOPE.length);
 }));

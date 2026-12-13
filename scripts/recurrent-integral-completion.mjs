@@ -39,9 +39,33 @@ const SOURCE_HISTORY=Object.freeze({commit:'1ece6d3147c53e83e62b5e3df3d4cb603597
 const OS2_BASE='ab65929a5e55113ba5f3988501797da2c56f5ee1',OS2_TREE='a9238f23fd7406dc3de50c2293b5a221898d21e2',OS2_MANIFEST='4d0b6cdaf6fdb36b1205d5e55c3cfef1125cd6b2';
 const SCC_BASE='06e113ba068b39021960435dd063cc1150c4e32e',SCC_TREE='25f0da4d03c5f0274ac7fca33988f1cdd909b5ec',SCC_MANIFEST='fda78cb2630c75bec5c44a7fe3c00d438ddaf070';
 const SCC3_BASE='57bd056d3edbd133576d9fc321e44aa1f7a8d218',SCC3_TREE='5f38f5ea9cfdfaab41fe612945eb30c5af7ca6c5',SCC3_MANIFEST='92cd006b1916e027794cf8a13cbbaeef0840dd54';
+const SCC3_END='65f5a78339b981127a8f83354e796a147ca57e40',SCC3_END_TREE='44eeef6b4eb31afe7106d56689c86b6e662d2f80',SCC3_END_MANIFEST='a653b4ab269ff97311a6852cd707002bb86d1d3b';
+// Append-only source successors. Each new reviewed PR binds the exact delta
+// from its authentic base; old epochs are checked at their historical ends.
+// This is an integrity ledger, not proof of permission, behavior or review.
+export function successorRows(manifest,root=ROOT){
+ const steps=manifest.successor_transitions;
+ must(Array.isArray(steps)&&steps.length>0&&steps[0].source_base_sha===SCC3_END&&steps[0].source_base_tree===SCC3_END_TREE,'SUCCESSOR_CHAIN');
+ const at=(...args)=>execFileSync('git',['--no-replace-objects',...args],{cwd:root,encoding:'utf8',maxBuffer:2**24}).trimEnd();
+ const tree=ref=>Object.fromEntries(at('ls-tree','-r','-z',ref).split('\0').filter(Boolean).map(row=>{const i=row.indexOf('\t'),[mode,type,sha]=row.slice(0,i).split(' ');must(type==='blob','SUCCESSOR_OBJECT');return [row.slice(i+1),{mode,sha}];}));
+ const excluded=new Set([SOURCE_MANIFEST,'contracts/roadmap-reconciliation.json','contracts/architecture-census-receipt.json']);
+ const seen=new Set(),latest=new Map();
+ for(const [i,t] of steps.entries()){
+  const base=t.source_base_sha,end=steps[i+1]?.source_base_sha??'HEAD';
+  must(same(keys(t),['authority','external_release','files','schema','source_base_sha','source_base_tree'])&&t.schema==='ikant-source-successor/1'&&t.authority===0&&t.external_release==='BLOCKED_EXTERNAL'&&/^[a-f0-9]{40}$/.test(base??'')&&!seen.has(base),'SUCCESSOR_SCHEMA');seen.add(base);
+  must(at('rev-parse',base+'^{tree}')===t.source_base_tree&&spawnSync('git',['--no-replace-objects','merge-base','--is-ancestor',base,end],{cwd:root}).status===0,'SUCCESSOR_BASE');
+  const prior=JSON.parse(at('show',base+':'+SOURCE_MANIFEST));
+  if(i===0)must(at('rev-parse',base+':'+SOURCE_MANIFEST)===SCC3_END_MANIFEST&&same(prior.scc3_source_transition,manifest.scc3_source_transition),'SUCCESSOR_SCC3_HISTORY');
+  else must(same(prior.successor_transitions,steps.slice(0,i)),'SUCCESSOR_HISTORY');
+  const before=tree(base),after=tree(end),delta=[...new Set([...Object.keys(before),...Object.keys(after)])].filter(p=>!excluded.has(p)&&!same(before[p],after[p])).sort();
+  must(Array.isArray(t.files)&&same(t.files.map(x=>x.path),delta),'SUCCESSOR_SCOPE');
+  for(const row of t.files){must(same(row,{path:row.path,before:before[row.path]??null,after:after[row.path]??null}),'SUCCESSOR_PIN:'+row.path);latest.set(row.path,row);}
+ }
+ return latest;
+}
 export function loadSourceManifest(root=ROOT){
  const compact=JSON.parse(readFileSync(join(root,SOURCE_MANIFEST)));
- must(compact?.schema==='ikant-source-manifest-projection/6'&&same(keys(compact),['engineering_source_transition','history','oneshell_source_transition','scc3_source_transition','scc_source_transition','schema'])&&same(compact.history,SOURCE_HISTORY),'SOURCE_PROJECTION');
+ must(compact?.schema==='ikant-source-manifest-projection/7'&&same(keys(compact),['engineering_source_transition','history','oneshell_source_transition','scc3_source_transition','scc_source_transition','schema','successor_transitions'])&&same(compact.history,SOURCE_HISTORY),'SOURCE_PROJECTION');
  const at=(...args)=>execFileSync('git',['--no-replace-objects',...args],{cwd:root,maxBuffer:2**24});
  must(at('rev-parse',SOURCE_HISTORY.commit+'^{tree}').toString().trim()===SOURCE_HISTORY.tree,'SOURCE_HISTORY_TREE');
  must(spawnSync('git',['--no-replace-objects','merge-base','--is-ancestor',SOURCE_HISTORY.commit,'HEAD'],{cwd:root}).status===0,'SOURCE_HISTORY_ANCESTRY');
@@ -64,7 +88,9 @@ export function loadSourceManifest(root=ROOT){
  const priorScc3=at('show',SCC3_BASE+':'+SOURCE_MANIFEST),old=JSON.parse(priorScc3);
  must(blob(priorScc3)===SCC3_MANIFEST&&same(old.scc_source_transition,scc)&&same(old.oneshell_source_transition,os2)&&same(old.engineering_source_transition,compact.engineering_source_transition),'SOURCE_PROJECTION_SCC3_HISTORY');
  must(scc3?.schema==='ikant-scc3-source-transition/1'&&scc3.source_base_sha===SCC3_BASE&&scc3.source_base_tree===SCC3_TREE&&scc3.authority===0&&scc3.external_release==='BLOCKED_EXTERNAL'&&Array.isArray(scc3.files)&&new Set(scc3.files.map(r=>r.path)).size===scc3.files.length,'SOURCE_PROJECTION_SCC3_TRANSITION');
- return {...history,engineering_source_transition:compact.engineering_source_transition,oneshell_source_transition:os2,scc_source_transition:scc,scc3_source_transition:scc3};
+ const resolved={...history,engineering_source_transition:compact.engineering_source_transition,oneshell_source_transition:os2,scc_source_transition:scc,scc3_source_transition:scc3,successor_transitions:compact.successor_transitions};
+ successorRows(resolved,root);
+ return resolved;
 }
 
 // Preserve each caller's independently derived historical pin. Only an exact
@@ -88,6 +114,7 @@ export function resolveEngineeringPin(manifest,path,previous,root=ROOT){
  const latest=manifest.scc3_source_transition?.files.filter(r=>r.path===path)??[];
  must(latest.length<=1,'ENGINEERING_PIN_DUPLICATE');
  if(latest.length&&latest[0].before?.sha===active){const r=latest[0];must(at('rev-parse',SCC3_BASE+':'+path)===active,'ENGINEERING_PIN_PREDECESSOR');must(r.after?.mode==='100644','ENGINEERING_PIN_SUCCESSOR');active=r.after.sha;advanced=true;}
+ for(const t of manifest.successor_transitions??[]){const matches=t.files.filter(r=>r.path===path);must(matches.length<=1,'ENGINEERING_PIN_DUPLICATE');const r=matches[0];if(r&&r.before?.sha===active){must(at('rev-parse',t.source_base_sha+':'+path)===active&&r.after?.mode==='100644','ENGINEERING_PIN_SUCCESSOR');active=r.after.sha;advanced=true;}}
  if(advanced)must(at('rev-parse','HEAD:'+path)===active&&blob(readFileSync(join(root,path)))===active,'ENGINEERING_PIN_SUCCESSOR');
  return active;
 }

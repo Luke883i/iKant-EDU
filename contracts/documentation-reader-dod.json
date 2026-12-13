@@ -548,7 +548,7 @@
     ],
     "bindings": {
       "README.md": "4f2d86998c21cbe66d6016da63a97157b6c94af9",
-      "AGENTS.md": "20efa910d7aa11e2ea3b2686bc262f73e8d3c248",
+      "AGENTS.md": "bc15a165b2912450ee359ff34c7c131675e1f5f8",
       "docs/COGNITIVE_RESPONSIBILITIES.md": "23ec693525aaccbf9236403291153299252a0681",
       "docs/MCP_FIRST_DEVELOPER.md": "5d43707d6cd1bc1b2331bf9d1dee78d23b550aa6",
       "contracts/adaptive-convergence-qualification.json": "65f536717305a8746cc56e3d4c465fc92badf890",
@@ -577,7 +577,7 @@
       "test/pr3-session-chat.test.mjs": "945a83a39531c519eef1785382b5685c21f2c3d3",
       "test/session-transaction-recovery.test.mjs": "82420fe2325158d3e8015ee6751810b281588009",
       "test/session-host-ingress.test.mjs": "9b26f959c22a039ebfa8f0acdfc3fbca2e26d084",
-      "docs/ROADMAP.md": "5d43a62b81d37e710ad563e70808bb2166f562a2",
+      "docs/ROADMAP.md": "cc8559a7e1d61c59afddd7aa577c618a8eb99f9a",
       "project/ONESHELL_PRESENTATION.md": "c32651054c8f02a57c91f2d7d96fc2e3aadd4380",
       "project/INSTALL_SESSION_CHAT.md": "e21c26075f1709c96238db8614797654f0dcf6e1"
     },
