@@ -4,11 +4,11 @@
   "benchmark_blob": "1b5c2be77c3924051cc53a9dca250d177874737e",
   "candidate_blob": "1b5c2be77c3924051cc53a9dca250d177874737e",
   "source_status": "SESSION_PROPOSAL_REPORTED",
-  "origin": "CORA Project SCC.3 field repair and bounded local qualification; no remote writes",
+  "origin": "CORA Project SCC.3a FIELD acceptance: reproduce and repair exact PR139 CI failure without broadening SCC authority",
   "authority": "PROPOSAL_ONLY_NO_APPROVAL",
   "relay": "REQUIRED_NOT_ATTESTED",
-  "selected": "SCC.3",
-  "next_action": "Qualify exact candidate and independent Host startup; keep unqualified SCC cross-device recovery blocked.",
+  "selected": "SCC.3a",
+  "next_action": "Verify corrected PR139 voting CI and independent actual Host startup; keep isolated SCC restore blocked pending acceptance.",
   "session": {
     "global": [],
     "reticulum": [],
@@ -563,6 +563,11 @@
         "after": "100644 blob b50ab4afe71595a7e6f3f7420417bdf02da3f2da"
       },
       {
+        "path": "scripts/cognitive-diary-auto-mutants.py",
+        "before": "100644 blob 1bcee37f9f7cbacfcf9184f2c71de66cfc3f8274",
+        "after": "100644 blob f2accd10aa7645bb61bf933b969fdf7000b46ca3"
+      },
+      {
         "path": "scripts/recurrent-integral-completion.mjs",
         "before": "100644 blob 11021fa92459346fd1f44c04ea3fb0c67a9a4cc9",
         "after": "100644 blob ddaffd29dfdf7e2e8cf6908f7de6f893ec346c8e"
@@ -650,10 +655,10 @@
     ],
     "after_next": "ENGINEERING",
     "decision": "KEEP",
-    "intent": "Correct verified field bootstrap and human presentation without widening SCC authority.",
-    "before_assessment": "Field log shows verified ZIP but no interactive runner, absent diary operator permission, hidden branding and Atlas delivery.",
-    "after_assessment": "Actual baseline pipe relay works with explicit opt-out; candidate adds scoped non-turn decline and corrected projection. External Host remains untested.",
-    "next_action": "Qualify exact candidate and independent Host startup; keep unqualified SCC cross-device recovery blocked.",
+    "intent": "Repair the reproduced V4 physical falsifier anchor for scoped diary opt-out, preserving runtime, consent and SCC authority.",
+    "before_assessment": "Both PR and push Product Integrity workflows failed at V4 diary post-turn physical falsifiers; local exact PR139 reproduces INVALID_MUTATION disable_post_turn anchor count 0.",
+    "after_assessment": "Rebound disable_post_turn to the current complete opt-out guard. Native V4 baseline passes, all 13 mutants killed, R15 10/10; actual Host and corrected voting CI remain unverified.",
+    "next_action": "Verify corrected PR139 voting CI and independent actual Host startup; keep isolated SCC restore blocked pending acceptance.",
     "rollback": "Discard isolated candidate; preserve current state, no replay of accepted request or older SCC writer.",
     "falsifiers": [
       {
@@ -672,6 +677,12 @@
         "hypothesis": "Offline capsule establishes exclusive writer authority",
         "counterexample": "PR138 copied-authority fork",
         "oracle": "Native SCC test, no new authority",
+        "status": "REFUTED"
+      },
+      {
+        "hypothesis": "PR139 V4 mutation campaign remains executable after scoped opt-out",
+        "counterexample": "Exact CI command returns INVALID_MUTATION disable_post_turn anchor count 0 before correction",
+        "oracle": "python3 scripts/cognitive-diary-auto-mutants.py before and after; 13/13 killed, positive baseline PASS",
         "status": "REFUTED"
       }
     ],
