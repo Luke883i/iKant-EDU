@@ -2296,6 +2296,169 @@
           }
         }
       ]
+    },
+    {
+      "schema": "ikant-source-successor/1",
+      "source_base_sha": "020f52d67f3e4355443659d105ab4176d3806de6",
+      "source_base_tree": "006a0fbdb0a35ae2b36b066042725a6599f36dea",
+      "authority": 0,
+      "external_release": "BLOCKED_EXTERNAL",
+      "files": [
+        {
+          "path": "contracts/documentation-reader-dod.json",
+          "before": {
+            "mode": "100644",
+            "sha": "bc29139659bbac31e3d6ad2077a83b7df099feed"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "9cc69d4e8f2bdf3f65ec0fb22c513cb28891fed6"
+          }
+        },
+        {
+          "path": "contracts/knowledge-triangle.json",
+          "before": {
+            "mode": "100644",
+            "sha": "d65e554f711f30d43211ba1b6201ad4efcaee3e8"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "31ebad36a9103d8c8b8e2f4d498b13d62838b127"
+          }
+        },
+        {
+          "path": "project/INSTALL_SESSION_CHAT.md",
+          "before": {
+            "mode": "100644",
+            "sha": "e339baab1cd228d51720482476e17120486c65f6"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "2e7b1fdf944a27e06ce9481e6ce5b82c98d3f8a7"
+          }
+        },
+        {
+          "path": "scripts/adaptive-local-adoption.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "8b3e97a25b3de7be7d9d23a6340fcb5d65483b59"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "9ca419d9e9f50f64eab02c18dfb6ddfa21807e50"
+          }
+        },
+        {
+          "path": "scripts/adaptive-recurrent-learning.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "5416f48fb7f039df744224ee261f985e1f71bb30"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "7dad47ae20bde753f229468413f7bc3508a1d61e"
+          }
+        },
+        {
+          "path": "scripts/decision-control-contract-check.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "9c0dacd95c652e9f21225c552fae210eacd00358"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "2429a199af20f892b3971a5b0da00072ed9d15de"
+          }
+        },
+        {
+          "path": "scripts/recurrent-integral-completion.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "693bf98b6557ad53964aadb898fe9a85e1ba2b60"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "5779b45271dc7d16b800cff285a1e3d13e0780a4"
+          }
+        },
+        {
+          "path": "src/cognitive-backlog.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "5e037f65ba444dcc764063ddf90a3d8f78d093c7"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "c2b8bcb78e0f699b619122adb562d265ff767335"
+          }
+        },
+        {
+          "path": "src/core.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "9c36652c24e30b373039dba74a9dc36714de30e6"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "110ef3d579c5f243487fe927fb9e77b56954cde6"
+          }
+        },
+        {
+          "path": "src/session-chat.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "c9db98b8ded3ad097d279280838e7c39804d328d"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "836e180785b80b03087b935c3fb3f05b79da8c22"
+          }
+        },
+        {
+          "path": "test/adaptive-recurrent-learning.test.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "6cdade0223817bcd8759f9571e68d0df368a08dc"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "f2c9232e58a8059c3ec01f3af3dde5db9092d8aa"
+          }
+        },
+        {
+          "path": "test/decision-control-contract.test.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "aa8fa5bd70f61e0b6d4500fb03179f29b4daa0f5"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "6cb738f3fdfc549089c97884aa09fee766721a60"
+          }
+        },
+        {
+          "path": "test/f05-longitudinal-lab.test.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "bdd9694f8a9fc249aa5e1000f7952ce461e4bb2b"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "53eb0dbbf753daee4fa1c196cc8d620620bfa683"
+          }
+        },
+        {
+          "path": "test/k2-session-handoff.test.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "cfa13496e5d711197bb0bf4b0b6cc3d7b83ad432"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "ee97da26d0c5b948d6c4b92760708421f506854a"
+          }
+        }
+      ]
     }
   ]
 }

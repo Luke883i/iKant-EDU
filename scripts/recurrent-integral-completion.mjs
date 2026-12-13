@@ -136,7 +136,7 @@ function activeCompletionPin(path,value){
  if(newest){must(self.source_base_sha==='e615f0f276755a0283d3a08364c299d88697d945'&&self.external_release==='BLOCKED_EXTERNAL'&&newest.previous_active_blob_sha===active&&git('rev-parse',self.source_base_sha+':'+path)===active,'EXPERIMENTAL_SELF_SUCCESSOR_'+path);active=newest.allowed_blob_sha;}
  const method=manifest.method_effect_source_transitions;const effect=method?.files.find(x=>x.path===path);
  if(effect){must(method.source_base_sha==='a4220342d9d841fa7c08e45fa7521c7a49772e0d'&&method.external_release==='BLOCKED_EXTERNAL'&&effect.previous_active_blob_sha===active&&git('rev-parse',method.source_base_sha+':'+path)===active,'METHOD_SUCCESSOR_'+path);active=effect.allowed_blob_sha;}
- return active;
+ return resolveEngineeringPin(manifest,path,active);
 }
 export const protocolDigest=p=>sha(JSON.stringify(stable(p)));
 export function verifyCompletionContract(c=loadCompletion()){
