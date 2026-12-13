@@ -577,9 +577,9 @@
       "test/pr3-session-chat.test.mjs": "945a83a39531c519eef1785382b5685c21f2c3d3",
       "test/session-transaction-recovery.test.mjs": "66f543568b532a520b94f0b3ec34be52a67d253c",
       "test/session-host-ingress.test.mjs": "9b26f959c22a039ebfa8f0acdfc3fbca2e26d084",
-      "docs/ROADMAP.md": "cc8559a7e1d61c59afddd7aa577c618a8eb99f9a",
+      "docs/ROADMAP.md": "5c08421ed112a6c95cf98e649fd18deab2990768",
       "project/ONESHELL_PRESENTATION.md": "c32651054c8f02a57c91f2d7d96fc2e3aadd4380",
-      "project/INSTALL_SESSION_CHAT.md": "605db492790a17234d1b1a558e97fdd40a6da4ab"
+      "project/INSTALL_SESSION_CHAT.md": "94a165b7c6bf0abc576469f965ca5d1c58db000c"
     },
     "source_snapshot": {
       "head": "4874dd61597d1ca70e28f6b622dbb7b1f1f2c355",
