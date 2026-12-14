@@ -716,7 +716,7 @@
       {
         "path": "contracts/repository-simplification-decisions.json",
         "before": "100644 blob f02d57748d00f112fecc64bf4ee7d3889512a917",
-        "after": "100644 blob 0c7bcc7fa6219e0701916932456d8ad63445ff0c"
+        "after": "100644 blob d654429841c3b5abaa95fc7f8189d8c4489b61ed"
       },
       {
         "path": "docs/MCP_FIRST_DEVELOPER.md",
@@ -759,6 +759,11 @@
         "after": "100644 blob 16f677bfdfdb9c081d10563c64160b26a68f2c49"
       },
       {
+        "path": "test/diary-postturn-mutation.test.mjs",
+        "before": "100644 blob f8159b641487a5d475d5efd3e277c0faab1bb303",
+        "after": "100644 blob b6ad9b72b7cc41eab6990c1649c04a68a8a302c2"
+      },
+      {
         "path": "test/diary-single-consent.test.mjs",
         "before": "100644 blob 01b927d11cb7dd7b64da88bb365d7f9e505aa280",
         "after": "100644 blob 6af83b96cc7b24bea7bf3c392bfa0bc3a65cdb85"
@@ -799,7 +804,7 @@
     "decision": "REPLAN",
     "intent": "Fix F01/F03 on current external-lock ingress; retain qualified core and historical authority limits.",
     "before_assessment": "Current H4-H6 priority omits H1 although profile-stripping and wrong runtime SHA-256 admit a turn on post-PR146 baseline.",
-    "after_assessment": "The reconstructed source candidate rejects the target counterexamples in all three CLI routes; focused native source-copy lesions and a neutral control pass. Authentic tree and explicit checkpoint successor are materialized, not yet verified by native CI. Census receipt needs authenticated diagnostics. Native roadmap alignment, delivery and recurrent-integral workflows passed on the first candidate; complete anatomy failed on the new fixture path. README and developer guide are recalculated from authentic ancestor tree 8f244c1b6e678663f487587032a4acd642d51bfd; re-run native census and exact final-HEAD voting CI.",
+    "after_assessment": "The reconstructed source candidate rejects the target counterexamples in all three CLI routes; focused native source-copy lesions and a neutral control pass. Authentic tree and explicit checkpoint successor are materialized, not yet verified by native CI. Census receipt needs authenticated diagnostics. Native roadmap alignment, delivery and recurrent-integral workflows passed on the first candidate; complete anatomy failed on the new fixture path. README and developer guide are recalculated from authentic ancestor tree 8f244c1b6e678663f487587032a4acd642d51bfd; re-run native census and exact final-HEAD voting CI. Exact-HEAD native runner identified a stale diary mutation harness perimeter; migrate the copied fixture/setup and require positive controls before lesions. Preserve all original lesion anchors and semantic oracles. Requalify census and full native suite.",
     "next_action": "Run existing native CI and exact predecessor migration; regenerate the measured census from the exact candidate and verify received package; retain E2:H1-H6 and K1.REVIEW.",
     "rollback": "Revert candidate source/packet commits on the isolated branch or discard it; recover prior verified package without replaying uncertain effects or restoring revoked state.",
     "falsifiers": [
@@ -837,6 +842,12 @@
         "hypothesis": "Adding a shared native fixture leaves the previous complete repository anatomy applicable.",
         "counterexample": "Native Memory Ranking and Functional Access reject the 521-path snapshot against the 522-path candidate.",
         "oracle": "Engineering measured anatomy covers the complete pinned tree and distribution boundaries; runs 49258774926 and 49258774993.",
+        "status": "REFUTED"
+      },
+      {
+        "hypothesis": "The existing diary mutation harness remains executable after migrating the native diary suites to current OS2 fixture locks.",
+        "counterexample": "Exact HEAD 38ebef895ef5fd55ddb030a057c6ed217030f8d7 native push run 49259878999 failed the expected target oracle for the attachment digest lesion; the isolated harness omitted both the fixture module and current setup files.",
+        "oracle": "test/diary-postturn-mutation.test.mjs; unmutated positive controls for each selected suite and seven existing physical lesions; exit 1 plus the original target-specific expected diagnostic.",
         "status": "REFUTED"
       }
     ],

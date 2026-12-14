@@ -2961,6 +2961,17 @@
           }
         },
         {
+          "path": "test/diary-postturn-mutation.test.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "f8159b641487a5d475d5efd3e277c0faab1bb303"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "b6ad9b72b7cc41eab6990c1649c04a68a8a302c2"
+          }
+        },
+        {
           "path": "test/diary-single-consent.test.mjs",
           "before": {
             "mode": "100644",
