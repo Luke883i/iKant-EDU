@@ -2840,6 +2840,17 @@
       "external_release": "BLOCKED_EXTERNAL",
       "files": [
         {
+          "path": "README.md",
+          "before": {
+            "mode": "100644",
+            "sha": "1c29b0a6f33cc52a64001f935ea8291d70ef9152"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "76d8374d1db741a6e111c888948f853161195814"
+          }
+        },
+        {
           "path": "contracts/canonical-roadmap.json",
           "before": {
             "mode": "100644",
@@ -2858,7 +2869,18 @@
           },
           "after": {
             "mode": "100644",
-            "sha": "860800dd9ac294079a32b066d8569a81b923ee90"
+            "sha": "d686ebc8e83624d01252f482dedae5cb2d60d259"
+          }
+        },
+        {
+          "path": "docs/MCP_FIRST_DEVELOPER.md",
+          "before": {
+            "mode": "100644",
+            "sha": "7f786ff614e9c1090e88739b1c18cd733ce502bd"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "679139d41e089372c394dc1232886b164af204d3"
           }
         },
         {

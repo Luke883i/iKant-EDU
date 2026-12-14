@@ -699,6 +699,11 @@
     "before_next": "ENGINEERING",
     "changes": [
       {
+        "path": "README.md",
+        "before": "100644 blob 1c29b0a6f33cc52a64001f935ea8291d70ef9152",
+        "after": "100644 blob 76d8374d1db741a6e111c888948f853161195814"
+      },
+      {
         "path": "contracts/canonical-roadmap.json",
         "before": "100644 blob 7a7e34084843493243fdd0fb546cbebe5999aaa1",
         "after": "100644 blob fe715ac1e2aa43ed85f0f93f7b2c003cf26aff33"
@@ -706,12 +711,17 @@
       {
         "path": "contracts/documentation-reader-dod.json",
         "before": "100644 blob 1726e56f1222ffc7554a6774f353d67e6e32a57c",
-        "after": "100644 blob 860800dd9ac294079a32b066d8569a81b923ee90"
+        "after": "100644 blob d686ebc8e83624d01252f482dedae5cb2d60d259"
       },
       {
         "path": "contracts/repository-simplification-decisions.json",
         "before": "100644 blob f02d57748d00f112fecc64bf4ee7d3889512a917",
-        "after": "100644 blob 7ddf16e2ed2b2fcec5ef1d7b2906622bd6e9ea8c"
+        "after": "100644 blob 0c7bcc7fa6219e0701916932456d8ad63445ff0c"
+      },
+      {
+        "path": "docs/MCP_FIRST_DEVELOPER.md",
+        "before": "100644 blob 7f786ff614e9c1090e88739b1c18cd733ce502bd",
+        "after": "100644 blob 679139d41e089372c394dc1232886b164af204d3"
       },
       {
         "path": "docs/ROADMAP.md",
@@ -789,7 +799,7 @@
     "decision": "REPLAN",
     "intent": "Fix F01/F03 on current external-lock ingress; retain qualified core and historical authority limits.",
     "before_assessment": "Current H4-H6 priority omits H1 although profile-stripping and wrong runtime SHA-256 admit a turn on post-PR146 baseline.",
-    "after_assessment": "The reconstructed source candidate rejects the target counterexamples in all three CLI routes; focused native source-copy lesions and a neutral control pass. Authentic tree and explicit checkpoint successor are materialized, not yet verified by native CI. Census receipt needs authenticated diagnostics.",
+    "after_assessment": "The reconstructed source candidate rejects the target counterexamples in all three CLI routes; focused native source-copy lesions and a neutral control pass. Authentic tree and explicit checkpoint successor are materialized, not yet verified by native CI. Census receipt needs authenticated diagnostics. Native roadmap alignment, delivery and recurrent-integral workflows passed on the first candidate; complete anatomy failed on the new fixture path. README and developer guide are recalculated from authentic ancestor tree 8f244c1b6e678663f487587032a4acd642d51bfd; re-run native census and exact final-HEAD voting CI.",
     "next_action": "Run existing native CI and exact predecessor migration; regenerate the measured census from the exact candidate and verify received package; retain E2:H1-H6 and K1.REVIEW.",
     "rollback": "Revert candidate source/packet commits on the isolated branch or discard it; recover prior verified package without replaying uncertain effects or restoring revoked state.",
     "falsifiers": [
@@ -822,6 +832,12 @@
         "counterexample": "Native full suite, official recipient and actual external Host are not yet observed.",
         "oracle": "Exact candidate voting CI, official delivery, K1.REVIEW and FIELD",
         "status": "BLOCKED_EXTERNAL"
+      },
+      {
+        "hypothesis": "Adding a shared native fixture leaves the previous complete repository anatomy applicable.",
+        "counterexample": "Native Memory Ranking and Functional Access reject the 521-path snapshot against the 522-path candidate.",
+        "oracle": "Engineering measured anatomy covers the complete pinned tree and distribution boundaries; runs 49258774926 and 49258774993.",
+        "status": "REFUTED"
       }
     ],
     "external": "BLOCKED_EXTERNAL",
@@ -844,7 +860,9 @@
           "reason": "Existing source owner requires complete current OS2 and both digests.",
           "consumer_evidence": "Local reconstructed candidate tests pass; authentic Git runner not yet observed.",
           "changed_paths": [
+            "README.md",
             "contracts/documentation-reader-dod.json",
+            "docs/MCP_FIRST_DEVELOPER.md",
             "docs/ROADMAP.md",
             "project/INSTALL_SESSION_CHAT.md",
             "src/session-bootstrap.mjs"
@@ -860,7 +878,9 @@
           "reason": "Delivered source and setup changed; package must be rebuilt by existing owner.",
           "consumer_evidence": "Synthetic ZIP parity passed; official recipient qualification pending.",
           "changed_paths": [
+            "README.md",
             "contracts/documentation-reader-dod.json",
+            "docs/MCP_FIRST_DEVELOPER.md",
             "docs/ROADMAP.md",
             "project/INSTALL_SESSION_CHAT.md",
             "src/session-bootstrap.mjs"
