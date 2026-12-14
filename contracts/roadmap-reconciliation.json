@@ -8,7 +8,7 @@
   "authority": "PROPOSAL_ONLY_NO_APPROVAL",
   "relay": "REQUIRED_NOT_ATTESTED",
   "selected": "E2:H6/H5 weighted causal expressive integrity",
-  "next_action": "Requalify the exact candidate R15 full suites, regenerate the native census receipt and re-run all voting CI. Keep R001 isolated; no advancement on an open native failure.",
+  "next_action": "Regenerate native census for the corrected documents and current pins, then run all voting CI including measured anatomy, complete R15 and inherited oracles. Stop on any surviving counterexample; preserve isolated R001.",
   "session": {
     "global": [
       {
@@ -537,7 +537,7 @@
       {
         "path": "README.md",
         "before": "100644 blob 76d8374d1db741a6e111c888948f853161195814",
-        "after": "100644 blob 826fa3104a665c5fa50c42507d314e307ac61db9"
+        "after": "100644 blob 23ae190c659c0bfd8c99a80d306804092db69097"
       },
       {
         "path": "contracts/canonical-roadmap.json",
@@ -547,7 +547,7 @@
       {
         "path": "contracts/documentation-reader-dod.json",
         "before": "100644 blob e4ac933eb4c3aa16d752afdb0f13f49077b4cdfa",
-        "after": "100644 blob af8727fefce0701699b9cdb9a90e3b3823589ddb"
+        "after": "100644 blob 276cbce8e0bec43b18712a43ad75910371942a3e"
       },
       {
         "path": "contracts/knowledge-triangle.json",
@@ -557,7 +557,7 @@
       {
         "path": "contracts/repository-simplification-decisions.json",
         "before": "100644 blob fd09447756b285c16f79c79cc87c1df8ec8ec0ed",
-        "after": "100644 blob 82f4c8b6d335b5e942a12ac8474339347b06c133"
+        "after": "100644 blob 777aa03b8358c9138b8b5e96532dd0b893334b34"
       },
       {
         "path": "contracts/session-chat-a-owner-dod.json",
@@ -572,7 +572,7 @@
       {
         "path": "docs/MCP_FIRST_DEVELOPER.md",
         "before": "100644 blob 679139d41e089372c394dc1232886b164af204d3",
-        "after": "100644 blob bb3241c181a4b5a94d8c45cc4278701dec4f6fb3"
+        "after": "100644 blob adb037cd4e3b79351ac492e14ec8c72dc914b9cf"
       },
       {
         "path": "docs/ROADMAP.md",
@@ -645,8 +645,8 @@
     "decision": "REPLAN",
     "intent": "Fix causal attribution and integrate proportionate expressive policy, including owner-selected historical weighted archetypes and bounded TRICKSTER.",
     "before_assessment": "PR147 qualifies current source-lock. Native green baseline still allows the observed direct-core response to be labelled as Host candidate. Previous CEI local policy omitted historical weights and TRICKSTER; owner now requires both.",
-    "after_assessment": "Exact candidate runtime and test blobs materialized. Reconstructed Node suite 75/75 and 17 physical CEI lesions intercepted with positive controls; inherited boundary restraint, source pins and scoped playful actual local effects preserved. Weight restoration is owner-selected, not proven necessary. Native prior run exposed the stale census (regenerated) and an invalid Host baseline; the compact B limit was reproduced locally and the route text shortened. Native central IO then exposed loss of historical style directives; locally reproduced missing explicit Italian brevity and inherited functional careful attention, corrected both and retained concise-unless, simple and detailed delivery. All 77 local tests and 21 physical lesions rerun successfully; 52 paired state invariants preserved. Exact final native CI, census refresh, checkpoint migration and human value pending. Subsequent exact-head Product Integrity Verification runs 49280322185 and 49280313226 both failed the F05 scoped delivery stop oracle. The frozen faculties pin bb1ffdef6d3c9709afda0e689bb9a823f8a6e070 equals historical source, while the active blob 065ce3977371c8990a3c544ba12b8e6cc9f565bb is bound by the existing CEI successor. Extend the existing historical/active split to faculties; retain the frozen witness, all runtime owners and scientific gates. Correction native replay and census refresh are pending. After native census refresh, both exact-head Product Integrity Verification runs 49292490196 and 49292472244 passed the full native suite but failed the R15 OneShell voice physical mutants step. The historical fallback anchor is absent in the CEI owner; its compact path and the explicit detailed path require distinct falsifiers. The old copy fixture also omits .github required by pr3-contract. Retain all ten historical mutation intents and four suites; add two active CEI lesions and ten focused witnesses, require green copied and neutral baselines, exact unique anchors and a named assertion failure, not arbitrary nonzero exit. Focused reconstructed Node 22.16.0 replay: ten tests green, twelve physical lesions killed by their expected assertions, neutral green, unchanged original bytes; CEI 47/47. Exact tested script and test blobs read back; authentic full R15, census and exact-head native voting checks remain pending. R001 remains an isolated proposal, not a second canonical roadmap.",
-    "next_action": "Requalify the exact candidate R15 full suites, regenerate the native census receipt and re-run all voting CI. Keep R001 isolated; no advancement on an open native failure.",
+    "after_assessment": "Exact candidate runtime and test blobs materialized. Reconstructed Node suite 75/75 and 17 physical CEI lesions intercepted with positive controls; inherited boundary restraint, source pins and scoped playful actual local effects preserved. Weight restoration is owner-selected, not proven necessary. Native prior run exposed the stale census (regenerated) and an invalid Host baseline; the compact B limit was reproduced locally and the route text shortened. Native central IO then exposed loss of historical style directives; locally reproduced missing explicit Italian brevity and inherited functional careful attention, corrected both and retained concise-unless, simple and detailed delivery. All 77 local tests and 21 physical lesions rerun successfully; 52 paired state invariants preserved. Exact final native CI, census refresh, checkpoint migration and human value pending. Subsequent exact-head Product Integrity Verification runs 49280322185 and 49280313226 both failed the F05 scoped delivery stop oracle. The frozen faculties pin bb1ffdef6d3c9709afda0e689bb9a823f8a6e070 equals historical source, while the active blob 065ce3977371c8990a3c544ba12b8e6cc9f565bb is bound by the existing CEI successor. Extend the existing historical/active split to faculties; retain the frozen witness, all runtime owners and scientific gates. Correction native replay and census refresh are pending. After native census refresh, both exact-head Product Integrity Verification runs 49292490196 and 49292472244 passed the full native suite but failed the R15 OneShell voice physical mutants step. The historical fallback anchor is absent in the CEI owner; its compact path and the explicit detailed path require distinct falsifiers. The old copy fixture also omits .github required by pr3-contract. Retain all ten historical mutation intents and four suites; add two active CEI lesions and ten focused witnesses, require green copied and neutral baselines, exact unique anchors and a named assertion failure, not arbitrary nonzero exit. Focused reconstructed Node 22.16.0 replay: ten tests green, twelve physical lesions killed by their expected assertions, neutral green, unchanged original bytes; CEI 47/47. Exact tested script and test blobs read back; authentic full R15, census and exact-head native voting checks remain pending. R001 remains an isolated proposal, not a second canonical roadmap. On 0200b1ed33e7432d5eb2d5485f486415ca738c95, eight voting workflows failed and thirteen succeeded. Both Product Integrity jobs reported ANATOMY_TRACKED_PATHS; four other workflows named the same measured anatomy oracle. The historical measured tree had 523 paths; the exact candidate has 524, with only test/oneshell-r15-physical.test.mjs added and no removed paths. Refresh README and developer guide from the actual ancestor tree 1dd9e69ca1f58cddbb551cd3889c6710db1a6973: 524 files, 6012399 bytes, 21 src modules/531699 bytes, K1 38 inputs/889942 bytes, handoff 26 inputs/810513 bytes. Verified prior table against its own tree, recomputed all root and module rows and both distribution perimeters, repinned only current reader bindings and candidate README compression pin. Keep the existing anatomy assertion and physical negatives unchanged. Full native replay and census refresh on the new HEAD pending; R001 unchanged.",
+    "next_action": "Regenerate native census for the corrected documents and current pins, then run all voting CI including measured anatomy, complete R15 and inherited oracles. Stop on any surviving counterexample; preserve isolated R001.",
     "rollback": "Discard isolated candidate or revert exact source/packet/receipt commits; retain prior verified package and state, never replay uncertain effects or restore revoked data.",
     "falsifiers": [
       {
@@ -708,6 +708,18 @@
         "counterexample": "Each physical lesion in reconstructed exact-owner copies failed the independently named R15 assertion; ten historic and two active CEI lesions were intercepted, with neutral pass.",
         "oracle": "test/oneshell-r15-physical.test.mjs; scripts/oneshell-language-mutants.mjs; focused local replay Node 22.16.0",
         "status": "PASS_SCOPED"
+      },
+      {
+        "hypothesis": "Adding a native R15 test and updating the architecture census suffices to preserve every tracked-inventory consumer.",
+        "counterexample": "Both native Product Integrity diagnostics report ANATOMY_TRACKED_PATHS; old measured tree lacks exactly the new R15 test, and four other workflows name the same oracle.",
+        "oracle": "runs 49297626361 and 49297611311; test/repository-simplification-contract.test.mjs; actual old and new Git trees",
+        "status": "REFUTED"
+      },
+      {
+        "hypothesis": "The new measured tree has an unclassified file or stale root, module, K1 or handoff measurement.",
+        "counterexample": "All twelve root groups and five module groups reconstructed from exact Git blob sizes, with every path accounted for and 38/26 distribution inputs identified from owner definitions; old measurements checked before replacement.",
+        "oracle": "Git tree 1dd9e69ca1f58cddbb551cd3889c6710db1a6973 and exact document blob readback; native anatomy physical replay pending",
+        "status": "PASS_SCOPED"
       }
     ],
     "external": "BLOCKED_EXTERNAL",
@@ -719,16 +731,16 @@
       "next_obligation": "E2:H2-H6",
       "alternative": "Keep fixed origin or unweighted CEI selection; F02 is refuted, and unweighted selection is no longer the owner's selected contract. Preserve eligibility gates and historical numerical score basis rather than restoring an unconstrained historical organ.",
       "risk": "Historical weights may have no independent benefit; finite language grammar and synthetic transport cannot establish generalization. Native consumer, census, checkpoint and FIELD remain open.",
-      "survivors": "All E1-E6, H2-H6, F05/F06 and K0-K5 retained. H1 scoped prior proof preserved. External user/owner acceptance and human value remain open. F05 frozen scientific witness preserved; corrected native replay and census remain open. Preserve all historical OneShell and CEI owners; native full R15 and census pending. R001 candidate is isolated and does not change canonical selection.",
+      "survivors": "All E1-E6, H2-H6, F05/F06 and K0-K5 retained. H1 scoped prior proof preserved. External user/owner acceptance and human value remain open. F05 frozen scientific witness preserved; corrected native replay and census remain open. Preserve all historical OneShell and CEI owners; native full R15 and census pending. R001 candidate is isolated and does not change canonical selection. Preserve existing R15 and anatomy tests; no new runtime or scope. Exact measured predecessor retained in Git; native requalification pending.",
       "stop_or_replan_reason": "Reproduced F02 and explicit owner requirement change the selected expression contract inside E2, not the enterprise scope or authority.",
       "stalled": false,
-      "blocker": "Exact-head full R15 and all voting CI plus regenerated census receipt pending; independent review and FIELD remain external.",
+      "blocker": "Exact-head voting CI, anatomy and complete R15 replay plus census refresh pending; independent review and FIELD remain external.",
       "affected_acceptance": "OPEN",
       "impacts": {
         "BOOTSTRAP": {
           "decision": "UPDATED",
           "reason": "Session ingress now attributes actual language route; local current source-lock qualification retained.",
-          "consumer_evidence": "Exact source blobs and bounded reconstructed Node results; authentic current candidate voting CI not yet observed; no FIELD attestation.",
+          "consumer_evidence": "Exact source blobs and bounded reconstructed Node results; authentic current candidate voting CI not yet observed; no FIELD attestation. Measured documentation and semantic reader pins refreshed from actual source tree; package rebuild and exact native verification pending.",
           "changed_paths": [
             "README.md",
             "contracts/documentation-reader-dod.json",
@@ -749,7 +761,7 @@
         "HANDOFF": {
           "decision": "UNKNOWN",
           "reason": "Changed delivered source must be rebuilt and verified by existing owner.",
-          "consumer_evidence": "Exact source blobs and bounded reconstructed Node results; authentic current candidate voting CI not yet observed; no FIELD attestation.",
+          "consumer_evidence": "Exact source blobs and bounded reconstructed Node results; authentic current candidate voting CI not yet observed; no FIELD attestation. Measured documentation and semantic reader pins refreshed from actual source tree; package rebuild and exact native verification pending.",
           "changed_paths": [
             "README.md",
             "contracts/documentation-reader-dod.json",
