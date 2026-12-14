@@ -4,22 +4,19 @@ import {execFileSync,spawn} from 'node:child_process';
 import {mkdtempSync,mkdirSync,readFileSync,writeFileSync,rmSync,symlinkSync} from 'node:fs';
 import {join,dirname,resolve} from 'node:path';
 import {tmpdir} from 'node:os';
-import {createHash} from 'node:crypto';
 import {SOURCE_FILES,probeHostCapabilities,verifyLocalSource} from '../src/session-bootstrap.mjs';
+import {fixtureFiles,fixtureLock} from './fixtures/session-source-lock.mjs';
 const root=resolve(new URL('..',import.meta.url).pathname);
 const git=(...args)=>execFileSync('git',args,{cwd:root,encoding:'utf8'}).trim();
-const blob=b=>createHash('sha1').update('blob '+b.length+'\0').update(b).digest('hex');
 function materialize(){
  const dir=mkdtempSync(join(tmpdir(),'ikant-pr3-snapshot-'));
  const head=git('rev-parse','HEAD');
- const blobs=[];
- for(const path of SOURCE_FILES){
+ for(const path of fixtureFiles){
   const bytes=readFileSync(join(root,path));
   mkdirSync(dirname(join(dir,path)),{recursive:true});
   writeFileSync(join(dir,path),bytes);
-  blobs.push({path,sha:blob(bytes)});
  }
- return {dir,head,lock:{schema:'ikant-session-source-lock/1',repository:'Luke883i/iKant-EDU',head,blobs}};
+ return {dir,head,lock:fixtureLock(dir,head)};
 }
 test('PR3 BOOT source: actual Git tree, pinned HEAD and exact live blob readback',()=>{
  const expectedHead=git('rev-parse','HEAD');

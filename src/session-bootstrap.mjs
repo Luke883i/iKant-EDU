@@ -68,7 +68,12 @@ export function probeHostCapabilities({directory=root}={}){
 }
 export function verifyLocalSource({directory=root,expectedHead,sourceLock=null}={}){
  if(typeof expectedHead!=='string'||!HEX.test(expectedHead))fail('SOURCE_EXPECTED_HEAD_REQUIRED');
- const dir=resolve(directory),hashes=Object.fromEntries(SOURCE_FILES.map(path=>[path,blobSha(fileBytes(dir,path))]));
+ const dir=resolve(directory),digests=Object.create(null);
+ const hashes=Object.fromEntries(SOURCE_FILES.map(path=>{
+  const bytes=fileBytes(dir,path);
+  if(sourceLock!==null)digests[path]=sha256(bytes);
+  return [path,blobSha(bytes)];
+ }));
  let kind,gitTree=null,atlas=null;
  if(sourceLock!==null){
   if(sourceLock?.schema!=='ikant-session-source-lock/1'||
@@ -80,32 +85,28 @@ export function verifyLocalSource({directory=root,expectedHead,sourceLock=null}=
   for(const row of sourceLock.blobs){
    if(!row||!SOURCE_FILES.includes(row.path)||set.has(row.path)||!HEX.test(row.sha)||
      hashes[row.path]!==row.sha)fail('SOURCE_LOCK_BLOB_MISMATCH');
+   if(row.sha256!==digests[row.path])fail('SOURCE_LOCK_DIGEST_MISMATCH');
    set.add(row.path);
   }
   if(set.size!==SOURCE_FILES.length)fail('SOURCE_LOCK_INCOMPLETE');
-  // A declared current handoff profile is a complete setup contract, not
-  // just a runtime lock plus an Atlas guide. Bare historical runtime locks
-  // remain supported, but cannot claim the current package profile.
+  // This executable owns the current OS2 ingress. A caller-controlled lock
+  // cannot elect a historical profile by deleting metadata or setup files.
+  // Historical packages must use their own pinned executable; the exact-Git
+  // path below remains distinct and does not rely on an external source lock.
   const setup=sourceLock.handoff_setup,profile=sourceLock.handoff_profile;
   const presentation='project/ONESHELL_PRESENTATION.md';
-  if(profile!==undefined&&profile!=='OS2_SINGLE_OWNER')fail('SETUP_PROFILE_UNKNOWN');
-  if(setup!==undefined&&!Array.isArray(setup))fail('SETUP_MANIFEST_MISMATCH');
-  const currentPresentation=()=>fileBytes(dir,presentation).toString('utf8').split('\n',1)[0].includes('OS/2.0');
-  if(profile==='OS2_SINGLE_OWNER'){
-   const expected=['project/PROMPT.md',presentation,'project/COGNITIVE_BACKLOG_PRESENTATION.md',ATLAS_GUIDE];
-   if(!Array.isArray(setup)||setup.length!==expected.length||!expected.every(path=>setup.filter(row=>row?.path===path).length===1))
-    fail('SETUP_MANIFEST_MISMATCH');
-   for(const path of expected){
-    const row=setup.find(x=>x.path===path),bytes=fileBytes(dir,path);
-    if(row.sha!==blobSha(bytes)||row.sha256!==sha256(bytes))fail('SETUP_SOURCE_MISMATCH');
-   }
-   if(!currentPresentation())fail('SETUP_PROFILE_MISMATCH');
-  }else if(setup?.some(row=>row?.path===presentation)&&currentPresentation())fail('SETUP_PROFILE_UNKNOWN');
-  if(sourceLock.handoff_setup!==undefined){
-   const rows=sourceLock.handoff_setup.filter(x=>x.path===ATLAS_GUIDE),guide=fileBytes(dir,ATLAS_GUIDE);
-   if(rows.length!==1||rows[0].sha!==blobSha(guide)||rows[0].sha256!==sha256(guide))fail('ATLAS_GUIDE_LOCK_MISMATCH');
-   atlas=parseAtlasDescriptor(guide);
+  if(profile!=='OS2_SINGLE_OWNER')fail('SETUP_PROFILE_UNKNOWN');
+  const expected=['project/PROMPT.md',presentation,'project/COGNITIVE_BACKLOG_PRESENTATION.md',ATLAS_GUIDE];
+  if(!Array.isArray(setup)||setup.length!==expected.length||!expected.every(path=>setup.filter(row=>row?.path===path).length===1))
+   fail('SETUP_MANIFEST_MISMATCH');
+  let guide;
+  for(const path of expected){
+   const row=setup.find(x=>x.path===path),bytes=fileBytes(dir,path);
+   if(row.sha!==blobSha(bytes)||row.sha256!==sha256(bytes))fail('SETUP_SOURCE_MISMATCH');
+   if(path===presentation&&!bytes.toString('utf8').split('\n',1)[0].includes('OS/2.0'))fail('SETUP_PROFILE_MISMATCH');
+   if(path===ATLAS_GUIDE)guide=bytes;
   }
+  atlas=parseAtlasDescriptor(guide);
   kind='EXTERNAL_LOCK_BYTES_VERIFIED_GITHUB_ORIGIN_NOT_ATTESTED';
  }else{
   try {
@@ -153,11 +154,12 @@ export async function runBootstrap(argv=process.argv.slice(2),{output=process.st
  if(!['--run','--host-ingress','--host-language'].includes(action)||!HEX.test(head)||argv.length>3)fail('BOOTSTRAP_USAGE');
  if(!probeHostCapabilities({directory}).node_compatible)fail('BOOTSTRAP_NODE_TOO_OLD');
  let lock=null;
- if(manifestPath){
+ if(manifestPath!==undefined){
   if(!isAbsolute(manifestPath))fail('SOURCE_LOCK_ABSOLUTE_PATH_REQUIRED');
   const st=lstatSync(manifestPath);
   if(!st.isFile()||st.isSymbolicLink()||st.size>16384)fail('SOURCE_LOCK_FILE_UNTRUSTED');
   lock=JSON.parse(readFileSync(manifestPath,'utf8'));
+  if(lock===null)fail('SOURCE_LOCK_INVALID');
  }
  const receipt=verifyLocalSource({directory,expectedHead:head,sourceLock:lock});
  // Prevent a caller-controlled environment from contradicting the verified local source.

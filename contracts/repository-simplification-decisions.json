@@ -2831,6 +2831,188 @@
           }
         }
       ]
+    },
+    {
+      "schema": "ikant-source-successor/1",
+      "source_base_sha": "01cfc7142c6ae58d84cbb0c36bd991ce268d7572",
+      "source_base_tree": "7561509d7fc950479ce727307b309a4e53bc7953",
+      "authority": 0,
+      "external_release": "BLOCKED_EXTERNAL",
+      "files": [
+        {
+          "path": "contracts/canonical-roadmap.json",
+          "before": {
+            "mode": "100644",
+            "sha": "7a7e34084843493243fdd0fb546cbebe5999aaa1"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "fe715ac1e2aa43ed85f0f93f7b2c003cf26aff33"
+          }
+        },
+        {
+          "path": "contracts/documentation-reader-dod.json",
+          "before": {
+            "mode": "100644",
+            "sha": "1726e56f1222ffc7554a6774f353d67e6e32a57c"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "860800dd9ac294079a32b066d8569a81b923ee90"
+          }
+        },
+        {
+          "path": "docs/ROADMAP.md",
+          "before": {
+            "mode": "100644",
+            "sha": "f66d2c7015bfa7acb43dcb64790b2294216809ea"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "ac3146a3f7a7890bffafb346da4e6476655f725d"
+          }
+        },
+        {
+          "path": "project/INSTALL_SESSION_CHAT.md",
+          "before": {
+            "mode": "100644",
+            "sha": "7928eca7beb5a2bb1f470992bcd5184b71430d1c"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "96cfe9cf5ad79df36a6c516e43e0a0590b53ddb6"
+          }
+        },
+        {
+          "path": "scripts/adaptive-local-adoption.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "d843326a44eb36ad8f08c80ca1f498993f8a5344"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "40ece1c5874f0b672176275d4f7d0a9d3a1072f8"
+          }
+        },
+        {
+          "path": "scripts/adaptive-recurrent-learning.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "7d78e9ec5187d38242fe4c6b2761071645e2606a"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "bf9b9605fd6e899ae1de323284aaf0bf18b45adb"
+          }
+        },
+        {
+          "path": "src/session-bootstrap.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "49831c5892993bd5b03e31bfde722927b3582594"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "47b1a36be20aa25fc92e50d13789a2ba1034fb9d"
+          }
+        },
+        {
+          "path": "test/adaptive-recurrent-learning.test.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "b00ae387227f314e5677b86ecc3473088e059657"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "231fd27ade5e8d763e8c06be398b370c810b1192"
+          }
+        },
+        {
+          "path": "test/diary-postturn-delivery.test.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "d3693ebef9228ed8eb687ed42ff5697ec6a02577"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "16f677bfdfdb9c081d10563c64160b26a68f2c49"
+          }
+        },
+        {
+          "path": "test/diary-single-consent.test.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "01b927d11cb7dd7b64da88bb365d7f9e505aa280"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "6af83b96cc7b24bea7bf3c392bfa0bc3a65cdb85"
+          }
+        },
+        {
+          "path": "test/fixtures/session-source-lock.mjs",
+          "before": null,
+          "after": {
+            "mode": "100644",
+            "sha": "865478a3f62f18964532ea47b070b3002e1d406e"
+          }
+        },
+        {
+          "path": "test/io-host-hardening.test.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "aabadaae0e7f0f7a757f76872c4a20488cb422ce"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "65f2863f76a864cb591b450658bf008c85908ef6"
+          }
+        },
+        {
+          "path": "test/pr3-bootstrap.test.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "a1a1ea2d3331eb78aecbf531bf6604ca8293eec6"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "e8e362341d45994adcab41f1f128945b4a803b74"
+          }
+        },
+        {
+          "path": "test/pr3-source-lock.test.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "306774f3d5ba41192245c7fe3ea7bd115bca06fa"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "8ab1830ae2b40828322ab2217c855e08b52455bd"
+          }
+        },
+        {
+          "path": "test/session-host-language.test.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "ca0b8156fc67e3afe790cd3ea2729baf2344cbda"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "7435f2c182ecbb98b3a5d1ddc5c6106d634b8953"
+          }
+        },
+        {
+          "path": "test/session-host-physical.test.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "5eedfe57f336c4f58aa18a314a3951956548a987"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "97ca6a55a239ada85de58a4b7e18f29a49c5ca23"
+          }
+        }
+      ]
     }
   ]
 }

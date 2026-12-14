@@ -4,17 +4,15 @@
  */
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {createHash} from 'node:crypto';
 import {spawnSync} from 'node:child_process';
 import {mkdtempSync,mkdirSync,copyFileSync,readFileSync,writeFileSync,rmSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {dirname,join} from 'node:path';
 import {fileURLToPath} from 'node:url';
-import {SOURCE_FILES} from '../src/session-bootstrap.mjs';
+import {fixtureFiles,fixtureLock} from './fixtures/session-source-lock.mjs';
 
 const root=fileURLToPath(new URL('..',import.meta.url));
 const head='b'.repeat(40);
-const gitBlob=b=>createHash('sha1').update('blob '+b.length+'\0').update(b).digest('hex');
 const messages=[
  {text:'Chi sei e quali limiti hai?',requestId:'mut-owner1',session:'mut-session'},
  {text:'Chi sei e quali limiti hai?',requestId:'mut-owner1',session:'mut-session'},
@@ -22,7 +20,7 @@ const messages=[
 ];
 function specimen(mutator=null){
  const dir=mkdtempSync(join(tmpdir(),'ikant-host-ingress-physical-'));
- for(const path of SOURCE_FILES){
+ for(const path of fixtureFiles){
   const dst=join(dir,path);mkdirSync(dirname(dst),{recursive:true});
   copyFileSync(join(root,path),dst);
  }
@@ -32,10 +30,7 @@ function specimen(mutator=null){
   assert.equal(original.split(mutator[0]).length,2,'physical mutant requires one exact source anchor');
   writeFileSync(path,original.replace(mutator[0],mutator[1]));
  }
- const blobs=SOURCE_FILES.map(path=>({path,sha:gitBlob(readFileSync(join(dir,path)))}));
- writeFileSync(join(dir,'source-lock.json'),JSON.stringify({
-  schema:'ikant-session-source-lock/1',repository:'Luke883i/iKant-EDU',head,blobs
- }));
+ writeFileSync(join(dir,'source-lock.json'),JSON.stringify(fixtureLock(dir,head)));
  return dir;
 }
 function run(dir,events=messages){
