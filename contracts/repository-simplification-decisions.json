@@ -3046,6 +3046,199 @@
           }
         }
       ]
+    },
+    {
+      "schema": "ikant-source-successor/1",
+      "source_base_sha": "f3a681698004fef6c6bce8b1ff638837be9527d0",
+      "source_base_tree": "59b217e144a8828ddd98d635f5bc716651df364c",
+      "authority": 0,
+      "external_release": "BLOCKED_EXTERNAL",
+      "files": [
+        {
+          "path": "README.md",
+          "before": {
+            "mode": "100644",
+            "sha": "76d8374d1db741a6e111c888948f853161195814"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "826fa3104a665c5fa50c42507d314e307ac61db9"
+          }
+        },
+        {
+          "path": "contracts/canonical-roadmap.json",
+          "before": {
+            "mode": "100644",
+            "sha": "fe715ac1e2aa43ed85f0f93f7b2c003cf26aff33"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "a87b327170f0876668d249604d0cc62e1a240227"
+          }
+        },
+        {
+          "path": "contracts/documentation-reader-dod.json",
+          "before": {
+            "mode": "100644",
+            "sha": "e4ac933eb4c3aa16d752afdb0f13f49077b4cdfa"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "f0109289604be595045ce28e0533ab8d2c44a22c"
+          }
+        },
+        {
+          "path": "contracts/knowledge-triangle.json",
+          "before": {
+            "mode": "100644",
+            "sha": "3055544bfc5cddbe871c8f85cdbe555603be0f0b"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "afd48fa246d0ada0272690bc26a0e0f2208f3b33"
+          }
+        },
+        {
+          "path": "contracts/session-chat-a-owner-dod.json",
+          "before": {
+            "mode": "100644",
+            "sha": "ec4f1469e7948874f3096a229b1575ba49e445b8"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "5e14fc7fbb1547c592e4ae1ca550a8b337436833"
+          }
+        },
+        {
+          "path": "docs/COGNITIVE_RESPONSIBILITIES.md",
+          "before": {
+            "mode": "100644",
+            "sha": "4ddffcc9274dadd0f70f09d254c41b28cc33904a"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "51115c78c8e83577292a1da9460ba98403ac9b41"
+          }
+        },
+        {
+          "path": "docs/MCP_FIRST_DEVELOPER.md",
+          "before": {
+            "mode": "100644",
+            "sha": "679139d41e089372c394dc1232886b164af204d3"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "bb3241c181a4b5a94d8c45cc4278701dec4f6fb3"
+          }
+        },
+        {
+          "path": "docs/ROADMAP.md",
+          "before": {
+            "mode": "100644",
+            "sha": "ac3146a3f7a7890bffafb346da4e6476655f725d"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "c9995538dd1f95e4f0e30049cbfb256b48de06e1"
+          }
+        },
+        {
+          "path": "scripts/adaptive-local-adoption.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "40ece1c5874f0b672176275d4f7d0a9d3a1072f8"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "4bd0cf649c5e2ffc3c1f36ea005c2dc9aa553eb9"
+          }
+        },
+        {
+          "path": "scripts/adaptive-recurrent-learning.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "bf9b9605fd6e899ae1de323284aaf0bf18b45adb"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "9745b133b74519f85fc6502cbe5a50041758376b"
+          }
+        },
+        {
+          "path": "src/cognitive-backlog.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "365d945ba2cc87428e29976622e21290042d0daf"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "695a60a293f5a83e7529b68582217e358d0dcfb9"
+          }
+        },
+        {
+          "path": "src/core.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "46bc991a858b02f5050162c25bd76c4ae7a6dcd8"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "8ad0fbdd5277b5e8eca1e7d05dae2d96a61326ed"
+          }
+        },
+        {
+          "path": "src/faculties.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "bb1ffdef6d3c9709afda0e689bb9a823f8a6e070"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "fff1209492b30d891315ee470958803a84f0624b"
+          }
+        },
+        {
+          "path": "src/openai-responses.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "5d7956572e56196f25c3751be288466c80bdd5fc"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "79424db719b54b991077545ffe08af739c49e7f8"
+          }
+        },
+        {
+          "path": "src/session-chat.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "836e180785b80b03087b935c3fb3f05b79da8c22"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "2419376afe144ef7ad52b248d3177a73ae79695e"
+          }
+        },
+        {
+          "path": "test/adaptive-recurrent-learning.test.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "231fd27ade5e8d763e8c06be398b370c810b1192"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "dd085ba4c89d67bd8330366a137ef3cfb55ca3dd"
+          }
+        },
+        {
+          "path": "test/cei-local.test.mjs",
+          "before": null,
+          "after": {
+            "mode": "100644",
+            "sha": "178a47a6ff276e2458867dc98eafffc95495810b"
+          }
+        }
+      ]
     }
   ]
 }
