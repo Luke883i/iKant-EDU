@@ -4,7 +4,7 @@
 
 **Fase operativa corrente:** `ENGINEERING`. **Gate globale indipendente:** `K1.REVIEW`. Nessuna promozione scientifica o autorizzazione al rilascio.
 
-**Destinazione:** Enterprise Candidate tecnico, non rilascio. **Perimetro proposto:** `EC-LOCAL-1` (da accettare esplicitamente). **Prossimo lavoro:** E2:H4-H6 — Qualify scoped consent, revocation and route attribution (H4/H6); repair reproduced cross-session revocation preflight and reason; retain external FIELD, H2/H3 journal and trusted-channel obligations.
+**Destinazione:** Enterprise Candidate tecnico, non rilascio. **Perimetro proposto:** `EC-LOCAL-1` (da accettare esplicitamente). **Prossimo lavoro:** E2:H1-H6 — First repair current-profile downgrade and inconsistent source-lock digest verification (H1). Requalify H2/H3 correlation and journal recovery before admission; qualify scoped consent and cross-session revocation preflight/reason (H4), direct/Host/provider attribution (H6), and exact A/OneShell delivery (H5). Stop on uncertain effect, missing required oracle or no progress. Preserve external FIELD and trusted-channel obligations; no new authority.
 
 **Supportato nel perimetro da qualificare:** EDU manual verified ZIP/Node path on authorized local runner; synthetic/approved non-sensitive fixtures; Local MCP parity in existing supported routes; Existing bounded cognitive turns, consent/opt-out, source lineage, revocation and explicit OFF/rollback; Existing SCC/1 authenticated inspection and governed local move with source available, synthetic only.
 

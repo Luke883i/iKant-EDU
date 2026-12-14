@@ -1,23 +1,19 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {createHash} from 'node:crypto';
 import {mkdtempSync,mkdirSync,readFileSync,writeFileSync,rmSync} from 'node:fs';
 import {join,dirname} from 'node:path';
 import {tmpdir} from 'node:os';
 import {SOURCE_FILES,verifyLocalSource,probeHostCapabilities} from '../src/session-bootstrap.mjs';
+import {fixtureFiles,fixtureLock} from './fixtures/session-source-lock.mjs';
 const root=new URL('../',import.meta.url);
-const sha=b=>createHash('sha1').update('blob '+b.length+'\0').update(b).digest('hex');
 function specimen(){
  const dir=mkdtempSync(join(tmpdir(),'pr3-lock-oracle-'));
- const blobs=[];
- for(const path of SOURCE_FILES){
+ for(const path of fixtureFiles){
   const bytes=readFileSync(new URL('../'+path,import.meta.url));
   mkdirSync(dirname(join(dir,path)),{recursive:true});
   writeFileSync(join(dir,path),bytes);
-  blobs.push({path,sha:sha(bytes)});
  }
- return {dir,lock:{schema:'ikant-session-source-lock/1',repository:'Luke883i/iKant-EDU',
-   head:'a'.repeat(40),blobs}};
+ return {dir,lock:fixtureLock(dir,'a'.repeat(40))};
 }
 test('PR3 LOCK negative: SHA HEAD and altered byte are rejected without a Git repository',()=>{
  const {dir,lock}=specimen();

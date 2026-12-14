@@ -7,7 +7,8 @@ import {dirname,join} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {readFileSync,writeFileSync,mkdtempSync,rmSync,chmodSync,statSync,readdirSync} from 'node:fs';
 import {tmpdir} from 'node:os';
-import {SOURCE_FILES,verifyLocalSource} from '../src/session-bootstrap.mjs';
+import {verifyLocalSource} from '../src/session-bootstrap.mjs';
+import {fixtureLock} from './fixtures/session-source-lock.mjs';
 import {runHostLanguageLines} from '../src/session-chat.mjs';
 import {verifyCognitiveDiaryHostHandoff} from '../src/cognitive-backlog.mjs';
 
@@ -16,10 +17,8 @@ import {verifyCognitiveDiaryHostHandoff} from '../src/cognitive-backlog.mjs';
 const ROOT=dirname(dirname(fileURLToPath(import.meta.url)));
 const HEAD='2192e4479e2bf737ffb634094e9d40d777d87f2f';
 const sha=b=>createHash('sha256').update(b).digest('hex');
-const blob=b=>createHash('sha1').update('blob '+b.length+'\0').update(b).digest('hex');
 function source(){
- const lock={schema:'ikant-session-source-lock/1',repository:'Luke883i/iKant-EDU',head:HEAD,
-  blobs:SOURCE_FILES.map(path=>({path,sha:blob(readFileSync(join(ROOT,path)))}))};
+ const lock=fixtureLock(ROOT,HEAD);
  return verifyLocalSource({directory:ROOT,expectedHead:HEAD,sourceLock:lock});
 }
 function start(diary,requireDiary=false){

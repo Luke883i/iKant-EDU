@@ -8,12 +8,12 @@ import {readFileSync,writeFileSync,mkdtempSync,rmSync,readdirSync,statSync,chmod
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {fileURLToPath} from 'node:url';
-import {SOURCE_FILES,verifyLocalSource} from '../src/session-bootstrap.mjs';
+import {verifyLocalSource} from '../src/session-bootstrap.mjs';
+import {fixtureLock} from './fixtures/session-source-lock.mjs';
 import {runHostLanguageLines} from '../src/session-chat.mjs';
 import {verifyCognitiveDiaryHostHandoff} from '../src/cognitive-backlog.mjs';
 const root=fileURLToPath(new URL('../',import.meta.url)),head='a'.repeat(40),session='single-consent';
-const blob=b=>createHash('sha1').update('blob '+b.length+'\0').update(b).digest('hex');
-const lock={schema:'ikant-session-source-lock/1',repository:'Luke883i/iKant-EDU',head,blobs:SOURCE_FILES.map(path=>({path,sha:blob(readFileSync(join(root,path)))}))};
+const lock=fixtureLock(root,head);
 function start(diary){
  const input=new PassThrough(),output=new PassThrough(),lines=createInterface({input:output})[Symbol.asyncIterator]();
  const task=runHostLanguageLines(input,output,{sourceReceipt:verifyLocalSource({directory:root,expectedHead:head,sourceLock:lock}),diary,diaryInitiallyEnabled:false});
@@ -75,8 +75,7 @@ test('approval cannot create operator permission or change the prebound output s
 
 test('real bootstrap carries prebound operator scope through opt-out; activation is not a turn', {timeout:15000},async()=>{
  const dir=mkdtempSync(join(tmpdir(),'diary-bootstrap-')),reports=mkdtempSync(join(tmpdir(),'diary-reports-'));
- const guide='project/INSTALL_SESSION_CHAT.md',bytes=readFileSync(join(root,guide));
- const manifest=join(dir,'source-lock.json');writeFileSync(manifest,JSON.stringify({...lock,handoff_setup:[{path:guide,sha:blob(bytes),sha256:createHash('sha256').update(bytes).digest('hex')}]}));
+ const manifest=join(dir,'source-lock.json');writeFileSync(manifest,JSON.stringify(lock));
  const child=spawn(process.execPath,['src/session-bootstrap.mjs','--host-language',head,manifest],{cwd:root,env:{...process.env,IKANT_RUNNING_SOURCE_HEAD:'',IKANT_DIARY_AUTO_ENABLED:'0',IKANT_DIARY_OPERATOR_APPROVED:'1',IKANT_DIARY_USER_APPROVED:'0',IKANT_DIARY_APPROVED_SESSION:session,IKANT_DIARY_OUTPUT_DIR:reports},stdio:['pipe','pipe','pipe']});
  const lines=createInterface({input:child.stdout})[Symbol.asyncIterator]();
  const port={send:x=>child.stdin.write(JSON.stringify(x)+'\n'),next:async()=>JSON.parse((await lines.next()).value)};

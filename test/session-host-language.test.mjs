@@ -6,7 +6,8 @@ import {readFileSync,writeFileSync,mkdtempSync,rmSync,statSync,readdirSync} from
 import {join} from 'node:path';
 import {tmpdir} from 'node:os';
 import {fileURLToPath} from 'node:url';
-import {SOURCE_FILES,verifyLocalSource} from '../src/session-bootstrap.mjs';
+import {verifyLocalSource} from '../src/session-bootstrap.mjs';
+import {fixtureLock} from './fixtures/session-source-lock.mjs';
 import {runHostLanguageLines} from '../src/session-chat.mjs';
 import {PassThrough} from 'node:stream';
 import {createInterface} from 'node:readline';
@@ -17,7 +18,6 @@ import {buildResponseRequest} from '../src/openai-responses.mjs';
 const gitHead=()=>{try{return execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8',stdio:['ignore','pipe','ignore']}).trim()}catch{return 'a'.repeat(40)}};
 const ROOT=fileURLToPath(new URL('../',import.meta.url));
 const realGit=()=>{try{return !!execFileSync('git',['rev-parse','--git-dir'],{stdio:['ignore','pipe','ignore']})}catch{return false}};
-const blobSha=bytes=>createHash('sha1').update('blob '+bytes.length+'\0').update(bytes).digest('hex');
 const sha=t=>createHash('sha256').update(t).digest('hex');
 function openBridge(args=null,{diaryEnv={}}={}){
  let temporary=null;
@@ -25,14 +25,13 @@ function openBridge(args=null,{diaryEnv={}}={}){
   args=['--host-language',gitHead()];
   if(!realGit()){
    temporary=mkdtempSync(join(tmpdir(),'ikant-edu-host-source-lock-'));
-   const lock={schema:'ikant-session-source-lock/1',repository:'Luke883i/iKant-EDU',head:gitHead(),
-    blobs:SOURCE_FILES.map(path=>({path,sha:blobSha(readFileSync(join(ROOT,path)))}))};
+   const lock=fixtureLock(ROOT,gitHead());
    const name=join(temporary,'source-lock.json');writeFileSync(name,JSON.stringify(lock));args.push(name);
   }
  }
  const child=spawn(process.execPath,['src/session-bootstrap.mjs',...args],{
   cwd:new URL('../',import.meta.url),stdio:['pipe','pipe','pipe'],
-  env:{...process.env,IKANT_SESSION_PROVIDER_ENABLED:'',IKANT_PROVIDER_KIND:'',OPENAI_API_KEY:'',IKANT_SESSION_ALLOW_DURABLE:'',IKANT_SESSION_DB_PATH:'',IKANT_DIARY_AUTO_ENABLED:'',...diaryEnv}
+  env:{...process.env,IKANT_SESSION_PROVIDER_ENABLED:'',IKANT_PROVIDER_KIND:'',OPENAI_API_KEY:'',IKANT_SESSION_ALLOW_DURABLE:'',IKANT_SESSION_DB_PATH:'',IKANT_DIARY_AUTO_ENABLED:'0',...diaryEnv}
  });
  const queue=[],readers=[],errors=[],events=[];
  createInterface({input:child.stdout}).on('line',line=>{

@@ -934,3 +934,6 @@ test('Central IO source migration preserves an actual predecessor checkpoint',()
 
 // Bounded IO and verified Host setup successor; preserve the real merged predecessor.
 test('Central IO B/C source migration preserves an actual predecessor checkpoint',()=>assertPinnedMethodMigration('c7105a1db3048d6c823d48c1ac4ca43c0485bc77','3d385ef9b468745947cec35be606198f1e62c07ec1daf934b606c4346de36f58','d285d7f097de92eef69f98c4d45729f747e3aeb1'));
+
+// Current bootstrap source successor: exercise the exact merged PR146 checkpoint.
+test('E2 H1 source migration preserves an actual post-PR146 checkpoint',()=>assertPinnedMethodMigration('01cfc7142c6ae58d84cbb0c36bd991ce268d7572','2db6b0b40b17c21a21800f64b6ef72ffad797c0f5dbaea73ab6f5f7e3974cd1a','d843326a44eb36ad8f08c80ca1f498993f8a5344'));
