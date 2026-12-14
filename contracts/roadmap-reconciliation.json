@@ -711,12 +711,12 @@
       {
         "path": "contracts/documentation-reader-dod.json",
         "before": "100644 blob 1726e56f1222ffc7554a6774f353d67e6e32a57c",
-        "after": "100644 blob d686ebc8e83624d01252f482dedae5cb2d60d259"
+        "after": "100644 blob e4ac933eb4c3aa16d752afdb0f13f49077b4cdfa"
       },
       {
         "path": "contracts/repository-simplification-decisions.json",
         "before": "100644 blob f02d57748d00f112fecc64bf4ee7d3889512a917",
-        "after": "100644 blob d654429841c3b5abaa95fc7f8189d8c4489b61ed"
+        "after": "100644 blob fd09447756b285c16f79c79cc87c1df8ec8ec0ed"
       },
       {
         "path": "docs/MCP_FIRST_DEVELOPER.md",
@@ -804,7 +804,7 @@
     "decision": "REPLAN",
     "intent": "Fix F01/F03 on current external-lock ingress; retain qualified core and historical authority limits.",
     "before_assessment": "Current H4-H6 priority omits H1 although profile-stripping and wrong runtime SHA-256 admit a turn on post-PR146 baseline.",
-    "after_assessment": "The reconstructed source candidate rejects the target counterexamples in all three CLI routes; focused native source-copy lesions and a neutral control pass. Authentic tree and explicit checkpoint successor are materialized, not yet verified by native CI. Census receipt needs authenticated diagnostics. Native roadmap alignment, delivery and recurrent-integral workflows passed on the first candidate; complete anatomy failed on the new fixture path. README and developer guide are recalculated from authentic ancestor tree 8f244c1b6e678663f487587032a4acd642d51bfd; re-run native census and exact final-HEAD voting CI. Exact-HEAD native runner identified a stale diary mutation harness perimeter; migrate the copied fixture/setup and require positive controls before lesions. Preserve all original lesion anchors and semantic oracles. Requalify census and full native suite.",
+    "after_assessment": "The reconstructed source candidate rejects the target counterexamples in all three CLI routes; focused native source-copy lesions and a neutral control pass. Authentic tree and explicit checkpoint successor are materialized, not yet verified by native CI. Census receipt needs authenticated diagnostics. Native roadmap alignment, delivery and recurrent-integral workflows passed on the first candidate; complete anatomy failed on the new fixture path. README and developer guide are recalculated from authentic ancestor tree 8f244c1b6e678663f487587032a4acd642d51bfd; re-run native census and exact final-HEAD voting CI. Exact-HEAD native runner identified a stale diary mutation harness perimeter; migrate the copied fixture/setup and require positive controls before lesions. Preserve all original lesion anchors and semantic oracles. Requalify census and full native suite. Exact-HEAD native suite identified stale README compression witness after anatomical refresh. Update only its derived pin and successor records; preserve original compression baseline, ceiling, link denominator and all semantic claims. Regenerate native census.",
     "next_action": "Run existing native CI and exact predecessor migration; regenerate the measured census from the exact candidate and verify received package; retain E2:H1-H6 and K1.REVIEW.",
     "rollback": "Revert candidate source/packet commits on the isolated branch or discard it; recover prior verified package without replaying uncertain effects or restoring revoked state.",
     "falsifiers": [
@@ -848,6 +848,12 @@
         "hypothesis": "The existing diary mutation harness remains executable after migrating the native diary suites to current OS2 fixture locks.",
         "counterexample": "Exact HEAD 38ebef895ef5fd55ddb030a057c6ed217030f8d7 native push run 49259878999 failed the expected target oracle for the attachment digest lesion; the isolated harness omitted both the fixture module and current setup files.",
         "oracle": "test/diary-postturn-mutation.test.mjs; unmutated positive controls for each selected suite and seven existing physical lesions; exit 1 plus the original target-specific expected diagnostic.",
+        "status": "REFUTED"
+      },
+      {
+        "hypothesis": "Updating the README binding and preserving the word ceiling also updates the editorial compression witness.",
+        "counterexample": "Native run 49262033547 failed DOC semantic governance; all 33 source pins match but compression.candidate_readme_blob still names the previous README, not the current binding.",
+        "oracle": "test/documentation-reticulum.test.mjs inspectSemanticDocumentation SEMANTIC_COMPRESSION; exact source/tree comparison, 1499 words, stale pin rejected by scoped predicate. Native complete oracle pending.",
         "status": "REFUTED"
       }
     ],
