@@ -13,10 +13,13 @@ import {isAbsolute} from 'node:path';
 import {isLocalSourceReceipt,verifyLocalSource} from './session-bootstrap.mjs';
 import {StateVault} from './store.mjs';
 import {cognitiveTurn,MAX_IKANT_RESPONSE_UTF16,verifyLocalTurnReceipt,commonTextFingerprint,addEvidence,retractSourceFamily,sourceFamilySummary,precommitClaimForecast,reconcileClaimOutcome,deriveCognitiveDelta,applyCognitiveDelta,revertCognitiveDelta,forgetMemory,addSchedule,dueTasks,perceiveMedia,proposeLongHorizon,reviseLongHorizon,mcpIsSharedTextTurn,goldReality,engineeringSelfModel,engineeringForecast,engineeringReconcile} from './core.mjs';
-import {openAIProviderFromEnvironment,buildResponseRequest} from './openai-responses.mjs';
+import {openAIProviderFromEnvironment,buildResponseRequest,isOpenAIResponsesPort} from './openai-responses.mjs';
 import {renderOneShell} from './oneshell.mjs';
 import {projectOneShellVisual,renderOneShellReaderHtml} from './oneshell-visual.mjs';
 
+const hostLanguagePorts=new WeakSet();
+// Route is private to the actual local runtime, not a caller-declared label.
+const languagePort=Symbol('local language port');
 const sha=s=>createHash('sha256').update(s).digest('hex');
 const SESSION=/^[a-zA-Z0-9_-]{1,90}$/;
 const keys=new Set(['text','requestId','session','persist']);
@@ -87,15 +90,14 @@ function k2Projection(action,outcome){
  return {status:'NOT_ATTESTED'};
 }
 
-export function sessionChatOneShell({result,state,text,media=null,principal,session,persistence,sourceReceipt=null,compactHostFrame=false}={}){
+export function sessionChatOneShell({result,state,text,media=null,principal,session,persistence,sourceReceipt=null,compactHostFrame=false,[languagePort]:provider=null}={}){
  if(!state||!result||!verifyLocalTurnReceipt({result,state,text,media,principal,session}))
     throw new TypeError('SESSION_CHAT_OWNER_RECEIPT_INVALID');
  const r=result.receipt;
  const slots={
   ESITO:'PASS_SCOPED | LOCAL_NODE_EXECUTED | NOT_NATIVE_CHATGPT',
   A:result.answer,
-  B:compactHostFrame?'iKant Node: facolta coordinate; testo Host candidato validato dal core.':
-    'LOCAL_SESSION_CHAT_NODE: primitive cognitive iKant eseguite in Node locale, senza MCP; Host ChatGPT distinto dal processo.',
+  B:(compactHostFrame?'iKant Node: facolta coordinate; ':'LOCAL_SESSION_CHAT_NODE: primitive cognitive iKant eseguite in Node locale, senza MCP; ')+(r.provider_invoked?(hostLanguagePorts.has(provider)?'testo da relay Host locale validato dal core; identita Host non attestata.':isOpenAIResponsesPort(provider)?'testo da bridge OpenAI Responses validato dal core; origine non attestata.':'testo iniettato validato dal core; origine esterna non attestata.'):'risposta locale del core, senza completamento linguistico iniettato.'),
   PROVA:compactHostFrame?('Turno '+r.turn+'; answer_sha256='+r.answer_sha256+
     '; provider_invoked='+r.provider_invoked+'; source_head_local='+
     (sourceReceipt?.expected_head??'NOT_ATTESTED')+'; ricevuta completa nel record JSONL (nessun link creato).'):
@@ -245,7 +247,7 @@ export function createSessionChatRuntime({vault=new StateVault(),principal='sess
     media:a.media??null,shareMediaWithProvider:a.shareMedia===true,feedback:a.feedback??null,provider,allowReflectiveRepair});
    const evidence={state:proposed.state,result:proposed.result,text:a.text,media:a.media??null,principal,session:a.session};
    if(!verifyLocalTurnReceipt(evidence))throw new Error('LOCAL_PRECOMMIT_RECEIPT_FAILURE');
-   const prelim=sessionChatOneShell({...evidence,persistence:{status:'NOT_COMMITTED_PREFLIGHT'},sourceReceipt:observedSource,compactHostFrame});
+   const prelim=sessionChatOneShell({...evidence,persistence:{status:'NOT_COMMITTED_PREFLIGHT'},sourceReceipt:observedSource,compactHostFrame,[languagePort]:provider});
    const preview=projectOneShellVisual({frame:prelim,route:'SESSION_CHAT_LOCAL_NODE',originalAnswer:proposed.result.answer});
    if(readerHtml)renderOneShellReaderHtml({projection:preview,ownerEvidence:evidence});
    return {...proposed,archive:a.persist?{text:a.text,answer:proposed.result.answer,receipt:proposed.result.receipt}:null};
@@ -256,7 +258,7 @@ export function createSessionChatRuntime({vault=new StateVault(),principal='sess
   });
   const proof={state:result.state,result:result.result,text:a.text,media:a.media??null,principal,session:a.session};
   if(!verifyLocalTurnReceipt(proof))throw new Error('LOCAL_POSTCOMMIT_RECEIPT_FAILURE');
-  const frame=sessionChatOneShell({...proof,persistence:result.persistence,sourceReceipt:observedSource,compactHostFrame});
+  const frame=sessionChatOneShell({...proof,persistence:result.persistence,sourceReceipt:observedSource,compactHostFrame,[languagePort]:provider});
   // Read-only, bounded observer, after the existing postcommit receipt check.
   if(observeDiary)try{observeDiary(diaryObservation(result.result,a.session,result.persistence));}catch{/* diary cannot revoke an accepted answer */}
   const visual=projectOneShellVisual({frame,route:'SESSION_CHAT_LOCAL_NODE',originalAnswer:result.result.answer});
@@ -552,6 +554,7 @@ export async function runHostLanguageLines(input=process.stdin,output=process.st
    emit(envelope);
   });
  };
+ hostLanguagePorts.add(hostProvider);
  const runtime=configuredLocalRuntime(sourceReceipt,{providerOverride:hostProvider,compactHostFrame:true,observeDiary:o=>{if(active&&diaryAfterAccepted&&diary.operatorApproved===true&&diary.userApproved===true&&diary.approvedSession===o.session)active.observation=o;}});
  const lines=createInterface({input,crlfDelay:Infinity});
  try{

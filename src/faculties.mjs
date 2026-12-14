@@ -41,6 +41,72 @@ export function expressionDisposition(text,style='WARM_PRECISE'){
   if(style==='CAREFUL_ATTENTION'||/\b(?:paura|ansia|panico|panic|afraid|distress|suicid\w*|self[- ]harm|overwhelmed|grieving|grief|in lutto|sopraffatt[oa]|disperat[oa]|non ce la faccio|cannot cope|can't cope|can’t cope)\b/u.test(t))return 'CARE';
   return style==='WARM_PRECISE'&&critiqueRequestLanguage(text)!==null?'CRITIQUE':'NEUTRAL';
 }
+
+// CEI/1: transient expressive projection; no authority, persistence or new reasoning owner.
+// A finite IT/EN request recognizer, not a psychological profile or universal parser.
+// The same bounded grammar is consumed by the core and language compiler.
+export function playfulTopic(text){
+ if(typeof text!=='string'||/["“”«»]/u.test(text))return null;
+ const t=reflectiveWord(text.normalize('NFKC')).trim().replace(/’/gu,"'");
+ const m=t.match(/^(?:grazie[, ]+|thanks[, ]+)?(?:spiega (il ciclo dell[' ]acqua|la fotosintesi|come funziona una bicicletta) con (?:una metafora giocosa|un gioco di parole leggero)|explain (the water cycle|photosynthesis|how a bicycle works) with (?:gentle wordplay|a playful metaphor))[.!]?$/u);
+ if(!m)return null;
+ const topic=m[1]??m[2];
+ return /acqua|water cycle/u.test(topic)?'WATER_CYCLE':/fotosintesi|photosynthesis/u.test(topic)?'PHOTOSYNTHESIS':'BICYCLE';
+}
+function archetypalMix(psyche,mode,roles,recheck,trickster){
+ // Historical x_relational score basis: ikant@43ce861a, relational_nuance.py.
+ // Use the existing functional psyche, never an inferred human personality.
+ const bound=(x,lo,hi)=>Math.max(lo,Math.min(hi,Number.isFinite(x)?x:0));
+ const v=bound(psyche?.valence,-1,1),a=bound(psyche?.arousal,0,1),f=bound(psyche?.affiliation,-1,1),b=bound(psyche?.boundary_pressure,0,1);
+ const neg=Math.max(0,-v),pos=Math.max(0,v),aff=Math.max(0,f);
+ const shadow=bound(.55*b+.35*a+.25*neg,0,1),critique=roles.includes('DIALECTICIAN'),horizon=mode==='VERIFY'||mode==='ABSTAIN'||mode==='ASK_FOR_CONTEXT';
+ const scores={SAGE:.35+.28*(1-a)+.18*Number(horizon)+.12*shadow,
+  GUARDIAN:.16+.50*b+.20*neg+.16*Number(critique),DIPLOMAT:.16+.36*aff+.20*(1-b)+.14*Number(roles.includes('DIPLOMAT')),
+  CARE:.16+.46*aff+.22*pos+.12*Number(recheck),DIALECTICIAN:.12+.28*a+.28*b+.18*Number(critique),
+  EXPLORER:.16+.30*pos+.24*(1-b)+.08*Number(mode==='ANSWER'),TRICKSTER:trickster?Math.min(.12,.02+.10*pos*aff*(1-b)):0};
+ const total=Object.values(scores).reduce((x,y)=>x+y,0),r6=x=>Math.round(x*1e6)/1e6;
+ const weights=Object.fromEntries(Object.entries(scores).map(([k,x])=>[k,r6(x/total)]));
+ weights.SAGE=r6(weights.SAGE+1-Object.values(weights).reduce((x,y)=>x+y,0));
+ return {weights,dominant:Object.keys(weights).sort((x,y)=>weights[y]-weights[x])[0],shadow_pressure:r6(shadow),authority:0,persisted:false};
+}
+export function deriveExpressivePolicy({text,reflection,socialRoles=[],needs=[],recheck=false,psyche=null,priorBoundary=0,priorArousal=0,mode='UNKNOWN',scope='UNKNOWN'}){
+ const source=text.normalize('NFKC').replace(/^(?:traduci|translate|trascrivi|transcribe)\b[^:!?]*:[^.!?;]+/iu,' ').replace(/"[^"\n]*"|“[^”]*”|«[^»]*»|(?:^|\s)'[^'\n]+'(?=\s|[.,?!]|$)/gu,' ')
+  .replace(/\b(?:he|she|they)\s+(?:said|reported|wrote)\s+(?:that\s+)?(?:he|she|they)\s+(?:was|were|is|are)\s+[^.!?;]+(?=[.!?;]|$)/giu,' ')
+  .replace(/\b(?:lui|lei|loro)\s+(?:ha|hanno)\s+(?:detto|riferito)\s+(?:che|di)\s+[^.!?;]+(?=[.!?;]|$)/giu,' ');
+ const t=reflectiveWord(source);
+ const cueText=t.replace(/\b(?:non (?:essere|rispondere in modo)|do not be|don't be|not)\s+(?:breve|sintetico|conciso|brief|short|concise)\b/gu,' ')
+  .replace(/\b(?:non (?:darmi|voglio|desidero)|do not (?:give me|want)|don't (?:give me|want))\s+(?:una |a )?(?:risposta breve|brief answer|short answer)\b/gu,' ');
+ // Require a direct interaction cue rather than treating a topic as a user trait.
+ const boundary=priorBoundary*.5>.4||/\b(?:sei (?:un[ao]? )?(?:idiota|stupid[oa])|you(?: are|'re) (?:an? )?(?:idiot|stupid))\b|(?:^|[,;.!?]\s*)\b(?:idiota|idiot|stupid[oa])\b(?=[,;.!?]|$)/u.test(t)&&!/\b(?:non sei|you are not|you aren't)\b/u.test(t);
+ const own=t.replace(/\b(?:if|se|suppose|immagina)\s+(?:i|io|sono|ho)\b[^.!?;]*/gu,' ').replace(/\b(?:non (?:ho|sono)|i am not|i'm not|i do not feel|i don't feel)\s+(?:in ansia|in panico|paura|ansia|afraid|anxious|overwhelmed|grieving)\b/gu,' ');
+ const care=priorArousal*.6+.08>.4||/\b(?:sono (?:in ansia|in panico|in lutto|sopraffatt[oa]|disperat[oa])|ho (?:paura|ansia)|non ce la faccio|i (?:am|feel) (?:afraid|anxious|overwhelmed|grieving|in distress|in panic)|i'm (?:afraid|anxious|overwhelmed|grieving)|i (?:cannot|can't|can’t) cope)\b/u.test(own);
+ const roles=['SAGE'];
+ if(boundary)roles.push('GUARDIAN');
+ if(care)roles.push('CARE');
+ if(!care&&!boundary&&critiqueRequestLanguage(source)!==null&&reflection.operations.includes('COUNTEREXAMPLE'))roles.push('DIALECTICIAN');
+ if(socialRoles.length>1)roles.push('DIPLOMAT');
+ if(reflection.operations.some(x=>['ABDUCE','ABSTRACT'].includes(x)))roles.push('EXPLORER');
+ // Positive allowlist: light figurative phrasing on a bounded educational topic.
+ // Unknown or sensitive tasks, attributed/negated requests, duties and coping do not qualify.
+ const playful_topic=mode==='ANSWER'&&scope==='GENERAL'&&needs.length===0&&!recheck&&!care&&!boundary&&roles.length===1?playfulTopic(text):null;
+ if(playful_topic!==null)roles.push('TRICKSTER');
+ const mix=archetypalMix(psyche,mode,roles,recheck,playful_topic!==null);
+ const delivery=cueText.match(/\b(?:in (?:modo|maniera|forma)|(?:rispondi|spiega) in modo|use (?:a|an)|with a)\s+([^.!?;:]{1,70})/u)?.[1]??'';
+ const simple=/\b(?:semplice|simple|accessible)\b/u.test(delivery)||/\b(?:semplicemente|in parole povere|plain language|for a beginner|per un principiante)\b/u.test(cueText);
+ const brief=/\b(?:breve|brevissimo|sintetico|conciso|short|brief|concise)\b/u.test(delivery)||/\b(?:brevemente|briefly|in sintesi|in brief|rispondi breve)\b/u.test(cueText)||/\b(?:spiega|rispondi|riassumi)\s+in breve\b/u.test(cueText)||/\b(?:dammi|fornisci|scrivi|voglio|preferisco|desidero|chiedo)\s+(?:una )?risposta breve\b|\b(?:give me|write|provide|i want|i prefer)\s+(?:a )?(?:brief|short) answer\b/u.test(cueText);
+ const detailed=/\b(?:dettagliat\w*|approfondit\w*|esaustiv\w*|detailed|thorough)\b/u.test(delivery)||/\b(?:in depth|in detail|in dettaglio|nel dettaglio|passo per passo|detailed answer|risposta dettagliata|voglio dettaglio|voglio dettagli)\b/u.test(cueText);
+ const technical=/\b(?:in linguaggio tecnico|in technical language|use technical language|for an expert|per un esperto)\b/u.test(cueText);
+ const explicitSteps=/\b(?:passo per passo|step by step|step-by-step|in elenco|as a list)\b/u.test(cueText);
+ const formal=/\b(?:con|in|usa) (?:un |uno )?tono formale\b|\b(?:with|in|use) (?:a )?formal (?:tone|register)\b/u.test(cueText);
+
+ const depth=brief&&detailed?'BALANCED_CONFLICT':detailed?'DETAILED':brief?'SHORT':'SHORTEST_SUFFICIENT';
+ const register=simple&&technical?'MIXED_EXPLAIN_TERMS':simple?'ACCESSIBLE':technical?'TECHNICAL':'MATCH_REQUEST';
+ const form=explicitSteps?'FLAT_STEPS_IF_USEFUL':depth==='SHORT'?'PROSE_IF_SUFFICIENT':'PROSE_OR_FLAT_LIST';
+ const tone=formal?'RESPECTFUL_FORMAL':'RESPECTFUL_MATCH_REQUEST';
+ const coping=[...(boundary?['DEESCALATE_BOUNDARY']:[]),...(care?['CARE_AND_MANAGEABLE_NEXT_STEP']:[]),...(recheck?['ACKNOWLEDGE_AND_RECHECK']:[])];
+ return {schema:'ikant-expressive-policy/1',depth,register,form,tone,coping,roles,mix,playful_topic,methods:[...reflection.operations],deferred:[...reflection.deferred_operations],duties:[...needs],authority:0,persisted:false};
+}
+
 // Match only the bounded asserted gender/number forms, not bare stems.
 // Unknown inflections abstain: e.g. porti/porta and porte/porto are distinct.
 function boundedClassMatch(plural,singular,quantifier,article){

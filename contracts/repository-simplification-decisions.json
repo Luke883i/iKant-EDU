@@ -3046,6 +3046,229 @@
           }
         }
       ]
+    },
+    {
+      "schema": "ikant-source-successor/1",
+      "source_base_sha": "f3a681698004fef6c6bce8b1ff638837be9527d0",
+      "source_base_tree": "59b217e144a8828ddd98d635f5bc716651df364c",
+      "authority": 0,
+      "external_release": "BLOCKED_EXTERNAL",
+      "files": [
+        {
+          "path": "README.md",
+          "before": {
+            "mode": "100644",
+            "sha": "76d8374d1db741a6e111c888948f853161195814"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "23ae190c659c0bfd8c99a80d306804092db69097"
+          }
+        },
+        {
+          "path": "contracts/canonical-roadmap.json",
+          "before": {
+            "mode": "100644",
+            "sha": "fe715ac1e2aa43ed85f0f93f7b2c003cf26aff33"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "a87b327170f0876668d249604d0cc62e1a240227"
+          }
+        },
+        {
+          "path": "contracts/documentation-reader-dod.json",
+          "before": {
+            "mode": "100644",
+            "sha": "e4ac933eb4c3aa16d752afdb0f13f49077b4cdfa"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "276cbce8e0bec43b18712a43ad75910371942a3e"
+          }
+        },
+        {
+          "path": "contracts/knowledge-triangle.json",
+          "before": {
+            "mode": "100644",
+            "sha": "3055544bfc5cddbe871c8f85cdbe555603be0f0b"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "0a49796865c595f1f90a6b2579d57b4d72914840"
+          }
+        },
+        {
+          "path": "contracts/session-chat-a-owner-dod.json",
+          "before": {
+            "mode": "100644",
+            "sha": "ec4f1469e7948874f3096a229b1575ba49e445b8"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "5e14fc7fbb1547c592e4ae1ca550a8b337436833"
+          }
+        },
+        {
+          "path": "docs/COGNITIVE_RESPONSIBILITIES.md",
+          "before": {
+            "mode": "100644",
+            "sha": "4ddffcc9274dadd0f70f09d254c41b28cc33904a"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "51115c78c8e83577292a1da9460ba98403ac9b41"
+          }
+        },
+        {
+          "path": "docs/MCP_FIRST_DEVELOPER.md",
+          "before": {
+            "mode": "100644",
+            "sha": "679139d41e089372c394dc1232886b164af204d3"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "adb037cd4e3b79351ac492e14ec8c72dc914b9cf"
+          }
+        },
+        {
+          "path": "docs/ROADMAP.md",
+          "before": {
+            "mode": "100644",
+            "sha": "ac3146a3f7a7890bffafb346da4e6476655f725d"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "c9995538dd1f95e4f0e30049cbfb256b48de06e1"
+          }
+        },
+        {
+          "path": "scripts/adaptive-local-adoption.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "40ece1c5874f0b672176275d4f7d0a9d3a1072f8"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "51b82612ae420d262231caedca87100ad4f4da54"
+          }
+        },
+        {
+          "path": "scripts/adaptive-recurrent-learning.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "bf9b9605fd6e899ae1de323284aaf0bf18b45adb"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "848e3fba4b440f23d74a58395aad4f676f08caba"
+          }
+        },
+        {
+          "path": "scripts/oneshell-language-mutants.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "f56ed0a02d97cdeb8ce669f877d299f66f4319b6"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "166cb22df9521bbc1a2dd84e93d665c7557fcc1b"
+          }
+        },
+        {
+          "path": "src/cognitive-backlog.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "365d945ba2cc87428e29976622e21290042d0daf"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "b62063a5b68532ea0125b78f78c2b78d90164d88"
+          }
+        },
+        {
+          "path": "src/core.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "46bc991a858b02f5050162c25bd76c4ae7a6dcd8"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "6afe27f9b59b00809be6e3d95ec4ae90c048d72a"
+          }
+        },
+        {
+          "path": "src/faculties.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "bb1ffdef6d3c9709afda0e689bb9a823f8a6e070"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "065ce3977371c8990a3c544ba12b8e6cc9f565bb"
+          }
+        },
+        {
+          "path": "src/openai-responses.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "5d7956572e56196f25c3751be288466c80bdd5fc"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "78db9614df3c1b82fe50f085122dbc27648a211e"
+          }
+        },
+        {
+          "path": "src/session-chat.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "836e180785b80b03087b935c3fb3f05b79da8c22"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "09840faef3a8f920f5c5036f60b68449bf58487a"
+          }
+        },
+        {
+          "path": "test/adaptive-recurrent-learning.test.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "231fd27ade5e8d763e8c06be398b370c810b1192"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "dd085ba4c89d67bd8330366a137ef3cfb55ca3dd"
+          }
+        },
+        {
+          "path": "test/cei-local.test.mjs",
+          "before": null,
+          "after": {
+            "mode": "100644",
+            "sha": "d4fa706ec92313930c0493e7b294df50a98f0268"
+          }
+        },
+        {
+          "path": "test/f05-longitudinal-lab.test.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "53eb0dbbf753daee4fa1c196cc8d620620bfa683"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "0b57d760c8cc53205258f4779fc35773a1e9f107"
+          }
+        },
+        {
+          "path": "test/oneshell-r15-physical.test.mjs",
+          "before": null,
+          "after": {
+            "mode": "100644",
+            "sha": "bf5b24db02749d3d18832ce7dc678d51a0d74cae"
+          }
+        }
+      ]
     }
   ]
 }

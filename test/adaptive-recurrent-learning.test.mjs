@@ -937,3 +937,6 @@ test('Central IO B/C source migration preserves an actual predecessor checkpoint
 
 // Current bootstrap source successor: exercise the exact merged PR146 checkpoint.
 test('E2 H1 source migration preserves an actual post-PR146 checkpoint',()=>assertPinnedMethodMigration('01cfc7142c6ae58d84cbb0c36bd991ce268d7572','2db6b0b40b17c21a21800f64b6ef72ffad797c0f5dbaea73ab6f5f7e3974cd1a','d843326a44eb36ad8f08c80ca1f498993f8a5344'));
+
+// CEI/1-bis changes the source method epoch, not the cognitive state ABI.
+test('CEI source migration preserves an actual post-PR147 checkpoint',()=>assertPinnedMethodMigration('f3a681698004fef6c6bce8b1ff638837be9527d0','c0b87ed7eb175858703ed876306f99654c0b97ecb9c4e697c5bf569ac73065de','40ece1c5874f0b672176275d4f7d0a9d3a1072f8'));
