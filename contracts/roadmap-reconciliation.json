@@ -547,7 +547,7 @@
       {
         "path": "contracts/documentation-reader-dod.json",
         "before": "100644 blob e4ac933eb4c3aa16d752afdb0f13f49077b4cdfa",
-        "after": "100644 blob f0109289604be595045ce28e0533ab8d2c44a22c"
+        "after": "100644 blob 19192c97491596f92df05d84815cbf094cc39cca"
       },
       {
         "path": "contracts/knowledge-triangle.json",
@@ -557,7 +557,7 @@
       {
         "path": "contracts/repository-simplification-decisions.json",
         "before": "100644 blob fd09447756b285c16f79c79cc87c1df8ec8ec0ed",
-        "after": "100644 blob 4273aa62e9090ac2218d1024cf4a15dc8d160509"
+        "after": "100644 blob 6fb9421f273bd06714e4360725911e6ce0d6459a"
       },
       {
         "path": "contracts/session-chat-a-owner-dod.json",
@@ -582,12 +582,12 @@
       {
         "path": "scripts/adaptive-local-adoption.mjs",
         "before": "100644 blob 40ece1c5874f0b672176275d4f7d0a9d3a1072f8",
-        "after": "100644 blob 4bd0cf649c5e2ffc3c1f36ea005c2dc9aa553eb9"
+        "after": "100644 blob 35a8aa5f9d1702ee60b24d0a8232a2896143a939"
       },
       {
         "path": "scripts/adaptive-recurrent-learning.mjs",
         "before": "100644 blob bf9b9605fd6e899ae1de323284aaf0bf18b45adb",
-        "after": "100644 blob 9745b133b74519f85fc6502cbe5a50041758376b"
+        "after": "100644 blob 4b7fe5dc33c4e1f40b47440aa126927b17c216c2"
       },
       {
         "path": "src/cognitive-backlog.mjs",
@@ -612,7 +612,7 @@
       {
         "path": "src/session-chat.mjs",
         "before": "100644 blob 836e180785b80b03087b935c3fb3f05b79da8c22",
-        "after": "100644 blob 2419376afe144ef7ad52b248d3177a73ae79695e"
+        "after": "100644 blob 09840faef3a8f920f5c5036f60b68449bf58487a"
       },
       {
         "path": "test/adaptive-recurrent-learning.test.mjs",
@@ -622,7 +622,7 @@
       {
         "path": "test/cei-local.test.mjs",
         "before": null,
-        "after": "100644 blob 178a47a6ff276e2458867dc98eafffc95495810b"
+        "after": "100644 blob 0fb28430e937c5754cfd1497ccfd837aa67e6fda"
       }
     ],
     "schema": "ikant-roadmap-convergence-trace/2",
@@ -630,7 +630,7 @@
     "decision": "REPLAN",
     "intent": "Fix causal attribution and integrate proportionate expressive policy, including owner-selected historical weighted archetypes and bounded TRICKSTER.",
     "before_assessment": "PR147 qualifies current source-lock. Native green baseline still allows the observed direct-core response to be labelled as Host candidate. Previous CEI local policy omitted historical weights and TRICKSTER; owner now requires both.",
-    "after_assessment": "Exact candidate runtime and test blobs materialized. Reconstructed Node suite 75/75 and 17 physical CEI lesions intercepted with positive controls; inherited boundary restraint, source pins and scoped playful actual local effects preserved. Weight restoration is owner-selected, not proven necessary. Authentic native CI, checkpoint migration, census receipt and human value pending.",
+    "after_assessment": "Exact candidate runtime and test blobs materialized. Reconstructed Node suite 75/75 and 17 physical CEI lesions intercepted with positive controls; inherited boundary restraint, source pins and scoped playful actual local effects preserved. Weight restoration is owner-selected, not proven necessary. Native prior run exposed the stale census (regenerated) and an invalid Host baseline; the compact B limit was reproduced locally and the route text shortened. All 75 local tests and 17 physical lesions rerun successfully after the fix. Exact final native CI, checkpoint migration and human value pending.",
     "next_action": "Open isolated draft for native CI; recompute census on exact authentic runner tree, requalify checkpoint and all consumers, stop on a surviving target counterexample or missing external oracle.",
     "rollback": "Discard isolated candidate or revert exact source/packet/receipt commits; retain prior verified package and state, never replay uncertain effects or restore revoked data.",
     "falsifiers": [

@@ -97,7 +97,7 @@ export function sessionChatOneShell({result,state,text,media=null,principal,sess
  const slots={
   ESITO:'PASS_SCOPED | LOCAL_NODE_EXECUTED | NOT_NATIVE_CHATGPT',
   A:result.answer,
-  B:(compactHostFrame?'iKant Node: facolta coordinate; ':'LOCAL_SESSION_CHAT_NODE: primitive cognitive iKant eseguite in Node locale, senza MCP; ')+(r.provider_invoked?(hostLanguagePorts.has(provider)?'candidato linguistico dal relay Host locale validato dal core; identita Host non attestata.':isOpenAIResponsesPort(provider)?'candidato linguistico dal bridge OpenAI Responses validato dal core; origine esterna non attestata.':'candidato linguistico iniettato validato dal core; origine esterna non attestata.'):'risposta locale del core, senza completamento linguistico iniettato.'),
+  B:(compactHostFrame?'iKant Node: facolta coordinate; ':'LOCAL_SESSION_CHAT_NODE: primitive cognitive iKant eseguite in Node locale, senza MCP; ')+(r.provider_invoked?(hostLanguagePorts.has(provider)?'testo da relay Host locale validato dal core; identita Host non attestata.':isOpenAIResponsesPort(provider)?'testo da bridge OpenAI Responses validato dal core; origine non attestata.':'testo iniettato validato dal core; origine esterna non attestata.'):'risposta locale del core, senza completamento linguistico iniettato.'),
   PROVA:compactHostFrame?('Turno '+r.turn+'; answer_sha256='+r.answer_sha256+
     '; provider_invoked='+r.provider_invoked+'; source_head_local='+
     (sourceReceipt?.expected_head??'NOT_ATTESTED')+'; ricevuta completa nel record JSONL (nessun link creato).'):

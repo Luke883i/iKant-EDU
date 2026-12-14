@@ -26,7 +26,7 @@ const pins={
  'src/render-ingress.mjs':'8ab60fa8011e741186d12cfe222e251a405c98bf',
  'src/server.mjs':'df26d6665275dd1ee4c04ff03d0f0399c6aa83ae',
  'src/session-bootstrap.mjs':'47b1a36be20aa25fc92e50d13789a2ba1034fb9d',
- 'src/session-chat.mjs':'2419376afe144ef7ad52b248d3177a73ae79695e',
+ 'src/session-chat.mjs':'09840faef3a8f920f5c5036f60b68449bf58487a',
  'src/shared-ux-projection.mjs':'8a7144d0c06f324f99683e3a834455e50ee1baba',
  'src/store.mjs':'7cd4fb59ceb2ce75132bd6bf89370f2e165eb400',
  'src/witness-fence.mjs':'db7a4f2d441a326a2c67b1c1ce6ac1b0875a1c2b'};
