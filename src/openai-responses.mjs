@@ -1,7 +1,9 @@
 // OpenAI Responses bridge: one external provider, one existing iKant core.
 // No chat-host impersonation, no second state writer, no implicit activation.
 import {MAX_IKANT_RESPONSE_UTF16,priorityDisclosure} from './core.mjs';
-import {expressionDisposition} from './faculties.mjs';
+import {expressionDisposition,playfulTopic} from './faculties.mjs';
+const responsePorts=new WeakSet();
+export const isOpenAIResponsesPort=provider=>typeof provider==='function'&&responsePorts.has(provider);
 export const OPENAI_RESPONSES_URL='https://api.openai.com/v1/responses';
 const BASE=[
   'Answer the user request directly, accurately and helpfully.',
@@ -60,6 +62,21 @@ export function compileFaculties(prompt){
    hints.push(JOINT_DUTIES[need]+': '+priorityDisclosure(need,'en')+' Preserve this boundary in the delivered answer.');
   if(Array.isArray(prompt.steps)&&prompt.steps.length>1)
    hints.push('REASONING: address the bounded decomposition in a coherent answer: separate the main question, relevant prerequisites and conclusions; no hidden reasoning trace.');
+  const policy=prompt.expressive_policy;
+  if(policy){
+   const depth={SHORT:'Be concise without omitting necessary facts or duties.',DETAILED:'Give the detail needed for the requested depth.',BALANCED_CONFLICT:'Answer first, then necessary elaboration.',SHORTEST_SUFFICIENT:'Use the shortest sufficient answer.'};
+   const register={ACCESSIBLE:'Use accessible words; explain essential terms.',TECHNICAL:'Use precise technical terminology.',MIXED_EXPLAIN_TERMS:'Use accurate technical terms and explain them plainly.',MATCH_REQUEST:'Match the explicit register and relevant vocabulary, not personal traits.'};
+   const form={FLAT_STEPS_IF_USEFUL:'Use ordered flat steps when useful.',PROSE_IF_SUFFICIENT:'Prefer compact prose if sufficient.',PROSE_OR_FLAT_LIST:'Use prose or a flat list according to the task.'};
+   const roles={SAGE:'answer first, precise and intellectually independent',GUARDIAN:'maintain respectful boundaries without retaliation; do not infer personal traits or use sarcasm',CARE:'use careful, precise language; respond to expressed need without diagnosis or unnecessary confrontation',DIALECTICIAN:'examine the requested premise, remain intellectually independent, challenge the claim, not the person; use a relevant counterexample',DIPLOMAT:'distinguish explicitly identified interests and tradeoffs',EXPLORER:'explore relevant alternatives as hypotheses, not facts',TRICKSTER:'use gentle non-personal wordplay or a clearly figurative analogy only when explicitly requested; never mock or weaken factual accuracy'};
+   const coping={DEESCALATE_BOUNDARY:'',CARE_AND_MANAGEABLE_NEXT_STEP:'Offer a manageable next step if relevant.',ACKNOWLEDGE_AND_RECHECK:'Acknowledge attributed feedback and recheck; do not claim correction without evidence.'};
+   const keys=(v,o)=>Array.isArray(v)&&new Set(v).size===v.length&&v.every(k=>Object.hasOwn(o,k));
+   if(policy.schema!=='ikant-expressive-policy/1'||policy.authority!==0||policy.persisted!==false||!Object.hasOwn(depth,policy.depth)||!Object.hasOwn(register,policy.register)||!Object.hasOwn(form,policy.form)||!['RESPECTFUL_FORMAL','RESPECTFUL_MATCH_REQUEST'].includes(policy.tone)||!keys(policy.roles,roles)||!policy.roles.includes('SAGE')||!keys(policy.coping,coping)||JSON.stringify(policy.duties)!==JSON.stringify(needs)||JSON.stringify(policy.methods)!==JSON.stringify(prompt.reflective_goal?.operations)||JSON.stringify(policy.deferred)!==JSON.stringify(prompt.reflective_goal?.deferred_operations))throw Error('IKANT_EXPRESSIVE_POLICY_INVALID');
+   const mix=policy.mix,w=mix?.weights,all=Object.keys(roles);
+   if(!mix||mix.authority!==0||mix.persisted!==false||!w||Object.keys(w).length!==all.length||!all.every(k=>Object.hasOwn(w,k)&&Number.isFinite(w[k])&&w[k]>=0&&w[k]<=1)||Math.abs(Object.values(w).reduce((a,b)=>a+b,0)-1)>1e-6||!Number.isFinite(mix.shadow_pressure)||mix.shadow_pressure<0||mix.shadow_pressure>1||mix.dominant!==Object.keys(w).sort((a,b)=>w[b]-w[a])[0]||w.TRICKSTER>.12||policy.roles.includes('TRICKSTER')!==(w.TRICKSTER>0)||(w.TRICKSTER>0&&(prompt.mode!=='ANSWER'||prompt.subject_scope!=='GENERAL'||needs.length||policy.coping.length||policy.roles.length!==2||playfulTopic(prompt.user)===null||policy.playful_topic!==playfulTopic(prompt.user)))||(!w.TRICKSTER&&policy.playful_topic!==null))throw Error('IKANT_EXPRESSIVE_POLICY_INVALID');
+   hints.push('SOCIAL: '+roles.SAGE+'. '+[depth[policy.depth],register[policy.register],form[policy.form],policy.tone==='RESPECTFUL_FORMAL'?'Use a respectful formal tone.':'Maintain a respectful tone.',...policy.coping.map(c=>coping[c]),'Preserve attribution, uncertainty and every mandatory duty.'].filter(Boolean).join(' '));
+   for(const role of policy.roles.filter(r=>!['SAGE','DIPLOMAT','EXPLORER'].includes(r)))hints.push('SOCIAL: '+roles[role]+'.');
+   hints.push('SOCIAL: archetypal emphasis: '+[...policy.roles].sort((a,b)=>w[b]-w[a]).map(k=>k+'='+w[k].toFixed(6)).join('; ')+'. Relative expressive emphasis only; never override the selected methods, duties or boundaries.');
+  }else{
   const expression=expressionDisposition(prompt.user,prompt.affective_style);
   if(expression==='BOUNDARY')
    hints.push('SOCIAL: maintain respectful boundaries without changing evidence strength or inferring personal traits. No sarcasm or personal criticism.');
@@ -69,6 +86,7 @@ export function compileFaculties(prompt){
    hints.push('SOCIAL: examine the requested premise, remain intellectually independent, state a relevant counterexample or limitation if available, and distinguish criticism of a claim from criticism of the person. Preserve attribution, uncertainty and every mandatory duty.');
   else
    hints.push('SOCIAL: be direct and intellectually independent; adapt depth to the request, avoid ornamental skepticism or unrequested severity. Preserve attribution, uncertainty and every mandatory duty.');
+  }
   const operations=prompt.reflective_goal?.operations??[];
   const methods={DEDUCE:'derive only consequences of stated premises; distinguish validity from truth',
    ABDUCE:'compare plausible explanations and state what would distinguish them; hypotheses are not facts',
@@ -76,9 +94,9 @@ export function compileFaculties(prompt){
    COUNTEREXAMPLE:'test the proposed conclusion against a relevant counterexample'};
   for(const operation of ['DEDUCE','ABDUCE','ABSTRACT','COUNTEREXAMPLE'])if(Array.isArray(operations)&&operations.includes(operation))
    hints.push('REASONING: '+methods[operation]+'.');
-  if(prompt.reflective_goal?.style==='SIMPLE')hints.push('SEMANTIC: explain in simple accessible language without losing accuracy.');
-  if(prompt.reflective_goal?.style==='SHORT')hints.push('SEMANTIC: concise unless the question or mandatory duties need more detail.');
-  if(prompt.reflective_goal?.style==='DETAILED')hints.push('SEMANTIC: give sufficient detail to answer the requested depth; respect the output bound.');
+  if(!policy&&prompt.reflective_goal?.style==='SIMPLE')hints.push('SEMANTIC: explain in simple accessible language without losing accuracy.');
+  if(!policy&&prompt.reflective_goal?.style==='SHORT')hints.push('SEMANTIC: concise unless the question or mandatory duties need more detail.');
+  if(!policy&&prompt.reflective_goal?.style==='DETAILED')hints.push('SEMANTIC: give sufficient detail to answer the requested depth; respect the output bound.');
   if(prompt.repair?.schema==='ikant-edu-repair-request/1')
    hints.push('OBSERVER: re-evaluate the previous candidate against the actual question and stated constraints; do not simply increase lexical overlap.');
  }
@@ -151,6 +169,7 @@ export function createOpenAIResponsesProvider({apiKey,model,fetchFn=fetch,timeou
  provider.direct=async text=>call({user:text},'LLM_ONLY');
  provider.meta=Object.freeze({kind:'OPENAI_RESPONSES',model,endpoint:OPENAI_RESPONSES_URL,
   api_key:'NEVER_REPORTED',base_instructions_identical:true,remote_execution:'ONLY_ON_EXPLICIT_CALL'});
+ responsePorts.add(provider);
  return provider;
 }
 export function openAIProviderFromEnvironment(env=process.env,options={}){

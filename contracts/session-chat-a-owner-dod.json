@@ -297,9 +297,9 @@
           "D11",
           "D13"
         ],
-        "contract": "Sole presentation owner; original A or blank, honest attributed B and literal status; one frame; verified logo with real renderer or explicit fallback; authorized originals accessible; no implied installation.",
-        "positive": "All six slots and UTF-16 bytes preserved; header, source and fallback correct; user can access approved originals; same visual owner across supported routes.",
-        "negative": "Byte-perfect logo missing on device; visual A altered incl Unicode; fake button or file link; private log auto-attached; hash implies installed owner; percent hides external gate.",
+        "contract": "Sole presentation owner; original A or blank, honest attributed B and literal status; one frame; verified logo with real renderer or explicit fallback; authorized originals accessible; no implied installation. CEI03/07: independently regulate depth, register, language, tone and existing voice forms before admission; the shortest sufficient answer preserves every necessary disclosure and exact admitted A.",
+        "positive": "All six slots and UTF-16 bytes preserved; header, source and fallback correct; user can access approved originals; same visual owner across supported routes. Bounded short/detailed, accessible/technical and structured delivery specimens preserve receipts and original A; see test/cei-local.test.mjs.",
+        "negative": "Byte-perfect logo missing on device; visual A altered incl Unicode; fake button or file link; private log auto-attached; hash implies installed owner; percent hides external gate. Quoted, reported or negated preference changes delivery; mandatory information is omitted for brevity; post-admission rewriting or additional turn.",
         "owners": [
           "project/ONESHELL_PRESENTATION.md",
           "src/oneshell-visual.mjs",
@@ -332,9 +332,9 @@
           "D06",
           "D12"
         ],
-        "contract": "Human authorizes, Host discovers/formulates/presents, core admits A, StateVault sole writer; distinguish Host callback from remote provider and evidence from external truth. No autonomy/superiority claim from admission.",
-        "positive": "Route and provenance correctly labelled, admitted linguistic candidate attributed, no extra writer. Scoped independent research may be run separately.",
-        "negative": "HOST relay called autonomous cognition; provider_invoked implies Internet; research citation silently becomes core evidence; status spoof or injection; fabricated permission.",
+        "contract": "Human authorizes, Host discovers/formulates/presents, core admits A, StateVault sole writer; distinguish Host callback from remote provider and evidence from external truth. No autonomy/superiority claim from admission. CEI02/04/05/06: one functional identity with the historical x_relational seven-archetype numerical score basis (ikant@43ce861a, relational_nuance.py) adapted to the current functional psyche and modes; normalized weights, dominant and shadow pressure are transient. Eligibility is separate: SAGE always, GUARDIAN, CARE, DIALECTICIAN, DIPLOMAT and EXPLORER when justified; TRICKSTER restored at owner direction, capped at 0.12 and allowed only on a bounded explicit low-risk figurative request with no conflicting duty or coping. Existing cognitive methods, evidence, permissions and StateVault are preserved; no persistent user profile. The local fallback and existing language compiler consume the projection; direct, injected, actual local Host relay and configured provider bridge remain distinct, without promoting external identity.",
+        "positive": "Route and provenance correctly labelled, admitted linguistic candidate attributed, no extra writer. Scoped independent research may be run separately. Correlated direct and injected routes, real local carrier and bridge with synthetic transport; independent depth/register, concurrent care/boundaries, inherited restraint, recheck after attributed feedback, exact A and state; seven normalized scores, weighted advisory compiler and topic-specific playful local examples; see test/cei-local.test.mjs.",
+        "negative": "HOST relay called autonomous cognition; provider_invoked implies Internet; research citation silently becomes core evidence; status spoof or injection; fabricated permission. Fixed or caller-forged origin, keyword topic mistaken for personal trait, compulsory facet, hostile mirroring, lost duty, fabricated correction, nonfinite or forged weights, unrequested/high-risk wordplay, new state or authority.",
         "owners": [
           "src/session-chat.mjs",
           "src/openai-responses.mjs",
@@ -348,7 +348,7 @@
           "test/edu-host-contract.test.mjs",
           "test/session-answer-boundary.test.mjs"
         ],
-        "external": "Causal contribution and independent comparative value remain K5, not a required superiority proof for technical candidate."
+        "external": "Causal contribution and independent comparative value remain K5, not a required superiority proof for technical candidate. CEI09: actual language quality, coping appropriateness and field benefit require independently authored and assessed paired responses; synthetic callbacks prove no human benefit. Historical coefficient restoration is owner-selected, not proven necessary or optimal."
       }
     ],
     "findings": [

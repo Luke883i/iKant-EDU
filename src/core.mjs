@@ -5,7 +5,7 @@ import {selectCoreControl} from './decision-control-admission.mjs';
 import {readOperatorTrustWitnesses, readOperatorFocusContext, deploymentMode} from './focus-trust-policy.mjs';
 import { fileURLToPath } from 'node:url';
 import {isLocalSourceReceipt,verifyLocalSource} from './session-bootstrap.mjs';
-import {semanticConcepts,semanticSimilarity,compareBoundedPropositions,inferSocialContext,proposeLongHorizon,initialProcedural,updateProcedural,proceduralCaution,perceiveMedia,deriveEpistemicHorizon,deriveConceptRelations,deriveStakeholderQuestions,reviseLongHorizon,deriveReflectiveFrame,observeReflectiveAnswer,expressionDisposition,critiqueRequestLanguage,boundedCounterexample} from './faculties.mjs';
+import {semanticConcepts,semanticSimilarity,compareBoundedPropositions,inferSocialContext,proposeLongHorizon,initialProcedural,updateProcedural,proceduralCaution,perceiveMedia,deriveEpistemicHorizon,deriveConceptRelations,deriveStakeholderQuestions,reviseLongHorizon,deriveReflectiveFrame,observeReflectiveAnswer,expressionDisposition,critiqueRequestLanguage,boundedCounterexample,deriveExpressivePolicy} from './faculties.mjs';
 export {semanticConcepts,semanticSimilarity,compareBoundedPropositions,inferSocialContext,proposeLongHorizon,initialProcedural,updateProcedural,proceduralCaution,perceiveMedia,deriveEpistemicHorizon,deriveConceptRelations,deriveStakeholderQuestions,reviseLongHorizon,deriveReflectiveFrame,observeReflectiveAnswer} from './faculties.mjs';
 
 const ontologyPath = fileURLToPath(new URL('../ontology.json', import.meta.url));
@@ -1381,7 +1381,7 @@ export function priorityDisclosure(priority,lang){
   };
   return (messages[priority]??[])[it?0:1]??'';
 }
-function formatFallback(text,plan,lang,style,remembered){
+function formatFallback(text,plan,lang,style,remembered,expressive=null){
   const sensor=plan.integration.faculties.perception;
   if(plan.mode==='SENSOR_METADATA_ONLY'){
     const observation=JSON.stringify(sensor.signal??{});
@@ -1389,7 +1389,7 @@ function formatFallback(text,plan,lang,style,remembered){
       `I measured only local signal properties: ${observation}. No object recognition, speech transcription or externally verified semantics are claimed.`;
   }
   const short=text.slice(0,150), it=lang==='it';
-  const expression=plan.integration.cognition_policy?expressionDisposition(text,style):null;
+  const expression=expressive?(expressive.roles.includes('DIALECTICIAN')?'CRITIQUE':expressive.roles.includes('CARE')?'CARE':'NEUTRAL'):plan.integration.cognition_policy?expressionDisposition(text,style):null;
   const critical=expression==='CRITIQUE';
   const head=critical?(it?'Non concedo la premessa per il solo fatto che sia stata formulata. Cerchiamo il controesempio decisivo.':'A stated premise is not entitled to assent. Find the decisive counterexample.'):
     it?`Affronto la richiesta: «${short}».`:`I will address: “${short}”.`;
@@ -1398,7 +1398,7 @@ function formatFallback(text,plan,lang,style,remembered){
   const steps=stages.length?(it?'Per procedere, conviene ':'To proceed, we should ')+stages.join(it?'; poi ':'; then ')+'.':'';
   const known=remembered.length?(it?`Contesto ricordato in questa sessione: ${remembered.map(x=>x.text).join('; ').slice(0,350)}.`:`Current-session context: ${remembered.map(x=>x.text).join('; ').slice(0,350)}.`):'';
   const caution=it?'Questa è una guida strutturata locale, non una verifica di fatti esterni né una risposta generata da un LLM.':'This is a structured local guide, not external fact checking or LLM-generated advice.';
-  const tone=style==='CALM_BOUNDARIES'?(it?'Mantengo un tono rispettoso e non rispondo con ostilità.':'I will keep a respectful tone without hostility.') :
+  const tone=(expressive?expressive.roles.includes('GUARDIAN'):style==='CALM_BOUNDARIES')?(it?'Mantengo un tono rispettoso e non rispondo con ostilità.':'I will keep a respectful tone without hostility.') :
     expression==='CARE'?(it?'Distinguo con cautela ciò che sappiamo da ciò che richiede verifica.':'I will distinguish carefully what is known from what needs checking.'):'';
   const focus=priorityDisclosure(plan.integration.priority,lang);
   const secondary=plan.integration.needs.filter(x=>x!==plan.integration.priority &&
@@ -1414,7 +1414,16 @@ function formatFallback(text,plan,lang,style,remembered){
     plan.mode==='VERIFY'?(it?'Prima di concludere, serve una fonte verificabile pertinente.':'A relevant verifiable source is needed before concluding.'):
     plan.mode==='ASK_FOR_CONTEXT'?(it?'Puoi indicare il fatto o il documento che vuoi recuperare?':'Which fact or document should I retrieve?'):
     (it?'Il prossimo passo è chiarire l’informazione decisiva mancante.':'Next, clarify the most decision-relevant missing information.');
-  return [head,tone,focus,secondary,horizonGap,steps,known,boundedHypotheses,caution,end].filter(Boolean).join(' ');
+  const care=expressive?.coping.includes('CARE_AND_MANAGEABLE_NEXT_STEP')?(it?'Affrontiamo un passo gestibile alla volta.':'We can address one manageable step at a time.'):'';
+  // The request echo is optional; the bounded disclosures and guide are not.
+  const relational=expressive?.mix.weights.CARE>expressive?.mix.weights.GUARDIAN?[care,tone]:[tone,care];
+  const playful=expressive?.roles.includes('TRICKSTER')&&expressive.mix.weights.TRICKSTER>0?({
+    WATER_CYCLE:it?'Immagina un viaggio circolare dell’acqua: evapora, condensa e ritorna al suolo.':'Picture water taking a round trip: it evaporates, condenses, and returns to the ground.',
+    PHOTOSYNTHESIS:it?'Come una piccola cucina solare, la pianta usa la luce per produrre zuccheri da acqua e anidride carbonica.':'Like a tiny solar kitchen, the plant uses light to make sugars from water and carbon dioxide.',
+    BICYCLE:it?'Come una staffetta, il movimento passa dai pedali alla ruota attraverso la trasmissione.':'Like a relay, movement passes from pedals to the wheel through the drivetrain.'
+  }[expressive.playful_topic]??''):'';
+  const pieces=[expressive?.depth==='SHORT'&&!critical?'':head,...relational,playful,focus,secondary,horizonGap,steps,known,boundedHypotheses,caution,end].filter(Boolean);
+  return expressive?.depth==='DETAILED'&&expressive.form==='FLAT_STEPS_IF_USEFUL'&&steps?[pieces.slice(0,pieces.indexOf(steps)).join(' '),pieces.slice(pieces.indexOf(steps)).join(' ')].filter(Boolean).join('\n\n'):pieces.join(' ');
 }
 // The same typed duties feed both local output and the external language bridge.
 // Disclosure is a software obligation, not proof of world truth or utility.
@@ -1432,9 +1441,9 @@ function jointDelivery(frame,answer,providerUsed,language){
     answer.includes(priorityDisclosure(id,language))?'LOCAL_DISCLOSED':'LOCAL_MISSING'})),
   semantic_utility:'NOT_INDEPENDENTLY_MEASURED',authority:0};
 }
-function makePrompt(intent,plan,attention,claims,shareMemory,shareMedia=false,reflection=null,regulation=null){
+function makePrompt(intent,plan,attention,claims,shareMemory,shareMedia=false,reflection=null,regulation=null,expressive=null){
   return {identity:'iKant',role:'educational bounded cognitive method',user:intent.original,language:intent.language,
-    reflective_goal:reflection, response_policy:{natural_language_only:true,adaptive_length:true,
+    reflective_goal:reflection, ...(expressive?{expressive_policy:structuredClone(expressive)}:{}), response_policy:{natural_language_only:true,adaptive_length:true,
       single_paragraph:false,no_markdown_structure:false,continuous_prose:false,structured_voice:'BOUNDED_TEXT_V1',
       no_internal_codes_unless_technical_request:true,no_hidden_reasoning_trace:true,
       answer_first:true,no_unsupported_claims:true},
@@ -1774,7 +1783,7 @@ function boundedRepairOracle(question,answer){
 }
 // Pure, read-only construction of the bounded local answer. No provider, state
 // writer or authority is introduced; receipt and decision remain in cognitiveTurn.
-function deriveBoundedFallback({msg,intent,plan,psyche,attention,perception,reflection,regulationPre,next}) {
+function deriveBoundedFallback({msg,intent,plan,psyche,attention,perception,reflection,regulationPre,next,expressive}) {
    // The formal conclusion is bounded to explicit user premises; never call it
    // independent world evidence or a general-purpose syllogism solver.
    const formal=reflection.conclusion;
@@ -1793,7 +1802,7 @@ function deriveBoundedFallback({msg,intent,plan,psyche,attention,perception,refl
        ['MULTI_STAKEHOLDER_IMPACT','EXPLICIT_AUTHORIZATION_FOR_MATERIAL_ACTION','SENSOR_SEMANTICS_NOT_VERIFIED'].includes(x))
        .slice(0,2).map(x=>priorityDisclosure(x,intent.language))].filter(Boolean).join(' ');
    const baseFallback=directBoundaryAnswer?(priorityNote?directBoundaryAnswer+' '+priorityNote:directBoundaryAnswer):
-     formatFallback(msg,plan,intent.language,relationalStyle(psyche),attention);
+     formatFallback(msg,plan,intent.language,relationalStyle(psyche),attention,expressive);
    // Observable, bounded integration: only a *joint* recorded contradiction and
    // caller-reported error adds an explicit reconciliation cue. No world claim.
    const fallback=regulationPre.interaction.joint_reconciliation_required?
@@ -1855,7 +1864,7 @@ function deriveBoundedFallback({msg,intent,plan,psyche,attention,perception,refl
 // A bounded provider boundary, not a new authority: the caller controls whether
 // an already-injected provider exists and permits at most one revision.
 function resolveTurnResponse({msg,fallback,provider,intent,plan,attention,claims,
-  reflection,regulationPre,allowReflectiveRepair,shareMemoryWithProvider,shareMediaWithProvider}){
+  reflection,regulationPre,expressive,allowReflectiveRepair,shareMemoryWithProvider,shareMediaWithProvider}){
   // No provider: preserve the original synchronous local-turn completion path.
   // Awaiting an already-resolved Promise here would change caller scheduling.
   if(provider===null){
@@ -1870,7 +1879,7 @@ function resolveTurnResponse({msg,fallback,provider,intent,plan,attention,claims
     // A fresh policy is constructed for each provider call. In particular, the
     // first (untrusted) provider can mutate its prompt; never reuse it for repair.
     const promptForAttempt=()=>makePrompt(intent,plan,attention,claims,
-      shareMemoryWithProvider===true,shareMediaWithProvider===true,reflection,regulationPre);
+      shareMemoryWithProvider===true,shareMediaWithProvider===true,reflection,regulationPre,expressive);
     // The observer is advisory. Only an already-authorized injected provider can
     // repair a response, and at most once before the single state transition.
     const checkedProviderAnswer=async prompt=>{
@@ -2185,8 +2194,10 @@ export async function cognitiveTurn({text,state=null,principal='local',session='
   // from the same scoped state and its already-validated integration frame.
   const regulationPre=deriveSelfRegulation({state:next,integration:plan.integration,intent,feedbackBinding});
   const reflection=recurrentReflection(intent,next,plan.integration);
+  const expressive=plan.integration.cognition_policy?deriveExpressivePolicy({text:msg,reflection,
+    socialRoles:plan.integration.faculties.social.stakeholders.map(x=>x.role),needs:plan.integration.needs,recheck:regulationPre.correction.error_recheck_requested,psyche,priorBoundary:prevPsyche.boundary_pressure,mode:plan.mode,scope:intent.subject_scope}):null;
   const {fallback,directBoundaryAnswer,coordinatedLocalAnswer}=deriveBoundedFallback({
-    msg,intent,plan,psyche,attention,perception,reflection,regulationPre,next
+    msg,intent,plan,psyche,attention,perception,reflection,regulationPre,next,expressive
   });
   const acquiredAnswer=dialogueLearned?(intent.language==='it'?
     'Conoscenze registrate come dichiarazioni attribuite. Fonte: user:'+dialogueLearned.sourceId+'. Nessuna verita esterna attestata.':
@@ -2194,7 +2205,7 @@ export async function cognitiveTurn({text,state=null,principal='local',session='
   const modelAnswer=(perception.present||feedback!==null?null:
     acquiredAnswer??(coherent?scoped?.answer??null:(dialogueEnabled?answerDialogueKnowledge(next,msg,now):null))??documentationAnswer??dialogueCompositionAnswer(msg,next,now)??(reflection.counterexample&&plan.integration.cognition_policy?fallback:null))??coordinatedLocalAnswer;
   const reply=resolveTurnResponse({
-    msg,fallback:modelAnswer??fallback,provider:modelAnswer===null?provider:null,intent,plan,attention,claims,reflection,regulationPre,
+    msg,fallback:modelAnswer??fallback,provider:modelAnswer===null?provider:null,intent,plan,attention,claims,reflection,regulationPre,expressive,
     allowReflectiveRepair,shareMemoryWithProvider,shareMediaWithProvider
   });
   const {response,provider_used,responseObservation}=provider===null?reply:await reply;
