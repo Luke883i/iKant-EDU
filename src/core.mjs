@@ -2195,7 +2195,7 @@ export async function cognitiveTurn({text,state=null,principal='local',session='
   const regulationPre=deriveSelfRegulation({state:next,integration:plan.integration,intent,feedbackBinding});
   const reflection=recurrentReflection(intent,next,plan.integration);
   const expressive=plan.integration.cognition_policy?deriveExpressivePolicy({text:msg,reflection,
-    socialRoles:plan.integration.faculties.social.stakeholders.map(x=>x.role),needs:plan.integration.needs,recheck:regulationPre.correction.error_recheck_requested,psyche,priorBoundary:prevPsyche.boundary_pressure,mode:plan.mode,scope:intent.subject_scope}):null;
+    socialRoles:plan.integration.faculties.social.stakeholders.map(x=>x.role),needs:plan.integration.needs,recheck:regulationPre.correction.error_recheck_requested,psyche,priorBoundary:prevPsyche.boundary_pressure,priorArousal:prevPsyche.arousal,mode:plan.mode,scope:intent.subject_scope}):null;
   const {fallback,directBoundaryAnswer,coordinatedLocalAnswer}=deriveBoundedFallback({
     msg,intent,plan,psyche,attention,perception,reflection,regulationPre,next,expressive
   });

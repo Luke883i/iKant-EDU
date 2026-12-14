@@ -69,7 +69,7 @@ function archetypalMix(psyche,mode,roles,recheck,trickster){
  weights.SAGE=r6(weights.SAGE+1-Object.values(weights).reduce((x,y)=>x+y,0));
  return {weights,dominant:Object.keys(weights).sort((x,y)=>weights[y]-weights[x])[0],shadow_pressure:r6(shadow),authority:0,persisted:false};
 }
-export function deriveExpressivePolicy({text,reflection,socialRoles=[],needs=[],recheck=false,psyche=null,priorBoundary=0,mode='UNKNOWN',scope='UNKNOWN'}){
+export function deriveExpressivePolicy({text,reflection,socialRoles=[],needs=[],recheck=false,psyche=null,priorBoundary=0,priorArousal=0,mode='UNKNOWN',scope='UNKNOWN'}){
  const source=text.normalize('NFKC').replace(/^(?:traduci|translate|trascrivi|transcribe)\b[^:!?]*:[^.!?;]+/iu,' ').replace(/"[^"\n]*"|“[^”]*”|«[^»]*»|(?:^|\s)'[^'\n]+'(?=\s|[.,?!]|$)/gu,' ')
   .replace(/\b(?:he|she|they)\s+(?:said|reported|wrote)\s+(?:that\s+)?(?:he|she|they)\s+(?:was|were|is|are)\s+[^.!?;]+(?=[.!?;]|$)/giu,' ')
   .replace(/\b(?:lui|lei|loro)\s+(?:ha|hanno)\s+(?:detto|riferito)\s+(?:che|di)\s+[^.!?;]+(?=[.!?;]|$)/giu,' ');
@@ -79,7 +79,7 @@ export function deriveExpressivePolicy({text,reflection,socialRoles=[],needs=[],
  // Require a direct interaction cue rather than treating a topic as a user trait.
  const boundary=priorBoundary*.5>.4||/\b(?:sei (?:un[ao]? )?(?:idiota|stupid[oa])|you(?: are|'re) (?:an? )?(?:idiot|stupid))\b|(?:^|[,;.!?]\s*)\b(?:idiota|idiot|stupid[oa])\b(?=[,;.!?]|$)/u.test(t)&&!/\b(?:non sei|you are not|you aren't)\b/u.test(t);
  const own=t.replace(/\b(?:if|se|suppose|immagina)\s+(?:i|io|sono|ho)\b[^.!?;]*/gu,' ').replace(/\b(?:non (?:ho|sono)|i am not|i'm not|i do not feel|i don't feel)\s+(?:in ansia|in panico|paura|ansia|afraid|anxious|overwhelmed|grieving)\b/gu,' ');
- const care=/\b(?:sono (?:in ansia|in panico|in lutto|sopraffatt[oa]|disperat[oa])|ho (?:paura|ansia)|non ce la faccio|i (?:am|feel) (?:afraid|anxious|overwhelmed|grieving|in distress|in panic)|i'm (?:afraid|anxious|overwhelmed|grieving)|i (?:cannot|can't|can’t) cope)\b/u.test(own);
+ const care=priorArousal*.6+.08>.4||/\b(?:sono (?:in ansia|in panico|in lutto|sopraffatt[oa]|disperat[oa])|ho (?:paura|ansia)|non ce la faccio|i (?:am|feel) (?:afraid|anxious|overwhelmed|grieving|in distress|in panic)|i'm (?:afraid|anxious|overwhelmed|grieving)|i (?:cannot|can't|can’t) cope)\b/u.test(own);
  const roles=['SAGE'];
  if(boundary)roles.push('GUARDIAN');
  if(care)roles.push('CARE');
@@ -93,7 +93,7 @@ export function deriveExpressivePolicy({text,reflection,socialRoles=[],needs=[],
  const mix=archetypalMix(psyche,mode,roles,recheck,playful_topic!==null);
  const delivery=cueText.match(/\b(?:in (?:modo|maniera|forma)|(?:rispondi|spiega) in modo|use (?:a|an)|with a)\s+([^.!?;:]{1,70})/u)?.[1]??'';
  const simple=/\b(?:semplice|simple|accessible)\b/u.test(delivery)||/\b(?:semplicemente|in parole povere|plain language|for a beginner|per un principiante)\b/u.test(cueText);
- const brief=/\b(?:breve|brevissimo|sintetico|conciso|short|brief|concise)\b/u.test(delivery)||/\b(?:brevemente|briefly|in sintesi|in brief|rispondi breve)\b/u.test(cueText)||/\b(?:dammi|fornisci|scrivi|voglio|preferisco|desidero|chiedo)\s+(?:una )?risposta breve\b|\b(?:give me|write|provide|i want|i prefer)\s+(?:a )?(?:brief|short) answer\b/u.test(cueText);
+ const brief=/\b(?:breve|brevissimo|sintetico|conciso|short|brief|concise)\b/u.test(delivery)||/\b(?:brevemente|briefly|in sintesi|in brief|rispondi breve)\b/u.test(cueText)||/\b(?:spiega|rispondi|riassumi)\s+in breve\b/u.test(cueText)||/\b(?:dammi|fornisci|scrivi|voglio|preferisco|desidero|chiedo)\s+(?:una )?risposta breve\b|\b(?:give me|write|provide|i want|i prefer)\s+(?:a )?(?:brief|short) answer\b/u.test(cueText);
  const detailed=/\b(?:dettagliat\w*|approfondit\w*|esaustiv\w*|detailed|thorough)\b/u.test(delivery)||/\b(?:in depth|in detail|in dettaglio|nel dettaglio|passo per passo|detailed answer|risposta dettagliata|voglio dettaglio|voglio dettagli)\b/u.test(cueText);
  const technical=/\b(?:in linguaggio tecnico|in technical language|use technical language|for an expert|per un esperto)\b/u.test(cueText);
  const explicitSteps=/\b(?:passo per passo|step by step|step-by-step|in elenco|as a list)\b/u.test(cueText);
