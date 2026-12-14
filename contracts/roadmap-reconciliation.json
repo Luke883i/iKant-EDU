@@ -557,7 +557,7 @@
       {
         "path": "contracts/repository-simplification-decisions.json",
         "before": "100644 blob fd09447756b285c16f79c79cc87c1df8ec8ec0ed",
-        "after": "100644 blob 68e7c9978a19d008a915961783576d1dae4fa148"
+        "after": "100644 blob 27495f06636fb3c712a5d78db6dfddab05bd46b9"
       },
       {
         "path": "contracts/session-chat-a-owner-dod.json",
@@ -623,6 +623,11 @@
         "path": "test/cei-local.test.mjs",
         "before": null,
         "after": "100644 blob d4fa706ec92313930c0493e7b294df50a98f0268"
+      },
+      {
+        "path": "test/f05-longitudinal-lab.test.mjs",
+        "before": "100644 blob 53eb0dbbf753daee4fa1c196cc8d620620bfa683",
+        "after": "100644 blob 0b57d760c8cc53205258f4779fc35773a1e9f107"
       }
     ],
     "schema": "ikant-roadmap-convergence-trace/2",
@@ -630,8 +635,8 @@
     "decision": "REPLAN",
     "intent": "Fix causal attribution and integrate proportionate expressive policy, including owner-selected historical weighted archetypes and bounded TRICKSTER.",
     "before_assessment": "PR147 qualifies current source-lock. Native green baseline still allows the observed direct-core response to be labelled as Host candidate. Previous CEI local policy omitted historical weights and TRICKSTER; owner now requires both.",
-    "after_assessment": "Exact candidate runtime and test blobs materialized. Reconstructed Node suite 75/75 and 17 physical CEI lesions intercepted with positive controls; inherited boundary restraint, source pins and scoped playful actual local effects preserved. Weight restoration is owner-selected, not proven necessary. Native prior run exposed the stale census (regenerated) and an invalid Host baseline; the compact B limit was reproduced locally and the route text shortened. Native central IO then exposed loss of historical style directives; locally reproduced missing explicit Italian brevity and inherited functional careful attention, corrected both and retained concise-unless, simple and detailed delivery. All 77 local tests and 21 physical lesions rerun successfully; 52 paired state invariants preserved. Exact final native CI, census refresh, checkpoint migration and human value pending.",
-    "next_action": "Open isolated draft for native CI; recompute census on exact authentic runner tree, requalify checkpoint and all consumers, stop on a surviving target counterexample or missing external oracle.",
+    "after_assessment": "Exact candidate runtime and test blobs materialized. Reconstructed Node suite 75/75 and 17 physical CEI lesions intercepted with positive controls; inherited boundary restraint, source pins and scoped playful actual local effects preserved. Weight restoration is owner-selected, not proven necessary. Native prior run exposed the stale census (regenerated) and an invalid Host baseline; the compact B limit was reproduced locally and the route text shortened. Native central IO then exposed loss of historical style directives; locally reproduced missing explicit Italian brevity and inherited functional careful attention, corrected both and retained concise-unless, simple and detailed delivery. All 77 local tests and 21 physical lesions rerun successfully; 52 paired state invariants preserved. Exact final native CI, census refresh, checkpoint migration and human value pending. Subsequent exact-head Product Integrity Verification runs 49280322185 and 49280313226 both failed the F05 scoped delivery stop oracle. The frozen faculties pin bb1ffdef6d3c9709afda0e689bb9a823f8a6e070 equals historical source, while the active blob 065ce3977371c8990a3c544ba12b8e6cc9f565bb is bound by the existing CEI successor. Extend the existing historical/active split to faculties; retain the frozen witness, all runtime owners and scientific gates. Correction native replay and census refresh are pending.",
+    "next_action": "Run native voting CI on the isolated draft, refresh census from the authentic native diagnostic, and stop on any remaining target counterexample or missing external oracle.",
     "rollback": "Discard isolated candidate or revert exact source/packet/receipt commits; retain prior verified package and state, never replay uncertain effects or restore revoked data.",
     "falsifiers": [
       {
@@ -663,6 +668,18 @@
         "counterexample": "No actual independent human evaluation, real provider response comparison or native FIELD witness was performed.",
         "oracle": "CEI09, E4, K1.REVIEW and actual FIELD",
         "status": "BLOCKED_EXTERNAL"
+      },
+      {
+        "hypothesis": "Every F05 historical source pin can be checked against the live bytes even after a source-bound expressive successor.",
+        "counterexample": "Both native Product Integrity Verification runs identify F05 scoped delivery stop as their first failing oracle; live faculties differs from the frozen witness despite the exact successor row.",
+        "oracle": "GitHub runs 49280322185 and 49280313226; historical and active faculties blob readback; test/f05-longitudinal-lab.test.mjs",
+        "status": "REFUTED"
+      },
+      {
+        "hypothesis": "A frozen faculties pin may be silently changed or an unbound active source accepted.",
+        "counterexample": "The revised test checks the historical blob against the frozen witness and the active blob against resolveEngineeringPin, with a forged historical pin negative case.",
+        "oracle": "test/f05-longitudinal-lab.test.mjs and native source successor checks on corrected HEAD",
+        "status": "NOT_RUN"
       }
     ],
     "external": "BLOCKED_EXTERNAL",
@@ -674,10 +691,10 @@
       "next_obligation": "E2:H2-H6",
       "alternative": "Keep fixed origin or unweighted CEI selection; F02 is refuted, and unweighted selection is no longer the owner's selected contract. Preserve eligibility gates and historical numerical score basis rather than restoring an unconstrained historical organ.",
       "risk": "Historical weights may have no independent benefit; finite language grammar and synthetic transport cannot establish generalization. Native consumer, census, checkpoint and FIELD remain open.",
-      "survivors": "All E1-E6, H2-H6, F05/F06 and K0-K5 retained. H1 scoped prior proof preserved. External user/owner acceptance and human value remain open.",
+      "survivors": "All E1-E6, H2-H6, F05/F06 and K0-K5 retained. H1 scoped prior proof preserved. External user/owner acceptance and human value remain open. F05 frozen scientific witness preserved; corrected native replay and census remain open.",
       "stop_or_replan_reason": "Reproduced F02 and explicit owner requirement change the selected expression contract inside E2, not the enterprise scope or authority.",
       "stalled": false,
-      "blocker": "Exact native candidate CI and census regeneration pending; no merge or deployment.",
+      "blocker": "Exact corrected HEAD native F05 and full CI plus census refresh pending; no merge or deployment.",
       "affected_acceptance": "OPEN",
       "impacts": {
         "BOOTSTRAP": {

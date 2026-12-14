@@ -3237,6 +3237,17 @@
             "mode": "100644",
             "sha": "d4fa706ec92313930c0493e7b294df50a98f0268"
           }
+        },
+        {
+          "path": "test/f05-longitudinal-lab.test.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "53eb0dbbf753daee4fa1c196cc8d620620bfa683"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "0b57d760c8cc53205258f4779fc35773a1e9f107"
+          }
         }
       ]
     }
