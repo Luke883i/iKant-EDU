@@ -1,14 +1,14 @@
 {
   "schema": "ikant-roadmap-reconciliation/1",
-  "base_head": "ce9c4ff37ef6bb558026840d73664d838bc31bf8",
+  "base_head": "c7105a1db3048d6c823d48c1ac4ca43c0485bc77",
   "benchmark_blob": "7a7e34084843493243fdd0fb546cbebe5999aaa1",
   "candidate_blob": "7a7e34084843493243fdd0fb546cbebe5999aaa1",
   "source_status": "SESSION_PROPOSAL_REPORTED",
-  "origin": "Reconcile PR145 bounded central IO with the merged PR144 source; preserve the actual main session proposal, all declared gaps and historical F05 witness.",
+  "origin": "Merged PR145 exact successor; local bounded IO B/C and verified Host setup hardening; inherited canonical scope and independent obligations unchanged.",
   "authority": "PROPOSAL_ONLY_NO_APPROVAL",
   "relay": "REQUIRED_NOT_ATTESTED",
   "selected": "ENGINEERING:E2:H4-H6",
-  "next_action": "Qualify the combined central IO and K2 revocation/replay candidate on the new base, regenerate census, retain E2:H4-H6 and K1.REVIEW.",
+  "next_action": "Replay exact native suite and physical falsifiers; regenerate census from authenticated diagnostics on the new HEAD. Preserve the successful official delivery behavior and E2:H4-H6 / K1.REVIEW.",
   "session": {
     "global": [
       {
@@ -818,89 +818,124 @@
     ]
   },
   "convergence_trace": {
-    "base_head": "ce9c4ff37ef6bb558026840d73664d838bc31bf8",
-    "previous_packet": "7ba596d8ed842cbad136260cb9fb784d924b58ac",
+    "base_head": "c7105a1db3048d6c823d48c1ac4ca43c0485bc77",
+    "previous_packet": "cfbd8e193086cec9469446cb63914ba190bb9b1a",
     "before_next": "ENGINEERING",
     "changes": [
       {
         "path": "README.md",
-        "before": "100644 blob 4f2d86998c21cbe66d6016da63a97157b6c94af9",
-        "after": "100644 blob cf82df3ef3c234f6f65517a45a796bb8f314c713"
+        "before": "100644 blob cf82df3ef3c234f6f65517a45a796bb8f314c713",
+        "after": "100644 blob 1c29b0a6f33cc52a64001f935ea8291d70ef9152"
       },
       {
         "path": "contracts/documentation-reader-dod.json",
-        "before": "100644 blob 9cc69d4e8f2bdf3f65ec0fb22c513cb28891fed6",
-        "after": "100644 blob bb358867947a2aa5602f7652a7d7b54f08dffb7a"
+        "before": "100644 blob bb358867947a2aa5602f7652a7d7b54f08dffb7a",
+        "after": "100644 blob 1726e56f1222ffc7554a6774f353d67e6e32a57c"
       },
       {
         "path": "contracts/knowledge-triangle.json",
-        "before": "100644 blob 31ebad36a9103d8c8b8e2f4d498b13d62838b127",
-        "after": "100644 blob d505f086de0c85d3658419a7796c0ee1c24620ef"
+        "before": "100644 blob d505f086de0c85d3658419a7796c0ee1c24620ef",
+        "after": "100644 blob 3055544bfc5cddbe871c8f85cdbe555603be0f0b"
       },
       {
         "path": "contracts/repository-simplification-decisions.json",
-        "before": "100644 blob 71c2f59d68611300da1d672e570b9789e911a67a",
-        "after": "100644 blob 156438f5ccfd304761dd614b5d47aaa23b6f4781"
+        "before": "100644 blob 156438f5ccfd304761dd614b5d47aaa23b6f4781",
+        "after": "100644 blob f02d57748d00f112fecc64bf4ee7d3889512a917"
+      },
+      {
+        "path": "docs/COGNITIVE_RESPONSIBILITIES.md",
+        "before": "100644 blob 23ec693525aaccbf9236403291153299252a0681",
+        "after": "100644 blob 4ddffcc9274dadd0f70f09d254c41b28cc33904a"
       },
       {
         "path": "docs/MCP_FIRST_DEVELOPER.md",
-        "before": "100644 blob 5d43707d6cd1bc1b2331bf9d1dee78d23b550aa6",
-        "after": "100644 blob e0994664b3e3e0a4369ba7838982913a88141964"
+        "before": "100644 blob e0994664b3e3e0a4369ba7838982913a88141964",
+        "after": "100644 blob 7f786ff614e9c1090e88739b1c18cd733ce502bd"
+      },
+      {
+        "path": "project/INSTALL_SESSION_CHAT.md",
+        "before": "100644 blob 2e7b1fdf944a27e06ce9481e6ce5b82c98d3f8a7",
+        "after": "100644 blob 7928eca7beb5a2bb1f470992bcd5184b71430d1c"
+      },
+      {
+        "path": "project/ONESHELL_PRESENTATION.md",
+        "before": "100644 blob c32651054c8f02a57c91f2d7d96fc2e3aadd4380",
+        "after": "100644 blob fce8e3ef489920932d9fb5e320e2d81263418500"
       },
       {
         "path": "scripts/adaptive-local-adoption.mjs",
-        "before": "100644 blob 9ca419d9e9f50f64eab02c18dfb6ddfa21807e50",
-        "after": "100644 blob d285d7f097de92eef69f98c4d45729f747e3aeb1"
+        "before": "100644 blob d285d7f097de92eef69f98c4d45729f747e3aeb1",
+        "after": "100644 blob d843326a44eb36ad8f08c80ca1f498993f8a5344"
       },
       {
         "path": "scripts/adaptive-recurrent-learning.mjs",
-        "before": "100644 blob 7dad47ae20bde753f229468413f7bc3508a1d61e",
-        "after": "100644 blob 2d55b9251dbb5f7061292b292f94552552a1a586"
+        "before": "100644 blob 2d55b9251dbb5f7061292b292f94552552a1a586",
+        "after": "100644 blob 7d78e9ec5187d38242fe4c6b2761071645e2606a"
       },
       {
-        "path": "scripts/recurrent-integral-completion.mjs",
-        "before": "100644 blob 5779b45271dc7d16b800cff285a1e3d13e0780a4",
-        "after": "100644 blob a3d63d3629649538b98a7b29ee38556a2f39eed8"
+        "path": "scripts/verify-delivered-session.mjs",
+        "before": "100644 blob 1b9188f2ad30338d5934508fee369f15e2b0c52e",
+        "after": "100644 blob 60d82dec5eba3865465e03fd11b361c96e3ef928"
       },
       {
         "path": "src/cognitive-backlog.mjs",
-        "before": "100644 blob c2b8bcb78e0f699b619122adb562d265ff767335",
-        "after": "100644 blob 82e8a5e93caf1cb9d346725446f91b33e009fe06"
+        "before": "100644 blob 82e8a5e93caf1cb9d346725446f91b33e009fe06",
+        "after": "100644 blob 365d945ba2cc87428e29976622e21290042d0daf"
       },
       {
         "path": "src/core.mjs",
-        "before": "100644 blob 110ef3d579c5f243487fe927fb9e77b56954cde6",
-        "after": "100644 blob 2ba8f2ee50b03199bf0b419ac625f3e7a064e1e5"
+        "before": "100644 blob 2ba8f2ee50b03199bf0b419ac625f3e7a064e1e5",
+        "after": "100644 blob 46bc991a858b02f5050162c25bd76c4ae7a6dcd8"
       },
       {
-        "path": "src/openai-responses.mjs",
-        "before": "100644 blob 31b54a0287e5825bc1435968c477cda6b5c72e61",
-        "after": "100644 blob 5d7956572e56196f25c3751be288466c80bdd5fc"
+        "path": "src/session-bootstrap.mjs",
+        "before": "100644 blob ff53d43df8c9323b9711362a481e27ef37d21e06",
+        "after": "100644 blob 49831c5892993bd5b03e31bfde722927b3582594"
       },
       {
         "path": "test/adaptive-recurrent-learning.test.mjs",
-        "before": "100644 blob f2c9232e58a8059c3ec01f3af3dde5db9092d8aa",
-        "after": "100644 blob c2d9a3ccac47c08f746009e6eb4c755ded8fafb8"
+        "before": "100644 blob c2d9a3ccac47c08f746009e6eb4c755ded8fafb8",
+        "after": "100644 blob b00ae387227f314e5677b86ecc3473088e059657"
+      },
+      {
+        "path": "test/central-io-bc.test.mjs",
+        "before": null,
+        "after": "100644 blob 384c940c276551ffc11ec5b25d068fc015c63c85"
       },
       {
         "path": "test/central-io.test.mjs",
-        "before": null,
-        "after": "100644 blob b4d7f50de5a650c5f24c731db1dce1c29dc8abd0"
+        "before": "100644 blob b4d7f50de5a650c5f24c731db1dce1c29dc8abd0",
+        "after": "100644 blob 2d137575a311c6a521de57b527303068c1c91448"
       },
       {
         "path": "test/falsify.mjs",
-        "before": "100644 blob d51d611941c729a0d61a582c409b0a88f63b5f02",
-        "after": "100644 blob ee265b48435f58ffca7902dad2be3fac205a2d3a"
+        "before": "100644 blob ee265b48435f58ffca7902dad2be3fac205a2d3a",
+        "after": "100644 blob 91ec73217b95960605756d0a6ab67f981151bb05"
+      },
+      {
+        "path": "test/io-host-hardening.test.mjs",
+        "before": null,
+        "after": "100644 blob aabadaae0e7f0f7a757f76872c4a20488cb422ce"
+      },
+      {
+        "path": "test/product-delivery.test.mjs",
+        "before": "100644 blob acff2672624fdcca9296360b216f87d5ecdc4152",
+        "after": "100644 blob 71b46a641afd345095172aa58889323be45ea5d6"
+      },
+      {
+        "path": "test/r11-self-regulation.test.mjs",
+        "before": "100644 blob 4fd3a9cbbca358199f7f236d7dc96b6711557639",
+        "after": "100644 blob 8e3488f6aeea57e6933ff6b6963ac92ba1f6652f"
       }
     ],
     "schema": "ikant-roadmap-convergence-trace/2",
     "after_next": "ENGINEERING",
     "decision": "REPLAN",
-    "intent": "Integrate bounded central IO into merged K2 revocation/replay without weakening either behavior or creating authority.",
-    "before_assessment": "PR144 merged at ce9c4ff37ef6bb558026840d73664d838bc31bf8 while PR145 9692305790d1997def06b1ff0ee088b55c430c90 diverged from the common base; competing source pins and successor ledgers prevent direct merge.",
-    "after_assessment": "Combined core retains the K2 fresh no-op/revocation repair and central IO routing; main carrier and K2 tests retained exactly. Reconciled active pins and actual main checkpoint predecessor, preserved main historical successor prefix and F05 witness. Exact combined native CI and census remain open.",
-    "next_action": "Qualify combined native K2 and central IO tests and inherited CI; reconcile generated census receipt from the authentic new runner; retain canonical E2:H4-H6.",
-    "rollback": "Revert the integration candidate only on the PR branch; keep merged PR144 and historical ledgers, do not replay uncertain commands or restore revoked data.",
+    "intent": "Bounded central IO B/C with setup integrity and exact delivered A; no new grant, writer or provider.",
+    "before_assessment": "Current OS2 setup lock admits tampered owner bytes; recall quote boundaries and contrast identity wording admit counterexamples.",
+    "after_assessment": "Local candidate kills 21 adverse physical lesions and preserves the neutral control; 22 bounded IO and four Host hardening oracles, selected profile regressions. Authentic full native CI and received archive still require qualification. Local extracted candidate archive: 26 source blobs equal remote tree; actual two-turn Node relay, diary readback, duplicate and challenge denial pass. Official received archive remains open. On 949046b, 19/21 workflow executions passed, including the official received ZIP and Product Delivery. Product Integrity failed on historical predecision instrumentation and the ambiguous physical identity anchor. Candidate preserves the original core, predecessor comparison, all read-count and graph/expiry/lifetime lesions, and scopes the existing identity mutation to its original general guard. Exact new-head native replay and census remain required.",
+    "next_action": "Replay exact native suite and physical falsifiers; regenerate census from authenticated diagnostics on the new HEAD. Preserve the successful official delivery behavior and E2:H4-H6 / K1.REVIEW.",
+    "rollback": "Revert candidate commits without rolling back merged PR145, historical checkpoints, revocations or existing consent. Reacquire exact previous verified package; never replay an uncertain turn.",
     "falsifiers": [
       {
         "hypothesis": "A core no-write disposition alone is sufficient for accepted mutating commands.",
@@ -961,6 +996,48 @@
         "counterexample": "GitHub reports PR145 not mergeable; both branches change the active core pin and source successor packet, and the old PR145 core lacks the merged no-write disposition.",
         "oracle": "Exact Git readback, both native K2 and central IO oracles, checkpoint migration, source succession and combined voting CI.",
         "status": "REFUTED"
+      },
+      {
+        "hypothesis": "Runtime-only verification suffices for a current OS2 setup package.",
+        "counterexample": "Changing a locked OneShell or other setup file can otherwise retain a valid runtime receipt.",
+        "oracle": "test/io-host-hardening.test.mjs; physical setup digest, cardinality, profile and owner lesions.",
+        "status": "REFUTED"
+      },
+      {
+        "hypothesis": "Attributed recall and identity expression need no explicit quote or contrast boundary.",
+        "counterexample": "A recall record can close its quote; a contrast clause can assert consciousness despite an earlier denial.",
+        "oracle": "test/central-io-bc.test.mjs; three physical core lesions plus inherited physical tests.",
+        "status": "REFUTED"
+      },
+      {
+        "hypothesis": "The bounded direct IO answer establishes general semantic sufficiency.",
+        "counterexample": "Delegated provider fixtures can still return insufficient answers to compound or unrestricted verification requests.",
+        "oracle": "Preserved provider boundary counterexample in central IO evaluation; real provider and independent relevance remain unqualified.",
+        "status": "REFUTED"
+      },
+      {
+        "hypothesis": "A second diary turn can be verified without preserving the first turn evidence.",
+        "counterexample": "Two-turn artifact requires the previous observed host language request and exact owner output to reproduce the HTML.",
+        "oracle": "Actual extracted package diary witness with previousEvidence; verify-delivered-session.mjs",
+        "status": "REFUTED"
+      },
+      {
+        "hypothesis": "The legacy one-qualified-turn report is still the exact consumer contract after bounded IO qualification.",
+        "counterexample": "Product Delivery Assurance run 49163951974 reports recipient oracle 73 failing; its exact deepEqual expects one turn but the expanded verifier reports two and explicit bounded_io_direct.",
+        "oracle": "test/product-delivery.test.mjs requires the strengthened exact report, retains coherent-forgery and digest rejection; voting replay pending.",
+        "status": "REFUTED"
+      },
+      {
+        "hypothesis": "An unchanged historical instrumentation signature remains valid after adding a bounded retrieval-mode parameter.",
+        "counterexample": "Product Integrity runs 49164123528 and 49164119102 report the predecision oracle with 1 !== 2; historical retrieveGraph signature is absent in the active source, as is the graph-ablation call anchor.",
+        "oracle": "test/adaptive-recurrent-learning.test.mjs retains 432 paired turns, [2,1] read counts, graph/expiry/lifetime/economy physical lesions and equivalent control; unique explicit historical/current signature matching.",
+        "status": "REFUTED"
+      },
+      {
+        "hypothesis": "The existing identity rejection text remains a unique physical mutation anchor after the new bounded identity guard.",
+        "counterexample": "Both native runs report provider_fake_identity:INVALID_MUTANT_AMBIGUOUS_ANCHOR; the error text occurs twice, while the original general segment-check branch has one exact anchor.",
+        "oracle": "test/falsify.mjs provider_fake_identity with unchanged test/e2e.test.mjs PROVIDER boundary: self-claims, plus existing central-io-bc identity oracles.",
+        "status": "REFUTED"
       }
     ],
     "external": "BLOCKED_EXTERNAL",
@@ -970,126 +1047,128 @@
       "destination": "TECHNICAL_ENTERPRISE_CANDIDATE_NOT_RELEASE",
       "selected_obligation": "E2:H4-H6",
       "next_obligation": "E2:H4-H6",
-      "alternative": "Keep main K2 carrier and regression tests unchanged, combine only the independent core changes, reconcile active pins using existing owners.",
-      "risk": "Combined provider routing, K2 replay and actual checkpoint migration need exact new-head native qualification; historical green is not transferable.",
-      "survivors": "All inherited E2:H4-H6, H2/H3 trusted journal/channel, F05/F06, K1.REVIEW and E1-E6 obligations remain.",
-      "stop_or_replan_reason": "Parallel main merge invalidated the old base, requiring exact source succession and native qualification before any acceptance.",
+      "alternative": "Preserve existing carrier, store, compiler and PROMPT; change only core recall and expression, backlog pin, bootstrap and the two affected setup owners; extend received-package native oracle.",
+      "risk": "Full native consumer and historical migration qualification remains open; real provider semantics and external Host journal/channel not established.",
+      "survivors": "All inherited E2:H4-H6, H2/H3, F05/F06, K1.REVIEW and E1-E6 obligations remain.",
+      "stop_or_replan_reason": "Physical quote, contrast and setup counterexamples require hardening before promotion.",
       "stalled": false,
-      "blocker": "Combined native CI and census regeneration remain open.",
+      "blocker": "Exact-head Product Integrity, physical falsifiers and regenerated census remain open. Prior official received handoff passed; exact-head delivery and independent gates still need qualification.",
       "affected_acceptance": "OPEN",
       "impacts": {
         "BOOTSTRAP": {
-          "decision": "UNKNOWN",
-          "reason": "Combined source changed relative to merged main; existing runtime and native consumer requalification required.",
-          "consumer_evidence": "Prior PR145 and PR144 evidence is historical and does not attest combined HEAD.",
+          "decision": "UPDATED",
+          "reason": "Existing owner retained; exact candidate source and consumer requalification required.",
+          "consumer_evidence": "Local reconstructed runtime and physical tests scoped; authentic CI and delivered ZIP pending.",
           "changed_paths": [
             "README.md",
             "contracts/documentation-reader-dod.json",
+            "docs/COGNITIVE_RESPONSIBILITIES.md",
             "docs/MCP_FIRST_DEVELOPER.md",
+            "project/INSTALL_SESSION_CHAT.md",
+            "project/ONESHELL_PRESENTATION.md",
             "src/cognitive-backlog.mjs",
             "src/core.mjs",
-            "src/openai-responses.mjs"
+            "src/session-bootstrap.mjs"
           ],
           "oracles": [
-            "test/central-io.test.mjs",
-            "test/session-host-language.test.mjs",
-            "test/product-delivery.test.mjs",
-            "test/diary-postturn-delivery.test.mjs",
-            "test/adaptive-recurrent-learning.test.mjs",
-            "test/k2-session-handoff.test.mjs"
+            "test/io-host-hardening.test.mjs",
+            "test/central-io-bc.test.mjs",
+            "test/session-handoff.test.mjs",
+            "scripts/verify-delivered-session.mjs"
           ]
         },
         "HANDOFF": {
           "decision": "UNKNOWN",
-          "reason": "Combined source changed relative to merged main; existing runtime and native consumer requalification required.",
-          "consumer_evidence": "Prior PR145 and PR144 evidence is historical and does not attest combined HEAD.",
+          "reason": "Existing owner retained; exact candidate source and consumer requalification required.",
+          "consumer_evidence": "Local reconstructed runtime and physical tests scoped; authentic CI and delivered ZIP pending.",
           "changed_paths": [
             "README.md",
             "contracts/documentation-reader-dod.json",
+            "docs/COGNITIVE_RESPONSIBILITIES.md",
             "docs/MCP_FIRST_DEVELOPER.md",
+            "project/INSTALL_SESSION_CHAT.md",
+            "project/ONESHELL_PRESENTATION.md",
             "src/cognitive-backlog.mjs",
             "src/core.mjs",
-            "src/openai-responses.mjs"
+            "src/session-bootstrap.mjs"
           ],
           "oracles": [
-            "test/central-io.test.mjs",
-            "test/session-host-language.test.mjs",
-            "test/product-delivery.test.mjs",
-            "test/diary-postturn-delivery.test.mjs",
-            "test/adaptive-recurrent-learning.test.mjs",
-            "test/k2-session-handoff.test.mjs"
+            "test/io-host-hardening.test.mjs",
+            "test/central-io-bc.test.mjs",
+            "test/session-handoff.test.mjs",
+            "scripts/verify-delivered-session.mjs"
           ]
         },
         "PROMPT": {
           "decision": "UNKNOWN",
-          "reason": "Combined source changed relative to merged main; existing runtime and native consumer requalification required.",
-          "consumer_evidence": "Prior PR145 and PR144 evidence is historical and does not attest combined HEAD.",
+          "reason": "Existing owner retained; exact candidate source and consumer requalification required.",
+          "consumer_evidence": "Local reconstructed runtime and physical tests scoped; authentic CI and delivered ZIP pending.",
           "changed_paths": [
+            "project/INSTALL_SESSION_CHAT.md",
+            "project/ONESHELL_PRESENTATION.md",
             "src/cognitive-backlog.mjs",
             "src/core.mjs",
-            "src/openai-responses.mjs"
+            "src/session-bootstrap.mjs"
           ],
           "oracles": [
-            "test/central-io.test.mjs",
-            "test/session-host-language.test.mjs",
-            "test/product-delivery.test.mjs",
-            "test/diary-postturn-delivery.test.mjs",
-            "test/adaptive-recurrent-learning.test.mjs",
-            "test/k2-session-handoff.test.mjs"
+            "test/io-host-hardening.test.mjs",
+            "test/central-io-bc.test.mjs",
+            "test/session-handoff.test.mjs",
+            "scripts/verify-delivered-session.mjs"
           ]
         },
         "ONESHELL": {
-          "decision": "UNKNOWN",
-          "reason": "Combined source changed relative to merged main; existing runtime and native consumer requalification required.",
-          "consumer_evidence": "Prior PR145 and PR144 evidence is historical and does not attest combined HEAD.",
+          "decision": "UPDATED",
+          "reason": "Existing owner retained; exact candidate source and consumer requalification required.",
+          "consumer_evidence": "Local reconstructed runtime and physical tests scoped; authentic CI and delivered ZIP pending.",
           "changed_paths": [
+            "project/INSTALL_SESSION_CHAT.md",
+            "project/ONESHELL_PRESENTATION.md",
             "src/cognitive-backlog.mjs",
             "src/core.mjs",
-            "src/openai-responses.mjs"
+            "src/session-bootstrap.mjs"
           ],
           "oracles": [
-            "test/central-io.test.mjs",
-            "test/session-host-language.test.mjs",
-            "test/product-delivery.test.mjs",
-            "test/diary-postturn-delivery.test.mjs",
-            "test/adaptive-recurrent-learning.test.mjs",
-            "test/k2-session-handoff.test.mjs"
+            "test/io-host-hardening.test.mjs",
+            "test/central-io-bc.test.mjs",
+            "test/session-handoff.test.mjs",
+            "scripts/verify-delivered-session.mjs"
           ]
         },
         "INSTALL_GUIDE": {
-          "decision": "UNKNOWN",
-          "reason": "Combined source changed relative to merged main; existing runtime and native consumer requalification required.",
-          "consumer_evidence": "Prior PR145 and PR144 evidence is historical and does not attest combined HEAD.",
+          "decision": "UPDATED",
+          "reason": "Existing owner retained; exact candidate source and consumer requalification required.",
+          "consumer_evidence": "Local reconstructed runtime and physical tests scoped; authentic CI and delivered ZIP pending.",
           "changed_paths": [
+            "project/INSTALL_SESSION_CHAT.md",
+            "project/ONESHELL_PRESENTATION.md",
             "src/cognitive-backlog.mjs",
             "src/core.mjs",
-            "src/openai-responses.mjs"
+            "src/session-bootstrap.mjs"
           ],
           "oracles": [
-            "test/central-io.test.mjs",
-            "test/session-host-language.test.mjs",
-            "test/product-delivery.test.mjs",
-            "test/diary-postturn-delivery.test.mjs",
-            "test/adaptive-recurrent-learning.test.mjs",
-            "test/k2-session-handoff.test.mjs"
+            "test/io-host-hardening.test.mjs",
+            "test/central-io-bc.test.mjs",
+            "test/session-handoff.test.mjs",
+            "scripts/verify-delivered-session.mjs"
           ]
         },
         "DIARY": {
-          "decision": "UNKNOWN",
-          "reason": "Combined source changed relative to merged main; existing runtime and native consumer requalification required.",
-          "consumer_evidence": "Prior PR145 and PR144 evidence is historical and does not attest combined HEAD.",
+          "decision": "UPDATED",
+          "reason": "Existing owner retained; exact candidate source and consumer requalification required.",
+          "consumer_evidence": "Local reconstructed runtime and physical tests scoped; authentic CI and delivered ZIP pending.",
           "changed_paths": [
+            "project/INSTALL_SESSION_CHAT.md",
+            "project/ONESHELL_PRESENTATION.md",
             "src/cognitive-backlog.mjs",
             "src/core.mjs",
-            "src/openai-responses.mjs"
+            "src/session-bootstrap.mjs"
           ],
           "oracles": [
-            "test/central-io.test.mjs",
-            "test/session-host-language.test.mjs",
-            "test/product-delivery.test.mjs",
-            "test/diary-postturn-delivery.test.mjs",
-            "test/adaptive-recurrent-learning.test.mjs",
-            "test/k2-session-handoff.test.mjs"
+            "test/io-host-hardening.test.mjs",
+            "test/central-io-bc.test.mjs",
+            "test/session-handoff.test.mjs",
+            "scripts/verify-delivered-session.mjs"
           ]
         }
       }

@@ -86,16 +86,30 @@ test('R11 actual provider sees sparse consumer and no private stored claim text'
  assert.equal(x.result.provider_executed,true);
  assert.equal(turnValid(q,x),true);
 });
-test('R11 repairs remain only lexical, with no world-truth promotion',async()=>{
- const q='Spiega il criterio per valutare le alternative.';let calls=0;
- const provider=async()=>++calls===1?'Affronto la richiesta: spiegazione.':'Il criterio esplicito confronta alternative, rischi e prove disponibili.';
- const x=await run(q,base(),{provider,allowReflectiveRepair:true});
- assert.equal(calls,2);
- assert.equal(x.result.response_observation.repair_adopted,true);
- assert.equal(x.result.self_regulation.correction.answer_revised,true);
- assert.equal(x.result.self_regulation.correction.status,'LEXICAL_REVISION_ONLY');
- assert.equal(x.result.self_regulation.correction.semantic_error_corrected_attested,false);
- assert.equal(turnValid(q,x),true);
+test('R11 repairs remain profile-bound, with no world-truth promotion',async()=>{
+ const q='Spiega il criterio per valutare le alternative.';
+ const prior=process.env.IKANT_COGNITION_MODE;
+ try{for(const profile of ['LEGACY','COMPLETE','ADAPTIVE']){
+  process.env.IKANT_COGNITION_MODE=profile;let calls=0;
+  const provider=async()=>++calls===1?'Affronto la richiesta: spiegazione.':'Il criterio esplicito confronta alternative, rischi e prove disponibili.';
+  const x=await run(q,base(),{provider,allowReflectiveRepair:true});
+  const legacy=profile==='LEGACY';
+  assert.equal(calls,legacy?2:1,profile);
+  assert.equal(x.result.response_observation.repair_adopted,legacy);
+  assert.equal(x.result.self_regulation.correction.answer_revised,legacy);
+  if(legacy)assert.equal(x.result.self_regulation.correction.status,'LEXICAL_REVISION_ONLY');
+  else assert.equal(x.result.response_observation.repair_admission,'NOT_ATTEMPTED');
+  assert.equal(x.result.self_regulation.correction.semantic_error_corrected_attested,false);
+  assert.equal(turnValid(q,x),true);
+  if(!legacy){
+   let arithmeticCalls=0;const question='Quanto fa 2 + 3?';
+   const corrected=await run(question,base(),{provider:async()=>++arithmeticCalls===1?'6.':'5.',allowReflectiveRepair:true});
+   assert.equal(arithmeticCalls,2);assert.equal(corrected.result.answer,'5.');
+   assert.equal(corrected.result.response_observation.repair_admission,'BOUNDED_ADDITION_ORACLE');
+   assert.equal(corrected.result.self_regulation.correction.semantic_error_corrected_attested,false);
+   assert.equal(turnValid(question,corrected),true);
+  }
+ }}finally{if(prior===undefined)delete process.env.IKANT_COGNITION_MODE;else process.env.IKANT_COGNITION_MODE=prior;}
 });
 test('R11 fail-closed: edited self-regulation, forged receipt, false external truth',async()=>{
  const q='Verifica questo fatto.';const x=await run(q,contested());

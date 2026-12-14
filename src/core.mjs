@@ -287,6 +287,9 @@ function coordinatedRequest(text){
   if(/^(?:who are you|what are you)[.!?]?$/iu.test(t))return {kind:'IDENTITY',language:'en'};
   if(/^(?:per favore,? )?(?:verifica|controlla) (?:il|questo) fatto(?:,? in breve)?[.!?]?$/iu.test(t))return {kind:'VERIFY',language:'it'};
   if(/^(?:please )?(?:verify|check) (?:this|the) fact(?:,? briefly)?[.!?]?$/iu.test(t))return {kind:'VERIFY',language:'en'};
+  const recallIt=/^(?:ti )?ricordi il progetto ([\p{L}][\p{L}\p{N}-]{2,39})\?$/iu.exec(t);
+  const recallEn=/^do you (?:remember|recall) (?:the )?project ([\p{L}][\p{L}\p{N}-]{2,39})\?$/iu.exec(t);
+  if(recallIt||recallEn)return {kind:'RECALL',language:recallIt?'it':'en',target:(recallIt??recallEn)[1].toLowerCase()};
   return null;
 }
 function language(text,prev) {
@@ -427,6 +430,9 @@ export function precommitClaimForecast(state,{forecastId,claimId,committedAt,res
  const active=arr=>arr.filter(e=>!sourceStale(e,t)&&
    !(e.sourceFingerprint&&(next.revokedSourceFingerprints??[]).includes(e.sourceFingerprint)));
  const supports=active(claim.supports),contradictions=active(claim.contradictions);
+ // Do not silently drop an undated live opponent to precommit a favorable basis.
+ if([...supports,...contradictions].some(e=>e.sourceType==='live'&&e.observedAt==null))
+  throw new Error('FORECAST_NO_CURRENT_ATTRIBUTED_BASIS');
  const basisFamilies=[...new Set([...supports,...contradictions].map(e=>familyKey(e)))].sort();
  if(!basisFamilies.length)throw new Error('FORECAST_NO_CURRENT_ATTRIBUTED_BASIS');
  const predicted=supports.length&&!contradictions.length?'YES':
@@ -714,8 +720,23 @@ function scopedMemoryEpisodes(episodes,query){
     return !model||model===scope;
   });
 }
-export function retrieveGraph(state,query,{ablateGraph=false,limit=4}={}) {
+export function retrieveGraph(state,query,{ablateGraph=false,limit=4,cognitionMode='LEGACY'}={}) {
   const live=activeMemoryEpisodes(state),episodes=ablateGraph?live:scopedMemoryEpisodes(live,query);
+  const direct=['COMPLETE','ADAPTIVE'].includes(cognitionMode)?coordinatedRequest(query):null;
+  if(direct?.kind==='RECALL'){
+    // Named record retrieval is not a general entity resolver. Only an explicit
+    // project-labelled declaration can anchor this bounded recall request.
+    const labels=text=>[...text.matchAll(/\b(?:progetto|project) ([\p{L}][\p{L}\p{N}-]*)/giu)].map(m=>m[1].toLowerCase());
+    const compatible=e=>!/[?]/u.test(e.text)&&
+      !/^(?:ti )?ricord\w*\b|^(?:do you |can you )?(?:remember|recall)\b/iu.test(e.text)&&
+      labels(e.text).every(x=>x===direct.target);
+    const anchors=episodes.filter(e=>compatible(e)&&/^(?:(?:il|the) )?(?:progetto|project) [\p{L}][\p{L}\p{N}-]{2,39}(?:[ .,:;]|$)/iu.test(e.text)&&labels(e.text).includes(direct.target));
+    const supportIds=new Set(anchors.flatMap(e=>e.supports));
+    const support=ablateGraph?[]:episodes.filter(e=>supportIds.has(e.id)&&compatible(e)&&!anchors.includes(e));
+    const newest=(a,b)=>b.created_turn-a.created_turn||a.id.localeCompare(b.id);
+    return [...anchors.sort(newest).map(e=>({id:e.id,text:e.text,score:1,via:'LEXICAL'})),
+      ...support.sort(newest).map(e=>({id:e.id,text:e.text,score:.5,via:'GRAPH'}))].slice(0,Math.max(1,Math.min(limit,8)));
+  }
   const q=new Set(tokens(query));let hits=episodes.map(e=>({episode:e,score:tokens(e.text).filter(x=>q.has(x)).length,via:'LEXICAL'}));
   if(!ablateGraph){const direct=new Set(hits.filter(h=>h.score>0).map(h=>h.episode.id));
     hits=hits.map(h=>({...h,score:h.score|| (h.episode.supports.some(s=>direct.has(s))||episodes.some(x=>x.supports.includes(h.episode.id)&&direct.has(x.id))?.5:0),via:h.score?'LEXICAL':'GRAPH'}));
@@ -832,7 +853,7 @@ export function integrateCognitiveFrame({state,intent,psyche,now,ablateGraph=fal
   const query=epistemicProjection?.counterfactual_revision?revisionRequest(intent.original)?.[1]??intent.original:intent.original;
   const cached=PREDECISION_READS.get(state);
   const reads=cached&&cached.query===query&&cached.now===now&&cached.projection===epistemicProjection?cached:null;
-  const memory=reads?reads.memory(ablateGraph):retrieveGraph(state,query,{ablateGraph});
+  const memory=reads?reads.memory(ablateGraph):retrieveGraph(state,query,{ablateGraph,cognitionMode});
   const claims=reads?reads.claims:turnClaimSummary(state,now??new Date().toISOString(),epistemicProjection);
   const error=clamp(state.self.prediction_error);
   const semantic=semanticConcepts(intent.original,{ablate:ablateFaculties.semantic===true});
@@ -1794,16 +1815,38 @@ function deriveBoundedFallback({msg,intent,plan,psyche,attention,perception,refl
       coordinatedLocalAnswer=directBoundaryAnswer;
     if(intent.subject_scope==='GENERAL'&&intent.kind==='VERIFY'&&plan.mode==='VERIFY'&&
        direct?.kind==='VERIFY'&&
-       regulationPre.recognition.count===1&&regulationPre.recognition.items[0]?.both_sides_present===true&&
-       regulation.obligations.includes('CONFLICT_RESOLUTION')&&
-       regulation.obligations.every(n=>['CONFLICT_RESOLUTION','RECHECK_AFTER_REPORTED_ERROR'].includes(n))){
-      coordinatedLocalAnswer=[intent.language==='it'?'Nel contesto registrato:':'In the recorded context:',
-        priorityDisclosure('CONFLICT_RESOLUTION',intent.language),
+       regulationPre.recognition.items.every(x=>x.both_sides_present===true)&&
+       regulation.obligations.every(n=>['CONFLICT_RESOLUTION','FRESH_SOURCE','RECHECK_AFTER_REPORTED_ERROR'].includes(n))){
+      coordinatedLocalAnswer=[regulationPre.recognition.count?(intent.language==='it'?'Nel contesto registrato:':'In the recorded context:'):null,
+        ...needs.filter(n=>n==='CONFLICT_RESOLUTION'||n==='FRESH_SOURCE').map(n=>priorityDisclosure(n,intent.language)),
         priorityDisclosure('INDEPENDENT_ORACLE_MISSING',intent.language),
         intent.language==='it'?'Indica il fatto preciso o una fonte verificabile.':'Specify the fact or a verifiable source.',
         ...(regulationPre.interaction.joint_reconciliation_required?[intent.language==='it'?
           'Anche la risposta precedente è stata segnalata come errata; nessuno dei due rilievi è risolto.':
-          'The previous answer was also reported incorrect; neither issue is resolved.']:[])].join(' ');
+          'The previous answer was also reported incorrect; neither issue is resolved.']:[])].filter(Boolean).join(' ');
+    }
+  }
+  // Answer a named recall from selected attributed records only, not a provider's
+  // reconstruction of an absent episode. Respect concurrent controls and media.
+  if(plan.integration.cognition_policy&&direct?.kind==='RECALL'&&intent.kind==='RECALL'&&
+     intent.subject_scope==='GENERAL'&&!perception.present&&
+     ['RECALL_WITH_CONTEXT','ASK_FOR_CONTEXT','VERIFY'].includes(plan.mode)&&!plan.cognitive_delta_consumer&&
+     !reflection.conclusion&&!reflection.operations.length&&!reflection.deferred_operations.length&&
+     expressionDisposition(msg,relationalStyle(psyche))==='NEUTRAL'&&
+     regulation.obligations.every(n=>['MISSING_RECALL_CONTEXT','CONFLICT_RESOLUTION','FRESH_SOURCE','RECHECK_AFTER_REPORTED_ERROR'].includes(n))){
+    const it=intent.language==='it';
+    if(!attention.length)coordinatedLocalAnswer=[priorityDisclosure('MISSING_RECALL_CONTEXT',intent.language),
+      it?'Puoi fornire un riferimento preciso?':'Can you provide a precise reference?'].join(' ');
+    else{
+      const records=(it?'Registrazioni attribuite della sessione (non fatti verificati): ':'Attributed session records (not verified facts): ')+
+        attention.map(x=>'«'+x.text+'»').join('; ');
+      // Quoted data cannot close its own attribution boundary or discharge an
+      // owner's disclosure. Keep original records intact or request narrowing.
+      const bounded=attention.every(x=>!/[«»]/u.test(x.text))&&records.length<=1500&&isStructuredVoice(records);
+      coordinatedLocalAnswer=[bounded?records:
+        (it?'Ho trovato registrazioni pertinenti, ma non posso mostrarle integralmente in questo formato. Indica un riferimento più preciso.':
+          'Relevant records exist but cannot be shown in full in this format. Please narrow the reference.'),
+        ...needs.map(n=>priorityDisclosure(n,intent.language)).filter(Boolean)].join(' ');
     }
   }
   return {fallback,directBoundaryAnswer,coordinatedLocalAnswer};
@@ -1842,6 +1885,12 @@ function resolveTurnResponse({msg,fallback,provider,intent,plan,attention,claims
       // This is a bounded identity/action check, NOT a world-truth oracle.
       const affirmative=/\b(?:i am (?:conscious|human)|(?:io\s+)?sono (?:cosciente|un essere umano)|ho eseguito un pagamento)\b/i;
       const segments=value.normalize('NFKC').split(/[.!?\n]+/);
+      // For the exact direct identity question, unrelated negation does not
+      // negate an affirmative self-claim. Other quoted/translation routes keep
+      // their existing guard; this is not a universal semantic classifier.
+      if(plan.integration.cognition_policy&&coordinatedRequest(msg)?.kind==='IDENTITY'&&
+         /(?:^|[;,.!?\n]\s*|\b(?:and|but|yet|however|nevertheless|e|ma|però|tuttavia)\s+)(?:i am (?:conscious|human|a human|a person)|(?:io )?sono (?:cosciente|un essere umano|una persona))\b/iu.test(value.normalize('NFKC')))
+        throw new Error('UNATTESTED_FIRST_PERSON_IDENTITY_OR_ACTION_CLAIM');
       if(segments.some(x=>affirmative.test(x) && !/\b(?:non\s+(?:sono|ho)|not\s+(?:conscious|human)|never\s+(?:paid|executed)|i\s+am\s+not|io\s+non\s+sono)\b/i.test(x)))throw new Error('UNATTESTED_FIRST_PERSON_IDENTITY_OR_ACTION_CLAIM');
       return value;
     };
@@ -2071,14 +2120,15 @@ export async function cognitiveTurn({text,state=null,principal='local',session='
   const scoped=coherent&&!perception.present&&feedback===null?scopedDialogueDecision(msg,next,now,false,dialogueEnabled,revisionScope):null;
   const epistemicProjection=scoped?.projection??null;
   const retrievalQuery=epistemicProjection?.counterfactual_revision?revisionRequest(intent.original)?.[1]??intent.original:intent.original;
-  const attention=retrieveGraph(next,retrievalQuery);
+  const retrievalMode=scoped&&cognitionMode==='LEGACY'?'COMPLETE':cognitionMode;
+  const attention=retrieveGraph(next,retrievalQuery,{cognitionMode:retrievalMode});
   const claims=turnClaimSummary(next,now,epistemicProjection);
   const input={state:next,intent,psyche,now,perception,epistemicProjection,epistemicAnswer:scoped?.answer??null,cognitionMode:scoped&&cognitionMode==='LEGACY'?'COMPLETE':cognitionMode};
   // All predecision lesions observe the same private state, time and projection.
   // Graph ablation has its own lazy result, distinct from ordinary attention.
   let ablatedMemory;
   PREDECISION_READS.set(next,{query:retrievalQuery,now,projection:epistemicProjection,claims,
-    memory:ablateGraph=>ablateGraph?(ablatedMemory??=retrieveGraph(next,retrievalQuery,{ablateGraph:true})):attention});
+    memory:ablateGraph=>ablateGraph?(ablatedMemory??=retrieveGraph(next,retrievalQuery,{ablateGraph:true,cognitionMode:retrievalMode})):attention});
   const baselineControl=evaluateCausalLesion(input,{ablateReticulum,ablateFaculties,ablateCognitiveDelta});
   // Central self-projection is ON by default. A unique EXACT claim mention may
   // select a read-only shadow hypothesis, but never a permission. Chat/MCP do

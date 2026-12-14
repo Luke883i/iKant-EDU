@@ -2608,6 +2608,229 @@
           }
         }
       ]
+    },
+    {
+      "schema": "ikant-source-successor/1",
+      "source_base_sha": "c7105a1db3048d6c823d48c1ac4ca43c0485bc77",
+      "source_base_tree": "4c0e1bed18a8faf286d30ff6df18aa0220068abe",
+      "authority": 0,
+      "external_release": "BLOCKED_EXTERNAL",
+      "files": [
+        {
+          "path": "README.md",
+          "before": {
+            "mode": "100644",
+            "sha": "cf82df3ef3c234f6f65517a45a796bb8f314c713"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "1c29b0a6f33cc52a64001f935ea8291d70ef9152"
+          }
+        },
+        {
+          "path": "contracts/documentation-reader-dod.json",
+          "before": {
+            "mode": "100644",
+            "sha": "bb358867947a2aa5602f7652a7d7b54f08dffb7a"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "1726e56f1222ffc7554a6774f353d67e6e32a57c"
+          }
+        },
+        {
+          "path": "contracts/knowledge-triangle.json",
+          "before": {
+            "mode": "100644",
+            "sha": "d505f086de0c85d3658419a7796c0ee1c24620ef"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "3055544bfc5cddbe871c8f85cdbe555603be0f0b"
+          }
+        },
+        {
+          "path": "docs/COGNITIVE_RESPONSIBILITIES.md",
+          "before": {
+            "mode": "100644",
+            "sha": "23ec693525aaccbf9236403291153299252a0681"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "4ddffcc9274dadd0f70f09d254c41b28cc33904a"
+          }
+        },
+        {
+          "path": "docs/MCP_FIRST_DEVELOPER.md",
+          "before": {
+            "mode": "100644",
+            "sha": "e0994664b3e3e0a4369ba7838982913a88141964"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "7f786ff614e9c1090e88739b1c18cd733ce502bd"
+          }
+        },
+        {
+          "path": "project/INSTALL_SESSION_CHAT.md",
+          "before": {
+            "mode": "100644",
+            "sha": "2e7b1fdf944a27e06ce9481e6ce5b82c98d3f8a7"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "7928eca7beb5a2bb1f470992bcd5184b71430d1c"
+          }
+        },
+        {
+          "path": "project/ONESHELL_PRESENTATION.md",
+          "before": {
+            "mode": "100644",
+            "sha": "c32651054c8f02a57c91f2d7d96fc2e3aadd4380"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "fce8e3ef489920932d9fb5e320e2d81263418500"
+          }
+        },
+        {
+          "path": "scripts/adaptive-local-adoption.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "d285d7f097de92eef69f98c4d45729f747e3aeb1"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "d843326a44eb36ad8f08c80ca1f498993f8a5344"
+          }
+        },
+        {
+          "path": "scripts/adaptive-recurrent-learning.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "2d55b9251dbb5f7061292b292f94552552a1a586"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "7d78e9ec5187d38242fe4c6b2761071645e2606a"
+          }
+        },
+        {
+          "path": "scripts/verify-delivered-session.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "1b9188f2ad30338d5934508fee369f15e2b0c52e"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "60d82dec5eba3865465e03fd11b361c96e3ef928"
+          }
+        },
+        {
+          "path": "src/cognitive-backlog.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "82e8a5e93caf1cb9d346725446f91b33e009fe06"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "365d945ba2cc87428e29976622e21290042d0daf"
+          }
+        },
+        {
+          "path": "src/core.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "2ba8f2ee50b03199bf0b419ac625f3e7a064e1e5"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "46bc991a858b02f5050162c25bd76c4ae7a6dcd8"
+          }
+        },
+        {
+          "path": "src/session-bootstrap.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "ff53d43df8c9323b9711362a481e27ef37d21e06"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "49831c5892993bd5b03e31bfde722927b3582594"
+          }
+        },
+        {
+          "path": "test/adaptive-recurrent-learning.test.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "c2d9a3ccac47c08f746009e6eb4c755ded8fafb8"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "b00ae387227f314e5677b86ecc3473088e059657"
+          }
+        },
+        {
+          "path": "test/central-io-bc.test.mjs",
+          "before": null,
+          "after": {
+            "mode": "100644",
+            "sha": "384c940c276551ffc11ec5b25d068fc015c63c85"
+          }
+        },
+        {
+          "path": "test/central-io.test.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "b4d7f50de5a650c5f24c731db1dce1c29dc8abd0"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "2d137575a311c6a521de57b527303068c1c91448"
+          }
+        },
+        {
+          "path": "test/falsify.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "ee265b48435f58ffca7902dad2be3fac205a2d3a"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "91ec73217b95960605756d0a6ab67f981151bb05"
+          }
+        },
+        {
+          "path": "test/io-host-hardening.test.mjs",
+          "before": null,
+          "after": {
+            "mode": "100644",
+            "sha": "aabadaae0e7f0f7a757f76872c4a20488cb422ce"
+          }
+        },
+        {
+          "path": "test/product-delivery.test.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "acff2672624fdcca9296360b216f87d5ecdc4152"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "71b46a641afd345095172aa58889323be45ea5d6"
+          }
+        },
+        {
+          "path": "test/r11-self-regulation.test.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "4fd3a9cbbca358199f7f236d7dc96b6711557639"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "8e3488f6aeea57e6933ff6b6963ac92ba1f6652f"
+          }
+        }
+      ]
     }
   ]
 }

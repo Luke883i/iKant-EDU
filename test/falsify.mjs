@@ -103,7 +103,7 @@ const mutations=[
  ['memory_claim_provenance','src/core.mjs',"if(sourceType==='memory'&&!next.episodes.some(e=>e.id===sourceId))", "if(false&&!next.episodes.some(e=>e.id===sourceId))",'GOLD g_memory negative: forged memory'],
  ['stale_live_evidence','src/core.mjs','nowMs-observed>maxAgeDays*86400000','nowMs-observed>maxAgeDays*86400000*99999','GOLD x_temporal: stale external'],
  ['provider_memory_leak','src/core.mjs','context:shareMemory?attention.map','context:true?attention.map','PROVIDER privacy: opt-in memory'],
- ['provider_fake_identity','src/core.mjs',"throw new Error('UNATTESTED_FIRST_PERSON_IDENTITY_OR_ACTION_CLAIM')","void 0",'PROVIDER boundary: self-claims'],
+ ['provider_fake_identity','src/core.mjs',"test(x)))throw new Error('UNATTESTED_FIRST_PERSON_IDENTITY_OR_ACTION_CLAIM')","test(x)))void 0",'PROVIDER boundary: self-claims'],
  ['turn_count','src/core.mjs','next.turns++;','next.turns+=0;','STATE: turn count is not'],
  ['mcp_share_private','src/server.mjs','if(a.shareMemory===true&&!allowProviderMemory)','if(false&&!allowProviderMemory)','MCP privacy: model cannot enable'],
  ['mcp_http_accept','src/server.mjs',"!accept.includes('text/event-stream')","false",'MCP: local HTTP auth'],
