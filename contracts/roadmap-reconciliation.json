@@ -1,39 +1,19 @@
 {
   "schema": "ikant-roadmap-reconciliation/1",
-  "base_head": "01cfc7142c6ae58d84cbb0c36bd991ce268d7572",
-  "benchmark_blob": "7a7e34084843493243fdd0fb546cbebe5999aaa1",
-  "candidate_blob": "fe715ac1e2aa43ed85f0f93f7b2c003cf26aff33",
+  "base_head": "f3a681698004fef6c6bce8b1ff638837be9527d0",
+  "benchmark_blob": "fe715ac1e2aa43ed85f0f93f7b2c003cf26aff33",
+  "candidate_blob": "a87b327170f0876668d249604d0cc62e1a240227",
   "source_status": "SESSION_PROPOSAL_REPORTED",
-  "origin": "Authorized H1-bis source proposal normalized from observed session scope; missing benchmark detail explicitly retained as gaps.",
+  "origin": "Authorized CEI/1-bis session proposal normalized from actual work; missing canonical details are declared gaps. Source comparison performed via GitHub readback, not native --prepare.",
   "authority": "PROPOSAL_ONLY_NO_APPROVAL",
   "relay": "REQUIRED_NOT_ATTESTED",
-  "selected": "E2:H1 current source-lock integrity",
-  "next_action": "Run existing native CI and exact predecessor migration; regenerate the measured census from the exact candidate and verify received package; retain E2:H1-H6 and K1.REVIEW.",
+  "selected": "E2:H6/H5 weighted causal expressive integrity",
+  "next_action": "Open isolated draft for native CI; recompute census on exact authentic runner tree, requalify checkpoint and all consumers, stop on a surviving target counterexample or missing external oracle.",
   "session": {
     "global": [
       {
-        "id": "K0",
-        "status": "PASS_SCOPED"
-      },
-      {
         "id": "K1",
         "status": "OPEN"
-      },
-      {
-        "id": "K2",
-        "status": "BLOCKED_EXTERNAL"
-      },
-      {
-        "id": "K3",
-        "status": "NOT_DEPLOYED"
-      },
-      {
-        "id": "K4",
-        "status": "NOT_CONNECTED"
-      },
-      {
-        "id": "K5",
-        "status": "BLOCKED_EXTERNAL"
       }
     ],
     "reticulum": [
@@ -44,54 +24,32 @@
       {
         "id": "EC_SCOPED_EXIT",
         "destination": "TECHNICAL_ENTERPRISE_CANDIDATE_NOT_RELEASE",
-        "next_obligation": "E2:H1-H6",
+        "next_obligation": "E2:H2-H6",
         "external": "BLOCKED_EXTERNAL",
         "release": "NOT_AUTHORIZED"
       },
       {
-        "id": "H1_SLICE",
-        "selected": "E2:H1",
-        "scope": "F01 and F03; current OS2 ingress; preserve core and sole StateVault",
-        "status": "PASS_SCOPED_LAB_ONLY",
-        "next": "Exact native consumer and predecessor migration qualification; retain H2-H6 and K1.REVIEW",
-        "rollback": "Revert exact candidate; never restore revoked state"
-      },
-      {
-        "id": "F05_F06_PRESERVED",
-        "status": "OPEN",
-        "scope": "Historical research AND obligations retained"
+        "id": "CEI",
+        "status": "PASS_SCOPED_LAB",
+        "scope": "H6/H5 causal attribution, historical seven-archetype weighted basis restored by owner, scoped TRICKSTER; H2/H3 preserved",
+        "owner": "existing core, faculties, language compiler and session-chat",
+        "oracle": "75 local tests, 17 CEI physical lesions, native successor pending; no human value attested",
+        "rollback": "Discard isolated branch or revert exact candidate without restoring revoked state"
       }
     ],
     "local": [
       {
         "id": "ENGINEERING",
-        "status": "OPEN"
-      },
-      {
-        "id": "VERIFY",
-        "status": "OPEN"
-      },
-      {
-        "id": "OPERATE",
-        "status": "BLOCKED_EXTERNAL"
+        "status": "OPEN",
+        "next": "Qualify CEI08 exact successor, checkpoint migration, native census and full suite; preserve H4, FIELD and K1.REVIEW"
       }
     ]
   },
   "report": {
     "base_gaps": [
       {
-        "id": "DIFF:GLOBAL:K0",
-        "fields": [
-          "covers",
-          "needs",
-          "negative",
-          "oracle",
-          "owner",
-          "positive",
-          "rollback",
-          "scope",
-          "title"
-        ]
+        "id": "REPO_ONLY:GLOBAL:K0",
+        "fields": []
       },
       {
         "id": "DIFF:GLOBAL:K1",
@@ -108,63 +66,27 @@
         ]
       },
       {
-        "id": "DIFF:GLOBAL:K2",
-        "fields": [
-          "covers",
-          "needs",
-          "negative",
-          "oracle",
-          "owner",
-          "positive",
-          "rollback",
-          "scope",
-          "title"
-        ]
+        "id": "REPO_ONLY:GLOBAL:K2",
+        "fields": []
       },
       {
-        "id": "DIFF:GLOBAL:K3",
-        "fields": [
-          "covers",
-          "needs",
-          "negative",
-          "oracle",
-          "owner",
-          "positive",
-          "rollback",
-          "scope",
-          "title"
-        ]
+        "id": "REPO_ONLY:GLOBAL:K3",
+        "fields": []
       },
       {
-        "id": "DIFF:GLOBAL:K4",
-        "fields": [
-          "covers",
-          "needs",
-          "negative",
-          "oracle",
-          "owner",
-          "positive",
-          "rollback",
-          "scope",
-          "title"
-        ]
+        "id": "REPO_ONLY:GLOBAL:K4",
+        "fields": []
       },
       {
-        "id": "DIFF:GLOBAL:K5",
-        "fields": [
-          "covers",
-          "needs",
-          "negative",
-          "oracle",
-          "owner",
-          "positive",
-          "rollback",
-          "scope",
-          "title"
-        ]
+        "id": "REPO_ONLY:GLOBAL:K5",
+        "fields": []
       },
       {
         "id": "REPO_ONLY:RETICULUM:AUDIT4",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:RETICULUM:CEI",
         "fields": []
       },
       {
@@ -183,19 +105,11 @@
         ]
       },
       {
-        "id": "SESSION_ONLY:RETICULUM:F05_F06_PRESERVED",
-        "fields": []
-      },
-      {
         "id": "DIFF:RETICULUM:GLOBAL_STOP",
         "fields": [
           "semantics",
           "stop"
         ]
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:H1_SLICE",
-        "fields": []
       },
       {
         "id": "REPO_ONLY:RETICULUM:HISTORICAL_F_PHASES",
@@ -223,42 +137,23 @@
           "covers",
           "exit",
           "needs",
+          "next",
           "title"
         ]
       },
       {
-        "id": "DIFF:LOCAL:OPERATE",
-        "fields": [
-          "covers",
-          "exit",
-          "needs",
-          "title"
-        ]
+        "id": "REPO_ONLY:LOCAL:OPERATE",
+        "fields": []
       },
       {
-        "id": "DIFF:LOCAL:VERIFY",
-        "fields": [
-          "covers",
-          "exit",
-          "needs",
-          "title"
-        ]
+        "id": "REPO_ONLY:LOCAL:VERIFY",
+        "fields": []
       }
     ],
     "candidate_gaps": [
       {
-        "id": "DIFF:GLOBAL:K0",
-        "fields": [
-          "covers",
-          "needs",
-          "negative",
-          "oracle",
-          "owner",
-          "positive",
-          "rollback",
-          "scope",
-          "title"
-        ]
+        "id": "REPO_ONLY:GLOBAL:K0",
+        "fields": []
       },
       {
         "id": "DIFF:GLOBAL:K1",
@@ -275,63 +170,27 @@
         ]
       },
       {
-        "id": "DIFF:GLOBAL:K2",
-        "fields": [
-          "covers",
-          "needs",
-          "negative",
-          "oracle",
-          "owner",
-          "positive",
-          "rollback",
-          "scope",
-          "title"
-        ]
+        "id": "REPO_ONLY:GLOBAL:K2",
+        "fields": []
       },
       {
-        "id": "DIFF:GLOBAL:K3",
-        "fields": [
-          "covers",
-          "needs",
-          "negative",
-          "oracle",
-          "owner",
-          "positive",
-          "rollback",
-          "scope",
-          "title"
-        ]
+        "id": "REPO_ONLY:GLOBAL:K3",
+        "fields": []
       },
       {
-        "id": "DIFF:GLOBAL:K4",
-        "fields": [
-          "covers",
-          "needs",
-          "negative",
-          "oracle",
-          "owner",
-          "positive",
-          "rollback",
-          "scope",
-          "title"
-        ]
+        "id": "REPO_ONLY:GLOBAL:K4",
+        "fields": []
       },
       {
-        "id": "DIFF:GLOBAL:K5",
-        "fields": [
-          "covers",
-          "needs",
-          "negative",
-          "oracle",
-          "owner",
-          "positive",
-          "rollback",
-          "scope",
-          "title"
-        ]
+        "id": "REPO_ONLY:GLOBAL:K5",
+        "fields": []
       },
       {
         "id": "REPO_ONLY:RETICULUM:AUDIT4",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:RETICULUM:CEI",
         "fields": []
       },
       {
@@ -349,19 +208,11 @@
         ]
       },
       {
-        "id": "SESSION_ONLY:RETICULUM:F05_F06_PRESERVED",
-        "fields": []
-      },
-      {
         "id": "DIFF:RETICULUM:GLOBAL_STOP",
         "fields": [
           "semantics",
           "stop"
         ]
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:H1_SLICE",
-        "fields": []
       },
       {
         "id": "REPO_ONLY:RETICULUM:HISTORICAL_F_PHASES",
@@ -389,26 +240,17 @@
           "covers",
           "exit",
           "needs",
+          "next",
           "title"
         ]
       },
       {
-        "id": "DIFF:LOCAL:OPERATE",
-        "fields": [
-          "covers",
-          "exit",
-          "needs",
-          "title"
-        ]
+        "id": "REPO_ONLY:LOCAL:OPERATE",
+        "fields": []
       },
       {
-        "id": "DIFF:LOCAL:VERIFY",
-        "fields": [
-          "covers",
-          "exit",
-          "needs",
-          "title"
-        ]
+        "id": "REPO_ONLY:LOCAL:VERIFY",
+        "fields": []
       }
     ],
     "source_changes": [
@@ -418,136 +260,130 @@
   },
   "dispositions": [
     {
-      "id": "DIFF:GLOBAL:K0",
-      "action": "KEEP_GAP",
-      "reason": "The bounded session proposal does not claim the complete repository record; preserve missing fields or session-only detail for reviewed relay.",
-      "evidence": "Pinned post-PR146 source and H1 scope; native review pending."
-    },
-    {
       "id": "DIFF:GLOBAL:K1",
       "action": "KEEP_GAP",
-      "reason": "The bounded session proposal does not claim the complete repository record; preserve missing fields or session-only detail for reviewed relay.",
-      "evidence": "Pinned post-PR146 source and H1 scope; native review pending."
-    },
-    {
-      "id": "DIFF:GLOBAL:K2",
-      "action": "KEEP_GAP",
-      "reason": "The bounded session proposal does not claim the complete repository record; preserve missing fields or session-only detail for reviewed relay.",
-      "evidence": "Pinned post-PR146 source and H1 scope; native review pending."
-    },
-    {
-      "id": "DIFF:GLOBAL:K3",
-      "action": "KEEP_GAP",
-      "reason": "The bounded session proposal does not claim the complete repository record; preserve missing fields or session-only detail for reviewed relay.",
-      "evidence": "Pinned post-PR146 source and H1 scope; native review pending."
-    },
-    {
-      "id": "DIFF:GLOBAL:K4",
-      "action": "KEEP_GAP",
-      "reason": "The bounded session proposal does not claim the complete repository record; preserve missing fields or session-only detail for reviewed relay.",
-      "evidence": "Pinned post-PR146 source and H1 scope; native review pending."
-    },
-    {
-      "id": "DIFF:GLOBAL:K5",
-      "action": "KEEP_GAP",
-      "reason": "The bounded session proposal does not claim the complete repository record; preserve missing fields or session-only detail for reviewed relay.",
-      "evidence": "Pinned post-PR146 source and H1 scope; native review pending."
+      "reason": "Bounded session proposal omits details or adds distinct CEI evidence; preserve the repository benchmark and unresolved comparison for reviewed relay.",
+      "evidence": "Pinned post-PR147 source; local bounded CEI replay; native review pending."
     },
     {
       "id": "DIFF:LOCAL:ENGINEERING",
       "action": "KEEP_GAP",
-      "reason": "The bounded session proposal does not claim the complete repository record; preserve missing fields or session-only detail for reviewed relay.",
-      "evidence": "Pinned post-PR146 source and H1 scope; native review pending."
-    },
-    {
-      "id": "DIFF:LOCAL:OPERATE",
-      "action": "KEEP_GAP",
-      "reason": "The bounded session proposal does not claim the complete repository record; preserve missing fields or session-only detail for reviewed relay.",
-      "evidence": "Pinned post-PR146 source and H1 scope; native review pending."
-    },
-    {
-      "id": "DIFF:LOCAL:VERIFY",
-      "action": "KEEP_GAP",
-      "reason": "The bounded session proposal does not claim the complete repository record; preserve missing fields or session-only detail for reviewed relay.",
-      "evidence": "Pinned post-PR146 source and H1 scope; native review pending."
+      "reason": "Bounded session proposal omits details or adds distinct CEI evidence; preserve the repository benchmark and unresolved comparison for reviewed relay.",
+      "evidence": "Pinned post-PR147 source; local bounded CEI replay; native review pending."
     },
     {
       "id": "DIFF:RETICULUM:EC_SCOPED_EXIT",
       "action": "KEEP_GAP",
-      "reason": "The bounded session proposal does not claim the complete repository record; preserve missing fields or session-only detail for reviewed relay.",
-      "evidence": "Pinned post-PR146 source and H1 scope; native review pending."
+      "reason": "Bounded session proposal omits details or adds distinct CEI evidence; preserve the repository benchmark and unresolved comparison for reviewed relay.",
+      "evidence": "Pinned post-PR147 source; local bounded CEI replay; native review pending."
     },
     {
       "id": "DIFF:RETICULUM:GLOBAL_STOP",
       "action": "KEEP_GAP",
-      "reason": "The bounded session proposal does not claim the complete repository record; preserve missing fields or session-only detail for reviewed relay.",
-      "evidence": "Pinned post-PR146 source and H1 scope; native review pending."
+      "reason": "Bounded session proposal omits details or adds distinct CEI evidence; preserve the repository benchmark and unresolved comparison for reviewed relay.",
+      "evidence": "Pinned post-PR147 source; local bounded CEI replay; native review pending."
+    },
+    {
+      "id": "REPO_ONLY:GLOBAL:K0",
+      "action": "KEEP_GAP",
+      "reason": "Bounded session proposal omits details or adds distinct CEI evidence; preserve the repository benchmark and unresolved comparison for reviewed relay.",
+      "evidence": "Pinned post-PR147 source; local bounded CEI replay; native review pending."
+    },
+    {
+      "id": "REPO_ONLY:GLOBAL:K2",
+      "action": "KEEP_GAP",
+      "reason": "Bounded session proposal omits details or adds distinct CEI evidence; preserve the repository benchmark and unresolved comparison for reviewed relay.",
+      "evidence": "Pinned post-PR147 source; local bounded CEI replay; native review pending."
+    },
+    {
+      "id": "REPO_ONLY:GLOBAL:K3",
+      "action": "KEEP_GAP",
+      "reason": "Bounded session proposal omits details or adds distinct CEI evidence; preserve the repository benchmark and unresolved comparison for reviewed relay.",
+      "evidence": "Pinned post-PR147 source; local bounded CEI replay; native review pending."
+    },
+    {
+      "id": "REPO_ONLY:GLOBAL:K4",
+      "action": "KEEP_GAP",
+      "reason": "Bounded session proposal omits details or adds distinct CEI evidence; preserve the repository benchmark and unresolved comparison for reviewed relay.",
+      "evidence": "Pinned post-PR147 source; local bounded CEI replay; native review pending."
+    },
+    {
+      "id": "REPO_ONLY:GLOBAL:K5",
+      "action": "KEEP_GAP",
+      "reason": "Bounded session proposal omits details or adds distinct CEI evidence; preserve the repository benchmark and unresolved comparison for reviewed relay.",
+      "evidence": "Pinned post-PR147 source; local bounded CEI replay; native review pending."
+    },
+    {
+      "id": "REPO_ONLY:LOCAL:OPERATE",
+      "action": "KEEP_GAP",
+      "reason": "Bounded session proposal omits details or adds distinct CEI evidence; preserve the repository benchmark and unresolved comparison for reviewed relay.",
+      "evidence": "Pinned post-PR147 source; local bounded CEI replay; native review pending."
+    },
+    {
+      "id": "REPO_ONLY:LOCAL:VERIFY",
+      "action": "KEEP_GAP",
+      "reason": "Bounded session proposal omits details or adds distinct CEI evidence; preserve the repository benchmark and unresolved comparison for reviewed relay.",
+      "evidence": "Pinned post-PR147 source; local bounded CEI replay; native review pending."
     },
     {
       "id": "REPO_ONLY:RETICULUM:AUDIT4",
       "action": "KEEP_GAP",
-      "reason": "The bounded session proposal does not claim the complete repository record; preserve missing fields or session-only detail for reviewed relay.",
-      "evidence": "Pinned post-PR146 source and H1 scope; native review pending."
+      "reason": "Bounded session proposal omits details or adds distinct CEI evidence; preserve the repository benchmark and unresolved comparison for reviewed relay.",
+      "evidence": "Pinned post-PR147 source; local bounded CEI replay; native review pending."
     },
     {
       "id": "REPO_ONLY:RETICULUM:CONVERGENCE_DETAIL",
       "action": "KEEP_GAP",
-      "reason": "The bounded session proposal does not claim the complete repository record; preserve missing fields or session-only detail for reviewed relay.",
-      "evidence": "Pinned post-PR146 source and H1 scope; native review pending."
+      "reason": "Bounded session proposal omits details or adds distinct CEI evidence; preserve the repository benchmark and unresolved comparison for reviewed relay.",
+      "evidence": "Pinned post-PR147 source; local bounded CEI replay; native review pending."
     },
     {
       "id": "REPO_ONLY:RETICULUM:HISTORICAL_F_PHASES",
       "action": "KEEP_GAP",
-      "reason": "The bounded session proposal does not claim the complete repository record; preserve missing fields or session-only detail for reviewed relay.",
-      "evidence": "Pinned post-PR146 source and H1 scope; native review pending."
+      "reason": "Bounded session proposal omits details or adds distinct CEI evidence; preserve the repository benchmark and unresolved comparison for reviewed relay.",
+      "evidence": "Pinned post-PR147 source; local bounded CEI replay; native review pending."
     },
     {
       "id": "REPO_ONLY:RETICULUM:LOCAL_DEFERRED",
       "action": "KEEP_GAP",
-      "reason": "The bounded session proposal does not claim the complete repository record; preserve missing fields or session-only detail for reviewed relay.",
-      "evidence": "Pinned post-PR146 source and H1 scope; native review pending."
+      "reason": "Bounded session proposal omits details or adds distinct CEI evidence; preserve the repository benchmark and unresolved comparison for reviewed relay.",
+      "evidence": "Pinned post-PR147 source; local bounded CEI replay; native review pending."
     },
     {
       "id": "REPO_ONLY:RETICULUM:OPERATIONAL_ENTRY",
       "action": "KEEP_GAP",
-      "reason": "The bounded session proposal does not claim the complete repository record; preserve missing fields or session-only detail for reviewed relay.",
-      "evidence": "Pinned post-PR146 source and H1 scope; native review pending."
+      "reason": "Bounded session proposal omits details or adds distinct CEI evidence; preserve the repository benchmark and unresolved comparison for reviewed relay.",
+      "evidence": "Pinned post-PR147 source; local bounded CEI replay; native review pending."
     },
     {
       "id": "REPO_ONLY:RETICULUM:SOURCE_ORACLES",
       "action": "KEEP_GAP",
-      "reason": "The bounded session proposal does not claim the complete repository record; preserve missing fields or session-only detail for reviewed relay.",
-      "evidence": "Pinned post-PR146 source and H1 scope; native review pending."
+      "reason": "Bounded session proposal omits details or adds distinct CEI evidence; preserve the repository benchmark and unresolved comparison for reviewed relay.",
+      "evidence": "Pinned post-PR147 source; local bounded CEI replay; native review pending."
     },
     {
       "id": "REPO_ONLY:RETICULUM:TYPED_AND",
       "action": "KEEP_GAP",
-      "reason": "The bounded session proposal does not claim the complete repository record; preserve missing fields or session-only detail for reviewed relay.",
-      "evidence": "Pinned post-PR146 source and H1 scope; native review pending."
+      "reason": "Bounded session proposal omits details or adds distinct CEI evidence; preserve the repository benchmark and unresolved comparison for reviewed relay.",
+      "evidence": "Pinned post-PR147 source; local bounded CEI replay; native review pending."
     },
     {
-      "id": "SESSION_ONLY:RETICULUM:F05_F06_PRESERVED",
+      "id": "SESSION_ONLY:RETICULUM:CEI",
       "action": "KEEP_GAP",
-      "reason": "The bounded session proposal does not claim the complete repository record; preserve missing fields or session-only detail for reviewed relay.",
-      "evidence": "Pinned post-PR146 source and H1 scope; native review pending."
-    },
-    {
-      "id": "SESSION_ONLY:RETICULUM:H1_SLICE",
-      "action": "KEEP_GAP",
-      "reason": "The bounded session proposal does not claim the complete repository record; preserve missing fields or session-only detail for reviewed relay.",
-      "evidence": "Pinned post-PR146 source and H1 scope; native review pending."
+      "reason": "Bounded session proposal omits details or adds distinct CEI evidence; preserve the repository benchmark and unresolved comparison for reviewed relay.",
+      "evidence": "Pinned post-PR147 source; local bounded CEI replay; native review pending."
     }
   ],
   "source_decisions": [
     {
       "path": "$.roadmap_alignment.convergence.active_route.enterprise.next_obligation",
-      "reason": "Current-profile downgrade and declared runtime digest mismatch require including H1 in the existing E2 obligation without changing the EC profile.",
-      "evidence": "Observed baseline audit F01/F03 and candidate source-lock negative replay."
+      "reason": "PR147 scoped H1 qualification and reproduced F02 justify reprioritizing H2-H6 with owner-selected weighted CEI, without changing EC scope or closing gates.",
+      "evidence": "Exact main/CI readback, local F02 replay, explicit owner direction, 75 scoped local tests."
     },
     {
       "path": "$.roadmap_alignment.convergence.active_route.enterprise.next_work",
-      "reason": "Current-profile downgrade and declared runtime digest mismatch require including H1 in the existing E2 obligation without changing the EC profile.",
-      "evidence": "Observed baseline audit F01/F03 and candidate source-lock negative replay."
+      "reason": "PR147 scoped H1 qualification and reproduced F02 justify reprioritizing H2-H6 with owner-selected weighted CEI, without changing EC scope or closing gates.",
+      "evidence": "Exact main/CI readback, local F02 replay, explicit owner direction, 75 scoped local tests."
     }
   ],
   "f05_development_stop": {
@@ -694,167 +530,139 @@
     ]
   },
   "convergence_trace": {
-    "base_head": "01cfc7142c6ae58d84cbb0c36bd991ce268d7572",
-    "previous_packet": "5aa90563846734d693f8407fa2ecb63c2d215e70",
+    "base_head": "f3a681698004fef6c6bce8b1ff638837be9527d0",
+    "previous_packet": "82e9b163bb78187168af69d0bd8c1a1fbeef611f",
     "before_next": "ENGINEERING",
     "changes": [
       {
         "path": "README.md",
-        "before": "100644 blob 1c29b0a6f33cc52a64001f935ea8291d70ef9152",
-        "after": "100644 blob 76d8374d1db741a6e111c888948f853161195814"
+        "before": "100644 blob 76d8374d1db741a6e111c888948f853161195814",
+        "after": "100644 blob 826fa3104a665c5fa50c42507d314e307ac61db9"
       },
       {
         "path": "contracts/canonical-roadmap.json",
-        "before": "100644 blob 7a7e34084843493243fdd0fb546cbebe5999aaa1",
-        "after": "100644 blob fe715ac1e2aa43ed85f0f93f7b2c003cf26aff33"
+        "before": "100644 blob fe715ac1e2aa43ed85f0f93f7b2c003cf26aff33",
+        "after": "100644 blob a87b327170f0876668d249604d0cc62e1a240227"
       },
       {
         "path": "contracts/documentation-reader-dod.json",
-        "before": "100644 blob 1726e56f1222ffc7554a6774f353d67e6e32a57c",
-        "after": "100644 blob e4ac933eb4c3aa16d752afdb0f13f49077b4cdfa"
+        "before": "100644 blob e4ac933eb4c3aa16d752afdb0f13f49077b4cdfa",
+        "after": "100644 blob f0109289604be595045ce28e0533ab8d2c44a22c"
+      },
+      {
+        "path": "contracts/knowledge-triangle.json",
+        "before": "100644 blob 3055544bfc5cddbe871c8f85cdbe555603be0f0b",
+        "after": "100644 blob afd48fa246d0ada0272690bc26a0e0f2208f3b33"
       },
       {
         "path": "contracts/repository-simplification-decisions.json",
-        "before": "100644 blob f02d57748d00f112fecc64bf4ee7d3889512a917",
-        "after": "100644 blob fd09447756b285c16f79c79cc87c1df8ec8ec0ed"
+        "before": "100644 blob fd09447756b285c16f79c79cc87c1df8ec8ec0ed",
+        "after": "100644 blob 4273aa62e9090ac2218d1024cf4a15dc8d160509"
+      },
+      {
+        "path": "contracts/session-chat-a-owner-dod.json",
+        "before": "100644 blob ec4f1469e7948874f3096a229b1575ba49e445b8",
+        "after": "100644 blob 5e14fc7fbb1547c592e4ae1ca550a8b337436833"
+      },
+      {
+        "path": "docs/COGNITIVE_RESPONSIBILITIES.md",
+        "before": "100644 blob 4ddffcc9274dadd0f70f09d254c41b28cc33904a",
+        "after": "100644 blob 51115c78c8e83577292a1da9460ba98403ac9b41"
       },
       {
         "path": "docs/MCP_FIRST_DEVELOPER.md",
-        "before": "100644 blob 7f786ff614e9c1090e88739b1c18cd733ce502bd",
-        "after": "100644 blob 679139d41e089372c394dc1232886b164af204d3"
+        "before": "100644 blob 679139d41e089372c394dc1232886b164af204d3",
+        "after": "100644 blob bb3241c181a4b5a94d8c45cc4278701dec4f6fb3"
       },
       {
         "path": "docs/ROADMAP.md",
-        "before": "100644 blob f66d2c7015bfa7acb43dcb64790b2294216809ea",
-        "after": "100644 blob ac3146a3f7a7890bffafb346da4e6476655f725d"
-      },
-      {
-        "path": "project/INSTALL_SESSION_CHAT.md",
-        "before": "100644 blob 7928eca7beb5a2bb1f470992bcd5184b71430d1c",
-        "after": "100644 blob 96cfe9cf5ad79df36a6c516e43e0a0590b53ddb6"
+        "before": "100644 blob ac3146a3f7a7890bffafb346da4e6476655f725d",
+        "after": "100644 blob c9995538dd1f95e4f0e30049cbfb256b48de06e1"
       },
       {
         "path": "scripts/adaptive-local-adoption.mjs",
-        "before": "100644 blob d843326a44eb36ad8f08c80ca1f498993f8a5344",
-        "after": "100644 blob 40ece1c5874f0b672176275d4f7d0a9d3a1072f8"
+        "before": "100644 blob 40ece1c5874f0b672176275d4f7d0a9d3a1072f8",
+        "after": "100644 blob 4bd0cf649c5e2ffc3c1f36ea005c2dc9aa553eb9"
       },
       {
         "path": "scripts/adaptive-recurrent-learning.mjs",
-        "before": "100644 blob 7d78e9ec5187d38242fe4c6b2761071645e2606a",
-        "after": "100644 blob bf9b9605fd6e899ae1de323284aaf0bf18b45adb"
+        "before": "100644 blob bf9b9605fd6e899ae1de323284aaf0bf18b45adb",
+        "after": "100644 blob 9745b133b74519f85fc6502cbe5a50041758376b"
       },
       {
-        "path": "src/session-bootstrap.mjs",
-        "before": "100644 blob 49831c5892993bd5b03e31bfde722927b3582594",
-        "after": "100644 blob 47b1a36be20aa25fc92e50d13789a2ba1034fb9d"
+        "path": "src/cognitive-backlog.mjs",
+        "before": "100644 blob 365d945ba2cc87428e29976622e21290042d0daf",
+        "after": "100644 blob 695a60a293f5a83e7529b68582217e358d0dcfb9"
+      },
+      {
+        "path": "src/core.mjs",
+        "before": "100644 blob 46bc991a858b02f5050162c25bd76c4ae7a6dcd8",
+        "after": "100644 blob 8ad0fbdd5277b5e8eca1e7d05dae2d96a61326ed"
+      },
+      {
+        "path": "src/faculties.mjs",
+        "before": "100644 blob bb1ffdef6d3c9709afda0e689bb9a823f8a6e070",
+        "after": "100644 blob fff1209492b30d891315ee470958803a84f0624b"
+      },
+      {
+        "path": "src/openai-responses.mjs",
+        "before": "100644 blob 5d7956572e56196f25c3751be288466c80bdd5fc",
+        "after": "100644 blob 79424db719b54b991077545ffe08af739c49e7f8"
+      },
+      {
+        "path": "src/session-chat.mjs",
+        "before": "100644 blob 836e180785b80b03087b935c3fb3f05b79da8c22",
+        "after": "100644 blob 2419376afe144ef7ad52b248d3177a73ae79695e"
       },
       {
         "path": "test/adaptive-recurrent-learning.test.mjs",
-        "before": "100644 blob b00ae387227f314e5677b86ecc3473088e059657",
-        "after": "100644 blob 231fd27ade5e8d763e8c06be398b370c810b1192"
+        "before": "100644 blob 231fd27ade5e8d763e8c06be398b370c810b1192",
+        "after": "100644 blob dd085ba4c89d67bd8330366a137ef3cfb55ca3dd"
       },
       {
-        "path": "test/diary-postturn-delivery.test.mjs",
-        "before": "100644 blob d3693ebef9228ed8eb687ed42ff5697ec6a02577",
-        "after": "100644 blob 16f677bfdfdb9c081d10563c64160b26a68f2c49"
-      },
-      {
-        "path": "test/diary-postturn-mutation.test.mjs",
-        "before": "100644 blob f8159b641487a5d475d5efd3e277c0faab1bb303",
-        "after": "100644 blob b6ad9b72b7cc41eab6990c1649c04a68a8a302c2"
-      },
-      {
-        "path": "test/diary-single-consent.test.mjs",
-        "before": "100644 blob 01b927d11cb7dd7b64da88bb365d7f9e505aa280",
-        "after": "100644 blob 6af83b96cc7b24bea7bf3c392bfa0bc3a65cdb85"
-      },
-      {
-        "path": "test/fixtures/session-source-lock.mjs",
+        "path": "test/cei-local.test.mjs",
         "before": null,
-        "after": "100644 blob 865478a3f62f18964532ea47b070b3002e1d406e"
-      },
-      {
-        "path": "test/io-host-hardening.test.mjs",
-        "before": "100644 blob aabadaae0e7f0f7a757f76872c4a20488cb422ce",
-        "after": "100644 blob 65f2863f76a864cb591b450658bf008c85908ef6"
-      },
-      {
-        "path": "test/pr3-bootstrap.test.mjs",
-        "before": "100644 blob a1a1ea2d3331eb78aecbf531bf6604ca8293eec6",
-        "after": "100644 blob e8e362341d45994adcab41f1f128945b4a803b74"
-      },
-      {
-        "path": "test/pr3-source-lock.test.mjs",
-        "before": "100644 blob 306774f3d5ba41192245c7fe3ea7bd115bca06fa",
-        "after": "100644 blob 8ab1830ae2b40828322ab2217c855e08b52455bd"
-      },
-      {
-        "path": "test/session-host-language.test.mjs",
-        "before": "100644 blob ca0b8156fc67e3afe790cd3ea2729baf2344cbda",
-        "after": "100644 blob 7435f2c182ecbb98b3a5d1ddc5c6106d634b8953"
-      },
-      {
-        "path": "test/session-host-physical.test.mjs",
-        "before": "100644 blob 5eedfe57f336c4f58aa18a314a3951956548a987",
-        "after": "100644 blob 97ca6a55a239ada85de58a4b7e18f29a49c5ca23"
+        "after": "100644 blob 178a47a6ff276e2458867dc98eafffc95495810b"
       }
     ],
     "schema": "ikant-roadmap-convergence-trace/2",
     "after_next": "ENGINEERING",
     "decision": "REPLAN",
-    "intent": "Fix F01/F03 on current external-lock ingress; retain qualified core and historical authority limits.",
-    "before_assessment": "Current H4-H6 priority omits H1 although profile-stripping and wrong runtime SHA-256 admit a turn on post-PR146 baseline.",
-    "after_assessment": "The reconstructed source candidate rejects the target counterexamples in all three CLI routes; focused native source-copy lesions and a neutral control pass. Authentic tree and explicit checkpoint successor are materialized, not yet verified by native CI. Census receipt needs authenticated diagnostics. Native roadmap alignment, delivery and recurrent-integral workflows passed on the first candidate; complete anatomy failed on the new fixture path. README and developer guide are recalculated from authentic ancestor tree 8f244c1b6e678663f487587032a4acd642d51bfd; re-run native census and exact final-HEAD voting CI. Exact-HEAD native runner identified a stale diary mutation harness perimeter; migrate the copied fixture/setup and require positive controls before lesions. Preserve all original lesion anchors and semantic oracles. Requalify census and full native suite. Exact-HEAD native suite identified stale README compression witness after anatomical refresh. Update only its derived pin and successor records; preserve original compression baseline, ceiling, link denominator and all semantic claims. Regenerate native census.",
-    "next_action": "Run existing native CI and exact predecessor migration; regenerate the measured census from the exact candidate and verify received package; retain E2:H1-H6 and K1.REVIEW.",
-    "rollback": "Revert candidate source/packet commits on the isolated branch or discard it; recover prior verified package without replaying uncertain effects or restoring revoked state.",
+    "intent": "Fix causal attribution and integrate proportionate expressive policy, including owner-selected historical weighted archetypes and bounded TRICKSTER.",
+    "before_assessment": "PR147 qualifies current source-lock. Native green baseline still allows the observed direct-core response to be labelled as Host candidate. Previous CEI local policy omitted historical weights and TRICKSTER; owner now requires both.",
+    "after_assessment": "Exact candidate runtime and test blobs materialized. Reconstructed Node suite 75/75 and 17 physical CEI lesions intercepted with positive controls; inherited boundary restraint, source pins and scoped playful actual local effects preserved. Weight restoration is owner-selected, not proven necessary. Authentic native CI, checkpoint migration, census receipt and human value pending.",
+    "next_action": "Open isolated draft for native CI; recompute census on exact authentic runner tree, requalify checkpoint and all consumers, stop on a surviving target counterexample or missing external oracle.",
+    "rollback": "Discard isolated candidate or revert exact source/packet/receipt commits; retain prior verified package and state, never replay uncertain effects or restore revoked data.",
     "falsifiers": [
       {
-        "hypothesis": "An untrusted external lock can select the historical ingress without changing the current trust boundary.",
-        "counterexample": "Remove both profile and setup from the post-PR146 lock; baseline admits a new turn.",
-        "oracle": "Actual Node replay H1 audit F01; test/io-host-hardening.test.mjs",
+        "hypothesis": "All green post-PR147 already implies faithful causal attribution.",
+        "counterexample": "Actual direct core answer had provider_invoked false but OneShell B labelled it as a Host candidate.",
+        "oracle": "Reproduced prior F02; test/cei-local.test.mjs local carrier and bridge",
         "status": "REFUTED"
       },
       {
-        "hypothesis": "The declared runtime SHA-256 does not need verification when Git blob SHA agrees.",
-        "counterexample": "Keep all bytes and Git SHA, substitute a wrong declared SHA-256; baseline admits the turn.",
-        "oracle": "Actual Node replay H1 audit F03; current source guard and physical digest lesion",
-        "status": "REFUTED"
-      },
-      {
-        "hypothesis": "The bounded candidate rejects the reproduced downgraded and inconsistent locks without affecting a legitimate turn.",
-        "counterexample": "A valid lock fails, or an adverse lock produces any bootstrap receipt or new turn.",
-        "oracle": "Reconstructed 45 negative CLI cases, 6 physical lesions and neutral control; H1-bis 7 focused tests",
+        "hypothesis": "A single unweighted fixed voice or unconditional roles suffice for the required expressive contract.",
+        "counterexample": "Bounded paired requests require independent depth/register and contextual coping; owner explicitly requires seven historical scores and TRICKSTER even though necessity is unproven.",
+        "oracle": "45 CEI tests in reconstructed subset; weighted score, playful and negative controls",
         "status": "PASS_SCOPED"
       },
       {
-        "hypothesis": "Updating the adapter pin preserves a real preceding checkpoint only through explicit source epoch migration.",
-        "counterexample": "Wrong checkpoint/state/epoch or prior grant is accepted, negative history is lost, or exact valid predecessor cannot migrate.",
-        "oracle": "test/adaptive-recurrent-learning.test.mjs E2 H1 source migration preserves an actual post-PR146 checkpoint",
+        "hypothesis": "The new weighted projection can bypass evidence and authority or activate playful expression on arbitrary caller metadata.",
+        "counterexample": "Nonfinite or altered weights, forged topic, high-risk or quoted requests, inherited boundary and lost consumer are rejected by scoped oracles.",
+        "oracle": "17 actual physical lesions and finite negative cases; exact local bytes restored",
+        "status": "PASS_SCOPED"
+      },
+      {
+        "hypothesis": "A new source method epoch inherits prior adaptive positive credit and authorization without requalification.",
+        "counterexample": "An actual post-PR147 checkpoint must migrate through explicit source predecessor, retain negative history, requalify positive credit and refuse bad state/digest.",
+        "oracle": "test/adaptive-recurrent-learning.test.mjs CEI source migration preserves an actual post-PR147 checkpoint",
         "status": "NOT_RUN"
       },
       {
-        "hypothesis": "Native consumer qualification can be inferred from local fixtures or exact blob identity.",
-        "counterexample": "Native full suite, official recipient and actual external Host are not yet observed.",
-        "oracle": "Exact candidate voting CI, official delivery, K1.REVIEW and FIELD",
+        "hypothesis": "Weights and synthetic callback success demonstrate real human benefit and external installation.",
+        "counterexample": "No actual independent human evaluation, real provider response comparison or native FIELD witness was performed.",
+        "oracle": "CEI09, E4, K1.REVIEW and actual FIELD",
         "status": "BLOCKED_EXTERNAL"
-      },
-      {
-        "hypothesis": "Adding a shared native fixture leaves the previous complete repository anatomy applicable.",
-        "counterexample": "Native Memory Ranking and Functional Access reject the 521-path snapshot against the 522-path candidate.",
-        "oracle": "Engineering measured anatomy covers the complete pinned tree and distribution boundaries; runs 49258774926 and 49258774993.",
-        "status": "REFUTED"
-      },
-      {
-        "hypothesis": "The existing diary mutation harness remains executable after migrating the native diary suites to current OS2 fixture locks.",
-        "counterexample": "Exact HEAD 38ebef895ef5fd55ddb030a057c6ed217030f8d7 native push run 49259878999 failed the expected target oracle for the attachment digest lesion; the isolated harness omitted both the fixture module and current setup files.",
-        "oracle": "test/diary-postturn-mutation.test.mjs; unmutated positive controls for each selected suite and seven existing physical lesions; exit 1 plus the original target-specific expected diagnostic.",
-        "status": "REFUTED"
-      },
-      {
-        "hypothesis": "Updating the README binding and preserving the word ceiling also updates the editorial compression witness.",
-        "counterexample": "Native run 49262033547 failed DOC semantic governance; all 33 source pins match but compression.candidate_readme_blob still names the previous README, not the current binding.",
-        "oracle": "test/documentation-reticulum.test.mjs inspectSemanticDocumentation SEMANTIC_COMPRESSION; exact source/tree comparison, 1499 words, stale pin rejected by scoped predicate. Native complete oracle pending.",
-        "status": "REFUTED"
       }
     ],
     "external": "BLOCKED_EXTERNAL",
@@ -862,45 +670,52 @@
     "enterprise": {
       "profile": "EC-LOCAL-1",
       "destination": "TECHNICAL_ENTERPRISE_CANDIDATE_NOT_RELEASE",
-      "selected_obligation": "E2:H1",
-      "next_obligation": "E2:H1-H6",
-      "alternative": "Keep prior runtime-only compatibility or detect current presentation on disk; both leave caller-controlled downgrade. Require current profile in the current executable instead.",
-      "risk": "Historical fixtures and adaptive source pins need explicit successor qualification; official package, independent review and external FIELD remain open.",
-      "survivors": "All E1-E6, H2-H6, F05/F06 and K0-K5 retained; F02 remains open.",
-      "stop_or_replan_reason": "Reproduced current ingress counterexamples require replan inside E2, not new cognitive authority.",
+      "selected_obligation": "E2:H6",
+      "next_obligation": "E2:H2-H6",
+      "alternative": "Keep fixed origin or unweighted CEI selection; F02 is refuted, and unweighted selection is no longer the owner's selected contract. Preserve eligibility gates and historical numerical score basis rather than restoring an unconstrained historical organ.",
+      "risk": "Historical weights may have no independent benefit; finite language grammar and synthetic transport cannot establish generalization. Native consumer, census, checkpoint and FIELD remain open.",
+      "survivors": "All E1-E6, H2-H6, F05/F06 and K0-K5 retained. H1 scoped prior proof preserved. External user/owner acceptance and human value remain open.",
+      "stop_or_replan_reason": "Reproduced F02 and explicit owner requirement change the selected expression contract inside E2, not the enterprise scope or authority.",
       "stalled": false,
       "blocker": "Exact native candidate CI and census regeneration pending; no merge or deployment.",
       "affected_acceptance": "OPEN",
       "impacts": {
         "BOOTSTRAP": {
           "decision": "UPDATED",
-          "reason": "Existing source owner requires complete current OS2 and both digests.",
-          "consumer_evidence": "Local reconstructed candidate tests pass; authentic Git runner not yet observed.",
+          "reason": "Session ingress now attributes actual language route; local current source-lock qualification retained.",
+          "consumer_evidence": "Exact source blobs and bounded reconstructed Node results; authentic current candidate voting CI not yet observed; no FIELD attestation.",
           "changed_paths": [
             "README.md",
             "contracts/documentation-reader-dod.json",
+            "docs/COGNITIVE_RESPONSIBILITIES.md",
             "docs/MCP_FIRST_DEVELOPER.md",
             "docs/ROADMAP.md",
-            "project/INSTALL_SESSION_CHAT.md",
-            "src/session-bootstrap.mjs"
+            "src/cognitive-backlog.mjs",
+            "src/core.mjs",
+            "src/faculties.mjs",
+            "src/openai-responses.mjs",
+            "src/session-chat.mjs"
           ],
           "oracles": [
             "test/io-host-hardening.test.mjs",
-            "test/pr3-bootstrap.test.mjs",
-            "test/pr3-source-lock.test.mjs"
+            "test/cei-local.test.mjs"
           ]
         },
         "HANDOFF": {
           "decision": "UNKNOWN",
-          "reason": "Delivered source and setup changed; package must be rebuilt by existing owner.",
-          "consumer_evidence": "Synthetic ZIP parity passed; official recipient qualification pending.",
+          "reason": "Changed delivered source must be rebuilt and verified by existing owner.",
+          "consumer_evidence": "Exact source blobs and bounded reconstructed Node results; authentic current candidate voting CI not yet observed; no FIELD attestation.",
           "changed_paths": [
             "README.md",
             "contracts/documentation-reader-dod.json",
+            "docs/COGNITIVE_RESPONSIBILITIES.md",
             "docs/MCP_FIRST_DEVELOPER.md",
             "docs/ROADMAP.md",
-            "project/INSTALL_SESSION_CHAT.md",
-            "src/session-bootstrap.mjs"
+            "src/cognitive-backlog.mjs",
+            "src/core.mjs",
+            "src/faculties.mjs",
+            "src/openai-responses.mjs",
+            "src/session-chat.mjs"
           ],
           "oracles": [
             "test/session-handoff.test.mjs",
@@ -909,54 +724,67 @@
         },
         "PROMPT": {
           "decision": "UNKNOWN",
-          "reason": "Prompt bytes unchanged; coupled current ingress must be exercised.",
-          "consumer_evidence": "No actual ChatGPT installation or delivery attestation.",
+          "reason": "Prompt source unchanged; coupled ingress and actual host completion require qualification.",
+          "consumer_evidence": "Exact source blobs and bounded reconstructed Node results; authentic current candidate voting CI not yet observed; no FIELD attestation.",
           "changed_paths": [
-            "project/INSTALL_SESSION_CHAT.md",
-            "src/session-bootstrap.mjs"
+            "contracts/session-chat-a-owner-dod.json",
+            "src/cognitive-backlog.mjs",
+            "src/core.mjs",
+            "src/openai-responses.mjs",
+            "src/session-chat.mjs"
           ],
           "oracles": [
-            "test/progressive-bootstrap.test.mjs",
-            "test/session-host-language.test.mjs"
+            "test/session-host-language.test.mjs",
+            "test/cei-local.test.mjs"
           ]
         },
         "ONESHELL": {
           "decision": "UNKNOWN",
-          "reason": "Presentation owner unchanged; current ingress affects its reachability.",
-          "consumer_evidence": "Prior local A parity, no FIELD witness; native delivery replay pending.",
+          "reason": "Changed B attribution preserves A in local tests; actual FIELD remains unknown.",
+          "consumer_evidence": "Exact source blobs and bounded reconstructed Node results; authentic current candidate voting CI not yet observed; no FIELD attestation.",
           "changed_paths": [
-            "project/INSTALL_SESSION_CHAT.md",
-            "src/session-bootstrap.mjs"
+            "contracts/session-chat-a-owner-dod.json",
+            "src/cognitive-backlog.mjs",
+            "src/core.mjs",
+            "src/openai-responses.mjs",
+            "src/session-chat.mjs"
           ],
           "oracles": [
-            "test/session-host-physical.test.mjs",
-            "test/oneshell-presentation-owner.test.mjs"
+            "test/oneshell-presentation-owner.test.mjs",
+            "test/cei-local.test.mjs"
           ]
         },
         "INSTALL_GUIDE": {
-          "decision": "UPDATED",
-          "reason": "Guide distinguishes historical pinned bootstrap and mandatory current profile.",
-          "consumer_evidence": "Exact candidate setup guide blob and binding materialized; native consumer replay pending.",
+          "decision": "UNKNOWN",
+          "reason": "Guide bytes unchanged, delivered sources and scope change; official package pending.",
+          "consumer_evidence": "Exact source blobs and bounded reconstructed Node results; authentic current candidate voting CI not yet observed; no FIELD attestation.",
           "changed_paths": [
-            "project/INSTALL_SESSION_CHAT.md",
-            "src/session-bootstrap.mjs"
+            "contracts/session-chat-a-owner-dod.json",
+            "src/cognitive-backlog.mjs",
+            "src/core.mjs",
+            "src/openai-responses.mjs",
+            "src/session-chat.mjs"
           ],
           "oracles": [
-            "test/io-host-hardening.test.mjs",
-            "test/progressive-bootstrap.test.mjs"
+            "test/progressive-bootstrap.test.mjs",
+            "test/session-handoff.test.mjs"
           ]
         },
         "DIARY": {
-          "decision": "UNKNOWN",
-          "reason": "Preflight is now mandatory for current lock; test fixtures require explicit scope.",
-          "consumer_evidence": "Local replay preserved state and diary; authentic tests pending.",
+          "decision": "UPDATED",
+          "reason": "Rebind exact cognitive source pins and preserve prior diary permission and mutation oracles.",
+          "consumer_evidence": "Exact source blobs and bounded reconstructed Node results; authentic current candidate voting CI not yet observed; no FIELD attestation.",
           "changed_paths": [
-            "project/INSTALL_SESSION_CHAT.md",
-            "src/session-bootstrap.mjs"
+            "contracts/session-chat-a-owner-dod.json",
+            "src/cognitive-backlog.mjs",
+            "src/core.mjs",
+            "src/openai-responses.mjs",
+            "src/session-chat.mjs"
           ],
           "oracles": [
             "test/diary-single-consent.test.mjs",
-            "test/diary-postturn-delivery.test.mjs"
+            "test/diary-postturn-delivery.test.mjs",
+            "test/diary-postturn-mutation.test.mjs"
           ]
         }
       }
