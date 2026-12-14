@@ -3269,6 +3269,48 @@
           }
         }
       ]
+    },
+    {
+      "schema": "ikant-source-successor/1",
+      "source_base_sha": "21ea90f951a4c3284d91c659dde56a4f57e8cd35",
+      "source_base_tree": "09064d15533731fec76b980b5220f38bb993ccd4",
+      "authority": 0,
+      "external_release": "BLOCKED_EXTERNAL",
+      "files": [
+        {
+          "path": "contracts/canonical-roadmap.json",
+          "before": {
+            "mode": "100644",
+            "sha": "a87b327170f0876668d249604d0cc62e1a240227"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "24378f0428fefe3dcdbe4caa546c7f11b8b4cc54"
+          }
+        },
+        {
+          "path": "contracts/documentation-reader-dod.json",
+          "before": {
+            "mode": "100644",
+            "sha": "276cbce8e0bec43b18712a43ad75910371942a3e"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "c764e854a368fdf7d9a448428c6e09ec880e34dd"
+          }
+        },
+        {
+          "path": "docs/ROADMAP.md",
+          "before": {
+            "mode": "100644",
+            "sha": "c9995538dd1f95e4f0e30049cbfb256b48de06e1"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "8154541b35fb6994081198363e169f7019379289"
+          }
+        }
+      ]
     }
   ]
 }
