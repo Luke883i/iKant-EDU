@@ -8,7 +8,7 @@
   "authority": "PROPOSAL_ONLY_NO_APPROVAL",
   "relay": "REQUIRED_NOT_ATTESTED",
   "selected": "ENGINEERING:E2:H4-H6",
-  "next_action": "Qualify exact candidate on authentic native CI, regenerate census and verify received handoff; preserve E2:H4-H6 and K1.REVIEW.",
+  "next_action": "Replay exact native suite and physical falsifiers; regenerate census from authenticated diagnostics on the new HEAD. Preserve the successful official delivery behavior and E2:H4-H6 / K1.REVIEW.",
   "session": {
     "global": [
       {
@@ -830,7 +830,7 @@
       {
         "path": "contracts/documentation-reader-dod.json",
         "before": "100644 blob bb358867947a2aa5602f7652a7d7b54f08dffb7a",
-        "after": "100644 blob 3cae224c5b862c09228c4147b38e4ec891556816"
+        "after": "100644 blob 1726e56f1222ffc7554a6774f353d67e6e32a57c"
       },
       {
         "path": "contracts/knowledge-triangle.json",
@@ -840,7 +840,7 @@
       {
         "path": "contracts/repository-simplification-decisions.json",
         "before": "100644 blob 156438f5ccfd304761dd614b5d47aaa23b6f4781",
-        "after": "100644 blob f9265b67bdfb6042e02f34e16ee94ca9b0e18b47"
+        "after": "100644 blob f02d57748d00f112fecc64bf4ee7d3889512a917"
       },
       {
         "path": "docs/COGNITIVE_RESPONSIBILITIES.md",
@@ -895,7 +895,7 @@
       {
         "path": "test/adaptive-recurrent-learning.test.mjs",
         "before": "100644 blob c2d9a3ccac47c08f746009e6eb4c755ded8fafb8",
-        "after": "100644 blob 99255b9c4f4e6d660be08c49846fe1cd380441a4"
+        "after": "100644 blob b00ae387227f314e5677b86ecc3473088e059657"
       },
       {
         "path": "test/central-io-bc.test.mjs",
@@ -906,6 +906,11 @@
         "path": "test/central-io.test.mjs",
         "before": "100644 blob b4d7f50de5a650c5f24c731db1dce1c29dc8abd0",
         "after": "100644 blob 2d137575a311c6a521de57b527303068c1c91448"
+      },
+      {
+        "path": "test/falsify.mjs",
+        "before": "100644 blob ee265b48435f58ffca7902dad2be3fac205a2d3a",
+        "after": "100644 blob 91ec73217b95960605756d0a6ab67f981151bb05"
       },
       {
         "path": "test/io-host-hardening.test.mjs",
@@ -928,8 +933,8 @@
     "decision": "REPLAN",
     "intent": "Bounded central IO B/C with setup integrity and exact delivered A; no new grant, writer or provider.",
     "before_assessment": "Current OS2 setup lock admits tampered owner bytes; recall quote boundaries and contrast identity wording admit counterexamples.",
-    "after_assessment": "Local candidate kills 21 adverse physical lesions and preserves the neutral control; 22 bounded IO and four Host hardening oracles, selected profile regressions. Authentic full native CI and received archive still require qualification. Local extracted candidate archive: 26 source blobs equal remote tree; actual two-turn Node relay, diary readback, duplicate and challenge denial pass. Official received archive remains open.",
-    "next_action": "Qualify exact candidate on authentic native CI, regenerate census and verify received handoff; preserve E2:H4-H6 and K1.REVIEW.",
+    "after_assessment": "Local candidate kills 21 adverse physical lesions and preserves the neutral control; 22 bounded IO and four Host hardening oracles, selected profile regressions. Authentic full native CI and received archive still require qualification. Local extracted candidate archive: 26 source blobs equal remote tree; actual two-turn Node relay, diary readback, duplicate and challenge denial pass. Official received archive remains open. On 949046b, 19/21 workflow executions passed, including the official received ZIP and Product Delivery. Product Integrity failed on historical predecision instrumentation and the ambiguous physical identity anchor. Candidate preserves the original core, predecessor comparison, all read-count and graph/expiry/lifetime lesions, and scopes the existing identity mutation to its original general guard. Exact new-head native replay and census remain required.",
+    "next_action": "Replay exact native suite and physical falsifiers; regenerate census from authenticated diagnostics on the new HEAD. Preserve the successful official delivery behavior and E2:H4-H6 / K1.REVIEW.",
     "rollback": "Revert candidate commits without rolling back merged PR145, historical checkpoints, revocations or existing consent. Reacquire exact previous verified package; never replay an uncertain turn.",
     "falsifiers": [
       {
@@ -1021,6 +1026,18 @@
         "counterexample": "Product Delivery Assurance run 49163951974 reports recipient oracle 73 failing; its exact deepEqual expects one turn but the expanded verifier reports two and explicit bounded_io_direct.",
         "oracle": "test/product-delivery.test.mjs requires the strengthened exact report, retains coherent-forgery and digest rejection; voting replay pending.",
         "status": "REFUTED"
+      },
+      {
+        "hypothesis": "An unchanged historical instrumentation signature remains valid after adding a bounded retrieval-mode parameter.",
+        "counterexample": "Product Integrity runs 49164123528 and 49164119102 report the predecision oracle with 1 !== 2; historical retrieveGraph signature is absent in the active source, as is the graph-ablation call anchor.",
+        "oracle": "test/adaptive-recurrent-learning.test.mjs retains 432 paired turns, [2,1] read counts, graph/expiry/lifetime/economy physical lesions and equivalent control; unique explicit historical/current signature matching.",
+        "status": "REFUTED"
+      },
+      {
+        "hypothesis": "The existing identity rejection text remains a unique physical mutation anchor after the new bounded identity guard.",
+        "counterexample": "Both native runs report provider_fake_identity:INVALID_MUTANT_AMBIGUOUS_ANCHOR; the error text occurs twice, while the original general segment-check branch has one exact anchor.",
+        "oracle": "test/falsify.mjs provider_fake_identity with unchanged test/e2e.test.mjs PROVIDER boundary: self-claims, plus existing central-io-bc identity oracles.",
+        "status": "REFUTED"
       }
     ],
     "external": "BLOCKED_EXTERNAL",
@@ -1035,7 +1052,7 @@
       "survivors": "All inherited E2:H4-H6, H2/H3, F05/F06, K1.REVIEW and E1-E6 obligations remain.",
       "stop_or_replan_reason": "Physical quote, contrast and setup counterexamples require hardening before promotion.",
       "stalled": false,
-      "blocker": "Exact candidate native CI, received archive and independent gates remain open.",
+      "blocker": "Exact-head Product Integrity, physical falsifiers and regenerated census remain open. Prior official received handoff passed; exact-head delivery and independent gates still need qualification.",
       "affected_acceptance": "OPEN",
       "impacts": {
         "BOOTSTRAP": {

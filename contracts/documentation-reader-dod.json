@@ -569,7 +569,7 @@
       "scripts/adaptive-recurrent-learning.mjs": "7d78e9ec5187d38242fe4c6b2761071645e2606a",
       "src/core.mjs": "46bc991a858b02f5050162c25bd76c4ae7a6dcd8",
       "test/adaptive-local-adoption.test.mjs": "3586468b4cf2b148bc2d62e9774349f3aff2ff78",
-      "test/adaptive-recurrent-learning.test.mjs": "99255b9c4f4e6d660be08c49846fe1cd380441a4",
+      "test/adaptive-recurrent-learning.test.mjs": "b00ae387227f314e5677b86ecc3473088e059657",
       "test/cognitive-foundations.test.mjs": "076a0322d490fa8459542e4f20c0348c06ca3d94",
       "src/session-chat.mjs": "836e180785b80b03087b935c3fb3f05b79da8c22",
       "src/store.mjs": "7cd4fb59ceb2ce75132bd6bf89370f2e165eb400",
