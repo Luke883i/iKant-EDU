@@ -8,7 +8,7 @@
   "authority": "PROPOSAL_ONLY_NO_APPROVAL",
   "relay": "REQUIRED_NOT_ATTESTED",
   "selected": "E2:H6/H5 weighted causal expressive integrity",
-  "next_action": "Open isolated draft for native CI; recompute census on exact authentic runner tree, requalify checkpoint and all consumers, stop on a surviving target counterexample or missing external oracle.",
+  "next_action": "Requalify the exact candidate R15 full suites, regenerate the native census receipt and re-run all voting CI. Keep R001 isolated; no advancement on an open native failure.",
   "session": {
     "global": [
       {
@@ -557,7 +557,7 @@
       {
         "path": "contracts/repository-simplification-decisions.json",
         "before": "100644 blob fd09447756b285c16f79c79cc87c1df8ec8ec0ed",
-        "after": "100644 blob 27495f06636fb3c712a5d78db6dfddab05bd46b9"
+        "after": "100644 blob 82f4c8b6d335b5e942a12ac8474339347b06c133"
       },
       {
         "path": "contracts/session-chat-a-owner-dod.json",
@@ -588,6 +588,11 @@
         "path": "scripts/adaptive-recurrent-learning.mjs",
         "before": "100644 blob bf9b9605fd6e899ae1de323284aaf0bf18b45adb",
         "after": "100644 blob 848e3fba4b440f23d74a58395aad4f676f08caba"
+      },
+      {
+        "path": "scripts/oneshell-language-mutants.mjs",
+        "before": "100644 blob f56ed0a02d97cdeb8ce669f877d299f66f4319b6",
+        "after": "100644 blob 166cb22df9521bbc1a2dd84e93d665c7557fcc1b"
       },
       {
         "path": "src/cognitive-backlog.mjs",
@@ -628,6 +633,11 @@
         "path": "test/f05-longitudinal-lab.test.mjs",
         "before": "100644 blob 53eb0dbbf753daee4fa1c196cc8d620620bfa683",
         "after": "100644 blob 0b57d760c8cc53205258f4779fc35773a1e9f107"
+      },
+      {
+        "path": "test/oneshell-r15-physical.test.mjs",
+        "before": null,
+        "after": "100644 blob bf5b24db02749d3d18832ce7dc678d51a0d74cae"
       }
     ],
     "schema": "ikant-roadmap-convergence-trace/2",
@@ -635,8 +645,8 @@
     "decision": "REPLAN",
     "intent": "Fix causal attribution and integrate proportionate expressive policy, including owner-selected historical weighted archetypes and bounded TRICKSTER.",
     "before_assessment": "PR147 qualifies current source-lock. Native green baseline still allows the observed direct-core response to be labelled as Host candidate. Previous CEI local policy omitted historical weights and TRICKSTER; owner now requires both.",
-    "after_assessment": "Exact candidate runtime and test blobs materialized. Reconstructed Node suite 75/75 and 17 physical CEI lesions intercepted with positive controls; inherited boundary restraint, source pins and scoped playful actual local effects preserved. Weight restoration is owner-selected, not proven necessary. Native prior run exposed the stale census (regenerated) and an invalid Host baseline; the compact B limit was reproduced locally and the route text shortened. Native central IO then exposed loss of historical style directives; locally reproduced missing explicit Italian brevity and inherited functional careful attention, corrected both and retained concise-unless, simple and detailed delivery. All 77 local tests and 21 physical lesions rerun successfully; 52 paired state invariants preserved. Exact final native CI, census refresh, checkpoint migration and human value pending. Subsequent exact-head Product Integrity Verification runs 49280322185 and 49280313226 both failed the F05 scoped delivery stop oracle. The frozen faculties pin bb1ffdef6d3c9709afda0e689bb9a823f8a6e070 equals historical source, while the active blob 065ce3977371c8990a3c544ba12b8e6cc9f565bb is bound by the existing CEI successor. Extend the existing historical/active split to faculties; retain the frozen witness, all runtime owners and scientific gates. Correction native replay and census refresh are pending.",
-    "next_action": "Run native voting CI on the isolated draft, refresh census from the authentic native diagnostic, and stop on any remaining target counterexample or missing external oracle.",
+    "after_assessment": "Exact candidate runtime and test blobs materialized. Reconstructed Node suite 75/75 and 17 physical CEI lesions intercepted with positive controls; inherited boundary restraint, source pins and scoped playful actual local effects preserved. Weight restoration is owner-selected, not proven necessary. Native prior run exposed the stale census (regenerated) and an invalid Host baseline; the compact B limit was reproduced locally and the route text shortened. Native central IO then exposed loss of historical style directives; locally reproduced missing explicit Italian brevity and inherited functional careful attention, corrected both and retained concise-unless, simple and detailed delivery. All 77 local tests and 21 physical lesions rerun successfully; 52 paired state invariants preserved. Exact final native CI, census refresh, checkpoint migration and human value pending. Subsequent exact-head Product Integrity Verification runs 49280322185 and 49280313226 both failed the F05 scoped delivery stop oracle. The frozen faculties pin bb1ffdef6d3c9709afda0e689bb9a823f8a6e070 equals historical source, while the active blob 065ce3977371c8990a3c544ba12b8e6cc9f565bb is bound by the existing CEI successor. Extend the existing historical/active split to faculties; retain the frozen witness, all runtime owners and scientific gates. Correction native replay and census refresh are pending. After native census refresh, both exact-head Product Integrity Verification runs 49292490196 and 49292472244 passed the full native suite but failed the R15 OneShell voice physical mutants step. The historical fallback anchor is absent in the CEI owner; its compact path and the explicit detailed path require distinct falsifiers. The old copy fixture also omits .github required by pr3-contract. Retain all ten historical mutation intents and four suites; add two active CEI lesions and ten focused witnesses, require green copied and neutral baselines, exact unique anchors and a named assertion failure, not arbitrary nonzero exit. Focused reconstructed Node 22.16.0 replay: ten tests green, twelve physical lesions killed by their expected assertions, neutral green, unchanged original bytes; CEI 47/47. Exact tested script and test blobs read back; authentic full R15, census and exact-head native voting checks remain pending. R001 remains an isolated proposal, not a second canonical roadmap.",
+    "next_action": "Requalify the exact candidate R15 full suites, regenerate the native census receipt and re-run all voting CI. Keep R001 isolated; no advancement on an open native failure.",
     "rollback": "Discard isolated candidate or revert exact source/packet/receipt commits; retain prior verified package and state, never replay uncertain effects or restore revoked data.",
     "falsifiers": [
       {
@@ -680,6 +690,24 @@
         "counterexample": "The revised test checks the historical blob against the frozen witness and the active blob against resolveEngineeringPin, with a forged historical pin negative case.",
         "oracle": "test/f05-longitudinal-lab.test.mjs and native source successor checks on corrected HEAD",
         "status": "NOT_RUN"
+      },
+      {
+        "hypothesis": "R15 can replay its old fallback source anchor unchanged after the proportional CEI format selection.",
+        "counterexample": "Both native R15 steps failed; the historical concatenation anchor is absent while the compact and explicit detailed paths now have distinct joins.",
+        "oracle": "runs 49292490196 and 49292472244; exact core source and historical mutator anchor comparison",
+        "status": "REFUTED"
+      },
+      {
+        "hypothesis": "Any nonzero test exit in a partial copy proves a mutation was intercepted.",
+        "counterexample": "The old copy excludes the actual handoff workflow required by pr3-contract; missing fixtures, wrong assertion and timeout cannot count as a killed mutant.",
+        "oracle": "R15 copied baseline, unique anchors and named ERR_ASSERTION; full authentic replay pending",
+        "status": "REFUTED"
+      },
+      {
+        "hypothesis": "Unconditionally splitting compact fallback, collapsing explicit detailed fallback or ignoring either provider voice preserves the current contract.",
+        "counterexample": "Each physical lesion in reconstructed exact-owner copies failed the independently named R15 assertion; ten historic and two active CEI lesions were intercepted, with neutral pass.",
+        "oracle": "test/oneshell-r15-physical.test.mjs; scripts/oneshell-language-mutants.mjs; focused local replay Node 22.16.0",
+        "status": "PASS_SCOPED"
       }
     ],
     "external": "BLOCKED_EXTERNAL",
@@ -691,10 +719,10 @@
       "next_obligation": "E2:H2-H6",
       "alternative": "Keep fixed origin or unweighted CEI selection; F02 is refuted, and unweighted selection is no longer the owner's selected contract. Preserve eligibility gates and historical numerical score basis rather than restoring an unconstrained historical organ.",
       "risk": "Historical weights may have no independent benefit; finite language grammar and synthetic transport cannot establish generalization. Native consumer, census, checkpoint and FIELD remain open.",
-      "survivors": "All E1-E6, H2-H6, F05/F06 and K0-K5 retained. H1 scoped prior proof preserved. External user/owner acceptance and human value remain open. F05 frozen scientific witness preserved; corrected native replay and census remain open.",
+      "survivors": "All E1-E6, H2-H6, F05/F06 and K0-K5 retained. H1 scoped prior proof preserved. External user/owner acceptance and human value remain open. F05 frozen scientific witness preserved; corrected native replay and census remain open. Preserve all historical OneShell and CEI owners; native full R15 and census pending. R001 candidate is isolated and does not change canonical selection.",
       "stop_or_replan_reason": "Reproduced F02 and explicit owner requirement change the selected expression contract inside E2, not the enterprise scope or authority.",
       "stalled": false,
-      "blocker": "Exact corrected HEAD native F05 and full CI plus census refresh pending; no merge or deployment.",
+      "blocker": "Exact-head full R15 and all voting CI plus regenerated census receipt pending; independent review and FIELD remain external.",
       "affected_acceptance": "OPEN",
       "impacts": {
         "BOOTSTRAP": {
@@ -758,7 +786,7 @@
         "ONESHELL": {
           "decision": "UNKNOWN",
           "reason": "Changed B attribution preserves A in local tests; actual FIELD remains unknown.",
-          "consumer_evidence": "Exact source blobs and bounded reconstructed Node results; authentic current candidate voting CI not yet observed; no FIELD attestation.",
+          "consumer_evidence": "Exact source blobs and bounded reconstructed Node results; authentic current candidate voting CI not yet observed; no FIELD attestation. Focused actual-owner R15 witnesses 10/10 and physical lesions 12/12 locally; the original four suites remain voting in the R15 harness; authentic full copied baseline and FIELD are not yet qualified.",
           "changed_paths": [
             "contracts/session-chat-a-owner-dod.json",
             "src/cognitive-backlog.mjs",
@@ -768,7 +796,9 @@
           ],
           "oracles": [
             "test/oneshell-presentation-owner.test.mjs",
-            "test/cei-local.test.mjs"
+            "test/cei-local.test.mjs",
+            "test/oneshell-r15-physical.test.mjs",
+            "scripts/oneshell-language-mutants.mjs"
           ]
         },
         "INSTALL_GUIDE": {

@@ -3165,6 +3165,17 @@
           }
         },
         {
+          "path": "scripts/oneshell-language-mutants.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "f56ed0a02d97cdeb8ce669f877d299f66f4319b6"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "166cb22df9521bbc1a2dd84e93d665c7557fcc1b"
+          }
+        },
+        {
           "path": "src/cognitive-backlog.mjs",
           "before": {
             "mode": "100644",
@@ -3247,6 +3258,14 @@
           "after": {
             "mode": "100644",
             "sha": "0b57d760c8cc53205258f4779fc35773a1e9f107"
+          }
+        },
+        {
+          "path": "test/oneshell-r15-physical.test.mjs",
+          "before": null,
+          "after": {
+            "mode": "100644",
+            "sha": "bf5b24db02749d3d18832ce7dc678d51a0d74cae"
           }
         }
       ]
