@@ -1,14 +1,14 @@
 {
   "schema": "ikant-roadmap-reconciliation/1",
-  "base_head": "240f618a67d205147f59d329483836b7b9413493",
+  "base_head": "e409deac66fd04886ea6b8db473d41c7e1dab22f",
   "benchmark_blob": "24378f0428fefe3dcdbe4caa546c7f11b8b4cc54",
   "candidate_blob": "24378f0428fefe3dcdbe4caa546c7f11b8b4cc54",
   "source_status": "NO_SESSION_ROADMAP",
-  "origin": "Authorized OneShell FIELD v1.1 laboratory from a user-reported post-PR150 exported session; no complete structured session roadmap supplied. Canonical source unchanged.",
+  "origin": "Authorized AOSP epoch0 programme coordination; no complete target session roadmap supplied. Keep the canonical benchmark and explicit gap.",
   "authority": "PROPOSAL_ONLY_NO_APPROVAL",
   "relay": "REQUIRED_NOT_ATTESTED",
-  "selected": "ENGINEERING / E2:H2-H6 / H5 OneShell FIELD identity, enclosure and truthful recovery",
-  "next_action": "Qualify the pinned candidate on the prescribed maintenance runner and obtain independent installed-source and native H0/H2/READY/turn FIELD witnesses; no additional speculative changes.",
+  "selected": "ENGINEERING / E2:H2-H6 / optional development-only reciprocal relay",
+  "next_action": "Review the exact candidate with inherited maintenance CI and independently observe optional Project activation; keep the canonical route unchanged.",
   "session": null,
   "report": {
     "base_gaps": [
@@ -29,7 +29,7 @@
     {
       "id": "SESSION_UNAVAILABLE",
       "action": "KEEP_GAP",
-      "reason": "No complete structured session roadmap supplied. Preserve unknown; do not copy the repository benchmark as observed session evidence.",
+      "reason": "Programme coordination is not a complete target session roadmap; preserve unknown and do not copy the benchmark.",
       "evidence": "Native prepare with JSON null; unchanged canonical blob and inherited obligations."
     }
   ],
@@ -179,259 +179,119 @@
   },
   "convergence_trace": {
     "schema": "ikant-roadmap-convergence-trace/2",
-    "base_head": "240f618a67d205147f59d329483836b7b9413493",
-    "previous_packet": "2506ba91fd43e3e98cb43c34e1eb330ef72cf469",
+    "base_head": "e409deac66fd04886ea6b8db473d41c7e1dab22f",
+    "previous_packet": "84d9a310c57609e7f145d9586b4ab0e437283518",
     "before_next": "ENGINEERING",
     "after_next": "ENGINEERING",
     "changes": [
       {
+        "path": "AGENTS.md",
+        "before": "100644 blob bc15a165b2912450ee359ff34c7c131675e1f5f8",
+        "after": "100644 blob 4ba2bba1a0a2ac9511c8c9e9d8f71d91a337a5b6"
+      },
+      {
         "path": "contracts/documentation-reader-dod.json",
-        "before": "100644 blob e529b19bc59a9451497a2f0a2f32d5c9f44efd5f",
-        "after": "100644 blob 498aaf5e8123468d9d960670a7d4d979c0e2ba3c"
+        "before": "100644 blob 498aaf5e8123468d9d960670a7d4d979c0e2ba3c",
+        "after": "100644 blob 06c0e170185bc12578074545501c4707ccd5b471"
       },
       {
         "path": "contracts/repository-simplification-decisions.json",
-        "before": "100644 blob 78cd3dbb7bf2410e983757640d32864c76b5e30f",
-        "after": "100644 blob bdc484045af6653b9947bf46214798c977d23b90"
-      },
-      {
-        "path": "project/INSTALL_SESSION_CHAT.md",
-        "before": "100644 blob cca748556e45128788810b9b7a2a926f4242c8a6",
-        "after": "100644 blob 9dd33d4b185b49f16fbad8a98155519c95fa3c4d"
-      },
-      {
-        "path": "project/ONESHELL_PRESENTATION.md",
-        "before": "100644 blob d960eb5811904cf65a0eeb8289a70343145985b1",
-        "after": "100644 blob dd286c392e16f807fddc9b53a8910392c2be200d"
-      },
-      {
-        "path": "scripts/adaptive-local-adoption.mjs",
-        "before": "100644 blob c70663eebd774547200055066a6b69fb09937a7b",
-        "after": "100644 blob 88d832b21ce2c4adcf5d6c7ff3f2b51b6fc9228c"
-      },
-      {
-        "path": "scripts/adaptive-recurrent-learning.mjs",
-        "before": "100644 blob d27460705d5a45668ea9a2b182a06ee9bed7ecdb",
-        "after": "100644 blob a2e23475f61417b242eb7511343510a236ba3127"
-      },
-      {
-        "path": "src/oneshell-visual.mjs",
-        "before": "100644 blob f43efe22e23798ba505bb6251395347659593cdd",
-        "after": "100644 blob 1c6f86e02a05c257213f9fe50b194387635d9dc7"
-      },
-      {
-        "path": "test/adaptive-recurrent-learning.test.mjs",
-        "before": "100644 blob d069a1bb07b9509651f14c49a6d8ebff5b948b54",
-        "after": "100644 blob 562c074d3fa6cd53961263873b9f509fd4be81e8"
-      },
-      {
-        "path": "test/oneshell-presentation-owner.test.mjs",
-        "before": "100644 blob b47b16af7a123d4cf9a53b63159bb28ef3004833",
-        "after": "100644 blob 6cfa6f32706cb2e0feee58f923e51a4fe099f37d"
-      },
-      {
-        "path": "test/w4-guided-reader.test.mjs",
-        "before": "100644 blob 67dd8af8dfe9fc00aa2f61c79cdc1f404490270f",
-        "after": "100644 blob 5122599759740546c50bfaaf62798136d84284e4"
+        "before": "100644 blob bdc484045af6653b9947bf46214798c977d23b90",
+        "after": "100644 blob 7b564c42932f6ca20ea1c7224712b514e7722f40"
       }
     ],
     "decision": "KEEP",
-    "intent": "Preserve a recognizable and truthful one-frame OneShell across bootstrap, consent and accepted turns; no cognitive or operational authority change.",
-    "before_assessment": "Post-PR150 FIELD export shows four complete title-only frames, inconsistent logo knowledge wording and technical detail. Local original reader places header outside the enclosure: 0/8 browser cases satisfy containment.",
-    "after_assessment": "Minimal frame delta: all eight candidate browser cases pass; 44 native UI/owner tests, five selected documentation tests, twelve historical source tests and one authentic checkpoint migration pass. Five physical lesions rejected and neutral control passes. Adoption consumer batch incomplete after timeout. Host rendering and human value unverified.",
-    "next_action": "Qualify the pinned candidate on the prescribed maintenance runner and obtain independent installed-source and native H0/H2/READY/turn FIELD witnesses; no additional speculative changes.",
-    "rollback": "Discard the isolated candidate or restore the exact BASE owners, prior setup and source-lock; do not replay, restart or modify cognitive state for display repair.",
+    "intent": "Enable optional development-time programme coordination while preserving standalone EDU behavior and the canonical roadmap.",
+    "before_assessment": "The current agent owner has CORA governance and native reconciliation but no explicit reciprocal programme ledger boundary. Prior FIELD bugs are reported but unspecified and remain open.",
+    "after_assessment": "One optional AGENTS section and exact required source bindings; no cognitive or runtime changes. Finite reference model rejects unsafe coordination paths; no full maintenance CI or independent Project activation claim.",
+    "next_action": "Review the exact candidate with inherited maintenance CI and independently observe optional Project activation; keep the canonical route unchanged.",
+    "rollback": "Revert the optional section and its exact successor bindings through the native repository workflow; preserve historical evidence, original state, and canonical roadmap.",
+    "external": "BLOCKED_EXTERNAL",
+    "attestation": "HOST_REPORTED_NOT_INDEPENDENTLY_ATTESTED",
     "falsifiers": [
       {
-        "hypothesis": "Verified canonical logo bytes alone imply actual visible identity in the Host.",
-        "counterexample": "User-provided FIELD export omits the logo in four complete frames; installed source and image renderer access are not established.",
-        "oracle": "FIELD export and current repository asset identity; no original Host receipt attached.",
+        "hypothesis": "A programme bundle may overwrite the target roadmap or grant runtime authority.",
+        "counterexample": "Cross-target and stale-lease source mutations in the finite Relay decision model are rejected; target canonical source remains byte-identical.",
+        "oracle": "AOSP Relay campaign and exact Git path comparison; not a native Host witness.",
         "status": "REFUTED"
       },
       {
-        "hypothesis": "The original local reader encloses header and six regions in one frame.",
-        "counterexample": "Actual baseline Chromium cases show header outside the frame; candidate 8/8 pass; physically moving the header outside fails the new oracle.",
-        "oracle": "test/w4-guided-reader.test.mjs and browser evidence on local no-turn frame.",
+        "hypothesis": "A programme coordination adapter must be a product runtime dependency.",
+        "counterexample": "Only AGENTS and mandatory source-integrity records change; core, Prompt, setup and package bytes remain unchanged.",
+        "oracle": "Exact Git changed-object inventory; standalone runtime regression remains separately required.",
         "status": "REFUTED"
       },
       {
-        "hypothesis": "A previous valid asset observation can substitute for a current render witness.",
-        "counterexample": "FIELD wording alternates between verified and unknown; physically mutating the new scope-preservation clause is rejected by source oracle, not a Host execution witness.",
-        "oracle": "test/oneshell-presentation-owner.test.mjs and physical source alterations.",
-        "status": "REFUTED"
-      },
-      {
-        "hypothesis": "A header-only visual change has no impact on the adaptive adoption consumer.",
-        "counterexample": "The exact visual blob is pinned by adoption and its predecessor method identity is pinned by recurrent learning; explicit native migration of authentic post-PR150 checkpoint passes.",
-        "oracle": "test/adaptive-recurrent-learning.test.mjs FIELD migration; broader adoption incomplete.",
-        "status": "REFUTED"
-      },
-      {
-        "hypothesis": "Local HTML visual conformance is equivalent to native ChatGPT visual conformance.",
-        "counterexample": "No actual installed source, native logo visibility, click payload or user comprehension witness available for candidate.",
-        "oracle": "Independent FIELD H0/H2/READY/turn readback required.",
+        "hypothesis": "A verified archive proves that a new ChatGPT Project installed the adapter.",
+        "counterexample": "No independent Project installation or rendering readback exists in this laboratory.",
+        "oracle": "Independent Project activation and OneShell FIELD witness.",
         "status": "BLOCKED_EXTERNAL"
       }
     ],
-    "external": "BLOCKED_EXTERNAL",
-    "attestation": "HOST_REPORTED_NOT_INDEPENDENTLY_ATTESTED",
     "enterprise": {
       "profile": "EC-LOCAL-1",
       "destination": "TECHNICAL_ENTERPRISE_CANDIDATE_NOT_RELEASE",
       "selected_obligation": "E2:H2-H6",
       "next_obligation": "E2:H2-H6",
-      "alternative": "RETAIN fails the local enclosure and FIELD experience; documentation-only cannot fix DOM containment; keep PROMPT byte-identical and adapt three existing presentation/guide/reader owners plus exact consumer bindings.",
-      "risk": "Misrepresenting past asset digest as actual render, hidden H0 link, stale assistance becoming new turn, or unqualified pin migration can break existing obligations.",
-      "survivors": "All canonical and historical obligations remain; original FIELD receipt absent, full exact maintenance CI, local adoption completion, native ChatGPT installation/render/click and human comprehension remain open.",
-      "stop_or_replan_reason": "Observed FIELD residual and reproduced local enclosure failure justify the bounded slice; no new cognitive feature or further speculative renderer.",
+      "alternative": "RETAIN leaves reciprocal coordination implicit; optional AGENTS section with native bindings is smaller than any shared runtime or second roadmap.",
+      "risk": "Untrusted programme input, stale source pin, or accidental authority transfer; keep source and programme domains distinct.",
+      "survivors": "All canonical and historical obligations retained; reported FIELD v1.2 defects untriaged. Maintenance CI, independent Project activation and human utility remain open.",
+      "stop_or_replan_reason": "The bounded development adapter is requested; no product feature or canonical phase advance justified.",
       "stalled": false,
-      "blocker": "Exact maintenance runner and independent Host installation/visibility and action witnesses remain required.",
+      "blocker": "Exact maintenance CI and independent Project activation remain required.",
       "affected_acceptance": "OPEN",
       "impacts": {
         "BOOTSTRAP": {
           "decision": "UNKNOWN",
-          "reason": "Changed delivered source and shared Host dependencies require exact successor qualification; no acceptance implied.",
-          "consumer_evidence": "Actual exact BASE, native UI/owner, selected document and historical checks, physical source alterations, browser containment and checkpoint migration. Full suite and independent Host witnesses remain open.",
+          "reason": "Changed delivered binding requires exact successor qualification.",
+          "consumer_evidence": "Exact Git changed-object inventory; native source verification and independent runtime remain separately scoped.",
           "changed_paths": [
-            "contracts/documentation-reader-dod.json",
-            "project/INSTALL_SESSION_CHAT.md",
-            "project/ONESHELL_PRESENTATION.md",
-            "src/oneshell-visual.mjs"
+            "contracts/documentation-reader-dod.json"
           ],
           "oracles": [
-            "test/progressive-bootstrap.test.mjs",
-            "test/session-chat-readiness.test.mjs",
-            "test/adaptive-local-adoption.test.mjs",
-            "test/adaptive-recurrent-learning.test.mjs",
             "test/documentation-reticulum.test.mjs",
-            "test/e2e.test.mjs",
-            "test/falsify.mjs",
-            "test/edu-host-contract.test.mjs",
-            "test/session-host-ingress.test.mjs",
-            "test/session-host-physical.test.mjs",
-            "test/w4-guided-reader.test.mjs",
-            "test/oneshell-presentation-owner.test.mjs"
+            "test/session-handoff.test.mjs"
           ]
         },
         "HANDOFF": {
           "decision": "UNKNOWN",
-          "reason": "Changed delivered source and shared Host dependencies require exact successor qualification; no acceptance implied.",
-          "consumer_evidence": "Actual exact BASE, native UI/owner, selected document and historical checks, physical source alterations, browser containment and checkpoint migration. Full suite and independent Host witnesses remain open.",
+          "reason": "Changed delivered binding requires exact successor qualification.",
+          "consumer_evidence": "Exact Git changed-object inventory; native source verification and independent runtime remain separately scoped.",
           "changed_paths": [
-            "contracts/documentation-reader-dod.json",
-            "project/INSTALL_SESSION_CHAT.md",
-            "project/ONESHELL_PRESENTATION.md",
-            "src/oneshell-visual.mjs"
+            "contracts/documentation-reader-dod.json"
           ],
           "oracles": [
-            "test/session-handoff.test.mjs",
-            "test/handoff-link-live-contract.test.mjs",
-            "test/adaptive-local-adoption.test.mjs",
-            "test/adaptive-recurrent-learning.test.mjs",
             "test/documentation-reticulum.test.mjs",
-            "test/e2e.test.mjs",
-            "test/falsify.mjs",
-            "test/edu-host-contract.test.mjs",
-            "test/session-host-ingress.test.mjs",
-            "test/session-host-physical.test.mjs",
-            "test/w4-guided-reader.test.mjs",
-            "test/oneshell-presentation-owner.test.mjs"
+            "test/session-handoff.test.mjs"
           ]
         },
         "PROMPT": {
-          "decision": "UNKNOWN",
-          "reason": "Changed delivered source and shared Host dependencies require exact successor qualification; no acceptance implied.",
-          "consumer_evidence": "Actual exact BASE, native UI/owner, selected document and historical checks, physical source alterations, browser containment and checkpoint migration. Full suite and independent Host witnesses remain open.",
-          "changed_paths": [
-            "project/INSTALL_SESSION_CHAT.md",
-            "project/ONESHELL_PRESENTATION.md",
-            "src/oneshell-visual.mjs"
-          ],
-          "oracles": [
-            "test/pr3-contract.test.mjs",
-            "test/oneshell-presentation-owner.test.mjs",
-            "test/adaptive-local-adoption.test.mjs",
-            "test/adaptive-recurrent-learning.test.mjs",
-            "test/documentation-reticulum.test.mjs",
-            "test/e2e.test.mjs",
-            "test/falsify.mjs",
-            "test/edu-host-contract.test.mjs",
-            "test/session-host-ingress.test.mjs",
-            "test/session-host-physical.test.mjs",
-            "test/w4-guided-reader.test.mjs"
-          ]
+          "decision": "NO_IMPACT",
+          "reason": "No known direct or shared presentation/runtime owner change; exact original files retained.",
+          "consumer_evidence": "Exact Git changed-object inventory; native source verification and independent runtime remain separately scoped.",
+          "changed_paths": [],
+          "oracles": []
         },
         "ONESHELL": {
-          "decision": "UNKNOWN",
-          "reason": "Changed delivered source and shared Host dependencies require exact successor qualification; no acceptance implied.",
-          "consumer_evidence": "Actual exact BASE, native UI/owner, selected document and historical checks, physical source alterations, browser containment and checkpoint migration. Full suite and independent Host witnesses remain open.",
-          "changed_paths": [
-            "project/INSTALL_SESSION_CHAT.md",
-            "project/ONESHELL_PRESENTATION.md",
-            "src/oneshell-visual.mjs"
-          ],
-          "oracles": [
-            "test/pr3-visual.test.mjs",
-            "test/w4-guided-reader.test.mjs",
-            "test/oneshell-r0-project-source.test.mjs",
-            "test/adaptive-local-adoption.test.mjs",
-            "test/adaptive-recurrent-learning.test.mjs",
-            "test/documentation-reticulum.test.mjs",
-            "test/e2e.test.mjs",
-            "test/falsify.mjs",
-            "test/edu-host-contract.test.mjs",
-            "test/session-host-ingress.test.mjs",
-            "test/session-host-physical.test.mjs",
-            "test/oneshell-presentation-owner.test.mjs"
-          ]
+          "decision": "NO_IMPACT",
+          "reason": "No known direct or shared presentation/runtime owner change; exact original files retained.",
+          "consumer_evidence": "Exact Git changed-object inventory; native source verification and independent runtime remain separately scoped.",
+          "changed_paths": [],
+          "oracles": []
         },
         "INSTALL_GUIDE": {
-          "decision": "UNKNOWN",
-          "reason": "Changed delivered source and shared Host dependencies require exact successor qualification; no acceptance implied.",
-          "consumer_evidence": "Actual exact BASE, native UI/owner, selected document and historical checks, physical source alterations, browser containment and checkpoint migration. Full suite and independent Host witnesses remain open.",
-          "changed_paths": [
-            "project/INSTALL_SESSION_CHAT.md",
-            "project/ONESHELL_PRESENTATION.md",
-            "src/oneshell-visual.mjs"
-          ],
-          "oracles": [
-            "test/progressive-bootstrap.test.mjs",
-            "test/handoff-link-live-contract.test.mjs",
-            "test/adaptive-local-adoption.test.mjs",
-            "test/adaptive-recurrent-learning.test.mjs",
-            "test/documentation-reticulum.test.mjs",
-            "test/e2e.test.mjs",
-            "test/falsify.mjs",
-            "test/edu-host-contract.test.mjs",
-            "test/session-host-ingress.test.mjs",
-            "test/session-host-physical.test.mjs",
-            "test/w4-guided-reader.test.mjs",
-            "test/oneshell-presentation-owner.test.mjs"
-          ]
+          "decision": "NO_IMPACT",
+          "reason": "No known direct or shared presentation/runtime owner change; exact original files retained.",
+          "consumer_evidence": "Exact Git changed-object inventory; native source verification and independent runtime remain separately scoped.",
+          "changed_paths": [],
+          "oracles": []
         },
         "DIARY": {
-          "decision": "UNKNOWN",
-          "reason": "Changed delivered source and shared Host dependencies require exact successor qualification; no acceptance implied.",
-          "consumer_evidence": "Actual exact BASE, native UI/owner, selected document and historical checks, physical source alterations, browser containment and checkpoint migration. Full suite and independent Host witnesses remain open.",
-          "changed_paths": [
-            "project/INSTALL_SESSION_CHAT.md",
-            "project/ONESHELL_PRESENTATION.md",
-            "src/oneshell-visual.mjs"
-          ],
-          "oracles": [
-            "test/diary-single-consent.test.mjs",
-            "test/diary-postturn-delivery.test.mjs",
-            "test/adaptive-local-adoption.test.mjs",
-            "test/adaptive-recurrent-learning.test.mjs",
-            "test/documentation-reticulum.test.mjs",
-            "test/e2e.test.mjs",
-            "test/falsify.mjs",
-            "test/edu-host-contract.test.mjs",
-            "test/session-host-ingress.test.mjs",
-            "test/session-host-physical.test.mjs",
-            "test/w4-guided-reader.test.mjs",
-            "test/oneshell-presentation-owner.test.mjs"
-          ]
+          "decision": "NO_IMPACT",
+          "reason": "No known direct or shared presentation/runtime owner change; exact original files retained.",
+          "consumer_evidence": "Exact Git changed-object inventory; native source verification and independent runtime remain separately scoped.",
+          "changed_paths": [],
+          "oracles": []
         }
       }
     }

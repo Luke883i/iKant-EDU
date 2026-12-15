@@ -3615,6 +3615,37 @@
           }
         }
       ]
+    },
+    {
+      "schema": "ikant-source-successor/1",
+      "source_base_sha": "e409deac66fd04886ea6b8db473d41c7e1dab22f",
+      "source_base_tree": "7f287a56fb9cff6b8914cbc63abfd4fce88ac588",
+      "authority": 0,
+      "external_release": "BLOCKED_EXTERNAL",
+      "files": [
+        {
+          "path": "AGENTS.md",
+          "before": {
+            "mode": "100644",
+            "sha": "bc15a165b2912450ee359ff34c7c131675e1f5f8"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "4ba2bba1a0a2ac9511c8c9e9d8f71d91a337a5b6"
+          }
+        },
+        {
+          "path": "contracts/documentation-reader-dod.json",
+          "before": {
+            "mode": "100644",
+            "sha": "498aaf5e8123468d9d960670a7d4d979c0e2ba3c"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "06c0e170185bc12578074545501c4707ccd5b471"
+          }
+        }
+      ]
     }
   ]
 }
