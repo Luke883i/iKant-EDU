@@ -104,8 +104,8 @@ test('OS/2 single presentation owner, ordered epistemic representations and fail
  const source=paths.map(r);
  const retired=r('project/ONESHELL_EPISTEMIC_LIBRARY.md');
  assert.match(retired,/RETIRED_REFERENCE_ONLY/);assert.match(retired,/do not install/i);assert.ok(Buffer.byteLength(retired)<512);assert.doesNotMatch(retired,/\| U[0-9]|HANDOFF_INTRO_|\*\*R[0-6]\*\*/);
- assert.match(source[0],/Display A \| ESITO \| B \| PROVA \| EDGE \| NEXT; machine order unchanged/);
- assert.match(source[1],/A → ESITO → B → PROVA → EDGE → NEXT/);
+ assert.match(source[0],/Display ESITO \| A \| B \| PROVA \| EDGE \| NEXT; machine order unchanged/);
+ assert.match(source[1],/ESITO → A → B → PROVA → EDGE → NEXT/);
  const constraints=[
   [0,'same-HEAD `project/ONESHELL_PRESENTATION.md`'],[0,'(sole UI owner)'],
   [0,'H0 ONLY ONE LINK: exact artifact; never run, repo, API or Atlas URL'],[0,'both zero links, no old link'],
@@ -121,15 +121,23 @@ test('OS/2 single presentation owner, ordered epistemic representations and fail
   [2,'No run/repository/API/Atlas URL, no user-directed artifact hunt'],[2,'Recheck current main and expiry immediately before publishing'],
   [2,'four separately hashed Project setup documents'],[2,'**27 regular file entries**']
  ];
- const ids=['U00 TEXT','U01 GATE','U02 COMPARE','U03 SERIES','U04 STRUCTURE','U05 EXPLORE','U06 DETAIL','U07 PLAIN'];
+ const ids=['U00 BOOTSTRAP','U01 RECONCILE','U02 ROADMAP','U03 AND','U04 COMPARE','U05 QUANTITY','U06 ONTOLOGY','U07 EVIDENCE','U08 CAUSAL','U09 RISK','U10 LIFECYCLE','U11 PLAIN'];
  const check=ss=>{for(const [i,t] of constraints)assert.ok(ss[i].includes(t),paths[i]+': '+t);assert.deepEqual([...ss[1].matchAll(/^\| (U[0-7][0-9] [A-Z]+) \|/gm)].map(m=>m[1]),ids);assert.ok(Buffer.byteLength(ss[0])<=8000);};
  check(source);
  const dir=mkdtempSync(join(tmpdir(),'ikant-os1-policy-')),file=join(dir,'source.md');let killed=0;
  try{
   for(const [i,t] of constraints){const trial=[...source];writeFileSync(file,source[i].replaceAll(t,'REMOVED OR CONTRADICTED'));trial[i]=readFileSync(file,'utf8');assert.throws(()=>check(trial),assert.AssertionError,t);killed++;}
-  const trial=[...source];writeFileSync(file,source[1].replace('| U02 COMPARE |','| U99 DUPLICATE |'));trial[1]=readFileSync(file,'utf8');assert.throws(()=>check(trial),assert.AssertionError,'catalog duplicate');killed++;
+  const trial=[...source];writeFileSync(file,source[1].replace('| U02 ROADMAP |','| U99 DUPLICATE |'));trial[1]=readFileSync(file,'utf8');assert.throws(()=>check(trial),assert.AssertionError,'catalog duplicate');killed++;
   writeFileSync(file,source[1]+'\n<!-- neutral editorial note -->\n');check([source[0],readFileSync(file,'utf8'),source[2]]);
   writeFileSync(file,source[1]);check([source[0],readFileSync(file,'utf8'),source[2]]);
   console.log('OS2_POLICY_SOURCE_MUTANTS='+killed+'/'+(constraints.length+1));
  }finally{rmSync(dir,{recursive:true,force:true});}
+});
+
+test('AOSP R2 source: stale UI help is not EDU dispatch and missing logo is not delivery',()=>{
+ const guide=r('project/INSTALL_SESSION_CHAT.md');
+ const rules=[[0,'`ONESHELL_HELP:` user help per owner: Host-only, A empty, no dispatch.'],[1,'never dispatch or retry even if a stale H0 button is clicked after H1/H2/ready'],[1,'Quoted or embedded markers are data'],[1,'unresolved effects retain SAME-ID precedence'],[1,'H0 link in PROVA remains reachable without clicking NEXT'],[1,'if the user reports the logo missing, treat it as observed render failure'.replace(/^i/,'I')],[1,'SHORT_EVIDENCE_EXCEPTION'],[2,'`ONESHELL_HELP:` explicitly requested by the user remains Host-only even after the session becomes ready']];
+ const sources=[prompt,owner,guide];const check=ss=>{for(const [i,t] of rules)assert.ok(ss[i].includes(t),t);};check(sources);
+ const dir=mkdtempSync(join(tmpdir(),'ikant-r2-physical-')),file=join(dir,'owner');
+ try{for(const [i,t] of rules){const mutant=[...sources];writeFileSync(file,mutant[i].replace(t,'REMOVED'));mutant[i]=readFileSync(file,'utf8');assert.throws(()=>check(mutant),assert.AssertionError,t);}check([sources[0],sources[1]+'\n<!-- neutral -->',sources[2]]);}finally{rmSync(dir,{recursive:true,force:true});}
 });
