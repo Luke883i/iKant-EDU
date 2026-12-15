@@ -4,11 +4,11 @@
   "benchmark_blob": "24378f0428fefe3dcdbe4caa546c7f11b8b4cc54",
   "candidate_blob": "24378f0428fefe3dcdbe4caa546c7f11b8b4cc54",
   "source_status": "NO_SESSION_ROADMAP",
-  "origin": "Authorized OneShell R6 PR150 qualification; no complete structured session roadmap supplied. Canonical source unchanged.",
+  "origin": "Authorized OneShell R7 PR150 CI repair; no complete structured session roadmap supplied. Canonical source unchanged.",
   "authority": "PROPOSAL_ONLY_NO_APPROVAL",
   "relay": "REQUIRED_NOT_ATTESTED",
-  "selected": "ENGINEERING / E2:H2-H6 / H5 OneShell presentation and inherited source consumer qualification",
-  "next_action": "Qualify PR150 on exact maintenance runner, preserve the current canonical route and obtain independent Host installation and rendering witnesses.",
+  "selected": "ENGINEERING / E2:H2-H6 / H5 OneShell inherited semantic and physical oracle closure",
+  "next_action": "Qualify the exact successor on maintenance CI, preserve canonical route and obtain independent Host installation and rendering witnesses.",
   "session": null,
   "report": {
     "base_gaps": [
@@ -187,12 +187,12 @@
       {
         "path": "contracts/documentation-reader-dod.json",
         "before": "100644 blob c764e854a368fdf7d9a448428c6e09ec880e34dd",
-        "after": "100644 blob 8e855383ff5819bce0e2cd684d2399e959d52e8f"
+        "after": "100644 blob 911a00b749c1039a8cf38a16b46dd78581d4efe5"
       },
       {
         "path": "contracts/repository-simplification-decisions.json",
         "before": "100644 blob fe2af3c42d6a12296fc60ac1da52456a053ad7e0",
-        "after": "100644 blob 0c83b0290f6def87ad1c6931c493aadcac09e531"
+        "after": "100644 blob 422dffdbf32633704a24aa3e93611af5c08cd27c"
       },
       {
         "path": "project/INSTALL_SESSION_CHAT.md",
@@ -207,7 +207,7 @@
       {
         "path": "project/PROMPT.md",
         "before": "100644 blob 9ce025f4d384b3c7c1bcc649d009d293e3ed4496",
-        "after": "100644 blob 07872ac77918cf5aa31289ced6465d478ad28ad0"
+        "after": "100644 blob 4d7663ab574a287bb7ebd237392d67cbe0c53b88"
       },
       {
         "path": "scripts/adaptive-local-adoption.mjs",
@@ -272,9 +272,9 @@
     ],
     "decision": "REPLAN",
     "intent": "Integrate the bounded AOSP OneShell R2 presentation standard while preserving the original machine answer, permissions, source-lock and inherited obligations.",
-    "before_assessment": "R5 exact tree; CI readback includes eight failed jobs. Native reproduction: adoption SOURCE_DRIFT:src/oneshell-visual.mjs; SCC3 historical test expects its former current blob.",
-    "after_assessment": "Rebound exact local adoption and recurrent consumer pins, appended the authentic prior method epoch, and strengthened header and historical/current source assertions. Targeted adoption and physical successor oracles pass; full maintenance qualification remains open.",
-    "next_action": "Qualify PR150 on exact maintenance runner, preserve the current canonical route and obtain independent Host installation and rendering witnesses.",
+    "before_assessment": "R6 exact head completed CI with 132 success, 11 skipped and two failed test jobs; witnesses identify semantic documentation drift and invalid physical baseline. Local exact HEAD reproduces both named oracles.",
+    "after_assessment": "Restore natural-language algorithm label within 8000-byte prompt, preserve explicit no-hook and no-authority rules, and bind the actual updated migration test. Four named native tests pass without changing their oracles; full maintenance qualification remains open.",
+    "next_action": "Qualify the exact successor on maintenance CI, preserve canonical route and obtain independent Host installation and rendering witnesses.",
     "rollback": "Restore previous pinned setup and visual owner from exact BASE; rebuild and verify source-lock on the reverted source. Never replay a turn or change state to repair presentation.",
     "falsifiers": [
       {
@@ -330,6 +330,18 @@
         "counterexample": "Native revision handoff rejected the missing R0 mandatory declaration; restore the normative word within the original byte limit.",
         "oracle": "test/counterfactual-epistemic-revision.test.mjs revision handoff, original R0 source tests",
         "status": "REFUTED"
+      },
+      {
+        "hypothesis": "Updating a migration oracle needs no reverse semantic binding change.",
+        "counterexample": "Exact R6 native semantic governance fails SEMANTIC_BLOB_DRIFT:test/adaptive-recurrent-learning.test.mjs.",
+        "oracle": "test/documentation-reticulum.test.mjs; actual before/after runs and inherited physical source lesions.",
+        "status": "REFUTED"
+      },
+      {
+        "hypothesis": "The abbreviated method heading retains the inherited natural-language algorithm baseline.",
+        "counterexample": "Exact R6 HARDEN PROJECT algorithm test rejects missing natural-language algorithm declaration; physical job reports INVALID_BASELINE_ORACLE, not a killed mutant.",
+        "oracle": "test/e2e.test.mjs HARDEN PROJECT algorithm; unchanged oracle passes after restoration.",
+        "status": "REFUTED"
       }
     ],
     "external": "BLOCKED_EXTERNAL",
@@ -339,18 +351,18 @@
       "destination": "TECHNICAL_ENTERPRISE_CANDIDATE_NOT_RELEASE",
       "selected_obligation": "E2:H2-H6",
       "next_obligation": "E2:H2-H6",
-      "alternative": "Keep the R5 visual contract; rebind exact affected consumers rather than revert presentation or bypass the source fence.",
-      "risk": "Stale source pins, checkpoint migration, and old header expectations can block real consumers. No widening of admission, authority or digest rules.",
-      "survivors": "All canonical and historical obligations retained; complete maintenance CI, independent Host, real button dispatch and human value open.",
-      "stop_or_replan_reason": "Eight observed failed jobs; selected local root causes corrected, exact CI must discriminate remaining causes.",
+      "alternative": "Retain OneShell layout, fix only the prompt declaration and reverse evidence binding rather than bypass existing assertions.",
+      "risk": "Stale reverse binding or invalid baseline blocks qualification; maintenance CI and independent Host witness remain separate.",
+      "survivors": "All canonical obligations preserved; universal compression and human value not attested; full maintenance CI pending.",
+      "stop_or_replan_reason": "Two failed test jobs after R6; both observed diagnostic roots corrected locally. No new cognitive capability justified.",
       "stalled": false,
-      "blocker": "Full exact maintenance CI and independent Host witnesses remain required.",
+      "blocker": "Exact maintenance CI and independent Host rendering/installation remain required.",
       "affected_acceptance": "OPEN",
       "impacts": {
         "BOOTSTRAP": {
           "decision": "UNKNOWN",
           "reason": "Changed delivered setup or shared Host dependency requires exact successor qualification; no acceptance implied.",
-          "consumer_evidence": "Authentic PR150 predecessor, exact source transition, targeted local native and physical oracles; exact maintenance CI remains open.",
+          "consumer_evidence": "Exact R6 predecessor; native reproduction of both CI diagnostic witnesses and unchanged positive/negative oracles. Exact successor maintenance CI remains open.",
           "changed_paths": [
             "contracts/documentation-reader-dod.json",
             "project/INSTALL_SESSION_CHAT.md",
@@ -363,13 +375,16 @@
             "test/progressive-bootstrap.test.mjs",
             "test/session-chat-readiness.test.mjs",
             "test/adaptive-local-adoption.test.mjs",
-            "test/adaptive-recurrent-learning.test.mjs"
+            "test/adaptive-recurrent-learning.test.mjs",
+            "test/documentation-reticulum.test.mjs",
+            "test/e2e.test.mjs",
+            "test/falsify.mjs"
           ]
         },
         "HANDOFF": {
           "decision": "UNKNOWN",
           "reason": "Changed delivered setup or shared Host dependency requires exact successor qualification; no acceptance implied.",
-          "consumer_evidence": "Authentic PR150 predecessor, exact source transition, targeted local native and physical oracles; exact maintenance CI remains open.",
+          "consumer_evidence": "Exact R6 predecessor; native reproduction of both CI diagnostic witnesses and unchanged positive/negative oracles. Exact successor maintenance CI remains open.",
           "changed_paths": [
             "contracts/documentation-reader-dod.json",
             "project/INSTALL_SESSION_CHAT.md",
@@ -382,13 +397,16 @@
             "test/session-handoff.test.mjs",
             "test/handoff-link-live-contract.test.mjs",
             "test/adaptive-local-adoption.test.mjs",
-            "test/adaptive-recurrent-learning.test.mjs"
+            "test/adaptive-recurrent-learning.test.mjs",
+            "test/documentation-reticulum.test.mjs",
+            "test/e2e.test.mjs",
+            "test/falsify.mjs"
           ]
         },
         "PROMPT": {
           "decision": "UNKNOWN",
           "reason": "Changed delivered setup or shared Host dependency requires exact successor qualification; no acceptance implied.",
-          "consumer_evidence": "Authentic PR150 predecessor, exact source transition, targeted local native and physical oracles; exact maintenance CI remains open.",
+          "consumer_evidence": "Exact R6 predecessor; native reproduction of both CI diagnostic witnesses and unchanged positive/negative oracles. Exact successor maintenance CI remains open.",
           "changed_paths": [
             "project/INSTALL_SESSION_CHAT.md",
             "project/ONESHELL_PRESENTATION.md",
@@ -400,13 +418,16 @@
             "test/pr3-contract.test.mjs",
             "test/oneshell-presentation-owner.test.mjs",
             "test/adaptive-local-adoption.test.mjs",
-            "test/adaptive-recurrent-learning.test.mjs"
+            "test/adaptive-recurrent-learning.test.mjs",
+            "test/documentation-reticulum.test.mjs",
+            "test/e2e.test.mjs",
+            "test/falsify.mjs"
           ]
         },
         "ONESHELL": {
           "decision": "UNKNOWN",
           "reason": "Changed delivered setup or shared Host dependency requires exact successor qualification; no acceptance implied.",
-          "consumer_evidence": "Authentic PR150 predecessor, exact source transition, targeted local native and physical oracles; exact maintenance CI remains open.",
+          "consumer_evidence": "Exact R6 predecessor; native reproduction of both CI diagnostic witnesses and unchanged positive/negative oracles. Exact successor maintenance CI remains open.",
           "changed_paths": [
             "project/INSTALL_SESSION_CHAT.md",
             "project/ONESHELL_PRESENTATION.md",
@@ -419,13 +440,16 @@
             "test/w4-guided-reader.test.mjs",
             "test/oneshell-r0-project-source.test.mjs",
             "test/adaptive-local-adoption.test.mjs",
-            "test/adaptive-recurrent-learning.test.mjs"
+            "test/adaptive-recurrent-learning.test.mjs",
+            "test/documentation-reticulum.test.mjs",
+            "test/e2e.test.mjs",
+            "test/falsify.mjs"
           ]
         },
         "INSTALL_GUIDE": {
           "decision": "UNKNOWN",
           "reason": "Changed delivered setup or shared Host dependency requires exact successor qualification; no acceptance implied.",
-          "consumer_evidence": "Authentic PR150 predecessor, exact source transition, targeted local native and physical oracles; exact maintenance CI remains open.",
+          "consumer_evidence": "Exact R6 predecessor; native reproduction of both CI diagnostic witnesses and unchanged positive/negative oracles. Exact successor maintenance CI remains open.",
           "changed_paths": [
             "project/INSTALL_SESSION_CHAT.md",
             "project/ONESHELL_PRESENTATION.md",
@@ -437,13 +461,16 @@
             "test/progressive-bootstrap.test.mjs",
             "test/handoff-link-live-contract.test.mjs",
             "test/adaptive-local-adoption.test.mjs",
-            "test/adaptive-recurrent-learning.test.mjs"
+            "test/adaptive-recurrent-learning.test.mjs",
+            "test/documentation-reticulum.test.mjs",
+            "test/e2e.test.mjs",
+            "test/falsify.mjs"
           ]
         },
         "DIARY": {
           "decision": "UNKNOWN",
           "reason": "Changed delivered setup or shared Host dependency requires exact successor qualification; no acceptance implied.",
-          "consumer_evidence": "Authentic PR150 predecessor, exact source transition, targeted local native and physical oracles; exact maintenance CI remains open.",
+          "consumer_evidence": "Exact R6 predecessor; native reproduction of both CI diagnostic witnesses and unchanged positive/negative oracles. Exact successor maintenance CI remains open.",
           "changed_paths": [
             "project/INSTALL_SESSION_CHAT.md",
             "project/ONESHELL_PRESENTATION.md",
@@ -455,7 +482,10 @@
             "test/diary-single-consent.test.mjs",
             "test/diary-postturn-delivery.test.mjs",
             "test/adaptive-local-adoption.test.mjs",
-            "test/adaptive-recurrent-learning.test.mjs"
+            "test/adaptive-recurrent-learning.test.mjs",
+            "test/documentation-reticulum.test.mjs",
+            "test/e2e.test.mjs",
+            "test/falsify.mjs"
           ]
         }
       }

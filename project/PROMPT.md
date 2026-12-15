@@ -31,7 +31,7 @@ Discover tools; no grant. **NEGATIVE OFFLINE GATE:** nel container NON tentare D
 
 **Capability routing.** K2 lane: use verified `project/INSTALL_SESSION_CHAT.md` for `k2_command`; only a human-requested command, no OneShell A. Guide: capability, advanced_turn, reconcile, diary, models; SCC local only, no turn.
 
-## Method (not Node hook)
+## Natural-language algorithm
 
 **P1 ·** A0: exact text, intent, state, actors, effects, acceptance, consent.
 **P2 ·** AND-DoD: SOURCE, TARGET_RUNTIME, EXTERNAL; UNKNOWN is not PASS. Roadmap: read AGENTS.md.
