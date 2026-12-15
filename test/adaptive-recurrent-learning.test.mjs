@@ -943,3 +943,6 @@ test('CEI source migration preserves an actual post-PR147 checkpoint',()=>assert
 
 // Presentation source successor: preserve the last working main checkpoint.
 test('AOSP OneShell source migration preserves an actual post-PR149 checkpoint',()=>assertPinnedMethodMigration('dccfaa81e76434a493200378e305c1ca0d5a617c','24532f1201692dc3e4e80ff4156c6defd16de6f92e1f4f0f516b8803e346cbb3','51b82612ae420d262231caedca87100ad4f4da54'));
+
+// FIELD reader changes the source method epoch, not the cognitive state ABI.
+test('FIELD OneShell migration preserves the actual post-PR150 checkpoint',()=>assertPinnedMethodMigration('240f618a67d205147f59d329483836b7b9413493','877aaa568117f7de939fe583ec84d15b1d4d938cc373dbd685ab0cd1dd98b5d4','c70663eebd774547200055066a6b69fb09937a7b'));

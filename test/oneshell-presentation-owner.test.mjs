@@ -141,3 +141,13 @@ test('AOSP R2 source: stale UI help is not EDU dispatch and missing logo is not 
  const dir=mkdtempSync(join(tmpdir(),'ikant-r2-physical-')),file=join(dir,'owner');
  try{for(const [i,t] of rules){const mutant=[...sources];writeFileSync(file,mutant[i].replace(t,'REMOVED'));mutant[i]=readFileSync(file,'utf8');assert.throws(()=>check(mutant),assert.AssertionError,t);}check([sources[0],sources[1]+'\n<!-- neutral -->',sources[2]]);}finally{rmSync(dir,{recursive:true,force:true});}
 });
+
+// FIELD contract checks, not witnesses of an installed or rendered ChatGPT UI.
+test('FIELD preserves evidence scope and H0 access; recovery never authorizes a turn',()=>{
+ const guide=r('project/INSTALL_SESSION_CHAT.md');
+ for(const clause of ['enclosing the R0 header and all six semantic slots','progress messages outside the final frame are not completed OneShell responses','readiness, diary disposition, execution origin and delivery qualifiers are separately labeled support facts','Never turn a prior byte check into a current render witness','keep R0_RENDER_BLOCKED_EXTERNAL visible until a new actual display witness','without replacing an unresolved-effect or consent action','not verified downloaded bytes','Never hide the sole link, adverse facts or independent digest access','not counterfeit core first person','stale requests must be revalidated against current observed phase'])assert.ok(owner.includes(clause),clause);
+ assert.match(guide,/A handoff extraction does not install these/);
+ assert.match(guide,/never a new cognitive turn, restart, permission or replay/);
+ assert.match(prompt,/Host chooses HOW/);
+ assert.equal(HOST_VISUAL_RENDER_PLAN.authority,0);
+});

@@ -263,9 +263,9 @@ export function renderOneShellReaderHtml({projection,locale='it',ownerEvidence=n
 <title>${labels.title}</title><style>
 :root{color-scheme:light dark;font-family:system-ui,-apple-system,sans-serif;line-height:1.5;color:CanvasText;background:Canvas}
 *{box-sizing:border-box}body{margin:0}main{max-width:760px;margin:0 auto;padding:12px 12px 24px}
-header{display:flex;align-items:center;gap:8px;margin-bottom:8px}header strong{font-size:1.125rem}
+header{display:flex;align-items:center;gap:8px;padding:8px 12px;flex-wrap:wrap}header strong{font-size:1.125rem;min-width:0;overflow-wrap:anywhere}
 header img{width:${logoSize}px;height:${logoSize}px;object-fit:contain;flex:0 0 ${logoSize}px;background:#fff;border-radius:4px}
-.frame{border:1px solid color-mix(in srgb,CanvasText 20%,Canvas);border-radius:8px}
+.frame{border:1px solid color-mix(in srgb,CanvasText 55%,Canvas);border-radius:8px}
 .slot{padding:8px 12px;border-top:1px solid color-mix(in srgb,CanvasText 16%,Canvas)}.slot:first-child{border-top:0}
 h2{font-size:.75rem;letter-spacing:.015em;margin:0 0 4px;color:CanvasText}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}p{margin:0}.status{font-weight:650;overflow-wrap:anywhere}.hint{font-size:.8125rem;margin-top:4px}
@@ -276,8 +276,8 @@ details .raw{margin-top:4px;border-left:2px solid color-mix(in srgb,CanvasText 2
 .receipt{width:100%;table-layout:fixed;border-collapse:collapse;font-size:.75rem;margin-top:8px;text-align:left}.receipt caption{text-align:left;font-weight:600}.receipt th,.receipt td{vertical-align:top;overflow-wrap:anywhere;white-space:pre-wrap;padding:3px 4px;border-bottom:1px solid color-mix(in srgb,CanvasText 16%,Canvas)}.receipt th{width:42%;font-weight:500}.receipt td{font-family:ui-monospace,monospace}
 :focus-visible{outline:2px solid currentColor;outline-offset:3px}@media(max-width:360px){main{padding:8px}.slot{padding:8px}}
 @media print{body{background:white;color:black}.frame{border:1px solid #999}}
-</style></head><body><main><header>${logo}<strong>${esc(DISPLAY_TITLE)}</strong>${logo?'':`<span class="hint">${esc(labels.logoMissing)}</span>`}</header>
-<div class="frame" role="group" aria-label="OneShell">${body}</div></main></body></html>\n`;
+</style></head><body><main><div class="frame" role="group" aria-label="OneShell"><header>${logo}<strong>${esc(DISPLAY_TITLE)}</strong>${logo?'':`<span class="hint">${esc(labels.logoMissing)}</span>`}</header>
+${body}</div></main></body></html>\n`;
 }
 
 export function hostMethodOnlyFrame({edge='Il runtime locale non e stato eseguito in questa chat.',next='Invocare il runner Node autorizzato per un nuovo turno EDU.'}={}){
