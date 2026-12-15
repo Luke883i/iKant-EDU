@@ -2238,7 +2238,8 @@ test('SCC exact source successor preserves historical OS2 and rejects declaratio
 
 test('SCC3 exact source successor preserves historical presentation and rejects physical drift',()=>withIsolatedEngineeringWorktree(root=>{
  const m=loadSourceManifest(root),t=m.scc3_source_transition,path='src/oneshell-visual.mjs',row=t.files.find(r=>r.path===path),target=join(root,path),bytes=readFileSync(target);
- assert.equal(resolveEngineeringPin(m,path,row.before.sha,root),row.after.sha);
+ assert.equal(row.after.sha,engineeringGitAt(root,'rev-parse','65f5a78339b981127a8f83354e796a147ca57e40:'+path));
+ assert.equal(resolveEngineeringPin(m,path,row.before.sha,root),successorRows(m,root).get(path)?.after.sha??row.after.sha);
  for(const edit of [x=>x.scc3_source_transition.files.pop(),x=>x.scc3_source_transition.files[0].after.sha='0'.repeat(40),x=>x.scc3_source_transition.authority=1]){const bad=structuredClone(m);edit(bad);assert.throws(()=>verifyEngineering(bad,root));}
  try{writeFileSync(target,Buffer.concat([bytes,Buffer.from('\n// physical drift\n')]));assert.throws(()=>verifyEngineering(loadSourceManifest(root),root),/SCC3_WORKTREE:src\/oneshell-visual.mjs/);}finally{writeFileSync(target,bytes);}
  assert.equal(verifyEngineering(loadSourceManifest(root),root).size,ENGINEERING_SCOPE.length);

@@ -3327,7 +3327,7 @@
           },
           "after": {
             "mode": "100644",
-            "sha": "0c2d010ccbce31412746e5cd23f347c394d1ffb2"
+            "sha": "8e855383ff5819bce0e2cd684d2399e959d52e8f"
           }
         },
         {
@@ -3360,7 +3360,29 @@
           },
           "after": {
             "mode": "100644",
-            "sha": "0c43018a5373a36eed7527a89d441575dc07c477"
+            "sha": "07872ac77918cf5aa31289ced6465d478ad28ad0"
+          }
+        },
+        {
+          "path": "scripts/adaptive-local-adoption.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "51b82612ae420d262231caedca87100ad4f4da54"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "c70663eebd774547200055066a6b69fb09937a7b"
+          }
+        },
+        {
+          "path": "scripts/adaptive-recurrent-learning.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "848e3fba4b440f23d74a58395aad4f676f08caba"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "d27460705d5a45668ea9a2b182a06ee9bed7ecdb"
           }
         },
         {
@@ -3383,6 +3405,28 @@
           "after": {
             "mode": "100644",
             "sha": "f43efe22e23798ba505bb6251395347659593cdd"
+          }
+        },
+        {
+          "path": "test/adaptive-recurrent-learning.test.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "dd085ba4c89d67bd8330366a137ef3cfb55ca3dd"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "d069a1bb07b9509651f14c49a6d8ebff5b948b54"
+          }
+        },
+        {
+          "path": "test/counterfactual-epistemic-revision.test.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "5b52e5b658f5325f2313e655944e6f3f5bc8d62b"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "fc0948b59fbb1235398ac460f8aae747012810fd"
           }
         },
         {
@@ -3416,6 +3460,17 @@
           "after": {
             "mode": "100644",
             "sha": "94f142e0514c41a71622065593a7d29a9139f595"
+          }
+        },
+        {
+          "path": "test/repository-simplification-contract.test.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "feae891ef109aa7353c1fc13f57ab4c52b7861ce"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "f7ee09c91d839df2865d3a2a04bedf83b50af8b7"
           }
         },
         {

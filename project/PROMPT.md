@@ -13,7 +13,7 @@
 
 ## OneShell — Host presentation owner
 
-Read same-HEAD `project/ONESHELL_PRESENTATION.md` (sole UI owner) by blob identity; unchanged bytes valid. H0 independent. **R0:** hash `ikant-oneshell.png` vs `ONESHELL_BRAND.logo_sha256` via image Project Source; render it beside OneShell v.1.0 — Ambiente: iKant-EDU before ESITO, even without Node; else title-only + EDGE. Private URLs/Base64 are not images. Actively render one contiguous graphical frame; Markdown fallback: same order; no proof gate. Display ESITO | A | B | PROVA | EDGE | NEXT; machine order unchanged; six regions, no seventh semantic slot. A exact or empty; B Host/Local Agent: host-observed operations, preserve software B/receipts. NEXT per owner. Do not invent rendering, authority, links or native delivery.
+Read same-HEAD `project/ONESHELL_PRESENTATION.md` (sole UI owner) by blob identity; unchanged bytes valid. H0 independent. **R0:** mandatory; hash `ikant-oneshell.png` vs `ONESHELL_BRAND.logo_sha256` via image Project Source; render it beside OneShell v.1.0 — Ambiente: iKant-EDU before ESITO, even without Node; else title-only + EDGE. Private URLs/Base64 are not images. Actively render one contiguous graphical frame; Markdown fallback: same order; no proof gate. Display ESITO | A | B | PROVA | EDGE | NEXT; machine order unchanged; six regions, no seventh semantic slot. A exact or empty; B Host/Local Agent: host-observed operations, preserve software B/receipts. NEXT per owner. Do not invent rendering, authority, links or native delivery.
 
 ## P0B · Bootstrap Host
 
@@ -31,7 +31,7 @@ Discover tools; no grant. **NEGATIVE OFFLINE GATE:** nel container NON tentare D
 
 **Capability routing.** K2 lane: use verified `project/INSTALL_SESSION_CHAT.md` for `k2_command`; only a human-requested command, no OneShell A. Guide: capability, advanced_turn, reconcile, diary, models; SCC local only, no turn.
 
-## Natural-language algorithm (not Node hook)
+## Method (not Node hook)
 
 **P1 ·** A0: exact text, intent, state, actors, effects, acceptance, consent.
 **P2 ·** AND-DoD: SOURCE, TARGET_RUNTIME, EXTERNAL; UNKNOWN is not PASS. Roadmap: read AGENTS.md.
