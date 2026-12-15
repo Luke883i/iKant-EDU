@@ -4,10 +4,10 @@
   "benchmark_blob": "24378f0428fefe3dcdbe4caa546c7f11b8b4cc54",
   "candidate_blob": "24378f0428fefe3dcdbe4caa546c7f11b8b4cc54",
   "source_status": "NO_SESSION_ROADMAP",
-  "origin": "Authorized OneShell R8 PR150 CI repair; no complete structured session roadmap supplied. Canonical source unchanged.",
+  "origin": "Authorized OneShell R9 PR150 CI repair; no complete structured session roadmap supplied. Canonical source unchanged.",
   "authority": "PROPOSAL_ONLY_NO_APPROVAL",
   "relay": "REQUIRED_NOT_ATTESTED",
-  "selected": "ENGINEERING / E2:H2-H6 / H5 OneShell inherited Host language boundary",
+  "selected": "ENGINEERING / E2:H2-H6 / H5 OneShell inherited Host and missing-logo consumer closure",
   "next_action": "Qualify the exact successor on maintenance CI, preserve canonical route and obtain independent Host installation and rendering witnesses.",
   "session": null,
   "report": {
@@ -192,7 +192,7 @@
       {
         "path": "contracts/repository-simplification-decisions.json",
         "before": "100644 blob fe2af3c42d6a12296fc60ac1da52456a053ad7e0",
-        "after": "100644 blob f64b80f3a30e3010203edc6827cdef2189c6e291"
+        "after": "100644 blob 78cd3dbb7bf2410e983757640d32864c76b5e30f"
       },
       {
         "path": "project/INSTALL_SESSION_CHAT.md",
@@ -265,6 +265,11 @@
         "after": "100644 blob 3204c8f08bc5479544ce1cf922fdfa26936a8bdb"
       },
       {
+        "path": "test/session-host-physical.test.mjs",
+        "before": "100644 blob 97ca6a55a239ada85de58a4b7e18f29a49c5ca23",
+        "after": "100644 blob 651a7c2f01f1fccb594211406ac58e8f63657cd4"
+      },
+      {
         "path": "test/w4-guided-reader.test.mjs",
         "before": "100644 blob 3c22f1f08061d8b4c6f364bbcae10cf70e391e4c",
         "after": "100644 blob 67dd8af8dfe9fc00aa2f61c79cdc1f404490270f"
@@ -272,8 +277,8 @@
     ],
     "decision": "REPLAN",
     "intent": "Integrate the bounded AOSP OneShell R2 presentation standard while preserving the original machine answer, permissions, source-lock and inherited obligations.",
-    "before_assessment": "R7 exact HEAD completed CI with 132 success, 11 skipped and two failed test jobs; the witness identifies the missing Host chooses HOW language boundary. The original EDU reticulum and PR5 Host prompt tests reproduce the same omission.",
-    "after_assessment": "Restore the exact historical Host chooses HOW declaration and reclaim bytes solely through Markdown emphasis removal. Both unchanged native Host contract suites pass 10/10. Rebind the current document and existing successor trace; full maintenance qualification remains open.",
+    "before_assessment": "R8 full native suite 1522/1524: stale historical missing-logo presentation assertion and local harness contamination from a nested worktree. Clean DOC R01 replay passes; missing-logo mismatch reproduced independently.",
+    "after_assessment": "Reconcile the visible missing-logo heading with the adopted ESITO-first contract while preserving historical machine title and no-image assertion. Strengthen absent-asset, null URI, unavailable reason and native delivery checks; five original Host physical tests pass and two physical visual lesions are rejected. No runtime source change; exact CI remains open.",
     "next_action": "Qualify the exact successor on maintenance CI, preserve canonical route and obtain independent Host installation and rendering witnesses.",
     "rollback": "Restore previous pinned setup and visual owner from exact BASE; rebuild and verify source-lock on the reverted source. Never replay a turn or change state to repair presentation.",
     "falsifiers": [
@@ -348,6 +353,12 @@
         "counterexample": "Exact R7 EDU host reticulum and PR5 Host prompt tests reject the missing Host chooses HOW declaration. Restore the original clause without changing either test or expanding authority.",
         "oracle": "test/edu-host-contract.test.mjs and test/session-host-ingress.test.mjs; actual before/after runs and physical deletion control.",
         "status": "REFUTED"
+      },
+      {
+        "hypothesis": "A historical missing-logo oracle remains compatible with a changed display title without reconciliation.",
+        "counterexample": "R8 full native suite rejects the new truthful title in the old regex. Actual missing asset still requires UNVERIFIED, null URI, no fabricated image and no native delivery claim.",
+        "oracle": "test/session-host-physical.test.mjs; before/after, two actual source lesions, neutral comment control.",
+        "status": "REFUTED"
       }
     ],
     "external": "BLOCKED_EXTERNAL",
@@ -357,10 +368,10 @@
       "destination": "TECHNICAL_ENTERPRISE_CANDIDATE_NOT_RELEASE",
       "selected_obligation": "E2:H2-H6",
       "next_obligation": "E2:H2-H6",
-      "alternative": "Retain OneShell layout and restore the original Host language boundary; reclaim bytes by removing only Markdown emphasis, not behavioral clauses.",
-      "risk": "Prompt contraction can erase inherited Host obligations; maintain the exact source pin and unchanged test oracles. Independent Host delivery remains unobserved.",
-      "survivors": "All canonical obligations preserved; universal compression and independent human value remain unqualified; maintenance CI pending.",
-      "stop_or_replan_reason": "Two failed R7 full-suite jobs with the same diagnostic; both affected Host oracles reproduce the missing clause locally. No new cognitive capability justified.",
+      "alternative": "Keep the runtime and canonical logo unchanged; reconcile only the intentionally changed visible assertion and strengthen the original absence and non-attestation oracle.",
+      "risk": "Stale presentation consumer and false image delivery could conceal a regression; preserve original machine identity, canonical source and physical negatives.",
+      "survivors": "All canonical obligations preserved; independent Host rendering and universal compression remain unqualified; exact maintenance CI pending.",
+      "stop_or_replan_reason": "Full native suite exposes a stale display assertion; isolated positive and negative controls now pass. Clean DOC R01 replay confirms harness contamination rather than repository drift.",
       "stalled": false,
       "blocker": "Exact maintenance CI and independent Host rendering/installation remain required.",
       "affected_acceptance": "OPEN",
@@ -368,7 +379,7 @@
         "BOOTSTRAP": {
           "decision": "UNKNOWN",
           "reason": "Changed delivered setup or shared Host dependency requires exact successor qualification; no acceptance implied.",
-          "consumer_evidence": "Exact R7 predecessor and original Host contract positive/negative oracles; exact successor maintenance CI remains open.",
+          "consumer_evidence": "R8 full-suite diagnostic, clean DOC R01 replay, strengthened original Host physical oracle and two visual lesions. Exact maintenance CI remains open.",
           "changed_paths": [
             "contracts/documentation-reader-dod.json",
             "project/INSTALL_SESSION_CHAT.md",
@@ -386,13 +397,14 @@
             "test/e2e.test.mjs",
             "test/falsify.mjs",
             "test/edu-host-contract.test.mjs",
-            "test/session-host-ingress.test.mjs"
+            "test/session-host-ingress.test.mjs",
+            "test/session-host-physical.test.mjs"
           ]
         },
         "HANDOFF": {
           "decision": "UNKNOWN",
           "reason": "Changed delivered setup or shared Host dependency requires exact successor qualification; no acceptance implied.",
-          "consumer_evidence": "Exact R7 predecessor and original Host contract positive/negative oracles; exact successor maintenance CI remains open.",
+          "consumer_evidence": "R8 full-suite diagnostic, clean DOC R01 replay, strengthened original Host physical oracle and two visual lesions. Exact maintenance CI remains open.",
           "changed_paths": [
             "contracts/documentation-reader-dod.json",
             "project/INSTALL_SESSION_CHAT.md",
@@ -410,13 +422,14 @@
             "test/e2e.test.mjs",
             "test/falsify.mjs",
             "test/edu-host-contract.test.mjs",
-            "test/session-host-ingress.test.mjs"
+            "test/session-host-ingress.test.mjs",
+            "test/session-host-physical.test.mjs"
           ]
         },
         "PROMPT": {
           "decision": "UNKNOWN",
           "reason": "Changed delivered setup or shared Host dependency requires exact successor qualification; no acceptance implied.",
-          "consumer_evidence": "Exact R7 predecessor and original Host contract positive/negative oracles; exact successor maintenance CI remains open.",
+          "consumer_evidence": "R8 full-suite diagnostic, clean DOC R01 replay, strengthened original Host physical oracle and two visual lesions. Exact maintenance CI remains open.",
           "changed_paths": [
             "project/INSTALL_SESSION_CHAT.md",
             "project/ONESHELL_PRESENTATION.md",
@@ -433,13 +446,14 @@
             "test/e2e.test.mjs",
             "test/falsify.mjs",
             "test/edu-host-contract.test.mjs",
-            "test/session-host-ingress.test.mjs"
+            "test/session-host-ingress.test.mjs",
+            "test/session-host-physical.test.mjs"
           ]
         },
         "ONESHELL": {
           "decision": "UNKNOWN",
           "reason": "Changed delivered setup or shared Host dependency requires exact successor qualification; no acceptance implied.",
-          "consumer_evidence": "Exact R7 predecessor and original Host contract positive/negative oracles; exact successor maintenance CI remains open.",
+          "consumer_evidence": "R8 full-suite diagnostic, clean DOC R01 replay, strengthened original Host physical oracle and two visual lesions. Exact maintenance CI remains open.",
           "changed_paths": [
             "project/INSTALL_SESSION_CHAT.md",
             "project/ONESHELL_PRESENTATION.md",
@@ -457,13 +471,14 @@
             "test/e2e.test.mjs",
             "test/falsify.mjs",
             "test/edu-host-contract.test.mjs",
-            "test/session-host-ingress.test.mjs"
+            "test/session-host-ingress.test.mjs",
+            "test/session-host-physical.test.mjs"
           ]
         },
         "INSTALL_GUIDE": {
           "decision": "UNKNOWN",
           "reason": "Changed delivered setup or shared Host dependency requires exact successor qualification; no acceptance implied.",
-          "consumer_evidence": "Exact R7 predecessor and original Host contract positive/negative oracles; exact successor maintenance CI remains open.",
+          "consumer_evidence": "R8 full-suite diagnostic, clean DOC R01 replay, strengthened original Host physical oracle and two visual lesions. Exact maintenance CI remains open.",
           "changed_paths": [
             "project/INSTALL_SESSION_CHAT.md",
             "project/ONESHELL_PRESENTATION.md",
@@ -480,13 +495,14 @@
             "test/e2e.test.mjs",
             "test/falsify.mjs",
             "test/edu-host-contract.test.mjs",
-            "test/session-host-ingress.test.mjs"
+            "test/session-host-ingress.test.mjs",
+            "test/session-host-physical.test.mjs"
           ]
         },
         "DIARY": {
           "decision": "UNKNOWN",
           "reason": "Changed delivered setup or shared Host dependency requires exact successor qualification; no acceptance implied.",
-          "consumer_evidence": "Exact R7 predecessor and original Host contract positive/negative oracles; exact successor maintenance CI remains open.",
+          "consumer_evidence": "R8 full-suite diagnostic, clean DOC R01 replay, strengthened original Host physical oracle and two visual lesions. Exact maintenance CI remains open.",
           "changed_paths": [
             "project/INSTALL_SESSION_CHAT.md",
             "project/ONESHELL_PRESENTATION.md",
@@ -503,7 +519,8 @@
             "test/e2e.test.mjs",
             "test/falsify.mjs",
             "test/edu-host-contract.test.mjs",
-            "test/session-host-ingress.test.mjs"
+            "test/session-host-ingress.test.mjs",
+            "test/session-host-physical.test.mjs"
           ]
         }
       }

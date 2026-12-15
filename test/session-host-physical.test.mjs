@@ -107,9 +107,14 @@ test('BRAND physical: absent optional image in synthetic Node fixture never crea
   const r=run(dir);
   accepted(r);
   assert.equal(r.rows[1].visual.header.title,'OneShell v.1.0 - iKant');
+  assert.throws(()=>readFileSync(join(dir,'assets/branding/ikant-oneshell.png')),e=>e.code==='ENOENT');
   assert.equal(r.rows[1].visual.header.logo_status,'UNVERIFIED');
+  assert.equal(r.rows[1].visual.header.logo_reason,'LOGO_BYTES_UNAVAILABLE');
+  assert.equal(r.rows[1].visual.header.logo_data_uri,null);
+  assert.equal(r.rows[1].visual.header.native_delivery,'NOT_ATTESTED');
   assert.match(r.rows[1].visual.markdown_fallback_utf8,
-    /^\*\*OneShell v\.1\.0 - iKant\*\* \(logo non verificato\)/);
+    /^\*\*OneShell v\.1\.0 — Ambiente: iKant-EDU\*\* \(logo non verificato; immagine non resa in Markdown\)\n\n\*\*ESITO\*\*/);
   assert.doesNotMatch(r.rows[1].visual.markdown_fallback_utf8,/!\[Logo iKant\]/);
+  assert.doesNotMatch(r.rows[1].visual.markdown_fallback_utf8,/!\[|data:image\/|<img\b/i);
  }finally{rmSync(dir,{force:true,recursive:true});}
 });

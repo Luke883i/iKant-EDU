@@ -3485,6 +3485,17 @@
           }
         },
         {
+          "path": "test/session-host-physical.test.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "97ca6a55a239ada85de58a4b7e18f29a49c5ca23"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "651a7c2f01f1fccb594211406ac58e8f63657cd4"
+          }
+        },
+        {
           "path": "test/w4-guided-reader.test.mjs",
           "before": {
             "mode": "100644",
