@@ -170,3 +170,22 @@ test('AOSP R2 reader: visible status precedes exact larger voice and actual cano
  assert.equal(sha(Buffer.from(image[1],'base64')),projection.header.logo_sha256);
  assert.equal(projection.header.native_delivery,'NOT_ATTESTED');
 });
+
+// FIELD: the header belongs to the same bounded enclosure, also without a turn.
+test('FIELD one enclosure contains R0 and six ordered slots, without native attestation',async()=>{
+ const {projection,result}=await testFrame();
+ const idle=projectOneShellVisual({frame:hostMethodOnlyFrame(),route:'HOST_METHOD_ONLY'});
+ for(const p of [idle,projection])for(const locale of ['it','en']){
+  const html=renderOneShellReaderHtml({projection:p,locale});
+  const body=html.slice(html.indexOf('<body>'));
+  assert.match(body,/^<body><main><div class="frame" role="group" aria-label="OneShell"><header>/);
+  assert.equal((body.match(/class="frame"/g)||[]).length,1);
+  assert.ok(body.indexOf('</header>')<body.indexOf('id="status"'));
+  assert.deepEqual([...body.matchAll(/<section class="slot [^"]*" aria-labelledby="([a-z]+)"/g)].map(x=>x[1]),sections);
+  assert.match(body,/<\/section><\/div><\/main><\/body><\/html>/);
+  assert.match(html,/header img\{[^}]*object-fit:contain;[^}]*background:#fff/);
+  assert.equal(p.header.native_delivery,'NOT_ATTESTED');
+  assert.equal(p.native_ui_attested,false);
+  assert.equal(p.slots.A,p===idle?'':result.answer);
+ }
+});

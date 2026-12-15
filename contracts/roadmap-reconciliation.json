@@ -1,14 +1,14 @@
 {
   "schema": "ikant-roadmap-reconciliation/1",
-  "base_head": "dccfaa81e76434a493200378e305c1ca0d5a617c",
+  "base_head": "240f618a67d205147f59d329483836b7b9413493",
   "benchmark_blob": "24378f0428fefe3dcdbe4caa546c7f11b8b4cc54",
   "candidate_blob": "24378f0428fefe3dcdbe4caa546c7f11b8b4cc54",
   "source_status": "NO_SESSION_ROADMAP",
-  "origin": "Authorized OneShell R9 PR150 CI repair; no complete structured session roadmap supplied. Canonical source unchanged.",
+  "origin": "Authorized OneShell FIELD v1.1 laboratory from a user-reported post-PR150 exported session; no complete structured session roadmap supplied. Canonical source unchanged.",
   "authority": "PROPOSAL_ONLY_NO_APPROVAL",
   "relay": "REQUIRED_NOT_ATTESTED",
-  "selected": "ENGINEERING / E2:H2-H6 / H5 OneShell inherited Host and missing-logo consumer closure",
-  "next_action": "Qualify the exact successor on maintenance CI, preserve canonical route and obtain independent Host installation and rendering witnesses.",
+  "selected": "ENGINEERING / E2:H2-H6 / H5 OneShell FIELD identity, enclosure and truthful recovery",
+  "next_action": "Qualify the pinned candidate on the prescribed maintenance runner and obtain independent installed-source and native H0/H2/READY/turn FIELD witnesses; no additional speculative changes.",
   "session": null,
   "report": {
     "base_gaps": [
@@ -29,7 +29,7 @@
     {
       "id": "SESSION_UNAVAILABLE",
       "action": "KEEP_GAP",
-      "reason": "No complete structured session roadmap was supplied; preserve the explicit unknown rather than copying the benchmark as session evidence.",
+      "reason": "No complete structured session roadmap supplied. Preserve unknown; do not copy the repository benchmark as observed session evidence.",
       "evidence": "Native prepare with JSON null; unchanged canonical blob and inherited obligations."
     }
   ],
@@ -179,186 +179,98 @@
   },
   "convergence_trace": {
     "schema": "ikant-roadmap-convergence-trace/2",
-    "base_head": "dccfaa81e76434a493200378e305c1ca0d5a617c",
-    "previous_packet": "04b82f099d0f28969469aafce83307821e5551dd",
+    "base_head": "240f618a67d205147f59d329483836b7b9413493",
+    "previous_packet": "2506ba91fd43e3e98cb43c34e1eb330ef72cf469",
     "before_next": "ENGINEERING",
     "after_next": "ENGINEERING",
     "changes": [
       {
         "path": "contracts/documentation-reader-dod.json",
-        "before": "100644 blob c764e854a368fdf7d9a448428c6e09ec880e34dd",
-        "after": "100644 blob e529b19bc59a9451497a2f0a2f32d5c9f44efd5f"
+        "before": "100644 blob e529b19bc59a9451497a2f0a2f32d5c9f44efd5f",
+        "after": "100644 blob 498aaf5e8123468d9d960670a7d4d979c0e2ba3c"
       },
       {
         "path": "contracts/repository-simplification-decisions.json",
-        "before": "100644 blob fe2af3c42d6a12296fc60ac1da52456a053ad7e0",
-        "after": "100644 blob 78cd3dbb7bf2410e983757640d32864c76b5e30f"
+        "before": "100644 blob 78cd3dbb7bf2410e983757640d32864c76b5e30f",
+        "after": "100644 blob bdc484045af6653b9947bf46214798c977d23b90"
       },
       {
         "path": "project/INSTALL_SESSION_CHAT.md",
-        "before": "100644 blob 96cfe9cf5ad79df36a6c516e43e0a0590b53ddb6",
-        "after": "100644 blob cca748556e45128788810b9b7a2a926f4242c8a6"
+        "before": "100644 blob cca748556e45128788810b9b7a2a926f4242c8a6",
+        "after": "100644 blob 9dd33d4b185b49f16fbad8a98155519c95fa3c4d"
       },
       {
         "path": "project/ONESHELL_PRESENTATION.md",
-        "before": "100644 blob fce8e3ef489920932d9fb5e320e2d81263418500",
-        "after": "100644 blob d960eb5811904cf65a0eeb8289a70343145985b1"
-      },
-      {
-        "path": "project/PROMPT.md",
-        "before": "100644 blob 9ce025f4d384b3c7c1bcc649d009d293e3ed4496",
-        "after": "100644 blob 83feb478b13ad7c49c4870fb194463881da341c6"
+        "before": "100644 blob d960eb5811904cf65a0eeb8289a70343145985b1",
+        "after": "100644 blob dd286c392e16f807fddc9b53a8910392c2be200d"
       },
       {
         "path": "scripts/adaptive-local-adoption.mjs",
-        "before": "100644 blob 51b82612ae420d262231caedca87100ad4f4da54",
-        "after": "100644 blob c70663eebd774547200055066a6b69fb09937a7b"
+        "before": "100644 blob c70663eebd774547200055066a6b69fb09937a7b",
+        "after": "100644 blob 88d832b21ce2c4adcf5d6c7ff3f2b51b6fc9228c"
       },
       {
         "path": "scripts/adaptive-recurrent-learning.mjs",
-        "before": "100644 blob 848e3fba4b440f23d74a58395aad4f676f08caba",
-        "after": "100644 blob d27460705d5a45668ea9a2b182a06ee9bed7ecdb"
-      },
-      {
-        "path": "scripts/session-chat-readiness.mjs",
-        "before": "100644 blob abc7ae6aee159fc8a22a2a22bc6e03cc9e2cbcf5",
-        "after": "100644 blob 1af653d1ef088e9213c22a98ee97e8556f76d880"
+        "before": "100644 blob d27460705d5a45668ea9a2b182a06ee9bed7ecdb",
+        "after": "100644 blob a2e23475f61417b242eb7511343510a236ba3127"
       },
       {
         "path": "src/oneshell-visual.mjs",
-        "before": "100644 blob 6a3654e0f280688f7e26fbe61d02d4b44439147d",
-        "after": "100644 blob f43efe22e23798ba505bb6251395347659593cdd"
+        "before": "100644 blob f43efe22e23798ba505bb6251395347659593cdd",
+        "after": "100644 blob 1c6f86e02a05c257213f9fe50b194387635d9dc7"
       },
       {
         "path": "test/adaptive-recurrent-learning.test.mjs",
-        "before": "100644 blob dd085ba4c89d67bd8330366a137ef3cfb55ca3dd",
-        "after": "100644 blob d069a1bb07b9509651f14c49a6d8ebff5b948b54"
-      },
-      {
-        "path": "test/counterfactual-epistemic-revision.test.mjs",
-        "before": "100644 blob 5b52e5b658f5325f2313e655944e6f3f5bc8d62b",
-        "after": "100644 blob fc0948b59fbb1235398ac460f8aae747012810fd"
-      },
-      {
-        "path": "test/handoff-link-live-contract.test.mjs",
-        "before": "100644 blob fd40fde0cbc25cd72fa658e20d4c659073befe61",
-        "after": "100644 blob f03210f77e0c4cc98911d456f04e552373d53c37"
+        "before": "100644 blob d069a1bb07b9509651f14c49a6d8ebff5b948b54",
+        "after": "100644 blob 562c074d3fa6cd53961263873b9f509fd4be81e8"
       },
       {
         "path": "test/oneshell-presentation-owner.test.mjs",
-        "before": "100644 blob 08bb28941f8a1e1f223f1c57733bf914e720da5b",
-        "after": "100644 blob b47b16af7a123d4cf9a53b63159bb28ef3004833"
-      },
-      {
-        "path": "test/pr3-visual.test.mjs",
-        "before": "100644 blob 8c5fa4fadb3b520e059a45118407574b5c3a329f",
-        "after": "100644 blob 94f142e0514c41a71622065593a7d29a9139f595"
-      },
-      {
-        "path": "test/repository-simplification-contract.test.mjs",
-        "before": "100644 blob feae891ef109aa7353c1fc13f57ab4c52b7861ce",
-        "after": "100644 blob f7ee09c91d839df2865d3a2a04bedf83b50af8b7"
-      },
-      {
-        "path": "test/session-handoff.test.mjs",
-        "before": "100644 blob b61a1628280cd5583bb991026ab9354feb171e81",
-        "after": "100644 blob 3204c8f08bc5479544ce1cf922fdfa26936a8bdb"
-      },
-      {
-        "path": "test/session-host-physical.test.mjs",
-        "before": "100644 blob 97ca6a55a239ada85de58a4b7e18f29a49c5ca23",
-        "after": "100644 blob 651a7c2f01f1fccb594211406ac58e8f63657cd4"
+        "before": "100644 blob b47b16af7a123d4cf9a53b63159bb28ef3004833",
+        "after": "100644 blob 6cfa6f32706cb2e0feee58f923e51a4fe099f37d"
       },
       {
         "path": "test/w4-guided-reader.test.mjs",
-        "before": "100644 blob 3c22f1f08061d8b4c6f364bbcae10cf70e391e4c",
-        "after": "100644 blob 67dd8af8dfe9fc00aa2f61c79cdc1f404490270f"
+        "before": "100644 blob 67dd8af8dfe9fc00aa2f61c79cdc1f404490270f",
+        "after": "100644 blob 5122599759740546c50bfaaf62798136d84284e4"
       }
     ],
-    "decision": "REPLAN",
-    "intent": "Integrate the bounded AOSP OneShell R2 presentation standard while preserving the original machine answer, permissions, source-lock and inherited obligations.",
-    "before_assessment": "R8 full native suite 1522/1524: stale historical missing-logo presentation assertion and local harness contamination from a nested worktree. Clean DOC R01 replay passes; missing-logo mismatch reproduced independently.",
-    "after_assessment": "Reconcile the visible missing-logo heading with the adopted ESITO-first contract while preserving historical machine title and no-image assertion. Strengthen absent-asset, null URI, unavailable reason and native delivery checks; five original Host physical tests pass and two physical visual lesions are rejected. No runtime source change; exact CI remains open.",
-    "next_action": "Qualify the exact successor on maintenance CI, preserve canonical route and obtain independent Host installation and rendering witnesses.",
-    "rollback": "Restore previous pinned setup and visual owner from exact BASE; rebuild and verify source-lock on the reverted source. Never replay a turn or change state to repair presentation.",
+    "decision": "KEEP",
+    "intent": "Preserve a recognizable and truthful one-frame OneShell across bootstrap, consent and accepted turns; no cognitive or operational authority change.",
+    "before_assessment": "Post-PR150 FIELD export shows four complete title-only frames, inconsistent logo knowledge wording and technical detail. Local original reader places header outside the enclosure: 0/8 browser cases satisfy containment.",
+    "after_assessment": "Minimal frame delta: all eight candidate browser cases pass; 44 native UI/owner tests, five selected documentation tests, twelve historical source tests and one authentic checkpoint migration pass. Five physical lesions rejected and neutral control passes. Adoption consumer batch incomplete after timeout. Host rendering and human value unverified.",
+    "next_action": "Qualify the pinned candidate on the prescribed maintenance runner and obtain independent installed-source and native H0/H2/READY/turn FIELD witnesses; no additional speculative changes.",
+    "rollback": "Discard the isolated candidate or restore the exact BASE owners, prior setup and source-lock; do not replay, restart or modify cognitive state for display repair.",
     "falsifiers": [
       {
-        "hypothesis": "Verified canonical logo bytes alone demonstrate native image delivery.",
-        "counterexample": "Actual baseline Markdown carries no image and the user reports no visible logo; local byte identity is distinct from renderer availability.",
-        "oracle": "test/pr3-visual.test.mjs and actual user report; HTML image digest is not a native Host witness.",
+        "hypothesis": "Verified canonical logo bytes alone imply actual visible identity in the Host.",
+        "counterexample": "User-provided FIELD export omits the logo in four complete frames; installed source and image renderer access are not established.",
+        "oracle": "FIELD export and current repository asset identity; no original Host receipt attached.",
         "status": "REFUTED"
       },
       {
-        "hypothesis": "A-only presentation changes need no consumer compatibility checks.",
-        "counterexample": "First local run exposed old order/catalog assertions, missing preserved policy anchors and a dirty-source handoff rejection. Original safeguards restored and intentional assertions reconciled.",
-        "oracle": "Selected native original tests, R5 source refinement and new physical source oracles.",
+        "hypothesis": "The original local reader encloses header and six regions in one frame.",
+        "counterexample": "Actual baseline Chromium cases show header outside the frame; candidate 8/8 pass; physically moving the header outside fails the new oracle.",
+        "oracle": "test/w4-guided-reader.test.mjs and browser evidence on local no-turn frame.",
         "status": "REFUTED"
       },
       {
-        "hypothesis": "The selected presentation and exact voice constraints can coexist without changing machine slots.",
-        "counterexample": "New tests check actual Markdown and HTML order, exact A, original hash and absence of native claims.",
-        "oracle": "test/pr3-visual.test.mjs; test/w4-guided-reader.test.mjs; test/oneshell-presentation-owner.test.mjs.",
-        "status": "PASS_SCOPED"
-      },
-      {
-        "hypothesis": "The 95 percent target can be applied to every small receipt without loss.",
-        "counterexample": "Historical 274-byte fixture cannot fit its minimum truthful labels into 13 bytes; keep originals and SHORT_EVIDENCE_EXCEPTION.",
-        "oracle": "R4 compression study and existing lossless reader tests; no new native compression algorithm claimed.",
+        "hypothesis": "A previous valid asset observation can substitute for a current render witness.",
+        "counterexample": "FIELD wording alternates between verified and unknown; physically mutating the new scope-preservation clause is rejected by source oracle, not a Host execution witness.",
+        "oracle": "test/oneshell-presentation-owner.test.mjs and physical source alterations.",
         "status": "REFUTED"
       },
       {
-        "hypothesis": "A local supported runtime test is equivalent to exact maintenance CI or real Host delivery.",
-        "counterexample": "Node 22.16.0 differs from .node-version 22.24.0; ChatGPT UI is not independently observed.",
-        "oracle": "Pinned workflow and .node-version; external FIELD and reviewer witnesses required.",
-        "status": "NOT_RUN"
-      },
-      {
-        "hypothesis": "Changing the visual owner has no effect on the adoption and learning consumer pins.",
-        "counterexample": "Native adoption lifecycle refused the new visual blob with SOURCE_DRIFT; exact rebinding restores the selected lifecycle oracle.",
-        "oracle": "test/adaptive-local-adoption.test.mjs; local before and after runs.",
+        "hypothesis": "A header-only visual change has no impact on the adaptive adoption consumer.",
+        "counterexample": "The exact visual blob is pinned by adoption and its predecessor method identity is pinned by recurrent learning; explicit native migration of authentic post-PR150 checkpoint passes.",
+        "oracle": "test/adaptive-recurrent-learning.test.mjs FIELD migration; broader adoption incomplete.",
         "status": "REFUTED"
       },
       {
-        "hypothesis": "An old historical successor must equal the current worktree even after a later exact source transition.",
-        "counterexample": "The SCC3 test failed on the new visual SHA; the historical object is unchanged and the current value is reachable only through the verified successor chain.",
-        "oracle": "SCC3 and Enterprise successor native tests including physical drift and forged declaration.",
-        "status": "REFUTED"
-      },
-      {
-        "hypothesis": "Each draft refinement is a new canonical successor epoch.",
-        "counterexample": "Native roadmap verifier rejects a second unmerged epoch with EC_SUCCESSOR_CHAIN_BASE. The same PR must keep one delta from its actual base; previous draft stays in Git history.",
-        "oracle": "scripts/roadmap-alignment.mjs --verify --base=actual-PR-base",
-        "status": "REFUTED"
-      },
-      {
-        "hypothesis": "The abbreviated R0 prompt preserves the inherited mandatory logo rule.",
-        "counterexample": "Native revision handoff rejected the missing R0 mandatory declaration; restore the normative word within the original byte limit.",
-        "oracle": "test/counterfactual-epistemic-revision.test.mjs revision handoff, original R0 source tests",
-        "status": "REFUTED"
-      },
-      {
-        "hypothesis": "Updating a migration oracle needs no reverse semantic binding change.",
-        "counterexample": "Exact R6 native semantic governance fails SEMANTIC_BLOB_DRIFT:test/adaptive-recurrent-learning.test.mjs.",
-        "oracle": "test/documentation-reticulum.test.mjs; actual before/after runs and inherited physical source lesions.",
-        "status": "REFUTED"
-      },
-      {
-        "hypothesis": "The abbreviated method heading retains the inherited natural-language algorithm baseline.",
-        "counterexample": "Exact R6 HARDEN PROJECT algorithm test rejects missing natural-language algorithm declaration; physical job reports INVALID_BASELINE_ORACLE, not a killed mutant.",
-        "oracle": "test/e2e.test.mjs HARDEN PROJECT algorithm; unchanged oracle passes after restoration.",
-        "status": "REFUTED"
-      },
-      {
-        "hypothesis": "The abbreviated bootstrap prompt preserves the inherited delegation of linguistic expression to the Host without authority.",
-        "counterexample": "Exact R7 EDU host reticulum and PR5 Host prompt tests reject the missing Host chooses HOW declaration. Restore the original clause without changing either test or expanding authority.",
-        "oracle": "test/edu-host-contract.test.mjs and test/session-host-ingress.test.mjs; actual before/after runs and physical deletion control.",
-        "status": "REFUTED"
-      },
-      {
-        "hypothesis": "A historical missing-logo oracle remains compatible with a changed display title without reconciliation.",
-        "counterexample": "R8 full native suite rejects the new truthful title in the old regex. Actual missing asset still requires UNVERIFIED, null URI, no fabricated image and no native delivery claim.",
-        "oracle": "test/session-host-physical.test.mjs; before/after, two actual source lesions, neutral comment control.",
-        "status": "REFUTED"
+        "hypothesis": "Local HTML visual conformance is equivalent to native ChatGPT visual conformance.",
+        "counterexample": "No actual installed source, native logo visibility, click payload or user comprehension witness available for candidate.",
+        "oracle": "Independent FIELD H0/H2/READY/turn readback required.",
+        "status": "BLOCKED_EXTERNAL"
       }
     ],
     "external": "BLOCKED_EXTERNAL",
@@ -368,24 +280,22 @@
       "destination": "TECHNICAL_ENTERPRISE_CANDIDATE_NOT_RELEASE",
       "selected_obligation": "E2:H2-H6",
       "next_obligation": "E2:H2-H6",
-      "alternative": "Keep the runtime and canonical logo unchanged; reconcile only the intentionally changed visible assertion and strengthen the original absence and non-attestation oracle.",
-      "risk": "Stale presentation consumer and false image delivery could conceal a regression; preserve original machine identity, canonical source and physical negatives.",
-      "survivors": "All canonical obligations preserved; independent Host rendering and universal compression remain unqualified; exact maintenance CI pending.",
-      "stop_or_replan_reason": "Full native suite exposes a stale display assertion; isolated positive and negative controls now pass. Clean DOC R01 replay confirms harness contamination rather than repository drift.",
+      "alternative": "RETAIN fails the local enclosure and FIELD experience; documentation-only cannot fix DOM containment; keep PROMPT byte-identical and adapt three existing presentation/guide/reader owners plus exact consumer bindings.",
+      "risk": "Misrepresenting past asset digest as actual render, hidden H0 link, stale assistance becoming new turn, or unqualified pin migration can break existing obligations.",
+      "survivors": "All canonical and historical obligations remain; original FIELD receipt absent, full exact maintenance CI, local adoption completion, native ChatGPT installation/render/click and human comprehension remain open.",
+      "stop_or_replan_reason": "Observed FIELD residual and reproduced local enclosure failure justify the bounded slice; no new cognitive feature or further speculative renderer.",
       "stalled": false,
-      "blocker": "Exact maintenance CI and independent Host rendering/installation remain required.",
+      "blocker": "Exact maintenance runner and independent Host installation/visibility and action witnesses remain required.",
       "affected_acceptance": "OPEN",
       "impacts": {
         "BOOTSTRAP": {
           "decision": "UNKNOWN",
-          "reason": "Changed delivered setup or shared Host dependency requires exact successor qualification; no acceptance implied.",
-          "consumer_evidence": "R8 full-suite diagnostic, clean DOC R01 replay, strengthened original Host physical oracle and two visual lesions. Exact maintenance CI remains open.",
+          "reason": "Changed delivered source and shared Host dependencies require exact successor qualification; no acceptance implied.",
+          "consumer_evidence": "Actual exact BASE, native UI/owner, selected document and historical checks, physical source alterations, browser containment and checkpoint migration. Full suite and independent Host witnesses remain open.",
           "changed_paths": [
             "contracts/documentation-reader-dod.json",
             "project/INSTALL_SESSION_CHAT.md",
             "project/ONESHELL_PRESENTATION.md",
-            "project/PROMPT.md",
-            "scripts/session-chat-readiness.mjs",
             "src/oneshell-visual.mjs"
           ],
           "oracles": [
@@ -398,19 +308,19 @@
             "test/falsify.mjs",
             "test/edu-host-contract.test.mjs",
             "test/session-host-ingress.test.mjs",
-            "test/session-host-physical.test.mjs"
+            "test/session-host-physical.test.mjs",
+            "test/w4-guided-reader.test.mjs",
+            "test/oneshell-presentation-owner.test.mjs"
           ]
         },
         "HANDOFF": {
           "decision": "UNKNOWN",
-          "reason": "Changed delivered setup or shared Host dependency requires exact successor qualification; no acceptance implied.",
-          "consumer_evidence": "R8 full-suite diagnostic, clean DOC R01 replay, strengthened original Host physical oracle and two visual lesions. Exact maintenance CI remains open.",
+          "reason": "Changed delivered source and shared Host dependencies require exact successor qualification; no acceptance implied.",
+          "consumer_evidence": "Actual exact BASE, native UI/owner, selected document and historical checks, physical source alterations, browser containment and checkpoint migration. Full suite and independent Host witnesses remain open.",
           "changed_paths": [
             "contracts/documentation-reader-dod.json",
             "project/INSTALL_SESSION_CHAT.md",
             "project/ONESHELL_PRESENTATION.md",
-            "project/PROMPT.md",
-            "scripts/session-chat-readiness.mjs",
             "src/oneshell-visual.mjs"
           ],
           "oracles": [
@@ -423,18 +333,18 @@
             "test/falsify.mjs",
             "test/edu-host-contract.test.mjs",
             "test/session-host-ingress.test.mjs",
-            "test/session-host-physical.test.mjs"
+            "test/session-host-physical.test.mjs",
+            "test/w4-guided-reader.test.mjs",
+            "test/oneshell-presentation-owner.test.mjs"
           ]
         },
         "PROMPT": {
           "decision": "UNKNOWN",
-          "reason": "Changed delivered setup or shared Host dependency requires exact successor qualification; no acceptance implied.",
-          "consumer_evidence": "R8 full-suite diagnostic, clean DOC R01 replay, strengthened original Host physical oracle and two visual lesions. Exact maintenance CI remains open.",
+          "reason": "Changed delivered source and shared Host dependencies require exact successor qualification; no acceptance implied.",
+          "consumer_evidence": "Actual exact BASE, native UI/owner, selected document and historical checks, physical source alterations, browser containment and checkpoint migration. Full suite and independent Host witnesses remain open.",
           "changed_paths": [
             "project/INSTALL_SESSION_CHAT.md",
             "project/ONESHELL_PRESENTATION.md",
-            "project/PROMPT.md",
-            "scripts/session-chat-readiness.mjs",
             "src/oneshell-visual.mjs"
           ],
           "oracles": [
@@ -447,18 +357,17 @@
             "test/falsify.mjs",
             "test/edu-host-contract.test.mjs",
             "test/session-host-ingress.test.mjs",
-            "test/session-host-physical.test.mjs"
+            "test/session-host-physical.test.mjs",
+            "test/w4-guided-reader.test.mjs"
           ]
         },
         "ONESHELL": {
           "decision": "UNKNOWN",
-          "reason": "Changed delivered setup or shared Host dependency requires exact successor qualification; no acceptance implied.",
-          "consumer_evidence": "R8 full-suite diagnostic, clean DOC R01 replay, strengthened original Host physical oracle and two visual lesions. Exact maintenance CI remains open.",
+          "reason": "Changed delivered source and shared Host dependencies require exact successor qualification; no acceptance implied.",
+          "consumer_evidence": "Actual exact BASE, native UI/owner, selected document and historical checks, physical source alterations, browser containment and checkpoint migration. Full suite and independent Host witnesses remain open.",
           "changed_paths": [
             "project/INSTALL_SESSION_CHAT.md",
             "project/ONESHELL_PRESENTATION.md",
-            "project/PROMPT.md",
-            "scripts/session-chat-readiness.mjs",
             "src/oneshell-visual.mjs"
           ],
           "oracles": [
@@ -472,18 +381,17 @@
             "test/falsify.mjs",
             "test/edu-host-contract.test.mjs",
             "test/session-host-ingress.test.mjs",
-            "test/session-host-physical.test.mjs"
+            "test/session-host-physical.test.mjs",
+            "test/oneshell-presentation-owner.test.mjs"
           ]
         },
         "INSTALL_GUIDE": {
           "decision": "UNKNOWN",
-          "reason": "Changed delivered setup or shared Host dependency requires exact successor qualification; no acceptance implied.",
-          "consumer_evidence": "R8 full-suite diagnostic, clean DOC R01 replay, strengthened original Host physical oracle and two visual lesions. Exact maintenance CI remains open.",
+          "reason": "Changed delivered source and shared Host dependencies require exact successor qualification; no acceptance implied.",
+          "consumer_evidence": "Actual exact BASE, native UI/owner, selected document and historical checks, physical source alterations, browser containment and checkpoint migration. Full suite and independent Host witnesses remain open.",
           "changed_paths": [
             "project/INSTALL_SESSION_CHAT.md",
             "project/ONESHELL_PRESENTATION.md",
-            "project/PROMPT.md",
-            "scripts/session-chat-readiness.mjs",
             "src/oneshell-visual.mjs"
           ],
           "oracles": [
@@ -496,18 +404,18 @@
             "test/falsify.mjs",
             "test/edu-host-contract.test.mjs",
             "test/session-host-ingress.test.mjs",
-            "test/session-host-physical.test.mjs"
+            "test/session-host-physical.test.mjs",
+            "test/w4-guided-reader.test.mjs",
+            "test/oneshell-presentation-owner.test.mjs"
           ]
         },
         "DIARY": {
           "decision": "UNKNOWN",
-          "reason": "Changed delivered setup or shared Host dependency requires exact successor qualification; no acceptance implied.",
-          "consumer_evidence": "R8 full-suite diagnostic, clean DOC R01 replay, strengthened original Host physical oracle and two visual lesions. Exact maintenance CI remains open.",
+          "reason": "Changed delivered source and shared Host dependencies require exact successor qualification; no acceptance implied.",
+          "consumer_evidence": "Actual exact BASE, native UI/owner, selected document and historical checks, physical source alterations, browser containment and checkpoint migration. Full suite and independent Host witnesses remain open.",
           "changed_paths": [
             "project/INSTALL_SESSION_CHAT.md",
             "project/ONESHELL_PRESENTATION.md",
-            "project/PROMPT.md",
-            "scripts/session-chat-readiness.mjs",
             "src/oneshell-visual.mjs"
           ],
           "oracles": [
@@ -520,7 +428,9 @@
             "test/falsify.mjs",
             "test/edu-host-contract.test.mjs",
             "test/session-host-ingress.test.mjs",
-            "test/session-host-physical.test.mjs"
+            "test/session-host-physical.test.mjs",
+            "test/w4-guided-reader.test.mjs",
+            "test/oneshell-presentation-owner.test.mjs"
           ]
         }
       }
