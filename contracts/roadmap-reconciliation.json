@@ -4,10 +4,10 @@
   "benchmark_blob": "24378f0428fefe3dcdbe4caa546c7f11b8b4cc54",
   "candidate_blob": "24378f0428fefe3dcdbe4caa546c7f11b8b4cc54",
   "source_status": "NO_SESSION_ROADMAP",
-  "origin": "Authorized OneShell R7 PR150 CI repair; no complete structured session roadmap supplied. Canonical source unchanged.",
+  "origin": "Authorized OneShell R8 PR150 CI repair; no complete structured session roadmap supplied. Canonical source unchanged.",
   "authority": "PROPOSAL_ONLY_NO_APPROVAL",
   "relay": "REQUIRED_NOT_ATTESTED",
-  "selected": "ENGINEERING / E2:H2-H6 / H5 OneShell inherited semantic and physical oracle closure",
+  "selected": "ENGINEERING / E2:H2-H6 / H5 OneShell inherited Host language boundary",
   "next_action": "Qualify the exact successor on maintenance CI, preserve canonical route and obtain independent Host installation and rendering witnesses.",
   "session": null,
   "report": {
@@ -187,12 +187,12 @@
       {
         "path": "contracts/documentation-reader-dod.json",
         "before": "100644 blob c764e854a368fdf7d9a448428c6e09ec880e34dd",
-        "after": "100644 blob 911a00b749c1039a8cf38a16b46dd78581d4efe5"
+        "after": "100644 blob e529b19bc59a9451497a2f0a2f32d5c9f44efd5f"
       },
       {
         "path": "contracts/repository-simplification-decisions.json",
         "before": "100644 blob fe2af3c42d6a12296fc60ac1da52456a053ad7e0",
-        "after": "100644 blob 422dffdbf32633704a24aa3e93611af5c08cd27c"
+        "after": "100644 blob f64b80f3a30e3010203edc6827cdef2189c6e291"
       },
       {
         "path": "project/INSTALL_SESSION_CHAT.md",
@@ -207,7 +207,7 @@
       {
         "path": "project/PROMPT.md",
         "before": "100644 blob 9ce025f4d384b3c7c1bcc649d009d293e3ed4496",
-        "after": "100644 blob 4d7663ab574a287bb7ebd237392d67cbe0c53b88"
+        "after": "100644 blob 83feb478b13ad7c49c4870fb194463881da341c6"
       },
       {
         "path": "scripts/adaptive-local-adoption.mjs",
@@ -272,8 +272,8 @@
     ],
     "decision": "REPLAN",
     "intent": "Integrate the bounded AOSP OneShell R2 presentation standard while preserving the original machine answer, permissions, source-lock and inherited obligations.",
-    "before_assessment": "R6 exact head completed CI with 132 success, 11 skipped and two failed test jobs; witnesses identify semantic documentation drift and invalid physical baseline. Local exact HEAD reproduces both named oracles.",
-    "after_assessment": "Restore natural-language algorithm label within 8000-byte prompt, preserve explicit no-hook and no-authority rules, and bind the actual updated migration test. Four named native tests pass without changing their oracles; full maintenance qualification remains open.",
+    "before_assessment": "R7 exact HEAD completed CI with 132 success, 11 skipped and two failed test jobs; the witness identifies the missing Host chooses HOW language boundary. The original EDU reticulum and PR5 Host prompt tests reproduce the same omission.",
+    "after_assessment": "Restore the exact historical Host chooses HOW declaration and reclaim bytes solely through Markdown emphasis removal. Both unchanged native Host contract suites pass 10/10. Rebind the current document and existing successor trace; full maintenance qualification remains open.",
     "next_action": "Qualify the exact successor on maintenance CI, preserve canonical route and obtain independent Host installation and rendering witnesses.",
     "rollback": "Restore previous pinned setup and visual owner from exact BASE; rebuild and verify source-lock on the reverted source. Never replay a turn or change state to repair presentation.",
     "falsifiers": [
@@ -342,6 +342,12 @@
         "counterexample": "Exact R6 HARDEN PROJECT algorithm test rejects missing natural-language algorithm declaration; physical job reports INVALID_BASELINE_ORACLE, not a killed mutant.",
         "oracle": "test/e2e.test.mjs HARDEN PROJECT algorithm; unchanged oracle passes after restoration.",
         "status": "REFUTED"
+      },
+      {
+        "hypothesis": "The abbreviated bootstrap prompt preserves the inherited delegation of linguistic expression to the Host without authority.",
+        "counterexample": "Exact R7 EDU host reticulum and PR5 Host prompt tests reject the missing Host chooses HOW declaration. Restore the original clause without changing either test or expanding authority.",
+        "oracle": "test/edu-host-contract.test.mjs and test/session-host-ingress.test.mjs; actual before/after runs and physical deletion control.",
+        "status": "REFUTED"
       }
     ],
     "external": "BLOCKED_EXTERNAL",
@@ -351,10 +357,10 @@
       "destination": "TECHNICAL_ENTERPRISE_CANDIDATE_NOT_RELEASE",
       "selected_obligation": "E2:H2-H6",
       "next_obligation": "E2:H2-H6",
-      "alternative": "Retain OneShell layout, fix only the prompt declaration and reverse evidence binding rather than bypass existing assertions.",
-      "risk": "Stale reverse binding or invalid baseline blocks qualification; maintenance CI and independent Host witness remain separate.",
-      "survivors": "All canonical obligations preserved; universal compression and human value not attested; full maintenance CI pending.",
-      "stop_or_replan_reason": "Two failed test jobs after R6; both observed diagnostic roots corrected locally. No new cognitive capability justified.",
+      "alternative": "Retain OneShell layout and restore the original Host language boundary; reclaim bytes by removing only Markdown emphasis, not behavioral clauses.",
+      "risk": "Prompt contraction can erase inherited Host obligations; maintain the exact source pin and unchanged test oracles. Independent Host delivery remains unobserved.",
+      "survivors": "All canonical obligations preserved; universal compression and independent human value remain unqualified; maintenance CI pending.",
+      "stop_or_replan_reason": "Two failed R7 full-suite jobs with the same diagnostic; both affected Host oracles reproduce the missing clause locally. No new cognitive capability justified.",
       "stalled": false,
       "blocker": "Exact maintenance CI and independent Host rendering/installation remain required.",
       "affected_acceptance": "OPEN",
@@ -362,7 +368,7 @@
         "BOOTSTRAP": {
           "decision": "UNKNOWN",
           "reason": "Changed delivered setup or shared Host dependency requires exact successor qualification; no acceptance implied.",
-          "consumer_evidence": "Exact R6 predecessor; native reproduction of both CI diagnostic witnesses and unchanged positive/negative oracles. Exact successor maintenance CI remains open.",
+          "consumer_evidence": "Exact R7 predecessor and original Host contract positive/negative oracles; exact successor maintenance CI remains open.",
           "changed_paths": [
             "contracts/documentation-reader-dod.json",
             "project/INSTALL_SESSION_CHAT.md",
@@ -378,13 +384,15 @@
             "test/adaptive-recurrent-learning.test.mjs",
             "test/documentation-reticulum.test.mjs",
             "test/e2e.test.mjs",
-            "test/falsify.mjs"
+            "test/falsify.mjs",
+            "test/edu-host-contract.test.mjs",
+            "test/session-host-ingress.test.mjs"
           ]
         },
         "HANDOFF": {
           "decision": "UNKNOWN",
           "reason": "Changed delivered setup or shared Host dependency requires exact successor qualification; no acceptance implied.",
-          "consumer_evidence": "Exact R6 predecessor; native reproduction of both CI diagnostic witnesses and unchanged positive/negative oracles. Exact successor maintenance CI remains open.",
+          "consumer_evidence": "Exact R7 predecessor and original Host contract positive/negative oracles; exact successor maintenance CI remains open.",
           "changed_paths": [
             "contracts/documentation-reader-dod.json",
             "project/INSTALL_SESSION_CHAT.md",
@@ -400,13 +408,15 @@
             "test/adaptive-recurrent-learning.test.mjs",
             "test/documentation-reticulum.test.mjs",
             "test/e2e.test.mjs",
-            "test/falsify.mjs"
+            "test/falsify.mjs",
+            "test/edu-host-contract.test.mjs",
+            "test/session-host-ingress.test.mjs"
           ]
         },
         "PROMPT": {
           "decision": "UNKNOWN",
           "reason": "Changed delivered setup or shared Host dependency requires exact successor qualification; no acceptance implied.",
-          "consumer_evidence": "Exact R6 predecessor; native reproduction of both CI diagnostic witnesses and unchanged positive/negative oracles. Exact successor maintenance CI remains open.",
+          "consumer_evidence": "Exact R7 predecessor and original Host contract positive/negative oracles; exact successor maintenance CI remains open.",
           "changed_paths": [
             "project/INSTALL_SESSION_CHAT.md",
             "project/ONESHELL_PRESENTATION.md",
@@ -421,13 +431,15 @@
             "test/adaptive-recurrent-learning.test.mjs",
             "test/documentation-reticulum.test.mjs",
             "test/e2e.test.mjs",
-            "test/falsify.mjs"
+            "test/falsify.mjs",
+            "test/edu-host-contract.test.mjs",
+            "test/session-host-ingress.test.mjs"
           ]
         },
         "ONESHELL": {
           "decision": "UNKNOWN",
           "reason": "Changed delivered setup or shared Host dependency requires exact successor qualification; no acceptance implied.",
-          "consumer_evidence": "Exact R6 predecessor; native reproduction of both CI diagnostic witnesses and unchanged positive/negative oracles. Exact successor maintenance CI remains open.",
+          "consumer_evidence": "Exact R7 predecessor and original Host contract positive/negative oracles; exact successor maintenance CI remains open.",
           "changed_paths": [
             "project/INSTALL_SESSION_CHAT.md",
             "project/ONESHELL_PRESENTATION.md",
@@ -443,13 +455,15 @@
             "test/adaptive-recurrent-learning.test.mjs",
             "test/documentation-reticulum.test.mjs",
             "test/e2e.test.mjs",
-            "test/falsify.mjs"
+            "test/falsify.mjs",
+            "test/edu-host-contract.test.mjs",
+            "test/session-host-ingress.test.mjs"
           ]
         },
         "INSTALL_GUIDE": {
           "decision": "UNKNOWN",
           "reason": "Changed delivered setup or shared Host dependency requires exact successor qualification; no acceptance implied.",
-          "consumer_evidence": "Exact R6 predecessor; native reproduction of both CI diagnostic witnesses and unchanged positive/negative oracles. Exact successor maintenance CI remains open.",
+          "consumer_evidence": "Exact R7 predecessor and original Host contract positive/negative oracles; exact successor maintenance CI remains open.",
           "changed_paths": [
             "project/INSTALL_SESSION_CHAT.md",
             "project/ONESHELL_PRESENTATION.md",
@@ -464,13 +478,15 @@
             "test/adaptive-recurrent-learning.test.mjs",
             "test/documentation-reticulum.test.mjs",
             "test/e2e.test.mjs",
-            "test/falsify.mjs"
+            "test/falsify.mjs",
+            "test/edu-host-contract.test.mjs",
+            "test/session-host-ingress.test.mjs"
           ]
         },
         "DIARY": {
           "decision": "UNKNOWN",
           "reason": "Changed delivered setup or shared Host dependency requires exact successor qualification; no acceptance implied.",
-          "consumer_evidence": "Exact R6 predecessor; native reproduction of both CI diagnostic witnesses and unchanged positive/negative oracles. Exact successor maintenance CI remains open.",
+          "consumer_evidence": "Exact R7 predecessor and original Host contract positive/negative oracles; exact successor maintenance CI remains open.",
           "changed_paths": [
             "project/INSTALL_SESSION_CHAT.md",
             "project/ONESHELL_PRESENTATION.md",
@@ -485,7 +501,9 @@
             "test/adaptive-recurrent-learning.test.mjs",
             "test/documentation-reticulum.test.mjs",
             "test/e2e.test.mjs",
-            "test/falsify.mjs"
+            "test/falsify.mjs",
+            "test/edu-host-contract.test.mjs",
+            "test/session-host-ingress.test.mjs"
           ]
         }
       }
