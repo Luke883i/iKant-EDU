@@ -107,7 +107,7 @@ test('Revision surfaces: actual session-chat and MCP, one writer, retry, verifie
   }finally{h.close();w.close();}
  });
 });
-function logo(p){const data=p.header.logo_data_uri;assert.equal(p.header.logo_status,'VERIFIED');assert.ok(data.startsWith('data:image/png;base64,'));assert.equal(sha(Buffer.from(data.split(',')[1],'base64')),ONESHELL_BRAND.logo_sha256);const md=p.markdown_fallback_utf8;assert.equal(md.split('![Logo iKant]').length-1,0);assert.ok(md.indexOf('**OneShell v.1.0 - iKant**')<md.indexOf('**ESITO**'));assert.equal(p.machine_order.join('|'),'ESITO|A|B|PROVA|EDGE|NEXT');}
+function logo(p){const data=p.header.logo_data_uri;assert.equal(p.header.logo_status,'VERIFIED');assert.ok(data.startsWith('data:image/png;base64,'));assert.equal(sha(Buffer.from(data.split(',')[1],'base64')),ONESHELL_BRAND.logo_sha256);const md=p.markdown_fallback_utf8;assert.equal(md.split('![Logo iKant]').length-1,0);const header='**OneShell v.1.0 — Ambiente: iKant-EDU**';assert.ok(md.includes(header));assert.ok(md.indexOf(header)<md.indexOf('**ESITO**'));assert.equal(p.header.title,'OneShell v.1.0 - iKant');assert.match(md,/byte logo verificati; immagine non resa in Markdown/);assert.equal(p.machine_order.join('|'),'ESITO|A|B|PROVA|EDGE|NEXT');}
 test('Revision presentation: mandatory canonical R0 even without Node; no A invention',()=>{
  const p=projectOneShellVisual({frame:hostMethodOnlyFrame({edge:'No runner'}),route:'HOST_METHOD_ONLY'});logo(p);assert.equal(p.slots.A,'');const html=renderOneShellReaderHtml({projection:p});assert.match(html,/<img[^>]+data:image\/png;base64,/);assert.equal(p.native_ui_attested,false);
 });

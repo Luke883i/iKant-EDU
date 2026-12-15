@@ -940,3 +940,6 @@ test('E2 H1 source migration preserves an actual post-PR146 checkpoint',()=>asse
 
 // CEI/1-bis changes the source method epoch, not the cognitive state ABI.
 test('CEI source migration preserves an actual post-PR147 checkpoint',()=>assertPinnedMethodMigration('f3a681698004fef6c6bce8b1ff638837be9527d0','c0b87ed7eb175858703ed876306f99654c0b97ecb9c4e697c5bf569ac73065de','40ece1c5874f0b672176275d4f7d0a9d3a1072f8'));
+
+// Presentation source successor: preserve the last working main checkpoint.
+test('AOSP OneShell source migration preserves an actual post-PR149 checkpoint',()=>assertPinnedMethodMigration('dccfaa81e76434a493200378e305c1ca0d5a617c','24532f1201692dc3e4e80ff4156c6defd16de6f92e1f4f0f516b8803e346cbb3','51b82612ae420d262231caedca87100ad4f4da54'));

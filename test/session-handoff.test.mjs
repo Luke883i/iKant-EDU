@@ -130,7 +130,7 @@ test('HANDOFF one-layer offline ZIP: bounded verify -> original source-lock Node
   assert.equal(lines[1].visual.header.logo_status,'VERIFIED');
   assert.equal(lines[1].visual.header.title,'OneShell v.1.0 - iKant');
   assert.match(lines[1].visual.markdown_fallback_utf8,
-    /^\*\*OneShell v\.1\.0 - iKant\*\* \(logo verificato; dimensione non controllabile in Markdown\)/);
+    /^\*\*OneShell v\.1\.0 — Ambiente: iKant-EDU\*\* \(byte logo verificati; immagine non resa in Markdown\)/);
   const inlineLogo=lines[1].visual.header.logo_data_uri;
   assert.ok(inlineLogo.startsWith('data:image/png;base64,'));
   assert.equal(sha256(Buffer.from(inlineLogo.split(',')[1],'base64')),

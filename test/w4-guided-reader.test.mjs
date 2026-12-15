@@ -10,7 +10,7 @@ import {hostMethodOnlyFrame,projectOneShellVisual,projectHostObservedVisual,
 const sha=s=>createHash('sha256').update(s).digest('hex');
 const esc=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
  .replaceAll('"','&quot;').replaceAll("'",'&#39;');
-const sections=['answer','status','origin','proof','edge','next'];
+const sections=['status','answer','origin','proof','edge','next'];
 const testFrame=async(text='Spiega la provenienza delle risposte.')=>{
  const principal='w4_reader',session='authentic';
  const {state,result}=await cognitiveTurn({text,principal,session,requestId:'r1',now:'2026-01-02T12:00:00.000Z'});
@@ -109,7 +109,7 @@ test('OS/1.3 stable geometry, visible adverse facts, exact digest reconstruction
  assert.equal(plan.h0_rich_elements,0);assert.equal(plan.continuity,'RECOMPOSE_FROM_CURRENT_VERIFIED_INPUT_NO_INHERITED_WIDGET_STATE');
  assert.ok(Object.isFrozen(plan));assert.deepEqual(other.host_render_plan,p.host_render_plan);assert.deepEqual(host.host_render_plan,p.host_render_plan);
  assert.match(host.markdown_fallback_utf8,/B software originale.*SOFTWARE: adverse observation/);
- assert.match(host.markdown_fallback_utf8,/^\*\*OneShell v\.1\.0 - iKant\*\* \(logo verificato/);
+ assert.match(host.markdown_fallback_utf8,/^\*\*OneShell v\.1\.0 — Ambiente: iKant-EDU\*\* \(byte logo verificati/);
  assert.doesNotMatch(host.markdown_fallback_utf8,/data:image|!\[Logo iKant\]/);
  const html=renderOneShellReaderHtml({projection:host});
  const visible=html.replace(/<details>.*?<\/details>/gs,'');
@@ -159,4 +159,14 @@ test('OS/1.3 source rules preserve native approximate branding, in-flow receipt 
  assert.match(library,/outside the epistemic budget/);assert.match(library,/H0 still forbids other controls\/links/);
  assert.match(guide,/explicit request to activate\/revoke the diary is a control request before ordinary EDU dispatch/);
  assert.match(guide,/no replay, fake click, extra turn or restart/);
+});
+
+test('AOSP R2 reader: visible status precedes exact larger voice and actual canonical PNG',async()=>{
+ const {projection,result}=await testFrame();const html=renderOneShellReaderHtml({projection});
+ assert.ok(html.indexOf('id="status"')<html.indexOf('id="answer"'));
+ assert.match(html,/\.answer\{font-size:1\.125rem;/);
+ assert.ok(html.includes('<p class="answer">'+esc(result.answer)+'</p>'));
+ const image=html.match(/<img[^>]+src="data:image\/png;base64,([A-Za-z0-9+/=]+)"/);assert.ok(image);
+ assert.equal(sha(Buffer.from(image[1],'base64')),projection.header.logo_sha256);
+ assert.equal(projection.header.native_delivery,'NOT_ATTESTED');
 });

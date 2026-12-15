@@ -3311,6 +3311,202 @@
           }
         }
       ]
+    },
+    {
+      "schema": "ikant-source-successor/1",
+      "source_base_sha": "dccfaa81e76434a493200378e305c1ca0d5a617c",
+      "source_base_tree": "473413008dbc83a0a32a2227150ed9a8b2d2a4d0",
+      "authority": 0,
+      "external_release": "BLOCKED_EXTERNAL",
+      "files": [
+        {
+          "path": "contracts/documentation-reader-dod.json",
+          "before": {
+            "mode": "100644",
+            "sha": "c764e854a368fdf7d9a448428c6e09ec880e34dd"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "e529b19bc59a9451497a2f0a2f32d5c9f44efd5f"
+          }
+        },
+        {
+          "path": "project/INSTALL_SESSION_CHAT.md",
+          "before": {
+            "mode": "100644",
+            "sha": "96cfe9cf5ad79df36a6c516e43e0a0590b53ddb6"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "cca748556e45128788810b9b7a2a926f4242c8a6"
+          }
+        },
+        {
+          "path": "project/ONESHELL_PRESENTATION.md",
+          "before": {
+            "mode": "100644",
+            "sha": "fce8e3ef489920932d9fb5e320e2d81263418500"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "d960eb5811904cf65a0eeb8289a70343145985b1"
+          }
+        },
+        {
+          "path": "project/PROMPT.md",
+          "before": {
+            "mode": "100644",
+            "sha": "9ce025f4d384b3c7c1bcc649d009d293e3ed4496"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "83feb478b13ad7c49c4870fb194463881da341c6"
+          }
+        },
+        {
+          "path": "scripts/adaptive-local-adoption.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "51b82612ae420d262231caedca87100ad4f4da54"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "c70663eebd774547200055066a6b69fb09937a7b"
+          }
+        },
+        {
+          "path": "scripts/adaptive-recurrent-learning.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "848e3fba4b440f23d74a58395aad4f676f08caba"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "d27460705d5a45668ea9a2b182a06ee9bed7ecdb"
+          }
+        },
+        {
+          "path": "scripts/session-chat-readiness.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "abc7ae6aee159fc8a22a2a22bc6e03cc9e2cbcf5"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "1af653d1ef088e9213c22a98ee97e8556f76d880"
+          }
+        },
+        {
+          "path": "src/oneshell-visual.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "6a3654e0f280688f7e26fbe61d02d4b44439147d"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "f43efe22e23798ba505bb6251395347659593cdd"
+          }
+        },
+        {
+          "path": "test/adaptive-recurrent-learning.test.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "dd085ba4c89d67bd8330366a137ef3cfb55ca3dd"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "d069a1bb07b9509651f14c49a6d8ebff5b948b54"
+          }
+        },
+        {
+          "path": "test/counterfactual-epistemic-revision.test.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "5b52e5b658f5325f2313e655944e6f3f5bc8d62b"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "fc0948b59fbb1235398ac460f8aae747012810fd"
+          }
+        },
+        {
+          "path": "test/handoff-link-live-contract.test.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "fd40fde0cbc25cd72fa658e20d4c659073befe61"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "f03210f77e0c4cc98911d456f04e552373d53c37"
+          }
+        },
+        {
+          "path": "test/oneshell-presentation-owner.test.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "08bb28941f8a1e1f223f1c57733bf914e720da5b"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "b47b16af7a123d4cf9a53b63159bb28ef3004833"
+          }
+        },
+        {
+          "path": "test/pr3-visual.test.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "8c5fa4fadb3b520e059a45118407574b5c3a329f"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "94f142e0514c41a71622065593a7d29a9139f595"
+          }
+        },
+        {
+          "path": "test/repository-simplification-contract.test.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "feae891ef109aa7353c1fc13f57ab4c52b7861ce"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "f7ee09c91d839df2865d3a2a04bedf83b50af8b7"
+          }
+        },
+        {
+          "path": "test/session-handoff.test.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "b61a1628280cd5583bb991026ab9354feb171e81"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "3204c8f08bc5479544ce1cf922fdfa26936a8bdb"
+          }
+        },
+        {
+          "path": "test/session-host-physical.test.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "97ca6a55a239ada85de58a4b7e18f29a49c5ca23"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "651a7c2f01f1fccb594211406ac58e8f63657cd4"
+          }
+        },
+        {
+          "path": "test/w4-guided-reader.test.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "3c22f1f08061d8b4c6f364bbcae10cf70e391e4c"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "67dd8af8dfe9fc00aa2f61c79cdc1f404490270f"
+          }
+        }
+      ]
     }
   ]
 }

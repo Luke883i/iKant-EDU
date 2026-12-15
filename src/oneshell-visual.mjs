@@ -63,18 +63,19 @@ const fence=s=>{
  const f=mark.repeat(Math.max(3,0,...runs.map(n=>n+1)));
  return f+'text\n'+s+(s.endsWith('\n')?'':'\n')+f;
 };
+const DISPLAY_TITLE='OneShell v.1.0 — Ambiente: iKant-EDU';
 const HOST_B_PREFIX='HOST ChatGPT (self-reported; no native attestation): ';
 // Equality of payload is not equality of provenance. Both origins remain explicit.
 const sameB=(host,machine)=>typeof machine==='string'&&host===HOST_B_PREFIX+machine;
 function verticalMarkdown(slots,route,header,originalSoftwareB=null){
  const identity=header.logo_status==='VERIFIED'&&header.logo_data_uri
-  ?'**'+ONESHELL_BRAND.title+'** (logo verificato; dimensione non controllabile in Markdown)'
-  :'**'+ONESHELL_BRAND.title+'** (logo non verificato)';
+  ?'**'+DISPLAY_TITLE+'** (byte logo verificati; immagine non resa in Markdown)'
+  :'**'+DISPLAY_TITLE+'** (logo non verificato; immagine non resa in Markdown)';
  const markdown=[
    identity,
+   '**ESITO** · '+md(slots.ESITO),
    ...(slots.A===''?[]:[fence(slots.A)]),
    '---',
-   '**ESITO** · '+md(slots.ESITO),
    '### Host/Local Agent',
    md(slots.B),
    ...(originalSoftwareB===null?[]:[sameB(slots.B,originalSoftwareB)?'**B software originale** · identico al testo Host sopra (provenienze distinte).':'**B software originale** · '+md(originalSoftwareB)]),
@@ -96,7 +97,7 @@ export const HOST_VISUAL_RENDER_PLAN=Object.freeze({
  stack_axis:'VERTICAL',columns:1,side_by_side:false,
  desktop:Object.freeze({columns:1,A:'FULL_WIDTH_DOMINANT',B:'FULL_WIDTH_BELOW_A'}),
  mobile:'SIX_VERTICAL_SECTIONS_FULL_WIDTH',
- order:Object.freeze(['A','ESITO','B','PROVA','EDGE','NEXT']),
+ order:Object.freeze(['ESITO','A','B','PROVA','EDGE','NEXT']),
  A:'VERIFIED_OWNER_ANSWER_EXACT_OR_EMPTY_NO_HOST_AUTHORSHIP',
  B:'HOST_OBSERVATIONS_ONLY_SOFTWARE_B_REMAINS_IN_CANONICAL_FRAME',
  original_software_B:'IMMUTABLE_MACHINE_RECEIPT_FIELD',
@@ -212,7 +213,7 @@ export function renderOneShellReaderHtml({projection,locale='it',ownerEvidence=n
  const labels=locale==='it'?{
   status:'ESITO · Stato',answer:'Risposta iKant',origin:'Host/Local Agent',
   proof:'PROVA · Evidenze',edge:'EDGE · Limite',next:'NEXT · Prossimo passo',
-  originOpen:'B software originale',proofOpen:'Consulta le prove complete',
+  originOpen:'B software originale',proofOpen:'Consulta le prove complete',logoMissing:'Logo non verificato o non disponibile in questa vista.',
   note:slots.A?(receiptRevalidated?
     'Ricevuta software locale rivalidata sui dati forniti; non è firmata e non prova esecuzione ChatGPT o verità.':
     'Cornice coerente; ricevuta del core non rivalidata da questa vista. Esecuzione e verità non attestate.'):
@@ -221,7 +222,7 @@ export function renderOneShellReaderHtml({projection,locale='it',ownerEvidence=n
  }:{
   status:'ESITO · Status',answer:'iKant answer',origin:'Host/Local Agent',
   proof:'PROVA · Evidence',edge:'EDGE · Limitation',next:'NEXT · Next step',
-  originOpen:'Original software B',proofOpen:'Read complete evidence',
+  originOpen:'Original software B',proofOpen:'Read complete evidence',logoMissing:'Logo unavailable or unverified in this view.',
   note:slots.A?(receiptRevalidated?
     'Local self-receipt revalidated against supplied turn data; not signed, not proof of ChatGPT execution or truth.':
     'Frame is consistent; this reader has not revalidated the original core receipt. Execution and truth are not attested.'):
@@ -248,8 +249,8 @@ export function renderOneShellReaderHtml({projection,locale='it',ownerEvidence=n
  const proofDetail=proofSummary===slots.PROVA&&!receiptRows?'':
    `<details><summary>${labels.proofOpen}</summary>${receiptRows}<p class="raw">${esc(slots.PROVA)}</p></details>`;
  const body=[
-  section('answer',labels.answer,slots.A?`<p class="answer">${esc(slots.A)}</p>`:'','primary'),
   section('status',labels.status,`<p class="status">${esc(slots.ESITO)}</p><p class="hint">${labels.note}</p>`),
+  section('answer',labels.answer,slots.A?`<p class="answer">${esc(slots.A)}</p>`:'','primary'),
   section('origin',labels.origin,`<p class="raw">${esc(slots.B)}</p>`+
     (machineB!==undefined?`<p class="raw"><strong>${labels.originOpen}</strong>: ${sameB(slots.B,machineB)?(locale==='it'?'identico al testo Host sopra; provenienze distinte.':'identical to Host text above; distinct provenance.'):esc(machineB)}</p>`:''),'technical'),
   section('proof',labels.proof,`<p class="raw">${esc(proofSummary)}</p>`+proofDetail,'technical'),
@@ -268,14 +269,14 @@ header img{width:${logoSize}px;height:${logoSize}px;object-fit:contain;flex:0 0 
 .slot{padding:8px 12px;border-top:1px solid color-mix(in srgb,CanvasText 16%,Canvas)}.slot:first-child{border-top:0}
 h2{font-size:.75rem;letter-spacing:.015em;margin:0 0 4px;color:CanvasText}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}p{margin:0}.status{font-weight:650;overflow-wrap:anywhere}.hint{font-size:.8125rem;margin-top:4px}
-.answer{font-size:1rem;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}
+.answer{font-size:1.125rem;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}
 .raw{font-size:.8125rem;white-space:pre-wrap;overflow-wrap:anywhere}.raw+.raw{margin-top:4px}
 details summary{cursor:pointer;font-size:.8125rem;font-weight:600;padding:4px 0}
 details .raw{margin-top:4px;border-left:2px solid color-mix(in srgb,CanvasText 20%,Canvas);padding-left:8px}
 .receipt{width:100%;table-layout:fixed;border-collapse:collapse;font-size:.75rem;margin-top:8px;text-align:left}.receipt caption{text-align:left;font-weight:600}.receipt th,.receipt td{vertical-align:top;overflow-wrap:anywhere;white-space:pre-wrap;padding:3px 4px;border-bottom:1px solid color-mix(in srgb,CanvasText 16%,Canvas)}.receipt th{width:42%;font-weight:500}.receipt td{font-family:ui-monospace,monospace}
 :focus-visible{outline:2px solid currentColor;outline-offset:3px}@media(max-width:360px){main{padding:8px}.slot{padding:8px}}
 @media print{body{background:white;color:black}.frame{border:1px solid #999}}
-</style></head><body><main><header>${logo}<strong>${esc(ONESHELL_BRAND.title)}</strong></header>
+</style></head><body><main><header>${logo}<strong>${esc(DISPLAY_TITLE)}</strong>${logo?'':`<span class="hint">${esc(labels.logoMissing)}</span>`}</header>
 <div class="frame" role="group" aria-label="OneShell">${body}</div></main></body></html>\n`;
 }
 

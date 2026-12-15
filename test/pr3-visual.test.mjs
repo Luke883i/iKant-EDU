@@ -47,7 +47,7 @@ test('H4.3 graphical Host shell is one read-only frame with a dominant original 
  const layout=projection.host_render_plan;
  assert.equal(layout.enclosure,'SINGLE_CONTIGUOUS_SIX_SLOT_FRAME');
  assert.equal(layout.separate_slot_cards,false);
- assert.deepEqual(layout.order,['A','ESITO','B','PROVA','EDGE','NEXT']);
+ assert.deepEqual(layout.order,['ESITO','A','B','PROVA','EDGE','NEXT']);
  assert.equal(layout.desktop.A,'FULL_WIDTH_DOMINANT');
  assert.equal(layout.desktop.columns,1);
  assert.equal(layout.desktop.B,'FULL_WIDTH_BELOW_A');
@@ -93,7 +93,7 @@ test('F4 vertical OneShell: six ordered full-width sections, no parallel A/B',()
  assert.equal(x.host_render_plan.desktop.A,'FULL_WIDTH_DOMINANT');
  assert.equal(x.host_render_plan.desktop.B,'FULL_WIDTH_BELOW_A');
  assert.equal(x.host_render_plan.mobile,'SIX_VERTICAL_SECTIONS_FULL_WIDTH');
- const order=['**OneShell v.1.0 - iKant**','**ESITO**','### Host/Local Agent','### PROVA ·','### EDGE ·','### NEXT ·'];
+ const order=['**OneShell v.1.0 — Ambiente: iKant-EDU**','**ESITO**','### Host/Local Agent','### PROVA ·','### EDGE ·','### NEXT ·'];
  const positions=order.map(label=>x.markdown_fallback_utf8.indexOf(label));
  assert.ok(positions.every(y=>y>=0));
  assert.deepEqual(positions,[...positions].sort((a,b)=>a-b));
@@ -117,13 +117,13 @@ test('BRAND positive: canonical user logo verified; precisely one image and titl
   assert.equal(p.header.image_background,'LIGHT_SOLID_FOR_DARK_LOGO');
   assert.equal(p.machine_order.length,6);
   assert.ok(!p.machine_order.includes('HEADER'));
-  assert.match(md,/^\*\*OneShell v\.1\.0 - iKant\*\* \(logo verificato; dimensione non controllabile in Markdown\)/);
+  assert.match(md,/^\*\*OneShell v\.1\.0 — Ambiente: iKant-EDU\*\* \(byte logo verificati; immagine non resa in Markdown\)/);
   assert.equal(sha(Buffer.from(p.header.logo_data_uri.split(',')[1],'base64')),ONESHELL_BRAND.logo_sha256);
   assert.doesNotMatch(md,/\(assets\/branding\/ikant-oneshell\.png\)/);
   assert.equal(p.header.native_delivery,'NOT_ATTESTED');
-  assert.ok(md.indexOf('OneShell v.1.0 - iKant')<md.indexOf('**ESITO**'));
+  assert.ok(md.indexOf('OneShell v.1.0 — Ambiente: iKant-EDU')<md.indexOf('**ESITO**'));
   assert.equal(md.split('![Logo iKant]').length-1,0);
-  assert.equal(md.split('**OneShell v.1.0 - iKant**').length-1,1);
+  assert.equal(md.split('**OneShell v.1.0 — Ambiente: iKant-EDU**').length-1,1);
  }
 });
 test('BRAND negative: wrong or missing PNG cannot be claimed as a verified logo',()=>{
@@ -145,4 +145,16 @@ test('BRAND negative: wrong or missing PNG cannot be claimed as a verified logo'
  assert.equal(host.display_slots.A,'iKant original');
  assert.equal(host.markdown_fallback_utf8.split('![Logo iKant]').length-1,0);
  assert.equal(host.native_ui_attested,false);
+});
+
+// R2 presentation only: the machine ABI/title and native-attestation boundary remain unchanged.
+test('AOSP R2 ESITO before exact A; verified bytes are not a rendered ChatGPT image',()=>{
+ const answer='Risposta originale.\nSeconda riga.';
+ const frame={origin:'SESSION_CHAT_LOCAL_NODE',receipt_class:'LOCAL_SOFTWARE_SELF_RECEIPT',native_chat_delivery:'NOT_ATTESTED',slots:{ESITO:'PASS_SCOPED',A:answer,B:'Observed local fixture',PROVA:'Proof',EDGE:'External review missing',NEXT:'Verify'}};
+ const p=projectOneShellVisual({frame,route:'SESSION_CHAT_LOCAL_NODE',originalAnswer:answer});
+ assert.ok(p.markdown_fallback_utf8.indexOf('**ESITO**')<p.markdown_fallback_utf8.indexOf(answer));
+ assert.equal(p.slots.A,answer);assert.equal(p.original_a_sha256,sha(answer));
+ assert.match(p.markdown_fallback_utf8,/byte logo verificati; immagine non resa in Markdown/);
+ assert.equal(p.header.native_delivery,'NOT_ATTESTED');assert.equal(p.native_ui_attested,false);assert.equal(p.host_delivery_attested,false);
+ assert.equal(p.header.title,'OneShell v.1.0 - iKant');
 });

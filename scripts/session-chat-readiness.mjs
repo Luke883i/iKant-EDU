@@ -70,7 +70,7 @@ export function inspectSessionChatReadiness({root=ROOT}={}){
   'BRAND_OWNER_DRIFT');
  requireTokens('project/ONESHELL_PRESENTATION.md',['R0','ESITO','PROVA','NEXT',
   'A remains empty','ChatGPT'], 'PRESENTATION_OWNER_DRIFT');
- requireTokens('project/ONESHELL_PRESENTATION.md',['U00 TEXT','U01 GATE','U06 DETAIL','U07 PLAIN','BLOCKED_EXTERNAL','H0 isolation rule'], 'EPISTEMIC_LIBRARY_DRIFT');
+ requireTokens('project/ONESHELL_PRESENTATION.md',['U00 BOOTSTRAP','U01 RECONCILE','U02 ROADMAP','U03 AND','U04 COMPARE','U05 QUANTITY','U06 ONTOLOGY','U07 EVIDENCE','U08 CAUSAL','U09 RISK','U10 LIFECYCLE','U11 PLAIN','BLOCKED_EXTERNAL','H0 isolation rule'], 'EPISTEMIC_LIBRARY_DRIFT');
  requireTokens('scripts/build-session-handoff.mjs',['verifiedArtifactLink',
   'GITHUB_LOGIN_REQUIRED','SETUP_FILES','project/INSTALL_SESSION_CHAT.md'],
   'HANDOFF_AUTH_PROVENANCE_LOST');
