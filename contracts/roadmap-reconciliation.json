@@ -1,14 +1,14 @@
 {
   "schema": "ikant-roadmap-reconciliation/1",
-  "base_head": "e409deac66fd04886ea6b8db473d41c7e1dab22f",
+  "base_head": "c1f4e94029ebc2494ee568fbc6d8c11205f993cf",
   "benchmark_blob": "24378f0428fefe3dcdbe4caa546c7f11b8b4cc54",
   "candidate_blob": "24378f0428fefe3dcdbe4caa546c7f11b8b4cc54",
   "source_status": "NO_SESSION_ROADMAP",
-  "origin": "Authorized AOSP epoch0 programme coordination; no complete target session roadmap supplied. Keep the canonical benchmark and explicit gap.",
+  "origin": "Authorized RCI pragmatic integration slice; no complete session roadmap supplied. Canonical plan retained; unresolved gaps remain explicit.",
   "authority": "PROPOSAL_ONLY_NO_APPROVAL",
   "relay": "REQUIRED_NOT_ATTESTED",
-  "selected": "ENGINEERING / E2:H2-H6 / optional development-only reciprocal relay",
-  "next_action": "Review the exact candidate with inherited maintenance CI and independently observe optional Project activation; keep the canonical route unchanged.",
+  "selected": "E2:H2-H6 (bounded H5/H6 voice integration; H2-H4 remain prior obligations)",
+  "next_action": "Qualify exact candidate on inherited voting CI and independent real-model review; retain canonical priority.",
   "session": null,
   "report": {
     "base_gaps": [
@@ -29,8 +29,8 @@
     {
       "id": "SESSION_UNAVAILABLE",
       "action": "KEEP_GAP",
-      "reason": "Programme coordination is not a complete target session roadmap; preserve unknown and do not copy the benchmark.",
-      "evidence": "Native prepare with JSON null; unchanged canonical blob and inherited obligations."
+      "reason": "No complete session roadmap or independent relay witness; preserve canonical obligations and unresolved review.",
+      "evidence": "RCI scoped research archive; no canonical plan change."
     }
   ],
   "source_decisions": [],
@@ -179,52 +179,142 @@
   },
   "convergence_trace": {
     "schema": "ikant-roadmap-convergence-trace/2",
-    "base_head": "e409deac66fd04886ea6b8db473d41c7e1dab22f",
-    "previous_packet": "84d9a310c57609e7f145d9586b4ab0e437283518",
+    "base_head": "c1f4e94029ebc2494ee568fbc6d8c11205f993cf",
+    "previous_packet": "841e6628822530b8d49b0eb27b1dd8f5025af6da",
     "before_next": "ENGINEERING",
     "after_next": "ENGINEERING",
     "changes": [
       {
-        "path": "AGENTS.md",
-        "before": "100644 blob bc15a165b2912450ee359ff34c7c131675e1f5f8",
-        "after": "100644 blob 4ba2bba1a0a2ac9511c8c9e9d8f71d91a337a5b6"
+        "path": "archive/research/rci/README.md",
+        "before": null,
+        "after": "100644 blob c02c72044841222b2a2f13e9f21c3c2e70aa1c29"
+      },
+      {
+        "path": "archive/research/rci/evidence.json",
+        "before": null,
+        "after": "100644 blob d257123e146bee4699ff6fab1fece3514a4f6c45"
+      },
+      {
+        "path": "archive/research/rci/lab/cases.mjs",
+        "before": null,
+        "after": "100644 blob 488507a7ccc3ed19b1a1ebc839e580be97edbde3"
+      },
+      {
+        "path": "archive/research/rci/lab/native.mjs",
+        "before": null,
+        "after": "100644 blob 3731c1dd1639c16c79dfa99c77c053bec8c3d321"
+      },
+      {
+        "path": "archive/research/rci/lab/semantic.mjs",
+        "before": null,
+        "after": "100644 blob fe0947f0b50d35c03bed78c0ffbffbde1caf78be"
       },
       {
         "path": "contracts/documentation-reader-dod.json",
-        "before": "100644 blob 498aaf5e8123468d9d960670a7d4d979c0e2ba3c",
-        "after": "100644 blob 06c0e170185bc12578074545501c4707ccd5b471"
+        "before": "100644 blob 06c0e170185bc12578074545501c4707ccd5b471",
+        "after": "100644 blob 1fd05abdb374a62fb6b40516d4880dcdab57c4d4"
       },
       {
         "path": "contracts/repository-simplification-decisions.json",
-        "before": "100644 blob bdc484045af6653b9947bf46214798c977d23b90",
-        "after": "100644 blob 7b564c42932f6ca20ea1c7224712b514e7722f40"
+        "before": "100644 blob 7b564c42932f6ca20ea1c7224712b514e7722f40",
+        "after": "100644 blob 150d2009644aa6b454034bef107adc9fb48e6fe3"
+      },
+      {
+        "path": "docs/COGNITIVE_RESPONSIBILITIES.md",
+        "before": "100644 blob 51115c78c8e83577292a1da9460ba98403ac9b41",
+        "after": "100644 blob cf5fd96bec047ddcf65dd66b284967280ba5252e"
+      },
+      {
+        "path": "src/cognitive-backlog.mjs",
+        "before": "100644 blob b62063a5b68532ea0125b78f78c2b78d90164d88",
+        "after": "100644 blob b1c5be78683532ad9f6f20d9e83faed6ecbaf54b"
+      },
+      {
+        "path": "src/core.mjs",
+        "before": "100644 blob 6afe27f9b59b00809be6e3d95ec4ae90c048d72a",
+        "after": "100644 blob 2cb733759f61fb880a25585add5652ff8e54701a"
+      },
+      {
+        "path": "src/decision-control-admission.mjs",
+        "before": "100644 blob 74e09913f838a8adf5d627a16e02d6ef4119f719",
+        "after": "100644 blob 514fb861c13713b388984324d0a7c0a13c9b3246"
+      },
+      {
+        "path": "src/faculties.mjs",
+        "before": "100644 blob 065ce3977371c8990a3c544ba12b8e6cc9f565bb",
+        "after": "100644 blob 1d05c2f1c7591a652cd561d62077595b2696157a"
+      },
+      {
+        "path": "src/focus-trust-policy.mjs",
+        "before": "100644 blob 613df8beee52d3a7180b938b0ac705721dc29f97",
+        "after": "100644 blob 43269da921152842fec8ed8fe799314d75e98054"
+      },
+      {
+        "path": "src/openai-responses.mjs",
+        "before": "100644 blob 78db9614df3c1b82fe50f085122dbc27648a211e",
+        "after": "100644 blob 8bcaf0a6f7a96d095a43c96f9d77777eeac96af8"
+      },
+      {
+        "path": "src/session-bootstrap.mjs",
+        "before": "100644 blob 47b1a36be20aa25fc92e50d13789a2ba1034fb9d",
+        "after": "100644 blob 9945ec01e069475e80cac73fe5f61f76881fdd1b"
+      },
+      {
+        "path": "test/rci-canary-fixture.mjs",
+        "before": null,
+        "after": "100644 blob 333281efed2ece86e119ef2c7f1e8ddd52227d84"
+      },
+      {
+        "path": "test/rci-canary.test.mjs",
+        "before": null,
+        "after": "100644 blob 88071fdef1ad5633cc41c6db624c01a42071241a"
+      },
+      {
+        "path": "test/rci-character.test.mjs",
+        "before": null,
+        "after": "100644 blob 8e80da190927c9789589d085deb7aa82bb1fe222"
+      },
+      {
+        "path": "test/rci-necessity.test.mjs",
+        "before": null,
+        "after": "100644 blob e4078598b3bbb942a58195ba0c798225960f9858"
+      },
+      {
+        "path": "test/rci-plasticity.test.mjs",
+        "before": null,
+        "after": "100644 blob c1213f368c7c6d6cc2dbe12ac1a9f6771db47189"
+      },
+      {
+        "path": "test/rci-pragmatic.test.mjs",
+        "before": null,
+        "after": "100644 blob f1b991b73d96dec0e503c881c9911adf6613dcff"
       }
     ],
     "decision": "KEEP",
-    "intent": "Enable optional development-time programme coordination while preserving standalone EDU behavior and the canonical roadmap.",
-    "before_assessment": "The current agent owner has CORA governance and native reconciliation but no explicit reciprocal programme ledger boundary. Prior FIELD bugs are reported but unspecified and remain open.",
-    "after_assessment": "One optional AGENTS section and exact required source bindings; no cognitive or runtime changes. Finite reference model rejects unsafe coordination paths; no full maintenance CI or independent Project activation claim.",
-    "next_action": "Review the exact candidate with inherited maintenance CI and independently observe optional Project activation; keep the canonical route unchanged.",
-    "rollback": "Revert the optional section and its exact successor bindings through the native repository workflow; preserve historical evidence, original state, and canonical roadmap.",
+    "intent": "Integrate the settled pragmatic voice in existing qualified ingress without new faculties or authority.",
+    "before_assessment": "Frozen RCI transplant was opt-in and had bounded protection and language gaps; main does not contain RCI.",
+    "after_assessment": "Historical subset: 220 tests and 15 adverse mutations rejected; current organized patch: 56 tests, 100000 synthetic inputs and one additional adverse guard-removal mutation rejected; full checkout and independent real-model quality still open.",
+    "next_action": "Qualify exact candidate on inherited voting CI and independent real-model review; retain canonical priority.",
+    "rollback": "Explicit OFF restores historical character; RCI restores preceding RCI voice. Revert successor via normal reviewed Git workflow; no state migration.",
     "external": "BLOCKED_EXTERNAL",
     "attestation": "HOST_REPORTED_NOT_INDEPENDENTLY_ATTESTED",
     "falsifiers": [
       {
-        "hypothesis": "A programme bundle may overwrite the target roadmap or grant runtime authority.",
-        "counterexample": "Cross-target and stale-lease source mutations in the finite Relay decision model are rejected; target canonical source remains byte-identical.",
-        "oracle": "AOSP Relay campaign and exact Git path comparison; not a native Host witness.",
+        "hypothesis": "Explicit personal self-devaluation may select provocative critique.",
+        "counterexample": "Frozen candidate selected TEST for a self-worth claim; refined guard selects PROTECTED.",
+        "oracle": "test/rci-pragmatic.test.mjs and physical mutation",
         "status": "REFUTED"
       },
       {
-        "hypothesis": "A programme coordination adapter must be a product runtime dependency.",
-        "counterexample": "Only AGENTS and mandatory source-integrity records change; core, Prompt, setup and package bytes remain unchanged.",
-        "oracle": "Exact Git changed-object inventory; standalone runtime regression remains separately required.",
+        "hypothesis": "A qualified ingress silently retains the historical voice by default.",
+        "counterexample": "Native profile test observes pragmatic default, explicit rollback and exact A.",
+        "oracle": "test/rci-pragmatic.test.mjs",
         "status": "REFUTED"
       },
       {
-        "hypothesis": "A verified archive proves that a new ChatGPT Project installed the adapter.",
-        "counterexample": "No independent Project installation or rendering readback exists in this laboratory.",
-        "oracle": "Independent Project activation and OneShell FIELD witness.",
+        "hypothesis": "Synthetic voice compliance proves independent human value.",
+        "counterexample": "Provider fixtures are not real model or independent human observations.",
+        "oracle": "External paired evaluation",
         "status": "BLOCKED_EXTERNAL"
       }
     ],
@@ -233,65 +323,119 @@
       "destination": "TECHNICAL_ENTERPRISE_CANDIDATE_NOT_RELEASE",
       "selected_obligation": "E2:H2-H6",
       "next_obligation": "E2:H2-H6",
-      "alternative": "RETAIN leaves reciprocal coordination implicit; optional AGENTS section with native bindings is smaller than any shared runtime or second roadmap.",
-      "risk": "Untrusted programme input, stale source pin, or accidental authority transfer; keep source and programme domains distinct.",
-      "survivors": "All canonical and historical obligations retained; reported FIELD v1.2 defects untriaged. Maintenance CI, independent Project activation and human utility remain open.",
-      "stop_or_replan_reason": "The bounded development adapter is requested; no product feature or canonical phase advance justified.",
+      "alternative": "RETAIN opt-in only versus qualified ingress default; preserve optional economy and all research counterexamples.",
+      "risk": "Shared consumers, language metadata, expressive behavior and source pins require exact successor verification.",
+      "survivors": "H2-H6, F05-F06, E01-E14, K1.REVIEW, real-model voice, FIELD and independent utility remain open.",
+      "stop_or_replan_reason": "No canonical phase advancement; complete native and independent review before promotion.",
       "stalled": false,
-      "blocker": "Exact maintenance CI and independent Project activation remain required.",
+      "blocker": "Full voting CI and independent review pending.",
       "affected_acceptance": "OPEN",
       "impacts": {
         "BOOTSTRAP": {
           "decision": "UNKNOWN",
-          "reason": "Changed delivered binding requires exact successor qualification.",
-          "consumer_evidence": "Exact Git changed-object inventory; native source verification and independent runtime remain separately scoped.",
+          "reason": "Shared delivered owners changed; full successor and FIELD qualification pending.",
+          "consumer_evidence": "Exact changed-object inventory; scoped laboratory only.",
           "changed_paths": [
-            "contracts/documentation-reader-dod.json"
+            "contracts/documentation-reader-dod.json",
+            "docs/COGNITIVE_RESPONSIBILITIES.md",
+            "src/cognitive-backlog.mjs",
+            "src/core.mjs",
+            "src/decision-control-admission.mjs",
+            "src/faculties.mjs",
+            "src/focus-trust-policy.mjs",
+            "src/openai-responses.mjs",
+            "src/session-bootstrap.mjs"
           ],
           "oracles": [
-            "test/documentation-reticulum.test.mjs",
+            "test/rci-pragmatic.test.mjs",
+            "test/session-host-language.test.mjs",
             "test/session-handoff.test.mjs"
           ]
         },
         "HANDOFF": {
           "decision": "UNKNOWN",
-          "reason": "Changed delivered binding requires exact successor qualification.",
-          "consumer_evidence": "Exact Git changed-object inventory; native source verification and independent runtime remain separately scoped.",
+          "reason": "Shared delivered owners changed; full successor and FIELD qualification pending.",
+          "consumer_evidence": "Exact changed-object inventory; scoped laboratory only.",
           "changed_paths": [
-            "contracts/documentation-reader-dod.json"
+            "contracts/documentation-reader-dod.json",
+            "docs/COGNITIVE_RESPONSIBILITIES.md",
+            "src/cognitive-backlog.mjs",
+            "src/core.mjs",
+            "src/decision-control-admission.mjs",
+            "src/faculties.mjs",
+            "src/focus-trust-policy.mjs",
+            "src/openai-responses.mjs",
+            "src/session-bootstrap.mjs"
           ],
           "oracles": [
-            "test/documentation-reticulum.test.mjs",
+            "test/rci-pragmatic.test.mjs",
+            "test/session-host-language.test.mjs",
             "test/session-handoff.test.mjs"
           ]
         },
         "PROMPT": {
-          "decision": "NO_IMPACT",
-          "reason": "No known direct or shared presentation/runtime owner change; exact original files retained.",
-          "consumer_evidence": "Exact Git changed-object inventory; native source verification and independent runtime remain separately scoped.",
-          "changed_paths": [],
-          "oracles": []
+          "decision": "UNKNOWN",
+          "reason": "Shared delivered owners changed; full successor and FIELD qualification pending.",
+          "consumer_evidence": "Exact changed-object inventory; scoped laboratory only.",
+          "changed_paths": [
+            "src/cognitive-backlog.mjs",
+            "src/core.mjs",
+            "src/openai-responses.mjs",
+            "src/session-bootstrap.mjs"
+          ],
+          "oracles": [
+            "test/rci-pragmatic.test.mjs",
+            "test/session-host-language.test.mjs",
+            "test/session-handoff.test.mjs"
+          ]
         },
         "ONESHELL": {
-          "decision": "NO_IMPACT",
-          "reason": "No known direct or shared presentation/runtime owner change; exact original files retained.",
-          "consumer_evidence": "Exact Git changed-object inventory; native source verification and independent runtime remain separately scoped.",
-          "changed_paths": [],
-          "oracles": []
+          "decision": "UNKNOWN",
+          "reason": "Shared delivered owners changed; full successor and FIELD qualification pending.",
+          "consumer_evidence": "Exact changed-object inventory; scoped laboratory only.",
+          "changed_paths": [
+            "src/cognitive-backlog.mjs",
+            "src/core.mjs",
+            "src/openai-responses.mjs",
+            "src/session-bootstrap.mjs"
+          ],
+          "oracles": [
+            "test/rci-pragmatic.test.mjs",
+            "test/session-host-language.test.mjs",
+            "test/session-handoff.test.mjs"
+          ]
         },
         "INSTALL_GUIDE": {
-          "decision": "NO_IMPACT",
-          "reason": "No known direct or shared presentation/runtime owner change; exact original files retained.",
-          "consumer_evidence": "Exact Git changed-object inventory; native source verification and independent runtime remain separately scoped.",
-          "changed_paths": [],
-          "oracles": []
+          "decision": "UNKNOWN",
+          "reason": "Shared delivered owners changed; full successor and FIELD qualification pending.",
+          "consumer_evidence": "Exact changed-object inventory; scoped laboratory only.",
+          "changed_paths": [
+            "src/cognitive-backlog.mjs",
+            "src/core.mjs",
+            "src/openai-responses.mjs",
+            "src/session-bootstrap.mjs"
+          ],
+          "oracles": [
+            "test/rci-pragmatic.test.mjs",
+            "test/session-host-language.test.mjs",
+            "test/session-handoff.test.mjs"
+          ]
         },
         "DIARY": {
-          "decision": "NO_IMPACT",
-          "reason": "No known direct or shared presentation/runtime owner change; exact original files retained.",
-          "consumer_evidence": "Exact Git changed-object inventory; native source verification and independent runtime remain separately scoped.",
-          "changed_paths": [],
-          "oracles": []
+          "decision": "UNKNOWN",
+          "reason": "Shared delivered owners changed; full successor and FIELD qualification pending.",
+          "consumer_evidence": "Exact changed-object inventory; scoped laboratory only.",
+          "changed_paths": [
+            "src/cognitive-backlog.mjs",
+            "src/core.mjs",
+            "src/openai-responses.mjs",
+            "src/session-bootstrap.mjs"
+          ],
+          "oracles": [
+            "test/rci-pragmatic.test.mjs",
+            "test/session-host-language.test.mjs",
+            "test/session-handoff.test.mjs"
+          ]
         }
       }
     }
