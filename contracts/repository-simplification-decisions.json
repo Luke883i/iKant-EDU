@@ -3974,6 +3974,70 @@
           }
         }
       ]
+    },
+    {
+      "schema": "ikant-source-successor/1",
+      "source_base_sha": "7ae8b5327491aa0e998591bde9471aebfb1c5066",
+      "source_base_tree": "fe6a63ca8c6ddc2c6bcd95d3b951002efa378972",
+      "authority": 0,
+      "external_release": "BLOCKED_EXTERNAL",
+      "files": [
+        {
+          "path": "contracts/documentation-reader-dod.json",
+          "before": {
+            "mode": "100644",
+            "sha": "927f72cdc010feba53f2a294c0aa68ebf82fad6e"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "46bee46c32a6eba9036e1f0b1193f1068e23d19d"
+          }
+        },
+        {
+          "path": "project/INSTALL_SESSION_CHAT.md",
+          "before": {
+            "mode": "100644",
+            "sha": "9dd33d4b185b49f16fbad8a98155519c95fa3c4d"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "b8073cab9357fc2af7c118b32c0ab184b8572ce2"
+          }
+        },
+        {
+          "path": "project/ONESHELL_PRESENTATION.md",
+          "before": {
+            "mode": "100644",
+            "sha": "dd286c392e16f807fddc9b53a8910392c2be200d"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "85f09d32344a54ebfd67f44d6435016112be3c69"
+          }
+        },
+        {
+          "path": "project/PROMPT.md",
+          "before": {
+            "mode": "100644",
+            "sha": "83feb478b13ad7c49c4870fb194463881da341c6"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "fc648a71e5d5bfe569ed1444f45593827c89a384"
+          }
+        },
+        {
+          "path": "test/oneshell-r0-project-source.test.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "f0f4617f313cbec3cad16fb8536a01e444cad62b"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "d2aa29428697b9f50271d4ea33cffd87f807e049"
+          }
+        }
+      ]
     }
   ]
 }
