@@ -227,7 +227,7 @@
       {
         "path": "contracts/repository-simplification-decisions.json",
         "before": "100644 blob 7b564c42932f6ca20ea1c7224712b514e7722f40",
-        "after": "100644 blob 6c2f41a886eb278483ea9d9c98c0af935aa0d200"
+        "after": "100644 blob f6d96c723cb31fe0016500472391a49646a58b83"
       },
       {
         "path": "docs/COGNITIVE_RESPONSIBILITIES.md",
@@ -305,6 +305,11 @@
         "after": "100644 blob af0b52d17e55ac903a5e5fe98baef42bd75945ab"
       },
       {
+        "path": "test/falsify.mjs",
+        "before": "100644 blob 91ec73217b95960605756d0a6ab67f981151bb05",
+        "after": "100644 blob b3ca6896ad579dba0bf3581dcd42fe998e87fca9"
+      },
+      {
         "path": "test/rci-canary-fixture.mjs",
         "before": null,
         "after": "100644 blob 333281efed2ece86e119ef2c7f1e8ddd52227d84"
@@ -348,7 +353,7 @@
     "decision": "KEEP",
     "intent": "Integrate the settled pragmatic voice in existing qualified ingress without new faculties or authority.",
     "before_assessment": "Frozen RCI transplant was opt-in and had bounded protection and language gaps; main does not contain RCI.",
-    "after_assessment": "Historical subset: 220 tests and 15 adverse mutations rejected; current organized patch: 56 tests, 100000 synthetic inputs and one additional adverse guard-removal mutation rejected; full checkout and independent real-model quality still open. Full authentic base acquired (1212 commits, 524 tracked blobs). Initial full native run: 1500/1583 passed, 83 failures. Reconciled exact worker pins and predecessor checkpoint, preserved historical causal oracles, and regenerated measured anatomy; final full replay pending. No acceptance inferred.",
+    "after_assessment": "Historical subset: 220 tests and 15 adverse mutations rejected; current organized patch: 56 tests, 100000 synthetic inputs and one additional adverse guard-removal mutation rejected; full checkout and independent real-model quality still open. Full authentic base acquired (1212 commits, 524 tracked blobs). Initial full native run: 1500/1583 passed, 83 failures. Reconciled exact worker pins and predecessor checkpoint, preserved historical causal oracles, and regenerated measured anatomy. Full physical run on identical runtime killed 207/210; three invalid anchors were repaired without changing their behavioral oracle, then killed in isolated reruns. Full native replay and exact final full physical replay remain open. No acceptance inferred.",
     "next_action": "Qualify exact candidate on inherited voting CI and independent real-model review; retain canonical priority.",
     "rollback": "Explicit OFF restores historical character; RCI restores preceding RCI voice. Revert successor via normal reviewed Git workflow; no state migration.",
     "external": "BLOCKED_EXTERNAL",
