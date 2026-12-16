@@ -212,17 +212,37 @@
       {
         "path": "contracts/documentation-reader-dod.json",
         "before": "100644 blob 06c0e170185bc12578074545501c4707ccd5b471",
-        "after": "100644 blob 1fd05abdb374a62fb6b40516d4880dcdab57c4d4"
+        "after": "100644 blob 26abcd32c29d4bd0ceea81c500dba4ce05e3c250"
+      },
+      {
+        "path": "contracts/knowledge-triangle.json",
+        "before": "100644 blob 0a49796865c595f1f90a6b2579d57b4d72914840",
+        "after": "100644 blob 2bce3027f7735de8a478ef75519c1db3f23645c2"
       },
       {
         "path": "contracts/repository-simplification-decisions.json",
         "before": "100644 blob 7b564c42932f6ca20ea1c7224712b514e7722f40",
-        "after": "100644 blob 150d2009644aa6b454034bef107adc9fb48e6fe3"
+        "after": "100644 blob dbbb8207a416bac68c6f7939b46539e4172d4cb1"
       },
       {
         "path": "docs/COGNITIVE_RESPONSIBILITIES.md",
         "before": "100644 blob 51115c78c8e83577292a1da9460ba98403ac9b41",
         "after": "100644 blob cf5fd96bec047ddcf65dd66b284967280ba5252e"
+      },
+      {
+        "path": "docs/DOCUMENTATION_REGISTER.md",
+        "before": "100644 blob 1fbcdf806256ddd0d0169e9e57e36ab4897beb43",
+        "after": "100644 blob fbb9877c0d7f168be77a56cfb430e72496452e25"
+      },
+      {
+        "path": "scripts/adaptive-local-adoption.mjs",
+        "before": "100644 blob 88d832b21ce2c4adcf5d6c7ff3f2b51b6fc9228c",
+        "after": "100644 blob e4ae58cee54b98a130e9c0d6f7f160f94574e139"
+      },
+      {
+        "path": "scripts/adaptive-recurrent-learning.mjs",
+        "before": "100644 blob a2e23475f61417b242eb7511343510a236ba3127",
+        "after": "100644 blob cf9619543814a703e88f6d3b3df0fb6f640d1bdb"
       },
       {
         "path": "src/cognitive-backlog.mjs",
@@ -258,6 +278,21 @@
         "path": "src/session-bootstrap.mjs",
         "before": "100644 blob 47b1a36be20aa25fc92e50d13789a2ba1034fb9d",
         "after": "100644 blob 9945ec01e069475e80cac73fe5f61f76881fdd1b"
+      },
+      {
+        "path": "test/adaptive-recurrent-learning.test.mjs",
+        "before": "100644 blob 562c074d3fa6cd53961263873b9f509fd4be81e8",
+        "after": "100644 blob daf3b74847ed5d6a48bf87bc495c9cbf2060adbd"
+      },
+      {
+        "path": "test/decision-focus.test.mjs",
+        "before": "100644 blob 5dcf1d5b3f2bab59b21808faab2dd05d693de2c5",
+        "after": "100644 blob ec17004c9341c9a7fa69dafb3b2cdd5d3d44caeb"
+      },
+      {
+        "path": "test/e2e.test.mjs",
+        "before": "100644 blob b74e442e38b8aa9e25b0617201dbe20a2dffcbc1",
+        "after": "100644 blob af0b52d17e55ac903a5e5fe98baef42bd75945ab"
       },
       {
         "path": "test/rci-canary-fixture.mjs",
