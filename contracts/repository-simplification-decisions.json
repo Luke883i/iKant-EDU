@@ -3655,6 +3655,17 @@
       "external_release": "BLOCKED_EXTERNAL",
       "files": [
         {
+          "path": "README.md",
+          "before": {
+            "mode": "100644",
+            "sha": "23ae190c659c0bfd8c99a80d306804092db69097"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "55f9448f0f907fc1b127c76fa656e5829077db17"
+          }
+        },
+        {
           "path": "archive/research/rci/README.md",
           "before": null,
           "after": {
@@ -3702,7 +3713,7 @@
           },
           "after": {
             "mode": "100644",
-            "sha": "26abcd32c29d4bd0ceea81c500dba4ce05e3c250"
+            "sha": "18fab016ad26ce0fe8500f981228e29d4430781f"
           }
         },
         {
@@ -3736,6 +3747,17 @@
           "after": {
             "mode": "100644",
             "sha": "fbb9877c0d7f168be77a56cfb430e72496452e25"
+          }
+        },
+        {
+          "path": "docs/MCP_FIRST_DEVELOPER.md",
+          "before": {
+            "mode": "100644",
+            "sha": "adb037cd4e3b79351ac492e14ec8c72dc914b9cf"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "4e022a6f4a0371c6f4ac68a87b0e2c46df02785e"
           }
         },
         {
@@ -3916,6 +3938,28 @@
           "after": {
             "mode": "100644",
             "sha": "f1b991b73d96dec0e503c881c9911adf6613dcff"
+          }
+        },
+        {
+          "path": "test/repository-simplification-contract.test.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "f7ee09c91d839df2865d3a2a04bedf83b50af8b7"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "3964836eeb6540c92d52ac3b43d4cfedd758778e"
+          }
+        },
+        {
+          "path": "test/session-handoff.test.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "3204c8f08bc5479544ce1cf922fdfa26936a8bdb"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "12575bd01e2171c688eeb986fe609e4620029512"
           }
         }
       ]
