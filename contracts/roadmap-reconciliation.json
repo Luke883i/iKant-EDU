@@ -185,6 +185,11 @@
     "after_next": "ENGINEERING",
     "changes": [
       {
+        "path": "README.md",
+        "before": "100644 blob 23ae190c659c0bfd8c99a80d306804092db69097",
+        "after": "100644 blob 55f9448f0f907fc1b127c76fa656e5829077db17"
+      },
+      {
         "path": "archive/research/rci/README.md",
         "before": null,
         "after": "100644 blob c02c72044841222b2a2f13e9f21c3c2e70aa1c29"
@@ -212,7 +217,7 @@
       {
         "path": "contracts/documentation-reader-dod.json",
         "before": "100644 blob 06c0e170185bc12578074545501c4707ccd5b471",
-        "after": "100644 blob 26abcd32c29d4bd0ceea81c500dba4ce05e3c250"
+        "after": "100644 blob 18fab016ad26ce0fe8500f981228e29d4430781f"
       },
       {
         "path": "contracts/knowledge-triangle.json",
@@ -222,7 +227,7 @@
       {
         "path": "contracts/repository-simplification-decisions.json",
         "before": "100644 blob 7b564c42932f6ca20ea1c7224712b514e7722f40",
-        "after": "100644 blob dbbb8207a416bac68c6f7939b46539e4172d4cb1"
+        "after": "100644 blob 6c2f41a886eb278483ea9d9c98c0af935aa0d200"
       },
       {
         "path": "docs/COGNITIVE_RESPONSIBILITIES.md",
@@ -233,6 +238,11 @@
         "path": "docs/DOCUMENTATION_REGISTER.md",
         "before": "100644 blob 1fbcdf806256ddd0d0169e9e57e36ab4897beb43",
         "after": "100644 blob fbb9877c0d7f168be77a56cfb430e72496452e25"
+      },
+      {
+        "path": "docs/MCP_FIRST_DEVELOPER.md",
+        "before": "100644 blob adb037cd4e3b79351ac492e14ec8c72dc914b9cf",
+        "after": "100644 blob 4e022a6f4a0371c6f4ac68a87b0e2c46df02785e"
       },
       {
         "path": "scripts/adaptive-local-adoption.mjs",
@@ -323,6 +333,16 @@
         "path": "test/rci-pragmatic.test.mjs",
         "before": null,
         "after": "100644 blob f1b991b73d96dec0e503c881c9911adf6613dcff"
+      },
+      {
+        "path": "test/repository-simplification-contract.test.mjs",
+        "before": "100644 blob f7ee09c91d839df2865d3a2a04bedf83b50af8b7",
+        "after": "100644 blob 3964836eeb6540c92d52ac3b43d4cfedd758778e"
+      },
+      {
+        "path": "test/session-handoff.test.mjs",
+        "before": "100644 blob 3204c8f08bc5479544ce1cf922fdfa26936a8bdb",
+        "after": "100644 blob 12575bd01e2171c688eeb986fe609e4620029512"
       }
     ],
     "decision": "KEEP",
