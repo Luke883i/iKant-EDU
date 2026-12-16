@@ -8,7 +8,7 @@
   "authority": "PROPOSAL_ONLY_NO_APPROVAL",
   "relay": "REQUIRED_NOT_ATTESTED",
   "selected": "E2:H2-H6 (bounded H5 R0 presentation maintenance; no phase advancement)",
-  "next_action": "Run native snapshot, inventory, prepare and census on authentic Git; verify the exact successor on inherited voting CI; retain external R0 witness and K1.REVIEW.",
+  "next_action": "Regenerate architecture census on the exact amended candidate and run inherited full native CI and physical counterexamples; retain independent Host rendering and K1.REVIEW.",
   "session": null,
   "report": {
     "base_gaps": [
@@ -187,12 +187,12 @@
       {
         "path": "contracts/documentation-reader-dod.json",
         "before": "100644 blob 927f72cdc010feba53f2a294c0aa68ebf82fad6e",
-        "after": "100644 blob 46def2f865e448ce1d46924f411054c486cc8ed2"
+        "after": "100644 blob 46bee46c32a6eba9036e1f0b1193f1068e23d19d"
       },
       {
         "path": "contracts/repository-simplification-decisions.json",
         "before": "100644 blob 0f598dfae6bbc9810caec6d63c5e117fae747e52",
-        "after": "100644 blob 26cb3371dfb3264351fb324897228192f9fa7bb4"
+        "after": "100644 blob 7302ebff3542647ea778be0af0b1f4fda4ff8446"
       },
       {
         "path": "project/INSTALL_SESSION_CHAT.md",
@@ -202,12 +202,12 @@
       {
         "path": "project/ONESHELL_PRESENTATION.md",
         "before": "100644 blob dd286c392e16f807fddc9b53a8910392c2be200d",
-        "after": "100644 blob 0fd6ad8e9f19e80bdfb5038484ea2cc19a68b80c"
+        "after": "100644 blob 85f09d32344a54ebfd67f44d6435016112be3c69"
       },
       {
         "path": "project/PROMPT.md",
         "before": "100644 blob 83feb478b13ad7c49c4870fb194463881da341c6",
-        "after": "100644 blob 3edb069ec25a57d2182631ff2448949115320980"
+        "after": "100644 blob fc648a71e5d5bfe569ed1444f45593827c89a384"
       },
       {
         "path": "test/oneshell-r0-project-source.test.mjs",
@@ -218,8 +218,8 @@
     "decision": "KEEP",
     "intent": "Consolidate existing R0 eligibility and current frame witness, preserving exact A, H0, SAME-ID, consent, diary and canonical PNG without new runtime authority.",
     "before_assessment": "The candidate changes six existing paths but inherits the pre-R0 reconciliation and census. Native run 49805948212 failed voting roadmap verification and full suite census. Build Integrity and Product Delivery succeeded at the pinned candidate.",
-    "after_assessment": "Source-level reconciliation candidate derives changed objects from the two complete Git trees, preserves inherited F05 witness and unchanged canonical benchmark, and declares all affected surface obligations. Native snapshot/inventory/prepare and full successor checks remain NOT_RUN here; no self-attested acceptance.",
-    "next_action": "Run native snapshot, inventory, prepare and census on authentic Git; verify the exact successor on inherited voting CI; retain external R0 witness and K1.REVIEW.",
+    "after_assessment": "Native roadmap alignment and regenerated census were verified on predecessor 1dfc88b8ab1f8502519a91725a9775bfe7e8af52. Product Integrity Verification 49811368034 and 49811357528 refuted H0 source compatibility: missing native-delivery clause. Source inspection also identified missing authorized-route recovery and active-frame anchors in inherited H0/H4 tests. Restore the three inherited clauses without changing R0 eligibility or tests, preserve the prompt byte ceiling, and rebind exact source pins and the existing unmerged successor transition. Final native replay and census regeneration remain open.",
+    "next_action": "Regenerate architecture census on the exact amended candidate and run inherited full native CI and physical counterexamples; retain independent Host rendering and K1.REVIEW.",
     "rollback": "Revert this reconciliation-only commit on the isolated branch if refuted; revert R0 source changes using the original base and regenerate native receipts before any PR acceptance. No state migration.",
     "external": "BLOCKED_EXTERNAL",
     "attestation": "HOST_REPORTED_NOT_INDEPENDENTLY_ATTESTED",
@@ -241,6 +241,12 @@
         "counterexample": "Correct bytes can coexist with missing logo or border on the current actual Host frame.",
         "oracle": "Independent current-frame Host visibility and rights observation",
         "status": "BLOCKED_EXTERNAL"
+      },
+      {
+        "hypothesis": "The prior R0 editorial compression preserved all inherited H0 and H4 source contract obligations.",
+        "counterexample": "Native run 49811368034 failed the H0 no-invented-native-delivery anchor. Inspection of test/handoff-link-live-contract.test.mjs and test/pr3-contract.test.mjs found two further missing inherited anchors.",
+        "oracle": "Native Product Integrity Verification 49811368034; H0 and H4 source consumer inspection",
+        "status": "REFUTED"
       }
     ],
     "enterprise": {
@@ -250,7 +256,7 @@
       "next_obligation": "E2:H2-H6",
       "alternative": "Retain existing R0 owner and tests versus new renderer or duplicate authority; existing owner is the minimal reversible route.",
       "risk": "Changed delivered source affects handoff, bootstrap and shared Host setup; exact native checks and independent display remain necessary.",
-      "survivors": "Native census, native snapshot/inventory/prepare, full exact-head CI, H2-H6, F05-F06, K1.REVIEW and independent Host render/rights remain open.",
+      "survivors": "Native census regeneration for amended source, native local snapshot/prepare, full exact-head CI and physical falsifiers, H2-H6, F05-F06, K1.REVIEW and independent Host render/rights remain open.",
       "stop_or_replan_reason": "Keep engineering route. Reconcile generated governance first; no promotion without the inherited native and independent AND evidence.",
       "stalled": false,
       "blocker": "Authentic local Git checkout inaccessible; native preparation not yet executed.",
