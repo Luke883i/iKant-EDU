@@ -3702,7 +3702,18 @@
           },
           "after": {
             "mode": "100644",
-            "sha": "1fd05abdb374a62fb6b40516d4880dcdab57c4d4"
+            "sha": "26abcd32c29d4bd0ceea81c500dba4ce05e3c250"
+          }
+        },
+        {
+          "path": "contracts/knowledge-triangle.json",
+          "before": {
+            "mode": "100644",
+            "sha": "0a49796865c595f1f90a6b2579d57b4d72914840"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "2bce3027f7735de8a478ef75519c1db3f23645c2"
           }
         },
         {
@@ -3714,6 +3725,39 @@
           "after": {
             "mode": "100644",
             "sha": "cf5fd96bec047ddcf65dd66b284967280ba5252e"
+          }
+        },
+        {
+          "path": "docs/DOCUMENTATION_REGISTER.md",
+          "before": {
+            "mode": "100644",
+            "sha": "1fbcdf806256ddd0d0169e9e57e36ab4897beb43"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "fbb9877c0d7f168be77a56cfb430e72496452e25"
+          }
+        },
+        {
+          "path": "scripts/adaptive-local-adoption.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "88d832b21ce2c4adcf5d6c7ff3f2b51b6fc9228c"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "e4ae58cee54b98a130e9c0d6f7f160f94574e139"
+          }
+        },
+        {
+          "path": "scripts/adaptive-recurrent-learning.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "a2e23475f61417b242eb7511343510a236ba3127"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "cf9619543814a703e88f6d3b3df0fb6f640d1bdb"
           }
         },
         {
@@ -3791,6 +3835,39 @@
           "after": {
             "mode": "100644",
             "sha": "9945ec01e069475e80cac73fe5f61f76881fdd1b"
+          }
+        },
+        {
+          "path": "test/adaptive-recurrent-learning.test.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "562c074d3fa6cd53961263873b9f509fd4be81e8"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "daf3b74847ed5d6a48bf87bc495c9cbf2060adbd"
+          }
+        },
+        {
+          "path": "test/decision-focus.test.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "5dcf1d5b3f2bab59b21808faab2dd05d693de2c5"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "ec17004c9341c9a7fa69dafb3b2cdd5d3d44caeb"
+          }
+        },
+        {
+          "path": "test/e2e.test.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "b74e442e38b8aa9e25b0617201dbe20a2dffcbc1"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "af0b52d17e55ac903a5e5fe98baef42bd75945ab"
           }
         },
         {

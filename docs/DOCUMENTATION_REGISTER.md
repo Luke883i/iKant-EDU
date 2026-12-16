@@ -86,6 +86,7 @@
 
 - [docs/REPOSITORY_SIMPLIFICATION.md](REPOSITORY_SIMPLIFICATION.md) — current source decision ledger for archival, naming, simplification and external blockers; subordinate to roadmap.
 
+- [archive/research/rci/README.md](../archive/research/rci/README.md) — Scoped RCI research, negative results and replay; not production admission.
 - [archive/research/README.md](../archive/research/README.md) — Non-authoritative research memory transcribed from PR131; original archives are not verified by this successor.
 
 ## Evidence and maintenance
