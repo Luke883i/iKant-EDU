@@ -3893,6 +3893,17 @@
           }
         },
         {
+          "path": "test/falsify.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "91ec73217b95960605756d0a6ab67f981151bb05"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "b3ca6896ad579dba0bf3581dcd42fe998e87fca9"
+          }
+        },
+        {
           "path": "test/rci-canary-fixture.mjs",
           "before": null,
           "after": {
