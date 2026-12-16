@@ -56,7 +56,7 @@ export function inspectFocusAuthorization({ticket,consent,release,principal,sess
  if(p.schema!=='ikant-focus-authorization/1'||c.schema!=='ikant-focus-consent/1'||r.schema!=='ikant-focus-release/1'||
     p.purpose!=='decision:focus'||p.issuer!==process.env.IKANT_FOCUS_TRUSTED_ISSUER||c.issuer!==process.env.IKANT_FOCUS_CONSENT_ISSUER||
     r.issuer!==process.env.IKANT_FOCUS_RELEASE_ISSUER||r.scope!=='focus:decision'||r.revision!=='CANARY_APPROVED_BY_EXTERNAL_OWNER'||
-    r.source_head!==sourceHead||!HEX.test(r.benefit_evidence_sha256))return deny('ISSUER_OR_RELEASE_SCOPE');
+    !(/^[a-f0-9]{40}$/.test(sourceHead??''))||r.source_head!==sourceHead||!HEX.test(r.benefit_evidence_sha256))return deny('ISSUER_OR_RELEASE_SCOPE');
  if(![p.issuer,p.subject,p.principal,p.session,p.claim_id,p.nonce].every(x=>typeof x==='string'&&IDENT.test(x))||
     ![p.state_sha256,p.request_sha256].every(x=>typeof x==='string'&&HEX.test(x))||
     !Number.isSafeInteger(p.state_seq)||p.state_seq<0)return deny('MALFORMED_SCOPE');

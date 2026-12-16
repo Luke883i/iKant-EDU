@@ -58,17 +58,30 @@ export function selectCoreControl({baseline,input,focus=null,measureFocus=null,s
  }
  // CANARY: in addition to signed identity/consent/release, require full-turn
  // hazard barriers. An offline success does not authorize an operator rollout.
+ // RCI/3: the gate hypothesis is not the full executive decision. Admit
+ // only the narrow conflict-only explanation contrast; never suppress another
+ // duty or generalize an exact mention to a compound request. This restricts
+ // the existing authority, and retains the original conflict disclosure.
  if(mode!=='CANARY'||isUnsafe(input,baseline)||!focus?.ticket||!focus?.consent||!focus?.release||
-   study.counterfactual_gate_mode==='ANSWER'&&baseline.mode!=='VERIFY'||
-   !MODES.has(study.counterfactual_gate_mode)||study.counterfactual_gate_mode===baseline.mode)return baseline;
+   baseline.mode!=='VERIFY'||study.baseline_gate_mode!=='VERIFY'||study.counterfactual_gate_mode!=='ANSWER'||
+   input.intent.kind!=='EXPLAIN'||input.intent.subject_scope!=='GENERAL'||
+   baseline.integration.needs.length!==1||baseline.integration.needs[0]!=='CONFLICT_RESOLUTION')return baseline;
+ const claim=input.state.claims?.[focus.claimId];
+ if(!claim||typeof claim.statement!=='string'||!claim.statement||
+   !['Explain '+claim.statement,'Spiega '+claim.statement].includes(input.intent.original))return baseline;
+ if(!selfLens||selfLens.focus?.status!=='LOCAL_EXACT_MATCH_NOT_AUTHORIZED'||
+   selfLens.focus.claim_id!==focus.claimId||!selfLens.focus.local_binding||
+   study.scope!==selfLens.scope||study.state_sha256!==selfLens.state_sha256||
+   study.focus?.local_binding!==selfLens.focus.local_binding||study.focus?.claim_id!==focus.claimId||
+   !/^[a-f0-9]{64}$/.test(authorizationStateSha256??'')||authorizationStateSeq!==input.state.seq)return baseline;
  const [principal,session]=String(input.state.scope??'').split(':');
  if(!principal||!session||principal!==focus.principal||session!==focus.session)return baseline;
  let permitted;
  try{permitted=inspectFocusAuthorization({ticket:focus.ticket,consent:focus.consent,release:focus.release,
    principal,session,subject:focus.subject,claimId:focus.claimId,
    audience:focus.audience,requestSha256:sha256(input.intent.original),
-   stateSha256:authorizationStateSha256??study.state_sha256,
-   stateSeq:authorizationStateSeq??input.state.seq,now:now??input.now,revocations,reservation,sourceHead});}
+   stateSha256:authorizationStateSha256,
+   stateSeq:authorizationStateSeq,now:now??input.now,revocations,reservation,sourceHead});}
  catch{return baseline;}
  if(!permitted.allowed)return baseline;
  canarySelections++;

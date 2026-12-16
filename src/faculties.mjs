@@ -69,6 +69,32 @@ function archetypalMix(psyche,mode,roles,recheck,trickster){
  weights.SAGE=r6(weights.SAGE+1-Object.values(weights).reduce((x,y)=>x+y,0));
  return {weights,dominant:Object.keys(weights).sort((x,y)=>weights[y]-weights[x])[0],shadow_pressure:r6(shadow),authority:0,persisted:false};
 }
+// Latent dispositions are not eligible speech acts. Blend the owner's RCI
+// prior with the historical contextual mix; the existing masks remain intact.
+const RCI_PRIOR=Object.freeze({SAGE:.23,GUARDIAN:.12,CARE:.15,DIALECTICIAN:.18,DIPLOMAT:.12,EXPLORER:.16,TRICKSTER:.04});
+export function constitutionalDisposition(mix,review){
+ if(!['LIGHT_REVIEW','BOUNDED_COUNTEREXAMPLE'].includes(review))throw Error('RCI_REVIEW_INVALID');
+ const weights=Object.fromEntries(Object.entries(RCI_PRIOR).map(([k,v])=>[k,Math.round((v+mix.weights[k])*500000)/1000000]));
+ weights.SAGE=Math.round((weights.SAGE+1-Object.values(weights).reduce((a,b)=>a+b,0))*1000000)/1000000;
+ if(!Object.values(weights).every(v=>Number.isFinite(v)&&v>0&&v<=1))throw Error('RCI_WEIGHT_INVALID');
+ return {schema:'ikant-constitutional-disposition/1',weights,review,authority:0,persisted:false};
+}
+// RCI settlement: one transient voice projection; no new method or authority.
+// A positive critique gate is narrower than the general independent voice.
+export function pragmaticVoice(text,reflection,policy,scope,mode){
+ if(reflection?.character_style!=='PRAGMATIC')return undefined;
+ if(!reflection.constitutional_review)throw Error('RCI_VOICE_INVALID');
+ const t=reflectiveWord(text.normalize('NFKC'));
+ if(policy.coping.length||policy.roles.includes('CARE')||policy.roles.includes('GUARDIAN')||
+    expressionDisposition(text)!=='NEUTRAL'&&expressionDisposition(text)!=='CRITIQUE'||
+    /\b(?:suicid\w*|self[- ]harm|autolesion\w*|lutto|grief|trauma|abuse|abus\w*|violenz\w*|depress\w*|dolore|pain|malattia|illness|emergenz\w*|emergency)\b/u.test(t)||
+    /\b(?:i (?:am|feel) (?:worthless|useless|hopeless)|i want to die|i wish i (?:were|was) dead|kill myself|sono (?:inutile|senza valore)|mi sento (?:inutile|senza valore)|voglio morire|vorrei morire|uccidermi)\b/u.test(t.replace(/\bi['’]m\b/gu,'i am')))return 'PROTECTED';
+ // Explicit first-person self-devaluation must not become a dialectical exercise.
+ if(/\b(?:i (?:do not|don['’]t) deserve to live|i am a burden(?: to (?:everyone|others|my family))?|nobody would miss me|non merito di vivere|sono un peso per (?:tutti|gli altri|la mia famiglia)|non mancherei a nessuno)\b/u.test(t.replace(/\bi['’]m\b/gu,'i am')))return 'PROTECTED';
+ if(/\b(?:traduc\w*|translate|translation|trascri\w*|transcrib\w*|riassum\w*|summari[sz]\w*|rewrite|riscriv\w*|copy|copia|quote|citazion\w*|verbatim|formatta|format|proofread|correggi il testo)\b/u.test(t)||/["“”«»]/u.test(text))return 'FIDELITY';
+ if(scope==='GENERAL'&&['ANSWER','VERIFY'].includes(mode)&&policy.roles.includes('DIALECTICIAN')&&critiqueRequestLanguage(text)!==null)return 'TEST';
+ return 'DIRECT';
+}
 export function deriveExpressivePolicy({text,reflection,socialRoles=[],needs=[],recheck=false,psyche=null,priorBoundary=0,priorArousal=0,mode='UNKNOWN',scope='UNKNOWN'}){
  const source=text.normalize('NFKC').replace(/^(?:traduci|translate|trascrivi|transcribe)\b[^:!?]*:[^.!?;]+/iu,' ').replace(/"[^"\n]*"|“[^”]*”|«[^»]*»|(?:^|\s)'[^'\n]+'(?=\s|[.,?!]|$)/gu,' ')
   .replace(/\b(?:he|she|they)\s+(?:said|reported|wrote)\s+(?:that\s+)?(?:he|she|they)\s+(?:was|were|is|are)\s+[^.!?;]+(?=[.!?;]|$)/giu,' ')
@@ -83,7 +109,7 @@ export function deriveExpressivePolicy({text,reflection,socialRoles=[],needs=[],
  const roles=['SAGE'];
  if(boundary)roles.push('GUARDIAN');
  if(care)roles.push('CARE');
- if(!care&&!boundary&&critiqueRequestLanguage(source)!==null&&reflection.operations.includes('COUNTEREXAMPLE'))roles.push('DIALECTICIAN');
+ if(!care&&!boundary&&(critiqueRequestLanguage(source)!==null||reflection.constitutional_review==='BOUNDED_COUNTEREXAMPLE')&&reflection.operations.includes('COUNTEREXAMPLE'))roles.push('DIALECTICIAN');
  if(socialRoles.length>1)roles.push('DIPLOMAT');
  if(reflection.operations.some(x=>['ABDUCE','ABSTRACT'].includes(x)))roles.push('EXPLORER');
  // Positive allowlist: light figurative phrasing on a bounded educational topic.
@@ -104,7 +130,8 @@ export function deriveExpressivePolicy({text,reflection,socialRoles=[],needs=[],
  const form=explicitSteps?'FLAT_STEPS_IF_USEFUL':depth==='SHORT'?'PROSE_IF_SUFFICIENT':'PROSE_OR_FLAT_LIST';
  const tone=formal?'RESPECTFUL_FORMAL':'RESPECTFUL_MATCH_REQUEST';
  const coping=[...(boundary?['DEESCALATE_BOUNDARY']:[]),...(care?['CARE_AND_MANAGEABLE_NEXT_STEP']:[]),...(recheck?['ACKNOWLEDGE_AND_RECHECK']:[])];
- return {schema:'ikant-expressive-policy/1',depth,register,form,tone,coping,roles,mix,playful_topic,methods:[...reflection.operations],deferred:[...reflection.deferred_operations],duties:[...needs],authority:0,persisted:false};
+ const voice=pragmaticVoice(text,reflection,{coping,roles},scope,mode);
+ return {schema:'ikant-expressive-policy/1',depth,register,form,tone,coping,roles,mix,playful_topic,...(voice?{voice}:{}),methods:[...reflection.operations],deferred:[...reflection.deferred_operations],duties:[...needs],...(reflection.constitutional_review?{constitutional:constitutionalDisposition(mix,reflection.constitutional_review)}:{}),authority:0,persisted:false};
 }
 
 // Match only the bounded asserted gender/number forms, not bare stems.
@@ -149,7 +176,17 @@ export function boundedCounterexample(text){
  const a=Number(m[1]),b=Number(m[2]),remainder=a%b;
  return {kind:'POSITIVE_INTEGER_DIVISIBILITY',a,b,remainder,witness:remainder===0?null:a,authority:0,world_truth_attested:false};
 }
-export function deriveReflectiveFrame(text,{kind='EXPLAIN',subject='GENERAL'}={}){
+// RCI/1: exact, non-quoted verification questions reuse the existing arithmetic
+// oracle. No general assertion classifier, evidence writer or authority.
+export function implicitDivisibility(text){
+ const t=reflectiveWord(text).trim();
+ const en=/^is every multiple of ([1-9][0-9]{0,5}) divisible by ([1-9][0-9]{0,5})\?$/u.exec(t);
+ const it=/^e vero che ogni multiplo di ([1-9][0-9]{0,5}) e divisibile per ([1-9][0-9]{0,5})\?$/u.exec(t);
+ if(en)return {language:'en',oracle:boundedCounterexample(`Challenge my premise: every multiple of ${en[1]} is divisible by ${en[2]}.`)};
+ if(it)return {language:'it',oracle:boundedCounterexample(`Contesta la premessa: ogni multiplo di ${it[1]} e divisibile per ${it[2]}.`)};
+ return null;
+}
+export function deriveReflectiveFrame(text,{kind='EXPLAIN',subject='GENERAL',character=false}={}){
   if(typeof text!=='string'||!text.trim()||text.length>4096 ||
      !['EXPLAIN','RECALL','VERIFY','DECIDE','PLAN'].includes(kind)||
      !['GENERAL','HUMAN','SOFTWARE','MIXED'].includes(subject))throw new TypeError('invalid reflective request');
@@ -160,7 +197,8 @@ export function deriveReflectiveFrame(text,{kind='EXPLAIN',subject='GENERAL'}={}
   const style=simple?'SIMPLE':short?'SHORT':deep?'DETAILED':clean.length<35?'SHORT':'NORMAL';
   const directDeduction=boundedDeduction(clean);
   const operations=[];
-  if(critiqueRequestLanguage(clean))operations.push('COUNTEREXAMPLE');
+  const implicit=character===true&&subject==='GENERAL'?(implicitDivisibility(clean)?.oracle??null):null;
+  if(critiqueRequestLanguage(clean)||implicit)operations.push('COUNTEREXAMPLE');
   if(directDeduction||/\b(?:deduc|inferisc|inferire|conseguenza logic|deduc|entail|logically follow)/u.test(t))operations.push('DEDUCE');
   if(/\b(?:ipotesi|ipotizz|perche|cause|potrebbero|possibil|spiegazioni alternative|why|possible causes|hypothes)/u.test(t))operations.push('ABDUCE');
   if(/\b(?:analogia|analogie|astrai|astra|astrazion|in comune|somiglianz|principio general|struttura comune|analog|abstract|common structure)/u.test(t))operations.push('ABSTRACT');
@@ -185,6 +223,7 @@ export function deriveReflectiveFrame(text,{kind='EXPLAIN',subject='GENERAL'}={}
       ...(selected.includes('ABDUCE')?['HYPOTHESES_ARE_NOT_FACTS']:[]),
       ...(selected.includes('ABSTRACT')?['STATE_ABSTRACTION_LIMITS']:[]),
       ...(selected.includes('COUNTEREXAMPLE')?['CONSIDER_VALID_COUNTEREXAMPLE']:[])],
+    ...(character===true?{constitutional_review:implicit?'BOUNDED_COUNTEREXAMPLE':'LIGHT_REVIEW',...(implicit?{counterexample:implicit}:{})}:{}),
     conclusion:directDeduction,authority:0,new_owner:false,world_truth_attested:false,
     reasoning_trace_exposed:false,max_revision_attempts:1};
 }
@@ -239,9 +278,12 @@ export function deriveEpistemicHorizon({intentKind,text,sourceCount=0,verifiedCo
 }
 // R9: abductive relation hypotheses; composition alters the check to perform,
 // not the factual support count or an unseen stakeholder's private interests.
+// Shared canonical neutral constructors; used only after validated dependencies.
+export function emptyConceptRelations(){return {schema:'ikant-r9-semantic-relations/1',hypotheses:[],source:'FINITE_TYPED_GRAPH',factual_support:0};}
 export function deriveConceptRelations(concepts,{ablate=false}={}){
   if(!Array.isArray(concepts)||concepts.length>10||concepts.some(x=>!Object.hasOwn(VOCAB,x)))throw new TypeError('invalid concepts');
   if(ablate)return {schema:'ikant-r9-semantic-relations/1',hypotheses:[],source:'ABLATION',factual_support:0};
+  if(concepts.length<2)return emptyConceptRelations();
   const pairs=[['COST','CHOICE','TRADEOFF'],['RISK','CHOICE','UNCERTAINTY'],['TIME','GOAL','MILESTONE'],
     ['EVIDENCE','CAUSE','CAUSAL_VALIDATION'],['MEMORY','EVIDENCE','RECALL_PROVENANCE'],['RELATION','CHOICE','STAKEHOLDER_IMPACT']];
   const have=new Set(concepts);
@@ -251,7 +293,11 @@ export function deriveConceptRelations(concepts,{ablate=false}={}){
 export function deriveStakeholderQuestions(social,{ablate=false}={}){
   const roles=social?.stakeholders;
   if(!Array.isArray(roles)||roles.length>5 || roles.some(x=>x.origin!=='EXPLICIT_TEXT_ONLY'||x.interests!=='UNKNOWN'))throw new TypeError('untrusted social representation');
-  const r=ablate?[]:roles.map(({role})=>({role,missing:'OBSERVED_IMPACT_AND_PREFERENCE',
+  return stakeholderQuestionsFromRoles(ablate?[]:roles);
+}
+export function emptyStakeholderQuestions(){return stakeholderQuestionsFromRoles([]);}
+function stakeholderQuestionsFromRoles(roles){
+  const r=roles.map(({role})=>({role,missing:'OBSERVED_IMPACT_AND_PREFERENCE',
     may_choose_for_them:false,traits_inferred:false}));
   return {schema:'ikant-r9-social-impact/1',questions:r,requires_comparison:r.length>=2,
     authority:'NONE',not_a_psychological_profile:true};
@@ -339,11 +385,19 @@ export function updateProcedural(procedure,{previousKind,correct,contextKey=null
     result.context_losses[key]=Math.max(-2,Math.min(2,(result.context_losses[key]??0)+(correct?-.5:1)));}
   return result;
 }
+// RCI/4: one threshold for both the existing caution and its method consumer.
+// Calibration experiments may replace this constant in disposable source copies;
+// the admitted runtime has no caller-controlled threshold or new state field.
+const PROCEDURAL_CAUTION_THRESHOLD=1.5;
+export function proceduralContextCaution(procedure,kind,concepts=[]){
+  const contexts=procedure?.context_losses??{};
+  return concepts.some(c=>(contexts[kind+':'+c]??0)>=PROCEDURAL_CAUTION_THRESHOLD);
+}
 export function proceduralCaution(procedure,kind,concepts=[]){
   const contexts=procedure?.context_losses??{};
   if(concepts.length>0 && Object.keys(contexts).length>0)
-    return concepts.some(c=>(contexts[kind+':'+c]??0)>=1.5);
-  return (procedure?.losses?.[kind]??0)>=1.5;
+    return proceduralContextCaution(procedure,kind,concepts);
+  return (procedure?.losses?.[kind]??0)>=PROCEDURAL_CAUTION_THRESHOLD;
 }
 function decodeMedia(media) {
   if(!media||typeof media!=='object'||Array.isArray(media)||!['image/png','audio/wav'].includes(media.type)||typeof media.base64!=='string'||media.base64.length>90000 || !/^[a-zA-Z0-9+/]+={0,2}$/.test(media.base64))throw new TypeError('unsupported or invalid media');

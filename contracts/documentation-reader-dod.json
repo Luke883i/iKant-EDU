@@ -549,7 +549,7 @@
     "bindings": {
       "README.md": "23ae190c659c0bfd8c99a80d306804092db69097",
       "AGENTS.md": "4ba2bba1a0a2ac9511c8c9e9d8f71d91a337a5b6",
-      "docs/COGNITIVE_RESPONSIBILITIES.md": "51115c78c8e83577292a1da9460ba98403ac9b41",
+      "docs/COGNITIVE_RESPONSIBILITIES.md": "cf5fd96bec047ddcf65dd66b284967280ba5252e",
       "docs/MCP_FIRST_DEVELOPER.md": "adb037cd4e3b79351ac492e14ec8c72dc914b9cf",
       "contracts/adaptive-convergence-qualification.json": "65f536717305a8746cc56e3d4c465fc92badf890",
       "contracts/adaptive-local-adoption.json": "247f2fad4669baea73b9c674bb892bf5792f8671",
@@ -567,7 +567,7 @@
       "project/PROMPT.md": "83feb478b13ad7c49c4870fb194463881da341c6",
       "scripts/adaptive-local-adoption.mjs": "88d832b21ce2c4adcf5d6c7ff3f2b51b6fc9228c",
       "scripts/adaptive-recurrent-learning.mjs": "a2e23475f61417b242eb7511343510a236ba3127",
-      "src/core.mjs": "6afe27f9b59b00809be6e3d95ec4ae90c048d72a",
+      "src/core.mjs": "2cb733759f61fb880a25585add5652ff8e54701a",
       "test/adaptive-local-adoption.test.mjs": "3586468b4cf2b148bc2d62e9774349f3aff2ff78",
       "test/adaptive-recurrent-learning.test.mjs": "562c074d3fa6cd53961263873b9f509fd4be81e8",
       "test/cognitive-foundations.test.mjs": "076a0322d490fa8459542e4f20c0348c06ca3d94",

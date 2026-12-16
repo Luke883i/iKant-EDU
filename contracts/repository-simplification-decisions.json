@@ -3646,6 +3646,202 @@
           }
         }
       ]
+    },
+    {
+      "schema": "ikant-source-successor/1",
+      "source_base_sha": "c1f4e94029ebc2494ee568fbc6d8c11205f993cf",
+      "source_base_tree": "71fac828262d93a4b79261d460b5614c4ff359dc",
+      "authority": 0,
+      "external_release": "BLOCKED_EXTERNAL",
+      "files": [
+        {
+          "path": "archive/research/rci/README.md",
+          "before": null,
+          "after": {
+            "mode": "100644",
+            "sha": "c02c72044841222b2a2f13e9f21c3c2e70aa1c29"
+          }
+        },
+        {
+          "path": "archive/research/rci/evidence.json",
+          "before": null,
+          "after": {
+            "mode": "100644",
+            "sha": "d257123e146bee4699ff6fab1fece3514a4f6c45"
+          }
+        },
+        {
+          "path": "archive/research/rci/lab/cases.mjs",
+          "before": null,
+          "after": {
+            "mode": "100644",
+            "sha": "488507a7ccc3ed19b1a1ebc839e580be97edbde3"
+          }
+        },
+        {
+          "path": "archive/research/rci/lab/native.mjs",
+          "before": null,
+          "after": {
+            "mode": "100644",
+            "sha": "3731c1dd1639c16c79dfa99c77c053bec8c3d321"
+          }
+        },
+        {
+          "path": "archive/research/rci/lab/semantic.mjs",
+          "before": null,
+          "after": {
+            "mode": "100644",
+            "sha": "fe0947f0b50d35c03bed78c0ffbffbde1caf78be"
+          }
+        },
+        {
+          "path": "contracts/documentation-reader-dod.json",
+          "before": {
+            "mode": "100644",
+            "sha": "06c0e170185bc12578074545501c4707ccd5b471"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "1fd05abdb374a62fb6b40516d4880dcdab57c4d4"
+          }
+        },
+        {
+          "path": "docs/COGNITIVE_RESPONSIBILITIES.md",
+          "before": {
+            "mode": "100644",
+            "sha": "51115c78c8e83577292a1da9460ba98403ac9b41"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "cf5fd96bec047ddcf65dd66b284967280ba5252e"
+          }
+        },
+        {
+          "path": "src/cognitive-backlog.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "b62063a5b68532ea0125b78f78c2b78d90164d88"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "b1c5be78683532ad9f6f20d9e83faed6ecbaf54b"
+          }
+        },
+        {
+          "path": "src/core.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "6afe27f9b59b00809be6e3d95ec4ae90c048d72a"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "2cb733759f61fb880a25585add5652ff8e54701a"
+          }
+        },
+        {
+          "path": "src/decision-control-admission.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "74e09913f838a8adf5d627a16e02d6ef4119f719"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "514fb861c13713b388984324d0a7c0a13c9b3246"
+          }
+        },
+        {
+          "path": "src/faculties.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "065ce3977371c8990a3c544ba12b8e6cc9f565bb"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "1d05c2f1c7591a652cd561d62077595b2696157a"
+          }
+        },
+        {
+          "path": "src/focus-trust-policy.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "613df8beee52d3a7180b938b0ac705721dc29f97"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "43269da921152842fec8ed8fe799314d75e98054"
+          }
+        },
+        {
+          "path": "src/openai-responses.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "78db9614df3c1b82fe50f085122dbc27648a211e"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "8bcaf0a6f7a96d095a43c96f9d77777eeac96af8"
+          }
+        },
+        {
+          "path": "src/session-bootstrap.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "47b1a36be20aa25fc92e50d13789a2ba1034fb9d"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "9945ec01e069475e80cac73fe5f61f76881fdd1b"
+          }
+        },
+        {
+          "path": "test/rci-canary-fixture.mjs",
+          "before": null,
+          "after": {
+            "mode": "100644",
+            "sha": "333281efed2ece86e119ef2c7f1e8ddd52227d84"
+          }
+        },
+        {
+          "path": "test/rci-canary.test.mjs",
+          "before": null,
+          "after": {
+            "mode": "100644",
+            "sha": "88071fdef1ad5633cc41c6db624c01a42071241a"
+          }
+        },
+        {
+          "path": "test/rci-character.test.mjs",
+          "before": null,
+          "after": {
+            "mode": "100644",
+            "sha": "8e80da190927c9789589d085deb7aa82bb1fe222"
+          }
+        },
+        {
+          "path": "test/rci-necessity.test.mjs",
+          "before": null,
+          "after": {
+            "mode": "100644",
+            "sha": "e4078598b3bbb942a58195ba0c798225960f9858"
+          }
+        },
+        {
+          "path": "test/rci-plasticity.test.mjs",
+          "before": null,
+          "after": {
+            "mode": "100644",
+            "sha": "c1213f368c7c6d6cc2dbe12ac1a9f6771db47189"
+          }
+        },
+        {
+          "path": "test/rci-pragmatic.test.mjs",
+          "before": null,
+          "after": {
+            "mode": "100644",
+            "sha": "f1b991b73d96dec0e503c881c9911adf6613dcff"
+          }
+        }
+      ]
     }
   ]
 }

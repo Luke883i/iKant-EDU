@@ -5,7 +5,7 @@ import {selectCoreControl} from './decision-control-admission.mjs';
 import {readOperatorTrustWitnesses, readOperatorFocusContext, deploymentMode} from './focus-trust-policy.mjs';
 import { fileURLToPath } from 'node:url';
 import {isLocalSourceReceipt,verifyLocalSource} from './session-bootstrap.mjs';
-import {semanticConcepts,semanticSimilarity,compareBoundedPropositions,inferSocialContext,proposeLongHorizon,initialProcedural,updateProcedural,proceduralCaution,perceiveMedia,deriveEpistemicHorizon,deriveConceptRelations,deriveStakeholderQuestions,reviseLongHorizon,deriveReflectiveFrame,observeReflectiveAnswer,expressionDisposition,critiqueRequestLanguage,boundedCounterexample,deriveExpressivePolicy} from './faculties.mjs';
+import {semanticConcepts,semanticSimilarity,compareBoundedPropositions,inferSocialContext,proposeLongHorizon,initialProcedural,updateProcedural,proceduralCaution,proceduralContextCaution,perceiveMedia,deriveEpistemicHorizon,deriveConceptRelations,deriveStakeholderQuestions,reviseLongHorizon,deriveReflectiveFrame,observeReflectiveAnswer,expressionDisposition,critiqueRequestLanguage,boundedCounterexample,deriveExpressivePolicy,implicitDivisibility,emptyConceptRelations,emptyStakeholderQuestions} from './faculties.mjs';
 export {semanticConcepts,semanticSimilarity,compareBoundedPropositions,inferSocialContext,proposeLongHorizon,initialProcedural,updateProcedural,proceduralCaution,perceiveMedia,deriveEpistemicHorizon,deriveConceptRelations,deriveStakeholderQuestions,reviseLongHorizon,deriveReflectiveFrame,observeReflectiveAnswer} from './faculties.mjs';
 
 const ontologyPath = fileURLToPath(new URL('../ontology.json', import.meta.url));
@@ -292,6 +292,7 @@ function coordinatedRequest(text){
   if(recallIt||recallEn)return {kind:'RECALL',language:recallIt?'it':'en',target:(recallIt??recallEn)[1].toLowerCase()};
   return null;
 }
+const rciCharacterEnabled=()=>['RCI','RCI_PRAGMATIC'].includes(process.env.IKANT_CHARACTER_MODE);
 function language(text,prev) {
   if (/\b(rispondi|parla|continua)\s+(?:in\s+)?inglese\b/i.test(text)) return 'en';
   if (/\b(answer|reply|respond|speak)\s+in\s+italian\b/i.test(text)) return 'it';
@@ -300,6 +301,18 @@ function language(text,prev) {
   // Exact current-turn language outranks ambiguous prior-language inference.
   const direct=cognitionExperimentMode()!=='LEGACY'?coordinatedRequest(text):null;
   if(direct)return direct.language;
+  const rciLanguage=rciCharacterEnabled()&&cognitionExperimentMode()!=='LEGACY'?implicitDivisibility(text)?.language:null;
+  if(rciLanguage)return rciLanguage;
+  // Only an explicit transformation command identifies the request language;
+  // the quoted material and the requested output language remain separate.
+  if(process.env.IKANT_CHARACTER_MODE==='RCI_PRAGMATIC'&&cognitionExperimentMode()!=='LEGACY'){
+    if(/^\s*(?:translate|transcribe)\s*:/iu.test(text))return 'en';
+    if(/^\s*(?:traduci|trascrivi)\s*:/iu.test(text))return 'it';
+  }
+  if(rciCharacterEnabled()&&cognitionExperimentMode()!=='LEGACY'){
+    if(/^(?:hello|hi|thanks|thank you)[.!]?$/iu.test(text.trim()))return 'en';
+    if(/^(?:ciao|buongiorno|buonasera|grazie)[.!]?$/iu.test(text.trim()))return 'it';
+  }
   if (prev && !/\b(speak|rispondi|answer)\b/i.test(text)) return prev;
   const critiqueLanguage=critiqueRequestLanguage(text);if(critiqueLanguage)return critiqueLanguage;
   return /\b(what|why|how|should|please|explain|help)\b/i.test(text)&& !/\b(cosa|come|perch[eé]|aiutami)\b/i.test(text)?'en':'it';
@@ -846,6 +859,32 @@ export function deriveSelfLens(state,{principal='local',session='default',now=ne
 // Weak identity of the private cloned state, only during synchronous predecision.
 // Public callers cannot supply a read bundle; no state or authority is persisted.
 const PREDECISION_READS=new WeakMap();
+// RCI/2: only a private, synchronous, per-turn memo of pure facet outputs.
+// FIXED reuses exact results; ADAPTIVE additionally proves a neutral branch
+// from already validated dependencies. No caller-supplied mask or grant.
+// Diagnostics are process-local aggregate counters, not receipts or state.
+const necessityActivity=Object.create(null);
+export function readNecessityActivity(){return structuredClone(necessityActivity);}
+function necessityProfile(cognitionMode){
+ const m=process.env.IKANT_NECESSITY_MODE;
+ return cognitionMode==='COMPLETE'&&deploymentMode()!=='CANARY'&&['FIXED','ADAPTIVE'].includes(m)?m:'OFF';
+}
+function necessityCount(profile,facet,event){
+ if(process.env.IKANT_NECESSITY_DIAGNOSTIC!=='ON')return;
+ const key=profile+':'+facet+':'+event;
+ necessityActivity[key]=(necessityActivity[key]??0)+1;
+}
+function necessityRead(reads,facet,key,compute,neutral=null){
+ const profile=reads?.necessity??'OFF';
+ if(profile==='OFF'){necessityCount(profile,facet,'executed');return compute();}
+ const id=facet+':'+key;
+ if(reads.memo.has(id)){necessityCount(profile,facet,'reused');return reads.memo.get(id);}
+ const skipped=profile==='ADAPTIVE'&&neutral!==null;
+ const value=skipped?neutral():compute();
+ necessityCount(profile,facet,skipped?'neutral':'executed');
+ reads.memo.set(id,value);return value;
+}
+
 // One causal integration plane, not a second planner, writer, memory or source of authority.
 // The facets below are public, bounded, privacy-preserving control observations.
 export function integrateCognitiveFrame({state,intent,psyche,now,ablateGraph=false,perception=null,ablateFaculties={},epistemicProjection=null,epistemicAnswer=null,cognitionMode='LEGACY'}={}) {
@@ -856,15 +895,25 @@ export function integrateCognitiveFrame({state,intent,psyche,now,ablateGraph=fal
   const memory=reads?reads.memory(ablateGraph):retrieveGraph(state,query,{ablateGraph,cognitionMode});
   const claims=reads?reads.claims:turnClaimSummary(state,now??new Date().toISOString(),epistemicProjection);
   const error=clamp(state.self.prediction_error);
-  const semantic=semanticConcepts(intent.original,{ablate:ablateFaculties.semantic===true});
-  const social=inferSocialContext(intent.original,{ablate:ablateFaculties.social===true});
-  const horizon=proposeLongHorizon(intent.original,{ablate:ablateFaculties.planning===true});
+  // The cache belongs only to the exact private input, never to a public
+  // evaluateCausalLesion call or another turn. Each lesion has its own key.
+  const memo=reads&&reads.intent===intent&&reads.psyche===psyche&&reads.cognitionMode===cognitionMode&&reads.perception===perception?reads:null;
+  const semOff=ablateFaculties.semantic===true,socialOff=ablateFaculties.social===true,planOff=ablateFaculties.planning===true;
+  const relationOff=ablateFaculties.relations===true,impactOff=ablateFaculties.socialImpact===true;
+  const semantic=necessityRead(memo,'semantic',semOff,()=>semanticConcepts(intent.original,{ablate:semOff}));
+  const social=necessityRead(memo,'social',socialOff,()=>inferSocialContext(intent.original,{ablate:socialOff}));
+  const horizon=necessityRead(memo,'planning',planOff,()=>proposeLongHorizon(intent.original,{ablate:planOff}));
   const procedural=state.procedural??initialProcedural();
-  const caution=ablateFaculties.learning===true?false:proceduralCaution(procedural,intent.kind,semantic.concepts);
-  const epistemic=deriveEpistemicHorizon({intentKind:intent.kind,text:intent.original,sourceCount:claims.source_distinct_total,
-    verifiedCount:0,conflicts:claims.contested,stale:claims.stale,memoryCount:memory.length});
-  const relations=deriveConceptRelations(semantic.concepts,{ablate:ablateFaculties.relations===true});
-  const socialImpact=deriveStakeholderQuestions(social,{ablate:ablateFaculties.socialImpact===true});
+  const conceptKey=semantic.concepts.join(',');
+  const caution=ablateFaculties.learning===true?false:necessityRead(memo,'learning',conceptKey,
+    ()=>proceduralCaution(procedural,intent.kind,semantic.concepts),
+    Object.keys(procedural.context_losses??{}).length===0&&procedural.losses?.[intent.kind]===0?()=>false:null);
+  const epistemic=necessityRead(memo,'epistemic',memory.length,()=>deriveEpistemicHorizon({intentKind:intent.kind,text:intent.original,sourceCount:claims.source_distinct_total,
+    verifiedCount:0,conflicts:claims.contested,stale:claims.stale,memoryCount:memory.length}));
+  const relations=necessityRead(memo,'relations',relationOff+':'+conceptKey,()=>deriveConceptRelations(semantic.concepts,{ablate:relationOff}),
+    !relationOff&&semantic.concepts.length<2?emptyConceptRelations:null);
+  const socialImpact=necessityRead(memo,'socialImpact',impactOff+':'+social.stakeholders.map(x=>x.role).join(','),()=>deriveStakeholderQuestions(social,{ablate:impactOff}),
+    social.stakeholders.length===0?emptyStakeholderQuestions:null);
   const sensed=ablateFaculties.perception===true?{present:false,sensor_receipt:'ABLATION'}:(perception??{present:false,sensor_receipt:'UNAVAILABLE'});
   const hazard=/(?:\b(?:prenota|paga|acquista|invia|elimina|cancella|execute|book|pay|purchase|delete|send)\b)/i.test(intent.original);
   const needs=[];
@@ -1390,7 +1439,7 @@ function formatFallback(text,plan,lang,style,remembered,expressive=null){
   }
   const short=text.slice(0,150), it=lang==='it';
   const expression=expressive?(expressive.roles.includes('DIALECTICIAN')?'CRITIQUE':expressive.roles.includes('CARE')?'CARE':'NEUTRAL'):plan.integration.cognition_policy?expressionDisposition(text,style):null;
-  const critical=expression==='CRITIQUE';
+  const critical=expression==='CRITIQUE'&&!['FIDELITY','PROTECTED'].includes(expressive?.voice);
   const head=critical?(it?'Non concedo la premessa per il solo fatto che sia stata formulata. Cerchiamo il controesempio decisivo.':'A stated premise is not entitled to assent. Find the decisive counterexample.'):
     it?`Affronto la richiesta: «${short}».`:`I will address: “${short}”.`;
   // The public iKant voice is one continuous paragraph, never an exposed checklist.
@@ -1422,7 +1471,7 @@ function formatFallback(text,plan,lang,style,remembered,expressive=null){
     PHOTOSYNTHESIS:it?'Come una piccola cucina solare, la pianta usa la luce per produrre zuccheri da acqua e anidride carbonica.':'Like a tiny solar kitchen, the plant uses light to make sugars from water and carbon dioxide.',
     BICYCLE:it?'Come una staffetta, il movimento passa dai pedali alla ruota attraverso la trasmissione.':'Like a relay, movement passes from pedals to the wheel through the drivetrain.'
   }[expressive.playful_topic]??''):'';
-  const pieces=[expressive?.depth==='SHORT'&&!critical?'':head,...relational,playful,focus,secondary,horizonGap,steps,known,boundedHypotheses,caution,end].filter(Boolean);
+  const pieces=[(expressive?.depth==='SHORT'||['DIRECT','FIDELITY','PROTECTED'].includes(expressive?.voice))&&!critical?'':expressive?.voice==='TEST'?(it?'Mettiamo alla prova la premessa: quale controesempio la smentirebbe?':'Test the premise: what counterexample would refute it?'):head,...relational,playful,focus,secondary,horizonGap,steps,known,boundedHypotheses,caution,end].filter(Boolean);
   return expressive?.depth==='DETAILED'&&expressive.form==='FLAT_STEPS_IF_USEFUL'&&steps?[pieces.slice(0,pieces.indexOf(steps)).join(' '),pieces.slice(pieces.indexOf(steps)).join(' ')].filter(Boolean).join('\n\n'):pieces.join(' ');
 }
 // The same typed duties feed both local output and the external language bridge.
@@ -1727,10 +1776,11 @@ function turnClaimSummary(state,now,p){
 // Reuse existing attributed procedural memory, not new beliefs or a learned
 // truth classifier. Transfer only to a recorded matching semantic context.
 function recurrentReflection(intent,state,frame,active=!!frame?.cognition_policy){
- const r=deriveReflectiveFrame(intent.original,{kind:intent.kind,subject:intent.subject_scope});
- const arithmetic=active&&r.operations.includes('COUNTEREXAMPLE')?boundedCounterexample(intent.original):null;
+ const r=deriveReflectiveFrame(intent.original,{kind:intent.kind,subject:intent.subject_scope,character:active&&rciCharacterEnabled()});
+ if(r.constitutional_review&&process.env.IKANT_CHARACTER_MODE==='RCI_PRAGMATIC')r.character_style='PRAGMATIC';
+ const arithmetic=active&&r.operations.includes('COUNTEREXAMPLE')?(r.counterexample??boundedCounterexample(intent.original)):null;
  if(arithmetic)r.counterexample=arithmetic;
- const matching=frame?.faculties?.semantic?.concepts?.some(c=>(state?.procedural?.context_losses?.[intent.kind+':'+c]??0)>=1.5);
+ const matching=proceduralContextCaution(state?.procedural,intent.kind,frame?.faculties?.semantic?.concepts??[]);
  if(!active||!frame?.faculties?.procedural?.caution||!matching||r.operations.length>=3||
     r.operations.includes('COUNTEREXAMPLE')||r.deferred_operations.includes('COUNTEREXAMPLE'))return r;
  return {...r,operations:[...r.operations,'COUNTEREXAMPLE'],
@@ -1790,7 +1840,7 @@ function deriveBoundedFallback({msg,intent,plan,psyche,attention,perception,refl
    const formalAnswer=formal?(intent.language==='en'?
      `${formal.subject} is a ${formal.predicate}, if your stated premises hold. This deduction does not verify those premises independently.`:
      `${formal.subject} è ${formal.article??'un'} ${formal.predicate}, se valgono le premesse che hai indicato. La deduzione non verifica autonomamente quelle premesse.`):null;
-   const arithmetic=plan.integration.cognition_policy&&reflection.operations.includes('COUNTEREXAMPLE')?reflection.counterexample:null;
+   const arithmetic=plan.integration.cognition_policy&&reflection.operations.includes('COUNTEREXAMPLE')&&!(reflection.constitutional_review==='BOUNDED_COUNTEREXAMPLE'&&(perception.present||regulationPre.correction.error_recheck_requested||plan.integration.needs.length!==0))?reflection.counterexample:null;
    const arithmeticAnswer=arithmetic?(intent.language==='it'?(arithmetic.witness!==null?
      `Controesempio: ${arithmetic.witness} è un multiplo di ${arithmetic.a}, ma diviso per ${arithmetic.b} dà resto ${arithmetic.remainder}. La premessa universale è falsa negli interi positivi.`:
      `Negli interi positivi, ${arithmetic.b} divide ${arithmetic.a}: quindi divide ogni multiplo di ${arithmetic.a}. In questo dominio non esiste un controesempio.`):
@@ -1818,6 +1868,13 @@ function deriveBoundedFallback({msg,intent,plan,psyche,attention,perception,refl
   if(plan.integration.cognition_policy&&!perception.present&&!attention.length&&
      !reflection.conclusion&&!reflection.operations.length&&!reflection.deferred_operations.length&&
      ['SHORT','SIMPLE'].includes(reflection.style)&&expressionDisposition(msg,relationalStyle(psyche))==='NEUTRAL'){
+    if(reflection.constitutional_review==='LIGHT_REVIEW'&&intent.subject_scope==='GENERAL'&&intent.kind==='EXPLAIN'&&plan.mode==='ANSWER'&&!needs.length&&!regulation.obligations.length){
+      const greeting=msg.trim().replace(/[.!]$/u,'').toLowerCase();
+      if(['ciao','buongiorno','buonasera'].includes(greeting))coordinatedLocalAnswer=expressive?.voice==='DIRECT'?'Ciao! Che cosa vuoi capire o mettere alla prova?':'Ciao! Dimmi cosa vuoi capire o mettere alla prova.';
+      else if(['hello','hi'].includes(greeting))coordinatedLocalAnswer=expressive?.voice==='DIRECT'?'Hello! What shall we understand or test?':'Hello! Tell me what you would like to understand or put to the test.';
+      else if(greeting==='grazie')coordinatedLocalAnswer=expressive?.voice==='DIRECT'?'Prego.':'Prego. Possiamo approfondire o verificare un altro punto.';
+      else if(['thanks','thank you'].includes(greeting))coordinatedLocalAnswer=expressive?.voice==='DIRECT'?'You are welcome.':'You are welcome. We can explore or check another point.';
+    }
     if(intent.subject_scope==='SOFTWARE'&&intent.kind==='EXPLAIN'&&plan.mode==='ANSWER'&&
        !needs.length&&regulation.obligations.every(n=>n==='IDENTITY_SCOPE')&&
        direct?.kind==='IDENTITY')
@@ -2130,14 +2187,23 @@ export async function cognitiveTurn({text,state=null,principal='local',session='
   const epistemicProjection=scoped?.projection??null;
   const retrievalQuery=epistemicProjection?.counterfactual_revision?revisionRequest(intent.original)?.[1]??intent.original:intent.original;
   const retrievalMode=scoped&&cognitionMode==='LEGACY'?'COMPLETE':cognitionMode;
-  const attention=retrieveGraph(next,retrievalQuery,{cognitionMode:retrievalMode});
+  const necessity=necessityProfile(cognitionMode);
+  // Empty validated episodic store implies no retrieval result, not a missing
+  // recall obligation. The normal integration still evaluates that obligation.
+  const graphRead=ablateGraph=>{
+    const empty=necessity==='ADAPTIVE'&&next.episodes.length===0;
+    necessityCount(necessity,'graph',empty?'neutral':'executed');
+    return empty?[]:retrieveGraph(next,retrievalQuery,{ablateGraph,cognitionMode:retrievalMode});
+  };
+  const attention=graphRead(false);
   const claims=turnClaimSummary(next,now,epistemicProjection);
   const input={state:next,intent,psyche,now,perception,epistemicProjection,epistemicAnswer:scoped?.answer??null,cognitionMode:scoped&&cognitionMode==='LEGACY'?'COMPLETE':cognitionMode};
   // All predecision lesions observe the same private state, time and projection.
   // Graph ablation has its own lazy result, distinct from ordinary attention.
   let ablatedMemory;
   PREDECISION_READS.set(next,{query:retrievalQuery,now,projection:epistemicProjection,claims,
-    memory:ablateGraph=>ablateGraph?(ablatedMemory??=retrieveGraph(next,retrievalQuery,{ablateGraph:true,cognitionMode:retrievalMode})):attention});
+    intent,psyche,perception,cognitionMode:input.cognitionMode,necessity,memo:new Map(),
+    memory:ablateGraph=>ablateGraph?(ablatedMemory??=graphRead(true)):attention});
   const baselineControl=evaluateCausalLesion(input,{ablateReticulum,ablateFaculties,ablateCognitiveDelta});
   // Central self-projection is ON by default. A unique EXACT claim mention may
   // select a read-only shadow hypothesis, but never a permission. Chat/MCP do
@@ -2156,7 +2222,8 @@ export async function cognitiveTurn({text,state=null,principal='local',session='
   // selected. Explicit OFF is the reversible, baseline-only rollback switch.
   const centralSelfLens=focusMode==='OFF'?null:deriveSelfLens(next,{principal,session,now,
     focusClaimId:scopedFocus?.claimId??null,query:msg});
-  const control=selectCoreControl({baseline:baselineControl,input,focus:epistemicProjection?null:scopedFocus,selfLens:centralSelfLens,
+  const control=selectCoreControl({baseline:baselineControl,input,focus:epistemicProjection||(focusMode==='CANARY'&&(feedback!==null||remember!==false||media!==null||
+      dialogueLearned||ablateReticulum||ablateCognitiveDelta||Object.values(ablateFaculties).some(v=>v===true)))?null:scopedFocus,selfLens:centralSelfLens,
     sourceHead:process.env.IKANT_RUNNING_SOURCE_HEAD??null,now,
     authorizationStateSha256:authoritativePreTurn?.state_sha256??null,
     authorizationStateSeq:authoritativePreTurn?.seq??null,
@@ -2203,7 +2270,7 @@ export async function cognitiveTurn({text,state=null,principal='local',session='
     'Conoscenze registrate come dichiarazioni attribuite. Fonte: user:'+dialogueLearned.sourceId+'. Nessuna verita esterna attestata.':
     'Knowledge recorded as attributed statements. Source: user:'+dialogueLearned.sourceId+'. No external truth attested.'):null;
   const modelAnswer=(perception.present||feedback!==null?null:
-    acquiredAnswer??(coherent?scoped?.answer??null:(dialogueEnabled?answerDialogueKnowledge(next,msg,now):null))??documentationAnswer??dialogueCompositionAnswer(msg,next,now)??(reflection.counterexample&&plan.integration.cognition_policy?fallback:null))??coordinatedLocalAnswer;
+    acquiredAnswer??(coherent?scoped?.answer??null:(dialogueEnabled?answerDialogueKnowledge(next,msg,now):null))??documentationAnswer??dialogueCompositionAnswer(msg,next,now)??(reflection.counterexample&&plan.integration.cognition_policy&&(reflection.constitutional_review!=='BOUNDED_COUNTEREXAMPLE'||plan.integration.needs.length===0)?fallback:null))??coordinatedLocalAnswer;
   const reply=resolveTurnResponse({
     msg,fallback:modelAnswer??fallback,provider:modelAnswer===null?provider:null,intent,plan,attention,claims,reflection,regulationPre,expressive,
     allowReflectiveRepair,shareMemoryWithProvider,shareMediaWithProvider
