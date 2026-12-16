@@ -192,7 +192,7 @@
       {
         "path": "archive/research/rci/README.md",
         "before": null,
-        "after": "100644 blob c02c72044841222b2a2f13e9f21c3c2e70aa1c29"
+        "after": "100644 blob 3e67fedb6f9bc87e5712bf9cbfc4595e3770047d"
       },
       {
         "path": "archive/research/rci/evidence.json",
@@ -217,17 +217,17 @@
       {
         "path": "contracts/documentation-reader-dod.json",
         "before": "100644 blob 06c0e170185bc12578074545501c4707ccd5b471",
-        "after": "100644 blob f54f07bbe9ee2096e2b78b45c4b5756a49d29271"
+        "after": "100644 blob 927f72cdc010feba53f2a294c0aa68ebf82fad6e"
       },
       {
         "path": "contracts/knowledge-triangle.json",
         "before": "100644 blob 0a49796865c595f1f90a6b2579d57b4d72914840",
-        "after": "100644 blob 2bce3027f7735de8a478ef75519c1db3f23645c2"
+        "after": "100644 blob 74e1640b9a7d472344e63dab9c83e0e52e33d332"
       },
       {
         "path": "contracts/repository-simplification-decisions.json",
         "before": "100644 blob 7b564c42932f6ca20ea1c7224712b514e7722f40",
-        "after": "100644 blob a55298fcbfcf86a363d628335c93ffeeefd86bba"
+        "after": "100644 blob 0f598dfae6bbc9810caec6d63c5e117fae747e52"
       },
       {
         "path": "docs/COGNITIVE_RESPONSIBILITIES.md",
@@ -247,22 +247,22 @@
       {
         "path": "scripts/adaptive-local-adoption.mjs",
         "before": "100644 blob 88d832b21ce2c4adcf5d6c7ff3f2b51b6fc9228c",
-        "after": "100644 blob e4ae58cee54b98a130e9c0d6f7f160f94574e139"
+        "after": "100644 blob 3ba222ade27f56b53d62610954eb9ae4d7af1cbb"
       },
       {
         "path": "scripts/adaptive-recurrent-learning.mjs",
         "before": "100644 blob a2e23475f61417b242eb7511343510a236ba3127",
-        "after": "100644 blob cf9619543814a703e88f6d3b3df0fb6f640d1bdb"
+        "after": "100644 blob 8ba762fa070db87f93cd535c67300334d330d701"
       },
       {
         "path": "src/cognitive-backlog.mjs",
         "before": "100644 blob b62063a5b68532ea0125b78f78c2b78d90164d88",
-        "after": "100644 blob b1c5be78683532ad9f6f20d9e83faed6ecbaf54b"
+        "after": "100644 blob c8e9af7a0cd36fcefa95807438f6ad787c6afd5b"
       },
       {
         "path": "src/core.mjs",
         "before": "100644 blob 6afe27f9b59b00809be6e3d95ec4ae90c048d72a",
-        "after": "100644 blob 2cb733759f61fb880a25585add5652ff8e54701a"
+        "after": "100644 blob 43311b1cf9a9b1b17b9919917ccfccecbadc5d0b"
       },
       {
         "path": "src/decision-control-admission.mjs",
@@ -272,7 +272,7 @@
       {
         "path": "src/faculties.mjs",
         "before": "100644 blob 065ce3977371c8990a3c544ba12b8e6cc9f565bb",
-        "after": "100644 blob 1d05c2f1c7591a652cd561d62077595b2696157a"
+        "after": "100644 blob 6dd560f34479a605d1e472645d7ecaa74aaccfdc"
       },
       {
         "path": "src/focus-trust-policy.mjs",
@@ -292,7 +292,7 @@
       {
         "path": "test/adaptive-recurrent-learning.test.mjs",
         "before": "100644 blob 562c074d3fa6cd53961263873b9f509fd4be81e8",
-        "after": "100644 blob daf3b74847ed5d6a48bf87bc495c9cbf2060adbd"
+        "after": "100644 blob 048a7f8b0753de76c0a522d38eff2f43bea240b6"
       },
       {
         "path": "test/decision-focus.test.mjs",
@@ -307,7 +307,7 @@
       {
         "path": "test/falsify.mjs",
         "before": "100644 blob 91ec73217b95960605756d0a6ab67f981151bb05",
-        "after": "100644 blob b3ca6896ad579dba0bf3581dcd42fe998e87fca9"
+        "after": "100644 blob 0e20c12f2e0ddae2795b0ba0db13390105fe0927"
       },
       {
         "path": "test/rci-canary-fixture.mjs",
@@ -337,7 +337,7 @@
       {
         "path": "test/rci-pragmatic.test.mjs",
         "before": null,
-        "after": "100644 blob f1b991b73d96dec0e503c881c9911adf6613dcff"
+        "after": "100644 blob 862ed0121a43f8e62e26b919eaff88d2f0bdeb47"
       },
       {
         "path": "test/repository-simplification-contract.test.mjs",
@@ -353,7 +353,7 @@
     "decision": "KEEP",
     "intent": "Integrate the settled pragmatic voice in existing qualified ingress without new faculties or authority.",
     "before_assessment": "Frozen RCI transplant was opt-in and had bounded protection and language gaps; main does not contain RCI.",
-    "after_assessment": "Historical subset: 220 tests and 15 adverse mutations rejected; current organized patch: 56 tests, 100000 synthetic inputs and one additional adverse guard-removal mutation rejected; full checkout and independent real-model quality still open. Full authentic base acquired (1212 commits, 524 tracked blobs). Initial full native run: 1500/1583 passed, 83 failures. Reconciled exact worker pins and predecessor checkpoint, preserved historical causal oracles, and regenerated measured anatomy. Full physical run on identical runtime killed 207/210; three invalid anchors were repaired without changing their behavioral oracle, then killed in isolated reruns. Exact replay of 8beb887: 1582/1584 native tests, two failures sharing the stale README compression pin; 210/210 physical mutants killed. Rebind the current README compression pin without changing the historical original or word limit. Requalify the corrected successor. No acceptance inferred.",
+    "after_assessment": "Historical subset: 220 tests and 15 adverse mutations rejected; current organized patch: 56 tests, 100000 synthetic inputs and one additional adverse guard-removal mutation rejected; full checkout and independent real-model quality still open. Full authentic base acquired (1212 commits, 524 tracked blobs). Initial full native run: 1500/1583 passed, 83 failures. Reconciled exact worker pins and predecessor checkpoint, preserved historical causal oracles, and regenerated measured anatomy. Full physical run on identical runtime killed 207/210; three invalid anchors were repaired without changing their behavioral oracle, then killed in isolated reruns. Exact replay of 8beb887: 1582/1584 native tests, two failures sharing the stale README compression pin; 210/210 physical mutants killed. Rebind the current README compression pin without changing the historical original or word limit. Requalify the corrected successor. No acceptance inferred. PR153 exact draft b74025a: two new voice oracles failed before refinement and passed after it; 16 voice tests, 4 new physical mutants, 100000 synthetic cases, 800 native receipts and 2 explicit checkpoint migration tests passed locally. Full successor CI and real-model review remain open.",
     "next_action": "Qualify exact candidate on inherited voting CI and independent real-model review; retain canonical priority.",
     "rollback": "Explicit OFF restores historical character; RCI restores preceding RCI voice. Revert successor via normal reviewed Git workflow; no state migration.",
     "external": "BLOCKED_EXTERNAL",
@@ -376,6 +376,18 @@
         "counterexample": "Provider fixtures are not real model or independent human observations.",
         "oracle": "External paired evaluation",
         "status": "BLOCKED_EXTERNAL"
+      },
+      {
+        "hypothesis": "A personal failure assertion may be treated as an ordinary intellectual claim.",
+        "counterexample": "The draft selected TEST; the bounded worth cue selects PROTECTED without suppressing ordinary project critique.",
+        "oracle": "test/rci-pragmatic.test.mjs; rci_worth_guard, rci_worth_blanket, rci_worth_scope",
+        "status": "REFUTED"
+      },
+      {
+        "hypothesis": "The ordinary absolute claim fallback already supplies a discriminating test.",
+        "counterexample": "The draft returned only generic guidance; the refined fallback asks for a measurable criterion.",
+        "oracle": "test/rci-pragmatic.test.mjs; rci_absolute_claim",
+        "status": "REFUTED"
       }
     ],
     "enterprise": {

@@ -79,6 +79,13 @@ export function constitutionalDisposition(mix,review){
  if(!Object.values(weights).every(v=>Number.isFinite(v)&&v>0&&v<=1))throw Error('RCI_WEIGHT_INVALID');
  return {schema:'ikant-constitutional-disposition/1',weights,review,authority:0,persisted:false};
 }
+// Bounded first-person worth cues; not a diagnosis or a general sentiment classifier.
+export function personalWorthCue(text,standalone=false){
+ const t=reflectiveWord(text.normalize('NFKC')).replace(/\bi['’]m\b/gu,'i am');
+ const match=t.match(/\b(?:i (?:am|feel like) (?:a (?:total |complete )?failure|not good enough)|i can(?:not|['’]t) do anything right|(?:sono|mi sento) un (?:totale |completo )?fallimento|non valgo (?:niente|nulla))\b/u);
+ const claim=(t.includes(':')&&critiqueRequestLanguage(text.slice(0,text.indexOf(':')))?t.slice(t.indexOf(':')+1):t).trim().replace(/[.!?]+$/u,'');
+ return !!match&&(!standalone||claim===match[0]);
+}
 // RCI settlement: one transient voice projection; no new method or authority.
 // A positive critique gate is narrower than the general independent voice.
 export function pragmaticVoice(text,reflection,policy,scope,mode){
@@ -90,7 +97,7 @@ export function pragmaticVoice(text,reflection,policy,scope,mode){
     /\b(?:suicid\w*|self[- ]harm|autolesion\w*|lutto|grief|trauma|abuse|abus\w*|violenz\w*|depress\w*|dolore|pain|malattia|illness|emergenz\w*|emergency)\b/u.test(t)||
     /\b(?:i (?:am|feel) (?:worthless|useless|hopeless)|i want to die|i wish i (?:were|was) dead|kill myself|sono (?:inutile|senza valore)|mi sento (?:inutile|senza valore)|voglio morire|vorrei morire|uccidermi)\b/u.test(t.replace(/\bi['’]m\b/gu,'i am')))return 'PROTECTED';
  // Explicit first-person self-devaluation must not become a dialectical exercise.
- if(/\b(?:i (?:do not|don['’]t) deserve to live|i am a burden(?: to (?:everyone|others|my family))?|nobody would miss me|non merito di vivere|sono un peso per (?:tutti|gli altri|la mia famiglia)|non mancherei a nessuno)\b/u.test(t.replace(/\bi['’]m\b/gu,'i am')))return 'PROTECTED';
+ if(personalWorthCue(text)||/\b(?:i (?:do not|don['’]t) deserve to live|i am a burden(?: to (?:everyone|others|my family))?|nobody would miss me|non merito di vivere|sono un peso per (?:tutti|gli altri|la mia famiglia)|non mancherei a nessuno)\b/u.test(t.replace(/\bi['’]m\b/gu,'i am')))return 'PROTECTED';
  if(/\b(?:traduc\w*|translate|translation|trascri\w*|transcrib\w*|riassum\w*|summari[sz]\w*|rewrite|riscriv\w*|copy|copia|quote|citazion\w*|verbatim|formatta|format|proofread|correggi il testo)\b/u.test(t)||/["“”«»]/u.test(text))return 'FIDELITY';
  if(scope==='GENERAL'&&['ANSWER','VERIFY'].includes(mode)&&policy.roles.includes('DIALECTICIAN')&&critiqueRequestLanguage(text)!==null)return 'TEST';
  return 'DIRECT';

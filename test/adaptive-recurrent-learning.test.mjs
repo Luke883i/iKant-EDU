@@ -949,3 +949,6 @@ test('FIELD OneShell migration preserves the actual post-PR150 checkpoint',()=>a
 
 // RCI successor: actual previous main checkpoint; explicit migration only.
 test('RCI source migration preserves the actual post-PR152 checkpoint',()=>assertPinnedMethodMigration('c1f4e94029ebc2494ee568fbc6d8c11205f993cf','346d7c8f6e804d5434a1b9f6b2865367f50282fc42a6ac6e5dfbfaf56d970f5a','88d832b21ce2c4adcf5d6c7ff3f2b51b6fc9228c'));
+
+// PR153 voice refinement: explicit migration of the previously qualified draft epoch.
+test('RCI voice refinement preserves the actual PR153 predecessor checkpoint',()=>assertPinnedMethodMigration('b74025aed034a725cdb06d46f2a3cb77973f6a23','3bc7a31902875ff18ab20ff22a567afcdf94343b2bb4c015f385778d34f6973f','e4ae58cee54b98a130e9c0d6f7f160f94574e139'));

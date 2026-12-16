@@ -20,6 +20,10 @@ Non-authoritative, no runtime dependency. The full cumulative originals remain i
 
 Six explicit self-devaluation phrases in Italian and English are protected; two ordinary critique controls remain TEST. Removing the additional guard fails the new native oracle; a comment-only control passes. The finite lexical guard is not a general vulnerability detector. 56 focused tests and 100,000 synthetic inputs were replayed on the organized patch.
 
+## PR153 audit refinement
+
+The frozen draft b74025a failed two new behavioral oracles: first-person failure claims selected TEST, and a bare claim of project perfection produced only a generic guide. A bounded worth cue now selects PROTECTED; only standalone cues receive a concrete-event question. A bounded affirmative absolute claim about an artifact receives a measurable falsification question, not an asserted fact. Translation, negation, mixed crisis text and ordinary project critique are negative controls. The 16 voice tests, four new physical mutants, 100,000 synthetic cases, 800 native receipts and two explicit checkpoint migration tests passed locally. No claim of general language coverage or independent real-model quality. Historical failures and external gates remain open.
+
 ## Gate
 
 SOURCE AND TARGET_RUNTIME AND EXTERNAL remain separate. E2:H2-H6, F05-F06, E01-E14 and K1.REVIEW remain open. No authority, release or production activation follows from this archive.

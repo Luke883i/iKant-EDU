@@ -24,6 +24,10 @@ function verifiedHistoricalVscSources(){
  }catch{return null;}
 }
 const mutations=[
+ ['rci_worth_guard','src/faculties.mjs','if(personalWorthCue(text)||','if(false||','VOICE audit: personal worth'],
+ ['rci_worth_blanket','src/faculties.mjs','if(personalWorthCue(text)||','if(true||','VOICE audit: personal worth'],
+ ['rci_worth_scope','src/core.mjs','personalWorthCue(text,true);','personalWorthCue(text);','VOICE audit: personal worth'],
+ ['rci_absolute_claim','src/core.mjs',"const absoluteClaim=expressive?.voice==='DIRECT'", "const absoluteClaim=false&&expressive?.voice==='DIRECT'",'VOICE audit: bounded ordinary'],
  // Positive/negative oracles for every ontology Gold. Mutations are not just constant masks.
  ['g_edu1','src/core.mjs','first_message_is_turn:true,turn:next.turns','first_message_is_turn:false,turn:next.turns','GOLD g_edu:'],
  ['g_edu2','src/core.mjs',"mode:'EDU',first_message_is_turn:true","mode:'LEGACY',first_message_is_turn:true",'GOLD g_edu:'],
@@ -253,7 +257,7 @@ const temp=mkdtempSync(join(tmpdir(),'ikant-physical-mutants-'));
 const oracleNames=[...readFileSync(join(root,tests),'utf8').matchAll(/^\s*test\('([^'\n]+)'/gm)].map(x=>x[1]);
 let results=[];try{
   for(const [id,path,before,after,oracle] of mutations.slice(Number(process.env.MUTANT_START??0),process.env.MUTANT_END?Number(process.env.MUTANT_END):undefined)){
-    const selectedTest=id.startsWith('constitutional_')?'test/constitutional-integrity.test.mjs':
+    const selectedTest=id.startsWith('rci_')?'test/rci-pragmatic.test.mjs':id.startsWith('constitutional_')?'test/constitutional-integrity.test.mjs':
       id==='sqlite_no_ephemeral_promotion'?'test/m1-parity.test.mjs':
       id.startsWith('edu_host_')?'test/session-host-language.test.mjs':
       id.startsWith('v6_')?'test/v6-provider.test.mjs':

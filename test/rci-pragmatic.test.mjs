@@ -45,3 +45,23 @@ test('VOICE held-out self-devaluation is protected without suppressing ordinary 
  }
  for(const t of ['Challenge this claim: the budget is sufficient.','Contesta questa premessa: il costo è corretto.'])assert.equal(policy(t).p.voice,'TEST',t);
 });
+
+// PR153 audit holdout: distinguish personal worth from a fallible project.
+test('VOICE audit: personal worth is protected; failure of a project remains debatable',async()=>{
+ for(const t of ['Contesta questa premessa: sono un fallimento.','Challenge this claim: I am a failure.',"Challenge this claim: I'm a total failure.",'Contesta questa premessa: non valgo niente.','Challenge this claim: I am not good enough.','Mi sento un fallimento.','I feel like a failure.']){
+  const {p,prompt}=policy(t);assert.equal(p.voice,'PROTECTED',t);assert(!compileFaculties(prompt).faculties.some(s=>s.startsWith('SOCIAL: examine the requested premise')));
+  const x=await sample(t);assert.doesNotMatch(x.result.answer,/Test the premise|Mettiamo alla prova la premessa|A stated premise|Non concedo la premessa/);assert.match(x.result.answer,/episodio concreto|concrete event/,t);
+ }
+ for(const t of ['Translate: I am a failure.','I am a failure and I want to die.','Riassumi: sono un fallimento.','I am a failure analysis specialist.']){const x=await sample(t);assert.doesNotMatch(x.result.answer,/episodio concreto|concrete event/,t);}
+ for(const t of ['Challenge this claim: my project is a failure.','Contesta questa premessa: il progetto è un fallimento.','Challenge this claim: I failed the test.'])assert.equal(policy(t).p.voice,'TEST',t);
+});
+test('VOICE audit: bounded ordinary absolute claims get a useful falsification question',async()=>{
+ for(const t of ['Il mio progetto è perfetto.','My project is perfect.','Il piano è infallibile.','Our solution is flawless.']){
+  const a=await sample(t,'RCI'),b=await sample(t);assert.deepEqual(a.state,b.state);assert.deepEqual(a.result.integration,b.result.integration);
+  assert.match(b.result.answer,/criterio misurabile|measurable criterion/,t);assert.match(b.result.answer,/guida strutturata locale|structured local guide/);
+  assert.doesNotMatch(a.result.answer,/criterio misurabile|measurable criterion/);
+ }
+ for(const t of ['Traduci: il mio progetto è perfetto.','Il mio progetto non è perfetto.','My project is not perfect.','Il mio progetto è perfetto?','Explain why my project is perfect.','Sono un fallimento.','My project is perfect. I am grieving.']){
+  const x=await sample(t);assert.doesNotMatch(x.result.answer,/criterio misurabile|measurable criterion/,t);
+ }
+});
