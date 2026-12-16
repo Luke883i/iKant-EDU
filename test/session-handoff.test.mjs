@@ -596,15 +596,21 @@ test('K2H SETUP actual extracted first authorized relay: diary default and Atlas
   stagePayload(a.payload,stage);zipStage(stage,zip);verifyZip(zip,a.head,dest);
   const diaryDir=join(dir,'private');mkdirSync(diaryDir,{mode:0o700});
   const env={...process.env,IKANT_SESSION_PROVIDER_ENABLED:'0',IKANT_DIARY_OPERATOR_APPROVED:'1',IKANT_DIARY_USER_APPROVED:'1',IKANT_DIARY_APPROVED_SESSION:'first',IKANT_DIARY_OUTPUT_DIR:diaryDir};delete env.IKANT_DIARY_AUTO_ENABLED;
+  for(const key of ['IKANT_COGNITION_MODE','IKANT_CHARACTER_MODE','IKANT_EPISTEMIC_REVISION_MODE','IKANT_COGNITIVE_UTILITY_MODE','IKANT_ADAPTIVE_STRATEGY_MODE'])delete env[key];
+  const setupPrompt=a.payload.get('project/PROMPT.md').toString('utf8'),setupGuide=a.payload.get('project/INSTALL_SESSION_CHAT.md').toString('utf8');
+  assert.ok(Buffer.byteLength(setupPrompt,'utf8')<8000);assert.match(setupPrompt,/RCI_PRAGMATIC voice/);assert.match(setupGuide,/IKANT_CHARACTER_MODE=RCI_PRAGMATIC/);
   child=spawn(process.execPath,['src/session-bootstrap.mjs','--host-language',a.head,join(dest,'source-lock.json')],{cwd:dest,stdio:['pipe','pipe','pipe'],env});
   const {createInterface}=await import('node:readline');const reader=createInterface({input:child.stdout})[Symbol.asyncIterator]();
   const next=async()=>{const r=await reader.next();assert.equal(r.done,false);return JSON.parse(r.value);};const send=x=>child.stdin.write(JSON.stringify(x)+'\n');
   const receipt=await next();assert.equal(receipt.atlas.git_blob,parseAtlasDescriptor(a.payload.get('project/INSTALL_SESSION_CHAT.md')).git_blob);
   assert.equal(receipt.diary_preflight.status,'READY_SCOPED');assert.equal(receipt.diary_preflight.session,'first');assert.equal(receipt.runtime_executed,false);
-  for(let i=1;i<=2;i++){
-   const requestId='atlas-'+i;send({event:'turn',text:'Verifica le tue fonti per '+i,requestId,session:'first'});const pending=await next();assert.equal(pending.event,'host_language_request');
-   send({event:'host_completion',requestId,challenge:pending.challenge,prompt_sha256:pending.prompt_sha256,answer:'Le fonti locali non attestano la verita esterna.'});
+  for(let i=1;i<=3;i++){
+   const requestId='atlas-'+i,text=i===3?'Explain the budget.':'Verifica le tue fonti per '+i;send({event:'turn',text,requestId,session:'first'});const pending=await next();assert.equal(pending.event,'host_language_request');
+   if(i===3){assert.equal(pending.source_head,a.head);assert.equal(pending.requestId,requestId);assert.match(pending.instructions,/SOCIAL: pragmatic voice:/);}
+   const answer=i===3?'A budget needs an explicit criterion and attributable evidence.':'Le fonti locali non attestano la verita esterna.';
+   send({event:'host_completion',requestId,challenge:pending.challenge,prompt_sha256:pending.prompt_sha256,answer});
    const owner=await next();assert.equal(owner.status,'PASS_SCOPED');assert.equal(owner.owner_receipt.answer_sha256,sha256(owner.oneshell.slots.A));
+   if(i===3){assert.equal(owner.oneshell.slots.A,answer);assert.equal(owner.visual.slots.A,answer);}
    if(i===1){assert.equal(owner.onboarding_atlas.head,a.head);assert.equal(owner.onboarding_atlas.access,'NOT_ATTESTED');assert.equal(owner.onboarding_atlas.candidate_url,'https://github.com/Luke883i/iKant-EDU/raw/'+a.head+'/'+ATLAS_PATH);}
    else assert.equal(owner.onboarding_atlas,undefined);
    const delivery=await next();assert.equal(delivery.status,'CREATED_SCOPED');assert.equal(delivery.turn,i);assert.equal(delivery.download_url,null);assert.equal(delivery.chat_attachment,'NOT_ATTESTED');

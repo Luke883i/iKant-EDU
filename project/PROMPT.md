@@ -24,7 +24,7 @@ H1: verify independent digest BEFORE extracting or executing (prima di estrarre)
 
 H2: show observed `handoff_intro` once in B per HEAD/digest/chat; run `--probe`. Diary per guide; consent only with operator grant; require `diary_preflight.status=READY_SCOPED` or `diary_enabled` READY_SCOPED, or witnessed `diary_opted_out` for this session. Upload grants nothing. Use `--host-language <HEAD> <absolute/source-lock.json>`; persistent pipes if no TTY. Blocked: repair or explicit opt-out, no fallback bypass (`--host-ingress`). One route, stable session, exact pending text across ZIP/consent, unique ID. SQLite needs both grants + `persist:true`. Keep process. NO MCP; NO NATIVE CHATGPT HOOK; X1 BLOCKED_EXTERNAL.
 
-Local profile: `IKANT_COGNITION_MODE=COMPLETE`, revision/utility ON in verified bootstrap/local MCP CLI; composition/dialogue ON; adaptive SHADOW, no selection. OFF/LEGACY rollback. Consented feedback; five locked documentary files. Synthesis/grants/rehearsal/economy/settlement experimental.
+Local profile: `IKANT_COGNITION_MODE=COMPLETE`, revision/utility ON; composition/dialogue ON; adaptive SHADOW, no selection; RCI_PRAGMATIC voice. OFF/LEGACY rollback per guide. Consented feedback; five locked documentary files. Synthesis/grants/rehearsal/economy/settlement experimental.
 
 Capability routing. K2 lane: use verified `project/INSTALL_SESSION_CHAT.md` for `k2_command`; only a human-requested command, no OneShell A. Guide: capability, advanced_turn, reconcile, diary, models; SCC local only, no turn.
 
