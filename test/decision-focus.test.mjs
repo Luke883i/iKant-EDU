@@ -22,13 +22,14 @@ function fixture(){
  const snapshot=signed({schema:'ikant-focus-revocations/1',issuer:'revoker-test',version:1,authoritative_through:'2026-11-30T12:00:30.000Z',revoked_nonces:[]},revoker.privateKey);
  const snapshotPath=join(dir,'revocations.json');const bytes=Buffer.from(JSON.stringify(snapshot));writeFileSync(snapshotPath,bytes);
  const undo=setEnv({IKANT_FOCUS_MODE:'CANARY',IKANT_FOCUS_CANARY_ENABLED:'1',IKANT_FOCUS_CANARY_OPERATOR_ACK:'REVIEWED_RELEASE_APPROVED',IKANT_FOCUS_ISSUER_PUBLIC_KEY_B64:issuer.pub,IKANT_FOCUS_CONSENT_PUBLIC_KEY_B64:consenter.pub,IKANT_FOCUS_RELEASE_PUBLIC_KEY_B64:releaser.pub,IKANT_FOCUS_REVOCATION_PUBLIC_KEY_B64:revoker.pub,IKANT_FOCUS_TRUSTED_ISSUER:'issuer-real-test',IKANT_FOCUS_CONSENT_ISSUER:'consent-test',IKANT_FOCUS_RELEASE_ISSUER:'release-test',IKANT_FOCUS_REVOCATION_ISSUER:'revoker-test',IKANT_FOCUS_AUDIENCE:AUD,IKANT_FOCUS_REVOCATION_FILE:snapshotPath,IKANT_FOCUS_NONCE_DIR:join(dir,'nonces'),IKANT_FOCUS_REVOCATION_SHA256:sha256(bytes)});
- const input={state:{scope:P+':'+S,seq:7},intent:{original:QUERY},psyche:{}};
- const baseline=Object.freeze({mode:'VERIFY',integration:{needs:[],faculties:{},action_requested:false}});
- const study={schema:'ikant-edu-focus-gate-hypothesis/1',status:'LOCAL_HYPOTHETICAL_ONLY',permission_granted:false,real_turn_mode_changed:false,counterfactual_gate_mode:'ANSWER',state_sha256:STATE};
+ const input={state:{scope:P+':'+S,seq:7,claims:{[CLAIM]:{statement:QUERY.slice(8)}}},intent:{original:QUERY,kind:'EXPLAIN',subject_scope:'GENERAL'},psyche:{}};
+ const baseline=Object.freeze({mode:'VERIFY',integration:{needs:['CONFLICT_RESOLUTION'],faculties:{},action_requested:false}});
+ const selfLens={schema:'ikant-edu-self-lens/1',scope:input.state.scope,seq:7,authority:0,state_sha256:STATE,focus:{status:'LOCAL_EXACT_MATCH_NOT_AUTHORIZED',authorized:false,claim_id:CLAIM,local_binding:'fixture-binding'}};
+ const study={scope:selfLens.scope,focus:selfLens.focus,baseline_gate_mode:'VERIFY',schema:'ikant-edu-focus-gate-hypothesis/1',status:'LOCAL_HYPOTHETICAL_ONLY',permission_granted:false,real_turn_mode_changed:false,counterfactual_gate_mode:'ANSWER',state_sha256:STATE};
  const focus={claimId:CLAIM,principal:P,session:S,subject:'person1',audience:AUD,ticket,consent,release};
  const measureFocus=()=>study;
- const run=(opts={})=>selectCoreControl({baseline,input,focus,measureFocus,sourceHead:HEAD,now:NOW,...readOperatorTrustWitnesses(),...opts});
- return {dir,undo,issuer,consenter,releaser,revoker,snapshot, snapshotPath,nonce,focus,input,baseline,measureFocus,run};
+ const run=(opts={})=>selectCoreControl({baseline,input,focus,measureFocus,selfLens,authorizationStateSha256:STATE,authorizationStateSeq:7,sourceHead:HEAD,now:NOW,...readOperatorTrustWitnesses(),...opts});
+ return {dir,undo,issuer,consenter,releaser,revoker,snapshot, snapshotPath,nonce,focus,input,baseline,measureFocus,selfLens,run};
 }
 function clean(f){f.undo();rmSync(f.dir,{recursive:true,force:true});}
 
@@ -59,10 +60,10 @@ test('ticket binds pre-turn committed state while focus projection may reflect a
   const volatileStudy={...f.measureFocus(),state_sha256:'d'.repeat(64)};
   // Without an independently computed pre-turn state digest a transient-state
   // mismatch cannot authorize a different snapshot.
-  assert.strictEqual(f.run({measureFocus:()=>volatileStudy}),f.baseline);
+  assert.strictEqual(f.run({measureFocus:()=>volatileStudy,selfLens:{...f.selfLens,state_sha256:volatileStudy.state_sha256},authorizationStateSha256:null,authorizationStateSeq:null}),f.baseline);
   // The actual core (future overlay) derives the pin from `base`, not from a
   // user-controlled argument or its mutable `next` working state.
-  const x=f.run({measureFocus:()=>volatileStudy,authorizationStateSha256:STATE,authorizationStateSeq:7});
+  const x=f.run({measureFocus:()=>volatileStudy,selfLens:{...f.selfLens,state_sha256:volatileStudy.state_sha256},authorizationStateSha256:STATE,authorizationStateSeq:7});
   assert.equal(x.mode,'ANSWER');
  }finally{clean(f)}
 });

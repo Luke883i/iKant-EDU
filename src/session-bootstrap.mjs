@@ -144,6 +144,9 @@ export function configureQualifiedCognition(env=process.env){
   env.IKANT_EPISTEMIC_REVISION_MODE??='ON';
   env.IKANT_COGNITIVE_UTILITY_MODE??='ON';
   env.IKANT_ADAPTIVE_STRATEGY_MODE??='SHADOW';
+  // The qualified local product uses the settled voice; explicit OFF/RCI and
+  // LEGACY retain their existing rollback semantics. No grant is configured.
+  env.IKANT_CHARACTER_MODE??='RCI_PRAGMATIC';
  }
 }
 export async function runBootstrap(argv=process.argv.slice(2),{output=process.stdout,input=process.stdin,directory=root}={}){

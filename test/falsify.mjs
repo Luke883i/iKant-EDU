@@ -24,6 +24,10 @@ function verifiedHistoricalVscSources(){
  }catch{return null;}
 }
 const mutations=[
+ ['rci_worth_guard','src/faculties.mjs','if(personalWorthCue(text)||','if(false||','VOICE audit: personal worth'],
+ ['rci_worth_blanket','src/faculties.mjs','if(personalWorthCue(text)||','if(true||','VOICE audit: personal worth'],
+ ['rci_worth_scope','src/core.mjs','personalWorthCue(text,true);','personalWorthCue(text);','VOICE audit: personal worth'],
+ ['rci_absolute_claim','src/core.mjs',"const absoluteClaim=expressive?.voice==='DIRECT'", "const absoluteClaim=false&&expressive?.voice==='DIRECT'",'VOICE audit: bounded ordinary'],
  // Positive/negative oracles for every ontology Gold. Mutations are not just constant masks.
  ['g_edu1','src/core.mjs','first_message_is_turn:true,turn:next.turns','first_message_is_turn:false,turn:next.turns','GOLD g_edu:'],
  ['g_edu2','src/core.mjs',"mode:'EDU',first_message_is_turn:true","mode:'LEGACY',first_message_is_turn:true",'GOLD g_edu:'],
@@ -139,7 +143,7 @@ const mutations=[
  ['r8_horizon_authority','src/faculties.mjs',"commit_requires_operator:true","commit_requires_operator:false",'R8 HORIZON negative:'],
  ['r8_horizon_background','src/faculties.mjs',"background_execution:false,material_actions_authorized:false","background_execution:true,material_actions_authorized:false",'R8 HORIZON:'],
  ['r8_procedural_learn','src/faculties.mjs',"result.losses[previousKind]=Math.max(-2,Math.min(2,result.losses[previousKind]+(correct?-.5:1)));","result.losses[previousKind]=Math.max(-2,Math.min(2,result.losses[previousKind]+0));",'R8 PROCEDURAL:'],
- ['r8_procedural_consumer','src/faculties.mjs',"return (procedure?.losses?.[kind]??0)>=1.5;","return (procedure?.losses?.[kind]??0)>=999;",'R8 PROCEDURAL:'],
+ ['r8_procedural_consumer','src/faculties.mjs',"return (procedure?.losses?.[kind]??0)>=PROCEDURAL_CAUTION_THRESHOLD;","return (procedure?.losses?.[kind]??0)>=999;",'R8 PROCEDURAL:'],
  ['r8_procedural_feedback','src/core.mjs',"feedback.turn!==next.turns","false",'R8 PROCEDURAL negative:'],
  ['r8_procedural_forget','src/core.mjs',"next.procedural=initialProcedural(); // erase conversation-derived numeric adaptation on memory deletion","next.procedural=next.procedural; // erase conversation-derived numeric adaptation on memory deletion",'R8 PROCEDURAL privacy:'],
  ['r8_png_pixels','src/faculties.mjs',"brightness<.33?'DARK'","brightness<0?'DARK'",'R8 PERCEPTION: actual black'],
@@ -172,7 +176,7 @@ const mutations=[
  ['r9_source_confidence','src/core.mjs',"0 /* caller-attributed sources cannot raise calibrated confidence */","Math.min(.2,claims.source_distinct_total*.02)",'R9 HORIZON: caller-declared'],
  ['r9_source_unique','src/core.mjs',"new Set(claims.flatMap(c=>c.supports.filter(e=>!sourceStale(e,nowMs)).map(e=>e.familyKey??e.key))).size","claims.reduce((n,c)=>n+c.supports.length,0)",'R9 HORIZON: a single'],
  ['r9_semantic_relation','src/faculties.mjs',"['RISK','CHOICE','UNCERTAINTY']","['RISK','CHOICE','FICTIONAL_CERTAINTY']",'R9 COMPOSITION: typed risk'],
- ['r9_semantic_no_evidence','src/faculties.mjs',"source:'FINITE_TYPED_GRAPH',factual_support:0};","source:'FINITE_TYPED_GRAPH',factual_support:1};",'R9 COMPOSITION negative: invented'],
+ ['r9_semantic_no_evidence','src/faculties.mjs',")),source:'FINITE_TYPED_GRAPH',factual_support:0};",")),source:'FINITE_TYPED_GRAPH',factual_support:1};",'R9 COMPOSITION negative: invented'],
  ['r9_semantic_ablate','src/faculties.mjs',"if(ablate)return {schema:'ikant-r9-semantic-relations/1'","if(false)return {schema:'ikant-r9-semantic-relations/1'",'R9 COMPOSITION negative: ablation'],
  ['r9_social_profiler','src/faculties.mjs',"may_choose_for_them:false,traits_inferred:false","may_choose_for_them:true,traits_inferred:false",'R9 SOCIAL: explicit'],
  ['r9_social_impact','src/faculties.mjs',"requires_comparison:r.length>=2","requires_comparison:false",'R9 SOCIAL: explicit'],
@@ -180,7 +184,7 @@ const mutations=[
  ['r9_plan_failure','src/faculties.mjs',"outcome==='FAIL'?'REVISIT_CURRENT'","outcome==='FAIL'?'AUTO_EXECUTE'",'R9 PLAN: manual'],
  ['r9_mcp_replan','src/server.mjs',"if(name==='ikant_replan_preview')","if(name==='ikant_nothing_replans')",'R9 MCP: checkpoint'],
  ['r9_context_feedback','src/core.mjs',"contextKey:next.last?.semantic_concepts?.[0]??null","contextKey:null",'R9 PROCEDURAL: a negative'],
- ['r9_context_caution','src/faculties.mjs',"return concepts.some(c=>(contexts[kind+':'+c]??0)>=1.5)","return false",'R9 PROCEDURAL: a negative'],
+ ['r9_context_caution','src/faculties.mjs',"return concepts.some(c=>(contexts[kind+':'+c]??0)>=PROCEDURAL_CAUTION_THRESHOLD)","return false",'R9 PROCEDURAL: a negative'],
  ['r9_context_forgery','src/core.mjs',"!Number.isFinite(v)||v< -2||v>2","false",'R9 PROCEDURAL negative: forged'],
  ['r9_sensor_contrast','src/faculties.mjs',"contrast:contrast<.12?'LOW':'HIGH'","contrast:'OBJECT_RECOGNIZED'",'R9 PERCEPTION: measured'],
  ['r9_sensor_wave','src/faculties.mjs',"zero_crossing:crossings/(data.length/2)<.025?'LOW':'HIGH'","zero_crossing:'SPEECH_TRANSCRIBED'",'R9 PERCEPTION: measured'],
@@ -253,7 +257,7 @@ const temp=mkdtempSync(join(tmpdir(),'ikant-physical-mutants-'));
 const oracleNames=[...readFileSync(join(root,tests),'utf8').matchAll(/^\s*test\('([^'\n]+)'/gm)].map(x=>x[1]);
 let results=[];try{
   for(const [id,path,before,after,oracle] of mutations.slice(Number(process.env.MUTANT_START??0),process.env.MUTANT_END?Number(process.env.MUTANT_END):undefined)){
-    const selectedTest=id.startsWith('constitutional_')?'test/constitutional-integrity.test.mjs':
+    const selectedTest=id.startsWith('rci_')?'test/rci-pragmatic.test.mjs':id.startsWith('constitutional_')?'test/constitutional-integrity.test.mjs':
       id==='sqlite_no_ephemeral_promotion'?'test/m1-parity.test.mjs':
       id.startsWith('edu_host_')?'test/session-host-language.test.mjs':
       id.startsWith('v6_')?'test/v6-provider.test.mjs':

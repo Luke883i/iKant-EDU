@@ -1709,15 +1709,15 @@ test('ENGINEERING SOURCE negative: forged, stale and unrelated-but-valid Git rec
 const ENGINEERING_LESIONS=Object.freeze([
  {facet:'PLANNING',text:'Scegli una strategia per 12 mesi per il team e i clienti',
   baseline:'LONG_HORIZON_PLAN',predicted:'WEIGH_STAKEHOLDERS',
-  anchor:'proposeLongHorizon(intent.original,{ablate:ablateFaculties.planning===true})',
+  anchor:'proposeLongHorizon(intent.original,{ablate:planOff})',
   replacement:'proposeLongHorizon(intent.original,{ablate:true})'},
  {facet:'SOCIAL',text:'Scegli una soluzione per il team e i clienti',
   baseline:'WEIGH_STAKEHOLDERS',predicted:'WEIGH_ALTERNATIVES',
-  anchor:'inferSocialContext(intent.original,{ablate:ablateFaculties.social===true})',
+  anchor:'inferSocialContext(intent.original,{ablate:socialOff})',
   replacement:'inferSocialContext(intent.original,{ablate:true})'},
  {facet:'SEMANTIC',text:'Explain budget danger options',
   baseline:'WEIGH_ALTERNATIVES',predicted:'ANSWER',
-  anchor:'semanticConcepts(intent.original,{ablate:ablateFaculties.semantic===true})',
+  anchor:'semanticConcepts(intent.original,{ablate:semOff})',
   replacement:'semanticConcepts(intent.original,{ablate:true})'}
 ]);
 

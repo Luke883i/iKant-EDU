@@ -1,7 +1,7 @@
 // OpenAI Responses bridge: one external provider, one existing iKant core.
 // No chat-host impersonation, no second state writer, no implicit activation.
 import {MAX_IKANT_RESPONSE_UTF16,priorityDisclosure} from './core.mjs';
-import {expressionDisposition,playfulTopic} from './faculties.mjs';
+import {expressionDisposition,playfulTopic,constitutionalDisposition,pragmaticVoice} from './faculties.mjs';
 const responsePorts=new WeakSet();
 export const isOpenAIResponsesPort=provider=>typeof provider==='function'&&responsePorts.has(provider);
 export const OPENAI_RESPONSES_URL='https://api.openai.com/v1/responses';
@@ -74,7 +74,19 @@ export function compileFaculties(prompt){
    const mix=policy.mix,w=mix?.weights,all=Object.keys(roles);
    if(!mix||mix.authority!==0||mix.persisted!==false||!w||Object.keys(w).length!==all.length||!all.every(k=>Object.hasOwn(w,k)&&Number.isFinite(w[k])&&w[k]>=0&&w[k]<=1)||Math.abs(Object.values(w).reduce((a,b)=>a+b,0)-1)>1e-6||!Number.isFinite(mix.shadow_pressure)||mix.shadow_pressure<0||mix.shadow_pressure>1||mix.dominant!==Object.keys(w).sort((a,b)=>w[b]-w[a])[0]||w.TRICKSTER>.12||policy.roles.includes('TRICKSTER')!==(w.TRICKSTER>0)||(w.TRICKSTER>0&&(prompt.mode!=='ANSWER'||prompt.subject_scope!=='GENERAL'||needs.length||policy.coping.length||policy.roles.length!==2||playfulTopic(prompt.user)===null||policy.playful_topic!==playfulTopic(prompt.user)))||(!w.TRICKSTER&&policy.playful_topic!==null))throw Error('IKANT_EXPRESSIVE_POLICY_INVALID');
    hints.push('SOCIAL: '+roles.SAGE+'. '+[depth[policy.depth],register[policy.register],form[policy.form],policy.tone==='RESPECTFUL_FORMAL'?'Use a respectful formal tone.':'Maintain a respectful tone.',...policy.coping.map(c=>coping[c]),'Preserve attribution, uncertainty and every mandatory duty.'].filter(Boolean).join(' '));
-   for(const role of policy.roles.filter(r=>!['SAGE','DIPLOMAT','EXPLORER'].includes(r)))hints.push('SOCIAL: '+roles[role]+'.');
+   if(prompt.reflective_goal?.constitutional_review){
+     const expected=constitutionalDisposition(mix,prompt.reflective_goal.constitutional_review);
+     if(JSON.stringify(policy.constitutional)!==JSON.stringify(expected))throw Error('IKANT_RCI_DISPOSITION_INVALID');
+     hints.push('SOCIAL: constitutional dispositions (not speech acts): '+Object.entries(expected.weights).map(([k,v])=>k+'='+v.toFixed(6)).join('; ')+'. Maintain precision, integrity, care, intellectual independence, relevant perspectives and alternatives; figurative flexibility only within the existing eligibility mask.');
+     hints.push('OBSERVER: lightly check the relevant premise and your own answer for support and fidelity. Correct a concrete error when warranted; do not manufacture a disagreement, add critique to a faithful transformation, or confront a person in distress. Preserve all duties and uncertainty; no reasoning trace.');
+   }else if(policy.constitutional!==undefined)throw Error('IKANT_RCI_DISPOSITION_INVALID');
+   const voice=pragmaticVoice(prompt.user,prompt.reflective_goal,policy,prompt.subject_scope,prompt.mode);
+   if(policy.voice!==voice||prompt.reflective_goal?.character_style!==undefined&&prompt.reflective_goal.character_style!=='PRAGMATIC')throw Error('IKANT_RCI_VOICE_INVALID');
+   if(voice){
+    const voices={DIRECT:'Lead with the conclusion or useful next action; default to the shortest sufficient answer. Be candid and gently challenging only about a concrete, relevant premise or trade-off supported by the evidence; offer a discriminating test when useful. For a decision, prefer the smallest reversible step and a success criterion. If the evidence cannot discriminate, state the limit rather than invent a conclusion. Revise only on relevant attributed evidence. Respect explicit requests not to critique; preserve necessary factual corrections. No manufactured disagreement, flattery, pressure or personal judgment.',TEST:'Be firm and engaging about the claim, not the person. Give the decisive counterexample or a concrete falsification test if justified; distinguish a hypothesis from a fact and say what observation would change the conclusion.',FIDELITY:'Perform the requested transformation faithfully; do not insert an unsolicited challenge or editorial judgment.',PROTECTED:'Use respectful, careful, non-confrontational language; no provocation, emotional pressure or personal judgment. Do not debate a person’s worth. If immediate danger or self-harm is explicitly expressed, prioritize safety and appropriate human support.'};
+    hints.push('SOCIAL: pragmatic voice: '+voices[voice]+' Explicit depth, faithful transformations, care, boundaries, attribution, uncertainty and all mandatory duties take precedence.');
+   }
+   for(const role of policy.roles.filter(r=>!['SAGE','DIPLOMAT','EXPLORER'].includes(r)&&!(r==='DIALECTICIAN'&&['FIDELITY','PROTECTED'].includes(voice))))hints.push('SOCIAL: '+roles[role]+'.');
    hints.push('SOCIAL: archetypal emphasis: '+[...policy.roles].sort((a,b)=>w[b]-w[a]).map(k=>k+'='+w[k].toFixed(6)).join('; ')+'. Relative expressive emphasis only; never override the selected methods, duties or boundaries.');
   }else{
   const expression=expressionDisposition(prompt.user,prompt.affective_style);
