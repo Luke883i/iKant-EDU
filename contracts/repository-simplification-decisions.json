@@ -4038,6 +4038,59 @@
           }
         }
       ]
+    },
+    {
+      "schema": "ikant-source-successor/1",
+      "source_base_sha": "d0c6b8f618aa9ae29db5f973d06b60b555bd5d69",
+      "source_base_tree": "5bfef744a47473a6aba50acfcf96e7327151d53e",
+      "authority": 0,
+      "external_release": "BLOCKED_EXTERNAL",
+      "files": [
+        {
+          "path": "contracts/documentation-reader-dod.json",
+          "before": {
+            "mode": "100644",
+            "sha": "46bee46c32a6eba9036e1f0b1193f1068e23d19d"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "b43d9fbde50c8a129734daea95f268464547edd6"
+          }
+        },
+        {
+          "path": "project/INSTALL_SESSION_CHAT.md",
+          "before": {
+            "mode": "100644",
+            "sha": "b8073cab9357fc2af7c118b32c0ab184b8572ce2"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "e61f407838bdc2068d3f4f44e266b84be03ed6a7"
+          }
+        },
+        {
+          "path": "project/PROMPT.md",
+          "before": {
+            "mode": "100644",
+            "sha": "fc648a71e5d5bfe569ed1444f45593827c89a384"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "4753058f0fdfef8c6b26b0dfeab06bae758104b9"
+          }
+        },
+        {
+          "path": "test/session-handoff.test.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "12575bd01e2171c688eeb986fe609e4620029512"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "d08af911e3d933855d476ee2a48fd253f2cae373"
+          }
+        }
+      ]
     }
   ]
 }
