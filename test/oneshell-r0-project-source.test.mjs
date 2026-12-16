@@ -14,6 +14,20 @@ const paths={
  guide:'project/INSTALL_SESSION_CHAT.md'
 };
 const sha=b=>createHash('sha256').update(b).digest('hex');
+const deterministicRules=[
+  "Select the first eligible route in this exact order: Project image, verified ZIP, authorized pinned GitHub bytes",
+  "Eligibility requires readable original bytes, exact SHA-256, applicable local-use rights and a supported compact image element",
+  "Unknown rights never authorize display",
+  "Preserve original alpha and antialiasing",
+  "Skip a refuted route for the same Host, surface, asset and configuration until a material change is observed",
+  "A different source alone does not repair a refuted renderer",
+  "Record only observed failures; unknown capability is not observed failure",
+  "No new redistribution or product-turn redispatch to repair graphics",
+  "A display PASS requires a current frame-bound Host observation",
+  "logo and border visibility and fidelity",
+  "Without a current witness retain R0_RENDER_BLOCKED_EXTERNAL",
+  "Preserve exact or empty A, H0 link, SAME-ID recovery, consent and diary"
+];
 
 function verifyProjectLogoContract({prompt,owner,guide,bytes}){
  assert.ok(Buffer.byteLength(prompt,'utf8')<=8000,'Canonical Project instructions byte ceiling');
@@ -39,6 +53,12 @@ function verifyProjectLogoContract({prompt,owner,guide,bytes}){
    'Repository visibility is PUBLIC','not reliable visual assets',expected])
   assert.ok(guide.includes(value),'Missing installation rule: '+value);
  assert.match(guide,/No Node execution or A authority follows from a logo/);
+ for(const rule of deterministicRules)assert.ok(owner.includes(rule),'Missing deterministic R0 rule: '+rule);
+ assert.match(prompt,/per owner; image Project Source first/);
+ assert.match(guide,/Current Project display order ESITO, A, B, PROVA, EDGE, NEXT/);
+ assert.match(guide,/sole storyboard R0 eligibility and recovery rule/);
+ assert.match(guide,/four current Project setup documents \(five only for the historical profile\)/);
+ assert.doesNotMatch(guide,/Current Project display order A, ESITO/);
  assert.match(owner,/text-only header and report the specific limitation in EDGE/);
  assert.match(prompt,/Private URLs\/Base64 are not images/);
 }
@@ -78,6 +98,11 @@ test('R0 falsification: source drift, phantom image, missing Host rule and false
   {...initial,guide:initial.guide.replace('Repository visibility is PUBLIC','Repository visibility is PRIVATE')},
   {...initial,guide:initial.guide.replace('No Node execution or A authority follows from a logo','A is verified when the image appears')}
  ];
+ for(const rule of deterministicRules)mutations.push({...initial,owner:initial.owner.replace(rule,'REMOVED')});
+ mutations.push({...initial,prompt:initial.prompt.replace('per owner; image Project Source first','via image Project Source')},
+  {...initial,guide:initial.guide.replace('Current Project display order ESITO, A','Current Project display order A, ESITO')},
+  {...initial,guide:initial.guide.replace('sole storyboard R0 eligibility and recovery rule','any source')},
+  {...initial,guide:initial.guide.replace('four current Project setup documents (five only for the historical profile)','five Project setup documents')});
  mutations[0].bytes[44]^=1;
  for(const [i,mutation] of mutations.entries()){
   assert.throws(()=>verifyProjectLogoContract(mutation),undefined,'R0 mutant '+i+' must fail');
