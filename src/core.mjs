@@ -1593,6 +1593,45 @@ export function answerDialogueKnowledge(state,text,now){
  if(parsed?.kind==='REFERENCE_QUERY'&&process.env.IKANT_COGNITION_MODE!=='LEGACY')return scopedDialogueDecision(text,state,now,false,true)?.answer??null;
  return parsed?.kind==='QUERY'?dialogueCompositionAnswer(parsed.query,state,now):null;
 }
+// Specialization of the minimum-witness reticulum for the existing transitive
+// grammar: AND along a path, OR across paths. Minimize attributed families,
+// never infer issuer independence or truth. A bounded search may retain the
+// original valid proof; it never changes the verdict or invents evidence.
+// A label with a subset of families at the same vertex dominates its superset.
+// Process cardinalities in ascending order, preserving the original BFS proof
+// on ties, on exhaustion, or when there cannot be a strict improvement.
+function minimizeAttributedPath(adjacency, start, target, baseline, allowed) {
+ const upper=new Set(baseline.map(e=>e.family)).size;
+ if(upper<=1)return baseline;
+ const families=new Map(),labels=new Map(),buckets=Array.from({length:upper},()=>[]);
+ let work=0,labelsCreated=0;
+ const maxWork=32768,maxLabels=4096;
+ const bit=family=>{if(!families.has(family))families.set(family,1n<<BigInt(families.size));return families.get(family);};
+ const seed={at:start,mask:0n,size:0,path:[]};
+ labels.set(start,[seed]);buckets[0].push(seed);
+ for(let k=0;k<upper;k++)for(let i=0;i<buckets[k].length;i++){
+  const item=buckets[k][i];
+  if(!labels.get(item.at)?.includes(item))continue;
+  if(item.at===target)return item.path;
+  for(const edge of adjacency.get(item.at)??[]){
+   if(++work>maxWork)return baseline;
+   if(edge.b===start||!allowed(edge,item.path.length===0))continue;
+   const b=bit(edge.family),mask=item.mask|b,size=item.size+Number((item.mask&b)===0n);
+   if(size>=upper)continue;
+   const existing=labels.get(edge.b)??[];
+   let dominated=false;
+   for(const old of existing){if(++work>maxWork)return baseline;if((old.mask&mask)===old.mask){dominated=true;break;}}
+   if(dominated)continue;
+   const survivors=[];
+   for(const old of existing){if(++work>maxWork)return baseline;if((old.mask&mask)!==mask)survivors.push(old);}
+   if(++labelsCreated>maxLabels)return baseline;
+   const next={at:edge.b,mask,size,path:[...item.path,edge]};
+   survivors.push(next);labels.set(edge.b,survivors);buckets[size].push(next);
+  }
+ }
+ return baseline;
+}
+
 // One result owns both the structured epistemic decision and its exact answer.
 // The replay path recomputes from attributed state rather than trusting a label.
 function dialogueCompositionAnswer(msg,state,now,structured=false,replay=false,unresolvedReference=false){
@@ -1657,7 +1696,15 @@ function dialogueCompositionAnswer(msg,state,now,structured=false,replay=false,u
   return null;
  }
  const clean=findPath(positive,true);
- if(clean)return answer('DERIVED',clean);
+ if(clean){
+  const witness=minimizeAttributedPath(positive,a,b,clean,(edge,first)=>
+    (first?edge.relation==='DEPENDS_ON':license.has(edge.relation))&&!(negative.get(key(edge))??[]).length);
+  const refined=answer('DERIVED',witness);
+  // More aliases can be required by a smaller family set. Never lose an
+  // otherwise representable answer merely to optimize the family witness.
+  return (structured?refined.projection.status==='DERIVED':refined!==answer('UNKNOWN'))?
+    refined:answer('DERIVED',clean);
+ }
  const next=findPath(positive,false);
  if(next){
   const opposing=[...next.flatMap(x=>negative.get(key(x))??[]),...denied];

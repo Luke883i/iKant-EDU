@@ -952,3 +952,6 @@ test('RCI source migration preserves the actual post-PR152 checkpoint',()=>asser
 
 // PR153 voice refinement: explicit migration of the previously qualified draft epoch.
 test('RCI voice refinement preserves the actual PR153 predecessor checkpoint',()=>assertPinnedMethodMigration('b74025aed034a725cdb06d46f2a3cb77973f6a23','3bc7a31902875ff18ab20ff22a567afcdf94343b2bb4c015f385778d34f6973f','e4ae58cee54b98a130e9c0d6f7f160f94574e139'));
+
+// Minimum attributed witness successor: preserve the prior actual checkpoint only via explicit requalification.
+test('Minimum attributed witness source migration preserves the actual predecessor checkpoint',()=>assertPinnedMethodMigration('ff2c898902d1829754928c608f94e6d5cc984fc5','38fb21634f1d2408775618d42f7da505fefe3d6e88effc039270d988431a3829','3ba222ade27f56b53d62610954eb9ae4d7af1cbb'));

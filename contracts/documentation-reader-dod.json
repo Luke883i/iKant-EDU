@@ -547,10 +547,10 @@
       }
     ],
     "bindings": {
-      "README.md": "55f9448f0f907fc1b127c76fa656e5829077db17",
+      "README.md": "9effcc2a8042a98b806c33381e1bd7071c9f61b1",
       "AGENTS.md": "4ba2bba1a0a2ac9511c8c9e9d8f71d91a337a5b6",
-      "docs/COGNITIVE_RESPONSIBILITIES.md": "cf5fd96bec047ddcf65dd66b284967280ba5252e",
-      "docs/MCP_FIRST_DEVELOPER.md": "4e022a6f4a0371c6f4ac68a87b0e2c46df02785e",
+      "docs/COGNITIVE_RESPONSIBILITIES.md": "5da01eae992ffc02ab3ba86a010e8f1b381772b0",
+      "docs/MCP_FIRST_DEVELOPER.md": "57bd817f0eef46a511ff38fdbf434482bcfe0e22",
       "contracts/adaptive-convergence-qualification.json": "65f536717305a8746cc56e3d4c465fc92badf890",
       "contracts/adaptive-local-adoption.json": "247f2fad4669baea73b9c674bb892bf5792f8671",
       "contracts/adaptive-recurrent-learning.json": "0446147f6c397ae9303612f50aaa10771ff60c6e",
@@ -565,11 +565,11 @@
       "docs/SELF_LENS_FOCUS_EXPERIMENT.md": "d38b3e1a1e740ffc4082497d8dda0d5008b280e6",
       "ontology.json": "bce115479b4762f36de641eba686718f3a350756",
       "project/PROMPT.md": "4753058f0fdfef8c6b26b0dfeab06bae758104b9",
-      "scripts/adaptive-local-adoption.mjs": "3ba222ade27f56b53d62610954eb9ae4d7af1cbb",
-      "scripts/adaptive-recurrent-learning.mjs": "8ba762fa070db87f93cd535c67300334d330d701",
-      "src/core.mjs": "43311b1cf9a9b1b17b9919917ccfccecbadc5d0b",
+      "scripts/adaptive-local-adoption.mjs": "df2bc27cb3f3fad292e9c441d0260a4235b7156a",
+      "scripts/adaptive-recurrent-learning.mjs": "7a0220b0fa419b091c900a8429558d674f11bce0",
+      "src/core.mjs": "1074901e53c9c995ee38f80b1e957638a0f9a2df",
       "test/adaptive-local-adoption.test.mjs": "3586468b4cf2b148bc2d62e9774349f3aff2ff78",
-      "test/adaptive-recurrent-learning.test.mjs": "048a7f8b0753de76c0a522d38eff2f43bea240b6",
+      "test/adaptive-recurrent-learning.test.mjs": "4e0cd0fbc852f9da994bc468b8a29a4bde62eaac",
       "test/cognitive-foundations.test.mjs": "076a0322d490fa8459542e4f20c0348c06ca3d94",
       "src/session-chat.mjs": "09840faef3a8f920f5c5036f60b68449bf58487a",
       "src/store.mjs": "7cd4fb59ceb2ce75132bd6bf89370f2e165eb400",
@@ -594,7 +594,7 @@
     },
     "compression": {
       "original_readme_blob": "c50ff0d796eb242fd23ecd67bdaa82fdfa5aec77",
-      "candidate_readme_blob": "55f9448f0f907fc1b127c76fa656e5829077db17",
+      "candidate_readme_blob": "9effcc2a8042a98b806c33381e1bd7071c9f61b1",
       "max_words_exclusive": 1500,
       "baseline_unique_link_destinations": 38,
       "policy": "SCOPED_EDITORIAL_TARGET_NOT_GLOBAL_SEMANTIC_MINIMUM"
