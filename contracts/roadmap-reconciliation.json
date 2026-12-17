@@ -192,12 +192,12 @@
       {
         "path": "archive/research/identity-behavior/evidence.json",
         "before": null,
-        "after": "100644 blob 31fb85e55216a7926a35b7367f068cbefdc2b459"
+        "after": "100644 blob 50dac142e1758c1c518d6052641c798108f29cde"
       },
       {
         "path": "contracts/documentation-reader-dod.json",
         "before": "100644 blob e91db0636028b7d718f894c3b336b4ecd680072a",
-        "after": "100644 blob e8d89913dcc26dcd53d337676a0b5e91a2d474fc"
+        "after": "100644 blob 68b94d3d9ebdb917722d4d340d6099af3ae6b7c3"
       },
       {
         "path": "contracts/knowledge-triangle.json",
@@ -207,7 +207,7 @@
       {
         "path": "contracts/repository-simplification-decisions.json",
         "before": "100644 blob 2d4d62c0f58ac4ec3ab5799d54229be713e91067",
-        "after": "100644 blob 25bee577673052cbb68603b2e1d80a43ca043db4"
+        "after": "100644 blob bd866c5aa72e601f1fec62d697a240e2d0df50e7"
       },
       {
         "path": "docs/COGNITIVE_RESPONSIBILITIES.md",
@@ -237,7 +237,7 @@
       {
         "path": "project/PROMPT.md",
         "before": "100644 blob 403062a125c503b42bdd639a13b4f9a0fa9655da",
-        "after": "100644 blob 3b1200fa5c069d5bc1c9f955de02fe3eb98a0417"
+        "after": "100644 blob c90efccb424ff1bb872d227eee4dbc406f7d9ad1"
       },
       {
         "path": "scripts/adaptive-local-adoption.mjs",
@@ -318,7 +318,7 @@
     "decision": "KEEP",
     "intent": "Transplant V9.5 bounded identity projection, actual direct constitutional answers and replay into existing source-bound core; requalify all T1-T7 consumers while preserving prior counterexamples and exact A.",
     "before_assessment": "V9.3 main is exact merged base with four successful workflows. Local V9.5 subset had independently matched runtime blobs but no authentic full-graph qualification; prior migration, census and CI remained open.",
-    "after_assessment": "Exact local subset candidate core and 14 companion blobs read back in authentic Git; rerun 16/16 tests, 616/616 receipts, 7/7 physical lesions and neutral control. Full exact successor native evidence pending. Rebound diary and adaptive pins, appended authentic predecessor migration and source successor, updated setup owner and received-archive tests. Full native and external qualification remain open. Initial authentic roadmap passed; native handoff and product delivery failed; nested test runner skip reproduced locally. Repaired source URL closure without weakening scanner; isolated child test context; refined local 616/616 receipts, 16/16 tests, 7/7 mutations. Exact successor full native evidence pending. PR160 exact-head native workflow failures exposed stale anatomy path coverage and Host compact PROVA overflow. Regenerated measured docs from authenticated 540-file snapshot; preserve original test cap and put full validated identity witness in accepted JSONL. Local exact source probe 200/203 chars without full source HEAD, 17/17 identity tests; native requalification required. Exact PR160 head dd80242d completed 19/21 workflow runs successfully; both Product Integrity runs failed the semantic documentation oracle. Reproduced source contract mismatch: README 1723 words vs <1500, compression candidate pointer stale. Condensed duplicated identity details to existing owner; 1493 words, all 69 prior unique link destinations preserved plus owner navigation, both pins rebound. Native retest and refreshed census required. CE12: native EPI documentation oracle failed after prior compression; restored explicit accessible textual diagram marker while retaining <1500 words, unchanged links and tests. Source predicate replay rejects marker/diagram removal; native rerun required. CE13: both Product Integrity runs on 4be45245 failed the PROJECT direct ontological answer oracle; 19/21 workflow runs succeeded. Restore the inherited P5 direct-answer and no-checklist requirements while retaining V9.5 first-turn identity, relay limits and exact A ownership. Prompt 7994 UTF-8 bytes, 21 anchor checks and three negative variants; no core, test or workflow change. Native confirmation required.",
+    "after_assessment": "Exact local subset candidate core and 14 companion blobs read back in authentic Git; rerun 16/16 tests, 616/616 receipts, 7/7 physical lesions and neutral control. Full exact successor native evidence pending. Rebound diary and adaptive pins, appended authentic predecessor migration and source successor, updated setup owner and received-archive tests. Full native and external qualification remain open. Initial authentic roadmap passed; native handoff and product delivery failed; nested test runner skip reproduced locally. Repaired source URL closure without weakening scanner; isolated child test context; refined local 616/616 receipts, 16/16 tests, 7/7 mutations. Exact successor full native evidence pending. PR160 exact-head native workflow failures exposed stale anatomy path coverage and Host compact PROVA overflow. Regenerated measured docs from authenticated 540-file snapshot; preserve original test cap and put full validated identity witness in accepted JSONL. Local exact source probe 200/203 chars without full source HEAD, 17/17 identity tests; native requalification required. Exact PR160 head dd80242d completed 19/21 workflow runs successfully; both Product Integrity runs failed the semantic documentation oracle. Reproduced source contract mismatch: README 1723 words vs <1500, compression candidate pointer stale. Condensed duplicated identity details to existing owner; 1493 words, all 69 prior unique link destinations preserved plus owner navigation, both pins rebound. Native retest and refreshed census required. CE12: native EPI documentation oracle failed after prior compression; restored explicit accessible textual diagram marker while retaining <1500 words, unchanged links and tests. Source predicate replay rejects marker/diagram removal; native rerun required. CE13: both Product Integrity runs on 4be45245 failed the PROJECT direct ontological answer oracle; 19/21 workflow runs succeeded. Restore the inherited P5 direct-answer and no-checklist requirements while retaining V9.5 first-turn identity, relay limits and exact A ownership. Prompt 7994 UTF-8 bytes, 21 anchor checks and three negative variants; no core, test or workflow change. Native confirmation required. Preventive CE13 refinement: broader source inspection of inherited H0 and V5H oracles found five exact clauses missing in intermediate correction. Restore authentic base bytes outside P5 and exact required identity clauses, with 7999 UTF-8 bytes (<8000), 41 anchors and five unique physical mutation targets; A0 and canonical guide/owner preserve authority and semantic limits. Full native qualification pending.",
     "next_action": "Qualify exact authentic candidate with native snapshot/inventory/prepare/verify, source-bound census, checkpoint migration, received archive and all inherited CI; keep T8 and external FIELD open. Stop on any regression or stale source.",
     "rollback": "Explicit operator OFF before a new process or revert the bounded successor and generated records; verify receipts in trusted source/profile epoch; no replay, durable state or permission change.",
     "external": "BLOCKED_EXTERNAL",
@@ -370,6 +370,12 @@
         "hypothesis": "V9.5 Project prompt preserves inherited direct identity answer and no-checklist duties within the existing byte budget.",
         "counterexample": "Actual PROJECT oracle failure at 4be45245, runs 50114841513 and 50114825015; P5 omitted inherited clauses. Restored required clauses, 7994 UTF-8 bytes, negative clause-removal and overflow controls rejected.",
         "oracle": "test/e2e.test.mjs; test/pr3-contract.test.mjs",
+        "status": "REFUTED"
+      },
+      {
+        "hypothesis": "Editorial compression of unrelated prompt clauses is safe for historical source falsifiers.",
+        "counterexample": "Intermediate 39004245 prompt omits five required literal anchors. Source inspection of H0 and V5H checks; not a new native failure assertion. Exact base restored outside P5.",
+        "oracle": "test/handoff-link-live-contract.test.mjs; test/v5-prompt-mutant-sensitivity.test.mjs",
         "status": "REFUTED"
       }
     ],

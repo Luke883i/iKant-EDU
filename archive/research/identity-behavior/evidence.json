@@ -241,6 +241,25 @@
       "negative_cases_rejected": 3,
       "scope": "Restore both required instructions and proportional modes; retain first-turn core identity, relay is not semantic proof and exclusive A owner. Compress only redundant wording; no test, workflow or runtime changes."
     },
-    "qualification": "Source checks only; exact-head native suite and census must be requalified. UNKNOWN_PHYSICAL_FAILURE remains unclassified until observed native pass."
+    "qualification": "Source checks only; exact-head native suite and census must be requalified. UNKNOWN_PHYSICAL_FAILURE remains unclassified until observed native pass.",
+    "refinement": {
+      "source_head": "390042459583eebbf3791c7fc9214eca1d1037cf",
+      "scope": "Prevent additional inherited prompt regressions before full native confirmation",
+      "previous_candidate": "3b1200fa5c069d5bc1c9f955de02fe3eb98a0417",
+      "prompt_blob": "c90efccb424ff1bb872d227eee4dbc406f7d9ad1",
+      "prompt_utf8_bytes": 7999,
+      "exclusive_limit": 8000,
+      "base_prompt": "403062a125c503b42bdd639a13b4f9a0fa9655da",
+      "observed_source_missing": [
+        "independent SHA-256",
+        "Do not invent rendering, authority, links or native delivery",
+        "Ask for one ZIP",
+        "Missing digest or failed check",
+        "Answer direct self-identity questions directly"
+      ],
+      "anchor_checks": 41,
+      "unique_mutation_targets": 5,
+      "disposition": "Restore exact base prompt outside P5, retain exact direct-answer/checklist clauses and proportional modes; first-turn core identity in P5; exclusive A owner remains A0; delegated delivery limits remain in the canonical guide and presentation owner. No native failure claimed for this preventive refinement."
+    }
   }
 }
