@@ -1,0 +1,72 @@
+name: V9 bounded practical qualification (read only)
+on:
+  push:
+    branches: ['qualification/v9-practical-ad231c3']
+permissions:
+  contents: read
+jobs:
+  qualify:
+    runs-on: ubuntu-latest
+    outputs:
+      census_a: ${{ steps.census.outputs.a }}
+      census_b: ${{ steps.census.outputs.b }}
+      counts: ${{ steps.census.outputs.counts }}
+      prepare: ${{ steps.roadmap.outputs.result }}
+      tests: ${{ steps.tests.outputs.result }}
+      migration: ${{ steps.migration.outputs.result }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 'ad231c3ec993b14950148675ce2224ed5df64e84'
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: '.node-version'
+      - name: Native roadmap snapshot, inventory, prepare and verify
+        id: roadmap
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = 'ad231c3ec993b14950148675ce2224ed5df64e84'
+          printf 'null\n' > "$RUNNER_TEMP/session.json"
+          node scripts/roadmap-alignment.mjs --snapshot > "$RUNNER_TEMP/snapshot.json"
+          node scripts/roadmap-alignment.mjs --inventory > "$RUNNER_TEMP/inventory.json"
+          node scripts/roadmap-alignment.mjs --prepare '1f64e2bec6dcbf90a3406f7b8c415559d9b34a3f' "$RUNNER_TEMP/session.json" > "$RUNNER_TEMP/prepare.json"
+          node scripts/roadmap-alignment.mjs --verify --base='1f64e2bec6dcbf90a3406f7b8c415559d9b34a3f' > "$RUNNER_TEMP/verify.json"
+          node --input-type=commonjs -e 'const p=require(process.argv[1]),q=require(process.argv[2]);for(const k of ["base_head","benchmark_blob","candidate_blob","source_status","session","report","f05_development_stop"])if(JSON.stringify(p[k])!==JSON.stringify(q[k]))throw Error("PREPARE_MISMATCH:"+k)' "$RUNNER_TEMP/prepare.json" "$GITHUB_WORKSPACE/contracts/roadmap-reconciliation.json"
+          echo 'result=PASS_SCOPED' >> "$GITHUB_OUTPUT"
+      - name: V9 and V8 exact native answers, rollback and historical document governance
+        id: tests
+        shell: bash
+        run: |
+          set -euo pipefail
+          node --test test/minimum-attributed-witness.test.mjs
+          node --test --test-name-pattern='DOC semantic governance' test/documentation-reticulum.test.mjs
+          node --test --test-name-pattern='Engineering measured anatomy' test/repository-simplification-contract.test.mjs
+          echo 'result=PASS_SCOPED' >> "$GITHUB_OUTPUT"
+      - name: Generate native census receipt in disposable checkout
+        id: census
+        shell: bash
+        run: |
+          set -euo pipefail
+          node scripts/architecture-census.mjs --write
+          node scripts/architecture-census.mjs --check
+          node --input-type=commonjs -e 'const r=require("./contracts/architecture-census-receipt.json");console.log("a="+r.census_sha256);console.log("b="+r.strategy_sha256);console.log("counts="+[r.files,r.phase_names,r.edges,r.named_symbols,r.dynamic_unknowns].join("/"))' >> "$GITHUB_OUTPUT"
+      - name: Actual predecessor method migration
+        id: migration
+        shell: bash
+        run: |
+          set +e
+          node --test --test-name-pattern='Practical criterion source migration' test/adaptive-recurrent-learning.test.mjs > "$RUNNER_TEMP/migration.log" 2>&1
+          rc=$?
+          cat "$RUNNER_TEMP/migration.log"
+          if [ "$rc" = 0 ]; then echo 'result=PASS_SCOPED' >> "$GITHUB_OUTPUT"; else echo 'result=FAIL' >> "$GITHUB_OUTPUT"; fi
+          exit "$rc"
+  hashes:
+    needs: qualify
+    if: ${{ always() }}
+    name: "Census ${{ needs.qualify.outputs.census_a }} / ${{ needs.qualify.outputs.census_b }} / ${{ needs.qualify.outputs.counts }} / prepare ${{ needs.qualify.outputs.prepare }} / tests ${{ needs.qualify.outputs.tests }} / migration ${{ needs.qualify.outputs.migration }}"
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo 'Diagnostic readback only, not product approval.'
