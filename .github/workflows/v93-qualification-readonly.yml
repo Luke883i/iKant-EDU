@@ -1,4 +1,4 @@
-name: V9.3 native laboratory (read only)
+name: V9.3 exact-source dialectic and handoff (read only)
 on:
   push:
     branches: ['qualification/v93-dialectic']
@@ -8,35 +8,85 @@ jobs:
   qualify:
     runs-on: ubuntu-latest
     outputs:
+      census_a: ${{ steps.census.outputs.a }}
+      census_b: ${{ steps.census.outputs.b }}
+      counts: ${{ steps.census.outputs.counts }}
+      prepare: ${{ steps.roadmap.outputs.result }}
       tests: ${{ steps.tests.outputs.result }}
-      counts: ${{ steps.tests.outputs.counts }}
+      handoff: ${{ steps.handoff.outputs.result }}
+      migration: ${{ steps.migration.outputs.result }}
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 'a473f9ccce4e0363c0475d2d60761ef181b9d17f'
+          ref: '828e835b984ce5bbf7b88c6221dceb3cf8e456ed'
           fetch-depth: 0
           persist-credentials: false
       - uses: actions/setup-node@v4
         with:
           node-version-file: '.node-version'
-      - name: Native V9.3 actual answers
+      - name: Native roadmap snapshot, inventory, prepare and verify
+        id: roadmap
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = '828e835b984ce5bbf7b88c6221dceb3cf8e456ed'
+          printf 'null\n' > "$RUNNER_TEMP/session.json"
+          node scripts/roadmap-alignment.mjs --snapshot > "$RUNNER_TEMP/snapshot.json"
+          node scripts/roadmap-alignment.mjs --inventory > "$RUNNER_TEMP/inventory.json"
+          node scripts/roadmap-alignment.mjs --prepare 'f0fcfd32046883cbbbea0d514a726c18aedaa406' "$RUNNER_TEMP/session.json" > "$RUNNER_TEMP/prepare.json"
+          if ! node scripts/roadmap-alignment.mjs --verify --base='f0fcfd32046883cbbbea0d514a726c18aedaa406' > "$RUNNER_TEMP/verify.json" 2> "$RUNNER_TEMP/verify.err"; then
+            cat "$RUNNER_TEMP/verify.err"
+            printf 'result=FAIL_%s\n' "$(tail -1 "$RUNNER_TEMP/verify.err" | tr -cd 'A-Za-z0-9_:' | cut -c1-100)" >> "$GITHUB_OUTPUT"
+            exit 1
+          fi
+          node --input-type=commonjs -e 'const p=require(process.argv[1]),q=require(process.argv[2]);for(const k of ["base_head","benchmark_blob","candidate_blob","source_status","session","report","f05_development_stop"])if(JSON.stringify(p[k])!==JSON.stringify(q[k]))throw Error("PREPARE_MISMATCH:"+k)' "$RUNNER_TEMP/prepare.json" "$GITHUB_WORKSPACE/contracts/roadmap-reconciliation.json"
+          echo 'result=PASS_SCOPED' >> "$GITHUB_OUTPUT"
+      - name: Exact V8/V9/V9.2/V9.3 native answers and documentation
         id: tests
         shell: bash
         run: |
-          set -o pipefail
-          if ! node --test --test-name-pattern='V9.3' test/minimum-attributed-witness.test.mjs > "$RUNNER_TEMP/v93.log" 2>&1; then
+          set -euo pipefail
+          if ! node --test test/minimum-attributed-witness.test.mjs > "$RUNNER_TEMP/v93.log" 2>&1; then
             cat "$RUNNER_TEMP/v93.log"
             printf 'result=FAIL_%s\n' "$(grep -m1 '^not ok' "$RUNNER_TEMP/v93.log" | tr -cd 'A-Za-z0-9._ : ' | cut -c1-100)" >> "$GITHUB_OUTPUT"
-            printf 'counts=%s\n' "$(grep -m1 -A2 'error:' "$RUNNER_TEMP/v93.log" | tr '\n' ' ' | tr -cd 'A-Za-z0-9._: ' | cut -c1-150)" >> "$GITHUB_OUTPUT"
             exit 1
           fi
           cat "$RUNNER_TEMP/v93.log"
+          node --test --test-name-pattern='DOC semantic governance' test/documentation-reticulum.test.mjs
+          node --test --test-name-pattern='Engineering measured anatomy' test/repository-simplification-contract.test.mjs
           echo 'result=PASS_SCOPED' >> "$GITHUB_OUTPUT"
-          printf 'counts=%s\n' "$(grep -m1 'v93_turns' "$RUNNER_TEMP/v93.log" | tr -cd 'A-Za-z0-9:,_')" >> "$GITHUB_OUTPUT"
-  witness:
+      - name: Exact extracted V9.2 and V9.3 direct A, original relay and denial
+        id: handoff
+        shell: bash
+        run: |
+          set -euo pipefail
+          if ! node --test --test-name-pattern='K2H SETUP actual extracted first authorized relay' test/session-handoff.test.mjs > "$RUNNER_TEMP/handoff.log" 2>&1; then
+            cat "$RUNNER_TEMP/handoff.log"
+            printf 'result=FAIL_%s\n' "$(grep -m1 -A2 'error:' "$RUNNER_TEMP/handoff.log" | tr '\n' ' ' | tr -cd 'A-Za-z0-9._: ' | cut -c1-150)" >> "$GITHUB_OUTPUT"
+            exit 1
+          fi
+          cat "$RUNNER_TEMP/handoff.log"
+          node --test test/pr3-contract.test.mjs test/oneshell-presentation-owner.test.mjs test/oneshell-r0-project-source.test.mjs
+          echo 'result=PASS_SCOPED' >> "$GITHUB_OUTPUT"
+      - name: Generate native census receipt in disposable checkout
+        id: census
+        shell: bash
+        run: |
+          set -euo pipefail
+          node scripts/architecture-census.mjs --write
+          node scripts/architecture-census.mjs --check
+          node --input-type=commonjs -e 'const r=require("./contracts/architecture-census-receipt.json");console.log("a="+r.census_sha256);console.log("b="+r.strategy_sha256);console.log("counts="+[r.files,r.phase_names,r.edges,r.named_symbols,r.dynamic_unknowns].join("/"))' >> "$GITHUB_OUTPUT"
+      - name: Actual predecessor method migration
+        id: migration
+        shell: bash
+        run: |
+          set -euo pipefail
+          node --test --test-name-pattern='Conditional dialectic source migration' test/adaptive-recurrent-learning.test.mjs
+          echo 'result=PASS_SCOPED' >> "$GITHUB_OUTPUT"
+  hashes:
     needs: qualify
     if: ${{ always() }}
-    name: "V9.3 ${{ needs.qualify.outputs.tests }} / ${{ needs.qualify.outputs.counts }}"
+    name: "Census ${{ needs.qualify.outputs.census_a }} / ${{ needs.qualify.outputs.census_b }} / ${{ needs.qualify.outputs.counts }} / prepare ${{ needs.qualify.outputs.prepare }} / tests ${{ needs.qualify.outputs.tests }} / handoff ${{ needs.qualify.outputs.handoff }} / migration ${{ needs.qualify.outputs.migration }}"
     runs-on: ubuntu-latest
     steps:
-      - run: echo 'Diagnostic only, not product approval.'
+      - run: echo 'Diagnostic readback only, not product approval.'

@@ -598,7 +598,7 @@ test('K2H SETUP actual extracted first authorized relay: diary default and Atlas
   const env={...process.env,IKANT_SESSION_PROVIDER_ENABLED:'0',IKANT_DIARY_OPERATOR_APPROVED:'1',IKANT_DIARY_USER_APPROVED:'1',IKANT_DIARY_APPROVED_SESSION:'first',IKANT_DIARY_OUTPUT_DIR:diaryDir};delete env.IKANT_DIARY_AUTO_ENABLED;
   for(const key of ['IKANT_COGNITION_MODE','IKANT_CHARACTER_MODE','IKANT_EPISTEMIC_REVISION_MODE','IKANT_COGNITIVE_UTILITY_MODE','IKANT_ADAPTIVE_STRATEGY_MODE'])delete env[key];
   const setupPrompt=a.payload.get('project/PROMPT.md').toString('utf8'),setupGuide=a.payload.get('project/INSTALL_SESSION_CHAT.md').toString('utf8');
-  assert.ok(Buffer.byteLength(setupPrompt,'utf8')<8000);assert.match(setupPrompt,/RCI_PRAGMATIC voice/);assert.match(setupGuide,/IKANT_CHARACTER_MODE=RCI_PRAGMATIC/);assert.match(setupPrompt,/else direct A/);assert.match(setupGuide,/Bounded V9\.2 interpretation/);assert.match(a.payload.get('project/ONESHELL_PRESENTATION.md').toString('utf8'),/A discriminating question produced by the verified core is original A/);
+  assert.ok(Buffer.byteLength(setupPrompt,'utf8')<8000);assert.match(setupPrompt,/RCI_PRAGMATIC voice/);assert.match(setupGuide,/IKANT_CHARACTER_MODE=RCI_PRAGMATIC/);assert.match(setupPrompt,/else direct A/);assert.match(setupGuide,/Bounded V9\.2 interpretation/);assert.match(setupGuide,/Bounded V9\.3 adaptive dialectic/);assert.match(a.payload.get('project/ONESHELL_PRESENTATION.md').toString('utf8'),/A discriminating question produced by the verified core is original A/);
   child=spawn(process.execPath,['src/session-bootstrap.mjs','--host-language',a.head,join(dest,'source-lock.json')],{cwd:dest,stdio:['pipe','pipe','pipe'],env});
   const {createInterface}=await import('node:readline');const reader=createInterface({input:child.stdout})[Symbol.asyncIterator]();
   const next=async()=>{const r=await reader.next();assert.equal(r.done,false);return JSON.parse(r.value);};const send=x=>child.stdin.write(JSON.stringify(x)+'\n');
@@ -634,6 +634,21 @@ test('K2H SETUP actual extracted first authorized relay: diary default and Atlas
    assert.equal(owner.oneshell.slots.A,owner.visual.slots.A);assert.equal(owner.owner_receipt.answer_sha256,sha256(owner.oneshell.slots.A));assert.equal(owner.visual.original_a_sha256,owner.owner_receipt.answer_sha256);
    if(i===0)assert.match(owner.oneshell.slots.A,/conta di più il costo o il tempo\?/);else assert.match(owner.oneshell.slots.A,/B è preferibile/);
    const diary=await directNext();assert.equal(diary.status,'DOCUMENT_NOT_CREATED');assert.equal(diary.reason,'DIARY_EXPLICIT_OPT_OUT');assert.equal(diary.turn,i+1);
+  }
+  // V9.3 uses the same verified direct answer path and no extra Host action.
+  const dialecticCases=[
+   ['Spiega il ragionamento: A implica B; B; obiezione: non A; dunque A?',/conclusione A è indeterminata/],
+   ['Spiega il ragionamento: A implica B; B; non A; dunque A?',/conclusione A è confutata/],
+   ['Spiega il ragionamento: [il progetto è finanziato] implica [il progetto parte]; [il progetto è finanziato]; dunque [il progetto parte]?',/è necessaria/]
+  ];
+  for(const [i,[text,expected]] of dialecticCases.entries()){
+   const requestId='v93-'+i,turn=i+3;send({event:'turn',text,requestId,session:'practical'});const owner=await directNext();
+   assert.equal(owner.status,'PASS_SCOPED');assert.equal(owner.source_git_head,a.head);assert.equal(owner.new_turn,true);assert.equal(owner.mcp_invoked,false);
+   assert.equal(owner.language_transport,'LOCAL_CORE_ANSWER_NO_HOST_COMPLETION');assert.equal(owner.owner_receipt.provider_invoked,false);assert.equal(owner.owner_receipt.turn,turn);
+   assert.equal(owner.owner_receipt.request_id,requestId);assert.equal(owner.owner_receipt.request_sha256,sha256(text));
+   assert.equal(owner.oneshell.slots.A,owner.visual.slots.A);assert.equal(owner.owner_receipt.answer_sha256,sha256(owner.oneshell.slots.A));assert.equal(owner.visual.original_a_sha256,owner.owner_receipt.answer_sha256);
+   assert.match(owner.oneshell.slots.A,expected);if(i===0)assert.match(owner.oneshell.slots.A,/Contromodello: A=0, B=1/);
+   const diary=await directNext();assert.equal(diary.status,'DOCUMENT_NOT_CREATED');assert.equal(diary.reason,'DIARY_EXPLICIT_OPT_OUT');assert.equal(diary.turn,turn);
   }
   child.stdin.end();assert.equal(await new Promise(yes=>child.once('close',yes)),0);
   // Actual verified archive with missing operator grant must not admit a turn.

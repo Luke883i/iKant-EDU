@@ -1828,7 +1828,14 @@ function turnClaimSummary(state,now,p){
 // Reuse existing attributed procedural memory, not new beliefs or a learned
 // truth classifier. Transfer only to a recorded matching semantic context.
 function recurrentReflection(intent,state,frame,active=!!frame?.cognition_policy){
- const r=deriveReflectiveFrame(intent.original,{kind:intent.kind,subject:intent.subject_scope,character:active&&rciCharacterEnabled()});
+ // A completely parsed explicit argument delimits the proposition names as data.
+ // Do not let a word within an opaque label choose a different reflective act.
+ // The raw intent, care, evidence, consent and response gates remain unchanged.
+ const typed=active&&cognitionExperimentMode()==='COMPLETE'&&process.env.IKANT_CHARACTER_MODE==='RCI_PRAGMATIC'&&
+   intent.kind==='EXPLAIN'&&intent.subject_scope==='GENERAL'&&/^(?:Spiega il ragionamento: |Explain the argument: )/u.test(intent.original)?dialecticInput(intent.original):null;
+ const scoped=typed?.labels.length&&dialecticProjection(typed.text)?typed.text:intent.original;
+ const r=deriveReflectiveFrame(scoped,{kind:intent.kind,subject:intent.subject_scope,character:active&&rciCharacterEnabled()});
+ if(scoped!==intent.original)r.source_request=intent.original.slice(0,180);
  if(r.constitutional_review&&process.env.IKANT_CHARACTER_MODE==='RCI_PRAGMATIC')r.character_style='PRAGMATIC';
  const arithmetic=active&&r.operations.includes('COUNTEREXAMPLE')?(r.counterexample??boundedCounterexample(intent.original)):null;
  if(arithmetic)r.counterexample=arithmetic;

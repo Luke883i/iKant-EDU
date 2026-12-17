@@ -253,6 +253,9 @@ test('V9.3 opaque textual propositions preserve exact identity across domains',(
   const u=await v9Turn(d93(`[${a}] implica [${b}]; [${b}]; dunque [${a}]`));assert.equal(u.calls,0,u.answer);assert.match(u.answer,/indeterminata/);assert.ok(u.answer.includes(a)&&u.answer.includes(b));
  }
  const n=await v9Turn(d93('[il progetto parte]; dunque [Il progetto parte]'));assert.equal(n.calls,0);assert.match(n.answer,/indeterminata/);
+ const raw=d93('[il museo è aperto] implica [la visita è possibile]; [il museo è aperto]; dunque [la visita è possibile]'),scoped=await v9Turn(raw);
+ assert.equal(scoped.calls,0);assert.deepEqual(scoped.t.result.reflection.operations,[]);assert.equal(scoped.t.result.reflection.source_request,raw.slice(0,180));
+ for(const label of ['sono in lutto','acquista A']){const protectedCase=await v9Turn(d93('['+label+']; dunque ['+label+']'));assert.ok(protectedCase.calls>0,label);}
  const x=await v9Turn(d93('A implica B; A; dunque B'));const y=await v9Turn(d93('A; A implica B; dunque B'));assert.equal(x.answer,y.answer);
 }));
 test('V9.3 independent truth assignments and actual response parity over 512 formal turns',()=>v9Profile(async()=>{
