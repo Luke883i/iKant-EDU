@@ -659,6 +659,7 @@ test('K2H SETUP actual extracted first authorized relay: diary default and Atlas
    assert.equal(owner.owner_receipt.request_id,requestId);assert.equal(owner.owner_receipt.request_sha256,sha256(text));
    assert.equal(owner.oneshell.slots.A,owner.visual.slots.A);assert.equal(owner.owner_receipt.answer_sha256,sha256(owner.oneshell.slots.A));assert.equal(owner.visual.original_a_sha256,owner.owner_receipt.answer_sha256);
    assert.match(owner.oneshell.slots.A,expected);assert.match(owner.oneshell.slots.PROVA,/identity_delivery=LOCAL_CORE_CONSTITUTIONAL_ANSWER/);
+   assert.ok(owner.oneshell.slots.PROVA.length<240,'Host summary should be compact');assert.match(owner.identity_projection.projection_sha256,/^[a-f0-9]{64}$/);assert.equal(owner.identity_projection.delivery,'LOCAL_CORE_CONSTITUTIONAL_ANSWER');assert.equal(owner.identity_projection.authority,0);
    const diary=await directNext();assert.equal(diary.status,'DOCUMENT_NOT_CREATED');assert.equal(diary.reason,'DIARY_EXPLICIT_OPT_OUT');assert.equal(diary.turn,turn);
   }
   child.stdin.end();assert.equal(await new Promise(yes=>child.once('close',yes)),0);

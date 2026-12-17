@@ -132,5 +132,50 @@
       "neutral_survived": true
     },
     "full_native": "REQUIRES_EXACT_SUCCESSOR"
+  },
+  "pr160_convergence": {
+    "source_head": "478bbb36a1a37a357d6fc63a186e5c7da55ad047",
+    "counterexamples": [
+      {
+        "id": "CE9",
+        "scope": "complete measured anatomy",
+        "runs": [
+          50091559450,
+          50091559270,
+          50091559600,
+          50091559296
+        ],
+        "observation": "Native tests reported Engineering measured anatomy covers the complete pinned tree and distribution boundaries. Historical snapshot held 536 paths; candidate has 540 paths.",
+        "disposition": "Regenerated README and software perimeter tables using the exact authenticated snapshot tree 88e2e7c5bd87387a08bd7c851f21ddd81cd6d99c. Preserved all original anatomy assertions and negative controls.",
+        "measurements": {
+          "tracked_files": 540,
+          "bytes": 6282774,
+          "modules": 21,
+          "core_bytes": 244689,
+          "k1_inputs": 38,
+          "k1_bytes": 965306,
+          "handoff_inputs": 26,
+          "handoff_bytes": 885877
+        }
+      },
+      {
+        "id": "CE10",
+        "scope": "Host compact receipt and physical mutation baseline",
+        "runs": [
+          50091277582,
+          50090672092,
+          50089570239
+        ],
+        "observation": "Native failing CEI actual Host JSONL correlation; Host summary should be compact; edu_host_false_model invalid baseline. Reproduced 366-character delegated PROVA without complete HEAD.",
+        "disposition": "Preserve original compact relay summary and retain full validated identity projection in accepted JSONL; typed direct answer gets compact marker, expanded frame full digest; strengthen original Host and extracted-handoff tests without changing caps.",
+        "local_probe": {
+          "delegated_prova_length_without_head": 200,
+          "typed_prova_length_without_head": 203,
+          "identity_tests_passed": 17,
+          "identity_tests_total": 17
+        }
+      }
+    ],
+    "qualification": "Re-run exact new HEAD; no claim of native closure yet. T8 remains independent."
   }
 }

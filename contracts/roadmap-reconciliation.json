@@ -187,17 +187,17 @@
       {
         "path": "README.md",
         "before": "100644 blob 9effcc2a8042a98b806c33381e1bd7071c9f61b1",
-        "after": "100644 blob ed8f2550e3293fc3fe4467fbb3d61bba7f6b8a47"
+        "after": "100644 blob 8308b3c34390926f79b7a50a5a57118da2314e33"
       },
       {
         "path": "archive/research/identity-behavior/evidence.json",
         "before": null,
-        "after": "100644 blob 1a77b6a5abdd1c42f531ed3c7b32773c4295e2ef"
+        "after": "100644 blob e5f1bc13db02667710f09679156047b77db0a945"
       },
       {
         "path": "contracts/documentation-reader-dod.json",
         "before": "100644 blob e91db0636028b7d718f894c3b336b4ecd680072a",
-        "after": "100644 blob 54b43ba5075c225ee06d56ec197e4a26fb8396c5"
+        "after": "100644 blob b876e86d8174f56615492aae5f5cc9c002695667"
       },
       {
         "path": "contracts/knowledge-triangle.json",
@@ -207,7 +207,7 @@
       {
         "path": "contracts/repository-simplification-decisions.json",
         "before": "100644 blob 2d4d62c0f58ac4ec3ab5799d54229be713e91067",
-        "after": "100644 blob 90ca44d7a60765fe79e6efecf07aee88bab37669"
+        "after": "100644 blob efb1987e0fba4c2342b1f964ecf16b600b9d4e44"
       },
       {
         "path": "docs/COGNITIVE_RESPONSIBILITIES.md",
@@ -217,7 +217,7 @@
       {
         "path": "docs/MCP_FIRST_DEVELOPER.md",
         "before": "100644 blob 57bd817f0eef46a511ff38fdbf434482bcfe0e22",
-        "after": "100644 blob 3266c614994b7127cd5e578c30893361f48ff24c"
+        "after": "100644 blob 54b11c27ec1131bc2b867c7e5d8356073ff9d7f1"
       },
       {
         "path": "project/COGNITIVE_BACKLOG_PRESENTATION.md",
@@ -227,12 +227,12 @@
       {
         "path": "project/INSTALL_SESSION_CHAT.md",
         "before": "100644 blob 2bf572c1fb38ebe67777a07776b0eb14f4cf7c8f",
-        "after": "100644 blob 10e9f4aae3193fa847ded23e132417becc6901ab"
+        "after": "100644 blob 63dabdaaf3c0e11ab191007106f183391e4bba20"
       },
       {
         "path": "project/ONESHELL_PRESENTATION.md",
         "before": "100644 blob 19e9e685ec6592a2789c507d4e8f1da170063385",
-        "after": "100644 blob 2a6931f917d34589f4e429c546b4c919ad2339c5"
+        "after": "100644 blob 729fa59a22095649441ede775ade27015954e20f"
       },
       {
         "path": "project/PROMPT.md",
@@ -242,12 +242,12 @@
       {
         "path": "scripts/adaptive-local-adoption.mjs",
         "before": "100644 blob 3957087811231cc2a47c0f3f152d6f208f457a7b",
-        "after": "100644 blob 9a4a44eabc0283235b8fed3a9f4e119e7b90e2de"
+        "after": "100644 blob 59d1b89e60fd8ef0f0f4bc3e096e35d834db2587"
       },
       {
         "path": "scripts/adaptive-recurrent-learning.mjs",
         "before": "100644 blob 07e2959805b1d0e771f94b4bd8cd4e348e7f3082",
-        "after": "100644 blob f1222d29b47cc099c4a198976c431dbfd71e7f0a"
+        "after": "100644 blob 03d2831533f0010280f180ee40e82916ac1d870d"
       },
       {
         "path": "scripts/verify-delivered-session.mjs",
@@ -277,7 +277,7 @@
       {
         "path": "src/session-chat.mjs",
         "before": "100644 blob 09840faef3a8f920f5c5036f60b68449bf58487a",
-        "after": "100644 blob b421d8c511da7f4c21c91f0ee5f3dcbfc7c86591"
+        "after": "100644 blob 24975949bafdb3dd21ba547d73432afe952f2295"
       },
       {
         "path": "test/adaptive-recurrent-learning.test.mjs",
@@ -307,13 +307,18 @@
       {
         "path": "test/session-handoff.test.mjs",
         "before": "100644 blob eec7cb3086d91b202e173ca705193fa7fd0af212",
-        "after": "100644 blob a0bb973b196814a80accadb971edb1a6c7107cc7"
+        "after": "100644 blob 6e3b640c95e5e36e2e695e104ec11d1ec58d8ee4"
+      },
+      {
+        "path": "test/session-host-language.test.mjs",
+        "before": "100644 blob 7435f2c182ecbb98b3a5d1ddc5c6106d634b8953",
+        "after": "100644 blob 90029bffcf58b7ed7a52785a1941f495b8377cca"
       }
     ],
     "decision": "KEEP",
     "intent": "Transplant V9.5 bounded identity projection, actual direct constitutional answers and replay into existing source-bound core; requalify all T1-T7 consumers while preserving prior counterexamples and exact A.",
     "before_assessment": "V9.3 main is exact merged base with four successful workflows. Local V9.5 subset had independently matched runtime blobs but no authentic full-graph qualification; prior migration, census and CI remained open.",
-    "after_assessment": "Exact local subset candidate core and 14 companion blobs read back in authentic Git; rerun 16/16 tests, 616/616 receipts, 7/7 physical lesions and neutral control. Full exact successor native evidence pending. Rebound diary and adaptive pins, appended authentic predecessor migration and source successor, updated setup owner and received-archive tests. Full native and external qualification remain open. Initial authentic roadmap passed; native handoff and product delivery failed; nested test runner skip reproduced locally. Repaired source URL closure without weakening scanner; isolated child test context; refined local 616/616 receipts, 16/16 tests, 7/7 mutations. Exact successor full native evidence pending.",
+    "after_assessment": "Exact local subset candidate core and 14 companion blobs read back in authentic Git; rerun 16/16 tests, 616/616 receipts, 7/7 physical lesions and neutral control. Full exact successor native evidence pending. Rebound diary and adaptive pins, appended authentic predecessor migration and source successor, updated setup owner and received-archive tests. Full native and external qualification remain open. Initial authentic roadmap passed; native handoff and product delivery failed; nested test runner skip reproduced locally. Repaired source URL closure without weakening scanner; isolated child test context; refined local 616/616 receipts, 16/16 tests, 7/7 mutations. Exact successor full native evidence pending. PR160 exact-head native workflow failures exposed stale anatomy path coverage and Host compact PROVA overflow. Regenerated measured docs from authenticated 540-file snapshot; preserve original test cap and put full validated identity witness in accepted JSONL. Local exact source probe 200/203 chars without full source HEAD, 17/17 identity tests; native requalification required.",
     "next_action": "Qualify exact authentic candidate with native snapshot/inventory/prepare/verify, source-bound census, checkpoint migration, received archive and all inherited CI; keep T8 and external FIELD open. Stop on any regression or stale source.",
     "rollback": "Explicit operator OFF before a new process or revert the bounded successor and generated records; verify receipts in trusted source/profile epoch; no replay, durable state or permission change.",
     "external": "BLOCKED_EXTERNAL",
@@ -342,6 +347,12 @@
         "counterexample": "New actual-predecessor test and received archive oracle must pass on full authentic successor; no prior ZIP can establish this.",
         "oracle": "test/adaptive-recurrent-learning.test.mjs; test/product-delivery.test.mjs; exact-head voting CI",
         "status": "NOT_RUN"
+      },
+      {
+        "hypothesis": "Adding source-bound identity and new tracked tests preserves historical documentation coverage and compact Host receipt consumers.",
+        "counterexample": "Actual PR160 Surface/Composition/Access/Ranking native anatomy failures at 540 vs 536 paths; native CEI Host summary >240 and mutation baseline invalid. Local reproduced 366-char delegated PROVA without complete HEAD; corrected compact 200/203, no cap change; updated measured anatomy, full witness in JSONL, exact native retest pending.",
+        "oracle": "test/repository-simplification-contract.test.mjs; test/session-host-language.test.mjs; test/cei-local.test.mjs; test/session-handoff.test.mjs; test/falsify.mjs",
+        "status": "REFUTED"
       }
     ],
     "enterprise": {
@@ -354,7 +365,7 @@
       "survivors": "Delegated open-language adverse claims; old verifier acceptance without identity semantics; independent equal-token benefit T8 and external FIELD remain open.",
       "stop_or_replan_reason": "Keep engineering route and halt promotion on actual native regression, stale base or missing evidence; T8 is a separate research gate.",
       "stalled": false,
-      "blocker": "Exact successor census and full native voting CI not yet observed.",
+      "blocker": "Exact successor all voting workflow closure and regenerated final census still require native witness.",
       "affected_acceptance": "OPEN",
       "impacts": {
         "BOOTSTRAP": {

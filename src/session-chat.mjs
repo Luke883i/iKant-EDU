@@ -113,7 +113,13 @@ export function sessionChatOneShell({result,state,text,media=null,principal,sess
     'Verificare la sorgente eseguita e la consegna effettiva prima di attribuire un turno al prodotto.'
  };
  const identity=result.response_observation?.identity_projection;
- if(identity)slots.PROVA+='; identity_projection_sha256='+identity.projection_sha256+'; identity_delivery='+identity.delivery+'.';
+ if(identity){
+  // The full validated witness stays in JSONL; compact Host telemetry retains
+  // the existing receipt budget and never promotes delegated semantics.
+  if(compactHostFrame){
+   if(identity.delivery==='LOCAL_CORE_CONSTITUTIONAL_ANSWER')slots.PROVA=slots.PROVA.replace('ricevuta completa nel record JSONL (nessun link creato).','identity_delivery='+identity.delivery+'; JSONL.');
+  }else slots.PROVA+='; identity_projection_sha256='+identity.projection_sha256+'; identity_delivery='+identity.delivery+'.';
+ }
  const rendered=renderOneShell(slots);
  return Object.freeze({schema:'ikant-edu-oneshell/1',origin:'SESSION_CHAT_LOCAL_NODE',
   receipt_class:'LOCAL_SOFTWARE_SELF_RECEIPT',native_chat_delivery:'NOT_ATTESTED',
@@ -274,6 +280,7 @@ export function createSessionChatRuntime({vault=new StateVault(),principal='sess
     source_origin:'LOCAL_READBACK_NOT_GITHUB_ATTESTATION',
     answer:result.result.answer,receipt:result.result.receipt,persistence:result.persistence,
     permissions:result.result.permissions,oneshell:frame,visual,new_turn:true,
+    ...(result.result.response_observation?.identity_projection?{identity_projection:Object.freeze({...result.result.response_observation.identity_projection})}:{}),
     ...(result.result.central_coherence.schema==='ikant-edu-central-coherence/2'?{central_coherence:result.result.central_coherence}:{}),
     ...(readerHtml?{reader_html:reader}:{})});
  }
@@ -455,6 +462,7 @@ function hostIngressAccepted(raw,text,sourceReceipt){
    status:'PASS_SCOPED',origin:'SESSION_CHAT_LOCAL_NODE',
    owner_status:raw.status,new_turn:true,source_git_head:sourceReceipt.expected_head,
    owner_receipt:raw.receipt,oneshell:raw.oneshell,visual:raw.visual,
+   ...(raw.identity_projection?{identity_projection:raw.identity_projection}:{}),
    native_chat_delivery:'NOT_ATTESTED',mcp_invoked:false});
 }
 /** Ingress owns no cognition. Every accepted line maps to exactly one attempt;
