@@ -547,10 +547,10 @@
       }
     ],
     "bindings": {
-      "README.md": "55f9448f0f907fc1b127c76fa656e5829077db17",
+      "README.md": "9effcc2a8042a98b806c33381e1bd7071c9f61b1",
       "AGENTS.md": "4ba2bba1a0a2ac9511c8c9e9d8f71d91a337a5b6",
       "docs/COGNITIVE_RESPONSIBILITIES.md": "5da01eae992ffc02ab3ba86a010e8f1b381772b0",
-      "docs/MCP_FIRST_DEVELOPER.md": "4e022a6f4a0371c6f4ac68a87b0e2c46df02785e",
+      "docs/MCP_FIRST_DEVELOPER.md": "57bd817f0eef46a511ff38fdbf434482bcfe0e22",
       "contracts/adaptive-convergence-qualification.json": "65f536717305a8746cc56e3d4c465fc92badf890",
       "contracts/adaptive-local-adoption.json": "247f2fad4669baea73b9c674bb892bf5792f8671",
       "contracts/adaptive-recurrent-learning.json": "0446147f6c397ae9303612f50aaa10771ff60c6e",

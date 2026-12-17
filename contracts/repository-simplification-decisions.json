@@ -4100,6 +4100,17 @@
       "external_release": "BLOCKED_EXTERNAL",
       "files": [
         {
+          "path": "README.md",
+          "before": {
+            "mode": "100644",
+            "sha": "55f9448f0f907fc1b127c76fa656e5829077db17"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "9effcc2a8042a98b806c33381e1bd7071c9f61b1"
+          }
+        },
+        {
           "path": "contracts/documentation-reader-dod.json",
           "before": {
             "mode": "100644",
@@ -4107,7 +4118,7 @@
           },
           "after": {
             "mode": "100644",
-            "sha": "e95bff96fc7da65fc948838549087529a0181f87"
+            "sha": "d42b7fdc275b4781357f3e10623857ec993d4e3f"
           }
         },
         {
@@ -4130,6 +4141,17 @@
           "after": {
             "mode": "100644",
             "sha": "5da01eae992ffc02ab3ba86a010e8f1b381772b0"
+          }
+        },
+        {
+          "path": "docs/MCP_FIRST_DEVELOPER.md",
+          "before": {
+            "mode": "100644",
+            "sha": "4e022a6f4a0371c6f4ac68a87b0e2c46df02785e"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "57bd817f0eef46a511ff38fdbf434482bcfe0e22"
           }
         },
         {

@@ -185,9 +185,14 @@
     "after_next": "ENGINEERING",
     "changes": [
       {
+        "path": "README.md",
+        "before": "100644 blob 55f9448f0f907fc1b127c76fa656e5829077db17",
+        "after": "100644 blob 9effcc2a8042a98b806c33381e1bd7071c9f61b1"
+      },
+      {
         "path": "contracts/documentation-reader-dod.json",
         "before": "100644 blob b43d9fbde50c8a129734daea95f268464547edd6",
-        "after": "100644 blob e95bff96fc7da65fc948838549087529a0181f87"
+        "after": "100644 blob d42b7fdc275b4781357f3e10623857ec993d4e3f"
       },
       {
         "path": "contracts/knowledge-triangle.json",
@@ -197,12 +202,17 @@
       {
         "path": "contracts/repository-simplification-decisions.json",
         "before": "100644 blob 840f376b95bae52ae66c22610efc02f5c48a1e7d",
-        "after": "100644 blob 3def267a3fd09cedf39799a51b1a8ff989017202"
+        "after": "100644 blob 933992479e925f68d548bcde264c3dab2585c3bf"
       },
       {
         "path": "docs/COGNITIVE_RESPONSIBILITIES.md",
         "before": "100644 blob cf5fd96bec047ddcf65dd66b284967280ba5252e",
         "after": "100644 blob 5da01eae992ffc02ab3ba86a010e8f1b381772b0"
+      },
+      {
+        "path": "docs/MCP_FIRST_DEVELOPER.md",
+        "before": "100644 blob 4e022a6f4a0371c6f4ac68a87b0e2c46df02785e",
+        "after": "100644 blob 57bd817f0eef46a511ff38fdbf434482bcfe0e22"
       },
       {
         "path": "scripts/adaptive-local-adoption.mjs",
@@ -238,7 +248,7 @@
     "decision": "KEEP",
     "intent": "Absorb the bounded minimum attributed-family witness into the existing clean transitive path consumer, preserve actual answers, selective revocation, source ownership and historical evidence, without adding a cognitive writer or faculty.",
     "before_assessment": "The initial pre-PR direct library tests passed but full native CI exposed source drift in adaptive adoption and delivery plus an inherited roadmap packet. The main baseline remains unchanged; no general epistemic superiority is asserted.",
-    "after_assessment": "The exact core and test blobs passed 10 local tests with 2048 graphs and 5 physical lesions in the earlier isolated run, neutral control preserved; dependent source pins, explicit checkpoint migration oracle, current documentation and append-only successor are updated. Full native qualification of this successor remains pending.",
+    "after_assessment": "The exact core and test blobs passed 10 local tests with 2048 graphs and 5 physical lesions in the earlier isolated run, neutral control preserved; dependent source pins, explicit checkpoint migration oracle, current documentation and append-only successor are updated. Full native qualification of this successor remains pending. Subsequent native CI refuted completeness of the old measured anatomy: new test path was absent from its pinned tree. Refresh README and developer guide to the exact 31bbf149 ancestor tree, retain all historic oracles and update live documentation bindings. Native requalification of this repair pending.",
     "next_action": "Qualify the exact successor on an authentic Git checkout using roadmap snapshot/inventory/prepare, census and all inherited native oracles; retain E2 and independent K1.REVIEW.",
     "rollback": "Revert this branch's bounded successor and generated records; prior checkpoints stay bound to the exact prior source, and explicit migration alone may requalify them. No live cognitive state touched.",
     "external": "BLOCKED_EXTERNAL",
@@ -267,6 +277,18 @@
         "counterexample": "Reopen authentic predecessor, require explicit migration, deny forged checkpoint, requalify old credit and preserve prior veto and state.",
         "oracle": "test/adaptive-recurrent-learning.test.mjs; test/product-delivery.test.mjs; exact-head native CI",
         "status": "NOT_RUN"
+      },
+      {
+        "hypothesis": "Adding a new tracked test file preserves the historical anatomy path-set invariant without refreshing its snapshot.",
+        "counterexample": "Proposition Composition, Functional Access, Surface Unification and Memory Ranking workflows report Engineering measured anatomy failure on 31bbf149; existing snapshot has 535 paths versus 536 current.",
+        "oracle": "test/repository-simplification-contract.test.mjs verifyMeasuredAnatomy; run 50016991644",
+        "status": "REFUTED"
+      },
+      {
+        "hypothesis": "The new exact historical snapshot and distribution measurements preserve the complete path and size invariant.",
+        "counterexample": "Recompute all root and module sizes, validate exact K1 and handoff perimeter, and reject existing physical table mutations on the successor.",
+        "oracle": "Engineering measured anatomy native test and inherited qualification",
+        "status": "NOT_RUN"
       }
     ],
     "enterprise": {
@@ -285,10 +307,12 @@
         "BOOTSTRAP": {
           "decision": "UNKNOWN",
           "reason": "Changed delivered core or coupled owner requires native consumer requalification; no claim of external delivery.",
-          "consumer_evidence": "Exact blob readback, local 10-test direct-library run; pre-PR native CI failed on old source-coordinate pins, roadmap and delivery. Successor native evidence pending.",
+          "consumer_evidence": "Exact blob readback, local 10-test direct-library run; pre-PR native CI failed on old source-coordinate pins, roadmap and delivery. Successor native evidence pending. Final candidate 31bbf149 passed recipient/handoff/build but inherited measured anatomy failed after introducing one tracked test file; snapshot updated from its exact tree.",
           "changed_paths": [
+            "README.md",
             "contracts/documentation-reader-dod.json",
             "docs/COGNITIVE_RESPONSIBILITIES.md",
+            "docs/MCP_FIRST_DEVELOPER.md",
             "src/cognitive-backlog.mjs",
             "src/core.mjs"
           ],
@@ -300,10 +324,12 @@
         "HANDOFF": {
           "decision": "UNKNOWN",
           "reason": "Changed delivered core or coupled owner requires native consumer requalification; no claim of external delivery.",
-          "consumer_evidence": "Exact blob readback, local 10-test direct-library run; pre-PR native CI failed on old source-coordinate pins, roadmap and delivery. Successor native evidence pending.",
+          "consumer_evidence": "Exact blob readback, local 10-test direct-library run; pre-PR native CI failed on old source-coordinate pins, roadmap and delivery. Successor native evidence pending. Final candidate 31bbf149 passed recipient/handoff/build but inherited measured anatomy failed after introducing one tracked test file; snapshot updated from its exact tree.",
           "changed_paths": [
+            "README.md",
             "contracts/documentation-reader-dod.json",
             "docs/COGNITIVE_RESPONSIBILITIES.md",
+            "docs/MCP_FIRST_DEVELOPER.md",
             "src/cognitive-backlog.mjs",
             "src/core.mjs"
           ],
