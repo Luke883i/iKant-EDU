@@ -15,7 +15,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 'f5027ea2a8fe8db19d845ad87c8eb3ee389d1300'
+          ref: '3110f5c0384e2d7763a794a736ab972f02cc6e34'
           fetch-depth: 0
           persist-credentials: false
       - uses: actions/setup-node@v4
@@ -26,7 +26,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          test "$(git rev-parse HEAD)" = 'f5027ea2a8fe8db19d845ad87c8eb3ee389d1300'
+          test "$(git rev-parse HEAD)" = '3110f5c0384e2d7763a794a736ab972f02cc6e34'
           printf 'null\n' > "$RUNNER_TEMP/session.json"
           node scripts/roadmap-alignment.mjs --snapshot > "$RUNNER_TEMP/snapshot.json"
           node scripts/roadmap-alignment.mjs --inventory > "$RUNNER_TEMP/inventory.json"
@@ -36,6 +36,8 @@ jobs:
           echo 'result=PASS_SCOPED' >> "$GITHUB_OUTPUT"
       - name: Exact historical anatomy and physical negative controls
         run: node --test --test-name-pattern='Engineering measured anatomy' test/repository-simplification-contract.test.mjs
+      - name: Semantic documentation governance, historical links and physical lesions
+        run: node --test --test-name-pattern='DOC semantic governance' test/documentation-reticulum.test.mjs
       - name: Generate native census receipt in disposable checkout
         id: census
         shell: bash
