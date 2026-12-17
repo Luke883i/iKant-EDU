@@ -15,7 +15,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: '94a95d2dbd4eeb1af59cd264091db8a601166bcf'
+          ref: 'f5027ea2a8fe8db19d845ad87c8eb3ee389d1300'
           fetch-depth: 0
           persist-credentials: false
       - uses: actions/setup-node@v4
@@ -26,7 +26,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          test "$(git rev-parse HEAD)" = '94a95d2dbd4eeb1af59cd264091db8a601166bcf'
+          test "$(git rev-parse HEAD)" = 'f5027ea2a8fe8db19d845ad87c8eb3ee389d1300'
           printf 'null\n' > "$RUNNER_TEMP/session.json"
           node scripts/roadmap-alignment.mjs --snapshot > "$RUNNER_TEMP/snapshot.json"
           node scripts/roadmap-alignment.mjs --inventory > "$RUNNER_TEMP/inventory.json"
@@ -34,6 +34,8 @@ jobs:
           node scripts/roadmap-alignment.mjs --verify --base='ff2c898902d1829754928c608f94e6d5cc984fc5' > "$RUNNER_TEMP/verify.json"
           node --input-type=commonjs -e 'const p=require(process.argv[1]),q=require(process.argv[2]);for(const k of ["base_head","benchmark_blob","candidate_blob","source_status","session","report","f05_development_stop"])if(JSON.stringify(p[k])!==JSON.stringify(q[k]))throw Error("PREPARE_MISMATCH:"+k)' "$RUNNER_TEMP/prepare.json" "$GITHUB_WORKSPACE/contracts/roadmap-reconciliation.json"
           echo 'result=PASS_SCOPED' >> "$GITHUB_OUTPUT"
+      - name: Exact historical anatomy and physical negative controls
+        run: node --test --test-name-pattern='Engineering measured anatomy' test/repository-simplification-contract.test.mjs
       - name: Generate native census receipt in disposable checkout
         id: census
         shell: bash
