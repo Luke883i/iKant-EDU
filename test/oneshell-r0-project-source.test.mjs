@@ -49,7 +49,7 @@ function verifyProjectLogoContract({prompt,owner,guide,bytes}){
  assert.match(owner.split('\n').find(x=>x.startsWith('| **R0**'))??'',/Project image Source/);
  assert.match(owner,/A, canonical status, software B and full receipts are not subject to a word cap/);
  for(const value of ['**One-time R0 setup','upload the actual canonical',
-   'assets/branding/ikant-oneshell.png','two distinct Project Sources',
+   'assets/branding/ikant-oneshell.png','one optional image Project Source',
    'Repository visibility is PUBLIC','not reliable visual assets',expected])
   assert.ok(guide.includes(value),'Missing installation rule: '+value);
  assert.match(guide,/No Node execution or A authority follows from a logo/);
@@ -94,7 +94,7 @@ test('R0 falsification: source drift, phantom image, missing Host rule and false
   {...initial,owner:initial.owner.replace('real Host image-capable visual element','repository-relative Markdown path')},
   {...initial,owner:initial.owner.replace(expected,'0'.repeat(64))},
   {...initial,guide:initial.guide.replace('upload the actual canonical','copy only the filename')},
-  {...initial,guide:initial.guide.replace('two distinct Project Sources','one Markdown file only')},
+  {...initial,guide:initial.guide.replace('one optional image Project Source','one Markdown file only')},
   {...initial,guide:initial.guide.replace('Repository visibility is PUBLIC','Repository visibility is PRIVATE')},
   {...initial,guide:initial.guide.replace('No Node execution or A authority follows from a logo','A is verified when the image appears')}
  ];

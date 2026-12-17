@@ -4,7 +4,7 @@
 
 *Cognition beyond the model.*
 
-**A fluent AI answer is not necessarily a justified one.** iKant-EDU is experimental cognitive software for epistemic-semantic governance: inspectable admission boundary, attribution, challenge and authorized revision, distinct from neural language generation.
+**Fluency is not justification.** iKant-EDU is experimental cognitive software for epistemic-semantic governance: attributed evidence, inspectable admission, challenge and authorized revision. Models may generate; core governs; people judge.
 
 ## Anatomy and size
 
@@ -85,7 +85,7 @@ Send one JSON line; repeat its request ID to test replay:
 {"text":"Which evidence is contested?","requestId":"example-001","session":"local"}
 ```
 
-MCP stdio: `npm run mcp`. ChatGPT: [authorized Project handoff](project/INSTALL_SESSION_CHAT.md), [ChatGPT Project instructions](project/PROMPT.md); install each Project Source separately. The [Host-language bridge](docs/EDU_HOST_LANGUAGE_BRIDGE.md) is **not** automatically connected to ChatGPT. [MCP integration](docs/K4_CHATGPT_PLUGIN_PROJECT_PARITY.md) needs separate client/deployment evidence. Fallback without provider is narrow.
+MCP stdio: `npm run mcp`. ChatGPT: [authorized Project handoff](project/INSTALL_SESSION_CHAT.md), [ChatGPT Project instructions](project/PROMPT.md); source-led welcome, expandable engineering details, pinned instructions, optional image Project Source, verified storyboard. [Host-language bridge](docs/EDU_HOST_LANGUAGE_BRIDGE.md) is **not** automatically connected. [MCP integration](docs/K4_CHATGPT_PLUGIN_PROJECT_PARITY.md) needs separate client/deployment evidence. Fallback without provider is narrow.
 
 Maintenance requires the full Git checkout: `npm test` and `npm run falsify`.
 

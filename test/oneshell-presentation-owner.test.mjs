@@ -12,7 +12,7 @@ const rows=owner.split('\n').filter(line=>/^\| \*\*R[0-6]\*\*/.test(line));
 
 function verifyContract(v){
  for(const s of ['sole **Host presentation','Authority = `0`','src/oneshell.mjs',
-  'src/oneshell-visual.mjs','project/PROMPT.md','ChatGPT Project Source',
+  'src/oneshell-visual.mjs','project/PROMPT.md','not a required ChatGPT Project Source',
   'R0 is **header, not a software slot**','**Unlabelled A**',
   '**Host/Local Agent**','**PROVA**','**EDGE**','**NEXT**',
   'SHA-256 readback','20 words','six semantic slots','EXTERNAL'])
@@ -63,7 +63,7 @@ test('Physical source counterexamples: removing Host owner slot or adding Host A
  for(const mutated of [
   owner.replace('| **R4** |','| **R9** |'),
   owner.replace('**none** — never generate, edit, translate, summarize or shorten A.','Riassumi la risposta A come Host.'),
-  owner.replace('ChatGPT Project Source','Some other file')
+  owner.replace('not a required ChatGPT Project Source','required ChatGPT Project Source')
  ])assert.throws(()=>verifyContract(mutated));
 });
 
@@ -108,7 +108,7 @@ test('OS/2 single presentation owner, ordered epistemic representations and fail
  assert.match(source[1],/ESITO → A → B → PROVA → EDGE → NEXT/);
  const constraints=[
   [0,'same-HEAD `project/ONESHELL_PRESENTATION.md`'],[0,'(sole UI owner)'],
-  [0,'H0 ONLY ONE LINK: exact artifact; never run, repo, API or Atlas URL'],[0,'both zero links, no old link'],
+  [0,'H0 ONLY ONE LINK: exact artifact; never run, repo, API or Atlas URL'],[0,'both zero operational links, no old link'],
   [1,'PROMPT owns route/authority, this file owns placement, visibility and evidence representations'],
   [1,'Native-first, one frame'],[1,'one contiguous graphical frame (not six cards)'],
   [1,'Never choose a plain Markdown answer merely because Node is absent'],[1,'H0 isolation rule (H0 ONLY ONE LINK)'],
