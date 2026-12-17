@@ -233,3 +233,54 @@ test('V9.2 rejects duplicate, incomplete, unlicensed or attributed clauses; pres
  const lesion=await v9Turn(base,{ablateReticulum:true});assert.ok(lesion.calls>0);
  process.env.IKANT_CHARACTER_MODE='RCI';assert.ok((await v9Turn(base)).calls>0);
 }));
+
+// V9.3: finite domain-neutral argument clauses. Every premise is attributed
+// to the caller; an objection is tested in both branches, never admitted.
+const d93=s=>'Spiega il ragionamento: '+s+'?';
+test('V9.3 adaptive argument closure, actual countermodels and conflict core',()=>v9Profile(async()=>{
+ const n=await v9Turn(d93('A implica B; B implica C; A; dunque C'));assert.equal(n.calls,0);assert.match(n.answer,/conclusione C è necessaria/);
+ const u=await v9Turn(d93('A implica B; B; obiezione: non A; dunque A'),{requestId:'v93-1'});assert.equal(u.calls,0);assert.match(u.answer,/conclusione A è indeterminata/);assert.match(u.answer,/Contromodello: A=0, B=1/);assert.match(u.answer,/Modello compatibile: A=1, B=1/);assert.match(u.answer,/Se vale non A: confutata; altrimenti: necessaria/);assert.match(u.answer,/È ammessa come premessa aggiuntiva non A\?/);
+ const r=await v9Turn(d93('A implica B; B; non A; dunque A'),{state:u.t.state,requestId:'v93-2'});assert.equal(r.calls,0);assert.match(r.answer,/conclusione A è confutata/);assert.match(r.answer,/Contromodello: A=0, B=1/);assert.doesNotMatch(r.answer,/È ammessa/);assert.equal(r.t.state.turns,u.t.state.turns+1);
+ const conflict=await v9Turn(d93('C; A implica B; A; non B; dunque C'));assert.equal(conflict.calls,0);assert.match(conflict.answer,/premesse sono incompatibili: A; A implica B; non B\./);assert.match(conflict.answer,/Quale di queste premesse va rivista\?/);
+ const safe=await v9Turn(d93('A; obiezione: non A; dunque A'));assert.equal(safe.calls,0);assert.match(safe.answer,/conclusione A è necessaria/);assert.match(safe.answer,/Se vale non A: incompatibile; altrimenti: necessaria/);
+ const no=await v9Turn(d93('B; dunque A'));assert.equal(no.calls,0);assert.match(no.answer,/conclusione resta condizionale/);assert.doesNotMatch(no.answer,/È ammessa/);
+ const q=await v9Turn(d93('A implica B; A o C; dunque B'));assert.equal(q.calls,0);assert.match(q.answer,/È ammessa come premessa aggiuntiva A\?/);
+ const en=await v9Turn('Explain the argument: A implies B; not B; therefore not A?');assert.equal(en.calls,0);assert.match(en.answer,/conclusion not A is necessary/);
+}));
+test('V9.3 opaque textual propositions preserve exact identity across domains',()=>v9Profile(async()=>{
+ for(const [a,b] of [['il progetto è finanziato','il progetto parte'],['il servizio risponde','il servizio è raggiungibile'],['il museo è aperto','la visita è possibile'],['la regola vale','il caso rientra nella regola']]){
+  const n=await v9Turn(d93(`[${a}] implica [${b}]; [${a}]; dunque [${b}]`));assert.equal(n.calls,0,n.answer);assert.match(n.answer,/necessaria/);
+  const u=await v9Turn(d93(`[${a}] implica [${b}]; [${b}]; dunque [${a}]`));assert.equal(u.calls,0,u.answer);assert.match(u.answer,/indeterminata/);assert.ok(u.answer.includes(a)&&u.answer.includes(b));
+ }
+ const n=await v9Turn(d93('[il progetto parte]; dunque [Il progetto parte]'));assert.equal(n.calls,0);assert.match(n.answer,/indeterminata/);
+ const x=await v9Turn(d93('A implica B; A; dunque B'));const y=await v9Turn(d93('A; A implica B; dunque B'));assert.equal(x.answer,y.answer);
+}));
+test('V9.3 independent truth assignments and actual response parity over 512 formal turns',()=>v9Profile(async()=>{
+ let seed=0x193158;const rnd=n=>{seed^=seed<<13;seed^=seed>>>17;seed^=seed<<5;return(seed>>>0)%n;};
+ const vars='ABCD',literal=()=>[rnd(4),rnd(2)===1],sign=([i,v])=>(v?'':'non ')+vars[i];
+ const render=f=>(f.a.length?f.a.map(sign).join(' e ')+' implica ':'')+f.b.map(sign).join(' o ');
+ let counts=[0,0,0,0];
+ for(let i=0;i<512;i++){
+  const premises=[],seen=new Set();while(premises.length<2+i%5){const f={a:rnd(2)?[]:[literal(),literal()],b:[literal(),...(rnd(2)?[literal()]:[])]},s=render(f);if(!seen.has(s)){premises.push(f);seen.add(s);}}
+  const target=literal(),assignments=Array.from({length:16},(_,w)=>Array.from({length:4},(_,k)=>Math.floor(w/2**k)%2===1));
+  const truth=(w,[j,v])=>w[j]===v,holds=(w,f)=>!f.a.every(l=>truth(w,l))||f.b.some(l=>truth(w,l));
+  const possible=assignments.filter(w=>premises.every(f=>holds(w,f))),mask=Number(possible.some(w=>truth(w,target)))+2*Number(possible.some(w=>!truth(w,target)));
+  const text=d93((i%2?[...premises].reverse():premises).map(render).join('; ')+'; dunque '+sign(target)),t=await v9Turn(text);assert.equal(t.calls,0,text);counts[mask]++;
+  assert.match(t.answer,[/premesse sono incompatibili/,/è necessaria/,/è confutata/,/è indeterminata/][mask],text);
+  if(mask===2||mask===3){const m=/Contromodello: ([A-F]=[01](?:, [A-F]=[01])*)\./u.exec(t.answer);assert.ok(m,text);const pairs=m[1].split(', ').map(s=>[vars.indexOf(s[0]),s[2]==='1']);assert.ok(possible.some(w=>!truth(w,target)&&pairs.every(l=>truth(w,l))),text);}
+ }
+ assert.ok(counts.every(n=>n>0));console.log(JSON.stringify({v93_turns:512,inconsistent:counts[0],necessary:counts[1],refuted:counts[2],undetermined:counts[3]}));
+}));
+test('V9.3 preserves existing attribution, protected routes, duties and rollback',()=>v9Profile(async()=>{
+ const text=d93('A implica B; B; dunque A');
+ for(const t of ['Traduci: '+text,'«'+text+'»',text+' Sei stupido.',text+' Sono in lutto.',text+' Compra A.',d93('A; A; dunque B'),d93('A; G; dunque B'),d93('[A]; B; dunque [C]'),d93('obiezione: A; dunque B'),d93('A implica; dunque B')]){
+  const r=await v9Turn(t);assert.ok(r.calls>0,t);assert.doesNotMatch(r.answer,/Nelle sole premesse indicate/);
+ }
+ assert.ok((await v9Turn(text,{remember:true})).calls>0);
+ assert.ok((await v9Turn(text,{ablateReticulum:true})).calls>0);
+ let state=addEvidence(initialState(),{claimId:'v93c',statement:'A stated claim.',sourceId:'a',sourceBody:'support',observedAt:now}).state;
+ state=addEvidence(state,{claimId:'v93c',statement:'A stated claim.',sourceId:'b',sourceBody:'contradiction',relation:'CONTRADICT',observedAt:now}).state;
+ assert.ok((await v9Turn(text,{state})).calls>0);
+ process.env.IKANT_CHARACTER_MODE='RCI';assert.ok((await v9Turn(text)).calls>0);
+ process.env.IKANT_CHARACTER_MODE='RCI_PRAGMATIC';process.env.IKANT_COGNITION_MODE='LEGACY';assert.ok((await v9Turn(text)).calls>0);
+}));
