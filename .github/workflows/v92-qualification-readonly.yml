@@ -18,7 +18,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: '4edcf1c2485691ff256ff9197a15278bd4cdc4f7'
+          ref: '006ce1ebf9ff504c01c82bb21ad6dc0306eb2b23'
           fetch-depth: 0
           persist-credentials: false
       - uses: actions/setup-node@v4
@@ -29,12 +29,16 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          test "$(git rev-parse HEAD)" = '4edcf1c2485691ff256ff9197a15278bd4cdc4f7'
+          test "$(git rev-parse HEAD)" = '006ce1ebf9ff504c01c82bb21ad6dc0306eb2b23'
           printf 'null\n' > "$RUNNER_TEMP/session.json"
           node scripts/roadmap-alignment.mjs --snapshot > "$RUNNER_TEMP/snapshot.json"
           node scripts/roadmap-alignment.mjs --inventory > "$RUNNER_TEMP/inventory.json"
           node scripts/roadmap-alignment.mjs --prepare 'cee66a52b923145575bc2cec6c9843ffdd154f25' "$RUNNER_TEMP/session.json" > "$RUNNER_TEMP/prepare.json"
-          node scripts/roadmap-alignment.mjs --verify --base='cee66a52b923145575bc2cec6c9843ffdd154f25' > "$RUNNER_TEMP/verify.json"
+          if ! node scripts/roadmap-alignment.mjs --verify --base='cee66a52b923145575bc2cec6c9843ffdd154f25' > "$RUNNER_TEMP/verify.json" 2> "$RUNNER_TEMP/verify.err"; then
+            cat "$RUNNER_TEMP/verify.err"
+            printf 'result=FAIL_%s\n' "$(tail -1 "$RUNNER_TEMP/verify.err" | tr -cd 'A-Za-z0-9_:' | cut -c1-100)" >> "$GITHUB_OUTPUT"
+            exit 1
+          fi
           node --input-type=commonjs -e 'const p=require(process.argv[1]),q=require(process.argv[2]);for(const k of ["base_head","benchmark_blob","candidate_blob","source_status","session","report","f05_development_stop"])if(JSON.stringify(p[k])!==JSON.stringify(q[k]))throw Error("PREPARE_MISMATCH:"+k)' "$RUNNER_TEMP/prepare.json" "$GITHUB_WORKSPACE/contracts/roadmap-reconciliation.json"
           echo 'result=PASS_SCOPED' >> "$GITHUB_OUTPUT"
       - name: Exact V8/V9/V9.2 answers, document governance and anatomy
@@ -51,7 +55,12 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          node --test --test-name-pattern='K2H SETUP actual extracted first authorized relay' test/session-handoff.test.mjs
+          if ! node --test --test-name-pattern='K2H SETUP actual extracted first authorized relay' test/session-handoff.test.mjs > "$RUNNER_TEMP/handoff.log" 2>&1; then
+            cat "$RUNNER_TEMP/handoff.log"
+            printf 'result=FAIL_%s\n' "$(grep -m1 -E 'error:|failureType:|not ok' "$RUNNER_TEMP/handoff.log" | tr -cd 'A-Za-z0-9_:' | cut -c1-100)" >> "$GITHUB_OUTPUT"
+            exit 1
+          fi
+          cat "$RUNNER_TEMP/handoff.log"
           node --test test/pr3-contract.test.mjs test/oneshell-presentation-owner.test.mjs test/oneshell-r0-project-source.test.mjs
           echo 'result=PASS_SCOPED' >> "$GITHUB_OUTPUT"
       - name: Generate native census receipt in disposable checkout
