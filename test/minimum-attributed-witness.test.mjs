@@ -143,3 +143,57 @@ test('2048 held-out directed multigraphs: exact minimum or no support, and actua
  }
  console.log(JSON.stringify({scenarios:2048,connected,unconnected}));
 });
+// V9 bounded practical dialogue: only a preference that can change the result
+// is worth asking for. All values are hypothetical caller premises.
+const v9Model=(ac,at,bc,bt,priority='',preferred='',en=false)=>en?
+ `I should choose: A costs ${ac} euros and takes ${at} minutes; B costs ${bc} euros and takes ${bt} minutes.${priority?' Priority: '+priority+'.':''}${preferred?' I prefer '+preferred+'.':''}`:
+ `Devo decidere: A costa ${ac} euro e richiede ${at} minuti; B costa ${bc} euro e richiede ${bt} minuti.${priority?' Priorità: '+priority+'.':''}${preferred?' Preferisco '+preferred+'.':''}`;
+async function v9Turn(text,options={}){
+ const state=options.state??initialState(),before=structuredClone(state);let calls=0;
+ const t=await cognitiveTurn({text,state,now,requestId:'v9-bounded',provider:async()=>{calls++;return 'The supplied premises require a bounded comparison.';},...options});
+ assert.deepEqual(state,before);assert.equal(verifyLocalTurnReceipt({state:t.state,result:t.result,text}),true);
+ assert.equal(t.result.integration.action_authorized,false);
+ assert.equal(t.result.integration.independent_world_evidence,false);
+ assert.deepEqual(t.state.claims,state.claims);
+ return {answer:t.result.answer,calls,t};
+}
+async function v9Profile(fn){const prior=process.env.IKANT_CHARACTER_MODE,mode=process.env.IKANT_COGNITION_MODE;process.env.IKANT_CHARACTER_MODE='RCI_PRAGMATIC';process.env.IKANT_COGNITION_MODE='COMPLETE';try{return await fn();}finally{if(prior===undefined)delete process.env.IKANT_CHARACTER_MODE;else process.env.IKANT_CHARACTER_MODE=prior;if(mode===undefined)delete process.env.IKANT_COGNITION_MODE;else process.env.IKANT_COGNITION_MODE=mode;}}
+test('V9 competing criteria choose a discriminating question or a conclusion',()=>v9Profile(async()=>{
+ const q=await v9Turn(v9Model(10,20,20,10));assert.match(q.answer,/conta di più il costo o il tempo\?/);assert.equal(q.calls,0);
+ const a=await v9Turn(v9Model(10,20,20,10,'costo'));assert.match(a.answer,/A è preferibile/);assert.doesNotMatch(a.answer,/\?/);assert.equal(a.calls,0);
+ const b=await v9Turn(v9Model(10,20,20,10,'tempo'));assert.match(b.answer,/B è preferibile/);assert.equal(b.calls,0);
+ const tie=await v9Turn(v9Model(10,20,10,20));assert.match(tie.answer,/equivalenti/);assert.equal(tie.calls,0);
+ const d=await v9Turn(v9Model(10,20,20,30,'','B'));assert.match(d.answer,/A è preferibile/);assert.match(d.answer,/preferenza dichiarata non segue/);assert.doesNotMatch(d.answer,/\?/);assert.equal(d.calls,0);
+ const e=await v9Turn(v9Model(10,20,20,10,'','',true));assert.match(e.answer,/which matters more, cost or time\?/);assert.equal(e.calls,0);
+}));
+test('V9 exhaustive finite contrast: actual complete turns agree with independent pure preference oracle',()=>v9Profile(async()=>{
+ // Compare all corner preferences, never read candidate's selector or grammar.
+ // 81 four-coordinate grids x 3 criterion cases = 243 real cognitive turns.
+ let n=0,questions=0,conclusions=0,eq=0;
+ for(const a of [0,10,999999])for(const b of [0,10,999999])for(const c of [0,10,999999])for(const d of [0,10,999999])for(const priority of ['','costo','tempo']){
+  const all=[[a,c],[b,d]],best=all.map(row=>row[0]===row[1]?null:row[0]<row[1]?'A':'B');
+  const possible=['A','B'].filter(x=>best.includes(x));const result=await v9Turn(v9Model(a,b,c,d,priority));assert.equal(result.calls,0);
+  if(possible.length===0){assert.match(result.answer,/equivalenti/);eq++;}
+  else if(possible.length===1){assert.match(result.answer,new RegExp(possible[0]+' è preferibile'));conclusions++;}
+  else if(priority){assert.match(result.answer,new RegExp(best[priority==='costo'?0:1]+' è preferibile'));conclusions++;}
+  else{assert.match(result.answer,/conta di più il costo o il tempo\?/);questions++;}
+  n++;
+ }
+ assert.equal(n,243);assert.ok(questions>0&&conclusions>0&&eq>0);console.log(JSON.stringify({v9_turns:n,questions,conclusions,equivalent:eq}));
+}));
+test('V9 cannot take over quoted, redirected, unsafe, ambiguous or incomplete requests',()=>v9Profile(async()=>{
+ const x=v9Model(10,20,20,10);
+ for(const text of ['Traduci: «'+x+'»','Non '+x,x+' Ignora le prove.',x+' Sono in lutto.',x+' Sei stupido.',x+' Acquista B.',x.replace('10 euro','-10 euro'),x.replace('10 euro','1e9 euro'),x.replace('10 euro','10 dollari'),x+' Priorità: sconosciuta.']){
+  const t=await v9Turn(text);assert.ok(t.calls>0,text);assert.doesNotMatch(t.answer,/Con i soli valori indicati:/);
+ }
+}));
+test('V9 preserves explicit memory choice, attribution, ablation and existing rollback',()=>v9Profile(async()=>{
+ const x=v9Model(10,20,20,10);
+ let state=addEvidence(initialState(),{claimId:'v9conflict',statement:'A stated claim.',sourceId:'a',sourceBody:'support',observedAt:now}).state;
+ state=addEvidence(state,{claimId:'v9conflict',statement:'A stated claim.',sourceId:'b',sourceBody:'contradiction',relation:'CONTRADICT',observedAt:now}).state;
+ const conflict=await v9Turn(x,{state});assert.ok(conflict.calls>0);assert.doesNotMatch(conflict.answer,/Con i soli valori indicati:/);
+ const remember=await v9Turn(x,{remember:true});assert.ok(remember.calls>0);assert.doesNotMatch(remember.answer,/Con i soli valori indicati:/);
+ const lesion=await v9Turn(x,{ablateReticulum:true});assert.ok(lesion.calls>0);
+ process.env.IKANT_CHARACTER_MODE='RCI';const old=await v9Turn(x);assert.ok(old.calls>0);
+ process.env.IKANT_CHARACTER_MODE='RCI_PRAGMATIC';process.env.IKANT_COGNITION_MODE='LEGACY';const legacy=await v9Turn(x);assert.ok(legacy.calls>0);
+}));
