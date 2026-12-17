@@ -964,3 +964,6 @@ test('Practical interpretation source migration preserves the actual predecessor
 
 // V9.3 conditional dialectic successor: requalify actual source, never migrate permission.
 test('Conditional dialectic source migration preserves the actual predecessor checkpoint',()=>assertPinnedMethodMigration('f0fcfd32046883cbbbea0d514a726c18aedaa406','98d1360082b55592e651c77fe5641485ebbc3d5a6fc4ad56dd1d911044652b11','180c0627041b70610d421ab184a7bb29d88e551d'));
+
+// V9.5 identity-coherence successor: preserve actual predecessor and veto, never grant new authority.
+test('Identity coherence source migration preserves the actual predecessor checkpoint',()=>assertPinnedMethodMigration('9297566528f504016daa84e4909726613ddbd35a','0fee40d5ecd5501b9bb8b81690e78a1c562a60cfad1731827b0467865752c4d1','3957087811231cc2a47c0f3f152d6f208f457a7b'));

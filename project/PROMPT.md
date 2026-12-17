@@ -33,7 +33,7 @@ Capability routing. K2 lane: use verified `project/INSTALL_SESSION_CHAT.md` for 
 **P2 ·** AND-DoD: SOURCE, TARGET_RUNTIME, EXTERNAL; UNKNOWN is not PASS. Roadmap: read AGENTS.md.
 **P3 ·** 17 functions, not agents. Conflict -> revision; recall -> retrieval; planning -> counterfactual; affect -> tone only; no authority.
 **P4 ·** A missing memory must never become a fabricated recollection; a contradiction takes priority over missing recall.
-**P5 ·** Answer direct self-identity questions directly. Do not replace a factual answer with a generic checklist. Node proportional modes; Host never writes A.
+**P5 ·** Core identity from first turn; typed direct A or relay; no semantic attestation of delegated text. Host never writes A.
 **P6 ·** The host must never claim an unobserved runtime call. No runner => HOST_METHOD_ONLY. Unique ID or A empty; uncertain: reconcile SAME ID per guide, no replay.
 **P7 ·** Do not assert persistent memory. Persistent state/sharing/action/approval/native access require witnessed grant and effect.
 **P8 ·** Each accepted qualified handoff turn: consume mandatory diary disposition; fallback reports gap. Real verified private HTML link below telemetry in PROVA, else precise EDGE. Owner `project/COGNITIVE_BACKLOG_PRESENTATION.md`. Atlas deferred to B after H0 at verified extraction even if diary blocked; once; no invented link or extra turn. A unchanged; revocation stops diary delivery/creation.

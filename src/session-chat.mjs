@@ -112,6 +112,8 @@ export function sessionChatOneShell({result,state,text,media=null,principal,sess
   NEXT:compactHostFrame?'Verificare il prossimo turno nella stessa sessione autorizzata.':
     'Verificare la sorgente eseguita e la consegna effettiva prima di attribuire un turno al prodotto.'
  };
+ const identity=result.response_observation?.identity_projection;
+ if(identity)slots.PROVA+='; identity_projection_sha256='+identity.projection_sha256+'; identity_delivery='+identity.delivery+'.';
  const rendered=renderOneShell(slots);
  return Object.freeze({schema:'ikant-edu-oneshell/1',origin:'SESSION_CHAT_LOCAL_NODE',
   receipt_class:'LOCAL_SOFTWARE_SELF_RECEIPT',native_chat_delivery:'NOT_ATTESTED',
