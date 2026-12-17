@@ -192,7 +192,7 @@
       {
         "path": "contracts/documentation-reader-dod.json",
         "before": "100644 blob b43d9fbde50c8a129734daea95f268464547edd6",
-        "after": "100644 blob d42b7fdc275b4781357f3e10623857ec993d4e3f"
+        "after": "100644 blob 5b9b3d35d48273e26afd65790ca0b7bbbe9b6cc5"
       },
       {
         "path": "contracts/knowledge-triangle.json",
@@ -202,7 +202,7 @@
       {
         "path": "contracts/repository-simplification-decisions.json",
         "before": "100644 blob 840f376b95bae52ae66c22610efc02f5c48a1e7d",
-        "after": "100644 blob 933992479e925f68d548bcde264c3dab2585c3bf"
+        "after": "100644 blob cb51b8cb6444b74ce34deaca2bf573e0452341f7"
       },
       {
         "path": "docs/COGNITIVE_RESPONSIBILITIES.md",
@@ -248,7 +248,7 @@
     "decision": "KEEP",
     "intent": "Absorb the bounded minimum attributed-family witness into the existing clean transitive path consumer, preserve actual answers, selective revocation, source ownership and historical evidence, without adding a cognitive writer or faculty.",
     "before_assessment": "The initial pre-PR direct library tests passed but full native CI exposed source drift in adaptive adoption and delivery plus an inherited roadmap packet. The main baseline remains unchanged; no general epistemic superiority is asserted.",
-    "after_assessment": "The exact core and test blobs passed 10 local tests with 2048 graphs and 5 physical lesions in the earlier isolated run, neutral control preserved; dependent source pins, explicit checkpoint migration oracle, current documentation and append-only successor are updated. Full native qualification of this successor remains pending. Subsequent native CI refuted completeness of the old measured anatomy: new test path was absent from its pinned tree. Refresh README and developer guide to the exact 31bbf149 ancestor tree, retain all historic oracles and update live documentation bindings. Native requalification of this repair pending.",
+    "after_assessment": "The exact core and test blobs passed 10 local tests with 2048 graphs and 5 physical lesions in the earlier isolated run, neutral control preserved; dependent source pins, explicit checkpoint migration oracle, current documentation and append-only successor are updated. Full native qualification of this successor remains pending. Subsequent native CI refuted completeness of the old measured anatomy: new test path was absent from its pinned tree. Refresh README and developer guide to the exact 31bbf149 ancestor tree, retain all historic oracles and update live documentation bindings. Native requalification of this repair pending. Exact b71d4ead voting CI: 16/17 PR workflows passed, 3/4 push workflows passed; both Product Integrity runs first fail DOC semantic governance. Static inspection identifies stale compression.candidate_readme_blob despite updated current README binding (1499 words). Rebind the duplicate current coordinate only; historical original README, word ceiling and links unchanged. Native requalification pending.",
     "next_action": "Qualify the exact successor on an authentic Git checkout using roadmap snapshot/inventory/prepare, census and all inherited native oracles; retain E2 and independent K1.REVIEW.",
     "rollback": "Revert this branch's bounded successor and generated records; prior checkpoints stay bound to the exact prior source, and explicit migration alone may requalify them. No live cognitive state touched.",
     "external": "BLOCKED_EXTERNAL",
@@ -289,6 +289,18 @@
         "counterexample": "Recompute all root and module sizes, validate exact K1 and handoff perimeter, and reject existing physical table mutations on the successor.",
         "oracle": "Engineering measured anatomy native test and inherited qualification",
         "status": "NOT_RUN"
+      },
+      {
+        "hypothesis": "Updating the general documentation binding alone preserves semantic compression governance.",
+        "counterexample": "Both exact-head Product Integrity runs fail the DOC semantic governance oracle; current README binding differs from compression.candidate_readme_blob.",
+        "oracle": "test/documentation-reticulum.test.mjs; runs 50018013953 and 50018004703",
+        "status": "REFUTED"
+      },
+      {
+        "hypothesis": "Rebinding the exact current README while retaining the historical baseline and word ceiling restores semantic governance.",
+        "counterexample": "Run native semantic governance, historical link preservation and physical source lesions against exact successor.",
+        "oracle": "test/documentation-reticulum.test.mjs",
+        "status": "NOT_RUN"
       }
     ],
     "enterprise": {
@@ -307,7 +319,7 @@
         "BOOTSTRAP": {
           "decision": "UNKNOWN",
           "reason": "Changed delivered core or coupled owner requires native consumer requalification; no claim of external delivery.",
-          "consumer_evidence": "Exact blob readback, local 10-test direct-library run; pre-PR native CI failed on old source-coordinate pins, roadmap and delivery. Successor native evidence pending. Final candidate 31bbf149 passed recipient/handoff/build but inherited measured anatomy failed after introducing one tracked test file; snapshot updated from its exact tree.",
+          "consumer_evidence": "Exact blob readback, local 10-test direct-library run; pre-PR native CI failed on old source-coordinate pins, roadmap and delivery. Successor native evidence pending. Final candidate 31bbf149 passed recipient/handoff/build but inherited measured anatomy failed after introducing one tracked test file; snapshot updated from its exact tree. The previous candidate passed delivery/handoff and all specialist PR workflows; native semantic governance exposed a stale duplicate README pin. Updated current compression pin; successor requalification pending.",
           "changed_paths": [
             "README.md",
             "contracts/documentation-reader-dod.json",
@@ -324,7 +336,7 @@
         "HANDOFF": {
           "decision": "UNKNOWN",
           "reason": "Changed delivered core or coupled owner requires native consumer requalification; no claim of external delivery.",
-          "consumer_evidence": "Exact blob readback, local 10-test direct-library run; pre-PR native CI failed on old source-coordinate pins, roadmap and delivery. Successor native evidence pending. Final candidate 31bbf149 passed recipient/handoff/build but inherited measured anatomy failed after introducing one tracked test file; snapshot updated from its exact tree.",
+          "consumer_evidence": "Exact blob readback, local 10-test direct-library run; pre-PR native CI failed on old source-coordinate pins, roadmap and delivery. Successor native evidence pending. Final candidate 31bbf149 passed recipient/handoff/build but inherited measured anatomy failed after introducing one tracked test file; snapshot updated from its exact tree. The previous candidate passed delivery/handoff and all specialist PR workflows; native semantic governance exposed a stale duplicate README pin. Updated current compression pin; successor requalification pending.",
           "changed_paths": [
             "README.md",
             "contracts/documentation-reader-dod.json",
