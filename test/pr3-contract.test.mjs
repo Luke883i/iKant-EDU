@@ -14,7 +14,7 @@ test('PR3 PROMPT: explicit session-chat local runner is not auto-activated by pr
  assert.ok(prompt.toLowerCase().includes(s.toLowerCase()),s);
  assert.match(prompt,/first message is already a substantive EDU turn/i);
  assert.match(prompt,/Never request `I ACCEPT`/);
- for(let i=1;i<=9;i++)assert.ok(prompt.includes('**P'+i+' ·'), 'P'+i);
+ for(const rule of ['intent/state/actors/effects/acceptance/consent','SOURCE AND TARGET_RUNTIME AND EXTERNAL','A missing memory must never become a fabricated recollection','Answer direct self-identity questions directly','The host must never claim an unobserved runtime call.','Do not assert persistent memory','Qualified turns consume diary disposition','Falsify forged receipt'])assert.ok(prompt.includes(rule),rule);
  assert.equal(doc.surface_contract.SESSION_CHAT_LOCAL_NODE.mcp,false);
  assert.equal(doc.surface_contract.LOCAL_MCP_SOFTWARE.implicit_chat_tool,false);
  assert.equal(doc.result_ceiling,'PASS_SCOPED_SOURCE_TARGET_NATIVE_ONLY; D8_BLOCKED_EXTERNAL');
@@ -36,15 +36,15 @@ test('PR3 BOOT PROMPT: first-turn startup protocol is bounded and never invented
 
 test('HANDOFF prompt negative: offline-only transfer, no DNS/network retries',()=>{
  const p=prompt.toLowerCase();
- for(const token of ['negative offline gate','dns','git clone','git fetch','curl','wget','npm install','retry di rete','non ricostruire grandi file','un solo upload zip','source-lock.json','conversation handoff package','mai inventare url'])
+ for(const token of ['negative offline gate','dns','git clone','git fetch','curl','wget','npm install','network retries','reconstructing large files','ask for one zip','source-lock.json','conversation handoff package','do not invent rendering, authority, links'])
   assert.ok(p.includes(token),token);
  assert.ok(Buffer.byteLength(prompt,'utf8')<=8000);
 });
 
 test('HANDOFF contract: independently sourced GitHub ZIP hash, auth link and evolving inventory',()=>{
  const p=prompt.toLowerCase();
- for(const token of ['artifact-url','digest sha-256','verifiedartifactlink','/actions/runs/<run_id>/artifacts/<artifact_id>',
- 'login github','prima di estrarre','senza digest autentico','source_files'])
+ for(const token of ['artifact-url','independent sha-256','verifiedartifactlink','/actions/runs/<run_id>/artifacts/<artifact_id>',
+ 'github login','before extracting or executing','missing digest or failed check','source_files'])
    assert.ok(p.includes(token),token);
  assert.equal(Buffer.byteLength(prompt,'utf8')<=8000,true);
 });
@@ -55,12 +55,12 @@ test('HANDOFF release policy: authenticate URL and digest without optional downl
  assert.match(workflow,/outputs\.artifact-url/);
  assert.match(workflow,/outputs\.artifact-digest/);
  assert.doesNotMatch(workflow,/download-artifact/);
- assert.match(prompt,/NO[N]? tentare DNS/);
+ assert.match(prompt,/no container DNS/);
 });
 
 test('HANDOFF preview: candidate branch experiments must be explicitly labelled, never mistaken for main',()=>{
  const p=prompt.toLowerCase();
- assert.ok(p.includes('pre-pr solo come test dichiarato'));
+ assert.ok(p.includes('candidate only labeled candidate_test'));
  assert.ok(p.includes('main'));
  const guide=readFileSync(new URL('../project/INSTALL_SESSION_CHAT.md',import.meta.url),'utf8');
  assert.ok(guide.includes('CANDIDATE_TEST'));
@@ -78,7 +78,7 @@ test('H4.3/H4.4 Project Host layout is a conditional real UI action; source inve
  const p=prompt.toLowerCase();
  for(const tok of ['actively render one contiguous graphical frame',
    'no seventh semantic slot','markdown fallback','host-observed operations',
-   'not_attested','source_files','verificatore e lock distinti'])
+   'not_attested','source_files','trusted verifier','source-lock.json'])
   assert.ok(p.includes(tok),tok);
  assert.ok(Buffer.byteLength(prompt,'utf8')<=8000);
  assert.equal(doc.handoff_candidate.runtime_inventory_owner,'src/session-bootstrap.mjs#SOURCE_FILES');

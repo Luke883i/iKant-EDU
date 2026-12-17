@@ -96,7 +96,7 @@ export function verifyK4DualFiles(){
  if(Buffer.byteLength(prompt)>8000||
   !prompt.includes('## Two products, four noninterchangeable routes')||
   !['HOST_METHOD_ONLY','SESSION_CHAT_LOCAL_NODE','HOST_LANGUAGE_RELAY','LOCAL_MCP_SOFTWARE',
-    'NO NATIVE CHATGPT HOOK','No runner => HOST_METHOD_ONLY'].every(s=>prompt.includes(s)))
+    'NO NATIVE CHATGPT HOOK','No observed runner => HOST_METHOD_ONLY'].every(s=>prompt.includes(s)))
   errors.push('K4_EDU_SURFACE_OR_HOOK_DRIFT');
  const install=read('project/INSTALL_SESSION_CHAT.md');
  if(!install.includes('One manual handoff')||!install.includes('independently verify digest')&&

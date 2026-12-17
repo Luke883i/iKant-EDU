@@ -1455,12 +1455,12 @@ test('HARDEN PROJECT algorithm: one canonical prompt, backward DoD and no fabric
   const prompt=readFileSync(new URL('../project/PROMPT.md',import.meta.url),'utf8');
   const readme=readFileSync(new URL('../README.md',import.meta.url),'utf8');
   assert.match(prompt,/Entry invariant \(P0\)/);
-  for(let i=1;i<=9;i++)assert.match(prompt,new RegExp(`\\*\\*P${i}.*?\\*\\*`));
+  for(const rule of ['intent/state/actors/effects/acceptance/consent','SOURCE AND TARGET_RUNTIME AND EXTERNAL','A missing memory must never become a fabricated recollection','Answer direct self-identity questions directly','The host must never claim an unobserved runtime call.','Do not assert persistent memory','Qualified turns consume diary disposition','Falsify forged receipt'])assert.ok(prompt.includes(rule),rule);
   for(const leaf of ['SOURCE','TARGET_RUNTIME','EXTERNAL'])assert.match(prompt,new RegExp(leaf));
   assert.match(prompt,/The host must never claim an unobserved runtime call/);
   assert.match(prompt,/The user.s \*\*first message is already a substantive EDU turn\*\*/);
   assert.match(prompt,/Never request `I ACCEPT`/);
-  assert.match(prompt,/conceptual.*not a claim|natural-language algorithm/i);
+  assert.match(prompt,/Authority=0/);assert.match(prompt,/a prompt alone cannot start/);
   assert.match(readme,/\[ChatGPT Project instructions\]\(project\/PROMPT.md\)/);
   const docIndex=readFileSync(new URL('../docs/INDEX.md',import.meta.url),'utf8');
   assert.match(docIndex,/no `PROMPT.txt` duplicate/);

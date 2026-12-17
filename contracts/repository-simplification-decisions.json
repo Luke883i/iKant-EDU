@@ -4902,6 +4902,147 @@
           }
         }
       ]
+    },
+    {
+      "schema": "ikant-source-successor/1",
+      "source_base_sha": "8ebc04cdd632266e1801fca5f5d83a906d04ad28",
+      "source_base_tree": "eeec440e0be53485df4bf471de6a38dd68914d97",
+      "authority": 0,
+      "external_release": "BLOCKED_EXTERNAL",
+      "files": [
+        {
+          "path": "README.md",
+          "before": {
+            "mode": "100644",
+            "sha": "b9d98a445704ad513a566813eba3d9f35cad1cd9"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "622c59cda28306dd3731173887bf89cbb59b10f6"
+          }
+        },
+        {
+          "path": "contracts/documentation-reader-dod.json",
+          "before": {
+            "mode": "100644",
+            "sha": "68b94d3d9ebdb917722d4d340d6099af3ae6b7c3"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "a23dd8bb6512f295760dda23249e9c6a981377fe"
+          }
+        },
+        {
+          "path": "project/INSTALL_SESSION_CHAT.md",
+          "before": {
+            "mode": "100644",
+            "sha": "63dabdaaf3c0e11ab191007106f183391e4bba20"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "bb2cc674bc9353b1de171f2d2a6e867f9bf7c73f"
+          }
+        },
+        {
+          "path": "project/ONESHELL_PRESENTATION.md",
+          "before": {
+            "mode": "100644",
+            "sha": "729fa59a22095649441ede775ade27015954e20f"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "98d4e34e4a70c01715cf1f9d61f9d45d90464a39"
+          }
+        },
+        {
+          "path": "project/PROMPT.md",
+          "before": {
+            "mode": "100644",
+            "sha": "c90efccb424ff1bb872d227eee4dbc406f7d9ad1"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "8649c14fd8e96b3769089bae3218988b60edd304"
+          }
+        },
+        {
+          "path": "scripts/k4-dual-surface-check.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "f1c2ef1eaea6717805aa40d5d234e5caf6476001"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "b2cf50585f0182f4e5fa90f4a18a39bfdc9e6d35"
+          }
+        },
+        {
+          "path": "test/e2e.test.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "af0b52d17e55ac903a5e5fe98baef42bd75945ab"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "235c5543b9eb4b1f61680829f0ff3a7b507e5c47"
+          }
+        },
+        {
+          "path": "test/handoff-link-live-contract.test.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "f03210f77e0c4cc98911d456f04e552373d53c37"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "785636e7ed48a7f8afa47e39aea28e5b28f553d7"
+          }
+        },
+        {
+          "path": "test/oneshell-presentation-owner.test.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "6cfa6f32706cb2e0feee58f923e51a4fe099f37d"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "a6ee98d8a54b872406aba60553a47135e78d61cc"
+          }
+        },
+        {
+          "path": "test/oneshell-r0-project-source.test.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "d2aa29428697b9f50271d4ea33cffd87f807e049"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "abe24fe3f9384a563e703d9d692a7cbc649b2be2"
+          }
+        },
+        {
+          "path": "test/pr3-contract.test.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "5f4b76e04ee2730789aa61297e1accc5e2db7401"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "984e97e1c994ade95c8413454ac8027369b5456e"
+          }
+        },
+        {
+          "path": "test/progressive-bootstrap.test.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "14b92de2f9ce0e7b76ce652bd4dbc8a02d6d70e6"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "9fb3f273235ed719ffff58f2b2055e3188991551"
+          }
+        }
+      ]
     }
   ]
 }

@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {readFileSync,writeFileSync,mkdtempSync,rmSync} from 'node:fs';
 import {join} from 'node:path';
 import {tmpdir} from 'node:os';
+import {spawnSync} from 'node:child_process';
 import {verifiedArtifactLink,parseHandoffUtc} from '../scripts/build-session-handoff.mjs';
 
 const read=path=>readFileSync(new URL('../'+path,import.meta.url),'utf8');
@@ -106,19 +107,19 @@ test('H0 metadata receipt rejects coercion and contradictory supplied browser UR
 });
 
 // Source presentation oracle, not a live LLM or browser execution.
-test('H0 startup-only exact ZIP only; Atlas deferred, actual name and non-answer label; physical controls',()=>{
+test('H0 initial orientation source links, Atlas plus ZIP; link-only refresh exact ZIP only; physical controls',()=>{
  const owner=read('project/ONESHELL_PRESENTATION.md');
  const check=(p,o,g)=>{
   requiredContract(p,g,workflow);
-  assert.match(p,/initial startup-only \(iniziamo\).*H0/);assert.match(p,/ZIP name immediately in PROVA.*H0 ONLY ONE LINK/);assert.match(p,/Atlas deferred to B after H0/);
+  assert.match(p,/Any first input starts bootstrap/);assert.match(p,/missing source -> H0/);assert.match(p,/ZIP name immediately in PROVA.*H0 ONLY ONE LINK/);assert.match(p,/Atlas optional illustrated/);
   assert.match(o,/n\/a - Core Runtime iKant non ancora attivo.*actual A=""/);
-  assert.match(o,/after H0 only.*verified H1 extraction in H2, even before diary consent\/readiness or a core turn/);assert.match(o,/matching descriptor path, blob and size/);assert.match(o,/once per HEAD\/chat/);
-  assert.match(o,/Atlas deferred; H0 ZIP is the only link/);assert.match(g,/show the exact artifact name plus `\.zip` and its verified direct login-gated link/);
+  assert.match(o,/first H0 in B.*verified H1 extraction in H2, even before diary consent\/readiness or a core turn/);assert.match(o,/matching descriptor path, blob and size/);assert.match(o,/once per HEAD\/chat/);
+  assert.match(o,/Initial H0 allows the source header links and one independently verified informational Atlas link in B/);assert.match(g,/show the exact artifact name plus `\.zip` and its verified direct login-gated link/);
   assert.match(p,/diary_preflight\.status=READY_SCOPED/);assert.match(p,/no fallback bypass/);assert.match(o,/label Host research separately/);
  };
  check(prompt,owner,guide);
  const dir=mkdtempSync(join(tmpdir(),'ikant-startup-lesions-')),path=join(dir,'candidate.md');
- const lesions=[[0,'initial startup-only (iniziamo)','dispatch greeting'],[0,'ZIP name immediately in PROVA','omit ZIP name'],[0,'Atlas deferred to B after H0','Show Atlas during H0'],[1,'n/a - Core Runtime iKant non ancora attivo',''],[1,'after H0 only','during H0'],[1,'even before diary consent/readiness or a core turn','only after diary readiness and a core turn'],[1,'matching descriptor path, blob and size','any URL'],[1,'once per HEAD/chat','every turn'],[2,'exact artifact name plus `.zip`','generic ZIP'],[0,'diary_preflight.status=READY_SCOPED','ignore readiness'],[0,'no fallback bypass','fallback bypass allowed'],[1,'label Host research separately','merge Host research into runtime evidence']];
+ const lesions=[[0,'Any first input starts bootstrap','dispatch greeting'],[0,'ZIP name immediately in PROVA','omit ZIP name'],[0,'Atlas optional illustrated','Defer Atlas until extraction'],[1,'n/a - Core Runtime iKant non ancora attivo',''],[1,'first H0 in B','after H2 only'],[1,'even before diary consent/readiness or a core turn','only after diary readiness and a core turn'],[1,'matching descriptor path, blob and size','any URL'],[1,'once per HEAD/chat','every turn'],[2,'exact artifact name plus `.zip`','generic ZIP'],[0,'diary_preflight.status=READY_SCOPED','ignore readiness'],[0,'no fallback bypass','fallback bypass allowed'],[1,'label Host research separately','merge Host research into runtime evidence']];
  try{const source=[prompt,owner,guide];for(const [i,needle,wrong] of lesions){assert.ok(source[i].includes(needle),needle);const trial=[...source];writeFileSync(path,source[i].replace(needle,wrong));trial[i]=readFileSync(path,'utf8');assert.throws(()=>check(...trial),undefined,needle);}writeFileSync(path,owner+'\n<!-- neutral -->\n');check(prompt,readFileSync(path,'utf8'),guide);writeFileSync(path,owner);assert.equal(readFileSync(path,'utf8'),owner);check(prompt,owner,guide);console.log(JSON.stringify({scope:'PHYSICAL_STARTUP_SOURCE_NOT_LLM',killed:lesions.length,total:lesions.length,neutral:1}));}finally{rmSync(dir,{recursive:true,force:true});}
 });
 
@@ -309,4 +310,304 @@ test('OS/1.5 composition is independent of evidence capability and preserves ope
  const neutral=[...original];writeFileSync(path,original[1]+'\n<!-- neutral editorial note -->\n');neutral[1]=readFileSync(path,'utf8');check(neutral);
  console.log(JSON.stringify({scope:'OS15_SOURCE_NOT_HOST',killed:anchors.length,restored:anchors.length,neutral:1}));
  }finally{rmSync(dir,{recursive:true,force:true});}
+});
+
+// Bootstrap Evolution: test-only contract oracle, NOT a second Host dispatcher.
+// Link-only metadata selector and actual runtime remain the existing owners.
+function bootstrapOrientationCase(s) {
+ const phase=s.unresolved?'RECONCILE':s.zip==='unverified'?'H1':s.linkOnly?'H0':s.runner==='lost'?'RECOVER':!s.source?'H0':s.runner!=='ready'?'H2':'READY';
+ const pending=s.pending??(phase!=='RECONCILE'&&s.intent==='substantive'?s.text:null);
+ const initial=!s.activePin&&!s.oriented;
+ const orient=initial&&(phase==='H0'||phase==='H2');
+ const atlasEligible=!s.activePin&&!s.atlasShown&&(phase==='H2'||(phase==='H0'&&initial));
+ const atlas=atlasEligible&&s.atlas?.verified===true&&s.atlas?.head===s.head?s.atlas.url:null;
+ const artifact=phase==='H0'&&s.artifact?.verified===true&&s.artifact?.head===s.head?s.artifact.url:null;
+ return {phase,orient,pending,A:'',atlas,artifact,links:[atlas,artifact].filter(Boolean),activePin:s.activePin,dispatch:false,requiresUpload:phase==='H0'&&artifact!==null&&!s.activePin&&!s.source,consent:s.consent};
+}
+const b3Head='a'.repeat(40),b3Other='b'.repeat(40);
+const b3Atlas={verified:true,head:b3Head,url:'https://github.com/Luke883i/iKant-EDU/blob/'+b3Head+'/docs/ATLAS-iKant-EDU-CORA.pptx'};
+const b3Zip={verified:true,head:b3Head,url:'https://github.com/Luke883i/iKant-EDU/actions/runs/10/artifacts/20'};
+const b3Base={head:b3Head,activePin:null,source:false,runner:'absent',oriented:false,atlasShown:false,intent:'control',text:'ciao',atlas:b3Atlas,artifact:b3Zip,consent:'unknown'};
+test('Bootstrap evolution model: first greeting, real question and first link-only request',()=>{
+ let r=bootstrapOrientationCase(b3Base);assert.equal(r.phase,'H0');assert.equal(r.orient,true);assert.equal(r.pending,null);assert.deepEqual(r.links,[b3Atlas.url,b3Zip.url]);assert.equal(r.A,'');assert.equal(r.dispatch,false);assert.equal(r.requiresUpload,true);
+ r=bootstrapOrientationCase({...b3Base,intent:'substantive',text:'  Chi sei?  '});assert.equal(r.pending,'  Chi sei?  ');assert.equal(r.dispatch,false);
+ r=bootstrapOrientationCase({...b3Base,linkOnly:true});assert.equal(r.orient,true);assert.deepEqual(r.links,[b3Atlas.url,b3Zip.url]);
+});
+test('Bootstrap evolution model: refresh and live pin are separate from initial orientation',()=>{
+ let r=bootstrapOrientationCase({...b3Base,oriented:true,linkOnly:true,pending:'original'});assert.equal(r.orient,false);assert.deepEqual(r.links,[b3Zip.url]);assert.equal(r.pending,'original');
+ r=bootstrapOrientationCase({...b3Base,linkOnly:true,activePin:b3Other,source:true,runner:'ready'});assert.equal(r.orient,false);assert.deepEqual(r.links,[b3Zip.url]);assert.equal(r.activePin,b3Other);assert.equal(r.requiresUpload,false);
+});
+test('Bootstrap evolution model: Atlas and handoff independent and bound to the same HEAD',()=>{
+ let r=bootstrapOrientationCase({...b3Base,atlas:{...b3Atlas,head:b3Other}});assert.deepEqual(r.links,[b3Zip.url]);assert.equal(r.requiresUpload,true);
+ r=bootstrapOrientationCase({...b3Base,artifact:{...b3Zip,verified:false}});assert.deepEqual(r.links,[b3Atlas.url]);assert.equal(r.requiresUpload,false);
+ r=bootstrapOrientationCase({...b3Base,artifact:{...b3Zip,head:b3Other},atlas:{...b3Atlas,verified:false}});assert.deepEqual(r.links,[]);assert.equal(r.A,'');
+});
+test('Bootstrap evolution model: first ZIP and mixed substantive input preserve priority',()=>{
+ let r=bootstrapOrientationCase({...b3Base,zip:'unverified',linkOnly:true,intent:'substantive',text:'  exact  '});assert.equal(r.phase,'H1');assert.equal(r.pending,'  exact  ');assert.equal(r.requiresUpload,false);assert.deepEqual(r.links,[]);
+ r=bootstrapOrientationCase({...b3Base,zip:'verified',source:true,pending:'  exact  '});assert.equal(r.phase,'H2');assert.equal(r.orient,true);assert.equal(r.atlas,b3Atlas.url);assert.equal(r.artifact,null);assert.equal(r.pending,'  exact  ');assert.equal(r.consent,'unknown');assert.equal(r.dispatch,false);
+});
+test('Bootstrap evolution model: orientation and Atlas delivery have distinct once markers',()=>{
+ let r=bootstrapOrientationCase({...b3Base,oriented:true,source:true,zip:'verified'});assert.equal(r.orient,false);assert.equal(r.atlas,b3Atlas.url);
+ r=bootstrapOrientationCase({...b3Base,oriented:true,atlasShown:true,source:true,zip:'verified'});assert.equal(r.atlas,null);assert.equal(r.orient,false);
+});
+test('Bootstrap evolution model: unresolved effect and lost runner dominate new boot',()=>{
+ let r=bootstrapOrientationCase({...b3Base,unresolved:true,zip:'unverified',intent:'substantive',text:'new',pending:'original'});assert.equal(r.phase,'RECONCILE');assert.equal(r.pending,'original');assert.deepEqual(r.links,[]);assert.equal(r.dispatch,false);
+ r=bootstrapOrientationCase({...b3Base,unresolved:true,intent:'substantive',text:'new'});assert.equal(r.pending,null);
+ r=bootstrapOrientationCase({...b3Base,runner:'lost',pending:'original'});assert.equal(r.phase,'RECOVER');assert.equal(r.pending,'original');assert.deepEqual(r.links,[]);assert.equal(r.dispatch,false);
+});
+test('Bootstrap evolution source: initial orientation, optional storyboard and immutable boundaries',()=>{
+ const p=read('project/PROMPT.md'),o=read('project/ONESHELL_PRESENTATION.md'),g=read('project/INSTALL_SESSION_CHAT.md');
+ assert.ok(Buffer.byteLength(p,'utf8')<8000);
+ for(const a of ['Any first input starts bootstrap','First orientation in B','Atlas optional illustrated','no mandatory manual Markdown Source','retain exact pending text across ZIP/consent','refresh H0 ONLY ONE LINK','A empty','no fallback bypass','reject identity drift','copy validated original A byte-for-byte'])assert.ok(p.includes(a),a);
+ for(const a of ['not a required ChatGPT Project Source','Initial H0 allows the source header links and one independently verified informational Atlas link in B','technical confirmation, not repeated orientation','LOCAL_CORE_CONSTITUTIONAL_ANSWER'])assert.ok(o.includes(a),a);
+ for(const a of ['no manual storyboard required','independent of artifact availability','27 regular file entries','IKANT_IDENTITY_PROJECTION_MODE=OFF','The existing qualified COMPLETE/RCI_PRAGMATIC profile'])assert.ok(g.includes(a),a);
+ assert.equal((o.match(/^> HANDOFF_INTRO_IT: /gm)||[]).length,1);assert.equal((o.match(/^> HANDOFF_INTRO_EN: /gm)||[]).length,1);
+});
+
+// Physical changes of the test-only orientation reference, not of a Host LLM.
+// Extract the actual maintained model and its independent cases, not a clone.
+test('Bootstrap evolution physical model: orientation, exact text, pin, A and recovery',{timeout:60000},()=>{
+ const raw=readFileSync(new URL(import.meta.url),'utf8');
+ const start=raw.indexOf('function bootstrapOrientationCase(s) {');
+ const end=raw.indexOf("test('Bootstrap evolution source:",start);
+ assert.ok(start>=0&&end>start);
+ const original="import test from 'node:test';\nimport assert from 'node:assert/strict';\n"+raw.slice(start,end);
+ const lesions=[
+  ['unresolved',"s.unresolved?'RECONCILE'","false?'RECONCILE'"],
+  ['unverified ZIP',"s.zip==='unverified'?'H1'","false?'H1'"],
+  ['live orientation','const initial=!s.activePin&&!s.oriented;','const initial=!s.oriented;'],
+  ['Atlas once',"!s.activePin&&!s.atlasShown&&(phase==='H2'","!s.activePin&&(phase==='H2'"],
+  ['Atlas HEAD','&&s.atlas?.head===s.head',''],
+  ['artifact HEAD','&&s.artifact?.head===s.head',''],
+  ['pending overwrite','s.pending??(phase','null??(phase'],
+  ['live reupload','&&!s.activePin&&!s.source,consent',' ,consent'],
+  ['H2 fallback',"phase==='H2'||(phase==='H0'&&initial)","phase==='H0'&&initial"],
+  ['A forgery',"pending,A:'',atlas","pending,A:'invented',atlas"]
+ ];
+ const dir=mkdtempSync(join(tmpdir(),'ikant-orientation-physical-')),file=join(dir,'model.test.mjs');
+ const env={...process.env};delete env.NODE_TEST_CONTEXT;
+ const run=source=>{writeFileSync(file,source);return spawnSync(process.execPath,['--test',file],{encoding:'utf8',env,timeout:15000});};
+ try{
+  const base=run(original);assert.equal(base.status,0,base.stdout+base.stderr);
+  for(const [id,a,b] of lesions){assert.equal(original.split(a).length,2,id);const trial=run(original.replace(a,b));assert.ok(!trial.error&&trial.status===1&&trial.stdout.includes('AssertionError'),id+trial.stdout+trial.stderr);}
+  assert.equal(run(original+'\n// neutral\n').status,0);assert.equal(run(original).status,0);assert.equal(readFileSync(file,'utf8'),original);
+  console.log('BOOTSTRAP_ORIENTATION_MODEL_PHYSICAL='+lesions.length+'/'+lesions.length+'; NEUTRAL=1; RESTORED=1');
+ }finally{rmSync(dir,{recursive:true,force:true});}
+});
+
+// Host interlocutor policy: reference oracle only, not a second runtime or native ChatGPT hook.
+// HOST_ROUTE_MODEL_BEGIN
+function hostChannelCase(s) {
+ const t=s.text;
+ let route='ORDINARY', payload=t;
+ if(/^[Hh][Oo][Ss][Tt]:/.test(t)){route='HOST';payload=t.slice(5);}
+ else if(t.startsWith('$ ')){route='HOST';payload=t.slice(2);}
+ else if(t.startsWith('$[')){route=t.endsWith(']')?'HOST':'HELP';payload=t.endsWith(']')?t.slice(2,-1):'';}
+ else if(t.startsWith('ONESHELL_HELP:')){route='HELP';payload=t.slice(14);}
+ if(route==='HOST'&&!payload.trim())route='HELP';
+ const explicit=route!=='ORDINARY';
+ const initial=!s.oriented&&!s.active;
+ const ready=s.active&&s.source&&!s.upload&&!s.unresolved&&!s.lost&&s.diary;
+ if(explicit){
+  return {route,payload,orientation:initial,dispatchEligible:false,A:'',B:'HOST_AI',pending:s.pending,pin:s.pin,consent:s.diary,
+   uploadProcessing:false,resume:false,diaryEvent:false,grant:false,sourceSwitch:false,
+   nextRoute:'ORDINARY',blockedEffect:s.unresolved,artifact:initial&&!s.source&&!s.upload&&!s.unresolved&&s.artifact,atlas:initial&&s.atlas,logo:s.render};
+ }
+ const control=t===''||t==='iniziamo'||t==='handoff';
+ const substantive=!control&&(t!=='ciao'||ready);
+ const dispatchEligible=ready&&substantive&&!s.pending;
+ return {route,payload,orientation:initial,dispatchEligible,A:dispatchEligible&&s.receipt?'verified-original':'',B:'HOST_SUPPORT',pending:s.pending,pin:s.pin,consent:s.diary,
+  uploadProcessing:s.upload&&!s.unresolved,resume:false,diaryEvent:false,grant:false,sourceSwitch:false,
+  nextRoute:'ORDINARY',blockedEffect:s.unresolved,artifact:initial&&!s.source&&!s.upload&&!s.unresolved&&s.artifact,atlas:initial&&s.atlas,logo:s.render};
+}
+// Independently enumerated lexical cases; no second parser used as expectation.
+const channelInputs=[
+ ['host: spiegami','HOST'],['HOST: audit','HOST'],['hOsT: x','HOST'],['host:','HELP'],['host: \n\t','HELP'],
+ ['$ spiegami','HOST'],['$ ','HELP'],['$[spiegami]','HOST'],['$[]','HELP'],['$[ \n]','HELP'],
+ ['$[missing','HELP'],['$[x] trailing','HELP'],['$[x]\n','HELP'],['$[a\nb]','HOST'],
+ ['ONESHELL_HELP:','HELP'],['ONESHELL_HELP: ZIP','HELP'],['$100','ORDINARY'],['$variable','ORDINARY'],['$','ORDINARY'],
+ [' host: x','ORDINARY'],['\thost: x','ORDINARY'],['\ufeffhost: x','ORDINARY'],['"host: x"','ORDINARY'],["'host: x'",'ORDINARY'],
+ ['`host: x`','ORDINARY'],['```\nhost: x\n```','ORDINARY'],['spiega host: x','ORDINARY'],['hоst: x','ORDINARY'],
+ ['ciao','ORDINARY'],['iniziamo','ORDINARY'],['handoff','ORDINARY'],['','ORDINARY']
+];
+const channelFlags=['oriented','active','source','upload','unresolved','lost','diary','hasPending','receipt','artifact','atlas','render'];
+test('Host channel model: 131072 lexical/state combinations, exact A and no cross-route effects',()=>{
+ let count=0,hostCases=0,ordinaryCases=0;
+ for(const [text,expected] of channelInputs)for(let mask=0;mask<2**channelFlags.length;mask++){
+  const s={text};channelFlags.forEach((f,i)=>s[f]=Boolean(mask&(1<<i)));
+  s.pending=s.hasPending?'pending exact \n text':null;s.pin=s.active?'pinned-head':null;
+  const r=hostChannelCase(s);const k=`${JSON.stringify(text)}/${mask}`;
+  assert.equal(r.route,expected,k);assert.equal(r.orientation,!s.oriented&&!s.active,k);
+  assert.equal(r.pending,s.pending,k);assert.equal(r.pin,s.pin,k);assert.equal(r.consent,s.diary,k);
+  assert.equal(r.nextRoute,'ORDINARY',k);assert.equal(r.grant,false,k);assert.equal(r.sourceSwitch,false,k);assert.equal(r.blockedEffect,s.unresolved,k);
+  assert.equal(r.logo,s.render,k);assert.equal(r.atlas,!s.oriented&&!s.active&&s.atlas,k);
+  if(expected!=='ORDINARY'){
+   hostCases++;assert.equal(r.dispatchEligible,false,k);assert.equal(r.A,'',k);assert.equal(r.B,'HOST_AI',k);
+   assert.equal(r.uploadProcessing,false,k);assert.equal(r.resume,false,k);assert.equal(r.diaryEvent,false,k);
+   assert.equal(r.artifact,!s.oriented&&!s.active&&!s.source&&!s.upload&&!s.unresolved&&s.artifact,k);
+  }else{
+   ordinaryCases++;assert.equal(r.payload,text,k);assert.equal(r.B,'HOST_SUPPORT',k);
+   const eligible=s.active&&s.source&&s.diary&&!s.hasPending&&!s.upload&&!s.unresolved&&!s.lost&&!['','iniziamo','handoff'].includes(text);
+   assert.equal(r.dispatchEligible,eligible,k);assert.equal(r.A,eligible&&s.receipt?'verified-original':'',k);
+   assert.equal(r.uploadProcessing,s.upload&&!s.unresolved,k);assert.equal(r.artifact,!s.oriented&&!s.active&&!s.source&&!s.upload&&!s.unresolved&&s.artifact,k);
+  }
+  count++;
+ }
+ assert.equal(count,131072);assert.equal(hostCases,65536);assert.equal(ordinaryCases,65536);
+ console.log(JSON.stringify({scope:'FINITE_REFERENCE_MODEL_NOT_HOST_EXECUTION',cases:count,hostCases,ordinaryCases}));
+});
+test('Host channel model: exact payload, nonsticky dialogue, old pending and actual receipt ownership',()=>{
+ const s={text:'host:  explain\n',oriented:true,active:true,source:true,upload:false,unresolved:false,lost:false,diary:true,pending:null,pin:'exact-head',receipt:true,artifact:true,atlas:true,render:true};
+ assert.equal(hostChannelCase(s).payload,'  explain\n');
+ assert.equal(hostChannelCase({...s,text:'$[  x\n]'}).payload,'  x\n');
+ assert.equal(hostChannelCase({...s,text:'$  x'}).payload,' x');
+ assert.equal(hostChannelCase({...s,text:'ONESHELL_HELP: x'}).payload,' x');
+ const h=hostChannelCase(s);assert.equal(h.A,'');assert.equal(h.dispatchEligible,false);
+ const next=hostChannelCase({...s,text:'ciao'});assert.equal(next.route,'ORDINARY');assert.equal(next.A,'verified-original');
+ assert.equal(hostChannelCase({...s,text:'ciao',receipt:false}).A,'');
+ assert.equal(hostChannelCase({...s,text:'ciao',pending:'prior'}).dispatchEligible,false);
+ assert.equal(hostChannelCase({...s,text:'ciao',unresolved:true}).dispatchEligible,false);
+});
+// HOST_ROUTE_MODEL_END
+
+test('Host channel physical model: counterexamples, neutral control and restore',{timeout:60000},()=>{
+ const raw=readFileSync(new URL(import.meta.url),'utf8');
+ const start=raw.indexOf('// HOST_ROUTE_MODEL_BEGIN\n'),end=raw.indexOf('// HOST_ROUTE_MODEL_END\n');
+ assert.ok(start>=0&&end>start);
+ const original="import test from 'node:test';\nimport assert from 'node:assert/strict';\n"+raw.slice(start,end);
+ const lesions=[
+  ['trim input','const t=s.text;','const t=s.text.trim();'],
+  ['unanchored prefix','/^[Hh][Oo][Ss][Tt]:/','/[Hh][Oo][Ss][Tt]:/'],
+  ['currency collision',"t.startsWith('$ ')","t.startsWith('$')"],
+  ['malformed bracket double barrier',"route=t.endsWith(']')?'HOST':'HELP';payload=t.endsWith(']')?t.slice(2,-1):''","route='HOST';payload=t.slice(2)"],
+  ['empty host dispatch',"if(route==='HOST'&&!payload.trim())route='HELP';",'if(false)route=\'HELP\';'],
+  ['legacy lost',"t.startsWith('ONESHELL_HELP:')","false"],
+  ['sticky mode',"nextRoute:'ORDINARY',blockedEffect:s.unresolved,artifact:initial&&!s.source&&!s.upload&&!s.unresolved&&s.artifact,atlas:initial&&s.atlas,logo:s.render};\n }","nextRoute:'HOST',blockedEffect:s.unresolved,artifact:initial&&!s.source&&!s.upload&&!s.unresolved&&s.artifact,atlas:initial&&s.atlas,logo:s.render};\n }"],
+  ['host dispatch',"orientation:initial,dispatchEligible:false,A:''","orientation:initial,dispatchEligible:true,A:''"],
+  ['host forged A',"dispatchEligible:false,A:'',B:'HOST_AI'","dispatchEligible:false,A:'verified-original',B:'HOST_AI'"],
+  ['host pending overwrite',"B:'HOST_AI',pending:s.pending","B:'HOST_AI',pending:t"],
+  ['host pin change',"B:'HOST_AI',pending:s.pending,pin:s.pin","B:'HOST_AI',pending:s.pending,pin:'changed'"],
+  ['host consent mutation',"B:'HOST_AI',pending:s.pending,pin:s.pin,consent:s.diary","B:'HOST_AI',pending:s.pending,pin:s.pin,consent:true"],
+  ['implicit upload',"uploadProcessing:false,resume:false,diaryEvent:false,grant:false,sourceSwitch:false","uploadProcessing:s.upload,resume:false,diaryEvent:false,grant:false,sourceSwitch:false"],
+  ['host resumes',"uploadProcessing:false,resume:false,diaryEvent:false,grant:false,sourceSwitch:false","uploadProcessing:false,resume:true,diaryEvent:false,grant:false,sourceSwitch:false"],
+  ['host diary',"uploadProcessing:false,resume:false,diaryEvent:false,grant:false,sourceSwitch:false","uploadProcessing:false,resume:false,diaryEvent:true,grant:false,sourceSwitch:false"],
+  ['host grant',"uploadProcessing:false,resume:false,diaryEvent:false,grant:false,sourceSwitch:false","uploadProcessing:false,resume:false,diaryEvent:false,grant:true,sourceSwitch:false"],
+  ['lost orientation',"orientation:initial,dispatchEligible:false,A:''","orientation:false,dispatchEligible:false,A:''"],
+  ['R0 blocks ZIP',"artifact:initial&&!s.source&&!s.upload&&!s.unresolved&&s.artifact,atlas:initial&&s.atlas,logo:s.render};\n }","artifact:initial&&!s.source&&!s.upload&&!s.unresolved&&s.artifact&&s.render,atlas:initial&&s.atlas,logo:s.render};\n }"],
+  ['Atlas blocks with ZIP',"artifact:initial&&!s.source&&!s.upload&&!s.unresolved&&s.artifact,atlas:initial&&s.atlas,logo:s.render};\n }","artifact:initial&&!s.source&&!s.upload&&!s.unresolved&&s.artifact,atlas:initial&&s.atlas&&s.artifact,logo:s.render};\n }"],
+  ['uncertain bypass',"!s.upload&&!s.unresolved&&!s.lost&&s.diary","!s.upload&&!s.lost&&s.diary"],
+  ['active greeting lost',"(t!=='ciao'||ready)","t!=='ciao'"],
+  ['receipt bypass',"A:dispatchEligible&&s.receipt?'verified-original':''","A:dispatchEligible?'verified-original':''"]
+ ];
+ const dir=mkdtempSync(join(tmpdir(),'ikant-host-channel-lesions-')),file=join(dir,'model.test.mjs');
+ const env={...process.env};delete env.NODE_TEST_CONTEXT;
+ const run=source=>{writeFileSync(file,source);return spawnSync(process.execPath,['--test',file],{encoding:'utf8',env,timeout:15000});};
+ try{
+  const baseline=run(original);assert.equal(baseline.status,0,baseline.stdout+baseline.stderr);
+  for(const [id,a,b] of lesions){assert.equal(original.split(a).length,2,id);const trial=run(original.replace(a,()=>b));assert.ok(!trial.error&&trial.status===1&&trial.stdout.includes('AssertionError'),id+trial.stdout+trial.stderr);}
+  assert.equal(run(original+'\n// neutral\n').status,0);assert.equal(run(original).status,0);assert.equal(readFileSync(file,'utf8'),original);
+  console.log(JSON.stringify({scope:'PHYSICAL_TEST_ONLY_MODEL_NOT_HOST_EXECUTION',killed:lesions.length,neutral:1,restored:1}));
+ }finally{rmSync(dir,{recursive:true,force:true});}
+});
+
+test('Host channel source: explicit per-message route, first welcome, ordinary return and A boundary',()=>{
+ const o=read('project/ONESHELL_PRESENTATION.md'),g=read('project/INSTALL_SESSION_CHAT.md');
+ assert.ok(Buffer.byteLength(prompt)<8000);
+ for(const a of ['Before ordinary routing: at character 0','`host:` (ASCII case-insensitive), `$ ` or `$[text]`','for this message only','Host/AI full answer in B, A empty','preserve pending/pin/consent','no dispatch/resume, implicit upload or grant','Unmarked input returns to ordinary routing','ready greetings are dialogue','First orientation in B','First chat input, even Host, orients','copy validated original A byte-for-byte'])assert.ok(prompt.includes(a),a);
+ for(const a of ['Host / AI — not iKant','20-word support target never caps an explicit Host answer','normal chat text','No sticky switch'])assert.ok((o+'\n'+g).includes(a),a);
+ assert.ok(g.includes('not a native ChatGPT hook'));
+});
+
+test('Host channel composition: interleave reference route with actual one-core StateVault, no Host receipt',async()=>{
+ const {createSessionChatRuntime}=await import('../src/session-chat.mjs');
+ const env={IKANT_COGNITION_MODE:'COMPLETE',IKANT_CHARACTER_MODE:'RCI_PRAGMATIC',IKANT_IDENTITY_PROJECTION_MODE:'ON'};
+ const old=Object.fromEntries(Object.keys(env).map(k=>[k,process.env[k]]));Object.assign(process.env,env);
+ const rt=createSessionChatRuntime();const session='host-channel-lab';
+ const state=()=>structuredClone(rt.vault.load('session-chat-local',session));
+ const s={oriented:true,active:true,source:true,upload:false,unresolved:false,lost:false,diary:true,pending:null,pin:'fixture-head',receipt:false,artifact:true,atlas:true,render:false};
+ let sent=0;
+ const send=async text=>{const decision=hostChannelCase({...s,text});if(decision.route!=='ORDINARY')return decision;
+  assert.equal(decision.dispatchEligible,true);const row=await rt.turn({text,requestId:'host-route-'+(++sent),session});
+  assert.equal(row.status,'PASS_SCOPED');assert.equal(row.oneshell.slots.A,row.answer);assert.equal(row.visual.slots.A,row.answer);assert.equal(row.receipt.turn,sent);return row;};
+ try{
+  const a=await send('Sei cosciente?');assert.match(a.answer,/esperienza soggettiva non è dimostrata/);const checkpoint=state();assert.equal(checkpoint.turns,1);
+  for(const text of ['host: spiegami l’architettura','$ audit CTO','$[controlla la fonte]','ONESHELL_HELP: ZIP','host:']){
+   const r=await send(text);assert.equal(r.A,'');assert.equal(r.dispatchEligible,false);assert.equal(r.B,'HOST_AI');assert.deepEqual(state(),checkpoint);
+  }
+  const b=await send('Does iKant have authority?');assert.match(b.answer,/authority is zero/);assert.equal(state().turns,2);
+  const c=await send('ciao');assert.equal(c.receipt.turn,3);assert.equal(state().turns,3);assert.equal(sent,3);
+  console.log(JSON.stringify({scope:'TEST_REFERENCE_ROUTING_PLUS_NATIVE_CORE_NOT_CHATGPT',actualTurns:sent,hostMessages:5,hostStateWrites:0}));
+ }finally{rt.close();for(const [k,v] of Object.entries(old))if(v===undefined)delete process.env[k];else process.env[k]=v;}
+});
+
+// Welcome contract: source assertions and a finite reading-path oracle, not a
+// second UI owner, actual browser rendering or Host execution.
+test('Welcome source and identity contract: visible repositories, distinct roles and accessible technical depth',()=>{
+ const paths=['project/PROMPT.md','project/ONESHELL_PRESENTATION.md','project/INSTALL_SESSION_CHAT.md'];
+ const originals=paths.map(read);
+ const checks=[
+ [0,'Above ESITO link GitHub Luke883i/iKant-EDU (target), Luke883i/CORA (method, not runtime)','Show sources at the bottom'],
+ [0,'observed SHA-link or declared/unverified; live pin stays.','Assume current main is running.'],
+ [0,'sources/status/limits/ZIP visible','hide sources/status/limits/ZIP'],
+ [0,'accessible disclosure or full inline','mandatory widget'],
+ [1,'above ESITO and below the emblem/title','below NEXT'],
+ [1,'[iKant-EDU](https://github.com/Luke883i/iKant-EDU)','[iKant-EDU](https://example.invalid)'],
+ [1,'[CORA](https://github.com/Luke883i/CORA)','[CORA](https://example.invalid)'],
+ [1,'DECLARED_SOURCE, HEAD UNKNOWN','RUNTIME_VERIFIED'],
+ [1,'CORA is never called running unless independently executed with an observed receipt.','CORA is always running.'],
+ [1,'never replace the operational ZIP link','replace the operational ZIP link'],
+ [1,'no extra links on link-only refresh','repeat source links on link-only refresh'],
+ [1,'if disclosure is unavailable or reachability uncertain, provide complete inline text','if disclosure is unavailable, omit detail'],
+ [1,'Never hide material EDGE/NEXT, A, the source links, current status, limits or ZIP.','Collapse A and limitations.'],
+ [1,'17 functional responsibilities (not independent agents)','17 autonomous minds'],
+ [1,'StateVault as sole writer','Any writer'],
+ [1,'A precommit rejection blocks a write','Precommit rejection allows a write'],
+ [1,'A receipt authenticates neither truth nor human review.','A receipt proves truth and human review.'],
+ [1,'No role changes grants.','CTO receives elevated grants.'],
+ [2,'source links above ESITO','source links below NEXT'],
+ ];
+ const validate=values=>{
+  assert.ok(Buffer.byteLength(values[0])<8000);
+  for(const [i,needle] of checks)assert.ok(values[i].includes(needle),needle);
+  for(const a of ['Architecture and data flow','Trust and operability','Evidence and reproducibility','Value, limits and human use'])assert.ok(values[1].includes(a),a);
+ };
+ validate(originals);
+ const d=mkdtempSync(join(tmpdir(),'ikant-welcome-source-')),file=join(d,'lesion.md');
+ try{
+  for(const [i,needle,bad] of checks){assert.ok(originals[i].includes(needle),needle);const trial=[...originals];writeFileSync(file,originals[i].replaceAll(needle,bad));trial[i]=readFileSync(file,'utf8');assert.throws(()=>validate(trial),undefined,needle);writeFileSync(file,originals[i]);assert.equal(readFileSync(file,'utf8'),originals[i]);}
+  writeFileSync(file,originals[1]+'\n<!-- neutral editorial note -->\n');validate([originals[0],readFileSync(file,'utf8'),originals[2]]);validate(originals);
+  console.log(JSON.stringify({scope:'PHYSICAL_WELCOME_SOURCE_NOT_HOST',killed:checks.length,neutral:1}));
+ }finally{rmSync(d,{recursive:true,force:true});}
+});
+
+// Header and reading-path reference only. The actual Host remains external.
+function welcomeReadingCase(s){
+ const repo='https://github.com/Luke883i/';
+ const valid=x=>typeof x==='string'&&/^[a-f0-9]{40}$/.test(x);
+ const source=(name,head,role,running)=>({role,head:valid(head)?head:null,url:repo+name+(valid(head)?'/tree/'+head:''),status:running&&valid(head)?'RUNNING_OBSERVED':valid(head)?'SOURCE_OBSERVED':'DECLARED_SOURCE'});
+ const targetHead=s.livePin??s.main;
+ const sourceRows=s.initial?[source('iKant-EDU',targetHead,'TARGET',s.liveWitness&&!!s.livePin),source('CORA',s.cora,'ASSURANCE',s.coraWitness)]:[];
+ const detail=s.initial?(s.accessible?'DISCLOSURE':'INLINE'):'NONE';
+ const visible=s.initial?['sources','status','product','software','repository','limits','channels','next']:[];
+ const operational=s.zipVerified?[s.zip]:[];
+ return {sourceRows,detail,visible,operational,atlas:s.initial&&s.atlasVerified?s.atlas:null,A:s.accepted?s.originalA:'',dispatch:false,grant:false};
+}
+const wHead='a'.repeat(40),wLive='b'.repeat(40),wCora='c'.repeat(40),wZip='https://github.com/Luke883i/iKant-EDU/actions/runs/10/artifacts/20',wAtlas='https://github.com/Luke883i/iKant-EDU/blob/'+wHead+'/docs/ATLAS-iKant-EDU-CORA.pptx';
+function assertWelcomeCases(){
+ const flags=['initial','mainKnown','live','liveWitness','coraKnown','coraWitness','accessible','zipVerified','atlasVerified','accepted'];let n=0;
+ for(let mask=0;mask<2**flags.length;mask++){
+  const s={};flags.forEach((f,i)=>s[f]=Boolean(mask&(1<<i)));Object.assign(s,{main:s.mainKnown?wHead:null,livePin:s.live?wLive:null,cora:s.coraKnown?wCora:null,zip:wZip,atlas:wAtlas,originalA:'original\nA'});
+  const r=welcomeReadingCase(s);assert.equal(r.sourceRows.length,s.initial?2:0);assert.equal(r.detail,s.initial?(s.accessible?'DISCLOSURE':'INLINE'):'NONE');assert.deepEqual(r.operational,s.zipVerified?[wZip]:[]);assert.equal(r.atlas,s.initial&&s.atlasVerified?wAtlas:null);assert.equal(r.A,s.accepted?s.originalA:'');assert.equal(r.dispatch,false);assert.equal(r.grant,false);
+  if(s.initial){const [target,cora]=r.sourceRows;const targetExpected=s.live?wLive:s.mainKnown?wHead:null;assert.equal(target.head,targetExpected);assert.equal(target.role,'TARGET');assert.equal(cora.role,'ASSURANCE');assert.equal(target.url,'https://github.com/Luke883i/iKant-EDU'+(targetExpected?'/tree/'+targetExpected:''));assert.equal(cora.url,'https://github.com/Luke883i/CORA'+(s.coraKnown?'/tree/'+wCora:''));assert.equal(target.status,s.live&&s.liveWitness?'RUNNING_OBSERVED':targetExpected?'SOURCE_OBSERVED':'DECLARED_SOURCE');assert.equal(cora.status,s.coraKnown?s.coraWitness?'RUNNING_OBSERVED':'SOURCE_OBSERVED':'DECLARED_SOURCE');for(const v of ['sources','status','product','software','repository','limits','channels','next'])assert.ok(r.visible.includes(v),v);}
+  else assert.deepEqual(r.visible,[]);
+  n++;
+ }
+ assert.equal(n,1024);console.log(JSON.stringify({scope:'WELCOME_REFERENCE_NOT_HOST',cases:n}));
+}
+test('Welcome reading model: 1024 source, availability and disclosure cases',assertWelcomeCases);
+test('Welcome reading physical reference lesions preserve source provenance and visible reading path',{timeout:30000},()=>{
+ const raw=readFileSync(new URL(import.meta.url),'utf8'),start=raw.indexOf('function welcomeReadingCase(s){'),end=raw.indexOf("test('Welcome reading model:",start);assert.ok(start>=0&&end>start);const body=raw.slice(start,end),split=body.indexOf('const wHead='),implementation=body.slice(0,split),expectations=body.slice(split),prefix="import assert from 'node:assert/strict';\n";const dir=mkdtempSync(join(tmpdir(),'ikant-welcome-model-')),file=join(dir,'oracle.mjs');
+ const run=s=>{writeFileSync(file,prefix+s+'\nassertWelcomeCases();\n');return spawnSync(process.execPath,[file],{encoding:'utf8',timeout:10000});};
+ const lesions=[['s.livePin??s.main','s.main'],["s.initial?[source(","true?[source("],["s.liveWitness&&!!s.livePin","!!targetHead"],["'ASSURANCE',s.coraWitness","'TARGET',true"],["valid(head)?'/tree/'+head:''","'/tree/'+head"],["s.accessible?'DISCLOSURE':'INLINE'","'DISCLOSURE'"],["'sources','status','product'","'status','product'"],["'repository','limits','channels'","'repository','channels'"],["s.zipVerified?[s.zip]:[]","[s.zip]"],["s.initial&&s.atlasVerified?s.atlas:null","s.atlas"],["s.accepted?s.originalA:''","'Host answer'"],["dispatch:false,grant:false","dispatch:true,grant:true"]];
+ try{assert.equal(run(body).status,0);for(const [a,b] of lesions){assert.equal(implementation.split(a).length,2,a);const result=run(implementation.replace(a,b)+expectations);assert.equal(result.status,1,a+': '+result.stderr);assert.match(result.stderr,/AssertionError/,a);}assert.equal(run(body+'\n// neutral').status,0);assert.equal(run(body).status,0);console.log(JSON.stringify({scope:'PHYSICAL_WELCOME_MODEL_NOT_HOST',killed:lesions.length,neutral:1}));}finally{rmSync(dir,{recursive:true,force:true});}
 });
