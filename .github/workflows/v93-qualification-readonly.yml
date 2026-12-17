@@ -1,0 +1,42 @@
+name: V9.3 native laboratory (read only)
+on:
+  push:
+    branches: ['qualification/v93-dialectic']
+permissions:
+  contents: read
+jobs:
+  qualify:
+    runs-on: ubuntu-latest
+    outputs:
+      tests: ${{ steps.tests.outputs.result }}
+      counts: ${{ steps.tests.outputs.counts }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 'a473f9ccce4e0363c0475d2d60761ef181b9d17f'
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: '.node-version'
+      - name: Native V9.3 actual answers
+        id: tests
+        shell: bash
+        run: |
+          set -o pipefail
+          if ! node --test --test-name-pattern='V9.3' test/minimum-attributed-witness.test.mjs > "$RUNNER_TEMP/v93.log" 2>&1; then
+            cat "$RUNNER_TEMP/v93.log"
+            printf 'result=FAIL_%s\n' "$(grep -m1 '^not ok' "$RUNNER_TEMP/v93.log" | tr -cd 'A-Za-z0-9._ : ' | cut -c1-100)" >> "$GITHUB_OUTPUT"
+            printf 'counts=%s\n' "$(grep -m1 -A2 'error:' "$RUNNER_TEMP/v93.log" | tr '\n' ' ' | tr -cd 'A-Za-z0-9._: ' | cut -c1-150)" >> "$GITHUB_OUTPUT"
+            exit 1
+          fi
+          cat "$RUNNER_TEMP/v93.log"
+          echo 'result=PASS_SCOPED' >> "$GITHUB_OUTPUT"
+          printf 'counts=%s\n' "$(grep -m1 'v93_turns' "$RUNNER_TEMP/v93.log" | tr -cd 'A-Za-z0-9:,_')" >> "$GITHUB_OUTPUT"
+  witness:
+    needs: qualify
+    if: ${{ always() }}
+    name: "V9.3 ${{ needs.qualify.outputs.tests }} / ${{ needs.qualify.outputs.counts }}"
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo 'Diagnostic only, not product approval.'
