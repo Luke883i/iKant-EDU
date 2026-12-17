@@ -1828,7 +1828,14 @@ function turnClaimSummary(state,now,p){
 // Reuse existing attributed procedural memory, not new beliefs or a learned
 // truth classifier. Transfer only to a recorded matching semantic context.
 function recurrentReflection(intent,state,frame,active=!!frame?.cognition_policy){
- const r=deriveReflectiveFrame(intent.original,{kind:intent.kind,subject:intent.subject_scope,character:active&&rciCharacterEnabled()});
+ // A completely parsed explicit argument delimits the proposition names as data.
+ // Do not let a word within an opaque label choose a different reflective act.
+ // The raw intent, care, evidence, consent and response gates remain unchanged.
+ const typed=active&&cognitionExperimentMode()==='COMPLETE'&&process.env.IKANT_CHARACTER_MODE==='RCI_PRAGMATIC'&&
+   intent.kind==='EXPLAIN'&&intent.subject_scope==='GENERAL'&&/^(?:Spiega il ragionamento: |Explain the argument: )/u.test(intent.original)?dialecticInput(intent.original):null;
+ const scoped=typed?.labels.length&&dialecticProjection(typed.text)?typed.text:intent.original;
+ const r=deriveReflectiveFrame(scoped,{kind:intent.kind,subject:intent.subject_scope,character:active&&rciCharacterEnabled()});
+ if(scoped!==intent.original)r.source_request=intent.original.slice(0,180);
  if(r.constitutional_review&&process.env.IKANT_CHARACTER_MODE==='RCI_PRAGMATIC')r.character_style='PRAGMATIC';
  const arithmetic=active&&r.operations.includes('COUNTEREXAMPLE')?(r.counterexample??boundedCounterexample(intent.original)):null;
  if(arithmetic)r.counterexample=arithmetic;
@@ -1940,6 +1947,55 @@ function practicalInterpretationAnswer(text,lang){
  return prefix+result+' '+context+objection;
 }
 
+// Domain-neutral finite argument projection. Atoms A-F denote caller propositions,
+// never verified world facts. An objection is a proposed condition, not a premise.
+// Delimited open-text propositions are opaque names, not inferred paraphrases.
+function dialecticInput(text){
+ if(!/[\[\]]/u.test(text))return {text,labels:[]};
+ const matches=[...text.matchAll(/\[([\p{L}\p{N}][\p{L}\p{N} -]{0,79})\]/gu)],labels=[...new Set(matches.map(m=>m[1]))].sort();
+ if(!labels.length||labels.length>6||labels.some(x=>x!==x.trim()))return null;
+ const bare=text.replace(/\[([\p{L}\p{N}][\p{L}\p{N} -]{0,79})\]/gu,'@');
+ if(/[\[\]]|\b[A-F]\b/u.test(bare))return null;
+ return {text:text.replace(/\[([\p{L}\p{N}][\p{L}\p{N} -]{0,79})\]/gu,(_,x)=>String.fromCharCode(65+labels.indexOf(x))),labels};
+}
+function dialecticProjection(text){
+ const en=text.startsWith('Explain the argument: '),head=en?'Explain the argument: ':'Spiega il ragionamento: ';
+ if(!text.startsWith(head)||!text.endsWith('?'))return null;
+ const parts=text.slice(head.length,-1).split('; ');if(parts.length<2||parts.length>13)return null;
+ const lit=en?'(?:not )?[A-F]':'(?:non )?[A-F]',or=en?' or ':' o ',and=en?' and ':' e ',implies=en?' implies ':' implica ';
+ const target=new RegExp('^'+(en?'therefore ':'dunque ')+'('+lit+')$','u').exec(parts.pop());if(!target)return null;
+ const atoms=new Set(),literal=s=>{if(!new RegExp('^'+lit+'$','u').test(s))return null;const id=s.at(-1);atoms.add(id);return [id,s.length===1];};
+ const clause=s=>{const sides=s.split(implies);if(sides.length>2)return null;const right=sides.at(-1).split(or).map(literal),left=sides.length===2?sides[0].split(and).map(literal):[];if([...left,...right].includes(null))return null;return [...left.map(([id,v])=>[id,!v]),...right];};
+ const premises=[],objections=[],seen=new Set();
+ for(const part of parts){const prefix=en?'objection: ':'obiezione: ',isObjection=part.startsWith(prefix),source=isObjection?part.slice(prefix.length):part,record=clause(source);if(!record||seen.has(part))return null;seen.add(part);(isObjection?objections:premises).push({source,record});}
+ if(!premises.length||objections.length>3)return null;
+ const q=literal(target[1]),ids=[...atoms].sort(),index=new Map(ids.map((id,i)=>[id,i]));
+ const value=(w,[id,v])=>Boolean(w&(1<<index.get(id)))===v,holds=(w,c)=>c.some(x=>value(w,x));
+ const worlds=[];for(let w=0;w<2**ids.length;w++)if(premises.every(p=>holds(w,p.record)))worlds.push(w);
+ const mask=ws=>ws.reduce((m,w)=>m|(value(w,q)?1:2),0),base=mask(worlds);
+ const branches=objections.sort((a,b)=>a.source<b.source?-1:a.source>b.source?1:0).map(o=>({source:o.source,yes:mask(worlds.filter(w=>holds(w,o.record))),no:mask(worlds.filter(w=>!holds(w,o.record)))}));
+ const candidates=[...branches.map(b=>({...b,kind:'OBJECTION'})),...ids.filter(id=>id!==q[0]).map(id=>({source:id,kind:'ATOM',yes:mask(worlds.filter(w=>value(w,[id,true]))),no:mask(worlds.filter(w=>value(w,[id,false])))}))];
+ const gain=b=>b.yes&&b.no?Number(b.yes!==3)+Number(b.no!==3):0;
+ let question=null;if(base===3)for(const b of candidates)if(gain(b)>(question?gain(question):0))question=b;
+ let conflict=[];if(base===0){conflict=[...premises].sort((a,b)=>a.source<b.source?-1:a.source>b.source?1:0);for(const row of [...conflict]){const rest=conflict.filter(x=>x!==row);let possible=false;for(let w=0;w<2**ids.length;w++)if(rest.every(p=>holds(w,p.record))){possible=true;break;}if(!possible)conflict=rest;}}
+ const witness=want=>{const w=worlds.find(x=>value(x,q)===want);return w===undefined?null:ids.map(id=>id+'='+Number(value(w,[id,true]))).join(', ');};
+ return {en,target:target[1],base,branches,question,conflict:conflict.map(x=>x.source),against:witness(false),for:witness(true)};
+}
+function dialecticAnswer(text){
+ const input=dialecticInput(text);if(!input)return null;const p=dialecticProjection(input.text);if(!p)return null;
+ const legend=input.labels.length?input.labels.map((x,i)=>String.fromCharCode(65+i)+' = '+x).join('; ')+'. ':'';
+ const status=(m,en)=>en?['inconsistent','necessary','refuted','undetermined'][m]:['incompatibile','necessaria','confutata','indeterminata'][m];
+ const {en,target,base,branches,question}=p;
+ if(base===0)return legend+(en?`Your premises conflict: ${p.conflict.join('; ')}. No assignment satisfies them together. Which of these premises should be revised?`:`Le premesse sono incompatibili: ${p.conflict.join('; ')}. Nessuna assegnazione le soddisfa insieme. Quale di queste premesse va rivista?`);
+ let result=en?`On your premises alone, the conclusion ${target} is ${status(base,en)}.`:`Nelle sole premesse indicate, la conclusione ${target} è ${status(base,en)}.`;
+ if(base===2||base===3)result+=en?` Countermodel: ${p.against}.`:` Contromodello: ${p.against}.`;
+ if(base===3)result+=en?` Compatible model: ${p.for}.`:` Modello compatibile: ${p.for}.`;
+ for(const b of branches)result+=en?` If ${b.source} holds: ${status(b.yes,en)}; otherwise: ${status(b.no,en)}.`:` Se vale ${b.source}: ${status(b.yes,en)}; altrimenti: ${status(b.no,en)}.`;
+ if(base===3&&question)result+=en?` Is ${question.source} an admissible additional premise?`:` È ammessa come premessa aggiuntiva ${question.source}?`;
+ else if(base===3)result+=en?' No other known discriminator settles either branch; the conclusion stays conditional.':' Nessuna discriminante nota risolve uno dei rami; la conclusione resta condizionale.';
+ return legend+result;
+}
+
 // Pure, read-only construction of the bounded local answer. No provider, state
 // writer or authority is introduced; receipt and decision remain in cognitiveTurn.
 function deriveBoundedFallback({msg,intent,plan,psyche,attention,perception,reflection,regulationPre,next,expressive,practicalEligible=false}) {
@@ -2032,6 +2088,16 @@ function deriveBoundedFallback({msg,intent,plan,psyche,attention,perception,refl
      !reflection.conclusion&&!reflection.operations.length&&!reflection.deferred_operations.length&&
      !regulationPre.correction.error_recheck_requested&&needs.every(n=>n==='DECISION_CRITERIA_AND_EVIDENCE')){
     coordinatedLocalAnswer=practicalCriterionAnswer(msg,intent.language)??practicalInterpretationAnswer(msg,intent.language)??coordinatedLocalAnswer;
+  }
+  // V9.3: conditional argument closure reuses the existing response owner.
+  // Never replace an active evidence, reflection, care, memory or action duty.
+  if(practicalEligible&&reflection.character_style==='PRAGMATIC'&&expressive?.voice==='DIRECT'&&
+     intent.subject_scope==='GENERAL'&&intent.kind==='EXPLAIN'&&plan.mode==='ANSWER'&&
+     !directBoundaryAnswer&&!coordinatedLocalAnswer&&!perception.present&&!attention.length&&
+     !plan.cognitive_delta_consumer&&!plan.integration.epistemic_projection&&!needs.length&&
+     !reflection.conclusion&&!reflection.operations.length&&!reflection.deferred_operations.length&&
+     !regulationPre.correction.error_recheck_requested){
+    coordinatedLocalAnswer=dialecticAnswer(msg);
   }
   return {fallback,directBoundaryAnswer,coordinatedLocalAnswer};
 }

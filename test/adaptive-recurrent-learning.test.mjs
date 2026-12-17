@@ -961,3 +961,6 @@ test('Practical criterion source migration preserves the actual predecessor chec
 
 // V9.2 bounded interpretation successor: requalify actual source, never migrate permission.
 test('Practical interpretation source migration preserves the actual predecessor checkpoint',()=>assertPinnedMethodMigration('cee66a52b923145575bc2cec6c9843ffdd154f25','119b4e0cf708b93878a9d86ec00db99738e4fd045a1f49d47dbe890cb1c624e5','45606c47a139d72edf6dc132fa221370da9e28ea'));
+
+// V9.3 conditional dialectic successor: requalify actual source, never migrate permission.
+test('Conditional dialectic source migration preserves the actual predecessor checkpoint',()=>assertPinnedMethodMigration('f0fcfd32046883cbbbea0d514a726c18aedaa406','98d1360082b55592e651c77fe5641485ebbc3d5a6fc4ad56dd1d911044652b11','180c0627041b70610d421ab184a7bb29d88e551d'));
