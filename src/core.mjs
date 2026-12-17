@@ -1883,9 +1883,32 @@ function boundedRepairOracle(question,answer){
  const n=/^([0-9]{1,7})\.?$/u.exec(answer);
  return !!n&&Number(n[1])===Number(m[1])+Number(m[2]);
 }
+// V9 bounded practical dialogue: evaluate the competing conclusions before
+// acquiring a criterion. Only the exact stated two-option model is eligible.
+// A question is useful iff an unresolved preference changes the winner.
+// The result is a conditional calculation, not evidence, consent or a profile.
+function practicalCriterionAnswer(text,lang){
+ const it=lang==='it';
+ const grammar=it?/^Devo decidere: A costa ([0-9]{1,6}) euro e richiede ([0-9]{1,6}) minuti; B costa ([0-9]{1,6}) euro e richiede ([0-9]{1,6}) minuti\.(?: Priorit[àa]: (costo|tempo)\.)?(?: Preferisco (A|B)\.)?$/iu:
+ /^I should choose: A costs ([0-9]{1,6}) euros and takes ([0-9]{1,6}) minutes; B costs ([0-9]{1,6}) euros and takes ([0-9]{1,6}) minutes\.(?: Priority: (cost|time)\.)?(?: I prefer (A|B)\.)?$/iu;
+ const m=grammar.exec(text);if(!m)return null;
+ const [ac,at,bc,bt]=m.slice(1,5).map(Number),priority=m[5]?.toLowerCase(),preferred=m[6]?.toUpperCase();
+ const differences=[ac-bc,at-bt],winners=differences.map(x=>x<0?'A':x>0?'B':null);
+ const viable=[...new Set(winners.filter(Boolean))];
+ const winner=viable.length<2?viable[0]??null:priority?winners[/^(?:costo|cost)$/u.test(priority)?0:1]:null;
+ const condition=it?'Con i soli valori indicati: ':'On the stated values alone: ';
+ const compare=it?`A: ${ac} euro, ${at} minuti; B: ${bc} euro, ${bt} minuti.`:`A: ${ac} euros, ${at} minutes; B: ${bc} euros, ${bt} minutes.`;
+ let answer;
+ if(viable.length===2&&!priority)answer=it?`${condition}${compare} Il criterio cambia la scelta: conta di più il costo o il tempo?`:`${condition}${compare} The criterion changes the choice: which matters more, cost or time?`;
+ else if(winner===null)answer=it?`${condition}le due alternative sono equivalenti per questi criteri.`:`${condition}both alternatives are equivalent on these criteria.`;
+ else answer=it?`${condition}${winner} è preferibile${viable.length===2?' per la priorità indicata':' per dominanza sui due criteri'}. ${compare}${preferred&&preferred!==winner?' La preferenza dichiarata non segue da questi criteri.':''}`:
+ `${condition}${winner} is preferable${viable.length===2?' under the stated priority':' by dominance on the two criteria'}. ${compare}${preferred&&preferred!==winner?' The stated preference does not follow from these criteria.':''}`;
+ return answer;
+}
+
 // Pure, read-only construction of the bounded local answer. No provider, state
 // writer or authority is introduced; receipt and decision remain in cognitiveTurn.
-function deriveBoundedFallback({msg,intent,plan,psyche,attention,perception,reflection,regulationPre,next,expressive}) {
+function deriveBoundedFallback({msg,intent,plan,psyche,attention,perception,reflection,regulationPre,next,expressive,practicalEligible=false}) {
    // The formal conclusion is bounded to explicit user premises; never call it
    // independent world evidence or a general-purpose syllogism solver.
    const formal=reflection.conclusion;
@@ -1966,6 +1989,15 @@ function deriveBoundedFallback({msg,intent,plan,psyche,attention,perception,refl
           'Relevant records exist but cannot be shown in full in this format. Please narrow the reference.'),
         ...needs.map(n=>priorityDisclosure(n,intent.language)).filter(Boolean)].join(' ');
     }
+  }
+  // No new decision mode or writer. A bounded local answer still passes the
+  // existing mandatory-duty and receipt path. Unrecognized language delegates.
+  if(practicalEligible&&reflection.character_style==='PRAGMATIC'&&expressive?.voice==='DIRECT'&&
+     intent.subject_scope==='GENERAL'&&intent.kind==='DECIDE'&&plan.mode==='WEIGH_ALTERNATIVES'&&
+     !perception.present&&!attention.length&&!plan.cognitive_delta_consumer&&!plan.integration.epistemic_projection&&
+     !reflection.conclusion&&!reflection.operations.length&&!reflection.deferred_operations.length&&
+     !regulationPre.correction.error_recheck_requested&&needs.every(n=>n==='DECISION_CRITERIA_AND_EVIDENCE')){
+    coordinatedLocalAnswer=practicalCriterionAnswer(msg,intent.language)??coordinatedLocalAnswer;
   }
   return {fallback,directBoundaryAnswer,coordinatedLocalAnswer};
 }
@@ -2316,7 +2348,9 @@ export async function cognitiveTurn({text,state=null,principal='local',session='
   const expressive=plan.integration.cognition_policy?deriveExpressivePolicy({text:msg,reflection,
     socialRoles:plan.integration.faculties.social.stakeholders.map(x=>x.role),needs:plan.integration.needs,recheck:regulationPre.correction.error_recheck_requested,psyche,priorBoundary:prevPsyche.boundary_pressure,priorArousal:prevPsyche.arousal,mode:plan.mode,scope:intent.subject_scope}):null;
   const {fallback,directBoundaryAnswer,coordinatedLocalAnswer}=deriveBoundedFallback({
-    msg,intent,plan,psyche,attention,perception,reflection,regulationPre,next,expressive
+    msg,intent,plan,psyche,attention,perception,reflection,regulationPre,next,expressive,
+    practicalEligible:cognitionMode==='COMPLETE'&&focusMode!=='CANARY'&&
+      feedback===null&&remember===false&&!ablateReticulum&&!ablateCognitiveDelta&&!Object.values(ablateFaculties).some(v=>v===true)
   });
   const acquiredAnswer=dialogueLearned?(intent.language==='it'?
     'Conoscenze registrate come dichiarazioni attribuite. Fonte: user:'+dialogueLearned.sourceId+'. Nessuna verita esterna attestata.':

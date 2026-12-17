@@ -4218,6 +4218,114 @@
           }
         }
       ]
+    },
+    {
+      "schema": "ikant-source-successor/1",
+      "source_base_sha": "1f64e2bec6dcbf90a3406f7b8c415559d9b34a3f",
+      "source_base_tree": "4410378129e1a0dd55493ca1a39abfc17d400970",
+      "authority": 0,
+      "external_release": "BLOCKED_EXTERNAL",
+      "files": [
+        {
+          "path": "contracts/documentation-reader-dod.json",
+          "before": {
+            "mode": "100644",
+            "sha": "5b9b3d35d48273e26afd65790ca0b7bbbe9b6cc5"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "12f3dbd23d9982bc58b367f89f80c08a22c148c7"
+          }
+        },
+        {
+          "path": "contracts/knowledge-triangle.json",
+          "before": {
+            "mode": "100644",
+            "sha": "df4f94d3c022fedc564ce3ab08261e6f556d3eec"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "cdd2113b6534ceb76dba916f40c3b8c48b7fe146"
+          }
+        },
+        {
+          "path": "docs/COGNITIVE_RESPONSIBILITIES.md",
+          "before": {
+            "mode": "100644",
+            "sha": "5da01eae992ffc02ab3ba86a010e8f1b381772b0"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "dbf48cdbf8f72fefeb013db5bfb05ed4f62a4765"
+          }
+        },
+        {
+          "path": "scripts/adaptive-local-adoption.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "df2bc27cb3f3fad292e9c441d0260a4235b7156a"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "45606c47a139d72edf6dc132fa221370da9e28ea"
+          }
+        },
+        {
+          "path": "scripts/adaptive-recurrent-learning.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "7a0220b0fa419b091c900a8429558d674f11bce0"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "3cf4b82df2517284e84c2de49c59d842fdeb011b"
+          }
+        },
+        {
+          "path": "src/cognitive-backlog.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "8c7070f43f77f655ea776bdfa3b7eed9784104be"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "11ae3173fcf2f989c959770f0276c252744be3ae"
+          }
+        },
+        {
+          "path": "src/core.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "1074901e53c9c995ee38f80b1e957638a0f9a2df"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "1bc7365fe68315575228b9f0d4751036ecfabd21"
+          }
+        },
+        {
+          "path": "test/adaptive-recurrent-learning.test.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "4e0cd0fbc852f9da994bc468b8a29a4bde62eaac"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "a0871cd4242754512121bf95b8716e67653f1620"
+          }
+        },
+        {
+          "path": "test/minimum-attributed-witness.test.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "3b55dfc06b27605b05ecd2cb0efed2f4f5fe80d0"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "c42210b7d87bfa8796cb63ca680f372eafa5f95e"
+          }
+        }
+      ]
     }
   ]
 }

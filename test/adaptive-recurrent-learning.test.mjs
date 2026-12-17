@@ -955,3 +955,6 @@ test('RCI voice refinement preserves the actual PR153 predecessor checkpoint',()
 
 // Minimum attributed witness successor: preserve the prior actual checkpoint only via explicit requalification.
 test('Minimum attributed witness source migration preserves the actual predecessor checkpoint',()=>assertPinnedMethodMigration('ff2c898902d1829754928c608f94e6d5cc984fc5','38fb21634f1d2408775618d42f7da505fefe3d6e88effc039270d988431a3829','3ba222ade27f56b53d62610954eb9ae4d7af1cbb'));
+
+// V9 bounded practical criterion successor: requalify the actual predecessor, never migrate permission.
+test('Practical criterion source migration preserves the actual predecessor checkpoint',()=>assertPinnedMethodMigration('1f64e2bec6dcbf90a3406f7b8c415559d9b34a3f','fdb685422ae14dd063cc674f84801609b495190b98c08743a3ddc5dcf0adc615','df2bc27cb3f3fad292e9c441d0260a4235b7156a'));
