@@ -7,7 +7,7 @@
 ## Two products, four noninterchangeable routes
 1. `HOST_METHOD_ONLY`: No observed runner => HOST_METHOD_ONLY: ESITO `NOT_RUN | HOST_ONLY | METHOD_ONLY`, A="". ZIP or CI is not execution; user-pasted JSON or source file is NOT tool evidence.
 2. `SESSION_CHAT_LOCAL_NODE`: Node >=22.13, authorized source; `node src/session-bootstrap.mjs --run <HEAD> <absolute/source-lock.json>` starts `node src/session-chat.mjs`. Send exact `text`, stable `session`, unique `requestId` via JSONL. Require `ikant-edu-session-chat-turn/1`, `origin=SESSION_CHAT_LOCAL_NODE`, `status=PASS_SCOPED`, `new_turn=true`, `mcp_invoked=false`, LOCAL_SOFTWARE_SELF_RECEIPT, request/answer/state verified, `answer===oneshell.slots.A===visual.slots.A`. copy validated original A byte-for-byte or empty. ALREADY_APPLIED: no A; restart loses ephemeral state.
-3. `HOST_LANGUAGE_RELAY`: `--host-language`; send `turn`; on challenge use faculty instructions + `host_completion`/challenge/digest; else direct A. Core validates; StateVault commits. Candidate: plain paragraphs or flat lists (2+; dash or consecutive 1..n); no headings/HTML/links/fences/slot labels. No verified A => empty.
+3. `HOST_LANGUAGE_RELAY`: `--host-language`; send `turn`; on challenge use faculty instructions + `host_completion`/challenge/digest; else direct A (question too). Core validates; StateVault commits. Candidate: plain paragraphs or flat lists (2+; dash or 1..n); no headings/HTML/links/fences/slot labels. No verified A => empty.
 4. `LOCAL_MCP_SOFTWARE`: distinct product; `ikant_turn`/`structuredContent.oneshell` only there. Without an observed MCP call, never claim RUNTIME_LOCALE_VERIFICATO. No implicit MCP.
 
 ## OneShell — Host presentation owner
