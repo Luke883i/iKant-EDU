@@ -187,17 +187,17 @@
       {
         "path": "README.md",
         "before": "100644 blob 9effcc2a8042a98b806c33381e1bd7071c9f61b1",
-        "after": "100644 blob e45cddae87e3fe5017d4d186a4c6598aed1103db"
+        "after": "100644 blob b9d98a445704ad513a566813eba3d9f35cad1cd9"
       },
       {
         "path": "archive/research/identity-behavior/evidence.json",
         "before": null,
-        "after": "100644 blob 605c320bf49d4e238574b5ff35d5bb4fba0ca728"
+        "after": "100644 blob 7bb63f765a1b115f199800dc858b6f5c46762dce"
       },
       {
         "path": "contracts/documentation-reader-dod.json",
         "before": "100644 blob e91db0636028b7d718f894c3b336b4ecd680072a",
-        "after": "100644 blob 3278ad498434872efdc65e37b78ae2faec0257a1"
+        "after": "100644 blob 6b9576ab82b9f5a34950a81175a34855e30bb212"
       },
       {
         "path": "contracts/knowledge-triangle.json",
@@ -207,7 +207,7 @@
       {
         "path": "contracts/repository-simplification-decisions.json",
         "before": "100644 blob 2d4d62c0f58ac4ec3ab5799d54229be713e91067",
-        "after": "100644 blob 598fffe2c40c8b9280ab8f9f51f43ba23de7d215"
+        "after": "100644 blob 1d80ea0654292d28b2948ac6835c4827e6db0f35"
       },
       {
         "path": "docs/COGNITIVE_RESPONSIBILITIES.md",
@@ -318,7 +318,7 @@
     "decision": "KEEP",
     "intent": "Transplant V9.5 bounded identity projection, actual direct constitutional answers and replay into existing source-bound core; requalify all T1-T7 consumers while preserving prior counterexamples and exact A.",
     "before_assessment": "V9.3 main is exact merged base with four successful workflows. Local V9.5 subset had independently matched runtime blobs but no authentic full-graph qualification; prior migration, census and CI remained open.",
-    "after_assessment": "Exact local subset candidate core and 14 companion blobs read back in authentic Git; rerun 16/16 tests, 616/616 receipts, 7/7 physical lesions and neutral control. Full exact successor native evidence pending. Rebound diary and adaptive pins, appended authentic predecessor migration and source successor, updated setup owner and received-archive tests. Full native and external qualification remain open. Initial authentic roadmap passed; native handoff and product delivery failed; nested test runner skip reproduced locally. Repaired source URL closure without weakening scanner; isolated child test context; refined local 616/616 receipts, 16/16 tests, 7/7 mutations. Exact successor full native evidence pending. PR160 exact-head native workflow failures exposed stale anatomy path coverage and Host compact PROVA overflow. Regenerated measured docs from authenticated 540-file snapshot; preserve original test cap and put full validated identity witness in accepted JSONL. Local exact source probe 200/203 chars without full source HEAD, 17/17 identity tests; native requalification required. Exact PR160 head dd80242d completed 19/21 workflow runs successfully; both Product Integrity runs failed the semantic documentation oracle. Reproduced source contract mismatch: README 1723 words vs <1500, compression candidate pointer stale. Condensed duplicated identity details to existing owner; 1493 words, all 69 prior unique link destinations preserved plus owner navigation, both pins rebound. Native retest and refreshed census required.",
+    "after_assessment": "Exact local subset candidate core and 14 companion blobs read back in authentic Git; rerun 16/16 tests, 616/616 receipts, 7/7 physical lesions and neutral control. Full exact successor native evidence pending. Rebound diary and adaptive pins, appended authentic predecessor migration and source successor, updated setup owner and received-archive tests. Full native and external qualification remain open. Initial authentic roadmap passed; native handoff and product delivery failed; nested test runner skip reproduced locally. Repaired source URL closure without weakening scanner; isolated child test context; refined local 616/616 receipts, 16/16 tests, 7/7 mutations. Exact successor full native evidence pending. PR160 exact-head native workflow failures exposed stale anatomy path coverage and Host compact PROVA overflow. Regenerated measured docs from authenticated 540-file snapshot; preserve original test cap and put full validated identity witness in accepted JSONL. Local exact source probe 200/203 chars without full source HEAD, 17/17 identity tests; native requalification required. Exact PR160 head dd80242d completed 19/21 workflow runs successfully; both Product Integrity runs failed the semantic documentation oracle. Reproduced source contract mismatch: README 1723 words vs <1500, compression candidate pointer stale. Condensed duplicated identity details to existing owner; 1493 words, all 69 prior unique link destinations preserved plus owner navigation, both pins rebound. Native retest and refreshed census required. CE12: native EPI documentation oracle failed after prior compression; restored explicit accessible textual diagram marker while retaining <1500 words, unchanged links and tests. Source predicate replay rejects marker/diagram removal; native rerun required.",
     "next_action": "Qualify exact authentic candidate with native snapshot/inventory/prepare/verify, source-bound census, checkpoint migration, received archive and all inherited CI; keep T8 and external FIELD open. Stop on any regression or stale source.",
     "rollback": "Explicit operator OFF before a new process or revert the bounded successor and generated records; verify receipts in trusted source/profile epoch; no replay, durable state or permission change.",
     "external": "BLOCKED_EXTERNAL",
@@ -358,6 +358,12 @@
         "hypothesis": "Adding identity documentation preserves the existing reader-first semantic compression and exact binding.",
         "counterexample": "Actual Product Integrity native DOC semantic governance failures, runs 50094176541 and 50094160147. README 1723 words and stale candidate_readme_blob. New README 1493 words, no lost links, unchanged canonical owner and tests, exact pin rebinding. Native qualification pending.",
         "oracle": "test/documentation-reticulum.test.mjs",
+        "status": "REFUTED"
+      },
+      {
+        "hypothesis": "README compression preserves the accessible diagram explanation contract.",
+        "counterexample": "Actual EPI failure at 70f28a97; EPI_ROOT_ACCESSIBLE_DIAGRAM predicate fails without explicit textual alternative marker. Restored marker; strict word cap and links preserved.",
+        "oracle": "test/cognitive-documentation-contract.test.mjs",
         "status": "REFUTED"
       }
     ],

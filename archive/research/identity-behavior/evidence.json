@@ -202,5 +202,26 @@
       "scope": "Condense duplicated V9.4/V9.5 details into navigation to unchanged canonical architecture owner. Update both README bindings. Preserve 1500-word cap, tests and runtime."
     },
     "qualification": "Source checks scoped; rerun native documentation and all required exact-head workflows. UNKNOWN_PHYSICAL_FAILURE diagnostic remains unresolved until native rerun."
+  },
+  "pr160_accessibility_convergence": {
+    "source_head": "70f28a97bbe84948f4cdada2e8514ec698d3adb5",
+    "counterexample": "CE12",
+    "native_run": 50112272481,
+    "observed": "EPI local/intermediate/global documentation contract: no source owner or claim drift",
+    "reproduced": "EPI_ROOT_ACCESSIBLE_DIAGRAM: preceding compression removed mandatory Read without the diagram: marker while retaining prose",
+    "correction": {
+      "readme_blob": "b9d98a445704ad513a566813eba3d9f35cad1cd9",
+      "words": 1497,
+      "links": 70,
+      "owner": "README.md",
+      "test_blob": "0010901aa51e4b933a9bfbc5fe17ff52cffbacdb"
+    },
+    "source_predicate": {
+      "before": false,
+      "after": true,
+      "remove_marker": false,
+      "remove_mermaid": false
+    },
+    "qualification": "Exact predicate replay only, native full suite pending; no runtime or test change. UNKNOWN_PHYSICAL_FAILURE diagnostic not independently resolved."
   }
 }

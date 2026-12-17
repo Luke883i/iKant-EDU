@@ -51,7 +51,7 @@ flowchart LR
     R -. "attributed feedback" .-> Q
 ```
 
-Intent, bounded perception, affect, semantic/social reasoning, memory and planning feed self-observation and control; precommit rejection blocks writes. Attributed feedback revises later choices. Conflicts remain attributed; the auditor authenticates and decides. [Whole-mind map: action, observation and revision](docs/COGNITIVE_RESPONSIBILITIES.md#whole-mind-map-action-observation-and-revision). [Prediction cases](docs/COGNITIVE_RESPONSIBILITIES.md#predictive-readback).
+Read without the diagram: intent, bounded perception, affect, semantic/social reasoning, memory and planning feed self-observation and control; precommit rejection blocks writes. Attributed feedback revises later choices. Conflicts remain attributed; the auditor authenticates and decides. [Whole-mind map: action, observation and revision](docs/COGNITIVE_RESPONSIBILITIES.md#whole-mind-map-action-observation-and-revision). [Prediction cases](docs/COGNITIVE_RESPONSIBILITIES.md#predictive-readback).
 
 ## The value proposition — and its price
 
