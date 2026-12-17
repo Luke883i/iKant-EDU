@@ -528,17 +528,17 @@
       {
         "path": "README.md",
         "before": "100644 blob b9d98a445704ad513a566813eba3d9f35cad1cd9",
-        "after": "100644 blob c0bccc4968b303e2b2e36468a131c875d22200ea"
+        "after": "100644 blob 622c59cda28306dd3731173887bf89cbb59b10f6"
       },
       {
         "path": "contracts/documentation-reader-dod.json",
         "before": "100644 blob 68b94d3d9ebdb917722d4d340d6099af3ae6b7c3",
-        "after": "100644 blob 7995d5e2c03579bb195341adbc8532ded71e0773"
+        "after": "100644 blob a23dd8bb6512f295760dda23249e9c6a981377fe"
       },
       {
         "path": "contracts/repository-simplification-decisions.json",
         "before": "100644 blob bd866c5aa72e601f1fec62d697a240e2d0df50e7",
-        "after": "100644 blob 3b0fa87e5368da8bb3bb10a4f3fefca53e1d7525"
+        "after": "100644 blob dc660f9f8eb27e26b93c2cf496ba559044a941a2"
       },
       {
         "path": "project/INSTALL_SESSION_CHAT.md",
@@ -596,8 +596,8 @@
     "decision": "REPLAN",
     "intent": "Integrate initial source links with explicit role and pin, technically circumscribed epistemic governance and accessible progressive reading, preserving the dual interlocutor experience.",
     "before_assessment": "Final audit lacked source links in header, and its initial H0 rule admitted only Atlas plus ZIP. CTO details were optional on request rather than an immediately reachable reading path.",
-    "after_assessment": "Existing prompt/storyboard/guide and README revised. Scoped preliminary source and reference tests exercise 1024 reading states, 19 source lesions and 12 model lesions; inherited routing and original A preserved. Actual Host rendering and reader comprehension remain open.",
-    "next_action": "Run exact-candidate native source, runtime and historical consumer checks; propose one authorized PR and full CI. Independently witness installed Host frames and reading paths.",
+    "after_assessment": "Initial published tree: 1642/1646 native tests passed; four README source-oracle failures refuted complete consumer parity. Restored the first-screen epistemic boundary and explicit non-native ChatGPT bridge; 18/18 focused native tests passed with unchanged oracles. Full successor CI and external field evidence remain open.",
+    "next_action": "Run successor native suite and GitHub CI on the same PR; inspect each failure and preserve all inherited AND gates. Independently witness installed Host frames and reading paths.",
     "rollback": "Discard isolated candidate or reverse exact delta including generated packets; do not switch live pin, alter state/consent or replay cognitive input.",
     "external": "BLOCKED_EXTERNAL",
     "attestation": "HOST_REPORTED_NOT_INDEPENDENTLY_ATTESTED",
@@ -619,6 +619,12 @@
         "counterexample": "One fabricated current source, unreadable disclosure without fallback, lost A or incorrect reader understanding refutes field acceptance.",
         "oracle": "Independent actual installed prompt-only Project frames and reader tasks.",
         "status": "BLOCKED_EXTERNAL"
+      },
+      {
+        "hypothesis": "Initial source-led welcome preserves every inherited README oracle.",
+        "counterexample": "Full suite found EPI_ROOT_FIRST_SCREEN, explicit non-native ChatGPT bridge and admission boundary regressions (four failed tests).",
+        "oracle": "test/cognitive-documentation-contract.test.mjs and test/readme-reticular.test.mjs: 18/18 after repair; no oracle changes.",
+        "status": "REFUTED"
       }
     ],
     "enterprise": {
@@ -628,8 +634,8 @@
       "next_obligation": "E2:H2-H6",
       "alternative": "Retain minimal welcome, add a separate HTML/UI runtime, or evolve the existing sole presentation owner with visible source metadata and an accessible in-flow disclosure; select the third.",
       "risk": "Native Host availability, source-role misattribution, link isolation, prompt budget, inaccessible disclosure and unsupported benefit claims. Model oracles cannot certify open-language Host behavior.",
-      "survivors": "Full suite and real Host/reader evidence open; finite reference cases and source-text lesions are not Host compliance.",
-      "stop_or_replan_reason": "Prior audit fails the source-led welcome and immediately available CTO-depth requirements. Keep current canonical route and refine existing owner.",
+      "survivors": "Full successor suite and actual Host/reader evidence open; finite source/model tests are not Host compliance.",
+      "stop_or_replan_reason": "Full native suite refuted README consumer parity. Repair only README and exact source bindings; retain canonical ENGINEERING route and external obligations.",
       "impacts": {
         "BOOTSTRAP": {
           "decision": "REQUALIFIED",
