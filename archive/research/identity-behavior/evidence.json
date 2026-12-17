@@ -177,5 +177,30 @@
       }
     ],
     "qualification": "Re-run exact new HEAD; no claim of native closure yet. T8 remains independent."
+  },
+  "pr160_documentation_convergence": {
+    "source_head": "dd80242d100ca62c4296743b777f2f8674d50571",
+    "counterexample": "CE11",
+    "native_runs": [
+      50094176541,
+      50094160147
+    ],
+    "observed": "Product Integrity Verification failed DOC semantic governance: scoped bilingual claims, current source and reverse coverage. Other 19 runs at this head succeeded.",
+    "source_reproduction": {
+      "readme_words": 1723,
+      "exclusive_limit": 1500,
+      "compression_candidate_blob": "9effcc2a8042a98b806c33381e1bd7071c9f61b1",
+      "bound_readme_blob": "8308b3c34390926f79b7a50a5a57118da2314e33"
+    },
+    "correction": {
+      "readme_blob": "e45cddae87e3fe5017d4d186a4c6598aed1103db",
+      "words": 1493,
+      "unique_links_before": 69,
+      "unique_links_after": 70,
+      "lost_links": 0,
+      "owner": "docs/COGNITIVE_RESPONSIBILITIES.md",
+      "scope": "Condense duplicated V9.4/V9.5 details into navigation to unchanged canonical architecture owner. Update both README bindings. Preserve 1500-word cap, tests and runtime."
+    },
+    "qualification": "Source checks scoped; rerun native documentation and all required exact-head workflows. UNKNOWN_PHYSICAL_FAILURE diagnostic remains unresolved until native rerun."
   }
 }
