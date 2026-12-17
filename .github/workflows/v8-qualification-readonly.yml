@@ -1,0 +1,53 @@
+name: V8 exact-source qualification (read only)
+on:
+  push:
+    branches: ['qualification/v8-witness-94a95d2']
+permissions:
+  contents: read
+jobs:
+  qualify:
+    runs-on: ubuntu-latest
+    outputs:
+      census_a: ${{ steps.census.outputs.a }}
+      census_b: ${{ steps.census.outputs.b }}
+      counts: ${{ steps.census.outputs.counts }}
+      prepare: ${{ steps.roadmap.outputs.result }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: '94a95d2dbd4eeb1af59cd264091db8a601166bcf'
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: '.node-version'
+      - name: Native roadmap snapshot, inventory, prepare and verify
+        id: roadmap
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = '94a95d2dbd4eeb1af59cd264091db8a601166bcf'
+          printf 'null\n' > "$RUNNER_TEMP/session.json"
+          node scripts/roadmap-alignment.mjs --snapshot > "$RUNNER_TEMP/snapshot.json"
+          node scripts/roadmap-alignment.mjs --inventory > "$RUNNER_TEMP/inventory.json"
+          node scripts/roadmap-alignment.mjs --prepare 'ff2c898902d1829754928c608f94e6d5cc984fc5' "$RUNNER_TEMP/session.json" > "$RUNNER_TEMP/prepare.json"
+          node scripts/roadmap-alignment.mjs --verify --base='ff2c898902d1829754928c608f94e6d5cc984fc5' > "$RUNNER_TEMP/verify.json"
+          node --input-type=commonjs -e 'const p=require(process.argv[1]),q=require(process.argv[2]);for(const k of ["base_head","benchmark_blob","candidate_blob","source_status","session","report","f05_development_stop"])if(JSON.stringify(p[k])!==JSON.stringify(q[k]))throw Error("PREPARE_MISMATCH:"+k)' "$RUNNER_TEMP/prepare.json" "$GITHUB_WORKSPACE/contracts/roadmap-reconciliation.json"
+          echo 'result=PASS_SCOPED' >> "$GITHUB_OUTPUT"
+      - name: Generate native census receipt in disposable checkout
+        id: census
+        shell: bash
+        run: |
+          set -euo pipefail
+          node scripts/architecture-census.mjs --write
+          node scripts/architecture-census.mjs --check
+          node --input-type=commonjs -e 'const r=require("./contracts/architecture-census-receipt.json");console.log("a="+r.census_sha256);console.log("b="+r.strategy_sha256);console.log("counts="+[r.files,r.phase_names,r.edges,r.named_symbols,r.dynamic_unknowns].join("/"))' >> "$GITHUB_OUTPUT"
+      - name: Minimum witness and inherited source consumers
+        run: node --test --test-concurrency=2 test/minimum-attributed-witness.test.mjs test/adaptive-local-adoption.test.mjs test/adaptive-recurrent-learning.test.mjs test/k2-handoff-contract.test.mjs test/k2-session-handoff.test.mjs test/product-delivery.test.mjs
+  hashes:
+    needs: qualify
+    if: ${{ always() }}
+    name: "Census ${{ needs.qualify.outputs.census_a }} / ${{ needs.qualify.outputs.census_b }} / ${{ needs.qualify.outputs.counts }} / prepare ${{ needs.qualify.outputs.prepare }}"
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo 'Diagnostic readback only, not product approval.'
