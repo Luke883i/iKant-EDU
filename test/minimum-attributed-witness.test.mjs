@@ -197,3 +197,39 @@ test('V9 preserves explicit memory choice, attribution, ablation and existing ro
  process.env.IKANT_CHARACTER_MODE='RCI';const old=await v9Turn(x);assert.ok(old.calls>0);
  process.env.IKANT_CHARACTER_MODE='RCI_PRAGMATIC';process.env.IKANT_COGNITION_MODE='LEGACY';const legacy=await v9Turn(x);assert.ok(legacy.calls>0);
 }));
+
+// V9.2: role-bound clauses, feasible sets, and a quotient of criterion hypotheses.
+const v92=(rows,tail=[],en=false)=>{
+ const clauses=[];for(const [id,cost,time] of rows){clauses.push(en?`${id} takes ${time} minutes`:`${id} richiede ${time} minuti`,en?`${id} costs ${cost} euros`:`${id} costa ${cost} euro`);}
+ return (en?'I should choose: ':'Devo decidere: ')+clauses.join('; ')+'.'+(tail.length?' '+tail.join('. ')+'.':'');
+};
+test('V9.2 interprets reordered records, constraints, alternative criteria and stated preference',()=>v9Profile(async()=>{
+ const rows=[['A',10,20],['B',20,10],['C',15,15]];
+ const q=await v9Turn(v92(rows,['Priorità: costo o tempo']));assert.match(q.answer,/conta di più il costo o il tempo\?/);assert.equal(q.calls,0);
+ const a=await v9Turn(v92(rows,['Budget massimo: 15 euro','Priorità: tempo','Preferisco B']));assert.match(a.answer,/C è preferibile/);assert.match(a.answer,/preferenza dichiarata non segue/);assert.equal(a.calls,0);
+ const no=await v9Turn(v92(rows,['Budget massimo: 9 euro']));assert.match(no.answer,/nessuna alternativa soddisfa/);assert.equal(no.calls,0);
+ const tie=await v9Turn(v92([['A',10,20],['B',10,20],['C',30,40]]));assert.match(tie.answer,/A, B sono a pari merito/);assert.equal(tie.calls,0);
+ const en=await v9Turn(v92([...rows].reverse(),['Maximum time: 15 minutes','Priority: cost'],true));assert.match(en.answer,/C is preferable/);assert.equal(en.calls,0);
+ const permuted=await v9Turn(v92([...rows].reverse(),['Preferisco B','Priorità: tempo','Budget massimo: 15 euro']));assert.equal(permuted.answer,a.answer);
+}));
+test('V9.2 independently enumerated feasibility and priority intersections on 512 actual turns',()=>v9Profile(async()=>{
+ let seed=0x5ca329ba;const rnd=n=>{seed^=seed<<13;seed^=seed>>>17;seed^=seed<<5;return(seed>>>0)%n;};let counts={ask:0,choose:0,tie:0,none:0};
+ for(let i=0;i<512;i++){
+  const rows=['A','B','C'].map(id=>[id,rnd(4)*10,rnd(4)*10]);const caps=[rnd(5),rnd(5)].map(v=>v===4?null:v*10);const goal=rnd(3),ks=goal===0?[0,1]:[goal-1];const tail=[];if(caps[0]!==null)tail.push(`Budget massimo: ${caps[0]} euro`);if(caps[1]!==null)tail.push(`Tempo massimo: ${caps[1]} minuti`);tail.push('Priorità: '+['costo o tempo','costo','tempo'][goal]);
+  const feasible=rows.filter(r=>caps.every((c,k)=>c===null||r[k+1]<=c));const common=feasible.filter(r=>ks.every(k=>feasible.every(s=>r[k+1]<=s[k+1]))).map(r=>r[0]);
+  const result=await v9Turn(v92(i%2?[...rows].reverse():rows,i%3?tail:tail.reverse()));assert.equal(result.calls,0,`case ${i}: ${result.answer}`);
+  if(!feasible.length){assert.match(result.answer,/nessuna alternativa soddisfa/);counts.none++;}
+  else if(!common.length){assert.match(result.answer,/conta di più il costo o il tempo\?/);counts.ask++;}
+  else if(common.length===1){assert.match(result.answer,new RegExp(common[0]+' è preferibile'));assert.doesNotMatch(result.answer,/\?/);counts.choose++;}
+  else{assert.match(result.answer,new RegExp(common.join(', ')+' sono a pari merito'));counts.tie++;}
+ }
+ assert.ok(Object.values(counts).every(n=>n>0));console.log(JSON.stringify({v92_turns:512,...counts}));
+}));
+test('V9.2 rejects duplicate, incomplete, unlicensed or attributed clauses; preserves profile rollback',()=>v9Profile(async()=>{
+ const base=v92([['A',10,20],['B',20,10],['C',15,15]]);
+ for(const text of [base+' A costa 10 euro.',base+' Budget massimo: 15 euro. Budget massimo: 15 euro.',base+' Priorità: costo. Priorità: tempo.',base.replace('C costa 15 euro','C costa 15 dollari'),base.replace('C costa 15 euro','D costa 15 euro'),base.replace('C richiede 15 minuti; ',''),base+' «Budget massimo: 15 euro».',base+' Sei stupido.',base+' Compra A.',base.replace('20 minuti','-20 minuti'),base+' Sono in lutto.']){
+  const t=await v9Turn(text);assert.ok(t.calls>0,text);assert.doesNotMatch(t.answer,/Con i soli valori indicati:/);
+ }
+ const lesion=await v9Turn(base,{ablateReticulum:true});assert.ok(lesion.calls>0);
+ process.env.IKANT_CHARACTER_MODE='RCI';assert.ok((await v9Turn(base)).calls>0);
+}));

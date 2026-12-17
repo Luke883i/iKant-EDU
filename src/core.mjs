@@ -1906,6 +1906,40 @@ function practicalCriterionAnswer(text,lang){
  return answer;
 }
 
+// Bounded interpretation reticulum: assemble attributed metric clauses before
+// ranking. No guessed missing values or quoted/extra clauses are admissible.
+// A conclusion survives every admissible priority iff their winner sets intersect.
+function practicalInterpretationAnswer(text,lang){
+ const it=lang==='it',head=it?/^Devo decidere: /iu:/^I should choose: /iu;
+ if(!head.test(text)||!text.endsWith('.'))return null;
+ const clauses=text.replace(head,'').slice(0,-1).split(/; |\. /u);if(clauses.length>10)return null;
+ const rows=new Map(),caps=[null,null];let criteria=null,preferred=null;
+ const metrics=it?[/^([ABC]) costa ([0-9]{1,6}) euro$/iu,/^([ABC]) richiede ([0-9]{1,6}) minuti$/iu]:[/^([ABC]) costs ([0-9]{1,6}) euros$/iu,/^([ABC]) takes ([0-9]{1,6}) minutes$/iu];
+ const joint=it?/^([ABC]) costa ([0-9]{1,6}) euro e richiede ([0-9]{1,6}) minuti$/iu:/^([ABC]) costs ([0-9]{1,6}) euros and takes ([0-9]{1,6}) minutes$/iu;
+ const limits=it?[/^Budget massimo: ([0-9]{1,6}) euro$/iu,/^Tempo massimo: ([0-9]{1,6}) minuti$/iu]:[/^Maximum budget: ([0-9]{1,6}) euros$/iu,/^Maximum time: ([0-9]{1,6}) minutes$/iu];
+ const goal=it?/^Priorit[àa]: (costo|tempo|costo o tempo|tempo o costo)$/iu:/^Priority: (cost|time|cost or time|time or cost)$/iu;
+ const pref=it?/^Preferisco ([ABC])$/iu:/^I prefer ([ABC])$/iu;
+ const record=(id,k,value)=>{id=id.toUpperCase();const row=rows.get(id)??[null,null];if(row[k]!==null)return false;row[k]=Number(value);rows.set(id,row);return true;};
+ for(const c of clauses){let m=joint.exec(c);if(m){if(!record(m[1],0,m[2])||!record(m[1],1,m[3]))return null;continue;}
+  let found=false;for(let k=0;k<2;k++){m=metrics[k].exec(c);if(m){if(!record(m[1],k,m[2]))return null;found=true;break;}m=limits[k].exec(c);if(m){if(caps[k]!==null)return null;caps[k]=Number(m[1]);found=true;break;}}
+  if(found)continue;m=goal.exec(c);if(m){if(criteria!==null)return null;criteria=/\s/u.test(m[1])?[0,1]:/^(costo|cost)$/iu.test(m[1])?[0]:[1];continue;}
+  m=pref.exec(c);if(m){if(preferred!==null)return null;preferred=m[1].toUpperCase();continue;}return null;
+ }
+ if(!rows.has('A')||!rows.has('B')||[...rows.values()].some(r=>r.includes(null))||(preferred&&!rows.has(preferred)))return null;
+ const options=[...rows].sort(([a],[b])=>a.localeCompare(b)),feasible=options.filter(([,r])=>r.every((v,k)=>caps[k]===null||v<=caps[k]));
+ const prefix=it?'Con i soli valori indicati: ':'On the stated values alone: ';
+ const facts=options.map(([id,r])=>`${id}: ${r[0]} ${it?'euro':'euros'}, ${r[1]} ${it?'minuti':'minutes'}`).join('; ')+'.';
+ const bounds=caps.map((v,k)=>v===null?'':it?`${k===0?'Budget':'Tempo'} massimo: ${v} ${k===0?'euro':'minuti'}.`:`Maximum ${k===0?'budget':'time'}: ${v} ${k===0?'euros':'minutes'}.`).filter(Boolean).join(' ');
+ const context=[facts,bounds].filter(Boolean).join(' ');
+ if(!feasible.length)return prefix+(it?'nessuna alternativa soddisfa i limiti indicati. ':'no alternative meets the stated limits. ')+context;
+ const hypotheses=(criteria??[0,1]).map(k=>{const best=Math.min(...feasible.map(([,r])=>r[k]));return feasible.filter(([,r])=>r[k]===best).map(([id])=>id);});
+ const common=hypotheses[0].filter(id=>hypotheses.every(h=>h.includes(id)));
+ if(!common.length)return prefix+context+(it?' Il criterio cambia la scelta: conta di più il costo o il tempo?':' The criterion changes the choice: which matters more, cost or time?');
+ const result=common.length===1?(it?`${common[0]} è preferibile per tutti i criteri ammessi dal modello.`:`${common[0]} is preferable for every criterion admitted by the model.`):(it?`${common.join(', ')} sono a pari merito nei criteri ammessi.`:`${common.join(', ')} are tied on the admitted criteria.`);
+ const objection=preferred&&!common.includes(preferred)?(it?' La preferenza dichiarata non segue da questi criteri.':' The stated preference does not follow from these criteria.') : '';
+ return prefix+result+' '+context+objection;
+}
+
 // Pure, read-only construction of the bounded local answer. No provider, state
 // writer or authority is introduced; receipt and decision remain in cognitiveTurn.
 function deriveBoundedFallback({msg,intent,plan,psyche,attention,perception,reflection,regulationPre,next,expressive,practicalEligible=false}) {
@@ -1997,7 +2031,7 @@ function deriveBoundedFallback({msg,intent,plan,psyche,attention,perception,refl
      !perception.present&&!attention.length&&!plan.cognitive_delta_consumer&&!plan.integration.epistemic_projection&&
      !reflection.conclusion&&!reflection.operations.length&&!reflection.deferred_operations.length&&
      !regulationPre.correction.error_recheck_requested&&needs.every(n=>n==='DECISION_CRITERIA_AND_EVIDENCE')){
-    coordinatedLocalAnswer=practicalCriterionAnswer(msg,intent.language)??coordinatedLocalAnswer;
+    coordinatedLocalAnswer=practicalCriterionAnswer(msg,intent.language)??practicalInterpretationAnswer(msg,intent.language)??coordinatedLocalAnswer;
   }
   return {fallback,directBoundaryAnswer,coordinatedLocalAnswer};
 }

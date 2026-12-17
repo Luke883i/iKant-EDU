@@ -958,3 +958,6 @@ test('Minimum attributed witness source migration preserves the actual predecess
 
 // V9 bounded practical criterion successor: requalify the actual predecessor, never migrate permission.
 test('Practical criterion source migration preserves the actual predecessor checkpoint',()=>assertPinnedMethodMigration('1f64e2bec6dcbf90a3406f7b8c415559d9b34a3f','fdb685422ae14dd063cc674f84801609b495190b98c08743a3ddc5dcf0adc615','df2bc27cb3f3fad292e9c441d0260a4235b7156a'));
+
+// V9.2 bounded interpretation successor: requalify actual source, never migrate permission.
+test('Practical interpretation source migration preserves the actual predecessor checkpoint',()=>assertPinnedMethodMigration('cee66a52b923145575bc2cec6c9843ffdd154f25','119b4e0cf708b93878a9d86ec00db99738e4fd045a1f49d47dbe890cb1c624e5','45606c47a139d72edf6dc132fa221370da9e28ea'));
