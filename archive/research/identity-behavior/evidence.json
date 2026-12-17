@@ -223,5 +223,24 @@
       "remove_mermaid": false
     },
     "qualification": "Exact predicate replay only, native full suite pending; no runtime or test change. UNKNOWN_PHYSICAL_FAILURE diagnostic not independently resolved."
+  },
+  "pr160_prompt_convergence": {
+    "source_head": "4be452457016a9a54f265f1de3231aaa97ef1d34",
+    "counterexample": "CE13",
+    "native_runs": [
+      50114841513,
+      50114825015
+    ],
+    "observed": "PROJECT projection: direct ontological answer without native execution inflation; expected /Answer direct self-identity/",
+    "cause": "V9.5 P5 replacement removed the existing direct self-identity and no generic checklist rules.",
+    "correction": {
+      "prompt_blob": "3b1200fa5c069d5bc1c9f955de02fe3eb98a0417",
+      "prompt_utf8_bytes": 7994,
+      "limit": 8000,
+      "source_anchor_checks": 21,
+      "negative_cases_rejected": 3,
+      "scope": "Restore both required instructions and proportional modes; retain first-turn core identity, relay is not semantic proof and exclusive A owner. Compress only redundant wording; no test, workflow or runtime changes."
+    },
+    "qualification": "Source checks only; exact-head native suite and census must be requalified. UNKNOWN_PHYSICAL_FAILURE remains unclassified until observed native pass."
   }
 }
