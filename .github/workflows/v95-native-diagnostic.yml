@@ -1,0 +1,90 @@
+name: V95 native qualification diagnostic
+on:
+  push:
+    branches: ['diag/v95-native-qualification']
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    outputs:
+      census_counts: ${{ steps.census.outputs.counts }}
+      census_hash: ${{ steps.census.outputs.census_hash }}
+      strategy_hash: ${{ steps.census.outputs.strategy_hash }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 'f1e4ffc54fb9821ebb7a788f361d3c11c32eac7d'
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: '.node-version'
+      - name: Exact source and roadmap native snapshot
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = 'f1e4ffc54fb9821ebb7a788f361d3c11c32eac7d'
+          test "$(git rev-parse HEAD^{tree})" = 'f40ef7ec4f8979a593d0686fe011eb37528ba91d'
+          node scripts/roadmap-alignment.mjs --snapshot > "$RUNNER_TEMP/snapshot.json"
+          node scripts/roadmap-alignment.mjs --inventory > "$RUNNER_TEMP/inventory.json"
+          printf 'null\n' > "$RUNNER_TEMP/session.json"
+          node scripts/roadmap-alignment.mjs --prepare '9297566528f504016daa84e4909726613ddbd35a' "$RUNNER_TEMP/session.json" > "$RUNNER_TEMP/prepared.json"
+          node scripts/roadmap-alignment.mjs --verify --base='9297566528f504016daa84e4909726613ddbd35a' > "$RUNNER_TEMP/verified.json"
+          node scripts/canonical-roadmap-check.mjs --check
+      - name: Generate exact candidate census on authentic checkout
+        id: census
+        run: |
+          node scripts/architecture-census.mjs --write
+          node scripts/architecture-census.mjs --check
+          node --input-type=commonjs -e 'const r=require("./contracts/architecture-census-receipt.json");console.log("counts="+[r.files,r.phase_names,r.edges,r.named_symbols,r.dynamic_unknowns].join("/"));console.log("census_hash="+r.census_sha256);console.log("strategy_hash="+r.strategy_sha256)' >> "$GITHUB_OUTPUT"
+      - name: Archive generated read-only qualification evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: v95-native-governance-f1e4ffc54fb9821ebb7a788f361d3c11c32eac7d
+          path: |
+            contracts/architecture-census-receipt.json
+            ${{ runner.temp }}/snapshot.json
+            ${{ runner.temp }}/inventory.json
+            ${{ runner.temp }}/prepared.json
+            ${{ runner.temp }}/verified.json
+  counts:
+    needs: native
+    name: "V95 census counts ${{ needs.native.outputs.census_counts }}"
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "Readback of native generated count fields."
+  census:
+    needs: native
+    name: "V95 census SHA256 ${{ needs.native.outputs.census_hash }}"
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "Readback of native generated census digest."
+  strategy:
+    needs: native
+    name: "V95 strategy SHA256 ${{ needs.native.outputs.strategy_hash }}"
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "Readback of native generated strategy digest."
+  targeted:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 'f1e4ffc54fb9821ebb7a788f361d3c11c32eac7d'
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: '.node-version'
+      - name: Identity positive and physical negative oracles
+        run: node --test test/identity-projection.test.mjs test/identity-behavior-coherence.test.mjs test/identity-behavior-physical.test.mjs
+      - name: Actual predecessor checkpoint migration
+        run: node --test --test-name-pattern='Identity coherence source migration' test/adaptive-recurrent-learning.test.mjs
+      - name: Original A, extracted default profile and diary
+        run: node --test --test-name-pattern='K2H SETUP actual extracted first authorized relay' test/session-handoff.test.mjs
+      - name: Documentation and exact successor bindings
+        run: node --test test/documentation-reader-dod.test.mjs
+      - name: Inherited received archive and MCP delivery
+        run: |
+          npm ci --ignore-scripts
+          node --test test/product-delivery.test.mjs
