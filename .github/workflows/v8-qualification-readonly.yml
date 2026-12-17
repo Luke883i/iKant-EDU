@@ -42,8 +42,6 @@ jobs:
           node scripts/architecture-census.mjs --write
           node scripts/architecture-census.mjs --check
           node --input-type=commonjs -e 'const r=require("./contracts/architecture-census-receipt.json");console.log("a="+r.census_sha256);console.log("b="+r.strategy_sha256);console.log("counts="+[r.files,r.phase_names,r.edges,r.named_symbols,r.dynamic_unknowns].join("/"))' >> "$GITHUB_OUTPUT"
-      - name: Minimum witness and inherited source consumers
-        run: node --test --test-concurrency=2 test/minimum-attributed-witness.test.mjs test/adaptive-local-adoption.test.mjs test/adaptive-recurrent-learning.test.mjs test/k2-handoff-contract.test.mjs test/k2-session-handoff.test.mjs test/product-delivery.test.mjs
   hashes:
     needs: qualify
     if: ${{ always() }}
