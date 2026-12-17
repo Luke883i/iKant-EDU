@@ -258,7 +258,7 @@
     "decision": "KEEP",
     "intent": "Absorb one V9.2 property: assemble complete explicitly attributed reordered metric clauses, apply hard feasibility and intersect winner sets across admitted goal interpretations; select a discriminating question only when there is no common winner. Preserve exact V9 answer and all existing duties outside this narrow grammar. Clarify direct A in existing setup owners and bind extracted first/next-turn oracle.",
     "before_assessment": "Current main merge of PR157 retains V8 and bounded V9 exact two-option grammar. A reordered or three-option model with explicit constraints is outside that grammar; broad pragmatic and philosophical recognition remains unqualified. Prior 80M and recursive tail falsifications retained.",
-    "after_assessment": "Local exact core/test blobs: 17/17 tests, 512 actual complete turns agree with independent finite-model oracle (23 questions, 284 choices, 75 ties, 130 no feasible), seven physical defects killed, neutral control survives. 256 authored outside-grammar stimuli, 512 actual paired turns, zero answer differences or invalid receipts. Formal central-only 100M changed record episodes; 364809566 interpreted assignments, 154683733 distinct winner classes per episode summed, 100310 independent sampled numerical oracle checks, no divergences; not language or independent human evidence. Dependent source epochs and setup docs updated, native handoff/migration/census/full CI pending.",
+    "after_assessment": "Local exact core/test blobs: 17/17 tests, 512 actual complete turns agree with independent finite-model oracle (23 questions, 284 choices, 75 ties, 130 no feasible), seven physical defects killed, neutral control survives. 256 authored outside-grammar stimuli, 512 actual paired turns, zero answer differences or invalid receipts. Formal central-only 100M changed record episodes; 364809566 interpreted assignments, 154683733 distinct winner classes per episode summed, 100310 independent sampled numerical oracle checks, no divergences; not language or independent human evidence. Dependent source epochs and setup docs updated, native handoff/migration/census/full CI pending. Initial native diagnostic 50044504387 failed at roadmap preparation/verify; exact log unavailable. Static inspection identifies incomplete coupled Host setup impact sets. All changed members of the native knownImpact dependency set are now listed, no checker modification; requalification required.",
     "next_action": "Qualify exact successor on authentic Git checkout using roadmap snapshot/inventory/prepare, census, direct first and next extracted handoff, and all inherited native oracles. Retain E2 and independent K1.REVIEW. Do not admit V9 open-domain or relational hypotheses.",
     "rollback": "Use existing RCI or LEGACY profile to restore previous response route, or revert this bounded source successor and generated records; explicit verified checkpoint migration alone may requalify prior credit. Refresh only changed installed setup owner bytes on authorized rollback. No live cognitive state touched.",
     "external": "BLOCKED_EXTERNAL",
@@ -293,6 +293,12 @@
         "counterexample": "Reopen authentic predecessor, require explicit migration, deny forged checkpoint, requalify old credit and preserve prior veto and state; verify exact recipient source.",
         "oracle": "test/adaptive-recurrent-learning.test.mjs; test/product-delivery.test.mjs; exact-head native CI",
         "status": "NOT_RUN"
+      },
+      {
+        "hypothesis": "Updating the directly affected setup owner is sufficient without listing the coupled Host dependency paths.",
+        "counterexample": "Native knownImpact includes all HOST_OWNERS and package boundary for PROMPT, ONESHELL, INSTALL_GUIDE and DIARY; original trace listed only one owner and core. Initial diagnostic failed roadmap; exact native failure detail unavailable.",
+        "oracle": "scripts/roadmap-alignment.mjs verifyEnterpriseTrace; run 50044504387",
+        "status": "REFUTED"
       }
     ],
     "enterprise": {
@@ -350,7 +356,10 @@
           "reason": "Clarify direct question/conclusion as exact A, challenge-only completion, post-merge exact setup refresh; no new authority or layout owner.",
           "consumer_evidence": "Exact candidate core and test blob readback; local 17/17 tests including 512 finite comparison turns and seven physical semantic lesions killed, neutral preserved. Native successor and extracted handoff qualification pending.",
           "changed_paths": [
+            "project/INSTALL_SESSION_CHAT.md",
+            "project/ONESHELL_PRESENTATION.md",
             "project/PROMPT.md",
+            "src/cognitive-backlog.mjs",
             "src/core.mjs"
           ],
           "oracles": [
@@ -363,7 +372,10 @@
           "reason": "Clarify direct question/conclusion as exact A, challenge-only completion, post-merge exact setup refresh; no new authority or layout owner.",
           "consumer_evidence": "Exact candidate core and test blob readback; local 17/17 tests including 512 finite comparison turns and seven physical semantic lesions killed, neutral preserved. Native successor and extracted handoff qualification pending.",
           "changed_paths": [
+            "project/INSTALL_SESSION_CHAT.md",
             "project/ONESHELL_PRESENTATION.md",
+            "project/PROMPT.md",
+            "src/cognitive-backlog.mjs",
             "src/core.mjs"
           ],
           "oracles": [
@@ -378,6 +390,9 @@
           "consumer_evidence": "Exact candidate core and test blob readback; local 17/17 tests including 512 finite comparison turns and seven physical semantic lesions killed, neutral preserved. Native successor and extracted handoff qualification pending.",
           "changed_paths": [
             "project/INSTALL_SESSION_CHAT.md",
+            "project/ONESHELL_PRESENTATION.md",
+            "project/PROMPT.md",
+            "src/cognitive-backlog.mjs",
             "src/core.mjs"
           ],
           "oracles": [
@@ -390,6 +405,9 @@
           "reason": "Existing read-only source-coordinate pin updated to exact core successor; no diary authority/content change. Native consumer requalification pending.",
           "consumer_evidence": "Exact candidate core and test blob readback; local 17/17 tests including 512 finite comparison turns and seven physical semantic lesions killed, neutral preserved. Native successor and extracted handoff qualification pending.",
           "changed_paths": [
+            "project/INSTALL_SESSION_CHAT.md",
+            "project/ONESHELL_PRESENTATION.md",
+            "project/PROMPT.md",
             "src/cognitive-backlog.mjs",
             "src/core.mjs"
           ],
