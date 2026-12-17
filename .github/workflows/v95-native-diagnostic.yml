@@ -14,7 +14,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 'f1e4ffc54fb9821ebb7a788f361d3c11c32eac7d'
+          ref: '1d089f3918c87d20688b84c5eaee3989952d2cfb'
           fetch-depth: 0
           persist-credentials: false
       - uses: actions/setup-node@v4
@@ -23,8 +23,8 @@ jobs:
       - name: Exact source and roadmap native snapshot
         run: |
           set -euo pipefail
-          test "$(git rev-parse HEAD)" = 'f1e4ffc54fb9821ebb7a788f361d3c11c32eac7d'
-          test "$(git rev-parse HEAD^{tree})" = 'f40ef7ec4f8979a593d0686fe011eb37528ba91d'
+          test "$(git rev-parse HEAD)" = '1d089f3918c87d20688b84c5eaee3989952d2cfb'
+          test "$(git rev-parse HEAD^{tree})" = '618ae9aed1536343220866e1839ca5b65319496e'
           node scripts/roadmap-alignment.mjs --snapshot > "$RUNNER_TEMP/snapshot.json"
           node scripts/roadmap-alignment.mjs --inventory > "$RUNNER_TEMP/inventory.json"
           printf 'null\n' > "$RUNNER_TEMP/session.json"
@@ -40,7 +40,7 @@ jobs:
       - name: Archive generated read-only qualification evidence
         uses: actions/upload-artifact@v4
         with:
-          name: v95-native-governance-f1e4ffc54fb9821ebb7a788f361d3c11c32eac7d
+          name: v95-native-governance-1d089f3918c87d20688b84c5eaee3989952d2cfb
           path: |
             contracts/architecture-census-receipt.json
             ${{ runner.temp }}/snapshot.json
@@ -70,7 +70,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 'f1e4ffc54fb9821ebb7a788f361d3c11c32eac7d'
+          ref: '1d089f3918c87d20688b84c5eaee3989952d2cfb'
           fetch-depth: 0
           persist-credentials: false
       - uses: actions/setup-node@v4
