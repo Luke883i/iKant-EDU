@@ -1,14 +1,14 @@
 {
   "schema": "ikant-roadmap-reconciliation/1",
-  "base_head": "d0c6b8f618aa9ae29db5f973d06b60b555bd5d69",
+  "base_head": "ff2c898902d1829754928c608f94e6d5cc984fc5",
   "benchmark_blob": "24378f0428fefe3dcdbe4caa546c7f11b8b4cc54",
   "candidate_blob": "24378f0428fefe3dcdbe4caa546c7f11b8b4cc54",
   "source_status": "NO_SESSION_ROADMAP",
-  "origin": "Authorized beginner longitudinal handoff audit. Complete normalized session roadmap unavailable; preserve canonical benchmark, declare gap and qualify only the bounded profile documentation/consumer slice.",
+  "origin": "Authorized bounded V8 research absorption; no complete normalized private session roadmap available. Canonical engineering obligations and historic witnesses retained.",
   "authority": "PROPOSAL_ONLY_NO_APPROVAL",
   "relay": "REQUIRED_NOT_ATTESTED",
-  "selected": "E2:H2-H6 (H1/H5/H6 standard beginner profile continuity; no phase advancement)",
-  "next_action": "Qualify the exact candidate extracted-ZIP default pragmatic voice and inherited native consumer/physical oracles, regenerate census, then check independent beginner Host installation and first-turn delivery.",
+  "selected": "E4 bounded economy of attributed justification, concurrent ENGINEERING work; E2:H2-H6 remains the canonical next obligation.",
+  "next_action": "Qualify the exact successor on an authentic Git checkout using roadmap snapshot/inventory/prepare, census and all inherited native oracles; retain E2 and independent K1.REVIEW.",
   "session": null,
   "report": {
     "base_gaps": [
@@ -29,8 +29,8 @@
     {
       "id": "SESSION_UNAVAILABLE",
       "action": "KEEP_GAP",
-      "reason": "No complete normalized global, reticulum and local session plan or independently witnessed relay; preserve canonical obligations.",
-      "evidence": "Identical canonical blob 24378f0428fefe3dcdbe4caa546c7f11b8b4cc54; exact MAIN connector readback."
+      "reason": "The authorized V8 slice is not a normalized global, reticulum and local roadmap; no independent relay witnessed.",
+      "evidence": "Identical canonical blob 24378f0428fefe3dcdbe4caa546c7f11b8b4cc54, pinned main and actual local direct-library comparison."
     }
   ],
   "source_decisions": [],
@@ -179,86 +179,118 @@
   },
   "convergence_trace": {
     "schema": "ikant-roadmap-convergence-trace/2",
-    "base_head": "d0c6b8f618aa9ae29db5f973d06b60b555bd5d69",
-    "previous_packet": "dfa9cfded35fba27ddd761442ba6d55c90a07cbf",
+    "base_head": "ff2c898902d1829754928c608f94e6d5cc984fc5",
+    "previous_packet": "b54288c7918a275cabda035f423ede960e0e114b",
     "before_next": "ENGINEERING",
     "after_next": "ENGINEERING",
     "changes": [
       {
         "path": "contracts/documentation-reader-dod.json",
-        "before": "100644 blob 46bee46c32a6eba9036e1f0b1193f1068e23d19d",
-        "after": "100644 blob b43d9fbde50c8a129734daea95f268464547edd6"
+        "before": "100644 blob b43d9fbde50c8a129734daea95f268464547edd6",
+        "after": "100644 blob e95bff96fc7da65fc948838549087529a0181f87"
+      },
+      {
+        "path": "contracts/knowledge-triangle.json",
+        "before": "100644 blob 74e1640b9a7d472344e63dab9c83e0e52e33d332",
+        "after": "100644 blob df4f94d3c022fedc564ce3ab08261e6f556d3eec"
       },
       {
         "path": "contracts/repository-simplification-decisions.json",
-        "before": "100644 blob 7302ebff3542647ea778be0af0b1f4fda4ff8446",
-        "after": "100644 blob 840f376b95bae52ae66c22610efc02f5c48a1e7d"
+        "before": "100644 blob 840f376b95bae52ae66c22610efc02f5c48a1e7d",
+        "after": "100644 blob 3def267a3fd09cedf39799a51b1a8ff989017202"
       },
       {
-        "path": "project/INSTALL_SESSION_CHAT.md",
-        "before": "100644 blob b8073cab9357fc2af7c118b32c0ab184b8572ce2",
-        "after": "100644 blob e61f407838bdc2068d3f4f44e266b84be03ed6a7"
+        "path": "docs/COGNITIVE_RESPONSIBILITIES.md",
+        "before": "100644 blob cf5fd96bec047ddcf65dd66b284967280ba5252e",
+        "after": "100644 blob 5da01eae992ffc02ab3ba86a010e8f1b381772b0"
       },
       {
-        "path": "project/PROMPT.md",
-        "before": "100644 blob fc648a71e5d5bfe569ed1444f45593827c89a384",
-        "after": "100644 blob 4753058f0fdfef8c6b26b0dfeab06bae758104b9"
+        "path": "scripts/adaptive-local-adoption.mjs",
+        "before": "100644 blob 3ba222ade27f56b53d62610954eb9ae4d7af1cbb",
+        "after": "100644 blob df2bc27cb3f3fad292e9c441d0260a4235b7156a"
       },
       {
-        "path": "test/session-handoff.test.mjs",
-        "before": "100644 blob 12575bd01e2171c688eeb986fe609e4620029512",
-        "after": "100644 blob d08af911e3d933855d476ee2a48fd253f2cae373"
+        "path": "scripts/adaptive-recurrent-learning.mjs",
+        "before": "100644 blob 8ba762fa070db87f93cd535c67300334d330d701",
+        "after": "100644 blob 7a0220b0fa419b091c900a8429558d674f11bce0"
+      },
+      {
+        "path": "src/cognitive-backlog.mjs",
+        "before": "100644 blob c8e9af7a0cd36fcefa95807438f6ad787c6afd5b",
+        "after": "100644 blob 8c7070f43f77f655ea776bdfa3b7eed9784104be"
+      },
+      {
+        "path": "src/core.mjs",
+        "before": "100644 blob 43311b1cf9a9b1b17b9919917ccfccecbadc5d0b",
+        "after": "100644 blob 1074901e53c9c995ee38f80b1e957638a0f9a2df"
+      },
+      {
+        "path": "test/adaptive-recurrent-learning.test.mjs",
+        "before": "100644 blob 048a7f8b0753de76c0a522d38eff2f43bea240b6",
+        "after": "100644 blob 4e0cd0fbc852f9da994bc468b8a29a4bde62eaac"
+      },
+      {
+        "path": "test/minimum-attributed-witness.test.mjs",
+        "before": null,
+        "after": "100644 blob 3b55dfc06b27605b05ecd2cb0efed2f4f5fe80d0"
       }
     ],
     "decision": "KEEP",
-    "intent": "Synchronize standard beginner startup guidance and actual extracted-ZIP Host-language relay oracle with the existing qualified pragmatic RCI default, without activating experimental or permission-gated capabilities.",
-    "before_assessment": "Main contains RCI_PRAGMATIC default and actual provider instruction compiler; published handoff is live. PROMPT and installation profile omit this default; existing first extracted relay test does not discriminate its delivery from a historical profile. Installed ChatGPT setup and field execution are not attested.",
-    "after_assessment": "Candidate restores the missing profile projection in the existing PROMPT and guide within byte ceiling, extends existing extracted relay test with actual default instructions and exact A, updates current document pins and appends the single successor transition. Eight finite source text counterexamples rejected; native tests not yet run on candidate. No runtime, grant, inventory or workflow mutation.",
-    "next_action": "Qualify the exact candidate extracted-ZIP default pragmatic voice and inherited native consumer/physical oracles, regenerate census, then check independent beginner Host installation and first-turn delivery.",
-    "rollback": "Revert this bounded candidate on its isolated branch and regenerate native receipts; restore prior installed setup only through authorized human setup. Explicit operator RCI/OFF and LEGACY keep existing rollback semantics. No state migration.",
+    "intent": "Absorb the bounded minimum attributed-family witness into the existing clean transitive path consumer, preserve actual answers, selective revocation, source ownership and historical evidence, without adding a cognitive writer or faculty.",
+    "before_assessment": "The initial pre-PR direct library tests passed but full native CI exposed source drift in adaptive adoption and delivery plus an inherited roadmap packet. The main baseline remains unchanged; no general epistemic superiority is asserted.",
+    "after_assessment": "The exact core and test blobs passed 10 local tests with 2048 graphs and 5 physical lesions in the earlier isolated run, neutral control preserved; dependent source pins, explicit checkpoint migration oracle, current documentation and append-only successor are updated. Full native qualification of this successor remains pending.",
+    "next_action": "Qualify the exact successor on an authentic Git checkout using roadmap snapshot/inventory/prepare, census and all inherited native oracles; retain E2 and independent K1.REVIEW.",
+    "rollback": "Revert this branch's bounded successor and generated records; prior checkpoints stay bound to the exact prior source, and explicit migration alone may requalify them. No live cognitive state touched.",
     "external": "BLOCKED_EXTERNAL",
     "attestation": "HOST_REPORTED_NOT_INDEPENDENTLY_ATTESTED",
     "falsifiers": [
       {
-        "hypothesis": "All supported default profile changes are already described and verified on the standard beginner carrier.",
-        "counterexample": "Main configureQualifiedCognition defaults RCI_PRAGMATIC but PROMPT and guide profile omit it; existing extracted first relay has no pragmatic-instruction assertion.",
-        "oracle": "Exact source inspection and finite source contract comparison",
+        "hypothesis": "Shortest path always minimizes attributed evidence families.",
+        "counterexample": "Two-family two-edge proof competes with a three-edge proof from one attributed family; exhaustive independent path enumeration measures the difference.",
+        "oracle": "test/minimum-attributed-witness.test.mjs; 2048 constructed graphs",
         "status": "REFUTED"
       },
       {
-        "hypothesis": "A missing pragmatic voice default still satisfies actual extracted standard relay delivery.",
-        "counterexample": "Clear profile environment values before bootstrap and observe actual correlated instructions on Explain the budget; absent SOCIAL pragmatic voice must fail. Exact validated A and diary continuity must survive.",
-        "oracle": "test/session-handoff.test.mjs extracted first authorized relay; test/rci-pragmatic.test.mjs explicit rollback",
-        "status": "NOT_RUN"
+        "hypothesis": "Refinement can preserve licensed contradiction and revocation semantics within its bounded grammar.",
+        "counterexample": "Negative, expired, foreign and unlicensed premises, source revocation and work/render budget controls must not buy an invalid witness.",
+        "oracle": "10 local direct-library tests and five prior physical source lesions",
+        "status": "PASS_SCOPED"
       },
       {
-        "hypothesis": "A published ZIP automatically updates installed ChatGPT Project sources and proves real field delivery.",
-        "counterexample": "ZIP verification and installation are distinct, and the same exact bytes can coexist with no authorized persistent runner or missing current render.",
-        "oracle": "Independent human installation readback and actual beginner first-turn field witness",
-        "status": "BLOCKED_EXTERNAL"
+        "hypothesis": "Updating the core without dependent source epochs is sufficient for the product.",
+        "counterexample": "Candidate 6ab06b0 native CI reported SOURCE_DRIFT:src/core.mjs and failed delivery/roadmap gates.",
+        "oracle": "GitHub runs 50008738317, 50008738402, 50008738300",
+        "status": "REFUTED"
+      },
+      {
+        "hypothesis": "A successor with updated source pins retains actual checkpoint migration and recipient delivery.",
+        "counterexample": "Reopen authentic predecessor, require explicit migration, deny forged checkpoint, requalify old credit and preserve prior veto and state.",
+        "oracle": "test/adaptive-recurrent-learning.test.mjs; test/product-delivery.test.mjs; exact-head native CI",
+        "status": "NOT_RUN"
       }
     ],
     "enterprise": {
       "profile": "EC-LOCAL-1",
       "destination": "TECHNICAL_ENTERPRISE_CANDIDATE_NOT_RELEASE",
-      "selected_obligation": "E2:H2-H6",
+      "selected_obligation": "E4",
       "next_obligation": "E2:H2-H6",
-      "alternative": "Project existing qualified profile and strengthen existing consumer test versus adding a parallel profile selector or activating all features; latter would duplicate authority and violate scope.",
-      "risk": "New setup blobs and test affect locked handoff and shared Host setup; full exact-head checks and independent field observations required.",
-      "survivors": "Native census generation, local native snapshot/prepare, exact-head voting CI and physical falsifiers, H2-H6, F05-F06, K1.REVIEW and real Host install/first-turn/diary/render remain open.",
-      "stop_or_replan_reason": "Keep engineering route. Stop on any consumer regression or no independent actual Host witness; do not promote experimental capabilities.",
+      "alternative": "Keep shortest path unchanged versus a bounded pure refinement in the same transitive consumer; full V8 hypergraph integration has wider unknown effects and is deferred.",
+      "risk": "Proof text changes for strictly improved attributed-family witnesses; all source-coordinate readers, migration and handoff consumers require exact successor validation.",
+      "survivors": "General AND/OR/quorum, open-domain validity, resource cost, native census and full exact-head CI, E2:H2-H6, F05/F06, K1.REVIEW and independent value remain open.",
+      "stop_or_replan_reason": "Keep engineering route. Stop promotion on native regression, uncertain source, or no new progress; no product acceptance or new authority.",
       "stalled": false,
-      "blocker": "No authentic local checkout or direct real ChatGPT Project field runner available here.",
+      "blocker": "Local runtime ZIP is not an authentic full checkout; native snapshot/prepare, census and exact-head consumer tests require repository runner.",
       "affected_acceptance": "OPEN",
       "impacts": {
         "BOOTSTRAP": {
           "decision": "UNKNOWN",
-          "reason": "Shared delivered setup changed; no new runtime writer or permission; candidate consumer requalification required.",
-          "consumer_evidence": "Main handoff run 49825721922 succeeded and published exact-head metadata; code inspection of configureQualifiedCognition, runHostLanguageLines and buildResponseRequest; candidate oracle not yet executed.",
+          "reason": "Changed delivered core or coupled owner requires native consumer requalification; no claim of external delivery.",
+          "consumer_evidence": "Exact blob readback, local 10-test direct-library run; pre-PR native CI failed on old source-coordinate pins, roadmap and delivery. Successor native evidence pending.",
           "changed_paths": [
             "contracts/documentation-reader-dod.json",
-            "project/INSTALL_SESSION_CHAT.md",
-            "project/PROMPT.md"
+            "docs/COGNITIVE_RESPONSIBILITIES.md",
+            "src/cognitive-backlog.mjs",
+            "src/core.mjs"
           ],
           "oracles": [
             "test/session-handoff.test.mjs",
@@ -267,25 +299,27 @@
         },
         "HANDOFF": {
           "decision": "UNKNOWN",
-          "reason": "Shared delivered setup changed; no new runtime writer or permission; candidate consumer requalification required.",
-          "consumer_evidence": "Main handoff run 49825721922 succeeded and published exact-head metadata; code inspection of configureQualifiedCognition, runHostLanguageLines and buildResponseRequest; candidate oracle not yet executed.",
+          "reason": "Changed delivered core or coupled owner requires native consumer requalification; no claim of external delivery.",
+          "consumer_evidence": "Exact blob readback, local 10-test direct-library run; pre-PR native CI failed on old source-coordinate pins, roadmap and delivery. Successor native evidence pending.",
           "changed_paths": [
             "contracts/documentation-reader-dod.json",
-            "project/INSTALL_SESSION_CHAT.md",
-            "project/PROMPT.md"
+            "docs/COGNITIVE_RESPONSIBILITIES.md",
+            "src/cognitive-backlog.mjs",
+            "src/core.mjs"
           ],
           "oracles": [
             "test/session-handoff.test.mjs",
-            "test/k2-session-handoff.test.mjs"
+            "test/k2-session-handoff.test.mjs",
+            "test/product-delivery.test.mjs"
           ]
         },
         "PROMPT": {
-          "decision": "UPDATED",
-          "reason": "Direct existing setup owner amended to project the already selected qualified default; exact runtime and external acceptance remain open.",
-          "consumer_evidence": "Main handoff run 49825721922 succeeded and published exact-head metadata; code inspection of configureQualifiedCognition, runHostLanguageLines and buildResponseRequest; candidate oracle not yet executed.",
+          "decision": "UNKNOWN",
+          "reason": "Changed delivered core or coupled owner requires native consumer requalification; no claim of external delivery.",
+          "consumer_evidence": "Exact blob readback, local 10-test direct-library run; pre-PR native CI failed on old source-coordinate pins, roadmap and delivery. Successor native evidence pending.",
           "changed_paths": [
-            "project/INSTALL_SESSION_CHAT.md",
-            "project/PROMPT.md"
+            "src/cognitive-backlog.mjs",
+            "src/core.mjs"
           ],
           "oracles": [
             "test/pr3-contract.test.mjs",
@@ -294,11 +328,11 @@
         },
         "ONESHELL": {
           "decision": "UNKNOWN",
-          "reason": "Shared delivered setup changed; no new runtime writer or permission; candidate consumer requalification required.",
-          "consumer_evidence": "Main handoff run 49825721922 succeeded and published exact-head metadata; code inspection of configureQualifiedCognition, runHostLanguageLines and buildResponseRequest; candidate oracle not yet executed.",
+          "reason": "Changed delivered core or coupled owner requires native consumer requalification; no claim of external delivery.",
+          "consumer_evidence": "Exact blob readback, local 10-test direct-library run; pre-PR native CI failed on old source-coordinate pins, roadmap and delivery. Successor native evidence pending.",
           "changed_paths": [
-            "project/INSTALL_SESSION_CHAT.md",
-            "project/PROMPT.md"
+            "src/cognitive-backlog.mjs",
+            "src/core.mjs"
           ],
           "oracles": [
             "test/oneshell-presentation-owner.test.mjs",
@@ -306,12 +340,12 @@
           ]
         },
         "INSTALL_GUIDE": {
-          "decision": "UPDATED",
-          "reason": "Direct existing setup owner amended to project the already selected qualified default; exact runtime and external acceptance remain open.",
-          "consumer_evidence": "Main handoff run 49825721922 succeeded and published exact-head metadata; code inspection of configureQualifiedCognition, runHostLanguageLines and buildResponseRequest; candidate oracle not yet executed.",
+          "decision": "UNKNOWN",
+          "reason": "Changed delivered core or coupled owner requires native consumer requalification; no claim of external delivery.",
+          "consumer_evidence": "Exact blob readback, local 10-test direct-library run; pre-PR native CI failed on old source-coordinate pins, roadmap and delivery. Successor native evidence pending.",
           "changed_paths": [
-            "project/INSTALL_SESSION_CHAT.md",
-            "project/PROMPT.md"
+            "src/cognitive-backlog.mjs",
+            "src/core.mjs"
           ],
           "oracles": [
             "test/session-handoff.test.mjs",
@@ -319,17 +353,17 @@
           ]
         },
         "DIARY": {
-          "decision": "UNKNOWN",
-          "reason": "Shared delivered setup changed; no new runtime writer or permission; candidate consumer requalification required.",
-          "consumer_evidence": "Main handoff run 49825721922 succeeded and published exact-head metadata; code inspection of configureQualifiedCognition, runHostLanguageLines and buildResponseRequest; candidate oracle not yet executed.",
+          "decision": "UPDATED",
+          "reason": "Existing read-only source-coordinate pin updated to the exact core successor; no diary authority or content change. Native consumer requalification pending.",
+          "consumer_evidence": "Exact blob readback, local 10-test direct-library run; pre-PR native CI failed on old source-coordinate pins, roadmap and delivery. Successor native evidence pending.",
           "changed_paths": [
-            "project/INSTALL_SESSION_CHAT.md",
-            "project/PROMPT.md"
+            "src/cognitive-backlog.mjs",
+            "src/core.mjs"
           ],
           "oracles": [
             "test/diary-single-consent.test.mjs",
             "test/diary-postturn-delivery.test.mjs",
-            "test/session-handoff.test.mjs"
+            "test/product-delivery.test.mjs"
           ]
         }
       }
