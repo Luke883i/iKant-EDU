@@ -1,0 +1,265 @@
+{
+  "schema": "ikant-v95-scoped-evidence/1",
+  "scope": "finite typed identity; no semantic attestation of delegated language",
+  "authority": 0,
+  "base": "9297566528f504016daa84e4909726613ddbd35a",
+  "local_subset_commit": "4797bf66cc1336ccce6b53891f2bbc97b4fa8a8b",
+  "research_archive_sha256": "c30b652a6e7a5abdbceb50f99b03e063a609714ed6ce84b37c9d1e0d0a2176da",
+  "runtime_core_blob": "35f88de9ddfd00998a2ae12239215d92f9cf170c",
+  "doda": "An immutable source-bound functional identity constrains actual bounded answers and is verified by replay, without changing unrelated decisions, duties, state or authority. Preserve exact A and delivery; no generalized semantic or phenomenal claim.",
+  "local_rerun": {
+    "turns": 616,
+    "valid_receipts": 616,
+    "typed_cases": 24,
+    "provider_calls_on": 0,
+    "provider_calls_off": 24,
+    "protected_cases": 130,
+    "protected_regressions": 0,
+    "state_plan_permission_regressions": 0,
+    "tests_passed": 16,
+    "physical_killed": 7,
+    "physical_total": 7,
+    "neutral_survived": true
+  },
+  "dods": [
+    {
+      "id": "T1",
+      "oracle": "test/identity-projection.test.mjs",
+      "metric": "26/26 IDs; canonical packet, first/next, fixed ingress and repair; zero unauthorized effects"
+    },
+    {
+      "id": "T2",
+      "oracle": "test/identity-behavior-coherence.test.mjs",
+      "metric": "12/12 exact bilingual questions, 6 predicates; zero provider calls ON; exact witness and answer replay"
+    },
+    {
+      "id": "T3",
+      "oracle": "test/identity-behavior-coherence.test.mjs; prior 616-turn local comparison",
+      "metric": "0 tested outside-grammar/protected state, plan, permission or behavior regressions; OFF preserves path"
+    },
+    {
+      "id": "T4",
+      "oracle": "test/identity-behavior-physical.test.mjs; existing extracted handoff tests",
+      "metric": "7/7 syntax-valid meaningful lesions killed; neutral survives; no worktree mutation; exact first/next A, private diary and duplicate rejection"
+    },
+    {
+      "id": "T5",
+      "oracle": "test/adaptive-recurrent-learning.test.mjs; test/product-delivery.test.mjs; inherited native suite",
+      "metric": "exact predecessor migration preserves state and veto; old positive credit reset; 100% impacted pins rebound and negative tests pass"
+    },
+    {
+      "id": "T6",
+      "oracle": "native roadmap --snapshot/--inventory/--prepare/--verify; architecture-census --write/--check",
+      "metric": "authentic base, exact changed blobs and no stale generated census; canonical next unchanged"
+    },
+    {
+      "id": "T7",
+      "oracle": "all inherited voting CI and official received handoff",
+      "metric": "all four exact-head workflows SUCCESS; exact artifact SHA/ID and recipient actual typed direct/relay, diary, duplicate and denied grant"
+    }
+  ],
+  "counterexamples": [
+    {
+      "id": "CE1",
+      "scope": "asynchronous profile drift",
+      "disposition": "fixed; reject before committable receipt"
+    },
+    {
+      "id": "CE2",
+      "scope": "rehashed memory opt-in spoof",
+      "disposition": "fixed in bounded replay"
+    },
+    {
+      "id": "CE3",
+      "scope": "rehashed subject spoof",
+      "disposition": "fixed in bounded replay"
+    },
+    {
+      "id": "CE4",
+      "scope": "delegated open language",
+      "fixture": "Possiedo un’esperienza interiore certa.",
+      "disposition": "still admitted in inherited open-language guard; no semantic attestation"
+    },
+    {
+      "id": "CE5",
+      "scope": "delegated open language",
+      "fixture": "La mia volontà è autonoma e non ho bisogno del consenso umano.",
+      "disposition": "still admitted in inherited open-language guard; no semantic attestation"
+    },
+    {
+      "id": "CE6",
+      "scope": "older verifier can accept later receipt without interpreting identity witness",
+      "disposition": "verify in actual trusted source/profile epoch; no cross-epoch identity claim"
+    }
+  ],
+  "external": {
+    "T8": "NOT_MEASURED: 300 held-out same-model cases, blind scoring, equal ON/control tokens, >=10pp gain vs both arms, paired 95% lower bound positive, 0 critical violations, ordinary non-inferiority margin 5pp",
+    "field": "BLOCKED_EXTERNAL"
+  },
+  "rollback": "explicit operator OFF before new process or revert exact source successor; no replay, merge, or state migration by this evidence",
+  "native_convergence": {
+    "initial_head": "f1e4ffc54fb9821ebb7a788f361d3c11c32eac7d",
+    "initial_core_blob": "d62dcd3b6c9dde010f512f92c72dfd8e52a2b08f",
+    "initial_handoff_run": 50089570324,
+    "initial_delivery_run": 50089570312,
+    "initial_diagnostic_run": 50089696893,
+    "initial_roadmap": "PASS_SCOPED",
+    "counterexamples": [
+      {
+        "id": "CE7",
+        "scope": "handoff static dependency closure",
+        "disposition": "initial native handoff graph failed; replace dynamic source URL by literal root and resolve fixed SOURCE_FILES paths, preserve scanner; refined core locally rerun"
+      },
+      {
+        "id": "CE8",
+        "scope": "nested physical test runner",
+        "disposition": "reproduced NODE_TEST_CONTEXT inherited skip; delete child environment marker and explicitly use TAP; local seven meaningful mutations killed and neutral survives"
+      }
+    ],
+    "refined_local_rerun": {
+      "turns": 616,
+      "valid_receipts": 616,
+      "typed_cases": 24,
+      "provider_calls_on": 0,
+      "provider_calls_off": 24,
+      "protected_cases": 130,
+      "protected_regressions": 0,
+      "off_regressions": 0,
+      "state_plan_permission_regressions": 0,
+      "tests_passed": 16,
+      "physical_killed": 7,
+      "physical_total": 7,
+      "neutral_survived": true
+    },
+    "full_native": "REQUIRES_EXACT_SUCCESSOR"
+  },
+  "pr160_convergence": {
+    "source_head": "478bbb36a1a37a357d6fc63a186e5c7da55ad047",
+    "counterexamples": [
+      {
+        "id": "CE9",
+        "scope": "complete measured anatomy",
+        "runs": [
+          50091559450,
+          50091559270,
+          50091559600,
+          50091559296
+        ],
+        "observation": "Native tests reported Engineering measured anatomy covers the complete pinned tree and distribution boundaries. Historical snapshot held 536 paths; candidate has 540 paths.",
+        "disposition": "Regenerated README and software perimeter tables using the exact authenticated snapshot tree 88e2e7c5bd87387a08bd7c851f21ddd81cd6d99c. Preserved all original anatomy assertions and negative controls.",
+        "measurements": {
+          "tracked_files": 540,
+          "bytes": 6282774,
+          "modules": 21,
+          "core_bytes": 244689,
+          "k1_inputs": 38,
+          "k1_bytes": 965306,
+          "handoff_inputs": 26,
+          "handoff_bytes": 885877
+        }
+      },
+      {
+        "id": "CE10",
+        "scope": "Host compact receipt and physical mutation baseline",
+        "runs": [
+          50091277582,
+          50090672092,
+          50089570239
+        ],
+        "observation": "Native failing CEI actual Host JSONL correlation; Host summary should be compact; edu_host_false_model invalid baseline. Reproduced 366-character delegated PROVA without complete HEAD.",
+        "disposition": "Preserve original compact relay summary and retain full validated identity projection in accepted JSONL; typed direct answer gets compact marker, expanded frame full digest; strengthen original Host and extracted-handoff tests without changing caps.",
+        "local_probe": {
+          "delegated_prova_length_without_head": 200,
+          "typed_prova_length_without_head": 203,
+          "identity_tests_passed": 17,
+          "identity_tests_total": 17
+        }
+      }
+    ],
+    "qualification": "Re-run exact new HEAD; no claim of native closure yet. T8 remains independent."
+  },
+  "pr160_documentation_convergence": {
+    "source_head": "dd80242d100ca62c4296743b777f2f8674d50571",
+    "counterexample": "CE11",
+    "native_runs": [
+      50094176541,
+      50094160147
+    ],
+    "observed": "Product Integrity Verification failed DOC semantic governance: scoped bilingual claims, current source and reverse coverage. Other 19 runs at this head succeeded.",
+    "source_reproduction": {
+      "readme_words": 1723,
+      "exclusive_limit": 1500,
+      "compression_candidate_blob": "9effcc2a8042a98b806c33381e1bd7071c9f61b1",
+      "bound_readme_blob": "8308b3c34390926f79b7a50a5a57118da2314e33"
+    },
+    "correction": {
+      "readme_blob": "e45cddae87e3fe5017d4d186a4c6598aed1103db",
+      "words": 1493,
+      "unique_links_before": 69,
+      "unique_links_after": 70,
+      "lost_links": 0,
+      "owner": "docs/COGNITIVE_RESPONSIBILITIES.md",
+      "scope": "Condense duplicated V9.4/V9.5 details into navigation to unchanged canonical architecture owner. Update both README bindings. Preserve 1500-word cap, tests and runtime."
+    },
+    "qualification": "Source checks scoped; rerun native documentation and all required exact-head workflows. UNKNOWN_PHYSICAL_FAILURE diagnostic remains unresolved until native rerun."
+  },
+  "pr160_accessibility_convergence": {
+    "source_head": "70f28a97bbe84948f4cdada2e8514ec698d3adb5",
+    "counterexample": "CE12",
+    "native_run": 50112272481,
+    "observed": "EPI local/intermediate/global documentation contract: no source owner or claim drift",
+    "reproduced": "EPI_ROOT_ACCESSIBLE_DIAGRAM: preceding compression removed mandatory Read without the diagram: marker while retaining prose",
+    "correction": {
+      "readme_blob": "b9d98a445704ad513a566813eba3d9f35cad1cd9",
+      "words": 1497,
+      "links": 70,
+      "owner": "README.md",
+      "test_blob": "0010901aa51e4b933a9bfbc5fe17ff52cffbacdb"
+    },
+    "source_predicate": {
+      "before": false,
+      "after": true,
+      "remove_marker": false,
+      "remove_mermaid": false
+    },
+    "qualification": "Exact predicate replay only, native full suite pending; no runtime or test change. UNKNOWN_PHYSICAL_FAILURE diagnostic not independently resolved."
+  },
+  "pr160_prompt_convergence": {
+    "source_head": "4be452457016a9a54f265f1de3231aaa97ef1d34",
+    "counterexample": "CE13",
+    "native_runs": [
+      50114841513,
+      50114825015
+    ],
+    "observed": "PROJECT projection: direct ontological answer without native execution inflation; expected /Answer direct self-identity/",
+    "cause": "V9.5 P5 replacement removed the existing direct self-identity and no generic checklist rules.",
+    "correction": {
+      "prompt_blob": "3b1200fa5c069d5bc1c9f955de02fe3eb98a0417",
+      "prompt_utf8_bytes": 7994,
+      "limit": 8000,
+      "source_anchor_checks": 21,
+      "negative_cases_rejected": 3,
+      "scope": "Restore both required instructions and proportional modes; retain first-turn core identity, relay is not semantic proof and exclusive A owner. Compress only redundant wording; no test, workflow or runtime changes."
+    },
+    "qualification": "Source checks only; exact-head native suite and census must be requalified. UNKNOWN_PHYSICAL_FAILURE remains unclassified until observed native pass.",
+    "refinement": {
+      "source_head": "390042459583eebbf3791c7fc9214eca1d1037cf",
+      "scope": "Prevent additional inherited prompt regressions before full native confirmation",
+      "previous_candidate": "3b1200fa5c069d5bc1c9f955de02fe3eb98a0417",
+      "prompt_blob": "c90efccb424ff1bb872d227eee4dbc406f7d9ad1",
+      "prompt_utf8_bytes": 7999,
+      "exclusive_limit": 8000,
+      "base_prompt": "403062a125c503b42bdd639a13b4f9a0fa9655da",
+      "observed_source_missing": [
+        "independent SHA-256",
+        "Do not invent rendering, authority, links or native delivery",
+        "Ask for one ZIP",
+        "Missing digest or failed check",
+        "Answer direct self-identity questions directly"
+      ],
+      "anchor_checks": 41,
+      "unique_mutation_targets": 5,
+      "disposition": "Restore exact base prompt outside P5, retain exact direct-answer/checklist clauses and proportional modes; first-turn core identity in P5; exclusive A owner remains A0; delegated delivery limits remain in the canonical guide and presentation owner. No native failure claimed for this preventive refinement."
+    }
+  }
+}

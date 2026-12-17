@@ -101,7 +101,10 @@ test('EDU P0: source-verified Host linguistic relay, first answer and two-turn c
   assert.equal(prepared.native_chat_hook,'NOT_INSTALLED');
   const answer='Sono iKant, un sistema software educativo che coordina facoltà cognitive tramite un core Node. Non posso attestare coscienza o memoria esterna.';
   port.send({event:'host_completion',requestId:request.requestId,challenge:prepared.challenge,prompt_sha256:prepared.prompt_sha256,answer});
-  assertOwner(await port.receive(),answer,1);
+  const firstOwner=await port.receive();assertOwner(firstOwner,answer,1);
+  assert.match(firstOwner.identity_projection.projection_sha256,/^[a-f0-9]{64}$/);
+  assert.equal(firstOwner.identity_projection.delivery,'PACKET_OFFERED_TO_PROVIDER_NOT_SEMANTICALLY_ATTESTED');
+  assert.equal(firstOwner.identity_projection.authority,0);assert.equal(firstOwner.identity_projection.phenomenology,'UNKNOWN');
   assertDisabledDiary(await port.receive(),request.requestId,1);
   const next={event:'turn',text:'Pianifica un percorso di ricerca in 12 mesi con checkpoint.',requestId:'edu-bridge-2',session:'edu-a'};
   port.send(next);
@@ -113,7 +116,8 @@ test('EDU P0: source-verified Host linguistic relay, first answer and two-turn c
   assert.ok(second.challenge!==prepared.challenge);
   const answer2='Organizza il percorso in tre tappe: definizione del perimetro, pilota con evidenze, revisione finale; chiedi approvazione ai checkpoint.';
   port.send({event:'host_completion',requestId:next.requestId,challenge:second.challenge,prompt_sha256:second.prompt_sha256,answer:answer2});
-  assertOwner(await port.receive(),answer2,2);
+  const secondOwner=await port.receive();assertOwner(secondOwner,answer2,2);
+  assert.deepEqual(secondOwner.identity_projection,firstOwner.identity_projection);
   assertDisabledDiary(await port.receive(),next.requestId,2);
   assert.equal(port.events.filter(x=>x.schema==='ikant-session-bootstrap-receipt/1').length,1,'Source verification must not restart on the next turn');
   // The Host can persist exactly the observed JSONL; Node does not invent any download link.

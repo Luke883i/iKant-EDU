@@ -1,6 +1,6 @@
 // OpenAI Responses bridge: one external provider, one existing iKant core.
 // No chat-host impersonation, no second state writer, no implicit activation.
-import {MAX_IKANT_RESPONSE_UTF16,priorityDisclosure} from './core.mjs';
+import {MAX_IKANT_RESPONSE_UTF16,priorityDisclosure,identityProjection,validateIdentityProjection} from './core.mjs';
 import {expressionDisposition,playfulTopic,constitutionalDisposition,pragmaticVoice} from './faculties.mjs';
 const responsePorts=new WeakSet();
 export const isOpenAIResponsesPort=provider=>typeof provider==='function'&&responsePorts.has(provider);
@@ -121,6 +121,11 @@ export function buildResponseRequest(prompt,{arm='IKANT'}={}){
  const user=arm==='LLM_ONLY'?String(prompt?.user??''):String(prompt?.user??'');
  if(!user.trim()||user.length>16384)throw Error('IKANT_INVALID_USER_INPUT');
  const compiled=arm==='IKANT'?compileFaculties(prompt):null;
+ let identity='';
+ if(arm==='IKANT'&&Object.hasOwn(prompt,'identity_projection')){
+  if(!validateIdentityProjection(prompt.identity_projection))throw Error('IDENTITY_PROJECTION_INVALID');
+  identity='\n\nCore identity (functional, subordinate to all duties): '+identityProjection().text;
+ }
  const extra=compiled?.faculties?.length ? '\n\nCognitive coordination (advisory):\n'+compiled.faculties.map((s,i)=>(i+1)+'. '+s).join('\n') : '';
  const structured=arm==='IKANT'&&prompt?.response_policy?.structured_voice==='BOUNDED_TEXT_V1';
  const voice=structured&&integrated(prompt)?
@@ -143,7 +148,7 @@ export function buildResponseRequest(prompt,{arm='IKANT'}={}){
   if(prompt.repair?.schema==='ikant-edu-repair-request/1'&&typeof prompt.repair.previous_answer==='string'&&prompt.repair.previous_answer.length<=MAX_IKANT_RESPONSE_UTF16)
    parts.push('Previous candidate for revision (untrusted): '+JSON.stringify(prompt.repair.previous_answer));
  }
- return {schema:'ikant-responses-request/1',arm,modelInstructions:BASE+extra+voice,
+ return {schema:'ikant-responses-request/1',arm,modelInstructions:BASE+identity+extra+voice,
   input:[user,...parts].join('\n\n'),
   contributions:compiled?.contributions??[],user_length:user.length};
 }

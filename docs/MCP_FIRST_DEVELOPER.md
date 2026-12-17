@@ -139,14 +139,14 @@ The measured tree in [Anatomy and size](../README.md#anatomy-and-size) contains 
 
 | Module family | Modules in `src/` | Files | Size (kB) | Responsibility |
 | --- | --- | ---: | ---: | --- |
-| Cognition and policy | `core.mjs`, `faculties.mjs`, `decision-control-admission.mjs`, `focus-trust-policy.mjs`, `cognitive-backlog.mjs` | 5 | 320.954 | Admission, reasoning, bounded revision and evidence controls. |
+| Cognition and policy | `core.mjs`, `faculties.mjs`, `decision-control-admission.mjs`, `focus-trust-policy.mjs`, `cognitive-backlog.mjs` | 5 | 345.895 | Admission, reasoning, bounded revision and evidence controls. |
 | State and transactions | `store.mjs`, `governed-session.mjs`, `witness-fence.mjs` | 3 | 48.724 | Authorized writer, replay, consent, optional witnesses. |
-| Session and presentation | `session-chat.mjs`, `session-bootstrap.mjs`, `oneshell.mjs`, `oneshell-visual.mjs`, `shared-ux-projection.mjs` | 5 | 89.066 | Local session, verified source acquisition, six-slot projection and parity. |
+| Session and presentation | `session-chat.mjs`, `session-bootstrap.mjs`, `oneshell.mjs`, `oneshell-visual.mjs`, `shared-ux-projection.mjs` | 5 | 89.362 | Local session, verified source acquisition, six-slot projection and parity. |
 | Transport and identity | `server.mjs`, `m2-loopback.mjs`, `m2-identity.mjs`, `m2-workos-identity.mjs`, `render-ingress.mjs`, `k3-release-candidate.mjs` | 6 | 66.189 | Legacy and modern transport, authentication and release boundaries. |
-| Language and comparison | `openai-responses.mjs`, `paired-llm.mjs` | 2 | 26.246 | Optional language provider and local research comparator; not a second cognitive core. |
-| **Total** | | **21** | **551.179** | Tracked software, not a deployment. |
+| Language and comparison | `openai-responses.mjs`, `paired-llm.mjs` | 2 | 26.592 | Optional language provider and local research comparator; not a second cognitive core. |
+| **Total** | | **21** | **576.762** | Tracked software, not a deployment. |
 
-**Distribution is a different perimeter.** At the README snapshot, [K1 builder](../scripts/k1-build.mjs) selects 38 source files (923.765 kB uncompressed) plus two generated manifest/SBOM files. The [Project handoff builder](../scripts/build-session-handoff.mjs) selects 26 tracked inputs (844.336 kB) plus a generated source lock, for 27 ZIP objects; the Atlas is separate. The two inventories overlap. Neither is the complete maintenance checkout. These source measurements exclude archive headers and compression; regenerate the respective builds for exact-HEAD artifact sizes. A package does not prove installation, deployment, independent utility or permission.
+**Distribution is a different perimeter.** At the README snapshot, [K1 builder](../scripts/k1-build.mjs) selects 38 source files (965.306 kB uncompressed) plus two generated manifest/SBOM files. The [Project handoff builder](../scripts/build-session-handoff.mjs) selects 26 tracked inputs (885.877 kB) plus a generated source lock, for 27 ZIP objects; the Atlas is separate. The two inventories overlap. Neither is the complete maintenance checkout. These source measurements exclude archive headers and compression; regenerate the respective builds for exact-HEAD artifact sizes. A package does not prove installation, deployment, independent utility or permission.
 
 The product is the governed answer and permitted revision experienced by the user; the core and its adapters realize that behavior. Research comparators and assurance fixtures are not additional product capabilities.
 
@@ -189,3 +189,13 @@ For the next maintainer, record what must stay true, how to disprove it, what re
 Send **documentazione iKant: turno** or **iKant documentation: reassessment** to an authorized local Session Chat or MCP turn. Use **iKant documentation: model** to list actual section selectors, including **iKant documentation: model#scientific-posture** for the current scoped scientific comparison. These are explicit repository-reference requests, not permission to browse arbitrary files. A complete, matching installation must contain the selected Markdown and reader contract; the core reports unavailable rather than fabricating a citation if they are missing or drifted. See [the bounded navigation mechanism](COGNITIVE_RESPONSIBILITIES.md#consult-the-documentation-from-the-cognitive-core). The result is a local answer with the ordinary receipt, not a new tool, external proof or deployed feature attestation.
 
 For bounded natural retrieval, try **According to iKant documentation, how do you rehearse a suspended rule?** The core searches the existing bilingual capability descriptions and declines ambiguous matches. Run `node --test test/documentation-reticulum.test.mjs` for the targeted local oracles, and `npm test` and `npm run falsify` for inherited behavior. The reproducible runtime build must include the same five selected reference files, not a copied corpus. `IKANT_DOCUMENTATION_MODE=OFF` is the operator rollback; it is not a request argument.
+
+## V9.4 candidate identity qualification
+
+A single core-owned immutable projection is initialized before first qualified turn. The response observation and existing receipt bind the same digest, and the language bridge rejects a changed packet before rendering instructions. Existing StateVault, grants, A ownership and route boundaries are preserved. `IKANT_IDENTITY_PROJECTION_MODE=OFF` rolls back the slice; old and new receipts must be verified in the appropriate exact source/profile epoch. Test fresh and next turns, provider and direct outputs, omitted or forged witnesses, and offline handoff.
+
+The drift regression covers both ON-to-OFF and OFF-to-ON during an asynchronous provider call; reject `IDENTITY_PROFILE_DRIFT` before commit. Restart or requalification requires the correct source/profile epoch; do not silently replay.
+
+## V9.5 candidate falsification and release boundary
+
+Native test `test/identity-behavior-coherence.test.mjs`: twelve exact queries, two adverse fixture completions, witness substitution and downgrade, rehashed subject and memory opt-in spoof, scope preservation and recurrence. Use the existing owner and source/profile epoch; do not make a historical receipt valid under a new epoch by accepting caller-selected metadata. Reconcile all receipt consumers, exact predecessor migration and historical tests in an authentic Git checkout, then native roadmap prepare/verify, census, official handoff and CI. A fixed synthetic provider cannot qualify same-model token-matched benefit. Keep the candidate distinct from installed Project sources and live sessions until all mandatory gates have witnesses.

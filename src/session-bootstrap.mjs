@@ -170,6 +170,8 @@ export async function runBootstrap(argv=process.argv.slice(2),{output=process.st
  process.env.IKANT_RUNNING_SOURCE_HEAD=head;
  configureQualifiedCognition();
  // Only after the complete source readback may the local cognitive runner start.
+ const {initializeIdentityProjection}=await import('./core.mjs');
+ initializeIdentityProjection();
  const {runLocalSessionLines,runHostIngressLines,runHostLanguageLines}=await import('./session-chat.mjs');
  if(action==='--host-language'){
   const diarySwitch=process.env.IKANT_DIARY_AUTO_ENABLED??'1';

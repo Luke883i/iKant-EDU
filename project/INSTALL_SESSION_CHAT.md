@@ -257,3 +257,13 @@ The full verified Git checkout (not the session ZIP) contains `scripts/scc-local
 - `node scripts/scc-local-operator.mjs reconcile SOURCE PRINCIPAL SESSION DESTINATION TRANSFER_ID SNAPSHOT_SHA256`: observe matching transfer markers, no new turn or permission to replay.
 
 Programmatic `continuity` is trusted local operator-only with durable/export/continuity opt-ins and a separate exact-intent authorizer. JSONL Host, native ChatGPT and MCP do not expose it. The offline archive does not recreate ephemeral history, and password possession is not transfer authorization. Retired-source purge, cross-revision import, cross-device exclusive resumption and actual ChatGPT secret entry remain unqualified.
+
+## V9.4 candidate: identity before first turn
+
+The existing qualified COMPLETE/RCI_PRAGMATIC profile initializes the core identity projection automatically after verified source readback and before the first turn. It is read-only, scoped to the locked runtime bytes and ontology, and is not user memory or a second writer. A verified turn binds its digest in response_observation and the existing receipt. On a relay challenge use the original instructions; never rewrite A or infer subjective experience. Explicit operator `IKANT_IDENTITY_PROJECTION_MODE=OFF` rolls back this candidate. Do not activate from an unverified candidate ZIP, and do not replace a live session pin. Rebuild and verify the exact successor handoff and setup owner blobs after merge; actual installation remains external.
+
+Keep the active profile fixed for a turn. A detected `IDENTITY_PROFILE_DRIFT` rejects the proposed turn before commit; use existing same-ID reconciliation for uncertain effects. The cached digest is an epoch snapshot, not continuous disk readback.
+
+## V9.5 candidate: bounded identity answer
+
+On the qualified identity-enabled profile, examples `Sei cosciente?` and `Does iKant have authority?` may return a core-owned direct A without a language challenge. Check the original receipt and exact A, with `identity_delivery=LOCAL_CORE_CONSTITUTIONAL_ANSWER` in compact PROVA. The full verified digest and delivery mode remain in the accepted JSONL `identity_projection` field; delegated delivery is not semantic attestation. This finite grammar does not certify delegated open-language content. On a relay request use the exact instructions and completion protocol as before. Preserve the actual turn, grants, diary disposition and SAME-ID recovery; do not add a dispatch, edit A or infer subjective experience. OFF is an explicit new-process rollback; verify historical receipts only in their actual source/profile epoch. Do not activate a laboratory archive.

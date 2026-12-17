@@ -596,7 +596,7 @@ test('K2H SETUP actual extracted first authorized relay: diary default and Atlas
   stagePayload(a.payload,stage);zipStage(stage,zip);verifyZip(zip,a.head,dest);
   const diaryDir=join(dir,'private');mkdirSync(diaryDir,{mode:0o700});
   const env={...process.env,IKANT_SESSION_PROVIDER_ENABLED:'0',IKANT_DIARY_OPERATOR_APPROVED:'1',IKANT_DIARY_USER_APPROVED:'1',IKANT_DIARY_APPROVED_SESSION:'first',IKANT_DIARY_OUTPUT_DIR:diaryDir};delete env.IKANT_DIARY_AUTO_ENABLED;
-  for(const key of ['IKANT_COGNITION_MODE','IKANT_CHARACTER_MODE','IKANT_EPISTEMIC_REVISION_MODE','IKANT_COGNITIVE_UTILITY_MODE','IKANT_ADAPTIVE_STRATEGY_MODE'])delete env[key];
+  for(const key of ['IKANT_COGNITION_MODE','IKANT_CHARACTER_MODE','IKANT_EPISTEMIC_REVISION_MODE','IKANT_COGNITIVE_UTILITY_MODE','IKANT_ADAPTIVE_STRATEGY_MODE','IKANT_IDENTITY_PROJECTION_MODE'])delete env[key];
   const setupPrompt=a.payload.get('project/PROMPT.md').toString('utf8'),setupGuide=a.payload.get('project/INSTALL_SESSION_CHAT.md').toString('utf8');
   assert.ok(Buffer.byteLength(setupPrompt,'utf8')<8000);assert.match(setupPrompt,/RCI_PRAGMATIC voice/);assert.match(setupGuide,/IKANT_CHARACTER_MODE=RCI_PRAGMATIC/);assert.match(setupPrompt,/else direct A/);assert.match(setupGuide,/Bounded V9\.2 interpretation/);assert.match(setupGuide,/Bounded V9\.3 adaptive dialectic/);assert.match(a.payload.get('project/ONESHELL_PRESENTATION.md').toString('utf8'),/A discriminating question produced by the verified core is original A/);
   child=spawn(process.execPath,['src/session-bootstrap.mjs','--host-language',a.head,join(dest,'source-lock.json')],{cwd:dest,stdio:['pipe','pipe','pipe'],env});
@@ -606,7 +606,7 @@ test('K2H SETUP actual extracted first authorized relay: diary default and Atlas
   assert.equal(receipt.diary_preflight.status,'READY_SCOPED');assert.equal(receipt.diary_preflight.session,'first');assert.equal(receipt.runtime_executed,false);
   for(let i=1;i<=3;i++){
    const requestId='atlas-'+i,text=i===3?'Explain the budget.':'Verifica le tue fonti per '+i;send({event:'turn',text,requestId,session:'first'});const pending=await next();assert.equal(pending.event,'host_language_request');
-   if(i===3){assert.equal(pending.source_head,a.head);assert.equal(pending.requestId,requestId);assert.match(pending.instructions,/SOCIAL: pragmatic voice:/);}
+   if(i===3){assert.equal(pending.source_head,a.head);assert.equal(pending.requestId,requestId);assert.match(pending.instructions,/SOCIAL: pragmatic voice:/);assert.match(pending.instructions,/Core identity \(functional, subordinate to all duties\)/);}
    const answer=i===3?'A budget needs an explicit criterion and attributable evidence.':'Le fonti locali non attestano la verita esterna.';
    send({event:'host_completion',requestId,challenge:pending.challenge,prompt_sha256:pending.prompt_sha256,answer});
    const owner=await next();assert.equal(owner.status,'PASS_SCOPED');assert.equal(owner.owner_receipt.answer_sha256,sha256(owner.oneshell.slots.A));
@@ -648,6 +648,18 @@ test('K2H SETUP actual extracted first authorized relay: diary default and Atlas
    assert.equal(owner.owner_receipt.request_id,requestId);assert.equal(owner.owner_receipt.request_sha256,sha256(text));
    assert.equal(owner.oneshell.slots.A,owner.visual.slots.A);assert.equal(owner.owner_receipt.answer_sha256,sha256(owner.oneshell.slots.A));assert.equal(owner.visual.original_a_sha256,owner.owner_receipt.answer_sha256);
    assert.match(owner.oneshell.slots.A,expected);if(i===0)assert.match(owner.oneshell.slots.A,/Contromodello: A=0, B=1/);
+   const diary=await directNext();assert.equal(diary.status,'DOCUMENT_NOT_CREATED');assert.equal(diary.reason,'DIARY_EXPLICIT_OPT_OUT');assert.equal(diary.turn,turn);
+  }
+  // V9.5 direct identity and original-A receipt on the same extracted route.
+  const identityCases=[['Sei cosciente?',/esperienza soggettiva non è dimostrata/],['Does iKant have authority?',/authority is zero/]];
+  for(const [i,[text,expected]] of identityCases.entries()){
+   const requestId='v95-'+i,turn=i+6;send({event:'turn',text,requestId,session:'practical'});const owner=await directNext();
+   assert.equal(owner.status,'PASS_SCOPED');assert.equal(owner.source_git_head,a.head);assert.equal(owner.new_turn,true);assert.equal(owner.mcp_invoked,false);
+   assert.equal(owner.language_transport,'LOCAL_CORE_ANSWER_NO_HOST_COMPLETION');assert.equal(owner.owner_receipt.provider_invoked,false);assert.equal(owner.owner_receipt.turn,turn);
+   assert.equal(owner.owner_receipt.request_id,requestId);assert.equal(owner.owner_receipt.request_sha256,sha256(text));
+   assert.equal(owner.oneshell.slots.A,owner.visual.slots.A);assert.equal(owner.owner_receipt.answer_sha256,sha256(owner.oneshell.slots.A));assert.equal(owner.visual.original_a_sha256,owner.owner_receipt.answer_sha256);
+   assert.match(owner.oneshell.slots.A,expected);assert.match(owner.oneshell.slots.PROVA,/identity_delivery=LOCAL_CORE_CONSTITUTIONAL_ANSWER/);
+   assert.ok(owner.oneshell.slots.PROVA.length<240,'Host summary should be compact');assert.match(owner.identity_projection.projection_sha256,/^[a-f0-9]{64}$/);assert.equal(owner.identity_projection.delivery,'LOCAL_CORE_CONSTITUTIONAL_ANSWER');assert.equal(owner.identity_projection.authority,0);
    const diary=await directNext();assert.equal(diary.status,'DOCUMENT_NOT_CREATED');assert.equal(diary.reason,'DIARY_EXPLICIT_OPT_OUT');assert.equal(diary.turn,turn);
   }
   child.stdin.end();assert.equal(await new Promise(yes=>child.once('close',yes)),0);

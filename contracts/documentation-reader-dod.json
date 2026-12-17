@@ -547,10 +547,10 @@
       }
     ],
     "bindings": {
-      "README.md": "9effcc2a8042a98b806c33381e1bd7071c9f61b1",
+      "README.md": "b9d98a445704ad513a566813eba3d9f35cad1cd9",
       "AGENTS.md": "4ba2bba1a0a2ac9511c8c9e9d8f71d91a337a5b6",
-      "docs/COGNITIVE_RESPONSIBILITIES.md": "7e312655fcb049553ade2dd29b86c47ccd62e332",
-      "docs/MCP_FIRST_DEVELOPER.md": "57bd817f0eef46a511ff38fdbf434482bcfe0e22",
+      "docs/COGNITIVE_RESPONSIBILITIES.md": "764e385df16fa97a012168e1fdc97557b9aea2c9",
+      "docs/MCP_FIRST_DEVELOPER.md": "54b11c27ec1131bc2b867c7e5d8356073ff9d7f1",
       "contracts/adaptive-convergence-qualification.json": "65f536717305a8746cc56e3d4c465fc92badf890",
       "contracts/adaptive-local-adoption.json": "247f2fad4669baea73b9c674bb892bf5792f8671",
       "contracts/adaptive-recurrent-learning.json": "0446147f6c397ae9303612f50aaa10771ff60c6e",
@@ -564,22 +564,22 @@
       "docs/S2_NEUROSCIENCE_TRANSLATION.md": "bae7420acdc7295b8c48bebab60bfe79900c34a0",
       "docs/SELF_LENS_FOCUS_EXPERIMENT.md": "d38b3e1a1e740ffc4082497d8dda0d5008b280e6",
       "ontology.json": "bce115479b4762f36de641eba686718f3a350756",
-      "project/PROMPT.md": "403062a125c503b42bdd639a13b4f9a0fa9655da",
-      "scripts/adaptive-local-adoption.mjs": "3957087811231cc2a47c0f3f152d6f208f457a7b",
-      "scripts/adaptive-recurrent-learning.mjs": "07e2959805b1d0e771f94b4bd8cd4e348e7f3082",
-      "src/core.mjs": "897ba2e19dedc875d4cccdaf09f99bc05d5b528a",
+      "project/PROMPT.md": "c90efccb424ff1bb872d227eee4dbc406f7d9ad1",
+      "scripts/adaptive-local-adoption.mjs": "59d1b89e60fd8ef0f0f4bc3e096e35d834db2587",
+      "scripts/adaptive-recurrent-learning.mjs": "03d2831533f0010280f180ee40e82916ac1d870d",
+      "src/core.mjs": "35f88de9ddfd00998a2ae12239215d92f9cf170c",
       "test/adaptive-local-adoption.test.mjs": "3586468b4cf2b148bc2d62e9774349f3aff2ff78",
-      "test/adaptive-recurrent-learning.test.mjs": "7ce9f8765bbdf116ff7ac116502e14683e54cf32",
+      "test/adaptive-recurrent-learning.test.mjs": "ca9b50629dae480f071a613195780b98026d6720",
       "test/cognitive-foundations.test.mjs": "076a0322d490fa8459542e4f20c0348c06ca3d94",
-      "src/session-chat.mjs": "09840faef3a8f920f5c5036f60b68449bf58487a",
+      "src/session-chat.mjs": "24975949bafdb3dd21ba547d73432afe952f2295",
       "src/store.mjs": "7cd4fb59ceb2ce75132bd6bf89370f2e165eb400",
       "test/e2e.test.mjs": "af0b52d17e55ac903a5e5fe98baef42bd75945ab",
       "test/pr3-session-chat.test.mjs": "945a83a39531c519eef1785382b5685c21f2c3d3",
       "test/session-transaction-recovery.test.mjs": "66f543568b532a520b94f0b3ec34be52a67d253c",
       "test/session-host-ingress.test.mjs": "9b26f959c22a039ebfa8f0acdfc3fbca2e26d084",
       "docs/ROADMAP.md": "8154541b35fb6994081198363e169f7019379289",
-      "project/ONESHELL_PRESENTATION.md": "19e9e685ec6592a2789c507d4e8f1da170063385",
-      "project/INSTALL_SESSION_CHAT.md": "2bf572c1fb38ebe67777a07776b0eb14f4cf7c8f"
+      "project/ONESHELL_PRESENTATION.md": "729fa59a22095649441ede775ade27015954e20f",
+      "project/INSTALL_SESSION_CHAT.md": "63dabdaaf3c0e11ab191007106f183391e4bba20"
     },
     "source_snapshot": {
       "head": "4874dd61597d1ca70e28f6b622dbb7b1f1f2c355",
@@ -594,7 +594,7 @@
     },
     "compression": {
       "original_readme_blob": "c50ff0d796eb242fd23ecd67bdaa82fdfa5aec77",
-      "candidate_readme_blob": "9effcc2a8042a98b806c33381e1bd7071c9f61b1",
+      "candidate_readme_blob": "b9d98a445704ad513a566813eba3d9f35cad1cd9",
       "max_words_exclusive": 1500,
       "baseline_unique_link_destinations": 38,
       "policy": "SCOPED_EDITORIAL_TARGET_NOT_GLOBAL_SEMANTIC_MINIMUM"

@@ -8,27 +8,27 @@
 
 ## Anatomy and size
 
-| Open | Files | Size (kB) | What is inside — and why |
+| Open | Files | Size (kB) | Purpose |
 | --- | ---: | ---: | --- |
-| [`src/`](src/) | 21 | 551.179 | Core, state, access, presentation, comparators. |
-| [`contracts/`](contracts/) | 88 | 1184.773 | Rules, qualification, historical evidence. |
-| [`project/`](project/) | 5 | 115.134 | ChatGPT Project instructions and presentation. |
+| [`src/`](src/) | 21 | 576.762 | Core, state, access, presentation, comparators. |
+| [`contracts/`](contracts/) | 88 | 1211.269 | Rules, qualification, historical evidence. |
+| [`project/`](project/) | 5 | 121.357 | ChatGPT Project instructions and presentation. |
 | [`assets/`](assets/) | 4 | 12.873 | Branding, export and [client inputs](assets/ikant-cognitive-gateway/). |
-| [`test/`](test/) | 171 | 2160.618 | Native tests and experimental fixtures. |
+| [`test/`](test/) | 174 | 2202.758 | Native tests and experimental fixtures. |
 | [`checks/`](checks/) | 8 | 131.333 | Specialist oracles and falsifiers. |
-| [`scripts/`](scripts/) | 142 | 937.653 | Build, verify, maintain and recover. |
+| [`scripts/`](scripts/) | 142 | 939.863 | Build, verify, maintain and recover. |
 | [`.github/`](.github/) | 19 | 144.590 | [CI workflows](.github/workflows/). |
-| [`docs/`](docs/) | 51 | 749.313 | Explanations, runbooks, evidence. |
-| [`archive/`](archive/) | 18 | 107.463 | Scientific memory and historical replay. |
+| [`docs/`](docs/) | 51 | 757.352 | Explanations, runbooks, evidence. |
+| [`archive/`](archive/) | 19 | 113.204 | Scientific memory and historical replay. |
 | [`.codex/`](.codex/) | 1 | 0.056 | Optional agent configuration. |
-| Root files | 8 | 69.661 | [Constitution](ontology.json), entry points, configuration. |
-| **Total** | **536** | **6164.646** | Complete tracked repository. |
+| Root files | 8 | 71.357 | [Constitution](ontology.json), entry points, configuration. |
+| **Total** | **540** | **6282.774** | Complete tracked repository. |
 
-Snapshot tree `fc54c6fe86ae2e70d9244ff328aa8fd452d60d98` (before this table); decimal kB, all Git blobs including hidden files; excludes history, output, RAM, compression. Reproduce: `git ls-tree -r -l 31bbf1491dee5ae630dd36f00027b59fd5964355`.
+Snapshot tree `88e2e7c5bd87387a08bd7c851f21ddd81cd6d99c` (before this table); decimal kB, all Git blobs including hidden files; excludes history, output, RAM, compression. Reproduce: `git ls-tree -r -l 478bbb36a1a37a357d6fc63a186e5c7da55ad047`.
 
-**Software:** 21 modules, 219.748 kB cognitive core; [module anatomy and distribution boundaries](docs/MCP_FIRST_DEVELOPER.md#software-anatomy).
+**Software:** 21 modules, 244.689 kB cognitive core; [module anatomy and distribution boundaries](docs/MCP_FIRST_DEVELOPER.md#software-anatomy).
 
-[Every root item explained](docs/MCP_FIRST_DEVELOPER.md#repository-map) · [CI, workflow by workflow](docs/MCP_FIRST_DEVELOPER.md#continuous-integration) · [Raccordo con CORA](docs/MCP_FIRST_DEVELOPER.md#raccordo-con-cora). [Developer guide](docs/MCP_FIRST_DEVELOPER.md) and [register](docs/DOCUMENTATION_REGISTER.md). Historical assurance requires archive and authentic Git. [Earlier anatomy](https://github.com/Luke883i/iKant-EDU/blob/569d44b2e2c5def3ecdf134bb3b72f4bcda33e0d/README.md): reported measurements, NOT_ATTESTED.
+[Every root item explained](docs/MCP_FIRST_DEVELOPER.md#repository-map) · [CI, workflow by workflow](docs/MCP_FIRST_DEVELOPER.md#continuous-integration) · [Raccordo con CORA](docs/MCP_FIRST_DEVELOPER.md#raccordo-con-cora). [Developer guide](docs/MCP_FIRST_DEVELOPER.md) and [register](docs/DOCUMENTATION_REGISTER.md). Historical assurance requires archive and authentic Git. [Earlier anatomy](https://github.com/Luke883i/iKant-EDU/blob/569d44b2e2c5def3ecdf134bb3b72f4bcda33e0d/README.md): reported, NOT_ATTESTED.
 
 ## Two black boxes, one bounded advance
 
@@ -51,7 +51,7 @@ flowchart LR
     R -. "attributed feedback" .-> Q
 ```
 
-Read without the diagram: intent, bounded perception, affect, semantic/social reasoning, memory and planning feed self-observation and control; precommit rejection blocks writes. Attributed feedback and revision affect later choices. Conflicts remain attributed; the auditor authenticates and decides. [Whole-mind map: action, observation and revision](docs/COGNITIVE_RESPONSIBILITIES.md#whole-mind-map-action-observation-and-revision). [Prediction cases](docs/COGNITIVE_RESPONSIBILITIES.md#predictive-readback).
+Read without the diagram: intent, bounded perception, affect, semantic/social reasoning, memory and planning feed self-observation and control; precommit rejection blocks writes. Attributed feedback revises later choices. Conflicts remain attributed; the auditor authenticates and decides. [Whole-mind map: action, observation and revision](docs/COGNITIVE_RESPONSIBILITIES.md#whole-mind-map-action-observation-and-revision). [Prediction cases](docs/COGNITIVE_RESPONSIBILITIES.md#predictive-readback).
 
 ## The value proposition — and its price
 
@@ -65,7 +65,7 @@ Compared with the **same unwrapped LLM** on the same requests, the historical qu
 | **Software** | Executable realization: one Node.js core, 17 functional responsibilities, one StateVault writer, replaceable optional language provider and access adapters; authorized transitions, replay and failure boundaries. |
 | **Repository** | Versioned engineering system: constitution, source, delivery, native oracles, maintenance and research history; the means to reproduce, challenge, change and recover software, not its live state. |
 
-**Ontological identity.** iKant is an artificial, non-biological, functionally constituted cognitive system, defined by its [constitution](ontology.json) and operative rules, not model, Host or interface; instance continuity requires authorized state lineage. Its functional self and bounded adaptation do not establish subjective experience; phenomenology is UNKNOWN. **Cognitive sovereignty:** Session Chat and MCP expose one core; substitution and migration require proof. Persistence is opt-in; material authority is zero. [Formal identity and instance boundaries](docs/COGNITIVE_RESPONSIBILITIES.md#formal-identity-and-instance-boundaries).
+**Ontological identity.** iKant is an artificial, non-biological, functionally constituted cognitive system, defined by its [constitution](ontology.json) and operative rules, not model, Host or interface; instance continuity requires authorized state lineage. Its functional self and bounded adaptation do not establish subjective experience; phenomenology is UNKNOWN. **Cognitive sovereignty:** Session Chat and MCP expose one core; substitution and migration require proof. Persistence is opt-in; material authority is zero. [Formal identity and instance boundaries](docs/COGNITIVE_RESPONSIBILITIES.md#formal-identity-and-instance-boundaries). [Source-bound identity and bounded constitutional replay](docs/COGNITIVE_RESPONSIBILITIES.md#v95-candidate-bounded-constitutional-answer).
 
 [AS-IS maintenance guide](docs/MCP_FIRST_DEVELOPER.md#maintain-the-as-is).
 

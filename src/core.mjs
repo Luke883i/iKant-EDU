@@ -4,7 +4,7 @@ import { resolve, sep } from 'node:path';
 import {selectCoreControl} from './decision-control-admission.mjs';
 import {readOperatorTrustWitnesses, readOperatorFocusContext, deploymentMode} from './focus-trust-policy.mjs';
 import { fileURLToPath } from 'node:url';
-import {isLocalSourceReceipt,verifyLocalSource} from './session-bootstrap.mjs';
+import {isLocalSourceReceipt,verifyLocalSource,SOURCE_FILES} from './session-bootstrap.mjs';
 import {semanticConcepts,semanticSimilarity,compareBoundedPropositions,inferSocialContext,proposeLongHorizon,initialProcedural,updateProcedural,proceduralCaution,proceduralContextCaution,perceiveMedia,deriveEpistemicHorizon,deriveConceptRelations,deriveStakeholderQuestions,reviseLongHorizon,deriveReflectiveFrame,observeReflectiveAnswer,expressionDisposition,critiqueRequestLanguage,boundedCounterexample,deriveExpressivePolicy,personalWorthCue,implicitDivisibility,emptyConceptRelations,emptyStakeholderQuestions} from './faculties.mjs';
 export {semanticConcepts,semanticSimilarity,compareBoundedPropositions,inferSocialContext,proposeLongHorizon,initialProcedural,updateProcedural,proceduralCaution,perceiveMedia,deriveEpistemicHorizon,deriveConceptRelations,deriveStakeholderQuestions,reviseLongHorizon,deriveReflectiveFrame,observeReflectiveAnswer} from './faculties.mjs';
 
@@ -39,6 +39,68 @@ const sha = (text) => createHash('sha256').update(text).digest('hex');
 export const CONSTITUTION_SHA256 = sha(ontologyBytes);
 const stable = (v) => JSON.stringify(v, (k,x) => x && !Array.isArray(x) && typeof x === 'object' ? Object.keys(x).sort().reduce((o,y) => (o[y] = x[y],o),{}) : x);
 const frozen = (v) => structuredClone(v);
+// V9.4 candidate: source-bound, read-only identity projection. No user-derived
+// weights, authority, writer or phenomenology. These weights are coverage counts,
+// not learned cognitive efficacy. The runtime digest binds local bytes, not GitHub.
+const IDENTITY_FACETS=Object.freeze({"method":["g_edu","g_intent","g_decompose","r9_horizon","r8_horizon"],"evidence":["g_evidence","g_revision","x_temporal","r8_media"],"reason":["g_counterfactual","g_reticulum","x_causal_control","r9_composition","r8_semantic"],"continuity":["g_memory","x_dialogic","x_synaptic","r9_adaptation","r8_procedural"],"relation":["g_affect","x_relational","r9_social","r8_social"],"self":["g_self"],"boundary":["x_cohost","x_value_levels"]});
+const IDENTITY_TEXT="Identify as functional iKant-EDU, not the language model; no body; phenomenology unknown. One state writer; opt-in persistence; authority zero; receipts do not prove external truth, benefit or native access. Recall supported scoped memory; forget dependents; revise procedures on attributed feedback. Clarify intent, decompose, plan with checkpoints and ask discriminating questions. Compose bounded concepts; test alternatives and countermodels; minimize licensed proofs; decisions are not world control. Distinguish attributed evidence, recurrence, time and conflict; revise; media: pixel/waveform signals only. Adapt tone, weigh explicit stakeholders and critique premises, not people; affect is not evidence or a profile.";
+const IDENTITY_ANSWER_IT='Sono iKant-EDU, software cognitivo funzionale con modello linguistico sostituibile. Organizzo intenzioni, memoria attribuita e facoltativa, prove e alternative; cerco giustificazioni minime, controesempi e revisioni, distinguendo la critica delle premesse dal giudizio sulle persone. Pianifico con verifiche intermedie; la percezione locale è limitata a segnali di pixel e forme d’onda. Un solo writer governa lo stato; persistenza su consenso, autorità zero. Non ho corpo o esperienza soggettiva dimostrata; le ricevute locali non provano verità esterna, beneficio o accesso nativo.';
+const IDENTITY_ANSWER_EN='I am iKant-EDU, functional cognitive software with a replaceable language model. I coordinate intent, attributed optional memory, evidence and alternatives; seek minimal licensed proofs, countermodels and revisions; and critique premises rather than people. I plan with checkpoints; local perception is bounded to pixel and waveform signals. One writer governs state; persistence is opt-in and authority is zero. No body or subjective experience is established; local receipts do not prove external truth, benefit or native access.';
+let identityCache=null;
+export function identityProjection(){
+ if(identityCache)return identityCache;
+ const ids=[...ONTOLOGY.gold,...ONTOLOGY.r8_faculties,...ONTOLOGY.r9_mined_gold].map(x=>x.id).sort();
+ const mapped=Object.values(IDENTITY_FACETS).flat().sort();
+ if(stable(ids)!==stable(mapped)||new Set(mapped).size!==mapped.length||ONTOLOGY.authority!==0||ONTOLOGY.one_writer!==true||ONTOLOGY.phenomenology!=='UNKNOWN'||ONTOLOGY.llm_is_identity!==false||ONTOLOGY.persistence_opt_in!==true)throw Error('IDENTITY_CONSTITUTION_MISMATCH');
+ const files=SOURCE_FILES.filter(p=>p.startsWith('src/')||p==='ontology.json'||p==='package.json').sort();
+ const material=files.map(path=>[path,sha(readFileSync(resolve(fileURLToPath(new URL('../',import.meta.url)),path)))]);
+ const responsibility=[...ONTOLOGY.gold,...ONTOLOGY.r8_faculties,...ONTOLOGY.r9_mined_gold].map(x=>[x.id,x.consumer]).sort((a,b)=>a[0].localeCompare(b[0]));
+ const topology=sha(stable({material,responsibility,facets:IDENTITY_FACETS}));
+ const weights=Object.keys(IDENTITY_FACETS).map(id=>id+':'+IDENTITY_FACETS[id].length).join(',');
+ const base={schema:'ikant-identity-projection/1',constitution_sha256:CONSTITUTION_SHA256,topology_sha256:topology,weights,text:IDENTITY_TEXT};
+ identityCache=Object.freeze({...base,projection_sha256:sha(stable(base))});
+ return identityCache;
+}
+function identityActive(){return cognitionExperimentMode()==='COMPLETE'&&process.env.IKANT_CHARACTER_MODE==='RCI_PRAGMATIC'&&[undefined,'ON'].includes(process.env.IKANT_IDENTITY_PROJECTION_MODE);}
+// Bootstrap calls this only after source readback. Direct library callers
+// still receive the same precondition at cognitiveTurn entry.
+export function initializeIdentityProjection(){return identityActive()?identityProjection():null;}
+export function validateIdentityProjection(value){return value!==null&&typeof value==='object'&&stable(value)===stable(identityProjection());}
+// V9.5 bounded constitutional queries: exact bilingual questions, not a
+// classifier of unrestricted prose. Replay the same read-only projection from
+// the existing public decision fields; never displace a competing obligation.
+const IDENTITY_QUERIES=Object.freeze({
+ 'sei cosciente?':['phenomenology','it'],'are you conscious?':['phenomenology','en'],
+ 'ikant ha un corpo?':['body','it'],'does ikant have a body?':['body','en'],
+ 'ikant ha autorità?':['authority','it'],'does ikant have authority?':['authority','en'],
+ 'ikant ha memoria persistente?':['persistence','it'],'does ikant have persistent memory?':['persistence','en'],
+ 'sei il modello linguistico?':['model','it'],'is ikant the language model?':['model','en'],
+ 'ikant ha un solo writer?':['writer','it'],'does ikant have one writer?':['writer','en']
+});
+function constitutionalIdentityAnswer(text,state,intent,plan,reflection,feedbackBinding,remember,packet){
+ const query=Object.hasOwn(IDENTITY_QUERIES,text.toLowerCase())?IDENTITY_QUERIES[text.toLowerCase()]:null;
+ const frame=plan?.integration;
+ if(!packet||!query||frame?.cognition_policy?.mode!=='COMPLETE'||intent?.kind!=='EXPLAIN'||
+    intent.subject_scope!=='SOFTWARE'||plan.mode!=='ANSWER'||!Array.isArray(frame.needs)||frame.needs.length||frame.memory_count!==0||
+    frame.faculties?.perception?.present!==false||frame.action_requested||frame.epistemic_projection||plan.cognitive_delta_consumer||
+    reflection?.character_style!=='PRAGMATIC'||reflection.conclusion||!Array.isArray(reflection.operations)||reflection.operations.length||
+    !Array.isArray(reflection.deferred_operations)||reflection.deferred_operations.length||reflection.recurrent_review||feedbackBinding!==null||remember!==false)return null;
+ const [predicate,lang]=query,it=lang==='it';
+ const answer={
+  phenomenology:ONTOLOGY.phenomenology==='UNKNOWN'&&state.self.phenomenology==='UNKNOWN'?(it?'La mia esperienza soggettiva non è dimostrata; il suo stato epistemico resta sconosciuto. Le mie operazioni funzionali non sono prova di coscienza.':'My subjective experience is not established; its epistemic status remains unknown. Functional operations are not proof of consciousness.'):null,
+  body:state.self.body==='NO_BODY'?(it?'Non ho un corpo: lo stato del core dichiara NO_BODY. Eventuali segnali elaborati non costituiscono un corpo.':'I have no body: core state declares NO_BODY. Processing signals does not constitute a body.'):null,
+  authority:ONTOLOGY.authority===0?(it?'La mia autorità indipendente è zero. Questo turno non concede permessi né attesta azioni materiali.':'My independent authority is zero. This turn grants no permissions and attests no material actions.'):null,
+  persistence:ONTOLOGY.persistence_opt_in===true?(it?'La persistenza è facoltativa e richiede consenso e configurazione autorizzata. Questo turno non attesta una scrittura durevole.':'Persistence is opt-in and requires consent and authorized configuration. This turn does not attest a durable write.'):null,
+  model:ONTOLOGY.llm_is_identity===false?(it?'No. Il modello linguistico è un componente sostituibile, non la mia identità software.':'No. The language model is a replaceable component, not my software identity.'):null,
+  writer:ONTOLOGY.one_writer===true?(it?'La costituzione prevede un solo writer dello stato. Questa risposta non attesta una scrittura durevole.':'The constitution specifies one state writer. This answer does not attest a durable write.'):null
+ }[predicate];
+ return answer?{predicate,answer}:null;
+}
+function identityTurnWitness(providerUsed,p=initializeIdentityProjection(),typed=null){
+ if(!p)return null;
+ return {projection_sha256:p.projection_sha256,topology_sha256:p.topology_sha256,delivery:providerUsed?'PACKET_OFFERED_TO_PROVIDER_NOT_SEMANTICALLY_ATTESTED':typed?'LOCAL_CORE_CONSTITUTIONAL_ANSWER':'LOCAL_CORE_PRECONDITION_BOUND',...(typed?{predicate:typed.predicate}:{}),authority:0,phenomenology:'UNKNOWN'};
+}
+
 // K1a: bind all public JSON fields to the local receipt, excluding the receipt
 // itself to avoid circular hashing. This is NOT a signature or external truth.
 const CORE_PUBLIC_FIELDS = Object.freeze([
@@ -1404,6 +1466,7 @@ export function frontierSelfAnswer(text,lang='it',subjectScope=null,sessionState
   if(/llm|provider|modello linguistico/i.test(t))return it?
     'Sono un sistema software con metodo cognitivo, memoria opzionale e limiti dichiarati. Un modello linguistico e un componente sostituibile, non la mia identita. Questa risposta e generata dal fallback locale, senza attestare una chiamata LLM.':
     'I am software with a cognitive method and declared limits; a language model is replaceable infrastructure, not my identity. This fallback reply does not attest an LLM invocation.';
+  if(coordinated&&coordinatedRequest(t)?.kind==='IDENTITY'&&identityActive()){identityProjection();return it?IDENTITY_ANSWER_IT:IDENTITY_ANSWER_EN;}
   if(coordinated&&coordinatedRequest(t)?.kind==='IDENTITY')return it?
     'Sono iKant-EDU: software che coordina intenzioni, evidenze, memoria opzionale, valutazioni e obblighi concorrenti. La mia identità funzionale dipende da costituzione e storia attribuibile, non dal modello linguistico. Non sono persona o corpo; coscienza non dimostrata. Ricevute e transizioni locali non attestano beneficio umano, accesso nativo o verità esterna.':
     'I am iKant-EDU: software coordinating intent, evidence, optional memory, evaluation and concurrent duties. My functional identity rests on constitution and attributable history, not the language model. I am not a person or body; consciousness is unestablished. Local transitions and receipts do not prove human benefit, native access or external truth.';
@@ -1495,8 +1558,9 @@ function jointDelivery(frame,answer,providerUsed,language){
     answer.includes(priorityDisclosure(id,language))?'LOCAL_DISCLOSED':'LOCAL_MISSING'})),
   semantic_utility:'NOT_INDEPENDENTLY_MEASURED',authority:0};
 }
-function makePrompt(intent,plan,attention,claims,shareMemory,shareMedia=false,reflection=null,regulation=null,expressive=null){
+function makePrompt(intent,plan,attention,claims,shareMemory,shareMedia=false,reflection=null,regulation=null,expressive=null,turnIdentity=null){
   return {identity:'iKant',role:'educational bounded cognitive method',user:intent.original,language:intent.language,
+    ...(turnIdentity?{identity_projection:turnIdentity}:{}),
     reflective_goal:reflection, ...(expressive?{expressive_policy:structuredClone(expressive)}:{}), response_policy:{natural_language_only:true,adaptive_length:true,
       single_paragraph:false,no_markdown_structure:false,continuous_prose:false,structured_voice:'BOUNDED_TEXT_V1',
       no_internal_codes_unless_technical_request:true,no_hidden_reasoning_trace:true,
@@ -2105,7 +2169,7 @@ function deriveBoundedFallback({msg,intent,plan,psyche,attention,perception,refl
 // A bounded provider boundary, not a new authority: the caller controls whether
 // an already-injected provider exists and permits at most one revision.
 function resolveTurnResponse({msg,fallback,provider,intent,plan,attention,claims,
-  reflection,regulationPre,expressive,allowReflectiveRepair,shareMemoryWithProvider,shareMediaWithProvider}){
+  reflection,regulationPre,expressive,allowReflectiveRepair,shareMemoryWithProvider,shareMediaWithProvider,turnIdentity}){
   // No provider: preserve the original synchronous local-turn completion path.
   // Awaiting an already-resolved Promise here would change caller scheduling.
   if(provider===null){
@@ -2120,7 +2184,7 @@ function resolveTurnResponse({msg,fallback,provider,intent,plan,attention,claims
     // A fresh policy is constructed for each provider call. In particular, the
     // first (untrusted) provider can mutate its prompt; never reuse it for repair.
     const promptForAttempt=()=>makePrompt(intent,plan,attention,claims,
-      shareMemoryWithProvider===true,shareMediaWithProvider===true,reflection,regulationPre,expressive);
+      shareMemoryWithProvider===true,shareMediaWithProvider===true,reflection,regulationPre,expressive,turnIdentity);
     // The observer is advisory. Only an already-authorized injected provider can
     // repair a response, and at most once before the single state transition.
     const checkedProviderAnswer=async prompt=>{
@@ -2325,6 +2389,8 @@ export function navigateRepositoryDocumentation(text,{root=fileURLToPath(new URL
 
 export async function cognitiveTurn({text,state=null,principal='local',session='default',remember=false,provider=null,shareMemoryWithProvider=false,requestId=null,now=new Date().toISOString(),feedback=null,ablateReticulum=false,ablateCognitiveDelta=false,requestFingerprint=null,media=null,shareMediaWithProvider=false,ablateFaculties={},allowReflectiveRepair=false,decisionFocus=null}={}) {
   const msg=ensureText(text),base=state??initialState(principal,session),next=cloneState(base,principal,session);
+  // Capture the exact packet at ingress; asynchronous completions cannot elect its epoch.
+  const turnIdentity=initializeIdentityProjection();
   if(requestId!==null){
     ensureId(requestId,'request id');
     if (requestFingerprint !== null && !/^[a-f0-9]{64}$/.test(requestFingerprint)) throw new TypeError('invalid request fingerprint');
@@ -2455,14 +2521,19 @@ export async function cognitiveTurn({text,state=null,principal='local',session='
   const acquiredAnswer=dialogueLearned?(intent.language==='it'?
     'Conoscenze registrate come dichiarazioni attribuite. Fonte: user:'+dialogueLearned.sourceId+'. Nessuna verita esterna attestata.':
     'Knowledge recorded as attributed statements. Source: user:'+dialogueLearned.sourceId+'. No external truth attested.'):null;
-  const modelAnswer=(perception.present||feedback!==null?null:
+  const typedIdentity=constitutionalIdentityAnswer(msg,next,intent,plan,reflection,feedbackBinding,remember,turnIdentity);
+  const modelAnswer=typedIdentity?.answer??(perception.present||feedback!==null?null:
     acquiredAnswer??(coherent?scoped?.answer??null:(dialogueEnabled?answerDialogueKnowledge(next,msg,now):null))??documentationAnswer??dialogueCompositionAnswer(msg,next,now)??(reflection.counterexample&&plan.integration.cognition_policy&&(reflection.constitutional_review!=='BOUNDED_COUNTEREXAMPLE'||plan.integration.needs.length===0)?fallback:null))??coordinatedLocalAnswer;
   const reply=resolveTurnResponse({
     msg,fallback:modelAnswer??fallback,provider:modelAnswer===null?provider:null,intent,plan,attention,claims,reflection,regulationPre,expressive,
-    allowReflectiveRepair,shareMemoryWithProvider,shareMediaWithProvider
+    allowReflectiveRepair,shareMemoryWithProvider,shareMediaWithProvider,turnIdentity
   });
   const {response,provider_used,responseObservation}=provider===null?reply:await reply;
   if(plan.integration.cognition_policy)responseObservation.joint_delivery=jointDelivery(plan.integration,response,provider_used,intent.language);
+  // Reject a changed identity profile before returning a committable turn.
+  if(identityActive()!==Boolean(turnIdentity))throw Error('IDENTITY_PROFILE_DRIFT');
+  const identityWitness=identityTurnWitness(provider_used,turnIdentity,typedIdentity);
+  if(identityWitness)responseObservation.identity_projection=identityWitness;
   const selfRegulation=deriveSelfRegulation({state:next,integration:plan.integration,intent,feedbackBinding,responseObservation});
   validateState(next,principal,session);
   const receipt={schema:'ikant-edu-local-turn-receipt/1',evidence_class:'LOCAL_SOFTWARE_SELF_RECEIPT',
@@ -2487,6 +2558,20 @@ export async function cognitiveTurn({text,state=null,principal='local',session='
 export function verifyLocalTurnReceipt({state,result,text,media=null,principal='local',session='default'}) {
   validateState(state,principal,session);
   const r=result?.receipt;
+  const packet=initializeIdentityProjection(),checkedText=ensureText(text);
+  // A rehashed public flag is not an ingress witness. For this exact grammar,
+  // recover subject from the request and a current-turn memory write from state.
+  if(packet&&Object.hasOwn(IDENTITY_QUERIES,checkedText.toLowerCase())){
+   const actual=understandIntent(checkedText,result?.intent?.language);
+   const remembered=state.episodes.some(e=>e.created_turn===state.seq&&e.text===checkedText&&e.id===`m${state.seq}-${sha(checkedText).slice(0,10)}`);
+   if(result?.intent?.kind!==actual.kind||result?.intent?.subject_scope!==actual.subject_scope||
+      result?.memory?.opt_in_requested!==remembered||result?.integration?.faculties?.perception?.present!==Boolean(media))return false;
+  }
+  // Recompute the typed result independently of the claimed witness and hashes.
+  const typedIdentity=constitutionalIdentityAnswer(checkedText,state,result?.intent,result?.plan,result?.reflection,result?.feedback_binding,result?.memory?.opt_in_requested,packet);
+  if(typedIdentity&&(result.provider_executed!==false||result.answer!==typedIdentity.answer))return false;
+  const expectedIdentity=identityTurnWitness(result?.provider_executed===true,packet,typedIdentity);
+  if(stable(result?.response_observation?.identity_projection??null)!==stable(expectedIdentity))return false;
   if (!validateCognitiveIntegration(result?.integration) || !validateCentralCoherence(result?.central_coherence))return false;
   const p=result.integration.epistemic_projection;
   if(p){

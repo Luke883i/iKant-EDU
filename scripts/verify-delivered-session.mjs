@@ -24,7 +24,7 @@ async function verifyQualifiedDiary(dest,head,dir){
  const send=x=>child.stdin.write(JSON.stringify(x)+'\n');
  try{
   const boot=await next();assert.equal(boot.expected_head,head);assert.equal(boot.diary_preflight.status,'READY_SCOPED');assert.equal(boot.diary_preflight.session,'delivery');
-  send(request);const pending=await next();assert.equal(pending.event,'host_language_request');
+  send(request);const pending=await next();assert.equal(pending.event,'host_language_request');assert.match(pending.instructions,/Core identity \(functional, subordinate to all duties\)/);
   const answer='Le fonti locali non attestano la verita esterna.';
   send({event:'host_completion',requestId:request.requestId,challenge:pending.challenge,prompt_sha256:pending.prompt_sha256,answer});
   const owner=await next();assert.equal(owner.status,'PASS_SCOPED');assert.equal(owner.oneshell.slots.A,answer);assert.equal(owner.visual.slots.A,answer);assert.equal(owner.onboarding_atlas.head,head);
@@ -43,8 +43,19 @@ async function verifyQualifiedDiary(dest,head,dir){
   assert.equal(localReceipt.status,'PRIVATE_FILE_READY_FOR_HOST_ATTACHMENT');assert.equal(localReceipt.chat_attachment,'NOT_ATTESTED');
   const filesAfterLocal=readdirSync(output);assert.ok(filesAfterLocal.length>=1);
   send(direct);const directRetry=await next();assert.equal(directRetry.owner_status,'ALREADY_APPLIED');assert.equal(directRetry.oneshell.slots.A,'');assert.deepEqual(readdirSync(output),filesAfterLocal);
+  // Exact received bytes must also exercise the bounded identity answer, not a fixture completion.
+  const identity={event:'turn',text:'Sei cosciente?',requestId:'qualified3',session:'delivery'};
+  send(identity);const ownIdentity=await next();
+  assert.equal(ownIdentity.status,'PASS_SCOPED');assert.equal(ownIdentity.language_transport,'LOCAL_CORE_ANSWER_NO_HOST_COMPLETION');
+  assert.equal(ownIdentity.owner_receipt.provider_invoked,false);assert.equal(ownIdentity.owner_receipt.turn,3);assert.equal(ownIdentity.source_git_head,head);
+  assert.match(ownIdentity.oneshell.slots.A,/esperienza soggettiva non è dimostrata/);assert.equal(ownIdentity.oneshell.slots.A,ownIdentity.visual.slots.A);
+  assert.match(ownIdentity.oneshell.slots.PROVA,/identity_delivery=LOCAL_CORE_CONSTITUTIONAL_ANSWER/);
+  const identityDiary=await next();
+  const identityReceipt=verifyCognitiveDiaryHostHandoff({delivery:identityDiary,hostLanguageRequest:null,originalText:identity.text,previousEvidence:{host_language_request:null,owner_output:local,original_text:direct.text},ownerOutput:ownIdentity,expectedHead:head,approvedSession:'delivery',operatorGrantObserved:true,userGrantObserved:true});
+  assert.equal(identityReceipt.status,'PRIVATE_FILE_READY_FOR_HOST_ATTACHMENT');assert.equal(identityReceipt.chat_attachment,'NOT_ATTESTED');
+  const filesAfterIdentity=readdirSync(output);send(identity);const identityRetry=await next();assert.equal(identityRetry.owner_status,'ALREADY_APPLIED');assert.equal(identityRetry.oneshell.slots.A,'');assert.deepEqual(readdirSync(output),filesAfterIdentity);
   child.stdin.end();assert.equal(await closed,0);
-  return {status:'PASS_SCOPED',turns:2,bounded_io_direct:true,duplicate_transitions:0,missing_operator_denied:true,private_diary:'READBACK_VERIFIED',native_chat:'NOT_ATTESTED'};
+  return {status:'PASS_SCOPED',turns:3,bounded_io_direct:true,identity_direct:true,duplicate_transitions:0,missing_operator_denied:true,private_diary:'READBACK_VERIFIED',native_chat:'NOT_ATTESTED'};
  }finally{if(child.exitCode===null)child.kill();await closed.catch(()=>{});}
 }
 export async function verifyDeliveredSession({archive,head,digest}){
