@@ -192,22 +192,22 @@
       {
         "path": "archive/research/identity-behavior/evidence.json",
         "before": null,
-        "after": "100644 blob 25d8578e5399fe1016aec8b4e00d43332618adea"
+        "after": "100644 blob 1a77b6a5abdd1c42f531ed3c7b32773c4295e2ef"
       },
       {
         "path": "contracts/documentation-reader-dod.json",
         "before": "100644 blob e91db0636028b7d718f894c3b336b4ecd680072a",
-        "after": "100644 blob 5cb3bba04b073eb5c589d81635c1a8e0dc5185ea"
+        "after": "100644 blob 54b43ba5075c225ee06d56ec197e4a26fb8396c5"
       },
       {
         "path": "contracts/knowledge-triangle.json",
         "before": "100644 blob 1927870cc74d5f6970222142ff3bc93e3431511f",
-        "after": "100644 blob dca731b61fe25c5ef5af743d241dc7fac421c8dc"
+        "after": "100644 blob ce26f61877da743c9590d56796640b0840b956aa"
       },
       {
         "path": "contracts/repository-simplification-decisions.json",
         "before": "100644 blob 2d4d62c0f58ac4ec3ab5799d54229be713e91067",
-        "after": "100644 blob 973adc68f24b5be09521a62ed3feef87d318dd49"
+        "after": "100644 blob 90ca44d7a60765fe79e6efecf07aee88bab37669"
       },
       {
         "path": "docs/COGNITIVE_RESPONSIBILITIES.md",
@@ -242,12 +242,12 @@
       {
         "path": "scripts/adaptive-local-adoption.mjs",
         "before": "100644 blob 3957087811231cc2a47c0f3f152d6f208f457a7b",
-        "after": "100644 blob 66b944892e5629689f6a9ed1e0996b24c534bec6"
+        "after": "100644 blob 9a4a44eabc0283235b8fed3a9f4e119e7b90e2de"
       },
       {
         "path": "scripts/adaptive-recurrent-learning.mjs",
         "before": "100644 blob 07e2959805b1d0e771f94b4bd8cd4e348e7f3082",
-        "after": "100644 blob d9654bb53960debc15462c3958acdaf60c9b824b"
+        "after": "100644 blob f1222d29b47cc099c4a198976c431dbfd71e7f0a"
       },
       {
         "path": "scripts/verify-delivered-session.mjs",
@@ -257,12 +257,12 @@
       {
         "path": "src/cognitive-backlog.mjs",
         "before": "100644 blob 77508d0c9025834647a9b835cef9e4cc01b2a696",
-        "after": "100644 blob ce3bc31bb6ba97767ad59aea9f56d0c3b0f1d89c"
+        "after": "100644 blob 02f6da5499e74c2013edd408da9927a2034b8c44"
       },
       {
         "path": "src/core.mjs",
         "before": "100644 blob 897ba2e19dedc875d4cccdaf09f99bc05d5b528a",
-        "after": "100644 blob d62dcd3b6c9dde010f512f92c72dfd8e52a2b08f"
+        "after": "100644 blob 35f88de9ddfd00998a2ae12239215d92f9cf170c"
       },
       {
         "path": "src/openai-responses.mjs",
@@ -292,7 +292,7 @@
       {
         "path": "test/identity-behavior-physical.test.mjs",
         "before": null,
-        "after": "100644 blob 18b1f282bf6d1110ad02b54235243f7a6a0e37cb"
+        "after": "100644 blob bfe7919f89cf1c1f90f208bb5d6f4d2723e06fd0"
       },
       {
         "path": "test/identity-projection.test.mjs",
@@ -313,7 +313,7 @@
     "decision": "KEEP",
     "intent": "Transplant V9.5 bounded identity projection, actual direct constitutional answers and replay into existing source-bound core; requalify all T1-T7 consumers while preserving prior counterexamples and exact A.",
     "before_assessment": "V9.3 main is exact merged base with four successful workflows. Local V9.5 subset had independently matched runtime blobs but no authentic full-graph qualification; prior migration, census and CI remained open.",
-    "after_assessment": "Exact local subset candidate core and 14 companion blobs read back in authentic Git; rerun 16/16 tests, 616/616 receipts, 7/7 physical lesions and neutral control. Full exact successor native evidence pending. Rebound diary and adaptive pins, appended authentic predecessor migration and source successor, updated setup owner and received-archive tests. Full native and external qualification remain open.",
+    "after_assessment": "Exact local subset candidate core and 14 companion blobs read back in authentic Git; rerun 16/16 tests, 616/616 receipts, 7/7 physical lesions and neutral control. Full exact successor native evidence pending. Rebound diary and adaptive pins, appended authentic predecessor migration and source successor, updated setup owner and received-archive tests. Full native and external qualification remain open. Initial authentic roadmap passed; native handoff and product delivery failed; nested test runner skip reproduced locally. Repaired source URL closure without weakening scanner; isolated child test context; refined local 616/616 receipts, 16/16 tests, 7/7 mutations. Exact successor full native evidence pending.",
     "next_action": "Qualify exact authentic candidate with native snapshot/inventory/prepare/verify, source-bound census, checkpoint migration, received archive and all inherited CI; keep T8 and external FIELD open. Stop on any regression or stale source.",
     "rollback": "Explicit operator OFF before a new process or revert the bounded successor and generated records; verify receipts in trusted source/profile epoch; no replay, durable state or permission change.",
     "external": "BLOCKED_EXTERNAL",
@@ -354,7 +354,7 @@
       "survivors": "Delegated open-language adverse claims; old verifier acceptance without identity semantics; independent equal-token benefit T8 and external FIELD remain open.",
       "stop_or_replan_reason": "Keep engineering route and halt promotion on actual native regression, stale base or missing evidence; T8 is a separate research gate.",
       "stalled": false,
-      "blocker": "Native candidate roadmap, census and full exact-head voting CI not yet observed.",
+      "blocker": "Exact successor census and full native voting CI not yet observed.",
       "affected_acceptance": "OPEN",
       "impacts": {
         "BOOTSTRAP": {

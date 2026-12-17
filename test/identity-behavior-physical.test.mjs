@@ -25,7 +25,8 @@ test('Identity behavior physical lesions: actual core assertions, neutral contro
    ['drop-remember-gate','reflection.recurrent_review||feedbackBinding!==null||remember!==false','reflection.recurrent_review||feedbackBinding!==null'],
    ['neutral-comment','// V9.5 bounded constitutional queries: exact bilingual questions, not a','// V9.5 bounded constitutional queries: exact bilingual questions, not a (neutral)']
   ];
-  const run=()=>spawnSync(process.execPath,['--test','test/identity-behavior-coherence.test.mjs'],{cwd:dir,encoding:'utf8',timeout:15000,maxBuffer:2**20});
+  const env={...process.env};delete env.NODE_TEST_CONTEXT;
+  const run=()=>spawnSync(process.execPath,['--test','--test-reporter=tap','test/identity-behavior-coherence.test.mjs'],{cwd:dir,env,encoding:'utf8',timeout:15000,maxBuffer:2**20});
   const baseline=run();assert.equal(baseline.status,0,baseline.stdout+baseline.stderr);
   for(const [name,old,replacement] of lesions){
    assert.equal(original.split(old).length,2,name);

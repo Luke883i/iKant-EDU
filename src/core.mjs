@@ -53,7 +53,7 @@ export function identityProjection(){
  const mapped=Object.values(IDENTITY_FACETS).flat().sort();
  if(stable(ids)!==stable(mapped)||new Set(mapped).size!==mapped.length||ONTOLOGY.authority!==0||ONTOLOGY.one_writer!==true||ONTOLOGY.phenomenology!=='UNKNOWN'||ONTOLOGY.llm_is_identity!==false||ONTOLOGY.persistence_opt_in!==true)throw Error('IDENTITY_CONSTITUTION_MISMATCH');
  const files=SOURCE_FILES.filter(p=>p.startsWith('src/')||p==='ontology.json'||p==='package.json').sort();
- const material=files.map(path=>[path,sha(readFileSync(new URL('../'+path,import.meta.url)))]);
+ const material=files.map(path=>[path,sha(readFileSync(resolve(fileURLToPath(new URL('../',import.meta.url)),path)))]);
  const responsibility=[...ONTOLOGY.gold,...ONTOLOGY.r8_faculties,...ONTOLOGY.r9_mined_gold].map(x=>[x.id,x.consumer]).sort((a,b)=>a[0].localeCompare(b[0]));
  const topology=sha(stable({material,responsibility,facets:IDENTITY_FACETS}));
  const weights=Object.keys(IDENTITY_FACETS).map(id=>id+':'+IDENTITY_FACETS[id].length).join(',');

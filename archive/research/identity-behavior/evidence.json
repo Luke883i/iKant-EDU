@@ -5,7 +5,7 @@
   "base": "9297566528f504016daa84e4909726613ddbd35a",
   "local_subset_commit": "4797bf66cc1336ccce6b53891f2bbc97b4fa8a8b",
   "research_archive_sha256": "c30b652a6e7a5abdbceb50f99b03e063a609714ed6ce84b37c9d1e0d0a2176da",
-  "runtime_core_blob": "d62dcd3b6c9dde010f512f92c72dfd8e52a2b08f",
+  "runtime_core_blob": "35f88de9ddfd00998a2ae12239215d92f9cf170c",
   "doda": "An immutable source-bound functional identity constrains actual bounded answers and is verified by replay, without changing unrelated decisions, duties, state or authority. Preserve exact A and delivery; no generalized semantic or phenomenal claim.",
   "local_rerun": {
     "turns": 616,
@@ -96,5 +96,41 @@
     "T8": "NOT_MEASURED: 300 held-out same-model cases, blind scoring, equal ON/control tokens, >=10pp gain vs both arms, paired 95% lower bound positive, 0 critical violations, ordinary non-inferiority margin 5pp",
     "field": "BLOCKED_EXTERNAL"
   },
-  "rollback": "explicit operator OFF before new process or revert exact source successor; no replay, merge, or state migration by this evidence"
+  "rollback": "explicit operator OFF before new process or revert exact source successor; no replay, merge, or state migration by this evidence",
+  "native_convergence": {
+    "initial_head": "f1e4ffc54fb9821ebb7a788f361d3c11c32eac7d",
+    "initial_core_blob": "d62dcd3b6c9dde010f512f92c72dfd8e52a2b08f",
+    "initial_handoff_run": 50089570324,
+    "initial_delivery_run": 50089570312,
+    "initial_diagnostic_run": 50089696893,
+    "initial_roadmap": "PASS_SCOPED",
+    "counterexamples": [
+      {
+        "id": "CE7",
+        "scope": "handoff static dependency closure",
+        "disposition": "initial native handoff graph failed; replace dynamic source URL by literal root and resolve fixed SOURCE_FILES paths, preserve scanner; refined core locally rerun"
+      },
+      {
+        "id": "CE8",
+        "scope": "nested physical test runner",
+        "disposition": "reproduced NODE_TEST_CONTEXT inherited skip; delete child environment marker and explicitly use TAP; local seven meaningful mutations killed and neutral survives"
+      }
+    ],
+    "refined_local_rerun": {
+      "turns": 616,
+      "valid_receipts": 616,
+      "typed_cases": 24,
+      "provider_calls_on": 0,
+      "provider_calls_off": 24,
+      "protected_cases": 130,
+      "protected_regressions": 0,
+      "off_regressions": 0,
+      "state_plan_permission_regressions": 0,
+      "tests_passed": 16,
+      "physical_killed": 7,
+      "physical_total": 7,
+      "neutral_survived": true
+    },
+    "full_native": "REQUIRES_EXACT_SUCCESSOR"
+  }
 }
