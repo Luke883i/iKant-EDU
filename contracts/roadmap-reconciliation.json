@@ -1,14 +1,14 @@
 {
   "schema": "ikant-roadmap-reconciliation/1",
-  "base_head": "1f64e2bec6dcbf90a3406f7b8c415559d9b34a3f",
+  "base_head": "cee66a52b923145575bc2cec6c9843ffdd154f25",
   "benchmark_blob": "24378f0428fefe3dcdbe4caa546c7f11b8b4cc54",
   "candidate_blob": "24378f0428fefe3dcdbe4caa546c7f11b8b4cc54",
   "source_status": "NO_SESSION_ROADMAP",
-  "origin": "Authorized bounded V9 research absorption; no normalized private session roadmap available. PR154/155/156 merged and current main native checks observed SUCCESS. Canonical and historical obligations retained.",
+  "origin": "Authorized bounded V9.2 interpretation research absorption; no normalized private session roadmap available. PR157 merged, three current main delivery/build/handoff checks succeeded; integrity still pending at initial observation. Canonical and historical obligations retained.",
   "authority": "PROPOSAL_ONLY_NO_APPROVAL",
   "relay": "REQUIRED_NOT_ATTESTED",
-  "selected": "E4 bounded practical criterion acquisition and conditional convergence, concurrent ENGINEERING work; E2:H2-H6 remains the canonical next obligation.",
-  "next_action": "Qualify the exact successor on an authentic Git checkout using roadmap snapshot/inventory/prepare, census and all inherited native oracles. Retain E2 and independent K1.REVIEW. Do not admit V9 open-domain or relational hypotheses.",
+  "selected": "E4 bounded construction of criterion interpretations from role-bound clauses, concurrent ENGINEERING work; E2:H2-H6 remains the canonical next obligation.",
+  "next_action": "Qualify exact successor on authentic Git checkout using roadmap snapshot/inventory/prepare, census, direct first and next extracted handoff, and all inherited native oracles. Retain E2 and independent K1.REVIEW. Do not admit V9 open-domain or relational hypotheses.",
   "session": null,
   "report": {
     "base_gaps": [
@@ -29,7 +29,7 @@
     {
       "id": "SESSION_UNAVAILABLE",
       "action": "KEEP_GAP",
-      "reason": "The authorized V9 slice is not a normalized global, reticulum and local roadmap; no independent relay witnessed.",
+      "reason": "The authorized V9.2 slice is not a normalized global, reticulum and local roadmap; no independent relay witnessed.",
       "evidence": "Identical canonical blob 24378f0428fefe3dcdbe4caa546c7f11b8b4cc54, pinned merged main and actual local direct-library comparison."
     }
   ],
@@ -179,94 +179,126 @@
   },
   "convergence_trace": {
     "schema": "ikant-roadmap-convergence-trace/2",
-    "base_head": "1f64e2bec6dcbf90a3406f7b8c415559d9b34a3f",
-    "previous_packet": "0ae1c6b49fd7c19ee3d1ed8bcf78af5eabac220b",
+    "base_head": "cee66a52b923145575bc2cec6c9843ffdd154f25",
+    "previous_packet": "eda09c4975677eeada39571cd91e287caad81e93",
     "before_next": "ENGINEERING",
     "after_next": "ENGINEERING",
     "changes": [
       {
         "path": "contracts/documentation-reader-dod.json",
-        "before": "100644 blob 5b9b3d35d48273e26afd65790ca0b7bbbe9b6cc5",
-        "after": "100644 blob 12f3dbd23d9982bc58b367f89f80c08a22c148c7"
+        "before": "100644 blob 12f3dbd23d9982bc58b367f89f80c08a22c148c7",
+        "after": "100644 blob c52e9bb8aceebc803f590fa6b11ef4fb3d6ea18d"
       },
       {
         "path": "contracts/knowledge-triangle.json",
-        "before": "100644 blob df4f94d3c022fedc564ce3ab08261e6f556d3eec",
-        "after": "100644 blob cdd2113b6534ceb76dba916f40c3b8c48b7fe146"
+        "before": "100644 blob cdd2113b6534ceb76dba916f40c3b8c48b7fe146",
+        "after": "100644 blob 49cc51b39ccb7251cc0cbae76c87cbb086c3dfc5"
       },
       {
         "path": "contracts/repository-simplification-decisions.json",
-        "before": "100644 blob cb51b8cb6444b74ce34deaca2bf573e0452341f7",
-        "after": "100644 blob aa89c708f64e291607e76d57935a4892105a2203"
+        "before": "100644 blob aa89c708f64e291607e76d57935a4892105a2203",
+        "after": "100644 blob 1a8acf0d57f461d53b5d9cfcde4b03fd312865c3"
       },
       {
         "path": "docs/COGNITIVE_RESPONSIBILITIES.md",
-        "before": "100644 blob 5da01eae992ffc02ab3ba86a010e8f1b381772b0",
-        "after": "100644 blob dbf48cdbf8f72fefeb013db5bfb05ed4f62a4765"
+        "before": "100644 blob dbf48cdbf8f72fefeb013db5bfb05ed4f62a4765",
+        "after": "100644 blob 12a0c991cf170a9d8aadd24fe87c565de191679f"
+      },
+      {
+        "path": "project/INSTALL_SESSION_CHAT.md",
+        "before": "100644 blob e61f407838bdc2068d3f4f44e266b84be03ed6a7",
+        "after": "100644 blob 41d910da30b53b31428f3f4305447e78ae7ef169"
+      },
+      {
+        "path": "project/ONESHELL_PRESENTATION.md",
+        "before": "100644 blob 85f09d32344a54ebfd67f44d6435016112be3c69",
+        "after": "100644 blob 3a233194c756009e2d07bf03f5cee8eb1e0248b0"
+      },
+      {
+        "path": "project/PROMPT.md",
+        "before": "100644 blob 4753058f0fdfef8c6b26b0dfeab06bae758104b9",
+        "after": "100644 blob 0165a358fc7fb788361c3aeeaaac5742825016ab"
       },
       {
         "path": "scripts/adaptive-local-adoption.mjs",
-        "before": "100644 blob df2bc27cb3f3fad292e9c441d0260a4235b7156a",
-        "after": "100644 blob 45606c47a139d72edf6dc132fa221370da9e28ea"
+        "before": "100644 blob 45606c47a139d72edf6dc132fa221370da9e28ea",
+        "after": "100644 blob 180c0627041b70610d421ab184a7bb29d88e551d"
       },
       {
         "path": "scripts/adaptive-recurrent-learning.mjs",
-        "before": "100644 blob 7a0220b0fa419b091c900a8429558d674f11bce0",
-        "after": "100644 blob 3cf4b82df2517284e84c2de49c59d842fdeb011b"
+        "before": "100644 blob 3cf4b82df2517284e84c2de49c59d842fdeb011b",
+        "after": "100644 blob 3a7f4d2fa14bb1c01990957bdffb728a45e8bae6"
       },
       {
         "path": "src/cognitive-backlog.mjs",
-        "before": "100644 blob 8c7070f43f77f655ea776bdfa3b7eed9784104be",
-        "after": "100644 blob 11ae3173fcf2f989c959770f0276c252744be3ae"
+        "before": "100644 blob 11ae3173fcf2f989c959770f0276c252744be3ae",
+        "after": "100644 blob b89638b3778f65b1d334afbb754c6dda96a6c172"
       },
       {
         "path": "src/core.mjs",
-        "before": "100644 blob 1074901e53c9c995ee38f80b1e957638a0f9a2df",
-        "after": "100644 blob 1bc7365fe68315575228b9f0d4751036ecfabd21"
+        "before": "100644 blob 1bc7365fe68315575228b9f0d4751036ecfabd21",
+        "after": "100644 blob fe63c6e9642ba09f3db896a9374a3a09b4784884"
       },
       {
         "path": "test/adaptive-recurrent-learning.test.mjs",
-        "before": "100644 blob 4e0cd0fbc852f9da994bc468b8a29a4bde62eaac",
-        "after": "100644 blob a0871cd4242754512121bf95b8716e67653f1620"
+        "before": "100644 blob a0871cd4242754512121bf95b8716e67653f1620",
+        "after": "100644 blob 925f6f94ccf4acaa634267f0969142e85cff7119"
       },
       {
         "path": "test/minimum-attributed-witness.test.mjs",
-        "before": "100644 blob 3b55dfc06b27605b05ecd2cb0efed2f4f5fe80d0",
-        "after": "100644 blob c42210b7d87bfa8796cb63ca680f372eafa5f95e"
+        "before": "100644 blob c42210b7d87bfa8796cb63ca680f372eafa5f95e",
+        "after": "100644 blob 7374038bc301eac14fefafeffd9c0cd89e921910"
+      },
+      {
+        "path": "test/session-handoff.test.mjs",
+        "before": "100644 blob d08af911e3d933855d476ee2a48fd253f2cae373",
+        "after": "100644 blob c1550edd46eeb39c699494846948483d8b6e7724"
       }
     ],
     "decision": "KEEP",
-    "intent": "Absorb one V9 property in the existing bounded response owner: derive whether an unresolved criterion changes the winner before answering a strictly delimited two-option cost/time comparison. Preserve explicit provenance, all duties and original routes outside the grammar.",
-    "before_assessment": "Current main is merge of PR156; PR154/155 preserve R0 and default RCI_PRAGMATIC profile. V8 minimum attributed witness is active in its existing grammar. Main four workflows observed SUCCESS. Previous generic practical fallback asks for missing information without computing the discriminant.",
-    "after_assessment": "Local tested core and test blobs: 14/14 tests, including 243 actual complete turn comparisons (18 questions, 198 conditional choices, 27 equivalent cases), no additional authority, 243/243 shorter in UTF16, 243 to 0 injected fixture provider calls; six physical defects killed, redundant grammar strip survives and neutral control survives. Formal research campaign 80 million synthetic numeric episodes, not open-language evidence: 4.92% mean loss gain, central +7.02%, adverse tails -13.97%; open-domain V9 is NOT admitted. Dependent source pins and explicit checkpoint migration oracle updated, full native successor requalification pending.",
-    "next_action": "Qualify the exact successor on an authentic Git checkout using roadmap snapshot/inventory/prepare, census and all inherited native oracles. Retain E2 and independent K1.REVIEW. Do not admit V9 open-domain or relational hypotheses.",
-    "rollback": "Use existing RCI or LEGACY profile to restore previous response route, or revert this bounded source successor and generated records; explicit verified checkpoint migration alone may requalify prior credit. No live cognitive state touched.",
+    "intent": "Absorb one V9.2 property: assemble complete explicitly attributed reordered metric clauses, apply hard feasibility and intersect winner sets across admitted goal interpretations; select a discriminating question only when there is no common winner. Preserve exact V9 answer and all existing duties outside this narrow grammar. Clarify direct A in existing setup owners and bind extracted first/next-turn oracle.",
+    "before_assessment": "Current main merge of PR157 retains V8 and bounded V9 exact two-option grammar. A reordered or three-option model with explicit constraints is outside that grammar; broad pragmatic and philosophical recognition remains unqualified. Prior 80M and recursive tail falsifications retained.",
+    "after_assessment": "Local exact core/test blobs: 17/17 tests, 512 actual complete turns agree with independent finite-model oracle (23 questions, 284 choices, 75 ties, 130 no feasible), seven physical defects killed, neutral control survives. 256 authored outside-grammar stimuli, 512 actual paired turns, zero answer differences or invalid receipts. Formal central-only 100M changed record episodes; 364809566 interpreted assignments, 154683733 distinct winner classes per episode summed, 100310 independent sampled numerical oracle checks, no divergences; not language or independent human evidence. Dependent source epochs and setup docs updated, native handoff/migration/census/full CI pending. Initial native diagnostic 50044504387 failed at roadmap preparation/verify; exact log unavailable. Static inspection identifies incomplete coupled Host setup impact sets. All changed members of the native knownImpact dependency set are now listed, no checker modification; requalification required.",
+    "next_action": "Qualify exact successor on authentic Git checkout using roadmap snapshot/inventory/prepare, census, direct first and next extracted handoff, and all inherited native oracles. Retain E2 and independent K1.REVIEW. Do not admit V9 open-domain or relational hypotheses.",
+    "rollback": "Use existing RCI or LEGACY profile to restore previous response route, or revert this bounded source successor and generated records; explicit verified checkpoint migration alone may requalify prior credit. Refresh only changed installed setup owner bytes on authorized rollback. No live cognitive state touched.",
     "external": "BLOCKED_EXTERNAL",
     "attestation": "HOST_REPORTED_NOT_INDEPENDENTLY_ATTESTED",
     "falsifiers": [
       {
-        "hypothesis": "Every decision request benefits from a clarifying question.",
-        "counterexample": "In 243 paired finite actual turn cases a dominant or equivalent option or explicit priority can settle the stated model; only 18 unresolved crossing rankings need a discriminating question.",
-        "oracle": "test/minimum-attributed-witness.test.mjs; independent finite corner preference oracle",
+        "hypothesis": "One first reading of a practical stimulus is always enough to settle its conclusion.",
+        "counterexample": "In 100M central synthetic record mutations, 43028264 have no robust shared choice under all admissible worlds; collapsing goal set yields 21875676 unsafe admissions under formal oracle.",
+        "oracle": "V9.2 isolated C++ paired campaign; 100310 independent sampled materialized-world oracles",
         "status": "REFUTED"
       },
       {
-        "hypothesis": "The new bounded response can preserve licensed attribution, scope, rollback and receipt without invoking an optional provider.",
-        "counterexample": "Quoted, redirected, sensitive, invalid units, conflict, memory choice, ablation and previous profiles must retain old route; reverse ranking, forced/absent question and ignored priority mutants fail.",
-        "oracle": "14 local direct-library tests and 6 physical killed mutants; a redundant grammar strip and neutral control survive",
+        "hypothesis": "The new bounded response can preserve scope, all admissible criteria, feasibility, input and receipt.",
+        "counterexample": "Loss of caps, first-only criterion, union instead of intersection, duplicates, reversed ranking, incomplete records and omitted objection are seven physical mutations rejected by assertions; neutral survives.",
+        "oracle": "test/minimum-attributed-witness.test.mjs; 512 finite real turns and 17 tests",
         "status": "PASS_SCOPED"
       },
       {
-        "hypothesis": "Open-domain active acquisition is unconditionally beneficial.",
-        "counterexample": "80M formal numeric cases; deliberately deceptive tails raise mean task loss by 13.97% versus no-question control. No language compiler or empirical calibration.",
-        "oracle": "V9 refinement isolated C++ paired campaign; 8 defined strata of 10M each",
+        "hypothesis": "The bounded parser already understands open philosophical provocations and relational nuance.",
+        "counterexample": "256 outside-grammar authored stimuli preserve exact old answers; zero DIALECTICIAN on indirect challenges; no broad language admission.",
+        "oracle": "Isolated paired actual turn probe",
         "status": "REFUTED"
+      },
+      {
+        "hypothesis": "A first direct core question can be delivered through qualified post-merge handoff without synthetic Host completion, and next user turn can settle the restated model.",
+        "counterexample": "Actual extracted locked ZIP must yield provider_invoked=false, exact request/answer hashes and slots, two matched diary dispositions and no synthetic completion; preserve first real relay and denial oracles.",
+        "oracle": "test/session-handoff.test.mjs; K2H SETUP actual extracted first authorized relay",
+        "status": "NOT_RUN"
       },
       {
         "hypothesis": "The exact successor retains actual checkpoint migration and recipient delivery.",
         "counterexample": "Reopen authentic predecessor, require explicit migration, deny forged checkpoint, requalify old credit and preserve prior veto and state; verify exact recipient source.",
         "oracle": "test/adaptive-recurrent-learning.test.mjs; test/product-delivery.test.mjs; exact-head native CI",
         "status": "NOT_RUN"
+      },
+      {
+        "hypothesis": "Updating the directly affected setup owner is sufficient without listing the coupled Host dependency paths.",
+        "counterexample": "Native knownImpact includes all HOST_OWNERS and package boundary for PROMPT, ONESHELL, INSTALL_GUIDE and DIARY; original trace listed only one owner and core. Initial diagnostic failed roadmap; exact native failure detail unavailable.",
+        "oracle": "scripts/roadmap-alignment.mjs verifyEnterpriseTrace; run 50044504387",
+        "status": "REFUTED"
       }
     ],
     "enterprise": {
@@ -274,21 +306,24 @@
       "destination": "TECHNICAL_ENTERPRISE_CANDIDATE_NOT_RELEASE",
       "selected_obligation": "E4",
       "next_obligation": "E2:H2-H6",
-      "alternative": "Keep generic practical response unchanged or absorb bounded conditional criterion computation in the existing answer owner; full V9 interaction and open language would widen unqualified risk and are deferred.",
-      "risk": "New provider-free answer only in exact grammar under current qualified profile; preserve evidence duties and attribution. Consumer source coordinates require native validation. No empirical human response model.",
-      "survivors": "Open-domain interpretation, recursive question continuation without explicit context, social calibration, concealed channel deception, token accounting and external acceptance remain open; E2:H2-H6, F05/F06 and K1.REVIEW unchanged.",
+      "alternative": "Keep V9 narrow grammar unchanged or absorb bounded interpretation and feasibility in the existing response owner. Full open language/relational V9 would widen unqualified risk and is deferred.",
+      "risk": "New provider-free answer only in fully consumed grammar under current qualified profile; preserve evidence duties and attribution. Setup refresh and source coordinates require native validation; no automatic migration or grant.",
+      "survivors": "Open-domain compiler, recursive context without restatement, empirical calibration, concealed channel deception, relational style, token accounting and external acceptance remain open; E2:H2-H6, F05/F06 and K1.REVIEW unchanged.",
       "stop_or_replan_reason": "Keep engineering route. Stop promotion on native regression, uncertain source, or no new progress; no product acceptance or new authority.",
       "stalled": false,
-      "blocker": "Local subset is not an authentic full checkout; native snapshot/prepare, census and exact-head consumer tests require repository runner.",
+      "blocker": "Local subset is not an authentic full checkout; native snapshot/prepare, census, actual ZIP and exact-head consumer tests require repository runner.",
       "affected_acceptance": "OPEN",
       "impacts": {
         "BOOTSTRAP": {
           "decision": "UNKNOWN",
-          "reason": "Changed delivered core or coupled owner requires native consumer requalification; no claim of external delivery.",
-          "consumer_evidence": "Exact candidate core and test blob readback, local direct-library 14/14 tests, 243 model comparisons; main PR154/155/156 and four exact-main workflows observed success. Successor native evidence pending.",
+          "reason": "Changed delivered core/setup requires native exact recipient requalification; no claim of external delivery.",
+          "consumer_evidence": "Exact candidate core and test blob readback; local 17/17 tests including 512 finite comparison turns and seven physical semantic lesions killed, neutral preserved. Native successor and extracted handoff qualification pending.",
           "changed_paths": [
             "contracts/documentation-reader-dod.json",
             "docs/COGNITIVE_RESPONSIBILITIES.md",
+            "project/INSTALL_SESSION_CHAT.md",
+            "project/ONESHELL_PRESENTATION.md",
+            "project/PROMPT.md",
             "src/cognitive-backlog.mjs",
             "src/core.mjs"
           ],
@@ -299,11 +334,14 @@
         },
         "HANDOFF": {
           "decision": "UNKNOWN",
-          "reason": "Changed delivered core or coupled owner requires native consumer requalification; no claim of external delivery.",
-          "consumer_evidence": "Exact candidate core and test blob readback, local direct-library 14/14 tests, 243 model comparisons; main PR154/155/156 and four exact-main workflows observed success. Successor native evidence pending.",
+          "reason": "Changed delivered core/setup requires native exact recipient requalification; no claim of external delivery.",
+          "consumer_evidence": "Exact candidate core and test blob readback; local 17/17 tests including 512 finite comparison turns and seven physical semantic lesions killed, neutral preserved. Native successor and extracted handoff qualification pending.",
           "changed_paths": [
             "contracts/documentation-reader-dod.json",
             "docs/COGNITIVE_RESPONSIBILITIES.md",
+            "project/INSTALL_SESSION_CHAT.md",
+            "project/ONESHELL_PRESENTATION.md",
+            "project/PROMPT.md",
             "src/cognitive-backlog.mjs",
             "src/core.mjs"
           ],
@@ -314,10 +352,13 @@
           ]
         },
         "PROMPT": {
-          "decision": "UNKNOWN",
-          "reason": "Changed delivered core or coupled owner requires native consumer requalification; no claim of external delivery.",
-          "consumer_evidence": "Exact candidate core and test blob readback, local direct-library 14/14 tests, 243 model comparisons; main PR154/155/156 and four exact-main workflows observed success. Successor native evidence pending.",
+          "decision": "UPDATED",
+          "reason": "Clarify direct question/conclusion as exact A, challenge-only completion, post-merge exact setup refresh; no new authority or layout owner.",
+          "consumer_evidence": "Exact candidate core and test blob readback; local 17/17 tests including 512 finite comparison turns and seven physical semantic lesions killed, neutral preserved. Native successor and extracted handoff qualification pending.",
           "changed_paths": [
+            "project/INSTALL_SESSION_CHAT.md",
+            "project/ONESHELL_PRESENTATION.md",
+            "project/PROMPT.md",
             "src/cognitive-backlog.mjs",
             "src/core.mjs"
           ],
@@ -327,23 +368,30 @@
           ]
         },
         "ONESHELL": {
-          "decision": "UNKNOWN",
-          "reason": "Changed delivered core or coupled owner requires native consumer requalification; no claim of external delivery.",
-          "consumer_evidence": "Exact candidate core and test blob readback, local direct-library 14/14 tests, 243 model comparisons; main PR154/155/156 and four exact-main workflows observed success. Successor native evidence pending.",
+          "decision": "UPDATED",
+          "reason": "Clarify direct question/conclusion as exact A, challenge-only completion, post-merge exact setup refresh; no new authority or layout owner.",
+          "consumer_evidence": "Exact candidate core and test blob readback; local 17/17 tests including 512 finite comparison turns and seven physical semantic lesions killed, neutral preserved. Native successor and extracted handoff qualification pending.",
           "changed_paths": [
+            "project/INSTALL_SESSION_CHAT.md",
+            "project/ONESHELL_PRESENTATION.md",
+            "project/PROMPT.md",
             "src/cognitive-backlog.mjs",
             "src/core.mjs"
           ],
           "oracles": [
             "test/oneshell-presentation-owner.test.mjs",
-            "test/oneshell-r0-project-source.test.mjs"
+            "test/oneshell-r0-project-source.test.mjs",
+            "test/session-handoff.test.mjs"
           ]
         },
         "INSTALL_GUIDE": {
-          "decision": "UNKNOWN",
-          "reason": "Changed delivered core or coupled owner requires native consumer requalification; no claim of external delivery.",
-          "consumer_evidence": "Exact candidate core and test blob readback, local direct-library 14/14 tests, 243 model comparisons; main PR154/155/156 and four exact-main workflows observed success. Successor native evidence pending.",
+          "decision": "UPDATED",
+          "reason": "Clarify direct question/conclusion as exact A, challenge-only completion, post-merge exact setup refresh; no new authority or layout owner.",
+          "consumer_evidence": "Exact candidate core and test blob readback; local 17/17 tests including 512 finite comparison turns and seven physical semantic lesions killed, neutral preserved. Native successor and extracted handoff qualification pending.",
           "changed_paths": [
+            "project/INSTALL_SESSION_CHAT.md",
+            "project/ONESHELL_PRESENTATION.md",
+            "project/PROMPT.md",
             "src/cognitive-backlog.mjs",
             "src/core.mjs"
           ],
@@ -354,9 +402,12 @@
         },
         "DIARY": {
           "decision": "UPDATED",
-          "reason": "Existing read-only source-coordinate pin updated to the exact core successor; no diary authority or content change. Native consumer requalification pending.",
-          "consumer_evidence": "Exact candidate core and test blob readback, local direct-library 14/14 tests, 243 model comparisons; main PR154/155/156 and four exact-main workflows observed success. Successor native evidence pending.",
+          "reason": "Existing read-only source-coordinate pin updated to exact core successor; no diary authority/content change. Native consumer requalification pending.",
+          "consumer_evidence": "Exact candidate core and test blob readback; local 17/17 tests including 512 finite comparison turns and seven physical semantic lesions killed, neutral preserved. Native successor and extracted handoff qualification pending.",
           "changed_paths": [
+            "project/INSTALL_SESSION_CHAT.md",
+            "project/ONESHELL_PRESENTATION.md",
+            "project/PROMPT.md",
             "src/cognitive-backlog.mjs",
             "src/core.mjs"
           ],

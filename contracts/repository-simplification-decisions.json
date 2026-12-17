@@ -4326,6 +4326,158 @@
           }
         }
       ]
+    },
+    {
+      "schema": "ikant-source-successor/1",
+      "source_base_sha": "cee66a52b923145575bc2cec6c9843ffdd154f25",
+      "source_base_tree": "0883482b27a98f6ca9b0e582918f5340d5ce3550",
+      "authority": 0,
+      "external_release": "BLOCKED_EXTERNAL",
+      "files": [
+        {
+          "path": "contracts/documentation-reader-dod.json",
+          "before": {
+            "mode": "100644",
+            "sha": "12f3dbd23d9982bc58b367f89f80c08a22c148c7"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "c52e9bb8aceebc803f590fa6b11ef4fb3d6ea18d"
+          }
+        },
+        {
+          "path": "contracts/knowledge-triangle.json",
+          "before": {
+            "mode": "100644",
+            "sha": "cdd2113b6534ceb76dba916f40c3b8c48b7fe146"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "49cc51b39ccb7251cc0cbae76c87cbb086c3dfc5"
+          }
+        },
+        {
+          "path": "docs/COGNITIVE_RESPONSIBILITIES.md",
+          "before": {
+            "mode": "100644",
+            "sha": "dbf48cdbf8f72fefeb013db5bfb05ed4f62a4765"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "12a0c991cf170a9d8aadd24fe87c565de191679f"
+          }
+        },
+        {
+          "path": "project/INSTALL_SESSION_CHAT.md",
+          "before": {
+            "mode": "100644",
+            "sha": "e61f407838bdc2068d3f4f44e266b84be03ed6a7"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "41d910da30b53b31428f3f4305447e78ae7ef169"
+          }
+        },
+        {
+          "path": "project/ONESHELL_PRESENTATION.md",
+          "before": {
+            "mode": "100644",
+            "sha": "85f09d32344a54ebfd67f44d6435016112be3c69"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "3a233194c756009e2d07bf03f5cee8eb1e0248b0"
+          }
+        },
+        {
+          "path": "project/PROMPT.md",
+          "before": {
+            "mode": "100644",
+            "sha": "4753058f0fdfef8c6b26b0dfeab06bae758104b9"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "0165a358fc7fb788361c3aeeaaac5742825016ab"
+          }
+        },
+        {
+          "path": "scripts/adaptive-local-adoption.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "45606c47a139d72edf6dc132fa221370da9e28ea"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "180c0627041b70610d421ab184a7bb29d88e551d"
+          }
+        },
+        {
+          "path": "scripts/adaptive-recurrent-learning.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "3cf4b82df2517284e84c2de49c59d842fdeb011b"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "3a7f4d2fa14bb1c01990957bdffb728a45e8bae6"
+          }
+        },
+        {
+          "path": "src/cognitive-backlog.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "11ae3173fcf2f989c959770f0276c252744be3ae"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "b89638b3778f65b1d334afbb754c6dda96a6c172"
+          }
+        },
+        {
+          "path": "src/core.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "1bc7365fe68315575228b9f0d4751036ecfabd21"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "fe63c6e9642ba09f3db896a9374a3a09b4784884"
+          }
+        },
+        {
+          "path": "test/adaptive-recurrent-learning.test.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "a0871cd4242754512121bf95b8716e67653f1620"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "925f6f94ccf4acaa634267f0969142e85cff7119"
+          }
+        },
+        {
+          "path": "test/minimum-attributed-witness.test.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "c42210b7d87bfa8796cb63ca680f372eafa5f95e"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "7374038bc301eac14fefafeffd9c0cd89e921910"
+          }
+        },
+        {
+          "path": "test/session-handoff.test.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "d08af911e3d933855d476ee2a48fd253f2cae373"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "c1550edd46eeb39c699494846948483d8b6e7724"
+          }
+        }
+      ]
     }
   ]
 }
