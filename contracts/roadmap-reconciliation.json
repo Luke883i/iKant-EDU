@@ -4,11 +4,11 @@
   "benchmark_blob": "24378f0428fefe3dcdbe4caa546c7f11b8b4cc54",
   "candidate_blob": "24378f0428fefe3dcdbe4caa546c7f11b8b4cc54",
   "source_status": "SESSION_PROPOSAL_REPORTED",
-  "origin": "Operator requested AOSP Field R2 from R1 and a 20-page observed conversation export; source and field evidence separated.",
+  "origin": "Actual operator follow-up: retain Field R3 and add distinct compact iKant and neutral Host avatar in the existing OneShell experience.",
   "authority": "PROPOSAL_ONLY_NO_APPROVAL",
   "relay": "REQUIRED_NOT_ATTESTED",
-  "selected": "E2:H1-H6: refine field presentation and relay recovery; retain ENGINEERING.",
-  "next_action": "Run exact candidate native checks; independently capture original carrier correlation and actual Host frame, then review one bounded PR.",
+  "selected": "E2:H1-H6: Field R3 with dual visual attribution; retain ENGINEERING.",
+  "next_action": "Finish exact candidate consumer qualification and independent Host witness; publish only with operator authorization and permission for asset distribution.",
   "session": {
     "global": [
       {
@@ -33,6 +33,16 @@
         "id": "FIELD_EXTERNAL",
         "status": "BLOCKED_EXTERNAL",
         "oracle": "Installed Host screenshot, actual source/asset/renderer reachability, original minimized carrier event records, independent reader and accessibility checks"
+      },
+      {
+        "id": "AVATAR_SOURCE",
+        "status": "OPEN",
+        "oracle": "Canonical PNG and neutral terminal glyph; exact A/B attribution, accessible fallback and no new slot"
+      },
+      {
+        "id": "AVATAR_EXTERNAL",
+        "status": "BLOCKED_EXTERNAL",
+        "oracle": "Witness compact native avatars beside real A and Host B, or readable fallback, in installed Host"
       }
     ],
     "local": [
@@ -42,6 +52,13 @@
         "status": "PROPOSED",
         "owner": "Existing PROMPT, OneShell, guide, native tests and generated bindings",
         "rollback": "Discard isolated candidate or reverse exact delta; no live turn replay"
+      },
+      {
+        "id": "DUAL_AVATAR",
+        "title": "Distinct iKant portrait and neutral Host avatar within existing OneShell roles",
+        "status": "PROPOSED",
+        "owner": "Existing OneShell presentation owner and its tests",
+        "rollback": "Revert avatar delta; preserve admitted A and live pin"
       }
     ]
   },
@@ -77,6 +94,14 @@
       },
       {
         "id": "REPO_ONLY:RETICULUM:AUDIT4",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:RETICULUM:AVATAR_EXTERNAL",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:RETICULUM:AVATAR_SOURCE",
         "fields": []
       },
       {
@@ -121,6 +146,10 @@
       },
       {
         "id": "REPO_ONLY:RETICULUM:TYPED_AND",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:LOCAL:DUAL_AVATAR",
         "fields": []
       },
       {
@@ -174,6 +203,14 @@
         "fields": []
       },
       {
+        "id": "SESSION_ONLY:RETICULUM:AVATAR_EXTERNAL",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:RETICULUM:AVATAR_SOURCE",
+        "fields": []
+      },
+      {
         "id": "REPO_ONLY:RETICULUM:CONVERGENCE_DETAIL",
         "fields": []
       },
@@ -218,6 +255,10 @@
         "fields": []
       },
       {
+        "id": "SESSION_ONLY:LOCAL:DUAL_AVATAR",
+        "fields": []
+      },
+      {
         "id": "REPO_ONLY:LOCAL:ENGINEERING",
         "fields": []
       },
@@ -240,140 +281,158 @@
     {
       "id": "REPO_ONLY:GLOBAL:K0",
       "action": "KEEP_GAP",
-      "reason": "Field R2 addresses one bounded Host slice; the actual canonical roadmap remains unchanged and independent obligations are open.",
-      "evidence": "Native prepare report on exact main and actual scoped session proposal; no claimed resolution."
+      "reason": "The bounded Field R3 and avatar slice does not close independent or canonical roadmap obligations.",
+      "evidence": "Exact native prepare report and scoped user proposal; no claimed resolution."
     },
     {
       "id": "REPO_ONLY:GLOBAL:K1",
       "action": "KEEP_GAP",
-      "reason": "Field R2 addresses one bounded Host slice; the actual canonical roadmap remains unchanged and independent obligations are open.",
-      "evidence": "Native prepare report on exact main and actual scoped session proposal; no claimed resolution."
+      "reason": "The bounded Field R3 and avatar slice does not close independent or canonical roadmap obligations.",
+      "evidence": "Exact native prepare report and scoped user proposal; no claimed resolution."
     },
     {
       "id": "REPO_ONLY:GLOBAL:K2",
       "action": "KEEP_GAP",
-      "reason": "Field R2 addresses one bounded Host slice; the actual canonical roadmap remains unchanged and independent obligations are open.",
-      "evidence": "Native prepare report on exact main and actual scoped session proposal; no claimed resolution."
+      "reason": "The bounded Field R3 and avatar slice does not close independent or canonical roadmap obligations.",
+      "evidence": "Exact native prepare report and scoped user proposal; no claimed resolution."
     },
     {
       "id": "REPO_ONLY:GLOBAL:K3",
       "action": "KEEP_GAP",
-      "reason": "Field R2 addresses one bounded Host slice; the actual canonical roadmap remains unchanged and independent obligations are open.",
-      "evidence": "Native prepare report on exact main and actual scoped session proposal; no claimed resolution."
+      "reason": "The bounded Field R3 and avatar slice does not close independent or canonical roadmap obligations.",
+      "evidence": "Exact native prepare report and scoped user proposal; no claimed resolution."
     },
     {
       "id": "REPO_ONLY:GLOBAL:K4",
       "action": "KEEP_GAP",
-      "reason": "Field R2 addresses one bounded Host slice; the actual canonical roadmap remains unchanged and independent obligations are open.",
-      "evidence": "Native prepare report on exact main and actual scoped session proposal; no claimed resolution."
+      "reason": "The bounded Field R3 and avatar slice does not close independent or canonical roadmap obligations.",
+      "evidence": "Exact native prepare report and scoped user proposal; no claimed resolution."
     },
     {
       "id": "REPO_ONLY:GLOBAL:K5",
       "action": "KEEP_GAP",
-      "reason": "Field R2 addresses one bounded Host slice; the actual canonical roadmap remains unchanged and independent obligations are open.",
-      "evidence": "Native prepare report on exact main and actual scoped session proposal; no claimed resolution."
+      "reason": "The bounded Field R3 and avatar slice does not close independent or canonical roadmap obligations.",
+      "evidence": "Exact native prepare report and scoped user proposal; no claimed resolution."
     },
     {
       "id": "REPO_ONLY:LOCAL:ENGINEERING",
       "action": "KEEP_GAP",
-      "reason": "Field R2 addresses one bounded Host slice; the actual canonical roadmap remains unchanged and independent obligations are open.",
-      "evidence": "Native prepare report on exact main and actual scoped session proposal; no claimed resolution."
+      "reason": "The bounded Field R3 and avatar slice does not close independent or canonical roadmap obligations.",
+      "evidence": "Exact native prepare report and scoped user proposal; no claimed resolution."
     },
     {
       "id": "REPO_ONLY:LOCAL:OPERATE",
       "action": "KEEP_GAP",
-      "reason": "Field R2 addresses one bounded Host slice; the actual canonical roadmap remains unchanged and independent obligations are open.",
-      "evidence": "Native prepare report on exact main and actual scoped session proposal; no claimed resolution."
+      "reason": "The bounded Field R3 and avatar slice does not close independent or canonical roadmap obligations.",
+      "evidence": "Exact native prepare report and scoped user proposal; no claimed resolution."
     },
     {
       "id": "REPO_ONLY:LOCAL:VERIFY",
       "action": "KEEP_GAP",
-      "reason": "Field R2 addresses one bounded Host slice; the actual canonical roadmap remains unchanged and independent obligations are open.",
-      "evidence": "Native prepare report on exact main and actual scoped session proposal; no claimed resolution."
+      "reason": "The bounded Field R3 and avatar slice does not close independent or canonical roadmap obligations.",
+      "evidence": "Exact native prepare report and scoped user proposal; no claimed resolution."
     },
     {
       "id": "REPO_ONLY:RETICULUM:AUDIT4",
       "action": "KEEP_GAP",
-      "reason": "Field R2 addresses one bounded Host slice; the actual canonical roadmap remains unchanged and independent obligations are open.",
-      "evidence": "Native prepare report on exact main and actual scoped session proposal; no claimed resolution."
+      "reason": "The bounded Field R3 and avatar slice does not close independent or canonical roadmap obligations.",
+      "evidence": "Exact native prepare report and scoped user proposal; no claimed resolution."
     },
     {
       "id": "REPO_ONLY:RETICULUM:CONVERGENCE_DETAIL",
       "action": "KEEP_GAP",
-      "reason": "Field R2 addresses one bounded Host slice; the actual canonical roadmap remains unchanged and independent obligations are open.",
-      "evidence": "Native prepare report on exact main and actual scoped session proposal; no claimed resolution."
+      "reason": "The bounded Field R3 and avatar slice does not close independent or canonical roadmap obligations.",
+      "evidence": "Exact native prepare report and scoped user proposal; no claimed resolution."
     },
     {
       "id": "REPO_ONLY:RETICULUM:EC_SCOPED_EXIT",
       "action": "KEEP_GAP",
-      "reason": "Field R2 addresses one bounded Host slice; the actual canonical roadmap remains unchanged and independent obligations are open.",
-      "evidence": "Native prepare report on exact main and actual scoped session proposal; no claimed resolution."
+      "reason": "The bounded Field R3 and avatar slice does not close independent or canonical roadmap obligations.",
+      "evidence": "Exact native prepare report and scoped user proposal; no claimed resolution."
     },
     {
       "id": "REPO_ONLY:RETICULUM:GLOBAL_STOP",
       "action": "KEEP_GAP",
-      "reason": "Field R2 addresses one bounded Host slice; the actual canonical roadmap remains unchanged and independent obligations are open.",
-      "evidence": "Native prepare report on exact main and actual scoped session proposal; no claimed resolution."
+      "reason": "The bounded Field R3 and avatar slice does not close independent or canonical roadmap obligations.",
+      "evidence": "Exact native prepare report and scoped user proposal; no claimed resolution."
     },
     {
       "id": "REPO_ONLY:RETICULUM:HISTORICAL_F_PHASES",
       "action": "KEEP_GAP",
-      "reason": "Field R2 addresses one bounded Host slice; the actual canonical roadmap remains unchanged and independent obligations are open.",
-      "evidence": "Native prepare report on exact main and actual scoped session proposal; no claimed resolution."
+      "reason": "The bounded Field R3 and avatar slice does not close independent or canonical roadmap obligations.",
+      "evidence": "Exact native prepare report and scoped user proposal; no claimed resolution."
     },
     {
       "id": "REPO_ONLY:RETICULUM:LOCAL_DEFERRED",
       "action": "KEEP_GAP",
-      "reason": "Field R2 addresses one bounded Host slice; the actual canonical roadmap remains unchanged and independent obligations are open.",
-      "evidence": "Native prepare report on exact main and actual scoped session proposal; no claimed resolution."
+      "reason": "The bounded Field R3 and avatar slice does not close independent or canonical roadmap obligations.",
+      "evidence": "Exact native prepare report and scoped user proposal; no claimed resolution."
     },
     {
       "id": "REPO_ONLY:RETICULUM:OPERATIONAL_ENTRY",
       "action": "KEEP_GAP",
-      "reason": "Field R2 addresses one bounded Host slice; the actual canonical roadmap remains unchanged and independent obligations are open.",
-      "evidence": "Native prepare report on exact main and actual scoped session proposal; no claimed resolution."
+      "reason": "The bounded Field R3 and avatar slice does not close independent or canonical roadmap obligations.",
+      "evidence": "Exact native prepare report and scoped user proposal; no claimed resolution."
     },
     {
       "id": "REPO_ONLY:RETICULUM:SOURCE_ORACLES",
       "action": "KEEP_GAP",
-      "reason": "Field R2 addresses one bounded Host slice; the actual canonical roadmap remains unchanged and independent obligations are open.",
-      "evidence": "Native prepare report on exact main and actual scoped session proposal; no claimed resolution."
+      "reason": "The bounded Field R3 and avatar slice does not close independent or canonical roadmap obligations.",
+      "evidence": "Exact native prepare report and scoped user proposal; no claimed resolution."
     },
     {
       "id": "REPO_ONLY:RETICULUM:TYPED_AND",
       "action": "KEEP_GAP",
-      "reason": "Field R2 addresses one bounded Host slice; the actual canonical roadmap remains unchanged and independent obligations are open.",
-      "evidence": "Native prepare report on exact main and actual scoped session proposal; no claimed resolution."
+      "reason": "The bounded Field R3 and avatar slice does not close independent or canonical roadmap obligations.",
+      "evidence": "Exact native prepare report and scoped user proposal; no claimed resolution."
     },
     {
       "id": "SESSION_ONLY:GLOBAL:AOSP_FIELD_DODA",
       "action": "KEEP_GAP",
-      "reason": "Field R2 addresses one bounded Host slice; the actual canonical roadmap remains unchanged and independent obligations are open.",
-      "evidence": "Native prepare report on exact main and actual scoped session proposal; no claimed resolution."
+      "reason": "The bounded Field R3 and avatar slice does not close independent or canonical roadmap obligations.",
+      "evidence": "Exact native prepare report and scoped user proposal; no claimed resolution."
+    },
+    {
+      "id": "SESSION_ONLY:LOCAL:DUAL_AVATAR",
+      "action": "KEEP_GAP",
+      "reason": "The bounded Field R3 and avatar slice does not close independent or canonical roadmap obligations.",
+      "evidence": "Exact native prepare report and scoped user proposal; no claimed resolution."
     },
     {
       "id": "SESSION_ONLY:LOCAL:FIELD_R2",
       "action": "KEEP_GAP",
-      "reason": "Field R2 addresses one bounded Host slice; the actual canonical roadmap remains unchanged and independent obligations are open.",
-      "evidence": "Native prepare report on exact main and actual scoped session proposal; no claimed resolution."
+      "reason": "The bounded Field R3 and avatar slice does not close independent or canonical roadmap obligations.",
+      "evidence": "Exact native prepare report and scoped user proposal; no claimed resolution."
+    },
+    {
+      "id": "SESSION_ONLY:RETICULUM:AVATAR_EXTERNAL",
+      "action": "KEEP_GAP",
+      "reason": "The bounded Field R3 and avatar slice does not close independent or canonical roadmap obligations.",
+      "evidence": "Exact native prepare report and scoped user proposal; no claimed resolution."
+    },
+    {
+      "id": "SESSION_ONLY:RETICULUM:AVATAR_SOURCE",
+      "action": "KEEP_GAP",
+      "reason": "The bounded Field R3 and avatar slice does not close independent or canonical roadmap obligations.",
+      "evidence": "Exact native prepare report and scoped user proposal; no claimed resolution."
     },
     {
       "id": "SESSION_ONLY:RETICULUM:FIELD_EXTERNAL",
       "action": "KEEP_GAP",
-      "reason": "Field R2 addresses one bounded Host slice; the actual canonical roadmap remains unchanged and independent obligations are open.",
-      "evidence": "Native prepare report on exact main and actual scoped session proposal; no claimed resolution."
+      "reason": "The bounded Field R3 and avatar slice does not close independent or canonical roadmap obligations.",
+      "evidence": "Exact native prepare report and scoped user proposal; no claimed resolution."
     },
     {
       "id": "SESSION_ONLY:RETICULUM:FIELD_NATIVE",
       "action": "KEEP_GAP",
-      "reason": "Field R2 addresses one bounded Host slice; the actual canonical roadmap remains unchanged and independent obligations are open.",
-      "evidence": "Native prepare report on exact main and actual scoped session proposal; no claimed resolution."
+      "reason": "The bounded Field R3 and avatar slice does not close independent or canonical roadmap obligations.",
+      "evidence": "Exact native prepare report and scoped user proposal; no claimed resolution."
     },
     {
       "id": "SESSION_ONLY:RETICULUM:FIELD_SOURCE",
       "action": "KEEP_GAP",
-      "reason": "Field R2 addresses one bounded Host slice; the actual canonical roadmap remains unchanged and independent obligations are open.",
-      "evidence": "Native prepare report on exact main and actual scoped session proposal; no claimed resolution."
+      "reason": "The bounded Field R3 and avatar slice does not close independent or canonical roadmap obligations.",
+      "evidence": "Exact native prepare report and scoped user proposal; no claimed resolution."
     }
   ],
   "source_decisions": [],
@@ -526,14 +585,19 @@
     "previous_packet": "56f84084d28e8b103683fe5bd2315a5435bf7b97",
     "changes": [
       {
+        "path": "assets/branding/ikant-voice-avatar.png",
+        "before": null,
+        "after": "100644 blob bc621e3300ead2a16f1ec11cebb4ccf2fa44d507"
+      },
+      {
         "path": "contracts/documentation-reader-dod.json",
         "before": "100644 blob a23dd8bb6512f295760dda23249e9c6a981377fe",
-        "after": "100644 blob 8fe470524de3265fd6a978d609e4ad0036e8e3ba"
+        "after": "100644 blob 8060fe0a0718ad9a5be4da6fbbc8ab4e5521be9f"
       },
       {
         "path": "contracts/repository-simplification-decisions.json",
         "before": "100644 blob dc660f9f8eb27e26b93c2cf496ba559044a941a2",
-        "after": "100644 blob d9ca5f0378936ebfcf3cad1fe57c62a54dbc086b"
+        "after": "100644 blob eab992a5f6928029b293d24e9e290568db9f9288"
       },
       {
         "path": "project/INSTALL_SESSION_CHAT.md",
@@ -543,7 +607,7 @@
       {
         "path": "project/ONESHELL_PRESENTATION.md",
         "before": "100644 blob 98d4e34e4a70c01715cf1f9d61f9d45d90464a39",
-        "after": "100644 blob 8363cb206278a009703878e508ebf44fa5ee1d33"
+        "after": "100644 blob 1218e15bce5205991235bf452fb057bd326b285a"
       },
       {
         "path": "project/PROMPT.md",
@@ -553,7 +617,7 @@
       {
         "path": "test/oneshell-presentation-owner.test.mjs",
         "before": "100644 blob a6ee98d8a54b872406aba60553a47135e78d61cc",
-        "after": "100644 blob ef1d62ad60829bdba60ce55cf3813da59dbee313"
+        "after": "100644 blob 8704bca5310a532b2a56d95954dfd6a5b12e7b73"
       },
       {
         "path": "test/session-host-language.test.mjs",
@@ -564,10 +628,10 @@
     "before_next": "ENGINEERING",
     "after_next": "ENGINEERING",
     "decision": "REPLAN",
-    "intent": "Refine existing OneShell typography and asset recovery, preserve strict relay admission and diagnose field mismatch without a new runtime or owner.",
+    "intent": "Retain Field R3 and add distinct compact iKant and Host avatars within existing OneShell roles, without changing admitted A or handoff ABI.",
     "before_assessment": "The supplied field PDF reports missing logo and Atlas, discovery delay, then a mismatch, timeout and indeterminate ledger; exact carrier records are unavailable.",
-    "after_assessment": "Prior full suite: 1646/1649 pass, three first-event lexical regressions. Subsequent focused runs exposed both exact six regions and no seventh semantic slot requirements. Final compression restores all three guarantees and no substitute answer, without changing inherited oracles. Exact candidate requalification and external field witness remain required.",
-    "next_action": "Run exact candidate native checks; independently capture original carrier correlation and actual Host frame, then review one bounded PR.",
+    "after_assessment": "Field R3 published on PR162 and all 21 remote workflows passed on the prior HEAD. Dual avatar adds a pinned optional iKant portrait and neutral native Host terminal glyph in existing owner, 13/13 owner tests and 22 source/asset lesions. Extended consumer campaign reached the command timeout; exact candidate CI and real Host rendering remain unqualified.",
+    "next_action": "Finish exact candidate consumer qualification and independent Host witness; publish only with operator authorization and permission for asset distribution.",
     "rollback": "Reverse exact source and generated binding delta or discard local branch; do not modify any existing cognitive session or retry an uncertain request.",
     "external": "BLOCKED_EXTERNAL",
     "attestation": "HOST_REPORTED_NOT_INDEPENDENTLY_ATTESTED",
@@ -607,6 +671,12 @@
         "counterexample": "62/64 focused tests on eaf801e; exact six regions wording still required.",
         "oracle": "Restore both exact cardinality expressions; contract source tests pass before rebinding.",
         "status": "REFUTED"
+      },
+      {
+        "hypothesis": "Dual avatar metadata preserves separation and exact admitted A while allowing accessible fallback.",
+        "counterexample": "Mutate portrait bytes or clauses permitting incorrect attribution, tile substitution, hidden label or re-dispatch.",
+        "oracle": "test/oneshell-presentation-owner.test.mjs; 22 physical source and asset lesions, 13/13 owner tests.",
+        "status": "PASS_SCOPED"
       }
     ],
     "enterprise": {
@@ -614,10 +684,10 @@
       "destination": "TECHNICAL_ENTERPRISE_CANDIDATE_NOT_RELEASE",
       "selected_obligation": "E2:H1-H6",
       "next_obligation": "E2:H2-H6",
-      "alternative": "Keep current source, alter correlation or timeout guards, or refine existing Host contract with native counterexamples; choose the latter because guards reject invalid completions and field cause is not proven.",
-      "risk": "Carrier correlation and deadline observation remain external; exact CSS and rendering are not controlled by prompt. Missing ledger witness is not evidence of no write.",
-      "survivors": "External Host asset delivery and relay failure cause remain open; full successor checks to be observed.",
-      "stop_or_replan_reason": "Field export refutes previous assumption of complete Host experience. Preserve the existing core and StateVault; qualify exact source and genuine local recovery before publication.",
+      "alternative": "Retain Field R3, introduce a second visual owner, or use one pinned portrait plus native neutral glyph in existing owner; choose the latter with full text fallback.",
+      "risk": "Actual Host avatar visibility and carrier correlation remain external; the optional PNG is not inside the handoff; image redistribution rights and actual native renderer are not verified.",
+      "survivors": "Full dual-avatar successor suite and CI, exact Host rendering, asset availability and original relay cause remain open.",
+      "stop_or_replan_reason": "Existing green Field R3 lacks explicit dual visual attribution; preserve protected source and prior evidence, qualify minimal addition.",
       "impacts": {
         "BOOTSTRAP": {
           "decision": "REQUALIFIED",
@@ -673,8 +743,8 @@
             "project/ONESHELL_PRESENTATION.md",
             "project/PROMPT.md"
           ],
-          "reason": "Existing setup owner changed; preserve source and runtime effect boundaries, no new owner or ABI.",
-          "consumer_evidence": "Field R2 source and runtime regression test passed before generated rebinding; full successor checks and actual Host remain separate.",
+          "reason": "Existing OneShell owner adds pinned optional portrait and native neutral terminal glyph; PNG is presentation data only.",
+          "consumer_evidence": "13/13 owner tests and 22 source or asset lesions passed; actual renderer and full exact successor suite remain separate.",
           "oracles": [
             "test/oneshell-presentation-owner.test.mjs",
             "test/oneshell-r0-project-source.test.mjs",
