@@ -88,6 +88,7 @@
 
 - [archive/research/rci/README.md](../archive/research/rci/README.md) — Scoped RCI research, negative results and replay; not production admission.
 - [archive/research/README.md](../archive/research/README.md) — Non-authoritative research memory transcribed from PR131; original archives are not verified by this successor.
+- [archive/research/oneshell-reconvergence-r2.md](../archive/research/oneshell-reconvergence-r2.md) — HISTORICAL OneShell R1/R2 scoped laboratory findings, counterexamples and open acceptance obligations; not a new roadmap or approval.
 
 ## Evidence and maintenance
 

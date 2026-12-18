@@ -5506,11 +5506,22 @@
           }
         },
         {
+          "path": "README.md",
+          "before": {
+            "mode": "100644",
+            "sha": "b10727f8fda72010b2b419d01e834aa1c935d99b"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "c5ac6a804127d70678aa9e7ce9b5c02413a4a3fb"
+          }
+        },
+        {
           "path": "archive/research/oneshell-reconvergence-r2.md",
           "before": null,
           "after": {
             "mode": "100644",
-            "sha": "653aff675f5dbce989be99dd95c571d14cd0c303"
+            "sha": "d1ba60453b7a3d6b7bf1d19f970e3974710144d1"
           }
         },
         {
@@ -5521,7 +5532,29 @@
           },
           "after": {
             "mode": "100644",
-            "sha": "1d33c7948d136ea92298a2411a170852655dfad1"
+            "sha": "f05df452b1fc087bd7e1493c5d4517df6451e12b"
+          }
+        },
+        {
+          "path": "docs/DOCUMENTATION_REGISTER.md",
+          "before": {
+            "mode": "100644",
+            "sha": "fbb9877c0d7f168be77a56cfb430e72496452e25"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "d2c1617b6b191d17964c1b957a59cecc9061a3db"
+          }
+        },
+        {
+          "path": "docs/MCP_FIRST_DEVELOPER.md",
+          "before": {
+            "mode": "100644",
+            "sha": "32373bb9fdaf19b173cedc5a042d3e9910f3f01c"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "d34a29b514d38895348f394c00d8a53922568f94"
           }
         },
         {
@@ -5554,7 +5587,7 @@
           },
           "after": {
             "mode": "100644",
-            "sha": "496e4951f13a97c8daa06a529afb7fb8b9c066e2"
+            "sha": "ef1bbfbf0d526f6609e99bee1acb543e0a8a78e4"
           }
         },
         {
