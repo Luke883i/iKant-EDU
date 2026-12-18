@@ -58,8 +58,8 @@ async function verifyQualifiedDiary(dest,head,dir){
   return {status:'PASS_SCOPED',turns:3,bounded_io_direct:true,identity_direct:true,duplicate_transitions:0,missing_operator_denied:true,private_diary:'READBACK_VERIFIED',native_chat:'NOT_ATTESTED'};
  }finally{if(child.exitCode===null)child.kill();await closed.catch(()=>{});}
 }
-export async function verifyDeliveredSession({archive,head,digest}){
- const expected=buildFromGit({directory:ROOT});
+export async function verifyDeliveredSession({archive,head,digest,fieldHost=false}){
+ const expected=buildFromGit({directory:ROOT,fieldHost});
  assert.equal(head,expected.head,'DELIVERED_HEAD_MISMATCH');
  const dir=mkdtempSync(join(tmpdir(),'ikant-delivered-session-')),dest=join(dir,'verified');
  try{
@@ -92,7 +92,7 @@ export async function verifyDeliveredSession({archive,head,digest}){
  }finally{rmSync(dir,{recursive:true,force:true});}
 }
 if(process.argv[1]&&pathToFileURL(resolve(process.argv[1])).href===import.meta.url){
- const [archive,head,digest]=process.argv.slice(2);
- if(process.argv.length!==5)throw Error('USAGE: ZIP HEAD SHA256');
- console.log(JSON.stringify(await verifyDeliveredSession({archive,head,digest})));
+ const [archive,head,digest,profile]=process.argv.slice(2);
+ if(process.argv.length!==5 && !(process.argv.length===6 && profile==='--field-host'))throw Error('USAGE: ZIP HEAD SHA256 [--field-host]');
+ console.log(JSON.stringify(await verifyDeliveredSession({archive,head,digest,fieldHost:profile==='--field-host'})));
 }

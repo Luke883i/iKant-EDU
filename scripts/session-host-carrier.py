@@ -19,6 +19,7 @@ import threading
 import time
 import unicodedata
 import uuid
+import types
 
 KEYS = ('ESITO', 'A', 'B', 'PROVA', 'EDGE', 'NEXT')
 NAME = re.compile(r'[A-Za-z0-9_-]{1,90}\Z')
@@ -152,9 +153,39 @@ def validate_owner(event, request, head, envelope, completion_attempted):
             'answer_sha256': r['answer_sha256'], 'state_sha256': r['state_sha256']}
 
 
+def load_field_compiler(source, verified, head):
+    """Use only the extension returned by the trusted, already executed Stage 0.
+
+    This is consistency/readback, not a way to authenticate a caller's JSON.
+    No arbitrary path or unverified uploaded Python is loaded.
+    """
+    host = verified.get('handoff_host') or {}
+    require(verified.get('head') == head and verified.get('files') == 30
+            and host.get('profile') == 'FIELD3_HOST_EXTENSION/1', 'FIELD_EXTENSION_REQUIRED')
+    rows = {r['path']: r for r in host.get('components', [])}
+    require(set(rows) == {'scripts/session-host-carrier.py', 'scripts/oneshell-field-projection.py',
+                          'assets/branding/ikant-voice-avatar.png'}, 'FIELD_COMPONENT_SET')
+    require(rows['scripts/session-host-carrier.py']['sha'] == _CARRIER_BLOB
+            and rows['scripts/session-host-carrier.py']['sha256'] == _CARRIER_SHA256, 'FIELD_CARRIER_MISMATCH')
+    path = pathlib.Path(source) / 'scripts/oneshell-field-projection.py'
+    data = path.read_bytes()
+    row = rows['scripts/oneshell-field-projection.py']
+    require(hashlib.sha256(data).hexdigest() == row['sha256']
+            and hashlib.sha1(f'blob {len(data)}\0'.encode() + data).hexdigest() == row['sha'], 'FIELD_COMPILER_MISMATCH')
+    module = types.ModuleType('ikant_observed_field_compiler')
+    module.__file__ = str(path)
+    # Compile precisely the bytes just checked, not a second file read/import.
+    exec(compile(data, str(path), 'exec'), module.__dict__)
+    owner = verified.get('presentation_binding') or {}
+    raw = (pathlib.Path(source) / 'project/ONESHELL_PRESENTATION.md').read_bytes()
+    require(owner.get('path')=='project/ONESHELL_PRESENTATION.md' and hashlib.sha256(raw).hexdigest()==owner.get('sha256')
+            and hashlib.sha1(f'blob {len(raw)}\0'.encode() + raw).hexdigest()==owner.get('sha'), 'FIELD_OWNER_MISMATCH')
+    return module, dict(row), module.load_matrix(raw=raw.decode('utf-8'))
+
+
 class Carrier:
     """One fixed child, one session, one in-flight request. No event-log archive."""
-    def __init__(self, directory, source, head, session, *, lock_path=None, env=None, node='node'):
+    def __init__(self, directory, source, head, session, *, lock_path=None, env=None, node='node', field_extension=None):
         require(isinstance(head, str) and GIT.fullmatch(head) and NAME.fullmatch(session), 'PIN_INVALID')
         self.directory = pathlib.Path(directory).absolute()
         require(self.directory.parent.resolve() == self.directory.parent, 'DIRECTORY_ALIAS')
@@ -166,6 +197,9 @@ class Carrier:
         self.changed = threading.Condition(self.mu)
         self.out = collections.deque()
         self.pending = self.owner = self.envelope = self.last_terminal = None
+        self.field_extension = field_extension
+        self.field_source = pathlib.Path(source)
+        self.field_boot = self.field_owner = self.field_diary = None
         self.last_diary = None
         self.phase = 'IDLE'
         self.boot = self.diary_ready = self.completion_attempted = self.reconciling = False
@@ -284,6 +318,7 @@ class Carrier:
             self.pending = {'event': 'turn', 'text': text, 'requestId': request_id,
                             'session': self.session, 'persist': False}
             self.owner = self.envelope = None
+            self.field_owner = self.field_diary = None
             self.completion_attempted = self.reconciling = False
             self.phase = 'DISPATCH_ATTEMPTED'
             # The pinned bridge's 90s window starts no earlier than dispatch. A
@@ -441,6 +476,18 @@ class Carrier:
             self._unresolved()
         else:
             raise GuardError('UNEXPECTED_CHILD_EVENT')
+        # Keep only the current event in volatile memory for read-only projection.
+        # Never append a transcript to disk; clear at the next admitted dispatch.
+        if self.field_extension is not None:
+            if schema == 'ikant-session-bootstrap-receipt/1':
+                self.field_boot = {k:e[k] for k in ('status','expected_head') if k in e}
+            elif schema == OWNER and e.get('status') == 'PASS_SCOPED':
+                self.field_owner = {k:e[k] for k in ('schema','status','new_turn','origin','source_git_head','native_chat_delivery','mcp_invoked') if k in e}
+                for key, fields in {'owner_receipt': ('schema','scope','request_id','turn','seq','answer_sha256','request_sha256','state_sha256','provider_invoked','native_chat_delivery','source_git_head','identity_projection_sha256','evidence_class'), 'oneshell': ('slots','text'), 'visual': ('slots','machine_order','original_a_sha256','slot_sha256','host_render_plan','native_ui_attested','host_delivery_attested'), 'identity_projection': ('projection_sha256','delivery','phenomenology','authority')}.items():
+                    self.field_owner[key] = {k:e[key][k] for k in fields if k in (e.get(key) or {})}
+            elif schema == DIARY:
+                self.field_diary = {k:e[k] for k in ('schema','source_head','request_id','turn','status','reason','chat_attachment') if k in e}
+                if isinstance(e.get('artifact'),dict): self.field_diary['artifact'] = {}
         self._notify(e)
 
     def _read(self):
@@ -524,6 +571,43 @@ class Carrier:
                     'reconciling': self.reconciling, 'diary_control_pending': self.diary_command is not None,
                     'authority': 0, 'native_ui_attested': False,
                     'evidence': 'LOCAL_CARRIER_SELF_OBSERVATION_NOT_INDEPENDENT'}
+
+    def field_plan(self, capability='markdown_only'):
+        """Read-only compile from observed child events, never pasted owner JSON.
+
+        Return an existing-event view, not a new cognitive turn or UI witness.
+        Failure to project cannot erase an admitted answer or authorize replay.
+        """
+        with self.mu:
+            if self.field_extension is None:
+                return {'status': 'FIELD_NOT_ADOPTED', 'new_turn': False, 'reading_effect': 'NONE',
+                        'native_ui_attested': False}
+            module, compiler, matrix = self.field_extension
+            snapshot = self.projection_status()
+            kw = dict(expected_head=self.head, expected_blob=_CARRIER_BLOB,
+                      expected_sha=_CARRIER_SHA256, root=self.field_source)
+            try:
+                if self.field_owner is not None:
+                    frame = module.admitted_frame(self.field_owner, self.field_diary, snapshot, **kw)
+                elif self.boot and self.diary_ready and snapshot['child_alive'] and not any((self.pending,self.failed,self.diary_command,self.reconciling,self.delivery_gap)):
+                    frame = module.empty_frame('READY', 'Bootstrap e disposizione diario osservati.',
+                                               snapshot=snapshot, metadata=self.field_boot, **kw)
+                elif self.boot and self.diary_mode == 'UNDECIDED' and snapshot['child_alive'] and not any((self.pending,self.failed,self.diary_command,self.reconciling,self.delivery_gap)):
+                    frame = module.empty_frame('H2_CONSENT', 'Scelta esplicita sul diario necessaria.',
+                                               snapshot=snapshot, **kw)
+                else:
+                    frame = module.empty_frame('NO_NEW_A', 'Nessuna nuova A osservata; nessun replay.',
+                                               snapshot=snapshot, **kw)
+                frame = module.field3_frame(frame, snapshot)
+                result = module.field3_projection(frame, matrix, capability)
+                return {'status': 'LOCAL_PLAN_COMPILED', 'schema': 'ikant-host-field-adoption/1',
+                        'source_head': self.head, 'compiler': compiler.copy(),
+                        'carrier_blob': _CARRIER_BLOB, 'carrier_sha256': _CARRIER_SHA256,
+                        'new_turn': False, 'reading_effect': 'NONE', 'native_ui_attested': False,
+                        'publication': 'READ_ONLY_EXISTING_EVENT', **result}
+            except (ValueError, KeyError, TypeError, OSError):
+                return {'status': 'FIELD_PROJECTION_BLOCKED', 'new_turn': False, 'reading_effect': 'NONE',
+                        'native_ui_attested': False, 'reason': 'PLAN_NOT_QUALIFIED_KEEP_EXISTING_OWNER_A'}
 
     def artifact_eligibility(self, event):
         # Never a chat link or proof of human delivery. Re-read at retrieval time.
@@ -619,6 +703,8 @@ def serve_local(carrier):
                         carrier.diary('status' if op == 'status_diary' else op); result = {'status': 'CONTROL_ATTEMPTED'}
                     elif op == 'projection_status' and set(obj) == {'op'}:
                         result = {'status': 'OBSERVATION_ONLY', 'projection': carrier.projection_status()}
+                    elif op == 'field_plan' and set(obj) == {'op', 'capability'}:
+                        result = carrier.field_plan(obj['capability'])
                     elif op == 'status' and set(obj) == {'op'}:
                         result = {'status': 'OBSERVATION_ONLY', 'carrier': carrier.status()}
                     elif op == 'next' and set(obj) == {'op'}:
@@ -659,6 +745,7 @@ if __name__ == '__main__':
     directory = pathlib.Path(args.directory).absolute()
     require(not directory.exists() and directory.parent.resolve() == directory.parent, 'FRESH_DIRECTORY_REQUIRED')
     lock_path = None
+    field_extension = None
     if args.archive is not None:
         # Execute the existing trusted sibling verifier from the authenticated
         # checkout containing THIS helper, never any verifier in the uploaded ZIP.
@@ -672,9 +759,14 @@ if __name__ == '__main__':
                                 capture_output=True, check=True, timeout=60)
         verified = strict_json(result.stdout)
         require(verified.get('schema') == 'ikant-session-handoff-verifier/1'
-                and verified.get('head') == args.head and verified.get('files') == 27
+                and verified.get('head') == args.head and verified.get('files') in (27,30)
                 and verified.get('archive_sha256') == args.expected_archive_sha256,
                 'STAGE_ZERO_READBACK_INVALID')
+        if verified.get('files') == 30:
+            host = verified.get('handoff_host') or {}
+            row = next((x for x in host.get('components',[]) if x.get('path')=='scripts/session-host-carrier.py'), {})
+            require(host.get('profile')=='FIELD3_HOST_EXTENSION/1' and row.get('sha')==_CARRIER_BLOB and row.get('sha256')==_CARRIER_SHA256, 'HOST_COMPONENT_PIN_MISMATCH')
+            field_extension = load_field_compiler(source, verified, args.head)
         lock_path = source / 'source-lock.json'
     else:
         require(args.expected_archive_sha256 is None, 'CHECKOUT_ARCHIVE_MODE_CONFLICT')
@@ -701,7 +793,7 @@ if __name__ == '__main__':
                   'IKANT_DIARY_USER_APPROVED', 'IKANT_DIARY_APPROVED_SESSION',
                   'IKANT_DIARY_OUTPUT_DIR')
     env = {k: os.environ[k] for k in diary_keys if k in os.environ}
-    carrier = Carrier(directory, source, args.head, args.session, lock_path=lock_path, env=env)
+    carrier = Carrier(directory, source, args.head, args.session, lock_path=lock_path, env=env, field_extension=field_extension)
     try:
         serve_local(carrier)
     finally:

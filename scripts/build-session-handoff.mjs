@@ -14,6 +14,8 @@ const ROOT=resolve(fileURLToPath(new URL('..',import.meta.url)));
 export const REPOSITORY='Luke883i/iKant-EDU';
 export const VERIFIER_PATH='scripts/verify-session-handoff.py';
 export const BRAND_PATH=ONESHELL_BRAND.logo_path;
+export const FIELD_HOST_FILES=Object.freeze(['scripts/session-host-carrier.py','scripts/oneshell-field-projection.py','assets/branding/ikant-voice-avatar.png']);
+export const FIELD_HOST_PROFILE='FIELD3_HOST_EXTENSION/1';
 // Installation materials are verified as data, never executed as runtime owners.
 export const SETUP_FILES=Object.freeze([
  'project/PROMPT.md','project/ONESHELL_PRESENTATION.md',
@@ -183,7 +185,8 @@ export function verifiedArtifactLink({run,artifact,pinnedHead,asOf=new Date().to
   access:'GITHUB_LOGIN_REQUIRED',direct_file_access:'NOT_ATTESTED'
  });
 }
-export function buildFromGit({directory=ROOT}={}){
+export function buildFromGit({directory=ROOT,fieldHost=false}={}){
+ if(typeof fieldHost!=='boolean')die('HOST_PROFILE_INVALID');
  const cwd=resolve(directory),head=git(cwd,['rev-parse','HEAD']).toString('utf8').trim();
  if(!REG_SHA.test(head))die('SOURCE_HEAD_INVALID');
  const tree=git(cwd,['rev-parse','HEAD^{tree}']).toString('utf8').trim();
@@ -198,7 +201,7 @@ export function buildFromGit({directory=ROOT}={}){
   return bytes;
  };
  const files=verifyGraph(read);
- const dirty=git(cwd,['status','--porcelain','--untracked-files=no','--',...files,...SETUP_FILES,VERIFIER_PATH,BRAND_PATH,ATLAS_PATH]).toString('utf8').trim();
+ const dirty=git(cwd,['status','--porcelain','--untracked-files=no','--',...files,...SETUP_FILES,VERIFIER_PATH,BRAND_PATH,ATLAS_PATH,...(fieldHost?FIELD_HOST_FILES:[])]).toString('utf8').trim();
  if(dirty)die('SOURCE_TRACKED_DIRTY');
  const blobs=files.map(path=>{
   const bytes=read(path);
@@ -226,15 +229,19 @@ export function buildFromGit({directory=ROOT}={}){
  for(const path of SETUP_FILES)payload.set(path,read(path));
  payload.set(VERIFIER_PATH,verifierBytes);
  payload.set(BRAND_PATH,brandBytes);
+ if(fieldHost){
+  const components=FIELD_HOST_FILES.map(path=>{const bytes=read(path);payload.set(path,bytes);return {path,sha:blobSha(bytes),sha256:hash('sha256',bytes)};});
+  lock.handoff_host={profile:FIELD_HOST_PROFILE,components};
+ }
  payload.set('source-lock.json',Buffer.from(JSON.stringify(lock,null,2)+'\n','utf8'));
  return {head,tree,files,payload,lock};
 }
-export function stagePayload(payload,out){
+export function stagePayload(payload,out,{fieldHost=false}={}){
  const dest=resolve(out);
  if(existsSync(dest))die('STAGING_DESTINATION_ALREADY_EXISTS');
- if(!(payload instanceof Map)||payload.size!==SOURCE_FILES.length+SETUP_FILES.length+3)die('STAGING_PAYLOAD_INVALID');
+ if(!(payload instanceof Map)||payload.size!==SOURCE_FILES.length+SETUP_FILES.length+3+(fieldHost?FIELD_HOST_FILES.length:0))die('STAGING_PAYLOAD_INVALID');
  for(const [path,bytes] of payload){
-  if(!pathOK(path)||(!SOURCE_FILES.includes(path)&&!SETUP_FILES.includes(path)&&path!=='source-lock.json'&&path!==VERIFIER_PATH&&path!==BRAND_PATH)||
+  if(!pathOK(path)||(!SOURCE_FILES.includes(path)&&!SETUP_FILES.includes(path)&&path!=='source-lock.json'&&path!==VERIFIER_PATH&&path!==BRAND_PATH&&!(fieldHost&&FIELD_HOST_FILES.includes(path)))||
      !Buffer.isBuffer(bytes)||bytes.length>MAX_FILE)die('STAGING_PATH_OR_BYTES_INVALID');
  }
  for(const [path,bytes] of payload){
@@ -247,9 +254,10 @@ export function stagePayload(payload,out){
 if(process.argv[1]&&fileURLToPath(import.meta.url)===resolve(process.argv[1])){
  try{
   const args=process.argv.slice(2);
-  if(args.length!==2||args[0]!=='--stage')die('USAGE: --stage <new-directory>');
-  const candidate=buildFromGit();
-  const staged=stagePayload(candidate.payload,args[1]);
+  if(args.length!==2||!['--stage','--stage-field'].includes(args[0]))die('USAGE: --stage|--stage-field <new-directory>');
+  const fieldHost=args[0]==='--stage-field';
+  const candidate=buildFromGit({fieldHost});
+  const staged=stagePayload(candidate.payload,args[1],{fieldHost});
   console.log(JSON.stringify({schema:'ikant-session-handoff-stage/1',
    status:'PASS_SCOPED',head:candidate.head,tree:candidate.tree,
    paths:[...candidate.payload.keys()].sort(),files:staged.files,

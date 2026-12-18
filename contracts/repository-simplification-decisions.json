@@ -5340,6 +5340,152 @@
           }
         }
       ]
+    },
+    {
+      "schema": "ikant-source-successor/1",
+      "source_base_sha": "7eb9b297e03f2814d163bb081c34da069ba93a22",
+      "source_base_tree": "046911f6a0b923961b06e603674a87ec924b4d6a",
+      "authority": 0,
+      "external_release": "BLOCKED_EXTERNAL",
+      "files": [
+        {
+          "path": ".github/workflows/session-handoff.yml",
+          "before": {
+            "mode": "100644",
+            "sha": "858be38cfe33338aadf357dcac7e8b9ad08074e2"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "fb0654414fedddb173d96768c09c6d1a47aeab87"
+          }
+        },
+        {
+          "path": "README.md",
+          "before": {
+            "mode": "100644",
+            "sha": "ac196c4a9def3b88e7cedb10f3f2b94a6841b328"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "b10727f8fda72010b2b419d01e834aa1c935d99b"
+          }
+        },
+        {
+          "path": "contracts/documentation-reader-dod.json",
+          "before": {
+            "mode": "100644",
+            "sha": "68bfd46091e8b37d4623588acfa7acc8b35f0eb6"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "971ec5201621fb5ca51cb14d6d1599569c9b059b"
+          }
+        },
+        {
+          "path": "docs/MCP_FIRST_DEVELOPER.md",
+          "before": {
+            "mode": "100644",
+            "sha": "5a7037bfb22268356f410a3783a1d084452dc6fc"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "32373bb9fdaf19b173cedc5a042d3e9910f3f01c"
+          }
+        },
+        {
+          "path": "project/INSTALL_SESSION_CHAT.md",
+          "before": {
+            "mode": "100644",
+            "sha": "f2fd80f0e93bdf7b0e9b4c7b7c3b870115315666"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "ef79afd6c9e2d8f5f789afd7cb4eb2976269e57f"
+          }
+        },
+        {
+          "path": "project/ONESHELL_PRESENTATION.md",
+          "before": {
+            "mode": "100644",
+            "sha": "867b31a13f697111a13ee6f992c7c6e3df6a6384"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "50cde018a671a3229a56f15d0ee195021c218d0c"
+          }
+        },
+        {
+          "path": "scripts/build-session-handoff.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "3f0c3f5391a2a223efd20cf1daea99308801356e"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "9509f34796ec7c84ac1eb20e90075d95015c7506"
+          }
+        },
+        {
+          "path": "scripts/oneshell-field-projection.py",
+          "before": {
+            "mode": "100644",
+            "sha": "5d394d874ceeabd260b5b1c1ea3e801f02f8b9d3"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "bfe00c50957b50bcf12e42a227141d433f2e811c"
+          }
+        },
+        {
+          "path": "scripts/session-host-carrier.py",
+          "before": {
+            "mode": "100644",
+            "sha": "8025ab0619896d75b4ba7f66feaad357da534244"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "6def5651b8cccbe714fe8a10c1600616c26a8e19"
+          }
+        },
+        {
+          "path": "scripts/verify-delivered-session.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "97fe4557662bdc98ed1c66a0cd7c2e450540bc24"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "e2b9fb3c927d7e310c0f7a056a102f9f1ad74f11"
+          }
+        },
+        {
+          "path": "scripts/verify-session-handoff.py",
+          "before": {
+            "mode": "100644",
+            "sha": "d77c518e92b13fc67294e092464617455fb70d50"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "fda690d7cdef93d94488f241e0e70fe018375161"
+          }
+        },
+        {
+          "path": "test/oneshell-field3-test.py",
+          "before": null,
+          "after": {
+            "mode": "100644",
+            "sha": "29d9725570bcaee3663b3af360e28580bea01d3b"
+          }
+        },
+        {
+          "path": "test/oneshell-field3.test.mjs",
+          "before": null,
+          "after": {
+            "mode": "100644",
+            "sha": "06cab024bcda445d899110dd6c0809512ef44539"
+          }
+        }
+      ]
     }
   ]
 }

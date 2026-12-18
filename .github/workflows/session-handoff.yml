@@ -43,7 +43,7 @@ jobs:
       - name: K2H complete ZIP, Project setup and causally consumed decision
         run: node --test --test-name-pattern='K2H ZIP|K2H SETUP' test/session-handoff.test.mjs
       - name: Stage verified source blobs from exact Git HEAD
-        run: node scripts/build-session-handoff.mjs --stage dist/payload
+        run: node scripts/build-session-handoff.mjs --stage-field dist/payload
       - name: Record artifact fingerprint
         run: |
           echo '### iKant-EDU offline handoff' >> "$GITHUB_STEP_SUMMARY"
@@ -95,7 +95,8 @@ jobs:
           gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$ARTIFACT_ID" > "$RUNNER_TEMP/metadata.json"
           digest="$(node --input-type=commonjs -e 'const a=JSON.parse(require("fs").readFileSync(process.argv[1],"utf8"));const ok=a.id===Number(process.env.ARTIFACT_ID)&&a.name==="ikant-session-"+process.env.GITHUB_SHA&&a.expired===false&&a.workflow_run?.id===Number(process.env.GITHUB_RUN_ID)&&a.workflow_run?.head_sha===process.env.GITHUB_SHA&&/^sha256:[a-f0-9]{64}$/.test(a.digest)&&a.digest.slice(7)===process.env.UPLOAD_DIGEST.replace(/^sha256:/,"");if(!ok)process.exit(1);console.log(a.digest.slice(7))' "$RUNNER_TEMP/metadata.json")"
           gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$ARTIFACT_ID/zip" > "$RUNNER_TEMP/received.zip"
-          node scripts/verify-delivered-session.mjs "$RUNNER_TEMP/received.zip" "$GITHUB_SHA" "$digest"
+          node scripts/verify-delivered-session.mjs "$RUNNER_TEMP/received.zip" "$GITHUB_SHA" "$digest" --field-host
+          python3 -B test/oneshell-field3-test.py --received-archive "$RUNNER_TEMP/received.zip" --received-digest "$digest"
   upload-failure-witness:
     needs: build
     if: ${{ always() && needs.build.outputs.first_upload_issue != '' }}
