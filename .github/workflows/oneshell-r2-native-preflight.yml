@@ -1,0 +1,71 @@
+name: OneShell R2 temporary native governance preflight
+on:
+  push:
+    branches: ['prepr/oneshell-e2e-r2']
+permissions:
+  contents: read
+jobs:
+  prepare:
+    name: Native R2 governance preflight
+    runs-on: ubuntu-latest
+    outputs:
+      counts: ${{ steps.result.outputs.counts }}
+      census: ${{ steps.result.outputs.census }}
+      strategy: ${{ steps.result.outputs.strategy }}
+      receipt_blob: ${{ steps.result.outputs.receipt_blob }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 'c0240a83f28502bd53cd8cf0bb4729ab40c9907a'
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: '.node-version'
+      - name: Native exact-source roadmap snapshot inventory prepare verify and census
+        id: result
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "c0240a83f28502bd53cd8cf0bb4729ab40c9907a"
+          test "$(git rev-parse HEAD^{tree})" = "02c613b9e249c0947f545783e897ffbf4b6ea5da"
+          test -z "$(git status --porcelain)"
+          mkdir -p "$RUNNER_TEMP/r2-governance"
+          export R2_OUT="$RUNNER_TEMP/r2-governance"
+          node --input-type=commonjs -e 'const fs=require("fs");const p=JSON.parse(fs.readFileSync("contracts/roadmap-reconciliation.json"));fs.writeFileSync(process.env.R2_OUT+"/session.json",JSON.stringify(p.session))'
+          node scripts/roadmap-alignment.mjs --snapshot > "$R2_OUT/snapshot.json"
+          node scripts/roadmap-alignment.mjs --inventory > "$R2_OUT/inventory.json"
+          node scripts/roadmap-alignment.mjs --prepare 88a311981278f84eda1e20fadf0d897a6e79531b "$R2_OUT/session.json" > "$R2_OUT/prepare.json" 2> "$R2_OUT/identity.txt"
+          node --input-type=commonjs -e 'const fs=require("fs"),a=require("node:assert/strict"),p=JSON.parse(fs.readFileSync("contracts/roadmap-reconciliation.json")),q=JSON.parse(fs.readFileSync(process.env.R2_OUT+"/prepare.json"));for(const k of ["schema","base_head","benchmark_blob","candidate_blob","source_status","session","report","f05_development_stop"])a.deepStrictEqual(q[k],p[k],k);a.deepStrictEqual(q.dispositions.map(x=>x.id),p.dispositions.map(x=>x.id));const line=fs.readFileSync(process.env.R2_OUT+"/identity.txt","utf8").split("\n").find(x=>x.startsWith("Convergence identity (commit non-generated changes first): "));a.ok(line);const i=JSON.parse(line.slice(line.indexOf(": ")+2));for(const k of ["base_head","previous_packet","before_next","changes"])a.deepStrictEqual(i[k],p.convergence_trace[k],k)'
+          node scripts/roadmap-alignment.mjs --verify --base=88a311981278f84eda1e20fadf0d897a6e79531b > "$R2_OUT/verify.json"
+          node scripts/canonical-roadmap-check.mjs --check
+          node scripts/architecture-census.mjs --write
+          node scripts/architecture-census.mjs --check
+          cp contracts/architecture-census-receipt.json "$R2_OUT/architecture-census-receipt.json"
+          node --input-type=commonjs -e 'const fs=require("fs"),r=JSON.parse(fs.readFileSync("contracts/architecture-census-receipt.json"));for(const k of ["files","phase_names","edges","named_symbols","dynamic_unknowns"])if(!Number.isSafeInteger(r[k]))throw Error(k);for(const k of ["census_sha256","strategy_sha256"])if(!/^[a-f0-9]{64}$/.test(r[k]))throw Error(k);console.log("counts="+[r.files,r.phase_names,r.edges,r.named_symbols,r.dynamic_unknowns].join("/"));console.log("census="+r.census_sha256);console.log("strategy="+r.strategy_sha256)' >> "$GITHUB_OUTPUT"
+          echo "receipt_blob=$(git hash-object contracts/architecture-census-receipt.json)" >> "$GITHUB_OUTPUT"
+      - name: Upload source-bound native governance evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: r2-native-governance-c0240a83f28502bd53cd8cf0bb4729ab40c9907a
+          path: ${{ runner.temp }}/r2-governance/**
+          if-no-files-found: error
+          retention-days: 7
+  witness-counts:
+    needs: prepare
+    name: 'R2 census counts ${{ needs.prepare.outputs.counts }} blob ${{ needs.prepare.outputs.receipt_blob }}'
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo 'Native preflight output readback only.'
+  witness-census:
+    needs: prepare
+    name: 'R2 census SHA256 ${{ needs.prepare.outputs.census }}'
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo 'Native census digest readback only.'
+  witness-strategy:
+    needs: prepare
+    name: 'R2 strategy SHA256 ${{ needs.prepare.outputs.strategy }}'
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo 'Native strategy digest readback only.'
