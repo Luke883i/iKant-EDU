@@ -410,12 +410,72 @@ def field3_projection(frame, matrix, capability='markdown_only'):
     # One value graph, not separate native and inline evidence sets. Asset bytes
     # are not exported as data URLs for native rendering.
     assets={k:{'bytes_status':v['status'],'blob':v.get('blob'),'sha256':v.get('sha256'),
-               'native_visible':'NOT_ATTESTED'} for k,v in frame['assets'].items()}
+               'native_visible':'NOT_ATTESTED',
+               'role':'R0_HEADER' if k=='logo' else 'R2_ADMITTED_A',
+               'placement_required':k=='logo' or (bool(frame['A']) and frame['phase']=='ADMITTED'),
+               'cause':('NOT_APPLICABLE' if k=='voice' and (not frame['A'] or frame['phase']!='ADMITTED') else
+                        'BYTES_UNVERIFIED' if v['status']!='VERIFIED_LOCAL_BYTES' else
+                        'NATIVE_VISIBILITY_NOT_ATTESTED')} for k,v in frame['assets'].items()}
     plan.update({'profile':'FIELD/3','phase':frame['phase'],'order':KEYS[:], 'frame_count':1,'host':frame['host'],
                  'link':frame.get('link'),'assets':assets,'required_count':len(required),
                  'required_matched':len(required & set(fields)),'atom_inventory_sha256':canonical_hash(plan['atoms']),
                  'native_delivery':'NOT_ATTESTED','requested_capability':capability})
     return {'plan':plan,'plan_sha256':canonical_hash(plan),'authored_match':'NOT_ATTESTED','native_delivery':'NOT_ATTESTED'}
+
+
+def composition_contract(expected):
+    """Deterministic, read-only authored composition contract, not a UI renderer.
+
+    An adapter must supply its independently serialized intended content/roles.
+    Exact equality is necessary, never sufficient for client visibility.
+    """
+    plan=expected['plan']
+    need(expected.get('plan_sha256')==canonical_hash(plan), 'COMPOSITION_PLAN_DIGEST_INVALID')
+    from copy import deepcopy
+    return deepcopy({'schema':'ikant-field-composition/1','plan_sha256':expected['plan_sha256'],
+            'order':plan['order'],'frame_count':plan['frame_count'],
+            'status':plan['status']['literal'],'A':plan['A'],'host':plan['host'],
+            'machine_originals':plan['originals'],
+            'atoms':plan['atoms'],'summaries':plan['summaries'],'edge':plan['edge'],
+            'next':plan['next'],'link':plan['link'],'actions':plan['actions'],
+            'assets':plan['assets'],'native_delivery':'NOT_ATTESTED'})
+
+
+def compare_composition(expected, payload):
+    """No caller-provided claim can establish native pixels or a new turn."""
+    contract=composition_contract(expected)
+    try:
+        matched=type(payload) is dict and canonical_hash(payload)==canonical_hash(contract)
+    except (ValueError, TypeError):
+        matched=False
+    return {'status':'MATCHED_SUPPLIED_COMPOSITION_ONLY' if matched else 'COMPOSITION_MISMATCH',
+            'native_ui_attested':False,'reading_effect':'NONE','new_turn':False}
+
+
+def compare_capture_context(expected, observation, capture_bytes):
+    """Necessary binding check only; no observer authentication or native witness.
+
+    expected is independently acquired from the intended message/turn. The
+    observer supplies the capture identity and hash of the actual capture bytes.
+    A caller who fabricates both is not made trustworthy by this function.
+    """
+    keys={'scope','head','session','epoch','request_id','turn','A_sha256','plan_sha256','client_id','message_id'}
+    try:
+        valid=(type(expected) is dict and type(observation) is dict and set(expected)==keys
+               and set(observation)==keys|{'capture_sha256'}
+               and expected['scope'] in ('LOCAL_REFERENCE_ONLY','TARGET_CLIENT_OBSERVATION')
+               and HEX40.fullmatch(expected['head']) is not None
+               and all(type(expected[k]) is str and 0<len(expected[k])<=256 for k in ('session','epoch','request_id','client_id','message_id'))
+               and type(expected['turn']) is int and expected['turn']>0
+               and all(HEX64.fullmatch(expected[k]) is not None for k in ('A_sha256','plan_sha256'))
+               and all(type(expected[k]) is type(observation[k]) and expected[k]==observation[k] for k in keys)
+               and type(capture_bytes) is bytes and 0<len(capture_bytes)<=16*1024*1024
+               and capture_bytes.startswith(b'\x89PNG\r\n\x1a\n')
+               and hashlib.sha256(capture_bytes).hexdigest()==observation['capture_sha256'])
+    except (TypeError,KeyError,ValueError):
+        valid=False
+    return {'status':'MATCHED_CAPTURE_CONTEXT_ONLY' if valid else 'CAPTURE_CONTEXT_MISMATCH',
+            'observer_identity':'NOT_ATTESTED','native_ui_attested':False,'reading_effect':'NONE','new_turn':False}
 
 
 def compare_authored(expected, authored):
@@ -466,7 +526,8 @@ def reference_html(frames, root=ROOT):
         elif primary=='PASS_SCOPED':rendered='<span class="status-good">PASS_SCOPED</span>'
         status=section('ESITO','<span class="label">ESITO</span><span class="status-value">'+rendered+'</span>','status')
         # Preserve text nodes byte-for-byte; no markup interpolation, headings or transformation of A.
-        av=f'<div class="voicehead">{img(assets["voice"],"iKant")}<div class="answer" data-original-a>{answer_html(f["A"])}</div></div>' if f['A'] else '<div data-original-a hidden></div>'
+        portrait=img(assets['voice'],'iKant') if f['phase']=='ADMITTED' else ''
+        av=f'<div class="voicehead">{portrait}<div class="answer" data-original-a>{answer_html(f["A"])}</div></div>' if f['A'] else '<div data-original-a hidden></div>'
         a=section('A',av);b=section('B',f'<div class="hostlabel"><span class="host-icon" aria-hidden="true">&gt;_</span><h2>Host / Local Agent</h2></div><p>{e(f["host"])}</p>','host')
         rows=''.join(f'<div class="row"><dt>{e(x["title"])}</dt><dd>{e(x["value"])}</dd></div>' for x in plan['summaries'])
         domainlabels={x['id']:x['title'] for x in m['domains']};domains=''
@@ -483,7 +544,11 @@ def reference_html(frames, root=ROOT):
         edge=section('EDGE',label('EDGE')+''.join('<p>'+e(x)+'</p>' for x in f['edge']),'edge')
         intents=''.join('<p class="neutral">Intento Host (non eseguibile nel lab): '+e(x['label'])+'</p>' for x in f.get('actions',[]))
         nxt=section('NEXT',label('NEXT')+'<p>'+e(f['next'])+'</p>'+intents,'next')
-        return f'<article class="shell" data-phase="{e(f["phase"])}" data-index="{i}"'+(' hidden' if i!=initial else '')+'>'+head+status+a+b+proof+edge+nxt+'</article>'
+        binding=''
+        if f['A'] and f['domains']['DISPLAY']['matrix']=='FIELD/3':
+            receipt=f['domains']['CORE']['receipt'];compiled=field3_projection(f,m)
+            binding=f' data-source-head="{e(f["domains"]["HOST"]["source_head"])}" data-turn="{receipt["turn"]}" data-plan-sha256="{compiled["plan_sha256"]}"'
+        return f'<article class="shell" data-phase="{e(f["phase"])}" data-index="{i}"'+binding+(' hidden' if i!=initial else '')+'>'+head+status+a+b+proof+edge+nxt+'</article>'
     names={'H0_INITIAL':'Bootstrap','H0_REFRESH':'Aggiornamento link','H1_BLOCKED':'Verifica bloccata','H2_CONSENT':'Scelta sul diario','READY':'Sessione pronta','ADMITTED':'Turno ammesso','UNRESOLVED':'Turno irrisolto','HOST_ONLY':'Audit Host','NO_NEW_A':'Nessuna nuova A'}
     choices=''.join(f'<option value="{i}"'+(' selected' if i==initial else '')+'>'+e(f'{i+1:02d} · {names.get(f["phase"],f["phase"])}')+'</option>' for i,f in enumerate(frames))
     # All interactive controls are local viewing controls. No fake consent/revoke, no runtime calls.

@@ -5486,6 +5486,116 @@
           }
         }
       ]
+    },
+    {
+      "schema": "ikant-source-successor/1",
+      "source_base_sha": "88a311981278f84eda1e20fadf0d897a6e79531b",
+      "source_base_tree": "cb3ece4e943d50e1dcd7d4edc3b990e059b5b8e8",
+      "authority": 0,
+      "external_release": "BLOCKED_EXTERNAL",
+      "files": [
+        {
+          "path": ".github/workflows/session-handoff.yml",
+          "before": {
+            "mode": "100644",
+            "sha": "fb0654414fedddb173d96768c09c6d1a47aeab87"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "2757122d13784d9c6c08c9494e3dbedfe7b4fc3f"
+          }
+        },
+        {
+          "path": "archive/research/oneshell-reconvergence-r2.md",
+          "before": null,
+          "after": {
+            "mode": "100644",
+            "sha": "653aff675f5dbce989be99dd95c571d14cd0c303"
+          }
+        },
+        {
+          "path": "contracts/documentation-reader-dod.json",
+          "before": {
+            "mode": "100644",
+            "sha": "971ec5201621fb5ca51cb14d6d1599569c9b059b"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "1d33c7948d136ea92298a2411a170852655dfad1"
+          }
+        },
+        {
+          "path": "project/INSTALL_SESSION_CHAT.md",
+          "before": {
+            "mode": "100644",
+            "sha": "ef79afd6c9e2d8f5f789afd7cb4eb2976269e57f"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "3c482d9d9fd36190348134cacab9ceb6cfa1fbf7"
+          }
+        },
+        {
+          "path": "project/ONESHELL_PRESENTATION.md",
+          "before": {
+            "mode": "100644",
+            "sha": "50cde018a671a3229a56f15d0ee195021c218d0c"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "e5e622287d2e4d7a49e3f280dfc1805c73b9c854"
+          }
+        },
+        {
+          "path": "project/PROMPT.md",
+          "before": {
+            "mode": "100644",
+            "sha": "e3863a341849b07db2bf89cf05f02dbdc538c628"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "496e4951f13a97c8daa06a529afb7fb8b9c066e2"
+          }
+        },
+        {
+          "path": "scripts/oneshell-field-projection.py",
+          "before": {
+            "mode": "100644",
+            "sha": "bfe00c50957b50bcf12e42a227141d433f2e811c"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "12f880e3934098e733e828733b7245de242b382e"
+          }
+        },
+        {
+          "path": "scripts/session-host-carrier.py",
+          "before": {
+            "mode": "100644",
+            "sha": "6def5651b8cccbe714fe8a10c1600616c26a8e19"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "62c9aa6f25774ff61bac63efbc4264ccf537d7ee"
+          }
+        },
+        {
+          "path": "test/oneshell-reconvergence-browser-test.py",
+          "before": null,
+          "after": {
+            "mode": "100644",
+            "sha": "971f6d0e17ebb1e7ea682046872be0f17718f6c8"
+          }
+        },
+        {
+          "path": "test/oneshell-reconvergence-test.py",
+          "before": null,
+          "after": {
+            "mode": "100644",
+            "sha": "f03bf61bfbdc8708ac05aee54895afd1b34502db"
+          }
+        }
+      ]
     }
   ]
 }
