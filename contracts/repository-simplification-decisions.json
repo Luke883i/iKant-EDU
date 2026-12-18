@@ -5043,6 +5043,111 @@
           }
         }
       ]
+    },
+    {
+      "schema": "ikant-source-successor/1",
+      "source_base_sha": "dbf985a54085d4860abce82b1686fe95d877843e",
+      "source_base_tree": "692310a47fdd9de2df89640fa6a1cba8822191bf",
+      "authority": 0,
+      "external_release": "BLOCKED_EXTERNAL",
+      "files": [
+        {
+          "path": "README.md",
+          "before": {
+            "mode": "100644",
+            "sha": "622c59cda28306dd3731173887bf89cbb59b10f6"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "9ec2e6420d6d26bdfb856e450127d3e5449edd78"
+          }
+        },
+        {
+          "path": "assets/branding/ikant-voice-avatar.png",
+          "before": null,
+          "after": {
+            "mode": "100644",
+            "sha": "bc621e3300ead2a16f1ec11cebb4ccf2fa44d507"
+          }
+        },
+        {
+          "path": "contracts/documentation-reader-dod.json",
+          "before": {
+            "mode": "100644",
+            "sha": "a23dd8bb6512f295760dda23249e9c6a981377fe"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "247633cea350cc4834a84fa53968f4a6a921ab30"
+          }
+        },
+        {
+          "path": "docs/MCP_FIRST_DEVELOPER.md",
+          "before": {
+            "mode": "100644",
+            "sha": "54b11c27ec1131bc2b867c7e5d8356073ff9d7f1"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "75a864f74f5390d2db0a186b7923734f409943c8"
+          }
+        },
+        {
+          "path": "project/INSTALL_SESSION_CHAT.md",
+          "before": {
+            "mode": "100644",
+            "sha": "bb2cc674bc9353b1de171f2d2a6e867f9bf7c73f"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "67a537e9432aa3f3f89c2cba866352ef6479f516"
+          }
+        },
+        {
+          "path": "project/ONESHELL_PRESENTATION.md",
+          "before": {
+            "mode": "100644",
+            "sha": "98d4e34e4a70c01715cf1f9d61f9d45d90464a39"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "1218e15bce5205991235bf452fb057bd326b285a"
+          }
+        },
+        {
+          "path": "project/PROMPT.md",
+          "before": {
+            "mode": "100644",
+            "sha": "8649c14fd8e96b3769089bae3218988b60edd304"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "e3863a341849b07db2bf89cf05f02dbdc538c628"
+          }
+        },
+        {
+          "path": "test/oneshell-presentation-owner.test.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "a6ee98d8a54b872406aba60553a47135e78d61cc"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "8704bca5310a532b2a56d95954dfd6a5b12e7b73"
+          }
+        },
+        {
+          "path": "test/session-host-language.test.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "90029bffcf58b7ed7a52785a1941f495b8377cca"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "6d641a199c6794016aacb9eb688e00d933154de3"
+          }
+        }
+      ]
     }
   ]
 }

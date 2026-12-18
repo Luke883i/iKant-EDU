@@ -335,3 +335,41 @@ test('AUTO V4 owner and DoD contract preserve true external delivery boundary',(
  assert.equal(contract.post_turn_delivery.metrics.fake_chat_links_accepted,0);
  assert.equal(contract.post_turn_delivery.metrics.unauthorized_files_created,0);
 });
+
+// AOSP Field R2: observed failure shape, synthetic text, genuine Node relay.
+// This qualifies the Node boundary, not the actual ChatGPT carrier or its journal.
+test('AOSP FIELD-R2: four admitted turns, mismatched completion, timeout and exact-ID recovery',{timeout:30000},async()=>{
+ const receipt=verifyLocalSource({expectedHead:gitHead()});
+ const input=new PassThrough(),output=new PassThrough(),queue=[],waiters=[];
+ const reader=createInterface({input:output});
+ reader.on('line',line=>{const row=JSON.parse(line);if(waiters.length)waiters.shift()(row);else queue.push(row);});
+ const next=()=>queue.length?Promise.resolve(queue.shift()):new Promise((resolve,reject)=>{
+  const timer=setTimeout(()=>reject(new Error('FIELD_NO_EVENT')),5000);
+  waiters.push(x=>{clearTimeout(timer);resolve(x);});
+ });
+ const send=row=>input.write(JSON.stringify(row)+'\n');
+ const task=runHostLanguageLines(input,output,{sourceReceipt:receipt,replyTimeoutMs:1200});
+ const request=n=>({event:'turn',text:'Pianifica un percorso in 12 mesi con checkpoint di verifica. Fase '+n,requestId:'field-r2-'+n,session:'field-r2',persist:false});
+ const complete=(need,answer)=>({event:'host_completion',requestId:need.requestId,challenge:need.challenge,prompt_sha256:need.prompt_sha256,answer});
+ const reconcile=async turn=>{send({...turn,event:'reconcile_turn',ack:'CALLER_REQUESTED_LOCAL_RECONCILIATION'});return await next();};
+ const answer='Piano di verifica: perimetro, pilota e revisione. Nessuna azione automatica.';
+ let last;
+ try{
+  for(let n=1;n<=4;n++){
+   const turn=request(n);send(turn);const need=await next();assert.equal(need.event,'host_language_request');assert.equal(need.requestId,turn.requestId);
+   if(n===4){
+    // Distinct wrong fields; never accept stale correlation or extra keys.
+    for(const bad of [{requestId:'wrong-id'},{challenge:'f'.repeat(32)},{prompt_sha256:'0'.repeat(64)},{session:turn.session}]){
+     send({...complete(need,answer),...bad});const rejected=await next();assertBlank(rejected,'HOST_BRIDGE_COMPLETION_MISMATCH');assert.equal(rejected.new_turn,false);
+    }
+   }
+   send(complete(need,answer));assertOwner(await next(),answer,n);assertDisabledDiary(await next(),turn.requestId,n);last=need;
+  }
+  const turn=request(5);send(turn);const pending=await next();assert.equal(pending.event,'host_language_request');
+  send(complete(last,answer));assertBlank(await next(),'HOST_BRIDGE_COMPLETION_MISMATCH');
+  const timed=await next();assertBlank(timed,'HOST_BRIDGE_TIMEOUT');assert.equal(timed.state_effect,'UNKNOWN_AFTER_RUNTIME_ATTEMPT');
+  send(complete(pending,answer));assertBlank(await next(),'HOST_BRIDGE_COMPLETION_MISMATCH');
+  const uncertain=await reconcile(turn);assert.equal(uncertain.status,'INDETERMINATE');assert.equal(uncertain.reason,'REQUEST_NOT_PROVEN');assert.equal(uncertain.evidence,'NO_COMMIT_WITNESS');assert.equal(uncertain.answer,null);assert.equal(uncertain.new_turn,false);assert.equal(uncertain.automatic_retry,false);
+  const applied=await reconcile(request(4));assert.equal(applied.status,'APPLIED');assert.equal(applied.turn,4);assert.equal(applied.state_seq,4);assert.equal(applied.new_turn,false);assert.equal(applied.answer,null);
+ }finally{input.end();await task;reader.close();}
+});

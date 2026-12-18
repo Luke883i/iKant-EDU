@@ -1,54 +1,71 @@
 {
   "schema": "ikant-roadmap-reconciliation/1",
-  "base_head": "8ebc04cdd632266e1801fca5f5d83a906d04ad28",
+  "base_head": "dbf985a54085d4860abce82b1686fe95d877843e",
   "benchmark_blob": "24378f0428fefe3dcdbe4caa546c7f11b8b4cc54",
   "candidate_blob": "24378f0428fefe3dcdbe4caa546c7f11b8b4cc54",
   "source_status": "SESSION_PROPOSAL_REPORTED",
-  "origin": "Actual user follow-up to final bootstrap audit, normalized into a bounded source-led welcome and humanistic/engineering reading path; not a new canonical roadmap.",
+  "origin": "Actual operator follow-up: retain Field R3 and add distinct compact iKant and neutral Host avatar in the existing OneShell experience.",
   "authority": "PROPOSAL_ONLY_NO_APPROVAL",
   "relay": "REQUIRED_NOT_ATTESTED",
-  "selected": "E2:H1-H6: source-led welcome and explicit per-message Host dialogue, original iKant A; retain ENGINEERING.",
-  "next_action": "Run exact-candidate native source, runtime and historical consumer checks; propose one authorized PR and full CI. Independently witness installed Host frames and reading paths.",
+  "selected": "E2:H1-H6: Field R3 with dual visual attribution; retain ENGINEERING.",
+  "next_action": "Finish exact candidate consumer qualification and independent Host witness; publish only with operator authorization and permission for asset distribution.",
   "session": {
     "global": [
       {
-        "id": "BOOTSTRAP_DODA",
-        "title": "First input starts source-led, technically grounded and accessible welcome; one verified handoff, admitted iKant dialogue, explicit one-message Host access",
+        "id": "AOSP_FIELD_DODA",
+        "title": "Stable source-led OneShell welcome and admitted dialogue with explicit assets and safe recovery",
         "status": "PROPOSED",
-        "scope": "Host onboarding, source and native runtime; external reader and rendering separate"
+        "scope": "Host contract, native relay boundary, field witness separate"
       }
     ],
     "reticulum": [
       {
-        "id": "BOOTSTRAP_SOURCE",
+        "id": "FIELD_SOURCE",
         "status": "OPEN",
-        "oracle": "Exact source links and role/pin labels above ESITO in initial orientation, accessible CTO depth and full fallback, prompt <8000 bytes, existing owner and consumer reconciliation, authentic successor, explicit per-message Host grammar"
+        "oracle": "One typography precedence, visible assets, distinct metadata and byte verification, existing owner and source bindings"
       },
       {
-        "id": "BOOTSTRAP_TARGET_RUNTIME",
+        "id": "FIELD_NATIVE",
         "status": "OPEN",
-        "oracle": "Native handoff and V9.5, scoped reference route/actual core interleaving, no Host-induced state transition, physical and finite negative controls for source/reading path and routing"
+        "oracle": "Four actual Node turns, mismatched and corrected same pending completion, late completion denied, read-only same-ID reconciliation; physical barrier lesions"
       },
       {
-        "id": "BOOTSTRAP_EXTERNAL",
+        "id": "FIELD_EXTERNAL",
         "status": "BLOCKED_EXTERNAL",
-        "oracle": "Installed prompt-only Project, R0 visibility, real Host routing, source and ZIP reachability, actual disclosure/fallback, independent humanistic and technical comprehension/review"
+        "oracle": "Installed Host screenshot, actual source/asset/renderer reachability, original minimized carrier event records, independent reader and accessibility checks"
+      },
+      {
+        "id": "AVATAR_SOURCE",
+        "status": "OPEN",
+        "oracle": "Canonical PNG and neutral terminal glyph; exact A/B attribution, accessible fallback and no new slot"
+      },
+      {
+        "id": "AVATAR_EXTERNAL",
+        "status": "BLOCKED_EXTERNAL",
+        "oracle": "Witness compact native avatars beside real A and Host B, or readable fallback, in installed Host"
       }
     ],
     "local": [
       {
-        "id": "BOOTSTRAP_EVOLUTION_AUDIT",
-        "title": "Refine final audit: source-led welcome, engineering identity, progressive reading, original core dialogue and explicit Host channel",
+        "id": "FIELD_R2",
+        "title": "Qualify presentation and recovery on authentic main, preserve runtime fail closed",
         "status": "PROPOSED",
-        "owner": "Existing prompt, guide, presentation and native test owners",
-        "rollback": "Discard isolated candidate or restore base; no live session replay or remote mutation"
+        "owner": "Existing PROMPT, OneShell, guide, native tests and generated bindings",
+        "rollback": "Discard isolated candidate or reverse exact delta; no live turn replay"
+      },
+      {
+        "id": "DUAL_AVATAR",
+        "title": "Distinct iKant portrait and neutral Host avatar within existing OneShell roles",
+        "status": "PROPOSED",
+        "owner": "Existing OneShell presentation owner and its tests",
+        "rollback": "Revert avatar delta; preserve admitted A and live pin"
       }
     ]
   },
   "report": {
     "base_gaps": [
       {
-        "id": "SESSION_ONLY:GLOBAL:BOOTSTRAP_DODA",
+        "id": "SESSION_ONLY:GLOBAL:AOSP_FIELD_DODA",
         "fields": []
       },
       {
@@ -80,15 +97,11 @@
         "fields": []
       },
       {
-        "id": "SESSION_ONLY:RETICULUM:BOOTSTRAP_EXTERNAL",
+        "id": "SESSION_ONLY:RETICULUM:AVATAR_EXTERNAL",
         "fields": []
       },
       {
-        "id": "SESSION_ONLY:RETICULUM:BOOTSTRAP_SOURCE",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:BOOTSTRAP_TARGET_RUNTIME",
+        "id": "SESSION_ONLY:RETICULUM:AVATAR_SOURCE",
         "fields": []
       },
       {
@@ -97,6 +110,18 @@
       },
       {
         "id": "REPO_ONLY:RETICULUM:EC_SCOPED_EXIT",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:RETICULUM:FIELD_EXTERNAL",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:RETICULUM:FIELD_NATIVE",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:RETICULUM:FIELD_SOURCE",
         "fields": []
       },
       {
@@ -124,11 +149,15 @@
         "fields": []
       },
       {
-        "id": "SESSION_ONLY:LOCAL:BOOTSTRAP_EVOLUTION_AUDIT",
+        "id": "SESSION_ONLY:LOCAL:DUAL_AVATAR",
         "fields": []
       },
       {
         "id": "REPO_ONLY:LOCAL:ENGINEERING",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:LOCAL:FIELD_R2",
         "fields": []
       },
       {
@@ -142,7 +171,7 @@
     ],
     "candidate_gaps": [
       {
-        "id": "SESSION_ONLY:GLOBAL:BOOTSTRAP_DODA",
+        "id": "SESSION_ONLY:GLOBAL:AOSP_FIELD_DODA",
         "fields": []
       },
       {
@@ -174,15 +203,11 @@
         "fields": []
       },
       {
-        "id": "SESSION_ONLY:RETICULUM:BOOTSTRAP_EXTERNAL",
+        "id": "SESSION_ONLY:RETICULUM:AVATAR_EXTERNAL",
         "fields": []
       },
       {
-        "id": "SESSION_ONLY:RETICULUM:BOOTSTRAP_SOURCE",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:BOOTSTRAP_TARGET_RUNTIME",
+        "id": "SESSION_ONLY:RETICULUM:AVATAR_SOURCE",
         "fields": []
       },
       {
@@ -191,6 +216,18 @@
       },
       {
         "id": "REPO_ONLY:RETICULUM:EC_SCOPED_EXIT",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:RETICULUM:FIELD_EXTERNAL",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:RETICULUM:FIELD_NATIVE",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:RETICULUM:FIELD_SOURCE",
         "fields": []
       },
       {
@@ -218,11 +255,15 @@
         "fields": []
       },
       {
-        "id": "SESSION_ONLY:LOCAL:BOOTSTRAP_EVOLUTION_AUDIT",
+        "id": "SESSION_ONLY:LOCAL:DUAL_AVATAR",
         "fields": []
       },
       {
         "id": "REPO_ONLY:LOCAL:ENGINEERING",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:LOCAL:FIELD_R2",
         "fields": []
       },
       {
@@ -240,140 +281,158 @@
     {
       "id": "REPO_ONLY:GLOBAL:K0",
       "action": "KEEP_GAP",
-      "reason": "Session proposal and canonical benchmark remain distinct; no canonical roadmap change.",
-      "evidence": "Actual current prepare report, normalized user scope and unchanged canonical source."
+      "reason": "The bounded Field R3 and avatar slice does not close independent or canonical roadmap obligations.",
+      "evidence": "Exact native prepare report and scoped user proposal; no claimed resolution."
     },
     {
       "id": "REPO_ONLY:GLOBAL:K1",
       "action": "KEEP_GAP",
-      "reason": "Session proposal and canonical benchmark remain distinct; no canonical roadmap change.",
-      "evidence": "Actual current prepare report, normalized user scope and unchanged canonical source."
+      "reason": "The bounded Field R3 and avatar slice does not close independent or canonical roadmap obligations.",
+      "evidence": "Exact native prepare report and scoped user proposal; no claimed resolution."
     },
     {
       "id": "REPO_ONLY:GLOBAL:K2",
       "action": "KEEP_GAP",
-      "reason": "Session proposal and canonical benchmark remain distinct; no canonical roadmap change.",
-      "evidence": "Actual current prepare report, normalized user scope and unchanged canonical source."
+      "reason": "The bounded Field R3 and avatar slice does not close independent or canonical roadmap obligations.",
+      "evidence": "Exact native prepare report and scoped user proposal; no claimed resolution."
     },
     {
       "id": "REPO_ONLY:GLOBAL:K3",
       "action": "KEEP_GAP",
-      "reason": "Session proposal and canonical benchmark remain distinct; no canonical roadmap change.",
-      "evidence": "Actual current prepare report, normalized user scope and unchanged canonical source."
+      "reason": "The bounded Field R3 and avatar slice does not close independent or canonical roadmap obligations.",
+      "evidence": "Exact native prepare report and scoped user proposal; no claimed resolution."
     },
     {
       "id": "REPO_ONLY:GLOBAL:K4",
       "action": "KEEP_GAP",
-      "reason": "Session proposal and canonical benchmark remain distinct; no canonical roadmap change.",
-      "evidence": "Actual current prepare report, normalized user scope and unchanged canonical source."
+      "reason": "The bounded Field R3 and avatar slice does not close independent or canonical roadmap obligations.",
+      "evidence": "Exact native prepare report and scoped user proposal; no claimed resolution."
     },
     {
       "id": "REPO_ONLY:GLOBAL:K5",
       "action": "KEEP_GAP",
-      "reason": "Session proposal and canonical benchmark remain distinct; no canonical roadmap change.",
-      "evidence": "Actual current prepare report, normalized user scope and unchanged canonical source."
+      "reason": "The bounded Field R3 and avatar slice does not close independent or canonical roadmap obligations.",
+      "evidence": "Exact native prepare report and scoped user proposal; no claimed resolution."
     },
     {
       "id": "REPO_ONLY:LOCAL:ENGINEERING",
       "action": "KEEP_GAP",
-      "reason": "Session proposal and canonical benchmark remain distinct; no canonical roadmap change.",
-      "evidence": "Actual current prepare report, normalized user scope and unchanged canonical source."
+      "reason": "The bounded Field R3 and avatar slice does not close independent or canonical roadmap obligations.",
+      "evidence": "Exact native prepare report and scoped user proposal; no claimed resolution."
     },
     {
       "id": "REPO_ONLY:LOCAL:OPERATE",
       "action": "KEEP_GAP",
-      "reason": "Session proposal and canonical benchmark remain distinct; no canonical roadmap change.",
-      "evidence": "Actual current prepare report, normalized user scope and unchanged canonical source."
+      "reason": "The bounded Field R3 and avatar slice does not close independent or canonical roadmap obligations.",
+      "evidence": "Exact native prepare report and scoped user proposal; no claimed resolution."
     },
     {
       "id": "REPO_ONLY:LOCAL:VERIFY",
       "action": "KEEP_GAP",
-      "reason": "Session proposal and canonical benchmark remain distinct; no canonical roadmap change.",
-      "evidence": "Actual current prepare report, normalized user scope and unchanged canonical source."
+      "reason": "The bounded Field R3 and avatar slice does not close independent or canonical roadmap obligations.",
+      "evidence": "Exact native prepare report and scoped user proposal; no claimed resolution."
     },
     {
       "id": "REPO_ONLY:RETICULUM:AUDIT4",
       "action": "KEEP_GAP",
-      "reason": "Session proposal and canonical benchmark remain distinct; no canonical roadmap change.",
-      "evidence": "Actual current prepare report, normalized user scope and unchanged canonical source."
+      "reason": "The bounded Field R3 and avatar slice does not close independent or canonical roadmap obligations.",
+      "evidence": "Exact native prepare report and scoped user proposal; no claimed resolution."
     },
     {
       "id": "REPO_ONLY:RETICULUM:CONVERGENCE_DETAIL",
       "action": "KEEP_GAP",
-      "reason": "Session proposal and canonical benchmark remain distinct; no canonical roadmap change.",
-      "evidence": "Actual current prepare report, normalized user scope and unchanged canonical source."
+      "reason": "The bounded Field R3 and avatar slice does not close independent or canonical roadmap obligations.",
+      "evidence": "Exact native prepare report and scoped user proposal; no claimed resolution."
     },
     {
       "id": "REPO_ONLY:RETICULUM:EC_SCOPED_EXIT",
       "action": "KEEP_GAP",
-      "reason": "Session proposal and canonical benchmark remain distinct; no canonical roadmap change.",
-      "evidence": "Actual current prepare report, normalized user scope and unchanged canonical source."
+      "reason": "The bounded Field R3 and avatar slice does not close independent or canonical roadmap obligations.",
+      "evidence": "Exact native prepare report and scoped user proposal; no claimed resolution."
     },
     {
       "id": "REPO_ONLY:RETICULUM:GLOBAL_STOP",
       "action": "KEEP_GAP",
-      "reason": "Session proposal and canonical benchmark remain distinct; no canonical roadmap change.",
-      "evidence": "Actual current prepare report, normalized user scope and unchanged canonical source."
+      "reason": "The bounded Field R3 and avatar slice does not close independent or canonical roadmap obligations.",
+      "evidence": "Exact native prepare report and scoped user proposal; no claimed resolution."
     },
     {
       "id": "REPO_ONLY:RETICULUM:HISTORICAL_F_PHASES",
       "action": "KEEP_GAP",
-      "reason": "Session proposal and canonical benchmark remain distinct; no canonical roadmap change.",
-      "evidence": "Actual current prepare report, normalized user scope and unchanged canonical source."
+      "reason": "The bounded Field R3 and avatar slice does not close independent or canonical roadmap obligations.",
+      "evidence": "Exact native prepare report and scoped user proposal; no claimed resolution."
     },
     {
       "id": "REPO_ONLY:RETICULUM:LOCAL_DEFERRED",
       "action": "KEEP_GAP",
-      "reason": "Session proposal and canonical benchmark remain distinct; no canonical roadmap change.",
-      "evidence": "Actual current prepare report, normalized user scope and unchanged canonical source."
+      "reason": "The bounded Field R3 and avatar slice does not close independent or canonical roadmap obligations.",
+      "evidence": "Exact native prepare report and scoped user proposal; no claimed resolution."
     },
     {
       "id": "REPO_ONLY:RETICULUM:OPERATIONAL_ENTRY",
       "action": "KEEP_GAP",
-      "reason": "Session proposal and canonical benchmark remain distinct; no canonical roadmap change.",
-      "evidence": "Actual current prepare report, normalized user scope and unchanged canonical source."
+      "reason": "The bounded Field R3 and avatar slice does not close independent or canonical roadmap obligations.",
+      "evidence": "Exact native prepare report and scoped user proposal; no claimed resolution."
     },
     {
       "id": "REPO_ONLY:RETICULUM:SOURCE_ORACLES",
       "action": "KEEP_GAP",
-      "reason": "Session proposal and canonical benchmark remain distinct; no canonical roadmap change.",
-      "evidence": "Actual current prepare report, normalized user scope and unchanged canonical source."
+      "reason": "The bounded Field R3 and avatar slice does not close independent or canonical roadmap obligations.",
+      "evidence": "Exact native prepare report and scoped user proposal; no claimed resolution."
     },
     {
       "id": "REPO_ONLY:RETICULUM:TYPED_AND",
       "action": "KEEP_GAP",
-      "reason": "Session proposal and canonical benchmark remain distinct; no canonical roadmap change.",
-      "evidence": "Actual current prepare report, normalized user scope and unchanged canonical source."
+      "reason": "The bounded Field R3 and avatar slice does not close independent or canonical roadmap obligations.",
+      "evidence": "Exact native prepare report and scoped user proposal; no claimed resolution."
     },
     {
-      "id": "SESSION_ONLY:GLOBAL:BOOTSTRAP_DODA",
+      "id": "SESSION_ONLY:GLOBAL:AOSP_FIELD_DODA",
       "action": "KEEP_GAP",
-      "reason": "Session proposal and canonical benchmark remain distinct; no canonical roadmap change.",
-      "evidence": "Actual current prepare report, normalized user scope and unchanged canonical source."
+      "reason": "The bounded Field R3 and avatar slice does not close independent or canonical roadmap obligations.",
+      "evidence": "Exact native prepare report and scoped user proposal; no claimed resolution."
     },
     {
-      "id": "SESSION_ONLY:LOCAL:BOOTSTRAP_EVOLUTION_AUDIT",
+      "id": "SESSION_ONLY:LOCAL:DUAL_AVATAR",
       "action": "KEEP_GAP",
-      "reason": "Session proposal and canonical benchmark remain distinct; no canonical roadmap change.",
-      "evidence": "Actual current prepare report, normalized user scope and unchanged canonical source."
+      "reason": "The bounded Field R3 and avatar slice does not close independent or canonical roadmap obligations.",
+      "evidence": "Exact native prepare report and scoped user proposal; no claimed resolution."
     },
     {
-      "id": "SESSION_ONLY:RETICULUM:BOOTSTRAP_EXTERNAL",
+      "id": "SESSION_ONLY:LOCAL:FIELD_R2",
       "action": "KEEP_GAP",
-      "reason": "Session proposal and canonical benchmark remain distinct; no canonical roadmap change.",
-      "evidence": "Actual current prepare report, normalized user scope and unchanged canonical source."
+      "reason": "The bounded Field R3 and avatar slice does not close independent or canonical roadmap obligations.",
+      "evidence": "Exact native prepare report and scoped user proposal; no claimed resolution."
     },
     {
-      "id": "SESSION_ONLY:RETICULUM:BOOTSTRAP_SOURCE",
+      "id": "SESSION_ONLY:RETICULUM:AVATAR_EXTERNAL",
       "action": "KEEP_GAP",
-      "reason": "Session proposal and canonical benchmark remain distinct; no canonical roadmap change.",
-      "evidence": "Actual current prepare report, normalized user scope and unchanged canonical source."
+      "reason": "The bounded Field R3 and avatar slice does not close independent or canonical roadmap obligations.",
+      "evidence": "Exact native prepare report and scoped user proposal; no claimed resolution."
     },
     {
-      "id": "SESSION_ONLY:RETICULUM:BOOTSTRAP_TARGET_RUNTIME",
+      "id": "SESSION_ONLY:RETICULUM:AVATAR_SOURCE",
       "action": "KEEP_GAP",
-      "reason": "Session proposal and canonical benchmark remain distinct; no canonical roadmap change.",
-      "evidence": "Actual current prepare report, normalized user scope and unchanged canonical source."
+      "reason": "The bounded Field R3 and avatar slice does not close independent or canonical roadmap obligations.",
+      "evidence": "Exact native prepare report and scoped user proposal; no claimed resolution."
+    },
+    {
+      "id": "SESSION_ONLY:RETICULUM:FIELD_EXTERNAL",
+      "action": "KEEP_GAP",
+      "reason": "The bounded Field R3 and avatar slice does not close independent or canonical roadmap obligations.",
+      "evidence": "Exact native prepare report and scoped user proposal; no claimed resolution."
+    },
+    {
+      "id": "SESSION_ONLY:RETICULUM:FIELD_NATIVE",
+      "action": "KEEP_GAP",
+      "reason": "The bounded Field R3 and avatar slice does not close independent or canonical roadmap obligations.",
+      "evidence": "Exact native prepare report and scoped user proposal; no claimed resolution."
+    },
+    {
+      "id": "SESSION_ONLY:RETICULUM:FIELD_SOURCE",
+      "action": "KEEP_GAP",
+      "reason": "The bounded Field R3 and avatar slice does not close independent or canonical roadmap obligations.",
+      "evidence": "Exact native prepare report and scoped user proposal; no claimed resolution."
     }
   ],
   "source_decisions": [],
@@ -522,108 +581,117 @@
   },
   "convergence_trace": {
     "schema": "ikant-roadmap-convergence-trace/2",
-    "base_head": "8ebc04cdd632266e1801fca5f5d83a906d04ad28",
-    "previous_packet": "ce623bc2086109665df6f865903e6c29418c1bd8",
+    "base_head": "dbf985a54085d4860abce82b1686fe95d877843e",
+    "previous_packet": "56f84084d28e8b103683fe5bd2315a5435bf7b97",
     "changes": [
       {
         "path": "README.md",
-        "before": "100644 blob b9d98a445704ad513a566813eba3d9f35cad1cd9",
-        "after": "100644 blob 622c59cda28306dd3731173887bf89cbb59b10f6"
+        "before": "100644 blob 622c59cda28306dd3731173887bf89cbb59b10f6",
+        "after": "100644 blob 9ec2e6420d6d26bdfb856e450127d3e5449edd78"
+      },
+      {
+        "path": "assets/branding/ikant-voice-avatar.png",
+        "before": null,
+        "after": "100644 blob bc621e3300ead2a16f1ec11cebb4ccf2fa44d507"
       },
       {
         "path": "contracts/documentation-reader-dod.json",
-        "before": "100644 blob 68b94d3d9ebdb917722d4d340d6099af3ae6b7c3",
-        "after": "100644 blob a23dd8bb6512f295760dda23249e9c6a981377fe"
+        "before": "100644 blob a23dd8bb6512f295760dda23249e9c6a981377fe",
+        "after": "100644 blob 247633cea350cc4834a84fa53968f4a6a921ab30"
       },
       {
         "path": "contracts/repository-simplification-decisions.json",
-        "before": "100644 blob bd866c5aa72e601f1fec62d697a240e2d0df50e7",
-        "after": "100644 blob dc660f9f8eb27e26b93c2cf496ba559044a941a2"
+        "before": "100644 blob dc660f9f8eb27e26b93c2cf496ba559044a941a2",
+        "after": "100644 blob 59ef0800eb740984436affb43e7e3eb5439c32d7"
+      },
+      {
+        "path": "docs/MCP_FIRST_DEVELOPER.md",
+        "before": "100644 blob 54b11c27ec1131bc2b867c7e5d8356073ff9d7f1",
+        "after": "100644 blob 75a864f74f5390d2db0a186b7923734f409943c8"
       },
       {
         "path": "project/INSTALL_SESSION_CHAT.md",
-        "before": "100644 blob 63dabdaaf3c0e11ab191007106f183391e4bba20",
-        "after": "100644 blob bb2cc674bc9353b1de171f2d2a6e867f9bf7c73f"
+        "before": "100644 blob bb2cc674bc9353b1de171f2d2a6e867f9bf7c73f",
+        "after": "100644 blob 67a537e9432aa3f3f89c2cba866352ef6479f516"
       },
       {
         "path": "project/ONESHELL_PRESENTATION.md",
-        "before": "100644 blob 729fa59a22095649441ede775ade27015954e20f",
-        "after": "100644 blob 98d4e34e4a70c01715cf1f9d61f9d45d90464a39"
+        "before": "100644 blob 98d4e34e4a70c01715cf1f9d61f9d45d90464a39",
+        "after": "100644 blob 1218e15bce5205991235bf452fb057bd326b285a"
       },
       {
         "path": "project/PROMPT.md",
-        "before": "100644 blob c90efccb424ff1bb872d227eee4dbc406f7d9ad1",
-        "after": "100644 blob 8649c14fd8e96b3769089bae3218988b60edd304"
-      },
-      {
-        "path": "scripts/k4-dual-surface-check.mjs",
-        "before": "100644 blob f1c2ef1eaea6717805aa40d5d234e5caf6476001",
-        "after": "100644 blob b2cf50585f0182f4e5fa90f4a18a39bfdc9e6d35"
-      },
-      {
-        "path": "test/e2e.test.mjs",
-        "before": "100644 blob af0b52d17e55ac903a5e5fe98baef42bd75945ab",
-        "after": "100644 blob 235c5543b9eb4b1f61680829f0ff3a7b507e5c47"
-      },
-      {
-        "path": "test/handoff-link-live-contract.test.mjs",
-        "before": "100644 blob f03210f77e0c4cc98911d456f04e552373d53c37",
-        "after": "100644 blob 785636e7ed48a7f8afa47e39aea28e5b28f553d7"
+        "before": "100644 blob 8649c14fd8e96b3769089bae3218988b60edd304",
+        "after": "100644 blob e3863a341849b07db2bf89cf05f02dbdc538c628"
       },
       {
         "path": "test/oneshell-presentation-owner.test.mjs",
-        "before": "100644 blob 6cfa6f32706cb2e0feee58f923e51a4fe099f37d",
-        "after": "100644 blob a6ee98d8a54b872406aba60553a47135e78d61cc"
+        "before": "100644 blob a6ee98d8a54b872406aba60553a47135e78d61cc",
+        "after": "100644 blob 8704bca5310a532b2a56d95954dfd6a5b12e7b73"
       },
       {
-        "path": "test/oneshell-r0-project-source.test.mjs",
-        "before": "100644 blob d2aa29428697b9f50271d4ea33cffd87f807e049",
-        "after": "100644 blob abe24fe3f9384a563e703d9d692a7cbc649b2be2"
-      },
-      {
-        "path": "test/pr3-contract.test.mjs",
-        "before": "100644 blob 5f4b76e04ee2730789aa61297e1accc5e2db7401",
-        "after": "100644 blob 984e97e1c994ade95c8413454ac8027369b5456e"
-      },
-      {
-        "path": "test/progressive-bootstrap.test.mjs",
-        "before": "100644 blob 14b92de2f9ce0e7b76ce652bd4dbc8a02d6d70e6",
-        "after": "100644 blob 9fb3f273235ed719ffff58f2b2055e3188991551"
+        "path": "test/session-host-language.test.mjs",
+        "before": "100644 blob 90029bffcf58b7ed7a52785a1941f495b8377cca",
+        "after": "100644 blob 6d641a199c6794016aacb9eb688e00d933154de3"
       }
     ],
     "before_next": "ENGINEERING",
     "after_next": "ENGINEERING",
     "decision": "REPLAN",
-    "intent": "Integrate initial source links with explicit role and pin, technically circumscribed epistemic governance and accessible progressive reading, preserving the dual interlocutor experience.",
-    "before_assessment": "Final audit lacked source links in header, and its initial H0 rule admitted only Atlas plus ZIP. CTO details were optional on request rather than an immediately reachable reading path.",
-    "after_assessment": "Initial published tree: 1642/1646 native tests passed; four README source-oracle failures refuted complete consumer parity. Restored the first-screen epistemic boundary and explicit non-native ChatGPT bridge; 18/18 focused native tests passed with unchanged oracles. Full successor CI and external field evidence remain open.",
-    "next_action": "Run successor native suite and GitHub CI on the same PR; inspect each failure and preserve all inherited AND gates. Independently witness installed Host frames and reading paths.",
-    "rollback": "Discard isolated candidate or reverse exact delta including generated packets; do not switch live pin, alter state/consent or replay cognitive input.",
+    "intent": "Retain Field R3 and add distinct compact iKant and Host avatars within existing OneShell roles, without changing admitted A or handoff ABI.",
+    "before_assessment": "The supplied field PDF reports missing logo and Atlas, discovery delay, then a mismatch, timeout and indeterminate ledger; exact carrier records are unavailable.",
+    "after_assessment": "Prior Field R3 was green (21/21 workflows). Dual-avatar candidate native full suite refuted anatomy path completeness (1650/1651); five GitHub workflows failed in historical source consumers. Exact measured README and developer-guide snapshot now includes the new PNG; all prior main transitions and prior published Git commits retained. Exact successor full CI and actual Host witness remain open.",
+    "next_action": "Run unchanged anatomy and reader oracles, full successor suite and CI on the same PR; require separate installed Host display and independent field witness.",
+    "rollback": "Reverse exact source and generated binding delta or discard local branch; do not modify any existing cognitive session or retry an uncertain request.",
     "external": "BLOCKED_EXTERNAL",
     "attestation": "HOST_REPORTED_NOT_INDEPENDENTLY_ATTESTED",
     "falsifiers": [
       {
-        "hypothesis": "Prior welcome already exposes repository identity and technical depth without obscuring transfer.",
-        "counterexample": "Prior prompt only allowed Atlas as extra initial link, and progressive depth only on demand; missing top source header and visible engineering reading path.",
-        "oracle": "Read prior candidate source and compare against explicit user contract.",
+        "hypothesis": "A green source and CI contract guarantees the installed welcome delivers its assets and an uninterrupted dialogue.",
+        "counterexample": "Field export pages 3, 7 and 17-20 report missing assets and relay mismatch/timeout/indeterminate; no original carrier logs.",
+        "oracle": "User-provided field PDF, visual and reported observations only.",
         "status": "REFUTED"
       },
       {
-        "hypothesis": "New source and reading path preserve provenance, exact A, fallback and separation from transfer.",
-        "counterexample": "A changed live pin, forged source identity, hidden source/limits, unverified operational link or collapsed fallback must fail the source and reference oracle.",
-        "oracle": "test/handoff-link-live-contract.test.mjs Welcome source and Welcome reading tests.",
+        "hypothesis": "A mismatched or late completion cannot fill A or create a witnessed turn on the genuine local relay.",
+        "counterexample": "Remove requestId, challenge, digest or exact key check physically and send the mismatching completion.",
+        "oracle": "test/session-host-language.test.mjs AOSP FIELD-R2; four distinct assertion failures in isolated mutant commits.",
         "status": "PASS_SCOPED"
       },
       {
-        "hypothesis": "Installed ChatGPT obeys the routing, source presentation and accessible reading contract.",
-        "counterexample": "One fabricated current source, unreadable disclosure without fallback, lost A or incorrect reader understanding refutes field acceptance.",
-        "oracle": "Independent actual installed prompt-only Project frames and reader tasks.",
+        "hypothesis": "The actual Host can display and recover the same session using the refined contract.",
+        "counterexample": "Missing logo or Atlas, unsupported disclosure, substitution of A or repeated uncertain turn.",
+        "oracle": "Independent installed Host frame and minimized carrier JSONL witness.",
         "status": "BLOCKED_EXTERNAL"
       },
       {
-        "hypothesis": "Initial source-led welcome preserves every inherited README oracle.",
-        "counterexample": "Full suite found EPI_ROOT_FIRST_SCREEN, explicit non-native ChatGPT bridge and admission boundary regressions (four failed tests).",
-        "oracle": "test/cognitive-documentation-contract.test.mjs and test/readme-reticular.test.mjs: 18/18 after repair; no oracle changes.",
+        "hypothesis": "Field R1 prompt contraction preserves every inherited first-event oracle.",
+        "counterexample": "Initial extended native suite 257/260 passed; three inherited assertions rejected the missing immediate EDU event clause.",
+        "oracle": "test/session-handoff.test.mjs and test/session-host-ingress.test.mjs; restore both requirements without changing oracles.",
+        "status": "REFUTED"
+      },
+      {
+        "hypothesis": "A lexical shortening of the no-seventh-slot guarantee preserves all inherited source oracles.",
+        "counterexample": "Four focused native source assertions require exact wording no seventh semantic slot; 60/64 pass on rejected compression.",
+        "oracle": "test/oneshell-r0-project-source.test.mjs and test/pr3-contract.test.mjs; restore wording; retain six-region enumeration.",
+        "status": "REFUTED"
+      },
+      {
+        "hypothesis": "Six-region enumeration alone satisfies inherited explicit cardinality oracles.",
+        "counterexample": "62/64 focused tests on eaf801e; exact six regions wording still required.",
+        "oracle": "Restore both exact cardinality expressions; contract source tests pass before rebinding.",
+        "status": "REFUTED"
+      },
+      {
+        "hypothesis": "Dual avatar metadata preserves separation and exact admitted A while allowing accessible fallback.",
+        "counterexample": "Mutate portrait bytes or clauses permitting incorrect attribution, tile substitution, hidden label or re-dispatch.",
+        "oracle": "test/oneshell-presentation-owner.test.mjs; 22 physical source and asset lesions, 13/13 owner tests.",
+        "status": "PASS_SCOPED"
+      },
+      {
+        "hypothesis": "Adding a tracked optional avatar leaves every historical engineering anatomy consumer satisfied.",
+        "counterexample": "Full native suite 1650/1651 on the initial dual-avatar tree: ANATOMY_TRACKED_PATHS rejected the old snapshot missing the new PNG. Five remote workflow failures observed in historical consumer steps.",
+        "oracle": "test/repository-simplification-contract.test.mjs: Engineering measured anatomy; exact Git snapshot, K1 and handoff perimeter; no change to oracle.",
         "status": "REFUTED"
       }
     ],
@@ -632,25 +700,27 @@
       "destination": "TECHNICAL_ENTERPRISE_CANDIDATE_NOT_RELEASE",
       "selected_obligation": "E2:H1-H6",
       "next_obligation": "E2:H2-H6",
-      "alternative": "Retain minimal welcome, add a separate HTML/UI runtime, or evolve the existing sole presentation owner with visible source metadata and an accessible in-flow disclosure; select the third.",
-      "risk": "Native Host availability, source-role misattribution, link isolation, prompt budget, inaccessible disclosure and unsupported benefit claims. Model oracles cannot certify open-language Host behavior.",
-      "survivors": "Full successor suite and actual Host/reader evidence open; finite source/model tests are not Host compliance.",
-      "stop_or_replan_reason": "Full native suite refuted README consumer parity. Repair only README and exact source bindings; retain canonical ENGINEERING route and external obligations.",
+      "alternative": "Retain Field R3, introduce a second visual owner, or use one pinned portrait plus native neutral glyph in existing owner; choose the latter with full text fallback.",
+      "risk": "Actual Host avatar visibility and carrier correlation remain external; the optional PNG is not inside the handoff; operator authorized redistribution; native renderer availability remains unverified.",
+      "survivors": "Full repaired successor suite and CI, exact Host rendering, asset availability and original relay cause remain open.",
+      "stop_or_replan_reason": "Full candidate native suite refuted measured anatomy completeness after adding a tracked PNG. Recompute snapshot and distribution counts, preserve original oracle and source history; continue same PR.",
       "impacts": {
         "BOOTSTRAP": {
           "decision": "REQUALIFIED",
           "changed_paths": [
             "README.md",
             "contracts/documentation-reader-dod.json",
+            "docs/MCP_FIRST_DEVELOPER.md",
             "project/INSTALL_SESSION_CHAT.md",
             "project/ONESHELL_PRESENTATION.md",
             "project/PROMPT.md"
           ],
-          "reason": "Runtime bootstrap unchanged; delivered owner bytes and intro/Atlas setup changed.",
-          "consumer_evidence": "Prior audit evidence remains historical. Current source/reference test results are scoped; exact-head native and external qualification remain separate.",
+          "reason": "Existing setup owner changed; preserve source and runtime effect boundaries, no new owner or ABI.",
+          "consumer_evidence": "New PNG is outside the 27-file handoff; measured source snapshot and delivered document bindings updated. Existing delivery oracles must requalify exact successor.",
           "oracles": [
             "test/progressive-bootstrap.test.mjs",
-            "test/session-handoff.test.mjs"
+            "test/session-handoff.test.mjs",
+            "test/session-host-language.test.mjs"
           ]
         },
         "HANDOFF": {
@@ -658,15 +728,17 @@
           "changed_paths": [
             "README.md",
             "contracts/documentation-reader-dod.json",
+            "docs/MCP_FIRST_DEVELOPER.md",
             "project/INSTALL_SESSION_CHAT.md",
             "project/ONESHELL_PRESENTATION.md",
             "project/PROMPT.md"
           ],
-          "reason": "No builder, verifier or ABI change; complete source lock and 27 entries requalified in extracted relay.",
-          "consumer_evidence": "Prior audit evidence remains historical. Current source/reference test results are scoped; exact-head native and external qualification remain separate.",
+          "reason": "Existing setup owner changed; preserve source and runtime effect boundaries, no new owner or ABI.",
+          "consumer_evidence": "New PNG is outside the 27-file handoff; measured source snapshot and delivered document bindings updated. Existing delivery oracles must requalify exact successor.",
           "oracles": [
             "test/session-handoff.test.mjs",
-            "scripts/verify-delivered-session.mjs"
+            "scripts/verify-delivered-session.mjs",
+            "test/session-host-language.test.mjs"
           ]
         },
         "PROMPT": {
@@ -676,8 +748,8 @@
             "project/ONESHELL_PRESENTATION.md",
             "project/PROMPT.md"
           ],
-          "reason": "Prompt-only welcome names both repositories and visible technical depth, without changing permission/dispatch boundaries.",
-          "consumer_evidence": "Prior audit evidence remains historical. Current source/reference test results are scoped; exact-head native and external qualification remain separate.",
+          "reason": "Existing setup owner changed; preserve source and runtime effect boundaries, no new owner or ABI.",
+          "consumer_evidence": "Field R2 source and runtime regression test passed before generated rebinding; full successor checks and actual Host remain separate.",
           "oracles": [
             "test/pr3-contract.test.mjs",
             "test/v5-prompt-mutant-sensitivity.test.mjs",
@@ -691,8 +763,8 @@
             "project/ONESHELL_PRESENTATION.md",
             "project/PROMPT.md"
           ],
-          "reason": "Initial R0 source metadata, explicit source roles/pins and one accessible technical disclosure; preserve exact A, operational ZIP and refresh isolation.",
-          "consumer_evidence": "Prior audit evidence remains historical. Current source/reference test results are scoped; exact-head native and external qualification remain separate.",
+          "reason": "Existing OneShell owner adds pinned optional portrait and native neutral terminal glyph; PNG is presentation data only.",
+          "consumer_evidence": "13/13 owner tests and 22 source or asset lesions passed; actual renderer and full exact successor suite remain separate.",
           "oracles": [
             "test/oneshell-presentation-owner.test.mjs",
             "test/oneshell-r0-project-source.test.mjs",
@@ -706,8 +778,8 @@
             "project/ONESHELL_PRESENTATION.md",
             "project/PROMPT.md"
           ],
-          "reason": "One ZIP; informational source header and Atlas, exact digest/identity/consent, and full inline fallback.",
-          "consumer_evidence": "Prior audit evidence remains historical. Current source/reference test results are scoped; exact-head native and external qualification remain separate.",
+          "reason": "Existing setup owner changed; preserve source and runtime effect boundaries, no new owner or ABI.",
+          "consumer_evidence": "Field R2 source and runtime regression test passed before generated rebinding; full successor checks and actual Host remain separate.",
           "oracles": [
             "test/session-handoff.test.mjs",
             "test/documentation-reticulum.test.mjs",
@@ -721,11 +793,12 @@
             "project/ONESHELL_PRESENTATION.md",
             "project/PROMPT.md"
           ],
-          "reason": "Existing diary source untouched; delivery, opt-out and no replay remain qualified by extracted relay.",
-          "consumer_evidence": "Prior audit evidence remains historical. Current source/reference test results are scoped; exact-head native and external qualification remain separate.",
+          "reason": "Existing setup owner changed; preserve source and runtime effect boundaries, no new owner or ABI.",
+          "consumer_evidence": "Field R2 source and runtime regression test passed before generated rebinding; full successor checks and actual Host remain separate.",
           "oracles": [
             "test/session-handoff.test.mjs",
-            "test/diary-single-consent.test.mjs"
+            "test/diary-single-consent.test.mjs",
+            "test/session-host-language.test.mjs"
           ]
         }
       },
