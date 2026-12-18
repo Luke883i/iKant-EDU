@@ -18,6 +18,9 @@ MAX_FILE = 262144
 MAX_ENTRIES = 64
 VERIFIER_PATH = "scripts/verify-session-handoff.py"
 BRAND_PATH = "assets/branding/ikant-oneshell.png"
+FIELD_HOST_PROFILE = "FIELD3_HOST_EXTENSION/1"
+FIELD_HOST_FILES = {"scripts/session-host-carrier.py", "scripts/oneshell-field-projection.py",
+                    "assets/branding/ikant-voice-avatar.png"}
 BRAND_TITLES = {"iKant OneShell", "OneShell v.1.0 - iKant"}
 SETUP_FILES = {
     "project/PROMPT.md", "project/ONESHELL_PRESENTATION.md",
@@ -95,7 +98,7 @@ def verify_and_extract(archive_path, expected_head, expected_archive_sha256, des
                 if (
                     not valid_name(item.filename)
                     or item.filename in entries
-                    or (item.filename not in ("source-lock.json", VERIFIER_PATH, BRAND_PATH) and item.filename not in LEGACY_SETUP_FILES and not permitted_runtime_file(item.filename))
+                    or (item.filename not in ("source-lock.json", VERIFIER_PATH, BRAND_PATH) and item.filename not in LEGACY_SETUP_FILES and item.filename not in FIELD_HOST_FILES and not permitted_runtime_file(item.filename))
                     or item.is_dir()
                     or item.flag_bits & 1
                     or item.file_size > MAX_FILE
@@ -170,11 +173,28 @@ def verify_and_extract(archive_path, expected_head, expected_archive_sha256, des
             or git_sha(image) != brand.get("sha")
             or hashlib.sha256(image).hexdigest() != brand.get("sha256")):
         fail("BRAND_ASSET_MISMATCH")
+    # Optional extension is orthogonal to the existing cognitive source-lock
+    # profile. A legacy archive remains valid; a partial extension never is.
+    host = lock.get("handoff_host")
+    host_paths = set()
+    if "handoff_host" in lock:
+        if profile != "OS2_SINGLE_OWNER" or not isinstance(host, dict) or set(host) != {"profile", "components"} or host.get("profile") != FIELD_HOST_PROFILE:
+            fail("HOST_PROFILE_INVALID")
+        rows = host.get("components")
+        if not isinstance(rows, list) or len(rows) != len(FIELD_HOST_FILES) or any(not isinstance(x, dict) or set(x) != {"path", "sha", "sha256"} for x in rows):
+            fail("HOST_COMPONENT_SET")
+        if {x.get("path") for x in rows} != FIELD_HOST_FILES:
+            fail("HOST_COMPONENT_SET")
+        for row in rows:
+            data = entries.get(row["path"])
+            if data is None or git_sha(data) != row["sha"] or hashlib.sha256(data).hexdigest() != row["sha256"]:
+                fail("HOST_COMPONENT_MISMATCH")
+        host_paths = FIELD_HOST_FILES
     if (len(paths) != len(blobs) or len(set(paths)) != len(blobs)
-            or len(entries) != len(blobs) + len(expected_setup) + 3
+            or len(entries) != len(blobs) + len(expected_setup) + 3 + len(host_paths)
             or not isinstance(verifier, dict)
             or verifier.get("path") != VERIFIER_PATH
-            or set(entries) != set(paths + list(expected_setup) + ["source-lock.json", VERIFIER_PATH, BRAND_PATH])
+            or set(entries) != (set(paths + list(expected_setup) + ["source-lock.json", VERIFIER_PATH, BRAND_PATH]) | host_paths)
             or git_sha(entries[VERIFIER_PATH]) != verifier.get("sha")
             or hashlib.sha256(entries[VERIFIER_PATH]).hexdigest() != verifier.get("sha256")):
         fail("FILE_SET_OR_VERIFIER_DRIFT")
@@ -201,7 +221,7 @@ def verify_and_extract(archive_path, expected_head, expected_archive_sha256, des
     return {"schema":"ikant-session-handoff-verifier/1","head":expected_head,"files":len(entries),
             "archive_sha256":expected_archive_sha256,
             "origin":"ARCHIVE_DIGEST_CHECKED_SUPPLIER_NOT_ATTESTED","network":"NOT_USED",
-            "handoff_intro":intro}
+            "handoff_intro":intro, **({"handoff_host":host,"presentation_binding":next(x for x in setup if x["path"]=="project/ONESHELL_PRESENTATION.md")} if host_paths else {})}
 
 
 if __name__ == "__main__":

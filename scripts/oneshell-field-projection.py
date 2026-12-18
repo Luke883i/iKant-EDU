@@ -35,8 +35,8 @@ def blob(data):
     return hashlib.sha1(f'blob {len(data)}\0'.encode() + data).hexdigest()
 
 
-def load_matrix(root=ROOT):
-    raw = (root / 'project/ONESHELL_PRESENTATION.md').read_text(encoding='utf-8')
+def load_matrix(root=ROOT, *, raw=None):
+    if raw is None:raw = (root / 'project/ONESHELL_PRESENTATION.md').read_text(encoding='utf-8')
     section = raw.split('<!-- FIELD_MATRIX_BEGIN -->')[1].split('<!-- FIELD_MATRIX_END -->')[0]
     result = json.loads(section.split('```json\n')[1].split('```')[0])
     need(result['schema'] == 'ikant-oneshell-field-matrix/1' and type(result['authority']) is int
@@ -301,6 +301,86 @@ def fallback_regions(frame, matrix):
             'PROVA':{'summary':plan['summaries'],'facts':plan['atoms'],'originals':plan['originals'],'link':frame.get('link')},
             'EDGE':plan['edge'],'NEXT':{'text':plan['next'],'intents':plan['actions']},
             'authority':0,'reading_effect':'NONE','native_ui_attested':False}
+
+
+def field3_frame(frame, snapshot=None):
+    """Specialize an observed FIELD/2 frame; no new cognitive admission."""
+    from copy import deepcopy
+    f = deepcopy(frame)
+    if f['A']:
+        need(snapshot is not None, 'FIELD3_SNAPSHOT_REQUIRED')
+        for k in ('failed','reconciling','diary_control_pending','delivery_gap'):
+            need(type(snapshot.get(k)) is bool, 'FIELD3_OBSERVATION_MISSING')
+            f['domains']['HOST'][k] = snapshot[k]
+        f['domains']['DISPLAY']['matrix'] = 'FIELD/3'
+        if snapshot['failed']: f['edge'].append('CARRIER_FAILED — nessun nuovo effetto.')
+        if snapshot['reconciling']: f['edge'].append('RECONCILIATION_PENDING — solo stesso ID.')
+    if not any('R0_RENDER_BLOCKED_EXTERNAL' in x for x in f['edge']):
+        f['edge'].append('R0_RENDER_BLOCKED_EXTERNAL — visibilità nativa non attestata.')
+    if f['A'] and not any('R2_AVATAR_BLOCKED' in x for x in f['edge']):
+        f['edge'].append('R2_AVATAR_BLOCKED — visibilità nativa non attestata.')
+    # Non-turn summaries cannot infer adoption from a source pin alone.
+    if not f['A']:
+        f['summaries'] = [['Core','Pronto, nessun nuovo turno' if f['phase']=='READY' else 'Nessuna nuova A'],
+                          ['Carrier','Identità locale corrispondente' if f['phase']=='READY' else 'CARRIER_ADOPTION_UNKNOWN']]
+    return f
+
+
+def canonical_hash(value):
+    return sha(json.dumps(value,ensure_ascii=False,sort_keys=True,separators=(',',':'),allow_nan=False))
+
+
+def field3_projection(frame, matrix, capability='markdown_only'):
+    """Strict adoption view. Actual native delivery and independent identity stay open."""
+    spec = matrix.get('field3_profile') or {}
+    need(spec.get('schema')=='ikant-field-adoption-profile/1' and spec.get('native_attestation')=='EXTERNAL_ONLY'
+         and spec.get('reading_effect')=='NONE' and set(spec.get('required',{}))=={x['id'] for x in matrix['phases']}, 'FIELD3_PROFILE_INVALID')
+    plan=semantic_plan(frame,matrix,capability)
+    fields={x['id']:x['value'] for x in plan['atoms']}
+    required=set(spec['required'][frame['phase']])
+    if frame.get('link'):required.update(spec['required_if_link'])
+    need(required and required<=set(matrix['semantic_profile']['fields']) and required<=set(fields),'FIELD3_REQUIRED_ATOM_MISSING')
+    need(not frame.get('link') or fields['HOST.handoff.head']==fields['HOST.source_head'],'FIELD3_HANDOFF_PIN_MISMATCH')
+    need(any('R0_RENDER_BLOCKED_EXTERNAL' in x for x in plan['edge']),'FIELD3_R0_GAP_MISSING')
+    if frame['A']:
+        host=frame['domains']['HOST']; receipt=frame['domains']['CORE']['receipt']; diary=frame['domains']['DIARY']; originals=frame['machine_originals']
+        closed=host['closure']
+        need((frame['phase']=='ADMITTED')==closed and (not closed or (host['pending'] is False
+             and host['journal_readback']=='MATCHED_LOCAL_READBACK' and host['phase']=='TERMINAL'
+             and host['terminal_basis'] in ('OWNER_AND_DIARY_OBSERVED','SAME_ID_LOCAL_READBACK')
+             and not host['failed'] and not host['reconciling'] and diary['status'] in ('CREATED_SCOPED','DOCUMENT_NOT_CREATED'))), 'FIELD3_CLOSURE_CONTRADICTION')
+        need(receipt.get('source_git_head',host['source_head'])==host['source_head']
+             and receipt.get('identity_projection_sha256',fields['CORE.identity.projection_sha256'])==fields['CORE.identity.projection_sha256']
+             and fields['DISPLAY.matrix']=='FIELD/3','FIELD3_SOURCE_OR_PROFILE_MISMATCH')
+        expected=[['Core',f"Turno {receipt['turn']} · A integra"],['Carrier','Pin verificato · TERMINAL' if closed else 'Chiusura UNKNOWN'],['Diario',diary['status']]]
+        need(frame['summaries']==expected,'FIELD3_SUMMARY_CONTRADICTION')
+        markers=['R2_AVATAR_BLOCKED']
+        if not closed:markers.append('CARRIER_CLOSURE_UNKNOWN')
+        if not host['child_alive']:markers.append('PROCESS_NOT_LIVE')
+        for key,marker in [('failed','CARRIER_FAILED'),('reconciling','RECONCILIATION_PENDING'),('diary_control_pending','DIARY_CONTROL_PENDING'),('delivery_gap','DELIVERY_GAP')]:
+            if host[key]:markers.append(marker)
+        need(originals['EDGE'] in plan['edge'] and all(any(x in y for y in plan['edge']) for x in markers),'FIELD3_MATERIAL_GAP_MISSING')
+        safe=closed and host['child_alive'] and not any(host[k] for k in ('failed','reconciling','diary_control_pending','delivery_gap'))
+        expected_next='Nessuna azione tecnica richiesta.' if safe else 'Non ripetere il turno; verificare la disposizione originale.'
+        need(plan['next']==expected_next,'FIELD3_UNSAFE_NEXT')
+    else:
+        expected=[['Core','Pronto, nessun nuovo turno' if frame['phase']=='READY' else 'Nessuna nuova A'],['Carrier','Identità locale corrispondente' if frame['phase']=='READY' else 'CARRIER_ADOPTION_UNKNOWN']]
+        need(frame['summaries']==expected,'FIELD3_SUMMARY_CONTRADICTION')
+    # One value graph, not separate native and inline evidence sets. Asset bytes
+    # are not exported as data URLs for native rendering.
+    assets={k:{'bytes_status':v['status'],'blob':v.get('blob'),'sha256':v.get('sha256'),
+               'native_visible':'NOT_ATTESTED'} for k,v in frame['assets'].items()}
+    plan.update({'profile':'FIELD/3','phase':frame['phase'],'order':KEYS[:], 'frame_count':1,'host':frame['host'],
+                 'link':frame.get('link'),'assets':assets,'required_count':len(required),
+                 'required_matched':len(required & set(fields)),'atom_inventory_sha256':canonical_hash(plan['atoms']),
+                 'native_delivery':'NOT_ATTESTED','requested_capability':capability})
+    return {'plan':plan,'plan_sha256':canonical_hash(plan),'authored_match':'NOT_ATTESTED','native_delivery':'NOT_ATTESTED'}
+
+
+def compare_authored(expected, authored):
+    """Compare a supplied proposed payload, not the actual ChatGPT UI."""
+    return {'status':'MATCHED_SUPPLIED_PAYLOAD_ONLY' if expected.get('plan_sha256')==canonical_hash(expected['plan']) and expected['plan']==authored else 'AUTHORED_PAYLOAD_MISMATCH',
+            'native_ui_attested':False,'reading_effect':'NONE'}
 
 
 def css(matrix):
