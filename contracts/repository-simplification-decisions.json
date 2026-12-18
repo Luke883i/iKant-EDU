@@ -5148,6 +5148,91 @@
           }
         }
       ]
+    },
+    {
+      "schema": "ikant-source-successor/1",
+      "source_base_sha": "e0f569095b7f6f7c8f5a3f209249e21fbfcaa3ce",
+      "source_base_tree": "de2d3f23da007867f52e1de450afd681e4d58dfb",
+      "authority": 0,
+      "external_release": "BLOCKED_EXTERNAL",
+      "files": [
+        {
+          "path": "README.md",
+          "before": {
+            "mode": "100644",
+            "sha": "9ec2e6420d6d26bdfb856e450127d3e5449edd78"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "697037d1938e7484d9c681716bfdf0ca1f36f925"
+          }
+        },
+        {
+          "path": "contracts/documentation-reader-dod.json",
+          "before": {
+            "mode": "100644",
+            "sha": "247633cea350cc4834a84fa53968f4a6a921ab30"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "054dcac60c85d468860282d58c295200cae69d80"
+          }
+        },
+        {
+          "path": "docs/MCP_FIRST_DEVELOPER.md",
+          "before": {
+            "mode": "100644",
+            "sha": "75a864f74f5390d2db0a186b7923734f409943c8"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "e2d9f845f0013a1708af9e15c02867a052872891"
+          }
+        },
+        {
+          "path": "project/INSTALL_SESSION_CHAT.md",
+          "before": {
+            "mode": "100644",
+            "sha": "67a537e9432aa3f3f89c2cba866352ef6479f516"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "4195ac841fc711a0c1ec60c583895de575e18939"
+          }
+        },
+        {
+          "path": "scripts/falsify-session-host-carrier.py",
+          "before": null,
+          "after": {
+            "mode": "100644",
+            "sha": "15676abd1d73b35c9cc3d52bc768adf55b65a871"
+          }
+        },
+        {
+          "path": "scripts/session-host-carrier.py",
+          "before": null,
+          "after": {
+            "mode": "100644",
+            "sha": "62846ad00a28c0e6307dc146b2610670d17be989"
+          }
+        },
+        {
+          "path": "test/session-host-carrier-test.py",
+          "before": null,
+          "after": {
+            "mode": "100644",
+            "sha": "377bfef8430defb0db18303dbcf8dffdd25dd429"
+          }
+        },
+        {
+          "path": "test/session-host-carrier.test.mjs",
+          "before": null,
+          "after": {
+            "mode": "100644",
+            "sha": "ae3bbed8981197f9afabbb7e3fcebf8775ea8f25"
+          }
+        }
+      ]
     }
   ]
 }
