@@ -5052,6 +5052,17 @@
       "external_release": "BLOCKED_EXTERNAL",
       "files": [
         {
+          "path": "README.md",
+          "before": {
+            "mode": "100644",
+            "sha": "622c59cda28306dd3731173887bf89cbb59b10f6"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "9ec2e6420d6d26bdfb856e450127d3e5449edd78"
+          }
+        },
+        {
           "path": "assets/branding/ikant-voice-avatar.png",
           "before": null,
           "after": {
@@ -5067,7 +5078,18 @@
           },
           "after": {
             "mode": "100644",
-            "sha": "8060fe0a0718ad9a5be4da6fbbc8ab4e5521be9f"
+            "sha": "247633cea350cc4834a84fa53968f4a6a921ab30"
+          }
+        },
+        {
+          "path": "docs/MCP_FIRST_DEVELOPER.md",
+          "before": {
+            "mode": "100644",
+            "sha": "54b11c27ec1131bc2b867c7e5d8356073ff9d7f1"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "75a864f74f5390d2db0a186b7923734f409943c8"
           }
         },
         {
