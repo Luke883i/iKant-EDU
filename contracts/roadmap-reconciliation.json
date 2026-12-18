@@ -4,11 +4,11 @@
   "benchmark_blob": "24378f0428fefe3dcdbe4caa546c7f11b8b4cc54",
   "candidate_blob": "24378f0428fefe3dcdbe4caa546c7f11b8b4cc54",
   "source_status": "SESSION_PROPOSAL_REPORTED",
-  "origin": "Authorized minimized R2 development proposal, structured comparison via exact pinned pure comparator and observed Git trees; native CLI preparation not yet observed, no independent acceptance.",
+  "origin": "Authorized R2 development proposal with PR166 exact native CI counterexamples and bounded corrective source trace; original structured session proposal retained, native corrected-tree preparation/verification required.",
   "authority": "PROPOSAL_ONLY_NO_APPROVAL",
   "relay": "REQUIRED_NOT_ATTESTED",
   "selected": "ENGINEERING / E2:H2-H6 / OneShell E2E R2",
-  "next_action": "Native authentic checkout snapshot, inventory, prepare/verify and census; maintain SOURCE AND TARGET_RUNTIME AND EXTERNAL.",
+  "next_action": "Run authentic native roadmap prepare/verify, census generation and full inherited voting oracles on corrected successor; rerun physical prompt, anatomy and registry controls; keep actual client witness open.",
   "session": {
     "global": [
       {
@@ -1103,19 +1103,34 @@
         "after": "100644 blob 2757122d13784d9c6c08c9494e3dbedfe7b4fc3f"
       },
       {
+        "path": "README.md",
+        "before": "100644 blob b10727f8fda72010b2b419d01e834aa1c935d99b",
+        "after": "100644 blob c5ac6a804127d70678aa9e7ce9b5c02413a4a3fb"
+      },
+      {
         "path": "archive/research/oneshell-reconvergence-r2.md",
         "before": null,
-        "after": "100644 blob 653aff675f5dbce989be99dd95c571d14cd0c303"
+        "after": "100644 blob d1ba60453b7a3d6b7bf1d19f970e3974710144d1"
       },
       {
         "path": "contracts/documentation-reader-dod.json",
         "before": "100644 blob 971ec5201621fb5ca51cb14d6d1599569c9b059b",
-        "after": "100644 blob 1d33c7948d136ea92298a2411a170852655dfad1"
+        "after": "100644 blob f05df452b1fc087bd7e1493c5d4517df6451e12b"
       },
       {
         "path": "contracts/repository-simplification-decisions.json",
         "before": "100644 blob e1394f97dd9715b96ca3ea8d98a1e4e8f27d46ff",
-        "after": "100644 blob 36a48d85dc8d88e8e5fce952ab9a2eb4463493b5"
+        "after": "100644 blob a342d403d394e4bd6d3eb323cad15db911d359a0"
+      },
+      {
+        "path": "docs/DOCUMENTATION_REGISTER.md",
+        "before": "100644 blob fbb9877c0d7f168be77a56cfb430e72496452e25",
+        "after": "100644 blob d2c1617b6b191d17964c1b957a59cecc9061a3db"
+      },
+      {
+        "path": "docs/MCP_FIRST_DEVELOPER.md",
+        "before": "100644 blob 32373bb9fdaf19b173cedc5a042d3e9910f3f01c",
+        "after": "100644 blob d34a29b514d38895348f394c00d8a53922568f94"
       },
       {
         "path": "project/INSTALL_SESSION_CHAT.md",
@@ -1130,7 +1145,7 @@
       {
         "path": "project/PROMPT.md",
         "before": "100644 blob e3863a341849b07db2bf89cf05f02dbdc538c628",
-        "after": "100644 blob 496e4951f13a97c8daa06a529afb7fb8b9c066e2"
+        "after": "100644 blob ef1bbfbf0d526f6609e99bee1acb543e0a8a78e4"
       },
       {
         "path": "scripts/oneshell-field-projection.py",
@@ -1155,11 +1170,11 @@
     ],
     "before_next": "ENGINEERING",
     "after_next": "ENGINEERING",
-    "decision": "KEEP",
-    "intent": "Transplant exact R2 and minimized research lineage; reconcile existing Host trust, adoption, rendering, consent and recovery defects.",
-    "before_assessment": "FIELD/3 BASE native CI green; actual client acceptance open. R1/R2 lab found pre-digest verifier and stale diary re-eligibility defects.",
-    "after_assessment": "Nine R2 blobs identical to manifest, new append-only source transition; local 116/116 software and 33/33 browser repeat. Exact successor native CI and client acceptance open.",
-    "next_action": "Execute native snapshot, inventory, prepare and verify; generate census and run full successor voting CI; qualify fresh authorized target and independent client witness.",
+    "decision": "REPLAN",
+    "intent": "Repair exact PR166 native consumer regressions while preserving all R2 findings, reticular DoD and unchanged cognitive Core.",
+    "before_assessment": "BASE green; exact R2 original candidate fb4c409b50d4576e01b28d2e9aca0f990740e447 had eight failed workflow runs. DOC R01, anatomy source perimeter, and inherited prompt physical baseline failed.",
+    "after_assessment": "Source repairs: registered archive; exact 554-path predecessor anatomy plus distribution bytes; 7995-byte prompt restores anchors; refreshed reader pins and append-only candidate transition. Native rerun pending, no external promotion.",
+    "next_action": "Run authentic native roadmap prepare/verify, census generation and full inherited voting oracles on corrected successor; rerun physical prompt, anatomy and registry controls; keep actual client witness open.",
     "rollback": "Reverse exact source slice on a new authorized branch; no live session replay or restart.",
     "external": "BLOCKED_EXTERNAL",
     "attestation": "HOST_REPORTED_NOT_INDEPENDENTLY_ATTESTED",
@@ -1193,6 +1208,24 @@
         "counterexample": "Reference renderer and local compiler deliberately cannot witness the actual client or independent observer.",
         "oracle": "archive/research/oneshell-reconvergence-r2.md",
         "status": "BLOCKED_EXTERNAL"
+      },
+      {
+        "hypothesis": "Every new Markdown document is classified exactly once without an explicit register row.",
+        "counterexample": "DOC R01 on original PR166 HEAD failed after archive/research/oneshell-reconvergence-r2.md addition without register entry.",
+        "oracle": "test/documentation-reticulum.test.mjs DOC R01/R02",
+        "status": "REFUTED"
+      },
+      {
+        "hypothesis": "Measured historical anatomy can retain its former 551-path snapshot after adding three tracked paths.",
+        "counterexample": "Original PR166 HEAD native anatomy oracle failed across four workflows; 554-path authentic predecessor snapshot required.",
+        "oracle": "test/repository-simplification-contract.test.mjs Engineering measured anatomy",
+        "status": "REFUTED"
+      },
+      {
+        "hypothesis": "Compressed prompt preserved every inherited exact source and mutation baseline.",
+        "counterexample": "pr1_host_prompt_claim INVALID_BASELINE_ORACLE, lost exact guard and PR3 anchors. Restore original anchors within 8000 bytes, no oracle changes.",
+        "oracle": "test/e2e.test.mjs HARDEN PROJECT; test/pr3-contract.test.mjs; test/falsify.mjs",
+        "status": "REFUTED"
       }
     ],
     "enterprise": {
@@ -1202,43 +1235,55 @@
       "next_obligation": "E2:H2-H6",
       "alternative": "Keep legacy bare Node as explicitly degraded route versus exact eligible FIELD/3; no replacement of active session or additional state writer.",
       "risk": "Independent whole-archive trust, same-UID operational receipt and revocation/delivery race remain separate; no grant inferred.",
-      "survivors": "Full successor native CI, actual Project/Host adoption and installed prompt, native R0/R2 and accessibility, actual authorized delivery, independent K1.REVIEW.",
-      "stop_or_replan_reason": "Keep ENGINEERING. Stop or replan on stale source, uncertain effect, survivor or missing independent witness. No auto-merge.",
+      "survivors": "Corrected exact successor native CI and rollback, actual Project/Host adoption, native R0/R2 and accessibility, actual authorized delivery, independent K1.REVIEW remain open.",
+      "stop_or_replan_reason": "Observed native consumer counterexamples require bounded repair inside ENGINEERING; no weakened oracles, new cognitive owner or external claim.",
       "impacts": {
         "BOOTSTRAP": {
           "decision": "UNKNOWN",
           "changed_paths": [
             ".github/workflows/session-handoff.yml",
+            "README.md",
             "contracts/documentation-reader-dod.json",
+            "docs/MCP_FIRST_DEVELOPER.md",
             "project/INSTALL_SESSION_CHAT.md",
             "project/ONESHELL_PRESENTATION.md",
             "project/PROMPT.md"
           ],
-          "reason": "Coupled setup/consumer impact conservatively retained; no direct owner change and external/native qualification pending.",
-          "consumer_evidence": "R2 local repeat 116/116 software and 33/33 Chromium; full native successor CI and actual client not yet attested.",
+          "reason": "Coupled setup/source consumer impact retained; actual target and independent acceptance remain open.",
+          "consumer_evidence": "PR166 exact-HEAD native failures: unregistered archive, stale anatomy path inventory, and compressed prompt anchors; repairs preserve original tests, refreshed source bindings and authentic snapshot, final native rerun required.",
           "oracles": [
             "test/oneshell-reconvergence-test.py",
             "test/oneshell-reconvergence-browser-test.py",
             "test/oneshell-field3-test.py",
-            "test/session-handoff.test.mjs"
+            "test/session-handoff.test.mjs",
+            "test/documentation-reticulum.test.mjs",
+            "test/repository-simplification-contract.test.mjs",
+            "test/pr3-contract.test.mjs",
+            "test/falsify.mjs"
           ]
         },
         "HANDOFF": {
           "decision": "UPDATED",
           "changed_paths": [
             ".github/workflows/session-handoff.yml",
+            "README.md",
             "contracts/documentation-reader-dod.json",
+            "docs/MCP_FIRST_DEVELOPER.md",
             "project/INSTALL_SESSION_CHAT.md",
             "project/ONESHELL_PRESENTATION.md",
             "project/PROMPT.md"
           ],
-          "reason": "Exact R2 source owner updated; preserve historical ABI, no claim of actual installed or delivered state.",
-          "consumer_evidence": "R2 local repeat 116/116 software and 33/33 Chromium; full native successor CI and actual client not yet attested.",
+          "reason": "R2 source owner plus CI regression repair reconciled; exact source binding, no installed/delivered claim.",
+          "consumer_evidence": "PR166 exact-HEAD native failures: unregistered archive, stale anatomy path inventory, and compressed prompt anchors; repairs preserve original tests, refreshed source bindings and authentic snapshot, final native rerun required.",
           "oracles": [
             "test/oneshell-reconvergence-test.py",
             "test/oneshell-reconvergence-browser-test.py",
             "test/oneshell-field3-test.py",
-            "test/session-handoff.test.mjs"
+            "test/session-handoff.test.mjs",
+            "test/documentation-reticulum.test.mjs",
+            "test/repository-simplification-contract.test.mjs",
+            "test/pr3-contract.test.mjs",
+            "test/falsify.mjs"
           ]
         },
         "PROMPT": {
@@ -1249,13 +1294,17 @@
             "project/ONESHELL_PRESENTATION.md",
             "project/PROMPT.md"
           ],
-          "reason": "Exact R2 source owner updated; preserve historical ABI, no claim of actual installed or delivered state.",
-          "consumer_evidence": "R2 local repeat 116/116 software and 33/33 Chromium; full native successor CI and actual client not yet attested.",
+          "reason": "R2 source owner plus CI regression repair reconciled; exact source binding, no installed/delivered claim.",
+          "consumer_evidence": "PR166 exact-HEAD native failures: unregistered archive, stale anatomy path inventory, and compressed prompt anchors; repairs preserve original tests, refreshed source bindings and authentic snapshot, final native rerun required.",
           "oracles": [
             "test/oneshell-reconvergence-test.py",
             "test/oneshell-reconvergence-browser-test.py",
             "test/oneshell-field3-test.py",
-            "test/session-handoff.test.mjs"
+            "test/session-handoff.test.mjs",
+            "test/documentation-reticulum.test.mjs",
+            "test/repository-simplification-contract.test.mjs",
+            "test/pr3-contract.test.mjs",
+            "test/falsify.mjs"
           ]
         },
         "ONESHELL": {
@@ -1266,13 +1315,17 @@
             "project/ONESHELL_PRESENTATION.md",
             "project/PROMPT.md"
           ],
-          "reason": "Exact R2 source owner updated; preserve historical ABI, no claim of actual installed or delivered state.",
-          "consumer_evidence": "R2 local repeat 116/116 software and 33/33 Chromium; full native successor CI and actual client not yet attested.",
+          "reason": "R2 source owner plus CI regression repair reconciled; exact source binding, no installed/delivered claim.",
+          "consumer_evidence": "PR166 exact-HEAD native failures: unregistered archive, stale anatomy path inventory, and compressed prompt anchors; repairs preserve original tests, refreshed source bindings and authentic snapshot, final native rerun required.",
           "oracles": [
             "test/oneshell-reconvergence-test.py",
             "test/oneshell-reconvergence-browser-test.py",
             "test/oneshell-field3-test.py",
-            "test/session-handoff.test.mjs"
+            "test/session-handoff.test.mjs",
+            "test/documentation-reticulum.test.mjs",
+            "test/repository-simplification-contract.test.mjs",
+            "test/pr3-contract.test.mjs",
+            "test/falsify.mjs"
           ]
         },
         "INSTALL_GUIDE": {
@@ -1283,13 +1336,17 @@
             "project/ONESHELL_PRESENTATION.md",
             "project/PROMPT.md"
           ],
-          "reason": "Exact R2 source owner updated; preserve historical ABI, no claim of actual installed or delivered state.",
-          "consumer_evidence": "R2 local repeat 116/116 software and 33/33 Chromium; full native successor CI and actual client not yet attested.",
+          "reason": "R2 source owner plus CI regression repair reconciled; exact source binding, no installed/delivered claim.",
+          "consumer_evidence": "PR166 exact-HEAD native failures: unregistered archive, stale anatomy path inventory, and compressed prompt anchors; repairs preserve original tests, refreshed source bindings and authentic snapshot, final native rerun required.",
           "oracles": [
             "test/oneshell-reconvergence-test.py",
             "test/oneshell-reconvergence-browser-test.py",
             "test/oneshell-field3-test.py",
-            "test/session-handoff.test.mjs"
+            "test/session-handoff.test.mjs",
+            "test/documentation-reticulum.test.mjs",
+            "test/repository-simplification-contract.test.mjs",
+            "test/pr3-contract.test.mjs",
+            "test/falsify.mjs"
           ]
         },
         "DIARY": {
@@ -1300,13 +1357,17 @@
             "project/ONESHELL_PRESENTATION.md",
             "project/PROMPT.md"
           ],
-          "reason": "Coupled setup/consumer impact conservatively retained; no direct owner change and external/native qualification pending.",
-          "consumer_evidence": "R2 local repeat 116/116 software and 33/33 Chromium; full native successor CI and actual client not yet attested.",
+          "reason": "Coupled setup/source consumer impact retained; actual target and independent acceptance remain open.",
+          "consumer_evidence": "PR166 exact-HEAD native failures: unregistered archive, stale anatomy path inventory, and compressed prompt anchors; repairs preserve original tests, refreshed source bindings and authentic snapshot, final native rerun required.",
           "oracles": [
             "test/oneshell-reconvergence-test.py",
             "test/oneshell-reconvergence-browser-test.py",
             "test/oneshell-field3-test.py",
-            "test/session-handoff.test.mjs"
+            "test/session-handoff.test.mjs",
+            "test/documentation-reticulum.test.mjs",
+            "test/repository-simplification-contract.test.mjs",
+            "test/pr3-contract.test.mjs",
+            "test/falsify.mjs"
           ]
         }
       },
