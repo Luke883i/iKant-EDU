@@ -303,6 +303,28 @@ def fallback_regions(frame, matrix):
             'authority':0,'reading_effect':'NONE','native_ui_attested':False}
 
 
+FIELD3_CARRIER_FIELDS = ('carrier_blob','carrier_sha256','journal_readback','phase','pending','child_alive',
+                        'failed','reconciling','diary_control_pending','delivery_gap')
+FIELD3_BLOCKERS = (('failed','CARRIER_FAILED'),('reconciling','RECONCILIATION_PENDING'),
+                   ('diary_control_pending','DIARY_CONTROL_PENDING'),('delivery_gap','DELIVERY_GAP'))
+
+
+def nonturn_material(host):
+    """Derive material operational gaps from an observed non-turn snapshot."""
+    markers=[]
+    if host['pending']:markers.append('REQUEST_PENDING')
+    if not host['child_alive']:markers.append('PROCESS_NOT_LIVE')
+    if host['journal_readback']!='MATCHED_LOCAL_READBACK':markers.append('CARRIER_READBACK_UNKNOWN')
+    for key,marker in FIELD3_BLOCKERS:
+        if host[key]:markers.append(marker)
+    return markers
+
+
+def nonturn_summary(phase, carrier_observed):
+    return [['Core','Pronto, nessun nuovo turno' if phase=='READY' else 'Nessuna nuova A'],
+            ['Carrier','Identità locale corrispondente' if carrier_observed else 'CARRIER_ADOPTION_UNKNOWN']]
+
+
 def field3_frame(frame, snapshot=None):
     """Specialize an observed FIELD/2 frame; no new cognitive admission."""
     from copy import deepcopy
@@ -315,14 +337,22 @@ def field3_frame(frame, snapshot=None):
         f['domains']['DISPLAY']['matrix'] = 'FIELD/3'
         if snapshot['failed']: f['edge'].append('CARRIER_FAILED — nessun nuovo effetto.')
         if snapshot['reconciling']: f['edge'].append('RECONCILIATION_PENDING — solo stesso ID.')
+    else:
+        phase=f['phase']; observed=snapshot is not None
+        if observed:
+            need(snapshot.get('source_head')==f['domains']['HOST']['source_head'] and all(k in snapshot for k in FIELD3_CARRIER_FIELDS) and 'diary_mode' in snapshot,'FIELD3_NON_TURN_SNAPSHOT_INVALID')
+            f['domains']['HOST'].update({k:snapshot[k] for k in FIELD3_CARRIER_FIELDS})
+            f['domains']['DIARY']['mode']=snapshot['diary_mode']
+            for marker in nonturn_material(f['domains']['HOST']):
+                f['edge'].append(marker+' — nessun nuovo effetto; mantenere lo stesso processo.')
+            if nonturn_material(f['domains']['HOST']):
+                need(phase=='NO_NEW_A','FIELD3_UNSAFE_NON_TURN_PHASE')
+                f['next']='Non inviare un nuovo turno; verificare la disposizione originale.'
+        f['summaries']=nonturn_summary(phase,observed)
     if not any('R0_RENDER_BLOCKED_EXTERNAL' in x for x in f['edge']):
         f['edge'].append('R0_RENDER_BLOCKED_EXTERNAL — visibilità nativa non attestata.')
     if f['A'] and not any('R2_AVATAR_BLOCKED' in x for x in f['edge']):
         f['edge'].append('R2_AVATAR_BLOCKED — visibilità nativa non attestata.')
-    # Non-turn summaries cannot infer adoption from a source pin alone.
-    if not f['A']:
-        f['summaries'] = [['Core','Pronto, nessun nuovo turno' if f['phase']=='READY' else 'Nessuna nuova A'],
-                          ['Carrier','Identità locale corrispondente' if f['phase']=='READY' else 'CARRIER_ADOPTION_UNKNOWN']]
     return f
 
 
@@ -364,8 +394,19 @@ def field3_projection(frame, matrix, capability='markdown_only'):
         expected_next='Nessuna azione tecnica richiesta.' if safe else 'Non ripetere il turno; verificare la disposizione originale.'
         need(plan['next']==expected_next,'FIELD3_UNSAFE_NEXT')
     else:
-        expected=[['Core','Pronto, nessun nuovo turno' if frame['phase']=='READY' else 'Nessuna nuova A'],['Carrier','Identità locale corrispondente' if frame['phase']=='READY' else 'CARRIER_ADOPTION_UNKNOWN']]
-        need(frame['summaries']==expected,'FIELD3_SUMMARY_CONTRADICTION')
+        host=frame['domains']['HOST'];phase=frame['phase'];observed=any(k in host for k in FIELD3_CARRIER_FIELDS)
+        need(frame['summaries']==nonturn_summary(phase,observed),'FIELD3_SUMMARY_CONTRADICTION')
+        if observed:
+            observed_required={'HOST.'+k for k in FIELD3_CARRIER_FIELDS}|{'DIARY.mode'}
+            need(observed_required<=set(fields),'FIELD3_NON_TURN_REQUIRED_MISSING')
+            required.update(observed_required)
+            markers=nonturn_material(host)
+            need(all(any(x in y for y in plan['edge']) for x in markers),'FIELD3_NON_TURN_MATERIAL_GAP_MISSING')
+            if markers:
+                need(phase=='NO_NEW_A' and not plan['actions'] and plan['next']=='Non inviare un nuovo turno; verificare la disposizione originale.','FIELD3_UNSAFE_NON_TURN_NEXT')
+            if phase in ('H2_CONSENT','READY'):
+                mode=frame['domains']['DIARY']['mode']
+                need(not markers and (mode=='UNDECIDED' if phase=='H2_CONSENT' else mode in ('ACTIVE','OPTED_OUT','REVOKED')),'FIELD3_NON_TURN_PHASE_CONTRADICTION')
     # One value graph, not separate native and inline evidence sets. Asset bytes
     # are not exported as data URLs for native rendering.
     assets={k:{'bytes_status':v['status'],'blob':v.get('blob'),'sha256':v.get('sha256'),

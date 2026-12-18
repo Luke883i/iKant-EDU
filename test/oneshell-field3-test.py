@@ -115,13 +115,14 @@ def journey(root,tmp,head,verified,archive,archive_digest,receipt,check):
         while not port.exists() and proc.poll() is None and time.monotonic()<end:time.sleep(.02)
         check('packaged carrier running',port.exists() and proc.poll() is None)
         boot=receive();check('observed bootstrap',boot.get('expected_head')==head and boot.get('status')=='PASS_SCOPED')
-        h2=plan();check('H2 compiled without A or enable grant',h2.get('status')=='LOCAL_PLAN_COMPILED' and h2['plan']['phase']=='H2_CONSENT' and h2['plan']['A']=='' and [x['intent'] for x in h2['plan']['actions']]==['DIARY_OPT_OUT'])
+        h2=plan();check('H2 compiled without A or enable grant',h2.get('status')=='LOCAL_PLAN_COMPILED' and h2['plan']['phase']=='H2_CONSENT' and h2['plan']['A']=='' and [x['intent'] for x in h2['plan']['actions']]==['DIARY_OPT_OUT'] and h2['plan']['required_count']==h2['plan']['required_matched']==12)
         check('explicit opt-out',rpc(op='opt_out')['status']=='CONTROL_ATTEMPTED' and receive()['event']=='diary_opted_out')
-        ready=plan();check('READY compiled no new A',ready.get('status')=='LOCAL_PLAN_COMPILED' and ready['plan']['phase']=='READY' and ready['plan']['A']=='')
+        ready=plan();check('READY compiled no new A',ready.get('status')=='LOCAL_PLAN_COMPILED' and ready['plan']['phase']=='READY' and ready['plan']['A']=='' and ready['plan']['required_count']==ready['plan']['required_matched']==12)
         for i,q in enumerate(('Sei cosciente?',Q,'Verifica il fatto.'),1):
             rid='field3-'+str(i);check('dispatch '+str(i),rpc(op='turn',text=q,requestId=rid)['status']=='DISPATCH_ATTEMPTED')
             event=receive()
             if event.get('event')=='host_language_request':
+                before=rpc(op='projection_status')['projection']; waiting=plan(); wp=waiting['plan']; check('non-turn pending material',waiting['status']=='LOCAL_PLAN_COMPILED' and wp['phase']=='NO_NEW_A' and wp['A']=='' and not wp['actions'] and any('REQUEST_PENDING' in x for x in wp['edge']) and wp['next']=='Non inviare un nuovo turno; verificare la disposizione originale.' and rpc(op='projection_status')['projection']==before)
                 check('relay completion '+str(i),rpc(op='complete',answer=A)['status']=='COMPLETION_ATTEMPTED');event=receive()
             diary=receive();snap=rpc(op='projection_status')['projection'];native=plan('native_readonly');inline=plan()
             check('actual owner and opt-out '+str(i),event['status']=='PASS_SCOPED' and event['owner_receipt']['turn']==i and diary['status']=='DOCUMENT_NOT_CREATED')
