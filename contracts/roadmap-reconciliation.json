@@ -1,263 +1,335 @@
 {
   "schema": "ikant-roadmap-reconciliation/1",
-  "base_head": "7eb9b297e03f2814d163bb081c34da069ba93a22",
+  "base_head": "88a311981278f84eda1e20fadf0d897a6e79531b",
   "benchmark_blob": "24378f0428fefe3dcdbe4caa546c7f11b8b4cc54",
   "candidate_blob": "24378f0428fefe3dcdbe4caa546c7f11b8b4cc54",
   "source_status": "SESSION_PROPOSAL_REPORTED",
-  "origin": "Authorized local FIELD/3 engineering proposal from a redacted field finding reticulum; no independent approval or private transcript.",
+  "origin": "Authorized minimized R2 development proposal, structured comparison via exact pinned pure comparator and observed Git trees; native CLI preparation not yet observed, no independent acceptance.",
   "authority": "PROPOSAL_ONLY_NO_APPROVAL",
   "relay": "REQUIRED_NOT_ATTESTED",
-  "selected": "E2:H2-H6 / FIELD3: package-only observed adoption and phase-complete projection",
-  "next_action": "Repeat exact-tree native, historical and rollback checks; retain independent Project installation, delivery and field acceptance as open before any promotion.",
+  "selected": "ENGINEERING / E2:H2-H6 / OneShell E2E R2",
+  "next_action": "Native authentic checkout snapshot, inventory, prepare/verify and census; maintain SOURCE AND TARGET_RUNTIME AND EXTERNAL.",
   "session": {
     "global": [
       {
-        "id": "FIELD3_DODA",
-        "title": "Verified source-to-host adoption without implied authority",
-        "status": "PROPOSED",
-        "scope": "ENGINEERING; ordinary ephemeral sessions; external acceptance open"
+        "id": "R2.D01",
+        "title": "Independent ZIP authenticity",
+        "scope": "SOURCE",
+        "status": "PASS_SCOPED_BASE",
+        "positive": "GitHub artifact metadata and exact archive digest",
+        "negative": "Wrong digest: reject before extraction",
+        "owner": "Host and relevant source/target evidence owner; see archived R2 register",
+        "oracle": "archive/research/oneshell-reconvergence-r2.md",
+        "rollback": "Reverse exact source slice on a new authorized branch; no live session replay or restart."
+      },
+      {
+        "id": "R2.D02",
+        "title": "Component integrity",
+        "scope": "SOURCE",
+        "status": "PASS_SCOPED_LAB",
+        "positive": "Exact 27/30 profile and source lock",
+        "negative": "Altered or extra file: reject",
+        "owner": "Host and relevant source/target evidence owner; see archived R2 register",
+        "oracle": "archive/research/oneshell-reconvergence-r2.md",
+        "rollback": "Reverse exact source slice on a new authorized branch; no live session replay or restart."
+      },
+      {
+        "id": "R2.D03",
+        "title": "Unambiguous Stage 0",
+        "scope": "SOURCE",
+        "status": "PASS_SCOPED_LAB",
+        "positive": "Private authenticated verifier snapshot",
+        "negative": "Substituted sibling: no execution",
+        "owner": "Host and relevant source/target evidence owner; see archived R2 register",
+        "oracle": "archive/research/oneshell-reconvergence-r2.md",
+        "rollback": "Reverse exact source slice on a new authorized branch; no live session replay or restart."
+      },
+      {
+        "id": "R2.D04",
+        "title": "Carrier adoption and journal",
+        "scope": "TARGET_RUNTIME",
+        "status": "PASS_SCOPED_LAB",
+        "positive": "Correlated carrier, epoch and readback",
+        "negative": "Bare PID or uncertain effect: no adoption or new effect",
+        "owner": "Host and relevant source/target evidence owner; see archived R2 register",
+        "oracle": "archive/research/oneshell-reconvergence-r2.md",
+        "rollback": "Reverse exact source slice on a new authorized branch; no live session replay or restart."
+      },
+      {
+        "id": "R2.D05",
+        "title": "Actual FIELD/3 plan",
+        "scope": "TARGET_RUNTIME",
+        "status": "PASS_SCOPED_LAB",
+        "positive": "Plan from actual accepted owner event",
+        "negative": "Forged event or omitted required atom: reject",
+        "owner": "Host and relevant source/target evidence owner; see archived R2 register",
+        "oracle": "archive/research/oneshell-reconvergence-r2.md",
+        "rollback": "Reverse exact source slice on a new authorized branch; no live session replay or restart."
+      },
+      {
+        "id": "R2.D06",
+        "title": "Original A integrity",
+        "scope": "TARGET_RUNTIME",
+        "status": "PASS_SCOPED_LAB",
+        "positive": "Original A, visual and receipt hash; no replay",
+        "negative": "Altered A or duplicate: reject",
+        "owner": "Host and relevant source/target evidence owner; see archived R2 register",
+        "oracle": "archive/research/oneshell-reconvergence-r2.md",
+        "rollback": "Reverse exact source slice on a new authorized branch; no live session replay or restart."
+      },
+      {
+        "id": "R2.D07",
+        "title": "Canonical R0 native visibility",
+        "scope": "EXTERNAL",
+        "status": "PARTIAL_EXTERNAL",
+        "positive": "Original PNG beside title even in no-Node H0",
+        "negative": "Valid bytes but invisible/wrong logo: no pass",
+        "owner": "Host and relevant source/target evidence owner; see archived R2 register",
+        "oracle": "archive/research/oneshell-reconvergence-r2.md",
+        "rollback": "Reverse exact source slice on a new authorized branch; no live session replay or restart."
+      },
+      {
+        "id": "R2.D08",
+        "title": "Canonical R2 native visibility",
+        "scope": "EXTERNAL",
+        "status": "PARTIAL_EXTERNAL",
+        "positive": "Original avatar once beside new admitted A",
+        "negative": "Empty/Host/duplicate A or swapped asset: reject",
+        "owner": "Host and relevant source/target evidence owner; see archived R2 register",
+        "oracle": "archive/research/oneshell-reconvergence-r2.md",
+        "rollback": "Reverse exact source slice on a new authorized branch; no live session replay or restart."
+      },
+      {
+        "id": "R2.D09",
+        "title": "Voice separation",
+        "scope": "EXTERNAL",
+        "status": "PARTIAL_EXTERNAL",
+        "positive": "Exact native A; machine B reachable; Host separately attributed",
+        "negative": "Machine B omitted or A rewritten: reject",
+        "owner": "Host and relevant source/target evidence owner; see archived R2 register",
+        "oracle": "archive/research/oneshell-reconvergence-r2.md",
+        "rollback": "Reverse exact source slice on a new authorized branch; no live session replay or restart."
+      },
+      {
+        "id": "R2.D10",
+        "title": "Semantic-lossless composition",
+        "scope": "TARGET_RUNTIME+EXTERNAL",
+        "status": "PARTIAL_EXTERNAL",
+        "positive": "Actual payload and message context bound to plan and receipt",
+        "negative": "Stale/missing/extra atom, wrong screenshot: reject",
+        "owner": "Host and relevant source/target evidence owner; see archived R2 register",
+        "oracle": "archive/research/oneshell-reconvergence-r2.md",
+        "rollback": "Reverse exact source slice on a new authorized branch; no live session replay or restart."
+      },
+      {
+        "id": "R2.D11",
+        "title": "Consent and revocation",
+        "scope": "TARGET_RUNTIME+EXTERNAL",
+        "status": "PASS_SCOPED_LAB",
+        "positive": "Synthetic grant/deny, enable/create/revoke/re-enable and artifact readback",
+        "negative": "No grant or revoked old artifact: deny",
+        "owner": "Host and relevant source/target evidence owner; see archived R2 register",
+        "oracle": "archive/research/oneshell-reconvergence-r2.md",
+        "rollback": "Reverse exact source slice on a new authorized branch; no live session replay or restart."
+      },
+      {
+        "id": "R2.D12",
+        "title": "Installed Project readback",
+        "scope": "EXTERNAL",
+        "status": "BLOCKED_EXTERNAL",
+        "positive": "Independent actual installed prompt/assets identity",
+        "negative": "Obsolete installed prompt: no pass",
+        "owner": "Host and relevant source/target evidence owner; see archived R2 register",
+        "oracle": "archive/research/oneshell-reconvergence-r2.md",
+        "rollback": "Reverse exact source slice on a new authorized branch; no live session replay or restart."
+      },
+      {
+        "id": "R2.D13",
+        "title": "Accessibility and interaction",
+        "scope": "EXTERNAL",
+        "status": "PARTIAL_EXTERNAL",
+        "positive": "Real client mobile/desktop/light/dark/keyboard/assistive tech",
+        "negative": "Truncated or unreachable material: fail",
+        "owner": "Host and relevant source/target evidence owner; see archived R2 register",
+        "oracle": "archive/research/oneshell-reconvergence-r2.md",
+        "rollback": "Reverse exact source slice on a new authorized branch; no live session replay or restart."
+      },
+      {
+        "id": "R2.D14",
+        "title": "Physical falsification",
+        "scope": "SOURCE+TARGET_RUNTIME",
+        "status": "PASS_SCOPED_LAB",
+        "positive": "Full inherited successor voting CI and rollback, new physical mutants",
+        "negative": "Any surviving mutant or stale source binding: block",
+        "owner": "Host and relevant source/target evidence owner; see archived R2 register",
+        "oracle": "archive/research/oneshell-reconvergence-r2.md",
+        "rollback": "Reverse exact source slice on a new authorized branch; no live session replay or restart."
+      },
+      {
+        "id": "R2.D15",
+        "title": "Independent E2E acceptance",
+        "scope": "EXTERNAL",
+        "status": "BLOCKED_EXTERNAL",
+        "positive": "Independent comprehension and owner acceptance",
+        "negative": "Self-assertion or green CI alone: no acceptance",
+        "owner": "Host and relevant source/target evidence owner; see archived R2 register",
+        "oracle": "archive/research/oneshell-reconvergence-r2.md",
+        "rollback": "Reverse exact source slice on a new authorized branch; no live session replay or restart."
       }
     ],
     "reticulum": [
       {
-        "id": "FIELD3_N01",
-        "status": "OPEN",
-        "oracle": "**Identità e capability preflight**: pin HEAD, profilo, fase, grants, supporto runner/connettore/renderer, owner letto, installed PROMPT readback quando possibile. Valori REQUESTED/OBSERVED/UNKNOWN di"
+        "id": "R2.N1",
+        "title": "Source trust",
+        "needs": [],
+        "status": "PASS_SCOPED_LAB",
+        "scope": "DEVELOPMENT_CANDIDATE_NOT_ACCEPTANCE",
+        "owner": "Existing source/Host owner only",
+        "positive": "Verifier archive binding and negative test",
+        "negative": "Missing dependency, wrong source or external claim without witness blocks promotion.",
+        "covers": "F02,F03,F04",
+        "oracle": "test/oneshell-reconvergence-test.py",
+        "rollback": "Reverse exact source slice on a new authorized branch; no live session replay or restart."
       },
       {
-        "id": "FIELD3_N02",
-        "status": "OPEN",
-        "oracle": "**Handoff e catena di custodia**: discovery completa, digest prima del codice, Stage 0 receipt minima, setup lock, Atlas informativo, profile migration/rollback"
+        "id": "R2.N2",
+        "title": "Orchestration",
+        "needs": [
+          "R2.N1"
+        ],
+        "status": "PARTIAL_EXTERNAL",
+        "scope": "DEVELOPMENT_CANDIDATE_NOT_ACCEPTANCE",
+        "owner": "Existing source/Host owner only",
+        "positive": "Deterministic fresh FIELD/3 and preflight, actual installation open",
+        "negative": "Missing dependency, wrong source or external claim without witness blocks promotion.",
+        "covers": "F01,F04,F09,F10",
+        "oracle": "test/oneshell-reconvergence-test.py",
+        "rollback": "Reverse exact source slice on a new authorized branch; no live session replay or restart."
       },
       {
-        "id": "FIELD3_N03",
-        "status": "OPEN",
-        "oracle": "**Adozione degli strumenti**: carrier, compiler e helper verificati da sorgente e osservati in esecuzione nel fresh authorized profile; distinguere disponibile, acquisito, eseguito, consumato"
+        "id": "R2.N3",
+        "title": "Carrier",
+        "needs": [
+          "R2.N1",
+          "R2.N2"
+        ],
+        "status": "PASS_SCOPED_LAB",
+        "scope": "DEVELOPMENT_CANDIDATE_NOT_ACCEPTANCE",
+        "owner": "Existing source/Host owner only",
+        "positive": "Same-ID readback, process loss, no replay, exact A",
+        "negative": "Missing dependency, wrong source or external claim without witness blocks promotion.",
+        "covers": "F03,F04,F06,F09,F12",
+        "oracle": "test/oneshell-reconvergence-test.py",
+        "rollback": "Reverse exact source slice on a new authorized branch; no live session replay or restart."
       },
       {
-        "id": "FIELD3_N04",
-        "status": "OPEN",
-        "oracle": "**Causalità e continuità**: carrier canonical journal/readback, request ID/epoch, terminal disposition, same-ID reconciliation, no retry automatico, opt-out correlato"
+        "id": "R2.N4",
+        "title": "Asset binding",
+        "needs": [
+          "R2.N1"
+        ],
+        "status": "PARTIAL_EXTERNAL",
+        "scope": "DEVELOPMENT_CANDIDATE_NOT_ACCEPTANCE",
+        "owner": "Existing source/Host owner only",
+        "positive": "Canonical PNG roles and native visibility separate",
+        "negative": "Missing dependency, wrong source or external claim without witness blocks promotion.",
+        "covers": "F05,F07",
+        "oracle": "test/oneshell-reconvergence-test.py",
+        "rollback": "Reverse exact source slice on a new authorized branch; no live session replay or restart."
       },
       {
-        "id": "FIELD3_N05",
-        "status": "OPEN",
-        "oracle": "**Minimizzazione, grant e privacy**: 0700 dir/0600 log ove previsto, log allowlist, retention scope, no diary after opt-out/revoke, no raw private export"
+        "id": "R2.N5",
+        "title": "Composition",
+        "needs": [
+          "R2.N2",
+          "R2.N3",
+          "R2.N4"
+        ],
+        "status": "PARTIAL_EXTERNAL",
+        "scope": "DEVELOPMENT_CANDIDATE_NOT_ACCEPTANCE",
+        "owner": "Existing source/Host owner only",
+        "positive": "Plan/payload/capture binding and diary readback",
+        "negative": "Missing dependency, wrong source or external claim without witness blocks promotion.",
+        "covers": "F05,F06,F07,F08,F12",
+        "oracle": "test/oneshell-reconvergence-test.py",
+        "rollback": "Reverse exact source slice on a new authorized branch; no live session replay or restart."
       },
       {
-        "id": "FIELD3_N06",
-        "status": "OPEN",
-        "oracle": "**Compilazione lossless**: matrice unica; required/optional fields per phase, scope e provenance, derived summaries, machine originals, plan version/digest, explicit unknown"
+        "id": "R2.N6",
+        "title": "Observation",
+        "needs": [
+          "R2.N5"
+        ],
+        "status": "PARTIAL_EXTERNAL",
+        "scope": "DEVELOPMENT_CANDIDATE_NOT_ACCEPTANCE",
+        "owner": "Existing source/Host owner only",
+        "positive": "Reference browser measured; target independent",
+        "negative": "Missing dependency, wrong source or external claim without witness blocks promotion.",
+        "covers": "F10,F11",
+        "oracle": "test/oneshell-reconvergence-test.py",
+        "rollback": "Reverse exact source slice on a new authorized branch; no live session replay or restart."
       },
       {
-        "id": "FIELD3_N07",
-        "status": "OPEN",
-        "oracle": "**Binding semantico → output**: un frame, ruoli tipizzati, native/inline da stesso piano, preflight output checklist, disclosure read-only, EDGE/NEXT sempre visibili"
-      },
-      {
-        "id": "FIELD3_N08",
-        "status": "OPEN",
-        "oracle": "**Identità grafica**: due PNG esatti, path autorizzati, hash/dimensioni, eleggibilità renderer, witness di visibilità o gap distinto R0/R2"
-      },
-      {
-        "id": "FIELD3_N09",
-        "status": "OPEN",
-        "oracle": "**Contratti e governance**: riconciliare sei superfici, consumer/roadmap, versioni, privacy/export, rollback, CI esatto HEAD"
-      },
-      {
-        "id": "FIELD3_N10",
-        "status": "OPEN",
-        "oracle": "**Falsificazione adozione**: nuove mutation families e actual package-only journey; oracoli non compensatori, controlled positive/equivalent/restored"
-      },
-      {
-        "id": "FIELD3_N11",
-        "status": "OPEN",
-        "oracle": "**Field witness indipendente**: installazione effettiva, tre turni veri, logo/ritratto, delivery, desktop/mobile/keyboard, privacy, comprensione"
-      },
-      {
-        "id": "FIELD3_N12",
-        "status": "OPEN",
-        "oracle": "**Accettazione/stop**: decisione scoped con tutte foglie AND, conflitti, scope e rollback; K1.REVIEW e K4.E distinti"
+        "id": "R2.N7",
+        "title": "Assurance",
+        "needs": [
+          "R2.N1",
+          "R2.N2",
+          "R2.N3",
+          "R2.N4",
+          "R2.N5",
+          "R2.N6"
+        ],
+        "status": "PARTIAL_SUCCESSOR_CI_EXTERNAL",
+        "scope": "DEVELOPMENT_CANDIDATE_NOT_ACCEPTANCE",
+        "owner": "Existing source/Host owner only",
+        "positive": "Exact successor native CI and independent external gate",
+        "negative": "Missing dependency, wrong source or external claim without witness blocks promotion.",
+        "covers": "F01-F12",
+        "oracle": "test/oneshell-reconvergence-test.py",
+        "rollback": "Reverse exact source slice on a new authorized branch; no live session replay or restart."
       }
     ],
     "local": [
       {
-        "id": "FIELD3_T01",
-        "title": "preflight identity/capability completo per fase",
-        "status": "PROPOSED",
-        "owner": "existing owner and independent review",
-        "rollback": "Discard isolated candidate or reverse exact delta; no live reset"
+        "id": "ENGINEERING",
+        "title": "OneShell E2E R2 exact-source reconvergence",
+        "status": "OPEN",
+        "needs": [],
+        "scope": "E2:H2-H6 with E3/E5/E6 transverse",
+        "owner": "Existing Host and software owners",
+        "positive": "Verified exact R2 bytes, native inherited CI and all original AND gates.",
+        "negative": "No new route, runtime writer, native acceptance or merge inferred from local results.",
+        "oracle": "archive/research/oneshell-reconvergence-r2.md",
+        "rollback": "Reverse exact source slice on a new authorized branch; no live session replay or restart."
       },
       {
-        "id": "FIELD3_T02",
-        "title": "discovery exact HEAD/tree/run/artifact, digest e Atlas separati",
-        "status": "PROPOSED",
-        "owner": "existing owner and independent review",
-        "rollback": "Discard isolated candidate or reverse exact delta; no live reset"
+        "id": "VERIFY",
+        "status": "OPEN",
+        "needs": [
+          "ENGINEERING"
+        ],
+        "scope": "Exact successor and independent review",
+        "positive": "Native exact-HEAD oracles and external observer",
+        "negative": "No promotion from local self-receipt",
+        "rollback": "Reverse exact source slice on a new authorized branch; no live session replay or restart."
       },
       {
-        "id": "FIELD3_T03",
-        "title": "Stage 0 prima di exec, safe ZIP, verifier identity",
-        "status": "PROPOSED",
-        "owner": "existing owner and independent review",
-        "rollback": "Discard isolated candidate or reverse exact delta; no live reset"
-      },
-      {
-        "id": "FIELD3_T04",
-        "title": "cold start solo pacchetto + capacità consentite",
-        "status": "PROPOSED",
-        "owner": "existing owner and independent review",
-        "rollback": "Discard isolated candidate or reverse exact delta; no live reset"
-      },
-      {
-        "id": "FIELD3_T05",
-        "title": "helper/asset pin e real invocation",
-        "status": "PROPOSED",
-        "owner": "existing owner and independent review",
-        "rollback": "Discard isolated candidate or reverse exact delta; no live reset"
-      },
-      {
-        "id": "FIELD3_T06",
-        "title": "compilatore realmente consuma owner+snapshot",
-        "status": "PROPOSED",
-        "owner": "existing owner and independent review",
-        "rollback": "Discard isolated candidate or reverse exact delta; no live reset"
-      },
-      {
-        "id": "FIELD3_T07",
-        "title": "same-ID closure owner+diary+journal",
-        "status": "PROPOSED",
-        "owner": "existing owner and independent review",
-        "rollback": "Discard isolated candidate or reverse exact delta; no live reset"
-      },
-      {
-        "id": "FIELD3_T08",
-        "title": "epoch/continuity, recover same ID, no state loss claims",
-        "status": "PROPOSED",
-        "owner": "existing owner and independent review",
-        "rollback": "Discard isolated candidate or reverse exact delta; no live reset"
-      },
-      {
-        "id": "FIELD3_T09",
-        "title": "exact UTF8 A e status, B macchina preservata",
-        "status": "PROPOSED",
-        "owner": "existing owner and independent review",
-        "rollback": "Discard isolated candidate or reverse exact delta; no live reset"
-      },
-      {
-        "id": "FIELD3_T10",
-        "title": "required/optional inventory, identity/version/source",
-        "status": "PROPOSED",
-        "owner": "existing owner and independent review",
-        "rollback": "Discard isolated candidate or reverse exact delta; no live reset"
-      },
-      {
-        "id": "FIELD3_T11",
-        "title": "native/inline atoms+scope+value+provenance e originali",
-        "status": "PROPOSED",
-        "owner": "existing owner and independent review",
-        "rollback": "Discard isolated candidate or reverse exact delta; no live reset"
-      },
-      {
-        "id": "FIELD3_T12",
-        "title": "plan digest e authored output comparison",
-        "status": "PROPOSED",
-        "owner": "existing owner and independent review",
-        "rollback": "Discard isolated candidate or reverse exact delta; no live reset"
-      },
-      {
-        "id": "FIELD3_T13",
-        "title": "frame unico, ESITO letterale, phase intent, disclosure read-only",
-        "status": "PROPOSED",
-        "owner": "existing owner and independent review",
-        "rollback": "Discard isolated candidate or reverse exact delta; no live reset"
-      },
-      {
-        "id": "FIELD3_T14",
-        "title": "requested/authored/delivered/visible separati",
-        "status": "PROPOSED",
-        "owner": "existing owner and independent review",
-        "rollback": "Discard isolated candidate or reverse exact delta; no live reset"
-      },
-      {
-        "id": "FIELD3_T15",
-        "title": "R0/R2 original byte, dimensions, path pin, render eligibility",
-        "status": "PROPOSED",
-        "owner": "existing owner and independent review",
-        "rollback": "Discard isolated candidate or reverse exact delta; no live reset"
-      },
-      {
-        "id": "FIELD3_T16",
-        "title": "titolo-only e gap R0/R2 quando non disponibili; A integra",
-        "status": "PROPOSED",
-        "owner": "existing owner and independent review",
-        "rollback": "Discard isolated candidate or reverse exact delta; no live reset"
-      },
-      {
-        "id": "FIELD3_T17",
-        "title": "one frame, reachability ≤3/inline, reference contrast 4.5:1/3:1, 44 px controls, 320/768/1280 px e zoom 200%",
-        "status": "PROPOSED",
-        "owner": "existing owner and independent review",
-        "rollback": "Discard isolated candidate or reverse exact delta; no live reset"
-      },
-      {
-        "id": "FIELD3_T18",
-        "title": "0700/0600, allowlist, opt-out/revoke, no private paths/raw log export, retention policy",
-        "status": "PROPOSED",
-        "owner": "existing owner and independent review",
-        "rollback": "Discard isolated candidate or reverse exact delta; no live reset"
-      },
-      {
-        "id": "FIELD3_T19",
-        "title": "positive/equivalent/restored, exact tree, inherited tests, no false CI",
-        "status": "PROPOSED",
-        "owner": "existing owner and independent review",
-        "rollback": "Discard isolated candidate or reverse exact delta; no live reset"
-      },
-      {
-        "id": "FIELD3_T20",
-        "title": "≥3 real consecutive authorized turns, same process/session/epoch",
-        "status": "PROPOSED",
-        "owner": "existing owner and independent review",
-        "rollback": "Discard isolated candidate or reverse exact delta; no live reset"
-      },
-      {
-        "id": "FIELD3_T21",
-        "title": "independent installed prompt, R0/R2 eligible asset seen, delivery and native desktop/mobile/keyboard evidence",
-        "status": "PROPOSED",
-        "owner": "existing owner and independent review",
-        "rollback": "Discard isolated candidate or reverse exact delta; no live reset"
-      },
-      {
-        "id": "FIELD3_T22",
-        "title": "independent comprehension: who/what/limit/proof/action; usability and comfort",
-        "status": "PROPOSED",
-        "owner": "existing owner and independent review",
-        "rollback": "Discard isolated candidate or reverse exact delta; no live reset"
-      },
-      {
-        "id": "FIELD3_T23",
-        "title": "inherited + adoption mutation campaign, exact source replay",
-        "status": "PROPOSED",
-        "owner": "existing owner and independent review",
-        "rollback": "Discard isolated candidate or reverse exact delta; no live reset"
-      },
-      {
-        "id": "FIELD3_T24",
-        "title": "explicit owner review and roadmap reconciliation, decisions scoped",
-        "status": "PROPOSED",
-        "owner": "existing owner and independent review",
-        "rollback": "Discard isolated candidate or reverse exact delta; no live reset"
+        "id": "OPERATE",
+        "status": "BLOCKED_EXTERNAL",
+        "needs": [
+          "VERIFY"
+        ],
+        "scope": "No deployment or merge authorization",
+        "positive": "Explicit owner authorization and external acceptance",
+        "negative": "No effect from proposal or CI alone",
+        "rollback": "Reverse exact source slice on a new authorized branch; no live session replay or restart."
       }
     ]
   },
   "report": {
     "base_gaps": [
       {
-        "id": "SESSION_ONLY:GLOBAL:FIELD3_DODA",
-        "fields": []
-      },
-      {
         "id": "REPO_ONLY:GLOBAL:K0",
         "fields": []
       },
@@ -282,6 +354,66 @@
         "fields": []
       },
       {
+        "id": "SESSION_ONLY:GLOBAL:R2.D01",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:GLOBAL:R2.D02",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:GLOBAL:R2.D03",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:GLOBAL:R2.D04",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:GLOBAL:R2.D05",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:GLOBAL:R2.D06",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:GLOBAL:R2.D07",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:GLOBAL:R2.D08",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:GLOBAL:R2.D09",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:GLOBAL:R2.D10",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:GLOBAL:R2.D11",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:GLOBAL:R2.D12",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:GLOBAL:R2.D13",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:GLOBAL:R2.D14",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:GLOBAL:R2.D15",
+        "fields": []
+      },
+      {
         "id": "REPO_ONLY:RETICULUM:AUDIT4",
         "fields": []
       },
@@ -291,54 +423,6 @@
       },
       {
         "id": "REPO_ONLY:RETICULUM:EC_SCOPED_EXIT",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:FIELD3_N01",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:FIELD3_N02",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:FIELD3_N03",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:FIELD3_N04",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:FIELD3_N05",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:FIELD3_N06",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:FIELD3_N07",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:FIELD3_N08",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:FIELD3_N09",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:FIELD3_N10",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:FIELD3_N11",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:FIELD3_N12",
         "fields": []
       },
       {
@@ -358,6 +442,34 @@
         "fields": []
       },
       {
+        "id": "SESSION_ONLY:RETICULUM:R2.N1",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:RETICULUM:R2.N2",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:RETICULUM:R2.N3",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:RETICULUM:R2.N4",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:RETICULUM:R2.N5",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:RETICULUM:R2.N6",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:RETICULUM:R2.N7",
+        "fields": []
+      },
+      {
         "id": "REPO_ONLY:RETICULUM:SOURCE_ORACLES",
         "fields": []
       },
@@ -366,120 +478,46 @@
         "fields": []
       },
       {
-        "id": "REPO_ONLY:LOCAL:ENGINEERING",
-        "fields": []
+        "id": "DIFF:LOCAL:ENGINEERING",
+        "fields": [
+          "covers",
+          "exit",
+          "negative",
+          "oracle",
+          "owner",
+          "positive",
+          "rollback",
+          "scope",
+          "title"
+        ]
       },
       {
-        "id": "SESSION_ONLY:LOCAL:FIELD3_T01",
-        "fields": []
+        "id": "DIFF:LOCAL:OPERATE",
+        "fields": [
+          "covers",
+          "exit",
+          "negative",
+          "positive",
+          "rollback",
+          "scope",
+          "title"
+        ]
       },
       {
-        "id": "SESSION_ONLY:LOCAL:FIELD3_T02",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:LOCAL:FIELD3_T03",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:LOCAL:FIELD3_T04",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:LOCAL:FIELD3_T05",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:LOCAL:FIELD3_T06",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:LOCAL:FIELD3_T07",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:LOCAL:FIELD3_T08",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:LOCAL:FIELD3_T09",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:LOCAL:FIELD3_T10",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:LOCAL:FIELD3_T11",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:LOCAL:FIELD3_T12",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:LOCAL:FIELD3_T13",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:LOCAL:FIELD3_T14",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:LOCAL:FIELD3_T15",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:LOCAL:FIELD3_T16",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:LOCAL:FIELD3_T17",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:LOCAL:FIELD3_T18",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:LOCAL:FIELD3_T19",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:LOCAL:FIELD3_T20",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:LOCAL:FIELD3_T21",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:LOCAL:FIELD3_T22",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:LOCAL:FIELD3_T23",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:LOCAL:FIELD3_T24",
-        "fields": []
-      },
-      {
-        "id": "REPO_ONLY:LOCAL:OPERATE",
-        "fields": []
-      },
-      {
-        "id": "REPO_ONLY:LOCAL:VERIFY",
-        "fields": []
+        "id": "DIFF:LOCAL:VERIFY",
+        "fields": [
+          "covers",
+          "exit",
+          "negative",
+          "positive",
+          "rollback",
+          "scope",
+          "title"
+        ]
       }
     ],
     "candidate_gaps": [
       {
-        "id": "SESSION_ONLY:GLOBAL:FIELD3_DODA",
-        "fields": []
-      },
-      {
         "id": "REPO_ONLY:GLOBAL:K0",
         "fields": []
       },
@@ -504,6 +542,66 @@
         "fields": []
       },
       {
+        "id": "SESSION_ONLY:GLOBAL:R2.D01",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:GLOBAL:R2.D02",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:GLOBAL:R2.D03",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:GLOBAL:R2.D04",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:GLOBAL:R2.D05",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:GLOBAL:R2.D06",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:GLOBAL:R2.D07",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:GLOBAL:R2.D08",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:GLOBAL:R2.D09",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:GLOBAL:R2.D10",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:GLOBAL:R2.D11",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:GLOBAL:R2.D12",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:GLOBAL:R2.D13",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:GLOBAL:R2.D14",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:GLOBAL:R2.D15",
+        "fields": []
+      },
+      {
         "id": "REPO_ONLY:RETICULUM:AUDIT4",
         "fields": []
       },
@@ -513,54 +611,6 @@
       },
       {
         "id": "REPO_ONLY:RETICULUM:EC_SCOPED_EXIT",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:FIELD3_N01",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:FIELD3_N02",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:FIELD3_N03",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:FIELD3_N04",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:FIELD3_N05",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:FIELD3_N06",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:FIELD3_N07",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:FIELD3_N08",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:FIELD3_N09",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:FIELD3_N10",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:FIELD3_N11",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:FIELD3_N12",
         "fields": []
       },
       {
@@ -580,6 +630,34 @@
         "fields": []
       },
       {
+        "id": "SESSION_ONLY:RETICULUM:R2.N1",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:RETICULUM:R2.N2",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:RETICULUM:R2.N3",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:RETICULUM:R2.N4",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:RETICULUM:R2.N5",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:RETICULUM:R2.N6",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:RETICULUM:R2.N7",
+        "fields": []
+      },
+      {
         "id": "REPO_ONLY:RETICULUM:SOURCE_ORACLES",
         "fields": []
       },
@@ -588,446 +666,286 @@
         "fields": []
       },
       {
-        "id": "REPO_ONLY:LOCAL:ENGINEERING",
-        "fields": []
+        "id": "DIFF:LOCAL:ENGINEERING",
+        "fields": [
+          "covers",
+          "exit",
+          "negative",
+          "oracle",
+          "owner",
+          "positive",
+          "rollback",
+          "scope",
+          "title"
+        ]
       },
       {
-        "id": "SESSION_ONLY:LOCAL:FIELD3_T01",
-        "fields": []
+        "id": "DIFF:LOCAL:OPERATE",
+        "fields": [
+          "covers",
+          "exit",
+          "negative",
+          "positive",
+          "rollback",
+          "scope",
+          "title"
+        ]
       },
       {
-        "id": "SESSION_ONLY:LOCAL:FIELD3_T02",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:LOCAL:FIELD3_T03",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:LOCAL:FIELD3_T04",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:LOCAL:FIELD3_T05",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:LOCAL:FIELD3_T06",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:LOCAL:FIELD3_T07",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:LOCAL:FIELD3_T08",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:LOCAL:FIELD3_T09",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:LOCAL:FIELD3_T10",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:LOCAL:FIELD3_T11",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:LOCAL:FIELD3_T12",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:LOCAL:FIELD3_T13",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:LOCAL:FIELD3_T14",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:LOCAL:FIELD3_T15",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:LOCAL:FIELD3_T16",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:LOCAL:FIELD3_T17",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:LOCAL:FIELD3_T18",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:LOCAL:FIELD3_T19",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:LOCAL:FIELD3_T20",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:LOCAL:FIELD3_T21",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:LOCAL:FIELD3_T22",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:LOCAL:FIELD3_T23",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:LOCAL:FIELD3_T24",
-        "fields": []
-      },
-      {
-        "id": "REPO_ONLY:LOCAL:OPERATE",
-        "fields": []
-      },
-      {
-        "id": "REPO_ONLY:LOCAL:VERIFY",
-        "fields": []
+        "id": "DIFF:LOCAL:VERIFY",
+        "fields": [
+          "covers",
+          "exit",
+          "negative",
+          "positive",
+          "rollback",
+          "scope",
+          "title"
+        ]
       }
     ],
     "source_changes": []
   },
   "dispositions": [
     {
+      "id": "DIFF:LOCAL:ENGINEERING",
+      "action": "KEEP_GAP",
+      "reason": "R2 bounded route does not replace the canonical row, field or order; preserve differences until owner reconciliation.",
+      "evidence": "Exact BASE/candidate canonical blob and archive/research/oneshell-reconvergence-r2.md; native CLI and independent review pending."
+    },
+    {
+      "id": "DIFF:LOCAL:OPERATE",
+      "action": "KEEP_GAP",
+      "reason": "R2 bounded route does not replace the canonical row, field or order; preserve differences until owner reconciliation.",
+      "evidence": "Exact BASE/candidate canonical blob and archive/research/oneshell-reconvergence-r2.md; native CLI and independent review pending."
+    },
+    {
+      "id": "DIFF:LOCAL:VERIFY",
+      "action": "KEEP_GAP",
+      "reason": "R2 bounded route does not replace the canonical row, field or order; preserve differences until owner reconciliation.",
+      "evidence": "Exact BASE/candidate canonical blob and archive/research/oneshell-reconvergence-r2.md; native CLI and independent review pending."
+    },
+    {
       "id": "REPO_ONLY:GLOBAL:K0",
       "action": "KEEP_GAP",
-      "reason": "Canonical inherited obligation or proposed FIELD3 leaf is retained; no scope change or gate closure is claimed.",
-      "evidence": "Exact source and scoped synthetic controls; remaining evidence and independent review required."
+      "reason": "Inherited canonical obligation is not represented in the bounded R2 session proposal; retain benchmark and review/relay without promotion.",
+      "evidence": "Exact BASE/candidate canonical blob and archive/research/oneshell-reconvergence-r2.md; native CLI and independent review pending."
     },
     {
       "id": "REPO_ONLY:GLOBAL:K1",
       "action": "KEEP_GAP",
-      "reason": "Canonical inherited obligation or proposed FIELD3 leaf is retained; no scope change or gate closure is claimed.",
-      "evidence": "Exact source and scoped synthetic controls; remaining evidence and independent review required."
+      "reason": "Inherited canonical obligation is not represented in the bounded R2 session proposal; retain benchmark and review/relay without promotion.",
+      "evidence": "Exact BASE/candidate canonical blob and archive/research/oneshell-reconvergence-r2.md; native CLI and independent review pending."
     },
     {
       "id": "REPO_ONLY:GLOBAL:K2",
       "action": "KEEP_GAP",
-      "reason": "Canonical inherited obligation or proposed FIELD3 leaf is retained; no scope change or gate closure is claimed.",
-      "evidence": "Exact source and scoped synthetic controls; remaining evidence and independent review required."
+      "reason": "Inherited canonical obligation is not represented in the bounded R2 session proposal; retain benchmark and review/relay without promotion.",
+      "evidence": "Exact BASE/candidate canonical blob and archive/research/oneshell-reconvergence-r2.md; native CLI and independent review pending."
     },
     {
       "id": "REPO_ONLY:GLOBAL:K3",
       "action": "KEEP_GAP",
-      "reason": "Canonical inherited obligation or proposed FIELD3 leaf is retained; no scope change or gate closure is claimed.",
-      "evidence": "Exact source and scoped synthetic controls; remaining evidence and independent review required."
+      "reason": "Inherited canonical obligation is not represented in the bounded R2 session proposal; retain benchmark and review/relay without promotion.",
+      "evidence": "Exact BASE/candidate canonical blob and archive/research/oneshell-reconvergence-r2.md; native CLI and independent review pending."
     },
     {
       "id": "REPO_ONLY:GLOBAL:K4",
       "action": "KEEP_GAP",
-      "reason": "Canonical inherited obligation or proposed FIELD3 leaf is retained; no scope change or gate closure is claimed.",
-      "evidence": "Exact source and scoped synthetic controls; remaining evidence and independent review required."
+      "reason": "Inherited canonical obligation is not represented in the bounded R2 session proposal; retain benchmark and review/relay without promotion.",
+      "evidence": "Exact BASE/candidate canonical blob and archive/research/oneshell-reconvergence-r2.md; native CLI and independent review pending."
     },
     {
       "id": "REPO_ONLY:GLOBAL:K5",
       "action": "KEEP_GAP",
-      "reason": "Canonical inherited obligation or proposed FIELD3 leaf is retained; no scope change or gate closure is claimed.",
-      "evidence": "Exact source and scoped synthetic controls; remaining evidence and independent review required."
-    },
-    {
-      "id": "REPO_ONLY:LOCAL:ENGINEERING",
-      "action": "KEEP_GAP",
-      "reason": "Canonical inherited obligation or proposed FIELD3 leaf is retained; no scope change or gate closure is claimed.",
-      "evidence": "Exact source and scoped synthetic controls; remaining evidence and independent review required."
-    },
-    {
-      "id": "REPO_ONLY:LOCAL:OPERATE",
-      "action": "KEEP_GAP",
-      "reason": "Canonical inherited obligation or proposed FIELD3 leaf is retained; no scope change or gate closure is claimed.",
-      "evidence": "Exact source and scoped synthetic controls; remaining evidence and independent review required."
-    },
-    {
-      "id": "REPO_ONLY:LOCAL:VERIFY",
-      "action": "KEEP_GAP",
-      "reason": "Canonical inherited obligation or proposed FIELD3 leaf is retained; no scope change or gate closure is claimed.",
-      "evidence": "Exact source and scoped synthetic controls; remaining evidence and independent review required."
+      "reason": "Inherited canonical obligation is not represented in the bounded R2 session proposal; retain benchmark and review/relay without promotion.",
+      "evidence": "Exact BASE/candidate canonical blob and archive/research/oneshell-reconvergence-r2.md; native CLI and independent review pending."
     },
     {
       "id": "REPO_ONLY:RETICULUM:AUDIT4",
       "action": "KEEP_GAP",
-      "reason": "Canonical inherited obligation or proposed FIELD3 leaf is retained; no scope change or gate closure is claimed.",
-      "evidence": "Exact source and scoped synthetic controls; remaining evidence and independent review required."
+      "reason": "Inherited canonical obligation is not represented in the bounded R2 session proposal; retain benchmark and review/relay without promotion.",
+      "evidence": "Exact BASE/candidate canonical blob and archive/research/oneshell-reconvergence-r2.md; native CLI and independent review pending."
     },
     {
       "id": "REPO_ONLY:RETICULUM:CONVERGENCE_DETAIL",
       "action": "KEEP_GAP",
-      "reason": "Canonical inherited obligation or proposed FIELD3 leaf is retained; no scope change or gate closure is claimed.",
-      "evidence": "Exact source and scoped synthetic controls; remaining evidence and independent review required."
+      "reason": "Inherited canonical obligation is not represented in the bounded R2 session proposal; retain benchmark and review/relay without promotion.",
+      "evidence": "Exact BASE/candidate canonical blob and archive/research/oneshell-reconvergence-r2.md; native CLI and independent review pending."
     },
     {
       "id": "REPO_ONLY:RETICULUM:EC_SCOPED_EXIT",
       "action": "KEEP_GAP",
-      "reason": "Canonical inherited obligation or proposed FIELD3 leaf is retained; no scope change or gate closure is claimed.",
-      "evidence": "Exact source and scoped synthetic controls; remaining evidence and independent review required."
+      "reason": "Inherited canonical obligation is not represented in the bounded R2 session proposal; retain benchmark and review/relay without promotion.",
+      "evidence": "Exact BASE/candidate canonical blob and archive/research/oneshell-reconvergence-r2.md; native CLI and independent review pending."
     },
     {
       "id": "REPO_ONLY:RETICULUM:GLOBAL_STOP",
       "action": "KEEP_GAP",
-      "reason": "Canonical inherited obligation or proposed FIELD3 leaf is retained; no scope change or gate closure is claimed.",
-      "evidence": "Exact source and scoped synthetic controls; remaining evidence and independent review required."
+      "reason": "Inherited canonical obligation is not represented in the bounded R2 session proposal; retain benchmark and review/relay without promotion.",
+      "evidence": "Exact BASE/candidate canonical blob and archive/research/oneshell-reconvergence-r2.md; native CLI and independent review pending."
     },
     {
       "id": "REPO_ONLY:RETICULUM:HISTORICAL_F_PHASES",
       "action": "KEEP_GAP",
-      "reason": "Canonical inherited obligation or proposed FIELD3 leaf is retained; no scope change or gate closure is claimed.",
-      "evidence": "Exact source and scoped synthetic controls; remaining evidence and independent review required."
+      "reason": "Inherited canonical obligation is not represented in the bounded R2 session proposal; retain benchmark and review/relay without promotion.",
+      "evidence": "Exact BASE/candidate canonical blob and archive/research/oneshell-reconvergence-r2.md; native CLI and independent review pending."
     },
     {
       "id": "REPO_ONLY:RETICULUM:LOCAL_DEFERRED",
       "action": "KEEP_GAP",
-      "reason": "Canonical inherited obligation or proposed FIELD3 leaf is retained; no scope change or gate closure is claimed.",
-      "evidence": "Exact source and scoped synthetic controls; remaining evidence and independent review required."
+      "reason": "Inherited canonical obligation is not represented in the bounded R2 session proposal; retain benchmark and review/relay without promotion.",
+      "evidence": "Exact BASE/candidate canonical blob and archive/research/oneshell-reconvergence-r2.md; native CLI and independent review pending."
     },
     {
       "id": "REPO_ONLY:RETICULUM:OPERATIONAL_ENTRY",
       "action": "KEEP_GAP",
-      "reason": "Canonical inherited obligation or proposed FIELD3 leaf is retained; no scope change or gate closure is claimed.",
-      "evidence": "Exact source and scoped synthetic controls; remaining evidence and independent review required."
+      "reason": "Inherited canonical obligation is not represented in the bounded R2 session proposal; retain benchmark and review/relay without promotion.",
+      "evidence": "Exact BASE/candidate canonical blob and archive/research/oneshell-reconvergence-r2.md; native CLI and independent review pending."
     },
     {
       "id": "REPO_ONLY:RETICULUM:SOURCE_ORACLES",
       "action": "KEEP_GAP",
-      "reason": "Canonical inherited obligation or proposed FIELD3 leaf is retained; no scope change or gate closure is claimed.",
-      "evidence": "Exact source and scoped synthetic controls; remaining evidence and independent review required."
+      "reason": "Inherited canonical obligation is not represented in the bounded R2 session proposal; retain benchmark and review/relay without promotion.",
+      "evidence": "Exact BASE/candidate canonical blob and archive/research/oneshell-reconvergence-r2.md; native CLI and independent review pending."
     },
     {
       "id": "REPO_ONLY:RETICULUM:TYPED_AND",
       "action": "KEEP_GAP",
-      "reason": "Canonical inherited obligation or proposed FIELD3 leaf is retained; no scope change or gate closure is claimed.",
-      "evidence": "Exact source and scoped synthetic controls; remaining evidence and independent review required."
+      "reason": "Inherited canonical obligation is not represented in the bounded R2 session proposal; retain benchmark and review/relay without promotion.",
+      "evidence": "Exact BASE/candidate canonical blob and archive/research/oneshell-reconvergence-r2.md; native CLI and independent review pending."
     },
     {
-      "id": "SESSION_ONLY:GLOBAL:FIELD3_DODA",
+      "id": "SESSION_ONLY:GLOBAL:R2.D01",
       "action": "KEEP_GAP",
-      "reason": "Canonical inherited obligation or proposed FIELD3 leaf is retained; no scope change or gate closure is claimed.",
-      "evidence": "Exact source and scoped synthetic controls; remaining evidence and independent review required."
+      "reason": "R2 bounded audit obligation retained as a proposal and archived evidence; not a new canonical roadmap stage or automatic closure.",
+      "evidence": "Exact BASE/candidate canonical blob and archive/research/oneshell-reconvergence-r2.md; native CLI and independent review pending."
     },
     {
-      "id": "SESSION_ONLY:LOCAL:FIELD3_T01",
+      "id": "SESSION_ONLY:GLOBAL:R2.D02",
       "action": "KEEP_GAP",
-      "reason": "Canonical inherited obligation or proposed FIELD3 leaf is retained; no scope change or gate closure is claimed.",
-      "evidence": "Exact source and scoped synthetic controls; remaining evidence and independent review required."
+      "reason": "R2 bounded audit obligation retained as a proposal and archived evidence; not a new canonical roadmap stage or automatic closure.",
+      "evidence": "Exact BASE/candidate canonical blob and archive/research/oneshell-reconvergence-r2.md; native CLI and independent review pending."
     },
     {
-      "id": "SESSION_ONLY:LOCAL:FIELD3_T02",
+      "id": "SESSION_ONLY:GLOBAL:R2.D03",
       "action": "KEEP_GAP",
-      "reason": "Canonical inherited obligation or proposed FIELD3 leaf is retained; no scope change or gate closure is claimed.",
-      "evidence": "Exact source and scoped synthetic controls; remaining evidence and independent review required."
+      "reason": "R2 bounded audit obligation retained as a proposal and archived evidence; not a new canonical roadmap stage or automatic closure.",
+      "evidence": "Exact BASE/candidate canonical blob and archive/research/oneshell-reconvergence-r2.md; native CLI and independent review pending."
     },
     {
-      "id": "SESSION_ONLY:LOCAL:FIELD3_T03",
+      "id": "SESSION_ONLY:GLOBAL:R2.D04",
       "action": "KEEP_GAP",
-      "reason": "Canonical inherited obligation or proposed FIELD3 leaf is retained; no scope change or gate closure is claimed.",
-      "evidence": "Exact source and scoped synthetic controls; remaining evidence and independent review required."
+      "reason": "R2 bounded audit obligation retained as a proposal and archived evidence; not a new canonical roadmap stage or automatic closure.",
+      "evidence": "Exact BASE/candidate canonical blob and archive/research/oneshell-reconvergence-r2.md; native CLI and independent review pending."
     },
     {
-      "id": "SESSION_ONLY:LOCAL:FIELD3_T04",
+      "id": "SESSION_ONLY:GLOBAL:R2.D05",
       "action": "KEEP_GAP",
-      "reason": "Canonical inherited obligation or proposed FIELD3 leaf is retained; no scope change or gate closure is claimed.",
-      "evidence": "Exact source and scoped synthetic controls; remaining evidence and independent review required."
+      "reason": "R2 bounded audit obligation retained as a proposal and archived evidence; not a new canonical roadmap stage or automatic closure.",
+      "evidence": "Exact BASE/candidate canonical blob and archive/research/oneshell-reconvergence-r2.md; native CLI and independent review pending."
     },
     {
-      "id": "SESSION_ONLY:LOCAL:FIELD3_T05",
+      "id": "SESSION_ONLY:GLOBAL:R2.D06",
       "action": "KEEP_GAP",
-      "reason": "Canonical inherited obligation or proposed FIELD3 leaf is retained; no scope change or gate closure is claimed.",
-      "evidence": "Exact source and scoped synthetic controls; remaining evidence and independent review required."
+      "reason": "R2 bounded audit obligation retained as a proposal and archived evidence; not a new canonical roadmap stage or automatic closure.",
+      "evidence": "Exact BASE/candidate canonical blob and archive/research/oneshell-reconvergence-r2.md; native CLI and independent review pending."
     },
     {
-      "id": "SESSION_ONLY:LOCAL:FIELD3_T06",
+      "id": "SESSION_ONLY:GLOBAL:R2.D07",
       "action": "KEEP_GAP",
-      "reason": "Canonical inherited obligation or proposed FIELD3 leaf is retained; no scope change or gate closure is claimed.",
-      "evidence": "Exact source and scoped synthetic controls; remaining evidence and independent review required."
+      "reason": "R2 bounded audit obligation retained as a proposal and archived evidence; not a new canonical roadmap stage or automatic closure.",
+      "evidence": "Exact BASE/candidate canonical blob and archive/research/oneshell-reconvergence-r2.md; native CLI and independent review pending."
     },
     {
-      "id": "SESSION_ONLY:LOCAL:FIELD3_T07",
+      "id": "SESSION_ONLY:GLOBAL:R2.D08",
       "action": "KEEP_GAP",
-      "reason": "Canonical inherited obligation or proposed FIELD3 leaf is retained; no scope change or gate closure is claimed.",
-      "evidence": "Exact source and scoped synthetic controls; remaining evidence and independent review required."
+      "reason": "R2 bounded audit obligation retained as a proposal and archived evidence; not a new canonical roadmap stage or automatic closure.",
+      "evidence": "Exact BASE/candidate canonical blob and archive/research/oneshell-reconvergence-r2.md; native CLI and independent review pending."
     },
     {
-      "id": "SESSION_ONLY:LOCAL:FIELD3_T08",
+      "id": "SESSION_ONLY:GLOBAL:R2.D09",
       "action": "KEEP_GAP",
-      "reason": "Canonical inherited obligation or proposed FIELD3 leaf is retained; no scope change or gate closure is claimed.",
-      "evidence": "Exact source and scoped synthetic controls; remaining evidence and independent review required."
+      "reason": "R2 bounded audit obligation retained as a proposal and archived evidence; not a new canonical roadmap stage or automatic closure.",
+      "evidence": "Exact BASE/candidate canonical blob and archive/research/oneshell-reconvergence-r2.md; native CLI and independent review pending."
     },
     {
-      "id": "SESSION_ONLY:LOCAL:FIELD3_T09",
+      "id": "SESSION_ONLY:GLOBAL:R2.D10",
       "action": "KEEP_GAP",
-      "reason": "Canonical inherited obligation or proposed FIELD3 leaf is retained; no scope change or gate closure is claimed.",
-      "evidence": "Exact source and scoped synthetic controls; remaining evidence and independent review required."
+      "reason": "R2 bounded audit obligation retained as a proposal and archived evidence; not a new canonical roadmap stage or automatic closure.",
+      "evidence": "Exact BASE/candidate canonical blob and archive/research/oneshell-reconvergence-r2.md; native CLI and independent review pending."
     },
     {
-      "id": "SESSION_ONLY:LOCAL:FIELD3_T10",
+      "id": "SESSION_ONLY:GLOBAL:R2.D11",
       "action": "KEEP_GAP",
-      "reason": "Canonical inherited obligation or proposed FIELD3 leaf is retained; no scope change or gate closure is claimed.",
-      "evidence": "Exact source and scoped synthetic controls; remaining evidence and independent review required."
+      "reason": "R2 bounded audit obligation retained as a proposal and archived evidence; not a new canonical roadmap stage or automatic closure.",
+      "evidence": "Exact BASE/candidate canonical blob and archive/research/oneshell-reconvergence-r2.md; native CLI and independent review pending."
     },
     {
-      "id": "SESSION_ONLY:LOCAL:FIELD3_T11",
+      "id": "SESSION_ONLY:GLOBAL:R2.D12",
       "action": "KEEP_GAP",
-      "reason": "Canonical inherited obligation or proposed FIELD3 leaf is retained; no scope change or gate closure is claimed.",
-      "evidence": "Exact source and scoped synthetic controls; remaining evidence and independent review required."
+      "reason": "R2 bounded audit obligation retained as a proposal and archived evidence; not a new canonical roadmap stage or automatic closure.",
+      "evidence": "Exact BASE/candidate canonical blob and archive/research/oneshell-reconvergence-r2.md; native CLI and independent review pending."
     },
     {
-      "id": "SESSION_ONLY:LOCAL:FIELD3_T12",
+      "id": "SESSION_ONLY:GLOBAL:R2.D13",
       "action": "KEEP_GAP",
-      "reason": "Canonical inherited obligation or proposed FIELD3 leaf is retained; no scope change or gate closure is claimed.",
-      "evidence": "Exact source and scoped synthetic controls; remaining evidence and independent review required."
+      "reason": "R2 bounded audit obligation retained as a proposal and archived evidence; not a new canonical roadmap stage or automatic closure.",
+      "evidence": "Exact BASE/candidate canonical blob and archive/research/oneshell-reconvergence-r2.md; native CLI and independent review pending."
     },
     {
-      "id": "SESSION_ONLY:LOCAL:FIELD3_T13",
+      "id": "SESSION_ONLY:GLOBAL:R2.D14",
       "action": "KEEP_GAP",
-      "reason": "Canonical inherited obligation or proposed FIELD3 leaf is retained; no scope change or gate closure is claimed.",
-      "evidence": "Exact source and scoped synthetic controls; remaining evidence and independent review required."
+      "reason": "R2 bounded audit obligation retained as a proposal and archived evidence; not a new canonical roadmap stage or automatic closure.",
+      "evidence": "Exact BASE/candidate canonical blob and archive/research/oneshell-reconvergence-r2.md; native CLI and independent review pending."
     },
     {
-      "id": "SESSION_ONLY:LOCAL:FIELD3_T14",
+      "id": "SESSION_ONLY:GLOBAL:R2.D15",
       "action": "KEEP_GAP",
-      "reason": "Canonical inherited obligation or proposed FIELD3 leaf is retained; no scope change or gate closure is claimed.",
-      "evidence": "Exact source and scoped synthetic controls; remaining evidence and independent review required."
+      "reason": "R2 bounded audit obligation retained as a proposal and archived evidence; not a new canonical roadmap stage or automatic closure.",
+      "evidence": "Exact BASE/candidate canonical blob and archive/research/oneshell-reconvergence-r2.md; native CLI and independent review pending."
     },
     {
-      "id": "SESSION_ONLY:LOCAL:FIELD3_T15",
+      "id": "SESSION_ONLY:RETICULUM:R2.N1",
       "action": "KEEP_GAP",
-      "reason": "Canonical inherited obligation or proposed FIELD3 leaf is retained; no scope change or gate closure is claimed.",
-      "evidence": "Exact source and scoped synthetic controls; remaining evidence and independent review required."
+      "reason": "R2 bounded audit obligation retained as a proposal and archived evidence; not a new canonical roadmap stage or automatic closure.",
+      "evidence": "Exact BASE/candidate canonical blob and archive/research/oneshell-reconvergence-r2.md; native CLI and independent review pending."
     },
     {
-      "id": "SESSION_ONLY:LOCAL:FIELD3_T16",
+      "id": "SESSION_ONLY:RETICULUM:R2.N2",
       "action": "KEEP_GAP",
-      "reason": "Canonical inherited obligation or proposed FIELD3 leaf is retained; no scope change or gate closure is claimed.",
-      "evidence": "Exact source and scoped synthetic controls; remaining evidence and independent review required."
+      "reason": "R2 bounded audit obligation retained as a proposal and archived evidence; not a new canonical roadmap stage or automatic closure.",
+      "evidence": "Exact BASE/candidate canonical blob and archive/research/oneshell-reconvergence-r2.md; native CLI and independent review pending."
     },
     {
-      "id": "SESSION_ONLY:LOCAL:FIELD3_T17",
+      "id": "SESSION_ONLY:RETICULUM:R2.N3",
       "action": "KEEP_GAP",
-      "reason": "Canonical inherited obligation or proposed FIELD3 leaf is retained; no scope change or gate closure is claimed.",
-      "evidence": "Exact source and scoped synthetic controls; remaining evidence and independent review required."
+      "reason": "R2 bounded audit obligation retained as a proposal and archived evidence; not a new canonical roadmap stage or automatic closure.",
+      "evidence": "Exact BASE/candidate canonical blob and archive/research/oneshell-reconvergence-r2.md; native CLI and independent review pending."
     },
     {
-      "id": "SESSION_ONLY:LOCAL:FIELD3_T18",
+      "id": "SESSION_ONLY:RETICULUM:R2.N4",
       "action": "KEEP_GAP",
-      "reason": "Canonical inherited obligation or proposed FIELD3 leaf is retained; no scope change or gate closure is claimed.",
-      "evidence": "Exact source and scoped synthetic controls; remaining evidence and independent review required."
+      "reason": "R2 bounded audit obligation retained as a proposal and archived evidence; not a new canonical roadmap stage or automatic closure.",
+      "evidence": "Exact BASE/candidate canonical blob and archive/research/oneshell-reconvergence-r2.md; native CLI and independent review pending."
     },
     {
-      "id": "SESSION_ONLY:LOCAL:FIELD3_T19",
+      "id": "SESSION_ONLY:RETICULUM:R2.N5",
       "action": "KEEP_GAP",
-      "reason": "Canonical inherited obligation or proposed FIELD3 leaf is retained; no scope change or gate closure is claimed.",
-      "evidence": "Exact source and scoped synthetic controls; remaining evidence and independent review required."
+      "reason": "R2 bounded audit obligation retained as a proposal and archived evidence; not a new canonical roadmap stage or automatic closure.",
+      "evidence": "Exact BASE/candidate canonical blob and archive/research/oneshell-reconvergence-r2.md; native CLI and independent review pending."
     },
     {
-      "id": "SESSION_ONLY:LOCAL:FIELD3_T20",
+      "id": "SESSION_ONLY:RETICULUM:R2.N6",
       "action": "KEEP_GAP",
-      "reason": "Canonical inherited obligation or proposed FIELD3 leaf is retained; no scope change or gate closure is claimed.",
-      "evidence": "Exact source and scoped synthetic controls; remaining evidence and independent review required."
+      "reason": "R2 bounded audit obligation retained as a proposal and archived evidence; not a new canonical roadmap stage or automatic closure.",
+      "evidence": "Exact BASE/candidate canonical blob and archive/research/oneshell-reconvergence-r2.md; native CLI and independent review pending."
     },
     {
-      "id": "SESSION_ONLY:LOCAL:FIELD3_T21",
+      "id": "SESSION_ONLY:RETICULUM:R2.N7",
       "action": "KEEP_GAP",
-      "reason": "Canonical inherited obligation or proposed FIELD3 leaf is retained; no scope change or gate closure is claimed.",
-      "evidence": "Exact source and scoped synthetic controls; remaining evidence and independent review required."
-    },
-    {
-      "id": "SESSION_ONLY:LOCAL:FIELD3_T22",
-      "action": "KEEP_GAP",
-      "reason": "Canonical inherited obligation or proposed FIELD3 leaf is retained; no scope change or gate closure is claimed.",
-      "evidence": "Exact source and scoped synthetic controls; remaining evidence and independent review required."
-    },
-    {
-      "id": "SESSION_ONLY:LOCAL:FIELD3_T23",
-      "action": "KEEP_GAP",
-      "reason": "Canonical inherited obligation or proposed FIELD3 leaf is retained; no scope change or gate closure is claimed.",
-      "evidence": "Exact source and scoped synthetic controls; remaining evidence and independent review required."
-    },
-    {
-      "id": "SESSION_ONLY:LOCAL:FIELD3_T24",
-      "action": "KEEP_GAP",
-      "reason": "Canonical inherited obligation or proposed FIELD3 leaf is retained; no scope change or gate closure is claimed.",
-      "evidence": "Exact source and scoped synthetic controls; remaining evidence and independent review required."
-    },
-    {
-      "id": "SESSION_ONLY:RETICULUM:FIELD3_N01",
-      "action": "KEEP_GAP",
-      "reason": "Canonical inherited obligation or proposed FIELD3 leaf is retained; no scope change or gate closure is claimed.",
-      "evidence": "Exact source and scoped synthetic controls; remaining evidence and independent review required."
-    },
-    {
-      "id": "SESSION_ONLY:RETICULUM:FIELD3_N02",
-      "action": "KEEP_GAP",
-      "reason": "Canonical inherited obligation or proposed FIELD3 leaf is retained; no scope change or gate closure is claimed.",
-      "evidence": "Exact source and scoped synthetic controls; remaining evidence and independent review required."
-    },
-    {
-      "id": "SESSION_ONLY:RETICULUM:FIELD3_N03",
-      "action": "KEEP_GAP",
-      "reason": "Canonical inherited obligation or proposed FIELD3 leaf is retained; no scope change or gate closure is claimed.",
-      "evidence": "Exact source and scoped synthetic controls; remaining evidence and independent review required."
-    },
-    {
-      "id": "SESSION_ONLY:RETICULUM:FIELD3_N04",
-      "action": "KEEP_GAP",
-      "reason": "Canonical inherited obligation or proposed FIELD3 leaf is retained; no scope change or gate closure is claimed.",
-      "evidence": "Exact source and scoped synthetic controls; remaining evidence and independent review required."
-    },
-    {
-      "id": "SESSION_ONLY:RETICULUM:FIELD3_N05",
-      "action": "KEEP_GAP",
-      "reason": "Canonical inherited obligation or proposed FIELD3 leaf is retained; no scope change or gate closure is claimed.",
-      "evidence": "Exact source and scoped synthetic controls; remaining evidence and independent review required."
-    },
-    {
-      "id": "SESSION_ONLY:RETICULUM:FIELD3_N06",
-      "action": "KEEP_GAP",
-      "reason": "Canonical inherited obligation or proposed FIELD3 leaf is retained; no scope change or gate closure is claimed.",
-      "evidence": "Exact source and scoped synthetic controls; remaining evidence and independent review required."
-    },
-    {
-      "id": "SESSION_ONLY:RETICULUM:FIELD3_N07",
-      "action": "KEEP_GAP",
-      "reason": "Canonical inherited obligation or proposed FIELD3 leaf is retained; no scope change or gate closure is claimed.",
-      "evidence": "Exact source and scoped synthetic controls; remaining evidence and independent review required."
-    },
-    {
-      "id": "SESSION_ONLY:RETICULUM:FIELD3_N08",
-      "action": "KEEP_GAP",
-      "reason": "Canonical inherited obligation or proposed FIELD3 leaf is retained; no scope change or gate closure is claimed.",
-      "evidence": "Exact source and scoped synthetic controls; remaining evidence and independent review required."
-    },
-    {
-      "id": "SESSION_ONLY:RETICULUM:FIELD3_N09",
-      "action": "KEEP_GAP",
-      "reason": "Canonical inherited obligation or proposed FIELD3 leaf is retained; no scope change or gate closure is claimed.",
-      "evidence": "Exact source and scoped synthetic controls; remaining evidence and independent review required."
-    },
-    {
-      "id": "SESSION_ONLY:RETICULUM:FIELD3_N10",
-      "action": "KEEP_GAP",
-      "reason": "Canonical inherited obligation or proposed FIELD3 leaf is retained; no scope change or gate closure is claimed.",
-      "evidence": "Exact source and scoped synthetic controls; remaining evidence and independent review required."
-    },
-    {
-      "id": "SESSION_ONLY:RETICULUM:FIELD3_N11",
-      "action": "KEEP_GAP",
-      "reason": "Canonical inherited obligation or proposed FIELD3 leaf is retained; no scope change or gate closure is claimed.",
-      "evidence": "Exact source and scoped synthetic controls; remaining evidence and independent review required."
-    },
-    {
-      "id": "SESSION_ONLY:RETICULUM:FIELD3_N12",
-      "action": "KEEP_GAP",
-      "reason": "Canonical inherited obligation or proposed FIELD3 leaf is retained; no scope change or gate closure is claimed.",
-      "evidence": "Exact source and scoped synthetic controls; remaining evidence and independent review required."
+      "reason": "R2 bounded audit obligation retained as a proposal and archived evidence; not a new canonical roadmap stage or automatic closure.",
+      "evidence": "Exact BASE/candidate canonical blob and archive/research/oneshell-reconvergence-r2.md; native CLI and independent review pending."
     }
   ],
   "source_decisions": [],
@@ -1176,114 +1094,105 @@
   },
   "convergence_trace": {
     "schema": "ikant-roadmap-convergence-trace/2",
-    "base_head": "7eb9b297e03f2814d163bb081c34da069ba93a22",
-    "previous_packet": "984bc6119529c7d911e847d4aac540fb00f1a3ce",
+    "base_head": "88a311981278f84eda1e20fadf0d897a6e79531b",
+    "previous_packet": "da6273dfc29fed5459a480aba3bbaa4ddd9c59e8",
     "changes": [
       {
         "path": ".github/workflows/session-handoff.yml",
-        "before": "100644 blob 858be38cfe33338aadf357dcac7e8b9ad08074e2",
-        "after": "100644 blob fb0654414fedddb173d96768c09c6d1a47aeab87"
+        "before": "100644 blob fb0654414fedddb173d96768c09c6d1a47aeab87",
+        "after": "100644 blob 2757122d13784d9c6c08c9494e3dbedfe7b4fc3f"
       },
       {
-        "path": "README.md",
-        "before": "100644 blob ac196c4a9def3b88e7cedb10f3f2b94a6841b328",
-        "after": "100644 blob b10727f8fda72010b2b419d01e834aa1c935d99b"
+        "path": "archive/research/oneshell-reconvergence-r2.md",
+        "before": null,
+        "after": "100644 blob 653aff675f5dbce989be99dd95c571d14cd0c303"
       },
       {
         "path": "contracts/documentation-reader-dod.json",
-        "before": "100644 blob 68bfd46091e8b37d4623588acfa7acc8b35f0eb6",
-        "after": "100644 blob 971ec5201621fb5ca51cb14d6d1599569c9b059b"
+        "before": "100644 blob 971ec5201621fb5ca51cb14d6d1599569c9b059b",
+        "after": "100644 blob 1d33c7948d136ea92298a2411a170852655dfad1"
       },
       {
         "path": "contracts/repository-simplification-decisions.json",
-        "before": "100644 blob 01df9d49555aec2ef0fb1d2b7451a097f39c7ba0",
-        "after": "100644 blob e1394f97dd9715b96ca3ea8d98a1e4e8f27d46ff"
-      },
-      {
-        "path": "docs/MCP_FIRST_DEVELOPER.md",
-        "before": "100644 blob 5a7037bfb22268356f410a3783a1d084452dc6fc",
-        "after": "100644 blob 32373bb9fdaf19b173cedc5a042d3e9910f3f01c"
+        "before": "100644 blob e1394f97dd9715b96ca3ea8d98a1e4e8f27d46ff",
+        "after": "100644 blob 36a48d85dc8d88e8e5fce952ab9a2eb4463493b5"
       },
       {
         "path": "project/INSTALL_SESSION_CHAT.md",
-        "before": "100644 blob f2fd80f0e93bdf7b0e9b4c7b7c3b870115315666",
-        "after": "100644 blob ef79afd6c9e2d8f5f789afd7cb4eb2976269e57f"
+        "before": "100644 blob ef79afd6c9e2d8f5f789afd7cb4eb2976269e57f",
+        "after": "100644 blob 3c482d9d9fd36190348134cacab9ceb6cfa1fbf7"
       },
       {
         "path": "project/ONESHELL_PRESENTATION.md",
-        "before": "100644 blob 867b31a13f697111a13ee6f992c7c6e3df6a6384",
-        "after": "100644 blob 50cde018a671a3229a56f15d0ee195021c218d0c"
+        "before": "100644 blob 50cde018a671a3229a56f15d0ee195021c218d0c",
+        "after": "100644 blob e5e622287d2e4d7a49e3f280dfc1805c73b9c854"
       },
       {
-        "path": "scripts/build-session-handoff.mjs",
-        "before": "100644 blob 3f0c3f5391a2a223efd20cf1daea99308801356e",
-        "after": "100644 blob 9509f34796ec7c84ac1eb20e90075d95015c7506"
+        "path": "project/PROMPT.md",
+        "before": "100644 blob e3863a341849b07db2bf89cf05f02dbdc538c628",
+        "after": "100644 blob 496e4951f13a97c8daa06a529afb7fb8b9c066e2"
       },
       {
         "path": "scripts/oneshell-field-projection.py",
-        "before": "100644 blob 5d394d874ceeabd260b5b1c1ea3e801f02f8b9d3",
-        "after": "100644 blob bfe00c50957b50bcf12e42a227141d433f2e811c"
+        "before": "100644 blob bfe00c50957b50bcf12e42a227141d433f2e811c",
+        "after": "100644 blob 12f880e3934098e733e828733b7245de242b382e"
       },
       {
         "path": "scripts/session-host-carrier.py",
-        "before": "100644 blob 8025ab0619896d75b4ba7f66feaad357da534244",
-        "after": "100644 blob 6def5651b8cccbe714fe8a10c1600616c26a8e19"
+        "before": "100644 blob 6def5651b8cccbe714fe8a10c1600616c26a8e19",
+        "after": "100644 blob 62c9aa6f25774ff61bac63efbc4264ccf537d7ee"
       },
       {
-        "path": "scripts/verify-delivered-session.mjs",
-        "before": "100644 blob 97fe4557662bdc98ed1c66a0cd7c2e450540bc24",
-        "after": "100644 blob e2b9fb3c927d7e310c0f7a056a102f9f1ad74f11"
-      },
-      {
-        "path": "scripts/verify-session-handoff.py",
-        "before": "100644 blob d77c518e92b13fc67294e092464617455fb70d50",
-        "after": "100644 blob fda690d7cdef93d94488f241e0e70fe018375161"
-      },
-      {
-        "path": "test/oneshell-field3-test.py",
+        "path": "test/oneshell-reconvergence-browser-test.py",
         "before": null,
-        "after": "100644 blob 29d9725570bcaee3663b3af360e28580bea01d3b"
+        "after": "100644 blob 971f6d0e17ebb1e7ea682046872be0f17718f6c8"
       },
       {
-        "path": "test/oneshell-field3.test.mjs",
+        "path": "test/oneshell-reconvergence-test.py",
         "before": null,
-        "after": "100644 blob 06cab024bcda445d899110dd6c0809512ef44539"
+        "after": "100644 blob f03bf61bfbdc8708ac05aee54895afd1b34502db"
       }
     ],
     "before_next": "ENGINEERING",
     "after_next": "ENGINEERING",
     "decision": "KEEP",
-    "intent": "Qualify actual package-only adoption and strict projection from observed carrier events, preserving exact owner A, authority and all historical obligations.",
-    "before_assessment": "FIELD/2 source and local reference passed previously, but field report did not establish carrier and compiler adoption or native delivery.",
-    "after_assessment": "Actual local package-only synthetic journey: 3 consecutive turns, 36 required facts each, 75 checks, 8 physical projection mutants killed and restored/equivalent control. Remote workflow candidate, native UI and independent review remain open.",
-    "next_action": "Repeat exact-tree native, historical and rollback checks; retain independent Project installation, delivery and field acceptance as open before any promotion.",
-    "rollback": "Reverse exact local source slice and generated bindings or discard candidate; never restart or replay an uncertain live session.",
+    "intent": "Transplant exact R2 and minimized research lineage; reconcile existing Host trust, adoption, rendering, consent and recovery defects.",
+    "before_assessment": "FIELD/3 BASE native CI green; actual client acceptance open. R1/R2 lab found pre-digest verifier and stale diary re-eligibility defects.",
+    "after_assessment": "Nine R2 blobs identical to manifest, new append-only source transition; local 116/116 software and 33/33 browser repeat. Exact successor native CI and client acceptance open.",
+    "next_action": "Execute native snapshot, inventory, prepare and verify; generate census and run full successor voting CI; qualify fresh authorized target and independent client witness.",
+    "rollback": "Reverse exact source slice on a new authorized branch; no live session replay or restart.",
     "external": "BLOCKED_EXTERNAL",
     "attestation": "HOST_REPORTED_NOT_INDEPENDENTLY_ATTESTED",
     "falsifiers": [
       {
-        "hypothesis": "A package with missing or altered extension can be accepted by Stage 0.",
-        "counterexample": "Actual missing helper, altered compiler/avatar, undeclared profile, extra entry and wrong independent digest are rejected before extraction.",
-        "oracle": "test/oneshell-field3-test.py package controls",
+        "hypothesis": "Substituted adjacent verifier cannot execute before archive authentication in BASE.",
+        "counterexample": "BASE harmless marker executed even with invalid digest; exact R2 blocked it before execution in lab.",
+        "oracle": "test/oneshell-reconvergence-test.py",
         "status": "REFUTED"
       },
       {
-        "hypothesis": "An admitted owner alone proves closure and permits next ordinary dispatch.",
-        "counterexample": "Actual owner and journal mismatch plus synthetic adverse projection preserve A and deny unsafe NEXT.",
-        "oracle": "test/oneshell-field3-test.py journey and projection controls",
+        "hypothesis": "Revoking and re-enabling diary cannot make an earlier revoked artifact eligible.",
+        "counterexample": "Physical R1 invalidation mutant permits stale artifact; exact R2 synthetic revoke/re-enable control denies.",
+        "oracle": "test/oneshell-reconvergence-test.py",
         "status": "REFUTED"
       },
       {
-        "hypothesis": "Native delivery or independent acceptance follows from a compiled local projection.",
-        "counterexample": "Local plan explicitly leaves native rendering and delivery unattested.",
-        "oracle": "Independent native FIELD witness required",
-        "status": "BLOCKED_EXTERNAL"
+        "hypothesis": "Wrong owner, stale plan, altered A or wrong asset can satisfy composition.",
+        "counterexample": "Local typed and Chromium capture/role/context mutations rejected; actual native client witness remains open.",
+        "oracle": "test/oneshell-reconvergence-browser-test.py",
+        "status": "PASS_SCOPED"
       },
       {
-        "hypothesis": "Every inherited oracle is preserved on the exact final successor.",
-        "counterexample": "Any regression, mutation survivor or stale binding prevents promotion.",
-        "oracle": "npm test; npm run falsify; roadmap, handoff and census checks",
+        "hypothesis": "All inherited voting oracles and native exact-successor genealogy are preserved.",
+        "counterexample": "Any stale canonical packet, census, source binding or surviving native mutant blocks promotion.",
+        "oracle": "roadmap-alignment; architecture-census; full CI",
         "status": "NOT_RUN"
+      },
+      {
+        "hypothesis": "Local Chromium and software receipts establish native ChatGPT visibility and independent acceptance.",
+        "counterexample": "Reference renderer and local compiler deliberately cannot witness the actual client or independent observer.",
+        "oracle": "archive/research/oneshell-reconvergence-r2.md",
+        "status": "BLOCKED_EXTERNAL"
       }
     ],
     "enterprise": {
@@ -1291,66 +1200,62 @@
       "destination": "TECHNICAL_ENTERPRISE_CANDIDATE_NOT_RELEASE",
       "selected_obligation": "E2:H2-H6",
       "next_obligation": "E2:H2-H6",
-      "alternative": "Preserve legacy 27 plus separate helper versus proposed 30 one-transfer exact-source extension; no second owner or UI frontend.",
-      "risk": "Same UID and private local journal are not independent; protect private events, require separate native witness and no implicit grants.",
-      "survivors": "Exact final-tree inherited oracles, actual Project/Host adoption, native desktop/mobile/keyboard, consent/delivery/privacy review, independent K1.REVIEW remain open.",
-      "stop_or_replan_reason": "Keep ENGINEERING. Stop on mismatch or uncertain effect, no local proof promotes external gate.",
+      "alternative": "Keep legacy bare Node as explicitly degraded route versus exact eligible FIELD/3; no replacement of active session or additional state writer.",
+      "risk": "Independent whole-archive trust, same-UID operational receipt and revocation/delivery race remain separate; no grant inferred.",
+      "survivors": "Full successor native CI, actual Project/Host adoption and installed prompt, native R0/R2 and accessibility, actual authorized delivery, independent K1.REVIEW.",
+      "stop_or_replan_reason": "Keep ENGINEERING. Stop or replan on stale source, uncertain effect, survivor or missing independent witness. No auto-merge.",
       "impacts": {
         "BOOTSTRAP": {
           "decision": "UNKNOWN",
           "changed_paths": [
             ".github/workflows/session-handoff.yml",
-            "README.md",
             "contracts/documentation-reader-dod.json",
-            "docs/MCP_FIRST_DEVELOPER.md",
             "project/INSTALL_SESSION_CHAT.md",
             "project/ONESHELL_PRESENTATION.md",
-            "scripts/build-session-handoff.mjs",
-            "scripts/verify-session-handoff.py"
+            "project/PROMPT.md"
           ],
-          "reason": "Existing source-led owner or consumer affected; core and installed prompt unchanged; historical profile remains available. Actual installed surface not independently observed.",
-          "consumer_evidence": "C1 16 checks, C2/C3 75 synthetic controls, 8 physical mutants killed; exact final-tree retest and external witness required.",
+          "reason": "Coupled setup/consumer impact conservatively retained; no direct owner change and external/native qualification pending.",
+          "consumer_evidence": "R2 local repeat 116/116 software and 33/33 Chromium; full native successor CI and actual client not yet attested.",
           "oracles": [
-            "test/oneshell-field3.test.mjs",
-            "test/session-handoff.test.mjs",
-            "test/oneshell-field-projection.test.mjs"
+            "test/oneshell-reconvergence-test.py",
+            "test/oneshell-reconvergence-browser-test.py",
+            "test/oneshell-field3-test.py",
+            "test/session-handoff.test.mjs"
           ]
         },
         "HANDOFF": {
           "decision": "UPDATED",
           "changed_paths": [
             ".github/workflows/session-handoff.yml",
-            "README.md",
             "contracts/documentation-reader-dod.json",
-            "docs/MCP_FIRST_DEVELOPER.md",
             "project/INSTALL_SESSION_CHAT.md",
             "project/ONESHELL_PRESENTATION.md",
-            "scripts/build-session-handoff.mjs",
-            "scripts/verify-session-handoff.py"
+            "project/PROMPT.md"
           ],
-          "reason": "Existing source-led owner or consumer affected; core and installed prompt unchanged; historical profile remains available. Actual installed surface not independently observed.",
-          "consumer_evidence": "C1 16 checks, C2/C3 75 synthetic controls, 8 physical mutants killed; exact final-tree retest and external witness required.",
+          "reason": "Exact R2 source owner updated; preserve historical ABI, no claim of actual installed or delivered state.",
+          "consumer_evidence": "R2 local repeat 116/116 software and 33/33 Chromium; full native successor CI and actual client not yet attested.",
           "oracles": [
-            "test/oneshell-field3.test.mjs",
-            "test/session-handoff.test.mjs",
-            "test/oneshell-field-projection.test.mjs"
+            "test/oneshell-reconvergence-test.py",
+            "test/oneshell-reconvergence-browser-test.py",
+            "test/oneshell-field3-test.py",
+            "test/session-handoff.test.mjs"
           ]
         },
         "PROMPT": {
-          "decision": "UNKNOWN",
+          "decision": "UPDATED",
           "changed_paths": [
             ".github/workflows/session-handoff.yml",
             "project/INSTALL_SESSION_CHAT.md",
             "project/ONESHELL_PRESENTATION.md",
-            "scripts/build-session-handoff.mjs",
-            "scripts/verify-session-handoff.py"
+            "project/PROMPT.md"
           ],
-          "reason": "Existing source-led owner or consumer affected; core and installed prompt unchanged; historical profile remains available. Actual installed surface not independently observed.",
-          "consumer_evidence": "C1 16 checks, C2/C3 75 synthetic controls, 8 physical mutants killed; exact final-tree retest and external witness required.",
+          "reason": "Exact R2 source owner updated; preserve historical ABI, no claim of actual installed or delivered state.",
+          "consumer_evidence": "R2 local repeat 116/116 software and 33/33 Chromium; full native successor CI and actual client not yet attested.",
           "oracles": [
-            "test/oneshell-field3.test.mjs",
-            "test/session-handoff.test.mjs",
-            "test/oneshell-field-projection.test.mjs"
+            "test/oneshell-reconvergence-test.py",
+            "test/oneshell-reconvergence-browser-test.py",
+            "test/oneshell-field3-test.py",
+            "test/session-handoff.test.mjs"
           ]
         },
         "ONESHELL": {
@@ -1359,15 +1264,15 @@
             ".github/workflows/session-handoff.yml",
             "project/INSTALL_SESSION_CHAT.md",
             "project/ONESHELL_PRESENTATION.md",
-            "scripts/build-session-handoff.mjs",
-            "scripts/verify-session-handoff.py"
+            "project/PROMPT.md"
           ],
-          "reason": "Existing source-led owner or consumer affected; core and installed prompt unchanged; historical profile remains available. Actual installed surface not independently observed.",
-          "consumer_evidence": "C1 16 checks, C2/C3 75 synthetic controls, 8 physical mutants killed; exact final-tree retest and external witness required.",
+          "reason": "Exact R2 source owner updated; preserve historical ABI, no claim of actual installed or delivered state.",
+          "consumer_evidence": "R2 local repeat 116/116 software and 33/33 Chromium; full native successor CI and actual client not yet attested.",
           "oracles": [
-            "test/oneshell-field3.test.mjs",
-            "test/session-handoff.test.mjs",
-            "test/oneshell-field-projection.test.mjs"
+            "test/oneshell-reconvergence-test.py",
+            "test/oneshell-reconvergence-browser-test.py",
+            "test/oneshell-field3-test.py",
+            "test/session-handoff.test.mjs"
           ]
         },
         "INSTALL_GUIDE": {
@@ -1376,15 +1281,15 @@
             ".github/workflows/session-handoff.yml",
             "project/INSTALL_SESSION_CHAT.md",
             "project/ONESHELL_PRESENTATION.md",
-            "scripts/build-session-handoff.mjs",
-            "scripts/verify-session-handoff.py"
+            "project/PROMPT.md"
           ],
-          "reason": "Existing source-led owner or consumer affected; core and installed prompt unchanged; historical profile remains available. Actual installed surface not independently observed.",
-          "consumer_evidence": "C1 16 checks, C2/C3 75 synthetic controls, 8 physical mutants killed; exact final-tree retest and external witness required.",
+          "reason": "Exact R2 source owner updated; preserve historical ABI, no claim of actual installed or delivered state.",
+          "consumer_evidence": "R2 local repeat 116/116 software and 33/33 Chromium; full native successor CI and actual client not yet attested.",
           "oracles": [
-            "test/oneshell-field3.test.mjs",
-            "test/session-handoff.test.mjs",
-            "test/oneshell-field-projection.test.mjs"
+            "test/oneshell-reconvergence-test.py",
+            "test/oneshell-reconvergence-browser-test.py",
+            "test/oneshell-field3-test.py",
+            "test/session-handoff.test.mjs"
           ]
         },
         "DIARY": {
@@ -1393,15 +1298,15 @@
             ".github/workflows/session-handoff.yml",
             "project/INSTALL_SESSION_CHAT.md",
             "project/ONESHELL_PRESENTATION.md",
-            "scripts/build-session-handoff.mjs",
-            "scripts/verify-session-handoff.py"
+            "project/PROMPT.md"
           ],
-          "reason": "Existing source-led owner or consumer affected; core and installed prompt unchanged; historical profile remains available. Actual installed surface not independently observed.",
-          "consumer_evidence": "C1 16 checks, C2/C3 75 synthetic controls, 8 physical mutants killed; exact final-tree retest and external witness required.",
+          "reason": "Coupled setup/consumer impact conservatively retained; no direct owner change and external/native qualification pending.",
+          "consumer_evidence": "R2 local repeat 116/116 software and 33/33 Chromium; full native successor CI and actual client not yet attested.",
           "oracles": [
-            "test/oneshell-field3.test.mjs",
-            "test/session-handoff.test.mjs",
-            "test/oneshell-field-projection.test.mjs"
+            "test/oneshell-reconvergence-test.py",
+            "test/oneshell-reconvergence-browser-test.py",
+            "test/oneshell-field3-test.py",
+            "test/session-handoff.test.mjs"
           ]
         }
       },
