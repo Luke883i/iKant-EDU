@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
 import {readFileSync,writeFileSync,mkdtempSync,rmSync} from 'node:fs';
 import {join} from 'node:path';
 import {tmpdir} from 'node:os';
@@ -212,4 +213,74 @@ test('AOSP FIELD-R2: role precedence and pending-envelope checkpoint source lesi
  const check=values=>{for(const [i,needle] of checks)assert.ok(values[i].includes(needle),needle);};check(originals);
  const dir=mkdtempSync(join(tmpdir(),'ikant-field-r2-')),file=join(dir,'lesion.md');
  try{for(const [i,needle,bad] of checks){const mutant=[...originals];writeFileSync(file,originals[i].replaceAll(needle,bad));mutant[i]=readFileSync(file,'utf8');assert.throws(()=>check(mutant),assert.AssertionError,needle);writeFileSync(file,originals[i]);assert.equal(readFileSync(file,'utf8'),originals[i]);}check([originals[0]+'\n<!-- neutral -->\n',originals[1]]);console.log('AOSP_FIELD_R2_SOURCE_MUTANTS='+checks.length+'/'+checks.length+'; NEUTRAL=1; RESTORED=1');}finally{rmSync(dir,{recursive:true,force:true});}
+});
+
+
+// Avatar source/asset contract only. This does not execute or attest a ChatGPT renderer.
+test('R2 voice avatar: exact canonical bytes, optional non-authoritative placement and physical lesions',()=>{
+ const asset='assets/branding/ikant-voice-avatar.png';
+ const bytes=readFileSync(new URL('../'+asset,import.meta.url));
+ const sha=(algorithm,b)=>createHash(algorithm).update(b).digest('hex');
+ const required=[
+  'top-aligned beside the first line of a newly admitted nonempty original A',
+  'never as a heading, seventh slot or part of the text',
+  'Never show the voice avatar in welcome-only or H0/H1/H2 without admitted A, explicit Host answers, empty A, duplicate/ALREADY_APPLIED or uncertain/failure frames.',
+  'A stays byte-for-byte unchanged.',
+  'Do not fetch a different HEAD to decorate a live session.',
+  'not a required Project Source, runtime input or change to the 27-file handoff profile',
+  'show original A without avatar',
+  'never delay, redispatch, restart or re-admit a cognitive turn for graphics',
+  'do not assert display from byte verification'
+ ];
+ function check(text,png){
+  const lines=text.split('\n').filter(l=>l.startsWith('> VOICE_AVATAR_DESCRIPTOR: '));
+  assert.equal(lines.length,1);
+  const d=JSON.parse(lines[0].slice('> VOICE_AVATAR_DESCRIPTOR: '.length));
+  assert.equal(d.path,asset);assert.equal(d.display_px,28);assert.equal(d.alt,'iKant');
+  assert.equal(d.source_sha256,'d9ebd916e96a5274989cbdd5cda9a0f0b7320531122ea8385d23f36b5f23b710');
+  assert.equal(png.subarray(0,8).toString('hex'),'89504e470d0a1a0a');
+  assert.equal(d.width,112);assert.equal(d.height,112);
+  assert.equal(png.readUInt32BE(16),d.width);assert.equal(png.readUInt32BE(20),d.height);
+  assert.equal(png[25],6); // RGBA alpha channel
+  assert.equal(d.bytes,png.length);assert.ok(d.bytes<32768);
+  assert.equal(sha('sha256',png),d.sha256);
+  assert.equal(sha('sha1',Buffer.concat([Buffer.from('blob '+png.length+'\0'),png])),d.git_blob);
+  for(const clause of required)assert.ok(text.includes(clause),clause);
+ }
+ check(owner,bytes);
+ const dir=mkdtempSync(join(tmpdir(),'ikant-voice-avatar-')),doc=join(dir,'owner.md'),png=join(dir,'avatar.png');
+ try{
+  for(const clause of required){writeFileSync(doc,owner.replace(clause,'[removed clause]'));assert.throws(()=>check(readFileSync(doc,'utf8'),bytes),assert.AssertionError);}
+  const bad=Buffer.from(bytes);bad[bad.length-20]^=1;writeFileSync(png,bad);assert.throws(()=>check(owner,readFileSync(png)),assert.AssertionError);
+  writeFileSync(doc,owner.replace('"display_px":28','"display_px":56'));assert.throws(()=>check(readFileSync(doc,'utf8'),bytes),assert.AssertionError);
+  writeFileSync(doc,owner+'\n<!-- neutral editorial note -->\n');check(readFileSync(doc,'utf8'),bytes);
+  writeFileSync(doc,owner);writeFileSync(png,bytes);check(readFileSync(doc,'utf8'),readFileSync(png));
+  console.log('VOICE_AVATAR_SOURCE_LESIONS='+String(required.length+2)+'/'+String(required.length+2)+'; NEUTRAL=1; RESTORED=1');
+ }finally{rmSync(dir,{recursive:true,force:true});}
+});
+
+// Native glyph contract only: no assertion of actual Host rendering.
+test('R3 Host avatar: neutral terminal identity, distinct attribution and physical source lesions',()=>{
+ const required=[
+  'one neutral terminal glyph (`>_`, or native terminal icon) in a 28px rounded-square tile',
+  'top-aligned beside the visible Host / AI or Host / Local Agent label in B',
+  'Never use the iKant portrait or R0 emblem for Host.',
+  'Show once per frame only when B contains actual Host-authored content',
+  'never for machine B alone, A, PROVA, EDGE or NEXT.',
+  'Keep the explicit author label and existing B typography',
+  'an avatar must never elevate B above valid A.',
+  'keep the full labeled Host text without the tile.',
+  'No generated substitute, external image dependency, new slot, effect, grant or proof of rendering.',
+  'A failed ordinary turn permits only Host diagnosis, never a surrogate response.',
+  'original A, six slots, H0 link isolation and exact machine B remain unchanged.'
+ ];
+ const check=text=>{for(const clause of required)assert.ok(text.includes(clause),clause);};
+ check(owner);
+ const dir=mkdtempSync(join(tmpdir(),'ikant-host-avatar-')),file=join(dir,'owner.md');
+ try{
+  for(const clause of required){assert.equal(owner.split(clause).length,2,clause);writeFileSync(file,owner.replace(clause,'[removed clause]'));assert.throws(()=>check(readFileSync(file,'utf8')),assert.AssertionError);}
+  writeFileSync(file,owner+'\n<!-- neutral editorial note -->\n');check(readFileSync(file,'utf8'));
+  writeFileSync(file,owner);check(readFileSync(file,'utf8'));assert.equal(readFileSync(file,'utf8'),owner);
+  console.log('HOST_AVATAR_SOURCE_LESIONS='+required.length+'/'+required.length+'; NEUTRAL=1; RESTORED=1');
+ }finally{rmSync(dir,{recursive:true,force:true});}
 });
