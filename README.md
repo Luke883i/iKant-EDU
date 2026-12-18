@@ -11,20 +11,20 @@
 | Open | Files | Size (kB) | Purpose |
 | --- | ---: | ---: | --- |
 | [`src/`](src/) | 21 | 577.403 | Core, state, access, presentation, comparators. |
-| [`contracts/`](contracts/) | 88 | 1234.348 | Rules, qualification, historical evidence. |
-| [`project/`](project/) | 5 | 183.566 | ChatGPT Project instructions and presentation. |
+| [`contracts/`](contracts/) | 88 | 1261.297 | Rules, qualification, historical evidence. |
+| [`project/`](project/) | 5 | 185.766 | ChatGPT Project instructions and presentation. |
 | [`assets/`](assets/) | 5 | 34.364 | Branding, export and [client inputs](assets/ikant-cognitive-gateway/). |
-| [`test/`](test/) | 180 | 2312.349 | Native tests and experimental fixtures. |
+| [`test/`](test/) | 180 | 2312.927 | Native tests and experimental fixtures. |
 | [`checks/`](checks/) | 8 | 131.333 | Specialist oracles and falsifiers. |
-| [`scripts/`](scripts/) | 146 | 1044.975 | Build, verify, maintain and recover. |
+| [`scripts/`](scripts/) | 146 | 1047.410 | Build, verify, maintain and recover. |
 | [`.github/`](.github/) | 19 | 144.734 | [CI workflows](.github/workflows/). |
 | [`docs/`](docs/) | 51 | 757.353 | Explanations, runbooks, evidence. |
 | [`archive/`](archive/) | 19 | 119.633 | Scientific memory and historical replay. |
 | [`.codex/`](.codex/) | 1 | 0.056 | Optional agent configuration. |
 | Root files | 8 | 69.786 | [Constitution](ontology.json), entry points, configuration. |
-| **Total** | **551** | **6609.900** | Complete tracked repository. |
+| **Total** | **551** | **6642.062** | Complete tracked repository. |
 
-Snapshot tree `395b6b09ebeff6dfa58a68e350f3d318b2adc9b4` (before this table); decimal kB, all Git blobs including hidden files; excludes history, output, RAM, compression. Reproduce: `git ls-tree -r -l 395b6b09ebeff6dfa58a68e350f3d318b2adc9b4`.
+Snapshot tree `91e5d646983a6520834af69c1ee791820fe3face` (before this table); decimal kB, all Git blobs including hidden files; excludes history, output, RAM, compression. Reproduce: `git ls-tree -r -l 91e5d646983a6520834af69c1ee791820fe3face`.
 
 **Software:** 21 modules, 244.689 kB cognitive core; [module anatomy and distribution boundaries](docs/MCP_FIRST_DEVELOPER.md#software-anatomy).
 

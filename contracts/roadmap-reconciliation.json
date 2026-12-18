@@ -1187,27 +1187,27 @@
       {
         "path": "README.md",
         "before": "100644 blob ac196c4a9def3b88e7cedb10f3f2b94a6841b328",
-        "after": "100644 blob 9c64bfa21abb4bc89bde85004fe7b00aa13a1560"
+        "after": "100644 blob ff2ad2760c6558dd0251faf86d874600d01d6f03"
       },
       {
         "path": "contracts/documentation-reader-dod.json",
         "before": "100644 blob 68bfd46091e8b37d4623588acfa7acc8b35f0eb6",
-        "after": "100644 blob 1232448a545118a9765c6fba0adca0a5ce007805"
+        "after": "100644 blob 4f4312708eb40e14601e75bc175f9a6763b349e3"
       },
       {
         "path": "contracts/repository-simplification-decisions.json",
         "before": "100644 blob 01df9d49555aec2ef0fb1d2b7451a097f39c7ba0",
-        "after": "100644 blob 1579a6d5b3e77dbf35a20c143584b58897bbac18"
+        "after": "100644 blob 3de73f075800a9c50e6bd08da6d76fa71c5492f9"
       },
       {
         "path": "project/INSTALL_SESSION_CHAT.md",
         "before": "100644 blob f2fd80f0e93bdf7b0e9b4c7b7c3b870115315666",
-        "after": "100644 blob 3d089a93de6c2c11a4b7e9166f6aceb525110a8b"
+        "after": "100644 blob ef79afd6c9e2d8f5f789afd7cb4eb2976269e57f"
       },
       {
         "path": "project/ONESHELL_PRESENTATION.md",
         "before": "100644 blob 867b31a13f697111a13ee6f992c7c6e3df6a6384",
-        "after": "100644 blob 09e1a66c11b6ca16df5b9504e2a4cc471648656e"
+        "after": "100644 blob 50cde018a671a3229a56f15d0ee195021c218d0c"
       },
       {
         "path": "scripts/build-session-handoff.mjs",
@@ -1217,7 +1217,7 @@
       {
         "path": "scripts/oneshell-field-projection.py",
         "before": "100644 blob 5d394d874ceeabd260b5b1c1ea3e801f02f8b9d3",
-        "after": "100644 blob 10f39f904e93615109798796912545299419cc9c"
+        "after": "100644 blob bfe00c50957b50bcf12e42a227141d433f2e811c"
       },
       {
         "path": "scripts/session-host-carrier.py",
@@ -1237,7 +1237,7 @@
       {
         "path": "test/oneshell-field3-test.py",
         "before": null,
-        "after": "100644 blob 51aead150aa9c73a78e7409d8d1f532b5f9fb905"
+        "after": "100644 blob 29d9725570bcaee3663b3af360e28580bea01d3b"
       },
       {
         "path": "test/oneshell-field3.test.mjs",
@@ -1250,7 +1250,7 @@
     "decision": "KEEP",
     "intent": "Qualify actual package-only adoption and strict projection from observed carrier events, preserving exact owner A, authority and all historical obligations.",
     "before_assessment": "FIELD/2 source and local reference passed previously, but field report did not establish carrier and compiler adoption or native delivery.",
-    "after_assessment": "Actual local package-only synthetic journey: 3 consecutive turns, 36 required facts each, 74 checks, 8 physical projection mutants killed and restored/equivalent control. Remote workflow candidate, native UI and independent review remain open.",
+    "after_assessment": "Actual local package-only synthetic journey: 3 consecutive turns, 36 required facts each, 75 checks, 8 physical projection mutants killed and restored/equivalent control. Remote workflow candidate, native UI and independent review remain open.",
     "next_action": "Repeat exact-tree native, historical and rollback checks; retain independent Project installation, delivery and field acceptance as open before any promotion.",
     "rollback": "Reverse exact local source slice and generated bindings or discard candidate; never restart or replay an uncertain live session.",
     "external": "BLOCKED_EXTERNAL",
@@ -1303,7 +1303,7 @@
             "scripts/verify-session-handoff.py"
           ],
           "reason": "Existing source-led owner or consumer affected; core and installed prompt unchanged; historical profile remains available. Actual installed surface not independently observed.",
-          "consumer_evidence": "C1 16 checks, C2/C3 74 synthetic controls, 8 physical mutants killed; exact final-tree retest and external witness required.",
+          "consumer_evidence": "C1 16 checks, C2/C3 75 synthetic controls, 8 physical mutants killed; exact final-tree retest and external witness required.",
           "oracles": [
             "test/oneshell-field3.test.mjs",
             "test/session-handoff.test.mjs",
@@ -1322,7 +1322,7 @@
             "scripts/verify-session-handoff.py"
           ],
           "reason": "Existing source-led owner or consumer affected; core and installed prompt unchanged; historical profile remains available. Actual installed surface not independently observed.",
-          "consumer_evidence": "C1 16 checks, C2/C3 74 synthetic controls, 8 physical mutants killed; exact final-tree retest and external witness required.",
+          "consumer_evidence": "C1 16 checks, C2/C3 75 synthetic controls, 8 physical mutants killed; exact final-tree retest and external witness required.",
           "oracles": [
             "test/oneshell-field3.test.mjs",
             "test/session-handoff.test.mjs",
@@ -1339,7 +1339,7 @@
             "scripts/verify-session-handoff.py"
           ],
           "reason": "Existing source-led owner or consumer affected; core and installed prompt unchanged; historical profile remains available. Actual installed surface not independently observed.",
-          "consumer_evidence": "C1 16 checks, C2/C3 74 synthetic controls, 8 physical mutants killed; exact final-tree retest and external witness required.",
+          "consumer_evidence": "C1 16 checks, C2/C3 75 synthetic controls, 8 physical mutants killed; exact final-tree retest and external witness required.",
           "oracles": [
             "test/oneshell-field3.test.mjs",
             "test/session-handoff.test.mjs",
@@ -1356,7 +1356,7 @@
             "scripts/verify-session-handoff.py"
           ],
           "reason": "Existing source-led owner or consumer affected; core and installed prompt unchanged; historical profile remains available. Actual installed surface not independently observed.",
-          "consumer_evidence": "C1 16 checks, C2/C3 74 synthetic controls, 8 physical mutants killed; exact final-tree retest and external witness required.",
+          "consumer_evidence": "C1 16 checks, C2/C3 75 synthetic controls, 8 physical mutants killed; exact final-tree retest and external witness required.",
           "oracles": [
             "test/oneshell-field3.test.mjs",
             "test/session-handoff.test.mjs",
@@ -1373,7 +1373,7 @@
             "scripts/verify-session-handoff.py"
           ],
           "reason": "Existing source-led owner or consumer affected; core and installed prompt unchanged; historical profile remains available. Actual installed surface not independently observed.",
-          "consumer_evidence": "C1 16 checks, C2/C3 74 synthetic controls, 8 physical mutants killed; exact final-tree retest and external witness required.",
+          "consumer_evidence": "C1 16 checks, C2/C3 75 synthetic controls, 8 physical mutants killed; exact final-tree retest and external witness required.",
           "oracles": [
             "test/oneshell-field3.test.mjs",
             "test/session-handoff.test.mjs",
@@ -1390,7 +1390,7 @@
             "scripts/verify-session-handoff.py"
           ],
           "reason": "Existing source-led owner or consumer affected; core and installed prompt unchanged; historical profile remains available. Actual installed surface not independently observed.",
-          "consumer_evidence": "C1 16 checks, C2/C3 74 synthetic controls, 8 physical mutants killed; exact final-tree retest and external witness required.",
+          "consumer_evidence": "C1 16 checks, C2/C3 75 synthetic controls, 8 physical mutants killed; exact final-tree retest and external witness required.",
           "oracles": [
             "test/oneshell-field3.test.mjs",
             "test/session-handoff.test.mjs",

@@ -547,7 +547,7 @@
       }
     ],
     "bindings": {
-      "README.md": "9c64bfa21abb4bc89bde85004fe7b00aa13a1560",
+      "README.md": "ff2ad2760c6558dd0251faf86d874600d01d6f03",
       "AGENTS.md": "4ba2bba1a0a2ac9511c8c9e9d8f71d91a337a5b6",
       "docs/COGNITIVE_RESPONSIBILITIES.md": "764e385df16fa97a012168e1fdc97557b9aea2c9",
       "docs/MCP_FIRST_DEVELOPER.md": "5a7037bfb22268356f410a3783a1d084452dc6fc",
@@ -578,8 +578,8 @@
       "test/session-transaction-recovery.test.mjs": "66f543568b532a520b94f0b3ec34be52a67d253c",
       "test/session-host-ingress.test.mjs": "9b26f959c22a039ebfa8f0acdfc3fbca2e26d084",
       "docs/ROADMAP.md": "8154541b35fb6994081198363e169f7019379289",
-      "project/ONESHELL_PRESENTATION.md": "09e1a66c11b6ca16df5b9504e2a4cc471648656e",
-      "project/INSTALL_SESSION_CHAT.md": "3d089a93de6c2c11a4b7e9166f6aceb525110a8b"
+      "project/ONESHELL_PRESENTATION.md": "50cde018a671a3229a56f15d0ee195021c218d0c",
+      "project/INSTALL_SESSION_CHAT.md": "ef79afd6c9e2d8f5f789afd7cb4eb2976269e57f"
     },
     "source_snapshot": {
       "head": "4874dd61597d1ca70e28f6b622dbb7b1f1f2c355",
