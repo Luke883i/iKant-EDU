@@ -585,6 +585,11 @@
     "previous_packet": "56f84084d28e8b103683fe5bd2315a5435bf7b97",
     "changes": [
       {
+        "path": "README.md",
+        "before": "100644 blob 622c59cda28306dd3731173887bf89cbb59b10f6",
+        "after": "100644 blob 9ec2e6420d6d26bdfb856e450127d3e5449edd78"
+      },
+      {
         "path": "assets/branding/ikant-voice-avatar.png",
         "before": null,
         "after": "100644 blob bc621e3300ead2a16f1ec11cebb4ccf2fa44d507"
@@ -592,12 +597,17 @@
       {
         "path": "contracts/documentation-reader-dod.json",
         "before": "100644 blob a23dd8bb6512f295760dda23249e9c6a981377fe",
-        "after": "100644 blob 8060fe0a0718ad9a5be4da6fbbc8ab4e5521be9f"
+        "after": "100644 blob 247633cea350cc4834a84fa53968f4a6a921ab30"
       },
       {
         "path": "contracts/repository-simplification-decisions.json",
         "before": "100644 blob dc660f9f8eb27e26b93c2cf496ba559044a941a2",
-        "after": "100644 blob eab992a5f6928029b293d24e9e290568db9f9288"
+        "after": "100644 blob 59ef0800eb740984436affb43e7e3eb5439c32d7"
+      },
+      {
+        "path": "docs/MCP_FIRST_DEVELOPER.md",
+        "before": "100644 blob 54b11c27ec1131bc2b867c7e5d8356073ff9d7f1",
+        "after": "100644 blob 75a864f74f5390d2db0a186b7923734f409943c8"
       },
       {
         "path": "project/INSTALL_SESSION_CHAT.md",
@@ -630,8 +640,8 @@
     "decision": "REPLAN",
     "intent": "Retain Field R3 and add distinct compact iKant and Host avatars within existing OneShell roles, without changing admitted A or handoff ABI.",
     "before_assessment": "The supplied field PDF reports missing logo and Atlas, discovery delay, then a mismatch, timeout and indeterminate ledger; exact carrier records are unavailable.",
-    "after_assessment": "Field R3 published on PR162 and all 21 remote workflows passed on the prior HEAD. Dual avatar adds a pinned optional iKant portrait and neutral native Host terminal glyph in existing owner, 13/13 owner tests and 22 source/asset lesions. Extended consumer campaign reached the command timeout; exact candidate CI and real Host rendering remain unqualified.",
-    "next_action": "Finish exact candidate consumer qualification and independent Host witness; publish only with operator authorization and permission for asset distribution.",
+    "after_assessment": "Prior Field R3 was green (21/21 workflows). Dual-avatar candidate native full suite refuted anatomy path completeness (1650/1651); five GitHub workflows failed in historical source consumers. Exact measured README and developer-guide snapshot now includes the new PNG; all prior main transitions and prior published Git commits retained. Exact successor full CI and actual Host witness remain open.",
+    "next_action": "Run unchanged anatomy and reader oracles, full successor suite and CI on the same PR; require separate installed Host display and independent field witness.",
     "rollback": "Reverse exact source and generated binding delta or discard local branch; do not modify any existing cognitive session or retry an uncertain request.",
     "external": "BLOCKED_EXTERNAL",
     "attestation": "HOST_REPORTED_NOT_INDEPENDENTLY_ATTESTED",
@@ -677,6 +687,12 @@
         "counterexample": "Mutate portrait bytes or clauses permitting incorrect attribution, tile substitution, hidden label or re-dispatch.",
         "oracle": "test/oneshell-presentation-owner.test.mjs; 22 physical source and asset lesions, 13/13 owner tests.",
         "status": "PASS_SCOPED"
+      },
+      {
+        "hypothesis": "Adding a tracked optional avatar leaves every historical engineering anatomy consumer satisfied.",
+        "counterexample": "Full native suite 1650/1651 on the initial dual-avatar tree: ANATOMY_TRACKED_PATHS rejected the old snapshot missing the new PNG. Five remote workflow failures observed in historical consumer steps.",
+        "oracle": "test/repository-simplification-contract.test.mjs: Engineering measured anatomy; exact Git snapshot, K1 and handoff perimeter; no change to oracle.",
+        "status": "REFUTED"
       }
     ],
     "enterprise": {
@@ -685,20 +701,22 @@
       "selected_obligation": "E2:H1-H6",
       "next_obligation": "E2:H2-H6",
       "alternative": "Retain Field R3, introduce a second visual owner, or use one pinned portrait plus native neutral glyph in existing owner; choose the latter with full text fallback.",
-      "risk": "Actual Host avatar visibility and carrier correlation remain external; the optional PNG is not inside the handoff; image redistribution rights and actual native renderer are not verified.",
-      "survivors": "Full dual-avatar successor suite and CI, exact Host rendering, asset availability and original relay cause remain open.",
-      "stop_or_replan_reason": "Existing green Field R3 lacks explicit dual visual attribution; preserve protected source and prior evidence, qualify minimal addition.",
+      "risk": "Actual Host avatar visibility and carrier correlation remain external; the optional PNG is not inside the handoff; operator authorized redistribution; native renderer availability remains unverified.",
+      "survivors": "Full repaired successor suite and CI, exact Host rendering, asset availability and original relay cause remain open.",
+      "stop_or_replan_reason": "Full candidate native suite refuted measured anatomy completeness after adding a tracked PNG. Recompute snapshot and distribution counts, preserve original oracle and source history; continue same PR.",
       "impacts": {
         "BOOTSTRAP": {
           "decision": "REQUALIFIED",
           "changed_paths": [
+            "README.md",
             "contracts/documentation-reader-dod.json",
+            "docs/MCP_FIRST_DEVELOPER.md",
             "project/INSTALL_SESSION_CHAT.md",
             "project/ONESHELL_PRESENTATION.md",
             "project/PROMPT.md"
           ],
           "reason": "Existing setup owner changed; preserve source and runtime effect boundaries, no new owner or ABI.",
-          "consumer_evidence": "Field R2 source and runtime regression test passed before generated rebinding; full successor checks and actual Host remain separate.",
+          "consumer_evidence": "New PNG is outside the 27-file handoff; measured source snapshot and delivered document bindings updated. Existing delivery oracles must requalify exact successor.",
           "oracles": [
             "test/progressive-bootstrap.test.mjs",
             "test/session-handoff.test.mjs",
@@ -708,13 +726,15 @@
         "HANDOFF": {
           "decision": "REQUALIFIED",
           "changed_paths": [
+            "README.md",
             "contracts/documentation-reader-dod.json",
+            "docs/MCP_FIRST_DEVELOPER.md",
             "project/INSTALL_SESSION_CHAT.md",
             "project/ONESHELL_PRESENTATION.md",
             "project/PROMPT.md"
           ],
           "reason": "Existing setup owner changed; preserve source and runtime effect boundaries, no new owner or ABI.",
-          "consumer_evidence": "Field R2 source and runtime regression test passed before generated rebinding; full successor checks and actual Host remain separate.",
+          "consumer_evidence": "New PNG is outside the 27-file handoff; measured source snapshot and delivered document bindings updated. Existing delivery oracles must requalify exact successor.",
           "oracles": [
             "test/session-handoff.test.mjs",
             "scripts/verify-delivered-session.mjs",
