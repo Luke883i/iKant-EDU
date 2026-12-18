@@ -1,59 +1,77 @@
 {
   "schema": "ikant-roadmap-reconciliation/1",
-  "base_head": "e0f569095b7f6f7c8f5a3f209249e21fbfcaa3ce",
+  "base_head": "b8a4e978c0ce3b2993c42cb4b0e9335aea4b0221",
   "benchmark_blob": "24378f0428fefe3dcdbe4caa546c7f11b8b4cc54",
   "candidate_blob": "24378f0428fefe3dcdbe4caa546c7f11b8b4cc54",
   "source_status": "SESSION_PROPOSAL_REPORTED",
-  "origin": "Operator authorized minimum MDEC pre-PR implementation and native qualification; normalized session proposal from the isolated design candidate, no private transcript or independent approval.",
+  "origin": "Authorized local FIELD/2 proposal absorbing FIELD/1 and a finite semantic design campaign; no private transcript or independent approval.",
   "authority": "PROPOSAL_ONLY_NO_APPROVAL",
   "relay": "REQUIRED_NOT_ATTESTED",
-  "selected": "E2:H2-H6 / P05 P07 P14: deterministic ephemeral Host carrier and local projection/evidence validation; retain ENGINEERING.",
-  "next_action": "Run exact successor native and physical oracles, verify source rollback, then obtain actual Host field and independent review before any gate promotion.",
+  "selected": "E2:H2-H6 / FIELD2: typed progressive projection, provenance and read-only carrier closure; retain ENGINEERING.",
+  "next_action": "Requalify exact successor history and native oracles; observe actual installed Host and independently evaluate native presentation before promotion.",
   "session": {
     "global": [
       {
-        "id": "MDEC_DODA",
-        "title": "Minimal deterministic Host execution and OneShell conformance",
+        "id": "FIELD1_DODA",
+        "title": "Minimal, coherent and inspectable Project-chat OneShell journey",
         "status": "PROPOSED",
-        "scope": "ENGINEERING, preserve inherited SOURCE AND TARGET_RUNTIME AND EXTERNAL"
+        "scope": "ENGINEERING, existing SOURCE AND TARGET_RUNTIME AND EXTERNAL, ordinary ephemeral route only"
       }
     ],
     "reticulum": [
       {
-        "id": "MDEC_SOURCE",
+        "id": "FIELD1_SOURCE",
         "status": "OPEN",
-        "oracle": "Authentic full checkout, existing owner and source bindings, inherited oracles and exact rollback"
+        "oracle": "Single owner matrix, exact source and prompt budget, inherited source/reader/rollback oracles"
       },
       {
-        "id": "MDEC_TARGET",
+        "id": "FIELD1_TARGET",
         "status": "OPEN",
-        "oracle": "Actual carrier fault injection, same-ID reconciliation, no duplicate dispatch, exact admitted A, private diary disposition"
+        "oracle": "Actual isolated native carrier and Node, exact A, terminal readback, four-level browser reference, physical counterexamples"
       },
       {
-        "id": "MDEC_EXTERNAL",
+        "id": "FIELD1_EXTERNAL",
         "status": "BLOCKED_EXTERNAL",
-        "oracle": "Actual renderer and independent acceptance; no inference from local proof"
+        "oracle": "Actual installed Project, carrier adoption, native desktop/mobile/keyboard, consent/delivery and independent reader acceptance"
       }
     ],
     "local": [
       {
-        "id": "MDEC_P05_P07_P14",
-        "title": "Fail-closed journal and same-ID recovery",
+        "id": "FIELD1_MATRIX",
+        "title": "Define source-bound semantic/visual matrix and progressive disclosure",
         "status": "PROPOSED",
-        "owner": "Existing Host carrier responsibility; StateVault unchanged",
-        "rollback": "Discard isolated candidate; never restart or replay uncertain live turns"
+        "owner": "project/ONESHELL_PRESENTATION.md",
+        "rollback": "Revert exact matrix and prompt/guide delta; preserve original machine slots"
       },
       {
-        "id": "MDEC_PROJECTION_EVIDENCE",
-        "title": "Validate existing OneShell projection and observed local receipts",
+        "id": "FIELD1_CARRIER",
+        "title": "Expose minimized read-only actual carrier identity and closure witness",
         "status": "PROPOSED",
-        "owner": "Existing OneShell and Host evidence responsibilities",
-        "rollback": "Revert candidate delta; preserve original A and external unknowns"
+        "owner": "Existing guarded Host carrier",
+        "rollback": "Revert observation-only helper changes, no live retry or restart"
+      },
+      {
+        "id": "FIELD1_LAB",
+        "title": "Qualify reference projection and local accessibility; obtain independent field witness separately",
+        "status": "PROPOSED",
+        "owner": "Read-only lab adapter and native test",
+        "rollback": "Discard isolated candidate; retain historical source and external debt"
+      },
+      {
+        "id": "FIELD2_SEMANTIC",
+        "title": "Compile typed semantic facts and bind finite design policy to native and fallback reference",
+        "status": "PROPOSED",
+        "owner": "project/ONESHELL_PRESENTATION.md",
+        "rollback": "Discard isolated adapter delta; preserve admitted A and the prior field scope."
       }
     ]
   },
   "report": {
     "base_gaps": [
+      {
+        "id": "SESSION_ONLY:GLOBAL:FIELD1_DODA",
+        "fields": []
+      },
       {
         "id": "REPO_ONLY:GLOBAL:K0",
         "fields": []
@@ -79,10 +97,6 @@
         "fields": []
       },
       {
-        "id": "SESSION_ONLY:GLOBAL:MDEC_DODA",
-        "fields": []
-      },
-      {
         "id": "REPO_ONLY:RETICULUM:AUDIT4",
         "fields": []
       },
@@ -95,6 +109,18 @@
         "fields": []
       },
       {
+        "id": "SESSION_ONLY:RETICULUM:FIELD1_EXTERNAL",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:RETICULUM:FIELD1_SOURCE",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:RETICULUM:FIELD1_TARGET",
+        "fields": []
+      },
+      {
         "id": "REPO_ONLY:RETICULUM:GLOBAL_STOP",
         "fields": []
       },
@@ -104,18 +130,6 @@
       },
       {
         "id": "REPO_ONLY:RETICULUM:LOCAL_DEFERRED",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:MDEC_EXTERNAL",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:MDEC_SOURCE",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:MDEC_TARGET",
         "fields": []
       },
       {
@@ -135,11 +149,19 @@
         "fields": []
       },
       {
-        "id": "SESSION_ONLY:LOCAL:MDEC_P05_P07_P14",
+        "id": "SESSION_ONLY:LOCAL:FIELD1_CARRIER",
         "fields": []
       },
       {
-        "id": "SESSION_ONLY:LOCAL:MDEC_PROJECTION_EVIDENCE",
+        "id": "SESSION_ONLY:LOCAL:FIELD1_LAB",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:LOCAL:FIELD1_MATRIX",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:LOCAL:FIELD2_SEMANTIC",
         "fields": []
       },
       {
@@ -153,6 +175,10 @@
     ],
     "candidate_gaps": [
       {
+        "id": "SESSION_ONLY:GLOBAL:FIELD1_DODA",
+        "fields": []
+      },
+      {
         "id": "REPO_ONLY:GLOBAL:K0",
         "fields": []
       },
@@ -177,10 +203,6 @@
         "fields": []
       },
       {
-        "id": "SESSION_ONLY:GLOBAL:MDEC_DODA",
-        "fields": []
-      },
-      {
         "id": "REPO_ONLY:RETICULUM:AUDIT4",
         "fields": []
       },
@@ -193,6 +215,18 @@
         "fields": []
       },
       {
+        "id": "SESSION_ONLY:RETICULUM:FIELD1_EXTERNAL",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:RETICULUM:FIELD1_SOURCE",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:RETICULUM:FIELD1_TARGET",
+        "fields": []
+      },
+      {
         "id": "REPO_ONLY:RETICULUM:GLOBAL_STOP",
         "fields": []
       },
@@ -202,18 +236,6 @@
       },
       {
         "id": "REPO_ONLY:RETICULUM:LOCAL_DEFERRED",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:MDEC_EXTERNAL",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:MDEC_SOURCE",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:MDEC_TARGET",
         "fields": []
       },
       {
@@ -233,11 +255,19 @@
         "fields": []
       },
       {
-        "id": "SESSION_ONLY:LOCAL:MDEC_P05_P07_P14",
+        "id": "SESSION_ONLY:LOCAL:FIELD1_CARRIER",
         "fields": []
       },
       {
-        "id": "SESSION_ONLY:LOCAL:MDEC_PROJECTION_EVIDENCE",
+        "id": "SESSION_ONLY:LOCAL:FIELD1_LAB",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:LOCAL:FIELD1_MATRIX",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:LOCAL:FIELD2_SEMANTIC",
         "fields": []
       },
       {
@@ -255,146 +285,158 @@
     {
       "id": "REPO_ONLY:GLOBAL:K0",
       "action": "KEEP_GAP",
-      "reason": "Canonical obligation remains authoritative and open at its recorded scope; the bounded MDEC session proposal does not claim to restate or close it.",
-      "evidence": "Canonical benchmark at BASE e0f569095b7f6f7c8f5a3f209249e21fbfcaa3ce; preserve obligation and relay separate global next K1.REVIEW."
+      "reason": "Canonical inherited obligation remains open; this bounded presentation experiment does not discharge it.",
+      "evidence": "Exact source and scoped local design/runtime evidence; no external acceptance."
     },
     {
       "id": "REPO_ONLY:GLOBAL:K1",
       "action": "KEEP_GAP",
-      "reason": "Canonical obligation remains authoritative and open at its recorded scope; the bounded MDEC session proposal does not claim to restate or close it.",
-      "evidence": "Canonical benchmark at BASE e0f569095b7f6f7c8f5a3f209249e21fbfcaa3ce; preserve obligation and relay separate global next K1.REVIEW."
+      "reason": "Canonical inherited obligation remains open; this bounded presentation experiment does not discharge it.",
+      "evidence": "Exact source and scoped local design/runtime evidence; no external acceptance."
     },
     {
       "id": "REPO_ONLY:GLOBAL:K2",
       "action": "KEEP_GAP",
-      "reason": "Canonical obligation remains authoritative and open at its recorded scope; the bounded MDEC session proposal does not claim to restate or close it.",
-      "evidence": "Canonical benchmark at BASE e0f569095b7f6f7c8f5a3f209249e21fbfcaa3ce; preserve obligation and relay separate global next K1.REVIEW."
+      "reason": "Canonical inherited obligation remains open; this bounded presentation experiment does not discharge it.",
+      "evidence": "Exact source and scoped local design/runtime evidence; no external acceptance."
     },
     {
       "id": "REPO_ONLY:GLOBAL:K3",
       "action": "KEEP_GAP",
-      "reason": "Canonical obligation remains authoritative and open at its recorded scope; the bounded MDEC session proposal does not claim to restate or close it.",
-      "evidence": "Canonical benchmark at BASE e0f569095b7f6f7c8f5a3f209249e21fbfcaa3ce; preserve obligation and relay separate global next K1.REVIEW."
+      "reason": "Canonical inherited obligation remains open; this bounded presentation experiment does not discharge it.",
+      "evidence": "Exact source and scoped local design/runtime evidence; no external acceptance."
     },
     {
       "id": "REPO_ONLY:GLOBAL:K4",
       "action": "KEEP_GAP",
-      "reason": "Canonical obligation remains authoritative and open at its recorded scope; the bounded MDEC session proposal does not claim to restate or close it.",
-      "evidence": "Canonical benchmark at BASE e0f569095b7f6f7c8f5a3f209249e21fbfcaa3ce; preserve obligation and relay separate global next K1.REVIEW."
+      "reason": "Canonical inherited obligation remains open; this bounded presentation experiment does not discharge it.",
+      "evidence": "Exact source and scoped local design/runtime evidence; no external acceptance."
     },
     {
       "id": "REPO_ONLY:GLOBAL:K5",
       "action": "KEEP_GAP",
-      "reason": "Canonical obligation remains authoritative and open at its recorded scope; the bounded MDEC session proposal does not claim to restate or close it.",
-      "evidence": "Canonical benchmark at BASE e0f569095b7f6f7c8f5a3f209249e21fbfcaa3ce; preserve obligation and relay separate global next K1.REVIEW."
+      "reason": "Canonical inherited obligation remains open; this bounded presentation experiment does not discharge it.",
+      "evidence": "Exact source and scoped local design/runtime evidence; no external acceptance."
     },
     {
       "id": "REPO_ONLY:LOCAL:ENGINEERING",
       "action": "KEEP_GAP",
-      "reason": "Canonical obligation remains authoritative and open at its recorded scope; the bounded MDEC session proposal does not claim to restate or close it.",
-      "evidence": "Canonical benchmark at BASE e0f569095b7f6f7c8f5a3f209249e21fbfcaa3ce; preserve obligation and relay separate global next K1.REVIEW."
+      "reason": "Canonical inherited obligation remains open; this bounded presentation experiment does not discharge it.",
+      "evidence": "Exact source and scoped local design/runtime evidence; no external acceptance."
     },
     {
       "id": "REPO_ONLY:LOCAL:OPERATE",
       "action": "KEEP_GAP",
-      "reason": "Canonical obligation remains authoritative and open at its recorded scope; the bounded MDEC session proposal does not claim to restate or close it.",
-      "evidence": "Canonical benchmark at BASE e0f569095b7f6f7c8f5a3f209249e21fbfcaa3ce; preserve obligation and relay separate global next K1.REVIEW."
+      "reason": "Canonical inherited obligation remains open; this bounded presentation experiment does not discharge it.",
+      "evidence": "Exact source and scoped local design/runtime evidence; no external acceptance."
     },
     {
       "id": "REPO_ONLY:LOCAL:VERIFY",
       "action": "KEEP_GAP",
-      "reason": "Canonical obligation remains authoritative and open at its recorded scope; the bounded MDEC session proposal does not claim to restate or close it.",
-      "evidence": "Canonical benchmark at BASE e0f569095b7f6f7c8f5a3f209249e21fbfcaa3ce; preserve obligation and relay separate global next K1.REVIEW."
+      "reason": "Canonical inherited obligation remains open; this bounded presentation experiment does not discharge it.",
+      "evidence": "Exact source and scoped local design/runtime evidence; no external acceptance."
     },
     {
       "id": "REPO_ONLY:RETICULUM:AUDIT4",
       "action": "KEEP_GAP",
-      "reason": "Canonical obligation remains authoritative and open at its recorded scope; the bounded MDEC session proposal does not claim to restate or close it.",
-      "evidence": "Canonical benchmark at BASE e0f569095b7f6f7c8f5a3f209249e21fbfcaa3ce; preserve obligation and relay separate global next K1.REVIEW."
+      "reason": "Canonical inherited obligation remains open; this bounded presentation experiment does not discharge it.",
+      "evidence": "Exact source and scoped local design/runtime evidence; no external acceptance."
     },
     {
       "id": "REPO_ONLY:RETICULUM:CONVERGENCE_DETAIL",
       "action": "KEEP_GAP",
-      "reason": "Canonical obligation remains authoritative and open at its recorded scope; the bounded MDEC session proposal does not claim to restate or close it.",
-      "evidence": "Canonical benchmark at BASE e0f569095b7f6f7c8f5a3f209249e21fbfcaa3ce; preserve obligation and relay separate global next K1.REVIEW."
+      "reason": "Canonical inherited obligation remains open; this bounded presentation experiment does not discharge it.",
+      "evidence": "Exact source and scoped local design/runtime evidence; no external acceptance."
     },
     {
       "id": "REPO_ONLY:RETICULUM:EC_SCOPED_EXIT",
       "action": "KEEP_GAP",
-      "reason": "Canonical obligation remains authoritative and open at its recorded scope; the bounded MDEC session proposal does not claim to restate or close it.",
-      "evidence": "Canonical benchmark at BASE e0f569095b7f6f7c8f5a3f209249e21fbfcaa3ce; preserve obligation and relay separate global next K1.REVIEW."
+      "reason": "Canonical inherited obligation remains open; this bounded presentation experiment does not discharge it.",
+      "evidence": "Exact source and scoped local design/runtime evidence; no external acceptance."
     },
     {
       "id": "REPO_ONLY:RETICULUM:GLOBAL_STOP",
       "action": "KEEP_GAP",
-      "reason": "Canonical obligation remains authoritative and open at its recorded scope; the bounded MDEC session proposal does not claim to restate or close it.",
-      "evidence": "Canonical benchmark at BASE e0f569095b7f6f7c8f5a3f209249e21fbfcaa3ce; preserve obligation and relay separate global next K1.REVIEW."
+      "reason": "Canonical inherited obligation remains open; this bounded presentation experiment does not discharge it.",
+      "evidence": "Exact source and scoped local design/runtime evidence; no external acceptance."
     },
     {
       "id": "REPO_ONLY:RETICULUM:HISTORICAL_F_PHASES",
       "action": "KEEP_GAP",
-      "reason": "Canonical obligation remains authoritative and open at its recorded scope; the bounded MDEC session proposal does not claim to restate or close it.",
-      "evidence": "Canonical benchmark at BASE e0f569095b7f6f7c8f5a3f209249e21fbfcaa3ce; preserve obligation and relay separate global next K1.REVIEW."
+      "reason": "Canonical inherited obligation remains open; this bounded presentation experiment does not discharge it.",
+      "evidence": "Exact source and scoped local design/runtime evidence; no external acceptance."
     },
     {
       "id": "REPO_ONLY:RETICULUM:LOCAL_DEFERRED",
       "action": "KEEP_GAP",
-      "reason": "Canonical obligation remains authoritative and open at its recorded scope; the bounded MDEC session proposal does not claim to restate or close it.",
-      "evidence": "Canonical benchmark at BASE e0f569095b7f6f7c8f5a3f209249e21fbfcaa3ce; preserve obligation and relay separate global next K1.REVIEW."
+      "reason": "Canonical inherited obligation remains open; this bounded presentation experiment does not discharge it.",
+      "evidence": "Exact source and scoped local design/runtime evidence; no external acceptance."
     },
     {
       "id": "REPO_ONLY:RETICULUM:OPERATIONAL_ENTRY",
       "action": "KEEP_GAP",
-      "reason": "Canonical obligation remains authoritative and open at its recorded scope; the bounded MDEC session proposal does not claim to restate or close it.",
-      "evidence": "Canonical benchmark at BASE e0f569095b7f6f7c8f5a3f209249e21fbfcaa3ce; preserve obligation and relay separate global next K1.REVIEW."
+      "reason": "Canonical inherited obligation remains open; this bounded presentation experiment does not discharge it.",
+      "evidence": "Exact source and scoped local design/runtime evidence; no external acceptance."
     },
     {
       "id": "REPO_ONLY:RETICULUM:SOURCE_ORACLES",
       "action": "KEEP_GAP",
-      "reason": "Canonical obligation remains authoritative and open at its recorded scope; the bounded MDEC session proposal does not claim to restate or close it.",
-      "evidence": "Canonical benchmark at BASE e0f569095b7f6f7c8f5a3f209249e21fbfcaa3ce; preserve obligation and relay separate global next K1.REVIEW."
+      "reason": "Canonical inherited obligation remains open; this bounded presentation experiment does not discharge it.",
+      "evidence": "Exact source and scoped local design/runtime evidence; no external acceptance."
     },
     {
       "id": "REPO_ONLY:RETICULUM:TYPED_AND",
       "action": "KEEP_GAP",
-      "reason": "Canonical obligation remains authoritative and open at its recorded scope; the bounded MDEC session proposal does not claim to restate or close it.",
-      "evidence": "Canonical benchmark at BASE e0f569095b7f6f7c8f5a3f209249e21fbfcaa3ce; preserve obligation and relay separate global next K1.REVIEW."
+      "reason": "Canonical inherited obligation remains open; this bounded presentation experiment does not discharge it.",
+      "evidence": "Exact source and scoped local design/runtime evidence; no external acceptance."
     },
     {
-      "id": "SESSION_ONLY:GLOBAL:MDEC_DODA",
+      "id": "SESSION_ONLY:GLOBAL:FIELD1_DODA",
       "action": "KEEP_GAP",
-      "reason": "MDEC is a reported local engineering proposal, not a second roadmap or a verified closure of E2; retain this scoped mismatch until native qualification and owner review.",
-      "evidence": "Existing Host constitution P05/P07/P14, new test/session-host-carrier.test.mjs, external FIELD still open."
+      "reason": "Canonical inherited obligation remains open; this bounded presentation experiment does not discharge it.",
+      "evidence": "Exact source and scoped local design/runtime evidence; no external acceptance."
     },
     {
-      "id": "SESSION_ONLY:LOCAL:MDEC_P05_P07_P14",
+      "id": "SESSION_ONLY:LOCAL:FIELD1_CARRIER",
       "action": "KEEP_GAP",
-      "reason": "MDEC is a reported local engineering proposal, not a second roadmap or a verified closure of E2; retain this scoped mismatch until native qualification and owner review.",
-      "evidence": "Existing Host constitution P05/P07/P14, new test/session-host-carrier.test.mjs, external FIELD still open."
+      "reason": "Canonical inherited obligation remains open; this bounded presentation experiment does not discharge it.",
+      "evidence": "Exact source and scoped local design/runtime evidence; no external acceptance."
     },
     {
-      "id": "SESSION_ONLY:LOCAL:MDEC_PROJECTION_EVIDENCE",
+      "id": "SESSION_ONLY:LOCAL:FIELD1_LAB",
       "action": "KEEP_GAP",
-      "reason": "MDEC is a reported local engineering proposal, not a second roadmap or a verified closure of E2; retain this scoped mismatch until native qualification and owner review.",
-      "evidence": "Existing Host constitution P05/P07/P14, new test/session-host-carrier.test.mjs, external FIELD still open."
+      "reason": "Canonical inherited obligation remains open; this bounded presentation experiment does not discharge it.",
+      "evidence": "Exact source and scoped local design/runtime evidence; no external acceptance."
     },
     {
-      "id": "SESSION_ONLY:RETICULUM:MDEC_EXTERNAL",
+      "id": "SESSION_ONLY:LOCAL:FIELD1_MATRIX",
       "action": "KEEP_GAP",
-      "reason": "MDEC is a reported local engineering proposal, not a second roadmap or a verified closure of E2; retain this scoped mismatch until native qualification and owner review.",
-      "evidence": "Existing Host constitution P05/P07/P14, new test/session-host-carrier.test.mjs, external FIELD still open."
+      "reason": "Canonical inherited obligation remains open; this bounded presentation experiment does not discharge it.",
+      "evidence": "Exact source and scoped local design/runtime evidence; no external acceptance."
     },
     {
-      "id": "SESSION_ONLY:RETICULUM:MDEC_SOURCE",
+      "id": "SESSION_ONLY:LOCAL:FIELD2_SEMANTIC",
       "action": "KEEP_GAP",
-      "reason": "MDEC is a reported local engineering proposal, not a second roadmap or a verified closure of E2; retain this scoped mismatch until native qualification and owner review.",
-      "evidence": "Existing Host constitution P05/P07/P14, new test/session-host-carrier.test.mjs, external FIELD still open."
+      "reason": "Canonical inherited obligation remains open; this bounded presentation experiment does not discharge it.",
+      "evidence": "Exact source and scoped local design/runtime evidence; no external acceptance."
     },
     {
-      "id": "SESSION_ONLY:RETICULUM:MDEC_TARGET",
+      "id": "SESSION_ONLY:RETICULUM:FIELD1_EXTERNAL",
       "action": "KEEP_GAP",
-      "reason": "MDEC is a reported local engineering proposal, not a second roadmap or a verified closure of E2; retain this scoped mismatch until native qualification and owner review.",
-      "evidence": "Existing Host constitution P05/P07/P14, new test/session-host-carrier.test.mjs, external FIELD still open."
+      "reason": "Canonical inherited obligation remains open; this bounded presentation experiment does not discharge it.",
+      "evidence": "Exact source and scoped local design/runtime evidence; no external acceptance."
+    },
+    {
+      "id": "SESSION_ONLY:RETICULUM:FIELD1_SOURCE",
+      "action": "KEEP_GAP",
+      "reason": "Canonical inherited obligation remains open; this bounded presentation experiment does not discharge it.",
+      "evidence": "Exact source and scoped local design/runtime evidence; no external acceptance."
+    },
+    {
+      "id": "SESSION_ONLY:RETICULUM:FIELD1_TARGET",
+      "action": "KEEP_GAP",
+      "reason": "Canonical inherited obligation remains open; this bounded presentation experiment does not discharge it.",
+      "evidence": "Exact source and scoped local design/runtime evidence; no external acceptance."
     }
   ],
   "source_decisions": [],
@@ -543,95 +585,111 @@
   },
   "convergence_trace": {
     "schema": "ikant-roadmap-convergence-trace/2",
-    "base_head": "e0f569095b7f6f7c8f5a3f209249e21fbfcaa3ce",
-    "previous_packet": "0cc2d9e979fb229192bf88ada1227f0e2c2e9d9f",
+    "base_head": "b8a4e978c0ce3b2993c42cb4b0e9335aea4b0221",
+    "previous_packet": "87bdd3ea8b935875a0f19afc79abcaa8d8b3c704",
     "changes": [
       {
         "path": "README.md",
-        "before": "100644 blob 9ec2e6420d6d26bdfb856e450127d3e5449edd78",
-        "after": "100644 blob 697037d1938e7484d9c681716bfdf0ca1f36f925"
+        "before": "100644 blob 697037d1938e7484d9c681716bfdf0ca1f36f925",
+        "after": "100644 blob ac196c4a9def3b88e7cedb10f3f2b94a6841b328"
       },
       {
         "path": "contracts/documentation-reader-dod.json",
-        "before": "100644 blob 247633cea350cc4834a84fa53968f4a6a921ab30",
-        "after": "100644 blob 054dcac60c85d468860282d58c295200cae69d80"
+        "before": "100644 blob 054dcac60c85d468860282d58c295200cae69d80",
+        "after": "100644 blob 68bfd46091e8b37d4623588acfa7acc8b35f0eb6"
       },
       {
         "path": "contracts/repository-simplification-decisions.json",
-        "before": "100644 blob 59ef0800eb740984436affb43e7e3eb5439c32d7",
-        "after": "100644 blob 293a63559ac6cf920e5de160d7812186381835ff"
+        "before": "100644 blob 293a63559ac6cf920e5de160d7812186381835ff",
+        "after": "100644 blob 01df9d49555aec2ef0fb1d2b7451a097f39c7ba0"
       },
       {
         "path": "docs/MCP_FIRST_DEVELOPER.md",
-        "before": "100644 blob 75a864f74f5390d2db0a186b7923734f409943c8",
-        "after": "100644 blob e2d9f845f0013a1708af9e15c02867a052872891"
+        "before": "100644 blob e2d9f845f0013a1708af9e15c02867a052872891",
+        "after": "100644 blob 5a7037bfb22268356f410a3783a1d084452dc6fc"
       },
       {
         "path": "project/INSTALL_SESSION_CHAT.md",
-        "before": "100644 blob 67a537e9432aa3f3f89c2cba866352ef6479f516",
-        "after": "100644 blob 4195ac841fc711a0c1ec60c583895de575e18939"
+        "before": "100644 blob 4195ac841fc711a0c1ec60c583895de575e18939",
+        "after": "100644 blob f2fd80f0e93bdf7b0e9b4c7b7c3b870115315666"
       },
       {
-        "path": "scripts/falsify-session-host-carrier.py",
+        "path": "project/ONESHELL_PRESENTATION.md",
+        "before": "100644 blob 1218e15bce5205991235bf452fb057bd326b285a",
+        "after": "100644 blob 867b31a13f697111a13ee6f992c7c6e3df6a6384"
+      },
+      {
+        "path": "scripts/oneshell-field-projection.py",
         "before": null,
-        "after": "100644 blob 15676abd1d73b35c9cc3d52bc768adf55b65a871"
+        "after": "100644 blob 5d394d874ceeabd260b5b1c1ea3e801f02f8b9d3"
+      },
+      {
+        "path": "scripts/oneshell-semantic-search.py",
+        "before": null,
+        "after": "100644 blob efb9983197623c4b26b5dfa5f4131d955859be98"
       },
       {
         "path": "scripts/session-host-carrier.py",
-        "before": null,
-        "after": "100644 blob 62846ad00a28c0e6307dc146b2610670d17be989"
+        "before": "100644 blob 62846ad00a28c0e6307dc146b2610670d17be989",
+        "after": "100644 blob 8025ab0619896d75b4ba7f66feaad357da534244"
       },
       {
-        "path": "test/session-host-carrier-test.py",
+        "path": "test/oneshell-field-projection-test.py",
         "before": null,
-        "after": "100644 blob 377bfef8430defb0db18303dbcf8dffdd25dd429"
+        "after": "100644 blob 9d47c3575b29fbd4f9f119b42744075c5ba0d729"
       },
       {
-        "path": "test/session-host-carrier.test.mjs",
+        "path": "test/oneshell-field-projection.test.mjs",
         "before": null,
-        "after": "100644 blob ae3bbed8981197f9afabbb7e3fcebf8775ea8f25"
+        "after": "100644 blob 46c5d8237829a8a2c5d05163038db6f78df50da7"
       }
     ],
     "before_next": "ENGINEERING",
     "after_next": "ENGINEERING",
     "decision": "KEEP",
-    "intent": "Resolve the operational gap between accepted core turn and residual external pending without a second cognitive writer, unsafe replay or false display evidence.",
-    "before_assessment": "PR162 qualifies source clauses and native Node boundary but not a deterministic Host journal. Session reported stale pending after accepted owner and diary; no independent witness of actual native UI.",
-    "after_assessment": "Optional ordinary ephemeral POSIX carrier implements guarded journal, observed same-ID terminal disposition, local projection and artifact checks. Refined isolated native campaign passed 27 controls and 22 physical mutants with restored controls. Full suite on the rejected tree passed 1651/1652 and exposed premature Unix socket publication. Stage, protect and listen before atomic publication; exact successor requalification required.",
-    "next_action": "Run exact successor native and physical oracles, verify source rollback, then obtain actual Host field and independent review before any gate promotion.",
-    "rollback": "Discard isolated candidate or reverse exact two-commit delta, rebind generated packets. Never restart, replay or alter an uncertain live session.",
+    "intent": "Absorb FIELD/1 and select an executable typed, phase-bound, progressive semantic profile through exhaustive finite model falsification; preserve existing owner and actual carrier readback.",
+    "before_assessment": "PR163 carrier is optional; the reported field journey did not establish its adoption/terminal journal and retained missing assets and evidence presentation gaps.",
+    "after_assessment": "Exact first-tree native synthetic campaign: 47 positive controls, 33 physical mutants killed, 47 restored, equivalent preserved and three consecutive turns. Finite model enumerated 177147 policies; 36 admissible. Local reference browser 48 combinations and 18 physical graphic mutants. Final successor regression, native field and independent review remain separate.",
+    "next_action": "Requalify exact successor history and native oracles; observe actual installed Host and independently evaluate native presentation before promotion.",
+    "rollback": "Reverse exact local two-commit slice and generated bindings or discard candidate; never restart/replay an uncertain live session.",
     "external": "BLOCKED_EXTERNAL",
     "attestation": "HOST_REPORTED_NOT_INDEPENDENTLY_ATTESTED",
     "falsifiers": [
       {
-        "hypothesis": "A journal that omits terminal closure can still preserve safe next-turn behavior.",
-        "counterexample": "Physical removal of terminal closure leaves a pending request and breaks the required two-turn positive path.",
-        "oracle": "test/session-host-carrier.test.mjs initial authentic checkout native campaign",
+        "hypothesis": "An admitted owner alone proves closure and permits next ordinary dispatch.",
+        "counterexample": "Actual isolated admitted owner with withheld diary observation retains pending and exact A; false terminal readback is rejected.",
+        "oracle": "test/oneshell-field-projection-test.py native cases and physical mutants",
         "status": "REFUTED"
       },
       {
-        "hypothesis": "Local owner and diary observations can be correlated with no automatic replay.",
-        "counterexample": "Tampered request, envelope, A and terminal readback plus timeout, disk failure and child loss.",
-        "oracle": "Initial carrier native campaign: 22 controls, 16 killed mutants, 22 restored controls",
-        "status": "PASS_SCOPED"
-      },
-      {
-        "hypothesis": "Binding the published socket before chmod is safe under concurrent observation.",
-        "counterexample": "Full suite on the rejected tree: socket permission 0755 observed instead of 0600; 1651/1652 tests passed.",
-        "oracle": "test_private_socket_and_no_raw_event_injection; SOCKET_PUBLICATION_RACE physical mutant on successor",
+        "hypothesis": "An altered local carrier digest, owner projection or material limit can pass the field projection checks.",
+        "counterexample": "Physical alterations to source pin, A, diary correlation, pending, evidence privacy and native UI claim trigger independent controls.",
+        "oracle": "35 controls / 22 physical mutants / 35 restored on refined first tree",
         "status": "REFUTED"
       },
       {
-        "hypothesis": "The refined successor preserves the full inherited source and target oracles.",
-        "counterexample": "Exact final tree native regression or a survivor would prevent qualification.",
-        "oracle": "npm test; npm run falsify; roadmap, handoff, census and exact rollback",
+        "hypothesis": "A local browser reference proves actual ChatGPT native presentation and acceptance.",
+        "counterexample": "Only the isolated local Chromium renderer is observed; installed Host and native assets/delivery remain unobserved.",
+        "oracle": "Local reference browser audit; separate native FIELD witness",
+        "status": "BLOCKED_EXTERNAL"
+      },
+      {
+        "hypothesis": "Exact final successor preserves every inherited source and target oracle.",
+        "counterexample": "Any regression, mutation survivor or stale binding blocks promotion.",
+        "oracle": "npm test; npm run falsify; roadmap, handoff and census checks",
         "status": "NOT_RUN"
       },
       {
-        "hypothesis": "Local emission implies actual ChatGPT presentation and delivery.",
-        "counterexample": "Renderer capability and independent observation are not available in local carrier execution.",
-        "oracle": "Actual desktop/mobile/tastatur native Host field witness",
-        "status": "BLOCKED_EXTERNAL"
+        "hypothesis": "Equal-looking values can be collapsed across provenance and scope without semantic loss.",
+        "counterexample": "CORE receipt hash and DISPLAY projected hash have equal bytes but distinct semantic identities; scoped turn changes, unknown field and invalid type are independently tested.",
+        "oracle": "test/oneshell-field-projection-test.py, SEMANTIC_SCOPE and SEMANTIC_FIELD physical mutants",
+        "status": "REFUTED"
+      },
+      {
+        "hypothesis": "The selected visual policy can be accepted independently of its finite model and fallback.",
+        "counterexample": "The exhaustive 177147 policy campaign rejects unsafe configurations; native and inline plans preserve identical typed facts and no effects.",
+        "oracle": "scripts/oneshell-semantic-search.py and test/oneshell-field-projection.test.mjs",
+        "status": "PASS_SCOPED"
       }
     ],
     "enterprise": {
@@ -639,38 +697,43 @@
       "destination": "TECHNICAL_ENTERPRISE_CANDIDATE_NOT_RELEASE",
       "selected_obligation": "E2:H2-H6",
       "next_obligation": "E2:H2-H6",
-      "alternative": "Keep prompt-only carrier discretion or add a new ledger/daemon; choose a bounded optional carrier around the existing protocol with no new cognitive authority.",
-      "risk": "Same UID is a trust boundary, full disk/power loss and actual Host integration not attested. Carrier does not interrupt an unresolved turn; external delivery, accessibility and identity remain open.",
-      "survivors": "Exact successor inherited native and negative checks, independent E1 and K1.REVIEW, native ChatGPT rendering, live carrier adoption, original external cause and privacy review remain open.",
-      "stop_or_replan_reason": "Keep ENGINEERING: local source/target qualification cannot close the inherited AND or external witness. Stop on any regression or surviving mandatory mutation.",
+      "alternative": "Compare 177147 finite policy combinations, retaining a typed single-stack matrix, material frontier and native capability fallback; no second UI owner or external mandatory frontend.",
+      "risk": "Same UID trust boundary, optional helper acquisition and actual UI capability are not independent; protect private original events and do not infer native delivery.",
+      "survivors": "Exact final-tree inherited oracles, actual Project/Host adoption, native desktop/mobile/keyboard, consent/delivery/privacy review, independent K1.REVIEW and measured human comprehension/preference remain open.",
+      "stop_or_replan_reason": "Keep ENGINEERING; no local proof promotes external gate; stop on regression, mismatch or uncertain effect.",
       "impacts": {
         "BOOTSTRAP": {
-          "decision": "REQUALIFIED",
+          "decision": "UNKNOWN",
           "changed_paths": [
             "README.md",
             "contracts/documentation-reader-dod.json",
             "docs/MCP_FIRST_DEVELOPER.md",
-            "project/INSTALL_SESSION_CHAT.md"
+            "project/INSTALL_SESSION_CHAT.md",
+            "project/ONESHELL_PRESENTATION.md"
           ],
-          "reason": "Existing source-led guide and delivered reader bindings change; unchanged executable core, source lock profile and owner authority. Installed Host/UI acceptance remains external.",
-          "consumer_evidence": "Actual native carrier initial controls and builder stage passed on authentic checkout; exact final full suite and external witness remain necessary. No new runtime or handoff-profile files.",
+          "reason": "Existing source-led setup or delivered reader binding affected; 27-file profile and core/StateVault unchanged. Actual installed surface remains unobserved.",
+          "consumer_evidence": "47/47 native synthetic first-tree controls, 33/33 physical mutants, 48 reference browser combinations; exact final-tree and external qualification remain necessary.",
           "oracles": [
-            "test/progressive-bootstrap.test.mjs",
+            "test/oneshell-field-projection.test.mjs",
+            "test/oneshell-presentation-owner.test.mjs",
             "test/session-handoff.test.mjs",
             "test/session-host-carrier.test.mjs"
           ]
         },
         "HANDOFF": {
-          "decision": "REQUALIFIED",
+          "decision": "UNKNOWN",
           "changed_paths": [
             "README.md",
             "contracts/documentation-reader-dod.json",
             "docs/MCP_FIRST_DEVELOPER.md",
-            "project/INSTALL_SESSION_CHAT.md"
+            "project/INSTALL_SESSION_CHAT.md",
+            "project/ONESHELL_PRESENTATION.md"
           ],
-          "reason": "Existing source-led guide and delivered reader bindings change; unchanged executable core, source lock profile and owner authority. Installed Host/UI acceptance remains external.",
-          "consumer_evidence": "Actual native carrier initial controls and builder stage passed on authentic checkout; exact final full suite and external witness remain necessary. No new runtime or handoff-profile files.",
+          "reason": "Existing source-led setup or delivered reader binding affected; 27-file profile and core/StateVault unchanged. Actual installed surface remains unobserved.",
+          "consumer_evidence": "47/47 native synthetic first-tree controls, 33/33 physical mutants, 48 reference browser combinations; exact final-tree and external qualification remain necessary.",
           "oracles": [
+            "test/oneshell-field-projection.test.mjs",
+            "test/oneshell-presentation-owner.test.mjs",
             "test/session-handoff.test.mjs",
             "test/session-host-carrier.test.mjs"
           ]
@@ -678,49 +741,60 @@
         "PROMPT": {
           "decision": "UNKNOWN",
           "changed_paths": [
-            "project/INSTALL_SESSION_CHAT.md"
+            "project/INSTALL_SESSION_CHAT.md",
+            "project/ONESHELL_PRESENTATION.md"
           ],
-          "reason": "Existing source-led guide and delivered reader bindings change; unchanged executable core, source lock profile and owner authority. Installed Host/UI acceptance remains external.",
-          "consumer_evidence": "Actual native carrier initial controls and builder stage passed on authentic checkout; exact final full suite and external witness remain necessary. No new runtime or handoff-profile files.",
+          "reason": "Original prompt preserved byte-for-byte; reads the same-HEAD presentation owner. Actual Project installation remains unobserved.",
+          "consumer_evidence": "47/47 native synthetic first-tree controls, 33/33 physical mutants, 48 reference browser combinations; exact final-tree and external qualification remain necessary.",
           "oracles": [
-            "test/pr3-contract.test.mjs",
-            "test/handoff-link-live-contract.test.mjs"
+            "test/oneshell-field-projection.test.mjs",
+            "test/oneshell-presentation-owner.test.mjs",
+            "test/session-handoff.test.mjs",
+            "test/session-host-carrier.test.mjs"
           ]
         },
         "ONESHELL": {
-          "decision": "UNKNOWN",
+          "decision": "UPDATED",
           "changed_paths": [
-            "project/INSTALL_SESSION_CHAT.md"
+            "project/INSTALL_SESSION_CHAT.md",
+            "project/ONESHELL_PRESENTATION.md"
           ],
-          "reason": "Existing source-led guide and delivered reader bindings change; unchanged executable core, source lock profile and owner authority. Installed Host/UI acceptance remains external.",
-          "consumer_evidence": "Actual native carrier initial controls and builder stage passed on authentic checkout; exact final full suite and external witness remain necessary. No new runtime or handoff-profile files.",
+          "reason": "Existing source-led setup or delivered reader binding affected; 27-file profile and core/StateVault unchanged. Actual installed surface remains unobserved.",
+          "consumer_evidence": "47/47 native synthetic first-tree controls, 33/33 physical mutants, 48 reference browser combinations; exact final-tree and external qualification remain necessary.",
           "oracles": [
+            "test/oneshell-field-projection.test.mjs",
             "test/oneshell-presentation-owner.test.mjs",
+            "test/session-handoff.test.mjs",
             "test/session-host-carrier.test.mjs"
           ]
         },
         "INSTALL_GUIDE": {
           "decision": "UPDATED",
           "changed_paths": [
-            "project/INSTALL_SESSION_CHAT.md"
+            "project/INSTALL_SESSION_CHAT.md",
+            "project/ONESHELL_PRESENTATION.md"
           ],
-          "reason": "Existing source-led guide and delivered reader bindings change; unchanged executable core, source lock profile and owner authority. Installed Host/UI acceptance remains external.",
-          "consumer_evidence": "Actual native carrier initial controls and builder stage passed on authentic checkout; exact final full suite and external witness remain necessary. No new runtime or handoff-profile files.",
+          "reason": "Existing source-led setup or delivered reader binding affected; 27-file profile and core/StateVault unchanged. Actual installed surface remains unobserved.",
+          "consumer_evidence": "47/47 native synthetic first-tree controls, 33/33 physical mutants, 48 reference browser combinations; exact final-tree and external qualification remain necessary.",
           "oracles": [
+            "test/oneshell-field-projection.test.mjs",
+            "test/oneshell-presentation-owner.test.mjs",
             "test/session-handoff.test.mjs",
-            "test/documentation-reticulum.test.mjs",
             "test/session-host-carrier.test.mjs"
           ]
         },
         "DIARY": {
           "decision": "UNKNOWN",
           "changed_paths": [
-            "project/INSTALL_SESSION_CHAT.md"
+            "project/INSTALL_SESSION_CHAT.md",
+            "project/ONESHELL_PRESENTATION.md"
           ],
-          "reason": "Existing source-led guide and delivered reader bindings change; unchanged executable core, source lock profile and owner authority. Installed Host/UI acceptance remains external.",
-          "consumer_evidence": "Actual native carrier initial controls and builder stage passed on authentic checkout; exact final full suite and external witness remain necessary. No new runtime or handoff-profile files.",
+          "reason": "Existing source-led setup or delivered reader binding affected; 27-file profile and core/StateVault unchanged. Actual installed surface remains unobserved.",
+          "consumer_evidence": "47/47 native synthetic first-tree controls, 33/33 physical mutants, 48 reference browser combinations; exact final-tree and external qualification remain necessary.",
           "oracles": [
-            "test/diary-single-consent.test.mjs",
+            "test/oneshell-field-projection.test.mjs",
+            "test/oneshell-presentation-owner.test.mjs",
+            "test/session-handoff.test.mjs",
             "test/session-host-carrier.test.mjs"
           ]
         }

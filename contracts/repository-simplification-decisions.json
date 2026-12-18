@@ -5233,6 +5233,113 @@
           }
         }
       ]
+    },
+    {
+      "schema": "ikant-source-successor/1",
+      "source_base_sha": "b8a4e978c0ce3b2993c42cb4b0e9335aea4b0221",
+      "source_base_tree": "b666da7cc4f423f3aeb700e03d55d848e176723d",
+      "authority": 0,
+      "external_release": "BLOCKED_EXTERNAL",
+      "files": [
+        {
+          "path": "README.md",
+          "before": {
+            "mode": "100644",
+            "sha": "697037d1938e7484d9c681716bfdf0ca1f36f925"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "ac196c4a9def3b88e7cedb10f3f2b94a6841b328"
+          }
+        },
+        {
+          "path": "contracts/documentation-reader-dod.json",
+          "before": {
+            "mode": "100644",
+            "sha": "054dcac60c85d468860282d58c295200cae69d80"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "68bfd46091e8b37d4623588acfa7acc8b35f0eb6"
+          }
+        },
+        {
+          "path": "docs/MCP_FIRST_DEVELOPER.md",
+          "before": {
+            "mode": "100644",
+            "sha": "e2d9f845f0013a1708af9e15c02867a052872891"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "5a7037bfb22268356f410a3783a1d084452dc6fc"
+          }
+        },
+        {
+          "path": "project/INSTALL_SESSION_CHAT.md",
+          "before": {
+            "mode": "100644",
+            "sha": "4195ac841fc711a0c1ec60c583895de575e18939"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "f2fd80f0e93bdf7b0e9b4c7b7c3b870115315666"
+          }
+        },
+        {
+          "path": "project/ONESHELL_PRESENTATION.md",
+          "before": {
+            "mode": "100644",
+            "sha": "1218e15bce5205991235bf452fb057bd326b285a"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "867b31a13f697111a13ee6f992c7c6e3df6a6384"
+          }
+        },
+        {
+          "path": "scripts/oneshell-field-projection.py",
+          "before": null,
+          "after": {
+            "mode": "100644",
+            "sha": "5d394d874ceeabd260b5b1c1ea3e801f02f8b9d3"
+          }
+        },
+        {
+          "path": "scripts/oneshell-semantic-search.py",
+          "before": null,
+          "after": {
+            "mode": "100644",
+            "sha": "efb9983197623c4b26b5dfa5f4131d955859be98"
+          }
+        },
+        {
+          "path": "scripts/session-host-carrier.py",
+          "before": {
+            "mode": "100644",
+            "sha": "62846ad00a28c0e6307dc146b2610670d17be989"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "8025ab0619896d75b4ba7f66feaad357da534244"
+          }
+        },
+        {
+          "path": "test/oneshell-field-projection-test.py",
+          "before": null,
+          "after": {
+            "mode": "100644",
+            "sha": "9d47c3575b29fbd4f9f119b42744075c5ba0d729"
+          }
+        },
+        {
+          "path": "test/oneshell-field-projection.test.mjs",
+          "before": null,
+          "after": {
+            "mode": "100644",
+            "sha": "46c5d8237829a8a2c5d05163038db6f78df50da7"
+          }
+        }
+      ]
     }
   ]
 }

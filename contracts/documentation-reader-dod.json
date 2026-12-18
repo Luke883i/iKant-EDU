@@ -547,10 +547,10 @@
       }
     ],
     "bindings": {
-      "README.md": "697037d1938e7484d9c681716bfdf0ca1f36f925",
+      "README.md": "ac196c4a9def3b88e7cedb10f3f2b94a6841b328",
       "AGENTS.md": "4ba2bba1a0a2ac9511c8c9e9d8f71d91a337a5b6",
       "docs/COGNITIVE_RESPONSIBILITIES.md": "764e385df16fa97a012168e1fdc97557b9aea2c9",
-      "docs/MCP_FIRST_DEVELOPER.md": "e2d9f845f0013a1708af9e15c02867a052872891",
+      "docs/MCP_FIRST_DEVELOPER.md": "5a7037bfb22268356f410a3783a1d084452dc6fc",
       "contracts/adaptive-convergence-qualification.json": "65f536717305a8746cc56e3d4c465fc92badf890",
       "contracts/adaptive-local-adoption.json": "247f2fad4669baea73b9c674bb892bf5792f8671",
       "contracts/adaptive-recurrent-learning.json": "0446147f6c397ae9303612f50aaa10771ff60c6e",
@@ -578,8 +578,8 @@
       "test/session-transaction-recovery.test.mjs": "66f543568b532a520b94f0b3ec34be52a67d253c",
       "test/session-host-ingress.test.mjs": "9b26f959c22a039ebfa8f0acdfc3fbca2e26d084",
       "docs/ROADMAP.md": "8154541b35fb6994081198363e169f7019379289",
-      "project/ONESHELL_PRESENTATION.md": "1218e15bce5205991235bf452fb057bd326b285a",
-      "project/INSTALL_SESSION_CHAT.md": "4195ac841fc711a0c1ec60c583895de575e18939"
+      "project/ONESHELL_PRESENTATION.md": "867b31a13f697111a13ee6f992c7c6e3df6a6384",
+      "project/INSTALL_SESSION_CHAT.md": "f2fd80f0e93bdf7b0e9b4c7b7c3b870115315666"
     },
     "source_snapshot": {
       "head": "4874dd61597d1ca70e28f6b622dbb7b1f1f2c355",
@@ -594,7 +594,7 @@
     },
     "compression": {
       "original_readme_blob": "c50ff0d796eb242fd23ecd67bdaa82fdfa5aec77",
-      "candidate_readme_blob": "697037d1938e7484d9c681716bfdf0ca1f36f925",
+      "candidate_readme_blob": "ac196c4a9def3b88e7cedb10f3f2b94a6841b328",
       "max_words_exclusive": 1500,
       "baseline_unique_link_destinations": 38,
       "policy": "SCOPED_EDITORIAL_TARGET_NOT_GLOBAL_SEMANTIC_MINIMUM"
