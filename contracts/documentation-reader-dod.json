@@ -564,7 +564,7 @@
       "docs/S2_NEUROSCIENCE_TRANSLATION.md": "bae7420acdc7295b8c48bebab60bfe79900c34a0",
       "docs/SELF_LENS_FOCUS_EXPERIMENT.md": "d38b3e1a1e740ffc4082497d8dda0d5008b280e6",
       "ontology.json": "bce115479b4762f36de641eba686718f3a350756",
-      "project/PROMPT.md": "ef1bbfbf0d526f6609e99bee1acb543e0a8a78e4",
+      "project/PROMPT.md": "862c1532e7b2af2659c915bbdbb403aecf3e57b3",
       "scripts/adaptive-local-adoption.mjs": "59d1b89e60fd8ef0f0f4bc3e096e35d834db2587",
       "scripts/adaptive-recurrent-learning.mjs": "03d2831533f0010280f180ee40e82916ac1d870d",
       "src/core.mjs": "35f88de9ddfd00998a2ae12239215d92f9cf170c",
@@ -594,7 +594,7 @@
     },
     "compression": {
       "original_readme_blob": "c50ff0d796eb242fd23ecd67bdaa82fdfa5aec77",
-      "candidate_readme_blob": "b10727f8fda72010b2b419d01e834aa1c935d99b",
+      "candidate_readme_blob": "c5ac6a804127d70678aa9e7ce9b5c02413a4a3fb",
       "max_words_exclusive": 1500,
       "baseline_unique_link_destinations": 38,
       "policy": "SCOPED_EDITORIAL_TARGET_NOT_GLOBAL_SEMANTIC_MINIMUM"
