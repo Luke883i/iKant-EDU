@@ -151,3 +151,65 @@ test('FIELD preserves evidence scope and H0 access; recovery never authorizes a 
  assert.match(prompt,/Host chooses HOW/);
  assert.equal(HOST_VISUAL_RENDER_PLAN.authority,0);
 });
+
+// AOSP FIELD-R1: source and finite contract only; actual ChatGPT frames are external.
+test('AOSP FIELD-R1: deterministic roles, asset provenance and failure diagnostics',()=>{
+ const paths=['project/PROMPT.md','project/ONESHELL_PRESENTATION.md','project/INSTALL_SESSION_CHAT.md'];
+ const originals=paths.map(r);
+ const checks=[
+  [0,'Ordinary failure: B diagnosis, no surrogate;','Ordinary failure: Host answers for core;'],
+  [1,'ACTIVE OWNER — VERIFIED HANDOFF REFERENCE','Deprecated owner'],
+  [1,'Manual installation as a ChatGPT Project Source is retired.','Manual installation is required.'],
+  [1,'R2 A | 18px / 400 / 1.55','R2 A | 12px / 400 / 1.1'],
+  [1,'unchanged and never collapsed','summarized and collapsed'],
+  [1,'R5 EDGE | 14px / 400 / 1.5','R5 EDGE | 9px / 400 / 1.0'],
+  [1,'do not encode status by color alone','use status color alone'],
+  [1,'if not supported, show full inline text','if not supported, omit detail'],
+  [1,'Keep Atlas and ZIP visible as separate informational/operational roles outside disclosure.','Hide ZIP in disclosure.'],
+  [1,'Track PNG acquisition, hash, renderer eligibility and current visibility separately.','Verified bytes prove rendering.'],
+  [1,'validate path, Git blob and exact size, hash bytes if available','accept any Atlas URL'],
+  [1,'retry at H2 after verified extraction even before consent','never recover missing Atlas'],
+  [1,'inspect generic authenticated GET capabilities','assume connector blocked'],
+  [1,'A Host answer requires an explicit Host route (or separately requested assistance).','Host answers ordinary failures.'],
+  [1,'validate exact five-field completion against the original requestId/challenge/prompt_sha256','accept arbitrary completion'],
+  [1,'no automatic retry, no restart, no inferred write or receipt','automatically replay after timeout'],
+  [2,'A published digest and exact artifact URL attest metadata only','Metadata proves local ZIP bytes'],
+  [2,'absent admitted A means B diagnostics only','absent A means Host substitutes'],
+ ];
+ const check=values=>{
+  assert.ok(Buffer.byteLength(values[0],'utf8')<8000);
+  for(const [i,needle] of checks)assert.ok(values[i].includes(needle),needle);
+  assert.ok(values[1].includes('exact native metrics are targets, not promises'));
+ };
+ check(originals);
+ const dir=mkdtempSync(join(tmpdir(),'ikant-field-r1-')),file=join(dir,'lesion.md');
+ try{
+  for(const [i,needle,bad] of checks){
+   const mutant=[...originals];writeFileSync(file,originals[i].replaceAll(needle,bad));mutant[i]=readFileSync(file,'utf8');
+   assert.throws(()=>check(mutant),assert.AssertionError,needle);
+   writeFileSync(file,originals[i]);assert.equal(readFileSync(file,'utf8'),originals[i]);
+  }
+  check([originals[0],originals[1]+'\n<!-- neutral -->\n',originals[2]]);
+  console.log('AOSP_FIELD_R1_SOURCE_MUTANTS='+checks.length+'/'+checks.length+'; NEUTRAL=1; RESTORED=1');
+ }finally{rmSync(dir,{recursive:true,force:true});}
+});
+
+test('AOSP FIELD-R2: role precedence and pending-envelope checkpoint source lesions',()=>{
+ const paths=['project/ONESHELL_PRESENTATION.md','project/INSTALL_SESSION_CHAT.md'];
+ const originals=paths.map(r);
+ const checks=[
+  [0,'single metric specialization','independent typography system'],
+  [0,'Never use a heading component for A','Always use a heading component for A'],
+  [0,'an unresolved turn exposes reconciliation before any presentation recovery','an unresolved turn exposes logo repair first'],
+  [0,'A pending Atlas is distinct from a shown welcome','A shown welcome proves Atlas'],
+  [1,'derive the five completion keys by serialization from that envelope','invent new completion identifiers'],
+  [1,'session and source pin are checks on the envelope, not extra completion keys','append session and source pin as keys'],
+  [1,'do not extend it','extend the deadline'],
+  [1,'do not send a speculative correction','send a speculative correction'],
+  [1,'a missing ledger entry is not proof of no write','a missing ledger entry proves no write'],
+  [1,'omit user text, candidate answer, challenge values and private diary','export user text and private diary'],
+ ];
+ const check=values=>{for(const [i,needle] of checks)assert.ok(values[i].includes(needle),needle);};check(originals);
+ const dir=mkdtempSync(join(tmpdir(),'ikant-field-r2-')),file=join(dir,'lesion.md');
+ try{for(const [i,needle,bad] of checks){const mutant=[...originals];writeFileSync(file,originals[i].replaceAll(needle,bad));mutant[i]=readFileSync(file,'utf8');assert.throws(()=>check(mutant),assert.AssertionError,needle);writeFileSync(file,originals[i]);assert.equal(readFileSync(file,'utf8'),originals[i]);}check([originals[0]+'\n<!-- neutral -->\n',originals[1]]);console.log('AOSP_FIELD_R2_SOURCE_MUTANTS='+checks.length+'/'+checks.length+'; NEUTRAL=1; RESTORED=1');}finally{rmSync(dir,{recursive:true,force:true});}
+});

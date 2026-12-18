@@ -5043,6 +5043,81 @@
           }
         }
       ]
+    },
+    {
+      "schema": "ikant-source-successor/1",
+      "source_base_sha": "dbf985a54085d4860abce82b1686fe95d877843e",
+      "source_base_tree": "692310a47fdd9de2df89640fa6a1cba8822191bf",
+      "authority": 0,
+      "external_release": "BLOCKED_EXTERNAL",
+      "files": [
+        {
+          "path": "contracts/documentation-reader-dod.json",
+          "before": {
+            "mode": "100644",
+            "sha": "a23dd8bb6512f295760dda23249e9c6a981377fe"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "8fe470524de3265fd6a978d609e4ad0036e8e3ba"
+          }
+        },
+        {
+          "path": "project/INSTALL_SESSION_CHAT.md",
+          "before": {
+            "mode": "100644",
+            "sha": "bb2cc674bc9353b1de171f2d2a6e867f9bf7c73f"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "67a537e9432aa3f3f89c2cba866352ef6479f516"
+          }
+        },
+        {
+          "path": "project/ONESHELL_PRESENTATION.md",
+          "before": {
+            "mode": "100644",
+            "sha": "98d4e34e4a70c01715cf1f9d61f9d45d90464a39"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "8363cb206278a009703878e508ebf44fa5ee1d33"
+          }
+        },
+        {
+          "path": "project/PROMPT.md",
+          "before": {
+            "mode": "100644",
+            "sha": "8649c14fd8e96b3769089bae3218988b60edd304"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "e3863a341849b07db2bf89cf05f02dbdc538c628"
+          }
+        },
+        {
+          "path": "test/oneshell-presentation-owner.test.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "a6ee98d8a54b872406aba60553a47135e78d61cc"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "ef1d62ad60829bdba60ce55cf3813da59dbee313"
+          }
+        },
+        {
+          "path": "test/session-host-language.test.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "90029bffcf58b7ed7a52785a1941f495b8377cca"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "6d641a199c6794016aacb9eb688e00d933154de3"
+          }
+        }
+      ]
     }
   ]
 }
