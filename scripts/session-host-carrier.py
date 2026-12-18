@@ -27,6 +27,12 @@ GIT = re.compile(r'[0-9a-f]{40}\Z')
 # ECMAScript whitespace, not Python's broader str.strip()/\s set.
 WS = re.compile('[\u0009-\u000d\u0020\u00a0\u1680\u2000-\u200a\u2028\u2029\u202f\u205f\u3000\ufeff]+')
 MAX_OUTPUT = 1024 * 1024
+# Measure the helper bytes at load time; this is a local identity witness, not
+# an independent signature or proof of the installed ChatGPT host.
+_CARRIER_BYTES = pathlib.Path(__file__).read_bytes()
+_CARRIER_SHA256 = hashlib.sha256(_CARRIER_BYTES).hexdigest()
+_CARRIER_BLOB = hashlib.sha1(f'blob {len(_CARRIER_BYTES)}\0'.encode() + _CARRIER_BYTES).hexdigest()
+del _CARRIER_BYTES
 DIARY = 'ikant-cognitive-diary-delivery/1'
 OWNER = 'ikant-edu-session-host-ingress/1'
 RECON = 'ikant-edu-turn-reconciliation/1'
@@ -486,6 +492,39 @@ class Carrier:
                     'child_alive': self.process.poll() is None, 'delivery_gap': self.delivery_gap,
                     'diary_mode': self.diary_mode, 'native_chat_delivery': 'NOT_ATTESTED'}
 
+    def projection_status(self):
+        """Minimized, read-only field witness; never a grant or answer admission."""
+        with self.mu:
+            status = self.status()
+            check = 'UNKNOWN'
+            try:
+                path = self.directory / 'journal.json'
+                fd = os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
+                with os.fdopen(fd, 'rb') as f:
+                    st = os.fstat(f.fileno())
+                    require(stat.S_ISREG(st.st_mode) and st.st_uid == os.geteuid()
+                            and stat.S_IMODE(st.st_mode) == 0o600 and st.st_size <= MAX_OUTPUT,
+                            'PROJECTION_JOURNAL_INVALID')
+                    raw = f.read(MAX_OUTPUT + 1)
+                row = strict_json(raw)
+                expected = {'schema': 'ikant-host-operational-journal/1', 'source_head': self.head,
+                            'session': self.session, 'epoch': self.epoch,
+                            'child_pid': self.process.pid, 'phase': self.phase,
+                            'pending': self.pending, 'owner_observed': self.owner,
+                            'diary_mode': self.diary_mode, 'last_terminal': self.last_terminal,
+                            'delivery': 'NOT_ATTESTED', 'delivery_gap': self.delivery_gap}
+                check = 'MATCHED_LOCAL_READBACK' if row == expected and not self.failed else 'MISMATCH_OR_FAILED'
+            except (OSError, GuardError, ValueError, TypeError):
+                check = 'UNKNOWN'
+            return {'schema': 'ikant-host-field-status/1', **status,
+                    'carrier_sha256': _CARRIER_SHA256, 'carrier_blob': _CARRIER_BLOB,
+                    'epoch': self.epoch, 'child_pid': self.process.pid,
+                    'journal_readback': check, 'owner_observed': self.owner,
+                    'last_terminal': self.last_terminal,
+                    'reconciling': self.reconciling, 'diary_control_pending': self.diary_command is not None,
+                    'authority': 0, 'native_ui_attested': False,
+                    'evidence': 'LOCAL_CARRIER_SELF_OBSERVATION_NOT_INDEPENDENT'}
+
     def artifact_eligibility(self, event):
         # Never a chat link or proof of human delivery. Re-read at retrieval time.
         with self.mu:
@@ -578,6 +617,8 @@ def serve_local(carrier):
                         carrier.reconcile(); result = {'status': 'READBACK_ATTEMPTED'}
                     elif op in ('opt_out', 'enable', 'revoke', 'status_diary') and set(obj) == {'op'}:
                         carrier.diary('status' if op == 'status_diary' else op); result = {'status': 'CONTROL_ATTEMPTED'}
+                    elif op == 'projection_status' and set(obj) == {'op'}:
+                        result = {'status': 'OBSERVATION_ONLY', 'projection': carrier.projection_status()}
                     elif op == 'status' and set(obj) == {'op'}:
                         result = {'status': 'OBSERVATION_ONLY', 'carrier': carrier.status()}
                     elif op == 'next' and set(obj) == {'op'}:
