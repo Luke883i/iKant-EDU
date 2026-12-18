@@ -1,0 +1,669 @@
+"""Optional POSIX Host carrier, ordinary ephemeral EDU turns only.
+
+The caller must separately verify source provenance and authorize the child.
+This code owns operational correlation, not cognition, grants or native UI.
+No automatic retry, restart, durable state, diary grant or external delivery.
+"""
+import collections
+import hashlib
+import json
+import os
+import pathlib
+import re
+import select
+import socket
+import stat
+import struct
+import subprocess
+import threading
+import time
+import unicodedata
+import uuid
+
+KEYS = ('ESITO', 'A', 'B', 'PROVA', 'EDGE', 'NEXT')
+NAME = re.compile(r'[A-Za-z0-9_-]{1,90}\Z')
+SHA = re.compile(r'[0-9a-f]{64}\Z')
+GIT = re.compile(r'[0-9a-f]{40}\Z')
+# ECMAScript whitespace, not Python's broader str.strip()/\s set.
+WS = re.compile('[\u0009-\u000d\u0020\u00a0\u1680\u2000-\u200a\u2028\u2029\u202f\u205f\u3000\ufeff]+')
+MAX_OUTPUT = 1024 * 1024
+DIARY = 'ikant-cognitive-diary-delivery/1'
+OWNER = 'ikant-edu-session-host-ingress/1'
+RECON = 'ikant-edu-turn-reconciliation/1'
+ENVELOPE = 'ikant-edu-host-language-request/1'
+
+
+class GuardError(RuntimeError):
+    pass
+
+
+def require(ok, code):
+    if not ok:
+        raise GuardError(code)
+
+
+def digest(text):
+    return hashlib.sha256(text.encode('utf-8')).hexdigest()
+
+
+def canonical(text):
+    return WS.sub(' ', unicodedata.normalize('NFKC', text)).strip(' ')
+
+
+def units(text):
+    return len(text.encode('utf-16-le')) // 2
+
+
+def strict_json(raw):
+    def pairs(items):
+        result = {}
+        for k, v in items:
+            require(k not in result, 'DUPLICATE_JSON_KEY')
+            result[k] = v
+        return result
+    def constant(_):
+        raise GuardError('NONFINITE_JSON')
+    result = json.loads(raw.decode('utf-8'), object_pairs_hook=pairs, parse_constant=constant)
+    require(isinstance(result, dict), 'EVENT_NOT_OBJECT')
+    return result
+
+
+def atomic_json(directory, name, value):
+    # One writer in a fresh private directory. No replace of an unrelated path.
+    tmp = directory / ('.' + name + '.' + uuid.uuid4().hex)
+    fd = os.open(tmp, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW, 0o600)
+    try:
+        with os.fdopen(fd, 'w', encoding='utf-8') as f:
+            json.dump(value, f, ensure_ascii=True, separators=(',', ':'), allow_nan=False)
+            f.write('\n')
+            f.flush()
+            os.fsync(f.fileno())
+        os.replace(tmp, directory / name)
+        fd = os.open(directory, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
+        try:
+            os.fsync(fd)
+        finally:
+            os.close(fd)
+    finally:
+        tmp.unlink(missing_ok=True)
+
+
+def validate_owner(event, request, head, envelope, completion_attempted):
+    r = event.get('owner_receipt') or {}
+    frame = event.get('oneshell') or {}
+    visual = event.get('visual') or {}
+    slots = frame.get('slots') or {}
+    plan = visual.get('host_render_plan') or {}
+    require(event.get('schema') == OWNER and event.get('status') == 'PASS_SCOPED'
+            and event.get('owner_status') == 'PASS_SCOPED' and event.get('new_turn') is True
+            and event.get('origin') == 'SESSION_CHAT_LOCAL_NODE'
+            and event.get('source_git_head') == head and event.get('mcp_invoked') is False
+            and event.get('native_chat_delivery') == 'NOT_ATTESTED', 'OWNER_ROUTE_INVALID')
+    require(r.get('schema') == 'ikant-edu-local-turn-receipt/1'
+            and r.get('evidence_class') == 'LOCAL_SOFTWARE_SELF_RECEIPT'
+            and r.get('request_id') == request['requestId']
+            and r.get('scope') == 'session-chat-local:' + request['session']
+            and r.get('request_sha256') == digest(canonical(request['text']))
+            and type(r.get('turn')) is int and r['turn'] > 0
+            and type(r.get('seq')) is int and r['seq'] >= r['turn']
+            and isinstance(r.get('state_sha256'), str) and SHA.fullmatch(r['state_sha256'])
+            and r.get('native_chat_delivery') == 'NOT_ATTESTED', 'OWNER_RECEIPT_INVALID')
+    require((r.get('provider_invoked') is True and envelope is not None and completion_attempted
+             and event.get('language_transport') == 'HOST_CANDIDATE_RELAYED_TO_EXISTING_CORE')
+            or (r.get('provider_invoked') is False and envelope is None and not completion_attempted
+                and event.get('language_transport') == 'LOCAL_CORE_ANSWER_NO_HOST_COMPLETION'),
+            'OWNER_TRANSPORT_INVALID')
+    require(set(slots) == set(KEYS) and all(isinstance(slots[k], str) for k in KEYS)
+            and all(slots[k].strip() for k in KEYS)
+            and slots['ESITO'].startswith('PASS_SCOPED') and '\n' not in slots['ESITO']
+            and '\n' not in slots['NEXT'], 'OWNER_SLOTS_INVALID')
+    require(frame.get('origin') == 'SESSION_CHAT_LOCAL_NODE'
+            and frame.get('receipt_class') == 'LOCAL_SOFTWARE_SELF_RECEIPT'
+            and frame.get('native_chat_delivery') == 'NOT_ATTESTED'
+            and frame.get('text') == '\n'.join(k+' | '+slots[k].replace('\n', '\n  ') for k in KEYS)
+            and visual.get('slots') == slots and visual.get('machine_order') == list(KEYS)
+            and visual.get('route') == 'SESSION_CHAT_LOCAL_NODE'
+            and visual.get('slot_sha256') == {k: digest(slots[k]) for k in KEYS}
+            and r.get('answer_sha256') == digest(slots['A']) == visual.get('original_a_sha256'),
+            'OWNER_PROJECTION_INVALID')
+    require(plan.get('schema') == 'ikant-edu-host-layout-plan/1'
+            and type(plan.get('authority')) is int and plan['authority'] == 0
+            and plan.get('order') == list(KEYS)
+            and plan.get('enclosure') == 'SINGLE_CONTIGUOUS_SIX_SLOT_FRAME'
+            and plan.get('columns') == 1 and plan.get('side_by_side') is False
+            and plan.get('separate_slot_cards') is False and plan.get('stack_axis') == 'VERTICAL'
+            and plan.get('A') == 'VERIFIED_OWNER_ANSWER_EXACT_OR_EMPTY_NO_HOST_AUTHORSHIP'
+            and plan.get('original_software_B') == 'IMMUTABLE_MACHINE_RECEIPT_FIELD'
+            and plan.get('native_ui_attested') is False
+            and plan.get('host_delivery_attested') is False and plan.get('executable') is False
+            and visual.get('native_ui_attested') is False and visual.get('host_delivery_attested') is False
+            and visual.get('layout') == 'SINGLE_CONTIGUOUS_SIX_SLOT_VERTICAL'
+            and visual.get('stack_axis') == 'VERTICAL'
+            and isinstance(visual.get('markdown_fallback_utf8'), str)
+            and visual.get('markdown_sha256') == digest(visual['markdown_fallback_utf8']),
+            'OWNER_PLAN_INVALID')
+    return {'request_id': r['request_id'], 'turn': r['turn'], 'seq': r['seq'],
+            'answer_sha256': r['answer_sha256'], 'state_sha256': r['state_sha256']}
+
+
+class Carrier:
+    """One fixed child, one session, one in-flight request. No event-log archive."""
+    def __init__(self, directory, source, head, session, *, lock_path=None, env=None, node='node'):
+        require(isinstance(head, str) and GIT.fullmatch(head) and NAME.fullmatch(session), 'PIN_INVALID')
+        self.directory = pathlib.Path(directory).absolute()
+        require(self.directory.parent.resolve() == self.directory.parent, 'DIRECTORY_ALIAS')
+        # Never reopen/restart an old epoch, even if its process is gone.
+        self.directory.mkdir(mode=0o700, exist_ok=False)
+        os.chmod(self.directory, 0o700)
+        self.head, self.session, self.epoch = head, session, uuid.uuid4().hex
+        self.mu = threading.RLock()
+        self.changed = threading.Condition(self.mu)
+        self.out = collections.deque()
+        self.pending = self.owner = self.envelope = self.last_terminal = None
+        self.last_diary = None
+        self.phase = 'IDLE'
+        self.boot = self.diary_ready = self.completion_attempted = self.reconciling = False
+        self.failed = self.delivery_gap = self.closed = False
+        self.diary_command = None
+        self.reconcile_id = None
+        self.diary_mode = 'UNDECIDED'
+        self.diary_directory = (env or {}).get('IKANT_DIARY_OUTPUT_DIR')
+        self.used_ids = set()
+        self.deadline = 0.0
+        self.process = None
+        self._save()
+        # An authorized caller supplies a verified root; this is not H1 verification.
+        # No inherited provider, durable, or operator grants. Explicit env is operator input.
+        child_env = {k: v for k, v in os.environ.items() if k in ('PATH', 'HOME', 'LANG', 'LC_ALL', 'TZ', 'SYSTEMROOT')}
+        allowed = {'IKANT_DIARY_AUTO_ENABLED', 'IKANT_DIARY_OPERATOR_APPROVED',
+                   'IKANT_DIARY_USER_APPROVED', 'IKANT_DIARY_APPROVED_SESSION',
+                   'IKANT_DIARY_OUTPUT_DIR'}
+        require(set(env or {}) <= allowed, 'OPERATOR_ENV_NOT_SUPPORTED')
+        child_env.update(env or {})
+        child_env.update(IKANT_COGNITION_MODE='COMPLETE', IKANT_CHARACTER_MODE='RCI_PRAGMATIC')
+        args = [node, 'src/session-bootstrap.mjs', '--host-language', head]
+        if lock_path is not None:
+            args.append(str(pathlib.Path(lock_path).absolute()))
+        self.process = subprocess.Popen(args, cwd=source, env=child_env, stdin=subprocess.PIPE,
+                                        stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, bufsize=0)
+        os.set_blocking(self.process.stdin.fileno(), False)
+        self._save()
+        self.reader = threading.Thread(target=self._read, daemon=True)
+        self.reader.start()
+
+    def _save(self):
+        try:
+            atomic_json(self.directory, 'journal.json', {
+                'schema': 'ikant-host-operational-journal/1', 'source_head': self.head,
+                'session': self.session, 'epoch': self.epoch,
+                'child_pid': self.process.pid if self.process is not None else None,
+                'phase': self.phase, 'pending': self.pending, 'owner_observed': self.owner,
+                'diary_mode': self.diary_mode,
+                'last_terminal': self.last_terminal, 'delivery': 'NOT_ATTESTED',
+                'delivery_gap': self.delivery_gap})
+        except Exception:
+            self.failed = True
+            raise
+
+    def _notify(self, event):
+        # Bounded volatile delivery only. The journal stores no candidate answer.
+        if len(self.out) >= 16:
+            self.delivery_gap = True
+            self._save()
+        else:
+            self.out.append(event)
+        self.changed.notify_all()
+
+    def _unresolved(self):
+        if self.pending is not None:
+            self.phase = 'UNRESOLVED'
+        self._save()
+
+    def _send(self, event, *, deadline=None):
+        require(not self.failed and not self.closed and self.process.poll() is None, 'CHILD_UNAVAILABLE')
+        data = (json.dumps(event, ensure_ascii=False, separators=(',', ':'), allow_nan=False)+'\n').encode('utf-8')
+        fd = self.process.stdin.fileno()
+        end = time.monotonic() + 2.0
+        if deadline is not None:
+            if time.monotonic() >= deadline:
+                self._unresolved()
+                raise GuardError('DEADLINE_EXPIRED_NO_COMPLETION')
+            end = min(end, deadline)
+        try:
+            while data:
+                left = end - time.monotonic()
+                if left <= 0 or not select.select([], [fd], [], max(0, left))[1]:
+                    raise GuardError('WRITE_UNCERTAIN')
+                n = os.write(fd, data)
+                require(n > 0, 'WRITE_UNCERTAIN')
+                data = data[n:]
+        except Exception:
+            # Even an apparent pre-send failure can be ambiguous. No repeat.
+            self.failed = True
+            self._unresolved()
+            raise GuardError('WRITE_UNCERTAIN') from None
+
+    def diary(self, operation):
+        events = {'status': ('diary_status', None),
+                  'opt_out': ('diary_opt_out', 'CALLER_REQUESTED_NO_DIARY'),
+                  'enable': ('diary_enable', 'CALLER_APPROVES_PRIVATE_DIARY'),
+                  'revoke': ('diary_revoke', 'CALLER_REVOKES_PRIVATE_DIARY')}
+        require(operation in events, 'DIARY_OPERATION_INVALID')
+        with self.mu:
+            require(self.boot and not self.pending and not self.diary_command
+                    and not self.reconciling and not self.failed and not self.closed, 'DIARY_OPERATION_BLOCKED')
+            require(operation == 'status'
+                    or (operation == 'opt_out' and self.diary_mode == 'UNDECIDED')
+                    or (operation == 'enable' and self.diary_mode != 'ACTIVE')
+                    or (operation == 'revoke' and self.diary_mode == 'ACTIVE'), 'DIARY_CHOICE_NOT_AVAILABLE')
+            name, ack = events[operation]
+            self.diary_command = operation
+            e = {'event': name, 'session': self.session}
+            if ack is not None:
+                e['ack'] = ack
+            self._send(e)
+
+    def opt_out(self):
+        self.diary('opt_out')
+
+    def turn(self, text, request_id):
+        require(isinstance(text, str) and canonical(text) and units(text) <= 4096
+                and isinstance(request_id, str) and NAME.fullmatch(request_id), 'TURN_ARGUMENT_INVALID')
+        with self.mu:
+            require(self.boot and self.diary_ready and not self.pending and not self.failed
+                    and not self.closed and not self.delivery_gap and not self.out
+                    and self.diary_command is None and not self.reconciling, 'TURN_BLOCKED')
+            require(request_id not in self.used_ids and len(self.used_ids) < 4096, 'REQUEST_ID_REUSED_OR_LIMIT')
+            self.used_ids.add(request_id)
+            self.pending = {'event': 'turn', 'text': text, 'requestId': request_id,
+                            'session': self.session, 'persist': False}
+            self.owner = self.envelope = None
+            self.completion_attempted = self.reconciling = False
+            self.phase = 'DISPATCH_ATTEMPTED'
+            # The pinned bridge's 90s window starts no earlier than dispatch. A
+            # conservative local deadline cannot extend that original window.
+            self.deadline = time.monotonic() + 90.0
+            self._save()
+            self._send(self.pending)
+
+    def complete(self, answer):
+        require(isinstance(answer, str) and canonical(answer) and units(answer) <= 4096, 'ANSWER_ARGUMENT_INVALID')
+        with self.mu:
+            require(self.pending is not None and self.phase == 'AWAITING_HOST'
+                    and self.envelope is not None and not self.completion_attempted
+                    and not self.failed, 'COMPLETION_BLOCKED')
+            require(time.monotonic() < self.deadline, 'DEADLINE_EXPIRED_NO_COMPLETION')
+            need = self.envelope
+            self.completion_attempted = True
+            self.phase = 'COMPLETION_ATTEMPTED'
+            self._save()
+            self._send({'event': 'host_completion', 'requestId': need['requestId'],
+                        'challenge': need['challenge'], 'prompt_sha256': need['prompt_sha256'],
+                        'answer': answer}, deadline=self.deadline)
+
+    def reconcile(self):
+        with self.mu:
+            require(self.pending is not None and self.phase in ('UNRESOLVED', 'OWNER_OBSERVED', 'COMPLETION_ATTEMPTED', 'DISPATCH_ATTEMPTED')
+                    and not self.reconciling and not self.failed and not self.closed, 'RECONCILIATION_BLOCKED')
+            # The caller cannot supply a new ID, a replacement text or a new grant.
+            self.reconciling = True
+            self.reconcile_id = self.pending['requestId']
+            self._send({**self.pending, 'event': 'reconcile_turn',
+                        'ack': 'CALLER_REQUESTED_LOCAL_RECONCILIATION'})
+
+    def _terminal(self, turn, status, reason, *, readback=False):
+        require(self.pending is not None, 'TERMINAL_WITHOUT_PENDING')
+        self.last_terminal = {'request_id': self.pending['requestId'], 'turn': turn,
+                              'diary_status': status, 'diary_reason': reason,
+                              'basis': 'SAME_ID_LOCAL_READBACK' if readback else 'OWNER_AND_DIARY_OBSERVED',
+                              'owner_observed': self.owner, 'delivery': 'NOT_ATTESTED'}
+        self.pending = self.owner = self.envelope = None
+        self.completion_attempted = False
+        if readback:
+            self.reconciling = False
+            self.reconcile_id = None
+        self.phase = 'TERMINAL'
+        self._save()
+
+    def _observe(self, e):
+        schema = e.get('schema')
+        if not self.boot:
+            require(schema == 'ikant-session-bootstrap-receipt/1' and e.get('status') == 'PASS_SCOPED'
+                    and e.get('expected_head') == self.head and e.get('runtime_executed') is False
+                    and e.get('native_chat_delivery') == 'NOT_ATTESTED', 'BOOTSTRAP_NOT_CORRELATED')
+            self.boot = True
+            pre = e.get('diary_preflight') or {}
+            self.diary_ready = pre.get('status') == 'READY_SCOPED' and pre.get('session') == self.session
+            if self.diary_ready:
+                self.diary_mode = 'ACTIVE'
+            self._save()
+        elif self.diary_command is not None and e.get('event') in ('diary_status', 'diary_opted_out', 'diary_enabled', 'diary_enable_blocked', 'diary_revoked'):
+            op = self.diary_command
+            require(e.get('new_turn') is False, 'DIARY_CONTROL_NEW_TURN')
+            if op == 'status':
+                require(e.get('event') == 'diary_status' and e.get('session') == self.session, 'DIARY_STATUS_NOT_CORRELATED')
+            elif op == 'opt_out':
+                require(e.get('event') == 'diary_opted_out' and e.get('session') == self.session
+                        and e.get('status') == 'OPTED_OUT', 'OPT_OUT_NOT_CORRELATED')
+                self.diary_mode = 'OPTED_OUT'
+                self.diary_ready = True
+            elif op == 'enable':
+                require((e.get('event') == 'diary_enabled' and e.get('status') == 'READY_SCOPED'
+                         and e.get('session') == self.session)
+                        or (e.get('event') == 'diary_enable_blocked' and e.get('status') == 'BLOCKED'),
+                        'DIARY_ENABLE_NOT_CORRELATED')
+                if e['event'] == 'diary_enabled':
+                    self.diary_mode = 'ACTIVE'
+                    self.diary_ready = True
+            elif op == 'revoke':
+                require(e.get('event') == 'diary_revoked' and e.get('session') == self.session, 'DIARY_REVOKE_NOT_CORRELATED')
+                self.diary_mode = 'REVOKED'
+                self.diary_ready = True
+            self.diary_command = None
+            self._save()
+        elif schema == ENVELOPE:
+            require(self.pending is not None and self.phase == 'DISPATCH_ATTEMPTED'
+                    and e.get('event') == 'host_language_request' and e.get('status') == 'AWAITING_HOST'
+                    and e.get('source_head') == self.head and e.get('requestId') == self.pending['requestId']
+                    and e.get('session') == self.session and isinstance(e.get('challenge'), str)
+                    and re.fullmatch('[0-9a-f]{32}', e['challenge'])
+                    and isinstance(e.get('input'), str) and isinstance(e.get('instructions'), str)
+                    and e.get('prompt_sha256') == digest(json.dumps([e['input'], e['instructions']], ensure_ascii=False, separators=(',', ':')))
+                    and e.get('challenge_is_authentication') is False, 'ENVELOPE_NOT_CORRELATED')
+            self.envelope = e
+            self.phase = 'AWAITING_HOST'
+            self._save()
+        elif schema == OWNER and e.get('status') == 'PASS_SCOPED':
+            require(self.pending is not None and self.owner is None, 'UNEXPECTED_OWNER')
+            owner = validate_owner(e, self.pending, self.head, self.envelope, self.completion_attempted)
+            expected_turn = (self.last_terminal or {}).get('turn', 0) + 1
+            require(owner['turn'] == expected_turn, 'OWNER_TURN_SEQUENCE_INVALID')
+            self.owner = owner
+            self.phase = 'OWNER_OBSERVED'
+            self._save()
+        elif schema == DIARY:
+            require(self.pending is not None and self.owner is not None and e.get('source_head') == self.head
+                    and e.get('request_id') == self.pending['requestId'] and e.get('turn') == self.owner['turn']
+                    and e.get('status') in ('CREATED_SCOPED', 'DOCUMENT_NOT_CREATED')
+                    and e.get('chat_attachment') == 'NOT_ATTESTED' and e.get('automatic_chat_hook') is False,
+                    'DIARY_NOT_CORRELATED')
+            require((e['status'] == 'CREATED_SCOPED' and self.diary_mode == 'ACTIVE'
+                     and isinstance(e.get('artifact'), dict) and e.get('reason') is None)
+                    or (e['status'] == 'DOCUMENT_NOT_CREATED' and e.get('artifact') is None
+                        and e.get('download_url') is None and isinstance(e.get('reason'), str)),
+                    'DIARY_DISPOSITION_INVALID')
+            # Close operational disposition, not file existence or delivery.
+            self._terminal(e['turn'], e['status'], e.get('reason'))
+            self.last_diary = json.dumps(e, sort_keys=True, ensure_ascii=True) if e['status'] == 'CREATED_SCOPED' else None
+        elif schema == RECON:
+            require(self.reconciling and e.get('request_id') == self.reconcile_id
+                    and e.get('session') == self.session and e.get('source_git_head') == self.head
+                    and e.get('origin') == 'SESSION_CHAT_LOCAL_NODE' and e.get('new_turn') is False
+                    and e.get('answer') is None and e.get('oneshell') is None
+                    and e.get('automatic_retry') is False, 'READBACK_NOT_CORRELATED')
+            self.reconciling = False
+            self.reconcile_id = None
+            t = e.get('host_terminal') or {}
+            valid_terminal = (e.get('status') == 'APPLIED' and e.get('reason') == 'MATCHED_VALIDATED_REQUEST_LEDGER'
+                    and e.get('evidence') == 'PROCESS_LOCAL_STATE' and type(e.get('turn')) is int
+                    and e['turn'] > 0 and type(e.get('state_seq')) is int and e['state_seq'] >= e['turn']
+                    and t.get('status') == 'LOCAL_DISPOSITION_RECORDED'
+                    and t.get('request_id') == e['request_id'] and t.get('session') == self.session
+                    and t.get('source_head') == self.head and t.get('turn') == e['turn']
+                    and t.get('diary_status') in ('CREATED_SCOPED', 'DOCUMENT_NOT_CREATED')
+                    and t.get('delivery') == 'NOT_ATTESTED'
+                    and (t['diary_status'] != 'CREATED_SCOPED' or self.diary_mode == 'ACTIVE')
+                    and (self.owner is None or (self.owner['turn'] == e['turn'] and self.owner['seq'] == e['state_seq']))
+                    and (t['diary_status'] == 'CREATED_SCOPED' and t.get('diary_reason') is None
+                         or t['diary_status'] == 'DOCUMENT_NOT_CREATED' and isinstance(t.get('diary_reason'), str)))
+            if self.pending is None:
+                last = self.last_terminal or {}
+                require(valid_terminal and last.get('request_id') == e['request_id']
+                        and last.get('turn') == e['turn'] and last.get('diary_status') == t['diary_status']
+                        and last.get('diary_reason') == t.get('diary_reason'), 'TERMINAL_READBACK_CONFLICT')
+            elif valid_terminal and e['turn'] == (self.last_terminal or {}).get('turn', 0) + 1:
+                self.last_diary = None # Readback contains no artifact evidence.
+                self._terminal(e['turn'], t['diary_status'], t.get('diary_reason'), readback=True)
+            else:
+                self._unresolved()
+        elif schema == OWNER and e.get('status') == 'NO_VERIFIED_OWNER_ANSWER':
+            require((e.get('oneshell') or {}).get('slots', {}).get('A') == '' and e.get('new_turn') is False,
+                    'FAILURE_WITH_ANSWER')
+            self.reconciling = False
+            self.reconcile_id = None
+            self.diary_command = None
+            self._unresolved()
+        else:
+            raise GuardError('UNEXPECTED_CHILD_EVENT')
+        self._notify(e)
+
+    def _read(self):
+        try:
+            # Buffered bounded reads, never raw append-only transcript on disk.
+            with self.process.stdout as raw:
+                import io
+                stream = io.BufferedReader(raw)
+                while True:
+                    line = stream.readline(MAX_OUTPUT + 1)
+                    if not line:
+                        break
+                    require(len(line) <= MAX_OUTPUT and line.endswith(b'\n'), 'CHILD_OUTPUT_LIMIT')
+                    event = strict_json(line)
+                    with self.mu:
+                        self._observe(event)
+        except Exception:
+            with self.mu:
+                self.failed = True
+                try:
+                    self._unresolved()
+                except Exception:
+                    pass
+                self.changed.notify_all()
+        finally:
+            with self.mu:
+                self.closed = True
+                if self.pending is not None:
+                    try:
+                        self._unresolved()
+                    except Exception:
+                        pass
+                self.changed.notify_all()
+
+    def next(self, timeout=10.0):
+        with self.changed:
+            end = time.monotonic() + min(max(timeout, 0.0), 120.0)
+            while not self.out and not self.failed and not self.closed:
+                left = end - time.monotonic()
+                if left <= 0:
+                    break
+                self.changed.wait(left)
+            return self.out.popleft() if self.out else None
+
+    def status(self):
+        with self.mu:
+            return {'source_head': self.head, 'session': self.session, 'phase': self.phase,
+                    'pending': self.pending is not None, 'failed': self.failed,
+                    'child_alive': self.process.poll() is None, 'delivery_gap': self.delivery_gap,
+                    'diary_mode': self.diary_mode, 'native_chat_delivery': 'NOT_ATTESTED'}
+
+    def artifact_eligibility(self, event):
+        # Never a chat link or proof of human delivery. Re-read at retrieval time.
+        with self.mu:
+            if event.get('schema') != DIARY or event.get('status') != 'CREATED_SCOPED':
+                return {'eligible': False, 'reason': 'NO_CREATED_DISPOSITION'}
+            if self.diary_mode != 'ACTIVE' or not self.diary_directory:
+                return {'eligible': False, 'reason': 'DIARY_NOT_ACTIVE'}
+            if self.diary_command == 'revoke':
+                return {'eligible': False, 'reason': 'REVOCATION_PENDING'}
+            if self.last_diary != json.dumps(event, sort_keys=True, ensure_ascii=True):
+                return {'eligible': False, 'reason': 'NO_CORRELATED_ARTIFACT_OBSERVATION'}
+            try:
+                a = event['artifact']
+                directory = pathlib.Path(self.diary_directory)
+                path = pathlib.Path(a['path'])
+                require(directory.is_absolute() and directory.resolve() == directory
+                        and path.is_absolute() and path.parent == directory
+                        and a['source_head'] == self.head and a['readback_verified'] is True
+                        and a['privacy'] == 'ANSWERS_REDACTED' and SHA.fullmatch(a['sha256']), 'ARTIFACT_METADATA_INVALID')
+                dst = directory.stat()
+                require(stat.S_IMODE(dst.st_mode) == 0o700 and dst.st_uid == os.geteuid(), 'ARTIFACT_DIRECTORY_INVALID')
+                fd = os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
+                with os.fdopen(fd, 'rb') as f:
+                    st = os.fstat(f.fileno())
+                    require(stat.S_ISREG(st.st_mode) and st.st_uid == os.geteuid()
+                            and stat.S_IMODE(st.st_mode) == 0o600 and 0 < st.st_size <= 2 * MAX_OUTPUT,
+                            'ARTIFACT_FILE_INVALID')
+                    data = f.read(2 * MAX_OUTPUT + 1)
+                    require(len(data) == st.st_size and hashlib.sha256(data).hexdigest() == a['sha256'], 'ARTIFACT_DIGEST_INVALID')
+                return {'eligible': True, 'reason': 'LOCAL_BYTES_READBACK_ONLY'}
+            except (OSError, GuardError, KeyError, TypeError, ValueError):
+                return {'eligible': False, 'reason': 'ARTIFACT_NOT_VERIFIED'}
+
+    def mark_delivery_gap(self):
+        with self.mu:
+            self.delivery_gap = True
+            self._save()
+
+    def close(self):
+        # Explicit test/operator teardown only. Never called as a recovery route.
+        if self.process is not None:
+            self.process.stdin.close()
+            try:
+                self.process.wait(timeout=5)
+            except subprocess.TimeoutExpired:
+                self.process.terminate()
+                self.process.wait(timeout=5)
+            self.reader.join(timeout=5)
+
+
+def serve_local(carrier):
+    """Optional same-UID Linux AF_UNIX adapter. Caller authority remains external."""
+    require(hasattr(socket, 'SO_PEERCRED'), 'PEER_CREDENTIALS_UNAVAILABLE')
+    path = carrier.directory / 'port'
+    with socket.socket(socket.AF_UNIX, socket.SOCK_STREAM) as server:
+        # Publish only a listening, mode-0600 socket. The staging name is
+        # inside the private same-UID directory; no process-global umask change.
+        staging = carrier.directory / '.p'
+        require(not path.exists() and not staging.exists(), 'SOCKET_PATH_OCCUPIED')
+        server.bind(str(staging))
+        try:
+            os.chmod(staging, 0o600)
+            server.listen(1)
+            os.rename(staging, path)
+        finally:
+            if staging != path:
+                staging.unlink(missing_ok=True)
+        server.settimeout(0.5)
+        while carrier.process.poll() is None:
+            try:
+                conn, _ = server.accept()
+            except TimeoutError:
+                continue
+            with conn:
+                result = None
+                try:
+                    _, uid, _ = struct.unpack('3i', conn.getsockopt(socket.SOL_SOCKET, socket.SO_PEERCRED, 12))
+                    require(uid == os.geteuid(), 'PEER_NOT_AUTHORIZED')
+                    conn.settimeout(2.0)
+                    with conn.makefile('rb') as f:
+                        line = f.readline(24001)
+                    require(0 < len(line) <= 24000 and line.endswith(b'\n'), 'SOCKET_INPUT_LIMIT')
+                    obj = strict_json(line)
+                    op = obj.get('op')
+                    if op == 'turn' and set(obj) == {'op', 'text', 'requestId'}:
+                        carrier.turn(obj['text'], obj['requestId']); result = {'status': 'DISPATCH_ATTEMPTED'}
+                    elif op == 'complete' and set(obj) == {'op', 'answer'}:
+                        carrier.complete(obj['answer']); result = {'status': 'COMPLETION_ATTEMPTED'}
+                    elif op == 'reconcile' and set(obj) == {'op'}:
+                        carrier.reconcile(); result = {'status': 'READBACK_ATTEMPTED'}
+                    elif op in ('opt_out', 'enable', 'revoke', 'status_diary') and set(obj) == {'op'}:
+                        carrier.diary('status' if op == 'status_diary' else op); result = {'status': 'CONTROL_ATTEMPTED'}
+                    elif op == 'status' and set(obj) == {'op'}:
+                        result = {'status': 'OBSERVATION_ONLY', 'carrier': carrier.status()}
+                    elif op == 'next' and set(obj) == {'op'}:
+                        event = carrier.next(0.0)
+                        result = {'status': 'OBSERVATION_ONLY', 'event': event}
+                        if event is not None and event.get('schema') == DIARY:
+                            result['attachment_eligibility'] = carrier.artifact_eligibility(event)
+                    else:
+                        raise GuardError('OPERATION_NOT_SUPPORTED')
+                    conn.sendall((json.dumps(result, ensure_ascii=True)+'\n').encode())
+                except (ValueError, GuardError, OSError, TypeError):
+                    if result is not None and result.get('event') is not None:
+                        try:
+                            carrier.mark_delivery_gap()
+                        except OSError:
+                            pass
+                    # No candidate text, challenge, or path in diagnostics.
+                    try:
+                        conn.sendall(b'{"status":"BLOCKED_OR_UNCERTAIN","automatic_retry":false}\n')
+                    except OSError:
+                        pass
+    path.unlink(missing_ok=True)
+
+
+if __name__ == '__main__':
+    import argparse
+    import sys
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument('--directory', required=True)
+    source_group = p.add_mutually_exclusive_group(required=True)
+    source_group.add_argument('--archive')
+    source_group.add_argument('--checkout')
+    p.add_argument('--expected-archive-sha256')
+    p.add_argument('--head', required=True)
+    p.add_argument('--session', required=True)
+    args = p.parse_args()
+    require(GIT.fullmatch(args.head) and NAME.fullmatch(args.session), 'PIN_INVALID')
+    directory = pathlib.Path(args.directory).absolute()
+    require(not directory.exists() and directory.parent.resolve() == directory.parent, 'FRESH_DIRECTORY_REQUIRED')
+    lock_path = None
+    if args.archive is not None:
+        # Execute the existing trusted sibling verifier from the authenticated
+        # checkout containing THIS helper, never any verifier in the uploaded ZIP.
+        require(isinstance(args.expected_archive_sha256, str) and SHA.fullmatch(args.expected_archive_sha256),
+                'INDEPENDENT_ARCHIVE_DIGEST_REQUIRED')
+        verifier = pathlib.Path(__file__).resolve().with_name('verify-session-handoff.py')
+        require(verifier.is_file() and not verifier.is_symlink(), 'TRUSTED_STAGE_ZERO_REQUIRED')
+        source = directory.with_name(directory.name + '-source')
+        result = subprocess.run([sys.executable, '-I', str(verifier), args.archive, args.head,
+                                 args.expected_archive_sha256, str(source)],
+                                capture_output=True, check=True, timeout=60)
+        verified = strict_json(result.stdout)
+        require(verified.get('schema') == 'ikant-session-handoff-verifier/1'
+                and verified.get('head') == args.head and verified.get('files') == 27
+                and verified.get('archive_sha256') == args.expected_archive_sha256,
+                'STAGE_ZERO_READBACK_INVALID')
+        lock_path = source / 'source-lock.json'
+    else:
+        require(args.expected_archive_sha256 is None, 'CHECKOUT_ARCHIVE_MODE_CONFLICT')
+        source = pathlib.Path(args.checkout).resolve()
+        def git(*argv):
+            return subprocess.check_output(['git', *argv], cwd=source, text=True, timeout=10).strip()
+        require(pathlib.Path(git('rev-parse', '--show-toplevel')).resolve() == source
+                and git('rev-parse', 'HEAD') == args.head
+                and not git('status', '--porcelain', '--untracked-files=no'), 'CHECKOUT_NOT_CLEAN_PINNED')
+        # Use the existing exact-Git builder: bare Git mode is not the qualified
+        # 27-file handoff diary profile. No opt-out or ingress bypass.
+        checkout = source
+        source = directory.with_name(directory.name + '-source')
+        result = subprocess.run(['node', 'scripts/build-session-handoff.mjs', '--stage', str(source)],
+                                cwd=checkout, capture_output=True, check=True, timeout=60)
+        staged = strict_json(result.stdout)
+        require(staged.get('schema') == 'ikant-session-handoff-stage/1'
+                and staged.get('status') == 'PASS_SCOPED' and staged.get('head') == args.head
+                and staged.get('files') == 27, 'STAGE_READBACK_INVALID')
+        lock_path = source / 'source-lock.json'
+    # No socket operation can grant a diary. The launcher must separately
+    # authenticate source/digest provenance and witness operator/user consent.
+    diary_keys = ('IKANT_DIARY_AUTO_ENABLED', 'IKANT_DIARY_OPERATOR_APPROVED',
+                  'IKANT_DIARY_USER_APPROVED', 'IKANT_DIARY_APPROVED_SESSION',
+                  'IKANT_DIARY_OUTPUT_DIR')
+    env = {k: os.environ[k] for k in diary_keys if k in os.environ}
+    carrier = Carrier(directory, source, args.head, args.session, lock_path=lock_path, env=env)
+    try:
+        serve_local(carrier)
+    finally:
+        # Operator teardown or actual child exit only; guard failures leave the
+        # socket read-only while the original child lives. No automatic restart.
+        carrier.close()
