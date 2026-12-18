@@ -5367,7 +5367,7 @@
           },
           "after": {
             "mode": "100644",
-            "sha": "ff2ad2760c6558dd0251faf86d874600d01d6f03"
+            "sha": "b10727f8fda72010b2b419d01e834aa1c935d99b"
           }
         },
         {
@@ -5378,7 +5378,18 @@
           },
           "after": {
             "mode": "100644",
-            "sha": "4f4312708eb40e14601e75bc175f9a6763b349e3"
+            "sha": "971ec5201621fb5ca51cb14d6d1599569c9b059b"
+          }
+        },
+        {
+          "path": "docs/MCP_FIRST_DEVELOPER.md",
+          "before": {
+            "mode": "100644",
+            "sha": "5a7037bfb22268356f410a3783a1d084452dc6fc"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "32373bb9fdaf19b173cedc5a042d3e9910f3f01c"
           }
         },
         {

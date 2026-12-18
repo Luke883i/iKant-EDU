@@ -24,7 +24,7 @@
 | Root files | 8 | 69.786 | [Constitution](ontology.json), entry points, configuration. |
 | **Total** | **551** | **6642.062** | Complete tracked repository. |
 
-Snapshot tree `91e5d646983a6520834af69c1ee791820fe3face` (before this table); decimal kB, all Git blobs including hidden files; excludes history, output, RAM, compression. Reproduce: `git ls-tree -r -l 91e5d646983a6520834af69c1ee791820fe3face`.
+Snapshot tree `15358c42444d064299879d84bd5e27cd6fa07844` (before this table); decimal kB, all Git blobs including hidden files; excludes history, output, RAM, compression. Reproduce: `git ls-tree -r -l 15358c42444d064299879d84bd5e27cd6fa07844`.
 
 **Software:** 21 modules, 244.689 kB cognitive core; [module anatomy and distribution boundaries](docs/MCP_FIRST_DEVELOPER.md#software-anatomy).
 

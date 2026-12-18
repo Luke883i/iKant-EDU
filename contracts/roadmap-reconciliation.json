@@ -1187,17 +1187,22 @@
       {
         "path": "README.md",
         "before": "100644 blob ac196c4a9def3b88e7cedb10f3f2b94a6841b328",
-        "after": "100644 blob ff2ad2760c6558dd0251faf86d874600d01d6f03"
+        "after": "100644 blob b10727f8fda72010b2b419d01e834aa1c935d99b"
       },
       {
         "path": "contracts/documentation-reader-dod.json",
         "before": "100644 blob 68bfd46091e8b37d4623588acfa7acc8b35f0eb6",
-        "after": "100644 blob 4f4312708eb40e14601e75bc175f9a6763b349e3"
+        "after": "100644 blob 971ec5201621fb5ca51cb14d6d1599569c9b059b"
       },
       {
         "path": "contracts/repository-simplification-decisions.json",
         "before": "100644 blob 01df9d49555aec2ef0fb1d2b7451a097f39c7ba0",
-        "after": "100644 blob 3de73f075800a9c50e6bd08da6d76fa71c5492f9"
+        "after": "100644 blob e1394f97dd9715b96ca3ea8d98a1e4e8f27d46ff"
+      },
+      {
+        "path": "docs/MCP_FIRST_DEVELOPER.md",
+        "before": "100644 blob 5a7037bfb22268356f410a3783a1d084452dc6fc",
+        "after": "100644 blob 32373bb9fdaf19b173cedc5a042d3e9910f3f01c"
       },
       {
         "path": "project/INSTALL_SESSION_CHAT.md",
@@ -1297,6 +1302,7 @@
             ".github/workflows/session-handoff.yml",
             "README.md",
             "contracts/documentation-reader-dod.json",
+            "docs/MCP_FIRST_DEVELOPER.md",
             "project/INSTALL_SESSION_CHAT.md",
             "project/ONESHELL_PRESENTATION.md",
             "scripts/build-session-handoff.mjs",
@@ -1316,6 +1322,7 @@
             ".github/workflows/session-handoff.yml",
             "README.md",
             "contracts/documentation-reader-dod.json",
+            "docs/MCP_FIRST_DEVELOPER.md",
             "project/INSTALL_SESSION_CHAT.md",
             "project/ONESHELL_PRESENTATION.md",
             "scripts/build-session-handoff.mjs",
