@@ -1,0 +1,71 @@
+name: PR166 read-only preflight
+on:
+  push:
+    branches:
+      - prepr/oneshell-e2e-r2
+    paths:
+      - '.github/workflows/pr166-readonly-preflight.yml'
+permissions:
+  contents: read
+jobs:
+  governance:
+    name: Exact clean candidate governance and census
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      summary: ${{ steps.census.outputs.summary }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: '5618ffd15d1f77e12f55192cfee1193a0aee58ed'
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: '.node-version'
+      - name: Pinned clean candidate
+        run: |
+          test "$(git rev-parse HEAD)" = "5618ffd15d1f77e12f55192cfee1193a0aee58ed"
+          test "$(git rev-parse 'HEAD^{tree}')" = "e93f662a4d224593b386c9d03d169fd9604e5e04"
+          test -z "$(git status --porcelain)"
+      - name: Reconcile exact candidate without changing any benchmark or oracle
+        run: |
+          node scripts/roadmap-alignment.mjs --snapshot > "$RUNNER_TEMP/snapshot.json"
+          node scripts/roadmap-alignment.mjs --inventory > "$RUNNER_TEMP/inventory.json"
+          node --input-type=commonjs -e 'const fs=require("node:fs");fs.writeFileSync(process.argv[1],JSON.stringify(require("./contracts/roadmap-reconciliation.json").session))' "$RUNNER_TEMP/session.json"
+          node scripts/roadmap-alignment.mjs --prepare 88a311981278f84eda1e20fadf0d897a6e79531b "$RUNNER_TEMP/session.json" > "$RUNNER_TEMP/prepare.json"
+          node scripts/roadmap-alignment.mjs --verify --base=88a311981278f84eda1e20fadf0d897a6e79531b > "$RUNNER_TEMP/verify.json"
+          node scripts/canonical-roadmap-check.mjs --check
+      - name: Generate and verify native census
+        id: census
+        run: |
+          node scripts/architecture-census.mjs --write
+          node scripts/architecture-census.mjs --check
+          test "$(git diff --name-only)" = "contracts/architecture-census-receipt.json"
+          BLOB="$(git hash-object contracts/architecture-census-receipt.json)"
+          node --input-type=commonjs -e 'const r=require("./contracts/architecture-census-receipt.json");console.log("summary="+[r.files,r.phase_names,r.edges,r.named_symbols,r.dynamic_unknowns].join("/")+" "+process.argv[1]+" "+r.census_sha256+" "+r.strategy_sha256)' "$BLOB" >> "$GITHUB_OUTPUT"
+  census-readback:
+    needs: governance
+    name: "Census receipt ${{ needs.governance.outputs.summary }}"
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "Native generated receipt only; no external acceptance."
+  carrier:
+    name: Unchanged native carrier voting wrapper (27 controls and 23 physical mutants)
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: '5618ffd15d1f77e12f55192cfee1193a0aee58ed'
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: '.node-version'
+      - run: |
+          test "$(git rev-parse HEAD)" = "5618ffd15d1f77e12f55192cfee1193a0aee58ed"
+          test "$(git rev-parse 'HEAD^{tree}')" = "e93f662a4d224593b386c9d03d169fd9604e5e04"
+          test -z "$(git status --porcelain)"
+      - run: npm ci --ignore-scripts
+      - run: node --test test/session-host-carrier.test.mjs
