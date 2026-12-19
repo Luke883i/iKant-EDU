@@ -117,6 +117,12 @@ def journey(tmp,root,archive,digest,head,label,grant=False,pending=False):
             check(label+'-private-redacted',file.parent==directory and stat.S_IMODE(file.stat().st_mode)==0o600 and a['privacy']=='ANSWERS_REDACTED' and sha(raw)==a['sha256'] and event['chat_attachment']=='NOT_ATTESTED')
             def eligible(rid):return rpc(op='artifact_status',requestId=rid)['attachment_eligibility']['eligible']
             check(label+'-current-eligible',eligible('diary-before-revoke'))
+            journal=target/'journal.json';saved=journal.read_bytes()
+            try:
+                j=json.loads(saved);j['delivery_gap']=0;journal.write_text(json.dumps(j))
+                check(label+'-typed-journal-denied',not eligible('diary-before-revoke'))
+            finally:journal.write_bytes(saved)
+            check(label+'-typed-journal-restored',eligible('diary-before-revoke'))
             check(label+'-wrong-id-denied',not eligible('wrong-id'))
             file.write_bytes(raw+b'changed');check(label+'-changed-bytes-denied',not eligible('diary-before-revoke'));file.write_bytes(raw)
             check(label+'-restored-bytes-eligible',eligible('diary-before-revoke'))

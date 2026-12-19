@@ -31,6 +31,8 @@ mutants=[
  ('ARTIFACT_PROVENANCE','test_artifact_observation_and_pending_revocation',[("if self.last_diary != json.dumps(event, sort_keys=True, ensure_ascii=True):", "if False:")]),
  ('SOCKET_PUBLICATION_RACE','test_private_socket_and_no_raw_event_injection',[("staging = carrier.directory / '.p'", "staging = path")]),
  ('PENDING_REVOCATION','test_artifact_observation_and_pending_revocation',[("if self.diary_command == 'revoke':\n                return {'eligible': False, 'reason': 'REVOCATION_PENDING'}", "if False:\n                return {'eligible': False, 'reason': 'REVOCATION_PENDING'}")]),
+ ('R3_JOURNAL_TYPED','test_r3_typed_journal_and_terminal_eligibility',[("same = json.dumps(row, sort_keys=True, allow_nan=False) == json.dumps(expected, sort_keys=True, allow_nan=False)","same = row == expected")]),
+ ('R3_TERMINAL_GATE','test_r3_typed_journal_and_terminal_eligibility',[("snapshot.get('journal_readback') != 'MATCHED_LOCAL_READBACK'","False")]),
 ]
 
 def run(cmd):

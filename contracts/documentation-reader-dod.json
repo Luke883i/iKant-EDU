@@ -578,8 +578,8 @@
       "test/session-transaction-recovery.test.mjs": "66f543568b532a520b94f0b3ec34be52a67d253c",
       "test/session-host-ingress.test.mjs": "9b26f959c22a039ebfa8f0acdfc3fbca2e26d084",
       "docs/ROADMAP.md": "8154541b35fb6994081198363e169f7019379289",
-      "project/ONESHELL_PRESENTATION.md": "e5e622287d2e4d7a49e3f280dfc1805c73b9c854",
-      "project/INSTALL_SESSION_CHAT.md": "3c482d9d9fd36190348134cacab9ceb6cfa1fbf7"
+      "project/ONESHELL_PRESENTATION.md": "5d13c50a3f35ddc14947fd5f3443f11123608e4a",
+      "project/INSTALL_SESSION_CHAT.md": "147b304c80bf1b12ac32f8e52987a47bf3062fc1"
     },
     "source_snapshot": {
       "head": "4874dd61597d1ca70e28f6b622dbb7b1f1f2c355",

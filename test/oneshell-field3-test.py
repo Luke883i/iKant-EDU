@@ -115,7 +115,10 @@ def journey(root,tmp,head,verified,archive,archive_digest,receipt,check):
         while not port.exists() and proc.poll() is None and time.monotonic()<end:time.sleep(.02)
         check('packaged carrier running',port.exists() and proc.poll() is None)
         boot=receive();check('observed bootstrap',boot.get('expected_head')==head and boot.get('status')=='PASS_SCOPED')
-        h2=plan();check('H2 compiled without A or enable grant',h2.get('status')=='LOCAL_PLAN_COMPILED' and h2['plan']['phase']=='H2_CONSENT' and h2['plan']['A']=='' and [x['intent'] for x in h2['plan']['actions']]==['DIARY_OPT_OUT'] and h2['plan']['required_count']==h2['plan']['required_matched']==12)
+        h2=plan();check('H2 compiled without A or enable grant',h2.get('status')=='LOCAL_PLAN_COMPILED' and h2['plan']['phase']=='H2_CONSENT' and h2['plan']['A']=='' and [x['intent'] for x in h2['plan']['actions']]==['DIARY_OPT_OUT'] and h2['plan']['required_count']==h2['plan']['required_matched']==14)
+        check('explicit status observation',rpc(op='status_diary')['status']=='CONTROL_ATTEMPTED' and receive()['reason']=='OPERATOR_PERMISSION_REQUIRED')
+        blocked=plan()['plan'];check('H2 blocked reason retained',any('OPERATOR_PERMISSION_REQUIRED' in x for x in blocked['edge']) and [x['intent'] for x in blocked['actions']]==['DIARY_OPT_OUT'])
+        check('H2 status/reason atoms', {x['id']:x['value'] for x in blocked['atoms']}['DIARY.reason']=='OPERATOR_PERMISSION_REQUIRED')
         check('explicit opt-out',rpc(op='opt_out')['status']=='CONTROL_ATTEMPTED' and receive()['event']=='diary_opted_out')
         ready=plan();check('READY compiled no new A',ready.get('status')=='LOCAL_PLAN_COMPILED' and ready['plan']['phase']=='READY' and ready['plan']['A']=='' and ready['plan']['required_count']==ready['plan']['required_matched']==12)
         for i,q in enumerate(('Sei cosciente?',Q,'Verifica il fatto.'),1):

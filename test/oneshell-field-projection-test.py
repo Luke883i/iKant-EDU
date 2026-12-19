@@ -52,7 +52,8 @@ def make_fixtures(tmp):
     c=C.Carrier(tmp/'carrier',runtime,HEAD,session,lock_path=runtime/'source-lock.json',env=env)
     try:
         boot=receive(c);assert boot['status']=='PASS_SCOPED';pre=c.projection_status();assert pre['diary_mode']=='UNDECIDED'
-        FIX['h2']=F.empty_frame('H2_CONSENT','Sorgente locale autentica, handoff di 27 file e bootstrap osservato. Consenso sintetico non ancora espresso.',snapshot=pre,metadata={'operator_approved':True},**KW)
+        c.diary('status');diary_status=receive(c);assert diary_status['status']=='AVAILABLE' and diary_status['can_enable'] is True
+        FIX['h2']=F.empty_frame('H2_CONSENT','Sorgente locale autentica, handoff di 27 file e bootstrap osservato. Consenso sintetico non ancora espresso.',snapshot=c.projection_status(),metadata={'operator_approved':True,'diary_status':diary_status},**KW)
         c.diary('enable');enabled=receive(c);assert enabled['event']=='diary_enabled' and enabled['status']=='READY_SCOPED'
         ready=c.projection_status();FIX['ready']=F.empty_frame('READY','Processo locale verificato; scelta sintetica del diario osservata.',snapshot=ready,metadata=boot,**KW)
         FIX['boot']=boot;FIX['ready_snapshot']=ready
@@ -191,7 +192,7 @@ def check(name,m):
     elif name=='semantic_digest':
         a=project(m);a['domains']['DISPLAY']['A_sha256']='a'*64;rejects(lambda:m.semantic_plan(a,m.load_matrix(ROOT)))
     elif name=='semantic_action':
-        a=project(m);a['actions']=[{'effect':'EXPLICIT_USER_TURN_REVALIDATE','intent':'DIARY_ENABLE'}];rejects(lambda:m.semantic_plan(a,m.load_matrix(ROOT)))
+        a=project(m);a['actions']=[{'label':'Attiva il diario cognitivo','intent':'DIARY_ENABLE','kind':'primary','effect':'EXPLICIT_USER_TURN_REVALIDATE'}];rejects(lambda:m.semantic_plan(a,m.load_matrix(ROOT)))
     elif name=='semantic_link':
         a=h0(m,FIX['h0_metadata']);a['link']['url']='https://example.invalid/';rejects(lambda:m.semantic_plan(a,m.load_matrix(ROOT)))
     elif name=='semantic_material':
@@ -200,10 +201,25 @@ def check(name,m):
         a=project(m);matrix=m.load_matrix(ROOT);p=m.semantic_plan(a,matrix);q=m.semantic_plan(a,matrix,'markdown_only');r=m.fallback_regions(a,matrix);assert p['mode']=='IN_FLOW' and q['mode']=='INLINE' and q['max_read_steps']==0 and p['atoms']==q['atoms']==r['PROVA']['facts'];assert r['A']==A and r['EDGE']==a['edge'] and r['B']['machine_original']==a['machine_originals']['B'] and r['reading_effect']=='NONE'
     elif name=='semantic_titles':
         a=project(m);b=m.semantic_plan(a,m.load_matrix(ROOT));assert [x['title'] for x in b['summaries']]==['Ammissione cognitiva','Disposizione operativa','Diario cognitivo'];h=m.reference_html([a],ROOT);assert 'data-atom="HOST.pending"' in h and 'Richiesta pendente' in h and 'Disposizione operativa' in h
+    elif name=='r3_action_record':
+        matrix=m.load_matrix(ROOT);a=copy.deepcopy(FIX['h2']);assert m.semantic_plan(a,matrix)['actions'][0]['intent']=='DIARY_ENABLE'
+        for key,value in [('label','Prosegui senza diario'),('kind','outline'),('effect','NONE'),('extra',True)]:
+            bad=copy.deepcopy(a);bad['actions'][0][key]=value;rejects(lambda:m.semantic_plan(bad,matrix))
+        assert m.semantic_plan(a,matrix)['actions']==a['actions']
+    elif name=='r3_asset_record':
+        a=project(m);matrix=m.load_matrix(ROOT);assert m.semantic_plan(a,matrix)['A']==A
+        for key,value in [('reference_uri','https://example.invalid/'),('sha256','0'*64),('blob','f'*40),('reference_uri',a['assets']['voice']['reference_uri'])]:
+            bad=copy.deepcopy(a);bad['assets']['logo'][key]=value;rejects(lambda:m.semantic_plan(bad,matrix))
+        assert m.semantic_plan(a,matrix)['A']==A
+    elif name=='r3_asset_size':
+        raw=(ROOT/'project/ONESHELL_PRESENTATION.md').read_text();assert m.load_matrix(ROOT)['tokens']['avatar']==34
+        bad=raw.replace('"display_px":34','"display_px":28');assert bad!=raw;rejects(lambda:m.load_matrix(ROOT,raw=bad))
+        assert m.load_matrix(ROOT,raw=raw)['tokens']['avatar']==34
     else:raise AssertionError(name)
 
 NAMES=['matrix','exact_a','slots','continuity','carrier_pin','carrier_digest','source_pin','owner_digest','visual_copy','owner_observed','native_claim','multiple_cards','pending','withheld','journal','diary_id','diary_reason','delivery_gap','child_loss','no_new_a','safe_original','h0_valid','h0_expiry','h0_mismatch','h0_wrong_link','h0_workflow','consent','ready','revoked','logo_bytes','asset_invalid','list','escape','display','fallback']
 NAMES += ['semantic_plan','semantic_atom_identity','semantic_unknown_field','semantic_bad_type','semantic_text_privacy','semantic_native_nested','semantic_digest','semantic_action','semantic_link','semantic_material','semantic_fallback','semantic_titles']
+NAMES += ['r3_action_record','r3_asset_record','r3_asset_size']
 MUTANTS=[
  ('A_EDIT','exact_a',"'status':s['ESITO'],'A':s['A'],","'status':s['ESITO'],'A':s['A']+' changed',"),
  ('CARRIER_PIN','carrier_pin',"and snapshot.get('source_head') == expected_head and snapshot.get('carrier_blob') == expected_blob","and snapshot.get('source_head') == expected_head"),
@@ -221,7 +237,7 @@ MUTANTS=[
  ('EXPIRE','h0_expiry',"and expiry_ok \\","and True \\"),
  ('H0_WORKFLOW','h0_workflow',"and metadata.get('conclusion')=='success' \\"," \\"),
  ('H0_URL','h0_wrong_link',"need(metadata.get('url',url)==url,'CONTRARY_ARTIFACT_LINK')","pass"),
- ('CONSENT','consent',"if metadata and metadata.get('operator_approved') is True:","if True:"),
+ ('CONSENT','consent',"if available:","if True:"),
  ('READINESS','ready',"and snapshot.get('diary_mode') in ('ACTIVE','OPTED_OUT','REVOKED')","and True"),
  ('ASSET','asset_invalid',"return {'status': 'UNKNOWN_OR_INVALID', 'reference_uri': None}","return {'status':'VERIFIED_LOCAL_BYTES','reference_uri':'invented'}"),
  ('RAW_SECRET','safe_original',"'CORE':{'receipt':safe_receipt(r),","'CORE':{'receipt':{**safe_receipt(r),'challenge':'secret'},"),
@@ -238,6 +254,9 @@ MUTANTS=[
  ('SEMANTIC_EDGE','semantic_material',"and bool(frame['edge']) and isinstance(frame['next'],str)","and isinstance(frame['next'],str)"),
  ('SEMANTIC_INLINE','semantic_fallback',"mode=p['capabilities'][capability]","mode='IN_FLOW'"),
  ('SEMANTIC_TITLES','semantic_titles',"'title':p['summary_titles'][k]","'title':k"),
+ ('R3_ACTION_RECORD','r3_action_record',"and a == DIARY_ACTIONS.get(a['intent']) for a in actions)","and a['intent'] in DIARY_ACTIONS for a in actions)"),
+ ('R3_ASSET_RECORD','r3_asset_record',"validate_assets(frame.get('assets'))","pass"),
+ ('R3_ASSET_SIZE','r3_asset_size',"and descriptor['display_px'] == size","and True"),
 
 ]
 
