@@ -5627,6 +5627,17 @@
             "mode": "100644",
             "sha": "f03bf61bfbdc8708ac05aee54895afd1b34502db"
           }
+        },
+        {
+          "path": "test/session-host-carrier-test.py",
+          "before": {
+            "mode": "100644",
+            "sha": "377bfef8430defb0db18303dbcf8dffdd25dd429"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "b2e4930c7d3bd0297dda85ddc9ca98e4701c0c6b"
+          }
         }
       ]
     }
