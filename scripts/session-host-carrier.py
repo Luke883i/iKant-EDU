@@ -6,6 +6,10 @@ No automatic retry, restart, durable state, diary grant or external delivery.
 """
 import collections
 import hashlib
+import io
+import tempfile
+import zipfile
+import sys
 import json
 import os
 import pathlib
@@ -207,6 +211,7 @@ class Carrier:
         self.diary_command = None
         self.reconcile_id = None
         self.diary_mode = 'UNDECIDED'
+        self.diary_enable_eligible = False  # read-only, scoped child status; no grant
         self.diary_directory = (env or {}).get('IKANT_DIARY_OUTPUT_DIR')
         self.used_ids = set()
         self.deadline = 0.0
@@ -383,12 +388,14 @@ class Carrier:
             require(e.get('new_turn') is False, 'DIARY_CONTROL_NEW_TURN')
             if op == 'status':
                 require(e.get('event') == 'diary_status' and e.get('session') == self.session, 'DIARY_STATUS_NOT_CORRELATED')
+                self.diary_enable_eligible = e.get('can_enable') is True
             elif op == 'opt_out':
                 require(e.get('event') == 'diary_opted_out' and e.get('session') == self.session
                         and e.get('status') == 'OPTED_OUT', 'OPT_OUT_NOT_CORRELATED')
                 self.diary_mode = 'OPTED_OUT'
                 self.diary_ready = True
             elif op == 'enable':
+                self.diary_enable_eligible = False  # fresh status required for another offer
                 require((e.get('event') == 'diary_enabled' and e.get('status') == 'READY_SCOPED'
                          and e.get('session') == self.session)
                         or (e.get('event') == 'diary_enable_blocked' and e.get('status') == 'BLOCKED'),
@@ -400,6 +407,7 @@ class Carrier:
                 require(e.get('event') == 'diary_revoked' and e.get('session') == self.session, 'DIARY_REVOKE_NOT_CORRELATED')
                 self.diary_mode = 'REVOKED'
                 self.diary_ready = True
+                self.last_diary = None  # invalidate old delivery eligibility
             self.diary_command = None
             self._save()
         elif schema == ENVELOPE:
@@ -594,7 +602,7 @@ class Carrier:
                                                snapshot=snapshot, metadata=self.field_boot, **kw)
                 elif self.boot and self.diary_mode == 'UNDECIDED' and snapshot['child_alive'] and not any((self.pending,self.failed,self.diary_command,self.reconciling,self.delivery_gap)):
                     frame = module.empty_frame('H2_CONSENT', 'Scelta esplicita sul diario necessaria.',
-                                               snapshot=snapshot, **kw)
+                                               snapshot=snapshot, metadata={'operator_approved': self.diary_enable_eligible}, **kw)
                 else:
                     frame = module.empty_frame('NO_NEW_A', 'Nessuna nuova A osservata; nessun replay.',
                                                snapshot=snapshot, **kw)
@@ -604,7 +612,8 @@ class Carrier:
                         'source_head': self.head, 'compiler': compiler.copy(),
                         'carrier_blob': _CARRIER_BLOB, 'carrier_sha256': _CARRIER_SHA256,
                         'new_turn': False, 'reading_effect': 'NONE', 'native_ui_attested': False,
-                        'publication': 'READ_ONLY_EXISTING_EVENT', **result}
+                        'publication': 'READ_ONLY_EXISTING_EVENT',
+                        'composition_sha256': module.canonical_hash(module.composition_contract(result)), **result}
             except (ValueError, KeyError, TypeError, OSError):
                 return {'status': 'FIELD_PROJECTION_BLOCKED', 'new_turn': False, 'reading_effect': 'NONE',
                         'native_ui_attested': False, 'reason': 'PLAN_NOT_QUALIFIED_KEEP_EXISTING_OWNER_A'}
@@ -641,6 +650,22 @@ class Carrier:
                 return {'eligible': True, 'reason': 'LOCAL_BYTES_READBACK_ONLY'}
             except (OSError, GuardError, KeyError, TypeError, ValueError):
                 return {'eligible': False, 'reason': 'ARTIFACT_NOT_VERIFIED'}
+
+    def current_artifact_status(self, request_id):
+        """Re-read current eligibility; no path, link, grant or delivery witness."""
+        with self.mu:
+            if not isinstance(request_id, str) or not NAME.fullmatch(request_id):
+                return {'eligible': False, 'reason': 'REQUEST_ID_INVALID'}
+            if (self.pending is not None or self.diary_command is not None or self.reconciling
+                    or self.failed or self.closed or self.delivery_gap
+                    or self.process is None or self.process.poll() is not None):
+                return {'eligible': False, 'reason': 'CARRIER_NOT_SETTLED'}
+            if self.last_diary is None:
+                return {'eligible': False, 'reason': 'NO_CORRELATED_ARTIFACT_OBSERVATION'}
+            event = json.loads(self.last_diary)
+            if event.get('request_id') != request_id:
+                return {'eligible': False, 'reason': 'REQUEST_ID_MISMATCH'}
+            return self.artifact_eligibility(event)
 
     def mark_delivery_gap(self):
         with self.mu:
@@ -705,6 +730,8 @@ def serve_local(carrier):
                         result = {'status': 'OBSERVATION_ONLY', 'projection': carrier.projection_status()}
                     elif op == 'field_plan' and set(obj) == {'op', 'capability'}:
                         result = carrier.field_plan(obj['capability'])
+                    elif op == 'artifact_status' and set(obj) == {'op', 'requestId'}:
+                        result = {'status': 'OBSERVATION_ONLY', 'attachment_eligibility': carrier.current_artifact_status(obj['requestId'])}
                     elif op == 'status' and set(obj) == {'op'}:
                         result = {'status': 'OBSERVATION_ONLY', 'carrier': carrier.status()}
                     elif op == 'next' and set(obj) == {'op'}:
@@ -729,6 +756,67 @@ def serve_local(carrier):
     path.unlink(missing_ok=True)
 
 
+def authenticated_stage_zero(archive, expected_sha, head, source, sibling):
+    """Independent digest is an external caller obligation, never derived from lock.
+
+    This is a second, bounded check after the trusted Host's pre-execution gate.
+    Execute only the exact verifier bytes in the authenticated archive, never a
+    second read of a mutable sibling. A private snapshot binds verification to
+    the very bytes measured here. No new grants or runtime state.
+    """
+    require(isinstance(expected_sha, str) and SHA.fullmatch(expected_sha),
+            'INDEPENDENT_ARCHIVE_DIGEST_REQUIRED')
+    path = pathlib.Path(archive)
+    require(path.is_file() and not path.is_symlink(), 'ARCHIVE_BOUNDARY')
+    with path.open('rb') as handle:
+        raw = handle.read(1048577)
+    require(len(raw) <= 1048576 and hashlib.sha256(raw).hexdigest() == expected_sha,
+            'ARCHIVE_DIGEST_MISMATCH_BEFORE_VERIFIER')
+    with zipfile.ZipFile(io.BytesIO(raw)) as z:
+        infos = z.infolist()
+        require(len(infos) in (27,30) and len({i.filename for i in infos}) == len(infos),
+                'ARCHIVE_ENTRY_BOUNDARY')
+        def bounded(name, limit):
+            info = z.getinfo(name)
+            require(not info.is_dir() and not (info.flag_bits & 1)
+                    and stat.S_IFMT(info.external_attr >> 16) in (0, stat.S_IFREG)
+                    and info.file_size <= limit, 'STAGE_ZERO_ENTRY_BOUNDARY')
+            with z.open(info) as handle:
+                data = handle.read(limit + 1)
+            require(len(data) == info.file_size and len(data) <= limit, 'STAGE_ZERO_ENTRY_BOUNDARY')
+            return data
+        name = 'scripts/verify-session-handoff.py'
+        helper = bounded(name, 65536)
+        lock = strict_json(bounded('source-lock.json', 65536))
+        require(lock.get('head') == head, 'STAGE_ZERO_HEAD_MISMATCH')
+        def pin(data, row, expected_path):
+            require(row.get('path') == expected_path and row.get('sha256') == hashlib.sha256(data).hexdigest()
+                    and row.get('sha') == hashlib.sha1(f'blob {len(data)}\0'.encode() + data).hexdigest(),
+                    'STAGE_ZERO_COMPONENT_MISMATCH')
+        pin(helper, lock.get('handoff_verifier') or {}, name)
+        if len(infos) == 30:
+            cname = 'scripts/session-host-carrier.py'
+            carrier = bounded(cname, 65536)
+            host = lock.get('handoff_host') or {}
+            rows = [x for x in host.get('components', []) if x.get('path') == cname]
+            require(host.get('profile') == 'FIELD3_HOST_EXTENSION/1' and len(rows) == 1,
+                    'FIELD_EXTENSION_REQUIRED')
+            pin(carrier, rows[0], cname)
+            require(hashlib.sha256(carrier).hexdigest() == _CARRIER_SHA256, 'FIELD_CARRIER_MISMATCH')
+    sibling = pathlib.Path(sibling)
+    require(sibling.is_file() and not sibling.is_symlink() and sibling.stat().st_size == len(helper)
+            and sibling.read_bytes() == helper, 'TRUSTED_STAGE_ZERO_MISMATCH')
+    with tempfile.TemporaryDirectory(prefix='ikant-authenticated-stage0-') as tmp:
+        work = pathlib.Path(tmp)
+        snapshot = work / 'archive.zip'
+        verifier = work / 'verify.py'
+        snapshot.write_bytes(raw)
+        verifier.write_bytes(helper)
+        result = subprocess.run([sys.executable, '-I', str(verifier), str(snapshot), head,
+                                 expected_sha, str(source)], capture_output=True, check=True, timeout=60)
+    return strict_json(result.stdout)
+
+
 if __name__ == '__main__':
     import argparse
     import sys
@@ -747,17 +835,12 @@ if __name__ == '__main__':
     lock_path = None
     field_extension = None
     if args.archive is not None:
-        # Execute the existing trusted sibling verifier from the authenticated
-        # checkout containing THIS helper, never any verifier in the uploaded ZIP.
-        require(isinstance(args.expected_archive_sha256, str) and SHA.fullmatch(args.expected_archive_sha256),
-                'INDEPENDENT_ARCHIVE_DIGEST_REQUIRED')
+        # Caller already authenticated the archive and launcher before executing
+        # this program. Re-check the independent digest and bind verifier bytes.
         verifier = pathlib.Path(__file__).resolve().with_name('verify-session-handoff.py')
-        require(verifier.is_file() and not verifier.is_symlink(), 'TRUSTED_STAGE_ZERO_REQUIRED')
         source = directory.with_name(directory.name + '-source')
-        result = subprocess.run([sys.executable, '-I', str(verifier), args.archive, args.head,
-                                 args.expected_archive_sha256, str(source)],
-                                capture_output=True, check=True, timeout=60)
-        verified = strict_json(result.stdout)
+        verified = authenticated_stage_zero(args.archive, args.expected_archive_sha256,
+                                            args.head, source, verifier)
         require(verified.get('schema') == 'ikant-session-handoff-verifier/1'
                 and verified.get('head') == args.head and verified.get('files') in (27,30)
                 and verified.get('archive_sha256') == args.expected_archive_sha256,

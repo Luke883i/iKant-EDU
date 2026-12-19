@@ -230,6 +230,11 @@ await runHostLanguageLines(process.stdin,process.stdout,{{sourceReceipt:receipt,
         c=self.start('active');_,d=self.issue(c);self.assertEqual(d['status'],'CREATED_SCOPED');self.assertTrue(c.artifact_eligibility(d)['eligible'])
         path=pathlib.Path(d['artifact']['path']);saved=path.read_bytes();path.write_bytes(saved+b'X');self.assertFalse(c.artifact_eligibility(d)['eligible']);path.write_bytes(saved)
         self.assertTrue(c.artifact_eligibility(d)['eligible']);c.diary('revoke');self.assertEqual(self.event(c)['event'],'diary_revoked');self.assertFalse(c.artifact_eligibility(d)['eligible'])
+        # Isolate the independent consent guard from the new R2 invalidation.
+        self.assertIsNone(c.last_diary)
+        with c.mu, patch.object(c, 'last_diary', json.dumps(d, sort_keys=True, ensure_ascii=True)):
+            self.assertEqual(c.artifact_eligibility(d), {'eligible':False, 'reason':'DIARY_NOT_ACTIVE'})
+        self.assertIsNone(c.last_diary)
         _,d2=self.issue(c,2);self.assertEqual(d2['status'],'DOCUMENT_NOT_CREATED');self.assertEqual(d2['reason'],'DIARY_REVOKED');self.assertTrue(path.is_file())
     def test_artifact_observation_and_pending_revocation(self):
         c=self.start('active');_,d=self.issue(c)
