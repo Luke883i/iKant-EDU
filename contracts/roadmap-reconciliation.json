@@ -1115,12 +1115,12 @@
       {
         "path": "contracts/documentation-reader-dod.json",
         "before": "100644 blob 971ec5201621fb5ca51cb14d6d1599569c9b059b",
-        "after": "100644 blob 1b9ed28e8026d0dc388978caf8347087b8997a0d"
+        "after": "100644 blob e7ca8036f420110e0afbf7ab6500e8622e6351dd"
       },
       {
         "path": "contracts/repository-simplification-decisions.json",
         "before": "100644 blob e1394f97dd9715b96ca3ea8d98a1e4e8f27d46ff",
-        "after": "100644 blob d3fbf53717627a82d451c36afcdc6bc4307f23de"
+        "after": "100644 blob 1a63740db3e258052efb3e8c58e881a5fcc11133"
       },
       {
         "path": "docs/DOCUMENTATION_REGISTER.md",
@@ -1145,7 +1145,7 @@
       {
         "path": "project/PROMPT.md",
         "before": "100644 blob e3863a341849b07db2bf89cf05f02dbdc538c628",
-        "after": "100644 blob 4aa20d517a37dd4b21b20ee768a24273ab22d34f"
+        "after": "100644 blob a65d4f65bf4ebf9a004d897d182560e43f648219"
       },
       {
         "path": "scripts/oneshell-field-projection.py",
@@ -1173,7 +1173,7 @@
     "decision": "REPLAN",
     "intent": "Repair exact PR166 native consumer regressions while preserving all R2 findings, reticular DoD and unchanged cognitive Core.",
     "before_assessment": "BASE green; exact R2 original candidate fb4c409b50d4576e01b28d2e9aca0f990740e447 had eight failed workflow runs. DOC R01, anatomy source perimeter, and inherited prompt physical baseline failed.",
-    "after_assessment": "Source repairs for original and revealed CI counterexamples: exact 554-path predecessor anatomy, archive classification, all reader bindings and duplicated compression pin, 7997-byte prompt restores exact guards and direct answer clause. Four formerly red shared-oracle workflows passed on intermediate; corrected exact native rerun required. Preserve exact OS/2 Display ESITO source anchor before execution. Exact temporary diagnostic path removed by 8368b78c; clean predecessor tree restored. Restore explicit consent-only-with-operator-grant anchor within 7999-byte prompt, preserve R2 and refresh exact reader, source and trace pins. Complete native preflight and final voting CI still required.",
+    "after_assessment": "Source repairs for original and revealed CI counterexamples: exact 554-path predecessor anatomy, archive classification, all reader bindings and duplicated compression pin, 7997-byte prompt restores exact guards and direct answer clause. Four formerly red shared-oracle workflows passed on intermediate; corrected exact native rerun required. Preserve exact OS/2 Display ESITO source anchor before execution. Exact temporary diagnostic path removed by 8368b78c; clean predecessor tree restored. Restore explicit consent-only-with-operator-grant anchor within the 7999-byte prompt, preserve R2 and refresh exact reader, source and trace pins. Complete native preflight and final voting CI still required. Preserve strict historical byte limit by removing one blank separator before Evidence, no further clause changes.",
     "next_action": "Run authentic native roadmap prepare/verify, census generation and full inherited voting oracles on corrected successor; rerun original failing source suites, presentation/Host/handoff source policies and physical prompt mutants; keep actual client witness open.",
     "rollback": "Reverse exact source slice on a new authorized branch; no live session replay or restart.",
     "external": "BLOCKED_EXTERNAL",
@@ -1247,8 +1247,8 @@
       },
       {
         "hypothesis": "Temporary diagnostic additions preserve the declared exact source and convergence scope, and every compressed prompt guard survives.",
-        "counterexample": "48df8fb native diagnostics showed CRI_COMPLETION_SUCCESSOR_SCOPE (14 actual versus 13 declared paths) and missing consent anchor in progressive-bootstrap.test.mjs. Exact removal and 7999-byte source repair proposed; no weakened oracle.",
-        "oracle": "scripts/recurrent-integral-completion.mjs; scripts/roadmap-alignment.mjs; test/progressive-bootstrap.test.mjs",
+        "counterexample": "48df8fb native diagnostics showed CRI_COMPLETION_SUCCESSOR_SCOPE (14 actual versus 13 declared paths) and missing consent anchor in progressive-bootstrap.test.mjs. A first lab variant shortened a protected Host routing anchor; reject it. Exact removal and one-clause 7999-byte source repair plus one redundant blank separator removal preserve all 16 progressive and 11 routing anchors in the static check; no weakened oracle. The 8000-byte intermediate was rejected because inherited consumers require strictly less than 8000.",
+        "oracle": "scripts/recurrent-integral-completion.mjs; scripts/roadmap-alignment.mjs; test/progressive-bootstrap.test.mjs; test/handoff-link-live-contract.test.mjs",
         "status": "REFUTED"
       }
     ],
@@ -1274,7 +1274,7 @@
             "project/PROMPT.md"
           ],
           "reason": "Coupled setup/source consumer impact retained; actual target and independent acceptance remain open.",
-          "consumer_evidence": "PR166 exact-HEAD native failures: unregistered archive, stale anatomy path inventory, and compressed prompt anchors; repairs preserve original tests, refreshed source bindings and authentic snapshot, final native rerun required. Follow-up native preflight revealed duplicate README pin and ontological exact-anchor drift; source repaired, native rerun required. Preventive OS/2 source-anchor inspection and restoration; full native result not yet attested. Temporary diagnostic path removed; exact consent anchor restored; final native requalification required.",
+          "consumer_evidence": "PR166 exact-HEAD native failures: unregistered archive, stale anatomy path inventory, and compressed prompt anchors; repairs preserve original tests, refreshed source bindings and authentic snapshot, final native rerun required. Follow-up native preflight revealed duplicate README pin and ontological exact-anchor drift; source repaired, native rerun required. Preventive OS/2 source-anchor inspection and restoration; full native result not yet attested. Temporary diagnostic path removed; exact consent anchor restored without altering Host routing anchor; final native requalification required.",
           "oracles": [
             "test/oneshell-reconvergence-test.py",
             "test/oneshell-reconvergence-browser-test.py",
@@ -1298,7 +1298,7 @@
             "project/PROMPT.md"
           ],
           "reason": "R2 source owner plus CI regression repair reconciled; exact source binding, no installed/delivered claim.",
-          "consumer_evidence": "PR166 exact-HEAD native failures: unregistered archive, stale anatomy path inventory, and compressed prompt anchors; repairs preserve original tests, refreshed source bindings and authentic snapshot, final native rerun required. Follow-up native preflight revealed duplicate README pin and ontological exact-anchor drift; source repaired, native rerun required. Preventive OS/2 source-anchor inspection and restoration; full native result not yet attested. Temporary diagnostic path removed; exact consent anchor restored; final native requalification required.",
+          "consumer_evidence": "PR166 exact-HEAD native failures: unregistered archive, stale anatomy path inventory, and compressed prompt anchors; repairs preserve original tests, refreshed source bindings and authentic snapshot, final native rerun required. Follow-up native preflight revealed duplicate README pin and ontological exact-anchor drift; source repaired, native rerun required. Preventive OS/2 source-anchor inspection and restoration; full native result not yet attested. Temporary diagnostic path removed; exact consent anchor restored without altering Host routing anchor; final native requalification required.",
           "oracles": [
             "test/oneshell-reconvergence-test.py",
             "test/oneshell-reconvergence-browser-test.py",
@@ -1319,7 +1319,7 @@
             "project/PROMPT.md"
           ],
           "reason": "R2 source owner plus CI regression repair reconciled; exact source binding, no installed/delivered claim.",
-          "consumer_evidence": "PR166 exact-HEAD native failures: unregistered archive, stale anatomy path inventory, and compressed prompt anchors; repairs preserve original tests, refreshed source bindings and authentic snapshot, final native rerun required. Follow-up native preflight revealed duplicate README pin and ontological exact-anchor drift; source repaired, native rerun required. Preventive OS/2 source-anchor inspection and restoration; full native result not yet attested. Temporary diagnostic path removed; exact consent anchor restored; final native requalification required.",
+          "consumer_evidence": "PR166 exact-HEAD native failures: unregistered archive, stale anatomy path inventory, and compressed prompt anchors; repairs preserve original tests, refreshed source bindings and authentic snapshot, final native rerun required. Follow-up native preflight revealed duplicate README pin and ontological exact-anchor drift; source repaired, native rerun required. Preventive OS/2 source-anchor inspection and restoration; full native result not yet attested. Temporary diagnostic path removed; exact consent anchor restored without altering Host routing anchor; final native requalification required.",
           "oracles": [
             "test/oneshell-reconvergence-test.py",
             "test/oneshell-reconvergence-browser-test.py",
@@ -1340,7 +1340,7 @@
             "project/PROMPT.md"
           ],
           "reason": "R2 source owner plus CI regression repair reconciled; exact source binding, no installed/delivered claim.",
-          "consumer_evidence": "PR166 exact-HEAD native failures: unregistered archive, stale anatomy path inventory, and compressed prompt anchors; repairs preserve original tests, refreshed source bindings and authentic snapshot, final native rerun required. Follow-up native preflight revealed duplicate README pin and ontological exact-anchor drift; source repaired, native rerun required. Preventive OS/2 source-anchor inspection and restoration; full native result not yet attested. Temporary diagnostic path removed; exact consent anchor restored; final native requalification required.",
+          "consumer_evidence": "PR166 exact-HEAD native failures: unregistered archive, stale anatomy path inventory, and compressed prompt anchors; repairs preserve original tests, refreshed source bindings and authentic snapshot, final native rerun required. Follow-up native preflight revealed duplicate README pin and ontological exact-anchor drift; source repaired, native rerun required. Preventive OS/2 source-anchor inspection and restoration; full native result not yet attested. Temporary diagnostic path removed; exact consent anchor restored without altering Host routing anchor; final native requalification required.",
           "oracles": [
             "test/oneshell-reconvergence-test.py",
             "test/oneshell-reconvergence-browser-test.py",
@@ -1361,7 +1361,7 @@
             "project/PROMPT.md"
           ],
           "reason": "R2 source owner plus CI regression repair reconciled; exact source binding, no installed/delivered claim.",
-          "consumer_evidence": "PR166 exact-HEAD native failures: unregistered archive, stale anatomy path inventory, and compressed prompt anchors; repairs preserve original tests, refreshed source bindings and authentic snapshot, final native rerun required. Follow-up native preflight revealed duplicate README pin and ontological exact-anchor drift; source repaired, native rerun required. Preventive OS/2 source-anchor inspection and restoration; full native result not yet attested. Temporary diagnostic path removed; exact consent anchor restored; final native requalification required.",
+          "consumer_evidence": "PR166 exact-HEAD native failures: unregistered archive, stale anatomy path inventory, and compressed prompt anchors; repairs preserve original tests, refreshed source bindings and authentic snapshot, final native rerun required. Follow-up native preflight revealed duplicate README pin and ontological exact-anchor drift; source repaired, native rerun required. Preventive OS/2 source-anchor inspection and restoration; full native result not yet attested. Temporary diagnostic path removed; exact consent anchor restored without altering Host routing anchor; final native requalification required.",
           "oracles": [
             "test/oneshell-reconvergence-test.py",
             "test/oneshell-reconvergence-browser-test.py",
@@ -1382,7 +1382,7 @@
             "project/PROMPT.md"
           ],
           "reason": "Coupled setup/source consumer impact retained; actual target and independent acceptance remain open.",
-          "consumer_evidence": "PR166 exact-HEAD native failures: unregistered archive, stale anatomy path inventory, and compressed prompt anchors; repairs preserve original tests, refreshed source bindings and authentic snapshot, final native rerun required. Follow-up native preflight revealed duplicate README pin and ontological exact-anchor drift; source repaired, native rerun required. Preventive OS/2 source-anchor inspection and restoration; full native result not yet attested. Temporary diagnostic path removed; exact consent anchor restored; final native requalification required.",
+          "consumer_evidence": "PR166 exact-HEAD native failures: unregistered archive, stale anatomy path inventory, and compressed prompt anchors; repairs preserve original tests, refreshed source bindings and authentic snapshot, final native rerun required. Follow-up native preflight revealed duplicate README pin and ontological exact-anchor drift; source repaired, native rerun required. Preventive OS/2 source-anchor inspection and restoration; full native result not yet attested. Temporary diagnostic path removed; exact consent anchor restored without altering Host routing anchor; final native requalification required.",
           "oracles": [
             "test/oneshell-reconvergence-test.py",
             "test/oneshell-reconvergence-browser-test.py",

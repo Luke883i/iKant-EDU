@@ -16,7 +16,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 'a72f7089f8ea5d4a3beb30d6849111c7821831f2'
+          ref: 'd25cbf5582bdd3c93ab3306d5647409093ba9372'
           fetch-depth: 0
           persist-credentials: false
       - uses: actions/setup-node@v4
@@ -27,8 +27,8 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          test "$(git rev-parse HEAD)" = "a72f7089f8ea5d4a3beb30d6849111c7821831f2"
-          test "$(git rev-parse HEAD^{tree})" = "31c0c597d6e115d45c246d00bdf4f9fe58c5ac0b"
+          test "$(git rev-parse HEAD)" = "d25cbf5582bdd3c93ab3306d5647409093ba9372"
+          test "$(git rev-parse HEAD^{tree})" = "cf2d52c61af8974112054e026f1d6c0e69bbc549"
           test -z "$(git status --porcelain)"
           mkdir -p "$RUNNER_TEMP/r2-repair"
           export R2_OUT="$RUNNER_TEMP/r2-repair"
@@ -47,7 +47,7 @@ jobs:
       - name: Upload source-bound native governance evidence
         uses: actions/upload-artifact@v4
         with:
-          name: r2-repair-native-governance-a72f7089f8ea5d4a3beb30d6849111c7821831f2
+          name: r2-repair-native-governance-d25cbf5582bdd3c93ab3306d5647409093ba9372
           path: ${{ runner.temp }}/r2-repair/**
           if-no-files-found: error
           retention-days: 7
@@ -59,7 +59,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 'a72f7089f8ea5d4a3beb30d6849111c7821831f2'
+          ref: 'd25cbf5582bdd3c93ab3306d5647409093ba9372'
           fetch-depth: 0
           persist-credentials: false
       - uses: actions/setup-node@v4
