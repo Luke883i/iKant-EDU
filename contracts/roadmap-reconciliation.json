@@ -1,14 +1,14 @@
 {
   "schema": "ikant-roadmap-reconciliation/1",
-  "base_head": "88a311981278f84eda1e20fadf0d897a6e79531b",
+  "base_head": "187c20d4b17fac6bd67ac68d825bc431ebd54702",
   "benchmark_blob": "24378f0428fefe3dcdbe4caa546c7f11b8b4cc54",
   "candidate_blob": "24378f0428fefe3dcdbe4caa546c7f11b8b4cc54",
   "source_status": "SESSION_PROPOSAL_REPORTED",
-  "origin": "Authorized R2 development proposal, original and follow-up PR166 native counterexamples and bounded corrective source trace; original structured session proposal retained.",
+  "origin": "Authorized Host R3 cumulative proposal; exact GitHub base and blob readback; authentic local checkout unavailable.",
   "authority": "PROPOSAL_ONLY_NO_APPROVAL",
   "relay": "REQUIRED_NOT_ATTESTED",
-  "selected": "ENGINEERING / E2:H2-H6 / OneShell E2E R2",
-  "next_action": "Re-run all original prompt/source oracles, exact native operational cognitive qualification and complete voting CI; diagnose any remaining failure without weakening oracles, retain native/external gates.",
+  "selected": "E2:H2-H6",
+  "next_action": "Run authentic successor native CI, reconcile census receipt and any counterexamples, retain external witness gates.",
   "session": {
     "global": [
       {
@@ -175,6 +175,226 @@
         "owner": "Host and relevant source/target evidence owner; see archived R2 register",
         "oracle": "archive/research/oneshell-reconvergence-r2.md",
         "rollback": "Reverse exact source slice on a new authorized branch; no live session replay or restart."
+      },
+      {
+        "id": "R3.D01",
+        "title": "BASE and exact CI",
+        "scope": "SOURCE",
+        "status": "PASS_SCOPED_LAB",
+        "positive": "Observed exact main and four successful historical workflows",
+        "negative": "Wrong or stale HEAD blocks promotion",
+        "owner": "Existing source, Host or independent evidence owner only",
+        "oracle": "GitHub exact main CI",
+        "rollback": "Reverse exact source slice on a new authorized branch; no live session replay or restart."
+      },
+      {
+        "id": "R3.D02",
+        "title": "Cumulative R2 evidence",
+        "scope": "SOURCE",
+        "status": "PASS_SCOPED_LAB",
+        "positive": "Verified bundle manifest and cumulative patch preimages",
+        "negative": "Wrong manifest entry or patch preimage blocks",
+        "owner": "Existing source, Host or independent evidence owner only",
+        "oracle": "archive/research/oneshell-reconvergence-r2.md",
+        "rollback": "Reverse exact source slice on a new authorized branch; no live session replay or restart."
+      },
+      {
+        "id": "R3.D03",
+        "title": "Preserve Core and session",
+        "scope": "SOURCE+TARGET_RUNTIME",
+        "status": "PASS_SCOPED_LAB",
+        "positive": "Unchanged src tree and no live-session operation",
+        "negative": "Any Core change or session operation violates scope",
+        "owner": "Existing source, Host or independent evidence owner only",
+        "oracle": "Git tree comparison",
+        "rollback": "Reverse exact source slice on a new authorized branch; no live session replay or restart."
+      },
+      {
+        "id": "R3.D04",
+        "title": "H2 diary disposition",
+        "scope": "TARGET_RUNTIME",
+        "status": "PASS_SCOPED_LAB",
+        "positive": "Observed status and reason including denied enable",
+        "negative": "Missing/contradictory status or reason rejects",
+        "owner": "Existing source, Host or independent evidence owner only",
+        "oracle": "test/oneshell-field3-test.py",
+        "rollback": "Reverse exact source slice on a new authorized branch; no live session replay or restart."
+      },
+      {
+        "id": "R3.D05",
+        "title": "Single artifact eligibility",
+        "scope": "TARGET_RUNTIME",
+        "status": "PASS_SCOPED_LAB",
+        "positive": "Both paths use settlement-aware exact eligibility",
+        "negative": "Stale ID, journal mismatch, delivery gap or changed bytes deny",
+        "owner": "Existing source, Host or independent evidence owner only",
+        "oracle": "test/oneshell-reconvergence-test.py",
+        "rollback": "Reverse exact source slice on a new authorized branch; no live session replay or restart."
+      },
+      {
+        "id": "R3.D06",
+        "title": "Synthetic diary journey",
+        "scope": "TARGET_RUNTIME",
+        "status": "PASS_SCOPED_LAB",
+        "positive": "Synthetic grant, creation, hash, revoke and re-enable",
+        "negative": "No grant or revoked old artifact denies",
+        "owner": "Existing source, Host or independent evidence owner only",
+        "oracle": "test/oneshell-reconvergence-test.py",
+        "rollback": "Reverse exact source slice on a new authorized branch; no live session replay or restart."
+      },
+      {
+        "id": "R3.D07",
+        "title": "Opt-out no creation",
+        "scope": "TARGET_RUNTIME",
+        "status": "PASS_SCOPED_LAB",
+        "positive": "Explicit opt-out creates no artifact",
+        "negative": "Document creation under opt-out fails",
+        "owner": "Existing source, Host or independent evidence owner only",
+        "oracle": "test/oneshell-field3-test.py",
+        "rollback": "Reverse exact source slice on a new authorized branch; no live session replay or restart."
+      },
+      {
+        "id": "R3.D08",
+        "title": "Reference composition",
+        "scope": "TARGET_RUNTIME",
+        "status": "PASS_SCOPED_LAB",
+        "positive": "Six slots, exact A, canonical roles",
+        "negative": "Altered A, wrong slot or wrong asset rejects",
+        "owner": "Existing source, Host or independent evidence owner only",
+        "oracle": "test/oneshell-field-projection-test.py",
+        "rollback": "Reverse exact source slice on a new authorized branch; no live session replay or restart."
+      },
+      {
+        "id": "R3.D09",
+        "title": "Reflow and capture",
+        "scope": "TARGET_RUNTIME",
+        "status": "PASS_SCOPED_LAB",
+        "positive": "54 scenario/width/theme local combinations",
+        "negative": "Hidden, reordered or clipped content fails",
+        "owner": "Existing source, Host or independent evidence owner only",
+        "oracle": "test/oneshell-reconvergence-browser-test.py",
+        "rollback": "Reverse exact source slice on a new authorized branch; no live session replay or restart."
+      },
+      {
+        "id": "R3.D10",
+        "title": "Actual ChatGPT composition",
+        "scope": "EXTERNAL",
+        "status": "BLOCKED_EXTERNAL",
+        "positive": "Independently observed actual emitted composition",
+        "negative": "Local DOM cannot witness native composition",
+        "owner": "Existing source, Host or independent evidence owner only",
+        "oracle": "Independent native client witness",
+        "rollback": "Reverse exact source slice on a new authorized branch; no live session replay or restart."
+      },
+      {
+        "id": "R3.D11",
+        "title": "Native asset visibility",
+        "scope": "EXTERNAL",
+        "status": "BLOCKED_EXTERNAL",
+        "positive": "Canonical assets visible in actual native frame",
+        "negative": "Verified bytes alone cannot witness visibility",
+        "owner": "Existing source, Host or independent evidence owner only",
+        "oracle": "Independent native client witness",
+        "rollback": "Reverse exact source slice on a new authorized branch; no live session replay or restart."
+      },
+      {
+        "id": "R3.D12",
+        "title": "Private real delivery",
+        "scope": "EXTERNAL",
+        "status": "BLOCKED_EXTERNAL",
+        "positive": "Authorized actual private delivery observed",
+        "negative": "No grant or unobserved delivery cannot pass",
+        "owner": "Existing source, Host or independent evidence owner only",
+        "oracle": "Independent authorized delivery witness",
+        "rollback": "Reverse exact source slice on a new authorized branch; no live session replay or restart."
+      },
+      {
+        "id": "R3.D13",
+        "title": "Project and accessibility",
+        "scope": "EXTERNAL",
+        "status": "BLOCKED_EXTERNAL",
+        "positive": "Installed Project and actual accessible client witnessed",
+        "negative": "Source prompt or local browser alone cannot pass",
+        "owner": "Existing source, Host or independent evidence owner only",
+        "oracle": "Independent Project/reader witness",
+        "rollback": "Reverse exact source slice on a new authorized branch; no live session replay or restart."
+      },
+      {
+        "id": "R3.D14",
+        "title": "Successor Git CI",
+        "scope": "SOURCE+TARGET_RUNTIME",
+        "status": "NOT_RUN",
+        "positive": "Exact successor native CI and physical campaigns",
+        "negative": "Any survivor or failing CI blocks acceptance",
+        "owner": "Existing source, Host or independent evidence owner only",
+        "oracle": "Existing voting CI",
+        "rollback": "Reverse exact source slice on a new authorized branch; no live session replay or restart."
+      },
+      {
+        "id": "R3.D15",
+        "title": "Roadmap and independent review",
+        "scope": "SOURCE+EXTERNAL",
+        "status": "NOT_RUN",
+        "positive": "Exact roadmap packet and independent review",
+        "negative": "Unknown gap or absent independent review blocks promotion",
+        "owner": "Existing source, Host or independent evidence owner only",
+        "oracle": "scripts/roadmap-alignment.mjs; K1.REVIEW",
+        "rollback": "Reverse exact source slice on a new authorized branch; no live session replay or restart."
+      },
+      {
+        "id": "R3.D16",
+        "title": "Exact consent intents",
+        "scope": "SOURCE+TARGET_RUNTIME",
+        "status": "PASS_SCOPED_LAB",
+        "positive": "Complete action record binds intent, label, kind and effect",
+        "negative": "Contradictory label or extra action field rejects",
+        "owner": "Existing source, Host or independent evidence owner only",
+        "oracle": "test/oneshell-field-projection-test.py",
+        "rollback": "Reverse exact source slice on a new authorized branch; no live session replay or restart."
+      },
+      {
+        "id": "R3.D17",
+        "title": "Pinned asset records",
+        "scope": "SOURCE+TARGET_RUNTIME",
+        "status": "PASS_SCOPED_LAB",
+        "positive": "Canonical asset record revalidated before composition",
+        "negative": "Substitution of digest, blob, URI or role rejects",
+        "owner": "Existing source, Host or independent evidence owner only",
+        "oracle": "test/oneshell-field-projection-test.py",
+        "rollback": "Reverse exact source slice on a new authorized branch; no live session replay or restart."
+      },
+      {
+        "id": "R3.D18",
+        "title": "Typed journal",
+        "scope": "SOURCE+TARGET_RUNTIME",
+        "status": "PASS_SCOPED_LAB",
+        "positive": "Typed JSON equality and correlated settled journal",
+        "negative": "Boolean/int and float/int substitutions reject",
+        "owner": "Existing source, Host or independent evidence owner only",
+        "oracle": "test/session-host-carrier-test.py",
+        "rollback": "Reverse exact source slice on a new authorized branch; no live session replay or restart."
+      },
+      {
+        "id": "R3.D19",
+        "title": "34px and affordance",
+        "scope": "TARGET_RUNTIME",
+        "status": "PASS_SCOPED_LAB",
+        "positive": "R0/R2 34 CSS px, Host 28; focus and controls",
+        "negative": "Physical 28px mutation must be detected",
+        "owner": "Existing source, Host or independent evidence owner only",
+        "oracle": "test/oneshell-reconvergence-browser-test.py",
+        "rollback": "Reverse exact source slice on a new authorized branch; no live session replay or restart."
+      },
+      {
+        "id": "R3.D20",
+        "title": "Minimum reticulum and rollback",
+        "scope": "SOURCE+TARGET_RUNTIME",
+        "status": "PASS_SCOPED_LAB",
+        "positive": "Three-mechanism minimum in declared finite model; restore exact fixture",
+        "negative": "Remove essential mechanism or alter restored bytes fails",
+        "owner": "Existing source, Host or independent evidence owner only",
+        "oracle": "archive/research/oneshell-reconvergence-r2.md",
+        "rollback": "Reverse exact source slice on a new authorized branch; no live session replay or restart."
       }
     ],
     "reticulum": [
@@ -288,17 +508,73 @@
         "covers": "F01-F12",
         "oracle": "test/oneshell-reconvergence-test.py",
         "rollback": "Reverse exact source slice on a new authorized branch; no live session replay or restart."
+      },
+      {
+        "id": "R3.M1",
+        "title": "Exact disposition and intent",
+        "needs": [],
+        "covers": "D06,D16,D17",
+        "oracle": "test/oneshell-field-projection-test.py",
+        "owner": "Existing owner; no added authority",
+        "scope": "DEVELOPMENT_CANDIDATE_NOT_ACCEPTANCE",
+        "status": "PASS_SCOPED_LAB",
+        "positive": "Observe exact scoped positive and restored controls for Exact disposition and intent",
+        "negative": "Any missing dependency, survivor or unwitnessed external effect blocks promotion.",
+        "rollback": "Reverse exact source slice on a new authorized branch; no live session replay or restart."
+      },
+      {
+        "id": "R3.M2",
+        "title": "Typed settled journal and eligibility",
+        "needs": [],
+        "covers": "D07,D15,D19",
+        "oracle": "test/session-host-carrier-test.py",
+        "owner": "Existing owner; no added authority",
+        "scope": "DEVELOPMENT_CANDIDATE_NOT_ACCEPTANCE",
+        "status": "PASS_SCOPED_LAB",
+        "positive": "Observe exact scoped positive and restored controls for Typed settled journal and eligibility",
+        "negative": "Any missing dependency, survivor or unwitnessed external effect blocks promotion.",
+        "rollback": "Reverse exact source slice on a new authorized branch; no live session replay or restart."
+      },
+      {
+        "id": "R3.M3",
+        "title": "Canonical asset binding and sizing",
+        "needs": [],
+        "covers": "D18,SIZE34",
+        "oracle": "test/oneshell-reconvergence-browser-test.py",
+        "owner": "Existing owner; no added authority",
+        "scope": "DEVELOPMENT_CANDIDATE_NOT_ACCEPTANCE",
+        "status": "PASS_SCOPED_LAB",
+        "positive": "Observe exact scoped positive and restored controls for Canonical asset binding and sizing",
+        "negative": "Any missing dependency, survivor or unwitnessed external effect blocks promotion.",
+        "rollback": "Reverse exact source slice on a new authorized branch; no live session replay or restart."
+      },
+      {
+        "id": "R3.E",
+        "title": "Independent delivery and acceptance",
+        "needs": [
+          "R3.M1",
+          "R3.M2",
+          "R3.M3"
+        ],
+        "covers": "D01-D05,D08-D14",
+        "oracle": "Independent client, operator, reviewer",
+        "owner": "Existing owner; no added authority",
+        "scope": "DEVELOPMENT_CANDIDATE_NOT_ACCEPTANCE",
+        "status": "BLOCKED_EXTERNAL",
+        "positive": "Observe exact scoped positive and restored controls for Independent delivery and acceptance",
+        "negative": "Any missing dependency, survivor or unwitnessed external effect blocks promotion.",
+        "rollback": "Reverse exact source slice on a new authorized branch; no live session replay or restart."
       }
     ],
     "local": [
       {
         "id": "ENGINEERING",
-        "title": "OneShell E2E R2 exact-source reconvergence",
+        "title": "OneShell E2E R3 exact-source reconvergence",
         "status": "OPEN",
         "needs": [],
         "scope": "E2:H2-H6 with E3/E5/E6 transverse",
         "owner": "Existing Host and software owners",
-        "positive": "Verified exact R2 bytes, native inherited CI and all original AND gates.",
+        "positive": "Exact R3 blobs, inherited native CI, cumulative laboratory controls and independent AND gates.",
         "negative": "No new route, runtime writer, native acceptance or merge inferred from local results.",
         "oracle": "archive/research/oneshell-reconvergence-r2.md",
         "rollback": "Reverse exact source slice on a new authorized branch; no live session replay or restart."
@@ -414,6 +690,86 @@
         "fields": []
       },
       {
+        "id": "SESSION_ONLY:GLOBAL:R3.D01",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:GLOBAL:R3.D02",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:GLOBAL:R3.D03",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:GLOBAL:R3.D04",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:GLOBAL:R3.D05",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:GLOBAL:R3.D06",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:GLOBAL:R3.D07",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:GLOBAL:R3.D08",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:GLOBAL:R3.D09",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:GLOBAL:R3.D10",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:GLOBAL:R3.D11",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:GLOBAL:R3.D12",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:GLOBAL:R3.D13",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:GLOBAL:R3.D14",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:GLOBAL:R3.D15",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:GLOBAL:R3.D16",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:GLOBAL:R3.D17",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:GLOBAL:R3.D18",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:GLOBAL:R3.D19",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:GLOBAL:R3.D20",
+        "fields": []
+      },
+      {
         "id": "REPO_ONLY:RETICULUM:AUDIT4",
         "fields": []
       },
@@ -467,6 +823,22 @@
       },
       {
         "id": "SESSION_ONLY:RETICULUM:R2.N7",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:RETICULUM:R3.E",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:RETICULUM:R3.M1",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:RETICULUM:R3.M2",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:RETICULUM:R3.M3",
         "fields": []
       },
       {
@@ -602,6 +974,86 @@
         "fields": []
       },
       {
+        "id": "SESSION_ONLY:GLOBAL:R3.D01",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:GLOBAL:R3.D02",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:GLOBAL:R3.D03",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:GLOBAL:R3.D04",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:GLOBAL:R3.D05",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:GLOBAL:R3.D06",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:GLOBAL:R3.D07",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:GLOBAL:R3.D08",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:GLOBAL:R3.D09",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:GLOBAL:R3.D10",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:GLOBAL:R3.D11",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:GLOBAL:R3.D12",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:GLOBAL:R3.D13",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:GLOBAL:R3.D14",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:GLOBAL:R3.D15",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:GLOBAL:R3.D16",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:GLOBAL:R3.D17",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:GLOBAL:R3.D18",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:GLOBAL:R3.D19",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:GLOBAL:R3.D20",
+        "fields": []
+      },
+      {
         "id": "REPO_ONLY:RETICULUM:AUDIT4",
         "fields": []
       },
@@ -655,6 +1107,22 @@
       },
       {
         "id": "SESSION_ONLY:RETICULUM:R2.N7",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:RETICULUM:R3.E",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:RETICULUM:R3.M1",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:RETICULUM:R3.M2",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:RETICULUM:R3.M3",
         "fields": []
       },
       {
@@ -906,6 +1374,126 @@
       "evidence": "Exact BASE/candidate canonical blob and archive/research/oneshell-reconvergence-r2.md; native CLI and independent review pending."
     },
     {
+      "id": "SESSION_ONLY:GLOBAL:R3.D01",
+      "action": "KEEP_GAP",
+      "reason": "R3 bounded development proposal remains distinct from the canonical benchmark; no unsupported gate promotion.",
+      "evidence": "Exact candidate blobs and append-only R3 laboratory dossier; successor native verification and independent review required."
+    },
+    {
+      "id": "SESSION_ONLY:GLOBAL:R3.D02",
+      "action": "KEEP_GAP",
+      "reason": "R3 bounded development proposal remains distinct from the canonical benchmark; no unsupported gate promotion.",
+      "evidence": "Exact candidate blobs and append-only R3 laboratory dossier; successor native verification and independent review required."
+    },
+    {
+      "id": "SESSION_ONLY:GLOBAL:R3.D03",
+      "action": "KEEP_GAP",
+      "reason": "R3 bounded development proposal remains distinct from the canonical benchmark; no unsupported gate promotion.",
+      "evidence": "Exact candidate blobs and append-only R3 laboratory dossier; successor native verification and independent review required."
+    },
+    {
+      "id": "SESSION_ONLY:GLOBAL:R3.D04",
+      "action": "KEEP_GAP",
+      "reason": "R3 bounded development proposal remains distinct from the canonical benchmark; no unsupported gate promotion.",
+      "evidence": "Exact candidate blobs and append-only R3 laboratory dossier; successor native verification and independent review required."
+    },
+    {
+      "id": "SESSION_ONLY:GLOBAL:R3.D05",
+      "action": "KEEP_GAP",
+      "reason": "R3 bounded development proposal remains distinct from the canonical benchmark; no unsupported gate promotion.",
+      "evidence": "Exact candidate blobs and append-only R3 laboratory dossier; successor native verification and independent review required."
+    },
+    {
+      "id": "SESSION_ONLY:GLOBAL:R3.D06",
+      "action": "KEEP_GAP",
+      "reason": "R3 bounded development proposal remains distinct from the canonical benchmark; no unsupported gate promotion.",
+      "evidence": "Exact candidate blobs and append-only R3 laboratory dossier; successor native verification and independent review required."
+    },
+    {
+      "id": "SESSION_ONLY:GLOBAL:R3.D07",
+      "action": "KEEP_GAP",
+      "reason": "R3 bounded development proposal remains distinct from the canonical benchmark; no unsupported gate promotion.",
+      "evidence": "Exact candidate blobs and append-only R3 laboratory dossier; successor native verification and independent review required."
+    },
+    {
+      "id": "SESSION_ONLY:GLOBAL:R3.D08",
+      "action": "KEEP_GAP",
+      "reason": "R3 bounded development proposal remains distinct from the canonical benchmark; no unsupported gate promotion.",
+      "evidence": "Exact candidate blobs and append-only R3 laboratory dossier; successor native verification and independent review required."
+    },
+    {
+      "id": "SESSION_ONLY:GLOBAL:R3.D09",
+      "action": "KEEP_GAP",
+      "reason": "R3 bounded development proposal remains distinct from the canonical benchmark; no unsupported gate promotion.",
+      "evidence": "Exact candidate blobs and append-only R3 laboratory dossier; successor native verification and independent review required."
+    },
+    {
+      "id": "SESSION_ONLY:GLOBAL:R3.D10",
+      "action": "KEEP_GAP",
+      "reason": "R3 bounded development proposal remains distinct from the canonical benchmark; no unsupported gate promotion.",
+      "evidence": "Exact candidate blobs and append-only R3 laboratory dossier; successor native verification and independent review required."
+    },
+    {
+      "id": "SESSION_ONLY:GLOBAL:R3.D11",
+      "action": "KEEP_GAP",
+      "reason": "R3 bounded development proposal remains distinct from the canonical benchmark; no unsupported gate promotion.",
+      "evidence": "Exact candidate blobs and append-only R3 laboratory dossier; successor native verification and independent review required."
+    },
+    {
+      "id": "SESSION_ONLY:GLOBAL:R3.D12",
+      "action": "KEEP_GAP",
+      "reason": "R3 bounded development proposal remains distinct from the canonical benchmark; no unsupported gate promotion.",
+      "evidence": "Exact candidate blobs and append-only R3 laboratory dossier; successor native verification and independent review required."
+    },
+    {
+      "id": "SESSION_ONLY:GLOBAL:R3.D13",
+      "action": "KEEP_GAP",
+      "reason": "R3 bounded development proposal remains distinct from the canonical benchmark; no unsupported gate promotion.",
+      "evidence": "Exact candidate blobs and append-only R3 laboratory dossier; successor native verification and independent review required."
+    },
+    {
+      "id": "SESSION_ONLY:GLOBAL:R3.D14",
+      "action": "KEEP_GAP",
+      "reason": "R3 bounded development proposal remains distinct from the canonical benchmark; no unsupported gate promotion.",
+      "evidence": "Exact candidate blobs and append-only R3 laboratory dossier; successor native verification and independent review required."
+    },
+    {
+      "id": "SESSION_ONLY:GLOBAL:R3.D15",
+      "action": "KEEP_GAP",
+      "reason": "R3 bounded development proposal remains distinct from the canonical benchmark; no unsupported gate promotion.",
+      "evidence": "Exact candidate blobs and append-only R3 laboratory dossier; successor native verification and independent review required."
+    },
+    {
+      "id": "SESSION_ONLY:GLOBAL:R3.D16",
+      "action": "KEEP_GAP",
+      "reason": "R3 bounded development proposal remains distinct from the canonical benchmark; no unsupported gate promotion.",
+      "evidence": "Exact candidate blobs and append-only R3 laboratory dossier; successor native verification and independent review required."
+    },
+    {
+      "id": "SESSION_ONLY:GLOBAL:R3.D17",
+      "action": "KEEP_GAP",
+      "reason": "R3 bounded development proposal remains distinct from the canonical benchmark; no unsupported gate promotion.",
+      "evidence": "Exact candidate blobs and append-only R3 laboratory dossier; successor native verification and independent review required."
+    },
+    {
+      "id": "SESSION_ONLY:GLOBAL:R3.D18",
+      "action": "KEEP_GAP",
+      "reason": "R3 bounded development proposal remains distinct from the canonical benchmark; no unsupported gate promotion.",
+      "evidence": "Exact candidate blobs and append-only R3 laboratory dossier; successor native verification and independent review required."
+    },
+    {
+      "id": "SESSION_ONLY:GLOBAL:R3.D19",
+      "action": "KEEP_GAP",
+      "reason": "R3 bounded development proposal remains distinct from the canonical benchmark; no unsupported gate promotion.",
+      "evidence": "Exact candidate blobs and append-only R3 laboratory dossier; successor native verification and independent review required."
+    },
+    {
+      "id": "SESSION_ONLY:GLOBAL:R3.D20",
+      "action": "KEEP_GAP",
+      "reason": "R3 bounded development proposal remains distinct from the canonical benchmark; no unsupported gate promotion.",
+      "evidence": "Exact candidate blobs and append-only R3 laboratory dossier; successor native verification and independent review required."
+    },
+    {
       "id": "SESSION_ONLY:RETICULUM:R2.N1",
       "action": "KEEP_GAP",
       "reason": "R2 bounded audit obligation retained as a proposal and archived evidence; not a new canonical roadmap stage or automatic closure.",
@@ -946,6 +1534,30 @@
       "action": "KEEP_GAP",
       "reason": "R2 bounded audit obligation retained as a proposal and archived evidence; not a new canonical roadmap stage or automatic closure.",
       "evidence": "Exact BASE/candidate canonical blob and archive/research/oneshell-reconvergence-r2.md; native CLI and independent review pending."
+    },
+    {
+      "id": "SESSION_ONLY:RETICULUM:R3.E",
+      "action": "KEEP_GAP",
+      "reason": "R3 bounded development proposal remains distinct from the canonical benchmark; no unsupported gate promotion.",
+      "evidence": "Exact candidate blobs and append-only R3 laboratory dossier; successor native verification and independent review required."
+    },
+    {
+      "id": "SESSION_ONLY:RETICULUM:R3.M1",
+      "action": "KEEP_GAP",
+      "reason": "R3 bounded development proposal remains distinct from the canonical benchmark; no unsupported gate promotion.",
+      "evidence": "Exact candidate blobs and append-only R3 laboratory dossier; successor native verification and independent review required."
+    },
+    {
+      "id": "SESSION_ONLY:RETICULUM:R3.M2",
+      "action": "KEEP_GAP",
+      "reason": "R3 bounded development proposal remains distinct from the canonical benchmark; no unsupported gate promotion.",
+      "evidence": "Exact candidate blobs and append-only R3 laboratory dossier; successor native verification and independent review required."
+    },
+    {
+      "id": "SESSION_ONLY:RETICULUM:R3.M3",
+      "action": "KEEP_GAP",
+      "reason": "R3 bounded development proposal remains distinct from the canonical benchmark; no unsupported gate promotion.",
+      "evidence": "Exact candidate blobs and append-only R3 laboratory dossier; successor native verification and independent review required."
     }
   ],
   "source_decisions": [],
@@ -1094,185 +1706,124 @@
   },
   "convergence_trace": {
     "schema": "ikant-roadmap-convergence-trace/2",
-    "base_head": "88a311981278f84eda1e20fadf0d897a6e79531b",
-    "previous_packet": "da6273dfc29fed5459a480aba3bbaa4ddd9c59e8",
+    "base_head": "187c20d4b17fac6bd67ac68d825bc431ebd54702",
+    "previous_packet": "6a83941bdfa7c0620298b10338675b34fdb7bddb",
     "changes": [
       {
-        "path": ".github/workflows/session-handoff.yml",
-        "before": "100644 blob fb0654414fedddb173d96768c09c6d1a47aeab87",
-        "after": "100644 blob 2757122d13784d9c6c08c9494e3dbedfe7b4fc3f"
-      },
-      {
-        "path": "README.md",
-        "before": "100644 blob b10727f8fda72010b2b419d01e834aa1c935d99b",
-        "after": "100644 blob c5ac6a804127d70678aa9e7ce9b5c02413a4a3fb"
-      },
-      {
         "path": "archive/research/oneshell-reconvergence-r2.md",
-        "before": null,
-        "after": "100644 blob a7e0d1e761d7e8b54cdd6c6f11265f177b714278"
+        "before": "100644 blob a7e0d1e761d7e8b54cdd6c6f11265f177b714278",
+        "after": "100644 blob adcd308c62ded164336d36a2d4998416065cf866"
       },
       {
         "path": "contracts/documentation-reader-dod.json",
-        "before": "100644 blob 971ec5201621fb5ca51cb14d6d1599569c9b059b",
-        "after": "100644 blob 46ba8ec123c99da0ddea7d43c3737b3b564fb593"
+        "before": "100644 blob 46ba8ec123c99da0ddea7d43c3737b3b564fb593",
+        "after": "100644 blob e7a98096ccebd31f8924890dac759646842305cf"
       },
       {
         "path": "contracts/repository-simplification-decisions.json",
-        "before": "100644 blob e1394f97dd9715b96ca3ea8d98a1e4e8f27d46ff",
-        "after": "100644 blob 953d190c00b9f31764dd5c23009273f4289b19ab"
-      },
-      {
-        "path": "docs/DOCUMENTATION_REGISTER.md",
-        "before": "100644 blob fbb9877c0d7f168be77a56cfb430e72496452e25",
-        "after": "100644 blob d2c1617b6b191d17964c1b957a59cecc9061a3db"
-      },
-      {
-        "path": "docs/MCP_FIRST_DEVELOPER.md",
-        "before": "100644 blob 32373bb9fdaf19b173cedc5a042d3e9910f3f01c",
-        "after": "100644 blob d34a29b514d38895348f394c00d8a53922568f94"
+        "before": "100644 blob 953d190c00b9f31764dd5c23009273f4289b19ab",
+        "after": "100644 blob 87f054732c203a1f6956d179cd9d54ce3de76589"
       },
       {
         "path": "project/INSTALL_SESSION_CHAT.md",
-        "before": "100644 blob ef79afd6c9e2d8f5f789afd7cb4eb2976269e57f",
-        "after": "100644 blob 3c482d9d9fd36190348134cacab9ceb6cfa1fbf7"
+        "before": "100644 blob 3c482d9d9fd36190348134cacab9ceb6cfa1fbf7",
+        "after": "100644 blob 147b304c80bf1b12ac32f8e52987a47bf3062fc1"
       },
       {
         "path": "project/ONESHELL_PRESENTATION.md",
-        "before": "100644 blob 50cde018a671a3229a56f15d0ee195021c218d0c",
-        "after": "100644 blob e5e622287d2e4d7a49e3f280dfc1805c73b9c854"
+        "before": "100644 blob e5e622287d2e4d7a49e3f280dfc1805c73b9c854",
+        "after": "100644 blob 5d13c50a3f35ddc14947fd5f3443f11123608e4a"
       },
       {
-        "path": "project/PROMPT.md",
-        "before": "100644 blob e3863a341849b07db2bf89cf05f02dbdc538c628",
-        "after": "100644 blob cfc146189e12dc637ad994da108081b3d251c3df"
+        "path": "scripts/falsify-session-host-carrier.py",
+        "before": "100644 blob 15676abd1d73b35c9cc3d52bc768adf55b65a871",
+        "after": "100644 blob 6a6f820aeda300b507a209875af1f34c06535299"
       },
       {
         "path": "scripts/oneshell-field-projection.py",
-        "before": "100644 blob bfe00c50957b50bcf12e42a227141d433f2e811c",
-        "after": "100644 blob 12f880e3934098e733e828733b7245de242b382e"
+        "before": "100644 blob 12f880e3934098e733e828733b7245de242b382e",
+        "after": "100644 blob 655410a2de487ffc37a2ca24e1451081d62ca4a9"
       },
       {
         "path": "scripts/session-host-carrier.py",
-        "before": "100644 blob 6def5651b8cccbe714fe8a10c1600616c26a8e19",
-        "after": "100644 blob 62c9aa6f25774ff61bac63efbc4264ccf537d7ee"
+        "before": "100644 blob 62c9aa6f25774ff61bac63efbc4264ccf537d7ee",
+        "after": "100644 blob 630b7b2e2a63943f7b1991feaa163446e27b23b9"
+      },
+      {
+        "path": "test/oneshell-field-projection-test.py",
+        "before": "100644 blob 9d47c3575b29fbd4f9f119b42744075c5ba0d729",
+        "after": "100644 blob 513d6a9af0c0e8443ff0b55df7475f706d0c27a3"
+      },
+      {
+        "path": "test/oneshell-field-projection.test.mjs",
+        "before": "100644 blob 46c5d8237829a8a2c5d05163038db6f78df50da7",
+        "after": "100644 blob fe8d7f68697a1b50d822c308e0fdfa2ecabcb208"
+      },
+      {
+        "path": "test/oneshell-field3-test.py",
+        "before": "100644 blob 29d9725570bcaee3663b3af360e28580bea01d3b",
+        "after": "100644 blob 8484cb2f7024785300d4f85ccb7acd89cf5679d8"
+      },
+      {
+        "path": "test/oneshell-presentation-owner.test.mjs",
+        "before": "100644 blob 8704bca5310a532b2a56d95954dfd6a5b12e7b73",
+        "after": "100644 blob 8d05672d1f0c8c4e47ddfe67065b5999946c7a42"
       },
       {
         "path": "test/oneshell-reconvergence-browser-test.py",
-        "before": null,
-        "after": "100644 blob 971f6d0e17ebb1e7ea682046872be0f17718f6c8"
+        "before": "100644 blob 971f6d0e17ebb1e7ea682046872be0f17718f6c8",
+        "after": "100644 blob 66285399233eeac1d9334a3c3ad97fb2126ebf5a"
       },
       {
         "path": "test/oneshell-reconvergence-test.py",
-        "before": null,
-        "after": "100644 blob f03bf61bfbdc8708ac05aee54895afd1b34502db"
+        "before": "100644 blob f03bf61bfbdc8708ac05aee54895afd1b34502db",
+        "after": "100644 blob 981129ad6d7f4ca4c0bd769a7e1c6028e4b08520"
       },
       {
         "path": "test/session-host-carrier-test.py",
-        "before": "100644 blob 377bfef8430defb0db18303dbcf8dffdd25dd429",
-        "after": "100644 blob b2e4930c7d3bd0297dda85ddc9ca98e4701c0c6b"
+        "before": "100644 blob b2e4930c7d3bd0297dda85ddc9ca98e4701c0c6b",
+        "after": "100644 blob 341cd0278b691997e8d0eb01e92da66a348f4226"
+      },
+      {
+        "path": "test/session-host-carrier.test.mjs",
+        "before": "100644 blob ae3bbed8981197f9afabbb7e3fcebf8775ea8f25",
+        "after": "100644 blob 600e3d396a5164ee8f0056f9b56fb5445a6cfa46"
       }
     ],
     "before_next": "ENGINEERING",
     "after_next": "ENGINEERING",
     "decision": "REPLAN",
-    "intent": "Repair exact PR166 native consumer regressions while preserving all R2 findings, reticular DoD and unchanged cognitive Core.",
-    "before_assessment": "BASE green; exact R2 original candidate fb4c409b50d4576e01b28d2e9aca0f990740e447 had eight failed workflow runs. DOC R01, anatomy source perimeter, and inherited prompt physical baseline failed.",
-    "after_assessment": "Source repairs for original and revealed CI counterexamples: exact 554-path predecessor anatomy, archive classification, all reader bindings and duplicated compression pin, 7997-byte prompt restores exact guards and direct answer clause. Four formerly red shared-oracle workflows passed on intermediate; corrected exact native rerun required. Preserve exact OS/2 Display ESITO source anchor before execution. Exact temporary diagnostic path removed by 8368b78c; clean predecessor tree restored. Restore explicit consent-only-with-operator-grant anchor within the 7999-byte prompt, preserve R2 and refresh exact reader, source and trace pins. Complete native preflight and final voting CI still required. Preserve strict historical byte limit by removing one blank separator before Evidence, no further clause changes. Exact prior HEAD 686bb56e: 19/21 workflow runs succeeded; push and pull-request Product Integrity Verification failed at guarded ordinary Host carrier. All 23 mutation edit anchors remain unique. R2's correlated revocation clears last_diary, masking the independent REVOCATION_DELIVERY mutant in the old control. A physical extracted-method experiment reproduced this masking and discriminated a synthetic stale-observation fault (unmodified denies, guard-deletion mutant permits, restored denies). This is scoped Python evidence, not the native campaign log or proof that this is the only survivor. The additive native test isolates that guard under the carrier lock, restores the observation and retains every original assertion. Core, carrier, R2 tests, mutator and voting wrapper stay byte-identical. Exact subsequent HEAD 53249e77: 18 workflow runs succeeded, cognitive qualification gate failed and both Product Integrity full native suites failed. Push diagnostic identifies V5H prompt identity negative control: omitted article in 'a contradiction takes priority'. Restore exact historical phrase, compensate only with two redundant blank separators before Markdown headings; keep strict 7999 UTF-8 bytes. Refresh reader and exact source bindings. The separate operational qualification failure remains unclassified pending native replay; do not infer common cause.",
-    "next_action": "Re-run all original prompt/source oracles, exact native operational cognitive qualification and complete voting CI; diagnose any remaining failure without weakening oracles, retain native/external gates.",
+    "intent": "Transplant cumulative R3 and bind native oracles for the seven reproduced Host/presentation defects, preserving Core and session.",
+    "before_assessment": "PR166 exact main; R3 report contains seven reproduced defects, 19 debt rows and 20 AND obligations.",
+    "after_assessment": "Four R3 source blobs exactly transplanted, native controls integrated, isolated 258 assertions replayed; exact native CI and census regeneration remain required.",
+    "next_action": "Run full exact candidate CI, resolve actual failing oracles and census, preserve external gates.",
     "rollback": "Reverse exact source slice on a new authorized branch; no live session replay or restart.",
     "external": "BLOCKED_EXTERNAL",
     "attestation": "HOST_REPORTED_NOT_INDEPENDENTLY_ATTESTED",
     "falsifiers": [
       {
-        "hypothesis": "Substituted adjacent verifier cannot execute before archive authentication in BASE.",
-        "counterexample": "BASE harmless marker executed even with invalid digest; exact R2 blocked it before execution in lab.",
-        "oracle": "test/oneshell-reconvergence-test.py",
+        "hypothesis": "R2 rejects all contradictory action records, substituted asset records and type-equivalent journal changes.",
+        "counterexample": "R3 lab pre/post counterexamples refute R2 on D17, D18 and D19; seven total reproduced local defects have candidate fixes.",
+        "oracle": "archive/research/oneshell-reconvergence-r2.md",
         "status": "REFUTED"
       },
       {
-        "hypothesis": "Revoking and re-enabling diary cannot make an earlier revoked artifact eligible.",
-        "counterexample": "Physical R1 invalidation mutant permits stale artifact; exact R2 synthetic revoke/re-enable control denies.",
-        "oracle": "test/oneshell-reconvergence-test.py",
-        "status": "REFUTED"
-      },
-      {
-        "hypothesis": "Wrong owner, stale plan, altered A or wrong asset can satisfy composition.",
-        "counterexample": "Local typed and Chromium capture/role/context mutations rejected; actual native client witness remains open.",
-        "oracle": "test/oneshell-reconvergence-browser-test.py",
+        "hypothesis": "R3 preserves isolated regression, adversarial and socket controls.",
+        "counterexample": "Fresh isolated replay 71 + 151 + 36 passes; this is not full repository CI.",
+        "oracle": "archive/research/oneshell-reconvergence-r2.md",
         "status": "PASS_SCOPED"
       },
       {
-        "hypothesis": "All inherited voting oracles and native exact-successor genealogy are preserved.",
-        "counterexample": "Any stale canonical packet, census, source binding or surviving native mutant blocks promotion.",
-        "oracle": "roadmap-alignment; architecture-census; full CI",
+        "hypothesis": "All inherited and extended voting physical mutants and exact Git gates pass.",
+        "counterexample": "Authentic checkout not available; CI result and generated census must be observed.",
+        "oracle": "Native CI; scripts/roadmap-alignment.mjs",
         "status": "NOT_RUN"
       },
       {
-        "hypothesis": "Local Chromium and software receipts establish native ChatGPT visibility and independent acceptance.",
-        "counterexample": "Reference renderer and local compiler deliberately cannot witness the actual client or independent observer.",
-        "oracle": "archive/research/oneshell-reconvergence-r2.md",
+        "hypothesis": "Local renderer and software receipts prove native client delivery and independent acceptance.",
+        "counterexample": "Native rendering, operator grant, actual diary delivery and independent review remain outside the observed local runner.",
+        "oracle": "Independent client and owner witness",
         "status": "BLOCKED_EXTERNAL"
-      },
-      {
-        "hypothesis": "Every new Markdown document is classified exactly once without an explicit register row.",
-        "counterexample": "DOC R01 on original PR166 HEAD failed after archive/research/oneshell-reconvergence-r2.md addition without register entry.",
-        "oracle": "test/documentation-reticulum.test.mjs DOC R01/R02",
-        "status": "REFUTED"
-      },
-      {
-        "hypothesis": "Measured historical anatomy can retain its former 551-path snapshot after adding three tracked paths.",
-        "counterexample": "Original PR166 HEAD native anatomy oracle failed across four workflows; 554-path authentic predecessor snapshot required.",
-        "oracle": "test/repository-simplification-contract.test.mjs Engineering measured anatomy",
-        "status": "REFUTED"
-      },
-      {
-        "hypothesis": "Compressed prompt preserved every inherited exact source and mutation baseline.",
-        "counterexample": "pr1_host_prompt_claim INVALID_BASELINE_ORACLE, lost exact guard and PR3 anchors. Restore original anchors within 8000 bytes, no oracle changes.",
-        "oracle": "test/e2e.test.mjs HARDEN PROJECT; test/pr3-contract.test.mjs; test/falsify.mjs",
-        "status": "REFUTED"
-      },
-      {
-        "hypothesis": "Updating the README binding alone reconciles every semantic documentation pin.",
-        "counterexample": "Native repair preflight 50395048228 exposed two DOC semantic governance failures; compression.candidate_readme_blob retained the previous README SHA.",
-        "oracle": "test/documentation-reticulum.test.mjs DOC semantic governance current source and physical lesions",
-        "status": "REFUTED"
-      },
-      {
-        "hypothesis": "A paraphrased no-checklist rule preserves inherited ontological answer source contract.",
-        "counterexample": "Native repair preflight 50395048228 failed PROJECT projection direct ontological answer; restore original clause within 8000 bytes.",
-        "oracle": "test/e2e.test.mjs PROJECT projection",
-        "status": "REFUTED"
-      },
-      {
-        "hypothesis": "Every inherited presentation source anchor survived the follow-up prompt compaction.",
-        "counterexample": "Read exact test/oneshell-presentation-owner.test.mjs OS/2 oracle requiring Display ESITO followed by six ordered slots; restore literal before native rerun.",
-        "oracle": "test/oneshell-presentation-owner.test.mjs OS/2",
-        "status": "REFUTED"
-      },
-      {
-        "hypothesis": "Temporary diagnostic additions preserve the declared exact source and convergence scope, and every compressed prompt guard survives.",
-        "counterexample": "48df8fb native diagnostics showed CRI_COMPLETION_SUCCESSOR_SCOPE (14 actual versus 13 declared paths) and missing consent anchor in progressive-bootstrap.test.mjs. A first lab variant shortened a protected Host routing anchor; reject it. Exact removal and one-clause 7999-byte source repair plus one redundant blank separator removal preserve all 16 progressive and 11 routing anchors in the static check; no weakened oracle. The 8000-byte intermediate was rejected because inherited consumers require strictly less than 8000.",
-        "oracle": "scripts/recurrent-integral-completion.mjs; scripts/roadmap-alignment.mjs; test/progressive-bootstrap.test.mjs; test/handoff-link-live-contract.test.mjs",
-        "status": "REFUTED"
-      },
-      {
-        "hypothesis": "The existing revocation control remains discriminating after R2 clears the last observed artifact.",
-        "counterexample": "Exact HEAD 686bb56e source: the old assertion passes for original and physical REVOCATION_DELIVERY guard-deletion mutant when last_diary is cleared. Isolated Python method replay with synthetic correlated stale observation denies on original, permits on mutant, denies after restoration. Native full campaign remains required.",
-        "oracle": "test/session-host-carrier-test.py test_diary_revoke_and_artifact_eligibility; scripts/falsify-session-host-carrier.py",
-        "status": "REFUTED"
-      },
-      {
-        "hypothesis": "The compressed prompt retains the V5H contradiction-priority source anchor.",
-        "counterexample": "GitHub Actions 50464779735 native diagnostic reports /a contradiction takes priority/i mismatch. Exact old bytes fail and the proposed 7999-byte variant matches; native original oracle rerun required.",
-        "oracle": "test/v5-prompt-mutant-sensitivity.test.mjs",
-        "status": "REFUTED"
-      },
-      {
-        "hypothesis": "The cognitive qualification AND gate succeeds on the repaired source.",
-        "counterexample": "GitHub Actions 50464784994 reports NATIVE_GATE_FAILED; no granular cause yet, exact native replay and diagnostics required.",
-        "oracle": "scripts/cognitive-qualification-check.mjs",
-        "status": "NOT_RUN"
       }
     ],
     "enterprise": {
@@ -1280,142 +1831,107 @@
       "destination": "TECHNICAL_ENTERPRISE_CANDIDATE_NOT_RELEASE",
       "selected_obligation": "E2:H2-H6",
       "next_obligation": "E2:H2-H6",
-      "alternative": "Keep legacy bare Node as explicitly degraded route versus exact eligible FIELD/3; no replacement of active session or additional state writer.",
-      "risk": "Independent whole-archive trust, same-UID operational receipt and revocation/delivery race remain separate; no grant inferred.",
-      "survivors": "Exact successor full CI, operational qualification failure diagnosis, actual Project/Host adoption, native R0/R2 and accessibility, actual authorized delivery, independent K1.REVIEW remain open.",
-      "stop_or_replan_reason": "Native V5H source anchor failure requires exact bounded repair inside ENGINEERING; separate failed native qualification requires granular diagnosis, no speculative Core change.",
+      "alternative": "Preserve explicit degraded route; do not replace the live epoch or create another state writer.",
+      "risk": "Typed readback and byte integrity do not establish native client identity, delivery or atomic external effect.",
+      "survivors": "Full exact successor CI, census regeneration, actual Project/Host adoption, native assets, actual private delivery and independent K1.REVIEW remain open.",
+      "stop_or_replan_reason": "Seven observed local defects and three new R3 counterexamples require bounded Host-only correction and native requalification.",
       "impacts": {
         "BOOTSTRAP": {
           "decision": "UNKNOWN",
           "changed_paths": [
-            ".github/workflows/session-handoff.yml",
-            "README.md",
             "contracts/documentation-reader-dod.json",
-            "docs/MCP_FIRST_DEVELOPER.md",
             "project/INSTALL_SESSION_CHAT.md",
-            "project/ONESHELL_PRESENTATION.md",
-            "project/PROMPT.md"
+            "project/ONESHELL_PRESENTATION.md"
           ],
-          "reason": "Coupled setup/source consumer impact retained; actual target and independent acceptance remain open.",
-          "consumer_evidence": "PR166 exact-HEAD native failures: unregistered archive, stale anatomy path inventory, and compressed prompt anchors; repairs preserve original tests, refreshed source bindings and authentic snapshot, final native rerun required. Follow-up native preflight revealed duplicate README pin and ontological exact-anchor drift; source repaired, native rerun required. Preventive OS/2 source-anchor inspection and restoration; full native result not yet attested. Temporary diagnostic path removed; exact consent anchor restored without altering Host routing anchor; final native requalification required. Restore historical V5H contradiction priority anchor at unchanged 7999-byte prompt limit; original oracle and other native checks remain voting.",
+          "reason": "R3 carrier/compiler and setup owner contract change; no live or external acceptance inferred.",
+          "consumer_evidence": "Exact R3 four source blobs, isolated 258 assertion replay; new native test integration requires authentic CI.",
           "oracles": [
-            "test/oneshell-reconvergence-test.py",
-            "test/oneshell-reconvergence-browser-test.py",
             "test/oneshell-field3-test.py",
-            "test/session-handoff.test.mjs",
-            "test/documentation-reticulum.test.mjs",
-            "test/repository-simplification-contract.test.mjs",
-            "test/pr3-contract.test.mjs",
-            "test/falsify.mjs"
+            "test/oneshell-field-projection-test.py",
+            "test/session-host-carrier-test.py",
+            "test/oneshell-reconvergence-test.py",
+            "test/oneshell-reconvergence-browser-test.py"
           ]
         },
         "HANDOFF": {
-          "decision": "UPDATED",
+          "decision": "UNKNOWN",
           "changed_paths": [
-            ".github/workflows/session-handoff.yml",
-            "README.md",
             "contracts/documentation-reader-dod.json",
-            "docs/MCP_FIRST_DEVELOPER.md",
             "project/INSTALL_SESSION_CHAT.md",
-            "project/ONESHELL_PRESENTATION.md",
-            "project/PROMPT.md"
+            "project/ONESHELL_PRESENTATION.md"
           ],
-          "reason": "R2 source owner plus CI regression repair reconciled; exact source binding, no installed/delivered claim.",
-          "consumer_evidence": "PR166 exact-HEAD native failures: unregistered archive, stale anatomy path inventory, and compressed prompt anchors; repairs preserve original tests, refreshed source bindings and authentic snapshot, final native rerun required. Follow-up native preflight revealed duplicate README pin and ontological exact-anchor drift; source repaired, native rerun required. Preventive OS/2 source-anchor inspection and restoration; full native result not yet attested. Temporary diagnostic path removed; exact consent anchor restored without altering Host routing anchor; final native requalification required. Restore historical V5H contradiction priority anchor at unchanged 7999-byte prompt limit; original oracle and other native checks remain voting.",
+          "reason": "R3 carrier/compiler and setup owner contract change; no live or external acceptance inferred.",
+          "consumer_evidence": "Exact R3 four source blobs, isolated 258 assertion replay; new native test integration requires authentic CI.",
           "oracles": [
-            "test/oneshell-reconvergence-test.py",
-            "test/oneshell-reconvergence-browser-test.py",
             "test/oneshell-field3-test.py",
-            "test/session-handoff.test.mjs",
-            "test/documentation-reticulum.test.mjs",
-            "test/repository-simplification-contract.test.mjs",
-            "test/pr3-contract.test.mjs",
-            "test/falsify.mjs"
+            "test/oneshell-field-projection-test.py",
+            "test/session-host-carrier-test.py",
+            "test/oneshell-reconvergence-test.py",
+            "test/oneshell-reconvergence-browser-test.py"
           ]
         },
         "PROMPT": {
-          "decision": "UPDATED",
+          "decision": "UNKNOWN",
           "changed_paths": [
-            ".github/workflows/session-handoff.yml",
             "project/INSTALL_SESSION_CHAT.md",
-            "project/ONESHELL_PRESENTATION.md",
-            "project/PROMPT.md"
+            "project/ONESHELL_PRESENTATION.md"
           ],
-          "reason": "R2 source owner plus CI regression repair reconciled; exact source binding, no installed/delivered claim.",
-          "consumer_evidence": "PR166 exact-HEAD native failures: unregistered archive, stale anatomy path inventory, and compressed prompt anchors; repairs preserve original tests, refreshed source bindings and authentic snapshot, final native rerun required. Follow-up native preflight revealed duplicate README pin and ontological exact-anchor drift; source repaired, native rerun required. Preventive OS/2 source-anchor inspection and restoration; full native result not yet attested. Temporary diagnostic path removed; exact consent anchor restored without altering Host routing anchor; final native requalification required. Restore historical V5H contradiction priority anchor at unchanged 7999-byte prompt limit; original oracle and other native checks remain voting.",
+          "reason": "R3 carrier/compiler and setup owner contract change; no live or external acceptance inferred.",
+          "consumer_evidence": "Exact R3 four source blobs, isolated 258 assertion replay; new native test integration requires authentic CI.",
           "oracles": [
-            "test/oneshell-reconvergence-test.py",
-            "test/oneshell-reconvergence-browser-test.py",
             "test/oneshell-field3-test.py",
-            "test/session-handoff.test.mjs",
-            "test/documentation-reticulum.test.mjs",
-            "test/repository-simplification-contract.test.mjs",
-            "test/pr3-contract.test.mjs",
-            "test/falsify.mjs"
+            "test/oneshell-field-projection-test.py",
+            "test/session-host-carrier-test.py",
+            "test/oneshell-reconvergence-test.py",
+            "test/oneshell-reconvergence-browser-test.py"
           ]
         },
         "ONESHELL": {
           "decision": "UPDATED",
           "changed_paths": [
-            ".github/workflows/session-handoff.yml",
             "project/INSTALL_SESSION_CHAT.md",
-            "project/ONESHELL_PRESENTATION.md",
-            "project/PROMPT.md"
+            "project/ONESHELL_PRESENTATION.md"
           ],
-          "reason": "R2 source owner plus CI regression repair reconciled; exact source binding, no installed/delivered claim.",
-          "consumer_evidence": "PR166 exact-HEAD native failures: unregistered archive, stale anatomy path inventory, and compressed prompt anchors; repairs preserve original tests, refreshed source bindings and authentic snapshot, final native rerun required. Follow-up native preflight revealed duplicate README pin and ontological exact-anchor drift; source repaired, native rerun required. Preventive OS/2 source-anchor inspection and restoration; full native result not yet attested. Temporary diagnostic path removed; exact consent anchor restored without altering Host routing anchor; final native requalification required. Restore historical V5H contradiction priority anchor at unchanged 7999-byte prompt limit; original oracle and other native checks remain voting.",
+          "reason": "R3 carrier/compiler and setup owner contract change; no live or external acceptance inferred.",
+          "consumer_evidence": "Exact R3 four source blobs, isolated 258 assertion replay; new native test integration requires authentic CI.",
           "oracles": [
-            "test/oneshell-reconvergence-test.py",
-            "test/oneshell-reconvergence-browser-test.py",
             "test/oneshell-field3-test.py",
-            "test/session-handoff.test.mjs",
-            "test/documentation-reticulum.test.mjs",
-            "test/repository-simplification-contract.test.mjs",
-            "test/pr3-contract.test.mjs",
-            "test/falsify.mjs"
+            "test/oneshell-field-projection-test.py",
+            "test/session-host-carrier-test.py",
+            "test/oneshell-reconvergence-test.py",
+            "test/oneshell-reconvergence-browser-test.py"
           ]
         },
         "INSTALL_GUIDE": {
           "decision": "UPDATED",
           "changed_paths": [
-            ".github/workflows/session-handoff.yml",
             "project/INSTALL_SESSION_CHAT.md",
-            "project/ONESHELL_PRESENTATION.md",
-            "project/PROMPT.md"
+            "project/ONESHELL_PRESENTATION.md"
           ],
-          "reason": "R2 source owner plus CI regression repair reconciled; exact source binding, no installed/delivered claim.",
-          "consumer_evidence": "PR166 exact-HEAD native failures: unregistered archive, stale anatomy path inventory, and compressed prompt anchors; repairs preserve original tests, refreshed source bindings and authentic snapshot, final native rerun required. Follow-up native preflight revealed duplicate README pin and ontological exact-anchor drift; source repaired, native rerun required. Preventive OS/2 source-anchor inspection and restoration; full native result not yet attested. Temporary diagnostic path removed; exact consent anchor restored without altering Host routing anchor; final native requalification required. Restore historical V5H contradiction priority anchor at unchanged 7999-byte prompt limit; original oracle and other native checks remain voting.",
+          "reason": "R3 carrier/compiler and setup owner contract change; no live or external acceptance inferred.",
+          "consumer_evidence": "Exact R3 four source blobs, isolated 258 assertion replay; new native test integration requires authentic CI.",
           "oracles": [
-            "test/oneshell-reconvergence-test.py",
-            "test/oneshell-reconvergence-browser-test.py",
             "test/oneshell-field3-test.py",
-            "test/session-handoff.test.mjs",
-            "test/documentation-reticulum.test.mjs",
-            "test/repository-simplification-contract.test.mjs",
-            "test/pr3-contract.test.mjs",
-            "test/falsify.mjs"
+            "test/oneshell-field-projection-test.py",
+            "test/session-host-carrier-test.py",
+            "test/oneshell-reconvergence-test.py",
+            "test/oneshell-reconvergence-browser-test.py"
           ]
         },
         "DIARY": {
           "decision": "UNKNOWN",
           "changed_paths": [
-            ".github/workflows/session-handoff.yml",
             "project/INSTALL_SESSION_CHAT.md",
-            "project/ONESHELL_PRESENTATION.md",
-            "project/PROMPT.md"
+            "project/ONESHELL_PRESENTATION.md"
           ],
-          "reason": "Coupled setup/source consumer impact retained; actual target and independent acceptance remain open.",
-          "consumer_evidence": "PR166 exact-HEAD native failures: unregistered archive, stale anatomy path inventory, and compressed prompt anchors; repairs preserve original tests, refreshed source bindings and authentic snapshot, final native rerun required. Follow-up native preflight revealed duplicate README pin and ontological exact-anchor drift; source repaired, native rerun required. Preventive OS/2 source-anchor inspection and restoration; full native result not yet attested. Temporary diagnostic path removed; exact consent anchor restored without altering Host routing anchor; final native requalification required. Prior-head native carrier failure and scoped physical stale-observation counterexample motivate an additive test; F12 invalidation and independent guard remain mandatory. Restore historical V5H contradiction priority anchor at unchanged 7999-byte prompt limit; original oracle and other native checks remain voting.",
+          "reason": "R3 carrier/compiler and setup owner contract change; no live or external acceptance inferred.",
+          "consumer_evidence": "Exact R3 four source blobs, isolated 258 assertion replay; new native test integration requires authentic CI.",
           "oracles": [
-            "test/oneshell-reconvergence-test.py",
-            "test/oneshell-reconvergence-browser-test.py",
             "test/oneshell-field3-test.py",
-            "test/session-handoff.test.mjs",
-            "test/documentation-reticulum.test.mjs",
-            "test/repository-simplification-contract.test.mjs",
-            "test/pr3-contract.test.mjs",
-            "test/falsify.mjs",
-            "test/session-host-carrier-test.py"
+            "test/oneshell-field-projection-test.py",
+            "test/session-host-carrier-test.py",
+            "test/oneshell-reconvergence-test.py",
+            "test/oneshell-reconvergence-browser-test.py"
           ]
         }
       },

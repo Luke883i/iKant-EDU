@@ -26,6 +26,14 @@ try:
   check('browser-one-visible-frame',visible.count()==1)
   logo=visible.locator('header img[alt="Logo iKant"]');avatar=visible.locator('section[data-slot="A"] img[alt="iKant"]')
   check('browser-role-placement',logo.count()==1 and avatar.count()==1 and logo.is_visible() and avatar.is_visible())
+  def box34(locator):
+   b=locator.bounding_box();return b is not None and abs(b['width']-34)<.1 and abs(b['height']-34)<.1
+  check('browser-R3-34px',box34(logo) and box34(avatar))
+  for loc in (logo,avatar):
+   loc.evaluate("(e)=>{e.style.width='28px';e.style.height='28px';e.style.flexBasis='28px'}")
+   check('browser-size-physical-mutant',not box34(loc))
+   loc.evaluate("(e)=>e.removeAttribute('style')")
+   check('browser-size-restored',box34(loc))
   check('browser-slot-vertical',visible.locator('section').evaluate_all('(xs)=>xs.every((x,i)=>i===0||x.getBoundingClientRect().top>=xs[i-1].getBoundingClientRect().bottom-1)'))
   expected=json.loads((r/'capture-expected.json').read_text());expected.update(client_id='chromium-offline-reference',message_id='reference-frame-1')
   observed={**expected,'head':visible.get_attribute('data-source-head'),'turn':int(visible.get_attribute('data-turn')),'A_sha256':hashlib.sha256(a.encode()).hexdigest(),'plan_sha256':visible.get_attribute('data-plan-sha256'),'message_id':'reference-frame-'+visible.get_attribute('data-index')}

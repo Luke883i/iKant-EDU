@@ -236,6 +236,20 @@ await runHostLanguageLines(process.stdin,process.stdout,{{sourceReceipt:receipt,
             self.assertEqual(c.artifact_eligibility(d), {'eligible':False, 'reason':'DIARY_NOT_ACTIVE'})
         self.assertIsNone(c.last_diary)
         _,d2=self.issue(c,2);self.assertEqual(d2['status'],'DOCUMENT_NOT_CREATED');self.assertEqual(d2['reason'],'DIARY_REVOKED');self.assertTrue(path.is_file())
+    def test_r3_typed_journal_and_terminal_eligibility(self):
+        c=self.start('active');_,d=self.issue(c);rid=d['request_id'];p=c.directory/'journal.json';raw=p.read_bytes()
+        self.assertTrue(c.current_artifact_status(rid)['eligible'])
+        try:
+            for field,value in [('delivery_gap',0),('child_pid',float(c.process.pid))]:
+                row=json.loads(raw);row[field]=value;p.write_text(json.dumps(row))
+                self.assertEqual(c.projection_status()['journal_readback'],'MISMATCH_OR_FAILED')
+                self.assertFalse(c.current_artifact_status(rid)['eligible'])
+                p.write_bytes(raw);self.assertTrue(c.current_artifact_status(rid)['eligible'])
+            row=json.loads(raw);row['last_terminal']['turn']=float(row['last_terminal']['turn']);p.write_text(json.dumps(row))
+            self.assertEqual(c.projection_status()['journal_readback'],'MISMATCH_OR_FAILED');self.assertFalse(c.current_artifact_status(rid)['eligible'])
+            p.write_text(json.dumps(json.loads(raw),sort_keys=True));self.assertTrue(c.current_artifact_status(rid)['eligible'])
+        finally:p.write_bytes(raw)
+        self.assertTrue(c.current_artifact_status(rid)['eligible'])
     def test_artifact_observation_and_pending_revocation(self):
         c=self.start('active');_,d=self.issue(c)
         forged=copy.deepcopy(d);forged['request_id']='foreign-id'

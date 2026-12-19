@@ -212,6 +212,7 @@ class Carrier:
         self.reconcile_id = None
         self.diary_mode = 'UNDECIDED'
         self.diary_enable_eligible = False  # read-only, scoped child status; no grant
+        self.diary_status_observed = None  # current correlated status; never an operator grant
         self.diary_directory = (env or {}).get('IKANT_DIARY_OUTPUT_DIR')
         self.used_ids = set()
         self.deadline = 0.0
@@ -389,11 +390,14 @@ class Carrier:
             if op == 'status':
                 require(e.get('event') == 'diary_status' and e.get('session') == self.session, 'DIARY_STATUS_NOT_CORRELATED')
                 self.diary_enable_eligible = e.get('can_enable') is True
+                self.diary_status_observed = {k:e.get(k) for k in ('status','reason','can_enable')}
             elif op == 'opt_out':
                 require(e.get('event') == 'diary_opted_out' and e.get('session') == self.session
                         and e.get('status') == 'OPTED_OUT', 'OPT_OUT_NOT_CORRELATED')
                 self.diary_mode = 'OPTED_OUT'
                 self.diary_ready = True
+                self.diary_status_observed = None
+                self.diary_enable_eligible = False
             elif op == 'enable':
                 self.diary_enable_eligible = False  # fresh status required for another offer
                 require((e.get('event') == 'diary_enabled' and e.get('status') == 'READY_SCOPED'
@@ -403,10 +407,17 @@ class Carrier:
                 if e['event'] == 'diary_enabled':
                     self.diary_mode = 'ACTIVE'
                     self.diary_ready = True
+                    self.diary_status_observed = None
+                else:
+                    # A blocked enable is a new correlated result of the sole
+                    # in-flight control; never reuse an older AVAILABLE observation.
+                    self.diary_status_observed = {'status':'BLOCKED','reason':e.get('reason'),'can_enable':False}
             elif op == 'revoke':
                 require(e.get('event') == 'diary_revoked' and e.get('session') == self.session, 'DIARY_REVOKE_NOT_CORRELATED')
                 self.diary_mode = 'REVOKED'
                 self.diary_ready = True
+                self.diary_status_observed = None
+                self.diary_enable_eligible = False
                 self.last_diary = None  # invalidate old delivery eligibility
             self.diary_command = None
             self._save()
@@ -568,7 +579,9 @@ class Carrier:
                             'pending': self.pending, 'owner_observed': self.owner,
                             'diary_mode': self.diary_mode, 'last_terminal': self.last_terminal,
                             'delivery': 'NOT_ATTESTED', 'delivery_gap': self.delivery_gap}
-                check = 'MATCHED_LOCAL_READBACK' if row == expected and not self.failed else 'MISMATCH_OR_FAILED'
+                # JSON structural equality must distinguish booleans, integers and floats.
+                same = json.dumps(row, sort_keys=True, allow_nan=False) == json.dumps(expected, sort_keys=True, allow_nan=False)
+                check = 'MATCHED_LOCAL_READBACK' if same and not self.failed else 'MISMATCH_OR_FAILED'
             except (OSError, GuardError, ValueError, TypeError):
                 check = 'UNKNOWN'
             return {'schema': 'ikant-host-field-status/1', **status,
@@ -602,7 +615,8 @@ class Carrier:
                                                snapshot=snapshot, metadata=self.field_boot, **kw)
                 elif self.boot and self.diary_mode == 'UNDECIDED' and snapshot['child_alive'] and not any((self.pending,self.failed,self.diary_command,self.reconciling,self.delivery_gap)):
                     frame = module.empty_frame('H2_CONSENT', 'Scelta esplicita sul diario necessaria.',
-                                               snapshot=snapshot, metadata={'operator_approved': self.diary_enable_eligible}, **kw)
+                                               snapshot=snapshot, metadata={'operator_approved': self.diary_enable_eligible,
+                                               'diary_status': self.diary_status_observed}, **kw)
                 else:
                     frame = module.empty_frame('NO_NEW_A', 'Nessuna nuova A osservata; nessun replay.',
                                                snapshot=snapshot, **kw)
@@ -665,6 +679,20 @@ class Carrier:
             event = json.loads(self.last_diary)
             if event.get('request_id') != request_id:
                 return {'eligible': False, 'reason': 'REQUEST_ID_MISMATCH'}
+            # A local byte match is not a terminal witness. Re-read the same
+            # journal under the existing lock before each delivery eligibility.
+            snapshot = self.projection_status()
+            terminal = snapshot.get('last_terminal') or {}
+            if (snapshot.get('journal_readback') != 'MATCHED_LOCAL_READBACK'
+                    or snapshot.get('phase') != 'TERMINAL'
+                    or terminal.get('basis') != 'OWNER_AND_DIARY_OBSERVED'
+                    or terminal.get('request_id') != request_id
+                    or type(terminal.get('turn')) is not int or terminal['turn'] < 1
+                    or terminal.get('turn') != event.get('turn')
+                    or terminal.get('diary_status') != 'CREATED_SCOPED'
+                    or terminal.get('diary_reason') is not None
+                    or event.get('source_head') != self.head):
+                return {'eligible': False, 'reason': 'ARTIFACT_TERMINAL_NOT_CORRELATED'}
             return self.artifact_eligibility(event)
 
     def mark_delivery_gap(self):
@@ -738,7 +766,8 @@ def serve_local(carrier):
                         event = carrier.next(0.0)
                         result = {'status': 'OBSERVATION_ONLY', 'event': event}
                         if event is not None and event.get('schema') == DIARY:
-                            result['attachment_eligibility'] = carrier.artifact_eligibility(event)
+                            result['attachment_eligibility'] = (carrier.current_artifact_status(event.get('request_id'))
+                                if event.get('status') == 'CREATED_SCOPED' else carrier.artifact_eligibility(event))
                     else:
                         raise GuardError('OPERATION_NOT_SUPPORTED')
                     conn.sendall((json.dumps(result, ensure_ascii=True)+'\n').encode())

@@ -47,3 +47,37 @@ At `fb4c409b50d4576e01b28d2e9aca0f990740e447`, eight failed workflow runs expose
 Run 50395048228 on exact substantive repair `fd8c37113ced2d32661d6113c786f45e480c2ba3`: governance/census passed; targeted native suite exposed two DOC semantic governance failures (compression.candidate_readme_blob remained stale despite current README binding) and PROJECT projection direct ontological answer failure (missing exact anti-checklist clause). Four previously failed shared-oracle workflow families passed on intermediate `b7f1911d282c329f9ef0a82b160a66bacc37e68a`. Repair the duplicate README pin and restore the exact anti-checklist clause while keeping the bounded prompt, all trust/consent guards and unchanged test oracles. No claim of corrected native pass before execution.
 
 Preventive source-oracle inspection also found the literal `Display ESITO | A | B | PROVA | EDGE | NEXT; machine order unchanged` in test/oneshell-presentation-owner.test.mjs (OS/2). Preserve the exact owner anchor and explicit R2 plan/verified source-link semantics within 7997 prompt bytes by removing only redundant prose already represented by source pinning and gap rules. Extend targeted native tests to presentation/Host/handoff source policies. This was detected before corrected native execution; not an observed new runtime failure.
+
+
+## Append-only R3 successor laboratory (post-PR166)
+
+BASE 187c20d4b17fac6bd67ac68d825bc431ebd54702; R3 bundle SHA-256 4f71219372e67c4d2a8e0f8dfe84c0fbf323e892c6adf6c95b9407a73efff215. The prior dossier remains historical. Four changed runtime/setup blobs exactly match the R3 candidate. Fresh offline replay of the three isolated synthetic harnesses: 71 regression, 151 adversarial, 36 socket assertions (258 total). These are not 258 independent mutants or candidate Git CI. No private session content, private diary or permission is published. Core, StateVault, ABI, prompt and PNGs unchanged. CORA-METHOD only; CORA-ENGINE NOT_RUN.
+
+Reticulum M1 (exact diary disposition/intent): D06 missing H2 reason, D16 denied enable reason, D17 contradictory action fields. M2 (settlement and typed journal): D07 divergent next/status, D15 altered journal, D19 bool/int/float equivalence. M3 (assets): D18 substituted asset records, R0/R2 34 CSS px, Host 28. Seven reproduced local defects have candidate fixes. The 2,048-subset finite model finds 405 covers and one minimum three-mechanism cover only within its explicit alternatives. E (external) is not compressed: D01 logo, D02 avatar, D03 authored composition, D04 plan/client parity, D05 operator grant, D08 private delivery, D09 independent consent, D10 installed Project, D11 capture/client correlation, D12 accessibility/reader, D13 continuity, D14 successor Git/CI. All remain independently scoped. No live session restart or replay.
+
+### R3 backward AND (20 obligations)
+
+| ID | Obligation | Evidence / residual |
+| --- | --- | --- |
+| 01 | BASE/CI | Four exact-main successful runs; candidate separate |
+| 02 | Cumulative R2 | 25/25 R3 manifest payloads verified; R2 history retained in local bundle |
+| 03 | Core/session | Unchanged src and no session operation |
+| 04 | H2 disposition | 14/14 required fields; status/reason and deny gate |
+| 05 | Artifact gate | Common settled eligibility, 36 socket assertions; candidate package CI required |
+| 06 | Diary journey | Synthetic grant/creation/hash/revocation/re-enable only |
+| 07 | Opt-out | Zero document in opt-out fixture |
+| 08 | Reference composition | Six slots, exact A, 34/34/28 |
+| 09 | Reflow/capture | 54 local browser scenarios and capture negative controls; no native witness |
+| 10 | Actual client composition | NOT_ATTESTED |
+| 11 | Native assets | BLOCKED_EXTERNAL |
+| 12 | Private real delivery | BLOCKED_EXTERNAL; no grant inferred |
+| 13 | Project/accessibility | BLOCKED_EXTERNAL |
+| 14 | Candidate Git CI | Required; never inferred from local results |
+| 15 | Roadmap/review | Exact packet/consumer CI required; K1.REVIEW open |
+| 16 | Exact intents | 4 semantic pre/post controls, native source lesion |
+| 17 | Pinned assets | 9 semantic pre/post controls, native source lesion |
+| 18 | Typed journal | 3 pre/post type controls and restore, native source lesions |
+| 19 | Size/affordance | Local reference 34/34/28, 54 scenario/theme/width combinations, token contrast and keyboard checks, physical 28px mutation |
+| 20 | Rollback/minimum cover | 30/30 exact fixture restore/reapply; finite model, not global minimality |
+
+New native controls extend inherited positive, negative, equivalent and restored checks. Original phase oracle uses a valid action record to isolate the phase guard from the new stricter record validation. No inherited guard is deleted. Exact native CI and independent acceptance remain necessary. Rollback is a new source successor reversing the bounded changes; never restart the active epoch. Roadmap ENGINEERING / E2:H2-H6, global K1.REVIEW unchanged.

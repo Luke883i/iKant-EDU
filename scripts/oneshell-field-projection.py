@@ -20,6 +20,11 @@ DIARY = 'ikant-cognitive-diary-delivery/1'
 HEX40 = re.compile(r'[0-9a-f]{40}\Z')
 HEX64 = re.compile(r'[0-9a-f]{64}\Z')
 TITLE = 'OneShell v.1.0 — Ambiente: iKant-EDU'
+DIARY_BLOCK_REASONS = {'OPERATOR_PERMISSION_REQUIRED', 'EXPLICIT_USER_APPROVAL_REQUIRED',
+                     'SESSION_SCOPED_APPROVAL_REQUIRED', 'CONSENT_SESSION_SCOPE_MISMATCH',
+                     'PRIVATE_OUTPUT_DIRECTORY_REQUIRED', 'PRIVATE_OUTPUT_DIRECTORY_UNTRUSTED',
+                     'PRIVATE_OUTPUT_DIRECTORY_ALIAS', 'PRIVATE_OUTPUT_DIRECTORY_PERMISSIONS_REQUIRED',
+                     'PRIVATE_OUTPUT_DIRECTORY_UNAVAILABLE', 'DIARY_SOURCE_NOT_VERIFIED'}
 
 
 def need(ok, reason):
@@ -44,6 +49,10 @@ def load_matrix(root=ROOT, *, raw=None):
          and len(result['depths']) == 4 and [x['slot'] for x in result['roles']] == [None] + KEYS
          and [x['id'] for x in result['roles']] == [f'R{i}' for i in range(7)]
          and all(p['noEffects'] is True for p in result['phases']), 'MATRIX_INVALID')
+    descriptor = json.loads(raw.split('> VOICE_AVATAR_DESCRIPTOR: ',1)[1].splitlines()[0])
+    size = result['tokens']['avatar']
+    need(type(size) is int and 24 <= size <= 48 and type(descriptor.get('display_px')) is int
+         and descriptor['display_px'] == size, 'ASSET_SIZE_CONTRADICTION')
     p=result.get('semantic_profile') or {}
     need(p.get('schema')=='ikant-oneshell-semantic-profile/2' and p.get('max_read_steps')==3
          and p.get('l0_summary_target')==3 and set(p.get('domains',{}))=={'CORE','HOST','DIARY','DISPLAY'}
@@ -52,14 +61,30 @@ def load_matrix(root=ROOT, *, raw=None):
     return result
 
 
+ASSET_SPECS = {
+    'logo': ('assets/branding/ikant-oneshell.png', 'cc6fa4eeb31ae76c4db35d8a571799c355014a1a',
+             '8e8942acd7a3673bac453c4bedc50d73564e9c43e43a8995a8f07763bf47c15f', (192,190)),
+    'voice': ('assets/branding/ikant-voice-avatar.png', 'bc621e3300ead2a16f1ec11cebb4ccf2fa44d507',
+              '2b1c46a61709c4a0f16f257563d57311ebeca0feb870ac998281c5541dafc245', (112,112)),
+}
+DIARY_ACTIONS = {
+    'DIARY_OPT_OUT': {'label':'Prosegui senza diario','intent':'DIARY_OPT_OUT','kind':'outline','effect':'EXPLICIT_USER_TURN_REVALIDATE'},
+    'DIARY_ENABLE': {'label':'Attiva il diario cognitivo','intent':'DIARY_ENABLE','kind':'primary','effect':'EXPLICIT_USER_TURN_REVALIDATE'},
+}
+
+
+def verify_png(data, expected_blob, expected_sha, dimensions):
+    need(len(data) <= 65536 and data[:8] == b'\x89PNG\r\n\x1a\n'
+         and struct.unpack('>II', data[16:24]) == dimensions
+         and blob(data) == expected_blob and hashlib.sha256(data).hexdigest() == expected_sha,
+         'ASSET_MISMATCH')
+
+
 def asset(path, expected_blob, expected_sha, dimensions, root=ROOT):
     """Only exact original PNG; reference renderer only, not a native image URL."""
     try:
         data = (root / path).read_bytes()
-        need(len(data) <= 65536 and data[:8] == b'\x89PNG\r\n\x1a\n'
-             and struct.unpack('>II', data[16:24]) == dimensions
-             and blob(data) == expected_blob and hashlib.sha256(data).hexdigest() == expected_sha,
-             'ASSET_MISMATCH')
+        verify_png(data, expected_blob, expected_sha, dimensions)
         return {'status': 'VERIFIED_LOCAL_BYTES', 'blob': expected_blob, 'sha256': expected_sha,
                 'reference_uri': 'data:image/png;base64,' + base64.b64encode(data).decode('ascii')}
     except (OSError, ValueError, struct.error):
@@ -67,12 +92,27 @@ def asset(path, expected_blob, expected_sha, dimensions, root=ROOT):
 
 
 def verified_assets(root=ROOT):
-    return {
-        'logo': asset('assets/branding/ikant-oneshell.png', 'cc6fa4eeb31ae76c4db35d8a571799c355014a1a',
-                      '8e8942acd7a3673bac453c4bedc50d73564e9c43e43a8995a8f07763bf47c15f', (192,190), root),
-        'voice': asset('assets/branding/ikant-voice-avatar.png', 'bc621e3300ead2a16f1ec11cebb4ccf2fa44d507',
-                       '2b1c46a61709c4a0f16f257563d57311ebeca0feb870ac998281c5541dafc245', (112,112), root),
-    }
+    return {key: asset(*spec, root) for key, spec in ASSET_SPECS.items()}
+
+
+def validate_assets(assets):
+    """Validate the exact records at the common projection/render boundary."""
+    need(type(assets) is dict and set(assets) == set(ASSET_SPECS), 'ASSET_ROLE_INVALID')
+    for key, record in assets.items():
+        if record == {'status': 'UNKNOWN_OR_INVALID', 'reference_uri': None}:
+            continue
+        _, expected_blob, expected_sha, dimensions = ASSET_SPECS[key]
+        need(type(record) is dict and set(record) == {'status','blob','sha256','reference_uri'}
+             and record['status'] == 'VERIFIED_LOCAL_BYTES' and record['blob'] == expected_blob
+             and record['sha256'] == expected_sha, 'ASSET_RECORD_INVALID')
+        uri = record['reference_uri']; prefix = 'data:image/png;base64,'
+        need(type(uri) is str and uri.startswith(prefix) and len(uri) <= len(prefix)+87384, 'ASSET_URI_INVALID')
+        try:
+            data = base64.b64decode(uri[len(prefix):], validate=True)
+            verify_png(data, expected_blob, expected_sha, dimensions)
+        except (ValueError, struct.error):
+            raise ValueError('ASSET_BYTES_INVALID') from None
+
 
 
 def field_identity(snapshot, expected_head, expected_blob, expected_sha):
@@ -141,9 +181,21 @@ def empty_frame(phase, observation, *, expected_head, expected_blob, expected_sh
     elif phase=='H2_CONSENT':
         result['next']='Esprimi in chat la scelta sul diario; nessun consenso implicito.'
         # Controls are intent specifications, never callbacks or effects in this reference.
-        result['actions']=[{'label':'Prosegui senza diario','intent':'DIARY_OPT_OUT','kind':'outline','effect':'EXPLICIT_USER_TURN_REVALIDATE'}]
-        if metadata and metadata.get('operator_approved') is True:
-            result['actions'].insert(0,{'label':'Attiva il diario cognitivo','intent':'DIARY_ENABLE','kind':'primary','effect':'EXPLICIT_USER_TURN_REVALIDATE'})
+        result['actions']=[DIARY_ACTIONS['DIARY_OPT_OUT'].copy()]
+        diary = (metadata or {}).get('diary_status') or {}
+        status = diary.get('status')
+        reason = diary.get('reason')
+        observed = status == 'BLOCKED' and diary.get('can_enable') is False and isinstance(reason, str) and reason in DIARY_BLOCK_REASONS
+        available = (status == 'AVAILABLE' and reason is None and diary.get('can_enable') is True
+                     and (metadata or {}).get('operator_approved') is True)
+        result['domains']['DIARY'].update(status='BLOCKED' if observed else 'AVAILABLE' if available else 'UNKNOWN',
+                                          reason=reason if observed else None if available else 'DIARY_STATUS_NOT_OBSERVED')
+        if observed:
+            result['edge'].append('DIARY_BLOCKED — ' + reason)
+        elif not available:
+            result['edge'].append('DIARY_STATUS_NOT_OBSERVED — disponibilità del diario non verificata.')
+        if available:
+            result['actions'].insert(0,DIARY_ACTIONS['DIARY_ENABLE'].copy())
     elif phase=='READY':
         result['next']='Rivolgi la prima domanda a iKant.'
         result['domains']['HOST'].update({k:snapshot[k] for k in ('carrier_blob','carrier_sha256','journal_readback','phase','pending','child_alive')})
@@ -251,8 +303,10 @@ def semantic_plan(frame, matrix, capability='native_readonly'):
     need(all(isinstance(x,str) and x for x in frame['edge']) and bool(frame['edge']) and isinstance(frame['next'],str) and bool(frame['next']), 'SEMANTIC_MATERIAL_MISSING')
     need(not frame.get('link') or phase in ('H0_INITIAL','H0_REFRESH'),'SEMANTIC_LINK_PHASE')
     actions=frame.get('actions',[]);need(not actions or phase=='H2_CONSENT','SEMANTIC_ACTION_PHASE')
-    need(all(a.get('effect')=='EXPLICIT_USER_TURN_REVALIDATE' and a.get('intent') in ('DIARY_ENABLE','DIARY_OPT_OUT') for a in actions)
+    need(type(actions) is list and all(type(a) is dict and isinstance(a.get('intent'),str)
+         and a == DIARY_ACTIONS.get(a['intent']) for a in actions)
          and len({a['intent'] for a in actions})==len(actions),'SEMANTIC_ACTION_INVALID')
+    validate_assets(frame.get('assets'))
     receipt=frame['domains']['CORE'].get('receipt',{});display=frame['domains']['DISPLAY']
     if frame['A']:
         need(receipt.get('answer_sha256')==sha(frame['A'])==display.get('A_sha256'),'SEMANTIC_DIGEST_INVALID')
@@ -407,10 +461,19 @@ def field3_projection(frame, matrix, capability='markdown_only'):
             if phase in ('H2_CONSENT','READY'):
                 mode=frame['domains']['DIARY']['mode']
                 need(not markers and (mode=='UNDECIDED' if phase=='H2_CONSENT' else mode in ('ACTIVE','OPTED_OUT','REVOKED')),'FIELD3_NON_TURN_PHASE_CONTRADICTION')
+                if phase=='H2_CONSENT':
+                    diary=frame['domains']['DIARY']; status=diary.get('status'); reason=diary.get('reason')
+                    intents=[a['intent'] for a in plan['actions']]
+                    need((status=='AVAILABLE' and reason is None and intents==['DIARY_ENABLE','DIARY_OPT_OUT'])
+                         or (status=='BLOCKED' and isinstance(reason,str) and reason in DIARY_BLOCK_REASONS and intents==['DIARY_OPT_OUT']
+                             and 'DIARY_BLOCKED — '+reason in plan['edge'])
+                         or (status=='UNKNOWN' and reason=='DIARY_STATUS_NOT_OBSERVED' and intents==['DIARY_OPT_OUT']
+                             and any(x.startswith('DIARY_STATUS_NOT_OBSERVED — ') for x in plan['edge'])),
+                         'FIELD3_DIARY_INTENT_CONTRADICTION')
     # One value graph, not separate native and inline evidence sets. Asset bytes
     # are not exported as data URLs for native rendering.
     assets={k:{'bytes_status':v['status'],'blob':v.get('blob'),'sha256':v.get('sha256'),
-               'native_visible':'NOT_ATTESTED',
+               'native_visible':'NOT_ATTESTED','display_px':matrix['tokens']['avatar'],
                'role':'R0_HEADER' if k=='logo' else 'R2_ADMITTED_A',
                'placement_required':k=='logo' or (bool(frame['A']) and frame['phase']=='ADMITTED'),
                'cause':('NOT_APPLICABLE' if k=='voice' and (not frame['A'] or frame['phase']!='ADMITTED') else

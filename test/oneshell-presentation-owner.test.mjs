@@ -236,7 +236,7 @@ test('R2 voice avatar: exact canonical bytes, optional non-authoritative placeme
   const lines=text.split('\n').filter(l=>l.startsWith('> VOICE_AVATAR_DESCRIPTOR: '));
   assert.equal(lines.length,1);
   const d=JSON.parse(lines[0].slice('> VOICE_AVATAR_DESCRIPTOR: '.length));
-  assert.equal(d.path,asset);assert.equal(d.display_px,28);assert.equal(d.alt,'iKant');
+  assert.equal(d.path,asset);assert.equal(d.display_px,34);assert.equal(d.alt,'iKant');
   assert.equal(d.source_sha256,'d9ebd916e96a5274989cbdd5cda9a0f0b7320531122ea8385d23f36b5f23b710');
   assert.equal(png.subarray(0,8).toString('hex'),'89504e470d0a1a0a');
   assert.equal(d.width,112);assert.equal(d.height,112);
@@ -252,7 +252,7 @@ test('R2 voice avatar: exact canonical bytes, optional non-authoritative placeme
  try{
   for(const clause of required){writeFileSync(doc,owner.replace(clause,'[removed clause]'));assert.throws(()=>check(readFileSync(doc,'utf8'),bytes),assert.AssertionError);}
   const bad=Buffer.from(bytes);bad[bad.length-20]^=1;writeFileSync(png,bad);assert.throws(()=>check(owner,readFileSync(png)),assert.AssertionError);
-  writeFileSync(doc,owner.replace('"display_px":28','"display_px":56'));assert.throws(()=>check(readFileSync(doc,'utf8'),bytes),assert.AssertionError);
+  writeFileSync(doc,owner.replace('"display_px":34','"display_px":56'));assert.throws(()=>check(readFileSync(doc,'utf8'),bytes),assert.AssertionError);
   writeFileSync(doc,owner+'\n<!-- neutral editorial note -->\n');check(readFileSync(doc,'utf8'),bytes);
   writeFileSync(doc,owner);writeFileSync(png,bytes);check(readFileSync(doc,'utf8'),readFileSync(png));
   console.log('VOICE_AVATAR_SOURCE_LESIONS='+String(required.length+2)+'/'+String(required.length+2)+'; NEUTRAL=1; RESTORED=1');

@@ -18,9 +18,9 @@ test('guarded ordinary Host carrier: real pinned bridge, physical faults and res
   const result=JSON.parse(readFileSync(report,'utf8'));
   assert.equal(result.source_head,head);
   assert.equal(result.positive_exit,0);assert.equal(result.restored_exit,0);
-  assert.equal(result.positive_tests,'27');assert.equal(result.restored_tests,'27');
+  assert.equal(result.positive_tests,'28');assert.equal(result.restored_tests,'28');
   assert.equal(result.candidate_unchanged,true);
-  assert.equal(result.mutants.length,23);
+  assert.equal(result.mutants.length,25);
   assert.ok(result.mutants.every(x=>x.status==='KILLED'));
  }finally{rmSync(temp,{recursive:true,force:true});}
 });
