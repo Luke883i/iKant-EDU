@@ -2181,12 +2181,12 @@
       {
         "path": "contracts/documentation-reader-dod.json",
         "before": "100644 blob e7a98096ccebd31f8924890dac759646842305cf",
-        "after": "100644 blob 734f825cecd6a0a066498270da3ba2da92e0bf23"
+        "after": "100644 blob 7d83404213abab156cca113da6f4e665bde1811e"
       },
       {
         "path": "contracts/repository-simplification-decisions.json",
         "before": "100644 blob 87f054732c203a1f6956d179cd9d54ce3de76589",
-        "after": "100644 blob ebc57ac4e90f5cbea662b8c1a0ae76e0d54804ff"
+        "after": "100644 blob f5ae408a132852bc4eb6a0c4422e319d67405561"
       },
       {
         "path": "docs/MCP_FIRST_DEVELOPER.md",
@@ -2206,7 +2206,7 @@
       {
         "path": "project/ONESHELL_PRESENTATION.md",
         "before": "100644 blob 5d13c50a3f35ddc14947fd5f3443f11123608e4a",
-        "after": "100644 blob d4540de7da38e0db6ce7a39dcc8b8d7e8637ca40"
+        "after": "100644 blob f93f9b7e0c2920f0f6ee898b07ee2a68a29a362a"
       },
       {
         "path": "project/PROMPT.md",
@@ -2264,7 +2264,7 @@
     "decision": "REPLAN",
     "intent": "Transplant minimal Host-only materialization with adaptive public PNG transport, strict private diary and guarded same-operation continuity.",
     "before_assessment": "R4.2 separate probe was refuted by physical journal mutation; previous profile could not distribute the four helpers.",
-    "after_assessment": "Authentic CI on 466542fc passed roadmap and census, but refuted GOLD first-message contract and complete anatomy snapshot. Source guard also excluded REVOKED despite the existing no-creation dialogue oracle. Restore original contract, regenerate historical anatomy from authentic predecessor tree, and retain revocation safety; exact corrected successor CI required. Subsequent native qualification on 1d59c39b failed; source inspection identified two inherited prompt clauses still missing. Restore the complete PR167 prompt except the two necessary R4.3 lines; rebind all source witnesses. Exact new voting CI required. Native Product Integrity diagnosed DOC semantic governance on 1d59c39b. README has 1498 whitespace-delimited words and current semantic binding; compression.candidate_readme_blob retained the predecessor. Reconcile only the stale pointer and provenance. Native R2 avatar source oracle on 1c853493 refuted the literal presentation guard after capitalization drift; restore the inherited clause for every transport, with all nine source-clause lesions and neutral control checked in isolation. Native replay required.",
+    "after_assessment": "Authentic CI on 466542fc passed roadmap and census, but refuted GOLD first-message contract and complete anatomy snapshot. Source guard also excluded REVOKED despite the existing no-creation dialogue oracle. Restore original contract, regenerate historical anatomy from authentic predecessor tree, and retain revocation safety; exact corrected successor CI required. Subsequent native qualification on 1d59c39b failed; source inspection identified two inherited prompt clauses still missing. Restore the complete PR167 prompt except the two necessary R4.3 lines; rebind all source witnesses. Exact new voting CI required. Native Product Integrity diagnosed DOC semantic governance on 1d59c39b. README has 1498 whitespace-delimited words and current semantic binding; compression.candidate_readme_blob retained the predecessor. Reconcile only the stale pointer and provenance. Native R2 avatar source oracle on 1c853493 refuted the literal presentation guard after capitalization drift; restore the inherited clause for every transport, with all nine source-clause lesions and neutral control checked in isolation. Native replay required. Native OS/1.3 guided reader oracle on ba41df19 rejected replacement of the compact inline necessary condition. Restore that condition and require exhaustion of all eligible adaptive routes before title-only. All eight extracted source checks pass; clause deletion rejected and neutral accepted. Separate native qualification failure remains diagnostically unresolved until replay.",
     "next_action": "Run native exact-source regression, regenerate census, and resolve failures before reviewer acceptance.",
     "rollback": "Revert reviewed successor on an authorized fresh session only; preserve original pin, pending IDs, opt-out and no replay.",
     "external": "BLOCKED_EXTERNAL",
@@ -2322,6 +2322,12 @@
         "hypothesis": "R2 adaptive transport retains every inherited avatar source invariant",
         "counterexample": "Both native Product Integrity runs rejected the case-sensitive display-verification clause on 1c853493; isolated restoration retains all nine clauses and rejects each individual deletion",
         "oracle": "R2 voice avatar exact canonical bytes and physical lesions",
+        "status": "REFUTED"
+      },
+      {
+        "hypothesis": "R0 adaptive fallback preserves the inherited preference for verified compact inline rendering",
+        "counterexample": "Both native Product Integrity runs on ba41df19 reject the missing necessary-condition clause",
+        "oracle": "test/w4-guided-reader.test.mjs OS/1.3 source rules",
         "status": "REFUTED"
       }
     ],
