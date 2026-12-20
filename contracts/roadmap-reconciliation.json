@@ -4,11 +4,11 @@
   "benchmark_blob": "24378f0428fefe3dcdbe4caa546c7f11b8b4cc54",
   "candidate_blob": "24378f0428fefe3dcdbe4caa546c7f11b8b4cc54",
   "source_status": "SESSION_PROPOSAL_REPORTED",
-  "origin": "R4.4 Edge Qualification actual laboratory roadmap and inherited prior recorded plan; comparator executed over authenticated source objects, native checkout prepare/verify remains required.",
+  "origin": "R4.4 Edge Qualification and inline geometry successor actual laboratory proposal, with inherited plan; exact authenticated Git objects and native comparator verification required.",
   "authority": "PROPOSAL_ONLY_NO_APPROVAL",
   "relay": "REQUIRED_NOT_ATTESTED",
   "selected": "E2:H2-H6",
-  "next_action": "Run exact candidate native prepare, inventory, census and inherited voting CI; keep native inline and independent review open.",
+  "next_action": "Execute full successor native CI, reconcile census receipt from actual runner and test distinct geometry surface with real client witness; do not merge.",
   "session": {
     "global": [
       {
@@ -591,8 +591,8 @@
         "scope": "EXTERNAL",
         "status": "BLOCKED_EXTERNAL",
         "owner": "Existing Host and independent evidence owner; Core unchanged",
-        "positive": "R4.4 Edge Qualification DoDa and named oracle; scoped observations only",
-        "negative": "Separate diagnostic or synthetic raster cannot close native placement.",
+        "positive": "Source-bound 34x34 grayscale geometry candidate may qualify a distinct inline surface after observed actual R0 and new original A/R2 placement; actual witness remains open.",
+        "negative": "A visible synthetic sample, raster fixture, source data or callback is not native placement; deny missing original, invalid geometry, no A or refuted adapter.",
         "oracle": "test/host-brand-surface.test.mjs; actual client witness for external leaves",
         "rollback": "Reverse authorized exact successor on a fresh qualified source pin; never replay a live turn."
       },
@@ -606,6 +606,17 @@
         "negative": "No user or browser witness means no native acceptance.",
         "oracle": "test/host-brand-surface.test.mjs; actual client witness for external leaves",
         "rollback": "Reverse authorized exact successor on a fresh qualified source pin; never replay a live turn."
+      },
+      {
+        "id": "R44.L12",
+        "title": "Verified-source quantized geometry with explicit approximation",
+        "scope": "SOURCE+TARGET_RUNTIME",
+        "status": "PASS_SCOPED_LAB",
+        "owner": "Existing Host presentation owner",
+        "positive": "Two canonical PNGs, 34x34 16-level grayscale on white; maximum grayscale quantization error 8/255 locally, 160 added assertions, 7 physical mutants rejected, positive restored.",
+        "negative": "Corrupt original, role substitution, invalid geometry hash, no scope, missing A, denied or aliased adapter, or false visibility must fail.",
+        "oracle": "test/host-brand-surface.test.mjs",
+        "rollback": "Disable geometry and retain original qualified routes or explicit EDGE; no Core/session effect."
       }
     ],
     "reticulum": [
@@ -861,6 +872,22 @@
         "owner": "Independent actual client observer",
         "oracle": "Actual same-frame native witness; not synthetic image",
         "rollback": "Keep title-only and visible EDGE."
+      },
+      {
+        "id": "R44.GEOMETRY_CANDIDATE",
+        "title": "Inline geometry is distinct from original-image transport and not a display receipt",
+        "needs": [
+          "R44.L1",
+          "R44.L2",
+          "R44.L12",
+          "R44.L10",
+          "R44.L11"
+        ],
+        "scope": "SOURCE+TARGET_RUNTIME+EXTERNAL",
+        "status": "PARTIAL",
+        "owner": "Existing Host and actual client observer",
+        "oracle": "test/host-brand-surface.test.mjs plus actual native R0/R2 visibility and accessibility",
+        "rollback": "Disable geometry; do not retry an uncertain effect or refuted surface."
       }
     ],
     "local": [
@@ -1153,6 +1180,10 @@
         "fields": []
       },
       {
+        "id": "SESSION_ONLY:GLOBAL:R44.L12",
+        "fields": []
+      },
+      {
         "id": "SESSION_ONLY:GLOBAL:R44.L2",
         "fields": []
       },
@@ -1282,6 +1313,10 @@
       },
       {
         "id": "SESSION_ONLY:RETICULUM:R4.T6",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:RETICULUM:R44.GEOMETRY_CANDIDATE",
         "fields": []
       },
       {
@@ -1581,6 +1616,10 @@
         "fields": []
       },
       {
+        "id": "SESSION_ONLY:GLOBAL:R44.L12",
+        "fields": []
+      },
+      {
         "id": "SESSION_ONLY:GLOBAL:R44.L2",
         "fields": []
       },
@@ -1710,6 +1749,10 @@
       },
       {
         "id": "SESSION_ONLY:RETICULUM:R4.T6",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:RETICULUM:R44.GEOMETRY_CANDIDATE",
         "fields": []
       },
       {
@@ -2201,6 +2244,12 @@
       "evidence": "R4.4 Edge Qualification bundle sha256:224b2826695a56d5f9050b41117e69ae01fdd46dd590ebcf9695375cffbdae2f; exact source and native CI pending."
     },
     {
+      "id": "SESSION_ONLY:GLOBAL:R44.L12",
+      "action": "KEEP_GAP",
+      "reason": "Keep geometry trial and actual external acceptance separate from canonical phase closure; native UI witness remains absent.",
+      "evidence": "160 new scoped assertions and seven physical counterexamples; no external promotion."
+    },
+    {
       "id": "SESSION_ONLY:GLOBAL:R44.L2",
       "action": "KEEP_GAP",
       "reason": "Retain R4.4 bounded Host qualification separately from the canonical route; no historical AND closure or native promotion.",
@@ -2361,6 +2410,12 @@
       "action": "KEEP_GAP",
       "reason": "Preserve explicit prior or new session/canonical difference; no canonical scope or external gate promotion.",
       "evidence": "R4.3 project 574d8ef9f419e45dc475ab7fda56b907b0b447ae1d92f6b2adf9bc5f83e63212"
+    },
+    {
+      "id": "SESSION_ONLY:RETICULUM:R44.GEOMETRY_CANDIDATE",
+      "action": "KEEP_GAP",
+      "reason": "Keep geometry trial and actual external acceptance separate from canonical phase closure; native UI witness remains absent.",
+      "evidence": "160 new scoped assertions and seven physical counterexamples; no external promotion."
     },
     {
       "id": "SESSION_ONLY:RETICULUM:R44.HOST_GRAPH",
@@ -2532,12 +2587,12 @@
       {
         "path": "contracts/documentation-reader-dod.json",
         "before": "100644 blob 7d83404213abab156cca113da6f4e665bde1811e",
-        "after": "100644 blob 0175a270021d30dceb9ef3a53c0d8898a94ac698"
+        "after": "100644 blob 32024b116a49069cd2ac95c02a0c440fc3cc08a9"
       },
       {
         "path": "contracts/repository-simplification-decisions.json",
         "before": "100644 blob 6ac703e6562de45e82caee113e48bd40dc570db8",
-        "after": "100644 blob 607bd3c1458c788135fb58d15e5c67b14f7547d2"
+        "after": "100644 blob 05c2a65545d39e0dd01e1030945a40bcacb5ef39"
       },
       {
         "path": "docs/MCP_FIRST_DEVELOPER.md",
@@ -2547,12 +2602,12 @@
       {
         "path": "project/INSTALL_SESSION_CHAT.md",
         "before": "100644 blob 241d1bb94d70556bdaba81c3252608020881fb27",
-        "after": "100644 blob 30feaeaa67da3f5e70f933ce591cb0c5db233117"
+        "after": "100644 blob c9de53dcf91c57f9796dced0623e563dfb4315d8"
       },
       {
         "path": "project/ONESHELL_PRESENTATION.md",
         "before": "100644 blob f93f9b7e0c2920f0f6ee898b07ee2a68a29a362a",
-        "after": "100644 blob 18c144f5bd14b7587bf5cc796a7ec019e50c7492"
+        "after": "100644 blob 0c7aeb60635497f2e8c5ab924e2c63fecf053eca"
       },
       {
         "path": "project/PROMPT.md",
@@ -2560,23 +2615,28 @@
         "after": "100644 blob ea3cbde6a158330ec697df936e868b178d44f708"
       },
       {
+        "path": "scripts/cognitive-qualification-check.mjs",
+        "before": "100644 blob 61385833019ca72d12f8a97909d6903c42f1d71d",
+        "after": "100644 blob cd2569fcde0edb621ccecfc64dbc3fc66092e8bb"
+      },
+      {
         "path": "scripts/host-brand-plan.py",
         "before": "100644 blob d139882d7834367cf7e5c095a01c02ffcdedd51f",
-        "after": "100644 blob 0465072f8a08e104b089fa0de8e68cc4bd585a2f"
+        "after": "100644 blob 8f5582946285e813eeb509f832d681609f3949fa"
       },
       {
         "path": "test/host-brand-surface.test.mjs",
         "before": null,
-        "after": "100644 blob c9ddf17f0ea14770778b8fb6bf8304ace654b557"
+        "after": "100644 blob c1316a74db1a028dafc9b521d80b21bc094724a9"
       }
     ],
     "before_next": "ENGINEERING",
     "after_next": "ENGINEERING",
     "decision": "REPLAN",
-    "intent": "Transplant the minimal R4.4 Host graphic transport while preserving all authority and runtime boundaries.",
-    "before_assessment": "R4.3 native inline sandbox output was reported invisible despite exact canonical PNG acquisition; separate diagnostic emission is distinct.",
-    "after_assessment": "Exact R4.4 laboratory planner and oracle blobs transplanted; 383 assertions pass, 19 physical source mutants rejected, baseline restored. Exact candidate previously returned two public PNG outputs in separate diagnostic mode. Native R0/R2, client repeatability, full candidate CI and independent review remain open.",
-    "next_action": "Execute the native canonical prepare/verify, source census, handoff rebuild and inherited voting CI; retain native visual debt and independent review.",
+    "intent": "Qualify distinct source-derived inline geometry on R0/R2 without changing A or Core; preserve diagnostic and inherited gates.",
+    "before_assessment": "Original PNG sandbox inline was refuted, separate diagnostic confirmed; previous PR169 native qualification failed with inaccessible precise logs. Exact original child groups subsequently passed (38/130 tests), second took 166184 ms against 180000 ms timeout.",
+    "after_assessment": "Geometry candidate adds 160 checks (total 543), seven targeted physical mutants killed with restored positive; original PNG verified, 34px grayscale derivative explicitly lossy. Native UI placement and accessibility remain unverified. Qualification timeout budget 300000 ms and typed diagnostic, no removed tests or altered pass conditions. Original CI root cause remains unconfirmed; exact new HEAD required.",
+    "next_action": "Execute full successor native CI, reconcile census receipt from actual runner and test distinct geometry surface with real client witness; do not merge.",
     "rollback": "Revert the authorized source successor and regenerate its governance for a fresh source pin only; never restart or replay a live session.",
     "external": "BLOCKED_EXTERNAL",
     "attestation": "HOST_REPORTED_NOT_INDEPENDENTLY_ATTESTED",
@@ -2598,6 +2658,24 @@
         "counterexample": "Full voting CI or census could refute any affected contract or consumer.",
         "oracle": "Native GitHub Actions exact candidate voting CI",
         "status": "NOT_RUN"
+      },
+      {
+        "hypothesis": "An unscoped geometry plan or direct helper can safely imply qualified inline placement",
+        "counterexample": "Seven actual code lesions include opt-in, scope, denied alias, original digest, geometry digest, direct no-A and forged visibility; each rejected by native oracle blocks.",
+        "oracle": "test/host-brand-surface.test.mjs isolated mutation replay",
+        "status": "REFUTED"
+      },
+      {
+        "hypothesis": "The inherited qualification child always completes with ample 180-second budget",
+        "counterexample": "Exact old HEAD diagnostic passed 130 tests in 166184 ms (92.3 percent of budget); original gate failure precise status unavailable.",
+        "oracle": "GitHub Actions read-only run 50673666706",
+        "status": "REFUTED"
+      },
+      {
+        "hypothesis": "Geometry candidate already establishes real native R0/R2 and accessible text",
+        "counterexample": "No current independent actual native admitted-A witness; geometry is an approximation, not the original PNG.",
+        "oracle": "Actual user/client observation and new admitted frame",
+        "status": "BLOCKED_EXTERNAL"
       }
     ],
     "enterprise": {
@@ -2605,10 +2683,10 @@
       "destination": "TECHNICAL_ENTERPRISE_CANDIDATE_NOT_RELEASE",
       "selected_obligation": "E2:H2-H6",
       "next_obligation": "E2:H2-H6",
-      "alternative": "Preserve title-only fallback and explicitly requested diagnostic; no new renderer or Core dependency.",
-      "risk": "Native rendering and accessibility are not attested by returned callbacks, synthetic fixtures, or source tests.",
-      "survivors": "Full native checkout prepare/verify, census, CI, actual installed Host and native placement/accessibility, independent review.",
-      "stop_or_replan_reason": "R4.3 actual visibility failure refutes native transport inference; R4.4 advances separate output only.",
+      "alternative": "Keep original eligible PNG priority; source-bound geometry only if distinct scoped surface is available, otherwise title/EDGE or explicit separate diagnostic.",
+      "risk": "Quantized opaque white derivative, native UI/accessibility not attested; original qualification error cause not available, bounded timeout adjusted based on measured margin.",
+      "survivors": "Native final-head CI, actual same-frame R0/R2 new admitted A, client accessibility and repeatability, independent review.",
+      "stop_or_replan_reason": "Native image-reference display failed; separate output does not meet native geometry obligation. Candidate changes representation, not cognitive authority.",
       "impacts": {
         "BOOTSTRAP": {
           "decision": "UNKNOWN",
@@ -2620,12 +2698,13 @@
             "project/ONESHELL_PRESENTATION.md",
             "project/PROMPT.md"
           ],
-          "reason": "Host-only R4.4 and mandatory repository metadata; no Core or diary behavior altered.",
-          "consumer_evidence": "Exact source readback and isolated 383 assertions / 19 physical mutants; full successor consumer and handoff verification pending.",
+          "reason": "Host-only source-derived geometry, unchanged installed prompt delegation and Core; separate qualification-runner budget correction.",
+          "consumer_evidence": "Exact local geometry and inherited checks 543/543, 7/7 new physical mutants, old native child groups pass in isolated diagnosis; new final-head CI and actual client remain required.",
           "oracles": [
             "test/host-brand-surface.test.mjs",
             "test/oneshell-field3-test.py",
-            "test/session-handoff.test.mjs"
+            "test/session-handoff.test.mjs",
+            "scripts/cognitive-qualification-check.mjs"
           ]
         },
         "HANDOFF": {
@@ -2638,12 +2717,13 @@
             "project/ONESHELL_PRESENTATION.md",
             "project/PROMPT.md"
           ],
-          "reason": "Host-only R4.4 and mandatory repository metadata; no Core or diary behavior altered.",
-          "consumer_evidence": "Exact source readback and isolated 383 assertions / 19 physical mutants; full successor consumer and handoff verification pending.",
+          "reason": "Host-only source-derived geometry, unchanged installed prompt delegation and Core; separate qualification-runner budget correction.",
+          "consumer_evidence": "Exact local geometry and inherited checks 543/543, 7/7 new physical mutants, old native child groups pass in isolated diagnosis; new final-head CI and actual client remain required.",
           "oracles": [
             "test/host-brand-surface.test.mjs",
             "test/oneshell-field3-test.py",
-            "test/session-handoff.test.mjs"
+            "test/session-handoff.test.mjs",
+            "scripts/cognitive-qualification-check.mjs"
           ]
         },
         "PROMPT": {
@@ -2653,12 +2733,13 @@
             "project/ONESHELL_PRESENTATION.md",
             "project/PROMPT.md"
           ],
-          "reason": "Host-only R4.4 and mandatory repository metadata; no Core or diary behavior altered.",
-          "consumer_evidence": "Exact source readback and isolated 383 assertions / 19 physical mutants; full successor consumer and handoff verification pending.",
+          "reason": "Host-only source-derived geometry, unchanged installed prompt delegation and Core; separate qualification-runner budget correction.",
+          "consumer_evidence": "Exact local geometry and inherited checks 543/543, 7/7 new physical mutants, old native child groups pass in isolated diagnosis; new final-head CI and actual client remain required.",
           "oracles": [
             "test/host-brand-surface.test.mjs",
             "test/oneshell-field3-test.py",
-            "test/session-handoff.test.mjs"
+            "test/session-handoff.test.mjs",
+            "scripts/cognitive-qualification-check.mjs"
           ]
         },
         "ONESHELL": {
@@ -2668,12 +2749,13 @@
             "project/ONESHELL_PRESENTATION.md",
             "project/PROMPT.md"
           ],
-          "reason": "Host-only R4.4 and mandatory repository metadata; no Core or diary behavior altered.",
-          "consumer_evidence": "Exact source readback and isolated 383 assertions / 19 physical mutants; full successor consumer and handoff verification pending.",
+          "reason": "Host-only source-derived geometry, unchanged installed prompt delegation and Core; separate qualification-runner budget correction.",
+          "consumer_evidence": "Exact local geometry and inherited checks 543/543, 7/7 new physical mutants, old native child groups pass in isolated diagnosis; new final-head CI and actual client remain required.",
           "oracles": [
             "test/host-brand-surface.test.mjs",
             "test/oneshell-field3-test.py",
-            "test/session-handoff.test.mjs"
+            "test/session-handoff.test.mjs",
+            "scripts/cognitive-qualification-check.mjs"
           ]
         },
         "INSTALL_GUIDE": {
@@ -2683,12 +2765,13 @@
             "project/ONESHELL_PRESENTATION.md",
             "project/PROMPT.md"
           ],
-          "reason": "Host-only R4.4 and mandatory repository metadata; no Core or diary behavior altered.",
-          "consumer_evidence": "Exact source readback and isolated 383 assertions / 19 physical mutants; full successor consumer and handoff verification pending.",
+          "reason": "Host-only source-derived geometry, unchanged installed prompt delegation and Core; separate qualification-runner budget correction.",
+          "consumer_evidence": "Exact local geometry and inherited checks 543/543, 7/7 new physical mutants, old native child groups pass in isolated diagnosis; new final-head CI and actual client remain required.",
           "oracles": [
             "test/host-brand-surface.test.mjs",
             "test/oneshell-field3-test.py",
-            "test/session-handoff.test.mjs"
+            "test/session-handoff.test.mjs",
+            "scripts/cognitive-qualification-check.mjs"
           ]
         },
         "DIARY": {
@@ -2698,12 +2781,13 @@
             "project/ONESHELL_PRESENTATION.md",
             "project/PROMPT.md"
           ],
-          "reason": "Host-only R4.4 and mandatory repository metadata; no Core or diary behavior altered.",
-          "consumer_evidence": "Exact source readback and isolated 383 assertions / 19 physical mutants; full successor consumer and handoff verification pending.",
+          "reason": "Host-only source-derived geometry, unchanged installed prompt delegation and Core; separate qualification-runner budget correction.",
+          "consumer_evidence": "Exact local geometry and inherited checks 543/543, 7/7 new physical mutants, old native child groups pass in isolated diagnosis; new final-head CI and actual client remain required.",
           "oracles": [
             "test/host-brand-surface.test.mjs",
             "test/oneshell-field3-test.py",
-            "test/session-handoff.test.mjs"
+            "test/session-handoff.test.mjs",
+            "scripts/cognitive-qualification-check.mjs"
           ]
         }
       },
