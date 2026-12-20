@@ -4,11 +4,11 @@
   "benchmark_blob": "24378f0428fefe3dcdbe4caa546c7f11b8b4cc54",
   "candidate_blob": "24378f0428fefe3dcdbe4caa546c7f11b8b4cc54",
   "source_status": "SESSION_PROPOSAL_REPORTED",
-  "origin": "R4.4 Edge Qualification and inline geometry successor actual laboratory proposal, with inherited plan; exact authenticated Git objects and native comparator verification required.",
+  "origin": "R4.4 cumulative Edge, geometry and Refinement III laboratory proposal, authorized transplant and bounded human diagnostic acceptance; exact authenticated Git object comparison; native verification required.",
   "authority": "PROPOSAL_ONLY_NO_APPROVAL",
   "relay": "REQUIRED_NOT_ATTESTED",
   "selected": "E2:H2-H6",
-  "next_action": "Execute full successor native CI, reconcile census receipt from actual runner and test distinct geometry surface with real client witness; do not merge.",
+  "next_action": "Run authentic native preparation, inventory, census and final-head voting CI; qualify actual new admitted R0/R2 and accessible repeatability separately; no merge.",
   "session": {
     "global": [
       {
@@ -591,7 +591,7 @@
         "scope": "EXTERNAL",
         "status": "BLOCKED_EXTERNAL",
         "owner": "Existing Host and independent evidence owner; Core unchanged",
-        "positive": "Source-bound 34x34 grayscale geometry candidate may qualify a distinct inline surface after observed actual R0 and new original A/R2 placement; actual witness remains open.",
+        "positive": "Source-bound 34x34 grayscale geometry candidate may qualify a distinct inline surface after observed actual R0 and new original A/R2 placement; actual witness remains open. The actual diagnostic geometry surface was reported visible for both roles, initially pixelated; the human owner subsequently accepted Refinement III visual quality. This does not close actual native placement beside newly admitted original A or current exact successor adoption.",
         "negative": "A visible synthetic sample, raster fixture, source data or callback is not native placement; deny missing original, invalid geometry, no A or refuted adapter.",
         "oracle": "test/host-brand-surface.test.mjs; actual client witness for external leaves",
         "rollback": "Reverse authorized exact successor on a fresh qualified source pin; never replay a live turn."
@@ -617,6 +617,17 @@
         "negative": "Corrupt original, role substitution, invalid geometry hash, no scope, missing A, denied or aliased adapter, or false visibility must fail.",
         "oracle": "test/host-brand-surface.test.mjs",
         "rollback": "Disable geometry and retain original qualified routes or explicit EDGE; no Core/session effect."
+      },
+      {
+        "id": "R44.L13",
+        "title": "Accepted source-bound Refinement III contours and bounded exact decoder",
+        "scope": "SOURCE+TARGET_RUNTIME+HUMAN_DIAGNOSTIC",
+        "status": "PASS_SCOPED_LAB",
+        "owner": "Existing Host presentation owner; human diagnostic quality witness",
+        "positive": "Verified two canonical originals; 226 completed lab configurations, 141 lab checks, 12/12 improved role-size comparisons under two local reference measures, accepted diagnostic visual quality. Exact successor planner and decoder replay with 163 added Python assertions, 2 exact output path hashes and 11 JS negative controls; 37 cumulative physical mutants killed and baseline restored.",
+        "negative": "Wrong role/source/pin/profile, altered geometry or decoder, invalid bounds/opacity, no admission, unscoped/denied/aliased adapter, false visibility or silent degradation must fail. A diagnostic quality witness is not actual native R2 or repeatability.",
+        "oracle": "test/host-brand-surface.test.mjs; R4.4 Refinement III cumulative lab digest d2f984e0b44558aeea77ce6fa6af5df8b30e4953143d8cb6186542e56e4364a3; separate actual client witness",
+        "rollback": "Disable inline_contour_512 on a qualified fresh pin; preserve original routes and existing EDGE, no live replay or state change."
       }
     ],
     "reticulum": [
@@ -888,6 +899,24 @@
         "owner": "Existing Host and actual client observer",
         "oracle": "test/host-brand-surface.test.mjs plus actual native R0/R2 visibility and accessibility",
         "rollback": "Disable geometry; do not retry an uncertain effect or refuted surface."
+      },
+      {
+        "id": "R44.REFINEMENT_III",
+        "title": "Accepted compact cubic derivative is not exact PNG or native cognitive frame acceptance",
+        "needs": [
+          "R44.L1",
+          "R44.L2",
+          "R44.L12",
+          "R44.L13",
+          "R44.L9",
+          "R44.L10",
+          "R44.L11"
+        ],
+        "scope": "SOURCE+TARGET_RUNTIME+EXTERNAL",
+        "status": "PARTIAL",
+        "owner": "Existing Host and actual client observer",
+        "oracle": "Exact source-bound decoder output hashes plus current native CI and actual frame-bound client evidence",
+        "rollback": "Select another eligible original route or truthful title/EDGE, never retry a denied/uncertain effect."
       }
     ],
     "local": [
@@ -1184,6 +1213,10 @@
         "fields": []
       },
       {
+        "id": "SESSION_ONLY:GLOBAL:R44.L13",
+        "fields": []
+      },
+      {
         "id": "SESSION_ONLY:GLOBAL:R44.L2",
         "fields": []
       },
@@ -1325,6 +1358,10 @@
       },
       {
         "id": "SESSION_ONLY:RETICULUM:R44.NATIVE_AND",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:RETICULUM:R44.REFINEMENT_III",
         "fields": []
       },
       {
@@ -1620,6 +1657,10 @@
         "fields": []
       },
       {
+        "id": "SESSION_ONLY:GLOBAL:R44.L13",
+        "fields": []
+      },
+      {
         "id": "SESSION_ONLY:GLOBAL:R44.L2",
         "fields": []
       },
@@ -1761,6 +1802,10 @@
       },
       {
         "id": "SESSION_ONLY:RETICULUM:R44.NATIVE_AND",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:RETICULUM:R44.REFINEMENT_III",
         "fields": []
       },
       {
@@ -2250,6 +2295,12 @@
       "evidence": "160 new scoped assertions and seven physical counterexamples; no external promotion."
     },
     {
+      "id": "SESSION_ONLY:GLOBAL:R44.L13",
+      "action": "KEEP_GAP",
+      "reason": "Keep accepted diagnostic visual quality, exact source replay and actual native frame acceptance separate; no canonical historical AND closure.",
+      "evidence": "R4.4 Refinement III lab digest d2f984e0b44558aeea77ce6fa6af5df8b30e4953143d8cb6186542e56e4364a3; user accepted diagnostic quality; actual new admitted R2 and final-head CI open."
+    },
+    {
       "id": "SESSION_ONLY:GLOBAL:R44.L2",
       "action": "KEEP_GAP",
       "reason": "Retain R4.4 bounded Host qualification separately from the canonical route; no historical AND closure or native promotion.",
@@ -2428,6 +2479,12 @@
       "action": "KEEP_GAP",
       "reason": "Retain R4.4 bounded Host qualification separately from the canonical route; no historical AND closure or native promotion.",
       "evidence": "R4.4 Edge Qualification bundle sha256:224b2826695a56d5f9050b41117e69ae01fdd46dd590ebcf9695375cffbdae2f; exact source and native CI pending."
+    },
+    {
+      "id": "SESSION_ONLY:RETICULUM:R44.REFINEMENT_III",
+      "action": "KEEP_GAP",
+      "reason": "Keep accepted diagnostic visual quality, exact source replay and actual native frame acceptance separate; no canonical historical AND closure.",
+      "evidence": "R4.4 Refinement III lab digest d2f984e0b44558aeea77ce6fa6af5df8b30e4953143d8cb6186542e56e4364a3; user accepted diagnostic quality; actual new admitted R2 and final-head CI open."
     }
   ],
   "source_decisions": [],
@@ -2587,12 +2644,12 @@
       {
         "path": "contracts/documentation-reader-dod.json",
         "before": "100644 blob 7d83404213abab156cca113da6f4e665bde1811e",
-        "after": "100644 blob 32024b116a49069cd2ac95c02a0c440fc3cc08a9"
+        "after": "100644 blob 5f7c1c3813e8da871847c532b0c7c28144f97271"
       },
       {
         "path": "contracts/repository-simplification-decisions.json",
         "before": "100644 blob 6ac703e6562de45e82caee113e48bd40dc570db8",
-        "after": "100644 blob 05c2a65545d39e0dd01e1030945a40bcacb5ef39"
+        "after": "100644 blob e9bbf64e100e678102d92548f25e3fd96a3bcdc4"
       },
       {
         "path": "docs/MCP_FIRST_DEVELOPER.md",
@@ -2602,12 +2659,12 @@
       {
         "path": "project/INSTALL_SESSION_CHAT.md",
         "before": "100644 blob 241d1bb94d70556bdaba81c3252608020881fb27",
-        "after": "100644 blob c9de53dcf91c57f9796dced0623e563dfb4315d8"
+        "after": "100644 blob d163213b4902bf88444da8f3366e5769e8e2d784"
       },
       {
         "path": "project/ONESHELL_PRESENTATION.md",
         "before": "100644 blob f93f9b7e0c2920f0f6ee898b07ee2a68a29a362a",
-        "after": "100644 blob 0c7aeb60635497f2e8c5ab924e2c63fecf053eca"
+        "after": "100644 blob 48f21fab5b2c0d3eb27cb7ddd1ff7a9678f6bbf2"
       },
       {
         "path": "project/PROMPT.md",
@@ -2622,21 +2679,21 @@
       {
         "path": "scripts/host-brand-plan.py",
         "before": "100644 blob d139882d7834367cf7e5c095a01c02ffcdedd51f",
-        "after": "100644 blob 8f5582946285e813eeb509f832d681609f3949fa"
+        "after": "100644 blob ea55846b1d174bf202d1133bf1a09237b065b725"
       },
       {
         "path": "test/host-brand-surface.test.mjs",
         "before": null,
-        "after": "100644 blob c1316a74db1a028dafc9b521d80b21bc094724a9"
+        "after": "100644 blob bd5da2153fc37b02529af4a0a3b38bf164a454a7"
       }
     ],
     "before_next": "ENGINEERING",
     "after_next": "ENGINEERING",
     "decision": "REPLAN",
-    "intent": "Qualify distinct source-derived inline geometry on R0/R2 without changing A or Core; preserve diagnostic and inherited gates.",
-    "before_assessment": "Original PNG sandbox inline was refuted, separate diagnostic confirmed; previous PR169 native qualification failed with inaccessible precise logs. Exact original child groups subsequently passed (38/130 tests), second took 166184 ms against 180000 ms timeout.",
-    "after_assessment": "Geometry candidate adds 160 checks (total 543), seven targeted physical mutants killed with restored positive; original PNG verified, 34px grayscale derivative explicitly lossy. Native UI placement and accessibility remain unverified. Qualification timeout budget 300000 ms and typed diagnostic, no removed tests or altered pass conditions. Original CI root cause remains unconfirmed; exact new HEAD required.",
-    "next_action": "Execute full successor native CI, reconcile census receipt from actual runner and test distinct geometry surface with real client witness; do not merge.",
+    "intent": "Transplant accepted Refinement III compact source-bound geometry in existing Host owner; preserve all inherited routes, oracles, state and authority.",
+    "before_assessment": "Prior PR169 HEAD 4da1bea8e5f22ba05f43f6b792cff6ad4a005c62 had 21/21 workflows successful. Both initial inline geometry roles were reported visible but pixelated; successive local refinements selected compact cubic contours. Human owner accepted diagnostic visual quality of Refinement III.",
+    "after_assessment": "Exact laboratory archive manifest (43/43 entries) and standalone replay checked. Exact candidate planner/test blobs verified. 163 new Python assertions, 2 exact output path hashes, 11 decoder negative controls; five native test groups locally pass, 37 physical source mutants killed, restored positive. Geometry remains lossy and source-bound; actual native R2/accessibility/repeatability and final successor CI open. Core, assets, inherited workflow sources unchanged.",
+    "next_action": "Run authentic native preparation, inventory, census and final-head voting CI; qualify actual new admitted R0/R2 and accessible repeatability separately; no merge.",
     "rollback": "Revert the authorized source successor and regenerate its governance for a fresh source pin only; never restart or replay a live session.",
     "external": "BLOCKED_EXTERNAL",
     "attestation": "HOST_REPORTED_NOT_INDEPENDENTLY_ATTESTED",
@@ -2676,6 +2733,24 @@
         "counterexample": "No current independent actual native admitted-A witness; geometry is an approximation, not the original PNG.",
         "oracle": "Actual user/client observation and new admitted frame",
         "status": "BLOCKED_EXTERNAL"
+      },
+      {
+        "hypothesis": "Visible 34px grid is sufficient for accepted visual quality",
+        "counterexample": "Human report of pixelation despite both images visible; source-derived cubic contours improve all 12 role/size comparisons vs Refinement II under two local measures.",
+        "oracle": "Refinement III local comparison and bounded human diagnostic quality acceptance",
+        "status": "REFUTED"
+      },
+      {
+        "hypothesis": "Compact accepted geometry or reference decoder can be changed without detection",
+        "counterexample": "37 cumulative physical source lesions rejected, including 11 new planner lesions; exact restored positive and two independently pinned path digests.",
+        "oracle": "test/host-brand-surface.test.mjs and isolated cumulative physical replay",
+        "status": "PASS_SCOPED"
+      },
+      {
+        "hypothesis": "Accepted diagnostic quality plus green predecessor CI proves final native placement and accessibility",
+        "counterexample": "No current successor installed-client evidence or actual newly admitted original A frame; new exact-head CI required.",
+        "oracle": "Actual native client witness and voting successor CI",
+        "status": "BLOCKED_EXTERNAL"
       }
     ],
     "enterprise": {
@@ -2683,10 +2758,10 @@
       "destination": "TECHNICAL_ENTERPRISE_CANDIDATE_NOT_RELEASE",
       "selected_obligation": "E2:H2-H6",
       "next_obligation": "E2:H2-H6",
-      "alternative": "Keep original eligible PNG priority; source-bound geometry only if distinct scoped surface is available, otherwise title/EDGE or explicit separate diagnostic.",
-      "risk": "Quantized opaque white derivative, native UI/accessibility not attested; original qualification error cause not available, bounded timeout adjusted based on measured margin.",
-      "survivors": "Native final-head CI, actual same-frame R0/R2 new admitted A, client accessibility and repeatability, independent review.",
-      "stop_or_replan_reason": "Native image-reference display failed; separate output does not meet native geometry obligation. Candidate changes representation, not cognitive authority.",
+      "alternative": "Keep eligible original PNG priority, then accepted source-bound contours on actually supported scoped shape surface; retain legacy geometry and explicit separate diagnostic, no silent degradation.",
+      "risk": "Lossy visual derivative, client adoption/accessibility and real R2 not attested; final-head native CI required; no release or new authority.",
+      "survivors": "Native final-head CI, actual same-frame R0/R2 beside new admitted A, client accessibility and repeatability, independent review.",
+      "stop_or_replan_reason": "Human report refuted sufficiency of grid quality; bounded Refinement III accepted diagnostically, no global native acceptance promotion.",
       "impacts": {
         "BOOTSTRAP": {
           "decision": "UNKNOWN",
@@ -2698,13 +2773,13 @@
             "project/ONESHELL_PRESENTATION.md",
             "project/PROMPT.md"
           ],
-          "reason": "Host-only source-derived geometry, unchanged installed prompt delegation and Core; separate qualification-runner budget correction.",
-          "consumer_evidence": "Exact local geometry and inherited checks 543/543, 7/7 new physical mutants, old native child groups pass in isolated diagnosis; new final-head CI and actual client remain required.",
+          "reason": "Existing Host planner carries exact accepted source-bound compact contours and reference decoder; unchanged Core, assets, installed prompt delegation and diary behavior.",
+          "consumer_evidence": "Exact local five-group replay (543 inherited +163 new Python assertions, two path digests and 11 JS negative controls), 37 cumulative physical mutants; predecessor 21/21 CI; final successor and actual client evidence remain required.",
           "oracles": [
             "test/host-brand-surface.test.mjs",
             "test/oneshell-field3-test.py",
             "test/session-handoff.test.mjs",
-            "scripts/cognitive-qualification-check.mjs"
+            "scripts/roadmap-alignment.mjs"
           ]
         },
         "HANDOFF": {
@@ -2717,13 +2792,13 @@
             "project/ONESHELL_PRESENTATION.md",
             "project/PROMPT.md"
           ],
-          "reason": "Host-only source-derived geometry, unchanged installed prompt delegation and Core; separate qualification-runner budget correction.",
-          "consumer_evidence": "Exact local geometry and inherited checks 543/543, 7/7 new physical mutants, old native child groups pass in isolated diagnosis; new final-head CI and actual client remain required.",
+          "reason": "Existing Host planner carries exact accepted source-bound compact contours and reference decoder; unchanged Core, assets, installed prompt delegation and diary behavior.",
+          "consumer_evidence": "Exact local five-group replay (543 inherited +163 new Python assertions, two path digests and 11 JS negative controls), 37 cumulative physical mutants; predecessor 21/21 CI; final successor and actual client evidence remain required.",
           "oracles": [
             "test/host-brand-surface.test.mjs",
             "test/oneshell-field3-test.py",
             "test/session-handoff.test.mjs",
-            "scripts/cognitive-qualification-check.mjs"
+            "scripts/roadmap-alignment.mjs"
           ]
         },
         "PROMPT": {
@@ -2733,13 +2808,13 @@
             "project/ONESHELL_PRESENTATION.md",
             "project/PROMPT.md"
           ],
-          "reason": "Host-only source-derived geometry, unchanged installed prompt delegation and Core; separate qualification-runner budget correction.",
-          "consumer_evidence": "Exact local geometry and inherited checks 543/543, 7/7 new physical mutants, old native child groups pass in isolated diagnosis; new final-head CI and actual client remain required.",
+          "reason": "Existing Host planner carries exact accepted source-bound compact contours and reference decoder; unchanged Core, assets, installed prompt delegation and diary behavior.",
+          "consumer_evidence": "Exact local five-group replay (543 inherited +163 new Python assertions, two path digests and 11 JS negative controls), 37 cumulative physical mutants; predecessor 21/21 CI; final successor and actual client evidence remain required.",
           "oracles": [
             "test/host-brand-surface.test.mjs",
             "test/oneshell-field3-test.py",
             "test/session-handoff.test.mjs",
-            "scripts/cognitive-qualification-check.mjs"
+            "scripts/roadmap-alignment.mjs"
           ]
         },
         "ONESHELL": {
@@ -2749,13 +2824,13 @@
             "project/ONESHELL_PRESENTATION.md",
             "project/PROMPT.md"
           ],
-          "reason": "Host-only source-derived geometry, unchanged installed prompt delegation and Core; separate qualification-runner budget correction.",
-          "consumer_evidence": "Exact local geometry and inherited checks 543/543, 7/7 new physical mutants, old native child groups pass in isolated diagnosis; new final-head CI and actual client remain required.",
+          "reason": "Existing Host planner carries exact accepted source-bound compact contours and reference decoder; unchanged Core, assets, installed prompt delegation and diary behavior.",
+          "consumer_evidence": "Exact local five-group replay (543 inherited +163 new Python assertions, two path digests and 11 JS negative controls), 37 cumulative physical mutants; predecessor 21/21 CI; final successor and actual client evidence remain required.",
           "oracles": [
             "test/host-brand-surface.test.mjs",
             "test/oneshell-field3-test.py",
             "test/session-handoff.test.mjs",
-            "scripts/cognitive-qualification-check.mjs"
+            "scripts/roadmap-alignment.mjs"
           ]
         },
         "INSTALL_GUIDE": {
@@ -2765,13 +2840,13 @@
             "project/ONESHELL_PRESENTATION.md",
             "project/PROMPT.md"
           ],
-          "reason": "Host-only source-derived geometry, unchanged installed prompt delegation and Core; separate qualification-runner budget correction.",
-          "consumer_evidence": "Exact local geometry and inherited checks 543/543, 7/7 new physical mutants, old native child groups pass in isolated diagnosis; new final-head CI and actual client remain required.",
+          "reason": "Existing Host planner carries exact accepted source-bound compact contours and reference decoder; unchanged Core, assets, installed prompt delegation and diary behavior.",
+          "consumer_evidence": "Exact local five-group replay (543 inherited +163 new Python assertions, two path digests and 11 JS negative controls), 37 cumulative physical mutants; predecessor 21/21 CI; final successor and actual client evidence remain required.",
           "oracles": [
             "test/host-brand-surface.test.mjs",
             "test/oneshell-field3-test.py",
             "test/session-handoff.test.mjs",
-            "scripts/cognitive-qualification-check.mjs"
+            "scripts/roadmap-alignment.mjs"
           ]
         },
         "DIARY": {
@@ -2781,13 +2856,13 @@
             "project/ONESHELL_PRESENTATION.md",
             "project/PROMPT.md"
           ],
-          "reason": "Host-only source-derived geometry, unchanged installed prompt delegation and Core; separate qualification-runner budget correction.",
-          "consumer_evidence": "Exact local geometry and inherited checks 543/543, 7/7 new physical mutants, old native child groups pass in isolated diagnosis; new final-head CI and actual client remain required.",
+          "reason": "Existing Host planner carries exact accepted source-bound compact contours and reference decoder; unchanged Core, assets, installed prompt delegation and diary behavior.",
+          "consumer_evidence": "Exact local five-group replay (543 inherited +163 new Python assertions, two path digests and 11 JS negative controls), 37 cumulative physical mutants; predecessor 21/21 CI; final successor and actual client evidence remain required.",
           "oracles": [
             "test/host-brand-surface.test.mjs",
             "test/oneshell-field3-test.py",
             "test/session-handoff.test.mjs",
-            "scripts/cognitive-qualification-check.mjs"
+            "scripts/roadmap-alignment.mjs"
           ]
         }
       },
