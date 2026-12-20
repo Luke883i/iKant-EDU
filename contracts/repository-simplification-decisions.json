@@ -5823,6 +5823,28 @@
       "external_release": "BLOCKED_EXTERNAL",
       "files": [
         {
+          "path": ".github/workflows/session-handoff.yml",
+          "before": {
+            "mode": "100644",
+            "sha": "2757122d13784d9c6c08c9494e3dbedfe7b4fc3f"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "0893c96e0c3cfa2c52510b26eee77762c3681fd5"
+          }
+        },
+        {
+          "path": "README.md",
+          "before": {
+            "mode": "100644",
+            "sha": "c5ac6a804127d70678aa9e7ce9b5c02413a4a3fb"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "ea0c02a84047f5cd434d2d7f3c17bc42428d8c76"
+          }
+        },
+        {
           "path": "archive/research/oneshell-reconvergence-r2.md",
           "before": {
             "mode": "100644",
@@ -5841,7 +5863,18 @@
           },
           "after": {
             "mode": "100644",
-            "sha": "56417031ed2669b986ebd496b958da6c911a8b04"
+            "sha": "d16ff20bb246fee33ee4056696ba13f806eedade"
+          }
+        },
+        {
+          "path": "docs/MCP_FIRST_DEVELOPER.md",
+          "before": {
+            "mode": "100644",
+            "sha": "d34a29b514d38895348f394c00d8a53922568f94"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "45e69ccafa6f9f4764f362755c416ad30a905aad"
           }
         },
         {
@@ -5863,7 +5896,7 @@
           },
           "after": {
             "mode": "100644",
-            "sha": "5b78774591963a4a40351bd651eee3d2bc120fea"
+            "sha": "241d1bb94d70556bdaba81c3252608020881fb27"
           }
         },
         {
@@ -5885,7 +5918,7 @@
           },
           "after": {
             "mode": "100644",
-            "sha": "a849f1ba58d4c404eb09e58ee17193a0f53023ec"
+            "sha": "34b04c10ebf63794f5fdf2b5db0dddad678e62f3"
           }
         },
         {
@@ -5920,7 +5953,7 @@
           "before": null,
           "after": {
             "mode": "100644",
-            "sha": "2ea80eed84849c91cb2e82c505a58227ed8d8942"
+            "sha": "6c9c6de5c8e97b0307714101ff08a53695ce0c0e"
           }
         },
         {
@@ -5939,7 +5972,7 @@
           },
           "after": {
             "mode": "100644",
-            "sha": "1c437a5ea7bed13199bc586b29a9a6dd45e844d3"
+            "sha": "f6266af0dad22a960d596d851df98c3d2e905ede"
           }
         },
         {
@@ -5972,7 +6005,7 @@
           },
           "after": {
             "mode": "100644",
-            "sha": "256a5164d5db72742520a3af4bb32f746238899b"
+            "sha": "6536bce1b9b791378bd77c9358bcea85a56a0ac9"
           }
         }
       ]

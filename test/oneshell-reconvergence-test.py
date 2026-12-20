@@ -167,6 +167,9 @@ def journey(tmp,root,archive,digest,head,label,grant=False,pending=False):
             check(label+'-reenable-send',rpc(op='enable')['status']=='CONTROL_ATTEMPTED')
             fresh=until(lambda:rpc(op='next').get('event'));check(label+'-old-artifact-still-denied',fresh.get('event')=='diary_enabled' and not eligible('diary-before-revoke'))
             check(label+'-second-revoke-send',rpc(op='revoke')['status']=='CONTROL_ATTEMPTED');until(lambda:rpc(op='next').get('event'))
+            if successor:
+                observed=json.loads(run([sys.executable,str(root/'scripts/host-continuity.py'),str(target/'port'),json.dumps(pin)]))
+                check(label+'-revoked-continuity',observed['status']=='SAME_PROCESS_LOCAL_OBSERVATION' and observed['new_turn'] is False)
             before=set(directory.iterdir());second=diary_turn('diary-after-revoke')['event']
             check(label+'-no-creation-after-revoke',second.get('status')=='DOCUMENT_NOT_CREATED' and second.get('reason')=='DIARY_REVOKED' and set(directory.iterdir())==before)
             return

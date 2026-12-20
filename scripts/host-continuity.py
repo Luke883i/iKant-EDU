@@ -45,7 +45,7 @@ def assess(expected,p):
     except (ValueError,TypeError): return 'OBSERVATION_INVALID'
     if p.get('child_alive') is not True: return 'SESSION_CONTINUITY_LOST'
     if p.get('journal_readback')!='MATCHED_LOCAL_READBACK' or any(p.get(k) is not False for k in ('failed','pending','reconciling','diary_control_pending','delivery_gap')) or p.get('phase') not in ('IDLE','TERMINAL'): return 'RECONCILE_SAME_ID_OR_STOP'
-    if p.get('diary_mode') not in ('ACTIVE','OPTED_OUT'): return 'DIARY_NOT_READY'
+    if p.get('diary_mode') not in ('ACTIVE','OPTED_OUT','REVOKED'): return 'DIARY_NOT_READY'
     return 'SAME_PROCESS_LOCAL_OBSERVATION'
 
 def probe(port,expected):

@@ -336,7 +336,7 @@ class Carrier:
                         'TURN_PIN_MISMATCH')
                 require(observed['journal_readback'] == 'MATCHED_LOCAL_READBACK'
                         and observed['child_alive'] is True and observed['phase'] in ('IDLE', 'TERMINAL')
-                        and observed['diary_mode'] in ('ACTIVE', 'OPTED_OUT'), 'TURN_CONTINUITY_UNPROVEN')
+                        and observed['diary_mode'] in ('ACTIVE', 'OPTED_OUT', 'REVOKED'), 'TURN_CONTINUITY_UNPROVEN')
             require(request_id not in self.used_ids and len(self.used_ids) < 4096, 'REQUEST_ID_REUSED_OR_LIMIT')
             self.used_ids.add(request_id)
             self.pending = {'event': 'turn', 'text': text, 'requestId': request_id,
