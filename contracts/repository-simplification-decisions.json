@@ -5823,6 +5823,17 @@
       "external_release": "BLOCKED_EXTERNAL",
       "files": [
         {
+          "path": ".github/workflows/response-assurance-mutations.yml",
+          "before": {
+            "mode": "100644",
+            "sha": "4e3292045bd81037a65bee8f6eb71c0275223df1"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "f6bd2a1f580d32c63063bc2179054f38108db2b1"
+          }
+        },
+        {
           "path": ".github/workflows/session-handoff.yml",
           "before": {
             "mode": "100644",

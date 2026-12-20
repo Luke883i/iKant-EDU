@@ -2164,6 +2164,11 @@
     "previous_packet": "c12cc37cde9a8bee67f7db295e4d85112b502326",
     "changes": [
       {
+        "path": ".github/workflows/response-assurance-mutations.yml",
+        "before": "100644 blob 4e3292045bd81037a65bee8f6eb71c0275223df1",
+        "after": "100644 blob f6bd2a1f580d32c63063bc2179054f38108db2b1"
+      },
+      {
         "path": ".github/workflows/session-handoff.yml",
         "before": "100644 blob 2757122d13784d9c6c08c9494e3dbedfe7b4fc3f",
         "after": "100644 blob 0893c96e0c3cfa2c52510b26eee77762c3681fd5"
@@ -2186,7 +2191,7 @@
       {
         "path": "contracts/repository-simplification-decisions.json",
         "before": "100644 blob 87f054732c203a1f6956d179cd9d54ce3de76589",
-        "after": "100644 blob f5ae408a132852bc4eb6a0c4422e319d67405561"
+        "after": "100644 blob 6ac703e6562de45e82caee113e48bd40dc570db8"
       },
       {
         "path": "docs/MCP_FIRST_DEVELOPER.md",
@@ -2264,7 +2269,7 @@
     "decision": "REPLAN",
     "intent": "Transplant minimal Host-only materialization with adaptive public PNG transport, strict private diary and guarded same-operation continuity.",
     "before_assessment": "R4.2 separate probe was refuted by physical journal mutation; previous profile could not distribute the four helpers.",
-    "after_assessment": "Authentic CI on 466542fc passed roadmap and census, but refuted GOLD first-message contract and complete anatomy snapshot. Source guard also excluded REVOKED despite the existing no-creation dialogue oracle. Restore original contract, regenerate historical anatomy from authentic predecessor tree, and retain revocation safety; exact corrected successor CI required. Subsequent native qualification on 1d59c39b failed; source inspection identified two inherited prompt clauses still missing. Restore the complete PR167 prompt except the two necessary R4.3 lines; rebind all source witnesses. Exact new voting CI required. Native Product Integrity diagnosed DOC semantic governance on 1d59c39b. README has 1498 whitespace-delimited words and current semantic binding; compression.candidate_readme_blob retained the predecessor. Reconcile only the stale pointer and provenance. Native R2 avatar source oracle on 1c853493 refuted the literal presentation guard after capitalization drift; restore the inherited clause for every transport, with all nine source-clause lesions and neutral control checked in isolation. Native replay required. Native OS/1.3 guided reader oracle on ba41df19 rejected replacement of the compact inline necessary condition. Restore that condition and require exhaustion of all eligible adaptive routes before title-only. All eight extracted source checks pass; clause deletion rejected and neutral accepted. Separate native qualification failure remains diagnostically unresolved until replay.",
+    "after_assessment": "Authentic CI on 466542fc passed roadmap and census, but refuted GOLD first-message contract and complete anatomy snapshot. Source guard also excluded REVOKED despite the existing no-creation dialogue oracle. Restore original contract, regenerate historical anatomy from authentic predecessor tree, and retain revocation safety; exact corrected successor CI required. Subsequent native qualification on 1d59c39b failed; source inspection identified two inherited prompt clauses still missing. Restore the complete PR167 prompt except the two necessary R4.3 lines; rebind all source witnesses. Exact new voting CI required. Native Product Integrity diagnosed DOC semantic governance on 1d59c39b. README has 1498 whitespace-delimited words and current semantic binding; compression.candidate_readme_blob retained the predecessor. Reconcile only the stale pointer and provenance. Native R2 avatar source oracle on 1c853493 refuted the literal presentation guard after capitalization drift; restore the inherited clause for every transport, with all nine source-clause lesions and neutral control checked in isolation. Native replay required. Native OS/1.3 guided reader oracle on ba41df19 rejected replacement of the compact inline necessary condition. Restore that condition and require exhaustion of all eligible adaptive routes before title-only. All eight extracted source checks pass; clause deletion rejected and neutral accepted. Separate native qualification failure remains diagnostically unresolved until replay. Qualification failure witness previously exposed only NATIVE_GATE_FAILED, with connector logs unavailable. Existing diagnostic now carries a bounded first failing synthetic test name or explicit gate code; the native command, original exit status and physical falsification steps are unchanged. No promotion or inferred root cause.",
     "next_action": "Run native exact-source regression, regenerate census, and resolve failures before reviewer acceptance.",
     "rollback": "Revert reviewed successor on an authorized fresh session only; preserve original pin, pending IDs, opt-out and no replay.",
     "external": "BLOCKED_EXTERNAL",
