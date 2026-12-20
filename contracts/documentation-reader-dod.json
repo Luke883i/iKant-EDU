@@ -594,7 +594,7 @@
     },
     "compression": {
       "original_readme_blob": "c50ff0d796eb242fd23ecd67bdaa82fdfa5aec77",
-      "candidate_readme_blob": "c5ac6a804127d70678aa9e7ce9b5c02413a4a3fb",
+      "candidate_readme_blob": "ea0c02a84047f5cd434d2d7f3c17bc42428d8c76",
       "max_words_exclusive": 1500,
       "baseline_unique_link_destinations": 38,
       "policy": "SCOPED_EDITORIAL_TARGET_NOT_GLOBAL_SEMANTIC_MINIMUM"

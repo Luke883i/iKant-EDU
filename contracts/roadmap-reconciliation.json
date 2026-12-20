@@ -2181,12 +2181,12 @@
       {
         "path": "contracts/documentation-reader-dod.json",
         "before": "100644 blob e7a98096ccebd31f8924890dac759646842305cf",
-        "after": "100644 blob ad92934142f32275bb03c0ac7f1d49df62ea51fc"
+        "after": "100644 blob 7ca583e4a0b25a9c14307942e6b4bf4d7960e8b4"
       },
       {
         "path": "contracts/repository-simplification-decisions.json",
         "before": "100644 blob 87f054732c203a1f6956d179cd9d54ce3de76589",
-        "after": "100644 blob e70a13511b73c8fbbdc8a3e2e948e12046afb6df"
+        "after": "100644 blob 87dc243b1c49e0e226bfc61515b76b6acf129e4b"
       },
       {
         "path": "docs/MCP_FIRST_DEVELOPER.md",
@@ -2264,7 +2264,7 @@
     "decision": "REPLAN",
     "intent": "Transplant minimal Host-only materialization with adaptive public PNG transport, strict private diary and guarded same-operation continuity.",
     "before_assessment": "R4.2 separate probe was refuted by physical journal mutation; previous profile could not distribute the four helpers.",
-    "after_assessment": "Authentic CI on 466542fc passed roadmap and census, but refuted GOLD first-message contract and complete anatomy snapshot. Source guard also excluded REVOKED despite the existing no-creation dialogue oracle. Restore original contract, regenerate historical anatomy from authentic predecessor tree, and retain revocation safety; exact corrected successor CI required. Subsequent native qualification on 1d59c39b failed; source inspection identified two inherited prompt clauses still missing. Restore the complete PR167 prompt except the two necessary R4.3 lines; rebind all source witnesses. Exact new voting CI required.",
+    "after_assessment": "Authentic CI on 466542fc passed roadmap and census, but refuted GOLD first-message contract and complete anatomy snapshot. Source guard also excluded REVOKED despite the existing no-creation dialogue oracle. Restore original contract, regenerate historical anatomy from authentic predecessor tree, and retain revocation safety; exact corrected successor CI required. Subsequent native qualification on 1d59c39b failed; source inspection identified two inherited prompt clauses still missing. Restore the complete PR167 prompt except the two necessary R4.3 lines; rebind all source witnesses. Exact new voting CI required. Native Product Integrity diagnosed DOC semantic governance on 1d59c39b. README has 1498 whitespace-delimited words and current semantic binding; compression.candidate_readme_blob retained the predecessor. Reconcile only the stale pointer and provenance.",
     "next_action": "Run native exact-source regression, regenerate census, and resolve failures before reviewer acceptance.",
     "rollback": "Revert reviewed successor on an authorized fresh session only; preserve original pin, pending IDs, opt-out and no replay.",
     "external": "BLOCKED_EXTERNAL",
@@ -2310,6 +2310,12 @@
         "hypothesis": "R4.3 prompt compression preserves all inherited P0 and epistemic attribution clauses",
         "counterexample": "1d59c39b omits the original subject in the first-message clause and the literal host nonfabrication clause; inherited e2e and PR3 assertions reject it",
         "oracle": "test/e2e.test.mjs and test/pr3-contract.test.mjs",
+        "status": "REFUTED"
+      },
+      {
+        "hypothesis": "Updated README has complete documentary reverse binding",
+        "counterexample": "Native DOC semantic governance failed; source inspection shows compression candidate blob differs from current README binding",
+        "oracle": "test/documentation-reticulum.test.mjs SEMANTIC_COMPRESSION",
         "status": "REFUTED"
       }
     ],
