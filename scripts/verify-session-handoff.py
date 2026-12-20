@@ -18,9 +18,11 @@ MAX_FILE = 262144
 MAX_ENTRIES = 64
 VERIFIER_PATH = "scripts/verify-session-handoff.py"
 BRAND_PATH = "assets/branding/ikant-oneshell.png"
-FIELD_HOST_PROFILE = "FIELD3_HOST_EXTENSION/1"
-FIELD_HOST_FILES = {"scripts/session-host-carrier.py", "scripts/oneshell-field-projection.py",
+FIELD_HOST_PROFILE = "FIELD3_HOST_EXTENSION/2"
+FIELD_HOST_LEGACY = {"scripts/session-host-carrier.py", "scripts/oneshell-field-projection.py",
                     "assets/branding/ikant-voice-avatar.png"}
+FIELD_HOST_FILES = FIELD_HOST_LEGACY | {'scripts/host-brand-transport.py', 'scripts/host-continuity.py', 'scripts/host-brand-plan.py', 'scripts/host-diary-attachment.mjs'}
+FIELD_HOST_PROFILES = {"FIELD3_HOST_EXTENSION/1": FIELD_HOST_LEGACY, FIELD_HOST_PROFILE: FIELD_HOST_FILES}
 BRAND_TITLES = {"iKant OneShell", "OneShell v.1.0 - iKant"}
 SETUP_FILES = {
     "project/PROMPT.md", "project/ONESHELL_PRESENTATION.md",
@@ -178,18 +180,19 @@ def verify_and_extract(archive_path, expected_head, expected_archive_sha256, des
     host = lock.get("handoff_host")
     host_paths = set()
     if "handoff_host" in lock:
-        if profile != "OS2_SINGLE_OWNER" or not isinstance(host, dict) or set(host) != {"profile", "components"} or host.get("profile") != FIELD_HOST_PROFILE:
+        if profile != "OS2_SINGLE_OWNER" or not isinstance(host, dict) or set(host) != {"profile", "components"} or not isinstance(host.get("profile"), str) or host.get("profile") not in FIELD_HOST_PROFILES:
             fail("HOST_PROFILE_INVALID")
+        expected_host = FIELD_HOST_PROFILES[host["profile"]]
         rows = host.get("components")
-        if not isinstance(rows, list) or len(rows) != len(FIELD_HOST_FILES) or any(not isinstance(x, dict) or set(x) != {"path", "sha", "sha256"} for x in rows):
+        if not isinstance(rows, list) or len(rows) != len(expected_host) or any(not isinstance(x, dict) or set(x) != {"path", "sha", "sha256"} or not isinstance(x.get("path"), str) for x in rows):
             fail("HOST_COMPONENT_SET")
-        if {x.get("path") for x in rows} != FIELD_HOST_FILES:
+        if {x.get("path") for x in rows} != expected_host:
             fail("HOST_COMPONENT_SET")
         for row in rows:
             data = entries.get(row["path"])
             if data is None or git_sha(data) != row["sha"] or hashlib.sha256(data).hexdigest() != row["sha256"]:
                 fail("HOST_COMPONENT_MISMATCH")
-        host_paths = FIELD_HOST_FILES
+        host_paths = expected_host
     if (len(paths) != len(blobs) or len(set(paths)) != len(blobs)
             or len(entries) != len(blobs) + len(expected_setup) + 3 + len(host_paths)
             or not isinstance(verifier, dict)

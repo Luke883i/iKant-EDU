@@ -1,14 +1,14 @@
 {
   "schema": "ikant-roadmap-reconciliation/1",
-  "base_head": "187c20d4b17fac6bd67ac68d825bc431ebd54702",
+  "base_head": "d55d6e97b41467f1d6eb64e49bb383d0b00589e7",
   "benchmark_blob": "24378f0428fefe3dcdbe4caa546c7f11b8b4cc54",
   "candidate_blob": "24378f0428fefe3dcdbe4caa546c7f11b8b4cc54",
   "source_status": "SESSION_PROPOSAL_REPORTED",
-  "origin": "Authorized Host R3 cumulative proposal; exact GitHub base and blob readback; authentic local checkout unavailable.",
+  "origin": "R4.3 cumulative Host materialization transplant proposal and prior R3 session plan; comparator report derived from unchanged canonical source, native verification required.",
   "authority": "PROPOSAL_ONLY_NO_APPROVAL",
   "relay": "REQUIRED_NOT_ATTESTED",
   "selected": "E2:H2-H6",
-  "next_action": "Run authentic successor native CI, reconcile census receipt and any counterexamples, retain external witness gates.",
+  "next_action": "Execute complete inherited voting CI on authentic successor; resolve any failure without weakening oracles.",
   "session": {
     "global": [
       {
@@ -395,6 +395,96 @@
         "owner": "Existing source, Host or independent evidence owner only",
         "oracle": "archive/research/oneshell-reconvergence-r2.md",
         "rollback": "Reverse exact source slice on a new authorized branch; no live session replay or restart."
+      },
+      {
+        "id": "R4.P01",
+        "title": "Authentic BASE and source object provenance",
+        "status": "PASS_SCOPED_BASE",
+        "scope": "HOST_MATERIALIZATION_NOT_GLOBAL_ACCEPTANCE"
+      },
+      {
+        "id": "R4.P02",
+        "title": "Core and StateVault byte preservation",
+        "status": "PASS_SCOPED_BASE",
+        "scope": "HOST_MATERIALIZATION_NOT_GLOBAL_ACCEPTANCE"
+      },
+      {
+        "id": "R4.P03",
+        "title": "Same-operation original pin and journal check",
+        "status": "PASS_SCOPED_FIXTURE",
+        "scope": "HOST_MATERIALIZATION_NOT_GLOBAL_ACCEPTANCE"
+      },
+      {
+        "id": "R4.P04",
+        "title": "No effects on denied dispatch and same-ID recovery",
+        "status": "PASS_SCOPED_FIXTURE",
+        "scope": "HOST_MATERIALIZATION_NOT_GLOBAL_ACCEPTANCE"
+      },
+      {
+        "id": "R4.P05",
+        "title": "Relaxation confined to two public PNGs",
+        "status": "PASS_SCOPED_FIXTURE",
+        "scope": "HOST_MATERIALIZATION_NOT_GLOBAL_ACCEPTANCE"
+      },
+      {
+        "id": "R4.P06",
+        "title": "Actual eligible graphic operation; no false native witness",
+        "status": "PARTIAL",
+        "scope": "HOST_MATERIALIZATION_NOT_GLOBAL_ACCEPTANCE"
+      },
+      {
+        "id": "R4.P07",
+        "title": "Avatar only beside new original A",
+        "status": "PASS_SCOPED_FIXTURE",
+        "scope": "HOST_MATERIALIZATION_NOT_GLOBAL_ACCEPTANCE"
+      },
+      {
+        "id": "R4.P08",
+        "title": "Native private diary verification and fresh qualification",
+        "status": "PASS_SCOPED_FIXTURE",
+        "scope": "HOST_MATERIALIZATION_NOT_GLOBAL_ACCEPTANCE"
+      },
+      {
+        "id": "R4.P09",
+        "title": "Independent grants, denial and revocation",
+        "status": "PASS_SCOPED_FIXTURE",
+        "scope": "HOST_MATERIALIZATION_NOT_GLOBAL_ACCEPTANCE"
+      },
+      {
+        "id": "R4.P10",
+        "title": "External private delivery boundary",
+        "status": "BLOCKED_EXTERNAL",
+        "scope": "HOST_MATERIALIZATION_NOT_GLOBAL_ACCEPTANCE"
+      },
+      {
+        "id": "R4.P11",
+        "title": "Authentic handoff /2 and historical profiles",
+        "status": "PARTIAL",
+        "scope": "HOST_MATERIALIZATION_NOT_GLOBAL_ACCEPTANCE"
+      },
+      {
+        "id": "R4.P12",
+        "title": "Actual packaged Core and exact six slots",
+        "status": "PASS_SCOPED_FIXTURE",
+        "scope": "HOST_MATERIALIZATION_NOT_GLOBAL_ACCEPTANCE"
+      },
+      {
+        "id": "R4.P13",
+        "title": "Canonical owner and consumer reconciliation",
+        "status": "PARTIAL",
+        "scope": "HOST_MATERIALIZATION_NOT_GLOBAL_ACCEPTANCE"
+      },
+      {
+        "id": "R4.P14",
+        "title": "Physical and neutral falsifiers and full native regression",
+        "status": "PARTIAL",
+        "scope": "HOST_MATERIALIZATION_NOT_GLOBAL_ACCEPTANCE"
+      },
+      {
+        "id": "R4.P15",
+        "title": "Authentic Git transition, roadmap and voting CI",
+        "status": "PARTIAL",
+        "scope": "HOST_MATERIALIZATION_NOT_GLOBAL_ACCEPTANCE"
       }
     ],
     "reticulum": [
@@ -564,6 +654,62 @@
         "positive": "Observe exact scoped positive and restored controls for Independent delivery and acceptance",
         "negative": "Any missing dependency, survivor or unwitnessed external effect blocks promotion.",
         "rollback": "Reverse exact source slice on a new authorized branch; no live session replay or restart."
+      },
+      {
+        "id": "R4.T0",
+        "title": "Authentic provenance",
+        "needs": [],
+        "status": "CANDIDATE_TEST"
+      },
+      {
+        "id": "R4.T1",
+        "title": "Guarded admission",
+        "needs": [
+          "R4.T0"
+        ],
+        "status": "CANDIDATE_TEST"
+      },
+      {
+        "id": "R4.T2",
+        "title": "Adaptive public PNGs",
+        "needs": [
+          "R4.T0"
+        ],
+        "status": "CANDIDATE_TEST"
+      },
+      {
+        "id": "R4.T3",
+        "title": "Private diary qualification",
+        "needs": [
+          "R4.T0"
+        ],
+        "status": "CANDIDATE_TEST"
+      },
+      {
+        "id": "R4.T4",
+        "title": "Exact handoff",
+        "needs": [
+          "R4.T1",
+          "R4.T2",
+          "R4.T3"
+        ],
+        "status": "CANDIDATE_TEST"
+      },
+      {
+        "id": "R4.T5",
+        "title": "Canonical consumers and oracles",
+        "needs": [
+          "R4.T4"
+        ],
+        "status": "CANDIDATE_TEST"
+      },
+      {
+        "id": "R4.T6",
+        "title": "Governance and rollback",
+        "needs": [
+          "R4.T5"
+        ],
+        "status": "CANDIDATE_TEST"
       }
     ],
     "local": [
@@ -770,6 +916,66 @@
         "fields": []
       },
       {
+        "id": "SESSION_ONLY:GLOBAL:R4.P01",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:GLOBAL:R4.P02",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:GLOBAL:R4.P03",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:GLOBAL:R4.P04",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:GLOBAL:R4.P05",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:GLOBAL:R4.P06",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:GLOBAL:R4.P07",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:GLOBAL:R4.P08",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:GLOBAL:R4.P09",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:GLOBAL:R4.P10",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:GLOBAL:R4.P11",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:GLOBAL:R4.P12",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:GLOBAL:R4.P13",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:GLOBAL:R4.P14",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:GLOBAL:R4.P15",
+        "fields": []
+      },
+      {
         "id": "REPO_ONLY:RETICULUM:AUDIT4",
         "fields": []
       },
@@ -839,6 +1045,34 @@
       },
       {
         "id": "SESSION_ONLY:RETICULUM:R3.M3",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:RETICULUM:R4.T0",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:RETICULUM:R4.T1",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:RETICULUM:R4.T2",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:RETICULUM:R4.T3",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:RETICULUM:R4.T4",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:RETICULUM:R4.T5",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:RETICULUM:R4.T6",
         "fields": []
       },
       {
@@ -1054,6 +1288,66 @@
         "fields": []
       },
       {
+        "id": "SESSION_ONLY:GLOBAL:R4.P01",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:GLOBAL:R4.P02",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:GLOBAL:R4.P03",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:GLOBAL:R4.P04",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:GLOBAL:R4.P05",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:GLOBAL:R4.P06",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:GLOBAL:R4.P07",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:GLOBAL:R4.P08",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:GLOBAL:R4.P09",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:GLOBAL:R4.P10",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:GLOBAL:R4.P11",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:GLOBAL:R4.P12",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:GLOBAL:R4.P13",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:GLOBAL:R4.P14",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:GLOBAL:R4.P15",
+        "fields": []
+      },
+      {
         "id": "REPO_ONLY:RETICULUM:AUDIT4",
         "fields": []
       },
@@ -1126,6 +1420,34 @@
         "fields": []
       },
       {
+        "id": "SESSION_ONLY:RETICULUM:R4.T0",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:RETICULUM:R4.T1",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:RETICULUM:R4.T2",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:RETICULUM:R4.T3",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:RETICULUM:R4.T4",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:RETICULUM:R4.T5",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:RETICULUM:R4.T6",
+        "fields": []
+      },
+      {
         "id": "REPO_ONLY:RETICULUM:SOURCE_ORACLES",
         "fields": []
       },
@@ -1178,386 +1500,518 @@
     {
       "id": "DIFF:LOCAL:ENGINEERING",
       "action": "KEEP_GAP",
-      "reason": "R2 bounded route does not replace the canonical row, field or order; preserve differences until owner reconciliation.",
+      "reason": "Preserve explicit prior or new session/canonical difference; no canonical scope or external gate promotion.",
       "evidence": "Exact BASE/candidate canonical blob and archive/research/oneshell-reconvergence-r2.md; native CLI and independent review pending."
     },
     {
       "id": "DIFF:LOCAL:OPERATE",
       "action": "KEEP_GAP",
-      "reason": "R2 bounded route does not replace the canonical row, field or order; preserve differences until owner reconciliation.",
+      "reason": "Preserve explicit prior or new session/canonical difference; no canonical scope or external gate promotion.",
       "evidence": "Exact BASE/candidate canonical blob and archive/research/oneshell-reconvergence-r2.md; native CLI and independent review pending."
     },
     {
       "id": "DIFF:LOCAL:VERIFY",
       "action": "KEEP_GAP",
-      "reason": "R2 bounded route does not replace the canonical row, field or order; preserve differences until owner reconciliation.",
+      "reason": "Preserve explicit prior or new session/canonical difference; no canonical scope or external gate promotion.",
       "evidence": "Exact BASE/candidate canonical blob and archive/research/oneshell-reconvergence-r2.md; native CLI and independent review pending."
     },
     {
       "id": "REPO_ONLY:GLOBAL:K0",
       "action": "KEEP_GAP",
-      "reason": "Inherited canonical obligation is not represented in the bounded R2 session proposal; retain benchmark and review/relay without promotion.",
+      "reason": "Preserve explicit prior or new session/canonical difference; no canonical scope or external gate promotion.",
       "evidence": "Exact BASE/candidate canonical blob and archive/research/oneshell-reconvergence-r2.md; native CLI and independent review pending."
     },
     {
       "id": "REPO_ONLY:GLOBAL:K1",
       "action": "KEEP_GAP",
-      "reason": "Inherited canonical obligation is not represented in the bounded R2 session proposal; retain benchmark and review/relay without promotion.",
+      "reason": "Preserve explicit prior or new session/canonical difference; no canonical scope or external gate promotion.",
       "evidence": "Exact BASE/candidate canonical blob and archive/research/oneshell-reconvergence-r2.md; native CLI and independent review pending."
     },
     {
       "id": "REPO_ONLY:GLOBAL:K2",
       "action": "KEEP_GAP",
-      "reason": "Inherited canonical obligation is not represented in the bounded R2 session proposal; retain benchmark and review/relay without promotion.",
+      "reason": "Preserve explicit prior or new session/canonical difference; no canonical scope or external gate promotion.",
       "evidence": "Exact BASE/candidate canonical blob and archive/research/oneshell-reconvergence-r2.md; native CLI and independent review pending."
     },
     {
       "id": "REPO_ONLY:GLOBAL:K3",
       "action": "KEEP_GAP",
-      "reason": "Inherited canonical obligation is not represented in the bounded R2 session proposal; retain benchmark and review/relay without promotion.",
+      "reason": "Preserve explicit prior or new session/canonical difference; no canonical scope or external gate promotion.",
       "evidence": "Exact BASE/candidate canonical blob and archive/research/oneshell-reconvergence-r2.md; native CLI and independent review pending."
     },
     {
       "id": "REPO_ONLY:GLOBAL:K4",
       "action": "KEEP_GAP",
-      "reason": "Inherited canonical obligation is not represented in the bounded R2 session proposal; retain benchmark and review/relay without promotion.",
+      "reason": "Preserve explicit prior or new session/canonical difference; no canonical scope or external gate promotion.",
       "evidence": "Exact BASE/candidate canonical blob and archive/research/oneshell-reconvergence-r2.md; native CLI and independent review pending."
     },
     {
       "id": "REPO_ONLY:GLOBAL:K5",
       "action": "KEEP_GAP",
-      "reason": "Inherited canonical obligation is not represented in the bounded R2 session proposal; retain benchmark and review/relay without promotion.",
+      "reason": "Preserve explicit prior or new session/canonical difference; no canonical scope or external gate promotion.",
       "evidence": "Exact BASE/candidate canonical blob and archive/research/oneshell-reconvergence-r2.md; native CLI and independent review pending."
     },
     {
       "id": "REPO_ONLY:RETICULUM:AUDIT4",
       "action": "KEEP_GAP",
-      "reason": "Inherited canonical obligation is not represented in the bounded R2 session proposal; retain benchmark and review/relay without promotion.",
+      "reason": "Preserve explicit prior or new session/canonical difference; no canonical scope or external gate promotion.",
       "evidence": "Exact BASE/candidate canonical blob and archive/research/oneshell-reconvergence-r2.md; native CLI and independent review pending."
     },
     {
       "id": "REPO_ONLY:RETICULUM:CONVERGENCE_DETAIL",
       "action": "KEEP_GAP",
-      "reason": "Inherited canonical obligation is not represented in the bounded R2 session proposal; retain benchmark and review/relay without promotion.",
+      "reason": "Preserve explicit prior or new session/canonical difference; no canonical scope or external gate promotion.",
       "evidence": "Exact BASE/candidate canonical blob and archive/research/oneshell-reconvergence-r2.md; native CLI and independent review pending."
     },
     {
       "id": "REPO_ONLY:RETICULUM:EC_SCOPED_EXIT",
       "action": "KEEP_GAP",
-      "reason": "Inherited canonical obligation is not represented in the bounded R2 session proposal; retain benchmark and review/relay without promotion.",
+      "reason": "Preserve explicit prior or new session/canonical difference; no canonical scope or external gate promotion.",
       "evidence": "Exact BASE/candidate canonical blob and archive/research/oneshell-reconvergence-r2.md; native CLI and independent review pending."
     },
     {
       "id": "REPO_ONLY:RETICULUM:GLOBAL_STOP",
       "action": "KEEP_GAP",
-      "reason": "Inherited canonical obligation is not represented in the bounded R2 session proposal; retain benchmark and review/relay without promotion.",
+      "reason": "Preserve explicit prior or new session/canonical difference; no canonical scope or external gate promotion.",
       "evidence": "Exact BASE/candidate canonical blob and archive/research/oneshell-reconvergence-r2.md; native CLI and independent review pending."
     },
     {
       "id": "REPO_ONLY:RETICULUM:HISTORICAL_F_PHASES",
       "action": "KEEP_GAP",
-      "reason": "Inherited canonical obligation is not represented in the bounded R2 session proposal; retain benchmark and review/relay without promotion.",
+      "reason": "Preserve explicit prior or new session/canonical difference; no canonical scope or external gate promotion.",
       "evidence": "Exact BASE/candidate canonical blob and archive/research/oneshell-reconvergence-r2.md; native CLI and independent review pending."
     },
     {
       "id": "REPO_ONLY:RETICULUM:LOCAL_DEFERRED",
       "action": "KEEP_GAP",
-      "reason": "Inherited canonical obligation is not represented in the bounded R2 session proposal; retain benchmark and review/relay without promotion.",
+      "reason": "Preserve explicit prior or new session/canonical difference; no canonical scope or external gate promotion.",
       "evidence": "Exact BASE/candidate canonical blob and archive/research/oneshell-reconvergence-r2.md; native CLI and independent review pending."
     },
     {
       "id": "REPO_ONLY:RETICULUM:OPERATIONAL_ENTRY",
       "action": "KEEP_GAP",
-      "reason": "Inherited canonical obligation is not represented in the bounded R2 session proposal; retain benchmark and review/relay without promotion.",
+      "reason": "Preserve explicit prior or new session/canonical difference; no canonical scope or external gate promotion.",
       "evidence": "Exact BASE/candidate canonical blob and archive/research/oneshell-reconvergence-r2.md; native CLI and independent review pending."
     },
     {
       "id": "REPO_ONLY:RETICULUM:SOURCE_ORACLES",
       "action": "KEEP_GAP",
-      "reason": "Inherited canonical obligation is not represented in the bounded R2 session proposal; retain benchmark and review/relay without promotion.",
+      "reason": "Preserve explicit prior or new session/canonical difference; no canonical scope or external gate promotion.",
       "evidence": "Exact BASE/candidate canonical blob and archive/research/oneshell-reconvergence-r2.md; native CLI and independent review pending."
     },
     {
       "id": "REPO_ONLY:RETICULUM:TYPED_AND",
       "action": "KEEP_GAP",
-      "reason": "Inherited canonical obligation is not represented in the bounded R2 session proposal; retain benchmark and review/relay without promotion.",
+      "reason": "Preserve explicit prior or new session/canonical difference; no canonical scope or external gate promotion.",
       "evidence": "Exact BASE/candidate canonical blob and archive/research/oneshell-reconvergence-r2.md; native CLI and independent review pending."
     },
     {
       "id": "SESSION_ONLY:GLOBAL:R2.D01",
       "action": "KEEP_GAP",
-      "reason": "R2 bounded audit obligation retained as a proposal and archived evidence; not a new canonical roadmap stage or automatic closure.",
+      "reason": "Preserve explicit prior or new session/canonical difference; no canonical scope or external gate promotion.",
       "evidence": "Exact BASE/candidate canonical blob and archive/research/oneshell-reconvergence-r2.md; native CLI and independent review pending."
     },
     {
       "id": "SESSION_ONLY:GLOBAL:R2.D02",
       "action": "KEEP_GAP",
-      "reason": "R2 bounded audit obligation retained as a proposal and archived evidence; not a new canonical roadmap stage or automatic closure.",
+      "reason": "Preserve explicit prior or new session/canonical difference; no canonical scope or external gate promotion.",
       "evidence": "Exact BASE/candidate canonical blob and archive/research/oneshell-reconvergence-r2.md; native CLI and independent review pending."
     },
     {
       "id": "SESSION_ONLY:GLOBAL:R2.D03",
       "action": "KEEP_GAP",
-      "reason": "R2 bounded audit obligation retained as a proposal and archived evidence; not a new canonical roadmap stage or automatic closure.",
+      "reason": "Preserve explicit prior or new session/canonical difference; no canonical scope or external gate promotion.",
       "evidence": "Exact BASE/candidate canonical blob and archive/research/oneshell-reconvergence-r2.md; native CLI and independent review pending."
     },
     {
       "id": "SESSION_ONLY:GLOBAL:R2.D04",
       "action": "KEEP_GAP",
-      "reason": "R2 bounded audit obligation retained as a proposal and archived evidence; not a new canonical roadmap stage or automatic closure.",
+      "reason": "Preserve explicit prior or new session/canonical difference; no canonical scope or external gate promotion.",
       "evidence": "Exact BASE/candidate canonical blob and archive/research/oneshell-reconvergence-r2.md; native CLI and independent review pending."
     },
     {
       "id": "SESSION_ONLY:GLOBAL:R2.D05",
       "action": "KEEP_GAP",
-      "reason": "R2 bounded audit obligation retained as a proposal and archived evidence; not a new canonical roadmap stage or automatic closure.",
+      "reason": "Preserve explicit prior or new session/canonical difference; no canonical scope or external gate promotion.",
       "evidence": "Exact BASE/candidate canonical blob and archive/research/oneshell-reconvergence-r2.md; native CLI and independent review pending."
     },
     {
       "id": "SESSION_ONLY:GLOBAL:R2.D06",
       "action": "KEEP_GAP",
-      "reason": "R2 bounded audit obligation retained as a proposal and archived evidence; not a new canonical roadmap stage or automatic closure.",
+      "reason": "Preserve explicit prior or new session/canonical difference; no canonical scope or external gate promotion.",
       "evidence": "Exact BASE/candidate canonical blob and archive/research/oneshell-reconvergence-r2.md; native CLI and independent review pending."
     },
     {
       "id": "SESSION_ONLY:GLOBAL:R2.D07",
       "action": "KEEP_GAP",
-      "reason": "R2 bounded audit obligation retained as a proposal and archived evidence; not a new canonical roadmap stage or automatic closure.",
+      "reason": "Preserve explicit prior or new session/canonical difference; no canonical scope or external gate promotion.",
       "evidence": "Exact BASE/candidate canonical blob and archive/research/oneshell-reconvergence-r2.md; native CLI and independent review pending."
     },
     {
       "id": "SESSION_ONLY:GLOBAL:R2.D08",
       "action": "KEEP_GAP",
-      "reason": "R2 bounded audit obligation retained as a proposal and archived evidence; not a new canonical roadmap stage or automatic closure.",
+      "reason": "Preserve explicit prior or new session/canonical difference; no canonical scope or external gate promotion.",
       "evidence": "Exact BASE/candidate canonical blob and archive/research/oneshell-reconvergence-r2.md; native CLI and independent review pending."
     },
     {
       "id": "SESSION_ONLY:GLOBAL:R2.D09",
       "action": "KEEP_GAP",
-      "reason": "R2 bounded audit obligation retained as a proposal and archived evidence; not a new canonical roadmap stage or automatic closure.",
+      "reason": "Preserve explicit prior or new session/canonical difference; no canonical scope or external gate promotion.",
       "evidence": "Exact BASE/candidate canonical blob and archive/research/oneshell-reconvergence-r2.md; native CLI and independent review pending."
     },
     {
       "id": "SESSION_ONLY:GLOBAL:R2.D10",
       "action": "KEEP_GAP",
-      "reason": "R2 bounded audit obligation retained as a proposal and archived evidence; not a new canonical roadmap stage or automatic closure.",
+      "reason": "Preserve explicit prior or new session/canonical difference; no canonical scope or external gate promotion.",
       "evidence": "Exact BASE/candidate canonical blob and archive/research/oneshell-reconvergence-r2.md; native CLI and independent review pending."
     },
     {
       "id": "SESSION_ONLY:GLOBAL:R2.D11",
       "action": "KEEP_GAP",
-      "reason": "R2 bounded audit obligation retained as a proposal and archived evidence; not a new canonical roadmap stage or automatic closure.",
+      "reason": "Preserve explicit prior or new session/canonical difference; no canonical scope or external gate promotion.",
       "evidence": "Exact BASE/candidate canonical blob and archive/research/oneshell-reconvergence-r2.md; native CLI and independent review pending."
     },
     {
       "id": "SESSION_ONLY:GLOBAL:R2.D12",
       "action": "KEEP_GAP",
-      "reason": "R2 bounded audit obligation retained as a proposal and archived evidence; not a new canonical roadmap stage or automatic closure.",
+      "reason": "Preserve explicit prior or new session/canonical difference; no canonical scope or external gate promotion.",
       "evidence": "Exact BASE/candidate canonical blob and archive/research/oneshell-reconvergence-r2.md; native CLI and independent review pending."
     },
     {
       "id": "SESSION_ONLY:GLOBAL:R2.D13",
       "action": "KEEP_GAP",
-      "reason": "R2 bounded audit obligation retained as a proposal and archived evidence; not a new canonical roadmap stage or automatic closure.",
+      "reason": "Preserve explicit prior or new session/canonical difference; no canonical scope or external gate promotion.",
       "evidence": "Exact BASE/candidate canonical blob and archive/research/oneshell-reconvergence-r2.md; native CLI and independent review pending."
     },
     {
       "id": "SESSION_ONLY:GLOBAL:R2.D14",
       "action": "KEEP_GAP",
-      "reason": "R2 bounded audit obligation retained as a proposal and archived evidence; not a new canonical roadmap stage or automatic closure.",
+      "reason": "Preserve explicit prior or new session/canonical difference; no canonical scope or external gate promotion.",
       "evidence": "Exact BASE/candidate canonical blob and archive/research/oneshell-reconvergence-r2.md; native CLI and independent review pending."
     },
     {
       "id": "SESSION_ONLY:GLOBAL:R2.D15",
       "action": "KEEP_GAP",
-      "reason": "R2 bounded audit obligation retained as a proposal and archived evidence; not a new canonical roadmap stage or automatic closure.",
+      "reason": "Preserve explicit prior or new session/canonical difference; no canonical scope or external gate promotion.",
       "evidence": "Exact BASE/candidate canonical blob and archive/research/oneshell-reconvergence-r2.md; native CLI and independent review pending."
     },
     {
       "id": "SESSION_ONLY:GLOBAL:R3.D01",
       "action": "KEEP_GAP",
-      "reason": "R3 bounded development proposal remains distinct from the canonical benchmark; no unsupported gate promotion.",
+      "reason": "Preserve explicit prior or new session/canonical difference; no canonical scope or external gate promotion.",
       "evidence": "Exact candidate blobs and append-only R3 laboratory dossier; successor native verification and independent review required."
     },
     {
       "id": "SESSION_ONLY:GLOBAL:R3.D02",
       "action": "KEEP_GAP",
-      "reason": "R3 bounded development proposal remains distinct from the canonical benchmark; no unsupported gate promotion.",
+      "reason": "Preserve explicit prior or new session/canonical difference; no canonical scope or external gate promotion.",
       "evidence": "Exact candidate blobs and append-only R3 laboratory dossier; successor native verification and independent review required."
     },
     {
       "id": "SESSION_ONLY:GLOBAL:R3.D03",
       "action": "KEEP_GAP",
-      "reason": "R3 bounded development proposal remains distinct from the canonical benchmark; no unsupported gate promotion.",
+      "reason": "Preserve explicit prior or new session/canonical difference; no canonical scope or external gate promotion.",
       "evidence": "Exact candidate blobs and append-only R3 laboratory dossier; successor native verification and independent review required."
     },
     {
       "id": "SESSION_ONLY:GLOBAL:R3.D04",
       "action": "KEEP_GAP",
-      "reason": "R3 bounded development proposal remains distinct from the canonical benchmark; no unsupported gate promotion.",
+      "reason": "Preserve explicit prior or new session/canonical difference; no canonical scope or external gate promotion.",
       "evidence": "Exact candidate blobs and append-only R3 laboratory dossier; successor native verification and independent review required."
     },
     {
       "id": "SESSION_ONLY:GLOBAL:R3.D05",
       "action": "KEEP_GAP",
-      "reason": "R3 bounded development proposal remains distinct from the canonical benchmark; no unsupported gate promotion.",
+      "reason": "Preserve explicit prior or new session/canonical difference; no canonical scope or external gate promotion.",
       "evidence": "Exact candidate blobs and append-only R3 laboratory dossier; successor native verification and independent review required."
     },
     {
       "id": "SESSION_ONLY:GLOBAL:R3.D06",
       "action": "KEEP_GAP",
-      "reason": "R3 bounded development proposal remains distinct from the canonical benchmark; no unsupported gate promotion.",
+      "reason": "Preserve explicit prior or new session/canonical difference; no canonical scope or external gate promotion.",
       "evidence": "Exact candidate blobs and append-only R3 laboratory dossier; successor native verification and independent review required."
     },
     {
       "id": "SESSION_ONLY:GLOBAL:R3.D07",
       "action": "KEEP_GAP",
-      "reason": "R3 bounded development proposal remains distinct from the canonical benchmark; no unsupported gate promotion.",
+      "reason": "Preserve explicit prior or new session/canonical difference; no canonical scope or external gate promotion.",
       "evidence": "Exact candidate blobs and append-only R3 laboratory dossier; successor native verification and independent review required."
     },
     {
       "id": "SESSION_ONLY:GLOBAL:R3.D08",
       "action": "KEEP_GAP",
-      "reason": "R3 bounded development proposal remains distinct from the canonical benchmark; no unsupported gate promotion.",
+      "reason": "Preserve explicit prior or new session/canonical difference; no canonical scope or external gate promotion.",
       "evidence": "Exact candidate blobs and append-only R3 laboratory dossier; successor native verification and independent review required."
     },
     {
       "id": "SESSION_ONLY:GLOBAL:R3.D09",
       "action": "KEEP_GAP",
-      "reason": "R3 bounded development proposal remains distinct from the canonical benchmark; no unsupported gate promotion.",
+      "reason": "Preserve explicit prior or new session/canonical difference; no canonical scope or external gate promotion.",
       "evidence": "Exact candidate blobs and append-only R3 laboratory dossier; successor native verification and independent review required."
     },
     {
       "id": "SESSION_ONLY:GLOBAL:R3.D10",
       "action": "KEEP_GAP",
-      "reason": "R3 bounded development proposal remains distinct from the canonical benchmark; no unsupported gate promotion.",
+      "reason": "Preserve explicit prior or new session/canonical difference; no canonical scope or external gate promotion.",
       "evidence": "Exact candidate blobs and append-only R3 laboratory dossier; successor native verification and independent review required."
     },
     {
       "id": "SESSION_ONLY:GLOBAL:R3.D11",
       "action": "KEEP_GAP",
-      "reason": "R3 bounded development proposal remains distinct from the canonical benchmark; no unsupported gate promotion.",
+      "reason": "Preserve explicit prior or new session/canonical difference; no canonical scope or external gate promotion.",
       "evidence": "Exact candidate blobs and append-only R3 laboratory dossier; successor native verification and independent review required."
     },
     {
       "id": "SESSION_ONLY:GLOBAL:R3.D12",
       "action": "KEEP_GAP",
-      "reason": "R3 bounded development proposal remains distinct from the canonical benchmark; no unsupported gate promotion.",
+      "reason": "Preserve explicit prior or new session/canonical difference; no canonical scope or external gate promotion.",
       "evidence": "Exact candidate blobs and append-only R3 laboratory dossier; successor native verification and independent review required."
     },
     {
       "id": "SESSION_ONLY:GLOBAL:R3.D13",
       "action": "KEEP_GAP",
-      "reason": "R3 bounded development proposal remains distinct from the canonical benchmark; no unsupported gate promotion.",
+      "reason": "Preserve explicit prior or new session/canonical difference; no canonical scope or external gate promotion.",
       "evidence": "Exact candidate blobs and append-only R3 laboratory dossier; successor native verification and independent review required."
     },
     {
       "id": "SESSION_ONLY:GLOBAL:R3.D14",
       "action": "KEEP_GAP",
-      "reason": "R3 bounded development proposal remains distinct from the canonical benchmark; no unsupported gate promotion.",
+      "reason": "Preserve explicit prior or new session/canonical difference; no canonical scope or external gate promotion.",
       "evidence": "Exact candidate blobs and append-only R3 laboratory dossier; successor native verification and independent review required."
     },
     {
       "id": "SESSION_ONLY:GLOBAL:R3.D15",
       "action": "KEEP_GAP",
-      "reason": "R3 bounded development proposal remains distinct from the canonical benchmark; no unsupported gate promotion.",
+      "reason": "Preserve explicit prior or new session/canonical difference; no canonical scope or external gate promotion.",
       "evidence": "Exact candidate blobs and append-only R3 laboratory dossier; successor native verification and independent review required."
     },
     {
       "id": "SESSION_ONLY:GLOBAL:R3.D16",
       "action": "KEEP_GAP",
-      "reason": "R3 bounded development proposal remains distinct from the canonical benchmark; no unsupported gate promotion.",
+      "reason": "Preserve explicit prior or new session/canonical difference; no canonical scope or external gate promotion.",
       "evidence": "Exact candidate blobs and append-only R3 laboratory dossier; successor native verification and independent review required."
     },
     {
       "id": "SESSION_ONLY:GLOBAL:R3.D17",
       "action": "KEEP_GAP",
-      "reason": "R3 bounded development proposal remains distinct from the canonical benchmark; no unsupported gate promotion.",
+      "reason": "Preserve explicit prior or new session/canonical difference; no canonical scope or external gate promotion.",
       "evidence": "Exact candidate blobs and append-only R3 laboratory dossier; successor native verification and independent review required."
     },
     {
       "id": "SESSION_ONLY:GLOBAL:R3.D18",
       "action": "KEEP_GAP",
-      "reason": "R3 bounded development proposal remains distinct from the canonical benchmark; no unsupported gate promotion.",
+      "reason": "Preserve explicit prior or new session/canonical difference; no canonical scope or external gate promotion.",
       "evidence": "Exact candidate blobs and append-only R3 laboratory dossier; successor native verification and independent review required."
     },
     {
       "id": "SESSION_ONLY:GLOBAL:R3.D19",
       "action": "KEEP_GAP",
-      "reason": "R3 bounded development proposal remains distinct from the canonical benchmark; no unsupported gate promotion.",
+      "reason": "Preserve explicit prior or new session/canonical difference; no canonical scope or external gate promotion.",
       "evidence": "Exact candidate blobs and append-only R3 laboratory dossier; successor native verification and independent review required."
     },
     {
       "id": "SESSION_ONLY:GLOBAL:R3.D20",
       "action": "KEEP_GAP",
-      "reason": "R3 bounded development proposal remains distinct from the canonical benchmark; no unsupported gate promotion.",
+      "reason": "Preserve explicit prior or new session/canonical difference; no canonical scope or external gate promotion.",
       "evidence": "Exact candidate blobs and append-only R3 laboratory dossier; successor native verification and independent review required."
+    },
+    {
+      "id": "SESSION_ONLY:GLOBAL:R4.P01",
+      "action": "KEEP_GAP",
+      "reason": "Preserve explicit prior or new session/canonical difference; no canonical scope or external gate promotion.",
+      "evidence": "R4.3 project 574d8ef9f419e45dc475ab7fda56b907b0b447ae1d92f6b2adf9bc5f83e63212"
+    },
+    {
+      "id": "SESSION_ONLY:GLOBAL:R4.P02",
+      "action": "KEEP_GAP",
+      "reason": "Preserve explicit prior or new session/canonical difference; no canonical scope or external gate promotion.",
+      "evidence": "R4.3 project 574d8ef9f419e45dc475ab7fda56b907b0b447ae1d92f6b2adf9bc5f83e63212"
+    },
+    {
+      "id": "SESSION_ONLY:GLOBAL:R4.P03",
+      "action": "KEEP_GAP",
+      "reason": "Preserve explicit prior or new session/canonical difference; no canonical scope or external gate promotion.",
+      "evidence": "R4.3 project 574d8ef9f419e45dc475ab7fda56b907b0b447ae1d92f6b2adf9bc5f83e63212"
+    },
+    {
+      "id": "SESSION_ONLY:GLOBAL:R4.P04",
+      "action": "KEEP_GAP",
+      "reason": "Preserve explicit prior or new session/canonical difference; no canonical scope or external gate promotion.",
+      "evidence": "R4.3 project 574d8ef9f419e45dc475ab7fda56b907b0b447ae1d92f6b2adf9bc5f83e63212"
+    },
+    {
+      "id": "SESSION_ONLY:GLOBAL:R4.P05",
+      "action": "KEEP_GAP",
+      "reason": "Preserve explicit prior or new session/canonical difference; no canonical scope or external gate promotion.",
+      "evidence": "R4.3 project 574d8ef9f419e45dc475ab7fda56b907b0b447ae1d92f6b2adf9bc5f83e63212"
+    },
+    {
+      "id": "SESSION_ONLY:GLOBAL:R4.P06",
+      "action": "KEEP_GAP",
+      "reason": "Preserve explicit prior or new session/canonical difference; no canonical scope or external gate promotion.",
+      "evidence": "R4.3 project 574d8ef9f419e45dc475ab7fda56b907b0b447ae1d92f6b2adf9bc5f83e63212"
+    },
+    {
+      "id": "SESSION_ONLY:GLOBAL:R4.P07",
+      "action": "KEEP_GAP",
+      "reason": "Preserve explicit prior or new session/canonical difference; no canonical scope or external gate promotion.",
+      "evidence": "R4.3 project 574d8ef9f419e45dc475ab7fda56b907b0b447ae1d92f6b2adf9bc5f83e63212"
+    },
+    {
+      "id": "SESSION_ONLY:GLOBAL:R4.P08",
+      "action": "KEEP_GAP",
+      "reason": "Preserve explicit prior or new session/canonical difference; no canonical scope or external gate promotion.",
+      "evidence": "R4.3 project 574d8ef9f419e45dc475ab7fda56b907b0b447ae1d92f6b2adf9bc5f83e63212"
+    },
+    {
+      "id": "SESSION_ONLY:GLOBAL:R4.P09",
+      "action": "KEEP_GAP",
+      "reason": "Preserve explicit prior or new session/canonical difference; no canonical scope or external gate promotion.",
+      "evidence": "R4.3 project 574d8ef9f419e45dc475ab7fda56b907b0b447ae1d92f6b2adf9bc5f83e63212"
+    },
+    {
+      "id": "SESSION_ONLY:GLOBAL:R4.P10",
+      "action": "KEEP_GAP",
+      "reason": "Preserve explicit prior or new session/canonical difference; no canonical scope or external gate promotion.",
+      "evidence": "R4.3 project 574d8ef9f419e45dc475ab7fda56b907b0b447ae1d92f6b2adf9bc5f83e63212"
+    },
+    {
+      "id": "SESSION_ONLY:GLOBAL:R4.P11",
+      "action": "KEEP_GAP",
+      "reason": "Preserve explicit prior or new session/canonical difference; no canonical scope or external gate promotion.",
+      "evidence": "R4.3 project 574d8ef9f419e45dc475ab7fda56b907b0b447ae1d92f6b2adf9bc5f83e63212"
+    },
+    {
+      "id": "SESSION_ONLY:GLOBAL:R4.P12",
+      "action": "KEEP_GAP",
+      "reason": "Preserve explicit prior or new session/canonical difference; no canonical scope or external gate promotion.",
+      "evidence": "R4.3 project 574d8ef9f419e45dc475ab7fda56b907b0b447ae1d92f6b2adf9bc5f83e63212"
+    },
+    {
+      "id": "SESSION_ONLY:GLOBAL:R4.P13",
+      "action": "KEEP_GAP",
+      "reason": "Preserve explicit prior or new session/canonical difference; no canonical scope or external gate promotion.",
+      "evidence": "R4.3 project 574d8ef9f419e45dc475ab7fda56b907b0b447ae1d92f6b2adf9bc5f83e63212"
+    },
+    {
+      "id": "SESSION_ONLY:GLOBAL:R4.P14",
+      "action": "KEEP_GAP",
+      "reason": "Preserve explicit prior or new session/canonical difference; no canonical scope or external gate promotion.",
+      "evidence": "R4.3 project 574d8ef9f419e45dc475ab7fda56b907b0b447ae1d92f6b2adf9bc5f83e63212"
+    },
+    {
+      "id": "SESSION_ONLY:GLOBAL:R4.P15",
+      "action": "KEEP_GAP",
+      "reason": "Preserve explicit prior or new session/canonical difference; no canonical scope or external gate promotion.",
+      "evidence": "R4.3 project 574d8ef9f419e45dc475ab7fda56b907b0b447ae1d92f6b2adf9bc5f83e63212"
     },
     {
       "id": "SESSION_ONLY:RETICULUM:R2.N1",
       "action": "KEEP_GAP",
-      "reason": "R2 bounded audit obligation retained as a proposal and archived evidence; not a new canonical roadmap stage or automatic closure.",
+      "reason": "Preserve explicit prior or new session/canonical difference; no canonical scope or external gate promotion.",
       "evidence": "Exact BASE/candidate canonical blob and archive/research/oneshell-reconvergence-r2.md; native CLI and independent review pending."
     },
     {
       "id": "SESSION_ONLY:RETICULUM:R2.N2",
       "action": "KEEP_GAP",
-      "reason": "R2 bounded audit obligation retained as a proposal and archived evidence; not a new canonical roadmap stage or automatic closure.",
+      "reason": "Preserve explicit prior or new session/canonical difference; no canonical scope or external gate promotion.",
       "evidence": "Exact BASE/candidate canonical blob and archive/research/oneshell-reconvergence-r2.md; native CLI and independent review pending."
     },
     {
       "id": "SESSION_ONLY:RETICULUM:R2.N3",
       "action": "KEEP_GAP",
-      "reason": "R2 bounded audit obligation retained as a proposal and archived evidence; not a new canonical roadmap stage or automatic closure.",
+      "reason": "Preserve explicit prior or new session/canonical difference; no canonical scope or external gate promotion.",
       "evidence": "Exact BASE/candidate canonical blob and archive/research/oneshell-reconvergence-r2.md; native CLI and independent review pending."
     },
     {
       "id": "SESSION_ONLY:RETICULUM:R2.N4",
       "action": "KEEP_GAP",
-      "reason": "R2 bounded audit obligation retained as a proposal and archived evidence; not a new canonical roadmap stage or automatic closure.",
+      "reason": "Preserve explicit prior or new session/canonical difference; no canonical scope or external gate promotion.",
       "evidence": "Exact BASE/candidate canonical blob and archive/research/oneshell-reconvergence-r2.md; native CLI and independent review pending."
     },
     {
       "id": "SESSION_ONLY:RETICULUM:R2.N5",
       "action": "KEEP_GAP",
-      "reason": "R2 bounded audit obligation retained as a proposal and archived evidence; not a new canonical roadmap stage or automatic closure.",
+      "reason": "Preserve explicit prior or new session/canonical difference; no canonical scope or external gate promotion.",
       "evidence": "Exact BASE/candidate canonical blob and archive/research/oneshell-reconvergence-r2.md; native CLI and independent review pending."
     },
     {
       "id": "SESSION_ONLY:RETICULUM:R2.N6",
       "action": "KEEP_GAP",
-      "reason": "R2 bounded audit obligation retained as a proposal and archived evidence; not a new canonical roadmap stage or automatic closure.",
+      "reason": "Preserve explicit prior or new session/canonical difference; no canonical scope or external gate promotion.",
       "evidence": "Exact BASE/candidate canonical blob and archive/research/oneshell-reconvergence-r2.md; native CLI and independent review pending."
     },
     {
       "id": "SESSION_ONLY:RETICULUM:R2.N7",
       "action": "KEEP_GAP",
-      "reason": "R2 bounded audit obligation retained as a proposal and archived evidence; not a new canonical roadmap stage or automatic closure.",
+      "reason": "Preserve explicit prior or new session/canonical difference; no canonical scope or external gate promotion.",
       "evidence": "Exact BASE/candidate canonical blob and archive/research/oneshell-reconvergence-r2.md; native CLI and independent review pending."
     },
     {
       "id": "SESSION_ONLY:RETICULUM:R3.E",
       "action": "KEEP_GAP",
-      "reason": "R3 bounded development proposal remains distinct from the canonical benchmark; no unsupported gate promotion.",
+      "reason": "Preserve explicit prior or new session/canonical difference; no canonical scope or external gate promotion.",
       "evidence": "Exact candidate blobs and append-only R3 laboratory dossier; successor native verification and independent review required."
     },
     {
       "id": "SESSION_ONLY:RETICULUM:R3.M1",
       "action": "KEEP_GAP",
-      "reason": "R3 bounded development proposal remains distinct from the canonical benchmark; no unsupported gate promotion.",
+      "reason": "Preserve explicit prior or new session/canonical difference; no canonical scope or external gate promotion.",
       "evidence": "Exact candidate blobs and append-only R3 laboratory dossier; successor native verification and independent review required."
     },
     {
       "id": "SESSION_ONLY:RETICULUM:R3.M2",
       "action": "KEEP_GAP",
-      "reason": "R3 bounded development proposal remains distinct from the canonical benchmark; no unsupported gate promotion.",
+      "reason": "Preserve explicit prior or new session/canonical difference; no canonical scope or external gate promotion.",
       "evidence": "Exact candidate blobs and append-only R3 laboratory dossier; successor native verification and independent review required."
     },
     {
       "id": "SESSION_ONLY:RETICULUM:R3.M3",
       "action": "KEEP_GAP",
-      "reason": "R3 bounded development proposal remains distinct from the canonical benchmark; no unsupported gate promotion.",
+      "reason": "Preserve explicit prior or new session/canonical difference; no canonical scope or external gate promotion.",
       "evidence": "Exact candidate blobs and append-only R3 laboratory dossier; successor native verification and independent review required."
+    },
+    {
+      "id": "SESSION_ONLY:RETICULUM:R4.T0",
+      "action": "KEEP_GAP",
+      "reason": "Preserve explicit prior or new session/canonical difference; no canonical scope or external gate promotion.",
+      "evidence": "R4.3 project 574d8ef9f419e45dc475ab7fda56b907b0b447ae1d92f6b2adf9bc5f83e63212"
+    },
+    {
+      "id": "SESSION_ONLY:RETICULUM:R4.T1",
+      "action": "KEEP_GAP",
+      "reason": "Preserve explicit prior or new session/canonical difference; no canonical scope or external gate promotion.",
+      "evidence": "R4.3 project 574d8ef9f419e45dc475ab7fda56b907b0b447ae1d92f6b2adf9bc5f83e63212"
+    },
+    {
+      "id": "SESSION_ONLY:RETICULUM:R4.T2",
+      "action": "KEEP_GAP",
+      "reason": "Preserve explicit prior or new session/canonical difference; no canonical scope or external gate promotion.",
+      "evidence": "R4.3 project 574d8ef9f419e45dc475ab7fda56b907b0b447ae1d92f6b2adf9bc5f83e63212"
+    },
+    {
+      "id": "SESSION_ONLY:RETICULUM:R4.T3",
+      "action": "KEEP_GAP",
+      "reason": "Preserve explicit prior or new session/canonical difference; no canonical scope or external gate promotion.",
+      "evidence": "R4.3 project 574d8ef9f419e45dc475ab7fda56b907b0b447ae1d92f6b2adf9bc5f83e63212"
+    },
+    {
+      "id": "SESSION_ONLY:RETICULUM:R4.T4",
+      "action": "KEEP_GAP",
+      "reason": "Preserve explicit prior or new session/canonical difference; no canonical scope or external gate promotion.",
+      "evidence": "R4.3 project 574d8ef9f419e45dc475ab7fda56b907b0b447ae1d92f6b2adf9bc5f83e63212"
+    },
+    {
+      "id": "SESSION_ONLY:RETICULUM:R4.T5",
+      "action": "KEEP_GAP",
+      "reason": "Preserve explicit prior or new session/canonical difference; no canonical scope or external gate promotion.",
+      "evidence": "R4.3 project 574d8ef9f419e45dc475ab7fda56b907b0b447ae1d92f6b2adf9bc5f83e63212"
+    },
+    {
+      "id": "SESSION_ONLY:RETICULUM:R4.T6",
+      "action": "KEEP_GAP",
+      "reason": "Preserve explicit prior or new session/canonical difference; no canonical scope or external gate promotion.",
+      "evidence": "R4.3 project 574d8ef9f419e45dc475ab7fda56b907b0b447ae1d92f6b2adf9bc5f83e63212"
     }
   ],
   "source_decisions": [],
@@ -1706,124 +2160,180 @@
   },
   "convergence_trace": {
     "schema": "ikant-roadmap-convergence-trace/2",
-    "base_head": "187c20d4b17fac6bd67ac68d825bc431ebd54702",
-    "previous_packet": "6a83941bdfa7c0620298b10338675b34fdb7bddb",
+    "base_head": "d55d6e97b41467f1d6eb64e49bb383d0b00589e7",
+    "previous_packet": "c12cc37cde9a8bee67f7db295e4d85112b502326",
     "changes": [
       {
+        "path": ".github/workflows/response-assurance-mutations.yml",
+        "before": "100644 blob 4e3292045bd81037a65bee8f6eb71c0275223df1",
+        "after": "100644 blob f6bd2a1f580d32c63063bc2179054f38108db2b1"
+      },
+      {
+        "path": ".github/workflows/session-handoff.yml",
+        "before": "100644 blob 2757122d13784d9c6c08c9494e3dbedfe7b4fc3f",
+        "after": "100644 blob 0893c96e0c3cfa2c52510b26eee77762c3681fd5"
+      },
+      {
+        "path": "README.md",
+        "before": "100644 blob c5ac6a804127d70678aa9e7ce9b5c02413a4a3fb",
+        "after": "100644 blob ea0c02a84047f5cd434d2d7f3c17bc42428d8c76"
+      },
+      {
         "path": "archive/research/oneshell-reconvergence-r2.md",
-        "before": "100644 blob a7e0d1e761d7e8b54cdd6c6f11265f177b714278",
-        "after": "100644 blob adcd308c62ded164336d36a2d4998416065cf866"
+        "before": "100644 blob adcd308c62ded164336d36a2d4998416065cf866",
+        "after": "100644 blob e3737f9bd99784e0f8e00c3a6208f4b99841f0d3"
       },
       {
         "path": "contracts/documentation-reader-dod.json",
-        "before": "100644 blob 46ba8ec123c99da0ddea7d43c3737b3b564fb593",
-        "after": "100644 blob e7a98096ccebd31f8924890dac759646842305cf"
+        "before": "100644 blob e7a98096ccebd31f8924890dac759646842305cf",
+        "after": "100644 blob 7d83404213abab156cca113da6f4e665bde1811e"
       },
       {
         "path": "contracts/repository-simplification-decisions.json",
-        "before": "100644 blob 953d190c00b9f31764dd5c23009273f4289b19ab",
-        "after": "100644 blob 87f054732c203a1f6956d179cd9d54ce3de76589"
+        "before": "100644 blob 87f054732c203a1f6956d179cd9d54ce3de76589",
+        "after": "100644 blob 6ac703e6562de45e82caee113e48bd40dc570db8"
+      },
+      {
+        "path": "docs/MCP_FIRST_DEVELOPER.md",
+        "before": "100644 blob d34a29b514d38895348f394c00d8a53922568f94",
+        "after": "100644 blob 45e69ccafa6f9f4764f362755c416ad30a905aad"
+      },
+      {
+        "path": "project/COGNITIVE_BACKLOG_PRESENTATION.md",
+        "before": "100644 blob b6cbaf0517d55e9388e0e1380bfc3be413ccae5b",
+        "after": "100644 blob 175550dc7e722262972c5a15b75bfbbd3c79ea02"
       },
       {
         "path": "project/INSTALL_SESSION_CHAT.md",
-        "before": "100644 blob 3c482d9d9fd36190348134cacab9ceb6cfa1fbf7",
-        "after": "100644 blob 147b304c80bf1b12ac32f8e52987a47bf3062fc1"
+        "before": "100644 blob 147b304c80bf1b12ac32f8e52987a47bf3062fc1",
+        "after": "100644 blob 241d1bb94d70556bdaba81c3252608020881fb27"
       },
       {
         "path": "project/ONESHELL_PRESENTATION.md",
-        "before": "100644 blob e5e622287d2e4d7a49e3f280dfc1805c73b9c854",
-        "after": "100644 blob 5d13c50a3f35ddc14947fd5f3443f11123608e4a"
+        "before": "100644 blob 5d13c50a3f35ddc14947fd5f3443f11123608e4a",
+        "after": "100644 blob f93f9b7e0c2920f0f6ee898b07ee2a68a29a362a"
       },
       {
-        "path": "scripts/falsify-session-host-carrier.py",
-        "before": "100644 blob 15676abd1d73b35c9cc3d52bc768adf55b65a871",
-        "after": "100644 blob 6a6f820aeda300b507a209875af1f34c06535299"
+        "path": "project/PROMPT.md",
+        "before": "100644 blob cfc146189e12dc637ad994da108081b3d251c3df",
+        "after": "100644 blob c7903ec47186e04b6c462fcf7f3da95e41bbbd72"
       },
       {
-        "path": "scripts/oneshell-field-projection.py",
-        "before": "100644 blob 12f880e3934098e733e828733b7245de242b382e",
-        "after": "100644 blob 655410a2de487ffc37a2ca24e1451081d62ca4a9"
+        "path": "scripts/build-session-handoff.mjs",
+        "before": "100644 blob 9509f34796ec7c84ac1eb20e90075d95015c7506",
+        "after": "100644 blob b80e8c2353d3b3b3fe6815d1848fa5fdc10b8d35"
+      },
+      {
+        "path": "scripts/host-brand-plan.py",
+        "before": null,
+        "after": "100644 blob d139882d7834367cf7e5c095a01c02ffcdedd51f"
+      },
+      {
+        "path": "scripts/host-brand-transport.py",
+        "before": null,
+        "after": "100644 blob aa775aed0691b704642f0d5fd9ff5f5920ab9fc3"
+      },
+      {
+        "path": "scripts/host-continuity.py",
+        "before": null,
+        "after": "100644 blob 6c9c6de5c8e97b0307714101ff08a53695ce0c0e"
+      },
+      {
+        "path": "scripts/host-diary-attachment.mjs",
+        "before": null,
+        "after": "100644 blob 4ca9c218b25632bbf3bbb9a2d490861bb29cd2b4"
       },
       {
         "path": "scripts/session-host-carrier.py",
-        "before": "100644 blob 62c9aa6f25774ff61bac63efbc4264ccf537d7ee",
-        "after": "100644 blob 630b7b2e2a63943f7b1991feaa163446e27b23b9"
+        "before": "100644 blob 630b7b2e2a63943f7b1991feaa163446e27b23b9",
+        "after": "100644 blob f6266af0dad22a960d596d851df98c3d2e905ede"
       },
       {
-        "path": "test/oneshell-field-projection-test.py",
-        "before": "100644 blob 9d47c3575b29fbd4f9f119b42744075c5ba0d729",
-        "after": "100644 blob 513d6a9af0c0e8443ff0b55df7475f706d0c27a3"
-      },
-      {
-        "path": "test/oneshell-field-projection.test.mjs",
-        "before": "100644 blob 46c5d8237829a8a2c5d05163038db6f78df50da7",
-        "after": "100644 blob fe8d7f68697a1b50d822c308e0fdfa2ecabcb208"
+        "path": "scripts/verify-session-handoff.py",
+        "before": "100644 blob fda690d7cdef93d94488f241e0e70fe018375161",
+        "after": "100644 blob 2eb93c71622c7cdd7654594e60293eddaabefa35"
       },
       {
         "path": "test/oneshell-field3-test.py",
-        "before": "100644 blob 29d9725570bcaee3663b3af360e28580bea01d3b",
-        "after": "100644 blob 8484cb2f7024785300d4f85ccb7acd89cf5679d8"
-      },
-      {
-        "path": "test/oneshell-presentation-owner.test.mjs",
-        "before": "100644 blob 8704bca5310a532b2a56d95954dfd6a5b12e7b73",
-        "after": "100644 blob 8d05672d1f0c8c4e47ddfe67065b5999946c7a42"
-      },
-      {
-        "path": "test/oneshell-reconvergence-browser-test.py",
-        "before": "100644 blob 971f6d0e17ebb1e7ea682046872be0f17718f6c8",
-        "after": "100644 blob 66285399233eeac1d9334a3c3ad97fb2126ebf5a"
+        "before": "100644 blob 8484cb2f7024785300d4f85ccb7acd89cf5679d8",
+        "after": "100644 blob 6e676f7959e626dec2d1e5abae71360954388d7c"
       },
       {
         "path": "test/oneshell-reconvergence-test.py",
-        "before": "100644 blob f03bf61bfbdc8708ac05aee54895afd1b34502db",
-        "after": "100644 blob 981129ad6d7f4ca4c0bd769a7e1c6028e4b08520"
-      },
-      {
-        "path": "test/session-host-carrier-test.py",
-        "before": "100644 blob b2e4930c7d3bd0297dda85ddc9ca98e4701c0c6b",
-        "after": "100644 blob 341cd0278b691997e8d0eb01e92da66a348f4226"
-      },
-      {
-        "path": "test/session-host-carrier.test.mjs",
-        "before": "100644 blob ae3bbed8981197f9afabbb7e3fcebf8775ea8f25",
-        "after": "100644 blob 600e3d396a5164ee8f0056f9b56fb5445a6cfa46"
+        "before": "100644 blob 981129ad6d7f4ca4c0bd769a7e1c6028e4b08520",
+        "after": "100644 blob 6536bce1b9b791378bd77c9358bcea85a56a0ac9"
       }
     ],
     "before_next": "ENGINEERING",
     "after_next": "ENGINEERING",
     "decision": "REPLAN",
-    "intent": "Transplant cumulative R3 and bind native oracles for the seven reproduced Host/presentation defects, preserving Core and session.",
-    "before_assessment": "PR166 exact main; R3 report contains seven reproduced defects, 19 debt rows and 20 AND obligations.",
-    "after_assessment": "Four R3 source blobs exactly transplanted, native controls integrated, isolated 258 assertions replayed; exact native CI and census regeneration remain required.",
-    "next_action": "Run full exact candidate CI, resolve actual failing oracles and census, preserve external gates.",
-    "rollback": "Reverse exact source slice on a new authorized branch; no live session replay or restart.",
+    "intent": "Transplant minimal Host-only materialization with adaptive public PNG transport, strict private diary and guarded same-operation continuity.",
+    "before_assessment": "R4.2 separate probe was refuted by physical journal mutation; previous profile could not distribute the four helpers.",
+    "after_assessment": "Authentic CI on 466542fc passed roadmap and census, but refuted GOLD first-message contract and complete anatomy snapshot. Source guard also excluded REVOKED despite the existing no-creation dialogue oracle. Restore original contract, regenerate historical anatomy from authentic predecessor tree, and retain revocation safety; exact corrected successor CI required. Subsequent native qualification on 1d59c39b failed; source inspection identified two inherited prompt clauses still missing. Restore the complete PR167 prompt except the two necessary R4.3 lines; rebind all source witnesses. Exact new voting CI required. Native Product Integrity diagnosed DOC semantic governance on 1d59c39b. README has 1498 whitespace-delimited words and current semantic binding; compression.candidate_readme_blob retained the predecessor. Reconcile only the stale pointer and provenance. Native R2 avatar source oracle on 1c853493 refuted the literal presentation guard after capitalization drift; restore the inherited clause for every transport, with all nine source-clause lesions and neutral control checked in isolation. Native replay required. Native OS/1.3 guided reader oracle on ba41df19 rejected replacement of the compact inline necessary condition. Restore that condition and require exhaustion of all eligible adaptive routes before title-only. All eight extracted source checks pass; clause deletion rejected and neutral accepted. Separate native qualification failure remains diagnostically unresolved until replay. Qualification failure witness previously exposed only NATIVE_GATE_FAILED, with connector logs unavailable. Existing diagnostic now carries a bounded first failing synthetic test name or explicit gate code; the native command, original exit status and physical falsification steps are unchanged. No promotion or inferred root cause.",
+    "next_action": "Run native exact-source regression, regenerate census, and resolve failures before reviewer acceptance.",
+    "rollback": "Revert reviewed successor on an authorized fresh session only; preserve original pin, pending IDs, opt-out and no replay.",
     "external": "BLOCKED_EXTERNAL",
     "attestation": "HOST_REPORTED_NOT_INDEPENDENTLY_ATTESTED",
     "falsifiers": [
       {
-        "hypothesis": "R2 rejects all contradictory action records, substituted asset records and type-equivalent journal changes.",
-        "counterexample": "R3 lab pre/post counterexamples refute R2 on D17, D18 and D19; seven total reproduced local defects have candidate fixes.",
-        "oracle": "archive/research/oneshell-reconvergence-r2.md",
+        "hypothesis": "R4.2 external probe is sufficient to guard a new turn",
+        "counterexample": "Physically modified journal followed by dispatch attempt on the original R4.2 carrier",
+        "oracle": "R4.3 guarded-turn-test.py isolated lab",
         "status": "REFUTED"
       },
       {
-        "hypothesis": "R3 preserves isolated regression, adversarial and socket controls.",
-        "counterexample": "Fresh isolated replay 71 + 151 + 36 passes; this is not full repository CI.",
-        "oracle": "archive/research/oneshell-reconvergence-r2.md",
+        "hypothesis": "Same-operation guard denies a changed journal before any write",
+        "counterexample": "Missing or stale pin and physically modified journal before original request",
+        "oracle": "R4.3 synthetic replay 82 checks",
         "status": "PASS_SCOPED"
       },
       {
-        "hypothesis": "All inherited and extended voting physical mutants and exact Git gates pass.",
-        "counterexample": "Authentic checkout not available; CI result and generated census must be observed.",
-        "oracle": "Native CI; scripts/roadmap-alignment.mjs",
+        "hypothesis": "Authentic successor satisfies every inherited native oracle",
+        "counterexample": "Exact received archive, native governance and complete voting CI may refute candidate",
+        "oracle": "Native GitHub Actions voting CI",
         "status": "NOT_RUN"
       },
       {
-        "hypothesis": "Local renderer and software receipts prove native client delivery and independent acceptance.",
-        "counterexample": "Native rendering, operator grant, actual diary delivery and independent review remain outside the observed local runner.",
-        "oracle": "Independent client and owner witness",
-        "status": "BLOCKED_EXTERNAL"
+        "hypothesis": "R4.3 compressed prompt preserves the inherited first-message contract",
+        "counterexample": "Native GOLD g_edu and its physical baseline failed on the exact candidate; restore original clause",
+        "oracle": "test/e2e.test.mjs GOLD g_edu",
+        "status": "REFUTED"
+      },
+      {
+        "hypothesis": "The measured anatomy still covers every tracked path",
+        "counterexample": "Native measured anatomy failed after four helpers changed the tracked path set",
+        "oracle": "test/repository-simplification-contract.test.mjs",
+        "status": "REFUTED"
+      },
+      {
+        "hypothesis": "An already revoked diary mode allows authorized dialogue without creating a diary",
+        "counterexample": "The new guard excludes REVOKED although the inherited post-revocation test requires a turn without a diary",
+        "oracle": "test/oneshell-reconvergence-test.py",
+        "status": "REFUTED"
+      },
+      {
+        "hypothesis": "R4.3 prompt compression preserves all inherited P0 and epistemic attribution clauses",
+        "counterexample": "1d59c39b omits the original subject in the first-message clause and the literal host nonfabrication clause; inherited e2e and PR3 assertions reject it",
+        "oracle": "test/e2e.test.mjs and test/pr3-contract.test.mjs",
+        "status": "REFUTED"
+      },
+      {
+        "hypothesis": "Updated README has complete documentary reverse binding",
+        "counterexample": "Native DOC semantic governance failed; source inspection shows compression candidate blob differs from current README binding",
+        "oracle": "test/documentation-reticulum.test.mjs SEMANTIC_COMPRESSION",
+        "status": "REFUTED"
+      },
+      {
+        "hypothesis": "R2 adaptive transport retains every inherited avatar source invariant",
+        "counterexample": "Both native Product Integrity runs rejected the case-sensitive display-verification clause on 1c853493; isolated restoration retains all nine clauses and rejects each individual deletion",
+        "oracle": "R2 voice avatar exact canonical bytes and physical lesions",
+        "status": "REFUTED"
+      },
+      {
+        "hypothesis": "R0 adaptive fallback preserves the inherited preference for verified compact inline rendering",
+        "counterexample": "Both native Product Integrity runs on ba41df19 reject the missing necessary-condition clause",
+        "oracle": "test/w4-guided-reader.test.mjs OS/1.3 source rules",
+        "status": "REFUTED"
       }
     ],
     "enterprise": {
@@ -1831,107 +2341,129 @@
       "destination": "TECHNICAL_ENTERPRISE_CANDIDATE_NOT_RELEASE",
       "selected_obligation": "E2:H2-H6",
       "next_obligation": "E2:H2-H6",
-      "alternative": "Preserve explicit degraded route; do not replace the live epoch or create another state writer.",
-      "risk": "Typed readback and byte integrity do not establish native client identity, delivery or atomic external effect.",
-      "survivors": "Full exact successor CI, census regeneration, actual Project/Host adoption, native assets, actual private delivery and independent K1.REVIEW remain open.",
-      "stop_or_replan_reason": "Seven observed local defects and three new R3 counterexamples require bounded Host-only correction and native requalification.",
+      "alternative": "Retain verified historical profile or explicit degraded route; never switch a live uncertain epoch.",
+      "risk": "Local proof and verified bytes do not attest native visibility, process lifetime or atomic private external effects.",
+      "survivors": "Authentic voting CI, census regeneration, actual Project/Host adoption, native assets, private delivery and K1.REVIEW remain open.",
+      "stop_or_replan_reason": "Native qualification failed on 1d59c39b; two source-level prompt regressions require minimal restoration from PR167 without editing the oracles.",
       "impacts": {
         "BOOTSTRAP": {
           "decision": "UNKNOWN",
           "changed_paths": [
+            ".github/workflows/session-handoff.yml",
+            "README.md",
             "contracts/documentation-reader-dod.json",
+            "docs/MCP_FIRST_DEVELOPER.md",
+            "project/COGNITIVE_BACKLOG_PRESENTATION.md",
             "project/INSTALL_SESSION_CHAT.md",
-            "project/ONESHELL_PRESENTATION.md"
+            "project/ONESHELL_PRESENTATION.md",
+            "project/PROMPT.md",
+            "scripts/build-session-handoff.mjs",
+            "scripts/verify-session-handoff.py"
           ],
-          "reason": "R3 carrier/compiler and setup owner contract change; no live or external acceptance inferred.",
-          "consumer_evidence": "Exact R3 four source blobs, isolated 258 assertion replay; new native test integration requires authentic CI.",
+          "reason": "Host carrier, setup, delivery and verified handoff change only; external acceptance not inferred.",
+          "consumer_evidence": "Authentic CI on 466542fc validated roadmap and census but refuted GOLD and anatomy; exact corrected successor requires renewed native CI.",
           "oracles": [
             "test/oneshell-field3-test.py",
-            "test/oneshell-field-projection-test.py",
-            "test/session-host-carrier-test.py",
             "test/oneshell-reconvergence-test.py",
-            "test/oneshell-reconvergence-browser-test.py"
+            "test/session-handoff.test.mjs"
           ]
         },
         "HANDOFF": {
-          "decision": "UNKNOWN",
+          "decision": "UPDATED",
           "changed_paths": [
+            ".github/workflows/session-handoff.yml",
+            "README.md",
             "contracts/documentation-reader-dod.json",
+            "docs/MCP_FIRST_DEVELOPER.md",
+            "project/COGNITIVE_BACKLOG_PRESENTATION.md",
             "project/INSTALL_SESSION_CHAT.md",
-            "project/ONESHELL_PRESENTATION.md"
+            "project/ONESHELL_PRESENTATION.md",
+            "project/PROMPT.md",
+            "scripts/build-session-handoff.mjs",
+            "scripts/verify-session-handoff.py"
           ],
-          "reason": "R3 carrier/compiler and setup owner contract change; no live or external acceptance inferred.",
-          "consumer_evidence": "Exact R3 four source blobs, isolated 258 assertion replay; new native test integration requires authentic CI.",
+          "reason": "Host carrier, setup, delivery and verified handoff change only; external acceptance not inferred.",
+          "consumer_evidence": "Authentic CI on 466542fc validated roadmap and census but refuted GOLD and anatomy; exact corrected successor requires renewed native CI.",
           "oracles": [
             "test/oneshell-field3-test.py",
-            "test/oneshell-field-projection-test.py",
-            "test/session-host-carrier-test.py",
             "test/oneshell-reconvergence-test.py",
-            "test/oneshell-reconvergence-browser-test.py"
+            "test/session-handoff.test.mjs"
           ]
         },
         "PROMPT": {
-          "decision": "UNKNOWN",
+          "decision": "UPDATED",
           "changed_paths": [
+            ".github/workflows/session-handoff.yml",
+            "project/COGNITIVE_BACKLOG_PRESENTATION.md",
             "project/INSTALL_SESSION_CHAT.md",
-            "project/ONESHELL_PRESENTATION.md"
+            "project/ONESHELL_PRESENTATION.md",
+            "project/PROMPT.md",
+            "scripts/build-session-handoff.mjs",
+            "scripts/verify-session-handoff.py"
           ],
-          "reason": "R3 carrier/compiler and setup owner contract change; no live or external acceptance inferred.",
-          "consumer_evidence": "Exact R3 four source blobs, isolated 258 assertion replay; new native test integration requires authentic CI.",
+          "reason": "Host carrier, setup, delivery and verified handoff change only; external acceptance not inferred.",
+          "consumer_evidence": "Authentic CI on 466542fc validated roadmap and census but refuted GOLD and anatomy; exact corrected successor requires renewed native CI.",
           "oracles": [
             "test/oneshell-field3-test.py",
-            "test/oneshell-field-projection-test.py",
-            "test/session-host-carrier-test.py",
             "test/oneshell-reconvergence-test.py",
-            "test/oneshell-reconvergence-browser-test.py"
+            "test/session-handoff.test.mjs"
           ]
         },
         "ONESHELL": {
           "decision": "UPDATED",
           "changed_paths": [
+            ".github/workflows/session-handoff.yml",
+            "project/COGNITIVE_BACKLOG_PRESENTATION.md",
             "project/INSTALL_SESSION_CHAT.md",
-            "project/ONESHELL_PRESENTATION.md"
+            "project/ONESHELL_PRESENTATION.md",
+            "project/PROMPT.md",
+            "scripts/build-session-handoff.mjs",
+            "scripts/verify-session-handoff.py"
           ],
-          "reason": "R3 carrier/compiler and setup owner contract change; no live or external acceptance inferred.",
-          "consumer_evidence": "Exact R3 four source blobs, isolated 258 assertion replay; new native test integration requires authentic CI.",
+          "reason": "Host carrier, setup, delivery and verified handoff change only; external acceptance not inferred.",
+          "consumer_evidence": "Authentic CI on 466542fc validated roadmap and census but refuted GOLD and anatomy; exact corrected successor requires renewed native CI.",
           "oracles": [
             "test/oneshell-field3-test.py",
-            "test/oneshell-field-projection-test.py",
-            "test/session-host-carrier-test.py",
             "test/oneshell-reconvergence-test.py",
-            "test/oneshell-reconvergence-browser-test.py"
+            "test/session-handoff.test.mjs"
           ]
         },
         "INSTALL_GUIDE": {
           "decision": "UPDATED",
           "changed_paths": [
+            ".github/workflows/session-handoff.yml",
+            "project/COGNITIVE_BACKLOG_PRESENTATION.md",
             "project/INSTALL_SESSION_CHAT.md",
-            "project/ONESHELL_PRESENTATION.md"
+            "project/ONESHELL_PRESENTATION.md",
+            "project/PROMPT.md",
+            "scripts/build-session-handoff.mjs",
+            "scripts/verify-session-handoff.py"
           ],
-          "reason": "R3 carrier/compiler and setup owner contract change; no live or external acceptance inferred.",
-          "consumer_evidence": "Exact R3 four source blobs, isolated 258 assertion replay; new native test integration requires authentic CI.",
+          "reason": "Host carrier, setup, delivery and verified handoff change only; external acceptance not inferred.",
+          "consumer_evidence": "Authentic CI on 466542fc validated roadmap and census but refuted GOLD and anatomy; exact corrected successor requires renewed native CI.",
           "oracles": [
             "test/oneshell-field3-test.py",
-            "test/oneshell-field-projection-test.py",
-            "test/session-host-carrier-test.py",
             "test/oneshell-reconvergence-test.py",
-            "test/oneshell-reconvergence-browser-test.py"
+            "test/session-handoff.test.mjs"
           ]
         },
         "DIARY": {
-          "decision": "UNKNOWN",
+          "decision": "UPDATED",
           "changed_paths": [
+            ".github/workflows/session-handoff.yml",
+            "project/COGNITIVE_BACKLOG_PRESENTATION.md",
             "project/INSTALL_SESSION_CHAT.md",
-            "project/ONESHELL_PRESENTATION.md"
+            "project/ONESHELL_PRESENTATION.md",
+            "project/PROMPT.md",
+            "scripts/build-session-handoff.mjs",
+            "scripts/verify-session-handoff.py"
           ],
-          "reason": "R3 carrier/compiler and setup owner contract change; no live or external acceptance inferred.",
-          "consumer_evidence": "Exact R3 four source blobs, isolated 258 assertion replay; new native test integration requires authentic CI.",
+          "reason": "Host carrier, setup, delivery and verified handoff change only; external acceptance not inferred.",
+          "consumer_evidence": "Authentic CI on 466542fc validated roadmap and census but refuted GOLD and anatomy; exact corrected successor requires renewed native CI.",
           "oracles": [
             "test/oneshell-field3-test.py",
-            "test/oneshell-field-projection-test.py",
-            "test/session-host-carrier-test.py",
             "test/oneshell-reconvergence-test.py",
-            "test/oneshell-reconvergence-browser-test.py"
+            "test/session-handoff.test.mjs"
           ]
         }
       },

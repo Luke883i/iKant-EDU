@@ -25,6 +25,10 @@ import unicodedata
 import uuid
 import types
 
+FIELD_HOST_PROFILE = "FIELD3_HOST_EXTENSION/2"
+FIELD_HOST_FILES = frozenset(['assets/branding/ikant-voice-avatar.png', 'scripts/host-brand-plan.py', 'scripts/host-brand-transport.py', 'scripts/host-continuity.py', 'scripts/host-diary-attachment.mjs', 'scripts/oneshell-field-projection.py', 'scripts/session-host-carrier.py'])
+FIELD_HOST_COUNT = 27 + len(FIELD_HOST_FILES)
+
 KEYS = ('ESITO', 'A', 'B', 'PROVA', 'EDGE', 'NEXT')
 NAME = re.compile(r'[A-Za-z0-9_-]{1,90}\Z')
 SHA = re.compile(r'[0-9a-f]{64}\Z')
@@ -164,13 +168,18 @@ def load_field_compiler(source, verified, head):
     No arbitrary path or unverified uploaded Python is loaded.
     """
     host = verified.get('handoff_host') or {}
-    require(verified.get('head') == head and verified.get('files') == 30
-            and host.get('profile') == 'FIELD3_HOST_EXTENSION/1', 'FIELD_EXTENSION_REQUIRED')
+    require(verified.get('head') == head and verified.get('files') == FIELD_HOST_COUNT
+            and host.get('profile') == FIELD_HOST_PROFILE, 'FIELD_EXTENSION_REQUIRED')
     rows = {r['path']: r for r in host.get('components', [])}
-    require(set(rows) == {'scripts/session-host-carrier.py', 'scripts/oneshell-field-projection.py',
-                          'assets/branding/ikant-voice-avatar.png'}, 'FIELD_COMPONENT_SET')
+    require(len(host.get('components', [])) == len(FIELD_HOST_FILES) and set(rows) == FIELD_HOST_FILES, 'FIELD_COMPONENT_SET')
     require(rows['scripts/session-host-carrier.py']['sha'] == _CARRIER_BLOB
             and rows['scripts/session-host-carrier.py']['sha256'] == _CARRIER_SHA256, 'FIELD_CARRIER_MISMATCH')
+    for name in sorted(FIELD_HOST_FILES - {'scripts/session-host-carrier.py'}):
+        component = pathlib.Path(source) / name
+        data = component.read_bytes()
+        row = rows[name]
+        require(not component.is_symlink() and hashlib.sha256(data).hexdigest() == row['sha256']
+                and hashlib.sha1(f'blob {len(data)}\0'.encode() + data).hexdigest() == row['sha'], 'FIELD_COMPONENT_MISMATCH')
     path = pathlib.Path(source) / 'scripts/oneshell-field-projection.py'
     data = path.read_bytes()
     row = rows['scripts/oneshell-field-projection.py']
@@ -312,13 +321,22 @@ class Carrier:
     def opt_out(self):
         self.diary('opt_out')
 
-    def turn(self, text, request_id):
+    def turn(self, text, request_id, expected_pin=None):
         require(isinstance(text, str) and canonical(text) and units(text) <= 4096
                 and isinstance(request_id, str) and NAME.fullmatch(request_id), 'TURN_ARGUMENT_INVALID')
         with self.mu:
             require(self.boot and self.diary_ready and not self.pending and not self.failed
                     and not self.closed and not self.delivery_gap and not self.out
                     and self.diary_command is None and not self.reconciling, 'TURN_BLOCKED')
+            if self.field_extension is not None:
+                observed = self.projection_status()
+                keys = ('source_head', 'session', 'epoch', 'child_pid', 'carrier_sha256', 'carrier_blob')
+                require(type(expected_pin) is dict and set(expected_pin) == set(keys)
+                        and all(type(expected_pin[k]) is type(observed[k]) and expected_pin[k] == observed[k] for k in keys),
+                        'TURN_PIN_MISMATCH')
+                require(observed['journal_readback'] == 'MATCHED_LOCAL_READBACK'
+                        and observed['child_alive'] is True and observed['phase'] in ('IDLE', 'TERMINAL')
+                        and observed['diary_mode'] in ('ACTIVE', 'OPTED_OUT', 'REVOKED'), 'TURN_CONTINUITY_UNPROVEN')
             require(request_id not in self.used_ids and len(self.used_ids) < 4096, 'REQUEST_ID_REUSED_OR_LIMIT')
             self.used_ids.add(request_id)
             self.pending = {'event': 'turn', 'text': text, 'requestId': request_id,
@@ -746,7 +764,9 @@ def serve_local(carrier):
                     require(0 < len(line) <= 24000 and line.endswith(b'\n'), 'SOCKET_INPUT_LIMIT')
                     obj = strict_json(line)
                     op = obj.get('op')
-                    if op == 'turn' and set(obj) == {'op', 'text', 'requestId'}:
+                    if op == 'turn' and set(obj) == {'op', 'text', 'requestId', 'expectedPin'} and carrier.field_extension is not None:
+                        carrier.turn(obj['text'], obj['requestId'], obj['expectedPin']); result = {'status': 'DISPATCH_ATTEMPTED'}
+                    elif op == 'turn' and set(obj) == {'op', 'text', 'requestId'} and carrier.field_extension is None:
                         carrier.turn(obj['text'], obj['requestId']); result = {'status': 'DISPATCH_ATTEMPTED'}
                     elif op == 'complete' and set(obj) == {'op', 'answer'}:
                         carrier.complete(obj['answer']); result = {'status': 'COMPLETION_ATTEMPTED'}
@@ -758,6 +778,14 @@ def serve_local(carrier):
                         result = {'status': 'OBSERVATION_ONLY', 'projection': carrier.projection_status()}
                     elif op == 'field_plan' and set(obj) == {'op', 'capability'}:
                         result = carrier.field_plan(obj['capability'])
+                    elif op == 'attachment_context' and set(obj) == {'op', 'requestId'}:
+                        require(isinstance(obj['requestId'], str) and NAME.fullmatch(obj['requestId']), 'REQUEST_ID_INVALID')
+                        with carrier.mu:
+                            result = {'status': 'OBSERVATION_ONLY', 'schema': 'ikant-host-attachment-context/1',
+                                      'projection': carrier.projection_status(),
+                                      'eligibility': carrier.current_artifact_status(obj['requestId']),
+                                      'request_id': obj['requestId'], 'native_delivery': 'NOT_ATTESTED',
+                                      'new_turn': False, 'authority': 0}
                     elif op == 'artifact_status' and set(obj) == {'op', 'requestId'}:
                         result = {'status': 'OBSERVATION_ONLY', 'attachment_eligibility': carrier.current_artifact_status(obj['requestId'])}
                     elif op == 'status' and set(obj) == {'op'}:
@@ -803,7 +831,7 @@ def authenticated_stage_zero(archive, expected_sha, head, source, sibling):
             'ARCHIVE_DIGEST_MISMATCH_BEFORE_VERIFIER')
     with zipfile.ZipFile(io.BytesIO(raw)) as z:
         infos = z.infolist()
-        require(len(infos) in (27,30) and len({i.filename for i in infos}) == len(infos),
+        require(len(infos) in (27,FIELD_HOST_COUNT) and len({i.filename for i in infos}) == len(infos),
                 'ARCHIVE_ENTRY_BOUNDARY')
         def bounded(name, limit):
             info = z.getinfo(name)
@@ -823,12 +851,12 @@ def authenticated_stage_zero(archive, expected_sha, head, source, sibling):
                     and row.get('sha') == hashlib.sha1(f'blob {len(data)}\0'.encode() + data).hexdigest(),
                     'STAGE_ZERO_COMPONENT_MISMATCH')
         pin(helper, lock.get('handoff_verifier') or {}, name)
-        if len(infos) == 30:
+        if len(infos) == FIELD_HOST_COUNT:
             cname = 'scripts/session-host-carrier.py'
             carrier = bounded(cname, 65536)
             host = lock.get('handoff_host') or {}
             rows = [x for x in host.get('components', []) if x.get('path') == cname]
-            require(host.get('profile') == 'FIELD3_HOST_EXTENSION/1' and len(rows) == 1,
+            require(host.get('profile') == FIELD_HOST_PROFILE and len(rows) == 1,
                     'FIELD_EXTENSION_REQUIRED')
             pin(carrier, rows[0], cname)
             require(hashlib.sha256(carrier).hexdigest() == _CARRIER_SHA256, 'FIELD_CARRIER_MISMATCH')
@@ -871,13 +899,13 @@ if __name__ == '__main__':
         verified = authenticated_stage_zero(args.archive, args.expected_archive_sha256,
                                             args.head, source, verifier)
         require(verified.get('schema') == 'ikant-session-handoff-verifier/1'
-                and verified.get('head') == args.head and verified.get('files') in (27,30)
+                and verified.get('head') == args.head and verified.get('files') in (27,FIELD_HOST_COUNT)
                 and verified.get('archive_sha256') == args.expected_archive_sha256,
                 'STAGE_ZERO_READBACK_INVALID')
-        if verified.get('files') == 30:
+        if verified.get('files') == FIELD_HOST_COUNT:
             host = verified.get('handoff_host') or {}
             row = next((x for x in host.get('components',[]) if x.get('path')=='scripts/session-host-carrier.py'), {})
-            require(host.get('profile')=='FIELD3_HOST_EXTENSION/1' and row.get('sha')==_CARRIER_BLOB and row.get('sha256')==_CARRIER_SHA256, 'HOST_COMPONENT_PIN_MISMATCH')
+            require(host.get('profile')==FIELD_HOST_PROFILE and row.get('sha')==_CARRIER_BLOB and row.get('sha256')==_CARRIER_SHA256, 'HOST_COMPONENT_PIN_MISMATCH')
             field_extension = load_field_compiler(source, verified, args.head)
         lock_path = source / 'source-lock.json'
     else:

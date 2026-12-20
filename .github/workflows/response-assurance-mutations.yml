@@ -188,6 +188,13 @@ jobs:
           rc=$?
           cat "$RUNNER_TEMP/qualification.log"
           summary="$(node --input-type=commonjs -e 'try{const r=JSON.parse(require("fs").readFileSync(process.argv[1],"utf8"));console.log([r.gold_responsibilities,r.gold_named_tests,r.native_tests,r.operational_native_groups].join("/"))}catch{console.log("NATIVE_GATE_FAILED")}' "$RUNNER_TEMP/qualification.log")"
+          if [ "$rc" -ne 0 ]; then
+            issue="$(awk '/^not ok [0-9]+ - / {sub(/^not ok [0-9]+ - /,"");print;exit}' "$RUNNER_TEMP/qualification.log" | tr -cd '[:print:]' | cut -c 1-90)"
+            if [ -z "$issue" ]; then
+              issue="$(grep -o -m1 -E 'QUALIFICATION_NATIVE_FAILURE:[^[:cntrl:]]*|MISSING_EXECUTED_(POSITIVE|NEGATIVE):[A-Za-z0-9_]+' "$RUNNER_TEMP/qualification.log" | head -n 1 | tr -cd '[:print:]' | cut -c 1-90 || true)"
+            fi
+            if [ -n "$issue" ]; then summary="$summary: $issue"; fi
+          fi
           printf 'summary=%s\n' "$summary" >> "$GITHUB_OUTPUT"
           exit "$rc"
       - name: Cognitive qualification physical source falsification

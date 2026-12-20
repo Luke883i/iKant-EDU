@@ -24,6 +24,10 @@ KEYS = ['ESITO','A','B','PROVA','EDGE','NEXT']
 CARRIER = 'scripts/session-host-carrier.py'
 COMPILER = 'scripts/oneshell-field-projection.py'
 AVATAR = 'assets/branding/ikant-voice-avatar.png'
+HOST_HELPERS = {'scripts/host-brand-transport.py', 'scripts/host-continuity.py', 'scripts/host-diary-attachment.mjs', 'scripts/host-brand-plan.py'}
+HOST_FILES = {CARRIER,COMPILER,AVATAR} | HOST_HELPERS
+HOST_COUNT = 27 + len(HOST_FILES)
+PIN_KEYS = ('source_head','session','epoch','child_pid','carrier_sha256','carrier_blob')
 OWNER = 'project/ONESHELL_PRESENTATION.md'
 Q = 'Pianifica una verifica con checkpoint e rischi.'
 A = 'Definisci il perimetro, esegui il controllo e registra il risultato.'
@@ -65,7 +69,7 @@ def reject(fn):
 
 def package(root,tmp,check):
     head=git(root,'rev-parse','HEAD');sizes={};rows=None;receipt=None
-    for flag,count in [('--stage',27),('--stage-field',30)]:
+    for flag,count in [('--stage',27),('--stage-field',HOST_COUNT)]:
         name=flag[2:];dest=tmp/name;r=run(root,'node','scripts/build-session-handoff.mjs',flag,str(dest))
         check(name+' stage',r.returncode==0 and json.loads(r.stdout)['files']==count)
         payload={x.relative_to(dest).as_posix():x.read_bytes() for x in dest.rglob('*') if x.is_file()}
@@ -74,20 +78,58 @@ def package(root,tmp,check):
         check(name+' Stage0',r.returncode==0 and json.loads(r.stdout)['files']==count)
         check(name+' exact bytes',all((out/k).read_bytes()==v for k,v in payload.items()))
         check(name+' private modes',all(stat.S_IMODE((out/k).stat().st_mode)==0o600 for k in payload))
-        if count==30:rows=payload;receipt=json.loads(r.stdout);verified=out;archive=p;archive_digest=digest
+        if count==HOST_COUNT:rows=payload;receipt=json.loads(r.stdout);verified=out;archive=p;archive_digest=digest
         else:check('legacy profile retained','handoff_host' not in json.loads(payload['source-lock.json']))
-    check('extension receipt exact set',{x['path'] for x in receipt['handoff_host']['components']}=={CARRIER,COMPILER,AVATAR})
+    check('extension receipt exact set',{x['path'] for x in receipt['handoff_host']['components']}==HOST_FILES and receipt['handoff_host']['profile']=='FIELD3_HOST_EXTENSION/2')
     check('owner binding',receipt['presentation_binding']['sha']==git(root,'rev-parse','HEAD:'+OWNER))
     for name,change in [
         ('missing helper',lambda d:d.pop(CARRIER)),('altered compiler',lambda d:d.__setitem__(COMPILER,b'invalid')),
         ('altered avatar',lambda d:d.__setitem__(AVATAR,b'invalid')),
         ('undeclared extension',lambda d:d.__setitem__('source-lock.json',json.dumps({k:v for k,v in json.loads(d['source-lock.json']).items() if k!='handoff_host'}).encode())),
-        ('unexpected file',lambda d:d.__setitem__('scripts/other.py',b'invalid'))]:
+        ('unexpected file',lambda d:d.__setitem__('scripts/other.py',b'invalid')),
+        ('missing new helper',lambda d:d.pop('scripts/host-continuity.py')),
+        ('corrupt new helper',lambda d:d.__setitem__('scripts/host-diary-attachment.mjs',b'invalid')),
+        ('profile downgrade',lambda d:d.__setitem__('source-lock.json',json.dumps(dict(json.loads(d['source-lock.json']),handoff_host=dict(json.loads(d['source-lock.json'])['handoff_host'],profile='FIELD3_HOST_EXTENSION/1'))).encode()))]:
         d=rows.copy();change(d);p=tmp/(name+'.zip');digest=packed(p,d);out=tmp/(name+'-out')
         r=run(root,sys.executable,'-I','scripts/verify-session-handoff.py',str(p),head,digest,str(out));check(name,r.returncode!=0 and not out.exists())
     out=tmp/'wrong-digest';r=run(root,sys.executable,'-I','scripts/verify-session-handoff.py',str(archive),head,'0'*64,str(out));check('digest mismatch pre-extraction',r.returncode!=0 and not out.exists())
     return head,verified,archive,archive_digest,receipt,rows,sizes
 
+
+def brand_and_extension(tmp,head,verified,receipt,check):
+    check('successor extension exact',receipt['handoff_host']['profile']=='FIELD3_HOST_EXTENSION/2' and {r['path'] for r in receipt['handoff_host']['components']}==HOST_FILES)
+    def load(path,name):
+        spec=importlib.util.spec_from_file_location(name,path);mod=importlib.util.module_from_spec(spec);spec.loader.exec_module(mod);return mod
+    carrier=load(verified/CARRIER,'r43_carrier');helper=verified/'scripts/host-continuity.py';saved=helper.read_bytes()
+    try:
+        helper.write_bytes(saved+b'\n# mutation')
+        try:carrier.load_field_compiler(verified,receipt,head);raise AssertionError('helper corruption accepted')
+        except carrier.GuardError as e:check('post-extraction helper corruption',str(e)=='FIELD_COMPONENT_MISMATCH')
+    finally:helper.write_bytes(saved)
+    check('post-extraction helper restored',carrier.load_field_compiler(verified,receipt,head)[0] is not None)
+    brand=load(verified/'scripts/host-brand-plan.py','r43_brand')
+    out=tmp/'public-assets';out.mkdir()
+    for role,(name,blob,digest,size,dim) in brand.brand.SPECS.items():
+        data=(verified/'assets/branding'/name).read_bytes()
+        meta=dict(repository='Luke883i/iKant-EDU',path='assets/branding/'+name,blob=blob,size=size,head=head)
+        args=dict(head=head,trusted_head=head,admitted_a=True,local_bytes=data,metadata=meta,public_fetch_allowed=True)
+        check(role+' native plan only',brand.plan(role,**args,capabilities=brand.ORDER)['method']=='NATIVE_BYTES')
+        check(role+' verified file export',brand.plan(role,**args,capabilities=['local_file'])['method']=='LOCAL_FILE' and brand.brand.export_original(role,data,out).read_bytes()==data)
+        uri=brand.plan(role,**args,capabilities=['html_data_uri'])
+        import base64
+        check(role+' embedded local HTML bytes',uri['method']=='HTML_DATA_URI' and base64.b64decode(uri['uri'].split(',',1)[1])==data and uri['native_visibility']=='NOT_ATTESTED')
+        p=brand.plan(role,**args,capabilities=['pinned_public_url'])
+        check(role+' metadata-only pinned reference',p['method']=='PINNED_PUBLIC_URL' and p['assurance']=='METADATA_ONLY_RENDERED_BYTES_UNVERIFIED' and p['native_visibility']=='NOT_ATTESTED')
+        check(role+' wrong public metadata denied',brand.plan(role,**dict(args,metadata=dict(meta,blob='0'*40)),capabilities=['pinned_public_url'])['method']=='OMIT')
+        check(role+' global denial',brand.plan(role,**args,capabilities=brand.ORDER,denied=['all'])['method']=='OMIT')
+        check(role+' corrupt supplied bytes denied',brand.plan(role,**dict(args,local_bytes=data+b'!'),capabilities=brand.ORDER)['reason']=='ASSET_BYTES_INVALID')
+        reject(lambda:brand.plan(role,**dict(args,trusted_head='0'*40),capabilities=brand.ORDER))
+        if importlib.util.find_spec('PIL') is not None:
+            derived,witness=brand.brand.derived_34(role,data)
+            check(role+' actual derived PNG',derived[:8]==b'\x89PNG\r\n\x1a\n' and witness['dimensions']==[34,34] and witness['native_visibility']=='NOT_ATTESTED')
+    check('avatar requires original admitted A',brand.plan('voice',head=head,trusted_head=head,capabilities=brand.ORDER)['reason']=='NO_ADMITTED_A')
+    for role in ('A','diary','state','receipt'):reject(lambda:brand.plan(role,head=head,trusted_head=head,capabilities=brand.ORDER))
+    check('graphic fallback closed to private roles',True)
 
 def journey(root,tmp,head,verified,archive,archive_digest,receipt,check):
     directory=tmp/'runner';port=directory/'port';
@@ -121,8 +163,19 @@ def journey(root,tmp,head,verified,archive,archive_digest,receipt,check):
         check('H2 status/reason atoms', {x['id']:x['value'] for x in blocked['atoms']}['DIARY.reason']=='OPERATOR_PERMISSION_REQUIRED')
         check('explicit opt-out',rpc(op='opt_out')['status']=='CONTROL_ATTEMPTED' and receive()['event']=='diary_opted_out')
         ready=plan();check('READY compiled no new A',ready.get('status')=='LOCAL_PLAN_COMPILED' and ready['plan']['phase']=='READY' and ready['plan']['A']=='' and ready['plan']['required_count']==ready['plan']['required_matched']==12)
+        initial=rpc(op='projection_status')['projection'];pin={k:initial[k] for k in PIN_KEYS}
+        journal=directory/'journal.json';saved=journal.read_bytes()
+        denied=dict(op='turn',text='Sei cosciente?',requestId='field3-1')
+        check('missing pin denied',rpc(**denied)['status']=='BLOCKED_OR_UNCERTAIN' and journal.read_bytes()==saved)
+        check('wrong epoch denied',rpc(**denied,expectedPin=dict(pin,epoch='0'*32))['status']=='BLOCKED_OR_UNCERTAIN' and journal.read_bytes()==saved)
+        check('malformed pin denied',rpc(**denied,expectedPin=dict(pin,extra=True))['status']=='BLOCKED_OR_UNCERTAIN' and journal.read_bytes()==saved)
+        damaged=json.loads(saved);damaged['epoch']='0'*32;journal.write_text(json.dumps(damaged));bad=journal.read_bytes()
+        try:
+            check('journal drift observed',rpc(op='projection_status')['projection']['journal_readback']=='MISMATCH_OR_FAILED')
+            check('journal drift denies dispatch without rewrite',rpc(**denied,expectedPin=pin)['status']=='BLOCKED_OR_UNCERTAIN' and journal.read_bytes()==bad)
+        finally:journal.write_bytes(saved)
         for i,q in enumerate(('Sei cosciente?',Q,'Verifica il fatto.'),1):
-            rid='field3-'+str(i);check('dispatch '+str(i),rpc(op='turn',text=q,requestId=rid)['status']=='DISPATCH_ATTEMPTED')
+            rid='field3-'+str(i);check('dispatch '+str(i),rpc(op='turn',text=q,requestId=rid,expectedPin=pin)['status']=='DISPATCH_ATTEMPTED')
             event=receive()
             if event.get('event')=='host_language_request':
                 before=rpc(op='projection_status')['projection']; waiting=plan(); wp=waiting['plan']; check('non-turn pending material',waiting['status']=='LOCAL_PLAN_COMPILED' and wp['phase']=='NO_NEW_A' and wp['A']=='' and not wp['actions'] and any('REQUEST_PENDING' in x for x in wp['edge']) and wp['next']=='Non inviare un nuovo turno; verificare la disposizione originale.' and rpc(op='projection_status')['projection']==before)
@@ -139,7 +192,7 @@ def journey(root,tmp,head,verified,archive,archive_digest,receipt,check):
             check('read-only '+str(i),native['new_turn'] is False and native['reading_effect']=='NONE' and inline['publication']=='READ_ONLY_EXISTING_EVENT' and rpc(op='projection_status')['projection']==snap)
             check('forged caller event rejected '+str(i),rpc(op='field_plan',capability='markdown_only',owner=event)['status']=='BLOCKED_OR_UNCERTAIN')
             check('bad capability preserves original '+str(i),plan('invented')['status']=='FIELD_PROJECTION_BLOCKED' and plan()['plan']['A']==slots['A'])
-            check('duplicate blocked '+str(i),rpc(op='turn',text=q,requestId=rid)['status']=='BLOCKED_OR_UNCERTAIN')
+            check('duplicate blocked '+str(i),rpc(op='turn',text=q,requestId=rid,expectedPin=pin)['status']=='BLOCKED_OR_UNCERTAIN')
             facts.append({'turn':i,'same_child':snap['child_pid'],'epoch':snap['epoch'],'phase':p['phase'],'required':p['required_count'],'matched':p['required_matched'],'plan_sha256':native['plan_sha256'],'atom_inventory_sha256':p['atom_inventory_sha256']})
             frames.append((event,diary,snap))
         check('three distinct consecutive turns one epoch',len({x['same_child'] for x in facts})==len({x['epoch'] for x in facts})==1 and [x['turn'] for x in facts]==[1,2,3])
@@ -218,10 +271,11 @@ def main():
         if args.received_archive:
             head=git(root,'rev-parse','HEAD');archive=pathlib.Path(args.received_archive).resolve();digest=args.received_digest;verified=tmp/'received-verified'
             r=run(root,sys.executable,'-I','scripts/verify-session-handoff.py',str(archive),head,digest,str(verified))
-            check('received Stage0',r.returncode==0 and json.loads(r.stdout)['files']==30);receipt=json.loads(r.stdout)
+            check('received Stage0',r.returncode==0 and json.loads(r.stdout)['files']==HOST_COUNT);receipt=json.loads(r.stdout)
             # The voting caller also compares all received files to exact Git bytes.
-            sizes={'received':{'files':30,'archive_bytes':archive.stat().st_size,'transfers':1}}
+            sizes={'received':{'files':HOST_COUNT,'archive_bytes':archive.stat().st_size,'transfers':1}}
         else:head,verified,archive,digest,receipt,rows,sizes=package(root,tmp,check)
+        brand_and_extension(tmp,head,verified,receipt,check)
         frames,facts=journey(root,tmp,head,verified,archive,digest,receipt,check)
         mutations=projection(root,verified,frames,receipt,check)
         result={'schema':'ikant-field3-local-receipt/1','head':head,'tree':git(root,'rev-parse','HEAD^{tree}'),'checks':checks,'sizes':sizes,'turns':facts,'physical_mutants':mutations,'equivalent_preserved':True,'native_chatgpt':'BLOCKED_EXTERNAL','scope':'ACTUAL_PACKAGE_ONLY_SYNTHETIC_NODE_CARRIER_COMPILER; NO REAL USER SESSION OR NATIVE WITNESS'}
