@@ -2181,12 +2181,12 @@
       {
         "path": "contracts/documentation-reader-dod.json",
         "before": "100644 blob e7a98096ccebd31f8924890dac759646842305cf",
-        "after": "100644 blob d16ff20bb246fee33ee4056696ba13f806eedade"
+        "after": "100644 blob ad92934142f32275bb03c0ac7f1d49df62ea51fc"
       },
       {
         "path": "contracts/repository-simplification-decisions.json",
         "before": "100644 blob 87f054732c203a1f6956d179cd9d54ce3de76589",
-        "after": "100644 blob a46098421af2e5ac80e1408977e5eedc40b2a0ba"
+        "after": "100644 blob e70a13511b73c8fbbdc8a3e2e948e12046afb6df"
       },
       {
         "path": "docs/MCP_FIRST_DEVELOPER.md",
@@ -2211,7 +2211,7 @@
       {
         "path": "project/PROMPT.md",
         "before": "100644 blob cfc146189e12dc637ad994da108081b3d251c3df",
-        "after": "100644 blob 34b04c10ebf63794f5fdf2b5db0dddad678e62f3"
+        "after": "100644 blob c7903ec47186e04b6c462fcf7f3da95e41bbbd72"
       },
       {
         "path": "scripts/build-session-handoff.mjs",
@@ -2264,7 +2264,7 @@
     "decision": "REPLAN",
     "intent": "Transplant minimal Host-only materialization with adaptive public PNG transport, strict private diary and guarded same-operation continuity.",
     "before_assessment": "R4.2 separate probe was refuted by physical journal mutation; previous profile could not distribute the four helpers.",
-    "after_assessment": "Authentic CI on 466542fc passed roadmap and census, but refuted GOLD first-message contract and complete anatomy snapshot. Source guard also excluded REVOKED despite the existing no-creation dialogue oracle. Restore original contract, regenerate historical anatomy from authentic predecessor tree, and retain revocation safety; exact corrected successor CI required.",
+    "after_assessment": "Authentic CI on 466542fc passed roadmap and census, but refuted GOLD first-message contract and complete anatomy snapshot. Source guard also excluded REVOKED despite the existing no-creation dialogue oracle. Restore original contract, regenerate historical anatomy from authentic predecessor tree, and retain revocation safety; exact corrected successor CI required. Subsequent native qualification on 1d59c39b failed; source inspection identified two inherited prompt clauses still missing. Restore the complete PR167 prompt except the two necessary R4.3 lines; rebind all source witnesses. Exact new voting CI required.",
     "next_action": "Run native exact-source regression, regenerate census, and resolve failures before reviewer acceptance.",
     "rollback": "Revert reviewed successor on an authorized fresh session only; preserve original pin, pending IDs, opt-out and no replay.",
     "external": "BLOCKED_EXTERNAL",
@@ -2305,6 +2305,12 @@
         "counterexample": "The new guard excludes REVOKED although the inherited post-revocation test requires a turn without a diary",
         "oracle": "test/oneshell-reconvergence-test.py",
         "status": "REFUTED"
+      },
+      {
+        "hypothesis": "R4.3 prompt compression preserves all inherited P0 and epistemic attribution clauses",
+        "counterexample": "1d59c39b omits the original subject in the first-message clause and the literal host nonfabrication clause; inherited e2e and PR3 assertions reject it",
+        "oracle": "test/e2e.test.mjs and test/pr3-contract.test.mjs",
+        "status": "REFUTED"
       }
     ],
     "enterprise": {
@@ -2315,7 +2321,7 @@
       "alternative": "Retain verified historical profile or explicit degraded route; never switch a live uncertain epoch.",
       "risk": "Local proof and verified bytes do not attest native visibility, process lifetime or atomic private external effects.",
       "survivors": "Authentic voting CI, census regeneration, actual Project/Host adoption, native assets, private delivery and K1.REVIEW remain open.",
-      "stop_or_replan_reason": "Native GOLD and anatomy counterexamples and a source-proved revoked-mode regression require bounded correction without weakening inherited tests.",
+      "stop_or_replan_reason": "Native qualification failed on 1d59c39b; two source-level prompt regressions require minimal restoration from PR167 without editing the oracles.",
       "impacts": {
         "BOOTSTRAP": {
           "decision": "UNKNOWN",
