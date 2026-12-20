@@ -6020,6 +6020,100 @@
           }
         }
       ]
+    },
+    {
+      "schema": "ikant-source-successor/1",
+      "source_base_sha": "f896596419dc1ea44c75f01009c72c28442fd871",
+      "source_base_tree": "5b1e54375797478b16004ba0c1f81c9af5200803",
+      "authority": 0,
+      "external_release": "BLOCKED_EXTERNAL",
+      "files": [
+        {
+          "path": "README.md",
+          "before": {
+            "mode": "100644",
+            "sha": "ea0c02a84047f5cd434d2d7f3c17bc42428d8c76"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "bc59f935f662b69876793b9929e867b76fb26d25"
+          }
+        },
+        {
+          "path": "contracts/documentation-reader-dod.json",
+          "before": {
+            "mode": "100644",
+            "sha": "7d83404213abab156cca113da6f4e665bde1811e"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "0175a270021d30dceb9ef3a53c0d8898a94ac698"
+          }
+        },
+        {
+          "path": "docs/MCP_FIRST_DEVELOPER.md",
+          "before": {
+            "mode": "100644",
+            "sha": "45e69ccafa6f9f4764f362755c416ad30a905aad"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "21c58feb6f82004bffec83f7a6aaf77eb179ee9a"
+          }
+        },
+        {
+          "path": "project/INSTALL_SESSION_CHAT.md",
+          "before": {
+            "mode": "100644",
+            "sha": "241d1bb94d70556bdaba81c3252608020881fb27"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "30feaeaa67da3f5e70f933ce591cb0c5db233117"
+          }
+        },
+        {
+          "path": "project/ONESHELL_PRESENTATION.md",
+          "before": {
+            "mode": "100644",
+            "sha": "f93f9b7e0c2920f0f6ee898b07ee2a68a29a362a"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "18c144f5bd14b7587bf5cc796a7ec019e50c7492"
+          }
+        },
+        {
+          "path": "project/PROMPT.md",
+          "before": {
+            "mode": "100644",
+            "sha": "c7903ec47186e04b6c462fcf7f3da95e41bbbd72"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "ea3cbde6a158330ec697df936e868b178d44f708"
+          }
+        },
+        {
+          "path": "scripts/host-brand-plan.py",
+          "before": {
+            "mode": "100644",
+            "sha": "d139882d7834367cf7e5c095a01c02ffcdedd51f"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "0465072f8a08e104b089fa0de8e68cc4bd585a2f"
+          }
+        },
+        {
+          "path": "test/host-brand-surface.test.mjs",
+          "before": null,
+          "after": {
+            "mode": "100644",
+            "sha": "c9ddf17f0ea14770778b8fb6bf8304ace654b557"
+          }
+        }
+      ]
     }
   ]
 }
