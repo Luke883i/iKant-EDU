@@ -30,7 +30,8 @@ assert len(raw)<=1048576 and hashlib.sha256(raw).hexdigest()==digest0
 base_tmp=tempfile.TemporaryDirectory(prefix='ikant-base-authenticated-');base=pathlib.Path(base_tmp.name)
 import io
 with zipfile.ZipFile(io.BytesIO(raw)) as z:
-    infos=z.infolist();assert len(infos)==30 and len({i.filename for i in infos})==30
+    expected_entries=34 if received else 30
+    infos=z.infolist();assert len(infos)==expected_entries and len({i.filename for i in infos})==expected_entries
     for i in infos:
         q=pathlib.PurePosixPath(i.filename)
         assert not q.is_absolute() and all(x not in ('..','.') for x in q.parts) and not i.is_dir() and not i.flag_bits & 1
@@ -53,17 +54,23 @@ def fixture(tmp):
     for src in base.rglob('*'):
         if src.is_file() and src.name!='source-lock.json':
             rel=src.relative_to(base);dest=root/rel;dest.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(cand/rel,dest)
+    helpers=sorted({'scripts/host-brand-transport.py', 'scripts/host-continuity.py', 'scripts/host-diary-attachment.mjs', 'scripts/host-brand-plan.py'})
+    for rel in helpers:
+        dest=root/rel;dest.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(cand/rel,dest)
     run(['git','init','-q',str(root)]);run(['git','add','.'],cwd=root)
     run(['git','-c','user.name=Local fixture','-c','user.email=fixture@example.invalid','commit','-qm','Synthetic handoff fixture; NOT GitHub successor'],cwd=root)
     head=run(['git','rev-parse','HEAD'],cwd=root);tree=run(['git','rev-parse','HEAD^{tree}'],cwd=root)
     lock=json.loads((base/'source-lock.json').read_text());lock['head']=head;lock['tree']=tree
+    lock['handoff_host']['profile']='FIELD3_HOST_EXTENSION/2'
+    existing={x['path'] for x in lock['handoff_host']['components']}
+    lock['handoff_host']['components'].extend({'path':path} for path in helpers if path not in existing)
     for row in lock['blobs']+lock['handoff_setup']+lock['handoff_host']['components']+[lock['handoff_verifier'],lock['handoff_brand']]:
         b=(root/row['path']).read_bytes();row.update(sha=blob(b),sha256=sha(b))
     (root/'source-lock.json').write_text(json.dumps(lock,indent=2)+'\n')
     archive=tmp/'candidate-fixture.zip'
     with zipfile.ZipFile(archive,'w',zipfile.ZIP_DEFLATED) as z:
         for p in sorted(x for x in root.rglob('*') if x.is_file() and '.git' not in x.parts):z.write(p,p.relative_to(root))
-    assert len(zipfile.ZipFile(archive).namelist())==30
+    assert len(zipfile.ZipFile(archive).namelist())==34
     return root,archive,sha(archive.read_bytes()),head,tree
 
 def journey(tmp,root,archive,digest,head,label,grant=False,pending=False):
@@ -76,6 +83,11 @@ def journey(tmp,root,archive,digest,head,label,grant=False,pending=False):
     def rpc(**o):
         with socket.socket(socket.AF_UNIX) as s:
             s.settimeout(4);s.connect(str(target/'port'));s.sendall(json.dumps(o).encode()+b'\n');return json.loads(s.makefile('rb').readline())
+    successor=json.loads((root/'source-lock.json').read_text()).get('handoff_host',{}).get('profile')=='FIELD3_HOST_EXTENSION/2'
+    pin=None
+    def dispatch(**o):
+        if successor:o['expectedPin']=pin
+        return rpc(op='turn',**o)
     def until(fn):
         end=time.monotonic()+15
         while time.monotonic()<end:
@@ -87,6 +99,7 @@ def journey(tmp,root,archive,digest,head,label,grant=False,pending=False):
     try:
         until(lambda:(target/'port').exists());
         boot=until(lambda:rpc(op='next').get('event')); check(label+'-boot',boot.get('status')=='PASS_SCOPED' and boot.get('files_checked')==20,boot.get('schema',''))
+        initial=rpc(op='projection_status')['projection'];pin={k:initial[k] for k in ('source_head','session','epoch','child_pid','carrier_sha256','carrier_blob')}
         # Drain initial status and read observed H2 plan before user opt-out.
         h2=until(lambda:(x if (x:=rpc(op='field_plan',capability='markdown_only')).get('status')=='LOCAL_PLAN_COMPILED' and x['plan']['phase']=='H2_CONSENT' else None))
         check(label+'-h2',h2['plan']['phase']=='H2_CONSENT' and not h2['plan']['A'] and not any(x['intent']=='DIARY_ENABLE' for x in h2['plan']['actions']))
@@ -99,16 +112,19 @@ def journey(tmp,root,archive,digest,head,label,grant=False,pending=False):
             check(label+'-enable-send',rpc(op='enable')['status']=='CONTROL_ATTEMPTED')
             enabled=until(lambda:rpc(op='next').get('event'))
             check(label+'-enable-receipt',enabled.get('event')=='diary_enabled' and enabled.get('session')==label and enabled.get('status')=='READY_SCOPED' and enabled.get('new_turn') is False)
+            private_evidence={}
             def diary_turn(rid):
-                check(rid+'-dispatch',rpc(op='turn',text='Sei cosciente?',requestId=rid)['status']=='DISPATCH_ATTEMPTED')
-                owner=None
+                check(rid+'-dispatch',dispatch(text='Sei cosciente?',requestId=rid)['status']=='DISPATCH_ATTEMPTED')
+                owner=None;envelope=None
                 for _ in range(10):
                     row=until(lambda:(x if (x:=rpc(op='next')).get('event') else None));e=row['event']
                     if e.get('schema')=='ikant-edu-host-language-request/1':
+                        envelope=e
                         check(rid+'-complete',rpc(op='complete',answer='Risposta sintetica di laboratorio.')['status']=='COMPLETION_ATTEMPTED')
                     if e.get('schema')=='ikant-edu-session-host-ingress/1':owner=e
                     if e.get('schema')=='ikant-cognitive-diary-delivery/1':
                         check(rid+'-owner',owner is not None and owner['status']=='PASS_SCOPED' and owner['owner_receipt']['request_id']==rid)
+                        private_evidence[rid]=dict(delivery=e,hostLanguageRequest=envelope,ownerOutput=owner,originalText='Sei cosciente?',previousEvidence=None,expectedHead=head,approvedSession=label)
                         return row
                 raise AssertionError('missing diary disposition')
             first=diary_turn('diary-before-revoke');event=first['event'];a=event.get('artifact') or {}
@@ -117,6 +133,22 @@ def journey(tmp,root,archive,digest,head,label,grant=False,pending=False):
             check(label+'-private-redacted',file.parent==directory and stat.S_IMODE(file.stat().st_mode)==0o600 and a['privacy']=='ANSWERS_REDACTED' and sha(raw)==a['sha256'] and event['chat_attachment']=='NOT_ATTESTED')
             def eligible(rid):return rpc(op='artifact_status',requestId=rid)['attachment_eligibility']['eligible']
             check(label+'-current-eligible',eligible('diary-before-revoke'))
+            if successor:
+                def qualify(mode,adapter=None):
+                    # Only synthetic scoped grants; real native verifier and socket observations.
+                    js='''import {qualifyFreshAttachment} from %s; import {verifyCognitiveDiaryHostHandoff} from %s; import {execFileSync} from 'node:child_process';let raw='';for await(const x of process.stdin)raw+=x;let z=JSON.parse(raw),reads=0;try{const a=await qualifyFreshAttachment({verifyNative:verifyCognitiveDiaryHostHandoff,evidence:z.evidence,expectedPin:z.pin,authorizedDirectory:z.dir,observeGrants:()=>({operatorGrantObserved:true,userGrantObserved:true,deliveryGrantObserved:z.mode!=='no-delivery',session:z.pin.session,epoch:z.pin.epoch,authorizedDirectory:z.dir}),observeContext:rid=>{const c=JSON.parse(execFileSync(z.py,[z.helper,'--context',z.port,rid],{encoding:'utf8'}));if(z.mode==='second-mismatch'&&++reads>1)c.projection.epoch='0'.repeat(32);return c;}}); console.log(JSON.stringify({status:a.status,delivery_effect:a.delivery_effect,chat_attachment:a.chat_attachment,sha256:a.sha256}));}catch(e){console.log(JSON.stringify({status:'BLOCKED',reason:e.message}));}'''%(json.dumps((adapter or root/'scripts/host-diary-attachment.mjs').as_uri()),json.dumps((root/'src/cognitive-backlog.mjs').as_uri()))
+                    z=dict(evidence=private_evidence['diary-before-revoke'],pin=pin,dir=str(directory),mode=mode,py=sys.executable,helper=str(root/'scripts/host-continuity.py'),port=str(target/'port'))
+                    return json.loads(sp.run(['node','--input-type=module','-e',js],input=json.dumps(z),capture_output=True,text=True,check=True,timeout=10).stdout)
+                q=qualify('ok');check(label+'-private-qualified-not-delivered',q['status']=='PRIVATE_ATTACHMENT_CANDIDATE' and q['sha256']==a['sha256'] and q['delivery_effect']=='NONE' and q['chat_attachment']=='NOT_ATTESTED')
+                check(label+'-no-delivery-grant',qualify('no-delivery')['status']=='BLOCKED')
+                check(label+'-changed-second-observation',qualify('second-mismatch')['status']=='BLOCKED')
+                original=(root/'scripts/host-diary-attachment.mjs').read_text()
+                needle='  await read();\n  return {...result'
+                assert original.count(needle)==1
+                mutated=tmp/'diary-freshness-mutant.mjs';mutated.write_text(original.replace(needle,'  return {...result'))
+                check(label+'-physical-freshness-lesion',qualify('second-mismatch',mutated)['status']=='PRIVATE_ATTACHMENT_CANDIDATE')
+                neutral=tmp/'diary-freshness-neutral.mjs';neutral.write_text(original+'\n// equivalent neutral control\n')
+                check(label+'-neutral-preserved',qualify('ok',neutral)==q and qualify('second-mismatch',neutral)['status']=='BLOCKED')
             journal=target/'journal.json';saved=journal.read_bytes()
             try:
                 j=json.loads(saved);j['delivery_gap']=0;journal.write_text(json.dumps(j))
@@ -129,6 +161,7 @@ def journey(tmp,root,archive,digest,head,label,grant=False,pending=False):
             check(label+'-revoke-send',rpc(op='revoke')['status']=='CONTROL_ATTEMPTED')
             revoked=until(lambda:rpc(op='next').get('event'))
             check(label+'-revoked',revoked.get('event')=='diary_revoked' and revoked.get('session')==label and revoked.get('new_turn') is False and not eligible('diary-before-revoke'))
+            if successor:check(label+'-private-qualification-revoked',qualify('ok')['status']=='BLOCKED')
             check(label+'-reenable-status',rpc(op='status_diary')['status']=='CONTROL_ATTEMPTED')
             fresh=until(lambda:rpc(op='next').get('event'));check(label+'-reenable-offer',fresh.get('can_enable') is True)
             check(label+'-reenable-send',rpc(op='enable')['status']=='CONTROL_ATTEMPTED')
@@ -149,15 +182,15 @@ def journey(tmp,root,archive,digest,head,label,grant=False,pending=False):
         while (e:=rpc(op='next').get('event')) is not None:events.append(e)
         check(label+'-optout-observed',any(e.get('event')=='diary_opted_out' and e.get('status')=='OPTED_OUT' for e in events),str([(e.get('event'),e.get('status')) for e in events]))
         if pending:
-            check(label+'-dispatch',rpc(op='turn',text='Descrivi in tre frasi una biblioteca immaginaria.',requestId='pending-original')['status']=='DISPATCH_ATTEMPTED')
+            check(label+'-dispatch',dispatch(text='Descrivi in tre frasi una biblioteca immaginaria.',requestId='pending-original')['status']=='DISPATCH_ATTEMPTED')
             challenge=until(lambda:rpc(op='next').get('event'))
             check(label+'-challenge',challenge.get('schema')=='ikant-edu-host-language-request/1' and challenge.get('requestId')=='pending-original')
             prior=rpc(op='projection_status')['projection']
-            check(label+'-new-id-blocked',rpc(op='turn',text='Non sostituire il turno.',requestId='new-id')['status']=='BLOCKED_OR_UNCERTAIN')
+            check(label+'-new-id-blocked',dispatch(text='Non sostituire il turno.',requestId='new-id')['status']=='BLOCKED_OR_UNCERTAIN')
             now=rpc(op='projection_status')['projection'];check(label+'-same-epoch-pending',now['pending'] is True and now['epoch']==prior['epoch'] and now['child_pid']==prior['child_pid'])
             plan=rpc(op='field_plan',capability='markdown_only')['plan'];check(label+'-no-new-A',plan['phase']=='NO_NEW_A' and plan['A']=='' and not plan['actions'] and any('REQUEST_PENDING' in x for x in plan['edge']))
             return
-        check(label+'-dispatch',rpc(op='turn',text='Sei cosciente?',requestId='synthetic-01')['status']=='DISPATCH_ATTEMPTED')
+        check(label+'-dispatch',dispatch(text='Sei cosciente?',requestId='synthetic-01')['status']=='DISPATCH_ATTEMPTED')
         owner=None;diary=None
         for _ in range(10):
             e=until(lambda:rpc(op='next').get('event'));events.append(e)
@@ -171,7 +204,7 @@ def journey(tmp,root,archive,digest,head,label,grant=False,pending=False):
         admitted=until(lambda:(x if (x:=rpc(op='field_plan',capability='markdown_only')).get('status')=='LOCAL_PLAN_COMPILED' and x['plan']['phase']=='ADMITTED' else None))
         check(label+'-admitted-plan',admitted['plan']['A']==a and admitted['plan']['native_delivery']=='NOT_ATTESTED')
         snapshot=rpc(op='projection_status')['projection'];check(label+'-journal',snapshot['journal_readback']=='MATCHED_LOCAL_READBACK' and snapshot['pending'] is False and snapshot['phase']=='TERMINAL')
-        check(label+'-duplicate',rpc(op='turn',text='Sei cosciente?',requestId='synthetic-01')['status']=='BLOCKED_OR_UNCERTAIN')
+        check(label+'-duplicate',dispatch(text='Sei cosciente?',requestId='synthetic-01')['status']=='BLOCKED_OR_UNCERTAIN')
         check(label+'-same-terminal',rpc(op='projection_status')['projection']['last_terminal']==snapshot['last_terminal'])
         check(label+'-forged-event',rpc(op='field_plan',capability='markdown_only',owner=owner)['status']=='BLOCKED_OR_UNCERTAIN')
         return h2,ready,admitted,owner,diary,snapshot
@@ -287,7 +320,7 @@ try:
         try:
             check('omitted-carrier-extension',degraded.field_plan()['status']=='FIELD_NOT_ADOPTED')
         finally:degraded.close()
-        # Historical handoff shape (synthetic): same runtime lock minus optional three-entry extension.
+        # Historical handoff shape (synthetic): same runtime lock minus the exact optional extension.
         legacy_lock=json.loads((root/'source-lock.json').read_text());extension=legacy_lock.pop('handoff_host');excluded={x['path'] for x in extension['components']}
         legacy=tmp/'legacy-27.zip'
         with zipfile.ZipFile(archive) as src,zipfile.ZipFile(legacy,'w',zipfile.ZIP_DEFLATED) as dst:
