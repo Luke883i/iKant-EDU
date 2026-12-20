@@ -128,3 +128,59 @@ print('TOTAL',n)
  const result=spawnSync('python3',['-I','-B','-c',code],{cwd:fileURLToPath(new URL('../',import.meta.url)),encoding:'utf8'});
  assert.equal(result.status,0,result.stdout+'\n'+result.stderr);console.log(result.stdout);
 });
+
+
+test('R4.4 geometry candidate is source-bound, opt-in and never a visibility witness', () => {
+ const code = String.raw`
+import importlib.util,pathlib,hashlib,itertools
+root=pathlib.Path.cwd();s=importlib.util.spec_from_file_location('plan',root/'scripts/host-brand-plan.py');p=importlib.util.module_from_spec(s);s.loader.exec_module(p)
+h='a'*40; assets={r:(root/'assets/branding'/v[0]).read_bytes() for r,v in p.brand.SPECS.items()}; n=0
+expected={'logo': '1698a95188d1eb3a0ff17bae447f4326ea6a76a0ab95fa2f3c663ed8da04e267', 'voice': '74d76a6492bfabdc7001a28009883fd8af655ac38843b18b68f0f5e776c7a780'}
+
+def check(x):
+ global n
+ assert x;n+=1
+for role,data in assets.items():
+ args=dict(head=h,trusted_head=h,admitted_a=True,local_bytes=data,capabilities=['inline_geometry_34'],surface='chat',configuration='web1',adapters={'inline_geometry_34':'geometry'},allow_geometry=True)
+ def plan(**kw): return p.plan(role,**dict(args,**kw))
+ a=plan(); check(a['method']=='INLINE_GEOMETRY_34' and a['presentation']=='INLINE_CANDIDATE' and a['authority']==0)
+ check(a['geometry_sha256']==expected[role] and a['sha256']==p.brand.SPECS[role][2]);check(a['geometry_encoding']=='GRAY16_WHITE_34/1')
+ check(a['native_visibility']=='NOT_ATTESTED' and a['attempted'] is False);check(len(a['geometry_rows'])==34 and all(len(r)==34 for r in a['geometry_rows']))
+ direct=p.prepare_geometry(role,head=h,trusted_head=h,admitted_a=True,local_bytes=data)
+ check(direct['native_visibility']=='NOT_ATTESTED' and direct['attempted'] is False and direct['authority']==0);check(direct['geometry_rows']==a['geometry_rows'])
+ for invalid in (None,data+b'!',bytearray(data),assets['voice' if role=='logo' else 'logo']):
+  try:p.prepare_geometry(role,head=h,trusted_head=h,admitted_a=True,local_bytes=invalid)
+  except ValueError:check(True)
+  else:raise AssertionError('unsafe direct geometry source')
+ if role=='voice':
+  try:p.prepare_geometry(role,head=h,trusted_head=h,admitted_a=False,local_bytes=data)
+  except ValueError:check(True)
+  else:raise AssertionError('direct avatar without A')
+ check(hashlib.sha256(('GRAY16_WHITE_34/1\n'+role+'\n'+a['sha256']+'\n'+'\n'.join(a['geometry_rows'])).encode('ascii')).hexdigest()==expected[role])
+ for _ in range(50):check(plan()==a)
+ for opt in (False,None,1):check(plan(allow_geometry=opt)['method']=='OMIT')
+ check(plan(adapters={})['method']=='OMIT');check(plan(denied=['all'])['method']=='OMIT');check(plan(denied=['inline_geometry_34'])['method']=='OMIT')
+ check(plan(local_bytes=data+b'!')['reason']=='ASSET_BYTES_INVALID');check(plan(local_bytes=None)['method']=='OMIT')
+ check(p.plan(role,head=h,trusted_head=h,admitted_a=True,local_bytes=data,capabilities=['inline_geometry_34'],allow_geometry=True)['method']=='OMIT')
+ obs=dict(role=role,head=h,sha256=a['sha256'],surface='chat',configuration='web1',adapter='geometry',frame='f1',outcome='MISSING')
+ check(plan(observations=[obs])['method']=='OMIT');check(plan(observations=[dict(obs,outcome='DENIED_ALL')])['reason']=='PLATFORM_DENIED')
+ check(plan(observations=[dict(obs,outcome='VISIBLE')])['native_visibility']=='NOT_ATTESTED')
+ check(plan(adapters={'inline_geometry_34':'same','local_file':'same'},denied=['local_file'])['method']=='OMIT')
+ check(plan(adapters={'inline_geometry_34':'geometry','native_bytes':'native'},capabilities=['native_bytes','inline_geometry_34'])['method']=='NATIVE_BYTES')
+ if role=='voice':check(plan(admitted_a=False)['reason']=='NO_ADMITTED_A')
+ try:p.prepare_geometry(role,head=h,trusted_head='b'*40,admitted_a=True,local_bytes=data)
+ except ValueError:check(True)
+ else:raise AssertionError('stale pin accepted')
+ old=p._GEOMETRY_ROWS[role]
+ try:
+  p._GEOMETRY_ROWS[role]=(('0' if old[0][0]!='0' else 'f')+old[0][1:],)+old[1:]
+  try:plan()
+  except ValueError:check(True)
+  else:raise AssertionError('corrupted geometry accepted')
+ finally:p._GEOMETRY_ROWS[role]=old
+ check(plan()==a)
+print('TOTAL',n)
+`;
+ const result=spawnSync('python3',['-I','-B','-c',code],{cwd:fileURLToPath(new URL('../',import.meta.url)),encoding:'utf8'});
+ assert.equal(result.status,0,result.stdout+'\n'+result.stderr);console.log(result.stdout);
+});

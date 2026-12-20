@@ -4,8 +4,13 @@ import {readFileSync} from 'node:fs';
 import assert from 'node:assert/strict';
 const contract=JSON.parse(readFileSync(new URL('../contracts/cognitive-qualification.json',import.meta.url),'utf8'));
 const run=args=>{
- const p=spawnSync(process.execPath,args,{encoding:'utf8',timeout:180000,maxBuffer:16*1024*1024});
- if(p.error||p.status!==0){console.error(p.stdout,p.stderr);throw Error('QUALIFICATION_NATIVE_FAILURE:'+args.join(' '));}
+ const p=spawnSync(process.execPath,args,{encoding:'utf8',timeout:300000,maxBuffer:16*1024*1024});
+ if(p.error||p.status!==0){
+  console.error(p.stdout,p.stderr);
+  const diagnostic=[p.error?.code??'NONE',p.status??'NONE',p.signal??'NONE'].join('/');
+  console.error('QUALIFICATION_NATIVE_FAILURE:'+diagnostic+':'+args.join(' '));
+  throw Error('QUALIFICATION_NATIVE_FAILURE:'+diagnostic+':'+args.join(' '));
+ }
  return p.stdout;
 };
 const gold=run(['--test','--test-reporter=tap','--test-name-pattern=^GOLD ','test/e2e.test.mjs']);

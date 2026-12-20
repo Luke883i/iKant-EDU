@@ -6047,7 +6047,7 @@
           },
           "after": {
             "mode": "100644",
-            "sha": "0175a270021d30dceb9ef3a53c0d8898a94ac698"
+            "sha": "32024b116a49069cd2ac95c02a0c440fc3cc08a9"
           }
         },
         {
@@ -6069,7 +6069,7 @@
           },
           "after": {
             "mode": "100644",
-            "sha": "30feaeaa67da3f5e70f933ce591cb0c5db233117"
+            "sha": "c9de53dcf91c57f9796dced0623e563dfb4315d8"
           }
         },
         {
@@ -6080,7 +6080,7 @@
           },
           "after": {
             "mode": "100644",
-            "sha": "18c144f5bd14b7587bf5cc796a7ec019e50c7492"
+            "sha": "0c7aeb60635497f2e8c5ab924e2c63fecf053eca"
           }
         },
         {
@@ -6095,6 +6095,17 @@
           }
         },
         {
+          "path": "scripts/cognitive-qualification-check.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "61385833019ca72d12f8a97909d6903c42f1d71d"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "cd2569fcde0edb621ccecfc64dbc3fc66092e8bb"
+          }
+        },
+        {
           "path": "scripts/host-brand-plan.py",
           "before": {
             "mode": "100644",
@@ -6102,7 +6113,7 @@
           },
           "after": {
             "mode": "100644",
-            "sha": "0465072f8a08e104b089fa0de8e68cc4bd585a2f"
+            "sha": "8f5582946285e813eeb509f832d681609f3949fa"
           }
         },
         {
@@ -6110,7 +6121,7 @@
           "before": null,
           "after": {
             "mode": "100644",
-            "sha": "c9ddf17f0ea14770778b8fb6bf8304ace654b557"
+            "sha": "c1316a74db1a028dafc9b521d80b21bc094724a9"
           }
         }
       ]
