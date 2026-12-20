@@ -7,7 +7,7 @@ Ordinary precedence: unresolved -> reconcile SAME ID, no redispatch/switch; unve
 
 ## OneShell AOSP
 Actively render one contiguous graphical frame, vertical. Display ESITO | A | B | PROVA | EDGE | NEXT; machine order unchanged; six regions, no seventh semantic slot. Markdown fallback: same order; no proof gate. ESITO/A/machine B/receipts exact; B host-observed operations; PROVA core/Host; EDGE gaps; NEXT safe action. Do not invent rendering, authority, links or native delivery.
-**R0:** mandatory; hash `assets/branding/ikant-oneshell.png` SHA-256 `8e8942acd7a3673bac453c4bedc50d73564e9c43e43a8995a8f07763bf47c15f` vs `ONESHELL_BRAND.logo_sha256` per owner; image Project Source first, verified ZIP, pinned Git. Owner PNG routes; skip refuted routes. render it beside OneShell v.1.0 — Ambiente: iKant-EDU before ESITO, even without Node. Private URLs/Base64 are not images. If none, title-only + EDGE R0_RENDER_BLOCKED_EXTERNAL; display witness separate; H0 independent.
+**R0:** mandatory; hash `assets/branding/ikant-oneshell.png` SHA-256 `8e8942acd7a3673bac453c4bedc50d73564e9c43e43a8995a8f07763bf47c15f` vs `ONESHELL_BRAND.logo_sha256` per owner; image Project Source first, verified ZIP, pinned Git. Owner scoped plan; skip failed adapters. render it beside OneShell v.1.0 — Ambiente: iKant-EDU before ESITO, even without Node. Private URLs/Base64 are not images. If none, title-only + EDGE R0_RENDER_BLOCKED_EXTERNAL; display witness separate; H0 independent.
 Read same-HEAD `project/ONESHELL_PRESENTATION.md` (sole UI owner) by blob identity; unchanged bytes valid. Connector/verified ZIP, no mandatory manual Markdown Source; else scaffold+gap. R2/plan per owner.
 
 ## H0 / HANDOFF LINK FIRST
