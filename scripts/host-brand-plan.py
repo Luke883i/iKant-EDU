@@ -1,10 +1,10 @@
 """Ordered, read-only presentation alternatives. No auto retry after a deny.
 Capabilities are Host observations; no inference from the existence of files.
 """
-import importlib.util,pathlib
+import importlib.util,pathlib,json
 _spec=importlib.util.spec_from_file_location('brand',pathlib.Path(__file__).with_name('host-brand-transport.py')); brand=importlib.util.module_from_spec(_spec); _spec.loader.exec_module(brand)
-ORDER=('native_bytes','local_file','derived_png_34','inline_geometry_34','pinned_public_url','html_data_uri')
-METHODS=dict(zip(ORDER,('NATIVE_BYTES','LOCAL_FILE','DERIVED_PNG_34','INLINE_GEOMETRY_34','PINNED_PUBLIC_URL','HTML_DATA_URI')))
+ORDER=('native_bytes','local_file','derived_png_34','inline_contour_512','inline_geometry_34','pinned_public_url','html_data_uri')
+METHODS=dict(zip(ORDER,('NATIVE_BYTES','LOCAL_FILE','DERIVED_PNG_34','INLINE_CONTOUR_512','INLINE_GEOMETRY_34','PINNED_PUBLIC_URL','HTML_DATA_URI')))
 
 def plan(role,*,head,trusted_head,admitted_a=False,local_bytes=None,capabilities=(),denied=(),public_fetch_allowed=False,metadata=None,surface=None,configuration=None,adapters=None,observations=(),allow_preview=False,allow_geometry=False):
     if type(capabilities) not in (list,tuple,set,frozenset) or type(denied) not in (list,tuple,set,frozenset): raise ValueError('CAPABILITY_INVALID')
@@ -38,6 +38,9 @@ def plan(role,*,head,trusted_head,admitted_a=False,local_bytes=None,capabilities
     for cap in ORDER:
         if cap not in capabilities or cap in denied: continue
         if scoped and (cap not in adapters or adapters[cap] in blocked or (cap=='html_data_uri' and allow_preview is not True)): continue
+        if cap=='inline_contour_512':
+            if not scoped or allow_geometry is not True or type(local_bytes) is not bytes: continue
+            return annotate(prepare_contour(role,head=head,trusted_head=trusted_head,admitted_a=admitted_a,local_bytes=local_bytes),cap)
         if cap=='inline_geometry_34':
             if not scoped or allow_geometry is not True or type(local_bytes) is not bytes: continue
             return annotate(prepare_geometry(role,head=head,trusted_head=trusted_head,admitted_a=admitted_a,local_bytes=local_bytes),cap)
@@ -178,3 +181,153 @@ def prepare_geometry(role,*,head,trusted_head,admitted_a=False,local_bytes=None)
     return dict(role=role,head=head,method='INLINE_GEOMETRY_34',authority=0,display_px=34,effect='DISPLAY_ONLY',
                 sha256=source,geometry_sha256=digest,geometry_encoding=GEOMETRY_ENCODING,geometry_rows=rows,
                 assurance='VERIFIED_SOURCE_QUANTIZED_GEOMETRY',native_visibility='NOT_ATTESTED',attempted=False)
+
+
+# Refinement III: accepted display-only derivative, not a native receipt.
+# Compact source-bound data and decoder are kept in this existing handoff owner.
+CONTOUR_ENCODING="CONTOUR512_CUBIC_ALPHA_LZ/1"
+_CONTOUR_PINS={'logo': '11736076785ef7fac91179488d9eef6b45746f4110a187fffab66f539ece6ba3', 'voice': 'e8d0fad8f7747f66546265b2b4e9bd1d3df24f2892d963363855f1175dc53eb8'}
+_CONTOUR_DECODER_SHA256='a8df60cdeb2fb62a7cfabcf8fe144bc06479c933095a8694944185a9d0db7106'
+_CONTOUR_DATA_JSON=(
+    '{"logo":{"role":"logo","source_sha256":"8e8942acd7a3673bac453c4bedc50d73564e9c43e43a8995a8f07763bf47c15f","encod'
+    'ing":"CONTOUR512_CUBIC_ALPHA_LZ/1","grid":512,"layers":[[91380,"k_7_pPz_r_r_w3X_1W7_5eW_6-F_8dv_-dG__cd__r9__bd_'
+    '-7F_96q_7Z-_35Wx7_zg1_xYp_t4Z_ogJ_jYB_coB_ZYF_VwN_TIV_QIh_LI9_JJN_Gpk_DqL_CKo_BLD_ArZ_AT3_Asn_CNV_Et__GuX_Iur_LO'
+    '__NHL_PPX_S_n_Yv3_cP8.jPn_c_n_X_f_S_P_OO3_Lej_JOP_HF3_EtN_Dsy_DMZ_DD__DLk_EK9_FKl_GKT_Ipz_MhR_QY5_UIp8f_Ygd_boY_'
+    'hIW_koZ_nQd_qYl_swt_vY5_xpF_z5U_15l_356_5aN_66n_76__87p_9EF_80Z_8cv_7dL_5dv_3-C_1-X_zesxZ_tHP_oPf.dXJ6t7-5S5p_ge'
+    'a1oyY_gExq8D5x7g5u4y34_kDt_rqx9G985c_ykdUzL122X3s4o6A8P7Q_1tk8C6q7c_5U_1_zwxGz6I_xq3W_z6k5P_0yH1_1ozz_wxd_u5b_tB'
+    'd_rJl100I1-3y_pyha_iLf_f7ZzByL_Yin3e6o5P_aKB2e1n_Xhd_VpY_TJZ_RJi0G14_PaD4s7a7x7Q9g9A5a_a7j5B1A_aML_R8403yA_NsuxR'
+    'xzzq153T4M_Jtz7U7Q9-_P9_847C5K332i4a_asg6T6Y8Mh_cN92uxSyR0m_Xut5j5e8s_b_L"]],"geometry_sha256":"11736076785ef7fa'
+    'c91179488d9eef6b45746f4110a187fffab66f539ece6ba3","curve_profile":"LOGO_RING1_CORE1.5_COS0.7"},"voice":{"role":"'
+    'voice","source_sha256":"2b1c46a61709c4a0f16f257563d57311ebeca0feb870ac998281c5541dafc245","encoding":"CONTOUR512'
+    '_CUBIC_ALPHA_LZ/1","grid":512,"layers":[[10058,"hf__nH5_rvr_u3d_xXP_1uv_3ud_6d__9dR_-k0__MU__L9_-jW_97D_7qY_4pz_'
+    '1xW_zhD_vAn_qwV_lQH_fgD_agH_X4N_T4Z_Rgj_OI1_JRZ_HBt_E6G_CKv_A7M_Abc_AD2_AEU_A9B_Ctk_Ed9_Imo_NHL_QPd_TXr_X_5_dv_.'
+    'x-0_tGW_tlx2h_qNb_n1UX8F7m7F_tcj_uEK_wMP_ykL8c786H_2bc262B1Kx7y8zB_w6N0q_uxy_sJh1i_pw_yb_mYt_kgn_iYj_eIj_bQn_XQ1'
+    '_UhD_ShR_RBh_QJxxyx5_L6Y3T_J6t_Ia814_HjW4s5-_Kb9_M0D708p97_TUn9G3q_Skn_Qcf_OMbyp_LU2_KtK3w66528j_QNa_NNzzQ4j609j'
+    '_LWl_IeK_GNv_EdU_DU7_Ckk_CUM_Cjj_Eaz_GiR_H6B_Kpm_M5U_QI__TAw_Wwj_awa_foX_kwa_ooj_sYw_uY7_x5R_2B0_3qI_56n_7rN_8Tf'
+    '_8j6_8kU_8Ut_7s__59i_4N6_1-S.p5v_pZczU_l5E_iw6_fo3_cY6_aY9_WJOC_Yw-_co0_fgy_i40_mY-_oxN_p5c4l.mZs_kJo_eZT_bZP7l_'
+    'fRI9D5W8Kp9d61d3D0z5W8s664I.UxWMP7-b.UZZWg.UKZ1sS2h4u5v9T7l_Zxq_Xpxzm_VCI.vCg_uqP1nyZ0TW5Z7w7Y5j.OKb3A5Q8ai082v1'
+    'Y.oKzyl_kyx_kCh_iiP5Y6z6tze1P0Yyc_j6L98_oaL8Ci03NzF557p7vs5gs5K_sakxz.qiEQt.qyGPe.PiYBt.NDI3gqP1RX5x1vzhzmQ7D7j_'
+    'Pat_Rqw_Ua5_Wa58A5S3Y5d4NNC120ezFz8_Qi9xR.WasB51.yzK_wK97o0X0b396O7p9H574l1R1r.dTIIj.ezN4X3q.dDJVo.RjP1T50.eLUO5'
+    'W.lUPxr3D02O4a6O43xw_gj21J5q7F7J_kje393D5Q6X3t5Z3q5Z4i_nD4F3NL3R.QjTKl.SL4ylz40x27406nf12205E567P516r5St1b.drZJ5'
+    'Uf.ujq3A4y7m7u3uIj1O0aK.dTcDq.pDfW5W7o.R7qC2l419c57iF1L0ZG.jD65W5w321Ky_zj1b3p5C56.sLn2kk.aMG_Z700RkJMyg5W6x1td7'
+    'O7z_a7_3L.p790YzU2-6Ku133t636V.lT0_lbkB_lDz.wznWn.yLxDr.sMA2g4X.Xj61w5Vn.XsD1R6u3eli3M.XD_3fh.YcT0Z8f.nUaylyjPs_'
+    'ocVn.kMj2Hcl4H.pUhI4a.q0q3ek.oMq_lUr0Ud_mcn_oclg.qcy3Ck.YNMLH_X8xp_X9E.pk-1v6mh3L.UNV1v3g6S.i1h_gNh_d9dQ5z98_d1R'
+    '_f9U_jFf.WNd0YBd6xv.cmr3A_cN84Y_X1m1t0X3D7Oo_c1x.rV83BA_odpAe_rlx.jVv_glt_klrv.jV2xr7l_ktz.i223AI2E1Q2F131k38jK1'
+    '13t2U6X7r4iS1SxG3W4y7g_lWD_nuQ_qeoa0Wym_k2w3e2G_jGR0Q0YN68_imm5l.guW3C3p.pWj0P0zD8T.hmuWg.i3hD_inG_iOy5C_i_Y5c.e'
+    'm5zc6R.fu-0V6vo.jvcRd853B5R8C8i535Un_q_R_n_S_l_V.gPtC4W_fvEj4n_gXs.p3K0x1z02at"],[15994,"hv9_m34_rnq_unc_xXO_1ut'
+    '_6V__9VR_-cz_-8U__D__-TW_9zG_7ia_5qB_3ho_zhF_vAp_pgS_lAI_fgF_agJ_VAX_Rok_Owz_MJE_JxW_Fx9_ECU_CSx_Arc_AD6_AEN_BE_'
+    '_C1j_GWR_Imn_LvA_Qfc_Tnq_V_y_a38_fX_.x-1_tGY_tdx2jz2_ndUX_qNO6M_tMj_t8Jlv9g_yML8d79_1zt_2Ld3a_1zE0syZzayF_w6T_wC'
+    'By0_sJj_rhT_ppAx-xG_kgp_hok_egk_bQp_Xg1_UpE_R5a0i_QJzxWzL_MCY3T_J6vyz15_HrW5J5h_Kj8_M0C8v7t_RMU8S_U0s4IE_Sko_Qcg'
+    '_OMczi11_Lk2_K9K3R6d6y8E_QNYt_NVzzti6Y7u6v_LWm_IOK_Flo_DtK1j_Ckq_CMK_Cjh_ESz_F6Y_HqB_Lhe_QI9_TAv_VAo_YYd_aYa_f4V'
+    '_lAZ_pAj_rgs_ug6_yJR_2J0_5ie_7rK_8bf_8z-_80U_8cv_70__6Fj_4d6_2OS.n59_l5-xK_fZkyE_ZRaxQIk2j7_Pxw_Upayy_SJ3O5M7b_W'
+    'xG_Yw9_cA0_gAx_iwz_lQ5_nRB9L_qJc_qJs1d.oR45x5R250vzWxF00_nBV5f4l2x1z_kxvFa9_.WhhK5Y.SL6xr0Wy51J315R7888PyH_NrIzo'
+    '_Lji0L2h1x203Y4W6K7i6r_Ois_Rqv_Uy4957j3eyLyj_R6gyExr0cI4v6K7ho4l_SiU5V325P_Vpv_Yho_cBoo_Z5x_YKBF1d_W6f56rjm6A_Y6'
+    '81608yN_RrQzk132y4m6Y6U50430W1q4z8D6U4_5C2W2S.uyz_uaUJ_taExd376z8u_vSR_vSo.mdF_htF_ftC_fsgni_gM9_iND96_h0_2E_gsU'
+    '_esG_dD23y3L5hz4X43_cz41kr4Y1w11H_erK_eyd2h_bp_4a7n_fJ6_j6J_l6L_oKK_qiB7x5__sim_qa06x3qpf5T4t_scG20_rEq_ps-1X.jy'
+    't3f1n_hKK_ex9_cZ9_eyQu39m5551-G_jqv.bDcL2m5Xo3D7940_c6f3C_aaGd_dic_djGyy1wn.fCMK3gm.xT303_ubu2F5M8f7t5A3p1Z0Z4lv'
+    '6R6q5R4Z2d1ozXyF092l4T_wyz7q7v63_0bR3y1C.W7K6O5uVxYyK53.aLXXm.XsWzd0ve8o8D78363AzzzbzFI6k509g6X5e_bD83s1f1szK.jL'
+    '46o32zXzg0D3v7U.qr66r42361myjzk167X.dL03D3q.X8D1U1r3f6O6z3r.d8W1Qk5ag.fkgxhk5a62.n0k7H2lxQxM1z4j6y.Y1P1T1t_Xsv62'
+    '2w4N.d89H4a.jth_g1j_dFdzbV8j2kzZW_j9dh.NFPJ5U.gfu1xH_fnG2G_VmZ_TWO_TVs_TdRk6R5C_c9x_c-t_gO8.b2s4a_b12_VVe0XL2w_T'
+    '-M_aen4_.rGPK_q921s_oVq2JW_qts7R.jF4_gN35SxpH_kNr_mFmh2S4H.lVxk1Ta.fl11u5Y.injI_h2z_e2m_e2U5Q7g_lGB_n2P_quqSz6_n'
+    'mr_kmz2d1J_iWM0y3L_knIm9V_om-j8s_rPTS1Rxr_mPW.PWO3g5yg.PnD_NGx83h099oujb.a3W2h6m7o7RhSzZ0411.bnb1Oe5d.kPs1w_lvk9'
+    'd"],[19314,"jH8_mn3_o3x_tvg_ynE_3mc_5uE_7lt_9tD_-Uz_-0W_-rx_9rG_7ib_4Bv_zRE_wgz_t4k_pQT_jgI_d4H_bAJ_YIP_Swg_Ng8_'
+    'Iph_GZ4_EiO_Cax_Arf_AMM_BM9_Cda_Dlt_G2V_J-x_MfD_RXg_WPy_bX7_fX9.yO11T_s-Y_tVx2kz1_nVVP_p9O7E_tMh_t8H_v8M94_zkE6o'
+    '6m5O_2LY_1zG0Ny3y8yF_wyT_v6ByX_sBj_rZU_ppBxDxG_hol_egl_bAr_YYz_UxE_R5a0j_QRz_OZ8zn1B_L6m_KCvyW17245J5h_Kr8_M0B9q'
+    '7t9870_VEs3rNJ_Skp_QMg_OMdzi0l1h_K9N4r5d7q_RFU_Nlzzp3N6Y8o5X6_52B4a544H_Lmn1v_IOL_E1f_DE8_Ccm_CEK_Cbh_EKy_GaP_Kh'
+    'k_PZB_Swv_VIm_YAd_aYZ_f4U_kgY_pAi_to0_yBP_2Jz_5qf_77M_8z0_88Y_79A_6Nj_4d7_2OT.R6G2l_R5v6i8W_XpB_Zo5_cYz_ggw_jAz_'
+    'lQ4_nZB7S8S6B3y1cyQymzf_jp6_fBmxI_axe_X5g_Vhox0J3A.RkDxr0Vz11n_Nbf5N_P7CyMxb1h3t4jSxjzu_JbK5O9Q6r_Oar_Qar_VC48-6'
+    'qcxszA_Rihxozfzj3C4v6l8c5F_SiS_Tp87g9y_Zpl_c5oaxvxzx51e_XKf5a5Vm5e4n_ZC91ex0yJ_SjQz-yv2x4I8O6uW1Q1o405W6u6U653O1'
+    'e1ZzeT5a.wj_z7zZ2E_uLf417l6w555A3pzN5b6s5w402-1K1PxKz_P_uSd_tSG_rp23fk6z8t_vSO_vif_vK0u8D8l9J6d_0jc_zzvzN.mdG_ht'
+    'H_flD2m_fcm3C_cUN_cb6_brk_ejK_eqc2F_bh_Wq7n96_jqH_l6L_oKJ_qiA7R67_syh_s66_scP_rUp_p0_06.bDey6_ay_3W2Ay04zl5F6w61'
+    '4jm3gxd3g0X5s_dqc_drG.Yce_WcdHkz12CV9L7q7m7D3Zzyy-xv4w436t7N9G595k3w1f0h.i747F341Mz6zH2z5f5b.q746o340Ryl0h4K7U.X'
+    'sF002H4Z6P525B3N.eM-_bc0_ZUo86h10h5Z6q6y4jlj2k0S1v2ml_eMk.nEk6u6M1uyoxLF61.NFR1u5K_OEtdun083VGi6w.adW_XlN_Xkxc_a'
+    'c_.Z1N4U1r1v3x56.jlj_ftj_cFc2m_b1G_idY987K4GM.gfv1xH_fXG2k_Vmb_TGP_TdP_V1KhzF5B_dFx_dGs_gW8_gvs.buq4Y_bt4_VVf0Z2'
+    'u_UGG4k_bGq.rGa1s_q12_oFq2J4a_q9s60.j94_hl5_fF3Hc2lr_j9q_mNl3wU.i3jEH_h20z2_eum_euW5O78_lGA7t-F_qOi6cSzdzC_mOuyr'
+    'D_jmd_h-M3p_kO_579VX_om29q_rfUF1Qyl_mfX_kfc.P_D1T_M-x_PGi7H5YXko1x3O525g7LDb.cne1T1R0O4y8c8o5D20.cna6p4Z0R1S0f2x'
+    '57.j_uCQ_lfj9b5z53U1y"],[58880,"jH6_ofx_tff_xvI_2Om_5uB_8db_-Mu_-j__-Lc_9rN_76m_6KL_35x_z5M_u4s_swh_pAU_kgL_egI_'
+    'YwP_TAh_QAv_Ng9_I5h_F6A_EKY_B6__Azk_Aj8_AsW_BEv_B9M_ENz_Hub_MnD_Rnf_Wfx_aH4_cf6_fH8.yO31S_suY_tFx3C_qth_nFWH5V_p'
+    'tN7F_sct_tsIj9_9c_zUD7i6J5L_17W2c0My3zaxo_waP1l_uh1_rxj_rBT_phCxh_l4v_hon_ewn_bQs_Yg0_VBF_R5d_QZ0_Oh90F0J_MKm_KS'
+    'vyW1h_IDa5m648s_Mz_-I_RUS8w_VEq4nUF_Skr_P8ixL0b1a_Ls8_LNT5E5451_Q1S5Yo_N9xyz3o_OmN_Rlo4i_RmE2u_N-Z_Lmp00_ION_Eth'
+    '_DlN_Ccx_B0I_B7z_CTa_ECv_GyI_KZj_PBB_Roz_VAk_aYX_foS_h4T_lQX_qYk_ug3_yxT_2p2_5qc_77G_9Dz_9Ea_8FE_5tt_2WU.R8Fymz6'
+    'z3x60by8x61_4u7484_OKp_Qip_Uy17p5zyG_Qyj_OyhziA_NyP7C6q6Q4K8L2E3X5O_TZa_VhK_YY8_bgz_eIv_hAu_j4z_mw89m_qJW5m_qJ00'
+    'g0d_miB_kh__fpuyG_bpv0AyS0H_Xaap6R674s2012ywzF_RrTzl2S3v5A7Pd0O405V6Q6x545e4N1e11.w0ByH0U1L_t7f6m6s6S605B3r14u6K'
+    '3Y1M0UzAz-C_uKs_tyU_s6Ex64W6S8P7W67_vyf_vix9A8l9K6f_0zd_z7xzN.m1I_htJ_fVD2k_fEi_cMQ_cD0_bbk_eLM39_eSY_bR_4Z6s8E8'
+    'k_iyD_l6J_oaH_qh-7R7Y_tCf_tK8_s0B_scU_rcq_qE_0C.bTf02y36h_aiz2A_YqU_Z6E5x_dqY4l_dzI.Xkhxp0V0S1o_VT86A7w7o7i4x2F1'
+    'OyjxV_Vjf_Xjb8H9I6d5J_bEN0kys.M7t_Mzc2Z5C.iz26q4W0R0Y0f3t58.qz26N351Mze0g3r58.X8G020v3f7i6y5B2x.eNA_bs4_ZEq3g847'
+    'em_eUh4l_ek8.nEj8CWyLxLa7t.NFT1wI4R_Ncx6J_REv_Tk9z-_PlJ.alZ_X9S1O_XUx4at_as9_a1U.ilk_elk_b9dA_btEl_elN_hVU9B_lFT'
+    '5Z3S0d.gfy022l_fHG2l_WOfz8_SWz_P_G0W_Muz3g_O2h_SuN_TFT4Z_VVI6v3pzhT5b_dNv_dWs_gO44__g_sU.bmm_bl5_VFh1w_UmL_bGn.t'
+    'nR1R0o5x2jlo5V_qWW_ql42J_ntq3Bc6S_r9v_reY4I_wm92S.kN6_ht7_fF51O3aq_jFp_l9j5Z_mV0G.i3lEA_hu2A_eem_eeW6E7F_k1-7s_o'
+    'uT_q-o5C0-Hq0yze_muv_km42u5Y_nm07L9r_rnR4G1W1Q_onW_mPaxu.cng0Z0y1K3d5S7j6v6W5-3q13.cfY6O381r1R1X2v5B.jvv1w39_mfd'
+    '8F7R2v04"],[14917,"h36_mf0_pvs_sfj_xvH_2Ok_5mD_8dZ_-Mp_-b__-Lh_9rP_7qk_6KN_3xx_zxM_vgv_rod_owU_kYL_egJ_bgM_ZAP_T'
+    'Ai_OY6_JZd_Gh6_EyQ_Dqg_CDB_A7k_A0W_BEq_B9J_EVz_Hua_MvD_Rne_W3x_bX5.x-4D_smZ_s1s0U_pdd_nFXAO5W_ptM6p_scr_t0Et9F_x'
+    'kI9Y796i4x_1zU2e0qy3y9zAB_waR1G_uJz_rpk_rBU_pZDx-_lov_hoo_eYo_aIv_Wg9_UpI_R5e_Qh0_Oh-0F0m_MSm_KawyV_ILP3v4m_Jbx9'
+    'm_ND_9N_RkS8T_VUq4L3L02_Sks_PUhxq1X_Ls9_LVT5E5a51_QlS7Lh2S_N9yzP3o_OmM_QN17cqp_R2D12_OGa_LupE1u_G2A_EFY_CUx_B0Y_'
+    'BsE_Bzv_CTW_Da6_Eim_Hh9_LpX_Qw2_Uwk_aYW_dQS_gIR_igS_lgW_qgk_ug2_w5E_zhX_3h9_5SU_66v_8jU_9T4_9Md_8FG_51t_4GD_1ub.'
+    'RsHzfy__NT2zdyB_JLd25365q81_OKo_QKmWykzE2J326-_QJ95a3r54274U_SRk8V_VxI_Yg6_bQy_eIu_hgu_kIy_nA8_o5I8x_qxm1h0-0A_m'
+    'iC_kaA_ghz_eZu_cBvzGySzr_XiYi6Sh664q2bzrzk_VDW_SLTyP1d6cs2G365w6t9E6c3U15zK.wkDyFzW2i_tzf6J7I6v605e3r2y5v331L0Uz'
+    'AziC_uCs_tqX_syGx63f406T8P_viM_v6d_vqx8i9D9K_07M_07f_0Dx0G0d.l9K_iNLxpy91s0axJ_Y0q4Y8B9P_cD9281J3e0Wya_aLF_aSz28'
+    '_YyY2l_aKB6Q426r8-9f_i6D_l6I_oKG_qh88t6d5m_tS__s8B_skW_q80_ptD0d.dyU_bKB_diVg.eKc2l3o.Saq0Xo.Vi0X01_Saq8N.bzf_eL'
+    'K3g_bjda.YchzgxLyc1J_VL44Q28_XTa8H9l645k3y1ezN.jL05T360w0Y073v6W.rD05R3e0x0Z084K56.XkN8C5T4X2j1ry-z-10155F61.YMG'
+    '0az23d7E51633r.dscy5S.e0k1p1S.M1VCH_MlB5n6H7p_RUu_UE9U_PlK.alb_XtS2J_XMvc51_a09_a9U.jnx1w3f_l3dz8_inn1v_hm21t_ee'
+    'o3D3Y4v6m88_j99_fl7zc_eNl_cNf1Q_bdG4a_elM_hVT_llT4o088j4P2TyN8J_oOO_ret3o0h1t38PzA1Va6y8T_r3T3M0AN03Cd6Qc_oPYMh6'
+    '012.g3xzgA_e_G2I_WWh02_TGw_QPH0Y_Mu03C8Z_SmM_S9T41907p4HzG5b_b9p8p_dWqw_ge34j_hHs.tXT1u_re_6-3D_qOW_qd4_ntr2j4a_'
+    'ptk_sFv_rud_wu92T.bWmk_bd6_VFi1x_U2K.VuGPf.l22_n-xylzk.Y3m_Wfjxm_RvRy5_Sm66SPrhFo436v4l6x3p554j5f3q616U.c3gzC0y1'
+    'L335S6q8l6V5g3s1a.cvW5V3e1Q1T1z3q5c"],[94523,"jP4_n_w_tXd_wHP_y29_3uU_597_7ti_9k7_-Md_-Dm_9jP_8Sx_56M_2Bh_zpN_xA'
+    '6_soj_mwR_jQM_cIM_ZAR_Voa_TIj_QIx_LpN_Hpw_EaZ_CDD_BDn_BEl_CNL_D1q_FmB_H2a_KOt_O_P_Tvm_Y30_bv4.yO51T_sea_seG_s1x2'
+    'l_pVe_m1Z1o5V_pdM7G_sco_tkE506y_x8G_zz97D_1jl_1jL0px7zaxp_waT_vqE_uBz_rhk1izSzVxF_jos_gIp_cQs_Y40_WJB_UJM_SJd_Qh'
+    '2_Oh_0g0n_Mim1YyOyy1h3V4n7Z8r_ND97054_RsR71_Vco4N2w02y4_RUo_PUi_Ncj0K1h_LdT5h6T_RlOu3o2vzJxc_M2B5c7uf_RFm6q4j_R-'
+    'G_Lmr01_HWI_Edj_CtD_CM0_Bka_BkB_Brs_CLT_DK6_Eak_Hh8_LBa_NpH_Qg1_Ugj_ZoV_cwR_gIQ_jAR_l4V_n4a_r4o_vo7_zhW_3p9_5aT_'
+    '7Kv_8zU_9bx_9cf_8NI_7Nc_5d0_12c.RsIzgy__NT4xKzY_JDd2c4w747-901p_NiP_PSA6q51_SRj75_VhI_YY6_bAy_eIs_hot_kYx_nA7_pJ'
+    'I8U_rBm_qZ10gzk_miE_kKB_eZv_b5xz_yuzr1D4i5Xw59_Zy0_ZbDzOyr_UzX_SLUyr1d592i408A506y614j3x15zM.xUDzgyi1O1L_tjh6k6q'
+    '8H8Q4Mk3c1pz1ylziC_t60_tiW0o_rB4365S6T8P8v6A_wKd3S2V8h9E9K67_1LY_0jt_zD8.ntK_glLyC1t1TxJ_Ykq378e_b0P_b721H5H_bkK'
+    'ztznxS_Vkgyd0O386M6I4t2d_XDZ8j9l7U3e1SxA74_aKz2f1J0T3f_aJ_5zj6q94_fh1_jCC_l6H_nyG8D845Z636b_tSf_taz_s8P_rkt_qc_z'
+    'n.RCG3gJ3p.iz06N380v021Y3O6X.qr05y362H0X1X3Q5d.YEM793ZzWzC0D3x7x.X8Ize1N347F6w6a3Q.M1W1T2-_M8z5qr6v_RUs_T8656U_P'
+    'tM.jXz1R389v0azl1T_hW20U_emr2I_eOT5P2G5S1O_d9m_btg1N1W_XVR2m_W8tq51_ak65b4k5y8M_g1R_ltR4n2x7M_m1x2VzF7N4i_pWV_rm'
+    's4G1a1z1S_r_T3rzlyMys.g3zzg1t_evD_cW6010yE6z2uzO3Q4kn2-348Z8G60584K15yrzBzY5A7T_dfoU0cxr_Xnp_Ufg_PXH_Me03f5w_PWb'
+    '_SeM_StT40879bw3pzGo_dVt_dmq_ge25e_hXt.tnV1w1t_rO_V6m3e_qWc1o_qN4ygy72i4Z7M_sFt4l_ruc_vmy8u2T.VVoHS.pWMy6ct1T4Z2'
+    'Hr9j.bWj_bF_j1tL4j_auc3M5b.gV_ryIa5a.aOd1Sg.p223Cz67V.c3U4X1Q1VS3r.cfRDdm.pHcdC1xo"]],"geometry_sha256":"e8d0fad'
+    '8f7747f66546265b2b4e9bd1d3df24f2892d963363855f1175dc53eb8","curve_profile":"VOICE_CUBIC1_COS0.7"}}'
+)
+_CONTOUR_DECODER_JS=(
+    "const A='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_';\nfunction unpack(s){if(typeof s!=='st"
+    "ring'||!s.length||s.length>40000||!/^[-A-Za-z0-9_.~]+$/.test(s))throw Error('SYNTAX');let out='';for(let i=0;i<s"
+    ".length;){let c=s[i++];if(c!=='~'){out+=c;if(out.length>60000)throw Error('LIMIT');continue}if(i+3>s.length||![s"
+    "[i],s[i+1],s[i+2]].every(x=>A.includes(x)))throw Error('TOKEN');let n=A.indexOf(s[i++])+6,d=A.indexOf(s[i++])*64"
+    "+A.indexOf(s[i++]);if(d<=0||d>out.length||n<6||n>69||out.length+n>60000)throw Error('INVALID_BACKREF');for(let j"
+    "=0;j<n;j++)out+=out[out.length-d]}return out}\nfunction decode(s){return unpack(s).split('.').map(t=>{let i=0,x=0"
+    ",y=0;const pt=()=>{if(i+3>t.length)throw Error('POINT');let v=A.indexOf(t[i])*4096+A.indexOf(t[i+1])*64+A.indexO"
+    'f(t[i+2]);i+=3;x=Math.floor(v/512);y=v%512};pt();let p=[[x,y]];while(i<t.length){let c=A.indexOf(t[i++]);if(c==='
+    "63)pt();else if(c<49){x+=Math.floor(c/7)-3;y+=c%7-3}else{if(i>=t.length)throw Error('DELTA');let v=(c-49)*64+A.i"
+    "ndexOf(t[i++]);if(v>=841)throw Error('DELTA');x+=Math.floor(v/29)-14;y+=v%29-14}if(x<0||x>=512||y<0||y>=512||(p["
+    "p.length-1][0]===x&&p[p.length-1][1]===y))throw Error('POINT');p.push([x,y])}if(p.length<3)throw Error('CONTOUR'"
+    ');return p})}\nfunction curve(p,smooth,corner){const n=p.length,fmt=v=>v.toFixed(3),ctrl=(a,b,c)=>{let x=b[0]-a[0'
+    '],y=b[1]-a[1],u=c[0]-b[0],v=c[1]-b[1],l=Math.hypot(x,y),m=Math.hypot(u,v),h=Math.hypot(x+u,y+v),f=(x*u+y*v)/(l*m'
+    ')>=corner?Math.min(l,m)*smooth/(3*Math.max(h,1e-8)):0;return [(x+u)*f,(y+v)*f]};let d=`M${p[0][0]} ${p[0][1]}`;f'
+    'or(let i=0;i<n;i++){let a=p[(i+n-1)%n],b=p[i],c=p[(i+1)%n],e=p[(i+2)%n],v=ctrl(a,b,c),w=ctrl(b,c,e);d+=`C${fmt(b'
+    "[0]+v[0])} ${fmt(b[1]+v[1])} ${fmt(c[0]-w[0])} ${fmt(c[1]-w[1])} ${fmt(c[0])} ${fmt(c[1])}`}return d+'Z'}\nfuncti"
+    "on paths(item){return item.layers.map(([alpha,s])=>[alpha,decode(s).map((p,i)=>curve(p,item.role==='logo'?(i<2?1"
+    ":1.5):1,item.role==='logo'&&i<2?-.3:.7)).join('')])}\nif(typeof module!=='undefined')module.exports={unpack,decod"
+    'e,curve,paths};\n'
+)
+
+
+def prepare_contour(role,*,head,trusted_head,admitted_a=False,local_bytes=None):
+    """Prepare the pinned compact geometry, with no display effect or native witness."""
+    if role not in brand.SPECS or not brand.valid_pin(head,trusted_head): raise ValueError('ROLE_OR_PIN_INVALID')
+    if role=='voice' and admitted_a is not True: raise ValueError('NO_ADMITTED_A')
+    if type(local_bytes) is not bytes or not brand.checked(role,local_bytes): raise ValueError('ASSET_BYTES_INVALID')
+    item=json.loads(_CONTOUR_DATA_JSON)[role]
+    source=brand.SPECS[role][2]
+    profile={'logo':'LOGO_RING1_CORE1.5_COS0.7','voice':'VOICE_CUBIC1_COS0.7'}[role]
+    if set(item)!={'role','source_sha256','encoding','grid','layers','geometry_sha256','curve_profile'} or (item['role'],item['source_sha256'],item['encoding'],item['grid'],item['curve_profile'])!=(role,source,CONTOUR_ENCODING,512,profile):
+        raise ValueError('CONTOUR_IDENTITY_INVALID')
+    layers=item['layers']
+    if type(layers) is not list or len(layers)!={'logo':1,'voice':6}[role] or any(type(x) is not list or len(x)!=2 or type(x[0]) is not int or not 1<=x[0]<=100000 or type(x[1]) is not str or not x[1] for x in layers) or sum(len(x[1]) for x in layers)>{'logo':2000,'voice':13000}[role]:
+        raise ValueError('CONTOUR_PAYLOAD_INVALID')
+    digest=brand.hashlib.sha256(json.dumps([CONTOUR_ENCODING,role,source,512,profile,layers],separators=(',',':'),ensure_ascii=True).encode('ascii')).hexdigest()
+    if digest!=_CONTOUR_PINS[role] or digest!=item['geometry_sha256']: raise ValueError('CONTOUR_DIGEST_INVALID')
+    if brand.hashlib.sha256(_CONTOUR_DECODER_JS.encode('utf-8')).hexdigest()!=_CONTOUR_DECODER_SHA256: raise ValueError('CONTOUR_DECODER_INVALID')
+    return dict(role=role,head=head,method='INLINE_CONTOUR_512',authority=0,display_px=48,effect='DISPLAY_ONLY',
+                sha256=source,geometry_sha256=digest,geometry_encoding=CONTOUR_ENCODING,
+                geometry_item=item,decoder_js=_CONTOUR_DECODER_JS,decoder_sha256=_CONTOUR_DECODER_SHA256,
+                assurance='VERIFIED_SOURCE_LOSSY_CUBIC_CONTOUR',native_visibility='NOT_ATTESTED',attempted=False)

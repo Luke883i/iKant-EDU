@@ -2,6 +2,8 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
+import { createHash } from 'node:crypto';
+import { runInNewContext } from 'node:vm';
 
 // Runs against the actual candidate source and original canonical PNGs, not a model.
 test('R4.4 surface-qualified brand planning and negative controls', () => {
@@ -183,4 +185,83 @@ print('TOTAL',n)
 `;
  const result=spawnSync('python3',['-I','-B','-c',code],{cwd:fileURLToPath(new URL('../',import.meta.url)),encoding:'utf8'});
  assert.equal(result.status,0,result.stdout+'\n'+result.stderr);console.log(result.stdout);
+});
+
+
+test('Refinement III: exact accepted compact geometry and bounded decoder; never a display witness', () => {
+ const code = String.raw`
+import importlib.util,pathlib,json,itertools,hashlib
+root=pathlib.Path.cwd();s=importlib.util.spec_from_file_location('plan',root/'scripts/host-brand-plan.py');p=importlib.util.module_from_spec(s);s.loader.exec_module(p)
+h='a'*40; assets={r:(root/'assets/branding'/v[0]).read_bytes() for r,v in p.brand.SPECS.items()}; n=0;plans={}
+expected={'logo':'11736076785ef7fac91179488d9eef6b45746f4110a187fffab66f539ece6ba3','voice':'e8d0fad8f7747f66546265b2b4e9bd1d3df24f2892d963363855f1175dc53eb8'}
+def check(x):
+ global n
+ assert x;n+=1
+def reject(fn):
+ try:fn()
+ except ValueError:check(True)
+ else:raise AssertionError('unsafe contour accepted')
+for role,data in assets.items():
+ args=dict(head=h,trusted_head=h,admitted_a=True,local_bytes=data,capabilities=['inline_contour_512'],surface='chat',configuration='web1',adapters={'inline_contour_512':'shape'},allow_geometry=True)
+ def plan(**kw):return p.plan(role,**dict(args,**kw))
+ def direct(**kw):return p.prepare_contour(role,**dict(dict(head=h,trusted_head=h,admitted_a=True,local_bytes=data),**kw))
+ a=plan();plans[role]=a;d=direct()
+ check(a['method']=='INLINE_CONTOUR_512' and a['presentation']=='INLINE_CANDIDATE' and a['display_px']==48)
+ check(a['authority']==d['authority']==0 and a['attempted'] is d['attempted'] is False and a['native_visibility']==d['native_visibility']=='NOT_ATTESTED')
+ check(a['geometry_sha256']==expected[role] and a['sha256']==p.brand.SPECS[role][2] and a['geometry_item']==d['geometry_item'])
+ check(a['geometry_encoding']=='CONTOUR512_CUBIC_ALPHA_LZ/1' and a['assurance']=='VERIFIED_SOURCE_LOSSY_CUBIC_CONTOUR')
+ check(a['decoder_js']==d['decoder_js'] and a['decoder_sha256']==d['decoder_sha256'])
+ for _ in range(40):check(plan()==a)
+ for opt in (False,None,1):check(plan(allow_geometry=opt)['method']=='OMIT')
+ check(p.plan(role,head=h,trusted_head=h,admitted_a=True,local_bytes=data,capabilities=['inline_contour_512'],allow_geometry=True)['method']=='OMIT')
+ check(plan(adapters={})['method']=='OMIT');check(plan(denied=['all'])['method']=='OMIT');check(plan(denied=['inline_contour_512'])['method']=='OMIT')
+ check(plan(local_bytes=None)['method']=='OMIT');check(plan(local_bytes=data+b'!')['reason']=='ASSET_BYTES_INVALID')
+ for bad in (None,data+b'!',bytearray(data),assets['voice' if role=='logo' else 'logo']):reject(lambda:direct(local_bytes=bad))
+ reject(lambda:direct(trusted_head='b'*40))
+ obs=dict(role=role,head=h,sha256=a['sha256'],surface='chat',configuration='web1',adapter='shape',frame='f1',outcome='MISSING')
+ check(plan(observations=[obs])['method']=='OMIT');check(plan(observations=[dict(obs,outcome='DENIED_ALL')])['reason']=='PLATFORM_DENIED')
+ check(plan(observations=[dict(obs,outcome='VISIBLE')])['native_visibility']=='NOT_ATTESTED')
+ both=dict(inline_contour_512='shape',inline_geometry_34='shape')
+ check(plan(adapters=both,capabilities=list(both))['method']=='INLINE_CONTOUR_512')
+ check(plan(adapters=both,capabilities=list(both),observations=[obs])['method']=='OMIT')
+ check(plan(adapters=both,capabilities=list(both),denied=['inline_geometry_34'])['method']=='OMIT')
+ check(plan(adapters={'inline_contour_512':'shape','native_bytes':'native'},capabilities=['native_bytes','inline_contour_512'])['method']=='NATIVE_BYTES')
+ if role=='voice':
+  check(plan(admitted_a=False)['reason']=='NO_ADMITTED_A');reject(lambda:direct(admitted_a=False));reject(lambda:direct(admitted_a=1))
+ original=p._CONTOUR_DATA_JSON
+ try:
+  for field,val in [('role','other'),('source_sha256','0'*64),('encoding','other'),('grid',256),('curve_profile','other'),('geometry_sha256','0'*64),('layers',[]),('layers',[[True,'AAA']])]:
+   x=json.loads(original);x[role][field]=val;p._CONTOUR_DATA_JSON=json.dumps(x);reject(direct)
+  x=json.loads(original);x[role]['layers'][0][0]+=1;p._CONTOUR_DATA_JSON=json.dumps(x);reject(direct)
+ finally:p._CONTOUR_DATA_JSON=original
+ original_pin=p._CONTOUR_PINS[role]
+ try:
+  for layers in ([],[[True,'AAA']]*len(a['geometry_item']['layers']),[[1,'A'*13001]]*len(a['geometry_item']['layers'])):
+   x=json.loads(original);item=x[role];item['layers']=layers;pin=hashlib.sha256(json.dumps([p.CONTOUR_ENCODING,role,item['source_sha256'],512,item['curve_profile'],layers],separators=(',',':'),ensure_ascii=True).encode()).hexdigest();item['geometry_sha256']=pin;p._CONTOUR_PINS[role]=pin;p._CONTOUR_DATA_JSON=json.dumps(x);reject(direct)
+ finally:p._CONTOUR_PINS[role]=original_pin;p._CONTOUR_DATA_JSON=original
+ original=p._CONTOUR_DECODER_JS
+ try:p._CONTOUR_DECODER_JS=original+' ';reject(direct)
+ finally:p._CONTOUR_DECODER_JS=original
+ d['geometry_item']['layers'][0][0]=0;check(plan()==a)
+print(json.dumps(dict(checks=n,plans=plans)))
+`;
+ const result=spawnSync('python3',['-I','-B','-c',code],{cwd:fileURLToPath(new URL('../',import.meta.url)),encoding:'utf8'});
+ assert.equal(result.status,0,result.stdout+'\n'+result.stderr);
+ const {checks,plans}=JSON.parse(result.stdout);
+ const digest=s=>createHash('sha256').update(s).digest('hex');
+ const decoderPin='a8df60cdeb2fb62a7cfabcf8fe144bc06479c933095a8694944185a9d0db7106';
+ const pathPins={"logo":"7d5105e2778f6a300c4274f510161ada745a07501c31ba7ec20ee0874cef8948","voice":"9e079a3af1fc57a4f32a3b48fe9f20653be64c007f1280373d3c66590877cd46"};
+ const module={exports:{}};
+ for(const a of Object.values(plans))assert.equal(digest(a.decoder_js),decoderPin);
+ runInNewContext(plans.logo.decoder_js,{module},{timeout:2000});
+ const decoder=module.exports;
+ for(const [role,a] of Object.entries(plans)){
+  const paths=decoder.paths(a.geometry_item);
+  assert.equal(digest(JSON.stringify(paths)),pathPins[role]);
+  assert.equal(digest(JSON.stringify(decoder.paths(a.geometry_item))),pathPins[role]);
+  assert.equal(paths.length,role==='logo'?1:6);
+  for(const [alpha,d] of paths){assert.ok(Number.isInteger(alpha)&&alpha>0&&alpha<=100000);assert.match(d,/^[MCZ0-9 .-]+$/);assert.ok(!/NaN|Infinity/.test(d));}
+ }
+ for(const bad of ['', '~AAA','~AAB','AAA.','A','AAA-','___','AAA~','AAA~AAB','AAA_A','!'])assert.throws(()=>decoder.decode(bad));
+ console.log('CONTOUR_TOTAL_PYTHON',checks,'EXACT_PATH_PINS',Object.keys(pathPins).length,'JS_NEGATIVE',11);
 });
