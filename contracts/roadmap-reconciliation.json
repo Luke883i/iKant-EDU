@@ -2171,12 +2171,12 @@
       {
         "path": "contracts/documentation-reader-dod.json",
         "before": "100644 blob e7a98096ccebd31f8924890dac759646842305cf",
-        "after": "100644 blob 087f67cfdd307cfa3229fb7602bcd4050c432208"
+        "after": "100644 blob 56417031ed2669b986ebd496b958da6c911a8b04"
       },
       {
         "path": "contracts/repository-simplification-decisions.json",
         "before": "100644 blob 87f054732c203a1f6956d179cd9d54ce3de76589",
-        "after": "100644 blob 0aaada91d4ecb394bb8d8b8d2e311219cb300ea875"
+        "after": "100644 blob e55c25295c8bfab0752f5de14d86301170ffcf64"
       },
       {
         "path": "project/COGNITIVE_BACKLOG_PRESENTATION.md",
@@ -2196,7 +2196,7 @@
       {
         "path": "project/PROMPT.md",
         "before": "100644 blob cfc146189e12dc637ad994da108081b3d251c3df",
-        "after": "100644 blob f21361a33d3e296e7f6da29fe5b98a54e69b77df"
+        "after": "100644 blob a849f1ba58d4c404eb09e58ee17193a0f53023ec"
       },
       {
         "path": "scripts/build-session-handoff.mjs",
