@@ -547,10 +547,10 @@
       }
     ],
     "bindings": {
-      "README.md": "55848108fb32b530273ee510fbe2ae0e1aa79fa7",
+      "README.md": "70d1e2132ff6af295f73066ca3c37a17860d1a7a",
       "AGENTS.md": "4ba2bba1a0a2ac9511c8c9e9d8f71d91a337a5b6",
       "docs/COGNITIVE_RESPONSIBILITIES.md": "764e385df16fa97a012168e1fdc97557b9aea2c9",
-      "docs/MCP_FIRST_DEVELOPER.md": "7528d895a85976c0f9efeec971f4bd4947687e5e",
+      "docs/MCP_FIRST_DEVELOPER.md": "441c9994c0c80351f83fb099771450e7d6bb9226",
       "contracts/adaptive-convergence-qualification.json": "65f536717305a8746cc56e3d4c465fc92badf890",
       "contracts/adaptive-local-adoption.json": "247f2fad4669baea73b9c674bb892bf5792f8671",
       "contracts/adaptive-recurrent-learning.json": "0446147f6c397ae9303612f50aaa10771ff60c6e",
@@ -564,7 +564,7 @@
       "docs/S2_NEUROSCIENCE_TRANSLATION.md": "bae7420acdc7295b8c48bebab60bfe79900c34a0",
       "docs/SELF_LENS_FOCUS_EXPERIMENT.md": "d38b3e1a1e740ffc4082497d8dda0d5008b280e6",
       "ontology.json": "bce115479b4762f36de641eba686718f3a350756",
-      "project/PROMPT.md": "621a3a43d627cd4eb782c9693190d47917c07429",
+      "project/PROMPT.md": "a8a34ea4e79f1b84a55885abaa990bee37d8b350",
       "scripts/adaptive-local-adoption.mjs": "588057a00d0b1814ab36027afc3781a799176d45",
       "scripts/adaptive-recurrent-learning.mjs": "50e42c3761a88e392ae7305778f64d30bb064c47",
       "src/core.mjs": "22f4fbd74056b957922dcc754f1170fa9b1604b8",
@@ -578,8 +578,8 @@
       "test/session-transaction-recovery.test.mjs": "66f543568b532a520b94f0b3ec34be52a67d253c",
       "test/session-host-ingress.test.mjs": "9b26f959c22a039ebfa8f0acdfc3fbca2e26d084",
       "docs/ROADMAP.md": "8154541b35fb6994081198363e169f7019379289",
-      "project/ONESHELL_PRESENTATION.md": "965cb51c773c1952007e7f597b98ca0ec0176bcb",
-      "project/INSTALL_SESSION_CHAT.md": "3f8777c72246112d7d45979dfc75e42cf6897360"
+      "project/ONESHELL_PRESENTATION.md": "2b2560cdd4a1657981d6089ca8410df1b9261be4",
+      "project/INSTALL_SESSION_CHAT.md": "552e7a25c024425e1ef96d7cb0d82fbc99a62c5d"
     },
     "source_snapshot": {
       "head": "4874dd61597d1ca70e28f6b622dbb7b1f1f2c355",
@@ -594,7 +594,7 @@
     },
     "compression": {
       "original_readme_blob": "c50ff0d796eb242fd23ecd67bdaa82fdfa5aec77",
-      "candidate_readme_blob": "55848108fb32b530273ee510fbe2ae0e1aa79fa7",
+      "candidate_readme_blob": "70d1e2132ff6af295f73066ca3c37a17860d1a7a",
       "max_words_exclusive": 1500,
       "baseline_unique_link_destinations": 38,
       "policy": "SCOPED_EDITORIAL_TARGET_NOT_GLOBAL_SEMANTIC_MINIMUM"

@@ -6,8 +6,10 @@ _spec=importlib.util.spec_from_file_location('brand',pathlib.Path(__file__).with
 ORDER=('native_bytes','local_file','derived_png_34','inline_contour_512','inline_geometry_34','pinned_public_url','html_data_uri')
 METHODS=dict(zip(ORDER,('NATIVE_BYTES','LOCAL_FILE','DERIVED_PNG_34','INLINE_CONTOUR_512','INLINE_GEOMETRY_34','PINNED_PUBLIC_URL','HTML_DATA_URI')))
 
-def plan(role,*,head,trusted_head,admitted_a=False,local_bytes=None,capabilities=(),denied=(),public_fetch_allowed=False,metadata=None,surface=None,configuration=None,adapters=None,observations=(),allow_preview=False,allow_geometry=False):
+def plan(role,*,head,trusted_head,admitted_a=False,local_bytes=None,capabilities=(),denied=(),public_fetch_allowed=False,metadata=None,surface=None,configuration=None,adapters=None,observations=(),allow_preview=False,allow_geometry=False,idle_identity=False):
+    if type(idle_identity) is not bool or idle_identity and (role!='voice' or admitted_a is not False): raise ValueError('IDLE_IDENTITY_INVALID')
     if type(capabilities) not in (list,tuple,set,frozenset) or type(denied) not in (list,tuple,set,frozenset): raise ValueError('CAPABILITY_INVALID')
+    if idle_identity: capabilities=tuple(c for c in capabilities if c=='pinned_public_url')
     if role not in brand.SPECS or not brand.valid_pin(head,trusted_head): raise ValueError('ROLE_OR_PIN_INVALID')
     scoped=any(x is not None for x in (surface,configuration,adapters)) or bool(observations)
     def token(x): return type(x) is str and bool(x.strip()) and len(x)<=256
@@ -33,7 +35,7 @@ def plan(role,*,head,trusted_head,admitted_a=False,local_bytes=None,capabilities
     if global_denial:
         return annotate({'role':role,'method':'OMIT','reason':'PLATFORM_DENIED','authority':0,'native_visibility':'NOT_ATTESTED'})
     # Validate role and supplied bytes before any capability choice, including preview.
-    initial=brand.select(role,head=head,trusted_head=trusted_head,admitted_a=admitted_a,local_bytes=local_bytes)
+    initial=brand.select(role,head=head,trusted_head=trusted_head,admitted_a=admitted_a,local_bytes=local_bytes,idle_identity=idle_identity)
     if initial['reason'] in ('NO_ADMITTED_A','ASSET_BYTES_INVALID'): return annotate(initial)
     for cap in ORDER:
         if cap not in capabilities or cap in denied: continue
@@ -44,7 +46,7 @@ def plan(role,*,head,trusted_head,admitted_a=False,local_bytes=None,capabilities
         if cap=='inline_geometry_34':
             if not scoped or allow_geometry is not True or type(local_bytes) is not bytes: continue
             return annotate(prepare_geometry(role,head=head,trusted_head=trusted_head,admitted_a=admitted_a,local_bytes=local_bytes),cap)
-        result=brand.select(role,head=head,trusted_head=trusted_head,admitted_a=admitted_a,local_bytes=local_bytes,capabilities=[cap],public_fetch_allowed=public_fetch_allowed,metadata=metadata)
+        result=brand.select(role,head=head,trusted_head=trusted_head,admitted_a=admitted_a,local_bytes=local_bytes,capabilities=[cap],public_fetch_allowed=public_fetch_allowed,metadata=metadata,idle_identity=idle_identity)
         if result['method']!='OMIT': return annotate(result,cap)
     return annotate(initial)
 
@@ -536,3 +538,242 @@ def contour_authoring_recipe(prepared):
             'surface':p['surface'],'configuration':p['configuration'],'tiles':tiles,
             'dispositions':[{'role':r['role'],'reason':r['reason'],'method':r['selection']['method'] if r['selection'] else None} for r in p['roles']],
             'authority':0,'new_turn':False,'native_visibility':'NOT_ATTESTED','attempted':False}
+
+
+# R4.12: narrow RAW Markdown fallback. No platform hook or renderer.
+# The independent capture must come from the actual Host authoring boundary.
+# A generated candidate, callback return, or synthetic capture is not delivery.
+_RAW_TITLE='OneShell v.1.0 \u2014 Ambiente: iKant-EDU'
+_RAW_SLOTS=('ESITO','A','B','PROVA','EDGE','NEXT')
+
+
+def raw_frame_source(prepared, slots):
+    p,digest=_validate_bridge_packet(prepared)
+    if p['phase']=='UNRESOLVED' or any(r['reason']=='UNCERTAIN_EFFECT_RECONCILE' for r in p['roles']):
+        raise ValueError('RAW_RECONCILE_FIRST')
+    if type(slots) is not dict or set(slots)!=set(_RAW_SLOTS) or any(type(v) is not str for v in slots.values()):
+        raise ValueError('RAW_SLOTS_INVALID')
+    if not slots['ESITO'] or any(c in slots['ESITO'] for c in ('\n','\r','`','<','>','[',']','!','*','~','\\')):
+        raise ValueError('RAW_STATUS_NOT_LITERAL')
+    A=slots['A']
+    if (brand.hashlib.sha256(A.encode('utf-8')).hexdigest() if A else None)!=p['A_sha256']:
+        raise ValueError('RAW_A_MISMATCH')
+    if bool(A)!=(p['phase']=='ADMITTED' and p['roles'][1]['applicable']):
+        raise ValueError('RAW_FRESH_A_REQUIRED')
+    refs={}
+    for role,spec in brand.SPECS.items():
+        uri=f'https://raw.githubusercontent.com/Luke883i/iKant-EDU/{p["head"]}/assets/branding/{spec[0]}'
+        if any(uri in v for v in slots.values()): raise ValueError('RAW_REFERENCE_IN_SLOT')
+    for r in p['roles']:
+        s=r['selection']
+        if s is None: continue
+        if s['method']!='PINNED_PUBLIC_URL': raise ValueError('RAW_OTHER_ADAPTER_SELECTED')
+        refs[r['role']]='!['+('OneShell' if r['role']=='logo' else 'iKant')+']('+s['uri']+')'
+    # Textual Markdown fallback: exact A is a standalone byte-preserved region.
+    # Compact sizing and native adjacency are separate external obligations.
+    header=(refs['logo']+' ' if 'logo' in refs else '')+'**'+_RAW_TITLE+'**'
+    parts=[header,'**ESITO**\n'+slots['ESITO']]
+    if 'voice' in refs: parts.append(refs['voice'])
+    if A: parts.append(A)
+    for k in ('B','PROVA','EDGE','NEXT'): parts.append('**'+k+'**\n'+slots[k])
+    source='\n\n'.join(parts)
+    return {'schema':'ikant-raw-frame-source/1','packet_sha256':digest,'frame_id':p['frame_id'],
+            'head':p['head'],'surface':p['surface'],'configuration':p['configuration'],
+            'source':source,'source_sha256':brand.hashlib.sha256(source.encode('utf-8')).hexdigest(),
+            'selected_roles':list(refs),'authority':0,'new_turn':False,'native_visibility':'NOT_ATTESTED'}
+
+
+def audit_raw_capture(prepared, slots, capture=None):
+    expected=raw_frame_source(prepared,slots)
+    result={'packet_sha256':expected['packet_sha256'],'frame_id':expected['frame_id'],
+            'authority':0,'new_turn':False,'native_visibility':'NOT_ATTESTED'}
+    p=prepared['packet']
+    result['roles']=[{'role':r['role'],'selection':r['selection']['method'] if r['selection'] else None,
+                      'reason':r['reason']} for r in p['roles']]
+    if capture is None:
+        return dict(result,status='AUTHOR_SOURCE_NOT_OBSERVED',matched=False)
+    keys={'packet_sha256','frame_id','head','surface','configuration','source'}
+    if type(capture) is not dict or set(capture)!=keys or any(capture[k]!=expected[k] for k in keys-{'source'}) or type(capture['source']) is not str:
+        raise ValueError('RAW_CAPTURE_SCOPE_INVALID')
+    actual=capture['source']
+    result['captured_source_sha256']=brand.hashlib.sha256(actual.encode('utf-8')).hexdigest()
+    if actual!=expected['source']:
+        for r in result['roles']:
+            if r['selection']=='PINNED_PUBLIC_URL':
+                s=next(x['selection'] for x in p['roles'] if x['role']==r['role'])
+                ref='!['+('OneShell' if r['role']=='logo' else 'iKant')+']('+s['uri']+')'
+                r['authoring']='REFERENCE_ABSENT' if ref not in actual else 'SOURCE_MISMATCH'
+        return dict(result,status='AUTHOR_SOURCE_MISMATCH',matched=False)
+    for r in result['roles']:
+        r['authoring']='REFERENCE_IN_MATCHED_SOURCE' if r['selection']=='PINNED_PUBLIC_URL' else 'NOT_SELECTED'
+    selected=len(expected['selected_roles']); required=sum(r['applicable'] for r in p['roles'])
+    return dict(result,status=('NO_RAW_SELECTED' if not selected else 'PARTIAL_RAW_CAPTURE_SOURCE_ONLY' if selected<required else 'MATCHED_CAPTURE_SOURCE_ONLY'),matched=True,raw_coverage=f'{selected}/{required}')
+
+# OS/3 (OneShell v3) Last Mile: reuse the RAW compiler and immutable transport.
+# User-authorized public reference attempts may be unqualified on a new surface;
+# this is NOT an observed capability, platform permission or a visibility receipt.
+V3_PROFILE='OS/3'
+
+
+def v3_handoff_assets(root, *, head, trusted_head):
+    """Read only the two canonical assets from an already Stage-0-verified root.
+
+    This is a consumer readback, not an archive authenticator. The caller must
+    independently authenticate the whole ZIP, helper and source lock first.
+    No path, answer, credential, diary or state is emitted to a remote service.
+    """
+    if not brand.valid_pin(head,trusted_head): raise ValueError('V3_PIN_INVALID')
+    root=pathlib.Path(root).resolve(strict=True)
+    def read(rel):
+        path=root/rel
+        if path.resolve(strict=True)!=path or not path.is_file(): raise ValueError('V3_FILE_INVALID')
+        return path.read_bytes()
+    lock=json.loads(read('source-lock.json'))
+    if (lock.get('repository'),lock.get('head'),lock.get('handoff_profile'))!=(brand.REPOSITORY,head,'OS2_SINGLE_OWNER'):
+        raise ValueError('V3_LOCK_INVALID')
+    host=lock.get('handoff_host',{})
+    if host.get('profile')!='FIELD3_HOST_EXTENSION/2': raise ValueError('V3_HOST_PROFILE_INVALID')
+    rows=[lock.get('handoff_brand',{})]+host.get('components',[])
+    assets={}; metadata={}
+    for role,(name,blob,digest,size,_) in brand.SPECS.items():
+        path='assets/branding/'+name
+        matches=[row for row in rows if row.get('path')==path]
+        if len(matches)!=1 or matches[0].get('sha')!=blob or matches[0].get('sha256')!=digest:
+            raise ValueError('V3_ASSET_LOCK_INVALID')
+        data=read(path)
+        if not brand.checked(role,data): raise ValueError('V3_ASSET_BYTES_INVALID')
+        assets[role]=data
+        metadata[role]={'repository':brand.REPOSITORY,'path':path,'blob':blob,'size':size,'head':head}
+    return {'assets':assets,'metadata':metadata}
+
+
+def prepare_v3_frame(*, public_attempt_authorized=False, adapter_observed=False,
+                     public_fetch_allowed=False, **scope):
+    """One RAW policy: observed adapter OR explicit unqualified public attempt.
+
+    The two booleans are distinct caller observations. Explicit attempt scope
+    cannot override rights, public-fetch permission, denial or prior refutation.
+    No assertion is made about renderer support or actual platform delivery.
+    """
+    if any(type(x) is not bool for x in (public_attempt_authorized,adapter_observed,public_fetch_allowed)):
+        raise ValueError('V3_BOOLEAN_INVALID')
+    if any(k in scope for k in ('capabilities','allow_geometry','adapters')):
+        raise ValueError('V3_POLICY_OVERRIDE')
+    eligible=public_fetch_allowed and (adapter_observed or public_attempt_authorized)
+    prepared=prepare_frame_brand(**scope,capabilities=['pinned_public_url'] if eligible else [],
+        adapters={'pinned_public_url':'raw-markdown'},allow_geometry=False,public_fetch_allowed=public_fetch_allowed)
+    return {'profile':V3_PROFILE,'prepared':prepared,
+            'route_assurance':('OBSERVED_ADAPTER_CANDIDATE' if eligible and adapter_observed else
+              'UNQUALIFIED_PUBLIC_REFERENCE_ATTEMPT' if eligible else 'NO_PUBLIC_REFERENCE_ATTEMPT'),
+            'native_visibility':'NOT_ATTESTED','authority':0,'new_turn':False}
+
+
+def v3_author_frame(v3, slots, emit):
+    """Offer the exact complete source once to a real supported author adapter.
+
+    No retry/replay; the callback is only an authoring boundary. It may return
+    True for acceptance of the call, never as evidence of actual pixels. A
+    separate independent source capture is required for audit_raw_capture.
+    """
+    if v3.get('profile')!=V3_PROFILE or not callable(emit): raise ValueError('V3_AUTHOR_INVALID')
+    prepared=v3['prepared']; recipe=raw_frame_source(prepared,slots)
+    rows=prepared['packet']['roles']
+    required=[r['role'] for r in rows if r['applicable']]
+    selected=recipe['selected_roles']
+    result={'profile':V3_PROFILE,'packet_sha256':recipe['packet_sha256'],'frame_id':recipe['frame_id'],
+        'source_sha256':recipe['source_sha256'],'required_roles':required,'selected_roles':selected,
+        'missing_roles':[r for r in required if r not in selected],
+        'route_assurance':v3['route_assurance'],'native_visibility':'NOT_ATTESTED',
+        'capture':'AUTHOR_SOURCE_NOT_OBSERVED','authority':0,'new_turn':False}
+    try:
+        accepted=emit(recipe['source']) is True
+    except Exception:
+        accepted=False
+    return dict(result, status='AUTHOR_CALL_RETURNED_NO_CAPTURE' if accepted else 'AUTHOR_CALL_UNCERTAIN',
+        disposition='NO_RETRY' if accepted else 'RECONCILE_NO_RETRY')
+
+# OS/3.1: one composition boundary consuming the existing FIELD owner.
+# This profile is a proposal/render recipe, never a cognitive event or native UI receipt.
+def prepare_v31_frame(field, *, expected_plan_sha256, head, trusted_head, frame_id,
+                      assets, metadata, rights, surface, configuration,
+                      public_fetch_allowed=False, public_attempt_authorized=False,
+                      adapter_observed=False, denied=(), observations=(),
+                      owner_observation=None, pending_original=False,
+                      uncertain_effect=False, runner_lost=False):
+    if not brand.valid_pin(head,trusted_head) or not all(_bridge_token(x) for x in (frame_id,surface,configuration)):
+        raise ValueError('V31_SCOPE_INVALID')
+    if any(type(x) is not bool for x in (public_fetch_allowed,public_attempt_authorized,adapter_observed)):
+        raise ValueError('V31_PERMISSION_INVALID')
+    if (type(assets) is not dict or type(metadata) is not dict or type(rights) is not dict or
+        any(not set(x)<=set(brand.SPECS) for x in (assets,metadata,rights)) or
+        any(v is not None and type(v) is not bytes for v in assets.values()) or
+        any(type(v) is not bool for v in rights.values()) or
+        type(denied) not in (tuple,list,set,frozenset) or any(x not in (*ORDER,'all') for x in denied)):
+        raise ValueError('V31_ASSET_SCOPE_INVALID')
+    spec=importlib.util.spec_from_file_location('field31_owner',pathlib.Path(__file__).with_name('oneshell-field-projection.py'))
+    owner=importlib.util.module_from_spec(spec); spec.loader.exec_module(owner)
+    view=owner.field31_view(field,expected_plan_sha256=expected_plan_sha256,owner_observation=owner_observation,
+            pending_original=pending_original,uncertain_effect=uncertain_effect,runner_lost=runner_lost)
+    if view['source_head']!=head: raise ValueError('V31_FIELD_PIN_INVALID')
+    eligible=public_fetch_allowed and (public_attempt_authorized or adapter_observed)
+    roles=[]
+    for role,placement,px in (('logo','R0_HEADER',34),('voice','R2_A_IDENTITY',46)):
+        row={'role':role,'placement':placement,'display_px':px,'required':True,'uri':None,
+             'alt':'OneShell' if role=='logo' else 'iKant','visibility':'NOT_ATTESTED'}
+        if not view['identity']['new_image_attempt_eligible']: reason='UNCERTAIN_EFFECT_RECONCILE'
+        elif rights.get(role) is not True: reason='RIGHTS_NOT_OBSERVED'
+        else:
+            fresh=view['voice_mode']=='NEW_ADMITTED'
+            selection=plan(role,head=head,trusted_head=trusted_head,admitted_a=fresh,
+               idle_identity=role=='voice' and not fresh,local_bytes=assets.get(role),
+               capabilities=['pinned_public_url'] if eligible else [],denied=denied,
+               public_fetch_allowed=public_fetch_allowed,metadata=metadata.get(role),
+               surface=surface,configuration=configuration,adapters={'pinned_public_url':'raw-markdown'},observations=observations)
+            if selection['method']=='PINNED_PUBLIC_URL':
+                row['uri']=selection['uri'];reason='RAW_PUBLIC_CANDIDATE'
+            else: reason=selection.get('reason','NO_ELIGIBLE_RENDERER')
+        roles.append(dict(row,reason=reason))
+    # Copy the complete typed view. No independent replacement of A/B/receipts.
+    return {'schema':'ikant-oneshell-frame/3.1','frame_id':frame_id,'head':head,
+            'surface':surface,'configuration':configuration,'view':view,'roles':roles,
+            'layout':{'frame_count':1,'order':view['order'],'header':'COMPACT_ROW','A':'PERMANENT_IDENTITY_ROW',
+                      'host_px':28,'next_columns':3,'next_rows':2,'disclosure':'READ_ONLY'},
+            'route_assurance':('OBSERVED_ADAPTER_CANDIDATE' if eligible and adapter_observed else
+              'UNQUALIFIED_PUBLIC_REFERENCE_ATTEMPT' if eligible else 'NO_PUBLIC_REFERENCE_ATTEMPT'),
+            'authority':0,'new_turn':False,'native_visibility':'NOT_ATTESTED'}
+
+
+def author_v31_frame(field, *, emit, **scope):
+    """Consume the semantic and transport contract once. No retry on uncertainty.
+
+    emit is the actual supported Host adapter; its return is not a pixel witness.
+    The recipe is immutable in transit (canonical hash before callback).
+    """
+    if not callable(emit): raise ValueError('V31_AUTHOR_INVALID')
+    from copy import deepcopy
+    recipe=prepare_v31_frame(field,**scope); digest=_bridge_hash(recipe)
+    # An uncertain effect blocks new image attempts, not truthful reconciliation text.
+    try: accepted=emit(deepcopy(recipe)) is True
+    except Exception: accepted=False
+    return {'status':'AUTHOR_CALL_RETURNED_NO_CAPTURE' if accepted else 'AUTHOR_CALL_UNCERTAIN',
+            'disposition':'NO_RETRY' if accepted else 'RECONCILE_NO_RETRY',
+            'frame_id':recipe['frame_id'],'recipe_sha256':digest,
+            'required_roles':[r['role'] for r in recipe['roles']],
+            'selected_roles':[r['role'] for r in recipe['roles'] if r['uri']],
+            'missing_roles':[r['role'] for r in recipe['roles'] if not r['uri']],
+            'authority':0,'new_turn':False,'capture':'AUTHOR_SOURCE_NOT_OBSERVED','native_visibility':'NOT_ATTESTED'}
+
+
+def audit_v31_capture(field, *, capture=None, **scope):
+    """Compare a separately supplied captured recipe, not independently observed pixels."""
+    target=prepare_v31_frame(field,**scope); digest=_bridge_hash(target)
+    matched=False
+    if capture is not None:
+        try: matched=type(capture) is dict and _bridge_hash(capture)==digest
+        except (ValueError,TypeError): pass
+    selected=sum(bool(row['uri']) for row in target['roles'])
+    status=('AUTHOR_SOURCE_NOT_OBSERVED' if capture is None else 'AUTHOR_SOURCE_MISMATCH' if not matched else
+            'NO_RAW_SELECTED' if not selected else 'PARTIAL_RAW_CAPTURE_SOURCE_ONLY' if selected<2 else 'MATCHED_CAPTURE_SOURCE_ONLY')
+    return {'status':status,'raw_coverage':f'{selected}/2',
+            'matched':matched,'recipe_sha256':digest,'native_visibility':'NOT_ATTESTED',
+            'authority':0,'new_turn':False}

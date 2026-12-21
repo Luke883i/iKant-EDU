@@ -11,10 +11,13 @@ def valid_pin(head, trusted_head):
 def checked(role,data):
  name,blob,digest,size,dim=SPECS[role]
  return (len(data)==size and data[:16]==b'\x89PNG\r\n\x1a\n\x00\x00\x00\rIHDR' and struct.unpack('>II',data[16:24])==dim and hashlib.sha256(data).hexdigest()==digest and hashlib.sha1(f'blob {size}\0'.encode()+data).hexdigest()==blob)
-def select(role,*,head,trusted_head,admitted_a=False,local_bytes=None,capabilities=(),public_fetch_allowed=False,metadata=None):
+def select(role,*,head,trusted_head,admitted_a=False,local_bytes=None,capabilities=(),public_fetch_allowed=False,metadata=None,idle_identity=False):
  if role not in SPECS or not valid_pin(head,trusted_head): raise ValueError('ROLE_OR_PIN_INVALID')
  base=dict(role=role,head=head,display_px=34,authority=0,native_visibility='NOT_ATTESTED',effect='DISPLAY_ONLY')
- if role=='voice' and admitted_a is not True: return dict(base,method='OMIT',reason='NO_ADMITTED_A')
+ if type(idle_identity) is not bool or idle_identity and (role!='voice' or admitted_a is not False): raise ValueError('IDLE_IDENTITY_INVALID')
+ if role=='voice' and admitted_a is not True and not idle_identity: return dict(base,method='OMIT',reason='NO_ADMITTED_A')
+ # The new idle identity is display-only, restricted to the two public pinned PNGs.
+ if idle_identity: capabilities=tuple(c for c in capabilities if c=='pinned_public_url')
  name,blob,digest,size,dim=SPECS[role]
  valid=local_bytes is not None and checked(role,local_bytes)
  # If supplied bytes are corrupt, do not silently substitute another transport.
