@@ -414,7 +414,7 @@ def canonical_hash(value):
     return sha(json.dumps(value,ensure_ascii=False,sort_keys=True,separators=(',',':'),allow_nan=False))
 
 
-def field3_projection(frame, matrix, capability='markdown_only'):
+def field3_plan(frame, matrix, capability='markdown_only'):
     """Strict adoption view. Actual native delivery and independent identity stay open."""
     spec = matrix.get('field3_profile') or {}
     need(spec.get('schema')=='ikant-field-adoption-profile/1' and spec.get('native_attestation')=='EXTERNAL_ONLY'
@@ -483,7 +483,12 @@ def field3_projection(frame, matrix, capability='markdown_only'):
                  'link':frame.get('link'),'assets':assets,'required_count':len(required),
                  'required_matched':len(required & set(fields)),'atom_inventory_sha256':canonical_hash(plan['atoms']),
                  'native_delivery':'NOT_ATTESTED','requested_capability':capability})
-    result={'plan':plan,'plan_sha256':canonical_hash(plan),'authored_match':'NOT_ATTESTED','native_delivery':'NOT_ATTESTED'}
+    return {'plan':plan,'plan_sha256':canonical_hash(plan),'authored_match':'NOT_ATTESTED','native_delivery':'NOT_ATTESTED'}
+
+
+def field3_projection(frame, matrix, capability='markdown_only'):
+    """Bind branding after the independently falsifiable strict semantic plan."""
+    result=field3_plan(frame,matrix,capability)
     result['brand_obligation']=brand_obligation(result)
     return result
 
@@ -507,9 +512,9 @@ def brand_obligation(expected):
     owner_binding=None
     if required:
         facts={a['id']:a['value'] for a in atoms}
-        owner_binding={'head':heads[0],'turn':facts['CORE.receipt.turn'],'seq':facts['CORE.receipt.seq'],
-                       'answer_sha256':sha(answer),'request_sha256':facts['CORE.receipt.request_sha256'],
-                       'state_sha256':facts['CORE.receipt.state_sha256'],'new_turn':True}
+        owner_binding={'head':heads[0],'turn':facts.get('CORE.receipt.turn'),'seq':facts.get('CORE.receipt.seq'),
+                       'answer_sha256':sha(answer),'request_sha256':facts.get('CORE.receipt.request_sha256'),
+                       'state_sha256':facts.get('CORE.receipt.state_sha256'),'new_turn':True}
         need(all(typed_value(owner_binding[k],'positive') for k in ('turn','seq')) and
              all(typed_value(owner_binding[k],'sha256') for k in ('answer_sha256','request_sha256','state_sha256')),'BRAND_OWNER_BINDING_INVALID')
     return {'schema':'ikant-host-brand-obligation/1','head':heads[0], 'phase':phase,
