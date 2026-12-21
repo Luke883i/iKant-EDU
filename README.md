@@ -119,7 +119,7 @@ Memory alone is not learning. **Attribute** (`addEvidence`), **commit** a foreca
 
 ## Evidence, limitations and further reading
 
-[Developer/change guide](docs/MCP_FIRST_DEVELOPER.md) · [maintenance](AGENTS.md) · [documentation index](docs/INDEX.md) · [OneShell v3.1](project/ONESHELL_PRESENTATION.md). Local research — not product admission. [Research memory](archive/research/README.md) is not active authority; [historical archive index](archive/research/README.md#recovery): recovery and replay.
+[Developer/change guide](docs/MCP_FIRST_DEVELOPER.md) · [maintenance](AGENTS.md) · [documentation index](docs/INDEX.md) · [OneShell presentation](project/ONESHELL_PRESENTATION.md). Local research — not product admission. [Research memory](archive/research/README.md) is not active authority; [historical archive index](archive/research/README.md#recovery): recovery and replay.
 
 **Help and contributions:** [repository owner](https://github.com/Luke883i), [issues](https://github.com/Luke883i/iKant-EDU/issues). **License:** no `LICENSE` is committed; do not assume permission to redistribute.
 

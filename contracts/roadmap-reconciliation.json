@@ -3446,17 +3446,17 @@
       {
         "path": "README.md",
         "before": "100644 blob 55848108fb32b530273ee510fbe2ae0e1aa79fa7",
-        "after": "100644 blob ffa4bd39a2f9485bb25a9a66ce5aa09c16fdbf3b"
+        "after": "100644 blob 70d1e2132ff6af295f73066ca3c37a17860d1a7a"
       },
       {
         "path": "contracts/documentation-reader-dod.json",
         "before": "100644 blob c423afb5dd77e9a6537e0151903e9a1fb4e5b84d",
-        "after": "100644 blob c45501a211da982e1493cec70eaf610feae6fd0b"
+        "after": "100644 blob 931fa9d4f2ae7fcb677d9bc3923e992b1989f265"
       },
       {
         "path": "contracts/repository-simplification-decisions.json",
         "before": "100644 blob 1019207da729dec991e512ea7c3810c7b18d89b4",
-        "after": "100644 blob 81e3e76633dcf140b0d28ce015d0eb62c3e325ce"
+        "after": "100644 blob 9ad5c3e4e80484117bbe61e62590c97be70e5b02"
       },
       {
         "path": "docs/MCP_FIRST_DEVELOPER.md",
@@ -3529,7 +3529,7 @@
     "decision": "KEEP",
     "intent": "Install minimal OneShell 3.1 Host projection and authoring path without changing cognitive admission or CANARY.",
     "before_assessment": "FIELD view and practical RAW authoring were separate; permanent identity and typed next required a single consumption path.",
-    "after_assessment": "Scoped integrated local historical-core test and physical mutations passed. Original PNGs and Core tree unchanged. Exact post-PR172 native qualification pending. Native Surface Unification exposed stale measured anatomy after six new test paths; refreshed README and distribution perimeters from the exact candidate tree; inherited oracle unchanged, final replay pending.",
+    "after_assessment": "Scoped integrated local historical-core test and physical mutations passed. Original PNGs and Core tree unchanged. Exact post-PR172 native qualification pending. Native Surface Unification exposed stale measured anatomy after six new test paths; refreshed README and distribution perimeters from the exact candidate tree; inherited oracle unchanged, final replay pending. Surface Unification native voting replay passed, including all four physical surface lesions; the received package also passed. Product Integrity exposed stale census and the historical OneShell presentation README link label as an invalid positive baseline; restore the label without changing the oracle, regenerate census natively, replay full suite and physical falsifier.",
     "next_action": "Execute authentic native prepare, inventory, census, exact-head voting CI and independent client witness.",
     "rollback": "Reverse reviewed source successor on a fresh pin; no live restart or replay; preserve CANARY, consent and state.",
     "falsifiers": [
@@ -3573,6 +3573,12 @@
         "hypothesis": "Repository anatomy and distribution sizes measure the complete pinned candidate tree.",
         "counterexample": "New test paths leave the older 562-file snapshot inconsistent with the 568-file current path set.",
         "oracle": "test/repository-simplification-contract.test.mjs — Engineering measured anatomy covers the complete pinned tree and distribution boundaries",
+        "status": "REFUTED"
+      },
+      {
+        "hypothesis": "OneShell Project source oracle has a passing baseline and rejects forged evidence claims.",
+        "counterexample": "Changing the historical README navigation label breaks the positive oracle before the prompt forgery can be evaluated.",
+        "oracle": "test/e2e.test.mjs — ONESHELL Project contract; test/falsify.mjs — oneshell_prompt_forge",
         "status": "REFUTED"
       }
     ],

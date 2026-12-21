@@ -547,7 +547,7 @@
       }
     ],
     "bindings": {
-      "README.md": "ffa4bd39a2f9485bb25a9a66ce5aa09c16fdbf3b",
+      "README.md": "70d1e2132ff6af295f73066ca3c37a17860d1a7a",
       "AGENTS.md": "4ba2bba1a0a2ac9511c8c9e9d8f71d91a337a5b6",
       "docs/COGNITIVE_RESPONSIBILITIES.md": "764e385df16fa97a012168e1fdc97557b9aea2c9",
       "docs/MCP_FIRST_DEVELOPER.md": "441c9994c0c80351f83fb099771450e7d6bb9226",
@@ -594,7 +594,7 @@
     },
     "compression": {
       "original_readme_blob": "c50ff0d796eb242fd23ecd67bdaa82fdfa5aec77",
-      "candidate_readme_blob": "ffa4bd39a2f9485bb25a9a66ce5aa09c16fdbf3b",
+      "candidate_readme_blob": "70d1e2132ff6af295f73066ca3c37a17860d1a7a",
       "max_words_exclusive": 1500,
       "baseline_unique_link_destinations": 38,
       "policy": "SCOPED_EDITORIAL_TARGET_NOT_GLOBAL_SEMANTIC_MINIMUM"
