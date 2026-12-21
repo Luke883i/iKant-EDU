@@ -3,8 +3,9 @@
  * Real authorization must be witnessed by the operator outside this package.
  */
 import {createHash, createPublicKey, verify as verifySignature} from 'node:crypto';
-import {mkdirSync, lstatSync, openSync, writeSync, fsyncSync, closeSync, constants, readFileSync} from 'node:fs';
+import {mkdirSync, lstatSync, openSync, writeSync, fsyncSync, closeSync, constants, readFileSync, readSync, fstatSync, realpathSync} from 'node:fs';
 import {join, resolve} from 'node:path';
+import {withFocusRevocationWatermark as withRotationLedger} from './store.mjs';
 
 const IDENT=/^[A-Za-z0-9][A-Za-z0-9_.:-]{0,95}$/;
 const HEX=/^[0-9a-f]{64}$/;
@@ -97,52 +98,131 @@ export function createNonceReservation({directory}){
   }});
 }
 
-/** Fail-closed deployment witness: revocations are a signed snapshot from a
- * separately pinned operator key, never data supplied by a user request.
- * No network fetch, cache or fallback to an absent deny list is permitted.
- */
-export function readOperatorTrustWitnesses(){
- const path=process.env.IKANT_FOCUS_REVOCATION_FILE,folder=process.env.IKANT_FOCUS_NONCE_DIR;
- if(deploymentMode()!=='CANARY'||!path||!path.startsWith('/')||!folder||!folder.startsWith('/'))return null;
- const key=pemEnv('IKANT_FOCUS_REVOCATION_PUBLIC_KEY_B64');
- const pin=process.env.IKANT_FOCUS_REVOCATION_SHA256;
+// Operator-only rotation. No key generation, signing, network or tool endpoint.
+// A separately signed delivery binds the context and the exact revocation bytes
+// to the pre-turn state and request. The original three signatures are still
+// verified by inspectFocusAuthorization; this delivery is not a grant.
+const DELIVERIES=new WeakMap();
+const deliveryFields=['schema','issuer','source_head','address','context_sha256','revocation_sha256','issued_at','expires_at'];
+const revocationFields=['schema','issuer','version','authoritative_through','revoked_nonces'];
+const rotationConfigured=()=>['IKANT_FOCUS_ROTATION_DIR','IKANT_FOCUS_ROTATION_GENESIS_SHA256'].some(k=>Object.hasOwn(process.env,k));
+const legacyContextConfigured=()=>['IKANT_FOCUS_CONTEXT_FILE','IKANT_FOCUS_CONTEXT_SHA256','IKANT_FOCUS_REVOCATION_FILE','IKANT_FOCUS_REVOCATION_SHA256'].some(k=>Object.hasOwn(process.env,k));
+function privateDirectory(path){
+ if(typeof path!=='string'||!path.startsWith('/')||path.length>400||realpathSync(path)!==resolve(path))throw Error('FOCUS_PRIVATE_DIRECTORY');
+ const st=lstatSync(path);if(!st.isDirectory()||st.isSymbolicLink()||(st.mode&0o077)!==0||typeof process.getuid!=='function'||st.uid!==process.getuid())throw Error('FOCUS_PRIVATE_DIRECTORY');
+ return resolve(path);
+}
+function privateBytes(path,max){
+ const fd=openSync(path,constants.O_RDONLY|constants.O_NOFOLLOW|constants.O_NONBLOCK);
+ try{
+  const st=fstatSync(fd);if(!st.isFile()||st.nlink!==1||st.uid!==process.getuid()||(st.mode&0o077)!==0||st.size>max)throw Error('FOCUS_PRIVATE_FILE');
+  const buf=Buffer.alloc(max+1);let n=0,r;
+  while(n<buf.length&&(r=readSync(fd,buf,n,buf.length-n,null))>0)n+=r;
+  if(n!==st.size||n>max)throw Error('FOCUS_FILE_DRIFT');
+  return buf.subarray(0,n);
+ }finally{closeSync(fd);}
+}
+function validContext(o){return exact(o,['claimId','principal','session','subject','audience','ticket','consent','release'])&&
+ [o.claimId,o.principal,o.session,o.subject].every(x=>typeof x==='string'&&IDENT.test(x))&&
+ typeof o.audience==='string'&&o.audience.length<=256&&['ticket','consent','release'].every(k=>exact(o[k],['payload','signature']));}
+export function focusContextAddress({principal,session,claimId,requestSha256,stateSha256,stateSeq}={}){
+ if(![principal,session,claimId].every(x=>typeof x==='string'&&IDENT.test(x))||![requestSha256,stateSha256].every(x=>typeof x==='string'&&HEX.test(x))||!Number.isSafeInteger(stateSeq)||stateSeq<0)return null;
+ return sha256(canonical({principal,session,claimId,requestSha256,stateSha256,stateSeq}));
+}
+function validRevocation(snapshot,key){return signatureOK(snapshot,revocationFields,null,key)&&snapshot.payload.schema==='ikant-focus-revocations/1'&&
+ snapshot.payload.issuer===process.env.IKANT_FOCUS_REVOCATION_ISSUER&&Number.isSafeInteger(snapshot.payload.version)&&snapshot.payload.version>=1&&
+ Array.isArray(snapshot.payload.revoked_nonces)&&snapshot.payload.revoked_nonces.length<=10000&&snapshot.payload.revoked_nonces.every(x=>typeof x==='string'&&HEX.test(x));}
+// Security metadata only, never cognitive state. A private operator directory
+// and shared nonce directory are required across all processes. The SQLite
+// transaction serializes high-water observations and the final nonce attempt.
+// A failed attempt can burn a nonce; never undo an existing reservation.
+function rotationMarkerAbsent(folder){
+ // Presence (including a dangling symlink or unreadable entry) forbids legacy.
+ for(const name of ['rotation.active','rotation.sqlite']){
+  try{lstatSync(join(folder,name));return false;}catch(e){if(e.code!=='ENOENT')return false;}
+ }
+ return true;
+}
+function rotatingWitness(focus,folder){
+ const delivery=DELIVERIES.get(focus);if(!delivery||legacyContextConfigured())return null;
+ const dir=privateDirectory(process.env.IKANT_FOCUS_ROTATION_DIR);if(dir!==delivery.dir)return null;
+ const nonceDir=privateDirectory(folder);if(dir===nonceDir)return null;
+ const key=pemEnv('IKANT_FOCUS_REVOCATION_PUBLIC_KEY_B64'),genesis=process.env.IKANT_FOCUS_ROTATION_GENESIS_SHA256;
+ if(!key||!HEX.test(genesis??''))return null;
+ const trust=sha256(canonical({issuer:process.env.IKANT_FOCUS_REVOCATION_ISSUER,key:process.env.IKANT_FOCUS_REVOCATION_PUBLIC_KEY_B64,dir,genesis}));
+ const reservation=createNonceReservation({directory:nonceDir});
+ const snapshotRead=()=>{
+  const bytes=privateBytes(join(dir,'revocations.json'),65536),digest=sha256(bytes),snapshot=JSON.parse(bytes.toString('utf8'));
+  if(!validRevocation(snapshot,key))throw Error('FOCUS_REVOCATION_INVALID');
+  const p=snapshot.payload,revoked=new Set(p.revoked_nonces);
+  if(revoked.size!==p.revoked_nonces.length||!Number.isFinite(Date.parse(p.authoritative_through)))throw Error('FOCUS_REVOCATION_INVALID');
+  return {p,digest,revoked};
+ };
+ // A malformed or unpinned first publication must not poison an unused ledger.
+ const first=snapshotRead();if(rotationMarkerAbsent(nonceDir)&&first.digest!==genesis)return null;
+ const observe=(db)=>{
+  const {p,digest,revoked}=snapshotRead();
+  const prior=db.read();
+  if(!prior&&digest!==genesis)throw Error('FOCUS_ROTATION_GENESIS_MISMATCH');
+  if(prior&&(prior.trust!==trust||p.version<prior.version||(p.version===prior.version&&digest!==prior.digest)||JSON.parse(prior.revoked).some(n=>!revoked.has(n))))throw Error('FOCUS_REVOCATION_ROLLBACK');
+  if(!prior||p.version>prior.version)db.write(trust,p.version,digest,JSON.stringify([...revoked]));
+  return {digest,revoked,through:p.authoritative_through};
+ };
+ // Record even a newer snapshot that no longer matches this delivery, then deny.
+ const observed=withRotationLedger(nonceDir,observe);
+ const permits=(w,issuer,nonce)=>{
+  const time=Date.parse(delivery.now)+performance.now()-delivery.started;
+  return w.digest===delivery.revocationSha&&Math.min(Date.parse(w.through),delivery.deadline)>time&&!w.revoked.has(sha256(canonical({issuer,nonce})));
+ };
+ if(observed.digest!==delivery.revocationSha)return null;
+ return Object.freeze({revocations:Object.freeze({authoritativeThrough:observed.through,check({issuer,nonce}){
+  try{return !withRotationLedger(nonceDir,db=>permits(observe(db),issuer,nonce));}catch{return true;}
+ }}),reservation:Object.freeze({reserve(issuer,nonce){
+  try{return withRotationLedger(nonceDir,db=>permits(observe(db),issuer,nonce)?reservation.reserve(issuer,nonce):'REVOKED_OR_UNKNOWN');}catch{return 'REVOCATION_OR_RESERVATION_FAILURE';}
+ }})});
+}
+/** Fail-closed deployment witness. Legacy pin is unchanged; rotation is
+ * explicitly configured, with a signed delivery pin and durable watermark. */
+export function readOperatorTrustWitnesses(focus=null){
+ const folder=process.env.IKANT_FOCUS_NONCE_DIR;
+ if(deploymentMode()!=='CANARY'||!folder||!folder.startsWith('/'))return null;
+ if(rotationConfigured()){try{return rotatingWitness(focus,folder);}catch{return null;}}
+ const path=process.env.IKANT_FOCUS_REVOCATION_FILE;
+ if(!path||!path.startsWith('/'))return null;
+ // Do not fall back to a legacy snapshot after a rotating epoch in this ledger.
+ if(!rotationMarkerAbsent(folder))return null;
+ const key=pemEnv('IKANT_FOCUS_REVOCATION_PUBLIC_KEY_B64'),pin=process.env.IKANT_FOCUS_REVOCATION_SHA256;
  if(!key||!pin||!HEX.test(pin))return null;
  let snapshot;
  try{const st=lstatSync(path);if(!st.isFile()||st.isSymbolicLink()||st.size>65536)return null;
-   const bytes=readFileSync(path);if(sha256(bytes)!==pin)return null;
-   snapshot=JSON.parse(bytes.toString('utf8'));}
+  const bytes=readFileSync(path);if(sha256(bytes)!==pin)return null;snapshot=JSON.parse(bytes.toString('utf8'));}
  catch{return null;}
- const fields=['schema','issuer','version','authoritative_through','revoked_nonces'];
- if(!signatureOK(snapshot,fields,null,key)||snapshot.payload.schema!=='ikant-focus-revocations/1'||
-    snapshot.payload.issuer!==process.env.IKANT_FOCUS_REVOCATION_ISSUER||
-    !Number.isSafeInteger(snapshot.payload.version)||snapshot.payload.version<1||
-    !Array.isArray(snapshot.payload.revoked_nonces)||snapshot.payload.revoked_nonces.length>10000||
-    snapshot.payload.revoked_nonces.some(x=>typeof x!=='string'||!HEX.test(x)))return null;
+ if(!validRevocation(snapshot,key))return null;
  const revoked=new Set(snapshot.payload.revoked_nonces);
- const revocations=Object.freeze({authoritativeThrough:snapshot.payload.authoritative_through,
-   check({issuer,nonce}){return revoked.has(sha256(canonical({issuer,nonce})));}});
- try{return Object.freeze({revocations,reservation:createNonceReservation({directory:folder})});}
- catch{return null;}
+ const revocations=Object.freeze({authoritativeThrough:snapshot.payload.authoritative_through,check({issuer,nonce}){return !rotationMarkerAbsent(folder)||revoked.has(sha256(canonical({issuer,nonce})));}});
+ try{const r=createNonceReservation({directory:folder});return Object.freeze({revocations,reservation:Object.freeze({reserve(issuer,nonce){if(!rotationMarkerAbsent(folder))return 'ROTATION_EPOCH_ACTIVE';const result=r.reserve(issuer,nonce);return rotationMarkerAbsent(folder)?result:'ROTATION_EPOCH_ACTIVE';}})});}catch{return null;}
 }
-
-/** Load operator-configured focus witnesses. The client request cannot choose a
- * path, token, or key. An exact hash pins the bytes read at this step. This is
- * not a provider of consent: three independent signed artifacts are verified
- * later by inspectFocusAuthorization and a separate revocation source.
- */
-export function readOperatorFocusContext(){
+/** Operator context only, never a request-selected path or authority. */
+export function readOperatorFocusContext(binding=null){
  if(deploymentMode()!=='CANARY')return null;
+ if(rotationConfigured()){
+  try{
+   if(legacyContextConfigured()||!binding)return null;
+   const address=focusContextAddress(binding),dir=privateDirectory(process.env.IKANT_FOCUS_ROTATION_DIR);if(!address)return null;
+   const bytes=privateBytes(join(dir,address+'.json'),65536),o=JSON.parse(bytes.toString('utf8'));
+   if(!exact(o,['delivery','context'])||!validContext(o.context)||!signatureOK(o.delivery,deliveryFields,null,pemEnv('IKANT_FOCUS_ISSUER_PUBLIC_KEY_B64')))return null;
+   const d=o.delivery.payload,c=o.context;
+   if(d.schema!=='ikant-focus-delivery/1'||d.issuer!==process.env.IKANT_FOCUS_TRUSTED_ISSUER||!(/^[a-f0-9]{40}$/.test(d.source_head))||d.source_head!==process.env.IKANT_RUNNING_SOURCE_HEAD||d.address!==address||d.context_sha256!==sha256(canonical(c))||!HEX.test(d.revocation_sha256)||!periodOK(d,binding.now)||c.principal!==binding.principal||c.session!==binding.session||c.claimId!==binding.claimId)return null;
+   const deadline=Math.min(...[d,c.ticket.payload,c.consent.payload,c.release.payload].map(p=>Date.parse(p?.expires_at)));
+   if(!Number.isFinite(deadline))return null;
+   DELIVERIES.set(c,Object.freeze({dir,revocationSha:d.revocation_sha256,now:binding.now,started:performance.now(),deadline}));return c;
+  }catch{return null;}
+ }
  const path=process.env.IKANT_FOCUS_CONTEXT_FILE,pin=process.env.IKANT_FOCUS_CONTEXT_SHA256;
  if(!path||!path.startsWith('/')||!HEX.test(pin??''))return null;
- try {
+ try{
   const st=lstatSync(path);if(!st.isFile()||st.isSymbolicLink()||st.size>32768)return null;
   const bytes=readFileSync(path);if(sha256(bytes)!==pin)return null;
-  const o=JSON.parse(bytes.toString('utf8'));
-  if(!exact(o,['claimId','principal','session','subject','audience','ticket','consent','release'])||
-     ![o.claimId,o.principal,o.session,o.subject].every(x=>typeof x==='string'&&IDENT.test(x))||
-     typeof o.audience!=='string'||o.audience.length>256||
-     !exact(o.ticket,['payload','signature'])||!exact(o.consent,['payload','signature'])||
-     !exact(o.release,['payload','signature']))return null;
-  return o;
+  const o=JSON.parse(bytes.toString('utf8'));return validContext(o)?o:null;
  }catch{return null;}
 }

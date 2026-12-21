@@ -10,7 +10,7 @@ import {createHash,createHmac,randomBytes} from 'node:crypto';
 import {createInterface} from 'node:readline';
 import {fileURLToPath} from 'node:url';
 import {isAbsolute} from 'node:path';
-import {isLocalSourceReceipt,verifyLocalSource} from './session-bootstrap.mjs';
+import {prepareCheckoutFocusSource,isLocalSourceReceipt,verifyLocalSource} from './session-bootstrap.mjs';
 import {StateVault} from './store.mjs';
 import {cognitiveTurn,MAX_IKANT_RESPONSE_UTF16,verifyLocalTurnReceipt,commonTextFingerprint,addEvidence,retractSourceFamily,sourceFamilySummary,precommitClaimForecast,reconcileClaimOutcome,deriveCognitiveDelta,applyCognitiveDelta,revertCognitiveDelta,forgetMemory,addSchedule,dueTasks,perceiveMedia,proposeLongHorizon,reviseLongHorizon,mcpIsSharedTextTurn,goldReality,engineeringSelfModel,engineeringForecast,engineeringReconcile} from './core.mjs';
 import {openAIProviderFromEnvironment,buildResponseRequest,isOpenAIResponsesPort} from './openai-responses.mjs';
@@ -706,5 +706,7 @@ export async function runHostLanguageLines(input=process.stdin,output=process.st
  }
 }
 
-if(process.argv[1]&&fileURLToPath(import.meta.url)===fileURLToPath(new URL('file://'+process.argv[1])))
+if(process.argv[1]&&fileURLToPath(import.meta.url)===fileURLToPath(new URL('file://'+process.argv[1]))){
+ prepareCheckoutFocusSource({diagnostic:process.stderr});
  runLocalSessionLines(process.stdin,process.stdout,{readerHtml:process.env.IKANT_SESSION_READER_HTML==='1'}).catch(()=>{process.exitCode=1;});
+}

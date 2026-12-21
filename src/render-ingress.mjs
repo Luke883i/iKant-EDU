@@ -9,6 +9,7 @@ import {createPinnedEdDsaVerifier} from './m2-identity.mjs';
 import {createWorkosVerifier} from './m2-workos-identity.mjs';
 import {runM2Loopback} from './m2-loopback.mjs';
 import {fileURLToPath} from 'node:url';
+import {prepareCheckoutFocusSource} from './session-bootstrap.mjs';
 
 const SHA=/^[a-f0-9]{40}$/;
 const HOST=/^[a-z0-9](?:[a-z0-9.-]{0,251}[a-z0-9])?$/;
@@ -171,6 +172,7 @@ export async function startRenderIngress({env=process.env,workosFetcher=fetch}={
 }
 
 async function main(){
+ prepareCheckoutFocusSource({expectedHead:process.env.IKANT_RENDER_EXPECTED_HEAD??null,diagnostic:process.stderr});
  const runtime=await startRenderIngress();
  process.stdout.write(JSON.stringify({schema:'ikant-render-deployment-entrypoint/1',
   mode:runtime.mode,port:runtime.server.address().port,

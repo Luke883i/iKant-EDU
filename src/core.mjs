@@ -2462,12 +2462,14 @@ export async function cognitiveTurn({text,state=null,principal='local',session='
   const shadowCandidates=(focusMode==='SHADOW'||focusMode==='CANARY')&&decisionFocus===null?
     Object.values(next.claims).filter(c=>typeof c.statement==='string'&&c.statement.length>0&&
       (focusMode==='CANARY'?msg.includes(c.statement)&&claimRelevance(msg,c.statement)!=='NONE':claimRelevance(msg,c.statement)!=='NONE')).slice(0,2):[];
-  const operatorFocus=focusMode==='CANARY'?readOperatorFocusContext():null;
-  const scopedFocus=focusMode==='CANARY'?(shadowCandidates.length===1&&operatorFocus?.claimId===shadowCandidates[0].id?operatorFocus:null):
+  const focusCandidate=focusMode==='CANARY'&&shadowCandidates.length===1?shadowCandidates[0]:null;
+  const preTurnLens=focusCandidate?deriveSelfLens(base,{principal,session,now,focusClaimId:focusCandidate.id,query:msg}):null;
+  const operatorFocus=focusCandidate?readOperatorFocusContext({principal,session,claimId:focusCandidate.id,
+    requestSha256:sha(msg),stateSha256:preTurnLens.state_sha256,stateSeq:preTurnLens.seq,now}):null;
+  const scopedFocus=focusMode==='CANARY'?(focusCandidate&&operatorFocus?.claimId===focusCandidate.id?operatorFocus:null):
     (decisionFocus??(shadowCandidates.length===1?{claimId:shadowCandidates[0].id}:null));
-  const trusted=focusMode==='CANARY'?readOperatorTrustWitnesses():null;
-  const authoritativePreTurn=focusMode==='CANARY'&&scopedFocus?
-    deriveSelfLens(base,{principal,session,now,focusClaimId:scopedFocus.claimId,query:msg}):null;
+  const trusted=focusMode==='CANARY'&&scopedFocus?readOperatorTrustWitnesses(scopedFocus):null;
+  const authoritativePreTurn=scopedFocus&&focusMode==='CANARY'?preTurnLens:null;
   // Default ON (read-only): evaluate self-state every turn even when no claim is
   // selected. Explicit OFF is the reversible, baseline-only rollback switch.
   const centralSelfLens=focusMode==='OFF'?null:deriveSelfLens(next,{principal,session,now,
@@ -2515,7 +2517,7 @@ export async function cognitiveTurn({text,state=null,principal='local',session='
     socialRoles:plan.integration.faculties.social.stakeholders.map(x=>x.role),needs:plan.integration.needs,recheck:regulationPre.correction.error_recheck_requested,psyche,priorBoundary:prevPsyche.boundary_pressure,priorArousal:prevPsyche.arousal,mode:plan.mode,scope:intent.subject_scope}):null;
   const {fallback,directBoundaryAnswer,coordinatedLocalAnswer}=deriveBoundedFallback({
     msg,intent,plan,psyche,attention,perception,reflection,regulationPre,next,expressive,
-    practicalEligible:cognitionMode==='COMPLETE'&&focusMode!=='CANARY'&&
+    practicalEligible:cognitionMode==='COMPLETE'&&(focusMode!=='CANARY'||control===baselineControl)&&
       feedback===null&&remember===false&&!ablateReticulum&&!ablateCognitiveDelta&&!Object.values(ablateFaculties).some(v=>v===true)
   });
   const acquiredAnswer=dialogueLearned?(intent.language==='it'?

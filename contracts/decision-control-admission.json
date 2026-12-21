@@ -133,7 +133,22 @@
     "observe_only_no_new_state_fields": true,
     "selection_requires_full_turn_compatibility": true,
     "default_projection": "READ_ONLY_SELF_LENS_EVERY_TURN",
-    "default_decision_effect": "NO_OVERRIDE"
+    "default_decision_effect": "NO_OVERRIDE",
+    "rotating_context": {
+      "status": "LOCAL_CANDIDATE_NO_RELEASE_AUTHORITY",
+      "operator_only": true,
+      "delivery_schema": "ikant-focus-delivery/1",
+      "binding": "SIGNED_CONTEXT_AND_CURRENT_REVOCATION_BYTES_EXACT_PRETURN_SCOPE",
+      "genesis": "INDEPENDENT_PIN_REQUIRED",
+      "revocation_watermark": "DURABLE_MONOTONIC_CUMULATIVE_FAIL_CLOSED",
+      "reservation": "RECHECK_SNAPSHOT_AND_EXPIRY_BEFORE_EXISTING_NONCE_RESERVATION",
+      "legacy_downgrade": "DENIED_AFTER_ROTATION_EPOCH_MARKER",
+      "cognitive_writer_added": false,
+      "public_tool_added": false,
+      "native_oracle": "test/rci-canary-rotation.test.mjs",
+      "remote_text_only_claim_acquisition": "UNAVAILABLE_WITHOUT_SEPARATE_AUTHORIZED_EVIDENCE_ROUTE",
+      "external": "BLOCKED_EXTERNAL"
+    }
   },
   "acceptance": {
     "logical_gate": "SOURCE AND TARGET_RUNTIME AND EXTERNAL",

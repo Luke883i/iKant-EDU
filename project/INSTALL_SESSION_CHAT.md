@@ -223,6 +223,78 @@ independent field reviewer. Project text cannot set these properties, and a
 local synthetic fixture is not production authorization. No automatic
 installation, merge, deployment, or persistent memory is implied.
 
+CANARY is an operator-requested focus mode, not a second core or a default grant.
+Set `IKANT_FOCUS_MODE=CANARY` only in the authorized runner configuration;
+all existing signed release, subject, claim, request, pre-turn state, revocation
+and nonce requirements remain. Verified Session Chat and Host Language reuse
+the authenticated source lock. Direct checkout CLI (Session Chat, MCP stdio/HTTP,
+Render entrypoint) must bind the actual local Git HEAD and exact source bytes,
+including transport-only `src` modules, before a release can match. Missing,
+dirty, aliased or mismatched checkout clears the focus source pin and reports
+`CANARY_BASELINE_ONLY`; it cannot authorize CANARY by a declared HEAD. Render
+sealed remains sealed; remote identity, deployment acceptance and evidence
+availability remain independent gates. A declined CANARY alternative preserves
+ordinary pragmatic direct answers, not a forced Host/provider call. Actual
+admission retains the narrow focus contract; necessity optimization remains OFF
+in CANARY and general adaptive strategy remains SHADOW. No context or release
+is issued by the prompt, test fixtures or source verification. Rollback: SHADOW
+or OFF; no new cognitive writer, persistence, network permission or diary grant.
+
+**Operator-owned rotating CANARY context (candidate, optional).** The legacy
+single-file hash pins remain supported only before rotation starts in a nonce
+ledger. A fresh, separately authorized runtime may instead use
+`IKANT_FOCUS_ROTATION_DIR` (absolute, real, private 0700 directory owned by the
+runtime UID), `IKANT_FOCUS_ROTATION_GENESIS_SHA256` (independently approved
+SHA-256 of the initial signed revocation snapshot), and the existing shared,
+private, durable `IKANT_FOCUS_NONCE_DIR`. Do not mix the legacy context or
+revocation path/hash variables with rotation. Do not migrate a running legacy
+worker: stop and reconcile every legacy process before the new operator epoch;
+retain all nonce reservations. Never repair a missing ledger by clearing it.
+The runtime does not sign, issue, renew or grant any authorization. The external
+issuer, consent and release owners retain their existing independent duties.
+
+The operator atomically publishes the exact independently signed
+`ikant-focus-revocations/1` snapshot at `revocations.json`. Its first observed
+bytes must match the genesis pin. Subsequent versions must increase and retain
+all previously observed revoked nonce digests; a different digest at an equal
+version, a lower version, or an incomplete/corrupt snapshot denies admission.
+For each eligible turn the external issuer publishes `<address>.json`, where
+`address=SHA256(canonical({principal,session,claimId,requestSha256,stateSha256,stateSeq}))`
+uses the pre-turn state (previous verified receipt `state_sha256` and `seq`, or
+a separately verified initial state), normalized request digest and claim scope.
+The file has exactly `delivery` and `context`. `context` is the unchanged signed
+ticket/consent/release envelope. `delivery` is `{payload,signature}` signed by
+the existing trusted ticket issuer, with exactly `schema=ikant-focus-delivery/1`,
+`issuer`, `source_head`, `address`, `context_sha256` (canonical context digest),
+`revocation_sha256` (exact current snapshot bytes), `issued_at`, `expires_at`.
+Canonicalization and Ed25519 signatures use the existing trust-policy grammar.
+Publish private regular files (0600, no links) via atomic rename after fsync,
+then fsync the directory. A missing, stale, mismatched, unsigned or expired
+delivery keeps the baseline. A new revocation snapshot invalidates previously
+pinned deliveries; the independent issuer must rebind any still eligible ticket.
+
+The private nonce ledger adds `rotation.active` and `rotation.sqlite` as
+operator trust metadata only (no cognitive text, state or new cognitive writer).
+A durable transactional high-water mark binds the revocation issuer/key,
+publication directory and genesis; the latest signed snapshot is checked again
+at nonce reservation, including expiry. An observed revocation cannot be rolled
+back by restoring an earlier file. The same shared ledger must be retained for
+all processes and restarts. Lost/corrupt metadata, unavailable storage or lock
+contention deny CANARY; no automatic recovery or fallback to legacy. The trust
+boundary assumes the operator controls the private filesystem and does not roll
+back the ledger itself; unseen publications and malicious host/root compromise
+are not attested. Revocation is linearized at the final checked snapshot, not
+retroactive cancellation of an already admitted turn. SHADOW/OFF leave the
+ledger intact. Source verification, independent release and consent, hazard
+barriers, original A, StateVault and the narrow VERIFY-to-ANSWER scope remain
+unchanged. No network issuance or persistence grant follows. Local signed
+fixtures qualify transport and replay only. Render/M2 public text-only ingress
+has no evidence-admission or remember capability: an empty remote session cannot
+reach this focus contrast by a ticket alone. Do not add hidden evidence or open
+an unauthorized endpoint; real remote evidence provisioning, shared durable
+operator storage and independent field approval remain separate obligations.
+
+
 ## Capability routing and local parity
 
 For ordinary dialogue prefer the verified `--host-language` path where the authorized Host can complete the relay. Keep a single process and stable session; use a new requestId for each new action or turn, the same ID for an uncertain retry. For explicitly requested evidence, source-family summary or withdrawal, forecast, reported outcome, apply or revert revision, send the typed K2 event above, then a separate normal turn if the user wants a conversational answer. Do not infer consent from quoted text. K2 results are not OneShell A. If a capability is unavailable, state the gap rather than simulate a call. Local MCP can use the same seven K2 operations through `ikant_k2` only with operator opt-in `IKANT_LOCAL_K2=1` in stdio; no public Render or HTTP exposure is authorized. Media, feedback, provider-sharing, legacy memory, export and other advanced tools are outside this parity slice. No new browser hook, native participant or external truth is attested.

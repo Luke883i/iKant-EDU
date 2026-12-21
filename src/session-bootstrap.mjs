@@ -5,7 +5,7 @@
  */
 import {createHash} from 'node:crypto';
 import {execFileSync} from 'node:child_process';
-import {readFileSync,lstatSync,realpathSync,existsSync,accessSync,constants,mkdtempSync,rmSync,writeFileSync} from 'node:fs';
+import {readFileSync,lstatSync,realpathSync,readdirSync,existsSync,accessSync,constants,mkdtempSync,rmSync,writeFileSync} from 'node:fs';
 import {dirname,resolve,join,isAbsolute} from 'node:path';
 import {tmpdir} from 'node:os';
 import {fileURLToPath} from 'node:url';
@@ -30,7 +30,7 @@ export const isLocalSourceReceipt=value=>value!==null&&typeof value==='object'&&
 const root=resolve(fileURLToPath(new URL('..',import.meta.url)));
 const sha256=b=>createHash('sha256').update(b).digest('hex');
 const blobSha=b=>createHash('sha1').update('blob '+b.length+'\0').update(b).digest('hex');
-const git=(cwd,...args)=>execFileSync('git',args,{cwd,timeout:5000,encoding:'utf8',stdio:['ignore','pipe','pipe']}).trim();
+const git=(cwd,...args)=>execFileSync('git',['--no-replace-objects',...args],{cwd,timeout:5000,encoding:'utf8',stdio:['ignore','pipe','pipe']}).trim();
 const fail=code=>{throw new Error(code);};
 const fileBytes=(dir,path)=>{
  const full=resolve(dir,path),base=realpathSync(dir);
@@ -136,6 +136,52 @@ export function verifyLocalSource({directory=root,expectedHead,sourceLock=null}=
  LOCAL_RECEIPTS.add(receipt);
  return receipt;
 }
+// Only deployment entrypoints use this checkout binding. Direct library callers
+// remain an operator-owned laboratory interface, not a deployment witness.
+// A missing/dirty checkout cannot promote a caller-declared HEAD into a release.
+// Session handoff continues to use the independently authenticated source lock.
+export function prepareCheckoutFocusSource({directory=root,env=process.env,expectedHead=null,diagnostic=null}={}){
+ if(env.IKANT_FOCUS_MODE!=='CANARY')return Object.freeze({status:'NOT_REQUESTED'});
+ const declared=env.IKANT_RUNNING_SOURCE_HEAD;
+ delete env.IKANT_RUNNING_SOURCE_HEAD;
+ try{
+  const dir=resolve(directory),head=git(dir,'rev-parse','HEAD');
+  if((declared&&declared!==head)||(expectedHead!==null&&expectedHead!==head))fail('RUNNING_SOURCE_HEAD_MISMATCH');
+  const source=verifyLocalSource({directory:dir,expectedHead:head});
+  // The handoff SOURCE_FILES inventory does not include MCP/Render-only code.
+  // Bind the entire tracked src tree at these checkout entrypoints, including
+  // the actual transport, identity verifier and all their local dependencies.
+  const rows=git(dir,'ls-tree','-r',head,'--','src').split('\n');
+  if(!rows.length||rows.length>128)fail('FOCUS_INGRESS_SOURCE_INVENTORY');
+  const seen=new Set();
+  for(const row of rows){
+   const m=/^(100644|100755) blob ([a-f0-9]{40})\t(src\/[A-Za-z0-9_./-]+)$/.exec(row);
+   if(!m||seen.has(m[3])||blobSha(fileBytes(dir,m[3]))!==m[2])fail('FOCUS_INGRESS_SOURCE_DRIFT');
+   seen.add(m[3]);
+  }
+  if(!['src/core.mjs','src/session-bootstrap.mjs','src/session-chat.mjs','src/server.mjs','src/m2-loopback.mjs','src/render-ingress.mjs'].every(path=>seen.has(path)))fail('FOCUS_INGRESS_SOURCE_INVENTORY');
+  // Ignored/untracked modules and directory aliases are not part of this source.
+  const actual=new Set();let traversed=0;
+  const scan=(path,depth)=>{
+   if(depth>8||++traversed>256||!lstatSync(join(dir,path)).isDirectory()||realpathSync(join(dir,path))!==join(dir,path))fail('FOCUS_INGRESS_SOURCE_INVENTORY');
+   for(const entry of readdirSync(join(dir,path),{withFileTypes:true})){
+    const child=path+'/'+entry.name;
+    if(entry.isDirectory())scan(child,depth+1);
+    else if(entry.isFile()&&seen.has(child))actual.add(child);
+    else fail('FOCUS_INGRESS_SOURCE_INVENTORY');
+   }
+  };
+  scan('src',0);
+  if(actual.size!==seen.size)fail('FOCUS_INGRESS_SOURCE_INVENTORY');
+  env.IKANT_RUNNING_SOURCE_HEAD=head;
+  return Object.freeze({status:'SOURCE_VERIFIED_SCOPED',head,tree:source.observed_git_tree,files:seen.size});
+ }catch(error){
+  const reason=/^(SOURCE_|FOCUS_INGRESS_SOURCE_|RUNNING_SOURCE_HEAD_)[A-Z_]+$/.test(error?.message??'')?error.message:'FOCUS_INGRESS_SOURCE_NOT_VERIFIED';
+  if(diagnostic)diagnostic.write('CANARY_BASELINE_ONLY: '+reason+'\n');
+  return Object.freeze({status:'BASELINE_ONLY',reason});
+ }
+}
+
 // Local qualified ingress only. Explicit switches (including invalid values)
 // retain their existing fail-closed meaning; never configure grants or effects.
 export function configureQualifiedCognition(env=process.env){

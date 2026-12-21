@@ -6286,6 +6286,193 @@
           }
         }
       ]
+    },
+    {
+      "schema": "ikant-source-successor/1",
+      "source_base_sha": "d6e2ce587d3599123dbb6697b17112e9c10aa4fd",
+      "source_base_tree": "086e61e360baa36e960759910c63308c547b2391",
+      "authority": 0,
+      "external_release": "BLOCKED_EXTERNAL",
+      "files": [
+        {
+          "path": "contracts/decision-control-admission.json",
+          "before": {
+            "mode": "100644",
+            "sha": "1cb02d7101307905909eab804384193e5d6eb9a7"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "0647a3b90dd795248170331315cc38bcb77ae620"
+          }
+        },
+        {
+          "path": "contracts/documentation-reader-dod.json",
+          "before": {
+            "mode": "100644",
+            "sha": "796d24f2a1fd92a0101da24b48b219fbe8d173ff"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "c1a3e6fb59b883f08dee6012291f01e5dd30a5a5"
+          }
+        },
+        {
+          "path": "contracts/knowledge-triangle.json",
+          "before": {
+            "mode": "100644",
+            "sha": "ce26f61877da743c9590d56796640b0840b956aa"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "2cad5a6cd7d006d829095a6b3cc2944d837da27e"
+          }
+        },
+        {
+          "path": "project/INSTALL_SESSION_CHAT.md",
+          "before": {
+            "mode": "100644",
+            "sha": "45598589b48df41344b45e8503fbb6dd57883fe2"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "3f8777c72246112d7d45979dfc75e42cf6897360"
+          }
+        },
+        {
+          "path": "project/PROMPT.md",
+          "before": {
+            "mode": "100644",
+            "sha": "e697deff95dd2525a4bdf58105d8713f34998659"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "621a3a43d627cd4eb782c9693190d47917c07429"
+          }
+        },
+        {
+          "path": "src/cognitive-backlog.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "02f6da5499e74c2013edd408da9927a2034b8c44"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "9602572958938154ea7268f9c5c04f0b0b41b643"
+          }
+        },
+        {
+          "path": "src/core.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "35f88de9ddfd00998a2ae12239215d92f9cf170c"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "22f4fbd74056b957922dcc754f1170fa9b1604b8"
+          }
+        },
+        {
+          "path": "src/focus-trust-policy.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "43269da921152842fec8ed8fe799314d75e98054"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "22b57c5ab0c75c55abde6057ea5964d058b1cbe5"
+          }
+        },
+        {
+          "path": "src/render-ingress.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "8ab60fa8011e741186d12cfe222e251a405c98bf"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "ba1fc45e11028f20e096645100ec36edc1389924"
+          }
+        },
+        {
+          "path": "src/server.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "df26d6665275dd1ee4c04ff03d0f0399c6aa83ae"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "96157bc6a1830d4df979edba46a23006c05b7754"
+          }
+        },
+        {
+          "path": "src/session-bootstrap.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "caf501ea92d6b5d231a2e341f2514f6998f8bab4"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "847ef338b1fc2978c7221c7ea78308141621a6b3"
+          }
+        },
+        {
+          "path": "src/session-chat.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "24975949bafdb3dd21ba547d73432afe952f2295"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "0ee7b244f4db409bb8f01d969fd0d01bf1340da9"
+          }
+        },
+        {
+          "path": "src/store.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "7cd4fb59ceb2ce75132bd6bf89370f2e165eb400"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "cc9200aca0d52d5d2da7313ea60705352ded7972"
+          }
+        },
+        {
+          "path": "test/rci-canary-composition.test.mjs",
+          "before": null,
+          "after": {
+            "mode": "100644",
+            "sha": "91e74329ba6782190f03e3cbcc010649669fb6cb"
+          }
+        },
+        {
+          "path": "test/rci-canary-fixture.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "333281efed2ece86e119ef2c7f1e8ddd52227d84"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "4e4103e2c272c451de842499b98995344f141c9b"
+          }
+        },
+        {
+          "path": "test/rci-canary-ingress-source.test.mjs",
+          "before": null,
+          "after": {
+            "mode": "100644",
+            "sha": "5a530be41960a912d807be3297beeb43ce68fe42"
+          }
+        },
+        {
+          "path": "test/rci-canary-rotation.test.mjs",
+          "before": null,
+          "after": {
+            "mode": "100644",
+            "sha": "728641fae01d68849c8a8c2f8c99fb81845d74b8"
+          }
+        }
+      ]
     }
   ]
 }

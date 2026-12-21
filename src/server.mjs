@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 import { StateVault } from './store.mjs';
 import {createSessionChatRuntime,readCapability,readStatus,authorizedBacklogExport,advancedArguments,advancedFingerprint} from './session-chat.mjs';
 import {openAIProviderFromEnvironment} from './openai-responses.mjs';
-import {verifyLocalSource,configureQualifiedCognition} from './session-bootstrap.mjs';
+import {verifyLocalSource,configureQualifiedCognition,prepareCheckoutFocusSource} from './session-bootstrap.mjs';
 import { runtimeOneShell } from './oneshell.mjs';
 import { ONTOLOGY, cognitiveTurn, addEvidence, forgetMemory, addSchedule, dueTasks, goldReality, atlasText, atlasInReference,perceiveMedia,proposeLongHorizon,reviseLongHorizon,verifyLocalTurnReceipt,engineeringSelfModel,engineeringForecast,engineeringReconcile,ENGINEERING_QUESTIONS, commonTextFingerprint,mcpIsSharedTextTurn,M1_ID } from './core.mjs';
 
@@ -288,14 +288,15 @@ async function main(){
     const s=readFileSync(repoAtlas,'utf8'),rendered=atlasInReference(s);
     if(mode==='atlas-check'){if(rendered!==s)throw new Error('ATLAS_DRIFT');process.stdout.write('ATLAS_VERIFIED\n');}
     else {writeFileSync(repoAtlas,rendered);process.stdout.write('ATLAS_UPDATED\n');}
-  }else if(mode==='stdio'||!mode){configureQualifiedCognition();await runStdio(createMcpRuntime({principal:process.env.IKANT_PRINCIPAL??'local',provider:injectedProviderFromEnvironment(),allowPersistentWrites:process.env.IKANT_ALLOW_PERSIST==='1',allowProviderMemory:process.env.IKANT_PROVIDER_MEMORY==='1',allowProviderMedia:process.env.IKANT_PROVIDER_MEDIA==='1',allowFeedback:process.env.IKANT_ALLOW_FEEDBACK==='1',allowExport:process.env.IKANT_ALLOW_EXPORT==='1',allowReflectiveRepair:process.env.IKANT_ALLOW_REFLECTIVE_REPAIR==='1',allowLocalK2:process.env.IKANT_LOCAL_K2==='1',allowLocalReconciliation:process.env.IKANT_LOCAL_RECONCILIATION==='1'}));}
+  }else if(mode==='stdio'||!mode){prepareCheckoutFocusSource({diagnostic:process.stderr});configureQualifiedCognition();await runStdio(createMcpRuntime({principal:process.env.IKANT_PRINCIPAL??'local',provider:injectedProviderFromEnvironment(),allowPersistentWrites:process.env.IKANT_ALLOW_PERSIST==='1',allowProviderMemory:process.env.IKANT_PROVIDER_MEMORY==='1',allowProviderMedia:process.env.IKANT_PROVIDER_MEDIA==='1',allowFeedback:process.env.IKANT_ALLOW_FEEDBACK==='1',allowExport:process.env.IKANT_ALLOW_EXPORT==='1',allowReflectiveRepair:process.env.IKANT_ALLOW_REFLECTIVE_REPAIR==='1',allowLocalK2:process.env.IKANT_LOCAL_K2==='1',allowLocalReconciliation:process.env.IKANT_LOCAL_RECONCILIATION==='1'}));}
   else if(mode==='http'){
-    configureQualifiedCognition();
+    prepareCheckoutFocusSource({diagnostic:process.stderr});configureQualifiedCognition();
     const token=process.env.IKANT_MCP_TOKEN;
     const identities=process.env.IKANT_HTTP_IDENTITIES_JSON?JSON.parse(process.env.IKANT_HTTP_IDENTITIES_JSON):null;
     const {server}=runHttp({port:Number(process.env.IKANT_PORT??3000),host:process.env.IKANT_HOST??'127.0.0.1',token:identities?undefined:token,identities,allowedOrigins:(process.env.IKANT_ALLOWED_ORIGINS??'').split(',').filter(Boolean),dbPath:process.env.IKANT_DB??null,provider:injectedProviderFromEnvironment(),allowPersistentWrites:process.env.IKANT_ALLOW_PERSIST==='1',allowProviderMemory:process.env.IKANT_PROVIDER_MEMORY==='1',allowProviderMedia:process.env.IKANT_PROVIDER_MEDIA==='1',allowFeedback:process.env.IKANT_ALLOW_FEEDBACK==='1',allowExport:process.env.IKANT_ALLOW_EXPORT==='1',allowReflectiveRepair:process.env.IKANT_ALLOW_REFLECTIVE_REPAIR==='1'});
     await new Promise(resolve=>server.once('listening',resolve));process.stderr.write(`iKant HTTP MCP ready on ${server.address().address}:${server.address().port} (local candidate)\n`);
   }else if(mode==='demo'){
+    prepareCheckoutFocusSource({diagnostic:process.stderr});
     const r=await cognitiveTurn({text:args.join(' ')||'Aiutami a valutare una scelta'});
     process.stdout.write(JSON.stringify(r.result,null,2)+'\n');
   }else if(['forget-cli','schedule-cli','delete-cli','export-cli'].includes(mode))await operatorCli(mode,args);
