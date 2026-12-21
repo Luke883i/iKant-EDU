@@ -3108,12 +3108,12 @@
       {
         "path": "contracts/documentation-reader-dod.json",
         "before": "100644 blob 5f7c1c3813e8da871847c532b0c7c28144f97271",
-        "after": "100644 blob 0b9311e8ead77cb6d34dd6498a655afac76f3132"
+        "after": "100644 blob 686b4425503630d3a979dc7568ba7110ee4cc623"
       },
       {
         "path": "contracts/repository-simplification-decisions.json",
         "before": "100644 blob e9bbf64e100e678102d92548f25e3fd96a3bcdc4",
-        "after": "100644 blob 20427bc4d3bf23d120c6d50a0582a409094d5aed"
+        "after": "100644 blob 6539600e8227ac1b55ff3a851d1631902d4ce114"
       },
       {
         "path": "project/INSTALL_SESSION_CHAT.md",
@@ -3128,7 +3128,7 @@
       {
         "path": "project/PROMPT.md",
         "before": "100644 blob ea3cbde6a158330ec697df936e868b178d44f708",
-        "after": "100644 blob d5e31649a3a790662cd68a7700ef16aad492a88c"
+        "after": "100644 blob fe636b485342fd40307f876ff54bd3959ca4114f"
       },
       {
         "path": "scripts/host-brand-plan.py",
@@ -3161,7 +3161,7 @@
     "decision": "REPLAN",
     "intent": "Make per-frame source-bound graphic preparation and prelaunch diary scope qualification operational while preserving original cognitive state, source identity and all oracles.",
     "before_assessment": "PR169 merged. User's ordinary field journey reported logo/avatar absent despite verified handoff and 36/36 local facts; private diary was blocked OPERATOR_PERMISSION_REQUIRED after carrier launch. Earlier diagnostic visibility and quality acceptance cannot establish adoption or grants.",
-    "after_assessment": "R4.5b exact nine source blobs transplanted. Laboratory cumulative 69 physical mutants rejected, restored baseline; fresh isolated replay confirms seven groups, 847 Python and 189 Node diary assertions, ten unchanged original plans, H0 pre-ZIP fixture, three isolated synthetic historical carrier launches and one blocked before launch; zero new turns or reports. Authentic native prepare/census and final voting CI pending; actual client and private scope remain open. Native handoff run 50755617489 failed inherited FIELD3 mutation oracle. Exact original-head diagnostic 50756783285 reproduced KeyError CORE.receipt.request_sha256. Strict semantic plan is now independently falsifiable; downstream binding remains mandatory in the public projection. Local eight physical semantic mutations rejected, four direct missing-fact negatives rejected, seven dedicated groups passed; no original plan change. New exact native qualification pending.",
+    "after_assessment": "R4.5b exact nine source blobs transplanted. Laboratory cumulative 69 physical mutants rejected, restored baseline; fresh isolated replay confirms seven groups, 847 Python and 189 Node diary assertions, ten unchanged original plans, H0 pre-ZIP fixture, three isolated synthetic historical carrier launches and one blocked before launch; zero new turns or reports. Authentic native prepare/census and final voting CI pending; actual client and private scope remain open. Native handoff run 50755617489 failed inherited FIELD3 mutation oracle. Exact original-head diagnostic 50756783285 reproduced KeyError CORE.receipt.request_sha256. Strict semantic plan is now independently falsifiable; downstream binding remains mandatory in the public projection. Local eight physical semantic mutations rejected, four direct missing-fact negatives rejected, seven dedicated groups passed; no original plan change. New exact native qualification pending. Native repair qualification run 50757084603 passed original FIELD3 package test, all physical lesions, brand/diary tests, roadmap and census. Both old Product Integrity runs 50755617479 and 50755684434 additionally failed the direct identity prompt oracle and physical pr1_host_prompt_claim baseline. Restored protected literal anchors from BASE while retaining explicit bridge and prelaunch calls, 7998 UTF-8 bytes. No oracle changed; native prompt and final successor validation pending.",
     "next_action": "Execute native preparation, inventory, packet verification and census on authentic checkout; full final-head voting CI; fresh installed prompt plus actual client and independent permission/delivery witnesses. No merge.",
     "rollback": "Revert the authorized source successor and regenerate its governance for a fresh source pin only; never restart or replay a live session.",
     "external": "BLOCKED_EXTERNAL",
@@ -3250,6 +3250,12 @@
         "counterexample": "Exact HEAD 673035c native diagnostic reported KeyError CORE.receipt.request_sha256 after removing the historical required-atom guard. Isolated strict stage exposes the lesion while the integrated original remains fail-closed.",
         "oracle": "test/oneshell-field3-test.py; native diagnostic 50756783285; local eight physical mutations and four typed negatives",
         "status": "REFUTED"
+      },
+      {
+        "hypothesis": "Semantically similar compression preserves the historical prompt mutation anchors",
+        "counterexample": "Both authentic Product Integrity runs failed the generic-checklist literal assertion and pr1_host_prompt_claim baseline; review found additional protected Host, H0 and R0 anchors removed. Base wording restored and exact byte limit preserved.",
+        "oracle": "test/e2e.test.mjs; test/v5-prompt-mutant-sensitivity.test.mjs; test/handoff-link-live-contract.test.mjs; test/oneshell-r0-project-source.test.mjs; original physical falsifier",
+        "status": "REFUTED"
       }
     ],
     "enterprise": {
@@ -3271,7 +3277,7 @@
             "project/PROMPT.md"
           ],
           "reason": "Host-only per-frame brand obligation and authoring recipe, prelaunch diary choice and scoped permission preparation; preserved Core, carrier, assets, ABI and voting oracles.",
-          "consumer_evidence": "Exact source preimages and postimages; clean 7-group replay, 847 Python and 189 Node diary assertions, parity of 10 original plans, 3 isolated synthetic carrier launches; full native checks and actual Host permissions pending. Native FIELD3 failure reproduced and layer-isolated correction locally verified; native successor pending.",
+          "consumer_evidence": "Exact source preimages and postimages; clean 7-group replay, 847 Python and 189 Node diary assertions, parity of 10 original plans, 3 isolated synthetic carrier launches; full native checks and actual Host permissions pending. Native FIELD3 failure reproduced and layer-isolated correction locally verified; native successor pending. Protected prompt anchors restored against BASE; full native successor validation pending.",
           "oracles": [
             "test/host-brand-surface.test.mjs",
             "test/oneshell-field3-test.py",
@@ -3289,7 +3295,7 @@
             "project/PROMPT.md"
           ],
           "reason": "Host-only per-frame brand obligation and authoring recipe, prelaunch diary choice and scoped permission preparation; preserved Core, carrier, assets, ABI and voting oracles.",
-          "consumer_evidence": "Exact source preimages and postimages; clean 7-group replay, 847 Python and 189 Node diary assertions, parity of 10 original plans, 3 isolated synthetic carrier launches; full native checks and actual Host permissions pending. Native FIELD3 failure reproduced and layer-isolated correction locally verified; native successor pending.",
+          "consumer_evidence": "Exact source preimages and postimages; clean 7-group replay, 847 Python and 189 Node diary assertions, parity of 10 original plans, 3 isolated synthetic carrier launches; full native checks and actual Host permissions pending. Native FIELD3 failure reproduced and layer-isolated correction locally verified; native successor pending. Protected prompt anchors restored against BASE; full native successor validation pending.",
           "oracles": [
             "test/host-brand-surface.test.mjs",
             "test/oneshell-field3-test.py",
@@ -3306,7 +3312,7 @@
             "project/PROMPT.md"
           ],
           "reason": "Host-only per-frame brand obligation and authoring recipe, prelaunch diary choice and scoped permission preparation; preserved Core, carrier, assets, ABI and voting oracles.",
-          "consumer_evidence": "Exact source preimages and postimages; clean 7-group replay, 847 Python and 189 Node diary assertions, parity of 10 original plans, 3 isolated synthetic carrier launches; full native checks and actual Host permissions pending. Native FIELD3 failure reproduced and layer-isolated correction locally verified; native successor pending.",
+          "consumer_evidence": "Exact source preimages and postimages; clean 7-group replay, 847 Python and 189 Node diary assertions, parity of 10 original plans, 3 isolated synthetic carrier launches; full native checks and actual Host permissions pending. Native FIELD3 failure reproduced and layer-isolated correction locally verified; native successor pending. Protected prompt anchors restored against BASE; full native successor validation pending.",
           "oracles": [
             "test/host-brand-surface.test.mjs",
             "test/oneshell-field3-test.py",
@@ -3323,7 +3329,7 @@
             "project/PROMPT.md"
           ],
           "reason": "Host-only per-frame brand obligation and authoring recipe, prelaunch diary choice and scoped permission preparation; preserved Core, carrier, assets, ABI and voting oracles.",
-          "consumer_evidence": "Exact source preimages and postimages; clean 7-group replay, 847 Python and 189 Node diary assertions, parity of 10 original plans, 3 isolated synthetic carrier launches; full native checks and actual Host permissions pending. Native FIELD3 failure reproduced and layer-isolated correction locally verified; native successor pending.",
+          "consumer_evidence": "Exact source preimages and postimages; clean 7-group replay, 847 Python and 189 Node diary assertions, parity of 10 original plans, 3 isolated synthetic carrier launches; full native checks and actual Host permissions pending. Native FIELD3 failure reproduced and layer-isolated correction locally verified; native successor pending. Protected prompt anchors restored against BASE; full native successor validation pending.",
           "oracles": [
             "test/host-brand-surface.test.mjs",
             "test/oneshell-field3-test.py",
@@ -3340,7 +3346,7 @@
             "project/PROMPT.md"
           ],
           "reason": "Host-only per-frame brand obligation and authoring recipe, prelaunch diary choice and scoped permission preparation; preserved Core, carrier, assets, ABI and voting oracles.",
-          "consumer_evidence": "Exact source preimages and postimages; clean 7-group replay, 847 Python and 189 Node diary assertions, parity of 10 original plans, 3 isolated synthetic carrier launches; full native checks and actual Host permissions pending. Native FIELD3 failure reproduced and layer-isolated correction locally verified; native successor pending.",
+          "consumer_evidence": "Exact source preimages and postimages; clean 7-group replay, 847 Python and 189 Node diary assertions, parity of 10 original plans, 3 isolated synthetic carrier launches; full native checks and actual Host permissions pending. Native FIELD3 failure reproduced and layer-isolated correction locally verified; native successor pending. Protected prompt anchors restored against BASE; full native successor validation pending.",
           "oracles": [
             "test/host-brand-surface.test.mjs",
             "test/oneshell-field3-test.py",
@@ -3357,7 +3363,7 @@
             "project/PROMPT.md"
           ],
           "reason": "Host-only per-frame brand obligation and authoring recipe, prelaunch diary choice and scoped permission preparation; preserved Core, carrier, assets, ABI and voting oracles.",
-          "consumer_evidence": "Exact source preimages and postimages; clean 7-group replay, 847 Python and 189 Node diary assertions, parity of 10 original plans, 3 isolated synthetic carrier launches; full native checks and actual Host permissions pending. Native FIELD3 failure reproduced and layer-isolated correction locally verified; native successor pending.",
+          "consumer_evidence": "Exact source preimages and postimages; clean 7-group replay, 847 Python and 189 Node diary assertions, parity of 10 original plans, 3 isolated synthetic carrier launches; full native checks and actual Host permissions pending. Native FIELD3 failure reproduced and layer-isolated correction locally verified; native successor pending. Protected prompt anchors restored against BASE; full native successor validation pending.",
           "oracles": [
             "test/host-brand-surface.test.mjs",
             "test/oneshell-field3-test.py",
