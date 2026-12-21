@@ -5,6 +5,7 @@ This code owns operational correlation, not cognition, grants or native UI.
 No automatic retry, restart, durable state, diary grant or external delivery.
 """
 import collections
+import base64
 import hashlib
 import io
 import tempfile
@@ -33,11 +34,8 @@ KEYS = ('ESITO', 'A', 'B', 'PROVA', 'EDGE', 'NEXT')
 NAME = re.compile(r'[A-Za-z0-9_-]{1,90}\Z')
 SHA = re.compile(r'[0-9a-f]{64}\Z')
 GIT = re.compile(r'[0-9a-f]{40}\Z')
-# ECMAScript whitespace, not Python's broader str.strip()/\s set.
 WS = re.compile('[\u0009-\u000d\u0020\u00a0\u1680\u2000-\u200a\u2028\u2029\u202f\u205f\u3000\ufeff]+')
 MAX_OUTPUT = 1024 * 1024
-# Measure the helper bytes at load time; this is a local identity witness, not
-# an independent signature or proof of the installed ChatGPT host.
 _CARRIER_BYTES = pathlib.Path(__file__).read_bytes()
 _CARRIER_SHA256 = hashlib.sha256(_CARRIER_BYTES).hexdigest()
 _CARRIER_BLOB = hashlib.sha1(f'blob {len(_CARRIER_BYTES)}\0'.encode() + _CARRIER_BYTES).hexdigest()
@@ -84,7 +82,6 @@ def strict_json(raw):
 
 
 def atomic_json(directory, name, value):
-    # One writer in a fresh private directory. No replace of an unrelated path.
     tmp = directory / ('.' + name + '.' + uuid.uuid4().hex)
     fd = os.open(tmp, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW, 0o600)
     try:
@@ -180,6 +177,7 @@ def load_field_compiler(source, verified, head):
         row = rows[name]
         require(not component.is_symlink() and hashlib.sha256(data).hexdigest() == row['sha256']
                 and hashlib.sha1(f'blob {len(data)}\0'.encode() + data).hexdigest() == row['sha'], 'FIELD_COMPONENT_MISMATCH')
+        if name=='scripts/host-continuity.py': preparation_bytes=data
     path = pathlib.Path(source) / 'scripts/oneshell-field-projection.py'
     data = path.read_bytes()
     row = rows['scripts/oneshell-field-projection.py']
@@ -187,8 +185,8 @@ def load_field_compiler(source, verified, head):
             and hashlib.sha1(f'blob {len(data)}\0'.encode() + data).hexdigest() == row['sha'], 'FIELD_COMPILER_MISMATCH')
     module = types.ModuleType('ikant_observed_field_compiler')
     module.__file__ = str(path)
-    # Compile precisely the bytes just checked, not a second file read/import.
     exec(compile(data, str(path), 'exec'), module.__dict__)
+    module._preparation_bytes=preparation_bytes
     owner = verified.get('presentation_binding') or {}
     raw = (pathlib.Path(source) / 'project/ONESHELL_PRESENTATION.md').read_bytes()
     require(owner.get('path')=='project/ONESHELL_PRESENTATION.md' and hashlib.sha256(raw).hexdigest()==owner.get('sha256')
@@ -196,13 +194,117 @@ def load_field_compiler(source, verified, head):
     return module, dict(row), module.load_matrix(raw=raw.decode('utf-8'))
 
 
+FOCUS_MODE = 'IKANT_FOCUS_MODE'
+FOCUS_KEYS = frozenset((FOCUS_MODE, 'IKANT_FOCUS_CANARY_ENABLED',
+    'IKANT_FOCUS_CANARY_OPERATOR_ACK', 'IKANT_FOCUS_TRUSTED_ISSUER',
+    'IKANT_FOCUS_CONSENT_ISSUER', 'IKANT_FOCUS_RELEASE_ISSUER',
+    'IKANT_FOCUS_REVOCATION_ISSUER', 'IKANT_FOCUS_AUDIENCE',
+    'IKANT_FOCUS_ISSUER_PUBLIC_KEY_B64', 'IKANT_FOCUS_CONSENT_PUBLIC_KEY_B64',
+    'IKANT_FOCUS_RELEASE_PUBLIC_KEY_B64', 'IKANT_FOCUS_REVOCATION_PUBLIC_KEY_B64',
+    'IKANT_FOCUS_ROTATION_DIR', 'IKANT_FOCUS_ROTATION_GENESIS_SHA256',
+    'IKANT_FOCUS_NONCE_DIR'))
+
+
+def operator_focus_environment(environ, *, requested=False):
+    """Explicit operator config only; transport is not authorization."""
+    require(type(requested) is bool, 'FOCUS_SELECTION_INVALID')
+    if not requested:
+        return {}
+    values = {k: v for k, v in environ.items() if k.startswith('IKANT_FOCUS_')}
+    require(set(values) <= FOCUS_KEYS, 'FOCUS_CONFIG_UNSUPPORTED')
+    require(all(type(v) is str and 0 < len(v) <= 8192 and '\x00' not in v
+                for v in values.values()), 'FOCUS_CONFIG_INVALID')
+    mode = values.get(FOCUS_MODE)
+    require(mode in ('OFF', 'SHADOW', 'CANARY'), 'FOCUS_MODE_INVALID')
+    if mode != 'CANARY':
+        require(set(values) == {FOCUS_MODE}, 'FOCUS_BASELINE_CONFIG_MIXED')
+        return values
+    require(set(values) == FOCUS_KEYS, 'FOCUS_CONFIG_INCOMPLETE')
+    require(values['IKANT_FOCUS_CANARY_ENABLED'] == '1' and
+            values['IKANT_FOCUS_CANARY_OPERATOR_ACK'] == 'REVIEWED_RELEASE_APPROVED',
+            'FOCUS_OPERATOR_CONFIGURATION_MISSING')
+    for key in FOCUS_KEYS:
+        if key.endswith('_PUBLIC_KEY_B64'):
+            try:
+                outer = base64.b64decode(values[key], validate=True)
+                match = re.fullmatch(rb'-----BEGIN PUBLIC KEY-----\r?\n([A-Za-z0-9+/=\r\n]+)-----END PUBLIC KEY-----\r?\n?', outer)
+                require(match is not None, 'FOCUS_PUBLIC_KEY_FORMAT')
+                der = base64.b64decode(b''.join(match[1].splitlines()), validate=True)
+                require(base64.b64encode(outer).decode() == values[key] and len(der) == 44
+                        and der.startswith(bytes.fromhex('302a300506032b6570032100')), 'FOCUS_PUBLIC_KEY_FORMAT')
+            except (ValueError, TypeError):
+                raise GuardError('FOCUS_PUBLIC_KEY_FORMAT') from None
+    require(SHA.fullmatch(values['IKANT_FOCUS_ROTATION_GENESIS_SHA256']), 'FOCUS_GENESIS_INVALID')
+    dirs = []
+    for key in ('IKANT_FOCUS_ROTATION_DIR', 'IKANT_FOCUS_NONCE_DIR'):
+        try:
+            path = pathlib.Path(values[key]); info = path.lstat()
+            require(path.is_absolute() and str(path) == values[key] and len(str(path)) <= 400
+                    and path.resolve(strict=True) == path and stat.S_ISDIR(info.st_mode)
+                    and info.st_uid == os.geteuid() and stat.S_IMODE(info.st_mode) == 0o700,
+                    'FOCUS_PRIVATE_DIRECTORY_REQUIRED')
+        except (OSError, RuntimeError):
+            raise GuardError('FOCUS_PRIVATE_DIRECTORY_REQUIRED') from None
+        dirs.append(path)
+    require(dirs[0] != dirs[1] and dirs[0] not in dirs[1].parents and dirs[1] not in dirs[0].parents,
+            'FOCUS_DIRECTORY_SCOPE_MIXED')
+    return values
+
+
+_FOCUS_PREFLIGHT_STATUSES = frozenset(('BASELINE_ONLY', 'OPERATOR_CONFIGURATION_MISSING',
+    'ROTATION_CONFIGURATION_REQUIRED', 'TRUST_ROOT_UNAVAILABLE', 'GENESIS_PIN_INVALID',
+    'DIRECTORY_SCOPE_MIXED', 'PRIVATE_DIRECTORY_REQUIRED', 'LEDGER_METADATA_INVALID',
+    'REVOCATION_BYTES_UNAVAILABLE', 'GENESIS_MISMATCH', 'REVOCATION_SIGNATURE_OR_SCHEMA_INVALID',
+    'REVOCATION_STALE_OR_INVALID', 'PREFLIGHT_SCOPED'))
+
+
+def focus_launch_preflight(source, focus, *, node='node'):
+    """Readiness via JS trust owner, not a grant."""
+    selected = operator_focus_environment(focus, requested=bool(focus))
+    env = {k:v for k,v in os.environ.items() if k in ('PATH','HOME','LANG','LC_ALL','TZ','SYSTEMROOT')}
+    env.update(selected)
+    code = "import {inspectFocusLaunchReadiness as inspect} from './src/focus-trust-policy.mjs'; console.log(JSON.stringify(inspect()));"
+    try:
+        run = subprocess.run([node, '--input-type=module', '-e', code], cwd=source, env=env,
+                             capture_output=True, timeout=10, check=True)
+        require(len(run.stdout) <= 4096, 'FOCUS_PREFLIGHT_OUTPUT_INVALID')
+        packet = strict_json(run.stdout)
+    except (OSError, ValueError, subprocess.SubprocessError, GuardError):
+        raise GuardError('FOCUS_PREFLIGHT_UNAVAILABLE') from None
+    mode = selected.get(FOCUS_MODE, 'SHADOW')
+    require(set(packet) == {'schema','mode','status','ledger','turn_authorization','authority','admitted','ledger_write'}
+            and packet['schema']=='ikant-focus-launch-preflight/1' and packet['mode']==mode
+            and packet['status'] in _FOCUS_PREFLIGHT_STATUSES
+            and packet['ledger'] in ('NOT_INSPECTED','GENESIS_ONLY','WATERMARK_CHECK_DEFERRED_TO_CORE')
+            and packet['turn_authorization']=='NOT_ATTESTED' and type(packet['authority']) is int and packet['authority']==0
+            and packet['admitted'] is False and packet['ledger_write'] is False,
+            'FOCUS_PREFLIGHT_OUTPUT_INVALID')
+    require((mode=='CANARY' and packet['status']!='BASELINE_ONLY') or
+            (mode!='CANARY' and packet['status']=='BASELINE_ONLY'), 'FOCUS_PREFLIGHT_MODE_MISMATCH')
+    require(packet['status']!='PREFLIGHT_SCOPED' or packet['ledger'] in ('GENESIS_ONLY','WATERMARK_CHECK_DEFERRED_TO_CORE'), 'FOCUS_PREFLIGHT_OUTPUT_INVALID')
+    return packet
+
+
 class Carrier:
     """One fixed child, one session, one in-flight request. No event-log archive."""
-    def __init__(self, directory, source, head, session, *, lock_path=None, env=None, node='node', field_extension=None):
+    def __init__(self, directory, source, head, session, *, lock_path=None, env=None, node='node', field_extension=None, focus_env=None, allow_prepare=False):
         require(isinstance(head, str) and GIT.fullmatch(head) and NAME.fullmatch(session), 'PIN_INVALID')
+        require(focus_env is None or (type(focus_env) is dict and field_extension is not None and lock_path is not None), 'FOCUS_FIELD_REQUIRED')
+        focus = operator_focus_environment(focus_env or {}, requested=focus_env is not None)
+        require(type(allow_prepare) is bool and (not allow_prepare or (field_extension is not None and lock_path is not None)), 'PREPARATION_FIELD_REQUIRED')
+        self.allow_prepare = allow_prepare
+        self.prepared_state = None
+        self.preparation_owner = None
+        if allow_prepare:
+            self.preparation_owner=types.ModuleType('ikant_preparation_owner')
+            exec(compile(field_extension[0]._preparation_bytes,'host-continuity.py','exec'),self.preparation_owner.__dict__)
+        self.focus_launch_mode = focus.get(FOCUS_MODE, 'SHADOW')
+        self.focus_preflight = None
+        if self.focus_launch_mode == 'CANARY':
+            self.focus_preflight = focus_launch_preflight(source, focus, node=node)
+            require(self.focus_preflight['status']=='PREFLIGHT_SCOPED', 'FOCUS_PREFLIGHT_BLOCKED:'+self.focus_preflight['status'])
         self.directory = pathlib.Path(directory).absolute()
         require(self.directory.parent.resolve() == self.directory.parent, 'DIRECTORY_ALIAS')
-        # Never reopen/restart an old epoch, even if its process is gone.
         self.directory.mkdir(mode=0o700, exist_ok=False)
         os.chmod(self.directory, 0o700)
         self.head, self.session, self.epoch = head, session, uuid.uuid4().hex
@@ -213,6 +315,7 @@ class Carrier:
         self.field_extension = field_extension
         self.field_source = pathlib.Path(source)
         self.field_boot = self.field_owner = self.field_diary = None
+        self.field_focus = None
         self.last_diary = None
         self.phase = 'IDLE'
         self.boot = self.diary_ready = self.completion_attempted = self.reconciling = False
@@ -227,14 +330,14 @@ class Carrier:
         self.deadline = 0.0
         self.process = None
         self._save()
-        # An authorized caller supplies a verified root; this is not H1 verification.
-        # No inherited provider, durable, or operator grants. Explicit env is operator input.
         child_env = {k: v for k, v in os.environ.items() if k in ('PATH', 'HOME', 'LANG', 'LC_ALL', 'TZ', 'SYSTEMROOT')}
         allowed = {'IKANT_DIARY_AUTO_ENABLED', 'IKANT_DIARY_OPERATOR_APPROVED',
                    'IKANT_DIARY_USER_APPROVED', 'IKANT_DIARY_APPROVED_SESSION',
                    'IKANT_DIARY_OUTPUT_DIR'}
         require(set(env or {}) <= allowed, 'OPERATOR_ENV_NOT_SUPPORTED')
         child_env.update(env or {})
+        child_env.update(focus)
+        if allow_prepare: child_env['IKANT_HOST_K2_PREPARATION']='1'
         child_env.update(IKANT_COGNITION_MODE='COMPLETE', IKANT_CHARACTER_MODE='RCI_PRAGMATIC')
         args = [node, 'src/session-bootstrap.mjs', '--host-language', head]
         if lock_path is not None:
@@ -255,13 +358,12 @@ class Carrier:
                 'phase': self.phase, 'pending': self.pending, 'owner_observed': self.owner,
                 'diary_mode': self.diary_mode,
                 'last_terminal': self.last_terminal, 'delivery': 'NOT_ATTESTED',
-                'delivery_gap': self.delivery_gap})
+                'delivery_gap': self.delivery_gap, **({'preparation':self.prepared_state} if self.prepared_state else {})})
         except Exception:
             self.failed = True
             raise
 
     def _notify(self, event):
-        # Bounded volatile delivery only. The journal stores no candidate answer.
         if len(self.out) >= 16:
             self.delivery_gap = True
             self._save()
@@ -293,7 +395,6 @@ class Carrier:
                 require(n > 0, 'WRITE_UNCERTAIN')
                 data = data[n:]
         except Exception:
-            # Even an apparent pre-send failure can be ambiguous. No repeat.
             self.failed = True
             self._unresolved()
             raise GuardError('WRITE_UNCERTAIN') from None
@@ -321,10 +422,12 @@ class Carrier:
     def opt_out(self):
         self.diary('opt_out')
 
-    def turn(self, text, request_id, expected_pin=None):
+    def turn(self, text, request_id, expected_pin=None, *, preparation=None):
         require(isinstance(text, str) and canonical(text) and units(text) <= 4096
                 and isinstance(request_id, str) and NAME.fullmatch(request_id), 'TURN_ARGUMENT_INVALID')
         with self.mu:
+            if preparation is not None:
+                require(self.allow_prepare and self.preparation_owner.prepare_data(preparation['data'],preparation['ack']) and self._preparation_prior() is not None,'PREPARATION_BLOCKED')
             require(self.boot and self.diary_ready and not self.pending and not self.failed
                     and not self.closed and not self.delivery_gap and not self.out
                     and self.diary_command is None and not self.reconciling, 'TURN_BLOCKED')
@@ -341,15 +444,22 @@ class Carrier:
             self.used_ids.add(request_id)
             self.pending = {'event': 'turn', 'text': text, 'requestId': request_id,
                             'session': self.session, 'persist': False}
+            if preparation is not None:
+                self.pending={'event':'k2_prepare','action':'ADD_EVIDENCE','requestId':request_id,'session':self.session,'persist':False,**preparation}
+                self.last_diary=None
             self.owner = self.envelope = None
             self.field_owner = self.field_diary = None
+            self.field_focus = None
             self.completion_attempted = self.reconciling = False
             self.phase = 'DISPATCH_ATTEMPTED'
-            # The pinned bridge's 90s window starts no earlier than dispatch. A
-            # conservative local deadline cannot extend that original window.
             self.deadline = time.monotonic() + 90.0
             self._save()
             self._send(self.pending)
+
+    def _preparation_prior(self):
+        if self.prepared_state is not None:return self.prepared_state
+        if self.last_terminal is None:return {'seq':0,'turn':0}
+        return self.last_terminal.get('owner_observed')
 
     def complete(self, answer):
         require(isinstance(answer, str) and canonical(answer) and units(answer) <= 4096, 'ANSWER_ARGUMENT_INVALID')
@@ -370,11 +480,12 @@ class Carrier:
         with self.mu:
             require(self.pending is not None and self.phase in ('UNRESOLVED', 'OWNER_OBSERVED', 'COMPLETION_ATTEMPTED', 'DISPATCH_ATTEMPTED')
                     and not self.reconciling and not self.failed and not self.closed, 'RECONCILIATION_BLOCKED')
-            # The caller cannot supply a new ID, a replacement text or a new grant.
+            if self.pending['event']=='k2_prepare': require(self.phase=='UNRESOLVED' or time.monotonic()>=self.deadline,'PREPARATION_PENDING')
             self.reconciling = True
             self.reconcile_id = self.pending['requestId']
-            self._send({**self.pending, 'event': 'reconcile_turn',
-                        'ack': 'CALLER_REQUESTED_LOCAL_RECONCILIATION'})
+            if self.pending['event']=='k2_prepare':
+                self._send({**self.pending,'event':'k2_prepare_readback'})
+            else:self._send({**self.pending, 'event': 'reconcile_turn','ack': 'CALLER_REQUESTED_LOCAL_RECONCILIATION'})
 
     def _terminal(self, turn, status, reason, *, readback=False):
         require(self.pending is not None, 'TERMINAL_WITHOUT_PENDING')
@@ -383,6 +494,7 @@ class Carrier:
                               'basis': 'SAME_ID_LOCAL_READBACK' if readback else 'OWNER_AND_DIARY_OBSERVED',
                               'owner_observed': self.owner, 'delivery': 'NOT_ATTESTED'}
         self.pending = self.owner = self.envelope = None
+        self.prepared_state = None
         self.completion_attempted = False
         if readback:
             self.reconciling = False
@@ -427,8 +539,6 @@ class Carrier:
                     self.diary_ready = True
                     self.diary_status_observed = None
                 else:
-                    # A blocked enable is a new correlated result of the sole
-                    # in-flight control; never reuse an older AVAILABLE observation.
                     self.diary_status_observed = {'status':'BLOCKED','reason':e.get('reason'),'can_enable':False}
             elif op == 'revoke':
                 require(e.get('event') == 'diary_revoked' and e.get('session') == self.session, 'DIARY_REVOKE_NOT_CORRELATED')
@@ -439,8 +549,11 @@ class Carrier:
                 self.last_diary = None  # invalidate old delivery eligibility
             self.diary_command = None
             self._save()
+        elif schema=='ikant-edu-k2-preparation/1':
+            require(self.allow_prepare and not self.failed and self.phase in ('DISPATCH_ATTEMPTED','UNRESOLVED') and self.pending is not None and self.pending['event']=='k2_prepare' and self.preparation_owner.preparation_matches(e,self.pending,self._preparation_prior(),self.head,self.reconciling),'PREPARATION_NOT_CORRELATED')
+            self.prepared_state=dict(e);self.pending=None;self.reconciling=False;self.reconcile_id=None;self.phase='TERMINAL';self._save()
         elif schema == ENVELOPE:
-            require(self.pending is not None and self.phase == 'DISPATCH_ATTEMPTED'
+            require(self.pending is not None and self.pending['event']=='turn' and self.phase == 'DISPATCH_ATTEMPTED'
                     and e.get('event') == 'host_language_request' and e.get('status') == 'AWAITING_HOST'
                     and e.get('source_head') == self.head and e.get('requestId') == self.pending['requestId']
                     and e.get('session') == self.session and isinstance(e.get('challenge'), str)
@@ -452,11 +565,12 @@ class Carrier:
             self.phase = 'AWAITING_HOST'
             self._save()
         elif schema == OWNER and e.get('status') == 'PASS_SCOPED':
-            require(self.pending is not None and self.owner is None, 'UNEXPECTED_OWNER')
+            require(self.pending is not None and self.pending['event']=='turn' and self.owner is None, 'UNEXPECTED_OWNER')
             owner = validate_owner(e, self.pending, self.head, self.envelope, self.completion_attempted)
             expected_turn = (self.last_terminal or {}).get('turn', 0) + 1
             require(owner['turn'] == expected_turn, 'OWNER_TURN_SEQUENCE_INVALID')
             self.owner = owner
+            self.field_focus = dict(e['focus_selection']) if self.field_extension and self.field_extension[0].focus_selection_matches(e,self.focus_launch_mode,owner,self.head,self.prepared_state or (self.last_terminal or {}).get('owner_observed')) else None
             self.phase = 'OWNER_OBSERVED'
             self._save()
         elif schema == DIARY:
@@ -470,11 +584,10 @@ class Carrier:
                     or (e['status'] == 'DOCUMENT_NOT_CREATED' and e.get('artifact') is None
                         and e.get('download_url') is None and isinstance(e.get('reason'), str)),
                     'DIARY_DISPOSITION_INVALID')
-            # Close operational disposition, not file existence or delivery.
             self._terminal(e['turn'], e['status'], e.get('reason'))
             self.last_diary = json.dumps(e, sort_keys=True, ensure_ascii=True) if e['status'] == 'CREATED_SCOPED' else None
         elif schema == RECON:
-            require(self.reconciling and e.get('request_id') == self.reconcile_id
+            require(self.reconciling and (self.pending is None or self.pending['event']=='turn') and e.get('request_id') == self.reconcile_id
                     and e.get('session') == self.session and e.get('source_git_head') == self.head
                     and e.get('origin') == 'SESSION_CHAT_LOCAL_NODE' and e.get('new_turn') is False
                     and e.get('answer') is None and e.get('oneshell') is None
@@ -513,8 +626,6 @@ class Carrier:
             self._unresolved()
         else:
             raise GuardError('UNEXPECTED_CHILD_EVENT')
-        # Keep only the current event in volatile memory for read-only projection.
-        # Never append a transcript to disk; clear at the next admitted dispatch.
         if self.field_extension is not None:
             if schema == 'ikant-session-bootstrap-receipt/1':
                 self.field_boot = {k:e[k] for k in ('status','expected_head') if k in e}
@@ -529,7 +640,6 @@ class Carrier:
 
     def _read(self):
         try:
-            # Buffered bounded reads, never raw append-only transcript on disk.
             with self.process.stdout as raw:
                 import io
                 stream = io.BufferedReader(raw)
@@ -596,12 +706,12 @@ class Carrier:
                             'child_pid': self.process.pid, 'phase': self.phase,
                             'pending': self.pending, 'owner_observed': self.owner,
                             'diary_mode': self.diary_mode, 'last_terminal': self.last_terminal,
-                            'delivery': 'NOT_ATTESTED', 'delivery_gap': self.delivery_gap}
-                # JSON structural equality must distinguish booleans, integers and floats.
+                            'delivery': 'NOT_ATTESTED', 'delivery_gap': self.delivery_gap, **({'preparation':self.prepared_state} if self.prepared_state else {})}
                 same = json.dumps(row, sort_keys=True, allow_nan=False) == json.dumps(expected, sort_keys=True, allow_nan=False)
                 check = 'MATCHED_LOCAL_READBACK' if same and not self.failed else 'MISMATCH_OR_FAILED'
             except (OSError, GuardError, ValueError, TypeError):
                 check = 'UNKNOWN'
+            visible=self.field_extension and self.field_extension[0].focus_terminal_matches(self.field_focus,self.last_terminal or {},check,self.phase,self.pending,self.failed,self.closed,self.delivery_gap,self.reconciling)
             return {'schema': 'ikant-host-field-status/1', **status,
                     'carrier_sha256': _CARRIER_SHA256, 'carrier_blob': _CARRIER_BLOB,
                     'epoch': self.epoch, 'child_pid': self.process.pid,
@@ -609,6 +719,13 @@ class Carrier:
                     'last_terminal': self.last_terminal,
                     'reconciling': self.reconciling, 'diary_control_pending': self.diary_command is not None,
                     'authority': 0, 'native_ui_attested': False,
+                    'focus_launch': {'mode_requested': self.focus_launch_mode,
+                                     'configuration': 'FORWARDED_AT_LAUNCH' if self.focus_launch_mode=='CANARY' else 'BASELINE',
+                                     'turn_admission': 'NOT_ATTESTED', 'authority': 0},
+                    'focus_preflight_at_launch': self.focus_preflight,
+                    'focus_turn': dict(self.field_focus) if visible else None,
+                    'preparation_available':self.allow_prepare,
+                    'prepared_state':dict(self.prepared_state) if self.prepared_state and check=='MATCHED_LOCAL_READBACK' and self.phase=='TERMINAL' and not self.pending and not self.delivery_gap and not self.closed and status['child_alive'] and not self.reconciling else None,
                     'evidence': 'LOCAL_CARRIER_SELF_OBSERVATION_NOT_INDEPENDENT'}
 
     def field_plan(self, capability='markdown_only'):
@@ -651,7 +768,6 @@ class Carrier:
                         'native_ui_attested': False, 'reason': 'PLAN_NOT_QUALIFIED_KEEP_EXISTING_OWNER_A'}
 
     def artifact_eligibility(self, event):
-        # Never a chat link or proof of human delivery. Re-read at retrieval time.
         with self.mu:
             if event.get('schema') != DIARY or event.get('status') != 'CREATED_SCOPED':
                 return {'eligible': False, 'reason': 'NO_CREATED_DISPOSITION'}
@@ -697,8 +813,6 @@ class Carrier:
             event = json.loads(self.last_diary)
             if event.get('request_id') != request_id:
                 return {'eligible': False, 'reason': 'REQUEST_ID_MISMATCH'}
-            # A local byte match is not a terminal witness. Re-read the same
-            # journal under the existing lock before each delivery eligibility.
             snapshot = self.projection_status()
             terminal = snapshot.get('last_terminal') or {}
             if (snapshot.get('journal_readback') != 'MATCHED_LOCAL_READBACK'
@@ -719,7 +833,6 @@ class Carrier:
             self._save()
 
     def close(self):
-        # Explicit test/operator teardown only. Never called as a recovery route.
         if self.process is not None:
             self.process.stdin.close()
             try:
@@ -735,8 +848,6 @@ def serve_local(carrier):
     require(hasattr(socket, 'SO_PEERCRED'), 'PEER_CREDENTIALS_UNAVAILABLE')
     path = carrier.directory / 'port'
     with socket.socket(socket.AF_UNIX, socket.SOCK_STREAM) as server:
-        # Publish only a listening, mode-0600 socket. The staging name is
-        # inside the private same-UID directory; no process-global umask change.
         staging = carrier.directory / '.p'
         require(not path.exists() and not staging.exists(), 'SOCKET_PATH_OCCUPIED')
         server.bind(str(staging))
@@ -768,6 +879,8 @@ def serve_local(carrier):
                         carrier.turn(obj['text'], obj['requestId'], obj['expectedPin']); result = {'status': 'DISPATCH_ATTEMPTED'}
                     elif op == 'turn' and set(obj) == {'op', 'text', 'requestId'} and carrier.field_extension is None:
                         carrier.turn(obj['text'], obj['requestId']); result = {'status': 'DISPATCH_ATTEMPTED'}
+                    elif op=='prepare_evidence' and set(obj)=={'op','data','ack','requestId','expectedPin'} and carrier.allow_prepare:
+                        carrier.turn('K2 preparation',obj['requestId'],obj['expectedPin'],preparation={'data':obj['data'],'ack':obj['ack']});result={'status':'DISPATCH_ATTEMPTED'}
                     elif op == 'complete' and set(obj) == {'op', 'answer'}:
                         carrier.complete(obj['answer']); result = {'status': 'COMPLETION_ATTEMPTED'}
                     elif op == 'reconcile' and set(obj) == {'op'}:
@@ -805,7 +918,6 @@ def serve_local(carrier):
                             carrier.mark_delivery_gap()
                         except OSError:
                             pass
-                    # No candidate text, challenge, or path in diagnostics.
                     try:
                         conn.sendall(b'{"status":"BLOCKED_OR_UNCERTAIN","automatic_retry":false}\n')
                     except OSError:
@@ -885,15 +997,19 @@ if __name__ == '__main__':
     p.add_argument('--expected-archive-sha256')
     p.add_argument('--head', required=True)
     p.add_argument('--session', required=True)
+    p.add_argument('--operator-focus-env', action='store_true', help='Fresh verified FIELD/3 launch only; forward existing operator configuration, never issue authorization')
+    p.add_argument('--focus-preflight-only', action='store_true', help='Authenticated archive read-only readiness; no carrier, journal, ticket reservation or turn')
+    p.add_argument('--operator-k2-preparation',action='store_true')
     args = p.parse_args()
+    require(not args.operator_k2_preparation or (args.archive is not None and not args.focus_preflight_only),'PREPARATION_FIELD_REQUIRED')
+    require(not args.focus_preflight_only or args.operator_focus_env, 'FOCUS_EXPLICIT_SELECTION_REQUIRED')
+    require(not args.operator_focus_env or args.archive is not None, 'FOCUS_ARCHIVE_REQUIRED')
     require(GIT.fullmatch(args.head) and NAME.fullmatch(args.session), 'PIN_INVALID')
     directory = pathlib.Path(args.directory).absolute()
     require(not directory.exists() and directory.parent.resolve() == directory.parent, 'FRESH_DIRECTORY_REQUIRED')
     lock_path = None
     field_extension = None
     if args.archive is not None:
-        # Caller already authenticated the archive and launcher before executing
-        # this program. Re-check the independent digest and bind verifier bytes.
         verifier = pathlib.Path(__file__).resolve().with_name('verify-session-handoff.py')
         source = directory.with_name(directory.name + '-source')
         verified = authenticated_stage_zero(args.archive, args.expected_archive_sha256,
@@ -916,8 +1032,6 @@ if __name__ == '__main__':
         require(pathlib.Path(git('rev-parse', '--show-toplevel')).resolve() == source
                 and git('rev-parse', 'HEAD') == args.head
                 and not git('status', '--porcelain', '--untracked-files=no'), 'CHECKOUT_NOT_CLEAN_PINNED')
-        # Use the existing exact-Git builder: bare Git mode is not the qualified
-        # 27-file handoff diary profile. No opt-out or ingress bypass.
         checkout = source
         source = directory.with_name(directory.name + '-source')
         result = subprocess.run(['node', 'scripts/build-session-handoff.mjs', '--stage', str(source)],
@@ -927,16 +1041,25 @@ if __name__ == '__main__':
                 and staged.get('status') == 'PASS_SCOPED' and staged.get('head') == args.head
                 and staged.get('files') == 27, 'STAGE_READBACK_INVALID')
         lock_path = source / 'source-lock.json'
-    # No socket operation can grant a diary. The launcher must separately
-    # authenticate source/digest provenance and witness operator/user consent.
     diary_keys = ('IKANT_DIARY_AUTO_ENABLED', 'IKANT_DIARY_OPERATOR_APPROVED',
                   'IKANT_DIARY_USER_APPROVED', 'IKANT_DIARY_APPROVED_SESSION',
                   'IKANT_DIARY_OUTPUT_DIR')
     env = {k: os.environ[k] for k in diary_keys if k in os.environ}
-    carrier = Carrier(directory, source, args.head, args.session, lock_path=lock_path, env=env, field_extension=field_extension)
+    require(not args.operator_focus_env or field_extension is not None, 'FOCUS_FIELD_REQUIRED')
+    if args.focus_preflight_only:
+        try:
+            focus_env = operator_focus_environment(os.environ, requested=True)
+            packet = focus_launch_preflight(source, focus_env)
+        except GuardError as exc:
+            packet = {'schema':'ikant-focus-launch-preflight/1','mode':'UNVERIFIED',
+                      'status':str(exc),'ledger':'NOT_INSPECTED','turn_authorization':'NOT_ATTESTED',
+                      'authority':0,'admitted':False,'ledger_write':False}
+        print(json.dumps({'source_head':args.head,'archive_sha256':args.expected_archive_sha256,
+                          'cognitive_runtime_started':False,'preflight':packet}, separators=(',',':')))
+        sys.exit(0 if packet['status'] in ('BASELINE_ONLY','PREFLIGHT_SCOPED') else 2)
+    focus_env = operator_focus_environment(os.environ, requested=True) if args.operator_focus_env else None
+    carrier = Carrier(directory, source, args.head, args.session, lock_path=lock_path, env=env, field_extension=field_extension, focus_env=focus_env, allow_prepare=args.operator_k2_preparation)
     try:
         serve_local(carrier)
     finally:
-        # Operator teardown or actual child exit only; guard failures leave the
-        # socket read-only while the original child lives. No automatic restart.
         carrier.close()

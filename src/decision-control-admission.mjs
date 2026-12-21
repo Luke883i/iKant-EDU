@@ -2,7 +2,11 @@
  * the ORIGINAL core control object and resulting answer/state byte-for-byte.
  * No network, StateVault writer, research script import or telemetry payload.
  */
-import {deploymentMode,inspectFocusAuthorization,sha256} from './focus-trust-policy.mjs';
+import {deploymentMode,inspectFocusAuthorization,sha256,canonical} from './focus-trust-policy.mjs';
+
+// Weak identity of an actual permitted selection, not serializable authority.
+const selectedFocus = new WeakMap();
+export function readFocusSelection(control){return selectedFocus.get(control)??null;}
 
 let shadowCount=0, shadowDisagreements=0, canarySelections=0;
 let selfLensTurns=0, selfLensExactMatches=0;
@@ -87,7 +91,14 @@ export function selectCoreControl({baseline,input,focus=null,measureFocus=null,s
  canarySelections++;
  // Do not change core result/receipt ABI with additional decision fields.
  // Effect/approval telemetry belongs to the operator-owned control plane.
- return Object.freeze({...baseline,mode:study.counterfactual_gate_mode});
+ const selected=Object.freeze({...baseline,mode:study.counterfactual_gate_mode});
+ // Only after the unchanged authorization check and nonce reservation succeeded.
+ selectedFocus.set(selected,Object.freeze({source_head:sourceHead,
+   pre_state_sha256:authorizationStateSha256,pre_state_seq:authorizationStateSeq,
+   request_sha256:sha256(input.intent.original),
+   authorization_sha256:sha256(canonical({ticket:focus.ticket,consent:focus.consent,release:focus.release})),
+   baseline_mode:baseline.mode,selected_mode:selected.mode}));
+ return selected;
 }
 
 // Strategy qualification is a local review policy, never an authorization.

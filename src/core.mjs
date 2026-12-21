@@ -1,7 +1,7 @@
 import { createHash } from 'node:crypto';
 import { readFileSync, lstatSync, realpathSync } from 'node:fs';
 import { resolve, sep } from 'node:path';
-import {selectCoreControl} from './decision-control-admission.mjs';
+import {selectCoreControl,readFocusSelection} from './decision-control-admission.mjs';
 import {readOperatorTrustWitnesses, readOperatorFocusContext, deploymentMode} from './focus-trust-policy.mjs';
 import { fileURLToPath } from 'node:url';
 import {isLocalSourceReceipt,verifyLocalSource,SOURCE_FILES} from './session-bootstrap.mjs';
@@ -103,6 +103,17 @@ function identityTurnWitness(providerUsed,p=initializeIdentityProjection(),typed
 
 // K1a: bind all public JSON fields to the local receipt, excluding the receipt
 // itself to avoid circular hashing. This is NOT a signature or external truth.
+// A volatile sidecar of the original result, never a new receipt field or writer.
+// A copied/rehashed result cannot acquire this identity. The caller must still
+// observe the ordinary successful postcommit owner event before reporting it.
+const focusTurnObservations = new WeakMap();
+export function readFocusTurnObservation(result){
+ const w=focusTurnObservations.get(result);
+ if(!w)return null;
+ const r=result.receipt;
+ return r&&w.receipt_sha256===sha(stable(r))&&w.answer_sha256===sha(result.answer)&&
+  result.plan?.mode===w.selected_mode&&result.central_coherence?.baseline_mode===w.selected_mode?w:null;
+}
 const CORE_PUBLIC_FIELDS = Object.freeze([
  'schema','identity','mode','first_message_is_turn','turn','request_id','answer',
  'method','provider_executed','provider_memory_shared','evidence','feedback_binding',
@@ -2554,6 +2565,17 @@ export async function cognitiveTurn({text,state=null,principal='local',session='
     counterfactual:plan.counterfactual,calibration:{...next.calibration},receipt,permissions:{material_action:false,external_execution:false},
     native_chat_actor:'NOT_ATTESTED',external_benefit:'NOT_MEASURED',privacy:{raw_user_traits_persisted:false}};
   receipt.public_projection_sha256=sha(stable(publicReceiptProjection(result)));
+  const selection=readFocusSelection(control);
+  // The actual selected control is consumed here; ANSWER alone proves nothing.
+  if(selection&&focusMode==='CANARY'&&selection.baseline_mode==='VERIFY'&&selection.selected_mode===plan.mode&&
+     selection.request_sha256===receipt.request_sha256&&selection.pre_state_sha256===sha(stable(base))&&
+     selection.pre_state_seq===base.seq&&receipt.seq===base.seq+1){
+   focusTurnObservations.set(result,Object.freeze({schema:'ikant-focus-turn-observation/1',
+    status:'LOCAL_SELECTION_NOT_INDEPENDENT_AUTHORITY',...selection,
+    scope:receipt.scope,request_id:receipt.request_id,turn:receipt.turn,seq:receipt.seq,
+    answer_sha256:receipt.answer_sha256,state_sha256:receipt.state_sha256,
+    receipt_sha256:sha(stable(receipt)),authority:0,external:'NOT_ATTESTED'}));
+  }
   return {state:next,result};
 }
 // A local, independently callable integrity oracle. SHA-256 binds bytes; it is not a signature, source truth or delivery proof.

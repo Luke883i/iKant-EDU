@@ -143,6 +143,50 @@ function rotationMarkerAbsent(folder){
  }
  return true;
 }
+/** Read-only launch readiness, NOT authorization. The existing per-turn
+ * signature, release/consent, state, revocation and reservation checks still
+ * own admission. Never call rotatingWitness/readOperatorTrustWitnesses here:
+ * they may advance the durable watermark or create reservation metadata.
+ * An existing ledger is only structurally inspected, never opened as SQLite.
+ */
+export function inspectFocusLaunchReadiness(){
+ const mode=deploymentMode();
+ const result=(status,ledger='NOT_INSPECTED')=>Object.freeze({
+  schema:'ikant-focus-launch-preflight/1',mode,status,ledger,
+  turn_authorization:'NOT_ATTESTED',authority:0,admitted:false,ledger_write:false});
+ if(mode!=='CANARY')return result('BASELINE_ONLY');
+ if(process.env.IKANT_FOCUS_CANARY_ENABLED!=='1'||process.env.IKANT_FOCUS_CANARY_OPERATOR_ACK!=='REVIEWED_RELEASE_APPROVED')return result('OPERATOR_CONFIGURATION_MISSING');
+ if(legacyContextConfigured()||!rotationConfigured())return result('ROTATION_CONFIGURATION_REQUIRED');
+ if(!['IKANT_FOCUS_ISSUER_PUBLIC_KEY_B64','IKANT_FOCUS_CONSENT_PUBLIC_KEY_B64','IKANT_FOCUS_RELEASE_PUBLIC_KEY_B64','IKANT_FOCUS_REVOCATION_PUBLIC_KEY_B64'].every(k=>pemEnv(k)))return result('TRUST_ROOT_UNAVAILABLE');
+ const genesis=process.env.IKANT_FOCUS_ROTATION_GENESIS_SHA256;
+ if(!HEX.test(genesis??''))return result('GENESIS_PIN_INVALID');
+ let dir,nonceDir;
+ try{
+  dir=privateDirectory(process.env.IKANT_FOCUS_ROTATION_DIR);
+  nonceDir=privateDirectory(process.env.IKANT_FOCUS_NONCE_DIR);
+  if(dir===nonceDir||dir.startsWith(nonceDir+'/')||nonceDir.startsWith(dir+'/'))return result('DIRECTORY_SCOPE_MIXED');
+ }catch{return result('PRIVATE_DIRECTORY_REQUIRED');}
+ let ledger='NOT_INSPECTED';
+ try{
+  const exists=name=>{try{return lstatSync(join(nonceDir,name));}catch(e){if(e.code==='ENOENT')return null;throw e;}};
+  const marker=exists('rotation.active'),db=exists('rotation.sqlite');
+  if(!marker&&!db)ledger='GENESIS_ONLY';
+  else{
+   if(!marker||!db||privateBytes(join(nonceDir,'rotation.active'),64).toString('utf8')!=='ROTATION_EPOCH_V1\n'||!db.isFile()||db.isSymbolicLink()||db.nlink!==1||db.uid!==process.getuid()||(db.mode&0o077)!==0||db.size===0)return result('LEDGER_METADATA_INVALID');
+   ledger='WATERMARK_CHECK_DEFERRED_TO_CORE';
+  }
+ }catch{return result('LEDGER_METADATA_INVALID');}
+ let bytes,snapshot;
+ try{bytes=privateBytes(join(dir,'revocations.json'),65536);snapshot=JSON.parse(bytes.toString('utf8'));}
+ catch{return result('REVOCATION_BYTES_UNAVAILABLE',ledger);}
+ if(ledger==='GENESIS_ONLY'&&sha256(bytes)!==genesis)return result('GENESIS_MISMATCH',ledger);
+ if(!validRevocation(snapshot,pemEnv('IKANT_FOCUS_REVOCATION_PUBLIC_KEY_B64')))return result('REVOCATION_SIGNATURE_OR_SCHEMA_INVALID',ledger);
+ const rev=snapshot.payload;
+ if(new Set(rev.revoked_nonces).size!==rev.revoked_nonces.length||!Number.isFinite(Date.parse(rev.authoritative_through))||Date.parse(rev.authoritative_through)<=Date.now())return result('REVOCATION_STALE_OR_INVALID',ledger);
+ // No approval of a turn, issuer identity, independent review, or ledger high-water.
+ return result('PREFLIGHT_SCOPED',ledger);
+}
+
 function rotatingWitness(focus,folder){
  const delivery=DELIVERIES.get(focus);if(!delivery||legacyContextConfigured())return null;
  const dir=privateDirectory(process.env.IKANT_FOCUS_ROTATION_DIR);if(dir!==delivery.dir)return null;

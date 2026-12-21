@@ -12,7 +12,7 @@ import {fileURLToPath} from 'node:url';
 import {isAbsolute} from 'node:path';
 import {prepareCheckoutFocusSource,isLocalSourceReceipt,verifyLocalSource} from './session-bootstrap.mjs';
 import {StateVault} from './store.mjs';
-import {cognitiveTurn,MAX_IKANT_RESPONSE_UTF16,verifyLocalTurnReceipt,commonTextFingerprint,addEvidence,retractSourceFamily,sourceFamilySummary,precommitClaimForecast,reconcileClaimOutcome,deriveCognitiveDelta,applyCognitiveDelta,revertCognitiveDelta,forgetMemory,addSchedule,dueTasks,perceiveMedia,proposeLongHorizon,reviseLongHorizon,mcpIsSharedTextTurn,goldReality,engineeringSelfModel,engineeringForecast,engineeringReconcile} from './core.mjs';
+import {cognitiveTurn,readFocusTurnObservation,deriveSelfLens,MAX_IKANT_RESPONSE_UTF16,verifyLocalTurnReceipt,commonTextFingerprint,addEvidence,retractSourceFamily,sourceFamilySummary,precommitClaimForecast,reconcileClaimOutcome,deriveCognitiveDelta,applyCognitiveDelta,revertCognitiveDelta,forgetMemory,addSchedule,dueTasks,perceiveMedia,proposeLongHorizon,reviseLongHorizon,mcpIsSharedTextTurn,goldReality,engineeringSelfModel,engineeringForecast,engineeringReconcile} from './core.mjs';
 import {openAIProviderFromEnvironment,buildResponseRequest,isOpenAIResponsesPort} from './openai-responses.mjs';
 import {renderOneShell} from './oneshell.mjs';
 import {projectOneShellVisual,renderOneShellReaderHtml} from './oneshell-visual.mjs';
@@ -231,6 +231,18 @@ export function createSessionChatRuntime({vault=new StateVault(),principal='sess
    state_seq:result.state.seq,
    projection_sha256:sha(JSON.stringify(result.projection))});
  }
+ // Narrow Host preparation: exact existing K2 request, no persistence, no grant.
+ async function prepareEvidence(input,readback=false){
+  if(!observedSource||!isLocalSourceReceipt(observedSource)||!input||input.event!==(readback?'k2_prepare_readback':'k2_prepare')||input.persist!==false||input.action!=='ADD_EVIDENCE'||input.ack!==K2_ACK)throw new TypeError('K2_COMMAND_INVALID');
+  const a=k2Arguments({...input,event:'k2_command'});
+  if(!['SUPPORT','CONTRADICT'].includes(a.data.relation)||!['user','document'].includes(a.data.sourceType)||!['claimId','statement','sourceId'].every(k=>typeof a.data[k]==='string'&&a.data[k].trim())||Object.keys(a.data).some(k=>!K2_FIELDS.ADD_EVIDENCE.includes(k)||!(typeof a.data[k]==='string'||a.data[k]===null)))throw new TypeError('K2_COMMAND_INVALID');
+  const fingerprintValue=sha(JSON.stringify([a.action,a.data,a.session,a.persist]));
+  if(!readback){const accepted=await command(a);if(accepted.status!=='PASS_SCOPED')throw new Error('K2_COMMAND_INVALID');}
+  const state=vault.load(principal,a.session),row=(state.k2CommandKeys??[]).find(x=>x.id===a.requestId);
+  const matched=row?.fingerprint===fingerprintValue&&row.seq===state.seq;
+  const lens=matched?deriveSelfLens(state,{principal,session:a.session}):null;
+  return Object.freeze({schema:'ikant-edu-k2-preparation/1',status:matched?'APPLIED':'NOT_ATTESTED',basis:readback?'SAME_ID_LOCAL_READBACK':'OWNER_COMMAND_OBSERVED',request_id:a.requestId,session:a.session,source_git_head:observedSource.expected_head,request_sha256:fingerprintValue,new_turn:false,answer:null,oneshell:null,authority:0,external_truth:'NOT_ATTESTED',...(lens?{seq:lens.seq,turn:state.turns,state_sha256:lens.state_sha256}:{})});
+ }
  function validateTurnGrants(a,advanced){
   if(advanced&&!allowAdvanced)throw new TypeError('LOCAL_ADVANCED_DISABLED');
   if(a.shareMemory===true&&!allowProviderMemory)throw new TypeError('LOCAL_PROVIDER_MEMORY_DISABLED');
@@ -272,6 +284,9 @@ export function createSessionChatRuntime({vault=new StateVault(),principal='sess
   const visual=projectOneShellVisual({frame,route:'SESSION_CHAT_LOCAL_NODE',originalAnswer:result.result.answer});
   // Operator opt-in only; the ordinary JSONL turn and schema are unchanged.
   const reader=readerHtml?renderOneShellReaderHtml({projection:visual,ownerEvidence:proof}):null;
+  // Only from the original result after the existing postcommit receipt check;
+  // no source pin, no publication. The sidecar is optional and not a grant.
+  const focus=readFocusTurnObservation(result.result);
   return Object.freeze({schema:'ikant-edu-session-chat-turn/1',
     status:'PASS_SCOPED',origin:'SESSION_CHAT_LOCAL_NODE',
     native_chat_delivery:'NOT_ATTESTED',mcp_invoked:false,
@@ -282,6 +297,7 @@ export function createSessionChatRuntime({vault=new StateVault(),principal='sess
     permissions:result.result.permissions,oneshell:frame,visual,new_turn:true,
     ...(result.result.response_observation?.identity_projection?{identity_projection:Object.freeze({...result.result.response_observation.identity_projection})}:{}),
     ...(result.result.central_coherence.schema==='ikant-edu-central-coherence/2'?{central_coherence:result.result.central_coherence}:{}),
+    ...(focus&&isLocalSourceReceipt(observedSource)&&focus.source_head===observedSource.expected_head?{focus_selection:focus}:{}),
     ...(readerHtml?{reader_html:reader}:{})});
  }
  // A separate local metadata query, never a cognitive turn or a replay.
@@ -336,7 +352,7 @@ export function createSessionChatRuntime({vault=new StateVault(),principal='sess
   if(await continuityAuthorizer(Object.freeze({purpose:'SCC_RECONCILE_LOCAL_MOVE',principal,session,destination:options.destination,transferId:options.transferId,snapshotSha256:options.snapshotSha256}))!==true)throw Error('SCC_TRUSTED_APPROVAL_REQUIRED');
   return vault.continuityMoveStatus(principal,session,options);
  }
- return Object.freeze({turn:input=>turn(input),advancedTurn:input=>turn(input,true),capability,command,reconcile,reconcileAdvanced,exportSession,continuity,vault,close(){vault.close();}});
+ return Object.freeze({turn:input=>turn(input),advancedTurn:input=>turn(input,true),capability,command,prepareEvidence,reconcile,reconcileAdvanced,exportSession,continuity,vault,close(){vault.close();}});
 }
 export const safeHostErrorCode=err=>{
  const code=String(err?.message??'');
@@ -463,6 +479,7 @@ function hostIngressAccepted(raw,text,sourceReceipt){
    owner_status:raw.status,new_turn:true,source_git_head:sourceReceipt.expected_head,
    owner_receipt:raw.receipt,oneshell:raw.oneshell,visual:raw.visual,
    ...(raw.identity_projection?{identity_projection:raw.identity_projection}:{}),
+   ...(raw.focus_selection?{focus_selection:raw.focus_selection}:{}),
    native_chat_delivery:'NOT_ATTESTED',mcp_invoked:false});
 }
 /** Ingress owns no cognition. Every accepted line maps to exactly one attempt;
@@ -638,6 +655,10 @@ export async function runHostLanguageLines(input=process.stdin,output=process.st
     if(e.event==='diary_revoke'){
      if(active||!diaryAfterAccepted||typeof e.session!=='string'||e.session!==diary?.approvedSession||e.ack!=='CALLER_REVOKES_PRIVATE_DIARY'||Object.keys(e).length!==3)throw new Error('DIARY_REVOCATION_INVALID');
      diaryAfterAccepted=null;diaryRevoked=true;emit({event:'diary_revoked',session:e.session,new_turn:false});continue;
+    }
+    if(e.event==='k2_prepare'||e.event==='k2_prepare_readback'){
+     if(active||process.env.IKANT_HOST_K2_PREPARATION!=='1')throw new Error('HOST_BRIDGE_BUSY');
+     emit(await runtime.prepareEvidence(e,e.event==='k2_prepare_readback'));continue;
     }
     if(e.event==='k2_command'){
      if(active)throw new Error('HOST_BRIDGE_BUSY');
