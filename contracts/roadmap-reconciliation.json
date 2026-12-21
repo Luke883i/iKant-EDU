@@ -3108,12 +3108,12 @@
       {
         "path": "contracts/documentation-reader-dod.json",
         "before": "100644 blob 5f7c1c3813e8da871847c532b0c7c28144f97271",
-        "after": "100644 blob 6739e683a8cdc5b035c9521563685a4f7a8e7627"
+        "after": "100644 blob 4294d4c5a4d8f0ed2f77147a4ea1e880355c183b"
       },
       {
         "path": "contracts/repository-simplification-decisions.json",
         "before": "100644 blob e9bbf64e100e678102d92548f25e3fd96a3bcdc4",
-        "after": "100644 blob d674a6251dd686f7b1c70cc8970255079c61ecfa"
+        "after": "100644 blob 02598d2a7fec5852e54c2ae76f9550cc717fc88d"
       },
       {
         "path": "project/INSTALL_SESSION_CHAT.md",
@@ -3128,7 +3128,7 @@
       {
         "path": "project/PROMPT.md",
         "before": "100644 blob ea3cbde6a158330ec697df936e868b178d44f708",
-        "after": "100644 blob 39e4b2b64b4e866973480e9ea3413eb3a148f096"
+        "after": "100644 blob 4a6450dde7fdcbc359614a8237fe6a6cb1c4aa1c"
       },
       {
         "path": "scripts/host-brand-plan.py",
@@ -3161,7 +3161,7 @@
     "decision": "REPLAN",
     "intent": "Make per-frame source-bound graphic preparation and prelaunch diary scope qualification operational while preserving original cognitive state, source identity and all oracles.",
     "before_assessment": "PR169 merged. User's ordinary field journey reported logo/avatar absent despite verified handoff and 36/36 local facts; private diary was blocked OPERATOR_PERMISSION_REQUIRED after carrier launch. Earlier diagnostic visibility and quality acceptance cannot establish adoption or grants.",
-    "after_assessment": "R4.5b exact nine source blobs transplanted. Laboratory cumulative 69 physical mutants rejected, restored baseline; fresh isolated replay confirms seven groups, 847 Python and 189 Node diary assertions, ten unchanged original plans, H0 pre-ZIP fixture, three isolated synthetic historical carrier launches and one blocked before launch; zero new turns or reports. Authentic native prepare/census and final voting CI pending; actual client and private scope remain open. Native handoff run 50755617489 failed inherited FIELD3 mutation oracle. Exact original-head diagnostic 50756783285 reproduced KeyError CORE.receipt.request_sha256. Strict semantic plan is now independently falsifiable; downstream binding remains mandatory in the public projection. Local eight physical semantic mutations rejected, four direct missing-fact negatives rejected, seven dedicated groups passed; no original plan change. New exact native qualification pending. Native repair qualification run 50757084603 passed original FIELD3 package test, all physical lesions, brand/diary tests, roadmap and census. Both old Product Integrity runs 50755617479 and 50755684434 additionally failed the direct identity prompt oracle and physical pr1_host_prompt_claim baseline. Restored protected literal anchors from BASE while retaining explicit bridge and prelaunch calls, 7998 UTF-8 bytes. No oracle changed; native prompt and final successor validation pending. Combined qualification 50758054824 exposed remaining OS/2 literal Display ESITO anchor; original exact phrase restored, final prompt 7994 bytes, no test changes. Combined qualification 50758407299 passed native prompt/source contracts, named identity oracles, five physical prompt mutants, FIELD3 and brand/diary oracles. Intermediate handoff 50758407328 failed K2H group; exact source inspection found required K2 lane: use verified anchor removed. Restored original K2 clause and preserved 7999-byte ceiling; K2H group and exact final successor requalification required.",
+    "after_assessment": "R4.5b exact nine source blobs transplanted. Laboratory cumulative 69 physical mutants rejected, restored baseline; fresh isolated replay confirms seven groups, 847 Python and 189 Node diary assertions, ten unchanged original plans, H0 pre-ZIP fixture, three isolated synthetic historical carrier launches and one blocked before launch; zero new turns or reports. Authentic native prepare/census and final voting CI pending; actual client and private scope remain open. Native handoff run 50755617489 failed inherited FIELD3 mutation oracle. Exact original-head diagnostic 50756783285 reproduced KeyError CORE.receipt.request_sha256. Strict semantic plan is now independently falsifiable; downstream binding remains mandatory in the public projection. Local eight physical semantic mutations rejected, four direct missing-fact negatives rejected, seven dedicated groups passed; no original plan change. New exact native qualification pending. Native repair qualification run 50757084603 passed original FIELD3 package test, all physical lesions, brand/diary tests, roadmap and census. Both old Product Integrity runs 50755617479 and 50755684434 additionally failed the direct identity prompt oracle and physical pr1_host_prompt_claim baseline. Restored protected literal anchors from BASE while retaining explicit bridge and prelaunch calls, 7998 UTF-8 bytes. No oracle changed; native prompt and final successor validation pending. Combined qualification 50758054824 exposed remaining OS/2 literal Display ESITO anchor; original exact phrase restored, final prompt 7994 bytes, no test changes. Combined qualification 50758407299 passed native prompt/source contracts, named identity oracles, five physical prompt mutants, FIELD3 and brand/diary oracles. Intermediate handoff 50758407328 failed K2H group; exact source inspection found required K2 lane: use verified anchor removed. Restored original K2 clause and preserved 7999-byte ceiling; K2H group and exact final successor requalification required. Exact HEAD 17b5de9c74b09fcb5bce8db4173b40479b230964 voting CI: 19/21 successful, Product Integrity push 50759012910 and pull_request 50759020410 failed the inherited Progressive bootstrap source owner oracle at consent only with operator grant. Restored that explicit permission prerequisite and retained the prelaunch helper, with the full real-grant/session-choice protocol in the unchanged installation guide; prompt remains 7999 UTF-8 bytes. Independent source-rule model rejects old prompt and all 16 literal removals; candidate positive passes. Native exact candidate tests, census, and complete final-head CI remain pending.",
     "next_action": "Execute native preparation, inventory, packet verification and census on authentic checkout; full final-head voting CI; fresh installed prompt plus actual client and independent permission/delivery witnesses. No merge.",
     "rollback": "Revert the authorized source successor and regenerate its governance for a fresh source pin only; never restart or replay a live session.",
     "external": "BLOCKED_EXTERNAL",
@@ -3256,6 +3256,12 @@
         "counterexample": "Both authentic Product Integrity runs failed the generic-checklist literal assertion and pr1_host_prompt_claim baseline; review found additional protected Host, H0 and R0 anchors removed. Base wording restored and exact byte limit preserved.",
         "oracle": "test/e2e.test.mjs; test/v5-prompt-mutant-sensitivity.test.mjs; test/handoff-link-live-contract.test.mjs; test/oneshell-r0-project-source.test.mjs; original physical falsifier",
         "status": "REFUTED"
+      },
+      {
+        "hypothesis": "R4.5b prompt compression preserves the inherited operator-consent source oracle",
+        "counterexample": "Exact HEAD 17b5de9c74b09fcb5bce8db4173b40479b230964 native Product Integrity runs 50759020410 and 50759012910 report missing consent only with operator grant. Candidate restores the assertion with no changes to tests or permission helper; modeled positive and 16 literal-removal negatives, native replay pending.",
+        "oracle": "test/progressive-bootstrap.test.mjs:143-148; exact native source test and final voting CI",
+        "status": "REFUTED"
       }
     ],
     "enterprise": {
@@ -3265,7 +3271,7 @@
       "next_obligation": "E2:H2-H6",
       "alternative": "Keep existing Host planner and source-bound contours; bind per-phase obligation outside original plan and provide direct recipe; preflight real private scopes before launching existing carrier, explicit opt-out only.",
       "risk": "Host adoption, native visibility, repeatability and actual private grants/delivery are external. No new authority. Native exact-head CI required.",
-      "survivors": "Authentic prepare/census/full voting CI, installed prompt readback, three new independent FIELD journeys, actual R0/R2 and accessible A, actual diary creation/delivery grants and receipt, independent review.",
+      "survivors": "Native preparation/census and full exact successor voting CI; installed prompt readback, three independent FIELD journeys, R0/R2 and accessible A, actual diary creation/delivery grants and receipt, independent review.",
       "stop_or_replan_reason": "Post-PR169 ordinary field counterexample and prelaunch permission gap require R4.5b Host-only change, not Core or grant bypass.",
       "impacts": {
         "BOOTSTRAP": {
@@ -3277,13 +3283,14 @@
             "project/PROMPT.md"
           ],
           "reason": "Host-only per-frame brand obligation and authoring recipe, prelaunch diary choice and scoped permission preparation; preserved Core, carrier, assets, ABI and voting oracles.",
-          "consumer_evidence": "Exact source preimages and postimages; clean 7-group replay, 847 Python and 189 Node diary assertions, parity of 10 original plans, 3 isolated synthetic carrier launches; full native checks and actual Host permissions pending. Native FIELD3 failure reproduced and layer-isolated correction locally verified; native successor pending. Protected prompt anchors restored against BASE; full native successor validation pending.",
+          "consumer_evidence": "Exact source preimages and postimages; clean 7-group replay, 847 Python and 189 Node diary assertions, parity of 10 original plans, 3 isolated synthetic carrier launches; full native checks and actual Host permissions pending. Native FIELD3 failure reproduced and layer-isolated correction locally verified; native successor pending. Protected prompt anchors restored against BASE; full native successor validation pending. Exact predecessor CI 19/21; protected consent prerequisite restored within 7999-byte ceiling; native successor replay pending.",
           "oracles": [
             "test/host-brand-surface.test.mjs",
             "test/oneshell-field3-test.py",
             "test/diary-single-consent.test.mjs",
             "test/diary-postturn-delivery.test.mjs",
-            "test/session-handoff.test.mjs"
+            "test/session-handoff.test.mjs",
+            "test/progressive-bootstrap.test.mjs"
           ]
         },
         "HANDOFF": {
@@ -3295,13 +3302,14 @@
             "project/PROMPT.md"
           ],
           "reason": "Host-only per-frame brand obligation and authoring recipe, prelaunch diary choice and scoped permission preparation; preserved Core, carrier, assets, ABI and voting oracles.",
-          "consumer_evidence": "Exact source preimages and postimages; clean 7-group replay, 847 Python and 189 Node diary assertions, parity of 10 original plans, 3 isolated synthetic carrier launches; full native checks and actual Host permissions pending. Native FIELD3 failure reproduced and layer-isolated correction locally verified; native successor pending. Protected prompt anchors restored against BASE; full native successor validation pending.",
+          "consumer_evidence": "Exact source preimages and postimages; clean 7-group replay, 847 Python and 189 Node diary assertions, parity of 10 original plans, 3 isolated synthetic carrier launches; full native checks and actual Host permissions pending. Native FIELD3 failure reproduced and layer-isolated correction locally verified; native successor pending. Protected prompt anchors restored against BASE; full native successor validation pending. Exact predecessor CI 19/21; protected consent prerequisite restored within 7999-byte ceiling; native successor replay pending.",
           "oracles": [
             "test/host-brand-surface.test.mjs",
             "test/oneshell-field3-test.py",
             "test/diary-single-consent.test.mjs",
             "test/diary-postturn-delivery.test.mjs",
-            "test/session-handoff.test.mjs"
+            "test/session-handoff.test.mjs",
+            "test/progressive-bootstrap.test.mjs"
           ]
         },
         "PROMPT": {
@@ -3312,13 +3320,14 @@
             "project/PROMPT.md"
           ],
           "reason": "Host-only per-frame brand obligation and authoring recipe, prelaunch diary choice and scoped permission preparation; preserved Core, carrier, assets, ABI and voting oracles.",
-          "consumer_evidence": "Exact source preimages and postimages; clean 7-group replay, 847 Python and 189 Node diary assertions, parity of 10 original plans, 3 isolated synthetic carrier launches; full native checks and actual Host permissions pending. Native FIELD3 failure reproduced and layer-isolated correction locally verified; native successor pending. Protected prompt anchors restored against BASE; full native successor validation pending.",
+          "consumer_evidence": "Exact source preimages and postimages; clean 7-group replay, 847 Python and 189 Node diary assertions, parity of 10 original plans, 3 isolated synthetic carrier launches; full native checks and actual Host permissions pending. Native FIELD3 failure reproduced and layer-isolated correction locally verified; native successor pending. Protected prompt anchors restored against BASE; full native successor validation pending. Exact predecessor CI 19/21; protected consent prerequisite restored within 7999-byte ceiling; native successor replay pending.",
           "oracles": [
             "test/host-brand-surface.test.mjs",
             "test/oneshell-field3-test.py",
             "test/diary-single-consent.test.mjs",
             "test/diary-postturn-delivery.test.mjs",
-            "test/session-handoff.test.mjs"
+            "test/session-handoff.test.mjs",
+            "test/progressive-bootstrap.test.mjs"
           ]
         },
         "ONESHELL": {
@@ -3363,13 +3372,14 @@
             "project/PROMPT.md"
           ],
           "reason": "Host-only per-frame brand obligation and authoring recipe, prelaunch diary choice and scoped permission preparation; preserved Core, carrier, assets, ABI and voting oracles.",
-          "consumer_evidence": "Exact source preimages and postimages; clean 7-group replay, 847 Python and 189 Node diary assertions, parity of 10 original plans, 3 isolated synthetic carrier launches; full native checks and actual Host permissions pending. Native FIELD3 failure reproduced and layer-isolated correction locally verified; native successor pending. Protected prompt anchors restored against BASE; full native successor validation pending.",
+          "consumer_evidence": "Exact source preimages and postimages; clean 7-group replay, 847 Python and 189 Node diary assertions, parity of 10 original plans, 3 isolated synthetic carrier launches; full native checks and actual Host permissions pending. Native FIELD3 failure reproduced and layer-isolated correction locally verified; native successor pending. Protected prompt anchors restored against BASE; full native successor validation pending. Exact predecessor CI 19/21; protected consent prerequisite restored within 7999-byte ceiling; native successor replay pending.",
           "oracles": [
             "test/host-brand-surface.test.mjs",
             "test/oneshell-field3-test.py",
             "test/diary-single-consent.test.mjs",
             "test/diary-postturn-delivery.test.mjs",
-            "test/session-handoff.test.mjs"
+            "test/session-handoff.test.mjs",
+            "test/progressive-bootstrap.test.mjs"
           ]
         }
       },
