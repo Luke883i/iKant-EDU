@@ -414,7 +414,7 @@ def canonical_hash(value):
     return sha(json.dumps(value,ensure_ascii=False,sort_keys=True,separators=(',',':'),allow_nan=False))
 
 
-def field3_projection(frame, matrix, capability='markdown_only'):
+def field3_plan(frame, matrix, capability='markdown_only'):
     """Strict adoption view. Actual native delivery and independent identity stay open."""
     spec = matrix.get('field3_profile') or {}
     need(spec.get('schema')=='ikant-field-adoption-profile/1' and spec.get('native_attestation')=='EXTERNAL_ONLY'
@@ -484,6 +484,43 @@ def field3_projection(frame, matrix, capability='markdown_only'):
                  'required_matched':len(required & set(fields)),'atom_inventory_sha256':canonical_hash(plan['atoms']),
                  'native_delivery':'NOT_ATTESTED','requested_capability':capability})
     return {'plan':plan,'plan_sha256':canonical_hash(plan),'authored_match':'NOT_ATTESTED','native_delivery':'NOT_ATTESTED'}
+
+
+def field3_projection(frame, matrix, capability='markdown_only'):
+    """Bind branding after the independently falsifiable strict semantic plan."""
+    result=field3_plan(frame,matrix,capability)
+    result['brand_obligation']=brand_obligation(result)
+    return result
+
+
+def brand_obligation(expected):
+    """Phase binding for the Host bridge. Not fresh admission, rendering or a grant."""
+    plan=expected['plan']
+    digest=canonical_hash(plan)
+    need(expected.get('plan_sha256')==digest and plan.get('profile')=='FIELD/3'
+         and type(plan.get('authority')) is int and plan.get('authority')==0 and plan.get('order')==KEYS and plan.get('frame_count')==1
+         and plan.get('native_ui_attested') is False and plan.get('native_delivery')=='NOT_ATTESTED', 'BRAND_PLAN_INVALID')
+    atoms=plan['atoms']; heads=[a['value'] for a in atoms if a['id']=='HOST.source_head']
+    need(len(heads)==1 and typed_value(heads[0],'git'), 'BRAND_HEAD_INVALID')
+    phase=plan['phase']; answer=plan['A']; need(type(answer) is str and phase in ('H0_INITIAL','H0_REFRESH','H1_BLOCKED','H2_CONSENT','READY','HOST_ONLY','NO_NEW_A','ADMITTED','UNRESOLVED') and bool(answer)==(phase in ('ADMITTED','UNRESOLVED')),'BRAND_A_INVALID')
+    required=phase=='ADMITTED'
+    if answer:
+        answers=[a['value'] for a in atoms if a['id']=='CORE.receipt.answer_sha256']
+        need(bool(answer) and answers==[sha(answer)],'BRAND_A_DIGEST_INVALID')
+    need(plan['assets']['logo']['placement_required'] is True and
+         plan['assets']['voice']['placement_required'] is required,'BRAND_ROLE_INVALID')
+    owner_binding=None
+    if required:
+        facts={a['id']:a['value'] for a in atoms}
+        owner_binding={'head':heads[0],'turn':facts.get('CORE.receipt.turn'),'seq':facts.get('CORE.receipt.seq'),
+                       'answer_sha256':sha(answer),'request_sha256':facts.get('CORE.receipt.request_sha256'),
+                       'state_sha256':facts.get('CORE.receipt.state_sha256'),'new_turn':True}
+        need(all(typed_value(owner_binding[k],'positive') for k in ('turn','seq')) and
+             all(typed_value(owner_binding[k],'sha256') for k in ('answer_sha256','request_sha256','state_sha256')),'BRAND_OWNER_BINDING_INVALID')
+    return {'schema':'ikant-host-brand-obligation/1','head':heads[0], 'phase':phase,
+            'plan_sha256':digest,'A_sha256':sha(answer) if answer else None,
+            'roles':['logo','voice'] if required else ['logo'], 'owner_binding':owner_binding, 'fresh_admission':'HOST_OBSERVATION_REQUIRED' if required else 'NOT_APPLICABLE',
+            'authority':0,'native_visibility':'NOT_ATTESTED'}
 
 
 def composition_contract(expected):

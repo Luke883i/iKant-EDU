@@ -1,14 +1,14 @@
 {
   "schema": "ikant-roadmap-reconciliation/1",
-  "base_head": "f896596419dc1ea44c75f01009c72c28442fd871",
+  "base_head": "0233384dd84df724a1b6f7717f8fdcb9c10fb94c",
   "benchmark_blob": "24378f0428fefe3dcdbe4caa546c7f11b8b4cc54",
   "candidate_blob": "24378f0428fefe3dcdbe4caa546c7f11b8b4cc54",
   "source_status": "SESSION_PROPOSAL_REPORTED",
-  "origin": "R4.4 cumulative Edge, geometry and Refinement III laboratory proposal, authorized transplant and bounded human diagnostic acceptance; exact authenticated Git object comparison; native verification required.",
+  "origin": "R4.5b Practical Adoption exact laboratory successor and preserved prior recorded session; comparator executed on authenticated source, native checkout verification still required.",
   "authority": "PROPOSAL_ONLY_NO_APPROVAL",
   "relay": "REQUIRED_NOT_ATTESTED",
   "selected": "E2:H2-H6",
-  "next_action": "Run authentic native preparation, inventory, census and final-head voting CI; qualify actual new admitted R0/R2 and accessible repeatability separately; no merge.",
+  "next_action": "Execute native preparation, inventory, packet verification and census on authentic checkout; full final-head voting CI; fresh installed prompt plus actual client and independent permission/delivery witnesses. No merge.",
   "session": {
     "global": [
       {
@@ -628,6 +628,160 @@
         "negative": "Wrong role/source/pin/profile, altered geometry or decoder, invalid bounds/opacity, no admission, unscoped/denied/aliased adapter, false visibility or silent degradation must fail. A diagnostic quality witness is not actual native R2 or repeatability.",
         "oracle": "test/host-brand-surface.test.mjs; R4.4 Refinement III cumulative lab digest d2f984e0b44558aeea77ce6fa6af5df8b30e4953143d8cb6186542e56e4364a3; separate actual client witness",
         "rollback": "Disable inline_contour_512 on a qualified fresh pin; preserve original routes and existing EDGE, no live replay or state change."
+      },
+      {
+        "id": "R45.D01",
+        "title": "Canonical asset identity and H0 acquisition",
+        "scope": "SOURCE+TARGET_RUNTIME",
+        "status": "PARTIAL",
+        "positive": "2 exact PNGs verified locally; actual authorized pre-ZIP acquisition and source of helper in new client remain to witness.",
+        "negative": "Wrong bytes, pin, rights or source cannot authorize display.",
+        "owner": "Existing Host presentation owner; independent observer for external facts",
+        "oracle": "test/host-brand-surface.test.mjs; actual client witness for external leaves; native repository gates",
+        "rollback": "Revert authorized source successor on a fresh pin; preserve A, session, diary and prior gates; never replay a live turn."
+      },
+      {
+        "id": "R45.D02",
+        "title": "Per-frame mandatory brand evaluation",
+        "scope": "SOURCE+TARGET_RUNTIME+EXTERNAL",
+        "status": "PARTIAL",
+        "positive": "All 9 modeled phases and local compiler binding, with exact omission reasons; actual Host adoption remains open.",
+        "negative": "Missing brand obligation, stale owner or no evaluation must not count as complete.",
+        "owner": "Existing Host presentation owner; independent observer for external facts",
+        "oracle": "test/host-brand-surface.test.mjs; actual client witness for external leaves; native repository gates",
+        "rollback": "Revert authorized source successor on a fresh pin; preserve A, session, diary and prior gates; never replay a live turn."
+      },
+      {
+        "id": "R45.D03",
+        "title": "Refinement III exact geometric inputs",
+        "scope": "SOURCE+TARGET_RUNTIME",
+        "status": "PASS_SCOPED_LAB",
+        "positive": "Two unchanged geometry and decoded path pins replayed; no geometry substitution.",
+        "negative": "Rehashed corrupt contour, wrong role, decoder or path must fail.",
+        "owner": "Existing Host presentation owner; independent observer for external facts",
+        "oracle": "test/host-brand-surface.test.mjs; actual client witness for external leaves; native repository gates",
+        "rollback": "Revert authorized source successor on a fresh pin; preserve A, session, diary and prior gates; never replay a live turn."
+      },
+      {
+        "id": "R45.D04",
+        "title": "Visible R0 in H0 H2 READY ADMITTED",
+        "scope": "EXTERNAL",
+        "status": "BLOCKED_EXTERNAL",
+        "positive": "4/4 actual phase witnesses in every acceptance journey.",
+        "negative": "Title only, omitted icon, separate preview or local pixels do not close.",
+        "owner": "Existing Host presentation owner; independent observer for external facts",
+        "oracle": "test/host-brand-surface.test.mjs; actual client witness for external leaves; native repository gates",
+        "rollback": "Revert authorized source successor on a fresh pin; preserve A, session, diary and prior gates; never replay a live turn."
+      },
+      {
+        "id": "R45.D05",
+        "title": "Visible R2 with fresh original A",
+        "scope": "EXTERNAL",
+        "status": "BLOCKED_EXTERNAL",
+        "positive": "Every fresh qualified test turn has frame-bound actual avatar beside A.",
+        "negative": "No synthetic A or earlier owner reused as proof.",
+        "owner": "Existing Host presentation owner; independent observer for external facts",
+        "oracle": "test/host-brand-surface.test.mjs; actual client witness for external leaves; native repository gates",
+        "rollback": "Revert authorized source successor on a fresh pin; preserve A, session, diary and prior gates; never replay a live turn."
+      },
+      {
+        "id": "R45.D06",
+        "title": "No avatar without fresh admission",
+        "scope": "SOURCE+TARGET_RUNTIME",
+        "status": "PASS_SCOPED_LAB",
+        "positive": "All modeled nonturn and unresolved phases, stale owner and mismatched digest rejected.",
+        "negative": "No fresh owner, no avatar; no replay.",
+        "owner": "Existing Host presentation owner; independent observer for external facts",
+        "oracle": "test/host-brand-surface.test.mjs; actual client witness for external leaves; native repository gates",
+        "rollback": "Revert authorized source successor on a fresh pin; preserve A, session, diary and prior gates; never replay a live turn."
+      },
+      {
+        "id": "R45.D07",
+        "title": "Preservation of A and machine frame",
+        "scope": "SOURCE+TARGET_RUNTIME",
+        "status": "PASS_SCOPED_LAB",
+        "positive": "10 exact original plan/hash/contract comparisons, actual local XML text readback.",
+        "negative": "Altered A, wrong slot order, extra frame or wrong placement rejected.",
+        "owner": "Existing Host presentation owner; independent observer for external facts",
+        "oracle": "test/host-brand-surface.test.mjs; actual client witness for external leaves; native repository gates",
+        "rollback": "Revert authorized source successor on a fresh pin; preserve A, session, diary and prior gates; never replay a live turn."
+      },
+      {
+        "id": "R45.D08",
+        "title": "Traceable selection and author outcome",
+        "scope": "SOURCE+TARGET_RUNTIME",
+        "status": "PASS_SCOPED_LAB",
+        "positive": "Explicit per-role reasons, one bounded callback, no visibility from report.",
+        "negative": "First-attempt missing, invalid report, uncertainty or fake visibility rejected.",
+        "owner": "Existing Host presentation owner; independent observer for external facts",
+        "oracle": "test/host-brand-surface.test.mjs; actual client witness for external leaves; native repository gates",
+        "rollback": "Revert authorized source successor on a fresh pin; preserve A, session, diary and prior gates; never replay a live turn."
+      },
+      {
+        "id": "R45.D09",
+        "title": "Repeatability in fresh independent sessions",
+        "scope": "EXTERNAL",
+        "status": "BLOCKED_EXTERNAL",
+        "positive": "At least 3 independently observed new sessions with installed prompt readback.",
+        "negative": "Prior diagnostic or one session cannot close.",
+        "owner": "Existing Host presentation owner; independent observer for external facts",
+        "oracle": "test/host-brand-surface.test.mjs; actual client witness for external leaves; native repository gates",
+        "rollback": "Revert authorized source successor on a fresh pin; preserve A, session, diary and prior gates; never replay a live turn."
+      },
+      {
+        "id": "R45.D10",
+        "title": "Native accessibility and visual fidelity",
+        "scope": "EXTERNAL",
+        "status": "BLOCKED_EXTERNAL",
+        "positive": "Actual light/dark client, text selectable, quality accepted at normal zoom.",
+        "negative": "No screenshot-only A or synthetic local acceptance.",
+        "owner": "Existing Host presentation owner; independent observer for external facts",
+        "oracle": "test/host-brand-surface.test.mjs; actual client witness for external leaves; native repository gates",
+        "rollback": "Revert authorized source successor on a fresh pin; preserve A, session, diary and prior gates; never replay a live turn."
+      },
+      {
+        "id": "R45.D11",
+        "title": "Exact native governance and regression CI",
+        "scope": "SOURCE+TARGET_RUNTIME",
+        "status": "PARTIAL",
+        "positive": "6 dedicated groups, 832 Python checks, 57 physical mutants and restored controls; full authentic native successor checks pending.",
+        "negative": "No inherited oracle removal, no stale census/packet, no false CI.",
+        "owner": "Existing Host presentation owner; independent observer for external facts",
+        "oracle": "test/host-brand-surface.test.mjs; actual client witness for external leaves; native repository gates",
+        "rollback": "Revert authorized source successor on a fresh pin; preserve A, session, diary and prior gates; never replay a live turn."
+      },
+      {
+        "id": "R45.D12",
+        "title": "Direct contour authoring recipe",
+        "scope": "SOURCE+TARGET_RUNTIME+EXTERNAL",
+        "status": "PARTIAL",
+        "positive": "Exact source recipe and paths, local test; actual client adoption still required.",
+        "negative": "No invented capability, no stale A, unresolved must not author.",
+        "owner": "Existing Host owner; independent observer for external permission and delivery",
+        "oracle": "test/host-brand-surface.test.mjs; actual carrier controls; exact final-head native gates",
+        "rollback": "Reverse reviewed successor on fresh pin; no live restart/replay; preserve consent and state."
+      },
+      {
+        "id": "R45.D13",
+        "title": "Diary prelaunch choice and independent scoped grants",
+        "scope": "SOURCE+TARGET_RUNTIME+EXTERNAL",
+        "status": "PARTIAL",
+        "positive": "189 local assertions and actual historical synthetic carrier readiness; real permission and delivery remain external.",
+        "negative": "No grant from consent or directory; no launch when blocked; no automatic opt-out.",
+        "owner": "Existing Host owner; independent observer for external permission and delivery",
+        "oracle": "test/host-brand-surface.test.mjs; actual carrier controls; exact final-head native gates",
+        "rollback": "Reverse reviewed successor on fresh pin; no live restart/replay; preserve consent and state."
+      },
+      {
+        "id": "R45.D14",
+        "title": "Authentic native qualification runner",
+        "scope": "SOURCE+TARGET_RUNTIME+EXTERNAL",
+        "status": "PARTIAL",
+        "positive": "Guard rejects incomplete fixture; actual checkout prepare, census and exact-head CI pending.",
+        "negative": "No fabricated native receipt or stale BASE.",
+        "owner": "Existing Host owner; independent observer for external permission and delivery",
+        "oracle": "test/host-brand-surface.test.mjs; actual carrier controls; exact final-head native gates",
+        "rollback": "Reverse reviewed successor on fresh pin; no live restart/replay; preserve consent and state."
       }
     ],
     "reticulum": [
@@ -917,6 +1071,55 @@
         "owner": "Existing Host and actual client observer",
         "oracle": "Exact source-bound decoder output hashes plus current native CI and actual frame-bound client evidence",
         "rollback": "Select another eligible original route or truthful title/EDGE, never retry a denied/uncertain effect."
+      },
+      {
+        "id": "R45.BRIDGE_LOCAL",
+        "title": "Per-frame source-bound evaluation and authoring are not native delivery",
+        "needs": [
+          "R45.D01",
+          "R45.D02",
+          "R45.D03",
+          "R45.D06",
+          "R45.D07",
+          "R45.D08"
+        ],
+        "scope": "SOURCE+TARGET_RUNTIME",
+        "status": "PARTIAL",
+        "owner": "Existing Host presentation owner; independent observer for external facts",
+        "oracle": "test/host-brand-surface.test.mjs; actual client witness for external leaves; native repository gates",
+        "rollback": "Revert authorized source successor on a fresh pin; preserve A, session, diary and prior gates; never replay a live turn."
+      },
+      {
+        "id": "R45.FIELD_AND",
+        "title": "Actual field adoption requires all client and governance witnesses",
+        "needs": [
+          "R45.BRIDGE_LOCAL",
+          "R45.D04",
+          "R45.D05",
+          "R45.D09",
+          "R45.D10",
+          "R45.D11"
+        ],
+        "scope": "SOURCE+TARGET_RUNTIME+EXTERNAL",
+        "status": "BLOCKED_EXTERNAL",
+        "owner": "Existing Host presentation owner; independent observer for external facts",
+        "oracle": "test/host-brand-surface.test.mjs; actual client witness for external leaves; native repository gates",
+        "rollback": "Revert authorized source successor on a fresh pin; preserve A, session, diary and prior gates; never replay a live turn."
+      },
+      {
+        "id": "R45.PRACTICAL_ADOPTION_AND",
+        "title": "Operational adoption and private launch prerequisites",
+        "needs": [
+          "R45.D12",
+          "R45.D13",
+          "R45.D14",
+          "R45.FIELD_AND"
+        ],
+        "scope": "SOURCE+TARGET_RUNTIME+EXTERNAL",
+        "status": "PARTIAL",
+        "owner": "Existing Host owner; independent observer for external permission and delivery",
+        "oracle": "test/host-brand-surface.test.mjs; actual carrier controls; exact final-head native gates",
+        "rollback": "Reverse reviewed successor on fresh pin; no live restart/replay; preserve consent and state."
       }
     ],
     "local": [
@@ -967,6 +1170,20 @@
         "owner": "Existing repository owners",
         "oracle": "scripts/roadmap-alignment.mjs; native voting CI",
         "rollback": "Revert exact source and regenerate governance on new HEAD."
+      },
+      {
+        "id": "R45.TRANSPLANT",
+        "title": "Qualify minimal R4.5 Host-only source successor",
+        "needs": [
+          "R45.BRIDGE_LOCAL"
+        ],
+        "scope": "SOURCE+TARGET_RUNTIME",
+        "status": "PROPOSED",
+        "positive": "Exact source overlays and existing native prepare, inventory, census and inherited voting CI; no remote writes in lab.",
+        "negative": "Stop if base, expected blobs, native regression or external authority diverge.",
+        "owner": "Existing Host presentation owner; independent observer for external facts",
+        "oracle": "test/host-brand-surface.test.mjs; actual client witness for external leaves; native repository gates",
+        "rollback": "Revert authorized source successor on a fresh pin; preserve A, session, diary and prior gates; never replay a live turn."
       }
     ]
   },
@@ -1249,6 +1466,62 @@
         "fields": []
       },
       {
+        "id": "SESSION_ONLY:GLOBAL:R45.D01",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:GLOBAL:R45.D02",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:GLOBAL:R45.D03",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:GLOBAL:R45.D04",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:GLOBAL:R45.D05",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:GLOBAL:R45.D06",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:GLOBAL:R45.D07",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:GLOBAL:R45.D08",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:GLOBAL:R45.D09",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:GLOBAL:R45.D10",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:GLOBAL:R45.D11",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:GLOBAL:R45.D12",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:GLOBAL:R45.D13",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:GLOBAL:R45.D14",
+        "fields": []
+      },
+      {
         "id": "REPO_ONLY:RETICULUM:AUDIT4",
         "fields": []
       },
@@ -1365,6 +1638,18 @@
         "fields": []
       },
       {
+        "id": "SESSION_ONLY:RETICULUM:R45.BRIDGE_LOCAL",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:RETICULUM:R45.FIELD_AND",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:RETICULUM:R45.PRACTICAL_ADOPTION_AND",
+        "fields": []
+      },
+      {
         "id": "REPO_ONLY:RETICULUM:SOURCE_ORACLES",
         "fields": []
       },
@@ -1400,6 +1685,10 @@
       },
       {
         "id": "SESSION_ONLY:LOCAL:R44.TRANSPLANT",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:LOCAL:R45.TRANSPLANT",
         "fields": []
       },
       {
@@ -1693,6 +1982,62 @@
         "fields": []
       },
       {
+        "id": "SESSION_ONLY:GLOBAL:R45.D01",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:GLOBAL:R45.D02",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:GLOBAL:R45.D03",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:GLOBAL:R45.D04",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:GLOBAL:R45.D05",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:GLOBAL:R45.D06",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:GLOBAL:R45.D07",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:GLOBAL:R45.D08",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:GLOBAL:R45.D09",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:GLOBAL:R45.D10",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:GLOBAL:R45.D11",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:GLOBAL:R45.D12",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:GLOBAL:R45.D13",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:GLOBAL:R45.D14",
+        "fields": []
+      },
+      {
         "id": "REPO_ONLY:RETICULUM:AUDIT4",
         "fields": []
       },
@@ -1809,6 +2154,18 @@
         "fields": []
       },
       {
+        "id": "SESSION_ONLY:RETICULUM:R45.BRIDGE_LOCAL",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:RETICULUM:R45.FIELD_AND",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:RETICULUM:R45.PRACTICAL_ADOPTION_AND",
+        "fields": []
+      },
+      {
         "id": "REPO_ONLY:RETICULUM:SOURCE_ORACLES",
         "fields": []
       },
@@ -1844,6 +2201,10 @@
       },
       {
         "id": "SESSION_ONLY:LOCAL:R44.TRANSPLANT",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:LOCAL:R45.TRANSPLANT",
         "fields": []
       },
       {
@@ -2349,10 +2710,100 @@
       "evidence": "R4.4 Edge Qualification bundle sha256:224b2826695a56d5f9050b41117e69ae01fdd46dd590ebcf9695375cffbdae2f; exact source and native CI pending."
     },
     {
+      "id": "SESSION_ONLY:GLOBAL:R45.D01",
+      "action": "KEEP_GAP",
+      "reason": "Retain R4.5b operational and external obligations separately; no historical gate closure or native promotion.",
+      "evidence": "R4.5b Practical Adoption lab sha256:460b056089d8de6c3cf72be7e0562c7ca5fdaf931d19699e296d9bac2915dc0c; exact nine source blobs and fresh isolated replay; authentic native final CI and actual client/grants pending."
+    },
+    {
+      "id": "SESSION_ONLY:GLOBAL:R45.D02",
+      "action": "KEEP_GAP",
+      "reason": "Retain R4.5b operational and external obligations separately; no historical gate closure or native promotion.",
+      "evidence": "R4.5b Practical Adoption lab sha256:460b056089d8de6c3cf72be7e0562c7ca5fdaf931d19699e296d9bac2915dc0c; exact nine source blobs and fresh isolated replay; authentic native final CI and actual client/grants pending."
+    },
+    {
+      "id": "SESSION_ONLY:GLOBAL:R45.D03",
+      "action": "KEEP_GAP",
+      "reason": "Retain R4.5b operational and external obligations separately; no historical gate closure or native promotion.",
+      "evidence": "R4.5b Practical Adoption lab sha256:460b056089d8de6c3cf72be7e0562c7ca5fdaf931d19699e296d9bac2915dc0c; exact nine source blobs and fresh isolated replay; authentic native final CI and actual client/grants pending."
+    },
+    {
+      "id": "SESSION_ONLY:GLOBAL:R45.D04",
+      "action": "KEEP_GAP",
+      "reason": "Retain R4.5b operational and external obligations separately; no historical gate closure or native promotion.",
+      "evidence": "R4.5b Practical Adoption lab sha256:460b056089d8de6c3cf72be7e0562c7ca5fdaf931d19699e296d9bac2915dc0c; exact nine source blobs and fresh isolated replay; authentic native final CI and actual client/grants pending."
+    },
+    {
+      "id": "SESSION_ONLY:GLOBAL:R45.D05",
+      "action": "KEEP_GAP",
+      "reason": "Retain R4.5b operational and external obligations separately; no historical gate closure or native promotion.",
+      "evidence": "R4.5b Practical Adoption lab sha256:460b056089d8de6c3cf72be7e0562c7ca5fdaf931d19699e296d9bac2915dc0c; exact nine source blobs and fresh isolated replay; authentic native final CI and actual client/grants pending."
+    },
+    {
+      "id": "SESSION_ONLY:GLOBAL:R45.D06",
+      "action": "KEEP_GAP",
+      "reason": "Retain R4.5b operational and external obligations separately; no historical gate closure or native promotion.",
+      "evidence": "R4.5b Practical Adoption lab sha256:460b056089d8de6c3cf72be7e0562c7ca5fdaf931d19699e296d9bac2915dc0c; exact nine source blobs and fresh isolated replay; authentic native final CI and actual client/grants pending."
+    },
+    {
+      "id": "SESSION_ONLY:GLOBAL:R45.D07",
+      "action": "KEEP_GAP",
+      "reason": "Retain R4.5b operational and external obligations separately; no historical gate closure or native promotion.",
+      "evidence": "R4.5b Practical Adoption lab sha256:460b056089d8de6c3cf72be7e0562c7ca5fdaf931d19699e296d9bac2915dc0c; exact nine source blobs and fresh isolated replay; authentic native final CI and actual client/grants pending."
+    },
+    {
+      "id": "SESSION_ONLY:GLOBAL:R45.D08",
+      "action": "KEEP_GAP",
+      "reason": "Retain R4.5b operational and external obligations separately; no historical gate closure or native promotion.",
+      "evidence": "R4.5b Practical Adoption lab sha256:460b056089d8de6c3cf72be7e0562c7ca5fdaf931d19699e296d9bac2915dc0c; exact nine source blobs and fresh isolated replay; authentic native final CI and actual client/grants pending."
+    },
+    {
+      "id": "SESSION_ONLY:GLOBAL:R45.D09",
+      "action": "KEEP_GAP",
+      "reason": "Retain R4.5b operational and external obligations separately; no historical gate closure or native promotion.",
+      "evidence": "R4.5b Practical Adoption lab sha256:460b056089d8de6c3cf72be7e0562c7ca5fdaf931d19699e296d9bac2915dc0c; exact nine source blobs and fresh isolated replay; authentic native final CI and actual client/grants pending."
+    },
+    {
+      "id": "SESSION_ONLY:GLOBAL:R45.D10",
+      "action": "KEEP_GAP",
+      "reason": "Retain R4.5b operational and external obligations separately; no historical gate closure or native promotion.",
+      "evidence": "R4.5b Practical Adoption lab sha256:460b056089d8de6c3cf72be7e0562c7ca5fdaf931d19699e296d9bac2915dc0c; exact nine source blobs and fresh isolated replay; authentic native final CI and actual client/grants pending."
+    },
+    {
+      "id": "SESSION_ONLY:GLOBAL:R45.D11",
+      "action": "KEEP_GAP",
+      "reason": "Retain R4.5b operational and external obligations separately; no historical gate closure or native promotion.",
+      "evidence": "R4.5b Practical Adoption lab sha256:460b056089d8de6c3cf72be7e0562c7ca5fdaf931d19699e296d9bac2915dc0c; exact nine source blobs and fresh isolated replay; authentic native final CI and actual client/grants pending."
+    },
+    {
+      "id": "SESSION_ONLY:GLOBAL:R45.D12",
+      "action": "KEEP_GAP",
+      "reason": "Retain R4.5b operational and external obligations separately; no historical gate closure or native promotion.",
+      "evidence": "R4.5b Practical Adoption lab sha256:460b056089d8de6c3cf72be7e0562c7ca5fdaf931d19699e296d9bac2915dc0c; exact nine source blobs and fresh isolated replay; authentic native final CI and actual client/grants pending."
+    },
+    {
+      "id": "SESSION_ONLY:GLOBAL:R45.D13",
+      "action": "KEEP_GAP",
+      "reason": "Retain R4.5b operational and external obligations separately; no historical gate closure or native promotion.",
+      "evidence": "R4.5b Practical Adoption lab sha256:460b056089d8de6c3cf72be7e0562c7ca5fdaf931d19699e296d9bac2915dc0c; exact nine source blobs and fresh isolated replay; authentic native final CI and actual client/grants pending."
+    },
+    {
+      "id": "SESSION_ONLY:GLOBAL:R45.D14",
+      "action": "KEEP_GAP",
+      "reason": "Retain R4.5b operational and external obligations separately; no historical gate closure or native promotion.",
+      "evidence": "R4.5b Practical Adoption lab sha256:460b056089d8de6c3cf72be7e0562c7ca5fdaf931d19699e296d9bac2915dc0c; exact nine source blobs and fresh isolated replay; authentic native final CI and actual client/grants pending."
+    },
+    {
       "id": "SESSION_ONLY:LOCAL:R44.TRANSPLANT",
       "action": "KEEP_GAP",
       "reason": "Retain R4.4 bounded Host qualification separately from the canonical route; no historical AND closure or native promotion.",
       "evidence": "R4.4 Edge Qualification bundle sha256:224b2826695a56d5f9050b41117e69ae01fdd46dd590ebcf9695375cffbdae2f; exact source and native CI pending."
+    },
+    {
+      "id": "SESSION_ONLY:LOCAL:R45.TRANSPLANT",
+      "action": "KEEP_GAP",
+      "reason": "Retain R4.5b operational and external obligations separately; no historical gate closure or native promotion.",
+      "evidence": "R4.5b Practical Adoption lab sha256:460b056089d8de6c3cf72be7e0562c7ca5fdaf931d19699e296d9bac2915dc0c; exact nine source blobs and fresh isolated replay; authentic native final CI and actual client/grants pending."
     },
     {
       "id": "SESSION_ONLY:RETICULUM:R2.N1",
@@ -2485,6 +2936,24 @@
       "action": "KEEP_GAP",
       "reason": "Keep accepted diagnostic visual quality, exact source replay and actual native frame acceptance separate; no canonical historical AND closure.",
       "evidence": "R4.4 Refinement III lab digest d2f984e0b44558aeea77ce6fa6af5df8b30e4953143d8cb6186542e56e4364a3; user accepted diagnostic quality; actual new admitted R2 and final-head CI open."
+    },
+    {
+      "id": "SESSION_ONLY:RETICULUM:R45.BRIDGE_LOCAL",
+      "action": "KEEP_GAP",
+      "reason": "Retain R4.5b operational and external obligations separately; no historical gate closure or native promotion.",
+      "evidence": "R4.5b Practical Adoption lab sha256:460b056089d8de6c3cf72be7e0562c7ca5fdaf931d19699e296d9bac2915dc0c; exact nine source blobs and fresh isolated replay; authentic native final CI and actual client/grants pending."
+    },
+    {
+      "id": "SESSION_ONLY:RETICULUM:R45.FIELD_AND",
+      "action": "KEEP_GAP",
+      "reason": "Retain R4.5b operational and external obligations separately; no historical gate closure or native promotion.",
+      "evidence": "R4.5b Practical Adoption lab sha256:460b056089d8de6c3cf72be7e0562c7ca5fdaf931d19699e296d9bac2915dc0c; exact nine source blobs and fresh isolated replay; authentic native final CI and actual client/grants pending."
+    },
+    {
+      "id": "SESSION_ONLY:RETICULUM:R45.PRACTICAL_ADOPTION_AND",
+      "action": "KEEP_GAP",
+      "reason": "Retain R4.5b operational and external obligations separately; no historical gate closure or native promotion.",
+      "evidence": "R4.5b Practical Adoption lab sha256:460b056089d8de6c3cf72be7e0562c7ca5fdaf931d19699e296d9bac2915dc0c; exact nine source blobs and fresh isolated replay; authentic native final CI and actual client/grants pending."
     }
   ],
   "source_decisions": [],
@@ -2633,67 +3102,67 @@
   },
   "convergence_trace": {
     "schema": "ikant-roadmap-convergence-trace/2",
-    "base_head": "f896596419dc1ea44c75f01009c72c28442fd871",
-    "previous_packet": "1a391ba580a5d2dd621f58c6337d259d7715fd24",
+    "base_head": "0233384dd84df724a1b6f7717f8fdcb9c10fb94c",
+    "previous_packet": "4d8509feb341ced78c73a7a6105ddb9585367235",
     "changes": [
       {
-        "path": "README.md",
-        "before": "100644 blob ea0c02a84047f5cd434d2d7f3c17bc42428d8c76",
-        "after": "100644 blob bc59f935f662b69876793b9929e867b76fb26d25"
-      },
-      {
         "path": "contracts/documentation-reader-dod.json",
-        "before": "100644 blob 7d83404213abab156cca113da6f4e665bde1811e",
-        "after": "100644 blob 5f7c1c3813e8da871847c532b0c7c28144f97271"
+        "before": "100644 blob 5f7c1c3813e8da871847c532b0c7c28144f97271",
+        "after": "100644 blob 4294d4c5a4d8f0ed2f77147a4ea1e880355c183b"
       },
       {
         "path": "contracts/repository-simplification-decisions.json",
-        "before": "100644 blob 6ac703e6562de45e82caee113e48bd40dc570db8",
-        "after": "100644 blob e9bbf64e100e678102d92548f25e3fd96a3bcdc4"
-      },
-      {
-        "path": "docs/MCP_FIRST_DEVELOPER.md",
-        "before": "100644 blob 45e69ccafa6f9f4764f362755c416ad30a905aad",
-        "after": "100644 blob 21c58feb6f82004bffec83f7a6aaf77eb179ee9a"
+        "before": "100644 blob e9bbf64e100e678102d92548f25e3fd96a3bcdc4",
+        "after": "100644 blob 02598d2a7fec5852e54c2ae76f9550cc717fc88d"
       },
       {
         "path": "project/INSTALL_SESSION_CHAT.md",
-        "before": "100644 blob 241d1bb94d70556bdaba81c3252608020881fb27",
-        "after": "100644 blob d163213b4902bf88444da8f3366e5769e8e2d784"
+        "before": "100644 blob d163213b4902bf88444da8f3366e5769e8e2d784",
+        "after": "100644 blob 45598589b48df41344b45e8503fbb6dd57883fe2"
       },
       {
         "path": "project/ONESHELL_PRESENTATION.md",
-        "before": "100644 blob f93f9b7e0c2920f0f6ee898b07ee2a68a29a362a",
-        "after": "100644 blob 48f21fab5b2c0d3eb27cb7ddd1ff7a9678f6bbf2"
+        "before": "100644 blob 48f21fab5b2c0d3eb27cb7ddd1ff7a9678f6bbf2",
+        "after": "100644 blob 0696cb14269e4b6e503d3c1c92b9e77640777e4b"
       },
       {
         "path": "project/PROMPT.md",
-        "before": "100644 blob c7903ec47186e04b6c462fcf7f3da95e41bbbd72",
-        "after": "100644 blob ea3cbde6a158330ec697df936e868b178d44f708"
-      },
-      {
-        "path": "scripts/cognitive-qualification-check.mjs",
-        "before": "100644 blob 61385833019ca72d12f8a97909d6903c42f1d71d",
-        "after": "100644 blob cd2569fcde0edb621ccecfc64dbc3fc66092e8bb"
+        "before": "100644 blob ea3cbde6a158330ec697df936e868b178d44f708",
+        "after": "100644 blob 4a6450dde7fdcbc359614a8237fe6a6cb1c4aa1c"
       },
       {
         "path": "scripts/host-brand-plan.py",
-        "before": "100644 blob d139882d7834367cf7e5c095a01c02ffcdedd51f",
-        "after": "100644 blob ea55846b1d174bf202d1133bf1a09237b065b725"
+        "before": "100644 blob ea55846b1d174bf202d1133bf1a09237b065b725",
+        "after": "100644 blob 32719917c30cc0adb764e5a91d3511cbc4af9646"
+      },
+      {
+        "path": "scripts/host-diary-attachment.mjs",
+        "before": "100644 blob 4ca9c218b25632bbf3bbb9a2d490861bb29cd2b4",
+        "after": "100644 blob 1a3c93323b00c8fcd787fe15de8f0a8b4e5c62ac"
+      },
+      {
+        "path": "scripts/oneshell-field-projection.py",
+        "before": "100644 blob 655410a2de487ffc37a2ca24e1451081d62ca4a9",
+        "after": "100644 blob 51c05f63c17d914411b6b36167c7e208783ebcb2"
       },
       {
         "path": "test/host-brand-surface.test.mjs",
-        "before": null,
-        "after": "100644 blob bd5da2153fc37b02529af4a0a3b38bf164a454a7"
+        "before": "100644 blob bd5da2153fc37b02529af4a0a3b38bf164a454a7",
+        "after": "100644 blob 22b27418434c94981f8e5d3cce6adc841ea19710"
+      },
+      {
+        "path": "test/oneshell-field3-test.py",
+        "before": "100644 blob 6e676f7959e626dec2d1e5abae71360954388d7c",
+        "after": "100644 blob c3de6fe16e396096aebe18da1ec2e1361f5679ae"
       }
     ],
     "before_next": "ENGINEERING",
     "after_next": "ENGINEERING",
     "decision": "REPLAN",
-    "intent": "Transplant accepted Refinement III compact source-bound geometry in existing Host owner; preserve all inherited routes, oracles, state and authority.",
-    "before_assessment": "Prior PR169 HEAD 4da1bea8e5f22ba05f43f6b792cff6ad4a005c62 had 21/21 workflows successful. Both initial inline geometry roles were reported visible but pixelated; successive local refinements selected compact cubic contours. Human owner accepted diagnostic visual quality of Refinement III.",
-    "after_assessment": "Exact laboratory archive manifest (43/43 entries) and standalone replay checked. Exact candidate planner/test blobs verified. 163 new Python assertions, 2 exact output path hashes, 11 decoder negative controls; five native test groups locally pass, 37 physical source mutants killed, restored positive. Geometry remains lossy and source-bound; actual native R2/accessibility/repeatability and final successor CI open. Core, assets, inherited workflow sources unchanged.",
-    "next_action": "Run authentic native preparation, inventory, census and final-head voting CI; qualify actual new admitted R0/R2 and accessible repeatability separately; no merge.",
+    "intent": "Make per-frame source-bound graphic preparation and prelaunch diary scope qualification operational while preserving original cognitive state, source identity and all oracles.",
+    "before_assessment": "PR169 merged. User's ordinary field journey reported logo/avatar absent despite verified handoff and 36/36 local facts; private diary was blocked OPERATOR_PERMISSION_REQUIRED after carrier launch. Earlier diagnostic visibility and quality acceptance cannot establish adoption or grants.",
+    "after_assessment": "R4.5b exact nine source blobs transplanted. Laboratory cumulative 69 physical mutants rejected, restored baseline; fresh isolated replay confirms seven groups, 847 Python and 189 Node diary assertions, ten unchanged original plans, H0 pre-ZIP fixture, three isolated synthetic historical carrier launches and one blocked before launch; zero new turns or reports. Authentic native prepare/census and final voting CI pending; actual client and private scope remain open. Native handoff run 50755617489 failed inherited FIELD3 mutation oracle. Exact original-head diagnostic 50756783285 reproduced KeyError CORE.receipt.request_sha256. Strict semantic plan is now independently falsifiable; downstream binding remains mandatory in the public projection. Local eight physical semantic mutations rejected, four direct missing-fact negatives rejected, seven dedicated groups passed; no original plan change. New exact native qualification pending. Native repair qualification run 50757084603 passed original FIELD3 package test, all physical lesions, brand/diary tests, roadmap and census. Both old Product Integrity runs 50755617479 and 50755684434 additionally failed the direct identity prompt oracle and physical pr1_host_prompt_claim baseline. Restored protected literal anchors from BASE while retaining explicit bridge and prelaunch calls, 7998 UTF-8 bytes. No oracle changed; native prompt and final successor validation pending. Combined qualification 50758054824 exposed remaining OS/2 literal Display ESITO anchor; original exact phrase restored, final prompt 7994 bytes, no test changes. Combined qualification 50758407299 passed native prompt/source contracts, named identity oracles, five physical prompt mutants, FIELD3 and brand/diary oracles. Intermediate handoff 50758407328 failed K2H group; exact source inspection found required K2 lane: use verified anchor removed. Restored original K2 clause and preserved 7999-byte ceiling; K2H group and exact final successor requalification required. Exact HEAD 17b5de9c74b09fcb5bce8db4173b40479b230964 voting CI: 19/21 successful, Product Integrity push 50759012910 and pull_request 50759020410 failed the inherited Progressive bootstrap source owner oracle at consent only with operator grant. Restored that explicit permission prerequisite and retained the prelaunch helper, with the full real-grant/session-choice protocol in the unchanged installation guide; prompt remains 7999 UTF-8 bytes. Independent source-rule model rejects old prompt and all 16 literal removals; candidate positive passes. Native exact candidate tests, census, and complete final-head CI remain pending.",
+    "next_action": "Execute native preparation, inventory, packet verification and census on authentic checkout; full final-head voting CI; fresh installed prompt plus actual client and independent permission/delivery witnesses. No merge.",
     "rollback": "Revert the authorized source successor and regenerate its governance for a fresh source pin only; never restart or replay a live session.",
     "external": "BLOCKED_EXTERNAL",
     "attestation": "HOST_REPORTED_NOT_INDEPENDENTLY_ATTESTED",
@@ -2751,6 +3220,48 @@
         "counterexample": "No current successor installed-client evidence or actual newly admitted original A frame; new exact-head CI required.",
         "oracle": "Actual native client witness and voting successor CI",
         "status": "BLOCKED_EXTERNAL"
+      },
+      {
+        "hypothesis": "An isolated source-bound planner and accepted diagnostic image guarantee ordinary FIELD adoption",
+        "counterexample": "Actual post-PR169 session reported missing both R0/R2 despite local facts; bridge and recipe must be consumed by actual Host, no callback or synthetic rendering proves visibility.",
+        "oracle": "Post-merge field audit and test/host-brand-surface.test.mjs",
+        "status": "REFUTED"
+      },
+      {
+        "hypothesis": "A live blocked carrier can acquire operator grant from user consent or a writable folder",
+        "counterexample": "Existing launch environment is fixed; prelaunch independent scoped permission and explicit choice required; absent grant with approve produces no launch, opt-out explicit only.",
+        "oracle": "test/host-brand-surface.test.mjs; isolated diary-journey.py replay",
+        "status": "REFUTED"
+      },
+      {
+        "hypothesis": "Bridge and diary launch guards may be removed without detection",
+        "counterexample": "69 cumulative physical source mutants rejected in lab, 57 inherited plus 12 new; restored positive.",
+        "oracle": "test/host-brand-surface.test.mjs; lab falsify.py and falsify-evolution.py",
+        "status": "PASS_SCOPED"
+      },
+      {
+        "hypothesis": "Candidate local checks establish final native CI and real client/diary acceptance",
+        "counterexample": "Exact successor native CI and actual same-frame R0/R2, text access, independent scoped permission and attachment receipt still required.",
+        "oracle": "Native GitHub voting CI and actual client/permission observations",
+        "status": "BLOCKED_EXTERNAL"
+      },
+      {
+        "hypothesis": "Adding a downstream brand guard cannot mask an inherited FIELD3 physical mutation",
+        "counterexample": "Exact HEAD 673035c native diagnostic reported KeyError CORE.receipt.request_sha256 after removing the historical required-atom guard. Isolated strict stage exposes the lesion while the integrated original remains fail-closed.",
+        "oracle": "test/oneshell-field3-test.py; native diagnostic 50756783285; local eight physical mutations and four typed negatives",
+        "status": "REFUTED"
+      },
+      {
+        "hypothesis": "Semantically similar compression preserves the historical prompt mutation anchors",
+        "counterexample": "Both authentic Product Integrity runs failed the generic-checklist literal assertion and pr1_host_prompt_claim baseline; review found additional protected Host, H0 and R0 anchors removed. Base wording restored and exact byte limit preserved.",
+        "oracle": "test/e2e.test.mjs; test/v5-prompt-mutant-sensitivity.test.mjs; test/handoff-link-live-contract.test.mjs; test/oneshell-r0-project-source.test.mjs; original physical falsifier",
+        "status": "REFUTED"
+      },
+      {
+        "hypothesis": "R4.5b prompt compression preserves the inherited operator-consent source oracle",
+        "counterexample": "Exact HEAD 17b5de9c74b09fcb5bce8db4173b40479b230964 native Product Integrity runs 50759020410 and 50759012910 report missing consent only with operator grant. Candidate restores the assertion with no changes to tests or permission helper; modeled positive and 16 literal-removal negatives, native replay pending.",
+        "oracle": "test/progressive-bootstrap.test.mjs:143-148; exact native source test and final voting CI",
+        "status": "REFUTED"
       }
     ],
     "enterprise": {
@@ -2758,47 +3269,47 @@
       "destination": "TECHNICAL_ENTERPRISE_CANDIDATE_NOT_RELEASE",
       "selected_obligation": "E2:H2-H6",
       "next_obligation": "E2:H2-H6",
-      "alternative": "Keep eligible original PNG priority, then accepted source-bound contours on actually supported scoped shape surface; retain legacy geometry and explicit separate diagnostic, no silent degradation.",
-      "risk": "Lossy visual derivative, client adoption/accessibility and real R2 not attested; final-head native CI required; no release or new authority.",
-      "survivors": "Native final-head CI, actual same-frame R0/R2 beside new admitted A, client accessibility and repeatability, independent review.",
-      "stop_or_replan_reason": "Human report refuted sufficiency of grid quality; bounded Refinement III accepted diagnostically, no global native acceptance promotion.",
+      "alternative": "Keep existing Host planner and source-bound contours; bind per-phase obligation outside original plan and provide direct recipe; preflight real private scopes before launching existing carrier, explicit opt-out only.",
+      "risk": "Host adoption, native visibility, repeatability and actual private grants/delivery are external. No new authority. Native exact-head CI required.",
+      "survivors": "Native preparation/census and full exact successor voting CI; installed prompt readback, three independent FIELD journeys, R0/R2 and accessible A, actual diary creation/delivery grants and receipt, independent review.",
+      "stop_or_replan_reason": "Post-PR169 ordinary field counterexample and prelaunch permission gap require R4.5b Host-only change, not Core or grant bypass.",
       "impacts": {
         "BOOTSTRAP": {
           "decision": "UNKNOWN",
           "changed_paths": [
-            "README.md",
             "contracts/documentation-reader-dod.json",
-            "docs/MCP_FIRST_DEVELOPER.md",
             "project/INSTALL_SESSION_CHAT.md",
             "project/ONESHELL_PRESENTATION.md",
             "project/PROMPT.md"
           ],
-          "reason": "Existing Host planner carries exact accepted source-bound compact contours and reference decoder; unchanged Core, assets, installed prompt delegation and diary behavior.",
-          "consumer_evidence": "Exact local five-group replay (543 inherited +163 new Python assertions, two path digests and 11 JS negative controls), 37 cumulative physical mutants; predecessor 21/21 CI; final successor and actual client evidence remain required.",
+          "reason": "Host-only per-frame brand obligation and authoring recipe, prelaunch diary choice and scoped permission preparation; preserved Core, carrier, assets, ABI and voting oracles.",
+          "consumer_evidence": "Exact source preimages and postimages; clean 7-group replay, 847 Python and 189 Node diary assertions, parity of 10 original plans, 3 isolated synthetic carrier launches; full native checks and actual Host permissions pending. Native FIELD3 failure reproduced and layer-isolated correction locally verified; native successor pending. Protected prompt anchors restored against BASE; full native successor validation pending. Exact predecessor CI 19/21; protected consent prerequisite restored within 7999-byte ceiling; native successor replay pending.",
           "oracles": [
             "test/host-brand-surface.test.mjs",
             "test/oneshell-field3-test.py",
+            "test/diary-single-consent.test.mjs",
+            "test/diary-postturn-delivery.test.mjs",
             "test/session-handoff.test.mjs",
-            "scripts/roadmap-alignment.mjs"
+            "test/progressive-bootstrap.test.mjs"
           ]
         },
         "HANDOFF": {
           "decision": "UNKNOWN",
           "changed_paths": [
-            "README.md",
             "contracts/documentation-reader-dod.json",
-            "docs/MCP_FIRST_DEVELOPER.md",
             "project/INSTALL_SESSION_CHAT.md",
             "project/ONESHELL_PRESENTATION.md",
             "project/PROMPT.md"
           ],
-          "reason": "Existing Host planner carries exact accepted source-bound compact contours and reference decoder; unchanged Core, assets, installed prompt delegation and diary behavior.",
-          "consumer_evidence": "Exact local five-group replay (543 inherited +163 new Python assertions, two path digests and 11 JS negative controls), 37 cumulative physical mutants; predecessor 21/21 CI; final successor and actual client evidence remain required.",
+          "reason": "Host-only per-frame brand obligation and authoring recipe, prelaunch diary choice and scoped permission preparation; preserved Core, carrier, assets, ABI and voting oracles.",
+          "consumer_evidence": "Exact source preimages and postimages; clean 7-group replay, 847 Python and 189 Node diary assertions, parity of 10 original plans, 3 isolated synthetic carrier launches; full native checks and actual Host permissions pending. Native FIELD3 failure reproduced and layer-isolated correction locally verified; native successor pending. Protected prompt anchors restored against BASE; full native successor validation pending. Exact predecessor CI 19/21; protected consent prerequisite restored within 7999-byte ceiling; native successor replay pending.",
           "oracles": [
             "test/host-brand-surface.test.mjs",
             "test/oneshell-field3-test.py",
+            "test/diary-single-consent.test.mjs",
+            "test/diary-postturn-delivery.test.mjs",
             "test/session-handoff.test.mjs",
-            "scripts/roadmap-alignment.mjs"
+            "test/progressive-bootstrap.test.mjs"
           ]
         },
         "PROMPT": {
@@ -2808,13 +3319,15 @@
             "project/ONESHELL_PRESENTATION.md",
             "project/PROMPT.md"
           ],
-          "reason": "Existing Host planner carries exact accepted source-bound compact contours and reference decoder; unchanged Core, assets, installed prompt delegation and diary behavior.",
-          "consumer_evidence": "Exact local five-group replay (543 inherited +163 new Python assertions, two path digests and 11 JS negative controls), 37 cumulative physical mutants; predecessor 21/21 CI; final successor and actual client evidence remain required.",
+          "reason": "Host-only per-frame brand obligation and authoring recipe, prelaunch diary choice and scoped permission preparation; preserved Core, carrier, assets, ABI and voting oracles.",
+          "consumer_evidence": "Exact source preimages and postimages; clean 7-group replay, 847 Python and 189 Node diary assertions, parity of 10 original plans, 3 isolated synthetic carrier launches; full native checks and actual Host permissions pending. Native FIELD3 failure reproduced and layer-isolated correction locally verified; native successor pending. Protected prompt anchors restored against BASE; full native successor validation pending. Exact predecessor CI 19/21; protected consent prerequisite restored within 7999-byte ceiling; native successor replay pending.",
           "oracles": [
             "test/host-brand-surface.test.mjs",
             "test/oneshell-field3-test.py",
+            "test/diary-single-consent.test.mjs",
+            "test/diary-postturn-delivery.test.mjs",
             "test/session-handoff.test.mjs",
-            "scripts/roadmap-alignment.mjs"
+            "test/progressive-bootstrap.test.mjs"
           ]
         },
         "ONESHELL": {
@@ -2824,13 +3337,14 @@
             "project/ONESHELL_PRESENTATION.md",
             "project/PROMPT.md"
           ],
-          "reason": "Existing Host planner carries exact accepted source-bound compact contours and reference decoder; unchanged Core, assets, installed prompt delegation and diary behavior.",
-          "consumer_evidence": "Exact local five-group replay (543 inherited +163 new Python assertions, two path digests and 11 JS negative controls), 37 cumulative physical mutants; predecessor 21/21 CI; final successor and actual client evidence remain required.",
+          "reason": "Host-only per-frame brand obligation and authoring recipe, prelaunch diary choice and scoped permission preparation; preserved Core, carrier, assets, ABI and voting oracles.",
+          "consumer_evidence": "Exact source preimages and postimages; clean 7-group replay, 847 Python and 189 Node diary assertions, parity of 10 original plans, 3 isolated synthetic carrier launches; full native checks and actual Host permissions pending. Native FIELD3 failure reproduced and layer-isolated correction locally verified; native successor pending. Protected prompt anchors restored against BASE; full native successor validation pending.",
           "oracles": [
             "test/host-brand-surface.test.mjs",
             "test/oneshell-field3-test.py",
-            "test/session-handoff.test.mjs",
-            "scripts/roadmap-alignment.mjs"
+            "test/diary-single-consent.test.mjs",
+            "test/diary-postturn-delivery.test.mjs",
+            "test/session-handoff.test.mjs"
           ]
         },
         "INSTALL_GUIDE": {
@@ -2840,13 +3354,14 @@
             "project/ONESHELL_PRESENTATION.md",
             "project/PROMPT.md"
           ],
-          "reason": "Existing Host planner carries exact accepted source-bound compact contours and reference decoder; unchanged Core, assets, installed prompt delegation and diary behavior.",
-          "consumer_evidence": "Exact local five-group replay (543 inherited +163 new Python assertions, two path digests and 11 JS negative controls), 37 cumulative physical mutants; predecessor 21/21 CI; final successor and actual client evidence remain required.",
+          "reason": "Host-only per-frame brand obligation and authoring recipe, prelaunch diary choice and scoped permission preparation; preserved Core, carrier, assets, ABI and voting oracles.",
+          "consumer_evidence": "Exact source preimages and postimages; clean 7-group replay, 847 Python and 189 Node diary assertions, parity of 10 original plans, 3 isolated synthetic carrier launches; full native checks and actual Host permissions pending. Native FIELD3 failure reproduced and layer-isolated correction locally verified; native successor pending. Protected prompt anchors restored against BASE; full native successor validation pending.",
           "oracles": [
             "test/host-brand-surface.test.mjs",
             "test/oneshell-field3-test.py",
-            "test/session-handoff.test.mjs",
-            "scripts/roadmap-alignment.mjs"
+            "test/diary-single-consent.test.mjs",
+            "test/diary-postturn-delivery.test.mjs",
+            "test/session-handoff.test.mjs"
           ]
         },
         "DIARY": {
@@ -2856,13 +3371,15 @@
             "project/ONESHELL_PRESENTATION.md",
             "project/PROMPT.md"
           ],
-          "reason": "Existing Host planner carries exact accepted source-bound compact contours and reference decoder; unchanged Core, assets, installed prompt delegation and diary behavior.",
-          "consumer_evidence": "Exact local five-group replay (543 inherited +163 new Python assertions, two path digests and 11 JS negative controls), 37 cumulative physical mutants; predecessor 21/21 CI; final successor and actual client evidence remain required.",
+          "reason": "Host-only per-frame brand obligation and authoring recipe, prelaunch diary choice and scoped permission preparation; preserved Core, carrier, assets, ABI and voting oracles.",
+          "consumer_evidence": "Exact source preimages and postimages; clean 7-group replay, 847 Python and 189 Node diary assertions, parity of 10 original plans, 3 isolated synthetic carrier launches; full native checks and actual Host permissions pending. Native FIELD3 failure reproduced and layer-isolated correction locally verified; native successor pending. Protected prompt anchors restored against BASE; full native successor validation pending. Exact predecessor CI 19/21; protected consent prerequisite restored within 7999-byte ceiling; native successor replay pending.",
           "oracles": [
             "test/host-brand-surface.test.mjs",
             "test/oneshell-field3-test.py",
+            "test/diary-single-consent.test.mjs",
+            "test/diary-postturn-delivery.test.mjs",
             "test/session-handoff.test.mjs",
-            "scripts/roadmap-alignment.mjs"
+            "test/progressive-bootstrap.test.mjs"
           ]
         }
       },

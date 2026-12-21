@@ -331,3 +331,208 @@ def prepare_contour(role,*,head,trusted_head,admitted_a=False,local_bytes=None):
                 sha256=source,geometry_sha256=digest,geometry_encoding=CONTOUR_ENCODING,
                 geometry_item=item,decoder_js=_CONTOUR_DECODER_JS,decoder_sha256=_CONTOUR_DECODER_SHA256,
                 assurance='VERIFIED_SOURCE_LOSSY_CUBIC_CONTOUR',native_visibility='NOT_ATTESTED',attempted=False)
+
+# R4.5: mandatory phase evaluation, never a renderer or a permission grant.
+# The caller supplies observed source/capabilities and actually observed owner events.
+BRIDGE_SCHEMA='ikant-host-brand-bridge/1'
+_BRIDGE_PHASES=('H0_INITIAL','H0_REFRESH','H1_BLOCKED','H2_CONSENT','READY','HOST_ONLY','NO_NEW_A','ADMITTED','UNRESOLVED')
+_BRIDGE_NO_FIELD=('H0_INITIAL','H0_REFRESH','H1_BLOCKED','HOST_ONLY','NO_NEW_A')
+# Independent expected decoded path digests already pinned by the R4.4 oracle.
+_BRIDGE_PATH_PINS={'logo':'7d5105e2778f6a300c4274f510161ada745a07501c31ba7ec20ee0874cef8948','voice':'9e079a3af1fc57a4f32a3b48fe9f20653be64c007f1280373d3c66590877cd46'}
+
+def _bridge_hash(value):
+    return brand.hashlib.sha256(json.dumps(value,ensure_ascii=False,sort_keys=True,separators=(',',':'),allow_nan=False).encode('utf-8')).hexdigest()
+
+def _bridge_token(x):
+    return type(x) is str and bool(x.strip()) and len(x)<=256
+
+def prepare_frame_brand(*,head,trusted_head,phase,frame_id,assets,capabilities=(),denied=(),surface=None,configuration=None,adapters=None,observations=(),rights=None,public_fetch_allowed=False,metadata=None,allow_geometry=False,field=None,expected_plan_sha256=None,fresh_admission=False,owner_observation=None,uncertain=False):
+    """Evaluate every role once; side-effect free. Never infer actual capabilities.
+
+    H0 works with independently verified bytes and helper, no Node or ZIP.
+    FIELD is an observed read-only projection; its cached A is not a new turn.
+    All rights, capability, freshness and channel facts are caller observations.
+    """
+    if not brand.valid_pin(head,trusted_head) or phase not in _BRIDGE_PHASES or not _bridge_token(frame_id):
+        raise ValueError('BRIDGE_SCOPE_INVALID')
+    if type(assets) is not dict or not set(assets)<=set(brand.SPECS) or any(v is not None and type(v) is not bytes for v in assets.values()):
+        raise ValueError('BRIDGE_ASSETS_INVALID')
+    if rights is None: rights={}
+    if type(rights) is not dict or not set(rights)<=set(brand.SPECS) or any(type(v) is not bool for v in rights.values()):
+        raise ValueError('BRIDGE_RIGHTS_INVALID')
+    if type(fresh_admission) is not bool or type(uncertain) is not bool or type(allow_geometry) is not bool or type(public_fetch_allowed) is not bool:
+        raise ValueError('BRIDGE_BOOLEAN_INVALID')
+    binding=None
+    if field is not None:
+        # Same verified root, existing projection owner. No dynamic caller path.
+        spec=importlib.util.spec_from_file_location('field_brand_owner',pathlib.Path(__file__).with_name('oneshell-field-projection.py'))
+        owner=importlib.util.module_from_spec(spec); spec.loader.exec_module(owner)
+        binding=owner.brand_obligation(field)
+        if field.get('brand_obligation')!=binding or binding['plan_sha256']!=expected_plan_sha256 or (binding['head'],binding['phase'])!=(head,phase):
+            raise ValueError('BRIDGE_FIELD_BINDING_INVALID')
+    elif phase not in _BRIDGE_NO_FIELD or expected_plan_sha256 is not None:
+        raise ValueError('BRIDGE_FIELD_REQUIRED')
+    if fresh_admission and (phase!='ADMITTED' or binding is None or field.get('status')!='LOCAL_PLAN_COMPILED'
+            or field.get('source_head')!=head or field.get('new_turn') is not False
+            or type(owner_observation) is not dict or owner_observation!=binding['owner_binding']
+            or owner_observation.get('new_turn') is not True):
+        raise ValueError('BRIDGE_FRESHNESS_INVALID')
+    if not fresh_admission and owner_observation is not None: raise ValueError('BRIDGE_UNEXPECTED_OWNER_OBSERVATION')
+    if type(capabilities) not in (list,tuple,set,frozenset) or type(denied) not in (list,tuple,set,frozenset) or type(observations) not in (list,tuple):
+        raise ValueError('BRIDGE_CAPABILITIES_INVALID')
+    if any(type(x) is not str or x not in ORDER for x in capabilities) or any(type(x) is not str or x not in (*ORDER,'all') for x in denied):
+        raise ValueError('BRIDGE_CAPABILITIES_INVALID')
+    scoped=_bridge_token(surface) and _bridge_token(configuration) and type(adapters) is dict
+    if adapters is not None and (type(adapters) is not dict or any(k not in ORDER or not _bridge_token(v) for k,v in adapters.items())):
+        raise ValueError('BRIDGE_ADAPTER_INVALID')
+    if metadata is None: metadata={}
+    if type(metadata) is not dict or not set(metadata)<=set(brand.SPECS): raise ValueError('BRIDGE_METADATA_INVALID')
+    if any(v is not None and not _bridge_token(v) for v in (surface,configuration)): raise ValueError('BRIDGE_SURFACE_INVALID')
+    # Separate HTML preview is not inline. The pre-existing narrow public reference
+    # is allowed only with separate permission and exact metadata, never fetched here.
+    inline=tuple(c for c in ORDER if c in capabilities and c!='html_data_uri')
+    roles=[]
+    for role,placement in (('logo','R0_HEADER'),('voice','R2_ADMITTED_A')):
+        applicable=role=='logo' or (phase=='ADMITTED' and fresh_admission and binding is not None)
+        row={'role':role,'placement':placement,'applicable':applicable,'source_sha256':brand.SPECS[role][2],
+             'selection':None,'expected_path_sha256':None,'refuted_adapters':[],'attempt':'NOT_ATTEMPTED','visibility':'NOT_ATTESTED'}
+        if not applicable: reason='NO_FRESH_ADMITTED_A'
+        elif uncertain or phase=='UNRESOLVED': reason='UNCERTAIN_EFFECT_RECONCILE'
+        elif 'all' in denied: reason='PLATFORM_DENIED'
+        elif rights.get(role) is not True: reason='RIGHTS_NOT_OBSERVED'
+        elif assets.get(role) is None and not (public_fetch_allowed and 'pinned_public_url' in inline): reason='ASSET_BYTES_UNAVAILABLE'
+        elif assets.get(role) is not None and not brand.checked(role,assets[role]): reason='ASSET_BYTES_INVALID'
+        elif not scoped: reason='SURFACE_CONTEXT_UNOBSERVED'
+        elif not inline: reason='NO_OBSERVED_INLINE_CAPABILITY'
+        else:
+            selected=plan(role,head=head,trusted_head=trusted_head,admitted_a=applicable,local_bytes=assets.get(role),metadata=metadata.get(role),public_fetch_allowed=public_fetch_allowed,
+                          capabilities=inline,denied=denied,surface=surface,configuration=configuration,adapters=adapters,
+                          observations=observations,allow_geometry=allow_geometry)
+            row['refuted_adapters']=selected.get('refuted_adapters',[])
+            if selected['method']=='OMIT':
+                reason=selected['reason']
+                if reason=='NO_ELIGIBLE_RENDERER':
+                    bound=[c for c in inline if c in adapters]
+                    viable=[c for c in bound if c not in denied and adapters[c] not in row['refuted_adapters']]
+                    if not bound: reason='INLINE_ADAPTER_UNBOUND'
+                    elif not viable: reason='INLINE_ADAPTER_REFUTED_OR_DENIED'
+                    elif all(c in ('inline_contour_512','inline_geometry_34') for c in viable) and allow_geometry is not True: reason='GEOMETRY_SCOPE_NOT_AUTHORIZED'
+                    elif viable==['pinned_public_url']: reason='PUBLIC_REFERENCE_NOT_QUALIFIED'
+                    else: reason='NO_ELIGIBLE_INLINE_ROUTE'
+            else:
+                row['selection']=selected; reason='INLINE_CANDIDATE_PREPARED'
+                if selected['method']=='INLINE_CONTOUR_512': row['expected_path_sha256']=_BRIDGE_PATH_PINS[role]
+        row['reason']=reason; roles.append(row)
+    packet={'schema':BRIDGE_SCHEMA,'head':head,'phase':phase,'frame_id':frame_id,'surface':surface,'configuration':configuration,
+            'plan_sha256':expected_plan_sha256,'A_sha256':binding['A_sha256'] if binding else None,'roles':roles,
+            'order':['ESITO','A','B','PROVA','EDGE','NEXT'],'frame_count':1,
+            'authority':0,'new_turn':False,'reading_effect':'NONE','native_visibility':'NOT_ATTESTED'}
+    return {'packet':packet,'packet_sha256':_bridge_hash(packet)}
+
+
+def _validate_bridge_packet(prepared):
+    p=prepared['packet']; digest=_bridge_hash(p)
+    if prepared.get('packet_sha256')!=digest or p.get('schema')!=BRIDGE_SCHEMA or type(p.get('authority')) is not int or p['authority']!=0 or p.get('new_turn') is not False or p.get('reading_effect')!='NONE' or p.get('native_visibility')!='NOT_ATTESTED':
+        raise ValueError('BRIDGE_PACKET_INVALID')
+    if not brand.valid_pin(p.get('head'),p.get('head')) or p.get('phase') not in _BRIDGE_PHASES or not _bridge_token(p.get('frame_id')):
+        raise ValueError('BRIDGE_PACKET_SCOPE_INVALID')
+    if p.get('order')!=['ESITO','A','B','PROVA','EDGE','NEXT'] or type(p.get('frame_count')) is not int or p['frame_count']!=1:
+        raise ValueError('BRIDGE_PACKET_FRAME_INVALID')
+    rows=p.get('roles')
+    if type(rows) is not list or len(rows)!=2: raise ValueError('BRIDGE_PACKET_ROLES_INVALID')
+    for r,(role,placement) in zip(rows,(('logo','R0_HEADER'),('voice','R2_ADMITTED_A'))):
+        if r['role']!=role or r['placement']!=placement or r['source_sha256']!=brand.SPECS[role][2] or r['attempt']!='NOT_ATTEMPTED' or r['visibility']!='NOT_ATTESTED' or type(r['applicable']) is not bool or (role=='logo' and not r['applicable']) or (role=='voice' and r['applicable'] and (p['phase']!='ADMITTED' or not p.get('A_sha256'))):
+            raise ValueError('BRIDGE_PACKET_ROLE_INVALID')
+        s=r['selection']
+        if s is None:
+            if r['expected_path_sha256'] is not None: raise ValueError('BRIDGE_PATH_INVALID')
+            continue
+        if not r['applicable'] or r['reason']!='INLINE_CANDIDATE_PREPARED' or s.get('role')!=role or s.get('head')!=p['head'] or s.get('native_visibility')!='NOT_ATTESTED' or s.get('attempted') is not False or s.get('presentation')!='INLINE_CANDIDATE' or s.get('method') not in tuple(METHODS[c] for c in ORDER if c!='html_data_uri') or type(s.get('authority')) is not int or s.get('authority')!=0:
+            raise ValueError('BRIDGE_PACKET_SELECTION_INVALID')
+        if (s.get('surface'),s.get('configuration'))!=(p['surface'],p['configuration']) or not _bridge_token(s.get('adapter')) or s.get('effect')!='DISPLAY_ONLY' or s.get('plan_scope')!='SURFACE_SCOPED_PLAN_ONLY':
+            raise ValueError('BRIDGE_PACKET_ADAPTER_INVALID')
+        if s['method']=='INLINE_CONTOUR_512':
+            if s.get('geometry_item')!=json.loads(_CONTOUR_DATA_JSON)[role] or s.get('geometry_sha256')!=_CONTOUR_PINS[role] or s.get('decoder_js')!=_CONTOUR_DECODER_JS or s.get('decoder_sha256')!=_CONTOUR_DECODER_SHA256 or r['expected_path_sha256']!=_BRIDGE_PATH_PINS[role]:
+                raise ValueError('BRIDGE_CONTOUR_INVALID')
+        elif s['method']=='INLINE_GEOMETRY_34':
+            if s.get('geometry_sha256')!=_GEOMETRY_DIGESTS[role] or tuple(s.get('geometry_rows',()))!=_GEOMETRY_ROWS[role] or s.get('geometry_encoding')!=GEOMETRY_ENCODING or s.get('sha256')!=r['source_sha256']:
+                raise ValueError('BRIDGE_GEOMETRY_INVALID')
+        elif s['method']=='PINNED_PUBLIC_URL':
+            if s.get('uri')!=f"https://raw.githubusercontent.com/Luke883i/iKant-EDU/{p['head']}/assets/branding/{brand.SPECS[role][0]}" or s.get('assurance')!='METADATA_ONLY_RENDERED_BYTES_UNVERIFIED':
+                raise ValueError('BRIDGE_PUBLIC_REFERENCE_INVALID')
+        elif s.get('sha256')!=r['source_sha256']: raise ValueError('BRIDGE_SOURCE_INVALID')
+        if s['method']!='INLINE_CONTOUR_512' and r['expected_path_sha256'] is not None: raise ValueError('BRIDGE_PATH_INVALID')
+    return p,digest
+
+
+def compare_brand_report(prepared,report):
+    """Compare independently supplied authoring facts; never certify native pixels.
+
+    No retry is implemented. An uncertain attempt needs external reconciliation.
+    The returned facts supplement, never replace, original FIELD/machine EDGE.
+    """
+    p,digest=_validate_bridge_packet(prepared)
+    keys={'packet_sha256','frame_id','head','surface','configuration','A_sha256','order','frame_count','roles'}
+    if type(report) is not dict or set(report)!=keys or any(report[k]!=p[k] for k in ('frame_id','head','surface','configuration','A_sha256','order','frame_count')) or type(report.get('frame_count')) is not int or report['packet_sha256']!=digest:
+        raise ValueError('BRIDGE_REPORT_SCOPE_INVALID')
+    rows=report['roles']; expected=p['roles']
+    if type(rows) is not list or len(rows)!=len(expected): raise ValueError('BRIDGE_REPORT_ROLES_INVALID')
+    result=[]
+    for r,e in zip(rows,expected):
+        if type(r) is not dict or set(r)!={'role','placement','source_sha256','method','geometry_sha256','path_sha256','outcome'} or any(r[k]!=e[k] for k in ('role','placement','source_sha256')):
+            raise ValueError('BRIDGE_REPORT_ROLE_INVALID')
+        s=e['selection']; method=s['method'] if s else None; geom=s.get('geometry_sha256') if s else None
+        if (r['method'],r['geometry_sha256'])!=(method,geom): raise ValueError('BRIDGE_REPORT_SELECTION_INVALID')
+        if r['outcome'] not in ('NOT_ATTEMPTED','AUTHORED','UNSUPPORTED','FAILED','UNCERTAIN') or (s is None and r['outcome']!='NOT_ATTEMPTED'):
+            raise ValueError('BRIDGE_REPORT_OUTCOME_INVALID')
+        if r['path_sha256']!=(e['expected_path_sha256'] if r['outcome']=='AUTHORED' else None): raise ValueError('BRIDGE_REPORT_PATH_INVALID')
+        result.append({'role':r['role'],'outcome':r['outcome'],'visibility':'NOT_ATTESTED'})
+    return {'status':'MATCHED_SUPPLIED_BRAND_REPORT_ONLY','packet_sha256':digest,'roles':result,
+            'reconcile_required':any(r['outcome']=='UNCERTAIN' for r in result),'native_visibility':'NOT_ATTESTED','authority':0,'new_turn':False}
+
+
+def author_frame_brand(prepared,author,*,first_attempt=False):
+    """One actual authoring callback if available, not client/native attestation.
+
+    Host must observe first_attempt for this frame; a stateless helper cannot
+    authenticate it. No retry, dispatcher, journal or state mutation here.
+    """
+    p,digest=_validate_bridge_packet(prepared)
+    base={'packet_sha256':digest,'native_visibility':'NOT_ATTESTED','authority':0,'new_turn':False}
+    if first_attempt is not True: return dict(base,status='NOT_ATTEMPTED',reason='FIRST_ATTEMPT_NOT_OBSERVED')
+    if any(r['reason']=='UNCERTAIN_EFFECT_RECONCILE' for r in p['roles']): return dict(base,status='NOT_ATTEMPTED',reason='UNCERTAIN_EFFECT_RECONCILE')
+    if not any(r['selection'] for r in p['roles']): return dict(base,status='NOT_ATTEMPTED',reason='NO_PREPARED_INLINE_ROLE')
+    if not callable(author): return dict(base,status='NOT_ATTEMPTED',reason='AUTHOR_ADAPTER_UNAVAILABLE')
+    # Copy prevents the adapter from mutating the validated candidate in place.
+    from copy import deepcopy
+    try:
+        report=author(deepcopy(prepared))
+        comparison=compare_brand_report(prepared,report)
+    except Exception:
+        return dict(base,status='CALL_UNCERTAIN',reason='AUTHOR_RETURN_OR_REPORT_INVALID',reconcile_required=True)
+    if comparison['reconcile_required']:
+        return dict(base,status='CALL_UNCERTAIN',reason='AUTHOR_REPORTED_UNCERTAIN',comparison=comparison,reconcile_required=True)
+    return dict(base,status='CALL_RETURNED',comparison=comparison,reconcile_required=False)
+
+
+def contour_authoring_recipe(prepared):
+    """Minimal declarative inline handoff for an actual Host shape adapter.
+
+    No native UI API or execution; use only the selected source-bound data.
+    Caller must independently verify prepared source and first-attempt scope.
+    Non-contour methods remain with their existing supported operation.
+    """
+    p,digest=_validate_bridge_packet(prepared)
+    tiles=[]
+    for r in p['roles']:
+        s=r['selection']
+        if s is None or s['method']!='INLINE_CONTOUR_512': continue
+        tiles.append({'role':r['role'],'placement':r['placement'],'source_sha256':r['source_sha256'],
+                      'geometry_sha256':s['geometry_sha256'],'path_sha256':r['expected_path_sha256'],
+                      'geometry_item':s['geometry_item'],'decoder_js':s['decoder_js'],'decoder_sha256':s['decoder_sha256'],
+                      'viewBox':[0,0,512,512],'display_px':48,'background':'white','fill':'black','fill_rule':'evenodd',
+                      'opacity_divisor':100000,'text_independent':True})
+    return {'schema':'ikant-contour-authoring-recipe/1','packet_sha256':digest,'head':p['head'],'frame_id':p['frame_id'],
+            'surface':p['surface'],'configuration':p['configuration'],'tiles':tiles,
+            'dispositions':[{'role':r['role'],'reason':r['reason'],'method':r['selection']['method'] if r['selection'] else None} for r in p['roles']],
+            'authority':0,'new_turn':False,'native_visibility':'NOT_ATTESTED','attempted':False}

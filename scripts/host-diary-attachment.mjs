@@ -53,3 +53,31 @@ export async function qualifyFreshAttachment({observeContext,observeGrants,expec
   return {...result,local_freshness:'DOUBLE_OBSERVED_NOT_EXTERNAL_ATOMIC',delivery_effect:'NONE'};
  } catch(e) {result.bytes.fill(0);throw e;}
 }
+
+/** R4.5 fresh-launch disposition, not a permission provider or launcher.
+ * Observations must come from the actual Host/tool scope, not user-pasted data.
+ * A positive result is a launch configuration candidate; reobserve grants at use.
+ * No write, process start, restart, consent relay or native delivery occurs here. */
+export function prepareDiaryLaunch({head,trustedHead,session,stage0Verified=false,liveProcess,
+ operatorPermission='UNKNOWN',deliveryPermission='UNKNOWN',decision='UNDECIDED',decisionSession=null,
+ decisionObserved=false,privateTempWrite=false,authorizedDirectory=null}={}) {
+ const base={authority:0,new_turn:false,reading_effect:'NONE',native_delivery:'NOT_ATTESTED',launch:false,env:null};
+ const result=(status,reason,extra={})=>({...base,status,reason,...extra});
+ if(typeof head!=='string'||!/^[0-9a-f]{40}$/.test(head)||head!==trustedHead||typeof session!=='string'||!/^[A-Za-z0-9_-]{1,90}$/.test(session)||[stage0Verified,liveProcess,decisionObserved,privateTempWrite].some(x=>typeof x!=='boolean')||![operatorPermission,deliveryPermission].every(x=>['GRANTED','DENIED','UNKNOWN'].includes(x))||!['UNDECIDED','APPROVE','OPT_OUT'].includes(decision))return result('BLOCKED','INVALID_OBSERVATION');
+ if(stage0Verified!==true)return result('BLOCKED','STAGE0_NOT_VERIFIED');
+ if(liveProcess===true)return result('KEEP_LIVE','USE_EXISTING_STATUS_DIARY_NO_RESTART');
+ if(decision==='UNDECIDED')return result('WAIT_USER','EXPLICIT_SESSION_CHOICE_REQUIRED');
+ if(decisionObserved!==true||decisionSession!==session)return result('BLOCKED','SESSION_CHOICE_NOT_OBSERVED');
+ const optOut=()=>result('LAUNCH_CANDIDATE','EXPLICIT_OPT_OUT_REQUIRES_CORRELATED_ACK',{launch:true,env:{IKANT_DIARY_AUTO_ENABLED:'0'},afterLaunch:'STATUS_THEN_OPT_OUT_ACK'});
+ if(decision==='OPT_OUT'&&(operatorPermission!=='GRANTED'||deliveryPermission!=='GRANTED'||privateTempWrite!==true))return optOut();
+ if(operatorPermission!=='GRANTED')return result('BLOCKED','OPERATOR_PERMISSION_REQUIRED');
+ if(deliveryPermission!=='GRANTED')return result('BLOCKED','PRIVATE_DELIVERY_PERMISSION_REQUIRED');
+ if(privateTempWrite!==true)return result('BLOCKED','PRIVATE_WRITE_PROBE_REQUIRED');
+ try {
+  if(typeof authorizedDirectory!=='string'||!isAbsolute(authorizedDirectory)||realpathSync(authorizedDirectory)!==authorizedDirectory)throw Error('directory');
+  const ds=lstatSync(authorizedDirectory);
+  if(!ds.isDirectory()||ds.isSymbolicLink()||(ds.mode&0o777)!==0o700||ds.uid!==process.getuid())throw Error('directory');
+ } catch {return decision==='OPT_OUT'?optOut():result('BLOCKED','PRIVATE_DIRECTORY_NOT_QUALIFIED');}
+ if(decision==='OPT_OUT')return result('LAUNCH_CANDIDATE','EXPLICIT_OPT_OUT_PREBOUND_DORMANT',{launch:true,env:{IKANT_DIARY_AUTO_ENABLED:'0',IKANT_DIARY_OPERATOR_APPROVED:'1',IKANT_DIARY_USER_APPROVED:'0',IKANT_DIARY_APPROVED_SESSION:session,IKANT_DIARY_OUTPUT_DIR:authorizedDirectory},afterLaunch:'STATUS_THEN_OPT_OUT_ACK',authorization:'HOST_OBSERVED_CLAIMS_NOT_INDEPENDENTLY_ATTESTED'});
+ return result('LAUNCH_CANDIDATE','BOTH_GRANTS_AND_SESSION_CHOICE_OBSERVED',{launch:true,env:{IKANT_DIARY_AUTO_ENABLED:'1',IKANT_DIARY_OPERATOR_APPROVED:'1',IKANT_DIARY_USER_APPROVED:'1',IKANT_DIARY_APPROVED_SESSION:session,IKANT_DIARY_OUTPUT_DIR:authorizedDirectory},afterLaunch:'REQUIRE_READY_SCOPED_AND_STATUS',authorization:'HOST_OBSERVED_CLAIMS_NOT_INDEPENDENTLY_ATTESTED'});
+}

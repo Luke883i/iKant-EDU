@@ -6125,6 +6125,114 @@
           }
         }
       ]
+    },
+    {
+      "schema": "ikant-source-successor/1",
+      "source_base_sha": "0233384dd84df724a1b6f7717f8fdcb9c10fb94c",
+      "source_base_tree": "5c56faa433b97d53312a47fc61952ff53b69b23d",
+      "authority": 0,
+      "external_release": "BLOCKED_EXTERNAL",
+      "files": [
+        {
+          "path": "contracts/documentation-reader-dod.json",
+          "before": {
+            "mode": "100644",
+            "sha": "5f7c1c3813e8da871847c532b0c7c28144f97271"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "4294d4c5a4d8f0ed2f77147a4ea1e880355c183b"
+          }
+        },
+        {
+          "path": "project/INSTALL_SESSION_CHAT.md",
+          "before": {
+            "mode": "100644",
+            "sha": "d163213b4902bf88444da8f3366e5769e8e2d784"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "45598589b48df41344b45e8503fbb6dd57883fe2"
+          }
+        },
+        {
+          "path": "project/ONESHELL_PRESENTATION.md",
+          "before": {
+            "mode": "100644",
+            "sha": "48f21fab5b2c0d3eb27cb7ddd1ff7a9678f6bbf2"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "0696cb14269e4b6e503d3c1c92b9e77640777e4b"
+          }
+        },
+        {
+          "path": "project/PROMPT.md",
+          "before": {
+            "mode": "100644",
+            "sha": "ea3cbde6a158330ec697df936e868b178d44f708"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "4a6450dde7fdcbc359614a8237fe6a6cb1c4aa1c"
+          }
+        },
+        {
+          "path": "scripts/host-brand-plan.py",
+          "before": {
+            "mode": "100644",
+            "sha": "ea55846b1d174bf202d1133bf1a09237b065b725"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "32719917c30cc0adb764e5a91d3511cbc4af9646"
+          }
+        },
+        {
+          "path": "scripts/host-diary-attachment.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "4ca9c218b25632bbf3bbb9a2d490861bb29cd2b4"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "1a3c93323b00c8fcd787fe15de8f0a8b4e5c62ac"
+          }
+        },
+        {
+          "path": "scripts/oneshell-field-projection.py",
+          "before": {
+            "mode": "100644",
+            "sha": "655410a2de487ffc37a2ca24e1451081d62ca4a9"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "51c05f63c17d914411b6b36167c7e208783ebcb2"
+          }
+        },
+        {
+          "path": "test/host-brand-surface.test.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "bd5da2153fc37b02529af4a0a3b38bf164a454a7"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "22b27418434c94981f8e5d3cce6adc841ea19710"
+          }
+        },
+        {
+          "path": "test/oneshell-field3-test.py",
+          "before": {
+            "mode": "100644",
+            "sha": "6e676f7959e626dec2d1e5abae71360954388d7c"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "c3de6fe16e396096aebe18da1ec2e1361f5679ae"
+          }
+        }
+      ]
     }
   ]
 }

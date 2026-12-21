@@ -210,6 +210,12 @@ def projection(root,verified,frames,receipt,check):
     kwargs={'expected_head':s['source_head'],'expected_blob':s['carrier_blob'],'expected_sha':s['carrier_sha256'],'root':verified}
     f=m.field3_frame(m.admitted_frame(o,d,s,**kwargs),s)
     base=m.field3_projection(f,matrix);check('strict projection positive',base['plan']['A']==A)
+    strict=m.field3_plan(f,matrix)
+    check('strict plan independently preserved',strict=={k:v for k,v in base.items() if k!='brand_obligation'})
+    check('integrated brand binding exact',base['brand_obligation']==m.brand_obligation(strict))
+    for key in ('turn','seq','request_sha256','state_sha256'):
+        bad=copy.deepcopy(strict);bad['plan']['atoms']=[a for a in bad['plan']['atoms'] if a['id']!='CORE.receipt.'+key];bad['plan_sha256']=m.canonical_hash(bad['plan'])
+        reject(lambda:m.brand_obligation(bad));check('typed binding missing '+key,True)
     check('supplied authored match not native',m.compare_authored(base,base['plan'])=={'status':'MATCHED_SUPPLIED_PAYLOAD_ONLY','native_ui_attested':False,'reading_effect':'NONE'})
     def changed(path,value=None,remove=False):
         t=copy.deepcopy(f);cur=t
@@ -226,7 +232,8 @@ def projection(root,verified,frames,receipt,check):
       'missing_r0':changed(['edge'],[x for x in f['edge'] if 'R0_RENDER_BLOCKED_EXTERNAL' not in x]),
       'missing_r2':changed(['edge'],[x for x in f['edge'] if 'R2_AVATAR_BLOCKED' not in x]),
       'unsafe_next':changed(['next'],'Invia un altro turno.')}
-    for key,v in cases.items():reject(lambda:m.field3_projection(v,matrix));check(key,True)
+    for key,v in cases.items():
+        reject(lambda:m.field3_plan(v,matrix));reject(lambda:m.field3_projection(v,matrix));check(key,True)
     # A deliberately adverse, synthetic projection of an actual owner event:
     # all material limits survive, even when there are more than three.
     adverse=copy.deepcopy(s);adverse.update(pending=True,child_alive=False,failed=True,reconciling=True,diary_control_pending=True,delivery_gap=True)
@@ -246,19 +253,22 @@ def projection(root,verified,frames,receipt,check):
       ('M16_SOURCE','wrong_optional_source',"receipt.get('source_git_head',host['source_head'])==host['source_head']","True"),
       ('PROFILE_DRIFT','wrong_profile',"fields['DISPLAY.matrix']=='FIELD/3'","True")]
     for tag,case,old,new in edits:
-        # For a repeated guard, target the strict FIELD/3 implementation only.
-        prefix,body=raw.split('def field3_projection(',1);assert old in body,(tag,old)
-        mutant=load_code(verified/COMPILER,tag,(prefix+'def field3_projection('+body.replace(old,new,1)).encode())
-        assert mutant.field3_projection(f,matrix)['plan']['A']==A,'broken positive mutant '+tag
-        try:reject(lambda:mutant.field3_projection(cases[case],matrix))
+        # Isolate the original semantic oracle from the independent later binding.
+        # Both layers reject the original negative; the lesion must expose the
+        # defect in its own stage, not be masked by a downstream guard.
+        prefix,body=raw.split('def field3_plan(',1);assert old in body,(tag,old)
+        mutant=load_code(verified/COMPILER,tag,(prefix+'def field3_plan('+body.replace(old,new,1)).encode())
+        assert mutant.field3_plan(f,matrix)==strict,'broken positive mutant '+tag
+        try:reject(lambda:mutant.field3_plan(cases[case],matrix))
         except AssertionError:mutations.append({'id':tag,'oracle':case,'status':'KILLED'})
         else:raise AssertionError('SURVIVING_MUTANT '+tag)
-        reject(lambda:m.field3_projection(cases[case],matrix))
+        reject(lambda:m.field3_plan(cases[case],matrix));reject(lambda:m.field3_projection(cases[case],matrix))
     eq=load_code(verified/COMPILER,'equivalent',(raw.replace("required=set(spec['required'][frame['phase']])","required=set(list(spec['required'][frame['phase']]))",1)).encode())
     check('equivalent preserved',eq.field3_projection(f,matrix)==base)
     # Re-open baseline bytes; all negative controls and positive rechecked.
     restored=load_code(verified/COMPILER,'restored');assert restored.field3_projection(f,matrix)==base
-    for v in cases.values():reject(lambda:restored.field3_projection(v,matrix))
+    for v in cases.values():
+        reject(lambda:restored.field3_plan(v,matrix));reject(lambda:restored.field3_projection(v,matrix))
     check('restored positives and negatives',True)
     return mutations
 
