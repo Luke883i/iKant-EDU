@@ -3451,12 +3451,12 @@
       {
         "path": "contracts/documentation-reader-dod.json",
         "before": "100644 blob c423afb5dd77e9a6537e0151903e9a1fb4e5b84d",
-        "after": "100644 blob 931fa9d4f2ae7fcb677d9bc3923e992b1989f265"
+        "after": "100644 blob c4e9c3902e8777d380417ac5362601c32b7e4085"
       },
       {
         "path": "contracts/repository-simplification-decisions.json",
         "before": "100644 blob 1019207da729dec991e512ea7c3810c7b18d89b4",
-        "after": "100644 blob 9ad5c3e4e80484117bbe61e62590c97be70e5b02"
+        "after": "100644 blob 5d672ccf5445d62ba60bfdb32c12398680f55341"
       },
       {
         "path": "docs/MCP_FIRST_DEVELOPER.md",
@@ -3476,7 +3476,7 @@
       {
         "path": "project/PROMPT.md",
         "before": "100644 blob 621a3a43d627cd4eb782c9693190d47917c07429",
-        "after": "100644 blob 73d3ccb3e9c2ce84a6f8e7c19f8c3f8155705127"
+        "after": "100644 blob a8a34ea4e79f1b84a55885abaa990bee37d8b350"
       },
       {
         "path": "scripts/host-brand-plan.py",
@@ -3529,7 +3529,7 @@
     "decision": "KEEP",
     "intent": "Install minimal OneShell 3.1 Host projection and authoring path without changing cognitive admission or CANARY.",
     "before_assessment": "FIELD view and practical RAW authoring were separate; permanent identity and typed next required a single consumption path.",
-    "after_assessment": "Scoped integrated local historical-core test and physical mutations passed. Original PNGs and Core tree unchanged. Exact post-PR172 native qualification pending. Native Surface Unification exposed stale measured anatomy after six new test paths; refreshed README and distribution perimeters from the exact candidate tree; inherited oracle unchanged, final replay pending. Surface Unification native voting replay passed, including all four physical surface lesions; the received package also passed. Product Integrity exposed stale census and the historical OneShell presentation README link label as an invalid positive baseline; restore the label without changing the oracle, regenerate census natively, replay full suite and physical falsifier.",
+    "after_assessment": "Scoped integrated local historical-core test and physical mutations passed. Original PNGs and Core tree unchanged. Exact post-PR172 native qualification pending. Native Surface Unification exposed stale measured anatomy after six new test paths; refreshed README and distribution perimeters from the exact candidate tree; inherited oracle unchanged, final replay pending. Surface Unification native voting replay passed, including all four physical surface lesions; the received package also passed. Product Integrity exposed stale census and the historical OneShell presentation README link label as an invalid positive baseline; restore the label without changing the oracle, regenerate census natively, replay full suite and physical falsifier. On d17f3bd census and roadmap witnesses matched; Product Integrity exposed a lost bootstrap prompt guarantee during the 8k compression: no mandatory manual Markdown Source. Restore the exact guarantee without relaxing the byte ceiling or changing the inherited oracle. Native replay and refreshed census required.",
     "next_action": "Execute authentic native prepare, inventory, census, exact-head voting CI and independent client witness.",
     "rollback": "Reverse reviewed source successor on a fresh pin; no live restart or replay; preserve CANARY, consent and state.",
     "falsifiers": [
@@ -3579,6 +3579,12 @@
         "hypothesis": "OneShell Project source oracle has a passing baseline and rejects forged evidence claims.",
         "counterexample": "Changing the historical README navigation label breaks the positive oracle before the prompt forgery can be evaluated.",
         "oracle": "test/e2e.test.mjs — ONESHELL Project contract; test/falsify.mjs — oneshell_prompt_forge",
+        "status": "REFUTED"
+      },
+      {
+        "hypothesis": "OneShell 3.1 retains bootstrap independence from manual storyboard installation.",
+        "counterexample": "The compressed prompt omitted the no mandatory manual Markdown Source guarantee, causing the inherited positive bootstrap source oracle to fail.",
+        "oracle": "test/handoff-link-live-contract.test.mjs — Bootstrap evolution source: initial orientation, optional storyboard and immutable boundaries",
         "status": "REFUTED"
       }
     ],
