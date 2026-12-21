@@ -6233,6 +6233,59 @@
           }
         }
       ]
+    },
+    {
+      "schema": "ikant-source-successor/1",
+      "source_base_sha": "25a812c5858125a122d41ea30d29715231f48f69",
+      "source_base_tree": "9901db052c039e883cf608aafaaf48b015de6608",
+      "authority": 0,
+      "external_release": "BLOCKED_EXTERNAL",
+      "files": [
+        {
+          "path": "contracts/documentation-reader-dod.json",
+          "before": {
+            "mode": "100644",
+            "sha": "4294d4c5a4d8f0ed2f77147a4ea1e880355c183b"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "796d24f2a1fd92a0101da24b48b219fbe8d173ff"
+          }
+        },
+        {
+          "path": "project/ONESHELL_PRESENTATION.md",
+          "before": {
+            "mode": "100644",
+            "sha": "0696cb14269e4b6e503d3c1c92b9e77640777e4b"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "965cb51c773c1952007e7f597b98ca0ec0176bcb"
+          }
+        },
+        {
+          "path": "project/PROMPT.md",
+          "before": {
+            "mode": "100644",
+            "sha": "4a6450dde7fdcbc359614a8237fe6a6cb1c4aa1c"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "e697deff95dd2525a4bdf58105d8713f34998659"
+          }
+        },
+        {
+          "path": "test/host-brand-surface.test.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "22b27418434c94981f8e5d3cce6adc841ea19710"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "45980c1da1e435ad822f675680966b5561d2088b"
+          }
+        }
+      ]
     }
   ]
 }
