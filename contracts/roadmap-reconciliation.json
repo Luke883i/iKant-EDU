@@ -3446,22 +3446,22 @@
       {
         "path": "README.md",
         "before": "100644 blob 55848108fb32b530273ee510fbe2ae0e1aa79fa7",
-        "after": "100644 blob 636c12a2cdf02c20fb82748a09d336ed702a19e5"
+        "after": "100644 blob ffa4bd39a2f9485bb25a9a66ce5aa09c16fdbf3b"
       },
       {
         "path": "contracts/documentation-reader-dod.json",
         "before": "100644 blob c423afb5dd77e9a6537e0151903e9a1fb4e5b84d",
-        "after": "100644 blob ec56f6e6db371c4f2de160901d5c72933e6af271"
+        "after": "100644 blob c45501a211da982e1493cec70eaf610feae6fd0b"
       },
       {
         "path": "contracts/repository-simplification-decisions.json",
         "before": "100644 blob 1019207da729dec991e512ea7c3810c7b18d89b4",
-        "after": "100644 blob bcc15a5e0d6b1a3fca047dae3c512e16022d966d"
+        "after": "100644 blob 81e3e76633dcf140b0d28ce015d0eb62c3e325ce"
       },
       {
         "path": "docs/MCP_FIRST_DEVELOPER.md",
         "before": "100644 blob 7528d895a85976c0f9efeec971f4bd4947687e5e",
-        "after": "100644 blob b7f5731ba940c306d0f99972ed1f7c2e87ab6e93"
+        "after": "100644 blob 441c9994c0c80351f83fb099771450e7d6bb9226"
       },
       {
         "path": "project/INSTALL_SESSION_CHAT.md",
@@ -3529,7 +3529,7 @@
     "decision": "KEEP",
     "intent": "Install minimal OneShell 3.1 Host projection and authoring path without changing cognitive admission or CANARY.",
     "before_assessment": "FIELD view and practical RAW authoring were separate; permanent identity and typed next required a single consumption path.",
-    "after_assessment": "Scoped integrated local historical-core test and physical mutations passed. Original PNGs and Core tree unchanged. Exact post-PR172 native qualification pending.",
+    "after_assessment": "Scoped integrated local historical-core test and physical mutations passed. Original PNGs and Core tree unchanged. Exact post-PR172 native qualification pending. Native Surface Unification exposed stale measured anatomy after six new test paths; refreshed README and distribution perimeters from the exact candidate tree; inherited oracle unchanged, final replay pending.",
     "next_action": "Execute authentic native prepare, inventory, census, exact-head voting CI and independent client witness.",
     "rollback": "Reverse reviewed source successor on a fresh pin; no live restart or replay; preserve CANARY, consent and state.",
     "falsifiers": [
@@ -3568,6 +3568,12 @@
         "counterexample": "Local fixture or authored recipe is not client delivery, no permission or release inferred",
         "oracle": "Actual independent installed client witness and review",
         "status": "BLOCKED_EXTERNAL"
+      },
+      {
+        "hypothesis": "Repository anatomy and distribution sizes measure the complete pinned candidate tree.",
+        "counterexample": "New test paths leave the older 562-file snapshot inconsistent with the 568-file current path set.",
+        "oracle": "test/repository-simplification-contract.test.mjs — Engineering measured anatomy covers the complete pinned tree and distribution boundaries",
+        "status": "REFUTED"
       }
     ],
     "external": "BLOCKED_EXTERNAL",
