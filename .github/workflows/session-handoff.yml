@@ -109,6 +109,14 @@ jobs:
         env:
           RECEIVED_DIGEST: ${{ steps.received.outputs.digest }}
         run: python3 -B test/oneshell-reconvergence-test.py --received-archive "$RUNNER_TEMP/received.zip" --received-head "$GITHUB_SHA" --received-digest "$RECEIVED_DIGEST" --candidate-root "$GITHUB_WORKSPACE" --out "$RUNNER_TEMP/reconvergence"
+      - name: Received OneShell v3 original PNG regression
+        env:
+          RECEIVED_DIGEST: ${{ steps.received.outputs.digest }}
+        run: python3 -I -B test/oneshell-v3-test.py --received-archive "$RUNNER_TEMP/received.zip" --received-head "$GITHUB_SHA" --received-digest "$RECEIVED_DIGEST"
+      - name: Received OneShell 3.1 semantic and last-mile physical regression
+        env:
+          RECEIVED_DIGEST: ${{ steps.received.outputs.digest }}
+        run: python3 -I -B test/oneshell-v31-adoption-test.py --archive "$RUNNER_TEMP/received.zip" --head "$GITHUB_SHA" --digest "$RECEIVED_DIGEST" --out "$RUNNER_TEMP/oneshell31-results.json"
   upload-failure-witness:
     needs: build
     if: ${{ always() && needs.build.outputs.first_upload_issue != '' }}
