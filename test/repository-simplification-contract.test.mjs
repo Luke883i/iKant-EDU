@@ -2230,7 +2230,11 @@ test('Engineering predictive readback: twelve prospective observations, cross-pr
 
 test('SCC exact source successor preserves historical OS2 and rejects declaration or physical drift',()=>withIsolatedEngineeringWorktree(root=>{
  const m=loadSourceManifest(root),t=m.scc_source_transition,path='src/store.mjs',row=t.files.find(r=>r.path===path),target=join(root,path),bytes=readFileSync(target);
- assert.equal(resolveEngineeringPin(m,path,row.before.sha,root),row.after.sha);
+ // Keep the historical SCC coordinate distinct from the committed active successor.
+ assert.equal(row.after.sha,engineeringGitAt(root,'rev-parse',SCC3_BASE+':'+path));
+ const active=successorRows(m,root).get(path)?.after.sha??row.after.sha;
+ assert.equal(resolveEngineeringPin(m,path,row.before.sha,root),active);
+ assert.equal(gitBlob(bytes),active);
  for(const edit of [x=>x.scc_source_transition.files.pop(),x=>x.scc_source_transition.files[0].after.sha='0'.repeat(40),x=>x.scc_source_transition.authority=1,x=>x.scc3_source_transition.authority=1]){const bad=structuredClone(m);edit(bad);assert.throws(()=>verifyEngineering(bad,root));}
  try{writeFileSync(target,Buffer.concat([bytes,Buffer.from('\n// physical drift\n')]));assert.throws(()=>verifyEngineering(loadSourceManifest(root),root),/SCC_WORKTREE:src\/store.mjs/);}finally{writeFileSync(target,bytes);}
  assert.equal(verifyEngineering(loadSourceManifest(root),root).size,ENGINEERING_SCOPE.length);

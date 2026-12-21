@@ -3,7 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {execFileSync} from 'node:child_process';
-import {inspectContracts,checkRepository} from '../scripts/decision-control-contract-check.mjs';
+import {inspectContracts,checkRepository,hasBoundAdmissionConsumer} from '../scripts/decision-control-contract-check.mjs';
 import {initialState,addEvidence,deriveSelfLens,evaluateFocusGateHypothesis,understandIntent,cognitiveTurn,validateState} from '../src/core.mjs';
 const read=path=>JSON.parse(readFileSync(new URL('../'+path,import.meta.url),'utf8'));
 const snapshot=()=>[read('contracts/decision-control-admission.json'),read('contracts/cognitive-control-development.json')];
@@ -20,6 +20,18 @@ test('DECISION-CONTRACT source and governance invariants use real target owners'
  assert.equal(d.evidence.research_pr63_merged,true);
  assert.equal(d.next_pull_request.ready_for_production,'NO_NOT_UNTIL_EXTERNAL_AND_TARGET_RUNTIME_GATES');
  assert.equal(a.next_pull_request_contract.default_selection,'BASELINE_ONLY');
+});
+test('DECISION-CONTRACT rotating reader preserves real consumer and pre-turn binding',()=>{
+ const core=readFileSync(new URL('../src/core.mjs',import.meta.url),'utf8');
+ assert.equal(hasBoundAdmissionConsumer(core),true);
+ for(const [from,to] of [
+  ['readOperatorFocusContext({principal,session,claimId:focusCandidate.id,','readOperatorFocusContext({principal,session,claimId:callerClaim,'],
+  ['requestSha256:sha(msg),stateSha256:preTurnLens.state_sha256','requestSha256:sha(msg),stateSha256:callerDigest'],
+  ['stateSeq:preTurnLens.seq,now}):null;','stateSeq:next.seq,now}):null;'],
+  ['readOperatorTrustWitnesses(scopedFocus)','readOperatorTrustWitnesses(null)'],
+  ['?null:scopedFocus,selfLens:centralSelfLens,','?null:operatorFocus,selfLens:centralSelfLens,'],
+  ['reservation:trusted?.reservation??null,','reservation:null,']
+ ]){const bad=core.replace(from,to);assert.notEqual(bad,core);assert.equal(hasBoundAdmissionConsumer(bad),false,from);}
 });
 test('DECISION-CONTRACT actual Git blob IDs pin the unchanged core and sole StateVault',()=>{
  const [a]=snapshot();const root=new URL('../',import.meta.url);

@@ -1,3085 +1,36 @@
 {
   "schema": "ikant-roadmap-reconciliation/1",
-  "base_head": "25a812c5858125a122d41ea30d29715231f48f69",
+  "base_head": "d6e2ce587d3599123dbb6697b17112e9c10aa4fd",
   "benchmark_blob": "24378f0428fefe3dcdbe4caa546c7f11b8b4cc54",
   "candidate_blob": "24378f0428fefe3dcdbe4caa546c7f11b8b4cc54",
-  "source_status": "SESSION_PROPOSAL_REPORTED",
-  "origin": "R4.11 RAW Field Qualified, exact authorized laboratory delta and prior explicit session plan; native prepare and exact final-head verification pending.",
+  "source_status": "NO_SESSION_ROADMAP",
+  "origin": "Local CANARY candidate source and measured native laboratory; no separately normalized session roadmap.",
   "authority": "PROPOSAL_ONLY_NO_APPROVAL",
   "relay": "REQUIRED_NOT_ATTESTED",
   "selected": "E2:H2-H6",
-  "next_action": "Execute exact native preparation, inventory, source and prompt oracles, census and final voting CI; separately qualify installed Project and three field journeys; no merge.",
-  "session": {
-    "global": [
-      {
-        "id": "R2.D01",
-        "title": "Independent ZIP authenticity",
-        "scope": "SOURCE",
-        "status": "PASS_SCOPED_BASE",
-        "positive": "GitHub artifact metadata and exact archive digest",
-        "negative": "Wrong digest: reject before extraction",
-        "owner": "Host and relevant source/target evidence owner; see archived R2 register",
-        "oracle": "archive/research/oneshell-reconvergence-r2.md",
-        "rollback": "Reverse exact source slice on a new authorized branch; no live session replay or restart."
-      },
-      {
-        "id": "R2.D02",
-        "title": "Component integrity",
-        "scope": "SOURCE",
-        "status": "PASS_SCOPED_LAB",
-        "positive": "Exact 27/30 profile and source lock",
-        "negative": "Altered or extra file: reject",
-        "owner": "Host and relevant source/target evidence owner; see archived R2 register",
-        "oracle": "archive/research/oneshell-reconvergence-r2.md",
-        "rollback": "Reverse exact source slice on a new authorized branch; no live session replay or restart."
-      },
-      {
-        "id": "R2.D03",
-        "title": "Unambiguous Stage 0",
-        "scope": "SOURCE",
-        "status": "PASS_SCOPED_LAB",
-        "positive": "Private authenticated verifier snapshot",
-        "negative": "Substituted sibling: no execution",
-        "owner": "Host and relevant source/target evidence owner; see archived R2 register",
-        "oracle": "archive/research/oneshell-reconvergence-r2.md",
-        "rollback": "Reverse exact source slice on a new authorized branch; no live session replay or restart."
-      },
-      {
-        "id": "R2.D04",
-        "title": "Carrier adoption and journal",
-        "scope": "TARGET_RUNTIME",
-        "status": "PASS_SCOPED_LAB",
-        "positive": "Correlated carrier, epoch and readback",
-        "negative": "Bare PID or uncertain effect: no adoption or new effect",
-        "owner": "Host and relevant source/target evidence owner; see archived R2 register",
-        "oracle": "archive/research/oneshell-reconvergence-r2.md",
-        "rollback": "Reverse exact source slice on a new authorized branch; no live session replay or restart."
-      },
-      {
-        "id": "R2.D05",
-        "title": "Actual FIELD/3 plan",
-        "scope": "TARGET_RUNTIME",
-        "status": "PASS_SCOPED_LAB",
-        "positive": "Plan from actual accepted owner event",
-        "negative": "Forged event or omitted required atom: reject",
-        "owner": "Host and relevant source/target evidence owner; see archived R2 register",
-        "oracle": "archive/research/oneshell-reconvergence-r2.md",
-        "rollback": "Reverse exact source slice on a new authorized branch; no live session replay or restart."
-      },
-      {
-        "id": "R2.D06",
-        "title": "Original A integrity",
-        "scope": "TARGET_RUNTIME",
-        "status": "PASS_SCOPED_LAB",
-        "positive": "Original A, visual and receipt hash; no replay",
-        "negative": "Altered A or duplicate: reject",
-        "owner": "Host and relevant source/target evidence owner; see archived R2 register",
-        "oracle": "archive/research/oneshell-reconvergence-r2.md",
-        "rollback": "Reverse exact source slice on a new authorized branch; no live session replay or restart."
-      },
-      {
-        "id": "R2.D07",
-        "title": "Canonical R0 native visibility",
-        "scope": "EXTERNAL",
-        "status": "PARTIAL_EXTERNAL",
-        "positive": "Original PNG beside title even in no-Node H0",
-        "negative": "Valid bytes but invisible/wrong logo: no pass",
-        "owner": "Host and relevant source/target evidence owner; see archived R2 register",
-        "oracle": "archive/research/oneshell-reconvergence-r2.md",
-        "rollback": "Reverse exact source slice on a new authorized branch; no live session replay or restart."
-      },
-      {
-        "id": "R2.D08",
-        "title": "Canonical R2 native visibility",
-        "scope": "EXTERNAL",
-        "status": "PARTIAL_EXTERNAL",
-        "positive": "Original avatar once beside new admitted A",
-        "negative": "Empty/Host/duplicate A or swapped asset: reject",
-        "owner": "Host and relevant source/target evidence owner; see archived R2 register",
-        "oracle": "archive/research/oneshell-reconvergence-r2.md",
-        "rollback": "Reverse exact source slice on a new authorized branch; no live session replay or restart."
-      },
-      {
-        "id": "R2.D09",
-        "title": "Voice separation",
-        "scope": "EXTERNAL",
-        "status": "PARTIAL_EXTERNAL",
-        "positive": "Exact native A; machine B reachable; Host separately attributed",
-        "negative": "Machine B omitted or A rewritten: reject",
-        "owner": "Host and relevant source/target evidence owner; see archived R2 register",
-        "oracle": "archive/research/oneshell-reconvergence-r2.md",
-        "rollback": "Reverse exact source slice on a new authorized branch; no live session replay or restart."
-      },
-      {
-        "id": "R2.D10",
-        "title": "Semantic-lossless composition",
-        "scope": "TARGET_RUNTIME+EXTERNAL",
-        "status": "PARTIAL_EXTERNAL",
-        "positive": "Actual payload and message context bound to plan and receipt",
-        "negative": "Stale/missing/extra atom, wrong screenshot: reject",
-        "owner": "Host and relevant source/target evidence owner; see archived R2 register",
-        "oracle": "archive/research/oneshell-reconvergence-r2.md",
-        "rollback": "Reverse exact source slice on a new authorized branch; no live session replay or restart."
-      },
-      {
-        "id": "R2.D11",
-        "title": "Consent and revocation",
-        "scope": "TARGET_RUNTIME+EXTERNAL",
-        "status": "PASS_SCOPED_LAB",
-        "positive": "Synthetic grant/deny, enable/create/revoke/re-enable and artifact readback",
-        "negative": "No grant or revoked old artifact: deny",
-        "owner": "Host and relevant source/target evidence owner; see archived R2 register",
-        "oracle": "archive/research/oneshell-reconvergence-r2.md",
-        "rollback": "Reverse exact source slice on a new authorized branch; no live session replay or restart."
-      },
-      {
-        "id": "R2.D12",
-        "title": "Installed Project readback",
-        "scope": "EXTERNAL",
-        "status": "BLOCKED_EXTERNAL",
-        "positive": "Independent actual installed prompt/assets identity",
-        "negative": "Obsolete installed prompt: no pass",
-        "owner": "Host and relevant source/target evidence owner; see archived R2 register",
-        "oracle": "archive/research/oneshell-reconvergence-r2.md",
-        "rollback": "Reverse exact source slice on a new authorized branch; no live session replay or restart."
-      },
-      {
-        "id": "R2.D13",
-        "title": "Accessibility and interaction",
-        "scope": "EXTERNAL",
-        "status": "PARTIAL_EXTERNAL",
-        "positive": "Real client mobile/desktop/light/dark/keyboard/assistive tech",
-        "negative": "Truncated or unreachable material: fail",
-        "owner": "Host and relevant source/target evidence owner; see archived R2 register",
-        "oracle": "archive/research/oneshell-reconvergence-r2.md",
-        "rollback": "Reverse exact source slice on a new authorized branch; no live session replay or restart."
-      },
-      {
-        "id": "R2.D14",
-        "title": "Physical falsification",
-        "scope": "SOURCE+TARGET_RUNTIME",
-        "status": "PASS_SCOPED_LAB",
-        "positive": "Full inherited successor voting CI and rollback, new physical mutants",
-        "negative": "Any surviving mutant or stale source binding: block",
-        "owner": "Host and relevant source/target evidence owner; see archived R2 register",
-        "oracle": "archive/research/oneshell-reconvergence-r2.md",
-        "rollback": "Reverse exact source slice on a new authorized branch; no live session replay or restart."
-      },
-      {
-        "id": "R2.D15",
-        "title": "Independent E2E acceptance",
-        "scope": "EXTERNAL",
-        "status": "BLOCKED_EXTERNAL",
-        "positive": "Independent comprehension and owner acceptance",
-        "negative": "Self-assertion or green CI alone: no acceptance",
-        "owner": "Host and relevant source/target evidence owner; see archived R2 register",
-        "oracle": "archive/research/oneshell-reconvergence-r2.md",
-        "rollback": "Reverse exact source slice on a new authorized branch; no live session replay or restart."
-      },
-      {
-        "id": "R3.D01",
-        "title": "BASE and exact CI",
-        "scope": "SOURCE",
-        "status": "PASS_SCOPED_LAB",
-        "positive": "Observed exact main and four successful historical workflows",
-        "negative": "Wrong or stale HEAD blocks promotion",
-        "owner": "Existing source, Host or independent evidence owner only",
-        "oracle": "GitHub exact main CI",
-        "rollback": "Reverse exact source slice on a new authorized branch; no live session replay or restart."
-      },
-      {
-        "id": "R3.D02",
-        "title": "Cumulative R2 evidence",
-        "scope": "SOURCE",
-        "status": "PASS_SCOPED_LAB",
-        "positive": "Verified bundle manifest and cumulative patch preimages",
-        "negative": "Wrong manifest entry or patch preimage blocks",
-        "owner": "Existing source, Host or independent evidence owner only",
-        "oracle": "archive/research/oneshell-reconvergence-r2.md",
-        "rollback": "Reverse exact source slice on a new authorized branch; no live session replay or restart."
-      },
-      {
-        "id": "R3.D03",
-        "title": "Preserve Core and session",
-        "scope": "SOURCE+TARGET_RUNTIME",
-        "status": "PASS_SCOPED_LAB",
-        "positive": "Unchanged src tree and no live-session operation",
-        "negative": "Any Core change or session operation violates scope",
-        "owner": "Existing source, Host or independent evidence owner only",
-        "oracle": "Git tree comparison",
-        "rollback": "Reverse exact source slice on a new authorized branch; no live session replay or restart."
-      },
-      {
-        "id": "R3.D04",
-        "title": "H2 diary disposition",
-        "scope": "TARGET_RUNTIME",
-        "status": "PASS_SCOPED_LAB",
-        "positive": "Observed status and reason including denied enable",
-        "negative": "Missing/contradictory status or reason rejects",
-        "owner": "Existing source, Host or independent evidence owner only",
-        "oracle": "test/oneshell-field3-test.py",
-        "rollback": "Reverse exact source slice on a new authorized branch; no live session replay or restart."
-      },
-      {
-        "id": "R3.D05",
-        "title": "Single artifact eligibility",
-        "scope": "TARGET_RUNTIME",
-        "status": "PASS_SCOPED_LAB",
-        "positive": "Both paths use settlement-aware exact eligibility",
-        "negative": "Stale ID, journal mismatch, delivery gap or changed bytes deny",
-        "owner": "Existing source, Host or independent evidence owner only",
-        "oracle": "test/oneshell-reconvergence-test.py",
-        "rollback": "Reverse exact source slice on a new authorized branch; no live session replay or restart."
-      },
-      {
-        "id": "R3.D06",
-        "title": "Synthetic diary journey",
-        "scope": "TARGET_RUNTIME",
-        "status": "PASS_SCOPED_LAB",
-        "positive": "Synthetic grant, creation, hash, revoke and re-enable",
-        "negative": "No grant or revoked old artifact denies",
-        "owner": "Existing source, Host or independent evidence owner only",
-        "oracle": "test/oneshell-reconvergence-test.py",
-        "rollback": "Reverse exact source slice on a new authorized branch; no live session replay or restart."
-      },
-      {
-        "id": "R3.D07",
-        "title": "Opt-out no creation",
-        "scope": "TARGET_RUNTIME",
-        "status": "PASS_SCOPED_LAB",
-        "positive": "Explicit opt-out creates no artifact",
-        "negative": "Document creation under opt-out fails",
-        "owner": "Existing source, Host or independent evidence owner only",
-        "oracle": "test/oneshell-field3-test.py",
-        "rollback": "Reverse exact source slice on a new authorized branch; no live session replay or restart."
-      },
-      {
-        "id": "R3.D08",
-        "title": "Reference composition",
-        "scope": "TARGET_RUNTIME",
-        "status": "PASS_SCOPED_LAB",
-        "positive": "Six slots, exact A, canonical roles",
-        "negative": "Altered A, wrong slot or wrong asset rejects",
-        "owner": "Existing source, Host or independent evidence owner only",
-        "oracle": "test/oneshell-field-projection-test.py",
-        "rollback": "Reverse exact source slice on a new authorized branch; no live session replay or restart."
-      },
-      {
-        "id": "R3.D09",
-        "title": "Reflow and capture",
-        "scope": "TARGET_RUNTIME",
-        "status": "PASS_SCOPED_LAB",
-        "positive": "54 scenario/width/theme local combinations",
-        "negative": "Hidden, reordered or clipped content fails",
-        "owner": "Existing source, Host or independent evidence owner only",
-        "oracle": "test/oneshell-reconvergence-browser-test.py",
-        "rollback": "Reverse exact source slice on a new authorized branch; no live session replay or restart."
-      },
-      {
-        "id": "R3.D10",
-        "title": "Actual ChatGPT composition",
-        "scope": "EXTERNAL",
-        "status": "BLOCKED_EXTERNAL",
-        "positive": "Independently observed actual emitted composition",
-        "negative": "Local DOM cannot witness native composition",
-        "owner": "Existing source, Host or independent evidence owner only",
-        "oracle": "Independent native client witness",
-        "rollback": "Reverse exact source slice on a new authorized branch; no live session replay or restart."
-      },
-      {
-        "id": "R3.D11",
-        "title": "Native asset visibility",
-        "scope": "EXTERNAL",
-        "status": "BLOCKED_EXTERNAL",
-        "positive": "Canonical assets visible in actual native frame",
-        "negative": "Verified bytes alone cannot witness visibility",
-        "owner": "Existing source, Host or independent evidence owner only",
-        "oracle": "Independent native client witness",
-        "rollback": "Reverse exact source slice on a new authorized branch; no live session replay or restart."
-      },
-      {
-        "id": "R3.D12",
-        "title": "Private real delivery",
-        "scope": "EXTERNAL",
-        "status": "BLOCKED_EXTERNAL",
-        "positive": "Authorized actual private delivery observed",
-        "negative": "No grant or unobserved delivery cannot pass",
-        "owner": "Existing source, Host or independent evidence owner only",
-        "oracle": "Independent authorized delivery witness",
-        "rollback": "Reverse exact source slice on a new authorized branch; no live session replay or restart."
-      },
-      {
-        "id": "R3.D13",
-        "title": "Project and accessibility",
-        "scope": "EXTERNAL",
-        "status": "BLOCKED_EXTERNAL",
-        "positive": "Installed Project and actual accessible client witnessed",
-        "negative": "Source prompt or local browser alone cannot pass",
-        "owner": "Existing source, Host or independent evidence owner only",
-        "oracle": "Independent Project/reader witness",
-        "rollback": "Reverse exact source slice on a new authorized branch; no live session replay or restart."
-      },
-      {
-        "id": "R3.D14",
-        "title": "Successor Git CI",
-        "scope": "SOURCE+TARGET_RUNTIME",
-        "status": "NOT_RUN",
-        "positive": "Exact successor native CI and physical campaigns",
-        "negative": "Any survivor or failing CI blocks acceptance",
-        "owner": "Existing source, Host or independent evidence owner only",
-        "oracle": "Existing voting CI",
-        "rollback": "Reverse exact source slice on a new authorized branch; no live session replay or restart."
-      },
-      {
-        "id": "R3.D15",
-        "title": "Roadmap and independent review",
-        "scope": "SOURCE+EXTERNAL",
-        "status": "NOT_RUN",
-        "positive": "Exact roadmap packet and independent review",
-        "negative": "Unknown gap or absent independent review blocks promotion",
-        "owner": "Existing source, Host or independent evidence owner only",
-        "oracle": "scripts/roadmap-alignment.mjs; K1.REVIEW",
-        "rollback": "Reverse exact source slice on a new authorized branch; no live session replay or restart."
-      },
-      {
-        "id": "R3.D16",
-        "title": "Exact consent intents",
-        "scope": "SOURCE+TARGET_RUNTIME",
-        "status": "PASS_SCOPED_LAB",
-        "positive": "Complete action record binds intent, label, kind and effect",
-        "negative": "Contradictory label or extra action field rejects",
-        "owner": "Existing source, Host or independent evidence owner only",
-        "oracle": "test/oneshell-field-projection-test.py",
-        "rollback": "Reverse exact source slice on a new authorized branch; no live session replay or restart."
-      },
-      {
-        "id": "R3.D17",
-        "title": "Pinned asset records",
-        "scope": "SOURCE+TARGET_RUNTIME",
-        "status": "PASS_SCOPED_LAB",
-        "positive": "Canonical asset record revalidated before composition",
-        "negative": "Substitution of digest, blob, URI or role rejects",
-        "owner": "Existing source, Host or independent evidence owner only",
-        "oracle": "test/oneshell-field-projection-test.py",
-        "rollback": "Reverse exact source slice on a new authorized branch; no live session replay or restart."
-      },
-      {
-        "id": "R3.D18",
-        "title": "Typed journal",
-        "scope": "SOURCE+TARGET_RUNTIME",
-        "status": "PASS_SCOPED_LAB",
-        "positive": "Typed JSON equality and correlated settled journal",
-        "negative": "Boolean/int and float/int substitutions reject",
-        "owner": "Existing source, Host or independent evidence owner only",
-        "oracle": "test/session-host-carrier-test.py",
-        "rollback": "Reverse exact source slice on a new authorized branch; no live session replay or restart."
-      },
-      {
-        "id": "R3.D19",
-        "title": "34px and affordance",
-        "scope": "TARGET_RUNTIME",
-        "status": "PASS_SCOPED_LAB",
-        "positive": "R0/R2 34 CSS px, Host 28; focus and controls",
-        "negative": "Physical 28px mutation must be detected",
-        "owner": "Existing source, Host or independent evidence owner only",
-        "oracle": "test/oneshell-reconvergence-browser-test.py",
-        "rollback": "Reverse exact source slice on a new authorized branch; no live session replay or restart."
-      },
-      {
-        "id": "R3.D20",
-        "title": "Minimum reticulum and rollback",
-        "scope": "SOURCE+TARGET_RUNTIME",
-        "status": "PASS_SCOPED_LAB",
-        "positive": "Three-mechanism minimum in declared finite model; restore exact fixture",
-        "negative": "Remove essential mechanism or alter restored bytes fails",
-        "owner": "Existing source, Host or independent evidence owner only",
-        "oracle": "archive/research/oneshell-reconvergence-r2.md",
-        "rollback": "Reverse exact source slice on a new authorized branch; no live session replay or restart."
-      },
-      {
-        "id": "R4.P01",
-        "title": "Authentic BASE and source object provenance",
-        "status": "PASS_SCOPED_BASE",
-        "scope": "HOST_MATERIALIZATION_NOT_GLOBAL_ACCEPTANCE"
-      },
-      {
-        "id": "R4.P02",
-        "title": "Core and StateVault byte preservation",
-        "status": "PASS_SCOPED_BASE",
-        "scope": "HOST_MATERIALIZATION_NOT_GLOBAL_ACCEPTANCE"
-      },
-      {
-        "id": "R4.P03",
-        "title": "Same-operation original pin and journal check",
-        "status": "PASS_SCOPED_FIXTURE",
-        "scope": "HOST_MATERIALIZATION_NOT_GLOBAL_ACCEPTANCE"
-      },
-      {
-        "id": "R4.P04",
-        "title": "No effects on denied dispatch and same-ID recovery",
-        "status": "PASS_SCOPED_FIXTURE",
-        "scope": "HOST_MATERIALIZATION_NOT_GLOBAL_ACCEPTANCE"
-      },
-      {
-        "id": "R4.P05",
-        "title": "Relaxation confined to two public PNGs",
-        "status": "PASS_SCOPED_FIXTURE",
-        "scope": "HOST_MATERIALIZATION_NOT_GLOBAL_ACCEPTANCE"
-      },
-      {
-        "id": "R4.P06",
-        "title": "Actual eligible graphic operation; no false native witness",
-        "status": "PARTIAL",
-        "scope": "HOST_MATERIALIZATION_NOT_GLOBAL_ACCEPTANCE"
-      },
-      {
-        "id": "R4.P07",
-        "title": "Avatar only beside new original A",
-        "status": "PASS_SCOPED_FIXTURE",
-        "scope": "HOST_MATERIALIZATION_NOT_GLOBAL_ACCEPTANCE"
-      },
-      {
-        "id": "R4.P08",
-        "title": "Native private diary verification and fresh qualification",
-        "status": "PASS_SCOPED_FIXTURE",
-        "scope": "HOST_MATERIALIZATION_NOT_GLOBAL_ACCEPTANCE"
-      },
-      {
-        "id": "R4.P09",
-        "title": "Independent grants, denial and revocation",
-        "status": "PASS_SCOPED_FIXTURE",
-        "scope": "HOST_MATERIALIZATION_NOT_GLOBAL_ACCEPTANCE"
-      },
-      {
-        "id": "R4.P10",
-        "title": "External private delivery boundary",
-        "status": "BLOCKED_EXTERNAL",
-        "scope": "HOST_MATERIALIZATION_NOT_GLOBAL_ACCEPTANCE"
-      },
-      {
-        "id": "R4.P11",
-        "title": "Authentic handoff /2 and historical profiles",
-        "status": "PARTIAL",
-        "scope": "HOST_MATERIALIZATION_NOT_GLOBAL_ACCEPTANCE"
-      },
-      {
-        "id": "R4.P12",
-        "title": "Actual packaged Core and exact six slots",
-        "status": "PASS_SCOPED_FIXTURE",
-        "scope": "HOST_MATERIALIZATION_NOT_GLOBAL_ACCEPTANCE"
-      },
-      {
-        "id": "R4.P13",
-        "title": "Canonical owner and consumer reconciliation",
-        "status": "PARTIAL",
-        "scope": "HOST_MATERIALIZATION_NOT_GLOBAL_ACCEPTANCE"
-      },
-      {
-        "id": "R4.P14",
-        "title": "Physical and neutral falsifiers and full native regression",
-        "status": "PARTIAL",
-        "scope": "HOST_MATERIALIZATION_NOT_GLOBAL_ACCEPTANCE"
-      },
-      {
-        "id": "R4.P15",
-        "title": "Authentic Git transition, roadmap and voting CI",
-        "status": "PARTIAL",
-        "scope": "HOST_MATERIALIZATION_NOT_GLOBAL_ACCEPTANCE"
-      },
-      {
-        "id": "R44.L1",
-        "title": "Exact canonical public PNG identity",
-        "scope": "SOURCE",
-        "status": "PASS_SCOPED_LAB",
-        "owner": "Existing Host and independent evidence owner; Core unchanged",
-        "positive": "R4.4 Edge Qualification DoDa and named oracle; scoped observations only",
-        "negative": "Reject altered hash, size, blob or dimensions.",
-        "oracle": "test/host-brand-surface.test.mjs; actual client witness for external leaves",
-        "rollback": "Reverse authorized exact successor on a fresh qualified source pin; never replay a live turn."
-      },
-      {
-        "id": "R44.L2",
-        "title": "Scoped eligibility and adapter feedback",
-        "scope": "SOURCE+TARGET_RUNTIME",
-        "status": "PASS_SCOPED_LAB",
-        "owner": "Existing Host and independent evidence owner; Core unchanged",
-        "positive": "R4.4 Edge Qualification DoDa and named oracle; scoped observations only",
-        "negative": "Reject denied aliases, wrong pin or forged visibility.",
-        "oracle": "test/host-brand-surface.test.mjs; actual client witness for external leaves",
-        "rollback": "Reverse authorized exact successor on a fresh qualified source pin; never replay a live turn."
-      },
-      {
-        "id": "R44.L3",
-        "title": "Deterministic complete diagnostic preparation",
-        "scope": "TARGET_RUNTIME",
-        "status": "PASS_SCOPED_LAB",
-        "owner": "Existing Host and independent evidence owner; Core unchanged",
-        "positive": "R4.4 Edge Qualification DoDa and named oracle; scoped observations only",
-        "negative": "Reject incomplete byte set, false grants and reversed order.",
-        "oracle": "test/host-brand-surface.test.mjs; actual client witness for external leaves",
-        "rollback": "Reverse authorized exact successor on a fresh qualified source pin; never replay a live turn."
-      },
-      {
-        "id": "R44.L4",
-        "title": "Bounded callback and uncertainty disposition",
-        "scope": "TARGET_RUNTIME",
-        "status": "PASS_SCOPED_LAB",
-        "owner": "Existing Host and independent evidence owner; Core unchanged",
-        "positive": "R4.4 Edge Qualification DoDa and named oracle; scoped observations only",
-        "negative": "Stop before the second call after uncertainty; no automatic retry.",
-        "oracle": "test/host-brand-surface.test.mjs; actual client witness for external leaves",
-        "rollback": "Reverse authorized exact successor on a fresh qualified source pin; never replay a live turn."
-      },
-      {
-        "id": "R44.L5",
-        "title": "Actual separate public PNG output",
-        "scope": "TARGET_RUNTIME",
-        "status": "PASS_SCOPED_LAB",
-        "owner": "Existing Host and independent evidence owner; Core unchanged",
-        "positive": "R4.4 Edge Qualification DoDa and named oracle; scoped observations only",
-        "negative": "Callback return is not browser visibility or native placement.",
-        "oracle": "test/host-brand-surface.test.mjs; actual client witness for external leaves",
-        "rollback": "Reverse authorized exact successor on a fresh qualified source pin; never replay a live turn."
-      },
-      {
-        "id": "R44.L6",
-        "title": "Local synthetic position reference",
-        "scope": "TARGET_RUNTIME",
-        "status": "PASS_SCOPED_LAB",
-        "owner": "Existing Host and independent evidence owner; Core unchanged",
-        "positive": "R4.4 Edge Qualification DoDa and named oracle; scoped observations only",
-        "negative": "Reject changed fixture A, wrong slot, wrong asset and absent-A avatar.",
-        "oracle": "test/host-brand-surface.test.mjs; actual client witness for external leaves",
-        "rollback": "Reverse authorized exact successor on a fresh qualified source pin; never replay a live turn."
-      },
-      {
-        "id": "R44.L7",
-        "title": "Constitution and continuity preservation",
-        "scope": "SOURCE+TARGET_RUNTIME",
-        "status": "PASS_SCOPED_LAB",
-        "owner": "Existing Host and independent evidence owner; Core unchanged",
-        "positive": "R4.4 Edge Qualification DoDa and named oracle; scoped observations only",
-        "negative": "No Core, state, new turn, replay or restart.",
-        "oracle": "test/host-brand-surface.test.mjs; actual client witness for external leaves",
-        "rollback": "Reverse authorized exact successor on a fresh qualified source pin; never replay a live turn."
-      },
-      {
-        "id": "R44.L8",
-        "title": "Exact source transplant and reversible delta",
-        "scope": "SOURCE",
-        "status": "PASS_SCOPED_LAB",
-        "owner": "Existing Host and independent evidence owner; Core unchanged",
-        "positive": "R4.4 Edge Qualification DoDa and named oracle; scoped observations only",
-        "negative": "Reject stale preimage or wrong source blob.",
-        "oracle": "test/host-brand-surface.test.mjs; actual client witness for external leaves",
-        "rollback": "Reverse authorized exact successor on a fresh qualified source pin; never replay a live turn."
-      },
-      {
-        "id": "R44.L9",
-        "title": "Authentic repository governance and candidate CI",
-        "scope": "SOURCE+TARGET_RUNTIME",
-        "status": "PARTIAL",
-        "owner": "Existing Host and independent evidence owner; Core unchanged",
-        "positive": "R4.4 Edge Qualification DoDa and named oracle; scoped observations only",
-        "negative": "Full exact-head voting CI and native governance must pass.",
-        "oracle": "test/host-brand-surface.test.mjs; actual client witness for external leaves",
-        "rollback": "Reverse authorized exact successor on a fresh qualified source pin; never replay a live turn."
-      },
-      {
-        "id": "R44.L10",
-        "title": "Native R0 and R2 placement",
-        "scope": "EXTERNAL",
-        "status": "BLOCKED_EXTERNAL",
-        "owner": "Existing Host and independent evidence owner; Core unchanged",
-        "positive": "Source-bound 34x34 grayscale geometry candidate may qualify a distinct inline surface after observed actual R0 and new original A/R2 placement; actual witness remains open. The actual diagnostic geometry surface was reported visible for both roles, initially pixelated; the human owner subsequently accepted Refinement III visual quality. This does not close actual native placement beside newly admitted original A or current exact successor adoption.",
-        "negative": "A visible synthetic sample, raster fixture, source data or callback is not native placement; deny missing original, invalid geometry, no A or refuted adapter.",
-        "oracle": "test/host-brand-surface.test.mjs; actual client witness for external leaves",
-        "rollback": "Reverse authorized exact successor on a fresh qualified source pin; never replay a live turn."
-      },
-      {
-        "id": "R44.L11",
-        "title": "Native accessibility and independent repeatability",
-        "scope": "EXTERNAL",
-        "status": "BLOCKED_EXTERNAL",
-        "owner": "Existing Host and independent evidence owner; Core unchanged",
-        "positive": "R4.4 Edge Qualification DoDa and named oracle; scoped observations only",
-        "negative": "No user or browser witness means no native acceptance.",
-        "oracle": "test/host-brand-surface.test.mjs; actual client witness for external leaves",
-        "rollback": "Reverse authorized exact successor on a fresh qualified source pin; never replay a live turn."
-      },
-      {
-        "id": "R44.L12",
-        "title": "Verified-source quantized geometry with explicit approximation",
-        "scope": "SOURCE+TARGET_RUNTIME",
-        "status": "PASS_SCOPED_LAB",
-        "owner": "Existing Host presentation owner",
-        "positive": "Two canonical PNGs, 34x34 16-level grayscale on white; maximum grayscale quantization error 8/255 locally, 160 added assertions, 7 physical mutants rejected, positive restored.",
-        "negative": "Corrupt original, role substitution, invalid geometry hash, no scope, missing A, denied or aliased adapter, or false visibility must fail.",
-        "oracle": "test/host-brand-surface.test.mjs",
-        "rollback": "Disable geometry and retain original qualified routes or explicit EDGE; no Core/session effect."
-      },
-      {
-        "id": "R44.L13",
-        "title": "Accepted source-bound Refinement III contours and bounded exact decoder",
-        "scope": "SOURCE+TARGET_RUNTIME+HUMAN_DIAGNOSTIC",
-        "status": "PASS_SCOPED_LAB",
-        "owner": "Existing Host presentation owner; human diagnostic quality witness",
-        "positive": "Verified two canonical originals; 226 completed lab configurations, 141 lab checks, 12/12 improved role-size comparisons under two local reference measures, accepted diagnostic visual quality. Exact successor planner and decoder replay with 163 added Python assertions, 2 exact output path hashes and 11 JS negative controls; 37 cumulative physical mutants killed and baseline restored.",
-        "negative": "Wrong role/source/pin/profile, altered geometry or decoder, invalid bounds/opacity, no admission, unscoped/denied/aliased adapter, false visibility or silent degradation must fail. A diagnostic quality witness is not actual native R2 or repeatability.",
-        "oracle": "test/host-brand-surface.test.mjs; R4.4 Refinement III cumulative lab digest d2f984e0b44558aeea77ce6fa6af5df8b30e4953143d8cb6186542e56e4364a3; separate actual client witness",
-        "rollback": "Disable inline_contour_512 on a qualified fresh pin; preserve original routes and existing EDGE, no live replay or state change."
-      },
-      {
-        "id": "R45.D01",
-        "title": "Canonical asset identity and H0 acquisition",
-        "scope": "SOURCE+TARGET_RUNTIME",
-        "status": "PARTIAL",
-        "positive": "2 exact PNGs verified locally; actual authorized pre-ZIP acquisition and source of helper in new client remain to witness.",
-        "negative": "Wrong bytes, pin, rights or source cannot authorize display.",
-        "owner": "Existing Host presentation owner; independent observer for external facts",
-        "oracle": "test/host-brand-surface.test.mjs; actual client witness for external leaves; native repository gates",
-        "rollback": "Revert authorized source successor on a fresh pin; preserve A, session, diary and prior gates; never replay a live turn."
-      },
-      {
-        "id": "R45.D02",
-        "title": "Per-frame mandatory brand evaluation",
-        "scope": "SOURCE+TARGET_RUNTIME+EXTERNAL",
-        "status": "PARTIAL",
-        "positive": "All 9 modeled phases and local compiler binding, with exact omission reasons; actual Host adoption remains open.",
-        "negative": "Missing brand obligation, stale owner or no evaluation must not count as complete.",
-        "owner": "Existing Host presentation owner; independent observer for external facts",
-        "oracle": "test/host-brand-surface.test.mjs; actual client witness for external leaves; native repository gates",
-        "rollback": "Revert authorized source successor on a fresh pin; preserve A, session, diary and prior gates; never replay a live turn."
-      },
-      {
-        "id": "R45.D03",
-        "title": "Refinement III exact geometric inputs",
-        "scope": "SOURCE+TARGET_RUNTIME",
-        "status": "PASS_SCOPED_LAB",
-        "positive": "Two unchanged geometry and decoded path pins replayed; no geometry substitution.",
-        "negative": "Rehashed corrupt contour, wrong role, decoder or path must fail.",
-        "owner": "Existing Host presentation owner; independent observer for external facts",
-        "oracle": "test/host-brand-surface.test.mjs; actual client witness for external leaves; native repository gates",
-        "rollback": "Revert authorized source successor on a fresh pin; preserve A, session, diary and prior gates; never replay a live turn."
-      },
-      {
-        "id": "R45.D04",
-        "title": "Visible R0 in H0 H2 READY ADMITTED",
-        "scope": "EXTERNAL",
-        "status": "BLOCKED_EXTERNAL",
-        "positive": "4/4 actual phase witnesses in every acceptance journey.",
-        "negative": "Title only, omitted icon, separate preview or local pixels do not close.",
-        "owner": "Existing Host presentation owner; independent observer for external facts",
-        "oracle": "test/host-brand-surface.test.mjs; actual client witness for external leaves; native repository gates",
-        "rollback": "Revert authorized source successor on a fresh pin; preserve A, session, diary and prior gates; never replay a live turn."
-      },
-      {
-        "id": "R45.D05",
-        "title": "Visible R2 with fresh original A",
-        "scope": "EXTERNAL",
-        "status": "BLOCKED_EXTERNAL",
-        "positive": "Every fresh qualified test turn has frame-bound actual avatar beside A.",
-        "negative": "No synthetic A or earlier owner reused as proof.",
-        "owner": "Existing Host presentation owner; independent observer for external facts",
-        "oracle": "test/host-brand-surface.test.mjs; actual client witness for external leaves; native repository gates",
-        "rollback": "Revert authorized source successor on a fresh pin; preserve A, session, diary and prior gates; never replay a live turn."
-      },
-      {
-        "id": "R45.D06",
-        "title": "No avatar without fresh admission",
-        "scope": "SOURCE+TARGET_RUNTIME",
-        "status": "PASS_SCOPED_LAB",
-        "positive": "All modeled nonturn and unresolved phases, stale owner and mismatched digest rejected.",
-        "negative": "No fresh owner, no avatar; no replay.",
-        "owner": "Existing Host presentation owner; independent observer for external facts",
-        "oracle": "test/host-brand-surface.test.mjs; actual client witness for external leaves; native repository gates",
-        "rollback": "Revert authorized source successor on a fresh pin; preserve A, session, diary and prior gates; never replay a live turn."
-      },
-      {
-        "id": "R45.D07",
-        "title": "Preservation of A and machine frame",
-        "scope": "SOURCE+TARGET_RUNTIME",
-        "status": "PASS_SCOPED_LAB",
-        "positive": "10 exact original plan/hash/contract comparisons, actual local XML text readback.",
-        "negative": "Altered A, wrong slot order, extra frame or wrong placement rejected.",
-        "owner": "Existing Host presentation owner; independent observer for external facts",
-        "oracle": "test/host-brand-surface.test.mjs; actual client witness for external leaves; native repository gates",
-        "rollback": "Revert authorized source successor on a fresh pin; preserve A, session, diary and prior gates; never replay a live turn."
-      },
-      {
-        "id": "R45.D08",
-        "title": "Traceable selection and author outcome",
-        "scope": "SOURCE+TARGET_RUNTIME",
-        "status": "PASS_SCOPED_LAB",
-        "positive": "Explicit per-role reasons, one bounded callback, no visibility from report.",
-        "negative": "First-attempt missing, invalid report, uncertainty or fake visibility rejected.",
-        "owner": "Existing Host presentation owner; independent observer for external facts",
-        "oracle": "test/host-brand-surface.test.mjs; actual client witness for external leaves; native repository gates",
-        "rollback": "Revert authorized source successor on a fresh pin; preserve A, session, diary and prior gates; never replay a live turn."
-      },
-      {
-        "id": "R45.D09",
-        "title": "Repeatability in fresh independent sessions",
-        "scope": "EXTERNAL",
-        "status": "BLOCKED_EXTERNAL",
-        "positive": "At least 3 independently observed new sessions with installed prompt readback.",
-        "negative": "Prior diagnostic or one session cannot close.",
-        "owner": "Existing Host presentation owner; independent observer for external facts",
-        "oracle": "test/host-brand-surface.test.mjs; actual client witness for external leaves; native repository gates",
-        "rollback": "Revert authorized source successor on a fresh pin; preserve A, session, diary and prior gates; never replay a live turn."
-      },
-      {
-        "id": "R45.D10",
-        "title": "Native accessibility and visual fidelity",
-        "scope": "EXTERNAL",
-        "status": "BLOCKED_EXTERNAL",
-        "positive": "Actual light/dark client, text selectable, quality accepted at normal zoom.",
-        "negative": "No screenshot-only A or synthetic local acceptance.",
-        "owner": "Existing Host presentation owner; independent observer for external facts",
-        "oracle": "test/host-brand-surface.test.mjs; actual client witness for external leaves; native repository gates",
-        "rollback": "Revert authorized source successor on a fresh pin; preserve A, session, diary and prior gates; never replay a live turn."
-      },
-      {
-        "id": "R45.D11",
-        "title": "Exact native governance and regression CI",
-        "scope": "SOURCE+TARGET_RUNTIME",
-        "status": "PARTIAL",
-        "positive": "6 dedicated groups, 832 Python checks, 57 physical mutants and restored controls; full authentic native successor checks pending.",
-        "negative": "No inherited oracle removal, no stale census/packet, no false CI.",
-        "owner": "Existing Host presentation owner; independent observer for external facts",
-        "oracle": "test/host-brand-surface.test.mjs; actual client witness for external leaves; native repository gates",
-        "rollback": "Revert authorized source successor on a fresh pin; preserve A, session, diary and prior gates; never replay a live turn."
-      },
-      {
-        "id": "R45.D12",
-        "title": "Direct contour authoring recipe",
-        "scope": "SOURCE+TARGET_RUNTIME+EXTERNAL",
-        "status": "PARTIAL",
-        "positive": "Exact source recipe and paths, local test; actual client adoption still required.",
-        "negative": "No invented capability, no stale A, unresolved must not author.",
-        "owner": "Existing Host owner; independent observer for external permission and delivery",
-        "oracle": "test/host-brand-surface.test.mjs; actual carrier controls; exact final-head native gates",
-        "rollback": "Reverse reviewed successor on fresh pin; no live restart/replay; preserve consent and state."
-      },
-      {
-        "id": "R45.D13",
-        "title": "Diary prelaunch choice and independent scoped grants",
-        "scope": "SOURCE+TARGET_RUNTIME+EXTERNAL",
-        "status": "PARTIAL",
-        "positive": "189 local assertions and actual historical synthetic carrier readiness; real permission and delivery remain external.",
-        "negative": "No grant from consent or directory; no launch when blocked; no automatic opt-out.",
-        "owner": "Existing Host owner; independent observer for external permission and delivery",
-        "oracle": "test/host-brand-surface.test.mjs; actual carrier controls; exact final-head native gates",
-        "rollback": "Reverse reviewed successor on fresh pin; no live restart/replay; preserve consent and state."
-      },
-      {
-        "id": "R45.D14",
-        "title": "Authentic native qualification runner",
-        "scope": "SOURCE+TARGET_RUNTIME+EXTERNAL",
-        "status": "PARTIAL",
-        "positive": "Guard rejects incomplete fixture; actual checkout prepare, census and exact-head CI pending.",
-        "negative": "No fabricated native receipt or stale BASE.",
-        "owner": "Existing Host owner; independent observer for external permission and delivery",
-        "oracle": "test/host-brand-surface.test.mjs; actual carrier controls; exact final-head native gates",
-        "rollback": "Reverse reviewed successor on fresh pin; no live restart/replay; preserve consent and state."
-      },
-      {
-        "id": "R411.D01",
-        "title": "Original PNG custody and immutable public transport",
-        "scope": "SOURCE+TARGET_RUNTIME",
-        "status": "PASS_SCOPED_LAB",
-        "positive": "Exact original bytes, HEAD, repository, path, blob, size, rights, role; planner RAW selection",
-        "negative": "Reject corrupt bytes, mismatched source, absent permission, denial or uncertainty",
-        "owner": "Existing Host presentation owner; independent observer for actual client visibility",
-        "oracle": "test/host-brand-surface.test.mjs and inherited native handoff/prompt oracles; actual field witness separately",
-        "rollback": "Reverse exact reviewed successor on authorized fresh pin; regenerate governance; no live session replay or restart."
-      },
-      {
-        "id": "R411.D02",
-        "title": "Original fidelity and placement on a fresh admitted frame",
-        "scope": "TARGET_RUNTIME+EXTERNAL",
-        "status": "PARTIAL",
-        "positive": "One user-reported frame with both original public references visible; no geometry substitution",
-        "negative": "Cached A or Host frame cannot acquire voice; omission or missing image not native acceptance",
-        "owner": "Existing Host presentation owner; independent observer for actual client visibility",
-        "oracle": "test/host-brand-surface.test.mjs and inherited native handoff/prompt oracles; actual field witness separately",
-        "rollback": "Reverse exact reviewed successor on authorized fresh pin; regenerate governance; no live session replay or restart."
-      },
-      {
-        "id": "R411.D03",
-        "title": "Repeatable installed Project delivery",
-        "scope": "EXTERNAL",
-        "status": "BLOCKED_EXTERNAL",
-        "positive": "Three independent installed Project journeys, each required phase and role, quality and accessibility",
-        "negative": "No promotion from single frame, local fixtures, prior CI or reference metadata",
-        "owner": "Existing Host presentation owner; independent observer for actual client visibility",
-        "oracle": "test/host-brand-surface.test.mjs and inherited native handoff/prompt oracles; actual field witness separately",
-        "rollback": "Reverse exact reviewed successor on authorized fresh pin; regenerate governance; no live session replay or restart."
-      }
-    ],
-    "reticulum": [
-      {
-        "id": "R2.N1",
-        "title": "Source trust",
-        "needs": [],
-        "status": "PASS_SCOPED_LAB",
-        "scope": "DEVELOPMENT_CANDIDATE_NOT_ACCEPTANCE",
-        "owner": "Existing source/Host owner only",
-        "positive": "Verifier archive binding and negative test",
-        "negative": "Missing dependency, wrong source or external claim without witness blocks promotion.",
-        "covers": "F02,F03,F04",
-        "oracle": "test/oneshell-reconvergence-test.py",
-        "rollback": "Reverse exact source slice on a new authorized branch; no live session replay or restart."
-      },
-      {
-        "id": "R2.N2",
-        "title": "Orchestration",
-        "needs": [
-          "R2.N1"
-        ],
-        "status": "PARTIAL_EXTERNAL",
-        "scope": "DEVELOPMENT_CANDIDATE_NOT_ACCEPTANCE",
-        "owner": "Existing source/Host owner only",
-        "positive": "Deterministic fresh FIELD/3 and preflight, actual installation open",
-        "negative": "Missing dependency, wrong source or external claim without witness blocks promotion.",
-        "covers": "F01,F04,F09,F10",
-        "oracle": "test/oneshell-reconvergence-test.py",
-        "rollback": "Reverse exact source slice on a new authorized branch; no live session replay or restart."
-      },
-      {
-        "id": "R2.N3",
-        "title": "Carrier",
-        "needs": [
-          "R2.N1",
-          "R2.N2"
-        ],
-        "status": "PASS_SCOPED_LAB",
-        "scope": "DEVELOPMENT_CANDIDATE_NOT_ACCEPTANCE",
-        "owner": "Existing source/Host owner only",
-        "positive": "Same-ID readback, process loss, no replay, exact A",
-        "negative": "Missing dependency, wrong source or external claim without witness blocks promotion.",
-        "covers": "F03,F04,F06,F09,F12",
-        "oracle": "test/oneshell-reconvergence-test.py",
-        "rollback": "Reverse exact source slice on a new authorized branch; no live session replay or restart."
-      },
-      {
-        "id": "R2.N4",
-        "title": "Asset binding",
-        "needs": [
-          "R2.N1"
-        ],
-        "status": "PARTIAL_EXTERNAL",
-        "scope": "DEVELOPMENT_CANDIDATE_NOT_ACCEPTANCE",
-        "owner": "Existing source/Host owner only",
-        "positive": "Canonical PNG roles and native visibility separate",
-        "negative": "Missing dependency, wrong source or external claim without witness blocks promotion.",
-        "covers": "F05,F07",
-        "oracle": "test/oneshell-reconvergence-test.py",
-        "rollback": "Reverse exact source slice on a new authorized branch; no live session replay or restart."
-      },
-      {
-        "id": "R2.N5",
-        "title": "Composition",
-        "needs": [
-          "R2.N2",
-          "R2.N3",
-          "R2.N4"
-        ],
-        "status": "PARTIAL_EXTERNAL",
-        "scope": "DEVELOPMENT_CANDIDATE_NOT_ACCEPTANCE",
-        "owner": "Existing source/Host owner only",
-        "positive": "Plan/payload/capture binding and diary readback",
-        "negative": "Missing dependency, wrong source or external claim without witness blocks promotion.",
-        "covers": "F05,F06,F07,F08,F12",
-        "oracle": "test/oneshell-reconvergence-test.py",
-        "rollback": "Reverse exact source slice on a new authorized branch; no live session replay or restart."
-      },
-      {
-        "id": "R2.N6",
-        "title": "Observation",
-        "needs": [
-          "R2.N5"
-        ],
-        "status": "PARTIAL_EXTERNAL",
-        "scope": "DEVELOPMENT_CANDIDATE_NOT_ACCEPTANCE",
-        "owner": "Existing source/Host owner only",
-        "positive": "Reference browser measured; target independent",
-        "negative": "Missing dependency, wrong source or external claim without witness blocks promotion.",
-        "covers": "F10,F11",
-        "oracle": "test/oneshell-reconvergence-test.py",
-        "rollback": "Reverse exact source slice on a new authorized branch; no live session replay or restart."
-      },
-      {
-        "id": "R2.N7",
-        "title": "Assurance",
-        "needs": [
-          "R2.N1",
-          "R2.N2",
-          "R2.N3",
-          "R2.N4",
-          "R2.N5",
-          "R2.N6"
-        ],
-        "status": "PARTIAL_SUCCESSOR_CI_EXTERNAL",
-        "scope": "DEVELOPMENT_CANDIDATE_NOT_ACCEPTANCE",
-        "owner": "Existing source/Host owner only",
-        "positive": "Exact successor native CI and independent external gate",
-        "negative": "Missing dependency, wrong source or external claim without witness blocks promotion.",
-        "covers": "F01-F12",
-        "oracle": "test/oneshell-reconvergence-test.py",
-        "rollback": "Reverse exact source slice on a new authorized branch; no live session replay or restart."
-      },
-      {
-        "id": "R3.M1",
-        "title": "Exact disposition and intent",
-        "needs": [],
-        "covers": "D06,D16,D17",
-        "oracle": "test/oneshell-field-projection-test.py",
-        "owner": "Existing owner; no added authority",
-        "scope": "DEVELOPMENT_CANDIDATE_NOT_ACCEPTANCE",
-        "status": "PASS_SCOPED_LAB",
-        "positive": "Observe exact scoped positive and restored controls for Exact disposition and intent",
-        "negative": "Any missing dependency, survivor or unwitnessed external effect blocks promotion.",
-        "rollback": "Reverse exact source slice on a new authorized branch; no live session replay or restart."
-      },
-      {
-        "id": "R3.M2",
-        "title": "Typed settled journal and eligibility",
-        "needs": [],
-        "covers": "D07,D15,D19",
-        "oracle": "test/session-host-carrier-test.py",
-        "owner": "Existing owner; no added authority",
-        "scope": "DEVELOPMENT_CANDIDATE_NOT_ACCEPTANCE",
-        "status": "PASS_SCOPED_LAB",
-        "positive": "Observe exact scoped positive and restored controls for Typed settled journal and eligibility",
-        "negative": "Any missing dependency, survivor or unwitnessed external effect blocks promotion.",
-        "rollback": "Reverse exact source slice on a new authorized branch; no live session replay or restart."
-      },
-      {
-        "id": "R3.M3",
-        "title": "Canonical asset binding and sizing",
-        "needs": [],
-        "covers": "D18,SIZE34",
-        "oracle": "test/oneshell-reconvergence-browser-test.py",
-        "owner": "Existing owner; no added authority",
-        "scope": "DEVELOPMENT_CANDIDATE_NOT_ACCEPTANCE",
-        "status": "PASS_SCOPED_LAB",
-        "positive": "Observe exact scoped positive and restored controls for Canonical asset binding and sizing",
-        "negative": "Any missing dependency, survivor or unwitnessed external effect blocks promotion.",
-        "rollback": "Reverse exact source slice on a new authorized branch; no live session replay or restart."
-      },
-      {
-        "id": "R3.E",
-        "title": "Independent delivery and acceptance",
-        "needs": [
-          "R3.M1",
-          "R3.M2",
-          "R3.M3"
-        ],
-        "covers": "D01-D05,D08-D14",
-        "oracle": "Independent client, operator, reviewer",
-        "owner": "Existing owner; no added authority",
-        "scope": "DEVELOPMENT_CANDIDATE_NOT_ACCEPTANCE",
-        "status": "BLOCKED_EXTERNAL",
-        "positive": "Observe exact scoped positive and restored controls for Independent delivery and acceptance",
-        "negative": "Any missing dependency, survivor or unwitnessed external effect blocks promotion.",
-        "rollback": "Reverse exact source slice on a new authorized branch; no live session replay or restart."
-      },
-      {
-        "id": "R4.T0",
-        "title": "Authentic provenance",
-        "needs": [],
-        "status": "CANDIDATE_TEST"
-      },
-      {
-        "id": "R4.T1",
-        "title": "Guarded admission",
-        "needs": [
-          "R4.T0"
-        ],
-        "status": "CANDIDATE_TEST"
-      },
-      {
-        "id": "R4.T2",
-        "title": "Adaptive public PNGs",
-        "needs": [
-          "R4.T0"
-        ],
-        "status": "CANDIDATE_TEST"
-      },
-      {
-        "id": "R4.T3",
-        "title": "Private diary qualification",
-        "needs": [
-          "R4.T0"
-        ],
-        "status": "CANDIDATE_TEST"
-      },
-      {
-        "id": "R4.T4",
-        "title": "Exact handoff",
-        "needs": [
-          "R4.T1",
-          "R4.T2",
-          "R4.T3"
-        ],
-        "status": "CANDIDATE_TEST"
-      },
-      {
-        "id": "R4.T5",
-        "title": "Canonical consumers and oracles",
-        "needs": [
-          "R4.T4"
-        ],
-        "status": "CANDIDATE_TEST"
-      },
-      {
-        "id": "R4.T6",
-        "title": "Governance and rollback",
-        "needs": [
-          "R4.T5"
-        ],
-        "status": "CANDIDATE_TEST"
-      },
-      {
-        "id": "R44.HOST_GRAPH",
-        "title": "Separate diagnostic output is not native OneShell",
-        "needs": [
-          "R44.L1",
-          "R44.L2",
-          "R44.L3",
-          "R44.L4",
-          "R44.L7"
-        ],
-        "scope": "DEVELOPMENT_CANDIDATE_NOT_ACCEPTANCE",
-        "status": "PASS_SCOPED_LAB",
-        "owner": "Existing Host planner and OneShell owner",
-        "oracle": "test/host-brand-surface.test.mjs",
-        "rollback": "Revert exact authorized successor; no live session replay."
-      },
-      {
-        "id": "R44.NATIVE_AND",
-        "title": "Noncompensatory native placement and accessibility",
-        "needs": [
-          "R44.L9",
-          "R44.L10",
-          "R44.L11"
-        ],
-        "scope": "EXTERNAL",
-        "status": "BLOCKED_EXTERNAL",
-        "owner": "Independent actual client observer",
-        "oracle": "Actual same-frame native witness; not synthetic image",
-        "rollback": "Keep title-only and visible EDGE."
-      },
-      {
-        "id": "R44.GEOMETRY_CANDIDATE",
-        "title": "Inline geometry is distinct from original-image transport and not a display receipt",
-        "needs": [
-          "R44.L1",
-          "R44.L2",
-          "R44.L12",
-          "R44.L10",
-          "R44.L11"
-        ],
-        "scope": "SOURCE+TARGET_RUNTIME+EXTERNAL",
-        "status": "PARTIAL",
-        "owner": "Existing Host and actual client observer",
-        "oracle": "test/host-brand-surface.test.mjs plus actual native R0/R2 visibility and accessibility",
-        "rollback": "Disable geometry; do not retry an uncertain effect or refuted surface."
-      },
-      {
-        "id": "R44.REFINEMENT_III",
-        "title": "Accepted compact cubic derivative is not exact PNG or native cognitive frame acceptance",
-        "needs": [
-          "R44.L1",
-          "R44.L2",
-          "R44.L12",
-          "R44.L13",
-          "R44.L9",
-          "R44.L10",
-          "R44.L11"
-        ],
-        "scope": "SOURCE+TARGET_RUNTIME+EXTERNAL",
-        "status": "PARTIAL",
-        "owner": "Existing Host and actual client observer",
-        "oracle": "Exact source-bound decoder output hashes plus current native CI and actual frame-bound client evidence",
-        "rollback": "Select another eligible original route or truthful title/EDGE, never retry a denied/uncertain effect."
-      },
-      {
-        "id": "R45.BRIDGE_LOCAL",
-        "title": "Per-frame source-bound evaluation and authoring are not native delivery",
-        "needs": [
-          "R45.D01",
-          "R45.D02",
-          "R45.D03",
-          "R45.D06",
-          "R45.D07",
-          "R45.D08"
-        ],
-        "scope": "SOURCE+TARGET_RUNTIME",
-        "status": "PARTIAL",
-        "owner": "Existing Host presentation owner; independent observer for external facts",
-        "oracle": "test/host-brand-surface.test.mjs; actual client witness for external leaves; native repository gates",
-        "rollback": "Revert authorized source successor on a fresh pin; preserve A, session, diary and prior gates; never replay a live turn."
-      },
-      {
-        "id": "R45.FIELD_AND",
-        "title": "Actual field adoption requires all client and governance witnesses",
-        "needs": [
-          "R45.BRIDGE_LOCAL",
-          "R45.D04",
-          "R45.D05",
-          "R45.D09",
-          "R45.D10",
-          "R45.D11"
-        ],
-        "scope": "SOURCE+TARGET_RUNTIME+EXTERNAL",
-        "status": "BLOCKED_EXTERNAL",
-        "owner": "Existing Host presentation owner; independent observer for external facts",
-        "oracle": "test/host-brand-surface.test.mjs; actual client witness for external leaves; native repository gates",
-        "rollback": "Revert authorized source successor on a fresh pin; preserve A, session, diary and prior gates; never replay a live turn."
-      },
-      {
-        "id": "R45.PRACTICAL_ADOPTION_AND",
-        "title": "Operational adoption and private launch prerequisites",
-        "needs": [
-          "R45.D12",
-          "R45.D13",
-          "R45.D14",
-          "R45.FIELD_AND"
-        ],
-        "scope": "SOURCE+TARGET_RUNTIME+EXTERNAL",
-        "status": "PARTIAL",
-        "owner": "Existing Host owner; independent observer for external permission and delivery",
-        "oracle": "test/host-brand-surface.test.mjs; actual carrier controls; exact final-head native gates",
-        "rollback": "Reverse reviewed successor on fresh pin; no live restart/replay; preserve consent and state."
-      },
-      {
-        "id": "R411.RAW_AND",
-        "needs": [
-          "R411.D01",
-          "R411.D02",
-          "R411.D03"
-        ],
-        "logic": "SOURCE AND TARGET_RUNTIME AND EXTERNAL",
-        "status": "OPEN",
-        "scope": "PROPOSAL_ONLY",
-        "evidence": "R4.11 bundle sha256:ae2313a36f633221cbbf232ea0395b08d004e4e3aaf6016dc724bc244d20a5ac; current isolated replay 26/26, exact postimages and inverse patch; one user-reported ADMITTED frame on merged PR170, no independent pixel readback or installed successor."
-      }
-    ],
-    "local": [
-      {
-        "id": "ENGINEERING",
-        "title": "OneShell E2E R3 exact-source reconvergence",
-        "status": "OPEN",
-        "needs": [],
-        "scope": "E2:H2-H6 with E3/E5/E6 transverse",
-        "owner": "Existing Host and software owners",
-        "positive": "Exact R3 blobs, inherited native CI, cumulative laboratory controls and independent AND gates.",
-        "negative": "No new route, runtime writer, native acceptance or merge inferred from local results.",
-        "oracle": "archive/research/oneshell-reconvergence-r2.md",
-        "rollback": "Reverse exact source slice on a new authorized branch; no live session replay or restart."
-      },
-      {
-        "id": "VERIFY",
-        "status": "OPEN",
-        "needs": [
-          "ENGINEERING"
-        ],
-        "scope": "Exact successor and independent review",
-        "positive": "Native exact-HEAD oracles and external observer",
-        "negative": "No promotion from local self-receipt",
-        "rollback": "Reverse exact source slice on a new authorized branch; no live session replay or restart."
-      },
-      {
-        "id": "OPERATE",
-        "status": "BLOCKED_EXTERNAL",
-        "needs": [
-          "VERIFY"
-        ],
-        "scope": "No deployment or merge authorization",
-        "positive": "Explicit owner authorization and external acceptance",
-        "negative": "No effect from proposal or CI alone",
-        "rollback": "Reverse exact source slice on a new authorized branch; no live session replay or restart."
-      },
-      {
-        "id": "R44.TRANSPLANT",
-        "title": "Qualify R4.4 Host-only slice",
-        "needs": [
-          "R44.L8"
-        ],
-        "scope": "SOURCE+TARGET_RUNTIME",
-        "status": "PROPOSED",
-        "positive": "Exact BASE and source transition, canonical packet, inherited native CI",
-        "negative": "Fail closed for any regression, stale packet or false inline claim",
-        "owner": "Existing repository owners",
-        "oracle": "scripts/roadmap-alignment.mjs; native voting CI",
-        "rollback": "Revert exact source and regenerate governance on new HEAD."
-      },
-      {
-        "id": "R45.TRANSPLANT",
-        "title": "Qualify minimal R4.5 Host-only source successor",
-        "needs": [
-          "R45.BRIDGE_LOCAL"
-        ],
-        "scope": "SOURCE+TARGET_RUNTIME",
-        "status": "PROPOSED",
-        "positive": "Exact source overlays and existing native prepare, inventory, census and inherited voting CI; no remote writes in lab.",
-        "negative": "Stop if base, expected blobs, native regression or external authority diverge.",
-        "owner": "Existing Host presentation owner; independent observer for external facts",
-        "oracle": "test/host-brand-surface.test.mjs; actual client witness for external leaves; native repository gates",
-        "rollback": "Revert authorized source successor on a fresh pin; preserve A, session, diary and prior gates; never replay a live turn."
-      },
-      {
-        "id": "R411.TRANSPLANT",
-        "title": "Native successor validation and actual field requalification",
-        "scope": "SOURCE+TARGET_RUNTIME+EXTERNAL",
-        "status": "OPEN",
-        "positive": "Exact two lab source blobs, added RAW oracles, source chain, native preparation/census and full CI",
-        "negative": "No merge, source or external claim from proposal alone",
-        "owner": "Existing Host presentation owner; independent observer for actual client visibility",
-        "oracle": "test/host-brand-surface.test.mjs and inherited native handoff/prompt oracles; actual field witness separately",
-        "rollback": "Reverse exact reviewed successor on authorized fresh pin; regenerate governance; no live session replay or restart."
-      }
-    ]
-  },
+  "next_action": "Execute inherited voting CI on the corrected authentic PR172 HEAD; preserve source lineage, checkpoint veto, runtime, trust and external gates.",
+  "session": null,
   "report": {
     "base_gaps": [
       {
-        "id": "REPO_ONLY:GLOBAL:K0",
+        "id": "SESSION_UNAVAILABLE",
         "fields": []
-      },
-      {
-        "id": "REPO_ONLY:GLOBAL:K1",
-        "fields": []
-      },
-      {
-        "id": "REPO_ONLY:GLOBAL:K2",
-        "fields": []
-      },
-      {
-        "id": "REPO_ONLY:GLOBAL:K3",
-        "fields": []
-      },
-      {
-        "id": "REPO_ONLY:GLOBAL:K4",
-        "fields": []
-      },
-      {
-        "id": "REPO_ONLY:GLOBAL:K5",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:GLOBAL:R2.D01",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:GLOBAL:R2.D02",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:GLOBAL:R2.D03",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:GLOBAL:R2.D04",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:GLOBAL:R2.D05",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:GLOBAL:R2.D06",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:GLOBAL:R2.D07",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:GLOBAL:R2.D08",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:GLOBAL:R2.D09",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:GLOBAL:R2.D10",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:GLOBAL:R2.D11",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:GLOBAL:R2.D12",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:GLOBAL:R2.D13",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:GLOBAL:R2.D14",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:GLOBAL:R2.D15",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:GLOBAL:R3.D01",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:GLOBAL:R3.D02",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:GLOBAL:R3.D03",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:GLOBAL:R3.D04",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:GLOBAL:R3.D05",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:GLOBAL:R3.D06",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:GLOBAL:R3.D07",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:GLOBAL:R3.D08",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:GLOBAL:R3.D09",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:GLOBAL:R3.D10",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:GLOBAL:R3.D11",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:GLOBAL:R3.D12",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:GLOBAL:R3.D13",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:GLOBAL:R3.D14",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:GLOBAL:R3.D15",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:GLOBAL:R3.D16",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:GLOBAL:R3.D17",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:GLOBAL:R3.D18",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:GLOBAL:R3.D19",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:GLOBAL:R3.D20",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:GLOBAL:R4.P01",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:GLOBAL:R4.P02",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:GLOBAL:R4.P03",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:GLOBAL:R4.P04",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:GLOBAL:R4.P05",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:GLOBAL:R4.P06",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:GLOBAL:R4.P07",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:GLOBAL:R4.P08",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:GLOBAL:R4.P09",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:GLOBAL:R4.P10",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:GLOBAL:R4.P11",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:GLOBAL:R4.P12",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:GLOBAL:R4.P13",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:GLOBAL:R4.P14",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:GLOBAL:R4.P15",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:GLOBAL:R411.D01",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:GLOBAL:R411.D02",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:GLOBAL:R411.D03",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:GLOBAL:R44.L1",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:GLOBAL:R44.L10",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:GLOBAL:R44.L11",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:GLOBAL:R44.L12",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:GLOBAL:R44.L13",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:GLOBAL:R44.L2",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:GLOBAL:R44.L3",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:GLOBAL:R44.L4",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:GLOBAL:R44.L5",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:GLOBAL:R44.L6",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:GLOBAL:R44.L7",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:GLOBAL:R44.L8",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:GLOBAL:R44.L9",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:GLOBAL:R45.D01",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:GLOBAL:R45.D02",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:GLOBAL:R45.D03",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:GLOBAL:R45.D04",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:GLOBAL:R45.D05",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:GLOBAL:R45.D06",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:GLOBAL:R45.D07",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:GLOBAL:R45.D08",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:GLOBAL:R45.D09",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:GLOBAL:R45.D10",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:GLOBAL:R45.D11",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:GLOBAL:R45.D12",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:GLOBAL:R45.D13",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:GLOBAL:R45.D14",
-        "fields": []
-      },
-      {
-        "id": "REPO_ONLY:RETICULUM:AUDIT4",
-        "fields": []
-      },
-      {
-        "id": "REPO_ONLY:RETICULUM:CONVERGENCE_DETAIL",
-        "fields": []
-      },
-      {
-        "id": "REPO_ONLY:RETICULUM:EC_SCOPED_EXIT",
-        "fields": []
-      },
-      {
-        "id": "REPO_ONLY:RETICULUM:GLOBAL_STOP",
-        "fields": []
-      },
-      {
-        "id": "REPO_ONLY:RETICULUM:HISTORICAL_F_PHASES",
-        "fields": []
-      },
-      {
-        "id": "REPO_ONLY:RETICULUM:LOCAL_DEFERRED",
-        "fields": []
-      },
-      {
-        "id": "REPO_ONLY:RETICULUM:OPERATIONAL_ENTRY",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:R2.N1",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:R2.N2",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:R2.N3",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:R2.N4",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:R2.N5",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:R2.N6",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:R2.N7",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:R3.E",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:R3.M1",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:R3.M2",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:R3.M3",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:R4.T0",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:R4.T1",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:R4.T2",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:R4.T3",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:R4.T4",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:R4.T5",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:R4.T6",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:R411.RAW_AND",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:R44.GEOMETRY_CANDIDATE",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:R44.HOST_GRAPH",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:R44.NATIVE_AND",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:R44.REFINEMENT_III",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:R45.BRIDGE_LOCAL",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:R45.FIELD_AND",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:R45.PRACTICAL_ADOPTION_AND",
-        "fields": []
-      },
-      {
-        "id": "REPO_ONLY:RETICULUM:SOURCE_ORACLES",
-        "fields": []
-      },
-      {
-        "id": "REPO_ONLY:RETICULUM:TYPED_AND",
-        "fields": []
-      },
-      {
-        "id": "DIFF:LOCAL:ENGINEERING",
-        "fields": [
-          "covers",
-          "exit",
-          "negative",
-          "oracle",
-          "owner",
-          "positive",
-          "rollback",
-          "scope",
-          "title"
-        ]
-      },
-      {
-        "id": "DIFF:LOCAL:OPERATE",
-        "fields": [
-          "covers",
-          "exit",
-          "negative",
-          "positive",
-          "rollback",
-          "scope",
-          "title"
-        ]
-      },
-      {
-        "id": "SESSION_ONLY:LOCAL:R411.TRANSPLANT",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:LOCAL:R44.TRANSPLANT",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:LOCAL:R45.TRANSPLANT",
-        "fields": []
-      },
-      {
-        "id": "DIFF:LOCAL:VERIFY",
-        "fields": [
-          "covers",
-          "exit",
-          "negative",
-          "positive",
-          "rollback",
-          "scope",
-          "title"
-        ]
       }
     ],
     "candidate_gaps": [
       {
-        "id": "REPO_ONLY:GLOBAL:K0",
+        "id": "SESSION_UNAVAILABLE",
         "fields": []
-      },
-      {
-        "id": "REPO_ONLY:GLOBAL:K1",
-        "fields": []
-      },
-      {
-        "id": "REPO_ONLY:GLOBAL:K2",
-        "fields": []
-      },
-      {
-        "id": "REPO_ONLY:GLOBAL:K3",
-        "fields": []
-      },
-      {
-        "id": "REPO_ONLY:GLOBAL:K4",
-        "fields": []
-      },
-      {
-        "id": "REPO_ONLY:GLOBAL:K5",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:GLOBAL:R2.D01",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:GLOBAL:R2.D02",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:GLOBAL:R2.D03",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:GLOBAL:R2.D04",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:GLOBAL:R2.D05",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:GLOBAL:R2.D06",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:GLOBAL:R2.D07",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:GLOBAL:R2.D08",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:GLOBAL:R2.D09",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:GLOBAL:R2.D10",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:GLOBAL:R2.D11",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:GLOBAL:R2.D12",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:GLOBAL:R2.D13",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:GLOBAL:R2.D14",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:GLOBAL:R2.D15",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:GLOBAL:R3.D01",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:GLOBAL:R3.D02",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:GLOBAL:R3.D03",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:GLOBAL:R3.D04",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:GLOBAL:R3.D05",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:GLOBAL:R3.D06",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:GLOBAL:R3.D07",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:GLOBAL:R3.D08",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:GLOBAL:R3.D09",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:GLOBAL:R3.D10",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:GLOBAL:R3.D11",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:GLOBAL:R3.D12",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:GLOBAL:R3.D13",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:GLOBAL:R3.D14",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:GLOBAL:R3.D15",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:GLOBAL:R3.D16",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:GLOBAL:R3.D17",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:GLOBAL:R3.D18",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:GLOBAL:R3.D19",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:GLOBAL:R3.D20",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:GLOBAL:R4.P01",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:GLOBAL:R4.P02",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:GLOBAL:R4.P03",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:GLOBAL:R4.P04",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:GLOBAL:R4.P05",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:GLOBAL:R4.P06",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:GLOBAL:R4.P07",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:GLOBAL:R4.P08",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:GLOBAL:R4.P09",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:GLOBAL:R4.P10",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:GLOBAL:R4.P11",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:GLOBAL:R4.P12",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:GLOBAL:R4.P13",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:GLOBAL:R4.P14",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:GLOBAL:R4.P15",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:GLOBAL:R411.D01",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:GLOBAL:R411.D02",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:GLOBAL:R411.D03",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:GLOBAL:R44.L1",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:GLOBAL:R44.L10",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:GLOBAL:R44.L11",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:GLOBAL:R44.L12",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:GLOBAL:R44.L13",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:GLOBAL:R44.L2",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:GLOBAL:R44.L3",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:GLOBAL:R44.L4",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:GLOBAL:R44.L5",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:GLOBAL:R44.L6",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:GLOBAL:R44.L7",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:GLOBAL:R44.L8",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:GLOBAL:R44.L9",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:GLOBAL:R45.D01",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:GLOBAL:R45.D02",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:GLOBAL:R45.D03",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:GLOBAL:R45.D04",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:GLOBAL:R45.D05",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:GLOBAL:R45.D06",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:GLOBAL:R45.D07",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:GLOBAL:R45.D08",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:GLOBAL:R45.D09",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:GLOBAL:R45.D10",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:GLOBAL:R45.D11",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:GLOBAL:R45.D12",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:GLOBAL:R45.D13",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:GLOBAL:R45.D14",
-        "fields": []
-      },
-      {
-        "id": "REPO_ONLY:RETICULUM:AUDIT4",
-        "fields": []
-      },
-      {
-        "id": "REPO_ONLY:RETICULUM:CONVERGENCE_DETAIL",
-        "fields": []
-      },
-      {
-        "id": "REPO_ONLY:RETICULUM:EC_SCOPED_EXIT",
-        "fields": []
-      },
-      {
-        "id": "REPO_ONLY:RETICULUM:GLOBAL_STOP",
-        "fields": []
-      },
-      {
-        "id": "REPO_ONLY:RETICULUM:HISTORICAL_F_PHASES",
-        "fields": []
-      },
-      {
-        "id": "REPO_ONLY:RETICULUM:LOCAL_DEFERRED",
-        "fields": []
-      },
-      {
-        "id": "REPO_ONLY:RETICULUM:OPERATIONAL_ENTRY",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:R2.N1",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:R2.N2",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:R2.N3",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:R2.N4",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:R2.N5",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:R2.N6",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:R2.N7",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:R3.E",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:R3.M1",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:R3.M2",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:R3.M3",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:R4.T0",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:R4.T1",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:R4.T2",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:R4.T3",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:R4.T4",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:R4.T5",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:R4.T6",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:R411.RAW_AND",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:R44.GEOMETRY_CANDIDATE",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:R44.HOST_GRAPH",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:R44.NATIVE_AND",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:R44.REFINEMENT_III",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:R45.BRIDGE_LOCAL",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:R45.FIELD_AND",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:RETICULUM:R45.PRACTICAL_ADOPTION_AND",
-        "fields": []
-      },
-      {
-        "id": "REPO_ONLY:RETICULUM:SOURCE_ORACLES",
-        "fields": []
-      },
-      {
-        "id": "REPO_ONLY:RETICULUM:TYPED_AND",
-        "fields": []
-      },
-      {
-        "id": "DIFF:LOCAL:ENGINEERING",
-        "fields": [
-          "covers",
-          "exit",
-          "negative",
-          "oracle",
-          "owner",
-          "positive",
-          "rollback",
-          "scope",
-          "title"
-        ]
-      },
-      {
-        "id": "DIFF:LOCAL:OPERATE",
-        "fields": [
-          "covers",
-          "exit",
-          "negative",
-          "positive",
-          "rollback",
-          "scope",
-          "title"
-        ]
-      },
-      {
-        "id": "SESSION_ONLY:LOCAL:R411.TRANSPLANT",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:LOCAL:R44.TRANSPLANT",
-        "fields": []
-      },
-      {
-        "id": "SESSION_ONLY:LOCAL:R45.TRANSPLANT",
-        "fields": []
-      },
-      {
-        "id": "DIFF:LOCAL:VERIFY",
-        "fields": [
-          "covers",
-          "exit",
-          "negative",
-          "positive",
-          "rollback",
-          "scope",
-          "title"
-        ]
       }
     ],
     "source_changes": []
   },
   "dispositions": [
     {
-      "id": "DIFF:LOCAL:ENGINEERING",
+      "id": "SESSION_UNAVAILABLE",
       "action": "KEEP_GAP",
-      "reason": "Preserve explicit prior or new session/canonical difference; no canonical scope or external gate promotion.",
-      "evidence": "Exact BASE/candidate canonical blob and archive/research/oneshell-reconvergence-r2.md; native CLI and independent review pending."
-    },
-    {
-      "id": "DIFF:LOCAL:OPERATE",
-      "action": "KEEP_GAP",
-      "reason": "Preserve explicit prior or new session/canonical difference; no canonical scope or external gate promotion.",
-      "evidence": "Exact BASE/candidate canonical blob and archive/research/oneshell-reconvergence-r2.md; native CLI and independent review pending."
-    },
-    {
-      "id": "DIFF:LOCAL:VERIFY",
-      "action": "KEEP_GAP",
-      "reason": "Preserve explicit prior or new session/canonical difference; no canonical scope or external gate promotion.",
-      "evidence": "Exact BASE/candidate canonical blob and archive/research/oneshell-reconvergence-r2.md; native CLI and independent review pending."
-    },
-    {
-      "id": "REPO_ONLY:GLOBAL:K0",
-      "action": "KEEP_GAP",
-      "reason": "Preserve explicit prior or new session/canonical difference; no canonical scope or external gate promotion.",
-      "evidence": "Exact BASE/candidate canonical blob and archive/research/oneshell-reconvergence-r2.md; native CLI and independent review pending."
-    },
-    {
-      "id": "REPO_ONLY:GLOBAL:K1",
-      "action": "KEEP_GAP",
-      "reason": "Preserve explicit prior or new session/canonical difference; no canonical scope or external gate promotion.",
-      "evidence": "Exact BASE/candidate canonical blob and archive/research/oneshell-reconvergence-r2.md; native CLI and independent review pending."
-    },
-    {
-      "id": "REPO_ONLY:GLOBAL:K2",
-      "action": "KEEP_GAP",
-      "reason": "Preserve explicit prior or new session/canonical difference; no canonical scope or external gate promotion.",
-      "evidence": "Exact BASE/candidate canonical blob and archive/research/oneshell-reconvergence-r2.md; native CLI and independent review pending."
-    },
-    {
-      "id": "REPO_ONLY:GLOBAL:K3",
-      "action": "KEEP_GAP",
-      "reason": "Preserve explicit prior or new session/canonical difference; no canonical scope or external gate promotion.",
-      "evidence": "Exact BASE/candidate canonical blob and archive/research/oneshell-reconvergence-r2.md; native CLI and independent review pending."
-    },
-    {
-      "id": "REPO_ONLY:GLOBAL:K4",
-      "action": "KEEP_GAP",
-      "reason": "Preserve explicit prior or new session/canonical difference; no canonical scope or external gate promotion.",
-      "evidence": "Exact BASE/candidate canonical blob and archive/research/oneshell-reconvergence-r2.md; native CLI and independent review pending."
-    },
-    {
-      "id": "REPO_ONLY:GLOBAL:K5",
-      "action": "KEEP_GAP",
-      "reason": "Preserve explicit prior or new session/canonical difference; no canonical scope or external gate promotion.",
-      "evidence": "Exact BASE/candidate canonical blob and archive/research/oneshell-reconvergence-r2.md; native CLI and independent review pending."
-    },
-    {
-      "id": "REPO_ONLY:RETICULUM:AUDIT4",
-      "action": "KEEP_GAP",
-      "reason": "Preserve explicit prior or new session/canonical difference; no canonical scope or external gate promotion.",
-      "evidence": "Exact BASE/candidate canonical blob and archive/research/oneshell-reconvergence-r2.md; native CLI and independent review pending."
-    },
-    {
-      "id": "REPO_ONLY:RETICULUM:CONVERGENCE_DETAIL",
-      "action": "KEEP_GAP",
-      "reason": "Preserve explicit prior or new session/canonical difference; no canonical scope or external gate promotion.",
-      "evidence": "Exact BASE/candidate canonical blob and archive/research/oneshell-reconvergence-r2.md; native CLI and independent review pending."
-    },
-    {
-      "id": "REPO_ONLY:RETICULUM:EC_SCOPED_EXIT",
-      "action": "KEEP_GAP",
-      "reason": "Preserve explicit prior or new session/canonical difference; no canonical scope or external gate promotion.",
-      "evidence": "Exact BASE/candidate canonical blob and archive/research/oneshell-reconvergence-r2.md; native CLI and independent review pending."
-    },
-    {
-      "id": "REPO_ONLY:RETICULUM:GLOBAL_STOP",
-      "action": "KEEP_GAP",
-      "reason": "Preserve explicit prior or new session/canonical difference; no canonical scope or external gate promotion.",
-      "evidence": "Exact BASE/candidate canonical blob and archive/research/oneshell-reconvergence-r2.md; native CLI and independent review pending."
-    },
-    {
-      "id": "REPO_ONLY:RETICULUM:HISTORICAL_F_PHASES",
-      "action": "KEEP_GAP",
-      "reason": "Preserve explicit prior or new session/canonical difference; no canonical scope or external gate promotion.",
-      "evidence": "Exact BASE/candidate canonical blob and archive/research/oneshell-reconvergence-r2.md; native CLI and independent review pending."
-    },
-    {
-      "id": "REPO_ONLY:RETICULUM:LOCAL_DEFERRED",
-      "action": "KEEP_GAP",
-      "reason": "Preserve explicit prior or new session/canonical difference; no canonical scope or external gate promotion.",
-      "evidence": "Exact BASE/candidate canonical blob and archive/research/oneshell-reconvergence-r2.md; native CLI and independent review pending."
-    },
-    {
-      "id": "REPO_ONLY:RETICULUM:OPERATIONAL_ENTRY",
-      "action": "KEEP_GAP",
-      "reason": "Preserve explicit prior or new session/canonical difference; no canonical scope or external gate promotion.",
-      "evidence": "Exact BASE/candidate canonical blob and archive/research/oneshell-reconvergence-r2.md; native CLI and independent review pending."
-    },
-    {
-      "id": "REPO_ONLY:RETICULUM:SOURCE_ORACLES",
-      "action": "KEEP_GAP",
-      "reason": "Preserve explicit prior or new session/canonical difference; no canonical scope or external gate promotion.",
-      "evidence": "Exact BASE/candidate canonical blob and archive/research/oneshell-reconvergence-r2.md; native CLI and independent review pending."
-    },
-    {
-      "id": "REPO_ONLY:RETICULUM:TYPED_AND",
-      "action": "KEEP_GAP",
-      "reason": "Preserve explicit prior or new session/canonical difference; no canonical scope or external gate promotion.",
-      "evidence": "Exact BASE/candidate canonical blob and archive/research/oneshell-reconvergence-r2.md; native CLI and independent review pending."
-    },
-    {
-      "id": "SESSION_ONLY:GLOBAL:R2.D01",
-      "action": "KEEP_GAP",
-      "reason": "Preserve explicit prior or new session/canonical difference; no canonical scope or external gate promotion.",
-      "evidence": "Exact BASE/candidate canonical blob and archive/research/oneshell-reconvergence-r2.md; native CLI and independent review pending."
-    },
-    {
-      "id": "SESSION_ONLY:GLOBAL:R2.D02",
-      "action": "KEEP_GAP",
-      "reason": "Preserve explicit prior or new session/canonical difference; no canonical scope or external gate promotion.",
-      "evidence": "Exact BASE/candidate canonical blob and archive/research/oneshell-reconvergence-r2.md; native CLI and independent review pending."
-    },
-    {
-      "id": "SESSION_ONLY:GLOBAL:R2.D03",
-      "action": "KEEP_GAP",
-      "reason": "Preserve explicit prior or new session/canonical difference; no canonical scope or external gate promotion.",
-      "evidence": "Exact BASE/candidate canonical blob and archive/research/oneshell-reconvergence-r2.md; native CLI and independent review pending."
-    },
-    {
-      "id": "SESSION_ONLY:GLOBAL:R2.D04",
-      "action": "KEEP_GAP",
-      "reason": "Preserve explicit prior or new session/canonical difference; no canonical scope or external gate promotion.",
-      "evidence": "Exact BASE/candidate canonical blob and archive/research/oneshell-reconvergence-r2.md; native CLI and independent review pending."
-    },
-    {
-      "id": "SESSION_ONLY:GLOBAL:R2.D05",
-      "action": "KEEP_GAP",
-      "reason": "Preserve explicit prior or new session/canonical difference; no canonical scope or external gate promotion.",
-      "evidence": "Exact BASE/candidate canonical blob and archive/research/oneshell-reconvergence-r2.md; native CLI and independent review pending."
-    },
-    {
-      "id": "SESSION_ONLY:GLOBAL:R2.D06",
-      "action": "KEEP_GAP",
-      "reason": "Preserve explicit prior or new session/canonical difference; no canonical scope or external gate promotion.",
-      "evidence": "Exact BASE/candidate canonical blob and archive/research/oneshell-reconvergence-r2.md; native CLI and independent review pending."
-    },
-    {
-      "id": "SESSION_ONLY:GLOBAL:R2.D07",
-      "action": "KEEP_GAP",
-      "reason": "Preserve explicit prior or new session/canonical difference; no canonical scope or external gate promotion.",
-      "evidence": "Exact BASE/candidate canonical blob and archive/research/oneshell-reconvergence-r2.md; native CLI and independent review pending."
-    },
-    {
-      "id": "SESSION_ONLY:GLOBAL:R2.D08",
-      "action": "KEEP_GAP",
-      "reason": "Preserve explicit prior or new session/canonical difference; no canonical scope or external gate promotion.",
-      "evidence": "Exact BASE/candidate canonical blob and archive/research/oneshell-reconvergence-r2.md; native CLI and independent review pending."
-    },
-    {
-      "id": "SESSION_ONLY:GLOBAL:R2.D09",
-      "action": "KEEP_GAP",
-      "reason": "Preserve explicit prior or new session/canonical difference; no canonical scope or external gate promotion.",
-      "evidence": "Exact BASE/candidate canonical blob and archive/research/oneshell-reconvergence-r2.md; native CLI and independent review pending."
-    },
-    {
-      "id": "SESSION_ONLY:GLOBAL:R2.D10",
-      "action": "KEEP_GAP",
-      "reason": "Preserve explicit prior or new session/canonical difference; no canonical scope or external gate promotion.",
-      "evidence": "Exact BASE/candidate canonical blob and archive/research/oneshell-reconvergence-r2.md; native CLI and independent review pending."
-    },
-    {
-      "id": "SESSION_ONLY:GLOBAL:R2.D11",
-      "action": "KEEP_GAP",
-      "reason": "Preserve explicit prior or new session/canonical difference; no canonical scope or external gate promotion.",
-      "evidence": "Exact BASE/candidate canonical blob and archive/research/oneshell-reconvergence-r2.md; native CLI and independent review pending."
-    },
-    {
-      "id": "SESSION_ONLY:GLOBAL:R2.D12",
-      "action": "KEEP_GAP",
-      "reason": "Preserve explicit prior or new session/canonical difference; no canonical scope or external gate promotion.",
-      "evidence": "Exact BASE/candidate canonical blob and archive/research/oneshell-reconvergence-r2.md; native CLI and independent review pending."
-    },
-    {
-      "id": "SESSION_ONLY:GLOBAL:R2.D13",
-      "action": "KEEP_GAP",
-      "reason": "Preserve explicit prior or new session/canonical difference; no canonical scope or external gate promotion.",
-      "evidence": "Exact BASE/candidate canonical blob and archive/research/oneshell-reconvergence-r2.md; native CLI and independent review pending."
-    },
-    {
-      "id": "SESSION_ONLY:GLOBAL:R2.D14",
-      "action": "KEEP_GAP",
-      "reason": "Preserve explicit prior or new session/canonical difference; no canonical scope or external gate promotion.",
-      "evidence": "Exact BASE/candidate canonical blob and archive/research/oneshell-reconvergence-r2.md; native CLI and independent review pending."
-    },
-    {
-      "id": "SESSION_ONLY:GLOBAL:R2.D15",
-      "action": "KEEP_GAP",
-      "reason": "Preserve explicit prior or new session/canonical difference; no canonical scope or external gate promotion.",
-      "evidence": "Exact BASE/candidate canonical blob and archive/research/oneshell-reconvergence-r2.md; native CLI and independent review pending."
-    },
-    {
-      "id": "SESSION_ONLY:GLOBAL:R3.D01",
-      "action": "KEEP_GAP",
-      "reason": "Preserve explicit prior or new session/canonical difference; no canonical scope or external gate promotion.",
-      "evidence": "Exact candidate blobs and append-only R3 laboratory dossier; successor native verification and independent review required."
-    },
-    {
-      "id": "SESSION_ONLY:GLOBAL:R3.D02",
-      "action": "KEEP_GAP",
-      "reason": "Preserve explicit prior or new session/canonical difference; no canonical scope or external gate promotion.",
-      "evidence": "Exact candidate blobs and append-only R3 laboratory dossier; successor native verification and independent review required."
-    },
-    {
-      "id": "SESSION_ONLY:GLOBAL:R3.D03",
-      "action": "KEEP_GAP",
-      "reason": "Preserve explicit prior or new session/canonical difference; no canonical scope or external gate promotion.",
-      "evidence": "Exact candidate blobs and append-only R3 laboratory dossier; successor native verification and independent review required."
-    },
-    {
-      "id": "SESSION_ONLY:GLOBAL:R3.D04",
-      "action": "KEEP_GAP",
-      "reason": "Preserve explicit prior or new session/canonical difference; no canonical scope or external gate promotion.",
-      "evidence": "Exact candidate blobs and append-only R3 laboratory dossier; successor native verification and independent review required."
-    },
-    {
-      "id": "SESSION_ONLY:GLOBAL:R3.D05",
-      "action": "KEEP_GAP",
-      "reason": "Preserve explicit prior or new session/canonical difference; no canonical scope or external gate promotion.",
-      "evidence": "Exact candidate blobs and append-only R3 laboratory dossier; successor native verification and independent review required."
-    },
-    {
-      "id": "SESSION_ONLY:GLOBAL:R3.D06",
-      "action": "KEEP_GAP",
-      "reason": "Preserve explicit prior or new session/canonical difference; no canonical scope or external gate promotion.",
-      "evidence": "Exact candidate blobs and append-only R3 laboratory dossier; successor native verification and independent review required."
-    },
-    {
-      "id": "SESSION_ONLY:GLOBAL:R3.D07",
-      "action": "KEEP_GAP",
-      "reason": "Preserve explicit prior or new session/canonical difference; no canonical scope or external gate promotion.",
-      "evidence": "Exact candidate blobs and append-only R3 laboratory dossier; successor native verification and independent review required."
-    },
-    {
-      "id": "SESSION_ONLY:GLOBAL:R3.D08",
-      "action": "KEEP_GAP",
-      "reason": "Preserve explicit prior or new session/canonical difference; no canonical scope or external gate promotion.",
-      "evidence": "Exact candidate blobs and append-only R3 laboratory dossier; successor native verification and independent review required."
-    },
-    {
-      "id": "SESSION_ONLY:GLOBAL:R3.D09",
-      "action": "KEEP_GAP",
-      "reason": "Preserve explicit prior or new session/canonical difference; no canonical scope or external gate promotion.",
-      "evidence": "Exact candidate blobs and append-only R3 laboratory dossier; successor native verification and independent review required."
-    },
-    {
-      "id": "SESSION_ONLY:GLOBAL:R3.D10",
-      "action": "KEEP_GAP",
-      "reason": "Preserve explicit prior or new session/canonical difference; no canonical scope or external gate promotion.",
-      "evidence": "Exact candidate blobs and append-only R3 laboratory dossier; successor native verification and independent review required."
-    },
-    {
-      "id": "SESSION_ONLY:GLOBAL:R3.D11",
-      "action": "KEEP_GAP",
-      "reason": "Preserve explicit prior or new session/canonical difference; no canonical scope or external gate promotion.",
-      "evidence": "Exact candidate blobs and append-only R3 laboratory dossier; successor native verification and independent review required."
-    },
-    {
-      "id": "SESSION_ONLY:GLOBAL:R3.D12",
-      "action": "KEEP_GAP",
-      "reason": "Preserve explicit prior or new session/canonical difference; no canonical scope or external gate promotion.",
-      "evidence": "Exact candidate blobs and append-only R3 laboratory dossier; successor native verification and independent review required."
-    },
-    {
-      "id": "SESSION_ONLY:GLOBAL:R3.D13",
-      "action": "KEEP_GAP",
-      "reason": "Preserve explicit prior or new session/canonical difference; no canonical scope or external gate promotion.",
-      "evidence": "Exact candidate blobs and append-only R3 laboratory dossier; successor native verification and independent review required."
-    },
-    {
-      "id": "SESSION_ONLY:GLOBAL:R3.D14",
-      "action": "KEEP_GAP",
-      "reason": "Preserve explicit prior or new session/canonical difference; no canonical scope or external gate promotion.",
-      "evidence": "Exact candidate blobs and append-only R3 laboratory dossier; successor native verification and independent review required."
-    },
-    {
-      "id": "SESSION_ONLY:GLOBAL:R3.D15",
-      "action": "KEEP_GAP",
-      "reason": "Preserve explicit prior or new session/canonical difference; no canonical scope or external gate promotion.",
-      "evidence": "Exact candidate blobs and append-only R3 laboratory dossier; successor native verification and independent review required."
-    },
-    {
-      "id": "SESSION_ONLY:GLOBAL:R3.D16",
-      "action": "KEEP_GAP",
-      "reason": "Preserve explicit prior or new session/canonical difference; no canonical scope or external gate promotion.",
-      "evidence": "Exact candidate blobs and append-only R3 laboratory dossier; successor native verification and independent review required."
-    },
-    {
-      "id": "SESSION_ONLY:GLOBAL:R3.D17",
-      "action": "KEEP_GAP",
-      "reason": "Preserve explicit prior or new session/canonical difference; no canonical scope or external gate promotion.",
-      "evidence": "Exact candidate blobs and append-only R3 laboratory dossier; successor native verification and independent review required."
-    },
-    {
-      "id": "SESSION_ONLY:GLOBAL:R3.D18",
-      "action": "KEEP_GAP",
-      "reason": "Preserve explicit prior or new session/canonical difference; no canonical scope or external gate promotion.",
-      "evidence": "Exact candidate blobs and append-only R3 laboratory dossier; successor native verification and independent review required."
-    },
-    {
-      "id": "SESSION_ONLY:GLOBAL:R3.D19",
-      "action": "KEEP_GAP",
-      "reason": "Preserve explicit prior or new session/canonical difference; no canonical scope or external gate promotion.",
-      "evidence": "Exact candidate blobs and append-only R3 laboratory dossier; successor native verification and independent review required."
-    },
-    {
-      "id": "SESSION_ONLY:GLOBAL:R3.D20",
-      "action": "KEEP_GAP",
-      "reason": "Preserve explicit prior or new session/canonical difference; no canonical scope or external gate promotion.",
-      "evidence": "Exact candidate blobs and append-only R3 laboratory dossier; successor native verification and independent review required."
-    },
-    {
-      "id": "SESSION_ONLY:GLOBAL:R4.P01",
-      "action": "KEEP_GAP",
-      "reason": "Preserve explicit prior or new session/canonical difference; no canonical scope or external gate promotion.",
-      "evidence": "R4.3 project 574d8ef9f419e45dc475ab7fda56b907b0b447ae1d92f6b2adf9bc5f83e63212"
-    },
-    {
-      "id": "SESSION_ONLY:GLOBAL:R4.P02",
-      "action": "KEEP_GAP",
-      "reason": "Preserve explicit prior or new session/canonical difference; no canonical scope or external gate promotion.",
-      "evidence": "R4.3 project 574d8ef9f419e45dc475ab7fda56b907b0b447ae1d92f6b2adf9bc5f83e63212"
-    },
-    {
-      "id": "SESSION_ONLY:GLOBAL:R4.P03",
-      "action": "KEEP_GAP",
-      "reason": "Preserve explicit prior or new session/canonical difference; no canonical scope or external gate promotion.",
-      "evidence": "R4.3 project 574d8ef9f419e45dc475ab7fda56b907b0b447ae1d92f6b2adf9bc5f83e63212"
-    },
-    {
-      "id": "SESSION_ONLY:GLOBAL:R4.P04",
-      "action": "KEEP_GAP",
-      "reason": "Preserve explicit prior or new session/canonical difference; no canonical scope or external gate promotion.",
-      "evidence": "R4.3 project 574d8ef9f419e45dc475ab7fda56b907b0b447ae1d92f6b2adf9bc5f83e63212"
-    },
-    {
-      "id": "SESSION_ONLY:GLOBAL:R4.P05",
-      "action": "KEEP_GAP",
-      "reason": "Preserve explicit prior or new session/canonical difference; no canonical scope or external gate promotion.",
-      "evidence": "R4.3 project 574d8ef9f419e45dc475ab7fda56b907b0b447ae1d92f6b2adf9bc5f83e63212"
-    },
-    {
-      "id": "SESSION_ONLY:GLOBAL:R4.P06",
-      "action": "KEEP_GAP",
-      "reason": "Preserve explicit prior or new session/canonical difference; no canonical scope or external gate promotion.",
-      "evidence": "R4.3 project 574d8ef9f419e45dc475ab7fda56b907b0b447ae1d92f6b2adf9bc5f83e63212"
-    },
-    {
-      "id": "SESSION_ONLY:GLOBAL:R4.P07",
-      "action": "KEEP_GAP",
-      "reason": "Preserve explicit prior or new session/canonical difference; no canonical scope or external gate promotion.",
-      "evidence": "R4.3 project 574d8ef9f419e45dc475ab7fda56b907b0b447ae1d92f6b2adf9bc5f83e63212"
-    },
-    {
-      "id": "SESSION_ONLY:GLOBAL:R4.P08",
-      "action": "KEEP_GAP",
-      "reason": "Preserve explicit prior or new session/canonical difference; no canonical scope or external gate promotion.",
-      "evidence": "R4.3 project 574d8ef9f419e45dc475ab7fda56b907b0b447ae1d92f6b2adf9bc5f83e63212"
-    },
-    {
-      "id": "SESSION_ONLY:GLOBAL:R4.P09",
-      "action": "KEEP_GAP",
-      "reason": "Preserve explicit prior or new session/canonical difference; no canonical scope or external gate promotion.",
-      "evidence": "R4.3 project 574d8ef9f419e45dc475ab7fda56b907b0b447ae1d92f6b2adf9bc5f83e63212"
-    },
-    {
-      "id": "SESSION_ONLY:GLOBAL:R4.P10",
-      "action": "KEEP_GAP",
-      "reason": "Preserve explicit prior or new session/canonical difference; no canonical scope or external gate promotion.",
-      "evidence": "R4.3 project 574d8ef9f419e45dc475ab7fda56b907b0b447ae1d92f6b2adf9bc5f83e63212"
-    },
-    {
-      "id": "SESSION_ONLY:GLOBAL:R4.P11",
-      "action": "KEEP_GAP",
-      "reason": "Preserve explicit prior or new session/canonical difference; no canonical scope or external gate promotion.",
-      "evidence": "R4.3 project 574d8ef9f419e45dc475ab7fda56b907b0b447ae1d92f6b2adf9bc5f83e63212"
-    },
-    {
-      "id": "SESSION_ONLY:GLOBAL:R4.P12",
-      "action": "KEEP_GAP",
-      "reason": "Preserve explicit prior or new session/canonical difference; no canonical scope or external gate promotion.",
-      "evidence": "R4.3 project 574d8ef9f419e45dc475ab7fda56b907b0b447ae1d92f6b2adf9bc5f83e63212"
-    },
-    {
-      "id": "SESSION_ONLY:GLOBAL:R4.P13",
-      "action": "KEEP_GAP",
-      "reason": "Preserve explicit prior or new session/canonical difference; no canonical scope or external gate promotion.",
-      "evidence": "R4.3 project 574d8ef9f419e45dc475ab7fda56b907b0b447ae1d92f6b2adf9bc5f83e63212"
-    },
-    {
-      "id": "SESSION_ONLY:GLOBAL:R4.P14",
-      "action": "KEEP_GAP",
-      "reason": "Preserve explicit prior or new session/canonical difference; no canonical scope or external gate promotion.",
-      "evidence": "R4.3 project 574d8ef9f419e45dc475ab7fda56b907b0b447ae1d92f6b2adf9bc5f83e63212"
-    },
-    {
-      "id": "SESSION_ONLY:GLOBAL:R4.P15",
-      "action": "KEEP_GAP",
-      "reason": "Preserve explicit prior or new session/canonical difference; no canonical scope or external gate promotion.",
-      "evidence": "R4.3 project 574d8ef9f419e45dc475ab7fda56b907b0b447ae1d92f6b2adf9bc5f83e63212"
-    },
-    {
-      "id": "SESSION_ONLY:GLOBAL:R44.L1",
-      "action": "KEEP_GAP",
-      "reason": "Retain R4.4 bounded Host qualification separately from the canonical route; no historical AND closure or native promotion.",
-      "evidence": "R4.4 Edge Qualification bundle sha256:224b2826695a56d5f9050b41117e69ae01fdd46dd590ebcf9695375cffbdae2f; exact source and native CI pending."
-    },
-    {
-      "id": "SESSION_ONLY:GLOBAL:R44.L10",
-      "action": "KEEP_GAP",
-      "reason": "Retain R4.4 bounded Host qualification separately from the canonical route; no historical AND closure or native promotion.",
-      "evidence": "R4.4 Edge Qualification bundle sha256:224b2826695a56d5f9050b41117e69ae01fdd46dd590ebcf9695375cffbdae2f; exact source and native CI pending."
-    },
-    {
-      "id": "SESSION_ONLY:GLOBAL:R44.L11",
-      "action": "KEEP_GAP",
-      "reason": "Retain R4.4 bounded Host qualification separately from the canonical route; no historical AND closure or native promotion.",
-      "evidence": "R4.4 Edge Qualification bundle sha256:224b2826695a56d5f9050b41117e69ae01fdd46dd590ebcf9695375cffbdae2f; exact source and native CI pending."
-    },
-    {
-      "id": "SESSION_ONLY:GLOBAL:R44.L12",
-      "action": "KEEP_GAP",
-      "reason": "Keep geometry trial and actual external acceptance separate from canonical phase closure; native UI witness remains absent.",
-      "evidence": "160 new scoped assertions and seven physical counterexamples; no external promotion."
-    },
-    {
-      "id": "SESSION_ONLY:GLOBAL:R44.L13",
-      "action": "KEEP_GAP",
-      "reason": "Keep accepted diagnostic visual quality, exact source replay and actual native frame acceptance separate; no canonical historical AND closure.",
-      "evidence": "R4.4 Refinement III lab digest d2f984e0b44558aeea77ce6fa6af5df8b30e4953143d8cb6186542e56e4364a3; user accepted diagnostic quality; actual new admitted R2 and final-head CI open."
-    },
-    {
-      "id": "SESSION_ONLY:GLOBAL:R44.L2",
-      "action": "KEEP_GAP",
-      "reason": "Retain R4.4 bounded Host qualification separately from the canonical route; no historical AND closure or native promotion.",
-      "evidence": "R4.4 Edge Qualification bundle sha256:224b2826695a56d5f9050b41117e69ae01fdd46dd590ebcf9695375cffbdae2f; exact source and native CI pending."
-    },
-    {
-      "id": "SESSION_ONLY:GLOBAL:R44.L3",
-      "action": "KEEP_GAP",
-      "reason": "Retain R4.4 bounded Host qualification separately from the canonical route; no historical AND closure or native promotion.",
-      "evidence": "R4.4 Edge Qualification bundle sha256:224b2826695a56d5f9050b41117e69ae01fdd46dd590ebcf9695375cffbdae2f; exact source and native CI pending."
-    },
-    {
-      "id": "SESSION_ONLY:GLOBAL:R44.L4",
-      "action": "KEEP_GAP",
-      "reason": "Retain R4.4 bounded Host qualification separately from the canonical route; no historical AND closure or native promotion.",
-      "evidence": "R4.4 Edge Qualification bundle sha256:224b2826695a56d5f9050b41117e69ae01fdd46dd590ebcf9695375cffbdae2f; exact source and native CI pending."
-    },
-    {
-      "id": "SESSION_ONLY:GLOBAL:R44.L5",
-      "action": "KEEP_GAP",
-      "reason": "Retain R4.4 bounded Host qualification separately from the canonical route; no historical AND closure or native promotion.",
-      "evidence": "R4.4 Edge Qualification bundle sha256:224b2826695a56d5f9050b41117e69ae01fdd46dd590ebcf9695375cffbdae2f; exact source and native CI pending."
-    },
-    {
-      "id": "SESSION_ONLY:GLOBAL:R44.L6",
-      "action": "KEEP_GAP",
-      "reason": "Retain R4.4 bounded Host qualification separately from the canonical route; no historical AND closure or native promotion.",
-      "evidence": "R4.4 Edge Qualification bundle sha256:224b2826695a56d5f9050b41117e69ae01fdd46dd590ebcf9695375cffbdae2f; exact source and native CI pending."
-    },
-    {
-      "id": "SESSION_ONLY:GLOBAL:R44.L7",
-      "action": "KEEP_GAP",
-      "reason": "Retain R4.4 bounded Host qualification separately from the canonical route; no historical AND closure or native promotion.",
-      "evidence": "R4.4 Edge Qualification bundle sha256:224b2826695a56d5f9050b41117e69ae01fdd46dd590ebcf9695375cffbdae2f; exact source and native CI pending."
-    },
-    {
-      "id": "SESSION_ONLY:GLOBAL:R44.L8",
-      "action": "KEEP_GAP",
-      "reason": "Retain R4.4 bounded Host qualification separately from the canonical route; no historical AND closure or native promotion.",
-      "evidence": "R4.4 Edge Qualification bundle sha256:224b2826695a56d5f9050b41117e69ae01fdd46dd590ebcf9695375cffbdae2f; exact source and native CI pending."
-    },
-    {
-      "id": "SESSION_ONLY:GLOBAL:R44.L9",
-      "action": "KEEP_GAP",
-      "reason": "Retain R4.4 bounded Host qualification separately from the canonical route; no historical AND closure or native promotion.",
-      "evidence": "R4.4 Edge Qualification bundle sha256:224b2826695a56d5f9050b41117e69ae01fdd46dd590ebcf9695375cffbdae2f; exact source and native CI pending."
-    },
-    {
-      "id": "SESSION_ONLY:GLOBAL:R45.D01",
-      "action": "KEEP_GAP",
-      "reason": "Retain R4.5b operational and external obligations separately; no historical gate closure or native promotion.",
-      "evidence": "R4.5b Practical Adoption lab sha256:460b056089d8de6c3cf72be7e0562c7ca5fdaf931d19699e296d9bac2915dc0c; exact nine source blobs and fresh isolated replay; authentic native final CI and actual client/grants pending."
-    },
-    {
-      "id": "SESSION_ONLY:GLOBAL:R45.D02",
-      "action": "KEEP_GAP",
-      "reason": "Retain R4.5b operational and external obligations separately; no historical gate closure or native promotion.",
-      "evidence": "R4.5b Practical Adoption lab sha256:460b056089d8de6c3cf72be7e0562c7ca5fdaf931d19699e296d9bac2915dc0c; exact nine source blobs and fresh isolated replay; authentic native final CI and actual client/grants pending."
-    },
-    {
-      "id": "SESSION_ONLY:GLOBAL:R45.D03",
-      "action": "KEEP_GAP",
-      "reason": "Retain R4.5b operational and external obligations separately; no historical gate closure or native promotion.",
-      "evidence": "R4.5b Practical Adoption lab sha256:460b056089d8de6c3cf72be7e0562c7ca5fdaf931d19699e296d9bac2915dc0c; exact nine source blobs and fresh isolated replay; authentic native final CI and actual client/grants pending."
-    },
-    {
-      "id": "SESSION_ONLY:GLOBAL:R45.D04",
-      "action": "KEEP_GAP",
-      "reason": "Retain R4.5b operational and external obligations separately; no historical gate closure or native promotion.",
-      "evidence": "R4.5b Practical Adoption lab sha256:460b056089d8de6c3cf72be7e0562c7ca5fdaf931d19699e296d9bac2915dc0c; exact nine source blobs and fresh isolated replay; authentic native final CI and actual client/grants pending."
-    },
-    {
-      "id": "SESSION_ONLY:GLOBAL:R45.D05",
-      "action": "KEEP_GAP",
-      "reason": "Retain R4.5b operational and external obligations separately; no historical gate closure or native promotion.",
-      "evidence": "R4.5b Practical Adoption lab sha256:460b056089d8de6c3cf72be7e0562c7ca5fdaf931d19699e296d9bac2915dc0c; exact nine source blobs and fresh isolated replay; authentic native final CI and actual client/grants pending."
-    },
-    {
-      "id": "SESSION_ONLY:GLOBAL:R45.D06",
-      "action": "KEEP_GAP",
-      "reason": "Retain R4.5b operational and external obligations separately; no historical gate closure or native promotion.",
-      "evidence": "R4.5b Practical Adoption lab sha256:460b056089d8de6c3cf72be7e0562c7ca5fdaf931d19699e296d9bac2915dc0c; exact nine source blobs and fresh isolated replay; authentic native final CI and actual client/grants pending."
-    },
-    {
-      "id": "SESSION_ONLY:GLOBAL:R45.D07",
-      "action": "KEEP_GAP",
-      "reason": "Retain R4.5b operational and external obligations separately; no historical gate closure or native promotion.",
-      "evidence": "R4.5b Practical Adoption lab sha256:460b056089d8de6c3cf72be7e0562c7ca5fdaf931d19699e296d9bac2915dc0c; exact nine source blobs and fresh isolated replay; authentic native final CI and actual client/grants pending."
-    },
-    {
-      "id": "SESSION_ONLY:GLOBAL:R45.D08",
-      "action": "KEEP_GAP",
-      "reason": "Retain R4.5b operational and external obligations separately; no historical gate closure or native promotion.",
-      "evidence": "R4.5b Practical Adoption lab sha256:460b056089d8de6c3cf72be7e0562c7ca5fdaf931d19699e296d9bac2915dc0c; exact nine source blobs and fresh isolated replay; authentic native final CI and actual client/grants pending."
-    },
-    {
-      "id": "SESSION_ONLY:GLOBAL:R45.D09",
-      "action": "KEEP_GAP",
-      "reason": "Retain R4.5b operational and external obligations separately; no historical gate closure or native promotion.",
-      "evidence": "R4.5b Practical Adoption lab sha256:460b056089d8de6c3cf72be7e0562c7ca5fdaf931d19699e296d9bac2915dc0c; exact nine source blobs and fresh isolated replay; authentic native final CI and actual client/grants pending."
-    },
-    {
-      "id": "SESSION_ONLY:GLOBAL:R45.D10",
-      "action": "KEEP_GAP",
-      "reason": "Retain R4.5b operational and external obligations separately; no historical gate closure or native promotion.",
-      "evidence": "R4.5b Practical Adoption lab sha256:460b056089d8de6c3cf72be7e0562c7ca5fdaf931d19699e296d9bac2915dc0c; exact nine source blobs and fresh isolated replay; authentic native final CI and actual client/grants pending."
-    },
-    {
-      "id": "SESSION_ONLY:GLOBAL:R45.D11",
-      "action": "KEEP_GAP",
-      "reason": "Retain R4.5b operational and external obligations separately; no historical gate closure or native promotion.",
-      "evidence": "R4.5b Practical Adoption lab sha256:460b056089d8de6c3cf72be7e0562c7ca5fdaf931d19699e296d9bac2915dc0c; exact nine source blobs and fresh isolated replay; authentic native final CI and actual client/grants pending."
-    },
-    {
-      "id": "SESSION_ONLY:GLOBAL:R45.D12",
-      "action": "KEEP_GAP",
-      "reason": "Retain R4.5b operational and external obligations separately; no historical gate closure or native promotion.",
-      "evidence": "R4.5b Practical Adoption lab sha256:460b056089d8de6c3cf72be7e0562c7ca5fdaf931d19699e296d9bac2915dc0c; exact nine source blobs and fresh isolated replay; authentic native final CI and actual client/grants pending."
-    },
-    {
-      "id": "SESSION_ONLY:GLOBAL:R45.D13",
-      "action": "KEEP_GAP",
-      "reason": "Retain R4.5b operational and external obligations separately; no historical gate closure or native promotion.",
-      "evidence": "R4.5b Practical Adoption lab sha256:460b056089d8de6c3cf72be7e0562c7ca5fdaf931d19699e296d9bac2915dc0c; exact nine source blobs and fresh isolated replay; authentic native final CI and actual client/grants pending."
-    },
-    {
-      "id": "SESSION_ONLY:GLOBAL:R45.D14",
-      "action": "KEEP_GAP",
-      "reason": "Retain R4.5b operational and external obligations separately; no historical gate closure or native promotion.",
-      "evidence": "R4.5b Practical Adoption lab sha256:460b056089d8de6c3cf72be7e0562c7ca5fdaf931d19699e296d9bac2915dc0c; exact nine source blobs and fresh isolated replay; authentic native final CI and actual client/grants pending."
-    },
-    {
-      "id": "SESSION_ONLY:LOCAL:R44.TRANSPLANT",
-      "action": "KEEP_GAP",
-      "reason": "Retain R4.4 bounded Host qualification separately from the canonical route; no historical AND closure or native promotion.",
-      "evidence": "R4.4 Edge Qualification bundle sha256:224b2826695a56d5f9050b41117e69ae01fdd46dd590ebcf9695375cffbdae2f; exact source and native CI pending."
-    },
-    {
-      "id": "SESSION_ONLY:LOCAL:R45.TRANSPLANT",
-      "action": "KEEP_GAP",
-      "reason": "Retain R4.5b operational and external obligations separately; no historical gate closure or native promotion.",
-      "evidence": "R4.5b Practical Adoption lab sha256:460b056089d8de6c3cf72be7e0562c7ca5fdaf931d19699e296d9bac2915dc0c; exact nine source blobs and fresh isolated replay; authentic native final CI and actual client/grants pending."
-    },
-    {
-      "id": "SESSION_ONLY:RETICULUM:R2.N1",
-      "action": "KEEP_GAP",
-      "reason": "Preserve explicit prior or new session/canonical difference; no canonical scope or external gate promotion.",
-      "evidence": "Exact BASE/candidate canonical blob and archive/research/oneshell-reconvergence-r2.md; native CLI and independent review pending."
-    },
-    {
-      "id": "SESSION_ONLY:RETICULUM:R2.N2",
-      "action": "KEEP_GAP",
-      "reason": "Preserve explicit prior or new session/canonical difference; no canonical scope or external gate promotion.",
-      "evidence": "Exact BASE/candidate canonical blob and archive/research/oneshell-reconvergence-r2.md; native CLI and independent review pending."
-    },
-    {
-      "id": "SESSION_ONLY:RETICULUM:R2.N3",
-      "action": "KEEP_GAP",
-      "reason": "Preserve explicit prior or new session/canonical difference; no canonical scope or external gate promotion.",
-      "evidence": "Exact BASE/candidate canonical blob and archive/research/oneshell-reconvergence-r2.md; native CLI and independent review pending."
-    },
-    {
-      "id": "SESSION_ONLY:RETICULUM:R2.N4",
-      "action": "KEEP_GAP",
-      "reason": "Preserve explicit prior or new session/canonical difference; no canonical scope or external gate promotion.",
-      "evidence": "Exact BASE/candidate canonical blob and archive/research/oneshell-reconvergence-r2.md; native CLI and independent review pending."
-    },
-    {
-      "id": "SESSION_ONLY:RETICULUM:R2.N5",
-      "action": "KEEP_GAP",
-      "reason": "Preserve explicit prior or new session/canonical difference; no canonical scope or external gate promotion.",
-      "evidence": "Exact BASE/candidate canonical blob and archive/research/oneshell-reconvergence-r2.md; native CLI and independent review pending."
-    },
-    {
-      "id": "SESSION_ONLY:RETICULUM:R2.N6",
-      "action": "KEEP_GAP",
-      "reason": "Preserve explicit prior or new session/canonical difference; no canonical scope or external gate promotion.",
-      "evidence": "Exact BASE/candidate canonical blob and archive/research/oneshell-reconvergence-r2.md; native CLI and independent review pending."
-    },
-    {
-      "id": "SESSION_ONLY:RETICULUM:R2.N7",
-      "action": "KEEP_GAP",
-      "reason": "Preserve explicit prior or new session/canonical difference; no canonical scope or external gate promotion.",
-      "evidence": "Exact BASE/candidate canonical blob and archive/research/oneshell-reconvergence-r2.md; native CLI and independent review pending."
-    },
-    {
-      "id": "SESSION_ONLY:RETICULUM:R3.E",
-      "action": "KEEP_GAP",
-      "reason": "Preserve explicit prior or new session/canonical difference; no canonical scope or external gate promotion.",
-      "evidence": "Exact candidate blobs and append-only R3 laboratory dossier; successor native verification and independent review required."
-    },
-    {
-      "id": "SESSION_ONLY:RETICULUM:R3.M1",
-      "action": "KEEP_GAP",
-      "reason": "Preserve explicit prior or new session/canonical difference; no canonical scope or external gate promotion.",
-      "evidence": "Exact candidate blobs and append-only R3 laboratory dossier; successor native verification and independent review required."
-    },
-    {
-      "id": "SESSION_ONLY:RETICULUM:R3.M2",
-      "action": "KEEP_GAP",
-      "reason": "Preserve explicit prior or new session/canonical difference; no canonical scope or external gate promotion.",
-      "evidence": "Exact candidate blobs and append-only R3 laboratory dossier; successor native verification and independent review required."
-    },
-    {
-      "id": "SESSION_ONLY:RETICULUM:R3.M3",
-      "action": "KEEP_GAP",
-      "reason": "Preserve explicit prior or new session/canonical difference; no canonical scope or external gate promotion.",
-      "evidence": "Exact candidate blobs and append-only R3 laboratory dossier; successor native verification and independent review required."
-    },
-    {
-      "id": "SESSION_ONLY:RETICULUM:R4.T0",
-      "action": "KEEP_GAP",
-      "reason": "Preserve explicit prior or new session/canonical difference; no canonical scope or external gate promotion.",
-      "evidence": "R4.3 project 574d8ef9f419e45dc475ab7fda56b907b0b447ae1d92f6b2adf9bc5f83e63212"
-    },
-    {
-      "id": "SESSION_ONLY:RETICULUM:R4.T1",
-      "action": "KEEP_GAP",
-      "reason": "Preserve explicit prior or new session/canonical difference; no canonical scope or external gate promotion.",
-      "evidence": "R4.3 project 574d8ef9f419e45dc475ab7fda56b907b0b447ae1d92f6b2adf9bc5f83e63212"
-    },
-    {
-      "id": "SESSION_ONLY:RETICULUM:R4.T2",
-      "action": "KEEP_GAP",
-      "reason": "Preserve explicit prior or new session/canonical difference; no canonical scope or external gate promotion.",
-      "evidence": "R4.3 project 574d8ef9f419e45dc475ab7fda56b907b0b447ae1d92f6b2adf9bc5f83e63212"
-    },
-    {
-      "id": "SESSION_ONLY:RETICULUM:R4.T3",
-      "action": "KEEP_GAP",
-      "reason": "Preserve explicit prior or new session/canonical difference; no canonical scope or external gate promotion.",
-      "evidence": "R4.3 project 574d8ef9f419e45dc475ab7fda56b907b0b447ae1d92f6b2adf9bc5f83e63212"
-    },
-    {
-      "id": "SESSION_ONLY:RETICULUM:R4.T4",
-      "action": "KEEP_GAP",
-      "reason": "Preserve explicit prior or new session/canonical difference; no canonical scope or external gate promotion.",
-      "evidence": "R4.3 project 574d8ef9f419e45dc475ab7fda56b907b0b447ae1d92f6b2adf9bc5f83e63212"
-    },
-    {
-      "id": "SESSION_ONLY:RETICULUM:R4.T5",
-      "action": "KEEP_GAP",
-      "reason": "Preserve explicit prior or new session/canonical difference; no canonical scope or external gate promotion.",
-      "evidence": "R4.3 project 574d8ef9f419e45dc475ab7fda56b907b0b447ae1d92f6b2adf9bc5f83e63212"
-    },
-    {
-      "id": "SESSION_ONLY:RETICULUM:R4.T6",
-      "action": "KEEP_GAP",
-      "reason": "Preserve explicit prior or new session/canonical difference; no canonical scope or external gate promotion.",
-      "evidence": "R4.3 project 574d8ef9f419e45dc475ab7fda56b907b0b447ae1d92f6b2adf9bc5f83e63212"
-    },
-    {
-      "id": "SESSION_ONLY:RETICULUM:R44.GEOMETRY_CANDIDATE",
-      "action": "KEEP_GAP",
-      "reason": "Keep geometry trial and actual external acceptance separate from canonical phase closure; native UI witness remains absent.",
-      "evidence": "160 new scoped assertions and seven physical counterexamples; no external promotion."
-    },
-    {
-      "id": "SESSION_ONLY:RETICULUM:R44.HOST_GRAPH",
-      "action": "KEEP_GAP",
-      "reason": "Retain R4.4 bounded Host qualification separately from the canonical route; no historical AND closure or native promotion.",
-      "evidence": "R4.4 Edge Qualification bundle sha256:224b2826695a56d5f9050b41117e69ae01fdd46dd590ebcf9695375cffbdae2f; exact source and native CI pending."
-    },
-    {
-      "id": "SESSION_ONLY:RETICULUM:R44.NATIVE_AND",
-      "action": "KEEP_GAP",
-      "reason": "Retain R4.4 bounded Host qualification separately from the canonical route; no historical AND closure or native promotion.",
-      "evidence": "R4.4 Edge Qualification bundle sha256:224b2826695a56d5f9050b41117e69ae01fdd46dd590ebcf9695375cffbdae2f; exact source and native CI pending."
-    },
-    {
-      "id": "SESSION_ONLY:RETICULUM:R44.REFINEMENT_III",
-      "action": "KEEP_GAP",
-      "reason": "Keep accepted diagnostic visual quality, exact source replay and actual native frame acceptance separate; no canonical historical AND closure.",
-      "evidence": "R4.4 Refinement III lab digest d2f984e0b44558aeea77ce6fa6af5df8b30e4953143d8cb6186542e56e4364a3; user accepted diagnostic quality; actual new admitted R2 and final-head CI open."
-    },
-    {
-      "id": "SESSION_ONLY:RETICULUM:R45.BRIDGE_LOCAL",
-      "action": "KEEP_GAP",
-      "reason": "Retain R4.5b operational and external obligations separately; no historical gate closure or native promotion.",
-      "evidence": "R4.5b Practical Adoption lab sha256:460b056089d8de6c3cf72be7e0562c7ca5fdaf931d19699e296d9bac2915dc0c; exact nine source blobs and fresh isolated replay; authentic native final CI and actual client/grants pending."
-    },
-    {
-      "id": "SESSION_ONLY:RETICULUM:R45.FIELD_AND",
-      "action": "KEEP_GAP",
-      "reason": "Retain R4.5b operational and external obligations separately; no historical gate closure or native promotion.",
-      "evidence": "R4.5b Practical Adoption lab sha256:460b056089d8de6c3cf72be7e0562c7ca5fdaf931d19699e296d9bac2915dc0c; exact nine source blobs and fresh isolated replay; authentic native final CI and actual client/grants pending."
-    },
-    {
-      "id": "SESSION_ONLY:RETICULUM:R45.PRACTICAL_ADOPTION_AND",
-      "action": "KEEP_GAP",
-      "reason": "Retain R4.5b operational and external obligations separately; no historical gate closure or native promotion.",
-      "evidence": "R4.5b Practical Adoption lab sha256:460b056089d8de6c3cf72be7e0562c7ca5fdaf931d19699e296d9bac2915dc0c; exact nine source blobs and fresh isolated replay; authentic native final CI and actual client/grants pending."
-    },
-    {
-      "id": "SESSION_ONLY:GLOBAL:R411.D01",
-      "action": "KEEP_GAP",
-      "reason": "Preserve explicit RAW adoption obligation without silently closing inherited or independent gates.",
-      "evidence": "R4.11 bundle sha256:ae2313a36f633221cbbf232ea0395b08d004e4e3aaf6016dc724bc244d20a5ac; current isolated replay 26/26, exact postimages and inverse patch; one user-reported ADMITTED frame on merged PR170, no independent pixel readback or installed successor."
-    },
-    {
-      "id": "SESSION_ONLY:GLOBAL:R411.D02",
-      "action": "KEEP_GAP",
-      "reason": "Preserve explicit RAW adoption obligation without silently closing inherited or independent gates.",
-      "evidence": "R4.11 bundle sha256:ae2313a36f633221cbbf232ea0395b08d004e4e3aaf6016dc724bc244d20a5ac; current isolated replay 26/26, exact postimages and inverse patch; one user-reported ADMITTED frame on merged PR170, no independent pixel readback or installed successor."
-    },
-    {
-      "id": "SESSION_ONLY:GLOBAL:R411.D03",
-      "action": "KEEP_GAP",
-      "reason": "Preserve explicit RAW adoption obligation without silently closing inherited or independent gates.",
-      "evidence": "R4.11 bundle sha256:ae2313a36f633221cbbf232ea0395b08d004e4e3aaf6016dc724bc244d20a5ac; current isolated replay 26/26, exact postimages and inverse patch; one user-reported ADMITTED frame on merged PR170, no independent pixel readback or installed successor."
-    },
-    {
-      "id": "SESSION_ONLY:RETICULUM:R411.RAW_AND",
-      "action": "KEEP_GAP",
-      "reason": "Preserve explicit RAW adoption obligation without silently closing inherited or independent gates.",
-      "evidence": "R4.11 bundle sha256:ae2313a36f633221cbbf232ea0395b08d004e4e3aaf6016dc724bc244d20a5ac; current isolated replay 26/26, exact postimages and inverse patch; one user-reported ADMITTED frame on merged PR170, no independent pixel readback or installed successor."
-    },
-    {
-      "id": "SESSION_ONLY:LOCAL:R411.TRANSPLANT",
-      "action": "KEEP_GAP",
-      "reason": "Preserve explicit RAW adoption obligation without silently closing inherited or independent gates.",
-      "evidence": "R4.11 bundle sha256:ae2313a36f633221cbbf232ea0395b08d004e4e3aaf6016dc724bc244d20a5ac; current isolated replay 26/26, exact postimages and inverse patch; one user-reported ADMITTED frame on merged PR170, no independent pixel readback or installed successor."
+      "reason": "No separate normalized session roadmap or external acceptance witness is available.",
+      "evidence": "NO_SESSION_ROADMAP"
     }
   ],
   "source_decisions": [],
@@ -3228,284 +179,356 @@
   },
   "convergence_trace": {
     "schema": "ikant-roadmap-convergence-trace/2",
-    "base_head": "25a812c5858125a122d41ea30d29715231f48f69",
-    "previous_packet": "41b58c37d0cefcdc855b6e231434ee61555d02d0",
+    "base_head": "d6e2ce587d3599123dbb6697b17112e9c10aa4fd",
+    "previous_packet": "dfac9fc02ce5d9b9e9ea4b65d004d56d891d48e5",
     "changes": [
       {
+        "path": "README.md",
+        "before": "100644 blob bc59f935f662b69876793b9929e867b76fb26d25",
+        "after": "100644 blob 55848108fb32b530273ee510fbe2ae0e1aa79fa7"
+      },
+      {
+        "path": "contracts/decision-control-admission.json",
+        "before": "100644 blob 1cb02d7101307905909eab804384193e5d6eb9a7",
+        "after": "100644 blob 0647a3b90dd795248170331315cc38bcb77ae620"
+      },
+      {
         "path": "contracts/documentation-reader-dod.json",
-        "before": "100644 blob 4294d4c5a4d8f0ed2f77147a4ea1e880355c183b",
-        "after": "100644 blob 796d24f2a1fd92a0101da24b48b219fbe8d173ff"
+        "before": "100644 blob 796d24f2a1fd92a0101da24b48b219fbe8d173ff",
+        "after": "100644 blob c423afb5dd77e9a6537e0151903e9a1fb4e5b84d"
+      },
+      {
+        "path": "contracts/knowledge-triangle.json",
+        "before": "100644 blob ce26f61877da743c9590d56796640b0840b956aa",
+        "after": "100644 blob 2cad5a6cd7d006d829095a6b3cc2944d837da27e"
       },
       {
         "path": "contracts/repository-simplification-decisions.json",
-        "before": "100644 blob 02598d2a7fec5852e54c2ae76f9550cc717fc88d",
-        "after": "100644 blob 0c8d9688fadb5053dc1239c4181c175b3e097b69"
+        "before": "100644 blob 0c8d9688fadb5053dc1239c4181c175b3e097b69",
+        "after": "100644 blob 1019207da729dec991e512ea7c3810c7b18d89b4"
       },
       {
-        "path": "project/ONESHELL_PRESENTATION.md",
-        "before": "100644 blob 0696cb14269e4b6e503d3c1c92b9e77640777e4b",
-        "after": "100644 blob 965cb51c773c1952007e7f597b98ca0ec0176bcb"
+        "path": "docs/MCP_FIRST_DEVELOPER.md",
+        "before": "100644 blob 21c58feb6f82004bffec83f7a6aaf77eb179ee9a",
+        "after": "100644 blob 7528d895a85976c0f9efeec971f4bd4947687e5e"
+      },
+      {
+        "path": "project/INSTALL_SESSION_CHAT.md",
+        "before": "100644 blob 45598589b48df41344b45e8503fbb6dd57883fe2",
+        "after": "100644 blob 3f8777c72246112d7d45979dfc75e42cf6897360"
       },
       {
         "path": "project/PROMPT.md",
-        "before": "100644 blob 4a6450dde7fdcbc359614a8237fe6a6cb1c4aa1c",
-        "after": "100644 blob e697deff95dd2525a4bdf58105d8713f34998659"
+        "before": "100644 blob e697deff95dd2525a4bdf58105d8713f34998659",
+        "after": "100644 blob 621a3a43d627cd4eb782c9693190d47917c07429"
       },
       {
-        "path": "test/host-brand-surface.test.mjs",
-        "before": "100644 blob 22b27418434c94981f8e5d3cce6adc841ea19710",
-        "after": "100644 blob 45980c1da1e435ad822f675680966b5561d2088b"
+        "path": "scripts/adaptive-local-adoption.mjs",
+        "before": "100644 blob 59d1b89e60fd8ef0f0f4bc3e096e35d834db2587",
+        "after": "100644 blob 588057a00d0b1814ab36027afc3781a799176d45"
+      },
+      {
+        "path": "scripts/adaptive-recurrent-learning.mjs",
+        "before": "100644 blob 03d2831533f0010280f180ee40e82916ac1d870d",
+        "after": "100644 blob 50e42c3761a88e392ae7305778f64d30bb064c47"
+      },
+      {
+        "path": "scripts/decision-control-contract-check.mjs",
+        "before": "100644 blob 2429a199af20f892b3971a5b0da00072ed9d15de",
+        "after": "100644 blob 65f224d1d7982420bc78a0e5e96ca8d6295f5656"
+      },
+      {
+        "path": "src/cognitive-backlog.mjs",
+        "before": "100644 blob 02f6da5499e74c2013edd408da9927a2034b8c44",
+        "after": "100644 blob 9602572958938154ea7268f9c5c04f0b0b41b643"
+      },
+      {
+        "path": "src/core.mjs",
+        "before": "100644 blob 35f88de9ddfd00998a2ae12239215d92f9cf170c",
+        "after": "100644 blob 22f4fbd74056b957922dcc754f1170fa9b1604b8"
+      },
+      {
+        "path": "src/focus-trust-policy.mjs",
+        "before": "100644 blob 43269da921152842fec8ed8fe799314d75e98054",
+        "after": "100644 blob 22b57c5ab0c75c55abde6057ea5964d058b1cbe5"
+      },
+      {
+        "path": "src/render-ingress.mjs",
+        "before": "100644 blob 8ab60fa8011e741186d12cfe222e251a405c98bf",
+        "after": "100644 blob ba1fc45e11028f20e096645100ec36edc1389924"
+      },
+      {
+        "path": "src/server.mjs",
+        "before": "100644 blob df26d6665275dd1ee4c04ff03d0f0399c6aa83ae",
+        "after": "100644 blob 96157bc6a1830d4df979edba46a23006c05b7754"
+      },
+      {
+        "path": "src/session-bootstrap.mjs",
+        "before": "100644 blob caf501ea92d6b5d231a2e341f2514f6998f8bab4",
+        "after": "100644 blob 847ef338b1fc2978c7221c7ea78308141621a6b3"
+      },
+      {
+        "path": "src/session-chat.mjs",
+        "before": "100644 blob 24975949bafdb3dd21ba547d73432afe952f2295",
+        "after": "100644 blob 0ee7b244f4db409bb8f01d969fd0d01bf1340da9"
+      },
+      {
+        "path": "src/store.mjs",
+        "before": "100644 blob 7cd4fb59ceb2ce75132bd6bf89370f2e165eb400",
+        "after": "100644 blob cc9200aca0d52d5d2da7313ea60705352ded7972"
+      },
+      {
+        "path": "test/adaptive-recurrent-learning.test.mjs",
+        "before": "100644 blob ca9b50629dae480f071a613195780b98026d6720",
+        "after": "100644 blob 1b02b3129ccebd79dc84cf9ace98a800e82aa2e8"
+      },
+      {
+        "path": "test/adaptive-strategy.test.mjs",
+        "before": "100644 blob 5add9f7e38f4af32cbacf8d89f4e4d05b18810e5",
+        "after": "100644 blob b6fb063fcc92432457efba27f780d5f1ea36b65f"
+      },
+      {
+        "path": "test/decision-control-contract.test.mjs",
+        "before": "100644 blob 6cb738f3fdfc549089c97884aa09fee766721a60",
+        "after": "100644 blob 3bc2c0ec794761aca04ec17e87be8d9ea7167032"
+      },
+      {
+        "path": "test/rci-canary-composition.test.mjs",
+        "before": null,
+        "after": "100644 blob 91e74329ba6782190f03e3cbcc010649669fb6cb"
+      },
+      {
+        "path": "test/rci-canary-fixture.mjs",
+        "before": "100644 blob 333281efed2ece86e119ef2c7f1e8ddd52227d84",
+        "after": "100644 blob 4e4103e2c272c451de842499b98995344f141c9b"
+      },
+      {
+        "path": "test/rci-canary-ingress-source.test.mjs",
+        "before": null,
+        "after": "100644 blob 5a530be41960a912d807be3297beeb43ce68fe42"
+      },
+      {
+        "path": "test/rci-canary-rotation.test.mjs",
+        "before": null,
+        "after": "100644 blob 728641fae01d68849c8a8c2f8c99fb81845d74b8"
+      },
+      {
+        "path": "test/repository-simplification-contract.test.mjs",
+        "before": "100644 blob 3964836eeb6540c92d52ac3b43d4cfedd758778e",
+        "after": "100644 blob 01557c9063064ba60e387e1f61908ac7c1ca4742"
       }
     ],
     "before_next": "ENGINEERING",
     "after_next": "ENGINEERING",
-    "decision": "REPLAN",
-    "intent": "Contract ordinary Session Chat graphics to the existing original public PNG adapter where scoped and eligible, preserving all historical transports and oracles.",
-    "before_assessment": "PR170 merged, native predecessor CI successful. Field reports: intermittent logo, absent avatar; reduced geometric specimen rejected for quality; local Markdown reference failed. Original public reference preliminarily succeeded.",
-    "after_assessment": "R4.11 bundle sha256:ae2313a36f633221cbbf232ea0395b08d004e4e3aaf6016dc724bc244d20a5ac; current isolated replay 26/26, exact postimages and inverse patch; one user-reported ADMITTED frame on merged PR170, no independent pixel readback or installed successor. Two exact document blobs, reader bindings and source successor, added positive/negative RAW oracle. No Core, carrier, assets, workflow or canonical benchmark change; native qualification pending.",
-    "next_action": "Execute exact native preparation, inventory, source and prompt oracles, census and final voting CI; separately qualify installed Project and three field journeys; no merge.",
-    "rollback": "Reverse exact reviewed successor on authorized fresh pin; regenerate governance; no live session replay or restart.",
-    "external": "BLOCKED_EXTERNAL",
-    "attestation": "HOST_REPORTED_NOT_INDEPENDENTLY_ATTESTED",
+    "decision": "KEEP",
+    "intent": "Qualify rotating CANARY delivery across supported local ingresses without weakening authorization or advancing canonical acceptance.",
+    "before_assessment": "Static operator context cannot rotate across live state; prior candidate had local source parity but not durable revocation monotonicity.",
+    "after_assessment": "Exact CANARY runtime preserved. Authentic CI now passes the previous SCC and adaptive pin gates; Product Integrity exposed an incomplete disposable adaptive mutation fixture. Local reproduction fails on the previous tree and passes with complete source layout, ontology, positive baseline, 20 killed mutants and one equivalent control. Full native CI remains required.",
+    "next_action": "Execute inherited voting CI on the corrected authentic PR172 HEAD; preserve source lineage, checkpoint veto, runtime, trust and external gates.",
+    "rollback": "Disable CANARY via operator SHADOW or OFF; preserve nonce and watermark ledger, never downgrade rotation epoch to static; reverse source slice on reviewed successor branch.",
     "falsifiers": [
       {
-        "hypothesis": "Verified asset bytes or separate image output prove native inline placement",
-        "counterexample": "Actual R4.3 native composition reported both images absent; separate output does not establish region placement.",
-        "oracle": "Independent user report and R4.4 audit",
-        "status": "REFUTED"
-      },
-      {
-        "hypothesis": "R4.4 deterministic selection, preparation and callback constraints survive physical mutation",
-        "counterexample": "Nineteen isolated altered source copies must fail the same three oracle blocks; restored baseline must pass.",
-        "oracle": "test/host-brand-surface.test.mjs and fast-replay.py",
+        "hypothesis": "Rotation preserves scope and trust for successive turns.",
+        "counterexample": "Wrong signature, state, session, source or context digest can select a decision.",
+        "oracle": "test/rci-canary-rotation.test.mjs",
         "status": "PASS_SCOPED"
       },
       {
-        "hypothesis": "Exact successor satisfies all inherited target-native and governance oracles",
-        "counterexample": "Full voting CI or census could refute any affected contract or consumer.",
-        "oracle": "Native GitHub Actions exact candidate voting CI",
+        "hypothesis": "Revocation watermark prevents replay and stale signed publication.",
+        "counterexample": "Concurrent nonce reuse, stale version or removed revocation admits a turn.",
+        "oracle": "test/rci-canary-rotation.test.mjs",
+        "status": "PASS_SCOPED"
+      },
+      {
+        "hypothesis": "A new security ledger preserves single SQLite owner boundary.",
+        "counterexample": "SQLite instantiated outside store causes handoff builder rejection.",
+        "oracle": "scripts/build-session-handoff.mjs --stage-field",
+        "status": "PASS_SCOPED"
+      },
+      {
+        "hypothesis": "Remote production ingress has identical operational admission.",
+        "counterexample": "Public text-only remote surface lacks independently authorized evidence and production deployment.",
+        "oracle": "Actual production deployment and independent consent/release witness",
+        "status": "BLOCKED_EXTERNAL"
+      },
+      {
+        "hypothesis": "Historical ancestry and exact voting CI are qualified.",
+        "counterexample": "Source archive lacks required historical commit and tree objects.",
+        "oracle": "scripts/roadmap-alignment.mjs --prepare / --verify",
         "status": "NOT_RUN"
       },
       {
-        "hypothesis": "An unscoped geometry plan or direct helper can safely imply qualified inline placement",
-        "counterexample": "Seven actual code lesions include opt-in, scope, denied alias, original digest, geometry digest, direct no-A and forged visibility; each rejected by native oracle blocks.",
-        "oracle": "test/host-brand-surface.test.mjs isolated mutation replay",
-        "status": "REFUTED"
-      },
-      {
-        "hypothesis": "The inherited qualification child always completes with ample 180-second budget",
-        "counterexample": "Exact old HEAD diagnostic passed 130 tests in 166184 ms (92.3 percent of budget); original gate failure precise status unavailable.",
-        "oracle": "GitHub Actions read-only run 50673666706",
-        "status": "REFUTED"
-      },
-      {
-        "hypothesis": "Geometry candidate already establishes real native R0/R2 and accessible text",
-        "counterexample": "No current independent actual native admitted-A witness; geometry is an approximation, not the original PNG.",
-        "oracle": "Actual user/client observation and new admitted frame",
-        "status": "BLOCKED_EXTERNAL"
-      },
-      {
-        "hypothesis": "Visible 34px grid is sufficient for accepted visual quality",
-        "counterexample": "Human report of pixelation despite both images visible; source-derived cubic contours improve all 12 role/size comparisons vs Refinement II under two local measures.",
-        "oracle": "Refinement III local comparison and bounded human diagnostic quality acceptance",
-        "status": "REFUTED"
-      },
-      {
-        "hypothesis": "Compact accepted geometry or reference decoder can be changed without detection",
-        "counterexample": "37 cumulative physical source lesions rejected, including 11 new planner lesions; exact restored positive and two independently pinned path digests.",
-        "oracle": "test/host-brand-surface.test.mjs and isolated cumulative physical replay",
+        "hypothesis": "Rotating context reaches the existing selector with exact request and pre-turn state binding.",
+        "counterexample": "A changed claim, digest, sequence, witness, selector focus or reservation is accepted by the source reader.",
+        "oracle": "test/decision-control-contract.test.mjs",
         "status": "PASS_SCOPED"
       },
       {
-        "hypothesis": "Accepted diagnostic quality plus green predecessor CI proves final native placement and accessibility",
-        "counterexample": "No current successor installed-client evidence or actual newly admitted original A frame; new exact-head CI required.",
-        "oracle": "Actual native client witness and voting successor CI",
-        "status": "BLOCKED_EXTERNAL"
-      },
-      {
-        "hypothesis": "An isolated source-bound planner and accepted diagnostic image guarantee ordinary FIELD adoption",
-        "counterexample": "Actual post-PR169 session reported missing both R0/R2 despite local facts; bridge and recipe must be consumed by actual Host, no callback or synthetic rendering proves visibility.",
-        "oracle": "Post-merge field audit and test/host-brand-surface.test.mjs",
-        "status": "REFUTED"
-      },
-      {
-        "hypothesis": "A live blocked carrier can acquire operator grant from user consent or a writable folder",
-        "counterexample": "Existing launch environment is fixed; prelaunch independent scoped permission and explicit choice required; absent grant with approve produces no launch, opt-out explicit only.",
-        "oracle": "test/host-brand-surface.test.mjs; isolated diary-journey.py replay",
-        "status": "REFUTED"
-      },
-      {
-        "hypothesis": "Bridge and diary launch guards may be removed without detection",
-        "counterexample": "69 cumulative physical source mutants rejected in lab, 57 inherited plus 12 new; restored positive.",
-        "oracle": "test/host-brand-surface.test.mjs; lab falsify.py and falsify-evolution.py",
+        "hypothesis": "Anatomy measurement preserves complete path and distribution accounting.",
+        "counterexample": "Wrong root bytes, missing group, duplicate module or forged distribution size survives the original anatomy assertions.",
+        "oracle": "test/repository-simplification-contract.test.mjs (exact anatomy function extracted locally; full historical module pending CI)",
         "status": "PASS_SCOPED"
       },
       {
-        "hypothesis": "Candidate local checks establish final native CI and real client/diary acceptance",
-        "counterexample": "Exact successor native CI and actual same-frame R0/R2, text access, independent scoped permission and attachment receipt still required.",
-        "oracle": "Native GitHub voting CI and actual client/permission observations",
-        "status": "BLOCKED_EXTERNAL"
-      },
-      {
-        "hypothesis": "Adding a downstream brand guard cannot mask an inherited FIELD3 physical mutation",
-        "counterexample": "Exact HEAD 673035c native diagnostic reported KeyError CORE.receipt.request_sha256 after removing the historical required-atom guard. Isolated strict stage exposes the lesion while the integrated original remains fail-closed.",
-        "oracle": "test/oneshell-field3-test.py; native diagnostic 50756783285; local eight physical mutations and four typed negatives",
-        "status": "REFUTED"
-      },
-      {
-        "hypothesis": "Semantically similar compression preserves the historical prompt mutation anchors",
-        "counterexample": "Both authentic Product Integrity runs failed the generic-checklist literal assertion and pr1_host_prompt_claim baseline; review found additional protected Host, H0 and R0 anchors removed. Base wording restored and exact byte limit preserved.",
-        "oracle": "test/e2e.test.mjs; test/v5-prompt-mutant-sensitivity.test.mjs; test/handoff-link-live-contract.test.mjs; test/oneshell-r0-project-source.test.mjs; original physical falsifier",
-        "status": "REFUTED"
-      },
-      {
-        "hypothesis": "R4.5b prompt compression preserves the inherited operator-consent source oracle",
-        "counterexample": "Exact HEAD 17b5de9c74b09fcb5bce8db4173b40479b230964 native Product Integrity runs 50759020410 and 50759012910 report missing consent only with operator grant. Candidate restores the assertion with no changes to tests or permission helper; modeled positive and 16 literal-removal negatives, native replay pending.",
-        "oracle": "test/progressive-bootstrap.test.mjs:143-148; exact native source test and final voting CI",
-        "status": "REFUTED"
-      },
-      {
-        "hypothesis": "Raster or vector approximation is adequate for ordinary original fidelity",
-        "counterexample": "Actual user reported both reconstructed 34px specimens sgranati e brutti; original public references subsequently reported visible.",
-        "oracle": "User field reports, R4.11 minimized evidence",
-        "status": "REFUTED"
-      },
-      {
-        "hypothesis": "Exact RAW route cannot select original PNGs without bypassing admission or scope",
-        "counterexample": "Isolated actual helper replay 26/26 checks rejects missing rights, incorrect metadata, uncertainty, global denial and cached A; current successor tests pending.",
-        "oracle": "R4.11 qualify.py and appended test/host-brand-surface.test.mjs",
+        "hypothesis": "Exact adaptive worker source pin successors preserve prior denial and native adoption.",
+        "counterexample": "Stale source pin, physical drift or old grant bypasses the worker gate.",
+        "oracle": "test/adaptive-local-adoption.test.mjs (8 native tests)",
         "status": "PASS_SCOPED"
       },
       {
-        "hypothesis": "Single user-reported visible frame qualifies installed successor and all native journeys",
-        "counterexample": "Successor prompt not installed during the field test; no independent repeatability, pixel readback or actual successor CI.",
-        "oracle": "Native CI, installed readback and independent FIELD journeys",
-        "status": "BLOCKED_EXTERNAL"
+        "hypothesis": "CANARY source epoch migrates prior actual checkpoint without migrating authority.",
+        "counterexample": "Forged digest, prior grant, unsafe veto removal or repeated method epoch is admitted.",
+        "oracle": "test/adaptive-recurrent-learning.test.mjs (actual PR171 checkpoint migration)",
+        "status": "PASS_SCOPED"
+      },
+      {
+        "hypothesis": "SCC historical StateVault coordinate and active successor remain independently pinned.",
+        "counterexample": "Forged historical declaration, successor or physical source drift survives the historical module.",
+        "oracle": "test/repository-simplification-contract.test.mjs (full historical module needs authentic history)",
+        "status": "NOT_RUN"
+      },
+      {
+        "hypothesis": "The adaptive physical mutation fixture loads the actual dependency closure and runs valid positive and negative controls.",
+        "counterexample": "A missing dependency or failed disposable baseline is mistaken for a killed mutant, or an equivalent control is rejected.",
+        "oracle": "test/adaptive-strategy.test.mjs (Adaptive policy: physical source lesions in disposable copies; 20 killed, 1 equivalent preserved)",
+        "status": "PASS_SCOPED"
       }
     ],
+    "external": "BLOCKED_EXTERNAL",
+    "attestation": "HOST_REPORTED_NOT_INDEPENDENTLY_ATTESTED",
     "enterprise": {
       "profile": "EC-LOCAL-1",
       "destination": "TECHNICAL_ENTERPRISE_CANDIDATE_NOT_RELEASE",
-      "selected_obligation": "E2:H2-H6",
+      "selected_obligation": "E3",
       "next_obligation": "E2:H2-H6",
-      "alternative": "Reuse existing scoped PINNED_PUBLIC_URL planner; no new renderer or protocol; retain verified originals and historical transport helpers.",
-      "risk": "Public image reference is client-dependent; user visibility report is scoped, not authority or universal repeatability.",
-      "survivors": "Native preparation, inherited voting CI, source lock and actual installed prompt, independent journeys, accessibility, private grants and delivery.",
-      "stop_or_replan_reason": "Observed field failures and unacceptable reconstructed image quality; one positive direct-original frame supports narrowing the transport, not roadmap advancement.",
+      "alternative": "Keep static operator context only or introduce a new admission endpoint; both rejected as insufficient or scope-expanding.",
+      "risk": "Same-UID filesystem rollback and unobserved external publication remain outside local evidence; public Render not promoted.",
+      "survivors": "Canonical decision scope, consent, release, nonce replay and independent external acceptance obligations remain intact.",
+      "stop_or_replan_reason": "KEEP canonical ENGINEERING; no independent witness or verified advance to new gate.",
+      "affected_acceptance": "OPEN",
+      "stalled": false,
       "impacts": {
         "BOOTSTRAP": {
-          "decision": "UNKNOWN",
+          "decision": "UPDATED",
+          "reason": "Verified source binding and live signed context rotation without restarting owner processes.",
+          "consumer_evidence": "Local candidate source and native test execution only; independent installed target and acceptance remain open.",
           "changed_paths": [
+            "README.md",
             "contracts/documentation-reader-dod.json",
-            "project/ONESHELL_PRESENTATION.md",
-            "project/PROMPT.md"
+            "docs/MCP_FIRST_DEVELOPER.md",
+            "project/INSTALL_SESSION_CHAT.md",
+            "project/PROMPT.md",
+            "src/cognitive-backlog.mjs",
+            "src/core.mjs",
+            "src/focus-trust-policy.mjs",
+            "src/render-ingress.mjs",
+            "src/server.mjs",
+            "src/session-bootstrap.mjs",
+            "src/session-chat.mjs",
+            "src/store.mjs"
           ],
-          "reason": "Host-only direct original PNG specialization; no change to cognitive state, carrier, permissions, asset bytes or ABI.",
-          "consumer_evidence": "R4.11 bundle sha256:ae2313a36f633221cbbf232ea0395b08d004e4e3aaf6016dc724bc244d20a5ac; current isolated replay 26/26, exact postimages and inverse patch; one user-reported ADMITTED frame on merged PR170, no independent pixel readback or installed successor.",
           "oracles": [
-            "test/host-brand-surface.test.mjs",
-            "test/oneshell-field3-test.py",
-            "test/oneshell-presentation-owner.test.mjs",
-            "test/oneshell-r0-project-source.test.mjs",
-            "test/progressive-bootstrap.test.mjs",
-            "test/session-handoff.test.mjs",
-            "test/diary-single-consent.test.mjs"
+            "test/rci-canary-ingress-source.test.mjs",
+            "test/rci-canary-rotation.test.mjs"
           ]
         },
         "HANDOFF": {
-          "decision": "UNKNOWN",
+          "decision": "REQUALIFIED",
+          "reason": "Native 34-file field stage; unchanged writer collision oracle now satisfied.",
+          "consumer_evidence": "Local candidate source and native test execution only; independent installed target and acceptance remain open.",
           "changed_paths": [
+            "README.md",
             "contracts/documentation-reader-dod.json",
-            "project/ONESHELL_PRESENTATION.md",
-            "project/PROMPT.md"
+            "docs/MCP_FIRST_DEVELOPER.md",
+            "project/INSTALL_SESSION_CHAT.md",
+            "project/PROMPT.md",
+            "src/cognitive-backlog.mjs",
+            "src/core.mjs",
+            "src/focus-trust-policy.mjs",
+            "src/render-ingress.mjs",
+            "src/server.mjs",
+            "src/session-bootstrap.mjs",
+            "src/session-chat.mjs",
+            "src/store.mjs"
           ],
-          "reason": "Host-only direct original PNG specialization; no change to cognitive state, carrier, permissions, asset bytes or ABI.",
-          "consumer_evidence": "R4.11 bundle sha256:ae2313a36f633221cbbf232ea0395b08d004e4e3aaf6016dc724bc244d20a5ac; current isolated replay 26/26, exact postimages and inverse patch; one user-reported ADMITTED frame on merged PR170, no independent pixel readback or installed successor.",
           "oracles": [
-            "test/host-brand-surface.test.mjs",
-            "test/oneshell-field3-test.py",
-            "test/oneshell-presentation-owner.test.mjs",
-            "test/oneshell-r0-project-source.test.mjs",
-            "test/progressive-bootstrap.test.mjs",
-            "test/session-handoff.test.mjs",
-            "test/diary-single-consent.test.mjs"
+            "scripts/build-session-handoff.mjs --stage-field",
+            "test/session-handoff.test.mjs"
           ]
         },
         "PROMPT": {
           "decision": "UPDATED",
+          "reason": "External grant remains mandatory; no installed Project readback asserted.",
+          "consumer_evidence": "Local candidate source and native test execution only; independent installed target and acceptance remain open.",
           "changed_paths": [
-            "project/ONESHELL_PRESENTATION.md",
-            "project/PROMPT.md"
+            "project/INSTALL_SESSION_CHAT.md",
+            "project/PROMPT.md",
+            "src/cognitive-backlog.mjs",
+            "src/core.mjs",
+            "src/session-bootstrap.mjs",
+            "src/session-chat.mjs",
+            "src/store.mjs"
           ],
-          "reason": "Host-only direct original PNG specialization; no change to cognitive state, carrier, permissions, asset bytes or ABI.",
-          "consumer_evidence": "R4.11 bundle sha256:ae2313a36f633221cbbf232ea0395b08d004e4e3aaf6016dc724bc244d20a5ac; current isolated replay 26/26, exact postimages and inverse patch; one user-reported ADMITTED frame on merged PR170, no independent pixel readback or installed successor.",
           "oracles": [
-            "test/host-brand-surface.test.mjs",
-            "test/oneshell-field3-test.py",
-            "test/oneshell-presentation-owner.test.mjs",
-            "test/oneshell-r0-project-source.test.mjs",
-            "test/progressive-bootstrap.test.mjs",
-            "test/session-handoff.test.mjs",
-            "test/diary-single-consent.test.mjs"
+            "test/rci-canary-ingress-source.test.mjs",
+            "test/rci-canary-rotation.test.mjs"
           ]
         },
         "ONESHELL": {
-          "decision": "UPDATED",
+          "decision": "REQUALIFIED",
+          "reason": "No owner renderer source changed; original answer and receipt exercised locally, native display unknown.",
+          "consumer_evidence": "Local candidate source and native test execution only; independent installed target and acceptance remain open.",
           "changed_paths": [
-            "project/ONESHELL_PRESENTATION.md",
-            "project/PROMPT.md"
+            "project/INSTALL_SESSION_CHAT.md",
+            "project/PROMPT.md",
+            "src/cognitive-backlog.mjs",
+            "src/core.mjs",
+            "src/session-bootstrap.mjs",
+            "src/session-chat.mjs",
+            "src/store.mjs"
           ],
-          "reason": "Host-only direct original PNG specialization; no change to cognitive state, carrier, permissions, asset bytes or ABI.",
-          "consumer_evidence": "R4.11 bundle sha256:ae2313a36f633221cbbf232ea0395b08d004e4e3aaf6016dc724bc244d20a5ac; current isolated replay 26/26, exact postimages and inverse patch; one user-reported ADMITTED frame on merged PR170, no independent pixel readback or installed successor.",
           "oracles": [
-            "test/host-brand-surface.test.mjs",
-            "test/oneshell-field3-test.py",
-            "test/oneshell-presentation-owner.test.mjs",
-            "test/oneshell-r0-project-source.test.mjs",
-            "test/progressive-bootstrap.test.mjs",
-            "test/session-handoff.test.mjs",
-            "test/diary-single-consent.test.mjs"
+            "test/pr3-session-chat.test.mjs",
+            "test/rci-canary-rotation.test.mjs"
           ]
         },
         "INSTALL_GUIDE": {
-          "decision": "UNKNOWN",
+          "decision": "UPDATED",
+          "reason": "Operator procedure specifies pinned genesis, private delivery and fail-closed rotation.",
+          "consumer_evidence": "Local candidate source and native test execution only; independent installed target and acceptance remain open.",
           "changed_paths": [
-            "project/ONESHELL_PRESENTATION.md",
-            "project/PROMPT.md"
+            "project/INSTALL_SESSION_CHAT.md",
+            "project/PROMPT.md",
+            "src/cognitive-backlog.mjs",
+            "src/core.mjs",
+            "src/session-bootstrap.mjs",
+            "src/session-chat.mjs",
+            "src/store.mjs"
           ],
-          "reason": "Host-only direct original PNG specialization; no change to cognitive state, carrier, permissions, asset bytes or ABI.",
-          "consumer_evidence": "R4.11 bundle sha256:ae2313a36f633221cbbf232ea0395b08d004e4e3aaf6016dc724bc244d20a5ac; current isolated replay 26/26, exact postimages and inverse patch; one user-reported ADMITTED frame on merged PR170, no independent pixel readback or installed successor.",
           "oracles": [
-            "test/host-brand-surface.test.mjs",
-            "test/oneshell-field3-test.py",
-            "test/oneshell-presentation-owner.test.mjs",
-            "test/oneshell-r0-project-source.test.mjs",
-            "test/progressive-bootstrap.test.mjs",
-            "test/session-handoff.test.mjs",
-            "test/diary-single-consent.test.mjs"
+            "test/rci-canary-rotation.test.mjs",
+            "test/progressive-bootstrap.test.mjs"
           ]
         },
         "DIARY": {
-          "decision": "UNKNOWN",
+          "decision": "UPDATED",
+          "reason": "Active source pins updated; native diary tests exercise the same StateVault writer.",
+          "consumer_evidence": "Local candidate source and native test execution only; independent installed target and acceptance remain open.",
           "changed_paths": [
-            "project/ONESHELL_PRESENTATION.md",
-            "project/PROMPT.md"
+            "project/INSTALL_SESSION_CHAT.md",
+            "project/PROMPT.md",
+            "src/cognitive-backlog.mjs",
+            "src/core.mjs",
+            "src/session-bootstrap.mjs",
+            "src/session-chat.mjs",
+            "src/store.mjs"
           ],
-          "reason": "Host-only direct original PNG specialization; no change to cognitive state, carrier, permissions, asset bytes or ABI.",
-          "consumer_evidence": "R4.11 bundle sha256:ae2313a36f633221cbbf232ea0395b08d004e4e3aaf6016dc724bc244d20a5ac; current isolated replay 26/26, exact postimages and inverse patch; one user-reported ADMITTED frame on merged PR170, no independent pixel readback or installed successor.",
           "oracles": [
-            "test/host-brand-surface.test.mjs",
-            "test/oneshell-field3-test.py",
-            "test/oneshell-presentation-owner.test.mjs",
-            "test/oneshell-r0-project-source.test.mjs",
-            "test/progressive-bootstrap.test.mjs",
-            "test/session-handoff.test.mjs",
-            "test/diary-single-consent.test.mjs"
+            "test/diary-single-consent.test.mjs",
+            "test/diary-postturn-delivery.test.mjs"
           ]
         }
-      },
-      "affected_acceptance": "OPEN",
-      "stalled": false
+      }
     }
   }
 }

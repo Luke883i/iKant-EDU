@@ -1,6 +1,6 @@
 import { createHash, randomUUID } from 'node:crypto';
-import { mkdirSync, openSync, closeSync, chmodSync, lstatSync, realpathSync, constants } from 'node:fs';
-import { dirname } from 'node:path';
+import { mkdirSync, openSync, closeSync, chmodSync, lstatSync, realpathSync, constants, writeSync, fsyncSync, fstatSync, readSync } from 'node:fs';
+import { dirname, join, resolve } from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
 import { initialState, validateState } from './core.mjs';
 import {verifyFenceGenesis,verifyFenceCommit,governanceHash} from './witness-fence.mjs';
@@ -19,6 +19,34 @@ function guardPrivateSQLite(path){
   chmodSync(path,0o600);
 }
 
+
+// Only this module opens SQLite; this separate security watermark never stores
+// cognitive state and exposes no SQL or StateVault handle to its consumer.
+export function withFocusRevocationWatermark(folder,fn){
+ if(typeof folder!=='string'||!folder.startsWith('/')||realpathSync(folder)!==resolve(folder))throw Error('FOCUS_ROTATION_LEDGER_UNSAFE');
+ const dir=lstatSync(folder);if(!dir.isDirectory()||dir.uid!==process.getuid()||(dir.mode&0o077)!==0)throw Error('FOCUS_ROTATION_LEDGER_UNSAFE');
+ const path=join(folder,'rotation.sqlite'),marker=join(folder,'rotation.active');
+ let created=false;
+ try{
+  const fd=openSync(marker,constants.O_WRONLY|constants.O_CREAT|constants.O_EXCL|constants.O_NOFOLLOW,0o600);
+  try{writeSync(fd,'ROTATION_EPOCH_V1\n');fsyncSync(fd);}finally{closeSync(fd);}
+  const df=openSync(folder,constants.O_RDONLY|constants.O_DIRECTORY);try{fsyncSync(df);}finally{closeSync(df);}
+  const data=openSync(path,constants.O_RDWR|constants.O_CREAT|constants.O_EXCL|constants.O_NOFOLLOW,0o600);closeSync(data);created=true;
+ }catch(e){if(e.code!=='EEXIST')throw e;}
+ // An interrupted/lost database is never recreated behind an existing marker.
+ const mf=openSync(marker,constants.O_RDONLY|constants.O_NOFOLLOW|constants.O_NONBLOCK);
+ try{const ms=fstatSync(mf),bytes=Buffer.alloc(64);if(!ms.isFile()||ms.nlink!==1||ms.uid!==process.getuid()||(ms.mode&0o077)!==0||ms.size!==18||readSync(mf,bytes,0,64,null)!==ms.size||bytes.subarray(0,ms.size).toString('utf8')!=='ROTATION_EPOCH_V1\n')throw Error('FOCUS_ROTATION_LEDGER_UNSAFE');}finally{closeSync(mf);}
+ const st=lstatSync(path);if(!st.isFile()||st.isSymbolicLink()||st.nlink!==1||st.uid!==process.getuid()||(st.mode&0o077)!==0)throw Error('FOCUS_ROTATION_LEDGER_UNSAFE');
+ const db=new DatabaseSync(path);
+ try{
+  db.exec('PRAGMA busy_timeout=2000; PRAGMA synchronous=FULL; BEGIN IMMEDIATE;');
+  try{
+   if(created)db.exec('CREATE TABLE revocation_watermark (id INTEGER PRIMARY KEY CHECK(id=1), trust TEXT NOT NULL, version INTEGER NOT NULL, digest TEXT NOT NULL, revoked TEXT NOT NULL);');
+   else if(!db.prepare('SELECT id FROM revocation_watermark WHERE id=1').get())throw Error('FOCUS_ROTATION_LEDGER_EMPTY');
+   const value=fn(Object.freeze({read:()=>db.prepare('SELECT trust,version,digest,revoked FROM revocation_watermark WHERE id=1').get(),write:(trust,version,digest,revoked)=>db.prepare('INSERT INTO revocation_watermark(id,trust,version,digest,revoked) VALUES(1,?,?,?,?) ON CONFLICT(id) DO UPDATE SET trust=excluded.trust,version=excluded.version,digest=excluded.digest,revoked=excluded.revoked').run(trust,version,digest,revoked)}));db.exec('COMMIT');return value;
+  }catch(e){try{db.exec('ROLLBACK');}catch{}throw e;}
+ }finally{db.close();}
+}
 
 // A single transactional state writer; revocation metadata carries no private text.
 // Raw snapshots may remain in filesystem backups or journaling even after deletion; never claim secure erasure.

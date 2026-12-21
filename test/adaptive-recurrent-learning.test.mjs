@@ -967,3 +967,6 @@ test('Conditional dialectic source migration preserves the actual predecessor ch
 
 // V9.5 identity-coherence successor: preserve actual predecessor and veto, never grant new authority.
 test('Identity coherence source migration preserves the actual predecessor checkpoint',()=>assertPinnedMethodMigration('9297566528f504016daa84e4909726613ddbd35a','0fee40d5ecd5501b9bb8b81690e78a1c562a60cfad1731827b0467865752c4d1','3957087811231cc2a47c0f3f152d6f208f457a7b'));
+
+// CANARY source successor retains the actual pre-CANARY method checkpoint, never its grant.
+test('CANARY source migration preserves the actual predecessor checkpoint',()=>assertPinnedMethodMigration('d6e2ce587d3599123dbb6697b17112e9c10aa4fd','5ac6a7d847e26e9e23d4b484496db645be322475cabdf09629f9cb97aa4b067b','59d1b89e60fd8ef0f0f4bc3e096e35d834db2587'));
