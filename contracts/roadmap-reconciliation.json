@@ -8,7 +8,7 @@
   "authority": "PROPOSAL_ONLY_NO_APPROVAL",
   "relay": "REQUIRED_NOT_ATTESTED",
   "selected": "E2:H2-H6",
-  "next_action": "Review exact candidate and run inherited voting CI on authentic full-history checkout before any authorized trapianto or release decision.",
+  "next_action": "Execute inherited voting CI on the corrected authentic PR172 HEAD; preserve all runtime, trust and external gates.",
   "session": null,
   "report": {
     "base_gaps": [
@@ -183,6 +183,11 @@
     "previous_packet": "dfac9fc02ce5d9b9e9ea4b65d004d56d891d48e5",
     "changes": [
       {
+        "path": "README.md",
+        "before": "100644 blob bc59f935f662b69876793b9929e867b76fb26d25",
+        "after": "100644 blob 55848108fb32b530273ee510fbe2ae0e1aa79fa7"
+      },
+      {
         "path": "contracts/decision-control-admission.json",
         "before": "100644 blob 1cb02d7101307905909eab804384193e5d6eb9a7",
         "after": "100644 blob 0647a3b90dd795248170331315cc38bcb77ae620"
@@ -190,7 +195,7 @@
       {
         "path": "contracts/documentation-reader-dod.json",
         "before": "100644 blob 796d24f2a1fd92a0101da24b48b219fbe8d173ff",
-        "after": "100644 blob c1a3e6fb59b883f08dee6012291f01e5dd30a5a5"
+        "after": "100644 blob 8a50bea10b59f90abc134358817780d2a711b638"
       },
       {
         "path": "contracts/knowledge-triangle.json",
@@ -200,7 +205,12 @@
       {
         "path": "contracts/repository-simplification-decisions.json",
         "before": "100644 blob 0c8d9688fadb5053dc1239c4181c175b3e097b69",
-        "after": "100644 blob 099abe7dd73c6fbba5c43d40cb38883544116023"
+        "after": "100644 blob d4395e546affb1c20e1a1a2449cbdf24e8724d89"
+      },
+      {
+        "path": "docs/MCP_FIRST_DEVELOPER.md",
+        "before": "100644 blob 21c58feb6f82004bffec83f7a6aaf77eb179ee9a",
+        "after": "100644 blob 7528d895a85976c0f9efeec971f4bd4947687e5e"
       },
       {
         "path": "project/INSTALL_SESSION_CHAT.md",
@@ -211,6 +221,11 @@
         "path": "project/PROMPT.md",
         "before": "100644 blob e697deff95dd2525a4bdf58105d8713f34998659",
         "after": "100644 blob 621a3a43d627cd4eb782c9693190d47917c07429"
+      },
+      {
+        "path": "scripts/decision-control-contract-check.mjs",
+        "before": "100644 blob 2429a199af20f892b3971a5b0da00072ed9d15de",
+        "after": "100644 blob 65f224d1d7982420bc78a0e5e96ca8d6295f5656"
       },
       {
         "path": "src/cognitive-backlog.mjs",
@@ -253,6 +268,11 @@
         "after": "100644 blob cc9200aca0d52d5d2da7313ea60705352ded7972"
       },
       {
+        "path": "test/decision-control-contract.test.mjs",
+        "before": "100644 blob 6cb738f3fdfc549089c97884aa09fee766721a60",
+        "after": "100644 blob 3bc2c0ec794761aca04ec17e87be8d9ea7167032"
+      },
+      {
         "path": "test/rci-canary-composition.test.mjs",
         "before": null,
         "after": "100644 blob 91e74329ba6782190f03e3cbcc010649669fb6cb"
@@ -278,8 +298,8 @@
     "decision": "KEEP",
     "intent": "Qualify rotating CANARY delivery across supported local ingresses without weakening authorization or advancing canonical acceptance.",
     "before_assessment": "Static operator context cannot rotate across live state; prior candidate had local source parity but not durable revocation monotonicity.",
-    "after_assessment": "Native successive-state delivery, replay, revocation and rollback controls qualified in the local laboratory; SQLite ownership restored in store.mjs. External and historical ancestry remain unverified.",
-    "next_action": "Review exact candidate and run inherited voting CI on authentic full-history checkout before any authorized trapianto or release decision.",
+    "after_assessment": "Exact CANARY runtime preserved; authentic PR172 CI exposed a stale zero-argument admission reader and pre-CANARY anatomy inventory. Scoped local corrections pass binding, anatomy and mutation controls. Original full-history native suite must requalify the new HEAD.",
+    "next_action": "Execute inherited voting CI on the corrected authentic PR172 HEAD; preserve all runtime, trust and external gates.",
     "rollback": "Disable CANARY via operator SHADOW or OFF; preserve nonce and watermark ledger, never downgrade rotation epoch to static; reverse source slice on reviewed successor branch.",
     "falsifiers": [
       {
@@ -311,6 +331,18 @@
         "counterexample": "Source archive lacks required historical commit and tree objects.",
         "oracle": "scripts/roadmap-alignment.mjs --prepare / --verify",
         "status": "NOT_RUN"
+      },
+      {
+        "hypothesis": "Rotating context reaches the existing selector with exact request and pre-turn state binding.",
+        "counterexample": "A changed claim, digest, sequence, witness, selector focus or reservation is accepted by the source reader.",
+        "oracle": "test/decision-control-contract.test.mjs",
+        "status": "PASS_SCOPED"
+      },
+      {
+        "hypothesis": "Anatomy measurement preserves complete path and distribution accounting.",
+        "counterexample": "Wrong root bytes, missing group, duplicate module or forged distribution size survives the original anatomy assertions.",
+        "oracle": "test/repository-simplification-contract.test.mjs (exact anatomy function extracted locally; full historical module pending CI)",
+        "status": "PASS_SCOPED"
       }
     ],
     "external": "BLOCKED_EXTERNAL",
@@ -332,7 +364,9 @@
           "reason": "Verified source binding and live signed context rotation without restarting owner processes.",
           "consumer_evidence": "Local candidate source and native test execution only; independent installed target and acceptance remain open.",
           "changed_paths": [
+            "README.md",
             "contracts/documentation-reader-dod.json",
+            "docs/MCP_FIRST_DEVELOPER.md",
             "project/INSTALL_SESSION_CHAT.md",
             "project/PROMPT.md",
             "src/cognitive-backlog.mjs",
@@ -354,7 +388,9 @@
           "reason": "Native 34-file field stage; unchanged writer collision oracle now satisfied.",
           "consumer_evidence": "Local candidate source and native test execution only; independent installed target and acceptance remain open.",
           "changed_paths": [
+            "README.md",
             "contracts/documentation-reader-dod.json",
+            "docs/MCP_FIRST_DEVELOPER.md",
             "project/INSTALL_SESSION_CHAT.md",
             "project/PROMPT.md",
             "src/cognitive-backlog.mjs",

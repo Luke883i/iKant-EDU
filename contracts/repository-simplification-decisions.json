@@ -6295,6 +6295,17 @@
       "external_release": "BLOCKED_EXTERNAL",
       "files": [
         {
+          "path": "README.md",
+          "before": {
+            "mode": "100644",
+            "sha": "bc59f935f662b69876793b9929e867b76fb26d25"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "55848108fb32b530273ee510fbe2ae0e1aa79fa7"
+          }
+        },
+        {
           "path": "contracts/decision-control-admission.json",
           "before": {
             "mode": "100644",
@@ -6313,7 +6324,7 @@
           },
           "after": {
             "mode": "100644",
-            "sha": "c1a3e6fb59b883f08dee6012291f01e5dd30a5a5"
+            "sha": "8a50bea10b59f90abc134358817780d2a711b638"
           }
         },
         {
@@ -6325,6 +6336,17 @@
           "after": {
             "mode": "100644",
             "sha": "2cad5a6cd7d006d829095a6b3cc2944d837da27e"
+          }
+        },
+        {
+          "path": "docs/MCP_FIRST_DEVELOPER.md",
+          "before": {
+            "mode": "100644",
+            "sha": "21c58feb6f82004bffec83f7a6aaf77eb179ee9a"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "7528d895a85976c0f9efeec971f4bd4947687e5e"
           }
         },
         {
@@ -6347,6 +6369,17 @@
           "after": {
             "mode": "100644",
             "sha": "621a3a43d627cd4eb782c9693190d47917c07429"
+          }
+        },
+        {
+          "path": "scripts/decision-control-contract-check.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "2429a199af20f892b3971a5b0da00072ed9d15de"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "65f224d1d7982420bc78a0e5e96ca8d6295f5656"
           }
         },
         {
@@ -6435,6 +6468,17 @@
           "after": {
             "mode": "100644",
             "sha": "cc9200aca0d52d5d2da7313ea60705352ded7972"
+          }
+        },
+        {
+          "path": "test/decision-control-contract.test.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "6cb738f3fdfc549089c97884aa09fee766721a60"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "3bc2c0ec794761aca04ec17e87be8d9ea7167032"
           }
         },
         {
