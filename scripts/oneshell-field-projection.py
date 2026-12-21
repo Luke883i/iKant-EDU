@@ -654,3 +654,108 @@ def reference_html(frames, root=ROOT):
     # All interactive controls are local viewing controls. No fake consent/revoke, no runtime calls.
     js="""const sel=document.querySelector('#frame'),theme=document.querySelector('#theme');sel.addEventListener('change',()=>{document.querySelectorAll('.shell').forEach(x=>{x.hidden=x.dataset.index!==sel.value; x.querySelectorAll('details').forEach(d=>d.open=false)})});theme.addEventListener('click',()=>{let dark=document.documentElement.dataset.theme!=='dark';document.documentElement.dataset.theme=dark?'dark':'light';theme.textContent=dark?'Tema chiaro':'Tema scuro';theme.setAttribute('aria-pressed',String(dark))});"""
     return '<!doctype html><html lang="it" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>OneShell FIELD/1 — laboratorio</title><style>'+css(m)+'</style></head><body><main class="lab"><div class="labbar"><p>LABORATORIO LOCALE · osservazioni sintetiche reali, nessuna sessione ChatGPT o azione sul core.</p><label for="frame">Scenario</label><select id="frame">'+choices+'</select><button id="theme" aria-pressed="false">Tema scuro</button></div>'+''.join(frame(f,i) for i,f in enumerate(frames))+'</main><script>'+js+'</script></body></html>'
+
+# OS/3.1 candidate: a display-only successor of the exact FIELD/3 readback.
+# Keep legacy ABI, brand obligation and renderer untouched until S4 adoption.
+# All arguments come from the trusted Host's observed events, NOT user JSON.
+_FIELD31_READ_ONLY = ('inspect_evidence','explain_boundary','compare_versions','read_recovery','stop')
+_FIELD31_DIALOGUE = ('challenge','sources','alternatives','apply','perspective','revise')
+_FIELD31_HOST = ('inspect_evidence','explain_boundary','compare_versions','read_recovery','review_sources','stop')
+
+
+def field31_view(expected, *, expected_plan_sha256, owner_observation=None, pending_original=False,
+                 uncertain_effect=False, runner_lost=False):
+    """Project a verified FIELD/3 observation into a versioned visual contract.
+
+    This is consistency checking, not independent authentication or a renderer.
+    The Host must bind the actual fresh owner event, not reconstruct freshness
+    from the cached FIELD plan. No authorization, callback, or state mutation.
+    Keep the supplied original FIELD object with the existing owner.
+    """
+    from copy import deepcopy
+    need(all(type(x) is bool for x in (pending_original,uncertain_effect,runner_lost)), 'FIELD31_CONTEXT_INVALID')
+    binding=brand_obligation(expected)
+    need(expected_plan_sha256==binding['plan_sha256'] and expected.get('brand_obligation')==binding,
+         'FIELD31_BINDING_INVALID')
+    composition=composition_contract(expected)
+    plan=expected['plan']; phase=binding['phase']; source_A=composition['A']
+    atoms=composition['atoms']; facts={a['id']:a['value'] for a in atoms}
+    need(len(facts)==len(atoms), 'FIELD31_DUPLICATE_ATOM')
+    need(composition['order']==KEYS and composition['frame_count']==1 and
+         type(composition['status']) is str and bool(composition['status']) and
+         type(composition['host']) is str and bool(composition['host']) and
+         type(composition['edge']) is list and bool(composition['edge']) and
+         all(type(x) is str and bool(x) for x in composition['edge']) and
+         type(composition['next']) is str and bool(composition['next']), 'FIELD31_PAYLOAD_INVALID')
+    originals=composition['machine_originals']
+    need(type(originals) is dict and (set(originals)==set(KEYS)-{'A'} if source_A else not originals) and
+         all(type(v) is str for v in originals.values()) and
+         (not source_A or originals['ESITO']==composition['status'] and originals['EDGE'] in composition['edge']),
+         'FIELD31_ORIGINALS_INVALID')
+    if owner_observation is not None:
+        need(phase=='ADMITTED' and type(owner_observation) is dict and canonical_hash(owner_observation)==canonical_hash(binding['owner_binding'])
+             and owner_observation.get('new_turn') is True, 'FIELD31_FRESHNESS_INVALID')
+        need(expected.get('schema')=='ikant-host-field-adoption/1' and expected.get('status')=='LOCAL_PLAN_COMPILED'
+             and expected.get('source_head')==binding['head'] and expected.get('new_turn') is False
+             and expected.get('reading_effect')=='NONE' and expected.get('native_ui_attested') is False
+             and expected.get('publication')=='READ_ONLY_EXISTING_EVENT'
+             and expected.get('composition_sha256')==canonical_hash(composition), 'FIELD31_CARRIER_ENVELOPE_INVALID')
+    # Cached ADMITTED without a separate fresh event must not be re-authored.
+    # Unknown delivery/pending effects have precedence even if an owner exists.
+    uncertain=(uncertain_effect or phase=='UNRESOLVED' or any(facts.get('HOST.'+k) is True for k in
+        ('pending','reconciling','failed','diary_control_pending','delivery_gap')) or
+        ('HOST.journal_readback' in facts and facts['HOST.journal_readback']!='MATCHED_LOCAL_READBACK'))
+    runner_lost=runner_lost or facts.get('HOST.child_alive') is False
+    fresh=phase=='ADMITTED' and owner_observation is not None and not uncertain
+    A=source_A if fresh else ''
+    link=composition['link']
+    if link is not None:
+        head=facts.get('HOST.handoff.head'); run=facts.get('HOST.handoff.run_id'); artifact=facts.get('HOST.handoff.artifact_id')
+        need(phase in ('H0_INITIAL','H0_REFRESH') and head==binding['head'] and typed_value(run,'positive') and typed_value(artifact,'positive') and
+             link=={'title':'ikant-session-'+head+'.zip','url':f'https://github.com/Luke883i/iKant-EDU/actions/runs/{run}/artifacts/{artifact}'}, 'FIELD31_LINK_INVALID')
+    actions=composition['actions']
+    need(type(actions) is list and all(type(a) is dict and a==DIARY_ACTIONS.get(a.get('intent')) for a in actions)
+         and len({a['intent'] for a in actions})==len(actions) and (not actions or phase=='H2_CONSENT'), 'FIELD31_ACTION_INVALID')
+    if uncertain: gate='reconcile_same_id'
+    elif phase in ('H0_INITIAL','H0_REFRESH'): gate='handoff_transfer' if link else 'recover_handoff_metadata'
+    elif phase=='H1_BLOCKED': gate='verify_handoff'
+    elif runner_lost: gate='recover_runner'
+    elif phase=='H2_CONSENT': gate='decide_diary'
+    elif phase=='READY' and pending_original: gate='resume_original_if_authorized'
+    else: gate=None
+    ids=(gate,)+_FIELD31_READ_ONLY if gate else _FIELD31_DIALOGUE if fresh or phase=='READY' else _FIELD31_HOST
+    proposals=[{'id':i,'kind':'NECESSARY_PROPOSAL' if i==gate else 'READ_ONLY' if i in _FIELD31_HOST else 'OPTIONAL_PROPOSAL',
+                'dispatch':False,'revalidate':True} for i in ids]
+    result={'schema':'ikant-oneshell-display-contract/3.1','version':'OneShell v3.1 — Ambiente: iKant-EDU',
+            'source_head':binding['head'],'source_plan_sha256':binding['plan_sha256'],'phase':phase,'order':KEYS[:],
+            'frame_count':1,'authority':0,'new_turn':False,'reading_effect':'NONE','native_visibility':'NOT_ATTESTED',
+            'ESITO':composition['status'],'A':A,'A_region':True,'voice_mode':'NEW_ADMITTED' if fresh else 'IDLE_IDENTITY',
+            'historical_A_disposition':'RETAIN_AT_OWNER_NOT_NEW_A' if source_A and not fresh else 'NONE',
+            'A_sha256':sha(A) if A else None,
+            'identity':{'logo':{'role':'R0_HEADER','required':True,'display_px':34},
+                        'voice':{'role':'R2_A_IDENTITY','required':True,'display_px':46},'host':{'display_px':28},
+                        'new_image_attempt_eligible':not uncertain,'permission':'REVALIDATE_EXISTING_TRANSPORT','visibility':'NOT_ATTESTED'},
+            'B':{'host':composition['host'],'machine_original':originals.get('B')},
+            'PROVA':{'atoms':atoms,'summaries':composition['summaries'],'machine_original':originals.get('PROVA'),'link':link},
+            'EDGE':{'material':composition['edge'],'machine_original':originals.get('EDGE'),
+                    'freshness':'OBSERVED_CALLER_BINDING' if fresh else 'NO_NEW_A','presentation':'NOT_ATTESTED'},
+            'NEXT':{'original':originals.get('NEXT'),'observed':composition['next'],'gate':gate,'proposals':proposals,
+                    'diary_intents':actions if gate=='decide_diary' else [],'pending_original_retained':pending_original,
+                    'operational_links_max':1 if phase.startswith('H0') and not uncertain else 0,
+                    'link_disposition':'EVIDENCE_ONLY_RECONCILE_FIRST' if link and uncertain else 'QUALIFIED_TRANSFER' if link else 'NONE'},
+            'disclosure':{'mode':plan['mode'],'reading_effect':'NONE','material_limits_always_visible':True}}
+    return deepcopy(result)
+
+
+def compare_field31_view(expected, authored, *, expected_plan_sha256, owner_observation=None, pending_original=False,
+                         uncertain_effect=False, runner_lost=False):
+    """Compare a separately captured semantic payload, never attest pixels."""
+    target=field31_view(expected,expected_plan_sha256=expected_plan_sha256,
+                        owner_observation=owner_observation,pending_original=pending_original,
+                        uncertain_effect=uncertain_effect,runner_lost=runner_lost)
+    try:
+        matched=type(authored) is dict and canonical_hash(authored)==canonical_hash(target)
+    except (ValueError,TypeError):
+        matched=False
+    return {'matched':matched,'authority':0,'new_turn':False,
+            'native_visibility':'NOT_ATTESTED','source_plan_sha256':expected_plan_sha256}
