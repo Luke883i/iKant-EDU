@@ -1,7 +1,7 @@
 import {loadSourceManifest,resolveEngineeringPin} from '../scripts/recurrent-integral-completion.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {readFileSync,writeFileSync,mkdtempSync,copyFileSync,rmSync} from 'node:fs';
+import {readFileSync,writeFileSync,mkdtempSync,cpSync,rmSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {pathToFileURL} from 'node:url';
@@ -98,15 +98,22 @@ test('Adaptive policy: independent finite stratified arithmetic comparison',()=>
 test('Adaptive policy: physical source lesions in disposable copies',async()=>{
  const path=new URL('../src/decision-control-admission.mjs',import.meta.url),original=readFileSync(path,'utf8');
  const root=mkdtempSync(join(tmpdir(),'ikant-adaptive-physical-'));let killed=0;
- try{copyFileSync(new URL('../src/focus-trust-policy.mjs',import.meta.url),join(root,'focus-trust-policy.mjs'));
+ // Copy the actual source closure, not just the former leaf dependency.
+ // A broken disposable baseline is not a killed mutant.
+ try{const sourceDir=join(root,'src');
+  cpSync(new URL('../src/',import.meta.url),sourceDir,{recursive:true});
+  cpSync(new URL('../ontology.json',import.meta.url),join(root,'ontology.json'));
+  const baseline=await import(pathToFileURL(join(sourceDir,'decision-control-admission.mjs')).href);
+  for(const [, , ,w] of witnesses)w(baseline);
+  eligible(baseline,gain());eligible(baseline,economy());
   for(const [id,old,next,witness] of witnesses){
    witness(policy);assert.equal(original.split(old).length,2,'ANCHOR:'+id);
-   const mutant=join(root,id+'.mjs');writeFileSync(mutant,original.replace(old,next));execFileSync(process.execPath,['--check',mutant]);
+   const mutant=join(sourceDir,id+'.mjs');writeFileSync(mutant,original.replace(old,next));execFileSync(process.execPath,['--check',mutant]);
    const mutated=await import(pathToFileURL(mutant).href);let counterexample=false;
    try{witness(mutated);}catch(e){if(e.code!=='ERR_ASSERTION')throw e;counterexample=true;}
    assert.equal(counterexample,true,'SURVIVOR:'+id);killed++;
   }
-  const neutral=join(root,'neutral.mjs');writeFileSync(neutral,original.replace('netCost<0n&&pairwisePreserved','0n>netCost&&pairwisePreserved'));
+  const neutral=join(sourceDir,'neutral.mjs');writeFileSync(neutral,original.replace('netCost<0n&&pairwisePreserved','0n>netCost&&pairwisePreserved'));
   const equivalent=await import(pathToFileURL(neutral).href);for(const [, , ,w] of witnesses)w(equivalent);eligible(equivalent,gain());eligible(equivalent,economy());
  }finally{rmSync(root,{recursive:true,force:true});}
  assert.equal(readFileSync(path,'utf8'),original);assert.equal(killed,witnesses.length);console.log('Adaptive physical lesions killed: '+killed+'; neutral control preserved: 1');

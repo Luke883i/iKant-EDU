@@ -205,7 +205,7 @@
       {
         "path": "contracts/repository-simplification-decisions.json",
         "before": "100644 blob 0c8d9688fadb5053dc1239c4181c175b3e097b69",
-        "after": "100644 blob aae6e6205a143df7eaf5315a43f6e190660be071"
+        "after": "100644 blob 1019207da729dec991e512ea7c3810c7b18d89b4"
       },
       {
         "path": "docs/MCP_FIRST_DEVELOPER.md",
@@ -283,6 +283,11 @@
         "after": "100644 blob 1b02b3129ccebd79dc84cf9ace98a800e82aa2e8"
       },
       {
+        "path": "test/adaptive-strategy.test.mjs",
+        "before": "100644 blob 5add9f7e38f4af32cbacf8d89f4e4d05b18810e5",
+        "after": "100644 blob b6fb063fcc92432457efba27f780d5f1ea36b65f"
+      },
+      {
         "path": "test/decision-control-contract.test.mjs",
         "before": "100644 blob 6cb738f3fdfc549089c97884aa09fee766721a60",
         "after": "100644 blob 3bc2c0ec794761aca04ec17e87be8d9ea7167032"
@@ -318,7 +323,7 @@
     "decision": "KEEP",
     "intent": "Qualify rotating CANARY delivery across supported local ingresses without weakening authorization or advancing canonical acceptance.",
     "before_assessment": "Static operator context cannot rotate across live state; prior candidate had local source parity but not durable revocation monotonicity.",
-    "after_assessment": "Exact CANARY runtime preserved. Authentic CI exposed a stale SCC historical-versus-active StateVault assertion and stale adaptive worker source pins. Scoped native adoption and actual PR171 checkpoint migration pass; full-history native oracles and full CI must requalify the new HEAD.",
+    "after_assessment": "Exact CANARY runtime preserved. Authentic CI now passes the previous SCC and adaptive pin gates; Product Integrity exposed an incomplete disposable adaptive mutation fixture. Local reproduction fails on the previous tree and passes with complete source layout, ontology, positive baseline, 20 killed mutants and one equivalent control. Full native CI remains required.",
     "next_action": "Execute inherited voting CI on the corrected authentic PR172 HEAD; preserve source lineage, checkpoint veto, runtime, trust and external gates.",
     "rollback": "Disable CANARY via operator SHADOW or OFF; preserve nonce and watermark ledger, never downgrade rotation epoch to static; reverse source slice on reviewed successor branch.",
     "falsifiers": [
@@ -381,6 +386,12 @@
         "counterexample": "Forged historical declaration, successor or physical source drift survives the historical module.",
         "oracle": "test/repository-simplification-contract.test.mjs (full historical module needs authentic history)",
         "status": "NOT_RUN"
+      },
+      {
+        "hypothesis": "The adaptive physical mutation fixture loads the actual dependency closure and runs valid positive and negative controls.",
+        "counterexample": "A missing dependency or failed disposable baseline is mistaken for a killed mutant, or an equivalent control is rejected.",
+        "oracle": "test/adaptive-strategy.test.mjs (Adaptive policy: physical source lesions in disposable copies; 20 killed, 1 equivalent preserved)",
+        "status": "PASS_SCOPED"
       }
     ],
     "external": "BLOCKED_EXTERNAL",

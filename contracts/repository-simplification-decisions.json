@@ -6504,6 +6504,17 @@
           }
         },
         {
+          "path": "test/adaptive-strategy.test.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "5add9f7e38f4af32cbacf8d89f4e4d05b18810e5"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "b6fb063fcc92432457efba27f780d5f1ea36b65f"
+          }
+        },
+        {
           "path": "test/decision-control-contract.test.mjs",
           "before": {
             "mode": "100644",
