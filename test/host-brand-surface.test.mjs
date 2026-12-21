@@ -422,6 +422,43 @@ s=copy.deepcopy(snap);s.update(pending=True,reconciling=True)
 v=m.field3_projection(m.field3_frame(m.admitted_frame(owner,diary,s,**kw),s),matrix)
 check(p.contour_authoring_recipe(prepare(phase='UNRESOLVED',field=v,expected_plan_sha256=v['plan_sha256'],fresh_admission=False,uncertain=False))['tiles']==[])
 z=copy.deepcopy(a);z['packet']['roles'][0]['expected_path_sha256']='0'*64;z['packet_sha256']=p._bridge_hash(z['packet']);reject(lambda:p.contour_authoring_recipe(z))
+# R4.11: use exact original public PNGs, not an approximation; synthetic owner only.
+meta={role:dict(repository='Luke883i/iKant-EDU',path='assets/branding/'+spec[0],blob=spec[1],size=spec[3],head=h) for role,spec in p.brand.SPECS.items()}
+raw_args=dict(capabilities=['pinned_public_url'],adapters={'pinned_public_url':'raw-markdown','local_file':'sandbox-markdown'},allow_geometry=False,public_fetch_allowed=True,metadata=meta)
+def raw(**changes):return prepare(**dict(raw_args,**changes))
+def raw_roles(packet):
+ selected=[row for row in rows(packet) if row['selection']]
+ for row in selected:
+  check(row['selection']['method']=='PINNED_PUBLIC_URL')
+  check(row['selection']['uri']=='https://raw.githubusercontent.com/Luke883i/iKant-EDU/'+h+'/'+meta[row['role']]['path'])
+  check(row['visibility']=='NOT_ATTESTED' and row['attempt']=='NOT_ATTEMPTED')
+ return [row['role'] for row in selected]
+check(raw_roles(raw())==['logo','voice'])
+check(raw()['packet']['A_sha256']==m.sha(A))
+check(raw_roles(raw(fresh_admission=False))==['logo'])
+for phase in ('H0_INITIAL','H0_REFRESH','H1_BLOCKED','HOST_ONLY','NO_NEW_A'):
+ check(raw_roles(raw(phase=phase,field=None,expected_plan_sha256=None,fresh_admission=False,assets={}))==['logo'])
+check(raw_roles(raw(public_fetch_allowed=False))==[])
+check(raw_roles(raw(rights={}))==[])
+check(raw_roles(raw(uncertain=True))==[])
+check(raw_roles(raw(denied=['all']))==[])
+for key,value in [('head','0'*40),('blob','0'*40),('size',1)]:
+ check(raw_roles(raw(metadata={role:dict(md,**{key:value}) for role,md in meta.items()}))==[])
+check(raw_roles(raw(assets={role:data+b'x' for role,data in assets.items()}))==[])
+local_obs=dict(obs,adapter='sandbox-markdown')
+check(raw_roles(raw(observations=[local_obs]))==['logo','voice'])
+check(raw_roles(raw(observations=[dict(local_obs,adapter='raw-markdown')]))==['voice'])
+check(raw_roles(raw(observations=[dict(local_obs,outcome='DENIED_ALL')]))==[])
+# Documentary source mutation controls, independent of the renderer.
+prompt=(root/'project/PROMPT.md').read_text(encoding='utf-8')
+story=(root/'project/ONESHELL_PRESENTATION.md').read_text(encoding='utf-8')
+clauses=[(0,'prefer scoped RAW per owner'),(1,'No default derivative, matrix, SVG tracing, decoder or HTML preview'),(1,'never a hard-coded successor self-reference or mutable branch'),(1,'never a cached field_plan, Host or duplicate'),(1,'allow_geometry=False'),(1,'A positively established omission before emission is an authoring defect'),(1,'Explicit denial or authored-but-missing evidence still excludes the relevant adapter')]
+def source_guard(values):
+ return len(values[0].encode('utf-8'))<=8000 and all(clause in values[i] for i,clause in clauses)
+check(source_guard([prompt,story]))
+for i,clause in clauses:
+ altered=[prompt,story];altered[i]=altered[i].replace(clause,'[removed]')
+ check(not source_guard(altered))
 print(json.dumps(dict(checks=n,packet=a)))
 `;
  const result=spawnSync('python3',['-I','-B','-c',code],{cwd:fileURLToPath(new URL('../',import.meta.url)),encoding:'utf8'});

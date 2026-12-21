@@ -1,14 +1,14 @@
 {
   "schema": "ikant-roadmap-reconciliation/1",
-  "base_head": "0233384dd84df724a1b6f7717f8fdcb9c10fb94c",
+  "base_head": "25a812c5858125a122d41ea30d29715231f48f69",
   "benchmark_blob": "24378f0428fefe3dcdbe4caa546c7f11b8b4cc54",
   "candidate_blob": "24378f0428fefe3dcdbe4caa546c7f11b8b4cc54",
   "source_status": "SESSION_PROPOSAL_REPORTED",
-  "origin": "R4.5b Practical Adoption exact laboratory successor and preserved prior recorded session; comparator executed on authenticated source, native checkout verification still required.",
+  "origin": "R4.11 RAW Field Qualified, exact authorized laboratory delta and prior explicit session plan; native prepare and exact final-head verification pending.",
   "authority": "PROPOSAL_ONLY_NO_APPROVAL",
   "relay": "REQUIRED_NOT_ATTESTED",
   "selected": "E2:H2-H6",
-  "next_action": "Execute native preparation, inventory, packet verification and census on authentic checkout; full final-head voting CI; fresh installed prompt plus actual client and independent permission/delivery witnesses. No merge.",
+  "next_action": "Execute exact native preparation, inventory, source and prompt oracles, census and final voting CI; separately qualify installed Project and three field journeys; no merge.",
   "session": {
     "global": [
       {
@@ -782,6 +782,39 @@
         "owner": "Existing Host owner; independent observer for external permission and delivery",
         "oracle": "test/host-brand-surface.test.mjs; actual carrier controls; exact final-head native gates",
         "rollback": "Reverse reviewed successor on fresh pin; no live restart/replay; preserve consent and state."
+      },
+      {
+        "id": "R411.D01",
+        "title": "Original PNG custody and immutable public transport",
+        "scope": "SOURCE+TARGET_RUNTIME",
+        "status": "PASS_SCOPED_LAB",
+        "positive": "Exact original bytes, HEAD, repository, path, blob, size, rights, role; planner RAW selection",
+        "negative": "Reject corrupt bytes, mismatched source, absent permission, denial or uncertainty",
+        "owner": "Existing Host presentation owner; independent observer for actual client visibility",
+        "oracle": "test/host-brand-surface.test.mjs and inherited native handoff/prompt oracles; actual field witness separately",
+        "rollback": "Reverse exact reviewed successor on authorized fresh pin; regenerate governance; no live session replay or restart."
+      },
+      {
+        "id": "R411.D02",
+        "title": "Original fidelity and placement on a fresh admitted frame",
+        "scope": "TARGET_RUNTIME+EXTERNAL",
+        "status": "PARTIAL",
+        "positive": "One user-reported frame with both original public references visible; no geometry substitution",
+        "negative": "Cached A or Host frame cannot acquire voice; omission or missing image not native acceptance",
+        "owner": "Existing Host presentation owner; independent observer for actual client visibility",
+        "oracle": "test/host-brand-surface.test.mjs and inherited native handoff/prompt oracles; actual field witness separately",
+        "rollback": "Reverse exact reviewed successor on authorized fresh pin; regenerate governance; no live session replay or restart."
+      },
+      {
+        "id": "R411.D03",
+        "title": "Repeatable installed Project delivery",
+        "scope": "EXTERNAL",
+        "status": "BLOCKED_EXTERNAL",
+        "positive": "Three independent installed Project journeys, each required phase and role, quality and accessibility",
+        "negative": "No promotion from single frame, local fixtures, prior CI or reference metadata",
+        "owner": "Existing Host presentation owner; independent observer for actual client visibility",
+        "oracle": "test/host-brand-surface.test.mjs and inherited native handoff/prompt oracles; actual field witness separately",
+        "rollback": "Reverse exact reviewed successor on authorized fresh pin; regenerate governance; no live session replay or restart."
       }
     ],
     "reticulum": [
@@ -1120,6 +1153,18 @@
         "owner": "Existing Host owner; independent observer for external permission and delivery",
         "oracle": "test/host-brand-surface.test.mjs; actual carrier controls; exact final-head native gates",
         "rollback": "Reverse reviewed successor on fresh pin; no live restart/replay; preserve consent and state."
+      },
+      {
+        "id": "R411.RAW_AND",
+        "needs": [
+          "R411.D01",
+          "R411.D02",
+          "R411.D03"
+        ],
+        "logic": "SOURCE AND TARGET_RUNTIME AND EXTERNAL",
+        "status": "OPEN",
+        "scope": "PROPOSAL_ONLY",
+        "evidence": "R4.11 bundle sha256:ae2313a36f633221cbbf232ea0395b08d004e4e3aaf6016dc724bc244d20a5ac; current isolated replay 26/26, exact postimages and inverse patch; one user-reported ADMITTED frame on merged PR170, no independent pixel readback or installed successor."
       }
     ],
     "local": [
@@ -1184,6 +1229,17 @@
         "owner": "Existing Host presentation owner; independent observer for external facts",
         "oracle": "test/host-brand-surface.test.mjs; actual client witness for external leaves; native repository gates",
         "rollback": "Revert authorized source successor on a fresh pin; preserve A, session, diary and prior gates; never replay a live turn."
+      },
+      {
+        "id": "R411.TRANSPLANT",
+        "title": "Native successor validation and actual field requalification",
+        "scope": "SOURCE+TARGET_RUNTIME+EXTERNAL",
+        "status": "OPEN",
+        "positive": "Exact two lab source blobs, added RAW oracles, source chain, native preparation/census and full CI",
+        "negative": "No merge, source or external claim from proposal alone",
+        "owner": "Existing Host presentation owner; independent observer for actual client visibility",
+        "oracle": "test/host-brand-surface.test.mjs and inherited native handoff/prompt oracles; actual field witness separately",
+        "rollback": "Reverse exact reviewed successor on authorized fresh pin; regenerate governance; no live session replay or restart."
       }
     ]
   },
@@ -1414,6 +1470,18 @@
         "fields": []
       },
       {
+        "id": "SESSION_ONLY:GLOBAL:R411.D01",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:GLOBAL:R411.D02",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:GLOBAL:R411.D03",
+        "fields": []
+      },
+      {
         "id": "SESSION_ONLY:GLOBAL:R44.L1",
         "fields": []
       },
@@ -1622,6 +1690,10 @@
         "fields": []
       },
       {
+        "id": "SESSION_ONLY:RETICULUM:R411.RAW_AND",
+        "fields": []
+      },
+      {
         "id": "SESSION_ONLY:RETICULUM:R44.GEOMETRY_CANDIDATE",
         "fields": []
       },
@@ -1682,6 +1754,10 @@
           "scope",
           "title"
         ]
+      },
+      {
+        "id": "SESSION_ONLY:LOCAL:R411.TRANSPLANT",
+        "fields": []
       },
       {
         "id": "SESSION_ONLY:LOCAL:R44.TRANSPLANT",
@@ -1930,6 +2006,18 @@
         "fields": []
       },
       {
+        "id": "SESSION_ONLY:GLOBAL:R411.D01",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:GLOBAL:R411.D02",
+        "fields": []
+      },
+      {
+        "id": "SESSION_ONLY:GLOBAL:R411.D03",
+        "fields": []
+      },
+      {
         "id": "SESSION_ONLY:GLOBAL:R44.L1",
         "fields": []
       },
@@ -2138,6 +2226,10 @@
         "fields": []
       },
       {
+        "id": "SESSION_ONLY:RETICULUM:R411.RAW_AND",
+        "fields": []
+      },
+      {
         "id": "SESSION_ONLY:RETICULUM:R44.GEOMETRY_CANDIDATE",
         "fields": []
       },
@@ -2198,6 +2290,10 @@
           "scope",
           "title"
         ]
+      },
+      {
+        "id": "SESSION_ONLY:LOCAL:R411.TRANSPLANT",
+        "fields": []
       },
       {
         "id": "SESSION_ONLY:LOCAL:R44.TRANSPLANT",
@@ -2954,6 +3050,36 @@
       "action": "KEEP_GAP",
       "reason": "Retain R4.5b operational and external obligations separately; no historical gate closure or native promotion.",
       "evidence": "R4.5b Practical Adoption lab sha256:460b056089d8de6c3cf72be7e0562c7ca5fdaf931d19699e296d9bac2915dc0c; exact nine source blobs and fresh isolated replay; authentic native final CI and actual client/grants pending."
+    },
+    {
+      "id": "SESSION_ONLY:GLOBAL:R411.D01",
+      "action": "KEEP_GAP",
+      "reason": "Preserve explicit RAW adoption obligation without silently closing inherited or independent gates.",
+      "evidence": "R4.11 bundle sha256:ae2313a36f633221cbbf232ea0395b08d004e4e3aaf6016dc724bc244d20a5ac; current isolated replay 26/26, exact postimages and inverse patch; one user-reported ADMITTED frame on merged PR170, no independent pixel readback or installed successor."
+    },
+    {
+      "id": "SESSION_ONLY:GLOBAL:R411.D02",
+      "action": "KEEP_GAP",
+      "reason": "Preserve explicit RAW adoption obligation without silently closing inherited or independent gates.",
+      "evidence": "R4.11 bundle sha256:ae2313a36f633221cbbf232ea0395b08d004e4e3aaf6016dc724bc244d20a5ac; current isolated replay 26/26, exact postimages and inverse patch; one user-reported ADMITTED frame on merged PR170, no independent pixel readback or installed successor."
+    },
+    {
+      "id": "SESSION_ONLY:GLOBAL:R411.D03",
+      "action": "KEEP_GAP",
+      "reason": "Preserve explicit RAW adoption obligation without silently closing inherited or independent gates.",
+      "evidence": "R4.11 bundle sha256:ae2313a36f633221cbbf232ea0395b08d004e4e3aaf6016dc724bc244d20a5ac; current isolated replay 26/26, exact postimages and inverse patch; one user-reported ADMITTED frame on merged PR170, no independent pixel readback or installed successor."
+    },
+    {
+      "id": "SESSION_ONLY:RETICULUM:R411.RAW_AND",
+      "action": "KEEP_GAP",
+      "reason": "Preserve explicit RAW adoption obligation without silently closing inherited or independent gates.",
+      "evidence": "R4.11 bundle sha256:ae2313a36f633221cbbf232ea0395b08d004e4e3aaf6016dc724bc244d20a5ac; current isolated replay 26/26, exact postimages and inverse patch; one user-reported ADMITTED frame on merged PR170, no independent pixel readback or installed successor."
+    },
+    {
+      "id": "SESSION_ONLY:LOCAL:R411.TRANSPLANT",
+      "action": "KEEP_GAP",
+      "reason": "Preserve explicit RAW adoption obligation without silently closing inherited or independent gates.",
+      "evidence": "R4.11 bundle sha256:ae2313a36f633221cbbf232ea0395b08d004e4e3aaf6016dc724bc244d20a5ac; current isolated replay 26/26, exact postimages and inverse patch; one user-reported ADMITTED frame on merged PR170, no independent pixel readback or installed successor."
     }
   ],
   "source_decisions": [],
@@ -3102,68 +3228,43 @@
   },
   "convergence_trace": {
     "schema": "ikant-roadmap-convergence-trace/2",
-    "base_head": "0233384dd84df724a1b6f7717f8fdcb9c10fb94c",
-    "previous_packet": "4d8509feb341ced78c73a7a6105ddb9585367235",
+    "base_head": "25a812c5858125a122d41ea30d29715231f48f69",
+    "previous_packet": "41b58c37d0cefcdc855b6e231434ee61555d02d0",
     "changes": [
       {
         "path": "contracts/documentation-reader-dod.json",
-        "before": "100644 blob 5f7c1c3813e8da871847c532b0c7c28144f97271",
-        "after": "100644 blob 4294d4c5a4d8f0ed2f77147a4ea1e880355c183b"
+        "before": "100644 blob 4294d4c5a4d8f0ed2f77147a4ea1e880355c183b",
+        "after": "100644 blob 796d24f2a1fd92a0101da24b48b219fbe8d173ff"
       },
       {
         "path": "contracts/repository-simplification-decisions.json",
-        "before": "100644 blob e9bbf64e100e678102d92548f25e3fd96a3bcdc4",
-        "after": "100644 blob 02598d2a7fec5852e54c2ae76f9550cc717fc88d"
-      },
-      {
-        "path": "project/INSTALL_SESSION_CHAT.md",
-        "before": "100644 blob d163213b4902bf88444da8f3366e5769e8e2d784",
-        "after": "100644 blob 45598589b48df41344b45e8503fbb6dd57883fe2"
+        "before": "100644 blob 02598d2a7fec5852e54c2ae76f9550cc717fc88d",
+        "after": "100644 blob 0c8d9688fadb5053dc1239c4181c175b3e097b69"
       },
       {
         "path": "project/ONESHELL_PRESENTATION.md",
-        "before": "100644 blob 48f21fab5b2c0d3eb27cb7ddd1ff7a9678f6bbf2",
-        "after": "100644 blob 0696cb14269e4b6e503d3c1c92b9e77640777e4b"
+        "before": "100644 blob 0696cb14269e4b6e503d3c1c92b9e77640777e4b",
+        "after": "100644 blob 965cb51c773c1952007e7f597b98ca0ec0176bcb"
       },
       {
         "path": "project/PROMPT.md",
-        "before": "100644 blob ea3cbde6a158330ec697df936e868b178d44f708",
-        "after": "100644 blob 4a6450dde7fdcbc359614a8237fe6a6cb1c4aa1c"
-      },
-      {
-        "path": "scripts/host-brand-plan.py",
-        "before": "100644 blob ea55846b1d174bf202d1133bf1a09237b065b725",
-        "after": "100644 blob 32719917c30cc0adb764e5a91d3511cbc4af9646"
-      },
-      {
-        "path": "scripts/host-diary-attachment.mjs",
-        "before": "100644 blob 4ca9c218b25632bbf3bbb9a2d490861bb29cd2b4",
-        "after": "100644 blob 1a3c93323b00c8fcd787fe15de8f0a8b4e5c62ac"
-      },
-      {
-        "path": "scripts/oneshell-field-projection.py",
-        "before": "100644 blob 655410a2de487ffc37a2ca24e1451081d62ca4a9",
-        "after": "100644 blob 51c05f63c17d914411b6b36167c7e208783ebcb2"
+        "before": "100644 blob 4a6450dde7fdcbc359614a8237fe6a6cb1c4aa1c",
+        "after": "100644 blob e697deff95dd2525a4bdf58105d8713f34998659"
       },
       {
         "path": "test/host-brand-surface.test.mjs",
-        "before": "100644 blob bd5da2153fc37b02529af4a0a3b38bf164a454a7",
-        "after": "100644 blob 22b27418434c94981f8e5d3cce6adc841ea19710"
-      },
-      {
-        "path": "test/oneshell-field3-test.py",
-        "before": "100644 blob 6e676f7959e626dec2d1e5abae71360954388d7c",
-        "after": "100644 blob c3de6fe16e396096aebe18da1ec2e1361f5679ae"
+        "before": "100644 blob 22b27418434c94981f8e5d3cce6adc841ea19710",
+        "after": "100644 blob 45980c1da1e435ad822f675680966b5561d2088b"
       }
     ],
     "before_next": "ENGINEERING",
     "after_next": "ENGINEERING",
     "decision": "REPLAN",
-    "intent": "Make per-frame source-bound graphic preparation and prelaunch diary scope qualification operational while preserving original cognitive state, source identity and all oracles.",
-    "before_assessment": "PR169 merged. User's ordinary field journey reported logo/avatar absent despite verified handoff and 36/36 local facts; private diary was blocked OPERATOR_PERMISSION_REQUIRED after carrier launch. Earlier diagnostic visibility and quality acceptance cannot establish adoption or grants.",
-    "after_assessment": "R4.5b exact nine source blobs transplanted. Laboratory cumulative 69 physical mutants rejected, restored baseline; fresh isolated replay confirms seven groups, 847 Python and 189 Node diary assertions, ten unchanged original plans, H0 pre-ZIP fixture, three isolated synthetic historical carrier launches and one blocked before launch; zero new turns or reports. Authentic native prepare/census and final voting CI pending; actual client and private scope remain open. Native handoff run 50755617489 failed inherited FIELD3 mutation oracle. Exact original-head diagnostic 50756783285 reproduced KeyError CORE.receipt.request_sha256. Strict semantic plan is now independently falsifiable; downstream binding remains mandatory in the public projection. Local eight physical semantic mutations rejected, four direct missing-fact negatives rejected, seven dedicated groups passed; no original plan change. New exact native qualification pending. Native repair qualification run 50757084603 passed original FIELD3 package test, all physical lesions, brand/diary tests, roadmap and census. Both old Product Integrity runs 50755617479 and 50755684434 additionally failed the direct identity prompt oracle and physical pr1_host_prompt_claim baseline. Restored protected literal anchors from BASE while retaining explicit bridge and prelaunch calls, 7998 UTF-8 bytes. No oracle changed; native prompt and final successor validation pending. Combined qualification 50758054824 exposed remaining OS/2 literal Display ESITO anchor; original exact phrase restored, final prompt 7994 bytes, no test changes. Combined qualification 50758407299 passed native prompt/source contracts, named identity oracles, five physical prompt mutants, FIELD3 and brand/diary oracles. Intermediate handoff 50758407328 failed K2H group; exact source inspection found required K2 lane: use verified anchor removed. Restored original K2 clause and preserved 7999-byte ceiling; K2H group and exact final successor requalification required. Exact HEAD 17b5de9c74b09fcb5bce8db4173b40479b230964 voting CI: 19/21 successful, Product Integrity push 50759012910 and pull_request 50759020410 failed the inherited Progressive bootstrap source owner oracle at consent only with operator grant. Restored that explicit permission prerequisite and retained the prelaunch helper, with the full real-grant/session-choice protocol in the unchanged installation guide; prompt remains 7999 UTF-8 bytes. Independent source-rule model rejects old prompt and all 16 literal removals; candidate positive passes. Native exact candidate tests, census, and complete final-head CI remain pending.",
-    "next_action": "Execute native preparation, inventory, packet verification and census on authentic checkout; full final-head voting CI; fresh installed prompt plus actual client and independent permission/delivery witnesses. No merge.",
-    "rollback": "Revert the authorized source successor and regenerate its governance for a fresh source pin only; never restart or replay a live session.",
+    "intent": "Contract ordinary Session Chat graphics to the existing original public PNG adapter where scoped and eligible, preserving all historical transports and oracles.",
+    "before_assessment": "PR170 merged, native predecessor CI successful. Field reports: intermittent logo, absent avatar; reduced geometric specimen rejected for quality; local Markdown reference failed. Original public reference preliminarily succeeded.",
+    "after_assessment": "R4.11 bundle sha256:ae2313a36f633221cbbf232ea0395b08d004e4e3aaf6016dc724bc244d20a5ac; current isolated replay 26/26, exact postimages and inverse patch; one user-reported ADMITTED frame on merged PR170, no independent pixel readback or installed successor. Two exact document blobs, reader bindings and source successor, added positive/negative RAW oracle. No Core, carrier, assets, workflow or canonical benchmark change; native qualification pending.",
+    "next_action": "Execute exact native preparation, inventory, source and prompt oracles, census and final voting CI; separately qualify installed Project and three field journeys; no merge.",
+    "rollback": "Reverse exact reviewed successor on authorized fresh pin; regenerate governance; no live session replay or restart.",
     "external": "BLOCKED_EXTERNAL",
     "attestation": "HOST_REPORTED_NOT_INDEPENDENTLY_ATTESTED",
     "falsifiers": [
@@ -3262,6 +3363,24 @@
         "counterexample": "Exact HEAD 17b5de9c74b09fcb5bce8db4173b40479b230964 native Product Integrity runs 50759020410 and 50759012910 report missing consent only with operator grant. Candidate restores the assertion with no changes to tests or permission helper; modeled positive and 16 literal-removal negatives, native replay pending.",
         "oracle": "test/progressive-bootstrap.test.mjs:143-148; exact native source test and final voting CI",
         "status": "REFUTED"
+      },
+      {
+        "hypothesis": "Raster or vector approximation is adequate for ordinary original fidelity",
+        "counterexample": "Actual user reported both reconstructed 34px specimens sgranati e brutti; original public references subsequently reported visible.",
+        "oracle": "User field reports, R4.11 minimized evidence",
+        "status": "REFUTED"
+      },
+      {
+        "hypothesis": "Exact RAW route cannot select original PNGs without bypassing admission or scope",
+        "counterexample": "Isolated actual helper replay 26/26 checks rejects missing rights, incorrect metadata, uncertainty, global denial and cached A; current successor tests pending.",
+        "oracle": "R4.11 qualify.py and appended test/host-brand-surface.test.mjs",
+        "status": "PASS_SCOPED"
+      },
+      {
+        "hypothesis": "Single user-reported visible frame qualifies installed successor and all native journeys",
+        "counterexample": "Successor prompt not installed during the field test; no independent repeatability, pixel readback or actual successor CI.",
+        "oracle": "Native CI, installed readback and independent FIELD journeys",
+        "status": "BLOCKED_EXTERNAL"
       }
     ],
     "enterprise": {
@@ -3269,117 +3388,119 @@
       "destination": "TECHNICAL_ENTERPRISE_CANDIDATE_NOT_RELEASE",
       "selected_obligation": "E2:H2-H6",
       "next_obligation": "E2:H2-H6",
-      "alternative": "Keep existing Host planner and source-bound contours; bind per-phase obligation outside original plan and provide direct recipe; preflight real private scopes before launching existing carrier, explicit opt-out only.",
-      "risk": "Host adoption, native visibility, repeatability and actual private grants/delivery are external. No new authority. Native exact-head CI required.",
-      "survivors": "Native preparation/census and full exact successor voting CI; installed prompt readback, three independent FIELD journeys, R0/R2 and accessible A, actual diary creation/delivery grants and receipt, independent review.",
-      "stop_or_replan_reason": "Post-PR169 ordinary field counterexample and prelaunch permission gap require R4.5b Host-only change, not Core or grant bypass.",
+      "alternative": "Reuse existing scoped PINNED_PUBLIC_URL planner; no new renderer or protocol; retain verified originals and historical transport helpers.",
+      "risk": "Public image reference is client-dependent; user visibility report is scoped, not authority or universal repeatability.",
+      "survivors": "Native preparation, inherited voting CI, source lock and actual installed prompt, independent journeys, accessibility, private grants and delivery.",
+      "stop_or_replan_reason": "Observed field failures and unacceptable reconstructed image quality; one positive direct-original frame supports narrowing the transport, not roadmap advancement.",
       "impacts": {
         "BOOTSTRAP": {
           "decision": "UNKNOWN",
           "changed_paths": [
             "contracts/documentation-reader-dod.json",
-            "project/INSTALL_SESSION_CHAT.md",
             "project/ONESHELL_PRESENTATION.md",
             "project/PROMPT.md"
           ],
-          "reason": "Host-only per-frame brand obligation and authoring recipe, prelaunch diary choice and scoped permission preparation; preserved Core, carrier, assets, ABI and voting oracles.",
-          "consumer_evidence": "Exact source preimages and postimages; clean 7-group replay, 847 Python and 189 Node diary assertions, parity of 10 original plans, 3 isolated synthetic carrier launches; full native checks and actual Host permissions pending. Native FIELD3 failure reproduced and layer-isolated correction locally verified; native successor pending. Protected prompt anchors restored against BASE; full native successor validation pending. Exact predecessor CI 19/21; protected consent prerequisite restored within 7999-byte ceiling; native successor replay pending.",
+          "reason": "Host-only direct original PNG specialization; no change to cognitive state, carrier, permissions, asset bytes or ABI.",
+          "consumer_evidence": "R4.11 bundle sha256:ae2313a36f633221cbbf232ea0395b08d004e4e3aaf6016dc724bc244d20a5ac; current isolated replay 26/26, exact postimages and inverse patch; one user-reported ADMITTED frame on merged PR170, no independent pixel readback or installed successor.",
           "oracles": [
             "test/host-brand-surface.test.mjs",
             "test/oneshell-field3-test.py",
-            "test/diary-single-consent.test.mjs",
-            "test/diary-postturn-delivery.test.mjs",
+            "test/oneshell-presentation-owner.test.mjs",
+            "test/oneshell-r0-project-source.test.mjs",
+            "test/progressive-bootstrap.test.mjs",
             "test/session-handoff.test.mjs",
-            "test/progressive-bootstrap.test.mjs"
+            "test/diary-single-consent.test.mjs"
           ]
         },
         "HANDOFF": {
           "decision": "UNKNOWN",
           "changed_paths": [
             "contracts/documentation-reader-dod.json",
-            "project/INSTALL_SESSION_CHAT.md",
             "project/ONESHELL_PRESENTATION.md",
             "project/PROMPT.md"
           ],
-          "reason": "Host-only per-frame brand obligation and authoring recipe, prelaunch diary choice and scoped permission preparation; preserved Core, carrier, assets, ABI and voting oracles.",
-          "consumer_evidence": "Exact source preimages and postimages; clean 7-group replay, 847 Python and 189 Node diary assertions, parity of 10 original plans, 3 isolated synthetic carrier launches; full native checks and actual Host permissions pending. Native FIELD3 failure reproduced and layer-isolated correction locally verified; native successor pending. Protected prompt anchors restored against BASE; full native successor validation pending. Exact predecessor CI 19/21; protected consent prerequisite restored within 7999-byte ceiling; native successor replay pending.",
+          "reason": "Host-only direct original PNG specialization; no change to cognitive state, carrier, permissions, asset bytes or ABI.",
+          "consumer_evidence": "R4.11 bundle sha256:ae2313a36f633221cbbf232ea0395b08d004e4e3aaf6016dc724bc244d20a5ac; current isolated replay 26/26, exact postimages and inverse patch; one user-reported ADMITTED frame on merged PR170, no independent pixel readback or installed successor.",
           "oracles": [
             "test/host-brand-surface.test.mjs",
             "test/oneshell-field3-test.py",
-            "test/diary-single-consent.test.mjs",
-            "test/diary-postturn-delivery.test.mjs",
+            "test/oneshell-presentation-owner.test.mjs",
+            "test/oneshell-r0-project-source.test.mjs",
+            "test/progressive-bootstrap.test.mjs",
             "test/session-handoff.test.mjs",
-            "test/progressive-bootstrap.test.mjs"
+            "test/diary-single-consent.test.mjs"
           ]
         },
         "PROMPT": {
           "decision": "UPDATED",
           "changed_paths": [
-            "project/INSTALL_SESSION_CHAT.md",
             "project/ONESHELL_PRESENTATION.md",
             "project/PROMPT.md"
           ],
-          "reason": "Host-only per-frame brand obligation and authoring recipe, prelaunch diary choice and scoped permission preparation; preserved Core, carrier, assets, ABI and voting oracles.",
-          "consumer_evidence": "Exact source preimages and postimages; clean 7-group replay, 847 Python and 189 Node diary assertions, parity of 10 original plans, 3 isolated synthetic carrier launches; full native checks and actual Host permissions pending. Native FIELD3 failure reproduced and layer-isolated correction locally verified; native successor pending. Protected prompt anchors restored against BASE; full native successor validation pending. Exact predecessor CI 19/21; protected consent prerequisite restored within 7999-byte ceiling; native successor replay pending.",
+          "reason": "Host-only direct original PNG specialization; no change to cognitive state, carrier, permissions, asset bytes or ABI.",
+          "consumer_evidence": "R4.11 bundle sha256:ae2313a36f633221cbbf232ea0395b08d004e4e3aaf6016dc724bc244d20a5ac; current isolated replay 26/26, exact postimages and inverse patch; one user-reported ADMITTED frame on merged PR170, no independent pixel readback or installed successor.",
           "oracles": [
             "test/host-brand-surface.test.mjs",
             "test/oneshell-field3-test.py",
-            "test/diary-single-consent.test.mjs",
-            "test/diary-postturn-delivery.test.mjs",
+            "test/oneshell-presentation-owner.test.mjs",
+            "test/oneshell-r0-project-source.test.mjs",
+            "test/progressive-bootstrap.test.mjs",
             "test/session-handoff.test.mjs",
-            "test/progressive-bootstrap.test.mjs"
+            "test/diary-single-consent.test.mjs"
           ]
         },
         "ONESHELL": {
           "decision": "UPDATED",
           "changed_paths": [
-            "project/INSTALL_SESSION_CHAT.md",
             "project/ONESHELL_PRESENTATION.md",
             "project/PROMPT.md"
           ],
-          "reason": "Host-only per-frame brand obligation and authoring recipe, prelaunch diary choice and scoped permission preparation; preserved Core, carrier, assets, ABI and voting oracles.",
-          "consumer_evidence": "Exact source preimages and postimages; clean 7-group replay, 847 Python and 189 Node diary assertions, parity of 10 original plans, 3 isolated synthetic carrier launches; full native checks and actual Host permissions pending. Native FIELD3 failure reproduced and layer-isolated correction locally verified; native successor pending. Protected prompt anchors restored against BASE; full native successor validation pending.",
+          "reason": "Host-only direct original PNG specialization; no change to cognitive state, carrier, permissions, asset bytes or ABI.",
+          "consumer_evidence": "R4.11 bundle sha256:ae2313a36f633221cbbf232ea0395b08d004e4e3aaf6016dc724bc244d20a5ac; current isolated replay 26/26, exact postimages and inverse patch; one user-reported ADMITTED frame on merged PR170, no independent pixel readback or installed successor.",
           "oracles": [
             "test/host-brand-surface.test.mjs",
             "test/oneshell-field3-test.py",
-            "test/diary-single-consent.test.mjs",
-            "test/diary-postturn-delivery.test.mjs",
-            "test/session-handoff.test.mjs"
+            "test/oneshell-presentation-owner.test.mjs",
+            "test/oneshell-r0-project-source.test.mjs",
+            "test/progressive-bootstrap.test.mjs",
+            "test/session-handoff.test.mjs",
+            "test/diary-single-consent.test.mjs"
           ]
         },
         "INSTALL_GUIDE": {
-          "decision": "UPDATED",
+          "decision": "UNKNOWN",
           "changed_paths": [
-            "project/INSTALL_SESSION_CHAT.md",
             "project/ONESHELL_PRESENTATION.md",
             "project/PROMPT.md"
           ],
-          "reason": "Host-only per-frame brand obligation and authoring recipe, prelaunch diary choice and scoped permission preparation; preserved Core, carrier, assets, ABI and voting oracles.",
-          "consumer_evidence": "Exact source preimages and postimages; clean 7-group replay, 847 Python and 189 Node diary assertions, parity of 10 original plans, 3 isolated synthetic carrier launches; full native checks and actual Host permissions pending. Native FIELD3 failure reproduced and layer-isolated correction locally verified; native successor pending. Protected prompt anchors restored against BASE; full native successor validation pending.",
+          "reason": "Host-only direct original PNG specialization; no change to cognitive state, carrier, permissions, asset bytes or ABI.",
+          "consumer_evidence": "R4.11 bundle sha256:ae2313a36f633221cbbf232ea0395b08d004e4e3aaf6016dc724bc244d20a5ac; current isolated replay 26/26, exact postimages and inverse patch; one user-reported ADMITTED frame on merged PR170, no independent pixel readback or installed successor.",
           "oracles": [
             "test/host-brand-surface.test.mjs",
             "test/oneshell-field3-test.py",
-            "test/diary-single-consent.test.mjs",
-            "test/diary-postturn-delivery.test.mjs",
-            "test/session-handoff.test.mjs"
+            "test/oneshell-presentation-owner.test.mjs",
+            "test/oneshell-r0-project-source.test.mjs",
+            "test/progressive-bootstrap.test.mjs",
+            "test/session-handoff.test.mjs",
+            "test/diary-single-consent.test.mjs"
           ]
         },
         "DIARY": {
           "decision": "UNKNOWN",
           "changed_paths": [
-            "project/INSTALL_SESSION_CHAT.md",
             "project/ONESHELL_PRESENTATION.md",
             "project/PROMPT.md"
           ],
-          "reason": "Host-only per-frame brand obligation and authoring recipe, prelaunch diary choice and scoped permission preparation; preserved Core, carrier, assets, ABI and voting oracles.",
-          "consumer_evidence": "Exact source preimages and postimages; clean 7-group replay, 847 Python and 189 Node diary assertions, parity of 10 original plans, 3 isolated synthetic carrier launches; full native checks and actual Host permissions pending. Native FIELD3 failure reproduced and layer-isolated correction locally verified; native successor pending. Protected prompt anchors restored against BASE; full native successor validation pending. Exact predecessor CI 19/21; protected consent prerequisite restored within 7999-byte ceiling; native successor replay pending.",
+          "reason": "Host-only direct original PNG specialization; no change to cognitive state, carrier, permissions, asset bytes or ABI.",
+          "consumer_evidence": "R4.11 bundle sha256:ae2313a36f633221cbbf232ea0395b08d004e4e3aaf6016dc724bc244d20a5ac; current isolated replay 26/26, exact postimages and inverse patch; one user-reported ADMITTED frame on merged PR170, no independent pixel readback or installed successor.",
           "oracles": [
             "test/host-brand-surface.test.mjs",
             "test/oneshell-field3-test.py",
-            "test/diary-single-consent.test.mjs",
-            "test/diary-postturn-delivery.test.mjs",
+            "test/oneshell-presentation-owner.test.mjs",
+            "test/oneshell-r0-project-source.test.mjs",
+            "test/progressive-bootstrap.test.mjs",
             "test/session-handoff.test.mjs",
-            "test/progressive-bootstrap.test.mjs"
+            "test/diary-single-consent.test.mjs"
           ]
         }
       },
