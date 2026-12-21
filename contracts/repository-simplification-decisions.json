@@ -6739,6 +6739,206 @@
           }
         }
       ]
+    },
+    {
+      "schema": "ikant-source-successor/1",
+      "source_base_sha": "419d52030b84188d58075bc512ab22e78a958afd",
+      "source_base_tree": "c3b97dc4a949eeef50ec08ee720bb433ad8b85fa",
+      "authority": 0,
+      "external_release": "BLOCKED_EXTERNAL",
+      "files": [
+        {
+          "path": ".github/workflows/session-handoff.yml",
+          "before": {
+            "mode": "100644",
+            "sha": "e22d21f8d038f00e94e63972435f0f71613759c6"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "5080d32aa796639989bd36d22d283dbdb9cbd1cb"
+          }
+        },
+        {
+          "path": "README.md",
+          "before": {
+            "mode": "100644",
+            "sha": "70d1e2132ff6af295f73066ca3c37a17860d1a7a"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "b0b7ef9f204a14a2dfb2fb29b55831e645f890bc"
+          }
+        },
+        {
+          "path": "contracts/canary-last-mile-doda.json",
+          "before": null,
+          "after": {
+            "mode": "100644",
+            "sha": "2cd6d8623c8b08d7c481f37e26ab1d13f5eb15f3"
+          }
+        },
+        {
+          "path": "contracts/documentation-reader-dod.json",
+          "before": {
+            "mode": "100644",
+            "sha": "c4e9c3902e8777d380417ac5362601c32b7e4085"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "a40e58d92dcc219515d9296e4efc952f2e55d5a9"
+          }
+        },
+        {
+          "path": "docs/MCP_FIRST_DEVELOPER.md",
+          "before": {
+            "mode": "100644",
+            "sha": "441c9994c0c80351f83fb099771450e7d6bb9226"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "0ab57034637c9d20cdf2ae3b095d6d9f0472bafc"
+          }
+        },
+        {
+          "path": "project/INSTALL_SESSION_CHAT.md",
+          "before": {
+            "mode": "100644",
+            "sha": "552e7a25c024425e1ef96d7cb0d82fbc99a62c5d"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "4a3893dc667b3964a96597517221e8b6254fa507"
+          }
+        },
+        {
+          "path": "project/ONESHELL_PRESENTATION.md",
+          "before": {
+            "mode": "100644",
+            "sha": "2b2560cdd4a1657981d6089ca8410df1b9261be4"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "0531e669227444cb8d14568a6e3ae30a33e1c47b"
+          }
+        },
+        {
+          "path": "scripts/host-continuity.py",
+          "before": {
+            "mode": "100644",
+            "sha": "6c9c6de5c8e97b0307714101ff08a53695ce0c0e"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "58f4fdc146701e2df7d6dd9e4afd95a8602f2513"
+          }
+        },
+        {
+          "path": "scripts/oneshell-field-projection.py",
+          "before": {
+            "mode": "100644",
+            "sha": "b43a34185846113a63b554c3844fe78db6ab10e2"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "fdbeb4e2b667bd5a0d33e578c2682bd74557165b"
+          }
+        },
+        {
+          "path": "scripts/session-host-carrier.py",
+          "before": {
+            "mode": "100644",
+            "sha": "f6266af0dad22a960d596d851df98c3d2e905ede"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "189894e6966c95b2add9fe533777456731e0f10b"
+          }
+        },
+        {
+          "path": "src/core.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "22f4fbd74056b957922dcc754f1170fa9b1604b8"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "ee61ec08368b020fb7ce8f9f5ba443914bd78b10"
+          }
+        },
+        {
+          "path": "src/decision-control-admission.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "514fb861c13713b388984324d0a7c0a13c9b3246"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "473b623b65f8d4eb74fc21e1cd84a425c29e466c"
+          }
+        },
+        {
+          "path": "src/focus-trust-policy.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "22b57c5ab0c75c55abde6057ea5964d058b1cbe5"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "bb1d3a62a6be2f0c03839645cfe9340c5d542e18"
+          }
+        },
+        {
+          "path": "src/session-chat.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "0ee7b244f4db409bb8f01d969fd0d01bf1340da9"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "ebac4038c59d7b16bb3c282d6827085ab03c9ff1"
+          }
+        },
+        {
+          "path": "test/canary-carrier-launch-test.py",
+          "before": null,
+          "after": {
+            "mode": "100644",
+            "sha": "3f2a093421f2c2bc83a90a9b257e59363c6f0737"
+          }
+        },
+        {
+          "path": "test/canary-focus-binding-test.py",
+          "before": null,
+          "after": {
+            "mode": "100644",
+            "sha": "924c76fbaa630ec0a912d1b5f94df9f6a4810215"
+          }
+        },
+        {
+          "path": "test/canary-launch-preflight-test.py",
+          "before": null,
+          "after": {
+            "mode": "100644",
+            "sha": "c0008e2a4612a2386e08d0385201984f02158260"
+          }
+        },
+        {
+          "path": "test/canary-semantic-reticulum.py",
+          "before": null,
+          "after": {
+            "mode": "100644",
+            "sha": "535a545acd6ab34fb5d11b0cb4823d3bb29dfa7a"
+          }
+        },
+        {
+          "path": "test/canary-state-preparation-test.py",
+          "before": null,
+          "after": {
+            "mode": "100644",
+            "sha": "73a9fe14df27cfc7c98e7c8feb81b875ad95429f"
+          }
+        }
+      ]
     }
   ]
 }
