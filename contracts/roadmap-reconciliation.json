@@ -3108,12 +3108,12 @@
       {
         "path": "contracts/documentation-reader-dod.json",
         "before": "100644 blob 5f7c1c3813e8da871847c532b0c7c28144f97271",
-        "after": "100644 blob 909a9eb118565fd642a39be112927f4239ccd7bd"
+        "after": "100644 blob 6739e683a8cdc5b035c9521563685a4f7a8e7627"
       },
       {
         "path": "contracts/repository-simplification-decisions.json",
         "before": "100644 blob e9bbf64e100e678102d92548f25e3fd96a3bcdc4",
-        "after": "100644 blob e6ebd51182b12da4da8f9b06f4c4f70d68d2efd0"
+        "after": "100644 blob d674a6251dd686f7b1c70cc8970255079c61ecfa"
       },
       {
         "path": "project/INSTALL_SESSION_CHAT.md",
@@ -3128,7 +3128,7 @@
       {
         "path": "project/PROMPT.md",
         "before": "100644 blob ea3cbde6a158330ec697df936e868b178d44f708",
-        "after": "100644 blob 385c7b848d25bf5516bef4b93b331c82f5d868ff"
+        "after": "100644 blob 39e4b2b64b4e866973480e9ea3413eb3a148f096"
       },
       {
         "path": "scripts/host-brand-plan.py",
@@ -3161,7 +3161,7 @@
     "decision": "REPLAN",
     "intent": "Make per-frame source-bound graphic preparation and prelaunch diary scope qualification operational while preserving original cognitive state, source identity and all oracles.",
     "before_assessment": "PR169 merged. User's ordinary field journey reported logo/avatar absent despite verified handoff and 36/36 local facts; private diary was blocked OPERATOR_PERMISSION_REQUIRED after carrier launch. Earlier diagnostic visibility and quality acceptance cannot establish adoption or grants.",
-    "after_assessment": "R4.5b exact nine source blobs transplanted. Laboratory cumulative 69 physical mutants rejected, restored baseline; fresh isolated replay confirms seven groups, 847 Python and 189 Node diary assertions, ten unchanged original plans, H0 pre-ZIP fixture, three isolated synthetic historical carrier launches and one blocked before launch; zero new turns or reports. Authentic native prepare/census and final voting CI pending; actual client and private scope remain open. Native handoff run 50755617489 failed inherited FIELD3 mutation oracle. Exact original-head diagnostic 50756783285 reproduced KeyError CORE.receipt.request_sha256. Strict semantic plan is now independently falsifiable; downstream binding remains mandatory in the public projection. Local eight physical semantic mutations rejected, four direct missing-fact negatives rejected, seven dedicated groups passed; no original plan change. New exact native qualification pending. Native repair qualification run 50757084603 passed original FIELD3 package test, all physical lesions, brand/diary tests, roadmap and census. Both old Product Integrity runs 50755617479 and 50755684434 additionally failed the direct identity prompt oracle and physical pr1_host_prompt_claim baseline. Restored protected literal anchors from BASE while retaining explicit bridge and prelaunch calls, 7998 UTF-8 bytes. No oracle changed; native prompt and final successor validation pending. Combined qualification 50758054824 exposed remaining OS/2 literal Display ESITO anchor; original exact phrase restored, final prompt 7994 bytes, no test changes.",
+    "after_assessment": "R4.5b exact nine source blobs transplanted. Laboratory cumulative 69 physical mutants rejected, restored baseline; fresh isolated replay confirms seven groups, 847 Python and 189 Node diary assertions, ten unchanged original plans, H0 pre-ZIP fixture, three isolated synthetic historical carrier launches and one blocked before launch; zero new turns or reports. Authentic native prepare/census and final voting CI pending; actual client and private scope remain open. Native handoff run 50755617489 failed inherited FIELD3 mutation oracle. Exact original-head diagnostic 50756783285 reproduced KeyError CORE.receipt.request_sha256. Strict semantic plan is now independently falsifiable; downstream binding remains mandatory in the public projection. Local eight physical semantic mutations rejected, four direct missing-fact negatives rejected, seven dedicated groups passed; no original plan change. New exact native qualification pending. Native repair qualification run 50757084603 passed original FIELD3 package test, all physical lesions, brand/diary tests, roadmap and census. Both old Product Integrity runs 50755617479 and 50755684434 additionally failed the direct identity prompt oracle and physical pr1_host_prompt_claim baseline. Restored protected literal anchors from BASE while retaining explicit bridge and prelaunch calls, 7998 UTF-8 bytes. No oracle changed; native prompt and final successor validation pending. Combined qualification 50758054824 exposed remaining OS/2 literal Display ESITO anchor; original exact phrase restored, final prompt 7994 bytes, no test changes. Combined qualification 50758407299 passed native prompt/source contracts, named identity oracles, five physical prompt mutants, FIELD3 and brand/diary oracles. Intermediate handoff 50758407328 failed K2H group; exact source inspection found required K2 lane: use verified anchor removed. Restored original K2 clause and preserved 7999-byte ceiling; K2H group and exact final successor requalification required.",
     "next_action": "Execute native preparation, inventory, packet verification and census on authentic checkout; full final-head voting CI; fresh installed prompt plus actual client and independent permission/delivery witnesses. No merge.",
     "rollback": "Revert the authorized source successor and regenerate its governance for a fresh source pin only; never restart or replay a live session.",
     "external": "BLOCKED_EXTERNAL",
