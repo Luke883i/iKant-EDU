@@ -6324,7 +6324,7 @@
           },
           "after": {
             "mode": "100644",
-            "sha": "8a50bea10b59f90abc134358817780d2a711b638"
+            "sha": "c423afb5dd77e9a6537e0151903e9a1fb4e5b84d"
           }
         },
         {
@@ -6369,6 +6369,28 @@
           "after": {
             "mode": "100644",
             "sha": "621a3a43d627cd4eb782c9693190d47917c07429"
+          }
+        },
+        {
+          "path": "scripts/adaptive-local-adoption.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "59d1b89e60fd8ef0f0f4bc3e096e35d834db2587"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "588057a00d0b1814ab36027afc3781a799176d45"
+          }
+        },
+        {
+          "path": "scripts/adaptive-recurrent-learning.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "03d2831533f0010280f180ee40e82916ac1d870d"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "50e42c3761a88e392ae7305778f64d30bb064c47"
           }
         },
         {
@@ -6471,6 +6493,17 @@
           }
         },
         {
+          "path": "test/adaptive-recurrent-learning.test.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "ca9b50629dae480f071a613195780b98026d6720"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "1b02b3129ccebd79dc84cf9ace98a800e82aa2e8"
+          }
+        },
+        {
           "path": "test/decision-control-contract.test.mjs",
           "before": {
             "mode": "100644",
@@ -6514,6 +6547,17 @@
           "after": {
             "mode": "100644",
             "sha": "728641fae01d68849c8a8c2f8c99fb81845d74b8"
+          }
+        },
+        {
+          "path": "test/repository-simplification-contract.test.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "3964836eeb6540c92d52ac3b43d4cfedd758778e"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "01557c9063064ba60e387e1f61908ac7c1ca4742"
           }
         }
       ]

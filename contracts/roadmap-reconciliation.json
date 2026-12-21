@@ -8,7 +8,7 @@
   "authority": "PROPOSAL_ONLY_NO_APPROVAL",
   "relay": "REQUIRED_NOT_ATTESTED",
   "selected": "E2:H2-H6",
-  "next_action": "Execute inherited voting CI on the corrected authentic PR172 HEAD; preserve all runtime, trust and external gates.",
+  "next_action": "Execute inherited voting CI on the corrected authentic PR172 HEAD; preserve source lineage, checkpoint veto, runtime, trust and external gates.",
   "session": null,
   "report": {
     "base_gaps": [
@@ -195,7 +195,7 @@
       {
         "path": "contracts/documentation-reader-dod.json",
         "before": "100644 blob 796d24f2a1fd92a0101da24b48b219fbe8d173ff",
-        "after": "100644 blob 8a50bea10b59f90abc134358817780d2a711b638"
+        "after": "100644 blob c423afb5dd77e9a6537e0151903e9a1fb4e5b84d"
       },
       {
         "path": "contracts/knowledge-triangle.json",
@@ -205,7 +205,7 @@
       {
         "path": "contracts/repository-simplification-decisions.json",
         "before": "100644 blob 0c8d9688fadb5053dc1239c4181c175b3e097b69",
-        "after": "100644 blob d4395e546affb1c20e1a1a2449cbdf24e8724d89"
+        "after": "100644 blob aae6e6205a143df7eaf5315a43f6e190660be071"
       },
       {
         "path": "docs/MCP_FIRST_DEVELOPER.md",
@@ -221,6 +221,16 @@
         "path": "project/PROMPT.md",
         "before": "100644 blob e697deff95dd2525a4bdf58105d8713f34998659",
         "after": "100644 blob 621a3a43d627cd4eb782c9693190d47917c07429"
+      },
+      {
+        "path": "scripts/adaptive-local-adoption.mjs",
+        "before": "100644 blob 59d1b89e60fd8ef0f0f4bc3e096e35d834db2587",
+        "after": "100644 blob 588057a00d0b1814ab36027afc3781a799176d45"
+      },
+      {
+        "path": "scripts/adaptive-recurrent-learning.mjs",
+        "before": "100644 blob 03d2831533f0010280f180ee40e82916ac1d870d",
+        "after": "100644 blob 50e42c3761a88e392ae7305778f64d30bb064c47"
       },
       {
         "path": "scripts/decision-control-contract-check.mjs",
@@ -268,6 +278,11 @@
         "after": "100644 blob cc9200aca0d52d5d2da7313ea60705352ded7972"
       },
       {
+        "path": "test/adaptive-recurrent-learning.test.mjs",
+        "before": "100644 blob ca9b50629dae480f071a613195780b98026d6720",
+        "after": "100644 blob 1b02b3129ccebd79dc84cf9ace98a800e82aa2e8"
+      },
+      {
         "path": "test/decision-control-contract.test.mjs",
         "before": "100644 blob 6cb738f3fdfc549089c97884aa09fee766721a60",
         "after": "100644 blob 3bc2c0ec794761aca04ec17e87be8d9ea7167032"
@@ -291,6 +306,11 @@
         "path": "test/rci-canary-rotation.test.mjs",
         "before": null,
         "after": "100644 blob 728641fae01d68849c8a8c2f8c99fb81845d74b8"
+      },
+      {
+        "path": "test/repository-simplification-contract.test.mjs",
+        "before": "100644 blob 3964836eeb6540c92d52ac3b43d4cfedd758778e",
+        "after": "100644 blob 01557c9063064ba60e387e1f61908ac7c1ca4742"
       }
     ],
     "before_next": "ENGINEERING",
@@ -298,8 +318,8 @@
     "decision": "KEEP",
     "intent": "Qualify rotating CANARY delivery across supported local ingresses without weakening authorization or advancing canonical acceptance.",
     "before_assessment": "Static operator context cannot rotate across live state; prior candidate had local source parity but not durable revocation monotonicity.",
-    "after_assessment": "Exact CANARY runtime preserved; authentic PR172 CI exposed a stale zero-argument admission reader and pre-CANARY anatomy inventory. Scoped local corrections pass binding, anatomy and mutation controls. Original full-history native suite must requalify the new HEAD.",
-    "next_action": "Execute inherited voting CI on the corrected authentic PR172 HEAD; preserve all runtime, trust and external gates.",
+    "after_assessment": "Exact CANARY runtime preserved. Authentic CI exposed a stale SCC historical-versus-active StateVault assertion and stale adaptive worker source pins. Scoped native adoption and actual PR171 checkpoint migration pass; full-history native oracles and full CI must requalify the new HEAD.",
+    "next_action": "Execute inherited voting CI on the corrected authentic PR172 HEAD; preserve source lineage, checkpoint veto, runtime, trust and external gates.",
     "rollback": "Disable CANARY via operator SHADOW or OFF; preserve nonce and watermark ledger, never downgrade rotation epoch to static; reverse source slice on reviewed successor branch.",
     "falsifiers": [
       {
@@ -343,6 +363,24 @@
         "counterexample": "Wrong root bytes, missing group, duplicate module or forged distribution size survives the original anatomy assertions.",
         "oracle": "test/repository-simplification-contract.test.mjs (exact anatomy function extracted locally; full historical module pending CI)",
         "status": "PASS_SCOPED"
+      },
+      {
+        "hypothesis": "Exact adaptive worker source pin successors preserve prior denial and native adoption.",
+        "counterexample": "Stale source pin, physical drift or old grant bypasses the worker gate.",
+        "oracle": "test/adaptive-local-adoption.test.mjs (8 native tests)",
+        "status": "PASS_SCOPED"
+      },
+      {
+        "hypothesis": "CANARY source epoch migrates prior actual checkpoint without migrating authority.",
+        "counterexample": "Forged digest, prior grant, unsafe veto removal or repeated method epoch is admitted.",
+        "oracle": "test/adaptive-recurrent-learning.test.mjs (actual PR171 checkpoint migration)",
+        "status": "PASS_SCOPED"
+      },
+      {
+        "hypothesis": "SCC historical StateVault coordinate and active successor remain independently pinned.",
+        "counterexample": "Forged historical declaration, successor or physical source drift survives the historical module.",
+        "oracle": "test/repository-simplification-contract.test.mjs (full historical module needs authentic history)",
+        "status": "NOT_RUN"
       }
     ],
     "external": "BLOCKED_EXTERNAL",
