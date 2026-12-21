@@ -567,19 +567,19 @@
       "project/PROMPT.md": "a8a34ea4e79f1b84a55885abaa990bee37d8b350",
       "scripts/adaptive-local-adoption.mjs": "588057a00d0b1814ab36027afc3781a799176d45",
       "scripts/adaptive-recurrent-learning.mjs": "50e42c3761a88e392ae7305778f64d30bb064c47",
-      "src/core.mjs": "22f4fbd74056b957922dcc754f1170fa9b1604b8",
+      "src/core.mjs": "ee61ec08368b020fb7ce8f9f5ba443914bd78b10",
       "test/adaptive-local-adoption.test.mjs": "3586468b4cf2b148bc2d62e9774349f3aff2ff78",
       "test/adaptive-recurrent-learning.test.mjs": "1b02b3129ccebd79dc84cf9ace98a800e82aa2e8",
       "test/cognitive-foundations.test.mjs": "076a0322d490fa8459542e4f20c0348c06ca3d94",
-      "src/session-chat.mjs": "0ee7b244f4db409bb8f01d969fd0d01bf1340da9",
+      "src/session-chat.mjs": "ebac4038c59d7b16bb3c282d6827085ab03c9ff1",
       "src/store.mjs": "cc9200aca0d52d5d2da7313ea60705352ded7972",
       "test/e2e.test.mjs": "235c5543b9eb4b1f61680829f0ff3a7b507e5c47",
       "test/pr3-session-chat.test.mjs": "945a83a39531c519eef1785382b5685c21f2c3d3",
       "test/session-transaction-recovery.test.mjs": "66f543568b532a520b94f0b3ec34be52a67d253c",
       "test/session-host-ingress.test.mjs": "9b26f959c22a039ebfa8f0acdfc3fbca2e26d084",
       "docs/ROADMAP.md": "8154541b35fb6994081198363e169f7019379289",
-      "project/ONESHELL_PRESENTATION.md": "2b2560cdd4a1657981d6089ca8410df1b9261be4",
-      "project/INSTALL_SESSION_CHAT.md": "552e7a25c024425e1ef96d7cb0d82fbc99a62c5d"
+      "project/ONESHELL_PRESENTATION.md": "0531e669227444cb8d14568a6e3ae30a33e1c47b",
+      "project/INSTALL_SESSION_CHAT.md": "4a3893dc667b3964a96597517221e8b6254fa507"
     },
     "source_snapshot": {
       "head": "4874dd61597d1ca70e28f6b622dbb7b1f1f2c355",

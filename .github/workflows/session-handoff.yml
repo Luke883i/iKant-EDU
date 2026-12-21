@@ -117,6 +117,16 @@ jobs:
         env:
           RECEIVED_DIGEST: ${{ steps.received.outputs.digest }}
         run: python3 -I -B test/oneshell-v31-adoption-test.py --archive "$RUNNER_TEMP/received.zip" --head "$GITHUB_SHA" --digest "$RECEIVED_DIGEST" --out "$RUNNER_TEMP/oneshell31-results.json"
+      - name: CANARY Last Mile finite policy model and received-package regressions
+        env:
+          RECEIVED_DIGEST: ${{ steps.received.outputs.digest }}
+        run: |
+          python3 -I -B test/canary-semantic-reticulum.py --out "$RUNNER_TEMP/canary-model.json"
+          python3 -I -B test/canary-carrier-launch-test.py --archive "$RUNNER_TEMP/received.zip" --head "$GITHUB_SHA" --digest "$RECEIVED_DIGEST" --out "$RUNNER_TEMP/canary-n1.json"
+          python3 -I -B test/canary-launch-preflight-test.py --archive "$RUNNER_TEMP/received.zip" --head "$GITHUB_SHA" --digest "$RECEIVED_DIGEST" --out "$RUNNER_TEMP/canary-n2.json"
+          python3 -I -B test/canary-focus-binding-test.py --archive "$RUNNER_TEMP/received.zip" --head "$GITHUB_SHA" --digest "$RECEIVED_DIGEST" --out "$RUNNER_TEMP/canary-n3.json"
+          python3 -I -B test/canary-state-preparation-test.py --archive "$RUNNER_TEMP/received.zip" --head "$GITHUB_SHA" --digest "$RECEIVED_DIGEST" --out "$RUNNER_TEMP/canary-n4.json"
+          node -e "for(const [i,n] of [13,13,28,21].entries()){const r=require(process.argv[i+1]);if(r.authority!==0||Object.keys(r.mutants).length!==n||Object.values(r.mutants).some(x=>x.result!=='KILLED')||r.restored!=='PASS'||r.neutral!=='SURVIVED')process.exit(1)}" "$RUNNER_TEMP/canary-n1.json" "$RUNNER_TEMP/canary-n2.json" "$RUNNER_TEMP/canary-n3.json" "$RUNNER_TEMP/canary-n4.json"
   upload-failure-witness:
     needs: build
     if: ${{ always() && needs.build.outputs.first_upload_issue != '' }}
