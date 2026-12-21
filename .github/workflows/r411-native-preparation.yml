@@ -1,0 +1,83 @@
+name: R411 temporary native preparation
+on:
+  push:
+    branches: [prepr/oneshell-r411-raw-field-qualified]
+    paths: [.github/workflows/r411-native-preparation.yml]
+permissions:
+  contents: read
+jobs:
+  qualify:
+    name: Exact source native qualification
+    runs-on: ubuntu-latest
+    outputs:
+      receipt: ${{ steps.native.outputs.receipt }}
+      diagnosis: ${{ steps.diag.outputs.summary }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 0707b773cc6c79fa20206abb608ba1b265549175
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: '.node-version'
+      - name: Native preparation and census readback
+        id: native
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "0707b773cc6c79fa20206abb608ba1b265549175"
+          test "$(git rev-parse HEAD^{tree})" = "bfd74b2f740d00932d19005c948ab159c63d98d9"
+          node scripts/roadmap-alignment.mjs --snapshot > "$RUNNER_TEMP/r411-snapshot.json"
+          node scripts/roadmap-alignment.mjs --inventory > "$RUNNER_TEMP/r411-inventory.json"
+          node --input-type=commonjs -e 'const fs=require("fs"),p=require("./contracts/roadmap-reconciliation.json");fs.writeFileSync(process.argv[1],JSON.stringify(p.session))' "$RUNNER_TEMP/r411-session.json"
+          node scripts/roadmap-alignment.mjs --prepare 25a812c5858125a122d41ea30d29715231f48f69 "$RUNNER_TEMP/r411-session.json" > "$RUNNER_TEMP/r411-prepared.json" 2> "$RUNNER_TEMP/r411-trace.txt"
+          node --input-type=commonjs -e 'const fs=require("fs"),a=require("assert/strict"),p=require("./contracts/roadmap-reconciliation.json"),q=JSON.parse(fs.readFileSync(process.argv[1],"utf8")),line=fs.readFileSync(process.argv[2],"utf8").split("\n").find(x=>x.startsWith("Convergence identity (commit non-generated changes first): ")),t=JSON.parse(line.slice(line.indexOf("{")));for(const k of ["schema","base_head","benchmark_blob","candidate_blob","source_status","session","report","f05_development_stop"])a.deepEqual(p[k],q[k],k);for(const k of ["base_head","previous_packet","changes","before_next"])a.deepEqual(p.convergence_trace[k],t[k],k);a.deepEqual(p.dispositions.map(x=>x.id).sort(),q.dispositions.map(x=>x.id).sort())' "$RUNNER_TEMP/r411-prepared.json" "$RUNNER_TEMP/r411-trace.txt"
+          node scripts/roadmap-alignment.mjs --verify --base=25a812c5858125a122d41ea30d29715231f48f69 > "$RUNNER_TEMP/r411-verified.json"
+          node scripts/canonical-roadmap-check.mjs --check
+          node scripts/architecture-census.mjs --write
+          node scripts/architecture-census.mjs --check
+          node --input-type=commonjs -e 'const r=require("./contracts/architecture-census-receipt.json");console.log("receipt="+[r.files,r.phase_names,r.edges,r.named_symbols,r.dynamic_unknowns,r.census_sha256,r.strategy_sha256].join("/"))' >> "$GITHUB_OUTPUT"
+      - name: Original and appended brand and FIELD3 oracles
+        shell: bash
+        run: |
+          set -o pipefail
+          node --test test/host-brand-surface.test.mjs 2>&1 | tee "$RUNNER_TEMP/r411-brand.log"
+          python3 -B test/oneshell-field3-test.py 2>&1 | tee "$RUNNER_TEMP/r411-field.log"
+      - name: Original prompt and presentation source oracles
+        shell: bash
+        run: |
+          set -o pipefail
+          node --test --test-concurrency=2 test/pr3-contract.test.mjs test/v5-prompt-mutant-sensitivity.test.mjs test/oneshell-r0-project-source.test.mjs test/handoff-link-live-contract.test.mjs test/oneshell-presentation-owner.test.mjs test/k4-dual-surface.test.mjs 2>&1 | tee "$RUNNER_TEMP/r411-prompt.log"
+          node --test --test-name-pattern='Progressive bootstrap source owner:' test/progressive-bootstrap.test.mjs 2>&1 | tee "$RUNNER_TEMP/r411-progressive.log"
+      - name: Original named identity, physical prompt controls and K2 handoff
+        shell: bash
+        run: |
+          set -euo pipefail
+          node --test --test-name-pattern='PROJECT projection:|HARDEN PROJECT algorithm:|ONESHELL Project contract:' test/e2e.test.mjs 2>&1 | tee "$RUNNER_TEMP/r411-identity.log"
+          MUTANT_START=167 MUTANT_END=169 node test/falsify.mjs
+          MUTANT_START=176 MUTANT_END=177 node test/falsify.mjs
+          MUTANT_START=187 MUTANT_END=189 node test/falsify.mjs
+          node --test test/k2-handoff-contract.test.mjs test/k2-session-handoff.test.mjs test/k2-handoff-upload.test.mjs 2>&1 | tee "$RUNNER_TEMP/r411-k2.log"
+          node --test --test-name-pattern='K2H ZIP|K2H SETUP' test/session-handoff.test.mjs 2>&1 | tee -a "$RUNNER_TEMP/r411-k2.log"
+      - name: Bounded failure diagnosis
+        if: always()
+        id: diag
+        shell: bash
+        run: |
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import pathlib,os
+          lines=[]
+          for name in ('r411-trace.txt','r411-brand.log','r411-field.log','r411-prompt.log','r411-progressive.log','r411-identity.log','r411-k2.log'):
+              p=pathlib.Path(os.environ['RUNNER_TEMP'])/name
+              if p.exists():
+                  lines += [s.strip() for s in p.read_text().splitlines() if s.startswith('not ok ') or 'error:' in s or 'ROADMAP_ALIGNMENT_REFUTED' in s or 'AssertionError' in s]
+          print('summary='+ ('; '.join(lines)[:230] if lines else 'no named failure'))
+          PY
+  witness:
+    if: always()
+    needs: qualify
+    name: "R411 native receipt ${{ needs.qualify.outputs.receipt }} ${{ needs.qualify.outputs.diagnosis }}"
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "Read-only exact checkout qualification."
