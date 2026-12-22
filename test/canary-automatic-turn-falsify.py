@@ -8,7 +8,7 @@ M=[
  ('skip_automatic_route','carrier',"elif self.focus_launch_mode=='CANARY':self.preparation_owner.automatic_focus_turn(self,text,request_id,expected_pin,canonical)","elif self.focus_launch_mode=='CANARY':pass"),
  ('clear_pending_before_dispatch','carrier',"            self.focus_pending=None\n            self.pending =", "            self.pending ="),
  ('stale_A_during_uncertainty','carrier',"if self.focus_pending:\n                    frame=module.empty_frame('NO_NEW_A','Pubblicazione CANARY da riconciliare.',snapshot=snapshot,**kw)","if False:\n                    frame=module.empty_frame('NO_NEW_A','Pubblicazione CANARY da riconciliare.',snapshot=snapshot,**kw)"),
- ('skip_diary_publication_gate','carrier',"self.boot and not self.focus_pending and self.focus_query is None and not self.pending and not self.diary_command", "self.boot and self.focus_query is None and not self.pending and not self.diary_command"),
+ ('skip_diary_publication_gate','carrier',"self.boot and not self.focus_pending and self.focus_query is None and not self.pending", "self.boot and self.focus_query is None and not self.pending"),
  ('skip_original_text','carrier',"self.pending = {'event': 'turn', 'text': text, 'requestId': request_id,", "self.pending = {'event': 'turn', 'text': text.strip(), 'requestId': request_id,"),
  ('ignore_post_binding_continuity','continuity',"if assess(q['expectedPin'],observed)!='SAME_PROCESS_LOCAL_OBSERVATION':raise ValueError('FOCUS_BINDING_CONTINUITY')","if False:raise ValueError('FOCUS_BINDING_CONTINUITY')"),
  ('skip_prewrite','continuity',"    c._save() # durable before any external publication attempt", "    pass # omit prewrite"),

@@ -7661,6 +7661,17 @@
           }
         },
         {
+          "path": "test/canary-automatic-turn-falsify.py",
+          "before": {
+            "mode": "100644",
+            "sha": "c09468a0be899ba0e036e0abb6be4205d7e7fcc7"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "d1360858af0b37caaf92b7366aa84d930597ec62"
+          }
+        },
+        {
           "path": "test/canary-carrier-launch-test.py",
           "before": {
             "mode": "100644",
