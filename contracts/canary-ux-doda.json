@@ -1,0 +1,325 @@
+{
+  "schema": "ikant-canary-ux-successor-doda/2",
+  "base_head": "2ce2ad2d9ef0cf18031601835204692fa4ebe7ba",
+  "base_tree": "63a0a412b30b0fdd0477a8bacbd9058b2651d42f",
+  "inherits_contract_blob": "2cd6d8623c8b08d7c481f37e26ab1d13f5eb15f3",
+  "authority": 0,
+  "logic": "AND_NON_COMPENSATORY",
+  "scope": "DEVELOPMENT_CANDIDATE_NOT_RELEASE",
+  "canonical_route": "ENGINEERING/E2:H2-H6",
+  "global_gate": "K1.REVIEW",
+  "doda": "Dopo autenticazione dello ZIP ufficiale, un utente ordinario sceglie separatamente diario e Avvia in CANARY e conversa nella stessa nuova istanza, senza gestire variabili d'ambiente, ticket, chiavi o ledger. Il canale operatore preconfigurato ottiene le autorizzazioni realmente necessarie; il Core conserva baseline su turni non eleggibili o non ammessi, verifica grant e prova selezione effettiva. Se l'avvio e' bloccato, spiega il motivo e consente SHADOW soltanto su scelta esplicita. Mai un consenso dedotto, cambio a caldo o replay.",
+  "doda_status": "OPEN_BLOCKED_EXTERNAL",
+  "nodes": [
+    {
+      "id": "U1",
+      "owner": "Host bootstrap + existing presentation owner",
+      "needs": [],
+      "dod": "Due scelte umane indipendenti, prima domanda esatta, scelta operativa non EDU turn; nessun input tecnico. Mantieni pin e pending su blocco.",
+      "metrics": {
+        "normal_setup_choices": 2,
+        "technical_fields": 0,
+        "browser_checks_min": 24,
+        "pending_text_mutations": 0,
+        "implicit_launches": 0
+      },
+      "checklist": [
+        "Separate diary and mode",
+        "Explicit mode choice only in bootstrap",
+        "Source and unresolved gates first",
+        "Explicit fallback",
+        "No native click assertion from mock"
+      ],
+      "falsifiers": [
+        "skip diary",
+        "implicit CANARY",
+        "hot switch",
+        "pending overwrite"
+      ],
+      "evidence": [
+        "browser-replay-results.json",
+        "host-test-results.json",
+        "n5-replay-results.json"
+      ],
+      "status": "PASS_SCOPED_MODEL_BROWSER_PROMPT_NATIVE_INSTALL_OPEN"
+    },
+    {
+      "id": "U2",
+      "owner": "Stage0 + carrier + Focus Trust Policy + provisioned operator",
+      "needs": [
+        "U1"
+      ],
+      "dod": "Usa solo launch profile operatore autorizzato; stesso HEAD e digest; preflight read-only e scelta esplicita; un nuovo child solo se tutti i gate di avvio sono pronti. Missing/invalid CANARY non avvia il child e non degrada silenziosamente.",
+      "metrics": {
+        "handoff_entries": 34,
+        "max_helper_bytes": 65536,
+        "max_prompt_bytes": 8000,
+        "launch_on_missing_gate": 0,
+        "live_restarts": 0
+      },
+      "checklist": [
+        "33 source input blobs",
+        "Independent archive authentication for production",
+        "Same-session diary disposition",
+        "Operator profile observed",
+        "Preflight fields and ledger state exact",
+        "Fresh launch only"
+      ],
+      "falsifiers": [
+        "unverified source",
+        "stale/replayed preflight",
+        "missing operator",
+        "invalid ledger",
+        "existing session"
+      ],
+      "evidence": [
+        "base-verification.json",
+        "fixture.json",
+        "replay-canary-launch-preflight-test.json",
+        "host-test-results.json"
+      ],
+      "status": "PASS_SCOPED_NEGATIVE_AND_BASELINE_REAL_CANARY_LAUNCH_NOT_RUN"
+    },
+    {
+      "id": "U3a",
+      "owner": "Core shared focus selector + Session Chat + authenticated FIELD carrier",
+      "needs": [
+        "U2"
+      ],
+      "dod": "Read-only binding della domanda originale e della normalizzazione usata dal Core, claim singola, state SHA/seq, source e request ID; nessun provider, commit, A, nonce o grant. Indirizzo calcolato dall'owner originale; nessun secondo selettore Host.",
+      "metrics": {
+        "new_cognitive_commits_per_preview": 0,
+        "new_turns_per_preview": 0,
+        "mismatched_bindings_accepted": 0,
+        "state_digest_drift_accepted": 0,
+        "duplicate_decision_engines": 0
+      },
+      "checklist": [
+        "Core selector shared",
+        "Owner validates scope and text",
+        "Same process and six pin fields",
+        "Prior state match",
+        "Exact normalized and raw hash",
+        "No data from pasted JSON",
+        "No A or diary",
+        "Late read blocks effects until matched"
+      ],
+      "falsifiers": [
+        "raw vs normalized digest",
+        "wrong claim",
+        "wrong request/head/seq",
+        "state write",
+        "read timeout"
+      ],
+      "evidence": [
+        "node-test-results.json",
+        "host-test-results.json",
+        "core-mutations.json",
+        "fault-test-results.json"
+      ],
+      "status": "PASS_SCOPED_LOCAL_NO_GRANT"
+    },
+    {
+      "id": "U3b",
+      "owner": "Private Host adapter + separately authorized operator/issuer service",
+      "needs": [
+        "U3a"
+      ],
+      "dod": "Trasporto privato preconfigurato con peer identity, approvazione sharing per il binding minimo, richiesta pubblicazione correlata una sola volta, niente raw text, ticket o private keys nella chat. Il broker reale produce o ottiene gli artefatti firmati; reply non e' grant; re-read state; verifica finale Core.",
+      "metrics": {
+        "raw_text_forwarded": 0,
+        "technical_inputs_user": 0,
+        "implicit_grants": 0,
+        "publication_retries": 0,
+        "turn_dispatches_by_adapter": 0,
+        "real_signed_positive_required": true,
+        "issuer_calls_per_fenced_attempt_max": 1,
+        "issuer_calls_per_readback": 0,
+        "new_attempt_markers_per_readback": 0,
+        "new_physical_broker_mutants": 22,
+        "new_broker_assertions": 81
+      },
+      "checklist": [
+        "Provisioned endpoint and independent operator approval",
+        "Authorized subject consent and release",
+        "Real issuer/revocation publication",
+        "Minimized envelope",
+        "Correlation and no retry",
+        "Re-read identical state",
+        "Original trust policy admission",
+        "Exact operator checkout and preflight",
+        "Configured session and private peer channel",
+        "Durable request-ID and address attempt markers, exact record",
+        "Read-only same-ID recovery with zero issuer calls",
+        "No publication report absent actual signed delivery",
+        "Uncertain publication blocks new dispatch"
+      ],
+      "falsifiers": [
+        "missing sharing grant",
+        "unsafe socket",
+        "wrong reply",
+        "lost reply",
+        "stale state",
+        "reported publication treated as authorization",
+        "same address with different request ID",
+        "same-length marker corruption",
+        "no readback fence",
+        "late publication mislabelled baseline"
+      ],
+      "evidence": [
+        "host-test-results.json",
+        "core-mutations.json",
+        "test/canary-operator-broker-test.py",
+        "test/canary-operator-broker-falsify.py"
+      ],
+      "status": "PASS_SCOPED_OPERATOR_COORDINATOR_NEGATIVE_EXTERNAL_ISSUER_BLOCKED"
+    },
+    {
+      "id": "U4",
+      "owner": "Existing PR175 K2 lane + StateVault",
+      "needs": [
+        "U2"
+      ],
+      "dod": "Solo evidenza attribuita e umana richiesta esplicita, ADD_EVIDENCE effimero. Nessun seed implicito; same-ID readback; nessuna A o persistenza senza grant.",
+      "metrics": {
+        "expected_k2_seq_delta": 1,
+        "expected_k2_turn_delta": 0,
+        "implicit_evidence": 0,
+        "new_writers": 0
+      },
+      "checklist": [
+        "Existing operator lane",
+        "Human requested evidence",
+        "K2 receipt exact",
+        "No duplicate command",
+        "No automatic seed"
+      ],
+      "falsifiers": [
+        "unauthorized preparation",
+        "invalid receipt",
+        "wrong prior",
+        "duplicate ID"
+      ],
+      "evidence": [
+        "replay-canary-state-preparation-test.json",
+        "host-test-results.json"
+      ],
+      "status": "PASS_SCOPED_LOCAL"
+    },
+    {
+      "id": "U5",
+      "owner": "Core + Session Chat + journal + FIELD/OneShell",
+      "needs": [
+        "U3a",
+        "U3b",
+        "U4"
+      ],
+      "dod": "Conserva A esatta da evento owner nuovo, niente false prove o replay; status requested/configured/selected separati; effect uncertain same-ID; no reset ledger. Effetto CANARY positivo solo dopo reale ammissione.",
+      "metrics": {
+        "duplicate_A": 0,
+        "altered_A": 0,
+        "redispatch": 0,
+        "false_selection": 0,
+        "fault_recovery_assertions_min": 19
+      },
+      "checklist": [
+        "Original owner receipt",
+        "Same process",
+        "Diary closure",
+        "Binding drift recheck",
+        "Local observation not independent",
+        "Unresolved blocks all effects",
+        "Explicit future rollback"
+      ],
+      "falsifiers": [
+        "ANSWER as selection",
+        "replay",
+        "readback loss",
+        "stale sidecar",
+        "false publication grant"
+      ],
+      "evidence": [
+        "node-test-results.json",
+        "host-test-results.json",
+        "fault-test-results.json",
+        "replay-canary-focus-binding-test.json"
+      ],
+      "status": "PASS_SCOPED_NEGATIVE_BASELINE_POSITIVE_EXTERNAL_OPEN"
+    },
+    {
+      "id": "U6",
+      "owner": "Repository CI + independently authorized operator + client reviewer",
+      "needs": [
+        "U1",
+        "U2",
+        "U3a",
+        "U3b",
+        "U4",
+        "U5"
+      ],
+      "dod": "Full authentic checkout, consumer pin successor, historical checkpoint migration, measured anatomy, roadmap/manifest/census, complete native CI, official received ZIP, real client observation and positive authorized CANARY with independently correlated effect and rollback.",
+      "metrics": {
+        "native_ci_failures": 0,
+        "real_client_witness_required": true,
+        "real_positive_selection_required": true,
+        "independent_review_required": true
+      },
+      "checklist": [
+        "Apply exact delta and native rebind on authentic BASE",
+        "Native migration oracle",
+        "Canonical roadmap and census",
+        "Complete voting CI",
+        "Official handoff exact bytes",
+        "Installed Project source and click delivery",
+        "Real signed positive and independent evidence",
+        "Rollback without ledger reset"
+      ],
+      "falsifiers": [
+        "stale pins",
+        "fake receipt",
+        "mock UI as native",
+        "local lab as production",
+        "merge as grant"
+      ],
+      "evidence": [
+        "native-rebind-plan.json",
+        "base-verification.json"
+      ],
+      "status": "OPEN_BLOCKED_EXTERNAL"
+    }
+  ],
+  "campaign_metrics": {
+    "new_assertions": 240,
+    "new_physical_mutants_killed": 32,
+    "new_physical_mutants_survived": 0,
+    "n5_distinct_scenarios_replayed": 100000,
+    "n5_off_scenarios_replayed": 20000,
+    "n5_policy_evaluations_replayed": 1500000,
+    "n5_policy_alternatives_confuted": 15,
+    "n5_model_divergences": 0,
+    "browser_checks_replayed": 24,
+    "inherited_n1_n4_assertions_replayed": 376,
+    "inherited_physical_mutants_replayed": 75,
+    "native_full_checkout": "PENDING_EXACT_CANDIDATE",
+    "real_signed_positive": "NOT_RUN_NO_REAL_GRANT",
+    "n7_new_assertions": 81,
+    "n7_new_physical_mutants_killed": 22
+  },
+  "rollback": "Discard laboratory patch or apply verified inverse before deployment. For an active production epoch reconcile same ID, retain nonce/revocation ledger and authorize a fresh baseline epoch with explicit ephemeral continuity disclosure; no hot switch or restart to repair UI.",
+  "stop_rule": "DoDa remains OPEN until every required external and native AND is witnessed. Never compensate missing authority with test counts. Canonical route remains ENGINEERING and K1.REVIEW open.",
+  "production_acceptance": {
+    "logic": "AND",
+    "status": "BLOCKED_EXTERNAL",
+    "requirements": [
+      "Independent operator provisioned and reviewed exact runtime and broker",
+      "Actual subject consent and issuer authority",
+      "Real signed release, ticket and fresh revocation publication",
+      "Actual eligible Core selection with original receipt and independent observation",
+      "Client observed two choices and zero technical fields",
+      "Exact successor CI and official received ZIP",
+      "Explicit safe rollback and retained ledgers"
+    ],
+    "positive_grant": "NOT_RUN",
+    "deployment": "NOT_AUTHORIZED"
+  }
+}

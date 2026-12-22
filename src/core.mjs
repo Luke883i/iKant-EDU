@@ -2,7 +2,7 @@ import { createHash } from 'node:crypto';
 import { readFileSync, lstatSync, realpathSync } from 'node:fs';
 import { resolve, sep } from 'node:path';
 import {selectCoreControl,readFocusSelection} from './decision-control-admission.mjs';
-import {readOperatorTrustWitnesses, readOperatorFocusContext, deploymentMode} from './focus-trust-policy.mjs';
+import {readOperatorTrustWitnesses, readOperatorFocusContext, deploymentMode, focusContextAddress} from './focus-trust-policy.mjs';
 import { fileURLToPath } from 'node:url';
 import {isLocalSourceReceipt,verifyLocalSource,SOURCE_FILES} from './session-bootstrap.mjs';
 import {semanticConcepts,semanticSimilarity,compareBoundedPropositions,inferSocialContext,proposeLongHorizon,initialProcedural,updateProcedural,proceduralCaution,proceduralContextCaution,perceiveMedia,deriveEpistemicHorizon,deriveConceptRelations,deriveStakeholderQuestions,reviseLongHorizon,deriveReflectiveFrame,observeReflectiveAnswer,expressionDisposition,critiqueRequestLanguage,boundedCounterexample,deriveExpressivePolicy,personalWorthCue,implicitDivisibility,emptyConceptRelations,emptyStakeholderQuestions} from './faculties.mjs';
@@ -898,6 +898,27 @@ function claimRelevance(query,statement){
  // proposition with an unparsed question is never promoted by substring alone.
  if(compareBoundedPropositions(statement,statement)==='EQUIVALENT')return 'NONE';
  return norm(query).toLowerCase().includes(norm(statement).toLowerCase())?'EXACT':'NONE';
+}
+// The ordinary ephemeral turn cannot acquire dialogue knowledge (remember=false).
+// Share the actual selection and normalized text; this read never selects control,
+// invokes the provider, reads signed context, reserves a nonce or commits state.
+function focusCandidates(state,msg,focusMode,decisionFocus){
+  return (focusMode==='SHADOW'||focusMode==='CANARY')&&decisionFocus===null?
+    Object.values(state.claims).filter(c=>typeof c.statement==='string'&&c.statement.length>0&&
+      (focusMode==='CANARY'?msg.includes(c.statement)&&claimRelevance(msg,c.statement)!=='NONE':claimRelevance(msg,c.statement)!=='NONE')).slice(0,2):[];
+}
+export function readFocusBinding({text,state,principal,session,now=new Date().toISOString()}={}){
+  const msg=ensureText(text),next=cloneState(state,principal,session);
+  const candidates=focusCandidates(next,msg,'CANARY',null);
+  const c=candidates.length===1?candidates[0]:null;
+  const lens=deriveSelfLens(state,{principal,session,now,focusClaimId:c?.id??null,query:msg});
+  // Necessary, not sufficient, for actual conflict-only EXPLAIN admission.
+  const claimId=c&&lens.focus.status==='LOCAL_EXACT_MATCH_NOT_AUTHORIZED'&&
+    ['Explain '+c.statement,'Spiega '+c.statement].includes(msg)?c.id:null;
+  const binding={principal,session,claimId,requestSha256:sha(msg),stateSha256:lens.state_sha256,stateSeq:lens.seq};
+  const address=claimId?focusContextAddress(binding):null;
+  return frozen({...binding,claimId:address?claimId:null,address,rawRequestSha256:sha(text),turn:state.turns,
+    status:address?'BINDING_CANDIDATE_NOT_AUTHORIZED':'NO_BINDING',authority:0});
 }
 export function deriveSelfLens(state,{principal='local',session='default',now=new Date().toISOString(),focusClaimId=null,query=null}={}) {
   validateState(state,principal,session);
@@ -2470,9 +2491,7 @@ export async function cognitiveTurn({text,state=null,principal='local',session='
   // select a read-only shadow hypothesis, but never a permission. Chat/MCP do
   // not accept a client-selected release flag, issuer, or trust root.
   const focusMode=deploymentMode();
-  const shadowCandidates=(focusMode==='SHADOW'||focusMode==='CANARY')&&decisionFocus===null?
-    Object.values(next.claims).filter(c=>typeof c.statement==='string'&&c.statement.length>0&&
-      (focusMode==='CANARY'?msg.includes(c.statement)&&claimRelevance(msg,c.statement)!=='NONE':claimRelevance(msg,c.statement)!=='NONE')).slice(0,2):[];
+  const shadowCandidates=focusCandidates(next,msg,focusMode,decisionFocus);
   const focusCandidate=focusMode==='CANARY'&&shadowCandidates.length===1?shadowCandidates[0]:null;
   const preTurnLens=focusCandidate?deriveSelfLens(base,{principal,session,now,focusClaimId:focusCandidate.id,query:msg}):null;
   const operatorFocus=focusCandidate?readOperatorFocusContext({principal,session,claimId:focusCandidate.id,

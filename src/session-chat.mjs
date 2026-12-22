@@ -12,7 +12,8 @@ import {fileURLToPath} from 'node:url';
 import {isAbsolute} from 'node:path';
 import {prepareCheckoutFocusSource,isLocalSourceReceipt,verifyLocalSource} from './session-bootstrap.mjs';
 import {StateVault} from './store.mjs';
-import {cognitiveTurn,readFocusTurnObservation,deriveSelfLens,MAX_IKANT_RESPONSE_UTF16,verifyLocalTurnReceipt,commonTextFingerprint,addEvidence,retractSourceFamily,sourceFamilySummary,precommitClaimForecast,reconcileClaimOutcome,deriveCognitiveDelta,applyCognitiveDelta,revertCognitiveDelta,forgetMemory,addSchedule,dueTasks,perceiveMedia,proposeLongHorizon,reviseLongHorizon,mcpIsSharedTextTurn,goldReality,engineeringSelfModel,engineeringForecast,engineeringReconcile} from './core.mjs';
+import {deploymentMode} from './focus-trust-policy.mjs';
+import {cognitiveTurn,readFocusTurnObservation,readFocusBinding,deriveSelfLens,MAX_IKANT_RESPONSE_UTF16,verifyLocalTurnReceipt,commonTextFingerprint,addEvidence,retractSourceFamily,sourceFamilySummary,precommitClaimForecast,reconcileClaimOutcome,deriveCognitiveDelta,applyCognitiveDelta,revertCognitiveDelta,forgetMemory,addSchedule,dueTasks,perceiveMedia,proposeLongHorizon,reviseLongHorizon,mcpIsSharedTextTurn,goldReality,engineeringSelfModel,engineeringForecast,engineeringReconcile} from './core.mjs';
 import {openAIProviderFromEnvironment,buildResponseRequest,isOpenAIResponsesPort} from './openai-responses.mjs';
 import {renderOneShell} from './oneshell.mjs';
 import {projectOneShellVisual,renderOneShellReaderHtml} from './oneshell-visual.mjs';
@@ -243,6 +244,17 @@ export function createSessionChatRuntime({vault=new StateVault(),principal='sess
   const lens=matched?deriveSelfLens(state,{principal,session:a.session}):null;
   return Object.freeze({schema:'ikant-edu-k2-preparation/1',status:matched?'APPLIED':'NOT_ATTESTED',basis:readback?'SAME_ID_LOCAL_READBACK':'OWNER_COMMAND_OBSERVED',request_id:a.requestId,session:a.session,source_git_head:observedSource.expected_head,request_sha256:fingerprintValue,new_turn:false,answer:null,oneshell:null,authority:0,external_truth:'NOT_ATTESTED',...(lens?{seq:lens.seq,turn:state.turns,state_sha256:lens.state_sha256}:{})});
  }
+ // Local read-only preview, never a turn or an authorization. The ephemeral
+ // scope is already owned by this runtime; an ordinary turn rechecks the state.
+ function focusBinding(input){
+  const a=argumentsFor(input);
+  if(!observedSource||a.persist||vault.db||!(deploymentMode()==='CANARY'||process.env.IKANT_HOST_K2_PREPARATION==='1'))throw Error('FOCUS_BINDING_NOT_AVAILABLE');
+  const state=vault.load(principal,a.session);
+  if((state.requestKeys??[]).some(k=>k.id===a.requestId)||(state.k2CommandKeys??[]).some(k=>k.id===a.requestId))throw Error('FOCUS_BINDING_REQUEST_USED');
+  const binding=readFocusBinding({text:a.text,state,principal,session:a.session});
+  return Object.freeze({schema:'ikant-focus-binding/1',source_head:observedSource.expected_head,request_id:a.requestId,
+    mode:deploymentMode(),...binding,new_turn:false,answer:null,oneshell:null,external:'NOT_ATTESTED'});
+ }
  function validateTurnGrants(a,advanced){
   if(advanced&&!allowAdvanced)throw new TypeError('LOCAL_ADVANCED_DISABLED');
   if(a.shareMemory===true&&!allowProviderMemory)throw new TypeError('LOCAL_PROVIDER_MEMORY_DISABLED');
@@ -352,7 +364,7 @@ export function createSessionChatRuntime({vault=new StateVault(),principal='sess
   if(await continuityAuthorizer(Object.freeze({purpose:'SCC_RECONCILE_LOCAL_MOVE',principal,session,destination:options.destination,transferId:options.transferId,snapshotSha256:options.snapshotSha256}))!==true)throw Error('SCC_TRUSTED_APPROVAL_REQUIRED');
   return vault.continuityMoveStatus(principal,session,options);
  }
- return Object.freeze({turn:input=>turn(input),advancedTurn:input=>turn(input,true),capability,command,prepareEvidence,reconcile,reconcileAdvanced,exportSession,continuity,vault,close(){vault.close();}});
+ return Object.freeze({turn:input=>turn(input),advancedTurn:input=>turn(input,true),capability,command,prepareEvidence,focusBinding,reconcile,reconcileAdvanced,exportSession,continuity,vault,close(){vault.close();}});
 }
 export const safeHostErrorCode=err=>{
  const code=String(err?.message??'');
@@ -655,6 +667,12 @@ export async function runHostLanguageLines(input=process.stdin,output=process.st
     if(e.event==='diary_revoke'){
      if(active||!diaryAfterAccepted||typeof e.session!=='string'||e.session!==diary?.approvedSession||e.ack!=='CALLER_REVOKES_PRIVATE_DIARY'||Object.keys(e).length!==3)throw new Error('DIARY_REVOCATION_INVALID');
      diaryAfterAccepted=null;diaryRevoked=true;emit({event:'diary_revoked',session:e.session,new_turn:false});continue;
+    }
+    if(e.event==='focus_binding'){
+     if(active)throw Error('HOST_BRIDGE_BUSY');
+     const {event,...a}=e;
+     if(requireDiary&&!(diaryRevoked&&diary?.approvedSession===a.session)&&!diaryOptOut.has(a.session)&&checkCognitiveDiaryReadiness(diary??{},a.session).status!=='READY_SCOPED')throw Error('FOCUS_BINDING_DIARY_REQUIRED');
+     emit(runtime.focusBinding(a));continue;
     }
     if(e.event==='k2_prepare'||e.event==='k2_prepare_readback'){
      if(active||process.env.IKANT_HOST_K2_PREPARATION!=='1')throw new Error('HOST_BRIDGE_BUSY');

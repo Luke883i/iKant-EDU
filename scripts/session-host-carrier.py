@@ -159,11 +159,6 @@ def validate_owner(event, request, head, envelope, completion_attempted):
 
 
 def load_field_compiler(source, verified, head):
-    """Use only the extension returned by the trusted, already executed Stage 0.
-
-    This is consistency/readback, not a way to authenticate a caller's JSON.
-    No arbitrary path or unverified uploaded Python is loaded.
-    """
     host = verified.get('handoff_host') or {}
     require(verified.get('head') == head and verified.get('files') == FIELD_HOST_COUNT
             and host.get('profile') == FIELD_HOST_PROFILE, 'FIELD_EXTENSION_REQUIRED')
@@ -295,7 +290,8 @@ class Carrier:
         self.allow_prepare = allow_prepare
         self.prepared_state = None
         self.preparation_owner = None
-        if allow_prepare:
+        self.focus_query=self.focus_reply=None
+        if field_extension:
             self.preparation_owner=types.ModuleType('ikant_preparation_owner')
             exec(compile(field_extension[0]._preparation_bytes,'host-continuity.py','exec'),self.preparation_owner.__dict__)
         self.focus_launch_mode = focus.get(FOCUS_MODE, 'SHADOW')
@@ -406,7 +402,7 @@ class Carrier:
                   'revoke': ('diary_revoke', 'CALLER_REVOKES_PRIVATE_DIARY')}
         require(operation in events, 'DIARY_OPERATION_INVALID')
         with self.mu:
-            require(self.boot and not self.pending and not self.diary_command
+            require(self.boot and self.focus_query is None and not self.pending and not self.diary_command
                     and not self.reconciling and not self.failed and not self.closed, 'DIARY_OPERATION_BLOCKED')
             require(operation == 'status'
                     or (operation == 'opt_out' and self.diary_mode == 'UNDECIDED')
@@ -428,7 +424,7 @@ class Carrier:
         with self.mu:
             if preparation is not None:
                 require(self.allow_prepare and self.preparation_owner.prepare_data(preparation['data'],preparation['ack']) and self._preparation_prior() is not None,'PREPARATION_BLOCKED')
-            require(self.boot and self.diary_ready and not self.pending and not self.failed
+            require(self.boot and self.diary_ready and self.focus_query is None and not self.pending and not self.failed
                     and not self.closed and not self.delivery_gap and not self.out
                     and self.diary_command is None and not self.reconciling, 'TURN_BLOCKED')
             if self.field_extension is not None:
@@ -504,6 +500,8 @@ class Carrier:
 
     def _observe(self, e):
         schema = e.get('schema')
+        if self.focus_query is not None:
+            self.preparation_owner.accept_focus_binding(self,e,canonical);return
         if not self.boot:
             require(schema == 'ikant-session-bootstrap-receipt/1' and e.get('status') == 'PASS_SCOPED'
                     and e.get('expected_head') == self.head and e.get('runtime_executed') is False
@@ -687,7 +685,6 @@ class Carrier:
                     'diary_mode': self.diary_mode, 'native_chat_delivery': 'NOT_ATTESTED'}
 
     def projection_status(self):
-        """Minimized, read-only field witness; never a grant or answer admission."""
         with self.mu:
             status = self.status()
             check = 'UNKNOWN'
@@ -722,18 +719,13 @@ class Carrier:
                     'focus_launch': {'mode_requested': self.focus_launch_mode,
                                      'configuration': 'FORWARDED_AT_LAUNCH' if self.focus_launch_mode=='CANARY' else 'BASELINE',
                                      'turn_admission': 'NOT_ATTESTED', 'authority': 0},
-                    'focus_preflight_at_launch': self.focus_preflight,
+                    'focus_preflight_at_launch': self.focus_preflight,'focus_read_pending':self.focus_query is not None,
                     'focus_turn': dict(self.field_focus) if visible else None,
                     'preparation_available':self.allow_prepare,
                     'prepared_state':dict(self.prepared_state) if self.prepared_state and check=='MATCHED_LOCAL_READBACK' and self.phase=='TERMINAL' and not self.pending and not self.delivery_gap and not self.closed and status['child_alive'] and not self.reconciling else None,
                     'evidence': 'LOCAL_CARRIER_SELF_OBSERVATION_NOT_INDEPENDENT'}
 
     def field_plan(self, capability='markdown_only'):
-        """Read-only compile from observed child events, never pasted owner JSON.
-
-        Return an existing-event view, not a new cognitive turn or UI witness.
-        Failure to project cannot erase an admitted answer or authorize replay.
-        """
         with self.mu:
             if self.field_extension is None:
                 return {'status': 'FIELD_NOT_ADOPTED', 'new_turn': False, 'reading_effect': 'NONE',
@@ -745,10 +737,10 @@ class Carrier:
             try:
                 if self.field_owner is not None:
                     frame = module.admitted_frame(self.field_owner, self.field_diary, snapshot, **kw)
-                elif self.boot and self.diary_ready and snapshot['child_alive'] and not any((self.pending,self.failed,self.diary_command,self.reconciling,self.delivery_gap)):
+                elif self.boot and self.diary_ready and snapshot['child_alive'] and not any((self.focus_query,self.pending,self.failed,self.diary_command,self.reconciling,self.delivery_gap)):
                     frame = module.empty_frame('READY', 'Bootstrap e disposizione diario osservati.',
                                                snapshot=snapshot, metadata=self.field_boot, **kw)
-                elif self.boot and self.diary_mode == 'UNDECIDED' and snapshot['child_alive'] and not any((self.pending,self.failed,self.diary_command,self.reconciling,self.delivery_gap)):
+                elif self.boot and self.diary_mode == 'UNDECIDED' and snapshot['child_alive'] and not any((self.focus_query,self.pending,self.failed,self.diary_command,self.reconciling,self.delivery_gap)):
                     frame = module.empty_frame('H2_CONSENT', 'Scelta esplicita sul diario necessaria.',
                                                snapshot=snapshot, metadata={'operator_approved': self.diary_enable_eligible,
                                                'diary_status': self.diary_status_observed}, **kw)
@@ -800,7 +792,6 @@ class Carrier:
                 return {'eligible': False, 'reason': 'ARTIFACT_NOT_VERIFIED'}
 
     def current_artifact_status(self, request_id):
-        """Re-read current eligibility; no path, link, grant or delivery witness."""
         with self.mu:
             if not isinstance(request_id, str) or not NAME.fullmatch(request_id):
                 return {'eligible': False, 'reason': 'REQUEST_ID_INVALID'}
@@ -844,7 +835,6 @@ class Carrier:
 
 
 def serve_local(carrier):
-    """Optional same-UID Linux AF_UNIX adapter. Caller authority remains external."""
     require(hasattr(socket, 'SO_PEERCRED'), 'PEER_CREDENTIALS_UNAVAILABLE')
     path = carrier.directory / 'port'
     with socket.socket(socket.AF_UNIX, socket.SOCK_STREAM) as server:
@@ -879,6 +869,8 @@ def serve_local(carrier):
                         carrier.turn(obj['text'], obj['requestId'], obj['expectedPin']); result = {'status': 'DISPATCH_ATTEMPTED'}
                     elif op == 'turn' and set(obj) == {'op', 'text', 'requestId'} and carrier.field_extension is None:
                         carrier.turn(obj['text'], obj['requestId']); result = {'status': 'DISPATCH_ATTEMPTED'}
+                    elif op=='focus_binding' and carrier.preparation_owner:
+                        result=carrier.preparation_owner.focus_binding(carrier,obj,canonical)
                     elif op=='prepare_evidence' and set(obj)=={'op','data','ack','requestId','expectedPin'} and carrier.allow_prepare:
                         carrier.turn('K2 preparation',obj['requestId'],obj['expectedPin'],preparation={'data':obj['data'],'ack':obj['ack']});result={'status':'DISPATCH_ATTEMPTED'}
                     elif op == 'complete' and set(obj) == {'op', 'answer'}:
@@ -926,13 +918,6 @@ def serve_local(carrier):
 
 
 def authenticated_stage_zero(archive, expected_sha, head, source, sibling):
-    """Independent digest is an external caller obligation, never derived from lock.
-
-    This is a second, bounded check after the trusted Host's pre-execution gate.
-    Execute only the exact verifier bytes in the authenticated archive, never a
-    second read of a mutable sibling. A private snapshot binds verification to
-    the very bytes measured here. No new grants or runtime state.
-    """
     require(isinstance(expected_sha, str) and SHA.fullmatch(expected_sha),
             'INDEPENDENT_ARCHIVE_DIGEST_REQUIRED')
     path = pathlib.Path(archive)

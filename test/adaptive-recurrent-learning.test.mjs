@@ -973,3 +973,6 @@ test('CANARY source migration preserves the actual predecessor checkpoint',()=>a
 
 // CANARY Last Mile source successor: preserve the exact post-OneShell predecessor checkpoint, without carrying grants.
 test('CANARY Last Mile source migration preserves the actual predecessor checkpoint',()=>assertPinnedMethodMigration('419d52030b84188d58075bc512ab22e78a958afd','bfaed9d98f30788d10f702f62d2afd36180c0cfd8f5e064b7ff2eaeb7067f003','588057a00d0b1814ab36027afc3781a799176d45'));
+
+// CANARY UX successor retains the exact post-PR175 predecessor checkpoint without grants.
+test('CANARY UX source migration preserves the actual predecessor checkpoint',()=>assertPinnedMethodMigration('2ce2ad2d9ef0cf18031601835204692fa4ebe7ba','2a6c68d1f7561a9bc57867242659e85eac78db48263ea339e2eef5f613738de9','f2e3df4d83c489ac8d0a21378f6412ceb424c208'));

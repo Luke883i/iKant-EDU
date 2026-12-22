@@ -8,7 +8,7 @@ base=[sys.executable,str(ROOT/'test/session-host-carrier-test.py'),'--head',args
 if args.archive:base+=['--archive',args.archive,'--sha256',args.sha256]
 else:base+=['--checkout',args.checkout]
 mutants=[
- ('PENDING_GATE','test_no_second_dispatch_and_bad_candidate',[("self.boot and self.diary_ready and not self.pending and not self.failed","self.boot and self.diary_ready and not self.failed")]),
+ ('PENDING_GATE','test_no_second_dispatch_and_bad_candidate',[("self.boot and self.diary_ready and self.focus_query is None and not self.pending and not self.failed","self.boot and self.diary_ready and self.focus_query is None and not self.failed")]),
  ('PREWRITE','test_prewrite_is_durable_before_send',[("self._save()\n            self._send(self.pending)","self._send(self.pending)")]),
  ('TERMINAL_CLOSURE','test_positive_closure_and_second_turn',[("self._terminal(e['turn'], e['status'], e.get('reason'))","pass")]),
  ('OWNER_A_EQUALITY','test_tampered_owner_never_delivered',[("and visual.get('slots') == slots and visual.get('machine_order') == list(KEYS)","and visual.get('machine_order') == list(KEYS)")]),
@@ -17,7 +17,7 @@ mutants=[
  ('DIARY_ID','test_tampered_diary_keeps_pending',[("and e.get('request_id') == self.pending['requestId'] and e.get('turn') == self.owner['turn']","and e.get('turn') == self.owner['turn']")]),
  ('READBACK_ID','test_mismatched_readback_retains_pending',[("and t.get('request_id') == e['request_id'] and t.get('session') == self.session","and t.get('session') == self.session")]),
  ('DEADLINE','test_local_deadline_blocks_send',[("            require(time.monotonic() < self.deadline, 'DEADLINE_EXPIRED_NO_COMPLETION')\n",""),("'answer': answer}, deadline=self.deadline)","'answer': answer})")]),
- ('CONSENT_GATE','test_diary_ungranted_and_explicit_choice',[("self.boot and self.diary_ready and not self.pending and not self.failed","self.boot and not self.pending and not self.failed")]),
+ ('CONSENT_GATE','test_diary_ungranted_and_explicit_choice',[("self.boot and self.diary_ready and self.focus_query is None and not self.pending and not self.failed","self.boot and self.focus_query is None and not self.pending and not self.failed")]),
  ('ARTIFACT_HASH','test_diary_revoke_and_artifact_eligibility',[("len(data) == st.st_size and hashlib.sha256(data).hexdigest() == a['sha256']","len(data) == st.st_size")]),
  ('REVOCATION_DELIVERY','test_diary_revoke_and_artifact_eligibility',[("if self.diary_mode != 'ACTIVE' or not self.diary_directory:","if not self.diary_directory:")]),
  ('DELIVERY_GAP','test_delivery_gap_is_not_replay_authority',[("and not self.closed and not self.delivery_gap and not self.out","and not self.closed and not self.out")]),

@@ -127,6 +127,16 @@ jobs:
           python3 -I -B test/canary-focus-binding-test.py --archive "$RUNNER_TEMP/received.zip" --head "$GITHUB_SHA" --digest "$RECEIVED_DIGEST" --out "$RUNNER_TEMP/canary-n3.json"
           python3 -I -B test/canary-state-preparation-test.py --archive "$RUNNER_TEMP/received.zip" --head "$GITHUB_SHA" --digest "$RECEIVED_DIGEST" --out "$RUNNER_TEMP/canary-n4.json"
           node -e "for(const [i,n] of [13,13,28,21].entries()){const r=require(process.argv[i+1]);if(r.authority!==0||Object.keys(r.mutants).length!==n||Object.values(r.mutants).some(x=>x.result!=='KILLED')||r.restored!=='PASS'||r.neutral!=='SURVIVED')process.exit(1)}" "$RUNNER_TEMP/canary-n1.json" "$RUNNER_TEMP/canary-n2.json" "$RUNNER_TEMP/canary-n3.json" "$RUNNER_TEMP/canary-n4.json"
+      - name: CANARY UX exact received binding and operator broker no-grant regressions
+        env:
+          RECEIVED_DIGEST: ${{ steps.received.outputs.digest }}
+        run: |
+          python3 -I -B scripts/verify-session-handoff.py "$RUNNER_TEMP/received.zip" "$GITHUB_SHA" "$RECEIVED_DIGEST" "$RUNNER_TEMP/canary-ux-verified"
+          mkdir "$RUNNER_TEMP/canary-ux-verified/test"
+          cp test/canary-ux-binding-test.mjs "$RUNNER_TEMP/canary-ux-verified/test/"
+          (cd "$RUNNER_TEMP/canary-ux-verified" && env -i PATH="$PATH" node test/canary-ux-binding-test.mjs)
+          python3 -I -B test/canary-ux-host-test.py --archive "$RUNNER_TEMP/received.zip" --head "$GITHUB_SHA" --digest "$RECEIVED_DIGEST" --out "$RUNNER_TEMP/canary-ux-n6.json"
+          python3 -I -B test/canary-operator-broker-falsify.py
   upload-failure-witness:
     needs: build
     if: ${{ always() && needs.build.outputs.first_upload_issue != '' }}

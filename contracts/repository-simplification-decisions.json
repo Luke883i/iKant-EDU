@@ -6994,6 +6994,250 @@
           }
         }
       ]
+    },
+    {
+      "schema": "ikant-source-successor/1",
+      "source_base_sha": "2ce2ad2d9ef0cf18031601835204692fa4ebe7ba",
+      "source_base_tree": "63a0a412b30b0fdd0477a8bacbd9058b2651d42f",
+      "authority": 0,
+      "external_release": "BLOCKED_EXTERNAL",
+      "files": [
+        {
+          "path": ".github/workflows/session-handoff.yml",
+          "before": {
+            "mode": "100644",
+            "sha": "5080d32aa796639989bd36d22d283dbdb9cbd1cb"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "79e754ef5dfc1dd630a8174bea46838e8102121c"
+          }
+        },
+        {
+          "path": "README.md",
+          "before": {
+            "mode": "100644",
+            "sha": "b0b7ef9f204a14a2dfb2fb29b55831e645f890bc"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "8d827745b24ffa3d21bb237a18c69eab1a4b7817"
+          }
+        },
+        {
+          "path": "contracts/canary-ux-doda.json",
+          "before": null,
+          "after": {
+            "mode": "100644",
+            "sha": "1d481ac3fd2f41c1767dbfb71304c12c0864b52d"
+          }
+        },
+        {
+          "path": "contracts/documentation-reader-dod.json",
+          "before": {
+            "mode": "100644",
+            "sha": "6569f4bc7c0d7015752badf7f23979a0a057a051"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "0406cf37e11bdc8b6889222b868960251ca9e313"
+          }
+        },
+        {
+          "path": "contracts/knowledge-triangle.json",
+          "before": {
+            "mode": "100644",
+            "sha": "fb10d2c72a0470279580a61dc25219c706851d71"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "b11b446462a62fb052e9a75521a755a07460e43a"
+          }
+        },
+        {
+          "path": "docs/MCP_FIRST_DEVELOPER.md",
+          "before": {
+            "mode": "100644",
+            "sha": "0ab57034637c9d20cdf2ae3b095d6d9f0472bafc"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "ab64eb7e89fb53aea24933a617f62f24353a20e2"
+          }
+        },
+        {
+          "path": "project/INSTALL_SESSION_CHAT.md",
+          "before": {
+            "mode": "100644",
+            "sha": "4a3893dc667b3964a96597517221e8b6254fa507"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "96fc60ff199ec39d826aed3041745129c9d37d9f"
+          }
+        },
+        {
+          "path": "project/ONESHELL_PRESENTATION.md",
+          "before": {
+            "mode": "100644",
+            "sha": "0531e669227444cb8d14568a6e3ae30a33e1c47b"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "ef21b8ebe1b89c9f182c660f41cd99bbbbd9886f"
+          }
+        },
+        {
+          "path": "project/PROMPT.md",
+          "before": {
+            "mode": "100644",
+            "sha": "a8a34ea4e79f1b84a55885abaa990bee37d8b350"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "6220c9879502f06f1771e751b057c348afafd256"
+          }
+        },
+        {
+          "path": "scripts/adaptive-local-adoption.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "f2e3df4d83c489ac8d0a21378f6412ceb424c208"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "89bba4ba11155054f865a4ff78c704cc3712d096"
+          }
+        },
+        {
+          "path": "scripts/adaptive-recurrent-learning.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "f179fb0d0e33d7e8ae673f8556df4656a726ce63"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "07dd95c44a42b673797a67d136a80530c85c8c99"
+          }
+        },
+        {
+          "path": "scripts/falsify-session-host-carrier.py",
+          "before": {
+            "mode": "100644",
+            "sha": "6a6f820aeda300b507a209875af1f34c06535299"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "63db6c217ba1110a2ff58f14b59de27bf9df2605"
+          }
+        },
+        {
+          "path": "scripts/focus-operator-broker.py",
+          "before": null,
+          "after": {
+            "mode": "100644",
+            "sha": "c8dde0cd446811b7c8fecbb052495a771b4733a9"
+          }
+        },
+        {
+          "path": "scripts/host-continuity.py",
+          "before": {
+            "mode": "100644",
+            "sha": "58f4fdc146701e2df7d6dd9e4afd95a8602f2513"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "4b3cde97ed76c6356d8fa3f0a787328df6bb096b"
+          }
+        },
+        {
+          "path": "scripts/session-host-carrier.py",
+          "before": {
+            "mode": "100644",
+            "sha": "189894e6966c95b2add9fe533777456731e0f10b"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "4d05682a26536e25c0b45520b75cef2fad87358b"
+          }
+        },
+        {
+          "path": "src/cognitive-backlog.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "0348deece361127f6077a5b7b6c478fcfc0e13a7"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "c50b368964a48aabb4c3459c9121043b9dbfc64c"
+          }
+        },
+        {
+          "path": "src/core.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "ee61ec08368b020fb7ce8f9f5ba443914bd78b10"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "3736c5ce76aaff71c0d7b7f7f1bc159f62f0f1c4"
+          }
+        },
+        {
+          "path": "src/session-chat.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "ebac4038c59d7b16bb3c282d6827085ab03c9ff1"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "142aa3bfedcdf7e4df5c8bbacb932b650cef4858"
+          }
+        },
+        {
+          "path": "test/adaptive-recurrent-learning.test.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "6fe585a0870a4b9a06bb81bd83a67352d14870d8"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "c5dcbd0dfa3cc179a70be628eeae5438f3a4a444"
+          }
+        },
+        {
+          "path": "test/canary-operator-broker-falsify.py",
+          "before": null,
+          "after": {
+            "mode": "100644",
+            "sha": "a3f1ddd6386ef0055f75376a589d2be54f86093e"
+          }
+        },
+        {
+          "path": "test/canary-operator-broker-test.py",
+          "before": null,
+          "after": {
+            "mode": "100644",
+            "sha": "7b028742fd8c481094a22fd76bcf42268cdbd8c6"
+          }
+        },
+        {
+          "path": "test/canary-ux-binding-test.mjs",
+          "before": null,
+          "after": {
+            "mode": "100644",
+            "sha": "565c4504fe8a9d1b50a48d0edd36aacc08b20f42"
+          }
+        },
+        {
+          "path": "test/canary-ux-host-test.py",
+          "before": null,
+          "after": {
+            "mode": "100644",
+            "sha": "dd128dc107e9bdfdfe5d8222859c09d4578ec61f"
+          }
+        }
+      ]
     }
   ]
 }
