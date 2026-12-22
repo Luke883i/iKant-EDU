@@ -29,7 +29,15 @@ function pemEnv(name){
  if(decoded.toString('base64')!==value||decoded.length>4096)return null;
  try {const key=createPublicKey(decoded.toString('utf8'));return key.asymmetricKeyType==='ed25519'?key:null;}catch{return null;}
 }
-export function deploymentMode(){const m=process.env.IKANT_FOCUS_MODE??'SHADOW';return MODES.has(m)?m:'SHADOW';}
+// A local veto only removes CANARY selection; it cannot grant or re-enable it.
+// Configured launch mode is retained. The effective mode falls back to baseline
+// shadow observation for the remainder of this process, without ledger mutation.
+let processFocusRevoked=false;
+export function revokeFocusForProcess(){
+ if(process.env.IKANT_FOCUS_MODE!=='CANARY')return false;
+ processFocusRevoked=true;return true;
+}
+export function deploymentMode(){const m=process.env.IKANT_FOCUS_MODE??'SHADOW';return processFocusRevoked&&m==='CANARY'?'SHADOW':MODES.has(m)?m:'SHADOW';}
 function signatureOK(wrapper,fields,purpose,key){
  if(!key||!exact(wrapper,['payload','signature'])||!exact(wrapper.payload,fields)||typeof wrapper.signature!=='string'||!/^[a-f0-9]{128}$/.test(wrapper.signature))return false;
  const p=wrapper.payload;

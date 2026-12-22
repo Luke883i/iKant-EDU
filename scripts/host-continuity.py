@@ -129,10 +129,15 @@ def accept_focus_binding(c,e,normalize):
     if not focus_binding_matches(e,q,c._preparation_prior(),c.head,c.focus_launch_mode,normalize):raise ValueError('FOCUS_BINDING_NOT_CORRELATED')
     c.focus_reply=dict(e);c.focus_query=None;c.changed.notify_all()
 
-def focus_binding(c,obj,normalize):
+def focus_binding(c,obj,normalize,*,publication=False):
     if set(obj)!={'op','text','requestId','expectedPin'} or obj['op']!='focus_binding' or not _name(obj['requestId']) or type(obj['text']) is not str or not normalize(obj['text']) or len(obj['text'].encode('utf-16-le'))>8192 or re.search('[\x00-\x08\x0b\x0c\x0e-\x1f]',obj['text']):raise ValueError('FOCUS_BINDING_ARGUMENT')
     with c.changed:
-        if c.focus_query is not None or not c.boot or not c.diary_ready or c.out or obj['requestId'] in c.used_ids or not (c.allow_prepare or c.focus_launch_mode=='CANARY') or c._preparation_prior() is None or assess(obj['expectedPin'],c.projection_status())!='SAME_PROCESS_LOCAL_OBSERVATION':raise ValueError('FOCUS_BINDING_BLOCKED')
+        pending=getattr(c,'focus_pending',None)
+        if getattr(c,'focus_channel',None) and publication is not True:raise ValueError('FOCUS_AUTOMATIC_ROUTE_ONLY')
+        if pending and (publication is not True or pending['request']!=obj):raise ValueError('FOCUS_PUBLICATION_PENDING')
+        observed=c.projection_status()
+        if pending and publication is True:observed={**observed,'focus_read_pending':c.focus_query is not None}
+        if c.focus_query is not None or not c.boot or not c.diary_ready or c.out or obj['requestId'] in c.used_ids or not (c.allow_prepare or c.focus_launch_mode=='CANARY') or c._preparation_prior() is None or assess(obj['expectedPin'],observed)!='SAME_PROCESS_LOCAL_OBSERVATION':raise ValueError('FOCUS_BINDING_BLOCKED')
         c.focus_reply=None
         c.focus_query={'event':'focus_binding','text':obj['text'],'requestId':obj['requestId'],'session':c.session,'persist':False}
         c._send(c.focus_query)
@@ -147,10 +152,11 @@ def focus_binding(c,obj,normalize):
 # Private local operator transport only. Endpoint and peer UID come from a
 # separately provisioned operator, not a conversational input. A kernel peer
 # witness is NOT independent issuer authorization. Never retry a publication.
-def _private_exchange(port,obj,uid,timeout):
+def _private_exchange(port,obj,uid,timeout,*,expected_identity=None):
     port=pathlib.Path(port)
     if type(uid) is not int or uid<0 or not port.is_absolute() or port.resolve()!=port:raise ValueError('FOCUS_CHANNEL_SCOPE')
     d=port.parent.lstat();s=port.lstat()
+    if expected_identity is not None and (s.st_dev,s.st_ino)!=expected_identity:raise ValueError('FOCUS_CHANNEL_EPOCH_DRIFT')
     if not stat.S_ISDIR(d.st_mode) or d.st_uid!=uid or stat.S_IMODE(d.st_mode)!=0o700 or not stat.S_ISSOCK(s.st_mode) or s.st_uid!=uid or stat.S_IMODE(s.st_mode)!=0o600:raise ValueError('FOCUS_CHANNEL_SCOPE')
     with socket.socket(socket.AF_UNIX,socket.SOCK_STREAM) as conn:
         conn.settimeout(timeout);conn.connect(str(port));_,actual,_=struct.unpack('3i',conn.getsockopt(socket.SOL_SOCKET,socket.SO_PEERCRED,12));now=port.lstat()
@@ -186,6 +192,8 @@ def request_focus_publication(*,carrier_port,expected_pin,text,request_id,broker
     try:
         p=observe(carrier_port)['projection']
         if assess(expected_pin,p)!='SAME_PROCESS_LOCAL_OBSERVATION':return result('SESSION_BLOCKED')
+        veto=p.get('focus_revocation')
+        if veto:return result('BASELINE_ONLY' if veto.get('status')=='REVOKED_LOCAL' and veto.get('effective_mode')=='SHADOW' else 'SESSION_BLOCKED')
         if (p.get('focus_launch') or {}).get('mode_requested')!='CANARY' or (p.get('focus_preflight_at_launch') or {}).get('status')!='PREFLIGHT_SCOPED':return result('BASELINE_ONLY')
         first=_private_exchange(carrier_port,q,os.geteuid(),3)
         if first.get('status')!='OBSERVATION_ONLY' or first.get('new_turn') is not False or type(first.get('authority')) is not int or first['authority']!=0:return result('BINDING_UNAVAILABLE')
@@ -217,3 +225,171 @@ def plan_focus_dispatch(report, *, continuity_observed, pending_text_matches):
     if status in ('BASELINE_ONLY','NO_BINDING','DENIED','OPERATOR_SHARING_NOT_AUTHORIZED','PUBLICATION_REPORTED_CORE_RECHECK_REQUIRED'):
         return 'ONE_ORIGINAL_TURN_CANDIDATE_CONFIGURED_PROFILE'
     return 'STOP_RECONCILE_PUBLICATION_SAME_ID'
+
+
+# N8: the launch profile is operator-supplied, not a conversational input.
+# File ownership is a local boundary, NOT independent proof of sharing consent.
+def load_focus_channel(head, session, environ):
+    path=pathlib.Path(environ.get('IKANT_OPERATOR_FOCUS_CHANNEL',''))
+    uid=os.geteuid()
+    if not path.is_absolute() or path.resolve(strict=True)!=path:raise ValueError('FOCUS_CHANNEL_CONFIG_REQUIRED')
+    d=path.parent.lstat()
+    if not stat.S_ISDIR(d.st_mode) or d.st_uid!=uid or stat.S_IMODE(d.st_mode)!=0o700:raise ValueError('FOCUS_CHANNEL_CONFIG_SCOPE')
+    fd=os.open(path,os.O_RDONLY|os.O_NOFOLLOW|os.O_NONBLOCK)
+    with os.fdopen(fd,'rb') as f:
+        st=os.fstat(f.fileno())
+        if not stat.S_ISREG(st.st_mode) or st.st_uid!=uid or st.st_nlink!=1 or stat.S_IMODE(st.st_mode)!=0o600 or not 0<st.st_size<=4096:raise ValueError('FOCUS_CHANNEL_CONFIG_SCOPE')
+        raw=f.read(4097)
+        if len(raw)!=st.st_size:raise ValueError('FOCUS_CHANNEL_CONFIG_DRIFT')
+    cfg=json.loads(raw,object_pairs_hook=unique)
+    if type(cfg) is not dict or set(cfg)!={'source_head','session','principal','broker_socket','broker_uid','sharing_scope'} or cfg['source_head']!=head or cfg['session']!=session or cfg['principal']!='session-chat-local' or cfg['sharing_scope']!='OPERATOR_APPROVED_MINIMIZED_BINDING' or type(cfg['broker_uid']) is not int or cfg['broker_uid']<0 or type(cfg['broker_socket']) is not str:raise ValueError('FOCUS_CHANNEL_CONFIG_BINDING')
+    port=pathlib.Path(cfg['broker_socket']);peer=cfg['broker_uid']
+    if not port.is_absolute() or port.resolve(strict=True)!=port:raise ValueError('FOCUS_CHANNEL_SCOPE')
+    d=port.parent.lstat();st=port.lstat()
+    if not stat.S_ISDIR(d.st_mode) or d.st_uid!=peer or stat.S_IMODE(d.st_mode)!=0o700 or not stat.S_ISSOCK(st.st_mode) or st.st_uid!=peer or stat.S_IMODE(st.st_mode)!=0o600:raise ValueError('FOCUS_CHANNEL_SCOPE')
+    identity=(st.st_dev,st.st_ino)
+    query={'schema':'ikant-focus-operator-readiness-request/1','source_head':head,'session':session,'principal':cfg['principal']}
+    observed=_private_exchange(port,query,peer,3,expected_identity=identity)
+    if observed!={**query,'schema':'ikant-focus-operator-readiness/1','status':'OPERATOR_CHANNEL_SCOPED','authority':0,'turn_authorization':'NOT_ATTESTED'} or type(observed.get('authority')) is not int:raise ValueError('FOCUS_OPERATOR_READINESS_UNOBSERVED')
+    return {**cfg,'socket_identity':identity}
+
+def _automatic_binding(c,q,normalize):
+    reply=focus_binding(c,q,normalize,publication=True)
+    if reply.get('status')!='OBSERVATION_ONLY' or type(reply.get('authority')) is not int or reply.get('authority')!=0 or reply.get('new_turn') is not False:raise ValueError('FOCUS_BINDING_UNAVAILABLE')
+    observed=c.projection_status()
+    if c.focus_pending:observed={**observed,'focus_read_pending':c.focus_query is not None}
+    if assess(q['expectedPin'],observed)!='SAME_PROCESS_LOCAL_OBSERVATION':raise ValueError('FOCUS_BINDING_CONTINUITY')
+    return reply['binding']
+
+def _automatic_reply(c,request,*,readback=False):
+    cfg=c.focus_channel
+    if not cfg or cfg['source_head']!=c.head or cfg['session']!=c.session:raise ValueError('FOCUS_CHANNEL_CONFIG_BINDING')
+    # The channel is pinned at fresh launch; peer identity is rechecked on every call.
+    wire={**request,'schema':'ikant-focus-publication-readback-request/1'} if readback else request
+    reply=_private_exchange(cfg['broker_socket'],wire,cfg['broker_uid'],3,expected_identity=cfg['socket_identity'])
+    if not _publication_reply_matches(reply,request):raise ValueError('FOCUS_PUBLICATION_UNCORRELATED')
+    return reply['status']
+
+def _focus_stage(c,status):
+    c.focus_pending['status']=status
+    c._save()
+
+def automatic_focus_turn(c,text,request_id,expected_pin,normalize):
+    """Inside the original carrier's lock, before its existing turn prewrite.
+    No signing, nonce, A, state write or dispatch here. The original turn owns it.
+    The pending record is kept until the original turn prewrite replaces it.
+    """
+    if c.focus_launch_mode!='CANARY':return
+    if effective_focus_mode(c)=='SHADOW':return
+    if revocation_pending(c):raise ValueError('FOCUS_REVOCATION_PENDING')
+    if not c.focus_channel:raise ValueError('FOCUS_OPERATOR_CHANNEL_REQUIRED')
+    q={'op':'focus_binding','text':text,'requestId':request_id,'expectedPin':expected_pin}
+    if c.focus_pending:
+        if c.focus_pending['request']!=q or c.focus_pending['status']!='READBACK_READY':raise ValueError('FOCUS_PUBLICATION_RECONCILE_SAME_ID')
+        b=_automatic_binding(c,q,normalize)
+        if b['status']!='BINDING_CANDIDATE_NOT_AUTHORIZED' or _publication_envelope(b)!=c.focus_pending['envelope']:
+            _focus_stage(c,'PUBLICATION_UNCERTAIN');raise ValueError('FOCUS_BINDING_CHANGED')
+        return
+    b=_automatic_binding(c,q,normalize)
+    if b['status']=='NO_BINDING':return
+    if b['status']!='BINDING_CANDIDATE_NOT_AUTHORIZED':raise ValueError('FOCUS_BINDING_UNAVAILABLE')
+    request=_publication_envelope(b)
+    c.focus_pending={'request':q,'envelope':request,'status':'ATTEMPT'}
+    c._save() # durable before any external publication attempt
+    try:
+        status=_automatic_reply(c,request)
+        if status=='DENIED':return # original configured Core still owns decision
+        if status=='REQUIRES_SUBJECT_CONSENT':
+            _focus_stage(c,'SUBJECT_CONSENT_REQUIRED')
+            raise ValueError('FOCUS_SUBJECT_CONSENT_REQUIRED')
+        if status!='PUBLICATION_REPORTED':raise ValueError('FOCUS_PUBLICATION_UNCERTAIN')
+        after=_automatic_binding(c,q,normalize)
+        if after!=b:raise ValueError('FOCUS_BINDING_CHANGED')
+    except (OSError,ValueError,TypeError,KeyError):
+        if c.focus_pending['status']!='SUBJECT_CONSENT_REQUIRED':_focus_stage(c,'PUBLICATION_UNCERTAIN')
+        raise
+
+def reconcile_automatic_focus(c,normalize):
+    """Read-only broker operation, original ID/address only; never forwards issuer request.
+    It may mark a local operational recovery ready, but never dispatches a turn.
+    """
+    p=c.focus_pending
+    if not p or c.failed or c.closed or c.focus_query is not None or c.pending:raise ValueError('FOCUS_RECONCILIATION_BLOCKED')
+    observed={**c.projection_status(),'focus_read_pending':False}
+    if assess(p['request']['expectedPin'],observed)!='SAME_PROCESS_LOCAL_OBSERVATION':raise ValueError('FOCUS_RECONCILIATION_CONTINUITY')
+    if _automatic_reply(c,p['envelope'],readback=True)!='PUBLICATION_REPORTED':raise ValueError('FOCUS_PUBLICATION_STILL_UNCERTAIN')
+    b=_automatic_binding(c,p['request'],normalize)
+    if b['status']!='BINDING_CANDIDATE_NOT_AUTHORIZED' or _publication_envelope(b)!=p['envelope']:raise ValueError('FOCUS_BINDING_CHANGED')
+    _focus_stage(c,'READBACK_READY')
+
+
+def channel_preflight(packet,head,session,environ):
+    try:load_focus_channel(head,session,environ);return packet
+    except (OSError,ValueError,TypeError,KeyError):return {**packet,'status':'OPERATOR_CHANNEL_UNAVAILABLE'}
+
+
+def require_focus_channel(head,session,environ):
+    try:return load_focus_channel(head,session,environ)
+    except (OSError,ValueError,TypeError,KeyError):raise ValueError('OPERATOR_CHANNEL_UNAVAILABLE') from None
+
+# Local one-way veto. It removes selection only, not the original configuration,
+# any external signed consent/release, or an already admitted decision.
+def revocation_journal(c):
+    row=getattr(c,'focus_revocation',None)
+    return {'focus_revocation':row} if row else {}
+
+def revocation_pending(c):
+    row=getattr(c,'focus_revocation',None)
+    return bool(row and row['status']=='ATTEMPT')
+
+def effective_focus_mode(c):
+    row=getattr(c,'focus_revocation',None)
+    return 'SHADOW' if row and row['status']=='REVOKED_LOCAL' else c.focus_launch_mode
+
+def revocation_projection(c,check):
+    row=getattr(c,'focus_revocation',None)
+    if not row:return {}
+    matched=check=='MATCHED_LOCAL_READBACK' and c.process.poll() is None and not c.failed and not c.closed
+    return {'focus_revocation':{'status':row['status'] if matched else 'NOT_ATTESTED',
+        'configured_mode':c.focus_launch_mode,'effective_mode':'SHADOW' if row['status']=='REVOKED_LOCAL' and matched else 'NOT_ATTESTED',
+        'request_id':row['request']['requestId'],'authority':0,'external_revocation':'NOT_ATTESTED','new_turn':False}}
+
+def revoke_focus(c,obj):
+    if set(obj)!={'op','requestId','expectedPin','ack'} or obj['op']!='focus_revoke' or not _name(obj['requestId']) or obj['ack']!='CALLER_REVOKES_LOCAL_CANARY':raise ValueError('FOCUS_REVOCATION_ARGUMENT')
+    with c.changed:
+        if c.focus_launch_mode!='CANARY' or not c.focus_channel or getattr(c,'focus_revocation',None) or c.focus_query is not None or not c.boot or not c.diary_ready or c.out or obj['requestId'] in c.used_ids:raise ValueError('FOCUS_REVOCATION_BLOCKED')
+        p=c.focus_pending
+        if p and (p['status']!='READBACK_READY' or p['request']['requestId']==obj['requestId']):raise ValueError('FOCUS_PUBLICATION_RECONCILE_SAME_ID')
+        observed=c.projection_status()
+        if p:observed={**observed,'focus_read_pending':False}
+        if assess(obj['expectedPin'],observed)!='SAME_PROCESS_LOCAL_OBSERVATION':raise ValueError('FOCUS_REVOCATION_CONTINUITY')
+        event={'event':'focus_revoke','requestId':obj['requestId'],'session':c.session,'source_head':c.head,'ack':obj['ack']}
+        c.focus_revocation={'status':'ATTEMPT','request':dict(obj),'event':event}
+        c.focus_query=event
+        c.field_owner=c.field_diary=c.field_focus=None
+        c._save() # durable before one-way local veto
+        c._send(event)
+        return {'status':'REVOCATION_ATTEMPTED','authority':0,'new_turn':False}
+
+def readback_revocation(c):
+    row=getattr(c,'focus_revocation',None)
+    if not revocation_pending(c) or c.focus_query!=row['event'] or c.failed or c.closed or c.pending or c.reconciling or c.diary_command:raise ValueError('FOCUS_REVOCATION_READBACK_BLOCKED')
+    observed={**c.projection_status(),'focus_read_pending':False}
+    if assess(row['request']['expectedPin'],observed)!='SAME_PROCESS_LOCAL_OBSERVATION':raise ValueError('FOCUS_REVOCATION_CONTINUITY')
+    c._send({**row['event'],'event':'focus_revoke_readback'})
+
+def accept_focus_revocation(c,e):
+    row=getattr(c,'focus_revocation',None)
+    if not row:raise ValueError('FOCUS_REVOCATION_UNCORRELATED')
+    expected={'schema':'ikant-focus-local-revocation/1','source_head':c.head,'session':c.session,'request_id':row['request']['requestId'],'status':'REVOKED_LOCAL','configured_mode':'CANARY','effective_mode':'SHADOW','new_turn':False,'authority':0,'external_revocation':'NOT_ATTESTED'}
+    if e!=expected or type(e.get('authority')) is not int or e.get('new_turn') is not False:raise ValueError('FOCUS_REVOCATION_UNCORRELATED')
+    if row['status']=='REVOKED_LOCAL':return # identical late readback, no new effect
+    if row['status']!='ATTEMPT' or c.focus_query!=row['event']:raise ValueError('FOCUS_REVOCATION_UNCORRELATED')
+    if c.focus_pending:
+        if c.focus_pending['status']!='READBACK_READY':raise ValueError('FOCUS_PUBLICATION_RECONCILE_SAME_ID')
+        row['retired_publication']=c.focus_pending
+        c.used_ids.add(c.focus_pending['request']['requestId'])
+        c.focus_pending=None
+    row['status']='REVOKED_LOCAL';row['receipt']=dict(e)
+    c.used_ids.add(row['request']['requestId'])
+    c.focus_query=None;c._save();c.changed.notify_all()
