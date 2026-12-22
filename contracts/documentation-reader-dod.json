@@ -547,10 +547,10 @@
       }
     ],
     "bindings": {
-      "README.md": "b9fa25609d54d14ca435972b4de5ecd39628c5a8",
+      "README.md": "d54fc1c98fa16dbf7d55124f524118e30b172450",
       "AGENTS.md": "4ba2bba1a0a2ac9511c8c9e9d8f71d91a337a5b6",
       "docs/COGNITIVE_RESPONSIBILITIES.md": "764e385df16fa97a012168e1fdc97557b9aea2c9",
-      "docs/MCP_FIRST_DEVELOPER.md": "9e1e0a683bb46f9d436a7bba6e9100697a003c41",
+      "docs/MCP_FIRST_DEVELOPER.md": "8857cb6f309f7eba121d70b381a8f457b0be59ce",
       "contracts/adaptive-convergence-qualification.json": "65f536717305a8746cc56e3d4c465fc92badf890",
       "contracts/adaptive-local-adoption.json": "247f2fad4669baea73b9c674bb892bf5792f8671",
       "contracts/adaptive-recurrent-learning.json": "0446147f6c397ae9303612f50aaa10771ff60c6e",
@@ -564,7 +564,7 @@
       "docs/S2_NEUROSCIENCE_TRANSLATION.md": "bae7420acdc7295b8c48bebab60bfe79900c34a0",
       "docs/SELF_LENS_FOCUS_EXPERIMENT.md": "d38b3e1a1e740ffc4082497d8dda0d5008b280e6",
       "ontology.json": "bce115479b4762f36de641eba686718f3a350756",
-      "project/PROMPT.md": "50517eb7a59def39e025017b5e580cd09c251299",
+      "project/PROMPT.md": "df43bdf6910c577e69b55a23b356d0ad82967d7e",
       "scripts/adaptive-local-adoption.mjs": "e3e4f983a3f162b78e92b0716affca31c5cd5bca",
       "scripts/adaptive-recurrent-learning.mjs": "1fc9e76d29afb67fac999f54aaa64978c3dc7f06",
       "src/core.mjs": "3736c5ce76aaff71c0d7b7f7f1bc159f62f0f1c4",
@@ -578,8 +578,8 @@
       "test/session-transaction-recovery.test.mjs": "66f543568b532a520b94f0b3ec34be52a67d253c",
       "test/session-host-ingress.test.mjs": "9b26f959c22a039ebfa8f0acdfc3fbca2e26d084",
       "docs/ROADMAP.md": "8154541b35fb6994081198363e169f7019379289",
-      "project/ONESHELL_PRESENTATION.md": "b4a57ff0779ff17fb684940d397ad524680833f5",
-      "project/INSTALL_SESSION_CHAT.md": "b1f2424a5c1bb41127b5158419816b3d2cd1b67d"
+      "project/ONESHELL_PRESENTATION.md": "9704a902495a75206a2f5b05e70ecca761f93b68",
+      "project/INSTALL_SESSION_CHAT.md": "d6b66761a65a7ca837ef49032c7d56cf06156193"
     },
     "source_snapshot": {
       "head": "4874dd61597d1ca70e28f6b622dbb7b1f1f2c355",
