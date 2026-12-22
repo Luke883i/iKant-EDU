@@ -69,7 +69,7 @@ test('HANDOFF preview: candidate branch experiments must be explicitly labelled,
 
 test('HANDOFF candidate PR: ZIP workflow triggers on feature and fix branch push',()=>{
  const workflow=readFileSync(new URL('../.github/workflows/session-handoff.yml',import.meta.url),'utf8');
- assert.match(workflow,/branches: \[main, 'prepr\/\*\*', 'feat\/\*\*', 'fix\/\*\*'\]/);
+ assert.match(workflow,/branches: \[main, 'prepr\/\*\*', 'feat\/\*\*', 'fix\/\*\*', 'oneshell-\*'\]/);
  assert.match(workflow,/outputs\.artifact-url/);
  assert.match(workflow,/outputs\.artifact-digest/);
 });

@@ -168,10 +168,14 @@ def load_field_compiler(source, verified, head):
     module.__file__ = str(path)
     exec(compile(data, str(path), 'exec'), module.__dict__)
     module._preparation_bytes=preparation_bytes
+    # The read-only reference consumer revalidates the same authenticated private root.
+    module._reference_pins={name:rows[name]['sha256'] for name in FIELD_HOST_FILES}
+    module._reference_pins['source-lock.json']=hashlib.sha256((pathlib.Path(source)/'source-lock.json').read_bytes()).hexdigest()
     owner = verified.get('presentation_binding') or {}
     raw = (pathlib.Path(source) / 'project/ONESHELL_PRESENTATION.md').read_bytes()
     require(owner.get('path')=='project/ONESHELL_PRESENTATION.md' and hashlib.sha256(raw).hexdigest()==owner.get('sha256')
             and hashlib.sha1(f'blob {len(raw)}\0'.encode() + raw).hexdigest()==owner.get('sha'), 'FIELD_OWNER_MISMATCH')
+    module._reference_pins['project/ONESHELL_PRESENTATION.md']=owner['sha256']
     return module, dict(row), module.load_matrix(raw=raw.decode('utf-8'))
 
 FOCUS_MODE = 'IKANT_FOCUS_MODE'
@@ -821,6 +825,36 @@ class Carrier:
                 return {'status': 'FIELD_PROJECTION_BLOCKED', 'new_turn': False, 'reading_effect': 'NONE',
                         'native_ui_attested': False, 'reason': 'PLAN_NOT_QUALIFIED_KEEP_EXISTING_OWNER_A'}
 
+    def oneshell_reference(self, expected_pin, frame_id, owner_observation=None, *, local_preview_authorized=False, pending_original=False, uncertain_effect=False):
+        """One read-only, no-network reference from the live verified carrier.
+        Freshness is still an observed original event supplied by Host, not cached FIELD.
+        Local display permission does not authorize native publication, diary or Focus.
+        """
+        with self.mu:
+            require(self.field_extension is not None, 'FIELD_EXTENSION_REQUIRED')
+            snapshot=self.projection_status()
+            keys=('source_head','session','epoch','child_pid','carrier_sha256','carrier_blob')
+            require(type(expected_pin) is dict and set(expected_pin)==set(keys) and all(type(expected_pin[k]) is type(snapshot[k]) and expected_pin[k]==snapshot[k] for k in keys), 'REFERENCE_PIN_MISMATCH')
+            require(type(frame_id) is str and NAME.fullmatch(frame_id) and all(type(x) is bool for x in (local_preview_authorized,pending_original,uncertain_effect)), 'REFERENCE_SCOPE_INVALID')
+            pins=getattr(self.field_extension[0],'_reference_pins',None)
+            require(type(pins) is dict and set(pins)==FIELD_HOST_FILES|{'source-lock.json','project/ONESHELL_PRESENTATION.md'}, 'REFERENCE_SOURCE_NOT_BOUND')
+            for name,expected in pins.items():
+                path=self.field_source/name
+                require(path.resolve(strict=True)==path.absolute() and path.is_file() and hashlib.sha256(path.read_bytes()).hexdigest()==expected, 'REFERENCE_COMPONENT_MISMATCH')
+            def load_helper(name):
+                path=self.field_source/'scripts'/name
+                data=path.read_bytes()
+                require(hashlib.sha256(data).hexdigest()==pins['scripts/'+name], 'REFERENCE_COMPONENT_MISMATCH')
+                module=types.ModuleType('ikant_reference_'+name);module.__file__=str(path)
+                exec(compile(data,str(path),'exec'),module.__dict__)
+                return module
+            brand=load_helper('host-brand-plan.py');assets=brand.v3_handoff_assets(self.field_source,head=self.head,trusted_head=self.head)
+            last=load_helper('oneshell-last-mile.py');field=self.field_plan()
+            require(field.get('status')=='LOCAL_PLAN_COMPILED','REFERENCE_FIELD_NOT_QUALIFIED')
+            packet=last.prepare(field,expected_plan_sha256=field['plan_sha256'],head=self.head,trusted_head=self.head,frame_id=frame_id,assets=assets['assets'],metadata=assets['metadata'],rights={r:local_preview_authorized for r in ('logo','voice')},surface='verified-local-reference',configuration='1.0.133',local_reference_only=True,local_preview_authorized=local_preview_authorized,owner_observation=owner_observation,pending_original=pending_original,uncertain_effect=uncertain_effect)
+            last.validate_packet(packet)
+            return packet
+
     def artifact_eligibility(self, event):
         with self.mu:
             if event.get('schema') != DIARY or event.get('status') != 'CREATED_SCOPED':
@@ -954,6 +988,8 @@ def serve_local(carrier):
                         result = {'status': 'OBSERVATION_ONLY', 'projection': carrier.projection_status()}
                     elif op == 'field_plan' and set(obj) == {'op', 'capability'}:
                         result = carrier.field_plan(obj['capability'])
+                    elif op == 'oneshell_reference' and set(obj) == {'op','expectedPin','frameId','ownerObservation','localPreviewAuthorized','pendingOriginal','uncertainEffect'}:
+                        result=carrier.oneshell_reference(obj['expectedPin'],obj['frameId'],obj['ownerObservation'],local_preview_authorized=obj['localPreviewAuthorized'],pending_original=obj['pendingOriginal'],uncertain_effect=obj['uncertainEffect'])
                     elif op == 'attachment_context' and set(obj) == {'op', 'requestId'}:
                         require(isinstance(obj['requestId'], str) and NAME.fullmatch(obj['requestId']), 'REQUEST_ID_INVALID')
                         with carrier.mu:

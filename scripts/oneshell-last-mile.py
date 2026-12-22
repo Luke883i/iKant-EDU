@@ -23,7 +23,7 @@ def prepare(field, *, local_preview_authorized=False, editorial=None, target_sco
  recipe=out['recipe'];binding={k:recipe[k] for k in ('head','frame_id','surface','configuration')};binding.update(recipe_sha256=canon(recipe),html_sha256=out['html_sha256'])
  target=None
  if target_scope is not None:
-  if type(target_scope) is not dict or target_scope.get('surface')==recipe['surface'] or target_scope.get('head')!=recipe['head'] or target_scope.get('expected_plan_sha256')!=scope['expected_plan_sha256']:raise ValueError('TARGET_SCOPE_INVALID')
+  if type(target_scope) is not dict or target_scope.get('local_reference_only') or target_scope.get('surface')==recipe['surface'] or target_scope.get('head')!=recipe['head'] or target_scope.get('expected_plan_sha256')!=scope['expected_plan_sha256']:raise ValueError('TARGET_SCOPE_INVALID')
   # The target must preserve the same machine view, not reinterpret the phase.
   target=p.prepare_v31_frame(field,**target_scope)
   if target['view']!=recipe['view']:raise ValueError('TARGET_VIEW_MISMATCH')
@@ -98,7 +98,9 @@ def validate_packet(packet):
   if native['acquisition']!='TARGET_BYTES_NOT_OBSERVED' or native['integrity']!='TARGET_BYTES_NOT_OBSERVED' or native['rights'] not in ('TARGET_RIGHT_NOT_OBSERVED','CALLER_TARGET_RIGHT_OBSERVED') or (not target and native['rights']!='TARGET_RIGHT_NOT_OBSERVED'):raise ValueError('TARGET_SCOPE_INVALID')
   if row['uri_candidate']!=(tr['uri'] if tr else None) or native['selection']!=(tr['reason'] if tr else 'TARGET_SCOPE_NOT_OBSERVED'):raise ValueError('TARGET_SELECTION_MISMATCH')
   if any(local[k]!='NOT_OBSERVED' for k in ('capture','receipt','contrast','visibility')) or local['emission']!=('SOURCE_PREPARED_ONLY' if local['selection']=='LOCAL_IMAGE_SELECTED' else 'OMITTED'):raise ValueError('FALSE_LOCAL_ATTESTATION')
-  if local['selection']=='LOCAL_IMAGE_SELECTED' and (not r['uri'] or local['integrity']!='CANONICAL_BYTES_VERIFIED' or local['rights']!='CALLER_RIGHT_OBSERVED'):raise ValueError('LOCAL_SELECTION_MISMATCH')
+  embedded=r.get('local_embedded') is True
+  if embedded and (recipe['surface']!='verified-local-reference' or r['uri'] is not None or r['reason']!='LOCAL_CANONICAL_REFERENCE_CANDIDATE' or not row['metadata_exact']):raise ValueError('LOCAL_REFERENCE_SCOPE_INVALID')
+  if local['selection']=='LOCAL_IMAGE_SELECTED' and (not (r['uri'] or embedded) or local['integrity']!='CANONICAL_BYTES_VERIFIED' or local['rights']!='CALLER_RIGHT_OBSERVED'):raise ValueError('LOCAL_SELECTION_MISMATCH')
 
 def audit_local(packet, *, source, observation, theme, width):
  """Compare actual source and separate DOM/pixel observations. Local scope only.

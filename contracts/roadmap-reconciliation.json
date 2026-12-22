@@ -2568,37 +2568,37 @@
       {
         "path": "contracts/documentation-reader-dod.json",
         "before": "100644 blob da4fe236e9aeb58db1e7f2402969c7b23660e99b",
-        "after": "100644 blob d6d202a1fd085a2166fadea344af650f7f972ded"
+        "after": "100644 blob 8dfbeecaa48fac86a5594e0663927a69e947f1e0"
       },
       {
         "path": "contracts/repository-simplification-decisions.json",
         "before": "100644 blob 6e3439d1a51bbcb2a34a0f106c9a40538901f87a",
-        "after": "100644 blob 1168d52e6eac2798e1eff662e4014144971bc99c"
+        "after": "100644 blob ef93eec635ac5bf9219d9e66d9813a5b88277fd3"
       },
       {
         "path": "docs/MCP_FIRST_DEVELOPER.md",
         "before": "100644 blob 65a3e27a81fb99e2cce51b8b83e07102d365e91d",
-        "after": "100644 blob 8857cb6f309f7eba121d70b381a8f457b0be59ce"
+        "after": "100644 blob 7696b15869786535075194c17dc6e87d03a670cc"
       },
       {
         "path": "project/COGNITIVE_BACKLOG_PRESENTATION.md",
         "before": "100644 blob 175550dc7e722262972c5a15b75bfbbd3c79ea02",
-        "after": "100644 blob 32fa43a0462d58bafe04003ddb0096b835c7d56a"
+        "after": "100644 blob c6a8d91e8e4b28c80183c45e9b7d7805ca117ad4"
       },
       {
         "path": "project/INSTALL_SESSION_CHAT.md",
         "before": "100644 blob f142ea0b4aa77c2f4eac0f9e792c867352b843f2",
-        "after": "100644 blob d6b66761a65a7ca837ef49032c7d56cf06156193"
+        "after": "100644 blob 0d6fae5e16705eb557215b86ebc34acf8270ed18"
       },
       {
         "path": "project/ONESHELL_PRESENTATION.md",
         "before": "100644 blob b9a2e0cb2a7ed53e341fb8b9cb2dc6da6d1f7ee0",
-        "after": "100644 blob 9704a902495a75206a2f5b05e70ecca761f93b68"
+        "after": "100644 blob d52d8059445b05a305b326faedceea3edb8660d7"
       },
       {
         "path": "project/PROMPT.md",
         "before": "100644 blob 0e9b219339b0a52eef287d69fe2ca79888d17df7",
-        "after": "100644 blob df43bdf6910c577e69b55a23b356d0ad82967d7e"
+        "after": "100644 blob 11f0aad5600b0b21bc87c00591f0687186bffef0"
       },
       {
         "path": "scripts/build-session-handoff.mjs",
@@ -2608,7 +2608,7 @@
       {
         "path": "scripts/host-brand-plan.py",
         "before": "100644 blob 4414936ebbf5571097e13e8fbb6eec87945ac5a4",
-        "after": "100644 blob 71f1b3866e02b3fd5cf459403da53cddffe05218"
+        "after": "100644 blob 3177cbc081c7c50bbe7e8a70e602c44e095bf539"
       },
       {
         "path": "scripts/host-diary-attachment.mjs",
@@ -2618,7 +2618,7 @@
       {
         "path": "scripts/oneshell-consumer.py",
         "before": null,
-        "after": "100644 blob b39e64824164e19e8cb1233937979a7c954a6d53"
+        "after": "100644 blob 6eb85d14488d4ff29aab103e8763de35f40e64eb"
       },
       {
         "path": "scripts/oneshell-field-projection.py",
@@ -2628,12 +2628,12 @@
       {
         "path": "scripts/oneshell-last-mile.py",
         "before": null,
-        "after": "100644 blob abe04361718fbe5000924839d9e2e6132f9ca728"
+        "after": "100644 blob e19a6421217bba517668a91f16a9f0cd74005d5d"
       },
       {
         "path": "scripts/session-host-carrier.py",
         "before": "100644 blob 703e66cc4f10aa809a8fcdb42e1dad3626f045bf",
-        "after": "100644 blob fa9d7956430528c5b95487cdd82a637bf93116ca"
+        "after": "100644 blob fcd864edd587d125cda1f652a819ac4d6ac92d04"
       },
       {
         "path": "scripts/verify-session-handoff.py",
@@ -2673,7 +2673,7 @@
       {
         "path": "test/oneshell-133-distribution-test.py",
         "before": null,
-        "after": "100644 blob 4362225bd6066ea47c915b026703b0699aa04609"
+        "after": "100644 blob ccae6c38eb3c1656418c9553ba47478fc7ecd28f"
       },
       {
         "path": "test/oneshell-field3-test.py",
@@ -2694,6 +2694,11 @@
         "path": "test/oneshell-v31-n2-test.py",
         "before": "100644 blob 2c9dc5fd20282f028386f05882f34e061f2aa8a5",
         "after": "100644 blob b4d4366d5805c6463860a564c47a649105ee0375"
+      },
+      {
+        "path": "test/pr3-contract.test.mjs",
+        "before": "100644 blob 984e97e1c994ade95c8413454ac8027369b5456e",
+        "after": "100644 blob 16f5f5d88f4d4b1783d03eb9f8927d9796bf4121"
       }
     ],
     "before_next": "ENGINEERING",
@@ -2701,7 +2706,7 @@
     "decision": "KEEP",
     "intent": "Transplant N6 OneShell candidate with deterministic presentation, evidence-bound branding, governed diary/Focus readiness and profile 3 distribution.",
     "before_assessment": "PR177 base with 4/4 observed successful workflows; forensic N0 audit found FIELD and presentation/authorization gaps. N6 local qualification frozen.",
-    "after_assessment": "Exact 12 source postimages match N6 and native integration patches are transplanted; original Core and PNG blobs unchanged. The source successor and documentation pins are reconciled by GitHub object readback. Native full CI, generated census, independent delivery and authentic operator permissions remain open. Handoff trigger extended to the OneShell branch family because the previous name filter excluded this candidate. Main artifact selection remains pinned to main; all package verification stays voting. Native handoff run 51138803522 passed build, received package and OneShell 1.0.133 boundary, then failed the grouped CANARY UX regressions. Source inspection reproduced a unique missing physical mutation anchor after the diary pending guard split. Rebind the existing lesion to remove only the focus-publication conjunct, retaining independent diary-pending guard and all original mutation assertions. Exact native rerun required; grouped failure not yet closed. Exact HEAD 1b4de905 received-package suite succeeded including CANARY UX. Surface Unification and Memory Ranking both failed the measured-anatomy oracle because the earlier historical tree omits three new tracked paths. Measure authentic ancestor tree fd3269ce6e211138525d23bbeaf8a24afdfd9d65, including all 589 paths and exact K1/base/field byte sums; preserve historical ancestry and mutation oracles. Final /3 owner precedence and prompt/guide aligned; native received-reference test now demands two actual fresh same-pin owner turns, matched diary, byte-exact A, no cached A and rejection of wrong turn. New candidate native replay and census pending.",
+    "after_assessment": "Exact 12 source postimages match N6 and native integration patches are transplanted; original Core and PNG blobs unchanged. The source successor and documentation pins are reconciled by GitHub object readback. Native full CI, generated census, independent delivery and authentic operator permissions remain open. Handoff trigger extended to the OneShell branch family because the previous name filter excluded this candidate. Main artifact selection remains pinned to main; all package verification stays voting. Native handoff run 51138803522 passed build, received package and OneShell 1.0.133 boundary, then failed the grouped CANARY UX regressions. Source inspection reproduced a unique missing physical mutation anchor after the diary pending guard split. Rebind the existing lesion to remove only the focus-publication conjunct, retaining independent diary-pending guard and all original mutation assertions. Exact native rerun required; grouped failure not yet closed. Exact HEAD 1b4de905 received-package suite succeeded including CANARY UX. Surface Unification and Memory Ranking both failed the measured-anatomy oracle because the earlier historical tree omits three new tracked paths. Measure authentic ancestor tree fd3269ce6e211138525d23bbeaf8a24afdfd9d65, including all 589 paths and exact K1/base/field byte sums; preserve historical ancestry and mutation oracles. Final /3 owner precedence and prompt/guide aligned; native received-reference test now demands two actual fresh same-pin owner turns, matched diary, byte-exact A, no cached A and rejection of wrong turn. New candidate native replay and census pending. Adoption counterexample: N6 local image embedding depended on RAW eligibility although canonical bytes were already verified. Separate explicit offline local-reference scope, bind actual carrier pin/field/helper readbacks and expose one read-only socket reference. Local fixture 55/55 checks, 8/8 physical lesions killed, 1 neutral preserved, 4/4 browser cases; source and test postimages exact. Preserve all old RAW paths and user/operator grant separation. Prompt, sole owner, installation and diary guides now prioritize actual runtime operation and pre-choice readiness. Native target composition, real private diary delivery and independent selected CANARY remain non-compensatory AND. No new Core authority or release. Native predecessor b891271 had 19/21 workflow successes; two Product Integrity suites failed. Native diagnostics identify semantic documentation governance and invalid PR3 prompt mutation baseline. Independently reproduced stale compression candidate_readme_blob, missing no-observed-runner/RAW/same-HEAD clauses and stale exact workflow trigger assertion. Restore semantic pins and historical clauses; extend exact trigger oracle to include the new branch family without removing previous families. Native rerun required.",
     "next_action": "Run native checks on the exact candidate, resolve failing oracles at their root, reconcile generated census and qualify external witnesses without merge.",
     "rollback": "Revert the semantic branch commits, restore previous profile and generated receipts; retain historical owner/diary/nonce ledgers and never redispatch uncertain effects.",
     "falsifiers": [
@@ -2764,6 +2769,24 @@
         "counterexample": "Cached A or mismatched turn owner must not be re-authored; diary disposition and pin must match",
         "oracle": "test/oneshell-133-distribution-test.py; exact received package",
         "status": "NOT_RUN"
+      },
+      {
+        "hypothesis": "OneShell local reference must not depend on network or RAW permission when the locked canonical PNG bytes and explicit local permission exist",
+        "counterexample": "Old consumer omitted PNGs without RAW selection; mixed scope, metadata drift, denied scope, wrong pin or cached A must not pass",
+        "oracle": "test/oneshell-133-distribution-test.py, 55 local checks, physical fixture mutations, 4 offline browser cases; exact received successor CI pending",
+        "status": "PASS_SCOPED"
+      },
+      {
+        "hypothesis": "Historical source and workflow oracles remain executable across OneShell adoption",
+        "counterexample": "Native predecessor 51143110985 and 51143087640: stale README compression pin and PR3 prompt baseline; additional static clauses missing and trigger regex stale",
+        "oracle": "test/documentation-reticulum.test.mjs, test/pr3-contract.test.mjs, test/host-brand-surface.test.mjs, test/oneshell-presentation-owner.test.mjs; exact rerun pending",
+        "status": "REFUTED"
+      },
+      {
+        "hypothesis": "A positive local reference, native package CI or user request cannot create real operator or native delivery authority",
+        "counterexample": "Unprovisioned CANARY, missing diary grant or absent native inline witness",
+        "oracle": "Independent operator and client acceptance witness",
+        "status": "BLOCKED_EXTERNAL"
       }
     ],
     "external": "BLOCKED_EXTERNAL",
@@ -2783,7 +2806,7 @@
         "BOOTSTRAP": {
           "decision": "REQUALIFIED",
           "reason": "The exact source delta and delivered dependencies affect this surface; no external acceptance or grant is inferred.",
-          "consumer_evidence": "Prior exact candidate native roadmap and received archive passed (51140081849, 51140066093); new documentation and two-turn received reference qualification require fresh replay.",
+          "consumer_evidence": "Prior received package and roadmap succeeded on b891271. New actual socket reference locally exercised on a synthetic, isolated /3 archive, 55/55 checks, 8 physical lesions rejected and one neutral preserved, 4 offline browser cases. Exact native successor replay pending.",
           "changed_paths": [
             ".github/workflows/session-handoff.yml",
             "README.md",
@@ -2807,7 +2830,7 @@
         "HANDOFF": {
           "decision": "UPDATED",
           "reason": "The exact source delta and delivered dependencies affect this surface; no external acceptance or grant is inferred.",
-          "consumer_evidence": "Prior exact candidate native roadmap and received archive passed (51140081849, 51140066093); new documentation and two-turn received reference qualification require fresh replay.",
+          "consumer_evidence": "Prior received package and roadmap succeeded on b891271. New actual socket reference locally exercised on a synthetic, isolated /3 archive, 55/55 checks, 8 physical lesions rejected and one neutral preserved, 4 offline browser cases. Exact native successor replay pending.",
           "changed_paths": [
             ".github/workflows/session-handoff.yml",
             "README.md",
@@ -2831,7 +2854,7 @@
         "PROMPT": {
           "decision": "UPDATED",
           "reason": "The exact source delta and delivered dependencies affect this surface; no external acceptance or grant is inferred.",
-          "consumer_evidence": "Prior exact candidate native roadmap and received archive passed (51140081849, 51140066093); new documentation and two-turn received reference qualification require fresh replay.",
+          "consumer_evidence": "Prior received package and roadmap succeeded on b891271. New actual socket reference locally exercised on a synthetic, isolated /3 archive, 55/55 checks, 8 physical lesions rejected and one neutral preserved, 4 offline browser cases. Exact native successor replay pending.",
           "changed_paths": [
             ".github/workflows/session-handoff.yml",
             "project/COGNITIVE_BACKLOG_PRESENTATION.md",
@@ -2852,7 +2875,7 @@
         "ONESHELL": {
           "decision": "UPDATED",
           "reason": "The exact source delta and delivered dependencies affect this surface; no external acceptance or grant is inferred.",
-          "consumer_evidence": "Prior exact candidate native roadmap and received archive passed (51140081849, 51140066093); new documentation and two-turn received reference qualification require fresh replay.",
+          "consumer_evidence": "Prior received package and roadmap succeeded on b891271. New actual socket reference locally exercised on a synthetic, isolated /3 archive, 55/55 checks, 8 physical lesions rejected and one neutral preserved, 4 offline browser cases. Exact native successor replay pending.",
           "changed_paths": [
             ".github/workflows/session-handoff.yml",
             "project/COGNITIVE_BACKLOG_PRESENTATION.md",
@@ -2873,7 +2896,7 @@
         "INSTALL_GUIDE": {
           "decision": "UPDATED",
           "reason": "The exact source delta and delivered dependencies affect this surface; no external acceptance or grant is inferred.",
-          "consumer_evidence": "Prior exact candidate native roadmap and received archive passed (51140081849, 51140066093); new documentation and two-turn received reference qualification require fresh replay.",
+          "consumer_evidence": "Prior received package and roadmap succeeded on b891271. New actual socket reference locally exercised on a synthetic, isolated /3 archive, 55/55 checks, 8 physical lesions rejected and one neutral preserved, 4 offline browser cases. Exact native successor replay pending.",
           "changed_paths": [
             ".github/workflows/session-handoff.yml",
             "project/COGNITIVE_BACKLOG_PRESENTATION.md",
@@ -2894,7 +2917,7 @@
         "DIARY": {
           "decision": "UPDATED",
           "reason": "The exact source delta and delivered dependencies affect this surface; no external acceptance or grant is inferred.",
-          "consumer_evidence": "Prior exact candidate native roadmap and received archive passed (51140081849, 51140066093); new documentation and two-turn received reference qualification require fresh replay.",
+          "consumer_evidence": "Prior received package and roadmap succeeded on b891271. New actual socket reference locally exercised on a synthetic, isolated /3 archive, 55/55 checks, 8 physical lesions rejected and one neutral preserved, 4 offline browser cases. Exact native successor replay pending.",
           "changed_paths": [
             ".github/workflows/session-handoff.yml",
             "project/COGNITIVE_BACKLOG_PRESENTATION.md",

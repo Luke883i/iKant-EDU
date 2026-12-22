@@ -50,7 +50,7 @@ CSS='''*{box-sizing:border-box}html{color-scheme:light dark;--bg:#fff;--fg:#2024
 
 def local_image_reason(row,data,authorized,brand):
  """Explain the actual local omission, never reuse a positive RAW disposition."""
- if not row['uri']:return row['reason']
+ if not row['uri'] and row.get('local_embedded') is not True:return row['reason']
  if not authorized:return 'LOCAL_PREVIEW_PERMISSION_NOT_OBSERVED'
  if data is None:return 'LOCAL_ASSET_BYTES_NOT_OBSERVED'
  if type(data) is not bytes or not brand.checked(row['role'],data):return 'LOCAL_ASSET_BYTES_INVALID'
@@ -70,6 +70,8 @@ def render_field(field, *, local_preview_authorized=False, editorial=None, **sco
  if len(ids)!=6 or len(set(ids))!=6 or any(i not in LABELS for i in ids) or any(p['dispatch'] is not False or p['revalidate'] is not True for p in props) or (v['NEXT']['gate'] and ids[0]!=v['NEXT']['gate']):raise ValueError('NEXT_INVALID')
  def image(role):
   row=next(r for r in recipe['roles'] if r['role']==role);px=row['display_px'];data=scope['assets'].get(role)
+  if local_preview_authorized and row.get('local_embedded') is True and type(data) is bytes and planner.brand.checked(role,data):
+   return '<img data-role="'+role+'" alt="'+esc(row['alt'])+'" width="'+str(px)+'" height="'+str(px)+'" src="data:image/png;base64,'+base64.b64encode(data).decode()+'">'
   if local_preview_authorized and row['uri'] and type(data) is bytes and planner.brand.checked(role,data):
    return '<img data-role="'+role+'" alt="'+esc(row['alt'])+'" width="'+str(px)+'" height="'+str(px)+'" src="data:image/png;base64,'+base64.b64encode(data).decode()+'">'
   reason=local_image_reason(row,data,local_preview_authorized,planner.brand)

@@ -699,7 +699,9 @@ def prepare_v31_frame(field, *, expected_plan_sha256, head, trusted_head, frame_
                       public_fetch_allowed=False, public_attempt_authorized=False,
                       adapter_observed=False, denied=(), observations=(),
                       owner_observation=None, pending_original=False,
-                      uncertain_effect=False, runner_lost=False):
+                      uncertain_effect=False, runner_lost=False, local_reference_only=False):
+    if type(local_reference_only) is not bool or (local_reference_only and (surface!='verified-local-reference' or public_fetch_allowed or public_attempt_authorized or adapter_observed or observations)):
+        raise ValueError('LOCAL_REFERENCE_SCOPE_INVALID')
     if not brand.valid_pin(head,trusted_head) or not all(_bridge_token(x) for x in (frame_id,surface,configuration)):
         raise ValueError('V31_SCOPE_INVALID')
     if any(type(x) is not bool for x in (public_fetch_allowed,public_attempt_authorized,adapter_observed)):
@@ -722,6 +724,12 @@ def prepare_v31_frame(field, *, expected_plan_sha256, head, trusted_head, frame_
              'alt':'OneShell' if role=='logo' else 'iKant','visibility':'NOT_ATTESTED'}
         if not view['identity']['new_image_attempt_eligible']: reason='UNCERTAIN_EFFECT_RECONCILE'
         elif rights.get(role) is not True: reason='RIGHTS_NOT_OBSERVED'
+        elif local_reference_only:
+            name,blob,digest,size,_=brand.SPECS[role]
+            exact={'repository':brand.REPOSITORY,'path':'assets/branding/'+name,'blob':blob,'size':size,'head':head}
+            if 'all' in denied or 'html_data_uri' in denied: reason='LOCAL_REFERENCE_DENIED'
+            elif type(assets.get(role)) is not bytes or not brand.checked(role,assets[role]) or metadata.get(role)!=exact: reason='LOCAL_REFERENCE_BYTES_OR_LOCK_INVALID'
+            else: row['local_embedded']=True;reason='LOCAL_CANONICAL_REFERENCE_CANDIDATE'
         else:
             fresh=view['voice_mode']=='NEW_ADMITTED'
             selection=plan(role,head=head,trusted_head=trusted_head,admitted_a=fresh,

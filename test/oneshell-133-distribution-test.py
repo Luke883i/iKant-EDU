@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Received OneShell /3 reference journey; no native UI, real grants or network."""
-import argparse,hashlib,importlib.util,json,os,pathlib,subprocess,sys,tempfile
+import argparse,base64,hashlib,importlib.util,json,os,pathlib,socket,subprocess,sys,tempfile,threading,time
 ROOT=pathlib.Path(__file__).resolve().parents[1]
 
 def load(p):
@@ -33,6 +33,33 @@ def run(archive,head,digest,verifier):
    # Exercise two real original Core turns on the same received carrier, not a fabricated FIELD event.
    pin_keys=('source_head','session','epoch','child_pid','carrier_sha256','carrier_blob')
    pin={k:child.projection_status()[k] for k in pin_keys}
+   # Exercise the actual same-UID socket, not an external manually rebuilt scope.
+   worker=threading.Thread(target=c.serve_local,args=(child,),daemon=True);worker.start()
+   port=child.directory/'port'
+   for _ in range(100):
+    if port.exists():break
+    time.sleep(.02)
+   def reference(frame,obs=None,allowed=True,expected=pin,uncertain=False):
+    with socket.socket(socket.AF_UNIX,socket.SOCK_STREAM) as conn:
+     conn.settimeout(15);conn.connect(str(port));conn.sendall((json.dumps({'op':'oneshell_reference','expectedPin':expected,'frameId':frame,'ownerObservation':obs,'localPreviewAuthorized':allowed,'pendingOriginal':False,'uncertainEffect':uncertain})+'\n').encode())
+     with conn.makefile('rb') as f:return json.loads(f.readline())
+   before=child.projection_status();offline=reference('offline-ready')
+   ck('offline_reference_deterministic',offline==reference('offline-ready') and child.projection_status()==before)
+   ck('offline_canonical_no_raw',offline['consumer']['html'].count('data:image/png;base64,')==2 and all(r['local']['selection']=='LOCAL_IMAGE_SELECTED' and r['uri_candidate'] is None for r in offline['roles']) and all(r['uri'] is None and r['local_embedded'] is True for r in offline['consumer']['recipe']['roles']))
+   ck('offline_no_native_grant',offline['native_visibility']=='NOT_ATTESTED' and offline['authority']==0 and offline['effect']=='NONE')
+   ck('offline_exact_asset_bytes',all('data:image/png;base64,'+base64.b64encode(data).decode() in offline['consumer']['html'] for data in a['assets'].values()))
+   isolated=dict(scope,surface='verified-local-reference',local_reference_only=True,public_fetch_allowed=False,public_attempt_authorized=False)
+   no_raw=m.prepare(f,local_preview_authorized=True,**isolated);ck('offline_packet_matches_plan',no_raw['consumer']['recipe']['view']==offline['consumer']['recipe']['view'])
+   invalid=dict(isolated,metadata={});ck('offline_requires_bound_metadata',all(r['local']['selection']!='LOCAL_IMAGE_SELECTED' for r in m.prepare(f,local_preview_authorized=True,**invalid)['roles']))
+   blocked=dict(isolated,denied=('all',));ck('offline_respects_denial',all(r['local']['selection']!='LOCAL_IMAGE_SELECTED' for r in m.prepare(f,local_preview_authorized=True,**blocked)['roles']))
+   try:m.prepare(f,local_preview_authorized=True,**dict(isolated,public_fetch_allowed=True))
+   except ValueError:ck('offline_reject_raw_scope_mixing',True)
+   else:raise AssertionError('local scope mixed with RAW')
+   denied=reference('offline-denied',allowed=False);ck('offline_permission_denial','data:image/png;base64,' not in denied['consumer']['html'] and all(r['local']['selection']!='LOCAL_IMAGE_SELECTED' for r in denied['roles']))
+   ck('offline_wrong_pin',reference('offline-wrong-pin',expected={**pin,'epoch':'wrong'})['status']=='BLOCKED_OR_UNCERTAIN')
+   helper=root/'scripts/oneshell-consumer.py';original_bytes=helper.read_bytes();helper.write_bytes(original_bytes+b'\n# changed after launch\n')
+   try:ck('offline_reject_postlaunch_drift',reference('offline-drift')['status']=='BLOCKED_OR_UNCERTAIN')
+   finally:helper.write_bytes(original_bytes)
    for i,question in enumerate(('Sei cosciente?','Quali sono i limiti di una ricevuta locale?'),1):
     request_id='os133-turn-'+str(i);child.turn(question,request_id,pin);event=child.next(15)
     if event.get('schema')==c.ENVELOPE:
@@ -51,6 +78,12 @@ def run(archive,head,digest,verifier):
     except ValueError:ck('reject_wrong_fresh_owner_'+str(i),True)
     else:raise AssertionError('wrong fresh owner accepted')
     ck('no_native_claim_'+str(i),live['native_visibility']=='NOT_ATTESTED' and live['authority']==0 and live['new_turn'] is False)
+    before=child.projection_status();actual=reference(request_id,observed)
+    ck('socket_original_A_'+str(i),actual['consumer']['recipe']['view']['A']==original and actual['consumer']['html'].count('data:image/png;base64,')==2)
+    ck('socket_cached_empty_'+str(i),reference(request_id)['consumer']['recipe']['view']['A']=='')
+    ck('socket_wrong_owner_'+str(i),reference(request_id,{**observed,'turn':i+1})['status']=='BLOCKED_OR_UNCERTAIN')
+    ck('socket_uncertain_no_new_A_or_assets_'+str(i),reference(request_id,observed,uncertain=True)['consumer']['recipe']['view']['A']=='' and all(r['local']['selection']!='LOCAL_IMAGE_SELECTED' for r in reference(request_id,observed,uncertain=True)['roles']))
+    ck('socket_read_only_'+str(i),child.projection_status()==before)
 
   finally:child.close()
   env={k:val for k,val in os.environ.items() if k in ('PATH','HOME','LANG','TZ')};diagdir=w/'diagnostic';res=subprocess.run([sys.executable,'-I',str(root/'scripts/session-host-carrier.py'),'--directory',str(diagdir),'--archive',str(archive),'--expected-archive-sha256',digest,'--head',head,'--session','os133-diag','--operator-readiness-only','CANARY'],capture_output=True,text=True,env=env,timeout=30)

@@ -7531,7 +7531,7 @@
           },
           "after": {
             "mode": "100644",
-            "sha": "d6d202a1fd085a2166fadea344af650f7f972ded"
+            "sha": "8dfbeecaa48fac86a5594e0663927a69e947f1e0"
           }
         },
         {
@@ -7542,7 +7542,7 @@
           },
           "after": {
             "mode": "100644",
-            "sha": "8857cb6f309f7eba121d70b381a8f457b0be59ce"
+            "sha": "7696b15869786535075194c17dc6e87d03a670cc"
           }
         },
         {
@@ -7553,7 +7553,7 @@
           },
           "after": {
             "mode": "100644",
-            "sha": "32fa43a0462d58bafe04003ddb0096b835c7d56a"
+            "sha": "c6a8d91e8e4b28c80183c45e9b7d7805ca117ad4"
           }
         },
         {
@@ -7564,7 +7564,7 @@
           },
           "after": {
             "mode": "100644",
-            "sha": "d6b66761a65a7ca837ef49032c7d56cf06156193"
+            "sha": "0d6fae5e16705eb557215b86ebc34acf8270ed18"
           }
         },
         {
@@ -7575,7 +7575,7 @@
           },
           "after": {
             "mode": "100644",
-            "sha": "9704a902495a75206a2f5b05e70ecca761f93b68"
+            "sha": "d52d8059445b05a305b326faedceea3edb8660d7"
           }
         },
         {
@@ -7586,7 +7586,7 @@
           },
           "after": {
             "mode": "100644",
-            "sha": "df43bdf6910c577e69b55a23b356d0ad82967d7e"
+            "sha": "11f0aad5600b0b21bc87c00591f0687186bffef0"
           }
         },
         {
@@ -7608,7 +7608,7 @@
           },
           "after": {
             "mode": "100644",
-            "sha": "71f1b3866e02b3fd5cf459403da53cddffe05218"
+            "sha": "3177cbc081c7c50bbe7e8a70e602c44e095bf539"
           }
         },
         {
@@ -7627,7 +7627,7 @@
           "before": null,
           "after": {
             "mode": "100644",
-            "sha": "b39e64824164e19e8cb1233937979a7c954a6d53"
+            "sha": "6eb85d14488d4ff29aab103e8763de35f40e64eb"
           }
         },
         {
@@ -7646,7 +7646,7 @@
           "before": null,
           "after": {
             "mode": "100644",
-            "sha": "abe04361718fbe5000924839d9e2e6132f9ca728"
+            "sha": "e19a6421217bba517668a91f16a9f0cd74005d5d"
           }
         },
         {
@@ -7657,7 +7657,7 @@
           },
           "after": {
             "mode": "100644",
-            "sha": "fa9d7956430528c5b95487cdd82a637bf93116ca"
+            "sha": "fcd864edd587d125cda1f652a819ac4d6ac92d04"
           }
         },
         {
@@ -7742,7 +7742,7 @@
           "before": null,
           "after": {
             "mode": "100644",
-            "sha": "4362225bd6066ea47c915b026703b0699aa04609"
+            "sha": "ccae6c38eb3c1656418c9553ba47478fc7ecd28f"
           }
         },
         {
@@ -7787,6 +7787,17 @@
           "after": {
             "mode": "100644",
             "sha": "b4d4366d5805c6463860a564c47a649105ee0375"
+          }
+        },
+        {
+          "path": "test/pr3-contract.test.mjs",
+          "before": {
+            "mode": "100644",
+            "sha": "984e97e1c994ade95c8413454ac8027369b5456e"
+          },
+          "after": {
+            "mode": "100644",
+            "sha": "16f5f5d88f4d4b1783d03eb9f8927d9796bf4121"
           }
         }
       ]
