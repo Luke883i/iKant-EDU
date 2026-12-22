@@ -12,7 +12,7 @@ import {fileURLToPath} from 'node:url';
 import {isAbsolute} from 'node:path';
 import {prepareCheckoutFocusSource,isLocalSourceReceipt,verifyLocalSource} from './session-bootstrap.mjs';
 import {StateVault} from './store.mjs';
-import {deploymentMode} from './focus-trust-policy.mjs';
+import {deploymentMode,revokeFocusForProcess} from './focus-trust-policy.mjs';
 import {cognitiveTurn,readFocusTurnObservation,readFocusBinding,deriveSelfLens,MAX_IKANT_RESPONSE_UTF16,verifyLocalTurnReceipt,commonTextFingerprint,addEvidence,retractSourceFamily,sourceFamilySummary,precommitClaimForecast,reconcileClaimOutcome,deriveCognitiveDelta,applyCognitiveDelta,revertCognitiveDelta,forgetMemory,addSchedule,dueTasks,perceiveMedia,proposeLongHorizon,reviseLongHorizon,mcpIsSharedTextTurn,goldReality,engineeringSelfModel,engineeringForecast,engineeringReconcile} from './core.mjs';
 import {openAIProviderFromEnvironment,buildResponseRequest,isOpenAIResponsesPort} from './openai-responses.mjs';
 import {renderOneShell} from './oneshell.mjs';
@@ -551,7 +551,7 @@ export async function runHostLanguageLines(input=process.stdin,output=process.st
   throw new TypeError('HOST_BRIDGE_TIMEOUT_INVALID');
  let diaryAfterAccepted=!diaryInitiallyEnabled||diary===null?null:createCognitiveDiaryDelivery({
   ...diary,expectedHead:sourceReceipt.expected_head});
- let active=null,pending=null,diaryRevoked=false;
+ let active=null,pending=null,diaryRevoked=false,focusRevocation=null;
  // One bounded, process-local disposition observation, not a second journal,
  // durable witness or permission to replay. No A, receipt body or artifact path.
  let lastTerminal=null;
@@ -667,6 +667,20 @@ export async function runHostLanguageLines(input=process.stdin,output=process.st
     if(e.event==='diary_revoke'){
      if(active||!diaryAfterAccepted||typeof e.session!=='string'||e.session!==diary?.approvedSession||e.ack!=='CALLER_REVOKES_PRIVATE_DIARY'||Object.keys(e).length!==3)throw new Error('DIARY_REVOCATION_INVALID');
      diaryAfterAccepted=null;diaryRevoked=true;emit({event:'diary_revoked',session:e.session,new_turn:false});continue;
+    }
+    if(e.event==='focus_revoke'||e.event==='focus_revoke_readback'){
+     // A scoped human veto on the authenticated FIELD child; no new cognitive
+     // effect, issuer grant, re-enable event, mode environment change or replay.
+     if(active||Object.keys(e).sort().join(',')!=='ack,event,requestId,session,source_head'||
+        e.ack!=='CALLER_REVOKES_LOCAL_CANARY'||typeof e.requestId!=='string'||!/^[A-Za-z0-9_-]{1,90}$/.test(e.requestId)||
+        typeof e.session!=='string'||!/^[A-Za-z0-9_-]{1,90}$/.test(e.session)||e.session!==process.env.IKANT_HOST_FOCUS_SESSION||
+        e.source_head!==sourceReceipt.expected_head||process.env.IKANT_FOCUS_MODE!=='CANARY')throw Error('FOCUS_REVOCATION_SCOPE');
+     if(e.event==='focus_revoke'){
+      if(focusRevocation||deploymentMode()!=='CANARY'||!revokeFocusForProcess()||deploymentMode()!=='SHADOW')throw Error('FOCUS_REVOCATION_BLOCKED');
+      focusRevocation=Object.freeze({schema:'ikant-focus-local-revocation/1',source_head:e.source_head,session:e.session,request_id:e.requestId,status:'REVOKED_LOCAL',configured_mode:'CANARY',effective_mode:'SHADOW',new_turn:false,authority:0,external_revocation:'NOT_ATTESTED'});
+     }
+     if(!focusRevocation||focusRevocation.request_id!==e.requestId||deploymentMode()!=='SHADOW')throw Error('FOCUS_REVOCATION_NOT_ATTESTED');
+     emit(focusRevocation);continue;
     }
     if(e.event==='focus_binding'){
      if(active)throw Error('HOST_BRIDGE_BUSY');

@@ -321,5 +321,262 @@
     ],
     "positive_grant": "NOT_RUN",
     "deployment": "NOT_AUTHORIZED"
+  },
+  "successor_n8": {
+    "schema": "ikant-canary-managed-field/1",
+    "candidate_base_head": "20a5eb22b67834290945557adafe923d807c8c5e",
+    "candidate_base_tree": "45d4f9a3f111dd02a5b2f5670aca1b028bfae1ed",
+    "base_status": "MERGED_SAME_TREE_PR176_CANDIDATE_21_OF_21_SUCCESS",
+    "inherits_blob": "1d481ac3fd2f41c1767dbfb71304c12c0864b52d",
+    "authority": 0,
+    "logic": "AND_NON_COMPENSATORY",
+    "doda": "In a fresh authenticated FIELD session with real independently authorized operator/issuer provisioned, the user chooses diary and CANARY and converses normally. The original turn automatically coordinates publication and original Core decision. Zero technical user fields and zero manual per-turn Host publication steps. Missing prerequisites block launch; uncertainty preserves exact pending request and requires same-ID recovery. Positive real signed selection and independent client witness required. No claim that every turn is eligible.",
+    "status": "OPEN_BLOCKED_EXTERNAL",
+    "nodes": [
+      {
+        "id": "M1",
+        "covers": [
+          "U1",
+          "U2"
+        ],
+        "needs": [],
+        "owner": "Existing bootstrap/Host and independent operator",
+        "dod": "Two separate user choices; actual fresh session-scope operator profile and matching broker/trust readiness before child launch.",
+        "metrics": {
+          "user_setup_choices": 2,
+          "technical_user_inputs": 0,
+          "child_launch_on_block": 0,
+          "hot_switches": 0
+        },
+        "checklist": [
+          "Independent source digest and same scope",
+          "Private scoped profile, actual sharing approval",
+          "Read-only exact broker readiness and pinned socket epoch",
+          "Explicit baseline fallback only before launch"
+        ],
+        "status": "PASS_SCOPED_NEGATIVE_PROFILE_REAL_PROVISIONING_OPEN"
+      },
+      {
+        "id": "M2",
+        "covers": [
+          "U3a",
+          "U3b",
+          "U5"
+        ],
+        "needs": [
+          "M1"
+        ],
+        "owner": "Existing carrier + host continuity + N7 broker + original Core",
+        "dod": "Ordinary turn alone triggers binding, durable prewrite, one broker attempt and matched recheck; Core owns admission; no separate manual publication.",
+        "metrics": {
+          "manual_publication_steps_per_turn": 0,
+          "broker_forward_attempts_per_fenced_id_max": 1,
+          "raw_text_forwarded": 0,
+          "new_cognitive_writers": 0,
+          "new_handoff_inputs": 0
+        },
+        "checklist": [
+          "Original text and ID retained",
+          "No binding/definite denial not a selected baseline",
+          "Publication report is not grant",
+          "Post-binding continuity before sharing",
+          "Original Core remains sole decision/admission owner"
+        ],
+        "status": "PASS_SCOPED_PROTOCOL_AND_NEGATIVE_IPC_REAL_POSITIVE_OPEN"
+      },
+      {
+        "id": "M3",
+        "covers": [
+          "U3b",
+          "U5"
+        ],
+        "needs": [
+          "M2"
+        ],
+        "owner": "Existing journal and same-ID readback",
+        "dod": "Block new effects on uncertainty; preserve exact request; readback only, then explicit same original turn if matched.",
+        "metrics": {
+          "new_effects_while_unresolved": 0,
+          "issuer_calls_on_readback": 0,
+          "dispatches_on_readback": 0,
+          "changed_id_or_text_accepted": 0
+        },
+        "checklist": [
+          "Durable marker before external IPC",
+          "No second issuer attempt",
+          "No new K2 or diary effect while unresolved",
+          "No stale A",
+          "Atomic replacement by original dispatch prewrite"
+        ],
+        "status": "PASS_SCOPED_PROTOCOL"
+      },
+      {
+        "id": "M4",
+        "covers": [
+          "U4",
+          "U5"
+        ],
+        "needs": [
+          "M2"
+        ],
+        "owner": "Original Core, StateVault and owner receipt",
+        "dod": "OFF/SHADOW unchanged; explicit K2 only; unchanged Core/trust policy and A/receipt semantics; never infer effect from mode or ANSWER.",
+        "metrics": {
+          "changed_core_bytes": 0,
+          "changed_trust_policy_bytes": 0,
+          "changed_store_bytes": 0,
+          "implicit_evidence": 0,
+          "false_grants": 0
+        },
+        "checklist": [
+          "Inherited physical oracles",
+          "Real isolated baseline Node and negative launch",
+          "34-entry handoff, carrier <=65536 B, prompt <=8000 B"
+        ],
+        "status": "PASS_SCOPED_LOCAL"
+      },
+      {
+        "id": "M5",
+        "covers": [
+          "U6"
+        ],
+        "needs": [
+          "M1",
+          "M2",
+          "M3",
+          "M4"
+        ],
+        "owner": "Native repository and independently authorized operator/issuer/client reviewer",
+        "dod": "Exact merged BASE reconciliation and full CI; official ZIP; real scope consent/release/ticket/revocations; actual eligible selection and observed installed client; rollback with ledgers retained.",
+        "metrics": {
+          "native_failed_workflows": 0,
+          "actual_authorized_selection_min": 1,
+          "independent_client_witness_min": 1,
+          "technical_user_fields": 0
+        },
+        "checklist": [
+          "PR176 merge/tree check",
+          "Reconcile all native pins/manifest/anatomy/roadmap/census",
+          "All voting CI",
+          "Independent operator provisioning and sharing",
+          "Actual claim-specific consent and signed publication",
+          "Matched positive Core receipt and independent observer"
+        ],
+        "status": "BLOCKED_EXTERNAL_NATIVE_PENDING"
+      }
+    ],
+    "campaign": {
+      "physical_mutants_required": 21,
+      "protocol_assertions_min": 189,
+      "neutral_and_restore_required": true,
+      "real_grant": "NOT_RUN",
+      "production": "BLOCKED_EXTERNAL"
+    },
+    "rollback": "Before deployment reverse exact source patch; for live epoch reconcile same ID, preserve attempt, nonce and revocation ledgers, explicitly authorize fresh SHADOW/OFF with loss of ephemeral continuity disclosed. No live restart or retry.",
+    "merged_base_head": "2177320490098d66147352fb5058f9719739149b",
+    "merged_base_tree": "45d4f9a3f111dd02a5b2f5670aca1b028bfae1ed",
+    "merged_main_ci_at_observation": "IN_PROGRESS_NOT_ATTESTED"
+  },
+  "successor_n9": {
+    "schema": "ikant-canary-human-veto/1",
+    "base_head": "2177320490098d66147352fb5058f9719739149b",
+    "base_tree": "45d4f9a3f111dd02a5b2f5670aca1b028bfae1ed",
+    "inherits_n8": "cumulative; N8 trust-policy-zero-byte metric superseded only for restrictive process-local veto; cryptographic authorization, core and writer unchanged",
+    "authority": 0,
+    "logic": "AND_NON_COMPENSATORY",
+    "doda": "User chooses CANARY in fresh authenticated and operator-provisioned session, converses via ordinary turn, observes actual selected effect and can withdraw local use without restart, state loss or external authority claim.",
+    "status": "OPEN_BLOCKED_EXTERNAL",
+    "nodes": [
+      {
+        "id": "G1",
+        "needs": [],
+        "dod": "Two independent startup choices, existing authenticated N8 profile, automatic ordinary turn, no technical user fields",
+        "metric": {
+          "setup_choices": 2,
+          "technical_fields": 0,
+          "manual_publication": 0
+        },
+        "status": "PASS_SCOPED_N8_INHERITED_NATIVE_PENDING"
+      },
+      {
+        "id": "G2",
+        "needs": [
+          "G1"
+        ],
+        "dod": "One-way same-process veto only after explicit human control and exact pin/readback; no new A, no issuer contact or new grant. No effect during uncertainty. Retire only already reconciled publication, preserve exact ID and journal.",
+        "metric": {
+          "veto_cognitive_commits": 0,
+          "veto_issuer_calls": 0,
+          "veto_restarts": 0,
+          "re_enable_routes": 0,
+          "veto_attempts_max": 1
+        },
+        "status": "PASS_SCOPED_PROTOCOL_AND_NEGATIVE"
+      },
+      {
+        "id": "G3",
+        "needs": [
+          "G2"
+        ],
+        "dod": "Original trust policy sees SHADOW after veto; no ticket/context/reservation or CANARY selection after veto; subsequent ordinary answer preserves state and original A.",
+        "metric": {
+          "new_cognitive_writers": 0,
+          "changed_core_bytes": 0,
+          "changed_store_bytes": 0,
+          "post_veto_canary_selections": 0
+        },
+        "status": "PASS_SCOPED_REAL_NO_KEY_NODE"
+      },
+      {
+        "id": "G4",
+        "needs": [
+          "G1",
+          "G2",
+          "G3"
+        ],
+        "dod": "Actual positive signed selection and independent client witness, actual revocation and baseline same-pin follow-up, all native CI, official archive and retained ledgers",
+        "metric": {
+          "native_failed_workflows": 0,
+          "actual_authorized_selection_min": 1,
+          "independent_client_witness_min": 1,
+          "matched_veto_min": 1
+        },
+        "status": "BLOCKED_EXTERNAL"
+      }
+    ],
+    "falsifiers": [
+      "wrong pin/session/ID/ack",
+      "unresolved publication",
+      "second veto",
+      "late or forged receipt",
+      "same ID readback reissues veto",
+      "veto leaves CANARY mode",
+      "broker after veto",
+      "re-enable on same epoch",
+      "old A reappears",
+      "merge as grant"
+    ],
+    "checklist": [
+      "same BASE tree",
+      "native source and handoff",
+      "operator independently provisioned",
+      "actual per-turn authority",
+      "original receipt and effect",
+      "explicit human withdrawal",
+      "same-process Core veto and journal",
+      "baseline subsequent turn",
+      "external revocation distinct",
+      "independent reviewer"
+    ],
+    "production_acceptance": "BLOCKED_EXTERNAL_NO_REAL_ISSUER_OBSERVED",
+    "real_grant": "NOT_RUN",
+    "campaign": {
+      "protocol_assertions": 71,
+      "node_assertions": 23,
+      "physical_mutants_killed": 21,
+      "neutral_and_restored": "PASS",
+      "n8_189_assertions_21_mutants_replay": "PASS",
+      "positive_grant": "NOT_RUN"
+    }
   }
 }

@@ -264,13 +264,24 @@ def reconcile_publication(q,cfg,env,deadline):
     return reply(q,'UNAVAILABLE')
 
 
+def readiness(q,cfg,env,deadline):
+    expected={'schema':'ikant-focus-operator-readiness-request/1',**{k:cfg[k] for k in ('source_head','session','principal')}}
+    require(q==expected,'READINESS_SCOPE')
+    private_socket(cfg['issuer_socket'],cfg['issuer_uid'])
+    remaining=deadline-time.monotonic();require(remaining>0,'READINESS_DEADLINE')
+    observed=node_readback(env,timeout=min(1.0,remaining))
+    require(observed=={'preflight':'PREFLIGHT_SCOPED','delivery':False},'READINESS_NOT_SCOPED')
+    return {**expected,'schema':'ikant-focus-operator-readiness/1','status':'OPERATOR_CHANNEL_SCOPED','authority':0,'turn_authorization':'NOT_ATTESTED'}
+
+
 def serve_request(conn,cfg,env,exchange):
     _,uid,_=struct.unpack('3i',conn.getsockopt(socket.SOL_SOCKET,socket.SO_PEERCRED,12))
     require(uid==cfg['host_uid'],'HOST_PEER_MISMATCH')
     deadline=time.monotonic()+2.5
     q=receive(conn,deadline)
     source_check(cfg)
-    result=reconcile_publication(q,cfg,env,deadline) if type(q) is dict and q.get('schema')=='ikant-focus-publication-readback-request/1' else handle(q,cfg,env,exchange,deadline)
+    if type(q) is dict and q.get('schema')=='ikant-focus-operator-readiness-request/1':result=readiness(q,cfg,env,deadline)
+    else:result=reconcile_publication(q,cfg,env,deadline) if type(q) is dict and q.get('schema')=='ikant-focus-publication-readback-request/1' else handle(q,cfg,env,exchange,deadline)
     conn.settimeout(max(0.01,deadline-time.monotonic()))
     conn.sendall(canonical(result)+b'\n')
 
